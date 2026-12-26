@@ -7,19 +7,22 @@ module
 
 public import TauCeti.RingTheory.Depth.Basic
 public import TauCeti.RingTheory.TrivSqZeroExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial square-zero extensions of depth zero
 
-Let `R` be a local ring and `M` an `R`-module of depth zero, that is, with a nonzero element
-killed by the maximal ideal `𝔪` of `R`. Then the trivial square-zero extension
-`S = TrivSqZeroExt R M` has depth zero over itself, since that element of `M ⊆ S` is killed by
-the maximal ideal `𝔪 ⊕ M` of `S`.
+Let $`R` be a local ring and $`M` an $`R`-module of depth zero, that is, with a nonzero element
+killed by the maximal ideal $`\mathfrak{m}` of $`R`. Then the trivial square-zero extension
+{forward_lean}`S = TrivSqZeroExt R M` has depth zero over itself, since that element of
+$`M \subseteq S` is killed by the maximal ideal $`\mathfrak{m} \oplus M` of $`S`.
 
 ## Main results
 
-* `TrivSqZeroExt.depth_eq_zero`: the trivial square-zero extension by a module of depth zero has
-  depth zero.
+* {forward}`TrivSqZeroExt.depth_eq_zero`: the trivial square-zero extension by a module of depth
+  zero has depth zero.
 -/
 
 public section

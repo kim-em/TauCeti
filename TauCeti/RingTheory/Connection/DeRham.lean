@@ -12,78 +12,91 @@ import TauCeti.Algebra.Algebra.Bilinear
 import TauCeti.LinearAlgebra.ExteriorAlgebra.ModuleValued
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de Rham complex of a module with connection
 
-Let `d : A → Ω` be a derivation of a commutative `R`-algebra `A`, and let `D` be an exterior
-derivative on `⋀Ω = ExteriorAlgebra A Ω` extending it (`Derivation.IsExtDeriv`), such as the
-algebraic exterior derivative on Kähler forms or the exterior derivative on the universally finite
-forms of a dagger algebra. A connection `∇ : M → M ⊗ Ω` on an `A`-module `M` extends to the
-`R`-linear map
+Let $`d : A \to \Omega` be a derivation of a commutative $`R`-algebra $`A`, and let $`D` be an
+exterior derivative on $`\bigwedge\Omega = \operatorname{ExteriorAlgebra}(A, \Omega)` extending it
+({name}`Derivation.IsExtDeriv`), such as the algebraic exterior derivative on Kähler forms or the
+exterior derivative on the universally finite forms of a dagger algebra. A connection
+$`\nabla : M \to M \otimes \Omega` on an $`A`-module $`M` extends to the $`R`-linear map
 
-`d∇ : M ⊗ ⋀Ω → M ⊗ ⋀Ω`, `d∇ (m ⊗ ξ) = ∇m ∧ ξ + m ⊗ D ξ`
+$`d\nabla : M \otimes \bigwedge\Omega \to M \otimes \bigwedge\Omega`,
+$`d\nabla (m \otimes \xi) = \nabla m \land \xi + m \otimes D \xi`
 
-(`TauCeti.ModuleConnection.extDeriv`), which raises the exterior degree by one and satisfies the
-graded Leibniz rule for right multiplication by forms. The forms stand on the right of the
-sections, matching the values `M ⊗ Ω` of `TauCeti.ModuleConnection`; under the exchange
-`ω ⊗ m ↦ m ⊗ ω` this is the differential `ω ⊗ m ↦ D ω ⊗ m + (-1) ^ j ω ∧ ∇m` of forms of degree
-`j` written on the left.
+({forward}`TauCeti.ModuleConnection.extDeriv`), which raises the exterior degree by one and
+satisfies the graded Leibniz rule for right multiplication by forms. The forms stand on the right of
+the sections, matching the values $`M \otimes \Omega` of {name}`TauCeti.ModuleConnection`; under the
+exchange $`\omega \otimes m \mapsto m \otimes \omega` this is the differential
+$`\omega \otimes m \mapsto D \omega \otimes m + (-1)^j \omega \land \nabla m` of forms of degree
+$`j` written on the left.
 
-The *curvature* of `∇` is `K = d∇ ∘ ∇ : M → M ⊗ ⋀²Ω`. It is `A`-linear, and
-`d∇ (d∇ (m ⊗ ξ)) = K m ∧ ξ`. So `d∇` squares to zero exactly when the curvature vanishes, that is,
-when `∇` is *integrable*; then `(M ⊗ ⋀•Ω, d∇)` is the de Rham complex of `(M, ∇)`. The connection
-`d` on `A` itself is integrable, and its exterior derivative is `D`.
+The _curvature_ of $`\nabla` is $`K = d\nabla \circ \nabla : M \to M \otimes \bigwedge^2\Omega`. It
+is $`A`-linear, and $`d\nabla (d\nabla (m \otimes \xi)) = K m \land \xi`. So $`d\nabla` squares to
+zero exactly when the curvature vanishes, that is, when $`\nabla` is _integrable_; then
+$`(M \otimes \bigwedge^\bullet\Omega, d\nabla)` is the de Rham complex of $`(M, \nabla)`. The
+connection $`d` on $`A` itself is integrable, and its exterior derivative is $`D`.
 
-A descending filtration `F` of `M` satisfies *Griffiths transversality* when
-`∇ (F j) ⊆ F (j - 1) ⊗ Ω`. Then the forms `F (-n) ⊗ ⋀ⁿΩ` of degree `n` form a subcomplex: `d∇`
-maps them into `F (-(n + 1)) ⊗ ⋀ⁿ⁺¹Ω`. This is the filtered de Rham complex
-`n ↦ ⋀ⁿΩ ⊗ F⁻ⁿ M` through which filtered modules with integrable connection, such as the de Rham
-realizations of filtered Frobenius modules with connection, contribute to syntomic cohomology.
+A descending filtration $`F` of $`M` satisfies _Griffiths transversality_ when
+$`\nabla (F j) \subseteq F (j - 1) \otimes \Omega`. Then the forms
+$`F(-n) \otimes \bigwedge^n\Omega` of degree $`n` form a subcomplex: $`d\nabla` maps them into
+$`F(-(n + 1)) \otimes \bigwedge^{n+1}\Omega`. This is the filtered de Rham complex
+$`n \mapsto \bigwedge^n\Omega \otimes F^{-n} M` through which filtered modules with integrable
+connection, such as the de Rham realizations of filtered Frobenius modules with connection,
+contribute to syntomic cohomology.
 
-Maps of de Rham complexes come from horizontal maps. More generally, let `g : A → B` be a ring
-homomorphism, `φ : Ω → Ω'` a `g`-semilinear map of one-forms whose induced map of forms
-`ExteriorAlgebra.semilinearMap φ` intertwines the exterior derivatives, and `f : M → N` a
-`g`-semilinear map horizontal along `φ`. Then `m ⊗ ξ ↦ f m ⊗ semilinearMap φ ξ` intertwines the
-exterior derivatives of the connections, and it carries the filtered forms `F (-n) ⊗ ⋀ⁿΩ` into
-`F' (-n) ⊗ ⋀ⁿΩ'` when `f` carries `F j` into `F' j`
-(`ExteriorAlgebra.map_semilinearMapLinear_mem_range`). For `g` a Frobenius lift this says
-that a horizontal Frobenius structure acts on the de Rham complex; for `g` the map from an algebra
-to its weak completion, that a horizontal comparison map carries algebraic forms to overconvergent
-forms.
+Maps of de Rham complexes come from horizontal maps. More generally, let $`g : A \to B` be a ring
+homomorphism, $`\varphi : \Omega \to \Omega'` a $`g`-semilinear map of one-forms whose induced map
+of forms {name}`ExteriorAlgebra.semilinearMap` φ intertwines the exterior derivatives, and
+$`f : M \to N` a $`g`-semilinear map horizontal along $`\varphi`. Then
+$`m \otimes \xi \mapsto f(m) \otimes \operatorname{semilinearMap}(\varphi)(\xi)` intertwines the
+exterior derivatives of the connections, and it carries the filtered forms
+$`F(-n) \otimes \bigwedge^n\Omega` into $`F'(-n) \otimes \bigwedge^n\Omega'` when $`f` carries
+$`F(j)` into $`F'(j)` ({name}`ExteriorAlgebra.map_semilinearMapLinear_mem_range`). For $`g` a
+Frobenius lift this says that a horizontal Frobenius structure acts on the de Rham complex; for $`g`
+the map from an algebra to its weak completion, that a horizontal comparison map carries algebraic
+forms to overconvergent forms.
 
 ## Main definitions
 
-* `TauCeti.ModuleConnection.extDeriv c hD`: the exterior derivative `d∇` of a connection `c`.
-* `TauCeti.ModuleConnection.curvature c hD`: the curvature `d∇ ∘ ∇`, an `A`-linear map.
-* `TauCeti.ModuleConnection.IsIntegrable c hD`: the curvature vanishes.
-* `TauCeti.ModuleConnection.IsGriffithsTransversal c F`: `∇ (F j) ⊆ F (j - 1) ⊗ Ω`.
+* {forward}`TauCeti.ModuleConnection.extDeriv` applied to c and hD: the exterior derivative
+  $`d\nabla` of a connection $`c`.
+* {forward}`TauCeti.ModuleConnection.curvature` applied to c and hD: the curvature
+  $`d\nabla \circ \nabla`, an $`A`-linear map.
+* {forward}`TauCeti.ModuleConnection.IsIntegrable` applied to c and hD: the curvature vanishes.
+* {forward}`TauCeti.ModuleConnection.IsGriffithsTransversal` applied to c and F:
+  $`\nabla (F j) \subseteq F (j - 1) \otimes \Omega`.
 
 ## Main results
 
-* `TauCeti.ModuleConnection.extDeriv_mulRight`: the graded Leibniz rule for `d∇`.
-* `TauCeti.ModuleConnection.extDeriv_extDeriv_tmul`: `d∇ (d∇ (m ⊗ ξ)) = K m ∧ ξ`.
-* `TauCeti.ModuleConnection.extDeriv_comp_extDeriv_eq_zero_iff`: `d∇` squares to zero if and
-  only if the connection is integrable.
-* `TauCeti.ModuleConnection.extDeriv_mem_range_lTensor_exteriorPower`: `d∇` raises the exterior
-  degree by one.
-* `TauCeti.ModuleConnection.curvature_mem_range_lTensor_exteriorPower`: the curvature takes values
-  in forms of degree two.
-* `TauCeti.ModuleConnection.extDeriv_mem_range_map_of_isGriffithsTransversal`: under Griffiths
-  transversality, the forms `F (-n) ⊗ ⋀ⁿΩ` form a subcomplex.
-* `TauCeti.ModuleConnection.IsSemilinearHorizontal.map_extDeriv`: semilinear horizontal maps
-  commute with the exterior derivatives.
-* `TauCeti.ModuleConnection.IsHorizontal.rTensor_extDeriv`: horizontal maps commute with the
-  exterior derivatives, and hence with the curvatures.
-* `TauCeti.ModuleConnection.lid_extDeriv_moduleConnection`,
-  `TauCeti.ModuleConnection.isIntegrable_moduleConnection`: the connection `d` on `A` has
-  exterior derivative `D` and is integrable.
+* {forward}`TauCeti.ModuleConnection.extDeriv_mulRight`: the graded Leibniz rule for $`d\nabla`.
+* {forward}`TauCeti.ModuleConnection.extDeriv_extDeriv_tmul`:
+  $`d\nabla (d\nabla (m \otimes \xi)) = K m \land \xi`.
+* {forward}`TauCeti.ModuleConnection.extDeriv_comp_extDeriv_eq_zero_iff`: $`d\nabla` squares to zero
+  if and only if the connection is integrable.
+* {forward}`TauCeti.ModuleConnection.extDeriv_mem_range_lTensor_exteriorPower`: $`d\nabla` raises
+  the exterior degree by one.
+* {forward}`TauCeti.ModuleConnection.curvature_mem_range_lTensor_exteriorPower`: the curvature takes
+  values in forms of degree two.
+* {forward}`TauCeti.ModuleConnection.extDeriv_mem_range_map_of_isGriffithsTransversal`: under
+  Griffiths transversality, the forms $`F(-n) \otimes \bigwedge^n\Omega` form a subcomplex.
+* {forward}`TauCeti.ModuleConnection.IsSemilinearHorizontal.map_extDeriv`: semilinear horizontal
+  maps commute with the exterior derivatives.
+* {forward}`TauCeti.ModuleConnection.IsHorizontal.rTensor_extDeriv`: horizontal maps commute with
+  the exterior derivatives, and hence with the curvatures.
+* {forward}`TauCeti.ModuleConnection.lid_extDeriv_moduleConnection`,
+  {forward}`TauCeti.ModuleConnection.isIntegrable_moduleConnection`: the connection $`d` on $`A` has
+  exterior derivative $`D` and is integrable.
 
 ## References
 
-* N. M. Katz, *Nilpotent connections and the monodromy theorem*, Publ. Math. IHÉS 39 (1970),
-  (1.0) and (1.2). <https://www.numdam.org/item/PMIHES_1970__39__175_0/>
-* M. Asakura and K. Miyatani, *Milnor K-theory, F-isocrystals and syntomic regulators*,
+* N. M. Katz, _Nilpotent connections and the monodromy theorem_, Publ. Math. IHÉS 39 (1970),
+  (1.0) and (1.2). {url}`https://www.numdam.org/item/PMIHES_1970__39__175_0/`
+* M. Asakura and K. Miyatani, _Milnor K-theory, F-isocrystals and syntomic regulators_,
   arXiv:2007.14255, Definition 2.1 and (2.2).
 -/
 
@@ -98,7 +111,8 @@ variable {R A Ω M N : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
   {d : Derivation R A Ω} {D : ExteriorAlgebra A Ω →ₗ[R] ExteriorAlgebra A Ω}
 
-/-- The value `∇m ∧ ξ + m ⊗ D ξ` of the exterior derivative of `c` on `m ⊗ ξ`. -/
+/-- The value $`\nabla m \land \xi + m \otimes D \xi` of the exterior derivative of {lean}`c` on
+$`m \otimes \xi`. -/
 private def extDerivPair (c : ModuleConnection d M)
     (D : ExteriorAlgebra A Ω →ₗ[R] ExteriorAlgebra A Ω) :
     M →+ ExteriorAlgebra A Ω →+ M ⊗[A] ExteriorAlgebra A Ω where
@@ -120,7 +134,8 @@ private theorem extDerivPair_apply (c : ModuleConnection d M) (m : M) (ξ : Exte
       (LinearMap.mulRight A ξ).lTensor M ((ExteriorAlgebra.ι A).lTensor M (c m)) + m ⊗ₜ D ξ :=
   (rfl)
 
-/-- The pairing `extDerivPair` is balanced over `A`, by the Leibniz rules of `∇` and `D`. -/
+/-- The pairing {name}`extDerivPair` is balanced over {lean}`A`, by the Leibniz rules of $`\nabla`
+and {lean}`D`. -/
 private theorem extDerivPair_smul (c : ModuleConnection d M) (hD : d.IsExtDeriv D) (a : A) (m : M)
     (ξ : ExteriorAlgebra A Ω) : extDerivPair c D (a • m) ξ = extDerivPair c D m (a • ξ) := by
   rw [extDerivPair_apply, extDerivPair_apply, LinearMap.mulRight_smul]
@@ -131,9 +146,9 @@ private theorem extDerivPair_smul (c : ModuleConnection d M) (hD : d.IsExtDeriv 
 
 /-! ### Griffiths transversality -/
 
-/-- A filtration `F` of `M`, usually descending, satisfies *Griffiths transversality* for the
-connection `c` when `∇ (F j) ⊆ F (j - 1) ⊗ Ω`: the connection of a section of `F j` is a one-form
-with coefficients in `F (j - 1)`. -/
+/-- A filtration {lean}`F` of {lean}`M`, usually descending, satisfies _Griffiths transversality_
+for the connection {lean}`c` when $`\nabla (F j) \subseteq F (j - 1) \otimes \Omega`: the connection
+of a section of $`F(j)` is a one-form with coefficients in $`F(j - 1)`. -/
 def IsGriffithsTransversal (c : ModuleConnection d M) (F : ℤ → Submodule A M) : Prop :=
   ∀ j, ∀ m ∈ F j, c m ∈ LinearMap.range ((F (j - 1)).subtype.rTensor Ω)
 
@@ -144,8 +159,8 @@ theorem isGriffithsTransversal_iff (c : ModuleConnection d M) (F : ℤ → Submo
   Iff.rfl
 
 omit [IsScalarTower R A Ω] in
-/-- Every connection is transversal to the filtration that is `M` up to `k` and `0` above `k`,
-the filtration of the twist `O(-k)` of a module with connection. -/
+/-- Every connection is transversal to the filtration that is {lean}`M` up to {lean}`k` and $`0`
+above {lean}`k`, the filtration of the twist $`O(-k)` of a module with connection. -/
 theorem isGriffithsTransversal_ite (c : ModuleConnection d M) (k : ℤ) :
     c.IsGriffithsTransversal fun j ↦ if j ≤ k then ⊤ else ⊥ := by
   intro j m hm
@@ -161,9 +176,11 @@ theorem isGriffithsTransversal_ite (c : ModuleConnection d M) (k : ℤ) :
 
 variable [Module R M] [IsScalarTower R A M]
 
-/-- The *exterior derivative* `d∇ : M ⊗ ⋀Ω → M ⊗ ⋀Ω` of a connection `∇` with respect to an
-exterior derivative `D` extending `d`, determined by `d∇ (m ⊗ ξ) = ∇m ∧ ξ + m ⊗ D ξ`
-(`TauCeti.ModuleConnection.extDeriv_tmul`). It is `R`-linear but not `A`-linear. -/
+/-- The _exterior derivative_ $`d\nabla : M \otimes \bigwedge\Omega \to M \otimes \bigwedge\Omega`
+of a connection $`\nabla` with respect to an exterior derivative {lean}`D` extending {lean}`d`,
+determined by $`d\nabla (m \otimes \xi) = \nabla m \land \xi + m \otimes D \xi`
+({forward}`TauCeti.ModuleConnection.extDeriv_tmul`). It is {lean}`R`-linear but not
+{lean}`A`-linear. -/
 def extDeriv (c : ModuleConnection d M) (hD : d.IsExtDeriv D) :
     M ⊗[A] ExteriorAlgebra A Ω →ₗ[R] M ⊗[A] ExteriorAlgebra A Ω where
   toFun := liftAddHom (extDerivPair c D) fun a m ξ ↦ extDerivPair_smul c hD a m ξ
@@ -175,7 +192,8 @@ def extDeriv (c : ModuleConnection d M) (hD : d.IsExtDeriv D) :
         c.map_smul_of_tower, LinearMap.map_smul_of_tower]
     | add x y hx hy => simp only [smul_add, map_add, hx, hy]
 
-/-- The exterior derivative of a connection on `m ⊗ ξ` is `∇m ∧ ξ + m ⊗ D ξ`. -/
+/-- The exterior derivative of a connection on $`m \otimes \xi` is
+$`\nabla m \land \xi + m \otimes D \xi`. -/
 @[simp]
 theorem extDeriv_tmul (c : ModuleConnection d M) (hD : d.IsExtDeriv D) (m : M)
     (ξ : ExteriorAlgebra A Ω) :
@@ -189,8 +207,9 @@ theorem extDeriv_tmul_one (c : ModuleConnection d M) (hD : d.IsExtDeriv D) (m : 
   rw [extDeriv_tmul, hD.map_one_eq_zero, tmul_zero, add_zero, LinearMap.mulRight_one,
     LinearMap.lTensor_id, LinearMap.id_apply]
 
-/-- **The graded Leibniz rule** for the exterior derivative of a connection:
-`d∇ (x ∧ ξ) = d∇ x ∧ ξ + (-1) ^ |x| x ∧ D ξ`, the sign given by the grade involution. -/
+/-- *The graded Leibniz rule* for the exterior derivative of a connection:
+$`d\nabla(x \land \xi) = d\nabla(x) \land \xi + (-1)^{|x|} x \land D\xi`, the sign given by the
+grade involution. -/
 theorem extDeriv_mulRight (c : ModuleConnection d M) (hD : d.IsExtDeriv D)
     (x : M ⊗[A] ExteriorAlgebra A Ω) (ξ : ExteriorAlgebra A Ω) :
     c.extDeriv hD ((LinearMap.mulRight A ξ).lTensor M x) =
@@ -205,7 +224,8 @@ theorem extDeriv_mulRight (c : ModuleConnection d M) (hD : d.IsExtDeriv D)
     abel
   | add x y hx hy => simp only [map_add, hx, hy]; abel
 
-/-- The Leibniz rule for multiplication by a function: `d∇ (a • x) = a • d∇ x + (-1) ^ |x| x ∧ da`.
+/-- The Leibniz rule for multiplication by a function:
+$`d\nabla(a \cdot x) = a \cdot d\nabla(x) + (-1)^{|x|} x \land da`.
 -/
 theorem extDeriv_smul (c : ModuleConnection d M) (hD : d.IsExtDeriv D) (a : A)
     (x : M ⊗[A] ExteriorAlgebra A Ω) :
@@ -220,8 +240,9 @@ theorem extDeriv_smul (c : ModuleConnection d M) (hD : d.IsExtDeriv D) (a : A)
       LinearMap.smul_apply, LinearMap.id_apply]
   rw [h, extDeriv_mulRight, hD.map_algebraMap_eq_ι, ← h]
 
-/-- The *curvature* `K = d∇ ∘ ∇ : M → M ⊗ ⋀Ω` of a connection, which takes values in forms of
-degree two. Unlike `∇` and `d∇`, it is `A`-linear. -/
+/-- The _curvature_ $`K = d\nabla \circ \nabla : M \to M \otimes \bigwedge\Omega` of a connection,
+which takes values in forms of degree two. Unlike $`\nabla` and $`d\nabla`, it is {lean}`A`-linear.
+-/
 def curvature (c : ModuleConnection d M) (hD : d.IsExtDeriv D) :
     M →ₗ[A] M ⊗[A] ExteriorAlgebra A Ω where
   toFun m := c.extDeriv hD ((ExteriorAlgebra.ι A).lTensor M (c m))
@@ -237,13 +258,14 @@ theorem curvature_apply (c : ModuleConnection d M) (hD : d.IsExtDeriv D) (m : M)
     c.curvature hD m = c.extDeriv hD ((ExteriorAlgebra.ι A).lTensor M (c m)) :=
   (rfl)
 
-/-- The curvature of a connection is `d∇ ∘ d∇` on sections: `K m = d∇ (d∇ (m ⊗ 1))`. -/
+/-- The curvature of a connection is $`d\nabla \circ d\nabla` on sections:
+$`K m = d\nabla (d\nabla (m \otimes 1))`. -/
 theorem curvature_eq_extDeriv_extDeriv_tmul_one (c : ModuleConnection d M) (hD : d.IsExtDeriv D)
     (m : M) : c.curvature hD m = c.extDeriv hD (c.extDeriv hD (m ⊗ₜ 1)) := by
   rw [extDeriv_tmul_one, curvature_apply]
 
-/-- **The square of the exterior derivative of a connection is its curvature**:
-`d∇ (d∇ (m ⊗ ξ)) = K m ∧ ξ`. -/
+/-- *The square of the exterior derivative of a connection is its curvature*:
+$`d\nabla (d\nabla (m \otimes \xi)) = K m \land \xi`. -/
 theorem extDeriv_extDeriv_tmul (c : ModuleConnection d M) (hD : d.IsExtDeriv D) (m : M)
     (ξ : ExteriorAlgebra A Ω) :
     c.extDeriv hD (c.extDeriv hD (m ⊗ₜ ξ)) =
@@ -253,7 +275,7 @@ theorem extDeriv_extDeriv_tmul (c : ModuleConnection d M) (hD : d.IsExtDeriv D) 
     curvature_apply]
   abel
 
-/-- A connection is *integrable* when its curvature vanishes. -/
+/-- A connection is _integrable_ when its curvature vanishes. -/
 def IsIntegrable (c : ModuleConnection d M) (hD : d.IsExtDeriv D) : Prop :=
   c.curvature hD = 0
 
@@ -261,8 +283,9 @@ theorem isIntegrable_iff (c : ModuleConnection d M) (hD : d.IsExtDeriv D) :
     c.IsIntegrable hD ↔ ∀ m, c.curvature hD m = 0 := by
   simp only [IsIntegrable, LinearMap.ext_iff, LinearMap.zero_apply]
 
-/-- **The exterior derivative of a connection squares to zero exactly when the connection is
-integrable.** Then `(M ⊗ ⋀•Ω, d∇)` is the de Rham complex of `(M, ∇)`. -/
+/-- *The exterior derivative of a connection squares to zero exactly when the connection is
+integrable.* Then $`(M \otimes \bigwedge^\bullet\Omega, d\nabla)` is the de Rham complex of
+$`(M, \nabla)`. -/
 theorem extDeriv_comp_extDeriv_eq_zero_iff (c : ModuleConnection d M) (hD : d.IsExtDeriv D) :
     c.extDeriv hD ∘ₗ c.extDeriv hD = 0 ↔ c.IsIntegrable hD := by
   refine ⟨fun h ↦ LinearMap.ext fun m ↦ ?_, fun h ↦ LinearMap.ext fun x ↦ ?_⟩
@@ -283,7 +306,7 @@ theorem IsIntegrable.extDeriv_extDeriv {c : ModuleConnection d M} {hD : d.IsExtD
 /-! ### Exterior degree and the filtered de Rham complex -/
 
 /-- The exterior derivative of a connection raises the exterior degree by one: it maps the image
-of `M ⊗ ⋀ⁿΩ` into the image of `M ⊗ ⋀ⁿ⁺¹Ω`. -/
+of $`M \otimes \bigwedge^n\Omega` into the image of $`M \otimes \bigwedge^{n+1}\Omega`. -/
 theorem extDeriv_mem_range_lTensor_exteriorPower (c : ModuleConnection d M) (hD : d.IsExtDeriv D)
     {n : ℕ} {x : M ⊗[A] ExteriorAlgebra A Ω}
     (hx : x ∈ LinearMap.range ((⋀[A]^n Ω).subtype.lTensor M)) :
@@ -307,9 +330,9 @@ theorem curvature_mem_range_lTensor_exteriorPower (c : ModuleConnection d M) (hD
     exact ⟨m ⊗ₜ ⟨_, ExteriorAlgebra.ι_mem_exteriorPower_one ω⟩, by simp⟩
   | add z z' hz hz' => simpa only [map_add] using add_mem hz hz'
 
-/-- **The filtered de Rham complex**: if `F` is a descending filtration satisfying Griffiths
-transversality, the exterior derivative maps the forms `F (-n) ⊗ ⋀ⁿΩ` of degree `n` into the forms
-`F (-(n + 1)) ⊗ ⋀ⁿ⁺¹Ω` of degree `n + 1`. -/
+/-- *The filtered de Rham complex*: if {lean}`F` is a descending filtration satisfying Griffiths
+transversality, the exterior derivative maps the forms $`F(-n) \otimes \bigwedge^n\Omega` of degree
+{lean}`n` into the forms $`F(-(n + 1)) \otimes \bigwedge^{n+1}\Omega` of degree $`n + 1`. -/
 theorem extDeriv_mem_range_map_of_isGriffithsTransversal (c : ModuleConnection d M)
     (hD : d.IsExtDeriv D) {F : ℤ → Submodule A M} (hF : Antitone F)
     (hc : c.IsGriffithsTransversal F) {n : ℕ} {x : M ⊗[A] ExteriorAlgebra A Ω}
@@ -335,12 +358,13 @@ variable {S B Ω' Q : Type*} [CommRing S] [CommRing B] [Algebra S B]
   [AddCommGroup Q] [Module B Q] [Module S Q] [IsScalarTower S B Q]
   {d' : Derivation S B Ω'} {D' : ExteriorAlgebra B Ω' →ₗ[S] ExteriorAlgebra B Ω'} {g : A →+* B}
 
-/-- **Semilinear horizontal maps commute with the exterior derivatives.** Let `f : M → Q` be
-horizontal along a `g`-semilinear map of one-forms `φ`, and suppose that the induced map of forms
-`ExteriorAlgebra.semilinearMap φ` intertwines the exterior derivatives `D` and `D'` (see
-`Derivation.IsExtDeriv.apply_semilinearMap`). Then `m ⊗ ξ ↦ f m ⊗ semilinearMap φ ξ` intertwines
-`d∇` and `d∇'`. Applied to a Frobenius structure, semilinear over a Frobenius lift, this makes
-the Frobenius a map of de Rham complexes. -/
+/-- *Semilinear horizontal maps commute with the exterior derivatives.* Let $`f : M \to Q` be
+horizontal along a {lean}`g`-semilinear map of one-forms {lean}`φ`, and suppose that the induced map
+of forms {lean}`ExteriorAlgebra.semilinearMap φ` intertwines the exterior derivatives {lean}`D` and
+{lean}`D'` (see {name}`Derivation.IsExtDeriv.apply_semilinearMap`). Then
+$`m \otimes \xi \mapsto f(m) \otimes \operatorname{semilinearMap}(\varphi)(\xi)` intertwines
+$`d\nabla` and $`d\nabla'`. Applied to a Frobenius structure, semilinear over a Frobenius lift, this
+makes the Frobenius a map of de Rham complexes. -/
 theorem IsSemilinearHorizontal.map_extDeriv {c : ModuleConnection d M}
     {c' : ModuleConnection d' Q} {φ : Ω →ₛₗ[g] Ω'} {f : M →ₛₗ[g] Q}
     (hf : c.IsSemilinearHorizontal c' φ f) (hD : d.IsExtDeriv D) (hD' : d'.IsExtDeriv D')
@@ -378,9 +402,10 @@ theorem IsHorizontal.rTensor_curvature {c : ModuleConnection d M} {c' : ModuleCo
   rw [curvature_apply, hf.rTensor_extDeriv, curvature_apply, (isHorizontal_iff c c' f).mp hf m,
     LinearMap.lTensor_rTensor_comm]
 
-/-! ### The connection `d` on `A` -/
+/-! ### The connection $`d` on $`A` -/
 
-/-- Under `A ⊗ ⋀Ω ≃ ⋀Ω`, the exterior derivative of the connection `d` on `A` is `D`. -/
+/-- Under $`A \otimes \bigwedge\Omega \simeq \bigwedge\Omega`, the exterior derivative of the
+connection {lean}`d` on {lean}`A` is {lean}`D`. -/
 theorem lid_extDeriv_moduleConnection (hD : d.IsExtDeriv D) (x : A ⊗[A] ExteriorAlgebra A Ω) :
     TensorProduct.lid A (ExteriorAlgebra A Ω) (d.moduleConnection.extDeriv hD x) =
       D (TensorProduct.lid A (ExteriorAlgebra A Ω) x) := by
@@ -388,7 +413,7 @@ theorem lid_extDeriv_moduleConnection (hD : d.IsExtDeriv D) (x : A ⊗[A] Exteri
   | tmul a ξ => simp [hD.leibniz_smul]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- The connection `d` on `A` is integrable. -/
+/-- The connection {lean}`d` on {lean}`A` is integrable. -/
 theorem isIntegrable_moduleConnection (hD : d.IsExtDeriv D) :
     d.moduleConnection.IsIntegrable hD := by
   rw [isIntegrable_iff]

@@ -8,31 +8,38 @@ module
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.LocalInner
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.Residue
 import TauCeti.MeasureTheory.Group.OpenSubgroup.FiniteQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local inner products of residue lifts
 
-For a nonzero ideal `N` whose prime divisors lie in `S`, this file computes integrals and local
-inner products above `S` of lifts `TauCeti.integralBoxResidueLift S N Ψ` of functions `Ψ` on the
-residues `(Ô / N Ô)^ι`. For an additively left-invariant measure finite on compact sets, the
-integral of a lift is the mean of `Ψ` times the mass of the integral lattice `Ô^ι`: the lift
-vanishes off `integralBox S`, and on `Ô^ι` it factors through the componentwise reduction modulo
-`N Ô`, so `MeasureTheory.card_smul_setIntegral_eq_measureReal_smul_sum` applies.
+For a nonzero ideal $`N` whose prime divisors lie in $`S`, this file computes integrals and local
+inner products above $`S` of lifts $`\operatorname{integralBoxResidueLift}(S, N, \Psi)` of functions
+$`\Psi` on the residues $`(\hat{O} / N \hat{O})^\iota`. For an additively left-invariant measure
+finite on compact sets, the integral of a lift is the mean of $`\Psi` times the mass of the integral
+lattice $`\hat{O}^\iota`: the lift vanishes off $`\operatorname{integralBox}(S)`, and on
+$`\hat{O}^\iota` it factors through the componentwise reduction modulo $`N \hat{O}`, so
+{name}`MeasureTheory.card_smul_setIntegral_eq_measureReal_smul_sum` applies.
 
 ## Main results
 
-* `TauCeti.setIntegral_integralBoxResidueLift`: the integral of a lift over the vectors integral
-  outside `S` is the mean of `Ψ` over the residues, times the mass of `Ô^ι`.
-* `TauCeti.localInner_integralBoxResidueLift`: the local inner product of two lifts is the mean of
-  `conj Ψ * Ψ'` over the residues, times the mass of `Ô^ι`.
+* {forward}`TauCeti.setIntegral_integralBoxResidueLift`: the integral of a lift over the vectors
+  integral outside $`S` is the mean of $`\Psi` over the residues, times the mass of
+  $`\hat{O}^\iota`.
+* {forward}`TauCeti.localInner_integralBoxResidueLift`: the local inner product of two lifts is the
+  mean of $`\operatorname{conj}(\Psi) \cdot \Psi'` over the residues, times the mass of
+  $`\hat{O}^\iota`.
 
 ## References
 
-The inner product formula is adapted from `New.Modulus.localInner_liftFn` in
-[`grh/src/Lib/Weil/DualPair/Defs.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/Defs.lean)
+The inner product formula is adapted from the source's lemma on local inner products of lifted
+functions in
+[grh/src/Lib/Weil/DualPair/Defs.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/Defs.lean)
 of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
-PBC). The source reduces through a fixed map `Ô → 𝒪_E / 𝔪`; here the residues are taken in
-`Ô / 𝔪 Ô` directly.
+PBC). The source reduces through a fixed map $`\hat{O} \to \mathcal{O}_E / \mathfrak{m}`; here the
+residues are taken in $`\hat{O} / \mathfrak{m} \hat{O}` directly.
 -/
 
 public noncomputable section
@@ -49,10 +56,10 @@ variable [MeasurableSpace (ι → FiniteAdeleRing R K)]
   [BorelSpace (ι → FiniteAdeleRing R K)]
   [∀ v : HeightOneSpectrum R, CompactSpace (v.adicCompletionIntegers K)]
 
-/-- Let every place dividing the nonzero ideal `N` lie in `S`, and let the residues modulo `N Ô`
-be finite in number. For an additively left-invariant measure finite on compact sets, the
-integral of the lift of `F` over the vectors integral outside `S` is the mean of `F` over the
-residues, times the mass of the integral lattice `Ô^ι`. -/
+/-- Let every place dividing the nonzero ideal {lean}`N` lie in {lean}`S`, and let the residues
+modulo $`N \hat{O}` be finite in number. For an additively left-invariant measure finite on compact
+sets, the integral of the lift of {lean}`F` over the vectors integral outside {lean}`S` is the mean
+of {lean}`F` over the residues, times the mass of the integral lattice $`\hat{O}^\iota`. -/
 theorem setIntegral_integralBoxResidueLift {S : Set (HeightOneSpectrum R)} {N : Ideal R}
     (hN : N ≠ ⊥) (hS : ∀ v : HeightOneSpectrum R, N ≤ v.asIdeal → v ∈ S)
     [Fintype (ι → integralAdeles R K ⧸ completedIdeal K N)]
@@ -90,12 +97,14 @@ theorem setIntegral_integralBoxResidueLift {S : Set (HeightOneSpectrum R)} {N : 
           funext fun i ↦ Ideal.Quotient.mk_out (b i)⟩)
       hπc (hπ F), Complex.real_smul]
 
-/-- **Inner products of lifts.** Let every place dividing the nonzero ideal `N` lie in `S`, and
-let the residues modulo `N Ô` be finite in number. For an additively left-invariant measure
-finite on compact sets, the local inner product above `S` of the lifts of `Ψ` and `Ψ'` is the
-mean of `conj Ψ * Ψ'` over the residues, times the mass of the integral lattice `Ô^ι`; for Haar
-measure giving `Ô^ι` mass one, it is `#((Ô / N Ô)^ι)⁻¹ * ∑ b, conj (Ψ b) * Ψ' b`. Here
-`Ô / N Ô ≅ R / N` (`FiniteAdeleRing.quotientEquivQuotientCompletedIdeal`). -/
+/-- *Inner products of lifts.* Let every place dividing the nonzero ideal {lean}`N` lie in
+{lean}`S`, and let the residues modulo $`N \hat{O}` be finite in number. For an additively
+left-invariant measure finite on compact sets, the local inner product above {lean}`S` of the lifts
+of {lean}`Ψ` and {lean}`Ψ'` is the mean of {lean}`conj Ψ * Ψ'` over the residues, times the mass of
+the integral lattice $`\hat{O}^\iota`; for Haar measure giving $`\hat{O}^\iota` mass one, it is
+$`\#((\hat{O} / N \hat{O})^\iota)^{-1} \cdot \sum_b \operatorname{conj}(\Psi(b)) \cdot \Psi'(b)`.
+Here $`\hat{O} / N \hat{O}` is isomorphic to $`R / N`
+({name}`FiniteAdeleRing.quotientEquivQuotientCompletedIdeal`). -/
 theorem localInner_integralBoxResidueLift {S : Set (HeightOneSpectrum R)} {N : Ideal R}
     (hN : N ≠ ⊥) (hS : ∀ v : HeightOneSpectrum R, N ≤ v.asIdeal → v ∈ S)
     [Fintype (ι → integralAdeles R K ⧸ completedIdeal K N)]

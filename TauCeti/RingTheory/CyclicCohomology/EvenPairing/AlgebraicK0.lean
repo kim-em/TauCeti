@@ -8,48 +8,54 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.LinearAlgebra.Matrix.Idempotent.Basic
 public import TauCeti.RingTheory.CyclicCohomology.EvenPairing.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The even pairing on algebraic `K₀`
+# The even pairing on algebraic $`K_0`
 
-Let `A` be a unital algebra over a field `R` of characteristic zero and `M` an `R`-module.
-Algebraic `K₀(A)` is the Grothendieck group `K₀(proj A)` of finitely generated projective left
-`A`-modules, `TauCeti.ExactK0 (TauCeti.finiteProjectiveModulesExactStructure A)`: the group
-completion of the isomorphism classes under direct sum. This file shows that Connes' even pairing
-of idempotent matrices with cyclic cohomology descends to a homomorphism
+Let $`A` be a unital algebra over a field $`R` of characteristic zero and $`M` an $`R`-module.
+Algebraic $`K_0(A)` is the Grothendieck group $`K_0(\operatorname{proj}(A))` of finitely generated
+projective left $`A`-modules, {name}`TauCeti.ExactK0` of
+{name}`TauCeti.finiteProjectiveModulesExactStructure` $`A`: the group completion of the isomorphism
+classes under direct sum. This file shows that Connes' even pairing of idempotent matrices with
+cyclic cohomology descends to a homomorphism
 
-```text
+```
 K₀(proj A) → Hom_R(HC²ᵐ(A; M), M),   [A^ι e] ↦ (c ↦ ⟨[e], c⟩).
 ```
 
-Here an idempotent matrix `e : Matrix ι ι A` acts on row vectors by `v ↦ v ᵥ* e`, and its image
-`A^ι e` is a finitely generated projective left module. Conversely, every finitely generated
-projective module `P` is a direct summand `s ∘ i = id` of some `A^ι`, and is isomorphic to the image
-of the idempotent matrix of `i ∘ s`.
+Here an idempotent matrix {forward_lean}`(e : Matrix ι ι A)` acts on row vectors by $`v \mapsto v e`
+(via {name}`Matrix.vecMul`), and its image $`A^{\iota} e` is a finitely generated projective left
+module. Conversely, every finitely generated projective module $`P` is a direct summand
+$`s \circ i = id` of some $`A^{\iota}`, and is isomorphic to the image of the idempotent matrix of
+$`i \circ s`.
 
 The pairing is well defined because two idempotent matrices with isomorphic images factor as
-`e = a * b` and `f = b * a` through the matrices of the isomorphism and its inverse, so they have
-the same pairing by `TauCeti.cyclicCohomology.evenPairing_matrixExtension_eq_of_mul_eq`. It is
-additive because a split short exact sequence of projectives presents its middle term by the
-block-diagonal sum of idempotents presenting the outer terms, and the even pairing is additive on
-block sums.
+$`e = a \cdot b` and $`f = b \cdot a` through the matrices of the isomorphism and its inverse, so
+they have the same pairing by
+{name}`TauCeti.cyclicCohomology.evenPairing_matrixExtension_eq_of_mul_eq`. It is additive because a
+split short exact sequence of projectives presents its middle term by the block-diagonal sum of
+idempotents presenting the outer terms, and the even pairing is additive on block sums.
 
 ## Main definitions
 
-* `TauCeti.cyclicCohomology.evenPairingK0`: the even pairing
-  `K₀(proj A) →+ (HC²ᵐ(A; M) →ₗ[R] M)`.
+* {forward}`TauCeti.cyclicCohomology.evenPairingK0`: the even pairing an additive group homomorphism
+  from $`K_0(\operatorname{proj}(A))` to the $`R`-linear maps from $`HC^{2m}(A; M)` to $`M`.
 
 ## Main results
 
-* `TauCeti.cyclicCohomology.evenPairingK0_of_linearEquiv_range`: the class of a finitely generated
-  projective module isomorphic to the image `A^ι e` of an idempotent matrix `e` pairs with a cyclic
-  cohomology class `c` as Connes' pairing `⟨[e], c⟩` of `e` with `c`.
+* {forward}`TauCeti.cyclicCohomology.evenPairingK0_of_linearEquiv_range`: the class of a finitely
+  generated projective module isomorphic to the image $`A^{\iota} e` of an idempotent matrix $`e`
+  pairs with a cyclic cohomology class $`c` as Connes' pairing $`\langle[e], c\rangle` of $`e` with
+  $`c`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §3.
-* J.-L. Loday, *Cyclic Homology*, §8.3.
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, Chapter 1, for projective modules as
+* A. Connes, _Noncommutative Geometry_, Chapter III, §3.
+* J.-L. Loday, _Cyclic Homology_, §8.3.
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, Chapter 1, for projective modules as
   images of idempotent matrices.
 -/
 
@@ -72,7 +78,7 @@ section Presentation
 
 variable {P Q : Type*} [AddCommGroup P] [Module A P] [AddCommGroup Q] [Module A Q]
 
-/-- The pairing of the idempotent attached to a direct summand `s ∘ i = id` of `A^ι`. -/
+/-- The pairing of the idempotent attached to a direct summand $`s \circ i = id` of $`A^{\iota}`. -/
 private def summandPairing {ι : Type*} [Fintype ι] [DecidableEq ι] {s : (ι → A) →ₗ[A] P}
     {i : P →ₗ[A] ι → A} (h : s ∘ₗ i = LinearMap.id) (m : ℕ) :
     cyclicCohomology R A M (2 * m) →ₗ[R] M :=
@@ -97,7 +103,7 @@ private theorem summandPairing_eq_of_linearEquiv {ι κ : Type*} [Fintype ι] [D
 end Presentation
 
 /-- The pairing of a finitely generated projective module, computed from a chosen presentation as
-a direct summand of some `A^n`. -/
+a direct summand of some $`A^n`. -/
 private def objPairing (m : ℕ) (X : (finiteProjectiveModules A).FullSubcategory) :
     cyclicCohomology R A M (2 * m) →ₗ[R] M :=
   summandPairing (Module.Finite.exists_comp_eq_id_of_projective A
@@ -110,7 +116,7 @@ private theorem objPairing_eq {X : (finiteProjectiveModules A).FullSubcategory} 
   summandPairing_eq_of_linearEquiv _ h θ m
 
 /-- The pairing of finitely generated projective modules is additive on split short exact
-sequences, which are all the conflations of `finiteProjectiveModulesExactStructure A`. -/
+sequences, which are all the conflations of {lean}`finiteProjectiveModulesExactStructure A`. -/
 private theorem objPairing_conflation (m : ℕ)
     {S : ShortComplex (finiteProjectiveModules A).FullSubcategory}
     (hS : (finiteProjectiveModulesExactStructure A).Conflation S) :
@@ -133,10 +139,10 @@ private theorem objPairing_conflation (m : ℕ)
   simp only [hblock]
 
 variable (R M) in
-/-- **Connes' even pairing on algebraic `K₀`.** The class of a finitely generated projective
-module isomorphic to the image `A^ι e` of an idempotent matrix `e` is sent to the pairing
-`c ↦ ⟨[e], c⟩` of `e` with cyclic cohomology classes of degree `2m`; see
-`TauCeti.cyclicCohomology.evenPairingK0_of_linearEquiv_range`. -/
+/-- *Connes' even pairing on algebraic $`K_0`.* The class of a finitely generated projective
+module isomorphic to the image $`A^{\iota} e` of an idempotent matrix $`e` is sent to the pairing
+$`c \mapsto \langle[e], c\rangle` of $`e` with cyclic cohomology classes of degree $`2m`; see
+{forward}`TauCeti.cyclicCohomology.evenPairingK0_of_linearEquiv_range`. -/
 def evenPairingK0 (m : ℕ) :
     ExactK0.{u} (finiteProjectiveModulesExactStructure A) →+
       (cyclicCohomology R A M (2 * m) →ₗ[R] M) :=
@@ -146,10 +152,11 @@ private theorem evenPairingK0_of (m : ℕ) (X : (finiteProjectiveModules A).Full
     evenPairingK0 R M m (ExactK0.of X) = objPairing m X :=
   ExactK0.lift_of.{u} _ X
 
-/-- **Connes' even pairing on algebraic `K₀` is computed by idempotent matrices.** If a finitely
-generated projective module `P` is isomorphic to the image `A^ι e` of an idempotent matrix `e`,
-acting on row vectors, then `[P]` pairs with a cyclic cohomology class `c` of degree `2m` as
-`⟨[e], c⟩ = (m!)⁻¹ (φ#Tr)(e, …, e)` for any cocycle `φ` representing `c`. -/
+/-- *Connes' even pairing on algebraic $`K_0` is computed by idempotent matrices.* If a finitely
+generated projective module {lean}`P` is isomorphic to the image $`A^{\iota} e` of an idempotent
+matrix {lean}`e`, acting on row vectors, then $`[P]` pairs with a cyclic cohomology class $`c` of
+degree $`2m` as $`\langle [e], c \rangle = (m!)^{-1} (\varphi \# \operatorname{Tr})(e, \ldots, e)`
+for any cocycle $`\varphi` representing $`c`. -/
 theorem evenPairingK0_of_linearEquiv_range {ι : Type*} [Fintype ι] [DecidableEq ι]
     {e : Matrix ι ι A} (he : IsIdempotentElem e) (P : (finiteProjectiveModules A).FullSubcategory)
     (θ : P.obj ≃ₗ[A] LinearMap.range e.vecMulLinear) (m : ℕ) :

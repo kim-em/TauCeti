@@ -8,53 +8,57 @@ module
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import TauCeti.Data.Nat.Choose.Dvd
 public import TauCeti.RingTheory.DeltaRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# δ-structures on square-zero extensions by `ZMod p`
+# δ-structures on square-zero extensions by {forward_lean}`ZMod p`
 
-Let `B` be a `δ`-ring with a ring homomorphism `B →+* ZMod p` (the `algebraMap` of an
-`Algebra B (ZMod p)` instance), which makes `ZMod p` a `B`-module. The square-zero extension also
-needs the opposite action `Module Bᵐᵒᵖ (ZMod p)`; it is assumed separately, with
-`IsCentralScalar B (ZMod p)` making it agree with the `B`-module structure. For each
-`c : ZMod p`, the square-zero extension `B ⊕ ZMod p ε` carries the `δ`-structure
+Let $`B` be a $`\delta`-ring with a ring homomorphism from $`B` to {forward_lean}`ZMod p` (the {name}`algebraMap` of an
+{name}`Algebra` $`B` {forward_lean}`ZMod p` instance), which makes {forward_lean}`ZMod p` a $`B`-module. The square-zero
+extension also needs the opposite action `Module Bᵐᵒᵖ (ZMod p)`; it is assumed separately, with
+{name}`IsCentralScalar` $`B` {forward_lean}`ZMod p` making it agree with the $`B`-module structure. For each {forward_lean}`(c : ZMod p)`,
+the square-zero extension $`B \oplus \operatorname{ZMod}(p)\,\varepsilon` carries the $`\delta`-structure
 
-`δ (a, b) = (δ a, (c - ā ^ (p - 1)) * b)`,
+$`\delta(a, b) = (\delta(a), (c - \bar{a}^{p - 1}) \cdot b)`,
 
-where `ā` is the image of `a` under `B →+* ZMod p`. Its Frobenius `(a, b) ↦ (φ a, 0)` does not
-depend on `c`, while distinct parameters give distinct `δ`-structures. This explicit family
-illustrates the phenomenon noted in Bhatt and Scholze, *Prisms and prismatic cohomology*,
-Remark 2.2: on a ring with `p`-torsion the Frobenius lift does not determine the `δ`-structure,
-and a ring homomorphism commuting with the Frobenius lifts need not commute with `δ`. For
-`B = ℤ` this ring has characteristic zero.
+where {forward_lean}`ā` is the image of $`a` under from $`B` to {forward_lean}`ZMod p`. Its Frobenius
+$`(a, b) \mapsto (\varphi a, 0)` does not depend on $`c`, while distinct parameters give distinct
+$`\delta`-structures. This explicit family illustrates the phenomenon noted in Bhatt and Scholze,
+_Prisms and prismatic cohomology_, Remark 2.2: on a ring with $`p`-torsion the Frobenius lift does
+not determine the $`\delta`-structure, and a ring homomorphism commuting with the Frobenius lifts
+need not commute with $`\delta`. For $`B = \mathbb{Z}` this ring has characteristic zero.
 
 The computation rests on the second coordinate of the addition correction on any commutative
-square-zero extension `R ⊕ M`:
-`(addCorrection p x y).snd` is
-`(a ^ (p - 1) - (a + c) ^ (p - 1)) • b + (c ^ (p - 1) - (a + c) ^ (p - 1)) • d`
-for `x = (a, b)` and `y = (c, d)` (`TrivSqZeroExt.snd_addCorrection`).
+square-zero extension $`R \oplus M`:
+{name}`TrivSqZeroExt.snd` of {name (full := TauCeti.DeltaRing.addCorrection)}`addCorrection` applied to $`p`, $`x`, $`y` is
+$`(a^{p - 1} - (a + c)^{p - 1}) \cdot b + (c^{p - 1} - (a + c)^{p - 1}) \cdot d`
+for $`x = (a, b)` and $`y = (c, d)` ({forward}`TrivSqZeroExt.snd_addCorrection`).
 
 ## Main definitions
 
-* `TauCeti.DeltaRing.trivSqZeroExt`: the `δ`-structure on `TrivSqZeroExt B (ZMod p)` with
-  parameter `c : ZMod p`.
+* {forward}`TauCeti.DeltaRing.trivSqZeroExt`: the $`\delta`-structure on
+  {forward_lean}`TrivSqZeroExt B (ZMod p)` with parameter {forward_lean}`(c : ZMod p)`.
 
 ## Main results
 
-* `TrivSqZeroExt.snd_addCorrection`: the second coordinate of the addition correction on a
+* {forward}`TrivSqZeroExt.snd_addCorrection`: the second coordinate of the addition correction on a
   square-zero extension.
-* `TauCeti.DeltaRing.frobenius_trivSqZeroExt`: the Frobenius of `trivSqZeroExt c` is
-  `(a, b) ↦ (φ a, 0)`, independently of `c`.
-* `TauCeti.DeltaRing.isDeltaMap_inlHom_trivSqZeroExt`, `isDeltaMap_fstHom_trivSqZeroExt`: the
-  inclusion of `B` and the projection to `B` are `δ`-maps.
-* `TauCeti.DeltaRing.trivSqZeroExt_injective`: distinct parameters give distinct
-  `δ`-structures.
-* `TauCeti.DeltaRing.not_isDeltaMap_id_trivSqZeroExt`: for distinct parameters, the identity
-  ring homomorphism is not a `δ`-map, although it commutes with the Frobenius lifts
-  (`frobenius_trivSqZeroExt_eq`).
+* {forward}`TauCeti.DeltaRing.frobenius_trivSqZeroExt`: the Frobenius of {forward}`TauCeti.DeltaRing.trivSqZeroExt` $`c` is
+  $`(a, b) \mapsto (\varphi a, 0)`, independently of $`c`.
+* {forward}`TauCeti.DeltaRing.isDeltaMap_inlHom_trivSqZeroExt`,
+  {forward (full := TauCeti.DeltaRing.isDeltaMap_fstHom_trivSqZeroExt)}`isDeltaMap_fstHom_trivSqZeroExt`:
+  the inclusion of $`B` and the projection to $`B` are $`\delta`-maps.
+* {forward}`TauCeti.DeltaRing.trivSqZeroExt_injective`: distinct parameters give distinct
+  $`\delta`-structures.
+* {forward}`TauCeti.DeltaRing.not_isDeltaMap_id_trivSqZeroExt`: for distinct parameters, the
+  identity ring homomorphism is not a $`\delta`-map, although it commutes with the Frobenius lifts
+  ({forward (full := TauCeti.DeltaRing.frobenius_trivSqZeroExt_eq)}`frobenius_trivSqZeroExt_eq`).
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Definition 2.1, Remarks 2.2 and 2.3, Example 2.6.
 -/
 
@@ -75,9 +79,9 @@ theorem fst_addCorrection (x y : TrivSqZeroExt R M) :
   map_addCorrection (p := p) (fstHom R R M) x y
 
 /-- On a commutative square-zero extension, the second coordinate of the addition correction of
-`x = (a, b)` and `y = (c, d)` is
-`(a ^ (p - 1) - (a + c) ^ (p - 1)) • b + (c ^ (p - 1) - (a + c) ^ (p - 1)) • d`
-(Bhatt and Scholze, *Prisms and prismatic cohomology*, Definition 2.1). -/
+$`x = (a, b)` and $`y = (c, d)` is
+$`(a^{p - 1} - (a + c)^{p - 1}) \cdot b + (c^{p - 1} - (a + c)^{p - 1}) \cdot d`
+(Bhatt and Scholze, _Prisms and prismatic cohomology_, Definition 2.1). -/
 @[simp]
 theorem snd_addCorrection [hp : Fact p.Prime] (x y : TrivSqZeroExt R M) :
     (addCorrection p x y).snd =
@@ -112,12 +116,13 @@ variable [hp : Fact p.Prime] {B : Type*} [CommRing B] [DeltaRing p B] [Algebra B
   [Module Bᵐᵒᵖ (ZMod p)] [IsCentralScalar B (ZMod p)]
 
 variable (B) in
-/-- The `δ`-structure `δ (a, b) = (δ a, (c - ā ^ (p - 1)) * b)` on the square-zero extension
-`B ⊕ ZMod p ε`, where `ā` is the image of `a` under `algebraMap B (ZMod p)`. Its Frobenius
-`(a, b) ↦ (φ a, 0)` does not depend on `c` (`frobenius_trivSqZeroExt`), but distinct `c` give
-distinct structures (`trivSqZeroExt_injective`). This family is an explicit example of the
-phenomenon noted in Bhatt and Scholze, *Prisms and prismatic cohomology*, Remark 2.2: with
-`p`-torsion, the Frobenius lift does not determine the `δ`-structure. -/
+/-- The $`\delta`-structure $`\delta(a, b) = (\delta(a), (c - \bar{a}^{p - 1}) \cdot b)` on the square-zero extension
+$`B \oplus \operatorname{ZMod}(p)\,\varepsilon`, where {forward_lean}`ā` is the image of $`a` under {lean}`algebraMap B (ZMod p)`.
+Its Frobenius $`(a, b) \mapsto (\varphi a, 0)` does not depend on {lean}`c`
+({forward}`frobenius_trivSqZeroExt`), but distinct {lean}`c` give distinct structures
+({forward}`trivSqZeroExt_injective`). This family is an explicit example of the phenomenon noted in
+Bhatt and Scholze, _Prisms and prismatic cohomology_, Remark 2.2: with {lean}`p`-torsion, the
+Frobenius lift does not determine the $`\delta`-structure. -/
 @[instance_reducible]
 def trivSqZeroExt (c : ZMod p) : DeltaRing p (TrivSqZeroExt B (ZMod p)) where
   delta x := inl (delta p x.fst) + inr ((c - algebraMap B (ZMod p) x.fst ^ (p - 1)) * x.snd)
@@ -148,27 +153,28 @@ def trivSqZeroExt (c : ZMod p) : DeltaRing p (TrivSqZeroExt B (ZMod p)) where
         (-(c - a ^ (p - 1)) * x.snd) * hb + (-(b ^ (p - 1)) * y.snd) * ha' +
         (-(a ^ (p - 1)) * x.snd) * hb'
 
-/-- The `δ`-operation of `trivSqZeroExt B c`. -/
+/-- The $`\delta`-operation of {lean}`trivSqZeroExt B c`. -/
 theorem delta_trivSqZeroExt (c : ZMod p) (x : TrivSqZeroExt B (ZMod p)) :
     @delta p _ _ (trivSqZeroExt B c) x =
       inl (delta p x.fst) + inr ((c - algebraMap B (ZMod p) x.fst ^ (p - 1)) * x.snd) :=
   (rfl)
 
-/-- The first coordinate of `δ x` for `trivSqZeroExt B c` is `δ x.fst`. -/
+/-- The first coordinate of $`\delta x` for {lean}`trivSqZeroExt B c` is $`\delta` of {lean}`x.fst`. -/
 @[simp]
 theorem fst_delta_trivSqZeroExt (c : ZMod p) (x : TrivSqZeroExt B (ZMod p)) :
     (@delta p _ _ (trivSqZeroExt B c) x).fst = delta p x.fst := by
   simp [delta_trivSqZeroExt]
 
-/-- The second coordinate of `δ x` for `trivSqZeroExt B c` is `(c - ā ^ (p - 1)) * x.snd`, where
-`ā` is the image of `x.fst` in `ZMod p`. -/
+/-- The second coordinate of $`\delta x` for {lean}`trivSqZeroExt B c` is
+$`(c - \bar{a}^{p - 1})` times {lean}`x.snd`, where {forward_lean}`ā` is the image of {lean}`x.fst` in
+{lean}`ZMod p`. -/
 @[simp]
 theorem snd_delta_trivSqZeroExt (c : ZMod p) (x : TrivSqZeroExt B (ZMod p)) :
     (@delta p _ _ (trivSqZeroExt B c) x).snd =
       (c - algebraMap B (ZMod p) x.fst ^ (p - 1)) * x.snd := by
   simp [delta_trivSqZeroExt]
 
-/-- `δ ε = c ε` for `trivSqZeroExt B c`, where `ε = inr 1`. -/
+/-- $`\delta \varepsilon = c \varepsilon` for {lean}`trivSqZeroExt B c`, where $`\varepsilon` is {lean}`(inr 1 : TrivSqZeroExt B (ZMod p))`. -/
 @[simp]
 theorem delta_trivSqZeroExt_inr_one (c : ZMod p) :
     @delta p _ _ (trivSqZeroExt B c) (inr 1) = inr c := by
@@ -176,7 +182,8 @@ theorem delta_trivSqZeroExt_inr_one (c : ZMod p) :
   · simp
   · simp [zero_pow (Nat.sub_ne_zero_of_lt (Nat.Prime.one_lt hp.out))]
 
-/-- The Frobenius of `trivSqZeroExt B c` is `(a, b) ↦ (φ a, 0)`, independently of `c`. -/
+/-- The Frobenius of {lean}`trivSqZeroExt B c` is $`(a, b) \mapsto (\varphi a, 0)`, independently of
+{lean}`c`. -/
 @[simp]
 theorem frobenius_trivSqZeroExt (c : ZMod p) (x : TrivSqZeroExt B (ZMod p)) :
     @frobenius p _ _ _ (trivSqZeroExt B c) x = inl (frobenius p B x.fst) := by
@@ -184,14 +191,14 @@ theorem frobenius_trivSqZeroExt (c : ZMod p) (x : TrivSqZeroExt B (ZMod p)) :
   · simp [frobenius_apply]
   · simp [frobenius_apply, snd_pow, Algebra.smul_def]
 
-/-- The inclusion `B →+* B ⊕ ZMod p ε` is a `δ`-map for `trivSqZeroExt B c`. -/
+/-- The inclusion from $`B` to $`B \oplus \operatorname{ZMod}(p)\,\varepsilon` is a $`\delta`-map for {lean}`trivSqZeroExt B c`. -/
 theorem isDeltaMap_inlHom_trivSqZeroExt (c : ZMod p) :
     @IsDeltaMap p B _ (TrivSqZeroExt B (ZMod p)) _ _ (trivSqZeroExt B c)
       (inlHom B (ZMod p)) := by
   let := trivSqZeroExt B c
   exact ⟨fun a => by ext <;> simp⟩
 
-/-- The projection `B ⊕ ZMod p ε →+* B` is a `δ`-map for `trivSqZeroExt B c`. -/
+/-- The projection from $`B \oplus \operatorname{ZMod}(p)\,\varepsilon` to $`B` is a $`\delta`-map for {lean}`trivSqZeroExt B c`. -/
 theorem isDeltaMap_fstHom_trivSqZeroExt (c : ZMod p) :
     @IsDeltaMap p (TrivSqZeroExt B (ZMod p)) _ B _ (trivSqZeroExt B c) _
       (fstHom B B (ZMod p)).toRingHom := by
@@ -199,23 +206,24 @@ theorem isDeltaMap_fstHom_trivSqZeroExt (c : ZMod p) :
   exact ⟨fun x => by simp⟩
 
 variable (B) in
-/-- Distinct parameters give distinct `δ`-structures on `B ⊕ ZMod p ε`: they differ on `ε`. -/
+/-- Distinct parameters give distinct $`\delta`-structures on $`B \oplus \operatorname{ZMod}(p)\,\varepsilon`: they differ on
+$`\varepsilon`. -/
 theorem trivSqZeroExt_injective : Function.Injective (trivSqZeroExt (p := p) B) := by
   intro c c' h
   have h' := delta_trivSqZeroExt_inr_one (B := B) c
   rw [h, delta_trivSqZeroExt_inr_one] at h'
   exact inr_injective h'.symm
 
-/-- The Frobenius lifts of `trivSqZeroExt B c` and `trivSqZeroExt B c'` agree, so the identity of
-`B ⊕ ZMod p ε` intertwines them. -/
+/-- The Frobenius lifts of {lean}`trivSqZeroExt B c` and {lean}`trivSqZeroExt B c'` agree, so the
+identity of $`B \oplus \operatorname{ZMod}(p)\,\varepsilon` intertwines them. -/
 theorem frobenius_trivSqZeroExt_eq (c c' : ZMod p) :
     @frobenius p _ _ _ (trivSqZeroExt B c) = @frobenius p _ _ _ (trivSqZeroExt B c') :=
   RingHom.ext fun x => by simp
 
-/-- For distinct parameters `c` and `c'`, the identity of `B ⊕ ZMod p ε` is not a `δ`-map from
-`trivSqZeroExt B c` to `trivSqZeroExt B c'`, although it intertwines their Frobenius lifts
-(`frobenius_trivSqZeroExt_eq`). This illustrates Bhatt and Scholze, *Prisms and prismatic
-cohomology*, Remark 2.2. -/
+/-- For distinct parameters {lean}`c` and {lean}`c'`, the identity of $`B \oplus \operatorname{ZMod}(p)\,\varepsilon` is not a
+$`\delta`-map from {lean}`trivSqZeroExt B c` to {lean}`trivSqZeroExt B c'`, although it intertwines
+their Frobenius lifts ({name}`frobenius_trivSqZeroExt_eq`). This illustrates Bhatt and Scholze,
+*Prisms and prismatic cohomology*, Remark 2.2. -/
 theorem not_isDeltaMap_id_trivSqZeroExt {c c' : ZMod p} (h : c ≠ c') :
     ¬ @IsDeltaMap p _ _ (TrivSqZeroExt B (ZMod p)) _ (trivSqZeroExt B c) (trivSqZeroExt B c')
       (RingHom.id _) := fun hd => by

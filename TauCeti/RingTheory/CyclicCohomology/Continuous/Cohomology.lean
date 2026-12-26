@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cyclic cohomology with its quotient topology
@@ -23,18 +26,20 @@ coefficient space is Hausdorff and scalar multiplication on the algebra is conti
 We do not close the space of coboundaries or assume that cohomology is Hausdorff.
 
 The class map is an open quotient map. Its continuous linear universal property is
-`continuousCyclicCohomology.desc`, and `continuousCyclicCohomology.homologyEquiv`
-identifies this explicit quotient with the cohomology of the native cyclic cochain
-complex. In degree zero, the class map identifies cohomology with the continuous
-traces. No local convexity or completeness assumption is needed for these constructions.
-For Hausdorff coefficients, `continuousCyclicCohomology.t2Space_iff` shows that cohomology is
-Hausdorff exactly when the continuous coboundaries are closed.
+{forward (full := TauCeti.continuousCyclicCohomology.desc)}`continuousCyclicCohomology.desc`, and
+{forward (full := TauCeti.continuousCyclicCohomology.homologyEquiv)}`continuousCyclicCohomology.homologyEquiv`
+identifies this explicit quotient with the cohomology of the native cyclic cochain complex. In
+degree zero, the class map identifies cohomology with the continuous traces. No local convexity or
+completeness assumption is needed for these constructions. For Hausdorff coefficients,
+{forward (full := TauCeti.continuousCyclicCohomology.t2Space_iff)}`continuousCyclicCohomology.t2Space_iff`
+shows that cohomology is Hausdorff exactly when the continuous coboundaries are closed.
 
 Forgetting continuity sends continuous cocycles to cocycles and continuous coboundaries to
 coboundaries, so it induces the comparison map
-`continuousCyclicCohomology.toCyclicCohomology` to algebraic cyclic cohomology. This map need
-not be injective or surjective. Continuous homomorphisms of nonunital algebras pull continuous
-cyclic cohomology back by continuous linear maps (`continuousCyclicCohomology.map`),
+{forward (full := TauCeti.continuousCyclicCohomology.toCyclicCohomology)}`continuousCyclicCohomology.toCyclicCohomology`
+to algebraic cyclic cohomology. This map need not be injective or surjective. Continuous
+homomorphisms of nonunital algebras pull continuous cyclic cohomology back by continuous linear maps
+({forward (full := TauCeti.continuousCyclicCohomology.map)}`continuousCyclicCohomology.map`),
 functorially and compatibly with the comparison map.
 
 The underlying complex is also defined for nonunital algebras; its cohomology is not
@@ -43,14 +48,14 @@ forced-unitization construction is needed instead.
 
 ## References
 
-* A. Connes, *Noncommutative differential geometry*, Publ. Math. IHÉS 62 (1985), Part II,
+* A. Connes, _Noncommutative differential geometry_, Publ. Math. IHÉS 62 (1985), Part II,
   §§1–2.
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §2.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §2.1.
 
-The topology and quotient maps use Mathlib's `ContinuousMultilinearMap` and
-`Submodule.mkQL`. The comparison with categorical cohomology uses
-`HomologicalComplex.moduleCatCohomologyClassOfIso`.
+The topology and quotient maps use Mathlib's {name}`ContinuousMultilinearMap` and
+{name}`Submodule.mkQL`. The comparison with categorical cohomology uses
+{name}`HomologicalComplex.moduleCatCohomologyClassOfIso`.
 -/
 
 public section
@@ -266,9 +271,10 @@ variable (𝕜 A M : Type*) [NormedField 𝕜] [Ring A] [Algebra 𝕜 A]
   [TopologicalSpace A] [ContinuousMul A] [AddCommGroup M] [Module 𝕜 M]
   [TopologicalSpace M] [IsTopologicalAddGroup M] [ContinuousConstSMul 𝕜 M]
 
-/-- Continuous cyclic cohomology of a unital topological algebra, with the quotient topology
-on cocycles modulo actual coboundaries. This is the `M`-valued theory `HCⁿ(A; M)`;
-for `𝕜 = M = ℂ` it is Connes' continuous `HCⁿ(A)`. -/
+/-- Continuous cyclic cohomology of a unital topological algebra, with the quotient topology on
+cocycles modulo actual coboundaries. This is the {lean}`M`-valued theory
+$`\operatorname{HC}^n(A; M)`; for $`\mathbb{k} = M = \mathbb{C}` it is Connes' continuous
+$`\operatorname{HC}^n(A)`. -/
 abbrev continuousCyclicCohomology (n : ℕ) :=
   (continuousCyclicCocycles 𝕜 A M n) ⧸
     (continuousCyclicCoboundaries 𝕜 A M n).comap (continuousCyclicCocycles 𝕜 A M n).subtype
@@ -424,7 +430,7 @@ theorem zeroEquiv_symm_mk (φ : continuousCyclicCocycles 𝕜 A M 0) :
 
 variable [ContinuousSMul 𝕜 A] [T2Space M]
 
-/-- For Hausdorff `M`, continuous cyclic cohomology is Hausdorff exactly when the continuous
+/-- For Hausdorff {lean}`M`, continuous cyclic cohomology is Hausdorff exactly when the continuous
 cyclic coboundaries are closed in the continuous cyclic cochains. -/
 theorem t2Space_iff (n : ℕ) :
     T2Space (continuousCyclicCohomology 𝕜 A M n) ↔
@@ -514,8 +520,9 @@ theorem map_comp (f : A →ₙₐ[𝕜] B) (hf : Continuous f) (g : B →ₙₐ[
       ⟨(f : A →ₗ[𝕜] B), hf⟩ ⟨(g : B →ₗ[𝕜] C), hg⟩ n) φ.val))
 
 variable (𝕜 A M) in
-/-- The comparison map `HCⁿ_cont(A; M) → HCⁿ(A; M)` from continuous to algebraic cyclic
-cohomology, induced by forgetting continuity of cocycles. -/
+/-- The comparison map
+$`\operatorname{HC}^n_{\operatorname{cont}}(A; M) \to \operatorname{HC}^n(A; M)` from continuous to
+algebraic cyclic cohomology, induced by forgetting continuity of cocycles. -/
 def toCyclicCohomology (n : ℕ) :
     continuousCyclicCohomology 𝕜 A M n →ₗ[𝕜] cyclicCohomology 𝕜 A M n :=
   Submodule.liftQ _ (cyclicCohomology.mk 𝕜 A M n ∘ₗ

@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Basic
 public import TauCeti.RingTheory.Dagger.IntegralWashnitzer.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak completions of polynomial algebras
 
@@ -18,8 +20,8 @@ polynomial case used to present weak completions of finitely generated algebras.
 
 ## References
 
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, §2, (2.1)–(2.2).
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, §2.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, §2, (2.1)–(2.2).
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, §2.
 -/
 
 public section

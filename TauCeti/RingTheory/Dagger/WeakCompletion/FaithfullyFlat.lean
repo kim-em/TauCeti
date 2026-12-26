@@ -9,44 +9,51 @@ public import TauCeti.RingTheory.AdicCompletion.Flat.Basic
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Completion
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Noetherian
 import TauCeti.RingTheory.Dagger.WeakCompletion.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful flatness of the adic completion over the weak completion
 
-Let `O` be a commutative ring, `π : O`, and `S` a finitely generated `O`-algebra whose weak
-completion `S†` is noetherian (for instance, when `O` is the noetherian valuation unit ball `K°`
-of a complete ultrametric field `K` and `0 < ‖π‖ < 1`). Then the canonical inclusion `S† → S^∧`
-into the `π`-adic completion is faithfully flat.
+Let $`O` be a commutative ring, $`\pi : O`, and $`S` a finitely generated $`O`-algebra whose weak
+completion $`S^\dagger` is noetherian (for instance, when $`O` is the noetherian valuation unit ball
+$`K^\circ` of a complete ultrametric field $`K` and $`0 < \|\pi\| < 1`). Then the canonical
+inclusion $`S^\dagger \to S^\wedge` into the $`\pi`-adic completion is faithfully flat.
 
 The proof combines three ingredients:
-1. The `π`-adic completion of `S†` is isomorphic to `S^∧` as an `S†`-algebra
-   (`adicCompletionEquiv`), without any noetherian hypothesis.
-2. Because `S†` is noetherian, its `π`-adic completion is flat over `S†`.
-3. Because `π` lies in the Jacobson radical of `S†` (`algebraMap_mem_jacobson`), flatness upgrades
-   to faithful flatness (`AdicCompletion.faithfullyFlat_of_le_jacobson`).
+1. The $`\pi`-adic completion of $`S^\dagger` is isomorphic to $`S^\wedge` as an
+   $`S^\dagger`-algebra
+   ({name (full := TauCeti.Dagger.weakCompletion.adicCompletionEquiv)}`adicCompletionEquiv`),
+   without any noetherian hypothesis.
+2. Because $`S^\dagger` is noetherian, its $`\pi`-adic completion is flat over $`S^\dagger`.
+3. Because $`\pi` lies in the Jacobson radical of $`S^\dagger`
+   ({name (full := TauCeti.Dagger.weakCompletion.algebraMap_mem_jacobson)}`algebraMap_mem_jacobson`),
+   flatness upgrades to faithful flatness ({name}`AdicCompletion.faithfullyFlat_of_le_jacobson`).
 
-As an immediate consequence, flatness of `S†` over `O` is equivalent to flatness of `S^∧` over `O`,
-and when `O` is noetherian, flatness of `S` over `O` implies flatness of `S†` over `O`.
+As an immediate consequence, flatness of $`S^\dagger` over $`O` is equivalent to flatness of
+$`S^\wedge` over $`O`, and when $`O` is noetherian, flatness of $`S` over $`O` implies flatness of
+$`S^\dagger` over $`O`.
 
 ## Main results
 
-* `TauCeti.Dagger.weakCompletion.faithfullyFlat_piAdicCompletion`: `S^∧` is faithfully flat over
-  `S†` whenever `S†` is noetherian.
-* `TauCeti.Dagger.weakCompletion.flat_iff_flat_piAdicCompletion`: when `S†` is noetherian, `S†` is
-  flat over `O` iff `S^∧` is flat over `O`.
-* `TauCeti.Dagger.weakCompletion.flat_of_flat`: if `O` and `S†` are noetherian and `S` is flat
-  over `O`, then `S†` is flat over `O`.
-* `TauCeti.Dagger.weakCompletion.faithfullyFlat_piAdicCompletion_unitClosedBall` and
-  `TauCeti.Dagger.weakCompletion.flat_of_flat_unitClosedBall`: specializations over the noetherian
-  valuation unit ball `K°` of a complete ultrametric field `K` for `π ∈ K°` with
-  `0 < ‖(π : K)‖ < 1`.
+* {forward}`TauCeti.Dagger.weakCompletion.faithfullyFlat_piAdicCompletion`: $`S^\wedge` is
+  faithfully flat over $`S^\dagger` whenever $`S^\dagger` is noetherian.
+* {forward}`TauCeti.Dagger.weakCompletion.flat_iff_flat_piAdicCompletion`: when $`S^\dagger` is
+  noetherian, $`S^\dagger` is flat over $`O` iff $`S^\wedge` is flat over $`O`.
+* {forward}`TauCeti.Dagger.weakCompletion.flat_of_flat`: if $`O` and $`S^\dagger` are noetherian and
+  $`S` is flat over $`O`, then $`S^\dagger` is flat over $`O`.
+* {forward}`TauCeti.Dagger.weakCompletion.faithfullyFlat_piAdicCompletion_unitClosedBall` and
+  {forward}`TauCeti.Dagger.weakCompletion.flat_of_flat_unitClosedBall`: specializations over the
+  noetherian valuation unit ball $`K^\circ` of a complete ultrametric field $`K` for
+  $`\pi \in K^\circ` with $`0 < \|(\pi : K)\| < 1`.
 
 ## References
 
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968), §2, Theorem 2.2.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23 (1986),
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968), §2, Theorem 2.2.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23 (1986),
   §2, (2.1.3).
-* H. Matsumura, *Commutative Ring Theory*, Theorem 8.14 (faithful flatness of adic completion
+* H. Matsumura, _Commutative Ring Theory_, Theorem 8.14 (faithful flatness of adic completion
   along an ideal in the Jacobson radical).
 -/
 
@@ -59,8 +66,8 @@ section General
 variable {O : Type*} [CommRing O] (π : O) (S : Type*) [CommRing S] [Algebra O S]
   [Algebra.FiniteType O S]
 
-/-- When the weak completion `S†` is noetherian, the ambient `π`-adic completion `S^∧` is
-faithfully flat over `S†`. -/
+/-- When the weak completion $`S^\dagger` is noetherian, the ambient {lean}`π`-adic completion
+$`S^\wedge` is faithfully flat over $`S^\dagger`. -/
 instance faithfullyFlat_piAdicCompletion [IsNoetherianRing (weakCompletion π S)] :
     Module.FaithfullyFlat (weakCompletion π S) (piAdicCompletion π S) := by
   have : Module.FaithfullyFlat (weakCompletion π S) (piAdicCompletion π (weakCompletion π S)) :=
@@ -68,13 +75,14 @@ instance faithfullyFlat_piAdicCompletion [IsNoetherianRing (weakCompletion π S)
   exact Module.FaithfullyFlat.of_linearEquiv (weakCompletion π S)
     (piAdicCompletion π (weakCompletion π S)) (adicCompletionEquiv π S).symm.toLinearEquiv
 
-/-- When `S†` is noetherian, flatness of `S†` over `O` is equivalent to flatness of the `π`-adic
-completion `S^∧` over `O`. -/
+/-- When $`S^\dagger` is noetherian, flatness of $`S^\dagger` over {lean}`O` is equivalent to
+flatness of the {lean}`π`-adic completion $`S^\wedge` over {lean}`O`. -/
 theorem flat_iff_flat_piAdicCompletion [IsNoetherianRing (weakCompletion π S)] :
     Module.Flat O (weakCompletion π S) ↔ Module.Flat O (piAdicCompletion π S) :=
   Module.Flat.iff_of_faithfullyFlat O (weakCompletion π S) (piAdicCompletion π S)
 
-/-- If both `O` and `S†` are noetherian and `S` is flat over `O`, then `S†` is flat over `O`. -/
+/-- If both {lean}`O` and $`S^\dagger` are noetherian and {lean}`S` is flat over {lean}`O`, then
+$`S^\dagger` is flat over {lean}`O`. -/
 theorem flat_of_flat [IsNoetherianRing O] [IsNoetherianRing (weakCompletion π S)]
     [Module.Flat O S] : Module.Flat O (weakCompletion π S) := by
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing O S
@@ -91,18 +99,19 @@ variable {K S : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 local notation "O" => Subring.unitClosedBall K
 
-/-- Over the noetherian valuation unit ball `K°` of a complete ultrametric field `K` with `π ∈ K°`
-satisfying `0 < ‖(π : K)‖ < 1`, the `π`-adic completion `S^∧` of any finitely generated
-`K°`-algebra `S` is faithfully flat over its weak completion `S†`. -/
+/-- Over the noetherian valuation unit ball $`K^\circ` of a complete ultrametric field {lean}`K`
+with $`\pi \in K^\circ` satisfying $`0 < \|(\pi : K)\| < 1`, the {lean}`π`-adic completion
+$`S^\wedge` of any finitely generated $`K^\circ`-algebra {lean}`S` is faithfully flat over its weak
+completion $`S^\dagger`. -/
 theorem faithfullyFlat_piAdicCompletion_unitClosedBall [IsNoetherianRing O] {π : O}
     (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) :
     Module.FaithfullyFlat (weakCompletion π S) (piAdicCompletion π S) := by
   have := isNoetherianRing (S := S) hπ hπ1
   infer_instance
 
-/-- Over the noetherian valuation unit ball `K°` of a complete ultrametric field `K` with `π ∈ K°`
-satisfying `0 < ‖(π : K)‖ < 1`, the `π`-adic weak completion `S†` of a flat finitely generated
-`K°`-algebra `S` is flat over `K°`. -/
+/-- Over the noetherian valuation unit ball $`K^\circ` of a complete ultrametric field {lean}`K`
+with $`\pi \in K^\circ` satisfying $`0 < \|(\pi : K)\| < 1`, the {lean}`π`-adic weak completion
+$`S^\dagger` of a flat finitely generated $`K^\circ`-algebra {lean}`S` is flat over $`K^\circ`. -/
 theorem flat_of_flat_unitClosedBall [IsNoetherianRing O] [Module.Flat O S] {π : O}
     (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) :
     Module.Flat O (weakCompletion π S) := by

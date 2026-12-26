@@ -13,65 +13,76 @@ public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 import Mathlib.Algebra.MvPolynomial.Variables
 import TauCeti.RingTheory.MvPolynomial.Flat
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Free `δ`-rings
+# Free $`\delta`-rings
 
-Fix a prime `p` and a type `S`. The free `δ`-ring on `S` is the polynomial ring
-`ℤ[x_{s,n} | s ∈ S, n ∈ ℕ]` with `δ x_{s,n} = x_{s,n+1}`. Its Frobenius sends `x_{s,n}` to
-`x_{s,n} ^ p + p * x_{s,n+1}`; since `p` is a nonzerodivisor on this polynomial ring and this
-endomorphism lifts the `p`-th power map modulo `p`, it determines the `δ`-structure
-(`TauCeti.DeltaRing.ofFrobeniusLift`).
+Fix a prime $`p` and a type $`S`. The free $`\delta`-ring on $`S` is the polynomial ring
+$`\mathbb{Z}[x_{s,n} | s \in S, n \in \mathbb{N}]` with $`\delta x_{s,n} = x_{s,n+1}`. Its Frobenius
+sends $`x_{s,n}` to $`x_{s,n}^p + p \cdot x_{s,n+1}`; since $`p` is a nonzerodivisor on this
+polynomial ring and this endomorphism lifts the $`p`-th power map modulo $`p`, it determines the
+$`\delta`-structure ({name}`TauCeti.DeltaRing.ofFrobeniusLift`).
 
-The ring is free on `S` among `δ`-rings: for every `δ`-ring `B`, `δ`-maps
-`FreeDeltaRing p S → B` correspond to functions `S → B`, by restriction to the generators
-`x_{s,0}`. The `δ`-map attached to `f : S → B` sends `x_{s,n}` to `δ^[n] (f s)`. For nonempty
-`S`, the polynomial ring `ℤ[x_{s,0} | s ∈ S]` is strictly smaller: `x_{s,1} = δ x_{s,0}` is not
-a polynomial in the `x_{t,0}`. No hypothesis on `B` is needed: it may have `p`-torsion or be the
+The ring is free on $`S` among $`\delta`-rings: for every $`\delta`-ring $`B`, $`\delta`-maps
+{forward_lean (ns := TauCeti.DeltaRing.IsPerfect)}`FreeDeltaRing p S → B` correspond to functions
+$`S \to B`, by restriction to the generators $`x_{s,0}`. The $`\delta`-map attached to
+$`f : S \to B` sends $`x_{s,n}` to $`\delta^n (f s)`. For nonempty $`S`, the polynomial ring
+$`\mathbb{Z}[x_{s,0} | s \in S]` is strictly smaller: $`x_{s,1} = \delta x_{s,0}` is not a
+polynomial in the $`x_{t,0}`. No hypothesis on $`B` is needed: it may have $`p`-torsion or be the
 zero ring.
 
-The free `δ`-ring is a type synonym for `MvPolynomial (S × ℕ) ℤ` rather than an instance on that
-ring, which carries other natural `δ`-structures, such as the one with `δ x = 0` on every
-variable, coming from viewing it as the monoid algebra of its monomials (cf.
-`TauCeti.DeltaRing.monoidAlgebra`, via `Multiplicative`). The identification with the
-polynomial ring is `TauCeti.FreeDeltaRing.equivMvPolynomial`.
+The free $`\delta`-ring is a type synonym for {forward_lean}`MvPolynomial (S × ℕ) ℤ` rather than an
+instance on that ring, which carries other natural $`\delta`-structures, such as the one with
+$`\delta x = 0` on every variable, coming from viewing it as the monoid algebra of its monomials
+(cf.
+{name (scope := "TauCeti.RingTheory.DeltaRing.MonoidAlgebra")}`TauCeti.DeltaRing.monoidAlgebra`, via
+{name}`Multiplicative`). The identification with the polynomial ring is
+{forward}`TauCeti.FreeDeltaRing.equivMvPolynomial`.
 
-The Frobenius of the free `δ`-ring is faithfully flat. Any finitely many elements involve only the
-variables `x_u` with `u` in a finite set `T`, on which the Frobenius is `x_u ↦ x_u ^ p + p * x_{u'}`
-with `u' = (u.1, u.2 + 1)`. Substituting `x_u ^ p + p * x_{u'}` for a single variable `x_u` is
-faithfully flat, being the structure map of the free algebra `R[T] ⧸ (T ^ p + p * x_{u'} - x_u)`
-over `R = ℤ[x_{s,n}]`; performing these substitutions in decreasing order of `u.2`, the variables
-`x_{u'}` are still untouched at each step. Faithful flatness of the Frobenius then follows from
-`RingHom.FaithfullyFlat.of_forall_finite_exists_restrict`.
+The Frobenius of the free $`\delta`-ring is faithfully flat. Any finitely many elements involve only
+the variables $`x_u` with $`u` in a finite set $`T`, on which the Frobenius is
+$`x_u \mapsto x_u^p + p \cdot x_{u'}` with $`u' = (u_1, u_2 + 1)`. Substituting
+$`x_u^p + p \cdot x_{u'}` for a single variable $`x_u` is faithfully flat, being the structure map
+of the free algebra $`R[T] / (T^p + p \cdot x_{u'} - x_u)` over $`R = \mathbb{Z}[x_{s,n}]`;
+performing these substitutions in decreasing order of $`u_2`, the variables $`x_{u'}` are still
+untouched at each step. Faithful flatness of the Frobenius then follows from
+{name}`RingHom.FaithfullyFlat.of_forall_finite_exists_restrict`.
 
 ## Main definitions
 
-* `TauCeti.FreeDeltaRing p S`: the free `δ`-ring on `S`, with generators
-  `TauCeti.FreeDeltaRing.X s n` standing for `x_{s,n}`.
-* `TauCeti.FreeDeltaRing.equivMvPolynomial`: its identification with `MvPolynomial (S × ℕ) ℤ`.
-* `TauCeti.FreeDeltaRing.lift`: the universal property, `(S → B) ≃` the `δ`-maps
-  `FreeDeltaRing p S → B`.
+* {forward_lean}`TauCeti.FreeDeltaRing p S`: the free $`\delta`-ring on $`S`, with generators
+  {forward_lean}`TauCeti.FreeDeltaRing.X s n` standing for $`x_{s,n}`.
+* {forward}`TauCeti.FreeDeltaRing.equivMvPolynomial`: its identification with
+  {forward_lean}`MvPolynomial (S × ℕ) ℤ`.
+* {forward}`TauCeti.FreeDeltaRing.lift`: the universal property, $`(S \to B) \simeq` the
+  $`\delta`-maps {forward_lean (ns := TauCeti.DeltaRing.IsPerfect)}`FreeDeltaRing p S → B`.
 
 ## Main results
 
-* `TauCeti.FreeDeltaRing.delta_X`: `δ x_{s,n} = x_{s,n+1}`.
-* `TauCeti.FreeDeltaRing.frobenius_X`: `φ x_{s,n} = x_{s,n} ^ p + p * x_{s,n+1}`.
-* `TauCeti.FreeDeltaRing.lift_apply_X`: the `δ`-map attached to `f` sends `x_{s,n}` to
-  `δ^[n] (f s)`.
-* `TauCeti.FreeDeltaRing.isDeltaMap_ext`: `δ`-maps out of `FreeDeltaRing p S` agreeing on every
-  `x_{s,0}` are equal.
-* `TauCeti.FreeDeltaRing.faithfullyFlat_frobenius`: the Frobenius of the free `δ`-ring is
-  faithfully flat, and in particular injective (`TauCeti.FreeDeltaRing.frobenius_injective`).
-* `TauCeti.DeltaRing.delta_frobenius`, `TauCeti.DeltaRing.isDeltaMap_frobenius`: in every
-  `δ`-ring the Frobenius lift commutes with `δ`. On the free `δ`-ring, where `p` is a
-  nonzerodivisor, this follows from `p δ (φ x) = φ (φ x) - (φ x) ^ p = p φ (δ x)`, and the general
-  case is its image under a `δ`-map out of the free `δ`-ring on one generator.
-* `TauCeti.DeltaRing.IsPerfect.isDeltaMap_frobeniusEquiv_symm`: in a perfect `δ`-ring the inverse
-  of the Frobenius lift is a `δ`-map.
+* {forward}`TauCeti.FreeDeltaRing.delta_X`: $`\delta x_{s,n} = x_{s,n+1}`.
+* {forward}`TauCeti.FreeDeltaRing.frobenius_X`: $`\varphi(x_{s,n}) = x_{s,n}^p + p \cdot x_{s,n+1}`.
+* {forward}`TauCeti.FreeDeltaRing.lift_apply_X`: the $`\delta`-map attached to $`f` sends $`x_{s,n}`
+  to $`\delta^n (f s)`.
+* {forward}`TauCeti.FreeDeltaRing.isDeltaMap_ext`: $`\delta`-maps out of
+  {forward_lean (ns := TauCeti.DeltaRing.IsPerfect)}`FreeDeltaRing p S` agreeing on every $`x_{s,0}`
+  are equal.
+* {forward}`TauCeti.FreeDeltaRing.faithfullyFlat_frobenius`: the Frobenius of the free
+  $`\delta`-ring is faithfully flat, and in particular injective
+  ({forward}`TauCeti.FreeDeltaRing.frobenius_injective`).
+* {forward}`TauCeti.DeltaRing.delta_frobenius`, {forward}`TauCeti.DeltaRing.isDeltaMap_frobenius`:
+  in every $`\delta`-ring the Frobenius lift commutes with $`\delta`. On the free $`\delta`-ring,
+  where $`p` is a nonzerodivisor, this follows from
+  $`p \delta (\varphi x) = \varphi (\varphi x) - (\varphi x)^p = p \varphi (\delta x)`, and the
+  general case is its image under a $`\delta`-map out of the free $`\delta`-ring on one generator.
+* {forward}`TauCeti.DeltaRing.IsPerfect.isDeltaMap_frobeniusEquiv_symm`: in a perfect $`\delta`-ring
+  the inverse of the Frobenius lift is a $`\delta`-map.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Lemma 2.11 and its proof.
 -/
 
@@ -81,9 +92,10 @@ namespace TauCeti
 
 open DeltaRing
 
-/-- The free `δ`-ring on a type `S` for the prime `p`: the polynomial ring
-`ℤ[x_{s,n} | s ∈ S, n ∈ ℕ]` with `δ x_{s,n} = x_{s,n+1}` (Bhatt and Scholze, *Prisms and
-prismatic cohomology*, Lemma 2.11). The ring does not depend on `p`, but its `δ`-structure does. -/
+/-- The free $`\delta`-ring on a type {lean}`S` for the prime $`p`: the polynomial ring
+$`\mathbb{Z}[x_{s,n} | s \in S, n \in \mathbb{N}]` with $`\delta x_{s,n} = x_{s,n+1}` (Bhatt and
+Scholze, *Prisms and prismatic cohomology*, Lemma 2.11). The ring does not depend on $`p`, but its
+$`\delta`-structure does. -/
 def FreeDeltaRing (_p : ℕ) (S : Type*) : Type _ :=
   MvPolynomial (S × ℕ) ℤ
 
@@ -100,31 +112,33 @@ instance instIsDomain : IsDomain (FreeDeltaRing p S) :=
 instance instCharZero : CharZero (FreeDeltaRing p S) :=
   inferInstanceAs (CharZero (MvPolynomial (S × ℕ) ℤ))
 
-/-- The free `δ`-ring on `S` is the polynomial ring `ℤ[x_{s,n} | s ∈ S, n ∈ ℕ]`. -/
+/-- The free $`\delta`-ring on {lean}`S` is the polynomial ring
+$`\mathbb{Z}[x_{s,n} | s \in S, n \in \mathbb{N}]`. -/
 noncomputable def equivMvPolynomial : FreeDeltaRing p S ≃+* MvPolynomial (S × ℕ) ℤ :=
   RingEquiv.refl _
 
 variable {p S}
 
-/-- The generator `x_{s,n}` of the free `δ`-ring, equal to `δ^[n] x_{s,0}`
-(`delta_iterate_X`). -/
+/-- The generator $`x_{s,n}` of the free $`\delta`-ring, equal to $`\delta^n x_{s,0}`
+({forward}`delta_iterate_X`). -/
 noncomputable def X (s : S) (n : ℕ) : FreeDeltaRing p S :=
   (equivMvPolynomial p S).symm (MvPolynomial.X (s, n))
 
-/-- The identification with the polynomial ring sends `x_{s,n}` to the variable `X (s, n)`. -/
+/-- The identification with the polynomial ring sends $`x_{s,n}` to the variable {lean}`X (s, n)`.
+-/
 @[simp]
 theorem equivMvPolynomial_X (s : S) (n : ℕ) :
     equivMvPolynomial p S (X s n) = MvPolynomial.X (s, n) :=
   (equivMvPolynomial p S).apply_symm_apply _
 
-/-- The variable `X (s, n)` of the polynomial ring is the generator `x_{s,n}`. -/
+/-- The variable {lean}`X (s, n)` of the polynomial ring is the generator $`x_{s,n}`. -/
 @[simp]
 theorem equivMvPolynomial_symm_X (s : S) (n : ℕ) :
     (equivMvPolynomial p S).symm (MvPolynomial.X (s, n)) = X s n :=
   (rfl)
 
 variable (p S) in
-/-- The generators `x_{s,n}` generate the free `δ`-ring as a ring. -/
+/-- The generators $`x_{s,n}` generate the free $`\delta`-ring as a ring. -/
 theorem closure_range_X :
     Subring.closure (Set.range fun i : S × ℕ => (X i.1 i.2 : FreeDeltaRing p S)) = ⊤ := by
   have h : Subring.closure (Set.range (MvPolynomial.X : S × ℕ → MvPolynomial (S × ℕ) ℤ)) = ⊤ :=
@@ -133,7 +147,7 @@ theorem closure_range_X :
     Function.comp_def, ← equivMvPolynomial_symm_X] using congrArg (Subring.map
       ((equivMvPolynomial p S).symm : MvPolynomial (S × ℕ) ℤ →+* FreeDeltaRing p S)) h
 
-/-- Two ring homomorphisms out of the free `δ`-ring agreeing on every generator `x_{s,n}` are
+/-- Two ring homomorphisms out of the free $`\delta`-ring agreeing on every generator $`x_{s,n}` are
 equal. -/
 @[ext]
 theorem ringHom_ext {B : Type*} [Semiring B] {f g : FreeDeltaRing p S →+* B}
@@ -149,7 +163,7 @@ section LiftRingHom
 variable {B : Type*} [CommRing B] [DeltaRing p B]
 
 variable (p) in
-/-- The ring homomorphism `x_{s,n} ↦ δ^[n] (f s)` out of the free `δ`-ring. -/
+/-- The ring homomorphism $`x_{s,n} \mapsto \delta^n (f s)` out of the free $`\delta`-ring. -/
 private noncomputable def liftRingHom (f : S → B) : FreeDeltaRing p S →+* B :=
   (MvPolynomial.aeval fun i : S × ℕ => (delta p)^[i.2] (f i.1)).toRingHom.comp
     (equivMvPolynomial p S).toRingHom
@@ -164,12 +178,14 @@ section Delta
 
 variable [hp : Fact p.Prime]
 
-/-- `p` is a nonzerodivisor on the free `δ`-ring, a polynomial ring over `ℤ`. -/
+/-- {lean}`p` is a nonzerodivisor on the free $`\delta`-ring, a polynomial ring over $`\mathbb{Z}`.
+-/
 private theorem isRegular_natCast : IsRegular (p : FreeDeltaRing p S) :=
   isRegular_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hp.out.ne_zero)
 
 variable (p S) in
-/-- The Frobenius lift of the free `δ`-ring, `x_{s,n} ↦ x_{s,n} ^ p + p * x_{s,n+1}`. -/
+/-- The Frobenius lift of the free $`\delta`-ring, $`x_{s,n} \mapsto x_{s,n}^p + p \cdot x_{s,n+1}`.
+-/
 private noncomputable def frobeniusLift : FreeDeltaRing p S →+* FreeDeltaRing p S :=
   ((equivMvPolynomial p S).symm.toRingHom.comp
       (MvPolynomial.aeval fun i : S × ℕ =>
@@ -182,28 +198,30 @@ private theorem frobeniusLift_X (s : S) (n : ℕ) :
     frobeniusLift p S (X s n) = X s n ^ p + (p : FreeDeltaRing p S) * X s (n + 1) := by
   simp [frobeniusLift]
 
-/-- The endomorphism `x_{s,n} ↦ x_{s,n} ^ p + p * x_{s,n+1}` lifts Frobenius modulo `p`, as it
-does on the generators. -/
+/-- The endomorphism $`x_{s,n} \mapsto x_{s,n}^p + p \cdot x_{s,n+1}` lifts Frobenius modulo
+{lean}`p`, as it does on the generators. -/
 private theorem isFrobeniusLift_frobeniusLift : IsFrobeniusLift p (frobeniusLift p S) := by
   refine isFrobeniusLift_of_closure_eq_top (closure_range_X p S) _ ?_
   rintro _ ⟨⟨s, n⟩, rfl⟩
   exact ⟨X s (n + 1), by rw [frobeniusLift_X]; ring⟩
 
 variable (p S) in
-/-- The `δ`-structure of the Frobenius lift `frobeniusLift`, on which `instDeltaRing` is built. -/
+/-- The $`\delta`-structure of the Frobenius lift {name}`frobeniusLift`, on which
+{forward}`instDeltaRing` is built. -/
 @[instance_reducible]
 private noncomputable def deltaRingOfFrobeniusLift : DeltaRing p (FreeDeltaRing p S) :=
   ofFrobeniusLift isRegular_natCast (frobeniusLift p S) isFrobeniusLift_frobeniusLift
 
 variable (p S) in
-/-- The `δ`-operation of the free `δ`-ring. -/
+/-- The $`\delta`-operation of the free $`\delta`-ring. -/
 -- A separate, semireducible definition, so that `simp` does not unfold `instDeltaRing` to
 -- `ofFrobeniusLift` and rewrite `frobenius` through `frobenius_ofFrobeniusLift` to the private
 -- `frobeniusLift`.
 private noncomputable def deltaFun : FreeDeltaRing p S → FreeDeltaRing p S :=
   (deltaRingOfFrobeniusLift p S).delta
 
-/-- The `δ`-structure of the free `δ`-ring, with `δ x_{s,n} = x_{s,n+1}` (`delta_X`). -/
+/-- The $`\delta`-structure of the free $`\delta`-ring, with $`\delta x_{s,n} = x_{s,n+1}`
+({forward}`delta_X`). -/
 -- A `def` made an instance afterwards, rather than an `instance`, so that its body, which uses
 -- private definitions, is not exported; `delta_X` characterises it.
 @[instance_reducible]
@@ -216,7 +234,7 @@ noncomputable def instDeltaRing : DeltaRing p (FreeDeltaRing p S) where
 
 attribute [instance] instDeltaRing
 
-/-- `δ x_{s,n} = x_{s,n+1}` in the free `δ`-ring. -/
+/-- $`\delta x_{s,n} = x_{s,n+1}` in the free $`\delta`-ring. -/
 @[simp]
 theorem delta_X (s : S) (n : ℕ) : delta p (X s n : FreeDeltaRing p S) = X s (n + 1) := by
   apply isRegular_natCast.left
@@ -226,7 +244,7 @@ theorem delta_X (s : S) (n : ℕ) : delta p (X s n : FreeDeltaRing p S) = X s (n
   -- `h` is about `deltaRingOfFrobeniusLift`, whose `δ`-operation is `deltaFun` by definition.
   exact h.trans (by ring)
 
-/-- `δ^[k] x_{s,n} = x_{s,n+k}` in the free `δ`-ring. -/
+/-- $`\delta^k x_{s,n} = x_{s,n+k}` in the free $`\delta`-ring. -/
 @[simp]
 theorem delta_iterate_X (s : S) (n k : ℕ) :
     (delta p)^[k] (X s n : FreeDeltaRing p S) = X s (n + k) := by
@@ -234,14 +252,16 @@ theorem delta_iterate_X (s : S) (n k : ℕ) :
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', ih, delta_X, add_assoc]
 
-/-- The Frobenius of the free `δ`-ring: `φ x_{s,n} = x_{s,n} ^ p + p * x_{s,n+1}`. -/
+/-- The Frobenius of the free $`\delta`-ring: $`\varphi(x_{s,n}) = x_{s,n}^p + p \cdot x_{s,n+1}`.
+-/
 @[simp]
 theorem frobenius_X (s : S) (n : ℕ) :
     frobenius p (FreeDeltaRing p S) (X s n) =
       X s n ^ p + (p : FreeDeltaRing p S) * X s (n + 1) := by
   rw [frobenius_apply, delta_X]
 
-/-- Two `δ`-maps out of the free `δ`-ring agreeing on every generator `x_{s,0}` are equal. -/
+/-- Two $`\delta`-maps out of the free $`\delta`-ring agreeing on every generator $`x_{s,0}` are
+equal. -/
 theorem isDeltaMap_ext {B : Type*} [CommRing B] [DeltaRing p B] {f g : FreeDeltaRing p S →+* B}
     (hf : IsDeltaMap p f) (hg : IsDeltaMap p g) (h : ∀ s, f (X s 0) = g (X s 0)) : f = g := by
   refine ringHom_ext fun s n => ?_
@@ -264,24 +284,25 @@ private theorem liftRingHom_apply_X_zero {f : FreeDeltaRing p S →+* B} (hf : I
   rw [liftRingHom_X, Function.iterate_zero_apply]
 
 variable (p S B) in
-/-- The universal property of the free `δ`-ring (Bhatt and Scholze, *Prisms and prismatic
-cohomology*, Lemma 2.11): `δ`-maps `FreeDeltaRing p S → B` correspond to functions `S → B`. The
-`δ`-map attached to `f` sends `x_{s,n}` to `δ^[n] (f s)` (`lift_apply_X`), and a `δ`-map
-corresponds to its values on the generators `x_{s,0}` (`lift_symm_apply`). -/
+/-- The universal property of the free $`\delta`-ring (Bhatt and Scholze, *Prisms and prismatic
+cohomology*, Lemma 2.11): $`\delta`-maps {lean}`FreeDeltaRing p S → B` correspond to functions
+$`S \to B`. The $`\delta`-map attached to $`f` sends $`x_{s,n}` to $`\delta^n (f s)`
+({forward}`lift_apply_X`), and a $`\delta`-map corresponds to its values on the generators
+$`x_{s,0}` ({forward}`lift_symm_apply`). -/
 noncomputable def lift : (S → B) ≃ {f : FreeDeltaRing p S →+* B // IsDeltaMap p f} where
   toFun f := ⟨liftRingHom p f, isDeltaMap_liftRingHom f⟩
   invFun f s := f.val (X s 0)
   left_inv f := funext fun s => by simp only [liftRingHom_X, Function.iterate_zero_apply]
   right_inv f := Subtype.ext (liftRingHom_apply_X_zero f.property)
 
-/-- The `δ`-map attached to `f : S → B` sends `x_{s,n}` to `δ^[n] (f s)`. -/
+/-- The $`\delta`-map attached to $`f : S \to B` sends $`x_{s,n}` to $`\delta^n (f s)`. -/
 @[simp]
 theorem lift_apply_X (f : S → B) (s : S) (n : ℕ) :
     (lift p S B f).val (X s n) = (delta p)^[n] (f s) :=
   liftRingHom_X f s n
 
-/-- The function attached to a `δ`-map out of the free `δ`-ring is its restriction to the
-generators `x_{s,0}`. -/
+/-- The function attached to a $`\delta`-map out of the free $`\delta`-ring is its restriction to
+the generators $`x_{s,0}`. -/
 @[simp]
 theorem lift_symm_apply (f : {f : FreeDeltaRing p S →+* B // IsDeltaMap p f}) (s : S) :
     (lift p S B).symm f s = f.val (X s 0) :=
@@ -294,9 +315,9 @@ section FaithfullyFlat
 /-! ### Faithful flatness of the Frobenius -/
 
 variable (p) in
-/-- The endomorphism of `ℤ[x_{s,n}]` acting as the Frobenius `x_u ↦ x_u ^ p + p * x_{u'}` of the
-free `δ`-ring on the variables `x_u` with `u ∈ T`, where `u' = (u.1, u.2 + 1)`, and fixing the
-other variables. -/
+/-- The endomorphism of $`\mathbb{Z}[x_{s,n}]` acting as the Frobenius
+$`x_u \mapsto x_u^p + p \cdot x_{u'}` of the free $`\delta`-ring on the variables $`x_u` with
+$`u \in T`, where $`u' = (u_1, u_2 + 1)`, and fixing the other variables. -/
 private noncomputable def partialFrobenius [DecidableEq S] (T : Finset (S × ℕ)) :
     MvPolynomial (S × ℕ) ℤ →+* MvPolynomial (S × ℕ) ℤ :=
   (MvPolynomial.aeval fun u ↦ if u ∈ T then
@@ -310,7 +331,7 @@ private theorem partialFrobenius_X [DecidableEq S] (T : Finset (S × ℕ)) (u : 
       else MvPolynomial.X u := by
   simp [partialFrobenius]
 
-/-- `partialFrobenius p T` is faithfully flat. -/
+/-- {lean}`partialFrobenius p T` is faithfully flat. -/
 private theorem faithfullyFlat_partialFrobenius [DecidableEq S] (T : Finset (S × ℕ)) :
     (partialFrobenius p T).FaithfullyFlat := by
   -- Removing from `T` an index `a` with `a.2` maximal factors `partialFrobenius p T` as the
@@ -339,7 +360,7 @@ private theorem faithfullyFlat_partialFrobenius [DecidableEq S] (T : Finset (S �
     rw [heq]
     exact (MvPolynomial.faithfullyFlat_aeval_update_X_pow_add hw hp.out.ne_zero).comp ih
 
-/-- The Frobenius of the free `δ`-ring is faithfully flat (Bhatt and Scholze, *Prisms and
+/-- The Frobenius of the free $`\delta`-ring is faithfully flat (Bhatt and Scholze, *Prisms and
 prismatic cohomology*, Lemma 2.11). -/
 theorem faithfullyFlat_frobenius : (frobenius p (FreeDeltaRing p S)).FaithfullyFlat := by
   classical
@@ -386,7 +407,7 @@ theorem faithfullyFlat_frobenius : (frobenius p (FreeDeltaRing p S)).FaithfullyF
     exact (RingHom.FaithfullyFlat.of_bijective e.symm.bijective).comp
       (hff.comp (.of_bijective Subring.topEquiv.symm.bijective))
 
-/-- The Frobenius of the free `δ`-ring is injective. -/
+/-- The Frobenius of the free $`\delta`-ring is injective. -/
 theorem frobenius_injective : Function.Injective (frobenius p (FreeDeltaRing p S)) :=
   faithfullyFlat_frobenius.injective
 
@@ -400,7 +421,8 @@ namespace DeltaRing
 
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [DeltaRing p A]
 
-/-- **The Frobenius lift commutes with `δ`**: `δ (φ x) = φ (δ x)` in every `δ`-ring. -/
+/-- *The Frobenius lift commutes with $`\delta`*: $`\delta(\varphi(x)) = \varphi(\delta(x))` in
+every $`\delta`-ring. -/
 theorem delta_frobenius (x : A) : delta p (frobenius p A x) = frobenius p A (delta p x) := by
   -- On the free `δ`-ring on one generator, where `p` is a nonzerodivisor, the Frobenius lift is a
   -- `δ`-map; the general case is its image under the `δ`-map sending the generator to `x`.
@@ -413,19 +435,19 @@ theorem delta_frobenius (x : A) : delta p (frobenius p A x) = frobenius p A (del
   rw [← hx, ← f.property.map_frobenius, ← f.property.map_delta, ← hF.map_delta,
     f.property.map_frobenius, f.property.map_delta]
 
-/-- **The Frobenius lift of a `δ`-ring is a `δ`-map.** -/
+/-- *The Frobenius lift of a $`\delta`-ring is a $`\delta`-map.* -/
 theorem isDeltaMap_frobenius : IsDeltaMap p (frobenius p A) :=
   ⟨fun x ↦ (delta_frobenius x).symm⟩
 
-/-- In a perfect `δ`-ring the inverse of the Frobenius lift commutes with `δ`:
-`δ (φ⁻¹ x) = φ⁻¹ (δ x)`. -/
+/-- In a perfect $`\delta`-ring the inverse of the Frobenius lift commutes with $`\delta`:
+$`\delta(\varphi^{-1}(x)) = \varphi^{-1}(\delta(x))`. -/
 theorem IsPerfect.delta_frobeniusEquiv_symm (h : IsPerfect p A) (x : A) :
     delta p (h.frobeniusEquiv.symm x) = h.frobeniusEquiv.symm (delta p x) := by
   apply h.bijective.injective
   rw [← delta_frobenius, IsPerfect.frobenius_frobeniusEquiv_symm,
     IsPerfect.frobenius_frobeniusEquiv_symm]
 
-/-- **The inverse of the Frobenius lift of a perfect `δ`-ring is a `δ`-map.** -/
+/-- *The inverse of the Frobenius lift of a perfect $`\delta`-ring is a $`\delta`-map.* -/
 theorem IsPerfect.isDeltaMap_frobeniusEquiv_symm (h : IsPerfect p A) :
     IsDeltaMap p (h.frobeniusEquiv.symm : A →+* A) :=
   ⟨fun x ↦ (h.delta_frobeniusEquiv_symm x).symm⟩

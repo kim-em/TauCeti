@@ -10,60 +10,83 @@ import Mathlib.RingTheory.MvPolynomial.Ideal
 import TauCeti.RingTheory.Dagger.WeakCompletion.Jacobson
 import TauCeti.RingTheory.Ideal.KrullIntersection
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient presentations of Monsky–Washnitzer weak completions
 
-Let `O` be a commutative ring, `π : O`, and `f : R →ₐ[O] S` a surjective homomorphism of finitely
-generated `O`-algebras. Without any noetherian hypothesis, the kernel of the induced surjection
-`map π f : R† →ₐ[O] S†` of weak completions is the `π`-adic closure
-`⨅ n, (ker f) · R† ⊔ (π)ⁿ` of the extended ideal `(ker f) · R†` (`ker_map_eq_iInf_of_surjective`).
+Let $`O` be a commutative ring, $`\pi : O`, and $`f`, an $`O`-algebra homomorphism from $`R` to
+$`S`, a surjective homomorphism of finitely generated $`O`-algebras. Without any noetherian
+hypothesis, the kernel of the induced surjection $`\operatorname{map}(\pi, f)`, an $`O`-algebra map
+from $`R^{\dagger}` to $`S^{\dagger}`, of weak completions is the $`\pi`-adic closure
+$`\bigcap_n \left( (\ker f) \cdot R^{\dagger} \sqcup (\pi)^n \right)` of the extended ideal
+$`(\ker f) \cdot R^{\dagger}`
+({forward (full := TauCeti.Dagger.weakCompletion.ker_map_eq_iInf_of_surjective)}`ker_map_eq_iInf_of_surjective`).
 
-When `R†` is noetherian, `π` lies in the Jacobson radical of `R†` (`algebraMap_mem_jacobson`), so
-Krull's intersection theorem implies that every ideal of `R†` is `π`-adically closed
-(`iInf_sup_span_pow_eq`). Consequently `ker (map π f) = (ker f) · R†` (`ker_map_of_surjective`),
-and for any ideal `I` of `R` the weak completion of `R ⧸ I` is canonically `R† ⧸ (I · R†)`
-(`quotientAlgEquiv`).
+When $`R^{\dagger}` is noetherian, $`\pi` lies in the Jacobson radical of $`R^{\dagger}`
+({name (full := TauCeti.Dagger.weakCompletion.algebraMap_mem_jacobson)}`algebraMap_mem_jacobson`),
+so Krull's intersection theorem implies that every ideal of $`R^{\dagger}` is $`\pi`-adically closed
+({forward (full := TauCeti.Dagger.weakCompletion.iInf_sup_span_pow_eq)}`iInf_sup_span_pow_eq`).
+Consequently $`\ker(\operatorname{map}(\pi, f)) = (\ker f) \cdot R^{\dagger}`
+({forward (full := TauCeti.Dagger.weakCompletion.ker_map_of_surjective)}`ker_map_of_surjective`),
+and for any ideal $`I` of $`R` the weak completion of $`R / I` is canonically
+$`R^{\dagger} / (I \cdot R^{\dagger})`
+({forward (full := TauCeti.Dagger.weakCompletion.quotientAlgEquiv)}`quotientAlgEquiv`).
 
-Over the noetherian valuation unit ball `O = K°` of a complete ultrametric field `K` with a nonzero
-topologically nilpotent parameter `π ∈ O`, `O[X_σ]†` is the integral Monsky–Washnitzer algebra
-`O⟨X_σ⟩†` (`polynomialEquiv`), which is noetherian (`intWashnitzerAlgebra.isNoetherianRing`).
+Over the noetherian valuation unit ball $`O = K^{\circ}` of a complete ultrametric field $`K` with a
+nonzero topologically nilpotent parameter $`\pi \in O`, $`O[X_\sigma]^{\dagger}` is the integral
+Monsky–Washnitzer algebra $`O\langle X_\sigma \rangle^{\dagger}`
+({name (full := TauCeti.Dagger.weakCompletion.polynomialEquiv)}`polynomialEquiv`), which is
+noetherian
+({name (full := TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing)}`intWashnitzerAlgebra.isNoetherianRing`).
 Combining the two gives the fundamental presentation of weak completions as quotients of integral
-Monsky–Washnitzer algebras (`presentationAlgEquiv`, `mvPolynomialQuotientEquiv`): for every finite
-generating family `x : σ → S` with relation ideal `I = ker (aeval x)`,
+Monsky–Washnitzer algebras
+({forward (full := TauCeti.Dagger.weakCompletion.presentationAlgEquiv)}`presentationAlgEquiv`,
+{forward (full := TauCeti.Dagger.weakCompletion.mvPolynomialQuotientEquiv)}`mvPolynomialQuotientEquiv`):
+for every finite generating family $`x : \sigma \to S` with relation ideal
+$`I = \ker(\operatorname{aeval}(x))`,
 
-```text
+```
 O⟨X_σ⟩† ⧸ (I · O⟨X_σ⟩†) ≃ₐ[O] S†,
 ```
 
-compatibly with evaluation of overconvergent series and with the canonical map `S → S†`.
+compatibly with evaluation of overconvergent series and with the canonical map $`S \to S^{\dagger}`.
 
 ## Main definitions and results
 
-* `TauCeti.Dagger.weakCompletion.ker_map_eq_iInf_of_surjective`: for surjective `f : R →ₐ[O] S`,
-  `ker (map π f) = ⨅ n, (ker f).map (of π R) ⊔ (π)ⁿ` without noetherianity.
-* `TauCeti.Dagger.weakCompletion.iInf_sup_span_pow_eq`: when `R†` is noetherian, every ideal `J` of
-  `R†` satisfies `⨅ n, J ⊔ (π)ⁿ = J`.
-* `TauCeti.Dagger.weakCompletion.ker_map_of_surjective` and
-  `TauCeti.Dagger.weakCompletion.quotientKerMapAlgEquiv`: when `R†` is noetherian and `f` is
-  surjective, `ker (map π f) = (ker f).map (of π R)` and `R† ⧸ (ker f).map (of π R) ≃ₐ[O] S†`.
-* `TauCeti.Dagger.weakCompletion.quotientAlgEquiv`: when `R†` is noetherian,
-  `(R† ⧸ I.map (of π R)) ≃ₐ[O] (R ⧸ I)†`.
-* `TauCeti.Dagger.weakCompletion.ker_evalIntWashnitzerAlgebra`: over the noetherian unit ball
-  `O = K°` of a complete ultrametric field `K` with `0 < ‖(π : K)‖ < 1`, the kernel of integral
-  overconvergent evaluation at a finite generating family `x` is
-  `(ker (aeval x)).map ofMvPolynomial`.
-* `TauCeti.Dagger.weakCompletion.presentationAlgEquiv` and
-  `TauCeti.Dagger.weakCompletion.mvPolynomialQuotientEquiv`: over the noetherian unit ball `O = K°`
-  of a complete ultrametric field `K` with `0 < ‖(π : K)‖ < 1` and finite `σ`, quotient
-  presentations of `S†` and `(O[X_σ] ⧸ I)†` by the integral Monsky–Washnitzer algebra `O⟨X_σ⟩†`.
+* {forward}`TauCeti.Dagger.weakCompletion.ker_map_eq_iInf_of_surjective`: for surjective $`f`, an
+  $`O`-algebra homomorphism from $`R` to $`S`,,
+  $`\ker(\operatorname{map}(\pi, f)) = \bigcap_n \left( \operatorname{map}(\operatorname{of}(\pi, R), \ker f) \sqcup (\pi)^n \right)`
+  without noetherianity.
+* {forward}`TauCeti.Dagger.weakCompletion.iInf_sup_span_pow_eq`: when $`R^{\dagger}` is noetherian,
+  every ideal $`J` of $`R^{\dagger}` satisfies $`\bigcap_n \left( J \sqcup (\pi)^n \right) = J`.
+* {forward}`TauCeti.Dagger.weakCompletion.ker_map_of_surjective` and
+  {forward}`TauCeti.Dagger.weakCompletion.quotientKerMapAlgEquiv`: when $`R^{\dagger}` is noetherian
+  and $`f` is surjective,
+  $`\ker(\operatorname{map}(\pi, f)) = \operatorname{map}(\operatorname{of}(\pi, R), \ker f)` and
+  $`R^{\dagger} / \operatorname{map}(\operatorname{of}(\pi, R), \ker f)` is $`O`-algebra isomorphic
+  to $`S^{\dagger}`.
+* {forward}`TauCeti.Dagger.weakCompletion.quotientAlgEquiv`: when $`R^{\dagger}` is noetherian,
+  $`R^{\dagger} / \operatorname{map}(\operatorname{of}(\pi, R), I)` is $`O`-algebra isomorphic to
+  $`(R / I)^{\dagger}`.
+* {forward}`TauCeti.Dagger.weakCompletion.ker_evalIntWashnitzerAlgebra`: over the noetherian unit
+  ball $`O = K^{\circ}` of a complete ultrametric field $`K` with $`0 < \|(\pi : K)\| < 1`, the
+  kernel of integral overconvergent evaluation at a finite generating family $`x` is
+  $`\operatorname{map}(\operatorname{ofMvPolynomial}, \ker(\operatorname{aeval}(x)))`.
+* {forward}`TauCeti.Dagger.weakCompletion.presentationAlgEquiv` and
+  {forward}`TauCeti.Dagger.weakCompletion.mvPolynomialQuotientEquiv`: over the noetherian unit ball
+  $`O = K^{\circ}` of a complete ultrametric field $`K` with $`0 < \|(\pi : K)\| < 1` and finite
+  $`\sigma`, quotient presentations of $`S^{\dagger}` and $`(O[X_\sigma] / I)^{\dagger}` by the
+  integral Monsky–Washnitzer algebra $`O\langle X_\sigma \rangle^{\dagger}`.
 
 ## References
 
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968), §2, Theorem 2.1.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23 (1986),
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968), §2, Theorem 2.1.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23 (1986),
   §2, (2.1)–(2.2).
-* H. Matsumura, *Commutative Ring Theory*, Theorem 8.10.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 8.10.
 -/
 
 public section
@@ -78,9 +101,11 @@ variable {O R S : Type*} [CommRing O] [CommRing R] [CommRing S]
   [Algebra O R] [Algebra O S] (π : O)
   [Algebra.FiniteType O R] [Algebra.FiniteType O S]
 
-/-- For a surjective algebra homomorphism `f : R →ₐ[O] S`, the kernel of `map π f : R† →ₐ[O] S†`
-is the `π`-adic closure `⨅ n, (ker f).map (of π R) ⊔ (π)ⁿ` of the extended kernel. No
-noetherianity, flatness, or separatedness hypothesis is needed. -/
+/-- For a surjective algebra homomorphism {lean}`f : R →ₐ[O] S`, the kernel of
+$`\operatorname{map}(\pi, f)`, an $`O`-algebra map from $`R^{\dagger}` to $`S^{\dagger}`, is the
+{lean}`π`-adic closure
+$`\bigcap_n \left( \operatorname{map}(\operatorname{of}(\pi, R), \ker f) \sqcup (\pi)^n \right)` of
+the extended kernel. No noetherianity, flatness, or separatedness hypothesis is needed. -/
 theorem ker_map_eq_iInf_of_surjective {f : R →ₐ[O] S} (hf : Function.Surjective f) :
     RingHom.ker (map π f : weakCompletion π R →+* weakCompletion π S) =
       ⨅ n : ℕ, (RingHom.ker (f : R →+* S)).map (of π R : R →+* weakCompletion π R) ⊔
@@ -129,24 +154,25 @@ theorem ker_map_eq_iInf_of_surjective {f : R →ₐ[O] S} (hf : Function.Surject
     rw [map_add, RingHom.mem_ker.mp (hker_le hu), zero_add]
     exact Ideal.apply_mem_span_algebraMap_pow (map π f) hv
 
-/-- When the weak completion `R†` is noetherian, every ideal `J` of `R†` is `π`-adically closed:
-`⨅ n, J ⊔ (π)ⁿ = J`. -/
+/-- When the weak completion $`R^{\dagger}` is noetherian, every ideal {lean}`J` of $`R^{\dagger}`
+is {lean}`π`-adically closed: $`\bigcap_n \left( J \sqcup (\pi)^n \right) = J`. -/
 theorem iInf_sup_span_pow_eq [IsNoetherianRing (weakCompletion π R)]
     (J : Ideal (weakCompletion π R)) :
     (⨅ n : ℕ, J ⊔ Ideal.span {algebraMap O (weakCompletion π R) π} ^ n) = J :=
   (Ideal.span {algebraMap O (weakCompletion π R) π}).iInf_sup_pow_eq_of_le_jacobson
     (span_algebraMap_le_jacobson π R) J
 
-/-- When `R†` is noetherian and `f : R →ₐ[O] S` is surjective, the kernel of `map π f : R† →ₐ[O] S†`
-is the ideal generated by the image of `ker f` in `R†`. -/
+/-- When $`R^{\dagger}` is noetherian and {lean}`f : R →ₐ[O] S` is surjective, the kernel of
+$`\operatorname{map}(\pi, f)`, an $`O`-algebra map from $`R^{\dagger}` to $`S^{\dagger}`, is the
+ideal generated by the image of $`\ker f` in $`R^{\dagger}`. -/
 theorem ker_map_of_surjective [IsNoetherianRing (weakCompletion π R)] {f : R →ₐ[O] S}
     (hf : Function.Surjective f) :
     RingHom.ker (map π f : weakCompletion π R →+* weakCompletion π S) =
       (RingHom.ker (f : R →+* S)).map (of π R : R →+* weakCompletion π R) :=
   (ker_map_eq_iInf_of_surjective π hf).trans (iInf_sup_span_pow_eq π _)
 
-/-- A surjective algebra map `f : R →ₐ[O] S` with `R†` noetherian identifies `S†` with the quotient
-of `R†` by the extended kernel of `f`. -/
+/-- A surjective algebra map {lean}`f : R →ₐ[O] S` with $`R^{\dagger}` noetherian identifies
+$`S^{\dagger}` with the quotient of $`R^{\dagger}` by the extended kernel of {lean}`f`. -/
 noncomputable def quotientKerMapAlgEquiv [IsNoetherianRing (weakCompletion π R)] {f : R →ₐ[O] S}
     (hf : Function.Surjective f) :
     (weakCompletion π R ⧸ (RingHom.ker (f : R →+* S)).map (of π R : R →+* weakCompletion π R))
@@ -174,15 +200,16 @@ theorem quotientKerMapAlgEquiv_symm_of [IsNoetherianRing (weakCompletion π R)] 
   apply (quotientKerMapAlgEquiv π hf).injective
   simp
 
-/-- When `R†` is noetherian, the kernel of `R† → (R ⧸ I)†` is `I.map (of π R)`. -/
+/-- When $`R^{\dagger}` is noetherian, the kernel of $`R^{\dagger} \to (R / I)^{\dagger}` is
+{lean}`I.map (of π R : R →+* weakCompletion π R)`. -/
 theorem ker_map_mkₐ [IsNoetherianRing (weakCompletion π R)] (I : Ideal R) :
     RingHom.ker (map π (Ideal.Quotient.mkₐ O I) :
         weakCompletion π R →+* weakCompletion π (R ⧸ I)) =
       I.map (of π R : R →+* weakCompletion π R) := by
   rw [ker_map_of_surjective π Ideal.Quotient.mk_surjective, Ideal.Quotient.mkₐ_ker]
 
-/-- When `R†` is noetherian, weak completion commutes with quotients by arbitrary ideals:
-`(R† ⧸ I · R†) ≃ₐ[O] (R ⧸ I)†`. -/
+/-- When $`R^{\dagger}` is noetherian, weak completion commutes with quotients by arbitrary ideals:
+$`R^{\dagger} / (I \cdot R^{\dagger})` is $`O`-algebra isomorphic to $`(R / I)^{\dagger}`. -/
 noncomputable def quotientAlgEquiv [IsNoetherianRing (weakCompletion π R)] (I : Ideal R) :
     (weakCompletion π R ⧸ I.map (of π R : R →+* weakCompletion π R)) ≃ₐ[O]
       weakCompletion π (R ⧸ I) :=
@@ -226,10 +253,11 @@ variable {K S σ : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K
 
 local notation "O" => Subring.unitClosedBall K
 
-/-- Over the noetherian valuation unit ball `O = K°` of a complete ultrametric field `K` with a
-parameter `π ∈ O` satisfying `0 < ‖(π : K)‖ < 1`, the kernel of integral overconvergent evaluation
-`O⟨X_σ⟩† →ₐ[O] S†` at a finite generating family `x : σ → S` is the ideal generated in `O⟨X_σ⟩†`
-by the polynomial relations among the `xᵢ`. -/
+/-- Over the noetherian valuation unit ball $`O = K^{\circ}` of a complete ultrametric field
+{lean}`K` with a parameter $`\pi \in O` satisfying $`0 < \|(\pi : K)\| < 1`, the kernel of integral
+overconvergent evaluation (an $`O`-algebra map from $`O\langle X_\sigma \rangle^{\dagger}` to
+$`S^{\dagger}`) at a finite generating family $`x : \sigma \to S` is the ideal generated in
+$`O\langle X_\sigma \rangle^{\dagger}` by the polynomial relations among the $`x_i`. -/
 theorem ker_evalIntWashnitzerAlgebra [IsNoetherianRing O] {π : O} (hπ : π ≠ 0)
     (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤) :
     RingHom.ker (evalIntWashnitzerAlgebra hπ hπ1 x :
@@ -252,10 +280,12 @@ theorem ker_evalIntWashnitzerAlgebra [IsNoetherianRing O] {π : O} (hπ : π ≠
     ← RingHom.coe_coe (map π (MvPolynomial.aeval x)), ← RingHom.mem_ker, hker]
   exact Ideal.symm_apply_mem_of_equiv_iff (f := e.toRingEquiv)
 
-/-- **Monsky–Washnitzer presentation of a weak completion.** Over the noetherian valuation unit
-ball `O = K°` of a complete ultrametric field `K` with `π ∈ O` satisfying `0 < ‖(π : K)‖ < 1`,
-every finite generating family `x : σ → S` presents `S†` as the quotient of the integral
-Monsky–Washnitzer algebra `O⟨X_σ⟩†` by the polynomial relation ideal `ker (aeval x) · O⟨X_σ⟩†`. -/
+/-- *Monsky–Washnitzer presentation of a weak completion.* Over the noetherian valuation unit ball
+$`O = K^{\circ}` of a complete ultrametric field {lean}`K` with $`\pi \in O` satisfying
+$`0 < \|(\pi : K)\| < 1`, every finite generating family $`x : \sigma \to S` presents $`S^{\dagger}`
+as the quotient of the integral Monsky–Washnitzer algebra $`O\langle X_\sigma \rangle^{\dagger}` by
+the polynomial relation ideal
+$`\ker(\operatorname{aeval}(x)) \cdot O\langle X_\sigma \rangle^{\dagger}`. -/
 noncomputable def presentationAlgEquiv [IsNoetherianRing O] {π : O} (hπ : π ≠ 0)
     (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤) :
     (intWashnitzerAlgebra σ K ⧸
@@ -307,11 +337,12 @@ theorem presentationAlgEquiv_symm_of_apply [IsNoetherianRing O] {π : O} (hπ : 
       Ideal.Quotient.mk _ (intWashnitzerAlgebra.ofMvPolynomial σ K (MvPolynomial.X i)) := by
   simpa using presentationAlgEquiv_symm_of_aeval hπ hπ1 x hx (MvPolynomial.X i)
 
-/-- **Presentation of the weak completion of a polynomial quotient.** Over the noetherian valuation
-unit ball `O = K°` of a complete ultrametric field `K` with `π ∈ O` satisfying `0 < ‖(π : K)‖ < 1`,
-for any finite index type `σ` and ideal `I` of `O[X_σ]`, the weak completion `(O[X_σ] ⧸ I)†` is
-canonically `O⟨X_σ⟩† ⧸ (I · O⟨X_σ⟩†)`, compatibly with `O[X_σ] ⧸ I → (O[X_σ] ⧸ I)†` on every
-polynomial class. -/
+/-- *Presentation of the weak completion of a polynomial quotient.* Over the noetherian valuation
+unit ball $`O = K^{\circ}` of a complete ultrametric field {lean}`K` with $`\pi \in O` satisfying
+$`0 < \|(\pi : K)\| < 1`, for any finite index type {lean}`σ` and ideal {lean}`I` of
+$`O[X_{\sigma}]`, the weak completion $`(O[X_\sigma] / I)^{\dagger}` is canonically
+$`O\langle X_\sigma \rangle^{\dagger} / (I \cdot O\langle X_\sigma \rangle^{\dagger})`, compatibly
+with $`O[X_\sigma] / I \to (O[X_\sigma] / I)^{\dagger}` on every polynomial class. -/
 noncomputable def mvPolynomialQuotientEquiv [IsNoetherianRing O] {π : O} (hπ : π ≠ 0)
     (hπ1 : ‖(π : K)‖ < 1) (I : Ideal (MvPolynomial σ O)) :
     (intWashnitzerAlgebra σ K ⧸ I.map
@@ -366,8 +397,8 @@ theorem mvPolynomialQuotientEquiv_symm_of_mk [IsNoetherianRing O] {π : O} (hπ 
   apply (mvPolynomialQuotientEquiv hπ hπ1 I).injective
   rw [AlgEquiv.apply_symm_apply, mvPolynomialQuotientEquiv_mk_ofMvPolynomial]
 
-/-! Concrete presentations: Laurent polynomials `O[X, Y] ⧸ (X Y - 1)` and non-reduced quotients
-`O[X] ⧸ (X²)`. -/
+/-! Concrete presentations: Laurent polynomials $`O[X, Y] / (X Y - 1)` and non-reduced quotients
+$`O[X] / (X^2)`. -/
 
 noncomputable example [IsNoetherianRing O] {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) :
     (intWashnitzerAlgebra (Fin 2) K ⧸

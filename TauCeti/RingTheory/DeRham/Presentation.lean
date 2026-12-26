@@ -8,58 +8,76 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.RingTheory.Kaehler.Basic
 import Mathlib.Algebra.DirectSum.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential-symbol presentation of differential forms
 
-For an `A`-algebra `B`, the module of differential `n`-forms is
-`Ωⁿ = ⋀[B]^n Ω[B⁄A]`, regarded as an `A`-module by restriction of scalars. This file presents
-`Ωⁿ` **as an `A`-module** by generators and relations. The generators are the *differential
-symbols* `[c; v]`, for `c : B` and `v : Fin n → B`, which stand for the elementary forms
-`c • dv₀ ∧ ⋯ ∧ dvₙ₋₁`. The relations `Rₙ` are the `A`-span of six families:
+For an $`A`-algebra $`B`, the module of differential $`n`-forms is
+$`\Omega^n = \bigwedge_B^n \Omega_{B/A}`, regarded as an $`A`-module by restriction of scalars. This
+file presents $`\Omega^n` *as an $`A`-module* by generators and relations. The generators are the
+*differential symbols* $`[c; v]`, for $`c : B` and $`v : \operatorname{Fin}(n) \to B`, which stand
+for the elementary forms $`c \cdot dv_0 \land \cdots \land dv_{n-1}`. The relations $`R_n` are the
+$`A`-span of six families:
 
-* coefficient additivity, `[c + e; v] - [c; v] - [e; v]`;
-* coefficient `A`-linearity, `[a • c; v] - a • [c; v]` for `a : A`;
-* slot additivity, `[c; v(i ↦ x + y)] - [c; v(i ↦ x)] - [c; v(i ↦ y)]`;
-* the slot Leibniz rule, `[c; v(i ↦ x * y)] - [c * x; v(i ↦ y)] - [c * y; v(i ↦ x)]`;
-* constant slots, `[c; v(i ↦ algebraMap A B a)]`;
-* repeated slots, `[c; v]` when `v i = v j` for `i ≠ j`.
+* coefficient additivity, $`[c + e; v] - [c; v] - [e; v]`;
+* coefficient $`A`-linearity, $`[a \cdot c; v] - a \cdot [c; v]` for $`a : A`;
+* slot additivity, $`[c; v(i \mapsto x + y)] - [c; v(i \mapsto x)] - [c; v(i \mapsto y)]`;
+* the slot Leibniz rule, $`[c; v(i \mapsto x y)] - [c x; v(i \mapsto y)] - [c y; v(i \mapsto x)]`;
+* constant slots, $`[c; v(i \mapsto \operatorname{algebraMap}(A, B, a))]`;
+* repeated slots, $`[c; v]` when $`v(i) = v(j)` for $`i \ne j`.
 
-No `B`-linearity in the coefficient is imposed. This is the point of the presentation: the
-de Rham differential `c • dv₀ ∧ ⋯ ∧ dvₙ₋₁ ↦ dc ∧ dv₀ ∧ ⋯ ∧ dvₙ₋₁` is `A`-linear but not
-`B`-linear, so it descends along the quotient map `Sₙ → Sₙ ⧸ Rₙ ≃ Ωⁿ` once it kills the
-relations, and these relations are checked one symbol at a time.
+No $`B`-linearity in the coefficient is imposed. This is the point of the presentation: the de Rham
+differential
+$`c \cdot dv_0 \land \cdots \land dv_{n-1} \mapsto dc \land dv_0 \land \cdots \land dv_{n-1}` is
+$`A`-linear but not $`B`-linear, so it descends along the quotient map
+$`S_n \to S_n / R_n \simeq \Omega^n` once it kills the relations, and these relations are checked
+one symbol at a time.
 
 ## Main definitions
 
-* `TauCeti.DeRham.Forms A B n`: the `A`-module `⋀[B]^n Ω[B⁄A]`.
-* `TauCeti.DeRham.Symbols A B n`: the free `A`-module `Sₙ` on pairs `(c, v)`.
-* `TauCeti.DeRham.sym A c v`: the basis symbol `[c; v]`.
-* `TauCeti.DeRham.elementary A c v`: the elementary form `c • dv₀ ∧ ⋯ ∧ dvₙ₋₁`.
-* `TauCeti.DeRham.relationSet A B n`, `TauCeti.DeRham.symbolRelations A B n`: the six relation
-  families and their `A`-span `Rₙ`.
-* `TauCeti.DeRham.symbolMap A B n`: the evaluation `Sₙ →ₗ[A] Ωⁿ`, `[c; v] ↦ c • dv₀ ∧ ⋯ ∧ dvₙ₋₁`.
-* `TauCeti.DeRham.symbolQuotientEquiv A B n`: the resulting `A`-linear equivalence
-  `Sₙ ⧸ Rₙ ≃ₗ[A] Ωⁿ`.
-* `TauCeti.DeRham.liftSymbols g hg`: the map on forms induced by an `A`-linear map `g` on
-  symbols that kills `Rₙ`, with value `liftSymbols_elementary` on elementary forms.
+* {forward}`TauCeti.DeRham.Forms` applied to $`A`, $`B`, $`n`: the $`A`-module
+  $`\bigwedge_B^n \Omega_{B/A}`.
+* {forward}`TauCeti.DeRham.Symbols` applied to $`A`, $`B`, $`n`: the free $`A`-module $`S_n` on
+  pairs $`(c, v)`.
+* {forward}`TauCeti.DeRham.sym` applied to $`A`, $`c`, $`v`: the basis symbol $`[c; v]`.
+* {forward}`TauCeti.DeRham.elementary` applied to $`A`, $`c`, $`v`: the elementary form
+  $`c \cdot dv_0 \land \cdots \land dv_{n-1}`.
+* {forward}`TauCeti.DeRham.relationSet` applied to $`A`, $`B`, $`n`,
+  {forward}`TauCeti.DeRham.symbolRelations` applied to $`A`, $`B`, $`n`: the six relation families
+  and their $`A`-span $`R_n`.
+* {forward}`TauCeti.DeRham.symbolMap` applied to $`A`, $`B`, $`n`: the evaluation
+  $`S_n \to \Omega^n` (an $`A`-linear map),
+  $`[c; v] \mapsto c \cdot dv_0 \land \cdots \land dv_{n-1}`.
+* {forward}`TauCeti.DeRham.symbolQuotientEquiv` applied to $`A`, $`B`, $`n`: the resulting
+  $`A`-linear equivalence $`S_n / R_n \simeq_{A} \Omega^n`.
+* {forward}`TauCeti.DeRham.liftSymbols` applied to $`g` and $`hg`: the map on forms induced by an
+  $`A`-linear map $`g` on symbols that kills $`R_n`, with value
+  {forward (full := TauCeti.DeRham.liftSymbols_elementary)}`liftSymbols_elementary` on elementary
+  forms.
 
 ## Main results
 
-* `TauCeti.DeRham.symbolRelations_le`: a submodule containing the six relation families
-  contains `Rₙ`.
-* `TauCeti.DeRham.symbolMap_surjective`: the elementary forms span `Ωⁿ` over `A`.
-* `TauCeti.DeRham.symbolRelations_ker`: the kernel of `symbolMap` is exactly `Rₙ`, for every
-  `n`, including `n = 0` and in characteristic two.
+* {forward}`TauCeti.DeRham.symbolRelations_le`: a submodule containing the six relation families
+  contains $`R_n`.
+* {forward}`TauCeti.DeRham.symbolMap_surjective`: the elementary forms span $`\Omega^n` over $`A`.
+* {forward}`TauCeti.DeRham.symbolRelations_ker`: the kernel of
+  {forward (full := TauCeti.DeRham.symbolMap)}`symbolMap` is exactly $`R_n`, for every $`n`,
+  including $`n = 0` and in characteristic two.
 
 ## Implementation notes
 
-The inclusion `ker symbolMap ≤ Rₙ` is proved by constructing a left inverse of `symbolMap`
-modulo `Rₙ`. Multiplying coefficients makes each `Sₙ ⧸ Rₙ` a `B`-module, and prepending a slot,
-`[c; v] ↦ [c; b, v]`, gives operators `ε_b` on `⨁ₙ Sₙ ⧸ Rₙ`. The relations make `b ↦ ε_b` an
-`A`-derivation with values in the `B`-algebra of `B`-linear endomorphisms, whose induced map on
-`Ω[B⁄A]` squares to zero. The universal property of the exterior algebra then yields an action
-of `⋀[B] Ω[B⁄A]` on `⨁ₙ Sₙ ⧸ Rₙ`, and evaluating it at `[1; ()]` inverts `symbolMap`.
+The inclusion of the kernel of {forward}`TauCeti.DeRham.symbolMap` in $`R_n` is proved by
+constructing a left inverse of {forward (full := TauCeti.DeRham.symbolMap)}`symbolMap` modulo
+$`R_n`. Multiplying coefficients makes each $`S_n / R_n` a $`B`-module, and prepending a slot,
+$`[c; v] \mapsto [c; b, v]`, gives operators $`\varepsilon_b` on $`\bigoplus_n S_n / R_n`. The
+relations make $`b \mapsto \varepsilon_b` an $`A`-derivation with values in the $`B`-algebra of
+$`B`-linear endomorphisms, whose induced map on $`\Omega_{B/A}` squares to zero. The universal
+property of the exterior algebra then yields an action of $`\bigwedge_B \Omega_{B/A}` on
+$`\bigoplus_n S_n / R_n`, and evaluating it at $`[1; ()]` inverts
+{forward (full := TauCeti.DeRham.symbolMap)}`symbolMap`.
 
 ## References
 
@@ -74,36 +92,38 @@ variable (A B : Type*) [CommRing A] [CommRing B] [Algebra A B] (n : ℕ)
 
 public section
 
-/-- The `A`-module of differential `n`-forms of `B` over `A`: the `n`-th exterior power over `B`
-of the Kähler differentials `Ω[B⁄A]`, with `A` acting by restriction of scalars. -/
+/-- The {lean}`A`-module of differential {lean}`n`-forms of {lean}`B` over {lean}`A`: the
+{lean}`n`-th exterior power over {lean}`B` of the Kähler differentials {lean}`Ω[B⁄A]`, with
+{lean}`A` acting by restriction of scalars. -/
 abbrev Forms : Type _ := ⋀[B]^n Ω[B⁄A]
 
-/-- The free `A`-module `Sₙ` on the differential symbols `[c; v]`, for `c : B` and
-`v : Fin n → B`. -/
+/-- The free {lean}`A`-module $`S_n` on the differential symbols $`[c; v]`, for $`c : B` and
+$`v : \operatorname{Fin}(n) \to B`. -/
 abbrev Symbols : Type _ := (B × (Fin n → B)) →₀ A
 
 variable {B n}
 
-/-- The basis differential symbol `[c; v]` of `Symbols A B n`, standing for the form
-`c • dv₀ ∧ ⋯ ∧ dvₙ₋₁`. -/
+/-- The basis differential symbol $`[c; v]` of {lean}`Symbols A B n`, standing for the form
+$`c \cdot dv_0 \land \cdots \land dv_{n-1}`. -/
 noncomputable def sym (c : B) (v : Fin n → B) : Symbols A B n :=
   Finsupp.single (c, v) 1
 
-/-- The elementary differential form `c • dv₀ ∧ ⋯ ∧ dvₙ₋₁` in `Forms A B n`. -/
+/-- The elementary differential form $`c \cdot dv_0 \land \cdots \land dv_{n-1}` in
+{lean}`Forms A B n`. -/
 noncomputable def elementary (c : B) (v : Fin n → B) : Forms A B n :=
   c • exteriorPower.ιMulti B n fun i => D A B (v i)
 
 omit [CommRing B] [Algebra A B] in
-/-- The basis symbol `[c; v]` is the basis vector of `Symbols A B n` at `(c, v)`. -/
+/-- The basis symbol $`[c; v]` is the basis vector of {lean}`Symbols A B n` at $`(c, v)`. -/
 theorem single_eq_sym (c : B) (v : Fin n → B) : Finsupp.single (c, v) (1 : A) = sym A c v :=
   (rfl)
 
-/-- The defining formula of `elementary`. -/
+/-- The defining formula of {name}`elementary`. -/
 theorem elementary_def (c : B) (v : Fin n → B) :
     elementary A c v = c • exteriorPower.ιMulti B n fun i => D A B (v i) :=
   (rfl)
 
-/-- The elementary form with coefficient `1` is the wedge `dv₀ ∧ ⋯ ∧ dvₙ₋₁`. -/
+/-- The elementary form with coefficient $`1` is the wedge $`dv_0 \land \cdots \land dv_{n-1}`. -/
 @[simp]
 theorem elementary_one (v : Fin n → B) :
     elementary A 1 v = exteriorPower.ιMulti B n (D A B ∘ v) := by
@@ -116,7 +136,8 @@ theorem smul_elementary (x c : B) (v : Fin n → B) :
 
 omit [CommRing B] [Algebra A B] in
 variable {A} in
-/-- `A`-linear maps out of the symbols agree once they agree on every basis symbol `[c; v]`. -/
+/-- {lean}`A`-linear maps out of the symbols agree once they agree on every basis symbol $`[c; v]`.
+-/
 theorem symbols_hom_ext {M : Type*} [AddCommGroup M] [Module A M]
     {f g : Symbols A B n →ₗ[A] M} (h : ∀ (c : B) (v : Fin n → B), f (sym A c v) = g (sym A c v)) :
     f = g :=
@@ -125,7 +146,7 @@ theorem symbols_hom_ext {M : Type*} [AddCommGroup M] [Module A M]
 variable (B n)
 
 /-- The six families of relations among differential symbols: coefficient additivity,
-coefficient `A`-linearity, slot additivity, the slot Leibniz rule, constant slots and repeated
+coefficient {lean}`A`-linearity, slot additivity, the slot Leibniz rule, constant slots and repeated
 slots. -/
 noncomputable def relationSet : Set (Symbols A B n) :=
   {s | (∃ (c e : B) (v : Fin n → B), s = sym A (c + e) v - sym A c v - sym A e v) ∨
@@ -138,7 +159,7 @@ noncomputable def relationSet : Set (Symbols A B n) :=
     (∃ (c : B) (v : Fin n → B) (i : Fin n) (a : A), s = sym A c (update v i (algebraMap A B a))) ∨
     (∃ (c : B) (v : Fin n → B) (i j : Fin n), v i = v j ∧ i ≠ j ∧ s = sym A c v)}
 
-/-- Membership in `relationSet A B n`: a symbol combination belongs to one of the six relation
+/-- Membership in {lean}`relationSet A B n`: a symbol combination belongs to one of the six relation
 families. -/
 @[simp]
 theorem mem_relationSet_iff {s : Symbols A B n} :
@@ -155,29 +176,32 @@ theorem mem_relationSet_iff {s : Symbols A B n} :
       (∃ (c : B) (v : Fin n → B) (i j : Fin n), v i = v j ∧ i ≠ j ∧ s = sym A c v) :=
   Iff.rfl
 
-/-- The submodule `Rₙ` of relations among differential symbols: the `A`-span of
-`relationSet A B n`. -/
+/-- The submodule $`R_n` of relations among differential symbols: the {lean}`A`-span of
+{lean}`relationSet A B n`. -/
 noncomputable def symbolRelations : Submodule A (Symbols A B n) :=
   Submodule.span A (relationSet A B n)
 
-/-- The evaluation of differential symbols, `[c; v] ↦ c • dv₀ ∧ ⋯ ∧ dvₙ₋₁`, an `A`-linear map
-`Symbols A B n →ₗ[A] Forms A B n`. -/
+/-- The evaluation of differential symbols,
+$`[c; v] \mapsto c \cdot dv_0 \land \cdots \land dv_{n-1}`, an {lean}`A`-linear map
+{lean}`Symbols A B n →ₗ[A] Forms A B n`. -/
 noncomputable def symbolMap : Symbols A B n →ₗ[A] Forms A B n :=
   Finsupp.linearCombination A fun p : B × (Fin n → B) => elementary A p.1 p.2
 
-/-- `Rₙ` is the `A`-span of the six relation families. -/
+/-- $`R_n` is the {lean}`A`-span of the six relation families. -/
 theorem symbolRelations_eq_span : symbolRelations A B n = Submodule.span A (relationSet A B n) :=
   (rfl)
 
 variable {A B n}
 
-/-- `symbolMap` evaluates a single `Finsupp.single (c, v) a` to `a • elementary A c v`. -/
+/-- {name}`symbolMap` evaluates a single {lean}`Finsupp.single (c, v) a` to
+{lean}`a • elementary A c v`. -/
 @[simp]
 theorem symbolMap_single (c : B) (v : Fin n → B) (a : A) :
     symbolMap A B n (Finsupp.single (c, v) a) = a • elementary A c v := by
   rw [symbolMap, Finsupp.linearCombination_single]
 
-/-- `symbolMap` evaluates `[c; v]` to the elementary form `c • dv₀ ∧ ⋯ ∧ dvₙ₋₁`. -/
+/-- {name}`symbolMap` evaluates $`[c; v]` to the elementary form
+$`c \cdot dv_0 \land \cdots \land dv_{n-1}`. -/
 @[simp]
 theorem symbolMap_sym (c : B) (v : Fin n → B) : symbolMap A B n (sym A c v) = elementary A c v := by
   simp [symbolMap, ← single_eq_sym]
@@ -187,7 +211,7 @@ theorem symbolRelations_coeff_add (c e : B) (v : Fin n → B) :
     sym A (c + e) v - sym A c v - sym A e v ∈ symbolRelations A B n :=
   Submodule.subset_span (Or.inl ⟨c, e, v, rfl⟩)
 
-/-- Coefficient `A`-linearity is a relation. -/
+/-- Coefficient {lean}`A`-linearity is a relation. -/
 theorem symbolRelations_coeff_smul (a : A) (c : B) (v : Fin n → B) :
     sym A (a • c) v - a • sym A c v ∈ symbolRelations A B n :=
   Submodule.subset_span (Or.inr (Or.inl ⟨a, c, v, rfl⟩))
@@ -204,7 +228,7 @@ theorem symbolRelations_slot_mul (c : B) (v : Fin n → B) (i : Fin n) (x y : B)
       symbolRelations A B n :=
   Submodule.subset_span (Or.inr (Or.inr (Or.inr (Or.inl ⟨c, v, i, x, y, rfl⟩))))
 
-/-- A slot filled with an element of `A` gives a relation. -/
+/-- A slot filled with an element of {lean}`A` gives a relation. -/
 theorem symbolRelations_slot_algebraMap (c : B) (v : Fin n → B) (i : Fin n) (a : A) :
     sym A c (update v i (algebraMap A B a)) ∈ symbolRelations A B n :=
   Submodule.subset_span (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨c, v, i, a, rfl⟩)))))
@@ -214,7 +238,7 @@ theorem symbolRelations_of_eq (c : B) {v : Fin n → B} {i j : Fin n} (hv : v i 
     (hij : i ≠ j) : sym A c v ∈ symbolRelations A B n :=
   Submodule.subset_span (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨c, v, i, j, hv, hij, rfl⟩)))))
 
-/-- **Elimination for the relations among symbols.** A submodule of `Sₙ` contains `Rₙ` once it
+/-- *Elimination for the relations among symbols.* A submodule of $`S_n` contains $`R_n` once it
 contains each of the six relation families. -/
 theorem symbolRelations_le {p : Submodule A (Symbols A B n)}
     (coeff_add : ∀ (c e : B) (v : Fin n → B), sym A (c + e) v - sym A c v - sym A e v ∈ p)
@@ -250,7 +274,7 @@ private lemma symbolRelations_cons_mul (c x y : B) (w : Fin n → B) :
       symbolRelations A B (n + 1) := by
   simpa only [Fin.update_cons_zero] using symbolRelations_slot_mul c (Fin.cons 0 w) 0 x y
 
-/-- A first slot filled with an element of `A` gives a relation. -/
+/-- A first slot filled with an element of {lean}`A` gives a relation. -/
 private lemma symbolRelations_cons_algebraMap (c : B) (a : A) (w : Fin n → B) :
     sym A c (Fin.cons (algebraMap A B a) w) ∈ symbolRelations A B (n + 1) := by
   simpa only [Fin.update_cons_zero] using symbolRelations_slot_algebraMap c (Fin.cons 0 w) 0 a
@@ -272,8 +296,8 @@ theorem symbolRelations_le_ker : symbolRelations A B n ≤ LinearMap.ker (symbol
 
 variable (A B n)
 
-/-- The elementary forms `c • dv₀ ∧ ⋯ ∧ dvₙ₋₁` span `Forms A B n` as an `A`-module, so the
-evaluation of differential symbols is surjective. -/
+/-- The elementary forms $`c \cdot dv_0 \land \cdots \land dv_{n-1}` span {lean}`Forms A B n` as an
+{lean}`A`-module, so the evaluation of differential symbols is surjective. -/
 theorem symbolMap_surjective : Surjective (symbolMap A B n) := by
   rw [← LinearMap.range_eq_top, eq_top_iff]
   have hspan := exteriorPower.ιMulti_span_of_span B n _ (span_range_derivation A B)
@@ -286,15 +310,16 @@ theorem symbolMap_surjective : Surjective (symbolMap A B n) := by
   simp only [symbolMap_sym, elementary_def, hv]
 
 variable {A B n} in
-/-- `A`-linear maps out of the forms agree once they agree on every elementary form
-`c • dv₀ ∧ ⋯ ∧ dvₙ₋₁`. -/
+/-- {lean}`A`-linear maps out of the forms agree once they agree on every elementary form
+$`c \cdot dv_0 \land \cdots \land dv_{n-1}`. -/
 theorem forms_hom_ext {M : Type*} [AddCommGroup M] [Module A M] {f g : Forms A B n →ₗ[A] M}
     (h : ∀ (c : B) (v : Fin n → B), f (elementary A c v) = g (elementary A c v)) : f = g :=
   (LinearMap.cancel_right (symbolMap_surjective A B n)).1 <|
     symbols_hom_ext fun c v => by simpa only [LinearMap.comp_apply, symbolMap_sym] using h c v
 
-/-- Additive induction principle on `Forms A B n`: a predicate holding on `0`, closed under
-addition, and holding on every elementary form `c • dv₀ ∧ ⋯ ∧ dvₙ₋₁` holds on all `n`-forms. -/
+/-- Additive induction principle on {lean}`Forms A B n`: a predicate holding on $`0`, closed under
+addition, and holding on every elementary form $`c \cdot dv_0 \land \cdots \land dv_{n-1}` holds on
+all {lean}`n`-forms. -/
 theorem induction_elementary {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] {n : ℕ}
     {P : Forms A B n → Prop} (zero : P 0) (add : ∀ ω₁ ω₂, P ω₁ → P ω₂ → P (ω₁ + ω₂))
     (elem : ∀ (c : B) (v : Fin n → B), P (elementary A c v)) (ω : Forms A B n) :
@@ -310,7 +335,7 @@ end
 
 /-! ### The inverse of the evaluation of symbols -/
 
-/-- Multiplication of the coefficients of symbols by `b : B`. -/
+/-- Multiplication of the coefficients of symbols by $`b : B`. -/
 private noncomputable def coeffMul (b : B) : Symbols A B n →ₗ[A] Symbols A B n :=
   Finsupp.lmapDomain A A fun p => (b * p.1, p.2)
 
@@ -335,7 +360,7 @@ private lemma symbolRelations_le_comap_coeffMul (b : B) :
   · exact symbolRelations_of_eq (b * c) hv hij
 
 variable (A B n) in
-/-- The quotient `Sₙ ⧸ Rₙ`, as a type synonym carrying the `B`-module structure given by
+/-- The quotient $`S_n / R_n`, as a type synonym carrying the {lean}`B`-module structure given by
 multiplication of coefficients. -/
 private abbrev CoeffQuot : Type _ := Symbols A B n ⧸ symbolRelations A B n
 
@@ -345,7 +370,7 @@ private noncomputable instance : AddCommGroup (CoeffQuot A B n) := Submodule.Quo
 private noncomputable instance : Module A (CoeffQuot A B n) := Submodule.Quotient.module _
 
 variable (A B n) in
-/-- The quotient map `Sₙ → Sₙ ⧸ Rₙ` into the synonym `CoeffQuot`. -/
+/-- The quotient map $`S_n \to S_n / R_n` into the synonym {name}`CoeffQuot`. -/
 private noncomputable def mkC : Symbols A B n →ₗ[A] CoeffQuot A B n :=
   (symbolRelations A B n).mkQ
 
@@ -358,7 +383,8 @@ private lemma mkC_eq_of_sub_mem {s t : Symbols A B n} (h : s - t ∈ symbolRelat
     mkC A B n s = mkC A B n t :=
   (Submodule.Quotient.eq _).2 h
 
-/-- The class of `s` is the sum of the classes of `t` and `u` when `s - t - u` is a relation. -/
+/-- The class of {lean}`s` is the sum of the classes of {lean}`t` and {lean}`u` when $`s - t - u` is
+a relation. -/
 private lemma mkC_eq_add_of_sub_sub_mem {s t u : Symbols A B n}
     (h : s - t - u ∈ symbolRelations A B n) : mkC A B n s = mkC A B n t + mkC A B n u := by
   rw [← map_add]
@@ -371,7 +397,8 @@ private lemma mkC_sym_coeff_add (c e : B) (v : Fin n → B) :
 private lemma mkC_sym_coeff_zero (v : Fin n → B) : mkC A B n (sym A (0 : B) v) = 0 :=
   (mkC_eq_zero_iff _).2 (symbolRelations_coeff_zero v)
 
-/-- `A`-linear maps out of `Sₙ ⧸ Rₙ` agree once they agree on the classes of the symbols. -/
+/-- {lean}`A`-linear maps out of $`S_n / R_n` agree once they agree on the classes of the symbols.
+-/
 private lemma coeffQuot_hom_ext {M : Type*} [AddCommGroup M] [Module A M]
     {f g : CoeffQuot A B n →ₗ[A] M}
     (h : ∀ (c : B) (v : Fin n → B), f (mkC A B n (sym A c v)) = g (mkC A B n (sym A c v))) :
@@ -379,7 +406,8 @@ private lemma coeffQuot_hom_ext {M : Type*} [AddCommGroup M] [Module A M]
   Submodule.linearMap_qext _ <| symbols_hom_ext h
 
 variable (A B n) in
-/-- Multiplication of coefficients, as a ring homomorphism `B →+* Module.End A (Sₙ ⧸ Rₙ)`. -/
+/-- Multiplication of coefficients, as a ring homomorphism from $`B` to the $`A`-linear
+endomorphisms {name}`Module.End` of $`S_n / R_n`. -/
 private noncomputable def coeffAction : B →+* Module.End A (CoeffQuot A B n) where
   toFun b := (symbolRelations A B n).mapQ _ (coeffMul A B n b)
     (symbolRelations_le_comap_coeffMul b)
@@ -396,15 +424,16 @@ private lemma coeffAction_mkC (b : B) (s : Symbols A B n) :
     coeffAction A B n b (mkC A B n s) = mkC A B n (coeffMul A B n b s) :=
   rfl
 
-/-- The `B`-module structure on `Sₙ ⧸ Rₙ` given by multiplication of coefficients. It is only a
-local instance, so that it cannot clash with the `A`-module structure when `B = A`. -/
+/-- The {lean}`B`-module structure on $`S_n / R_n` given by multiplication of coefficients. It is
+only a local instance, so that it cannot clash with the {lean}`A`-module structure when $`B = A`. -/
 @[instance_reducible]
 private noncomputable def coeffModule : Module B (CoeffQuot A B n) :=
   Module.compHom (CoeffQuot A B n) (coeffAction A B n)
 
 attribute [local instance] coeffModule
 
-/-- The scalar action of `coeffModule` is `coeffAction`, by definition of `Module.compHom`. -/
+/-- The scalar action of {name}`coeffModule` is {name}`coeffAction`, by definition of
+{name}`Module.compHom`. -/
 private lemma coeffModule_smul_def (b : B) (x : CoeffQuot A B n) :
     b • x = coeffAction A B n b x :=
   rfl
@@ -426,14 +455,15 @@ private lemma coeffQuot_isScalarTower : IsScalarTower A B (CoeffQuot A B n) :=
 
 attribute [local instance] coeffQuot_isScalarTower
 
-/-- `B`-linear maps out of `Sₙ ⧸ Rₙ` agree once they agree on the classes of the symbols. -/
+/-- {lean}`B`-linear maps out of $`S_n / R_n` agree once they agree on the classes of the symbols.
+-/
 private lemma coeffQuot_hom_ext_B {M : Type*} [AddCommGroup M] [Module A M] [Module B M]
     [IsScalarTower A B M] {f g : CoeffQuot A B n →ₗ[B] M}
     (h : ∀ (c : B) (v : Fin n → B), f (mkC A B n (sym A c v)) = g (mkC A B n (sym A c v))) :
     f = g :=
   LinearMap.restrictScalars_injective A (coeffQuot_hom_ext h)
 
-/-- Prepending the slot `b` to symbols, `[c; v] ↦ [c; b, v]`. -/
+/-- Prepending the slot {lean}`b` to symbols, $`[c; v] \mapsto [c; b, v]`. -/
 private noncomputable def consSlot (b : B) : Symbols A B n →ₗ[A] Symbols A B (n + 1) :=
   Finsupp.lmapDomain A A fun p => (p.1, Fin.cons b p.2)
 
@@ -457,7 +487,7 @@ private lemma symbolRelations_le_comap_consSlot (b : B) :
   · exact symbolRelations_of_eq c (i := i.succ) (j := j.succ) (by simpa using hv)
       (Fin.succ_injective _ |>.ne hij)
 
-/-- Prepending the slot `b`, as an `A`-linear map `Sₙ ⧸ Rₙ → Sₙ₊₁ ⧸ Rₙ₊₁`. -/
+/-- Prepending the slot {lean}`b`, as an {lean}`A`-linear map $`S_n / R_n \to S_{n+1} / R_{n+1}`. -/
 private noncomputable def consQ (b : B) : CoeffQuot A B n →ₗ[A] CoeffQuot A B (n + 1) :=
   (symbolRelations A B n).mapQ (symbolRelations A B (n + 1)) (consSlot b)
     (symbolRelations_le_comap_consSlot b)
@@ -467,7 +497,7 @@ private lemma consQ_mkC_sym (b c : B) (v : Fin n → B) :
   rw [consQ, mkC, Submodule.mkQ_apply, Submodule.mapQ_apply, consSlot_sym, mkC,
     Submodule.mkQ_apply]
 
-/-- Prepending the slot `b`, as a `B`-linear map `Sₙ ⧸ Rₙ → Sₙ₊₁ ⧸ Rₙ₊₁`. -/
+/-- Prepending the slot {lean}`b`, as a {lean}`B`-linear map $`S_n / R_n \to S_{n+1} / R_{n+1}`. -/
 private noncomputable def wedgeD (b : B) : CoeffQuot A B n →ₗ[B] CoeffQuot A B (n + 1) where
   toFun := consQ b
   map_add' := map_add _
@@ -511,11 +541,11 @@ private lemma wedgeD_wedgeD_self (x : B) (m : CoeffQuot A B n) : wedgeD x (wedge
   exact symbolRelations_of_eq c (i := 0) (j := 1) rfl Fin.zero_ne_one
 
 variable (A B) in
-/-- The direct sum `⨁ₙ Sₙ ⧸ Rₙ`. -/
+/-- The direct sum $`\bigoplus_n S_n / R_n`. -/
 private abbrev Tot : Type _ := DirectSum ℕ (CoeffQuot A B)
 
 variable (A) in
-/-- Prepending the slot `b` on `⨁ₙ Sₙ ⧸ Rₙ`. -/
+/-- Prepending the slot {lean}`b` on $`\bigoplus_n S_n / R_n`. -/
 private noncomputable def wedgeTot (b : B) : Module.End B (Tot A B) :=
   DirectSum.toModule B ℕ (Tot A B) fun n =>
     (DirectSum.lof B ℕ (CoeffQuot A B) (n + 1)).comp (wedgeD (n := n) b)
@@ -550,7 +580,8 @@ private lemma wedgeTot_anticomm (x y : B) :
   exact h
 
 variable (A B) in
-/-- Prepending a slot is an `A`-derivation of `B` into the endomorphisms of `⨁ₙ Sₙ ⧸ Rₙ`. -/
+/-- Prepending a slot is an {lean}`A`-derivation of {lean}`B` into the endomorphisms of
+$`\bigoplus_n S_n / R_n`. -/
 private noncomputable def wedgeDerivation : Derivation A B (Module.End B (Tot A B)) where
   toFun := wedgeTot A
   map_add' := wedgeTot_add
@@ -561,7 +592,8 @@ private noncomputable def wedgeDerivation : Derivation A B (Module.End B (Tot A 
   leibniz' := wedgeTot_mul
 
 variable (A B) in
-/-- The `B`-linear map `Ω[B⁄A] → Module.End B (⨁ₙ Sₙ ⧸ Rₙ)`, `db ↦ (prepend the slot b)`. -/
+/-- The {lean}`B`-linear map $`\Omega_{B/A} \to \operatorname{End}_B(\bigoplus_n S_n / R_n)`,
+$`db \mapsto` (prepend the slot $`b`). -/
 private noncomputable def wedgeOmega : Ω[B⁄A] →ₗ[B] Module.End B (Tot A B) :=
   Derivation.liftKaehlerDifferential (M := Module.End B (Tot A B)) (wedgeDerivation A B)
 
@@ -599,7 +631,8 @@ private lemma wedgeOmega_mul_self (ω : Ω[B⁄A]) : wedgeOmega A B ω * wedgeOm
   | smul b x _ hx => rw [map_smul, smul_mul_smul_comm, hx, smul_zero]
 
 variable (A B) in
-/-- The action of the exterior algebra `⋀[B] Ω[B⁄A]` on `⨁ₙ Sₙ ⧸ Rₙ` by prepending slots. -/
+/-- The action of the exterior algebra $`\bigwedge_B \Omega_{B/A}` on $`\bigoplus_n S_n / R_n` by
+prepending slots. -/
 private noncomputable def wedgeAction : ExteriorAlgebra B Ω[B⁄A] →ₐ[B] Module.End B (Tot A B) :=
   ExteriorAlgebra.lift B ⟨wedgeOmega A B, wedgeOmega_mul_self⟩
 
@@ -608,7 +641,7 @@ private lemma wedgeAction_ι (ω : Ω[B⁄A]) :
   ExteriorAlgebra.lift_ι_apply _ _ _ _
 
 variable (A B) in
-/-- The class of the unit symbol `[1; ()]` in degree zero. -/
+/-- The class of the unit symbol $`[1; ()]` in degree zero. -/
 private noncomputable def unitSymbol : Tot A B :=
   DirectSum.lof B ℕ (CoeffQuot A B) 0 (mkC A B 0 (sym A 1 ![]))
 
@@ -625,7 +658,8 @@ private lemma wedgeAction_ιMulti (v : Fin n → B) :
       wedgeOmega_D, wedgeTot_lof, wedgeD_mkC_sym]
 
 variable (A B n) in
-/-- The left inverse of `symbolMap` modulo `Rₙ`, as a `B`-linear map `Ωⁿ → Sₙ ⧸ Rₙ`. -/
+/-- The left inverse of {name}`symbolMap` modulo $`R_n`, as a {lean}`B`-linear map
+$`\Omega^n \to S_n / R_n`. -/
 private noncomputable def invMap : Forms A B n →ₗ[B] CoeffQuot A B n :=
   DirectSum.component B ℕ (CoeffQuot A B) n ∘ₗ LinearMap.applyₗ (unitSymbol A B) ∘ₗ
     (wedgeAction A B).toLinearMap ∘ₗ (⋀[B]^n Ω[B⁄A]).subtype
@@ -642,15 +676,15 @@ private lemma invMap_symbolMap (s : Symbols A B n) :
 
 variable (A B n)
 
-/-- **The differential-symbol presentation of differential forms.** The kernel of the evaluation
-`[c; v] ↦ c • dv₀ ∧ ⋯ ∧ dvₙ₋₁` of differential symbols is exactly the span `Rₙ` of the six
-relation families, for every `n`. -/
+/-- *The differential-symbol presentation of differential forms.* The kernel of the evaluation
+$`[c; v] \mapsto c \cdot dv_0 \land \cdots \land dv_{n-1}` of differential symbols is exactly the
+span $`R_n` of the six relation families, for every {lean}`n`. -/
 public theorem symbolRelations_ker : LinearMap.ker (symbolMap A B n) = symbolRelations A B n := by
   refine le_antisymm (fun s hs => ?_) symbolRelations_le_ker
   rw [← mkC_eq_zero_iff, ← invMap_symbolMap, LinearMap.mem_ker.1 hs, map_zero]
 
-/-- The `A`-linear equivalence `Sₙ ⧸ Rₙ ≃ₗ[A] Ωⁿ` induced by the evaluation of differential
-symbols. -/
+/-- The {lean}`A`-linear equivalence $`S_n / R_n \simeq_{A} \Omega^n` induced by the evaluation of
+differential symbols. -/
 public noncomputable def symbolQuotientEquiv :
     (Symbols A B n ⧸ symbolRelations A B n) ≃ₗ[A] Forms A B n :=
   (Submodule.quotEquivOfEq _ _ (symbolRelations_ker A B n).symm).trans
@@ -658,20 +692,21 @@ public noncomputable def symbolQuotientEquiv :
 
 variable {A B n}
 
-/-- `symbolQuotientEquiv` sends the class of a symbol to its evaluation. -/
+/-- {name}`symbolQuotientEquiv` sends the class of a symbol to its evaluation. -/
 @[simp]
 public theorem symbolQuotientEquiv_mk (s : Symbols A B n) :
     symbolQuotientEquiv A B n (Submodule.Quotient.mk s) = symbolMap A B n s := by
   simp [symbolQuotientEquiv]
 
-/-- Descent along the differential-symbol presentation: an `A`-linear map on symbols that kills
-the relations `Rₙ` induces an `A`-linear map on forms `Ωⁿ`. -/
+/-- Descent along the differential-symbol presentation: an {lean}`A`-linear map on symbols that
+kills the relations $`R_n` induces an {lean}`A`-linear map on forms $`\Omega^n`. -/
 public noncomputable def liftSymbols {M : Type*} [AddCommGroup M] [Module A M]
     (g : Symbols A B n →ₗ[A] M) (hg : symbolRelations A B n ≤ LinearMap.ker g) :
     Forms A B n →ₗ[A] M :=
   (symbolRelations A B n).liftQ g hg ∘ₗ (symbolQuotientEquiv A B n).symm.toLinearMap
 
-/-- The map induced by `liftSymbols g hg` sends `c • dv₀ ∧ ⋯ ∧ dvₙ₋₁` to `g [c; v]`. -/
+/-- The map induced by {lean}`liftSymbols g hg` sends $`c \cdot dv_0 \land \cdots \land dv_{n-1}` to
+$`g([c; v])`. -/
 @[simp]
 public theorem liftSymbols_elementary {M : Type*} [AddCommGroup M] [Module A M]
     (g : Symbols A B n →ₗ[A] M) (hg : symbolRelations A B n ≤ LinearMap.ker g) (c : B)

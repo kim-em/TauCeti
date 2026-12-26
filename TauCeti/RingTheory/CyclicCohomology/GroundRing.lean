@@ -10,73 +10,89 @@ public import TauCeti.RingTheory.HochschildCohomology.Complex
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Algebra.Ring.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic cohomology of the ground ring
 
-For a commutative ring `R` and an `R`-module `M`, this file computes the cyclic cohomology
-`HCⁿ(R; M)` of `R` regarded as an algebra over itself. Every `M`-valued `n`-cochain on `R` is a
-product cochain `(a₀, …, aₙ) ↦ (a₀ ⋯ aₙ) • m` (Mathlib's `MultilinearMap.mkPiRing`). Every
-Hochschild face preserves the product of the entries, so the Hochschild coboundary of the
-product cochain is `(∑ᵢ (-1)ⁱ) • (a₀ ⋯ aₙ₊₁) • m`: it vanishes in even degree and is the product
-cochain of the same `m` in odd degree. Rotating the entries does not change their product, so the
-product cochain is cyclic exactly when `(-1)ⁿ • m = m`. These cochain and cocycle computations
-hold over any commutative semiring `R`.
+For a commutative ring $`R` and an $`R`-module $`M`, this file computes the cyclic cohomology
+$`\operatorname{HC}^n(R; M)` of $`R` regarded as an algebra over itself. Every $`M`-valued
+$`n`-cochain on $`R` is a product cochain $`(a_0, \ldots, a_n) \mapsto (a_0 \cdots a_n) \cdot m`
+(Mathlib's {name}`MultilinearMap.mkPiRing`). Every Hochschild face preserves the product of the
+entries, so the Hochschild coboundary of the product cochain is
+$`\left(\sum_i (-1)^i\right) \cdot (a_0 \cdots a_{n+1}) \cdot m`: it vanishes in even degree and is
+the product cochain of the same $`m` in odd degree. Rotating the entries does not change their
+product, so the product cochain is cyclic exactly when $`(-1)^n \cdot m = m`. These cochain and
+cocycle computations hold over any commutative semiring $`R`.
 
 Consequently:
 
-* in odd degree there are no nonzero cyclic cocycles, and `HCⁿ(R; M) = 0`;
-* in even degree every cochain is a cyclic cocycle, and `m ↦ [(a₀ ⋯ aₙ) • m]` maps `M` onto
-  `HCⁿ(R; M)`. In degree zero it is injective; in positive even degree its kernel is the
-  `2`-torsion of `M`, the values of cyclic cochains of the preceding odd degree.
+* in odd degree there are no nonzero cyclic cocycles, and $`\operatorname{HC}^n(R; M) = 0`;
+* in even degree every cochain is a cyclic cocycle, and $`m \mapsto [(a_0 \cdots a_n) \cdot m]` maps
+  $`M` onto $`\operatorname{HC}^n(R; M)`. In degree zero it is injective; in positive even degree
+  its kernel is the $`2`-torsion of $`M`, the values of cyclic cochains of the preceding odd degree.
 
-So `HC²ᵏ(R; M) ≅ M` whenever multiplication by `2` is injective on `M`, for instance
-`HC²ᵏ(ℂ) ≅ ℂ` and `HC²ᵏ⁺¹(ℂ) = 0`. Over a general commutative ring,
-`HC²ᵏ⁺²(R; M) ≅ M ⧸ M[2]` where `M[2]` is the `2`-torsion submodule.
+So $`\operatorname{HC}^{2k}(R; M) \cong M` whenever multiplication by $`2` is injective on $`M`, for
+instance $`\operatorname{HC}^{2k}(\mathbb{C}) \cong \mathbb{C}` and
+$`\operatorname{HC}^{2k+1}(\mathbb{C}) = 0`. Over a general commutative ring,
+$`\operatorname{HC}^{2k+2}(R; M) \cong M / M[2]` where $`M[2]` is the $`2`-torsion submodule.
 
-The same computation shows that the Hochschild cohomology `HHⁿ(R, Hom_R(R, M))` vanishes for
-`n ≠ 0`: the Hochschild complex is `M →0 M →id M →0 M →id ⋯`.
+The same computation shows that the Hochschild cohomology
+$`\operatorname{HH}^n(R, \operatorname{Hom}_R(R, M))` vanishes for $`n \ne 0`: the Hochschild
+complex is $`M \to0 M \to id M \to0 M \to id \cdots`.
 
-Under Connes' periodicity operator (`TauCeti.cyclicCocyclesPeriodicity`,
-`TauCeti.cyclicCohomology.periodicity`), the product cochain in even degree `n` is multiplied by
-`n / 2 + 1` (`TauCeti.cyclicCohomology.periodicity_mkPiRing`). In particular, the calibrated scalar
-`2m`-cocycles `σₘ(a₀, …, a₂ₘ) = m! a₀ ⋯ a₂ₘ` (`TauCeti.scalarCocycle`) satisfy `S(σₘ) = σₘ₊₁`
-(`TauCeti.cyclicCocyclesPeriodicity_scalarCocycle`).
+Under Connes' periodicity operator ({name}`TauCeti.cyclicCocyclesPeriodicity`,
+{name}`TauCeti.cyclicCohomology.periodicity`), the product cochain in even degree $`n` is multiplied
+by $`n / 2 + 1` ({forward}`TauCeti.cyclicCohomology.periodicity_mkPiRing`). In particular, the
+calibrated scalar $`2m`-cocycles $`\sigma_m(a_0, \ldots, a_{2m}) = m! a_0 \cdots a_{2m}`
+({forward}`TauCeti.scalarCocycle`) satisfy $`S(\sigma_m) = \sigma_{m+1}`
+({forward}`TauCeti.cyclicCocyclesPeriodicity_scalarCocycle`).
 
 This is the unreduced cyclic-cochain theory of the ground ring. As in
-`TauCeti.RingTheory.CyclicCohomology.Cohomology`, it agrees with the cyclic-bicomplex theory
-when `R` contains `ℚ`. It contrasts with the reduced theory of
-`TauCeti.RingTheory.CyclicCohomology.Reduced`, whose complex for the ground ring is zero.
+{module}`TauCeti.RingTheory.CyclicCohomology.Cohomology`, it agrees with the cyclic-bicomplex theory
+when $`R` contains $`\mathbb{Q}`. It contrasts with the reduced theory of
+{module -checked}`TauCeti.RingTheory.CyclicCohomology.Reduced`, whose complex for the ground ring is
+zero.
 
 ## Main definitions
 
-* `TauCeti.mkPiRingCocycle`: the product cochain of `m` in even degree, as a cyclic cocycle.
-* `TauCeti.cyclicCohomology.mkPiRing`: the class in even degree of the product cochain of `m`.
-* `TauCeti.cyclicCohomology.selfEquiv`: `M ≃ HCⁿ(R; M)` for even `n` when `M` has no `2`-torsion.
-* `TauCeti.cyclicCohomology.selfQuotEquiv`: `M ⧸ M[2] ≃ HCⁿ(R; M)` for even `n ≠ 0`.
-* `TauCeti.scalarCocycle`: the calibrated scalar cyclic `2m`-cocycle
-  `σₘ(a₀, …, a₂ₘ) = m! a₀ ⋯ a₂ₘ` on a commutative ring.
+* {forward}`TauCeti.mkPiRingCocycle`: the product cochain of $`m` in even degree, as a cyclic
+  cocycle.
+* {forward}`TauCeti.cyclicCohomology.mkPiRing`: the class in even degree of the product cochain of
+  $`m`.
+* {forward}`TauCeti.cyclicCohomology.selfEquiv`: $`M \simeq \operatorname{HC}^n(R; M)` for even $`n`
+  when $`M` has no $`2`-torsion.
+* {forward}`TauCeti.cyclicCohomology.selfQuotEquiv`: $`M / M[2] \simeq \operatorname{HC}^n(R; M)`
+  for even $`n \ne 0`.
+* {forward}`TauCeti.scalarCocycle`: the calibrated scalar cyclic $`2m`-cocycle
+  $`\sigma_m(a_0, \ldots, a_{2m}) = m! a_0 \cdots a_{2m}` on a commutative ring.
 
 ## Main results
 
-* `TauCeti.hochschildCoboundary_mkPiRing_of_even`, `TauCeti.hochschildCoboundary_mkPiRing_of_odd`:
-  the Hochschild coboundary of a product cochain.
-* `TauCeti.mkPiRing_mem_cyclicCochains_iff`: the product cochain of `m` is cyclic exactly when
-  `(-1)ⁿ • m = m`.
-* `TauCeti.cyclicCocycles_self_of_even`, `TauCeti.cyclicCocycles_self_of_odd`: the cyclic cocycles
-  of the ground ring are all cochains in even degree and zero in odd degree.
-* `TauCeti.isZero_cyclicCohomology_self_of_odd`: `HCⁿ(R; M) = 0` for odd `n`.
-* `TauCeti.isZero_hochschildCohomology_self`: `HHⁿ(R, Hom_R(R, M)) = 0` for `n ≠ 0`.
-* `TauCeti.cyclicCohomology.mkPiRing_surjective`, `TauCeti.cyclicCohomology.ker_mkPiRing`: the
-  class map is surjective, with kernel the `2`-torsion of `M` in positive even degree.
-* `TauCeti.cyclicCohomology.periodicity_mkPiRing`: Connes' periodicity operator multiplies
-  `mkPiRing` by `n / 2 + 1`.
-* `TauCeti.cyclicCocyclesPeriodicity_scalarCocycle`: `S(σₘ) = σₘ₊₁`.
+* {forward}`TauCeti.hochschildCoboundary_mkPiRing_of_even`,
+  {forward}`TauCeti.hochschildCoboundary_mkPiRing_of_odd`: the Hochschild coboundary of a product
+  cochain.
+* {forward}`TauCeti.mkPiRing_mem_cyclicCochains_iff`: the product cochain of $`m` is cyclic exactly
+  when $`(-1)^n \cdot m = m`.
+* {forward}`TauCeti.cyclicCocycles_self_of_even`, {forward}`TauCeti.cyclicCocycles_self_of_odd`: the
+  cyclic cocycles of the ground ring are all cochains in even degree and zero in odd degree.
+* {forward}`TauCeti.isZero_cyclicCohomology_self_of_odd`: $`\operatorname{HC}^n(R; M) = 0` for odd
+  $`n`.
+* {forward}`TauCeti.isZero_hochschildCohomology_self`:
+  $`\operatorname{HH}^n(R, \operatorname{Hom}_R(R, M)) = 0` for $`n \ne 0`.
+* {forward}`TauCeti.cyclicCohomology.mkPiRing_surjective`,
+  {forward}`TauCeti.cyclicCohomology.ker_mkPiRing`: the class map is surjective, with kernel the
+  $`2`-torsion of $`M` in positive even degree.
+* {forward}`TauCeti.cyclicCohomology.periodicity_mkPiRing`: Connes' periodicity operator multiplies
+  {forward (full := TauCeti.cyclicCohomology.mkPiRing)}`mkPiRing` by $`n / 2 + 1`.
+* {forward}`TauCeti.cyclicCocyclesPeriodicity_scalarCocycle`: $`S(\sigma_m) = \sigma_{m+1}`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §2.1–2.2.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §2.1–2.2.
 -/
 
 public section
@@ -111,7 +127,8 @@ theorem hochschildCoboundary_mkPiRing_of_even (hn : Even n) (m : M) :
   simp [hochschildCoboundary_mkPiRing, hn]
 
 /-- In odd degree the Hochschild coboundary of the product cochain
-`(a₀, …, aₙ) ↦ (a₀ ⋯ aₙ) • m` is the product cochain `(a₀, …, aₙ₊₁) ↦ (a₀ ⋯ aₙ₊₁) • m`. -/
+$`(a_0, \ldots, a_n) \mapsto (a_0 \cdots a_n) \cdot m` is the product cochain
+$`(a_0, \ldots, a_{n+1}) \mapsto (a_0 \cdots a_{n+1}) \cdot m`. -/
 @[simp]
 theorem hochschildCoboundary_mkPiRing_of_odd (hn : Odd n) (m : M) :
     hochschildCoboundary R R M n (MultilinearMap.mkPiRing R (Fin (n + 1)) m) =
@@ -125,7 +142,7 @@ theorem hochschildCoboundary_self_of_even (hn : Even n)
   rw [← φ.mkPiRing_apply_one_eq_self, hochschildCoboundary_mkPiRing_of_even R M hn]
 
 /-- In odd degree the Hochschild coboundary of a cochain on the ground ring is the product
-cochain of its value at `(1, …, 1)`. -/
+cochain of its value at $`(1, \ldots, 1)`. -/
 theorem hochschildCoboundary_self_of_odd (hn : Odd n)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ R) M) :
     hochschildCoboundary R R M n φ =
@@ -134,8 +151,8 @@ theorem hochschildCoboundary_self_of_odd (hn : Odd n)
   simp
 
 variable {R M} in
-/-- The product cochain `(a₀, …, aₙ) ↦ (a₀ ⋯ aₙ) • m` is cyclic exactly when
-`(-1)ⁿ • m = m`. -/
+/-- The product cochain $`(a_0, \ldots, a_n) \mapsto (a_0 \cdots a_n) \cdot m` is cyclic exactly
+when $`(-1)^n \cdot m = m`. -/
 theorem mkPiRing_mem_cyclicCochains_iff {m : M} :
     MultilinearMap.mkPiRing R (Fin (n + 1)) m ∈ cyclicCochains R R M n ↔
       (-1 : ℤ) ^ n • m = m := by
@@ -146,7 +163,7 @@ theorem mkPiRing_mem_cyclicCochains_iff {m : M} :
     exact congrArg (· • m) (Equiv.prod_comp (finRotate (n + 1)).symm a)
 
 variable {R M} in
-/-- In odd degree the product cochain of `m` is cyclic exactly when `2 • m = 0`. -/
+/-- In odd degree the product cochain of {lean}`m` is cyclic exactly when $`2 \cdot m = 0`. -/
 theorem mkPiRing_mem_cyclicCochains_iff_of_odd (hn : Odd n) {m : M} :
     MultilinearMap.mkPiRing R (Fin (n + 1)) m ∈ cyclicCochains R R M n ↔ (2 : R) • m = 0 := by
   rw [mkPiRing_mem_cyclicCochains_iff, hn.neg_one_pow, neg_one_smul, neg_eq_iff_add_eq_zero,
@@ -175,13 +192,14 @@ theorem cyclicCocycles_self_of_odd (hn : Odd n) : cyclicCocycles R R M n = ⊥ :
 
 /-! ### Even cocycle representatives -/
 
-/-- The product cochain of `m` in even degree, as a cyclic cocycle. -/
+/-- The product cochain of $`m` in even degree, as a cyclic cocycle. -/
 def mkPiRingCocycle (hn : Even n) : M →ₗ[R] cyclicCocycles R R M n :=
   ((MultilinearMap.piRingEquiv (R := R) (ι := Fin (n + 1))).toLinearMap.codRestrict
     (cyclicCochains R R M n) fun _ ↦ by simp [cyclicCochains_self_of_even R M hn]).codRestrict
     (cyclicCocycles R R M n) fun _ ↦ by simp [cyclicCocycles_self_of_even R M hn]
 
-/-- The underlying multilinear map of `mkPiRingCocycle R M hn m` is `MultilinearMap.mkPiRing`. -/
+/-- The underlying multilinear map of {lean}`mkPiRingCocycle R M hn m` is
+{name}`MultilinearMap.mkPiRing`. -/
 @[simp]
 theorem coe_mkPiRingCocycle (hn : Even n) (m : M) :
     ((mkPiRingCocycle R M hn m : cyclicCochains R R M n) :
@@ -219,9 +237,9 @@ theorem isZero_cyclicCohomology_self_of_odd (hn : Odd n) :
 
 /-! ### Hochschild cohomology -/
 
-/-- The Hochschild cohomology `HHⁿ(R, Hom_R(R, M))` of the ground ring vanishes in positive
-degree: in even degree every cochain is the coboundary of a product cochain, and in odd degree the
-only cocycle is zero. -/
+/-- The Hochschild cohomology $`\operatorname{HH}^n(R, \operatorname{Hom}_R(R, M))` of the ground
+ring vanishes in positive degree: in even degree every cochain is the coboundary of a product
+cochain, and in odd degree the only cocycle is zero. -/
 theorem isZero_hochschildCohomology_self (hn : n ≠ 0) :
     IsZero (hochschildCohomology R R M n) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
@@ -243,12 +261,12 @@ theorem isZero_hochschildCohomology_self (hn : n ≠ 0) :
 
 namespace cyclicCohomology
 
-/-- For even `n`, the class in `HCⁿ(R; M)` of the product cochain
-`(a₀, …, aₙ) ↦ (a₀ ⋯ aₙ) • m`. -/
+/-- For even {lean}`n`, the class in $`\operatorname{HC}^n(R; M)` of the product cochain
+$`(a_0, \ldots, a_n) \mapsto (a_0 \cdots a_n) \cdot m`. -/
 def mkPiRing (n : ℕ) (hn : Even n) : M →ₗ[R] cyclicCohomology R R M n :=
   mk R R M n ∘ₗ mkPiRingCocycle R M hn
 
-/-- `mkPiRing R M n hn m` is the class of the product cochain of `m`. -/
+/-- {lean}`mkPiRing R M n hn m` is the class of the product cochain of {lean}`m`. -/
 theorem mkPiRing_apply (hn : Even n) (m : M) :
     mkPiRing R M n hn m =
       mk R R M n ⟨⟨MultilinearMap.mkPiRing R (Fin (n + 1)) m,
@@ -256,8 +274,8 @@ theorem mkPiRing_apply (hn : Even n) (m : M) :
         by simp [cyclicCocycles_self_of_even R M hn]⟩ :=
   (rfl)
 
-/-- In even degree the class of a cyclic cocycle `φ` is the class of the product cochain of its
-value `φ(1, …, 1)`. -/
+/-- In even degree the class of a cyclic cocycle {lean}`φ` is the class of the product cochain of
+its value $`\varphi(1, \ldots, 1)`. -/
 theorem mk_eq_mkPiRing (hn : Even n) (φ : cyclicCocycles R R M n) :
     mk R R M n φ =
       mkPiRing R M n hn ((φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ R) M) fun _ ↦
@@ -270,9 +288,9 @@ theorem mkPiRing_surjective (hn : Even n) : Function.Surjective (mkPiRing R M n 
   (mk_surjective R R M n).comp (mkPiRingCocycle_surjective R M hn)
 
 variable {R M} in
-/-- In positive even degree the class of the product cochain of `m` vanishes exactly when
-`2 • m = 0`: the coboundaries are the product cochains of `2`-torsion elements, which are cyclic
-in the preceding odd degree. -/
+/-- In positive even degree the class of the product cochain of {lean}`m` vanishes exactly when
+$`2 \cdot m = 0`: the coboundaries are the product cochains of $`2`-torsion elements, which are
+cyclic in the preceding odd degree. -/
 theorem mkPiRing_eq_zero_iff (hn : Even n) (hn₀ : n ≠ 0) {m : M} :
     mkPiRing R M n hn m = 0 ↔ (2 : R) • m = 0 := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn₀
@@ -292,7 +310,7 @@ theorem mkPiRing_eq_zero_iff (hn : Even n) (hn₀ : n ≠ 0) {m : M} :
       rw [coe_cyclicHochschildCoboundary_apply, hochschildCoboundary_mkPiRing_of_odd R M hk,
         coe_mkPiRingCocycle]⟩
 
-/-- In positive even degree the kernel of the class map is the `2`-torsion of `M`. -/
+/-- In positive even degree the kernel of the class map is the $`2`-torsion of {lean}`M`. -/
 theorem ker_mkPiRing (hn : Even n) (hn₀ : n ≠ 0) :
     LinearMap.ker (mkPiRing R M n hn) = Submodule.torsionBy R M 2 := by
   ext m
@@ -303,7 +321,7 @@ theorem mkPiRing_zero_injective : Function.Injective (mkPiRing R M 0 even_zero) 
   (mk_zero_injective R R M).comp fun _ _ h ↦ MultilinearMap.mkPiRing_eq_iff.1
     (congrArg (fun φ : cyclicCocycles R R M 0 ↦ (φ : cyclicCochains R R M 0).val) h)
 
-/-- In even degree the class map is injective when `M` has no `2`-torsion. -/
+/-- In even degree the class map is injective when {lean}`M` has no $`2`-torsion. -/
 theorem mkPiRing_injective (hn : Even n) (h2 : IsSMulRegular M (2 : R)) :
     Function.Injective (mkPiRing R M n hn) := by
   rcases eq_or_ne n 0 with rfl | hn₀
@@ -311,20 +329,21 @@ theorem mkPiRing_injective (hn : Even n) (h2 : IsSMulRegular M (2 : R)) :
   · rw [← LinearMap.ker_eq_bot, ker_mkPiRing R M hn hn₀, ← isSMulRegular_iff_torsionBy_eq_bot]
     exact h2
 
-/-- If multiplication by `2` is injective on `M`, then `HCⁿ(R; M) ≅ M` in every even degree `n`,
-by the class of the product cochain. In particular `HC²ᵏ(ℂ) ≅ ℂ`. -/
+/-- If multiplication by $`2` is injective on {lean}`M`, then $`\operatorname{HC}^n(R; M) \cong M`
+in every even degree {lean}`n`, by the class of the product cochain. In particular
+$`\operatorname{HC}^{2k}(\mathbb{C}) \cong \mathbb{C}`. -/
 def selfEquiv (hn : Even n) (h2 : IsSMulRegular M (2 : R)) :
     M ≃ₗ[R] cyclicCohomology R R M n :=
   LinearEquiv.ofBijective (mkPiRing R M n hn)
     ⟨mkPiRing_injective R M hn h2, mkPiRing_surjective R M hn⟩
 
-/-- `selfEquiv` sends `m` to the class of its product cochain. -/
+/-- {name}`selfEquiv` sends {lean}`m` to the class of its product cochain. -/
 @[simp]
 theorem selfEquiv_apply (hn : Even n) (h2 : IsSMulRegular M (2 : R)) (m : M) :
     selfEquiv R M hn h2 m = mkPiRing R M n hn m :=
   (rfl)
 
-/-- The inverse of `selfEquiv` evaluates a representing cocycle at `(1, …, 1)`. -/
+/-- The inverse of {name}`selfEquiv` evaluates a representing cocycle at $`(1, \ldots, 1)`. -/
 @[simp]
 theorem selfEquiv_symm_mk (hn : Even n) (h2 : IsSMulRegular M (2 : R))
     (φ : cyclicCocycles R R M n) :
@@ -332,14 +351,14 @@ theorem selfEquiv_symm_mk (hn : Even n) (h2 : IsSMulRegular M (2 : R))
       (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ R) M) fun _ ↦ 1 := by
   rw [LinearEquiv.symm_apply_eq, selfEquiv_apply, mk_eq_mkPiRing R M hn]
 
-/-- In positive even degree `HCⁿ(R; M)` is the quotient of `M` by its `2`-torsion, by the class
-of the product cochain. -/
+/-- In positive even degree $`\operatorname{HC}^n(R; M)` is the quotient of {lean}`M` by its
+$`2`-torsion, by the class of the product cochain. -/
 def selfQuotEquiv (hn : Even n) (hn₀ : n ≠ 0) :
     (M ⧸ Submodule.torsionBy R M 2) ≃ₗ[R] cyclicCohomology R R M n :=
   (Submodule.quotEquivOfEq _ _ (ker_mkPiRing R M hn hn₀).symm).trans
     ((mkPiRing R M n hn).quotKerEquivOfSurjective (mkPiRing_surjective R M hn))
 
-/-- `selfQuotEquiv` sends the class of `m` to the class of its product cochain. -/
+/-- {name}`selfQuotEquiv` sends the class of {lean}`m` to the class of its product cochain. -/
 @[simp]
 theorem selfQuotEquiv_mk (hn : Even n) (hn₀ : n ≠ 0) (m : M) :
     selfQuotEquiv R M hn hn₀ (Submodule.Quotient.mk m) = mkPiRing R M n hn m :=
@@ -347,8 +366,8 @@ theorem selfQuotEquiv_mk (hn : Even n) (hn₀ : n ≠ 0) (m : M) :
     simp only [selfQuotEquiv, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk]
     exact LinearMap.quotKerEquivOfSurjective_apply_mk _ _ m
 
-/-- The inverse of `selfQuotEquiv` sends a represented cohomology class to the quotient class of
-the representing cocycle's value at `(1, …, 1)`. -/
+/-- The inverse of {name}`selfQuotEquiv` sends a represented cohomology class to the quotient class
+of the representing cocycle's value at $`(1, \ldots, 1)`. -/
 @[simp]
 theorem selfQuotEquiv_symm_mk (hn : Even n) (hn₀ : n ≠ 0)
     (φ : cyclicCocycles R R M n) :
@@ -361,8 +380,8 @@ section Periodicity
 
 variable [Algebra ℚ R]
 
-/-- On the ground ring `R`, Connes' periodicity operator sends the even-degree product class
-`mkPiRing R M n hn x` to `n / 2 + 1` times `mkPiRing R M (n + 2) _ x`. -/
+/-- On the ground ring {lean}`R`, Connes' periodicity operator sends the even-degree product class
+{lean}`mkPiRing R M n hn x` to $`n / 2 + 1` times {lean}`mkPiRing R M (n + 2) _ x`. -/
 @[simp]
 theorem periodicity_mkPiRing {n : ℕ} (hn : Even n) (x : M) :
     periodicity R R M n (mkPiRing R M n hn x) =
@@ -387,30 +406,31 @@ open scoped Nat
 
 variable (k : Type*) [CommRing k]
 
-/-- The **calibrated scalar cyclic `2m`-cocycle** `σₘ` on a commutative ring `k`, defined by
-`σₘ(a₀, …, a₂ₘ) = m! a₀ ⋯ a₂ₘ`. -/
+/-- The *calibrated scalar cyclic $`2m`-cocycle* $`\sigma_m` on a commutative ring {lean}`k`,
+defined by $`\sigma_m(a_0, \ldots, a_{2m}) = m! a_0 \cdots a_{2m}`. -/
 def scalarCocycle (m : ℕ) : cyclicCocycles k k k (2 * m) :=
   mkPiRingCocycle k k (even_two_mul m) (m ! : k)
 
-/-- Pointwise formula `σₘ(a₀, …, a₂ₘ) = m! ∏ᵢ aᵢ`. -/
+/-- Pointwise formula $`\sigma_m(a_0, \ldots, a_{2m}) = m! \prod_i a_i`. -/
 theorem scalarCocycle_apply (m : ℕ) (a : Fin (2 * m + 1) → k) :
     ((scalarCocycle k m : cyclicCochains k k k (2 * m)) :
       MultilinearMap (RingHom.id k) (fun _ : Fin (2 * m + 1) ↦ k) k) a = (m ! : k) * ∏ i, a i := by
   rw [scalarCocycle, coe_mkPiRingCocycle, MultilinearMap.mkPiRing_apply, smul_eq_mul, mul_comm]
 
-/-- In degree zero, `σ₀(a₀) = a₀` is the identity trace on `k`. -/
+/-- In degree zero, $`\sigma_0(a_0) = a_0` is the identity trace on {lean}`k`. -/
 theorem scalarCocycle_zero_apply (a : Fin 1 → k) :
     ((scalarCocycle k 0 : cyclicCochains k k k 0) :
       MultilinearMap (RingHom.id k) (fun _ : Fin 1 ↦ k) k) a = a 0 := by
   rw [scalarCocycle_apply k 0 a, Nat.factorial_zero, Nat.cast_one, one_mul, Fin.prod_univ_one]
 
-/-- In degree two, `σ₁(a₀, a₁, a₂) = a₀ a₁ a₂` is Connes' fundamental `2`-cocycle on `k`. -/
+/-- In degree two, $`\sigma_1(a_0, a_1, a_2) = a_0 a_1 a_2` is Connes' fundamental $`2`-cocycle on
+{lean}`k`. -/
 theorem scalarCocycle_one_apply (a : Fin 3 → k) :
     ((scalarCocycle k 1 : cyclicCochains k k k 2) :
       MultilinearMap (RingHom.id k) (fun _ : Fin 3 ↦ k) k) a = a 0 * a 1 * a 2 := by
   rw [scalarCocycle_apply k 1 a, Nat.factorial_one, Nat.cast_one, one_mul, Fin.prod_univ_three]
 
-/-- Connes' cocycle periodicity operator maps `σₘ` to `σₘ₊₁`. -/
+/-- Connes' cocycle periodicity operator maps $`\sigma_m` to $`\sigma_{m+1}`. -/
 @[simp]
 theorem cyclicCocyclesPeriodicity_scalarCocycle (m : ℕ) :
     cyclicCocyclesPeriodicity k k k (2 * m) (scalarCocycle k m) = scalarCocycle k (m + 1) := by
@@ -424,7 +444,8 @@ theorem cyclicCocyclesPeriodicity_scalarCocycle (m : ℕ) :
   -- `2 * m + 2` is definitionally `2 * (m + 1)` (`Nat.mul_succ`), matching `Fin (2 * (m + 1) + 1)`.
   exact (coe_mkPiRingCocycle k k (even_two_mul (m + 1)) ((m + 1)! : k)).symm
 
-/-- The cyclic cohomology class of `scalarCocycle k m` is `mkPiRing` of `m!`. -/
+/-- The cyclic cohomology class of {lean}`scalarCocycle k m` is
+{name (full := TauCeti.cyclicCohomology.mkPiRing)}`mkPiRing` of $`m!`. -/
 @[simp]
 theorem cyclicCohomology.mk_scalarCocycle (m : ℕ) :
     cyclicCohomology.mk k k k (2 * m) (scalarCocycle k m) =

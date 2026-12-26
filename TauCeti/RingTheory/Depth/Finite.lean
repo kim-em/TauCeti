@@ -9,39 +9,45 @@ public import TauCeti.RingTheory.Regular.RegularSequence
 import TauCeti.RingTheory.Finiteness.Action
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.LocalRing.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth along a finite ring map
 
-Let `R` be a Noetherian local ring with maximal ideal `𝔪`, let `S` be a finite `R`-algebra and let
-`N` be a finite `S`-module. The depth of `N` as an `R`-module, that is its `𝔪`-depth, is the
-minimum of the depths of the localizations `N_𝔫` over the maximal ideals `𝔫` of `S` (Stacks,
-Lemma 10.72.11 (0AUK)). So a lower bound on the depth over the local ring `R` is the same as the
-same lower bound at every closed point of the semi-local scheme `Spec S`. For instance, if `R`
-has depth at least two and `S` is free over `R`, then every localization of `S` at a maximal ideal
-has depth at least two.
+Let $`R` be a Noetherian local ring with maximal ideal $`\mathfrak{m}`, let $`S` be a finite
+$`R`-algebra and let $`N` be a finite $`S`-module. The depth of $`N` as an $`R`-module, that is its
+$`\mathfrak{m}`-depth, is the minimum of the depths of the localizations $`N_{\mathfrak{n}}` over
+the maximal ideals $`\mathfrak{n}` of $`S` (Stacks, Lemma 10.72.11 (0AUK)). So a lower bound on the
+depth over the local ring $`R` is the same as the same lower bound at every closed point of the
+semi-local scheme $`\operatorname{Spec} S`. For instance, if $`R` has depth at least two and $`S` is
+free over $`R`, then every localization of $`S` at a maximal ideal has depth at least two.
 
 ## Main results
 
-* `IsLocalRing.depth_eq_zero_iff_exists_isMaximal`: `N` has depth zero over `R` if and only if some
-  localization `N_𝔫` at a maximal ideal of `S` has depth zero; this holds for every `S`-module `N`.
-* `IsLocalRing.le_depth_iff_forall_isMaximal`: `n ≤ depth N` over `R` if and only if
-  `n ≤ depth N_𝔫` for every maximal ideal `𝔫` of `S`.
-* `IsLocalRing.depth_eq_iInf_localization_maximal`: the depth of `N` over `R` is the infimum of
-  the depths of the localizations `N_𝔫` (Stacks, Lemma 10.72.11 (0AUK)).
-* `TauCeti.depth_eq_depth_of_restrictScalars_finite`: restriction of scalars preserves
+* {forward}`IsLocalRing.depth_eq_zero_iff_exists_isMaximal`: $`N` has depth zero over $`R` if and
+  only if some localization $`N_{\mathfrak{n}}` at a maximal ideal of $`S` has depth zero; this
+  holds for every $`S`-module $`N`.
+* {forward}`IsLocalRing.le_depth_iff_forall_isMaximal`: $`n \le \operatorname{depth}(N)` over $`R`
+  if and only if $`n \le \operatorname{depth}(N_{\mathfrak{n}})` for every maximal ideal
+  $`\mathfrak{n}` of $`S`.
+* {forward}`IsLocalRing.depth_eq_iInf_localization_maximal`: the depth of $`N` over $`R` is the
+  infimum of the depths of the localizations $`N_{\mathfrak{n}}` (Stacks, Lemma 10.72.11 (0AUK)).
+* {forward}`TauCeti.depth_eq_depth_of_restrictScalars_finite`: restriction of scalars preserves
   depth for a module finite over the local base.
 
 ## Proof
 
-The maximal ideals of `S` are the primes lying over `𝔪`, because `S` is integral over `R`. So `𝔪`
-is an associated prime of `N` over `R` if and only if some maximal ideal of `S` is an associated
-prime of `N` over `S`, which gives the case of depth zero. Otherwise some `x ∈ 𝔪` is `N`-regular,
-and dividing by `x` lowers both the depth over `R` and every depth `depth N_𝔫` by exactly one,
-which gives the general case by induction.
+The maximal ideals of $`S` are the primes lying over $`\mathfrak{m}`, because $`S` is integral over
+$`R`. So $`\mathfrak{m}` is an associated prime of $`N` over $`R` if and only if some maximal ideal
+of $`S` is an associated prime of $`N` over $`S`, which gives the case of depth zero. Otherwise some
+$`x \in \mathfrak{m}` is $`N`-regular, and dividing by $`x` lowers both the depth over $`R` and
+every depth $`\operatorname{depth}(N_{\mathfrak{n}})` by exactly one, which gives the general case
+by induction.
 
-For a nonzero module finite over `R`, its annihilator quotient of `S` is again local and is finite
-over `R` by `Module.isNoetherian_quotient_annihilator`. The finite-map and surjective depth
+For a nonzero module finite over $`R`, its annihilator quotient of $`S` is again local and is finite
+over $`R` by {name}`Module.isNoetherian_quotient_annihilator`. The finite-map and surjective depth
 comparisons then give the restriction-of-scalars equality. The zero module has infinite depth
 over both rings.
 
@@ -66,9 +72,9 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsLocalRing R] [Al
 variable [IsNoetherianRing R] [Small.{w} R] {N : Type w} [AddCommGroup N] [Module R N] [Module S N]
   [IsScalarTower R S N]
 
-/-- Let `S` be a finite algebra over a Noetherian local ring `R` and `N` an `S`-module. Then `N`
-has depth zero over `R` if and only if its localization at some maximal ideal of `S` has depth
-zero. -/
+/-- Let {lean}`S` be a finite algebra over a Noetherian local ring {lean}`R` and {lean}`N` an
+{lean}`S`-module. Then {lean}`N` has depth zero over {lean}`R` if and only if its localization at
+some maximal ideal of {lean}`S` has depth zero. -/
 theorem depth_eq_zero_iff_exists_isMaximal :
     depth (ModuleCat.of R N) = 0 ↔ ∃ (𝔫 : Ideal S) (_ : 𝔫.IsMaximal),
       depth (ModuleCat.of (Localization.AtPrime 𝔫) (LocalizedModule 𝔫.primeCompl N)) = 0 := by
@@ -87,8 +93,9 @@ theorem depth_eq_zero_iff_exists_isMaximal :
 
 variable [Module.Finite S N]
 
-/-- The localizations `N_𝔫` at maximal ideals, for a finite `S`-module `N`, and the `R`-module `N`
-satisfy the same lower bounds `n ≤ depth` for natural numbers `n`. -/
+/-- The localizations $`N_{\mathfrak{n}}` at maximal ideals, for a finite {lean}`S`-module
+{lean}`N`, and the {lean}`R`-module {lean}`N` satisfy the same lower bounds
+$`n \le \operatorname{depth}` for natural numbers {lean}`n`. -/
 private theorem natCast_le_depth_iff (n : ℕ) :
     (n : ℕ∞) ≤ depth (ModuleCat.of R N) ↔ ∀ (𝔫 : Ideal S) [𝔫.IsMaximal],
       (n : ℕ∞) ≤ depth (ModuleCat.of (Localization.AtPrime 𝔫)
@@ -125,9 +132,9 @@ private theorem natCast_le_depth_iff (n : ℕ) :
     rw [← TauCeti.depth_localizedModule_quotSMulTop_add_one regS 𝔫 hy,
       ENat.add_le_add_iff_right ENat.one_ne_top]
 
-/-- Let `S` be a finite algebra over a Noetherian local ring `R` and `N` a finite `S`-module. A
-lower bound holds for the depth of `N` over `R` if and only if it holds for the depth of the
-localization of `N` at every maximal ideal of `S`. -/
+/-- Let {lean}`S` be a finite algebra over a Noetherian local ring {lean}`R` and {lean}`N` a finite
+{lean}`S`-module. A lower bound holds for the depth of {lean}`N` over {lean}`R` if and only if it
+holds for the depth of the localization of {lean}`N` at every maximal ideal of {lean}`S`. -/
 theorem le_depth_iff_forall_isMaximal (n : ℕ∞) :
     n ≤ depth (ModuleCat.of R N) ↔ ∀ (𝔫 : Ideal S) [𝔫.IsMaximal],
       n ≤ depth (ModuleCat.of (Localization.AtPrime 𝔫) (LocalizedModule 𝔫.primeCompl N)) := by
@@ -135,9 +142,9 @@ theorem le_depth_iff_forall_isMaximal (n : ℕ∞) :
     (natCast_le_depth_iff k).1 (hk.trans h) 𝔫, fun h ↦ ENat.forall_natCast_le_iff_le.1 fun k hk ↦
       (natCast_le_depth_iff k).2 fun 𝔫 _ ↦ hk.trans (h 𝔫)⟩
 
-/-- **Depth along a finite ring map.** Let `S` be a finite algebra over a Noetherian local ring
-`R` and `N` a finite `S`-module. The depth of `N` as an `R`-module is the infimum of the depths of
-its localizations at the maximal ideals of `S`. -/
+/-- *Depth along a finite ring map.* Let {lean}`S` be a finite algebra over a Noetherian local ring
+{lean}`R` and {lean}`N` a finite {lean}`S`-module. The depth of {lean}`N` as an {lean}`R`-module is
+the infimum of the depths of its localizations at the maximal ideals of {lean}`S`. -/
 @[stacks 0AUK]
 theorem depth_eq_iInf_localization_maximal :
     depth (ModuleCat.of R N) = ⨅ 𝔫 : MaximalSpectrum S,
@@ -153,11 +160,11 @@ end IsLocalRing
 
 namespace TauCeti
 
-/-- Let `S` be a local `R`-algebra over a Noetherian local ring `R`. An `S`-module `M`
-that is finite over `R` by restriction of scalars has equal depths over `R` and `S`,
-without assuming that `S` is finite over `R`.
-`IsLocalRing.depth_eq_depth_of_surjective` identifies the depths over `S` and over
-`S ⧸ Module.annihilator S M`. -/
+/-- Let {lean}`S` be a local {lean}`R`-algebra over a Noetherian local ring {lean}`R`. An
+{lean}`S`-module {lean}`M` that is finite over {lean}`R` by restriction of scalars has equal depths
+over {lean}`R` and {lean}`S`, without assuming that {lean}`S` is finite over {lean}`R`.
+{name}`IsLocalRing.depth_eq_depth_of_surjective` identifies the depths over {lean}`S` and over
+{lean}`S ⧸ Module.annihilator S M`. -/
 theorem depth_eq_depth_of_restrictScalars_finite {R : Type u} {S : Type v} {M : Type w}
     [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [IsNoetherianRing R] [Small.{w} R] [Small.{w} S]

@@ -15,42 +15,46 @@ import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 import TauCeti.RingTheory.Localization.AsSubring
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations of integral closures of Dedekind domains are valuation rings
 
-The localization of a Dedekind domain at a prime is a local Dedekind domain, hence a principal
-ideal domain and so a valuation ring, as Mathlib's instances record. This passes to the integral
-closure `B` of a Dedekind domain `R` in a separable algebraic extension `L` of its fraction field
-`K`, which need not be finite and whose integral closure need not be Noetherian, for instance the
-ring of all algebraic integers in an algebraic closure of `ℚ`: every localization of `B` at a
-prime is a valuation ring (`IsIntegralClosure.preValuationRing_atPrime`), that is, `B` is a
-Prüfer domain.
+The localization of a Dedekind domain at a prime is a local Dedekind domain, hence a principal ideal
+domain and so a valuation ring, as Mathlib's instances record. This passes to the integral closure
+$`B` of a Dedekind domain $`R` in a separable algebraic extension $`L` of its fraction field $`K`,
+which need not be finite and whose integral closure need not be Noetherian, for instance the ring of
+all algebraic integers in an algebraic closure of $`\mathbb{Q}`: every localization of $`B` at a
+prime is a valuation ring ({forward}`IsIntegralClosure.preValuationRing_atPrime`), that is, $`B` is
+a Prüfer domain.
 
-The proof is the directed union over finite subextensions. An element `x ∈ L` lies in the finite
-separable extension `F = K(x)`, whose integral closure `C` of `R` is a Dedekind domain mapping to
-`B`. The localization of `C` at the prime `P ∩ C` is a valuation ring of `F`, so `x` or `x⁻¹` is a
-fraction `a / s` with `a, s ∈ C` and `s ∉ P`; read in `L`, this places `x` or `x⁻¹` in `B_P`.
+The proof is the directed union over finite subextensions. An element $`x \in L` lies in the finite
+separable extension $`F = K(x)`, whose integral closure $`C` of $`R` is a Dedekind domain mapping to
+$`B`. The localization of $`C` at the prime $`P \cap C` is a valuation ring of $`F`, so $`x` or
+$`x^{-1}` is a fraction $`a / s` with $`a, s \in C` and $`s \notin P`; read in $`L`, this places
+$`x` or $`x^{-1}` in $`B_P`.
 
-With `TauCeti/RingTheory/Valuation/LocalizationAtCenter.lean` this says that the valuation
-subrings of `L` containing `B` correspond to the primes of `B`, compatibly with Galois actions,
+With {module}`TauCeti.RingTheory.Valuation.LocalizationAtCenter` this says that the valuation
+subrings of $`L` containing $`B` correspond to the primes of $`B`, compatibly with Galois actions,
 decomposition and inertia groups, and Frobenius elements.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime_asIdeal`: at a nonzero prime, the
-  localization as a valuation subring is Mathlib's
-  `IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime`.
-* `ValuationSubring.IsCenteredAt.valuation_algebraMap_lt_of_mem_pow_of_notMem_pow`: for a valuation
-  subring centred at a nonzero prime `v` of a Dedekind domain embedded in a field, elements in
-  `v ^ k` have strictly smaller valuation than elements outside `v ^ k`.
-* `IsIntegralClosure.preValuationRing_atPrime`: the localizations at primes of the integral
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime_asIdeal`: at a nonzero prime,
+  the localization as a valuation subring is Mathlib's
+  {name}`IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime`.
+* {forward}`ValuationSubring.IsCenteredAt.valuation_algebraMap_lt_of_mem_pow_of_notMem_pow`: for a
+  valuation subring centred at a nonzero prime $`v` of a Dedekind domain embedded in a field,
+  elements in $`v^k` have strictly smaller valuation than elements outside $`v^k`.
+* {forward}`IsIntegralClosure.preValuationRing_atPrime`: the localizations at primes of the integral
   closure of a Dedekind domain in a separable algebraic extension of its fraction field are
   valuation rings.
 
 ## References
 
-* [N. Bourbaki, *Commutative Algebra*], Chapter VII, §2, and Chapter VI, §8, no. 5 for integral
+* \[N. Bourbaki, _Commutative Algebra_\], Chapter VII, §2, and Chapter VI, §8, no. 5 for integral
   closures in algebraic extensions and their localizations.
 * [The Stacks Project](https://stacks.math.columbia.edu/tag/0307), Tag 0307, integral closure and
   localization.
@@ -60,9 +64,11 @@ public section
 
 open scoped nonZeroDivisors
 
-/-- At a nonzero prime `v` of a Dedekind domain `C` with fraction field `L`, the localization at
-`v.asIdeal` realized inside `L` is Mathlib's `HeightOneSpectrum.valuationSubringAtPrime`. So the
-`Ideal.valuationSubringAtPrime` and `ValuationSubring.IsCenteredAt` API applies to it. -/
+/-- At a nonzero prime {lean}`v` of a Dedekind domain {lean}`C` with fraction field {lean}`L`, the
+localization at {lean}`v.asIdeal` realized inside {lean}`L` is Mathlib's
+{name (full := IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime)}`HeightOneSpectrum.valuationSubringAtPrime`.
+So the {name}`Ideal.valuationSubringAtPrime` and {name}`ValuationSubring.IsCenteredAt` API applies
+to it. -/
 theorem IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime_asIdeal {C L : Type*}
     [CommRing C] [IsDedekindDomain C] [Field L] [Algebra C L] [IsFractionRing C L]
     (v : HeightOneSpectrum C) :
@@ -73,8 +79,9 @@ theorem IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime_asIdeal {C L 
     IsDedekindDomain.HeightOneSpectrum.mem_valuationSubringAtPrime_iff]
   simp only [Ideal.mem_primeCompl_iff]
 
-/-- If a valuation subring `A` of a field `L` is centred at a nonzero prime `v` of a Dedekind
-domain `R` embedded into `L`, and `a ∈ v ^ k`, `b ∉ v ^ k`, then `A.valuation a < A.valuation b`. -/
+/-- If a valuation subring {lean}`A` of a field {lean}`L` is centred at a nonzero prime {lean}`v` of
+a Dedekind domain {lean}`R` embedded into {lean}`L`, and $`a \in v^k`, $`b \notin v^k`, then
+{lean}`A.valuation (algebraMap R L a) < A.valuation (algebraMap R L b)`. -/
 theorem ValuationSubring.IsCenteredAt.valuation_algebraMap_lt_of_mem_pow_of_notMem_pow
     {R L : Type*} [CommRing R] [IsDedekindDomain R] [Field L] [Algebra R L]
     {v : IsDedekindDomain.HeightOneSpectrum R} {A : ValuationSubring L}
@@ -120,10 +127,10 @@ variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsScalarTower R B L] [IsIntegralClosure B R L]
 
 include R K L in
-/-- **The integral closure of a Dedekind domain in a separable algebraic extension is a Prüfer
-domain**: if `R` is a Dedekind domain with fraction field `K` and `B` is the integral closure of
-`R` in a separable algebraic, possibly infinite, extension `L` of `K`, then the localization of
-`B` at every prime is a valuation ring. -/
+/-- *The integral closure of a Dedekind domain in a separable algebraic extension is a Prüfer
+domain*: if {lean}`R` is a Dedekind domain with fraction field {lean}`K` and {lean}`B` is the
+integral closure of {lean}`R` in a separable algebraic, possibly infinite, extension {lean}`L` of
+{lean}`K`, then the localization of {lean}`B` at every prime is a valuation ring. -/
 theorem preValuationRing_atPrime (P : Ideal B) [P.IsPrime] :
     PreValuationRing (Localization.AtPrime P) := by
   have : Algebra.IsAlgebraic R L :=

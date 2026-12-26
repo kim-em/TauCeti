@@ -9,21 +9,26 @@ public import Mathlib.Algebra.Lie.AdjointAction.Basic
 public import Mathlib.Algebra.Lie.OfAssociative
 public import TauCeti.RingTheory.Connection.Contraction
 public import Mathlib.RingTheory.Kaehler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of connections on derivations
 
-Contracting the one-forms of a Kähler-valued connection against a derivation gives the
-covariant derivative on the module. `TauCeti.ModuleConnection.evalDerivation` is linear in
-the derivation over the algebra and linear in the section over the base. Its Leibniz rule
-identifies the correction term for multiplying a section by a scalar.
-`evalDerivation_lie_smul_one` and `ad_evalDerivation_pow_apply_smul_one` express
-this rule and its iterates as commutators with scalar multiplication.
+Contracting the one-forms of a Kähler-valued connection against a derivation gives the covariant
+derivative on the module. {forward}`TauCeti.ModuleConnection.evalDerivation` is linear in the
+derivation over the algebra and linear in the section over the base. Its Leibniz rule identifies the
+correction term for multiplying a section by a scalar.
+{forward (full := TauCeti.ModuleConnection.evalDerivation_lie_smul_one)}`evalDerivation_lie_smul_one`
+and
+{forward (full := TauCeti.ModuleConnection.ad_evalDerivation_pow_apply_smul_one)}`ad_evalDerivation_pow_apply_smul_one`
+express this rule and its iterates as commutators with scalar multiplication.
 
 ## References
 
-* N. M. Katz, *Nilpotent connections and the monodromy theorem*, (1.0.4) and (1.1.0).
-  <https://www.numdam.org/item/PMIHES_1970__39__175_0/>
+* N. M. Katz, _Nilpotent connections and the monodromy theorem_, (1.0.4) and (1.1.0).
+  {url}`https://www.numdam.org/item/PMIHES_1970__39__175_0/`
 -/
 
 public section
@@ -33,7 +38,8 @@ namespace TauCeti.ModuleConnection
 variable {R A M N : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommMonoid M] [Module A M] [Module R M] [IsScalarTower R A M]
 
-/-- The covariant derivative along an `R`-derivation of `A`, linear over `A` in the derivation. -/
+/-- The covariant derivative along an {lean}`R`-derivation of {lean}`A`, linear over {lean}`A` in
+the derivation. -/
 noncomputable def evalDerivation (c : ModuleConnection (KaehlerDifferential.D R A) M) :
     Derivation R A A →ₗ[A] Module.End R M :=
   c.contract ∘ₗ (KaehlerDifferential.linearMapEquivDerivation R A).symm.toLinearMap
@@ -65,8 +71,8 @@ variable {M' : Type*} [AddCommGroup M'] [Module A M'] [Module R M']
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Commuting the covariant derivative along `D` with multiplication by `a` gives
-multiplication by `D a`. -/
+/-- Commuting the covariant derivative along {lean}`D` with multiplication by {lean}`a` gives
+multiplication by {lean}`D a`. -/
 theorem evalDerivation_lie_smul_one (c : ModuleConnection (KaehlerDifferential.D R A) M')
     (D : Derivation R A A) (a : A) :
     ⁅c.evalDerivation D, a • (1 : Module.End R M')⁆ = D a • (1 : Module.End R M') := by
@@ -75,8 +81,8 @@ theorem evalDerivation_lie_smul_one (c : ModuleConnection (KaehlerDifferential.D
     LinearMap.smul_apply, one_apply_eq_self, c.evalDerivation_leibniz,
     add_sub_cancel_left]
 
-/-- Iterating the commutator with the covariant derivative along `D` differentiates
-the scalar multiplication endomorphism by the corresponding iterate of `D`. -/
+/-- Iterating the commutator with the covariant derivative along {lean}`D` differentiates
+the scalar multiplication endomorphism by the corresponding iterate of {lean}`D`. -/
 theorem ad_evalDerivation_pow_apply_smul_one
     (c : ModuleConnection (KaehlerDifferential.D R A) M')
     (D : Derivation R A A) (a : A) (n : ℕ) :

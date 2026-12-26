@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Depth.Basic
 public import Mathlib.Algebra.Module.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Depth of localized Hom modules
 

@@ -8,59 +8,66 @@ module
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import TauCeti.RingTheory.CyclicCohomology.Cohomology
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic cocycles from a trace and derivations
 
-Let `τ : A → M` be a trace on a possibly nonunital algebra `A`, so `τ (x * y) = τ (y * x)`,
-and let `δ, δ₁, δ₂` be derivations of `A`. This file constructs the cochains
+Let $`\tau : A \to M` be a trace on a possibly nonunital algebra $`A`, so
+$`\tau(x \cdot y) = \tau(y \cdot x)`, and let $`\delta, \delta_1, \delta_2` be derivations of $`A`.
+This file constructs the cochains
 
-`ψ_δ(a₀, a₁) = τ(a₀ δ(a₁))` and
-`φ_{δ₁,δ₂}(a₀, a₁, a₂) = τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))`
+$`\psi_{\delta}(a_0, a_1) = \tau(a_0 \delta(a_1))` and
+$`\varphi_{\delta_1,\delta_2}(a_0, a_1, a_2) = \tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))`
 
-and proves that they are cyclic cocycles of degrees one and two when `τ` is invariant under the
-derivations, `τ ∘ δ = 0`, and, in degree two, the two derivations commute.
+and proves that they are cyclic cocycles of degrees one and two when $`\tau` is invariant under the
+derivations, $`\tau \circ \delta = 0`, and, in degree two, the two derivations commute.
 
 On the smooth noncommutative two-torus, with its canonical trace and its two basic derivations,
-`ψ_{δ₁}` and `ψ_{δ₂}` are the odd cocycles and `(2πi)⁻¹ φ_{δ₁,δ₂}` is the even cocycle in Connes'
-computation of its periodic cyclic cohomology. On the smooth functions on the circle, with `τ` the
-integral in the angle `θ` and `δ = d/dθ`, `ψ_δ` is `2πi` times the circle cocycle
-`(2πi)⁻¹ ∫ a₀ da₁`.
+$`\psi_{\delta_1}` and $`\psi_{\delta_2}` are the odd cocycles and
+$`(2\pi i)^{-1} \varphi_{\delta_1,\delta_2}` is the even cocycle in Connes' computation of its
+periodic cyclic cohomology. On the smooth functions on the circle, with $`\tau` the integral in the
+angle $`\theta` and $`\delta = d/d\theta`, $`\psi_{\delta}` is $`2\pi i` times the circle cocycle
+$`(2\pi i)^{-1} \int a_0 \, da_1`.
 
-The Hochschild cocycle identities use only the Leibniz rule and the trace property. Cyclicity is
-an integration by parts and also uses `τ ∘ δ = 0` and, in degree two, `δ₁ δ₂ = δ₂ δ₁`.
+The Hochschild cocycle identities use only the Leibniz rule and the trace property. Cyclicity is an
+integration by parts and also uses $`\tau \circ \delta = 0` and, in degree two,
+$`\delta_1 \delta_2 = \delta_2 \delta_1`.
 
-Only the outer part of the derivation matters in degree one: for an inner derivation `⁅z, -⁆`,
-the cocycle `ψ` is the Hochschild coboundary of the `0`-cochain `a ↦ -τ(a z)`, so its cyclic class
-vanishes.
+Only the outer part of the derivation matters in degree one: for an inner derivation $`[z, -]`, the
+cocycle $`\psi` is the Hochschild coboundary of the $`0`-cochain $`a \mapsto -\tau(a z)`, so its
+cyclic class vanishes.
 
 ## Main definitions
 
-* `TauCeti.traceDerivationCochain`: the `1`-cochain `(a₀, a₁) ↦ τ(a₀ δ(a₁))`.
-* `TauCeti.traceDerivationCocycle`: the same, as a cyclic `1`-cocycle.
-* `TauCeti.traceDerivationPairCochain`: the `2`-cochain
-  `(a₀, a₁, a₂) ↦ τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))`.
-* `TauCeti.traceDerivationPairCocycle`: the same, as a cyclic `2`-cocycle.
+* {forward}`TauCeti.traceDerivationCochain`: the $`1`-cochain
+  $`(a_0, a_1) \mapsto \tau(a_0 \delta(a_1))`.
+* {forward}`TauCeti.traceDerivationCocycle`: the same, as a cyclic $`1`-cocycle.
+* {forward}`TauCeti.traceDerivationPairCochain`: the $`2`-cochain
+  $`(a_0, a_1, a_2) \mapsto \tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))`.
+* {forward}`TauCeti.traceDerivationPairCocycle`: the same, as a cyclic $`2`-cocycle.
 
 ## Main results
 
-* `TauCeti.hochschildCoboundary_traceDerivationCochain` and
-  `TauCeti.hochschildCoboundary_traceDerivationPairCochain`: the cochains are Hochschild cocycles
-  for every trace.
-* `TauCeti.traceDerivationCochain_mem_cyclicCochains` and
-  `TauCeti.traceDerivationPairCochain_mem_cyclicCochains`: they are cyclic.
-* `TauCeti.traceDerivationCochain_innerDerivation` and
-  `TauCeti.cyclicCohomology.mk_traceDerivationCocycle_innerDerivation`: the cocycle of an inner
-  derivation is a coboundary.
-* `TauCeti.traceDerivationCochain_compLinearMap` and
-  `TauCeti.traceDerivationPairCochain_compLinearMap`: naturality under homomorphisms intertwining
-  the derivations.
+* {forward}`TauCeti.hochschildCoboundary_traceDerivationCochain` and
+  {forward}`TauCeti.hochschildCoboundary_traceDerivationPairCochain`: the cochains are Hochschild
+  cocycles for every trace.
+* {forward}`TauCeti.traceDerivationCochain_mem_cyclicCochains` and
+  {forward}`TauCeti.traceDerivationPairCochain_mem_cyclicCochains`: they are cyclic.
+* {forward}`TauCeti.traceDerivationCochain_innerDerivation` and
+  {forward}`TauCeti.cyclicCohomology.mk_traceDerivationCocycle_innerDerivation`: the cocycle of an
+  inner derivation is a coboundary.
+* {forward}`TauCeti.traceDerivationCochain_compLinearMap` and
+  {forward}`TauCeti.traceDerivationPairCochain_compLinearMap`: naturality under homomorphisms
+  intertwining the derivations.
 
 ## References
 
 * A. Connes, *C\*-algèbres et géométrie différentielle*, C. R. Acad. Sci. Paris Sér. A-B 290
   (1980), A599–A604.
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter III.
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter III.
 -/
 
 public section
@@ -73,13 +80,14 @@ section NonUnital
 
 variable {A : Type*} [NonUnitalRing A] [Module k A] [IsScalarTower k A A] [SMulCommClass k A A]
 
-/-! ### The degree-one cocycle `τ(a₀ δ(a₁))` -/
+/-! ### The degree-one cocycle $`\tau(a_0 \delta(a_1))` -/
 
 section One
 
 variable (τ : A →ₗ[k] M) (δ : derivationLieAlgebra k A)
 
-/-- The `1`-cochain `(a₀, a₁) ↦ τ(a₀ δ(a₁))` of a linear map `τ` and a derivation `δ`. -/
+/-- The $`1`-cochain $`(a_0, a_1) \mapsto \tau(a_0 \delta(a_1))` of a linear map {lean}`τ` and a
+derivation {lean}`δ`. -/
 def traceDerivationCochain : MultilinearMap (RingHom.id k) (fun _ : Fin 2 ↦ A) M :=
   MultilinearMap.mk' (fun a ↦ τ (a 0 * (δ : Module.End k A) (a 1)))
     (fun a i x y ↦ by fin_cases i <;> simp [mul_add, add_mul])
@@ -87,13 +95,14 @@ def traceDerivationCochain : MultilinearMap (RingHom.id k) (fun _ : Fin 2 ↦ A)
 
 variable {τ δ}
 
-/-- The defining formula `τ(a₀ δ(a₁))`. -/
+/-- The defining formula $`\tau(a_0 \delta(a_1))`. -/
 @[simp]
 theorem traceDerivationCochain_apply (a : Fin 2 → A) :
     traceDerivationCochain τ δ a = τ (a 0 * (δ : Module.End k A) (a 1)) :=
   (rfl)
 
-/-- For a trace `τ`, the cochain `(a₀, a₁) ↦ τ(a₀ δ(a₁))` is a Hochschild cocycle. -/
+/-- For a trace {lean}`τ`, the cochain $`(a_0, a_1) \mapsto \tau(a_0 \delta(a_1))` is a Hochschild
+cocycle. -/
 theorem hochschildCoboundary_traceDerivationCochain (hτ : ∀ x y, τ (x * y) = τ (y * x)) :
     hochschildCoboundary k A M 1 (traceDerivationCochain τ δ) = 0 := by
   ext a
@@ -103,8 +112,9 @@ theorem hochschildCoboundary_traceDerivationCochain (hτ : ∀ x y, τ (x * y) =
   rw [mul_assoc (a 2), hτ (a 2)]
   abel
 
-/-- For a trace `τ` with `τ ∘ δ = 0`, the cochain `(a₀, a₁) ↦ τ(a₀ δ(a₁))` is cyclic:
-`τ(a₁ δ(a₀)) = -τ(a₀ δ(a₁))`. -/
+/-- For a trace {lean}`τ` with $`\tau \circ \delta = 0`, the cochain
+$`(a_0, a_1) \mapsto \tau(a_0 \delta(a_1))` is cyclic:
+$`\tau(a_1 \delta(a_0)) = -\tau(a_0 \delta(a_1))`. -/
 theorem traceDerivationCochain_mem_cyclicCochains (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hδ : ∀ x, τ ((δ : Module.End k A) x) = 0) :
     traceDerivationCochain τ δ ∈ cyclicCochains k A M 1 := by
@@ -115,15 +125,15 @@ theorem traceDerivationCochain_mem_cyclicCochains (hτ : ∀ x y, τ (x * y) = �
   simp only [traceDerivationCochain_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [eq_neg_of_add_eq_zero_right h]
 
-/-- The cyclic `1`-cocycle `(a₀, a₁) ↦ τ(a₀ δ(a₁))` of a trace `τ` and a derivation `δ` with
-`τ ∘ δ = 0`. -/
+/-- The cyclic $`1`-cocycle $`(a_0, a_1) \mapsto \tau(a_0 \delta(a_1))` of a trace {lean}`τ` and a
+derivation {lean}`δ` with $`\tau \circ \delta = 0`. -/
 def traceDerivationCocycle (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hδ : ∀ x, τ ((δ : Module.End k A) x) = 0) : cyclicCocycles k A M 1 :=
   ⟨⟨traceDerivationCochain τ δ, traceDerivationCochain_mem_cyclicCochains hτ hδ⟩,
     (mem_cyclicCocycles_iff k A M).2 (hochschildCoboundary_traceDerivationCochain hτ)⟩
 
-/-- The underlying cochain of `TauCeti.traceDerivationCocycle` is
-`TauCeti.traceDerivationCochain`. -/
+/-- The underlying cochain of {name}`TauCeti.traceDerivationCocycle` is
+{name}`TauCeti.traceDerivationCochain`. -/
 @[simp]
 theorem coe_traceDerivationCocycle (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hδ : ∀ x, τ ((δ : Module.End k A) x) = 0) :
@@ -133,14 +143,16 @@ theorem coe_traceDerivationCocycle (hτ : ∀ x y, τ (x * y) = τ (y * x))
 
 end One
 
-/-! ### The degree-two cocycle `τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))` -/
+/-! ### The degree-two cocycle
+$`\tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))` -/
 
 section Two
 
 variable (τ : A →ₗ[k] M) (δ₁ δ₂ : derivationLieAlgebra k A)
 
-/-- The `2`-cochain `(a₀, a₁, a₂) ↦ τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))` of a linear map `τ`
-and two derivations `δ₁`, `δ₂`. -/
+/-- The $`2`-cochain
+$`(a_0, a_1, a_2) \mapsto \tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))` of
+a linear map {lean}`τ` and two derivations {lean}`δ₁`, {lean}`δ₂`. -/
 def traceDerivationPairCochain : MultilinearMap (RingHom.id k) (fun _ : Fin 3 ↦ A) M :=
   MultilinearMap.mk'
     (fun a ↦ τ (a 0 * ((δ₁ : Module.End k A) (a 1) * (δ₂ : Module.End k A) (a 2) -
@@ -150,7 +162,8 @@ def traceDerivationPairCochain : MultilinearMap (RingHom.id k) (fun _ : Fin 3 �
 
 variable {τ δ₁ δ₂}
 
-/-- The defining formula `τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))`. -/
+/-- The defining formula $`\tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))`.
+-/
 @[simp]
 theorem traceDerivationPairCochain_apply (a : Fin 3 → A) :
     traceDerivationPairCochain τ δ₁ δ₂ a =
@@ -166,8 +179,9 @@ theorem traceDerivationPairCochain_swap :
   simp only [traceDerivationPairCochain_apply, neg_apply, ← map_neg, ← mul_neg,
     neg_sub]
 
-/-- For a trace `τ`, the cochain `(a₀, a₁, a₂) ↦ τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))` is a
-Hochschild cocycle. -/
+/-- For a trace {lean}`τ`, the cochain
+$`(a_0, a_1, a_2) \mapsto \tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))` is
+a Hochschild cocycle. -/
 theorem hochschildCoboundary_traceDerivationPairCochain (hτ : ∀ x y, τ (x * y) = τ (y * x)) :
     hochschildCoboundary k A M 2 (traceDerivationPairCochain τ δ₁ δ₂) = 0 := by
   ext a
@@ -179,8 +193,10 @@ theorem hochschildCoboundary_traceDerivationPairCochain (hτ : ∀ x y, τ (x * 
     ← mul_assoc]
   abel
 
-/-- For a trace `τ` invariant under two commuting derivations `δ₁` and `δ₂`, the cochain
-`(a₀, a₁, a₂) ↦ τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))` is cyclic. -/
+/-- For a trace {lean}`τ` invariant under two commuting derivations {lean}`δ₁` and {lean}`δ₂`, the
+cochain
+$`(a_0, a_1, a_2) \mapsto \tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))` is
+cyclic. -/
 theorem traceDerivationPairCochain_mem_cyclicCochains (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hδ₁ : ∀ x, τ ((δ₁ : Module.End k A) x) = 0) (hδ₂ : ∀ x, τ ((δ₂ : Module.End k A) x) = 0)
     (hcomm : Commute (δ₁ : Module.End k A) δ₂) :
@@ -204,8 +220,9 @@ theorem traceDerivationPairCochain_mem_cyclicCochains (hτ : ∀ x y, τ (x * y)
     Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, mul_sub, map_sub, r₁, r₂]
   linear_combination (norm := abel) h₁ - h₂
 
-/-- The cyclic `2`-cocycle `(a₀, a₁, a₂) ↦ τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))` of a trace `τ`
-invariant under two commuting derivations `δ₁` and `δ₂`. -/
+/-- The cyclic $`2`-cocycle
+$`(a_0, a_1, a_2) \mapsto \tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))` of
+a trace {lean}`τ` invariant under two commuting derivations {lean}`δ₁` and {lean}`δ₂`. -/
 def traceDerivationPairCocycle (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hδ₁ : ∀ x, τ ((δ₁ : Module.End k A) x) = 0) (hδ₂ : ∀ x, τ ((δ₂ : Module.End k A) x) = 0)
     (hcomm : Commute (δ₁ : Module.End k A) δ₂) : cyclicCocycles k A M 2 :=
@@ -213,8 +230,8 @@ def traceDerivationPairCocycle (hτ : ∀ x y, τ (x * y) = τ (y * x))
       traceDerivationPairCochain_mem_cyclicCochains hτ hδ₁ hδ₂ hcomm⟩,
     (mem_cyclicCocycles_iff k A M).2 (hochschildCoboundary_traceDerivationPairCochain hτ)⟩
 
-/-- The underlying cochain of `TauCeti.traceDerivationPairCocycle` is
-`TauCeti.traceDerivationPairCochain`. -/
+/-- The underlying cochain of {name}`TauCeti.traceDerivationPairCocycle` is
+{name}`TauCeti.traceDerivationPairCochain`. -/
 @[simp]
 theorem coe_traceDerivationPairCocycle (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hδ₁ : ∀ x, τ ((δ₁ : Module.End k A) x) = 0) (hδ₂ : ∀ x, τ ((δ₂ : Module.End k A) x) = 0)
@@ -232,8 +249,9 @@ section Naturality
 variable {B : Type*} [NonUnitalRing B] [Module k B] [IsScalarTower k B B] [SMulCommClass k B B]
   (τ : A →ₗ[k] M) (f : B →ₙₐ[k] A)
 
-/-- Pulling the cochain `τ(a₀ δ(a₁))` back along a homomorphism `f` intertwining derivations
-`δ'` of the source and `δ` of the target gives the cochain of `τ ∘ f` and `δ'`. -/
+/-- Pulling the cochain $`\tau(a_0 \delta(a_1))` back along a homomorphism {lean}`f` intertwining
+derivations {lean}`δ'` of the source and {lean}`δ` of the target gives the cochain of
+$`\tau \circ f` and {lean}`δ'`. -/
 theorem traceDerivationCochain_compLinearMap {δ : derivationLieAlgebra k A}
     {δ' : derivationLieAlgebra k B}
     (hf : ∀ b, f ((δ' : Module.End k B) b) = (δ : Module.End k A) (f b)) :
@@ -242,9 +260,9 @@ theorem traceDerivationCochain_compLinearMap {δ : derivationLieAlgebra k A}
   ext a
   simp [hf]
 
-/-- Pulling the cochain `τ(a₀ (δ₁(a₁) δ₂(a₂) - δ₂(a₁) δ₁(a₂)))` back along a homomorphism `f`
-intertwining derivations `δ₁'`, `δ₂'` of the source with `δ₁`, `δ₂` gives the cochain of `τ ∘ f`
-and `δ₁'`, `δ₂'`. -/
+/-- Pulling the cochain $`\tau(a_0 (\delta_1(a_1) \delta_2(a_2) - \delta_2(a_1) \delta_1(a_2)))`
+back along a homomorphism {lean}`f` intertwining derivations {lean}`δ₁'`, {lean}`δ₂'` of the source
+with {lean}`δ₁`, {lean}`δ₂` gives the cochain of $`\tau \circ f` and {lean}`δ₁'`, {lean}`δ₂'`. -/
 theorem traceDerivationPairCochain_compLinearMap {δ₁ δ₂ : derivationLieAlgebra k A}
     {δ₁' δ₂' : derivationLieAlgebra k B}
     (hf₁ : ∀ b, f ((δ₁' : Module.End k B) b) = (δ₁ : Module.End k A) (f b))
@@ -264,8 +282,8 @@ section Inner
 
 variable {A : Type*} [Ring A] [Algebra k A] {τ : A →ₗ[k] M}
 
-/-- For a trace `τ`, the cochain `(a₀, a₁) ↦ τ(a₀ ⁅z, a₁⁆)` of the inner derivation `⁅z, -⁆` is the
-Hochschild coboundary of the `0`-cochain `a ↦ -τ(a z)`. -/
+/-- For a trace {lean}`τ`, the cochain $`(a_0, a_1) \mapsto \tau(a_0 [z, a_1])` of the inner
+derivation $`[z, -]` is the Hochschild coboundary of the $`0`-cochain $`a \mapsto -\tau(a z)`. -/
 theorem traceDerivationCochain_innerDerivation (hτ : ∀ x y, τ (x * y) = τ (y * x)) (z : A) :
     traceDerivationCochain τ (innerDerivation k z) =
       hochschildCoboundary k A M 0
@@ -279,13 +297,13 @@ theorem traceDerivationCochain_innerDerivation (hτ : ∀ x y, τ (x * y) = τ (
   rw [mul_assoc (a 1), hτ (a 1)]
   abel
 
-/-- A trace vanishes on the values `⁅z, x⁆` of an inner derivation. -/
+/-- A trace vanishes on the values {lean}`⁅z, x⁆` of an inner derivation. -/
 theorem map_innerDerivation_apply_eq_zero (hτ : ∀ x y, τ (x * y) = τ (y * x)) (z x : A) :
     τ ((innerDerivation k z : Module.End k A) x) = 0 := by
   rw [coe_innerDerivation, LieAlgebra.ad_apply, Ring.lie_def, map_sub, hτ, sub_self]
 
-/-- For a trace `τ`, the cyclic `1`-cocycle `(a₀, a₁) ↦ τ(a₀ ⁅z, a₁⁆)` of an inner derivation has
-zero cyclic cohomology class. -/
+/-- For a trace {lean}`τ`, the cyclic $`1`-cocycle $`(a_0, a_1) \mapsto \tau(a_0 [z, a_1])` of an
+inner derivation has zero cyclic cohomology class. -/
 theorem cyclicCohomology.mk_traceDerivationCocycle_innerDerivation
     (hτ : ∀ x y, τ (x * y) = τ (y * x)) (z : A) :
     cyclicCohomology.mk k A M 1

@@ -7,22 +7,26 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue fields at height-one primes and adic valuation rings
 
-In a commutative ring `R` with finite quotients, every height-one prime `v` has a finite residue
-ring `R ⧸ v.asIdeal`. When `R` is a Dedekind domain with fraction field `K`, the valuation ring of
-`K` at `v` is a local ring whose residue field has the same characteristic as `R ⧸ v`: a natural
-number vanishes in it exactly when its image in `R` lies in `v`.
+In a commutative ring $`R` with finite quotients, every height-one prime $`v` has a finite residue
+ring $`R / v`, the quotient of $`R` by the ideal {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal`
+of $`v`. When $`R` is a Dedekind domain with fraction field $`K`, the valuation ring of $`K` at $`v`
+is a local ring whose residue field has the same characteristic as $`R / v`: a natural number
+vanishes in it exactly when its image in $`R` lies in $`v`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.finite_quotient_asIdeal`: when `R` has finite quotients,
-  every height-one prime `v` of `R` has finite quotient `R ⧸ v.asIdeal`.
-* `IsDedekindDomain.HeightOneSpectrum.natCast_residueField_valuationSubring_eq_zero_iff`: a
-  natural number is zero in the residue field of the valuation ring of `K` at `v` exactly when
-  it lies in `v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finite_quotient_asIdeal`: when $`R` has finite
+  quotients, every height-one prime $`v` of $`R` has finite quotient $`R / v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.natCast_residueField_valuationSubring_eq_zero_iff`: a
+  natural number is zero in the residue field of the valuation ring of $`K` at $`v` exactly when
+  it lies in $`v`.
 -/
 
 public section
@@ -39,8 +43,8 @@ instance finite_quotient_asIdeal {R : Type*} [CommRing R] [Ring.HasFiniteQuotien
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- A natural number is zero in the residue field of the valuation ring of `K` at `v` exactly
-when its image in `R` lies in `v`. -/
+/-- A natural number is zero in the residue field of the valuation ring of {lean}`K` at {lean}`v`
+exactly when its image in {lean}`R` lies in {lean}`v`. -/
 theorem natCast_residueField_valuationSubring_eq_zero_iff (v : HeightOneSpectrum R) (n : ℕ) :
     (n : IsLocalRing.ResidueField (v.valuation K).valuationSubring) = 0 ↔
       (n : R) ∈ v.asIdeal := by

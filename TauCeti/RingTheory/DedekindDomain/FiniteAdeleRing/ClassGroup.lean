@@ -12,119 +12,138 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 import TauCeti.Algebra.Group.Submonoid.Units
 import TauCeti.RingTheory.ClassGroup.HeightOneSpectrum
 import TauCeti.RingTheory.DedekindDomain.SInteger.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal class group as a quotient of the finite ideles
 
-Let `R` be a Dedekind domain with fraction field `K`.  A *finite idele* is a unit of the finite
-adele ring `𝔸ᶠ[R, K]`: a family `(x_v)` of nonzero elements of the completions `K_v`, integral
-with integral inverse at all but finitely many height one primes `v`.  Reading off the `v`-adic
-orders of the components attaches an invertible fractional ideal to a finite idele, and this
-file identifies the ideal class group of `R` with the quotient of the group of finite ideles by
-the everywhere-integral units together with the principal finite ideles.
+Let $`R` be a Dedekind domain with fraction field $`K`. A _finite idele_ is a unit of the finite
+adele ring $`\mathbb{A}^f[R, K]`: a family $`(x_v)` of nonzero elements of the completions $`K_v`,
+integral with integral inverse at all but finitely many height one primes $`v`. Reading off the
+$`v`-adic orders of the components attaches an invertible fractional ideal to a finite idele, and
+this file identifies the ideal class group of $`R` with the quotient of the group of finite ideles
+by the everywhere-integral units together with the principal finite ideles.
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.adicOrd`: the `v`-adic order of a finite idele, normalized so
-  that a uniformizer at `v` has order `1`.
-* `IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal`: the homomorphism from the finite ideles to
-  the invertible fractional ideals whose multiplicity at `v` is the `v`-adic order.
-* `IsDedekindDomain.FiniteAdeleRing.integralUnits`: the finite ideles whose components are units of
-  the local integers at every place, that is, the unit group of the integral finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.sIntegralUnits`: the finite ideles whose components are local
-  units away from a prescribed set of places.
-* `Subgroup.levelUnits`: the base-ring units whose principal finite ideles lie in a given subgroup.
-* `IsDedekindDomain.FiniteAdeleRing.toClassGroup`: the induced homomorphism to `ClassGroup R`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.adicOrd`: the $`v`-adic order of a finite idele,
+  normalized so that a uniformizer at $`v` has order $`1`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal`: the homomorphism from the finite
+  ideles to the invertible fractional ideals whose multiplicity at $`v` is the $`v`-adic order.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.integralUnits`: the finite ideles whose components are
+  units of the local integers at every place, that is, the unit group of the integral finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.sIntegralUnits`: the finite ideles whose components are
+  local units away from a prescribed set of places.
+* {forward}`Subgroup.levelUnits`: the base-ring units whose principal finite ideles lie in a given
+  subgroup.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.toClassGroup`: the induced homomorphism to
+  {name}`ClassGroup` $`R`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.count_coe_toFractionalIdeal`: the multiplicity of `v` in the
-  fractional ideal of a finite idele is its `v`-adic order.  This is the characterizing property
-  of `toFractionalIdeal`.
-* `IsDedekindDomain.FiniteAdeleRing.integralUnits_eq_units_integralAdeles`: the
+* {forward}`IsDedekindDomain.FiniteAdeleRing.count_coe_toFractionalIdeal`: the multiplicity of $`v`
+  in the fractional ideal of a finite idele is its $`v`-adic order. This is the characterizing
+  property of
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal)}`toFractionalIdeal`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.integralUnits_eq_units_integralAdeles`: the
   everywhere-integral units are the unit group of the integral finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.range_units_map_val_eq_integralUnits`: the everywhere-integral
-  units are the images of the units of the integral finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.det_map_mem_integralUnits`: the determinant of a matrix of
-  `GL_n` of the integral finite adeles is an everywhere-integral unit.
-* `IsDedekindDomain.FiniteAdeleRing.mem_integralUnits_iff_val_mem_and_inv_mem`: membership
+* {forward}`IsDedekindDomain.FiniteAdeleRing.range_units_map_val_eq_integralUnits`: the
+  everywhere-integral units are the images of the units of the integral finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.det_map_mem_integralUnits`: the determinant of a matrix
+  of $`\operatorname{GL}_n` of the integral finite adeles is an everywhere-integral unit.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_integralUnits_iff_val_mem_and_inv_mem`: membership
   means that both the idele and its inverse are integral finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.sIntegralUnits_eq_units_sIntegralAdeles`: the analogous
-  description of the `S`-integral units.
-* `IsDedekindDomain.FiniteAdeleRing.mem_sIntegralUnits_iff_subset`: the restricted-product
-  condition: a finite idele is `S`-integral exactly when `S` contains its non-unit places.
-* `IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal_surjective` and
-  `IsDedekindDomain.FiniteAdeleRing.ker_toFractionalIdeal`: the fractional-ideal map is surjective
-  with kernel the everywhere-integral units, so the invertible fractional ideals are the quotient
-  of the finite ideles by `𝒪̂ˣ`.
-* `IsDedekindDomain.FiniteAdeleRing.exists_forall_adicOrd_eq_count`: every invertible fractional
-  ideal has a finite-idele representative with the corresponding local orders.
-* `IsDedekindDomain.FiniteAdeleRing.exists_toFractionalIdeal_eq_and_apply_eq_one`: every
-  invertible fractional ideal is represented by a finite idele that is `1` at the places where
+* {forward}`IsDedekindDomain.FiniteAdeleRing.sIntegralUnits_eq_units_sIntegralAdeles`: the analogous
+  description of the $`S`-integral units.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_sIntegralUnits_iff_subset`: the restricted-product
+  condition: a finite idele is $`S`-integral exactly when $`S` contains its non-unit places.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal_surjective` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.ker_toFractionalIdeal`: the fractional-ideal map is
+  surjective with kernel the everywhere-integral units, so the invertible fractional ideals are the
+  quotient of the finite ideles by $`\hat{\mathcal{O}}^x`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_forall_adicOrd_eq_count`: every invertible
+  fractional ideal has a finite-idele representative with the corresponding local orders.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_toFractionalIdeal_eq_and_apply_eq_one`: every
+  invertible fractional ideal is represented by a finite idele that is $`1` at the places where
   the ideal has multiplicity zero.
-* `IsDedekindDomain.FiniteAdeleRing.ker_toClassGroup`: the kernel of the class-group map is the
-  subgroup generated by the everywhere-integral units and the principal finite ideles.
-* `IsDedekindDomain.FiniteAdeleRing.quotientEquivClassGroup`: the resulting isomorphism between
-  the quotient of the finite ideles by that subgroup and `ClassGroup R`.
-* `IsDedekindDomain.FiniteAdeleRing.toClassGroup_mem_closure_iff`: the class of a finite idele lies
-  in the subgroup generated by the classes of a set `T` of primes exactly when some principal
-  multiple of it is a local unit at every place outside `T`.
-* `IsDedekindDomain.FiniteAdeleRing.exists_valued_mul_unitEmbedding_eq_one`: if the classes of the
-  primes in `T` generate the class group, every finite idele is a principal finite idele times a
-  finite idele that is a local unit outside `T`.
-* `IsDedekindDomain.FiniteAdeleRing.forall_valued_unitEmbedding_eq_one_iff`: the principal finite
-  ideles that are local units outside `T` are those of the `T`-units `T.unit K`.
-* `IsDedekindDomain.FiniteAdeleRing.comap_unitEmbedding_sIntegralUnits`: the subgroup form of the
-  previous result: the principal `S`-integral finite ideles are those of the `S`-units.
-* `IsDedekindDomain.FiniteAdeleRing.comap_unitEmbedding_integralUnits`: the generators of
+* {forward}`IsDedekindDomain.FiniteAdeleRing.ker_toClassGroup`: the kernel of the class-group map is
+  the subgroup generated by the everywhere-integral units and the principal finite ideles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.quotientEquivClassGroup`: the resulting isomorphism
+  between the quotient of the finite ideles by that subgroup and {name}`ClassGroup` $`R`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.toClassGroup_mem_closure_iff`: the class of a finite
+  idele lies in the subgroup generated by the classes of a set $`T` of primes exactly when some
+  principal multiple of it is a local unit at every place outside $`T`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_valued_mul_unitEmbedding_eq_one`: if the classes
+  of the primes in $`T` generate the class group, every finite idele is a principal finite idele
+  times a finite idele that is a local unit outside $`T`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.forall_valued_unitEmbedding_eq_one_iff`: the principal
+  finite ideles that are local units outside $`T` are those of the $`T`-units {name}`Set.unit` of
+  $`T` in $`K`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.comap_unitEmbedding_sIntegralUnits`: the subgroup form
+  of the previous result: the principal $`S`-integral finite ideles are those of the $`S`-units.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.comap_unitEmbedding_integralUnits`: the generators of
   everywhere-integral principal finite ideles are exactly the images of the base-ring units.
-* `Subgroup.map_levelUnits_eq_comap_unitEmbedding`: at a level contained in the
+* {forward}`Subgroup.map_levelUnits_eq_comap_unitEmbedding`: at a level contained in the
   everywhere-integral units, the level units map onto the generators of its principal finite ideles.
-* `IsDedekindDomain.FiniteAdeleRing.eq_one_of_pos_of_mem_integralUnits`: the special case
-  `ℚ_{>0} ∩ Ô^× = {1}` for `ℤ` and `ℚ`.
-* `IsDedekindDomain.FiniteAdeleRing.exists_pos_eq_algebraMap_mul_integralAdeles`: the finite
-  ideles of `ℚ` are `ℚ_{>0} · Ô^×`.
-* `IsDedekindDomain.FiniteAdeleRing.map_toClassGroup_sIntegralUnits` and
-  `IsDedekindDomain.FiniteAdeleRing.sIntegralUnits_sup_range_unitEmbedding_eq_top_iff`: the ideal
-  classes of the `S`-integral finite ideles are the subgroup generated by the classes of the primes
-  in `S`, so together with the principal finite ideles they generate the finite ideles exactly
-  when these classes generate the class group.
-* `IsDedekindDomain.FiniteAdeleRing.pow_card_classGroup_mem`: the `h`-th power of every finite
-  idele lies in `integralUnits ⊔ Kˣ`, where `h = Nat.card (ClassGroup R)` is the class number.
-* `IsDedekindDomain.FiniteAdeleRing.finiteIndex_integralUnits_sup_range_unitEmbedding`: for a
-  finite class group, `integralUnits ⊔ Kˣ` has finite index.
-* `IsDedekindDomain.FiniteAdeleRing.exists_finite_sIntegralUnits_sup_range_unitEmbedding_eq_top`:
-  for a finite class group and finite sets `S`, `S'` of places there is a finite set `T ⊇ S` that
-  meets `S'` only inside `S` with `Kˣ · U^T = 𝔸_{K,f}ˣ`, where `U^T = sIntegralUnits R K T`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.eq_one_of_pos_of_mem_integralUnits`: the special case
+  $`\mathbb{Q}_{>0} \cap \hat{O}^\times = \{1\}` for $`\mathbb{Z}` and $`\mathbb{Q}`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_pos_eq_algebraMap_mul_integralAdeles`: the
+  finite ideles of $`\mathbb{Q}` are $`\mathbb{Q}_{>0} \cdot \hat{O}^\times`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.map_toClassGroup_sIntegralUnits` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.sIntegralUnits_sup_range_unitEmbedding_eq_top_iff`: the
+  ideal classes of the $`S`-integral finite ideles are the subgroup generated by the classes of the
+  primes in $`S`, so together with the principal finite ideles they generate the finite ideles
+  exactly when these classes generate the class group.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.pow_card_classGroup_mem`: the $`h`-th power of every
+  finite idele lies in $`\operatorname{integralUnits} \sqcup K^\times`, where
+  $`h`, the {name}`Nat.card` of the {name}`ClassGroup` of $`R`, is the class number.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.finiteIndex_integralUnits_sup_range_unitEmbedding`: for
+  a finite class group, $`\operatorname{integralUnits} \sqcup K^\times` has finite index.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_finite_sIntegralUnits_sup_range_unitEmbedding_eq_top`:
+  for a finite class group and finite sets $`S`, $`S'` of places there is a finite set
+  $`T \supseteq S` that meets $`S'` only inside $`S` with $`K^x \cdot U^T = \mathbb{A}_{K,f}^x`,
+  where $`U^T = \operatorname{sIntegralUnits}(R, K, T)`.
 
-On a principal finite idele the order at `v` is the `v`-adic order of the global element it comes
-from, so `toFractionalIdeal` extends Mathlib's `toPrincipalIdeal` along the diagonal embedding of
-`Kˣ`: this is `IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal_unitEmbedding`, and it is what
-puts the principal finite ideles in the kernel of the class-group map.
+On a principal finite idele the order at $`v` is the $`v`-adic order of the global element it comes
+from, so {forward (full := IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal)}`toFractionalIdeal`
+extends Mathlib's {name}`toPrincipalIdeal` along the diagonal embedding of $`K^x`: this is
+{forward}`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal_unitEmbedding`, and it is what puts the
+principal finite ideles in the kernel of the class-group map.
 
 The passage between the adic valuation and the multiplicity of a fractional ideal is
-`IsDedekindDomain.HeightOneSpectrum.FractionalIdeal.count_toPrincipalIdeal_eq_neg_log_valuation`,
+{name (scope := "TauCeti.RingTheory.DedekindDomain.Factorization")}`IsDedekindDomain.HeightOneSpectrum.FractionalIdeal.count_toPrincipalIdeal_eq_neg_log_valuation`,
 and the factorization of an invertible fractional ideal into prime powers is
-`IsDedekindDomain.HeightOneSpectrum.FractionalIdeal.finprod_unitOfPrime_zpow_count`.
+{name (scope := "TauCeti.RingTheory.DedekindDomain.Factorization")}`IsDedekindDomain.HeightOneSpectrum.FractionalIdeal.finprod_unitOfPrime_zpow_count`.
 
 The consequences of a finite class group at the end of the file are adapted from grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), file
-`src/Lib/ClassField/Places/Ideles.lean`: `New.pow_classNumber_mem_principal_sup` and
-`New.exists_sup_idelesUnitOff_eq_top`. The construction of `T` here goes through ideal classes
-coprime to a given ideal (`ClassGroup.exists_mk0_eq_and_isCoprime`) rather than through the
-density of `K` in the finite adeles: each ideal class contains an integral ideal prime to the
-places of `S'`, and `T` is `S` together with the prime factors of these finitely many ideals.
+[src/Lib/ClassField/Places/Ideles.lean][Ideles]: the source's lemma that a class-number power lies
+in the principal subgroup sup and
+[New.exists\_sup\_idelesUnitOff\_eq\_top][Ideles-348]. The construction of $`T`
+here goes through ideal classes coprime to a given ideal
+({name}`ClassGroup.exists_mk0_eq_and_isCoprime`) rather than through the density of $`K` in the
+finite adeles: each ideal class contains an integral ideal prime to the places of $`S'`, and $`T` is
+$`S` together with the prime factors of these finitely many ideals.
 
-`IsDedekindDomain.FiniteAdeleRing.exists_toFractionalIdeal_eq_and_apply_eq_one` is adapted from
-`New.exists_idele_v_eq_exp_neg_multiplicity` in `src/Lib/Adelic/Adeles/LocalFactors.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), restated for invertible fractional ideals
-on `toFractionalIdeal`.
+{forward}`IsDedekindDomain.FiniteAdeleRing.exists_toFractionalIdeal_eq_and_apply_eq_one` is adapted
+from the source's lemma on ideles with prescribed valuation at a place in
+[src/Lib/Adelic/Adeles/LocalFactors.lean][LocalFactors] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), restated for invertible fractional ideals on
+{forward (full := IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal)}`toFractionalIdeal`.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §16.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §16.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+
+[Ideles]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/Places/Ideles.lean
+[Ideles-348]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/Places/Ideles.lean#L348
+[LocalFactors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Adeles/LocalFactors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -167,17 +186,18 @@ theorem valued_coe_units_inv_apply (x : 𝔸ᶠ[R, K]ˣ) (v : HeightOneSpectrum 
     Valued.v (((x⁻¹ : 𝔸ᶠ[R, K]ˣ) : 𝔸ᶠ[R, K]) v) = (Valued.v ((x : 𝔸ᶠ[R, K]) v))⁻¹ := by
   rw [coe_units_inv_apply, map_inv₀]
 
-/-- The `v`-adic order of a finite idele `x`, that is, the exponent of `v` in the fractional
-ideal that `x` defines.  The sign is chosen so that a uniformizer at `v` has order `1`. -/
+/-- The {lean}`v`-adic order of a finite idele {lean}`x`, that is, the exponent of {lean}`v` in the
+fractional ideal that {lean}`x` defines. The sign is chosen so that a uniformizer at {lean}`v` has
+order $`1`. -/
 noncomputable def adicOrd (x : 𝔸ᶠ[R, K]ˣ) (v : HeightOneSpectrum R) : ℤ :=
   -WithZero.log (Valued.v ((x : 𝔸ᶠ[R, K]) v))
 
-/-- The defining formula for the `v`-adic order of a finite idele. -/
+/-- The defining formula for the {lean}`v`-adic order of a finite idele. -/
 theorem adicOrd_def (x : 𝔸ᶠ[R, K]ˣ) (v : HeightOneSpectrum R) :
     adicOrd x v = -WithZero.log (Valued.v ((x : 𝔸ᶠ[R, K]) v)) := by
   simp only [adicOrd]
 
-/-- The `v`-adic order vanishes exactly at the places where the idele is a local unit. -/
+/-- The {lean}`v`-adic order vanishes exactly at the places where the idele is a local unit. -/
 @[simp] theorem adicOrd_eq_zero_iff {x : 𝔸ᶠ[R, K]ˣ} {v : HeightOneSpectrum R} :
     adicOrd x v = 0 ↔ Valued.v ((x : 𝔸ᶠ[R, K]) v) = 1 := by
   rw [adicOrd_def, neg_eq_zero]
@@ -185,11 +205,11 @@ theorem adicOrd_def (x : 𝔸ᶠ[R, K]ˣ) (v : HeightOneSpectrum R) :
   have hexp := WithZero.exp_log (valued_coe_units_apply_ne_zero x v)
   rwa [h, WithZero.exp_zero, eq_comm] at hexp
 
-/-- The unit idele has order `0` everywhere. -/
+/-- The unit idele has order $`0` everywhere. -/
 @[simp] theorem adicOrd_one (v : HeightOneSpectrum R) : adicOrd (1 : 𝔸ᶠ[R, K]ˣ) v = 0 := by
   rw [adicOrd_eq_zero_iff, Units.val_one, one_apply, map_one]
 
-/-- The `v`-adic order is additive in the finite idele. -/
+/-- The {lean}`v`-adic order is additive in the finite idele. -/
 @[simp] theorem adicOrd_mul (x y : 𝔸ᶠ[R, K]ˣ) (v : HeightOneSpectrum R) :
     adicOrd (x * y) v = adicOrd x v + adicOrd y v := by
   simp only [adicOrd_def]
@@ -209,7 +229,7 @@ theorem adicOrd_def (x : 𝔸ᶠ[R, K]ˣ) (v : HeightOneSpectrum R) :
   | zero => simp
   | succ n ih => rw [pow_succ, adicOrd_mul, ih]; push_cast; ring
 
-/-- A finite idele has order `0` at all but finitely many places. -/
+/-- A finite idele has order $`0` at all but finitely many places. -/
 theorem eventually_adicOrd_eq_zero (x : 𝔸ᶠ[R, K]ˣ) :
     ∀ᶠ v : HeightOneSpectrum R in Filter.cofinite, adicOrd x v = 0 :=
   (eventually_valued_coe_units_apply_eq_one x).mono fun _ h ↦ adicOrd_eq_zero_iff.mpr h
@@ -223,7 +243,8 @@ theorem hasFiniteMulSupport_unitOfPrime_zpow_adicOrd (x : 𝔸ᶠ[R, K]ˣ) :
 
 /-! ### The fractional ideal of a finite idele -/
 
-/-- The invertible fractional ideal `∏_v v ^ ord_v(x)` attached to a finite idele `x`. -/
+/-- The invertible fractional ideal $`\prod_v v^{\operatorname{ord}_v(x)}` attached to a finite
+idele $`x`. -/
 noncomputable def toFractionalIdeal : 𝔸ᶠ[R, K]ˣ →* (FractionalIdeal R⁰ K)ˣ where
   toFun x := ∏ᶠ v : HeightOneSpectrum R, v.unitOfPrime K ^ adicOrd x v
   map_one' := by simp only [adicOrd_one, zpow_zero, finprod_one]
@@ -237,8 +258,8 @@ theorem toFractionalIdeal_apply (x : 𝔸ᶠ[R, K]ˣ) :
     toFractionalIdeal x = ∏ᶠ v : HeightOneSpectrum R, v.unitOfPrime K ^ adicOrd x v := by
   simp only [toFractionalIdeal, MonoidHom.coe_mk, OneHom.coe_mk]
 
-/-- **The characterizing property of `toFractionalIdeal`**: the multiplicity of `v` in the
-fractional ideal of a finite idele is its `v`-adic order. -/
+/-- *The characterizing property of {name}`toFractionalIdeal`*: the multiplicity of {lean}`v` in the
+fractional ideal of a finite idele is its {lean}`v`-adic order. -/
 @[simp] theorem count_coe_toFractionalIdeal (x : 𝔸ᶠ[R, K]ˣ) (v : HeightOneSpectrum R) :
     FractionalIdeal.count K v (toFractionalIdeal x : FractionalIdeal R⁰ K) = adicOrd x v := by
   have hmap : ((∏ᶠ w : HeightOneSpectrum R, w.unitOfPrime K ^ adicOrd x w :
@@ -259,7 +280,7 @@ fractional ideal of a finite idele is its `v`-adic order. -/
   · rw [toFractionalIdeal_apply]
     simp only [h, zpow_zero, finprod_one]
 
-/-- **Every invertible fractional ideal comes from a finite idele.** -/
+/-- *Every invertible fractional ideal comes from a finite idele.* -/
 theorem toFractionalIdeal_surjective :
     Function.Surjective (toFractionalIdeal (R := R) (K := K)) := by
   intro I
@@ -303,8 +324,8 @@ theorem exists_forall_adicOrd_eq_count (I : (FractionalIdeal R⁰ K)ˣ) :
   refine ⟨x, fun v ↦ ?_⟩
   rw [← count_coe_toFractionalIdeal x v, hx]
 
-/-- Every invertible fractional ideal `I` is represented by a finite idele `t` with `t_v = 1` at
-every place `v` where `I` has multiplicity zero. -/
+/-- Every invertible fractional ideal {lean}`I` is represented by a finite idele $`t` with
+$`t_v = 1` at every place $`v` where {lean}`I` has multiplicity zero. -/
 theorem exists_toFractionalIdeal_eq_and_apply_eq_one (I : (FractionalIdeal R⁰ K)ˣ) :
     ∃ t : 𝔸ᶠ[R, K]ˣ, toFractionalIdeal t = I ∧
       ∀ v : HeightOneSpectrum R, FractionalIdeal.count K v (I : FractionalIdeal R⁰ K) = 0 →
@@ -338,48 +359,49 @@ theorem exists_toFractionalIdeal_eq_and_apply_eq_one (I : (FractionalIdeal R⁰ 
 
 variable (R K) in
 /-- The finite ideles that are units of the local integers at every place: the unit group of the
-integral finite adeles `∏_v 𝒪_v`. -/
+integral finite adeles $`\prod_v \mathcal{O}_v`. -/
 def integralUnits : Subgroup 𝔸ᶠ[R, K]ˣ where
   carrier := {x | ∀ v : HeightOneSpectrum R, Valued.v ((x : 𝔸ᶠ[R, K]) v) = 1}
   one_mem' v := by rw [Units.val_one, one_apply, map_one]
   mul_mem' hx hy v := by rw [Units.val_mul, mul_apply, map_mul, hx v, hy v, one_mul]
   inv_mem' {x} hx v := by rw [valued_coe_units_inv_apply, hx v, inv_one]
 
-/-- Membership in `integralUnits`, unfolded. -/
+/-- Membership in {name}`integralUnits`, unfolded. -/
 @[simp] theorem mem_integralUnits_iff {x : 𝔸ᶠ[R, K]ˣ} :
     x ∈ integralUnits R K ↔ ∀ v : HeightOneSpectrum R, Valued.v ((x : 𝔸ᶠ[R, K]) v) = 1 :=
   Iff.rfl
 
-/-! ### The `S`-integral units -/
+/-! ### The $`S`-integral units -/
 
 variable (R K) in
-/-- The **`S`-integral finite ideles**: the finite ideles whose components are units of the local
-integers at every place outside `S`. These are the unit group of the `S`-integral finite adeles
-`∏_{v ∈ S} K_v × ∏_{v ∉ S} 𝒪_v`. -/
+/-- The *{lean}`S`-integral finite ideles*: the finite ideles whose components are units of the
+local integers at every place outside {lean}`S`. These are the unit group of the {lean}`S`-integral
+finite adeles $`\prod_{v \in S} K_v \times \prod_{v \notin S} \mathcal{O}_v`. -/
 def sIntegralUnits (S : Set (HeightOneSpectrum R)) : Subgroup 𝔸ᶠ[R, K]ˣ where
   carrier := {x | ∀ v ∉ S, Valued.v ((x : 𝔸ᶠ[R, K]) v) = 1}
   one_mem' v _ := by rw [Units.val_one, one_apply, map_one]
   mul_mem' hx hy v hv := by rw [Units.val_mul, mul_apply, map_mul, hx v hv, hy v hv, one_mul]
   inv_mem' {x} hx v hv := by rw [valued_coe_units_inv_apply, hx v hv, inv_one]
 
-/-- A finite idele is `S`-integral exactly when its components outside `S` have valuation one. -/
+/-- A finite idele is {lean}`S`-integral exactly when its components outside {lean}`S` have
+valuation one. -/
 @[simp]
 theorem mem_sIntegralUnits_iff {S : Set (HeightOneSpectrum R)} {x : 𝔸ᶠ[R, K]ˣ} :
     x ∈ sIntegralUnits R K S ↔
       ∀ v ∉ S, Valued.v ((x : 𝔸ᶠ[R, K]) v) = 1 :=
   Iff.rfl
 
-/-- **The restricted-product condition, in terms of `S`-integral finite ideles.** A finite idele
-is `S`-integral exactly when `S` contains the finitely many places
-(`IsDedekindDomain.FiniteAdeleRing.eventually_valued_coe_units_apply_eq_one`) at which it is not a
-local unit. -/
+/-- *The restricted-product condition, in terms of {lean}`S`-integral finite ideles.* A finite idele
+is {lean}`S`-integral exactly when {lean}`S` contains the finitely many places
+({name}`IsDedekindDomain.FiniteAdeleRing.eventually_valued_coe_units_apply_eq_one`) at which it is
+not a local unit. -/
 theorem mem_sIntegralUnits_iff_subset {S : Set (HeightOneSpectrum R)} {x : 𝔸ᶠ[R, K]ˣ} :
     x ∈ sIntegralUnits R K S ↔ {v | Valued.v ((x : 𝔸ᶠ[R, K]) v) ≠ 1} ⊆ S := by
   simp only [mem_sIntegralUnits_iff, Set.subset_def, Set.mem_ofPred_eq]
   exact forall_congr' fun v ↦ not_imp_comm
 
 variable (R K) in
-/-- The `∅`-integral finite ideles are the everywhere-integral units. -/
+/-- The $`\emptyset`-integral finite ideles are the everywhere-integral units. -/
 @[simp]
 theorem sIntegralUnits_empty : sIntegralUnits R K ∅ = integralUnits R K := by
   ext x
@@ -393,12 +415,12 @@ theorem sIntegralUnits_univ : sIntegralUnits R K Set.univ = ⊤ := by
   simp
 
 variable (R K) in
-/-- Allowing more non-integral places gives a larger group of `S`-integral finite ideles. -/
+/-- Allowing more non-integral places gives a larger group of $`S`-integral finite ideles. -/
 theorem sIntegralUnits_mono : Monotone (sIntegralUnits R K) :=
   fun _ _ hST _ hx v hv ↦ hx v fun hvS ↦ hv (hST hvS)
 
-/-- A finite idele is `S`-integral exactly when both it and its inverse are `S`-integral finite
-adeles. -/
+/-- A finite idele is {lean}`S`-integral exactly when both it and its inverse are {lean}`S`-integral
+finite adeles. -/
 theorem mem_sIntegralUnits_iff_mem_sIntegralAdeles
     {S : Set (HeightOneSpectrum R)} {x : 𝔸ᶠ[R, K]ˣ} :
     x ∈ sIntegralUnits R K S ↔
@@ -415,14 +437,16 @@ theorem mem_sIntegralUnits_iff_mem_sIntegralAdeles
     exact le_antisymm (h₁ v hv) ((inv_le_one₀ hpos).mp (h₂ v hv))
 
 variable (R K) in
-/-- The `S`-integral finite ideles are the unit group of the `S`-integral finite adeles. -/
+/-- The {lean}`S`-integral finite ideles are the unit group of the {lean}`S`-integral finite adeles.
+-/
 theorem sIntegralUnits_eq_units_sIntegralAdeles (S : Set (HeightOneSpectrum R)) :
     sIntegralUnits R K S = (sIntegralAdeles R K S).toSubmonoid.units := by
   ext x
   rw [mem_sIntegralUnits_iff_mem_sIntegralAdeles, Submonoid.mem_units_iff]
   exact Iff.rfl
 
-/-- Dividing a finite adele by an `S`-integral unit preserves and reflects `S`-integrality. -/
+/-- Dividing a finite adele by an {lean}`S`-integral unit preserves and reflects
+{lean}`S`-integrality. -/
 theorem inv_mul_mem_sIntegralAdeles_iff {S : Set (HeightOneSpectrum R)} {u : 𝔸ᶠ[R, K]ˣ}
     (hu : u ∈ sIntegralUnits R K S) (x : 𝔸ᶠ[R, K]) :
     (↑u⁻¹ : 𝔸ᶠ[R, K]) * x ∈ sIntegralAdeles R K S ↔ x ∈ sIntegralAdeles R K S := by
@@ -440,23 +464,24 @@ theorem mem_integralUnits_iff_forall_mem_adicCompletionIntegers {x : 𝔸ᶠ[R, 
     mem_integralAdeles, mem_integralAdeles, forall_and]
 
 variable (R K) in
-/-- The everywhere-integral units are the unit group of the integral finite adeles `∏_v 𝒪_v`: a
-finite idele lies in `integralUnits` exactly when it and its inverse are integral finite adeles. -/
+/-- The everywhere-integral units are the unit group of the integral finite adeles
+$`\prod_v \mathcal{O}_v`: a finite idele lies in {name}`integralUnits` exactly when it and its
+inverse are integral finite adeles. -/
 theorem integralUnits_eq_units_integralAdeles :
     integralUnits R K = (integralAdeles R K).toSubmonoid.units := by
   rw [← sIntegralUnits_empty, sIntegralUnits_eq_units_sIntegralAdeles, sIntegralAdeles_empty]
 
 variable (R K) in
-/-- The units of `𝔸_f` coming from units of the integral adeles are the everywhere-integral
-units. -/
+/-- The units of $`\mathbb{A}_f` coming from units of the integral adeles are the
+everywhere-integral units. -/
 theorem range_units_map_val_eq_integralUnits :
     (Units.map ((integralAdeles R K).val.toRingHom : integralAdeles R K →* 𝔸ᶠ[R, K])).range =
       integralUnits R K := by
   rw [integralUnits_eq_units_integralAdeles]
   exact (integralAdeles R K).toSubmonoid.range_units_map_subtype
 
-/-- The determinant of the image in `GL_n(𝔸_f)` of a matrix of `GL_n(Ô)` is an everywhere-integral
-unit. -/
+/-- The determinant of the image in $`\operatorname{GL}_n(\mathbb{A}_f)` of a matrix of
+$`\operatorname{GL}_n(\hat{O})` is an everywhere-integral unit. -/
 theorem det_map_mem_integralUnits {n : Type*} [Fintype n] [DecidableEq n]
     (k : GL n (integralAdeles R K)) :
     Matrix.GeneralLinearGroup.det
@@ -473,7 +498,7 @@ theorem mem_integralUnits_iff_val_mem_and_inv_mem {x : 𝔸ᶠ[R, K]ˣ} :
   rw [integralUnits_eq_units_integralAdeles]
   exact Submonoid.mem_units_iff _ _
 
-/-- Every finite idele is `S`-integral for some finite set `S` of places. -/
+/-- Every finite idele is $`S`-integral for some finite set $`S` of places. -/
 theorem exists_finset_mem_sIntegralUnits (x : 𝔸ᶠ[R, K]ˣ) :
     ∃ S : Finset (HeightOneSpectrum R), x ∈ sIntegralUnits R K S := by
   let T := Filter.eventually_cofinite.mp (eventually_valued_coe_units_apply_eq_one x)
@@ -482,14 +507,14 @@ theorem exists_finset_mem_sIntegralUnits (x : 𝔸ᶠ[R, K]ˣ) :
   exact hv (T.mem_toFinset.mpr hne)
 
 variable (R K) in
-/-- The finite idele group is the union of its `S`-integral subgroups over finite sets `S`. -/
+/-- The finite idele group is the union of its $`S`-integral subgroups over finite sets $`S`. -/
 theorem iSup_sIntegralUnits :
     ⨆ S : Finset (HeightOneSpectrum R), sIntegralUnits R K S = ⊤ :=
   eq_top_iff.mpr fun x _ ↦
     let ⟨S, hS⟩ := exists_finset_mem_sIntegralUnits x
     Subgroup.mem_iSup_of_mem S hS
 
-/-- The principal finite idele of a unit of `R` is an everywhere-integral unit. -/
+/-- The principal finite idele of a unit of {lean}`R` is an everywhere-integral unit. -/
 @[simp 1100] theorem unitEmbedding_map_algebraMap_mem_integralUnits (u : Rˣ) :
     unitEmbedding R K (Units.map (algebraMap R K) u) ∈ integralUnits R K := by
   refine mem_integralUnits_iff.mpr fun v ↦ ?_
@@ -531,14 +556,14 @@ noncomputable def toClassGroup : 𝔸ᶠ[R, K]ˣ →* ClassGroup R :=
     toClassGroup R K x = ClassGroup.mk K (toFractionalIdeal x) := by
   simp only [toClassGroup, MonoidHom.coe_comp, Function.comp_apply]
 
-/-- **Every ideal class is the class of a finite idele.** -/
+/-- *Every ideal class is the class of a finite idele.* -/
 theorem toClassGroup_surjective : Function.Surjective (toClassGroup R K) := by
   intro c
   obtain ⟨J, hJ⟩ := ClassGroup.mk0_surjective (R := R) c
   obtain ⟨x, hx⟩ := toFractionalIdeal_surjective (K := K) (FractionalIdeal.mk0 K J)
   exact ⟨x, by rw [toClassGroup_apply, hx, ClassGroup.mk_mk0, hJ]⟩
 
-/-- **The finite-idele description of the ideal class group**: the kernel of the class-group map
+/-- *The finite-idele description of the ideal class group*: the kernel of the class-group map
 is generated by the everywhere-integral units and the principal finite ideles. -/
 theorem ker_toClassGroup :
     (toClassGroup R K).ker = integralUnits R K ⊔ (unitEmbedding R K).range := by
@@ -561,14 +586,14 @@ theorem ker_toClassGroup :
       ClassGroup.mk_toPrincipalIdeal]
 
 variable (R K) in
-/-- **The ideal class group is the quotient of the finite ideles** by the everywhere-integral
+/-- *The ideal class group is the quotient of the finite ideles* by the everywhere-integral
 units and the principal finite ideles. -/
 noncomputable def quotientEquivClassGroup :
     𝔸ᶠ[R, K]ˣ ⧸ (integralUnits R K ⊔ (unitEmbedding R K).range) ≃* ClassGroup R :=
   (QuotientGroup.quotientMulEquivOfEq ker_toClassGroup.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ toClassGroup_surjective)
 
-/-- `quotientEquivClassGroup` sends the class of a finite idele to its ideal class. -/
+/-- {name}`quotientEquivClassGroup` sends the class of a finite idele to its ideal class. -/
 @[simp] theorem quotientEquivClassGroup_mk (x : 𝔸ᶠ[R, K]ˣ) :
     quotientEquivClassGroup R K (QuotientGroup.mk x) = toClassGroup R K x := by
   simp only [quotientEquivClassGroup, MulEquiv.trans_apply,
@@ -581,9 +606,9 @@ section Generation
 
 variable {T : Set (HeightOneSpectrum R)}
 
-/-- The ideal class of a finite idele lies in the subgroup generated by the classes of the primes
-in `T` exactly when some principal multiple of the idele is a local unit at every place outside
-`T`. -/
+/-- The ideal class of a finite idele lies in the subgroup generated by the classes of the primes in
+{lean}`T` exactly when some principal multiple of the idele is a local unit at every place outside
+{lean}`T`. -/
 theorem toClassGroup_mem_closure_iff (x : 𝔸ᶠ[R, K]ˣ) :
     toClassGroup R K x ∈ Subgroup.closure (HeightOneSpectrum.classGroupMk '' T) ↔
       ∃ a : Kˣ, ∀ v ∉ T, Valued.v (((x * unitEmbedding R K a : 𝔸ᶠ[R, K]ˣ) : 𝔸ᶠ[R, K]) v) = 1 := by
@@ -628,15 +653,15 @@ theorem toClassGroup_mem_closure_iff (x : 𝔸ᶠ[R, K]ˣ) :
     rw [count_coe_toFractionalIdeal, adicOrd_eq_zero_iff]
     exact ha v hv
 
-/-- **Every finite idele is a principal finite idele times a unit outside `T`**, when the classes
-of the primes in `T` generate the ideal class group. -/
+/-- *Every finite idele is a principal finite idele times a unit outside {lean}`T`*, when the
+classes of the primes in {lean}`T` generate the ideal class group. -/
 theorem exists_valued_mul_unitEmbedding_eq_one
     (hT : Subgroup.closure (HeightOneSpectrum.classGroupMk '' T) = ⊤) (x : 𝔸ᶠ[R, K]ˣ) :
     ∃ a : Kˣ, ∀ v ∉ T, Valued.v (((x * unitEmbedding R K a : 𝔸ᶠ[R, K]ˣ) : 𝔸ᶠ[R, K]) v) = 1 :=
   (toClassGroup_mem_closure_iff x).mp (hT ▸ Subgroup.mem_top _)
 
-/-- A principal finite idele is a local unit at every place outside `T` exactly when it comes
-from a `T`-unit. -/
+/-- A principal finite idele is a local unit at every place outside {lean}`T` exactly when it comes
+from a {lean}`T`-unit. -/
 theorem forall_valued_unitEmbedding_eq_one_iff (a : Kˣ) :
     (∀ v ∉ T, Valued.v ((unitEmbedding R K a : 𝔸ᶠ[R, K]) v) = 1) ↔ a ∈ T.unit K := by
   rw [Set.mem_unit_iff]
@@ -645,11 +670,11 @@ theorem forall_valued_unitEmbedding_eq_one_iff (a : Kˣ) :
 
 end Generation
 
-/-! ### Principal `S`-integral finite ideles -/
+/-! ### Principal $`S`-integral finite ideles -/
 
 variable (R K) in
-/-- **The principal `S`-integral finite ideles are those of the `S`-units**: an element of `Kˣ`
-has `S`-integral principal finite idele exactly when it lies in `S.unit K`. -/
+/-- *The principal {lean}`S`-integral finite ideles are those of the {lean}`S`-units*: an element of
+$`K^x` has {lean}`S`-integral principal finite idele exactly when it lies in {lean}`S.unit K`. -/
 @[simp]
 theorem comap_unitEmbedding_sIntegralUnits (S : Set (HeightOneSpectrum R)) :
     (sIntegralUnits R K S).comap (unitEmbedding R K) = S.unit K := by
@@ -668,8 +693,8 @@ theorem comap_unitEmbedding_integralUnits :
   rw [Set.mem_unit_empty_iff, MonoidHom.mem_range]
   exact exists_congr fun u ↦ ⟨fun h ↦ Units.ext h, fun h ↦ congrArg Units.val h⟩
 
-/-- **`ℚ_{>0} ∩ Ô^× = {1}`**: a positive rational number whose principal finite idele is an
-everywhere-integral unit is `1`. -/
+/-- *$`\mathbb{Q}_{>0} \cap \hat{O}^\times = \{1\}`*: a positive rational number whose principal
+finite idele is an everywhere-integral unit is $`1`. -/
 theorem eq_one_of_pos_of_mem_integralUnits {q : ℚˣ} (hq : 0 < (q : ℚ))
     (h : unitEmbedding ℤ ℚ q ∈ integralUnits ℤ ℚ) : q = 1 := by
   rw [← sIntegralUnits_empty, ← Subgroup.mem_comap, comap_unitEmbedding_sIntegralUnits,
@@ -681,8 +706,9 @@ theorem eq_one_of_pos_of_mem_integralUnits {q : ℚˣ} (hq : 0 < (q : ℚ))
       eq_intCast] at hu
     linarith
 
-/-- **Finite ideles of `ℚ`**: every finite idele of `ℚ` is a positive rational number times an
-everywhere-integral unit, `𝔸_{ℚ,f}^× = ℚ_{>0} · Ô_ℚ^×`. -/
+/-- *Finite ideles of $`\mathbb{Q}`*: every finite idele of $`\mathbb{Q}` is a positive rational
+number times an everywhere-integral unit,
+$`\mathbb{A}_{\mathbb{Q},f}^\times = \mathbb{Q}_{>0} \cdot \hat{O}_{\mathbb{Q}}^\times`. -/
 theorem exists_pos_eq_algebraMap_mul_integralAdeles (a : (FiniteAdeleRing ℤ ℚ)ˣ) :
     ∃ q : ℚ, 0 < q ∧ ∃ ε : (integralAdeles ℤ ℚ)ˣ,
       (a : FiniteAdeleRing ℤ ℚ) = algebraMap ℚ _ q * (ε : integralAdeles ℤ ℚ) := by
@@ -699,11 +725,11 @@ theorem exists_pos_eq_algebraMap_mul_integralAdeles (a : (FiniteAdeleRing ℤ �
     simp [mul_comm]
   · exact ⟨q, hq, ε, by simp [mul_comm]⟩
 
-/-! ### Ideal classes of `S`-integral finite ideles -/
+/-! ### Ideal classes of $`S`-integral finite ideles -/
 
 variable (R K) in
-/-- **The ideal classes of the `S`-integral finite ideles** form the subgroup of the class group
-generated by the classes of the primes in `S`. -/
+/-- *The ideal classes of the {lean}`S`-integral finite ideles* form the subgroup of the class group
+generated by the classes of the primes in {lean}`S`. -/
 @[simp]
 theorem map_toClassGroup_sIntegralUnits (S : Set (HeightOneSpectrum R)) :
     (sIntegralUnits R K S).map (toClassGroup R K) =
@@ -718,8 +744,8 @@ theorem map_toClassGroup_sIntegralUnits (S : Set (HeightOneSpectrum R)) :
       ClassGroup.mk_toPrincipalIdeal, mul_one]
 
 variable (R K) in
-/-- **The `S`-integral finite ideles and the principal finite ideles generate the finite ideles**
-exactly when the classes of the primes in `S` generate the ideal class group. -/
+/-- *The {lean}`S`-integral finite ideles and the principal finite ideles generate the finite
+ideles* exactly when the classes of the primes in {lean}`S` generate the ideal class group. -/
 theorem sIntegralUnits_sup_range_unitEmbedding_eq_top_iff (S : Set (HeightOneSpectrum R)) :
     sIntegralUnits R K S ⊔ (unitEmbedding R K).range = ⊤ ↔
       Subgroup.closure (HeightOneSpectrum.classGroupMk '' S) = ⊤ := by
@@ -741,9 +767,10 @@ theorem sIntegralUnits_sup_range_unitEmbedding_eq_top_iff (S : Set (HeightOneSpe
 /-! ### Finite class group -/
 
 variable (K) in
-/-- **The class number kills the finite ideles modulo `Kˣ · 𝒪̂ˣ`**: the `h`-th power of a finite
-idele, `h` the class number, is an everywhere-integral unit times a principal finite idele. With
-an infinite class group, `Nat.card` is `0` and the statement is trivial. -/
+/-- *The class number kills the finite ideles modulo $`K^x \cdot \hat{\mathcal{O}}^x`*: the $`h`-th
+power of a finite idele, $`h` the class number, is an everywhere-integral unit times a principal
+finite idele. With an infinite class group, {name}`Nat.card` is $`0` and the statement is trivial.
+-/
 theorem pow_card_classGroup_mem (x : 𝔸ᶠ[R, K]ˣ) :
     x ^ Nat.card (ClassGroup R) ∈ integralUnits R K ⊔ (unitEmbedding R K).range := by
   rw [← ker_toClassGroup, MonoidHom.mem_ker, map_pow, pow_card_eq_one']
@@ -761,9 +788,10 @@ theorem finiteIndex_integralUnits_sup_range_unitEmbedding :
   infer_instance
 
 variable (K) in
-/-- **Enlarging a finite set of places so that `Kˣ · U^T` is everything.** For finite sets `S`
-and `S'` of places there is a finite set `T ⊇ S`, meeting `S'` only inside `S`, such that every
-finite idele is a principal finite idele times a finite idele that is a local unit outside `T`. -/
+/-- *Enlarging a finite set of places so that $`K^x \cdot U^T` is everything.* For finite sets
+{lean}`S` and {lean}`S'` of places there is a finite set $`T \supseteq S`, meeting {lean}`S'` only
+inside {lean}`S`, such that every finite idele is a principal finite idele times a finite idele that
+is a local unit outside $`T`. -/
 theorem exists_finite_sIntegralUnits_sup_range_unitEmbedding_eq_top
     {S S' : Set (HeightOneSpectrum R)} (hS : S.Finite) (hS' : S'.Finite) :
     ∃ T : Set (HeightOneSpectrum R), T.Finite ∧ S ⊆ T ∧ T ∩ S' ⊆ S ∧
@@ -807,18 +835,19 @@ open IsDedekindDomain.FiniteAdeleRing
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- The **units at level `U`** are the units of the base ring whose principal finite ideles lie in
-the subgroup `U` of the finite ideles. -/
+/-- The *units at level {lean}`U`* are the units of the base ring whose principal finite ideles lie
+in the subgroup {lean}`U` of the finite ideles. -/
 noncomputable def _root_.Subgroup.levelUnits (U : Subgroup (FiniteAdeleRing R K)ˣ) : Subgroup Rˣ :=
   U.comap ((unitEmbedding R K).comp (Units.map (algebraMap R K)))
 
-/-- The units at level `U` are the preimage of `U` along the principal finite idele map on
-base-ring units. -/
+/-- The units at level {lean}`U` are the preimage of {lean}`U` along the principal finite idele map
+on base-ring units. -/
 theorem _root_.Subgroup.levelUnits_def (U : Subgroup (FiniteAdeleRing R K)ˣ) :
     U.levelUnits = U.comap ((unitEmbedding R K).comp (Units.map (algebraMap R K))) :=
   (rfl)
 
-/-- A base-ring unit lies at level `U` exactly when its principal finite idele lies in `U`. -/
+/-- A base-ring unit lies at level {lean}`U` exactly when its principal finite idele lies in
+{lean}`U`. -/
 @[simp]
 theorem _root_.Subgroup.mem_levelUnits (U : Subgroup (FiniteAdeleRing R K)ˣ) {u : Rˣ} :
     u ∈ U.levelUnits ↔ unitEmbedding R K (Units.map (algebraMap R K) u) ∈ U :=
@@ -832,8 +861,9 @@ theorem _root_.Subgroup.levelUnits_integralUnits : (integralUnits R K).levelUnit
   eq_top_iff.2 fun u _ ↦
     (integralUnits R K).mem_levelUnits.mpr (unitEmbedding_map_algebraMap_mem_integralUnits u)
 
-/-- If `U` is contained in the everywhere-integral finite ideles, then the elements of `Kˣ`
-whose principal finite ideles lie in `U` are exactly the images of the units at level `U`. -/
+/-- If {lean}`U` is contained in the everywhere-integral finite ideles, then the elements of $`K^x`
+whose principal finite ideles lie in {lean}`U` are exactly the images of the units at level
+{lean}`U`. -/
 theorem _root_.Subgroup.map_levelUnits_eq_comap_unitEmbedding (U : Subgroup (FiniteAdeleRing R K)ˣ)
     (hU : U ≤ integralUnits R K) :
     U.levelUnits.map (Units.map (algebraMap R K)) = U.comap (unitEmbedding R K) := by

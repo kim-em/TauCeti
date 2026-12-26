@@ -8,41 +8,46 @@ module
 public import Mathlib.Order.CompactlyGenerated.Basic
 public import TauCeti.RingTheory.Deformation.FixedDeterminant
 public import TauCeti.RingTheory.Deformation.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deformation problems
 
-Let `ρbar : G →* GL n k` be a residual representation. A *deformation problem* for `ρbar` is a
-condition on its lifts that is compatible with change of coefficients and with strict
-conjugation; once the framed lifting functor is represented by a ring, deformation problems
-correspond to its ideals stable under strict conjugation (Clozel–Harris–Taylor, Lemma 2.2.3). On
-the Artinian coefficient category `C_Λ` a deformation problem is a family `D(A)` of lifts of `ρbar`
-to the objects `A` of `C_Λ` satisfying the following axioms (Clozel–Harris–Taylor,
-Definition 2.2.2; Gee, Definition 3.16):
+Let $`\bar{\rho}`, a monoid homomorphism from $`G` to $`\operatorname{GL}_n(k)`, be a residual
+representation. A _deformation problem_ for $`\bar{\rho}` is a condition on its lifts that is
+compatible with change of coefficients and with strict conjugation; once the framed lifting functor
+is represented by a ring, deformation problems correspond to its ideals stable under strict
+conjugation (Clozel–Harris–Taylor, Lemma 2.2.3). On the Artinian coefficient category $`C_{\Lambda}`
+a deformation problem is a family $`D(A)` of lifts of $`\bar{\rho}` to the objects $`A` of
+$`C_{\Lambda}` satisfying the following axioms (Clozel–Harris–Taylor, Definition 2.2.2; Gee,
+Definition 3.16):
 
-* `D(k)` contains the residual representation;
-* `D` is a subfunctor of the framed lifting functor: it is preserved by pushforward along every
-  morphism of `C_Λ`;
-* `D` descends along injective morphisms: if `f : A ⟶ B` is injective and the pushforward of `ρ`
-  along `f` lies in `D(B)`, then `ρ` lies in `D(A)`;
-* `D` glues: for `f : A' ⟶ A` and a surjective `g : A'' ⟶ A`, a lift to the fibre product
-  `A' ×_A A''` lies in `D` as soon as its two projections do;
-* `D(A)` is stable under conjugation by the strict kernel `Γ̂ₙ(A)`.
+* $`D(k)` contains the residual representation;
+* $`D` is a subfunctor of the framed lifting functor: it is preserved by pushforward along every
+  morphism of $`C_{\Lambda}`;
+* $`D` descends along injective morphisms: if $`f : A \longrightarrow B` is injective and the
+  pushforward of $`\rho` along $`f` lies in $`D(B)`, then $`\rho` lies in $`D(A)`;
+* $`D` glues: for $`f : A' \longrightarrow A` and a surjective $`g : A'' \longrightarrow A`, a lift
+  to the fibre product $`A' \times_A A''` lies in $`D` as soon as its two projections do;
+* $`D(A)` is stable under conjugation by the strict kernel $`\hat{\Gamma}_n(A)`.
 
-Over complete Noetherian coefficients one also asks that membership be detected along a
-decreasing separated filtration of ideals. On `C_Λ` this follows from the other axioms: an
-intersection of ideals of an Artinian ring is already a finite intersection, and the
-gluing and descent axioms detect membership along finitely many quotients
-(`TauCeti.Deformation.DeformationProblem.mem_iff_forall_map_mem`). Precisely, for any family of
-morphisms `fᵢ : A ⟶ Bᵢ` of `C_Λ` whose kernels have zero intersection, a lift lies in `D(A)`
-exactly when all its pushforwards lie in `D(Bᵢ)`; no single `fᵢ` needs to be injective.
+Over complete Noetherian coefficients one also asks that membership be detected along a decreasing
+separated filtration of ideals. On $`C_{\Lambda}` this follows from the other axioms: an
+intersection of ideals of an Artinian ring is already a finite intersection, and the gluing and
+descent axioms detect membership along finitely many quotients
+({forward}`TauCeti.Deformation.DeformationProblem.mem_iff_forall_map_mem`). Precisely, for any
+family of morphisms $`f_i : A \longrightarrow B_i` of $`C_{\Lambda}` whose kernels have zero
+intersection, a lift lies in $`D(A)` exactly when all its pushforwards lie in $`D(B_i)`; no single
+$`f_i` needs to be injective.
 
-Deformation problems are closed under arbitrary intersections, so they form a complete lattice
-whose top element is the unrestricted problem of all lifts. Stability under strict conjugation
-makes membership a property of strict classes, so a deformation problem also cuts out a subfunctor
-of the deformation functor. The lifts with a fixed determinant `χ` form a deformation problem when
-`χ` reduces to the determinant of `ρbar`, and the intersection with it is the fixed-determinant
-version of any deformation problem.
+Deformation problems are closed under arbitrary intersections, so they form a complete lattice whose
+top element is the unrestricted problem of all lifts. Stability under strict conjugation makes
+membership a property of strict classes, so a deformation problem also cuts out a subfunctor of the
+deformation functor. The lifts with a fixed determinant $`\chi` form a deformation problem when
+$`\chi` reduces to the determinant of $`\bar{\rho}`, and the intersection with it is the
+fixed-determinant version of any deformation problem.
 
 The local conditions of a global deformation problem are deformation problems for the
 restrictions of a global residual representation to decomposition groups. Pulling such a local
@@ -50,34 +55,37 @@ problem back along restriction gives a deformation problem for the global residu
 
 ## Main definitions
 
-* `TauCeti.Deformation.DeformationProblem Λ ρbar`: the deformation problems for `ρbar`, as
-  subfunctors of the framed lifting functor satisfying the axioms above. They form a complete
-  lattice, whose top element `⊤` is the unrestricted problem.
-* `TauCeti.Deformation.DeformationProblem.strictClassSubfunctor D`: the subfunctor of the
-  deformation functor of strict classes of lifts in `D`.
-* `TauCeti.Deformation.DeformationProblem.fixedDet χ hχ`: the lifts with determinant `χ`.
-* `TauCeti.Deformation.DeformationProblem.comap ι D`: for `ι : H →ₜ* G` and a deformation problem
-  `D` for `ρbar ∘ ι`, the lifts of `ρbar` whose restriction along `ι` satisfies `D`.
+* {forward}`TauCeti.Deformation.DeformationProblem` applied to Λ and ρbar: the deformation problems
+  for $`\bar{\rho}`, as subfunctors of the framed lifting functor satisfying the axioms above. They
+  form a complete lattice, whose top element $`\top` is the unrestricted problem.
+* {forward}`TauCeti.Deformation.DeformationProblem.strictClassSubfunctor` of $`D`: the subfunctor of
+  the deformation functor of strict classes of lifts in $`D`.
+* {forward}`TauCeti.Deformation.DeformationProblem.fixedDet` applied to χ and hχ: the lifts with
+  determinant $`\chi`.
+* {forward}`TauCeti.Deformation.DeformationProblem.comap` applied to ι and D: for a continuous
+  monoid homomorphism $`\iota` from $`H` to $`G` and a deformation problem $`D` for
+  $`\bar{\rho} \circ \iota`, the lifts of $`\bar{\rho}` whose restriction along $`\iota` satisfies
+  $`D`.
 
 ## Main results
 
-* `TauCeti.Deformation.DeformationProblem.mem_pullback_iff`: a lift to a fibre product lies in `D`
-  exactly when both its projections do.
-* `TauCeti.Deformation.DeformationProblem.mem_iff_forall_map_mem`: membership in `D` is detected
-  by any family of morphisms whose kernels have zero intersection.
-* `TauCeti.Deformation.DeformationProblem.mem_iff_forall_map_toQuotient_mem`: in particular it is
-  detected by the quotients by a family of proper ideals with zero intersection, such as a
+* {forward}`TauCeti.Deformation.DeformationProblem.mem_pullback_iff`: a lift to a fibre product lies
+  in $`D` exactly when both its projections do.
+* {forward}`TauCeti.Deformation.DeformationProblem.mem_iff_forall_map_mem`: membership in $`D` is
+  detected by any family of morphisms whose kernels have zero intersection.
+* {forward}`TauCeti.Deformation.DeformationProblem.mem_iff_forall_map_toQuotient_mem`: in particular
+  it is detected by the quotients by a family of proper ideals with zero intersection, such as a
   separated filtration.
-* `TauCeti.Deformation.DeformationProblem.mk_mem_strictClassSubfunctor_obj_iff`: a strict class
-  lies in `D` exactly when one, equivalently every, representative does.
-* `TauCeti.Deformation.DeformationProblem.mem_comap_strictClassSubfunctor_obj_iff`: a strict class
-  satisfies the pullback of `D` exactly when its restriction satisfies `D`.
+* {forward}`TauCeti.Deformation.DeformationProblem.mk_mem_strictClassSubfunctor_obj_iff`: a strict
+  class lies in $`D` exactly when one, equivalently every, representative does.
+* {forward}`TauCeti.Deformation.DeformationProblem.mem_comap_strictClassSubfunctor_obj_iff`: a
+  strict class satisfies the pullback of $`D` exactly when its restriction satisfies $`D`.
 
 ## References
 
-* L. Clozel, M. Harris and R. Taylor, *Automorphy for some `l`-adic lifts of automorphic mod `l`
+* L. Clozel, M. Harris and R. Taylor, *Automorphy for some $`l`-adic lifts of automorphic mod $`l`
   Galois representations*, Publ. Math. IHÉS 108 (2008), §2.2, Definition 2.2.2 and Lemma 2.2.3.
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §3, Definition 3.16.
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §3, Definition 3.16.
 -/
 
 public section
@@ -94,12 +102,12 @@ variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
   {n : Type x} [Fintype n] [DecidableEq n] {G : Type w} [Monoid G] [TopologicalSpace G]
 
 variable (Λ) in
-/-- A *deformation problem* for the residual representation `ρbar`: a subfunctor `D` of the framed
-lifting functor on `C_Λ` that contains the residual representation, descends along injective
-morphisms, glues along fibre products and is stable under strict conjugation (Clozel–Harris–Taylor,
-Definition 2.2.2). -/
+/-- A _deformation problem_ for the residual representation {lean}`ρbar`: a subfunctor $`D` of the
+framed lifting functor on $`C_{\Lambda}` that contains the residual representation, descends along
+injective morphisms, glues along fibre products and is stable under strict conjugation
+(Clozel–Harris–Taylor, Definition 2.2.2). -/
 structure DeformationProblem (ρbar : G →* GL n k) extends Subfunctor (liftFunctor Λ ρbar) where
-  /-- The residual representation, the only lift to `k`, satisfies the problem. -/
+  /-- The residual representation, the only lift to {lean}`k`, satisfies the problem. -/
   residue_mem' (ρ : Lift ρbar (residue Λ k)) : ρ ∈ obj (residue Λ k)
   /-- Membership descends along injective morphisms. -/
   mem_of_map_mem' {A B : ArtinLocalAlg Λ k} (f : A ⟶ B) (hf : Function.Injective f.hom.left.hom)
@@ -129,11 +137,11 @@ theorem ext {D D' : DeformationProblem Λ ρbar}
     (h : ∀ (A : ArtinLocalAlg Λ k) (ρ : Lift ρbar A), ρ ∈ D.obj A ↔ ρ ∈ D'.obj A) : D = D' :=
   toSubfunctor_injective (Subfunctor.ext (funext fun A ↦ Set.ext (h A)))
 
-/-- The residual representation, the only lift to `k`, satisfies every deformation problem. -/
+/-- The residual representation, the only lift to {lean}`k`, satisfies every deformation problem. -/
 theorem residue_mem (ρ : Lift ρbar (residue Λ k)) : ρ ∈ D.obj (residue Λ k) :=
   D.residue_mem' ρ
 
-/-- A deformation problem is preserved by pushforward along morphisms of `C_Λ`. -/
+/-- A deformation problem is preserved by pushforward along morphisms of $`C_{\Lambda}`. -/
 theorem map_mem (f : A ⟶ B) {ρ : Lift ρbar A} (hρ : ρ ∈ D.obj A) : Lift.map f ρ ∈ D.obj B :=
   D.toSubfunctor.map f hρ
 
@@ -214,7 +222,7 @@ theorem mem_inf_obj {D D' : DeformationProblem Λ ρbar} {ρ : Lift ρbar A} :
     ρ ∈ (D ⊓ D').obj A ↔ ρ ∈ D.obj A ∧ ρ ∈ D'.obj A :=
   Iff.rfl
 
-/-- The *unrestricted* deformation problem, consisting of all lifts. -/
+/-- The _unrestricted_ deformation problem, consisting of all lifts. -/
 instance : Top (DeformationProblem Λ ρbar) where
   top :=
     { toSubfunctor := ⊤
@@ -247,8 +255,9 @@ instance : CompleteLattice (DeformationProblem Λ ρbar) where
 
 /-! ### Detecting membership along families of morphisms -/
 
-/-- If the kernel of `f : A ⟶ B` is contained in that of `g : A ⟶ C` and the pushforward of `ρ`
-along `f` satisfies `D`, then so does its pushforward along `g`. -/
+/-- If the kernel of $`f : A \longrightarrow B` is contained in that of $`g : A \longrightarrow C`
+and the pushforward of {lean}`ρ` along {lean}`f` satisfies {lean}`D`, then so does its pushforward
+along {lean}`g`. -/
 theorem map_mem_of_ker_le (f : A ⟶ B) (g : A ⟶ C)
     (h : RingHom.ker (f.hom.left.hom : A.obj.left →+* B.obj.left) ≤
       RingHom.ker (g.hom.left.hom : A.obj.left →+* C.obj.left)) {ρ : Lift ρbar A}
@@ -263,8 +272,8 @@ theorem map_mem_of_ker_le (f : A ⟶ B) (g : A ⟶ C)
   rw [← toQuotient_comp_quotientLift hI g h, Lift.map_comp]
   exact D.map_mem _ hq
 
-/-- The pushforward of `ρ` along `f : A ⟶ B` satisfies `D` exactly when its pushforward to the
-quotient of `A` by the kernel of `f` does. -/
+/-- The pushforward of {lean}`ρ` along $`f : A \longrightarrow B` satisfies {lean}`D` exactly when
+its pushforward to the quotient of {lean}`A` by the kernel of {lean}`f` does. -/
 theorem map_mem_iff_map_toQuotient_mem (f : A ⟶ B) {ρ : Lift ρbar A} :
     Lift.map f ρ ∈ D.obj B ↔
       Lift.map
@@ -273,8 +282,8 @@ theorem map_mem_iff_map_toQuotient_mem (f : A ⟶ B) {ρ : Lift ρbar A} :
   ⟨D.map_mem_of_ker_le f _ (ker_toQuotient _ _ _).ge,
     D.map_mem_of_ker_le _ f (ker_toQuotient _ _ _).le⟩
 
-/-- If the pushforwards of `ρ` along `f₁` and `f₂` satisfy `D`, then so does its pushforward along
-every `g` whose kernel contains `ker f₁ ⊓ ker f₂`. -/
+/-- If the pushforwards of {lean}`ρ` along {lean}`f₁` and {lean}`f₂` satisfy {lean}`D`, then so does
+its pushforward along every {lean}`g` whose kernel contains $`\ker f_1 \sqcap \ker f_2`. -/
 theorem map_mem_of_inf_ker_le {B₁ B₂ : ArtinLocalAlg Λ k} (f₁ : A ⟶ B₁) (f₂ : A ⟶ B₂)
     (g : A ⟶ C)
     (h : RingHom.ker (f₁.hom.left.hom : A.obj.left →+* B₁.obj.left) ⊓
@@ -313,8 +322,9 @@ theorem map_mem_of_inf_ker_le {B₁ B₂ : ArtinLocalAlg Λ k} (f₁ : A ⟶ B�
       exact (D.map_mem_iff_map_toQuotient_mem f₂).mp h₂
   exact D.map_mem_of_ker_le φ g (hker.trans h) hφ
 
-/-- If the pushforwards of `ρ` along finitely many morphisms `f i`, `i ∈ s`, satisfy `D`, then so
-does its pushforward along every `g` whose kernel contains the intersection of their kernels. -/
+/-- If the pushforwards of {lean}`ρ` along finitely many morphisms $`f(i)`, $`i \in s`, satisfy
+{lean}`D`, then so does its pushforward along every {lean}`g` whose kernel contains the intersection
+of their kernels. -/
 theorem map_mem_of_biInf_ker_le {ι : Type*} {B : ι → ArtinLocalAlg Λ k} (f : ∀ i, A ⟶ B i)
     (s : Finset ι) (g : A ⟶ C)
     (h : ⨅ i ∈ s, RingHom.ker ((f i).hom.left.hom : A.obj.left →+* (B i).obj.left) ≤
@@ -335,8 +345,9 @@ theorem map_mem_of_biInf_ker_le {ι : Type*} {B : ι → ArtinLocalAlg Λ k} (f 
         (by rwa [ker_toQuotient]) (hρ i (Finset.mem_insert_self i s)) ?_
       exact ih _ (ker_toQuotient _ _ _).ge fun j hj ↦ hρ j (Finset.mem_insert_of_mem hj)
 
-/-- If the pushforwards of `ρ` along a family of morphisms `f i` satisfy `D`, then so does its
-pushforward along every `g` whose kernel contains the intersection of their kernels. -/
+/-- If the pushforwards of {lean}`ρ` along a family of morphisms $`f(i)` satisfy {lean}`D`, then so
+does its pushforward along every {lean}`g` whose kernel contains the intersection of their kernels.
+-/
 theorem map_mem_of_iInf_ker_le {ι : Type*} {B : ι → ArtinLocalAlg Λ k} (f : ∀ i, A ⟶ B i)
     (g : A ⟶ C) (h : ⨅ i, RingHom.ker ((f i).hom.left.hom : A.obj.left →+* (B i).obj.left) ≤
       RingHom.ker (g.hom.left.hom : A.obj.left →+* C.obj.left))
@@ -371,7 +382,7 @@ theorem mem_iff_forall_map_toQuotient_mem {ι : Type*} (I : ι → Ideal A.obj.l
 /-! ### Strict classes -/
 
 /-- The strict classes of lifts satisfying a deformation problem, as a subfunctor of the
-deformation functor: the image of `D` under the quotient map from lifts to strict classes. -/
+deformation functor: the image of {lean}`D` under the quotient map from lifts to strict classes. -/
 def strictClassSubfunctor : Subfunctor (strictClassFunctor Λ ρbar) :=
   D.toSubfunctor.image (toStrictClass Λ ρbar)
 
@@ -404,9 +415,10 @@ theorem strictClassSubfunctor_inf (D' : DeformationProblem Λ ρbar) :
 
 /-! ### Fixed determinant -/
 
-/-- The lifts with determinant `χ` form a deformation problem when `χ` reduces to the determinant
-of `ρbar`. For a deformation problem `D`, the problem `D ⊓ fixedDet χ hχ` consists of the lifts in
-`D` with determinant `χ`. -/
+/-- The lifts with determinant {lean}`χ` form a deformation problem when {lean}`χ` reduces to the
+determinant of {lean}`ρbar`. For a deformation problem $`D`, the problem
+$`D \sqcap \operatorname{fixedDet}(\chi, h_\chi)` consists of the lifts in $`D` with determinant
+{lean}`χ`. -/
 def fixedDet (χ : G →* Λˣ)
     (hχ : ∀ g, GeneralLinearGroup.det (ρbar g) = Units.map (algebraMap Λ k) (χ g)) :
     DeformationProblem Λ ρbar where
@@ -427,20 +439,21 @@ def fixedDet (χ : G →* Λˣ)
   smul_mem' a _ hρ := mem_fixedDetLiftFunctor_obj_iff.mpr
     ((fixedDetLifts ρbar χ _).smul_mem a (mem_fixedDetLiftFunctor_obj_iff.mp hρ))
 
-/-- The lifts satisfying the fixed-determinant problem are those with determinant `χ`. -/
+/-- The lifts satisfying the fixed-determinant problem are those with determinant {lean}`χ`. -/
 @[simp]
 theorem mem_fixedDet_obj_iff {χ : G →* Λˣ}
     {hχ : ∀ g, GeneralLinearGroup.det (ρbar g) = Units.map (algebraMap Λ k) (χ g)}
     {ρ : Lift ρbar A} : ρ ∈ (fixedDet χ hχ).obj A ↔ ρ ∈ fixedDetLifts ρbar χ A :=
   mem_fixedDetLiftFunctor_obj_iff
 
-/-- The fixed-determinant problem is the functor of lifts with determinant `χ`. -/
+/-- The fixed-determinant problem is the functor of lifts with determinant {lean}`χ`. -/
 theorem toSubfunctor_fixedDet (χ : G →* Λˣ)
     (hχ : ∀ g, GeneralLinearGroup.det (ρbar g) = Units.map (algebraMap Λ k) (χ g)) :
     (fixedDet χ hχ).toSubfunctor = fixedDetLiftFunctor Λ ρbar χ :=
   (rfl)
 
-/-- The strict classes satisfying the fixed-determinant problem are those with determinant `χ`. -/
+/-- The strict classes satisfying the fixed-determinant problem are those with determinant
+{lean}`χ`. -/
 @[simp]
 theorem strictClassSubfunctor_fixedDet (χ : G →* Λˣ)
     (hχ : ∀ g, GeneralLinearGroup.det (ρbar g) = Units.map (algebraMap Λ k) (χ g)) :
@@ -456,10 +469,10 @@ section Comap
 
 variable {H : Type*} [Monoid H] [TopologicalSpace H]
 
-/-- The *pullback* of a deformation problem `D` for `ρbar ∘ ι` along a continuous homomorphism
-`ι : H →ₜ* G`: the lifts of `ρbar` whose restriction along `ι` satisfies `D`. When `ι` is the map
-from a decomposition group to a global Galois group, this imposes the local condition `D` on global
-lifts. -/
+/-- The _pullback_ of a deformation problem {lean}`D` for {lean}`ρbar ∘ ι` along a continuous
+homomorphism {lean}`ι : H →ₜ* G`: the lifts of {lean}`ρbar` whose restriction along {lean}`ι`
+satisfies {lean}`D`. When {lean}`ι` is the map from a decomposition group to a global Galois group,
+this imposes the local condition {lean}`D` on global lifts. -/
 def comap (ι : H →ₜ* G) (D : DeformationProblem Λ (ρbar.comp (ι : H →* G))) :
     DeformationProblem Λ ρbar where
   obj A := {ρ | ρ.restrict ι ∈ D.obj A}
@@ -473,8 +486,8 @@ def comap (ι : H →ₜ* G) (D : DeformationProblem Λ (ρbar.comp (ι : H →*
     rw [← Lift.restrict_smul] at h
     exact h
 
-/-- A lift satisfies the pullback of `D` along `ι` exactly when its restriction along `ι` satisfies
-`D`. -/
+/-- A lift satisfies the pullback of {lean}`D` along {lean}`ι` exactly when its restriction along
+{lean}`ι` satisfies {lean}`D`. -/
 @[simp]
 theorem mem_comap_obj_iff {ι : H →ₜ* G} {D : DeformationProblem Λ (ρbar.comp (ι : H →* G))}
     {ρ : Lift ρbar A} : ρ ∈ (D.comap ι).obj A ↔ ρ.restrict ι ∈ D.obj A :=
@@ -486,19 +499,19 @@ theorem comap_top (ι : H →ₜ* G) :
     (⊤ : DeformationProblem Λ (ρbar.comp (ι : H →* G))).comap ι = ⊤ :=
   ext fun _ _ ↦ by simp
 
-/-- Pulling back along `ι` is monotone. -/
+/-- Pulling back along {lean}`ι` is monotone. -/
 theorem comap_mono (ι : H →ₜ* G) {D D' : DeformationProblem Λ (ρbar.comp (ι : H →* G))}
     (h : D ≤ D') : D.comap ι ≤ D'.comap ι :=
   le_iff.mpr fun _ _ hρ ↦ le_iff.mp h _ _ hρ
 
-/-- Pulling back along `ι` commutes with intersections of two problems. -/
+/-- Pulling back along {lean}`ι` commutes with intersections of two problems. -/
 @[simp]
 theorem comap_inf (ι : H →ₜ* G) (D D' : DeformationProblem Λ (ρbar.comp (ι : H →* G))) :
     (D ⊓ D').comap ι = D.comap ι ⊓ D'.comap ι :=
   ext fun _ _ ↦ by simp
 
-/-- A strict class satisfies the pullback of `D` along `ι` exactly when its restriction along `ι`
-satisfies `D`. -/
+/-- A strict class satisfies the pullback of {lean}`D` along {lean}`ι` exactly when its restriction
+along {lean}`ι` satisfies {lean}`D`. -/
 @[simp]
 theorem mem_comap_strictClassSubfunctor_obj_iff {ι : H →ₜ* G}
     {D : DeformationProblem Λ (ρbar.comp (ι : H →* G))} {c : StrictClass ρbar A} :

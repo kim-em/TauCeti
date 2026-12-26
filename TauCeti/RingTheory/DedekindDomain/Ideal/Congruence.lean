@@ -6,44 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative congruence modulo an ideal
 
-For a Dedekind domain `R` with fraction field `K`,
-`Ideal.congruenceSubgroup m K hm` consists of the elements of `Kˣ`
-congruent to one locally modulo the nonzero ideal `m`.
-At a prime dividing `m`, the valuation of `x - 1` must be at most the negative
-exponential of the multiplicity of that prime in `m`. Such an `x` is a local unit.
-No condition is imposed at primes not dividing `m`; in particular, `x` need not
-belong to `R`.
+For a Dedekind domain $`R` with fraction field $`K`, {forward}`Ideal.congruenceSubgroup` applied to
+$`m`, $`K` and $`hm` consists of the elements of $`K^x` congruent to one locally modulo the nonzero
+ideal $`m`. At a prime dividing $`m`, the valuation of $`x - 1` must be at most the negative
+exponential of the multiplicity of that prime in $`m`. Such an $`x` is a local unit. No condition is
+imposed at primes not dividing $`m`; in particular, $`x` need not belong to $`R`.
 
 The subgroup decreases under divisibility of ideals. For an element that does
-belong to `R`, its local congruences are equivalent to ordinary membership of
-`x - 1` in `m`. On the units of `R`, the subgroup is therefore the kernel of
-reduction to `(R ⧸ m)ˣ`. This finite congruence condition can be combined with positivity
+belong to $`R`, its local congruences are equivalent to ordinary membership of
+$`x - 1` in $`m`. On the units of $`R`, the subgroup is therefore the kernel of
+reduction to $`(R / m)^x`. This finite congruence condition can be combined with positivity
 at real places to define the congruence subgroup of a number-field modulus.
 
 ## Usage
 
-Write `m.congruenceSubgroup K hm` for an ideal
-`m : Ideal R` and a proof `hm : m ≠ ⊥`. The residue-unit kernel formula is
-`Ideal.comap_congruenceSubgroup_eq_ker m K hm`; it is also a simp lemma.
+Write {forward}`Ideal.congruenceSubgroup` applied to $`m`, $`K` and $`hm` for an ideal
+$`m : \operatorname{Ideal}(R)` and a proof $`hm : m \ne \bot`. The residue-unit kernel formula is
+{forward}`Ideal.comap_congruenceSubgroup_eq_ker` applied to $`m`, $`K` and $`hm`; it is also a simp
+lemma.
 
 ## Dependencies and provenance
 
 The valuation and prime-power dictionary is Mathlib's
-`IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, and the passage
-from local membership to membership in `m` uses `Ideal.iInf_maxPowDividing_eq`.
+{name}`IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, and the passage
+from local membership to membership in $`m` uses {name}`Ideal.iInf_maxPowDividing_eq`.
 
-`Ideal.congruenceSubgroup` and its subgroup proofs generalize the former
-number-field construction `TauCeti.GlobalNumberFields.congruenceSubgroup` in
-`TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus`.
+{forward}`Ideal.congruenceSubgroup` and its subgroup proofs generalize the former number-field
+construction
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus")}`TauCeti.GlobalNumberFields.congruenceSubgroup`
+in {module -checked}`TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section

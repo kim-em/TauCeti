@@ -10,19 +10,23 @@ public import Mathlib.RingTheory.Ideal.Maximal
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions over a field along a composition series
 
-Let `E` be an algebra over a field `F`, not necessarily commutative, and `M` an `E`-module of
-finite dimension over `F`. Then `M` has finite length over `E`. The factors of a composition
-series of `M` are simple `E`-modules, so each is isomorphic to `E ⧸ m` for a maximal left ideal
-`m` of `E`, and dimensions over `F` add up along the series. So `[M : F]` is a sum of the
-dimensions `[E ⧸ m : F]`, possibly with repetitions; when `E` is commutative, these are the
-degrees over `F` of the residue fields of `E` at its maximal ideals. This file records it as
-membership in additive submonoids of `ℕ`: `[M : F]` lies in every additive submonoid of `ℕ`
-containing the numbers `[E ⧸ m : F]` (`TauCeti.finrank_mem_of_forall_isMaximal`). If `M` has
-infinite dimension over `F`, then `[M : F] = 0` by convention, which lies in every submonoid.
+Let $`E` be an algebra over a field $`F`, not necessarily commutative, and $`M` an $`E`-module of
+finite dimension over $`F`. Then $`M` has finite length over $`E`. The factors of a composition
+series of $`M` are simple $`E`-modules, so each is isomorphic to $`E / m` for a maximal left ideal
+$`m` of $`E`, and dimensions over $`F` add up along the series. So $`[M : F]` is a sum of the
+dimensions $`[E / m : F]`, possibly with repetitions; when $`E` is commutative, these are the
+degrees over $`F` of the residue fields of $`E` at its maximal ideals. This file records it as
+membership in additive submonoids of $`\mathbb{N}`: $`[M : F]` lies in every additive submonoid of
+$`\mathbb{N}` containing the numbers $`[E / m : F]`
+({forward}`TauCeti.finrank_mem_of_forall_isMaximal`). If $`M` has infinite dimension over $`F`, then
+$`[M : F] = 0` by convention, which lies in every submonoid.
 -/
 
 public section
@@ -31,11 +35,11 @@ open Module
 
 namespace TauCeti
 
-/-- **Dimensions along a composition series.** Let `E` be an algebra over a field `F`, not
-necessarily commutative. The `F`-dimension of an `E`-module `M` lies in every additive submonoid
-of `ℕ` that contains the dimensions `[E ⧸ m : F]` for the maximal left ideals `m` of `E`: if `M`
-has finite `F`-dimension, it is a sum of such dimensions, one for each factor of a composition
-series of `M`. -/
+/-- *Dimensions along a composition series.* Let {lean}`E` be an algebra over a field {lean}`F`, not
+necessarily commutative. The {lean}`F`-dimension of an {lean}`E`-module {lean}`M` lies in every
+additive submonoid of $`\mathbb{N}` that contains the dimensions $`[E / m : F]` for the maximal left
+ideals $`m` of {lean}`E`: if {lean}`M` has finite {lean}`F`-dimension, it is a sum of such
+dimensions, one for each factor of a composition series of {lean}`M`. -/
 theorem finrank_mem_of_forall_isMaximal {F E : Type*} (M : Type*) [Field F] [Ring E]
     [Algebra F E] [AddCommGroup M] [Module E M] [Module F M] [IsScalarTower F E M]
     {S : AddSubmonoid ℕ} (hS : ∀ m : Ideal E, m.IsMaximal → finrank F (E ⧸ m) ∈ S) :

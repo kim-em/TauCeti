@@ -8,47 +8,57 @@ module
 public import TauCeti.RingTheory.Dagger.GaussNorm
 
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polyradii and value-group radii for overconvergent power series
 
-The Monsky–Washnitzer algebra `W = R⟨X⟩†` is defined using constant radii `ρ > 1`. In finitely many
-variables this condition is equivalent to restrictedness at an arbitrary polyradius `c : σ → ℝ`
-whose coordinates are all strictly greater than `1`, since the minimum coordinate of `c` is still
-strictly greater than `1`. The resulting algebra homomorphisms `ofRestricted` and `ofOneLt` factor
-radius restriction to the unit-radius Tate algebra through `toTate`, are contractive and continuous
-for the Gauss norms, and have dense range.
+The Monsky–Washnitzer algebra $`W = R\langle X\rangle^\dagger` is defined using constant radii
+$`\rho > 1`. In finitely many variables this condition is equivalent to restrictedness at an
+arbitrary polyradius $`c : \sigma \to \mathbb{R}` whose coordinates are all strictly greater than
+$`1`, since the minimum coordinate of $`c` is still strictly greater than $`1`. The resulting
+algebra homomorphisms
+{forward (full := TauCeti.Dagger.washnitzerAlgebra.ofRestricted)}`ofRestricted` and
+{forward (full := TauCeti.Dagger.washnitzerAlgebra.ofOneLt)}`ofOneLt` factor radius restriction to
+the unit-radius Tate algebra through
+{forward_lean (ns := TauCeti.Dagger.washnitzerAlgebra)}`toTate`, are contractive and continuous for
+the Gauss norms, and have dense range.
 
-While radii in the divisible hull `√|Kˣ|` always suffice to exhaust `K⟨X⟩†` over a nontrivially
-normed field (`TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_pow_eq_norm`), radii in the value
-group `|Kˣ|` itself need not suffice: over a discretely valued field with uniformiser `π`, every
-scalar norm strictly greater than `1` is at least `‖π‖⁻¹`, whereas the geometric series
-`∑ₖ πᵏ Xᵢᵏ` is restricted at `√‖π‖⁻¹ > 1` (hence overconvergent) yet fails to be restricted at
-any polyradius whose `i`-th coordinate is at least `‖π‖⁻¹`.
+While radii in the divisible hull $`\sqrt{|}K^x|` always suffice to exhaust
+$`K\langle X\rangle^\dagger` over a nontrivially normed field
+({name}`TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_pow_eq_norm`), radii in the value group
+$`|K^x|` itself need not suffice: over a discretely valued field with uniformiser $`\pi`, every
+scalar norm strictly greater than $`1` is at least $`\|\pi\|^{-1}`, whereas the geometric series
+$`\sum_k \pi^k X_i^k` is restricted at $`\sqrt{\|\pi\|^{-1}} > 1` (hence overconvergent) yet fails
+to be restricted at any polyradius whose $`i`-th coordinate is at least $`\|\pi\|^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.Dagger.washnitzerAlgebra.ofOneLt`: in finitely many variables, the inclusion into `W`
-  of the series restricted at a polyradius `c` with `∀ i, 1 < c i`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.ofOneLt`: in finitely many variables, the inclusion
+  into $`W` of the series restricted at a polyradius $`c` with $`\forall i,\ 1 < c(i)`.
 
 ## Main results
 
-* `MvPowerSeries.IsRestricted.mem_washnitzerAlgebra` and
-  `TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_forall_one_lt`: in finitely many variables,
-  overconvergence is equivalent to restrictedness at some polyradius with all coordinates `> 1`.
-* `TauCeti.Dagger.washnitzerAlgebra.toTate_ofRestricted`,
-  `TauCeti.Dagger.washnitzerAlgebra.norm_ofRestricted_le`, and
-  `TauCeti.Dagger.washnitzerAlgebra.denseRange_ofRestricted`: compatibility with `toTate`,
-  contractivity, continuity, and density of the polyradius inclusions.
-* `TauCeti.Dagger.exists_mem_washnitzerAlgebra_not_isRestricted_of_norm_inv_le` and
-  `TauCeti.Dagger.exists_mem_washnitzerAlgebra_not_isRestricted_of_norm_eq_zpow`: over an
-  ultrametric ring with multiplicative norm and a uniform gap above `1` in its scalar norms (in
+* {forward}`MvPowerSeries.IsRestricted.mem_washnitzerAlgebra` and
+  {forward}`TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_forall_one_lt`: in finitely many
+  variables, overconvergence is equivalent to restrictedness at some polyradius with all coordinates
+  $`> 1`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.toTate_ofRestricted`,
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.norm_ofRestricted_le`, and
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.denseRange_ofRestricted`: compatibility with
+  {forward_lean (ns := TauCeti.Dagger.washnitzerAlgebra)}`toTate`, contractivity, continuity, and
+  density of the polyradius inclusions.
+* {forward}`TauCeti.Dagger.exists_mem_washnitzerAlgebra_not_isRestricted_of_norm_inv_le` and
+  {forward}`TauCeti.Dagger.exists_mem_washnitzerAlgebra_not_isRestricted_of_norm_eq_zpow`: over an
+  ultrametric ring with multiplicative norm and a uniform gap above $`1` in its scalar norms (in
   particular, over a discretely valued field) in at least one variable, scalar-norm radii alone do
-  not exhaust `R⟨X⟩†`.
+  not exhaust $`R\langle X\rangle^\dagger`.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.
 -/
 
@@ -63,7 +73,7 @@ section Polyradius
 variable {σ R : Type*} [NormedCommRing R] [IsUltrametricDist R]
 
 /-- In finitely many variables, a series restricted at a polyradius whose coordinates are all
-strictly greater than `1` is overconvergent. -/
+strictly greater than $`1` is overconvergent. -/
 theorem _root_.MvPowerSeries.IsRestricted.mem_washnitzerAlgebra [Finite σ] {c : σ → ℝ}
     {f : MvPowerSeries σ R} (hf : IsRestricted c f) (hc : ∀ i, 1 < c i) :
     f ∈ TauCeti.Dagger.washnitzerAlgebra σ R := by
@@ -76,8 +86,8 @@ theorem _root_.MvPowerSeries.IsRestricted.mem_washnitzerAlgebra [Finite σ] {c :
 
 namespace TauCeti.Dagger
 
-/-- **Polyradius criterion for overconvergence.** In finitely many variables, a formal power series
-is overconvergent iff it is restricted at some polyradius `c` with `1 < c i` for every `i`. -/
+/-- *Polyradius criterion for overconvergence.* In finitely many variables, a formal power series
+is overconvergent iff it is restricted at some polyradius $`c` with $`1 < c(i)` for every $`i`. -/
 theorem mem_washnitzerAlgebra_iff_exists_forall_one_lt [Finite σ] {f : MvPowerSeries σ R} :
     f ∈ washnitzerAlgebra σ R ↔ ∃ c : σ → ℝ, (∀ i, 1 < c i) ∧ IsRestricted c f := by
   rw [mem_washnitzerAlgebra]
@@ -90,28 +100,29 @@ section OfRestricted
 
 variable {c c' : σ → ℝ} {ρ : ℝ} (hρ : 1 < ρ) (hc : ∀ i, ρ ≤ c i)
 
-/-- The inclusion of a restricted subring into `W` is injective. -/
+/-- The inclusion of a restricted subring into $`W` is injective. -/
 theorem ofRestricted_injective : Function.Injective (ofRestricted (R := R) hρ hc) :=
   fun _ _ h ↦ Subtype.ext (by simpa using congrArg Subtype.val h)
 
-/-- Any two lower-bound witnesses for the same polyradius `c` define the same inclusion into `W`. -/
+/-- Any two lower-bound witnesses for the same polyradius {lean}`c` define the same inclusion into
+$`W`. -/
 theorem ofRestricted_eq_ofRestricted {ρ' : ℝ} (hρ' : 1 < ρ') (hc' : ∀ i, ρ' ≤ c i) :
     ofRestricted (R := R) hρ hc = ofRestricted hρ' hc' :=
   AlgHom.ext fun _ ↦ Subtype.ext (by simp)
 
-/-- The polyradius inclusion sends each variable `Xᵢ` to `Xᵢ`. -/
+/-- The polyradius inclusion sends each variable $`X_i` to $`X_i`. -/
 @[simp]
 theorem ofRestricted_X (i : σ) :
     ofRestricted hρ hc ⟨_root_.MvPowerSeries.X i, isRestricted_X c i⟩ = X σ R i :=
   Subtype.ext (by simp)
 
-/-- The polyradius inclusion sends a polynomial to its image in `W`. -/
+/-- The polyradius inclusion sends a polynomial to its image in $`W`. -/
 @[simp]
 theorem ofRestricted_polynomial (p : MvPolynomial σ R) :
     ofRestricted hρ hc ⟨p, p.isRestricted c⟩ = ofMvPolynomial σ R p :=
   Subtype.ext (by simp)
 
-/-- Composing a polyradius inclusion into `W` with `toTate` gives radius restriction to unit
+/-- Composing a polyradius inclusion into $`W` with {name}`toTate` gives radius restriction to unit
 radii. -/
 @[simp]
 theorem toTate_ofRestricted (f : IsRestricted.subring (R := R) c) :
@@ -119,14 +130,14 @@ theorem toTate_ofRestricted (f : IsRestricted.subring (R := R) c) :
       restrictedRadiusAlgHom (fun _ ↦ zero_le_one) (fun i ↦ hρ.le.trans (hc i)) f :=
   Subtype.ext (by simp)
 
-/-- Composing `ofRestricted` with `toTate` as `R`-algebra homomorphisms is `restrictedRadiusAlgHom`
-to unit radii. -/
+/-- Composing {name}`ofRestricted` with {name}`toTate` as {lean}`R`-algebra homomorphisms is
+{name}`restrictedRadiusAlgHom` to unit radii. -/
 theorem toTate_comp_ofRestricted :
     (toTate σ R).comp (ofRestricted hρ hc) =
       restrictedRadiusAlgHom (fun _ ↦ zero_le_one) (fun i ↦ hρ.le.trans (hc i)) :=
   AlgHom.ext (toTate_ofRestricted hρ hc)
 
-/-- Polyradius inclusions commute with restriction along nested polyradii `c ≤ c'`. -/
+/-- Polyradius inclusions commute with restriction along nested polyradii $`c \le c'`. -/
 theorem ofRestricted_restrictedRadiusAlgHom (hcc' : c ≤ c')
     (f : IsRestricted.subring (R := R) c') :
     ofRestricted hρ hc
@@ -145,27 +156,27 @@ section Norm
 
 variable [∀ i, Fact (0 < c i)]
 
-/-- A polyradius inclusion into `W` does not increase the Gauss norm. -/
+/-- A polyradius inclusion into $`W` does not increase the Gauss norm. -/
 theorem norm_ofRestricted_le (f : IsRestricted.subring (R := R) c) :
     ‖ofRestricted hρ hc f‖ ≤ ‖f‖ := by
   have : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
   rw [← norm_toTate, toTate_ofRestricted, restrictedRadiusAlgHom_apply]
   exact norm_restrictedRadiusHom_le (fun _ ↦ zero_le_one) (fun i ↦ hρ.le.trans (hc i)) f
 
-/-- A polyradius inclusion into `W` is `1`-Lipschitz for the Gauss norms. -/
+/-- A polyradius inclusion into $`W` is $`1`-Lipschitz for the Gauss norms. -/
 theorem lipschitzWith_ofRestricted : LipschitzWith 1 (ofRestricted (R := R) hρ hc) := by
   simpa only [Real.toNNReal_one] using
     AddMonoidHomClass.lipschitz_of_bound (ofRestricted (R := R) hρ hc) 1
       fun f ↦ by simpa only [one_mul] using norm_ofRestricted_le hρ hc f
 
-/-- A polyradius inclusion into `W` is continuous for the Gauss norms. -/
+/-- A polyradius inclusion into $`W` is continuous for the Gauss norms. -/
 @[continuity]
 theorem continuous_ofRestricted : Continuous (ofRestricted (R := R) hρ hc) :=
   (lipschitzWith_ofRestricted hρ hc).continuous
 
 end Norm
 
-/-- Every polyradius inclusion into `W` has dense range for the unit Gauss norm, since its range
+/-- Every polyradius inclusion into $`W` has dense range for the unit Gauss norm, since its range
 contains the polynomials. -/
 theorem denseRange_ofRestricted : DenseRange (ofRestricted (R := R) hρ hc) := by
   refine denseRange_ofMvPolynomial.mono ?_
@@ -178,25 +189,27 @@ section OfOneLt
 
 variable [Finite σ] {c : σ → ℝ} (hc : ∀ i, 1 < c i)
 
-/-- In finitely many variables, the inclusion into `W` of the series restricted at a polyradius
-`c` whose coordinates are all strictly greater than `1`. -/
+/-- In finitely many variables, the inclusion into $`W` of the series restricted at a polyradius
+{lean}`c` whose coordinates are all strictly greater than $`1`. -/
 noncomputable def ofOneLt : IsRestricted.subring (R := R) c →ₐ[R] washnitzerAlgebra σ R where
   toRingHom := (IsRestricted.subring (R := R) c).subtype.codRestrict
     (washnitzerAlgebra σ R).toSubring fun f ↦ f.property.mem_washnitzerAlgebra hc
   commutes' _ := (rfl)
 
-/-- The inclusion `ofOneLt` leaves the underlying formal power series unchanged. -/
+/-- The inclusion {name}`ofOneLt` leaves the underlying formal power series unchanged. -/
 @[simp]
 theorem coe_ofOneLt (f : IsRestricted.subring (R := R) c) :
     (ofOneLt hc f : MvPowerSeries σ R) = f :=
   (rfl)
 
-/-- `ofOneLt` agrees with `ofRestricted` for any uniform lower bound `ρ > 1` of `c`. -/
+/-- {name}`ofOneLt` agrees with {name}`ofRestricted` for any uniform lower bound $`\rho > 1` of
+{lean}`c`. -/
 theorem ofOneLt_eq_ofRestricted {ρ : ℝ} (hρ : 1 < ρ) (hle : ∀ i, ρ ≤ c i) :
     ofOneLt (R := R) hc = ofRestricted hρ hle :=
   AlgHom.ext fun _ ↦ Subtype.ext (by simp)
 
-/-- In finitely many variables, `ofOneLt` is `ofRestricted` for some uniform lower bound `ρ > 1`. -/
+/-- In finitely many variables, {name}`ofOneLt` is {name}`ofRestricted` for some uniform lower bound
+$`\rho > 1`. -/
 theorem exists_ofOneLt_eq_ofRestricted :
     ∃ (ρ : ℝ) (hρ : 1 < ρ) (hle : ∀ i, ρ ≤ c i), ofOneLt (R := R) hc = ofRestricted hρ hle := by
   by_cases hne : Nonempty σ
@@ -206,43 +219,43 @@ theorem exists_ofOneLt_eq_ofRestricted :
     exact ⟨2, one_lt_two, fun i ↦ IsEmpty.elim this i,
       ofOneLt_eq_ofRestricted hc one_lt_two fun i ↦ IsEmpty.elim this i⟩
 
-/-- The polyradius inclusion `ofOneLt` is injective. -/
+/-- The polyradius inclusion {name}`ofOneLt` is injective. -/
 theorem ofOneLt_injective : Function.Injective (ofOneLt (R := R) hc) := by
   obtain ⟨_, hρ, hle, h⟩ := exists_ofOneLt_eq_ofRestricted (R := R) hc
   exact h ▸ ofRestricted_injective hρ hle
 
-/-- `ofOneLt` sends each variable `Xᵢ` to `Xᵢ`. -/
+/-- {name}`ofOneLt` sends each variable $`X_i` to $`X_i`. -/
 @[simp]
 theorem ofOneLt_X (i : σ) :
     ofOneLt hc ⟨_root_.MvPowerSeries.X i, isRestricted_X c i⟩ = X σ R i :=
   Subtype.ext (by simp)
 
-/-- `ofOneLt` sends a polynomial to its image in `W`. -/
+/-- {name}`ofOneLt` sends a polynomial to its image in $`W`. -/
 @[simp]
 theorem ofOneLt_polynomial (p : MvPolynomial σ R) :
     ofOneLt hc ⟨p, p.isRestricted c⟩ = ofMvPolynomial σ R p :=
   Subtype.ext (by simp)
 
-/-- Composing `ofOneLt` with `toTate` gives radius restriction to unit radii. -/
+/-- Composing {name}`ofOneLt` with {name}`toTate` gives radius restriction to unit radii. -/
 @[simp]
 theorem toTate_ofOneLt (f : IsRestricted.subring (R := R) c) :
     toTate σ R (ofOneLt hc f) =
       restrictedRadiusAlgHom (fun _ ↦ zero_le_one) (fun i ↦ (hc i).le) f :=
   Subtype.ext (by simp)
 
-/-- `ofOneLt` does not increase the Gauss norm. -/
+/-- {name}`ofOneLt` does not increase the Gauss norm. -/
 theorem norm_ofOneLt_le [∀ i, Fact (0 < c i)] (f : IsRestricted.subring (R := R) c) :
     ‖ofOneLt hc f‖ ≤ ‖f‖ := by
   obtain ⟨_, hρ, hle, h⟩ := exists_ofOneLt_eq_ofRestricted (R := R) hc
   exact h ▸ norm_ofRestricted_le hρ hle f
 
-/-- `ofOneLt` is continuous for the Gauss norms. -/
+/-- {name}`ofOneLt` is continuous for the Gauss norms. -/
 @[continuity]
 theorem continuous_ofOneLt [∀ i, Fact (0 < c i)] : Continuous (ofOneLt (R := R) hc) := by
   obtain ⟨_, hρ, hle, h⟩ := exists_ofOneLt_eq_ofRestricted (R := R) hc
   exact h ▸ continuous_ofRestricted hρ hle
 
-/-- `ofOneLt` has dense range for the unit Gauss norm. -/
+/-- {name}`ofOneLt` has dense range for the unit Gauss norm. -/
 theorem denseRange_ofOneLt : DenseRange (ofOneLt (R := R) hc) := by
   obtain ⟨_, hρ, hle, h⟩ := exists_ofOneLt_eq_ofRestricted (R := R) hc
   exact h ▸ denseRange_ofRestricted hρ hle
@@ -261,11 +274,12 @@ section ValueGroup
 
 variable {σ R : Type*} [NormedCommRing R] [IsUltrametricDist R] [NormMulClass R]
 
-/-- **Scalar-norm radii need not exhaust `R⟨X⟩†`.** Suppose `0 < ‖π‖ < 1` and `‖π‖⁻¹` is a lower
-bound on all norms of scalars strictly larger than `1` (as when `π` is a uniformiser of a
-discretely valued field). In at least one variable, the geometric series `∑ₖ πᵏ Xᵢᵏ` is restricted
-at `√‖π‖⁻¹ > 1`, hence overconvergent, yet fails to be restricted at every polyradius `c` with all
-coordinates strictly greater than `1` and lying in `|R|`. -/
+/-- *Scalar-norm radii need not exhaust $`R\langle X\rangle^\dagger`.* Suppose $`0 < \|\pi\| < 1`
+and {lean}`‖π‖⁻¹` is a lower bound on all norms of scalars strictly larger than $`1` (as when
+{lean}`π` is a uniformiser of a discretely valued field). In at least one variable, the geometric
+series $`\sum_k \pi^k X_i^k` is restricted at {lean}`√‖π‖⁻¹ > 1`, hence overconvergent, yet fails to
+be restricted at every polyradius $`c` with all coordinates strictly greater than $`1` and lying in
+$`|R|`. -/
 theorem exists_mem_washnitzerAlgebra_not_isRestricted_of_norm_inv_le [Nonempty σ]
     {π : R} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1) (hgap : ∀ a : R, 1 < ‖a‖ → ‖π‖⁻¹ ≤ ‖a‖) :
     ∃ f ∈ washnitzerAlgebra σ R,
@@ -317,8 +331,8 @@ theorem exists_mem_washnitzerAlgebra_not_isRestricted_of_norm_inv_le [Nonempty �
   rw [hprod, ← mul_pow] at hk
   exact (one_le_pow₀ h1le).not_gt hk
 
-/-- Under a uniform lower bound `‖π‖⁻¹` on scalar norms above `1`, some overconvergent series in
-at least one variable is not restricted at any constant scalar-norm radius `‖a‖ > 1`. -/
+/-- Under a uniform lower bound {lean}`‖π‖⁻¹` on scalar norms above $`1`, some overconvergent series
+in at least one variable is not restricted at any constant scalar-norm radius $`\|a\| > 1`. -/
 theorem exists_mem_washnitzerAlgebra_not_isRestricted_const_norm_of_norm_inv_le [Nonempty σ]
     {π : R} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1) (hgap : ∀ a : R, 1 < ‖a‖ → ‖π‖⁻¹ ≤ ‖a‖) :
     ∃ f ∈ washnitzerAlgebra σ R, ∀ a : R, 1 < ‖a‖ → ¬IsRestricted (fun _ : σ ↦ ‖a‖) f := by
@@ -326,11 +340,11 @@ theorem exists_mem_washnitzerAlgebra_not_isRestricted_const_norm_of_norm_inv_le 
     exists_mem_washnitzerAlgebra_not_isRestricted_of_norm_inv_le (σ := σ) hπ0 hπ1 hgap
   exact ⟨f, hf, fun a ha ↦ hnot _ (fun _ ↦ ha) fun _ ↦ ⟨a, rfl⟩⟩
 
-/-- **Discretely valued rings and fields: radii in `|R|` do not suffice.** If the nonzero norms of
-`R` are the integer powers of `‖π‖` for some `0 < ‖π‖ < 1`, then in at least one variable there is
-an overconvergent series that is not restricted at any polyradius with coordinates in
-`|R| ∩ (1, ∞)`. In particular, constant radii in `|Kˣ|` do not exhaust `K⟨X⟩†` over a discretely
-valued field `K`. -/
+/-- *Discretely valued rings and fields: radii in $`|R|` do not suffice.* If the nonzero norms of
+{lean}`R` are the integer powers of $`\|\pi\|` for some $`0 < \|\pi\| < 1`, then in at least one
+variable there is an overconvergent series that is not restricted at any polyradius with coordinates
+in $`|R| \cap (1, \infty)`. In particular, constant radii in $`|K^x|` do not exhaust
+$`K\langle X\rangle^\dagger` over a discretely valued field $`K`. -/
 theorem exists_mem_washnitzerAlgebra_not_isRestricted_of_norm_eq_zpow [Nonempty σ]
     {π : R} (hπ0 : 0 < ‖π‖) (hπ1 : ‖π‖ < 1)
     (hdisc : ∀ x : R, x ≠ 0 → ∃ k : ℤ, ‖x‖ = ‖π‖ ^ k) :

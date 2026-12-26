@@ -11,22 +11,24 @@ import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.RingTheory.Ideal.CompatibleRoots
 import Mathlib.RingTheory.Localization.Away.Basic
 
+set_option doc.verso true
+
 /-!
 # Denominators in Hochster's algebra modifications
 
-Embed an algebra `D` into `L`, typically the localization at a nonzerodivisor. A map
-`T → L` can extend across an algebra modification even when the parameters are only
-almost regular on `D`. If `c` clears the relation coefficients and `z` kills the relevant
-colon quotient, the new variables need only denominator `c * z`. A polynomial of degree
-at most `δ` thus costs at most a further factor `(c * z) ^ δ` beyond the denominator
+Embed an algebra $`D` into $`L`, typically the localization at a nonzerodivisor. A map
+$`T \to L` can extend across an algebra modification even when the parameters are only
+almost regular on $`D`. If $`c` clears the relation coefficients and $`z` kills the relevant
+colon quotient, the new variables need only denominator $`c \cdot z`. A polynomial of degree
+at most $`\delta` thus costs at most a further factor $`(c \cdot z)^{\delta}` beyond the denominator
 of its coefficients. For a finite sequence of modifications, choosing representatives
 backwards gives a uniform exponent for any finite set in the final algebra. Applying this
-to a putative expression for `1` rules out bad sequences when the colon quotients are
+to a putative expression for $`1` rules out bad sequences when the colon quotients are
 killed by compatible roots whose ideal survives modulo the maximal ideal.
 
 This is the evaluation argument of M. Hochster, *Big Cohen–Macaulay algebras in dimension
 three via Heitmann's theorem*, Lemma 5.1, applied to algebra modifications as in
-Y. André, *La conjecture du facteur direct*, Proposition 4.1.2.
+Y. André, _La conjecture du facteur direct_, Proposition 4.1.2.
 -/
 
 public section
@@ -38,10 +40,11 @@ namespace TauCeti.AlgebraModification
 variable {R T D L ι : Type*} [CommRing R] [CommRing T] [CommRing D] [CommRing L]
   [Algebra R T] [Algebra R D] [Algebra R L] [Fintype ι]
 
-/-- **Hochster's key lemma.** Suppose `x u = ∑ vᵢ aᵢ` in `T` and `z` kills the colon
-quotient `((a)D : x)/(a)D`. If `c` clears the images of `u` and all `vᵢ` under `α`,
-then `α` extends to the modification with variable images of denominator `c * z`.
-The same extension works for every polynomial representative and every coefficient bound. -/
+/-- *Hochster's key lemma.* Suppose $`x u = \sum v_i a_i` in {lean}`T` and {lean}`z` kills the colon
+quotient $`((a)D : x)/(a)D`. If {lean}`c` clears the images of {lean}`u` and all $`v_i` under
+{lean}`α`, then {lean}`α` extends to the modification with variable images of denominator
+$`c \cdot z`. The same extension works for every polynomial representative and every coefficient
+bound. -/
 theorem exists_lift_of_mul_mem (j : D →ₐ[R] L) (hj : Function.Injective j)
     (α : T →ₐ[R] L) (a : ι → R) {x : R} {u : T} {v : ι → T}
     (hrel : ∑ i, v i * algebraMap R T (a i) = algebraMap R T x * u)
@@ -96,7 +99,7 @@ variable {R : Type u} [CommRing R] {xs : List R}
 open AlgebraModification
 
 /-- For any finite set in the last algebra there is a uniform exponent clearing its
-images under a suitable extension. The exponent is chosen *before* the element killing
+images under a suitable extension. The exponent is chosen _before_ the element killing
 the colon quotients, so the latter can be taken arbitrarily far along a root sequence. -/
 theorem exists_pow_mul_mem_range (hf : IsModificationSequence xs f) (s : Finset T') :
     ∃ N : ℕ, ∀ (j : D →ₐ[R] L), Function.Injective j → ∀ (α : T →ₐ[R] D) (z : D),
@@ -131,10 +134,10 @@ theorem exists_pow_mul_mem_range (hf : IsModificationSequence xs f) (s : Finset 
         (Finset.mem_biUnion.mpr ⟨t, ht, Finset.mem_image_of_mem _ hm⟩)))
     rwa [pow_add, pow_mul, pow_succ, ← hP t]
 
-/-- **No bad sequence from almost regularity.** Suppose a compatible sequence of roots
-of a nonzerodivisor kills all the successive colon quotients on `D`, and the root ideal
-survives modulo `I D`. Then `I` stays proper after any sequence of modifications starting
-from an algebra mapping to `D`. For the maximal ideal and a system of parameters this is
+/-- *No bad sequence from almost regularity.* Suppose a compatible sequence of roots
+of a nonzerodivisor kills all the successive colon quotients on {lean}`D`, and the root ideal
+survives modulo $`I D`. Then {lean}`I` stays proper after any sequence of modifications starting
+from an algebra mapping to {lean}`D`. For the maximal ideal and a system of parameters this is
 the no-bad-sequence step of André's Proposition 4.1.2. -/
 theorem map_ne_top_of_compatible_roots (hf : IsModificationSequence xs f) (α : T →ₐ[R] D)
     {p : ℕ} (hp : 2 ≤ p) {r : ℕ → D} (hr : ∀ n, r (n + 1) ^ p = r n)

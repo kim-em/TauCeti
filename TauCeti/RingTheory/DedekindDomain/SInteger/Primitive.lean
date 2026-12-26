@@ -6,51 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primitive tuples of `S`-integers
+# Primitive tuples of $`S`-integers
 
-Let `R` be a Dedekind domain with fraction field `K` and `S` a set of height one primes of `R`.
-A tuple `x : ι → K` is **`S`-primitive** (`Set.IsPrimitive`) when its coordinates are `S`-integers
-which generate the unit ideal of the ring `𝒪_S = S.integer K`. These are the normalised
-representatives of the points of projective space over `K` with respect to `S`: when `𝒪_S` is a
-principal ideal domain every nonzero finite tuple has an `S`-primitive scalar multiple
-(`Set.exists_isPrimitive_smul`), and for a number field the height of an `S`-primitive tuple is
-the product of its local sup norms over the infinite places and the places of `S`.
+Let $`R` be a Dedekind domain with fraction field $`K` and $`S` a set of height one primes of $`R`.
+A tuple $`x : \iota \to K` is *$`S`-primitive* ({forward}`Set.IsPrimitive`) when its coordinates are
+$`S`-integers which generate the unit ideal of the ring $`\mathcal{O}_S`, that is
+{name}`Set.integer` of $`S` and $`K`. These are the normalised representatives of the points of
+projective space over $`K` with respect to $`S`: when $`\mathcal{O}_S` is a principal ideal domain
+every nonzero finite tuple has an $`S`-primitive scalar multiple
+({forward}`Set.exists_isPrimitive_smul`), and for a number field the height of an $`S`-primitive
+tuple is the product of its local sup norms over the infinite places and the places of $`S`.
 
-Primitivity is a local condition away from `S`
-(`Set.isPrimitive_iff_forall_exists_valuation_eq_one`): a nonzero tuple of `S`-integers is
-`S`-primitive exactly when, at every prime `v ∉ S`, some coordinate is a `v`-adic unit. Both
-directions go through the primes of `𝒪_S`, which are the primes of `R` outside `S`
-(`IsDedekindDomain.integerHeightOneSpectrumEquiv`), with the same valuations.
+Primitivity is a local condition away from $`S`
+({forward}`Set.isPrimitive_iff_forall_exists_valuation_eq_one`): a nonzero tuple of $`S`-integers is
+$`S`-primitive exactly when, at every prime $`v \notin S`, some coordinate is a $`v`-adic unit. Both
+directions go through the primes of $`\mathcal{O}_S`, which are the primes of $`R` outside $`S`
+({name}`IsDedekindDomain.integerHeightOneSpectrumEquiv`), with the same valuations.
 
 ## Main definitions
 
-* `Set.IsPrimitive S x`: the coordinates of `x` are `S`-integers and `1` is an `𝒪_S`-linear
-  combination of them.
+* {forward}`Set.IsPrimitive` $`S` $`x`: the coordinates of $`x` are $`S`-integers and $`1` is an
+  $`\mathcal{O}_S`-linear combination of them.
 
 ## Main results
 
-* `Set.isPrimitive_coe_iff_span_eq_top`: a tuple of elements of `𝒪_S` is `S`-primitive exactly
-  when its coordinates generate the unit ideal of `𝒪_S`; `Set.isPrimitive_iff_span_eq_top` is the
-  same for a tuple of `K`.
-* `Set.isPrimitive_iff_exists_sum_mul_eq_one`: the same with the linear combination written out.
-* `Set.IsPrimitive.unit_smul` and `Set.isPrimitive_unit_smul_iff`: `S`-primitivity is invariant
-  under scaling by an `S`-unit.
-* `Set.IsPrimitive.exists_valuation_eq_one` and
-  `Set.isPrimitive_iff_forall_exists_valuation_eq_one`: the local characterisation.
-* `Set.exists_isPrimitive_smul`: over a principal `𝒪_S`, every nonzero finite tuple has an
-  `S`-primitive scalar multiple.
+* {forward}`Set.isPrimitive_coe_iff_span_eq_top`: a tuple of elements of $`\mathcal{O}_S` is
+  $`S`-primitive exactly when its coordinates generate the unit ideal of $`\mathcal{O}_S`;
+  {forward}`Set.isPrimitive_iff_span_eq_top` is the same for a tuple of $`K`.
+* {forward}`Set.isPrimitive_iff_exists_sum_mul_eq_one`: the same with the linear combination written
+  out.
+* {forward}`Set.IsPrimitive.unit_smul` and {forward}`Set.isPrimitive_unit_smul_iff`:
+  $`S`-primitivity is invariant under scaling by an $`S`-unit.
+* {forward}`Set.IsPrimitive.exists_valuation_eq_one` and
+  {forward}`Set.isPrimitive_iff_forall_exists_valuation_eq_one`: the local characterisation.
+* {forward}`Set.exists_isPrimitive_smul`: over a principal $`\mathcal{O}_S`, every nonzero finite
+  tuple has an $`S`-primitive scalar multiple.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
-  §1.5.10 and the proof of Theorem 7.2.6, where points are normalised to be `S`-primitive.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
+  §1.5.10 and the proof of Theorem 7.2.6, where points are normalised to be $`S`-primitive.
 
 The definition and the construction of the primitive multiple follow Ralf Stephan's
-`DiophantineApproximation/SAdicHeight.lean` in `rwst/Subspace-Theorems` at
-`09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0), generalised from rings of integers of
-number fields to Dedekind domains.
+[DiophantineApproximation/SAdicHeight.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/SAdicHeight.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at
+[09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+(Apache 2.0), generalised from rings of integers of number fields to Dedekind domains.
 -/
 
 public section
@@ -63,20 +69,20 @@ namespace Set
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K] {ι : Type*}
 
-/-- **An `S`-primitive tuple**: its coordinates are `S`-integers and generate the unit ideal of
-the ring of `S`-integers, that is, `1` is a linear combination of them with `S`-integral
-coefficients. -/
+/-- *An {lean}`S`-primitive tuple*: its coordinates are {lean}`S`-integers and generate the unit
+ideal of the ring of {lean}`S`-integers, that is, $`1` is a linear combination of them with
+{lean}`S`-integral coefficients. -/
 def IsPrimitive (S : Set (HeightOneSpectrum R)) (x : ι → K) : Prop :=
   (∀ i, x i ∈ S.integer K) ∧ (1 : K) ∈ Submodule.span (S.integer K) (range x)
 
 variable {S : Set (HeightOneSpectrum R)} {x : ι → K}
 
-/-- The coordinates of an `S`-primitive tuple are `S`-integers. -/
+/-- The coordinates of an {lean}`S`-primitive tuple are {lean}`S`-integers. -/
 theorem IsPrimitive.mem_integer (h : S.IsPrimitive x) (i : ι) : x i ∈ S.integer K :=
   h.1 i
 
-/-- **A tuple of `S`-integers is `S`-primitive exactly when its coordinates generate the unit
-ideal of the ring of `S`-integers.** -/
+/-- *A tuple of {lean}`S`-integers is {lean}`S`-primitive exactly when its coordinates generate the
+unit ideal of the ring of {lean}`S`-integers.* -/
 theorem isPrimitive_coe_iff_span_eq_top (a : ι → S.integer K) :
     S.IsPrimitive (fun i ↦ (a i : K)) ↔ Ideal.span (range a) = ⊤ := by
   have hrange : (range fun i ↦ (a i : K)) = Algebra.linearMap (S.integer K) K '' range a := by
@@ -87,14 +93,14 @@ theorem isPrimitive_coe_iff_span_eq_top (a : ι → S.integer K) :
   have hb1' : b = 1 := Subtype.ext (by simpa using hb1)
   rwa [hb1'] at hb
 
-/-- The ideal form of `Set.IsPrimitive` for a tuple of `K`. -/
+/-- The ideal form of {name}`Set.IsPrimitive` for a tuple of {lean}`K`. -/
 theorem isPrimitive_iff_span_eq_top :
     S.IsPrimitive x ↔ ∃ h : ∀ i, x i ∈ S.integer K,
       Ideal.span (range fun i ↦ (⟨x i, h i⟩ : S.integer K)) = ⊤ :=
   ⟨fun hx ↦ ⟨hx.1, (isPrimitive_coe_iff_span_eq_top fun i ↦ ⟨x i, hx.1 i⟩).mp hx⟩,
     fun ⟨h, hspan⟩ ↦ (isPrimitive_coe_iff_span_eq_top fun i ↦ ⟨x i, h i⟩).mpr hspan⟩
 
-/-- `Set.IsPrimitive` for a finite tuple, with the linear combination written out. -/
+/-- {name}`Set.IsPrimitive` for a finite tuple, with the linear combination written out. -/
 theorem isPrimitive_iff_exists_sum_mul_eq_one [Fintype ι] :
     S.IsPrimitive x ↔ (∀ i, x i ∈ S.integer K) ∧
       ∃ c : ι → K, (∀ i, c i ∈ S.integer K) ∧ ∑ i, c i * x i = 1 := by
@@ -103,8 +109,9 @@ theorem isPrimitive_iff_exists_sum_mul_eq_one [Fintype ι] :
   refine ⟨fun ⟨c, hc⟩ ↦ ⟨fun i ↦ c i, fun i ↦ (c i).property, by simpa [Algebra.smul_def] using hc⟩,
     fun ⟨c, hcS, hc⟩ ↦ ⟨fun i ↦ ⟨c i, hcS i⟩, by simpa [Algebra.smul_def] using hc⟩⟩
 
-/-- **Scaling by an `S`-unit preserves `S`-primitivity**: an `S`-unit is a unit of the ring of
-`S`-integers, so it keeps the coordinates `S`-integral and the ideal they generate unchanged. -/
+/-- *Scaling by an {lean}`S`-unit preserves {lean}`S`-primitivity*: an {lean}`S`-unit is a unit of
+the ring of {lean}`S`-integers, so it keeps the coordinates {lean}`S`-integral and the ideal they
+generate unchanged. -/
 theorem IsPrimitive.unit_smul (h : S.IsPrimitive x) (u : S.unit K) :
     S.IsPrimitive (((u : Kˣ) : K) • x) := by
   let w := unitEquivUnitsInteger S K u
@@ -115,21 +122,22 @@ theorem IsPrimitive.unit_smul (h : S.IsPrimitive x) (u : S.unit K) :
   rw [hw, ← smul_set_range, Submodule.span_smul_eq_of_isUnit _ _ w.isUnit]
   exact h.2
 
-/-- **`S`-primitivity is invariant under scaling by an `S`-unit.** -/
+/-- *{lean}`S`-primitivity is invariant under scaling by an {lean}`S`-unit.* -/
 @[simp]
 theorem isPrimitive_unit_smul_iff (u : S.unit K) :
     S.IsPrimitive (((u : Kˣ) : K) • x) ↔ S.IsPrimitive x :=
   ⟨fun h ↦ by simpa [smul_smul] using h.unit_smul u⁻¹, fun h ↦ h.unit_smul u⟩
 
-/-- An `S`-primitive tuple is nonzero. -/
+/-- An {lean}`S`-primitive tuple is nonzero. -/
 theorem IsPrimitive.ne_zero (h : S.IsPrimitive x) : x ≠ 0 := by
   rintro rfl
   have hle : Submodule.span (S.integer K) (range (0 : ι → K)) ≤ ⊥ :=
     Submodule.span_le.mpr (by rintro _ ⟨i, rfl⟩; simp)
   simpa using hle h.2
 
-/-- **An `S`-primitive tuple has a `v`-adic unit among its coordinates at every prime `v ∉ S`**:
-otherwise every coordinate lies in the prime of `𝒪_S` above `v`, and so does `1`. -/
+/-- *An {lean}`S`-primitive tuple has a {lean}`v`-adic unit among its coordinates at every prime
+$`v \notin S`*: otherwise every coordinate lies in the prime of $`\mathcal{O}_S` above {lean}`v`,
+and so does $`1`. -/
 theorem IsPrimitive.exists_valuation_eq_one (h : S.IsPrimitive x) {v : HeightOneSpectrum R}
     (hv : v ∉ S) : ∃ i, v.valuation K (x i) = 1 := by
   obtain ⟨hint, hspan⟩ := isPrimitive_iff_span_eq_top.mp h
@@ -142,10 +150,10 @@ theorem IsPrimitive.exists_valuation_eq_one (h : S.IsPrimitive x) {v : HeightOne
   rw [valuation_integerPrimeOverOfNotMem] at hval
   exact hne i hval
 
-/-- **Primitivity is local away from `S`**: a nonzero tuple is `S`-primitive exactly when its
-coordinates are `S`-integers and, at every prime `v ∉ S`, one of them is a `v`-adic unit. The
-hypothesis `x ≠ 0` is needed when every prime lies in `S`: then the right-hand side holds for the
-zero tuple. -/
+/-- *Primitivity is local away from {lean}`S`*: a nonzero tuple is {lean}`S`-primitive exactly when
+its coordinates are {lean}`S`-integers and, at every prime $`v \notin S`, one of them is a $`v`-adic
+unit. The hypothesis $`x \ne 0` is needed when every prime lies in {lean}`S`: then the right-hand
+side holds for the zero tuple. -/
 theorem isPrimitive_iff_forall_exists_valuation_eq_one (hx : x ≠ 0) :
     S.IsPrimitive x ↔
       (∀ i, x i ∈ S.integer K) ∧ ∀ v ∉ S, ∃ i, v.valuation K (x i) = 1 := by
@@ -166,9 +174,9 @@ theorem isPrimitive_iff_forall_exists_valuation_eq_one (hx : x ≠ 0) :
   exact (P.valuation_eq_one_iff_notMem (r := ⟨x i, hint i⟩)).mp hi
     (hIM (Ideal.subset_span ⟨i, rfl⟩))
 
-/-- **Over a principal ring of `S`-integers every nonzero finite tuple has an `S`-primitive scalar
-multiple.** Clear denominators, and divide by a generator of the ideal of `𝒪_S` that the
-coordinates generate. -/
+/-- *Over a principal ring of {lean}`S`-integers every nonzero finite tuple has an
+{lean}`S`-primitive scalar multiple.* Clear denominators, and divide by a generator of the ideal of
+$`\mathcal{O}_S` that the coordinates generate. -/
 theorem exists_isPrimitive_smul [Finite ι] [IsPrincipalIdealRing (S.integer K)] (hx : x ≠ 0) :
     ∃ c : K, c ≠ 0 ∧ S.IsPrimitive (c • x) := by
   classical

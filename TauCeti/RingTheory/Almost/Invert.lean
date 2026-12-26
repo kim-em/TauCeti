@@ -23,9 +23,10 @@ set_option doc.verso true
 Let $`S = (V, m)` be a basic setup and $`\varpi \in m` ($`\varpi` need not be a nonzerodivisor; in
 particular $`\varpi = 0` is allowed). Because $`\varpi` annihilates every almost zero $`V`-module,
 localizing $`V`-modules away from $`\varpi` sends almost zero modules to zero modules and almost
-isomorphisms to isomorphisms. Being exact, `ModuleCat.localizedModuleFunctor (Submonoid.powers ϖ)`
-therefore factors uniquely (up to canonical isomorphism) through an exact functor
-`TauCeti.Almost.invert S hϖ : Almost.Module S ⥤ ModuleCat (Localization.Away ϖ)`.
+isomorphisms to isomorphisms. Being exact, {name}`ModuleCat.localizedModuleFunctor` at
+{name}`Submonoid.powers` $`\varpi` therefore factors uniquely (up to canonical isomorphism) through
+an exact functor {forward}`TauCeti.Almost.invert` applied to $`S` and hϖ, from
+{name}`TauCeti.Almost.Module` $`S` to {name}`ModuleCat` over {name}`Localization.Away` $`\varpi`.
 
 Along almostification $`M \mapsto M^a`, {forward}`TauCeti.Almost.invert` applied to $`S` and hϖ
 recovers module localization $`M \mapsto M[1/\varpi]`, and likewise extension of scalars
@@ -38,14 +39,15 @@ extension of scalars to $`V[1/\varpi]` is braided monoidal, {forward}`TauCeti.Al
 to $`S` and hϖ inherits a braided strong monoidal structure
 ({forward}`TauCeti.Almost.invertMonoidal`, {forward}`TauCeti.Almost.invertBraided`).
 
-On almost algebras, `TauCeti.Almost.Algebra.invert S ϖ` sends $`A` to the localized algebra
-$`A_*[1/\varpi]` in $`\operatorname{CommAlgCat}(V[1/\varpi])` and acts via
-{name}`CategoryTheory.Functor.map` of {name}`TauCeti.Almost.Algebra.elements` $`S` on canonical
-numerators. When $`\varpi \in m`, the unit $`R \to (R^a)_*` is an almost isomorphism, so
+On almost algebras, {forward}`TauCeti.Almost.Algebra.invert` applied to $`S` and $`\varpi` sends
+$`A` to the localized algebra $`A_*[1/\varpi]` in $`\operatorname{CommAlgCat}(V[1/\varpi])` and
+acts via {name}`CategoryTheory.Functor.map` of {name}`TauCeti.Almost.Algebra.elements` $`S` on
+canonical numerators. When $`\varpi \in m`, the unit $`R \to (R^a)_*` is an almost isomorphism, so
 precomposing with almostification recovers ordinary algebra localization
 ({forward}`TauCeti.Almost.Algebra.toAlmostCompInvertIso`,
-{forward}`TauCeti.Almost.Algebra.invertToAlmostObjEquiv`), and `Algebra.invert S ϖ` is naturally
-isomorphic to the functor induced on commutative monoid objects by {forward}`TauCeti.Almost.invert`
+{forward}`TauCeti.Almost.Algebra.invertToAlmostObjEquiv`), and
+{forward}`TauCeti.Almost.Algebra.invert` applied to $`S` and $`\varpi` is naturally isomorphic
+to the functor induced on commutative monoid objects by {forward}`TauCeti.Almost.invert`
 applied to $`S` and hϖ ({forward}`TauCeti.Almost.Algebra.invertIsoMapCommMon`).
 
 Finally, combining {name}`TauCeti.Almost.Module.exact_map_toAlmost_iff` with exactness of
@@ -56,7 +58,8 @@ homological complex whose homology is almost zero in every degree becomes acycli
 ## Main definitions
 
 * {forward}`TauCeti.Almost.invert`: the exact braided monoidal functor
-  `Almost.Module S ⥤ ModuleCat (Localization.Away ϖ)` for hϖ : $`\varpi` ∈
+  from {name}`TauCeti.Almost.Module` $`S` to {name}`ModuleCat` over {name}`Localization.Away`
+  $`\varpi`, for hϖ : $`\varpi` ∈
   {name}`TauCeti.Almost.BasicSetup.ideal` of $`S`.
 * {forward}`TauCeti.Almost.toAlmostCompInvertIso` and
   {forward}`TauCeti.Almost.toAlmostCompInvertExtendScalarsIso`: natural isomorphisms identifying
@@ -66,7 +69,8 @@ homological complex whose homology is almost zero in every degree becomes acycli
   identifications $`\operatorname{invert}(S, h\varpi)(M) \cong M_*[1/\varpi]` and
   $`\operatorname{invert}(S, h\varpi)(M) \cong M_![1/\varpi]`.
 * {forward}`TauCeti.Almost.Algebra.invert`: the functor
-  `Almost.Algebra S ⥤ CommAlgCat (Localization.Away ϖ)` sending $`A` to $`A_*[1/\varpi]`, with
+  from {name}`TauCeti.Almost.Algebra` $`S` to {name}`CommAlgCat` over {name}`Localization.Away`
+  $`\varpi`, sending $`A` to $`A_*[1/\varpi]`, with
   comparisons {forward}`TauCeti.Almost.Algebra.toAlmostCompInvertIso`,
   {forward}`TauCeti.Almost.Algebra.invertToAlmostObjEquiv`, and
   {forward}`TauCeti.Almost.Algebra.invertIsoMapCommMon`.
@@ -882,8 +886,8 @@ theorem invertIsoMapCommMon_hom_app_algebraMap {ϖ : V} (hϖ : ϖ ∈ S.ideal)
   rfl
 
 /-- For $`\varpi \in m` and an honest commutative {lean}`V`-algebra {lean}`R`,
-`(Algebra.invert S ϖ).obj (R^a)` is canonically isomorphic as a {lean}`Localization.Away ϖ`-algebra
-to $`R[1/\varpi]`. -/
+{lean}`(invert S ϖ).obj ((toAlmost S).obj R)` (the localization of $`R^a`) is canonically
+isomorphic as a {lean}`Localization.Away ϖ`-algebra to $`R[1/\varpi]`. -/
 noncomputable def invertToAlmostObjEquiv {ϖ : V} (hϖ : ϖ ∈ S.ideal) (R : CommAlgCat.{u} V) :
     ((invert S ϖ).obj ((toAlmost S).obj R)) ≃ₐ[Localization.Away ϖ]
       Localization (_root_.Algebra.algebraMapSubmonoid R (Submonoid.powers ϖ)) :=
@@ -922,7 +926,8 @@ theorem invertToAlmostObjEquiv_algebraMap_unit_app {ϖ : V} (hϖ : ϖ ∈ S.idea
     toAlmostCompInvertIso_hom_app_hom_algebraMap_unit,
     CommAlgCat.localizationFunctorEquiv_algebraMap]
 
-/-- For $`\varpi \in m`, `(Algebra.invert S ϖ).obj (R^a)` is the zero ring iff a power of {lean}`ϖ`
+/-- For $`\varpi \in m`, {lean}`(invert S ϖ).obj ((toAlmost S).obj R)` (the localization of $`R^a`)
+is the zero ring iff a power of {lean}`ϖ`
 maps to $`0` in {lean}`R`. -/
 theorem subsingleton_invert_toAlmost_obj_iff {ϖ : V} (hϖ : ϖ ∈ S.ideal) (R : CommAlgCat.{u} V) :
     Subsingleton ((invert S ϖ).obj ((toAlmost S).obj R)) ↔

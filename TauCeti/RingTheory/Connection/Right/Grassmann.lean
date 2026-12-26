@@ -8,22 +8,24 @@ module
 public import TauCeti.RingTheory.Connection.Right.Basic
 public import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Grassmann connections and their curvature
 
-An idempotent right-module endomorphism `p` projects an ambient connection `c` to the
-connection `x ↦ p(c x)` on its range. Applied to a coordinate connection on a finite free
+An idempotent right-module endomorphism $`p` projects an ambient connection $`c` to the
+connection $`x \mapsto p(c x)` on its range. Applied to a coordinate connection on a finite free
 module, this is the Grassmann connection on a projective module.
 
-The derivative of an endomorphism is the commutator `[c,T]`. The curvature of the projected
-connection is the projected ambient curvature plus `p [[c₁,p],[c₂,p]]` on the range of `p`.
-For a flat ambient connection this is the familiar formula `p (dp ∧ dp)` used to compare
+The derivative of an endomorphism is the commutator $`[c,T]`. The curvature of the projected
+connection is the projected ambient curvature plus $`p [[c_1,p],[c_2,p]]` on the range of $`p`.
+For a flat ambient connection this is the familiar formula $`p (dp \land dp)` used to compare
 curvature traces with cyclic cocycles. No choice of matrix coordinates, self-adjointness of
-`p`, or analytic structure is needed for these algebraic identities.
+$`p`, or analytic structure is needed for these algebraic identities.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter IV, §6, connections and curvature on
+* A. Connes, _Noncommutative Geometry_, Chapter IV, §6, connections and curvature on
   finite projective smooth modules.
 -/
 
@@ -40,8 +42,9 @@ variable {k A E : Type*} [CommRing k] [Ring A] [Algebra k A]
 variable [IsScalarTower k Aᵐᵒᵖ E]
 
 /-- Projecting a connection by an idempotent gives a connection on its range. In particular,
-projecting `coordinate D ι` gives a connection on a summand of a coordinate product; for finite
-`ι`, this is the Grassmann connection on a summand of a finite free module. -/
+projecting $`\operatorname{coordinate}(D, \iota)` gives a connection on a summand of a coordinate
+product; for finite $`\iota`, this is the Grassmann connection on a summand of a finite free module.
+-/
 def project (c : RightConnection (E := E) D) (p : E →ₗ[Aᵐᵒᵖ] E)
     (hp : IsIdempotentElem p) : RightConnection (E := LinearMap.range p) D where
   toLinearMap := (p.rangeRestrict.restrictScalars k).comp
@@ -76,7 +79,7 @@ theorem apply_derivativeEnd_self_apply_eq_zero (c : RightConnection (E := E) D)
   rw [derivativeEnd_apply_of_mem_range c hp x, LinearMap.map_sub,
     (LinearMap.IsIdempotentElem.mem_range_iff hp).mp (LinearMap.mem_range_self p (c x)), sub_self]
 
-/-- Curvature of a projected connection is projected ambient curvature plus `p (dp ∧ dp)`.
+/-- Curvature of a projected connection is projected ambient curvature plus $`p (dp \land dp)`.
 The order of the connections fixes the orientation of the commutator. -/
 theorem coe_curvature_project (c₁ : RightConnection (E := E) D₁)
     (c₂ : RightConnection (E := E) D₂)
@@ -100,7 +103,7 @@ theorem coe_curvature_project (c₁ : RightConnection (E := E) D₁)
     hterm c₁ c₂, hterm c₂ c₁]
   abel
 
-/-- For flat ambient connections, only the `p (dp ∧ dp)` curvature term remains. -/
+/-- For flat ambient connections, only the $`p (dp \land dp)` curvature term remains. -/
 theorem coe_curvature_project_of_flat (c₁ : RightConnection (E := E) D₁)
     (c₂ : RightConnection (E := E) D₂)
     (hD : Commute (D₁ : Module.End k A) (D₂ : Module.End k A))

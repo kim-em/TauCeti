@@ -9,29 +9,34 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous approximation in finitely many adic completions
 
-Let `R` be a Dedekind domain with fraction field `K`. Given finitely many height one primes `v` of
-`R` and an element of the ring of integers `𝒪_v` of `K_v` at each of them, a single element of `R`
-approximates all of them at once, to any prescribed precision at each place. This combines the
-single-place density of `R` in `𝒪_v` (`HeightOneSpectrum.exists_valued_sub_le`) with the Chinese
-remainder theorem for pairwise distinct primes (`IsDedekindDomain.exists_forall_sub_mem_ideal`).
+Let $`R` be a Dedekind domain with fraction field $`K`. Given finitely many height one primes $`v`
+of $`R` and an element of the ring of integers $`\mathcal{O}_v` of $`K_v` at each of them, a single
+element of $`R` approximates all of them at once, to any prescribed precision at each place. This
+combines the single-place density of $`R` in $`\mathcal{O}_v`
+({name (full := IsDedekindDomain.HeightOneSpectrum.exists_valued_sub_le)}`HeightOneSpectrum.exists_valued_sub_le`)
+with the Chinese remainder theorem for pairwise distinct primes
+({name}`IsDedekindDomain.exists_forall_sub_mem_ideal`).
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.exists_forall_valued_sub_le`: finitely many local integers
-  are simultaneously approximated by one element of `R`.
-* `IsDedekindDomain.HeightOneSpectrum.denseRange_algebraMap_pi`: the diagonal image of `R` is
-  dense in the product of the completed integer rings at a finite set of places.
-* `IsDedekindDomain.HeightOneSpectrum.exists_forall_sub_mem_span_singleton`: one element of `R`
-  is congruent to a prescribed element of every `𝒪_v` modulo a fixed nonzero `c ∈ R`; only the
-  finitely many places containing `c` impose a condition.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.exists_forall_valued_sub_le`: finitely many local
+  integers are simultaneously approximated by one element of $`R`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.denseRange_algebraMap_pi`: the diagonal image of $`R`
+  is dense in the product of the completed integer rings at a finite set of places.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.exists_forall_sub_mem_span_singleton`: one element of
+  $`R` is congruent to a prescribed element of every $`\mathcal{O}_v` modulo a fixed nonzero
+  $`c \in R`; only the finitely many places containing $`c` impose a condition.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §3 (the Chinese remainder theorem).
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §3 (the Chinese remainder theorem).
 -/
 
 public section
@@ -43,9 +48,9 @@ open WithZero
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- **Simultaneous approximation by elements of `R`.** Finitely many elements of the rings of
-integers `𝒪_v` of the completions of `K` are approximated by a single element of `R`, to any
-prescribed precision at each of the finitely many places. -/
+/-- *Simultaneous approximation by elements of {lean}`R`.* Finitely many elements of the rings of
+integers $`\mathcal{O}_v` of the completions of {lean}`K` are approximated by a single element of
+{lean}`R`, to any prescribed precision at each of the finitely many places. -/
 theorem exists_forall_valued_sub_le (s : Finset (HeightOneSpectrum R))
     (x : ∀ v : HeightOneSpectrum R, v.adicCompletionIntegers K) (n : HeightOneSpectrum R → ℕ) :
     ∃ r : R, ∀ v ∈ s,
@@ -110,10 +115,10 @@ theorem denseRange_algebraMap_pi (s : Finset (HeightOneSpectrum R)) :
       algebraMap R (v.val.adicCompletionIntegers K) x :=
   denseRange_algebraMap_pi_subtype (K := K) (fun v ↦ v ∈ s)
 
-/-- **Approximation modulo a nonzero element at every place.** Given an element `x v` of the
-ring of integers `𝒪_v` of every completion, a single `r ∈ R` is congruent to each `x v` modulo a
-fixed nonzero `c ∈ R`. Only the finitely many places containing `c` constrain `r`, since `c` is a
-unit of `𝒪_v` at every other place. -/
+/-- *Approximation modulo a nonzero element at every place.* Given an element $`x(v)` of the ring of
+integers $`\mathcal{O}_v` of every completion, a single $`r \in R` is congruent to each $`x(v)`
+modulo a fixed nonzero $`c \in R`. Only the finitely many places containing {lean}`c` constrain
+$`r`, since {lean}`c` is a unit of $`\mathcal{O}_v` at every other place. -/
 theorem exists_forall_sub_mem_span_singleton {c : R} (hc : c ≠ 0)
     (x : ∀ v : HeightOneSpectrum R, v.adicCompletionIntegers K) :
     ∃ r : R, ∀ v : HeightOneSpectrum R,

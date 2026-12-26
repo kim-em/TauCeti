@@ -13,49 +13,58 @@ import TauCeti.Analysis.Normed.Ring.UnitBall
 import TauCeti.RingTheory.Dagger.Weierstrass
 import TauCeti.RingTheory.Ideal.Colon
 import TauCeti.RingTheory.Ideal.Quotient.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Monsky–Washnitzer algebra is noetherian
 
-Let `K` be a complete ultrametric normed field with closed unit ball `K°`. The integral
-Monsky–Washnitzer algebra `K°⟨X⟩†` in finitely many variables is noetherian exactly when `K°`
-is. In particular `O_K⟨X⟩†` is noetherian for a complete discretely valued field `K` with ring of
-integers `O_K`, a discrete valuation ring. This is the ring of which the weak completions of
-finitely generated `O_K`-algebras in Monsky–Washnitzer cohomology are quotients.
+Let $`K` be a complete ultrametric normed field with closed unit ball $`K^\circ`. The integral
+Monsky–Washnitzer algebra $`K^\circ\langle X\rangle^\dagger` in finitely many variables is
+noetherian exactly when $`K^\circ` is. In particular $`O_K\langle X\rangle^\dagger` is noetherian
+for a complete discretely valued field $`K` with ring of integers $`O_K`, a discrete valuation ring.
+This is the ring of which the weak completions of finitely generated $`O_K`-algebras in
+Monsky–Washnitzer cohomology are quotients.
 
-A constant coefficient map retracts `K°⟨X⟩†` onto `K°`, so noetherianity descends to `K°`. The
-converse is an induction on the number of variables via Weierstrass division, as for the
-Monsky–Washnitzer algebra `K⟨X⟩†` itself (`TauCeti.Dagger.washnitzerAlgebra.isNoetherianRing`),
+A constant coefficient map retracts $`K^\circ\langle X\rangle^\dagger` onto $`K^\circ`, so
+noetherianity descends to $`K^\circ`. The converse is an induction on the number of variables via
+Weierstrass division, as for the Monsky–Washnitzer algebra $`K\langle X\rangle^\dagger` itself
+({name (scope := "TauCeti.RingTheory.Dagger.Noetherian")}`TauCeti.Dagger.washnitzerAlgebra.isNoetherianRing`),
 with two changes.
 
-* Division must be integral. Write `R = K°⟨X⟩†` and `R' = K°⟨X, Y⟩†`. If `g ∈ R'` has Gauss norm
-  one and is distinguished of degree `s` in `Y`, the Weierstrass division `f = q g + r` of
-  `f ∈ R'` in `K⟨X, Y⟩†` satisfies `‖f‖ = max (‖q‖ ‖g‖) ‖r‖`, so `q ∈ R'` and `r ∈ R[Y]`. Hence
-  `R' ⧸ (g)` is spanned over `R` by `1, Y, …, Y ^ (s - 1)`, and every ideal containing `g` is
-  finitely generated when `R` is noetherian.
-* A nonzero ideal `I` of `R'` need not contain an element of Gauss norm one. If `K°` is
-  noetherian, its maximal ideal is finitely generated, so there is `π ∈ K°` with `‖a‖ ≤ ‖π‖`
-  whenever `‖a‖ < 1`. Then `I = πᵏ I'` for some `k` and an ideal `I'` which is not contained in
-  `π R'`, and every element of `I'` outside `π R'` has Gauss norm one. A triangular change of
-  variables, which preserves Gauss norms, makes it distinguished in `Y`.
+* Division must be integral. Write $`R = K^\circ\langle X\rangle^\dagger` and
+  $`R' = K^\circ\langle X, Y\rangle^\dagger`. If $`g \in R'` has Gauss norm one and is distinguished
+  of degree $`s` in $`Y`, the Weierstrass division $`f = q g + r` of $`f \in R'` in
+  $`K\langle X, Y\rangle^\dagger` satisfies $`\|f\| = \max (\|q\| \|g\|) \|r\|`, so $`q \in R'` and
+  $`r \in R[Y]`. Hence $`R' / (g)` is spanned over $`R` by $`1, Y, \ldots, Y^{s - 1}`, and every
+  ideal containing $`g` is finitely generated when $`R` is noetherian.
+* A nonzero ideal $`I` of $`R'` need not contain an element of Gauss norm one. If $`K^\circ` is
+  noetherian, its maximal ideal is finitely generated, so there is $`\pi \in K^\circ` with
+  $`\|a\| \le \|\pi\|` whenever $`\|a\| < 1`. Then $`I = \pi^k I'` for some $`k` and an ideal $`I'`
+  which is not contained in $`\pi R'`, and every element of $`I'` outside $`\pi R'` has Gauss norm
+  one. A triangular change of variables, which preserves Gauss norms, makes it distinguished in
+  $`Y`.
 
 ## Main results
 
-* `TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing`: `K°⟨X⟩†` is noetherian for finitely many
-  variables when `K°` is noetherian, for instance when `K°` is a discrete valuation ring.
-* `TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing_of_norm_eq_zpow`: the same for a complete
-  discretely valued field, whose nonzero norms are the integer powers of `‖π‖`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing_unitClosedBall`: conversely, `K°` is
-  noetherian when some `K°⟨X⟩†` is.
-* `TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing_iff`: `K°⟨X⟩†` is noetherian iff `K°` is.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing`:
+  $`K^\circ\langle X\rangle^\dagger` is noetherian for finitely many variables when $`K^\circ` is
+  noetherian, for instance when $`K^\circ` is a discrete valuation ring.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing_of_norm_eq_zpow`: the same for a
+  complete discretely valued field, whose nonzero norms are the integer powers of $`\|\pi\|`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing_unitClosedBall`: conversely,
+  $`K^\circ` is noetherian when some $`K^\circ\langle X\rangle^\dagger` is.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.isNoetherianRing_iff`:
+  $`K^\circ\langle X\rangle^\dagger` is noetherian iff $`K^\circ` is.
 
 ## References
 
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23 (1986),
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23 (1986),
   §2, (2.2).
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
-  J. reine angew. Math. 519 (2000), §1.3 and §1.4 (1), for the induction over `K⟨X⟩†`.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.1, Theorem 2, for the norm identity
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_, J. reine angew.
+  Math. 519 (2000), §1.3 and §1.4 (1), for the induction over $`K\langle X\rangle^\dagger`.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.1, Theorem 2, for the norm identity
   of Weierstrass division.
 -/
 
@@ -68,8 +77,9 @@ open washnitzerAlgebra (toTate optionC polynomialToOption)
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- The constant coefficient retracts `K°⟨X⟩†` onto `K°`, so `K°` is noetherian as soon as
-`K°⟨X⟩†` is, for any set of variables. -/
+/-- The constant coefficient retracts $`K^\circ\langle X\rangle^\dagger` onto $`K^\circ`, so
+$`K^\circ` is noetherian as soon as $`K^\circ\langle X\rangle^\dagger` is, for any set of variables.
+-/
 theorem isNoetherianRing_unitClosedBall (σ : Type*)
     [IsNoetherianRing (intWashnitzerAlgebra σ K)] :
     IsNoetherianRing (Subring.unitClosedBall K) := by
@@ -82,13 +92,15 @@ theorem isNoetherianRing_unitClosedBall (σ : Type*)
 
 variable {σ τ : Type*}
 
-/-- With no variables, `K°⟨⟩† = K°` is noetherian when `K°` is. -/
+/-- With no variables, $`K^\circ\langle\rangle^\dagger = K^\circ` is noetherian when $`K^\circ` is.
+-/
 private theorem isNoetherianRing_of_isEmpty [IsEmpty σ]
     [IsNoetherianRing (Subring.unitClosedBall K)] :
     IsNoetherianRing (intWashnitzerAlgebra σ K) :=
   isNoetherianRing_of_ringEquiv _ (isEmptyAlgEquiv σ K).symm.toRingEquiv
 
-/-- Renaming the variables along an equivalence preserves noetherianity of `K°⟨X⟩†`. -/
+/-- Renaming the variables along an equivalence preserves noetherianity of
+$`K^\circ\langle X\rangle^\dagger`. -/
 private theorem isNoetherianRing_of_equiv (e : σ ≃ τ)
     [IsNoetherianRing (intWashnitzerAlgebra σ K)] :
     IsNoetherianRing (intWashnitzerAlgebra τ K) :=
@@ -105,24 +117,25 @@ local notation "Tate" => IsRestricted.subring (R := K) (fun _ : σ ↦ (1 : ℝ)
 local notation "Wint" => intWashnitzerAlgebra σ K
 local notation "Wint'" => intWashnitzerAlgebra (Option σ) K
 
-/-- Adjoining the variable `Y`, as a ring map `K°⟨X⟩† → K°⟨X, Y⟩†`. -/
+/-- Adjoining the variable $`Y`, as a ring map
+$`K^\circ\langle X\rangle^\dagger \to K^\circ\langle X, Y\rangle^\dagger`. -/
 private noncomputable def intOptionC : Wint →+* Wint' :=
   ((washnitzerAlgebra (Option σ) K).val.toRingHom.comp
     ((optionC (σ := σ) (R := K)).toRingHom.comp (toWashnitzerAlgebra σ K))).codRestrict _ fun f ↦
     mem_intWashnitzerAlgebra_iff_norm_le_one.2
       ((washnitzerAlgebra.norm_optionC _).trans_le (norm_toWashnitzerAlgebra_le_one f))
 
-/-- `intOptionC` adjoins `Y` to the underlying overconvergent series. -/
+/-- {name}`intOptionC` adjoins $`Y` to the underlying overconvergent series. -/
 private theorem toWashnitzerAlgebra_intOptionC (f : Wint) :
     toWashnitzerAlgebra (Option σ) K (intOptionC f) = optionC (toWashnitzerAlgebra σ K f) :=
   toWashnitzerAlgebra_mk _ _
 
-/-- The variable `Y` of `K°⟨X, Y⟩†`. -/
+/-- The variable $`Y` of $`K^\circ\langle X, Y\rangle^\dagger`. -/
 private noncomputable def intY : Wint' :=
   ⟨MvPowerSeries.X none, X_mem_intWashnitzerAlgebra none⟩
 
-/-- Evaluating a polynomial over `K°⟨X⟩†` at `Y` is compatible with the inclusions into the
-Monsky–Washnitzer algebras. -/
+/-- Evaluating a polynomial over $`K^\circ\langle X\rangle^\dagger` at $`Y` is compatible with the
+inclusions into the Monsky–Washnitzer algebras. -/
 private theorem toWashnitzerAlgebra_eval₂ (p : Polynomial Wint) :
     toWashnitzerAlgebra (Option σ) K (p.eval₂ intOptionC intY) =
       polynomialToOption (p.map (toWashnitzerAlgebra σ K)) := by
@@ -136,9 +149,10 @@ private theorem toWashnitzerAlgebra_eval₂ (p : Polynomial Wint) :
 
 variable [CompleteSpace K]
 
-/-- An ideal of `K°⟨X, Y⟩†` containing a series of Gauss norm one which is distinguished in `Y`,
-with a unit distinguished coefficient, is finitely generated as soon as `K°⟨X⟩†` is noetherian:
-by integral Weierstrass division, the quotient by that series is a finite `K°⟨X⟩†`-module. -/
+/-- An ideal of $`K^\circ\langle X, Y\rangle^\dagger` containing a series of Gauss norm one which is
+distinguished in $`Y`, with a unit distinguished coefficient, is finitely generated as soon as
+$`K^\circ\langle X\rangle^\dagger` is noetherian: by integral Weierstrass division, the quotient by
+that series is a finite $`K^\circ\langle X\rangle^\dagger`-module. -/
 private theorem fg_of_isDistinguished_mem [IsNoetherianRing Wint] {I : Ideal Wint'} {g : Wint'}
     (hgI : g ∈ I) {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
@@ -190,9 +204,9 @@ private theorem fg_of_isDistinguished_mem [IsNoetherianRing Wint] {I : Ideal Win
   exact Ideal.fg_of_le_of_finite_quotient (A := Wint) (Submodule.fg_span_singleton g)
     (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hgI))
 
-/-- An ideal of `K°⟨X, Y⟩†` containing a series of Gauss norm one is finitely generated as soon as
-`K°⟨X⟩†` is noetherian: a triangular change of variables makes that series distinguished in `Y`
-without changing its Gauss norm. -/
+/-- An ideal of $`K^\circ\langle X, Y\rangle^\dagger` containing a series of Gauss norm one is
+finitely generated as soon as $`K^\circ\langle X\rangle^\dagger` is noetherian: a triangular change
+of variables makes that series distinguished in $`Y` without changing its Gauss norm. -/
 private theorem fg_of_norm_eq_one_mem [Finite σ] [IsNoetherianRing Wint] {I : Ideal Wint'}
     {f : Wint'} (hfI : f ∈ I) (hf1 : ‖toWashnitzerAlgebra _ K f‖ = 1) : I.FG := by
   have hf0 : toWashnitzerAlgebra _ K f ≠ 0 := fun h ↦ by simp [h] at hf1
@@ -212,9 +226,10 @@ private theorem fg_of_norm_eq_one_mem [Finite σ] [IsNoetherianRing Wint] {I : I
 
 end Division
 
-/-- If every ideal of `K°⟨X⟩†` containing a series of Gauss norm one is finitely generated, and
-some `π` with `‖π‖ < 1` has the largest norm less than one, then `K°⟨X⟩†` is noetherian: a nonzero
-ideal is `πᵏ I'` for an ideal `I'` containing a series of Gauss norm one. -/
+/-- If every ideal of $`K^\circ\langle X\rangle^\dagger` containing a series of Gauss norm one is
+finitely generated, and some {lean}`π` with $`\|\pi\| < 1` has the largest norm less than one, then
+$`K^\circ\langle X\rangle^\dagger` is noetherian: a nonzero ideal is $`\pi^k I'` for an ideal $`I'`
+containing a series of Gauss norm one. -/
 private theorem isNoetherianRing_of_forall_fg {π : K} (hπ1 : ‖π‖ < 1)
     (hπ : ∀ a : K, ‖a‖ < 1 → ‖a‖ ≤ ‖π‖)
     (h : ∀ (I : Ideal (intWashnitzerAlgebra τ K)) (f : intWashnitzerAlgebra τ K), f ∈ I →
@@ -250,7 +265,8 @@ section Main
 
 variable [CompleteSpace K]
 
-/-- If `K°` and `K°⟨X⟩†` are noetherian, so is `K°⟨X, Y⟩†`. -/
+/-- If $`K^\circ` and $`K^\circ\langle X\rangle^\dagger` are noetherian, so is
+$`K^\circ\langle X, Y\rangle^\dagger`. -/
 private theorem isNoetherianRing_option [Finite σ] [IsNoetherianRing (Subring.unitClosedBall K)]
     [IsNoetherianRing (intWashnitzerAlgebra σ K)] :
     IsNoetherianRing (intWashnitzerAlgebra (Option σ) K) := by
@@ -258,10 +274,10 @@ private theorem isNoetherianRing_option [Finite σ] [IsNoetherianRing (Subring.u
     (IsNoetherian.noetherian (unitBallIdeal K))
   exact isNoetherianRing_of_forall_fg hπ1 hπ fun _ _ hfI hf1 ↦ fg_of_norm_eq_one_mem hfI hf1
 
-/-- **The integral Monsky–Washnitzer algebra is noetherian.** Over a complete ultrametric normed
-field `K` whose closed unit ball `K°` is noetherian, for instance a complete discretely valued
-field, the algebra `K°⟨X⟩†` of overconvergent series with integral coefficients in finitely many
-variables is a noetherian ring. -/
+/-- *The integral Monsky–Washnitzer algebra is noetherian.* Over a complete ultrametric normed field
+{lean}`K` whose closed unit ball $`K^\circ` is noetherian, for instance a complete discretely valued
+field, the algebra $`K^\circ\langle X\rangle^\dagger` of overconvergent series with integral
+coefficients in finitely many variables is a noetherian ring. -/
 instance isNoetherianRing [Finite σ] [IsNoetherianRing (Subring.unitClosedBall K)] :
     IsNoetherianRing (intWashnitzerAlgebra σ K) :=
   Finite.induction_empty_option
@@ -275,16 +291,18 @@ instance isNoetherianRing [Finite σ] [IsNoetherianRing (Subring.unitClosedBall 
       have := h
       isNoetherianRing_option) σ
 
-/-- **Discretely valued fields.** Over a complete field `K` whose nonzero norms are the integer
-powers of `‖π‖` for some `0 < ‖π‖ < 1`, the integral Monsky–Washnitzer algebra `K°⟨X⟩†` in
-finitely many variables is noetherian, since `K°` is then a principal ideal ring. -/
+/-- *Discretely valued fields.* Over a complete field {lean}`K` whose nonzero norms are the integer
+powers of $`\|\pi\|` for some $`0 < \|\pi\| < 1`, the integral Monsky–Washnitzer algebra
+$`K^\circ\langle X\rangle^\dagger` in finitely many variables is noetherian, since $`K^\circ` is
+then a principal ideal ring. -/
 theorem isNoetherianRing_of_norm_eq_zpow [Finite σ] {π : K} (hπ0 : 0 < ‖π‖) (hπ1 : ‖π‖ < 1)
     (hdisc : ∀ x : K, x ≠ 0 → ∃ k : ℤ, ‖x‖ = ‖π‖ ^ k) :
     IsNoetherianRing (intWashnitzerAlgebra σ K) :=
   have := isPrincipalIdealRing_unitClosedBall_of_norm_eq_zpow hπ0 hπ1 hdisc
   inferInstance
 
-/-- For finitely many variables, `K°⟨X⟩†` is noetherian exactly when `K°` is. -/
+/-- For finitely many variables, $`K^\circ\langle X\rangle^\dagger` is noetherian exactly when
+$`K^\circ` is. -/
 theorem isNoetherianRing_iff [Finite σ] :
     IsNoetherianRing (intWashnitzerAlgebra σ K) ↔ IsNoetherianRing (Subring.unitClosedBall K) :=
   ⟨fun _ ↦ isNoetherianRing_unitClosedBall σ, fun _ ↦ inferInstance⟩

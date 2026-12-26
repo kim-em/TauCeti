@@ -7,33 +7,47 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.Factorization
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplicities transfer to the `S`-integers
+# Multiplicities transfer to the $`S`-integers
 
-For `v ∉ S`, extension of ideals along `R → 𝒪_S` preserves the multiplicity at `v`: the
-multiplicity of the extension at the prime `integerPrimeOverOfNotMem` above `v` is the multiplicity
-of the original at `v`.
+For $`v \notin S`, extension of ideals along $`R \to \mathcal{O}_S` preserves the multiplicity at
+$`v`: the multiplicity of the extension at the prime
+{forward}`IsDedekindDomain.integerPrimeOverOfNotMem` above $`v` is the multiplicity of the original
+at $`v`.
 
 ## Main results
 
-* `IsDedekindDomain.integer_count_coeIdeal_map`: for an integral ideal.
-* `IsDedekindDomain.integer_count_spanSingleton`: for a principal fractional ideal, obtained from
-  the integral case by clearing a denominator.
+* {forward}`IsDedekindDomain.integer_count_coeIdeal_map`: for an integral ideal.
+* {forward}`IsDedekindDomain.integer_count_spanSingleton`: for a principal fractional ideal,
+  obtained from the integral case by clearing a denominator.
 
 These are the multiplicative analogue of the valuation-transfer lemmas
-`valuation_integerPrimeOverOfNotMem` and `valuation_integerHeightOneSpectrumEquiv` in
-`SInteger/Spectrum.lean`, and they are what the `S`-class-group computation in
-`SInteger/ClassGroup.lean` runs on. They live in their own module rather than in `Spectrum.lean`
-because they need `FractionalIdeal.count`, and `Spectrum.lean` does not otherwise depend on the
+{name (full := IsDedekindDomain.valuation_integerPrimeOverOfNotMem)}`valuation_integerPrimeOverOfNotMem`
+and
+{name (full := IsDedekindDomain.valuation_integerHeightOneSpectrumEquiv)}`valuation_integerHeightOneSpectrumEquiv`
+in {module}`TauCeti.RingTheory.DedekindDomain.SInteger.Spectrum`, and they are what the
+$`S`-class-group computation in
+{module -checked}`TauCeti.RingTheory.DedekindDomain.SInteger.ClassGroup` runs on. They live in their
+own module rather than in {module}`TauCeti.RingTheory.DedekindDomain.SInteger.Spectrum` because they
+need {name}`FractionalIdeal.count`, and
+{module}`TauCeti.RingTheory.DedekindDomain.SInteger.Spectrum` does not otherwise depend on the
 factorization layer — a consumer of the valuation transfer alone should not pay for it.
 
 Both are adapted from Michael Stoll's elliptic-curves formalisation
-(`github.com/MichaelStollBayreuth/EllipticCurves`, `EllipticCurves/Mathlib/SIntegers.lean` at
-commit `66889eada51a`, Apache 2.0, by Michael Stoll). Following this repository's convention for
-adapted material, the upstream authorship is credited here rather than in the copyright header.
-Stoll's unprefixed names are given the `integer` prefix that
-`TauCeti/RingTheory/DedekindDomain/SInteger/` already uses.
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves],
+[EllipticCurves/Mathlib/SIntegers.lean][SIntegers] at commit [66889eada51a][EllipticCurves-66889ea],
+Apache 2.0, by Michael Stoll). Following this repository's convention for adapted material, the
+upstream authorship is credited here rather than in the copyright header. Stoll's unprefixed names
+are given the {lit}`integer` prefix that the directory TauCeti/RingTheory/DedekindDomain/SInteger/
+already uses.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[SIntegers]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/SIntegers.lean
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
 -/
 
 public section
@@ -46,8 +60,8 @@ namespace IsDedekindDomain
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K]
   [IsFractionRing R K] (S : Set (HeightOneSpectrum R))
 
-/-- The multiplicity of the extension of an ideal at the prime above `v ∉ S` is the multiplicity
-at `v`. -/
+/-- The multiplicity of the extension of an ideal at the prime above $`v \notin S` is the
+multiplicity at {lean}`v`. -/
 @[simp]
 lemma integer_count_coeIdeal_map {v : HeightOneSpectrum R} (hv : v ∉ S) {J : Ideal R} :
     count K (integerPrimeOverOfNotMem K S hv)
@@ -66,8 +80,8 @@ lemma integer_count_coeIdeal_map {v : HeightOneSpectrum R} (hv : v ∉ S) {J : I
   rw [(integerPrimeOverOfNotMem K S hv).le_count_associates_iff_le_pow hmJ k,
     integer_map_le_map_pow_iff K S hv, ← v.le_count_associates_iff_le_pow hJ k]
 
-/-- The multiplicity of a principal fractional ideal at the prime above `v ∉ S` is the
-multiplicity at `v`. -/
+/-- The multiplicity of a principal fractional ideal at the prime above $`v \notin S` is the
+multiplicity at {lean}`v`. -/
 @[simp]
 lemma integer_count_spanSingleton {v : HeightOneSpectrum R} (hv : v ∉ S) {x : K} :
     count K (integerPrimeOverOfNotMem K S hv) (spanSingleton (S.integer K)⁰ x) =

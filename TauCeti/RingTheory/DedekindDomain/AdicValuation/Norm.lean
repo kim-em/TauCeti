@@ -7,33 +7,36 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.LocalDegree
 public import TauCeti.NumberTheory.LocalField.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized absolute values under extension of adic completions
 
-Let `R ⊆ B` be Dedekind domains with finite quotients and fraction fields `K ⊆ L`.
-For height-one primes `w ∣ v`, the canonical map `K_v → L_w` raises the residue-cardinality
-normalized absolute value to the local degree `[L_w : K_v]`. In particular, this map need
+Let $`R \subseteq B` be Dedekind domains with finite quotients and fraction fields $`K \subseteq L`.
+For height-one primes $`w \mid v`, the canonical map $`K_v \to L_w` raises the residue-cardinality
+normalized absolute value to the local degree $`[L_w : K_v]`. In particular, this map need
 not preserve the norm.
 
 The local degree is the product of the ramification index and inertia degree, as in
-`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion`; the residue cardinalities are
+{name}`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion`; the residue cardinalities are
 related by
-`IsDedekindDomain.HeightOneSpectrum.natCard_residueField_adicCompletion_eq_pow_inertiaDeg`.
+{name}`IsDedekindDomain.HeightOneSpectrum.natCard_residueField_adicCompletion_eq_pow_inertiaDeg`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.norm_adicCompletionExtension`: the normalized
+* {forward}`IsDedekindDomain.HeightOneSpectrum.norm_adicCompletionExtension`: the normalized
   absolute value under the canonical extension of completions.
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionExtensionEquiv`: when the local degree is
-  `1`, the canonical map `K_v → L_w` is an isomorphism of topological `K_v`-algebras.
-* `IsDedekindDomain.HeightOneSpectrum.norm_norm_adicCompletion`: the field norm preserves
-  normalized absolute values. This uses `TauCeti.normalizedValuationWithZero_norm` together
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtensionEquiv`: when the local degree
+  is $`1`, the canonical map $`K_v \to L_w` is an isomorphism of topological $`K_v`-algebras.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.norm_norm_adicCompletion`: the field norm preserves
+  normalized absolute values. This uses {name}`TauCeti.normalizedValuationWithZero_norm` together
   with the residue-cardinality formula.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, §8.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, §8.
 -/
 
 public section
@@ -51,8 +54,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   {L : Type*} [Field L] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
   [Algebra B L] [IsFractionRing B L] [IsScalarTower R B L]
 
-/-- The normalized absolute value of the image in `L_w` is the normalized absolute value in
-`K_v` raised to the local degree `[L_w : K_v]`. No Galois hypothesis is needed. -/
+/-- The normalized absolute value of the image in $`L_w` is the normalized absolute value in
+$`K_v` raised to the local degree $`[L_w : K_v]`. No Galois hypothesis is needed. -/
 @[simp]
 theorem norm_adicCompletionExtension
     (v : HeightOneSpectrum R) (w : HeightOneSpectrum B)
@@ -104,10 +107,10 @@ theorem norm_norm_adicCompletion
   simp only [hcard, Nat.cast_pow, NNReal.coe_zpow,
     ← zpow_natCast, ← zpow_mul, mul_comm]
 
-/-- **Completions of local degree one.** When the local degree `[L_w : K_v]` is `1`, the canonical
-map `K_v → L_w` is an isomorphism of topological `K_v`-algebras, for the algebra structure of the
-`AdicCompletionExtension` scope. Its inverse is continuous because the map preserves the normalized
-absolute value (`norm_adicCompletionExtension` with exponent `1`). -/
+/-- *Completions of local degree one.* When the local degree $`[L_w : K_v]` is $`1`, the canonical
+map $`K_v \to L_w` is an isomorphism of topological $`K_v`-algebras, for the algebra structure of
+the AdicCompletionExtension scope. Its inverse is continuous because the map preserves the
+normalized absolute value ({name}`norm_adicCompletionExtension` with exponent $`1`). -/
 noncomputable def adicCompletionExtensionEquiv
     (v : HeightOneSpectrum R) (w : HeightOneSpectrum B) [w.asIdeal.LiesOver v.asIdeal]
     (h : Module.finrank (v.adicCompletion K) (w.adicCompletion L) = 1) :
@@ -122,7 +125,7 @@ noncomputable def adicCompletionExtensionEquiv
       rw [RingEquiv.ofBijective_apply, norm_adicCompletionExtension, h, pow_one]
     exact (hiso.right_inv f.right_inv).continuous
 
-/-- `adicCompletionExtensionEquiv` is the canonical map `K_v → L_w`. -/
+/-- {name}`adicCompletionExtensionEquiv` is the canonical map $`K_v \to L_w`. -/
 @[simp]
 theorem coe_adicCompletionExtensionEquiv
     (v : HeightOneSpectrum R) (w : HeightOneSpectrum B) [w.asIdeal.LiesOver v.asIdeal]
@@ -133,8 +136,8 @@ theorem coe_adicCompletionExtensionEquiv
   exact (congr_fun (ContinuousAlgEquiv.coe_mk _ _ _) x).trans <|
     (AlgEquiv.ofCommutes_apply _ _ x).trans (RingEquiv.ofBijective_apply _ _ x)
 
-/-- The inverse of `adicCompletionExtensionEquiv` sends the image of `x ∈ K_v` under the
-canonical map `K_v → L_w` back to `x`. -/
+/-- The inverse of {name}`adicCompletionExtensionEquiv` sends the image of $`x \in K_v` under the
+canonical map $`K_v \to L_w` back to {lean}`x`. -/
 @[simp]
 theorem adicCompletionExtensionEquiv_symm_adicCompletionExtension
     (v : HeightOneSpectrum R) (w : HeightOneSpectrum B) [w.asIdeal.LiesOver v.asIdeal]

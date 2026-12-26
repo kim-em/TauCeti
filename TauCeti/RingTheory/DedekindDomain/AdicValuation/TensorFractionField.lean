@@ -6,44 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion of the fraction field as a tensor product
 
-Let `A` be a Dedekind domain with fraction field `K`, and let `v` be a height-one prime of `A`.
-Inverting the nonzero elements of `A` in the ring of integers `𝒪_v` of the completion `K_v`
-gives back `K_v`: the canonical map
+Let $`A` be a Dedekind domain with fraction field $`K`, and let $`v` be a height-one prime of $`A`.
+Inverting the nonzero elements of $`A` in the ring of integers $`\mathcal{O}_v` of the completion
+$`K_v` gives back $`K_v`: the canonical map
 
-```text
+```
 𝒪_v ⊗[A] K → K_v,   c ⊗ x ↦ c x
 ```
 
-is an isomorphism of `𝒪_v`-algebras. It is injective because `K` is a localization of `A`, so
-every element of `𝒪_v ⊗[A] K` becomes a pure tensor `c ⊗ 1` after multiplication by a nonzero
-element of `A`; it is surjective because every element of `K_v` is an element of `𝒪_v` times an
-element of `K` of the same valuation. Under this isomorphism the image `𝒪_v ⊗ 1` of `𝒪_v` is
-exactly `𝒪_v ⊆ K_v`.
+is an isomorphism of $`\mathcal{O}_v`-algebras. It is injective because $`K` is a localization of
+$`A`, so every element of $`\mathcal{O}_v \otimes_{A} K` becomes a pure tensor $`c \otimes 1` after
+multiplication by a nonzero element of $`A`; it is surjective because every element of $`K_v` is an
+element of $`\mathcal{O}_v` times an element of $`K` of the same valuation. Under this isomorphism
+the image $`\mathcal{O}_v \otimes 1` of $`\mathcal{O}_v` is exactly $`\mathcal{O}_v \subseteq K_v`.
 
-This identifies the completions `𝒪_v ⊗[A] B` of a `K`-algebra `B` used for lattices and ideles
-over `A` with the classical completions `K_v ⊗[K] B` in the case `B = K`.
+This identifies the completions $`\mathcal{O}_v \otimes_{A} B` of a $`K`-algebra $`B` used for
+lattices and ideles over $`A` with the classical completions $`K_v \otimes_{K} B` in the case
+$`B = K`.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv`: the isomorphism
-  `𝒪_v ⊗[A] K ≃ₐ[𝒪_v] K_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv`: the
+  $`\mathcal{O}_v`-algebra isomorphism $`\mathcal{O}_v \otimes_{A} K \simeq K_v`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv_tmul`: it sends `c ⊗ x`
-  to `c x`.
-* `IsDedekindDomain.HeightOneSpectrum.valued_adicCompletionIntegersTensorEquiv_one_tmul`: the
-  image of `1 ⊗ x` has the valuation of `x`.
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv_mem_iff`: an element of
-  `𝒪_v ⊗[A] K` maps into `𝒪_v` exactly when it lies in the image of `𝒪_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv_tmul`: it sends
+  $`c \otimes x` to $`c x`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valued_adicCompletionIntegersTensorEquiv_one_tmul`:
+  the image of $`1 \otimes x` has the valuation of $`x`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv_mem_iff`: an
+  element of $`\mathcal{O}_v \otimes_{A} K` maps into $`\mathcal{O}_v` exactly when it lies in the
+  image of $`\mathcal{O}_v`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §4.
 -/
 
 public section
@@ -56,7 +61,7 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {A : Type*} [CommRing A] [IsDedekindDomain A]
   (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K] (v : HeightOneSpectrum A)
 
-/-- The canonical map `𝒪_v ⊗[A] K → K_v` is bijective. -/
+/-- The canonical map $`\mathcal{O}_v \otimes_{A} K \to K_v` is bijective. -/
 private theorem bijective_lift_ofId_toAlgHom :
     Function.Bijective (Algebra.TensorProduct.lift
       (Algebra.ofId (v.adicCompletionIntegers K) (v.adicCompletion K))
@@ -90,27 +95,28 @@ private theorem bijective_lift_ofId_toAlgHom :
     · rw [mem_adicCompletionIntegers, map_mul, map_inv₀, hb', mul_inv_cancel₀ (by simpa using hz)]
     · simp [hf, hb0]
 
-/-- **The completion of the fraction field is a tensor product**: the canonical isomorphism
-`𝒪_v ⊗[A] K ≃ₐ[𝒪_v] K_v`, `c ⊗ x ↦ c x`. -/
+/-- *The completion of the fraction field is a tensor product*: the canonical
+$`\mathcal{O}_v`-algebra isomorphism $`\mathcal{O}_v \otimes_{A} K \simeq K_v`,
+$`c \otimes x \mapsto c x`. -/
 noncomputable def adicCompletionIntegersTensorEquiv :
     v.adicCompletionIntegers K ⊗[A] K ≃ₐ[v.adicCompletionIntegers K] v.adicCompletion K :=
   AlgEquiv.ofBijective _ (bijective_lift_ofId_toAlgHom K v)
 
 variable {K v}
 
-/-- The isomorphism `𝒪_v ⊗[A] K ≃ K_v` sends `c ⊗ x` to `c x`. -/
+/-- The isomorphism $`\mathcal{O}_v \otimes_{A} K \simeq K_v` sends $`c \otimes x` to $`c x`. -/
 @[simp]
 theorem adicCompletionIntegersTensorEquiv_tmul (c : v.adicCompletionIntegers K) (x : K) :
     adicCompletionIntegersTensorEquiv K v (c ⊗ₜ x) = c * algebraMap K (v.adicCompletion K) x := by
   simp [adicCompletionIntegersTensorEquiv]
 
-/-- The image of `1 ⊗ x` in `K_v` has the valuation of `x`. -/
+/-- The image of $`1 \otimes x` in $`K_v` has the valuation of {lean}`x`. -/
 theorem valued_adicCompletionIntegersTensorEquiv_one_tmul (x : K) :
     Valued.v (adicCompletionIntegersTensorEquiv K v (1 ⊗ₜ x)) = v.valuation K x := by
   simp [algebraMap_adicCompletion]
 
-/-- An element of `𝒪_v ⊗[A] K` is sent into `𝒪_v` exactly when it lies in the image of `𝒪_v`,
-the bottom `𝒪_v`-subalgebra. -/
+/-- An element of $`\mathcal{O}_v \otimes_{A} K` is sent into $`\mathcal{O}_v` exactly when it lies
+in the image of $`\mathcal{O}_v`, the bottom $`\mathcal{O}_v`-subalgebra. -/
 theorem adicCompletionIntegersTensorEquiv_mem_iff {y : v.adicCompletionIntegers K ⊗[A] K} :
     adicCompletionIntegersTensorEquiv K v y ∈ v.adicCompletionIntegers K ↔
       y ∈ (⊥ : Subalgebra (v.adicCompletionIntegers K) (v.adicCompletionIntegers K ⊗[A] K)) := by

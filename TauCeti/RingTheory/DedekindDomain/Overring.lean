@@ -13,36 +13,41 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 -- primes of an overring that lie over a given prime.
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 import TauCeti.RingTheory.Valuation.ValuationRing.Overring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overrings of a Dedekind domain in its fraction field
 
-An *overring* of `A` here is a subalgebra of the fraction field `K` of `A`, that is, a ring between
-`A` and `K`. Every such ring is integrally closed, because the localizations of `A` at primes are
-valuation rings: discrete valuation rings at the nonzero primes, and `K` itself at the zero prime.
+An _overring_ of $`A` here is a subalgebra of the fraction field $`K` of $`A`, that is, a ring
+between $`A` and $`K`. Every such ring is integrally closed, because the localizations of $`A` at
+primes are valuation rings: discrete valuation rings at the nonzero primes, and $`K` itself at the
+zero prime.
 
-Nothing about integral closures of `A` in *larger* fields is needed for this, which is why it lives
-apart from `RingTheory/IntegralClosure/`.
+Nothing about integral closures of $`A` in _larger_ fields is needed for this, which is why it lives
+apart from the RingTheory/IntegralClosure directory.
 
-The extension to an overring `B` of a height one prime `𝔭` of `A` is read off the valuation of
-`𝔭`. If some element of `B` has a pole at `𝔭`, the extension is the unit ideal: that pole puts an
-element of `A` outside `𝔭` into `𝔭B`. If instead the valuation of `𝔭` is the valuation of a height
-one prime `𝔓` of `B`, then `𝔓` is the only prime of `B` containing `𝔭B`, and `𝔭B = 𝔓`, with no
-ramification, the two rings having the same fraction field.
+The extension to an overring $`B` of a height one prime $`\mathfrak{p}` of $`A` is read off the
+valuation of $`\mathfrak{p}`. If some element of $`B` has a pole at $`\mathfrak{p}`, the extension
+is the unit ideal: that pole puts an element of $`A` outside $`\mathfrak{p}` into $`\mathfrak{p}B`.
+If instead the valuation of $`\mathfrak{p}` is the valuation of a height one prime $`\mathfrak{P}`
+of $`B`, then $`\mathfrak{P}` is the only prime of $`B` containing $`\mathfrak{p}B`, and
+$`\mathfrak{p}B = \mathfrak{P}`, with no ramification, the two rings having the same fraction field.
 
 ## Main results
 
-* `Subalgebra.isIntegrallyClosed_overring`: every subalgebra of the fraction field of a Dedekind
-  domain is integrally closed.
-* `IsDedekindDomain.HeightOneSpectrum.map_asIdeal_eq_top_of_one_lt_valuation`: a prime extends to
-  the unit ideal of an overring containing an element with a pole at it.
-* `IsDedekindDomain.HeightOneSpectrum.map_asIdeal_eq_asIdeal_of_valuation_eq`: a prime extends to
-  the prime of an overring carrying the same valuation.
+* {forward}`Subalgebra.isIntegrallyClosed_overring`: every subalgebra of the fraction field of a
+  Dedekind domain is integrally closed.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.map_asIdeal_eq_top_of_one_lt_valuation`: a prime
+  extends to the unit ideal of an overring containing an element with a pole at it.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.map_asIdeal_eq_asIdeal_of_valuation_eq`: a prime
+  extends to the prime of an overring carrying the same valuation.
 
 ## Provenance
 
-Adapted from D. K. Angdinata's `NormalizationFinite.lean`, Apache-2.0, supplied by the author on
-2026-09-07, declaration `Subalgebra.isIntegrallyClosed_overring`.
+Adapted from D. K. Angdinata's file NormalizationFinite.lean, Apache-2.0, supplied by the author on
+2026-09-07, declaration {forward}`Subalgebra.isIntegrallyClosed_overring`.
 -/
 
 public section
@@ -77,8 +82,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {A K B : Type*} [CommRing A] [IsDedekindDomain A] [Field K] [Algebra A K]
   [IsFractionRing A K] [CommRing B] [Algebra A B] [Algebra B K] [IsScalarTower A B K]
 
-/-- **A prime extends to the unit ideal of an overring containing an element with a pole at it.**
-If `b ∈ B` has `v 𝔭 b > 1`, then `𝔭B` is the unit ideal. -/
+/-- *A prime extends to the unit ideal of an overring containing an element with a pole at it.*
+If $`b \in B` has $`v \mathfrak{p} b > 1`, then $`\mathfrak{p}B` is the unit ideal. -/
 theorem map_asIdeal_eq_top_of_one_lt_valuation [FaithfulSMul B K] (v : HeightOneSpectrum A)
     {b : B} (hb : 1 < v.valuation K (algebraMap B K b)) :
     v.asIdeal.map (algebraMap A B) = ⊤ := by
@@ -105,9 +110,9 @@ theorem map_asIdeal_eq_top_of_one_lt_valuation [FaithfulSMul B K] (v : HeightOne
   exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ (Ideal.mul_mem_left _ _
     (Ideal.mem_map_of_mem _ hn))) (Ideal.mem_map_of_mem _ hi)
 
-/-- **A prime extends to the prime of an overring carrying the same valuation**, unramified: if
-the valuation of the height one prime `𝔓` of the Dedekind overring `B` is that of `𝔭`, then
-`𝔭B = 𝔓`. -/
+/-- *A prime extends to the prime of an overring carrying the same valuation*, unramified: if the
+valuation of the height one prime {lean}`𝔓` of the Dedekind overring {lean}`B` is that of
+$`\mathfrak{p}`, then $`\mathfrak{p}B = \mathfrak{P}`. -/
 theorem map_asIdeal_eq_asIdeal_of_valuation_eq [IsDedekindDomain B] [IsFractionRing B K]
     (v : HeightOneSpectrum A) (𝔓 : HeightOneSpectrum B) (h : 𝔓.valuation K = v.valuation K) :
     v.asIdeal.map (algebraMap A B) = 𝔓.asIdeal := by

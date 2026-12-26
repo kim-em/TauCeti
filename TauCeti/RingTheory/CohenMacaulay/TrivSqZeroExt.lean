@@ -7,25 +7,31 @@ module
 
 public import TauCeti.RingTheory.CohenMacaulay.Basic
 public import TauCeti.RingTheory.Depth.TrivSqZeroExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial square-zero extensions which are not Cohen–Macaulay
 
-Let `R` be a local ring and `M` an `R`-module of depth zero. Then the trivial square-zero
-extension `S = TrivSqZeroExt R M` has depth zero over itself (`TrivSqZeroExt.depth_eq_zero`). As
-`S` has the Krull dimension of `R`, it is not Cohen–Macaulay unless `R` has dimension zero.
+Let $`R` be a local ring and $`M` an $`R`-module of depth zero. Then the trivial square-zero
+extension {forward_lean}`S = TrivSqZeroExt R M` has depth zero over itself
+({name}`TrivSqZeroExt.depth_eq_zero`). As $`S` has the Krull dimension of $`R`, it is not
+Cohen–Macaulay unless $`R` has dimension zero.
 
-The main example is `M = R ⧸ 𝔪`, where `S ≅ R[z] ⧸ (z², 𝔪z)` with `z = (0, 1)`. For a regular
-local ring `R` of positive dimension, `R → S` is a finite local homomorphism of Noetherian local
-rings satisfying the dimension formula `dim S = dim R + dim S ⧸ 𝔪S`, since the closed fibre
-`S ⧸ 𝔪S = κ[z] ⧸ (z²)` has dimension zero
-(`TauCeti.ringKrullDim_quotient_map_maximalIdeal_eq_zero`). Yet `S` is not flat over `R`
-(`TrivSqZeroExt.not_flat`). So the Cohen–Macaulay hypothesis of miracle flatness
-(Stacks, Lemma 10.128.1 (00R4)) cannot be dropped.
+The main example is $`M = R / \mathfrak{m}`, where $`S \cong R[z] / (z^2, \mathfrak{m} z)` with
+$`z = (0, 1)`. For a regular local ring $`R` of positive dimension, $`R \to S` is a finite local
+homomorphism of Noetherian local rings satisfying the dimension formula
+$`\dim S = \dim R + \dim S / \mathfrak{m} S`, since the closed fibre
+$`S / \mathfrak{m} S = \kappa[z] / (z^2)` has dimension zero
+({name (scope := "TauCeti.RingTheory.KrullDimension.Fiber")}`TauCeti.ringKrullDim_quotient_map_maximalIdeal_eq_zero`).
+Yet $`S` is not flat over $`R`
+({name (scope := "TauCeti.RingTheory.Flat.TrivSqZeroExt")}`TrivSqZeroExt.not_flat`). So the
+Cohen–Macaulay hypothesis of miracle flatness (Stacks, Lemma 10.128.1 (00R4)) cannot be dropped.
 
 ## Main results
 
-* `TrivSqZeroExt.not_isCohenMacaulay`: the trivial square-zero extension of a local ring of
+* {forward}`TrivSqZeroExt.not_isCohenMacaulay`: the trivial square-zero extension of a local ring of
   positive dimension by a module of depth zero is not Cohen–Macaulay.
 
 ## References

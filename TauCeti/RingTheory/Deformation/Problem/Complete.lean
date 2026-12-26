@@ -8,64 +8,72 @@ module
 public import TauCeti.RingTheory.Deformation.ContinuousLift
 public import TauCeti.RingTheory.Deformation.Problem.Basic
 import TauCeti.RingTheory.AdicCompletion.Chevalley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deformation problems over complete coefficient rings
 
-A deformation problem `D` for a residual representation `ρbar : G →* GL n k`
-(`TauCeti.Deformation.DeformationProblem`) is a condition on the lifts of `ρbar` to the objects of
-the Artinian coefficient category `C_Λ`. A ring representing it, such as a quotient of the
-universal framed deformation ring, is complete and Noetherian but not Artinian, and its universal
-lift is a continuous lift to an object of the complete coefficient category `\hat{C}_Λ`
-(`TauCeti.Deformation.ContinuousLift`). This file extends `D` to continuous lifts.
+A deformation problem $`D` for a residual representation $`\bar{\rho}`, a monoid homomorphism from
+$`G` to $`\operatorname{GL}_n(k)` ({name}`TauCeti.Deformation.DeformationProblem`) is a condition on
+the lifts of $`\bar{\rho}` to the objects of the Artinian coefficient category $`C_{\Lambda}`. A
+ring representing it, such as a quotient of the universal framed deformation ring, is complete and
+Noetherian but not Artinian, and its universal lift is a continuous lift to an object of the
+complete coefficient category $`\hat{C}_{\Lambda}` ({name}`TauCeti.Deformation.ContinuousLift`).
+This file extends $`D` to continuous lifts.
 
-A continuous lift `ρ` to an object `A` of `\hat{C}_Λ` *satisfies* `D` when each of its truncations,
-the reductions of `ρ` modulo the powers `𝔪_A ^ (m + 1)`, satisfies `D`. Equivalently, its
-pushforward along every morphism from `A` to an object of `C_Λ` satisfies `D`, since such a
-morphism factors through a truncation. On an object of `C_Λ` this is the original condition `D`, so
-the extension determines `D`, and it is compatible with pushforward: the lifts satisfying `D` form a
-subfunctor of the framed lifting functor on `\hat{C}_Λ`.
+A continuous lift $`\rho` to an object $`A` of $`\hat{C}_{\Lambda}` _satisfies_ $`D` when each of
+its truncations, the reductions of $`\rho` modulo the powers $`\mathfrak{m}_A^{m + 1}`, satisfies
+$`D`. Equivalently, its pushforward along every morphism from $`A` to an object of $`C_{\Lambda}`
+satisfies $`D`, since such a morphism factors through a truncation. On an object of $`C_{\Lambda}`
+this is the original condition $`D`, so the extension determines $`D`, and it is compatible with
+pushforward: the lifts satisfying $`D` form a subfunctor of the framed lifting functor on
+$`\hat{C}_{\Lambda}`.
 
-The extension inherits the detection properties of `D` over complete coefficient rings. A
-continuous lift to `A` satisfies `D` exactly when its pushforwards along a family of morphisms
-`fᵢ : A ⟶ Bᵢ` of `\hat{C}_Λ` do, as soon as the kernels of the `fᵢ` have zero intersection. In
-particular, membership descends along injective morphisms. Taking quotient morphisms, it is
-detected along a decreasing separated filtration of `A` by ideals whose quotients are objects of
-`\hat{C}_Λ`. Unlike its
-analogue `TauCeti.Deformation.DeformationProblem.mem_iff_forall_map_mem` over `C_Λ`, this
-uses Chevalley's lemma (`TauCeti.exists_finset_biInf_comap_pow_le_pow`): for every `m`, the
-kernels of finitely many of the composites `A ⟶ Bᵢ ⟶ Bᵢ ⧸ 𝔪 ^ (N + 1)` already meet inside
-`𝔪_A ^ (m + 1)`, so the truncation of the lift at level `m` is detected over `C_Λ`.
+The extension inherits the detection properties of $`D` over complete coefficient rings. A
+continuous lift to $`A` satisfies $`D` exactly when its pushforwards along a family of morphisms
+$`f_i : A \longrightarrow B_i` of $`\hat{C}_{\Lambda}` do, as soon as the kernels of the $`f_i` have
+zero intersection. In particular, membership descends along injective morphisms. Taking quotient
+morphisms, it is detected along a decreasing separated filtration of $`A` by ideals whose quotients
+are objects of $`\hat{C}_{\Lambda}`. Unlike its analogue
+{name}`TauCeti.Deformation.DeformationProblem.mem_iff_forall_map_mem` over $`C_{\Lambda}`, this uses
+Chevalley's lemma ({name}`TauCeti.exists_finset_biInf_comap_pow_le_pow`): for every $`m`, the
+kernels of finitely many of the composites
+$`A \longrightarrow B_i \longrightarrow B_i / \mathfrak{m}^{N + 1}` already meet inside
+$`\mathfrak{m}_A^{m + 1}`, so the truncation of the lift at level $`m` is detected over
+$`C_{\Lambda}`.
 
 ## Main definitions
 
-* `TauCeti.Deformation.DeformationProblem.continuousLiftSubfunctor D`: the continuous lifts
-  satisfying `D`, as a subfunctor of the framed lifting functor on `\hat{C}_Λ`.
+* {forward}`TauCeti.Deformation.DeformationProblem.continuousLiftSubfunctor` applied to $`D`: the
+  continuous lifts satisfying $`D`, as a subfunctor of the framed lifting functor on
+  $`\hat{C}_{\Lambda}`.
 
 ## Main results
 
-* `TauCeti.Deformation.DeformationProblem.mem_continuousLiftSubfunctor_obj_iff`: a continuous lift
-  satisfies `D` exactly when all its truncations do.
-* `TauCeti.Deformation.DeformationProblem.mem_continuousLiftSubfunctor_obj_iff_forall_hom`: a
-  continuous lift satisfies `D` exactly when its pushforward along every morphism to an object of
-  `C_Λ` does.
-* `TauCeti.Deformation.DeformationProblem.equivContinuousLift_mem_continuousLiftSubfunctor_obj_iff`:
-  over an object of `C_Λ` the extension is `D` itself, and
-  `TauCeti.Deformation.DeformationProblem.continuousLiftSubfunctor_le_iff`: the extension is an
-  order embedding of deformation problems.
-* `TauCeti.Deformation.DeformationProblem.mem_continuousLiftSubfunctor_obj_iff_forall_map_mem`:
-  membership is detected along every family of morphisms of `\hat{C}_Λ` whose kernels have zero
-  intersection, and
-  `TauCeti.Deformation.DeformationProblem.map_mem_continuousLiftSubfunctor_obj_iff`: it descends
-  along injective morphisms.
+* {forward}`TauCeti.Deformation.DeformationProblem.mem_continuousLiftSubfunctor_obj_iff`: a
+  continuous lift satisfies $`D` exactly when all its truncations do.
+* {forward}`TauCeti.Deformation.DeformationProblem.mem_continuousLiftSubfunctor_obj_iff_forall_hom`:
+  a continuous lift satisfies $`D` exactly when its pushforward along every morphism to an object of
+  $`C_{\Lambda}` does.
+* {forward}`TauCeti.Deformation.DeformationProblem.equivContinuousLift_mem_continuousLiftSubfunctor_obj_iff`:
+  over an object of $`C_{\Lambda}` the extension is $`D` itself, and
+  {forward}`TauCeti.Deformation.DeformationProblem.continuousLiftSubfunctor_le_iff`: the extension
+  is an order embedding of deformation problems.
+* {forward}`TauCeti.Deformation.DeformationProblem.mem_continuousLiftSubfunctor_obj_iff_forall_map_mem`:
+  membership is detected along every family of morphisms of $`\hat{C}_{\Lambda}` whose kernels have
+  zero intersection, and
+  {forward}`TauCeti.Deformation.DeformationProblem.map_mem_continuousLiftSubfunctor_obj_iff`: it
+  descends along injective morphisms.
 
 ## References
 
-* L. Clozel, M. Harris and R. Taylor, *Automorphy for some `l`-adic lifts of automorphic mod `l`
+* L. Clozel, M. Harris and R. Taylor, *Automorphy for some $`l`-adic lifts of automorphic mod $`l`
   Galois representations*, Publ. Math. IHÉS 108 (2008), §2.2, Definition 2.2.2.
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §3, Definition 3.16.
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §3, Definition 3.16.
 * [Stacks Project, Section 90.7 (06H3)](https://stacks.math.columbia.edu/tag/06H3), extending
-  functors on `C_Λ` to `\hat{C}_Λ`.
+  functors on $`C_{\Lambda}` to $`\hat{C}_{\Lambda}`.
 -/
 
 public section
@@ -85,15 +93,15 @@ namespace DeformationProblem
 
 variable {ρbar : G →* GL n k} (D : DeformationProblem Λ ρbar) {A B : CompleteLocalAlg Λ k}
 
-/-- The continuous lifts satisfying a deformation problem `D`, as a subfunctor of the framed lifting
-functor on `\hat{C}_Λ`: a continuous lift to `A` satisfies `D` when all its truncations
-`A ⧸ 𝔪_A ^ (m + 1)` do. -/
+/-- The continuous lifts satisfying a deformation problem {lean}`D`, as a subfunctor of the framed
+lifting functor on $`\hat{C}_{\Lambda}`: a continuous lift to $`A` satisfies {lean}`D` when all its
+truncations $`A / \mathfrak{m}_A^{m + 1}` do. -/
 def continuousLiftSubfunctor : Subfunctor (continuousLiftFunctor Λ ρbar) where
   obj A := {ρ | ∀ m, ρ.truncation m ∈ D.obj (A.truncation m)}
   map f ρ hρ m := (congrArg (· ∈ D.obj _) (ρ.map_truncationHom_truncation f le_rfl)).mp
     (D.map_mem _ (hρ m))
 
-/-- **Detection by truncations.** A continuous lift satisfies a deformation problem exactly when
+/-- *Detection by truncations.* A continuous lift satisfies a deformation problem exactly when
 all its truncations do. -/
 @[simp]
 theorem mem_continuousLiftSubfunctor_obj_iff {ρ : ContinuousLift ρbar A} :
@@ -101,13 +109,13 @@ theorem mem_continuousLiftSubfunctor_obj_iff {ρ : ContinuousLift ρbar A} :
   Iff.rfl
 
 /-- The continuous lifts satisfying a deformation problem are preserved by pushforward along
-morphisms of `\hat{C}_Λ`. -/
+morphisms of $`\hat{C}_{\Lambda}`. -/
 theorem map_mem_continuousLiftSubfunctor_obj (f : A ⟶ B) {ρ : ContinuousLift ρbar A}
     (hρ : ρ ∈ D.continuousLiftSubfunctor.obj A) : ρ.map f ∈ D.continuousLiftSubfunctor.obj B :=
   D.continuousLiftSubfunctor.map f hρ
 
 /-- A continuous lift satisfies a deformation problem exactly when its pushforward along every
-morphism to an object of `C_Λ` does. Such a morphism factors through a truncation. -/
+morphism to an object of $`C_{\Lambda}` does. Such a morphism factors through a truncation. -/
 theorem mem_continuousLiftSubfunctor_obj_iff_forall_hom {ρ : ContinuousLift ρbar A} :
     ρ ∈ D.continuousLiftSubfunctor.obj A ↔
       ∀ (B : ArtinLocalAlg Λ k) (f : A ⟶ (toCompleteLocalAlg Λ k).obj B),
@@ -120,8 +128,9 @@ theorem mem_continuousLiftSubfunctor_obj_iff_forall_hom {ρ : ContinuousLift ρb
     Equiv.symm_apply_apply]
   exact D.map_mem g (hρ m)
 
-/-- Over an object `B` of `C_Λ`, regarded as an object of `\hat{C}_Λ`, a lift satisfies the
-extension of a deformation problem `D` to continuous lifts exactly when it satisfies `D`. -/
+/-- Over an object {lean}`B` of $`C_{\Lambda}`, regarded as an object of $`\hat{C}_{\Lambda}`, a
+lift satisfies the extension of a deformation problem {lean}`D` to continuous lifts exactly when it
+satisfies {lean}`D`. -/
 @[simp high]
 theorem equivContinuousLift_mem_continuousLiftSubfunctor_obj_iff {B : ArtinLocalAlg Λ k}
     {ρ : Lift ρbar B} :
@@ -180,9 +189,9 @@ theorem continuousLiftSubfunctor_injective :
 
 /-! ### Detecting membership along families of morphisms -/
 
-/-- **Detection along families of morphisms.** A continuous lift satisfies a deformation problem
-exactly when its pushforwards along a family of morphisms of `\hat{C}_Λ` whose kernels have zero
-intersection all do. None of the morphisms needs to be injective, and the family need not be
+/-- *Detection along families of morphisms.* A continuous lift satisfies a deformation problem
+exactly when its pushforwards along a family of morphisms of $`\hat{C}_{\Lambda}` whose kernels have
+zero intersection all do. None of the morphisms needs to be injective, and the family need not be
 finite. -/
 theorem mem_continuousLiftSubfunctor_obj_iff_forall_map_mem {ι : Type*}
     {B : ι → CompleteLocalAlg Λ k} (f : ∀ i, A ⟶ B i)
@@ -213,8 +222,8 @@ theorem mem_continuousLiftSubfunctor_obj_iff_forall_map_mem {ι : Type*}
   · rw [ContinuousLift.map_truncationHom_truncation]
     exact hρ p.val.1 p.val.2
 
-/-- Along an injective morphism of `\hat{C}_Λ`, a continuous lift satisfies a deformation problem
-exactly when its pushforward does. -/
+/-- Along an injective morphism of $`\hat{C}_{\Lambda}`, a continuous lift satisfies a deformation
+problem exactly when its pushforward does. -/
 theorem map_mem_continuousLiftSubfunctor_obj_iff (f : A ⟶ B)
     (hf : Function.Injective f.hom.left.hom) {ρ : ContinuousLift ρbar A} :
     ρ.map f ∈ D.continuousLiftSubfunctor.obj B ↔ ρ ∈ D.continuousLiftSubfunctor.obj A :=

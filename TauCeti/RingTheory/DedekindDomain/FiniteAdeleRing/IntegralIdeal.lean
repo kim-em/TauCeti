@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ClassGroup
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Away
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral ideals of integral finite ideles
@@ -15,28 +18,36 @@ A finite idele defines an integral ideal exactly when each of its coordinates is
 Restricting the fractional-ideal map therefore gives a surjective monoid homomorphism to
 the nonzero integral ideals. Its fibres are the orbits of the everywhere-integral units.
 An integral finite idele need not have integral inverse; these ideles form a monoid,
-whereas `integralUnits` is a group.
+whereas {forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`integralUnits` is a group.
 
-Restricting further to ideles that are local units on a finite set `S` gives
-`TauCeti.toIntegralIdealsAway`, a surjective homomorphism to
-`TauCeti.NumberFieldArithmetic.integralIdealsAway S`, with the same fibre criterion.
+Restricting further to ideles that are local units on a finite set $`S` gives
+{forward}`TauCeti.toIntegralIdealsAway`, a surjective homomorphism to
+{name}`TauCeti.NumberFieldArithmetic.integralIdealsAway` of $`S`, with the same fibre criterion.
 
-A nonzero integral ideal `N` is defined by an integral finite idele that is `1` at the places
-not dividing `N` (`IsDedekindDomain.FiniteAdeleRing.exists_toIntegralIdeal_eq_and_apply_eq_one`).
+A nonzero integral ideal $`N` is defined by an integral finite idele that is $`1` at the places not
+dividing $`N`
+({forward}`IsDedekindDomain.FiniteAdeleRing.exists_toIntegralIdeal_eq_and_apply_eq_one`).
 
-An element of `K` lies in the fractional ideal of a finite idele `x` exactly when it is
-divisible by `x_v` in `𝒪_v` at every finite place `v`.
+An element of $`K` lies in the fractional ideal of a finite idele $`x` exactly when it is
+divisible by $`x_v` in $`\mathcal{O}_v` at every finite place $`v`.
 
-The construction uses `FiniteAdeleRing.toFractionalIdeal` and Mathlib's
-`FractionalIdeal.le_one_iff_exists_coeIdeal`.
+The construction uses
+{name (full := IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal)}`FiniteAdeleRing.toFractionalIdeal`
+and Mathlib's {name}`FractionalIdeal.le_one_iff_exists_coeIdeal`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* `IsDedekindDomain.FiniteAdeleRing.exists_toIntegralIdeal_eq_and_apply_eq_one` is adapted from
-  `New.exists_idele_v_eq_exp_neg_multiplicity` in `src/Lib/Adelic/Adeles/LocalFactors.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean), restated on `toIntegralIdeal`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_toIntegralIdeal_eq_and_apply_eq_one` is adapted
+  from the source's auxiliary lemma on the existence of an idele whose valuation at $`v` is
+  $`\exp(-\operatorname{multiplicity})` in [src/Lib/Adelic/Adeles/LocalFactors.lean][LocalFactors]
+  of https://github.com/leanprover-community/riemann-hypothesis at
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+  https://github.com/lsernau/grh-lean), restated on
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.toIntegralIdeal)}`toIntegralIdeal`.
+
+[LocalFactors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Adeles/LocalFactors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -80,9 +91,9 @@ theorem toFractionalIdeal_le_one_iff (x : 𝔸ᶠ[R, K]ˣ) :
       ← Int.toNat_of_nonneg hv, zpow_natCast]
     exact pow_le_one FractionalIdeal.coeIdeal_le_one _
 
-/-- **Membership in the fractional ideal of a finite idele.** An element `a` of `K` lies in the
-fractional ideal of `x` exactly when `x_v⁻¹ a` is integral at every finite place, that is, when
-the valuation of `a` at `v` is at most that of `x_v` for every `v`. -/
+/-- *Membership in the fractional ideal of a finite idele.* An element {lean}`a` of {lean}`K` lies
+in the fractional ideal of {lean}`x` exactly when $`x_v^{-1} a` is integral at every finite place,
+that is, when the valuation of {lean}`a` at $`v` is at most that of $`x_v` for every $`v`. -/
 theorem mem_toFractionalIdeal_iff (x : 𝔸ᶠ[R, K]ˣ) {a : K} :
     a ∈ (toFractionalIdeal x : FractionalIdeal R⁰ K) ↔
       ∀ v : HeightOneSpectrum R,
@@ -146,8 +157,8 @@ theorem coe_toIntegralIdeal (x : integralFiniteIdeles R K) :
     (toIntegralIdeal x : FractionalIdeal R⁰ K) = toFractionalIdeal (x : 𝔸ᶠ[R, K]ˣ) :=
   (exists_integralIdeal x).choose_spec
 
-/-- Every nonzero integral ideal `N` is defined by an integral finite idele `t` with `t_v = 1` at
-the places `v` not dividing `N`. -/
+/-- Every nonzero integral ideal {lean}`N` is defined by an integral finite idele $`t` with
+$`t_v = 1` at the places $`v` not dividing {lean}`N`. -/
 theorem exists_toIntegralIdeal_eq_and_apply_eq_one (N : (Ideal R)⁰) :
     ∃ t : integralFiniteIdeles R K, toIntegralIdeal t = N ∧
       ∀ v : HeightOneSpectrum R, ¬(N : Ideal R) ≤ v.asIdeal →
@@ -219,7 +230,7 @@ open IsDedekindDomain.FiniteAdeleRing
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- Integral finite ideles that are local units at every place in `S`. -/
+/-- Integral finite ideles that are local units at every place in {lean}`S`. -/
 def integralFiniteIdelesAway (S : Finset (HeightOneSpectrum R)) :
     Submonoid (integralFiniteIdeles R K) :=
   (NumberFieldArithmetic.idealsAway K S).toSubmonoid.comap
@@ -232,8 +243,8 @@ theorem mem_integralFiniteIdelesAway_iff (S : Finset (HeightOneSpectrum R))
     x ∈ integralFiniteIdelesAway (K := K) S ↔ ∀ v ∈ S, adicOrd (x : 𝔸ᶠ[R, K]ˣ) v = 0 := by
   simp [integralFiniteIdelesAway, count_coe_toFractionalIdeal]
 
-/-- The integral ideal away from `S` defined by an integral finite idele locally a unit on `S`.
-This map takes values in the existing integral prime-to monoid. -/
+/-- The integral ideal away from {lean}`S` defined by an integral finite idele locally a unit on
+{lean}`S`. This map takes values in the existing integral prime-to monoid. -/
 def toIntegralIdealsAway (S : Finset (HeightOneSpectrum R)) :
     integralFiniteIdelesAway (K := K) S →* NumberFieldArithmetic.integralIdealsAway S :=
   (((Ideal R)⁰).subtype.comp
@@ -251,7 +262,8 @@ theorem coe_toIntegralIdealsAway (S : Finset (HeightOneSpectrum R))
     (toIntegralIdealsAway S x : Ideal R) = (toIntegralIdeal x.val : Ideal R) :=
   (rfl)
 
-/-- Every integral ideal prime to `S` comes from an integral finite idele locally a unit on `S`.
+/-- Every integral ideal prime to {lean}`S` comes from an integral finite idele locally a unit on
+{lean}`S`.
 -/
 theorem toIntegralIdealsAway_surjective (S : Finset (HeightOneSpectrum R)) :
     Function.Surjective (toIntegralIdealsAway (K := K) S) := by
@@ -293,7 +305,7 @@ theorem mker_toIntegralIdealsAway (S : Finset (HeightOneSpectrum R)) :
   ext x
   exact toIntegralIdealsAway_eq_one_iff S x
 
-/-- Two integral finite ideles locally units on `S` define the same prime-to ideal exactly
+/-- Two integral finite ideles locally units on {lean}`S` define the same prime-to ideal exactly
 when their ratio is an everywhere-integral unit. -/
 @[simp]
 theorem toIntegralIdealsAway_eq_iff (S : Finset (HeightOneSpectrum R))

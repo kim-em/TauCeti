@@ -8,39 +8,44 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 public import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-bases of lattices over a Dedekind domain
 
-Let `R` be a Dedekind domain with fraction field `K` and let `V` be a `K`-vector space. A
-finitely generated `R`-submodule `Λ` of `V` that spans `V` over `K` need not be free, but it is
-always a direct sum of rank-one pieces: there are a `K`-basis `b` of `V` and nonzero ideals
-`J i` of `R` with `Λ = ⊕ i, J i • b i`, that is, `x ∈ Λ` exactly when the `i`-th coordinate of
-`x` in `b` lies in `J i` for every `i`. Such a pair `(b, J)` is a *pseudo-basis* of `Λ`. This is
-the structure theorem for finitely generated torsion-free modules over a Dedekind domain, in the
-form a covolume or index computation consumes: the change of variables `b.equivFun` carries `Λ`
-onto the product of the ideals `J i`.
+Let $`R` be a Dedekind domain with fraction field $`K` and let $`V` be a $`K`-vector space. A
+finitely generated $`R`-submodule $`\Lambda` of $`V` that spans $`V` over $`K` need not be free, but
+it is always a direct sum of rank-one pieces: there are a $`K`-basis $`b` of $`V` and nonzero ideals
+$`J(i)` of $`R` with $`\Lambda = \oplus i, J i \cdot b i`, that is, $`x \in \Lambda` exactly when
+the $`i`-th coordinate of $`x` in $`b` lies in $`J(i)` for every $`i`. Such a pair $`(b, J)` is a
+_pseudo-basis_ of $`\Lambda`. This is the structure theorem for finitely generated torsion-free
+modules over a Dedekind domain, in the form a covolume or index computation consumes: the change of
+variables {name}`Module.Basis.equivFun` of $`b` carries $`\Lambda` onto the product of the ideals
+$`J(i)`.
 
 ## Main results
 
-* `Module.Basis.repr_smul_self_mem_coeSubmodule`: scaling the `k`-th basis vector `b k` by a
-  scalar in `J k` gives a vector whose `b`-coordinates lie in `J k'` for every `k'`.
-* `Submodule.exists_apply_eq_one_forall_smul_mem`: an `R`-submodule `Λ` splits off its image
-  `I` under a `K`-linear functional `f` when `I` is finitely generated and nonzero: some `v`
-  has `f v = 1` and `x • v ∈ Λ` for all `x ∈ I`.
-* `Submodule.exists_pseudoBasis`: a finitely generated `R`-submodule spanning `V` has a
-  pseudo-basis indexed by any finite type of cardinality `finrank K V`.
+* {forward}`Module.Basis.repr_smul_self_mem_coeSubmodule`: scaling the $`k`-th basis vector $`b(k)`
+  by a scalar in $`J(k)` gives a vector whose $`b`-coordinates lie in $`J(k')` for every $`k'`.
+* {forward}`Submodule.exists_apply_eq_one_forall_smul_mem`: an $`R`-submodule $`\Lambda` splits off
+  its image $`I` under a $`K`-linear functional $`f` when $`I` is finitely generated and nonzero:
+  some $`v` has $`f(v) = 1` and $`x \cdot v \in \Lambda` for all $`x \in I`.
+* {forward}`Submodule.exists_pseudoBasis`: a finitely generated $`R`-submodule spanning $`V` has a
+  pseudo-basis indexed by any finite type of cardinality $`\operatorname{finrank}(K, V)`.
 
 ## Implementation notes
 
-The pseudo-basis is built one coordinate at a time. A nonzero `K`-linear functional `f` maps `Λ`
-onto a nonzero finitely generated fractional ideal `I`, and since `I` is invertible there is a
-vector `v` with `f v = 1` and `I • v ⊆ Λ`; then `Λ` is the direct sum of `Λ ∩ ker f` and `I • v`,
-and the first summand spans a smaller subspace.
+The pseudo-basis is built one coordinate at a time. A nonzero $`K`-linear functional $`f` maps
+$`\Lambda` onto a nonzero finitely generated fractional ideal $`I`, and since $`I` is invertible
+there is a vector $`v` with $`f(v) = 1` and $`I \cdot v \subseteq \Lambda`; then $`\Lambda` is the
+direct sum of $`\Lambda \cap \ker f` and $`I \cdot v`, and the first summand spans a smaller
+subspace.
 
 ## References
 
-* H. Cohen, *Advanced Topics in Computational Number Theory*, Graduate Texts in Mathematics 193,
+* H. Cohen, _Advanced Topics in Computational Number Theory_, Graduate Texts in Mathematics 193,
   Springer, 2000, Section 1.2 (pseudo-bases and the structure of finitely generated torsion-free
   modules over a Dedekind domain).
 -/
@@ -50,8 +55,9 @@ public section
 open Module Submodule
 open scoped nonZeroDivisors
 
-/-- Scaling the `k`-th vector of a `K`-basis `b` by `c ∈ J k` gives a vector whose `b`-coordinates
-lie in `J k'` for every `k'`: the `k`-th coordinate is `c` and all others vanish. -/
+/-- Scaling the {lean}`k`-th vector of a {lean}`K`-basis {lean}`b` by $`c \in J k` gives a vector
+whose {lean}`b`-coordinates lie in {lean}`J k'` for every {lean}`k'`: the {lean}`k`-th coordinate is
+{lean}`c` and all others vanish. -/
 theorem Module.Basis.repr_smul_self_mem_coeSubmodule {R K V κ : Type*} [CommSemiring R]
     [CommSemiring K] [Algebra R K] [AddCommMonoid V] [Module K V] (b : Basis κ K V)
     (J : κ → Ideal R) {k : κ} {c : K} (hc : c ∈ IsLocalization.coeSubmodule K (J k)) (k' : κ) :
@@ -67,9 +73,10 @@ variable {R K V : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R 
 
 namespace Submodule
 
-/-- An `R`-submodule `Λ` of a `K`-vector space splits off its image under a `K`-linear functional
-`f` when that image is finitely generated and nonzero: there is a vector `v` with `f v = 1` such
-that `x • v ∈ Λ` for every `x` in the image `f '' Λ`, a nonzero fractional ideal of `R`. -/
+/-- An {lean}`R`-submodule {lean}`Λ` of a {lean}`K`-vector space splits off its image under a
+{lean}`K`-linear functional {lean}`f` when that image is finitely generated and nonzero: there is a
+vector $`v` with $`f(v) = 1` such that $`x \cdot v \in \Lambda` for every $`x` in the image
+$`f '' \Lambda`, a nonzero fractional ideal of {lean}`R`. -/
 theorem exists_apply_eq_one_forall_smul_mem (Λ : Submodule R V) (f : V →ₗ[K] K)
     (hI : (Λ.map (f.restrictScalars R)).FG) (hf : Λ.map (f.restrictScalars R) ≠ ⊥) :
     ∃ v : V, f v = 1 ∧ ∀ x ∈ Λ.map (f.restrictScalars R), x • v ∈ Λ := by
@@ -98,9 +105,9 @@ theorem exists_apply_eq_one_forall_smul_mem (Λ : Submodule R V) (f : V →ₗ[K
   obtain ⟨v, hv, hv1⟩ := Submodule.mem_map.1 (hle (hmul ▸ Submodule.mem_one.2 ⟨1, map_one _⟩))
   exact ⟨v, hv1, hv⟩
 
-/-- The induction behind `Submodule.exists_pseudoBasis`: a finitely generated `R`-submodule of a
-finite-dimensional `K`-vector space is `⊕ i, J i • y i` for a `K`-linearly independent family `y`
-and nonzero ideals `J i`. -/
+/-- The induction behind {forward}`Submodule.exists_pseudoBasis`: a finitely generated
+{lean}`R`-submodule of a finite-dimensional {lean}`K`-vector space is $`\oplus i, J i \cdot y i` for
+a {lean}`K`-linearly independent family $`y` and nonzero ideals $`J(i)`. -/
 private theorem exists_linearIndependent_forall_mem_iff [FiniteDimensional K V]
     (Λ : Submodule R V) (hΛ : Λ.FG) :
     ∃ (m : ℕ) (y : Fin m → V) (J : Fin m → Ideal R), (∀ i, J i ≠ ⊥) ∧ LinearIndependent K y ∧
@@ -166,11 +173,12 @@ private theorem exists_linearIndependent_forall_mem_iff [FiniteDimensional K V]
     rw [hsmul]
     exact hv _ ((hmemI _).2 ⟨c 0, hc 0, rfl⟩)
 
-/-- **Pseudo-bases** over a Dedekind domain. Let `R` be a Dedekind domain with fraction field
-`K`. A finitely generated `R`-submodule `Λ` of a `K`-vector space `V` spanning `V` is
-`⊕ i, J i • b i` for a `K`-basis `b` of `V` and nonzero ideals `J i` of `R`: a vector lies in `Λ`
-exactly when its `i`-th coordinate in `b` lies in `J i` for every `i`. The basis may be indexed by
-any finite type of cardinality `finrank K V`. -/
+/-- *Pseudo-bases* over a Dedekind domain. Let {lean}`R` be a Dedekind domain with fraction field
+{lean}`K`. A finitely generated {lean}`R`-submodule {lean}`Λ` of a {lean}`K`-vector space {lean}`V`
+spanning {lean}`V` is $`\oplus i, J i \cdot b i` for a {lean}`K`-basis $`b` of {lean}`V` and nonzero
+ideals $`J(i)` of {lean}`R`: a vector lies in {lean}`Λ` exactly when its $`i`-th coordinate in $`b`
+lies in $`J(i)` for every $`i`. The basis may be indexed by any finite type of cardinality
+{lean}`finrank K V`. -/
 theorem exists_pseudoBasis {ι : Type*} [Finite ι] (Λ : Submodule R V) (hΛ : Λ.FG)
     (hspan : span K (Λ : Set V) = ⊤) (hι : Nat.card ι = finrank K V) :
     ∃ (b : Basis ι K V) (J : ι → Ideal R), (∀ i, J i ≠ ⊥) ∧

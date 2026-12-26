@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import TauCeti.RingTheory.CompositionSeries.Additivity
 
+set_option doc.verso true
+
 /-!
 # Simple modules occur in the regular module
 

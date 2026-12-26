@@ -9,11 +9,13 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import TauCeti.RingTheory.Localization.DenIdeal
 import TauCeti.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+
 /-!
 # Cancelling a denominator ideal in a Dedekind domain
 
-If `a / d` is a fraction over a Dedekind domain, its denominator ideal removes the common
-ideal factor of `a` and `d` from the principal ideal `(d)`. This allows its absolute norm to
+If $`a / d` is a fraction over a Dedekind domain, its denominator ideal removes the common
+ideal factor of $`a` and $`d` from the principal ideal $`(d)`. This allows its absolute norm to
 be computed without choosing a principal generator of the denominator ideal.
 -/
 
@@ -23,7 +25,7 @@ namespace Algebra
 
 open Ideal
 
-/-- The denominator ideal of `a / d` multiplied by the ideal `(a, d)` is `(d)`. -/
+/-- The denominator ideal of $`a / d` multiplied by the ideal $`(a, d)` is $`(d)`. -/
 theorem denIdeal_div_mul_sup_span_singleton {R K : Type*} [CommRing R] [IsDedekindDomain R]
     [Semifield K] [Algebra R K] [FaithfulSMul R K] (a : R) {d : R} (hd : d ≠ 0) :
     denIdeal K (algebraMap R K a / algebraMap R K d) * (span {a} ⊔ span {d}) = span {d} := by

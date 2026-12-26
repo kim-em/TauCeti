@@ -13,61 +13,69 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance and multiplicativity of the odd pairing
 
-Let `φ` be a cyclic cocycle of odd degree `2m + 1` on a unital algebra `A`, and for an invertible
-`u` write `f(u) = φ(u⁻¹ - 1, u - 1, …, u⁻¹ - 1, u - 1)` for the value entering Connes' odd pairing
-`⟨[u], [φ]⟩`. This file shows that `f` is unchanged along polynomial paths of invertibles, that it
-vanishes on square-zero unipotents `1 + N`, and that it is multiplicative,
-`f(uv) = f(u) + f(v)`. Consequently the odd pairing is a homomorphism from the group of
-invertibles, invariant under conjugation and vanishing on commutators and on the elementary
-subgroup `TauCeti.elementarySubgroup`: these are the relations through which it descends to
-algebraic `K₁ = GL_∞(A) / E_∞(A)`.
+Let $`\varphi` be a cyclic cocycle of odd degree $`2m + 1` on a unital algebra $`A`, and for an
+invertible $`u` write $`f(u) = \varphi(u^{-1} - 1, u - 1, \ldots, u^{-1} - 1, u - 1)` for the value
+entering Connes' odd pairing $`\langle[u], [\varphi]\rangle`. This file shows that $`f` is unchanged
+along polynomial paths of invertibles, that it vanishes on square-zero unipotents $`1 + N`, and that
+it is multiplicative, $`f(uv) = f(u) + f(v)`. Consequently the odd pairing is a homomorphism from
+the group of invertibles, invariant under conjugation and vanishing on commutators and on the
+elementary subgroup {name}`TauCeti.elementarySubgroup`: these are the relations through which it
+descends to algebraic $`K_1 = \operatorname{GL}_{\infty}(A) / E_{\infty}(A)`.
 
 The argument has three steps.
 
-* **Infinitesimal invariance.** Write `x = u⁻¹ - 1` and `y = u - 1`, which are quasi-inverse in
-  both orders. A tangent vector `(x', y')` to this relation satisfies
-  `y' + x' + x'y + xy' = 0`. Evaluating `bφ = 0` on `(z, x, y, …, x, y)` and telescoping the
-  inner faces, which split because adjacent entries are quasi-inverse, gives
-  `φ(z + zx, y, x, …, y) = φ(x, y, …, x, z + yz)`. For `z = x' + x'y` the two entries are `x'` and
-  `-y'`, and cyclicity then shows that the derivative `∑ₖ φ(…, x' or y' in slot k, …)` vanishes
-  (`TauCeti.linearDeriv_eq_zero_of_add_add_mul_eq_zero`).
-* **Polynomial homotopy invariance.** For an invertible polynomial `u(X)` with coefficients in
-  `A`, the zero-derivative principle
-  `MultilinearMap.apply_eval_algebraMap_eq_of_linearDeriv_eq_zero` shows that `f(u(t))` does not
-  depend on the scalar `t`. The path `t ↦ u(1 + tN)` for `N² = 0` then shows `f(u(1 + N)) = f(u)`.
-* **Multiplicativity.** In `2 × 2` matrices over `A`, the block diagonal matrix `v ⊕ v⁻¹` is a
-  product of six square-zero unipotents, so `(uv) ⊕ 1 = (u ⊕ v)(v ⊕ v⁻¹)` has the same value of
-  the matrix extension `φ#Tr` as `u ⊕ v`. Matrix extension is additive on diagonal matrices, so
-  `f(uv) = f(u) + f(v)`.
+* *Infinitesimal invariance.* Write $`x = u^{-1} - 1` and $`y = u - 1`, which are quasi-inverse in
+  both orders. A tangent vector $`(x', y')` to this relation satisfies $`y' + x' + x'y + xy' = 0`.
+  Evaluating $`b\varphi = 0` on $`(z, x, y, \ldots, x, y)` and telescoping the inner faces, which
+  split because adjacent entries are quasi-inverse, gives
+  $`\varphi(z + zx, y, x, \ldots, y) = \varphi(x, y, \ldots, x, z + yz)`. For $`z = x' + x'y` the
+  two entries are $`x'` and $`-y'`, and cyclicity then shows that the derivative
+  $`\sum_k \varphi(\ldots, x' \text{ or } y' \text{ in slot } k, \ldots)` vanishes
+  ({forward}`TauCeti.linearDeriv_eq_zero_of_add_add_mul_eq_zero`).
+* *Polynomial homotopy invariance.* For an invertible polynomial $`u(X)` with coefficients in $`A`,
+  the zero-derivative principle
+  {name}`MultilinearMap.apply_eval_algebraMap_eq_of_linearDeriv_eq_zero` shows that $`f(u(t))` does
+  not depend on the scalar $`t`. The path $`t \mapsto u(1 + tN)` for $`N^2 = 0` then shows
+  $`f(u(1 + N)) = f(u)`.
+* *Multiplicativity.* In $`2 \times 2` matrices over $`A`, the block diagonal matrix
+  $`v \oplus v^{-1}` is a product of six square-zero unipotents, so
+  $`(uv) \oplus 1 = (u \oplus v)(v \oplus v^{-1})` has the same value of the matrix extension
+  $`\varphi \# \operatorname{Tr}` as $`u \oplus v`. Matrix extension is additive on diagonal
+  matrices, so $`f(uv) = f(u) + f(v)`.
 
 ## Main results
 
-* `TauCeti.linearDeriv_eq_zero_of_add_add_mul_eq_zero`: infinitesimal invariance of an odd-degree
-  cyclic cocycle on alternating quasi-inverse tuples.
-* `TauCeti.apply_units_eval_algebraMap_eq`: invariance along polynomial paths of invertibles.
-* `TauCeti.apply_units_mul`: multiplicativity, `f(uv) = f(u) + f(v)`.
-* `TauCeti.cyclicCohomology.oddPairing_map_evalAlgebraMapRingHom_eq`: polynomial homotopy
+* {forward}`TauCeti.linearDeriv_eq_zero_of_add_add_mul_eq_zero`: infinitesimal invariance of an
+  odd-degree cyclic cocycle on alternating quasi-inverse tuples.
+* {forward}`TauCeti.apply_units_eval_algebraMap_eq`: invariance along polynomial paths of
+  invertibles.
+* {forward}`TauCeti.apply_units_mul`: multiplicativity, $`f(uv) = f(u) + f(v)`.
+* {forward}`TauCeti.cyclicCohomology.oddPairing_map_evalAlgebraMapRingHom_eq`: polynomial homotopy
   invariance of the odd pairing.
-* `TauCeti.cyclicCohomology.oddPairing_mul`, `TauCeti.cyclicCohomology.oddPairing_inv` and
-  `TauCeti.cyclicCohomology.oddPairing_conj`: the odd pairing is a homomorphism on invertibles
-  and is invariant under conjugation.
-* `TauCeti.cyclicCohomology.oddPairingHom`: the odd pairing bundled as a homomorphism from the
-  group of invertibles.
-* `TauCeti.cyclicCohomology.oddPairing_eq_zero_of_val_eq_one_add` and
-  `TauCeti.cyclicCohomology.oddPairing_eq_zero_of_val_eq_one_add_single`: the odd pairing
+* {forward}`TauCeti.cyclicCohomology.oddPairing_mul`,
+  {forward}`TauCeti.cyclicCohomology.oddPairing_inv` and
+  {forward}`TauCeti.cyclicCohomology.oddPairing_conj`: the odd pairing is a homomorphism on
+  invertibles and is invariant under conjugation.
+* {forward}`TauCeti.cyclicCohomology.oddPairingHom`: the odd pairing bundled as a homomorphism from
+  the group of invertibles.
+* {forward}`TauCeti.cyclicCohomology.oddPairing_eq_zero_of_val_eq_one_add` and
+  {forward}`TauCeti.cyclicCohomology.oddPairing_eq_zero_of_val_eq_one_add_single`: the odd pairing
   vanishes on square-zero unipotents, in particular on elementary matrices.
-* `TauCeti.cyclicCohomology.oddPairing_eq_zero_of_mem_commutator` and
-  `TauCeti.cyclicCohomology.oddPairing_eq_zero_of_mem_elementarySubgroup`: the odd pairing
+* {forward}`TauCeti.cyclicCohomology.oddPairing_eq_zero_of_mem_commutator` and
+  {forward}`TauCeti.cyclicCohomology.oddPairing_eq_zero_of_mem_elementarySubgroup`: the odd pairing
   vanishes on the commutator subgroup and on the elementary subgroup.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §3.
-* J.-L. Loday, *Cyclic Homology*, §8.3.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §3.
+* J.-L. Loday, _Cyclic Homology_, §8.3.
 -/
 
 public section
@@ -139,8 +147,9 @@ private theorem apply_cons_init (hφ : φ ∈ cyclicCochains R A M (2 * m + 1))
 
 variable [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- Evaluating `bφ = 0` on `(z, x, y, …, x, y)` for quasi-inverse `x` and `y`: the inner faces
-telescope, leaving `φ(z + zx, y, x, …, y) = φ(x, z + yz, x, …, y)`. -/
+/-- Evaluating $`b\varphi = 0` on $`(z, x, y, \ldots, x, y)` for quasi-inverse {lean}`x` and
+{lean}`y`: the inner faces telescope, leaving
+$`\varphi(z + zx, y, x, \ldots, y) = \varphi(x, z + yz, x, \ldots, y)`. -/
 private theorem apply_update_alternating_zero_eq_apply_update_alternating_one
     (hφ : φ ∈ cyclicCochains R A M (2 * m + 1))
     (hbφ : hochschildCoboundary R A M (2 * m + 1) φ = 0) {x y : A} (hxy : y + x + x * y = 0)
@@ -204,10 +213,10 @@ private theorem apply_update_alternating_zero_eq_apply_update_alternating_one
   rw [← hlast, φ.map_update_add, φ.map_update_add, ← sub_eq_zero, ← hb]
   abel
 
-/-- **Infinitesimal invariance on alternating quasi-inverse tuples.** Let `φ` be a cyclic
-cocycle of odd degree `2m + 1`, and let `x` and `y` be quasi-inverse in both orders. If `(x', y')`
-is tangent to this relation, `y' + x' + x'y + xy' = 0`, then the derivative of `φ` at
-`(x, y, …, x, y)` in the direction `(x', y', …, x', y')` vanishes. -/
+/-- *Infinitesimal invariance on alternating quasi-inverse tuples.* Let {lean}`φ` be a cyclic
+cocycle of odd degree $`2m + 1`, and let {lean}`x` and {lean}`y` be quasi-inverse in both orders. If
+$`(x', y')` is tangent to this relation, $`y' + x' + x'y + xy' = 0`, then the derivative of
+{lean}`φ` at $`(x, y, \ldots, x, y)` in the direction $`(x', y', \ldots, x', y')` vanishes. -/
 theorem linearDeriv_eq_zero_of_add_add_mul_eq_zero (hφ : φ ∈ cyclicCochains R A M (2 * m + 1))
     (hbφ : hochschildCoboundary R A M (2 * m + 1) φ = 0) {x y x' y' : A}
     (hxy : y + x + x * y = 0) (hyx : x + y + y * x = 0) (h' : y' + x' + x' * y + x * y' = 0) :
@@ -257,9 +266,10 @@ section Homotopy
 variable {R A M : Type*} [Field R] [CharZero R] [Ring A] [Algebra R A] [AddCommGroup M]
   [Module R M] {m : ℕ} {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (2 * m + 2) ↦ A) M}
 
-/-- **Polynomial homotopy invariance.** Let `φ` be a cyclic cocycle of odd degree `2m + 1` and
-`u` an invertible polynomial with coefficients in `A`. Then
-`φ(u(t)⁻¹ - 1, u(t) - 1, …, u(t)⁻¹ - 1, u(t) - 1)` does not depend on the scalar `t`. -/
+/-- *Polynomial homotopy invariance.* Let {lean}`φ` be a cyclic cocycle of odd degree $`2m + 1` and
+{lean}`u` an invertible polynomial with coefficients in {lean}`A`. Then
+$`\varphi(u(t)^{-1} - 1, u(t) - 1, \ldots, u(t)^{-1} - 1, u(t) - 1)` does not depend on the scalar
+{lean}`t`. -/
 theorem apply_units_eval_algebraMap_eq (hφ : φ ∈ cyclicCochains R A M (2 * m + 1))
     (hbφ : hochschildCoboundary R A M (2 * m + 1) φ = 0) (u : (A[X])ˣ) (s t : R) :
     φ (fun k ↦ if Even (k : ℕ) then (↑u⁻¹ : A[X]).eval (algebraMap R A s) - 1
@@ -297,7 +307,7 @@ theorem apply_units_eval_algebraMap_eq (hφ : φ ∈ cyclicCochains R A M (2 * m
     simp only [sub_mul, mul_sub, mul_one, one_mul]
     abel
 
-/-- Multiplying an invertible on the right by a square-zero unipotent `1 + N` does not change the
+/-- Multiplying an invertible on the right by a square-zero unipotent $`1 + N` does not change the
 value of an odd-degree cyclic cocycle on its alternating tuple. -/
 private theorem apply_units_mul_eq_of_val_eq_one_add
     (hφ : φ ∈ cyclicCochains R A M (2 * m + 1))
@@ -328,8 +338,8 @@ private theorem apply_units_mul_eq_of_val_eq_one_add
   simpa only [mul_inv_rev, Units.val_mul, he, he'] using h
 
 omit [CharZero R] in
-/-- On a block diagonal invertible `a ⊕ b`, the matrix extension of `φ` evaluates on its alternating
-tuple to the sum of the values of `φ` on those of `a` and `b`. -/
+/-- On a block diagonal invertible $`a \oplus b`, the matrix extension of {lean}`φ` evaluates on its
+alternating tuple to the sum of the values of {lean}`φ` on those of {lean}`a` and {lean}`b`. -/
 private theorem matrixCochainExtension_apply_units_blockDiagonal
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (2 * m + 2) ↦ A) M) (a b : Aˣ)
     (D : (Matrix (Fin 2) (Fin 2) A)ˣ) (hD : (D : Matrix (Fin 2) (Fin 2) A) = !![(a : A), 0; 0, b])
@@ -348,8 +358,8 @@ private theorem matrixCochainExtension_apply_units_blockDiagonal
   rw [h, matrixCochainExtension_diagonal, Fin.sum_univ_two]
   rfl
 
-/-- **Multiplicativity.** For a cyclic cocycle `φ` of odd degree `2m + 1`, the value
-`f(u) = φ(u⁻¹ - 1, u - 1, …, u⁻¹ - 1, u - 1)` satisfies `f(uv) = f(u) + f(v)`. -/
+/-- *Multiplicativity.* For a cyclic cocycle {lean}`φ` of odd degree $`2m + 1`, the value
+$`f(u) = \varphi(u^{-1} - 1, u - 1, \ldots, u^{-1} - 1, u - 1)` satisfies $`f(uv) = f(u) + f(v)`. -/
 theorem apply_units_mul (hφ : φ ∈ cyclicCochains R A M (2 * m + 1))
     (hbφ : hochschildCoboundary R A M (2 * m + 1) φ = 0) (u v : Aˣ) :
     φ (fun k ↦ if Even (k : ℕ) then ↑(u * v)⁻¹ - 1 else ↑(u * v) - 1) =
@@ -411,8 +421,8 @@ namespace cyclicCohomology
 
 variable {A M : Type*} [Ring A] [Algebra ℂ A] [AddCommGroup M] [Module ℂ M]
 
-/-- **Polynomial homotopy invariance of the odd pairing.** For an invertible polynomial `u` with
-coefficients in `A`, the odd pairing with `u(t)` does not depend on the scalar `t`. -/
+/-- *Polynomial homotopy invariance of the odd pairing.* For an invertible polynomial {lean}`u` with
+coefficients in {lean}`A`, the odd pairing with $`u(t)` does not depend on the scalar {lean}`t`. -/
 theorem oddPairing_map_evalAlgebraMapRingHom_eq (u : (A[X])ˣ) (s t : ℂ) (m : ℕ) :
     oddPairing (M := M) (Units.map (evalAlgebraMapRingHom A s : A[X] →* A) u) m =
       oddPairing (Units.map (evalAlgebraMapRingHom A t : A[X] →* A) u) m := by
@@ -422,7 +432,8 @@ theorem oddPairing_map_evalAlgebraMapRingHom_eq (u : (A[X])ˣ) (s t : ℂ) (m : 
     Units.coe_map_inv, MonoidHom.coe_ofClass, evalAlgebraMapRingHom_apply]
   rw [apply_units_eval_algebraMap_eq φ.val.property hb u s t]
 
-/-- **Multiplicativity of the odd pairing**: `⟨[uv], [φ]⟩ = ⟨[u], [φ]⟩ + ⟨[v], [φ]⟩`. -/
+/-- *Multiplicativity of the odd pairing*:
+$`\langle[uv], [\varphi]\rangle = \langle[u], [\varphi]\rangle + \langle[v], [\varphi]\rangle`. -/
 @[simp]
 theorem oddPairing_mul (u v : Aˣ) (m : ℕ) :
     oddPairing (M := M) (u * v) m = oddPairing u m + oddPairing v m := by
@@ -440,7 +451,7 @@ theorem oddPairing_inv (u : Aˣ) (m : ℕ) :
   exact (neg_eq_of_add_eq_zero_right h.symm).symm
 
 variable (A M) in
-/-- The odd pairing in degree `2m + 1` as a homomorphism from the group of invertibles to the
+/-- The odd pairing in degree $`2m + 1` as a homomorphism from the group of invertibles to the
 additive group of functionals on cyclic cohomology, written multiplicatively. -/
 def oddPairingHom (m : ℕ) :
     Aˣ →* Multiplicative (cyclicCohomology ℂ A M (2 * m + 1) →ₗ[ℂ] M) where
@@ -460,14 +471,14 @@ theorem mem_ker_oddPairingHom {u : Aˣ} {m : ℕ} :
     u ∈ (oddPairingHom A M m).ker ↔ oddPairing (M := M) u m = 0 := by
   rw [MonoidHom.mem_ker, oddPairingHom_apply, ofAdd_eq_one]
 
-/-- **Conjugation invariance of the odd pairing.** Conjugating an invertible by another invertible
+/-- *Conjugation invariance of the odd pairing.* Conjugating an invertible by another invertible
 does not change its odd pairing with cyclic cohomology. -/
 theorem oddPairing_conj (g u : Aˣ) (m : ℕ) :
     oddPairing (M := M) (g * u * g⁻¹) m = oddPairing u m := by
   rw [oddPairing_mul, oddPairing_mul, oddPairing_inv]
   abel
 
-/-- The odd pairing vanishes on a square-zero unipotent `1 + N`. -/
+/-- The odd pairing vanishes on a square-zero unipotent $`1 + N`. -/
 theorem oddPairing_eq_zero_of_val_eq_one_add (e : Aˣ) {N : A} (he : (e : A) = 1 + N)
     (hN : N * N = 0) (m : ℕ) : oddPairing (M := M) e m = 0 := by
   ext φ
@@ -477,8 +488,8 @@ theorem oddPairing_eq_zero_of_val_eq_one_add (e : Aˣ) {N : A} (he : (e : A) = 1
   simp only [LinearMap.coe_comp, Function.comp_apply, oddPairing_mk, h, LinearMap.zero_apply]
   simp [← Pi.zero_def]
 
-/-- **Vanishing of the odd pairing on elementary matrices**: the odd pairing of an invertible
-matrix `1 + c Eᵢⱼ` with `i ≠ j` vanishes. -/
+/-- *Vanishing of the odd pairing on elementary matrices*: the odd pairing of an invertible
+matrix $`1 + c E_{ij}` with $`i \ne j` vanishes. -/
 theorem oddPairing_eq_zero_of_val_eq_one_add_single {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : (Matrix ι ι A)ˣ) {i j : ι} (hij : i ≠ j) {c : A}
     (he : (e : Matrix ι ι A) = 1 + Matrix.single i j c) (m : ℕ) :
@@ -491,8 +502,8 @@ theorem oddPairing_eq_zero_of_mem_commutator {u : Aˣ} (hu : u ∈ commutator A�
     oddPairing (M := M) u m = 0 :=
   mem_ker_oddPairingHom.1 (Group.Abelianization.commutator_le_ker _ hu)
 
-/-- **Vanishing of the odd pairing on the elementary subgroup**: the odd pairing of an invertible
-matrix generated by elementary matrices `1 + c Eᵢⱼ` vanishes. -/
+/-- *Vanishing of the odd pairing on the elementary subgroup*: the odd pairing of an invertible
+matrix generated by elementary matrices $`1 + c E_{ij}` vanishes. -/
 theorem oddPairing_eq_zero_of_mem_elementarySubgroup {ι : Type*} [Fintype ι] [DecidableEq ι]
     {u : GL ι A} (hu : u ∈ elementarySubgroup ι A) (m : ℕ) : oddPairing (M := M) u m = 0 :=
   mem_ker_oddPairingHom.1 (elementarySubgroup_le_iff.2 (fun _ _ hij c ↦

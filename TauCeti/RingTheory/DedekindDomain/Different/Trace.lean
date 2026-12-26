@@ -7,40 +7,45 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.Different.Basic
 import TauCeti.RingTheory.IntegralClosure.IntegralRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of the powers of a prime, through the different
 
-Let `B` be a Dedekind domain, module-finite over a Dedekind domain `A` with `Frac B / Frac A`
-separable, and let `P` be a nonzero prime of `B` which is the only prime above an ideal `p` of
-`A`, so that `p · B = P ^ e`. Write `d` for the multiplicity of `P` in the different ideal
-`𝔡(B/A)`. The trace dual of `B` is `𝔡⁻¹`, so the integral trace carries `P ^ m` into `p ^ r`
-exactly when `P ^ m` lies in the fractional ideal `p ^ r 𝔡⁻¹`. Its `P`-adic valuation is
-`e r - d`, and its valuation at every other prime of `B` is nonpositive, since `P` is the only
-prime above `p`; so the condition is exactly `e r ≤ m + d`. When `A` is a discrete valuation
-ring with maximal ideal `p`, every ideal of `A` is a power of `p` and the criterion determines the
-image completely:
+Let $`B` be a Dedekind domain, module-finite over a Dedekind domain $`A` with
+$`\operatorname{Frac} B / \operatorname{Frac} A` separable, and let $`P` be a nonzero prime of $`B`
+which is the only prime above an ideal $`p` of $`A`, so that $`p \cdot B = P^e`. Write $`d` for the
+multiplicity of $`P` in the different ideal $`\mathfrak{d}(B/A)`. The trace dual of $`B` is
+$`\mathfrak{d}^{-1}`, so the integral trace carries $`P^m` into $`p^r` exactly when $`P^m` lies in
+the fractional ideal $`p^r \mathfrak{d}^{-1}`. Its $`P`-adic valuation is $`e r - d`, and its
+valuation at every other prime of $`B` is nonpositive, since $`P` is the only prime above $`p`; so
+the condition is exactly $`e r \le m + d`. When $`A` is a discrete valuation ring with maximal ideal
+$`p`, every ideal of $`A` is a power of $`p` and the criterion determines the image completely:
 
-`Tr(P ^ m) = p ^ ((m + d) / e)`,
+$`\operatorname{Tr}(P^m) = p^{(m + d) / e}`,
 
-with the division of natural numbers. This is the trace side of the theory of the different, in
-the form used to compute the norm on the unit filtration of an extension of local fields: the
-expansion `N(1 + x) = 1 + Tr(x) + ⋯ + N(x)` has trace terms whose valuations the formula reads
-off (Serre, *Local Fields*, Chapter V, §3).
+with the division of natural numbers. This is the trace side of the theory of the different, in the
+form used to compute the norm on the unit filtration of an extension of local fields: the expansion
+$`N(1 + x) = 1 + \operatorname{Tr}(x) + \cdots + N(x)` has trace terms whose valuations the formula
+reads off (Serre, _Local Fields_, Chapter V, §3).
 
-The proof rests on the trace criterion `TauCeti.dvd_differentIdeal_iff_forall_intTrace_mem`,
-applied to the factorization `P ^ (e r - m) * P ^ m = p ^ r · B` when `m ≤ e r`; when `m > e r`
-the inclusion `Tr(P ^ m) ⊆ Tr(p ^ r · B) ⊆ p ^ r` holds for free.
+The proof rests on the trace criterion {name}`TauCeti.dvd_differentIdeal_iff_forall_intTrace_mem`,
+applied to the factorization $`P^{e r - m} \cdot P^m = p^r \cdot B` when $`m \le e r`; when
+$`m > e r` the inclusion
+$`\operatorname{Tr}(P^m) \subseteq \operatorname{Tr}(p^r \cdot B) \subseteq p^r` holds for free.
 
 ## Main results
 
-* `TauCeti.map_intTrace_pow_le_pow_iff`: `Tr(P ^ m) ⊆ p ^ r ↔ e r ≤ m + d`.
-* `TauCeti.map_intTrace_pow_eq_maximalIdeal_pow`: for `A` a discrete valuation ring,
-  `Tr(P ^ m) = 𝓂_A ^ ((m + d) / e)`.
+* {forward}`TauCeti.map_intTrace_pow_le_pow_iff`:
+  $`\operatorname{Tr}(P^m) \subseteq p^r \leftrightarrow e r \le m + d`.
+* {forward}`TauCeti.map_intTrace_pow_eq_maximalIdeal_pow`: for $`A` a discrete valuation ring,
+  $`\operatorname{Tr}(P^m) = \mathcal{m}_A^{(m + d) / e}`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III (the different) and Chapter V, §3.
+* J.-P. Serre, _Local Fields_, Chapter III (the different) and Chapter V, §3.
 -/
 
 public section
@@ -61,9 +66,10 @@ variable [IsDedekindDomain A] [IsDedekindDomain B] [Module.IsTorsionFree A B] [M
 variable [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
 variable {p : Ideal A} {P : Ideal B} [P.IsPrime] {e : ℕ}
 
-/-- **The trace of a power of the prime above `p`.** If `p · B = P ^ e` for an ideal `p` of `A`
-and a nonzero prime `P` of `B`, the integral trace carries `P ^ m` into `p ^ r` exactly when
-`e * r ≤ m + d`, where `d` is the multiplicity of `P` in the different ideal. -/
+/-- *The trace of a power of the prime above {lean}`p`.* If $`p \cdot B = P^e` for an ideal
+{lean}`p` of {lean}`A` and a nonzero prime {lean}`P` of {lean}`B`, the integral trace carries $`P^m`
+into $`p^r` exactly when $`e \cdot r \le m + d`, where $`d` is the multiplicity of {lean}`P` in the
+different ideal. -/
 theorem map_intTrace_pow_le_pow_iff (hP : P ≠ ⊥) (hPe : p.map (algebraMap A B) = P ^ e)
     (m r : ℕ) :
     ((P ^ m).restrictScalars A).map (Algebra.intTrace A B) ≤ p ^ r ↔
@@ -94,11 +100,11 @@ variable [IsDomain A] [IsDiscreteValuationRing A] [IsDedekindDomain B] [Module.I
   [Module.Finite A B] [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
 variable {P : Ideal B} [P.IsPrime] {e : ℕ}
 
-/-- **The trace of a power of the prime above the maximal ideal of a discrete valuation ring.**
-If `A` is a discrete valuation ring with maximal ideal `𝓂_A` and `𝓂_A · B = P ^ e` for a nonzero
-prime `P` of `B`, the image of `P ^ m` under the integral trace is `𝓂_A ^ ((m + d) / e)`, where
-`d` is the multiplicity of `P` in the different ideal and the division is that of natural
-numbers. -/
+/-- *The trace of a power of the prime above the maximal ideal of a discrete valuation ring.* If
+{lean}`A` is a discrete valuation ring with maximal ideal $`\mathcal{m}_A` and
+$`\mathcal{m}_A \cdot B = P^e` for a nonzero prime {lean}`P` of {lean}`B`, the image of $`P^m` under
+the integral trace is $`\mathcal{m}_A^{(m + d) / e}`, where $`d` is the multiplicity of {lean}`P` in
+the different ideal and the division is that of natural numbers. -/
 theorem map_intTrace_pow_eq_maximalIdeal_pow (hP : P ≠ ⊥)
     (hPe : (maximalIdeal A).map (algebraMap A B) = P ^ e) (m : ℕ) :
     ((P ^ m).restrictScalars A).map (Algebra.intTrace A B) =

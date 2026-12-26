@@ -8,40 +8,44 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import TauCeti.Combinatorics.Enumerative.InvolutionTransversal
 public import TauCeti.RingTheory.UniqueFactorizationDomain.SubsetProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring a product of conjugate primes in a Dedekind domain
 
-Let `R` be a Dedekind domain carrying a ring endomorphism `σ`, and let `S` be a finite set of
-nonzero primes of `R` on which `σ` acts involutively. This file characterizes the ideals `A` with
-`A * σ A = ∏ p ∈ S, p` as exactly the products over the transversals of `σ` on `S`. When `σ`
-additionally has no fixed points on `S`, so that `S` splits into conjugate pairs `{p, σ p}`, it
-also proves that there are exactly `2 ^ (#S / 2)` such ideals, one for each choice of a prime from
-each conjugate pair. Fixed-point-freeness is needed only for this count.
+Let $`R` be a Dedekind domain carrying a ring endomorphism $`\sigma`, and let $`S` be a finite set
+of nonzero primes of $`R` on which $`\sigma` acts involutively. This file characterizes the ideals
+$`A` with $`A \cdot \sigma(A) = \prod_{p \in S} p` as exactly the products over the transversals of
+$`\sigma` on $`S`. When $`\sigma` additionally has no fixed points on $`S`, so that $`S` splits into
+conjugate pairs $`\{p, \sigma(p)\}`, it also proves that there are exactly $`2^{\#S / 2}` such
+ideals, one for each choice of a prime from each conjugate pair. Fixed-point-freeness is needed only
+for this count.
 
 The count is what makes such factorizations a source of many ideals with a prescribed conjugate
-product: taking `S` to be a set of primes above rational primes that split into conjugate pairs,
-the theorem produces exactly `2 ^ (#S / 2)` ideals `A` with `A · σA` the prescribed ideal. The
-argument is the interplay of two facts: a divisor of a product of distinct primes is the product
-of a subset of them (`TauCeti.dvd_finset_prod_iff_of_prime`), and the
-transversals of a fixed-point-free involution are counted by
-`TauCeti.ncard_setOf_isInvolutionTransversal`.
+product: taking $`S` to be a set of primes above rational primes that split into conjugate pairs,
+the theorem produces exactly $`2^{\#S / 2}` ideals $`A` with $`A \cdot \sigma(A)` the prescribed
+ideal. The argument is the interplay of two facts: a divisor of a product of distinct primes is the
+product of a subset of them ({name}`TauCeti.dvd_finset_prod_iff_of_prime`), and the transversals of
+a fixed-point-free involution are counted by {name}`TauCeti.ncard_setOf_isInvolutionTransversal`.
 
 ## References
 
-The existence half of the count is `exists_transversal_family` in the formalization
-[kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), written for
-Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture, where it is stated as
-the lower bound `2 ^ (#S / 2) ≤ #G` for a family `G` of such ideals. The induction on `S` that
-strips off one conjugate pair at a time is taken from there; it is carried out here on the
-transversals rather than on the ideals, which turns the bound into the exact count and separates
-the combinatorics from the arithmetic.
+The existence half of the count is
+{name (scope := "TauCeti.NumberTheory.DedekindDomain.Transversal")}`TauCeti.exists_transversal_family`
+in the formalization [kim-em/erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance),
+written for Alpöge's disproof of the uniform-constant Erdős unit-distance conjecture, where it is
+stated as the lower bound $`2^{\#S / 2} \le \#G` for a family $`G` of such ideals. The induction on
+$`S` that strips off one conjugate pair at a time is taken from there; it is carried out here on the
+transversals rather than on the ideals, which turns the bound into the exact count and separates the
+combinatorics from the arithmetic.
 
 ## Main results
 
-* `TauCeti.mul_map_eq_prod_iff`: `A * σ A = ∏ p ∈ S, p` exactly when `A` is the product over a
-  transversal of `σ` on `S`.
-* `TauCeti.ncard_setOf_mul_map_eq_prod`: there are exactly `2 ^ (#S / 2)` such `A`.
+* {forward}`TauCeti.mul_map_eq_prod_iff`: $`A \cdot \sigma(A) = \prod_{p \in S} p` exactly when $`A`
+  is the product over a transversal of $`\sigma` on $`S`.
+* {forward}`TauCeti.ncard_setOf_mul_map_eq_prod`: there are exactly $`2^{\#S / 2}` such $`A`.
 -/
 
 public section
@@ -52,9 +56,10 @@ open UniqueFactorizationMonoid
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {σ : R →+* R} {S : Finset (Ideal R)}
 
-/-- **The conjugate factorizations of a product of paired primes.** If a ring endomorphism `σ`
-acts involutively on a finite set `S` of nonzero primes, then the ideals `A` with
-`A * σ A = ∏ p ∈ S, p` are exactly the products over the transversals of `σ` on `S`. -/
+/-- *The conjugate factorizations of a product of paired primes.* If a ring endomorphism {lean}`σ`
+acts involutively on a finite set {lean}`S` of nonzero primes, then the ideals {lean}`A` with
+$`A \cdot \sigma(A) = \prod_{p \in S} p` are exactly the products over the transversals of {lean}`σ`
+on {lean}`S`. -/
 theorem mul_map_eq_prod_iff (hprime : ∀ p ∈ S, p.IsPrime) (hbot : ∀ p ∈ S, p ≠ ⊥)
     (hmaps : ∀ p ∈ S, Ideal.map σ p ∈ S) (hinvol : ∀ p ∈ S, Ideal.map σ (Ideal.map σ p) = p)
     {A : Ideal R} :
@@ -106,10 +111,10 @@ theorem mul_map_eq_prod_iff (hprime : ∀ p ∈ S, p.IsPrime) (hbot : ∀ p ∈ 
     rw [hmapprod]
     exact hT.prod_mul_prod_comp (fun p => p) hmaps hinvol
 
-/-- **The conjugate factorization count.** If a ring endomorphism `σ` acts involutively and
-without fixed points on a finite set `S` of nonzero primes, then there are exactly `2 ^ (#S / 2)`
-factorizations `A * σ A = ∏ p ∈ S, p`, one for each choice of a prime from each conjugate
-pair. -/
+/-- *The conjugate factorization count.* If a ring endomorphism {lean}`σ` acts involutively and
+without fixed points on a finite set {lean}`S` of nonzero primes, then there are exactly
+$`2^{\#S / 2}` factorizations $`A \cdot \sigma(A) = \prod_{p \in S} p`, one for each choice of a
+prime from each conjugate pair. -/
 theorem ncard_setOf_mul_map_eq_prod (hprime : ∀ p ∈ S, p.IsPrime) (hbot : ∀ p ∈ S, p ≠ ⊥)
     (hmaps : ∀ p ∈ S, Ideal.map σ p ∈ S) (hinvol : ∀ p ∈ S, Ideal.map σ (Ideal.map σ p) = p)
     (hfree : ∀ p ∈ S, Ideal.map σ p ≠ p) :

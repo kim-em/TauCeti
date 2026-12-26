@@ -14,68 +14,90 @@ import TauCeti.RingTheory.Dagger.SupSeminorm
 import TauCeti.RingTheory.Dagger.WeakCompletion.FaithfullyFlat
 import TauCeti.RingTheory.Flat.TensorProduct
 import TauCeti.Topology.Algebra.Ring.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generic fibre of a weak completion
 
-Let `K` be a complete ultrametric field with valuation ring `K°`, let `π ∈ K°` satisfy
-`0 < ‖π‖ < 1`, and let `S` be a finitely generated `K°`-algebra with Monsky–Washnitzer weak
-completion `S†`. The *generic fibre* of `S†` is the `K`-algebra
+Let $`K` be a complete ultrametric field with valuation ring $`K^{\circ}`, let $`\pi \in K^{\circ}`
+satisfy $`0 < \|\pi\| < 1`, and let $`S` be a finitely generated $`K^{\circ}`-algebra with
+Monsky–Washnitzer weak completion $`S^{\dagger}`. The _generic fibre_ of $`S^{\dagger}` is the
+$`K`-algebra
 
-```text
+```
 A† = K ⊗[K°] S†.
 ```
 
-For a smooth `K°`-algebra `S`, the de Rham cohomology of `A†` is the Monsky–Washnitzer cohomology
-of the reduction of `S`; this file supplies the dagger-algebra structure of `A†` that such a
-comparison is built on.
+For a smooth $`K^{\circ}`-algebra $`S`, the de Rham cohomology of $`A^{\dagger}` is the
+Monsky–Washnitzer cohomology of the reduction of $`S`; this file supplies the dagger-algebra
+structure of $`A^{\dagger}` that such a comparison is built on.
 
-For a finite family `x : σ → S`, base change of integral evaluation `K°⟨X_σ⟩† → S†`
-(`evalIntWashnitzerAlgebra`) along `K° → K`, read through `K ⊗[K°] K°⟨X_σ⟩† ≃ K⟨X_σ⟩†`
-(`intWashnitzerAlgebra.scalarExtensionEquiv`), gives evaluation `K⟨X_σ⟩† → A†`
-(`evalWashnitzerAlgebra`). Since `K = K°[π⁻¹]` is flat over `K°`, its kernel is the extension of
-the integral kernel for every such `x` (`ker_evalWashnitzerAlgebra`). When `x` generates `S` with
-relation ideal `I = ker (O[X_σ] → S)`, evaluation is surjective, so `A†` is a dagger algebra
-(`isDaggerAlgebra_genericFiber`). When `K°` is moreover noetherian (for instance when `K` is
-discretely valued) the integral kernel is `I · K°⟨X_σ⟩†` (`ker_evalIntWashnitzerAlgebra`), so
+For a finite family $`x : \sigma \to S`, base change of integral evaluation
+$`K^{\circ}\langle X_{\sigma}\rangle^{\dagger} \to S^{\dagger}`
+({name (full := TauCeti.Dagger.weakCompletion.evalIntWashnitzerAlgebra)}`evalIntWashnitzerAlgebra`)
+along $`K^{\circ} \to K`, read through
+$`K \otimes_{K^{\circ}} K^{\circ}\langle X_{\sigma}\rangle^{\dagger} \simeq K\langle X_{\sigma}\rangle^{\dagger}`
+({name (full := TauCeti.Dagger.intWashnitzerAlgebra.scalarExtensionEquiv)}`intWashnitzerAlgebra.scalarExtensionEquiv`),
+gives evaluation $`K\langle X_{\sigma}\rangle^{\dagger} \to A^{\dagger}`
+({forward (full := TauCeti.Dagger.weakCompletion.evalWashnitzerAlgebra)}`evalWashnitzerAlgebra`).
+Since $`K = K^{\circ}[\pi^{-1}]` is flat over $`K^{\circ}`, its kernel is the extension of the
+integral kernel for every such $`x`
+({forward (full := TauCeti.Dagger.weakCompletion.ker_evalWashnitzerAlgebra)}`ker_evalWashnitzerAlgebra`).
+When $`x` generates $`S` with relation ideal $`I = \ker (O[X_{\sigma}] \to S)`, evaluation is
+surjective, so $`A^{\dagger}` is a dagger algebra
+({forward (full := TauCeti.Dagger.weakCompletion.isDaggerAlgebra_genericFiber)}`isDaggerAlgebra_genericFiber`).
+When $`K^{\circ}` is moreover noetherian (for instance when $`K` is discretely valued) the integral
+kernel is $`I \cdot K^{\circ}\langle X_{\sigma}\rangle^{\dagger}`
+({name (full := TauCeti.Dagger.weakCompletion.ker_evalIntWashnitzerAlgebra)}`ker_evalIntWashnitzerAlgebra`),
+so
 
-```text
+```
 A† ≃ K⟨X_σ⟩† ⧸ I · K⟨X_σ⟩†   and   Â† ≃ K⟨X_σ⟩ ⧸ I · K⟨X_σ⟩,
 ```
 
-the second for the affinoid completion (`genericFiberPresentationAlgEquiv`,
-`genericFiberCompletionContinuousAlgEquiv`). Elements of `S†` have supremum seminorm at most
-one in `A†` (`supSeminorm_one_tmul_le_one`), and `S† → A†` is injective when `K°` is noetherian
-and `S` is flat over `K°` (`includeRight_injective_of_flat`).
+the second for the affinoid completion
+({forward (full := TauCeti.Dagger.weakCompletion.genericFiberPresentationAlgEquiv)}`genericFiberPresentationAlgEquiv`,
+{forward (full := TauCeti.Dagger.weakCompletion.genericFiberCompletionContinuousAlgEquiv)}`genericFiberCompletionContinuousAlgEquiv`).
+Elements of $`S^{\dagger}` have supremum seminorm at most one in $`A^{\dagger}`
+({forward (full := TauCeti.Dagger.weakCompletion.supSeminorm_one_tmul_le_one)}`supSeminorm_one_tmul_le_one`),
+and $`S^{\dagger} \to A^{\dagger}` is injective when $`K^{\circ}` is noetherian and $`S` is flat
+over $`K^{\circ}`
+({forward (full := TauCeti.Dagger.weakCompletion.includeRight_injective_of_flat)}`includeRight_injective_of_flat`).
 
 ## Main definitions
 
-* `TauCeti.Dagger.weakCompletion.genericFiber K π S`: the generic fibre `K ⊗[O] S†`.
-* `TauCeti.Dagger.weakCompletion.evalWashnitzerAlgebra`: evaluation `K⟨X_σ⟩† →ₐ[K] K ⊗[K°] S†`
-  of overconvergent series at a finite family of elements of `S`.
-* `TauCeti.Dagger.weakCompletion.genericFiberPresentationAlgEquiv`: the presentation
-  `K⟨X_σ⟩† ⧸ I · K⟨X_σ⟩† ≃ₐ[K] K ⊗[K°] S†`.
-* `TauCeti.Dagger.weakCompletion.genericFiberCompletionContinuousAlgEquiv`: the completion of
-  the generic fibre is `K⟨X_σ⟩ ⧸ I · K⟨X_σ⟩`.
+* {forward}`TauCeti.Dagger.weakCompletion.genericFiber` of $`K`, $`\pi` and $`S`: the generic
+  fibre $`K \otimes_{O} S^{\dagger}`.
+* {forward}`TauCeti.Dagger.weakCompletion.evalWashnitzerAlgebra`: evaluation a $`K`-algebra
+  homomorphism $`K\langle X_{\sigma}\rangle^{\dagger} \to K \otimes_{K^{\circ}} S^{\dagger}` of
+  overconvergent series at a finite family of elements of $`S`.
+* {forward}`TauCeti.Dagger.weakCompletion.genericFiberPresentationAlgEquiv`: the presentation, a
+  $`K`-algebra isomorphism
+  $`K\langle X_{\sigma}\rangle^{\dagger} / I \cdot K\langle X_{\sigma}\rangle^{\dagger} \simeq_{K} K \otimes_{K^{\circ}} S^{\dagger}`.
+* {forward}`TauCeti.Dagger.weakCompletion.genericFiberCompletionContinuousAlgEquiv`: the completion
+  of the generic fibre is $`K\langle X_{\sigma}\rangle / I \cdot K\langle X_{\sigma}\rangle`.
 
 ## Main results
 
-* `TauCeti.Dagger.weakCompletion.evalWashnitzerAlgebra_surjective`: evaluation at generators is
-  surjective.
-* `TauCeti.Dagger.weakCompletion.ker_evalWashnitzerAlgebra`: at any finite family, the kernel of
-  evaluation is generated by the kernel of integral evaluation.
-* `TauCeti.Dagger.weakCompletion.isDaggerAlgebra_genericFiber`: the generic fibre of a weak
+* {forward}`TauCeti.Dagger.weakCompletion.evalWashnitzerAlgebra_surjective`: evaluation at
+  generators is surjective.
+* {forward}`TauCeti.Dagger.weakCompletion.ker_evalWashnitzerAlgebra`: at any finite family, the
+  kernel of evaluation is generated by the kernel of integral evaluation.
+* {forward}`TauCeti.Dagger.weakCompletion.isDaggerAlgebra_genericFiber`: the generic fibre of a weak
   completion is a dagger algebra.
-* `TauCeti.Dagger.weakCompletion.supSeminorm_one_tmul_le_one`: the image of `S†` lies in the unit
-  ball of the supremum seminorm.
-* `TauCeti.Dagger.weakCompletion.includeRight_injective_of_flat`: for `K°` noetherian and `S` flat
-  over `K°`, the map `S† → K ⊗[K°] S†` is injective.
+* {forward}`TauCeti.Dagger.weakCompletion.supSeminorm_one_tmul_le_one`: the image of $`S^{\dagger}`
+  lies in the unit ball of the supremum seminorm.
+* {forward}`TauCeti.Dagger.weakCompletion.includeRight_injective_of_flat`: for $`K^{\circ}`
+  noetherian and $`S` flat over $`K^{\circ}`, the map
+  $`S^{\dagger} \to K \otimes_{K^{\circ}} S^{\dagger}` is injective.
 
 ## References
 
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23 (1986),
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23 (1986),
   §2, (2.1)–(2.2).
-* E. Grosse-Klönne, *Finiteness of de Rham cohomology in rigid analysis*, Duke Math. J. 113
+* E. Grosse-Klönne, _Finiteness of de Rham cohomology in rigid analysis_, Duke Math. J. 113
   (2002), Introduction.
 -/
 
@@ -91,9 +113,10 @@ section General
 variable {O : Type*} [CommRing O] (K : Type*) [CommRing K] [Algebra O K] (π : O)
   (S : Type*) [CommRing S] [Algebra O S] [Algebra.FiniteType O S]
 
-/-- The **generic fibre** `A† = K ⊗[O] S†` of the weak completion of a finitely generated
-`O`-algebra `S`. For `O` the valuation ring of a complete ultrametric field `K` and
-`0 < ‖π‖ < 1`, it is a `K`-dagger algebra (`isDaggerAlgebra_genericFiber`). -/
+/-- The *generic fibre* $`A^{\dagger} = K \otimes_{O} S^{\dagger}` of the weak completion of a
+finitely generated {lean}`O`-algebra {lean}`S`. For {lean}`O` the valuation ring of a complete
+ultrametric field {lean}`K` and $`0 < \|\pi\| < 1`, it is a {lean}`K`-dagger algebra
+({forward}`isDaggerAlgebra_genericFiber`). -/
 abbrev genericFiber : Type _ :=
   K ⊗[O] weakCompletion π S
 
@@ -110,16 +133,18 @@ local notation "T " α:max => IsRestricted.subring (R := K) (fun _ : α ↦ (1 :
 local notation "W " α:max => washnitzerAlgebra α K
 local notation "W° " α:max => intWashnitzerAlgebra α K
 
-/-- Evaluation of overconvergent series at a finite family `x` of elements of `S`, with values in
-the generic fibre `K ⊗[K°] S†`: the base change to `K` of `evalIntWashnitzerAlgebra`, read through
-`K ⊗[K°] K°⟨X_σ⟩† ≃ K⟨X_σ⟩†`. -/
+/-- Evaluation of overconvergent series at a finite family {lean}`x` of elements of {lean}`S`, with
+values in the generic fibre $`K \otimes_{K^{\circ}} S^{\dagger}`: the base change to {lean}`K` of
+{name}`evalIntWashnitzerAlgebra`, read through
+$`K \otimes_{K^{\circ}} K^{\circ}\langle X_{\sigma}\rangle^{\dagger} \simeq K\langle X_{\sigma}\rangle^{\dagger}`.
+-/
 noncomputable def evalWashnitzerAlgebra {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1)
     (x : σ → S) : washnitzerAlgebra σ K →ₐ[K] genericFiber K π S :=
   (Algebra.TensorProduct.lTensor (S := K) K (evalIntWashnitzerAlgebra hπ hπ1 x)).comp
     (intWashnitzerAlgebra.scalarExtensionEquiv σ K).symm.toAlgHom
 
 /-- On integral overconvergent series, evaluation in the generic fibre is integral evaluation
-followed by `z ↦ 1 ⊗ z`. -/
+followed by $`z \mapsto 1 \otimes z`. -/
 @[simp]
 theorem evalWashnitzerAlgebra_toWashnitzerAlgebra {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1)
     (x : σ → S) (g : intWashnitzerAlgebra σ K) :
@@ -127,7 +152,7 @@ theorem evalWashnitzerAlgebra_toWashnitzerAlgebra {π : O} (hπ : π ≠ 0) (hπ
       1 ⊗ₜ evalIntWashnitzerAlgebra hπ hπ1 x g := by
   simp [evalWashnitzerAlgebra]
 
-/-- Evaluation in the generic fibre sends the variable `Xᵢ` to `1 ⊗ xᵢ`. -/
+/-- Evaluation in the generic fibre sends the variable $`X_i` to $`1 \otimes x_i`. -/
 @[simp]
 theorem evalWashnitzerAlgebra_X {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) (x : σ → S)
     (i : σ) :
@@ -137,8 +162,10 @@ theorem evalWashnitzerAlgebra_X {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖
     Subtype.ext (by simp)
   simp [hX]
 
-/-- Evaluation in the generic fibre is the `K°`-linear base change `lTensor K` of integral
-evaluation, applied after `K⟨X_σ⟩† ≃ K ⊗[K°] K°⟨X_σ⟩†`. -/
+/-- Evaluation in the generic fibre is the $`K^{\circ}`-linear base change
+$`\operatorname{lTensor}(K)` of integral evaluation, applied after
+$`K\langle X_{\sigma}\rangle^{\dagger} \simeq K \otimes_{K^{\circ}} K^{\circ}\langle X_{\sigma}\rangle^{\dagger}`.
+-/
 theorem evalWashnitzerAlgebra_apply_eq_lTensor {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1)
     (x : σ → S) (f : washnitzerAlgebra σ K) :
     evalWashnitzerAlgebra hπ hπ1 x f =
@@ -150,7 +177,7 @@ theorem evalWashnitzerAlgebra_apply_eq_lTensor {π : O} (hπ : π ≠ 0) (hπ1 :
   | tmul a b => simp [evalWashnitzerAlgebra, TensorProduct.smul_tmul']
   | add a b ha hb => simp only [map_add, ha, hb]
 
-/-- Evaluation in the generic fibre at a generating family of `S` is surjective. -/
+/-- Evaluation in the generic fibre at a generating family of {lean}`S` is surjective. -/
 theorem evalWashnitzerAlgebra_surjective {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1)
     (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤) :
     Function.Surjective (evalWashnitzerAlgebra hπ hπ1 x) := by
@@ -158,9 +185,11 @@ theorem evalWashnitzerAlgebra_surjective {π : O} (hπ : π ≠ 0) (hπ1 : ‖(�
   exact (LinearMap.lTensor_surjective K (evalIntWashnitzerAlgebra_surjective hπ hπ1 x hx)).comp
     (intWashnitzerAlgebra.scalarExtensionEquiv σ K).symm.surjective
 
-/-- **The kernel of generic-fibre evaluation.** At any finite family `x` of elements of `S`, the
-kernel of `K⟨X_σ⟩† → K ⊗[K°] S†` is generated by the kernel of integral evaluation
-`K°⟨X_σ⟩† → S†`, since `K` is flat over `K°`. -/
+/-- *The kernel of generic-fibre evaluation.* At any finite family {lean}`x` of elements of
+{lean}`S`, the kernel of
+$`K\langle X_{\sigma}\rangle^{\dagger} \to K \otimes_{K^{\circ}} S^{\dagger}` is generated by the
+kernel of integral evaluation $`K^{\circ}\langle X_{\sigma}\rangle^{\dagger} \to S^{\dagger}`, since
+{lean}`K` is flat over $`K^{\circ}`. -/
 theorem ker_evalWashnitzerAlgebra {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) :
     RingHom.ker (evalWashnitzerAlgebra hπ hπ1 x : W σ →+* genericFiber K π S) =
       (RingHom.ker (evalIntWashnitzerAlgebra hπ hπ1 x : W° σ →+* weakCompletion π S)).map
@@ -190,8 +219,10 @@ theorem ker_evalWashnitzerAlgebra {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)�
     Algebra.TensorProduct.lTensor_ker_of_flat (evalIntWashnitzerAlgebra hπ hπ1 x)]
   exact (Ideal.map_map _ _).trans (congrArg (Ideal.map · _) he)
 
-/-- Over a noetherian valuation ring `K°`, the kernel of `K⟨X_σ⟩† ↠ K ⊗[K°] S†` at a generating
-family `x` is `I · K⟨X_σ⟩†`, for `I` the ideal of polynomial relations among the `xᵢ`. -/
+/-- Over a noetherian valuation ring $`K^{\circ}`, the kernel of
+$`K\langle X_{\sigma}\rangle^{\dagger} \twoheadrightarrow K \otimes_{K^{\circ}} S^{\dagger}` at a
+generating family {lean}`x` is $`I \cdot K\langle X_{\sigma}\rangle^{\dagger}`, for $`I` the ideal
+of polynomial relations among the $`x_i`. -/
 theorem ker_evalWashnitzerAlgebra_eq_map_ker_aeval [IsNoetherianRing O] {π : O} (hπ : π ≠ 0)
     (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤) :
     RingHom.ker (evalWashnitzerAlgebra hπ hπ1 x : W σ →+* genericFiber K π S) =
@@ -201,9 +232,10 @@ theorem ker_evalWashnitzerAlgebra_eq_map_ker_aeval [IsNoetherianRing O] {π : O}
   rw [ker_evalWashnitzerAlgebra hπ hπ1 x, ker_evalIntWashnitzerAlgebra hπ hπ1 x hx]
 
 variable (K S) in
-/-- **The generic fibre of a weak completion is a dagger algebra.** For `π ∈ K°` with
-`0 < ‖π‖ < 1` and a finitely generated `K°`-algebra `S`, `K ⊗[K°] S†` is a quotient of a
-Monsky–Washnitzer algebra in finitely many variables. -/
+/-- *The generic fibre of a weak completion is a dagger algebra.* For $`\pi \in K^{\circ}` with
+$`0 < \|\pi\| < 1` and a finitely generated $`K^{\circ}`-algebra {lean}`S`,
+$`K \otimes_{K^{\circ}} S^{\dagger}` is a quotient of a Monsky–Washnitzer algebra in finitely many
+variables. -/
 theorem isDaggerAlgebra_genericFiber {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) :
     IsDaggerAlgebra K (genericFiber K π S) := by
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := O) (A := S)
@@ -212,9 +244,11 @@ theorem isDaggerAlgebra_genericFiber {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : 
   exact IsDaggerAlgebra.of_surjective_washnitzerAlgebra _
     (evalWashnitzerAlgebra_surjective hπ hπ1 _ hx)
 
-/-- **Presentation of the generic fibre.** Over a noetherian valuation ring `K°`, a finite
-generating family `x` of `S` with relation ideal `I = ker (aeval x)` presents the generic fibre as
-`K⟨X_σ⟩† ⧸ I · K⟨X_σ⟩† ≃ₐ[K] K ⊗[K°] S†`, sending `Xᵢ` to `1 ⊗ xᵢ`. -/
+/-- *Presentation of the generic fibre.* Over a noetherian valuation ring $`K^{\circ}`, a finite
+generating family {lean}`x` of {lean}`S` with relation ideal $`I = \ker(\operatorname{aeval}(x))`
+presents the generic fibre as the $`K`-algebra isomorphism
+$`K\langle X_{\sigma}\rangle^{\dagger} / I \cdot K\langle X_{\sigma}\rangle^{\dagger} \simeq K \otimes_{K^{\circ}} S^{\dagger}`,
+sending $`X_i` to $`1 \otimes x_i`. -/
 noncomputable def genericFiberPresentationAlgEquiv [IsNoetherianRing O] {π : O} (hπ : π ≠ 0)
     (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤) :
     (washnitzerAlgebra σ K ⧸
@@ -225,7 +259,7 @@ noncomputable def genericFiberPresentationAlgEquiv [IsNoetherianRing O] {π : O}
     (ker_evalWashnitzerAlgebra_eq_map_ker_aeval hπ hπ1 x hx).symm).trans
     (Ideal.quotientKerAlgEquivOfSurjective (evalWashnitzerAlgebra_surjective hπ hπ1 x hx))
 
-/-- The presentation of the generic fibre sends the class of `f` to its evaluation. -/
+/-- The presentation of the generic fibre sends the class of {lean}`f` to its evaluation. -/
 @[simp]
 theorem genericFiberPresentationAlgEquiv_mk [IsNoetherianRing O] {π : O} (hπ : π ≠ 0)
     (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤)
@@ -234,14 +268,14 @@ theorem genericFiberPresentationAlgEquiv_mk [IsNoetherianRing O] {π : O} (hπ :
       evalWashnitzerAlgebra hπ hπ1 x f := by
   simp [genericFiberPresentationAlgEquiv]
 
-/-- The presentation of the generic fibre sends the class of `Xᵢ` to `1 ⊗ xᵢ`. -/
+/-- The presentation of the generic fibre sends the class of $`X_i` to $`1 \otimes x_i`. -/
 theorem genericFiberPresentationAlgEquiv_mk_X [IsNoetherianRing O] {π : O} (hπ : π ≠ 0)
     (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤) (i : σ) :
     genericFiberPresentationAlgEquiv hπ hπ1 x hx
       (Ideal.Quotient.mk _ (washnitzerAlgebra.X σ K i)) = 1 ⊗ₜ of π S (x i) := by
   simp
 
-/-- The inverse presentation sends the evaluation of `f` to the class of `f`. -/
+/-- The inverse presentation sends the evaluation of {lean}`f` to the class of {lean}`f`. -/
 @[simp]
 theorem genericFiberPresentationAlgEquiv_symm_evalWashnitzerAlgebra [IsNoetherianRing O] {π : O}
     (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤)
@@ -250,7 +284,7 @@ theorem genericFiberPresentationAlgEquiv_symm_evalWashnitzerAlgebra [IsNoetheria
       Ideal.Quotient.mk _ f := by
   rw [AlgEquiv.symm_apply_eq, genericFiberPresentationAlgEquiv_mk]
 
-/-- The inverse presentation sends `1 ⊗ xᵢ` to the class of `Xᵢ`. -/
+/-- The inverse presentation sends $`1 \otimes x_i` to the class of $`X_i`. -/
 @[simp]
 theorem genericFiberPresentationAlgEquiv_symm_one_tmul_of [IsNoetherianRing O] {π : O}
     (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (hx : Algebra.adjoin O (Set.range x) = ⊤)
@@ -259,11 +293,12 @@ theorem genericFiberPresentationAlgEquiv_symm_one_tmul_of [IsNoetherianRing O] {
       Ideal.Quotient.mk _ (washnitzerAlgebra.X σ K i) := by
   rw [AlgEquiv.symm_apply_eq, genericFiberPresentationAlgEquiv_mk_X]
 
-/-- **The completion of the generic fibre.** Over a noetherian valuation ring `K°`, a finite
-generating family `x` of `S` with relation ideal `I = ker (aeval x)` identifies the affinoid
-completion of the dagger algebra `K ⊗[K°] S†` with `K⟨X_σ⟩ ⧸ I · K⟨X_σ⟩`, compatibly with the
-evaluation of overconvergent series. The dagger structure is supplied by
-`isDaggerAlgebra_genericFiber`. -/
+/-- *The completion of the generic fibre.* Over a noetherian valuation ring $`K^{\circ}`, a finite
+generating family {lean}`x` of {lean}`S` with relation ideal $`I = \ker(\operatorname{aeval}(x))`
+identifies the affinoid completion of the dagger algebra $`K \otimes_{K^{\circ}} S^{\dagger}` with
+$`K\langle X_{\sigma}\rangle / I \cdot K\langle X_{\sigma}\rangle`, compatibly with the evaluation
+of overconvergent series. The dagger structure is supplied by {name}`isDaggerAlgebra_genericFiber`.
+-/
 noncomputable def genericFiberCompletionContinuousAlgEquiv [IsNoetherianRing O] {π : O}
     [IsDaggerAlgebra K (genericFiber K π S)] (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) (x : σ → S)
     (hx : Algebra.adjoin O (Set.range x) = ⊤) :
@@ -289,8 +324,8 @@ noncomputable def genericFiberCompletionContinuousAlgEquiv [IsNoetherianRing O] 
         (Ideal.map (washnitzerAlgebra.toTate σ K : W σ →+* T σ))
         (ker_evalWashnitzerAlgebra_eq_map_ker_aeval hπ hπ1 x hx)))
 
-/-- The completion of the generic fibre sends the completion of the evaluation of `f` to the class
-of `f` in the Tate algebra. -/
+/-- The completion of the generic fibre sends the completion of the evaluation of {lean}`f` to the
+class of {lean}`f` in the Tate algebra. -/
 @[simp]
 theorem genericFiberCompletionContinuousAlgEquiv_toCompletion [IsNoetherianRing O] {π : O}
     [IsDaggerAlgebra K (genericFiber K π S)] (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) (x : σ → S)
@@ -300,8 +335,8 @@ theorem genericFiberCompletionContinuousAlgEquiv_toCompletion [IsNoetherianRing 
       Ideal.Quotient.mk _ (washnitzerAlgebra.toTate σ K f) := by
   simp [genericFiberCompletionContinuousAlgEquiv]
 
-/-- The inverse completion comparison sends the class of `f` in the Tate algebra to the
-completion of the evaluation of `f`. -/
+/-- The inverse completion comparison sends the class of {lean}`f` in the Tate algebra to the
+completion of the evaluation of {lean}`f`. -/
 @[simp]
 theorem genericFiberCompletionContinuousAlgEquiv_symm_mk_toTate [IsNoetherianRing O] {π : O}
     [IsDaggerAlgebra K (genericFiber K π S)] (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) (x : σ → S)
@@ -311,8 +346,8 @@ theorem genericFiberCompletionContinuousAlgEquiv_symm_mk_toTate [IsNoetherianRin
       toCompletion K (genericFiber K π S) (evalWashnitzerAlgebra hπ hπ1 x f) := by
   rw [ContinuousAlgEquiv.symm_apply_eq, genericFiberCompletionContinuousAlgEquiv_toCompletion]
 
-/-- For `S` flat over a noetherian valuation ring `K°`, the weak completion embeds into its
-generic fibre: `z ↦ 1 ⊗ z` is injective on `S†`. -/
+/-- For {lean}`S` flat over a noetherian valuation ring $`K^{\circ}`, the weak completion embeds
+into its generic fibre: $`z \mapsto 1 \otimes z` is injective on $`S^{\dagger}`. -/
 theorem includeRight_injective_of_flat [IsNoetherianRing O] [Module.Flat O S]
     {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) :
     Function.Injective
@@ -330,8 +365,8 @@ variable {K S : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Comple
 
 local notation "O" => Subring.unitClosedBall K
 
-/-- **The weak completion lies in the unit ball of the generic fibre.** Every `z ∈ S†` has
-supremum seminorm at most one in `K ⊗[K°] S†`. -/
+/-- *The weak completion lies in the unit ball of the generic fibre.* Every $`z \in S^{\dagger}` has
+supremum seminorm at most one in $`K \otimes_{K^{\circ}} S^{\dagger}`. -/
 theorem supSeminorm_one_tmul_le_one {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1)
     (z : weakCompletion π S) : supSeminorm K ((1 : K) ⊗ₜ[O] z) ≤ 1 := by
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := O) (A := S)

@@ -10,21 +10,23 @@ import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Algebra.Module.Torsion.Localization
 import TauCeti.RingTheory.Localization.Ideal
 
+set_option doc.verso true
+
 /-!
 # Localization of congruence modules
 
-Let `φ : A →ₐ[O] O` be an augmentation. Localizing `A` at elements whose images under
-`φ` are units in `O` preserves the congruence module and ideal when `ker φ` is finitely
-generated. The quotient by the action of `ker φ` and the submodule killed by `ker φ`
-are already local for these denominators, as their scalar actions factor through `O`.
-This lets one pass to the local Hecke factor at the residual eigensystem over a local
-coefficient ring while keeping the same coefficient ring and congruence module.
-The extended augmentation is supplied by `IsLocalization.liftAlgHom` whenever the
+Let $`\varphi`, an $`O`-algebra homomorphism from $`A` to $`O`, be an augmentation. Localizing $`A`
+at elements whose images under $`\varphi` are units in $`O` preserves the congruence module and
+ideal when $`\ker \varphi` is finitely generated. The quotient by the action of $`\ker \varphi` and
+the submodule killed by $`\ker \varphi` are already local for these denominators, as their scalar
+actions factor through $`O`. This lets one pass to the local Hecke factor at the residual
+eigensystem over a local coefficient ring while keeping the same coefficient ring and congruence
+module. The extended augmentation is supplied by {name}`IsLocalization.liftAlgHom` whenever the
 denominators map to units.
 
 The congruence module here is the codimension-zero construction of
 Iyengar, Khare and Manning, *Congruence modules and the Wiles–Lenstra–Diamond numerical
-criterion in higher codimensions*, §2.2, <https://doi.org/10.1007/s00222-024-01292-y>.
+criterion in higher codimensions*, §2.2, {url}`https://doi.org/10.1007/s00222-024-01292-y`.
 -/
 
 public section
@@ -56,8 +58,8 @@ variable {M N : Type*} [AddCommGroup M] [Module O M] [Module A M] [IsScalarTower
   [IsScalarTower O B N] [IsScalarTower A B N]
   (f : M →ₗ[A] N) [IsLocalizedModule S f]
 
-/-- The localization map carries the submodule killed by `ker φ` isomorphically onto the
-submodule killed by `ker ψ`, provided `ker φ` is finitely generated. -/
+/-- The localization map carries the submodule killed by $`\ker \varphi` isomorphically onto the
+submodule killed by $`\ker \psi`, provided $`\ker \varphi` is finitely generated. -/
 noncomputable def torsionByKerLocalizationEquiv (hfin : (RingHom.ker (φ : A →+* O)).FG) :
     torsionBySet A M (RingHom.ker (φ : A →+* O)) ≃ₗ[O]
       torsionBySet B N (RingHom.ker (ψ : B →+* O)) :=
@@ -95,8 +97,8 @@ noncomputable def quotientKerSMulLocalizationEquiv :
       rw [ker_eq_map_of_localized_augmentation S hψ,
         localized'_smul, localized'_top, Ideal.localized'_eq_map])).restrictScalars O)
 
-/-- The comparison of quotients by the kernel actions sends the class of `x` to that of
-`f x`. -/
+/-- The comparison of quotients by the kernel actions sends the class of {lean}`x` to that of
+{lean}`f x`. -/
 @[simp]
 theorem quotientKerSMulLocalizationEquiv_mk (x : M) :
     φ.quotientKerSMulLocalizationEquiv S ψ hψ f (Submodule.Quotient.mk x) =
@@ -110,7 +112,7 @@ theorem quotientKerSMulLocalizationEquiv_mk (x : M) :
   simp [quotientKerSMulLocalizationEquiv, hx]
 
 /-- The comparison of quotients by the kernel actions identifies their quotients by
-`O`-torsion. -/
+{lean}`O`-torsion. -/
 noncomputable def quotientKerSMulTorsionLocalizationEquiv :
     ((M ⧸ (RingHom.ker (φ : A →+* O) • ⊤ : Submodule A M)) ⧸
       torsion O (M ⧸ (RingHom.ker (φ : A →+* O) • ⊤ : Submodule A M))) ≃ₗ[O]
@@ -122,7 +124,7 @@ noncomputable def quotientKerSMulTorsionLocalizationEquiv :
     exact TauCeti.Submodule.comap_torsion_of_comp_eq_smul
       (f := e.symm.toLinearMap) (g := e.toLinearMap) (a := 1) (by simp) (fun x => by simp))
 
-/-- The comparison of the torsion-free quotients is induced by `f` on representatives. -/
+/-- The comparison of the torsion-free quotients is induced by {lean}`f` on representatives. -/
 @[simp]
 theorem quotientKerSMulTorsionLocalizationEquiv_mk (x : M) :
     φ.quotientKerSMulTorsionLocalizationEquiv S ψ hψ f
@@ -138,7 +140,7 @@ theorem congruenceMap_localization (hfin : (RingHom.ker (φ : A →+* O)).FG) :
   simp
 
 /-- Localizing at denominators sent to units by an augmentation preserves the associated
-congruence module over `O` when the augmentation kernel is finitely generated. -/
+congruence module over {lean}`O` when the augmentation kernel is finitely generated. -/
 noncomputable def congruenceModuleLocalizationEquiv (hfin : (RingHom.ker (φ : A →+* O)).FG) :
     φ.congruenceModule M ≃ₗ[O] ψ.congruenceModule N :=
   Submodule.Quotient.equiv _ _ (φ.quotientKerSMulTorsionLocalizationEquiv S ψ hψ f) (by

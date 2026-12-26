@@ -15,71 +15,82 @@ public import TauCeti.RingTheory.Deformation.Lift
 
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module deformations of a residual representation
 
-Let `ρbar : G →* GL n k` be a residual representation and `A` an object of the Artinian
-coefficient category `C_Λ`. Besides the matrix description of deformations by lifts
-(`TauCeti.Deformation.Lift`), Mazur's deformation theory describes them as modules: a *module
-deformation* of `ρbar` to `A` is a finite free `A`-module `V` with an `A`-linear action of `G`,
-continuous for the discrete topology on `V`, together with an identification `V ⊗_A k ≅ kⁿ` of
-`G`-modules, where `kⁿ` carries the action of `ρbar`. Isomorphisms are `G`-equivariant `A`-linear
-isomorphisms compatible with these identifications; a *framed* module deformation carries in
-addition an `A`-basis lifting the standard basis of `kⁿ`, and its isomorphisms preserve the bases.
+Let $`\bar{\rho}`, a monoid homomorphism from $`G` to $`\operatorname{GL}_n(k)`, be a residual
+representation and $`A` an object of the Artinian coefficient category $`C_{\Lambda}`. Besides the
+matrix description of deformations by lifts ({name}`TauCeti.Deformation.Lift`), Mazur's deformation
+theory describes them as modules: a *module deformation* of $`\bar{\rho}` to $`A` is a finite free
+$`A`-module $`V` with an $`A`-linear action of $`G`, continuous for the discrete topology on $`V`,
+together with an identification $`V \otimes_A k \cong k^n` of $`G`-modules, where $`k^n` carries the
+action of $`\bar{\rho}`. Isomorphisms are $`G`-equivariant $`A`-linear isomorphisms compatible with
+these identifications; a _framed_ module deformation carries in addition an $`A`-basis lifting the
+standard basis of $`k^n`, and its isomorphisms preserve the bases.
 
-We record the identification `V ⊗_A k ≅ kⁿ` as its composite with `V → V ⊗_A k`: a reduction map
-`V → kⁿ`, semilinear over the augmentation `A → k`, surjective, with kernel `𝔪_A V`, intertwining
-the action on `V` with `ρbar`. Base change along a morphism `f : A ⟶ B` of `C_Λ` sends `V` to
-`B ⊗_A V`, with the action `1 ⊗ ρ(g)`, the reduction map `b ⊗ v ↦ aug_B(b) • red(v)` and, for a
-framed deformation, the basis `1 ⊗ bᵢ`. Up to isomorphism, base change is functorial, which makes
-the isomorphism classes into the module deformation functors `Def^mod_ρbar` and
-`Def^{mod,□}_ρbar` from `C_Λ` to types. By Nakayama's lemma every module deformation admits a
-framing, so forgetting the framing is surjective on isomorphism classes.
+We record the identification $`V \otimes_A k \cong k^n` as its composite with
+$`V \to V \otimes_A k`: a reduction map $`V \to k^n`, semilinear over the augmentation $`A \to k`,
+surjective, with kernel $`\mathfrak{m}_A V`, intertwining the action on $`V` with $`\bar{\rho}`.
+Base change along a morphism $`f : A \longrightarrow B` of $`C_{\Lambda}` sends $`V` to
+$`B \otimes_A V`, with the action $`1 \otimes \rho(g)`, the reduction map
+$`b \otimes v \mapsto \operatorname{aug}_B(b) \cdot \operatorname{red}(v)` and, for a framed
+deformation, the basis $`1 \otimes b_i`. Up to isomorphism, base change is functorial, which makes
+the isomorphism classes into the module deformation functors
+$`\operatorname{Def}^{\mathrm{mod}}_{\bar{\rho}}` and
+$`\operatorname{Def}^{\mathrm{mod},\square}_{\bar{\rho}}` from $`C_{\Lambda}` to types. By
+Nakayama's lemma every module deformation admits a framing, so forgetting the framing is surjective
+on isomorphism classes.
 
-The identification `V ⊗_A k ≅ kⁿ` is part of the data: for `ρbar = 1 ⊕ 1`, the dual-number
-deformations `diag(1 + εx, 1)` and `diag(1, 1 + εx)` of a nonzero additive character `x` are
-isomorphic as `G`-modules by swapping the basis vectors, but the swap does not reduce to the
-identity of `kⁿ`, so they are different module deformations.
+The identification $`V \otimes_A k \cong k^n` is part of the data: for $`\bar{\rho} = 1 \oplus 1`,
+the dual-number deformations $`\operatorname{diag}(1 + \varepsilon x, 1)` and
+$`\operatorname{diag}(1, 1 + \varepsilon x)` of a nonzero additive character $`x` are isomorphic as
+$`G`-modules by swapping the basis vectors, but the swap does not reduce to the identity of $`k^n`,
+so they are different module deformations.
 
 ## Main definitions
 
-* `TauCeti.Deformation.ModuleDeformation ρbar A`: module deformations of `ρbar` to `A`, with
-  isomorphisms `TauCeti.Deformation.ModuleDeformation.Equiv`.
-* `TauCeti.Deformation.ModuleDeformation.baseChange f`: base change `V ↦ B ⊗_A V` along a
-  morphism `f : A ⟶ B` of `C_Λ`, with the canonical map
-  `TauCeti.Deformation.ModuleDeformation.toBaseChange f` and the bases
-  `TauCeti.Deformation.ModuleDeformation.baseChangeBasis f b`.
-* `TauCeti.Deformation.FramedModuleDeformation ρbar A`: framed module deformations.
-* `TauCeti.Deformation.ModuleDeformationClass ρbar A` and
-  `TauCeti.Deformation.FramedModuleDeformationClass ρbar A`: their isomorphism classes.
-* `TauCeti.Deformation.moduleDeformationFunctor Λ ρbar` and
-  `TauCeti.Deformation.framedModuleDeformationFunctor Λ ρbar`: the functors `Def^mod_ρbar` and
-  `Def^{mod,□}_ρbar : C_Λ ⥤ Type`, with the natural transformation
-  `TauCeti.Deformation.forgetFraming Λ ρbar` forgetting the framing.
+* {forward}`TauCeti.Deformation.ModuleDeformation` ρbar A: module deformations of $`\bar{\rho}` to
+  $`A`, with isomorphisms {forward}`TauCeti.Deformation.ModuleDeformation.Equiv`.
+* {forward}`TauCeti.Deformation.ModuleDeformation.baseChange` f: base change
+  $`V \mapsto B \otimes_A V` along a morphism $`f : A \longrightarrow B` of $`C_{\Lambda}`, with the
+  canonical map {forward}`TauCeti.Deformation.ModuleDeformation.toBaseChange` f and the bases
+  {forward}`TauCeti.Deformation.ModuleDeformation.baseChangeBasis` f b.
+* {forward}`TauCeti.Deformation.FramedModuleDeformation` ρbar A: framed module deformations.
+* {forward}`TauCeti.Deformation.ModuleDeformationClass` ρbar A and
+  {forward}`TauCeti.Deformation.FramedModuleDeformationClass` ρbar A: their isomorphism classes.
+* {forward}`TauCeti.Deformation.moduleDeformationFunctor` Λ ρbar and
+  {forward}`TauCeti.Deformation.framedModuleDeformationFunctor` Λ ρbar: the functors
+  $`\operatorname{Def}^{\mathrm{mod}}_{\bar{\rho}}` and
+  $`\operatorname{Def}^{\mathrm{mod},\square}_{\bar{\rho}} : C_{\Lambda} \to \mathrm{Type}`, with
+  the natural transformation {forward}`TauCeti.Deformation.forgetFraming` Λ ρbar forgetting the
+  framing.
 
 ## Main results
 
-* `TauCeti.Deformation.ModuleDeformation.exists_basis`: every module deformation has a basis
-  lifting the standard basis of `kⁿ`; by
-  `TauCeti.Deformation.ModuleDeformation.reduction_eq_augmentation_repr`, in such a basis the
-  reduction of a vector is the family of augmentations of its coordinates.
-* `TauCeti.Deformation.ModuleDeformation.baseChangeEquiv`: an isomorphism out of a base change,
-  induced by a semilinear map sending a basis to a basis; it gives the isomorphisms
-  `TauCeti.Deformation.ModuleDeformation.baseChangeId` and
-  `TauCeti.Deformation.ModuleDeformation.baseChangeComp` behind the functor laws.
-* `TauCeti.Deformation.ModuleDeformation.baseChange_hom_ext`: semilinear maps out of a base change
-  are determined by their values on the vectors `1 ⊗ v`.
-* `TauCeti.Deformation.FramedModuleDeformationClass.forget_surjective`: forgetting the framing is
-  surjective on isomorphism classes.
-* Over the residue field `k` there is at most one isomorphism class of (framed) module
+* {forward}`TauCeti.Deformation.ModuleDeformation.exists_basis`: every module deformation has a
+  basis lifting the standard basis of $`k^n`; by
+  {forward}`TauCeti.Deformation.ModuleDeformation.reduction_eq_augmentation_repr`, in such a basis
+  the reduction of a vector is the family of augmentations of its coordinates.
+* {forward}`TauCeti.Deformation.ModuleDeformation.baseChangeEquiv`: an isomorphism out of a base
+  change, induced by a semilinear map sending a basis to a basis; it gives the isomorphisms
+  {forward}`TauCeti.Deformation.ModuleDeformation.baseChangeId` and
+  {forward}`TauCeti.Deformation.ModuleDeformation.baseChangeComp` behind the functor laws.
+* {forward}`TauCeti.Deformation.ModuleDeformation.baseChange_hom_ext`: semilinear maps out of a base
+  change are determined by their values on the vectors $`1 \otimes v`.
+* {forward}`TauCeti.Deformation.FramedModuleDeformationClass.forget_surjective`: forgetting the
+  framing is surjective on isomorphism classes.
+* Over the residue field $`k` there is at most one isomorphism class of (framed) module
   deformations.
 
 ## References
 
-* B. Mazur, *Deforming Galois representations*, in *Galois groups over `ℚ`*, MSRI Publ. 16
+* B. Mazur, _Deforming Galois representations_, in _Galois groups over $`\mathbb{Q}`_, MSRI Publ. 16
   (1989), 385–437, §1.2.
-* M. Kisin, *Lectures on deformations of Galois representations* (Clay Mathematics Institute
+* M. Kisin, _Lectures on deformations of Galois representations_ (Clay Mathematics Institute
   summer school notes), Lecture 1, (1.1.1),
   https://people.math.harvard.edu/~kisin/notes/notes.pdf.
 -/
@@ -97,29 +108,31 @@ variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
 
 open ArtinLocalAlg
 
-/-- A *module deformation* of the residual representation `ρbar : G →* GL n k` to an object `A`
-of `C_Λ`: a free `A`-module `V` with an `A`-linear action of `G`, continuous for the discrete
-topology, and a reduction map `V → kⁿ` over the augmentation `A → k` which is surjective with
-kernel `𝔪_A V` and intertwines the action with `ρbar`. Equivalently, the reduction map is an
-identification `V ⊗_A k ≅ kⁿ` of `G`-modules. Such a `V` is finite over `A` (see the instance
-below), of rank `n`. -/
+/-- A _module deformation_ of the residual representation {lean}`ρbar : G →* GL n k` to an object
+{lean}`A` of $`C_{\Lambda}`: a free {lean}`A`-module $`V` with an {lean}`A`-linear action of
+{lean}`G`, continuous for the discrete topology, and a reduction map $`V \to k^n` over the
+augmentation $`A \to k` which is surjective with kernel $`\mathfrak{m}_A V` and intertwines the
+action with {lean}`ρbar`. Equivalently, the reduction map is an identification
+$`V \otimes_A k \cong k^n` of {lean}`G`-modules. Such a $`V` is finite over {lean}`A` (see the
+instance below), of rank {lean}`n`.
+-/
 structure ModuleDeformation (ρbar : G →* GL n k) (A : ArtinLocalAlg Λ k) where
-  /-- The underlying `A`-module. -/
+  /-- The underlying {lean}`A`-module. -/
   carrier : Type v
   [instAddCommGroup : AddCommGroup carrier]
   [instModule : Module A.obj.left carrier]
   [instFree : Module.Free A.obj.left carrier]
-  /-- The `A`-linear action of `G`. -/
+  /-- The {lean}`A`-linear action of {lean}`G`. -/
   action : Representation A.obj.left G carrier
   /-- The action is continuous for the discrete topology on the module. -/
   isLocallyConstant_action : IsLocallyConstant action
-  /-- The reduction map `V → kⁿ`, semilinear over the augmentation `A → k`. -/
+  /-- The reduction map $`V \to k^n`, semilinear over the augmentation $`A \to k`. -/
   reduction : carrier →ₛₗ[(A.augmentation : A.obj.left →+* k)] n → k
   /-- The reduction map is surjective. -/
   surjective_reduction : Function.Surjective reduction
-  /-- The kernel of the reduction map is contained in `𝔪_A V`. -/
+  /-- The kernel of the reduction map is contained in $`\mathfrak{m}_A V`. -/
   ker_reduction_le : LinearMap.ker reduction ≤ maximalIdeal A.obj.left • ⊤
-  /-- The reduction map intertwines the action with `ρbar`. -/
+  /-- The reduction map intertwines the action with {lean}`ρbar`. -/
   reduction_action (g : G) (v : carrier) :
     reduction (action g v) = (ρbar g : Matrix n n k) *ᵥ reduction v
 
@@ -132,19 +145,19 @@ variable {ρbar : G →* GL n k} {A B C : ArtinLocalAlg Λ k}
 instance : CoeSort (ModuleDeformation ρbar A) (Type v) :=
   ⟨carrier⟩
 
-/-- The kernel of the reduction map of a module deformation is `𝔪_A V`. -/
+/-- The kernel of the reduction map of a module deformation is $`\mathfrak{m}_A V`. -/
 theorem ker_reduction (D : ModuleDeformation ρbar A) :
     LinearMap.ker D.reduction = maximalIdeal A.obj.left • ⊤ := by
   refine le_antisymm D.ker_reduction_le (Submodule.smul_le.mpr fun a ha v _ ↦ ?_)
   rw [LinearMap.mem_ker, LinearMap.map_smulₛₗ]
   simp [augmentation_eq_zero_iff.mpr ha]
 
-/-- A vector of a module deformation reduces to zero exactly when it lies in `𝔪_A V`. -/
+/-- A vector of a module deformation reduces to zero exactly when it lies in $`\mathfrak{m}_A V`. -/
 theorem reduction_eq_zero_iff (D : ModuleDeformation ρbar A) {v : D} :
     D.reduction v = 0 ↔ v ∈ maximalIdeal A.obj.left • (⊤ : Submodule A.obj.left D) := by
   rw [← LinearMap.mem_ker, ker_reduction]
 
-/-- The reduction of a basis of a module deformation is linearly independent over `k`. -/
+/-- The reduction of a basis of a module deformation is linearly independent over {lean}`k`. -/
 theorem linearIndependent_reduction (D : ModuleDeformation ρbar A) {ι : Type*}
     (b : Module.Basis ι A.obj.left D) : LinearIndependent k (D.reduction ∘ b) := by
   classical
@@ -160,12 +173,12 @@ theorem linearIndependent_reduction (D : ModuleDeformation ρbar A) {ι : Type*}
   exact augmentation_eq_zero_iff.mpr hmem
 
 /-- The underlying module of a module deformation is finite: a basis reduces to a linearly
-independent family in `kⁿ`, so it is finite. -/
+independent family in $`k^n`, so it is finite. -/
 instance (D : ModuleDeformation ρbar A) : Module.Finite A.obj.left D :=
   have := (D.linearIndependent_reduction (Module.Free.chooseBasis A.obj.left D)).finite
   Module.Finite.of_basis (Module.Free.chooseBasis A.obj.left D)
 
-/-- Every module deformation has a basis lifting the standard basis of `kⁿ`. -/
+/-- Every module deformation has a basis lifting the standard basis of $`k^n`. -/
 theorem exists_basis (D : ModuleDeformation ρbar A) :
     ∃ e : Module.Basis n A.obj.left D, ∀ i, D.reduction (e i) = Pi.single i 1 := by
   classical
@@ -194,15 +207,15 @@ theorem exists_basis (D : ModuleDeformation ρbar A) :
     exact funext fun i ↦ ha _
   exact ⟨basisOfTopLeSpanOfCardEqFinrank e hspan' hcard, fun i ↦ by simp [he]⟩
 
-/-- In a basis `e` lifting the standard basis of `kⁿ`, the reduction of a vector is the family of
-augmentations of its coordinates. -/
+/-- In a basis {lean}`e` lifting the standard basis of $`k^n`, the reduction of a vector is the
+family of augmentations of its coordinates. -/
 theorem reduction_eq_augmentation_repr (D : ModuleDeformation ρbar A)
     (e : Module.Basis n A.obj.left D) (he : ∀ i, D.reduction (e i) = Pi.single i 1) (v : D) :
     D.reduction v = fun i ↦ A.augmentation (e.repr v i) := by
   conv_lhs => rw [← e.sum_repr v]
   exact LinearMap.map_sum_smul_eq_of_eq_single D.reduction he _
 
-/-- Over the residue field `k`, the reduction map of a module deformation is injective. -/
+/-- Over the residue field {lean}`k`, the reduction map of a module deformation is injective. -/
 theorem reduction_injective_residue (D : ModuleDeformation ρbar (residue Λ k)) :
     Function.Injective D.reduction := by
   -- The carrier of `residue Λ k` is `k`, whose maximal ideal is zero.
@@ -210,9 +223,9 @@ theorem reduction_injective_residue (D : ModuleDeformation ρbar (residue Λ k))
     show maximalIdeal (residue Λ k).obj.left = ⊥ from maximalIdeal_eq_bot (R := k),
     Submodule.bot_smul]
 
-/-- An *isomorphism* of module deformations: an isomorphism of the representations of `G` on the
-underlying modules, that is an `A`-linear isomorphism intertwining the actions, compatible with the
-reduction maps. -/
+/-- An _isomorphism_ of module deformations: an isomorphism of the representations of {lean}`G` on
+the underlying modules, that is an {lean}`A`-linear isomorphism intertwining the actions, compatible
+with the reduction maps. -/
 structure Equiv (D D' : ModuleDeformation ρbar A) extends
     toRepresentationEquiv : Representation.Equiv D.action D'.action where
   /-- The isomorphism is compatible with the reduction maps. -/
@@ -313,8 +326,9 @@ section BaseChange
 
 variable (f : A ⟶ B)
 
-/-- The reduction map `B ⊗_A V → kⁿ`, `b ⊗ v ↦ aug_B(b) • red(v)`, of the base change of a module
-deformation along `f : A ⟶ B`. -/
+/-- The reduction map $`B \otimes_A V \to k^n`,
+$`b \otimes v \mapsto \operatorname{aug}_B(b) \cdot \operatorname{red}(v)`, of the base change of a
+module deformation along $`f : A \longrightarrow B`. -/
 private noncomputable def baseChangeReduction (D : ModuleDeformation ρbar A) :
     letI : Algebra A.obj.left B.obj.left := f.hom.left.hom.toAlgebra
     B.obj.left ⊗[A.obj.left] D →ₛₗ[(B.augmentation : B.obj.left →+* k)] n → k :=
@@ -338,8 +352,9 @@ private theorem baseChangeReduction_tmul (D : ModuleDeformation ρbar A) (b : B.
     baseChangeReduction f D (b ⊗ₜ v) = B.augmentation b • D.reduction v :=
   rfl
 
-/-- The *base change* `B ⊗_A V` of a module deformation `V` along a morphism `f : A ⟶ B` of
-`C_Λ`, with the action `g ↦ 1 ⊗ ρ(g)` and the reduction map `b ⊗ v ↦ aug_B(b) • red(v)`. -/
+/-- The _base change_ $`B \otimes_A V` of a module deformation $`V` along a morphism
+$`f : A \longrightarrow B` of $`C_{\Lambda}`, with the action $`g \mapsto 1 \otimes \rho(g)` and the
+reduction map $`b \otimes v \mapsto \operatorname{aug}_B(b) \cdot \operatorname{red}(v)`. -/
 noncomputable def baseChange (D : ModuleDeformation ρbar A) : ModuleDeformation ρbar B :=
   letI : Algebra A.obj.left B.obj.left := f.hom.left.hom.toAlgebra
   { carrier := B.obj.left ⊗[A.obj.left] D
@@ -370,8 +385,8 @@ noncomputable def baseChange (D : ModuleDeformation ρbar A) : ModuleDeformation
         simp [baseChangeReduction_tmul, D.reduction_action, Matrix.mulVec_smul]
       | add t t' ht ht' => simp only [map_add, ht, ht', Matrix.mulVec_add] }
 
-/-- The map `v ↦ 1 ⊗ v` from a module deformation to its base change along `f : A ⟶ B`,
-semilinear over `f`. -/
+/-- The map $`v \mapsto 1 \otimes v` from a module deformation to its base change along
+$`f : A \longrightarrow B`, semilinear over {lean}`f`. -/
 noncomputable def toBaseChange (D : ModuleDeformation ρbar A) :
     D →ₛₗ[(f.hom.left.hom : A.obj.left →+* B.obj.left)] D.baseChange f :=
   letI : Algebra A.obj.left B.obj.left := f.hom.left.hom.toAlgebra
@@ -385,7 +400,7 @@ noncomputable def toBaseChange (D : ModuleDeformation ρbar A) :
       -- of `D.baseChange f` is by definition the left `B`-module structure of `B ⊗[A] V`.
       rfl }
 
-/-- The map `V → B ⊗_A V` intertwines the actions. -/
+/-- The map $`V \to B \otimes_A V` intertwines the actions. -/
 @[simp]
 theorem baseChange_action_toBaseChange (D : ModuleDeformation ρbar A) (g : G) (v : D) :
     (D.baseChange f).action g (D.toBaseChange f v) = D.toBaseChange f (D.action g v) := by
@@ -393,14 +408,15 @@ theorem baseChange_action_toBaseChange (D : ModuleDeformation ρbar A) (g : G) (
   exact (LinearMap.congr_fun (Representation.baseChange_apply D.action g) _).trans
     (LinearMap.baseChange_tmul _ _ _)
 
-/-- The map `V → B ⊗_A V` is compatible with the reduction maps. -/
+/-- The map $`V \to B \otimes_A V` is compatible with the reduction maps. -/
 @[simp]
 theorem baseChange_reduction_toBaseChange (D : ModuleDeformation ρbar A) (v : D) :
     (D.baseChange f).reduction (D.toBaseChange f v) = D.reduction v := by
   let _ : Algebra A.obj.left B.obj.left := f.hom.left.hom.toAlgebra
   exact (baseChangeReduction_tmul f D 1 v).trans (by simp)
 
-/-- The basis `1 ⊗ bᵢ` of the base change `B ⊗_A V` induced by a basis `b` of `V`. -/
+/-- The basis $`1 \otimes b_i` of the base change $`B \otimes_A V` induced by a basis {lean}`b` of
+$`V`. -/
 noncomputable def baseChangeBasis (D : ModuleDeformation ρbar A) {ι : Type*}
     (b : Module.Basis ι A.obj.left D) : Module.Basis ι B.obj.left (D.baseChange f) :=
   letI : Algebra A.obj.left B.obj.left := f.hom.left.hom.toAlgebra
@@ -413,8 +429,8 @@ theorem baseChangeBasis_apply (D : ModuleDeformation ρbar A) {ι : Type*}
   let _ : Algebra A.obj.left B.obj.left := f.hom.left.hom.toAlgebra
   exact Algebra.TensorProduct.basis_apply b i
 
-/-- The coordinates of `1 ⊗ v` in the basis `1 ⊗ bᵢ` of the base change are the images under `f`
-of the coordinates of `v` in the basis `b`. -/
+/-- The coordinates of $`1 \otimes v` in the basis $`1 \otimes b_i` of the base change are the
+images under {lean}`f` of the coordinates of {lean}`v` in the basis {lean}`b`. -/
 @[simp]
 theorem baseChangeBasis_repr_toBaseChange (D : ModuleDeformation ρbar A) {ι : Type*}
     (b : Module.Basis ι A.obj.left D) (v : D) (i : ι) :
@@ -423,8 +439,8 @@ theorem baseChangeBasis_repr_toBaseChange (D : ModuleDeformation ρbar A) {ι : 
   exact (Finsupp.ext_iff.mp (Algebra.TensorProduct.basis_repr_tmul b 1 v) i).trans
     (by simp [RingHom.algebraMap_toAlgebra])
 
-/-- Two semilinear maps out of the base change `B ⊗_A V` of a module deformation are equal as soon
-as they agree on the vectors `1 ⊗ v`. -/
+/-- Two semilinear maps out of the base change $`B \otimes_A V` of a module deformation are equal as
+soon as they agree on the vectors $`1 \otimes v`. -/
 @[ext]
 theorem baseChange_hom_ext (D : ModuleDeformation ρbar A) {S M : Type*} [Semiring S]
     [AddCommMonoid M] [Module S M] {σ : B.obj.left →+* S} {ψ₁ ψ₂ : D.baseChange f →ₛₗ[σ] M}
@@ -444,9 +460,9 @@ private theorem baseChangeBasis_equiv_toBaseChange {D : ModuleDeformation ρbar 
     (f₂ := ψ) fun i ↦ by simp [← baseChangeBasis_apply, hb]) v
 
 variable {f} in
-/-- An isomorphism `B ⊗_A V ≅ V'` of module deformations over `B`, induced by a map `ψ : V → V'`,
-semilinear over `f : A ⟶ B`, which intertwines the actions, is compatible with the reduction maps
-and sends a basis of `V` to a basis of `V'`. -/
+/-- An isomorphism $`B \otimes_A V \cong V'` of module deformations over {lean}`B`, induced by a map
+$`\psi : V \to V'`, semilinear over $`f : A \longrightarrow B`, which intertwines the actions, is
+compatible with the reduction maps and sends a basis of $`V` to a basis of $`V'`. -/
 noncomputable def baseChangeEquiv {D : ModuleDeformation ρbar A} {D' : ModuleDeformation ρbar B}
     (ψ : D →ₛₗ[(f.hom.left.hom : A.obj.left →+* B.obj.left)] D')
     (hψ : ∀ g v, ψ (D.action g v) = D'.action g (ψ v))
@@ -472,7 +488,8 @@ theorem baseChangeEquiv_toBaseChange {D : ModuleDeformation ρbar A}
   baseChangeBasis_equiv_toBaseChange ψ b b' hb v
 
 variable {f} in
-/-- The isomorphism `baseChangeEquiv ψ hψ hψ' b b' hb` sends the basis `1 ⊗ bᵢ` to `b'`. -/
+/-- The isomorphism {lean}`baseChangeEquiv ψ hψ hψ' b b' hb` sends the basis $`1 \otimes b_i` to
+{lean}`b'`. -/
 theorem baseChangeEquiv_baseChangeBasis {D : ModuleDeformation ρbar A}
     {D' : ModuleDeformation ρbar B} (ψ : D →ₛₗ[(f.hom.left.hom : A.obj.left →+* B.obj.left)] D')
     (hψ : ∀ g v, ψ (D.action g v) = D'.action g (ψ v))
@@ -482,7 +499,7 @@ theorem baseChangeEquiv_baseChangeBasis {D : ModuleDeformation ρbar A}
     baseChangeEquiv ψ hψ hψ' b b' hb (D.baseChangeBasis f b i) = b' i := by
   simp [hb]
 
-/-- Base change along the identity of `A` is isomorphic to the original deformation. -/
+/-- Base change along the identity of {lean}`A` is isomorphic to the original deformation. -/
 noncomputable def baseChangeId (D : ModuleDeformation ρbar A) : (D.baseChange (𝟙 A)).Equiv D :=
   baseChangeEquiv
     { toFun := id
@@ -496,8 +513,8 @@ theorem baseChangeId_toBaseChange (D : ModuleDeformation ρbar A) (v : D) :
     baseChangeId D (D.toBaseChange (𝟙 A) v) = v :=
   baseChangeEquiv_toBaseChange _ _ _ _ _ _ v
 
-/-- The map `v ↦ 1 ⊗ (1 ⊗ v)` from a module deformation to its iterated base change along `f` and
-`g`, semilinear over `f ≫ g`. -/
+/-- The map $`v \mapsto 1 \otimes (1 \otimes v)` from a module deformation to its iterated base
+change along {lean}`f` and {lean}`g`, semilinear over $`f \gg g`. -/
 private noncomputable def toBaseChangeComp (g : B ⟶ C) (D : ModuleDeformation ρbar A) :
     D →ₛₗ[((f ≫ g).hom.left.hom : A.obj.left →+* C.obj.left)] (D.baseChange f).baseChange g where
   toFun v := (D.baseChange f).toBaseChange g (D.toBaseChange f v)
@@ -508,7 +525,7 @@ private theorem toBaseChangeComp_apply (g : B ⟶ C) (D : ModuleDeformation ρba
     toBaseChangeComp f g D v = (D.baseChange f).toBaseChange g (D.toBaseChange f v) :=
   rfl
 
-/-- Base change along a composite `f ≫ g` is isomorphic to the iterated base change. -/
+/-- Base change along a composite $`f \gg g` is isomorphic to the iterated base change. -/
 noncomputable def baseChangeComp (g : B ⟶ C) (D : ModuleDeformation ρbar A) :
     (D.baseChange (f ≫ g)).Equiv ((D.baseChange f).baseChange g) :=
   baseChangeEquiv (toBaseChangeComp f g D)
@@ -557,8 +574,8 @@ def isoSetoid : Setoid (ModuleDeformation ρbar A) where
 
 end ModuleDeformation
 
-/-- The *isomorphism classes* of module deformations of `ρbar` to `A`. These are the values of the
-module deformation functor `Def^mod_ρbar`. -/
+/-- The _isomorphism classes_ of module deformations of {lean}`ρbar` to {lean}`A`. These are the
+values of the module deformation functor $`\operatorname{Def}^{\mathrm{mod}}_{\bar{\rho}}`. -/
 -- Exposed as a quotient type: code generation needs its representation in other modules.
 @[expose] def ModuleDeformationClass (ρbar : G →* GL n k) (A : ArtinLocalAlg Λ k) :=
   Quotient (ModuleDeformation.isoSetoid ρbar A)
@@ -597,7 +614,8 @@ theorem lift_mk {β : Sort*} (F : ModuleDeformation ρbar A → β)
     (D : ModuleDeformation ρbar A) : lift F hF (mk D) = F D :=
   (rfl)
 
-/-- The base change of isomorphism classes along a morphism `f : A ⟶ B` of `C_Λ`. -/
+/-- The base change of isomorphism classes along a morphism $`f : A \longrightarrow B` of
+$`C_{\Lambda}`. -/
 noncomputable def map (f : A ⟶ B) : ModuleDeformationClass ρbar A → ModuleDeformationClass ρbar B :=
   Quotient.map (ModuleDeformation.baseChange f) fun _ _ ⟨e⟩ ↦ ⟨e.baseChange f⟩
 
@@ -622,9 +640,10 @@ end ModuleDeformationClass
 variable (ρbar : G →* GL n k)
 
 variable (Λ) in
-/-- The *module deformation functor* `Def^mod_ρbar : C_Λ ⥤ Type` of the residual representation
-`ρbar`, sending `A` to the isomorphism classes of module deformations of `ρbar` to `A` and a
-morphism to base change. -/
+/-- The _module deformation functor_
+$`\operatorname{Def}^{\mathrm{mod}}_{\bar{\rho}} : C_{\Lambda} \to \mathrm{Type}` of the residual
+representation {lean}`ρbar`, sending $`A` to the isomorphism classes of module deformations of
+{lean}`ρbar` to $`A` and a morphism to base change. -/
 -- Exposed so that `(moduleDeformationFunctor Λ ρbar).obj A` unfolds to
 -- `ModuleDeformationClass ρbar A` in statements.
 @[expose] noncomputable def moduleDeformationFunctor :
@@ -651,13 +670,13 @@ theorem moduleDeformationFunctor_map_apply {A B : ArtinLocalAlg Λ k} (f : A ⟶
     (moduleDeformationFunctor Λ ρbar).map f c = ModuleDeformationClass.map f c :=
   (rfl)
 
-/-- A *framed module deformation* of `ρbar` to `A`: a module deformation together with an
-`A`-basis of the module reducing to the standard basis of `kⁿ`. -/
+/-- A _framed module deformation_ of {lean}`ρbar` to {lean}`A`: a module deformation together with
+an {lean}`A`-basis of the module reducing to the standard basis of $`k^n`. -/
 structure FramedModuleDeformation (ρbar : G →* GL n k) (A : ArtinLocalAlg Λ k)
     extends ModuleDeformation ρbar A where
-  /-- The framing: an `A`-basis of the module. -/
+  /-- The framing: an {lean}`A`-basis of the module. -/
   basis : Module.Basis n A.obj.left carrier
-  /-- The framing lifts the standard basis of `kⁿ`. -/
+  /-- The framing lifts the standard basis of $`k^n`. -/
   reduction_basis (i : n) : reduction (basis i) = Pi.single i 1
 
 namespace FramedModuleDeformation
@@ -669,7 +688,7 @@ variable {ρbar} {A B C : ArtinLocalAlg Λ k}
 instance : CoeSort (FramedModuleDeformation ρbar A) (Type v) :=
   ⟨fun D ↦ D.carrier⟩
 
-/-- An *isomorphism* of framed module deformations: an isomorphism of module deformations
+/-- An _isomorphism_ of framed module deformations: an isomorphism of module deformations
 sending the framing of the source to the framing of the target. -/
 structure Equiv (D D' : FramedModuleDeformation ρbar A) extends
     toModuleDeformationEquiv : D.toModuleDeformation.Equiv D'.toModuleDeformation where
@@ -775,8 +794,8 @@ section BaseChange
 
 variable (f : A ⟶ B)
 
-/-- The *base change* of a framed module deformation along a morphism `f : A ⟶ B` of `C_Λ`,
-framed by the basis `1 ⊗ bᵢ`. -/
+/-- The _base change_ of a framed module deformation along a morphism $`f : A \longrightarrow B` of
+$`C_{\Lambda}`, framed by the basis $`1 \otimes b_i`. -/
 -- An abbreviation, so that the underlying module deformation of the base change is reducibly
 -- the base change of the underlying module deformation.
 noncomputable abbrev baseChange (D : FramedModuleDeformation ρbar A) :
@@ -789,7 +808,7 @@ theorem baseChange_basis (D : FramedModuleDeformation ρbar A) (i : n) :
     (D.baseChange f).basis i = D.toBaseChange f (D.basis i) :=
   ModuleDeformation.baseChangeBasis_apply f _ _ i
 
-/-- Base change of a framed module deformation along the identity of `A` is isomorphic to the
+/-- Base change of a framed module deformation along the identity of {lean}`A` is isomorphic to the
 original framed deformation. -/
 noncomputable def baseChangeId (D : FramedModuleDeformation ρbar A) :
     (D.baseChange (𝟙 A)).Equiv D where
@@ -803,7 +822,7 @@ theorem baseChangeId_toModuleDeformationEquiv (D : FramedModuleDeformation ρbar
     D.baseChangeId.toModuleDeformationEquiv = D.toModuleDeformation.baseChangeId :=
   (rfl)
 
-/-- Base change of a framed module deformation along a composite `f ≫ g` is isomorphic to the
+/-- Base change of a framed module deformation along a composite $`f \gg g` is isomorphic to the
 iterated base change. -/
 noncomputable def baseChangeComp (g : B ⟶ C) (D : FramedModuleDeformation ρbar A) :
     (D.baseChange (f ≫ g)).Equiv ((D.baseChange f).baseChange g) where
@@ -834,19 +853,21 @@ theorem Equiv.baseChange_toModuleDeformationEquiv {D D' : FramedModuleDeformatio
 
 end BaseChange
 
-/-- The isomorphism `V ≅ V'` of the underlying modules of two framed module deformations sending
-one framing to the other. -/
+/-- The isomorphism $`V \cong V'` of the underlying modules of two framed module deformations
+sending one framing to the other. -/
 noncomputable def basisEquiv (D D' : FramedModuleDeformation ρbar A) :
     D ≃ₗ[A.obj.left] D' :=
   D.basis.equiv D'.basis (_root_.Equiv.refl n)
 
-/-- The isomorphism `basisEquiv D D'` sends the framing of `D` to the framing of `D'`. -/
+/-- The isomorphism {lean}`basisEquiv D D'` sends the framing of {lean}`D` to the framing of
+{lean}`D'`. -/
 @[simp]
 theorem basisEquiv_basis (D D' : FramedModuleDeformation ρbar A) (i : n) :
     basisEquiv D D' (D.basis i) = D'.basis i := by
   simp [basisEquiv]
 
-/-- The isomorphism `basisEquiv D D'` is compatible with the reductions of `D` and `D'`. -/
+/-- The isomorphism {lean}`basisEquiv D D'` is compatible with the reductions of {lean}`D` and
+{lean}`D'`. -/
 @[simp]
 theorem reduction_basisEquiv (D D' : FramedModuleDeformation ρbar A) (v : D) :
     D'.reduction (basisEquiv D D' v) = D.reduction v :=
@@ -855,7 +876,7 @@ theorem reduction_basisEquiv (D D' : FramedModuleDeformation ρbar A) (v : D) :
 
 section Residue
 
-/-- Over the residue field `k`, any two framed module deformations are isomorphic. -/
+/-- Over the residue field {lean}`k`, any two framed module deformations are isomorphic. -/
 noncomputable def equivOfResidue (D D' : FramedModuleDeformation ρbar (residue Λ k)) :
     D.Equiv D' where
   toRepresentationEquiv := .mk (basisEquiv D D') fun g ↦ D.basis.ext fun i ↦
@@ -873,8 +894,9 @@ def isoSetoid : Setoid (FramedModuleDeformation ρbar A) where
 
 end FramedModuleDeformation
 
-/-- The *isomorphism classes* of framed module deformations of `ρbar` to `A`. These are the values
-of the framed module deformation functor `Def^{mod,□}_ρbar`. -/
+/-- The _isomorphism classes_ of framed module deformations of {lean}`ρbar` to {lean}`A`. These are
+the values of the framed module deformation functor
+$`\operatorname{Def}^{\mathrm{mod},\square}_{\bar{\rho}}`. -/
 -- Exposed as a quotient type: code generation needs its representation in other modules.
 @[expose] def FramedModuleDeformationClass (ρbar : G →* GL n k) (A : ArtinLocalAlg Λ k) :=
   Quotient (FramedModuleDeformation.isoSetoid ρbar A)
@@ -916,7 +938,7 @@ theorem lift_mk {β : Sort*} (F : FramedModuleDeformation ρbar A → β)
   (rfl)
 
 /-- The base change of isomorphism classes of framed module deformations along a morphism
-`f : A ⟶ B` of `C_Λ`. -/
+$`f : A \longrightarrow B` of $`C_{\Lambda}`. -/
 noncomputable def map (f : A ⟶ B) :
     FramedModuleDeformationClass ρbar A → FramedModuleDeformationClass ρbar B :=
   Quotient.map (FramedModuleDeformation.baseChange f) fun _ _ ⟨e⟩ ↦ ⟨e.baseChange f⟩
@@ -962,7 +984,7 @@ theorem forget_map (f : A ⟶ B) (c : FramedModuleDeformationClass ρbar A) :
   obtain ⟨D, rfl⟩ := mk_surjective c
   rfl
 
-/-- Over the residue field `k` there is at most one isomorphism class of framed module
+/-- Over the residue field {lean}`k` there is at most one isomorphism class of framed module
 deformations. -/
 instance : Subsingleton (FramedModuleDeformationClass ρbar (residue Λ k)) where
   allEq c c' := by
@@ -972,7 +994,8 @@ instance : Subsingleton (FramedModuleDeformationClass ρbar (residue Λ k)) wher
 
 end FramedModuleDeformationClass
 
-/-- Over the residue field `k` there is at most one isomorphism class of module deformations. -/
+/-- Over the residue field {lean}`k` there is at most one isomorphism class of module deformations.
+-/
 instance : Subsingleton (ModuleDeformationClass ρbar (residue Λ k)) where
   allEq c c' := by
     obtain ⟨c, rfl⟩ := FramedModuleDeformationClass.forget_surjective c
@@ -980,9 +1003,10 @@ instance : Subsingleton (ModuleDeformationClass ρbar (residue Λ k)) where
     rw [Subsingleton.elim c c']
 
 variable (Λ) in
-/-- The *framed module deformation functor* `Def^{mod,□}_ρbar : C_Λ ⥤ Type` of the residual
-representation `ρbar`, sending `A` to the isomorphism classes of framed module deformations of
-`ρbar` to `A` and a morphism to base change. -/
+/-- The _framed module deformation functor_
+$`\operatorname{Def}^{\mathrm{mod},\square}_{\bar{\rho}} : C_{\Lambda} \to \mathrm{Type}` of the
+residual representation {lean}`ρbar`, sending $`A` to the isomorphism classes of framed module
+deformations of {lean}`ρbar` to $`A` and a morphism to base change. -/
 -- Exposed so that `(framedModuleDeformationFunctor Λ ρbar).obj A` unfolds to
 -- `FramedModuleDeformationClass ρbar A` in statements.
 @[expose] noncomputable def framedModuleDeformationFunctor :
@@ -1010,7 +1034,9 @@ theorem framedModuleDeformationFunctor_map_apply {A B : ArtinLocalAlg Λ k} (f :
   (rfl)
 
 variable (Λ) in
-/-- The natural transformation `Def^{mod,□}_ρbar ⟶ Def^mod_ρbar` forgetting the framing. -/
+/-- The natural transformation
+$`\operatorname{Def}^{\mathrm{mod},\square}_{\bar{\rho}} \longrightarrow \operatorname{Def}^{\mathrm{mod}}_{\bar{\rho}}`
+forgetting the framing. -/
 noncomputable def forgetFraming :
     framedModuleDeformationFunctor Λ ρbar ⟶ moduleDeformationFunctor Λ ρbar where
   app A := TypeCat.ofHom FramedModuleDeformationClass.forget

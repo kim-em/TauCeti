@@ -10,82 +10,96 @@ public import TauCeti.RingTheory.CyclicCohomology.GroundRing
 public import Mathlib.Algebra.Colimit.Module
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic cyclic cohomology
 
-The periodicity map `S : H^m(Tot) → H^(m+2)(Tot)` of Connes' cyclic bicomplex
-(`TauCeti.cyclicTotalHomologyPeriodicity`) makes the cohomology of the total complex in the
-degrees of a fixed parity into a direct system
+The periodicity map $`S : H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` of Connes' cyclic
+bicomplex ({name}`TauCeti.cyclicTotalHomologyPeriodicity`) makes the cohomology of the total complex
+in the degrees of a fixed parity into a direct system
 
-`H^n(Tot) →S H^(n+2)(Tot) →S H^(n+4)(Tot) →S ⋯`.
+$`H^n(\operatorname{Tot}) \xrightarrow{S} H^{n+2}(\operatorname{Tot}) \xrightarrow{S} H^{n+4}(\operatorname{Tot}) \xrightarrow{S} \cdots`.
 
-Its direct limit is the periodic cyclic cohomology `HP^n(A; M)`.
+Its direct limit is the periodic cyclic cohomology $`HP^n(A; M)`.
 
-Every class in `HP^n` comes from a stage `H^(n+2k)(Tot)`, a class at a stage maps to zero
-exactly when some iterate of `S` kills it, and `HP^(n+2) ≅ HP^n`. For a unital algebra the SBI
-sequence controls the transition maps: `S : H^m(Tot) → H^(m+2)(Tot)` is injective when `HH^(m+1)`
-vanishes and surjective when `HH^(m+2)` vanishes. Hence if the Hochschild cohomology
-`HH^m(A, Hom_R(A, M))` vanishes in all degrees `m > n + 2k`, the stage `H^(n+2k)(Tot)` already
-computes `HP^n`. This applies to the ground ring `R`, whose Hochschild cohomology vanishes in
-positive degree: `HP^n(R; M)` is `H^n(Tot)`, and `HP^1(R; M) = 0`.
+Every class in $`HP^n` comes from a stage $`H^{n+2k}(\operatorname{Tot})`, a class at a stage maps
+to zero exactly when some iterate of $`S` kills it, and $`HP^{n+2} \cong HP^n`. For a unital algebra
+the SBI sequence controls the transition maps:
+$`S : H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` is injective when $`HH^{m+1}`
+vanishes and surjective when $`HH^{m+2}` vanishes. Hence if the Hochschild cohomology
+$`HH^m(A, \operatorname{Hom}_R(A, M))` vanishes in all degrees $`m > n + 2k`, the stage
+$`H^{n+2k}(\operatorname{Tot})` already computes $`HP^n`. This applies to the ground ring $`R`,
+whose Hochschild cohomology vanishes in positive degree: $`HP^n(R; M)` is
+$`H^n(\operatorname{Tot})`, and $`HP^1(R; M) = 0`.
 
-Over a `ℚ`-algebra, Connes' periodicity operator `TauCeti.cyclicCohomology.periodicity` corresponds
-under `TauCeti.cyclicCochainComplexToTotal` to `-((m + 1) * (m + 2))` times the bicomplex
+Over a $`\mathbb{Q}`-algebra, Connes' periodicity operator
+{name}`TauCeti.cyclicCohomology.periodicity` corresponds under
+{name}`TauCeti.cyclicCochainComplexToTotal` to $`-((m + 1) \cdot (m + 2))` times the bicomplex
 periodicity map
-(`TauCeti.cyclicCohomology.periodicity_comp_homologyMap_cyclicCochainComplexToTotal`). Rescaling
-the `k`-th stage inclusion by `TauCeti.periodicComparisonScalar n k` — equal to `(-1)^m / (2m)!`
-in even degree `2m` (`n = 0`) and `(-1)^k / (2k + 1)!` relative to degree one (`n = 1`) — produces
-canonical maps `TauCeti.periodicCyclicCohomology.fromCyclicCohomology` compatible with Connes'
-operator `S`, exhibiting `HP^n(A; M)` as the direct limit of `HC^(n+2k)(A; M)` along `S` and
-sending the calibrated ground-ring class `[m! (a₀ ⋯ a_(2m)) • x]` in `HC^(0+2m)(R; M)` to
-`[a₀ ↦ a₀ • x]` in `HP^0(R; M)`.
+({name}`TauCeti.cyclicCohomology.periodicity_comp_homologyMap_cyclicCochainComplexToTotal`).
+Rescaling the $`k`-th stage inclusion by {forward_lean}`TauCeti.periodicComparisonScalar n k` —
+equal to $`(-1)^m / (2m)!` in even degree $`2m` ($`n = 0`) and $`(-1)^k / (2k + 1)!` relative to
+degree one ($`n = 1`) — produces canonical maps
+{forward}`TauCeti.periodicCyclicCohomology.fromCyclicCohomology` compatible with Connes' operator
+$`S`, exhibiting $`HP^n(A; M)` as the direct limit of $`HC^{n+2k}(A; M)` along $`S` and sending the
+calibrated ground-ring class $`[m! (a_0 \cdots a_{2m}) \cdot x]` in $`HC^{0+2m}(R; M)` to
+$`[a_0 \mapsto a_0 \cdot x]` in $`HP^0(R; M)`.
 
 ## Main definitions
 
-* `TauCeti.cyclicTotalHomologyPeriodicTransition`: the transition maps
-  `S^(j-i) : H^(n+2i)(Tot) → H^(n+2j)(Tot)` of the direct system.
-* `TauCeti.periodicCyclicCohomology`: periodic cyclic cohomology `HP^n(A; M)`, its direct limit.
-* `TauCeti.periodicCyclicCohomology.ι`: the canonical map `H^(n+2k)(Tot) → HP^n`.
-* `TauCeti.periodicCyclicCohomology.desc`, `TauCeti.periodicCyclicCohomology.liftLinearMap`,
-  `TauCeti.periodicCyclicCohomology.mapStages`, `TauCeti.periodicCyclicCohomology.congrStages`:
-  universal properties and functoriality of `HP^n`.
-* `TauCeti.periodicCyclicCohomology.shiftIso`: the `2`-periodicity `HP^(n+2) ≅ HP^n`.
-* `TauCeti.cyclicCohomology.periodicTransition`: the transition maps
-  `S^(j-i) : HC^(n+2i)(A; M) → HC^(n+2j)(A; M)` under Connes' operator `S`.
-* `TauCeti.periodicComparisonScalar`: the rational normalization factor comparing the `k`-th cyclic
-  cohomology stage with the bicomplex direct system (`(-1)^m / (2m)!` at `n = 0`).
-* `TauCeti.periodicCyclicCohomology.fromCyclicCohomology`,
-  `TauCeti.periodicCyclicCohomology.descCyclicCohomology`,
-  `TauCeti.periodicCyclicCohomology.liftLinearMapCyclicCohomology`: the normalized stage maps
-  `HC^(n+2k)(A; M) → HP^n(A; M)` and the colimit universal properties along Connes' `S`.
+* {forward}`TauCeti.cyclicTotalHomologyPeriodicTransition`: the transition maps
+  $`S^{j-i} : H^{n+2i}(\operatorname{Tot}) \to H^{n+2j}(\operatorname{Tot})` of the direct system.
+* {forward}`TauCeti.periodicCyclicCohomology`: periodic cyclic cohomology $`HP^n(A; M)`, its direct
+  limit.
+* {forward}`TauCeti.periodicCyclicCohomology.ι`: the canonical map
+  $`H^{n+2k}(\operatorname{Tot}) \to HP^n`.
+* {forward}`TauCeti.periodicCyclicCohomology.desc`,
+  {forward}`TauCeti.periodicCyclicCohomology.liftLinearMap`,
+  {forward}`TauCeti.periodicCyclicCohomology.mapStages`,
+  {forward}`TauCeti.periodicCyclicCohomology.congrStages`: universal properties and functoriality of
+  $`HP^n`.
+* {forward}`TauCeti.periodicCyclicCohomology.shiftIso`: the $`2`-periodicity $`HP^{n+2} \cong HP^n`.
+* {forward}`TauCeti.cyclicCohomology.periodicTransition`: the transition maps
+  $`S^{j-i} : HC^{n+2i}(A; M) \to HC^{n+2j}(A; M)` under Connes' operator $`S`.
+* {forward}`TauCeti.periodicComparisonScalar`: the rational normalization factor comparing the
+  $`k`-th cyclic cohomology stage with the bicomplex direct system ($`(-1)^m / (2m)!` at $`n = 0`).
+* {forward}`TauCeti.periodicCyclicCohomology.fromCyclicCohomology`,
+  {forward}`TauCeti.periodicCyclicCohomology.descCyclicCohomology`,
+  {forward}`TauCeti.periodicCyclicCohomology.liftLinearMapCyclicCohomology`: the normalized stage
+  maps $`HC^{n+2k}(A; M) \to HP^n(A; M)` and the colimit universal properties along Connes' $`S`.
 
 ## Main results
 
-* `TauCeti.periodicCyclicCohomology.exists_ι_eq`: every periodic class comes from some stage.
-* `TauCeti.periodicCyclicCohomology.ι_eq_zero_iff`: a class at a stage has zero periodic image
-  exactly when an iterate of `S` kills it.
-* `TauCeti.periodicCyclicCohomology.isIso_ι_of_isZero_hochschildCohomology`: if the Hochschild
-  cohomology of a unital algebra vanishes above degree `n + 2k`, then
-  `H^(n+2k)(Tot) → HP^n` is an isomorphism.
-* `TauCeti.periodicCyclicCohomology.isIso_ι_self`,
-  `TauCeti.isZero_periodicCyclicCohomology_self_one`: `HP^n(R; M) ≅ H^n(Tot)` and
-  `HP^1(R; M) = 0` for the ground ring.
-* `TauCeti.periodicComparisonScalar_zero_left`, `TauCeti.periodicComparisonScalar_one_left`:
-  `periodicComparisonScalar 0 m = (-1)^m / (2m)!` and
-  `periodicComparisonScalar 1 k = (-1)^k / (2k + 1)!`.
-* `TauCeti.periodicCyclicCohomology.periodicity_fromCyclicCohomology`,
-  `TauCeti.periodicCyclicCohomology.exists_fromCyclicCohomology_eq`,
-  `TauCeti.periodicCyclicCohomology.fromCyclicCohomology_eq_zero_iff`: `HP^n(A; M)` is the direct
-  limit of `HC^(n+2k)(A; M)` under Connes' operator `S`.
-* `TauCeti.cyclicCohomology.periodicTransition_zero_mkPiRing`,
-  `TauCeti.periodicCyclicCohomology.fromCyclicCohomology_factorial_smul_mkPiRing`: ground-ring
-  action of `S^m` and scalar calibration in `HP^0(R; M)`.
+* {forward}`TauCeti.periodicCyclicCohomology.exists_ι_eq`: every periodic class comes from some
+  stage.
+* {forward}`TauCeti.periodicCyclicCohomology.ι_eq_zero_iff`: a class at a stage has zero periodic
+  image exactly when an iterate of $`S` kills it.
+* {forward}`TauCeti.periodicCyclicCohomology.isIso_ι_of_isZero_hochschildCohomology`: if the
+  Hochschild cohomology of a unital algebra vanishes above degree $`n + 2k`, then
+  $`H^{n+2k}(\operatorname{Tot}) \to HP^n` is an isomorphism.
+* {forward}`TauCeti.periodicCyclicCohomology.isIso_ι_self`,
+  {forward}`TauCeti.isZero_periodicCyclicCohomology_self_one`:
+  $`HP^n(R; M) \cong H^n(\operatorname{Tot})` and $`HP^1(R; M) = 0` for the ground ring.
+* {forward}`TauCeti.periodicComparisonScalar_zero_left`,
+  {forward}`TauCeti.periodicComparisonScalar_one_left`:
+  {forward_lean (ns := TauCeti)}`periodicComparisonScalar 0 m = (-1)^m / (Nat.factorial (2 * m) : ℚ)`
+  and
+  {forward_lean (ns := TauCeti)}`periodicComparisonScalar 1 k = (-1)^k / (Nat.factorial (2 * k + 1) : ℚ)`.
+* {forward}`TauCeti.periodicCyclicCohomology.periodicity_fromCyclicCohomology`,
+  {forward}`TauCeti.periodicCyclicCohomology.exists_fromCyclicCohomology_eq`,
+  {forward}`TauCeti.periodicCyclicCohomology.fromCyclicCohomology_eq_zero_iff`: $`HP^n(A; M)` is the
+  direct limit of $`HC^{n+2k}(A; M)` under Connes' operator $`S`.
+* {forward}`TauCeti.cyclicCohomology.periodicTransition_zero_mkPiRing`,
+  {forward}`TauCeti.periodicCyclicCohomology.fromCyclicCohomology_factorial_smul_mkPiRing`:
+  ground-ring action of $`S^m` and scalar calibration in $`HP^0(R; M)`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §5.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §5.1.
 -/
 
 public section
@@ -103,9 +117,9 @@ section NonUnital
 variable (R : Type*) (A : Type u) (M : Type v) [CommRing R] [NonUnitalSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
-/-- The transition map `S^(j-i) : H^(n+2i)(Tot) → H^(n+2j)(Tot)` of the direct system of the
-cohomology of the total cyclic bicomplex in the degrees `n + 2k`: the composite of the periodicity
-maps `S` from degree `n + 2i` to degree `n + 2j`. -/
+/-- The transition map $`S^{j-i} : H^{n+2i}(\operatorname{Tot}) \to H^{n+2j}(\operatorname{Tot})` of
+the direct system of the cohomology of the total cyclic bicomplex in the degrees $`n + 2k`: the
+composite of the periodicity maps $`S` from degree $`n + 2i` to degree $`n + 2j`. -/
 def cyclicTotalHomologyPeriodicTransition (n : ℕ) {i j : ℕ} (h : i ≤ j) :
     (cyclicTotalComplex R A M).homology (n + 2 * i) ⟶
       (cyclicTotalComplex R A M).homology (n + 2 * j) :=
@@ -118,7 +132,8 @@ theorem cyclicTotalHomologyPeriodicTransition_self (n i : ℕ) :
     cyclicTotalHomologyPeriodicTransition R A M n (le_refl i) = 𝟙 _ :=
   Functor.OfSequence.map_id _ i
 
-/-- The transition map from the `k`-th to the `(k + 1)`-st stage is the periodicity map `S`. -/
+/-- The transition map from the {lean}`k`-th to the $`(k + 1)`-st stage is the periodicity map $`S`.
+-/
 @[simp]
 theorem cyclicTotalHomologyPeriodicTransition_succ (n k : ℕ) :
     cyclicTotalHomologyPeriodicTransition R A M n (Nat.le_add_right k 1) =
@@ -141,16 +156,16 @@ instance (n : ℕ) :
   map_map _ _ _ hij hjk x := by
     rw [← ModuleCat.comp_apply, cyclicTotalHomologyPeriodicTransition_comp]
 
-/-- **Periodic cyclic cohomology** `HP^n(A; M)`: the direct limit of the cohomology groups
-`H^(n+2k)(Tot)` of the total cyclic bicomplex under the periodicity maps `S`. -/
+/-- *Periodic cyclic cohomology* $`HP^n(A; M)`: the direct limit of the cohomology groups
+$`H^{n+2k}(\operatorname{Tot})` of the total cyclic bicomplex under the periodicity maps $`S`. -/
 def periodicCyclicCohomology (n : ℕ) : ModuleCat R :=
   ModuleCat.of R (Module.DirectLimit (fun k ↦ (cyclicTotalComplex R A M).homology (n + 2 * k))
     fun _ _ h ↦ (cyclicTotalHomologyPeriodicTransition R A M n h).hom)
 
 namespace periodicCyclicCohomology
 
-/-- The canonical map `H^(n+2k)(Tot) → HP^n` from the `k`-th stage to periodic cyclic
-cohomology. -/
+/-- The canonical map $`H^{n+2k}(\operatorname{Tot}) \to HP^n` from the {lean}`k`-th stage to
+periodic cyclic cohomology. -/
 def ι (n k : ℕ) :
     (cyclicTotalComplex R A M).homology (n + 2 * k) ⟶ periodicCyclicCohomology R A M n :=
   ModuleCat.ofHom (Module.DirectLimit.of R ℕ
@@ -168,19 +183,19 @@ theorem cyclicTotalHomologyPeriodicTransition_ι {n i j : ℕ} (h : i ≤ j) :
 
 variable (R A M) in
 /-- The canonical maps to periodic cyclic cohomology are compatible with the periodicity map:
-`ι_(k+1) ∘ S = ι_k`. -/
+$`\iota_{k+1} \circ S = \iota_k`. -/
 @[reassoc (attr := simp)]
 theorem cyclicTotalHomologyPeriodicity_ι (n k : ℕ) :
     cyclicTotalHomologyPeriodicity R A M (n + 2 * k) ≫ ι R A M n (k + 1) = ι R A M n k := by
   rw [← cyclicTotalHomologyPeriodicTransition_succ, cyclicTotalHomologyPeriodicTransition_ι]
 
-/-- Every periodic cyclic cohomology class comes from some stage `H^(n+2k)(Tot)`. -/
+/-- Every periodic cyclic cohomology class comes from some stage $`H^{n+2k}(\operatorname{Tot})`. -/
 theorem exists_ι_eq {n : ℕ} (x : periodicCyclicCohomology R A M n) :
     ∃ k y, ι R A M n k y = x :=
   Module.DirectLimit.exists_of x
 
-/-- A class in `H^(n+2k)(Tot)` has zero image in periodic cyclic cohomology exactly when it is
-killed by some iterate of the periodicity map. -/
+/-- A class in $`H^{n+2k}(\operatorname{Tot})` has zero image in periodic cyclic cohomology exactly
+when it is killed by some iterate of the periodicity map. -/
 theorem ι_eq_zero_iff {n k : ℕ} (y : (cyclicTotalComplex R A M).homology (n + 2 * k)) :
     ι R A M n k y = 0 ↔
       ∃ (j : ℕ) (h : k ≤ j), cyclicTotalHomologyPeriodicTransition R A M n h y = 0 :=
@@ -191,8 +206,8 @@ theorem ι_eq_zero_iff {n k : ℕ} (y : (cyclicTotalComplex R A M).homology (n +
 section LiftLinearMap
 variable {n : ℕ} {N : Type w} [AddCommMonoid N] [Module R N]
 
-/-- Two `R`-linear maps out of `HP^n` into an arbitrary `R`-module agree once they agree on all
-stages. -/
+/-- Two {lean}`R`-linear maps out of $`HP^n` into an arbitrary {lean}`R`-module agree once they
+agree on all stages. -/
 @[ext] theorem linearMap_ext {f g : periodicCyclicCohomology R A M n →ₗ[R] N}
     (h : ∀ k y, f (ι R A M n k y) = g (ι R A M n k y)) : f = g :=
   Module.DirectLimit.hom_ext fun k ↦ LinearMap.ext (h k)
@@ -201,7 +216,8 @@ variable (g : ∀ k, (cyclicTotalComplex R A M).homology (n + 2 * k) →ₗ[R] N
   (hg : ∀ k x, g (k + 1) (cyclicTotalHomologyPeriodicity R A M (n + 2 * k) x) = g k x)
 include g hg
 
-/-- Universe-polymorphic `LinearMap` universal property of `HP^n` into an arbitrary `R`-module. -/
+/-- Universe-polymorphic {name}`LinearMap` universal property of $`HP^n` into an arbitrary
+{lean}`R`-module. -/
 def liftLinearMap : periodicCyclicCohomology R A M n →ₗ[R] N :=
   Module.DirectLimit.lift R ℕ _ _ g fun _ _ h x ↦
     congrArg (fun f ↦ (f (ULift.up x)).down) <| NatTrans.naturality (NatTrans.ofSequence
@@ -211,7 +227,7 @@ def liftLinearMap : periodicCyclicCohomology R A M n →ₗ[R] N :=
         ConcreteCategory.hom_ext _ _ fun u ↦ by
           simp only [Functor.comp_map, Functor.ofSequence_map_homOfLE_succ]
           exact congrArg ULift.up (hg k u.down)) (homOfLE h)
-/-- `liftLinearMap` restricts to the given family on each stage. -/
+/-- {name}`liftLinearMap` restricts to the given family on each stage. -/
 @[simp] theorem liftLinearMap_ι (k : ℕ) (x : (cyclicTotalComplex R A M).homology (n + 2 * k)) :
     liftLinearMap g hg (ι R A M n k x) = g k x :=
   Module.DirectLimit.lift_of (ι := ℕ) g _ x
@@ -224,7 +240,7 @@ theorem hom_ext {n : ℕ} {P : ModuleCat R} {f g : periodicCyclicCohomology R A 
   ModuleCat.hom_ext (linearMap_ext fun k y ↦ congrArg (fun u ↦ u.hom y) (h k))
 
 /-- The universal property of periodic cyclic cohomology: a family of maps out of the stages
-`H^(n+2k)(Tot)` compatible with the periodicity maps factors through `HP^n`. -/
+$`H^{n+2k}(\operatorname{Tot})` compatible with the periodicity maps factors through $`HP^n`. -/
 def desc {n : ℕ} {P : ModuleCat R} (g : ∀ k, (cyclicTotalComplex R A M).homology (n + 2 * k) ⟶ P)
     (hg : ∀ k, cyclicTotalHomologyPeriodicity R A M (n + 2 * k) ≫ g (k + 1) = g k) :
     periodicCyclicCohomology R A M n ⟶ P :=
@@ -240,24 +256,25 @@ theorem ι_desc {n : ℕ} {P : ModuleCat R}
   ModuleCat.hom_ext (LinearMap.ext fun x ↦
     liftLinearMap_ι (fun k ↦ (g k).hom) (fun k x ↦ congrArg (fun u ↦ u.hom x) (hg k)) k x)
 
-/-- The canonical map `H^m(Tot) → HP^n` from a degree `m` equal to `n + 2k`, through the
-identification of `H^m(Tot)` with the `k`-th stage. -/
+/-- The canonical map $`H^m(\operatorname{Tot}) \to HP^n` from a degree {lean}`m` equal to
+$`n + 2k`, through the identification of $`H^m(\operatorname{Tot})` with the {lean}`k`-th stage. -/
 private def ιOfEq (n k : ℕ) {m : ℕ} (h : m = n + 2 * k) :
     (cyclicTotalComplex R A M).homology m ⟶ periodicCyclicCohomology R A M n :=
   eqToHom (by rw [h]) ≫ ι R A M n k
 
-/-- At the degree `n + 2k` itself, `ιOfEq` is the canonical map from the `k`-th stage. -/
+/-- At the degree $`n + 2k` itself, {name}`ιOfEq` is the canonical map from the {lean}`k`-th stage.
+-/
 private theorem ιOfEq_rfl (n k : ℕ) : ιOfEq (R := R) (A := A) (M := M) n k rfl = ι R A M n k := by
   simp [ιOfEq]
 
-/-- The maps `ιOfEq` are compatible with the periodicity map. -/
+/-- The maps {name}`ιOfEq` are compatible with the periodicity map. -/
 private theorem cyclicTotalHomologyPeriodicity_ιOfEq {n k m : ℕ} (h : m = n + 2 * k)
     (h' : m + 2 = n + 2 * (k + 1)) :
     cyclicTotalHomologyPeriodicity R A M m ≫ ιOfEq n (k + 1) h' = ιOfEq n k h := by
   subst h
   simp [ιOfEq]
 
-/-- The map induced by a compatible family, restricted along `ιOfEq`. -/
+/-- The map induced by a compatible family, restricted along {name}`ιOfEq`. -/
 private theorem ιOfEq_desc {n j m : ℕ} (h : m = n + 2 * j) {P : ModuleCat R}
     (g : ∀ k, (cyclicTotalComplex R A M).homology (n + 2 * k) ⟶ P)
     (hg : ∀ k, cyclicTotalHomologyPeriodicity R A M (n + 2 * k) ≫ g (k + 1) = g k) :
@@ -265,13 +282,14 @@ private theorem ιOfEq_desc {n j m : ℕ} (h : m = n + 2 * j) {P : ModuleCat R}
   subst h
   simp [ιOfEq]
 
-/-- Identifications of equal degrees compose with `ιOfEq`. -/
+/-- Identifications of equal degrees compose with {name}`ιOfEq`. -/
 private theorem eqToHom_ιOfEq {n k m m' : ℕ} (e : m' = m) (h : m = n + 2 * k) :
     eqToHom (by rw [e]) ≫ ιOfEq (R := R) (A := A) (M := M) n k h = ιOfEq n k (e.trans h) := by
   subst e
   simp
 
-/-- The periodicity map commutes with identifications of equal degrees, followed by `ιOfEq`. -/
+/-- The periodicity map commutes with identifications of equal degrees, followed by {name}`ιOfEq`.
+-/
 private theorem eqToHom_cyclicTotalHomologyPeriodicity_ιOfEq {n k i m : ℕ} (n' : ℕ)
     (h : m = n + 2 * k) (h' : n + 2 * k + 2 = n' + 2 * i) (h'' : m + 2 = n' + 2 * i) :
     eqToHom (by rw [h]) ≫ cyclicTotalHomologyPeriodicity R A M (n + 2 * k) ≫ ιOfEq n' i h' =
@@ -280,8 +298,9 @@ private theorem eqToHom_cyclicTotalHomologyPeriodicity_ιOfEq {n k i m : ℕ} (n
   simp
 
 variable (R A M) in
-/-- Periodic cyclic cohomology is `2`-periodic: `HP^(n+2) ≅ HP^n`, identifying the stage
-`H^(n+2+2k)(Tot)` of `HP^(n+2)` with the stage `H^(n+2(k+1))(Tot)` of `HP^n`. -/
+/-- Periodic cyclic cohomology is $`2`-periodic: $`HP^{n+2} \cong HP^n`, identifying the stage
+$`H^{n+2+2k}(\operatorname{Tot})` of $`HP^{n+2}` with the stage $`H^{n+2(k+1)}(\operatorname{Tot})`
+of $`HP^n`. -/
 def shiftIso (n : ℕ) :
     periodicCyclicCohomology R A M (n + 2) ≅ periodicCyclicCohomology R A M n where
   hom := desc (fun k ↦ ιOfEq n (k + 1) (by omega)) fun k ↦
@@ -300,8 +319,9 @@ def shiftIso (n : ℕ) :
       cyclicTotalHomologyPeriodicity_ιOfEq rfl, ιOfEq_rfl, Category.comp_id]
 
 variable (R A M) in
-/-- On the `k`-th stage `H^(n+2+2k)(Tot)` of `HP^(n+2)`, the `2`-periodicity isomorphism is the
-canonical map from the `(k + 1)`-st stage `H^(n+2(k+1))(Tot)` of `HP^n`. -/
+/-- On the {lean}`k`-th stage $`H^{n+2+2k}(\operatorname{Tot})` of $`HP^{n+2}`, the $`2`-periodicity
+isomorphism is the canonical map from the $`(k + 1)`-st stage $`H^{n+2(k+1)}(\operatorname{Tot})` of
+$`HP^n`. -/
 @[reassoc (attr := simp)]
 theorem ι_shiftIso_hom (n k : ℕ) :
     ι R A M (n + 2) k ≫ (shiftIso R A M n).hom =
@@ -319,7 +339,7 @@ variable {n : ℕ} (g : ∀ k, (cyclicTotalComplex R A M).homology (n + 2 * k) �
     cyclicTotalHomologyPeriodicity R B N (n + 2 * k) (g k x))
 include g hg
 
-/-- Stage maps commuting with `S` commute with every iterated transition map `S^(j - i)`. -/
+/-- Stage maps commuting with $`S` commute with every iterated transition map $`S^{j - i}`. -/
 theorem stage_comp_transition_of_periodicity (i j : ℕ) (h : i ≤ j) :
     g j ∘ₗ (cyclicTotalHomologyPeriodicTransition R A M n h).hom =
       (cyclicTotalHomologyPeriodicTransition R B N n h).hom ∘ₗ g i :=
@@ -332,10 +352,10 @@ theorem stage_comp_transition_of_periodicity (i j : ℕ) (h : i ≤ j) :
         ConcreteCategory.hom_ext _ _ fun u ↦ by
           simp only [Functor.comp_map, Functor.ofSequence_map_homOfLE_succ]
           exact congrArg ULift.up (hg k u.down)) (homOfLE h)
-/-- Universe-polymorphic functoriality of `HP^n` along stage maps commuting with `S`. -/
+/-- Universe-polymorphic functoriality of $`HP^n` along stage maps commuting with $`S`. -/
 def mapStages : periodicCyclicCohomology R A M n →ₗ[R] periodicCyclicCohomology R B N n :=
   Module.DirectLimit.map g (stage_comp_transition_of_periodicity g hg)
-/-- `mapStages` acts on the `k`-th stage via `g k`. -/
+/-- {name}`mapStages` acts on the {lean}`k`-th stage via {lean}`g k`. -/
 @[simp] theorem mapStages_ι (k : ℕ) (x : (cyclicTotalComplex R A M).homology (n + 2 * k)) :
     mapStages g hg (ι R A M n k x) = ι R B N n k (g k x) :=
   Module.DirectLimit.map_apply_of g (stage_comp_transition_of_periodicity g hg) x
@@ -348,18 +368,18 @@ variable {n : ℕ} (e : ∀ k, (cyclicTotalComplex R A M).homology (n + 2 * k) �
     cyclicTotalHomologyPeriodicity R B N (n + 2 * k) (e k x))
 include e he
 
-/-- Universe-polymorphic `R`-linear equivalence on `HP^n` from stage equivalences. -/
+/-- Universe-polymorphic {lean}`R`-linear equivalence on $`HP^n` from stage equivalences. -/
 def congrStages : periodicCyclicCohomology R A M n ≃ₗ[R] periodicCyclicCohomology R B N n :=
   Module.DirectLimit.congr e (stage_comp_transition_of_periodicity (fun k ↦ (e k).toLinearMap) he)
-/-- The underlying `R`-linear map of `congrStages` is `mapStages`. -/
+/-- The underlying {lean}`R`-linear map of {name}`congrStages` is {name}`mapStages`. -/
 @[simp] theorem coe_congrStages :
     (congrStages e he : periodicCyclicCohomology R A M n →ₗ[R] periodicCyclicCohomology R B N n) =
       mapStages (fun k ↦ (e k).toLinearMap) he := (rfl)
-/-- `congrStages` acts on the `k`-th stage via `e k`. -/
+/-- {name}`congrStages` acts on the {lean}`k`-th stage via {lean}`e k`. -/
 @[simp] theorem congrStages_ι (k : ℕ) (x : (cyclicTotalComplex R A M).homology (n + 2 * k)) :
     congrStages e he (ι R A M n k x) = ι R B N n k (e k x) :=
   Module.DirectLimit.congr_apply_of e _ x
-/-- The inverse of `congrStages` acts on the `k`-th stage via `(e k).symm`. -/
+/-- The inverse of {name}`congrStages` acts on the {lean}`k`-th stage via {lean}`(e k).symm`. -/
 @[simp] theorem congrStages_symm_ι (k : ℕ) (y : (cyclicTotalComplex R B N).homology (n + 2 * k)) :
     (congrStages e he).symm (ι R B N n k y) = ι R A M n k ((e k).symm y) :=
   Module.DirectLimit.congr_symm_apply_of e _ y
@@ -371,7 +391,7 @@ variable (g : ∀ m, (cyclicTotalComplex R A M).homology m →ₗ[R]
   (hg : ∀ m x, g (m + 2) (cyclicTotalHomologyPeriodicity R A M m x) =
     cyclicTotalHomologyPeriodicity R B N m (g m x))
 
-/-- Graded stage maps on `HP^n` commute with `(shiftIso R A M n).hom`. -/
+/-- Graded stage maps on $`HP^n` commute with {lean}`(shiftIso R A M n).hom`. -/
 theorem mapStages_shiftIso_hom (n : ℕ) (z : periodicCyclicCohomology R A M (n + 2)) :
     mapStages (fun k ↦ g (n + 2 * k)) (fun k ↦ hg (n + 2 * k)) ((shiftIso R A M n).hom z) =
       (shiftIso R B N n).hom
@@ -385,7 +405,7 @@ theorem mapStages_shiftIso_hom (n : ℕ) (z : periodicCyclicCohomology R A M (n 
         eqToHom (congrArg (fun m ↦ (cyclicTotalComplex R B N).homology m) e) (g m₁ y) := by
     subst e; simp
   rw [hA, mapStages_ι, mapStages_ι, hB, heq (by omega)]
-/-- Graded stage maps on `HP^n` commute with `(shiftIso R A M n).inv`. -/
+/-- Graded stage maps on $`HP^n` commute with {lean}`(shiftIso R A M n).inv`. -/
 theorem mapStages_shiftIso_inv (n : ℕ) (z : periodicCyclicCohomology R A M n) :
     mapStages (fun k ↦ g (n + 2 + 2 * k)) (fun k ↦ hg (n + 2 + 2 * k)) ((shiftIso R A M n).inv z) =
       (shiftIso R B N n).inv (mapStages (fun k ↦ g (n + 2 * k)) (fun k ↦ hg (n + 2 * k)) z) := by
@@ -404,8 +424,8 @@ section Unital
 variable {R : Type*} {A : Type u} {M : Type v} [CommRing R] [Ring A] [Algebra R A]
   [AddCommGroup M] [Module R M]
 
-/-- If the Hochschild cohomology vanishes above degree `n + 2k`, the transition maps between
-stages `≥ k` are bijective. -/
+/-- If the Hochschild cohomology vanishes above degree $`n + 2k`, the transition maps between
+stages $`\ge k` are bijective. -/
 private theorem bijective_cyclicTotalHomologyPeriodicTransition {n k : ℕ}
     (h : ∀ m, n + 2 * k < m → Limits.IsZero (hochschildCohomology R A M m)) {i j : ℕ}
     (hki : k ≤ i) (hij : i ≤ j) :
@@ -423,9 +443,9 @@ private theorem bijective_cyclicTotalHomologyPeriodicTransition {n k : ℕ}
 
 namespace periodicCyclicCohomology
 
-/-- **Stabilization of periodic cyclic cohomology.** For a unital algebra whose Hochschild
-cohomology `HH^m(A, Hom_R(A, M))` vanishes in all degrees `m > n + 2k`, the canonical map
-`H^(n+2k)(Tot) → HP^n` is an isomorphism. -/
+/-- *Stabilization of periodic cyclic cohomology.* For a unital algebra whose Hochschild cohomology
+$`HH^m(A, \operatorname{Hom}_R(A, M))` vanishes in all degrees $`m > n + 2k`, the canonical map
+$`H^{n+2k}(\operatorname{Tot}) \to HP^n` is an isomorphism. -/
 theorem isIso_ι_of_isZero_hochschildCohomology {n k : ℕ}
     (h : ∀ m, n + 2 * k < m → Limits.IsZero (hochschildCohomology R A M m)) :
     IsIso (ι R A M n k) := by
@@ -452,16 +472,17 @@ variable (R : Type u) (M : Type v) [CommRing R] [AddCommGroup M] [Module R M]
 
 namespace periodicCyclicCohomology
 
-/-- The Hochschild cohomology of the ground ring vanishes in positive degree, so its periodic
-cyclic cohomology `HPⁿ(R; M)` is the cohomology `Hⁿ(Tot)` of its total cyclic bicomplex. -/
+/-- The Hochschild cohomology of the ground ring vanishes in positive degree, so its periodic cyclic
+cohomology $`HP^n(R; M)` is the cohomology $`H^n(\operatorname{Tot})` of its total cyclic bicomplex.
+-/
 instance isIso_ι_self (n : ℕ) : IsIso (ι R R M n 0) :=
   isIso_ι_of_isZero_hochschildCohomology fun _ hm ↦
     isZero_hochschildCohomology_self R M (Nat.ne_zero_of_lt hm)
 
 end periodicCyclicCohomology
 
-/-- The odd periodic cyclic cohomology `HP¹(R; M)` of the ground ring vanishes: `H¹(Tot)` embeds
-into `HH¹(R, Hom_R(R, M)) = 0`. -/
+/-- The odd periodic cyclic cohomology $`HP^1(R; M)` of the ground ring vanishes:
+$`H^1(\operatorname{Tot})` embeds into $`HH^1(R, \operatorname{Hom}_R(R, M)) = 0`. -/
 theorem isZero_periodicCyclicCohomology_self_one :
     Limits.IsZero (periodicCyclicCohomology R R M 1) := by
   have := ModuleCat.isZero_iff_subsingleton.1 (isZero_hochschildCohomology_self R M one_ne_zero)
@@ -478,26 +499,26 @@ section ComparisonScalar
 
 open scoped Nat
 
-/-- The rational normalization scalar comparing the `k`-th cyclic cohomology stage `HC^(n+2k)` with
-the `k`-th stage `H^(n+2k)(Tot)` of the periodic bicomplex direct system, compensating for the
-factor `-((n + 2i + 1) * (n + 2i + 2))` in
-`TauCeti.cyclicCohomology.periodicity_comp_homologyMap_cyclicCochainComplexToTotal`. -/
+/-- The rational normalization scalar comparing the {lean}`k`-th cyclic cohomology stage
+$`HC^{n+2k}` with the {lean}`k`-th stage $`H^{n+2k}(\operatorname{Tot})` of the periodic bicomplex
+direct system, compensating for the factor $`-((n + 2i + 1) \cdot (n + 2i + 2))` in
+{name}`TauCeti.cyclicCohomology.periodicity_comp_homologyMap_cyclicCochainComplexToTotal`. -/
 def periodicComparisonScalar (n k : ℕ) : ℚ :=
   ∏ i ∈ Finset.range k, (-((n + 2 * i + 1 : ℚ) * (n + 2 * i + 2 : ℚ)))⁻¹
 
-/-- At stage zero (`k = 0`), the comparison scalar is `1`. -/
+/-- At stage zero ($`k = 0`), the comparison scalar is $`1`. -/
 @[simp]
 theorem periodicComparisonScalar_zero_right (n : ℕ) : periodicComparisonScalar n 0 = 1 :=
   (rfl)
 
-/-- Stepping from stage `k` to `k + 1` divides by `-((n + 2k + 1) * (n + 2k + 2))`. -/
+/-- Stepping from stage {lean}`k` to $`k + 1` divides by $`-((n + 2k + 1) \cdot (n + 2k + 2))`. -/
 theorem periodicComparisonScalar_succ (n k : ℕ) :
     periodicComparisonScalar n (k + 1) =
       periodicComparisonScalar n k * (-((n + 2 * k + 1 : ℚ) * (n + 2 * k + 2 : ℚ)))⁻¹ :=
   Finset.prod_range_succ _ k
 
-/-- Multiplying the `(k + 1)`-st comparison scalar by `-((n + 2k + 1) * (n + 2k + 2))` recovers the
-`k`-th comparison scalar. -/
+/-- Multiplying the $`(k + 1)`-st comparison scalar by $`-((n + 2k + 1) \cdot (n + 2k + 2))`
+recovers the {lean}`k`-th comparison scalar. -/
 theorem periodicComparisonScalar_mul_neg (n k : ℕ) :
     periodicComparisonScalar n (k + 1) * (-((n + 2 * k + 1 : ℚ) * (n + 2 * k + 2 : ℚ))) =
       periodicComparisonScalar n k := by
@@ -505,17 +526,17 @@ theorem periodicComparisonScalar_mul_neg (n k : ℕ) :
     neg_ne_zero.2 (mul_ne_zero (by positivity) (by positivity))
   rw [periodicComparisonScalar_succ, mul_assoc, inv_mul_cancel₀ hne, mul_one]
 
-/-- Every comparison scalar `periodicComparisonScalar n k` is nonzero. -/
+/-- Every comparison scalar {lean}`periodicComparisonScalar n k` is nonzero. -/
 theorem periodicComparisonScalar_ne_zero (n k : ℕ) : periodicComparisonScalar n k ≠ 0 := by
   refine Finset.prod_ne_zero_iff.2 fun i _ ↦ inv_ne_zero ?_
   exact neg_ne_zero.2 (mul_ne_zero (by positivity) (by positivity))
 
-/-- In any `ℚ`-algebra, the image of `periodicComparisonScalar n k` is a unit. -/
+/-- In any $`\mathbb{Q}`-algebra, the image of {lean}`periodicComparisonScalar n k` is a unit. -/
 theorem isUnit_algebraMap_periodicComparisonScalar {R : Type*} [CommRing R] [Algebra ℚ R]
     (n k : ℕ) : IsUnit (algebraMap ℚ R (periodicComparisonScalar n k)) :=
   (periodicComparisonScalar_ne_zero n k).isUnit.map (algebraMap ℚ R)
 
-/-- Image in `R` of `periodicComparisonScalar_mul_neg`. -/
+/-- Image in {lean}`R` of {name}`periodicComparisonScalar_mul_neg`. -/
 private theorem algebraMap_periodicComparisonScalar_succ_mul_neg {R : Type*} [CommRing R]
     [Algebra ℚ R] (n k : ℕ) :
     algebraMap ℚ R (periodicComparisonScalar n (k + 1)) *
@@ -525,8 +546,8 @@ private theorem algebraMap_periodicComparisonScalar_succ_mul_neg {R : Type*} [Co
     Nat.cast_mul, Nat.cast_ofNat] using
     congrArg (algebraMap ℚ R) (periodicComparisonScalar_mul_neg n k)
 
-/-- Recurrence in `R` for the inverse comparison scalars
-`algebraMap ℚ R (periodicComparisonScalar n k)⁻¹`. -/
+/-- Recurrence in {lean}`R` for the inverse comparison scalars
+{lean}`algebraMap ℚ R (periodicComparisonScalar n k)⁻¹`. -/
 private theorem algebraMap_periodicComparisonScalar_succ_inv {R : Type*} [CommRing R]
     [Algebra ℚ R] (n k : ℕ) :
     algebraMap ℚ R (periodicComparisonScalar n (k + 1))⁻¹ =
@@ -538,8 +559,8 @@ private theorem algebraMap_periodicComparisonScalar_succ_inv {R : Type*} [CommRi
   simpa only [map_mul, map_neg, map_add, map_natCast, map_one, map_ofNat, Nat.cast_add,
     Nat.cast_mul, Nat.cast_ofNat] using congrArg (algebraMap ℚ R) hq
 
-/-- **Even column comparison constant.** For `n = 0` and even degree `2m`, the comparison scalar is
-`(-1)^m / (2m)!`. -/
+/-- *Even column comparison constant.* For $`n = 0` and even degree $`2m`, the comparison scalar is
+$`(-1)^m / (2m)!`. -/
 theorem periodicComparisonScalar_zero_left (m : ℕ) :
     periodicComparisonScalar 0 m = (-1 : ℚ) ^ m / ((2 * m)! : ℚ) := by
   induction m with
@@ -553,8 +574,8 @@ theorem periodicComparisonScalar_zero_left (m : ℕ) :
       pow_succ]
     ring
 
-/-- **Odd column comparison constant.** Relative to degree `1`, the `k`-th odd stage `2k + 1` has
-comparison scalar `(-1)^k / (2k + 1)!`. -/
+/-- *Odd column comparison constant.* Relative to degree $`1`, the {lean}`k`-th odd stage $`2k + 1`
+has comparison scalar $`(-1)^k / (2k + 1)!`. -/
 theorem periodicComparisonScalar_one_left (k : ℕ) :
     periodicComparisonScalar 1 k = (-1 : ℚ) ^ k / ((2 * k + 1)! : ℚ) := by
   induction k with
@@ -581,8 +602,9 @@ open scoped Nat
 variable (R : Type*) (A : Type u) (M : Type v) [CommRing R] [Algebra ℚ R] [Ring A] [Algebra R A]
   [AddCommGroup M] [Module R M]
 
-/-- The transition map `S^(j-i) : HC^(n+2i)(A; M) → HC^(n+2j)(A; M)` of cyclic cohomology in the
-degrees `n + 2k` under Connes' periodicity operator `TauCeti.cyclicCohomology.periodicity`. -/
+/-- The transition map $`S^{j-i} : HC^{n+2i}(A; M) \to HC^{n+2j}(A; M)` of cyclic cohomology in the
+degrees $`n + 2k` under Connes' periodicity operator {name}`TauCeti.cyclicCohomology.periodicity`.
+-/
 def cyclicCohomology.periodicTransition (n : ℕ) {i j : ℕ} (h : i ≤ j) :
     cyclicCohomology R A M (n + 2 * i) ⟶ cyclicCohomology R A M (n + 2 * j) :=
   Functor.OfSequence.map (X := fun k ↦ cyclicCohomology R A M (n + 2 * k))
@@ -594,7 +616,8 @@ theorem cyclicCohomology.periodicTransition_self (n i : ℕ) :
     cyclicCohomology.periodicTransition R A M n (le_refl i) = 𝟙 _ :=
   Functor.OfSequence.map_id _ i
 
-/-- The transition map from the `k`-th to the `(k + 1)`-st stage is Connes' periodicity map `S`. -/
+/-- The transition map from the {lean}`k`-th to the $`(k + 1)`-st stage is Connes' periodicity map
+$`S`. -/
 @[simp]
 theorem cyclicCohomology.periodicTransition_succ (n k : ℕ) :
     cyclicCohomology.periodicTransition R A M n (Nat.le_add_right k 1) =
@@ -610,8 +633,8 @@ theorem cyclicCohomology.periodicTransition_comp (n : ℕ) {i j k : ℕ} (hij : 
   (Functor.OfSequence.map_comp _ i j k hij hjk).symm
 
 variable {R A M} in
-/-- Stage maps on cyclic cohomology commuting with Connes' `S` commute with every iterated
-transition map `S^(j - i)`. -/
+/-- Stage maps on cyclic cohomology commuting with Connes' $`S` commute with every iterated
+transition map $`S^{j - i}`. -/
 theorem cyclicCohomology.stage_comp_periodicTransition_of_periodicity {B : Type u'} {N : Type v'}
     [Ring B] [Algebra R B] [AddCommGroup N] [Module R N] {n : ℕ}
     (g : ∀ k, cyclicCohomology R A M (n + 2 * k) →ₗ[R] cyclicCohomology R B N (n + 2 * k))
@@ -629,8 +652,9 @@ theorem cyclicCohomology.stage_comp_periodicTransition_of_periodicity {B : Type 
           simp only [Functor.comp_map, Functor.ofSequence_map_homOfLE_succ]
           exact congrArg ULift.up (hg k u.down)) (homOfLE h)
 
-/-- Compatibility between `cyclicCohomology.periodicTransition` and
-`cyclicTotalHomologyPeriodicTransition` after rescaling by `periodicComparisonScalar`. -/
+/-- Compatibility between {name}`cyclicCohomology.periodicTransition` and
+{name}`cyclicTotalHomologyPeriodicTransition` after rescaling by {name}`periodicComparisonScalar`.
+-/
 theorem cyclicCohomology.smul_periodicTransition_comp_homologyMap (n : ℕ) {i j : ℕ} (h : i ≤ j) :
     algebraMap ℚ R (periodicComparisonScalar n j) •
         (cyclicCohomology.periodicTransition R A M n h ≫
@@ -654,23 +678,24 @@ theorem cyclicCohomology.smul_periodicTransition_comp_homologyMap (n : ℕ) {i j
 
 namespace periodicCyclicCohomology
 
-/-- The normalized canonical map `HC^(n+2k)(A; M) → HP^n(A; M)` from the `k`-th cyclic cohomology
-stage to periodic cyclic cohomology, scaled by `periodicComparisonScalar n k` so that it commutes
-with Connes' periodicity operator `S`. -/
+/-- The normalized canonical map $`HC^{n+2k}(A; M) \to HP^n(A; M)` from the {lean}`k`-th cyclic
+cohomology stage to periodic cyclic cohomology, scaled by {lean}`periodicComparisonScalar n k` so
+that it commutes with Connes' periodicity operator $`S`. -/
 def fromCyclicCohomology (n k : ℕ) :
     cyclicCohomology R A M (n + 2 * k) ⟶ periodicCyclicCohomology R A M n :=
   algebraMap ℚ R (periodicComparisonScalar n k) •
     (HomologicalComplex.homologyMap (cyclicCochainComplexToTotal R A M) (n + 2 * k) ≫
       ι R A M n k)
 
-/-- Defining formula for `fromCyclicCohomology`. -/
+/-- Defining formula for {name}`fromCyclicCohomology`. -/
 theorem fromCyclicCohomology_def (n k : ℕ) :
     fromCyclicCohomology R A M n k =
       algebraMap ℚ R (periodicComparisonScalar n k) •
         (HomologicalComplex.homologyMap (cyclicCochainComplexToTotal R A M) (n + 2 * k) ≫
           ι R A M n k) := (rfl)
 
-/-- At stage zero (`k = 0`), `fromCyclicCohomology` is the unscaled inclusion into `HP^n`. -/
+/-- At stage zero ($`k = 0`), {name}`fromCyclicCohomology` is the unscaled inclusion into $`HP^n`.
+-/
 @[simp]
 theorem fromCyclicCohomology_zero (n : ℕ) :
     fromCyclicCohomology R A M n 0 =
@@ -679,7 +704,7 @@ theorem fromCyclicCohomology_zero (n : ℕ) :
 
 variable {R A M}
 
-/-- The normalized stage maps commute with every transition map `S^(j-i)` of cyclic cohomology. -/
+/-- The normalized stage maps commute with every transition map $`S^{j-i}` of cyclic cohomology. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem periodicTransition_fromCyclicCohomology {n i j : ℕ} (h : i ≤ j) :
     cyclicCohomology.periodicTransition R A M n h ≫ fromCyclicCohomology R A M n j =
@@ -690,8 +715,8 @@ theorem periodicTransition_fromCyclicCohomology {n i j : ℕ} (h : i ≤ j) :
     cyclicTotalHomologyPeriodicTransition_ι]
 
 variable (R A M) in
-/-- **Compatibility with Connes' operator `S`:**
-`fromCyclicCohomology (k + 1) ∘ S = fromCyclicCohomology k`. -/
+/-- *Compatibility with Connes' operator $`S`:*
+$`\operatorname{fromCyclicCohomology}(k + 1) \circ S = \operatorname{fromCyclicCohomology}(k)`. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem periodicity_fromCyclicCohomology (n k : ℕ) :
     cyclicCohomology.periodicity R A M (n + 2 * k) ≫ fromCyclicCohomology R A M n (k + 1) =
@@ -699,7 +724,7 @@ theorem periodicity_fromCyclicCohomology (n k : ℕ) :
   rw [← cyclicCohomology.periodicTransition_succ, periodicTransition_fromCyclicCohomology]
 
 /-- Every periodic cyclic cohomology class comes from some cyclic cohomology stage
-`HC^(n+2k)(A; M)`. -/
+$`HC^{n+2k}(A; M)`. -/
 theorem exists_fromCyclicCohomology_eq {n : ℕ} (x : periodicCyclicCohomology R A M n) :
     ∃ k y, fromCyclicCohomology R A M n k y = x := by
   obtain ⟨k, z, rfl⟩ := exists_ι_eq x
@@ -709,8 +734,8 @@ theorem exists_fromCyclicCohomology_eq {n : ℕ} (x : periodicCyclicCohomology R
   simp only [fromCyclicCohomology, map_smul, ModuleCat.hom_smul, ModuleCat.hom_comp,
     LinearMap.smul_apply, LinearMap.comp_apply, smul_smul, hu.val_inv_mul, one_smul]
 
-/-- A cyclic cohomology class in `HC^(n+2k)(A; M)` has zero image in `HP^n(A; M)` if and only if
-some iterate of Connes' periodicity operator `S` kills it. -/
+/-- A cyclic cohomology class in $`HC^{n+2k}(A; M)` has zero image in $`HP^n(A; M)` if and only if
+some iterate of Connes' periodicity operator $`S` kills it. -/
 theorem fromCyclicCohomology_eq_zero_iff {n k : ℕ} (y : cyclicCohomology R A M (n + 2 * k)) :
     fromCyclicCohomology R A M n k y = 0 ↔
       ∃ (j : ℕ) (h : k ≤ j), cyclicCohomology.periodicTransition R A M n h y = 0 := by
@@ -735,8 +760,8 @@ theorem fromCyclicCohomology_eq_zero_iff {n k : ℕ} (y : cyclicCohomology R A M
 section LiftLinearMapCyclic
 variable {n : ℕ} {N : Type*} [AddCommMonoid N] [Module R N]
 
-/-- Two `R`-linear maps out of `HP^n(A; M)` into an arbitrary `R`-module agree once they agree on
-all stages `fromCyclicCohomology`. -/
+/-- Two {lean}`R`-linear maps out of $`HP^n(A; M)` into an arbitrary {lean}`R`-module agree once
+they agree on all stages {name}`fromCyclicCohomology`. -/
 theorem linearMap_ext_fromCyclicCohomology {f g : periodicCyclicCohomology R A M n →ₗ[R] N}
     (h : ∀ k y, f (fromCyclicCohomology R A M n k y) = g (fromCyclicCohomology R A M n k y)) :
     f = g := by
@@ -750,7 +775,8 @@ variable (g : ∀ k, cyclicCohomology R A M (n + 2 * k) →ₗ[R] N)
   (hg : ∀ k y, g (k + 1) (cyclicCohomology.periodicity R A M (n + 2 * k) y) = g k y)
 include g hg
 
-/-- Universe-polymorphic `LinearMap` universal property of `HP^n(A; M)` along Connes' `S`. -/
+/-- Universe-polymorphic {name}`LinearMap` universal property of $`HP^n(A; M)` along Connes' $`S`.
+-/
 def liftLinearMapCyclicCohomology : periodicCyclicCohomology R A M n →ₗ[R] N :=
   let e k := LinearEquiv.ofBijective
     (HomologicalComplex.homologyMap (cyclicCochainComplexToTotal R A M) (n + 2 * k)).hom
@@ -767,7 +793,7 @@ def liftLinearMapCyclicCohomology : periodicCyclicCohomology R A M n →ₗ[R] N
     rw [← map_smul (g (k + 1)), ← map_smul (e (k + 1)).symm]
     -- `(n + 2 * k) + 2` is definitionally `n + 2 * (k + 1)` (`Nat.mul_succ`).
     erw [← hcomp, (e (k + 1)).symm_apply_apply]; rw [hg]
-/-- `liftLinearMapCyclicCohomology` restricts to the given family on each cyclic stage. -/
+/-- {name}`liftLinearMapCyclicCohomology` restricts to the given family on each cyclic stage. -/
 @[simp] theorem liftLinearMapCyclicCohomology_fromCyclicCohomology (k : ℕ)
     (y : cyclicCohomology R A M (n + 2 * k)) :
     liftLinearMapCyclicCohomology g hg (fromCyclicCohomology R A M n k y) = g k y := by
@@ -781,7 +807,8 @@ def liftLinearMapCyclicCohomology : periodicCyclicCohomology R A M n →ₗ[R] N
     (bijective_homologyMap_cyclicCochainComplexToTotal R A M (n + 2 * k))).symm_apply_apply y)
 end LiftLinearMapCyclic
 
-/-- Two morphisms out of `HP^n(A; M)` agree once they agree on all stages `fromCyclicCohomology`. -/
+/-- Two morphisms out of $`HP^n(A; M)` agree once they agree on all stages
+{name}`fromCyclicCohomology`. -/
 theorem hom_ext_fromCyclicCohomology {n : ℕ} {P : ModuleCat R}
     {f g : periodicCyclicCohomology R A M n ⟶ P}
     (h : ∀ k, fromCyclicCohomology R A M n k ≫ f = fromCyclicCohomology R A M n k ≫ g) :
@@ -789,9 +816,9 @@ theorem hom_ext_fromCyclicCohomology {n : ℕ} {P : ModuleCat R}
   ModuleCat.hom_ext
     (linearMap_ext_fromCyclicCohomology fun k y ↦ congrArg (fun u ↦ u.hom y) (h k))
 
-/-- **Universal property of `HP^n(A; M)` along Connes' operator `S`:** a family of morphisms out of
-`HC^(n+2k)(A; M)` compatible with `cyclicCohomology.periodicity` factors uniquely through
-`periodicCyclicCohomology R A M n`. -/
+/-- *Universal property of $`HP^n(A; M)` along Connes' operator $`S`:* a family of morphisms out of
+$`HC^{n+2k}(A; M)` compatible with {name}`cyclicCohomology.periodicity` factors uniquely through
+{lean}`periodicCyclicCohomology R A M n`. -/
 def descCyclicCohomology {n : ℕ} {P : ModuleCat R}
     (g : ∀ k, cyclicCohomology R A M (n + 2 * k) ⟶ P)
     (hg : ∀ k, cyclicCohomology.periodicity R A M (n + 2 * k) ≫ g (k + 1) = g k) :
@@ -799,8 +826,8 @@ def descCyclicCohomology {n : ℕ} {P : ModuleCat R}
   ModuleCat.ofHom
     (liftLinearMapCyclicCohomology (fun k ↦ (g k).hom) fun k y ↦ congrArg (fun u ↦ u.hom y) (hg k))
 
-/-- The map out of `HP^n(A; M)` induced by a compatible family restricts to the given family on each
-cyclic cohomology stage. -/
+/-- The map out of $`HP^n(A; M)` induced by a compatible family restricts to the given family on
+each cyclic cohomology stage. -/
 @[reassoc (attr := simp)]
 theorem fromCyclicCohomology_descCyclicCohomology {n : ℕ} {P : ModuleCat R}
     (g : ∀ k, cyclicCohomology R A M (n + 2 * k) ⟶ P)
@@ -814,7 +841,7 @@ end periodicCyclicCohomology
 
 end RationalDirectLimit
 
-/-! ### Ground-ring calibration under Connes' operator `S` -/
+/-! ### Ground-ring calibration under Connes' operator $`S` -/
 
 section GroundRingCalibration
 
@@ -822,8 +849,8 @@ open scoped Nat
 
 variable (R : Type u) (M : Type v) [CommRing R] [Algebra ℚ R] [AddCommGroup M] [Module R M]
 
-/-- Iterating Connes' periodicity operator `m` times from degree zero sends `[a₀ ↦ a₀ • x]` to the
-calibrated product class `[m! (a₀ ⋯ a_(2m)) • x]`. -/
+/-- Iterating Connes' periodicity operator {lean}`m` times from degree zero sends
+$`[a_0 \mapsto a_0 \cdot x]` to the calibrated product class $`[m! (a_0 \cdots a_{2m}) \cdot x]`. -/
 @[simp]
 theorem cyclicCohomology.periodicTransition_zero_mkPiRing (m : ℕ) (x : M) :
     cyclicCohomology.periodicTransition R R M 0 (Nat.zero_le m)
@@ -846,9 +873,10 @@ theorem cyclicCohomology.periodicTransition_zero_mkPiRing (m : ℕ) (x : M) :
     push_cast
     ring
 
-/-- **Scalar calibration in `HP⁰(R; M)`.** Under the normalized stage map `fromCyclicCohomology`
-(with column scalar `(-1)^m / (2m)!`), the degree-`2m` class `[m! (a₀ ⋯ a_(2m)) • x]` maps to the
-degree-zero class `[a₀ ↦ a₀ • x]`. -/
+/-- *Scalar calibration in $`HP^0(R; M)`.* Under the normalized stage map
+{name (full := TauCeti.periodicCyclicCohomology.fromCyclicCohomology)}`fromCyclicCohomology` (with
+column scalar $`(-1)^m / (2m)!`), the degree-$`2m` class $`[m! (a_0 \cdots a_{2m}) \cdot x]` maps to
+the degree-zero class $`[a_0 \mapsto a_0 \cdot x]`. -/
 theorem periodicCyclicCohomology.fromCyclicCohomology_factorial_smul_mkPiRing (m : ℕ) (x : M) :
     periodicCyclicCohomology.fromCyclicCohomology R R M 0 m
         ((m ! : R) •

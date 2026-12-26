@@ -12,58 +12,65 @@ public import Mathlib.RingTheory.RamificationInertia.Inertia
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 
 import TauCeti.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kummer–Dedekind: the primes over `p`, with their residue degrees and ramification indices
+# Kummer–Dedekind: the primes over $`p`, with their residue degrees and ramification indices
 
-Let `R` be an integrally closed domain, let `S` be a Dedekind domain that is a torsion-free
-`R`-algebra, let `x : S` be integral over `R`, and let `p` be a nonzero maximal ideal of `R` that
-is prime to the conductor of `R[x]` in `S`.  Mathlib's `KummerDedekind` file matches the prime
-factors of `p S` with the irreducible factors of `minpoly R x` modulo `p`, and matches their
-multiplicities.  This file turns that match into the form ramification theory uses: a bijection
+Let $`R` be an integrally closed domain, let $`S` be a Dedekind domain that is a torsion-free
+$`R`-algebra, let $`x : S` be integral over $`R`, and let $`p` be a nonzero maximal ideal of $`R`
+that is prime to the conductor of $`R[x]` in $`S`. Mathlib's
+{module}`Mathlib.NumberTheory.KummerDedekind` file matches the prime factors of $`pS` with the
+irreducible factors of $`\operatorname{minpoly}(R, x)` modulo $`p`, and matches their
+multiplicities. This file turns that match into the form ramification theory uses: a bijection
 
-`p.primesOver S ≃ {normalized irreducible factors of minpoly R x mod p}`
+$`\operatorname{primesOver}(p, S) \simeq \{\text{normalized irreducible factors of } \operatorname{minpoly}(R, x) \bmod p\}`
 
-under which the **residue degree** of a prime is the degree of the matching polynomial factor and
-its **ramification index** is the multiplicity of that factor.  Together these say that the
-factorization of `minpoly R x` modulo `p` computes the splitting of `p` in `S` completely, which
-is the content of the Kummer–Dedekind criterion as it is used in practice.
+under which the *residue degree* of a prime is the degree of the matching polynomial factor and its
+*ramification index* is the multiplicity of that factor. Together these say that the factorization
+of $`\operatorname{minpoly}(R, x)` modulo $`p` computes the splitting of $`p` in $`S` completely,
+which is the content of the Kummer–Dedekind criterion as it is used in practice.
 
-The prime attached to a factor is explicit: it is `span (p S ∪ {Q (x)})` for any lift `Q` of the
-factor, so the bijection can be evaluated on a concrete example.
+The prime attached to a factor is explicit: it is $`\operatorname{span}(pS \cup \{Q(x)\})` for any
+lift $`Q` of the factor, so the bijection can be evaluated on a concrete example.
 
 ## Main definitions
 
-* `TauCeti.KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk`: the bijection between the
-  primes of `S` over `p` and the normalized irreducible factors of `minpoly R x` modulo `p`.
-* `TauCeti.KummerDedekind.quotientEquivQuotientSpan`: the isomorphism
-  `(R ⧸ p)[X] ⧸ (Q) ≃+* S ⧸ span (p S ∪ {Q (x)})` for any `Q` whose reduction modulo `p` divides
-  `minpoly R x` modulo `p`; for `Q` a lift of a normalized irreducible factor it computes the
-  residue field at the attached prime.
+* {forward}`TauCeti.KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk`: the bijection between
+  the primes of $`S` over $`p` and the normalized irreducible factors of
+  $`\operatorname{minpoly}(R, x)` modulo $`p`.
+* {forward}`TauCeti.KummerDedekind.quotientEquivQuotientSpan`: the isomorphism
+  $`(R / p)[X] / (Q) \simeq_{+*} S / \operatorname{span}(pS \cup \{Q(x)\})` for any $`Q` whose
+  reduction modulo $`p` divides $`\operatorname{minpoly}(R, x)` modulo $`p`; for $`Q` a lift of a
+  normalized irreducible factor it computes the residue field at the attached prime.
 
 ## Main results
 
-* `TauCeti.KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk_symm_apply_coe`: the prime
-  attached to the class of `Q` is `span (p S ∪ {Q (x)})`.
-* `TauCeti.KummerDedekind.inertiaDeg_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply`: its
-  residue degree is the degree of the factor.
-* `TauCeti.KummerDedekind.ramificationIdx_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply`:
-  its ramification index is the multiplicity of the factor in `minpoly R x` modulo `p`.
-* `TauCeti.KummerDedekind.Ideal.irreducible_map_iff_irreducible_minpoly`: `p` stays prime in `S`
-  exactly when `minpoly R x` is irreducible modulo `p`.
+* {forward}`TauCeti.KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk_symm_apply_coe`: the
+  prime attached to the class of $`Q` is $`\operatorname{span}(pS \cup \{Q(x)\})`.
+* {forward}`TauCeti.KummerDedekind.inertiaDeg_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply`:
+  its residue degree is the degree of the factor.
+* {forward}`TauCeti.KummerDedekind.ramificationIdx_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply`:
+  its ramification index is the multiplicity of the factor in $`\operatorname{minpoly}(R, x)` modulo
+  $`p`.
+* {forward}`TauCeti.KummerDedekind.Ideal.irreducible_map_iff_irreducible_minpoly`: $`p` stays prime
+  in $`S` exactly when $`\operatorname{minpoly}(R, x)` is irreducible modulo $`p`.
 
 ## Provenance
 
 These are the arbitrary-Dedekind-domain form of Xavier Roblot's
-`NumberField.Ideal.primesOverSpanEquivMonicFactorsMod`,
-`NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply` and
-`NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply` of
-`Mathlib/NumberTheory/NumberField/Ideal/KummerDedekind.lean`, and the proofs follow his, with the
-`ℤ`-to-`ZMod p` plumbing that his statements need dropped.
+{name (scope := "Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind")}`NumberField.Ideal.primesOverSpanEquivMonicFactorsMod`,
+{name (scope := "Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind")}`NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply`
+and
+{name (scope := "Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind")}`NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply`
+of {module -checked}`Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind`, and the proofs follow
+his, with the $`\mathbb{Z}`-to-{forward_lean}`ZMod p` plumbing that his statements need dropped.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, Proposition 8.3.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, Proposition 8.3.
 -/
 
 public section
@@ -84,9 +91,9 @@ variable (hp : p.IsMaximal) (hp0 : p ≠ ⊥)
 attribute [local instance] Ideal.Quotient.field
 
 open scoped Classical in
-/-- **The Kummer–Dedekind criterion**: the primes of `S` lying over a nonzero maximal ideal `p` of
-`R` prime to the conductor of `R[x]` correspond to the normalized irreducible factors of
-`minpoly R x` modulo `p`. -/
+/-- *The Kummer–Dedekind criterion*: the primes of {lean}`S` lying over a nonzero maximal ideal
+{lean}`p` of {lean}`R` prime to the conductor of $`R[x]` correspond to the normalized irreducible
+factors of {lean}`minpoly R x` modulo {lean}`p`. -/
 noncomputable def primesOverEquivNormalizedFactorsMinPolyMk :
     p.primesOver S ≃
       {d : (R ⧸ p)[X] | d ∈ normalizedFactors ((minpoly R x).map (Ideal.Quotient.mk p))} :=
@@ -95,9 +102,9 @@ noncomputable def primesOverEquivNormalizedFactorsMinPolyMk :
       (KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hp hp0 hx hx')
 
 open scoped Classical in
-/-- The prime of `S` attached by
-`TauCeti.KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk` to the class modulo `p` of a
-lift `Q` is spanned by `p S` together with `Q (x)`. -/
+/-- The prime of {lean}`S` attached by
+{name}`TauCeti.KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk` to the class modulo
+{lean}`p` of a lift {lean}`Q` is spanned by $`pS` together with $`Q(x)`. -/
 theorem primesOverEquivNormalizedFactorsMinPolyMk_symm_apply_coe {Q : R[X]}
     (hQ : Q.map (Ideal.Quotient.mk p) ∈
       normalizedFactors ((minpoly R x).map (Ideal.Quotient.mk p))) :
@@ -107,11 +114,12 @@ theorem primesOverEquivNormalizedFactorsMinPolyMk_symm_apply_coe {Q : R[X]}
   KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span
     hp hQ hp0 hx hx'
 
-/-- **The residue ring at a Kummer–Dedekind factor**: for `Q` a polynomial whose reduction modulo
-`p` divides `minpoly R x` modulo `p`, the quotient of `S` by `span (p S ∪ {Q (x)})` is
-`(R ⧸ p)[X]` modulo the reduction of `Q`. When `Q` lifts a normalized irreducible factor and `p` is
-a nonzero maximal ideal, that ideal is the prime of `S` over `p` attached to the factor, so this
-computes its residue field. -/
+/-- *The residue ring at a Kummer–Dedekind factor*: for {lean}`Q` a polynomial whose reduction
+modulo {lean}`p` divides {lean}`minpoly R x` modulo {lean}`p`, the quotient of {lean}`S` by
+$`\operatorname{span}(pS \cup \{Q(x)\})` is $`(R / p)[X]` modulo the reduction of {lean}`Q`. When
+{lean}`Q` lifts a normalized irreducible factor and {lean}`p` is a nonzero maximal ideal, that ideal
+is the prime of {lean}`S` over {lean}`p` attached to the factor, so this computes its residue field.
+-/
 noncomputable def quotientEquivQuotientSpan {Q : R[X]}
     (hQ : Q.map (Ideal.Quotient.mk p) ∣ (minpoly R x).map (Ideal.Quotient.mk p)) :
     (R ⧸ p)[X] ⧸ span {Q.map (Ideal.Quotient.mk p)} ≃+*
@@ -130,8 +138,8 @@ noncomputable def quotientEquivQuotientSpan {Q : R[X]}
           KummerDedekind.quotMapEquivQuotQuotMap_symm_apply hx hx' Q])).trans <|
     (DoubleQuot.quotQuotEquivQuotSup _ _).trans (Ideal.quotEquivOfEq h₂)
 
-/-- `TauCeti.KummerDedekind.quotientEquivQuotientSpan` carries the class of a polynomial `P` over
-`R ⧸ p` to the class of `P (x)`. -/
+/-- {name}`TauCeti.KummerDedekind.quotientEquivQuotientSpan` carries the class of a polynomial
+{lean}`P` over $`R / p` to the class of $`P(x)`. -/
 @[simp]
 theorem quotientEquivQuotientSpan_mk {Q : R[X]}
     (hQ : Q.map (Ideal.Quotient.mk p) ∣ (minpoly R x).map (Ideal.Quotient.mk p)) (P : R[X]) :
@@ -147,9 +155,9 @@ theorem quotientEquivQuotientSpan_mk {Q : R[X]}
   rfl
 
 open scoped Classical in
-/-- **The residue degree of a Kummer–Dedekind factor is the degree of the factor**: the prime of
-`S` over `p` attached to a normalized irreducible factor `d` of `minpoly R x` modulo `p` has
-`Ideal.inertiaDeg` equal to `d.natDegree`. -/
+/-- *The residue degree of a Kummer–Dedekind factor is the degree of the factor*: the prime of
+{lean}`S` over {lean}`p` attached to a normalized irreducible factor {lean}`d` of
+{lean}`minpoly R x` modulo {lean}`p` has {name}`Ideal.inertiaDeg` equal to {lean}`d.natDegree`. -/
 theorem inertiaDeg_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply {d : (R ⧸ p)[X]}
     (hd : d ∈ normalizedFactors ((minpoly R x).map (Ideal.Quotient.mk p))) :
     (((primesOverEquivNormalizedFactorsMinPolyMk hp hp0 hx hx').symm ⟨d, hd⟩ :
@@ -170,9 +178,10 @@ theorem inertiaDeg_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply {d : (R 
     (quotientEquivQuotientSpan_mk hx hx' (dvd_of_mem_normalizedFactors hd) (C r)).symm
 
 open scoped Classical in
-/-- **The ramification index of a Kummer–Dedekind factor is its multiplicity**: the prime of `S`
-over `p` attached to a normalized irreducible factor `d` of `minpoly R x` modulo `p` has
-`Ideal.ramificationIdx` equal to the multiplicity of `d` in `minpoly R x` modulo `p`. -/
+/-- *The ramification index of a Kummer–Dedekind factor is its multiplicity*: the prime of {lean}`S`
+over {lean}`p` attached to a normalized irreducible factor {lean}`d` of {lean}`minpoly R x` modulo
+{lean}`p` has {name}`Ideal.ramificationIdx` equal to the multiplicity of {lean}`d` in
+{lean}`minpoly R x` modulo {lean}`p`. -/
 theorem ramificationIdx_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply {d : (R ⧸ p)[X]}
     (hd : d ∈ normalizedFactors ((minpoly R x).map (Ideal.Quotient.mk p))) :
     (((primesOverEquivNormalizedFactorsMinPolyMk hp hp0 hx hx').symm ⟨d, hd⟩ :
@@ -190,8 +199,10 @@ theorem ramificationIdx_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply {d 
 namespace Ideal
 
 open scoped Classical in
-/-- **The converse of `Ideal.irreducible_map_of_irreducible_minpoly`.** If `p S` is irreducible,
-that is, if `p` stays prime in `S`, then `minpoly R x` modulo `p` is irreducible. -/
+/-- *The converse of
+{name}`KummerDedekind.Ideal.irreducible_map_of_irreducible_minpoly`.*
+If $`pS` is irreducible, that is, if {lean}`p` stays prime in {lean}`S`, then {lean}`minpoly R x`
+modulo {lean}`p` is irreducible. -/
 theorem irreducible_minpoly_of_irreducible_map (hp : p.IsMaximal)
     (hx : (conductor R x).comap (algebraMap R S) ⊔ p = ⊤) (hx' : IsIntegral R x)
     (h : Irreducible (p.map (algebraMap R S))) :
@@ -207,8 +218,8 @@ theorem irreducible_minpoly_of_irreducible_map (hp : p.IsMaximal)
         hx')).symm
   exact card_normalizedFactors_eq_one_iff.mp hcard
 
-/-- **The Kummer–Dedekind irreducibility criterion.** `p` stays prime in `S` exactly when
-`minpoly R x` is irreducible modulo `p`. -/
+/-- *The Kummer–Dedekind irreducibility criterion.* {lean}`p` stays prime in {lean}`S` exactly when
+{lean}`minpoly R x` is irreducible modulo {lean}`p`. -/
 theorem irreducible_map_iff_irreducible_minpoly (hp : p.IsMaximal) (hp0 : p ≠ ⊥)
     (hx : (conductor R x).comap (algebraMap R S) ⊔ p = ⊤) (hx' : IsIntegral R x) :
     Irreducible (p.map (algebraMap R S)) ↔

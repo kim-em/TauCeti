@@ -7,80 +7,88 @@ module
 
 public import TauCeti.RingTheory.CyclicCohomology.Periodicity.Comparison
 import TauCeti.Algebra.Algebra.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Connes' operator `B` and the exactness of the SBI sequence
+# Connes' operator $`B` and the exactness of the SBI sequence
 
-Let `A` be a unital algebra. This file constructs the map
-`B : HH^(m+1)(A, Hom_R(A, M)) → H^m(Tot)` from Hochschild cohomology to the cohomology of the
-total complex of Connes' cyclic bicomplex, and completes the proof that the SBI sequence
+Let $`A` be a unital algebra. This file constructs the map
+$`B : HH^{m+1}(A, \operatorname{Hom}_R(A, M)) \to H^m(\operatorname{Tot})` from Hochschild
+cohomology to the cohomology of the total complex of Connes' cyclic bicomplex, and completes the
+proof that the SBI sequence
 
-`0 → H^0(Tot) →I HH^0 → 0 → H^1(Tot) →I HH^1 →B H^0(Tot) →S H^2(Tot) →I HH^2 →B H^1(Tot) → ⋯`
+$`0 \to H^0(\operatorname{Tot}) \xrightarrow{I} HH^0 \to 0 \to H^1(\operatorname{Tot}) \xrightarrow{I} HH^1 \xrightarrow{B} H^0(\operatorname{Tot}) \xrightarrow{S} H^2(\operatorname{Tot}) \xrightarrow{I} HH^2 \xrightarrow{B} H^1(\operatorname{Tot}) \to \cdots`
 
-of the bicomplex is exact at every term. Exactness at `H^(m+2)(Tot)`, between `S` and `I`, is
-`TauCeti.exact_cyclicTotalHomologyPeriodicity_homologyMap_cyclicTotalComplexToHochschild`; this
-file proves it at `HH^(m+1)`, at `H^m(Tot)` between `B` and `S`, and at the initial terms
-`H^0(Tot)`, `HH^0` and `H^1(Tot)`.
+of the bicomplex is exact at every term. Exactness at $`H^{m+2}(\operatorname{Tot})`, between $`S`
+and $`I`, is
+{name}`TauCeti.exact_cyclicTotalHomologyPeriodicity_homologyMap_cyclicTotalComplexToHochschild`;
+this file proves it at $`HH^{m+1}`, at $`H^m(\operatorname{Tot})` between $`B` and $`S`, and at the
+initial terms $`H^0(\operatorname{Tot})`, $`HH^0` and $`H^1(\operatorname{Tot})`.
 
-The map `B` is Connes' operator on Hochschild cohomology,
-`TauCeti.hochschildCohomology.connesB`, followed by the inclusion of cyclic cochains into column
-zero of the total complex. It is the connecting map of the sequence: a Hochschild cocycle `φ` of
-degree `m + 1` lifts to the total cochain `φ + s (1 - λ) φ` in columns zero and one, where `s` is
-the contraction of the bar complex, and the total differential of this lift is `N s (1 - λ) φ = B φ`
-in column two, the image of `B φ` under the periodicity map. The other ingredient is that the bar
-complex in column one is contractible: if the total differential of a total cochain vanishing in
-column zero lies in the image of the periodicity map, then its preimage is a total coboundary
-(or zero, in degree zero).
+The map $`B` is Connes' operator on Hochschild cohomology,
+{name}`TauCeti.hochschildCohomology.connesB`, followed by the inclusion of cyclic cochains into
+column zero of the total complex. It is the connecting map of the sequence: a Hochschild cocycle
+$`\varphi` of degree $`m + 1` lifts to the total cochain $`\varphi + s(1 - \lambda)\varphi` in
+columns zero and one, where $`s` is the contraction of the bar complex, and the total differential
+of this lift is $`N s (1 - \lambda) \varphi = B \varphi` in column two, the image of $`B \varphi`
+under the periodicity map. The other ingredient is that the bar complex in column one is
+contractible: if the total differential of a total cochain vanishing in column zero lies in the
+image of the periodicity map, then its preimage is a total coboundary (or zero, in degree zero).
 
-When `1, 2, …, m + 1` are invertible in `R` (for instance over a ring containing `ℚ`), the total
-cohomology is cyclic cohomology in degrees `m` and `m + 1`
-(`TauCeti.quasiIsoAt_cyclicCochainComplexToTotal`), so the exactness at `HH^(m+1)` gives the
-exactness of `HC^(m+1) →I HH^(m+1) →B HC^m` for the maps `TauCeti.cyclicCohomology.toHochschild`
-and `TauCeti.hochschildCohomology.connesB` defined by cyclic cochains. (Exactness at `HC^1`, the
-injectivity of `I`, holds over every commutative ring, see
-`TauCeti.cyclicCohomology.injective_toHochschild_one`.) Over a `ℚ`-algebra,
-`TauCeti.RingTheory.CyclicCohomology.Periodicity.Comparison` identifies Connes' periodicity
-operator `TauCeti.cyclicCohomology.periodicity` with `-((m + 1) * (m + 2))` times the bicomplex
-periodicity map and proves exactness of `HC^m →S HC^(m+2) →I HH^(m+2)`; combining that comparison
-with `exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity` yields exactness of
-`HH^(m+1) →B HC^m →S HC^(m+2)` and the injectivity and surjectivity criteria for `S` on cyclic
-cohomology.
+When $`1, 2, \ldots, m + 1` are invertible in $`R` (for instance over a ring containing
+$`\mathbb{Q}`), the total cohomology is cyclic cohomology in degrees $`m` and $`m + 1`
+({name}`TauCeti.quasiIsoAt_cyclicCochainComplexToTotal`), so the exactness at $`HH^{m+1}` gives the
+exactness of $`HC^{m+1} \xrightarrow{I} HH^{m+1} \xrightarrow{B} HC^m` for the maps
+{name}`TauCeti.cyclicCohomology.toHochschild` and {name}`TauCeti.hochschildCohomology.connesB`
+defined by cyclic cochains. (Exactness at $`HC^1`, the injectivity of $`I`, holds over every
+commutative ring, see {name}`TauCeti.cyclicCohomology.injective_toHochschild_one`.) Over a
+$`\mathbb{Q}`-algebra, {module}`TauCeti.RingTheory.CyclicCohomology.Periodicity.Comparison`
+identifies Connes' periodicity operator {name}`TauCeti.cyclicCohomology.periodicity` with
+$`-((m + 1) \cdot (m + 2))` times the bicomplex periodicity map and proves exactness of
+$`HC^m \xrightarrow{S} HC^{m+2} \xrightarrow{I} HH^{m+2}`; combining that comparison with
+{forward (full := TauCeti.exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity)}`exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity`
+yields exactness of $`HH^{m+1} \xrightarrow{B} HC^m \xrightarrow{S} HC^{m+2}` and the injectivity
+and surjectivity criteria for $`S` on cyclic cohomology.
 
 ## Main definitions
 
-* `TauCeti.cyclicTotalHomologyConnesB`: the map `B : HH^(m+1)(A, Hom_R(A, M)) → H^m(Tot)`.
+* {forward}`TauCeti.cyclicTotalHomologyConnesB`: the map
+  $`B : HH^{m+1}(A, \operatorname{Hom}_R(A, M)) \to H^m(\operatorname{Tot})`.
 
 ## Main results
 
-* `TauCeti.cyclicTotalHomologyConnesB_mk`: `B` sends the class of a Hochschild cocycle `φ` to the
-  class of the cyclic cocycle `B φ` in column zero.
-* `TauCeti.cyclicTotalHomologyMk_eq_zero_iff`: for a unital algebra, a total cocycle has zero class
-  exactly when its image under the periodicity map is the total differential of a total cochain
-  vanishing in column zero.
-* `TauCeti.exact_homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyConnesB`:
-  `H^(m+1)(Tot) → HH^(m+1) → H^m(Tot)` is exact.
-* `TauCeti.exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity`:
-  `HH^(m+1) → H^m(Tot) → H^(m+2)(Tot)` is exact.
-* `TauCeti.injective_cyclicTotalHomologyPeriodicity_of_isZero`,
-  `TauCeti.surjective_cyclicTotalHomologyPeriodicity_of_isZero`: `S : H^m(Tot) → H^(m+2)(Tot)` is
-  injective when `HH^(m+1)` vanishes and surjective when `HH^(m+2)` vanishes.
-* `TauCeti.isIso_homologyMap_cyclicTotalComplexToHochschild_zero`,
-  `TauCeti.injective_homologyMap_cyclicTotalComplexToHochschild_one`: `I` is an isomorphism in
-  degree zero and injective in degree one, for a possibly nonunital algebra.
-* `TauCeti.cyclicCohomology.exact_toHochschild_connesB`: when `1, 2, …, m + 1` are invertible in
-  `R`, `HC^(m+1) → HH^(m+1) → HC^m` is exact.
-* `TauCeti.hochschildCohomology.connesB_comp_periodicity`,
-  `TauCeti.cyclicCohomology.exact_connesB_periodicity`: over a `ℚ`-algebra, `S ∘ B = 0` and
-  `HH^(m+1) →B HC^m →S HC^(m+2)` is exact.
-* `TauCeti.cyclicCohomology.injective_periodicity_of_isZero`,
-  `TauCeti.cyclicCohomology.surjective_periodicity_of_isZero`: over a `ℚ`-algebra,
-  `S : HC^m → HC^(m+2)` is injective when `HH^(m+1)` vanishes and surjective when `HH^(m+2)`
-  vanishes.
+* {forward}`TauCeti.cyclicTotalHomologyConnesB_mk`: $`B` sends the class of a Hochschild cocycle
+  $`\varphi` to the class of the cyclic cocycle $`B \varphi` in column zero.
+* {forward}`TauCeti.cyclicTotalHomologyMk_eq_zero_iff`: for a unital algebra, a total cocycle has
+  zero class exactly when its image under the periodicity map is the total differential of a total
+  cochain vanishing in column zero.
+* {forward}`TauCeti.exact_homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyConnesB`:
+  $`H^{m+1}(\operatorname{Tot}) \to HH^{m+1} \to H^m(\operatorname{Tot})` is exact.
+* {forward}`TauCeti.exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity`:
+  $`HH^{m+1} \to H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` is exact.
+* {forward}`TauCeti.injective_cyclicTotalHomologyPeriodicity_of_isZero`,
+  {forward}`TauCeti.surjective_cyclicTotalHomologyPeriodicity_of_isZero`:
+  $`S : H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` is injective when $`HH^{m+1}`
+  vanishes and surjective when $`HH^{m+2}` vanishes.
+* {forward}`TauCeti.isIso_homologyMap_cyclicTotalComplexToHochschild_zero`,
+  {forward}`TauCeti.injective_homologyMap_cyclicTotalComplexToHochschild_one`: $`I` is an
+  isomorphism in degree zero and injective in degree one, for a possibly nonunital algebra.
+* {forward}`TauCeti.cyclicCohomology.exact_toHochschild_connesB`: when $`1, 2, \ldots, m + 1` are
+  invertible in $`R`, $`HC^{m+1} \to HH^{m+1} \to HC^m` is exact.
+* {forward}`TauCeti.hochschildCohomology.connesB_comp_periodicity`,
+  {forward}`TauCeti.cyclicCohomology.exact_connesB_periodicity`: over a $`\mathbb{Q}`-algebra,
+  $`S \circ B = 0` and $`HH^{m+1} \xrightarrow{B} HC^m \xrightarrow{S} HC^{m+2}` is exact.
+* {forward}`TauCeti.cyclicCohomology.injective_periodicity_of_isZero`,
+  {forward}`TauCeti.cyclicCohomology.surjective_periodicity_of_isZero`: over a
+  $`\mathbb{Q}`-algebra, $`S : HC^m \to HC^{m+2}` is injective when $`HH^{m+1}` vanishes and
+  surjective when $`HH^{m+2}` vanishes.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §§2.1–2.2 and §2.4.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§2.1–2.2 and §2.4.
 -/
 
 public section
@@ -100,8 +108,9 @@ section Cochains
 variable {R A M : Type*} [CommRing R] [Semiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
-/-- The lift `φ + s (1 - λ) φ` of a Hochschild `(m + 1)`-cochain `φ` to a total cochain of degree
-`m + 1`, with `φ` in column zero and `s (1 - λ) φ` in column one. -/
+/-- The lift $`\varphi + s(1 - \lambda)\varphi` of a Hochschild $`(m + 1)`-cochain {lean}`φ` to a
+total cochain of degree $`m + 1`, with {lean}`φ` in column zero and $`s(1 - \lambda)\varphi` in
+column one. -/
 private def cyclicTotalLift {m : ℕ} (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (m + 1 + 1) ↦
     A) M) :
     cyclicTotalCochains R A M (m + 1) :=
@@ -111,21 +120,22 @@ private def cyclicTotalLift {m : ℕ} (φ : MultilinearMap (RingHom.id R) (fun _
       (single_mem_cyclicTotalCochains (Nat.le_succ m) _)⟩
 
 omit [IsScalarTower R A A] [SMulCommClass R A A] in
-/-- The column-zero component of the lift of `φ` is `φ`. -/
+/-- The column-zero component of the lift of {lean}`φ` is {lean}`φ`. -/
 private theorem cyclicTotalLift_apply_column_zero {m : ℕ}
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (m + 1 + 1) ↦ A) M) :
     (cyclicTotalLift φ).val (m + 1) = φ := by
   simp [cyclicTotalLift]
 
 omit [IsScalarTower R A A] [SMulCommClass R A A] in
-/-- The column-one component of the lift of `φ` is `s (1 - λ) φ`. -/
+/-- The column-one component of the lift of {lean}`φ` is $`s(1 - \lambda)\varphi`. -/
 private theorem cyclicTotalLift_apply_column_one {m : ℕ}
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (m + 1 + 1) ↦ A) M) :
     (cyclicTotalLift φ).val m = barContraction R A M m ((1 - cyclicOperator R A M (m + 1)) φ) := by
   simp [cyclicTotalLift]
 
-/-- **The total differential of the lift.** For a Hochschild cocycle `φ`, the total differential
-of `φ + s (1 - λ) φ` is `N s (1 - λ) φ = B φ` in row `m`, column two. -/
+/-- *The total differential of the lift.* For a Hochschild cocycle {lean}`φ`, the total differential
+of $`\varphi + s(1 - \lambda)\varphi` is $`N s (1 - \lambda) \varphi = B \varphi` in row {lean}`m`,
+column two. -/
 private theorem coe_cyclicTotalDifferential_cyclicTotalLift {m : ℕ}
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (m + 1 + 1) ↦ A) M}
     (hφ : hochschildCoboundary R A M (m + 1) φ = 0) :
@@ -163,8 +173,9 @@ private theorem coe_cyclicTotalDifferential_cyclicTotalLift {m : ℕ}
   · rw [Pi.single_eq_of_ne (show q ≠ m by omega)]
     exact coe_cyclicTotalCochains_apply_of_lt _ hq
 
-/-- Let `y` be a total cochain of degree `k + 1` vanishing in column zero whose total differential
-vanishes in column one. Then its column-one component is a cocycle for the bar coboundary. -/
+/-- Let {lean}`y` be a total cochain of degree $`k + 1` vanishing in column zero whose total
+differential vanishes in column one. Then its column-one component is a cocycle for the bar
+coboundary. -/
 private theorem barCoboundary_eq_zero_of_cyclicTotalDifferential_apply_eq_zero {k : ℕ}
     (y : cyclicTotalCochains R A M (k + 1)) (hy : y.val (k + 1) = 0)
     (h : (cyclicTotalDifferential R A M (k + 1) y).val (k + 1) = 0) :
@@ -174,7 +185,7 @@ private theorem barCoboundary_eq_zero_of_cyclicTotalDifferential_apply_eq_zero {
     cyclicBicomplexVertical_of_odd odd_one, LinearMap.neg_apply, neg_eq_zero] at h
 
 /-- A total cochain of degree one vanishing in column zero whose total differential vanishes in
-column one is zero: the bar coboundary is injective on `0`-cochains. -/
+column one is zero: the bar coboundary is injective on $`0`-cochains. -/
 private theorem eq_zero_of_cyclicTotalDifferential_apply_one_eq_zero
     (y : cyclicTotalCochains R A M 1) (hy : y.val 1 = 0)
     (h : (cyclicTotalDifferential R A M 1 y).val 1 = 0) : y = 0 := by
@@ -188,9 +199,9 @@ private theorem eq_zero_of_cyclicTotalDifferential_apply_one_eq_zero
   · exact hy
   · exact coe_cyclicTotalCochains_apply_of_lt y hq
 
-/-- **The bar complex in column one is contractible, degree zero.** Let `y` be a total cochain of
-degree one vanishing in column zero whose total differential is the image under the periodicity map
-of a total cochain `v` of degree zero. Then `v` vanishes. -/
+/-- *The bar complex in column one is contractible, degree zero.* Let {lean}`y` be a total cochain
+of degree one vanishing in column zero whose total differential is the image under the periodicity
+map of a total cochain {lean}`v` of degree zero. Then {lean}`v` vanishes. -/
 private theorem eq_zero_of_coe_eq_coe_cyclicTotalDifferential (v : cyclicTotalCochains R A M 0)
     (y : cyclicTotalCochains R A M 1) (hy : y.val 1 = 0)
     (h : v.val = (cyclicTotalDifferential R A M 1 y).val) : v = 0 := by
@@ -198,9 +209,9 @@ private theorem eq_zero_of_coe_eq_coe_cyclicTotalDifferential (v : cyclicTotalCo
     (by rw [← h]; exact coe_cyclicTotalCochains_apply_of_lt v one_pos), map_zero] at h
   exact Subtype.ext h
 
-/-- **The bar complex in column one is contractible.** Let `y` be a total cochain of degree
-`n + 2` vanishing in column zero whose total differential is the image under the periodicity map of
-a total cochain `v` of degree `n + 1`. Then `v` is a total coboundary. -/
+/-- *The bar complex in column one is contractible.* Let {lean}`y` be a total cochain of degree
+$`n + 2` vanishing in column zero whose total differential is the image under the periodicity map of
+a total cochain {lean}`v` of degree $`n + 1`. Then {lean}`v` is a total coboundary. -/
 private theorem exists_cyclicTotalDifferential_eq_of_coe_eq_coe_cyclicTotalDifferential {n : ℕ}
     (v : cyclicTotalCochains R A M (n + 1)) (y : cyclicTotalCochains R A M (n + 2))
     (hy : y.val (n + 2) = 0) (h : v.val = (cyclicTotalDifferential R A M (n + 2) y).val) :
@@ -224,8 +235,9 @@ variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [NonUnitalSemiring A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
 /-- In degree zero, the projection onto column zero is an isomorphism
-`H^0(Tot) → HH^0(A, Hom_R(A, M))`: every `0`-cochain is cyclic, and there are no coboundaries in
-degree zero. This is the exactness of the SBI sequence at `H^0(Tot)` and at `HH^0`. -/
+$`H^0(\operatorname{Tot}) \to HH^0(A, \operatorname{Hom}_R(A, M))`: every $`0`-cochain is cyclic,
+and there are no coboundaries in degree zero. This is the exactness of the SBI sequence at
+$`H^0(\operatorname{Tot})` and at $`HH^0`. -/
 instance isIso_homologyMap_cyclicTotalComplexToHochschild_zero :
     IsIso (HomologicalComplex.homologyMap (cyclicTotalComplexToHochschild R A M) 0) := by
   rw [ConcreteCategory.isIso_iff_bijective]
@@ -248,8 +260,8 @@ instance isIso_homologyMap_cyclicTotalComplexToHochschild_zero :
     exact Subtype.ext (by simp)
 
 /-- For a possibly nonunital algebra, the projection onto column zero
-`H^1(Tot) → HH^1(A, Hom_R(A, M))` is injective. This is the exactness of the SBI sequence at
-`H^1(Tot)`. -/
+$`H^1(\operatorname{Tot}) \to HH^1(A, \operatorname{Hom}_R(A, M))` is injective. This is the
+exactness of the SBI sequence at $`H^1(\operatorname{Tot})`. -/
 theorem injective_homologyMap_cyclicTotalComplexToHochschild_one :
     Function.Injective
       (HomologicalComplex.homologyMap (cyclicTotalComplexToHochschild R A M) 1) := by
@@ -285,9 +297,9 @@ section Unital
 variable {R : Type*} {A : Type u} {M : Type*} [CommRing R] [Semiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
-/-- A total cocycle `x` of degree `m` has zero class exactly when its image under the periodicity
-map is the total differential of a total cochain `u` of degree `m + 1` whose projection onto
-column zero vanishes. -/
+/-- A total cocycle {lean}`x` of degree {lean}`m` has zero class exactly when its image under the
+periodicity map is the total differential of a total cochain $`u` of degree $`m + 1` whose
+projection onto column zero vanishes. -/
 theorem cyclicTotalHomologyMk_eq_zero_iff {m : ℕ}
     (x : LinearMap.ker (cyclicTotalDifferential R A M m)) :
     cyclicTotalHomologyMk R A M m x = 0 ↔ ∃ u : cyclicTotalCochains R A M (m + 1),
@@ -307,8 +319,9 @@ theorem cyclicTotalHomologyMk_eq_zero_iff {m : ℕ}
       exact coe_cyclicTotalCochains_apply_of_lt w (by omega)
     · rw [cyclicTotalDifferential_cyclicTotalPeriodicity, coe_cyclicTotalPeriodicity_apply, hw]
 
-/-- For a unital algebra, the periodicity map `S : H^m(Tot) → H^(m+2)(Tot)` is surjective when
-`HH^(m+2)(A, Hom_R(A, M))` vanishes. -/
+/-- For a unital algebra, the periodicity map
+$`S : H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` is surjective when
+$`HH^{m+2}(A, \operatorname{Hom}_R(A, M))` vanishes. -/
 theorem surjective_cyclicTotalHomologyPeriodicity_of_isZero {m : ℕ}
     (h : Limits.IsZero (hochschildCohomology R A M (m + 2))) :
     Function.Surjective (cyclicTotalHomologyPeriodicity R A M m) := by
@@ -319,22 +332,22 @@ theorem surjective_cyclicTotalHomologyPeriodicity_of_isZero {m : ℕ}
 
 end Unital
 
-/-! ### The map `B` and the exactness of the SBI sequence -/
+/-! ### The map $`B` and the exactness of the SBI sequence -/
 
 section Exactness
 
 variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M]
   [Module R M]
 
-/-- The map `B : HH^(m+1)(A, Hom_R(A, M)) → H^m(Tot)` of the SBI sequence of the cyclic
-bicomplex: Connes' operator `B` on Hochschild cohomology, followed by the inclusion of cyclic
-cochains into column zero of the total complex. -/
+/-- The map $`B : HH^{m+1}(A, \operatorname{Hom}_R(A, M)) \to H^m(\operatorname{Tot})` of the SBI
+sequence of the cyclic bicomplex: Connes' operator $`B` on Hochschild cohomology, followed by the
+inclusion of cyclic cochains into column zero of the total complex. -/
 def cyclicTotalHomologyConnesB (m : ℕ) :
     hochschildCohomology R A M (m + 1) ⟶ (cyclicTotalComplex R A M).homology m :=
   hochschildCohomology.connesB R A M m ≫
     HomologicalComplex.homologyMap (cyclicCochainComplexToTotal R A M) m
 
-/-- The map `B` of the cyclic bicomplex is Connes' operator `B` on Hochschild cohomology followed
+/-- The map $`B` of the cyclic bicomplex is Connes' operator $`B` on Hochschild cohomology followed
 by the map induced on cohomology by the inclusion of cyclic cochains into column zero. -/
 theorem cyclicTotalHomologyConnesB_def (m : ℕ) :
     cyclicTotalHomologyConnesB R A M m = hochschildCohomology.connesB R A M m ≫
@@ -343,8 +356,8 @@ theorem cyclicTotalHomologyConnesB_def (m : ℕ) :
 
 variable {R A M}
 
-/-- The map `B` sends the class of a Hochschild cocycle `φ` to the class of the cyclic cocycle
-`B φ`, included into column zero of the total complex. -/
+/-- The map $`B` sends the class of a Hochschild cocycle {lean}`φ` to the class of the cyclic
+cocycle $`B \varphi`, included into column zero of the total complex. -/
 @[simp]
 theorem cyclicTotalHomologyConnesB_mk {m : ℕ} (φ : hochschildCocycles R A M (m + 1)) :
     cyclicTotalHomologyConnesB R A M m (hochschildCohomology.mk R A M (m + 1) φ) =
@@ -355,9 +368,9 @@ theorem cyclicTotalHomologyConnesB_mk {m : ℕ} (φ : hochschildCocycles R A M (
     homologyMap_cyclicCochainComplexToTotal_mk]
 
 variable (R A M) in
-/-- **Exactness of `H^(m+1)(Tot) → HH^(m+1) → H^m(Tot)`.** For a unital algebra, a Hochschild
-class is killed by `B` exactly when it is the projection onto column zero of a class in the
-cohomology of the total cyclic bicomplex. -/
+/-- *Exactness of $`H^{m+1}(\operatorname{Tot}) \to HH^{m+1} \to H^m(\operatorname{Tot})`.* For a
+unital algebra, a Hochschild class is killed by $`B` exactly when it is the projection onto column
+zero of a class in the cohomology of the total cyclic bicomplex. -/
 theorem exact_homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyConnesB (m : ℕ) :
     Function.Exact (HomologicalComplex.homologyMap (cyclicTotalComplexToHochschild R A M) (m + 1))
       (cyclicTotalHomologyConnesB R A M m) := by
@@ -394,7 +407,8 @@ theorem exact_homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyConn
       simp
 
 variable (R A M) in
-/-- The composite `B ∘ I : H^(m+1)(Tot) → HH^(m+1) → H^m(Tot)` vanishes. -/
+/-- The composite
+$`B \circ I : H^{m+1}(\operatorname{Tot}) \to HH^{m+1} \to H^m(\operatorname{Tot})` vanishes. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_cyclicTotalComplexToHochschild_comp_cyclicTotalHomologyConnesB (m : ℕ) :
     HomologicalComplex.homologyMap (cyclicTotalComplexToHochschild R A M) (m + 1) ≫
@@ -404,9 +418,9 @@ theorem homologyMap_cyclicTotalComplexToHochschild_comp_cyclicTotalHomologyConne
       m).apply_apply_eq_zero c)
 
 variable (R A M) in
-/-- **Exactness of `HH^(m+1) → H^m(Tot) → H^(m+2)(Tot)`.** For a unital algebra, a class in the
-cohomology of the total cyclic bicomplex is killed by the periodicity map exactly when it is the
-image under `B` of a Hochschild class. -/
+/-- *Exactness of $`HH^{m+1} \to H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})`.* For a
+unital algebra, a class in the cohomology of the total cyclic bicomplex is killed by the periodicity
+map exactly when it is the image under $`B` of a Hochschild class. -/
 theorem exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity (m : ℕ) :
     Function.Exact (cyclicTotalHomologyConnesB R A M m)
       (cyclicTotalHomologyPeriodicity R A M m) := by
@@ -437,15 +451,17 @@ theorem exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity (m : ℕ
     simp
 
 variable (R A M) in
-/-- The composite `S ∘ B : HH^(m+1) → H^m(Tot) → H^(m+2)(Tot)` vanishes. -/
+/-- The composite
+$`S \circ B : HH^{m+1} \to H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` vanishes. -/
 @[reassoc (attr := simp)]
 theorem cyclicTotalHomologyConnesB_comp_cyclicTotalHomologyPeriodicity (m : ℕ) :
     cyclicTotalHomologyConnesB R A M m ≫ cyclicTotalHomologyPeriodicity R A M m = 0 :=
   ModuleCat.hom_ext (LinearMap.ext
     (exact_cyclicTotalHomologyConnesB_cyclicTotalHomologyPeriodicity R A M m).apply_apply_eq_zero)
 
-/-- For a unital algebra, the periodicity map `S : H^m(Tot) → H^(m+2)(Tot)` is injective when
-`HH^(m+1)(A, Hom_R(A, M))` vanishes. -/
+/-- For a unital algebra, the periodicity map
+$`S : H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` is injective when
+$`HH^{m+1}(A, \operatorname{Hom}_R(A, M))` vanishes. -/
 theorem injective_cyclicTotalHomologyPeriodicity_of_isZero {m : ℕ}
     (h : Limits.IsZero (hochschildCohomology R A M (m + 1))) :
     Function.Injective (cyclicTotalHomologyPeriodicity R A M m) := by
@@ -455,9 +471,10 @@ theorem injective_cyclicTotalHomologyPeriodicity_of_isZero {m : ℕ}
     (Subsingleton.eq_zero _)
 
 variable (R A M) in
-/-- **Exactness of `HC^(m+1) → HH^(m+1) → HC^m`.** For a unital algebra over a ring in which
-`1, 2, …, m + 1` are invertible (for instance a ring containing `ℚ`), a Hochschild class is killed
-by Connes' operator `B` exactly when it is the image under `I` of a cyclic cohomology class. -/
+/-- *Exactness of $`HC^{m+1} \to HH^{m+1} \to HC^m`.* For a unital algebra over a ring in which
+$`1, 2, \ldots, m + 1` are invertible (for instance a ring containing $`\mathbb{Q}`), a Hochschild
+class is killed by Connes' operator $`B` exactly when it is the image under $`I` of a cyclic
+cohomology class. -/
 theorem cyclicCohomology.exact_toHochschild_connesB (m : ℕ)
     (hR : ∀ q ≤ m, IsUnit ((q : R) + 1)) :
     Function.Exact (cyclicCohomology.toHochschild R A M (m + 1))
@@ -483,8 +500,9 @@ section Rational
 variable [Algebra ℚ R]
 
 variable (R A M) in
-/-- Over a `ℚ`-algebra, the composite
-`S ∘ B : HH^(m+1)(A, Hom_R(A, M)) → HC^m(A; M) → HC^(m+2)(A; M)` vanishes. -/
+/-- Over a $`\mathbb{Q}`-algebra, the composite
+$`S \circ B : HH^{m+1}(A, \operatorname{Hom}_R(A, M)) \to HC^m(A; M) \to HC^{m+2}(A; M)` vanishes.
+-/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem hochschildCohomology.connesB_comp_periodicity (m : ℕ) :
     hochschildCohomology.connesB R A M m ≫ cyclicCohomology.periodicity R A M m = 0 := by
@@ -496,9 +514,9 @@ theorem hochschildCohomology.connesB_comp_periodicity (m : ℕ) :
     cyclicTotalHomologyConnesB_comp_cyclicTotalHomologyPeriodicity, smul_zero]
 
 variable (R A M) in
-/-- **Exactness of `HH^(m+1) →B HC^m →S HC^(m+2)`.** For a unital algebra over a ring containing
-`ℚ`, a cyclic cohomology class is killed by Connes' periodicity operator `S` if and only if it lies
-in the image of Connes' operator `B`. -/
+/-- *Exactness of $`HH^{m+1} \xrightarrow{B} HC^m \xrightarrow{S} HC^{m+2}`.* For a unital algebra
+over a ring containing $`\mathbb{Q}`, a cyclic cohomology class is killed by Connes' periodicity
+operator $`S` if and only if it lies in the image of Connes' operator $`B`. -/
 theorem cyclicCohomology.exact_connesB_periodicity (m : ℕ) :
     Function.Exact (hochschildCohomology.connesB R A M m)
       (cyclicCohomology.periodicity R A M m) := by
@@ -521,8 +539,8 @@ theorem cyclicCohomology.exact_connesB_periodicity (m : ℕ) :
   · rintro ⟨b, rfl⟩
     exact hochschildCohomology.connesB_comp_periodicity_apply R A M m b
 
-/-- Over a `ℚ`-algebra, Connes' periodicity map `S : HC^m(A; M) → HC^(m+2)(A; M)` is injective when
-`HH^(m+1)(A, Hom_R(A, M))` vanishes. -/
+/-- Over a $`\mathbb{Q}`-algebra, Connes' periodicity map $`S : HC^m(A; M) \to HC^{m+2}(A; M)` is
+injective when $`HH^{m+1}(A, \operatorname{Hom}_R(A, M))` vanishes. -/
 theorem cyclicCohomology.injective_periodicity_of_isZero {m : ℕ}
     (h : Limits.IsZero (hochschildCohomology R A M (m + 1))) :
     Function.Injective (cyclicCohomology.periodicity R A M m) := by
@@ -531,8 +549,8 @@ theorem cyclicCohomology.injective_periodicity_of_isZero {m : ℕ}
   have := ModuleCat.isZero_iff_subsingleton.1 h
   rw [Subsingleton.elim b 0, map_zero]
 
-/-- Over a `ℚ`-algebra, Connes' periodicity map `S : HC^m(A; M) → HC^(m+2)(A; M)` is surjective when
-`HH^(m+2)(A, Hom_R(A, M))` vanishes. -/
+/-- Over a $`\mathbb{Q}`-algebra, Connes' periodicity map $`S : HC^m(A; M) \to HC^{m+2}(A; M)` is
+surjective when $`HH^{m+2}(A, \operatorname{Hom}_R(A, M))` vanishes. -/
 theorem cyclicCohomology.surjective_periodicity_of_isZero {m : ℕ}
     (h : Limits.IsZero (hochschildCohomology R A M (m + 2))) :
     Function.Surjective (cyclicCohomology.periodicity R A M m) := by

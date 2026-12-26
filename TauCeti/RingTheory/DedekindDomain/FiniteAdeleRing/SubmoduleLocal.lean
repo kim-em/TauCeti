@@ -10,56 +10,66 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
 import TauCeti.Algebra.Module.Submodule.Map
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FiniteIndexIdeal
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Submodules of finite index of `Ô^ι`, place by place
+# Submodules of finite index of $`\hat{O}^{\iota}`, place by place
 
-Let `R` be a Dedekind domain with fraction field `K`, `Ô` its integral finite adeles, which is the
-product of the integers `𝒪_v` of the completions of `K` at the height one primes `v` of `R`
-(`IsDedekindDomain.FiniteAdeleRing.integralAdelesEquivPi`), and `ι` any type. The local image
-`M_v ≤ 𝒪_v^ι` of an `Ô`-submodule `M` of `Ô^ι` is its image under the projection to the place
-`v`.
+Let $`R` be a Dedekind domain with fraction field $`K`, {forward_lean}`Ô` its integral finite
+adeles, which is the product of the integers $`\mathcal{O}_v` of the completions of $`K` at the
+height one primes $`v` of $`R` ({name}`IsDedekindDomain.FiniteAdeleRing.integralAdelesEquivPi`), and
+$`\iota` any type. The local image $`M_v \le \mathcal{O}_v^{\iota}` of an
+{forward_lean}`Ô`-submodule $`M` of $`\hat{O}^{\iota}` is its image under the projection to the
+place $`v`.
 
-A submodule `M` of finite index of `Ô^ι` contains `g • Ô^ι` for an integral adele `g` that is a
-unit of the finite adeles
-(`IsDedekindDomain.FiniteAdeleRing.exists_isUnit_coe_and_forall_smul_mem`). The coordinates of
-`g` are units of `𝒪_v` outside a finite set `S` of places, so `M`, read in `∀ v, 𝒪_v^ι`, contains
-every family vanishing at the places of `S` (`Submodule.mem_of_forall_smul_mem_of_surjective_off`).
-Hence `M` is the product of its local images, which are `⊤` at almost all places
-(`Submodule.piRing_component_eq`). So `M ↦ (M_v)_v` is a bijection from the submodules of finite
-index of `Ô^ι` onto the families of submodules of finite index `M_v ≤ 𝒪_v^ι` that are `⊤` at
-almost all places, and `[Ô^ι : M] = ∏_v [𝒪_v^ι : M_v]`, the product over any finite set of places
-outside which `M_v = ⊤` (`TauCeti.cardQuot_piRing`, with
-`Submodule.cardQuot_comap_of_surjective` for the passage from `Ô^ι` to `∀ v, 𝒪_v^ι`). Over a
-finite product of rings the same decomposition is `Ideal.piOrderIso` for ideals and
-`Submodule.piEquivOfScalarAction` for modules.
+A submodule $`M` of finite index of $`\hat{O}^{\iota}` contains $`g \cdot \hat{O}^{\iota}` for an
+integral adele $`g` that is a unit of the finite adeles
+({name}`IsDedekindDomain.FiniteAdeleRing.exists_isUnit_coe_and_forall_smul_mem`). The coordinates of
+$`g` are units of $`\mathcal{O}_v` outside a finite set $`S` of places, so $`M`, read in
+$`\prod_v \mathcal{O}_v^{\iota}`, contains every family vanishing at the places of $`S`
+({name}`Submodule.mem_of_forall_smul_mem_of_surjective_off`). Hence $`M` is the product of its local
+images, which are $`\top` at almost all places ({name}`Submodule.piRing_component_eq`). So
+$`M \mapsto (M_v)_v` is a bijection from the submodules of finite index of $`\hat{O}^{\iota}` onto
+the families of submodules of finite index $`M_v \le \mathcal{O}_v^{\iota}` that are $`\top` at
+almost all places, and $`[\hat{O}^{\iota} : M] = \prod_v [\mathcal{O}_v^{\iota} : M_v]`, the product
+over any finite set of places outside which $`M_v = \top` ({name}`TauCeti.cardQuot_piRing`, with
+{name}`Submodule.cardQuot_comap_of_surjective` for the passage from $`\hat{O}^{\iota}` to
+$`\prod_v \mathcal{O}_v^{\iota}`). Over a finite product of rings the same decomposition is
+{name}`Ideal.piOrderIso` for ideals and
+{name (scope := "TauCeti.LinearAlgebra.Pi")}`Submodule.piEquivOfScalarAction` for modules.
 
 ## Main definitions
 
-* `Submodule.localSubmodule`: the image `M_v ≤ 𝒪_v^ι` of an `Ô`-submodule
-  `M` of `Ô^ι` at the place `v`.
-* `IsDedekindDomain.FiniteAdeleRing.finiteIndexSubmoduleEquiv`: the bijection `M ↦ (M_v)_v` from
-  the submodules of finite index of `Ô^ι` onto the families of submodules of finite index of the
-  `𝒪_v^ι` that are `⊤` at almost all places.
+* {forward}`Submodule.localSubmodule`: the image $`M_v \le \mathcal{O}_v^{\iota}` of an
+  {forward_lean}`Ô`-submodule $`M` of $`\hat{O}^{\iota}` at the place $`v`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.finiteIndexSubmoduleEquiv`: the bijection
+  $`M \mapsto (M_v)_v` from the submodules of finite index of $`\hat{O}^{\iota}` onto the families
+  of submodules of finite index of the $`\mathcal{O}_v^{\iota}` that are $`\top` at almost all
+  places.
 
 ## Main results
 
-* `Submodule.mem_localSubmodule`, `Submodule.localSubmodule_le_iff`: the local image consists of
-  the images at `v` of the elements of `M`, and it lies in `Q` exactly when all of these do.
-* `IsDedekindDomain.FiniteAdeleRing.mem_iff_forall_mem_localSubmodule`: a submodule of finite
-  index of `Ô^ι` consists of the vectors whose image at every place lies in the local image.
-* `IsDedekindDomain.FiniteAdeleRing.finite_setOf_localSubmodule_ne_top`: the local images of a
-  submodule of finite index are `⊤` at almost all places.
-* `IsDedekindDomain.FiniteAdeleRing.cardQuot_eq_prod_cardQuot_localSubmodule`,
-  `IsDedekindDomain.FiniteAdeleRing.cardQuot_finiteIndexSubmoduleEquiv_symm_apply`: the index of
-  a submodule of finite index is the product of the indices of its local images, over any finite
-  set of places outside which they are `⊤`.
+* {forward}`Submodule.mem_localSubmodule`, {forward}`Submodule.localSubmodule_le_iff`: the local
+  image consists of the images at $`v` of the elements of $`M`, and it lies in $`Q` exactly when all
+  of these do.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_iff_forall_mem_localSubmodule`: a submodule of
+  finite index of $`\hat{O}^{\iota}` consists of the vectors whose image at every place lies in the
+  local image.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.finite_setOf_localSubmodule_ne_top`: the local images
+  of a submodule of finite index are $`\top` at almost all places.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.cardQuot_eq_prod_cardQuot_localSubmodule`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.cardQuot_finiteIndexSubmoduleEquiv_symm_apply`: the
+  index of a submodule of finite index is the product of the indices of its local images, over any
+  finite set of places outside which they are $`\top`.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
 public section
@@ -72,7 +82,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
   [IsFractionRing R K] {ι : Type*}
 
 variable (K ι) in
-/-- The coordinatewise map `Ô^ι → ∀ v, 𝒪_v^ι`, semilinear over `integralAdelesEquivPi K`. -/
+/-- The coordinatewise map $`\hat{O}^{\iota} \to \prod_v \mathcal{O}_v^{\iota}`, semilinear over
+$`\operatorname{integralAdelesEquivPi}(K)`. -/
 private noncomputable def toPlaces :
     (ι → integralAdeles R K) →ₛₗ[(integralAdelesEquivPi (R := R) K).toRingHom]
       ∀ v : HeightOneSpectrum R, ι → v.adicCompletionIntegers K where
@@ -80,13 +91,15 @@ private noncomputable def toPlaces :
   map_add' x y := by funext v k; simp
   map_smul' c x := by funext v k; simp
 
-/-- The coordinates of `toPlaces K ι x` at `v` are the integral projections of those of `x`. -/
+/-- The coordinates of {lean}`toPlaces K ι x` at {lean}`v` are the integral projections of those of
+{lean}`x`. -/
 private theorem toPlaces_apply (x : ι → integralAdeles R K) (v : HeightOneSpectrum R) (k : ι) :
     toPlaces K ι x v k = integralProj K v (x k) :=
   (rfl)
 
 variable (K ι) in
-/-- The inverse of `toPlaces`, semilinear over `(integralAdelesEquivPi K).symm`. -/
+/-- The inverse of {name}`toPlaces`, semilinear over
+{lean}`(integralAdelesEquivPi (R := R) K).symm`. -/
 private noncomputable def ofPlaces :
     (∀ v : HeightOneSpectrum R, ι → v.adicCompletionIntegers K)
       →ₛₗ[(integralAdelesEquivPi (R := R) K).symm.toRingHom] (ι → integralAdeles R K) where
@@ -94,33 +107,35 @@ private noncomputable def ofPlaces :
   map_add' y z := by funext k; exact map_add (integralAdelesEquivPi (R := R) K).symm _ _
   map_smul' c y := by funext k; exact map_mul (integralAdelesEquivPi (R := R) K).symm _ _
 
-/-- The `k`-th coordinate of `ofPlaces K ι y` assembles the `k`-th coordinates of the `y v`. -/
+/-- The {lean}`k`-th coordinate of {lean}`ofPlaces K ι y` assembles the {lean}`k`-th coordinates of
+the $`y(v)`. -/
 private theorem ofPlaces_apply (y : ∀ v : HeightOneSpectrum R, ι → v.adicCompletionIntegers K)
     (k : ι) : ofPlaces K ι y k = (integralAdelesEquivPi K).symm fun v ↦ y v k :=
   (rfl)
 
-/-- `ofPlaces K ι` is a left inverse of `toPlaces K ι`. -/
+/-- {lean}`ofPlaces (R := R) K ι` is a left inverse of {lean}`toPlaces (R := R) K ι`. -/
 private theorem ofPlaces_toPlaces (x : ι → integralAdeles R K) :
     ofPlaces K ι (toPlaces K ι x) = x := by
   funext k
   simp_rw [ofPlaces_apply, toPlaces_apply, ← integralAdelesEquivPi_apply]
   exact (integralAdelesEquivPi K).symm_apply_apply (x k)
 
-/-- `ofPlaces K ι` is a right inverse of `toPlaces K ι`. -/
+/-- {lean}`ofPlaces (R := R) K ι` is a right inverse of {lean}`toPlaces (R := R) K ι`. -/
 private theorem toPlaces_ofPlaces
     (y : ∀ v : HeightOneSpectrum R, ι → v.adicCompletionIntegers K) :
     toPlaces K ι (ofPlaces K ι y) = y := by
   funext v k
   rw [toPlaces_apply, ofPlaces_apply, integralProj_integralAdelesEquivPi_symm]
 
-/-- The image `M_v ≤ 𝒪_v^ι` at the place `v` of an `Ô`-submodule `M` of `Ô^ι`, under the
-coordinatewise projection `Ô → 𝒪_v`. -/
+/-- The image $`M_v \le \mathcal{O}_v^{\iota}` at the place {lean}`v` of an
+{forward_lean}`Ô`-submodule {lean}`M` of $`\hat{O}^{\iota}`, under the coordinatewise projection
+$`\hat{O} \to \mathcal{O}_v`. -/
 noncomputable def _root_.Submodule.localSubmodule
     (M : Submodule (integralAdeles R K) (ι → integralAdeles R K)) (v : HeightOneSpectrum R) :
     Submodule (v.adicCompletionIntegers K) (ι → v.adicCompletionIntegers K) :=
   (M.comap (ofPlaces K ι)).component v
 
-/-- The local image `M_v` consists of the images at `v` of the elements of `M`. -/
+/-- The local image $`M_v` consists of the images at {lean}`v` of the elements of {lean}`M`. -/
 @[simp]
 theorem _root_.Submodule.mem_localSubmodule
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K)}
@@ -132,8 +147,8 @@ theorem _root_.Submodule.mem_localSubmodule
   funext k
   rw [← hzy, ← toPlaces_apply, toPlaces_ofPlaces]
 
-/-- The local image `M_v` lies in `Q` exactly when the image at `v` of every element of `M` lies
-in `Q`. -/
+/-- The local image $`M_v` lies in {lean}`Q` exactly when the image at {lean}`v` of every element of
+{lean}`M` lies in {lean}`Q`. -/
 theorem _root_.Submodule.localSubmodule_le_iff
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K)}
     {v : HeightOneSpectrum R} {Q : Submodule (v.adicCompletionIntegers K)
@@ -143,7 +158,7 @@ theorem _root_.Submodule.localSubmodule_le_iff
   obtain ⟨x, hx, rfl⟩ := Submodule.mem_localSubmodule.1 hy
   exact h x hx
 
-/-- The local images of `⊤` are `⊤`. -/
+/-- The local images of $`\top` are $`\top`. -/
 @[simp]
 theorem _root_.Submodule.localSubmodule_top (v : HeightOneSpectrum R) :
     (⊤ : Submodule (integralAdeles R K) (ι → integralAdeles R K)).localSubmodule v = ⊤ := by
@@ -155,8 +170,8 @@ theorem _root_.Submodule.localSubmodule_monotone (v : HeightOneSpectrum R) :
       M.localSubmodule v :=
   fun _ _ h ↦ TauCeti.component_monotone (Submodule.comap_mono h) v
 
-/-- A submodule of finite index of `Ô^ι`, read in `∀ v, 𝒪_v^ι`, contains every family vanishing
-at the places of some finite set. -/
+/-- A submodule of finite index of $`\hat{O}^{\iota}`, read in $`\prod_v \mathcal{O}_v^{\iota}`,
+contains every family vanishing at the places of some finite set. -/
 private theorem exists_finset_forall_mem_comap_ofPlaces
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K)} (hM : M.cardQuot ≠ 0) :
     ∃ S : Finset (HeightOneSpectrum R), ∀ y, (∀ v ∈ S, y v = 0) → y ∈ M.comap (ofPlaces K ι) := by
@@ -172,8 +187,8 @@ private theorem exists_finset_forall_mem_comap_ofPlaces
   · rw [Submodule.mem_comap, LinearMap.map_smulₛₗ]
     simpa using hgM (ofPlaces K ι y)
 
-/-- Read in `∀ v, 𝒪_v^ι`, a submodule of finite index of `Ô^ι` is the product of its local
-images. -/
+/-- Read in $`\prod_v \mathcal{O}_v^{\iota}`, a submodule of finite index of $`\hat{O}^{\iota}` is
+the product of its local images. -/
 private theorem comap_toPlaces_piRing_localSubmodule
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K)} (hM : M.cardQuot ≠ 0) :
     (TauCeti.piRing M.localSubmodule).comap (toPlaces K ι) = M := by
@@ -183,13 +198,13 @@ private theorem comap_toPlaces_piRing_localSubmodule
   rw [h_eq, Submodule.piRing_component_eq _ S hS,
     Submodule.comap_comap_of_leftInverse ofPlaces_toPlaces]
 
-/-- `toPlaces K ι` is surjective, so preimages under it keep the index of a submodule
-(`Submodule.cardQuot_comap_of_surjective`). -/
+/-- {lean}`toPlaces (R := R) K ι` is surjective, so preimages under it keep the index of a submodule
+({name}`Submodule.cardQuot_comap_of_surjective`). -/
 private theorem toPlaces_surjective : Function.Surjective (toPlaces (R := R) K ι) :=
   fun y ↦ ⟨ofPlaces K ι y, toPlaces_ofPlaces y⟩
 
-/-- A submodule `M` of finite index of `Ô^ι` consists of the vectors whose image at every place
-`v` lies in the local image `M_v`. -/
+/-- A submodule {lean}`M` of finite index of $`\hat{O}^{\iota}` consists of the vectors whose image
+at every place $`v` lies in the local image $`M_v`. -/
 theorem mem_iff_forall_mem_localSubmodule
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K)} (hM : M.cardQuot ≠ 0)
     {x : ι → integralAdeles R K} :
@@ -199,17 +214,18 @@ theorem mem_iff_forall_mem_localSubmodule
   -- The `v`-component of `toPlaces K ι x` is `fun k ↦ integralProj K v (x k)`.
   simp only [← toPlaces_apply]
 
-/-- The local images of a submodule of finite index of `Ô^ι` are `⊤` at all but finitely many
-places. -/
+/-- The local images of a submodule of finite index of $`\hat{O}^{\iota}` are $`\top` at all but
+finitely many places. -/
 theorem finite_setOf_localSubmodule_ne_top
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K)} (hM : M.cardQuot ≠ 0) :
     {v | M.localSubmodule v ≠ ⊤}.Finite := by
   obtain ⟨S, hS⟩ := exists_finset_forall_mem_comap_ofPlaces hM
   exact S.finite_toSet.subset fun v hv ↦ by_contra fun h ↦ hv (Submodule.component_eq_top _ hS h)
 
-/-- **The index of a submodule of finite index of `Ô^ι` is the product of the local indices.** For
-a submodule `M` of finite index of `Ô^ι` and a finite set `S` of places outside which the local
-images `M_v` are `⊤`, `[Ô^ι : M] = ∏_{v ∈ S} [𝒪_v^ι : M_v]`. -/
+/-- *The index of a submodule of finite index of $`\hat{O}^{\iota}` is the product of the local
+indices.* For a submodule {lean}`M` of finite index of $`\hat{O}^{\iota}` and a finite set {lean}`S`
+of places outside which the local images $`M_v` are $`\top`,
+$`[\hat{O}^{\iota} : M] = \prod_{v \in S} [\mathcal{O}_v^{\iota} : M_v]`. -/
 theorem cardQuot_eq_prod_cardQuot_localSubmodule
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K)} (hM : M.cardQuot ≠ 0)
     {S : Finset (HeightOneSpectrum R)} (hS : ∀ v ∉ S, M.localSubmodule v = ⊤) :
@@ -217,7 +233,7 @@ theorem cardQuot_eq_prod_cardQuot_localSubmodule
   rw [← TauCeti.cardQuot_piRing _ hS, ← Submodule.cardQuot_comap_of_surjective toPlaces_surjective,
     comap_toPlaces_piRing_localSubmodule hM]
 
-/-- The local images of a submodule of finite index of `Ô^ι` have finite index. -/
+/-- The local images of a submodule of finite index of $`\hat{O}^{\iota}` have finite index. -/
 theorem cardQuot_localSubmodule_ne_zero
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K)} (hM : M.cardQuot ≠ 0)
     (v : HeightOneSpectrum R) : (M.localSubmodule v).cardQuot ≠ 0 := by
@@ -231,11 +247,11 @@ theorem cardQuot_localSubmodule_ne_zero
   exact hM v (Finset.mem_insert_self _ _)
 
 variable (K ι) in
-/-- **Submodules of finite index of `Ô^ι`, place by place.** `M ↦ (M_v)_v` is a bijection from
-the submodules of finite index of `Ô^ι` onto the families of submodules of finite index
-`M_v ≤ 𝒪_v^ι`, one for each height one prime `v` of `R`, that are `⊤` at all but finitely many
-places. Its inverse sends `(M_v)_v` to the vectors whose image at every place `v` lies in
-`M_v`. -/
+/-- *Submodules of finite index of $`\hat{O}^{\iota}`, place by place.* $`M \mapsto (M_v)_v` is a
+bijection from the submodules of finite index of $`\hat{O}^{\iota}` onto the families of submodules
+of finite index $`M_v \le \mathcal{O}_v^{\iota}`, one for each height one prime $`v` of {lean}`R`,
+that are $`\top` at all but finitely many places. Its inverse sends $`(M_v)_v` to the vectors whose
+image at every place $`v` lies in $`M_v`. -/
 noncomputable def finiteIndexSubmoduleEquiv :
     {M : Submodule (integralAdeles R K) (ι → integralAdeles R K) // M.cardQuot ≠ 0} ≃
       {p : ∀ v : HeightOneSpectrum R,
@@ -257,7 +273,8 @@ noncomputable def finiteIndexSubmoduleEquiv :
       (Submodule.comap_comap_of_leftInverse toPlaces_ofPlaces _)).trans
       (TauCeti.component_piRing p.val v)
 
-/-- The bijection `finiteIndexSubmoduleEquiv` sends `M` to its family of local images. -/
+/-- The bijection {name}`finiteIndexSubmoduleEquiv` sends {lean}`M` to its family of local images.
+-/
 @[simp]
 theorem coe_finiteIndexSubmoduleEquiv_apply
     (M : {M : Submodule (integralAdeles R K) (ι → integralAdeles R K) // M.cardQuot ≠ 0}) :
@@ -266,8 +283,8 @@ theorem coe_finiteIndexSubmoduleEquiv_apply
       M.val.localSubmodule :=
   (rfl)
 
-/-- The inverse of `finiteIndexSubmoduleEquiv` sends `(M_v)_v` to the preimage of their product
-under `toPlaces K ι`. -/
+/-- The inverse of {name}`finiteIndexSubmoduleEquiv` sends $`(M_v)_v` to the preimage of their
+product under {lean}`toPlaces (R := R) K ι`. -/
 private theorem coe_finiteIndexSubmoduleEquiv_symm_apply
     (p : {p : ∀ v : HeightOneSpectrum R,
           Submodule (v.adicCompletionIntegers K) (ι → v.adicCompletionIntegers K) //
@@ -275,8 +292,8 @@ private theorem coe_finiteIndexSubmoduleEquiv_symm_apply
     ((finiteIndexSubmoduleEquiv K ι).symm p).val = (TauCeti.piRing p.val).comap (toPlaces K ι) :=
   (rfl)
 
-/-- The submodule of `Ô^ι` with local images `(M_v)_v` consists of the vectors whose image at
-every place `v` lies in `M_v`. -/
+/-- The submodule of $`\hat{O}^{\iota}` with local images $`(M_v)_v` consists of the vectors whose
+image at every place $`v` lies in $`M_v`. -/
 @[simp]
 theorem mem_finiteIndexSubmoduleEquiv_symm_apply
     (p : {p : ∀ v : HeightOneSpectrum R,
@@ -289,8 +306,9 @@ theorem mem_finiteIndexSubmoduleEquiv_symm_apply
   -- The `v`-component of `toPlaces K ι x` is `fun k ↦ integralProj K v (x k)`.
   simp only [← toPlaces_apply]
 
-/-- The index of the submodule of `Ô^ι` with local images `(M_v)_v` is `∏_{v ∈ S} [𝒪_v^ι : M_v]`,
-for any finite set `S` of places outside which `M_v = ⊤`. -/
+/-- The index of the submodule of $`\hat{O}^{\iota}` with local images $`(M_v)_v` is
+$`\prod_{v \in S} [\mathcal{O}_v^{\iota} : M_v]`, for any finite set {lean}`S` of places outside
+which $`M_v = \top`. -/
 theorem cardQuot_finiteIndexSubmoduleEquiv_symm_apply
     (p : {p : ∀ v : HeightOneSpectrum R,
           Submodule (v.adicCompletionIntegers K) (ι → v.adicCompletionIntegers K) //

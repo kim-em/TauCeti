@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Dagger.FringePresentation.Topology
 
+set_option doc.verso true
+
 /-!
 # The relation-free fringe presentation
 
@@ -18,7 +20,7 @@ every dimension and without completeness of the coefficient field.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §§1.8, 4.2.
 -/
 
@@ -30,7 +32,7 @@ open Topology _root_.MvPowerSeries
 
 variable (K : Type*) [NormedField K] [IsUltrametricDist K]
 
-/-- The relation-free fringe presentation of `W_n` at an outer radius `R > 1`. -/
+/-- The relation-free fringe presentation of $`W_n` at an outer radius $`R > 1`. -/
 noncomputable abbrev washnitzer (n : ℕ) (R : ℝ) (hR : 1 < R) :
     FringePresentation K (washnitzerAlgebra (Fin n) K) where
   n := n
@@ -58,7 +60,7 @@ theorem washnitzer_ofStage_mk (ρ : Set.Ioc (1 : ℝ) R)
       washnitzerAlgebra.ofRestricted ρ.property.1 (fun _ ↦ le_rfl) f := by
   rw [ofStage_mk, washnitzer_proj, AlgHom.id_apply]
 
-/-- The map from every relation-free stage to `W_n` is continuous for the unit Gauss norm. -/
+/-- The map from every relation-free stage to $`W_n` is continuous for the unit Gauss norm. -/
 theorem continuous_washnitzer_ofStage (ρ : Set.Ioc (1 : ℝ) R) :
     @Continuous _ _ ((washnitzer K n R hR).stageTopology ρ) inferInstance
       ((washnitzer K n R hR).ofStage ρ) := by

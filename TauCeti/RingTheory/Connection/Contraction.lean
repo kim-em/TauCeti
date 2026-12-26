@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.RingTheory.Connection.Basic
 
+set_option doc.verso true
+
 /-!
 # Contraction of module connections
 

@@ -10,58 +10,67 @@ public import TauCeti.RingTheory.CyclicCohomology.Cycle
 public import TauCeti.RingTheory.CyclicCohomology.Periodicity.Cochain
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of cycles
 
-Let `(Ω₁, d₁, ∫₁, ρ₁)` be a cycle of dimension `p` over an algebra `A` and `(Ω₂, d₂, ∫₂, ρ₂)` a
-cycle of dimension `q` over an algebra `B`. Their tensor product is a cycle of dimension `p + q`
-over `A ⊗ B`:
+Let $`(\Omega_1, d_1, \int_1, \rho_1)` be a cycle of dimension $`p` over an algebra $`A` and
+$`(\Omega_2, d_2, \int_2, \rho_2)` a cycle of dimension $`q` over an algebra $`B`. Their tensor
+product is a cycle of dimension $`p + q` over $`A \otimes B`:
 
-* the differential graded algebra is the Koszul-signed graded tensor product `Ω₁ ᵍ⊗ Ω₂`, with
-  `(ω ⊗ η)(ω' ⊗ η') = (-1) ^ (|η| |ω'|) ωω' ⊗ ηη'` and
-  `d (ω ⊗ η) = dω ⊗ η + (-1) ^ |ω| ω ⊗ dη` (`TauCeti.isDGAlgebra_gradedTensorGrading`);
-* the trace is `ω ⊗ η ↦ ∫₁ ω ⊗ ∫₂ η` on forms of bidegree `(p, q)`, and zero in every other
-  bidegree (`TauCeti.gradedTensorTrace`);
-* the homomorphism is `a ⊗ b ↦ ρ₁(a) ⊗ ρ₂(b)` (`TauCeti.gradedTensorHomOfMemZero`, from
-  `TauCeti.RingTheory.GradedAlgebra.TensorProduct`).
+* the differential graded algebra is the Koszul-signed graded tensor product
+  $`\Omega_1 \mathbin{{}^{g}\!\otimes} \Omega_2`, with
+  $`(\omega \otimes \eta)(\omega' \otimes \eta') = (-1)^{|\eta| |\omega'|} \omega\omega' \otimes \eta\eta'`
+  and $`d(\omega \otimes \eta) = d\omega \otimes \eta + (-1)^{|\omega|} \omega \otimes d\eta`
+  ({name}`TauCeti.isDGAlgebra_gradedTensorGrading`);
+* the trace is $`\omega \otimes \eta \mapsto \int_1 \omega \otimes \int_2 \eta` on forms of bidegree
+  $`(p, q)`, and zero in every other bidegree ({forward}`TauCeti.gradedTensorTrace`);
+* the homomorphism is $`a \otimes b \mapsto \rho_1(a) \otimes \rho_2(b)`
+  ({name}`TauCeti.gradedTensorHomOfMemZero`, from
+  {module}`TauCeti.RingTheory.GradedAlgebra.TensorProduct`).
 
 The graded trace property of the tensor trace combines those of the factors with the Koszul sign
 of the product, and closedness follows from the graded Leibniz rule of the tensor differential.
-The character of the tensor product cycle is therefore a cyclic cocycle on `A ⊗ B`, by
-`TauCeti.cycleCocycle`; this is Connes' exterior product of cycles.
+The character of the tensor product cycle is therefore a cyclic cocycle on $`A \otimes B`, by
+{name}`TauCeti.cycleCocycle`; this is Connes' exterior product of cycles.
 
 When the second cycle has dimension zero, its trace only sees products of zero-forms, and the
 character of the tensor product is the character of the first cycle tensored with the trace of
 the product of the second arguments:
 
-`(a₀ ⊗ b₀, …, aₚ ⊗ bₚ) ↦ ∫₁ ρ₁(a₀) dρ₁(a₁) ⋯ dρ₁(aₚ) ⊗ ∫₂ ρ₂(b₀) ρ₂(b₁) ⋯ ρ₂(bₚ)`.
+$`(a_0 \otimes b_0, \ldots, a_p \otimes b_p) \mapsto \int_1 \rho_1(a_0)\, d\rho_1(a_1) \cdots d\rho_1(a_p) \otimes \int_2 \rho_2(b_0) \rho_2(b_1) \cdots \rho_2(b_p)`.
 
-When the second cycle has dimension two and its arguments are fixed to an idempotent `e ∈ B`, the
-relations `E² = E`, `E dE E = 0`, and `E (dE)² E = E (dE)²` on `E = ρ₂(e)` collapse the expansion of
-`cycleForm` on `(a₀ ⊗ e, …, aₚ₊₂ ⊗ e)` modulo right degree `> 2` to three terms, whose bidegree
-`(p, 2)` component applies `TauCeti.cochainPeriodicity` (`S₀`) to the character of the first cycle.
+When the second cycle has dimension two and its arguments are fixed to an idempotent $`e \in B`, the
+relations $`E^2 = E`, $`E\, dE\, E = 0`, and $`E (dE)^2 E = E (dE)^2` on $`E = \rho_2(e)` collapse
+the expansion of {name}`TauCeti.cycleForm` on $`(a_0 \otimes e, \ldots, a_{p+2} \otimes e)` modulo
+right degree $`> 2` to three terms, whose bidegree $`(p, 2)` component applies
+{name}`TauCeti.cochainPeriodicity` ($`S_0`) to the character of the first cycle.
 
 ## Main definitions
 
-* `TauCeti.gradedTensorTrace`: the tensor product of two traces of dimensions `p` and `q`.
+* {forward}`TauCeti.gradedTensorTrace`: the tensor product of two traces of dimensions $`p` and
+  $`q`.
 
 ## Main results
 
-* `TauCeti.gradedTensorTrace_comm`: the tensor trace changes by its top-bidegree Koszul sign.
-* `TauCeti.cycleCharacter_gradedTensorHomOfMemZero_comm`: graded commutativity of tensor-product
-  characters, using Mathlib's `GradedTensorProduct.comm`.
-* `TauCeti.IsClosedGradedTrace.gradedTensor`: the tensor product of closed graded traces of
-  dimensions `p` and `q` is a closed graded trace of dimension `p + q`.
-* `TauCeti.cycleCharacter_gradedTensorHomOfMemZero_tmul_of_zero`: the character of a tensor
+* {forward}`TauCeti.gradedTensorTrace_comm`: the tensor trace changes by its top-bidegree Koszul
+  sign.
+* {forward}`TauCeti.cycleCharacter_gradedTensorHomOfMemZero_comm`: graded commutativity of
+  tensor-product characters, using Mathlib's {name}`GradedTensorProduct.comm`.
+* {forward}`TauCeti.IsClosedGradedTrace.gradedTensor`: the tensor product of closed graded traces of
+  dimensions $`p` and $`q` is a closed graded trace of dimension $`p + q`.
+* {forward}`TauCeti.cycleCharacter_gradedTensorHomOfMemZero_tmul_of_zero`: the character of a tensor
   product with a cycle of dimension zero.
-* `TauCeti.cycleCharacter_gradedTensorHomOfMemZero_tmul_of_two`: the character of a tensor
+* {forward}`TauCeti.cycleCharacter_gradedTensorHomOfMemZero_tmul_of_two`: the character of a tensor
   product with a cycle of dimension two evaluated along an idempotent in the second factor.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1, for cycles and their tensor products.
-* A. Connes, *Noncommutative differential geometry*, Publ. Math. IHÉS 62 (1985), Part II, §1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1, for cycles and their tensor products.
+* A. Connes, _Noncommutative differential geometry_, Publ. Math. IHÉS 62 (1985), Part II, §1.
 -/
 
 public section
@@ -79,8 +88,9 @@ variable {R Ω₁ Ω₂ M N : Type*} [CommRing R] [Ring Ω₁] [Algebra R Ω₁]
 section Trace
 
 variable (𝒜₁ 𝒜₂) in
-/-- The tensor product of a trace `τ₁` of dimension `p` and a trace `τ₂` of dimension `q`: it sends
-`ω ⊗ η` to `τ₁ ω ⊗ τ₂ η` when `ω` has degree `p` and `η` has degree `q`, and vanishes on the other
+/-- The tensor product of a trace {lean}`τ₁` of dimension {lean}`p` and a trace {lean}`τ₂` of
+dimension {lean}`q`: it sends $`\omega \otimes \eta` to $`\tau_1 \omega \otimes \tau_2 \eta` when
+$`\omega` has degree {lean}`p` and $`\eta` has degree {lean}`q`, and vanishes on the other
 bidegrees. -/
 noncomputable def gradedTensorTrace (τ₁ : Ω₁ →ₗ[R] M) (τ₂ : Ω₂ →ₗ[R] N) (p q : ℕ) :
     (𝒜₁ ᵍ⊗[R] 𝒜₂) →ₗ[R] M ⊗[R] N :=
@@ -96,13 +106,13 @@ theorem gradedTensorTrace_tmul (a : Ω₁) (b : Ω₂) :
       τ₁ (GradedAlgebra.proj 𝒜₁ p a) ⊗ₜ τ₂ (GradedAlgebra.proj 𝒜₂ q b) := by
   simp [gradedTensorTrace, GradedTensorProduct.tmul]
 
-/-- On a pure tensor of bidegree `(p, q)` the tensor trace is the tensor product of the traces. -/
+/-- On a pure tensor of bidegree $`(p, q)` the tensor trace is the tensor product of the traces. -/
 theorem gradedTensorTrace_tmul_of_mem {a : Ω₁} {b : Ω₂} (ha : a ∈ 𝒜₁ p) (hb : b ∈ 𝒜₂ q) :
     gradedTensorTrace 𝒜₁ 𝒜₂ τ₁ τ₂ p q (a ᵍ⊗ₜ[R] b) = τ₁ a ⊗ₜ τ₂ b := by
   rw [gradedTensorTrace_tmul, GradedAlgebra.proj_apply, GradedAlgebra.proj_apply,
     DirectSum.decompose_of_mem_same 𝒜₁ ha, DirectSum.decompose_of_mem_same 𝒜₂ hb]
 
-/-- The tensor trace vanishes on pure tensors of bidegree other than `(p, q)`. -/
+/-- The tensor trace vanishes on pure tensors of bidegree other than $`(p, q)`. -/
 theorem gradedTensorTrace_tmul_of_mem_of_ne {i j : ℤ} {a : Ω₁} {b : Ω₂} (ha : a ∈ 𝒜₁ i)
     (hb : b ∈ 𝒜₂ j) (h : i ≠ p ∨ j ≠ q) :
     gradedTensorTrace 𝒜₁ 𝒜₂ τ₁ τ₂ p q (a ᵍ⊗ₜ[R] b) = 0 := by
@@ -165,7 +175,7 @@ theorem gradedTensorTrace_smul_right (c : R) (τ₁ : Ω₁ →ₗ[R] M) (τ₂ 
 variable {d₁ : Ω₁ →ₗ[R] Ω₁} {d₂ : Ω₂ →ₗ[R] Ω₂}
 
 /-- The graded trace property of the tensor trace on two pure tensors of homogeneous elements, of
-total degrees `m` and `m'`. -/
+total degrees {lean}`m` and {lean}`m'`. -/
 private theorem gradedTensorTrace_mul_comm_tmul (h₁ : IsClosedGradedTrace 𝒜₁ d₁ p τ₁)
     (h₂ : IsClosedGradedTrace 𝒜₂ d₂ q τ₂) {i i' m m' : ℤ} {a a' : Ω₁} {b b' : Ω₂}
     (ha : a ∈ 𝒜₁ i) (hb : b ∈ 𝒜₂ (m - i)) (ha' : a' ∈ 𝒜₁ i') (hb' : b' ∈ 𝒜₂ (m' - i')) :
@@ -229,9 +239,10 @@ private theorem gradedTensorTrace_dgTensorDifferential_tmul (hd₁ : IsDGAlgebra
     · exact gradedTensorTrace_tmul_of_mem_of_ne ha (hd₂.map_mem hb) (Or.inl hi)
   rw [h_left, h_right, smul_zero, add_zero]
 
-/-- **The tensor product of closed graded traces is a closed graded trace**: if `τ₁` and `τ₂` are
-closed graded traces of dimensions `p` and `q` on differential graded algebras, then their tensor
-product is a closed graded trace of dimension `p + q` on the graded tensor product. -/
+/-- *The tensor product of closed graded traces is a closed graded trace*: if {lean}`τ₁` and
+{lean}`τ₂` are closed graded traces of dimensions {lean}`p` and {lean}`q` on differential graded
+algebras, then their tensor product is a closed graded trace of dimension $`p + q` on the graded
+tensor product. -/
 theorem IsClosedGradedTrace.gradedTensor (hd₁ : IsDGAlgebra 𝒜₁ d₁) (hd₂ : IsDGAlgebra 𝒜₂ d₂)
     (h₁ : IsClosedGradedTrace 𝒜₁ d₁ p τ₁) (h₂ : IsClosedGradedTrace 𝒜₂ d₂ q τ₂) :
     IsClosedGradedTrace (gradedTensorGrading 𝒜₁ 𝒜₂) (dgTensorDifferential 𝒜₁ 𝒜₂ d₁ d₂) (p + q)
@@ -301,8 +312,8 @@ theorem cycleForm_gradedTensorHomOfMemZero_comm
   simp [cycleForm_apply, gradedTensorHomOfMemZero_comm, dgTensorDifferential_comm @hd₁ @hd₂,
     map_list_prod, List.map_ofFn, Function.comp_def]
 
-/-- Interchanging two cycles of dimensions `p` and `q` interchanges the coefficient
-factors of their character and contributes the sign `(-1)^(pq)`. This identity holds before
+/-- Interchanging two cycles of dimensions {lean}`p` and {lean}`q` interchanges the coefficient
+factors of their character and contributes the sign $`(-1)^{pq}`. This identity holds before
 imposing closedness or the graded-trace laws on the two functionals; the factor maps need only
 have degree one. -/
 theorem cycleCharacter_gradedTensorHomOfMemZero_comm
@@ -331,7 +342,8 @@ variable {A B : Type*} [NonUnitalSemiring A] [Module R A] [SMulCommClass R A A]
   {d₁ : Ω₁ →ₗ[R] Ω₁} {d₂ : Ω₂ →ₗ[R] Ω₂}
 
 variable (𝒜₁ 𝒜₂) in
-/-- The span of the pure tensors whose right factor is homogeneous of degree strictly above `k`. -/
+/-- The span of the pure tensors whose right factor is homogeneous of degree strictly above
+{lean}`k`. -/
 private noncomputable def rightDegreeGt (k : ℤ) : Submodule R (𝒜₁ ᵍ⊗[R] 𝒜₂) :=
   Submodule.span R {x | ∃ j : ℤ, k < j ∧ ∃ (u : Ω₁) (v : Ω₂), v ∈ 𝒜₂ j ∧ x = u ᵍ⊗ₜ[R] v}
 
@@ -340,7 +352,7 @@ private theorem tmul_mem_rightDegreeGt {k j : ℤ} (hj : k < j) (u : Ω₁) {v :
   Submodule.subset_span ⟨j, hj, u, v, hv, rfl⟩
 
 /-- Multiplying on the right by a homogeneous pure tensor of nonnegative right degree preserves
-the span of pure tensors of right degree strictly above `k`. -/
+the span of pure tensors of right degree strictly above {lean}`k`. -/
 private theorem mul_tmul_mem_rightDegreeGt {k : ℤ} {z : 𝒜₁ ᵍ⊗[R] 𝒜₂}
     (hz : z ∈ rightDegreeGt 𝒜₁ 𝒜₂ k) {i j : ℤ} {u : Ω₁} {v : Ω₂} (hu : u ∈ 𝒜₁ i) (hv : v ∈ 𝒜₂ j)
     (hj : 0 ≤ j) : z * (u ᵍ⊗ₜ[R] v) ∈ rightDegreeGt 𝒜₁ 𝒜₂ k := by
@@ -363,15 +375,17 @@ private theorem rightDegreeGt_le_ker_gradedTensorTrace {τ₁ : Ω₁ →ₗ[R] 
     (𝒜 := 𝒜₂), DirectSum.decompose_of_mem_ne 𝒜₂ hv hj.ne', map_zero, TensorProduct.tmul_zero]
 
 omit [GradedAlgebra 𝒜₁] [SMulCommClass R B B] [IsScalarTower R B B] in
-/-- A product of zero-forms `ρ₂(b₁) ⋯ ρ₂(bₖ)` has degree zero. -/
+/-- A product of zero-forms $`\rho_2(b_1) \cdots \rho_2(b_k)` has degree zero. -/
 private theorem prod_ofFn_mem_zero (hρ₂ : ∀ b, ρ₂ b ∈ 𝒜₂ 0) {k : ℕ} (b : Fin k → B) :
     (List.ofFn fun i ↦ ρ₂ (b i)).prod ∈ 𝒜₂ 0 := by
   have h := SetLike.list_prod_ofFn_mem_graded (fun _ : Fin k ↦ (0 : ℤ)) (fun i ↦ ρ₂ (b i))
     fun i ↦ hρ₂ (b i)
   rwa [show (List.ofFn fun _ : Fin k ↦ (0 : ℤ)).sum = 0 by simp] at h
 
-/-- The form `ρ(x₀) dρ(x₁) ⋯ dρ(xₙ)` of a tensor product cycle on pure tensors `xᵢ = aᵢ ⊗ bᵢ` is
-`ρ₁(a₀) dρ₁(a₁) ⋯ dρ₁(aₙ) ⊗ ρ₂(b₀) ⋯ ρ₂(bₙ)`, up to pure tensors of positive right degree. -/
+/-- The form $`\rho(x_0)\, d\rho(x_1) \cdots d\rho(x_n)` of a tensor product cycle on pure tensors
+$`x_i = a_i \otimes b_i` is
+$`\rho_1(a_0)\, d\rho_1(a_1) \cdots d\rho_1(a_n) \otimes \rho_2(b_0) \cdots \rho_2(b_n)`, up to pure
+tensors of positive right degree. -/
 private theorem cycleForm_gradedTensorHomOfMemZero_sub_mem (hd₁ : IsDGAlgebra 𝒜₁ d₁)
     (hd₂ : IsDGAlgebra 𝒜₂ d₂) {n : ℕ} (a : Fin (n + 1) → A) (b : Fin (n + 1) → B) :
     cycleForm (dgTensorDifferential 𝒜₁ 𝒜₂ d₁ d₂) (gradedTensorHomOfMemZero ρ₁ ρ₂ hρ₁ hρ₂) n
@@ -421,8 +435,10 @@ private theorem cycleForm_gradedTensorHomOfMemZero_sub_mem (hd₁ : IsDGAlgebra 
 
 variable {τ₁ : Ω₁ →ₗ[R] M} {τ₂ : Ω₂ →ₗ[R] N}
 
-/-- **The character of a tensor product with a cycle of dimension zero**: on pure tensors
-`aᵢ ⊗ bᵢ` it is `∫₁ ρ₁(a₀) dρ₁(a₁) ⋯ dρ₁(aₚ) ⊗ ∫₂ ρ₂(b₀) ⋯ ρ₂(bₚ)`. -/
+/-- *The character of a tensor product with a cycle of dimension zero*: on pure tensors
+$`a_i \otimes b_i` it is
+$`\int_1 \rho_1(a_0)\, d\rho_1(a_1) \cdots d\rho_1(a_p) \otimes \int_2 \rho_2(b_0) \cdots \rho_2(b_p)`.
+-/
 theorem cycleCharacter_gradedTensorHomOfMemZero_tmul_of_zero (hd₁ : IsDGAlgebra 𝒜₁ d₁)
     (hd₂ : IsDGAlgebra 𝒜₂ d₂) {p : ℕ} (a : Fin (p + 1) → A) (b : Fin (p + 1) → B) :
     cycleCharacter (dgTensorDifferential 𝒜₁ 𝒜₂ d₁ d₂) (gradedTensorTrace 𝒜₁ 𝒜₂ τ₁ τ₂ p 0)
@@ -436,9 +452,10 @@ theorem cycleCharacter_gradedTensorHomOfMemZero_tmul_of_zero (hd₁ : IsDGAlgebr
     (cycleForm_mem hd₁ hρ₁ a) (prod_ofFn_mem_zero hρ₂ b)]
 
 omit [GradedAlgebra 𝒜₂] [SMulCommClass R B B] [IsScalarTower R B B] in
-/-- Recursive expansion of `cochainPeriodicity` applied to `cycleForm` when shifting degree by one:
-the terms `j ≤ n` factor out `* d₁(ρ₁(aₙ₊₃))` on the right, while the top term `j = n + 1` is the
-signed bar coboundary of `cycleForm` at the `(n + 2)`-nd Hochschild face. -/
+/-- Recursive expansion of {name}`cochainPeriodicity` applied to {name}`cycleForm` when shifting
+degree by one: the terms $`j \le n` factor out $`\cdot d_1(\rho_1(a_{n+3}))` on the right, while the
+top term $`j = n + 1` is the signed bar coboundary of {name}`cycleForm` at the $`(n + 2)`-nd
+Hochschild face. -/
 private theorem cochainPeriodicity_cycleForm_succ (hd₁ : IsDGAlgebra 𝒜₁ d₁)
     (hρ₁ : ∀ a, ρ₁ a ∈ 𝒜₁ 0) {n : ℕ} (a : Fin (n + 4) → A) :
     cochainPeriodicity R A Ω₁ (n + 1) (cycleForm d₁ ρ₁ (n + 1)) a =
@@ -484,8 +501,8 @@ private theorem cochainPeriodicity_cycleForm_succ (hd₁ : IsDGAlgebra 𝒜₁ d
       Fin.contractNth_castSucc_last_apply_last]
 
 omit [GradedAlgebra 𝒜₁] [SMulCommClass R B B] [IsScalarTower R B B] in
-/-- For an idempotent `e : B` and `E = ρ₂ e`, `D = d₂ E`, one has `E * D * E = 0` and
-`E * D * D * E = E * D * D`. -/
+/-- For an idempotent $`e : B` and $`E = \rho_2 e`, $`D = d_2 E`, one has $`E \cdot D \cdot E = 0`
+and $`E \cdot D \cdot D \cdot E = E \cdot D \cdot D`. -/
 private theorem idempotent_dgAlgebra_identities (hd₂ : IsDGAlgebra 𝒜₂ d₂)
     (hρ₂ : ∀ b, ρ₂ b ∈ 𝒜₂ 0) {e : B} (he : IsIdempotentElem e) :
     ρ₂ e * ρ₂ e = ρ₂ e ∧ ρ₂ e * d₂ (ρ₂ e) * ρ₂ e = 0 ∧
@@ -509,8 +526,8 @@ private theorem idempotent_dgAlgebra_identities (hd₂ : IsDGAlgebra 𝒜₂ d�
   exact ⟨hEE, hEDE, hEDDE⟩
 
 omit [GradedAlgebra 𝒜₁] [GradedAlgebra 𝒜₂] [SMulCommClass R B B] [IsScalarTower R B B] in
-/-- In degree zero, `cochainPeriodicity` applied to `cycleForm d₁ ρ₁ 0` evaluates to the triple
-product `ρ₁(a₀) ρ₁(a₁) ρ₁(a₂)`. -/
+/-- In degree zero, {name}`cochainPeriodicity` applied to {lean}`cycleForm d₁ ρ₁ 0` evaluates to the
+triple product $`\rho_1(a_0) \rho_1(a_1) \rho_1(a_2)`. -/
 private theorem cochainPeriodicity_cycleForm_zero (a : Fin 3 → A) :
     cochainPeriodicity R A Ω₁ 0 (cycleForm d₁ ρ₁ 0) a = ρ₁ (a 0) * ρ₁ (a 1) * ρ₁ (a 2) := by
   rw [cochainPeriodicity_apply, Fin.sum_univ_one]
@@ -523,8 +540,8 @@ private theorem cochainPeriodicity_cycleForm_zero (a : Fin 3 → A) :
     rfl
   rw [hc, map_mul, map_mul, mul_assoc]
 
-/-- Three-term expansion modulo right degree `> 2` of `cycleForm` on `(a₀ ⊗ e, …, aₙ₊₂ ⊗ e)` for
-an idempotent `e : B`. -/
+/-- Three-term expansion modulo right degree $`> 2` of {name}`cycleForm` on
+$`(a_0 \otimes e, \ldots, a_{n+2} \otimes e)` for an idempotent $`e : B`. -/
 private theorem cycleForm_gradedTensorHomOfMemZero_two_sub_mem (hd₁ : IsDGAlgebra 𝒜₁ d₁)
     (hd₂ : IsDGAlgebra 𝒜₂ d₂) {e : B} (he : IsIdempotentElem e) {n : ℕ}
     (a : Fin (n + 3) → A) :
@@ -636,10 +653,10 @@ private theorem cycleForm_gradedTensorHomOfMemZero_two_sub_mem (hd₁ : IsDGAlge
     rw [key]
     exact add_mem (add_mem hrest1 hrest2) hm4
 
-/-- **The character of a tensor product with a cycle of dimension two along an idempotent**: if
-`e : B` is idempotent, then on `(a₀ ⊗ e, …, aₚ₊₂ ⊗ e)` the character of the tensor product cycle
-applies `TauCeti.cochainPeriodicity` (`S₀`) to the character of the first cycle, tensored with the
-value of the second character at `(e, e, e)`. -/
+/-- *The character of a tensor product with a cycle of dimension two along an idempotent*: if
+$`e : B` is idempotent, then on $`(a_0 \otimes e, \ldots, a_{p+2} \otimes e)` the character of the
+tensor product cycle applies {name}`TauCeti.cochainPeriodicity` ($`S_0`) to the character of the
+first cycle, tensored with the value of the second character at $`(e, e, e)`. -/
 theorem cycleCharacter_gradedTensorHomOfMemZero_tmul_of_two (hd₁ : IsDGAlgebra 𝒜₁ d₁)
     (hd₂ : IsDGAlgebra 𝒜₂ d₂) {e : B} (he : IsIdempotentElem e) {p : ℕ} (a : Fin (p + 3) → A) :
     cycleCharacter (dgTensorDifferential 𝒜₁ 𝒜₂ d₁ d₂) (gradedTensorTrace 𝒜₁ 𝒜₂ τ₁ τ₂ p 2)

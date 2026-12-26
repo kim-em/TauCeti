@@ -8,26 +8,29 @@ module
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Quotient
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Congruence
 
+set_option doc.verso true
+
 /-!
 # The finite multiplicative congruence quotient
 
-Let `R` be a Dedekind domain with fraction field `K`, and let `m` be a nonzero ideal.
-Reduction modulo `m` on the elements integral at its prime divisors sends a unit to one
-exactly when its image in `Kˣ` belongs to `Ideal.congruenceSubgroup m K hm`.
-Consequently the units of this locally integral ring, modulo multiplicative congruence,
-are canonically isomorphic to `(R ⧸ m)ˣ`.
+Let $`R` be a Dedekind domain with fraction field $`K`, and let $`m` be a nonzero ideal. Reduction
+modulo $`m` on the elements integral at its prime divisors sends a unit to one exactly when its
+image in $`K^x` belongs to {name}`Ideal.congruenceSubgroup` of $`m`, $`K` and $`hm` (the proof that
+$`m \ne 0`). Consequently the units of this locally integral ring, modulo multiplicative congruence,
+are canonically isomorphic to $`(R / m)^x`.
 
 This identifies the finite-congruence quotient used in the ray-class exact sequence.
 Neither finiteness of the residue rings nor a number-field hypothesis is needed.
 The unit ideal is included: both sides of the quotient equivalence are then trivial.
 
-The valuation argument generalizes `TauCeti.GlobalNumberFields.residue_eq_one_iff`.
-Reduction and its surjectivity are supplied by `Ideal.sIntegerToQuotient`.
+The valuation argument generalizes
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.RayClass.Residue")}`TauCeti.GlobalNumberFields.residue_eq_one_iff`.
+Reduction and its surjectivity are supplied by {name}`Ideal.sIntegerToQuotient`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -94,7 +97,7 @@ theorem sIntegerToQuotient_eq_one_iff (m : Ideal R) (hm : m ≠ ⊥)
   rw [hval v hv]
 
 /-- The kernel of reduction on locally integral units is precisely multiplicative
-congruence in the fraction field, pulled back along the inclusion into `Kˣ`. -/
+congruence in the fraction field, pulled back along the inclusion into $`K^x`. -/
 @[simp]
 theorem ker_units_map_sIntegerToQuotient (m : Ideal R) (hm : m ≠ ⊥) :
     (Units.map (m.sIntegerToQuotient (K := K) :
@@ -107,8 +110,8 @@ theorem ker_units_map_sIntegerToQuotient (m : Ideal R) (hm : m ≠ ⊥) :
     Subgroup.mem_comap, mem_congruenceSubgroup_iff]
   exact m.sIntegerToQuotient_eq_one_iff hm u.val
 
-/-- The units integral at the prime divisors of `m`, modulo multiplicative congruence,
-are the residue units modulo `m`. -/
+/-- The units integral at the prime divisors of {lean}`m`, modulo multiplicative congruence,
+are the residue units modulo {lean}`m`. -/
 def unitsIntegerCongruenceQuotientEquiv (m : Ideal R) (hm : m ≠ ⊥) :
     (({v : HeightOneSpectrum R | v.asIdeal ∣ m}ᶜ).integer K)ˣ ⧸
       (m.congruenceSubgroup K hm).comap

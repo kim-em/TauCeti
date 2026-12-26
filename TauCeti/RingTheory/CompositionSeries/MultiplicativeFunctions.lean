@@ -8,37 +8,39 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.FiniteLength.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.RingTheory.CompositionSeries.Additivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative functions along a composition series
 
-Let `A` be a ring, `a : A`, `ℓ : ℕ`, and let `φ` assign to every
-`A`-module a value in a commutative monoid `β`, multiplicative in the short exact
-sequences whose middle term is finite, killed by `ℓ`, and on which
-`a` fixes no nonzero vector. The motivating special case is the group algebra:
-for a group `Δ`, a ring `R` and `z : Δ`, take `A := R[Δ]` (the monoid algebra
-`MonoidAlgebra R Δ`) and `a := MonoidAlgebra.of R Δ z`; the predicate below is
-then exactly the multiplicativity hypothesis of
-`TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman`, there with `β = ℚ≥0`,
-whose `h_mul` hypothesis is this predicate at that instantiation, passed
-directly with no transport step. Together with the
-normalization `φ 0 = 1`, for such a module `M`, `φ` is the product of its values
-on the composition factors:
-`φ M = ∏ i, φ (S i) ^ [M : S i]`, the product over any family `S` of pairwise
-nonisomorphic modules that exhausts the simple modules of the class; the members of `S`
-that occur as composition factors inherit the class properties along the exhaustiveness
-isomorphism, so neither simplicity nor the class properties of the family itself are
-hypotheses.
+Let $`A` be a ring, $`a : A`, $`\mathcal{l} : \mathbb{N}`, and let $`\varphi` assign to every
+$`A`-module a value in a commutative monoid $`\beta`, multiplicative in the short exact sequences
+whose middle term is finite, killed by $`\mathcal{l}`, and on which $`a` fixes no nonzero vector.
+The motivating special case is the group algebra: for a group $`\Delta`, a ring $`R` and
+$`z : \Delta`, take $`A := R[\Delta]` (the monoid algebra
+{name}`MonoidAlgebra` of $`R` and $`\Delta`) and
+$`a := \operatorname{of}(R, \Delta, z)`; the predicate below is then exactly the multiplicativity
+hypothesis of
+{name (scope := "TauCeti.RepresentationTheory.Induction.Artin.HigmanProjective")}`TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman`,
+there with $`\beta = \mathbb{Q}\ge0`, whose multiplicativity hypothesis is this predicate at that
+instantiation, passed directly with no transport step. Together with the normalization
+$`\varphi 0 = 1`, for such a module $`M`, $`\varphi` is the product of its values on the composition
+factors: $`\varphi(M) = \prod_i \varphi(S(i))^{[M : S(i)]}`, the product over any family $`S` of
+pairwise nonisomorphic modules that exhausts the simple modules of the class; the members of $`S`
+that occur as composition factors inherit the class properties along the exhaustiveness isomorphism,
+so neither simplicity nor the class properties of the family itself are hypotheses.
 
 ## Main results
 
-* `TauCeti.eq_of_linearEquiv_of_multiplicative`: a multiplicative `φ` takes
+* {forward}`TauCeti.eq_of_linearEquiv_of_multiplicative`: a multiplicative $`\varphi` takes
   the same value on isomorphic modules, when the target lies in the class; no
-  normalization `φ 0 = 1` is needed.
-* `TauCeti.eq_prod_pow_jordanHolderMultiplicity_of_multiplicative`: the product formula
-  `φ M = ∏ i, φ (S i) ^ [M : S i]` along a composition series.
-* `TauCeti.prod_pow_jordanHolderMultiplicity_eq_mul_of_shortExact`: multiplicativity of
-  `M ↦ ∏ i, c i ^ [M : S i]` in short exact sequences of modules of finite length.
+  normalization $`\varphi 0 = 1` is needed.
+* {forward}`TauCeti.eq_prod_pow_jordanHolderMultiplicity_of_multiplicative`: the product formula
+  $`\varphi(M) = \prod_i \varphi(S(i))^{[M : S(i)]}` along a composition series.
+* {forward}`TauCeti.prod_pow_jordanHolderMultiplicity_eq_mul_of_shortExact`: multiplicativity of
+  $`M \mapsto \prod_i c(i)^{[M : S(i)]}` in short exact sequences of modules of finite length.
 -/
 
 public section
@@ -56,11 +58,11 @@ section Multiplicative
 variable {A : Type u} [Ring A] {a : A} {ℓ : ℕ}
 variable {β : Type*} {φ : ModuleCat.{v} A → β}
 
-/-- The multiplicativity hypothesis on `φ`, in the form in which it is consumed here: `φ`
-is multiplicative in the short exact sequences of `A`-modules whose middle term is
-finite, killed by `ℓ`, and on which `a` fixes no nonzero vector.
-The values lie in a type `β` with a multiplication; the case of interest downstream is
-`β = ℚ≥0`. -/
+/-- The multiplicativity hypothesis on {lean}`φ`, in the form in which it is consumed here:
+{lean}`φ` is multiplicative in the short exact sequences of {lean}`A`-modules whose middle term is
+finite, killed by {lean}`ℓ`, and on which {lean}`a` fixes no nonzero vector. The values lie in a
+type {lean}`β` with a multiplication; the case of interest downstream is $`\beta = \mathbb{Q}\ge0`.
+-/
 abbrev MultiplicativeInClass (a : A) (ℓ : ℕ) {β : Type*} [Mul β]
     (φ : ModuleCat.{v} A → β) : Prop :=
   ∀ S : ShortComplex (ModuleCat.{v} A), S.ShortExact → Finite S.X₂ →
@@ -68,10 +70,10 @@ abbrev MultiplicativeInClass (a : A) (ℓ : ℕ) {β : Type*} [Mul β]
     (∀ m : S.X₂, a • m = m → m = 0) →
     φ S.X₂ = φ S.X₁ * φ S.X₃
 
-/-- **A multiplicative function is invariant under isomorphism**, at modules of the class:
-if `φ` is multiplicative in short exact sequences with middle term in the class, then
-isomorphic modules `X ≃ₗ[A] Y` with `Y` in the class have the same `φ`-value. No
-normalization `φ 0 = 1` is assumed. -/
+/-- *A multiplicative function is invariant under isomorphism*, at modules of the class:
+if {lean}`φ` is multiplicative in short exact sequences with middle term in the class, then
+isomorphic modules {lean}`X ≃ₗ[A] Y` with {lean}`Y` in the class have the same {lean}`φ`-value. No
+normalization $`\varphi 0 = 1` is assumed. -/
 theorem eq_of_linearEquiv_of_multiplicative [Mul β] (h_mul : MultiplicativeInClass a ℓ φ)
     {X Y : Type v} [AddCommGroup X] [Module A X] [AddCommGroup Y] [Module A Y]
     (e : X ≃ₗ[A] Y) (hfinY : Finite Y) (hℓY : ∀ m : Y, ℓ • m = 0)
@@ -96,8 +98,8 @@ theorem eq_of_linearEquiv_of_multiplicative [Mul β] (h_mul : MultiplicativeInCl
     h_mul S hS hfinY hℓY hzY
   exact hX.trans h.symm
 
-/-- **A multiplicative function is `1` on every one-element module**: if `φ 0 = 1`, then
-`φ` takes the value `1` on every one-element module. No class hypotheses are needed. -/
+/-- *A multiplicative function is $`1` on every one-element module*: if {lean}`φ 0 = 1`, then
+{lean}`φ` takes the value $`1` on every one-element module. No class hypotheses are needed. -/
 theorem eq_one_of_subsingleton_of_multiplicative [MulOneClass β]
     (h_mul : MultiplicativeInClass a ℓ φ)
     (hφ0 : φ 0 = 1) {M : Type v} [AddCommGroup M] [Module A M] [Subsingleton M] :
@@ -117,13 +119,13 @@ section ProdPow
 
 variable {A : Type u} [Ring A]
 
-/-- **Multiplicativity of a product of powers of multiplicities.** For constants `c i` in a
-commutative monoid, the function `M ↦ ∏ i, c i ^ [M : S i]` is multiplicative in short
-exact sequences of `A`-modules of finite length, over a general ring `A`: its value on the
-middle term is the product of its values on the two ends. This is the `ModuleCat` form of
-the type-level additivity `TauCeti.jordanHolderMultiplicity_eq_add_of_exact`; the
-Noetherian and Artinian hypotheses on the three terms are exactly the finite-length
-hypotheses that additivity rests on. -/
+/-- *Multiplicativity of a product of powers of multiplicities.* For constants $`c(i)` in a
+commutative monoid, the function $`M \mapsto \prod_i c(i)^{[M : S(i)]}` is multiplicative in short
+exact sequences of {lean}`A`-modules of finite length, over a general ring {lean}`A`: its value on
+the middle term is the product of its values on the two ends. This is the {name}`ModuleCat` form of
+the type-level additivity {name}`TauCeti.jordanHolderMultiplicity_eq_add_of_exact`; the Noetherian
+and Artinian hypotheses on the three terms are exactly the finite-length hypotheses that additivity
+rests on. -/
 theorem prod_pow_jordanHolderMultiplicity_eq_mul_of_shortExact {β : Type w} [CommMonoid β]
     {I : Type w'} [Fintype I] (c : I → β) (S' : I → Type w'')
     [∀ i, AddCommGroup (S' i)] [∀ i, Module A (S' i)]
@@ -149,19 +151,18 @@ variable {β : Type*} [CommMonoid β] {φ : ModuleCat.{v} A → β}
 variable {I : Type w} [Fintype I] (S : I → Type v)
 variable [∀ i, AddCommGroup (S i)] [∀ i, Module A (S i)]
 
-/-- **The product formula for a multiplicative function along a composition series.** Let
-`φ` assign to every `A`-module a value in a commutative monoid `β` (the case of
-interest downstream is `β = ℚ≥0`), multiplicative in the
-short exact sequences whose middle term is finite, killed by `ℓ`, and on which
-`a` fixes no nonzero vector, and with `φ 0 = 1`. Let `S` be a family
-of pairwise nonisomorphic `A`-modules exhausting the simple modules with those three
-properties: every simple module that is finite, killed by `ℓ` and on which
-`a` fixes no nonzero vector is isomorphic to some `S i` (which then
-inherits the three properties along the isomorphism, so no hypotheses on the family
-itself are needed). Then every finite `A`-module `M` killed by `ℓ` and on which
-`a` fixes no nonzero vector satisfies
-`φ M = ∏ i, φ (S i) ^ [M : S i]`: the value of `φ` on `M` is the product of its values on
-the composition factors of `M`, each repeated with its Jordan–Hölder multiplicity. -/
+/-- *The product formula for a multiplicative function along a composition series.* Let {lean}`φ`
+assign to every {lean}`A`-module a value in a commutative monoid {lean}`β` (the case of interest
+downstream is $`\beta = \mathbb{Q}\ge0`), multiplicative in the short exact sequences whose middle
+term is finite, killed by {lean}`ℓ`, and on which {lean}`a` fixes no nonzero vector, and with
+{lean}`φ 0 = 1`. Let {lean}`S` be a family of pairwise nonisomorphic {lean}`A`-modules exhausting
+the simple modules with those three properties: every simple module that is finite, killed by
+{lean}`ℓ` and on which {lean}`a` fixes no nonzero vector is isomorphic to some $`S(i)` (which then
+inherits the three properties along the isomorphism, so no hypotheses on the family itself are
+needed). Then every finite {lean}`A`-module {lean}`M` killed by {lean}`ℓ` and on which {lean}`a`
+fixes no nonzero vector satisfies $`\varphi(M) = \prod_i \varphi(S(i))^{[M : S(i)]}`: the value of
+{lean}`φ` on {lean}`M` is the product of its values on the composition factors of {lean}`M`, each
+repeated with its Jordan–Hölder multiplicity. -/
 theorem eq_prod_pow_jordanHolderMultiplicity_of_multiplicative (h_mul : MultiplicativeInClass a ℓ φ)
     (hφ0 : φ 0 = 1)
     (hnoniso : Pairwise fun i j ↦ IsEmpty ((S i) ≃ₗ[A] S j))

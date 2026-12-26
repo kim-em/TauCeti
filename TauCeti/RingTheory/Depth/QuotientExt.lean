@@ -11,15 +11,17 @@ public import Mathlib.RingTheory.Depth.Basic
 import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.RingTheory.Depth.Basic
 
+set_option doc.verso true
+
 /-!
 # Injectivity on Ext for quotient maps up to the depth
 
-The quotient map `R/J → R/K` for `J ≤ K` induces an injection
-`Ext^d(R/K, M) → Ext^d(R/J, M)` when `V(J) ⊆ V(I)` and `d ≤ I.depth M`.
-The kernel of the quotient is finite and supported in `V(I)`, so its Ext group in the
-preceding degree vanishes. This gives injectivity in the power tower used to compute local
-cohomology and is the transition step in the nonvanishing argument of
-[Stacks Project, Lemma 47.11.1](https://stacks.math.columbia.edu/tag/0AVZ).
+The quotient map $`R/J \to R/K` for $`J \le K` induces an injection
+$`\operatorname{Ext}^d(R/K, M) \to \operatorname{Ext}^d(R/J, M)` when $`V(J) \subseteq V(I)` and
+$`d` is at most {name}`Ideal.depth` of $`I` on $`M` ($`d \le \operatorname{depth}_I(M)`). The kernel of the quotient is finite and supported in $`V(I)`, so its Ext group in
+the preceding degree vanishes. This gives injectivity in the power tower used to compute local
+cohomology and is the transition step in the nonvanishing argument of [Stacks Project, Lemma
+47.11.1](https://stacks.math.columbia.edu/tag/0AVZ).
 
 Both statements use derived-category Ext. The power-tower statement uses the quotient maps
 in Mathlib's native diagram, where the stages are expressed using the left-derived Ext functor.
@@ -35,8 +37,8 @@ namespace Ideal
 
 variable {R : Type u} [CommRing R]
 
-/-- In degrees up to the `I`-depth, the quotient map `R/J ⟶ R/K` induces an
-injection on derived-category `Ext` when `V(J) ⊆ V(I)`. -/
+/-- In degrees up to the {lean}`I`-depth, the quotient map $`R/J \longrightarrow R/K` induces an
+injection on derived-category {name}`Ext` when $`V(J) \subseteq V(I)`. -/
 theorem injective_ext_precomp_ringModIdeals_of_le_depth [IsNoetherianRing R]
     (I : Ideal R) {J K : Ideal R} (a : J ⟶ K) (hIJ : I ≤ J.radical)
     (M : ModuleCat.{u} R) [Module.Finite R M] {d : ℕ} (hd : (d : ℕ∞) ≤ I.depth M) :
@@ -64,7 +66,7 @@ theorem injective_ext_precomp_ringModIdeals_of_le_depth [IsNoetherianRing R]
     ModuleCat.subsingleton_ext_of_lt_depth (hm'.trans_le hDepth)
   exact ⟨0, @Subsingleton.elim (Abelian.Ext (kernel p : ModuleCat.{u} R) M m) _ _ _⟩
 
-/-- The power-tower transitions on derived-category `Ext` are injective in degrees up to the
+/-- The power-tower transitions on derived-category {name}`Ext` are injective in degrees up to the
 depth. The powers and quotient maps are those in Mathlib's native local cohomology diagram. -/
 theorem injective_ext_precomp_idealPowers_of_le_depth [IsNoetherianRing R]
     (I : Ideal R) (M : ModuleCat.{u} R) [Module.Finite R M] {d : ℕ}

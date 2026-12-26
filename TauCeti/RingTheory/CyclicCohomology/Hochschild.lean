@@ -9,50 +9,60 @@ public import TauCeti.RingTheory.CyclicCohomology.Cohomology
 public import TauCeti.RingTheory.CyclicCohomology.ConnesOperator
 public import TauCeti.RingTheory.HochschildCohomology.Complex
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maps `I` and `B` of the SBI sequence
+# The maps $`I` and $`B` of the SBI sequence
 
 Connes' cyclic cochain complex is a subcomplex of the Hochschild cochain complex
-`hochschildCochainComplex R A M` of `TauCeti.RingTheory.HochschildCohomology.Complex`, whose
-cohomology is the Hochschild cohomology `HHⁿ(A, Hom_R(A, M))`. The inclusion
-`cyclicCochainComplexι R A M` induces `I : HCⁿ(A; M) → HHⁿ(A, Hom_R(A, M))`
-(`cyclicCohomology.toHochschild`). In the other direction, Connes' operator
-`B : Cⁿ⁺¹ → Cⁿ` takes values in cyclic cochains and anticommutes with `b`, so it sends Hochschild
-cocycles to cyclic cocycles and Hochschild coboundaries to cyclic coboundaries; it therefore
-induces `B : HHⁿ⁺¹(A, Hom_R(A, M)) → HCⁿ(A; M)` (`hochschildCohomology.connesB`). Since `B`
-vanishes on cyclic cochains, the composite `B ∘ I : HCⁿ⁺¹ → HHⁿ⁺¹ → HCⁿ` is zero. When `R`
-contains `ℚ`, these are the maps `I` and `B` of Connes' long exact sequence
-`⋯ → HCⁿ → HHⁿ → HCⁿ⁻¹ → HCⁿ⁺¹ → HHⁿ⁺¹ → ⋯`,
-whose remaining map is the periodicity operator `S`. Over a general ground ring the cohomology of
-the cyclic cochains need not fit into such an exact sequence; the maps `I` and `B` and the
-identity `B ∘ I = 0` are nevertheless constructed here for every commutative ring `R`.
-The cocycle and coboundary lemmas also apply to semiring scalars whose action on `M` commutes
-with itself.
+$`\operatorname{hochschildCochainComplex}(R, A, M)` of
+{module}`TauCeti.RingTheory.HochschildCohomology.Complex`, whose cohomology is the Hochschild
+cohomology $`HH^n(A, \operatorname{Hom}_R(A, M))`. The inclusion
+{forward}`TauCeti.cyclicCochainComplexι` applied to $`R`, $`A`, $`M` induces
+$`I : HC^n(A; M) \to HH^n(A, \operatorname{Hom}_R(A, M))`
+({forward (full := TauCeti.cyclicCohomology.toHochschild)}`cyclicCohomology.toHochschild`). In the
+other direction, Connes' operator $`B : C^{n+1} \to C^n` takes values in cyclic cochains and
+anticommutes with $`b`, so it sends Hochschild cocycles to cyclic cocycles and Hochschild
+coboundaries to cyclic coboundaries; it therefore induces
+$`B : HH^{n+1}(A, \operatorname{Hom}_R(A, M)) \to HC^n(A; M)`
+({forward (full := TauCeti.hochschildCohomology.connesB)}`hochschildCohomology.connesB`). Since $`B`
+vanishes on cyclic cochains, the composite $`B \circ I : HC^{n+1} \to HH^{n+1} \to HC^n` is zero.
+When $`R` contains $`\mathbb{Q}`, these are the maps $`I` and $`B` of Connes' long exact sequence
+$`\cdots \to HC^n \to HH^n \to HC^{n-1} \to HC^{n+1} \to HH^{n+1} \to \cdots`, whose remaining map
+is the periodicity operator $`S`. Over a general ground ring the cohomology of the cyclic cochains
+need not fit into such an exact sequence; the maps $`I` and $`B` and the identity $`B \circ I = 0`
+are nevertheless constructed here for every commutative ring $`R`. The cocycle and coboundary lemmas
+also apply to semiring scalars whose action on $`M` commutes with itself.
 
 In degree zero there are no coboundaries, every cochain is cyclic and the cocycles are the traces,
-so `I : HC⁰(A; M) → HH⁰(A, Hom_R(A, M))` is an isomorphism. In degree one, a cyclic cocycle which
-is a Hochschild coboundary `b ψ` is the cyclic coboundary of the cyclic `0`-cochain `ψ`, so
-`I : HC¹(A; M) → HH¹(A, Hom_R(A, M))` is injective, over every commutative ring `R`.
+so $`I : HC^0(A; M) \to HH^0(A, \operatorname{Hom}_R(A, M))` is an isomorphism. In degree one, a
+cyclic cocycle which is a Hochschild coboundary $`b \psi` is the cyclic coboundary of the cyclic
+$`0`-cochain $`\psi`, so $`I : HC^1(A; M) \to HH^1(A, \operatorname{Hom}_R(A, M))` is injective,
+over every commutative ring $`R`.
 
 ## Main definitions
 
-* `TauCeti.cyclicCochainComplexι`: the inclusion of the cyclic cochain complex.
-* `TauCeti.cyclicCohomology.toHochschild`: the map `I : HCⁿ(A; M) → HHⁿ(A, Hom_R(A, M))`.
-* `TauCeti.hochschildCohomology.connesB`: the map `B : HHⁿ⁺¹(A, Hom_R(A, M)) → HCⁿ(A; M)`.
+* {forward}`TauCeti.cyclicCochainComplexι`: the inclusion of the cyclic cochain complex.
+* {forward}`TauCeti.cyclicCohomology.toHochschild`: the map
+  $`I : HC^n(A; M) \to HH^n(A, \operatorname{Hom}_R(A, M))`.
+* {forward}`TauCeti.hochschildCohomology.connesB`: the map
+  $`B : HH^{n+1}(A, \operatorname{Hom}_R(A, M)) \to HC^n(A; M)`.
 
 ## Main results
 
-* `TauCeti.cyclicCohomology.toHochschild_mk`, `TauCeti.hochschildCohomology.connesB_mk`: `I` and
-  `B` on representing cocycles.
-* `TauCeti.cyclicCohomology.toHochschild_comp_connesB`: `B ∘ I = 0`.
-* `TauCeti.cyclicCohomology.isIso_toHochschild_zero`: `I` is an isomorphism in degree zero.
-* `TauCeti.cyclicCohomology.injective_toHochschild_one`: `I` is injective in degree one.
+* {forward}`TauCeti.cyclicCohomology.toHochschild_mk`,
+  {forward}`TauCeti.hochschildCohomology.connesB_mk`: $`I` and $`B` on representing cocycles.
+* {forward}`TauCeti.cyclicCohomology.toHochschild_comp_connesB`: $`B \circ I = 0`.
+* {forward}`TauCeti.cyclicCohomology.isIso_toHochschild_zero`: $`I` is an isomorphism in degree
+  zero.
+* {forward}`TauCeti.cyclicCohomology.injective_toHochschild_one`: $`I` is injective in degree one.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §2.4.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §2.4.
 -/
 
 public section
@@ -115,7 +125,7 @@ variable {R : Type*} {A : Type u} {M : Type*} [Semiring R] [Semiring A] [Module 
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M]
 
-/-- Connes' operator `B` sends a Hochschild `(n + 1)`-cocycle to a cyclic `n`-cocycle. -/
+/-- Connes' operator $`B` sends a Hochschild $`(n + 1)`-cocycle to a cyclic {lean}`n`-cocycle. -/
 theorem connesB_mem_cyclicCocycles {n : ℕ} {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2)
     ↦ A) M}
     (hφ : φ ∈ hochschildCocycles R A M (n + 1)) :
@@ -125,7 +135,8 @@ theorem connesB_mem_cyclicCocycles {n : ℕ} {φ : MultilinearMap (RingHom.id R)
   rw [mem_hochschildCocycles_iff.1 hφ, map_zero, add_zero] at h
   exact (mem_cyclicCocycles_iff R A M).2 h
 
-/-- Connes' operator `B` sends a Hochschild `(n + 1)`-coboundary to a cyclic `n`-coboundary. -/
+/-- Connes' operator $`B` sends a Hochschild $`(n + 1)`-coboundary to a cyclic {lean}`n`-coboundary.
+-/
 theorem connesB_mem_cyclicCoboundaries {n : ℕ}
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M}
     (hφ : φ ∈ hochschildCoboundaries R A M (n + 1)) :
@@ -153,7 +164,7 @@ variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [Ring A] [Algebra R A
 
 namespace hochschildCohomology
 
-/-- Connes' operator `B`, from Hochschild `(n + 1)`-cocycles to cyclic `n`-cocycles. -/
+/-- Connes' operator $`B`, from Hochschild $`(n + 1)`-cocycles to cyclic {lean}`n`-cocycles. -/
 private def connesBCocycles (n : ℕ) :
     hochschildCocycles R A M (n + 1) →ₗ[R] cyclicCocycles R A M n :=
   LinearMap.codRestrict _
@@ -161,14 +172,15 @@ private def connesBCocycles (n : ℕ) :
       (hochschildCocycles R A M (n + 1)).subtype)
     fun φ ↦ connesB_mem_cyclicCocycles φ.property
 
-/-- The map `B : HHⁿ⁺¹(A, Hom_R(A, M)) → HCⁿ(A; M)` induced by Connes' operator `B`; when `R`
-contains `ℚ` it is the map `B` of the SBI sequence. -/
+/-- The map $`B : HH^{n+1}(A, \operatorname{Hom}_R(A, M)) \to HC^n(A; M)` induced by Connes'
+operator $`B`; when {lean}`R` contains $`\mathbb{Q}` it is the map $`B` of the SBI sequence. -/
 def connesB (n : ℕ) : hochschildCohomology R A M (n + 1) ⟶ cyclicCohomology R A M n :=
   ModuleCat.ofHom (X := hochschildCohomology R A M (n + 1)) (Y := cyclicCohomology R A M n) <|
     desc (n + 1) (cyclicCohomology.mk R A M n ∘ₗ connesBCocycles R A M n) fun _ hφ ↦
       (cyclicCohomology.mk_eq_zero_iff R A M n _).2 (connesB_mem_cyclicCoboundaries hφ)
 
-/-- The map `B` sends the class of a Hochschild cocycle `φ` to the cyclic class of `B φ`. -/
+/-- The map $`B` sends the class of a Hochschild cocycle {lean}`φ` to the cyclic class of
+$`B \varphi`. -/
 @[simp]
 theorem connesB_mk {n : ℕ} (φ : hochschildCocycles R A M (n + 1)) :
     connesB R A M n (mk R A M (n + 1) φ) =
@@ -181,19 +193,19 @@ end hochschildCohomology
 
 namespace cyclicCohomology
 
-/-- The map `I : HCⁿ(A; M) → HHⁿ(A, Hom_R(A, M))` induced by the inclusion of the cyclic cochain
-complex into the Hochschild cochain complex; when `R` contains `ℚ` it is the map `I` of the SBI
-sequence. -/
+/-- The map $`I : HC^n(A; M) \to HH^n(A, \operatorname{Hom}_R(A, M))` induced by the inclusion of
+the cyclic cochain complex into the Hochschild cochain complex; when {lean}`R` contains
+$`\mathbb{Q}` it is the map $`I` of the SBI sequence. -/
 def toHochschild (n : ℕ) : cyclicCohomology R A M n ⟶ hochschildCohomology R A M n :=
   HomologicalComplex.homologyMap (cyclicCochainComplexι R A M) n
 
-/-- The map `I` is the map induced on cohomology by the inclusion of the cyclic cochain complex
+/-- The map $`I` is the map induced on cohomology by the inclusion of the cyclic cochain complex
 into the Hochschild cochain complex. -/
 theorem toHochschild_def (n : ℕ) :
     toHochschild R A M n = HomologicalComplex.homologyMap (cyclicCochainComplexι R A M) n :=
   (rfl)
 
-/-- The map `I` sends the class of a cyclic cocycle to the Hochschild class of the same
+/-- The map $`I` sends the class of a cyclic cocycle to the Hochschild class of the same
 cochain. -/
 @[simp]
 theorem toHochschild_mk {n : ℕ} (φ : cyclicCocycles R A M n) :
@@ -209,8 +221,10 @@ theorem toHochschild_mk {n : ℕ} (φ : cyclicCocycles R A M n) :
   rw [HomologicalComplex.iCycles_moduleCatCyclesMk, cyclicCochainComplexι_f_apply,
     Iso.inv_hom_id_apply]
 
-/-- The composite `B ∘ I : HCⁿ⁺¹(A; M) → HHⁿ⁺¹(A, Hom_R(A, M)) → HCⁿ(A; M)` vanishes, since Connes'
-operator `B` vanishes on cyclic cochains. This holds over every commutative ring `R`. -/
+/-- The composite
+$`B \circ I : HC^{n+1}(A; M) \to HH^{n+1}(A, \operatorname{Hom}_R(A, M)) \to HC^n(A; M)` vanishes,
+since Connes' operator $`B` vanishes on cyclic cochains. This holds over every commutative ring
+{lean}`R`. -/
 @[reassoc (attr := simp)]
 theorem toHochschild_comp_connesB (n : ℕ) :
     toHochschild R A M (n + 1) ≫ hochschildCohomology.connesB R A M n = 0 := by
@@ -222,8 +236,8 @@ theorem toHochschild_comp_connesB (n : ℕ) :
   ext1
   exact connesB_eq_zero_of_mem_cyclicCochains φ.val.property
 
-/-- In degree zero the map `I : HC⁰(A; M) → HH⁰(A, Hom_R(A, M))` is an isomorphism: every
-`0`-cochain is cyclic and there are no coboundaries in degree zero. -/
+/-- In degree zero the map $`I : HC^0(A; M) \to HH^0(A, \operatorname{Hom}_R(A, M))` is an
+isomorphism: every $`0`-cochain is cyclic and there are no coboundaries in degree zero. -/
 instance isIso_toHochschild_zero : IsIso (toHochschild R A M 0) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   refine ⟨fun x y hxy ↦ ?_, fun x ↦ ?_⟩
@@ -239,9 +253,10 @@ instance isIso_toHochschild_zero : IsIso (toHochschild R A M 0) := by
       ⟨⟨φ, hφ⟩, (mem_cyclicCocycles_iff R A M).2 (mem_hochschildCocycles_iff.1 φ.property)⟩, ?_⟩
     rw [toHochschild_mk]
 
-/-- The map `I : HC¹(A; M) → HH¹(A, Hom_R(A, M))` is injective: a cyclic `1`-cocycle which is the
-Hochschild coboundary of a `0`-cochain `ψ` is the cyclic coboundary of `ψ`, since every `0`-cochain
-is cyclic. This is the exactness of the SBI sequence at `HC¹`. -/
+/-- The map $`I : HC^1(A; M) \to HH^1(A, \operatorname{Hom}_R(A, M))` is injective: a cyclic
+$`1`-cocycle which is the Hochschild coboundary of a $`0`-cochain $`\psi` is the cyclic coboundary
+of $`\psi`, since every $`0`-cochain is cyclic. This is the exactness of the SBI sequence at
+$`HC^1`. -/
 theorem injective_toHochschild_one : Function.Injective (toHochschild R A M 1) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
   obtain ⟨φ, rfl⟩ := mk_surjective R A M 1 x

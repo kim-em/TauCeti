@@ -32,17 +32,17 @@ coefficients in a binomial ring. The formula reads
 ```
 
 The coefficients are natural numbers. Consequently the additive subgroup spanned by the
-coefficients `(r choose n)` is already a subring. This integral form is the Cartan--Cartan
+coefficients $`\binom{r}{n}` is already a subring. This integral form is the Cartan--Cartan
 multiplication rule used when normal-ordering the generators of the Kostant integral form:
-products of the generators `(h choose n)` remain integral linear combinations of generators of
+products of the generators $`\binom{h}{n}` remain integral linear combinations of generators of
 the same kind.
 
 The proof combines Mathlib's Chu--Vandermonde identity {name}`Ring.add_choose_eq` with its shifted
 factorization {name}`Ring.choose_smul_choose`. No polynomial expansion or division by factorials is
 needed.
 
-Integer translation is controlled by the same basis. Chu--Vandermonde expresses `(r + z choose n)`,
-for $`z : \mathbb{Z}`, as an integral combination of the coefficients `(r choose k)`. Applying the
+Integer translation is controlled by the same basis. Chu--Vandermonde expresses $`\binom{r + z}{n}`,
+for $`z : \mathbb{Z}`, as an integral combination of the coefficients $`\binom{r}{k}`. Applying the
 formula again with $`-z` proves equality of the two integral spans. This is the integrality input
 for commuting Cartan binomial coefficients past divided powers of root vectors.
 
@@ -69,9 +69,11 @@ span. This gives independence of integral toral constructions from a choice of l
 * {forward}`TauCeti.Ring.add_choose_two`: the second binomial coefficient of a sum of commuting
   elements.
 * {forward}`TauCeti.Ring.succ_nsmul_choose_succ_of_sq_eq_zero`: the binomial coefficients of a
-  square-zero element $`\varepsilon` satisfy `(n + 1) • (ε choose (n + 1)) = (-1) ^ n * ε`.
-* {forward}`TauCeti.Ring.choose_succ_smul_of_sq_eq_zero`: over a rational module, `ε choose (j + 1)`
-  acts as $`\varepsilon \cdot ((-1)^j / (j + 1))` for a square-zero element $`\varepsilon`.
+  square-zero element $`\varepsilon` satisfy
+  $`(n + 1) \cdot \binom{\varepsilon}{n + 1} = (-1)^n \varepsilon`.
+* {forward}`TauCeti.Ring.choose_succ_smul_of_sq_eq_zero`: over a rational module,
+  $`\binom{\varepsilon}{j + 1}` acts as $`\varepsilon \cdot ((-1)^j / (j + 1))` for a square-zero
+  element $`\varepsilon`.
 * {forward}`TauCeti.Ring.choose_intCast`: generalized binomial coefficients commute with integer
   casts.
 * {forward}`TauCeti.Ring.choose_add_intCast_mem`: additive subgroups containing the coefficients of
@@ -93,10 +95,10 @@ span. This gives independence of integral toral constructions from a choice of l
   coefficients of a commuting set contain the coefficients of every element in its integer span.
 * {forward}`TauCeti.exists_forall_sum_mul_choose_eq`: prescribed integer values on an initial
   segment are attained by an integral combination of binomial coefficients.
-* {forward}`TauCeti.Ring.choose_two_right`: `Ring.choose x 2 = x (x - 1) / 2` over a field of
-  characteristic zero.
+* {forward}`TauCeti.Ring.choose_two_right`: $`\binom{x}{2} = x (x - 1) / 2` for
+  {name}`Ring.choose` over a field of characteristic zero.
 * {forward}`TauCeti.Ring.multichoose_inv_two`: the multiset coefficients of one half are the
-  normalized central binomial coefficients `(2n choose n) / 4 ^ n`, the coefficients of
+  normalized central binomial coefficients $`\binom{2n}{n} / 4^n`, the coefficients of
   $`(1 - y)^{-1/2}`.
 * {forward}`Nat.add_multichoose_eq`: the Chu--Vandermonde identity for the multichoose numbers of
   natural numbers.
@@ -137,7 +139,7 @@ variable [Ring R] [BinomialRing R]
 combination of generalized binomial coefficients in the same element.
 
 The pair $`(i, j)` runs over $`i + j = n`. Thus the summand has binomial degree $`m + i` and
-coefficient `(m choose j) * (m + i choose m)`. Terms with $`m < j` vanish automatically. -/
+coefficient $`\binom{m}{j} \binom{m + i}{m}`. Terms with $`m < j` vanish automatically. -/
 theorem ringChoose_mul_ringChoose (r : R) (m n : ℕ) :
     Ring.choose r m * Ring.choose r n =
       ∑ ij ∈ antidiagonal n,
@@ -329,7 +331,8 @@ theorem add_one_mul_choose_add_one {R : Type*}
 variable [Ring R] [BinomialRing R]
 
 /-- *The second binomial coefficient of a sum*: for commuting {lean}`r` and {lean}`s`,
-`(r + s).choose 2 = r.choose 2 + s.choose 2 + r * s`, the case $`n = 2` of Chu--Vandermonde. -/
+{lean}`_root_.Ring.choose (r + s) 2 = _root_.Ring.choose r 2 + _root_.Ring.choose s 2 + r * s`, the
+case $`n = 2` of Chu--Vandermonde. -/
 theorem add_choose_two {r s : R} (h : Commute r s) :
     _root_.Ring.choose (r + s) 2 =
       _root_.Ring.choose r 2 + _root_.Ring.choose s 2 + r * s := by
@@ -346,9 +349,9 @@ namespace Ring
 variable [Ring R] [BinomialRing R]
 
 /-- *Binomial coefficients of a square-zero element.* If $`\varepsilon^2 = 0`, then
-`(n + 1) • (ε choose (n + 1)) = (-1) ^ n * ε`. Over a rational algebra this says that
-`ε choose k = (-1) ^ (k - 1) / k • ε` for $`k \ge 1`: these are the first-order coefficients of the
-binomial series $`(1 + X)^{\varepsilon}`. -/
+$`(n + 1) \cdot \binom{\varepsilon}{n + 1} = (-1)^n \varepsilon`. Over a rational algebra this says
+that $`\binom{\varepsilon}{k} = \frac{(-1)^{k - 1}}{k} \cdot \varepsilon` for $`k \ge 1`: these are
+the first-order coefficients of the binomial series $`(1 + X)^{\varepsilon}`. -/
 theorem succ_nsmul_choose_succ_of_sq_eq_zero {ε : R} (hε : ε ^ 2 = 0) (n : ℕ) :
     (n + 1) • _root_.Ring.choose ε (n + 1) = (-1) ^ n * ε := by
   let := BinomialRing.toHasUniqueDiv (R := R)
@@ -360,7 +363,9 @@ theorem succ_nsmul_choose_succ_of_sq_eq_zero {ε : R} (hε : ε ^ 2 = 0) (n : �
   simp [mul_smul, ← mul_assoc, (Nat.cast_commute _ _).eq]
 
 /-- Over a rational module, a binomial coefficient of a square-zero element acts through its
-first-order Taylor coefficient: `(ε choose (j + 1)) • y = ε • ((-1) ^ j / (j + 1)) • y`. -/
+first-order Taylor coefficient:
+$`\binom{\varepsilon}{j + 1} \cdot y = \varepsilon \cdot \left(\frac{(-1)^j}{j + 1} \cdot y\right)`.
+-/
 theorem choose_succ_smul_of_sq_eq_zero {M : Type*} [AddCommGroup M] [Module R M] [Module ℚ M]
     {ε : R} (hε : ε ^ 2 = 0) (j : ℕ) (y : M) :
     _root_.Ring.choose ε (j + 1) • y = ε • (((-1) ^ j / (j + 1 : ℕ) : ℚ) • y) := by
@@ -423,8 +428,8 @@ end Ring
 /-- Translating the argument of a generalized binomial coefficient by an integer keeps it in the
 integral span of the coefficients in the original argument.
 
-Chu--Vandermonde expands `(r + z choose n)` as products of `(r choose i)` with integer-valued
-coefficients `(z choose j)`. -/
+Chu--Vandermonde expands $`\binom{r + z}{n}` as products of $`\binom{r}{i}` with integer-valued
+coefficients $`\binom{z}{j}`. -/
 @[simp]
 theorem ringChoose_add_intCast_mem_ringChooseSpan [Ring R] [BinomialRing R]
     (r : R) (z : ℤ) (n : ℕ) :
@@ -463,14 +468,14 @@ theorem ringChooseSpan_sub_intCast [Ring R] [BinomialRing R] (r : R) (z : ℤ) :
 /-!
 # Identities and negation for generalized binomial coefficients
 
-In a binomial ring, Mathlib's {name}`Ring.choose_neg` writes `(-r choose n)` as a sign times the
-_multichoose_ coefficient of $`r`, which is `(r + n - 1 choose n)`. This file takes the last step
-and expands that coefficient by the Chu--Vandermonde identity, so that `(-r choose n)` becomes an
-integer combination of the coefficients `(r choose k)` for $`k \le n`, with the ordinary binomial
+In a binomial ring, Mathlib's {name}`Ring.choose_neg` writes $`\binom{-r}{n}` as a sign times the
+_multichoose_ coefficient of $`r`, which is $`\binom{r + n - 1}{n}`. This file takes the last step
+and expands that coefficient by the Chu--Vandermonde identity, so that $`\binom{-r}{n}` becomes an
+integer combination of the coefficients $`\binom{r}{k}` for $`k \le n`, with the ordinary binomial
 coefficients of $`n - 1` as its weights.
 
 The consequence, {forward}`TauCeti.Ring.choose_neg_mem`, is the form a consumer uses: an additive
-subgroup containing `(r choose k)` for every $`k \le n` contains `(-r choose n)` as well. That is
+subgroup containing $`\binom{r}{k}` for every $`k \le n` contains $`\binom{-r}{n}` as well. That is
 what makes the Cartan generators of a Kostant integral form stable under the antipode of an
 enveloping algebra, since the antipode negates each Cartan vector.
 
@@ -481,38 +486,41 @@ The identity combines them without division, which is the integral step needed i
 
 ## Main results
 
-* {forward}`TauCeti.Ring.choose_one_of_two_le`: `(1 choose n) = 0` for $`n \ge 2`.
+* {forward}`TauCeti.Ring.choose_one_of_two_le`: $`\binom{1}{n} = 0` for $`n \ge 2`.
 * {forward}`TauCeti.Ring.choose_neg_one` and {forward}`TauCeti.Ring.choose_neg_natCast_sub_one`:
-  upper negation at $`-1` (`(-1 choose n) = (-1) ^ n`) and at $`-k - 1`
-  (`(-k - 1 choose i) = (-1) ^ i * (k + i choose i)`), together with the signed cancellation
+  upper negation at $`-1` ($`\binom{-1}{n} = (-1)^n`) and at $`-k - 1`
+  ($`\binom{-k - 1}{i} = (-1)^i \binom{k + i}{i}`), together with the signed cancellation
   {forward}`TauCeti.Ring.neg_one_pow_mul_choose_neg_natCast_sub_one` and its symmetry
   {forward}`TauCeti.Ring.neg_one_pow_mul_choose_neg_natCast_sub_one_comm`.
-* {forward}`TauCeti.Ring.choose_neg_succ_eq_sum`: the expansion of `(-r choose (n + 1))` as a signed
-  Chu--Vandermonde sum of the coefficients `(r choose k)`.
+* {forward}`TauCeti.Ring.choose_neg_succ_eq_sum`: the expansion of $`\binom{-r}{n + 1}` as a signed
+  Chu--Vandermonde sum of the coefficients $`\binom{r}{k}`.
 * {forward}`TauCeti.Ring.choose_neg_mem`: an additive subgroup containing the coefficients of $`r`
   up to degree $`n` contains the degree-$`n` coefficient of $`-r`.
 * {forward}`TauCeti.Ring.add_multichoose_eq`: the Chu--Vandermonde identity for multiset
-  coefficients, `(r + s multichoose k) = ∑_{i + j = k} (r multichoose i) (s multichoose j)` for
-  commuting $`r` and $`s`, obtained from {name}`Ring.add_choose_eq` at $`-r` and $`-s` by upper
+  coefficients,
+  $`\operatorname{multichoose}(r + s, k) = \sum_{i + j = k} \operatorname{multichoose}(r, i) \operatorname{multichoose}(s, j)`
+  for commuting $`r` and $`s`, obtained from {name}`Ring.add_choose_eq` at $`-r` and $`-s` by upper
   negation.
 * {forward}`TauCeti.Ring.multichoose_natCast`: the multiset coefficients of a natural number are its
   {name}`Nat.multichoose` numbers.
 * {forward}`TauCeti.ringChooseSpan_neg`: negation leaves the integral span unchanged.
 * {forward}`TauCeti.Ring.mul_weighted_choose_add_mul_choose`: a scalar-weighted Pascal identity.
 * {forward}`TauCeti.Ring.choose_mul_add_one_eq`: the analogue
-  `(r choose k) (r + 1) = (r + 1 choose k) (r + 1 - k)` of {name}`Nat.choose_mul_succ_eq`.
+  $`\binom{r}{k} (r + 1) = \binom{r + 1}{k} (r + 1 - k)` of {name}`Nat.choose_mul_succ_eq`.
 * {forward}`TauCeti.Ring.add_one_nsmul_multichoose_add_one`: the product recursion
-  `(k + 1) (r multichoose (k + 1)) = (r multichoose k) (r + k)`.
+  $`(k + 1) \operatorname{multichoose}(r, k + 1) = \operatorname{multichoose}(r, k) (r + k)`.
 * {forward}`TauCeti.Ring.choose_add_two_eq`: the two-step recursion
-  `(x choose (n + 2)) = (x choose n) (x - n) (x - (n + 1)) / ((n + 1) (n + 2))` over a
+  $`\binom{x}{n + 2} = \binom{x}{n} (x - n) (x - (n + 1)) / ((n + 1) (n + 2))` over a
   characteristic-zero field.
 * {forward}`TauCeti.Ring.multichoose_eq_inv_factorial_mul_eval_ascPochhammer`: expression of
-  `Ring.multichoose x n` as `(n!)⁻¹ * (ascPochhammer R n).eval x` over a characteristic-zero
-  division semiring, and its analogue
-  {forward}`TauCeti.Ring.choose_eq_inv_factorial_mul_eval_descPochhammer` for `Ring.choose x n` over
-  a characteristic-zero field.
+  {name}`Ring.multichoose` $`x\ n` as
+  $`(n!)^{-1} \cdot \operatorname{eval}(x, \operatorname{ascPochhammer}_R(n))` over a
+  characteristic-zero division semiring, and its analogue
+  {forward}`TauCeti.Ring.choose_eq_inv_factorial_mul_eval_descPochhammer` for
+  {name}`Ring.choose` $`x\ n` over a characteristic-zero field.
 * {forward}`TauCeti.Ring.factorial_mul_choose_mul_neg_one_pow`: the upper-negation form
-  `n! (x choose n) (-1)ⁿ = (ascPochhammer R n).eval (-x)` in a binomial ring.
+  $`n! \binom{x}{n} (-1)^n = \operatorname{eval}(-x, \operatorname{ascPochhammer}_R(n))` in a
+  binomial ring.
 * {forward}`TauCeti.Ring.eval_choose_of_eval_eq_intCast`: evaluating a polynomial at a point where
   it takes an integer value $`w` carries its binomial coefficients to those of $`w`.
 
@@ -536,10 +544,7 @@ variable {R : Type*} [NonAssocRing R] [Pow R ℕ] [NatPowAssoc R] [BinomialRing 
 
 /-- A scalar-weighted form of Pascal's identity:
 
-```
-c (r - 1 choose k + 1) + (r + c) (r - 1 choose k)
-  = c (r choose k + 1) + (k + 1) (r choose k + 1).
-```
+$$`c \binom{r - 1}{k + 1} + (r + c) \binom{r - 1}{k} = c \binom{r}{k + 1} + (k + 1) \binom{r}{k + 1}.`
 
 No commutativity between {lean}`c` and {lean}`r` is needed: every occurrence of {lean}`c` is on the
 left. -/
@@ -563,7 +568,7 @@ theorem mul_weighted_choose_add_mul_choose (r c : R) (k : ℕ) :
   abel
 
 /-- The analogue of {name}`Nat.choose_mul_succ_eq` for generalized binomial coefficients:
-`(r choose k) (r + 1) = (r + 1 choose k) (r + 1 - k)`. -/
+$`\binom{r}{k} (r + 1) = \binom{r + 1}{k} (r + 1 - k)`. -/
 theorem choose_mul_add_one_eq (r : R) (k : ℕ) :
     _root_.Ring.choose r k * (r + 1) = _root_.Ring.choose (r + 1) k * (r + 1 - k) := by
   -- A binomial ring has no additive torsion, so multiplying by `k!` is injective.
@@ -585,9 +590,7 @@ end WeightedPascal
 
 /-- The product recursion for multiset coefficients:
 
-```
-(k + 1) (r multichoose (k + 1)) = (r multichoose k) (r + k).
-```
+$$`(k + 1) \operatorname{multichoose}(r, k + 1) = \operatorname{multichoose}(r, k) (r + k).`
 
 Both sides are $`k!`-fold quotients of the ascending Pochhammer evaluation
 $`r (r + 1) \cdots (r + k)`, and a binomial ring has no additive torsion. -/
@@ -601,7 +604,7 @@ theorem add_one_nsmul_multichoose_add_one {R : Type*} [Semiring R] [BinomialRing
     Polynomial.ascPochhammer_smeval_eq_eval, ascPochhammer_succ_eval]
 
 /-- Over a division semiring of characteristic zero, {lean}`Ring.multichoose x n` equals
-`(n!)⁻¹ * (ascPochhammer R n).eval x`. -/
+$`(n!)^{-1} \cdot \operatorname{eval}(x, \operatorname{ascPochhammer}_R(n))`. -/
 theorem multichoose_eq_inv_factorial_mul_eval_ascPochhammer {R : Type*} [DivisionSemiring R]
     [CharZero R] (x : R) (n : ℕ) :
     _root_.Ring.multichoose x n = (n.factorial : R)⁻¹ * (ascPochhammer R n).eval x := by
@@ -610,14 +613,14 @@ theorem multichoose_eq_inv_factorial_mul_eval_ascPochhammer {R : Type*} [Divisio
   rw [← h, inv_mul_cancel_left₀ (Nat.cast_ne_zero.mpr n.factorial_ne_zero)]
 
 /-- Over a field of characteristic zero, {lean}`Ring.choose x n` equals
-`(n!)⁻¹ * (descPochhammer R n).eval x`. -/
+$`(n!)^{-1} \cdot \operatorname{eval}(x, \operatorname{descPochhammer}_R(n))`. -/
 theorem choose_eq_inv_factorial_mul_eval_descPochhammer {R : Type*} [Field R] [CharZero R]
     (x : R) (n : ℕ) :
     _root_.Ring.choose x n = (n.factorial : R)⁻¹ * (descPochhammer R n).eval x := by
   rw [_root_.Ring.choose_eq_smul, smul_eq_mul, ← Polynomial.aeval_eq_smeval,
     ← descPochhammer_map (algebraMap ℤ R), Polynomial.aeval_def, Polynomial.eval_map]
 
-/-- Over a field of characteristic zero, `Ring.choose x 2 = x (x - 1) / 2`. -/
+/-- Over a field of characteristic zero, {lean}`Ring.choose x 2 = x * (x - 1) / 2`. -/
 theorem choose_two_right {R : Type*} [Field R] [CharZero R] (x : R) :
     _root_.Ring.choose x 2 = x * (x - 1) / 2 := by
   rw [choose_eq_inv_factorial_mul_eval_descPochhammer, descPochhammer_eval_eq_prod_range]
@@ -625,7 +628,7 @@ theorem choose_two_right {R : Type*} [Field R] [CharZero R] (x : R) :
   ring
 
 /-- Over a field of characteristic zero, two steps of the product recursion give
-`(x choose (n + 2)) = (x choose n) (x - n) (x - (n + 1)) / ((n + 1) (n + 2))`. -/
+$`\binom{x}{n + 2} = \binom{x}{n} (x - n) (x - (n + 1)) / ((n + 1) (n + 2))`. -/
 theorem choose_add_two_eq {R : Type*} [Field R] [CharZero R] (x : R) (n : ℕ) :
     _root_.Ring.choose x (n + 2) =
       _root_.Ring.choose x n * ((x - n) * (x - (n + 1)) / ((n + 1) * (n + 2))) := by
@@ -645,8 +648,8 @@ theorem choose_add_two_eq {R : Type*} [Field R] [CharZero R] (x : R) (n : ℕ) :
   rw [eq_div_of_mul_eq hn₂ h₂, eq_div_of_mul_eq hn₁ h₁]
   field_simp
 
-/-- In a binomial ring, `n! (x choose n) (-1)ⁿ` is the rising factorial
-`(-x)ₙ = (ascPochhammer R n).eval (-x)`. -/
+/-- In a binomial ring, $`n! \binom{x}{n} (-1)^n` is the rising factorial
+$`(-x)_n = \operatorname{eval}(-x, \operatorname{ascPochhammer}_R(n))`. -/
 theorem factorial_mul_choose_mul_neg_one_pow {R : Type*} [CommRing R] [BinomialRing R] (x : R)
     (n : ℕ) :
     (n.factorial : R) * _root_.Ring.choose x n * (-1) ^ n = (ascPochhammer R n).eval (-x) := by
@@ -656,7 +659,7 @@ theorem factorial_mul_choose_mul_neg_one_pow {R : Type*} [CommRing R] [BinomialR
   rw [ascPochhammer_eval_neg_eq_descPochhammer, ← h, mul_comm]
 
 /-- Evaluating a polynomial at a point where it takes an integer value {lean}`w` commutes with
-binomial coefficients: `(P choose k)(x) = (w choose k)`. -/
+binomial coefficients: $`\binom{P}{k}(x) = \binom{w}{k}`. -/
 theorem eval_choose_of_eval_eq_intCast {R : Type*} [CommRing R] [BinomialRing R]
     [BinomialRing (Polynomial R)] {P : Polynomial R} {x : R} {w : ℤ} (h : P.eval x = w) (k : ℕ) :
     (_root_.Ring.choose P k).eval x = (_root_.Ring.choose w k : ℤ) := by
@@ -664,7 +667,7 @@ theorem eval_choose_of_eval_eq_intCast {R : Type*} [CommRing R] [BinomialRing R]
     ← eq_intCast (Int.castRingHom R) (_root_.Ring.choose w k), _root_.Ring.map_choose, eq_intCast]
 
 /-- The multiset coefficients of one half are the normalized central binomial coefficients:
-`(1/2 multichoose n) = (2n choose n) / 4 ^ n`, because
+$`\operatorname{multichoose}(1/2, n) = \binom{2n}{n} / 4^n`, because
 $`(1/2) (3/2) \cdots ((2n - 1)/2) / n! = (2n)! / (4^n (n!)^2)`. -/
 theorem multichoose_inv_two {R : Type*} [DivisionRing R] [CharZero R] (n : ℕ) :
     _root_.Ring.multichoose (2⁻¹ : R) n = n.centralBinom / 4 ^ n := by
@@ -700,7 +703,7 @@ theorem multichoose_natCast {R : Type*} [NonAssocSemiring R] [Pow R ℕ] [NatPow
 
 /-! ## The coefficients of one -/
 
-/-- `(1 choose n) = 0` for $`n \ge 2`, the analogue of {name}`Ring.choose_zero_pos` for $`1`. -/
+/-- $`\binom{1}{n} = 0` for $`n \ge 2`, the analogue of {name}`Ring.choose_zero_pos` for $`1`. -/
 theorem choose_one_of_two_le (R : Type*) [NonAssocRing R] [Pow R ℕ] [NatPowAssoc R]
     [BinomialRing R] {n : ℕ} (hn : 2 ≤ n) : _root_.Ring.choose (1 : R) n = 0 := by
   rw [← Nat.cast_one, _root_.Ring.choose_natCast, Nat.choose_eq_zero_of_lt (by omega),
@@ -710,13 +713,13 @@ theorem choose_one_of_two_le (R : Type*) [NonAssocRing R] [Pow R ℕ] [NatPowAss
 
 variable {R : Type*} [Ring R] [BinomialRing R]
 
-/-- Upper negation at $`-1`: `(-1 choose n) = (-1) ^ n`. -/
+/-- Upper negation at $`-1`: $`\binom{-1}{n} = (-1)^n`. -/
 @[simp]
 theorem choose_neg_one (n : ℕ) : _root_.Ring.choose (-1 : R) n = (-1 : R) ^ n := by
   rw [_root_.Ring.choose_neg', _root_.Ring.multichoose_one, Units.smul_def,
     Int.coe_negOnePow_natCast, zsmul_one, Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-/-- Upper negation at $`-k - 1`: `(-k - 1 choose i) = (-1) ^ i * (k + i choose i)`. -/
+/-- Upper negation at $`-k - 1`: $`\binom{-k - 1}{i} = (-1)^i \binom{k + i}{i}`. -/
 theorem choose_neg_natCast_sub_one (k i : ℕ) :
     _root_.Ring.choose (-(k : R) - 1) i = (-1 : R) ^ i * ((k + i).choose i : R) := by
   have h₁ : -(k : R) - 1 = -((k : R) + 1) := by abel
@@ -724,15 +727,15 @@ theorem choose_neg_natCast_sub_one (k i : ℕ) :
   rw [h₁, _root_.Ring.choose_neg, h₂, _root_.Ring.choose_natCast, Units.smul_def,
     Int.coe_negOnePow_natCast, zsmul_eq_mul, Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-/-- Multiplying `(-k - 1 choose i)` by $`(-1)^i` cancels the upper-negation sign and gives
-`(k + i choose i)`. -/
+/-- Multiplying $`\binom{-k - 1}{i}` by $`(-1)^i` cancels the upper-negation sign and gives
+$`\binom{k + i}{i}`. -/
 theorem neg_one_pow_mul_choose_neg_natCast_sub_one (k i : ℕ) :
     (-1 : R) ^ i * _root_.Ring.choose (-(k : R) - 1) i = ((k + i).choose i : R) := by
   rw [choose_neg_natCast_sub_one, ← mul_assoc, ← (Commute.refl (-1 : R)).mul_pow, neg_one_mul,
     neg_neg, one_pow, one_mul]
 
 /-- Symmetry of signed negative-integer binomial coefficients:
-`(-1) ^ k * (-i - 1 choose k) = (-1) ^ i * (-k - 1 choose i)`. -/
+$`(-1)^k \binom{-i - 1}{k} = (-1)^i \binom{-k - 1}{i}`. -/
 theorem neg_one_pow_mul_choose_neg_natCast_sub_one_comm (k i : ℕ) :
     (-1 : R) ^ k * _root_.Ring.choose (-(i : R) - 1) k =
       (-1 : R) ^ i * _root_.Ring.choose (-(k : R) - 1) i := by
@@ -757,9 +760,10 @@ theorem choose_neg_succ_eq_sum (r : R) (n : ℕ) :
   exact sum_congr rfl fun ij _ => by rw [_root_.Ring.choose_natCast]
 
 /-- *The Chu--Vandermonde identity for multiset coefficients.* For commuting {lean}`r` and
-{lean}`s`, `(r + s multichoose k) = ∑_{i + j = k} (r multichoose i) (s multichoose j)`. Upper
-negation ({name}`Ring.choose_neg'`) turns it into {name}`Ring.add_choose_eq` at $`-r` and $`-s`, the
-signs $`(-1)^i (-1)^j = (-1)^k` cancelling. -/
+{lean}`s`,
+$`\operatorname{multichoose}(r + s, k) = \sum_{i + j = k} \operatorname{multichoose}(r, i) \operatorname{multichoose}(s, j)`.
+Upper negation ({name}`Ring.choose_neg'`) turns it into {name}`Ring.add_choose_eq` at $`-r` and
+$`-s`, the signs $`(-1)^i (-1)^j = (-1)^k` cancelling. -/
 theorem add_multichoose_eq {r s : R} (k : ℕ) (h : Commute r s) :
     _root_.Ring.multichoose (r + s) k = ∑ ij ∈ antidiagonal k,
       _root_.Ring.multichoose r ij.1 * _root_.Ring.multichoose s ij.2 := by
@@ -851,7 +855,7 @@ The generalized binomial coefficients are the integrally interpolating family: p
 arbitrary integer values on $`0, 1, \ldots, N` is always solvable in _integer_ coefficients, even
 though the interpolating polynomial itself has non-integral coefficients. This is Newton's
 forward-difference formula, and it is what lets integral combinations of the binomial
-coefficients `(h choose k)` of a Cartan vector separate the integer weights of a
+coefficients $`\binom{h}{k}` of a Cartan vector separate the integer weights of a
 representation, one weight at a time.
 -/
 
@@ -859,9 +863,9 @@ representation, one weight at a time.
 segment $`0, 1, \ldots, N` are attained by an integral combination of the binomial coefficients
 {tactic}`(· choose k)` for $`k \le N`.
 
-The matrix `(j choose k)` is lower unitriangular, so the coefficients are read off one at a time:
-the induction step solves for $`c(N + 1)` using `(N + 1 choose N + 1) = 1`, and the added term
-does not disturb the smaller values because `(j choose N + 1) = 0` for $`j \le N`. -/
+The matrix $`\binom{j}{k}` is lower unitriangular, so the coefficients are read off one at a time:
+the induction step solves for $`c(N + 1)` using $`\binom{N + 1}{N + 1} = 1`, and the added term
+does not disturb the smaller values because $`\binom{j}{N + 1} = 0` for $`j \le N`. -/
 theorem exists_forall_sum_mul_choose_eq (N : ℕ) (g : ℕ → ℤ) :
     ∃ c : ℕ → ℤ, ∀ j ≤ N, ∑ k ∈ range (N + 1), c k * (j.choose k : ℤ) = g j := by
   induction N with
@@ -940,8 +944,8 @@ namespace Nat
 
 open Finset in
 /-- *The Chu--Vandermonde identity for multichoose numbers*:
-`(a + b) multichoose k = ∑_{i + j = k} (a multichoose i) (b multichoose j)`. This is
-{name}`TauCeti.Ring.add_multichoose_eq` in $`\mathbb{Z}`. -/
+$`\operatorname{multichoose}(a + b, k) = \sum_{i + j = k} \operatorname{multichoose}(a, i) \operatorname{multichoose}(b, j)`.
+This is {name}`TauCeti.Ring.add_multichoose_eq` in $`\mathbb{Z}`. -/
 theorem add_multichoose_eq (a b k : ℕ) :
     (a + b).multichoose k = ∑ ij ∈ antidiagonal k, a.multichoose ij.1 * b.multichoose ij.2 := by
   have h := TauCeti.Ring.add_multichoose_eq (r := (a : ℤ)) (s := b) k (Commute.all _ _)

@@ -8,36 +8,40 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.DedekindDomain.Basic
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients by consecutive powers of an ideal
 
-For an ideal `P` of a commutative ring `B` and an element `a ∈ P ^ n`, multiplication by `a`
-descends to a `B`-linear map `B ⧸ P → B ⧸ P ^ (n + 1)`. This file studies the sequence
+For an ideal $`P` of a commutative ring $`B` and an element $`a \in P^n`, multiplication by $`a`
+descends to a $`B`-linear map $`B / P \to B / P^{n + 1}`. This file studies the sequence
 
-`0 → B ⧸ P --· a--> B ⧸ P ^ (n + 1) → B ⧸ P ^ n → 0`
+$`0 \to B / P --\cdot a-\to B / P^{n + 1} \to B / P^n \to 0`
 
-for `a ∈ P ^ n`. When `P` is maximal, the first map is injective exactly when `a ∉ P ^ (n + 1)`.
-When `P` is a nonzero prime of a Dedekind domain, where `P ^ n / P ^ (n + 1)` is a one-dimensional
-`B ⧸ P`-vector space, the sequence is exact in the middle exactly when `a ∉ P ^ (n + 1)`, that is,
-when the class of `a` spans `P ^ n / P ^ (n + 1)`.
+for $`a \in P^n`. When $`P` is maximal, the first map is injective exactly when
+$`a \notin P^{n + 1}`. When $`P` is a nonzero prime of a Dedekind domain, where $`P^n / P^{n + 1}`
+is a one-dimensional $`B / P`-vector space, the sequence is exact in the middle exactly when
+$`a \notin P^{n + 1}`, that is, when the class of $`a` spans $`P^n / P^{n + 1}`.
 
 ## Main results
 
-* `Ideal.le_comap_mulLeft_pow_succ`: multiplication by `a ∈ I ^ n` carries `I` into `I ^ (n + 1)`.
-* `Ideal.mapQ_mulLeft_pow_succ_injective_iff`: for `P` maximal, multiplication by `a` is injective
-  on `B ⧸ P → B ⧸ P ^ (n + 1)` if and only if `a ∉ P ^ (n + 1)`.
-* `Ideal.exact_mapQ_mulLeft_pow_succ_iff`: for `P` a nonzero prime of a Dedekind domain, the
-  sequence `B ⧸ P → B ⧸ P ^ (n + 1) → B ⧸ P ^ n` is exact if and only if `a ∉ P ^ (n + 1)`.
+* {forward}`Ideal.le_comap_mulLeft_pow_succ`: multiplication by $`a \in I^n` carries $`I` into
+  $`I^{n + 1}`.
+* {forward}`Ideal.mapQ_mulLeft_pow_succ_injective_iff`: for $`P` maximal, multiplication by $`a` is
+  injective on $`B / P \to B / P^{n + 1}` if and only if $`a \notin P^{n + 1}`.
+* {forward}`Ideal.exact_mapQ_mulLeft_pow_succ_iff`: for $`P` a nonzero prime of a Dedekind domain,
+  the sequence $`B / P \to B / P^{n + 1} \to B / P^n` is exact if and only if $`a \notin P^{n + 1}`.
 -/
 
 public section
 
 namespace Ideal
 
-/-- Multiplication by an element `a ∈ I ^ n` carries `I` into `I ^ (n + 1)`. This is the
-compatibility condition under which `LinearMap.mulLeft B a` descends, via `Submodule.mapQ`, to a
-`B`-linear map `B ⧸ I → B ⧸ I ^ (n + 1)`. -/
+/-- Multiplication by an element $`a \in I^n` carries {lean}`I` into $`I^{n + 1}`. This is the
+compatibility condition under which {lean}`LinearMap.mulLeft B a` descends, via
+{name}`Submodule.mapQ`, to a {lean}`B`-linear map $`B / I \to B / I^{n + 1}`. -/
 theorem le_comap_mulLeft_pow_succ {B : Type*} [CommSemiring B] {I : Ideal B} {a : B} {n : ℕ}
     (ha : a ∈ I ^ n) : I ≤ Submodule.comap (LinearMap.mulLeft B a) (I ^ (n + 1)) := fun x hx ↦ by
   rw [Submodule.mem_comap, LinearMap.mulLeft_apply, pow_succ]
@@ -45,8 +49,8 @@ theorem le_comap_mulLeft_pow_succ {B : Type*} [CommSemiring B] {I : Ideal B} {a 
 
 variable {B : Type*} [CommRing B] {P : Ideal B} {a : B} {n : ℕ}
 
-/-- For a maximal ideal `P` and `a ∈ P ^ n`, multiplication by `a` induces an injective `B`-linear
-map `B ⧸ P → B ⧸ P ^ (n + 1)` if and only if `a ∉ P ^ (n + 1)`. -/
+/-- For a maximal ideal {lean}`P` and $`a \in P^n`, multiplication by {lean}`a` induces an injective
+{lean}`B`-linear map $`B / P \to B / P^{n + 1}` if and only if $`a \notin P^{n + 1}`. -/
 theorem mapQ_mulLeft_pow_succ_injective_iff [P.IsMaximal] (ha : a ∈ P ^ n) :
     Function.Injective
         (Submodule.mapQ P (P ^ (n + 1)) (LinearMap.mulLeft B a) (le_comap_mulLeft_pow_succ ha)) ↔
@@ -60,9 +64,9 @@ theorem mapQ_mulLeft_pow_succ_injective_iff [P.IsMaximal] (ha : a ∈ P ^ n) :
   rw [Submodule.mapQ_apply, LinearMap.mulLeft_apply, Submodule.Quotient.mk_eq_zero] at hy
   exact (Submodule.Quotient.mk_eq_zero _).2 ((IsMaximal.mem_pow_mul P hy).resolve_left ha')
 
-/-- For a nonzero prime `P` of a Dedekind domain and `a ∈ P ^ n`, the sequence
-`B ⧸ P → B ⧸ P ^ (n + 1) → B ⧸ P ^ n`, whose first map is multiplication by `a` and whose second
-map is the quotient map, is exact if and only if `a ∉ P ^ (n + 1)`. -/
+/-- For a nonzero prime {lean}`P` of a Dedekind domain and $`a \in P^n`, the sequence
+$`B / P \to B / P^{n + 1} \to B / P^n`, whose first map is multiplication by {lean}`a` and whose
+second map is the quotient map, is exact if and only if $`a \notin P^{n + 1}`. -/
 theorem exact_mapQ_mulLeft_pow_succ_iff [IsDedekindDomain B] [P.IsPrime] (hP : P ≠ ⊥)
     (ha : a ∈ P ^ n) :
     Function.Exact

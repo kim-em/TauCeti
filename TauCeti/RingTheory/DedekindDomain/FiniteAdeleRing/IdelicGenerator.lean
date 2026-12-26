@@ -8,32 +8,42 @@ module
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CompletedIdeal
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IntegralIdeal
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FiniteIndexIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idelic generators of integral ideals
 
-Let `R` be a Dedekind domain with fraction field `K` and `Ô = ∏_v 𝒪_v` its integral finite adeles.
-A nonzero ideal `N` of `R` becomes principal in `Ô`: it is defined by an integral finite idele `t`
-that is `1` at the places not dividing `N` and whose order at every place `v` is the multiplicity
-of `v` in `N`. Then `NÔ = tÔ` is the kernel of the reduction `Ô → R ⧸ N`, and for a finite adele
-`y` we have `c y ∈ Ô` for all `c ∈ N` exactly when `t y ∈ Ô`. The general facts used here are
-`IsDedekindDomain.FiniteAdeleRing.exists_toIntegralIdeal_eq_and_apply_eq_one`,
-`IsDedekindDomain.FiniteAdeleRing.completedIdeal_toIntegralIdeal`,
-`IsDedekindDomain.FiniteAdeleRing.forall_algebraMap_mul_mem_integralAdeles_iff` and
-`IsDedekindDomain.FiniteAdeleRing.ker_integralAdelesToQuotient`.
+Let $`R` be a Dedekind domain with fraction field $`K` and $`\hat{O} = \prod_v \mathcal{O}_v` its
+integral finite adeles. A nonzero ideal $`N` of $`R` becomes principal in {forward_lean}`Ô`: it is
+defined by an integral finite idele $`t` that is $`1` at the places not dividing $`N` and whose
+order at every place $`v` is the multiplicity of $`v` in $`N`. Then $`N\hat{O} = t\hat{O}` is the
+kernel of the reduction $`\hat{O} \to R / N`, and for a finite adele $`y` we have $`c y \in \hat{O}`
+for all $`c \in N` exactly when $`t y \in \hat{O}`. The general facts used here are
+{name}`IsDedekindDomain.FiniteAdeleRing.exists_toIntegralIdeal_eq_and_apply_eq_one`,
+{name}`IsDedekindDomain.FiniteAdeleRing.completedIdeal_toIntegralIdeal`,
+{name}`IsDedekindDomain.FiniteAdeleRing.forall_algebraMap_mul_mem_integralAdeles_iff` and
+{name}`IsDedekindDomain.FiniteAdeleRing.ker_integralAdelesToQuotient`.
 
 ## Main declarations
 
-* `IsDedekindDomain.FiniteAdeleRing.exists_idelicGenerator`: the idelic generator of `N`, with
-  all of the above properties.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_idelicGenerator`: the idelic generator of $`N`,
+  with all of the above properties.
 
 ## References
 
-* Ported from `New.exists_reduction_and_idele_generator` in
-  `src/Lib/Adelic/Adeles/LocalFactors.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean), restated for a general Dedekind domain on
-  `toIntegralIdeal`, `completedIdeal` and `quotientEquivQuotientCompletedIdeal`.
+* Ported from the source's lemma on reductions and idelic generators in
+  [src/Lib/Adelic/Adeles/LocalFactors.lean][LocalFactors] of
+  https://github.com/leanprover-community/riemann-hypothesis at
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+  https://github.com/lsernau/grh-lean), restated for a general Dedekind domain on
+  {forward}`IsDedekindDomain.FiniteAdeleRing.toIntegralIdeal`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.completedIdeal` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.quotientEquivQuotientCompletedIdeal`.
+
+[LocalFactors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Adeles/LocalFactors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -47,10 +57,11 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **Idelic generators of ideals.** A nonzero ideal `N` of `R` is defined by an integral finite
-idele `t` such that: `t_v = 1` at the places `v` not dividing `N`; the order of `t` at every place
-`v` is the multiplicity of `v` in `N`; `NÔ = tÔ` is the kernel of the reduction `Ô → R ⧸ N`; and
-for a finite adele `y`, `c y ∈ Ô` for all `c ∈ N` exactly when `t y ∈ Ô`. -/
+/-- *Idelic generators of ideals.* A nonzero ideal {lean}`N` of {lean}`R` is defined by an integral
+finite idele $`t` such that: $`t_v = 1` at the places $`v` not dividing {lean}`N`; the order of $`t`
+at every place $`v` is the multiplicity of $`v` in {lean}`N`; $`N\hat{O} = t\hat{O}` is the kernel
+of the reduction $`\hat{O} \to R / N`; and for a finite adele $`y`, $`c y \in \hat{O}` for all
+$`c \in N` exactly when $`t y \in \hat{O}`. -/
 theorem exists_idelicGenerator {N : Ideal R} (hN : N ≠ ⊥) :
     ∃ t : integralFiniteIdeles R K,
       (toIntegralIdeal t : Ideal R) = N ∧

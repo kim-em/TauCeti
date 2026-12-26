@@ -7,22 +7,29 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.PiIntegralAdeles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Means over the integral vectors `Ôⁿ`
+# Means over the integral vectors $`\hat{O}^n`
 
-Let `R` be a Dedekind domain with fraction field `K`, countably many places and finite residue
-fields, and let `λ = finiteVectorMeasure R K n` be the additive Haar measure on `(𝔸ᶠ)ⁿ` giving the
-integral vectors `Ôⁿ` mass one. This file restates that normalization for the additive subgroup
-`Ôⁿ = piIntegralAdeles R K n`, so that the set integral over `Ôⁿ` against `λ` is a mean: a function
-constant on `Ôⁿ` has that constant as its integral.
+Let $`R` be a Dedekind domain with fraction field $`K`, countably many places and finite residue
+fields, and let $`\lambda =`
+{forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`finiteVectorMeasure R K n` be the additive
+Haar measure on $`(\mathbb{A}^f)^n` giving the integral vectors $`\hat{O}^n` mass one. This file
+restates that normalization for the additive subgroup $`\hat{O}^n =`
+{forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`piIntegralAdeles R K n`, so that the set
+integral over $`\hat{O}^n` against $`\lambda` is a mean: a function constant on $`\hat{O}^n` has
+that constant as its integral.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.finiteVectorMeasure_piIntegralAdeles`,
-  `IsDedekindDomain.FiniteAdeleRing.measureReal_piIntegralAdeles`: `λ(Ôⁿ) = 1`.
-* `IsDedekindDomain.FiniteAdeleRing.setIntegral_piIntegralAdeles_of_forall_eq`: a function equal
-  to `c` on `Ôⁿ` has integral `c` over `Ôⁿ`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.finiteVectorMeasure_piIntegralAdeles`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.measureReal_piIntegralAdeles`:
+  $`\lambda(\hat{O}^n) = 1`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.setIntegral_piIntegralAdeles_of_forall_eq`: a function
+  equal to $`c` on $`\hat{O}^n` has integral $`c` over $`\hat{O}^n`.
 -/
 
 public section
@@ -38,19 +45,19 @@ variable (R : Type*) [CommRing R] [IsDedekindDomain R]
   [Countable (HeightOneSpectrum R)] [∀ v : HeightOneSpectrum R, Finite (R ⧸ v.asIdeal)]
   (n : Type*) [Fintype n]
 
-/-- The integral vectors `Ôⁿ` have mass one for the finite vector measure. -/
+/-- The integral vectors $`\hat{O}^n` have mass one for the finite vector measure. -/
 theorem finiteVectorMeasure_piIntegralAdeles :
     finiteVectorMeasure R K n (piIntegralAdeles R K n) = 1 := by
   rw [coe_piIntegralAdeles]
   exact finiteVectorMeasure_integral R K n
 
-/-- The integral vectors `Ôⁿ` have real mass one for the finite vector measure. -/
+/-- The integral vectors $`\hat{O}^n` have real mass one for the finite vector measure. -/
 theorem measureReal_piIntegralAdeles :
     (finiteVectorMeasure R K n).real (piIntegralAdeles R K n) = 1 := by
   rw [Measure.real, finiteVectorMeasure_piIntegralAdeles, ENNReal.toReal_one]
 
 variable {R K n} in
-/-- A function that is constantly `c` on `Ôⁿ` has mean `c` over `Ôⁿ`. -/
+/-- A function that is constantly {lean}`c` on $`\hat{O}^n` has mean {lean}`c` over $`\hat{O}^n`. -/
 theorem setIntegral_piIntegralAdeles_of_forall_eq {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] [CompleteSpace Y] {g : (n → FiniteAdeleRing R K) → Y} {c : Y}
     (hc : ∀ x ∈ piIntegralAdeles R K n, g x = c) :

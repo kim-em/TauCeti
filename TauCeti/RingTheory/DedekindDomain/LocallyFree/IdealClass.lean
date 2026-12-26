@@ -12,35 +12,37 @@ import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Invertible
 import TauCeti.LinearAlgebra.Dimension.Pi
 import TauCeti.RingTheory.DedekindDomain.ModuleDecomposition
 import TauCeti.RingTheory.FractionalIdeal.LinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From ideal classes to locally free classes
 
-For a one-dimensional Noetherian domain `A`, the assignment `I ↦ [I] - [A]` defines a
-homomorphism from `Additive (ClassGroup A)` to projective `K₀(A)`. The product identity
-`I ⊕ J ≅ A ⊕ IJ`
-makes it additive, and scaling an ideal by a nonzero element preserves its module class,
-so it descends through the quotient by principal ideals.
+For a one-dimensional Noetherian domain $`A`, the assignment $`I \mapsto [I] - [A]` defines a
+homomorphism from {name}`Additive` ({name}`ClassGroup` $`A`) to projective $`K_0(A)`. The product
+identity $`I \oplus J \cong A \oplus IJ` makes it additive, and scaling an ideal by a nonzero
+element preserves its module class, so it descends through the quotient by principal ideals.
 
-For a Dedekind domain `A` that is not a field, its image lies in the locally free class group:
-every nonzero integral ideal is locally free of rank one. `TauCeti.LocallyFree.ofIdealClass` is the
-resulting homomorphism. Its computation on nonzero integral ideals identifies it with
-the assignment `[I] ↦ [I] - [A]`. The map is surjective: a pseudo-basis expresses every
-finite projective module as a product of nonzero ideals, so its reduced class `[M] - n[A]` is the
-image of the product of their ideal classes, which is the Steinitz class of `M`
-(`TauCeti.FiniteProjectiveModules.idealClassHom_steinitzClass`). This includes the zero module,
-represented by the empty product. The map is injective: an invertible fractional ideal `I` with
-`[I] - [A] = 0` is stably free and invertible, hence free
-(`Module.free_of_isStablyFree_of_invertible`), hence principal.
-Together these give `TauCeti.LocallyFree.ofIdealClassEquiv`, identifying the locally free class
-group of `A` as an order over itself with the ideal class group of `A`. Over a field both
-groups are trivial, and the comparison remains an equivalence. The identification of projective
-`K₀(A)` with `ℤ × Additive (ClassGroup A)` by rank and Steinitz class is in
-`TauCeti.RingTheory.DedekindDomain.LocallyFree.K0`.
+For a Dedekind domain $`A` that is not a field, its image lies in the locally free class group:
+every nonzero integral ideal is locally free of rank one.
+{forward}`TauCeti.LocallyFree.ofIdealClass` is the resulting homomorphism. Its computation on
+nonzero integral ideals identifies it with the assignment $`[I] \mapsto [I] - [A]`. The map is
+surjective: a pseudo-basis expresses every finite projective module as a product of nonzero ideals,
+so its reduced class $`[M] - n[A]` is the image of the product of their ideal classes, which is the
+Steinitz class of $`M` ({forward}`TauCeti.FiniteProjectiveModules.idealClassHom_steinitzClass`).
+This includes the zero module, represented by the empty product. The map is injective: an invertible
+fractional ideal $`I` with $`[I] - [A] = 0` is stably free and invertible, hence free
+({name (scope := "Mathlib.Algebra.Module.StablyFree.FreeOfInvertible")}`Module.free_of_isStablyFree_of_invertible`),
+hence principal. Together these give {forward}`TauCeti.LocallyFree.ofIdealClassEquiv`, identifying
+the locally free class group of $`A` as an order over itself with the ideal class group of $`A`.
+Over a field both groups are trivial, and the comparison remains an equivalence. The identification
+of projective $`K_0(A)` with $`\mathbb{Z} \times {}` {name}`Additive` ({name}`ClassGroup` $`A`) by
+rank and Steinitz class is in {module -checked}`TauCeti.RingTheory.DedekindDomain.LocallyFree.K0`.
 
 ## References
 
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Chapter II,
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Chapter II,
   Proposition 2.6 and Corollary 2.6.3, and Chapter I, Proposition 3.4.
 -/
 
@@ -100,7 +102,7 @@ variable {K : Type u} [Field K] [Algebra A K] [IsFractionRing A K]
 
 variable (A K) in
 /-- The reduced class of an invertible fractional ideal, as a multiplicative homomorphism
-with values in the multiplicative type tag of projective `K₀`. -/
+with values in the multiplicative type tag of projective $`K_0`. -/
 private noncomputable def fractionalIdealClassHom :
     (FractionalIdeal A⁰ K)ˣ →*
       Multiplicative (SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) where
@@ -116,7 +118,7 @@ private noncomputable def fractionalIdealClassHom :
   map_mul' I J := congrArg Multiplicative.ofAdd (classOf_mul I J)
 
 variable (A) in
-/-- The homomorphism `[I] ↦ [I] - [A]` from the ideal class group to projective `K₀(A)`. -/
+/-- The homomorphism $`[I] \mapsto [I] - [A]` from the ideal class group to projective $`K_0(A)`. -/
 noncomputable def idealClassHom :
     Additive (ClassGroup A) →+ SplitK0.{u} (finiteProjectiveModules A).FullSubcategory :=
   ((QuotientGroup.lift (toPrincipalIdeal A (FractionRing A)).range
@@ -144,7 +146,7 @@ theorem idealClassHom_mk (I : (FractionalIdeal A⁰ K)ˣ) :
 
 end FractionField
 
-/-- The homomorphism `[I] ↦ [I] - [A]` from the ideal class group to projective `K₀(A)` is
+/-- The homomorphism $`[I] \mapsto [I] - [A]` from the ideal class group to projective $`K_0(A)` is
 injective: an ideal class with zero reduced projective class is trivial. -/
 theorem idealClassHom_injective : Function.Injective (idealClassHom A) := by
   refine (injective_iff_map_eq_zero _).mpr fun c hc ↦ ?_
@@ -175,8 +177,8 @@ theorem idealClassHom_mk0 (I : (Ideal A)⁰) :
   rw [← ClassGroup.mk_mk0 (FractionRing A), idealClassHom_mk]
   exact classOf_congr (FractionalIdeal.coeIdealEquiv (I : Ideal A)) 1
 
-/-- The ideal-class homomorphism sends the Steinitz class of a finite projective module `M` to its
-reduced class `[M] - n[A]`, where `n` is the rank of `M`. -/
+/-- The ideal-class homomorphism sends the Steinitz class of a finite projective module {lean}`M` to
+its reduced class $`[M] - n[A]`, where $`n` is the rank of {lean}`M`. -/
 theorem idealClassHom_steinitzClass (M : Type u) [AddCommGroup M] [Module A M]
     [Module.Finite A M] [Module.Projective A M] :
     idealClassHom A (Additive.ofMul (Module.steinitzClass A M)) =
@@ -215,7 +217,7 @@ theorem idealClassHom_mem_classGroup (c : Additive (ClassGroup A)) :
   exact classOf_mem_classGroup hA h
 
 variable (A K) in
-/-- The homomorphism from ideal classes to locally free classes, sending `[I]` to `[I] - [A]`.
+/-- The homomorphism from ideal classes to locally free classes, sending $`[I]` to $`[I] - [A]`.
 Nonzero ideals are locally free of rank one when the base is not a field; over a field both
 groups are trivial. -/
 noncomputable def ofIdealClass :
@@ -272,18 +274,19 @@ theorem ofIdealClass_eq_zero {c : Additive (ClassGroup A)} :
   map_eq_zero_iff _ ofIdealClass_injective
 
 variable (A K) in
-/-- Over a Dedekind domain `A`, the locally free class group `Cl(A)` of `A`
-as an order over itself is the ideal class group of `A`, through `[I] ↦ [I] - [A]`. -/
+/-- Over a Dedekind domain {lean}`A`, the locally free class group $`\operatorname{Cl}(A)` of
+{lean}`A` as an order over itself is the ideal class group of {lean}`A`, through
+$`[I] \mapsto [I] - [A]`. -/
 noncomputable def ofIdealClassEquiv :
     Additive (ClassGroup A) ≃+ classGroup A K A :=
   .ofBijective (ofIdealClass A K) ⟨ofIdealClass_injective, ofIdealClass_surjective⟩
 
-/-- The equivalence evaluates as `ofIdealClass`. -/
+/-- The equivalence evaluates as {name}`ofIdealClass`. -/
 theorem ofIdealClassEquiv_apply (c : Additive (ClassGroup A)) :
     ofIdealClassEquiv A K c = ofIdealClass A K c :=
   (rfl)
 
-/-- The equivalence is `ofIdealClass` as an additive homomorphism. -/
+/-- The equivalence is {name}`ofIdealClass` as an additive homomorphism. -/
 theorem toAddMonoidHom_ofIdealClassEquiv :
     (ofIdealClassEquiv A K).toAddMonoidHom = ofIdealClass A K := by
   apply AddMonoidHom.ext
@@ -303,13 +306,13 @@ theorem idealClassHom_ofIdealClassEquiv_symm (x : classGroup A K A) :
     idealClassHom A ((ofIdealClassEquiv A K).symm x) = x := by
   rw [← coe_ofIdealClassEquiv (K := K), AddEquiv.apply_symm_apply]
 
-/-- `ofIdealClass` is a left inverse of the inverse equivalence. -/
+/-- {name}`ofIdealClass` is a left inverse of the inverse equivalence. -/
 @[simp]
 theorem ofIdealClass_ofIdealClassEquiv_symm (x : classGroup A K A) :
     ofIdealClass A K ((ofIdealClassEquiv A K).symm x) = x := by
   rw [← ofIdealClassEquiv_apply, AddEquiv.apply_symm_apply]
 
-/-- `ofIdealClass` is a right inverse of the inverse equivalence. -/
+/-- {name}`ofIdealClass` is a right inverse of the inverse equivalence. -/
 @[simp]
 theorem ofIdealClassEquiv_symm_ofIdealClass (c : Additive (ClassGroup A)) :
     (ofIdealClassEquiv A K).symm (ofIdealClass A K c) = c := by

@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Submodule.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative indicators on finite adeles
@@ -17,17 +20,18 @@ components by one. The set need not be finite: replacing components by one prese
 restricted product condition. Applied to a diagonal idele, this gives a principal component on a
 chosen set of primes without introducing any new denominators elsewhere.
 
-Applied to `0` on the complement of a set `S` of places, it gives the idempotent
-`IsDedekindDomain.FiniteAdeleRing.indicatorOne S`, with component `1` at the places of `S` and `0`
-elsewhere. Multiplying by it keeps the components on `S` and kills the others, so it cuts objects
-over the finite adeles (for instance invertible matrices, through `IsIdempotentElem.cutGL`) into
-their parts at the places of `S` and away from `S`.
+Applied to $`0` on the complement of a set $`S` of places, it gives the idempotent
+{forward}`IsDedekindDomain.FiniteAdeleRing.indicatorOne` of $`S`, with component $`1` at the places
+of $`S` and $`0` elsewhere. Multiplying by it keeps the components on $`S` and kills the others, so
+it cuts objects over the finite adeles (for instance invertible matrices, through
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Idempotent")}`IsIdempotentElem.cutGL`)
+into their parts at the places of $`S` and away from $`S`.
 
-On a module over the integral finite adeles, the indicator of `S` fixes every vector that the
-indicator of `Sᶜ` kills (`IsDedekindDomain.FiniteAdeleRing.indicatorOne_smul_eq_self`). On a
-module on which `indicatorOne {v}ᶜ` acts by zero, so that the module lives at the single place
-`v`, every element of the Dedekind domain outside `v` acts bijectively
-(`IsDedekindDomain.FiniteAdeleRing.algebraMap_smul_bijective`).
+On a module over the integral finite adeles, the indicator of $`S` fixes every vector that the
+indicator of $`S^c` kills ({forward}`IsDedekindDomain.FiniteAdeleRing.indicatorOne_smul_eq_self`).
+On a module on which the indicator of $`\{v\}^c` acts by zero, so that the module lives at
+the single place $`v`, every element of the Dedekind domain outside $`v` acts bijectively
+({forward}`IsDedekindDomain.FiniteAdeleRing.algebraMap_smul_bijective`).
 -/
 
 public noncomputable section
@@ -39,7 +43,7 @@ variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
 
 open scoped FiniteAdeleRing
 
-/-- Keep the components of a finite adele in `S` and replace the rest by one. -/
+/-- Keep the components of a finite adele in {lean}`S` and replace the rest by one. -/
 def mulIndicator (S : Set (HeightOneSpectrum R)) : 𝔸ᶠ[R, K] →* 𝔸ᶠ[R, K] := by
   classical
   let f (a : 𝔸ᶠ[R, K]) : 𝔸ᶠ[R, K] := ⟨fun v ↦ if v ∈ S then a v else 1, by
@@ -58,7 +62,7 @@ def mulIndicator (S : Set (HeightOneSpectrum R)) : 𝔸ᶠ[R, K] →* 𝔸ᶠ[R,
       by_cases h : v ∈ S <;> simp [h] }
 
 open Classical in
-/-- The coordinate of a multiplicative indicator is the original coordinate on `S`, and one
+/-- The coordinate of a multiplicative indicator is the original coordinate on {lean}`S`, and one
 elsewhere. -/
 theorem mulIndicator_apply (S : Set (HeightOneSpectrum R)) (a : 𝔸ᶠ[R, K])
     (v : HeightOneSpectrum R) : mulIndicator S a v = if v ∈ S then a v else 1 := (rfl)
@@ -85,14 +89,15 @@ theorem mulIndicator_mem_integralAdeles {S : Set (HeightOneSpectrum R)}
   · simpa [hv] using h v hv
   · simp [hv]
 
-/-- The **indicator of a set `S` of places**: the finite adele with component `1` at the places of
-`S` and `0` elsewhere. It is the multiplicative indicator of the complement of `S` applied to `0`.
+/-- The *indicator of a set {lean}`S` of places*: the finite adele with component $`1` at the places
+of {lean}`S` and $`0` elsewhere. It is the multiplicative indicator of the complement of {lean}`S`
+applied to $`0`.
 -/
 def indicatorOne (S : Set (HeightOneSpectrum R)) : 𝔸ᶠ[R, K] :=
   mulIndicator Sᶜ 0
 
 open Classical in
-/-- The component of the indicator of `S` is `1` on `S` and `0` elsewhere. -/
+/-- The component of the indicator of {lean}`S` is $`1` on {lean}`S` and $`0` elsewhere. -/
 theorem indicatorOne_apply (S : Set (HeightOneSpectrum R)) (v : HeightOneSpectrum R) :
     indicatorOne (K := K) S v = if v ∈ S then 1 else 0 := by
   by_cases hv : v ∈ S
@@ -100,31 +105,31 @@ theorem indicatorOne_apply (S : Set (HeightOneSpectrum R)) (v : HeightOneSpectru
   · rw [indicatorOne, mulIndicator_apply_of_mem _ (Set.mem_compl hv), ite_eq_right hv,
       zero_apply]
 
-/-- The indicator of `S` has component `1` at the places of `S`. -/
+/-- The indicator of {lean}`S` has component $`1` at the places of {lean}`S`. -/
 @[simp]
 theorem indicatorOne_apply_of_mem {S : Set (HeightOneSpectrum R)} {v : HeightOneSpectrum R}
     (hv : v ∈ S) : indicatorOne (K := K) S v = 1 := by
   classical
   rw [indicatorOne_apply, ite_eq_left hv]
 
-/-- The indicator of `S` has component `0` away from `S`. -/
+/-- The indicator of {lean}`S` has component $`0` away from {lean}`S`. -/
 @[simp]
 theorem indicatorOne_apply_of_notMem {S : Set (HeightOneSpectrum R)} {v : HeightOneSpectrum R}
     (hv : v ∉ S) : indicatorOne (K := K) S v = 0 := by
   classical
   rw [indicatorOne_apply, ite_eq_right hv]
 
-/-- The indicator of the empty set of places is `0`. -/
+/-- The indicator of the empty set of places is $`0`. -/
 @[simp]
 theorem indicatorOne_empty : indicatorOne (K := K) (∅ : Set (HeightOneSpectrum R)) = 0 :=
   ext K fun _ ↦ indicatorOne_apply_of_notMem (Set.notMem_empty _)
 
-/-- The indicator of the set of all finite places is `1`. -/
+/-- The indicator of the set of all finite places is $`1`. -/
 @[simp]
 theorem indicatorOne_univ : indicatorOne (K := K) (Set.univ : Set (HeightOneSpectrum R)) = 1 :=
   ext K fun _ ↦ indicatorOne_apply_of_mem (Set.mem_univ _)
 
-/-- The indicator of `S` times the indicator of `T` is the indicator of `S ∩ T`. -/
+/-- The indicator of {lean}`S` times the indicator of {lean}`T` is the indicator of $`S \cap T`. -/
 @[simp]
 theorem indicatorOne_mul_indicatorOne (S T : Set (HeightOneSpectrum R)) :
     indicatorOne (K := K) S * indicatorOne T = indicatorOne (S ∩ T) := by
@@ -133,7 +138,7 @@ theorem indicatorOne_mul_indicatorOne (S T : Set (HeightOneSpectrum R)) :
   simpa [indicatorOne_apply, Set.indicator_apply] using
     (congrFun (Set.inter_indicator_one (M₀ := v.adicCompletion K) (s := S) (t := T)) v).symm
 
-/-- The indicators of disjoint sets of places are orthogonal: `e_S e_T = 0`. -/
+/-- The indicators of disjoint sets of places are orthogonal: $`e_S e_T = 0`. -/
 theorem indicatorOne_mul_indicatorOne_of_disjoint {S T : Set (HeightOneSpectrum R)}
     (h : Disjoint S T) : indicatorOne (K := K) S * indicatorOne T = 0 := by
   rw [indicatorOne_mul_indicatorOne, h.inter_eq, indicatorOne_empty]
@@ -152,7 +157,7 @@ theorem isIdempotentElem_indicatorOne (S : Set (HeightOneSpectrum R)) :
     IsIdempotentElem (indicatorOne (K := K) S) := by
   rw [IsIdempotentElem, indicatorOne_mul_indicatorOne, Set.inter_self]
 
-/-- `1` minus the indicator of `S` is the indicator of the complement of `S`. -/
+/-- $`1` minus the indicator of {lean}`S` is the indicator of the complement of {lean}`S`. -/
 @[simp]
 theorem one_sub_indicatorOne (S : Set (HeightOneSpectrum R)) :
     1 - indicatorOne (K := K) S = indicatorOne Sᶜ := by
@@ -162,14 +167,16 @@ theorem one_sub_indicatorOne (S : Set (HeightOneSpectrum R)) :
     (congrFun (Set.indicator_compl S (1 : HeightOneSpectrum R → v.adicCompletion K)) v).symm
 
 /-- The indicator of a set of places is an integral finite adele. It takes priority over the
-place-by-place unfolding `IsDedekindDomain.FiniteAdeleRing.mem_integralAdeles` as a `simp` lemma.
+place-by-place unfolding {name}`IsDedekindDomain.FiniteAdeleRing.mem_integralAdeles` as a
+{tactic}`simp` lemma.
 -/
 @[simp high]
 theorem indicatorOne_mem_integralAdeles (S : Set (HeightOneSpectrum R)) :
     indicatorOne (K := K) S ∈ integralAdeles R K :=
   mulIndicator_mem_integralAdeles.2 fun _ _ ↦ zero_mem _
 
-/-- Cutting an adele to `S` is integral exactly when its components on `S` are integral. -/
+/-- Cutting an adele to {lean}`S` is integral exactly when its components on {lean}`S` are integral.
+-/
 theorem indicatorOne_mul_mem_integralAdeles_iff (S : Set (HeightOneSpectrum R))
     (a : 𝔸ᶠ[R, K]) : indicatorOne S * a ∈ integralAdeles R K ↔
       ∀ v ∈ S, a v ∈ v.adicCompletionIntegers K := by
@@ -180,9 +187,9 @@ theorem indicatorOne_mul_mem_integralAdeles_iff (S : Set (HeightOneSpectrum R))
   exact ⟨fun ha ↦ add_mem ha (indicatorOne_mem_integralAdeles _), fun ha ↦ by
     simpa only [add_sub_cancel_right] using sub_mem ha (indicatorOne_mem_integralAdeles Sᶜ)⟩
 
-/-- **Membership splits along a set of places.** A vector of a module over the finite adeles lies
-in a submodule over the integral finite adeles if and only if its part `e_S • y` at the places of
-`S` and its part `e_{Sᶜ} • y` away from `S` do. -/
+/-- *Membership splits along a set of places.* A vector of a module over the finite adeles lies in a
+submodule over the integral finite adeles if and only if its part $`e_S \cdot y` at the places of
+{lean}`S` and its part $`e_{S^c} \cdot y` away from {lean}`S` do. -/
 theorem mem_iff_indicatorOne_smul_mem_and_indicatorOne_compl_smul_mem
     {M : Type*} [AddCommMonoid M] [Module (FiniteAdeleRing R K) M]
     (S : Set (HeightOneSpectrum R)) {L : Submodule (integralAdeles R K) M} {y : M} :
@@ -196,8 +203,8 @@ section Module
 
 variable {Q : Type*} [AddCommMonoid Q] [Module (integralAdeles R K) Q]
 
-/-- On a module `Q` over the integral finite adeles `Ô`, the indicator of a set `S` of places
-fixes every `q` that the indicator of `Sᶜ` kills. -/
+/-- On a module {lean}`Q` over the integral finite adeles {forward_lean}`Ô`, the indicator of a set
+{lean}`S` of places fixes every {lean}`q` that the indicator of $`S^c` kills. -/
 theorem indicatorOne_smul_eq_self {S : Set (HeightOneSpectrum R)} {q : Q}
     (h_kill : (⟨indicatorOne Sᶜ, indicatorOne_mem_integralAdeles _⟩ : integralAdeles R K) • q = 0) :
     (⟨indicatorOne S, indicatorOne_mem_integralAdeles _⟩ : integralAdeles R K) • q = q := by
@@ -208,8 +215,8 @@ theorem indicatorOne_smul_eq_self {S : Set (HeightOneSpectrum R)} {q : Q}
   rw [h_compl] at h_kill
   rw [← add_zero (_ • q), ← h_kill, smul_add_one_sub_smul]
 
-/-- On a module `Q` over the integral finite adeles `Ô` on which the indicator of the places other
-than `v` acts by zero, every `r ∉ v` acts bijectively. -/
+/-- On a module {lean}`Q` over the integral finite adeles {forward_lean}`Ô` on which the indicator
+of the places other than {lean}`v` acts by zero, every $`r \notin v` acts bijectively. -/
 theorem algebraMap_smul_bijective {v : HeightOneSpectrum R} {r : R} (hr : r ∉ v.asIdeal)
     (h_kill : ∀ q : Q,
       (⟨indicatorOne {v}ᶜ, indicatorOne_mem_integralAdeles _⟩ : integralAdeles R K) • q = 0) :

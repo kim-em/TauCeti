@@ -11,37 +11,49 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.Module.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Hochschild chains and their mixed operators
 
-Normalized chains are the quotient of the tensor power of `A` by the span of tensors
+Normalized chains are the quotient of the tensor power of $`A` by the span of tensors
 having a unit in a noninitial slot. Their universal property identifies linear maps out
 of them with normalized multilinear cochains, with arbitrary module coefficients.
 In particular normalization does not kill degree-zero scalar chains. On the ground ring
 every normalized chain of positive degree vanishes.
 
-The Hochschild boundary `b` and Connes' boundary `B` descend to this quotient. Their
-transposes are exactly the existing normalized cochain operators, so the cochain identities
-give `b² = B² = bB + Bb = 0` on chains. On a tensor, `B` is the signed sum of cyclic
-rotations with an initial unit. These are the operators used for periodic Chern chains.
-Linear maps of normalized chains commuting with `b` assemble into a chain map, `chainMapOfComm`.
-Since `B` sends cycles to cycles and boundaries to boundaries, it descends to normalized
-Hochschild homology as `homologyB : HH_n(A/R) → HH_{n+1}(A/R)`, computed on representing cycles
-by the map `cyclesB` on cycles (`homologyB_homologyπ`, `homologyB_homologyπ_of_chain`), and it
-squares to zero there (`homologyB_homologyB`).
+The Hochschild boundary {forward (full := TauCeti.normalizedHochschildChains.b)}`b` and Connes'
+boundary {forward (full := TauCeti.normalizedHochschildChains.B)}`B` descend to this quotient. Their
+transposes are exactly the existing normalized cochain operators, so the cochain identities give
+$`b^2 = B^2 = bB + Bb = 0` on chains. On a tensor,
+{forward (full := TauCeti.normalizedHochschildChains.B)}`B` is the signed sum of cyclic rotations
+with an initial unit. These are the operators used for periodic Chern chains. Linear maps of
+normalized chains commuting with {forward (full := TauCeti.normalizedHochschildChains.b)}`b`
+assemble into a chain map,
+{forward (full := TauCeti.normalizedHochschildChains.chainMapOfComm)}`chainMapOfComm`. Since
+{forward (full := TauCeti.normalizedHochschildChains.B)}`B` sends cycles to cycles and boundaries to
+boundaries, it descends to normalized Hochschild homology as
+{forward (full := TauCeti.normalizedHochschildChains.homologyB)}`homologyB`
+$`\colon HH_n(A/R) \to HH_{n+1}(A/R)`, computed on representing cycles by the map
+{forward (full := TauCeti.normalizedHochschildChains.cyclesB)}`cyclesB` on cycles
+({forward (full := TauCeti.normalizedHochschildChains.homologyB_homologyπ)}`homologyB_homologyπ`,
+{forward (full := TauCeti.normalizedHochschildChains.homologyB_homologyπ_of_chain)}`homologyB_homologyπ_of_chain`),
+and it squares to zero there
+({forward (full := TauCeti.normalizedHochschildChains.homologyB_homologyB)}`homologyB_homologyB`).
 
-This file uses the quotient-by-degeneracies model. Its identification with the tensor product
-having factors `A / R1` is in `Normalized.TensorCoordinates`. Comparison of its homology with
-the full complex is not established here.
+This file uses the quotient-by-degeneracies model. Its identification with the tensor product having
+factors $`A / R_1` is in the companion file on tensor coordinates of normalized chains. Comparison
+of its homology with the full complex is not established here.
 
 ## References
 
-* J.-L. Loday, *Cyclic Homology*, §§1.1 and 2.1.
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§1.1 and 2.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
 
-The construction uses `PiTensorProduct.lift` and `Submodule.liftQ`; the mixed identities
-are transposed from `TauCeti.RingTheory.CyclicCohomology.Normalized.Basic`.
+The construction uses {name}`PiTensorProduct.lift` and {name}`Submodule.liftQ`; the mixed identities
+are transposed from {module}`TauCeti.RingTheory.CyclicCohomology.Normalized.Basic`.
 -/
 
 public section
@@ -243,8 +255,9 @@ section GroundRing
 
 variable (R : Type*) [CommRing R]
 
-/-- On the ground ring the normalized chains vanish in positive degrees: for `n ≥ 1`,
-`a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₙ = a₁ • (a₀ ⊗ 1 ⊗ a₂ ⊗ ⋯ ⊗ aₙ)` is degenerate. -/
+/-- On the ground ring the normalized chains vanish in positive degrees: for $`n \ge 1`,
+$`a_0 \otimes a_1 \otimes \cdots \otimes a_n = a_1 \cdot (a_0 \otimes 1 \otimes a_2 \otimes \cdots \otimes a_n)`
+is degenerate. -/
 instance (n : ℕ) : Subsingleton (normalizedHochschildChains R R (n + 1)) :=
   have h : (LinearMap.id : normalizedHochschildChains R R (n + 1) →ₗ[R] _) = 0 :=
     (normalizedHochschildChains.cochainEquiv R R _ (n + 1)).injective (Subsingleton.elim _ _)
@@ -296,7 +309,8 @@ theorem b_tensor_const {n : ℕ} {e : A} (he : IsIdempotentElem e) :
   rw [b, lift_tensor]
   exact hochschildCoboundary_apply_const_of_isIdempotentElem _ he
 
-/-- The boundary of the even-degree word `1 ⊗ e ⊗ ⋯ ⊗ e` for an idempotent `e`. -/
+/-- The boundary of the even-degree word $`1 \otimes e \otimes \cdots \otimes e` for an idempotent
+{lean}`e`. -/
 theorem b_tensor_cons_one {e : A} (he : IsIdempotentElem e) (k : ℕ) :
     b R A (2 * k + 1) (tensor R A (2 * k + 2) (Fin.cons 1 (fun _ ↦ e))) =
       2 • tensor R A (2 * k + 1) (fun _ ↦ e) -
@@ -423,7 +437,7 @@ theorem b_b (n : ℕ) : b R A n ∘ₗ b R A (n + 1) = 0 := by
     LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, LinearMap.zero_apply] using h
 
 open CategoryTheory in
-/-- The native chain complex of normalized Hochschild chains with boundary `b`. -/
+/-- The native chain complex of normalized Hochschild chains with boundary {name}`b`. -/
 def chainComplex : ChainComplex (ModuleCat R) ℕ :=
   ChainComplex.of (fun n ↦ ModuleCat.of R (normalizedHochschildChains R A n))
     (fun n ↦ ModuleCat.ofHom (b R A n)) fun n ↦ by
@@ -431,12 +445,12 @@ def chainComplex : ChainComplex (ModuleCat R) ℕ :=
       exact b_b R A n
 
 open CategoryTheory in
-/-- Identify the degree-`n` term of the native complex with normalized chains. -/
+/-- Identify the degree-{lean}`n` term of the native complex with normalized chains. -/
 def chainComplexXIso (n : ℕ) :
     (chainComplex R A).X n ≅ ModuleCat.of R (normalizedHochschildChains R A n) := Iso.refl _
 
 open CategoryTheory in
-/-- Under the term identifications, the differential of the native complex is `b`. -/
+/-- Under the term identifications, the differential of the native complex is {name}`b`. -/
 @[reassoc, elementwise]
 theorem chainComplex_d (n : ℕ) :
     (chainComplex R A).d (n + 1) n ≫ (chainComplexXIso R A n).hom =
@@ -484,7 +498,8 @@ def cyclesB (n : ℕ) : (chainComplex R A).cycles n ⟶ (chainComplex R A).cycle
   (chainComplex R A).liftCycles (cyclesBAux R A n) n (ChainComplex.next_nat_succ n)
     (cyclesB_cond R A n)
 
-/-- The underlying chain of `cyclesB z` is Connes' boundary of the underlying chain of `z`. -/
+/-- The underlying chain of {forward_lean}`cyclesB z` is Connes' boundary of the underlying chain of
+{lean}`z`. -/
 theorem iCycles_cyclesB (n : ℕ) (z : (chainComplex R A).cycles n) :
     (chainComplexXIso R A (n + 1)).hom ((chainComplex R A).iCycles (n + 1) (cyclesB R A n z)) =
       B R A n ((chainComplexXIso R A n).hom ((chainComplex R A).iCycles n z)) := by
@@ -510,7 +525,7 @@ private theorem toCycles_cyclesB (n : ℕ) :
   simp only [ModuleCat.hom_ofHom, LinearMap.neg_apply, map_neg]
   exact h.symm
 
-/-- **Connes' operator on normalized Hochschild homology**, `B : HH_n(A/R) → HH_{n+1}(A/R)`,
+/-- *Connes' operator on normalized Hochschild homology*, $`B : HH_n(A/R) \to HH_{n+1}(A/R)`,
 induced by Connes' boundary on normalized chains, which anticommutes with the Hochschild
 boundary. -/
 def homologyB (n : ℕ) :
@@ -520,21 +535,23 @@ def homologyB (n : ℕ) :
       rw [← Category.assoc, toCycles_cyclesB, Category.assoc,
         HomologicalComplex.toCycles_comp_homologyπ, comp_zero])).val.hom
 
-/-- Connes' operator on homology factors the descent of `cyclesB` through the cokernel
-`homologyπ`; this is the defining property of the cokernel descent in `homologyB`. -/
+/-- Connes' operator on homology factors the descent of {name}`cyclesB` through the cokernel
+{name (full := CategoryTheory.ShortComplex.homologyπ)}`homologyπ`; this is the defining property of
+the cokernel descent in {name}`homologyB`. -/
 theorem homologyπ_homologyB (n : ℕ) :
     (chainComplex R A).homologyπ n ≫ ModuleCat.ofHom (homologyB R A n) =
       cyclesB R A n ≫ (chainComplex R A).homologyπ (n + 1) :=
   Cofork.IsColimit.π_desc ((chainComplex R A).homologyIsCokernel (n + 1) n _)
 
-/-- Connes' operator on the homology class of a cycle is the class of `cyclesB` of that cycle. -/
+/-- Connes' operator on the homology class of a cycle is the class of {name}`cyclesB` of that cycle.
+-/
 @[simp]
 theorem homologyB_homologyπ (n : ℕ) (z : (chainComplex R A).cycles n) :
     homologyB R A n ((chainComplex R A).homologyπ n z) =
       (chainComplex R A).homologyπ (n + 1) (cyclesB R A n z) :=
   ConcreteCategory.congr_hom (homologyπ_homologyB R A n) z
 
-/-- Connes' operator on homology is computed by `B` on any representing cycles. -/
+/-- Connes' operator on homology is computed by {name}`B` on any representing cycles. -/
 theorem homologyB_homologyπ_of_chain {n : ℕ} {z : (chainComplex R A).cycles n}
     {w : (chainComplex R A).cycles (n + 1)}
     (h : (chainComplexXIso R A (n + 1)).hom ((chainComplex R A).iCycles (n + 1) w) =
@@ -577,8 +594,9 @@ variable {R : Type u} {A A' : Type v} [CommRing R] [Ring A] [Ring A'] [Module R 
 
 open CategoryTheory
 
-/-- The chain map of normalized Hochschild complexes given in degree `n` by a linear map `φ n` of
-normalized chains, for maps `φ n` that commute with the Hochschild boundary. -/
+/-- The chain map of normalized Hochschild complexes given in degree $`n` by a linear map
+$`\varphi n` of normalized chains, for maps $`\varphi n` that commute with the Hochschild boundary.
+-/
 def chainMapOfComm : chainComplex R A ⟶ chainComplex R A' :=
   ChainComplex.ofHom (fun n ↦ (chainComplexXIso R A n).hom ≫ ModuleCat.ofHom (φ n) ≫
     (chainComplexXIso R A' n).inv) fun n ↦ by
@@ -588,21 +606,21 @@ def chainMapOfComm : chainComplex R A ⟶ chainComplex R A' :=
       congr 1
       exact ModuleCat.hom_ext (hφ n)
 
-/-- The degree-`n` component of `chainMapOfComm φ hφ` is `φ n`. -/
+/-- The degree-{lean}`n` component of {lean}`chainMapOfComm φ hφ` is {lean}`φ n`. -/
 theorem chainMapOfComm_f (n : ℕ) :
     (chainMapOfComm φ hφ).f n ≫ (chainComplexXIso R A' n).hom =
       (chainComplexXIso R A n).hom ≫ ModuleCat.ofHom (φ n) := by
   simp [chainMapOfComm, ChainComplex.ofHom]
 
-/-- The degree-`n` component of `chainMapOfComm φ hφ` is `φ n`, on elements. -/
+/-- The degree-{lean}`n` component of {lean}`chainMapOfComm φ hφ` is {lean}`φ n`, on elements. -/
 theorem chainMapOfComm_f_apply (n : ℕ) (x : (chainComplex R A).X n) :
     (chainComplexXIso R A' n).hom ((chainMapOfComm φ hφ).f n x) =
       φ n ((chainComplexXIso R A n).hom x) := by
   rw [← ConcreteCategory.comp_apply, chainMapOfComm_f, ConcreteCategory.comp_apply,
     ModuleCat.ofHom_apply]
 
-/-- The underlying chain of the image of a cycle under `chainMapOfComm φ hφ` is the image of its
-underlying chain under `φ n`. -/
+/-- The underlying chain of the image of a cycle under {lean}`chainMapOfComm φ hφ` is the image of
+its underlying chain under {lean}`φ n`. -/
 theorem iCycles_cyclesMap_chainMapOfComm (n : ℕ) (z : (chainComplex R A).cycles n) :
     (chainComplexXIso R A' n).hom ((chainComplex R A').iCycles n
       (HomologicalComplex.cyclesMap (chainMapOfComm φ hφ) n z)) =

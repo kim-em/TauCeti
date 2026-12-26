@@ -10,65 +10,77 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.Data.Set.Card
 import TauCeti.Algebra.Field.Basic
 import TauCeti.Algebra.Ring.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion symbols and the universal torsion class of the pre-Bloch group
 
-Let `A` be a commutative ring. The *inversion symbol* of `x ∈ A` is the class
-`⟨x⟩ = [x] + [x⁻¹]` in the pre-Bloch group `P(A)` (`TauCeti.preBlochInvSymbol`). Adding the
-five-term relations at an admissible pair `(x, y)` and at `(x⁻¹, y⁻¹)` gives
-`⟨y/x⟩ = ⟨y⟩ - ⟨x⟩`, and comparing this with the same identity for `(y, x)` gives
-`2 • ⟨y/x⟩ = 0`.
+Let $`A` be a commutative ring. The _inversion symbol_ of $`x \in A` is the class
+$`\langle x\rangle = [x] + [x^{-1}]` in the pre-Bloch group $`P(A)`
+({forward}`TauCeti.preBlochInvSymbol`). Adding the five-term relations at an admissible pair
+$`(x, y)` and at $`(x^{-1}, y^{-1})` gives
+$`\langle y/x\rangle = \langle y\rangle - \langle x\rangle`, and comparing this with the same
+identity for $`(y, x)` gives $`2 \cdot \langle y/x\rangle = 0`.
 
-Over a field `F` with at least four elements every `t ∈ Fˣ` other than `1` is such a quotient
-`y/x`, so `2 • ⟨t⟩ = 0`, and `u ↦ ⟨u⟩` is a homomorphism `Additive Fˣ →+ P(F)` whose image is
-killed by two and which vanishes on squares (`TauCeti.preBlochInvSymbolHom`).
+Over a field $`F` with at least four elements every $`t \in F^x` other than $`1` is such a quotient
+$`y/x`, so $`2 \cdot \langle t\rangle = 0`, and $`u \mapsto \langle u\rangle` is a homomorphism from
+$`\operatorname{Additive}(F^{\times})` to $`P(F)` whose image is killed by two and which vanishes on
+squares ({forward}`TauCeti.preBlochInvSymbolHom`).
 
-Over every field the class `[x] + [1 - x]` does not depend on `x ∈ F ∖ {0, 1}`: two distinct
-such elements form an admissible pair, and the reflected five-term relations give the equality.
-This common value is the *universal torsion class* `c = TauCeti.blochC F`; it lies in the Bloch
-group. Summing it over the three points `x`, `x⁻¹`, `(1 - x)⁻¹` of the orbit of `x` under the
-anharmonic group gives `3 • c = ⟨x (1 - x) (1 - x⁻¹)⟩ = ⟨-(1 - x)²⟩`, so for `|F| ≥ 4`
-`3 • c = ⟨-1⟩` and `6 • c = 0`. If `-1` is a square in `F`, for instance in characteristic two,
-then `3 • c = 0`. If `F` contains a root `ζ` of `t² - t + 1`, then `1 - ζ = ζ⁻¹`, so `c = ⟨ζ⟩`,
-and `2 • c = 0` when `|F| ≥ 4`.
+Over every field the class $`[x] + [1 - x]` does not depend on $`x \in F \setminus \{0, 1\}`: two
+distinct such elements form an admissible pair, and the reflected five-term relations give the
+equality. This common value is the _universal torsion class_ $`c`, written {forward}`TauCeti.blochC`
+$`F`; it lies in the Bloch group. Summing it over the three points $`x`, $`x^{-1}`, $`(1 - x)^{-1}`
+of the orbit of $`x` under the anharmonic group gives
+$`3 \cdot c = \langle x (1 - x) (1 - x^{-1})\rangle = \langle-(1 - x)^2\rangle`, so for $`|F| \ge 4`
+$`3 \cdot c = \langle-1\rangle` and $`6 \cdot c = 0`. If $`-1` is a square in $`F`, for instance in
+characteristic two, then $`3 \cdot c = 0`. If $`F` contains a root $`\zeta` of $`t^2 - t + 1`, then
+$`1 - \zeta = \zeta^{-1}`, so $`c = \langle\zeta\rangle`, and $`2 \cdot c = 0` when $`|F| \ge 4`.
 
-The cardinality hypothesis cannot be dropped: over `𝔽₃` the pre-Bloch group is infinite cyclic on
-`[-1]`, and `⟨-1⟩ = 2 • [-1]` is not killed by two
-(`TauCeti.two_nsmul_preBlochInvSymbol_neg_one_zmod_three_ne_zero`, in
-`TauCeti.RingTheory.BlochGroup.SmallField`).
+The cardinality hypothesis cannot be dropped: over $`\mathbb{F}_3` the pre-Bloch group is infinite
+cyclic on $`[-1]`, and $`\langle-1\rangle = 2 \cdot [-1]` is not killed by two
+({name (scope := "TauCeti.RingTheory.BlochGroup.SmallField")}`TauCeti.two_nsmul_preBlochInvSymbol_neg_one_zmod_three_ne_zero`,
+in {module -checked}`TauCeti.RingTheory.BlochGroup.SmallField`).
 
 ## Main definitions
 
-* `TauCeti.preBlochInvSymbol x`: the inversion symbol `⟨x⟩ = [x] + [x⁻¹]`.
-* `TauCeti.preBlochInvSymbolHom`: for `|F| ≥ 4`, the homomorphism `Additive Fˣ →+ P(F)`,
-  `u ↦ ⟨u⟩`.
-* `TauCeti.blochC F`: the universal torsion class `c = [x] + [1 - x]` of a field.
+* {forward}`TauCeti.preBlochInvSymbol` $`x`: the inversion symbol
+  $`\langle x\rangle = [x] + [x^{-1}]`.
+* {forward}`TauCeti.preBlochInvSymbolHom`: for $`|F| \ge 4`, the homomorphism from
+  $`\operatorname{Additive}(F^{\times})` to $`P(F)`, $`u \mapsto \langle u\rangle`.
+* {forward}`TauCeti.blochC` $`F`: the universal torsion class $`c = [x] + [1 - x]` of a field.
 
 ## Main results
 
-* `TauCeti.preBlochInvSymbol_mul_ringInverse`: `⟨y/x⟩ = ⟨y⟩ - ⟨x⟩` for an admissible pair.
-* `TauCeti.two_nsmul_preBlochInvSymbol`, `TauCeti.preBlochInvSymbol_mul`: for `|F| ≥ 4`,
-  `2 • ⟨x⟩ = 0` and, for nonzero `x, y`, `⟨x y⟩ = ⟨x⟩ + ⟨y⟩`.
-* `TauCeti.preBlochInvSymbol_neg_one_mem_blochGroup`: `⟨-1⟩ ∈ B(A)` for every commutative ring.
-* `TauCeti.preBlochInvSymbol_mem_blochGroup_iff`: `⟨u⟩ ∈ B(F)` exactly when `u ∧ (-u) = 0`.
-* `TauCeti.blochC_eq`: `c = [x] + [1 - x]` for every `x ∉ {0, 1}`, and
-  `TauCeti.blochC_eq_zero_of_forall`: `c = 0` over `𝔽₂`.
-* `TauCeti.blochC_mem_blochGroup`, `TauCeti.preBloch.map_blochC`: `c ∈ B(F)`, and field
-  homomorphisms preserve `c` when the source has at least three elements.
-* `TauCeti.three_nsmul_blochC` and `TauCeti.six_nsmul_blochC`: for `|F| ≥ 4`, `3 • c = ⟨-1⟩`
-  and `6 • c = 0`.
-* `TauCeti.three_nsmul_blochC_of_sq_eq_neg_one`: `3 • c = 0` when `-1` is a square.
-* `TauCeti.blochC_eq_preBlochInvSymbol`: `c = ⟨ζ⟩` for a root `ζ` of `t² - t + 1`.
-* `TauCeti.two_nsmul_blochC_of_sq_sub_add_one`: for `|F| ≥ 4`, `2 • c = 0` when `t² - t + 1`
-  has a root.
+* {forward}`TauCeti.preBlochInvSymbol_mul_ringInverse`:
+  $`\langle y/x\rangle = \langle y\rangle - \langle x\rangle` for an admissible pair.
+* {forward}`TauCeti.two_nsmul_preBlochInvSymbol`, {forward}`TauCeti.preBlochInvSymbol_mul`: for
+  $`|F| \ge 4`, $`2 \cdot \langle x\rangle = 0` and, for nonzero $`x, y`,
+  $`\langle x y\rangle = \langle x\rangle + \langle y\rangle`.
+* {forward}`TauCeti.preBlochInvSymbol_neg_one_mem_blochGroup`: $`\langle-1\rangle \in B(A)` for
+  every commutative ring.
+* {forward}`TauCeti.preBlochInvSymbol_mem_blochGroup_iff`: $`\langle u\rangle \in B(F)` exactly when
+  $`u \land (-u) = 0`.
+* {forward}`TauCeti.blochC_eq`: $`c = [x] + [1 - x]` for every $`x \notin \{0, 1\}`, and
+  {forward}`TauCeti.blochC_eq_zero_of_forall`: $`c = 0` over $`\mathbb{F}_2`.
+* {forward}`TauCeti.blochC_mem_blochGroup`, {forward}`TauCeti.preBloch.map_blochC`: $`c \in B(F)`,
+  and field homomorphisms preserve $`c` when the source has at least three elements.
+* {forward}`TauCeti.three_nsmul_blochC` and {forward}`TauCeti.six_nsmul_blochC`: for $`|F| \ge 4`,
+  $`3 \cdot c = \langle-1\rangle` and $`6 \cdot c = 0`.
+* {forward}`TauCeti.three_nsmul_blochC_of_sq_eq_neg_one`: $`3 \cdot c = 0` when $`-1` is a square.
+* {forward}`TauCeti.blochC_eq_preBlochInvSymbol`: $`c = \langle\zeta\rangle` for a root $`\zeta` of
+  $`t^2 - t + 1`.
+* {forward}`TauCeti.two_nsmul_blochC_of_sq_sub_add_one`: for $`|F| \ge 4`, $`2 \cdot c = 0` when
+  $`t^2 - t + 1` has a root.
 
 ## References
 
-* A. A. Suslin, *K₃ of a field and the Bloch group*, Proc. Steklov Inst. Math. **183** (1991),
+* A. A. Suslin, _K₃ of a field and the Bloch group_, Proc. Steklov Inst. Math. *183* (1991),
   §1.
-* C. Weibel, *The K-book: an introduction to algebraic K-theory*, Graduate Studies in
-  Mathematics **145**, AMS, 2013, Chapter VI, Lemma 5.4 and its proof.
+* C. Weibel, _The K-book: an introduction to algebraic K-theory_, Graduate Studies in
+  Mathematics *145*, AMS, 2013, Chapter VI, Lemma 5.4 and its proof.
 -/
 
 public section
@@ -84,10 +96,10 @@ section CommRing
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-/-- The *inversion symbol* `⟨x⟩ = [x] + [x⁻¹]` in the pre-Bloch group of a commutative ring. It
-vanishes off the exceptional units. Over a field with at least four elements it is additive on
-nonzero elements (`TauCeti.preBlochInvSymbol_mul`) and killed by two
-(`TauCeti.two_nsmul_preBlochInvSymbol`). -/
+/-- The _inversion symbol_ $`\langle x\rangle = [x] + [x^{-1}]` in the pre-Bloch group of a
+commutative ring. It vanishes off the exceptional units. Over a field with at least four elements it
+is additive on nonzero elements ({forward}`TauCeti.preBlochInvSymbol_mul`) and killed by two
+({forward}`TauCeti.two_nsmul_preBlochInvSymbol`). -/
 noncomputable def preBlochInvSymbol (x : A) : preBloch A :=
   preBlochSymbol x + preBlochSymbol x⁻¹ʳ
 
@@ -124,20 +136,22 @@ theorem preBlochInvSymbol_eq_zero_of_notMem_exceptionalUnits {x : A}
 theorem preBlochInvSymbol_of_not_isUnit {x : A} (hx : ¬IsUnit x) : preBlochInvSymbol x = 0 :=
   preBlochInvSymbol_eq_zero_of_notMem_exceptionalUnits fun h => hx (mem_exceptionalUnits.1 h).1
 
-/-- The inversion symbol is invariant under inversion: `⟨x⁻¹⟩ = ⟨x⟩`. -/
+/-- The inversion symbol is invariant under inversion: $`\langle x^{-1}\rangle = \langle x\rangle`.
+-/
 @[simp]
 theorem preBlochInvSymbol_ringInverse (x : A) : preBlochInvSymbol x⁻¹ʳ = preBlochInvSymbol x := by
   by_cases hx : IsUnit x
   · rw [preBlochInvSymbol, Ring.inverse_inverse hx, preBlochInvSymbol, add_comm]
   · rw [Ring.inverse_non_unit x hx, preBlochInvSymbol_zero, preBlochInvSymbol_of_not_isUnit hx]
 
-/-- `⟨-1⟩ = 2 • [-1]`, since `-1` is its own inverse. -/
+/-- $`\langle-1\rangle = 2 \cdot [-1]`, since $`-1` is its own inverse. -/
 theorem preBlochInvSymbol_neg_one :
     preBlochInvSymbol (-1 : A) = 2 • preBlochSymbol (-1 : A) := by
   have h : (-1 : A)⁻¹ʳ = -1 := by simpa using Ring.inverse_unit (-1 : Aˣ)
   rw [preBlochInvSymbol, h, two_nsmul]
 
-/-- For an admissible pair `(x, y)`, `⟨y/x⟩ = ⟨y⟩ - ⟨x⟩`. -/
+/-- For an admissible pair $`(x, y)`, $`\langle y/x\rangle = \langle y\rangle - \langle x\rangle`.
+-/
 theorem preBlochInvSymbol_mul_ringInverse {x y : A} (h : IsFiveTermAdmissible x y) :
     preBlochInvSymbol (y * x⁻¹ʳ) = preBlochInvSymbol y - preBlochInvSymbol x := by
   -- Add the five-term relations at `(x, y)` and at `(x⁻¹, y⁻¹)`; the fourth and fifth arguments
@@ -151,7 +165,8 @@ theorem preBlochInvSymbol_mul_ringInverse {x y : A} (h : IsFiveTermAdmissible x 
     Ring.inverse_inverse hx]
   linear_combination (norm := abel) h₁ + h₂
 
-/-- For an admissible pair `(x, y)`, the inversion symbol `⟨y/x⟩` is killed by two. -/
+/-- For an admissible pair $`(x, y)`, the inversion symbol $`\langle y/x\rangle` is killed by two.
+-/
 theorem two_nsmul_preBlochInvSymbol_mul_ringInverse {x y : A} (h : IsFiveTermAdmissible x y) :
     2 • preBlochInvSymbol (y * x⁻¹ʳ) = 0 := by
   -- By `TauCeti.preBlochInvSymbol_mul_ringInverse` at `(x, y)` and at `(y, x)`, `⟨y/x⟩` and
@@ -164,15 +179,15 @@ theorem two_nsmul_preBlochInvSymbol_mul_ringInverse {x y : A} (h : IsFiveTermAdm
   rw [preBlochInvSymbol_mul_ringInverse h, preBlochInvSymbol_mul_ringInverse h.symm]
   abel
 
-/-- A local homomorphism, for instance a homomorphism of fields, maps every inversion symbol `⟨x⟩`
-to `⟨f x⟩`. -/
+/-- A local homomorphism, for instance a homomorphism of fields, maps every inversion symbol
+$`\langle x\rangle` to $`\langle f x\rangle`. -/
 @[simp]
 theorem preBloch.map_preBlochInvSymbol (f : A →+* B) [IsLocalHom f] (x : A) :
     preBloch.map f (preBlochInvSymbol x) = preBlochInvSymbol (f x) := by
   rw [preBlochInvSymbol, map_add, preBloch.map_preBlochSymbol_of_isLocalHom,
     preBloch.map_preBlochSymbol_of_isLocalHom, map_ringInverse, preBlochInvSymbol]
 
-/-- The inversion symbol `⟨-1⟩` lies in the Bloch group. -/
+/-- The inversion symbol $`\langle-1\rangle` lies in the Bloch group. -/
 theorem preBlochInvSymbol_neg_one_mem_blochGroup :
     preBlochInvSymbol (-1 : A) ∈ blochGroup A := by
   rw [preBlochInvSymbol_neg_one]
@@ -198,7 +213,7 @@ section Field
 
 variable {F K : Type*} [Field F] [Field K]
 
-/-- Over a field, `⟨x⟩ = [x] + [x⁻¹]` with the field inverse. -/
+/-- Over a field, $`\langle x\rangle = [x] + [x^{-1}]` with the field inverse. -/
 theorem preBlochInvSymbol_eq_preBlochSymbol_add_preBlochSymbol_inv (x : F) :
     preBlochInvSymbol x = preBlochSymbol x + preBlochSymbol x⁻¹ := by
   rw [preBlochInvSymbol, Ring.inverse_eq_inv]
@@ -207,13 +222,13 @@ theorem preBlochInvSymbol_eq_preBlochSymbol_add_preBlochSymbol_inv (x : F) :
 theorem preBlochInvSymbol_inv (x : F) : preBlochInvSymbol x⁻¹ = preBlochInvSymbol x := by
   rw [← Ring.inverse_eq_inv, preBlochInvSymbol_ringInverse]
 
-/-- Over a field, the boundary of `⟨u⟩` is `u ∧ (-u)`. -/
+/-- Over a field, the boundary of $`\langle u\rangle` is $`u \land (-u)`. -/
 theorem preBloch.boundary_preBlochInvSymbol (u : Fˣ) :
     preBloch.boundary F (preBlochInvSymbol (u : F)) =
       antisymSquare.mk ℤ _ (ofMul u) (ofMul (-u)) := by
   rw [preBlochInvSymbol, Ring.inverse_unit, boundary_preBlochSymbol_add_preBlochSymbol_inv]
 
-/-- Over a field, `⟨u⟩` lies in the Bloch group exactly when `u ∧ (-u) = 0`. -/
+/-- Over a field, $`\langle u\rangle` lies in the Bloch group exactly when $`u \land (-u) = 0`. -/
 theorem preBlochInvSymbol_mem_blochGroup_iff (u : Fˣ) :
     preBlochInvSymbol (u : F) ∈ blochGroup F ↔
       antisymSquare.mk ℤ (Additive Fˣ) (ofMul u) (ofMul (-u)) = 0 := by
@@ -241,7 +256,7 @@ theorem two_nsmul_preBlochInvSymbol (hF : 4 ≤ ENat.card F) (t : F) :
   simpa [Ring.inverse_eq_inv, mul_assoc, hx0] using two_nsmul_preBlochInvSymbol_mul_ringInverse h
 
 /-- Over a field with at least four elements, the inversion symbol is additive on units:
-`⟨x y⟩ = ⟨x⟩ + ⟨y⟩`. -/
+$`\langle x y\rangle = \langle x\rangle + \langle y\rangle`. -/
 theorem preBlochInvSymbol_mul (hF : 4 ≤ ENat.card F) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
     preBlochInvSymbol (x * y) = preBlochInvSymbol x + preBlochInvSymbol y := by
   rcases eq_or_ne x 1 with rfl | hx1
@@ -266,10 +281,11 @@ theorem preBlochInvSymbol_sq (hF : 4 ≤ ENat.card F) (x : F) : preBlochInvSymbo
   rw [sq, preBlochInvSymbol_mul hF hx hx, ← two_nsmul, two_nsmul_preBlochInvSymbol hF]
 
 variable (F) in
-/-- Over a field `F` with at least four elements, the homomorphism `Additive Fˣ →+ P(F)` sending
-a unit `u` to its inversion symbol `⟨u⟩ = [u] + [u⁻¹]`. Its image is killed by two
-(`TauCeti.two_nsmul_preBlochInvSymbol`) and it vanishes on squares
-(`TauCeti.preBlochInvSymbol_sq`). -/
+/-- Over a field {lean}`F` with at least four elements, the homomorphism from
+$`\operatorname{Additive}(F^{\times})` to $`P(F)` sending a unit $`u` to its inversion symbol
+$`\langle u\rangle = [u] + [u^{-1}]`. Its image is killed by two
+({name}`TauCeti.two_nsmul_preBlochInvSymbol`) and it vanishes on squares
+({name}`TauCeti.preBlochInvSymbol_sq`). -/
 noncomputable def preBlochInvSymbolHom (hF : 4 ≤ ENat.card F) : Additive Fˣ →+ preBloch F :=
   AddMonoidHom.mk' (fun u => preBlochInvSymbol (u.toMul : F)) fun u v => by
     rw [toMul_add, Units.val_mul, preBlochInvSymbol_mul hF u.toMul.ne_zero v.toMul.ne_zero]
@@ -282,16 +298,17 @@ theorem preBlochInvSymbolHom_apply (hF : 4 ≤ ENat.card F) (u : Additive Fˣ) :
 /-! ### The universal torsion class -/
 
 variable (F) in
-/-- The *universal torsion class* `c ∈ P(F)` of a field: the common value of `[x] + [1 - x]` over
-`x ∈ F ∖ {0, 1}` (`TauCeti.blochC_eq`), and zero for `𝔽₂`, where there is no such `x`
-(`TauCeti.blochC_eq_zero_of_forall`). It lies in the Bloch group (`TauCeti.blochC_mem_blochGroup`),
-and `6 • c = 0` when `F` has at least four elements (`TauCeti.six_nsmul_blochC`). -/
+/-- The _universal torsion class_ $`c \in P(F)` of a field: the common value of $`[x] + [1 - x]`
+over $`x \in F \setminus \{0, 1\}` ({forward}`TauCeti.blochC_eq`), and zero for $`\mathbb{F}_2`,
+where there is no such $`x` ({forward}`TauCeti.blochC_eq_zero_of_forall`). It lies in the Bloch
+group ({forward}`TauCeti.blochC_mem_blochGroup`), and $`6 \cdot c = 0` when {lean}`F` has at least
+four elements ({forward}`TauCeti.six_nsmul_blochC`). -/
 noncomputable def blochC : preBloch F := by
   classical
   exact if h : ∃ x : F, x ≠ 0 ∧ x ≠ 1 then
     preBlochSymbol h.choose + preBlochSymbol (1 - h.choose) else 0
 
-/-- The universal torsion class is `[x] + [1 - x]` for every `x ∈ F ∖ {0, 1}`. -/
+/-- The universal torsion class is $`[x] + [1 - x]` for every $`x \in F \setminus \{0, 1\}`. -/
 theorem blochC_eq {x : F} (hx0 : x ≠ 0) (hx1 : x ≠ 1) :
     blochC F = preBlochSymbol x + preBlochSymbol (1 - x) := by
   have h : ∃ x : F, x ≠ 0 ∧ x ≠ 1 := ⟨x, hx0, hx1⟩
@@ -302,11 +319,13 @@ theorem blochC_eq {x : F} (hx0 : x ≠ 0) (hx1 : x ≠ 1) :
   · exact preBlochSymbol_add_preBlochSymbol_one_sub
       (isFiveTermAdmissible_iff_ne.2 ⟨hz0, hz1, hx0, hx1, hzx⟩)
 
-/-- The universal torsion class of `𝔽₂`, a field with no element outside `{0, 1}`, is zero. -/
+/-- The universal torsion class of $`\mathbb{F}_2`, a field with no element outside $`\{0, 1\}`, is
+zero. -/
 theorem blochC_eq_zero_of_forall (h : ∀ x : F, x = 0 ∨ x = 1) : blochC F = 0 := by
   rw [blochC, dite_eq_right_of_eq_false (eq_false fun ⟨x, hx0, hx1⟩ => (h x).elim hx0 hx1)]
 
-/-- The universal torsion class lies in the Bloch group: `∂c = x ∧ (1 - x) + (1 - x) ∧ x = 0`. -/
+/-- The universal torsion class lies in the Bloch group:
+$`\partial c = x \land (1 - x) + (1 - x) \land x = 0`. -/
 theorem blochC_mem_blochGroup : blochC F ∈ blochGroup F := by
   by_cases h : ∀ x : F, x = 0 ∨ x = 1
   · rw [blochC_eq_zero_of_forall h]
@@ -317,7 +336,7 @@ theorem blochC_mem_blochGroup : blochC F ∈ blochGroup F := by
     exact preBlochSymbol_add_preBlochSymbol_one_sub_mem_blochGroup _
 
 /-- A homomorphism of fields maps the universal torsion class to the universal torsion class,
-provided the source has an element outside `{0, 1}`. -/
+provided the source has an element outside $`\{0, 1\}`. -/
 theorem preBloch.map_blochC (f : F →+* K) (hF : 3 ≤ ENat.card F) :
     preBloch.map f (blochC F) = blochC K := by
   obtain ⟨x, hx⟩ := ENat.exists_ne_ne_of_three_le hF 0 1
@@ -326,7 +345,7 @@ theorem preBloch.map_blochC (f : F →+* K) (hF : 3 ≤ ENat.card F) :
     preBloch.map_preBlochSymbol_of_isLocalHom, map_sub, map_one,
     blochC_eq ((map_ne_zero f).2 hx.1) hfx1]
 
-/-- Over a field with at least four elements, `3 • c = ⟨-1⟩`. -/
+/-- Over a field with at least four elements, $`3 \cdot c = \langle-1\rangle`. -/
 theorem three_nsmul_blochC (hF : 4 ≤ ENat.card F) :
     3 • blochC F = preBlochInvSymbol (-1 : F) := by
   -- Summing `c = [z] + [1 - z]` over `z = x, x⁻¹, (1 - x)⁻¹` gives
@@ -360,7 +379,7 @@ theorem six_nsmul_blochC (hF : 4 ≤ ENat.card F) : 6 • blochC F = 0 := by
   rw [show (6 : ℕ) = 3 * 2 by norm_num, mul_nsmul, three_nsmul_blochC hF,
     two_nsmul_preBlochInvSymbol hF]
 
-/-- Over a field in which `-1` is a square, `3 • c = 0`. -/
+/-- Over a field in which $`-1` is a square, $`3 \cdot c = 0`. -/
 theorem three_nsmul_blochC_of_sq_eq_neg_one {i : F} (hi : i ^ 2 = -1) : 3 • blochC F = 0 := by
   by_cases h : ∀ x : F, x = 0 ∨ x = 1
   · rw [blochC_eq_zero_of_forall h, smul_zero]
@@ -369,25 +388,25 @@ theorem three_nsmul_blochC_of_sq_eq_neg_one {i : F} (hi : i ^ 2 = -1) : 3 • bl
     have hF := four_le_enatCard_of_sq_eq_neg_one hi hx0 hx1
     rw [three_nsmul_blochC hF, ← hi, preBlochInvSymbol_sq hF]
 
-/-- Over a field of characteristic two, `3 • c = 0`. -/
+/-- Over a field of characteristic two, $`3 \cdot c = 0`. -/
 theorem three_nsmul_blochC_of_charTwo [CharP F 2] : 3 • blochC F = 0 :=
   three_nsmul_blochC_of_sq_eq_neg_one (i := 1) (by rw [one_pow, CharTwo.neg_eq])
 
-/-- If `ζ` is a root of `t² - t + 1`, then `1 - ζ = ζ⁻¹`, so the universal torsion class is the
-inversion symbol `c = ⟨ζ⟩`. -/
+/-- If {lean}`ζ` is a root of $`t^2 - t + 1`, then $`1 - \zeta = \zeta^{-1}`, so the universal
+torsion class is the inversion symbol $`c = \langle\zeta\rangle`. -/
 theorem blochC_eq_preBlochInvSymbol {ζ : F} (hζ : ζ ^ 2 - ζ + 1 = 0) :
     blochC F = preBlochInvSymbol ζ := by
   obtain ⟨hζ0, hζ1⟩ := ne_zero_and_ne_one_of_sq_sub_add_one hζ
   have hinv : ζ⁻¹ = 1 - ζ := inv_eq_of_mul_eq_one_right (by linear_combination -hζ)
   rw [blochC_eq hζ0 hζ1, preBlochInvSymbol_eq_preBlochSymbol_add_preBlochSymbol_inv, hinv]
 
-/-- Over a field with at least four elements containing a root of `t² - t + 1`, the universal
+/-- Over a field with at least four elements containing a root of $`t^2 - t + 1`, the universal
 torsion class is killed by two. -/
 theorem two_nsmul_blochC_of_sq_sub_add_one (hF : 4 ≤ ENat.card F) {ζ : F}
     (hζ : ζ ^ 2 - ζ + 1 = 0) : 2 • blochC F = 0 := by
   rw [blochC_eq_preBlochInvSymbol hζ, two_nsmul_preBlochInvSymbol hF]
 
-/-- Over a field containing both a square root of `-1` and a root of `t² - t + 1`, the universal
+/-- Over a field containing both a square root of $`-1` and a root of $`t^2 - t + 1`, the universal
 torsion class vanishes. -/
 theorem blochC_eq_zero_of_sq_eq_neg_one_of_sq_sub_add_one {i ζ : F} (hi : i ^ 2 = -1)
     (hζ : ζ ^ 2 - ζ + 1 = 0) : blochC F = 0 := by

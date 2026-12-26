@@ -7,40 +7,44 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Different
 public import Mathlib.RingTheory.DedekindDomain.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The different ideal
 
 This file supplies general lemmas about trace-dual fractional ideals. The coercion result connects
 the fractional-ideal and submodule trace duals, allowing submodule results such as localization to
-be transferred to fractional ideals. The elementwise descriptions of the trace dual of `S` and of
+be transferred to fractional ideals. The elementwise descriptions of the trace dual of $`S` and of
 the different ideal, each as the inverse of the other, are what read the different off valuations
 and transport it along automorphisms and compatible ring equivalences. The different of the identity
 extension is the unit ideal, which is used to compute the relative discriminant of the identity
-extension. The trace criterion `TauCeti.dvd_differentIdeal_iff_forall_intTrace_mem` decides when an
-`I * Q = p · B` divides the different ideal of an extension of Dedekind domains; as the integral
-trace is nonzero for separable fraction fields (`TauCeti.intTrace_ne_zero`), it is surjective when
-the different ideal is the unit ideal (`TauCeti.intTrace_surjective_of_differentIdeal_eq_top`).
-The codifferent, the inverse of the different as a fractional ideal of `L`, is elementwise the
-trace dual of `S` (`TauCeti.mem_inv_coeIdeal_differentIdeal_iff`). The automorphisms of `L / K`
-preserve the different and the codifferent as fractional ideals of `L`.
-The multiplicity lemmas express divisibility by powers of an ideal and Dedekind's universal
-`e - 1` bound as bounds on the different exponent.
-For finite separable fraction-field extensions, the different is nonzero. When it is principal,
-membership in the trace dual is tested by multiplication by a generator, and division by that
-generator identifies `S` with its trace dual. This equivalence feeds the length computation of
-the complementary-module quotient. Whenever compatible ring homomorphisms `S →+* S'` and
-`L →+* L'` transport the submodule trace dual of `S / R` to a generating set of that of `S' / R'`,
-extending the fractional-ideal trace dual and the different ideal along `S →+* S'` yields those of
-`S' / R'`. Finally, `FractionalIdeal.dualEquiv` packages `FractionalIdeal.dual` as an involutive
-permutation of the invertible fractional ideals,
-`FractionalIdeal.coe_mk0_dual_one_mul_inv` writes the trace dual of `I` as `𝔇⁻¹ I⁻¹` with
-`𝔇⁻¹ = Units.mk0 (dual R K 1) _`,
-`FractionalIdeal.trace_mem_range_of_mem_dual_one` records that an element of the trace dual of one
-has its trace in the base ring, `FractionalIdeal.mul_mem_dual_of_mem_dual_mul` that an element of
-`I` multiplies the trace dual of `I * J` into that of `J`, and
-`FractionalIdeal.count_dual_one_eq_neg_count_differentIdeal` that the `v`-adic order of the
-inverse different is minus that of the different.
+extension. The trace criterion {forward}`TauCeti.dvd_differentIdeal_iff_forall_intTrace_mem` decides
+when an $`I \cdot Q = p \cdot B` divides the different ideal of an extension of Dedekind domains; as
+the integral trace is nonzero for separable fraction fields ({forward}`TauCeti.intTrace_ne_zero`),
+it is surjective when the different ideal is the unit ideal
+({forward}`TauCeti.intTrace_surjective_of_differentIdeal_eq_top`). The codifferent, the inverse of
+the different as a fractional ideal of $`L`, is elementwise the trace dual of $`S`
+({forward}`TauCeti.mem_inv_coeIdeal_differentIdeal_iff`). The automorphisms of $`L / K` preserve the
+different and the codifferent as fractional ideals of $`L`. The multiplicity lemmas express
+divisibility by powers of an ideal and Dedekind's universal $`e - 1` bound as bounds on the
+different exponent. For finite separable fraction-field extensions, the different is nonzero. When
+it is principal, membership in the trace dual is tested by multiplication by a generator, and
+division by that generator identifies $`S` with its trace dual. This equivalence feeds the length
+computation of the complementary-module quotient. Whenever compatible ring homomorphisms $`S \to S'`
+and $`L \to L'` transport the submodule trace dual of $`S / R` to a generating set of that of
+$`S' / R'`, extending the fractional-ideal trace dual and the different ideal along $`S \to S'`
+yields those of $`S' / R'`. Finally, {forward}`FractionalIdeal.dualEquiv` packages
+{name}`FractionalIdeal.dual` as an involutive permutation of the invertible fractional ideals,
+{forward}`FractionalIdeal.coe_mk0_dual_one_mul_inv` writes the trace dual of $`I` as
+$`\mathfrak{D}^{-1} I^{-1}` with $`\mathfrak{D}^{-1}` the unit {name}`Units.mk0` of
+{name}`FractionalIdeal.dual` $`(R, K, 1)`,
+{forward}`FractionalIdeal.trace_mem_range_of_mem_dual_one` records that an element of the trace dual
+of one has its trace in the base ring, {forward}`FractionalIdeal.mul_mem_dual_of_mem_dual_mul` that
+an element of $`I` multiplies the trace dual of $`I \cdot J` into that of $`J`, and
+{forward}`FractionalIdeal.count_dual_one_eq_neg_count_differentIdeal` that the $`v`-adic order of
+the inverse different is minus that of the different.
 -/
 
 public section
@@ -59,17 +63,17 @@ variable (A : Type*) {B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable [IsDedekindDomain A] [IsDedekindDomain B] [Module.IsTorsionFree A B] [Module.Finite A B]
 variable [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
 
-/-- The characteristic property of the multiplicity of a proper ideal `P` of `B` in the different
-ideal, such as the different exponent at a prime: `P ^ n` divides the different ideal exactly when
-`n` is at most that multiplicity. -/
+/-- The characteristic property of the multiplicity of a proper ideal {lean}`P` of {lean}`B` in the
+different ideal, such as the different exponent at a prime: $`P^n` divides the different ideal
+exactly when {lean}`n` is at most that multiplicity. -/
 theorem pow_dvd_differentIdeal_iff_le_multiplicity {P : Ideal B} (hP : P ≠ ⊤) {n : ℕ} :
     P ^ n ∣ differentIdeal A B ↔ n ≤ multiplicity P (differentIdeal A B) :=
   (FiniteMultiplicity.of_not_isUnit (mt Ideal.isUnit_iff.mp hP)
     differentIdeal_ne_bot).pow_dvd_iff_le_multiplicity
 
-/-- **Dedekind's different theorem, first part, as a bound on the exponent**: the multiplicity of
-a prime `P` of `B` in the different ideal is at least `e - 1`, where `e` is the ramification index
-of `P` over `A`. -/
+/-- *Dedekind's different theorem, first part, as a bound on the exponent*: the multiplicity of a
+prime {lean}`P` of {lean}`B` in the different ideal is at least $`e - 1`, where $`e` is the
+ramification index of {lean}`P` over {lean}`A`. -/
 theorem ramificationIdx_sub_one_le_multiplicity_differentIdeal (P : Ideal B) [P.IsPrime] :
     P.ramificationIdx A - 1 ≤ multiplicity P (differentIdeal A B) := by
   by_cases hp : P.under A = ⊥
@@ -106,9 +110,9 @@ theorem coe_dual_one_of_isDomain [IsDomain S] :
 end FractionalIdeal
 
 omit [IsFractionRing S L] in
-/-- **The trace dual of `S` is the inverse of the different ideal, elementwise**: an element of
-`L` has integral traces against `S` exactly when it multiplies the different ideal of `S / R`
-into `S`. -/
+/-- *The trace dual of {lean}`S` is the inverse of the different ideal, elementwise*: an element of
+{lean}`L` has integral traces against {lean}`S` exactly when it multiplies the different ideal of
+$`S / R` into {lean}`S`. -/
 theorem mem_traceDual_one_iff_forall_mem_differentIdeal [IsDedekindDomain S]
     [IsTorsionFree R S] {x : L} :
     x ∈ Submodule.traceDual R K (1 : Submodule S L) ↔
@@ -206,9 +210,9 @@ theorem equivTraceDualOfDifferentIdealEqSpan_symm_apply
   exact (div_eq_iff (algebraMap_ne_zero_of_differentIdeal_eq_span (K := K) hδ)).mp h
 
 omit [IsFractionRing S L] in
-/-- **The different ideal is the inverse of the trace dual of `S`, elementwise**: an element of
-`S` lies in the different ideal of `S / R` exactly when it multiplies the trace dual of `S` into
-`S`. -/
+/-- *The different ideal is the inverse of the trace dual of {lean}`S`, elementwise*: an element of
+{lean}`S` lies in the different ideal of $`S / R` exactly when it multiplies the trace dual of
+{lean}`S` into {lean}`S`. -/
 theorem mem_differentIdeal_iff_forall_mem_traceDual [IsDedekindDomain S] [IsTorsionFree R S]
     {y : S} :
     y ∈ differentIdeal R S ↔
@@ -229,8 +233,8 @@ theorem mem_differentIdeal_iff_forall_mem_traceDual [IsDedekindDomain S] [IsTors
 
 omit [IsDomain R] [IsFractionRing R K] [IsFractionRing S L] [IsIntegrallyClosed R]
   [FiniteDimensional K L] [Algebra.IsSeparable K L] in
-/-- **The trace dual of `S` is stable under the automorphisms of `L / K`**: an automorphism maps
-`S` onto itself and preserves the trace of `L / K`. -/
+/-- *The trace dual of {lean}`S` is stable under the automorphisms of $`L / K`*: an automorphism
+maps {lean}`S` onto itself and preserves the trace of $`L / K`. -/
 @[simp]
 theorem apply_mem_traceDual_one_iff {σ : Gal(L/K)} {x : L} :
     σ x ∈ Submodule.traceDual R K (1 : Submodule S L) ↔
@@ -247,8 +251,8 @@ theorem apply_mem_traceDual_one_iff {σ : Gal(L/K)} {x : L} :
   exact Submodule.mem_traceDual.mp hz _ (Submodule.mem_one.mpr ⟨_, rfl⟩)
 
 omit [IsFractionRing S L] in
-/-- **The different ideal is stable under the automorphisms of `L / K`**, acting on `S` through
-their restrictions `galRestrict`. -/
+/-- *The different ideal is stable under the automorphisms of $`L / K`*, acting on {lean}`S` through
+their restrictions {name}`galRestrict`. -/
 @[simp]
 theorem galRestrict_apply_mem_differentIdeal_iff [IsDedekindDomain S] [IsTorsionFree R S]
     {σ : Gal(L/K)} {y : S} :
@@ -267,8 +271,8 @@ theorem galRestrict_apply_mem_differentIdeal_iff [IsDedekindDomain S] [IsTorsion
     algebraMap_galRestrict_apply]
 
 omit [IsFractionRing S L] in
-/-- An automorphism of `L / K` preserves the different ideal of `S / R`, viewed as a fractional
-ideal of `L`. -/
+/-- An automorphism of $`L / K` preserves the different ideal of $`S / R`, viewed as a fractional
+ideal of {lean}`L`. -/
 theorem _root_.AlgEquiv.apply_mem_coeIdeal_differentIdeal_iff [IsDedekindDomain S]
     [IsTorsionFree R S] (σ : Gal(L/K)) {x : L} :
     σ x ∈ (differentIdeal R S : FractionalIdeal S⁰ L) ↔
@@ -281,16 +285,17 @@ theorem _root_.AlgEquiv.apply_mem_coeIdeal_differentIdeal_iff [IsDedekindDomain 
   exact (FractionalIdeal.mem_coeIdeal _).mpr ⟨galRestrict R K L S τ r,
     galRestrict_apply_mem_differentIdeal_iff.mpr hr, algebraMap_galRestrict_apply R τ r⟩
 
-/-- **The codifferent is the trace dual of `S`**: an element of `L` lies in the inverse of the
-different ideal, as a fractional ideal of `L`, exactly when it lies in the trace dual of `S`. -/
+/-- *The codifferent is the trace dual of {lean}`S`*: an element of {lean}`L` lies in the inverse of
+the different ideal, as a fractional ideal of {lean}`L`, exactly when it lies in the trace dual of
+{lean}`S`. -/
 theorem mem_inv_coeIdeal_differentIdeal_iff [IsDedekindDomain S] [IsTorsionFree R S] {x : L} :
     x ∈ (differentIdeal R S : FractionalIdeal S⁰ L)⁻¹ ↔
       x ∈ Submodule.traceDual R K (1 : Submodule S L) := by
   rw [coeIdeal_differentIdeal R K L S, inv_inv, ← FractionalIdeal.mem_coeToSubmodule,
     FractionalIdeal.coeToSubmodule_dual_one]
 
-/-- An automorphism of `L / K` preserves the codifferent of `S / R`, the inverse of the different
-ideal as a fractional ideal of `L`. -/
+/-- An automorphism of $`L / K` preserves the codifferent of $`S / R`, the inverse of the different
+ideal as a fractional ideal of {lean}`L`. -/
 theorem _root_.AlgEquiv.apply_mem_inv_coeIdeal_differentIdeal_iff [IsDedekindDomain S]
     [IsTorsionFree R S] (σ : Gal(L/K)) {x : L} :
     σ x ∈ (differentIdeal R S : FractionalIdeal S⁰ L)⁻¹ ↔
@@ -308,10 +313,12 @@ variable [IsDomain R'] [IsFractionRing R' K'] [IsFractionRing S' L']
 variable [IsIntegrallyClosed R'] [IsIntegralClosure S' R' L']
 variable [FiniteDimensional K' L'] [Algebra.IsSeparable K' L']
 
-/-- **Fractional-ideal trace duals commute with base change** whenever the submodule trace duals
-do: if compatible ring homomorphisms `f : S →+* S'` and `g : L →+* L'` carry the trace dual of
-`S` over `R` to a generating set of the trace dual of `S'` over `R'`, then extending
-`FractionalIdeal.dual R K 1` along `f` yields `FractionalIdeal.dual R' K' 1`. -/
+/-- *Fractional-ideal trace duals commute with base change* whenever the submodule trace duals do:
+if compatible ring homomorphisms {lean}`f : S →+* S'` and {lean}`g : L →+* L'` carry the trace dual
+of {lean}`S` over {lean}`R` to a generating set of the trace dual of {lean}`S'` over {lean}`R'`,
+then extending {lean}`FractionalIdeal.dual R K (1 : FractionalIdeal S⁰ L)` along {lean}`f` yields
+{lean}`FractionalIdeal.dual R' K' (1 : FractionalIdeal S'⁰ L')`.
+-/
 theorem _root_.RingHom.extended_dual_one_eq_dual_one_of_span_traceDual_one
     [IsDomain S] [IsDomain S']
     {f : S →+* S'} {hf : S⁰ ≤ Submonoid.comap f S'⁰} (g : L →+* L')
@@ -332,9 +339,10 @@ theorem _root_.RingHom.extended_dual_one_eq_dual_one_of_span_traceDual_one
     hmap, hdual, FractionalIdeal.coe_dual_one_of_isDomain]
   exact hspan
 
-/-- **Different ideals commute with base change** whenever the fractional-ideal trace duals do:
-if extending `FractionalIdeal.dual R K 1` along `f : S →+* S'` yields
-`FractionalIdeal.dual R' K' 1`, then `(differentIdeal R S).map f = differentIdeal R' S'`. -/
+/-- *Different ideals commute with base change* whenever the fractional-ideal trace duals do: if
+extending {lean}`FractionalIdeal.dual R K (1 : FractionalIdeal S⁰ L)` along {lean}`f : S →+* S'`
+yields {lean}`FractionalIdeal.dual R' K' (1 : FractionalIdeal S'⁰ L')`, then
+{lean}`(differentIdeal R S).map f = differentIdeal R' S'`. -/
 theorem map_differentIdeal_eq_differentIdeal_of_extended_dual_one
     [IsDedekindDomain S] [IsDedekindDomain S'] [IsTorsionFree R S] [IsTorsionFree R' S']
     {f : S →+* S'} {hf : S⁰ ≤ Submonoid.comap f S'⁰}
@@ -357,14 +365,14 @@ attribute [local instance] FractionRing.liftAlgebra FractionRing.isScalarTower_l
 variable (A : Type*) {B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable [IsDedekindDomain A] [IsDedekindDomain B] [Module.IsTorsionFree A B] [Module.Finite A B]
 
-/-- **The trace criterion for divisibility of the different ideal.** If `I * Q = p · B` for a
-nonzero ideal `p` of `A`, then `I` divides `differentIdeal A B` exactly when the integral trace
-carries the complement `Q` into `p`.
+/-- *The trace criterion for divisibility of the different ideal.* If $`I \cdot Q = p \cdot B` for a
+nonzero ideal {lean}`p` of {lean}`A`, then {lean}`I` divides {lean}`differentIdeal A B` exactly when
+the integral trace carries the complement {lean}`Q` into {lean}`p`.
 
-This upgrades Mathlib's one-way `not_dvd_differentIdeal_of_intTrace_notMem` to an equivalence.
+This upgrades Mathlib's one-way {name}`not_dvd_differentIdeal_of_intTrace_notMem` to an equivalence.
 The converse direction adapts the argument that Mathlib runs inline in
-`pow_sub_one_dvd_differentIdeal_aux` and `dvd_differentIdeal_of_not_isSeparable`
-(`Mathlib/RingTheory/DedekindDomain/Different.lean`, Andrew Yang). -/
+{name}`pow_sub_one_dvd_differentIdeal_aux` and {name}`dvd_differentIdeal_of_not_isSeparable`
+({module}`Mathlib.RingTheory.DedekindDomain.Different`, Andrew Yang). -/
 theorem dvd_differentIdeal_iff_forall_intTrace_mem
     [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
     {p : Ideal A} (hp : p ≠ ⊥) (I Q : Ideal B) (hIQ : I * Q = Ideal.map (algebraMap A B) p) :
@@ -402,8 +410,8 @@ theorem dvd_differentIdeal_iff_forall_intTrace_mem
   rwa [mul_comm, ← smul_eq_mul, ← map_smul, Algebra.smul_def, mul_comm,
     ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply A B L, ← hz']
 
-/-- **The integral trace is nonzero.** For an extension `B / A` of Dedekind domains with separable
-fraction fields, the integral trace `B → A` is nonzero. -/
+/-- *The integral trace is nonzero.* For an extension $`B / A` of Dedekind domains with separable
+fraction fields, the integral trace $`B \to A` is nonzero. -/
 theorem intTrace_ne_zero [Algebra.IsSeparable (FractionRing A) (FractionRing B)] :
     Algebra.intTrace A B ≠ 0 := by
   let K := FractionRing A
@@ -428,9 +436,9 @@ theorem intTrace_ne_zero [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
     map_eq_zero_iff _ (IsFractionRing.injective A K)] at htr
   exact nonZeroDivisors.ne_zero ha htr
 
-/-- **Trivial different, surjective trace.** For an extension `B / A` of Dedekind domains with
-separable fraction fields, if the different ideal `differentIdeal A B` is the unit ideal, then the
-integral trace `B → A` is surjective. -/
+/-- *Trivial different, surjective trace.* For an extension $`B / A` of Dedekind domains with
+separable fraction fields, if the different ideal {lean}`differentIdeal A B` is the unit ideal, then
+the integral trace $`B \to A` is surjective. -/
 theorem intTrace_surjective_of_differentIdeal_eq_top
     [Algebra.IsSeparable (FractionRing A) (FractionRing B)] (h : differentIdeal A B = ⊤) :
     Function.Surjective (Algebra.intTrace A B) := by
@@ -480,8 +488,8 @@ variable {A₁ K₁ B₁ L₁ A₂ K₂ B₂ L₂ : Type*}
   (hKL : (algebraMap K₂ L₂).comp eK.toRingHom = eL.toRingHom.comp (algebraMap K₁ L₁))
 
 include eA eK eB hAK hBL hKL in
-/-- **Compatible ring equivalences of integral towers transport membership in the complementary
-module.** -/
+/-- *Compatible ring equivalences of integral towers transport membership in the complementary
+module.* -/
 theorem mem_traceDual_one_iff_of_equiv (z : L₁) :
     z ∈ Submodule.traceDual A₁ K₁ (1 : Submodule B₁ L₁) ↔
       eL z ∈ Submodule.traceDual A₂ K₂ (1 : Submodule B₂ L₂) := by
@@ -505,8 +513,8 @@ variable [IsDomain A₁] [IsIntegrallyClosed A₁] [IsDedekindDomain B₁] [IsFr
   [Algebra.IsSeparable K₂ L₂]
 
 include eA eK eL hAK hBL hKL in
-/-- **Compatible ring equivalences of integral closures transport membership in the different
-ideal.** -/
+/-- *Compatible ring equivalences of integral closures transport membership in the different
+ideal.* -/
 theorem mem_differentIdeal_iff_of_equiv (y : B₁) :
     y ∈ differentIdeal A₁ B₁ ↔ eB y ∈ differentIdeal A₂ B₂ := by
   rw [TauCeti.mem_differentIdeal_iff_forall_mem_traceDual (K := K₁) (L := L₁),
@@ -523,7 +531,7 @@ theorem mem_differentIdeal_iff_of_equiv (y : B₁) :
       map_mul, hBL])⟩
 
 include eA eK eL hAK hBL hKL in
-/-- **Compatible ring equivalences of integral closures transport the different ideal.** -/
+/-- *Compatible ring equivalences of integral closures transport the different ideal.* -/
 theorem map_differentIdeal_of_equiv :
     (differentIdeal A₁ B₁).map (eB : B₁ →+* B₂) = differentIdeal A₂ B₂ := by
   ext y
@@ -550,9 +558,9 @@ theorem trace_mem_range_of_mem_dual_one {x : L} (hx : x ∈ dual R K (1 : Fracti
   simpa using (mem_dual one_ne_zero).1 hx 1 (one_mem_one _)
 
 variable {R K} in
-/-- Multiplication by an element of `I` maps the trace dual of `I * J` into the trace dual of
-`J`: if `a ∈ I` and `x` has integral traces against `I * J`, then `a x` has integral traces
-against `J`, since `a J ⊆ I * J`. -/
+/-- Multiplication by an element of {lean}`I` maps the trace dual of $`I \cdot J` into the trace
+dual of {lean}`J`: if $`a \in I` and {lean}`x` has integral traces against $`I \cdot J`, then
+{lean}`a * x` has integral traces against {lean}`J`, since $`a(J) \subseteq I \cdot J`. -/
 theorem mul_mem_dual_of_mem_dual_mul {I J : FractionalIdeal S⁰ L} {a x : L} (ha : a ∈ I)
     (hx : x ∈ dual R K (I * J)) : a * x ∈ dual R K J := by
   by_cases hIJ : I * J = 0
@@ -565,8 +573,8 @@ theorem mul_mem_dual_of_mem_dual_mul {I J : FractionalIdeal S⁰ L} {a x : L} (h
   rw [Algebra.traceForm_apply, mul_comm a, mul_assoc]
   exact (mem_dual hIJ).1 hx _ (mul_mem_mul ha hb)
 
-/-- The `v`-adic order of the trace dual of one (the inverse different) is minus the `v`-adic order
-of the different ideal. -/
+/-- The {lean}`v`-adic order of the trace dual of one (the inverse different) is minus the
+{lean}`v`-adic order of the different ideal. -/
 theorem count_dual_one_eq_neg_count_differentIdeal [IsTorsionFree R S]
     (v : IsDedekindDomain.HeightOneSpectrum S) :
     count L v (dual R K (1 : FractionalIdeal S⁰ L)) =
@@ -576,68 +584,73 @@ theorem count_dual_one_eq_neg_count_differentIdeal [IsTorsionFree R S]
 section DualEquiv
 
 /-- In a finite separable extension of fraction fields of Dedekind domains, the trace dual
-`FractionalIdeal.dual` restricts to an involutive permutation of `(FractionalIdeal S⁰ L)ˣ`. -/
+{name}`FractionalIdeal.dual` restricts to an involutive permutation of
+{lean}`(FractionalIdeal S⁰ L)ˣ`. -/
 noncomputable def dualEquiv : Equiv.Perm (FractionalIdeal S⁰ L)ˣ where
   toFun I := Units.mk0 (dual R K (I : FractionalIdeal S⁰ L)) (dual_ne_zero R K I.ne_zero)
   invFun I := Units.mk0 (dual R K (I : FractionalIdeal S⁰ L)) (dual_ne_zero R K I.ne_zero)
   left_inv I := Units.ext (dual_dual R K (I : FractionalIdeal S⁰ L))
   right_inv I := Units.ext (dual_dual R K (I : FractionalIdeal S⁰ L))
 
-/-- Coercion of `FractionalIdeal.dualEquiv` to `FractionalIdeal S⁰ L` is `FractionalIdeal.dual`. -/
+/-- Coercion of {name}`FractionalIdeal.dualEquiv` to {lean}`FractionalIdeal S⁰ L` is
+{name}`FractionalIdeal.dual`. -/
 @[simp]
 theorem coe_dualEquiv (I : (FractionalIdeal S⁰ L)ˣ) :
     ((dualEquiv R K I : (FractionalIdeal S⁰ L)ˣ) : FractionalIdeal S⁰ L) =
       dual R K (I : FractionalIdeal S⁰ L) :=
   (rfl)
 
-/-- `FractionalIdeal.dualEquiv` is its own inverse. -/
+/-- {name}`FractionalIdeal.dualEquiv` is its own inverse. -/
 @[simp]
 theorem dualEquiv_symm :
     (dualEquiv R K : Equiv.Perm (FractionalIdeal S⁰ L)ˣ).symm = dualEquiv R K :=
   (rfl)
 
-/-- Applying `FractionalIdeal.dualEquiv` twice is the identity. -/
+/-- Applying {name}`FractionalIdeal.dualEquiv` twice is the identity. -/
 @[simp]
 theorem dualEquiv_dualEquiv (I : (FractionalIdeal S⁰ L)ˣ) :
     dualEquiv R K (dualEquiv R K I) = I :=
   (dualEquiv R K).symm_apply_apply I
 
-/-- The trace dual of an invertible fractional ideal `I` is the inverse different `dualEquiv R K 1`
-times `I⁻¹`. -/
+/-- The trace dual of an invertible fractional ideal {lean}`I` is the inverse different
+{lean}`dualEquiv R K (1 : (FractionalIdeal S⁰ L)ˣ)` times $`I^{-1}`. -/
 theorem dualEquiv_eq_mul_inv (I : (FractionalIdeal S⁰ L)ˣ) :
     dualEquiv R K I = dualEquiv R K 1 * I⁻¹ :=
   Units.ext <| by
     rw [Units.val_mul, coe_dualEquiv, coe_dualEquiv, Units.val_one, Units.val_inv_eq_inv_val,
       dual_eq_mul_inv]
 
-/-- The trace dual of an invertible fractional ideal `I` is `𝔇⁻¹ I⁻¹`, with the inverse different
-`𝔇⁻¹ = dual R K 1` written as the unit `Units.mk0 (dual R K 1) _`. This is
-`FractionalIdeal.dualEquiv_eq_mul_inv` read in `FractionalIdeal S⁰ L`, in the form that applies
-outside this file, where `dualEquiv` does not unfold to `Units.mk0`. -/
+/-- The trace dual of an invertible fractional ideal {lean}`I` is $`\mathfrak{D}^{-1} I^{-1}`, with
+the inverse different $`\mathfrak{D}^{-1} = \operatorname{dual}(R, K, 1)` written as the unit
+{name}`Units.mk0` of {lean}`dual R K (1 : FractionalIdeal S⁰ L)`. This is
+{name}`FractionalIdeal.dualEquiv_eq_mul_inv` read in
+{lean}`FractionalIdeal S⁰ L`, in the form that applies outside this file, where {name}`dualEquiv`
+does not unfold to {name}`Units.mk0`. -/
 theorem coe_mk0_dual_one_mul_inv (I : (FractionalIdeal S⁰ L)ˣ) :
     ((Units.mk0 (dual R K (1 : FractionalIdeal S⁰ L)) (dual_ne_zero R K one_ne_zero) * I⁻¹ :
         (FractionalIdeal S⁰ L)ˣ) : FractionalIdeal S⁰ L) =
       dual R K (I : FractionalIdeal S⁰ L) := by
   rw [Units.val_mul, Units.val_mk0, Units.val_inv_eq_inv_val, ← dual_eq_mul_inv]
 
-/-- The trace dual of `I⁻¹` is the inverse different `dualEquiv R K 1` times `I`. -/
+/-- The trace dual of $`I^{-1}` is the inverse different
+{lean}`dualEquiv R K (1 : (FractionalIdeal S⁰ L)ˣ)` times {lean}`I`. -/
 theorem dualEquiv_inv (I : (FractionalIdeal S⁰ L)ˣ) :
     dualEquiv R K I⁻¹ = dualEquiv R K 1 * I := by
   rw [dualEquiv_eq_mul_inv, inv_inv]
 
-/-- Multiplying `dualEquiv R K I` on the right by `I` yields the inverse different
-`dualEquiv R K 1`. -/
+/-- Multiplying {lean}`dualEquiv R K I` on the right by {lean}`I` yields the inverse different
+{lean}`dualEquiv R K (1 : (FractionalIdeal S⁰ L)ˣ)`. -/
 theorem dualEquiv_mul_self (I : (FractionalIdeal S⁰ L)ˣ) :
     dualEquiv R K I * I = dualEquiv R K 1 := by
   rw [dualEquiv_eq_mul_inv, mul_assoc, inv_mul_cancel, mul_one]
 
-/-- Multiplying `I` on the right by `dualEquiv R K I` yields the inverse different
-`dualEquiv R K 1`. -/
+/-- Multiplying {lean}`I` on the right by {lean}`dualEquiv R K I` yields the inverse different
+{lean}`dualEquiv R K (1 : (FractionalIdeal S⁰ L)ˣ)`. -/
 theorem self_mul_dualEquiv (I : (FractionalIdeal S⁰ L)ˣ) :
     I * dualEquiv R K I = dualEquiv R K 1 := by
   rw [mul_comm, dualEquiv_mul_self]
 
-/-- The quotient of the trace duals of `J` and `I` is `I / J`. -/
+/-- The quotient of the trace duals of {lean}`J` and {lean}`I` is $`I / J`. -/
 @[simp]
 theorem dualEquiv_div_dualEquiv (J I : (FractionalIdeal S⁰ L)ˣ) :
     dualEquiv R K J / dualEquiv R K I = I / J := by

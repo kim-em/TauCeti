@@ -7,19 +7,22 @@ module
 
 public import Mathlib.RingTheory.Bezout
 public import TauCeti.RingTheory.Coherent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bézout domains are coherent
 
-In a Bézout domain every finitely generated ideal is principal, and a principal ideal `(a)` of a
-domain is either zero or free of rank one, through `r ↦ r * a`. So every finitely generated ideal
-is finitely presented: a Bézout domain is a coherent ring. Valuation rings are Bézout domains, so
-this covers the ring of integers `O_C` of a nonarchimedean field and its tilt `O_C♭`, which are not
-noetherian when the valuation is not discrete.
+In a Bézout domain every finitely generated ideal is principal, and a principal ideal $`(a)` of a
+domain is either zero or free of rank one, through $`r \mapsto r \cdot a`. So every finitely
+generated ideal is finitely presented: a Bézout domain is a coherent ring. Valuation rings are
+Bézout domains, so this covers the ring of integers $`O_C` of a nonarchimedean field and its tilt
+$`O_{C^\flat}`, which are not noetherian when the valuation is not discrete.
 
 ## Main results
 
-* `IsBezout.isCoherentRing`: a Bézout domain is a coherent ring.
+* {forward}`IsBezout.isCoherentRing`: a Bézout domain is a coherent ring.
 
 ## References
 
@@ -28,7 +31,7 @@ noetherian when the valuation is not discrete.
 
 public section
 
-/-- **A Bézout domain is coherent**: its finitely generated ideals are principal, hence zero or
+/-- *A Bézout domain is coherent*: its finitely generated ideals are principal, hence zero or
 free of rank one. In particular every valuation ring is a coherent ring. -/
 instance (priority := 100) IsBezout.isCoherentRing {R : Type*} [CommRing R] [IsDomain R]
     [IsBezout R] : TauCeti.IsCoherentRing R := by

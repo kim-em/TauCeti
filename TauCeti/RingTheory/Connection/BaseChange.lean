@@ -8,19 +8,24 @@ module
 public import TauCeti.RingTheory.Connection.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Base change of module connections
 
-Let `A → B` be an algebra with derivations `d : A → Ω` and `d' : B → Ω'`. To pull a connection
-back to `B ⊗[A] M`, one needs a map of one-forms `B ⊗[A] Ω → Ω'` taking `1 ⊗ d a` to the
-differential of the image of `a`. This makes the product rule on pure tensors balanced over `A`.
-The resulting connection is uniquely determined by its
-values on the sections `1 ⊗ m`. Horizontal maps pull back, and the canonical identifications
-for the identity map and for a tower of algebras are horizontal.
+Let $`A \to B` be an algebra with derivations $`d : A \to \Omega` and $`d' : B \to \Omega'`. To pull
+a connection back to $`B \otimes_{A} M`, one needs a map of one-forms
+$`B \otimes_{A} \Omega \to \Omega'` taking $`1 \otimes d a` to the differential of the image of
+$`a`. This makes the product rule on pure tensors balanced over $`A`. The resulting connection is
+uniquely determined by its values on the sections $`1 \otimes m`. Horizontal maps pull back, and the
+canonical identifications for the identity map and for a tower of algebras are horizontal.
 
-For ordinary Kähler differentials in a commutative square with base map `R → S`, use
-`(KaehlerDifferential.map R S A B).liftBaseChange B` as the map of one-forms.
-Its compatibility is `KaehlerDifferential.map_D` on the generators `1 ⊗ d a`.
+For ordinary Kähler differentials in a commutative square with base map $`R \to S`, use the
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.Lift")}`LinearMap.liftBaseChange`
+to $`B` of {name (scope := "Mathlib.RingTheory.Kaehler.Basic")}`KaehlerDifferential.map`
+as the map of one-forms. Its compatibility is
+{name (scope := "Mathlib.RingTheory.Kaehler.Basic")}`KaehlerDifferential.map_D` on the generators
+$`1 \otimes d a`.
 
 ## References
 
@@ -133,7 +138,7 @@ theorem IsHorizontal.baseChange {N : Type*} [AddCommMonoid N] [Module A N]
   | add x y hx hy => simp [tmul_add, hx, hy]
 
 /-- The pullback of the scalar connection is the scalar connection for the new derivation,
-under the identification `B ⊗[A] A ≃ B`. -/
+under the identification $`B \otimes_{A} A \simeq B`. -/
 theorem isHorizontal_rid :
     (d.moduleConnection.baseChange d' φ hφ).IsHorizontal d'.moduleConnection
       (AlgebraTensorModule.rid A B B).toLinearMap := by

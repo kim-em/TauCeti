@@ -11,33 +11,37 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Topology
 import TauCeti.Topology.Algebra.Nonarchimedean.Lattice
 import TauCeti.Topology.Algebra.Nonarchimedean.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite ideles congruent to one at a place
 
-Let `R` be a Dedekind domain with fraction field `K`. Fix a place `v` with finite residue field and
-`n : ℕ`. The finite ideles whose component at `v` lies in the `n`-th unit group `U(K_v,n)` and whose
-component at every other place `w` lies in `𝒪_wˣ` form an open subgroup of the finite ideles,
-contained in the group `Ôˣ = ∏_w 𝒪_wˣ` of everywhere-integral finite ideles and equal to it in
-depth zero. It is the box of the restricted product with factor `U(K_v,n)` at `v` and `𝒪_wˣ`
-elsewhere.
+Let $`R` be a Dedekind domain with fraction field $`K`. Fix a place $`v` with finite residue field
+and $`n : \mathbb{N}`. The finite ideles whose component at $`v` lies in the $`n`-th unit group
+$`U(K_v,n)` and whose component at every other place $`w` lies in $`\mathcal{O}_w^x` form an open
+subgroup of the finite ideles, contained in the group $`\hat{O}^x = \prod_w \mathcal{O}_w^x` of
+everywhere-integral finite ideles and equal to it in depth zero. It is the box of the restricted
+product with factor $`U(K_v,n)` at $`v` and $`\mathcal{O}_w^x` elsewhere.
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.unitFiltrationBox`: the subgroup of finite ideles in
-  `U(K_v,n)` at `v` and in `𝒪_wˣ` at every other place `w`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.unitFiltrationBox`: the subgroup of finite ideles in
+  $`U(K_v,n)` at $`v` and in $`\mathcal{O}_w^x` at every other place $`w`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.mem_unitFiltrationBox_iff`: its members.
-* `IsDedekindDomain.FiniteAdeleRing.coe_unitFiltrationBox_eq_preimage_box`: it is a box of the
-  restricted product.
-* `IsDedekindDomain.FiniteAdeleRing.unitFiltrationBox_zero`: in depth zero it is `Ôˣ`.
-* `IsDedekindDomain.FiniteAdeleRing.isOpen_unitFiltrationBox` and
-  `IsDedekindDomain.FiniteAdeleRing.isCompact_unitFiltrationBox`: it is open, and compact when the
-  local integer rings are.
-* `IsDedekindDomain.FiniteAdeleRing.instNonarchimedeanGroupUnits`: when every residue field of `R`
-  is finite, `𝔸ᶠ[R, K]ˣ` is a nonarchimedean topological group.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_unitFiltrationBox_iff`: its members.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.coe_unitFiltrationBox_eq_preimage_box`: it is a box of
+  the restricted product.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.unitFiltrationBox_zero`: in depth zero it is
+  $`\hat{O}^x`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.isOpen_unitFiltrationBox` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.isCompact_unitFiltrationBox`: it is open, and compact
+  when the local integer rings are.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.instNonarchimedeanGroupUnits`: when every residue field
+  of $`R` is finite, $`\mathbb{A}^f[R, K]^x` is a nonarchimedean topological group.
 -/
 
 public section
@@ -58,9 +62,9 @@ section Place
 variable (v : HeightOneSpectrum R) [Finite (R ⧸ v.asIdeal)]
 
 variable (K) in
-/-- The box of finite ideles congruent to one modulo `v ^ n` at the place `v`: its factor at `v`
-is the `n`-th unit group `U(K_v,n)`, and its factor at every other place `w` is `𝒪_wˣ`. All the
-factors are subgroups, so the box is a subgroup of the finite ideles. -/
+/-- The box of finite ideles congruent to one modulo $`v^n` at the place {lean}`v`: its factor at
+{lean}`v` is the {lean}`n`-th unit group $`U(K_v,n)`, and its factor at every other place $`w` is
+$`\mathcal{O}_w^x`. All the factors are subgroups, so the box is a subgroup of the finite ideles. -/
 def unitFiltrationBox (n : ℕ) : Subgroup 𝔸ᶠ[R, K]ˣ where
   carrier := {x | unitsContinuousMulEquiv R K x v ∈ unitFiltration (v.adicCompletion K) n ∧
     ∀ w ≠ v, unitsContinuousMulEquiv R K x w ∈
@@ -76,8 +80,8 @@ def unitFiltrationBox (n : ℕ) : Subgroup 𝔸ᶠ[R, K]ˣ where
       fun w hw ↦ by rw [map_inv, RestrictedProduct.inv_apply]; exact inv_mem (hx.2 w hw)⟩
 
 variable {v} in
-/-- A finite idele lies in `unitFiltrationBox K v n` exactly when its component at `v` lies in
-`U(K_v,n)` and its component at every other place `w` lies in `𝒪_wˣ`. -/
+/-- A finite idele lies in {lean}`unitFiltrationBox K v n` exactly when its component at {lean}`v`
+lies in $`U(K_v,n)` and its component at every other place $`w` lies in $`\mathcal{O}_w^x`. -/
 @[simp]
 theorem mem_unitFiltrationBox_iff {n : ℕ} {x : 𝔸ᶠ[R, K]ˣ} :
     x ∈ unitFiltrationBox K v n ↔
@@ -86,8 +90,8 @@ theorem mem_unitFiltrationBox_iff {n : ℕ} {x : 𝔸ᶠ[R, K]ˣ} :
           (Submonoid.ofClass (w.adicCompletionIntegers K)).units :=
   Iff.rfl
 
-/-- `unitFiltrationBox K v n` as a box: the preimage of the box with factor `U(K_v,n)` at `v` and
-`𝒪_wˣ` elsewhere. -/
+/-- {lean}`unitFiltrationBox K v n` as a box: the preimage of the box with factor $`U(K_v,n)` at
+{lean}`v` and $`\mathcal{O}_w^x` elsewhere. -/
 theorem coe_unitFiltrationBox_eq_preimage_box [DecidableEq (HeightOneSpectrum R)] (n : ℕ) :
     (unitFiltrationBox K v n : Set 𝔸ᶠ[R, K]ˣ) = unitsContinuousMulEquiv R K ⁻¹' box
       (Function.update (fun w : HeightOneSpectrum R ↦
@@ -99,8 +103,8 @@ theorem coe_unitFiltrationBox_eq_preimage_box [DecidableEq (HeightOneSpectrum R)
       unitsContinuousMulEquiv R K x w ∈ C)]
   simp only [SetLike.mem_coe]
 
-/-- In depth zero, `unitFiltrationBox K v 0` is the group `Ôˣ` of everywhere-integral finite
-ideles. -/
+/-- In depth zero, {lean}`unitFiltrationBox K v 0` is the group $`\hat{O}^x` of everywhere-integral
+finite ideles. -/
 @[simp]
 theorem unitFiltrationBox_zero : unitFiltrationBox K v 0 = integralUnits R K := by
   classical
@@ -108,20 +112,20 @@ theorem unitFiltrationBox_zero : unitFiltrationBox K v 0 = integralUnits R K := 
     ← units_adicCompletionIntegers_eq_unitFiltration_zero, Function.update_eq_self,
     preimage_unitsContinuousMulEquiv_box]
 
-/-- The boxes `unitFiltrationBox K v n` shrink as `n` grows. -/
+/-- The boxes {name}`unitFiltrationBox` applied to $`K`, $`v` and $`n` shrink as $`n` grows. -/
 theorem unitFiltrationBox_antitone : Antitone (unitFiltrationBox K v) := fun _ _ hmn _ hx ↦
   mem_unitFiltrationBox_iff.2
     ⟨unitFiltration_antitone hmn (mem_unitFiltrationBox_iff.1 hx).1,
       (mem_unitFiltrationBox_iff.1 hx).2⟩
 
-/-- Every box `unitFiltrationBox K v n` lies in the group `Ôˣ` of everywhere-integral finite
-ideles. -/
+/-- Every box {name}`unitFiltrationBox` applied to $`K`, $`v` and $`n` lies in the group
+$`\hat{O}^x` of everywhere-integral finite ideles. -/
 theorem unitFiltrationBox_le_integralUnits (n : ℕ) :
     unitFiltrationBox K v n ≤ integralUnits R K := by
   rw [← unitFiltrationBox_zero v]
   exact unitFiltrationBox_antitone v (Nat.zero_le n)
 
-/-- The box `unitFiltrationBox K v n` is an open subgroup of the finite ideles. -/
+/-- The box {lean}`unitFiltrationBox K v n` is an open subgroup of the finite ideles. -/
 theorem isOpen_unitFiltrationBox (n : ℕ) :
     IsOpen (unitFiltrationBox K v n : Set 𝔸ᶠ[R, K]ˣ) := by
   classical
@@ -132,7 +136,7 @@ theorem isOpen_unitFiltrationBox (n : ℕ) :
   · rw [Function.update_self]; exact isOpen_unitFiltration n
   · rw [Function.update_of_ne hw]; exact isOpen_units_adicCompletionIntegers R K w
 
-/-- If the local integer rings are compact, the box `unitFiltrationBox K v n` is a compact
+/-- If the local integer rings are compact, the box {lean}`unitFiltrationBox K v n` is a compact
 subgroup of the finite ideles. -/
 theorem isCompact_unitFiltrationBox
     [∀ w : HeightOneSpectrum R, CompactSpace (w.adicCompletionIntegers K)] (n : ℕ) :
@@ -143,9 +147,9 @@ theorem isCompact_unitFiltrationBox
 
 end Place
 
-/-- When every residue field of `R` is finite, the finite idele group `𝔸ᶠ[R, K]ˣ` is a
-nonarchimedean topological group: the open subgroup `sIntegralUnits R K ∅` embeds into the
-nonarchimedean product `∏ v, (v.adicCompletion K)ˣ`. -/
+/-- When every residue field of {lean}`R` is finite, the finite idele group $`\mathbb{A}^f[R, K]^x`
+is a nonarchimedean topological group: the open subgroup {lean}`sIntegralUnits R K ∅` embeds into
+the nonarchimedean product {lean}`∀ v : HeightOneSpectrum R, (v.adicCompletion K)ˣ`. -/
 instance instNonarchimedeanGroupUnits
     [∀ v : HeightOneSpectrum R, Finite (R ⧸ v.asIdeal)] :
     NonarchimedeanGroup 𝔸ᶠ[R, K]ˣ := by

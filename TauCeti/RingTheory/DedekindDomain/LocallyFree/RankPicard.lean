@@ -13,71 +13,79 @@ public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.ScalarChange
 import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Invertible
 import TauCeti.LinearAlgebra.Dimension.Pi
 import TauCeti.RingTheory.FractionalIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ring structure of projective `K₀` of a Dedekind domain
+# The ring structure of projective $`K_0` of a Dedekind domain
 
-For a Dedekind domain `A`, rank and Steinitz class identify projective `K₀(A)` additively with
-`ℤ × Cl(A)` (`TauCeti.FiniteProjectiveModules.rankSteinitzEquiv`). The tensor product makes
-`K₀(A)` a commutative ring, and this file identifies that ring: it is the trivial square-zero
-extension of `ℤ` by the ideal class group,
+For a Dedekind domain $`A`, rank and Steinitz class identify projective $`K_0(A)` additively with
+$`\mathbb{Z} \times \operatorname{Cl}(A)`
+({name}`TauCeti.FiniteProjectiveModules.rankSteinitzEquiv`). The tensor product makes $`K_0(A)` a
+commutative ring, and this file identifies that ring: it is the trivial square-zero extension of
+$`\mathbb{Z}` by the ideal class group,
 
-```text
+```
 K₀(A) ≃+* ℤ ⋉ Cl(A),   [P] ↦ (rank P, st(P)),   (n, c) ↦ n + ([I] - [A]) for I of class c,
 ```
 
-so `(m, c) * (n, d) = (mn, m d + n c)`. Through `ClassGroup.equivPic` the same ring is
-`ℤ ⋉ Pic(A)`, where the class of an invertible module `L` goes to `(1, L)`.
+so $`(m, c) \cdot (n, d) = (mn, m d + n c)`. Through {name}`ClassGroup.equivPic` the same ring is
+$`\mathbb{Z} \ltimes \operatorname{Pic}(A)`, where the class of an invertible module $`L` goes to
+$`(1, L)`.
 
-The only new input is that the reduced classes multiply to zero:
-`([I] - [A]) ([J] - [A]) = 0` for invertible fractional ideals `I` and `J`, over any Noetherian
-domain of dimension at most one. Indeed
-`I ⊗[A] J ≃ IJ`, so the left side is `[IJ] - [I] - [J] + [A]`, which vanishes by the product
-identity `I ⊕ J ≃ A ⊕ IJ` (`TauCeti.FiniteProjectiveModules.classOf_mul`). Hence the rank-zero
-part of `K₀(A)` squares to zero. As a consequence the Steinitz class of a tensor product is
-`st(M ⊗ N) = st(M) ^ rank N * st(N) ^ rank M` (`Module.steinitzClass_tensorProduct`).
+The only new input is that the reduced classes multiply to zero: $`([I] - [A])([J] - [A]) = 0` for
+invertible fractional ideals $`I` and $`J`, over any Noetherian domain of dimension at most one.
+Indeed $`I \otimes_A J \simeq IJ`, so the left side is $`[IJ] - [I] - [J] + [A]`, which vanishes by
+the product identity $`I \oplus J \simeq A \oplus IJ`
+({name}`TauCeti.FiniteProjectiveModules.classOf_mul`). Hence the rank-zero part of $`K_0(A)` squares
+to zero. As a consequence the Steinitz class of a tensor product is
+$`\operatorname{st}(M \otimes N) = \operatorname{st}(M)^{\operatorname{rank} N} \cdot \operatorname{st}(N)^{\operatorname{rank} M}`
+({forward}`Module.steinitzClass_tensorProduct`).
 
-The Picard coordinates are natural for every ring homomorphism `f : A →+* B` of Dedekind domains,
-not only for injective ones: extension of scalars is `(n, L) ↦ (n, f* L)`, with
-`f* L = CommRing.Pic.mapRingHom f L` the extended line. Indeed `(n, L)` is the class
-`(n - 1) [A] + [L]`, and extension of scalars sends `[A]` to `[B]` and `[L]` to `[f* L]`; this
-description of the extended class holds for any commutative ring `B`. For instance, along the
+The Picard coordinates are natural for every ring homomorphism $`f \colon A \to B` of Dedekind
+domains, not only for injective ones: extension of scalars is $`(n, L) \mapsto (n, f^* L)`, with
+$`f^* L` = {name}`CommRing.Pic.mapRingHom` $`f` $`L` the extended line. Indeed $`(n, L)` is the
+class $`(n - 1)[A] + [L]`, and extension of scalars sends $`[A]` to $`[B]` and $`[L]` to $`[f^* L]`;
+this description of the extended class holds for any commutative ring $`B`. For instance, along the
 map to a residue field, every Picard class dies and only the rank survives.
 
-The ring structure of `TrivSqZeroExt ℤ M` uses a right action of `ℤ` on `M`, which Mathlib does
-not provide for an arbitrary abelian group `M` (for `M = ℤ` it would compete with the action by
-right multiplication). The ring isomorphisms below therefore take this action as an instance
-argument, together with `IsCentralScalar ℤ M`. Any two such actions agree, since an additive group
-carries only one module structure over `ℤᵐᵒᵖ`, as over `ℤ`; `Module.compHom` along
-`RingHom.fromOpposite` supplies one.
+The ring structure of {forward_lean}`TrivSqZeroExt ℤ M` uses a right action of $`\mathbb{Z}` on
+$`M`, which Mathlib does not provide for an arbitrary abelian group $`M` (for $`M = \mathbb{Z}` it
+would compete with the action by right multiplication). The ring isomorphisms below therefore take
+this action as an instance argument, together with the condition {name}`IsCentralScalar` for
+$`\mathbb{Z}` acting on $`M`. Any two such actions agree, since an additive group carries only one
+module structure over $`\mathbb{Z}^{mop}`, as over $`\mathbb{Z}`; {name}`Module.compHom` along
+{name}`RingHom.fromOpposite` supplies one.
 
 ## Main definitions
 
-* `TauCeti.FiniteProjectiveModules.rankSteinitzRingEquiv`: the ring isomorphism
-  `K₀(A) ≃+* TrivSqZeroExt ℤ (Additive (ClassGroup A))`.
-* `TauCeti.FiniteProjectiveModules.rankPicRingEquiv`: the ring isomorphism
-  `K₀(A) ≃+* TrivSqZeroExt ℤ (Additive (CommRing.Pic A))`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankSteinitzRingEquiv`: the ring isomorphism
+  $`K_0(A) \simeq_{+*} \operatorname{TrivSqZeroExt}(\mathbb{Z}, \operatorname{Additive}(\operatorname{ClassGroup}(A)))`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankPicRingEquiv`: the ring isomorphism
+  $`K_0(A) \simeq_{+*} \operatorname{TrivSqZeroExt}(\mathbb{Z}, \operatorname{Additive}(\operatorname{Pic}(A)))`.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveModules.idealClassHom_mul_idealClassHom`: reduced ideal classes
+* {forward}`TauCeti.FiniteProjectiveModules.idealClassHom_mul_idealClassHom`: reduced ideal classes
   multiply to zero.
-* `TauCeti.FiniteProjectiveModules.mul_eq_zero_of_rankSteinitz_fst_eq_zero`: classes of rank zero
-  multiply to zero.
-* `TauCeti.FiniteProjectiveModules.rankPicRingEquiv_of_fin` and
-  `TauCeti.FiniteProjectiveModules.rankPicRingEquiv_of_pic`: the normalizations `[Aⁿ] ↦ (n, 1)` and
-  `[L] ↦ (1, L)`.
-* `TauCeti.FiniteProjectiveModules.rankPicRingEquiv_map_extendScalars`: naturality of the
+* {forward}`TauCeti.FiniteProjectiveModules.mul_eq_zero_of_rankSteinitz_fst_eq_zero`: classes of
+  rank zero multiply to zero.
+* {forward}`TauCeti.FiniteProjectiveModules.rankPicRingEquiv_of_fin` and
+  {forward}`TauCeti.FiniteProjectiveModules.rankPicRingEquiv_of_pic`: the normalizations
+  $`[A^n] \mapsto (n, 1)` and $`[L] \mapsto (1, L)`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankPicRingEquiv_map_extendScalars`: naturality of the
   rank–Picard isomorphism along any ring homomorphism of Dedekind domains.
-* `TauCeti.FiniteProjectiveModules.map_extendScalars_rankPicRingEquiv_symm`: extension of scalars
-  to any commutative ring sends the class with coordinates `(n, L)` to `(n - 1) [B] + [f* L]`.
-* `TauCeti.FiniteProjectiveModules.map_extendScalars_eq_rankSteinitz_fst`: extension of scalars
-  to a commutative ring with trivial Picard group only remembers the rank.
-* `Module.steinitzClass_tensorProduct`: the Steinitz class of a tensor product.
+* {forward}`TauCeti.FiniteProjectiveModules.map_extendScalars_rankPicRingEquiv_symm`: extension of
+  scalars to any commutative ring sends the class with coordinates $`(n, L)` to
+  $`(n - 1)[B] + [f^* L]`.
+* {forward}`TauCeti.FiniteProjectiveModules.map_extendScalars_eq_rankSteinitz_fst`: extension of
+  scalars to a commutative ring with trivial Picard group only remembers the rank.
+* {forward}`Module.steinitzClass_tensorProduct`: the Steinitz class of a tensor product.
 
 ## References
 
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Chapter II, Corollary 2.6.3,
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Chapter II, Corollary 2.6.3,
   and Chapter I, Proposition 3.4.
 -/
 
@@ -98,8 +106,8 @@ section OneDimensional
 
 variable [IsNoetherianRing A] [Ring.DimensionLEOne A]
 
-/-- The reduced classes `[I] - [A]` and `[J] - [A]` of invertible fractional ideals multiply to
-zero in projective `K₀`. -/
+/-- The reduced classes $`[I] - [A]` and $`[J] - [A]` of invertible fractional ideals multiply to
+zero in projective $`K_0`. -/
 theorem classOf_mul_classOf {K : Type u} [Field K] [Algebra A K] [IsFractionRing A K]
     (I J : (FractionalIdeal A⁰ K)ˣ) :
     classOf A (I : FractionalIdeal A⁰ K) 1 * classOf A (J : FractionalIdeal A⁰ K) 1 = 0 := by
@@ -121,8 +129,8 @@ theorem classOf_mul_classOf {K : Type u} [Field K] [Algebra A K] [IsFractionRing
   linear_combination hIJ + h
 
 variable (A) [IsDomain A] in
-/-- **Reduced ideal classes multiply to zero.** For ideal classes `c` and `d`, the product of the
-reduced classes `[I] - [A]` and `[J] - [A]` in projective `K₀(A)` is zero. -/
+/-- *Reduced ideal classes multiply to zero.* For ideal classes {lean}`c` and {lean}`d`, the product
+of the reduced classes $`[I] - [A]` and $`[J] - [A]` in projective $`K_0(A)` is zero. -/
 theorem idealClassHom_mul_idealClassHom (c d : Additive (ClassGroup A)) :
     idealClassHom A c * idealClassHom A d = 0 := by
   induction c using Additive.rec with | ofMul c =>
@@ -137,7 +145,7 @@ end OneDimensional
 variable (A) [IsDedekindDomain A]
 
 variable {A} in
-/-- Classes of rank zero in projective `K₀` of a Dedekind domain multiply to zero. -/
+/-- Classes of rank zero in projective $`K_0` of a Dedekind domain multiply to zero. -/
 theorem mul_eq_zero_of_rankSteinitz_fst_eq_zero
     {x y : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory}
     (hx : (rankSteinitz A x).1 = 0) (hy : (rankSteinitz A y).1 = 0) : x * y = 0 := by
@@ -149,8 +157,9 @@ section RingEquiv
 
 variable {M : Type*} [AddCommGroup M] [Module ℤᵐᵒᵖ M] [IsCentralScalar ℤ M]
 
-/-- The ring isomorphism `K₀(A) ≃+* ℤ ⋉ M` for an abelian group `M` identified with the ideal class
-group by `φ`. Its inverse sends `(n, m)` to `n + idealClassHom A (φ m)`. -/
+/-- The ring isomorphism $`K_0(A) \simeq_{+*} \mathbb{Z} \ltimes M` for an abelian group {lean}`M`
+identified with the ideal class group by {lean}`φ`. Its inverse sends $`(n, m)` to
+$`n + \operatorname{idealClassHom}(A, \varphi(m))`. -/
 private noncomputable def ringEquivOfAddEquiv (φ : M ≃+ Additive (ClassGroup A)) :
     SplitK0.{u} (finiteProjectiveModules A).FullSubcategory ≃+* TrivSqZeroExt ℤ M :=
   .symm <| .ofBijective (TrivSqZeroExt.liftEquivOfComm
@@ -187,18 +196,19 @@ private theorem rankSteinitz_eq_ringEquivOfAddEquiv (φ : M ≃+ Additive (Class
   rw [ringEquivOfAddEquiv_symm_apply]
   simp [hcast]
 
-/-- **Projective `K₀` of a Dedekind domain as a ring.** Rank and Steinitz class identify projective
-`K₀(A)` with the trivial square-zero extension `ℤ ⋉ Cl(A)`, so that
-`(m, c) * (n, d) = (mn, m d + n c)`. -/
+/-- *Projective $`K_0` of a Dedekind domain as a ring.* Rank and Steinitz class identify projective
+$`K_0(A)` with the trivial square-zero extension $`\mathbb{Z} \ltimes \operatorname{Cl}(A)`, so that
+$`(m, c) \cdot (n, d) = (mn, m d + n c)`. -/
 noncomputable def rankSteinitzRingEquiv [Module ℤᵐᵒᵖ (Additive (ClassGroup A))]
     [IsCentralScalar ℤ (Additive (ClassGroup A))] :
     SplitK0.{u} (finiteProjectiveModules A).FullSubcategory ≃+*
       TrivSqZeroExt ℤ (Additive (ClassGroup A)) :=
   ringEquivOfAddEquiv A (.refl _)
 
-/-- **Projective `K₀` of a Dedekind domain as a ring, in Picard coordinates.** Rank and Picard
-class identify projective `K₀(A)` with the trivial square-zero extension `ℤ ⋉ Pic(A)`; the class of
-`Aⁿ` goes to `(n, 1)` and the class of an invertible module `L` to `(1, L)`. -/
+/-- *Projective $`K_0` of a Dedekind domain as a ring, in Picard coordinates.* Rank and Picard class
+identify projective $`K_0(A)` with the trivial square-zero extension
+$`\mathbb{Z} \ltimes \operatorname{Pic}(A)`; the class of $`A^n` goes to $`(n, 1)` and the class of
+an invertible module $`L` to $`(1, L)`. -/
 noncomputable def rankPicRingEquiv [Module ℤᵐᵒᵖ (Additive (Pic A))]
     [IsCentralScalar ℤ (Additive (Pic A))] :
     SplitK0.{u} (finiteProjectiveModules A).FullSubcategory ≃+*
@@ -209,20 +219,21 @@ section ClassGroup
 
 variable [Module ℤᵐᵒᵖ (Additive (ClassGroup A))] [IsCentralScalar ℤ (Additive (ClassGroup A))]
 
-/-- The rank coordinate of `TauCeti.FiniteProjectiveModules.rankSteinitzRingEquiv`. -/
+/-- The rank coordinate of {name}`TauCeti.FiniteProjectiveModules.rankSteinitzRingEquiv`. -/
 @[simp]
 theorem fst_rankSteinitzRingEquiv (x : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) :
     (rankSteinitzRingEquiv A x).fst = (rankSteinitz A x).1 := by
   simp [rankSteinitzRingEquiv, rankSteinitz_eq_ringEquivOfAddEquiv A (.refl _) x]
 
-/-- The Steinitz class coordinate of `TauCeti.FiniteProjectiveModules.rankSteinitzRingEquiv`. -/
+/-- The Steinitz class coordinate of {name}`TauCeti.FiniteProjectiveModules.rankSteinitzRingEquiv`.
+-/
 @[simp]
 theorem snd_rankSteinitzRingEquiv (x : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) :
     (rankSteinitzRingEquiv A x).snd = (rankSteinitz A x).2 := by
   simp [rankSteinitzRingEquiv, rankSteinitz_eq_ringEquivOfAddEquiv A (.refl _) x]
 
-/-- The inverse of `TauCeti.FiniteProjectiveModules.rankSteinitzRingEquiv` sends `(n, c)` to
-`n` plus the reduced ideal class `c`. -/
+/-- The inverse of {name}`TauCeti.FiniteProjectiveModules.rankSteinitzRingEquiv` sends $`(n, c)` to
+$`n` plus the reduced ideal class $`c`. -/
 @[simp]
 theorem rankSteinitzRingEquiv_symm_apply (x : TrivSqZeroExt ℤ (Additive (ClassGroup A))) :
     (rankSteinitzRingEquiv A).symm x = x.fst + idealClassHom A x.snd :=
@@ -234,14 +245,14 @@ section Pic
 
 variable [Module ℤᵐᵒᵖ (Additive (Pic A))] [IsCentralScalar ℤ (Additive (Pic A))]
 
-/-- The rank coordinate of `TauCeti.FiniteProjectiveModules.rankPicRingEquiv`. -/
+/-- The rank coordinate of {name}`TauCeti.FiniteProjectiveModules.rankPicRingEquiv`. -/
 @[simp]
 theorem fst_rankPicRingEquiv (x : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) :
     (rankPicRingEquiv A x).fst = (rankSteinitz A x).1 := by
   simp [rankPicRingEquiv, rankSteinitz_eq_ringEquivOfAddEquiv A
     (ClassGroup.equivPic A).symm.toAdditive x]
 
-/-- The Picard coordinate of `TauCeti.FiniteProjectiveModules.rankPicRingEquiv` is the Picard
+/-- The Picard coordinate of {name}`TauCeti.FiniteProjectiveModules.rankPicRingEquiv` is the Picard
 class corresponding to the Steinitz class. -/
 @[simp]
 theorem snd_rankPicRingEquiv (x : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) :
@@ -251,20 +262,20 @@ theorem snd_rankPicRingEquiv (x : SplitK0.{u} (finiteProjectiveModules A).FullSu
   simp only [rankPicRingEquiv, MulEquiv.toAdditive_apply_apply, toMul_ofMul,
     MulEquiv.apply_symm_apply, ofMul_toMul]
 
-/-- The inverse of `TauCeti.FiniteProjectiveModules.rankPicRingEquiv` sends `(n, L)` to `n` plus
-the reduced class of the ideal class of `L`. -/
+/-- The inverse of {name}`TauCeti.FiniteProjectiveModules.rankPicRingEquiv` sends $`(n, L)` to $`n`
+plus the reduced class of the ideal class of $`L`. -/
 @[simp]
 theorem rankPicRingEquiv_symm_apply (x : TrivSqZeroExt ℤ (Additive (Pic A))) :
     (rankPicRingEquiv A).symm x =
       x.fst + idealClassHom A (Additive.ofMul ((ClassGroup.equivPic A).symm x.snd.toMul)) :=
   ringEquivOfAddEquiv_symm_apply A _ x
 
-/-- The free module `Aⁿ` has rank `n` and trivial Picard class. -/
+/-- The free module $`A^n` has rank {lean}`n` and trivial Picard class. -/
 theorem rankPicRingEquiv_of_fin (n : ℕ) :
     rankPicRingEquiv A (SplitK0.of.{u} (freeProjective A n)) = n := by
   rw [splitK0_of_fin, map_natCast]
 
-/-- An invertible module `L` has rank one and Picard class `L`. -/
+/-- An invertible module {lean}`L` has rank one and Picard class {lean}`L`. -/
 theorem rankPicRingEquiv_of_pic (L : Pic A) :
     rankPicRingEquiv A (SplitK0.of.{u} (of A L)) =
       TrivSqZeroExt.inl 1 + TrivSqZeroExt.inr (Additive.ofMul L) := by
@@ -276,15 +287,16 @@ theorem rankPicRingEquiv_of_pic (L : Pic A) :
   · simp [hL]
   · simp [ClassGroup.equivPic_steinitzClass, -ClassGroup.equivPic_apply]
 
-/-- The reduced class `[L] - [A]` of an invertible module `L` has rank zero and Picard class
-`L`. -/
+/-- The reduced class $`[L] - [A]` of an invertible module {lean}`L` has rank zero and Picard class
+{lean}`L`. -/
 theorem rankPicRingEquiv_of_pic_sub_one (L : Pic A) :
     rankPicRingEquiv A (SplitK0.of.{u} (of A L) - 1) = TrivSqZeroExt.inr (Additive.ofMul L) := by
   rw [map_sub, rankPicRingEquiv_of_pic, map_one, ← TrivSqZeroExt.inl_one, add_sub_cancel_left]
 
-/-- **Extension of scalars of rank–Picard coordinates.** Along a ring homomorphism `f : A →+* B`
-from a Dedekind domain to any commutative ring, the class with rank–Picard coordinates `(n, L)`
-goes to `(n - 1) [B] + [f* L]`, where `f* L = CommRing.Pic.mapRingHom f L` is the extended line. -/
+/-- *Extension of scalars of rank–Picard coordinates.* Along a ring homomorphism {lean}`f : A →+* B`
+from a Dedekind domain to any commutative ring, the class with rank–Picard coordinates $`(n, L)`
+goes to $`(n - 1)[B] + [f^* L]`, where $`f^* L` = {name}`CommRing.Pic.mapRingHom` $`f` $`L` is the
+extended line. -/
 theorem map_extendScalars_rankPicRingEquiv_symm {B : Type u} [CommRing B] (f : A →+* B)
     (y : TrivSqZeroExt ℤ (Additive (Pic A))) :
     SplitK0.map.{u, u} f.finiteProjectiveModulesExtendScalars ((rankPicRingEquiv A).symm y) =
@@ -305,9 +317,9 @@ section ExtendScalars
 
 variable {A} {B : Type u} [CommRing B]
 
-/-- **Naturality of the rank–Picard isomorphism.** Along any ring homomorphism `f : A →+* B` of
-Dedekind domains, injective or not, extension of scalars is `(n, L) ↦ (n, f* L)` in rank–Picard
-coordinates, where `f* L = CommRing.Pic.mapRingHom f L`. -/
+/-- *Naturality of the rank–Picard isomorphism.* Along any ring homomorphism {lean}`f : A →+* B` of
+Dedekind domains, injective or not, extension of scalars is $`(n, L) \mapsto (n, f^* L)` in
+rank–Picard coordinates, where $`f^* L` = {name}`CommRing.Pic.mapRingHom` $`f` $`L`. -/
 @[simp]
 theorem rankPicRingEquiv_map_extendScalars [IsDedekindDomain B]
     [Module ℤᵐᵒᵖ (Additive (Pic A))] [IsCentralScalar ℤ (Additive (Pic A))]
@@ -319,9 +331,10 @@ theorem rankPicRingEquiv_map_extendScalars [IsDedekindDomain B]
   rw [map_extendScalars_rankPicRingEquiv_symm, map_add, map_intCast, rankPicRingEquiv_of_pic]
   ext <;> simp
 
-/-- **Extension of scalars to a ring with trivial Picard group**, such as a residue field of `A`
-or a local ring: every Picard class of the Dedekind domain `A` dies, and a class `x` of projective
-`K₀(A)` goes to the integer `rank x`, its first rank–Steinitz coordinate. -/
+/-- *Extension of scalars to a ring with trivial Picard group*, such as a residue field of {lean}`A`
+or a local ring: every Picard class of the Dedekind domain {lean}`A` dies, and a class {lean}`x` of
+projective $`K_0(A)` goes to the integer $`\operatorname{rank} x`, its first rank–Steinitz
+coordinate. -/
 theorem map_extendScalars_eq_rankSteinitz_fst [Subsingleton (Pic B)] (f : A →+* B)
     (x : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) :
     SplitK0.map.{u, u} f.finiteProjectiveModulesExtendScalars x = (rankSteinitz A x).1 := by
@@ -341,7 +354,7 @@ end ExtendScalars
 end FiniteProjectiveModules
 
 /-- The Steinitz class of a tensor product of finite flat modules in the universe of the base
-ring, computed in projective `K₀`. -/
+ring, computed in projective $`K_0`. -/
 private theorem steinitzClass_tensorProduct_aux {A : Type u} [CommRing A] [IsDedekindDomain A]
     (M N : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M] [Module.Flat A M]
     [AddCommGroup N] [Module A N] [Module.Finite A N] [Module.Flat A N] :
@@ -365,8 +378,10 @@ private theorem steinitzClass_tensorProduct_aux {A : Type u} [CommRing A] [IsDed
   rw [h]
   simp [ofMul_mul, ofMul_pow, add_comm]
 
-/-- **The Steinitz class of a tensor product.** For finite flat modules `M` and `N` over a
-Dedekind domain, `st(M ⊗ N) = st(M) ^ rank N * st(N) ^ rank M`. -/
+/-- *The Steinitz class of a tensor product.* For finite flat modules {lean}`M` and {lean}`N` over a
+Dedekind domain,
+$`\operatorname{st}(M \otimes N) = \operatorname{st}(M)^{\operatorname{rank} N} \cdot \operatorname{st}(N)^{\operatorname{rank} M}`.
+-/
 theorem _root_.Module.steinitzClass_tensorProduct {A : Type u} [CommRing A] [IsDedekindDomain A]
     (M N : Type*) [AddCommGroup M] [Module A M] [Module.Finite A M] [Module.Flat A M]
     [AddCommGroup N] [Module A N] [Module.Finite A N] [Module.Flat A N] :

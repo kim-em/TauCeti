@@ -12,101 +12,124 @@ public import TauCeti.Analysis.Normed.Ring.Ultra
 public import TauCeti.RingTheory.Dagger.GaussNorm
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
 public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Monsky–Washnitzer algebra
 
-Let `R` be an ultrametric normed commutative ring with `‖1‖ = 1` and closed unit ball
-`R° = {a | ‖a‖ ≤ 1}`. The *integral Monsky–Washnitzer algebra* is the subring
+Let $`R` be an ultrametric normed commutative ring with $`\|1\| = 1` and closed unit ball
+$`R^\circ = \{a \mid \|a\| \le 1\}`. The _integral Monsky–Washnitzer algebra_ is the subring
 
-```text
+```
 R°⟨X⟩† = R⟨X⟩† ∩ R°[[X]]  ⊆  R[[X]]
 ```
 
-of overconvergent power series with coefficients in `R°`. For a complete discretely valued field
-`K` with ring of integers `O_K`, the ring `O_K⟨X⟩†` is the basic object of Monsky and Washnitzer's
-formal cohomology: weak completions of finitely generated `O_K`-algebras are its quotients, and
-inverting a uniformiser recovers the Monsky–Washnitzer algebra `K⟨X⟩†`. Its elements are the
-overconvergent series of Gauss norm at most one.
+of overconvergent power series with coefficients in $`R^\circ`. For a complete discretely valued
+field $`K` with ring of integers $`O_K`, the ring $`O_K\langle X\rangle^\dagger` is the basic object
+of Monsky and Washnitzer's formal cohomology: weak completions of finitely generated $`O_K`-algebras
+are its quotients, and inverting a uniformiser recovers the Monsky–Washnitzer algebra
+$`K\langle X\rangle^\dagger`. Its elements are the overconvergent series of Gauss norm at most one.
 
-Over an ultrametric normed field `K`, reduction modulo a nonzero ideal `I` of `K°` turns `K°⟨X⟩†`
-into a polynomial ring: `K°⟨X⟩† ⧸ I ≃ (K° ⧸ I)[X]`. Indeed the coefficients of an overconvergent
-series tend to zero, so for a nonzero `ϖ ∈ I` all but finitely many of them lie in `ϖ K°`, while
-the coefficients of a series in `I · K°⟨X⟩†` lie in `I`. Taking `I = (πᵐ)` gives the
-isomorphisms `O_K⟨X⟩† ⧸ πᵐ ≃ (O_K ⧸ πᵐ)[X]` through which weak completions are compared with
-`π`-adic completions; taking for `I` the maximal ideal of `K°` identifies the special fibre of
-`K°⟨X⟩†` with the polynomial ring over the residue field.
+Over an ultrametric normed field $`K`, reduction modulo a nonzero ideal $`I` of $`K^\circ` turns
+$`K^\circ\langle X\rangle^\dagger` into a polynomial ring:
+$`K^\circ\langle X\rangle^\dagger / I \simeq (K^\circ / I)[X]`. Indeed the coefficients of an
+overconvergent series tend to zero, so for a nonzero $`\varpi \in I` all but finitely many of them
+lie in $`\varpi K^\circ`, while the coefficients of a series in
+$`I \cdot K^\circ\langle X\rangle^\dagger` lie in $`I`. Taking $`I = (\pi^m)` gives the isomorphisms
+$`O_K\langle X\rangle^\dagger / \pi^m \simeq (O_K / \pi^m)[X]` through which weak completions are
+compared with $`\pi`-adic completions; taking for $`I` the maximal ideal of $`K^\circ` identifies
+the special fibre of $`K^\circ\langle X\rangle^\dagger` with the polynomial ring over the residue
+field.
 
-The same reductions identify the `ϖ`-adic completion of `K°⟨X⟩†`, for `0 < ‖ϖ‖ < 1` over a complete
-field, with the ring `K°⟨X⟩ = T°` of restricted series with coefficients in `K°`, the closed unit
-ball of the Tate algebra `T = K⟨X⟩`. Overconvergent series are dense in `T°`, so `K°⟨X⟩† ⧸ ϖⁿ` and
-`T° ⧸ ϖⁿ` agree, and `T°` is `ϖ`-adically complete. For a uniformiser `π` of a discretely valued
-`K` this says that the `π`-adic completion of `O_K⟨X⟩†` is `O_K⟨X⟩`.
+The same reductions identify the $`\varpi`-adic completion of $`K^\circ\langle X\rangle^\dagger`,
+for $`0 < \|\varpi\| < 1` over a complete field, with the ring $`K^\circ\langle X\rangle = T^\circ`
+of restricted series with coefficients in $`K^\circ`, the closed unit ball of the Tate algebra
+$`T = K\langle X\rangle`. Overconvergent series are dense in $`T^\circ`, so
+$`K^\circ\langle X\rangle^\dagger / \varpi^n` and $`T^\circ / \varpi^n` agree, and $`T^\circ` is
+$`\varpi`-adically complete. For a uniformiser $`\pi` of a discretely valued $`K` this says that the
+$`\pi`-adic completion of $`O_K\langle X\rangle^\dagger` is $`O_K\langle X\rangle`.
 
 ## Main definitions
 
-* `TauCeti.Dagger.intWashnitzerAlgebra σ R`: the subring `R°⟨X⟩†` of overconvergent series with
-  coefficients of norm at most one.
-* `TauCeti.Dagger.intWashnitzerAlgebra.toWashnitzerAlgebra`: its inclusion into `R⟨X⟩†`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.restrictRingEquiv`: the restriction of a
-  Gauss-norm-preserving isomorphism `R⟨X⟩† ≃ R⟨Y⟩†` to an isomorphism `R°⟨X⟩† ≃ R°⟨Y⟩†`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.isEmptyAlgEquiv`: with no variables, `R°⟨⟩† ≃ₐ[R°] R°`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.ofMvPolynomial`: the inclusion `R°[X] → R°⟨X⟩†` of the
-  polynomials, an `R°`-algebra map for the structure of `R°⟨X⟩†` given by the constant series.
-* `TauCeti.Dagger.intWashnitzerAlgebra.quotientMapEquivMvPolynomial`: the reduction
-  `K°⟨X⟩† ⧸ I ≃ₐ[K°] (K° ⧸ I)[X]` for a nonzero ideal `I` of `K°`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.toTate`: the inclusion `R°⟨X⟩† → T°` into the closed unit
-  ball of the Tate algebra.
-* `TauCeti.Dagger.intWashnitzerAlgebra.adicCompletionEquiv`: the ring isomorphism between the
-  `ϖ`-adic completion of `K°⟨X⟩†` and `T° = K°⟨X⟩`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra` of $`\sigma` and $`R`: the subring
+  $`R^\circ\langle X\rangle^\dagger` of overconvergent series with coefficients of norm at most one.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.toWashnitzerAlgebra`: its inclusion into
+  $`R\langle X\rangle^\dagger`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.restrictRingEquiv`: the restriction of a
+  Gauss-norm-preserving isomorphism $`R\langle X\rangle^\dagger \simeq R\langle Y\rangle^\dagger` to
+  an isomorphism $`R^\circ\langle X\rangle^\dagger \simeq R^\circ\langle Y\rangle^\dagger`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.isEmptyAlgEquiv`: with no variables,
+  $`R^\circ\langle\rangle^\dagger \simeq_{R^\circ} R^\circ` (an $`R^\circ`-algebra isomorphism).
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.ofMvPolynomial`: the inclusion
+  $`R^\circ[X] \to R^\circ\langle X\rangle^\dagger` of the polynomials, an $`R^\circ`-algebra map
+  for the structure of $`R^\circ\langle X\rangle^\dagger` given by the constant series.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.quotientMapEquivMvPolynomial`: the reduction
+  $`K^\circ\langle X\rangle^\dagger / I \simeq (K^\circ / I)[X]` (a $`K^\circ`-algebra isomorphism)
+  for a nonzero ideal $`I` of $`K^\circ`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.toTate`: the inclusion
+  $`R^\circ\langle X\rangle^\dagger \to T^\circ` into the closed unit ball of the Tate algebra.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.adicCompletionEquiv`: the ring isomorphism between
+  the $`\varpi`-adic completion of $`K^\circ\langle X\rangle^\dagger` and
+  $`T^\circ = K^\circ\langle X\rangle`.
 
 ## Main results
 
-* `TauCeti.Dagger.mem_intWashnitzerAlgebra_iff`: `f ∈ R°⟨X⟩†` iff `f` is overconvergent and all
-  its coefficients have norm at most one; equivalently
-  (`TauCeti.Dagger.mem_intWashnitzerAlgebra_iff_norm_le_one`), `f` lies in the closed unit
-  ball for the Gauss norm. Over a nontrivially normed field this says that `K°⟨X⟩†` is the ring of
-  power-bounded elements of `K⟨X⟩†`
-  (`TauCeti.Dagger.mem_intWashnitzerAlgebra_iff_isPowerBounded`).
-* `TauCeti.Dagger.mem_intWashnitzerAlgebra_iff_exists_norm_coeff_le_pow`: the
-  Monsky–Washnitzer degree growth condition in coefficient form. For finitely many variables and
-  any `0 < q < 1`, `f ∈ R°⟨X⟩†` iff `‖aᵥ‖ ≤ q ^ ⌊|ν| / c⌋` for some integer `c > 0`.
-* `TauCeti.Dagger.mem_intWashnitzerAlgebra_iff_exists_hasSum`: the degree growth condition as
-  stated by Monsky and Washnitzer. For finitely many variables, over an ultrametric normed field
-  `K` with an element `π` of norm in `(0, 1)`, `f ∈ K°⟨X⟩†` iff `f = ∑ⱼ πʲ Pⱼ` for polynomials
-  `Pⱼ` with integral coefficients and `deg Pⱼ ≤ c (j + 1)` for some `c`.
-* `TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_C_pow_mul_mem`: `K⟨X⟩† = K°⟨X⟩†[1/π]`, that
-  is, every overconvergent series becomes integral after multiplication by a power of `π`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.mem_span_algebraMap_iff_norm_le`: over a field, a series in
-  `K°⟨X⟩†` is a multiple of the constant `a ∈ K°` iff its Gauss norm is at most `‖a‖`.
-* `TauCeti.Dagger.isUnit_intWashnitzerAlgebra_iff`: over an ultrametric normed field, `f`
-  is a unit of `K°⟨X⟩†` iff its constant coefficient has norm one and all other coefficients have
-  norm less than one.
-* `TauCeti.Dagger.mem_jacobson_intWashnitzerAlgebra_iff`: the Jacobson radical of
-  `K°⟨X⟩†` consists of the series all of whose coefficients have norm less than one. In
-  particular every constant `π` with `‖π‖ < 1` lies in it, so `1 + π f` is a unit for every
-  `f ∈ K°⟨X⟩†`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.exists_ofMvPolynomial_add_algebraMap_mul_eq`: every
-  series in `K°⟨X⟩†` is a polynomial over `K°` plus `ϖ` times a series in `K°⟨X⟩†`, and
-  `TauCeti.Dagger.intWashnitzerAlgebra.ker_mkₐ_comp_ofMvPolynomial`: for any `ϖ ∈ R°`, a
-  polynomial over `R°` is divisible by `ϖ` in `R°⟨X⟩†` only if it is divisible by `ϖ` in `R°[X]`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.algHom_ext`: `K°`-algebra homomorphisms out of `K°⟨X⟩†`
-  into a `ϖ`-adically separated `K°`-algebra agree if they agree on the variables, since every
-  series is a polynomial modulo every power of `ϖ`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.mem_span_algebraMap_pow_iff`: a series lies in `ϖⁿ K°⟨X⟩†`
-  iff all its coefficients have norm at most `‖ϖ‖ ^ n`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.quotientMap_toTate_bijective`: `K°⟨X⟩† ⧸ ϖⁿ ≃ T° ⧸ ϖⁿ`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.isAdicComplete_span_toTate_algebraMap`: `T°` is
-  `ϖ`-adically complete over a complete field.
-* `TauCeti.Dagger.intWashnitzerAlgebra.adicCompletionEquiv_of`: the completion comparison extends
-  the inclusion `K°⟨X⟩† → T°`.
+* {forward}`TauCeti.Dagger.mem_intWashnitzerAlgebra_iff`: $`f \in R^\circ\langle X\rangle^\dagger`
+  iff $`f` is overconvergent and all its coefficients have norm at most one; equivalently
+  ({forward}`TauCeti.Dagger.mem_intWashnitzerAlgebra_iff_norm_le_one`), $`f` lies in the closed unit
+  ball for the Gauss norm. Over a nontrivially normed field this says that
+  $`K^\circ\langle X\rangle^\dagger` is the ring of power-bounded elements of
+  $`K\langle X\rangle^\dagger`
+  ({forward}`TauCeti.Dagger.mem_intWashnitzerAlgebra_iff_isPowerBounded`).
+* {forward}`TauCeti.Dagger.mem_intWashnitzerAlgebra_iff_exists_norm_coeff_le_pow`: the
+  Monsky–Washnitzer degree growth condition in coefficient form. For finitely many variables and any
+  $`0 < q < 1`, $`f \in R^\circ\langle X\rangle^\dagger` iff
+  $`\|a_\nu\| \le q^{\lfloor |\nu| / c \rfloor}` for some integer $`c > 0`.
+* {forward}`TauCeti.Dagger.mem_intWashnitzerAlgebra_iff_exists_hasSum`: the degree growth condition
+  as stated by Monsky and Washnitzer. For finitely many variables, over an ultrametric normed field
+  $`K` with an element $`\pi` of norm in $`(0, 1)`, $`f \in K^\circ\langle X\rangle^\dagger` iff
+  $`f = \sum_j \pi^j P_j` for polynomials $`P_j` with integral coefficients and
+  $`\deg P_j \le c (j + 1)` for some $`c`.
+* {forward}`TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_C_pow_mul_mem`:
+  $`K\langle X\rangle^\dagger = K^\circ\langle X\rangle^\dagger[1/\pi]`, that is, every
+  overconvergent series becomes integral after multiplication by a power of $`\pi`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.mem_span_algebraMap_iff_norm_le`: over a field, a
+  series in $`K^\circ\langle X\rangle^\dagger` is a multiple of the constant $`a \in K^\circ` iff
+  its Gauss norm is at most $`\|a\|`.
+* {forward}`TauCeti.Dagger.isUnit_intWashnitzerAlgebra_iff`: over an ultrametric normed field, $`f`
+  is a unit of $`K^\circ\langle X\rangle^\dagger` iff its constant coefficient has norm one and all
+  other coefficients have norm less than one.
+* {forward}`TauCeti.Dagger.mem_jacobson_intWashnitzerAlgebra_iff`: the Jacobson radical of
+  $`K^\circ\langle X\rangle^\dagger` consists of the series all of whose coefficients have norm less
+  than one. In particular every constant $`\pi` with $`\|\pi\| < 1` lies in it, so $`1 + \pi f` is a
+  unit for every $`f \in K^\circ\langle X\rangle^\dagger`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.exists_ofMvPolynomial_add_algebraMap_mul_eq`: every
+  series in $`K^\circ\langle X\rangle^\dagger` is a polynomial over $`K^\circ` plus $`\varpi` times
+  a series in $`K^\circ\langle X\rangle^\dagger`, and
+  {forward}`TauCeti.Dagger.intWashnitzerAlgebra.ker_mkₐ_comp_ofMvPolynomial`: for any
+  $`\varpi \in R^\circ`, a polynomial over $`R^\circ` is divisible by $`\varpi` in
+  $`R^\circ\langle X\rangle^\dagger` only if it is divisible by $`\varpi` in $`R^\circ[X]`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.algHom_ext`: $`K^\circ`-algebra homomorphisms out of
+  $`K^\circ\langle X\rangle^\dagger` into a $`\varpi`-adically separated $`K^\circ`-algebra agree if
+  they agree on the variables, since every series is a polynomial modulo every power of $`\varpi`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.mem_span_algebraMap_pow_iff`: a series lies in
+  $`\varpi^n K^\circ\langle X\rangle^\dagger` iff all its coefficients have norm at most
+  $`\|\varpi\|^n`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.quotientMap_toTate_bijective`:
+  $`K^\circ\langle X\rangle^\dagger / \varpi^n \simeq T^\circ / \varpi^n`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.isAdicComplete_span_toTate_algebraMap`: $`T^\circ`
+  is $`\varpi`-adically complete over a complete field.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.adicCompletionEquiv_of`: the completion comparison
+  extends the inclusion $`K^\circ\langle X\rangle^\dagger \to T^\circ`.
 
 ## References
 
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968), §2.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23 (1986),
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968), §2.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23 (1986),
   §2.
-* K. Kedlaya, *Finiteness of rigid cohomology with coefficients*, Duke Math. J. 134 (2006),
+* K. Kedlaya, _Finiteness of rigid cohomology with coefficients_, Duke Math. J. 134 (2006),
   §2.4.
 -/
 
@@ -121,16 +144,17 @@ section Defs
 
 variable (σ R : Type*) [NormedCommRing R] [IsUltrametricDist R] [NormOneClass R]
 
-/-- The **integral Monsky–Washnitzer algebra** `R°⟨X⟩† = R⟨X⟩† ∩ R°[[X]]`: the overconvergent
-power series whose coefficients lie in the closed unit ball `R°` of `R`. -/
+/-- The *integral Monsky–Washnitzer algebra*
+$`R^\circ\langle X\rangle^\dagger = R\langle X\rangle^\dagger \cap R^\circ[[X]]`: the overconvergent
+power series whose coefficients lie in the closed unit ball $`R^\circ` of {lean}`R`. -/
 noncomputable def intWashnitzerAlgebra : Subring (MvPowerSeries σ R) :=
   (washnitzerAlgebra σ R).toSubring ⊓
     (MvPowerSeries.map (Subring.unitClosedBall R).subtype).range
 
 variable {σ R}
 
-/-- A series lies in `R°⟨X⟩†` iff it is overconvergent and all its coefficients have norm at most
-one. -/
+/-- A series lies in $`R^\circ\langle X\rangle^\dagger` iff it is overconvergent and all its
+coefficients have norm at most one. -/
 theorem mem_intWashnitzerAlgebra_iff {f : MvPowerSeries σ R} :
     f ∈ intWashnitzerAlgebra σ R ↔ f ∈ washnitzerAlgebra σ R ∧ ∀ t, ‖coeff t f‖ ≤ 1 := by
   refine Subring.mem_inf.trans (and_congr Iff.rfl ⟨?_, fun h ↦ ?_⟩)
@@ -150,19 +174,20 @@ theorem intWashnitzerAlgebra_le :
 
 namespace intWashnitzerAlgebra
 
-/-- The coefficients of a series in `R°⟨X⟩†` have norm at most one. -/
+/-- The coefficients of a series in $`R^\circ\langle X\rangle^\dagger` have norm at most one. -/
 theorem norm_coeff_le_one (f : intWashnitzerAlgebra σ R) (t : σ →₀ ℕ) :
     ‖coeff t (f : MvPowerSeries σ R)‖ ≤ 1 :=
   (mem_intWashnitzerAlgebra_iff.1 f.property).2 t
 
-/-- The constant coefficient of a series in `R°⟨X⟩†` has norm at most one. -/
+/-- The constant coefficient of a series in $`R^\circ\langle X\rangle^\dagger` has norm at most one.
+-/
 theorem norm_constantCoeff_le_one (f : intWashnitzerAlgebra σ R) :
     ‖constantCoeff (f : MvPowerSeries σ R)‖ ≤ 1 := by
   simpa using norm_coeff_le_one f 0
 
 end intWashnitzerAlgebra
 
-/-- A constant series lies in `R°⟨X⟩†` iff it has norm at most one. -/
+/-- A constant series lies in $`R^\circ\langle X\rangle^\dagger` iff it has norm at most one. -/
 @[simp]
 theorem C_mem_intWashnitzerAlgebra_iff {a : R} :
     C a ∈ intWashnitzerAlgebra σ R ↔ ‖a‖ ≤ 1 := by
@@ -174,13 +199,14 @@ theorem C_mem_intWashnitzerAlgebra_iff {a : R} :
   · exact h
   · simp
 
-/-- A polynomial lies in `R°⟨X⟩†` iff all its coefficients have norm at most one. -/
+/-- A polynomial lies in $`R^\circ\langle X\rangle^\dagger` iff all its coefficients have norm at
+most one. -/
 @[simp]
 theorem coe_mem_intWashnitzerAlgebra_iff {p : MvPolynomial σ R} :
     (p : MvPowerSeries σ R) ∈ intWashnitzerAlgebra σ R ↔ ∀ t, ‖p.coeff t‖ ≤ 1 := by
   simp [mem_intWashnitzerAlgebra_iff, coe_mem_washnitzerAlgebra]
 
-/-- The variables lie in `R°⟨X⟩†`. -/
+/-- The variables lie in $`R^\circ\langle X\rangle^\dagger`. -/
 theorem X_mem_intWashnitzerAlgebra (i : σ) :
     (MvPowerSeries.X i : MvPowerSeries σ R) ∈ intWashnitzerAlgebra σ R := by
   classical
@@ -189,7 +215,8 @@ theorem X_mem_intWashnitzerAlgebra (i : σ) :
   rw [coeff_X]
   split_ifs <;> simp
 
-/-- With no variables, `R°⟨⟩†` consists of the constants of norm at most one. -/
+/-- With no variables, $`R^\circ\langle\rangle^\dagger` consists of the constants of norm at most
+one. -/
 theorem mem_intWashnitzerAlgebra_iff_of_isEmpty [IsEmpty σ] {f : MvPowerSeries σ R} :
     f ∈ intWashnitzerAlgebra σ R ↔ ‖constantCoeff f‖ ≤ 1 := by
   refine ⟨fun h ↦ intWashnitzerAlgebra.norm_constantCoeff_le_one ⟨_, h⟩, fun h ↦ ?_⟩
@@ -197,8 +224,8 @@ theorem mem_intWashnitzerAlgebra_iff_of_isEmpty [IsEmpty σ] {f : MvPowerSeries 
   refine ⟨trivial, fun t ↦ ?_⟩
   rwa [Subsingleton.elim t 0, coeff_zero_eq_constantCoeff_apply]
 
-/-- **Integrality is the Gauss unit ball.** An overconvergent series lies in `R°⟨X⟩†` iff its
-Gauss norm is at most one. -/
+/-- *Integrality is the Gauss unit ball.* An overconvergent series lies in
+$`R^\circ\langle X\rangle^\dagger` iff its Gauss norm is at most one. -/
 theorem mem_intWashnitzerAlgebra_iff_norm_le_one {f : washnitzerAlgebra σ R} :
     (f : MvPowerSeries σ R) ∈ intWashnitzerAlgebra σ R ↔ ‖f‖ ≤ 1 := by
   rw [mem_intWashnitzerAlgebra_iff, washnitzerAlgebra.norm_le_iff]
@@ -213,7 +240,7 @@ noncomputable def toWashnitzerAlgebra : intWashnitzerAlgebra σ R →+* washnitz
   (intWashnitzerAlgebra σ R).subtype.codRestrict (washnitzerAlgebra σ R) fun f ↦
     intWashnitzerAlgebra_le f.property
 
-/-- The inclusion into `R⟨X⟩†` does not change the underlying series. -/
+/-- The inclusion into $`R\langle X\rangle^\dagger` does not change the underlying series. -/
 @[simp]
 theorem coe_toWashnitzerAlgebra (f : intWashnitzerAlgebra σ R) :
     (toWashnitzerAlgebra σ R f : MvPowerSeries σ R) = f :=
@@ -229,24 +256,26 @@ theorem algebraMap_apply (f : intWashnitzerAlgebra σ R) :
     algebraMap (intWashnitzerAlgebra σ R) (washnitzerAlgebra σ R) f =
       toWashnitzerAlgebra σ R f := (rfl)
 
-/-- The inclusion into `R⟨X⟩†` sends an integral overconvergent series to itself. -/
+/-- The inclusion into $`R\langle X\rangle^\dagger` sends an integral overconvergent series to
+itself. -/
 @[simp]
 theorem toWashnitzerAlgebra_mk (f : washnitzerAlgebra σ R)
     (hf : (f : MvPowerSeries σ R) ∈ intWashnitzerAlgebra σ R) :
     toWashnitzerAlgebra σ R ⟨f, hf⟩ = f :=
   Subtype.ext (coe_toWashnitzerAlgebra _)
 
-/-- The inclusion `R°⟨X⟩† → R⟨X⟩†` is injective. -/
+/-- The inclusion $`R^\circ\langle X\rangle^\dagger \to R\langle X\rangle^\dagger` is injective. -/
 theorem toWashnitzerAlgebra_injective : Function.Injective (toWashnitzerAlgebra σ R) :=
   fun _ _ h ↦ Subtype.ext (by simpa using congrArg Subtype.val h)
 
-/-- An element of `R°⟨X⟩†` has Gauss norm at most one in `R⟨X⟩†`. -/
+/-- An element of $`R^\circ\langle X\rangle^\dagger` has Gauss norm at most one in
+$`R\langle X\rangle^\dagger`. -/
 theorem norm_toWashnitzerAlgebra_le_one (f : intWashnitzerAlgebra σ R) :
     ‖toWashnitzerAlgebra σ R f‖ ≤ 1 :=
   mem_intWashnitzerAlgebra_iff_norm_le_one.1 (by rw [coe_toWashnitzerAlgebra]; exact f.property)
 
-/-- If every coefficient of `f ∈ R°⟨X⟩†` has norm less than one, then so does every product
-`f y` with `y ∈ R°⟨X⟩†`. -/
+/-- If every coefficient of $`f \in R^\circ\langle X\rangle^\dagger` has norm less than one, then so
+does every product {lean}`f * y` with $`y \in R^\circ\langle X\rangle^\dagger`. -/
 theorem norm_coeff_mul_lt_one {f : intWashnitzerAlgebra σ R}
     (h : ∀ t, ‖coeff t (f : MvPowerSeries σ R)‖ < 1) (y : intWashnitzerAlgebra σ R) :
     ∀ t, ‖coeff t ((f * y : intWashnitzerAlgebra σ R) : MvPowerSeries σ R)‖ < 1 := by
@@ -283,13 +312,14 @@ theorem toWashnitzerAlgebra_restrictRingEquiv {τ : Type*}
     toWashnitzerAlgebra τ R (restrictRingEquiv e he f) = e (toWashnitzerAlgebra σ R f) :=
   toWashnitzerAlgebra_mk _ _
 
-/-- `R°⟨X⟩†` is an `R°`-algebra through the constant series. -/
+/-- $`R^\circ\langle X\rangle^\dagger` is an $`R^\circ`-algebra through the constant series. -/
 noncomputable instance : Algebra (Subring.unitClosedBall R) (intWashnitzerAlgebra σ R) :=
   RingHom.toAlgebra <| ((C : R →+* MvPowerSeries σ R).comp
     (Subring.unitClosedBall R).subtype).codRestrict _ fun a ↦
       C_mem_intWashnitzerAlgebra_iff.2 (Subring.mem_unitClosedBall.1 a.property)
 
-/-- The structure map `R° → R°⟨X⟩†` sends `a` to the constant series `a`. -/
+/-- The structure map $`R^\circ \to R^\circ\langle X\rangle^\dagger` sends {lean}`a` to the constant
+series {lean}`a`. -/
 @[simp]
 theorem coe_algebraMap (a : Subring.unitClosedBall R) :
     (algebraMap (Subring.unitClosedBall R) (intWashnitzerAlgebra σ R) a : MvPowerSeries σ R) =
@@ -303,7 +333,8 @@ instance : IsScalarTower (Subring.unitClosedBall R) (intWashnitzerAlgebra σ R)
   simp [IsScalarTower.algebraMap_eq (Subring.unitClosedBall R) R (washnitzerAlgebra σ R),
     MvPowerSeries.algebraMap_apply, Algebra.algebraMap_ofSubsemiring_apply]
 
-/-- The inclusion into `R⟨X⟩†` sends the constant `a ∈ R°` to the constant `a`. -/
+/-- The inclusion into $`R\langle X\rangle^\dagger` sends the constant $`a \in R^\circ` to the
+constant {lean}`a`. -/
 @[simp]
 theorem toWashnitzerAlgebra_algebraMap (a : Subring.unitClosedBall R) :
     toWashnitzerAlgebra σ R (algebraMap (Subring.unitClosedBall R) (intWashnitzerAlgebra σ R) a) =
@@ -311,8 +342,9 @@ theorem toWashnitzerAlgebra_algebraMap (a : Subring.unitClosedBall R) :
   Subtype.ext (by simp [MvPowerSeries.algebraMap_apply])
 
 variable (σ R) in
-/-- **Integral overconvergent series in no variables.** With no variables every series is a
-constant, so the constant coefficient is an `R°`-algebra isomorphism `R°⟨⟩† ≃ R°`. -/
+/-- *Integral overconvergent series in no variables.* With no variables every series is a constant,
+so the constant coefficient is an $`R^\circ`-algebra isomorphism
+$`R^\circ\langle\rangle^\dagger \simeq R^\circ`. -/
 noncomputable def isEmptyAlgEquiv [IsEmpty σ] :
     intWashnitzerAlgebra σ R ≃ₐ[Subring.unitClosedBall R] Subring.unitClosedBall R :=
   .symm <| .ofBijective (Algebra.ofId _ _)
@@ -323,20 +355,21 @@ noncomputable def isEmptyAlgEquiv [IsEmpty σ] :
         rw [Subsingleton.elim t 0, Algebra.ofId_apply, coe_algebraMap, coeff_zero_C,
           coeff_zero_eq_constantCoeff_apply]⟩⟩
 
-/-- The inverse of `R°⟨⟩† ≃ R°` is the structure map. -/
+/-- The inverse of $`R^\circ\langle\rangle^\dagger \simeq R^\circ` is the structure map. -/
 @[simp]
 theorem isEmptyAlgEquiv_symm_apply [IsEmpty σ] (a : Subring.unitClosedBall R) :
     (isEmptyAlgEquiv σ R).symm a = algebraMap _ (intWashnitzerAlgebra σ R) a :=
   (rfl)
 
-/-- The isomorphism `R°⟨⟩† ≃ R°` is the constant coefficient. -/
+/-- The isomorphism $`R^\circ\langle\rangle^\dagger \simeq R^\circ` is the constant coefficient. -/
 @[simp]
 theorem coe_isEmptyAlgEquiv_apply [IsEmpty σ] (f : intWashnitzerAlgebra σ R) :
     (isEmptyAlgEquiv σ R f : R) = constantCoeff (f : MvPowerSeries σ R) := by
   obtain ⟨a, rfl⟩ := (isEmptyAlgEquiv σ R).symm.surjective f
   simp
 
-/-- A multiple of the constant `a ∈ R°` in `R°⟨X⟩†` has Gauss norm at most `‖a‖`. -/
+/-- A multiple of the constant $`a \in R^\circ` in $`R^\circ\langle X\rangle^\dagger` has Gauss norm
+at most $`\|a\|`. -/
 theorem norm_toWashnitzerAlgebra_le_of_mem_span {a : Subring.unitClosedBall R}
     {f : intWashnitzerAlgebra σ R}
     (hf : f ∈ Ideal.span {algebraMap (Subring.unitClosedBall R) (intWashnitzerAlgebra σ R) a}) :
@@ -348,14 +381,15 @@ theorem norm_toWashnitzerAlgebra_le_of_mem_span {a : Subring.unitClosedBall R}
   exact mul_le_of_le_one_left (norm_nonneg _) (norm_toWashnitzerAlgebra_le_one b)
 
 variable (σ R) in
-/-- The inclusion of the polynomials with coefficients in `R°` into `R°⟨X⟩†`. -/
+/-- The inclusion of the polynomials with coefficients in $`R^\circ` into
+$`R^\circ\langle X\rangle^\dagger`. -/
 noncomputable def ofMvPolynomial :
     MvPolynomial σ (Subring.unitClosedBall R) →ₐ[Subring.unitClosedBall R]
       intWashnitzerAlgebra σ R :=
   MvPolynomial.aeval fun i ↦ ⟨MvPowerSeries.X i, X_mem_intWashnitzerAlgebra i⟩
 
-/-- A polynomial over `R°` viewed in `R°⟨X⟩†` is the polynomial viewed as a power series over
-`R`. -/
+/-- A polynomial over $`R^\circ` viewed in $`R^\circ\langle X\rangle^\dagger` is the polynomial
+viewed as a power series over {lean}`R`. -/
 @[simp]
 theorem coe_ofMvPolynomial (p : MvPolynomial σ (Subring.unitClosedBall R)) :
     (ofMvPolynomial σ R p : MvPowerSeries σ R) =
@@ -365,17 +399,19 @@ theorem coe_ofMvPolynomial (p : MvPolynomial σ (Subring.unitClosedBall R)) :
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp => simp_all [ofMvPolynomial]
 
-/-- The coefficients of a polynomial over `R°` viewed in `R°⟨X⟩†` are its coefficients. -/
+/-- The coefficients of a polynomial over $`R^\circ` viewed in $`R^\circ\langle X\rangle^\dagger`
+are its coefficients. -/
 theorem coeff_ofMvPolynomial (p : MvPolynomial σ (Subring.unitClosedBall R)) (t : σ →₀ ℕ) :
     coeff t (ofMvPolynomial σ R p : MvPowerSeries σ R) = p.coeff t := by
   simp [MvPolynomial.coeff_map]
 
 end intWashnitzerAlgebra
 
-/-- **The Monsky–Washnitzer degree growth condition**, in coefficient form. For finitely many
-variables and any `0 < q < 1`, a series lies in `R°⟨X⟩†` iff for some integer `c > 0` its
-coefficients satisfy `‖aᵥ‖ ≤ q ^ ⌊|ν| / c⌋`. Over a normed field and for `q = ‖π‖`, this says
-that `aᵥ ∈ πʲ K°` as soon as `|ν| ≥ c j`. -/
+/-- *The Monsky–Washnitzer degree growth condition*, in coefficient form. For finitely many
+variables and any $`0 < q < 1`, a series lies in $`R^\circ\langle X\rangle^\dagger` iff for some
+integer $`c > 0` its coefficients satisfy $`\|a_\nu\| \le q^{\lfloor |\nu| / c \rfloor}`. Over a
+normed field and for $`q = \|\pi\|`, this says that $`a_\nu \in \pi^j K^\circ` as soon as
+$`|\nu| \ge c j`. -/
 theorem mem_intWashnitzerAlgebra_iff_exists_norm_coeff_le_pow [Finite σ] {q : ℝ} (hq0 : 0 < q)
     (hq1 : q < 1) {f : MvPowerSeries σ R} :
     f ∈ intWashnitzerAlgebra σ R ↔ ∃ c > 0, ∀ t, ‖coeff t f‖ ≤ q ^ (t.degree / c) := by
@@ -416,10 +452,10 @@ section NormedField
 
 variable {σ K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- **The Monsky–Washnitzer degree growth condition.** Let `π ∈ K` with `0 < ‖π‖ < 1`. For
-finitely many variables, a series lies in `K°⟨X⟩†` iff it is a sum `∑ⱼ πʲ Pⱼ`, converging
-coefficientwise, of polynomials `Pⱼ` with coefficients of norm at most one and total degree at
-most `c (j + 1)` for some `c`. -/
+/-- *The Monsky–Washnitzer degree growth condition.* Let $`\pi \in K` with $`0 < \|\pi\| < 1`. For
+finitely many variables, a series lies in $`K^\circ\langle X\rangle^\dagger` iff it is a sum
+$`\sum_j \pi^j P_j`, converging coefficientwise, of polynomials $`P_j` with coefficients of norm at
+most one and total degree at most $`c(j + 1)` for some $`c`. -/
 theorem mem_intWashnitzerAlgebra_iff_exists_hasSum [Finite σ] {π : K} (hπ0 : π ≠ 0)
     (hπ1 : ‖π‖ < 1) {f : MvPowerSeries σ K} :
     f ∈ intWashnitzerAlgebra σ K ↔ ∃ c : ℕ, ∃ P : ℕ → MvPolynomial σ K,
@@ -476,8 +512,9 @@ theorem mem_intWashnitzerAlgebra_iff_exists_hasSum [Finite σ] {π : K} (hπ0 : 
     exact (mul_le_of_le_one_right (by positivity) (hP1 j t)).trans
       (pow_le_pow_of_le_one hπ.le hπ1.le hj)
 
-/-- **`K⟨X⟩† = K°⟨X⟩†[1/π]`.** For `π ∈ K` with `0 < ‖π‖ < 1`, a series is overconvergent iff
-some power of `π` multiplies it into the integral Monsky–Washnitzer algebra. -/
+/-- *$`K\langle X\rangle^\dagger = K^\circ\langle X\rangle^\dagger[1/\pi]`.* For $`\pi \in K` with
+$`0 < \|\pi\| < 1`, a series is overconvergent iff some power of {lean}`π` multiplies it into the
+integral Monsky–Washnitzer algebra. -/
 theorem mem_washnitzerAlgebra_iff_exists_C_pow_mul_mem {π : K} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1)
     {f : MvPowerSeries σ K} :
     f ∈ washnitzerAlgebra σ K ↔ ∃ k : ℕ, C (π ^ k) * f ∈ intWashnitzerAlgebra σ K := by
@@ -503,8 +540,8 @@ theorem mem_washnitzerAlgebra_iff_exists_C_pow_mul_mem {π : K} (hπ0 : π ≠ 0
 
 namespace intWashnitzerAlgebra
 
-/-- **Divisibility by constants.** Over a field, a series in `K°⟨X⟩†` is a multiple of the
-constant `a ∈ K°` iff its Gauss norm is at most `‖a‖`. -/
+/-- *Divisibility by constants.* Over a field, a series in $`K^\circ\langle X\rangle^\dagger` is a
+multiple of the constant $`a \in K^\circ` iff its Gauss norm is at most $`\|a\|`. -/
 theorem mem_span_algebraMap_iff_norm_le {a : Subring.unitClosedBall K}
     {f : intWashnitzerAlgebra σ K} :
     f ∈ Ideal.span {algebraMap (Subring.unitClosedBall K) (intWashnitzerAlgebra σ K) a} ↔
@@ -525,9 +562,9 @@ theorem mem_span_algebraMap_iff_norm_le {a : Subring.unitClosedBall K}
 
 end intWashnitzerAlgebra
 
-/-- **Units of the integral Monsky–Washnitzer algebra.** Over an ultrametric normed field, a
-series in `K°⟨X⟩†` is a unit there iff its constant coefficient has norm one and every other
-coefficient has norm less than one. -/
+/-- *Units of the integral Monsky–Washnitzer algebra.* Over an ultrametric normed field, a series in
+$`K^\circ\langle X\rangle^\dagger` is a unit there iff its constant coefficient has norm one and
+every other coefficient has norm less than one. -/
 theorem isUnit_intWashnitzerAlgebra_iff {f : intWashnitzerAlgebra σ K} :
     IsUnit f ↔ ‖constantCoeff (f : MvPowerSeries σ K)‖ = 1 ∧
       ∀ t ≠ 0, ‖coeff t (f : MvPowerSeries σ K)‖ < 1 := by
@@ -567,10 +604,10 @@ theorem isUnit_intWashnitzerAlgebra_iff {f : intWashnitzerAlgebra σ K} :
     · simpa [hu, F] using congrArg Subtype.val u.mul_inv
     · simpa [hu, F] using congrArg Subtype.val u.inv_mul
 
-/-- **The Jacobson radical of the integral Monsky–Washnitzer algebra.** Over an ultrametric
-normed field, a series in `K°⟨X⟩†` lies in the Jacobson radical iff all its
-coefficients have norm less than one. In particular, for every constant `π` with `‖π‖ < 1` and
-every `f ∈ K°⟨X⟩†`, the series `1 + π f` is a unit. -/
+/-- *The Jacobson radical of the integral Monsky–Washnitzer algebra.* Over an ultrametric normed
+field, a series in $`K^\circ\langle X\rangle^\dagger` lies in the Jacobson radical iff all its
+coefficients have norm less than one. In particular, for every constant $`\pi` with $`\|\pi\| < 1`
+and every $`f \in K^\circ\langle X\rangle^\dagger`, the series $`1 + \pi f` is a unit. -/
 theorem mem_jacobson_intWashnitzerAlgebra_iff {f : intWashnitzerAlgebra σ K} :
     f ∈ Ring.jacobson (intWashnitzerAlgebra σ K) ↔
       ∀ t, ‖coeff t (f : MvPowerSeries σ K)‖ < 1 := by
@@ -621,7 +658,8 @@ local notation "R°" => Subring.unitClosedBall R
 
 namespace intWashnitzerAlgebra
 
-/-- **The coefficients of a series in `I · R°⟨X⟩†` lie in `I`**, for every ideal `I` of `R°`. -/
+/-- *The coefficients of a series in $`I \cdot R^\circ\langle X\rangle^\dagger` lie in {lean}`I`*,
+for every ideal {lean}`I` of $`R^\circ`. -/
 private theorem coeff_mem_of_mem_map {I : Ideal R°} {f : intWashnitzerAlgebra σ R}
     (hf : f ∈ I.map (algebraMap R° (intWashnitzerAlgebra σ R))) (t : σ →₀ ℕ) :
     (⟨coeff t (f : MvPowerSeries σ R), Subring.mem_unitClosedBall.2 (norm_coeff_le_one f t)⟩ :
@@ -634,8 +672,9 @@ private theorem coeff_mem_of_mem_map {I : Ideal R°} {f : intWashnitzerAlgebra �
   · convert add_mem hf hg using 1
     exact Subtype.ext (by simp)
 
-/-- **The polynomials lying in `I · R°⟨X⟩†` are those with coefficients in `I`.** For every ideal
-`I` of `R°`, the kernel of `R°[X] → R°⟨X⟩† ⧸ I` is `I · R°[X]`. -/
+/-- *The polynomials lying in $`I \cdot R^\circ\langle X\rangle^\dagger` are those with coefficients
+in {lean}`I`.* For every ideal {lean}`I` of $`R^\circ`, the kernel of
+$`R^\circ[X] \to R^\circ\langle X\rangle^\dagger / I` is $`I \cdot R^\circ[X]`. -/
 theorem ker_mkₐ_map_comp_ofMvPolynomial (I : Ideal R°) :
     RingHom.ker ((Ideal.Quotient.mkₐ R° (I.map (algebraMap R° (intWashnitzerAlgebra σ R)))).comp
       (ofMvPolynomial σ R) :
@@ -653,8 +692,10 @@ theorem ker_mkₐ_map_comp_ofMvPolynomial (I : Ideal R°) :
     rwa [Ideal.map_map, ← MvPolynomial.algebraMap_eq, AlgHom.comp_algebraMap,
       RingHom.coe_coe] at this
 
-/-- **The polynomials divisible by `ϖ` in `R°⟨X⟩†` are those divisible by `ϖ` in `R°[X]`.** The
-kernel of `R°[X] → R°⟨X⟩† ⧸ ϖ` is generated by `ϖ`. No hypothesis on `ϖ` is needed. -/
+/-- *The polynomials divisible by {lean}`ϖ` in $`R^\circ\langle X\rangle^\dagger` are those
+divisible by {lean}`ϖ` in $`R^\circ[X]`.* The kernel of
+$`R^\circ[X] \to R^\circ\langle X\rangle^\dagger / \varpi` is generated by {lean}`ϖ`. No hypothesis
+on {lean}`ϖ` is needed. -/
 theorem ker_mkₐ_comp_ofMvPolynomial (ϖ : R°) :
     RingHom.ker ((Ideal.Quotient.mkₐ R° (Ideal.span
       {algebraMap R° (intWashnitzerAlgebra σ R) ϖ})).comp (ofMvPolynomial σ R) :
@@ -676,9 +717,11 @@ local notation "K°" => Subring.unitClosedBall K
 
 namespace intWashnitzerAlgebra
 
-/-- **Series in `K°⟨X⟩†` are polynomials modulo `ϖ`.** For every nonzero `ϖ ∈ K°`, a series in
-`K°⟨X⟩†` is the sum of a polynomial with coefficients in `K°` and of `ϖ` times a series in
-`K°⟨X⟩†`: only finitely many of its coefficients have norm at least `‖ϖ‖`. -/
+/-- *Series in $`K^\circ\langle X\rangle^\dagger` are polynomials modulo {lean}`ϖ`.* For every
+nonzero $`\varpi \in K^\circ`, a series in $`K^\circ\langle X\rangle^\dagger` is the sum of a
+polynomial with coefficients in $`K^\circ` and of {lean}`ϖ` times a series in
+$`K^\circ\langle X\rangle^\dagger`: only finitely many of its coefficients have norm at least
+$`\|\varpi\|`. -/
 theorem exists_ofMvPolynomial_add_algebraMap_mul_eq {ϖ : K°} (hϖ : ϖ ≠ 0)
     (f : intWashnitzerAlgebra σ K) : ∃ (p : MvPolynomial σ K°) (g : intWashnitzerAlgebra σ K),
       ofMvPolynomial σ K p + algebraMap K° _ ϖ * g = f := by
@@ -718,7 +761,8 @@ theorem exists_ofMvPolynomial_add_algebraMap_mul_eq {ϖ : K°} (hϖ : ϖ ≠ 0)
   · simpa [coeff_C_mul] using hh t
   · simp [h, ← mul_assoc, ← map_mul, mul_inv_cancel₀ (show (ϖ : K) ≠ 0 by simpa using hϖ)]
 
-/-- **Polynomials surject onto `K°⟨X⟩† ⧸ I`** for every nonzero ideal `I` of `K°`. -/
+/-- *Polynomials surject onto $`K^\circ\langle X\rangle^\dagger / I`* for every nonzero ideal
+{lean}`I` of $`K^\circ`. -/
 theorem surjective_mkₐ_map_comp_ofMvPolynomial {I : Ideal K°} (hI : I ≠ ⊥) :
     Function.Surjective ((Ideal.Quotient.mkₐ K°
       (I.map (algebraMap K° (intWashnitzerAlgebra σ K)))).comp (ofMvPolynomial σ K)) := by
@@ -730,7 +774,8 @@ theorem surjective_mkₐ_map_comp_ofMvPolynomial {I : Ideal K°} (hI : I ≠ ⊥
   simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, map_add, map_mul,
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ hϖI), zero_mul, add_zero]
 
-/-- **Polynomials surject onto `K°⟨X⟩† ⧸ ϖ`** for every nonzero `ϖ ∈ K°`. -/
+/-- *Polynomials surject onto $`K^\circ\langle X\rangle^\dagger / \varpi`* for every nonzero
+$`\varpi \in K^\circ`. -/
 theorem surjective_mkₐ_comp_ofMvPolynomial {ϖ : K°} (hϖ : ϖ ≠ 0) :
     Function.Surjective ((Ideal.Quotient.mkₐ K° (Ideal.span
       {algebraMap K° (intWashnitzerAlgebra σ K) ϖ})).comp (ofMvPolynomial σ K)) := by
@@ -738,11 +783,12 @@ theorem surjective_mkₐ_comp_ofMvPolynomial {ϖ : K°} (hϖ : ϖ ≠ 0) :
     (by simpa using hϖ) using 4
   all_goals rw [Ideal.map_span, Set.image_singleton]
 
-/-- **Reduction of the integral Monsky–Washnitzer algebra.** For every nonzero ideal `I` of `K°`,
-`K°⟨X⟩† ⧸ I ≃ (K° ⧸ I)[X]`: overconvergent series with integral coefficients reduce modulo `I`
-to polynomials. For a uniformiser `π` and `I = (πᵐ)` this is `O_K⟨X⟩† ⧸ πᵐ ≃ (O_K ⧸ πᵐ)[X]`; for
-the maximal ideal of `K°` it identifies the special fibre of `K°⟨X⟩†` with the polynomial ring over
-the residue field. -/
+/-- *Reduction of the integral Monsky–Washnitzer algebra.* For every nonzero ideal {lean}`I` of
+$`K^\circ`, $`K^\circ\langle X\rangle^\dagger / I \simeq (K^\circ / I)[X]`: overconvergent series
+with integral coefficients reduce modulo {lean}`I` to polynomials. For a uniformiser $`\pi` and
+$`I = (\pi^m)` this is $`O_K\langle X\rangle^\dagger / \pi^m \simeq (O_K / \pi^m)[X]`; for the
+maximal ideal of $`K^\circ` it identifies the special fibre of $`K^\circ\langle X\rangle^\dagger`
+with the polynomial ring over the residue field. -/
 noncomputable def quotientMapEquivMvPolynomial {I : Ideal K°} (hI : I ≠ ⊥) :
     (intWashnitzerAlgebra σ K ⧸ I.map (algebraMap K° (intWashnitzerAlgebra σ K))) ≃ₐ[K°]
       MvPolynomial σ (K° ⧸ I) :=
@@ -750,7 +796,7 @@ noncomputable def quotientMapEquivMvPolynomial {I : Ideal K°} (hI : I ≠ ⊥) 
     (Ideal.quotientEquivAlgOfEq K° (ker_mkₐ_map_comp_ofMvPolynomial I)).trans
       (MvPolynomial.quotientEquivQuotientMvPolynomial I).symm
 
-/-- The reduction of the class of a polynomial over `K°` is its coefficientwise reduction. -/
+/-- The reduction of the class of a polynomial over $`K^\circ` is its coefficientwise reduction. -/
 @[simp]
 theorem quotientMapEquivMvPolynomial_mk_ofMvPolynomial {I : Ideal K°} (hI : I ≠ ⊥)
     (p : MvPolynomial σ K°) :
@@ -763,9 +809,10 @@ theorem quotientMapEquivMvPolynomial_mk_ofMvPolynomial {I : Ideal K°} (hI : I �
     Ideal.quotientKerAlgEquivOfSurjective_symm_apply, Ideal.quotientEquivAlgOfEq_mk,
     MvPolynomial.quotientEquivQuotientMvPolynomial_symm_mk]
 
-/-- **Homomorphisms out of `K°⟨X⟩†` are determined by the variables.** Two `K°`-algebra
-homomorphisms from `K°⟨X⟩†` into a `K°`-algebra `B` that is separated for the `ϖ`-adic topology
-of some nonzero `ϖ ∈ K°` agree as soon as they agree on the variables. -/
+/-- *Homomorphisms out of $`K^\circ\langle X\rangle^\dagger` are determined by the variables.* Two
+$`K^\circ`-algebra homomorphisms from $`K^\circ\langle X\rangle^\dagger` into a $`K^\circ`-algebra
+{lean}`B` that is separated for the {lean}`ϖ`-adic topology of some nonzero $`\varpi \in K^\circ`
+agree as soon as they agree on the variables. -/
 theorem algHom_ext {B : Type*} [CommRing B] [Algebra K° B] {ϖ : K°} (hϖ : ϖ ≠ 0)
     [IsHausdorff (Ideal.span {algebraMap K° B ϖ}) B] {φ ψ : intWashnitzerAlgebra σ K →ₐ[K°] B}
     (h : ∀ i, φ (ofMvPolynomial σ K (MvPolynomial.X i)) =
@@ -792,7 +839,7 @@ end Reduction
 
 section AdicCompletion
 
-/-! ### The `ϖ`-adic completion -/
+/-! ### The $`\varpi`-adic completion -/
 
 section NormedCommRing
 
@@ -804,25 +851,27 @@ local notation "T" => IsRestricted.subring (R := R) (fun _ : σ ↦ (1 : ℝ))
 namespace intWashnitzerAlgebra
 
 variable (σ R) in
-/-- The inclusion `R°⟨X⟩† → T°` of the integral Monsky–Washnitzer algebra into the closed unit
-ball `T°` of the unit-radius Tate algebra `T = R⟨X⟩`. The ring `T°` consists of the restricted
-series with coefficients in `R°`. -/
+/-- The inclusion $`R^\circ\langle X\rangle^\dagger \to T^\circ` of the integral Monsky–Washnitzer
+algebra into the closed unit ball $`T^\circ` of the unit-radius Tate algebra
+$`T = R\langle X\rangle`. The ring $`T^\circ` consists of the restricted series with coefficients in
+$`R^\circ`. -/
 noncomputable def toTate : intWashnitzerAlgebra σ R →+* Subring.unitClosedBall T :=
   ((washnitzerAlgebra.toTate σ R).toRingHom.comp (toWashnitzerAlgebra σ R)).codRestrict _
     fun f ↦ Subring.mem_unitClosedBall.2 (mem_intWashnitzerAlgebra_iff_norm_le_one.1 f.property)
 
-/-- The inclusion into `T°` does not change the underlying series. -/
+/-- The inclusion into $`T^\circ` does not change the underlying series. -/
 @[simp]
 theorem coe_toTate (f : intWashnitzerAlgebra σ R) :
     ((toTate σ R f : T) : MvPowerSeries σ R) = f :=
   washnitzerAlgebra.coe_toTate (toWashnitzerAlgebra σ R f)
 
-/-- The inclusion into `T°` is injective. -/
+/-- The inclusion into $`T^\circ` is injective. -/
 theorem toTate_injective : Function.Injective (toTate σ R) :=
   fun f g h ↦ Subtype.ext (by simpa using congrArg (fun x : Subring.unitClosedBall T ↦
     ((x : T) : MvPowerSeries σ R)) h)
 
-/-- The inclusion into `T°` sends a scalar `a ∈ R°` to the scalar `a` of the Tate algebra. -/
+/-- The inclusion into $`T^\circ` sends a scalar $`a \in R^\circ` to the scalar {lean}`a` of the
+Tate algebra. -/
 @[simp]
 theorem coe_toTate_algebraMap (a : R°) :
     (toTate σ R (algebraMap R° _ a) : T) = algebraMap R T a :=
@@ -841,8 +890,9 @@ local notation "T" => IsRestricted.subring (R := K) (fun _ : σ ↦ (1 : ℝ))
 
 namespace intWashnitzerAlgebra
 
-/-- **The powers of `ϖ K°⟨X⟩†`**: a series in `K°⟨X⟩†` lies in `(ϖ) ^ n` iff all its coefficients
-have norm at most `‖ϖ‖ ^ n`. -/
+/-- *The powers of $`\varpi K^\circ\langle X\rangle^\dagger`*: a series in
+$`K^\circ\langle X\rangle^\dagger` lies in $`(\varpi)^n` iff all its coefficients have norm at most
+$`\|\varpi\|^n`. -/
 theorem mem_span_algebraMap_pow_iff {ϖ : K°} (n : ℕ)
     {f : intWashnitzerAlgebra σ K} :
     f ∈ Ideal.span {algebraMap K° (intWashnitzerAlgebra σ K) ϖ} ^ n ↔
@@ -869,7 +919,7 @@ theorem mem_span_algebraMap_pow_iff {ϖ : K°} (n : ℕ)
     · simp only [MulMemClass.coe_mul, coe_algebraMap, SubmonoidClass.coe_pow]
       rw [mul_right_comm, ← map_mul, inv_mul_cancel₀ (pow_ne_zero n hϖ0), map_one, one_mul]
 
-/-- The multiplicative pseudo-uniformiser `ϖ` of the Tate algebra. -/
+/-- The multiplicative pseudo-uniformiser {lean}`ϖ` of the Tate algebra. -/
 private noncomputable def tatePseudoUniformizer {ϖ : K°} (hϖ : ϖ ≠ 0) (hϖ1 : ‖(ϖ : K)‖ < 1) :
     NormedRing.PseudoUniformizer T :=
   .ofAlgebraMap (c := (ϖ : K)) (by simpa using hϖ) hϖ1
@@ -885,16 +935,18 @@ private theorem mem_span_toTate_algebraMap_pow_iff {ϖ : K°} (hϖ : ϖ ≠ 0) (
     NormedRing.PseudoUniformizer.mem_span_toUnitClosedBall_pow_iff, tatePseudoUniformizer,
     NormedRing.PseudoUniformizer.coe_unit_ofAlgebraMap, norm_algebraMap']
 
-/-- The ideal `ϖ K°⟨X⟩†` is carried into the ideal `ϖ T°`. -/
+/-- The ideal $`\varpi K^\circ\langle X\rangle^\dagger` is carried into the ideal $`\varpi T^\circ`.
+-/
 theorem span_algebraMap_le_comap_toTate {ϖ : K°} :
     Ideal.span {algebraMap K° (intWashnitzerAlgebra σ K) ϖ} ≤
       (Ideal.span {toTate σ K (algebraMap K° _ ϖ)}).comap (toTate σ K) :=
   Ideal.span_le.2 (Set.singleton_subset_iff.2 (Ideal.mem_span_singleton_self _))
 
-/-- **`K°⟨X⟩† ⧸ ϖⁿ ≃ T° ⧸ ϖⁿ`.** Reduction modulo `ϖⁿ` identifies the integral Monsky–Washnitzer
-algebra with the closed unit ball `T°` of the Tate algebra: the overconvergent series are dense
-in `T°`, and an overconvergent series divisible by `ϖⁿ` in `T°` is divisible by `ϖⁿ` in
-`K°⟨X⟩†`. -/
+/-- *$`K^\circ\langle X\rangle^\dagger / \varpi^n \simeq T^\circ / \varpi^n`.* Reduction modulo
+$`\varpi^n` identifies the integral Monsky–Washnitzer algebra with the closed unit ball $`T^\circ`
+of the Tate algebra: the overconvergent series are dense in $`T^\circ`, and an overconvergent series
+divisible by $`\varpi^n` in $`T^\circ` is divisible by $`\varpi^n` in
+$`K^\circ\langle X\rangle^\dagger`. -/
 theorem quotientMap_toTate_bijective {ϖ : K°} (hϖ : ϖ ≠ 0) (n : ℕ) :
     Function.Bijective (Ideal.quotientMap (Ideal.span {toTate σ K (algebraMap K° _ ϖ)} ^ n)
       (toTate σ K) ((Ideal.pow_right_mono span_algebraMap_le_comap_toTate n).trans
@@ -931,8 +983,8 @@ theorem quotientMap_toTate_bijective {ϖ : K°} (hϖ : ϖ ≠ 0) (n : ℕ) :
 
 variable [CompleteSpace K]
 
-/-- **`K°⟨X⟩` is `ϖ`-adically complete**: over a complete field, the closed unit ball `T°` of the
-Tate algebra is complete for the `ϖ`-adic topology. -/
+/-- *$`K^\circ\langle X\rangle` is {lean}`ϖ`-adically complete*: over a complete field, the closed
+unit ball $`T^\circ` of the Tate algebra is complete for the {lean}`ϖ`-adic topology. -/
 theorem isAdicComplete_span_toTate_algebraMap {ϖ : K°} (hϖ1 : ‖(ϖ : K)‖ < 1) :
     IsAdicComplete (Ideal.span {toTate σ K (algebraMap K° _ ϖ)}) (Subring.unitClosedBall T) := by
   rcases eq_or_ne ϖ 0 with rfl | hϖ
@@ -942,10 +994,12 @@ theorem isAdicComplete_span_toTate_algebraMap {ϖ : K°} (hϖ1 : ‖(ϖ : K)‖ 
   exact NormedRing.PseudoUniformizer.isAdicComplete_span_toUnitClosedBall _
 
 variable (σ) in
-/-- **The `ϖ`-adic completion of `K°⟨X⟩†` is `K°⟨X⟩`.** Over a complete ultrametric normed field,
-for `ϖ ∈ K°` with `0 < ‖ϖ‖ < 1`, the `ϖ`-adic completion of the integral Monsky–Washnitzer algebra
-is the closed unit ball `T°` of the Tate algebra, the restricted series with coefficients in
-`K°`. The isomorphism extends `intWashnitzerAlgebra.toTate` (`adicCompletionEquiv_of`). -/
+/-- *The {lean}`ϖ`-adic completion of $`K^\circ\langle X\rangle^\dagger` is
+$`K^\circ\langle X\rangle`.* Over a complete ultrametric normed field, for $`\varpi \in K^\circ`
+with $`0 < \|\varpi\| < 1`, the {lean}`ϖ`-adic completion of the integral Monsky–Washnitzer algebra
+is the closed unit ball $`T^\circ` of the Tate algebra, the restricted series with coefficients in
+$`K^\circ`. The isomorphism extends {name}`intWashnitzerAlgebra.toTate`
+({forward}`adicCompletionEquiv_of`). -/
 noncomputable def adicCompletionEquiv {ϖ : K°} (hϖ : ϖ ≠ 0) (hϖ1 : ‖(ϖ : K)‖ < 1) :
     AdicCompletion (Ideal.span {algebraMap K° (intWashnitzerAlgebra σ K) ϖ})
       (intWashnitzerAlgebra σ K) ≃+* Subring.unitClosedBall T :=
@@ -954,7 +1008,8 @@ noncomputable def adicCompletionEquiv {ϖ : K°} (hϖ : ϖ ≠ 0) (hϖ1 : ‖(ϖ
     span_algebraMap_le_comap_toTate (quotientMap_toTate_bijective hϖ))).trans
     (AdicCompletion.ofAlgEquiv _).symm.toRingEquiv
 
-/-- The completion comparison extends the inclusion `K°⟨X⟩† → T°`. -/
+/-- The completion comparison extends the inclusion $`K^\circ\langle X\rangle^\dagger \to T^\circ`.
+-/
 @[simp]
 theorem adicCompletionEquiv_of {ϖ : K°} (hϖ : ϖ ≠ 0) (hϖ1 : ‖(ϖ : K)‖ < 1)
     (f : intWashnitzerAlgebra σ K) :
@@ -988,17 +1043,18 @@ end AdicCompletion
 
 end TauCeti.Dagger
 
-/-! The power-bounded characterisation is stated outside the scope of
-`MvPowerSeries.WithPiTopology` opened above, so that power-boundedness refers to the Gauss norm
-topology of `K⟨X⟩†` rather than to the coefficientwise topology. -/
+/-! The power-bounded characterisation is stated outside the scope of the scoped coefficientwise
+topology namespace MvPowerSeries.WithPiTopology opened above, so that power-boundedness refers to
+the Gauss norm topology of $`K\langle X\rangle^\dagger` rather than to the coefficientwise topology.
+-/
 
 namespace TauCeti.Dagger
 
 variable {σ K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-/-- **The integral Monsky–Washnitzer algebra is the ring of power-bounded elements**: an
-overconvergent series has all its coefficients in `K°` iff it is power-bounded for the Gauss norm
-topology. -/
+/-- *The integral Monsky–Washnitzer algebra is the ring of power-bounded elements*: an
+overconvergent series has all its coefficients in $`K^\circ` iff it is power-bounded for the Gauss
+norm topology. -/
 theorem mem_intWashnitzerAlgebra_iff_isPowerBounded {f : washnitzerAlgebra σ K} :
     (f : MvPowerSeries σ K) ∈ intWashnitzerAlgebra σ K ↔ Huber.IsPowerBounded f := by
   rw [mem_intWashnitzerAlgebra_iff_norm_le_one, washnitzerAlgebra.isPowerBounded_iff_norm_le_one]

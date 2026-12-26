@@ -7,25 +7,28 @@ module
 
 public import TauCeti.RingTheory.CyclicCohomology.Matrix
 public import TauCeti.RingTheory.CyclicCohomology.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix extension of relative cyclic cochains
 
-A relative cyclic cochain on the forced unitization `A⁺ = Unitization R A` vanishes when all its
-arguments are scalar. Its matrix extension `φ#Tr` is a sum of values of `φ` on entries of the
-matrix arguments, so it vanishes when all its arguments are scalar matrices, that is matrices with
-entries in the image of `R → A⁺`. This is why the classes of scalar matrices pair trivially with
-relative cyclic cohomology.
+A relative cyclic cochain on the forced unitization $`A^+` $`=` {forward_lean}`Unitization R A`
+vanishes when all its arguments are scalar. Its matrix extension $`\varphi \# \operatorname{Tr}` is
+a sum of values of $`\varphi` on entries of the matrix arguments, so it vanishes when all its
+arguments are scalar matrices, that is matrices with entries in the image of $`R \to A^+`. This is
+why the classes of scalar matrices pair trivially with relative cyclic cohomology.
 
 ## Main results
 
-* `TauCeti.matrixCochainExtension_map_algebraMap_eq_zero`: the matrix extension of a relative
-  cyclic cochain vanishes when all its arguments are scalar matrices.
+* {forward}`TauCeti.matrixCochainExtension_map_algebraMap_eq_zero`: the matrix extension of a
+  relative cyclic cochain vanishes when all its arguments are scalar matrices.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1 and §3.
-* J.-L. Loday, *Cyclic Homology*, §1.4.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1 and §3.
+* J.-L. Loday, _Cyclic Homology_, §1.4.
 -/
 
 public section

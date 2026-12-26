@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finitely generated unit groups lie in `S`-units for a finite `S`
+# Finitely generated unit groups lie in $`S`-units for a finite $`S`
 
-Let `R` be a Dedekind domain with fraction field `K`. A nonzero element of `K` has valuation `1`
-at all but finitely many height-one primes of `R`. Collecting these finite supports over a finite
-generating set shows that a finitely generated subgroup of `Kˣ` lies in the `S`-units for one
-finite set `S` of primes, and likewise for a finitely generated subgroup of a finite product of
-copies of `Kˣ`, coordinatewise.
+Let $`R` be a Dedekind domain with fraction field $`K`. A nonzero element of $`K` has valuation $`1`
+at all but finitely many height-one primes of $`R`. Collecting these finite supports over a finite
+generating set shows that a finitely generated subgroup of $`K^x` lies in the $`S`-units for one
+finite set $`S` of primes, and likewise for a finitely generated subgroup of a finite product of
+copies of $`K^x`, coordinatewise.
 
 ## Main results
 
-* `Subgroup.FG.exists_finset_le_unit`: a finitely generated subgroup of `Kˣ` is contained in
-  `S.unit K` for some finite set `S` of height-one primes of `R`.
-* `Subgroup.FG.exists_finset_le_pi_unit`: a finitely generated subgroup of `ι → Kˣ`, for finite
-  `ι`, is contained in the product of copies of `S.unit K` for one finite `S`.
-* `Subgroup.fg_of_le_unit`: conversely, when `Rˣ` is finitely generated, every subgroup of `Kˣ`
-  contained in `S.unit K` for a finite `S` is finitely generated.
-* `Subgroup.fg_iff_exists_finset_le_unit`: when `Rˣ` is finitely generated, a subgroup of `Kˣ` is
-  finitely generated exactly when it lies in the `S`-units for some finite `S`.
+* {forward}`Subgroup.FG.exists_finset_le_unit`: a finitely generated subgroup of $`K^x` is contained
+  in the $`S`-units of $`K` for some finite set $`S` of height-one primes of $`R`.
+* {forward}`Subgroup.FG.exists_finset_le_pi_unit`: a finitely generated subgroup of
+  $`\iota \to K^x`, for finite $`\iota`, is contained in the product of copies of the $`S`-units
+  {name}`Set.unit` of $`K` for one finite $`S`.
+* {forward}`Subgroup.fg_of_le_unit`: conversely, when $`R^x` is finitely generated, every subgroup
+  of $`K^x` contained in the $`S`-units of $`K` for a finite $`S` is finitely generated.
+* {forward}`Subgroup.fg_iff_exists_finset_le_unit`: when $`R^x` is finitely generated, a subgroup of
+  $`K^x` is finitely generated exactly when it lies in the $`S`-units for some finite $`S`.
 -/
 
 public section
@@ -37,8 +41,8 @@ namespace Subgroup.FG
 variable (R : Type*) {K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- A finitely generated subgroup of the units of a fraction field is contained in the `S`-units
-for one finite set `S` of height-one primes. -/
+/-- A finitely generated subgroup of the units of a fraction field is contained in the $`S`-units
+for one finite set $`S` of height-one primes. -/
 theorem exists_finset_le_unit {Γ : Subgroup Kˣ} (hΓ : Γ.FG) :
     ∃ S : Finset (HeightOneSpectrum R), Γ ≤ (S : Set (HeightOneSpectrum R)).unit K := by
   classical
@@ -53,7 +57,7 @@ theorem exists_finset_le_unit {Γ : Subgroup Kˣ} (hΓ : Γ.FG) :
   exact hv (hfin.mem_toFinset.mpr (Set.mem_biUnion hx hvx))
 
 /-- A finitely generated group of tuples in the units of a fraction field is contained in a
-product of `S`-unit groups for one finite set `S` of height-one primes. -/
+product of $`S`-unit groups for one finite set $`S` of height-one primes. -/
 theorem exists_finset_le_pi_unit {ι : Type*} [Finite ι] {Γ : Subgroup (ι → Kˣ)} (hΓ : Γ.FG) :
     ∃ S : Finset (HeightOneSpectrum R),
       Γ ≤ Subgroup.pi Set.univ (fun _ : ι ↦ (S : Set (HeightOneSpectrum R)).unit K) := by
@@ -73,16 +77,16 @@ namespace Subgroup
 variable {R : Type*} {K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- **A subgroup of `S`-units is finitely generated** when `S` is finite and `Rˣ` is finitely
-generated: it is a subgroup of the finitely generated commutative group `S.unit K`
-(`Set.unit_fg_of_units`). -/
+/-- *A subgroup of {lean}`S`-units is finitely generated* when {lean}`S` is finite and $`R^x` is
+finitely generated: it is a subgroup of the finitely generated commutative group {lean}`S.unit K`
+({name}`Set.unit_fg_of_units`). -/
 theorem fg_of_le_unit [Monoid.FG Rˣ] {S : Set (HeightOneSpectrum R)} [Finite S]
     {Γ : Subgroup Kˣ} (h : Γ ≤ S.unit K) : Γ.FG :=
   ((Group.fg_iff_subgroup_fg _).mp (Set.unit_fg_of_units S K)).of_le h
 
 variable (R) in
-/-- **Finitely generated subgroups of `Kˣ` are the subgroups of `S`-units for finite `S`**, when
-`Rˣ` is finitely generated (for instance for the ring of integers of a number field, by
+/-- *Finitely generated subgroups of $`K^x` are the subgroups of $`S`-units for finite $`S`*, when
+$`R^x` is finitely generated (for instance for the ring of integers of a number field, by
 Dirichlet's unit theorem). -/
 theorem fg_iff_exists_finset_le_unit [Monoid.FG Rˣ] {Γ : Subgroup Kˣ} :
     Γ.FG ↔ ∃ S : Finset (HeightOneSpectrum R), Γ ≤ (S : Set (HeightOneSpectrum R)).unit K :=

@@ -14,9 +14,10 @@ set_option doc.verso true
 /-!
 # Pascal sums for generalized binomial coefficients
 
-Weight a sequence $`u : \mathbb{N} \to M` by `Ring.choose m i`. Increasing $`m` by one adds the
-weighted sum of the shift $`i \mapsto u (i + 1)`. With alternating weights
-`(-1 : R) ^ i * Ring.choose m i`, the shifted sum instead appears on the other side of the identity.
+Weight a sequence $`u : \mathbb{N} \to M` by {name}`Ring.choose` applied to $`m` and $`i`.
+Increasing $`m` by one adds the weighted sum of the shift $`i \mapsto u (i + 1)`. With alternating
+weights $`(-1)^i \binom{m}{i}` in $`R` (with {name}`Ring.choose` applied to $`m` and $`i`), the
+shifted sum instead appears on the other side of the identity.
 
 * {forward}`Nat.sum_range_ringChoose_add_one_smul` and
   {forward}`Nat.sum_range_neg_one_pow_mul_ringChoose_smul` sum through index $`N`, so the shifted

@@ -11,121 +11,153 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 public import TauCeti.RingTheory.Henselian.Basic
 import TauCeti.RingTheory.Valuation.ValuationSubring
 import TauCeti.Algebra.CharP.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ring of integers of a single adic completion
 
-The ring of integers `𝒪_v` of the completion `K_v` of the fraction field of a Dedekind domain `R`
-at a height-one prime `v` is a local ring, and this file collects what it is: its maximal ideal
-contracts to `v` itself, its ideal filtration is the valuation filtration `K_v` induces on it, and
-in the subspace topology it is a complete `𝔪`-adic — hence Henselian — local ring.
-The scope `AdicCompletionIntegers` lets an algebra action on `R` act on this valuation ring
-through its canonical `R`-algebra action, without changing ambient actions elsewhere.
+The ring of integers $`\mathcal{O}_v` of the completion $`K_v` of the fraction field of a Dedekind
+domain $`R` at a height-one prime $`v` is a local ring, and this file collects what it is: its
+maximal ideal contracts to $`v` itself, its ideal filtration is the valuation filtration $`K_v`
+induces on it, and in the subspace topology it is a complete $`\mathfrak{m}`-adic — hence Henselian
+— local ring. The scope AdicCompletionIntegers lets an algebra action on $`R` act on this
+valuation ring through its canonical $`R`-algebra action, without changing ambient actions
+elsewhere.
 
 Everything here concerns one completion. The comparison of two completions along an extension
-`w ∣ v` is `TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension`.
+$`w \mid v` is {module -checked}`TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletion_charZero`: a completion of a field of
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletion_charZero`: a completion of a field of
   characteristic zero has characteristic zero.
-* `algebraMap_adicCompletion_eq_algebraMap_adicCompletionIntegers` (in the same namespace): an
-  element of `R` maps to `K_v` through `K` as it does through `𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.under_maximalIdeal_adicCompletionIntegers`: `v` is the
-  prime lying under the maximal ideal of `𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_algebraMap`: the valuation of `K_v`
-  restricts to the `v`-adic valuation of `K`.
-* `IsDedekindDomain.HeightOneSpectrum.algebraMap_mem_adicCompletionIntegers_iff`: an element of
-  `K` maps into `𝒪_v` exactly when it is integral at `v`.
-* `IsDedekindDomain.HeightOneSpectrum.algebraMap_dvd_algebraMap_adicCompletionIntegers_iff`:
-  divisibility of images of elements of `R` in `𝒪_v` is comparison of their `v`-adic valuations.
-* `IsDedekindDomain.HeightOneSpectrum.isUnit_algebraMap_adicCompletionIntegers_iff`: an element
-  of `R` maps to a unit of `𝒪_v` exactly when it does not belong to `v`.
-* `IsDedekindDomain.HeightOneSpectrum.natCard_quotient_span_algebraMap_adicCompletionIntegers`:
-  consequently `𝒪_v` modulo such an element is trivial.
-* `IsDedekindDomain.HeightOneSpectrum.isUnit_natCast_adicCompletionIntegers_iff`: a natural
-  number is a unit of `𝒪_v` exactly when its image in `R` does not belong to `v`.
-* `exists_span_algebraMap_adicCompletionIntegers_eq_maximalIdeal_pow` (in the same namespace): a
-  nonzero element of `R` generates a power of the maximal ideal of `𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.map_asIdeal_adicCompletionIntegers`: `v` generates the
-  maximal ideal of `𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.mem_maximalIdeal_pow_iff`: membership in `𝔪 ^ n` is the
-  valuation bound `≤ exp (-n)`, identifying the ideal filtration with the valuation filtration.
-  `IsDedekindDomain.HeightOneSpectrum.mem_asIdeal_pow_iff_valued_algebraMap_le` is the same
-  statement for `v ^ n` and elements of `R`.
-* `IsDedekindDomain.HeightOneSpectrum.under_maximalIdeal_pow_adicCompletionIntegers`: so `𝔪 ^ n`
-  contracts to `v ^ n`.
-* `IsDedekindDomain.HeightOneSpectrum.exists_ne_zero_mem_maximalIdeal_valued_lt`: the maximal
-  ideal contains a nonzero element whose valuation is below two prescribed nonzero bounds.
-* `IsDedekindDomain.HeightOneSpectrum.isOpen_setOf_valued_le`: a closed valuation ball of `K_v`
-  around the origin is open.
-* `IsDedekindDomain.HeightOneSpectrum.isAdic_maximalIdeal_adicCompletionIntegers`: the subspace
-  topology on `𝒪_v` is the `𝔪`-adic one. The instances
-  `isLinearTopology_adicCompletionIntegers` and `fact_isAdic_maximalIdeal_adicCompletionIntegers`
-  (in the same namespace) record this for formal-group points with parameters in `𝔪`.
-* `IsDedekindDomain.HeightOneSpectrum.exists_valued_sub_le`: every element of `𝒪_v` is
-  congruent to an element of `R` modulo any power of the maximal ideal, so `R` is dense in `𝒪_v`;
-  `IsDedekindDomain.HeightOneSpectrum.exists_algebraMap_sub_mem_maximalIdeal_pow` states this as
-  membership in `𝔪 ^ n`, and
-  `IsDedekindDomain.HeightOneSpectrum.exists_algebraMap_sub_mem_span_singleton` states the same
-  approximation modulo any nonzero principal ideal of `𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.quotientMap_maximalIdeal_pow_bijective`: consequently the
-  maps `R ⧸ v ^ n → 𝒪_v ⧸ 𝔪 ^ n` are bijective.
-* `IsDedekindDomain.HeightOneSpectrum.denseRange_algebraMap_adicCompletionIntegers`: the
-  corresponding density statement for the canonical map `R → 𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletionIntegers`: consequently the
-  residue field of `v` is the residue field of `𝒪_v`;
-  `residueFieldEquivAdicCompletionIntegers_apply_mk` describes that isomorphism on a quotient
-  representative, and `residue_algebraMap_adicCompletionIntegers_surjective` (in the same
-  namespace) states that `R` maps onto the residue field of `𝒪_v`;
-  `residue_algebraMap_adicCompletionIntegers_eq_iff` (in the same namespace) states that two
-  elements of `R` have the same reduction exactly when their difference lies in `v`.
-* `IsDedekindDomain.HeightOneSpectrum.residue_mul_eq_residue_mul_iff`: for `ϖ` of valuation
-  `exp (-1)`, the residues of `ϖ t` and `ϖ t′` agree exactly when `t - t′ ∈ 𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.quotientResidue`: for an ideal `𝔪 ⊆ v`, reduction
-  `R → 𝒪_v ⧸ 𝔭_v` to the residue field of `𝒪_v` factors through `R ⧸ 𝔪`, giving a map
-  `R ⧸ 𝔪 → 𝒪_v ⧸ 𝔭_v`.
-* `IsDedekindDomain.HeightOneSpectrum.natCard_residueField_adicCompletionIntegers_eq_absNorm`: the
-  residue field of `𝒪_v` has as many elements as the absolute norm of `v`.
-* `IsDedekindDomain.HeightOneSpectrum.charP_residueField_adicCompletionIntegers`: when `v`
-  contains the prime `p`, the residue field of `𝒪_v` has characteristic `p`.
-* `IsDedekindDomain.HeightOneSpectrum.exists_isUnit_adicCompletionIntegers_of_valuation_eq_one`:
-  an element of `K` of valuation one maps to a unit of `𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.exists_mem_adicCompletionIntegers_inv_notMem`: `K_v` has a
-  unit in `𝒪_v` whose inverse is not in `𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSubmodule`: `𝒪_v` as an
-  `R`-submodule of `K_v`, whose quotient `K_v ⧸ 𝒪_v` is the module of principal parts at `v`.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletion_eq_algebraMap_adicCompletionIntegers)}`algebraMap_adicCompletion_eq_algebraMap_adicCompletionIntegers`
+  (in the same namespace): an element of $`R` maps to $`K_v` through $`K` as it does through
+  $`\mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.under_maximalIdeal_adicCompletionIntegers`: $`v` is
+  the prime lying under the maximal ideal of $`\mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_algebraMap`: the valuation of
+  $`K_v` restricts to the $`v`-adic valuation of $`K`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.algebraMap_mem_adicCompletionIntegers_iff`: an
+  element of $`K` maps into $`\mathcal{O}_v` exactly when it is integral at $`v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.algebraMap_dvd_algebraMap_adicCompletionIntegers_iff`:
+  divisibility of images of elements of $`R` in $`\mathcal{O}_v` is comparison of their $`v`-adic
+  valuations.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isUnit_algebraMap_adicCompletionIntegers_iff`: an
+  element of $`R` maps to a unit of $`\mathcal{O}_v` exactly when it does not belong to $`v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.natCard_quotient_span_algebraMap_adicCompletionIntegers`:
+  consequently $`\mathcal{O}_v` modulo such an element is trivial.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isUnit_natCast_adicCompletionIntegers_iff`: a natural
+  number is a unit of $`\mathcal{O}_v` exactly when its image in $`R` does not belong to $`v`.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.exists_span_algebraMap_adicCompletionIntegers_eq_maximalIdeal_pow)}`exists_span_algebraMap_adicCompletionIntegers_eq_maximalIdeal_pow`
+  (in the same namespace): a nonzero element of $`R` generates a power of the maximal ideal of
+  $`\mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.map_asIdeal_adicCompletionIntegers`: $`v` generates
+  the maximal ideal of $`\mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.mem_maximalIdeal_pow_iff`: membership in
+  $`\mathfrak{m}^n` is the valuation bound $`\le \exp (-n)`, identifying the ideal filtration with
+  the valuation filtration.
+  {forward}`IsDedekindDomain.HeightOneSpectrum.mem_asIdeal_pow_iff_valued_algebraMap_le` is the same
+  statement for $`v^n` and elements of $`R`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.under_maximalIdeal_pow_adicCompletionIntegers`: so
+  $`\mathfrak{m}^n` contracts to $`v^n`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.exists_ne_zero_mem_maximalIdeal_valued_lt`: the
+  maximal ideal contains a nonzero element whose valuation is below two prescribed nonzero bounds.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isOpen_setOf_valued_le`: a closed valuation ball of
+  $`K_v` around the origin is open.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isAdic_maximalIdeal_adicCompletionIntegers`: the
+  subspace topology on $`\mathcal{O}_v` is the $`\mathfrak{m}`-adic one. The instances
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.isLinearTopology_adicCompletionIntegers)}`isLinearTopology_adicCompletionIntegers`
+  and
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.fact_isAdic_maximalIdeal_adicCompletionIntegers)}`fact_isAdic_maximalIdeal_adicCompletionIntegers`
+  (in the same namespace) record this for formal-group points with parameters in $`\mathfrak{m}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.exists_valued_sub_le`: every element of
+  $`\mathcal{O}_v` is congruent to an element of $`R` modulo any power of the maximal ideal, so $`R`
+  is dense in $`\mathcal{O}_v`;
+  {forward}`IsDedekindDomain.HeightOneSpectrum.exists_algebraMap_sub_mem_maximalIdeal_pow` states
+  this as membership in $`\mathfrak{m}^n`, and
+  {forward}`IsDedekindDomain.HeightOneSpectrum.exists_algebraMap_sub_mem_span_singleton` states the
+  same approximation modulo any nonzero principal ideal of $`\mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.quotientMap_maximalIdeal_pow_bijective`: consequently
+  the maps $`R / v^n \to \mathcal{O}_v / \mathfrak{m}^n` are bijective.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.denseRange_algebraMap_adicCompletionIntegers`: the
+  corresponding density statement for the canonical map $`R \to \mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletionIntegers`:
+  consequently the residue field of $`v` is the residue field of $`\mathcal{O}_v`;
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletionIntegers_apply_mk)}`residueFieldEquivAdicCompletionIntegers_apply_mk`
+  describes that isomorphism on a quotient representative, and
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.residue_algebraMap_adicCompletionIntegers_surjective)}`residue_algebraMap_adicCompletionIntegers_surjective`
+  (in the same namespace) states that $`R` maps onto the residue field of $`\mathcal{O}_v`;
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.residue_algebraMap_adicCompletionIntegers_eq_iff)}`residue_algebraMap_adicCompletionIntegers_eq_iff`
+  (in the same namespace) states that two elements of $`R` have the same reduction exactly when
+  their difference lies in $`v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.residue_mul_eq_residue_mul_iff`: for $`\varpi` of
+  valuation $`\exp (-1)`, the residues of $`\varpi t` and $`\varpi t'` agree exactly when
+  $`t - t' \in \mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.quotientResidue`: for an ideal
+  $`\mathfrak{m} \subseteq v`, reduction $`R \to \mathcal{O}_v / \mathfrak{p}_v` to the residue
+  field of $`\mathcal{O}_v` factors through $`R / \mathfrak{m}`, giving a map
+  $`R / \mathfrak{m} \to \mathcal{O}_v / \mathfrak{p}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.natCard_residueField_adicCompletionIntegers_eq_absNorm`:
+  the residue field of $`\mathcal{O}_v` has as many elements as the absolute norm of $`v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.charP_residueField_adicCompletionIntegers`: when $`v`
+  contains the prime $`p`, the residue field of $`\mathcal{O}_v` has characteristic $`p`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.exists_isUnit_adicCompletionIntegers_of_valuation_eq_one`:
+  an element of $`K` of valuation one maps to a unit of $`\mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.exists_mem_adicCompletionIntegers_inv_notMem`: $`K_v`
+  has a unit in $`\mathcal{O}_v` whose inverse is not in $`\mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSubmodule`: $`\mathcal{O}_v` as
+  an $`R`-submodule of $`K_v`, whose quotient $`K_v / \mathcal{O}_v` is the module of principal
+  parts at $`v`.
 
 ## Implementation notes
 
-`Mathlib.NumberTheory.NumberField.Completion.FinitePlace` supplies two instances used throughout —
-`IsDiscreteValuationRing (v.adicCompletionIntegers K)` and
-`(Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰).IsRankOneDiscrete`. Both are stated there for an
-arbitrary Dedekind domain and its fraction field, not for number fields, so nothing here depends on
-number-field theory; they simply live in that module upstream. This note records the reason so the
-placement of a `NumberTheory` import inside `RingTheory` is not mistaken for a layering slip.
+{module}`Mathlib.NumberTheory.NumberField.Completion.FinitePlace` supplies two instances used
+throughout —
+{lean}`∀ (R K : Type) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K] (v : IsDedekindDomain.HeightOneSpectrum R), IsDiscreteValuationRing (v.adicCompletionIntegers K)`
+and
+{lean}`∀ (R K : Type) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K] (v : IsDedekindDomain.HeightOneSpectrum R), (Valued.v : Valuation (v.adicCompletion K) (WithZero (Multiplicative ℤ))).IsRankOneDiscrete`
+(rank-one discreteness of the completed valuation). Both are stated there for an arbitrary
+Dedekind domain and its fraction field, not for number fields, so nothing here depends on
+number-field theory; they simply live in that module upstream. This note records the reason so
+the placement of a NumberTheory import inside RingTheory is not mistaken for a layering slip.
 
 ## Motivation
 
-These results are consumed by a semilocal comparison in explicit `2`-descent, which matches a
+These results are consumed by a semilocal comparison in explicit $`2`-descent, which matches a
 square class of a global étale algebra with its images in the completions, and by the local
 valuation conditions that cut out congruence subgroups of the ideles. Nothing here mentions
 a curve — each statement is about a Dedekind domain and one of its completions.
 
 ## Provenance
 
-Adapted, with the author's proof, from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at commit `66889eada51a`),
-`EllipticCurves/Mathlib/Basic.lean` line 594, and
-`EllipticCurves/Mathlib/AdicCompletionExtension.lean` for the filtration and Henselian results,
-and for `residueFieldEquivAdicCompletionIntegers` and the approximation modulo the maximal ideal
-behind it, which `exists_valued_sub_le` generalizes to every power of the maximal ideal.
-The source states the contraction with `Ideal.comap` of an `algebraMap`; Mathlib spells that
-`Ideal.under`, which is used here.
+Adapted, with the author's proof, from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at commit
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/Mathlib/Basic.lean][Basic] line 594, and
+[EllipticCurves/Mathlib/AdicCompletionExtension.lean][AdicCompletionExtension] for the filtration
+and Henselian results, and for
+{forward (full := IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletionIntegers)}`residueFieldEquivAdicCompletionIntegers`
+and the approximation modulo the maximal ideal behind it, which
+{forward (full := IsDedekindDomain.HeightOneSpectrum.exists_valued_sub_le)}`exists_valued_sub_le`
+generalizes to every power of the maximal ideal. The source states the contraction with
+{name}`Ideal.comap` of an {name}`algebraMap`; Mathlib spells that {name}`Ideal.under`, which is used
+here.
 
-`residue_mul_eq_residue_mul_iff` follows `New.SiegelWeil.polarResidue_eq_iff` in
-`src/Lib/SiegelWeil/NeighbourLattices.lean` of `grh-lean` (https://github.com/lsernau/grh-lean,
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`; Apache 2.0, Copyright 2026 Anthropic, PBC).
+{forward (full := IsDedekindDomain.HeightOneSpectrum.residue_mul_eq_residue_mul_iff)}`residue_mul_eq_residue_mul_iff`
+follows the source's polar-residue criterion in
+[src/Lib/SiegelWeil/NeighbourLattices.lean][NeighbourLattices] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]; Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Basic]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Basic.lean
+[AdicCompletionExtension]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/AdicCompletionExtension.lean
+[NeighbourLattices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/NeighbourLattices.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -139,7 +171,7 @@ variable {R K S : Type*} [CommRing R] [IsDedekindDomain R] [Field K]
   {v : IsDedekindDomain.HeightOneSpectrum R}
 
 /-- An algebra action on the affine model acts on the integers of its adic completion.
-Available as an instance in the scope `AdicCompletionIntegers`. -/
+Available as an instance in the scope AdicCompletionIntegers. -/
 @[reducible]
 noncomputable def adicCompletionIntegersAlgebra :
     Algebra S (v.adicCompletionIntegers K) :=
@@ -150,14 +182,14 @@ scoped[AdicCompletionIntegers] attribute [instance 50] TauCeti.adicCompletionInt
 open scoped AdicCompletionIntegers
 
 /-- The inherited algebra action on the adic valuation ring factors through the affine model.
-Available as an instance in the scope `AdicCompletionIntegers`. -/
+Available as an instance in the scope AdicCompletionIntegers. -/
 theorem adicCompletionIntegersIsScalarTower :
     IsScalarTower S R (v.adicCompletionIntegers K) :=
   .of_algebraMap_eq fun _ ↦ rfl
 
 scoped[AdicCompletionIntegers] attribute [instance] TauCeti.adicCompletionIntegersIsScalarTower
 
-/-- A uniformizer in an adic completion has normalized valuation `exp (-1)`. -/
+/-- A uniformizer in an adic completion has normalized valuation {lean}`exp (-1)`. -/
 theorem isUniformizer_adicCompletion_iff {x : v.adicCompletion K} :
     (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰).IsUniformizer x ↔
       Valued.v x = exp (-1) := by
@@ -179,8 +211,8 @@ instance adicCompletion_charZero [CharZero K] (v : HeightOneSpectrum R) :
     CharZero (v.adicCompletion K) :=
   charZero_of_injective_algebraMap (algebraMap K (v.adicCompletion K)).injective
 
-/-- The prime of `R` lying under the maximal ideal of the ring of integers of the completion of
-`K` at `v` is `v` itself. -/
+/-- The prime of {lean}`R` lying under the maximal ideal of the ring of integers of the completion
+of {lean}`K` at {lean}`v` is {lean}`v` itself. -/
 @[simp]
 lemma under_maximalIdeal_adicCompletionIntegers (v : HeightOneSpectrum R) :
     (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)).under R = v.asIdeal := by
@@ -192,21 +224,21 @@ lemma under_maximalIdeal_adicCompletionIntegers (v : HeightOneSpectrum R) :
     (WithZero (Multiplicative ℤ))))).trans ?_
   rw [algebraMap_adicCompletionIntegers_apply, valuedAdicCompletion_eq_valuation']
 
-/-- An element of `R` maps to a unit in the ring of integers of its completion at `v` exactly
-when it does not belong to `v`. -/
+/-- An element of {lean}`R` maps to a unit in the ring of integers of its completion at {lean}`v`
+exactly when it does not belong to {lean}`v`. -/
 theorem isUnit_algebraMap_adicCompletionIntegers_iff (v : HeightOneSpectrum R) (r : R) :
     IsUnit (algebraMap R (v.adicCompletionIntegers K) r) ↔ r ∉ v.asIdeal := by
   rw [← IsLocalRing.notMem_maximalIdeal, ← Ideal.mem_under,
     v.under_maximalIdeal_adicCompletionIntegers]
 
-/-- A natural number is a unit in the ring of integers of the completion at `v` exactly when it
-does not belong to `v`. -/
+/-- A natural number is a unit in the ring of integers of the completion at {lean}`v` exactly when
+it does not belong to {lean}`v`. -/
 theorem isUnit_natCast_adicCompletionIntegers_iff (v : HeightOneSpectrum R) (n : ℕ) :
     IsUnit (n : v.adicCompletionIntegers K) ↔ (n : R) ∉ v.asIdeal := by
   rw [← v.isUnit_algebraMap_adicCompletionIntegers_iff (K := K), map_natCast]
 
-/-- The quotient of the ring of integers of the completion at `v` by an element of `R` outside `v`
-is trivial, since that element maps to a unit. -/
+/-- The quotient of the ring of integers of the completion at {lean}`v` by an element of {lean}`R`
+outside {lean}`v` is trivial, since that element maps to a unit. -/
 theorem natCard_quotient_span_algebraMap_adicCompletionIntegers (v : HeightOneSpectrum R) {r : R}
     (hr : r ∉ v.asIdeal) :
     Nat.card (v.adicCompletionIntegers K ⧸
@@ -215,8 +247,8 @@ theorem natCard_quotient_span_algebraMap_adicCompletionIntegers (v : HeightOneSp
     Nat.card_eq_one_iff_unique]
   exact ⟨Ideal.Quotient.subsingleton_iff.mpr rfl, inferInstance⟩
 
-/-- A nonzero element of `R` generates a power of the maximal ideal of the ring of integers of the
-completion at `v`, a discrete valuation ring. -/
+/-- A nonzero element of {lean}`R` generates a power of the maximal ideal of the ring of integers of
+the completion at {lean}`v`, a discrete valuation ring. -/
 theorem exists_span_algebraMap_adicCompletionIntegers_eq_maximalIdeal_pow
     (v : HeightOneSpectrum R) {r : R} (hr : r ≠ 0) :
     ∃ e : ℕ, Ideal.span {algebraMap R (v.adicCompletionIntegers K) r} =
@@ -230,7 +262,8 @@ section SingleCompletion
 
 variable (v : HeightOneSpectrum R)
 
-/-- An element of `R`, mapped to `K_v` through `K`, is the image of its image in `𝒪_v`. -/
+/-- An element of {lean}`R`, mapped to $`K_v` through {lean}`K`, is the image of its image in
+$`\mathcal{O}_v`. -/
 @[simp]
 theorem algebraMap_adicCompletion_eq_algebraMap_adicCompletionIntegers (r : R) :
     algebraMap K (v.adicCompletion K) (algebraMap R K r) =
@@ -238,23 +271,24 @@ theorem algebraMap_adicCompletion_eq_algebraMap_adicCompletionIntegers (r : R) :
         (algebraMap R (v.adicCompletionIntegers K) r) := by
   rw [ValuationSubring.algebraMap_apply, algebraMap_adicCompletionIntegers_apply,
     algebraMap_adicCompletion, Function.comp_apply, Algebra.algebraMap_self_apply]
-/-- The valuation of the completion `K_v` restricts to the `v`-adic valuation of `K`. -/
+/-- The valuation of the completion $`K_v` restricts to the {lean}`v`-adic valuation of {lean}`K`.
+-/
 @[simp]
 theorem valuedAdicCompletion_algebraMap (x : K) :
     Valued.v (algebraMap K (v.adicCompletion K) x) = v.valuation K x := by
   rw [algebraMap_adicCompletion, Function.comp_apply, valuedAdicCompletion_eq_valuation',
     Algebra.algebraMap_self_apply]
 
-/-- An element of `K` lies in the ring of integers `𝒪_v` of its completion at `v` exactly when it
-is integral at `v`. -/
+/-- An element of {lean}`K` lies in the ring of integers $`\mathcal{O}_v` of its completion at
+{lean}`v` exactly when it is integral at {lean}`v`. -/
 @[simp]
 theorem algebraMap_mem_adicCompletionIntegers_iff (x : K) :
     algebraMap K (v.adicCompletion K) x ∈ v.adicCompletionIntegers K ↔ v.valuation K x ≤ 1 := by
   rw [mem_adicCompletionIntegers, algebraMap_adicCompletion, Function.comp_apply,
     valuedAdicCompletion_eq_valuation', Algebra.algebraMap_self_apply]
 
-/-- The image of `x : R` divides the image of `y : R` in the ring of integers `𝒪_v` of the
-completion at `v` exactly when `v.intValuation y ≤ v.intValuation x`.
+/-- The image of $`x : R` divides the image of $`y : R` in the ring of integers $`\mathcal{O}_v` of
+the completion at {lean}`v` exactly when {lean}`v.intValuation y ≤ v.intValuation x`.
 
 Generalizes a local divisibility lemma of @weiwensangsang in TauCeti PR #54325. -/
 @[simp]
@@ -265,8 +299,8 @@ theorem algebraMap_dvd_algebraMap_adicCompletionIntegers_iff {x y : R} :
   simp only [ValuationSubring.algebraMap_apply, algebraMap_adicCompletionIntegers_apply,
     valuedAdicCompletion_eq_valuation', valuation_of_algebraMap]
 
-/-- An element of `K` with valuation one is the image of a unit in the ring of integers of its
-completion at `v`. -/
+/-- An element of {lean}`K` with valuation one is the image of a unit in the ring of integers of its
+completion at {lean}`v`. -/
 theorem exists_isUnit_adicCompletionIntegers_of_valuation_eq_one {c : K}
     (hc : v.valuation K c = 1) :
     ∃ u : v.adicCompletionIntegers K, IsUnit u ∧
@@ -278,16 +312,16 @@ theorem exists_isUnit_adicCompletionIntegers_of_valuation_eq_one {c : K}
     adicCompletionIntegers.isUnit_iff_valued_eq_one.mpr hv, rfl⟩
 
 variable (K) in
-/-- Every integer power `exp n` is attained as the adic valuation of a unit of `K_v`
-(in particular `n = -1` supplies a uniformizer). -/
+/-- Every integer power {lean}`exp n` is attained as the adic valuation of a unit of $`K_v`
+(in particular $`n = -1` supplies a uniformizer). -/
 theorem exists_unit_valued_eq_exp (n : ℤ) :
     ∃ u : (v.adicCompletion K)ˣ, Valued.v (u : v.adicCompletion K) = exp n := by
   obtain ⟨x, hx⟩ := v.valuedAdicCompletion_surjective K (exp n)
   exact ⟨Units.mk0 x fun h ↦ exp_ne_zero (hx.symm.trans (by rw [h, map_zero])), hx⟩
 
 variable (K) in
-/-- The completion `K_v` has a unit `x ∈ 𝒪_v` whose inverse is not in `𝒪_v`, for instance a unit
-of valuation `exp (-1)`. -/
+/-- The completion $`K_v` has a unit $`x \in \mathcal{O}_v` whose inverse is not in
+$`\mathcal{O}_v`, for instance a unit of valuation {lean}`exp (-1)`. -/
 theorem exists_mem_adicCompletionIntegers_inv_notMem :
     ∃ x : (v.adicCompletion K)ˣ, (x : v.adicCompletion K) ∈ v.adicCompletionIntegers K ∧
       ((x⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∉ v.adicCompletionIntegers K := by
@@ -297,7 +331,8 @@ theorem exists_mem_adicCompletionIntegers_inv_notMem :
     exact exp_le_one_iff.2 (by norm_num)
   · simp [mem_adicCompletionIntegers, hx]
 
-/-- An irreducible element of the ring of integers of a completion has valuation `exp (-1)`. -/
+/-- An irreducible element of the ring of integers of a completion has valuation {lean}`exp (-1)`.
+-/
 theorem valued_algebraMap_eq_exp_neg_one_of_irreducible {π : v.adicCompletionIntegers K}
     (hπ : Irreducible π) :
     Valued.v (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) π) = exp (-1) := by
@@ -309,8 +344,8 @@ theorem valued_algebraMap_eq_exp_neg_one_of_irreducible {π : v.adicCompletionIn
     (v := (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰)) hgen
   exact TauCeti.isUniformizer_adicCompletion_iff.mp huni
 
-/-- The height-one prime `v` generates the maximal ideal of the ring of integers of the
-completion at `v`. -/
+/-- The height-one prime {lean}`v` generates the maximal ideal of the ring of integers of the
+completion at {lean}`v`. -/
 @[simp]
 theorem map_asIdeal_adicCompletionIntegers :
     Ideal.map (algebraMap R (v.adicCompletionIntegers K)) v.asIdeal =
@@ -341,11 +376,11 @@ theorem map_asIdeal_adicCompletionIntegers :
     exact Ideal.span_le.mpr (Set.singleton_subset_iff.mpr
       (Ideal.mem_map_of_mem _ hπmem))
 
-/-- An element of `𝒪_v` lies in the `n`-th power of the maximal ideal exactly when its valuation
-is at most `exp (-n)`.
+/-- An element of $`\mathcal{O}_v` lies in the {lean}`n`-th power of the maximal ideal exactly when
+its valuation is at most $`\exp (-n)`.
 
-This identifies the ideal filtration of `𝒪_v` with the valuation filtration it inherits from
-`K_v`, which is what makes the subspace topology visibly `𝔪`-adic below. -/
+This identifies the ideal filtration of $`\mathcal{O}_v` with the valuation filtration it inherits
+from $`K_v`, which is what makes the subspace topology visibly $`\mathfrak{m}`-adic below. -/
 @[simp]
 theorem mem_maximalIdeal_pow_iff {x : v.adicCompletionIntegers K} {n : ℕ} :
     x ∈ IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n ↔
@@ -360,8 +395,8 @@ theorem mem_maximalIdeal_pow_iff {x : v.adicCompletionIntegers K} {n : ℕ} :
   rw [← hπn]
   exact Set.ext_iff.mp (hint.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow hπ n) x
 
-/-- An element of `𝒪_v` generating the `e`-th power of the maximal ideal has valuation
-`exp (-e)`. -/
+/-- An element of $`\mathcal{O}_v` generating the {lean}`e`-th power of the maximal ideal has
+valuation $`\exp (-e)`. -/
 theorem valued_eq_exp_neg_of_span_eq_maximalIdeal_pow {x : v.adicCompletionIntegers K} {e : ℕ}
     (hx : Ideal.span {x} = IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ e) :
     Valued.v (x : v.adicCompletion K) = exp (-(e : ℤ)) := by
@@ -377,21 +412,23 @@ theorem valued_eq_exp_neg_of_span_eq_maximalIdeal_pow {x : v.adicCompletionInteg
   push_cast at hlt
   omega
 
-/-- An element of `R` lies in `v ^ n` exactly when its image in `K_v` has valuation at most
-`exp (-n)`: the ideal filtration of `R` at `v` is the valuation filtration `K_v` induces on it. -/
+/-- An element of {lean}`R` lies in $`v^n` exactly when its image in $`K_v` has valuation at most
+$`\exp (-n)`: the ideal filtration of {lean}`R` at {lean}`v` is the valuation filtration $`K_v`
+induces on it. -/
 theorem mem_asIdeal_pow_iff_valued_algebraMap_le {r : R} {n : ℕ} :
     r ∈ v.asIdeal ^ n ↔ Valued.v (algebraMap R (v.adicCompletion K) r) ≤ exp (-(n : ℤ)) := by
   rw [algebraMap_adicCompletion, Function.comp_apply, valuedAdicCompletion_eq_valuation',
     valuation_of_algebraMap, intValuation_le_pow_iff_mem]
 
-/-- An element of `R` lies outside `v` exactly when its image in `K_v` has valuation `1`. -/
+/-- An element of {lean}`R` lies outside {lean}`v` exactly when its image in $`K_v` has valuation
+$`1`. -/
 theorem notMem_asIdeal_iff_valued_algebraMap_eq_one {r : R} :
     r ∉ v.asIdeal ↔ Valued.v (algebraMap R (v.adicCompletion K) r) = 1 := by
   rw [algebraMap_adicCompletion, Function.comp_apply, valuedAdicCompletion_eq_valuation',
     valuation_of_algebraMap, intValuation_eq_one_iff]
 
-/-- The `n`-th power of the maximal ideal of `𝒪_v` contracts to `v ^ n`: the ideal filtrations of
-`R` at `v` and of `𝒪_v` are both the valuation filtration. -/
+/-- The {lean}`n`-th power of the maximal ideal of $`\mathcal{O}_v` contracts to $`v^n`: the ideal
+filtrations of {lean}`R` at {lean}`v` and of $`\mathcal{O}_v` are both the valuation filtration. -/
 @[simp]
 theorem under_maximalIdeal_pow_adicCompletionIntegers (n : ℕ) :
     (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n).under R = v.asIdeal ^ n := by
@@ -402,7 +439,7 @@ theorem under_maximalIdeal_pow_adicCompletionIntegers (n : ℕ) :
     ValuationSubring.algebraMap_apply]
 
 /-- The maximal ideal of the ring of integers of an adic completion contains a nonzero element
-whose valuation is below the valuations of `a` and `b`, and below `1`. -/
+whose valuation is below the valuations of {lean}`a` and {lean}`b`, and below $`1`. -/
 theorem exists_ne_zero_mem_maximalIdeal_valued_lt {a b : v.adicCompletionIntegers K}
     (ha0 : a ≠ 0) (hb0 : b ≠ 0) :
     ∃ s : v.adicCompletionIntegers K,
@@ -444,22 +481,23 @@ theorem exists_ne_zero_mem_maximalIdeal_valued_lt {a b : v.adicCompletionInteger
   · rw [hsv, ← exp_zero, exp_lt_exp]
     omega
 
-/-! ### `𝒪_v` is a complete adic Henselian local ring
+/-! ### $`\mathcal{O}_v` is a complete adic Henselian local ring
 
-The subspace topology `𝒪_v` inherits from `K_v` is the `𝔪`-adic one, and `𝒪_v` is closed in the
-complete field `K_v`, hence complete. Being complete for the `𝔪`-adic topology it is `𝔪`-adically
-complete, and a local ring that is complete with respect to its maximal ideal is Henselian.
+The subspace topology $`\mathcal{O}_v` inherits from $`K_v` is the $`\mathfrak{m}`-adic one, and
+$`\mathcal{O}_v` is closed in the complete field $`K_v`, hence complete. Being complete for the
+$`\mathfrak{m}`-adic topology it is $`\mathfrak{m}`-adically complete, and a local ring that is
+complete with respect to its maximal ideal is Henselian.
 -/
 
-/-- The ring of integers of an adic completion is a topological ring, as a subring of `K_v`. -/
+/-- The ring of integers of an adic completion is a topological ring, as a subring of $`K_v`. -/
 instance isTopologicalRing_adicCompletionIntegers :
     IsTopologicalRing (v.adicCompletionIntegers K) :=
   inferInstanceAs (IsTopologicalRing
     (Valued.v (R := v.adicCompletion K)).valuationSubring.toSubring)
 
-/-- **A closed valuation ball of `K_v` around the origin is open.**  The valuation of `K_v` is
-surjective onto `ℤᵐ⁰`, so every nonzero bound is attained and the ball is the closed ball around a
-point, which `Valued.isOpen_closedBall` shows is open. -/
+/-- *A closed valuation ball of $`K_v` around the origin is open.* The valuation of $`K_v` is
+surjective onto $`\mathbb{Z}^{m0}`, so every nonzero bound is attained and the ball is the closed
+ball around a point, which {name}`Valued.isOpen_closedBall` shows is open. -/
 theorem isOpen_setOf_valued_le {γ : ℤᵐ⁰} (hγ : γ ≠ 0) :
     IsOpen {z : v.adicCompletion K | Valued.v z ≤ γ} := by
   obtain ⟨z, hz⟩ := v.valuedAdicCompletion_surjective K γ
@@ -473,8 +511,8 @@ theorem isOpen_setOf_valued_le {γ : ℤᵐ⁰} (hγ : γ ≠ 0) :
   rw [h]
   exact Valued.isOpen_closedBall _ hr0
 
-/-- **Each power of the maximal ideal of `𝒪_v` is open**: `𝔪 ^ n` is the preimage under the
-inclusion `𝒪_v → K_v` of a closed valuation ball, and those are open. -/
+/-- *Each power of the maximal ideal of $`\mathcal{O}_v` is open*: $`\mathfrak{m}^n` is the preimage
+under the inclusion $`\mathcal{O}_v \to K_v` of a closed valuation ball, and those are open. -/
 theorem isOpen_maximalIdeal_pow_adicCompletionIntegers (n : ℕ) :
     IsOpen ((IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n :
       Ideal (v.adicCompletionIntegers K)) : Set (v.adicCompletionIntegers K)) := by
@@ -486,9 +524,9 @@ theorem isOpen_maximalIdeal_pow_adicCompletionIntegers (n : ℕ) :
   rw [h]
   exact (v.isOpen_setOf_valued_le (K := K) exp_ne_zero).preimage continuous_subtypeVal
 
-/-- **Every neighbourhood of `0` in `𝒪_v` contains a power of the maximal ideal.** A neighbourhood
-is cut out by a valuation bound, and `exp` takes some integer below that bound; the corresponding
-`𝔪 ^ n` is then undercut by it. -/
+/-- *Every neighbourhood of $`0` in $`\mathcal{O}_v` contains a power of the maximal ideal.* A
+neighbourhood is cut out by a valuation bound, and {name}`exp` takes some integer below that bound;
+the corresponding $`\mathfrak{m}^n` is then undercut by it. -/
 theorem exists_maximalIdeal_pow_subset_of_mem_nhds {s : Set (v.adicCompletionIntegers K)}
     (hs : s ∈ nhds 0) : ∃ n : ℕ, ((IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n :
       Ideal (v.adicCompletionIntegers K)) : Set (v.adicCompletionIntegers K)) ⊆ s := by
@@ -507,34 +545,36 @@ theorem exists_maximalIdeal_pow_subset_of_mem_nhds {s : Set (v.adicCompletionInt
   calc exp (-(((-m).toNat : ℤ))) ≤ exp m := exp_le_exp.mpr (by lia)
     _ < _ := hm
 
-/-- The subspace topology on the ring of integers `𝒪_v` of an adic completion is the `𝔪`-adic
-topology of its maximal ideal. -/
+/-- The subspace topology on the ring of integers $`\mathcal{O}_v` of an adic completion is the
+$`\mathfrak{m}`-adic topology of its maximal ideal. -/
 theorem isAdic_maximalIdeal_adicCompletionIntegers :
     IsAdic (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)) :=
   isAdic_iff.mpr ⟨isOpen_maximalIdeal_pow_adicCompletionIntegers (K := K) v,
     fun _ hs ↦ exists_maximalIdeal_pow_subset_of_mem_nhds (K := K) v hs⟩
 
-/-- `𝒪_v` is linearly topologized: its topology is the `𝔪`-adic one. -/
+/-- $`\mathcal{O}_v` is linearly topologized: its topology is the $`\mathfrak{m}`-adic one. -/
 instance isLinearTopology_adicCompletionIntegers :
     IsLinearTopology (v.adicCompletionIntegers K) (v.adicCompletionIntegers K) :=
   v.isAdic_maximalIdeal_adicCompletionIntegers (K := K) ▸ Ideal.isLinearTopology _
 
-/-- `isAdic_maximalIdeal_adicCompletionIntegers` as an instance, for the APIs that take
-`IsAdic` as a `Fact`, such as the points of a formal group with parameters in `𝔪`. -/
+/-- {name}`isAdic_maximalIdeal_adicCompletionIntegers` as an instance, for the APIs that take
+{name}`IsAdic` as a {name}`Fact`, such as the points of a formal group with parameters in
+$`\mathfrak{m}`. -/
 instance fact_isAdic_maximalIdeal_adicCompletionIntegers :
     Fact (IsAdic (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))) :=
   ⟨v.isAdic_maximalIdeal_adicCompletionIntegers⟩
 
-/-- `𝒪_v` is complete: it is a closed subset of the complete field `K_v`. -/
+/-- $`\mathcal{O}_v` is complete: it is a closed subset of the complete field $`K_v`. -/
 instance completeSpace_adicCompletionIntegers : CompleteSpace (v.adicCompletionIntegers K) :=
   (Valued.isClosed_valuationSubring (v.adicCompletion K)).completeSpace_coe
 
-/-- `𝒪_v` is a uniform additive group, as an additive subgroup of `K_v`. -/
+/-- $`\mathcal{O}_v` is a uniform additive group, as an additive subgroup of $`K_v`. -/
 instance isUniformAddGroup_adicCompletionIntegers :
     IsUniformAddGroup (v.adicCompletionIntegers K) :=
   ((Valued.v (R := v.adicCompletion K)).valuationSubring.toSubring.toAddSubgroup).isUniformAddGroup
 
-/-- `𝒪_v` is `𝔪`-adically complete: its topology is the `𝔪`-adic one and it is complete. -/
+/-- $`\mathcal{O}_v` is $`\mathfrak{m}`-adically complete: its topology is the $`\mathfrak{m}`-adic
+one and it is complete. -/
 instance isAdicComplete_adicCompletionIntegers :
     IsAdicComplete (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))
       (v.adicCompletionIntegers K) :=
@@ -543,8 +583,9 @@ instance isAdicComplete_adicCompletionIntegers :
   (IsAdic.isAdicComplete_iff (v.isAdic_maximalIdeal_adicCompletionIntegers (K := K))).mpr
     ⟨inferInstance, inferInstance⟩
 
-/-- **`R` is dense in `𝒪_v`**: every element of the ring of integers of the completion is
-congruent to an element of `R` modulo any power `𝔪 ^ n` of the maximal ideal. -/
+/-- *{lean}`R` is dense in $`\mathcal{O}_v`*: every element of the ring of integers of the
+completion is congruent to an element of {lean}`R` modulo any power $`\mathfrak{m}^n` of the maximal
+ideal. -/
 theorem exists_valued_sub_le (x : v.adicCompletionIntegers K) (n : ℕ) :
     ∃ a : R, Valued.v ((x : v.adicCompletion K) - algebraMap R (v.adicCompletion K) a) ≤
       exp (-(n : ℤ)) := by
@@ -577,8 +618,9 @@ theorem exists_valued_sub_le (x : v.adicCompletionIntegers K) (n : ℕ) :
   rw [← sub_add_sub_cancel _ (y : v.adicCompletion K)]
   exact Valuation.map_add_le _ hxy hza
 
-/-- Every element of `𝒪_v` is congruent to the image of an element of `R` modulo any power
-`𝔪 ^ n` of the maximal ideal: `exists_valued_sub_le` stated as ideal membership in `𝒪_v`. -/
+/-- Every element of $`\mathcal{O}_v` is congruent to the image of an element of {lean}`R` modulo
+any power $`\mathfrak{m}^n` of the maximal ideal: {name}`exists_valued_sub_le` stated as ideal
+membership in $`\mathcal{O}_v`. -/
 theorem exists_algebraMap_sub_mem_maximalIdeal_pow (x : v.adicCompletionIntegers K) (n : ℕ) :
     ∃ a : R, algebraMap R (v.adicCompletionIntegers K) a - x ∈
       IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n := by
@@ -589,8 +631,8 @@ theorem exists_algebraMap_sub_mem_maximalIdeal_pow (x : v.adicCompletionIntegers
   rw [mem_maximalIdeal_pow_iff, AddSubgroupClass.coe_sub, Valuation.map_sub_swap]
   exact ha
 
-/-- Every element of `𝒪_v` is congruent to the image of an element of `R` modulo any nonzero
-element of `𝒪_v`. -/
+/-- Every element of $`\mathcal{O}_v` is congruent to the image of an element of {lean}`R` modulo
+any nonzero element of $`\mathcal{O}_v`. -/
 theorem exists_algebraMap_sub_mem_span_singleton (x : v.adicCompletionIntegers K)
     {y : v.adicCompletionIntegers K} (hy : y ≠ 0) :
     ∃ a : R, algebraMap R (v.adicCompletionIntegers K) a - x ∈ Ideal.span {y} := by
@@ -598,8 +640,9 @@ theorem exists_algebraMap_sub_mem_span_singleton (x : v.adicCompletionIntegers K
     (IsPrincipalIdealRing.principal _) _ (Ideal.span_singleton_eq_bot.not.mpr hy)
   exact hn ▸ v.exists_algebraMap_sub_mem_maximalIdeal_pow x n
 
-/-- The map `R ⧸ v ^ n → 𝒪_v ⧸ 𝔪 ^ n` is bijective: injective by
-`under_maximalIdeal_pow_adicCompletionIntegers`, and surjective because `R` is dense in `𝒪_v`. -/
+/-- The map $`R / v^n \to \mathcal{O}_v / \mathfrak{m}^n` is bijective: injective by
+{name}`under_maximalIdeal_pow_adicCompletionIntegers`, and surjective because {lean}`R` is dense in
+$`\mathcal{O}_v`. -/
 theorem quotientMap_maximalIdeal_pow_bijective (n : ℕ) :
     Function.Bijective (Ideal.quotientMap
       (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n)
@@ -611,8 +654,8 @@ theorem quotientMap_maximalIdeal_pow_bijective (n : ℕ) :
   obtain ⟨a, ha⟩ := v.exists_algebraMap_sub_mem_maximalIdeal_pow (K := K) x n
   exact ⟨Ideal.Quotient.mk _ a, Ideal.Quotient.eq.mpr ha⟩
 
-/-- **`R` is dense in the ring of integers of its completion at `v`.** Equivalently, every
-neighbourhood of an element of `𝒪_v` contains the image of an element of `R`. -/
+/-- *{lean}`R` is dense in the ring of integers of its completion at {lean}`v`.* Equivalently, every
+neighbourhood of an element of $`\mathcal{O}_v` contains the image of an element of {lean}`R`. -/
 theorem denseRange_algebraMap_adicCompletionIntegers :
     DenseRange (algebraMap R (v.adicCompletionIntegers K)) := by
   rw [denseRange_iff_closure_range]
@@ -628,8 +671,8 @@ theorem denseRange_algebraMap_adicCompletionIntegers :
   refine ⟨⟨algebraMap R (v.adicCompletionIntegers K) a, ⟨a, rfl⟩⟩, ?_⟩
   simpa only [Set.mem_preimage, sub_sub_cancel] using hn (sub_mem_comm_iff.mp ha)
 
-/-- The residue field of `v` maps isomorphically onto the residue field of the ring of integers of
-the completion at `v`. -/
+/-- The residue field of {lean}`v` maps isomorphically onto the residue field of the ring of
+integers of the completion at {lean}`v`. -/
 noncomputable def residueFieldEquivAdicCompletionIntegers :
     (R ⧸ v.asIdeal) ≃+*
       (v.adicCompletionIntegers K ⧸ IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)) := by
@@ -651,29 +694,30 @@ noncomputable def residueFieldEquivAdicCompletionIntegers :
     rw [Valuation.map_sub_swap]
     exact ha.trans_lt (by simp)
 
-/-- The residue field of an adic completion is finite when the residue field at `v` is finite. -/
+/-- The residue field of an adic completion is finite when the residue field at {lean}`v` is finite.
+-/
 instance finite_residueField_adicCompletionIntegers [Finite (R ⧸ v.asIdeal)] :
     Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) :=
   Finite.of_equiv _ (v.residueFieldEquivAdicCompletionIntegers (K := K)).toEquiv
 
-/-- The residue field of `𝒪_v` has `Nat.card` the absolute norm of `v`, the order of `R ⧸ v`; both
-sides are `0` when the residue field is infinite. -/
+/-- The residue field of $`\mathcal{O}_v` has {name}`Nat.card` the absolute norm of {lean}`v`, the
+order of $`R / v`; both sides are $`0` when the residue field is infinite. -/
 theorem natCard_residueField_adicCompletionIntegers_eq_absNorm :
     Nat.card (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) = Ideal.absNorm v.asIdeal := by
   rw [Ideal.absNorm_of_ne_bot v.ne_bot, Submodule.cardQuot_apply]
   exact Nat.card_congr (v.residueFieldEquivAdicCompletionIntegers (K := K)).symm.toEquiv
 
-/-- **The residue-field equivalence on a quotient representative.** This is the characterization
-consumers should use; the equivalence's construction as an `Ideal.quotientMap` is an implementation
-detail and should not be unfolded. -/
+/-- *The residue-field equivalence on a quotient representative.* This is the characterization
+consumers should use; the equivalence's construction as an {name}`Ideal.quotientMap` is an
+implementation detail and should not be unfolded. -/
 @[simp]
 theorem residueFieldEquivAdicCompletionIntegers_apply_mk (a : R) :
     v.residueFieldEquivAdicCompletionIntegers (K := K) (Ideal.Quotient.mk v.asIdeal a) =
       Ideal.Quotient.mk (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))
         (algebraMap R (v.adicCompletionIntegers K) a) := (rfl)
 
-/-- Every element of the residue field of the completion at `v` is the reduction of an element
-of `R`. -/
+/-- Every element of the residue field of the completion at {lean}`v` is the reduction of an element
+of {lean}`R`. -/
 theorem residue_algebraMap_adicCompletionIntegers_surjective :
     Function.Surjective fun a : R ↦ IsLocalRing.residue (v.adicCompletionIntegers K)
       (algebraMap R (v.adicCompletionIntegers K) a) := by
@@ -684,8 +728,8 @@ theorem residue_algebraMap_adicCompletionIntegers_surjective :
     rw [← hx, residueFieldEquivAdicCompletionIntegers_apply_mk]
     exact IsLocalRing.residue_def _⟩
 
-/-- The residue field of the completion at a height-one prime `v` containing the prime `p` has
-characteristic `p`. -/
+/-- The residue field of the completion at a height-one prime {lean}`v` containing the prime
+{lean}`p` has characteristic {lean}`p`. -/
 theorem charP_residueField_adicCompletionIntegers (p : ℕ) [Fact p.Prime]
     (hp : (p : R) ∈ v.asIdeal) :
     CharP (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) p := by
@@ -695,10 +739,10 @@ theorem charP_residueField_adicCompletionIntegers (p : ℕ) [Fact p.Prime]
     exact hp
   simpa using (IsLocalRing.residue_eq_zero_iff _).2 this
 
-/-- A natural number not divisible by the residue characteristic is a unit of the ring of
-integers of the completion at `v`: the residue characteristic of `𝒪_v` is `p`, and a natural
-number is a unit of a local ring exactly when the residue characteristic does not divide it
-(`IsLocalRing.isUnit_natCast_iff_not_dvd`). -/
+/-- A natural number not divisible by the residue characteristic is a unit of the ring of integers
+of the completion at {lean}`v`: the residue characteristic of $`\mathcal{O}_v` is {lean}`p`, and a
+natural number is a unit of a local ring exactly when the residue characteristic does not divide it
+({name}`IsLocalRing.isUnit_natCast_iff_not_dvd`). -/
 theorem isUnit_natCast_adicCompletionIntegers (p : ℕ) [Fact p.Prime]
     (hp : (p : R) ∈ v.asIdeal) {n : ℕ} (hn : ¬ p ∣ n) :
     IsUnit ((n : ℕ) : v.adicCompletionIntegers K) := by
@@ -706,8 +750,8 @@ theorem isUnit_natCast_adicCompletionIntegers (p : ℕ) [Fact p.Prime]
   exact IsLocalRing.isUnit_natCast_iff_not_dvd.2 (by
     rwa [ringChar.eq (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) p])
 
-/-- Two elements of `R` have the same reduction in the residue field of the completion at `v`
-exactly when their difference lies in `v`. -/
+/-- Two elements of {lean}`R` have the same reduction in the residue field of the completion at
+{lean}`v` exactly when their difference lies in {lean}`v`. -/
 theorem residue_algebraMap_adicCompletionIntegers_eq_iff {x y : R} :
     IsLocalRing.residue (v.adicCompletionIntegers K) (algebraMap R (v.adicCompletionIntegers K) x) =
         IsLocalRing.residue (v.adicCompletionIntegers K)
@@ -717,8 +761,9 @@ theorem residue_algebraMap_adicCompletionIntegers_eq_iff {x y : R} :
     map_sub, ← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero]
 
 variable {v} in
-/-- For `ϖ ∈ K_v` of valuation `exp (-1)` and `t, t' ∈ K_v` with `ϖ t, ϖ t'` integral, the
-residues of `ϖ t` and `ϖ t'` agree exactly when `t - t'` is integral. -/
+/-- For $`\varpi \in K_v` of valuation {lean}`exp (-1)` and $`t, t' \in K_v` with
+$`\varpi t, \varpi t'` integral, the residues of $`\varpi t` and $`\varpi t'` agree exactly when
+$`t - t'` is integral. -/
 theorem residue_mul_eq_residue_mul_iff {ϖ t t' : v.adicCompletion K}
     (hϖ : Valued.v ϖ = exp (-1 : ℤ)) (ht : ϖ * t ∈ v.adicCompletionIntegers K)
     (ht' : ϖ * t' ∈ v.adicCompletionIntegers K) :
@@ -734,8 +779,8 @@ theorem residue_mul_eq_residue_mul_iff {ϖ t t' : v.adicCompletion K}
 end SingleCompletion
 
 variable (K) in
-/-- Reduction `R ⧸ 𝔪 → 𝒪_v ⧸ 𝔭_v` to the residue field of the completion at a place `v` dividing
-`𝔪`. -/
+/-- Reduction $`R / \mathfrak{m} \to \mathcal{O}_v / \mathfrak{p}_v` to the residue field of the
+completion at a place {lean}`v` dividing {lean}`𝔪`. -/
 noncomputable def quotientResidue (v : HeightOneSpectrum R) {𝔪 : Ideal R} (h : 𝔪 ≤ v.asIdeal) :
     R ⧸ 𝔪 →+* IsLocalRing.ResidueField (v.adicCompletionIntegers K) :=
   Ideal.Quotient.lift 𝔪
@@ -743,7 +788,8 @@ noncomputable def quotientResidue (v : HeightOneSpectrum R) {𝔪 : Ideal R} (h 
       simpa using (v.residue_algebraMap_adicCompletionIntegers_eq_iff (K := K) (y := 0)).2
         (by simpa using h hr)
 
-/-- The residue at `v` of the class of `r ∈ R` is the residue of `r` in `𝒪_v`. -/
+/-- The residue at {lean}`v` of the class of $`r \in R` is the residue of {lean}`r` in
+$`\mathcal{O}_v`. -/
 @[simp]
 theorem quotientResidue_mk (v : HeightOneSpectrum R) {𝔪 : Ideal R} (h : 𝔪 ≤ v.asIdeal) (r : R) :
     v.quotientResidue K h (Ideal.Quotient.mk 𝔪 r) =
@@ -751,8 +797,9 @@ theorem quotientResidue_mk (v : HeightOneSpectrum R) {𝔪 : Ideal R} (h : 𝔪 
   Ideal.Quotient.lift_mk _ _ _
 
 variable (K) in
-/-- The local integers `𝒪_v` as an `R`-submodule of the completion `K_v` at a finite place `v`.
-The quotient `K_v ⧸ 𝒪_v` is the module of principal parts at `v`. -/
+/-- The local integers $`\mathcal{O}_v` as an {lean}`R`-submodule of the completion $`K_v` at a
+finite place {lean}`v`. The quotient $`K_v / \mathcal{O}_v` is the module of principal parts at
+{lean}`v`. -/
 noncomputable def adicCompletionIntegersSubmodule (v : HeightOneSpectrum R) :
     Submodule R (v.adicCompletion K) where
   carrier := v.adicCompletionIntegers K
@@ -763,7 +810,7 @@ noncomputable def adicCompletionIntegersSubmodule (v : HeightOneSpectrum R) :
     exact mul_mem (coe_mem_adicCompletionIntegers v r) hx
 
 variable (K) in
-/-- Membership in `adicCompletionIntegersSubmodule` is membership in the local integers. -/
+/-- Membership in {name}`adicCompletionIntegersSubmodule` is membership in the local integers. -/
 @[simp]
 theorem mem_adicCompletionIntegersSubmodule {v : HeightOneSpectrum R} {x : v.adicCompletion K} :
     x ∈ v.adicCompletionIntegersSubmodule K ↔ x ∈ v.adicCompletionIntegers K :=
@@ -779,7 +826,7 @@ variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K]
   [Algebra R K] [IsFractionRing R K]
 
 /-- The affine-model residue comparison as an equivalence over any scalars acting on the model.
-Use the scope `AdicCompletionIntegers` for the inherited action on completed integers. -/
+Use the scope AdicCompletionIntegers for the inherited action on completed integers. -/
 noncomputable def residueFieldAlgEquivAdicCompletionIntegers
     (S : Type*) [CommRing S] [Algebra S R] {v : IsDedekindDomain.HeightOneSpectrum R} :
     (R ⧸ v.asIdeal) ≃ₐ[S] IsLocalRing.ResidueField (v.adicCompletionIntegers K) :=

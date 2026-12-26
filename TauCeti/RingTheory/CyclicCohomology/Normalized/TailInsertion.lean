@@ -11,6 +11,8 @@ import TauCeti.Data.Fin.SuccAbove
 import TauCeti.Data.Fin.Sum
 import TauCeti.RingTheory.CyclicCohomology.Cochain
 
+set_option doc.verso true
+
 /-!
 # Signed insertion into a normalized Hochschild chain
 

@@ -11,43 +11,50 @@ public import TauCeti.RingTheory.CubicRing.IndexForm
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Algebra.Algebra.Subalgebra.Adjoin
 import TauCeti.LinearAlgebra.Determinant.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-dimensional subalgebras of a cubic algebra over a field
 
-Let `A` be a commutative algebra over a field `F` with a basis `b = ⟨1, b 1, b 2⟩`. A
-two-dimensional subalgebra `T` of `A` contains `1`, so it is `F + F ξ` for a vector
-`ξ = x • b 1 + y • b 2` determined by `T` up to a nonzero scalar, that is by a point `(x : y)` of
-the projective line. Conversely `F + F ξ` is a subalgebra exactly when `ξ ^ 2 ∈ F + F ξ`, which says
-that `1, ξ, ξ ^ 2` are linearly dependent, that is `det_b(1, ξ, ξ ^ 2) = 0`; this determinant is
-the value `I_b(x, y)` of the index form of `b` (`Module.Basis.det_one_smul_add_smul_sq`). Hence the
-two-dimensional subalgebras of `A` correspond to the zeros of the index form on the projective
-line (`Module.Basis.finrankTwoSubalgebraEquiv`).
+Let $`A` be a commutative algebra over a field $`F` with a basis $`b = \langle1, b 1, b 2\rangle`. A
+two-dimensional subalgebra $`T` of $`A` contains $`1`, so it is $`F + F \xi` for a vector
+$`\xi = x \cdot b 1 + y \cdot b 2` determined by $`T` up to a nonzero scalar, that is by a point
+$`(x : y)` of the projective line. Conversely $`F + F \xi` is a subalgebra exactly when
+$`\xi^2 \in F + F \xi`, which says that $`1, \xi, \xi^2` are linearly dependent, that is
+$`\det_b(1, \xi, \xi^2) = 0`; this determinant is the value $`I_b(x, y)` of the index form of $`b`
+({name}`Module.Basis.det_one_smul_add_smul_sq`). Hence the two-dimensional subalgebras of $`A`
+correspond to the zeros of the index form on the projective line
+({forward}`Module.Basis.finrankTwoSubalgebraEquiv`).
 
-Over `F = 𝔽_p` this is the count of index-`p` subrings of a cubic ring: such a subring contains
-`p` times the ring, so it is the preimage of a two-dimensional subalgebra of the reduction modulo
-`p`, whose index form is the reduction of the index form.
+Over $`F = \mathbb{F}_p` this is the count of index-$`p` subrings of a cubic ring: such a subring
+contains $`p` times the ring, so it is the preimage of a two-dimensional subalgebra of the reduction
+modulo $`p`, whose index form is the reduction of the index form.
 
 ## Main definitions
 
-* `Module.Basis.finrankTwoSubalgebraEquiv`: for a basis `b` of `A` with `b 0 = 1`, the bijection
-  between two-dimensional subalgebras of `A` and projective zeros of the index form of `b`.
+* {forward}`Module.Basis.finrankTwoSubalgebraEquiv`: for a basis $`b` of $`A` with $`b(0) = 1`, the
+  bijection between two-dimensional subalgebras of $`A` and projective zeros of the index form of
+  $`b`.
 
 ## Main results
 
-* `Module.Basis.smul_add_smul_sq_mem_span_iff`: for `(x, y) ≠ 0` and `ξ = x • b 1 + y • b 2`,
-  `ξ ^ 2 ∈ span {1, ξ}` iff the index form of `b` vanishes at `(x, y)`.
-* `Module.Basis.coe_finrankTwoSubalgebraEquiv_eq_mk_iff`: the point attached to `T` is `(x : y)`
-  exactly when `x • b 1 + y • b 2 ∈ T`.
-* `Module.Basis.toSubmodule_finrankTwoSubalgebraEquiv_symm`: the subalgebra attached to a zero
-  `(x : y)` is `span {1, x • b 1 + y • b 2}`, for any representative `(x, y)`.
-* `Module.Basis.card_subalgebra_finrank_eq_two_eq_card_projectiveZeros`: the number of
+* {forward}`Module.Basis.smul_add_smul_sq_mem_span_iff`: for $`(x, y) \ne 0` and
+  $`\xi = x \cdot b 1 + y \cdot b 2`, $`\xi^2 \in \operatorname{span}\{1, \xi\}` iff the index form
+  of $`b` vanishes at $`(x, y)`.
+* {forward}`Module.Basis.coe_finrankTwoSubalgebraEquiv_eq_mk_iff`: the point attached to $`T` is
+  $`(x : y)` exactly when $`x \cdot b 1 + y \cdot b 2 \in T`.
+* {forward}`Module.Basis.toSubmodule_finrankTwoSubalgebraEquiv_symm`: the subalgebra attached to a
+  zero $`(x : y)` is $`\operatorname{span}\{1, x \cdot b(1) + y \cdot b(2)\}`, for any
+  representative $`(x, y)`.
+* {forward}`Module.Basis.card_subalgebra_finrank_eq_two_eq_card_projectiveZeros`: the number of
   two-dimensional subalgebras is the number of projective zeros of the index form.
 
 ## References
 
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), 439–499, Proposition 15 and its proof.
+  terms*, Invent. Math. *193* (2013), 439–499, Proposition 15 and its proof.
 -/
 
 public section
@@ -59,8 +66,8 @@ namespace Module.Basis
 
 variable {F A : Type*} [Field F] [CommRing A] [Algebra F A] (b : Basis (Fin 3) F A)
 
-/-- The linear map `F² → A`, `v ↦ v 0 • b 1 + v 1 • b 2`, through which points of the projective
-line give vectors of `A` modulo scalars. -/
+/-- The linear map $`F^2 \to A`, $`v \mapsto v 0 \cdot b 1 + v 1 \cdot b 2`, through which points of
+the projective line give vectors of {lean}`A` modulo scalars. -/
 private noncomputable abbrev coordMap : (Fin 2 → F) →ₗ[F] A :=
   Fintype.linearCombination F fun i : Fin 2 ↦ b i.succ
 
@@ -70,7 +77,7 @@ private theorem coordMap_apply (v : Fin 2 → F) : b.coordMap v = v 0 • b 1 + 
 private theorem coordMap_injective : Function.Injective b.coordMap :=
   (b.linearIndependent.comp _ (Fin.succ_injective 2)).fintypeLinearCombination_injective
 
-/-- Together with `1 = b 0`, the image of `coordMap` spans `A`. -/
+/-- Together with {lean}`1 = b 0`, the image of {name}`coordMap` spans {lean}`A`. -/
 private theorem span_one_sup_range_coordMap (hb : b 0 = 1) :
     F ∙ (1 : A) ⊔ LinearMap.range b.coordMap = ⊤ := by
   refine eq_top_iff.2 fun a _ ↦ ?_
@@ -82,7 +89,8 @@ private theorem span_one_sup_range_coordMap (hb : b 0 = 1) :
   exact Submodule.add_mem_sup (Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self 1))
     (LinearMap.mem_range_self _ _)
 
-/-- For `(x, y) ≠ 0`, the vectors `1` and `x • b 1 + y • b 2` are linearly independent. -/
+/-- For $`(x, y) \ne 0`, the vectors $`1` and $`x \cdot b 1 + y \cdot b 2` are linearly independent.
+-/
 theorem linearIndependent_one_smul_add_smul (hb : b 0 = 1) {v : Fin 2 → F} (hv : v ≠ 0) :
     LinearIndependent F ![1, v 0 • b 1 + v 1 • b 2] := by
   rw [LinearIndependent.pair_iff]
@@ -98,9 +106,9 @@ theorem linearIndependent_one_smul_add_smul (hb : b 0 = 1) {v : Fin 2 → F} (hv
   · simpa [ht] using h 1
   · simpa [ht] using h 2
 
-/-- For `(x, y) ≠ 0` and `ξ = x • b 1 + y • b 2`, the square `ξ ^ 2` lies in the span of `1` and
-`ξ` exactly when the index form of `b` vanishes at `(x, y)`, that is when `F + F ξ` is a
-subalgebra. -/
+/-- For $`(x, y) \ne 0` and $`\xi = x \cdot b 1 + y \cdot b 2`, the square $`\xi^2` lies in the span
+of $`1` and $`\xi` exactly when the index form of {lean}`b` vanishes at $`(x, y)`, that is when
+$`F + F \xi` is a subalgebra. -/
 theorem smul_add_smul_sq_mem_span_iff (hb : b 0 = 1) {v : Fin 2 → F} (hv : v ≠ 0) :
     (v 0 • b 1 + v 1 • b 2) ^ 2 ∈ Submodule.span F {1, v 0 • b 1 + v 1 • b 2} ↔
       eval v (b.indexForm.toPoly.homogenize 3) = 0 := by
@@ -118,8 +126,8 @@ private theorem finrank_span_one_smul_add_smul (hb : b 0 = 1) {v : Fin 2 → F} 
   rw [← Matrix.range_cons_cons_empty,
     finrank_span_eq_card (b.linearIndependent_one_smul_add_smul hb hv), Fintype.card_fin]
 
-/-- A two-dimensional subalgebra containing `x • b 1 + y • b 2`, for `(x, y) ≠ 0`, is the span of
-`1` and this vector. -/
+/-- A two-dimensional subalgebra containing $`x \cdot b 1 + y \cdot b 2`, for $`(x, y) \ne 0`, is
+the span of $`1` and this vector. -/
 private theorem toSubmodule_eq_span_of_mem (hb : b 0 = 1) {T : Subalgebra F A}
     (hT : finrank F T = 2) {v : Fin 2 → F} (hv : v ≠ 0) (h : v 0 • b 1 + v 1 • b 2 ∈ T) :
     Subalgebra.toSubmodule T = Submodule.span F {1, v 0 • b 1 + v 1 • b 2} := by
@@ -129,7 +137,8 @@ private theorem toSubmodule_eq_span_of_mem (hb : b 0 = 1) {T : Subalgebra F A}
     exact ⟨T.one_mem, h⟩
   · rw [b.finrank_span_one_smul_add_smul hb hv, Subalgebra.finrank_toSubmodule, hT]
 
-/-- The vectors of `F²` that `coordMap` sends into a two-dimensional subalgebra form a line. -/
+/-- The vectors of $`F^2` that {name}`coordMap` sends into a two-dimensional subalgebra form a line.
+-/
 private theorem finrank_comap_coordMap (hb : b 0 = 1) {T : Subalgebra F A}
     (hT : finrank F T = 2) : finrank F ((Subalgebra.toSubmodule T).comap b.coordMap) = 1 := by
   have := Module.Finite.of_basis b
@@ -144,15 +153,15 @@ private theorem finrank_comap_coordMap (hb : b 0 = 1) {T : Subalgebra F A}
   rw [LinearEquiv.finrank_eq (Submodule.equivMapOfInjective _ b.coordMap_injective _)]
   omega
 
-/-- If a two-dimensional subalgebra contains `x • b 1 + y • b 2` with `(x, y) ≠ 0`, the index form
-of `b` vanishes at `(x, y)`. -/
+/-- If a two-dimensional subalgebra contains $`x \cdot b 1 + y \cdot b 2` with $`(x, y) \ne 0`, the
+index form of {lean}`b` vanishes at $`(x, y)`. -/
 private theorem eval_indexForm_eq_zero_of_mem (hb : b 0 = 1) {T : Subalgebra F A}
     (hT : finrank F T = 2) {v : Fin 2 → F} (hv : v ≠ 0) (h : v 0 • b 1 + v 1 • b 2 ∈ T) :
     eval v (b.indexForm.toPoly.homogenize 3) = 0 := by
   rw [← b.smul_add_smul_sq_mem_span_iff hb hv, ← b.toSubmodule_eq_span_of_mem hb hT hv h]
   exact T.pow_mem h 2
 
-/-- The line of `F²` attached to a two-dimensional subalgebra is a projective zero of the index
+/-- The line of $`F^2` attached to a two-dimensional subalgebra is a projective zero of the index
 form. -/
 private theorem mk''_comap_coordMap_mem_projectiveZeros (hb : b 0 = 1) {T : Subalgebra F A}
     (hT : finrank F T = 2) :
@@ -164,7 +173,8 @@ private theorem mk''_comap_coordMap_mem_projectiveZeros (hb : b 0 = 1) {T : Suba
   · simp [hv0, Cubic.homogenize_toPoly]
   · exact b.eval_indexForm_eq_zero_of_mem hb hT hv0 hv
 
-/-- A vector of the line attached to a two-dimensional subalgebra `T` gives an element of `T`. -/
+/-- A vector of the line attached to a two-dimensional subalgebra {lean}`T` gives an element of
+{lean}`T`. -/
 private theorem smul_add_smul_mem_of_mem_submodule (hb : b 0 = 1) {T : Subalgebra F A}
     (hT : finrank F T = 2) {v : Fin 2 → F}
     (hv : v ∈ (Projectivization.mk'' _ (b.finrank_comap_coordMap hb hT)).submodule) :
@@ -172,8 +182,8 @@ private theorem smul_add_smul_mem_of_mem_submodule (hb : b 0 = 1) {T : Subalgebr
   rwa [Projectivization.submodule_mk'', Submodule.mem_comap, Subalgebra.mem_toSubmodule,
     coordMap_apply] at hv
 
-/-- The subalgebra generated by the vector `x • b 1 + y • b 2` of a projective zero `(x : y)` of
-the index form is the span of `1` and this vector. -/
+/-- The subalgebra generated by the vector $`x \cdot b 1 + y \cdot b 2` of a projective zero
+$`(x : y)` of the index form is the span of $`1` and this vector. -/
 private theorem toSubmodule_adjoin_rep (hb : b 0 = 1) (x : b.indexForm.projectiveZeros) :
     Subalgebra.toSubmodule (Algebra.adjoin F {x.val.rep 0 • b 1 + x.val.rep 1 • b 2}) =
       Submodule.span F {1, x.val.rep 0 • b 1 + x.val.rep 1 • b 2} :=
@@ -186,12 +196,13 @@ private theorem finrank_adjoin_rep (hb : b 0 = 1) (x : b.indexForm.projectiveZer
   rw [← Subalgebra.finrank_toSubmodule, b.toSubmodule_adjoin_rep hb,
     b.finrank_span_one_smul_add_smul hb x.val.rep_ne_zero]
 
-/-- For a basis `b = ⟨1, b 1, b 2⟩` of a commutative algebra `A` over a field `F`, the
-**two-dimensional subalgebras** of `A` correspond to the **projective zeros of the index form**
-of `b`: a subalgebra `T` goes to the point `(x : y)` with `x • b 1 + y • b 2 ∈ T`
-(`Module.Basis.coe_finrankTwoSubalgebraEquiv_eq_mk_iff`), and a zero `(x : y)` goes to the
-subalgebra `F[x • b 1 + y • b 2] = F + F (x • b 1 + y • b 2)`
-(`Module.Basis.toSubmodule_finrankTwoSubalgebraEquiv_symm`). -/
+/-- For a basis $`b = \langle1, b 1, b 2\rangle` of a commutative algebra {lean}`A` over a field
+{lean}`F`, the *two-dimensional subalgebras* of {lean}`A` correspond to the *projective zeros of the
+index form* of {lean}`b`: a subalgebra $`T` goes to the point $`(x : y)` with
+$`x \cdot b 1 + y \cdot b 2 \in T`
+({forward}`Module.Basis.coe_finrankTwoSubalgebraEquiv_eq_mk_iff`), and a zero $`(x : y)` goes to the
+subalgebra $`F[x \cdot b 1 + y \cdot b 2] = F + F (x \cdot b 1 + y \cdot b 2)`
+({forward}`Module.Basis.toSubmodule_finrankTwoSubalgebraEquiv_symm`). -/
 noncomputable def finrankTwoSubalgebraEquiv (hb : b 0 = 1) :
     {T : Subalgebra F A // finrank F T = 2} ≃ b.indexForm.projectiveZeros where
   toFun T := ⟨_, b.mk''_comap_coordMap_mem_projectiveZeros hb T.property⟩
@@ -214,15 +225,16 @@ noncomputable def finrankTwoSubalgebraEquiv (hb : b 0 = 1) :
       exact Algebra.subset_adjoin (Set.mem_singleton _)
     · rw [x.val.finrank_submodule, b.finrank_comap_coordMap hb (b.finrank_adjoin_rep hb x)]
 
-/-- The point attached to `T` is the line of `F²` that `coordMap` sends into `T`. -/
+/-- The point attached to {lean}`T` is the line of $`F^2` that {name}`coordMap` sends into
+{lean}`T`. -/
 private theorem coe_finrankTwoSubalgebraEquiv (hb : b 0 = 1)
     (T : {T : Subalgebra F A // finrank F T = 2}) :
     (b.finrankTwoSubalgebraEquiv hb T : ℙ F (Fin 2 → F)) =
       Projectivization.mk'' _ (b.finrank_comap_coordMap hb T.property) :=
   rfl
 
-/-- The point of the projective line attached to a two-dimensional subalgebra `T` is `(x : y)`
-exactly when `x • b 1 + y • b 2 ∈ T`. -/
+/-- The point of the projective line attached to a two-dimensional subalgebra {lean}`T` is
+$`(x : y)` exactly when $`x \cdot b 1 + y \cdot b 2 \in T`. -/
 theorem coe_finrankTwoSubalgebraEquiv_eq_mk_iff (hb : b 0 = 1)
     (T : {T : Subalgebra F A // finrank F T = 2}) {v : Fin 2 → F} (hv : v ≠ 0) :
     (b.finrankTwoSubalgebraEquiv hb T : ℙ F (Fin 2 → F)) = Projectivization.mk F v hv ↔
@@ -238,8 +250,8 @@ theorem coe_finrankTwoSubalgebraEquiv_eq_mk_iff (hb : b 0 = 1)
     · rwa [Submodule.span_singleton_le_iff_mem, Submodule.mem_comap, coordMap_apply]
     · rw [finrank_span_singleton hv, b.finrank_comap_coordMap hb T.property]
 
-/-- The subalgebra attached to a projective zero `(x : y)` of the index form is the span of `1`
-and `x • b 1 + y • b 2`, for any nonzero representative `(x, y)` of the point. -/
+/-- The subalgebra attached to a projective zero $`(x : y)` of the index form is the span of $`1`
+and $`x \cdot b 1 + y \cdot b 2`, for any nonzero representative $`(x, y)` of the point. -/
 theorem toSubmodule_finrankTwoSubalgebraEquiv_symm (hb : b 0 = 1)
     (x : b.indexForm.projectiveZeros) {v : Fin 2 → F} (hv : v ≠ 0)
     (hx : x.val = Projectivization.mk F v hv) :
@@ -249,7 +261,7 @@ theorem toSubmodule_finrankTwoSubalgebraEquiv_symm (hb : b 0 = 1)
     (b.coe_finrankTwoSubalgebraEquiv_eq_mk_iff hb _ hv).1 (by rw [Equiv.apply_symm_apply, hx])
 
 /-- Over a field, the number of two-dimensional subalgebras of an algebra with basis
-`⟨1, b 1, b 2⟩` is the number of projective zeros of the index form of the basis. -/
+$`\langle1, b 1, b 2\rangle` is the number of projective zeros of the index form of the basis. -/
 theorem card_subalgebra_finrank_eq_two_eq_card_projectiveZeros (hb : b 0 = 1) :
     Nat.card {T : Subalgebra F A // finrank F T = 2} = Nat.card b.indexForm.projectiveZeros :=
   Nat.card_congr (b.finrankTwoSubalgebraEquiv hb)

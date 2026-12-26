@@ -9,66 +9,71 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import TauCeti.RingTheory.CompositionSeries.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of the Jordan-Hölder multiplicities
 
-The Jordan-Hölder multiplicity `[M : S]` counts the factors isomorphic to `S` in a composition
-series of `M`.  This file proves that it is **additive in a short exact sequence**: for a submodule
-`p` of a module `M` of finite length,
+The Jordan-Hölder multiplicity $`[M : S]` counts the factors isomorphic to $`S` in a composition
+series of $`M`.  This file proves that it is *additive in a short exact sequence*: for a submodule
+$`p` of a module $`M` of finite length,
 
-`[M : S] = [p : S] + [M ⧸ p : S]`.
+$`[M : S] = [p : S] + [M / p : S]`.
 
-Both the composition factors of `p` and those of `M ⧸ p` are composition factors of `M`, and no
+Both the composition factors of $`p` and those of $`M / p` are composition factors of $`M`, and no
 others are, so a single count splits in two.
 
-The proof glues a composition series of `p` and a composition series of `M ⧸ p` into one series of
-`M`: the lower half is carried along the *injective* map `p.subtype` by
-`TauCeti.mapCompositionSeriesOfInjective` and the upper half along the *surjective* map `p.mkQ` by
-`TauCeti.comapCompositionSeriesOfSurjective`, both of
-`TauCeti/RingTheory/CompositionSeries/Basic.lean`; that these transports preserve every
-multiplicity is `TauCeti.compositionMultiplicity_mapCompositionSeriesOfInjective` and
-`TauCeti.compositionMultiplicity_comapCompositionSeriesOfSurjective`, of
-`TauCeti/RingTheory/CompositionSeries/Multiplicity.lean`.  The two resulting series meet at `p` and
-are glued with `RelSeries.smash`, whose `castAdd`/`natAdd` index lemmas split the count of factors
-isomorphic to `S` into the two halves.
+The proof glues a composition series of $`p` and a composition series of $`M / p` into one series of
+$`M`: the lower half is carried along the _injective_ map {name}`Submodule.subtype` of $`p` by
+{name}`TauCeti.mapCompositionSeriesOfInjective` and the upper half along the _surjective_ map
+{name}`Submodule.mkQ` of $`p` by {name}`TauCeti.comapCompositionSeriesOfSurjective`, both of
+{module}`TauCeti.RingTheory.CompositionSeries.Basic`; that these transports preserve every
+multiplicity is {name}`TauCeti.compositionMultiplicity_mapCompositionSeriesOfInjective` and
+{name}`TauCeti.compositionMultiplicity_comapCompositionSeriesOfSurjective`, of
+{module}`TauCeti.RingTheory.CompositionSeries.Multiplicity`. The two resulting series meet at $`p`
+and are glued with {name}`RelSeries.smash`, whose {name}`Fin.castAdd`/{name}`Fin.natAdd` index
+lemmas split the count of factors isomorphic to $`S` into the two halves.
 
 ## Main results
 
-* `TauCeti.compositionMultiplicity_smash`: the multiplicities of two composition series glued end
-  to end add.
-* `TauCeti.jordanHolderMultiplicity_eq_submodule_add_quotient`: **additivity**,
-  `[M : S] = [p : S] + [M ⧸ p : S]`.
-* `TauCeti.jordanHolderMultiplicity_eq_add_of_exact`: the same statement for a short exact sequence
-  `0 → A → M → B → 0`.
-* `TauCeti.jordanHolderMultiplicity_le_of_injective` and
-  `TauCeti.jordanHolderMultiplicity_le_of_surjective`: a submodule and a quotient — more generally
-  the source of an injective map into `M` and the target of a surjective map out of `M` — each
-  contribute at most `M`'s multiplicity.
-* `TauCeti.jordanHolderMultiplicity_prod`: `[M × N : S] = [M : S] + [N : S]`.
-* `TauCeti.jordanHolderMultiplicity_pi`: additivity on a finite product of modules.
+* {forward}`TauCeti.compositionMultiplicity_smash`: the multiplicities of two composition series
+  glued end to end add.
+* {forward}`TauCeti.jordanHolderMultiplicity_eq_submodule_add_quotient`: *additivity*,
+  $`[M : S] = [p : S] + [M / p : S]`.
+* {forward}`TauCeti.jordanHolderMultiplicity_eq_add_of_exact`: the same statement for a short exact
+  sequence $`0 \to A \to M \to B \to 0`.
+* {forward}`TauCeti.jordanHolderMultiplicity_le_of_injective` and
+  {forward}`TauCeti.jordanHolderMultiplicity_le_of_surjective`: a submodule and a quotient — more
+  generally the source of an injective map into $`M` and the target of a surjective map out of $`M`
+  — each contribute at most $`M`'s multiplicity.
+* {forward}`TauCeti.jordanHolderMultiplicity_prod`: $`[M \times N : S] = [M : S] + [N : S]`.
+* {forward}`TauCeti.jordanHolderMultiplicity_pi`: additivity on a finite product of modules.
 
 ## References
 
-This file refines Mathlib's `Module.length_eq_add_of_exact` (`Mathlib/RingTheory/Length.lean`, by
-Andrew Yang) from counting the factors of a composition series to counting those isomorphic to a
-fixed simple module `S`, and follows its proof plan: the same two transports along an injective and
-a surjective map, the same `RelSeries.smash` gluing, and the same `map_bot`/`comap_top` endpoint
-bookkeeping.  The monotonicity and product corollaries below are likewise the multiplicity
-analogues of `Module.length_le_of_injective`, `Module.length_le_of_surjective` and
-`Module.length_prod`.  What is new is that the transports are shown to preserve each factor's
+This file refines Mathlib's {name}`Module.length_eq_add_of_exact`
+({module}`Mathlib.RingTheory.Length`, by Andrew Yang) from counting the factors of a composition
+series to counting those isomorphic to a fixed simple module $`S`, and follows its proof plan: the
+same two transports along an injective and a surjective map, the same {name}`RelSeries.smash`
+gluing, and the same {name}`map_bot`/{name}`Submodule.comap_top` endpoint bookkeeping. The
+monotonicity and product corollaries below are likewise the multiplicity analogues of
+{name}`Module.length_le_of_injective`, {name}`Module.length_le_of_surjective` and
+{name}`Module.length_prod`. What is new is that the transports are shown to preserve each factor's
 isomorphism class and not merely the number of factors: the identification of the subquotients is
-`LinearMap.mapSubquotientEquivOfInjective` and `LinearMap.comapSubquotientEquivOfSurjective` of
-`TauCeti/Algebra/Module/Submodule/Quotient/Basic.lean`, and the resulting factor-by-factor
-comparison is `TauCeti.isCompositionFactorAt_mapCompositionSeriesOfInjective_iff` and its surjective
-counterpart in `TauCeti/RingTheory/CompositionSeries/Multiplicity.lean`;
-`TauCeti/RingTheory/CompositionSeries/Basic.lean` supplies the transports themselves.
+{name}`LinearMap.mapSubquotientEquivOfInjective` and
+{name}`LinearMap.comapSubquotientEquivOfSurjective` of
+{module}`TauCeti.Algebra.Module.Submodule.Quotient.Basic`, and the resulting factor-by-factor
+comparison is {name}`TauCeti.isCompositionFactorAt_mapCompositionSeriesOfInjective_iff` and its
+surjective counterpart in {module}`TauCeti.RingTheory.CompositionSeries.Multiplicity`;
+{module}`TauCeti.RingTheory.CompositionSeries.Basic` supplies the transports themselves.
 
-The additivity of `[Pᵢ : Sⱼ]` is what makes the Cartan matrix of a finite-dimensional algebra
-computable; `TauCeti/RingTheory/CompositionSeries/Multiplicity.lean` supplies the multiplicity
+The additivity of $`[P_i : S_j]` is what makes the Cartan matrix of a finite-dimensional algebra
+computable; {module}`TauCeti.RingTheory.CompositionSeries.Multiplicity` supplies the multiplicity
 itself.
 
-* Assem, Simson and Skowroński, *Elements of the Representation Theory of Associative Algebras* I,
+* Assem, Simson and Skowroński, _Elements of the Representation Theory of Associative Algebras_ I,
   §I.4.
 -/
 
@@ -102,7 +107,7 @@ theorem isCompositionFactorAt_smash_natAdd_iff (i : Fin q.length) :
   isCompositionFactorAt_congr_of_eq (RelSeries.smash_succ_natAdd h i)
     (RelSeries.smash_natAdd h i)
 
-/-- **Gluing adds multiplicities.**  Two composition series joined end to end count every module as
+/-- *Gluing adds multiplicities.*  Two composition series joined end to end count every module as
 often as the two of them together. -/
 @[simp]
 theorem compositionMultiplicity_smash :
@@ -117,10 +122,10 @@ end Smash
 
 /-! ### Additivity of the Jordan-Hölder multiplicity -/
 
-/-- **The Jordan-Hölder multiplicity is additive.**  For a submodule `p` of a module of finite
-length, `[M : S] = [p : S] + [M ⧸ p : S]`: a composition series of `p`, pushed into `M` along
-`p.subtype`, and one of `M ⧸ p`, pulled back along `p.mkQ`, meet at `p` and glue to a composition
-series of `M`. -/
+/-- *The Jordan-Hölder multiplicity is additive.* For a submodule {lean}`p` of a module of finite
+length, $`[M : S] = [p : S] + [M / p : S]`: a composition series of {lean}`p`, pushed into {lean}`M`
+along {lean}`p.subtype`, and one of $`M / p`, pulled back along {lean}`p.mkQ`, meet at {lean}`p` and
+glue to a composition series of {lean}`M`. -/
 theorem jordanHolderMultiplicity_eq_submodule_add_quotient [IsNoetherian R M] [IsArtinian R M]
     (p : Submodule R M) :
     jordanHolderMultiplicity R M S =
@@ -141,14 +146,15 @@ theorem jordanHolderMultiplicity_eq_submodule_add_quotient [IsNoetherian R M] [I
     compositionMultiplicity_eq_jordanHolderMultiplicity t htbot httop S,
     compositionMultiplicity_eq_jordanHolderMultiplicity u hubot hutop S]
 
-/-- **Additivity in a short exact sequence** `0 → A → M → B → 0`: the multiplicity of `S` in the
-middle term is the sum of its multiplicities in the two ends.
+/-- *Additivity in a short exact sequence* $`0 \to A \to M \to B \to 0`: the multiplicity of
+{lean}`S` in the middle term is the sum of its multiplicities in the two ends.
 
-Mathematically the finiteness of `A` and of `B` follows from that of `M`, through `A ≃ₗ[R] range f`
-and `M ⧸ ker g ≃ₗ[R] B`.  The assumptions are nevertheless binders here rather than facts derived
-in the proof, because `jordanHolderMultiplicity R A S` and `jordanHolderMultiplicity R B S` carry
-them in their own signatures: the conclusion does not elaborate without them, so a caller holds
-them already in order to state it. -/
+Mathematically the finiteness of {lean}`A` and of {lean}`B` follows from that of {lean}`M`, through
+{lean}`A ≃ₗ[R] LinearMap.range f` and {lean}`(M ⧸ LinearMap.ker g) ≃ₗ[R] B`. The assumptions are
+nevertheless binders here rather than facts derived in the proof, because
+{lean}`jordanHolderMultiplicity R A S` and {lean}`jordanHolderMultiplicity R B S` carry them in
+their own signatures: the conclusion does not elaborate without them, so a caller holds them already
+in order to state it. -/
 theorem jordanHolderMultiplicity_eq_add_of_exact [IsNoetherian R M] [IsArtinian R M]
     {A : Type w} [AddCommGroup A] [Module R A] [IsNoetherian R A] [IsArtinian R A]
     {B : Type w'} [AddCommGroup B] [Module R B] [IsNoetherian R B] [IsArtinian R B]
@@ -162,10 +168,10 @@ theorem jordanHolderMultiplicity_eq_add_of_exact [IsNoetherian R M] [IsArtinian 
       ((Submodule.quotEquivOfEq _ _ (LinearMap.exact_iff.mp hfg).symm).trans
         (g.quotKerEquivOfSurjective hg)) S]
 
-/-- A module that embeds in `M` contributes at most `M`'s multiplicity.  As for
-`TauCeti.jordanHolderMultiplicity_eq_add_of_exact`, the finiteness of `A` follows from that of `M`
-and is a binder only because `jordanHolderMultiplicity R A S` — which already occurs in the
-statement a caller is trying to prove — does not elaborate without it. -/
+/-- A module that embeds in {lean}`M` contributes at most {lean}`M`'s multiplicity. As for
+{name}`TauCeti.jordanHolderMultiplicity_eq_add_of_exact`, the finiteness of {lean}`A` follows from
+that of {lean}`M` and is a binder only because {lean}`jordanHolderMultiplicity R A S` — which
+already occurs in the statement a caller is trying to prove — does not elaborate without it. -/
 theorem jordanHolderMultiplicity_le_of_injective [IsNoetherian R M] [IsArtinian R M]
     {A : Type w} [AddCommGroup A] [Module R A] [IsNoetherian R A] [IsArtinian R A]
     (f : A →ₗ[R] M) (hf : Function.Injective f) :
@@ -174,10 +180,10 @@ theorem jordanHolderMultiplicity_le_of_injective [IsNoetherian R M] [IsArtinian 
     (Submodule.mkQ_surjective _) (LinearMap.exact_map_mkQ_range f)]
   exact Nat.le_add_right _ _
 
-/-- A quotient of `M` contributes at most `M`'s multiplicity.  As for
-`TauCeti.jordanHolderMultiplicity_eq_add_of_exact`, the finiteness of `B` follows from that of `M`
-and is a binder only because `jordanHolderMultiplicity R B S` — which already occurs in the
-statement a caller is trying to prove — does not elaborate without it. -/
+/-- A quotient of {lean}`M` contributes at most {lean}`M`'s multiplicity. As for
+{name}`TauCeti.jordanHolderMultiplicity_eq_add_of_exact`, the finiteness of {lean}`B` follows from
+that of {lean}`M` and is a binder only because {lean}`jordanHolderMultiplicity R B S` — which
+already occurs in the statement a caller is trying to prove — does not elaborate without it. -/
 theorem jordanHolderMultiplicity_le_of_surjective [IsNoetherian R M] [IsArtinian R M]
     {B : Type w'} [AddCommGroup B] [Module R B] [IsNoetherian R B] [IsArtinian R B]
     (g : M →ₗ[R] B) (hg : Function.Surjective g) :
@@ -205,7 +211,7 @@ theorem jordanHolderMultiplicity_ne_zero_iff_exists_surjective_from_submodule
       (LinearEquiv.refl R S)] at hle
     exact Nat.ne_of_gt hle
 
-/-- **Additivity on a binary product**: `[M × N : S] = [M : S] + [N : S]`. -/
+/-- *Additivity on a binary product*: $`[M \times N : S] = [M : S] + [N : S]`. -/
 @[simp]
 theorem jordanHolderMultiplicity_prod [IsNoetherian R M] [IsArtinian R M] [IsNoetherian R N]
     [IsArtinian R N] :
@@ -215,7 +221,7 @@ theorem jordanHolderMultiplicity_prod [IsNoetherian R M] [IsArtinian R M] [IsNoe
     (LinearMap.inl_injective) (LinearMap.snd_surjective) Function.Exact.inl_snd
 
 /-- The Jordan-Hölder multiplicity in a finite product is the sum of the multiplicities in
-its factors. This is the multiplicity analogue of `Module.length_pi_of_fintype`. -/
+its factors. This is the multiplicity analogue of {name}`Module.length_pi_of_fintype`. -/
 @[simp]
 theorem jordanHolderMultiplicity_pi : ∀ {ι : Type*} [Fintype ι]
     (N : ι → Type*) [∀ i, AddCommGroup (N i)] [∀ i, Module R (N i)]

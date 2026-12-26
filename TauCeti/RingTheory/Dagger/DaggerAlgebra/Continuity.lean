@@ -15,96 +15,111 @@ import TauCeti.RingTheory.Dagger.QuotientCompletion
 import TauCeti.RingTheory.Dagger.Radius
 import TauCeti.RingTheory.Dagger.TateLift
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic continuity and the canonical topology of dagger algebras
 
-Let `K` be a complete nontrivially normed ultrametric field and `A` a `K`-dagger algebra. Equipping
-`A` with the residue norm `TauCeti.Dagger.residueNormedCommRing` of its chosen minimal presentation
-`W_n ↠ A` identifies `A` isometrically with `W_n ⧸ ker (presentation K A)`
-(`TauCeti.Dagger.residueContinuousAlgEquiv`) and embeds `A` isometrically as a dense `K`-subalgebra
-of its affinoid completion `Â = completion K A` (`TauCeti.Dagger.isometry_toCompletion`,
-`TauCeti.Dagger.denseRange_toCompletion`). Combined with the universal extension to Tate quotients
-(`TauCeti.Dagger.washnitzerAlgebra.liftToTateQuotient`), this yields the topological theory of
-dagger algebras:
+Let $`K` be a complete nontrivially normed ultrametric field and $`A` a $`K`-dagger algebra.
+Equipping $`A` with the residue norm {name}`TauCeti.Dagger.residueNormedCommRing` of its chosen
+minimal presentation $`W_n \twoheadrightarrow A` identifies $`A` isometrically with
+$`W_n / \ker(\operatorname{presentation}(K, A))` ({name}`TauCeti.Dagger.residueContinuousAlgEquiv`)
+and embeds $`A` isometrically as a dense $`K`-subalgebra of its affinoid completion
+$`\hat{A} = \operatorname{completion}(K, A)` ({name}`TauCeti.Dagger.isometry_toCompletion`,
+{name}`TauCeti.Dagger.denseRange_toCompletion`). Combined with the universal extension to Tate
+quotients ({name}`TauCeti.Dagger.washnitzerAlgebra.liftToTateQuotient`), this yields the topological
+theory of dagger algebras:
 
-* **Automatic continuity** (`AlgHom.continuous_washnitzerAlgebra_quotient`,
-  `AlgHom.continuous_of_isDaggerAlgebra`): every `K`-algebra homomorphism between
-  Monsky–Washnitzer presentation quotients `W_σ ⧸ I →ₐ[K] W_τ ⧸ J`, and hence (via
-  `TauCeti.Dagger.residueContinuousAlgEquiv`) every `K`-algebra homomorphism `φ : A →ₐ[K] B` of
-  dagger algebras, is continuous and norm-bounded with no topological hypothesis on `φ`. Indeed any
-  map out of `W_σ ⧸ I` into an affinoid target factors through the isometric embedding
-  `W_σ ⧸ I → T_σ ⧸ I T_σ` (`Ideal.isometry_quotientMap_toTate`) and automatic continuity on affinoid
-  algebras (`TauCeti.IsAffinoidAlgebra.continuous_algHom`).
-* **Canonical topology and presentation independence**
-  (`AlgHom.washnitzerPresentationContinuousAlgEquiv`,
-  `AlgHom.daggerPresentationResidueContinuousAlgEquiv`,
-  `AlgEquiv.toContinuousAlgEquivOfIsDaggerAlgebra`): all Monsky–Washnitzer presentations
-  `π : W_σ ↠ A` induce Lipschitz-equivalent residue norms and hence the same topology on `A`. Every
-  surjective morphism `φ : A →ₐ[K] B` of dagger algebras is an open quotient map
-  (`AlgHom.isOpenQuotientMap_of_isDaggerAlgebra`) inducing a topological `K`-algebra
-  isomorphism `A ⧸ ker φ ≃A[K] B` (`AlgHom.quotientKerContinuousAlgEquivOfIsDaggerAlgebra`),
-  and every ideal of `A` is closed (`Ideal.isClosed_of_isDaggerAlgebra`).
-* **Power-bounded and topologically nilpotent elements**
-  (`TauCeti.Dagger.IsDaggerAlgebra.isPowerBounded_iff_supSeminorm_le_one`,
-  `TauCeti.Dagger.IsDaggerAlgebra.isTopologicallyNilpotent_iff_supSeminorm_lt_one`): in the
-  canonical topology on `A`, the power-bounded elements are `{a | |a|sup ≤ 1}` (preserved by
-  arbitrary `K`-algebra homomorphisms via `AlgHom.isPowerBounded_map_of_isDaggerAlgebra`) and
-  the topologically nilpotent elements are `{a | |a|sup < 1}` (preserved via automatic continuity
-  and `IsTopologicallyNilpotent.map`). So the power-bounded subring is the integral subring
-  `A^int` for every topology induced from the affinoid completion
-  (`TauCeti.Dagger.intSubring_eq_powerBoundedSubring_of_isInducing`), in particular for the
-  residue norm (`TauCeti.Dagger.mem_intSubring_iff_isPowerBounded`,
-  `TauCeti.Dagger.intSubring_eq_powerBoundedSubring`) and for the Gauss norm on `W`
-  (`TauCeti.Dagger.washnitzerAlgebra.intSubring_eq_powerBoundedSubring`).
+* *Automatic continuity* ({forward}`AlgHom.continuous_washnitzerAlgebra_quotient`,
+  {forward}`AlgHom.continuous_of_isDaggerAlgebra`): every $`K`-algebra homomorphism between
+  Monsky–Washnitzer presentation quotients from $`W_{\sigma} / I` to $`W_{\tau} / J`, and hence (via
+  {name}`TauCeti.Dagger.residueContinuousAlgEquiv`) every $`K`-algebra homomorphism
+  $`\varphi : A \to B` of dagger algebras, is continuous and norm-bounded with no topological
+  hypothesis on $`\varphi`. Indeed any map out of $`W_{\sigma} / I` into an affinoid target factors
+  through the isometric embedding $`W_{\sigma} / I \to T_{\sigma} / I T_{\sigma}`
+  ({name}`Ideal.isometry_quotientMap_toTate`) and automatic continuity on affinoid algebras
+  ({name}`TauCeti.IsAffinoidAlgebra.continuous_algHom`).
+* *Canonical topology and presentation independence*
+  ({forward}`AlgHom.washnitzerPresentationContinuousAlgEquiv`,
+  {forward}`AlgHom.daggerPresentationResidueContinuousAlgEquiv`,
+  {forward}`AlgEquiv.toContinuousAlgEquivOfIsDaggerAlgebra`): all Monsky–Washnitzer presentations
+  $`\pi : W_{\sigma} \twoheadrightarrow A` induce Lipschitz-equivalent residue norms and hence the
+  same topology on $`A`. Every surjective morphism $`\varphi : A \to B` of dagger algebras is an
+  open quotient map ({forward}`AlgHom.isOpenQuotientMap_of_isDaggerAlgebra`) inducing a topological
+  $`K`-algebra isomorphism from $`A / \ker \varphi` to $`B`
+  ({forward}`AlgHom.quotientKerContinuousAlgEquivOfIsDaggerAlgebra`), and every ideal of $`A` is
+  closed ({forward}`Ideal.isClosed_of_isDaggerAlgebra`).
+* *Power-bounded and topologically nilpotent elements*
+  ({forward}`TauCeti.Dagger.IsDaggerAlgebra.isPowerBounded_iff_supSeminorm_le_one`,
+  {forward}`TauCeti.Dagger.IsDaggerAlgebra.isTopologicallyNilpotent_iff_supSeminorm_lt_one`): in the
+  canonical topology on $`A`, the power-bounded elements are $`\{a \mid |a|_{\sup} \le 1\}`
+  (preserved by arbitrary $`K`-algebra homomorphisms via
+  {forward}`AlgHom.isPowerBounded_map_of_isDaggerAlgebra`) and the topologically nilpotent elements
+  are $`\{a \mid |a|_{\sup} < 1\}` (preserved via automatic continuity and
+  {name}`IsTopologicallyNilpotent.map`). So the power-bounded subring is the integral subring
+  $`A^{\mathrm{int}}` for every topology induced from the affinoid completion
+  ({forward}`TauCeti.Dagger.intSubring_eq_powerBoundedSubring_of_isInducing`), in particular for the
+  residue norm ({forward}`TauCeti.Dagger.mem_intSubring_iff_isPowerBounded`,
+  {forward}`TauCeti.Dagger.intSubring_eq_powerBoundedSubring`) and for the Gauss norm on $`W`
+  ({forward}`TauCeti.Dagger.washnitzerAlgebra.intSubring_eq_powerBoundedSubring`).
 
 ## Main definitions
 
-* `AlgHom.washnitzerPresentationContinuousAlgEquiv`: the canonical topological `K`-algebra
-  isomorphism `(W_σ ⧸ ker π₁) ≃A[K] (W_τ ⧸ ker π₂)` between any two overconvergent presentations of
-  the same `K`-algebra.
-* `AlgHom.daggerPresentationResidueContinuousAlgEquiv`: topological `K`-algebra comparison between
-  `(A, residueNormedCommRing K A)` and `W_σ ⧸ ker π` for any presentation `π : W_σ ↠ A`.
-* `AlgEquiv.toContinuousAlgEquivOfIsDaggerAlgebra`: upgrades an algebraic isomorphism
-  `A ≃ₐ[K] B` of dagger algebras to a topological `K`-algebra isomorphism `A ≃A[K] B`.
-* `AlgHom.quotientKerContinuousAlgEquivOfIsDaggerAlgebra`: the continuous first isomorphism
-  theorem `(A ⧸ ker φ) ≃A[K] B` for a surjective morphism `φ : A →ₐ[K] B` of dagger algebras.
+* {forward}`AlgHom.washnitzerPresentationContinuousAlgEquiv`: the canonical topological $`K`-algebra
+  isomorphism $`W_{\sigma} / \ker \pi_1 \cong W_{\tau} / \ker \pi_2` between any two overconvergent
+  presentations of the same $`K`-algebra.
+* {forward}`AlgHom.daggerPresentationResidueContinuousAlgEquiv`: topological $`K`-algebra comparison
+  between $`(A, \operatorname{residueNormedCommRing}(K, A))` and $`W_{\sigma} / \ker \pi` for any
+  presentation $`\pi : W_{\sigma} \twoheadrightarrow A`.
+* {forward}`AlgEquiv.toContinuousAlgEquivOfIsDaggerAlgebra`: upgrades an algebraic isomorphism
+  between $`A` and $`B` of dagger algebras to a topological $`K`-algebra isomorphism between $`A`
+  and $`B`.
+* {forward}`AlgHom.quotientKerContinuousAlgEquivOfIsDaggerAlgebra`: the continuous first isomorphism
+  theorem identifying $`A / \ker \varphi` with $`B` for a surjective morphism $`\varphi : A \to B`
+  of dagger algebras.
 
 ## Main results
 
-* `AlgHom.continuous_washnitzerAlgebra_quotient`, `AlgHom.continuous_of_isDaggerAlgebra`:
-  automatic continuity of `K`-algebra homomorphisms between presentation quotients and between
-  dagger algebras.
-* `AlgHom.exists_pos_forall_norm_washnitzerPresentationContinuousAlgEquiv`: two-sided Lipschitz
-  equivalence of residue norms from any two presentations.
-* `Ideal.isClosed_of_isDaggerAlgebra`, `AlgHom.isOpenQuotientMap_of_isDaggerAlgebra`: closedness
-  of ideals and openness of surjective morphisms of dagger algebras.
-* `TauCeti.Dagger.IsDaggerAlgebra.supSeminorm_le_norm`,
-  `TauCeti.Dagger.IsDaggerAlgebra.isPowerBounded_iff_supSeminorm_le_one`,
-  `TauCeti.Dagger.IsDaggerAlgebra.isTopologicallyNilpotent_iff_supSeminorm_lt_one`: comparison of
-  residue norms, `supSeminorm`, power-boundedness, and topological nilpotence.
-* `TauCeti.Dagger.washnitzerAlgebra.continuous_algHom_of_finiteDimensional`: automatic continuity
-  from the (incomplete) algebra `W_σ` into finite-dimensional topological `K`-algebras.
-* `TauCeti.Dagger.completionQuotientEquiv`, `TauCeti.Dagger.isEmbedding_toCompletion_quotient`:
-  the completion of `W_σ ⧸ I` is `T_σ ⧸ I T_σ`, and `toCompletion` is a topological embedding for
-  the quotient Gauss norm.
-* `TauCeti.Dagger.IsDaggerAlgebra.continuous_algHom_of_isInducing`,
-  `TauCeti.Dagger.IsDaggerAlgebra.uniformContinuous_algHom_of_isInducing`, and
-  `TauCeti.Dagger.IsDaggerAlgebra.isPowerBounded_map`: automatic (uniform) continuity and
+* {forward}`AlgHom.continuous_washnitzerAlgebra_quotient`,
+  {forward}`AlgHom.continuous_of_isDaggerAlgebra`: automatic continuity of $`K`-algebra
+  homomorphisms between presentation quotients and between dagger algebras.
+* {forward}`AlgHom.exists_pos_forall_norm_washnitzerPresentationContinuousAlgEquiv`: two-sided
+  Lipschitz equivalence of residue norms from any two presentations.
+* {forward}`Ideal.isClosed_of_isDaggerAlgebra`,
+  {forward}`AlgHom.isOpenQuotientMap_of_isDaggerAlgebra`: closedness of ideals and openness of
+  surjective morphisms of dagger algebras.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.supSeminorm_le_norm`,
+  {forward}`TauCeti.Dagger.IsDaggerAlgebra.isPowerBounded_iff_supSeminorm_le_one`,
+  {forward}`TauCeti.Dagger.IsDaggerAlgebra.isTopologicallyNilpotent_iff_supSeminorm_lt_one`:
+  comparison of residue norms, {forward_lean (ns := TauCeti.Dagger.washnitzerAlgebra)}`supSeminorm`,
+  power-boundedness, and topological nilpotence.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.continuous_algHom_of_finiteDimensional`: automatic
+  continuity from the (incomplete) algebra $`W_{\sigma}` into finite-dimensional topological
+  $`K`-algebras.
+* {forward}`TauCeti.Dagger.completionQuotientEquiv`,
+  {forward}`TauCeti.Dagger.isEmbedding_toCompletion_quotient`: the completion of $`W_{\sigma} / I`
+  is $`T_{\sigma} / I T_{\sigma}`, and
+  {forward_lean (ns := TauCeti.Dagger.washnitzerAlgebra)}`toCompletion` is a topological embedding
+  for the quotient Gauss norm.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.continuous_algHom_of_isInducing`,
+  {forward}`TauCeti.Dagger.IsDaggerAlgebra.uniformContinuous_algHom_of_isInducing`, and
+  {forward}`TauCeti.Dagger.IsDaggerAlgebra.isPowerBounded_map`: automatic (uniform) continuity and
   preservation of power-boundedness for any topologies induced from the affinoid completions.
-* `TauCeti.Dagger.exists_mul_norm_le_and_norm_le_mul_quotientKerAlgEquivOfSurjective_symm` and
-  `TauCeti.Dagger.induced_quotientKerAlgEquivOfSurjective_symm_toUniformSpace`: every presentation
-  residue norm is bi-Lipschitz equivalent to `residueNormedCommRing K A` and induces the same
-  uniformity.
+* {forward}`TauCeti.Dagger.exists_mul_norm_le_and_norm_le_mul_quotientKerAlgEquivOfSurjective_symm`
+  and {forward}`TauCeti.Dagger.induced_quotientKerAlgEquivOfSurjective_symm_toUniformSpace`: every
+  presentation residue norm is bi-Lipschitz equivalent to
+  $`\operatorname{residueNormedCommRing}(K, A)` and induces the same uniformity.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1, Proposition 1.6 and §1.9.
 
 The presentation-comparison and quotient-topology API parallels
-`TauCeti.RingTheory.Affinoid.QuotientNorm`, replacing Banach open mapping on complete affinoid
-algebras by factorization through isometric embeddings into affinoid completions.
+{module}`TauCeti.RingTheory.Affinoid.QuotientNorm`, replacing Banach open mapping on complete
+affinoid algebras by factorization through isometric embeddings into affinoid completions.
 -/
 
 public section
@@ -125,8 +140,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 local notation "W " α:max => washnitzerAlgebra α K
 local notation "T " α:max => IsRestricted.subring (R := K) (fun _ : α ↦ (1 : ℝ))
 
-/-- Every `K`-algebra homomorphism from a Monsky–Washnitzer presentation quotient `W_σ ⧸ I` into a
-completely normed affinoid algebra is continuous for the quotient Gauss norm on `W_σ ⧸ I`. -/
+/-- Every {lean}`K`-algebra homomorphism from a Monsky–Washnitzer presentation quotient
+$`W_{\sigma} / I` into a completely normed affinoid algebra is continuous for the quotient Gauss
+norm on $`W_{\sigma} / I`. -/
 theorem continuous_algHom_quotient_of_isAffinoidAlgebra {S : Type*} [NormedCommRing S]
     [NormedAlgebra K S] [IsUltrametricDist S] [CompleteSpace S] (hS : IsAffinoidAlgebra K S)
     {I : Ideal (W σ)} (φ : (W σ ⧸ I) →ₐ[K] S) : Continuous φ := by
@@ -137,8 +153,8 @@ theorem continuous_algHom_quotient_of_isAffinoidAlgebra {S : Type*} [NormedCommR
   exact (hS.continuous_algHom (B := T σ ⧸ I.map (toTate σ K : W σ →+* T σ)) Φ).comp
     I.isometry_quotientMap_toTate.continuous
 
-/-- On a Monsky–Washnitzer presentation quotient `W_σ ⧸ I`, the supremum seminorm is bounded by the
-quotient Gauss norm. -/
+/-- On a Monsky–Washnitzer presentation quotient $`W_{\sigma} / I`, the supremum seminorm is bounded
+by the quotient Gauss norm. -/
 theorem supSeminorm_quotient_le_norm {I : Ideal (W σ)} (x : W σ ⧸ I) :
     supSeminorm K x ≤ ‖x‖ := by
   obtain ⟨f, rfl, hf⟩ := I.exists_mk_eq_and_norm_eq_washnitzerAlgebra x
@@ -163,7 +179,7 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 local notation "W " α:max => washnitzerAlgebra α K
 local notation "T " α:max => IsRestricted.subring (R := K) (fun _ : α ↦ (1 : ℝ))
 
-/-- **Automatic continuity on presentation quotients.** Every `K`-algebra homomorphism between
+/-- *Automatic continuity on presentation quotients.* Every {lean}`K`-algebra homomorphism between
 Monsky–Washnitzer presentation quotients is continuous for their quotient Gauss norms. -/
 theorem continuous_washnitzerAlgebra_quotient {I : Ideal (W σ)} {J : Ideal (W τ)}
     (φ : (W σ ⧸ I) →ₐ[K] (W τ ⧸ J)) : Continuous φ := by
@@ -178,8 +194,8 @@ theorem continuous_washnitzerAlgebra_quotient {I : Ideal (W σ)} {J : Ideal (W �
       (J.map (washnitzerAlgebra.toTate τ K : W τ →+* T τ)))
     (ιJ.comp φ)
 
-/-- Every `K`-algebra homomorphism between Monsky–Washnitzer presentation quotients is bounded for
-their quotient Gauss norms. -/
+/-- Every {lean}`K`-algebra homomorphism between Monsky–Washnitzer presentation quotients is bounded
+for their quotient Gauss norms. -/
 theorem exists_pos_forall_norm_map_le_washnitzerAlgebra_quotient {I : Ideal (W σ)}
     {J : Ideal (W τ)} (φ : (W σ ⧸ I) →ₐ[K] (W τ ⧸ J)) :
     ∃ C > 0, ∀ x : W σ ⧸ I, ‖φ x‖ ≤ C * ‖x‖ :=
@@ -200,27 +216,28 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 local notation "W " α:max => washnitzerAlgebra α K
 
-/-- Every `K`-algebra isomorphism between Monsky–Washnitzer presentation quotients is a topological
-`K`-algebra isomorphism for their quotient Gauss norms. -/
+/-- Every {lean}`K`-algebra isomorphism between Monsky–Washnitzer presentation quotients is a
+topological {lean}`K`-algebra isomorphism for their quotient Gauss norms. -/
 noncomputable def washnitzerQuotientContinuousAlgEquiv {I : Ideal (W σ)} {J : Ideal (W τ)}
     (e : (W σ ⧸ I) ≃ₐ[K] (W τ ⧸ J)) : (W σ ⧸ I) ≃A[K] (W τ ⧸ J) :=
   { e with
     continuous_toFun := e.toAlgHom.continuous_washnitzerAlgebra_quotient
     continuous_invFun := e.symm.toAlgHom.continuous_washnitzerAlgebra_quotient }
 
-/-- `e.washnitzerQuotientContinuousAlgEquiv` has the same underlying function as `e`. -/
+/-- {lean}`e.washnitzerQuotientContinuousAlgEquiv` has the same underlying function as {lean}`e`. -/
 @[simp]
 theorem coe_washnitzerQuotientContinuousAlgEquiv {I : Ideal (W σ)} {J : Ideal (W τ)}
     (e : (W σ ⧸ I) ≃ₐ[K] (W τ ⧸ J)) :
     ⇑e.washnitzerQuotientContinuousAlgEquiv = ⇑e := (rfl)
 
-/-- The underlying `AlgEquiv` of `e.washnitzerQuotientContinuousAlgEquiv` is `e`. -/
+/-- The underlying {name}`AlgEquiv` of {lean}`e.washnitzerQuotientContinuousAlgEquiv` is {lean}`e`.
+-/
 @[simp]
 theorem toAlgEquiv_washnitzerQuotientContinuousAlgEquiv {I : Ideal (W σ)} {J : Ideal (W τ)}
     (e : (W σ ⧸ I) ≃ₐ[K] (W τ ⧸ J)) :
     e.washnitzerQuotientContinuousAlgEquiv.toAlgEquiv = e := (rfl)
 
-/-- `washnitzerQuotientContinuousAlgEquiv` commutes with `.symm`. -/
+/-- {name}`washnitzerQuotientContinuousAlgEquiv` commutes with {name}`AlgEquiv.symm`. -/
 @[simp]
 theorem washnitzerQuotientContinuousAlgEquiv_symm {I : Ideal (W σ)} {J : Ideal (W τ)}
     (e : (W σ ⧸ I) ≃ₐ[K] (W τ ⧸ J)) :
@@ -244,10 +261,10 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 local notation "W " α:max => washnitzerAlgebra α K
 
-/-- **Presentation independence of the residue-norm topology.** Two Monsky–Washnitzer presentations
-`π₁ : W_σ ↠ C` and `π₂ : W_τ ↠ C` of the same `K`-algebra give residue algebras whose quotient Gauss
-norms define the same topology: the canonical `K`-algebra isomorphism compatible with both
-presentations is a homeomorphism. -/
+/-- *Presentation independence of the residue-norm topology.* Two Monsky–Washnitzer presentations
+$`\pi_1 : W_{\sigma} \twoheadrightarrow C` and $`\pi_2 : W_{\tau} \twoheadrightarrow C` of the same
+{lean}`K`-algebra give residue algebras whose quotient Gauss norms define the same topology: the
+canonical {lean}`K`-algebra isomorphism compatible with both presentations is a homeomorphism. -/
 noncomputable def washnitzerPresentationContinuousAlgEquiv {C : Type*} [CommRing C] [Algebra K C]
     (π₁ : W σ →ₐ[K] C) (hπ₁ : Function.Surjective π₁)
     (π₂ : W τ →ₐ[K] C) (hπ₂ : Function.Surjective π₂) :
@@ -255,8 +272,8 @@ noncomputable def washnitzerPresentationContinuousAlgEquiv {C : Type*} [CommRing
   ((Ideal.quotientKerAlgEquivOfSurjective hπ₁).trans
     (Ideal.quotientKerAlgEquivOfSurjective hπ₂).symm).washnitzerQuotientContinuousAlgEquiv
 
-/-- `π₁.washnitzerPresentationContinuousAlgEquiv hπ₁ π₂ hπ₂` maps the quotient class of `f` to that
-of any `g` with `π₂ g = π₁ f`. -/
+/-- {lean}`π₁.washnitzerPresentationContinuousAlgEquiv hπ₁ π₂ hπ₂` maps the quotient class of
+{lean}`f` to that of any {lean}`g` with {lean}`π₂ g = π₁ f`. -/
 theorem washnitzerPresentationContinuousAlgEquiv_mk {C : Type*} [CommRing C] [Algebra K C]
     (π₁ : W σ →ₐ[K] C) (hπ₁ : Function.Surjective π₁)
     (π₂ : W τ →ₐ[K] C) (hπ₂ : Function.Surjective π₂)
@@ -265,8 +282,8 @@ theorem washnitzerPresentationContinuousAlgEquiv_mk {C : Type*} [CommRing C] [Al
       Ideal.Quotient.mk _ g := by
   simp [washnitzerPresentationContinuousAlgEquiv, ← h]
 
-/-- `washnitzerPresentationContinuousAlgEquiv` is compatible with both presentations via
-`Ideal.kerLiftAlg`. -/
+/-- {name}`washnitzerPresentationContinuousAlgEquiv` is compatible with both presentations via
+{name}`Ideal.kerLiftAlg`. -/
 @[simp]
 theorem kerLiftAlg_washnitzerPresentationContinuousAlgEquiv {C : Type*} [CommRing C] [Algebra K C]
     (π₁ : W σ →ₐ[K] C) (hπ₁ : Function.Surjective π₁)
@@ -278,8 +295,8 @@ theorem kerLiftAlg_washnitzerPresentationContinuousAlgEquiv {C : Type*} [CommRin
   rw [π₁.washnitzerPresentationContinuousAlgEquiv_mk hπ₁ π₂ hπ₂ hg]
   simpa using hg
 
-/-- Swapping the two presentations in `washnitzerPresentationContinuousAlgEquiv` yields the inverse
-homeomorphism. -/
+/-- Swapping the two presentations in {name}`washnitzerPresentationContinuousAlgEquiv` yields the
+inverse homeomorphism. -/
 @[simp]
 theorem washnitzerPresentationContinuousAlgEquiv_symm {C : Type*} [CommRing C] [Algebra K C]
     (π₁ : W σ →ₐ[K] C) (hπ₁ : Function.Surjective π₁)
@@ -289,8 +306,8 @@ theorem washnitzerPresentationContinuousAlgEquiv_symm {C : Type*} [CommRing C] [
   ext x
   simp [washnitzerPresentationContinuousAlgEquiv]
 
-/-- **Equivalence of residue norms across presentations.** For any two Monsky–Washnitzer
-presentations of the same `K`-algebra, the induced quotient Gauss norms bound each other up to
+/-- *Equivalence of residue norms across presentations.* For any two Monsky–Washnitzer
+presentations of the same {lean}`K`-algebra, the induced quotient Gauss norms bound each other up to
 positive multiplicative constants. -/
 theorem exists_pos_forall_norm_washnitzerPresentationContinuousAlgEquiv {C : Type*} [CommRing C]
     [Algebra K C] (π₁ : W σ →ₐ[K] C) (hπ₁ : Function.Surjective π₁)
@@ -320,8 +337,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 namespace IsDaggerAlgebra
 
-/-- Every `K`-algebra homomorphism from a dagger algebra (with its residue norm) into a completely
-normed affinoid algebra is continuous. -/
+/-- Every {lean}`K`-algebra homomorphism from a dagger algebra (with its residue norm) into a
+completely normed affinoid algebra is continuous. -/
 theorem continuous_algHom_of_isAffinoidAlgebra {S : Type*} [NormedCommRing S] [NormedAlgebra K S]
     [IsUltrametricDist S] [CompleteSpace S] (hS : IsAffinoidAlgebra K S) (φ : A →ₐ[K] S) :
     letI := residueNormedCommRing K A
@@ -350,9 +367,10 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A B : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [CommRing B] [Algebra K B] [IsDaggerAlgebra K B]
 
-/-- For any surjective presentation `π : W_σ →ₐ[K] A` of a dagger algebra, the first isomorphism
-theorem `(W_σ ⧸ ker π) ≃ₐ[K] A` is a topological `K`-algebra isomorphism between the quotient Gauss
-norm of `π` and `residueNormedCommRing K A`. -/
+/-- For any surjective presentation $`\pi : W_{\sigma} \to A` of a dagger algebra, the first
+isomorphism theorem identifying $`W_{\sigma} / \ker \pi` with $`A` as $`K`-algebras is a topological
+{lean}`K`-algebra isomorphism between the quotient Gauss norm of {lean}`π` and
+{lean}`residueNormedCommRing K A`. -/
 noncomputable def daggerPresentationResidueContinuousAlgEquiv {σ : Type*} [_root_.Finite σ]
     (π : washnitzerAlgebra σ K →ₐ[K] A) (hπ : Function.Surjective π) :
     letI := residueNormedCommRing K A
@@ -362,7 +380,8 @@ noncomputable def daggerPresentationResidueContinuousAlgEquiv {σ : Type*} [_roo
     (presentation K A) (presentation_surjective K A)).trans
     (residueContinuousAlgEquiv K A).symm
 
-/-- `π.daggerPresentationResidueContinuousAlgEquiv hπ` sends the class of `f` to `π f`. -/
+/-- {lean}`π.daggerPresentationResidueContinuousAlgEquiv hπ` sends the class of {lean}`f` to
+{lean}`π f`. -/
 @[simp↓]
 theorem daggerPresentationResidueContinuousAlgEquiv_mk {σ : Type*} [_root_.Finite σ]
     (π : washnitzerAlgebra σ K →ₐ[K] A) (hπ : Function.Surjective π)
@@ -375,8 +394,8 @@ theorem daggerPresentationResidueContinuousAlgEquiv_mk {σ : Type*} [_root_.Fini
     π.washnitzerPresentationContinuousAlgEquiv_mk hπ
       (presentation K A) (presentation_surjective K A) hg, hg]
 
-/-- The inverse of `π.daggerPresentationResidueContinuousAlgEquiv hπ` sends `π f` to the quotient
-class of `f`. -/
+/-- The inverse of {lean}`π.daggerPresentationResidueContinuousAlgEquiv hπ` sends {lean}`π f` to the
+quotient class of {lean}`f`. -/
 @[simp↓]
 theorem daggerPresentationResidueContinuousAlgEquiv_symm_apply {σ : Type*} [_root_.Finite σ]
     (π : washnitzerAlgebra σ K →ₐ[K] A) (hπ : Function.Surjective π)
@@ -387,9 +406,9 @@ theorem daggerPresentationResidueContinuousAlgEquiv_symm_apply {σ : Type*} [_ro
   (π.daggerPresentationResidueContinuousAlgEquiv hπ).symm_apply_eq.mpr
     (π.daggerPresentationResidueContinuousAlgEquiv_mk hπ f).symm
 
-/-- **Automatic continuity for dagger algebras.** Every `K`-algebra homomorphism `φ : A →ₐ[K] B`
-between dagger algebras is continuous for their residue norms, with no continuity hypothesis on `φ`
-or on any presentation. -/
+/-- *Automatic continuity for dagger algebras.* Every {lean}`K`-algebra homomorphism
+{lean}`φ : A →ₐ[K] B` between dagger algebras is continuous for their residue norms, with no
+continuity hypothesis on {lean}`φ` or on any presentation. -/
 theorem continuous_of_isDaggerAlgebra (φ : A →ₐ[K] B) :
     letI := residueNormedCommRing K A
     letI := residueNormedCommRing K B
@@ -407,8 +426,8 @@ theorem continuous_of_isDaggerAlgebra (φ : A →ₐ[K] B) :
   exact eB.symm.continuous.comp
     (ψ.continuous_washnitzerAlgebra_quotient.comp eA.continuous)
 
-/-- Every `K`-algebra homomorphism `φ : A →ₐ[K] B` of dagger algebras is norm-bounded for their
-residue norms. -/
+/-- Every {lean}`K`-algebra homomorphism {lean}`φ : A →ₐ[K] B` of dagger algebras is norm-bounded
+for their residue norms. -/
 theorem exists_pos_forall_norm_map_le_of_isDaggerAlgebra (φ : A →ₐ[K] B) :
     letI := residueNormedCommRing K A
     letI := residueNormedCommRing K B
@@ -419,9 +438,9 @@ theorem exists_pos_forall_norm_map_le_of_isDaggerAlgebra (φ : A →ₐ[K] B) :
   let := residueNormedAlgebra K B
   exact (⟨φ.toLinearMap, φ.continuous_of_isDaggerAlgebra⟩ : A →L[K] B).bound
 
-/-- Every surjective `K`-algebra homomorphism `π : W_σ →ₐ[K] A` from a Monsky–Washnitzer algebra
-onto a dagger algebra is an open quotient map for the Gauss norm on `W_σ` and the residue norm on
-`A`. -/
+/-- Every surjective {lean}`K`-algebra homomorphism $`\pi : W_{\sigma} \to A` from a
+Monsky–Washnitzer algebra onto a dagger algebra is an open quotient map for the Gauss norm on
+$`W_{\sigma}` and the residue norm on {lean}`A`. -/
 theorem isOpenQuotientMap_of_surjective_washnitzerAlgebra {σ : Type*} [_root_.Finite σ]
     (π : washnitzerAlgebra σ K →ₐ[K] A) (hπ : Function.Surjective π) :
     letI := residueNormedCommRing K A
@@ -449,8 +468,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A B : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [CommRing B] [Algebra K B] [IsDaggerAlgebra K B]
 
-/-- **Uniqueness of the dagger topology.** Every `K`-algebra isomorphism `e : A ≃ₐ[K] B` between
-dagger algebras is a homeomorphism for their residue norms. -/
+/-- *Uniqueness of the dagger topology.* Every {lean}`K`-algebra isomorphism {lean}`e : A ≃ₐ[K] B`
+between dagger algebras is a homeomorphism for their residue norms. -/
 noncomputable def toContinuousAlgEquivOfIsDaggerAlgebra (e : A ≃ₐ[K] B) :
     letI := residueNormedCommRing K A
     letI := residueNormedCommRing K B
@@ -461,7 +480,8 @@ noncomputable def toContinuousAlgEquivOfIsDaggerAlgebra (e : A ≃ₐ[K] B) :
     continuous_toFun := e.toAlgHom.continuous_of_isDaggerAlgebra
     continuous_invFun := e.symm.toAlgHom.continuous_of_isDaggerAlgebra }
 
-/-- `e.toContinuousAlgEquivOfIsDaggerAlgebra` has the same underlying function as `e`. -/
+/-- {lean}`e.toContinuousAlgEquivOfIsDaggerAlgebra` has the same underlying function as {lean}`e`.
+-/
 @[simp↓]
 theorem coe_toContinuousAlgEquivOfIsDaggerAlgebra (e : A ≃ₐ[K] B) :
     letI := residueNormedCommRing K A
@@ -471,7 +491,8 @@ theorem coe_toContinuousAlgEquivOfIsDaggerAlgebra (e : A ≃ₐ[K] B) :
   letI := residueNormedCommRing K B
   (rfl)
 
-/-- The underlying `AlgEquiv` of `e.toContinuousAlgEquivOfIsDaggerAlgebra` is `e`. -/
+/-- The underlying {name}`AlgEquiv` of {lean}`e.toContinuousAlgEquivOfIsDaggerAlgebra` is {lean}`e`.
+-/
 @[simp↓]
 theorem toAlgEquiv_toContinuousAlgEquivOfIsDaggerAlgebra (e : A ≃ₐ[K] B) :
     letI := residueNormedCommRing K A
@@ -481,7 +502,7 @@ theorem toAlgEquiv_toContinuousAlgEquivOfIsDaggerAlgebra (e : A ≃ₐ[K] B) :
   letI := residueNormedCommRing K B
   (rfl)
 
-/-- `toContinuousAlgEquivOfIsDaggerAlgebra` commutes with `.symm`. -/
+/-- {name}`toContinuousAlgEquivOfIsDaggerAlgebra` commutes with {name}`AlgEquiv.symm`. -/
 @[simp↓]
 theorem toContinuousAlgEquivOfIsDaggerAlgebra_symm (e : A ≃ₐ[K] B) :
     letI := residueNormedCommRing K A
@@ -499,8 +520,8 @@ end AlgEquiv
 
 namespace TauCeti.Dagger
 
-/-- The chosen minimal presentation `presentation K A : W_n →ₐ[K] A` is an open quotient map onto
-`(A, residueNormedCommRing K A)`. -/
+/-- The chosen minimal presentation $`\operatorname{presentation}(K, A) : W_n \to A` is an open
+quotient map onto {lean}`(A, residueNormedCommRing K A)`. -/
 theorem isOpenQuotientMap_presentation (K A : Type*) [NontriviallyNormedField K]
     [IsUltrametricDist K] [CompleteSpace K] [CommRing A] [Algebra K A] [IsDaggerAlgebra K A] :
     letI := residueNormedCommRing K A
@@ -517,7 +538,7 @@ open TauCeti TauCeti.Dagger
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
-/-- **Every ideal of a dagger algebra is closed** in its canonical residue-norm topology. -/
+/-- *Every ideal of a dagger algebra is closed* in its canonical residue-norm topology. -/
 theorem isClosed_of_isDaggerAlgebra (J : Ideal A) :
     letI := residueNormedCommRing K A
     IsClosed (J : Set A) := by
@@ -541,9 +562,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A B : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [CommRing B] [Algebra K B] [IsDaggerAlgebra K B]
 
-/-- **Surjective morphisms of dagger algebras are open quotient maps.** Every surjective `K`-algebra
-homomorphism `φ : A →ₐ[K] B` between dagger algebras is an open quotient map for their residue
-norms, so `B` carries the quotient topology induced by `φ`. -/
+/-- *Surjective morphisms of dagger algebras are open quotient maps.* Every surjective
+{lean}`K`-algebra homomorphism {lean}`φ : A →ₐ[K] B` between dagger algebras is an open quotient map
+for their residue norms, so {lean}`B` carries the quotient topology induced by {lean}`φ`. -/
 theorem isOpenQuotientMap_of_isDaggerAlgebra (φ : A →ₐ[K] B) (hφ : Function.Surjective φ) :
     letI := residueNormedCommRing K A
     letI := residueNormedCommRing K B
@@ -554,10 +575,10 @@ theorem isOpenQuotientMap_of_isDaggerAlgebra (φ : A →ₐ[K] B) (hφ : Functio
   exact (φ.comp (presentation K A)).isOpenQuotientMap_of_surjective_washnitzerAlgebra
     (hφ.comp (presentation_surjective K A))
 
-/-- **The continuous first isomorphism theorem for dagger algebras.** For a surjective `K`-algebra
-homomorphism `φ : A →ₐ[K] B` of dagger algebras, the algebraic isomorphism `A ⧸ ker φ ≃ₐ[K] B` is a
-homeomorphism for the quotient topology of `residueNormedCommRing K A` and
-`residueNormedCommRing K B`. -/
+/-- *The continuous first isomorphism theorem for dagger algebras.* For a surjective
+{lean}`K`-algebra homomorphism {lean}`φ : A →ₐ[K] B` of dagger algebras, the algebraic isomorphism
+from $`A / \ker \varphi` to $`B` is a homeomorphism for the quotient topology of
+{lean}`residueNormedCommRing K A` and {lean}`residueNormedCommRing K B`. -/
 noncomputable def quotientKerContinuousAlgEquivOfIsDaggerAlgebra
     (φ : A →ₐ[K] B) (hφ : Function.Surjective φ) :
     letI := residueNormedCommRing K A
@@ -581,7 +602,8 @@ noncomputable def quotientKerContinuousAlgEquivOfIsDaggerAlgebra
       rw [hcomp]
       exact continuous_quot_mk }
 
-/-- `φ.quotientKerContinuousAlgEquivOfIsDaggerAlgebra hφ` sends the class of `a` to `φ a`. -/
+/-- {lean}`φ.quotientKerContinuousAlgEquivOfIsDaggerAlgebra hφ` sends the class of {lean}`a` to
+{lean}`φ a`. -/
 @[simp↓]
 theorem quotientKerContinuousAlgEquivOfIsDaggerAlgebra_mk
     (φ : A →ₐ[K] B) (hφ : Function.Surjective φ) (a : A) :
@@ -592,8 +614,8 @@ theorem quotientKerContinuousAlgEquivOfIsDaggerAlgebra_mk
   letI := residueNormedCommRing K B
   Ideal.quotientKerAlgEquivOfSurjective_mk hφ a
 
-/-- The underlying `AlgEquiv` of `φ.quotientKerContinuousAlgEquivOfIsDaggerAlgebra hφ` is
-`Ideal.quotientKerAlgEquivOfSurjective hφ`. -/
+/-- The underlying {name}`AlgEquiv` of {lean}`φ.quotientKerContinuousAlgEquivOfIsDaggerAlgebra hφ`
+is {lean}`Ideal.quotientKerAlgEquivOfSurjective hφ`. -/
 @[simp↓]
 theorem toAlgEquiv_quotientKerContinuousAlgEquivOfIsDaggerAlgebra
     (φ : A →ₐ[K] B) (hφ : Function.Surjective φ) :
@@ -617,7 +639,7 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
 /-- An element of a dagger algebra is power-bounded in the residue-norm topology iff its image in
-`completion K A` is power-bounded. -/
+{lean}`completion K A` is power-bounded. -/
 theorem isPowerBounded_toCompletion_iff (a : A) :
     letI := residueNormedCommRing K A
     Huber.IsPowerBounded (toCompletion K A a) ↔ Huber.IsPowerBounded a := by
@@ -632,7 +654,7 @@ theorem isPowerBounded_toCompletion_iff (a : A) :
   simp only [Set.forall_mem_range, ← map_pow, norm_toCompletion]
 
 /-- An element of a dagger algebra is topologically nilpotent in the residue-norm topology iff its
-image in `completion K A` is topologically nilpotent. -/
+image in {lean}`completion K A` is topologically nilpotent. -/
 theorem isTopologicallyNilpotent_toCompletion_iff (a : A) :
     letI := residueNormedCommRing K A
     IsTopologicallyNilpotent (toCompletion K A a) ↔ IsTopologicallyNilpotent a := by
@@ -644,8 +666,9 @@ theorem isTopologicallyNilpotent_toCompletion_iff (a : A) :
   rw [hfun, ← map_zero (toCompletion K A),
     (isometry_toCompletion K A).isEmbedding.isInducing.tendsto_nhds_iff]
 
-/-- **The integral subring is the ring of power-bounded elements**: in the canonical residue-norm
-topology on a dagger algebra `A`, the power-bounded elements are exactly those of `A^int`. -/
+/-- *The integral subring is the ring of power-bounded elements*: in the canonical residue-norm
+topology on a dagger algebra {lean}`A`, the power-bounded elements are exactly those of
+$`A^{\mathrm{int}}`. -/
 theorem mem_intSubring_iff_isPowerBounded {a : A} :
     letI := residueNormedCommRing K A
     a ∈ intSubring K A ↔ Huber.IsPowerBounded a :=
@@ -653,8 +676,8 @@ theorem mem_intSubring_iff_isPowerBounded {a : A} :
 
 namespace IsDaggerAlgebra
 
-/-- **The supremum seminorm is bounded by the residue norm** on a dagger algebra:
-`|a|sup ≤ ‖a‖`. -/
+/-- *The supremum seminorm is bounded by the residue norm* on a dagger algebra:
+$`|a|\sup \le \|a\|`. -/
 theorem supSeminorm_le_norm (a : A) :
     letI := residueNormedCommRing K A
     supSeminorm K a ≤ ‖a‖ := by
@@ -662,16 +685,16 @@ theorem supSeminorm_le_norm (a : A) :
   simpa only [AlgEquiv.supSeminorm_eq, norm_residueAlgEquiv] using
     washnitzerAlgebra.supSeminorm_quotient_le_norm (residueAlgEquiv K A a)
 
-/-- **Power-bounded elements of a dagger algebra.** In the canonical residue-norm topology on `A`,
-an element is power-bounded if and only if its supremum seminorm is at most one. -/
+/-- *Power-bounded elements of a dagger algebra.* In the canonical residue-norm topology on
+{lean}`A`, an element is power-bounded if and only if its supremum seminorm is at most one. -/
 theorem isPowerBounded_iff_supSeminorm_le_one {a : A} :
     letI := residueNormedCommRing K A
     Huber.IsPowerBounded a ↔ supSeminorm K a ≤ 1 :=
   mem_intSubring_iff_isPowerBounded.symm.trans mem_intSubring_iff_supSeminorm_le_one
 
-/-- **Topologically nilpotent elements of a dagger algebra.** In the canonical residue-norm topology
-on `A`, an element is topologically nilpotent if and only if its supremum seminorm is strictly less
-than one. -/
+/-- *Topologically nilpotent elements of a dagger algebra.* In the canonical residue-norm topology
+on {lean}`A`, an element is topologically nilpotent if and only if its supremum seminorm is strictly
+less than one. -/
 theorem isTopologicallyNilpotent_iff_supSeminorm_lt_one {a : A} :
     letI := residueNormedCommRing K A
     IsTopologicallyNilpotent a ↔ supSeminorm K a < 1 := by
@@ -695,8 +718,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A B : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [CommRing B] [Algebra K B] [IsDaggerAlgebra K B]
 
-/-- Every `K`-algebra homomorphism `φ : A →ₐ[K] B` of dagger algebras maps power-bounded elements to
-power-bounded elements. -/
+/-- Every {lean}`K`-algebra homomorphism {lean}`φ : A →ₐ[K] B` of dagger algebras maps power-bounded
+elements to power-bounded elements. -/
 theorem isPowerBounded_map_of_isDaggerAlgebra (φ : A →ₐ[K] B) {a : A} :
     letI := residueNormedCommRing K A
     letI := residueNormedCommRing K B
@@ -709,7 +732,7 @@ theorem isPowerBounded_map_of_isDaggerAlgebra (φ : A →ₐ[K] B) {a : A} :
 
 end AlgHom
 
-/-! ### Automatic continuity from `W_σ` into finite-dimensional algebras -/
+/-! ### Automatic continuity from $`W_{\sigma}` into finite-dimensional algebras -/
 
 namespace TauCeti.Dagger
 
@@ -722,9 +745,10 @@ variable {K σ : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Compl
 
 local notation "W " α:max => washnitzerAlgebra α K
 
-/-- **Automatic continuity from `W_σ` into finite-dimensional algebras.** Every `K`-algebra
-homomorphism from a Monsky–Washnitzer algebra into a finite-dimensional topological `K`-algebra is
-continuous. The target need not be commutative, Hausdorff, or complete. -/
+/-- *Automatic continuity from $`W_{\sigma}` into finite-dimensional algebras.* Every
+{lean}`K`-algebra homomorphism from a Monsky–Washnitzer algebra into a finite-dimensional
+topological {lean}`K`-algebra is continuous. The target need not be commutative, Hausdorff, or
+complete. -/
 theorem continuous_algHom_of_finiteDimensional {E : Type*} [Ring E] [Algebra K E]
     [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul K E] [Module.Finite K E]
     (f : W σ →ₐ[K] E) : Continuous f := by
@@ -745,16 +769,16 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A C : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [NormedCommRing C] [NormedAlgebra K C] [IsUltrametricDist C] [CompleteSpace C]
 
-/-- `completionLift hC χ` into a completely normed affinoid algebra is continuous. -/
+/-- {lean}`completionLift hC χ` into a completely normed affinoid algebra is continuous. -/
 theorem continuous_completionLift (hC : IsAffinoidAlgebra K C) (χ : A →ₐ[K] C) :
     Continuous (completionLift hC χ) :=
   have := (isAffinoidAlgebra_completion (K := K) (A := A)).isNoetherianRing
   IsAffinoidAlgebra.continuous_algHom (K := K) (A := C) (B := completion K A) hC
     (completionLift hC χ)
 
-/-- A homomorphism `W_k → A` into a dagger algebra, restricted to the series of `T_k(r)` for a
-radius `r > 1`, is continuous into the completion of `A`: it extends to the Tate algebra `T_k`,
-and maps between affinoid algebras are continuous. -/
+/-- A homomorphism $`W_k \to A` into a dagger algebra, restricted to the series of $`T_k(r)` for a
+radius $`r > 1`, is continuous into the completion of {lean}`A`: it extends to the Tate algebra
+$`T_k`, and maps between affinoid algebras are continuous. -/
 theorem continuous_toCompletion_comp_ofRestricted {k : ℕ}
     (χ : washnitzerAlgebra (Fin k) K →ₐ[K] A) {r : ℝ} (hr : 1 < r) :
     letI (_ : Fin k) : Fact (0 < r) := ⟨zero_lt_one.trans hr⟩
@@ -783,16 +807,17 @@ variable {K σ : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Compl
 local notation "W " α:max => washnitzerAlgebra α K
 local notation "T " α:max => IsRestricted.subring (R := K) (fun _ : α ↦ (1 : ℝ))
 
-/-- The topological `K`-algebra isomorphism `T_σ ⧸ J ≃A[K] T_σ ⧸ J'` for equal ideals `J = J'`.
-Stated for arbitrary ideals, so that elaboration does not unfold concrete ideals when matching the
-quotient topology against the quotient norm topology. -/
+/-- The topological {lean}`K`-algebra isomorphism from $`T_{\sigma} / J` to $`T_{\sigma} / J'` for
+equal ideals $`J = J'`. Stated for arbitrary ideals, so that elaboration does not unfold concrete
+ideals when matching the quotient topology against the quotient norm topology. -/
 private noncomputable def quotientContinuousAlgEquivOfEq {J J' : Ideal (T σ)} (h : J = J') :
     (T σ ⧸ J) ≃A[K] (T σ ⧸ J') :=
   IsAffinoidAlgebra.toContinuousAlgEquiv (K := K) (A := T σ ⧸ J) (B := T σ ⧸ J')
     ((isAffinoidAlgebra_tate (K := K) (σ := σ)).quotient _) (Ideal.quotientEquivAlgOfEq K h)
 
-/-- **The affinoid completion of a presentation quotient `W_σ ⧸ I` is `T_σ ⧸ I T_σ`**, compatibly
-with `toCompletion` and `toTate`. -/
+/-- *The affinoid completion of a presentation quotient $`W_{\sigma} / I` is
+$`T_{\sigma} / I T_{\sigma}`*, compatibly with {name}`toCompletion` and
+{name (full := TauCeti.Dagger.washnitzerAlgebra.toTate)}`toTate`. -/
 noncomputable def completionQuotientEquiv (I : Ideal (W σ)) :
     completion K (W σ ⧸ I) ≃A[K] (T σ ⧸ I.map (washnitzerAlgebra.toTate σ K : W σ →+* T σ)) :=
   ((Ideal.Quotient.mkₐ K I).daggerPresentationCompletionContinuousAlgEquiv
@@ -801,8 +826,8 @@ noncomputable def completionQuotientEquiv (I : Ideal (W σ)) :
       (congrArg (Ideal.map (washnitzerAlgebra.toTate σ K : W σ →+* T σ))
         (Ideal.Quotient.mkₐ_ker K I))
 
-/-- `completionQuotientEquiv I` sends `toCompletion` of the class of `f` to the class of
-`toTate σ K f`. -/
+/-- {lean}`completionQuotientEquiv I` sends {name}`toCompletion` of the class of {lean}`f` to the
+class of $`\operatorname{toTate}(\sigma, K, f)`. -/
 @[simp]
 theorem completionQuotientEquiv_toCompletion_mk (I : Ideal (W σ)) (f : W σ) :
     completionQuotientEquiv I (toCompletion K (W σ ⧸ I) (Ideal.Quotient.mk I f)) =
@@ -814,8 +839,9 @@ theorem completionQuotientEquiv_toCompletion_mk (I : Ideal (W σ)) (f : W σ) :
   rw [completionQuotientEquiv, ContinuousAlgEquiv.trans_apply, h, quotientContinuousAlgEquivOfEq,
     IsAffinoidAlgebra.coe_toContinuousAlgEquiv, Ideal.quotientEquivAlgOfEq_mk]
 
-/-- The inverse of `completionQuotientEquiv I` sends the class of `toTate σ K f` to
-`toCompletion K (W_σ ⧸ I) (Ideal.Quotient.mk I f)`. -/
+/-- The inverse of {lean}`completionQuotientEquiv I` sends the class of
+$`\operatorname{toTate}(\sigma, K, f)` to the image under {name}`toCompletion` of the class of $`f`
+in $`W_{\sigma} / I`. -/
 @[simp]
 theorem completionQuotientEquiv_symm_mk_toTate (I : Ideal (W σ)) (f : W σ) :
     (completionQuotientEquiv I).symm
@@ -825,7 +851,7 @@ theorem completionQuotientEquiv_symm_mk_toTate (I : Ideal (W σ)) (f : W σ) :
   (completionQuotientEquiv I).symm_apply_eq.mpr
     (completionQuotientEquiv_toCompletion_mk I f).symm
 
-/-- On `W_σ` with its Gauss norm, `toCompletion` is a topological embedding. -/
+/-- On $`W_{\sigma}` with its Gauss norm, {name}`toCompletion` is a topological embedding. -/
 theorem isEmbedding_toCompletion_washnitzerAlgebra :
     Topology.IsEmbedding (toCompletion K (W σ)) := by
   have h : ⇑(washnitzerAlgebra.completionContinuousAlgEquiv σ K) ∘ ⇑(toCompletion K (W σ)) =
@@ -834,8 +860,8 @@ theorem isEmbedding_toCompletion_washnitzerAlgebra :
   exact (washnitzerAlgebra.completionContinuousAlgEquiv σ K).toHomeomorph.isEmbedding.of_comp_iff.mp
     (h ▸ washnitzerAlgebra.isometry_toTate.isEmbedding)
 
-/-- On a presentation quotient `W_σ ⧸ I` with its quotient Gauss norm, `toCompletion` is a
-topological embedding. -/
+/-- On a presentation quotient $`W_{\sigma} / I` with its quotient Gauss norm, {name}`toCompletion`
+is a topological embedding. -/
 theorem isEmbedding_toCompletion_quotient (I : Ideal (W σ)) :
     Topology.IsEmbedding (toCompletion K (W σ ⧸ I)) := by
   let ιI : W σ ⧸ I →ₐ[K] _ :=
@@ -861,8 +887,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 local notation "W " α:max => washnitzerAlgebra α K
 
-/-- `washnitzerPresentationContinuousAlgEquiv` sends the residue class of `d` in the first
-presentation to its residue class in the second presentation. -/
+/-- {name}`washnitzerPresentationContinuousAlgEquiv` sends the residue class of {lean}`d` in the
+first presentation to its residue class in the second presentation. -/
 @[simp]
 theorem washnitzerPresentationContinuousAlgEquiv_quotientKerAlgEquivOfSurjective_symm
     {D : Type*} [CommRing D] [Algebra K D]
@@ -891,10 +917,11 @@ namespace IsDaggerAlgebra
 variable {A B : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [CommRing B] [Algebra K B] [IsDaggerAlgebra K B]
 
-/-- **Automatic continuity of homomorphisms of dagger algebras** (general topology form). If
-`toCompletion K A` is continuous and `B` carries the topology induced from `toCompletion K B` — for
-instance `W_σ`, `W_σ ⧸ I`, or `residueNormedCommRing` — then every `K`-algebra homomorphism
-`φ : A →ₐ[K] B` is continuous. -/
+/-- *Automatic continuity of homomorphisms of dagger algebras* (general topology form). If
+{lean}`toCompletion K A` is continuous and {lean}`B` carries the topology induced from
+{lean}`toCompletion K B` — for instance $`W_{\sigma}`, $`W_{\sigma} / I`, or
+{name}`residueNormedCommRing` — then every {lean}`K`-algebra homomorphism {lean}`φ : A →ₐ[K] B` is
+continuous. -/
 theorem continuous_algHom_of_isInducing [TopologicalSpace A] [TopologicalSpace B]
     (hA : Continuous (toCompletion K A)) (hB : Topology.IsInducing (toCompletion K B))
     (φ : A →ₐ[K] B) : Continuous φ :=
@@ -904,17 +931,18 @@ theorem continuous_algHom_of_isInducing [TopologicalSpace A] [TopologicalSpace B
     exact (continuous_completionLift (C := completion K B)
       (isAffinoidAlgebra_completion (K := K) (A := B)) ((toCompletion K B).comp φ)).comp hA
 
-/-- **Automatic uniform continuity of homomorphisms of dagger algebras** (general uniformity form).
-If `A` and `B` carry uniform additive group structures such that `toCompletion K A` is continuous
-and the topology of `B` is induced from `toCompletion K B`, then every `K`-algebra homomorphism
-`φ : A →ₐ[K] B` is uniformly continuous. -/
+/-- *Automatic uniform continuity of homomorphisms of dagger algebras* (general uniformity form). If
+{lean}`A` and {lean}`B` carry uniform additive group structures such that {lean}`toCompletion K A`
+is continuous and the topology of {lean}`B` is induced from {lean}`toCompletion K B`, then every
+{lean}`K`-algebra homomorphism {lean}`φ : A →ₐ[K] B` is uniformly continuous. -/
 theorem uniformContinuous_algHom_of_isInducing [UniformSpace A] [IsUniformAddGroup A]
     [UniformSpace B] [IsUniformAddGroup B]
     (hA : Continuous (toCompletion K A)) (hB : Topology.IsInducing (toCompletion K B))
     (φ : A →ₐ[K] B) : UniformContinuous φ :=
   uniformContinuous_addMonoidHom_of_continuous (continuous_algHom_of_isInducing hA hB φ)
 
-/-- Every `K`-algebra homomorphism `φ : A →ₐ[K] B` is uniformly continuous for the residue norms. -/
+/-- Every {lean}`K`-algebra homomorphism {lean}`φ : A →ₐ[K] B` is uniformly continuous for the
+residue norms. -/
 theorem uniformContinuous_algHom (φ : A →ₐ[K] B) :
     letI := residueNormedCommRing K A
     letI := residueNormedCommRing K B
@@ -926,7 +954,7 @@ theorem uniformContinuous_algHom (φ : A →ₐ[K] B) :
     (isometry_toCompletion K B).isEmbedding.isInducing φ
 
 /-- An element of a dagger algebra carrying the topology induced from its affinoid completion is
-power-bounded if and only if its image in `completion K A` is power-bounded. -/
+power-bounded if and only if its image in {lean}`completion K A` is power-bounded. -/
 theorem isPowerBounded_toCompletion_iff_of_isInducing [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A)) {a : A} :
     Huber.IsPowerBounded (toCompletion K A a) ↔ Huber.IsPowerBounded a := by
@@ -936,9 +964,9 @@ theorem isPowerBounded_toCompletion_iff_of_isInducing [TopologicalSpace A]
   subst hτA
   exact isPowerBounded_toCompletion_iff a
 
-/-- Every `K`-algebra homomorphism from a dagger algebra (carrying the topology induced from
-`toCompletion K A`) into a completely normed `K`-affinoid algebra maps power-bounded elements to
-power-bounded elements. -/
+/-- Every {lean}`K`-algebra homomorphism from a dagger algebra (carrying the topology induced from
+{lean}`toCompletion K A`) into a completely normed {lean}`K`-affinoid algebra maps power-bounded
+elements to power-bounded elements. -/
 theorem isPowerBounded_map_of_isAffinoidAlgebra [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A))
     {C : Type*} [NormedCommRing C] [NormedAlgebra K C] [IsUltrametricDist C] [CompleteSpace C]
@@ -949,8 +977,8 @@ theorem isPowerBounded_map_of_isAffinoidAlgebra [TopologicalSpace A]
   exact IsAffinoidAlgebra.isPowerBounded_map (K := K) (A := C) (B := completion K A)
     hC (completionLift hC χ) ((isPowerBounded_toCompletion_iff_of_isInducing hA).mpr ha)
 
-/-- Every `K`-algebra homomorphism of dagger algebras maps power-bounded elements to power-bounded
-elements (for the canonical topologies induced from `toCompletion`). -/
+/-- Every {lean}`K`-algebra homomorphism of dagger algebras maps power-bounded elements to
+power-bounded elements (for the canonical topologies induced from {name}`toCompletion`). -/
 theorem isPowerBounded_map [TopologicalSpace A] [TopologicalSpace B]
     (hA : Topology.IsInducing (toCompletion K A)) (hB : Topology.IsInducing (toCompletion K B))
     (φ : A →ₐ[K] B) {a : A} (ha : Huber.IsPowerBounded a) :
@@ -965,16 +993,16 @@ section IntSubring
 
 variable {A : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
-/-- **The integral subring is the ring of power-bounded elements** for every topology on a dagger
-algebra `A` induced from its affinoid completion. -/
+/-- *The integral subring is the ring of power-bounded elements* for every topology on a dagger
+algebra {lean}`A` induced from its affinoid completion. -/
 theorem mem_intSubring_iff_isPowerBounded_of_isInducing [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A)) {a : A} :
     a ∈ intSubring K A ↔ Huber.IsPowerBounded a :=
   mem_intSubring_iff_isPowerBounded_toCompletion.trans
     (IsDaggerAlgebra.isPowerBounded_toCompletion_iff_of_isInducing hA)
 
-/-- **The integral subring is the power-bounded subring** `A^int = A°` for every nonarchimedean
-topology on a dagger algebra `A` induced from its affinoid completion. -/
+/-- *The integral subring is the power-bounded subring* $`A^{\mathrm{int}} = A^{\circ}` for every
+nonarchimedean topology on a dagger algebra {lean}`A` induced from its affinoid completion. -/
 theorem intSubring_eq_powerBoundedSubring_of_isInducing [TopologicalSpace A]
     [NonarchimedeanAddGroup A] (hA : Topology.IsInducing (toCompletion K A)) :
     intSubring K A = Huber.powerBoundedSubring A := by
@@ -982,8 +1010,8 @@ theorem intSubring_eq_powerBoundedSubring_of_isInducing [TopologicalSpace A]
   rw [Huber.mem_powerBoundedSubring]
   exact mem_intSubring_iff_isPowerBounded_of_isInducing hA
 
-/-- **The integral subring is the power-bounded subring**: for the canonical residue norm on a
-dagger algebra `A`, which is ultrametric, `A^int = A°`. -/
+/-- *The integral subring is the power-bounded subring*: for the canonical residue norm on a
+dagger algebra {lean}`A`, which is ultrametric, $`A^{\mathrm{int}} = A^{\circ}`. -/
 theorem intSubring_eq_powerBoundedSubring :
     letI := residueNormedCommRing K A
     letI := isUltrametricDist_residueNormedCommRing K A
@@ -993,8 +1021,8 @@ theorem intSubring_eq_powerBoundedSubring :
   exact intSubring_eq_powerBoundedSubring_of_isInducing
     (isometry_toCompletion K A).isEmbedding.isInducing
 
-/-- The integral subring of `W = K⟨X⟩†` is the ring of power-bounded elements of `W` for the Gauss
-norm. -/
+/-- The integral subring of $`W = K\langle X \rangle^{\dagger}` is the ring of power-bounded
+elements of $`W` for the Gauss norm. -/
 theorem washnitzerAlgebra.intSubring_eq_powerBoundedSubring :
     intSubring K (W σ) = Huber.powerBoundedSubring (W σ) :=
   intSubring_eq_powerBoundedSubring_of_isInducing
@@ -1007,9 +1035,9 @@ section NormEquivalence
 
 variable {A : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
-/-- **Bi-Lipschitz equivalence of presentation residue norms** (Grosse-Klönne, Proposition
-1.6 (2)). For any surjective presentation `π : W_σ →ₐ[K] A`, the quotient Gauss norm on
-`W_σ ⧸ ker π` is bi-Lipschitz equivalent to `residueNormedCommRing K A`. -/
+/-- *Bi-Lipschitz equivalence of presentation residue norms* (Grosse-Klönne, Proposition
+1.6 (2)). For any surjective presentation $`\pi : W_{\sigma} \to A`, the quotient Gauss norm on
+$`W_{\sigma} / \ker \pi` is bi-Lipschitz equivalent to {lean}`residueNormedCommRing K A`. -/
 theorem exists_mul_norm_le_and_norm_le_mul_quotientKerAlgEquivOfSurjective_symm
     (π : W σ →ₐ[K] A) (hπ : Function.Surjective π) :
     letI := residueNormedCommRing K A
@@ -1035,9 +1063,9 @@ theorem exists_mul_norm_le_and_norm_le_mul_quotientKerAlgEquivOfSurjective_symm
         ContinuousAlgEquiv.symm_apply_apply]
     exact hsymm ▸ hlb ((Ideal.quotientKerAlgEquivOfSurjective hπ).symm a)
 
-/-- **Presentation-independence of the induced uniformity.** Every surjective presentation
-`π : W_σ →ₐ[K] A` induces the same `UniformSpace A` as `residueNormedCommRing K A`, and hence the
-same topology on `A`. -/
+/-- *Presentation-independence of the induced uniformity.* Every surjective presentation
+$`\pi : W_{\sigma} \to A` induces the same {lean}`UniformSpace A` as
+{lean}`residueNormedCommRing K A`, and hence the same topology on {lean}`A`. -/
 theorem induced_quotientKerAlgEquivOfSurjective_symm_toUniformSpace
     (π : W σ →ₐ[K] A) (hπ : Function.Surjective π) :
     (NormedCommRing.induced A (W σ ⧸ RingHom.ker π)
@@ -1063,14 +1091,15 @@ theorem induced_quotientKerAlgEquivOfSurjective_symm_toUniformSpace
   rw [h1, h2, ← hφ, UniformSpace.comap_comap,
     φ.isUniformEmbedding.isUniformInducing.comap_uniformSpace]
 
-/-- On `W_σ`, the uniformity of `residueNormedCommRing K (W_σ)` agrees with the Gauss norm
-uniformity. -/
+/-- On $`W_{\sigma}`, the uniformity of $`\operatorname{residueNormedCommRing}(K, W_{\sigma})`
+agrees with the Gauss norm uniformity. -/
 theorem residueNormedCommRing_toUniformSpace_washnitzerAlgebra :
     (residueNormedCommRing K (W σ)).toUniformSpace = (inferInstance : UniformSpace (W σ)) :=
   residueNormedCommRing_toUniformSpace_eq isEmbedding_toCompletion_washnitzerAlgebra.isInducing
 
-/-- On a presentation quotient `W_σ ⧸ I`, the uniformity of `residueNormedCommRing K (W_σ ⧸ I)`
-agrees with the quotient Gauss norm uniformity. -/
+/-- On a presentation quotient $`W_{\sigma} / I`, the uniformity of
+$`\operatorname{residueNormedCommRing}(K, W_{\sigma} / I)` agrees with the quotient Gauss norm
+uniformity. -/
 theorem residueNormedCommRing_toUniformSpace_quotient (I : Ideal (W σ)) :
     (residueNormedCommRing K (W σ ⧸ I)).toUniformSpace =
       (inferInstance : UniformSpace (W σ ⧸ I)) :=

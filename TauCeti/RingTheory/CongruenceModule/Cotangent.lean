@@ -10,51 +10,60 @@ public import TauCeti.RingTheory.CongruenceModule.Basic
 public import TauCeti.RingTheory.FittingIdeal.Cotangent
 import TauCeti.RingTheory.FittingIdeal.Determinant
 import TauCeti.RingTheory.FittingIdeal.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent spaces and congruence ideals
 
-Let `O` be a commutative ring, `T` a commutative `O`-algebra and `δ : T →ₐ[O] O` an augmentation
-with finitely generated kernel `I`. The zeroth Fitting ideal over `O` of the cotangent space
-`I ⧸ I²` lies in the congruence ideal `η_δ = δ (Ann_T I)`
-(`AlgHom.fittingIdeal_cotangent_ker_zero_le_congruenceIdeal`). Indeed the Fitting ideals of
-`I ⧸ I²` are the images under `δ` of those of `I`
-(`AlgHom.fittingIdeal_cotangent_ker_eq_map_fittingIdeal_ker`), and the zeroth Fitting ideal of `I`
-annihilates `I`.
+Let $`O` be a commutative ring, $`T` a commutative $`O`-algebra and $`\delta \colon T \to O` an
+augmentation (an {name}`AlgHom`) with finitely generated kernel $`I`. The zeroth Fitting ideal over
+$`O` of the cotangent space $`I / I^2` lies in the congruence ideal
+$`\eta_{\delta} = \delta(\operatorname{Ann}_T I)`
+({forward}`AlgHom.fittingIdeal_cotangent_ker_zero_le_congruenceIdeal`). Indeed the Fitting ideals of
+$`I / I^2` are the images under $`\delta` of those of $`I`
+({name}`AlgHom.fittingIdeal_cotangent_ker_eq_map_fittingIdeal_ker`), and the zeroth Fitting ideal of
+$`I` annihilates $`I`.
 
-Over a discrete valuation ring `O` this gives **Wiles' inequality**
-`length_O (O ⧸ η_δ) ≤ length_O (I ⧸ I²)`
-(`AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker`), with lengths in `ℕ∞`. If
-`R →ₐ[O] T` is surjective and `ε = δ ∘ r`, then `ker ε ⧸ (ker ε)²` maps onto `I ⧸ I²`, so its
-length bounds `length_O (O ⧸ η_δ)` as well
-(`AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker_of_surjective`). This is the
-inequality of the numerical criterion of Wiles, Lenstra, and de Smit, Rubin and Schoof. In that
-criterion `R` and `T` are complete Noetherian local `O`-algebras, `T` is finite and flat over `O`
-and `η_δ ≠ 0`, and the equality case characterizes isomorphisms `R ≅ T` of complete intersections;
-that equality case is not proved here. The inequality itself needs no hypothesis on `R` and none
-on `T` beyond the finite generation of `ker δ`. When `η_δ = 0` it says that the cotangent spaces
-have infinite length.
+Over a discrete valuation ring $`O` this gives *Wiles' inequality*
+$`\operatorname{length}_O(O / \eta_{\delta}) \le \operatorname{length}_O(I / I^2)`
+({forward}`AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker`), with lengths in
+{lean}`ℕ∞`. If an $`O`-algebra map $`r` from $`R` to $`T` is surjective and
+$`\varepsilon = \delta \circ r`, then $`\ker \varepsilon / (\ker \varepsilon)^2` maps onto
+$`I / I^2`, so its length bounds $`\operatorname{length}_O(O / \eta_{\delta})` as well
+({forward}`AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker_of_surjective`). This is
+the inequality of the numerical criterion of Wiles, Lenstra, and de Smit, Rubin and Schoof. In that
+criterion $`R` and $`T` are complete Noetherian local $`O`-algebras, $`T` is finite and flat over
+$`O` and $`\eta_{\delta} \ne 0`, and the equality case characterizes isomorphisms $`R \cong T` of
+complete intersections; that equality case is not proved here. The inequality itself needs no
+hypothesis on $`R` and none on $`T` beyond the finite generation of $`\ker \delta`. When
+$`\eta_{\delta} = 0` it says that the cotangent spaces have infinite length.
 
-Finite generation of `ker δ` cannot be dropped. For the monoid algebra `T = O[x^q : q ∈ ℚ, q ≥ 0]`
-and the augmentation `δ` sending each `x^q` with `q > 0` to `0`, the kernel `I` satisfies `I = I²`,
-so `I ⧸ I² = 0`, while `Ann_T I = 0` because `T` is a domain, so `O ⧸ η_δ = O` has infinite
+Finite generation of $`\ker \delta` cannot be dropped. For the monoid algebra
+$`T = O[x^q : q \in \mathbb{Q}, q \ge 0]` and the augmentation $`\delta` sending each $`x^q` with
+$`q > 0` to $`0`, the kernel $`I` satisfies $`I = I^2`, so $`I / I^2 = 0`, while
+$`\operatorname{Ann}_T I = 0` because $`T` is a domain, so $`O / \eta_{\delta} = O` has infinite
 length.
 
 ## Main results
 
-* `AlgHom.fittingIdeal_cotangent_ker_zero_le_congruenceIdeal`: `Fitt₀(I ⧸ I²) ≤ η_δ`.
-* `AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker`: Wiles' inequality
-  `length (O ⧸ η_δ) ≤ length (I ⧸ I²)` over a discrete valuation ring.
-* `AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker_of_surjective`: the same bound
-  for the cotangent space of `R` at `ε = δ ∘ r`, for any surjection `r : R →ₐ[O] T`.
+* {forward}`AlgHom.fittingIdeal_cotangent_ker_zero_le_congruenceIdeal`:
+  $`\operatorname{Fitt}_0(I / I^2) \le \eta_{\delta}`.
+* {forward}`AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker`: Wiles' inequality
+  $`\operatorname{length}(O / \eta_{\delta}) \le \operatorname{length}(I / I^2)` over a discrete
+  valuation ring.
+* {forward}`AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker_of_surjective`: the same
+  bound for the cotangent space of $`R` at $`\varepsilon = \delta \circ r`, for any surjection
+  $`r` of $`O`-algebras from $`R` to $`T`.
 
 ## References
 
-* B. de Smit, K. Rubin and R. Schoof, *Criteria for complete intersections*, in *Modular forms and
+* B. de Smit, K. Rubin and R. Schoof, _Criteria for complete intersections_, in *Modular forms and
   Fermat's Last Theorem*, Springer (1997), Criterion I and §3.
-* H. Lenstra, *Complete intersections and Gorenstein rings*, in *Elliptic curves, modular forms
+* H. Lenstra, _Complete intersections and Gorenstein rings_, in *Elliptic curves, modular forms
   and Fermat's Last Theorem*, International Press (1995).
-* A. Wiles, *Modular elliptic curves and Fermat's Last Theorem*, Ann. of Math. 141 (1995),
+* A. Wiles, _Modular elliptic curves and Fermat's Last Theorem_, Ann. of Math. 141 (1995),
   Appendix.
 -/
 
@@ -66,8 +75,9 @@ namespace AlgHom
 
 variable {O T : Type*} [CommRing O] [CommRing T] [Algebra O T] (δ : T →ₐ[O] O)
 
-/-- **The zeroth Fitting ideal of the cotangent space lies in the congruence ideal.** For an
-augmentation `δ : T →ₐ[O] O` with finitely generated kernel `I`, `Fitt₀(I ⧸ I²) ≤ δ (Ann_T I)`. -/
+/-- *The zeroth Fitting ideal of the cotangent space lies in the congruence ideal.* For an
+augmentation {lean}`δ : T →ₐ[O] O` with finitely generated kernel $`I`,
+$`\operatorname{Fitt}_0(I / I^2) \le \delta(\operatorname{Ann}_T I)`. -/
 theorem fittingIdeal_cotangent_ker_zero_le_congruenceIdeal
     [Module.Finite T (RingHom.ker (δ : T →+* O))] :
     fittingIdeal O (RingHom.ker (δ : T →+* O)).Cotangent 0 ≤ δ.congruenceIdeal := by
@@ -76,20 +86,20 @@ theorem fittingIdeal_cotangent_ker_zero_le_congruenceIdeal
 
 variable [IsDomain O] [IsDiscreteValuationRing O]
 
-/-- **Wiles' inequality.** For an augmentation `δ : T →ₐ[O] O` over a discrete valuation ring,
-with finitely generated kernel `I`, the congruence module `O ⧸ η_δ` has length at most that of the
-cotangent space `I ⧸ I²`. Both lengths are in `ℕ∞`. -/
+/-- *Wiles' inequality.* For an augmentation {lean}`δ : T →ₐ[O] O` over a discrete valuation ring,
+with finitely generated kernel $`I`, the congruence module $`O / \eta_{\delta}` has length at most
+that of the cotangent space $`I / I^2`. Both lengths are in {lean}`ℕ∞`. -/
 theorem length_quotient_congruenceIdeal_le_length_cotangent_ker
     [Module.Finite T (RingHom.ker (δ : T →+* O))] :
     length O (O ⧸ δ.congruenceIdeal) ≤ length O (RingHom.ker (δ : T →+* O)).Cotangent :=
   length_quotient_le_length_of_fittingIdeal_zero_le
     δ.fittingIdeal_cotangent_ker_zero_le_congruenceIdeal
 
-/-- **The inequality of the numerical criterion.** Let `r : R →ₐ[O] T` be a surjection of
-`O`-algebras over a discrete valuation ring, with augmentations `ε : R →ₐ[O] O` and
-`δ : T →ₐ[O] O` such that `δ ∘ r = ε`, and suppose that `ker δ` is finitely generated. Then the
-congruence module `O ⧸ η_δ` of `T` has length at most that of the cotangent space
-`ker ε ⧸ (ker ε)²` of `R`. -/
+/-- *The inequality of the numerical criterion.* Let {lean}`r : R →ₐ[O] T` be a surjection of
+{lean}`O`-algebras over a discrete valuation ring, with augmentations {lean}`ε : R →ₐ[O] O` and
+{lean}`δ : T →ₐ[O] O` such that $`\delta \circ r = \varepsilon`, and suppose that $`\ker \delta` is
+finitely generated. Then the congruence module $`O / \eta_{\delta}` of {lean}`T` has length at most
+that of the cotangent space $`\ker \varepsilon / (\ker \varepsilon)^2` of {lean}`R`. -/
 theorem length_quotient_congruenceIdeal_le_length_cotangent_ker_of_surjective
     [Module.Finite T (RingHom.ker (δ : T →+* O))] {R : Type*} [CommRing R] [Algebra O R]
     {ε : R →ₐ[O] O}

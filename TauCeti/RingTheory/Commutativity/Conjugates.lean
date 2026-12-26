@@ -9,30 +9,33 @@ public import TauCeti.RingTheory.Commutativity.CartanBrauerHua
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 import TauCeti.Algebra.Ring.Subring.Center
 import TauCeti.RingTheory.Commutativity.CenterFiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncentral elements of a division ring have infinitely many conjugates
 
-In a division ring `D`, every element `a` outside the center of `D` has infinitely many
-conjugates `u * a * u⁻¹`, where `u` runs over the units of `D`.
+In a division ring $`D`, every element $`a` outside the center of $`D` has infinitely many
+conjugates $`u \cdot a \cdot u^{-1}`, where $`u` runs over the units of $`D`.
 
 ## Main statements
 
-* `TauCeti.infinite_conjugates_of_notMem_center`: an element outside the center of a division
-  ring has infinitely many conjugates.
+* {forward}`TauCeti.infinite_conjugates_of_notMem_center`: an element outside the center of a
+  division ring has infinitely many conjugates.
 
 ## Implementation notes
 
-Suppose that the set `S` of conjugates of `a` is finite. The centralizer of `S` is a division
+Suppose that the set $`S` of conjugates of $`a` is finite. The centralizer of $`S` is a division
 subring that every inner automorphism carries into itself, so by the Cartan–Brauer–Hua theorem
-(`Subfield.cartan_brauer_hua`) it lies in the center. So a unit that fixes each element of `S`
-is central, and the center of `Dˣ` contains the kernel of the action of `Dˣ` on the finite set
-`S`. This kernel has finite index, so `D` is commutative by
-`TauCeti.mem_center_of_finiteIndex`. This contradicts the choice of `a`.
+({name}`Subfield.cartan_brauer_hua`) it lies in the center. So a unit that fixes each element of
+$`S` is central, and the center of $`D^x` contains the kernel of the action of $`D^x` on the finite
+set $`S`. This kernel has finite index, so $`D` is commutative by
+{name}`TauCeti.mem_center_of_finiteIndex`. This contradicts the choice of $`a`.
 
 ## References
 
-* R. Hazrat, M. Mahdavi-Hezavehi and M. Motiee, *Multiplicative groups of division rings*,
+* R. Hazrat, M. Mahdavi-Hezavehi and M. Motiee, _Multiplicative groups of division rings_,
   arXiv:1302.0596v2, §1, p. 3: the theorem is Herstein's, as stated there.
 -/
 
@@ -44,8 +47,8 @@ namespace TauCeti
 
 variable {D : Type*} [DivisionRing D] {a : D}
 
-/-- If `a` is not central, then every element that commutes with all conjugates of `a` is
-central. -/
+/-- If {lean}`a` is not central, then every element that commutes with all conjugates of {lean}`a`
+is central. -/
 private theorem centralizer_orbit_subset_center (ha : a ∉ Subring.center D) :
     Set.centralizer (orbit (ConjAct Dˣ) a) ⊆ Subring.center D := by
   set O := orbit (ConjAct Dˣ) a
@@ -67,7 +70,8 @@ private theorem centralizer_orbit_subset_center (ha : a ∉ Subring.center D) :
     exact (hg a (mem_orbit_self a)).symm
   · exact fun x hx => hcenter ((hmem x).2 hx)
 
-/-- If a unit `u` fixes each conjugate of a noncentral `a`, then `u` is central. -/
+/-- If a unit {lean}`u` fixes each conjugate of a noncentral {lean}`a`, then {lean}`u` is central.
+-/
 private theorem val_mem_center (ha : a ∉ Subring.center D) {u : Dˣ}
     (h : ∀ s ∈ orbit (ConjAct Dˣ) a, toConjAct u • s = s) : (u : D) ∈ Subring.center D := by
   refine centralizer_orbit_subset_center ha fun s hs => ?_
@@ -75,8 +79,8 @@ private theorem val_mem_center (ha : a ∉ Subring.center D) {u : Dˣ}
   rw [units_smul_def, ofConjAct_toConjAct, Units.mul_inv_eq_iff_eq_mul] at hs'
   exact hs'.symm
 
-/-- **Herstein's theorem.** In a division ring, an element outside the center has infinitely
-many conjugates `u * a * u⁻¹`. -/
+/-- *Herstein's theorem.* In a division ring, an element outside the center has infinitely
+many conjugates $`u \cdot a \cdot u^{-1}`. -/
 theorem infinite_conjugates_of_notMem_center (ha : a ∉ Subring.center D) :
     {b : D | ∃ u : Dˣ, b = (u : D) * a * (u⁻¹ : Dˣ)}.Infinite := by
   -- The conjugates of `a` form the orbit `O` of `a` under conjugation by units.

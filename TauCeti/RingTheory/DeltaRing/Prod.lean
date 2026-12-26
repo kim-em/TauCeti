@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DeltaRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of `δ`-rings
+# Products of $`\delta`-rings
 
-Products of `δ`-rings are computed on the underlying rings (Bhatt and Scholze, *Prisms and
-prismatic cohomology*, Remark 2.7): the product `A × B` of `δ`-rings carries the coordinatewise
-`δ`-structure, the projections are `δ`-maps, and a pair of `δ`-maps into `A` and `B` is a
-`δ`-map into `A × B`.
+Products of $`\delta`-rings are computed on the underlying rings (Bhatt and Scholze, *Prisms and
+prismatic cohomology*, Remark 2.7): the product $`A \times B` of $`\delta`-rings carries the
+coordinatewise $`\delta`-structure, the projections are $`\delta`-maps, and a pair of $`\delta`-maps
+into $`A` and $`B` is a $`\delta`-map into $`A \times B`.
 
 ## Main definitions
 
-* `TauCeti.DeltaRing.instDeltaRingProd`: the coordinatewise `δ`-structure on `A × B`.
+* {forward}`TauCeti.DeltaRing.instDeltaRingProd`: the coordinatewise $`\delta`-structure on
+  $`A \times B`.
 
 ## Main results
 
-* `TauCeti.DeltaRing.fst_delta`, `TauCeti.DeltaRing.snd_delta`: `δ` on `A × B` is coordinatewise.
-* `TauCeti.DeltaRing.fst_frobenius`, `TauCeti.DeltaRing.snd_frobenius`: the Frobenius lift of
-  `A × B` is coordinatewise.
-* `TauCeti.DeltaRing.isDeltaMap_fst`, `TauCeti.DeltaRing.isDeltaMap_snd`,
-  `TauCeti.DeltaRing.IsDeltaMap.prod`, `TauCeti.DeltaRing.isDeltaMap_prod_iff`: the universal
-  property of the product.
+* {forward}`TauCeti.DeltaRing.fst_delta`, {forward}`TauCeti.DeltaRing.snd_delta`: $`\delta` on
+  $`A \times B` is coordinatewise.
+* {forward}`TauCeti.DeltaRing.fst_frobenius`, {forward}`TauCeti.DeltaRing.snd_frobenius`: the
+  Frobenius lift of $`A \times B` is coordinatewise.
+* {forward}`TauCeti.DeltaRing.isDeltaMap_fst`, {forward}`TauCeti.DeltaRing.isDeltaMap_snd`,
+  {forward}`TauCeti.DeltaRing.IsDeltaMap.prod`, {forward}`TauCeti.DeltaRing.isDeltaMap_prod_iff`:
+  the universal property of the product.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Remark 2.7.
 -/
 
@@ -41,7 +46,7 @@ namespace TauCeti.DeltaRing
 variable {p : ℕ} {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   [DeltaRing p A] [DeltaRing p B]
 
-/-- The coordinatewise `δ`-structure on the product of two `δ`-rings. -/
+/-- The coordinatewise $`\delta`-structure on the product of two $`\delta`-rings. -/
 instance instDeltaRingProd : DeltaRing p (A × B) where
   delta x := (delta p x.1, delta p x.2)
   delta_zero := by simp
@@ -55,17 +60,17 @@ instance instDeltaRingProd : DeltaRing p (A × B) where
     · simp [delta_mul]
     · simp [delta_mul]
 
-/-- The first coordinate of `δ` on `A × B` is `δ` of the first coordinate. -/
+/-- The first coordinate of $`\delta` on $`A \times B` is $`\delta` of the first coordinate. -/
 @[simp]
 theorem fst_delta (x : A × B) : (delta p x).1 = delta p x.1 :=
   (rfl)
 
-/-- The second coordinate of `δ` on `A × B` is `δ` of the second coordinate. -/
+/-- The second coordinate of $`\delta` on $`A \times B` is $`\delta` of the second coordinate. -/
 @[simp]
 theorem snd_delta (x : A × B) : (delta p x).2 = delta p x.2 :=
   (rfl)
 
-/-- `δ` on `A × B` is computed coordinatewise. -/
+/-- $`\delta` on $`A \times B` is computed coordinatewise. -/
 @[simp]
 theorem delta_mk (a : A) (b : B) : delta p (a, b) = (delta p a, delta p b) :=
   (rfl)
@@ -74,17 +79,19 @@ section Frobenius
 
 variable [Fact p.Prime]
 
-/-- The first coordinate of the Frobenius lift of `A × B` is the Frobenius lift of `A`. -/
+/-- The first coordinate of the Frobenius lift of $`A \times B` is the Frobenius lift of {lean}`A`.
+-/
 @[simp]
 theorem fst_frobenius (x : A × B) : (frobenius p (A × B) x).1 = frobenius p A x.1 := by
   simp [frobenius_apply]
 
-/-- The second coordinate of the Frobenius lift of `A × B` is the Frobenius lift of `B`. -/
+/-- The second coordinate of the Frobenius lift of $`A \times B` is the Frobenius lift of {lean}`B`.
+-/
 @[simp]
 theorem snd_frobenius (x : A × B) : (frobenius p (A × B) x).2 = frobenius p B x.2 := by
   simp [frobenius_apply]
 
-/-- The Frobenius lift of `A × B` is computed coordinatewise. -/
+/-- The Frobenius lift of $`A \times B` is computed coordinatewise. -/
 @[simp]
 theorem frobenius_mk (a : A) (b : B) :
     frobenius p (A × B) (a, b) = (frobenius p A a, frobenius p B b) := by
@@ -92,22 +99,22 @@ theorem frobenius_mk (a : A) (b : B) :
 
 end Frobenius
 
-/-- The first projection `A × B → A` is a `δ`-map. -/
+/-- The first projection $`A \times B \to A` is a $`\delta`-map. -/
 @[simp]
 theorem isDeltaMap_fst : IsDeltaMap p (RingHom.fst A B) :=
   ⟨fun _ ↦ rfl⟩
 
-/-- The second projection `A × B → B` is a `δ`-map. -/
+/-- The second projection $`A \times B \to B` is a $`\delta`-map. -/
 @[simp]
 theorem isDeltaMap_snd : IsDeltaMap p (RingHom.snd A B) :=
   ⟨fun _ ↦ rfl⟩
 
-/-- A pair of `δ`-maps `C → A` and `C → B` is a `δ`-map `C → A × B`. -/
+/-- A pair of $`\delta`-maps $`C \to A` and $`C \to B` is a $`\delta`-map $`C \to A \times B`. -/
 theorem IsDeltaMap.prod [DeltaRing p C] {f : C →+* A} {g : C →+* B} (hf : IsDeltaMap p f)
     (hg : IsDeltaMap p g) : IsDeltaMap p (f.prod g) :=
   ⟨fun x ↦ by simp [hf.map_delta, hg.map_delta]⟩
 
-/-- A ring map `C → A × B` is a `δ`-map exactly when both of its components are. -/
+/-- A ring map $`C \to A \times B` is a $`\delta`-map exactly when both of its components are. -/
 @[simp]
 theorem isDeltaMap_prod_iff [DeltaRing p C] {f : C →+* A} {g : C →+* B} :
     IsDeltaMap p (f.prod g) ↔ IsDeltaMap p f ∧ IsDeltaMap p g :=

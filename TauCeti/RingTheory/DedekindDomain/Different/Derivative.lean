@@ -6,34 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.DedekindDomain.Different
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of annihilating polynomials lie in the different
 
-Let `B` be the integral closure of an integrally closed domain `A` in an extension `L/K` of its
-fraction field, and let `x ∈ B` generate `L` over `K`; then `L/K` is finite, and no separability
-hypothesis is needed. Mathlib shows that `f'(x)` lies in the different ideal `𝔇_{B/A}` when `f` is
-the minimal polynomial of `x` over `A` and `L/K` is separable
-(`aeval_derivative_mem_differentIdeal`); if `L/K` is inseparable then `f'` vanishes. Any
-polynomial `p ∈ A[X]` with `p(x) = 0` is a multiple `f g` of the minimal polynomial, `A` being
-integrally closed, so `p'(x) = f'(x) g(x)` lies in the different as well. This is the form in which
-an explicit equation for `x` bounds ramification: a prime of `B` not containing `p'(x)` does not
-divide the different, and when `A` is a Dedekind domain such a prime is unramified over `A`
-(`dvd_differentIdeal_iff`).
+Let $`B` be the integral closure of an integrally closed domain $`A` in an extension $`L/K` of its
+fraction field, and let $`x \in B` generate $`L` over $`K`; then $`L/K` is finite, and no
+separability hypothesis is needed. Mathlib shows that $`f'(x)` lies in the different ideal
+$`\mathfrak{D}_{B/A}` when $`f` is the minimal polynomial of $`x` over $`A` and $`L/K` is separable
+({name}`aeval_derivative_mem_differentIdeal`); if $`L/K` is inseparable then $`f'` vanishes. Any
+polynomial $`p \in A[X]` with $`p(x) = 0` is a multiple $`f g` of the minimal polynomial, $`A` being
+integrally closed, so $`p'(x) = f'(x) g(x)` lies in the different as well. This is the form in which
+an explicit equation for $`x` bounds ramification: a prime of $`B` not containing $`p'(x)` does not
+divide the different, and when $`A` is a Dedekind domain such a prime is unramified over $`A`
+({name}`dvd_differentIdeal_iff`).
 
-The case `p = Xⁿ - a` is the radical extension `L = K(a^{1/n})`: then `p'(x) = n xⁿ⁻¹`, and
-multiplying by `x` gives `n a ∈ 𝔇_{B/A}`.
+The case $`p = X^n - a` is the radical extension $`L = K(a^{1/n})`: then $`p'(x) = n x^{n-1}`, and
+multiplying by $`x` gives $`n a \in \mathfrak{D}_{B/A}`.
 
 ## Main results
 
-* `TauCeti.aeval_derivative_mem_differentIdeal_of_aeval_eq_zero`: `p'(x) ∈ 𝔇_{B/A}` for every
-  `p ∈ A[X]` with `p(x) = 0`.
-* `TauCeti.natCast_mul_mem_differentIdeal_of_pow_eq`: if `xⁿ = a ∈ A`, then `n a ∈ 𝔇_{B/A}`.
+* {forward}`TauCeti.aeval_derivative_mem_differentIdeal_of_aeval_eq_zero`:
+  $`p'(x) \in \mathfrak{D}_{B/A}` for every $`p \in A[X]` with $`p(x) = 0`.
+* {forward}`TauCeti.natCast_mul_mem_differentIdeal_of_pow_eq`: if $`x^n = a \in A`, then
+  $`n a \in \mathfrak{D}_{B/A}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §2.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Appendix, Proposition A.5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §2.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Appendix, Proposition A.5.
 -/
 
 public section
@@ -48,9 +52,10 @@ variable {A K L B : Type*} [CommRing A] [Field K] [Field L] [CommRing B]
   [IsDomain A] [IsFractionRing A K] [IsIntegralClosure B A L]
   [IsIntegrallyClosed A] [IsDedekindDomain B] [Module.IsTorsionFree A B]
 
-/-- **The derivative of an annihilating polynomial lies in the different.** If `x ∈ B` generates
-`L` over `K` and `p ∈ A[X]` vanishes at `x`, then `p'(x) ∈ 𝔇_{B/A}`. For `p` the minimal polynomial
-of `x` this is Mathlib's `aeval_derivative_mem_differentIdeal`. -/
+/-- *The derivative of an annihilating polynomial lies in the different.* If $`x \in B` generates
+{lean}`L` over {lean}`K` and $`p \in A[X]` vanishes at {lean}`x`, then
+$`p'(x) \in \mathfrak{D}_{B/A}`. For {lean}`p` the minimal polynomial of {lean}`x` this is Mathlib's
+{name}`aeval_derivative_mem_differentIdeal`. -/
 theorem aeval_derivative_mem_differentIdeal_of_aeval_eq_zero {x : B}
     (hx : Algebra.adjoin K {algebraMap B L x} = ⊤) {p : A[X]} (hp : aeval x p = 0) :
     aeval x (derivative p) ∈ differentIdeal A B := by
@@ -83,8 +88,8 @@ theorem aeval_derivative_mem_differentIdeal_of_aeval_eq_zero {x : B}
       simp [hder]
   simpa [derivative_mul] using Ideal.mul_mem_right (aeval x g) _ hf
 
-/-- **A radical generator puts `n a` in the different.** If `x ∈ B` generates `L` over `K` and
-`xⁿ = a` with `a ∈ A`, then `n a ∈ 𝔇_{B/A}`. -/
+/-- *A radical generator puts $`n a` in the different.* If $`x \in B` generates {lean}`L` over
+{lean}`K` and $`x^n = a` with $`a \in A`, then $`n a \in \mathfrak{D}_{B/A}`. -/
 theorem natCast_mul_mem_differentIdeal_of_pow_eq {x : B}
     (hx : Algebra.adjoin K {algebraMap B L x} = ⊤) {n : ℕ} {a : A}
     (hxa : x ^ n = algebraMap A B a) :

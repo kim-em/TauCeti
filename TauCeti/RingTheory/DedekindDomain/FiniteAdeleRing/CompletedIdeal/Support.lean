@@ -7,20 +7,23 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CompletedIdeal
 import TauCeti.RingTheory.Ideal.PrimeAvoidance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral finite adeles supported away from an ideal
 
-Let `R` be a Dedekind domain with fraction field `K`, `Ô` its integral finite adeles and `N` an
-ideal of `R`. An integral finite adele whose components vanish outside a finite set `S` of places,
-none of which contains `N`, lies in the completed ideal `NÔ`
-(`IsDedekindDomain.FiniteAdeleRing.completedIdeal`): by prime avoidance
-(`Ideal.exists_mem_forall_add_notMem`) some `r ∈ N` lies in none of the places of `S`, so `r` is
-a unit at every place of `S`, and `x = r · (x / r)` with `x / r` integral.
+Let $`R` be a Dedekind domain with fraction field $`K`, {forward_lean}`Ô` its integral finite adeles
+and $`N` an ideal of $`R`. An integral finite adele whose components vanish outside a finite set
+$`S` of places, none of which contains $`N`, lies in the completed ideal $`N\hat{O}`
+({name}`IsDedekindDomain.FiniteAdeleRing.completedIdeal`): by prime avoidance
+({name}`Ideal.exists_mem_forall_add_notMem`) some $`r \in N` lies in none of the places of $`S`, so
+$`r` is a unit at every place of $`S`, and $`x = r \cdot (x / r)` with $`x / r` integral.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.mem_completedIdeal_of_forall_notMem_eq_zero`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_completedIdeal_of_forall_notMem_eq_zero`.
 -/
 
 public section
@@ -32,9 +35,9 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **Integral adeles supported away from `N` lie in `NÔ`.** If the components of an integral
-finite adele `x` vanish outside a finite set `S` of places, none of which contains the ideal `N`,
-then `x ∈ NÔ`. -/
+/-- *Integral adeles supported away from {lean}`N` lie in $`N\hat{O}`.* If the components of an
+integral finite adele {lean}`x` vanish outside a finite set {lean}`S` of places, none of which
+contains the ideal {lean}`N`, then $`x \in N\hat{O}`. -/
 theorem mem_completedIdeal_of_forall_notMem_eq_zero {N : Ideal R}
     {S : Finset (HeightOneSpectrum R)} (hS : ∀ v ∈ S, ¬ N ≤ v.asIdeal) {x : integralAdeles R K}
     (hx : ∀ v ∉ S, (x : 𝔸ᶠ[R, K]) v = 0) : x ∈ completedIdeal K N := by

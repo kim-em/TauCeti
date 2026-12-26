@@ -9,52 +9,60 @@ public import TauCeti.Algebra.Polynomial.Degree.IsMonicOfDegree
 public import TauCeti.RingTheory.Dagger.Distinguished
 public import TauCeti.RingTheory.Dagger.OptionSeries
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariable overconvergent Weierstrass preparation
 
-Over a complete ultrametric normed field `K`, an overconvergent series `g ∈ K⟨X, Y⟩†`, with
-`Y = X none`, which is distinguished in `Y` of degree `s` at unit radius, with unit distinguished
-coefficient, factors uniquely as `g = e * ω(Y)` with `e` a unit of `K⟨X, Y⟩†` and `ω` a monic
-polynomial of degree `s` over `K⟨X⟩†`, evaluated at `Y` by `washnitzerAlgebra.polynomialToOption`.
-The polynomial `ω(Y)` has unit Gauss norm.
+Over a complete ultrametric normed field $`K`, an overconvergent series
+$`g \in K\langle X, Y\rangle^\dagger`, with $`Y = X(\operatorname{none})`, which is distinguished in
+$`Y` of degree $`s` at unit radius, with unit distinguished coefficient, factors uniquely as
+$`g = e \cdot \omega(Y)` with $`e` a unit of $`K\langle X, Y\rangle^\dagger` and $`\omega` a monic
+polynomial of degree $`s` over $`K\langle X\rangle^\dagger`, evaluated at $`Y` by
+{name (full := TauCeti.Dagger.washnitzerAlgebra.polynomialToOption)}`washnitzerAlgebra.polynomialToOption`.
+The polynomial $`\omega(Y)` has unit Gauss norm.
 
 Distinguishedness is tested through the injective inclusion into the Tate algebra and
-`MvPowerSeries.restrictedOptionEquiv`, while the factorization holds in `K⟨X, Y⟩†` itself, so both
-factors are overconvergent, not merely elements of the completions. Existence uses unequal radii:
-the radii in the coefficient variables can be smaller than the radius in `Y`, as is necessary for
-`Y + X²`. Uniqueness is detected at unit radius and needs no completeness hypothesis.
-`washnitzerAlgebra.existsUnique_isUnit_isMonicOfDegree_mul_eq` bundles existence and uniqueness,
-with the unit and the polynomial as a unique pair. Up to a `K`-algebra automorphism of the
-overconvergent algebra, every nonzero series in finitely many variables is associated to the
-evaluation at `Y` of such a polynomial
-(`washnitzerAlgebra.exists_associated_polynomialToOption`).
+{name}`MvPowerSeries.restrictedOptionEquiv`, while the factorization holds in
+$`K\langle X, Y\rangle^\dagger` itself, so both factors are overconvergent, not merely elements of
+the completions. Existence uses unequal radii: the radii in the coefficient variables can be smaller
+than the radius in $`Y`, as is necessary for $`Y + X^2`. Uniqueness is detected at unit radius and
+needs no completeness hypothesis.
+{forward (full := TauCeti.Dagger.washnitzerAlgebra.existsUnique_isUnit_isMonicOfDegree_mul_eq)}`washnitzerAlgebra.existsUnique_isUnit_isMonicOfDegree_mul_eq`
+bundles existence and uniqueness, with the unit and the polynomial as a unique pair. Up to a
+$`K`-algebra automorphism of the overconvergent algebra, every nonzero series in finitely many
+variables is associated to the evaluation at $`Y` of such a polynomial
+({forward (full := TauCeti.Dagger.washnitzerAlgebra.exists_associated_polynomialToOption)}`washnitzerAlgebra.exists_associated_polynomialToOption`).
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.existsUnique_isUnit_isMonicOfDegree_mul_eq`: unique
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.existsUnique_isUnit_isMonicOfDegree_mul_eq`: unique
   overconvergent Weierstrass preparation, as the unit-times-monic factorization above.
-* `TauCeti.Dagger.washnitzerAlgebra.exists_isUnit_isMonicOfDegree_mul_eq`: its existence half,
-  as `e * ω(Y) = g` in `K⟨X, Y⟩†`.
-* `TauCeti.Dagger.washnitzerAlgebra.eq_and_eq_of_isUnit_isMonicOfDegree_mul_eq`: its uniqueness
-  half, which needs no completeness.
-* `TauCeti.Dagger.washnitzerAlgebra.isDistinguished_of_isUnit_mul_polynomialToOption_eq`: the
-  polynomial factor is distinguished of the same degree.
-* `washnitzerAlgebra.norm_polynomialToOption_eq_one_of_isUnit_isMonicOfDegree_mul_eq`: `ω(Y)` has
-  unit Gauss norm.
-* `TauCeti.Dagger.washnitzerAlgebra.exists_associated_polynomialToOption`: every nonzero series in
-  finitely many variables is associated to such an evaluation, up to a `K`-algebra automorphism
-  of the overconvergent algebra.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.exists_isUnit_isMonicOfDegree_mul_eq`: its existence
+  half, as $`e \cdot \omega(Y) = g` in $`K\langle X, Y\rangle^\dagger`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.eq_and_eq_of_isUnit_isMonicOfDegree_mul_eq`: its
+  uniqueness half, which needs no completeness.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.isDistinguished_of_isUnit_mul_polynomialToOption_eq`:
+  the polynomial factor is distinguished of the same degree.
+* {forward (full := TauCeti.Dagger.washnitzerAlgebra.norm_polynomialToOption_eq_one_of_isUnit_isMonicOfDegree_mul_eq)}`washnitzerAlgebra.norm_polynomialToOption_eq_one_of_isUnit_isMonicOfDegree_mul_eq`:
+  $`\omega(Y)` has unit Gauss norm.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.exists_associated_polynomialToOption`: every nonzero
+  series in finitely many variables is associated to such an evaluation, up to a $`K`-algebra
+  automorphism of the overconvergent algebra.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.3(ii).
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.2, Theorem 1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.2, Theorem 1.
 
-The construction uses `exists_isDistinguished_isUnit_of_isDistinguished_one` for radius
-selection and `PowerSeries.IsDistinguished.exists_isUnit_isMonicOfDegree_mul_eq` for
-preparation over the resulting complete coefficient ring.
+The construction uses
+{name (full := TauCeti.Dagger.exists_isDistinguished_isUnit_of_isDistinguished_one)}`exists_isDistinguished_isUnit_of_isDistinguished_one`
+for radius selection and
+{name (full := TauCeti.PowerSeries.IsDistinguished.exists_isUnit_isMonicOfDegree_mul_eq)}`PowerSeries.IsDistinguished.exists_isUnit_isMonicOfDegree_mul_eq`
+for preparation over the resulting complete coefficient ring.
 -/
 
 public section
@@ -74,15 +82,15 @@ section NormedCommRing
 variable [NormedCommRing K] [IsUltrametricDist K] [NormMulClass K]
 
 omit [NormMulClass K] in
-/-- The image of `e * ω(Y)` in the iterated Tate algebra. -/
+/-- The image of $`e \cdot \omega(Y)` in the iterated Tate algebra. -/
 private theorem restrictedOptionEquiv_toTate_mul_polynomialToOption (e : W)
     (ω : Polynomial W₀) :
     (restrictedOptionEquiv (toTate _ K (e * polynomialToOption ω)) : PowerSeries Tate) =
       restrictedOptionEquiv (toTate _ K e) * (ω.map (toTate σ K).toRingHom : PowerSeries Tate) := by
   rw [map_mul, map_mul, Subring.coe_mul, restrictedOptionEquiv_toTate_polynomialToOption]
 
-/-- Two overconvergent unit-times-monic factorizations `e * ω(Y) = g` of a distinguished series
-agree. Neither completeness nor a unit distinguished coefficient is needed. -/
+/-- Two overconvergent unit-times-monic factorizations $`e \cdot \omega(Y) = g` of a distinguished
+series agree. Neither completeness nor a unit distinguished coefficient is needed. -/
 theorem eq_and_eq_of_isUnit_isMonicOfDegree_mul_eq {g e e' : W} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -103,9 +111,10 @@ theorem eq_and_eq_of_isUnit_isMonicOfDegree_mul_eq {g e e' : W} {s : ℕ}
   exact ⟨toTate_injective (restrictedOptionEquiv.injective heq),
     Polynomial.map_injective _ toTate_injective hωeq⟩
 
-/-- If `e * ω(Y) = g` in `K⟨X, Y⟩†` with `e` a unit and `g` distinguished of degree `s` at unit
-radius, then the polynomial `ω ∈ K⟨X⟩†[Y]`, mapped to the Tate algebra, is distinguished of
-degree `s` at unit radius. -/
+/-- If $`e \cdot \omega(Y) = g` in $`K\langle X, Y\rangle^\dagger` with {lean}`e` a unit and
+{lean}`g` distinguished of degree {lean}`s` at unit radius, then the polynomial
+$`\omega \in K\langle X\rangle^\dagger[Y]`, mapped to the Tate algebra, is distinguished of degree
+{lean}`s` at unit radius. -/
 theorem isDistinguished_of_isUnit_mul_polynomialToOption_eq {g e : W} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -114,8 +123,9 @@ theorem isDistinguished_of_isUnit_mul_polynomialToOption_eq {g e : W} {s : ℕ}
   rw [← h, restrictedOptionEquiv_toTate_mul_polynomialToOption] at hg
   exact hg.of_isUnit_mul one_pos ((he.map (toTate _ K)).map restrictedOptionEquiv.toRingHom)
 
-/-- The monic polynomial `ω` in an overconvergent Weierstrass preparation `e * ω(Y) = g` is a
-Weierstrass polynomial: `ω(Y)` has Gauss norm `1` in `K⟨X, Y⟩†`. -/
+/-- The monic polynomial {lean}`ω` in an overconvergent Weierstrass preparation
+$`e \cdot \omega(Y) = g` is a Weierstrass polynomial: $`\omega(Y)` has Gauss norm $`1` in
+$`K\langle X, Y\rangle^\dagger`. -/
 theorem norm_polynomialToOption_eq_one_of_isUnit_isMonicOfDegree_mul_eq {g e : W} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -183,11 +193,11 @@ section Field
 
 variable [NormedField K] [IsUltrametricDist K]
 
-/-- **Overconvergent Weierstrass preparation.** An overconvergent series `g` distinguished of
-degree `s` at unit radius in the separated variable, with unit coefficient in degree `s`, is
-`e * ω(Y)` for a unit `e` of `K⟨X, Y⟩†` and a monic polynomial `ω` of degree `s` over the
-smaller overconvergent algebra. No characteristic, finiteness of the variable type, or
-nontriviality of the norm is required. -/
+/-- *Overconvergent Weierstrass preparation.* An overconvergent series {lean}`g` distinguished of
+degree {lean}`s` at unit radius in the separated variable, with unit coefficient in degree
+{lean}`s`, is $`e \cdot \omega(Y)` for a unit $`e` of $`K\langle X, Y\rangle^\dagger` and a monic
+polynomial $`\omega` of degree {lean}`s` over the smaller overconvergent algebra. No characteristic,
+finiteness of the variable type, or nontriviality of the norm is required. -/
 theorem exists_isUnit_isMonicOfDegree_mul_eq [CompleteSpace K] {g : W} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -209,11 +219,12 @@ theorem exists_isUnit_isMonicOfDegree_mul_eq [CompleteSpace K] {g : W} {s : ℕ}
   simpa only [map_mul, hgG] using congrArg
     (PowerSeries.map (IsRestricted.subring (R := K) (fun _ : σ ↦ ρ)).subtype) heq
 
-/-- **Unique overconvergent Weierstrass preparation.** An overconvergent series `g` distinguished
-of degree `s` at unit radius in the separated variable, with unit coefficient in degree `s`, is
-uniquely `e * ω(Y)` with `e` a unit of `K⟨X, Y⟩†` and `ω` a monic polynomial of degree `s` over
-`K⟨X⟩†`. Existence is `exists_isUnit_isMonicOfDegree_mul_eq` and uniqueness is
-`eq_and_eq_of_isUnit_isMonicOfDegree_mul_eq`. -/
+/-- *Unique overconvergent Weierstrass preparation.* An overconvergent series {lean}`g`
+distinguished of degree {lean}`s` at unit radius in the separated variable, with unit coefficient in
+degree {lean}`s`, is uniquely $`e \cdot \omega(Y)` with $`e` a unit of
+$`K\langle X, Y\rangle^\dagger` and $`\omega` a monic polynomial of degree {lean}`s` over
+$`K\langle X\rangle^\dagger`. Existence is {name}`exists_isUnit_isMonicOfDegree_mul_eq` and
+uniqueness is {name}`eq_and_eq_of_isUnit_isMonicOfDegree_mul_eq`. -/
 theorem existsUnique_isUnit_isMonicOfDegree_mul_eq [CompleteSpace K] {g : W} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -226,10 +237,11 @@ theorem existsUnique_isUnit_isMonicOfDegree_mul_eq [CompleteSpace K] {g : W} {s 
   obtain ⟨h1, h2⟩ := eq_and_eq_of_isUnit_isMonicOfDegree_mul_eq hg he' he hm' hm heq' heq
   exact Prod.ext h1 h2
 
-/-- In finitely many variables `σ`, every nonzero series `f` of `K⟨X, Y⟩†` is associated to
-`E (ω(Y))` for some `K`-algebra automorphism `E` of `K⟨X, Y⟩†` and monic polynomial
-`ω ∈ K⟨X⟩†[Y]` of some degree `s` which, mapped to the Tate algebra, is distinguished of degree
-`s` at unit radius. -/
+/-- In finitely many variables {lean}`σ`, every nonzero series {lean}`f` of
+$`K\langle X, Y\rangle^\dagger` is associated to $`E (\omega(Y))` for some {lean}`K`-algebra
+automorphism $`E` of $`K\langle X, Y\rangle^\dagger` and monic polynomial
+$`\omega \in K\langle X\rangle^\dagger[Y]` of some degree $`s` which, mapped to the Tate algebra, is
+distinguished of degree $`s` at unit radius. -/
 theorem exists_associated_polynomialToOption [CompleteSpace K] [Finite σ] (f : W) (hf : f ≠ 0) :
     ∃ (E : W ≃ₐ[K] W) (s : ℕ) (ω : Polynomial W₀),
       PowerSeries.IsDistinguished 1 s (ω.map (toTate σ K).toRingHom : PowerSeries Tate) ∧

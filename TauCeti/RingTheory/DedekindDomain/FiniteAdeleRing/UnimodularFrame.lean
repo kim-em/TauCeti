@@ -9,25 +9,31 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IntegralGL
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Pi
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodular frames over the integral finite adeles
 
-Let `R` be a Dedekind domain with fraction field `K` and `Ô = ∏_v 𝒪_v` the integral finite adeles.
-A *primitive* `ν × β` matrix over the finite adeles is one with entries in `Ô` and a left inverse
-with entries in `Ô`. Every primitive matrix is the block of the first columns of an element of
-`GL_ν(Ô)`, viewed in `GL_ν(𝔸_f)` through `IsDedekindDomain.FiniteAdeleRing.integralGL`: the ring
-`Ô` is isomorphic to the product of the local rings `𝒪_v`
-(`IsDedekindDomain.FiniteAdeleRing.integralAdelesEquivPi`), and over a product of local rings
+Let $`R` be a Dedekind domain with fraction field $`K` and $`\hat{O} = \prod_v \mathcal{O}_v` the
+integral finite adeles. A _primitive_ $`\nu \times \beta` matrix over the finite adeles is one with
+entries in {forward_lean}`Ô` and a left inverse with entries in {forward_lean}`Ô`. Every primitive
+matrix is the block of the first columns of an element of $`\operatorname{GL}_{\nu}(\hat{O})`,
+viewed in $`\operatorname{GL}_{\nu}(\mathbb{A}_f)` through
+{name}`IsDedekindDomain.FiniteAdeleRing.integralGL`: the ring {forward_lean}`Ô` is isomorphic to the
+product of the local rings $`\mathcal{O}_v`
+({name}`IsDedekindDomain.FiniteAdeleRing.integralAdelesEquivPi`), and over a product of local rings
 every unimodular frame completes to an invertible matrix
-(`TauCeti.exists_smul_eq_of_mul_eq_one_pi`). The ring `Ô` need not be semilocal, so the
-semilocal `TauCeti.exists_smul_eq_of_mul_eq_one` does not apply to it in general; the product
-argument also covers infinitely many height-one primes of `R`.
+({name}`TauCeti.exists_smul_eq_of_mul_eq_one_pi`). The ring {forward_lean}`Ô` need not be semilocal,
+so the semilocal {name}`TauCeti.exists_smul_eq_of_mul_eq_one` does not apply to it in general; the
+product argument also covers infinitely many height-one primes of $`R`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.exists_submatrix_eq_of_mul_eq_one`: a primitive matrix is the
-  block of the columns `f (β)` of an element of `GL_ν(Ô)`, for any injective `f : β → ν`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_submatrix_eq_of_mul_eq_one`: a primitive matrix
+  is the block of the columns $`f (\beta)` of an element of $`\operatorname{GL}_{\nu}(\hat{O})`, for
+  any injective $`f : \beta \to \nu`.
 -/
 
 public section
@@ -40,9 +46,11 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K] {ν β : Type*} [Fintype ν] [DecidableEq ν] [DecidableEq β]
 
-/-- Over the integral finite adeles `Ô`, every primitive matrix is the block of columns of an
-invertible matrix: if `n` and `l` have integral entries and `l * n = 1`, then for every injective
-`f : β → ν` there is `g ∈ GL_ν(Ô)` whose columns `f (β)`, in `GL_ν(𝔸_f)`, are those of `n`. -/
+/-- Over the integral finite adeles {forward_lean}`Ô`, every primitive matrix is the block of
+columns of an invertible matrix: if {lean}`n` and {lean}`l` have integral entries and
+$`l \cdot n = 1`, then for every injective $`f : \beta \to \nu` there is
+$`g \in \operatorname{GL}_{\nu}(\hat{O})` whose columns $`f (\beta)`, in
+$`\operatorname{GL}_{\nu}(\mathbb{A}_f)`, are those of {lean}`n`. -/
 theorem exists_submatrix_eq_of_mul_eq_one {f : β → ν} (hf : Function.Injective f)
     {n : Matrix ν β (FiniteAdeleRing R K)} {l : Matrix β ν (FiniteAdeleRing R K)}
     (hn : ∀ i j, n i j ∈ integralAdeles R K) (hl : ∀ i j, l i j ∈ integralAdeles R K)

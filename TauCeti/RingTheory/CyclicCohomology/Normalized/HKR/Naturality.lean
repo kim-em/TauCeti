@@ -9,23 +9,29 @@ public import TauCeti.RingTheory.CyclicCohomology.Normalized.HKR.Antisymmetrizat
 public import TauCeti.RingTheory.CyclicCohomology.Normalized.Map
 public import TauCeti.RingTheory.DeRham.Pullback
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the HKR maps
 
-For a homomorphism `f : A →ₐ[R] A'` of commutative `R`-algebras, the antisymmetrization map
-`ε_n : ⋀[A]^n Ω[A⁄R] → HH_n(A/R)` and the HKR projection `π_n` are natural: the map induced by
-`f` on normalized Hochschild homology sends `ε_n ω` to `ε_n (f^* ω)`, where `f^*` is the pullback
-of differential forms, and `π_n` intertwines the map induced on chains with `f^*`.
+For a homomorphism $`f \colon A \to A'` of commutative $`R`-algebras, the antisymmetrization map
+$`\varepsilon_n \colon \bigwedge_A^n \Omega_{A/R} \to \operatorname{HH}_n(A/R)` and the HKR
+projection $`\pi_n` are natural: the map induced by $`f` on normalized Hochschild homology sends
+$`\varepsilon_n \omega` to $`\varepsilon_n(f^* \omega)`, where $`f^*` is the pullback of
+differential forms, and $`\pi_n` intertwines the map induced on chains with $`f^*`.
 
 ## Main results
 
-* `TauCeti.normalizedHochschildChains.map_antisymmetrizedChain`,
-  `TauCeti.normalizedHochschildChains.homologyMap_antisymmetrizedClass`: naturality of the
+* {forward}`TauCeti.normalizedHochschildChains.map_antisymmetrizedChain`,
+  {forward}`TauCeti.normalizedHochschildChains.homologyMap_antisymmetrizedClass`: naturality of the
   antisymmetrized chains and classes.
-* `TauCeti.normalizedHochschildChains.homologyMap_hkrAntisymmetrization`: naturality of `ε_n`.
-* `TauCeti.normalizedHochschildChains.hkrProjection_map`,
-  `TauCeti.normalizedHochschildChains.hkrHomologyProjection_homologyMap`: naturality of `π_n`.
+* {forward}`TauCeti.normalizedHochschildChains.homologyMap_hkrAntisymmetrization`: naturality of
+  $`\varepsilon_n`.
+* {forward}`TauCeti.normalizedHochschildChains.hkrProjection_map`,
+  {forward}`TauCeti.normalizedHochschildChains.hkrHomologyProjection_homologyMap`: naturality of
+  $`\pi_n`.
 -/
 
 public section
@@ -44,8 +50,8 @@ section Chains
 variable {R : Type u} {A : Type v} {A' : Type w} [CommRing R] [CommRing A] [CommRing A']
   [Algebra R A] [Algebra R A'] (f : A →ₐ[R] A')
 
-/-- The map induced by `f` sends the antisymmetrized chain of `a₀, a₁, …, aₙ` to that of
-`f a₀, f a₁, …, f aₙ`. -/
+/-- The map induced by {lean}`f` sends the antisymmetrized chain of $`a_0, a_1, \ldots, a_n` to that
+of $`f a_0, f a_1, \ldots, f a_n`. -/
 @[simp]
 theorem map_antisymmetrizedChain (n : ℕ) (a₀ : A) (a : Fin n → A) :
     map f n (antisymmetrizedChain R A n a₀ a) = antisymmetrizedChain R A' n (f a₀) (f ∘ a) := by
@@ -53,7 +59,7 @@ theorem map_antisymmetrizedChain (n : ℕ) (a₀ : A) (a : Fin n → A) :
   refine Finset.sum_congr rfl fun σ _ ↦ ?_
   rw [Units.smul_def, Units.smul_def, map_zsmul, map_tensor, Fin.comp_cons, comp_assoc]
 
-/-- **Naturality of the HKR projection** on chains: `π_n (f x) = f^* (π_n x)`. -/
+/-- *Naturality of the HKR projection* on chains: $`\pi_n(f(x)) = f^*(\pi_n(x))`. -/
 @[simp]
 theorem hkrProjection_map (n : ℕ) (x : normalizedHochschildChains R A n) :
     hkrProjection R A' n (map f n x) = TauCeti.DeRham.pullback f n (hkrProjection R A n x) := by
@@ -74,7 +80,9 @@ section Complex
 variable {R : Type u} {A A' : Type v} [CommRing R] [CommRing A] [CommRing A']
   [Algebra R A] [Algebra R A'] (f : A →ₐ[R] A')
 
-/-- The map induced by `f` on homology sends `ε(a₀; a₁, …, aₙ)` to `ε(f a₀; f a₁, …, f aₙ)`. -/
+/-- The map induced by {lean}`f` on homology sends $`\varepsilon(a_0; a_1, \ldots, a_n)` to
+$`\varepsilon(f(a_0); f(a_1), \ldots, f(a_n))`.
+-/
 @[simp]
 theorem homologyMap_antisymmetrizedClass (n : ℕ) (a₀ : A) (a : Fin n → A) :
     homologyMap f n (antisymmetrizedClass R A n a₀ a) =
@@ -83,8 +91,8 @@ theorem homologyMap_antisymmetrizedClass (n : ℕ) (a₀ : A) (a : Fin n → A) 
   refine homologyMap_homologyπ_of_chain f ?_
   rw [iCycles_antisymmetrizedCycle, iCycles_antisymmetrizedCycle, map_antisymmetrizedChain]
 
-/-- **Naturality of the antisymmetrization map**: the map induced by `f` on Hochschild homology
-sends `ε_n ω` to `ε_n (f^* ω)`. -/
+/-- *Naturality of the antisymmetrization map*: the map induced by {lean}`f` on Hochschild homology
+sends $`\varepsilon_n \omega` to $`\varepsilon_n(f^* \omega)`. -/
 @[simp]
 theorem homologyMap_hkrAntisymmetrization (n : ℕ) (ω : ⋀[A]^n (Ω[A⁄R])) :
     homologyMap f n (hkrAntisymmetrization R A n ω) =
@@ -97,7 +105,7 @@ theorem homologyMap_hkrAntisymmetrization (n : ℕ) (ω : ⋀[A]^n (Ω[A⁄R])) 
       TauCeti.DeRham.elementary_def, hkrAntisymmetrization_smul_ιMulti,
       hkrAntisymmetrization_smul_ιMulti, homologyMap_antisymmetrizedClass]
 
-/-- **Naturality of the HKR projection** on homology: `π_n (f h) = f^* (π_n h)`. -/
+/-- *Naturality of the HKR projection* on homology: $`\pi_n(f(h)) = f^*(\pi_n(h))`. -/
 @[simp]
 theorem hkrHomologyProjection_homologyMap (n : ℕ) (h : (chainComplex R A).homology n) :
     hkrHomologyProjection R A' n (homologyMap f n h) =

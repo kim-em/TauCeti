@@ -10,44 +10,56 @@ public import TauCeti.RingTheory.DeltaRing.Log.Groupification
 public import TauCeti.RingTheory.WittVector.Truncated.Teichmuller
 
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extending a `δ_log`-ring along `M ⊆ N ⊆ M^gp`
+# Extending a $`\delta_{\log}`-ring along $`M \subseteq N \subseteq M^{gp}`
 
-Let `(A, α : M →* A, δ_log)` be a `δ_log`-ring with `p` in the Jacobson radical of `A`, and let
-`N` be a submonoid of the group completion `M^gp` containing the image of `M`. Then the ring
-`A' = A ⊗_{ℤ[M]} ℤ[N]` (`TauCeti.PrelogPushout`), with its prelog structure `N → A'`, carries a
-unique `δ`-structure for which `A → A'` is a `δ`-map and `(A', N)`, with the extension of
-`δ_log` to `M^gp` (`TauCeti.DeltaLogStructure.deltaLogGp`), is a `δ_log`-ring. A morphism of
-`δ_log`-rings `(A, M) → (B, L)` factors, for each extension `g : N →* L` of its monoid map,
-uniquely through `(A, M) → (A', N)` by a morphism with monoid map `g` (Koshikawa,
-Proposition 2.16). This is the construction behind the exactification of `δ_log`-triples, where
-`N = (h^gp)⁻¹(N')` for a surjection `h : M → N'`.
+Let $`(A, \alpha : M \to A, \delta_{\log})` (with $`\alpha` a monoid homomorphism) be a
+$`\delta_{\log}`-ring with $`p` in the Jacobson radical of $`A`, and let $`N` be a submonoid of the
+group completion $`M^{gp}` containing the image of $`M`. Then the ring
+$`A' = A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]` ({name}`TauCeti.PrelogPushout`), with its prelog
+structure $`N \to A'`, carries a unique $`\delta`-structure for which $`A \to A'` is a $`\delta`-map
+and $`(A', N)`, with the extension of $`\delta_{\log}` to $`M^{gp}`
+({name}`TauCeti.DeltaLogStructure.deltaLogGp`), is a $`\delta_{\log}`-ring. A morphism of
+$`\delta_{\log}`-rings $`(A, M) \to (B, L)` factors, for each extension a monoid homomorphism
+$`g : N \to L` of its monoid map, uniquely through $`(A, M) \to (A', N)` by a morphism with monoid
+map $`g` (Koshikawa, Proposition 2.16). This is the construction behind the exactification of
+$`\delta_{\log}`-triples, where $`N = (h^{gp})^{-1}(N')` for a surjection $`h : M \to N'`.
 
-The `δ`-structure is constructed as a section of the zeroth coordinate of the length-two Witt
-vectors `W₂(A')` (`TauCeti.DeltaRing.equivWittSection`), with no `p`-torsion-freeness hypothesis:
-the section is `A' → W₂(A')`, induced by the Witt section `x ↦ (x, δ x)` of `A` and by
-`n ↦ [n] * (1, δ_log n)` on `N`, where `[n]` is the Teichmüller representative. These agree on
-`M` because `(α m, δ (α m)) = [α m] * (1, δ_log m)`. No integrality of `M` is needed.
+The $`\delta`-structure is constructed as a section of the zeroth coordinate of the length-two Witt
+vectors $`W_2(A')` ({name}`TauCeti.DeltaRing.equivWittSection`), with no $`p`-torsion-freeness
+hypothesis: the section is $`A' \to W_2(A')`, induced by the Witt section $`x \mapsto (x, \delta x)`
+of $`A` and by $`n \mapsto [n] \cdot (1, \delta_{\log}(n))` on $`N`, where $`[n]` is the Teichmüller
+representative. These agree on $`M` because
+$`(\alpha(m), \delta(\alpha(m))) = [\alpha(m)] \cdot (1, \delta_{\log}(m))`. No integrality of $`M`
+is needed.
 
 ## Main definitions
 
-* `TauCeti.DeltaLogStructure.extensionDeltaRing`: the `δ`-structure on `A ⊗_{ℤ[M]} ℤ[N]`.
-* `TauCeti.DeltaLogStructure.extension`: the `δ_log`-structure on `N → A ⊗_{ℤ[M]} ℤ[N]`.
-* `TauCeti.DeltaLogStructure.toExtension`: the morphism `(A, M) → (A ⊗_{ℤ[M]} ℤ[N], N)`.
-* `TauCeti.DeltaLogStructure.extensionLift`: the factorization of a morphism of `δ_log`-rings
-  out of `(A, M)` through `(A', N)` with a given monoid map `g : N →* L` extending its own.
+* {forward}`TauCeti.DeltaLogStructure.extensionDeltaRing`: the $`\delta`-structure on
+  $`A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]`.
+* {forward}`TauCeti.DeltaLogStructure.extension`: the $`\delta_{\log}`-structure on
+  $`N \to A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]`.
+* {forward}`TauCeti.DeltaLogStructure.toExtension`: the morphism
+  $`(A, M) \to (A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N], N)`.
+* {forward}`TauCeti.DeltaLogStructure.extensionLift`: the factorization of a morphism of
+  $`\delta_{\log}`-rings out of $`(A, M)` through $`(A', N)` with a given monoid map a monoid
+  homomorphism $`g : N \to L` extending its own.
 
 ## Main statements
 
-* `TauCeti.DeltaLogStructure.isDeltaMap_algebraMap_extensionDeltaRing`: `A → A'` is a `δ`-map.
-* `TauCeti.DeltaLogStructure.eq_extensionDeltaRing`: uniqueness of the `δ`-structure.
-* `TauCeti.DeltaLogStructure.extensionLift_comp_toExtension` and
-  `TauCeti.DeltaLogStructure.eq_extensionLift`: the universal property of `(A', N)`.
+* {forward}`TauCeti.DeltaLogStructure.isDeltaMap_algebraMap_extensionDeltaRing`: $`A \to A'` is a
+  $`\delta`-map.
+* {forward}`TauCeti.DeltaLogStructure.eq_extensionDeltaRing`: uniqueness of the $`\delta`-structure.
+* {forward}`TauCeti.DeltaLogStructure.extensionLift_comp_toExtension` and
+  {forward}`TauCeti.DeltaLogStructure.eq_extensionLift`: the universal property of $`(A', N)`.
 
 ## References
 
-* T. Koshikawa, *Logarithmic prismatic cohomology I*, §2, Proposition 2.16.
+* T. Koshikawa, _Logarithmic prismatic cohomology I_, §2, Proposition 2.16.
 -/
 
 public section
@@ -64,8 +76,8 @@ variable {p : ℕ} [Fact p.Prime] {A M : Type*} [CommRing A] [DeltaRing p A] [Co
 
 section WittSection
 
-/-- The monoid homomorphism `N →* W₂(A')`, `n ↦ [n] * (1, δ_log n)`, where `A'` is the pushout
-`A ⊗_{ℤ[M]} ℤ[N]`. -/
+/-- The monoid homomorphism $`N \to_{*} W_2(A')`, $`n \mapsto [n] \cdot (1, \delta_{\log}(n))`,
+where $`A'` is the pushout $`A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]`. -/
 private noncomputable def extensionWittLog :
     N →* TruncatedWittVector p 2 (PrelogPushout α (GrothendieckGroup.of.codRestrict N hN)) :=
   (teichmuller p 2).comp (PrelogPushout.of α _) *
@@ -78,7 +90,7 @@ private theorem extensionWittLog_apply (n : N) :
         TruncatedWittVector.map 2 (algebraMap A _) (D.wittLogGp hp n) :=
   (rfl)
 
-/-- The Witt section of the extended `δ`-structure, `A' → W₂(A')`. -/
+/-- The Witt section of the extended $`\delta`-structure, $`A' \to W_2(A')`. -/
 private noncomputable def extensionWittSection :
     PrelogPushout α (GrothendieckGroup.of.codRestrict N hN) →+*
       TruncatedWittVector p 2 (PrelogPushout α (GrothendieckGroup.of.codRestrict N hN)) :=
@@ -105,11 +117,12 @@ private theorem constantCoeff_comp_extensionWittSection :
 
 end WittSection
 
-/-- The `δ`-structure on `A ⊗_{ℤ[M]} ℤ[N]`, for a `δ_log`-ring `(A, M)` with `p` in the Jacobson
-radical of `A` and a submonoid `N` of `M^gp` containing the image of `M` (Koshikawa,
-Proposition 2.16). It is the only `δ`-structure for which `A → A ⊗_{ℤ[M]} ℤ[N]` is a `δ`-map and
-`δ (1 ⊗ n) = (1 ⊗ n) ^ p * δ_log n` for the extension `deltaLogGp` of `δ_log`
-(`eq_extensionDeltaRing`). -/
+/-- The $`\delta`-structure on $`A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]`, for a
+$`\delta_{\log}`-ring $`(A, M)` with {lean}`p` in the Jacobson radical of {lean}`A` and a submonoid
+{lean}`N` of $`M^{gp}` containing the image of {lean}`M` (Koshikawa, Proposition 2.16). It is the
+only $`\delta`-structure for which $`A \to A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]` is a
+$`\delta`-map and $`\delta(1 \otimes n) = (1 \otimes n)^p \cdot \delta_{\log}(n)` for the extension
+{name}`deltaLogGp` of $`\delta_{\log}` ({forward}`eq_extensionDeltaRing`). -/
 @[instance_reducible]
 noncomputable def extensionDeltaRing :
     DeltaRing p (PrelogPushout α (GrothendieckGroup.of.codRestrict N hN)) :=
@@ -119,7 +132,9 @@ private theorem wittSection_extensionDeltaRing :
     @wittSection p _ _ _ (D.extensionDeltaRing hp hN) = extensionWittSection D hp hN :=
   wittSection_ofWittSection _ _
 
-/-- The structure map `A → A ⊗_{ℤ[M]} ℤ[N]` is a `δ`-map for the extended `δ`-structure. -/
+/-- The structure map $`A \to A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]` is a $`\delta`-map for the
+extended $`\delta`-structure.
+-/
 theorem isDeltaMap_algebraMap_extensionDeltaRing :
     letI := D.extensionDeltaRing hp hN
     IsDeltaMap p (algebraMap A (PrelogPushout α (GrothendieckGroup.of.codRestrict N hN))) := by
@@ -127,15 +142,15 @@ theorem isDeltaMap_algebraMap_extensionDeltaRing :
   rw [isDeltaMap_iff_wittSection_comp, wittSection_extensionDeltaRing]
   exact RingHom.ext (extensionWittSection_algebraMap D hp hN)
 
-/-- The extended `δ`-structure extends the `δ`-structure of `A`. -/
+/-- The extended $`\delta`-structure extends the $`\delta`-structure of {lean}`A`. -/
 @[simp]
 theorem delta_extensionDeltaRing_algebraMap (a : A) :
     (D.extensionDeltaRing hp hN).delta (algebraMap A _ a) = algebraMap A _ (delta p a) := by
   let := D.extensionDeltaRing hp hN
   exact ((D.isDeltaMap_algebraMap_extensionDeltaRing hp hN).map_delta a).symm
 
-/-- The value of the extended `δ`-structure on the prelog structure:
-`δ (1 ⊗ n) = (1 ⊗ n) ^ p * δ_log n`. -/
+/-- The value of the extended $`\delta`-structure on the prelog structure:
+$`\delta(1 \otimes n) = (1 \otimes n)^p \cdot \delta_{\log}(n)`. -/
 @[simp]
 theorem delta_extensionDeltaRing_of (n : N) :
     (D.extensionDeltaRing hp hN).delta (PrelogPushout.of α _ n) =
@@ -144,9 +159,11 @@ theorem delta_extensionDeltaRing_of (n : N) :
     teichmuller_mul_coeff, map_coeff, wittLogGp_coeff_one]
   simp
 
-/-- Uniqueness of the extended `δ`-structure: a `δ`-structure on `A ⊗_{ℤ[M]} ℤ[N]` for which
-`A → A ⊗_{ℤ[M]} ℤ[N]` is a `δ`-map and `δ (1 ⊗ n) = (1 ⊗ n) ^ p * δ_log n` for every `n ∈ N` is
-`extensionDeltaRing` (Koshikawa, Proposition 2.16). -/
+/-- Uniqueness of the extended $`\delta`-structure: a $`\delta`-structure on
+$`A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]` for which
+$`A \to A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]` is a $`\delta`-map and
+$`\delta(1 \otimes n) = (1 \otimes n)^p \cdot \delta_{\log}(n)` for every $`n \in N` is
+{name}`extensionDeltaRing` (Koshikawa, Proposition 2.16). -/
 theorem eq_extensionDeltaRing
     (d : DeltaRing p (PrelogPushout α (GrothendieckGroup.of.codRestrict N hN)))
     (hd : IsDeltaMap p (algebraMap A (PrelogPushout α (GrothendieckGroup.of.codRestrict N hN))))
@@ -165,9 +182,10 @@ theorem eq_extensionDeltaRing
     · simp
     · simp [hdN]
 
-/-- There is exactly one `δ`-structure on `A ⊗_{ℤ[M]} ℤ[N]` for which `A → A ⊗_{ℤ[M]} ℤ[N]` is a
-`δ`-map and `δ (1 ⊗ n) = (1 ⊗ n) ^ p * δ_log n` for every `n ∈ N`, with `δ_log` extended to
-`M^gp` (Koshikawa, Proposition 2.16). -/
+/-- There is exactly one $`\delta`-structure on $`A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]` for which
+$`A \to A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]` is a $`\delta`-map and
+$`\delta(1 \otimes n) = (1 \otimes n)^p \cdot \delta_{\log}(n)` for every $`n \in N`, with
+$`\delta_{\log}` extended to $`M^{gp}` (Koshikawa, Proposition 2.16). -/
 theorem existsUnique_deltaRing_extension :
     ∃! d : DeltaRing p (PrelogPushout α (GrothendieckGroup.of.codRestrict N hN)),
       IsDeltaMap p (algebraMap A (PrelogPushout α (GrothendieckGroup.of.codRestrict N hN))) ∧
@@ -178,9 +196,10 @@ theorem existsUnique_deltaRing_extension :
       fun n => (D.delta_extensionDeltaRing_of hp hN n).symm⟩,
     fun d hd => D.eq_extensionDeltaRing hp hN d hd.1 hd.2⟩
 
-/-- The `δ_log`-structure on the prelog structure `N → A ⊗_{ℤ[M]} ℤ[N]`, for the extended
-`δ`-structure, with `δ_log (1 ⊗ n)` the image of the extension `deltaLogGp` of `δ_log` to `M^gp`
-(Koshikawa, Proposition 2.16). -/
+/-- The $`\delta_{\log}`-structure on the prelog structure
+$`N \to A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N]`, for the extended $`\delta`-structure, with
+$`\delta_{\log}(1 \otimes n)` the image of the extension {name}`deltaLogGp` of $`\delta_{\log}` to
+$`M^{gp}` (Koshikawa, Proposition 2.16). -/
 noncomputable def extension :
     letI := D.extensionDeltaRing hp hN
     DeltaLogStructure p (PrelogPushout.of α (GrothendieckGroup.of.codRestrict N hN)) :=
@@ -190,14 +209,15 @@ noncomputable def extension :
     pow_mul_deltaLog n := (D.delta_extensionDeltaRing_of hp hN n).symm
     deltaLog_mul m n := by simp [D.deltaLogGp_mul] }
 
-/-- `δ_log (1 ⊗ n)` is the image of the extension of `δ_log` to `M^gp`. -/
+/-- $`\delta_{\log}(1 \otimes n)` is the image of the extension of $`\delta_{\log}` to $`M^{gp}`. -/
 @[simp]
 theorem deltaLog_extension (n : N) :
     letI := D.extensionDeltaRing hp hN
     (D.extension hp hN).deltaLog n = algebraMap A _ (D.deltaLogGp hp n) :=
   (rfl)
 
-/-- The morphism of `δ_log`-rings `(A, M) → (A ⊗_{ℤ[M]} ℤ[N], N)`. -/
+/-- The morphism of $`\delta_{\log}`-rings
+$`(A, M) \to (A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N], N)`. -/
 noncomputable def toExtension :
     letI := D.extensionDeltaRing hp hN
     Hom D (D.extension hp hN) :=
@@ -227,8 +247,9 @@ section Lift
 variable {B L : Type*} [CommRing B] [DeltaRing p B] [CommMonoid L] {β : L →* B}
   {E : DeltaLogStructure p β}
 
-/-- For a morphism of `δ_log`-rings `f : (A, M) → (B, L)` and an extension `g : N →* L` of its
-monoid map, `δ_log (g n) = f (δ_log n)` for the extension of `δ_log` to `M^gp`. -/
+/-- For a morphism of $`\delta_{\log}`-rings $`f : (A, M) \to (B, L)` and an extension
+{lean}`g : N →* L` of its monoid map, $`\delta_{\log}(g(n)) = f(\delta_{\log}(n))` for the extension
+of $`\delta_{\log}` to $`M^{gp}`. -/
 theorem deltaLog_apply_eq_deltaLogGp (f : Hom D E) {g : N →* L}
     (hg : ∀ m, g (GrothendieckGroup.of.codRestrict N hN m) = f.monoidHom m) (n : N) :
     E.deltaLog (g n) = f.ringHom (D.deltaLogGp hp n) := by
@@ -244,8 +265,9 @@ theorem deltaLog_apply_eq_deltaLogGp (f : Hom D E) {g : N →* L}
   rw [hD, map_sub, ← hE, ← f.correction_monoidHom, correction_apply, f.deltaLog_monoidHom]
   ring
 
-/-- The Witt section of `(A ⊗_{ℤ[M]} ℤ[N], N)` is compatible with a ring map `F` out of it that
-restricts to the ring map of a morphism `f : (A, M) → (B, L)` on `A` and to `β ∘ g` on `N`. -/
+/-- The Witt section of $`(A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N], N)` is compatible with a ring
+map {lean}`F` out of it that restricts to the ring map of a morphism $`f : (A, M) \to (B, L)` on
+{lean}`A` and to $`\beta \circ g` on {lean}`N`. -/
 private theorem map_comp_extensionWittSection (f : Hom D E) {g : N →* L}
     (hg : ∀ m, g (GrothendieckGroup.of.codRestrict N hN m) = f.monoidHom m)
     (F : PrelogPushout α (GrothendieckGroup.of.codRestrict N hN) →+* B)
@@ -265,9 +287,10 @@ private theorem map_comp_extensionWittSection (f : Hom D E) {g : N →* L}
 
 variable {D hp hN}
 
-/-- The factorization of a morphism of `δ_log`-rings `f : (A, M) → (B, L)` through
-`(A ⊗_{ℤ[M]} ℤ[N], N)`, for an extension `g : N →* L` of its monoid map (Koshikawa,
-Proposition 2.16). Its ring map is induced by `f` and `β ∘ g`, and its monoid map is `g`. -/
+/-- The factorization of a morphism of $`\delta_{\log}`-rings $`f : (A, M) \to (B, L)` through
+$`(A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N], N)`, for an extension {lean}`g : N →* L` of its monoid
+map (Koshikawa, Proposition 2.16). Its ring map is induced by {lean}`f` and $`\beta \circ g`, and
+its monoid map is {lean}`g`. -/
 noncomputable def extensionLift (f : Hom D E) (g : N →* L)
     (hg : ∀ m, g (GrothendieckGroup.of.codRestrict N hN m) = f.monoidHom m) :
     letI := D.extensionDeltaRing hp hN
@@ -286,7 +309,7 @@ noncomputable def extensionLift (f : Hom D E) (g : N →* L)
       rw [D.deltaLog_apply_eq_deltaLogGp hp hN f hg, deltaLog_extension,
         PrelogPushout.lift_algebraMap] }
 
-/-- The monoid map of `extensionLift f g hg` is `g`. -/
+/-- The monoid map of {lean}`extensionLift f g hg` is {lean}`g`. -/
 @[simp]
 theorem extensionLift_monoidHom (f : Hom D E) (g : N →* L)
     (hg : ∀ m, g (GrothendieckGroup.of.codRestrict N hN m) = f.monoidHom m) :
@@ -294,7 +317,8 @@ theorem extensionLift_monoidHom (f : Hom D E) (g : N →* L)
     (extensionLift f g hg).monoidHom = g :=
   (rfl)
 
-/-- The ring map of `extensionLift f g hg` restricts to the ring map of `f` on `A`. -/
+/-- The ring map of {lean}`extensionLift f g hg` restricts to the ring map of {lean}`f` on
+{lean}`A`. -/
 @[simp]
 theorem extensionLift_ringHom_algebraMap (f : Hom D E) (g : N →* L)
     (hg : ∀ m, g (GrothendieckGroup.of.codRestrict N hN m) = f.monoidHom m) (a : A) :
@@ -302,7 +326,7 @@ theorem extensionLift_ringHom_algebraMap (f : Hom D E) (g : N →* L)
     (extensionLift f g hg).ringHom (algebraMap A _ a) = f.ringHom a :=
   PrelogPushout.lift_algebraMap _ _ _ a
 
-/-- The ring map of `extensionLift f g hg` sends `1 ⊗ n` to `β (g n)`. -/
+/-- The ring map of {lean}`extensionLift f g hg` sends $`1 \otimes n` to {lean}`β (g n)`. -/
 @[simp]
 theorem extensionLift_ringHom_of (f : Hom D E) (g : N →* L)
     (hg : ∀ m, g (GrothendieckGroup.of.codRestrict N hN m) = f.monoidHom m) (n : N) :
@@ -310,7 +334,8 @@ theorem extensionLift_ringHom_of (f : Hom D E) (g : N →* L)
     (extensionLift f g hg).ringHom (PrelogPushout.of α _ n) = β (g n) :=
   PrelogPushout.lift_of _ _ _ n
 
-/-- The factorization `extensionLift f g hg` restricts to `f` along `(A, M) → (A', N)`. -/
+/-- The factorization {lean}`extensionLift f g hg` restricts to {lean}`f` along
+$`(A, M) \to (A', N)`. -/
 @[simp]
 theorem extensionLift_comp_toExtension (f : Hom D E) (g : N →* L)
     (hg : ∀ m, g (GrothendieckGroup.of.codRestrict N hN m) = f.monoidHom m) :
@@ -323,8 +348,9 @@ theorem extensionLift_comp_toExtension (f : Hom D E) (g : N →* L)
   · rw [Hom.comp_monoidHom, MonoidHom.comp_apply, toExtension_monoidHom, extensionLift_monoidHom,
       hg]
 
-/-- Two morphisms of `δ_log`-rings out of `(A ⊗_{ℤ[M]} ℤ[N], N)` are equal when their monoid maps
-are equal and their composites with `(A, M) → (A ⊗_{ℤ[M]} ℤ[N], N)` are equal. -/
+/-- Two morphisms of $`\delta_{\log}`-rings out of $`(A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N], N)`
+are equal when their monoid maps are equal and their composites with
+$`(A, M) \to (A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N], N)` are equal. -/
 theorem hom_ext_extension :
     letI := D.extensionDeltaRing hp hN
     ∀ {F G : Hom (D.extension hp hN) E}, F.comp (D.toExtension hp hN) =
@@ -337,8 +363,8 @@ theorem hom_ext_extension :
       toExtension_ringHom] at h
   · rw [← F.apply_monoidHom, ← G.apply_monoidHom, h₂]
 
-/-- Uniqueness of the factorization through `(A ⊗_{ℤ[M]} ℤ[N], N)` (Koshikawa,
-Proposition 2.16). -/
+/-- Uniqueness of the factorization through $`(A \otimes_{\mathbb{Z}[M]} \mathbb{Z}[N], N)`
+(Koshikawa, Proposition 2.16). -/
 theorem eq_extensionLift (f : Hom D E) (g : N →* L)
     (hg : ∀ m, g (GrothendieckGroup.of.codRestrict N hN m) = f.monoidHom m) :
     letI := D.extensionDeltaRing hp hN

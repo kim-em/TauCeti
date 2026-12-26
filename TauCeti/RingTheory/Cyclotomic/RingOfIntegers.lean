@@ -8,31 +8,38 @@ module
 public import TauCeti.RingTheory.Cyclotomic.Basic
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import TauCeti.NumberTheory.Cyclotomic.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact cyclotomic integers and the ring of integers
 
-For a primitive `e`-th root of unity `ζ` in a cyclotomic extension `K` of `ℚ`, the exact,
-computable ring `TauCeti.Cyclotomic e` is isomorphic to the ring of integers `𝓞 K` on the same
-generator: `IsPrimitiveRoot.cyclotomicEquivRingOfIntegers` sends `TauCeti.Cyclotomic.zeta e` to
-`ζ`. The native coordinates `TauCeti.Cyclotomic.coeff` are the coordinates in Mathlib's integral
-power basis `IsPrimitiveRoot.integralPowerBasis`, so a computation with exact cyclotomic integers
-is a computation in `𝓞 K`, and a statement about them can be read in Mathlib's algebraic number
-theory.
+For a primitive $`e`-th root of unity $`\zeta` in a cyclotomic extension $`K` of $`\mathbb{Q}`, the
+exact, computable ring {forward_lean}`TauCeti.Cyclotomic e` is isomorphic to the ring of integers
+$`\mathcal{O} K` on the same generator: {forward}`IsPrimitiveRoot.cyclotomicEquivRingOfIntegers`
+sends {forward_lean}`TauCeti.Cyclotomic.zeta e` to $`\zeta`. The native coordinates
+{name}`TauCeti.Cyclotomic.coeff` are the coordinates in Mathlib's integral power basis
+{name}`IsPrimitiveRoot.integralPowerBasis`, so a computation with exact cyclotomic integers is a
+computation in $`\mathcal{O} K`, and a statement about them can be read in Mathlib's algebraic
+number theory.
 
 Mathlib's integral power basis rests on the computation of the ring of integers of a cyclotomic
-field, `IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton`.
+field, {name}`IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton`.
 
-The comparison respects the distinguished complex embedding: an embedding of `K` into `ℂ` sending
-`ζ` to `TauCeti.Cyclotomic.complexRoot e` restricts along the isomorphism to
-`TauCeti.Cyclotomic.complexEmbedding`, and such an embedding exists for every primitive root `ζ`.
+The comparison respects the distinguished complex embedding: an embedding of $`K` into $`\mathbb{C}`
+sending $`\zeta` to {forward_lean}`TauCeti.Cyclotomic.complexRoot e` restricts along the isomorphism
+to {name}`TauCeti.Cyclotomic.complexEmbedding`, and such an embedding exists for every primitive
+root $`\zeta`.
 
 ## Main results
 
-* `IsPrimitiveRoot.cyclotomicEquivRingOfIntegers`: the isomorphism `Cyclotomic e ≃+* 𝓞 K`.
-* `IsPrimitiveRoot.repr_cyclotomicEquivRingOfIntegers`: its coordinates are the native ones.
-* `TauCeti.Cyclotomic.exists_ringOfIntegers_equiv_integralPowerBasis`: the assembled comparison for
-  `CyclotomicField e ℚ` and its distinguished primitive root.
+* {forward}`IsPrimitiveRoot.cyclotomicEquivRingOfIntegers`: the isomorphism
+  $`\operatorname{Cyclotomic}(e) \simeq_{+*} \mathcal{O} K`.
+* {forward}`IsPrimitiveRoot.repr_cyclotomicEquivRingOfIntegers`: its coordinates are the native
+  ones.
+* {forward}`TauCeti.Cyclotomic.exists_ringOfIntegers_equiv_integralPowerBasis`: the assembled
+  comparison for {forward_lean}`CyclotomicField e ℚ` and its distinguished primitive root.
 -/
 
 public section
@@ -77,7 +84,8 @@ private theorem evalToInteger_bijective (hζ : IsPrimitiveRoot ζ e) :
     simp [evalToInteger, b]
 
 /-- The exact cyclotomic ring is isomorphic to the ring of integers of a cyclotomic extension of
-`ℚ`, on the same generator: `TauCeti.Cyclotomic.zeta e` goes to the primitive root `ζ`. -/
+$`\mathbb{Q}`, on the same generator: {lean}`TauCeti.Cyclotomic.zeta e` goes to the primitive root
+{lean}`ζ`. -/
 noncomputable def cyclotomicEquivRingOfIntegers (hζ : IsPrimitiveRoot ζ e) : Cyclotomic e ≃+* 𝓞 K :=
   RingEquiv.ofBijective hζ.evalToInteger hζ.evalToInteger_bijective
 
@@ -109,8 +117,9 @@ theorem coeff_cyclotomicEquivRingOfIntegers_symm (hζ : IsPrimitiveRoot ζ e) (y
     (hζ.cyclotomicEquivRingOfIntegers.symm y).coeff j = hζ.integralPowerBasis.basis.repr y j := by
   rw [← repr_cyclotomicEquivRingOfIntegers, RingEquiv.apply_symm_apply]
 
-/-- An embedding of a cyclotomic extension into `ℂ` sending the primitive root `ζ` to the pinned
-root `TauCeti.Cyclotomic.complexRoot e` restricts to the pinned embedding of the exact ring. -/
+/-- An embedding of a cyclotomic extension into $`\mathbb{C}` sending the primitive root {lean}`ζ`
+to the pinned root {lean}`TauCeti.Cyclotomic.complexRoot e` restricts to the pinned embedding of the
+exact ring. -/
 theorem map_cyclotomicEquivRingOfIntegers_eq_complexEmbedding (hζ : IsPrimitiveRoot ζ e)
     {ι : K →+* ℂ} (hι : ι ζ = Cyclotomic.complexRoot e) (x : Cyclotomic e) :
     ι (algebraMap (𝓞 K) K (hζ.cyclotomicEquivRingOfIntegers x)) = Cyclotomic.complexEmbedding x :=
@@ -124,12 +133,14 @@ end IsPrimitiveRoot
 
 namespace TauCeti.Cyclotomic
 
-/-- **The ring-of-integers comparison on the same generator.** For `K = CyclotomicField e ℚ` with
-its distinguished primitive root `ζ`, there are a ring isomorphism `E` from the exact ring
-`TauCeti.Cyclotomic e` onto `𝓞 K` and a field embedding `ι : K →+* ℂ` with
-`ι ζ = complexRoot e`, such that `E (zeta e) = ζ`, such that `ι ∘ algebraMap ∘ E` is
-`complexEmbedding`, and such that the coordinates of `E x` in the integral power basis of `ζ` are
-the native coordinates `x.coeff k`. -/
+/-- *The ring-of-integers comparison on the same generator.* For
+{forward_lean}`K = CyclotomicField e ℚ` with its distinguished primitive root $`\zeta`, there are a
+ring isomorphism $`E` from the exact ring {lean}`TauCeti.Cyclotomic e` onto $`\mathcal{O} K` and a
+field embedding $`\iota` from $`K` to $`\mathbb{C}` with
+$`\iota(\zeta) = \operatorname{complexRoot}(e)`, such that $`E(\operatorname{zeta}(e)) = \zeta`,
+such that $`\iota \circ \operatorname{algebraMap} \circ E` is {name}`complexEmbedding`, and such
+that the coordinates of $`E(x)` in the integral power basis of $`\zeta` are the native coordinates
+{name}`TauCeti.Cyclotomic.coeff` of $`x` at $`k`. -/
 theorem exists_ringOfIntegers_equiv_integralPowerBasis (e : ℕ) [NeZero e] :
     haveI : IsCyclotomicExtension {e} ℚ (CyclotomicField e ℚ) :=
       CyclotomicField.isCyclotomicExtension e ℚ
@@ -154,8 +165,8 @@ theorem exists_ringOfIntegers_equiv_integralPowerBasis (e : ℕ) [NeZero e] :
     hζ.map_cyclotomicEquivRingOfIntegers_eq_complexEmbedding hι,
     fun x k ↦ by rw [hζ.repr_cyclotomicEquivRingOfIntegers]; simp⟩
 
-/-! The comparison computes coordinates in the ring of integers: `ζ₃² = -1 - ζ₃`, so both
-coordinates of `ζ₃²` in the integral power basis of `ℚ(ζ₃)` are `-1`. -/
+/-! The comparison computes coordinates in the ring of integers: $`\zeta_3^2 = -1 - \zeta_3`, so
+both coordinates of $`\zeta_3^2` in the integral power basis of $`\mathbb{Q}(\zeta_3)` are $`-1`. -/
 
 example {K : Type*} [Field K] [CharZero K] [IsCyclotomicExtension {3} ℚ K] {ζ : K}
     (hζ : IsPrimitiveRoot ζ 3) (j : Fin hζ.integralPowerBasis.dim) :

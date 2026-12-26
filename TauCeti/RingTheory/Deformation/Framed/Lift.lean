@@ -6,72 +6,86 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Deformation.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Framed lifts and framed deformations
 
-Let `ρbar : G →* GL n k` be a residual representation and `T` a type, in practice a finite set of
-places of a number field. A *`T`-framed lift* of `ρbar` to an object `A` of the Artinian coefficient
-category `C_Λ` is a pair `(ρ, α)` of a lift `ρ` of `ρbar` to `A` and a family of *frames*
-`α t ∈ Γ̂ₙ(A)`, one for each `t ∈ T`, in the strict kernel of reduction `GL n A →* GL n k`. The
-strict kernel acts on `T`-framed lifts by simultaneous conjugation and translation,
-`β • (ρ, α) = (βρβ⁻¹, βα)`, and the orbits are the *`T`-framed deformations* of `ρbar`. Both are
-functors `C_Λ ⥤ Type` under pushforward along morphisms of `C_Λ`.
+Let a monoid homomorphism $`\bar{\rho} : G \to \operatorname{GL}_n(k)` be a residual representation
+and $`T` a type, in practice a finite set of places of a number field. A _$`T`-framed lift_ of
+$`\bar{\rho}` to an object $`A` of the Artinian coefficient category $`C_{\Lambda}` is a pair
+$`(\rho, \alpha)` of a lift $`\rho` of $`\bar{\rho}` to $`A` and a family of _frames_
+$`\alpha t \in \hat{\Gamma}_n(A)`, one for each $`t \in T`, in the strict kernel of reduction
+homomorphism $`\operatorname{GL}_n(A) \to \operatorname{GL}_n(k)`. The strict kernel acts on
+$`T`-framed lifts by simultaneous conjugation and translation,
+$`\beta \cdot (\rho, \alpha) = (\beta\rho\beta^{-1}, \beta\alpha)`, and the orbits are the
+_$`T`-framed deformations_ of $`\bar{\rho}`. Both are functors $`C_{\Lambda} \to \mathrm{Type}`
+under pushforward along morphisms of $`C_{\Lambda}`.
 
-The frames record a basis at each `t` reducing to the standard one. They are what makes the local
-restrictions of a global framed deformation into well-defined lifts: if `ι : H →* G` is the
-inclusion of a decomposition group at `t`, the matrix-valued representation `(α t)⁻¹ (ρ ∘ ι) (α t)`
-is unchanged by the action above, whereas `ρ ∘ ι` itself changes by conjugation. No determinant,
-local condition or ramification is imposed here: global deformation problems of a fixed type are
-subfunctors of the functor of `T`-framed deformations.
+The frames record a basis at each $`t` reducing to the standard one. They are what makes the local
+restrictions of a global framed deformation into well-defined lifts: if the monoid homomorphism
+$`\iota : H \to G` is the inclusion of a decomposition group at $`t`, the matrix-valued
+representation $`(\alpha t)^{-1} (\rho \circ \iota) (\alpha t)` is unchanged by the action above,
+whereas $`\rho \circ \iota` itself changes by conjugation. No determinant, local condition or
+ramification is imposed here: global deformation problems of a fixed type are subfunctors of the
+functor of $`T`-framed deformations.
 
-The frame at a single index can always be normalised away. For `t₀ ∈ T`, every `T`-framed
-deformation has a unique representative whose frame at `t₀` is the identity, so the `T`-framed
-deformations are the `T ∖ {t₀}`-framed lifts (`TauCeti.Deformation.framedStrictClassFunctorIso`).
-In particular, for a single frame the framed deformations are just the lifts
-(`TauCeti.Deformation.FramedStrictClass.equivLiftOfUnique`). With no frames they are the strict
-classes of lifts (`TauCeti.Deformation.FramedStrictClass.forgetFramingEquivOfIsEmpty`). Since a
-frame is a point of the strict kernel, which is pro-represented by a power series ring in `n²`
-variables, the normalisation is the functor-level source of the `n²(|T| - 1)` extra framing
-variables of a ring framed at a nonempty `T` over the ring framed at a single index.
+The frame at a single index can always be normalised away. For $`t_0 \in T`, every $`T`-framed
+deformation has a unique representative whose frame at $`t_0` is the identity, so the $`T`-framed
+deformations are the $`T \setminus \{t_0\}`-framed lifts
+({forward}`TauCeti.Deformation.framedStrictClassFunctorIso`). In particular, for a single frame the
+framed deformations are just the lifts
+({forward}`TauCeti.Deformation.FramedStrictClass.equivLiftOfUnique`). With no frames they are the
+strict classes of lifts
+({forward}`TauCeti.Deformation.FramedStrictClass.forgetFramingEquivOfIsEmpty`). Since a frame is a
+point of the strict kernel, which is pro-represented by a power series ring in $`n^2` variables, the
+normalisation is the functor-level source of the $`n^2(|T| - 1)` extra framing variables of a ring
+framed at a nonempty $`T` over the ring framed at a single index.
 
 ## Main definitions
 
-* `TauCeti.Deformation.FramedLift ρbar T A`: the `T`-framed lifts of `ρbar` to `A`, with the action
-  of the strict kernel `Γ̂ₙ(A)` by `β • (ρ, α) = (βρβ⁻¹, βα)`.
-* `TauCeti.Deformation.FramedLift.map f`: pushforward of framed lifts along a morphism `f` of `C_Λ`.
-* `TauCeti.Deformation.framedLiftFunctor Λ ρbar T`: the functor `C_Λ ⥤ Type` of `T`-framed lifts.
-* `TauCeti.Deformation.FramedStrictClass ρbar T A`: the `T`-framed deformations, the orbits of the
-  strict kernel on `T`-framed lifts.
-* `TauCeti.Deformation.framedStrictClassFunctor Λ ρbar T`: the functor of `T`-framed deformations.
-* `TauCeti.Deformation.FramedStrictClass.forgetFraming`: the map to strict classes forgetting the
-  frames.
-* `TauCeti.Deformation.comapFrame Λ ρbar e`: for `e : T' → T`, the natural transformation keeping
-  only the frames indexed by the image of `e`.
-* `TauCeti.Deformation.framedStrictClassFunctorIso Λ ρbar t₀`: the natural isomorphism from
-  `T`-framed deformations to `T ∖ {t₀}`-framed lifts normalising the frame at `t₀`.
+* {forward}`TauCeti.Deformation.FramedLift` applied to ρbar, $`T` and $`A`: the $`T`-framed lifts of
+  $`\bar{\rho}` to $`A`, with the action of the strict kernel $`\hat{\Gamma}_n(A)` by
+  $`\beta \cdot (\rho, \alpha) = (\beta\rho\beta^{-1}, \beta\alpha)`.
+* {forward}`TauCeti.Deformation.FramedLift.map` of $`f`: pushforward of framed lifts along a
+  morphism $`f` of $`C_{\Lambda}`.
+* {forward}`TauCeti.Deformation.framedLiftFunctor` applied to Λ, ρbar and $`T`: the functor
+  $`C_{\Lambda} \to \mathrm{Type}` of $`T`-framed lifts.
+* {forward}`TauCeti.Deformation.FramedStrictClass` applied to ρbar, $`T` and $`A`: the $`T`-framed
+  deformations, the orbits of the strict kernel on $`T`-framed lifts.
+* {forward}`TauCeti.Deformation.framedStrictClassFunctor` applied to Λ, ρbar and $`T`: the functor
+  of $`T`-framed deformations.
+* {forward}`TauCeti.Deformation.FramedStrictClass.forgetFraming`: the map to strict classes
+  forgetting the frames.
+* {forward}`TauCeti.Deformation.comapFrame` applied to Λ, ρbar and $`e`: for $`e : T' \to T`, the
+  natural transformation keeping only the frames indexed by the image of $`e`.
+* {forward}`TauCeti.Deformation.framedStrictClassFunctorIso` applied to Λ, ρbar and $`t_0`: the
+  natural isomorphism from $`T`-framed deformations to $`T \setminus \{t_0\}`-framed lifts
+  normalising the frame at $`t_0`.
 
 ## Main results
 
-* `TauCeti.Deformation.FramedStrictClass.mk_eq_mk_iff`: two framed lifts define the same framed
-  deformation exactly when they are related by an element of the strict kernel.
-* `TauCeti.Deformation.FramedStrictClass.forgetFraming_surjective`: every strict class carries a
-  framing.
-* `TauCeti.Deformation.FramedStrictClass.forgetFramingEquivOfIsEmpty`: with no frames, framed
-  deformations are strict classes.
-* `TauCeti.Deformation.FramedStrictClass.equivLiftOfUnique`: with one frame, framed deformations are
-  lifts.
-* `TauCeti.Deformation.FramedStrictClass.nonempty_residue_iff` and the `Subsingleton` instance:
-  over the residue field there is exactly one framed deformation when `ρbar` is continuous for the
-  discrete topology on `k`.
+* {forward}`TauCeti.Deformation.FramedStrictClass.mk_eq_mk_iff`: two framed lifts define the same
+  framed deformation exactly when they are related by an element of the strict kernel.
+* {forward}`TauCeti.Deformation.FramedStrictClass.forgetFraming_surjective`: every strict class
+  carries a framing.
+* {forward}`TauCeti.Deformation.FramedStrictClass.forgetFramingEquivOfIsEmpty`: with no frames,
+  framed deformations are strict classes.
+* {forward}`TauCeti.Deformation.FramedStrictClass.equivLiftOfUnique`: with one frame, framed
+  deformations are lifts.
+* {forward}`TauCeti.Deformation.FramedStrictClass.nonempty_residue_iff` and the {name}`Subsingleton`
+  instance: over the residue field there is exactly one framed deformation when $`\bar{\rho}` is
+  continuous for the discrete topology on $`k`.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §§3.20–3.21 and
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §§3.20–3.21 and
   Exercise 3.9.
-* M. Kisin, *Lectures on deformations of Galois representations*, Lecture 1, Remark (1.2.2),
+* M. Kisin, _Lectures on deformations of Galois representations_, Lecture 1, Remark (1.2.2),
   https://people.math.harvard.edu/~kisin/notes/notes.pdf.
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (II)*, Invent. Math. 178 (2009),
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (II)_, Invent. Math. 178 (2009),
   §4.1.
 -/
 
@@ -88,8 +102,9 @@ open ArtinLocalAlg
 variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
   {n : Type x} [Fintype n] [DecidableEq n] {G : Type w} [Monoid G] [TopologicalSpace G]
 
-/-- A *`T`-framed lift* of the residual representation `ρbar` to an object `A` of `C_Λ`: a lift of
-`ρbar` to `A` together with a frame in the strict kernel `Γ̂ₙ(A)` for each index `t ∈ T`. -/
+/-- A _{lean}`T`-framed lift_ of the residual representation {lean}`ρbar` to an object {lean}`A` of
+$`C_{\Lambda}`: a lift of {lean}`ρbar` to {lean}`A` together with a frame in the strict kernel
+$`\hat{\Gamma}_n(A)` for each index $`t \in T`. -/
 @[ext]
 structure FramedLift (ρbar : G →* GL n k) (T : Type y) (A : ArtinLocalAlg Λ k) where
   /-- The underlying lift. -/
@@ -104,7 +119,7 @@ variable {ρbar : G →* GL n k} {T T' T'' : Type y} {A B C : ArtinLocalAlg Λ k
 section Conjugation
 
 /-- The strict kernel acts on framed lifts by conjugating the lift and translating the frames:
-`β • (ρ, α) = (βρβ⁻¹, βα)`. -/
+$`\beta \cdot (\rho, \alpha) = (\beta\rho\beta^{-1}, \beta\alpha)`. -/
 instance : SMul (A.strictKernel n) (FramedLift ρbar T A) where
   smul b x := ⟨b • x.toLift, fun t ↦ b * x.frame t⟩
 
@@ -126,8 +141,8 @@ end Conjugation
 
 section Map
 
-/-- The pushforward of a framed lift along a morphism `f : A ⟶ B` of `C_Λ`: the lift and each
-frame are pushed forward entrywise. -/
+/-- The pushforward of a framed lift along a morphism $`f : A \longrightarrow B` of $`C_{\Lambda}`:
+the lift and each frame are pushed forward entrywise. -/
 def map (f : A ⟶ B) (x : FramedLift ρbar T A) : FramedLift ρbar T B :=
   ⟨Lift.map f x.toLift, fun t ↦ strictKernelMap n f (x.frame t)⟩
 
@@ -160,8 +175,8 @@ end Map
 
 section ComapFrame
 
-/-- Reindexing the frames along `e : T' → T`: the framed lift keeps the frames at the indices
-`e t'`. For an inclusion `T' ⊆ T` this forgets the frames outside `T'`. -/
+/-- Reindexing the frames along $`e : T' \to T`: the framed lift keeps the frames at the indices
+$`e(t')`. For an inclusion $`T' \subseteq T` this forgets the frames outside {lean}`T'`. -/
 def comapFrame (e : T' → T) (x : FramedLift ρbar T A) : FramedLift ρbar T' A :=
   ⟨x.toLift, x.frame ∘ e⟩
 
@@ -197,8 +212,8 @@ section Normalize
 
 variable (t₀ : T)
 
-/-- The normalisation of a framed lift at `t₀`: translating by the inverse of its frame at `t₀`
-makes that frame `1`; the normalisation records the lift and the remaining frames. -/
+/-- The normalisation of a framed lift at {lean}`t₀`: translating by the inverse of its frame at
+{lean}`t₀` makes that frame $`1`; the normalisation records the lift and the remaining frames. -/
 def normalize (x : FramedLift ρbar T A) : FramedLift ρbar {t // t ≠ t₀} A :=
   ((x.frame t₀)⁻¹ • x).comapFrame Subtype.val
 
@@ -212,7 +227,7 @@ theorem frame_normalize (x : FramedLift ρbar T A) (t : {t // t ≠ t₀}) :
     (normalize t₀ x).frame t = (x.frame t₀)⁻¹ * x.frame t :=
   (rfl)
 
-/-- The normalisation at `t₀` is invariant under the action of the strict kernel. -/
+/-- The normalisation at {lean}`t₀` is invariant under the action of the strict kernel. -/
 @[simp]
 theorem normalize_smul (b : A.strictKernel n) (x : FramedLift ρbar T A) :
     normalize t₀ (b • x) = normalize t₀ x := by
@@ -224,7 +239,8 @@ theorem normalize_map (f : A ⟶ B) (x : FramedLift ρbar T A) :
 
 variable [DecidableEq T]
 
-/-- The framed lift with frame `1` at `t₀` and the frames of `y` at the other indices. -/
+/-- The framed lift with frame $`1` at {lean}`t₀` and the frames of {lean}`y` at the other indices.
+-/
 def insertFrame (y : FramedLift ρbar {t // t ≠ t₀} A) : FramedLift ρbar T A :=
   ⟨y.toLift, fun t ↦ if h : t = t₀ then 1 else y.frame ⟨t, h⟩⟩
 
@@ -247,7 +263,7 @@ theorem comapFrame_insertFrame (y : FramedLift ρbar {t // t ≠ t₀} A) :
     (insertFrame t₀ y).comapFrame Subtype.val = y :=
   FramedLift.ext rfl (funext fun t ↦ frame_insertFrame_of_ne t₀ y t.property)
 
-/-- A framed lift whose frame at `t₀` is `1` is recovered from its other frames. -/
+/-- A framed lift whose frame at {lean}`t₀` is $`1` is recovered from its other frames. -/
 theorem insertFrame_comapFrame {x : FramedLift ρbar T A} (hx : x.frame t₀ = 1) :
     insertFrame t₀ (x.comapFrame Subtype.val) = x :=
   FramedLift.ext rfl <| funext fun t ↦ by
@@ -278,12 +294,12 @@ end Normalize
 section Residue
 
 /-- Over the residue field there is at most one framed lift: the lift is the residual
-representation and every frame is `1`. -/
+representation and every frame is $`1`. -/
 instance : Subsingleton (FramedLift ρbar T (residue Λ k)) where
   allEq _ _ := FramedLift.ext (Subsingleton.elim _ _) (Subsingleton.elim _ _)
 
-/-- The residual representation has a framed lift to `k` exactly when it is continuous for the
-discrete topology on `k`. -/
+/-- The residual representation has a framed lift to {lean}`k` exactly when it is continuous for the
+discrete topology on {lean}`k`. -/
 theorem nonempty_residue_iff :
     Nonempty (FramedLift ρbar T (residue Λ k)) ↔ IsLocallyConstant ρbar :=
   ⟨fun ⟨x⟩ ↦ x.toLift.isLocallyConstant_residual,
@@ -313,7 +329,8 @@ end FramedLift
 variable (ρbar : G →* GL n k)
 
 variable (Λ) in
-/-- The functor `C_Λ ⥤ Type` of `T`-framed lifts of `ρbar`, with pushforward of framed lifts. -/
+/-- The functor $`C_{\Lambda} \to \mathrm{Type}` of {lean}`T`-framed lifts of {lean}`ρbar`, with
+pushforward of framed lifts. -/
 -- Exposed so that `(framedLiftFunctor Λ ρbar T).obj A` unfolds to `FramedLift ρbar T A` in
 -- statements.
 @[expose] def framedLiftFunctor (T : Type y) : ArtinLocalAlg Λ k ⥤ Type (max w v x y) where
@@ -338,8 +355,9 @@ theorem framedLiftFunctor_map_apply (T : Type y) {A B : ArtinLocalAlg Λ k} (f :
     (x : FramedLift ρbar T A) : (framedLiftFunctor Λ ρbar T).map f x = FramedLift.map f x :=
   (rfl)
 
-/-- The *`T`-framed deformations* of `ρbar` over `A`: `T`-framed lifts up to the action
-`β • (ρ, α) = (βρβ⁻¹, βα)` of the strict kernel `Γ̂ₙ(A)`. -/
+/-- The _{lean}`T`-framed deformations_ of {lean}`ρbar` over {lean}`A`: {lean}`T`-framed lifts up to
+the action $`\beta \cdot (\rho, \alpha) = (\beta\rho\beta^{-1}, \beta\alpha)` of the strict kernel
+$`\hat{\Gamma}_n(A)`. -/
 -- Exposed as a quotient type: code generation needs its representation in other modules.
 @[expose] def FramedStrictClass (T : Type y) (A : ArtinLocalAlg Λ k) : Type (max w v x y) :=
   MulAction.orbitRel.Quotient (A.strictKernel n) (FramedLift ρbar T A)
@@ -393,7 +411,8 @@ theorem lift_unique {β : Sort*} (f : FramedLift ρbar T A → β)
     obtain ⟨x, rfl⟩ := mk_surjective c
     exact hg x
 
-/-- The pushforward of framed deformations along a morphism `f : A ⟶ B` of `C_Λ`. -/
+/-- The pushforward of framed deformations along a morphism $`f : A \longrightarrow B` of
+$`C_{\Lambda}`. -/
 def map (f : A ⟶ B) : FramedStrictClass ρbar T A → FramedStrictClass ρbar T B :=
   lift (fun x ↦ mk (FramedLift.map f x)) fun b x ↦ by rw [FramedLift.map_smul, mk_smul]
 
@@ -432,7 +451,7 @@ theorem forgetFraming_map (f : A ⟶ B) (c : FramedStrictClass ρbar T A) :
   rw [map_mk, forgetFraming_mk, forgetFraming_mk, StrictClass.map_mk, FramedLift.toLift_map]
 
 /-- Every strict class is the underlying class of a framed deformation, for instance with every
-frame `1`. -/
+frame $`1`. -/
 theorem forgetFraming_surjective :
     Function.Surjective (forgetFraming : FramedStrictClass ρbar T A → StrictClass ρbar A) := by
   intro c
@@ -440,7 +459,7 @@ theorem forgetFraming_surjective :
   exact ⟨mk ⟨ρ, fun _ ↦ 1⟩, rfl⟩
 
 /-- With no frames, framed deformations are strict classes of lifts: the inverse sends the class
-of a lift `ρ` to the class of `ρ` with the empty framing. -/
+of a lift $`\rho` to the class of $`\rho` with the empty framing. -/
 def forgetFramingEquivOfIsEmpty [IsEmpty T] :
     FramedStrictClass ρbar T A ≃ StrictClass ρbar A where
   toFun := forgetFraming
@@ -475,7 +494,7 @@ end ForgetFraming
 
 section ComapFrame
 
-/-- Reindexing the frames of framed deformations along `e : T' → T`. -/
+/-- Reindexing the frames of framed deformations along $`e : T' \to T`. -/
 def comapFrame (e : T' → T) : FramedStrictClass ρbar T A → FramedStrictClass ρbar T' A :=
   lift (fun x ↦ mk (x.comapFrame e)) fun b x ↦ by rw [FramedLift.comapFrame_smul, mk_smul]
 
@@ -512,9 +531,9 @@ section Normalize
 
 variable [DecidableEq T] (t₀ : T)
 
-/-- Normalising the frame at `t₀`: a `T`-framed deformation is the same as a
-`T ∖ {t₀}`-framed lift. The inverse sends a framed lift to the class obtained by inserting the
-frame `1` at `t₀`. -/
+/-- Normalising the frame at {lean}`t₀`: a {lean}`T`-framed deformation is the same as a
+$`T \setminus \{t_0\}`-framed lift. The inverse sends a framed lift to the class obtained by
+inserting the frame $`1` at {lean}`t₀`. -/
 def normalizeEquiv : FramedStrictClass ρbar T A ≃ FramedLift ρbar {t // t ≠ t₀} A where
   toFun := lift (FramedLift.normalize t₀) fun b x ↦ FramedLift.normalize_smul t₀ b x
   invFun y := mk (FramedLift.insertFrame t₀ y)
@@ -539,8 +558,8 @@ theorem normalizeEquiv_map (f : A ⟶ B) (c : FramedStrictClass ρbar T A) :
   obtain ⟨x, rfl⟩ := mk_surjective c
   exact FramedLift.normalize_map t₀ f x
 
-/-- With a single frame, framed deformations are lifts: normalising the frame to `1` picks out
-the unique representative `(α⁻¹ρα, 1)` of the class of `(ρ, α)`. -/
+/-- With a single frame, framed deformations are lifts: normalising the frame to $`1` picks out
+the unique representative $`(\alpha^{-1}\rho\alpha, 1)` of the class of $`(\rho, \alpha)`. -/
 def equivLiftOfUnique [Unique T] : FramedStrictClass ρbar T A ≃ Lift ρbar A :=
   have : IsEmpty {t : T // t ≠ default} := ⟨fun t ↦ t.property (Unique.eq_default t.val)⟩
   (normalizeEquiv default).trans FramedLift.equivLiftOfIsEmpty
@@ -564,8 +583,8 @@ section Residue
 instance : Subsingleton (FramedStrictClass ρbar T (residue Λ k)) :=
   Quotient.instSubsingletonQuotient _
 
-/-- There is a framed deformation over the residue field exactly when `ρbar` is continuous for the
-discrete topology on `k`. -/
+/-- There is a framed deformation over the residue field exactly when {lean}`ρbar` is continuous for
+the discrete topology on {lean}`k`. -/
 theorem nonempty_residue_iff :
     Nonempty (FramedStrictClass ρbar T (residue Λ k)) ↔ IsLocallyConstant ρbar :=
   ⟨fun ⟨c⟩ ↦ FramedLift.nonempty_residue_iff.mp (mk_surjective c).nonempty,
@@ -576,8 +595,8 @@ end Residue
 end FramedStrictClass
 
 variable (Λ) in
-/-- The functor `C_Λ ⥤ Type` of `T`-framed deformations of `ρbar`, with pushforward of framed
-deformations. -/
+/-- The functor $`C_{\Lambda} \to \mathrm{Type}` of {lean}`T`-framed deformations of {lean}`ρbar`,
+with pushforward of framed deformations. -/
 -- Exposed so that `(framedStrictClassFunctor Λ ρbar T).obj A` unfolds to
 -- `FramedStrictClass ρbar T A` in statements.
 @[expose] def framedStrictClassFunctor (T : Type y) : ArtinLocalAlg Λ k ⥤ Type (max w v x y) where
@@ -616,8 +635,8 @@ theorem toFramedStrictClass_app_apply (T : Type y) (A : ArtinLocalAlg Λ k)
   (rfl)
 
 variable (Λ) in
-/-- Reindexing frames along `e : T' → T` as a natural transformation of framed deformation
-functors. For an inclusion `T' ⊆ T` it forgets the frames outside `T'`. -/
+/-- Reindexing frames along $`e : T' \to T` as a natural transformation of framed deformation
+functors. For an inclusion $`T' \subseteq T` it forgets the frames outside {lean}`T'`. -/
 def comapFrame {T T' : Type y} (e : T' → T) :
     framedStrictClassFunctor Λ ρbar T ⟶ framedStrictClassFunctor Λ ρbar T' where
   app A := TypeCat.ofHom (FramedStrictClass.comapFrame e)
@@ -633,8 +652,8 @@ theorem comapFrame_app_apply {T T' : Type y} (e : T' → T) (A : ArtinLocalAlg �
   (rfl)
 
 variable (Λ) in
-/-- Normalising the frame at `t₀ ∈ T`: the functor of `T`-framed deformations is isomorphic to the
-functor of `T ∖ {t₀}`-framed lifts. -/
+/-- Normalising the frame at $`t_0 \in T`: the functor of {lean}`T`-framed deformations is
+isomorphic to the functor of $`T \setminus \{t_0\}`-framed lifts. -/
 def framedStrictClassFunctorIso {T : Type y} [DecidableEq T] (t₀ : T) :
     framedStrictClassFunctor Λ ρbar T ≅ framedLiftFunctor Λ ρbar {t // t ≠ t₀} :=
   NatIso.ofComponents (fun _ ↦ (FramedStrictClass.normalizeEquiv t₀).toIso) fun f ↦ by

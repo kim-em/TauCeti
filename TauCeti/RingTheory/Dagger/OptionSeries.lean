@@ -7,30 +7,37 @@ module
 
 public import TauCeti.RingTheory.Dagger.GaussNorm
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating a variable in overconvergent power series
 
-Separating `Y = X none` in an overconvergent series in `Option σ` gives a formal univariate
-series whose coefficients are overconvergent in `σ`. The map `washnitzerAlgebra.optionSeries`
-is injective and agrees with `MvPowerSeries.optionEquivLeft` on underlying formal series.
-It provides the coefficient ring for polynomial remainders in overconvergent Weierstrass
-division. Conversely, `washnitzerAlgebra.optionC` views an overconvergent series in `σ` as one in
-`Option σ` that is constant in `Y`; along it, `washnitzerAlgebra.polynomialToOption` evaluates
-polynomials over the coefficient ring at `Y`. No claim is made that an arbitrary series of
-overconvergent coefficients is itself overconvergent: the coefficients must satisfy a common
-radius bound. The split polyradius `MvPowerSeries.splitRadius r ρ`, with radius `r` in `Y` and
-`ρ` elsewhere, is the unequal-radius setting in which overconvergent preparation and division
-are carried out. By `MvPowerSeries.isRestricted_of_map_subtype_eq_optionEquivLeft`, separating `Y`
-in a series restricted at `r` gives a series in `Y` restricted at `r` over the series restricted
-at `ρ ≤ r`.
+Separating $`Y = X(\operatorname{none})` in an overconvergent series in {forward_lean}`Option σ`
+gives a formal univariate series whose coefficients are overconvergent in $`\sigma`. The map
+{forward (full := TauCeti.Dagger.washnitzerAlgebra.optionSeries)}`washnitzerAlgebra.optionSeries` is
+injective and agrees with {name}`MvPowerSeries.optionEquivLeft` on underlying formal series. It
+provides the coefficient ring for polynomial remainders in overconvergent Weierstrass division.
+Conversely, {forward (full := TauCeti.Dagger.washnitzerAlgebra.optionC)}`washnitzerAlgebra.optionC`
+views an overconvergent series in $`\sigma` as one in {forward_lean}`Option σ` that is constant in
+$`Y`; along it,
+{forward (full := TauCeti.Dagger.washnitzerAlgebra.polynomialToOption)}`washnitzerAlgebra.polynomialToOption`
+evaluates polynomials over the coefficient ring at $`Y`. No claim is made that an arbitrary series
+of overconvergent coefficients is itself overconvergent: the coefficients must satisfy a common
+radius bound. The split polyradius {forward_lean}`MvPowerSeries.splitRadius r ρ`, with radius $`r`
+in $`Y` and $`\rho` elsewhere, is the unequal-radius setting in which overconvergent preparation and
+division are carried out. By {name}`MvPowerSeries.isRestricted_of_map_subtype_eq_optionEquivLeft`,
+separating $`Y` in a series restricted at $`r` gives a series in $`Y` restricted at $`r` over the
+series restricted at $`\rho \le r`.
 
-The Gauss norm of a series in `Option σ` is the unit-radius Gauss norm of its separated series over
-the Tate algebra, so `optionC` preserves Gauss norms.
+The Gauss norm of a series in {forward_lean}`Option σ` is the unit-radius Gauss norm of its
+separated series over the Tate algebra, so
+{forward (full := TauCeti.Dagger.washnitzerAlgebra.optionC)}`optionC` preserves Gauss norms.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.3.
 -/
 
@@ -50,8 +57,8 @@ theorem coeff_optionEquivLeft_mem_washnitzerAlgebra {f : MvPowerSeries (Option �
   exact mem_washnitzerAlgebra.mpr
     ⟨ρ, hρ, isRestricted_coeff_optionEquivLeft (zero_lt_one.trans hρ) hf m⟩
 
-/-- An overconvergent series in `σ`, viewed as a series in `Option σ` constant in the separated
-variable `Y = X none`, is overconvergent. -/
+/-- An overconvergent series in {lean}`σ`, viewed as a series in {lean}`Option σ` constant in the
+separated variable $`Y = X(\operatorname{none})`, is overconvergent. -/
 theorem optionEquivLeft_symm_C_mem_washnitzerAlgebra {f : MvPowerSeries σ R}
     (hf : f ∈ washnitzerAlgebra σ R) :
     (optionEquivLeft σ R).symm (PowerSeries.C f) ∈ washnitzerAlgebra (Option σ) R := by
@@ -72,7 +79,8 @@ theorem map_val_injective : Function.Injective
       washnitzerAlgebra σ R →+* MvPowerSeries σ R)) :=
   PowerSeries.map_injective _ Subtype.val_injective
 
-/-- The coefficientwise separation of `Y = X none` underlying `optionSeries`. -/
+/-- The coefficientwise separation of $`Y = X(\operatorname{none})` underlying
+{forward}`optionSeries`. -/
 private noncomputable def optionSeriesFun (f : washnitzerAlgebra (Option σ) R) :
     PowerSeries (washnitzerAlgebra σ R) :=
   PowerSeries.mk fun m ↦ ⟨_, coeff_optionEquivLeft_mem_washnitzerAlgebra f.property m⟩
@@ -90,7 +98,8 @@ private theorem map_val_optionSeriesFun (f : washnitzerAlgebra (Option σ) R) :
   rw [PowerSeries.coeff_map]
   exact coe_coeff_optionSeriesFun f m
 
-/-- Separate `Y = X none`, retaining overconvergent coefficients in the other variables. -/
+/-- Separate $`Y = X(\operatorname{none})`, retaining overconvergent coefficients in the other
+variables. -/
 noncomputable def optionSeries :
     washnitzerAlgebra (Option σ) R →ₐ[R] PowerSeries (washnitzerAlgebra σ R) where
   toFun := optionSeriesFun
@@ -144,8 +153,8 @@ theorem optionSeries_X_some (i : σ) :
   rw [map_val_optionSeries, coe_X, optionEquivLeft_X_some, PowerSeries.map_C]
   exact congrArg PowerSeries.C (coe_X i).symm
 
-/-- An overconvergent series in `σ` as an overconvergent series in `Option σ`, constant in the
-separated variable `Y = X none`. -/
+/-- An overconvergent series in {lean}`σ` as an overconvergent series in {lean}`Option σ`, constant
+in the separated variable $`Y = X(\operatorname{none})`. -/
 noncomputable def optionC : washnitzerAlgebra σ R →ₐ[R] washnitzerAlgebra (Option σ) R :=
   (((optionEquivLeft σ R).symm : PowerSeries (MvPowerSeries σ R) →ₐ[R]
       MvPowerSeries (Option σ) R).comp
@@ -154,26 +163,26 @@ noncomputable def optionC : washnitzerAlgebra σ R →ₐ[R] washnitzerAlgebra (
     simpa [PowerSeries.algebraMap_apply] using
       optionEquivLeft_symm_C_mem_washnitzerAlgebra f.property
 
-/-- The series underlying `optionC f` is `f`, constant in the separated variable. -/
+/-- The series underlying {lean}`optionC f` is {lean}`f`, constant in the separated variable. -/
 @[simp]
 theorem coe_optionC (f : washnitzerAlgebra σ R) :
     (optionC f : MvPowerSeries (Option σ) R) =
       (optionEquivLeft σ R).symm (PowerSeries.C (f : MvPowerSeries σ R)) := by
   simp [optionC]
 
-/-- Separating `Y` from `optionC f` gives the constant univariate series `f`. -/
+/-- Separating $`Y` from {lean}`optionC f` gives the constant univariate series {lean}`f`. -/
 @[simp]
 theorem optionSeries_optionC (f : washnitzerAlgebra σ R) :
     optionSeries (optionC f) = PowerSeries.C f := by
   apply map_val_injective
   simp
 
-/-- `optionC` sends the variable `Xᵢ` to the variable `X (some i)`. -/
+/-- {name}`optionC` sends the variable $`X_i` to the variable $`X(\operatorname{some}(i))`. -/
 @[simp]
 theorem optionC_X (i : σ) : optionC (X σ R i) = X (Option σ) R (some i) :=
   optionSeries_injective (by simp)
 
-/-- On polynomials, `optionC` is renaming the variables along `some`. -/
+/-- On polynomials, {name}`optionC` is renaming the variables along {name}`some`. -/
 @[simp]
 theorem optionC_ofMvPolynomial (p : MvPolynomial σ R) :
     optionC (ofMvPolynomial σ R p) = ofMvPolynomial (Option σ) R (MvPolynomial.rename some p) := by
@@ -182,29 +191,30 @@ theorem optionC_ofMvPolynomial (p : MvPolynomial σ R) :
     MvPolynomial.algHom_ext fun i ↦ by simp
   exact AlgHom.congr_fun h p
 
-/-- `optionC` is injective. -/
+/-- {name}`optionC` is injective. -/
 theorem optionC_injective : Function.Injective (optionC (σ := σ) (R := R)) := fun f g h ↦
   PowerSeries.C_injective (by simpa using congrArg optionSeries h)
 
-/-- Evaluation of polynomials over `R⟨X⟩†` at the separated variable `Y = X none`, as a ring map
-`R⟨X⟩†[Y] → R⟨X, Y⟩†`. -/
+/-- Evaluation of polynomials over $`R\langle X\rangle^\dagger` at the separated variable
+$`Y = X(\operatorname{none})`, as a ring map
+$`R\langle X\rangle^\dagger[Y] \to R\langle X, Y\rangle^\dagger`. -/
 noncomputable def polynomialToOption :
     Polynomial (washnitzerAlgebra σ R) →+* washnitzerAlgebra (Option σ) R :=
   Polynomial.eval₂RingHom (optionC (σ := σ) (R := R) : _ →+* _) (X (Option σ) R none)
 
-/-- Constant polynomials evaluate to series constant in `Y`. -/
+/-- Constant polynomials evaluate to series constant in $`Y`. -/
 @[simp]
 theorem polynomialToOption_C (a : washnitzerAlgebra σ R) :
     polynomialToOption (Polynomial.C a) = optionC a :=
   Polynomial.eval₂_C _ _
 
-/-- The variable of the polynomial ring evaluates to `Y = X none`. -/
+/-- The variable of the polynomial ring evaluates to $`Y = X(\operatorname{none})`. -/
 @[simp]
 theorem polynomialToOption_X :
     polynomialToOption (Polynomial.X : Polynomial (washnitzerAlgebra σ R)) = X (Option σ) R none :=
   Polynomial.eval₂_X _ _
 
-/-- Separating `Y` from the evaluation of a polynomial at `Y` recovers the polynomial. -/
+/-- Separating $`Y` from the evaluation of a polynomial at $`Y` recovers the polynomial. -/
 @[simp]
 theorem optionSeries_polynomialToOption (p : Polynomial (washnitzerAlgebra σ R)) :
     optionSeries (polynomialToOption p) = (p : PowerSeries (washnitzerAlgebra σ R)) := by
@@ -213,7 +223,7 @@ theorem optionSeries_polynomialToOption (p : Polynomial (washnitzerAlgebra σ R)
     Polynomial.ringHom_ext (fun a ↦ by simp) (by simp)
   exact RingHom.congr_fun h p
 
-/-- Evaluation at `Y` is injective: a polynomial is recovered by separating `Y` again. -/
+/-- Evaluation at $`Y` is injective: a polynomial is recovered by separating $`Y` again. -/
 theorem polynomialToOption_injective :
     Function.Injective (polynomialToOption (σ := σ) (R := R)) := fun p q h ↦
   Polynomial.coe_injective _ (by simpa using congrArg optionSeries h)
@@ -232,8 +242,8 @@ theorem map_toTate_optionSeries (f : washnitzerAlgebra (Option σ) R) :
     coe_toTate]
   exact (coe_toTate _).trans (coe_coeff_optionSeries f m)
 
-/-- In the unit-radius Tate algebra, the evaluation of `p` at `Y` is `p` with coefficients mapped
-along `toTate`. -/
+/-- In the unit-radius Tate algebra, the evaluation of {lean}`p` at $`Y` is {lean}`p` with
+coefficients mapped along {name}`toTate`. -/
 @[simp]
 theorem restrictedOptionEquiv_toTate_polynomialToOption
     (p : Polynomial (washnitzerAlgebra σ R)) :
@@ -245,15 +255,16 @@ theorem restrictedOptionEquiv_toTate_polynomialToOption
   ext m : 1
   simp [Polynomial.coeff_coe]
 
-/-- The Gauss norm of a series in `R⟨X, Y⟩†` is the Gauss norm at unit radius of its separated
-series in `Y`, with coefficients in the Tate algebra in the variables `X`. -/
+/-- The Gauss norm of a series in $`R\langle X, Y\rangle^\dagger` is the Gauss norm at unit radius
+of its separated series in $`Y`, with coefficients in the Tate algebra in the variables {name}`X`.
+-/
 theorem norm_eq_gaussNorm_map_optionSeries (f : washnitzerAlgebra (Option σ) R) :
     ‖f‖ = (PowerSeries.map (toTate σ R : washnitzerAlgebra σ R →+*
       IsRestricted.subring (R := R) (fun _ : σ ↦ (1 : ℝ))) (optionSeries f)).gaussNorm norm 1 := by
   rw [map_toTate_optionSeries, ← TauCeti.PowerSeries.norm_eq_gaussNorm,
     norm_restrictedOptionEquiv, norm_toTate]
 
-/-- Adjoining the variable `Y` preserves Gauss norms. -/
+/-- Adjoining the variable $`Y` preserves Gauss norms. -/
 @[simp]
 theorem norm_optionC (f : washnitzerAlgebra σ R) : ‖optionC f‖ = ‖f‖ := by
   rw [norm_eq_gaussNorm_map_optionSeries, optionSeries_optionC, PowerSeries.map_C,

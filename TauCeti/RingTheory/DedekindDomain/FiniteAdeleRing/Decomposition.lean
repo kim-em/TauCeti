@@ -8,53 +8,69 @@ module
 public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Away.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite adele ring split along a finite set of places
 
-Let `R` be a Dedekind domain with fraction field `K` and let `S` be a set of height one primes of
-`R`. The finite adele ring away from `S`, `𝔸_{K,f}^S`, is the restricted product of the
-completions `K_v` with respect to the local integers `𝒪_v` over the primes `v ∉ S`. It is a
-topological `K`-algebra, and forgetting the coordinates at `S` is a continuous `K`-algebra map
-`𝔸_{K,f} → 𝔸_{K,f}^S`.
+Let $`R` be a Dedekind domain with fraction field $`K` and let $`S` be a set of height one primes of
+$`R`. The finite adele ring away from $`S`, $`\mathbb{A}_{K,f}^S`, is the restricted product of the
+completions $`K_v` with respect to the local integers $`\mathcal{O}_v` over the primes
+$`v \notin S`. It is a topological $`K`-algebra, and forgetting the coordinates at $`S` is a
+continuous $`K`-algebra map $`\mathbb{A}_{K,f} \to \mathbb{A}_{K,f}^S`.
 
-For a finite set `S`, the finite adele ring is the product of the completions at `S` and the
-finite adele ring away from `S`:
-`𝔸_{K,f} ≃ (∏_{v ∈ S} K_v) × 𝔸_{K,f}^S`, an isomorphism of topological `K`-algebras that is
-coordinatewise the identity. It is the additive away decomposition `TauCeti.addAwayDecomposition`
-of the restricted product, which is multiplicative and `K`-linear because it does not change any
-coordinate, and whose inverse is continuous because the local integers are open.
+For a finite set $`S`, the finite adele ring is the product of the completions at $`S` and the
+finite adele ring away from $`S`:
+$`\mathbb{A}_{K,f} \simeq (\prod_{v \in S} K_v) \times \mathbb{A}_{K,f}^S`, an isomorphism of
+topological $`K`-algebras that is coordinatewise the identity. It is the additive away decomposition
+{name}`TauCeti.addAwayDecomposition` of the restricted product, which is multiplicative and
+$`K`-linear because it does not change any coordinate, and whose inverse is continuous because the
+local integers are open.
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.Away R K S`: the finite adele ring away from `S`.
-* `IsDedekindDomain.FiniteAdeleRing.restrictAway K S`: the continuous `K`-algebra map
-  `𝔸_{K,f} → 𝔸_{K,f}^S` forgetting the coordinates at `S`.
-* `IsDedekindDomain.FiniteAdeleRing.Away.integers`: the open subring integral at every place
-  outside `S`.
-* `IsDedekindDomain.FiniteAdeleRing.awayEquiv R K hS`: the isomorphism of topological
-  `K`-algebras `𝔸_{K,f} ≃ (∏_{v ∈ S} K_v) × 𝔸_{K,f}^S` for a finite set `S`.
-* `IsDedekindDomain.FiniteAdeleRing.extendByZero hS`: extension by zero `𝔸_{K,f}^S → 𝔸_{K,f}`,
-  the additive section `y ↦ (awayEquiv R K hS).symm (0, y)` of `restrictAway K S`.
-* `IsDedekindDomain.FiniteAdeleRing.piIntegers K S`: the integers `∏_{v ∈ S} 𝒪_v` of
-  `∏_{v ∈ S} K_v`.
-* `IsDedekindDomain.FiniteAdeleRing.restrictAt K S`: the restriction `𝔸_{K,f} → ∏_{v ∈ S} K_v`,
-  for any set `S`, and `IsDedekindDomain.FiniteAdeleRing.extendByZeroAt hS` its additive section
-  `y ↦ (awayEquiv R K hS).symm (y, 0)` for finite `S`.
-* `IsDedekindDomain.FiniteAdeleRing.extendByOneUnits hS`: the finite idele with given components
-  at the places of a finite set `S` and `1` elsewhere.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.Away` of $`R`, $`K` and $`S`: the finite adele ring
+  away from $`S`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.restrictAway` of $`K` and $`S`: the continuous
+  $`K`-algebra map $`\mathbb{A}_{K,f} \to \mathbb{A}_{K,f}^S` forgetting the coordinates at $`S`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.Away.integers`: the open subring integral at every
+  place outside $`S`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.awayEquiv` of $`R`, $`K` and the finiteness hypothesis
+  $`hS`: the isomorphism of topological $`K`-algebras
+  $`\mathbb{A}_{K,f} \simeq (\prod_{v \in S} K_v) \times \mathbb{A}_{K,f}^S` for a finite set $`S`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.extendByZero` of the finiteness hypothesis $`hS`:
+  extension by zero $`\mathbb{A}_{K,f}^S \to \mathbb{A}_{K,f}`, the additive section
+  $`y \mapsto \operatorname{awayEquiv}(R, K, hS)^{-1}(0, y)` of
+  {forward}`IsDedekindDomain.FiniteAdeleRing.restrictAway` of $`K` and $`S`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.piIntegers` of $`K` and $`S`: the integers
+  $`\prod_{v \in S} \mathcal{O}_v` of $`\prod_{v \in S} K_v`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.restrictAt` of $`K` and $`S`: the restriction
+  $`\mathbb{A}_{K,f} \to \prod_{v \in S} K_v`, for any set $`S`, and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.extendByZeroAt` of the finiteness hypothesis $`hS` its
+  additive section $`y \mapsto \operatorname{awayEquiv}(R, K, hS)^{-1}(y, 0)` for finite $`S`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.extendByOneUnits` of the finiteness hypothesis $`hS`:
+  the finite idele with given components at the places of a finite set $`S` and $`1` elsewhere.
 
 ## References
 
-`piIntegers`, `restrictAt` and `extendByZeroAt` play the roles of `New.evalPlaces` and
-`New.adeleOfLocal` behind `New.Exchange.SplitTameChar.readsAt` in
-`src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean); here they come from the decomposition
-`awayEquiv`.
+{forward (full := IsDedekindDomain.FiniteAdeleRing.piIntegers)}`piIntegers`,
+{forward (full := IsDedekindDomain.FiniteAdeleRing.restrictAt)}`restrictAt` and
+{forward (full := IsDedekindDomain.FiniteAdeleRing.extendByZeroAt)}`extendByZeroAt` play the roles
+of the source's evaluation-at-places map and the source's map building an adele from local
+components behind the source's lemma on reading off a split tame character at a place in
+[src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean][SplitTameCharacters] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean); here they come from the decomposition
+{forward (full := IsDedekindDomain.FiniteAdeleRing.awayEquiv)}`awayEquiv`.
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), §1.2, p. 7.
+
+[SplitTameCharacters]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -68,9 +84,9 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable (R : Type*) [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K]
   [IsFractionRing R K] (S : Set (HeightOneSpectrum R))
 
-/-- The finite adele ring away from a set `S` of finite places, `𝔸_{K,f}^S`: the restricted
-product of the completions `K_v` with respect to the local integers `𝒪_v` over the height one
-primes `v ∉ S`. No finiteness of `S` is needed to form it. -/
+/-- The finite adele ring away from a set {lean}`S` of finite places, $`\mathbb{A}_{K,f}^S`: the
+restricted product of the completions $`K_v` with respect to the local integers $`\mathcal{O}_v`
+over the height one primes $`v \notin S`. No finiteness of {lean}`S` is needed to form it. -/
 @[expose] def Away : Type _ :=
   Πʳ v : {v : HeightOneSpectrum R // v ∉ S},
     [v.val.adicCompletion K, v.val.adicCompletionIntegers K]
@@ -131,7 +147,7 @@ theorem mul_apply (a b : Away R K S) (v : {v : HeightOneSpectrum R // v ∉ S}) 
     (a * b) v = a v * b v :=
   (rfl)
 
-/-- The subring of finite adeles away from `S` integral at every place outside `S`. -/
+/-- The subring of finite adeles away from {lean}`S` integral at every place outside {lean}`S`. -/
 def integers : Subring (Away R K S) where
   carrier := {x | ∀ v : (Sᶜ : Set (HeightOneSpectrum R)), x v ∈ v.val.adicCompletionIntegers K}
   zero_mem' := fun _ ↦ by simp
@@ -145,15 +161,16 @@ def integers : Subring (Away R K S) where
     x ∈ integers ↔ ∀ v : (Sᶜ : Set (HeightOneSpectrum R)), x v ∈ v.val.adicCompletionIntegers K :=
   Iff.rfl
 
-/-- Integers in the away ring form an open subring for any omitted set `S`. -/
+/-- Integers in the away ring form an open subring for any omitted set {lean}`S`. -/
 theorem isOpen_integers :
     IsOpen (↑(integers : Subring (Away R K S)) : Set (Away R K S)) :=
   RestrictedProduct.isOpen_forall_mem (fun _ ↦ Valued.isOpen_valuationSubring _)
 
 end Away
 
-/-- Forgetting the coordinates at `S`, as a ring homomorphism. It is upgraded to the continuous
-`K`-algebra map `restrictAway` once `Away R K S` carries its `K`-algebra structure. -/
+/-- Forgetting the coordinates at {lean}`S`, as a ring homomorphism. It is upgraded to the
+continuous {lean}`K`-algebra map {forward}`restrictAway` once {lean}`Away R K S` carries its
+{lean}`K`-algebra structure. -/
 def restrictAwayRingHom : FiniteAdeleRing R K →+* Away R K S :=
   RestrictedProduct.mapAlongRingHom (fun v : HeightOneSpectrum R ↦ v.adicCompletion K)
     (fun v : {v : HeightOneSpectrum R // v ∉ S} ↦ v.val.adicCompletion K) Subtype.val
@@ -165,8 +182,8 @@ theorem restrictAwayRingHom_apply (x : FiniteAdeleRing R K)
     restrictAwayRingHom R K S x v = x v :=
   (rfl)
 
-/-- The finite adele ring away from `S` is a `K`-algebra through the diagonal embedding of `K`
-followed by forgetting the coordinates at `S`. -/
+/-- The finite adele ring away from {lean}`S` is a {lean}`K`-algebra through the diagonal embedding
+of {lean}`K` followed by forgetting the coordinates at {lean}`S`. -/
 instance Away.instAlgebra : Algebra K (Away R K S) :=
   ((restrictAwayRingHom R K S).comp (algebraMap K (FiniteAdeleRing R K))).toAlgebra
 
@@ -176,7 +193,8 @@ theorem Away.algebraMap_apply (x : K) (v : {v : HeightOneSpectrum R // v ∉ S})
   (rfl)
 
 variable {R} in
-/-- Forgetting the coordinates at `S`: the continuous `K`-algebra map `𝔸_{K,f} → 𝔸_{K,f}^S`. -/
+/-- Forgetting the coordinates at {lean}`S`: the continuous {lean}`K`-algebra map
+$`\mathbb{A}_{K,f} \to \mathbb{A}_{K,f}^S`. -/
 def restrictAway : FiniteAdeleRing R K →A[K] Away R K S where
   __ := restrictAwayRingHom R K S
   commutes' _ := (rfl)
@@ -192,8 +210,8 @@ theorem restrictAway_apply (x : FiniteAdeleRing R K) (v : {v : HeightOneSpectrum
   (rfl)
 
 variable {R K S} in
-/-- The restriction of a finite adele to the places outside `S` is integral exactly when the
-original adele is `S`-integral. -/
+/-- The restriction of a finite adele to the places outside {lean}`S` is integral exactly when the
+original adele is {lean}`S`-integral. -/
 theorem restrictAway_mem_integers_iff {x : FiniteAdeleRing R K} :
     restrictAway K S x ∈ Away.integers ↔ x ∈ sIntegralAdeles R K S := by
   simp only [Away.mem_integers, restrictAway_apply, mem_sIntegralAdeles, Subtype.forall,
@@ -203,12 +221,12 @@ theorem restrictAway_mem_integers_iff {x : FiniteAdeleRing R K} :
 
 variable {S}
 
-/-- The local integers `𝒪_v ⊆ K_v` as additive subgroups, the reference family of the restricted
-product `𝔸_{K,f}`. -/
+/-- The local integers $`\mathcal{O}_v \subseteq K_v` as additive subgroups, the reference family of
+the restricted product $`\mathbb{A}_{K,f}`. -/
 private abbrev integersAddSubgroup (v : HeightOneSpectrum R) : AddSubgroup (v.adicCompletion K) :=
   (v.adicCompletionIntegers K).toAddSubgroup
 
-/-- The additive away decomposition of the restricted product `𝔸_{K,f}`. -/
+/-- The additive away decomposition of the restricted product $`\mathbb{A}_{K,f}`. -/
 private abbrev addDecomposition (hS : S.Finite) :=
   TauCeti.addAwayDecomposition S hS (integersAddSubgroup R K)
 
@@ -221,10 +239,11 @@ private theorem addDecomposition_snd (hS : S.Finite) (x : FiniteAdeleRing R K)
     (addDecomposition R K hS x).2 v = x v :=
   TauCeti.addAwayDecomposition_snd S hS (integersAddSubgroup R K) x v
 
-/-- For a finite set `S` of finite places, the finite adele ring is the product of the completions
-at `S` and the finite adele ring away from `S`, `𝔸_{K,f} ≃ (∏_{v ∈ S} K_v) × 𝔸_{K,f}^S`, as
-topological `K`-algebras. Both directions are coordinatewise the identity: `x` goes to
-`((x v)_{v ∈ S}, (x v)_{v ∉ S})`. -/
+/-- For a finite set {lean}`S` of finite places, the finite adele ring is the product of the
+completions at {lean}`S` and the finite adele ring away from {lean}`S`,
+$`\mathbb{A}_{K,f} \simeq (\prod_{v \in S} K_v) \times \mathbb{A}_{K,f}^S`, as topological
+{lean}`K`-algebras. Both directions are coordinatewise the identity: $`x` goes to
+$`((x v)_{v \in S}, (x v)_{v \notin S})`. -/
 def awayEquiv (hS : S.Finite) :
     FiniteAdeleRing R K ≃A[K] (∀ v : S, v.val.adicCompletion K) × Away R K S where
   toAlgEquiv := AlgEquiv.ofCommutes
@@ -255,13 +274,14 @@ def awayEquiv (hS : S.Finite) :
 
 variable (hS : S.Finite)
 
-/-- The component of `awayEquiv` at a place `v ∈ S` is the coordinate at `v`. -/
+/-- The component of {name}`awayEquiv` at a place $`v \in S` is the coordinate at {lean}`v`. -/
 @[simp]
 theorem awayEquiv_apply_fst (x : FiniteAdeleRing R K) (v : S) :
     (awayEquiv R K hS x).1 v = x v :=
   addDecomposition_fst R K hS x v
 
-/-- The component of `awayEquiv` away from `S` is the restriction `restrictAway`. -/
+/-- The component of {name}`awayEquiv` away from {lean}`S` is the restriction {name}`restrictAway`.
+-/
 @[simp]
 theorem awayEquiv_apply_snd (x : FiniteAdeleRing R K) :
     (awayEquiv R K hS x).2 = restrictAway K S x :=
@@ -297,17 +317,18 @@ section extendByZero
 
 variable {R K}
 
-/-- Extension by zero `𝔸_f^S → 𝔸_f`, `y ↦ (awayEquiv R K hS).symm (0, y)`, as an additive map. -/
+/-- Extension by zero $`\mathbb{A}_f^S \to \mathbb{A}_f`,
+{lean}`fun y ↦ (awayEquiv R K hS).symm (0, y)`, as an additive map. -/
 noncomputable def extendByZero : Away R K S →+ FiniteAdeleRing R K :=
   AddMonoidHom.mk' (fun y ↦ (awayEquiv R K hS).symm (0, y)) fun y z ↦ by
     rw [← map_add, Prod.mk_add_mk, add_zero]
 
-/-- `extendByZero hS` is the map `y ↦ (awayEquiv R K hS).symm (0, y)`. -/
+/-- {lean}`extendByZero (K := K) hS` is the map {lean}`fun y ↦ (awayEquiv R K hS).symm (0, y)`. -/
 theorem coe_extendByZero :
     ⇑(extendByZero (K := K) hS) = fun y ↦ (awayEquiv R K hS).symm (0, y) := by
   rw [extendByZero, AddMonoidHom.mk'_apply]
 
-/-- The defining formula `extendByZero hS y = (awayEquiv R K hS).symm (0, y)`. -/
+/-- The defining formula {lean}`extendByZero hS y = (awayEquiv R K hS).symm (0, y)`. -/
 @[simp]
 theorem extendByZero_apply (y : Away R K S) :
     extendByZero hS y = (awayEquiv R K hS).symm (0, y) := by
@@ -319,7 +340,7 @@ theorem continuous_extendByZero : Continuous (extendByZero (K := K) hS) := by
   rw [coe_extendByZero]
   fun_prop
 
-/-- Extension by zero is a section of `restrictAway`. -/
+/-- Extension by zero is a section of {name}`restrictAway`. -/
 theorem restrictAway_extendByZero (y : Away R K S) : restrictAway K S (extendByZero hS y) = y := by
   rw [extendByZero_apply, ← awayEquiv_apply_snd R K hS, ContinuousAlgEquiv.apply_symm_apply]
 
@@ -329,7 +350,8 @@ section restrictAt
 
 variable {R} (S)
 
-/-- The integers `∏_{v ∈ S} 𝒪_v` of the product of the completions at a set `S` of places. -/
+/-- The integers $`\prod_{v \in S} \mathcal{O}_v` of the product of the completions at a set
+{lean}`S` of places. -/
 def piIntegers : Subring (∀ v : S, v.val.adicCompletion K) where
   carrier := {y | ∀ v, y v ∈ v.val.adicCompletionIntegers K}
   mul_mem' hy hz v := mul_mem (hy v) (hz v)
@@ -339,19 +361,20 @@ def piIntegers : Subring (∀ v : S, v.val.adicCompletion K) where
   neg_mem' hy v := neg_mem (hy v)
 
 variable {K S} in
-/-- An element of `∏_{v ∈ S} K_v` lies in `∏_{v ∈ S} 𝒪_v` exactly when every component is
-integral. -/
+/-- An element of $`\prod_{v \in S} K_v` lies in $`\prod_{v \in S} \mathcal{O}_v` exactly when every
+component is integral. -/
 @[simp]
 theorem mem_piIntegers {y : ∀ v : S, v.val.adicCompletion K} :
     y ∈ piIntegers K S ↔ ∀ v, y v ∈ v.val.adicCompletionIntegers K :=
   Iff.rfl
 
-/-- The restriction `𝔸_f → ∏_{v ∈ S} K_v` to the components at a set `S` of places. -/
+/-- The restriction $`\mathbb{A}_f \to \prod_{v \in S} K_v` to the components at a set {lean}`S` of
+places. -/
 def restrictAt : FiniteAdeleRing R K →+* ∀ v : S, v.val.adicCompletion K :=
   RingHom.pi fun v ↦ RestrictedProduct.evalRingHom _ v.val
 
 variable {K S} in
-/-- The component of the restriction to `S` at `v ∈ S` is the component at `v`. -/
+/-- The component of the restriction to {lean}`S` at $`v \in S` is the component at {lean}`v`. -/
 @[simp]
 theorem restrictAt_apply (x : FiniteAdeleRing R K) (v : S) : restrictAt K S x v = x v :=
   (rfl)
@@ -363,69 +386,70 @@ theorem continuous_restrictAt : Continuous (restrictAt K S) :=
 
 variable {K S}
 
-/-- The first component of the decomposition `awayEquiv` along a finite set `S` is the
-restriction to `S`. -/
+/-- The first component of the decomposition {name}`awayEquiv` along a finite set {lean}`S` is the
+restriction to {lean}`S`. -/
 theorem awayEquiv_apply_fst_eq_restrictAt (x : FiniteAdeleRing R K) :
     (awayEquiv R K hS x).1 = restrictAt K S x :=
   funext fun v ↦ awayEquiv_apply_fst R K hS x v
 
-/-- Restricting `(awayEquiv R K hS).symm y` to the finite set `S` recovers the first component
-of `y`. -/
+/-- Restricting {lean}`(awayEquiv R K hS).symm y` to the finite set {lean}`S` recovers the first
+component of {lean}`y`. -/
 @[simp]
 theorem restrictAt_awayEquiv_symm
     (y : (∀ v : S, v.val.adicCompletion K) × Away R K S) :
     restrictAt K S ((awayEquiv R K hS).symm y) = y.1 := by
   rw [← awayEquiv_apply_fst_eq_restrictAt hS, ContinuousAlgEquiv.apply_symm_apply]
 
-/-- Extension by zero `∏_{v ∈ S} K_v → 𝔸_f` from a finite set `S`,
-`y ↦ (awayEquiv R K hS).symm (y, 0)`, as a non-unital ring homomorphism. -/
+/-- Extension by zero $`\prod_{v \in S} K_v \to \mathbb{A}_f` from a finite set {lean}`S`,
+{lean}`fun y ↦ (awayEquiv R K hS).symm (y, 0)`, as a non-unital ring homomorphism. -/
 def extendByZeroAt : (∀ v : S, v.val.adicCompletion K) →ₙ+* FiniteAdeleRing R K where
   toFun y := (awayEquiv R K hS).symm (y, 0)
   map_mul' y z := by rw [← map_mul, Prod.mk_mul_mk, zero_mul]
   map_zero' := by rw [Prod.mk_zero_zero, map_zero]
   map_add' y z := by rw [← map_add, Prod.mk_add_mk, add_zero]
 
-/-- The defining formula `extendByZeroAt hS y = (awayEquiv R K hS).symm (y, 0)`. -/
+/-- The defining formula {lean}`extendByZeroAt hS y = (awayEquiv R K hS).symm (y, 0)`. -/
 @[simp]
 theorem extendByZeroAt_apply (y : ∀ v : S, v.val.adicCompletion K) :
     extendByZeroAt hS y = (awayEquiv R K hS).symm (y, 0) :=
   (rfl)
 
-/-- At a place `v ∈ S`, the extension by zero of `y` has the component of `y`. -/
+/-- At a place $`v \in S`, the extension by zero of {lean}`y` has the component of {lean}`y`. -/
 theorem extendByZeroAt_apply_of_mem (y : ∀ v : S, v.val.adicCompletion K)
     {v : HeightOneSpectrum R} (hv : v ∈ S) :
     extendByZeroAt hS y v = y ⟨v, hv⟩ :=
   awayEquiv_symm_apply_of_mem R K hS _ v hv
 
-/-- At a place `v ∉ S`, the extension by zero of `y` has component `0`. -/
+/-- At a place $`v \notin S`, the extension by zero of {lean}`y` has component $`0`. -/
 theorem extendByZeroAt_apply_of_notMem (y : ∀ v : S, v.val.adicCompletion K)
     {v : HeightOneSpectrum R} (hv : v ∉ S) :
     extendByZeroAt hS y v = 0 :=
   awayEquiv_symm_apply_of_notMem R K hS _ v hv
 
-/-- Extension by zero from `S` is continuous. -/
+/-- Extension by zero from {lean}`S` is continuous. -/
 @[fun_prop]
 theorem continuous_extendByZeroAt : Continuous (extendByZeroAt (K := K) hS) := by
   simp_rw [funext (extendByZeroAt_apply hS)]
   fun_prop
 
-/-- Extension by zero from `S` is a section of `restrictAt`. -/
+/-- Extension by zero from {lean}`S` is a section of {name}`restrictAt`. -/
 theorem restrictAt_extendByZeroAt (y : ∀ v : S, v.val.adicCompletion K) :
     restrictAt K S (extendByZeroAt hS y) = y :=
   restrictAt_awayEquiv_symm hS (y, 0)
 
-/-- The finite idele with components `t` at the places of a finite set `S` and `1` elsewhere. -/
+/-- The finite idele with components $`t` at the places of a finite set {lean}`S` and $`1`
+elsewhere. -/
 def extendByOneUnits : (∀ v : S, v.val.adicCompletion K)ˣ →* (FiniteAdeleRing R K)ˣ :=
   Units.map ((awayEquiv R K hS).symm.toAlgEquiv.toRingHom.toMonoidHom.comp (MonoidHom.inl _ _))
 
-/-- The finite idele `extendByOneUnits hS t` is the finite adele with components `(t, 1)` in the
-decomposition `awayEquiv`. -/
+/-- The finite idele {lean}`extendByOneUnits hS t` is the finite adele with components $`(t, 1)` in
+the decomposition {name}`awayEquiv`. -/
 theorem coe_extendByOneUnits (t : (∀ v : S, v.val.adicCompletion K)ˣ) :
     (extendByOneUnits hS t : FiniteAdeleRing R K) =
       (awayEquiv R K hS).symm ((t : ∀ v : S, v.val.adicCompletion K), 1) :=
   (rfl)
 
-/-- The finite idele `extendByOneUnits hS t` has component `t v` at a place `v ∈ S`. -/
+/-- The finite idele {lean}`extendByOneUnits hS t` has component $`t(v)` at a place $`v \in S`. -/
 @[simp]
 theorem extendByOneUnits_apply_of_mem (t : (∀ v : S, v.val.adicCompletion K)ˣ)
     {v : HeightOneSpectrum R} (hv : v ∈ S) :
@@ -433,14 +457,14 @@ theorem extendByOneUnits_apply_of_mem (t : (∀ v : S, v.val.adicCompletion K)ˣ
       (t : ∀ v : S, v.val.adicCompletion K) ⟨v, hv⟩ := by
   rw [coe_extendByOneUnits, awayEquiv_symm_apply_of_mem R K hS _ v hv]
 
-/-- The finite idele `extendByOneUnits hS t` has component `1` at a place `v ∉ S`. -/
+/-- The finite idele {lean}`extendByOneUnits hS t` has component $`1` at a place $`v \notin S`. -/
 @[simp]
 theorem extendByOneUnits_apply_of_notMem (t : (∀ v : S, v.val.adicCompletion K)ˣ)
     {v : HeightOneSpectrum R} (hv : v ∉ S) :
     (extendByOneUnits hS t : FiniteAdeleRing R K) v = 1 := by
   rw [coe_extendByOneUnits, awayEquiv_symm_apply_of_notMem R K hS _ v hv, Away.one_apply]
 
-/-- Restricting `extendByOneUnits hS t` to `S` recovers `t`. -/
+/-- Restricting {lean}`extendByOneUnits hS t` to {lean}`S` recovers {lean}`t`. -/
 @[simp]
 theorem restrictAt_extendByOneUnits (t : (∀ v : S, v.val.adicCompletion K)ˣ) :
     restrictAt K S (extendByOneUnits hS t : FiniteAdeleRing R K) = t :=

@@ -13,27 +13,30 @@ import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A division ring whose central units have finite index is commutative
 
-Let `D` be a division ring such that the center of the unit group `Dˣ` has finite index in `Dˣ`.
-Then every element of `D` is central.
+Let $`D` be a division ring such that the center of the unit group $`D^x` has finite index in
+$`D^x`. Then every element of $`D` is central.
 
 ## Main statements
 
-* `TauCeti.mem_center_of_finiteIndex`: if the center of `Dˣ` has finite index in `Dˣ`, then
-  every element of `D` lies in the center of `D`.
+* {forward}`TauCeti.mem_center_of_finiteIndex`: if the center of $`D^x` has finite index in $`D^x`,
+  then every element of $`D` lies in the center of $`D`.
 
 ## Implementation notes
 
-If `D` is finite, it is commutative by `littleWedderburn`. If `D` is infinite, some coset of the
-center of `Dˣ` is infinite, so the center is infinite. Then two of the elements `x + l`, with `l`
-central, lie in the same coset, and this shows that `x` is a quotient of central elements.
+If $`D` is finite, it is commutative by {name}`littleWedderburn`. If $`D` is infinite, some coset of
+the center of $`D^x` is infinite, so the center is infinite. Then two of the elements $`x + l`, with
+$`l` central, lie in the same coset, and this shows that $`x` is a quotient of central elements.
 
 ## References
 
-* R. Hazrat, M. Mahdavi-Hezavehi and M. Motiee, *Multiplicative groups of division rings*,
+* R. Hazrat, M. Mahdavi-Hezavehi and M. Motiee, _Multiplicative groups of division rings_,
   arXiv:1302.0596v2, §1, p. 3: this is the last step of the proof of Herstein's theorem there.
 -/
 
@@ -43,8 +46,8 @@ namespace TauCeti
 
 variable {D : Type*} [DivisionRing D]
 
-/-- If the center of the unit group `Dˣ` has finite index in `Dˣ`, then every element of the
-division ring `D` is central. -/
+/-- If the center of the unit group $`D^x` has finite index in $`D^x`, then every element of the
+division ring {lean}`D` is central. -/
 theorem mem_center_of_finiteIndex [(Subgroup.center Dˣ).FiniteIndex] (x : D) :
     x ∈ Subring.center D := by
   rcases finite_or_infinite Dˣ with hD | hD

@@ -7,38 +7,50 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.PiIntegralAdeles
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vectors of finite adeles that become `S`-integral after scaling
+# Vectors of finite adeles that become $`S`-integral after scaling
 
-Let `R` be a Dedekind domain with fraction field `K`, let `δ ∈ R` and let `S` be a set of
-places of `R`. A vector `x` of `𝔸_fⁱ` is *`δ`-integral outside `S`* if every coordinate of `δ x`
-is integral at every place outside `S`. These vectors form an additive subgroup of `𝔸_fⁱ` that
-contains the integral vectors `Ôⁱ`. For a prime `p` and `S` the places not above `p`, these are
-the vectors that are `δ`-integral above `p`.
+Let $`R` be a Dedekind domain with fraction field $`K`, let $`\delta \in R` and let $`S` be a set of
+places of $`R`. A vector $`x` of $`\mathbb{A}_f^i` is _$`\delta`-integral outside $`S`_ if every
+coordinate of $`\delta x` is integral at every place outside $`S`. These vectors form an additive
+subgroup of $`\mathbb{A}_f^i` that contains the integral vectors $`\hat{O}^i`. For a prime $`p` and
+$`S` the places not above $`p`, these are the vectors that are $`\delta`-integral above $`p`.
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.integralAfter R K ι δ S`: the additive subgroup of
-  `ι → FiniteAdeleRing R K` of the vectors `x` with `δ x` integral outside `S`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.integralAfter` of $`R`, $`K`, $`\iota`, $`\delta`,
+  $`S`: the additive subgroup of $`\iota \to \operatorname{FiniteAdeleRing}(R, K)`
+  of the vectors $`x` with $`\delta x` integral outside $`S`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.mem_integralAfter`: membership is `S`-integrality of every
-  coordinate of `δ x`.
-* `IsDedekindDomain.FiniteAdeleRing.piIntegralAdeles_le_integralAfter`: `Ôⁱ` is contained in
-  every `integralAfter R K ι δ S`.
-* `IsDedekindDomain.FiniteAdeleRing.mulVec_mem_integralAfter`: multiplying by a matrix whose
-  entries are integral outside `S` preserves `integralAfter R K ι δ S`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_integralAfter`: membership is $`S`-integrality of
+  every coordinate of $`\delta x`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.piIntegralAdeles_le_integralAfter`: $`\hat{O}^i` is
+  contained in every {forward}`IsDedekindDomain.FiniteAdeleRing.integralAfter` subgroup.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mulVec_mem_integralAfter`: multiplying by a matrix
+  whose entries are integral outside $`S` preserves
+  {forward}`IsDedekindDomain.FiniteAdeleRing.integralAfter` of $`R`, $`K`, $`\iota`, $`\delta`,
+  $`S`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean` (`New.Parameters.integralAfter`) and
-`grh/src/New/Derivatives/Vacuum/JetIntegrality.lean` (`New.Parameters.integralAfter.stdLattice_le`,
-`New.Parameters.mulVec_mem_integralAfter`),
-generalized from the cyclotomic fields there to any Dedekind domain and any set of places.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files [grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean][IntegralVacuum] (the source's
+definition New.Parameters.integralAfter) and
+[grh/src/New/Derivatives/Vacuum/JetIntegrality.lean][JetIntegrality] (the source's lemma
+New.Parameters.integralAfter.stdLattice\_le, the source's lemma
+New.Parameters.mulVec\_mem\_integralAfter), generalized from the cyclotomic fields there to any
+Dedekind domain and any set of places.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[IntegralVacuum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean
+[JetIntegrality]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/JetIntegrality.lean
 -/
 
 public section
@@ -50,8 +62,8 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable (R : Type*) [CommRing R] [IsDedekindDomain R]
   (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (ι : Type*)
 
-/-- The vectors `x` of `𝔸_fⁱ` that are **`δ`-integral outside `S`**: every coordinate of `δ x`
-is integral at every place outside `S`. -/
+/-- The vectors $`x` of $`\mathbb{A}_f^i` that are *{lean}`δ`-integral outside {lean}`S`*: every
+coordinate of $`\delta x` is integral at every place outside {lean}`S`. -/
 def integralAfter (δ : R) (S : Set (HeightOneSpectrum R)) :
     AddSubgroup (ι → FiniteAdeleRing R K) :=
   (AddSubgroup.pi Set.univ fun _ ↦ (sIntegralAdeles R K S).toSubring.toAddSubgroup).comap
@@ -59,16 +71,16 @@ def integralAfter (δ : R) (S : Set (HeightOneSpectrum R)) :
 
 variable {R K ι}
 
-/-- `integralAfter R K ι δ S` is the preimage under multiplication by `δ` of the vectors whose
-coordinates are all integral outside `S`. -/
+/-- {lean}`integralAfter R K ι δ S` is the preimage under multiplication by {lean}`δ` of the vectors
+whose coordinates are all integral outside {lean}`S`. -/
 theorem integralAfter_def (δ : R) (S : Set (HeightOneSpectrum R)) :
     integralAfter R K ι δ S =
       (AddSubgroup.pi Set.univ fun _ ↦ (sIntegralAdeles R K S).toSubring.toAddSubgroup).comap
         ((AddMonoidHom.mulLeft (algebraMap R (FiniteAdeleRing R K) δ)).compLeft ι) :=
   (rfl)
 
-/-- A vector is `δ`-integral outside `S` exactly when every coordinate of `δ x` is integral
-outside `S`. -/
+/-- A vector is {lean}`δ`-integral outside {lean}`S` exactly when every coordinate of $`\delta x` is
+integral outside {lean}`S`. -/
 @[simp]
 theorem mem_integralAfter {δ : R} {S : Set (HeightOneSpectrum R)} {x : ι → FiniteAdeleRing R K} :
     x ∈ integralAfter R K ι δ S ↔
@@ -78,15 +90,17 @@ theorem mem_integralAfter {δ : R} {S : Set (HeightOneSpectrum R)} {x : ι → F
     Subring.mem_toAddSubgroup, Subalgebra.mem_toSubring]
 
 variable (R K ι) in
-/-- Every integral vector is `δ`-integral outside `S`: `Ôⁱ ≤ integralAfter R K ι δ S`. -/
+/-- Every integral vector is {lean}`δ`-integral outside {lean}`S`: $`\hat{O}^i \le`
+{lean}`integralAfter R K ι δ S`.
+-/
 theorem piIntegralAdeles_le_integralAfter (δ : R) (S : Set (HeightOneSpectrum R)) :
     piIntegralAdeles R K ι ≤ integralAfter R K ι δ S := fun x hx ↦ by
   refine mem_integralAfter.2 fun i ↦ mul_mem (Subalgebra.algebraMap_mem _ δ) ?_
   exact sIntegralAdeles_mono R K (Set.empty_subset S)
     (by rw [sIntegralAdeles_empty]; exact mem_piIntegralAdeles.1 hx i)
 
-/-- Multiplying a `δ`-integral vector outside `S` by a matrix whose entries are integral outside
-`S` preserves `δ`-integrality outside `S`. -/
+/-- Multiplying a {lean}`δ`-integral vector outside {lean}`S` by a matrix whose entries are integral
+outside {lean}`S` preserves {lean}`δ`-integrality outside {lean}`S`. -/
 theorem mulVec_mem_integralAfter {m : Type*} [Fintype ι] {δ : R} {S : Set (HeightOneSpectrum R)}
     {M : Matrix m ι (FiniteAdeleRing R K)} (hM : ∀ i j, M i j ∈ sIntegralAdeles R K S)
     {x : ι → FiniteAdeleRing R K} (hx : x ∈ integralAfter R K ι δ S) :

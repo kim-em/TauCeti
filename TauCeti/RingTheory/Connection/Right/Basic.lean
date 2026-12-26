@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import Mathlib.Algebra.Module.Opposite
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connections along derivations on right modules
 
-A right connection along a derivation `D` of a possibly noncommutative algebra satisfies
-`∇(ξa) = (∇ξ)a + ξD(a)`. Right modules use the native `Module Aᵐᵒᵖ E` interface, and
-algebra derivations use `TauCeti.derivationLieAlgebra`.
+A right connection along a derivation $`D` of a possibly noncommutative algebra satisfies
+$`\nabla(\xi a) = (\nabla \xi) a + \xi D(a)`. Right modules use the native
+$`\operatorname{Module}(A^{\mathrm{mop}}, E)` interface, and algebra derivations use
+{name}`TauCeti.derivationLieAlgebra`.
 
 Connections along a fixed derivation differ by right-module endomorphisms. For two commuting
-derivations, the commutator of connections is a right-module endomorphism: their curvature.
-Changing the connections by endomorphisms `α₁, α₂` changes the curvature by
-`[∇₁, α₂] - [∇₂, α₁] + [α₁, α₂]` (`TauCeti.RightConnection.curvature_eq_curvature_add`).
-The right-module automorphisms act on connections by gauge transformations `c ↦ u c u⁻¹`, which
-conjugate the curvature.
-The coordinate connection on a coordinate product supplies concrete flat connections and the
-ambient connections from which Grassmann connections are obtained by projection. For finite
-coordinate sets, these products are free right modules.
+derivations, the commutator of connections is a right-module endomorphism: their curvature. Changing
+the connections by endomorphisms $`\alpha_1, \alpha_2` changes the curvature by
+$`[\nabla_1, \alpha_2] - [\nabla_2, \alpha_1] + [\alpha_1, \alpha_2]`
+({forward}`TauCeti.RightConnection.curvature_eq_curvature_add`). The right-module automorphisms act
+on connections by gauge transformations $`c \mapsto u c u^{-1}`, which conjugate the curvature. The
+coordinate connection on a coordinate product supplies concrete flat connections and the ambient
+connections from which Grassmann connections are obtained by projection. For finite coordinate sets,
+these products are free right modules.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter IV, §6, connections on smooth modules.
+* A. Connes, _Noncommutative Geometry_, Chapter IV, §6, connections on smooth modules.
 -/
 
 public section
@@ -40,8 +44,8 @@ open MulOpposite
 variable {k A E : Type*} [CommRing k] [Ring A] [Algebra k A]
   [AddCommGroup E] [Module k E] [Module Aᵐᵒᵖ E]
 
-/-- A connection along `D` on a right `A`-module: a `k`-linear map satisfying the right
-Leibniz rule. No continuity or Hermitian compatibility is imposed here. -/
+/-- A connection along {lean}`D` on a right {lean}`A`-module: a {lean}`k`-linear map satisfying the
+right Leibniz rule. No continuity or Hermitian compatibility is imposed here. -/
 structure RightConnection (D : derivationLieAlgebra k A) extends E →ₗ[k] E where
   leibniz' (a : A) (x : E) :
     toLinearMap (op a • x) = op a • toLinearMap x + op ((D : Module.End k A) a) • x
@@ -81,7 +85,7 @@ theorem leibniz (c : RightConnection (E := E) D) (a : A) (x : E) :
     c (op a • x) = op a • c x + op ((D : Module.End k A) a) • x :=
   c.leibniz' a x
 
-/-- The difference of two connections along the same derivation is right `A`-linear. -/
+/-- The difference of two connections along the same derivation is right {lean}`A`-linear. -/
 def difference (c c' : RightConnection (E := E) D) : E →ₗ[Aᵐᵒᵖ] E where
   toFun x := c x - c' x
   map_add' x y := by simp only [map_add]; abel
@@ -103,7 +107,7 @@ theorem neg_difference (c c' : RightConnection (E := E) D) :
   ext x
   simp
 
-/-- The induced derivative on right-module endomorphisms, given by `[c,T]`. -/
+/-- The induced derivative on right-module endomorphisms, given by $`[c,T]`. -/
 def derivativeEnd (c : RightConnection (E := E) D) (T : E →ₗ[Aᵐᵒᵖ] E) :
     E →ₗ[Aᵐᵒᵖ] E where
   toFun x := c (T x) - T (c x)
@@ -194,7 +198,7 @@ theorem difference_addEnd (c : RightConnection (E := E) D) (T : E →ₗ[Aᵐᵒ
   simp
 
 omit [IsScalarTower k Aᵐᵒᵖ E] in
-/-- For commuting algebra derivations the commutator of connections is right `A`-linear. -/
+/-- For commuting algebra derivations the commutator of connections is right {lean}`A`-linear. -/
 def curvature (c₁ : RightConnection (E := E) D₁) (c₂ : RightConnection (E := E) D₂)
     (hD : Commute (D₁ : Module.End k A) (D₂ : Module.End k A)) : E →ₗ[Aᵐᵒᵖ] E where
   toFun x := c₁ (c₂ x) - c₂ (c₁ x)
@@ -215,8 +219,8 @@ theorem curvature_apply (c₁ : RightConnection (E := E) D₁)
     curvature c₁ c₂ hD x = c₁ (c₂ x) - c₂ (c₁ x) := (rfl)
 
 omit [IsScalarTower k Aᵐᵒᵖ E] in
-/-- **Change of connection.** Writing `cⱼ = c'ⱼ + αⱼ` with `αⱼ = cⱼ - c'ⱼ`, the curvature
-changes by `[c'₁, α₂] - [c'₂, α₁] + [α₁, α₂]`. -/
+/-- *Change of connection.* Writing $`c_j = c'_j + \alpha_j` with $`\alpha_j = c_j - c'_j`, the
+curvature changes by $`[c'_1, \alpha_2] - [c'_2, \alpha_1] + [\alpha_1, \alpha_2]`. -/
 theorem curvature_eq_curvature_add (c₁ c₁' : RightConnection (E := E) D₁)
     (c₂ c₂' : RightConnection (E := E) D₂)
     (hD : Commute (D₁ : Module.End k A) (D₂ : Module.End k A)) :
@@ -244,7 +248,7 @@ omit [IsScalarTower k Aᵐᵒᵖ E]
 variable [LinearMap.CompatibleSMul E E k Aᵐᵒᵖ]
 
 /-- The gauge transformation of a connection by a right-module automorphism,
-`u • c = u c u⁻¹`. -/
+$`u \cdot c = u c u^{-1}`. -/
 instance : SMul (E ≃ₗ[Aᵐᵒᵖ] E) (RightConnection (E := E) D) where
   smul u c :=
     { toLinearMap := (u.restrictScalars k).conj c.toLinearMap
@@ -254,7 +258,7 @@ instance : SMul (E ≃ₗ[Aᵐᵒᵖ] E) (RightConnection (E := E) D) where
 protected theorem smul_apply (u : E ≃ₗ[Aᵐᵒᵖ] E) (c : RightConnection (E := E) D) (x : E) :
     (u • c) x = u (c (u.symm x)) := (rfl)
 
-/-- The gauge group `E ≃ₗ[Aᵐᵒᵖ] E` acts on connections by conjugation. -/
+/-- The gauge group {lean}`E ≃ₗ[Aᵐᵒᵖ] E` acts on connections by conjugation. -/
 instance : MulAction (E ≃ₗ[Aᵐᵒᵖ] E) (RightConnection (E := E) D) where
   one_smul c := by
     ext x
@@ -278,7 +282,8 @@ theorem derivativeEnd_smul (u : E ≃ₗ[Aᵐᵒᵖ] E) (c : RightConnection (E 
   ext x
   simp
 
-/-- Gauge transformations conjugate the curvature: `F(u • c₁, u • c₂) = u F(c₁, c₂) u⁻¹`. -/
+/-- Gauge transformations conjugate the curvature:
+$`F(u \cdot c_1, u \cdot c_2) = u F(c_1, c_2) u^{-1}`. -/
 @[simp]
 theorem curvature_smul (c₁ : RightConnection (E := E) D₁)
     (c₂ : RightConnection (E := E) D₂)
@@ -297,7 +302,7 @@ theorem addEnd_smul (u : E ≃ₗ[Aᵐᵒᵖ] E) (c : RightConnection (E := E) D
   simp
 
 /-- The coordinate connection on a coordinate product differentiates each coordinate.
-For finite `ι`, this is a connection on a free right module. -/
+For finite {lean}`ι`, this is a connection on a free right module. -/
 def coordinate (D : derivationLieAlgebra k A) (ι : Type*) :
     RightConnection (E := ι → A) D where
   toLinearMap := LinearMap.piMap fun _ ↦ (D : Module.End k A)

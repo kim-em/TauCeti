@@ -8,31 +8,36 @@ module
 public import Mathlib.Data.Finset.Grade
 public import TauCeti.RingTheory.DedekindDomain.Factorization
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of distinct height-one primes
 
-In a Dedekind domain `R`, a height-one prime `𝔭_v` divides another one `𝔭_w` only when `v = w`,
-since both are maximal. Consequently, for a finite set `s` of height-one primes, the prime
-divisors of the ideal `∏_{w ∈ s} 𝔭_w` among the height-one primes are exactly the members of `s`,
-and this product is squarefree.
+In a Dedekind domain $`R`, a height-one prime $`\mathfrak{p}_v` divides another one
+$`\mathfrak{p}_w` only when $`v = w`, since both are maximal. Consequently, for a finite set $`s` of
+height-one primes, the prime divisors of the ideal $`\prod_{w \in s} \mathfrak{p}_w` among the
+height-one primes are exactly the members of $`s`, and this product is squarefree.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.asIdeal_dvd_asIdeal_iff`: `𝔭_v ∣ 𝔭_w` exactly when `v = w`.
-* `IsDedekindDomain.HeightOneSpectrum.asIdeal_dvd_prod_asIdeal_iff`: `𝔭_v ∣ ∏_{w ∈ s} 𝔭_w`
-  exactly when `v ∈ s`.
-* `IsDedekindDomain.HeightOneSpectrum.prod_asIdeal_le_asIdeal_iff`: `∏_{w ∈ s} 𝔭_w ≤ 𝔭_v`
-  exactly when `v ∈ s`.
-* `IsDedekindDomain.HeightOneSpectrum.squarefree_prod_asIdeal`: `∏_{w ∈ s} 𝔭_w` is squarefree.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.asIdeal_dvd_asIdeal_iff`:
+  $`\mathfrak{p}_v \mid \mathfrak{p}_w` exactly when $`v = w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.asIdeal_dvd_prod_asIdeal_iff`:
+  $`\mathfrak{p}_v \mid \prod_{w \in s} \mathfrak{p}_w` exactly when $`v \in s`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.prod_asIdeal_le_asIdeal_iff`:
+  $`\prod_{w \in s} \mathfrak{p}_w \le \mathfrak{p}_v` exactly when $`v \in s`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.squarefree_prod_asIdeal`:
+  $`\prod_{w \in s} \mathfrak{p}_w` is squarefree.
 
 ## Squarefree conductors supported on a set of primes
 
 The indices of Kolyvagin systems are squarefree products of auxiliary primes
-(Mazur and Rubin, *Kolyvagin systems*, Chapter 3, and *Controlling Selmer groups in the
+(Mazur and Rubin, _Kolyvagin systems_, Chapter 3, and *Controlling Selmer groups in the
 higher core rank case*, Definition 4.1). The auxiliary set may be infinite.
 
-`Set.squarefreeConductorOrderIso` identifies finite subsets of the allowed primes with
+{forward}`Set.squarefreeConductorOrderIso` identifies finite subsets of the allowed primes with
 these ideals ordered by divisibility, the reverse of ideal inclusion. In particular one
 can index families by finite sets, use their cardinalities for the number of prime factors,
 and still express the edges of the Selmer graph by ideal multiplication.
@@ -49,8 +54,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {v w : HeightOneSpectrum 
 theorem asIdeal_dvd_asIdeal_iff : v.asIdeal ∣ w.asIdeal ↔ v = w :=
   (prime_dvd_prime_iff_eq v.prime w.prime).trans asIdeal_injective.eq_iff
 
-/-- A height-one prime divides a product of height-one primes over a finite set `s` exactly when
-it belongs to `s`. -/
+/-- A height-one prime divides a product of height-one primes over a finite set {lean}`s` exactly
+when it belongs to {lean}`s`. -/
 @[simp]
 theorem asIdeal_dvd_prod_asIdeal_iff {s : Finset (HeightOneSpectrum R)} :
     v.asIdeal ∣ ∏ w ∈ s, w.asIdeal ↔ v ∈ s := by
@@ -65,8 +70,8 @@ in the index. -/
     Subtype.val_inj, exists_eq_right] using
     (asIdeal_dvd_prod_asIdeal_iff (v := q.val) (s := s.map (Function.Embedding.subtype _)))
 
-/-- A product of height-one primes over a finite set `s` is contained in a height-one prime exactly
-when that prime belongs to `s`. -/
+/-- A product of height-one primes over a finite set {lean}`s` is contained in a height-one prime
+exactly when that prime belongs to {lean}`s`. -/
 @[simp]
 theorem prod_asIdeal_le_asIdeal_iff {s : Finset (HeightOneSpectrum R)} :
     ∏ w ∈ s, w.asIdeal ≤ v.asIdeal ↔ v ∈ s :=
@@ -88,7 +93,7 @@ namespace Set
 variable {R : Type*} [CommRing R]
   {P Q : Set (HeightOneSpectrum R)} {I J : Ideal R} {v w : HeightOneSpectrum R}
 
-/-- The squarefree conductors supported on `P`, including the unit ideal. -/
+/-- The squarefree conductors supported on {lean}`P`, including the unit ideal. -/
 def squarefreeConductors (P : Set (HeightOneSpectrum R)) : Set (Ideal R) :=
   {I | Squarefree I ∧ ∀ v : HeightOneSpectrum R, v.asIdeal ∣ I → v ∈ P}
 

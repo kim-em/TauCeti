@@ -16,49 +16,61 @@ import TauCeti.RingTheory.Dagger.FringePresentation.Topology
 import TauCeti.RingTheory.Dagger.Radius
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.BoundedEval
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of dagger algebras respect fringe systems
 
-Let `A` and `B` be `K`-algebras with fringe presentations `P` and `Q`, so that `A` and `B` are the
-colimits of their stages `A_ρ = T_n(ρ) ⧸ (f)` and `B_ρ' = T_m(ρ') ⧸ (g)` as the radii decrease to
-`1`. This file shows that every `K`-algebra homomorphism `ψ : A → B`, with no continuity assumed,
-respects these ind-systems: for every radius `ρ` of `P`, the composite `A_ρ → A → B` factors
-through the stage `B_ρ' → B` for every radius `ρ'` of `Q` close enough to `1`
-(`eventually_exists_ofStage_comp_eq`). Consequently every fringe algebra of `A` is carried into
-the fringe algebras of `B` of all radii close enough to `1` (`eventually_map_fringeAlgebra_le`),
-finitely many fringe algebras of `A`, from any fringe presentations, lie in a common fringe
-algebra of any other (`exists_forall_fringeAlgebra_le`), and two fringe presentations of the same
-algebra give mutually cofinal ind-systems of stages.
+Let $`A` and $`B` be $`K`-algebras with fringe presentations $`P` and $`Q`, so that $`A` and $`B`
+are the colimits of their stages $`A_{\rho} = T_n(\rho) / (f)` and $`B_{\rho}' = T_m(\rho') / (g)`
+as the radii decrease to $`1`. This file shows that every $`K`-algebra homomorphism
+$`\psi : A \to B`, with no continuity assumed, respects these ind-systems: for every radius $`\rho`
+of $`P`, the composite $`A_{\rho} \to A \to B` factors through the stage $`B_{\rho}' \to B` for
+every radius $`\rho'` of $`Q` close enough to $`1`
+({forward (full := TauCeti.Dagger.FringePresentation.eventually_exists_ofStage_comp_eq)}`eventually_exists_ofStage_comp_eq`).
+Consequently every fringe algebra of $`A` is carried into the fringe algebras of $`B` of all radii
+close enough to $`1`
+({forward (full := TauCeti.Dagger.FringePresentation.eventually_map_fringeAlgebra_le)}`eventually_map_fringeAlgebra_le`),
+finitely many fringe algebras of $`A`, from any fringe presentations, lie in a common fringe algebra
+of any other
+({forward (full := TauCeti.Dagger.FringePresentation.exists_forall_fringeAlgebra_le)}`exists_forall_fringeAlgebra_le`),
+and two fringe presentations of the same algebra give mutually cofinal ind-systems of stages.
 
-The factorisation is evaluation of series of `T_n(ρ)` at elements of `B_ρ'`. The images
-`bᵢ = ψ(Xᵢ)` of the variables have supremum seminorm at most `1`, so each is a root of a monic
-polynomial over `W_m` whose coefficients have Gauss norm at most `1`
-(`TauCeti.Dagger.washnitzerAlgebra.exists_monic_eval₂_eq_zero_of_supSeminorm_le_one`). At radii
-`ρ'` close enough to `1` these coefficients have `ρ'`-Gauss norm at most `ρ`, and a lift `βᵢ` of
-`bᵢ` to `B_ρ'` is a root of the same equation there. Its powers then grow at most like those of
-`ρ` (`Polynomial.Monic.exists_norm_pow_le_mul_pow_of_eval_eq_zero`), although `βᵢ` itself may
-have norm larger than `ρ`, as a nilpotent element may. Evaluation at arguments with bounded powers
-(`RingHom.restrictedEval₂OfPowBound`) then gives a homomorphism `T_n(ρ) → B_ρ'` sending `Xᵢ` to
-`βᵢ`. It is compatible with `ψ` because both composites into the completion of `B` are continuous
-and agree on polynomials, and the completion map is injective. Finally the relations of `A_ρ`
-map to elements of `B_ρ'` vanishing in `B`, hence vanishing at a smaller radius.
+The factorisation is evaluation of series of $`T_n(\rho)` at elements of $`B_{\rho}'`. The images
+$`b_i = \psi(X_i)` of the variables have supremum seminorm at most $`1`, so each is a root of a
+monic polynomial over $`W_m` whose coefficients have Gauss norm at most $`1`
+({name}`TauCeti.Dagger.washnitzerAlgebra.exists_monic_eval₂_eq_zero_of_supSeminorm_le_one`). At
+radii $`\rho'` close enough to $`1` these coefficients have $`\rho'`-Gauss norm at most $`\rho`, and
+a lift $`\beta_i` of $`b_i` to $`B_{\rho}'` is a root of the same equation there. Its powers then
+grow at most like those of $`\rho`
+({name}`Polynomial.Monic.exists_norm_pow_le_mul_pow_of_eval_eq_zero`), although $`\beta_i` itself
+may have norm larger than $`\rho`, as a nilpotent element may. Evaluation at arguments with bounded
+powers ({name}`RingHom.restrictedEval₂OfPowBound`) then gives a homomorphism
+$`T_n(\rho) \to B_{\rho}'` sending $`X_i` to $`\beta_i`. It is compatible with $`\psi` because both
+composites into the completion of $`B` are continuous and agree on polynomials, and the completion
+map is injective. Finally the relations of $`A_{\rho}` map to elements of $`B_{\rho}'` vanishing in
+$`B`, hence vanishing at a smaller radius.
 
 ## Main results
 
-* `TauCeti.Dagger.FringePresentation.eventually_exists_ofStage_comp_eq`: the composite of a stage
-  map of `P` with `ψ` factors through the stage maps of `Q` at all radii close enough to `1`, and
-  `exists_ofStage_comp_eq` gives one such radius.
-* `TauCeti.Dagger.FringePresentation.eventually_map_fringeAlgebra_le` and
-  `exists_map_fringeAlgebra_le`: fringe algebras map into fringe algebras.
-* `TauCeti.Dagger.FringePresentation.exists_forall_fringeAlgebra_le`: finitely many fringe
+* {forward}`TauCeti.Dagger.FringePresentation.eventually_exists_ofStage_comp_eq`: the composite of a
+  stage map of $`P` with $`\psi` factors through the stage maps of $`Q` at all radii close enough to
+  $`1`, and
+  {forward (full := TauCeti.Dagger.FringePresentation.exists_ofStage_comp_eq)}`exists_ofStage_comp_eq`
+  gives one such radius.
+* {forward}`TauCeti.Dagger.FringePresentation.eventually_map_fringeAlgebra_le` and
+  {forward (full := TauCeti.Dagger.FringePresentation.exists_map_fringeAlgebra_le)}`exists_map_fringeAlgebra_le`:
+  fringe algebras map into fringe algebras.
+* {forward}`TauCeti.Dagger.FringePresentation.exists_forall_fringeAlgebra_le`: finitely many fringe
   algebras lie in a common fringe algebra of any fringe presentation.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1, Lemma 1.8.
-* A. Vezzani, *The Monsky–Washnitzer and the overconvergent realizations*, Int. Math. Res. Not.
+* A. Vezzani, _The Monsky–Washnitzer and the overconvergent realizations_, Int. Math. Res. Not.
   IMRN 2018, Appendix A, Proposition A.22.
 -/
 
@@ -81,10 +93,10 @@ section Lift
 variable (Q : FringePresentation K B)
 
 omit [CompleteSpace K] in
-/-- A monic polynomial over `W_m` whose coefficients are restricted at a radius `ρ` of `Q`, with
-`ρ`-weighted coefficient norms below `μ`, and which vanishes at a series `g` modulo the stage ideal,
-comes from a monic polynomial over `T_m(ρ)` with coefficients of norm at most `μ`, vanishing at `g`
-modulo the stage ideal. -/
+/-- A monic polynomial over $`W_m` whose coefficients are restricted at a radius {lean}`ρ` of
+{lean}`Q`, with {lean}`ρ`-weighted coefficient norms below {lean}`μ`, and which vanishes at a series
+{lean}`g` modulo the stage ideal, comes from a monic polynomial over $`T_m(\rho)` with coefficients
+of norm at most {lean}`μ`, vanishing at {lean}`g` modulo the stage ideal. -/
 private theorem exists_monic_eval_mem_stageIdeal (ρ : Set.Ioc (1 : ℝ) Q.radius)
     {p : (washnitzerAlgebra (Fin Q.n) K)[X]} (hp : p.Monic) {μ : ℝ} (hμ : 0 ≤ μ)
     (hc : ∀ j ∈ p.support, IsRestricted (fun _ : Fin Q.n ↦ (ρ : ℝ))
@@ -127,8 +139,8 @@ private theorem exists_monic_eval_mem_stageIdeal (ρ : Set.Ioc (1 : ℝ) Q.radiu
     rw [hq0, norm_zero]
     exact hμ
 
-/-- An element of `B` of supremum seminorm at most `1` lifts, at every radius close enough to `1`,
-to an element of the stage whose powers grow at most like those of a given `μ > 1`. -/
+/-- An element of {lean}`B` of supremum seminorm at most $`1` lifts, at every radius close enough to
+$`1`, to an element of the stage whose powers grow at most like those of a given $`\mu > 1`. -/
 private theorem eventually_exists_ofStage_eq_norm_pow_le {b : B} (hb : supSeminorm K b ≤ 1)
     {μ : ℝ} (hμ : 1 < μ) :
     ∀ᶠ ρ in atBot, ∃ β : Q.stage ρ, Q.ofStage ρ β = b ∧ ∃ D, ∀ k, ‖β ^ k‖ ≤ D * μ ^ k := by
@@ -166,9 +178,9 @@ section Factorisation
 
 variable (P : FringePresentation K A) (Q : FringePresentation K B) (ψ : A →ₐ[K] B)
 
-/-- The series of `T_n(ρ)`, mapped to `B` through `A`, are evaluations at elements of a stage of
-`Q`: there is a homomorphism `T_n(ρ) → B_ρ'` lifting `T_n(ρ) → W_n → A → B` at every radius
-`ρ'` of `Q` close enough to `1`. -/
+/-- The series of $`T_n(\rho)`, mapped to {lean}`B` through {lean}`A`, are evaluations at elements
+of a stage of {lean}`Q`: there is a homomorphism $`T_n(\rho) \to B_{\rho}'` lifting
+$`T_n(\rho) \to W_n \to A \to B` at every radius $`\rho'` of {lean}`Q` close enough to $`1`. -/
 private theorem eventually_exists_ofStage_comp_eq_comp_ofRestricted
     (ρ : Set.Ioc (1 : ℝ) P.radius) :
     ∀ᶠ ρ' in atBot, ∃ Φ : IsRestricted.subring (R := K) (fun _ : Fin P.n ↦ (ρ : ℝ)) →ₐ[K]
@@ -203,11 +215,12 @@ private theorem eventually_exists_ofStage_comp_eq_comp_ofRestricted
     (continuous_toCompletion_comp_ofRestricted _ ρ.property.1) (fun r ↦ by simp)
     fun i ↦ by simp [hΦX, hβ, washnitzerAlgebra.ofRestricted_X])
 
-/-- **Morphisms respect fringe systems** (Grosse-Klönne, Lemma 1.8). Let `ψ : A → B` be a
-homomorphism of `K`-algebras with fringe presentations `P` and `Q`; no continuity is assumed. For
-every radius `ρ` of `P`, the composite `A_ρ → A → B` factors through the stage map `B_ρ' → B` for
-every radius `ρ'` of `Q` close enough to `1`. For two fringe presentations of the same algebra and
-`ψ` the identity, this says that their ind-systems of stages are mutually cofinal. -/
+/-- *Morphisms respect fringe systems* (Grosse-Klönne, Lemma 1.8). Let $`\psi : A \to B` be a
+homomorphism of {lean}`K`-algebras with fringe presentations {lean}`P` and {lean}`Q`; no continuity
+is assumed. For every radius {lean}`ρ` of {lean}`P`, the composite $`A_{\rho} \to A \to B` factors
+through the stage map $`B_{\rho}' \to B` for every radius $`\rho'` of {lean}`Q` close enough to
+$`1`. For two fringe presentations of the same algebra and {lean}`ψ` the identity, this says that
+their ind-systems of stages are mutually cofinal. -/
 theorem eventually_exists_ofStage_comp_eq (ρ : Set.Ioc (1 : ℝ) P.radius) :
     ∀ᶠ ρ' in atBot, ∃ Φ : P.stage ρ →ₐ[K] Q.stage ρ',
       (Q.ofStage ρ').comp Φ = ψ.comp (P.ofStage ρ) := by
@@ -239,15 +252,16 @@ theorem eventually_exists_ofStage_comp_eq (ρ : Set.Ioc (1 : ℝ) P.radius) :
   rw [AlgHom.comp_apply, AlgHom.comp_apply, AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk]
   exact hΦ₀a a
 
-/-- **Morphisms respect fringe systems** (Grosse-Klönne, Lemma 1.8): for every radius `ρ` of `P`,
-the composite `A_ρ → A → B` factors through some stage `B_ρ' → B` of `Q`. -/
+/-- *Morphisms respect fringe systems* (Grosse-Klönne, Lemma 1.8): for every radius {lean}`ρ` of
+{lean}`P`, the composite $`A_{\rho} \to A \to B` factors through some stage $`B_{\rho}' \to B` of
+{lean}`Q`. -/
 theorem exists_ofStage_comp_eq (ρ : Set.Ioc (1 : ℝ) P.radius) :
     ∃ (ρ' : Set.Ioc (1 : ℝ) Q.radius) (Φ : P.stage ρ →ₐ[K] Q.stage ρ'),
       (Q.ofStage ρ').comp Φ = ψ.comp (P.ofStage ρ) :=
   (P.eventually_exists_ofStage_comp_eq Q ψ ρ).exists
 
-/-- A homomorphism of `K`-algebras with fringe presentations carries each fringe algebra of `P`
-into the fringe algebras of `Q` of all radii close enough to `1`. -/
+/-- A homomorphism of {lean}`K`-algebras with fringe presentations carries each fringe algebra of
+{lean}`P` into the fringe algebras of {lean}`Q` of all radii close enough to $`1`. -/
 theorem eventually_map_fringeAlgebra_le (ρ : Set.Ioc (1 : ℝ) P.radius) :
     ∀ᶠ ρ' in atBot, (P.fringeAlgebra ρ).map ψ ≤ Q.fringeAlgebra ρ' := by
   filter_upwards [P.eventually_exists_ofStage_comp_eq Q ψ ρ] with ρ' ⟨Φ, hΦ⟩
@@ -256,17 +270,17 @@ theorem eventually_map_fringeAlgebra_le (ρ : Set.Ioc (1 : ℝ) P.radius) :
   obtain ⟨x, rfl⟩ := P.mem_fringeAlgebra.mp ha
   exact Q.mem_fringeAlgebra.mpr ⟨Φ x, by rw [← AlgHom.comp_apply, hΦ, AlgHom.comp_apply]⟩
 
-/-- A homomorphism of `K`-algebras with fringe presentations carries each fringe algebra of `P`
-into some fringe algebra of `Q`. -/
+/-- A homomorphism of {lean}`K`-algebras with fringe presentations carries each fringe algebra of
+{lean}`P` into some fringe algebra of {lean}`Q`. -/
 theorem exists_map_fringeAlgebra_le (ρ : Set.Ioc (1 : ℝ) P.radius) :
     ∃ ρ', (P.fringeAlgebra ρ).map ψ ≤ Q.fringeAlgebra ρ' :=
   (P.eventually_map_fringeAlgebra_le Q ψ ρ).exists
 
 end Factorisation
 
-/-- **Finitely many fringe algebras lie in a common fringe algebra.** Fringe algebras of finitely
-many fringe presentations of `A`, at arbitrary radii, are all contained in one fringe algebra of
-any fringe presentation `Q` of `A`. -/
+/-- *Finitely many fringe algebras lie in a common fringe algebra.* Fringe algebras of finitely many
+fringe presentations of {lean}`A`, at arbitrary radii, are all contained in one fringe algebra of
+any fringe presentation {lean}`Q` of {lean}`A`. -/
 theorem exists_forall_fringeAlgebra_le {ι : Type*} [Finite ι] (P : ι → FringePresentation K A)
     (ρ : ∀ i, Set.Ioc (1 : ℝ) (P i).radius) (Q : FringePresentation K A) :
     ∃ ρ', ∀ i, (P i).fringeAlgebra (ρ i) ≤ Q.fringeAlgebra ρ' := by

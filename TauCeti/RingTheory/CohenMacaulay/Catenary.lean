@@ -10,43 +10,50 @@ public import TauCeti.RingTheory.Catenary
 public import TauCeti.RingTheory.UniversallyCatenary
 import TauCeti.RingTheory.CohenMacaulay.Flat
 import TauCeti.RingTheory.CohenMacaulay.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohen–Macaulay rings are catenary
 
-Let `R` be a Noetherian ring all of whose localizations `R_q` at primes are Cohen–Macaulay, that
+Let $`R` be a Noetherian ring all of whose localizations $`R_q` at primes are Cohen–Macaulay, that
 is, a Cohen–Macaulay ring in the sense of Stacks, Definition 10.103.12 (0AAH). Then heights of
-primes add along chains: for primes `p ⊆ q`, `ht p + ht (q / p) = ht q`. This is the dimension
-formula `ht P + dim (R_q ⧸ P) = dim R_q` of the Cohen–Macaulay local ring `R_q`
-(`Module.IsCohenMacaulay.height_add_ringKrullDim_quotient`), applied to the prime `P = p R_q`.
+primes add along chains: for primes $`p \subseteq q`,
+$`\operatorname{ht}(p) + \operatorname{ht}(q / p) = \operatorname{ht}(q)`. This is the dimension
+formula $`ht P + \dim (R_q / P) = \dim R_q` of the Cohen–Macaulay local ring $`R_q`
+({name}`Module.IsCohenMacaulay.height_add_ringKrullDim_quotient`), applied to the prime
+$`P = p R_q`.
 
-Additivity of heights makes `R` catenary, through the characterisation of catenary Noetherian rings
+Additivity of heights makes $`R` catenary, through the characterisation of catenary Noetherian rings
 by additivity of heights of quotient primes
-(`TauCeti.Excellence.isCatenary_iff_height_add_of_isNoetherianRing`). Since polynomial rings in
-finitely many variables over a Cohen–Macaulay ring are again Cohen–Macaulay
-(`MvPolynomial.isCohenMacaulay_localization_atPrime`), they are catenary too: Cohen–Macaulay rings
-are universally catenary (Stacks, Lemma 10.105.9 (00NM)). For instance, every Noetherian domain of
-dimension at most one is universally catenary, being Cohen–Macaulay.
+({name}`TauCeti.Excellence.isCatenary_iff_height_add_of_isNoetherianRing`). Since polynomial rings
+in finitely many variables over a Cohen–Macaulay ring are again Cohen–Macaulay
+({name}`MvPolynomial.isCohenMacaulay_localization_atPrime`), they are catenary too: Cohen–Macaulay
+rings are universally catenary (Stacks, Lemma 10.105.9 (00NM)). For instance, every Noetherian
+domain of dimension at most one is universally catenary, being Cohen–Macaulay.
 
-In a catenary ring every saturated chain of primes from `p` to `q` has length `ht (q / p)`, so in a
-Cohen–Macaulay ring every saturated chain of primes from a minimal prime to `q` has length `ht q`.
-For a Noetherian local ring all of whose localizations at primes are Cohen–Macaulay, taking `q` to
-be the maximal ideal, this says that every maximal chain of primes has length `dim R`. Stacks,
-Lemma 10.103.9 (0AAE) proves this assuming only that `R` itself is Cohen–Macaulay; deducing that
-form from this one needs localization of Cohen–Macaulay modules (Stacks, Tag 0AAG).
+In a catenary ring every saturated chain of primes from $`p` to $`q` has length
+$`\operatorname{ht}(q / p)`, so in a Cohen–Macaulay ring every saturated chain of primes from a
+minimal prime to $`q` has length $`\operatorname{ht}(q)`. For a Noetherian local ring all of whose
+localizations at primes are Cohen–Macaulay, taking $`q` to be the maximal ideal, this says that
+every maximal chain of primes has length $`\dim R`. Stacks, Lemma 10.103.9 (0AAE) proves this
+assuming only that $`R` itself is Cohen–Macaulay; deducing that form from this one needs
+localization of Cohen–Macaulay modules (Stacks, Tag 0AAG).
 
 ## Main results
 
-* `Module.IsCohenMacaulay.height_add_height_map_quotientMk`: if `R_q` is Cohen–Macaulay, then
-  `ht p + ht (q / p) = ht q` for every prime `p ⊆ q`.
-* `TauCeti.Excellence.isCatenary_of_forall_isCohenMacaulay`: a Noetherian ring whose localizations
-  at all primes are Cohen–Macaulay is catenary.
-* `TauCeti.Excellence.length_eq_height_of_forall_isCohenMacaulay`: in such a ring, a saturated chain
-  of primes from a minimal prime to `q` has length `ht q`.
-* `TauCeti.Excellence.isUniversallyCatenary_of_forall_isCohenMacaulay`: a Noetherian ring whose
-  localizations at all primes are Cohen–Macaulay is universally catenary.
-* `TauCeti.Excellence.isUniversallyCatenary_of_isDomain_of_krullDimLE_one`: a Noetherian domain of
-  dimension at most one is universally catenary.
+* {forward}`Module.IsCohenMacaulay.height_add_height_map_quotientMk`: if $`R_q` is Cohen–Macaulay,
+  then $`\operatorname{ht}(p) + \operatorname{ht}(q / p) = \operatorname{ht}(q)` for every prime
+  $`p \subseteq q`.
+* {forward}`TauCeti.Excellence.isCatenary_of_forall_isCohenMacaulay`: a Noetherian ring whose
+  localizations at all primes are Cohen–Macaulay is catenary.
+* {forward}`TauCeti.Excellence.length_eq_height_of_forall_isCohenMacaulay`: in such a ring, a
+  saturated chain of primes from a minimal prime to $`q` has length $`\operatorname{ht}(q)`.
+* {forward}`TauCeti.Excellence.isUniversallyCatenary_of_forall_isCohenMacaulay`: a Noetherian ring
+  whose localizations at all primes are Cohen–Macaulay is universally catenary.
+* {forward}`TauCeti.Excellence.isUniversallyCatenary_of_isDomain_of_krullDimLE_one`: a Noetherian
+  domain of dimension at most one is universally catenary.
 
 ## References
 
@@ -64,8 +71,9 @@ namespace Module.IsCohenMacaulay
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 
-/-- **Additivity of heights.** For primes `p ⊆ q` of a Noetherian ring `R` such that `R_q` is
-Cohen–Macaulay, `ht p + ht (q / p) = ht q`, where `q / p` is the image of `q` in `R ⧸ p`. -/
+/-- *Additivity of heights.* For primes $`p \subseteq q` of a Noetherian ring {lean}`R` such that
+$`R_q` is Cohen–Macaulay, $`\operatorname{ht}(p) + \operatorname{ht}(q / p) = \operatorname{ht}(q)`,
+where $`q / p` is the image of {lean}`q` in $`R / p`. -/
 theorem height_add_height_map_quotientMk {p q : Ideal R} [p.IsPrime] [q.IsPrime]
     (h : IsCohenMacaulay (Localization.AtPrime q) (Localization.AtPrime q)) (hpq : p ≤ q) :
     p.height + (q.map (Ideal.Quotient.mk p)).height = q.height := by
@@ -99,7 +107,7 @@ namespace TauCeti.Excellence
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 
-/-- **Cohen–Macaulay rings are catenary.** A Noetherian ring whose localizations at all primes are
+/-- *Cohen–Macaulay rings are catenary.* A Noetherian ring whose localizations at all primes are
 Cohen–Macaulay is catenary. This is the first step of the proof of Stacks, Lemma 10.105.9 (00NM),
 that such a ring is universally catenary. -/
 theorem isCatenary_of_forall_isCohenMacaulay
@@ -115,12 +123,12 @@ theorem isCatenary_of_forall_isCohenMacaulay
   rw [← hqr', ← hpq', add_assoc] at hpr
   exact (WithTop.add_left_inj Ideal.height_ne_top_of_isPrime).1 hpr
 
-/-- **Saturated chains of primes in a Cohen–Macaulay ring.** In a Noetherian ring whose
-localizations at all primes are Cohen–Macaulay, every saturated chain of primes
-`p₀ ⋖ p₁ ⋖ ⋯ ⋖ pₙ` starting at a minimal prime has length `n = ht pₙ`. For a local ring and
-`pₙ` the maximal ideal, `ht pₙ = dim R`: every maximal chain of primes has length `dim R`. This is
-Stacks, Lemma 10.103.9 (0AAE) under the stronger hypothesis that every localization of `R` is
-Cohen–Macaulay, not only `R` itself. -/
+/-- *Saturated chains of primes in a Cohen–Macaulay ring.* In a Noetherian ring whose localizations
+at all primes are Cohen–Macaulay, every saturated chain of primes
+$`p_0 \lessdot p_1 \lessdot \cdots \lessdot p_n` starting at a minimal prime has length
+$`n = ht p_n`. For a local ring and $`p_n` the maximal ideal, $`ht p_n = \dim R`: every maximal
+chain of primes has length $`\dim R`. This is Stacks, Lemma 10.103.9 (0AAE) under the stronger
+hypothesis that every localization of {lean}`R` is Cohen–Macaulay, not only {lean}`R` itself. -/
 theorem length_eq_height_of_forall_isCohenMacaulay
     (h : ∀ (q : Ideal R) [q.IsPrime],
       Module.IsCohenMacaulay (Localization.AtPrime q) (Localization.AtPrime q))
@@ -134,7 +142,7 @@ theorem length_eq_height_of_forall_isCohenMacaulay
   rw [← (h s.last.asIdeal).height_add_height_map_quotientMk hle, ← WithBot.coe_inj.1 hlen,
     Ideal.height_eq_zero_iff.2 hs, zero_add]
 
-/-- **Cohen–Macaulay rings are universally catenary.** A Noetherian ring whose localizations at all
+/-- *Cohen–Macaulay rings are universally catenary.* A Noetherian ring whose localizations at all
 primes are Cohen–Macaulay is universally catenary: polynomial rings in finitely many variables over
 it are again Cohen–Macaulay, hence catenary. Stacks, Lemma 10.105.9 (00NM). -/
 @[stacks 00NM]
@@ -146,8 +154,8 @@ theorem isUniversallyCatenary_of_forall_isCohenMacaulay
     isCatenary_of_forall_isCohenMacaulay (MvPolynomial.isCohenMacaulay_localization_atPrime h)⟩
 
 /-- A Noetherian domain of dimension at most one, such as a Dedekind domain or the cusp
-`k[t², t³]`, is universally catenary: its local rings are Noetherian local domains of dimension at
-most one, hence Cohen–Macaulay. -/
+$`k[t^2, t^3]`, is universally catenary: its local rings are Noetherian local domains of dimension
+at most one, hence Cohen–Macaulay. -/
 theorem isUniversallyCatenary_of_isDomain_of_krullDimLE_one [IsDomain R] [Ring.KrullDimLE 1 R] :
     IsUniversallyCatenary R :=
   isUniversallyCatenary_of_forall_isCohenMacaulay fun q _ ↦

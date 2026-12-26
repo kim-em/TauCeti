@@ -13,6 +13,9 @@ public import Mathlib.Topology.Maps.OpenQuotient
 public import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete ideal quotients of the finite ideles
@@ -25,33 +28,40 @@ a compact open subgroup. The ideal class group is the further discrete quotient 
 principal finite ideles.
 
 This file supplies the topological part of the arithmetic dictionary established by
-`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal` and `toClassGroup`. Local constancy
-is stated without assigning a topology to either ideal carrier. The open-quotient
-statements apply to any discrete topology on those carriers. For finite `S`, the file also
-shows that the `S`-integral finite ideles `∏_{v ∈ S} K_vˣ × ∏_{v ∉ S} 𝒪_vˣ` carry the product
+{name}`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal` and
+{forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`toClassGroup`. Local constancy is stated
+without assigning a topology to either ideal carrier. The open-quotient statements apply to any
+discrete topology on those carriers. For finite $`S`, the file also shows that the $`S`-integral
+finite ideles $`\prod_{v \in S} K_v^x \times \prod_{v \notin S} \mathcal{O}_v^x` carry the product
 topology of the local unit groups.
 
-For the arithmetic maps in `IsDedekindDomain.FiniteAdeleRing`, use:
+For the arithmetic maps in {name}`IsDedekindDomain.FiniteAdeleRing`, use:
 
-* `TauCeti.isOpen_integralUnits` and `TauCeti.isCompact_integralUnits` for `integralUnits`,
-  `IsDedekindDomain.FiniteAdeleRing.preimage_unitsContinuousMulEquiv_box`: under
-  `unitsContinuousMulEquiv`, `integralUnits` is the coordinate box with factors `𝒪_vˣ`, and
-  `TauCeti.le_integralUnits_of_isCompact`: every compact subgroup lies in `integralUnits`, so
-  by `TauCeti.map_det_le_integralUnits_of_isCompact` do the determinants of a compact subgroup
-  of `GLₙ(𝔸_f)`;
-* `Subgroup.finiteIndex_levelUnits`: base-ring units at an open level have finite index when the
-  local integer rings are compact;
-* `TauCeti.isOpen_sIntegralUnits`, `TauCeti.isClosed_sIntegralUnits` and
-  `IsDedekindDomain.FiniteAdeleRing.isEmbedding_coe_sIntegralUnits` for `sIntegralUnits`;
-* `TauCeti.isLocallyConstant_toFractionalIdeal` and
-  `TauCeti.isOpenQuotientMap_toFractionalIdeal` for `toFractionalIdeal`;
-* `TauCeti.isLocallyConstant_toClassGroup` and `TauCeti.isOpenQuotientMap_toClassGroup`
-  for `toClassGroup`.
+* {forward}`TauCeti.isOpen_integralUnits` and {forward}`TauCeti.isCompact_integralUnits` for
+  {forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`integralUnits`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.preimage_unitsContinuousMulEquiv_box`: under
+  {forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`unitsContinuousMulEquiv`,
+  {forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`integralUnits` is the coordinate box with
+  factors $`\mathcal{O}_v^x`, and {forward}`TauCeti.le_integralUnits_of_isCompact`: every compact
+  subgroup lies in {forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`integralUnits`, so by
+  {forward}`TauCeti.map_det_le_integralUnits_of_isCompact` do the determinants of a compact subgroup
+  of $`\operatorname{GL}_n(\mathbb{A}_f)`;
+* {forward}`Subgroup.finiteIndex_levelUnits`: base-ring units at an open level have finite index
+  when the local integer rings are compact;
+* {forward}`TauCeti.isOpen_sIntegralUnits`, {forward}`TauCeti.isClosed_sIntegralUnits` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.isEmbedding_coe_sIntegralUnits` for
+  {forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`sIntegralUnits`;
+* {forward}`TauCeti.isLocallyConstant_toFractionalIdeal` and
+  {forward}`TauCeti.isOpenQuotientMap_toFractionalIdeal` for
+  {name}`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal`;
+* {forward}`TauCeti.isLocallyConstant_toClassGroup` and
+  {forward}`TauCeti.isOpenQuotientMap_toClassGroup` for
+  {forward_lean (ns := IsDedekindDomain.FiniteAdeleRing)}`toClassGroup`.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §16.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §16.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -78,7 +88,7 @@ theorem isCompact_integralUnits
   exact Submonoid.units_isCompact (isCompact_integralAdeles (R := R) (K := K))
 
 variable {R K} in
-/-- **The units at an open level have finite index.** If the local integer rings are compact, the
+/-- *The units at an open level have finite index.* If the local integer rings are compact, the
 base-ring units whose principal finite ideles lie in an open subgroup have finite index. -/
 theorem _root_.Subgroup.finiteIndex_levelUnits
     [∀ v : HeightOneSpectrum R, CompactSpace (v.adicCompletionIntegers K)]
@@ -90,13 +100,13 @@ theorem _root_.Subgroup.finiteIndex_levelUnits
   exact Subgroup.relIndex_comap_ne_zero _
     (Subgroup.relIndex_ne_zero_of_isOpen_of_isCompact hU (isCompact_integralUnits R K))
 
-/-- The `S`-integral finite ideles form an open subgroup of the finite idele group. -/
+/-- The {lean}`S`-integral finite ideles form an open subgroup of the finite idele group. -/
 theorem isOpen_sIntegralUnits (S : Set (HeightOneSpectrum R)) :
     IsOpen (sIntegralUnits R K S : Set (FiniteAdeleRing R K)ˣ) :=
   Subgroup.isOpen_mono (sIntegralUnits_mono R K (Set.empty_subset S))
     (sIntegralUnits_empty R K ▸ isOpen_integralUnits R K)
 
-/-- The `S`-integral finite ideles form a closed subgroup of the finite idele group. -/
+/-- The {lean}`S`-integral finite ideles form a closed subgroup of the finite idele group. -/
 theorem isClosed_sIntegralUnits (S : Set (HeightOneSpectrum R)) :
     IsClosed (sIntegralUnits R K S : Set (FiniteAdeleRing R K)ˣ) :=
   Subgroup.isClosed_of_isOpen _ (isOpen_sIntegralUnits R K S)
@@ -113,8 +123,8 @@ theorem isLocallyConstant_toFractionalIdeal :
   exact isOpen_integralUnits R K
 
 variable {R K} in
-/-- **Every compact subgroup of the finite ideles is contained in the everywhere-integral
-units** `integralUnits R K`. -/
+/-- *Every compact subgroup of the finite ideles is contained in the everywhere-integral
+units* {lean}`integralUnits R K`. -/
 theorem le_integralUnits_of_isCompact {H : Subgroup (FiniteAdeleRing R K)ˣ}
     (hH : IsCompact (H : Set (FiniteAdeleRing R K)ˣ)) : H ≤ integralUnits R K := by
   -- The fractional-ideal map is locally constant, so it takes finitely many values on `H`;
@@ -136,7 +146,8 @@ theorem le_integralUnits_of_isCompact {H : Subgroup (FiniteAdeleRing R K)ˣ}
   exact (mul_eq_zero.mp h0).resolve_left (by exact_mod_cast hn.ne')
 
 variable {R K} in
-/-- **The determinants of a compact subgroup of `GLₙ(𝔸_f)` are everywhere-integral units.** -/
+/-- *The determinants of a compact subgroup of $`\operatorname{GL}_n(\mathbb{A}_f)` are
+everywhere-integral units.* -/
 theorem map_det_le_integralUnits_of_isCompact {n : Type*} [Fintype n] [DecidableEq n]
     {U : Subgroup (GL n (FiniteAdeleRing R K))}
     (hU : IsCompact (U : Set (GL n (FiniteAdeleRing R K)))) :
@@ -176,11 +187,11 @@ open HeightOneSpectrum
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **For finite `S`, the `S`-integral finite ideles carry the product topology** of
-`∏_{v ∈ S} K_vˣ × ∏_{v ∉ S} 𝒪_vˣ`: reading off the local units embeds them topologically into the
-full product `∏_v K_vˣ` of the local unit groups. Finiteness of `S` cannot be dropped in general:
-for `S = Set.univ` this would say that the units topology of the finite ideles is the product
-topology. -/
+/-- *For finite {lean}`S`, the {lean}`S`-integral finite ideles carry the product topology* of
+$`\prod_{v \in S} K_v^x \times \prod_{v \notin S} \mathcal{O}_v^x`: reading off the local units
+embeds them topologically into the full product $`\prod_v K_v^x` of the local unit groups.
+Finiteness of {lean}`S` cannot be dropped in general: for {lean}`S = Set.univ` this would say that
+the units topology of the finite ideles is the product topology. -/
 theorem isEmbedding_coe_sIntegralUnits {S : Set (HeightOneSpectrum R)} (hS : S.Finite) :
     Topology.IsEmbedding fun x : sIntegralUnits R K S ↦ ⇑(unitsContinuousMulEquiv R K x) := by
   refine TauCeti.isEmbedding_restrictedProduct_coe_comp
@@ -194,9 +205,9 @@ theorem isEmbedding_coe_sIntegralUnits {S : Set (HeightOneSpectrum R)} (hS : S.F
   exact mem_sIntegralUnits_iff.mp x.property v hv
 
 variable (R K) in
-/-- Under the isomorphism `unitsContinuousMulEquiv` of the finite ideles with the restricted
-product of the `K_vˣ`, the everywhere-integral finite ideles are the preimage of the coordinate
-box with factors the local integral units `𝒪_vˣ`. -/
+/-- Under the isomorphism {name}`unitsContinuousMulEquiv` of the finite ideles with the restricted
+product of the $`K_v^x`, the everywhere-integral finite ideles are the preimage of the coordinate
+box with factors the local integral units $`\mathcal{O}_v^x`. -/
 theorem preimage_unitsContinuousMulEquiv_box :
     unitsContinuousMulEquiv R K ⁻¹' RestrictedProduct.box (fun v : HeightOneSpectrum R ↦
         ((Submonoid.ofClass (v.adicCompletionIntegers K)).units : Set (v.adicCompletion K)ˣ)) =

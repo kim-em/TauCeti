@@ -8,15 +8,18 @@ module
 public import TauCeti.RingTheory.CyclicCohomology.ConnesOperator
 public import TauCeti.RingTheory.HochschildCohomology.Complex
 
+set_option doc.verso true
+
 /-!
 # Normalized Hochschild cochains
 
-A normalized Hochschild cochain vanishes whenever any argument other than the zeroth is the
-unit. These are the cochains dual to normalized chains `A ⊗ (A / k1) ⊗ ⋯ ⊗ (A / k1)`.
-The Hochschild coboundary and Connes' operator preserve this submodule, giving its mixed
-complex structure. The underlying cochain complex and its inclusion into the full Hochschild
-complex use the native `CochainComplex` API. On normalized cochains the formula for `B` reduces
-to the signed cyclic sum of `φ(1, a₀, …, aₙ)`.
+A normalized Hochschild cochain vanishes whenever any argument other than the zeroth is the unit.
+These are the cochains dual to normalized chains
+$`A \otimes (A / k_1) \otimes \cdots \otimes (A / k_1)`. The Hochschild coboundary and Connes'
+operator preserve this submodule, giving its mixed complex structure. The underlying cochain complex
+and its inclusion into the full Hochschild complex use the native {name}`CochainComplex` API. On
+normalized cochains the formula for $`B` reduces to the signed cyclic sum of
+$`\varphi(1, a_0, \ldots, a_n)`.
 
 On the ground ring every normalized cochain of positive degree vanishes.
 
@@ -26,8 +29,8 @@ are normalized.
 
 ## References
 
-* J.-L. Loday, *Cyclic Homology*, §§1.1 and 2.1 (normalized Hochschild mixed complex).
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§1.1 and 2.1 (normalized Hochschild mixed complex).
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
 -/
 
 public section
@@ -95,7 +98,7 @@ section GroundRing
 variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
 /-- On the ground ring every normalized cochain of positive degree vanishes: it is the product
-cochain of its value on `(1, …, 1)`, and that value is zero. -/
+cochain of its value on $`(1, \ldots, 1)`, and that value is zero. -/
 theorem normalizedHochschildCochains_self_succ (n : ℕ) :
     normalizedHochschildCochains R R M (n + 1) = ⊥ := by
   refine eq_bot_iff.2 fun φ hφ ↦ ?_
@@ -176,7 +179,7 @@ theorem connesB_eq_cyclicNorm_barContraction_of_mem_normalizedHochschildCochains
       hφ _ (0 : Fin (n + 1)).succ (Fin.succ_ne_zero _) (by simp), smul_zero]
   rw [connesB_apply, map_sub, hs, sub_zero]
 
-/-- The signed cyclic-sum formula for `B` on normalized cochains, dual to the formula on
+/-- The signed cyclic-sum formula for $`B` on normalized cochains, dual to the formula on
 normalized Hochschild chains. -/
 theorem connesB_apply_of_mem_normalizedHochschildCochains
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M}
@@ -188,7 +191,7 @@ theorem connesB_apply_of_mem_normalizedHochschildCochains
     cyclicNorm_apply]
   simp only [barContraction_apply]
 
-/-- `B` of a normalized cochain vanishes if any argument is the unit, including the zeroth. -/
+/-- $`B` of a normalized cochain vanishes if any argument is the unit, including the zeroth. -/
 theorem connesB_apply_eq_zero_of_mem_normalizedHochschildCochains
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M}
     (hφ : φ ∈ normalizedHochschildCochains R A M (n + 1))
@@ -220,7 +223,7 @@ theorem coe_normalizedConnesB (φ : normalizedHochschildCochains R A M (n + 1)) 
     (normalizedConnesB R A M n φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) =
       connesB R A M n φ := (rfl)
 
-/-- A cyclic normalized cochain of positive degree is killed by `B`. -/
+/-- A cyclic normalized cochain of positive degree is killed by $`B`. -/
 theorem normalizedConnesB_eq_zero_of_mem_cyclicCochains
     {φ : normalizedHochschildCochains R A M (n + 1)}
     (hφ : (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M) ∈ cyclicCochains R A M (n
@@ -275,7 +278,7 @@ theorem normalizedHochschildCoboundary_normalizedConnesB_add
     coe_normalizedConnesB] using
     hochschildCoboundary_connesB_add_connesB_hochschildCoboundary φ.val
 
-/-- The mixed-complex identity at the bottom degree: `B b = 0` on degree-zero cochains. -/
+/-- The mixed-complex identity at the bottom degree: $`B b = 0` on degree-zero cochains. -/
 @[simp]
 theorem normalizedConnesB_normalizedHochschildCoboundary_zero
     (φ : normalizedHochschildCochains R A M 0) :
@@ -317,7 +320,7 @@ def normalizedHochschildCochainComplex : CochainComplex (ModuleCat R) ℕ :=
       exact LinearMap.ext fun φ ↦
         normalizedHochschildCoboundary_normalizedHochschildCoboundary φ
 
-/-- The degree-`n` term of the normalized complex is the module of normalized cochains. -/
+/-- The degree-{lean}`n` term of the normalized complex is the module of normalized cochains. -/
 def normalizedHochschildCochainComplexXIso (n : ℕ) :
     (normalizedHochschildCochainComplex R A M).X n ≅
       ModuleCat.of R (normalizedHochschildCochains R A M n) := Iso.refl _

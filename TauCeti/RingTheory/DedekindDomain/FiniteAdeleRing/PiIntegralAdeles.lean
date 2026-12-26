@@ -8,33 +8,38 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 import TauCeti.LinearAlgebra.Pi.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral vectors `Ôⁱ` of the finite adeles
+# The integral vectors $`\hat{O}^i` of the finite adeles
 
-Let `R` be a Dedekind domain with fraction field `K` and `Ô = ∏_v 𝒪_v` the integral finite adeles
-(`IsDedekindDomain.FiniteAdeleRing.integralAdeles`). For an index type `ι`, the vectors of
-`𝔸_fⁱ` all of whose coordinates are integral form the additive subgroup `Ôⁱ`, the standard
-lattice of `𝔸_fⁱ`. For finite `ι` it is open, as `Ô` is.
+Let $`R` be a Dedekind domain with fraction field $`K` and $`\hat{O} = \prod_v \mathcal{O}_v` the
+integral finite adeles ({name}`IsDedekindDomain.FiniteAdeleRing.integralAdeles`). For an index type
+$`\iota`, the vectors of $`\mathbb{A}_f^i` all of whose coordinates are integral form the additive
+subgroup $`\hat{O}^i`, the standard lattice of $`\mathbb{A}_f^i`. For finite $`\iota` it is open, as
+{forward_lean}`Ô` is.
 
 For the finite adeles of a CM field it carries the lattice vacuum of the Weil representation at
 the finite places.
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.piIntegralAdeles R K ι`: the additive subgroup `Ôⁱ` of
-  `ι → FiniteAdeleRing R K`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.piIntegralAdeles` of $`R`, $`K`, $`\iota`: the
+  additive subgroup $`\hat{O}^i` of $`\iota \to \operatorname{FiniteAdeleRing}(R, K)`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.mem_piIntegralAdeles`,
-  `IsDedekindDomain.FiniteAdeleRing.coe_piIntegralAdeles`: membership is integrality of every
-  coordinate, and `Ôⁱ` is the box `Set.univ.pi fun _ ↦ Ô`.
-* `IsDedekindDomain.FiniteAdeleRing.mem_comap_piIntegralAdeles`: a vector lies in the preimage
-  of `Ôⁱ` under a matrix `A` exactly when every coordinate of `A *ᵥ a` is integral.
-* `IsDedekindDomain.FiniteAdeleRing.toAddSubgroup_range_compLeft_algebraLinearMap`: `Ôⁱ` is the
-  image of the `Ô`-module `ι → Ô`.
-* `IsDedekindDomain.FiniteAdeleRing.isOpen_piIntegralAdeles`: `Ôⁱ` is open for finite `ι`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_piIntegralAdeles`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.coe_piIntegralAdeles`: membership is integrality of
+  every coordinate, and $`\hat{O}^i` is the box {forward_lean}`Set.univ.pi fun _ ↦ Ô`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_comap_piIntegralAdeles`: a vector lies in the
+  preimage of $`\hat{O}^i` under a matrix $`A` exactly when every coordinate of $`A a` is integral.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.toAddSubgroup_range_compLeft_algebraLinearMap`:
+  $`\hat{O}^i` is the image of the {forward_lean}`Ô`-module {forward_lean}`ι → Ô`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.isOpen_piIntegralAdeles`: $`\hat{O}^i` is open for
+  finite $`\iota`.
 -/
 
 public section
@@ -48,20 +53,21 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable (R : Type*) [CommRing R] [IsDedekindDomain R]
   (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (ι : Type*)
 
-/-- The **integral vectors** `Ôⁱ`: the additive subgroup of `ι → FiniteAdeleRing R K` of the
-vectors all of whose coordinates are integral finite adeles. -/
+/-- The *integral vectors* $`\hat{O}^i`: the additive subgroup of {lean}`ι → FiniteAdeleRing R K` of
+the vectors all of whose coordinates are integral finite adeles. -/
 def piIntegralAdeles : AddSubgroup (ι → FiniteAdeleRing R K) :=
   AddSubgroup.pi Set.univ fun _ ↦ (integralAdeles R K).toSubring.toAddSubgroup
 
 variable {R K ι}
 
-/-- A vector lies in `Ôⁱ` exactly when each of its coordinates is integral. -/
+/-- A vector lies in $`\hat{O}^i` exactly when each of its coordinates is integral. -/
 @[simp]
 theorem mem_piIntegralAdeles {x : ι → FiniteAdeleRing R K} :
     x ∈ piIntegralAdeles R K ι ↔ ∀ i, x i ∈ integralAdeles R K := by
   simp [piIntegralAdeles, AddSubgroup.mem_pi]
 
-/-- `Ôⁱ` is the image of the `Ô`-module `ι → Ô` under the coordinatewise inclusion. -/
+/-- $`\hat{O}^i` is the image of the {forward_lean}`Ô`-module {forward_lean}`ι → Ô` under the
+coordinatewise inclusion. -/
 @[simp]
 theorem toAddSubgroup_range_compLeft_algebraLinearMap :
     (LinearMap.range ((Algebra.linearMap (integralAdeles R K) (FiniteAdeleRing R K)).compLeft
@@ -70,8 +76,8 @@ theorem toAddSubgroup_range_compLeft_algebraLinearMap :
   rw [Submodule.mem_toAddSubgroup, Subalgebra.mem_range_compLeft_algebraLinearMap_iff,
     mem_piIntegralAdeles]
 
-/-- A vector lies in the preimage of `Ôⁱ` under a matrix `A` exactly when its image under `A` is
-integral in every coordinate. -/
+/-- A vector lies in the preimage of $`\hat{O}^i` under a matrix {lean}`A` exactly when its image
+under {lean}`A` is integral in every coordinate. -/
 theorem mem_comap_piIntegralAdeles {m : Type*} [Fintype ι]
     {A : Matrix m ι (FiniteAdeleRing R K)} {a : ι → FiniteAdeleRing R K} :
     a ∈ (piIntegralAdeles R K m).comap A.mulVecLin.toAddMonoidHom ↔
@@ -81,14 +87,14 @@ theorem mem_comap_piIntegralAdeles {m : Type*} [Fintype ι]
 
 variable (R K ι)
 
-/-- `Ôⁱ` is the box with every factor `Ô`. -/
+/-- $`\hat{O}^i` is the box with every factor {forward_lean}`Ô`. -/
 theorem coe_piIntegralAdeles :
     (piIntegralAdeles R K ι : Set (ι → FiniteAdeleRing R K)) =
       Set.univ.pi fun _ ↦ (integralAdeles R K : Set (FiniteAdeleRing R K)) := by
   ext x
   simp
 
-/-- For finite `ι`, `Ôⁱ` is open in `ι → FiniteAdeleRing R K`. -/
+/-- For finite {lean}`ι`, $`\hat{O}^i` is open in {lean}`ι → FiniteAdeleRing R K`. -/
 theorem isOpen_piIntegralAdeles [Finite ι] :
     IsOpen (piIntegralAdeles R K ι : Set (ι → FiniteAdeleRing R K)) := by
   rw [coe_piIntegralAdeles]

@@ -7,22 +7,26 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import Mathlib.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connections on modules
 
-Given a derivation `d : A → Ω`, a connection sends a section of an `A`-module `M` to an
-`M`-valued one-form and satisfies the Leibniz rule with symbol `d`. Taking the universal
+Given a derivation $`d : A \to \Omega`, a connection sends a section of an $`A`-module $`M` to an
+$`M`-valued one-form and satisfies the Leibniz rule with symbol $`d`. Taking the universal
 Kähler derivation gives ordinary algebraic connections. Taking its composite with a quotient
 of the differentials allows the same construction to be used for divided power differentials.
 
-A linear map between modules with connection is *horizontal* when it commutes with the
-connections. More generally, for a ring homomorphism `g : A → B`, a `g`-semilinear map of
-one-forms `φ : Ω → Ω'` and connections relative to derivations `d : A → Ω` and `d' : B → Ω'`, a
-`g`-semilinear map `f : M → N` is horizontal along `φ` when `∇' (f m) = (f ⊗ φ) (∇ m)`
-(`TauCeti.ModuleConnection.IsSemilinearHorizontal`). This covers maps over a change of base ring,
-such as a comparison map from algebraic to overconvergent coefficients, and Frobenius structures,
-which are semilinear over a Frobenius lift `σ : A → A`.
+A linear map between modules with connection is _horizontal_ when it commutes with the connections.
+More generally, for a ring homomorphism $`g : A \to B`, a $`g`-semilinear map of one-forms
+$`\varphi : \Omega \to \Omega'` and connections relative to derivations $`d : A \to \Omega` and
+$`d' : B \to \Omega'`, a $`g`-semilinear map $`f : M \to N` is horizontal along $`\varphi` when
+$`\nabla' (f m) = (f \otimes \varphi) (\nabla m)`
+({forward}`TauCeti.ModuleConnection.IsSemilinearHorizontal`). This covers maps over a change of base
+ring, such as a comparison map from algebraic to overconvergent coefficients, and Frobenius
+structures, which are semilinear over a Frobenius lift $`\sigma : A \to A`.
 
 ## References
 
@@ -38,7 +42,7 @@ namespace TauCeti
 variable {R A Ω : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
   [AddCommMonoid Ω] [Module A Ω] [Module R Ω]
 
-/-- A connection relative to `d` takes values in module-valued one-forms. -/
+/-- A connection relative to {lean}`d` takes values in module-valued one-forms. -/
 structure ModuleConnection (d : Derivation R A Ω) (M : Type*) [AddCommMonoid M] [Module A M]
     extends M →+ M ⊗[A] Ω where
   /-- The product rule for multiplication of a section by a scalar. -/
@@ -145,10 +149,11 @@ variable {S B Ω' Q : Type*} [CommSemiring S] [CommSemiring B] [Algebra S B]
   [AddCommMonoid Ω'] [Module B Ω'] [Module S Ω'] [AddCommMonoid Q] [Module B Q]
   {d' : Derivation S B Ω'} {g : A →+* B}
 
-/-- A `g`-semilinear map `f : M → Q` between modules with connections `∇` and `∇'`, relative to
-derivations `d : A → Ω` and `d' : B → Ω'`, is *horizontal along* the `g`-semilinear map of
-one-forms `φ : Ω → Ω'` when `∇' (f m) = (f ⊗ φ) (∇ m)` for every section `m`. For the identity of
-`A` and `φ = id` this is `TauCeti.ModuleConnection.IsHorizontal`. -/
+/-- A {lean}`g`-semilinear map $`f : M \to Q` between modules with connections $`\nabla` and
+$`\nabla'`, relative to derivations $`d : A \to \Omega` and $`d' : B \to \Omega'`, is _horizontal
+along_ the {lean}`g`-semilinear map of one-forms $`\varphi : \Omega \to \Omega'` when
+$`\nabla' (f m) = (f \otimes \varphi) (\nabla m)` for every section $`m`. For the identity of
+{lean}`A` and $`\varphi = id` this is {name}`TauCeti.ModuleConnection.IsHorizontal`. -/
 def IsSemilinearHorizontal (c : ModuleConnection d M) (c' : ModuleConnection d' Q)
     (φ : Ω →ₛₗ[g] Ω') (f : M →ₛₗ[g] Q) : Prop :=
   ∀ m, c' (f m) = TensorProduct.map f φ (c m)
@@ -178,8 +183,8 @@ theorem IsSemilinearHorizontal.comp {T C Ω'' P' : Type*} [CommSemiring T] [Comm
   rw [LinearMap.comp_apply, (isSemilinearHorizontal_iff c' c'' φ' f').mp hf',
     (isSemilinearHorizontal_iff c c' φ f).mp hf, TensorProduct.map_map]
 
-/-- The ring homomorphism `g` is horizontal along `φ` for the connections `d` and `d'` on the
-rings themselves exactly when `φ (d a) = d' (g a)` for every `a`. -/
+/-- The ring homomorphism {lean}`g` is horizontal along {lean}`φ` for the connections {lean}`d` and
+{lean}`d'` on the rings themselves exactly when {lean}`∀ a, φ (d a) = d' (g a)` for every $`a`. -/
 theorem isSemilinearHorizontal_moduleConnection_iff (φ : Ω →ₛₗ[g] Ω') :
     d.moduleConnection.IsSemilinearHorizontal d'.moduleConnection φ g.toSemilinearMap ↔
       ∀ a, φ (d a) = d' (g a) := by

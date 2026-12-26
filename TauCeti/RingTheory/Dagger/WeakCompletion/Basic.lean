@@ -11,71 +11,82 @@ import Mathlib.Data.Fintype.Order
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.RingTheory.AdicCompletion.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Monsky–Washnitzer weak completion
 
-Let `O` be a commutative ring, `π ∈ O`, and `S` a finitely generated `O`-algebra with
-`π`-adic completion `S^∧ = lim_m S ⧸ πᵐ S`. Choose generators `x₁, …, xₙ` of `S`. The *weak
-completion* `S† ⊆ S^∧` of Monsky and Washnitzer consists of the elements
+Let $`O` be a commutative ring, $`\pi \in O`, and $`S` a finitely generated $`O`-algebra with
+$`\pi`-adic completion $`S^\wedge = \lim_m S / \pi^m S`. Choose generators $`x_1, \ldots, x_n` of
+$`S`. The *weak completion* $`S^\dagger \subseteq S^\wedge` of Monsky and Washnitzer consists of the
+elements
 
-```text
+```
 z = ∑_{j ≥ 0} πʲ Pⱼ(x₁, …, xₙ),   Pⱼ ∈ O[X₁, …, Xₙ],   deg Pⱼ ≤ c (j + 1)
 ```
 
-for some constant `c`, the series converging `π`-adically. Membership is stated through the
-truncations: the image of `z` in `S ⧸ πᵏ S` is the partial sum over `j < k`. Over a complete
-discrete valuation ring `O` with uniformiser `π`, Monsky and Washnitzer describe these as the
+for some constant $`c`, the series converging $`\pi`-adically. Membership is stated through the
+truncations: the image of $`z` in $`S / \pi^k S` is the partial sum over $`j < k`. Over a complete
+discrete valuation ring $`O` with uniformiser $`\pi`, Monsky and Washnitzer describe these as the
 images of the overconvergent series with integral coefficients
-(`TauCeti.Dagger.intWashnitzerAlgebra`) under `Xᵢ ↦ xᵢ`. In that setting, for a smooth
-`O`-algebra `S`, the de Rham cohomology of `S† ⊗_O K`, where `K` is the fraction field of `O`,
-is the Monsky–Washnitzer cohomology of the reduction `S ⊗_O k` over the residue field `k`.
+({name (scope := "TauCeti.RingTheory.Dagger.IntegralWashnitzer.Basic")}`TauCeti.Dagger.intWashnitzerAlgebra`)
+under $`X_i \mapsto x_i`. In that setting, for a smooth $`O`-algebra $`S`, the de Rham cohomology of
+$`S^\dagger \otimes_O K`, where $`K` is the fraction field of $`O`, is the Monsky–Washnitzer
+cohomology of the reduction $`S \otimes_O k` over the residue field $`k`.
 
-The growth condition is invariant under a change of generators. If every `xᵢ` is a polynomial of
-degree at most `D` in other generators `y`, then `Pⱼ(x) = Qⱼ(y)` with `deg Qⱼ ≤ D c (j + 1)`
-(`MvPolynomial.totalDegree_aeval_le`). Truncated products of such series are the truncations of
-their Cauchy products, so the degree-growth set is closed under multiplication. Hence `S†` is
-an `O`-subalgebra of `S^∧` which does not depend on the chosen generators.
+The growth condition is invariant under a change of generators. If every $`x_i` is a polynomial of
+degree at most $`D` in other generators $`y`, then $`P_j(x) = Q_j(y)` with
+$`\deg Q_j \le D c (j + 1)` ({name}`MvPolynomial.totalDegree_aeval_le`). Truncated products of such
+series are the truncations of their Cauchy products, so the degree-growth set is closed under
+multiplication. Hence $`S^\dagger` is an $`O`-subalgebra of $`S^\wedge` which does not depend on the
+chosen generators.
 
-Nothing here assumes that `O` is a discrete valuation ring or that `π` is a uniformiser. For
-`π = 0` the map `S → S^∧` is bijective, so `S† = S^∧` by `weakCompletion_eq_top_of_surjective`; for
-`π` a unit the completion is the zero ring.
+Nothing here assumes that $`O` is a discrete valuation ring or that $`\pi` is a uniformiser. For
+$`\pi = 0` the map $`S \to S^\wedge` is bijective, so $`S^\dagger = S^\wedge` by
+{forward (full := TauCeti.Dagger.weakCompletion_eq_top_of_surjective)}`weakCompletion_eq_top_of_surjective`;
+for $`\pi` a unit the completion is the zero ring.
 
 ## Main definitions
 
-* `TauCeti.Dagger.piAdicCompletion π S`: the `π`-adic completion `S^∧` of `S`.
-* `TauCeti.Dagger.weakCompletionSet π x`: the elements of `S^∧` with a degree-growth expansion
-  in a family `x` of elements of `S`.
-* `TauCeti.Dagger.weakCompletion π S`: the weak completion `S†`, the subalgebra of `S^∧` given by
-  the degree-growth set of a chosen finite generating family.
-* `TauCeti.Dagger.weakCompletion.of π S`: the map `S → S†`.
+* {forward}`TauCeti.Dagger.piAdicCompletion` of $`\pi` and $`S`: the $`\pi`-adic completion
+  $`S^\wedge` of $`S`.
+* {forward}`TauCeti.Dagger.weakCompletionSet` of $`\pi` and $`x`: the elements of $`S^\wedge` with
+  a degree-growth expansion in a family $`x` of elements of $`S`.
+* {forward}`TauCeti.Dagger.weakCompletion` of $`\pi` and $`S`: the weak completion $`S^\dagger`, the
+  subalgebra of $`S^\wedge` given by the degree-growth set of a chosen finite generating family.
+* {forward}`TauCeti.Dagger.weakCompletion.of` of $`\pi` and $`S`: the map $`S \to S^\dagger`.
 
 ## Main results
 
-* `TauCeti.Dagger.weakCompletionSet_subset_of_forall_mem_adjoin`: the degree-growth set grows
-  along a change of generators.
-* `TauCeti.Dagger.coe_weakCompletion`: `S†` is the degree-growth set of every finite generating
-  family of `S`; in particular it does not depend on the generators.
-* `TauCeti.Dagger.algebraMap_mem_weakCompletion`: `S†` contains the image of `S`.
-* `TauCeti.Dagger.weakCompletion.of_injective_iff`: `S → S†` is injective iff `S` is
-  `π`-adically separated.
-* `TauCeti.Dagger.weakCompletion_eq_top_of_surjective`: if `S → S^∧` is surjective, `S† = S^∧`.
-* `TauCeti.Dagger.weakCompletion_eq_top_of_finite` and
-  `TauCeti.Dagger.weakCompletion_self_eq_top`: if `S` is module-finite over `O` (in particular for
-  `S = O`), `S† = S^∧`.
-* `TauCeti.Dagger.weakCompletion.of_bijective_of_isAdicComplete` and
-  `TauCeti.Dagger.weakCompletion.of_bijective_of_isNilpotent`: if `S` is `π`-adically complete (in
-  particular if the image of `π` in `S` is nilpotent), `S → S†` is bijective.
-* `TauCeti.Dagger.weakCompletion.of_bijective_iff_of_finite` and
-  `TauCeti.Dagger.weakCompletion.of_self_bijective_iff`: for module-finite `S` over `O` (in
-  particular for `S = O`), `S → S†` is bijective iff `S` is `π`-adically complete.
+* {forward}`TauCeti.Dagger.weakCompletionSet_subset_of_forall_mem_adjoin`: the degree-growth set
+  grows along a change of generators.
+* {forward}`TauCeti.Dagger.coe_weakCompletion`: $`S^\dagger` is the degree-growth set of every
+  finite generating family of $`S`; in particular it does not depend on the generators.
+* {forward}`TauCeti.Dagger.algebraMap_mem_weakCompletion`: $`S^\dagger` contains the image of $`S`.
+* {forward}`TauCeti.Dagger.weakCompletion.of_injective_iff`: $`S \to S^\dagger` is injective iff
+  $`S` is $`\pi`-adically separated.
+* {forward}`TauCeti.Dagger.weakCompletion_eq_top_of_surjective`: if $`S \to S^\wedge` is surjective,
+  $`S^\dagger = S^\wedge`.
+* {forward}`TauCeti.Dagger.weakCompletion_eq_top_of_finite` and
+  {forward}`TauCeti.Dagger.weakCompletion_self_eq_top`: if $`S` is module-finite over $`O` (in
+  particular for $`S = O`), $`S^\dagger = S^\wedge`.
+* {forward}`TauCeti.Dagger.weakCompletion.of_bijective_of_isAdicComplete` and
+  {forward}`TauCeti.Dagger.weakCompletion.of_bijective_of_isNilpotent`: if $`S` is $`\pi`-adically
+  complete (in particular if the image of $`\pi` in $`S` is nilpotent), $`S \to S^\dagger` is
+  bijective.
+* {forward}`TauCeti.Dagger.weakCompletion.of_bijective_iff_of_finite` and
+  {forward}`TauCeti.Dagger.weakCompletion.of_self_bijective_iff`: for module-finite $`S` over $`O`
+  (in particular for $`S = O`), $`S \to S^\dagger` is bijective iff $`S` is $`\pi`-adically
+  complete.
 
 ## References
 
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968), §2.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23 (1986),
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968), §2.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23 (1986),
   §2.
-* K. Kedlaya, *Counting points on hyperelliptic curves using Monsky–Washnitzer cohomology*,
+* K. Kedlaya, _Counting points on hyperelliptic curves using Monsky–Washnitzer cohomology_,
   J. Ramanujan Math. Soc. 16 (2001), §2.
 -/
 
@@ -87,16 +98,17 @@ open Finset MvPolynomial
 
 variable {O : Type*} [CommRing O] (π : O) (S : Type*) [CommRing S] [Algebra O S]
 
-/-- The `π`-adic completion `S^∧ = lim_m S ⧸ πᵐ S` of an `O`-algebra `S`. -/
+/-- The {lean}`π`-adic completion $`S^\wedge = \lim_m S / \pi^m S` of an {lean}`O`-algebra
+{lean}`S`. -/
 abbrev piAdicCompletion : Type _ :=
   AdicCompletion (Ideal.span {algebraMap O S π}) S
 
 variable {S}
 
-/-- The degree-growth set of a family `x` of elements of `S`: the elements `z` of the `π`-adic
-completion with an expansion `z = ∑ⱼ πʲ Pⱼ(x)` for polynomials `Pⱼ` of total degree at most
-`c (j + 1)`, for some `c`. The expansion is recorded by its truncations: the image of `z` in
-`S ⧸ πᵏ S` is the partial sum over `j < k`. -/
+/-- The degree-growth set of a family {lean}`x` of elements of {lean}`S`: the elements $`z` of the
+{lean}`π`-adic completion with an expansion $`z = \sum_j \pi^j P_j(x)` for polynomials $`P_j` of
+total degree at most $`c(j + 1)`, for some $`c`. The expansion is recorded by its truncations: the
+image of $`z` in $`S / \pi^k S` is the partial sum over $`j < k`. -/
 def weakCompletionSet {ι : Type*} (x : ι → S) : Set (piAdicCompletion π S) :=
   {z | ∃ (c : ℕ) (P : ℕ → MvPolynomial ι O), (∀ j, (P j).totalDegree ≤ c * (j + 1)) ∧
     ∀ k, AdicCompletion.evalₐ _ k z =
@@ -114,8 +126,8 @@ theorem mem_weakCompletionSet_iff :
   Iff.rfl
 
 variable (π) in
-/-- The image of every element of the subalgebra generated by `x` has a degree-growth
-expansion in `x`, with a single nonzero term. -/
+/-- The image of every element of the subalgebra generated by {lean}`x` has a degree-growth
+expansion in {lean}`x`, with a single nonzero term. -/
 theorem algebraMap_mem_weakCompletionSet_of_mem_adjoin {s : S}
     (hs : s ∈ Algebra.adjoin O (Set.range x)) :
     algebraMap S (piAdicCompletion π S) s ∈ weakCompletionSet π x := by
@@ -165,8 +177,8 @@ theorem mul_mem_weakCompletionSet (hz : z ∈ weakCompletionSet π x)
     simp only [map_sum, map_mul, map_pow]
     exact TauCeti.sum_range_pow_mul_mul_sum_range_pow_mul_of_pow_eq_zero hπ _ _
 
-/-- The degree-growth set grows along a change of generators: if every `xᵢ` lies in the
-subalgebra generated by `y`, then an expansion in `x` is also one in `y`. -/
+/-- The degree-growth set grows along a change of generators: if every $`x_i` lies in the
+subalgebra generated by {lean}`y`, then an expansion in {lean}`x` is also one in {lean}`y`. -/
 theorem weakCompletionSet_subset_of_forall_mem_adjoin [Finite ι] {κ : Type*} {y : κ → S}
     (h : ∀ i, x i ∈ Algebra.adjoin O (Set.range y)) :
     weakCompletionSet π x ⊆ weakCompletionSet π y := by
@@ -216,9 +228,10 @@ section FiniteType
 
 variable (S) [Algebra.FiniteType O S]
 
-/-- The weak completion `S† ⊆ S^∧` of a finitely generated `O`-algebra `S`: the degree-growth set
-of a chosen finite generating family, an `O`-subalgebra of the `π`-adic completion. By
-`coe_weakCompletion` it is the degree-growth set of every finite generating family. -/
+/-- The weak completion $`S^\dagger \subseteq S^\wedge` of a finitely generated {lean}`O`-algebra
+{lean}`S`: the degree-growth set of a chosen finite generating family, an {lean}`O`-subalgebra of
+the {lean}`π`-adic completion. By {forward}`coe_weakCompletion` it is the degree-growth set of every
+finite generating family. -/
 noncomputable def weakCompletion : Subalgebra O (piAdicCompletion π S) where
   carrier := weakCompletionSet π
     ((↑) : (Algebra.FiniteType.out (R := O) (A := S)).choose → S)
@@ -238,7 +251,7 @@ theorem coe_weakCompletion {ι : Type*} [Finite ι] (x : ι → S)
     exact (Algebra.FiniteType.out (R := O) (A := S)).choose_spec
 
 /-- Membership in the weak completion, in terms of the expansions in a finite generating
-family `x`. -/
+family {lean}`x`. -/
 theorem mem_weakCompletion_iff {ι : Type*} [Finite ι] {x : ι → S}
     (hx : Algebra.adjoin O (Set.range x) = ⊤) {z : piAdicCompletion π S} :
     z ∈ weakCompletion π S ↔
@@ -247,7 +260,7 @@ theorem mem_weakCompletion_iff {ι : Type*} [Finite ι] {x : ι → S}
           Ideal.Quotient.mk _ (∑ j ∈ range k, algebraMap O S π ^ j * aeval x (P j)) := by
   rw [← SetLike.mem_coe, coe_weakCompletion π x hx, mem_weakCompletionSet_iff]
 
-/-- The weak completion contains the image of `S` in its `π`-adic completion. -/
+/-- The weak completion contains the image of {lean}`S` in its {lean}`π`-adic completion. -/
 theorem algebraMap_mem_weakCompletion (s : S) :
     algebraMap S (piAdicCompletion π S) s ∈ weakCompletion π S :=
   algebraMap_mem_weakCompletionSet_of_mem_adjoin π <| by
@@ -256,8 +269,8 @@ theorem algebraMap_mem_weakCompletion (s : S) :
     exact Algebra.mem_top
 
 variable (S) in
-/-- The map `S → S†` into the weak completion. Its composite with the inclusion `S† ⊆ S^∧` is
-the map of `S` to its `π`-adic completion. -/
+/-- The map $`S \to S^\dagger` into the weak completion. Its composite with the inclusion
+$`S^\dagger \subseteq S^\wedge` is the map of {lean}`S` to its {lean}`π`-adic completion. -/
 noncomputable def weakCompletion.of : S →ₐ[O] weakCompletion π S :=
   (IsScalarTower.toAlgHom O S (piAdicCompletion π S)).codRestrict _
     (algebraMap_mem_weakCompletion π)
@@ -267,8 +280,8 @@ theorem weakCompletion.coe_of (s : S) :
     (weakCompletion.of π S s : piAdicCompletion π S) = AdicCompletion.of _ S s := by
   rfl
 
-/-- The map `S → S†` is injective exactly when `S` is `π`-adically separated, that is, when
-`⋂ₘ πᵐ S = 0`. -/
+/-- The map $`S \to S^\dagger` is injective exactly when {lean}`S` is {lean}`π`-adically separated,
+that is, when $`\bigcap_m \pi^m S = 0`. -/
 theorem weakCompletion.of_injective_iff :
     Function.Injective (weakCompletion.of π S) ↔
       IsHausdorff (Ideal.span {algebraMap O S π}) S := by
@@ -276,8 +289,8 @@ theorem weakCompletion.of_injective_iff :
   refine ⟨fun h s t hst ↦ h (Subtype.ext hst), fun h s t hst ↦ h ?_⟩
   simpa using congrArg Subtype.val hst
 
-/-- If every element of the `π`-adic completion comes from `S`, then the weak completion is the
-whole completion. -/
+/-- If every element of the {lean}`π`-adic completion comes from {lean}`S`, then the weak completion
+is the whole completion. -/
 theorem weakCompletion_eq_top_of_surjective
     (h : Function.Surjective (AdicCompletion.of (Ideal.span {algebraMap O S π}) S)) :
     weakCompletion π S = ⊤ := by
@@ -285,7 +298,8 @@ theorem weakCompletion_eq_top_of_surjective
   obtain ⟨s, rfl⟩ := h z
   exact algebraMap_mem_weakCompletion π s
 
-/-- If `S` is `π`-adically complete, the canonical map `S → S†` is bijective. -/
+/-- If {lean}`S` is {lean}`π`-adically complete, the canonical map $`S \to S^\dagger` is bijective.
+-/
 theorem weakCompletion.of_bijective_of_isAdicComplete
     [IsAdicComplete (Ideal.span {algebraMap O S π}) S] :
     Function.Bijective (weakCompletion.of π S) := by
@@ -294,7 +308,8 @@ theorem weakCompletion.of_bijective_of_isAdicComplete
   obtain ⟨s, hs⟩ := hbij.2 (z : piAdicCompletion π S)
   exact ⟨s, Subtype.ext ((weakCompletion.coe_of π s).trans hs)⟩
 
-/-- If the image of `π` in `S` is nilpotent, the canonical map `S → S†` is bijective. -/
+/-- If the image of {lean}`π` in {lean}`S` is nilpotent, the canonical map $`S \to S^\dagger` is
+bijective. -/
 theorem weakCompletion.of_bijective_of_isNilpotent {π : O}
     (hπ : IsNilpotent (algebraMap O S π)) :
     Function.Bijective (weakCompletion.of π S) := by
@@ -307,8 +322,8 @@ theorem weakCompletion.of_bijective_of_isNilpotent {π : O}
 
 end FiniteType
 
-/-- For any module-finite `O`-algebra `S`, the weak completion `S†` is the entire `π`-adic
-completion `S^∧`. -/
+/-- For any module-finite {lean}`O`-algebra {lean}`S`, the weak completion $`S^\dagger` is the
+entire {lean}`π`-adic completion $`S^\wedge`. -/
 theorem weakCompletion_eq_top_of_finite [Module.Finite O S] : weakCompletion π S = ⊤ := by
   rw [eq_top_iff]
   intro z _
@@ -343,14 +358,15 @@ theorem weakCompletion_eq_top_of_finite [Module.Finite O S] : weakCompletion π 
   · congr 1
     simpa [x, hPev, ← ht, b] using (sum_range_sub b (k + 1)).symm
 
-/-- For the base ring itself, the weak completion `O†` is the entire `π`-adic completion `Ô`. -/
+/-- For the base ring itself, the weak completion $`O^\dagger` is the entire {lean}`π`-adic
+completion {forward_lean}`Ô`. -/
 theorem weakCompletion_self_eq_top : weakCompletion π O = ⊤ :=
   weakCompletion_eq_top_of_finite π
 
 namespace weakCompletion
 
-/-- For a module-finite `O`-algebra `S`, the canonical map `S → S†` is bijective if and only if
-`S` is `π`-adically complete. -/
+/-- For a module-finite {lean}`O`-algebra {lean}`S`, the canonical map $`S \to S^\dagger` is
+bijective if and only if {lean}`S` is {lean}`π`-adically complete. -/
 theorem of_bijective_iff_of_finite [Module.Finite O S] :
     Function.Bijective (of π S) ↔ IsAdicComplete (Ideal.span {algebraMap O S π}) S := by
   refine ⟨fun h ↦ ?_, fun _ ↦ of_bijective_of_isAdicComplete π⟩
@@ -361,8 +377,8 @@ theorem of_bijective_iff_of_finite [Module.Finite O S] :
   obtain ⟨a, ha⟩ := h.2 ⟨z, htop.symm ▸ Algebra.mem_top⟩
   exact ⟨a, (coe_of π a).symm.trans (congrArg Subtype.val ha)⟩
 
-/-- For the base ring `O` itself, `O → O†` is bijective if and only if `O` is `π`-adically
-complete. -/
+/-- For the base ring {lean}`O` itself, $`O \to O^\dagger` is bijective if and only if {lean}`O` is
+{lean}`π`-adically complete. -/
 theorem of_self_bijective_iff :
     Function.Bijective (of π O) ↔ IsAdicComplete (Ideal.span {π}) O := by
   simpa using of_bijective_iff_of_finite (S := O) π

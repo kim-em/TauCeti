@@ -10,19 +10,22 @@ public import Mathlib.RingTheory.Localization.Defs
 -- Proof-only: `IsLocalization.isDedekindDomain`.
 import Mathlib.RingTheory.DedekindDomain.Dvr
 import TauCeti.RingTheory.Localization.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nontrivial localizations of Dedekind domains
 
-A localization `B` of a domain `A` at a submonoid `M` is either the zero ring (when `0 ∈ M`) or
-inverts only non-zero-divisors (`TauCeti.IsLocalization.le_nonZeroDivisors_of_nontrivial`). In
-the second case, if `A` is a Dedekind domain then so is `B` (Mathlib's
-`IsLocalization.isDedekindDomain`, which takes the condition `M ≤ A⁰` and the domain `B`). The
-statement here takes `Nontrivial B` instead.
+A localization $`B` of a domain $`A` at a submonoid $`M` is either the zero ring (when $`0 \in M`)
+or inverts only non-zero-divisors ({name}`TauCeti.IsLocalization.le_nonZeroDivisors_of_nontrivial`).
+In the second case, if $`A` is a Dedekind domain then so is $`B` (Mathlib's
+{name}`IsLocalization.isDedekindDomain`, which takes the condition $`M \le A^0` and the domain
+$`B`). The statement here takes {forward_lean}`Nontrivial B` instead.
 
 ## Main results
 
-* `TauCeti.IsLocalization.isDedekindDomain_of_nontrivial`: a nontrivial localization of a
+* {forward}`TauCeti.IsLocalization.isDedekindDomain_of_nontrivial`: a nontrivial localization of a
   Dedekind domain is a Dedekind domain.
 -/
 
@@ -35,7 +38,7 @@ variable {A : Type*} [CommRing A] [IsDedekindDomain A] (M : Submonoid A) (B : Ty
 
 include M in
 /-- A nontrivial localization of a Dedekind domain is a Dedekind domain. The zero ring, the
-localization at a submonoid containing `0`, is not. -/
+localization at a submonoid containing $`0`, is not. -/
 theorem isDedekindDomain_of_nontrivial : IsDedekindDomain B :=
   have hM := le_nonZeroDivisors_of_nontrivial M B
   have := _root_.IsLocalization.isDomain_of_le_nonZeroDivisors B hM

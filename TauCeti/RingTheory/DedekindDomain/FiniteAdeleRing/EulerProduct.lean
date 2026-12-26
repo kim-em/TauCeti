@@ -8,33 +8,38 @@ module
 public import TauCeti.LinearAlgebra.Submodule.Zeta
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SubmoduleLocal
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler product of the submodule zeta function of `Ô^ι`
+# The Euler product of the submodule zeta function of $`\hat{O}^{\iota}`
 
-Let `R` be a Dedekind domain with fraction field `K`, `Ô` its integral finite adeles, `𝒪_v` the
-integers of the completion of `K` at a height one prime `v` of `R`, and `ι` any type. The
-submodules of finite index `M` of `Ô^ι` correspond to the families `(M_v)_v` of submodules of
-finite index of the `𝒪_v^ι` that are `⊤` at almost all places
-(`IsDedekindDomain.FiniteAdeleRing.finiteIndexSubmoduleEquiv`), and
-`[Ô^ι : M] = ∏_v [𝒪_v^ι : M_v]`
-(`IsDedekindDomain.FiniteAdeleRing.cardQuot_finiteIndexSubmoduleEquiv_symm_apply`).
-Since `[𝒪_v^ι : ⊤] = 1`, the submodule zeta function `ζ_N(s) = ∑_M [N : M]^(-s)` of `Ô^ι` is
-therefore the product over the places of the local zeta functions, read in `[0, ∞]` as the
-supremum of the finite partial products (`ENNReal.tsum_finprod_eq_iSup_prod_tsum`):
-`ζ_{Ô^ι}(s) = ⨆_S ∏_{v ∈ S} ζ_{𝒪_v^ι}(s)`. For `ι` with one element this is the Euler product of
-the ideal zeta function of `Ô`.
+Let $`R` be a Dedekind domain with fraction field $`K`, {forward_lean}`Ô` its integral finite
+adeles, $`\mathcal{O}_v` the integers of the completion of $`K` at a height one prime $`v` of $`R`,
+and $`\iota` any type. The submodules of finite index $`M` of $`\hat{O}^{\iota}` correspond to the
+families $`(M_v)_v` of submodules of finite index of the $`\mathcal{O}_v^{\iota}` that are $`\top`
+at almost all places ({name}`IsDedekindDomain.FiniteAdeleRing.finiteIndexSubmoduleEquiv`), and
+$`[\hat{O}^{\iota} : M] = \prod_v [\mathcal{O}_v^{\iota} : M_v]`
+({name}`IsDedekindDomain.FiniteAdeleRing.cardQuot_finiteIndexSubmoduleEquiv_symm_apply`). Since
+$`[\mathcal{O}_v^{\iota} : \top] = 1`, the submodule zeta function
+$`\zeta_N(s) = \sum_M [N : M]^{-s}` of $`\hat{O}^{\iota}` is therefore the product over the places
+of the local zeta functions, read in $`[0, \infty]` as the supremum of the finite partial products
+({name}`ENNReal.tsum_finprod_eq_iSup_prod_tsum`):
+$`\zeta_{\hat{O}^{\iota}}(s) = \sup_S \prod_{v \in S} \zeta_{\mathcal{O}_v^{\iota}}(s)`. For
+$`\iota` with one element this is the Euler product of the ideal zeta function of {forward_lean}`Ô`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.submoduleZeta_pi_integralAdeles_eq_iSup_prod`:
-  `ζ_{Ô^ι}(s) = ⨆_S ∏_{v ∈ S} ζ_{𝒪_v^ι}(s)`, the supremum over the finite sets `S` of places.
-* `IsDedekindDomain.FiniteAdeleRing.submoduleZeta_integralAdeles_eq_iSup_prod`:
-  `ζ_Ô(s) = ⨆_S ∏_{v ∈ S} ζ_{𝒪_v}(s)`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.submoduleZeta_pi_integralAdeles_eq_iSup_prod`:
+  $`\zeta_{\hat{O}^{\iota}}(s) = \sup_S \prod_{v \in S} \zeta_{\mathcal{O}_v^{\iota}}(s)`, the
+  supremum over the finite sets $`S` of places.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.submoduleZeta_integralAdeles_eq_iSup_prod`:
+  $`\zeta_{\hat{O}}(s) = \sup_S \prod_{v \in S} \zeta_{\mathcal{O}_v}(s)`.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
+* The folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
@@ -49,21 +54,21 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
   [IsFractionRing R K]
 
 variable (K) in
-/-- The submodule `⊤` of `𝒪_v^ι`, as a submodule of finite index. -/
+/-- The submodule $`\top` of $`\mathcal{O}_v^{\iota}`, as a submodule of finite index. -/
 private noncomputable def topFiniteIndex (ι : Type*) (v : HeightOneSpectrum R) :
     {M : Submodule (v.adicCompletionIntegers K) (ι → v.adicCompletionIntegers K) //
       M.cardQuot ≠ 0} :=
   ⟨⊤, by simp⟩
 
-/-- The submodule underlying `topFiniteIndex K ι v` is `⊤`. -/
+/-- The submodule underlying {lean}`topFiniteIndex K ι v` is $`\top`. -/
 private theorem coe_topFiniteIndex (ι : Type*) (v : HeightOneSpectrum R) :
     (topFiniteIndex K ι v).val = ⊤ :=
   rfl
 
 variable (K) in
-/-- The families of submodules of finite index of the `𝒪_v^ι` that differ from `⊤` at finitely
-many places, written as families in the subtypes of submodules of finite index or as families of
-submodules with two conditions. -/
+/-- The families of submodules of finite index of the $`\mathcal{O}_v^{\iota}` that differ from
+$`\top` at finitely many places, written as families in the subtypes of submodules of finite index
+or as families of submodules with two conditions. -/
 private def finiteFamilyEquiv (ι : Type*) :
     {p : ∀ v : HeightOneSpectrum R,
         {M : Submodule (v.adicCompletionIntegers K) (ι → v.adicCompletionIntegers K) //
@@ -80,7 +85,7 @@ private def finiteFamilyEquiv (ι : Type*) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The submodules of the family `finiteFamilyEquiv K ι p` are those underlying `p`. -/
+/-- The submodules of the family {lean}`finiteFamilyEquiv K ι p` are those underlying {lean}`p`. -/
 @[simp]
 private theorem coe_finiteFamilyEquiv_apply {ι : Type*}
     (p : {p : ∀ v : HeightOneSpectrum R,
@@ -90,10 +95,11 @@ private theorem coe_finiteFamilyEquiv_apply {ι : Type*}
     (finiteFamilyEquiv K ι p).val v = (p.val v).val :=
   rfl
 
-/-- **The Euler product of the submodule zeta function of `Ô^ι`.** For every type `ι` and every
-`s`, `∑_M [Ô^ι : M]^(-s)`, the sum over the submodules of finite index of `Ô^ι`, is the
-supremum over the finite sets `S` of height one primes of `∏_{v ∈ S} ∑_{M_v} [𝒪_v^ι : M_v]^(-s)`,
-the inner sums running over the submodules of finite index of `𝒪_v^ι`. -/
+/-- *The Euler product of the submodule zeta function of $`\hat{O}^{\iota}`.* For every type
+{lean}`ι` and every {lean}`s`, $`\sum_M [\hat{O}^{\iota} : M]^{-s}`, the sum over the submodules of
+finite index of $`\hat{O}^{\iota}`, is the supremum over the finite sets $`S` of height one primes
+of $`\prod_{v \in S} \sum_{M_v} [\mathcal{O}_v^{\iota} : M_v]^{-s}`, the inner sums running over the
+submodules of finite index of $`\mathcal{O}_v^{\iota}`. -/
 theorem submoduleZeta_pi_integralAdeles_eq_iSup_prod (ι : Type*) (s : ℕ) :
     Module.submoduleZeta (integralAdeles R K) (ι → integralAdeles R K) s =
       ⨆ S : Finset (HeightOneSpectrum R), ∏ v ∈ S,
@@ -117,10 +123,11 @@ theorem submoduleZeta_pi_integralAdeles_eq_iSup_prod (ι : Type*) (s : ℕ) :
   simp only [coe_finiteFamilyEquiv_apply, Nat.cast_prod, Finset.prod_pow]
   rw [ENNReal.prod_inv_distrib fun _ _ _ _ _ ↦ .inr (ENNReal.natCast_ne_top _)]
 
-/-- **The Euler product of the ideal zeta function of `Ô`.** For every `s`,
-`∑_I [Ô : I]^(-s)`, the sum over the ideals of finite index of `Ô`, is the supremum over the
-finite sets `S` of height one primes of `∏_{v ∈ S} ∑_{I_v} [𝒪_v : I_v]^(-s)`, the inner sums
-running over the ideals of finite index of `𝒪_v`. -/
+/-- *The Euler product of the ideal zeta function of {forward_lean}`Ô`.* For every {lean}`s`,
+$`\sum_I [\hat{O} : I]^{-s}`, the sum over the ideals of finite index of {forward_lean}`Ô`, is the
+supremum over the finite sets $`S` of height one primes of
+$`\prod_{v \in S} \sum_{I_v} [\mathcal{O}_v : I_v]^{-s}`, the inner sums running over the ideals of
+finite index of $`\mathcal{O}_v`. -/
 theorem submoduleZeta_integralAdeles_eq_iSup_prod (s : ℕ) :
     Module.submoduleZeta (integralAdeles R K) (integralAdeles R K) s =
       ⨆ S : Finset (HeightOneSpectrum R), ∏ v ∈ S,

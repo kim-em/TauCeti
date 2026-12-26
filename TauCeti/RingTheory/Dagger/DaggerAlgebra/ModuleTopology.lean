@@ -20,49 +20,66 @@ import TauCeti.RingTheory.Dagger.Noetherian
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.RingTheory.Huber.StrictMorphism
 import TauCeti.Topology.Algebra.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical module topology over dagger algebras
 
-Let `K` be a complete nontrivially normed ultrametric field and `A` a `K`-dagger algebra equipped
-with its canonical topology (the topology induced by `toCompletion K A : A → completion K A`, or
-equivalently by any Monsky–Washnitzer presentation residue norm). Because `A` is in general not
-complete, Henkel's open mapping theorem and completeness-based closedness criteria for finite
-modules over Tate rings do not apply directly over `A`.
+Let $`K` be a complete nontrivially normed ultrametric field and $`A` a $`K`-dagger algebra equipped
+with its canonical topology (the topology induced by
+$`\operatorname{toCompletion}(K, A) : A \to \operatorname{completion}(K, A)`, or equivalently by any
+Monsky–Washnitzer presentation residue norm). Because $`A` is in general not complete, Henkel's open
+mapping theorem and completeness-based closedness criteria for finite modules over Tate rings do not
+apply directly over $`A`.
 
-Following Grosse-Klönne (§1.11), we compare a finite `A`-module `M` carrying `moduleTopology A M`
-with its scalar extension `completion K A ⊗[A] M` carrying `moduleTopology (completion K A) _`:
+Following Grosse-Klönne (§1.11), we compare a finite $`A`-module $`M` carrying
+$`\operatorname{moduleTopology}(A, M)` with its scalar extension
+$`\operatorname{completion}(K, A) \otimes_{A} M` carrying
+$`\operatorname{moduleTopology}(\operatorname{completion}(K, A), \_)`:
 
-* **Faithfully flat dense embedding.** For any `A`-module `M`, the map
-  `toCompletionTensor K A M : m ↦ 1 ⊗ₜ m` is injective (`toCompletionTensor_injective`, by faithful
-  flatness of `A → completion K A`) and has dense image (`denseRange_toCompletionTensor`). When `M`
-  is finitely generated over `A`, a presentation `Aʳ ↠ M` identifies `M` and `completion K A ⊗[A] M`
-  with normed additive-group quotients whose kernels satisfy `closure (f '' ker q) = ker q'`, making
-  `toCompletionTensor K A M` a topological embedding (`isEmbedding_toCompletionTensor`).
-* **Separation, closed submodules, subspace topology, and strictness.** Pulling back the complete
-  noetherian Tate module theory on `completion K A ⊗[A] M` along `isEmbedding_toCompletionTensor`
-  shows `M` is Hausdorff (`t2Space_of_isModuleTopology`), every submodule with finitely generated
-  quotient is closed (`isClosed_submodule_of_isModuleTopology`), every submodule of a finite module
-  carries the `A`-module topology as its subspace topology (`isModuleTopology_submodule`), and every
-  `A`-linear map from a module with the `A`-module topology into a finite `A`-module is strict
-  (`isStrictMap_of_linearMap`).
+* *Faithfully flat dense embedding.* For any $`A`-module $`M`, the map
+  {forward}`TauCeti.Dagger.toCompletionTensor` (for $`K`, $`A`, $`M`), $`m \mapsto 1 \otimes m`, is
+  injective
+  ({forward (full := TauCeti.Dagger.toCompletionTensor_injective)}`toCompletionTensor_injective`, by
+  faithful flatness of $`A \to \operatorname{completion}(K, A)`) and has dense image
+  ({forward (full := TauCeti.Dagger.denseRange_toCompletionTensor)}`denseRange_toCompletionTensor`).
+  When $`M` is finitely generated over $`A`, a presentation $`A^r \twoheadrightarrow M` identifies
+  $`M` and $`\operatorname{completion}(K, A) \otimes_{A} M` with normed additive-group quotients
+  whose kernels satisfy $`\operatorname{closure}(f '' \ker q) = \ker q'`, making
+  {forward}`TauCeti.Dagger.toCompletionTensor` (for $`K`, $`A`, $`M`) a topological embedding
+  ({forward (full := TauCeti.Dagger.isEmbedding_toCompletionTensor)}`isEmbedding_toCompletionTensor`).
+* *Separation, closed submodules, subspace topology, and strictness.* Pulling back the complete
+  noetherian Tate module theory on $`\operatorname{completion}(K, A) \otimes_{A} M` along
+  {forward (full := TauCeti.Dagger.isEmbedding_toCompletionTensor)}`isEmbedding_toCompletionTensor`
+  shows $`M` is Hausdorff
+  ({forward (full := TauCeti.Dagger.t2Space_of_isModuleTopology)}`t2Space_of_isModuleTopology`),
+  every submodule with finitely generated quotient is closed
+  ({forward (full := TauCeti.Dagger.isClosed_submodule_of_isModuleTopology)}`isClosed_submodule_of_isModuleTopology`),
+  every submodule of a finite module carries the $`A`-module topology as its subspace topology
+  ({forward (full := TauCeti.Dagger.isModuleTopology_submodule)}`isModuleTopology_submodule`), and
+  every $`A`-linear map from a module with the $`A`-module topology into a finite $`A`-module is
+  strict ({forward (full := TauCeti.Dagger.isStrictMap_of_linearMap)}`isStrictMap_of_linearMap`).
 
 ## Main definitions
 
-* `TauCeti.Dagger.toCompletionTensor`: the canonical `A`-linear map
-  `M →ₗ[A] completion K A ⊗[A] M` sending `m` to `1 ⊗ₜ[A] m`.
+* {forward}`TauCeti.Dagger.toCompletionTensor`: the canonical $`A`-linear map
+  from $`M` to $`\operatorname{completion}(K, A) \otimes_{A} M` sending $`m` to $`1 \otimes_{A} m`.
 
 ## Main results
 
-* `TauCeti.Dagger.toCompletionTensor_injective`, `TauCeti.Dagger.denseRange_toCompletionTensor`, and
-  `TauCeti.Dagger.isEmbedding_toCompletionTensor`.
-* `TauCeti.Dagger.t2Space_of_isModuleTopology`,
-  `TauCeti.Dagger.isClosed_submodule_of_isModuleTopology`,
-  `TauCeti.Dagger.isModuleTopology_submodule`, and `TauCeti.Dagger.isStrictMap_of_linearMap`.
+* {forward}`TauCeti.Dagger.toCompletionTensor_injective`,
+  {forward}`TauCeti.Dagger.denseRange_toCompletionTensor`, and
+  {forward}`TauCeti.Dagger.isEmbedding_toCompletionTensor`.
+* {forward}`TauCeti.Dagger.t2Space_of_isModuleTopology`,
+  {forward}`TauCeti.Dagger.isClosed_submodule_of_isModuleTopology`,
+  {forward}`TauCeti.Dagger.isModuleTopology_submodule`, and
+  {forward}`TauCeti.Dagger.isStrictMap_of_linearMap`.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.11.
 -/
 
@@ -78,7 +95,9 @@ variable (K A M : Type*) [NormedField K] [IsUltrametricDist K]
   [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [AddCommGroup M] [Module A M]
 
-/-- The canonical `A`-linear map `M →ₗ[A] completion K A ⊗[A] M` sending `m` to `1 ⊗ₜ[A] m`. -/
+/-- The canonical {lean}`A`-linear map from $`M` to $`\operatorname{completion}(K, A) \otimes_{A} M`
+sending $`m` to $`1 \otimes_{A} m`.
+-/
 noncomputable def toCompletionTensor :
     letI := completionAlgebra K A
     M →ₗ[A] completion K A ⊗[A] M :=
@@ -92,8 +111,9 @@ theorem toCompletionTensor_apply (m : M) :
     letI := completionAlgebra K A
     toCompletionTensor K A M m = 1 ⊗ₜ[A] m := (rfl)
 
-/-- For any `A`-module `M`, `toCompletionTensor K A M` has dense image in `completion K A ⊗[A] M`
-equipped with the `completion K A`-module topology. -/
+/-- For any {lean}`A`-module {lean}`M`, {lean}`toCompletionTensor K A M` has dense image in
+$`\operatorname{completion}(K, A) \otimes_{A} M` equipped with the {lean}`completion K A`-module
+topology. -/
 theorem denseRange_toCompletionTensor :
     letI := completionAlgebra K A
     letI : TopologicalSpace (completion K A ⊗[A] M) :=
@@ -133,7 +153,9 @@ variable {K A M : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Comp
   [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [AddCommGroup M] [Module A M]
 
-/-- For any `A`-module `M`, `toCompletionTensor K A M : M → completion K A ⊗[A] M` is injective. -/
+/-- For any {lean}`A`-module {lean}`M`,
+{lean}`letI := completionAlgebra K A; (toCompletionTensor K A M : M → completion K A ⊗[A] M)` is
+injective. -/
 theorem toCompletionTensor_injective :
     letI := completionAlgebra K A
     Function.Injective (toCompletionTensor K A M) :=
@@ -276,10 +298,11 @@ private theorem isEmbedding_toCompletionTensor_residue [Module.Finite A M] :
         f hf_iso (toCompletionTensor K A M) hqf hcl.symm.subset,
       toCompletionTensor_injective (K := K) (A := A)⟩
 
-/-- **Faithfully flat topological embedding for finite modules** (Grosse-Klönne, §1.11). If `A`
-carries the topology induced from `toCompletion K A`, then for every finite `A`-module `M`,
-`toCompletionTensor K A M : M → completion K A ⊗[A] M` is a topological embedding for the canonical
-module topologies. -/
+/-- *Faithfully flat topological embedding for finite modules* (Grosse-Klönne, §1.11). If {lean}`A`
+carries the topology induced from {lean}`toCompletion K A`, then for every finite {lean}`A`-module
+{lean}`M`,
+{lean}`letI := completionAlgebra K A; (toCompletionTensor K A M : M → completion K A ⊗[A] M)` is a
+topological embedding for the canonical module topologies. -/
 theorem isEmbedding_toCompletionTensor [Module.Finite A M] [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A))
     [TopologicalSpace M] [IsModuleTopology A M] :
@@ -299,7 +322,7 @@ theorem isEmbedding_toCompletionTensor [Module.Finite A M] [TopologicalSpace A]
     subst hτA
     exact isEmbedding_toCompletionTensor_residue (K := K) (A := A) (M := M)
 
-/-- **Finite modules over a dagger algebra are Hausdorff** in their canonical module topology
+/-- *Finite modules over a dagger algebra are Hausdorff* in their canonical module topology
 (Grosse-Klönne, §1.11). -/
 theorem t2Space_of_isModuleTopology [Module.Finite A M] [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A))
@@ -314,7 +337,7 @@ theorem t2Space_of_isModuleTopology [Module.Finite A M] [TopologicalSpace A]
       Huber.IsTateRing.t2Space_moduleTopology (A := completion K A) (M := completion K A ⊗[A] M)
     exact (isEmbedding_toCompletionTensor hA).t2Space
 
-/-- **Every submodule with finitely generated quotient over a dagger algebra is closed** in the
+/-- *Every submodule with finitely generated quotient over a dagger algebra is closed* in the
 canonical module topology (Grosse-Klönne, §1.11). -/
 theorem isClosed_submodule_of_isModuleTopology [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A))
@@ -360,8 +383,8 @@ private theorem isEmbedding_baseChange_of_injective [Module.Finite A M] {Q : Typ
       Topology.isEmbedding_iff_isStrictMap_injective.mpr ⟨hstrict, hj'⟩
     rwa [hMQ.eq_moduleTopology', hMM.eq_moduleTopology'] at hemb
 
-/-- **Every submodule of a finite module over a dagger algebra carries the `A`-module topology** as
-its subspace topology (Grosse-Klönne, §1.11). -/
+/-- *Every submodule of a finite module over a dagger algebra carries the {lean}`A`-module topology*
+as its subspace topology (Grosse-Klönne, §1.11). -/
 theorem isModuleTopology_submodule [Module.Finite A M] [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A))
     [TopologicalSpace M] [IsModuleTopology A M] (P : Submodule A M) :
@@ -390,8 +413,8 @@ theorem isModuleTopology_submodule [Module.Finite A M] [TopologicalSpace A]
       (ContinuousLinearEquiv.ofIsHomeomorph eP
         (isHomeomorph_iff_isEmbedding_surjective.mpr ⟨hemb_eP, eP.surjective⟩))
 
-/-- **Every `A`-linear map from a module with the `A`-module topology into a finite module over a
-dagger algebra is strict** (Grosse-Klönne, §1.11). -/
+/-- *Every {lean}`A`-linear map from a module with the {lean}`A`-module topology into a finite
+module over a dagger algebra is strict* (Grosse-Klönne, §1.11). -/
 theorem isStrictMap_of_linearMap [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A))
     [TopologicalSpace M] [IsModuleTopology A M]

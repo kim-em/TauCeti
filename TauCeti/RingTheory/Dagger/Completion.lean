@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RingTheory.Dagger.GaussNorm
 public import TauCeti.Analysis.Normed.Algebra.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completion of the Monsky–Washnitzer algebra
 
-Over a complete ultrametric normed commutative ring `K`, the metric completion of the
-Monsky–Washnitzer algebra for its Gauss norm is isometrically isomorphic to the Tate algebra.
-The isomorphism
-extends `toTate`, so in particular it preserves the polynomial coordinates and the coefficient
-ring. This identifies the analytic completion of overconvergent functions on a polydisc.
+Over a complete ultrametric normed commutative ring $`K`, the metric completion of the
+Monsky–Washnitzer algebra for its Gauss norm is isometrically isomorphic to the Tate algebra. The
+isomorphism extends {forward_lean (ns := TauCeti.Dagger.washnitzerAlgebra)}`toTate`, so in
+particular it preserves the polynomial coordinates and the coefficient ring. This identifies the
+analytic completion of overconvergent functions on a polydisc.
 
 Over a nontrivially normed field, the Monsky–Washnitzer algebra with at least one variable
 is incomplete: its isometric image is dense and proper in the Tate algebra.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.2 and Proposition 1.6.
 -/
 

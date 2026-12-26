@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
 
+set_option doc.verso true
+
 /-!
 # Reduction of an integral finite idele
 
@@ -25,7 +27,8 @@ open FiniteAdeleRing
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-/-- Reduce the component of an everywhere-integral finite idele at `v` to a residue-field unit. -/
+/-- Reduce the component of an everywhere-integral finite idele at {lean}`v` to a residue-field
+unit. -/
 noncomputable def integralUnitsReduction (v : HeightOneSpectrum R) :
     integralUnits R K →* (IsLocalRing.ResidueField (v.adicCompletionIntegers K))ˣ :=
   (v.adicCompletionIntegers K).unitGroupToResidueFieldUnits.comp
@@ -43,7 +46,7 @@ theorem integralUnitsReduction_eq_of_unitsProj_eq (v : HeightOneSpectrum R)
   rw [integralUnitsReduction, MonoidHom.comp_apply]
   exact congrArg _ (Subtype.ext hu)
 
-/-- An integral finite idele with local component `1` has trivial reduction there. -/
+/-- An integral finite idele with local component $`1` has trivial reduction there. -/
 theorem integralUnitsReduction_eq_one_of_unitsProj_eq_one (v : HeightOneSpectrum R)
     (x : integralUnits R K) (h : unitsProj K v x = 1) : v.integralUnitsReduction x = 1 := by
   rw [v.integralUnitsReduction_eq_of_unitsProj_eq x 1 (by simpa only [Subgroup.coe_one] using h),

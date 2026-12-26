@@ -13,35 +13,44 @@ import Mathlib.Algebra.Group.Pi.Units
 import TauCeti.LinearAlgebra.Unimodular.Card
 import TauCeti.RingTheory.DedekindDomain.Factorization
 import TauCeti.RingTheory.Ideal.Quotient.Totient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's totient for ideals of a Dedekind domain
 
-For an ideal `I` of an infinite Dedekind domain `R` whose quotient `R ⧸ I` is finite, this file
-counts the units of `R ⧸ I` in terms of the absolute norm `N = Ideal.absNorm`:
-`#(R ⧸ I)ˣ = N I · ∏_{𝔭 ∣ I} (1 - (N 𝔭)⁻¹)`, the product running over the height-one primes
-dividing `I`. For `R = ℤ` this is Euler's product formula for the totient. More generally, the
-unimodular vectors of `(R ⧸ I)ⁿ`, which for `n = 1` are the units, number
-`N I ^ n · ∏_{𝔭 ∣ I} (1 - (N 𝔭)⁻ⁿ)`; for `n = 2` this is Jordan's totient `J₂` of `I`, the index of
-the congruence level `K₁(I)` in `GL₂(R)`.
+For an ideal $`I` of an infinite Dedekind domain $`R` whose quotient $`R / I` is finite, this file
+counts the units of $`R / I` in terms of the absolute norm $`N` = {name}`Ideal.absNorm`:
+$`\#(R / I)^\times = N I \cdot \prod_{\mathfrak{p} \mid I} (1 - (N \mathfrak{p})^{-1})`, the product
+running over the height-one primes dividing $`I`. For $`R = \mathbb{Z}` this is Euler's product
+formula for the totient. More generally, the unimodular vectors of $`(R / I)^n`, which for $`n = 1`
+are the units, number $`N I^n \cdot \prod_{\mathfrak{p} \mid I} (1 - (N \mathfrak{p})^{-n})`; for
+$`n = 2` this is Jordan's totient $`J_2` of $`I`, the index of the congruence level $`K_1(I)` in
+$`\operatorname{GL}_2(R)`.
 
-The set of primes dividing `I` is passed as a `Finset` `S` together with the characterisation
-`∀ v, v ∈ S ↔ v.asIdeal ∣ I`, so that any concrete description of the prime divisors of `I` can
-be used directly.
+The set of primes dividing $`I` is passed as a {name}`Finset` $`S` together with the
+characterisation
+{lean}`∀ {R : Type} [CommRing R] [IsDedekindDomain R] (I : Ideal R) (S : Finset (IsDedekindDomain.HeightOneSpectrum R)), ∀ v, v ∈ S ↔ v.asIdeal ∣ I`,
+so that any concrete description of the prime divisors of $`I` can be used directly.
 
-The computation is local: by the Chinese remainder theorem `(R ⧸ I)ˣ` splits into the units of the
-quotients `R ⧸ 𝔭 ^ e`, which are counted by `Ideal.card_units_quotient_pow_mul_card_quotient`
-for a maximal ideal of an arbitrary commutative ring, and the unimodular vectors split in the same
-way (`Ideal.card_isUnimodular_quotient_pow_mul_card_quotient_pow`).
+The computation is local: by the Chinese remainder theorem $`(R / I)^x` splits into the units of the
+quotients $`R / \mathfrak{p}^e`, which are counted by
+{name}`Ideal.card_units_quotient_pow_mul_card_quotient` for a maximal ideal of an arbitrary
+commutative ring, and the unimodular vectors split in the same way
+({name}`Ideal.card_isUnimodular_quotient_pow_mul_card_quotient_pow`).
 
 ## Main results
 
-* `Ideal.card_units_quotient_mul_prod_absNorm`: `#(R ⧸ I)ˣ · ∏_{𝔭 ∈ S} N 𝔭 = N I · ∏_{𝔭 ∈ S}
-  (N 𝔭 - 1)` in `ℕ`, the analogue of `Nat.totient_mul_prod_primeFactors`.
-* `Ideal.card_units_quotient_eq_absNorm_mul_prod`: `#(R ⧸ I)ˣ = N I · ∏_{𝔭 ∈ S} (1 - (N 𝔭)⁻¹)`
-  in any field of characteristic zero, the analogue of `Nat.totient_eq_mul_prod_factors`.
-* `Ideal.card_isUnimodular_quotient_mul_prod_absNorm_pow`: `#{v ∈ (R ⧸ I)ⁿ unimodular} ·
-  ∏_{𝔭 ∈ S} N 𝔭 ^ n = N I ^ n · ∏_{𝔭 ∈ S} (N 𝔭 ^ n - 1)` in `ℕ`.
+* {forward}`Ideal.card_units_quotient_mul_prod_absNorm`:
+  $`\#(R / I)^\times \cdot \prod_{\mathfrak{p} \in S} N \mathfrak{p} = N I \cdot \prod_{\mathfrak{p} \in S} (N \mathfrak{p} - 1)`
+  in $`\mathbb{N}`, the analogue of {name}`Nat.totient_mul_prod_primeFactors`.
+* {forward}`Ideal.card_units_quotient_eq_absNorm_mul_prod`:
+  $`\#(R / I)^\times = N I \cdot \prod_{\mathfrak{p} \in S} (1 - (N \mathfrak{p})^{-1})` in any
+  field of characteristic zero, the analogue of {name}`Nat.totient_eq_mul_prod_factors`.
+* {forward}`Ideal.card_isUnimodular_quotient_mul_prod_absNorm_pow`:
+  $`\#\{v \in (R / I)^n \text{ unimodular}\} \cdot \prod_{\mathfrak{p} \in S} N \mathfrak{p}^n = N I^n \cdot \prod_{\mathfrak{p} \in S} (N \mathfrak{p}^n - 1)`
+  in $`\mathbb{N}`.
 -/
 
 public section
@@ -65,10 +74,12 @@ private theorem card_units_quotient_mul_prod_absNorm_of_prod_eq (I : Ideal R)
   simpa only [absNorm_eq_natCard] using
     card_units_quotient_pow_mul_card_quotient v.asIdeal (he v hv)
 
-/-- **Euler's totient for ideals**, multiplicative form: if `S` is the set of height-one primes
-dividing `I` and `R ⧸ I` is finite, then `#(R ⧸ I)ˣ · ∏_{𝔭 ∈ S} N 𝔭 = N I · ∏_{𝔭 ∈ S} (N 𝔭 - 1)`.
-This is the analogue of `Nat.totient_mul_prod_primeFactors`; for the form with the factors
-`1 - (N 𝔭)⁻¹` in a field, see `Ideal.card_units_quotient_eq_absNorm_mul_prod`. -/
+/-- *Euler's totient for ideals*, multiplicative form: if {lean}`S` is the set of height-one primes
+dividing {lean}`I` and $`R / I` is finite, then
+$`\#(R / I)^\times \cdot \prod_{\mathfrak{p} \in S} N \mathfrak{p} = N I \cdot \prod_{\mathfrak{p} \in S} (N \mathfrak{p} - 1)`.
+This is the analogue of {name}`Nat.totient_mul_prod_primeFactors`; for the form with the factors
+$`1 - (N \mathfrak{p})^{-1}` in a field, see
+{forward}`Ideal.card_units_quotient_eq_absNorm_mul_prod`. -/
 theorem card_units_quotient_mul_prod_absNorm (I : Ideal R) [Finite (R ⧸ I)]
     {S : Finset (HeightOneSpectrum R)} (hS : ∀ v, v ∈ S ↔ v.asIdeal ∣ I) :
     Nat.card (R ⧸ I)ˣ * ∏ v ∈ S, absNorm v.asIdeal =
@@ -77,11 +88,12 @@ theorem card_units_quotient_mul_prod_absNorm (I : Ideal R) [Finite (R ⧸ I)]
     exists_prod_asIdeal_pow_eq (fun h ↦ (absNorm_ne_zero_iff I).mpr ‹_› (by rw [h, map_zero])) hS
   exact card_units_quotient_mul_prod_absNorm_of_prod_eq I he hprod
 
-/-- **Euler's totient for ideals**: if `S` is the set of height-one primes dividing `I` and
-`R ⧸ I` is finite, then `#(R ⧸ I)ˣ = N I · ∏_{𝔭 ∈ S} (1 - (N 𝔭)⁻¹)` in any field of
-characteristic zero. This is the analogue of `Nat.totient_eq_mul_prod_factors`, which is stated
-over `ℚ` only; the identity in `ℕ`, free of inverses, is
-`Ideal.card_units_quotient_mul_prod_absNorm`. -/
+/-- *Euler's totient for ideals*: if {lean}`S` is the set of height-one primes dividing {lean}`I`
+and $`R / I` is finite, then
+$`\#(R / I)^\times = N I \cdot \prod_{\mathfrak{p} \in S} (1 - (N \mathfrak{p})^{-1})` in any field
+of characteristic zero. This is the analogue of {name}`Nat.totient_eq_mul_prod_factors`, which is
+stated over $`\mathbb{Q}` only; the identity in $`\mathbb{N}`, free of inverses, is
+{name}`Ideal.card_units_quotient_mul_prod_absNorm`. -/
 theorem card_units_quotient_eq_absNorm_mul_prod {F : Type*} [Field F] [CharZero F] (I : Ideal R)
     [Finite (R ⧸ I)] {S : Finset (HeightOneSpectrum R)} (hS : ∀ v, v ∈ S ↔ v.asIdeal ∣ I) :
     (Nat.card (R ⧸ I)ˣ : F) = absNorm I * ∏ v ∈ S, (1 - (absNorm v.asIdeal : F)⁻¹) := by
@@ -95,11 +107,12 @@ theorem card_units_quotient_eq_absNorm_mul_prod {F : Type*} [Field F] [CharZero 
   rw [mul_assoc, ← Finset.prod_mul_distrib, Finset.prod_congr rfl key]
   exact_mod_cast card_units_quotient_mul_prod_absNorm I hS
 
-/-- **Unimodular vectors modulo an ideal**: if `S` is the set of height-one primes dividing `I`,
-`R ⧸ I` is finite and `ι` is a finite index type with `n` elements, then
-`#{v : ι → R ⧸ I | v unimodular} · ∏_{𝔭 ∈ S} N 𝔭 ^ n = N I ^ n · ∏_{𝔭 ∈ S} (N 𝔭 ^ n - 1)`.
-For `n = 1` the unimodular vectors are the units, and this is
-`Ideal.card_units_quotient_mul_prod_absNorm`; for `n = 2` they are the bottom rows of `GL₂(R ⧸ I)`.
+/-- *Unimodular vectors modulo an ideal*: if {lean}`S` is the set of height-one primes dividing
+{lean}`I`, $`R / I` is finite and {lean}`ι` is a finite index type with $`n` elements, then
+$`\#\{v : \iota \to R / I \mid v \text{ unimodular}\} \cdot \prod_{\mathfrak{p} \in S} N \mathfrak{p}^n = N I^n \cdot \prod_{\mathfrak{p} \in S} (N \mathfrak{p}^n - 1)`.
+For $`n = 1` the unimodular vectors are the units, and this is
+{name}`Ideal.card_units_quotient_mul_prod_absNorm`; for $`n = 2` they are the bottom rows of
+$`\operatorname{GL}_2(R / I)`.
 -/
 theorem card_isUnimodular_quotient_mul_prod_absNorm_pow (I : Ideal R) [Finite (R ⧸ I)]
     {S : Finset (HeightOneSpectrum R)} (hS : ∀ v, v ∈ S ↔ v.asIdeal ∣ I) (ι : Type*)

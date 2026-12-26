@@ -8,61 +8,66 @@ module
 public import TauCeti.RingTheory.Dagger.GaussNorm
 public import TauCeti.RingTheory.Dagger.Subst
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Distinguished
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinguished overconvergent series
 
-Let `R` be an ultrametric normed commutative ring with `‖1‖ = 1`. The triangular substitution
-`Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i`, with `Y = X none`, is an automorphism of the Monsky–Washnitzer
-algebra `R⟨X, Y⟩†`. Over a nonarchimedean field `K`, a suitable such automorphism makes
-any nonzero overconvergent series `f` distinguished in `Y`: written as a series in `Y` over the
-Tate algebra in the remaining variables, its image is distinguished of some degree `s` at radius
-`1`, and its coefficient in degree `s` is a unit. This is the change of variables that precedes
-Weierstrass division and preparation in `K⟨X, Y⟩†`. The automorphism is the restriction of the
-corresponding automorphism of the Tate algebra, so the statement follows from the Tate algebra
-case `TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_isDistinguished_isUnit`.
+Let $`R` be an ultrametric normed commutative ring with $`\|1\| = 1`. The triangular substitution
+$`Y \mapsto Y`, $`X_i \mapsto X_i + Y^{\alpha} i`, with $`Y = X_{\operatorname{none}}`, is an
+automorphism of the Monsky–Washnitzer algebra $`R\langle X, Y\rangle^{\dagger}`. Over a
+nonarchimedean field $`K`, a suitable such automorphism makes any nonzero overconvergent series $`f`
+distinguished in $`Y`: written as a series in $`Y` over the Tate algebra in the remaining variables,
+its image is distinguished of some degree $`s` at radius $`1`, and its coefficient in degree $`s` is
+a unit. This is the change of variables that precedes Weierstrass division and preparation in
+$`K\langle X, Y\rangle^{\dagger}`. The automorphism is the restriction of the corresponding
+automorphism of the Tate algebra, so the statement follows from the Tate algebra case
+{name}`TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_isDistinguished_isUnit`.
 
-Separating `Y` writes a series in `W = K⟨X, Y⟩†` as `g = ∑ₘ gₘ Yᵐ` with coefficients `gₘ` in the
-variables `σ`. At unit radius this is `MvPowerSeries.restrictedOptionEquiv`, and `g` is
-`Y`-distinguished of degree `s` when this series over the Tate algebra in `σ` is
-`TauCeti.PowerSeries.IsDistinguished` of degree `s` at radius `1` with a unit coefficient `g_s`.
+Separating $`Y` writes a series in $`W = K\langle X, Y\rangle^{\dagger}` as $`g = \sum_m g_m Y^m`
+with coefficients $`g_m` in the variables $`\sigma`. At unit radius this is
+{name}`MvPowerSeries.restrictedOptionEquiv`, and $`g` is $`Y`-distinguished of degree $`s` when this
+series over the Tate algebra in $`\sigma` is {name}`TauCeti.PowerSeries.IsDistinguished` of degree
+$`s` at radius $`1` with a unit coefficient $`g_s`.
 
-Weierstrass division by such a `g` must stay inside `W`. It therefore has to take place over a
-ring of series restricted at some radius `ρ > 1` in the variables `σ`, at some radius `r > 1` in
-`Y`. Distinguishedness does not persist to a common radius `ρ = r > 1`: `Y + X²` is
-`Y`-distinguished of degree `1` at unit radius, but `‖X²‖_ρ = ρ² > ρ = ‖1‖_ρ ρ` for all `ρ > 1`.
-This file proves that unequal radii work. For every `g` as above there are radii
-`1 < ρ ≤ r`, as close to `1` as desired, such that `g` is restricted at `r` and
-`∑ₘ gₘ Yᵐ` is distinguished of degree `s` at radius `r` over the series restricted at `ρ`, with
-`g_s` a unit there.
+Weierstrass division by such a $`g` must stay inside $`W`. It therefore has to take place over a
+ring of series restricted at some radius $`\rho > 1` in the variables $`\sigma`, at some radius
+$`r > 1` in $`Y`. Distinguishedness does not persist to a common radius $`\rho = r > 1`: $`Y + X^2`
+is $`Y`-distinguished of degree $`1` at unit radius, but
+$`\|X^2\|_{\rho} = \rho^2 > \rho = \|1\|_{\rho} \rho` for all $`\rho > 1`. This file proves that
+unequal radii work. For every $`g` as above there are radii $`1 < \rho \le r`, as close to $`1` as
+desired, such that $`g` is restricted at $`r` and $`\sum_m g_m Y^m` is distinguished of degree $`s`
+at radius $`r` over the series restricted at $`\rho`, with $`g_s` a unit there.
 
 In one variable, distinguishedness of a fixed degree at unit radius persists to a radius
 strictly greater than one, over any ultrametric normed commutative ring.
 
 ## Main definitions
 
-* `TauCeti.Dagger.washnitzerAlgebra.triangularEquiv`: the triangular automorphism
-  `Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i` of `R⟨X, Y⟩†`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.triangularEquiv`: the triangular automorphism
+  $`Y \mapsto Y`, $`X_i \mapsto X_i + Y^{\alpha} i` of $`R\langle X, Y\rangle^{\dagger}`.
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.toTate_triangularEquiv`: compatibility with the triangular
-  automorphism of the Tate algebra.
-* `TauCeti.Dagger.washnitzerAlgebra.norm_triangularEquiv`: the triangular automorphism preserves
-  the Gauss norm.
-* `TauCeti.Dagger.washnitzerAlgebra.exists_triangularEquiv_isDistinguished_isUnit`: over a
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.toTate_triangularEquiv`: compatibility with the
+  triangular automorphism of the Tate algebra.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.norm_triangularEquiv`: the triangular automorphism
+  preserves the Gauss norm.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.exists_triangularEquiv_isDistinguished_isUnit`: over a
   nonarchimedean field, a triangular automorphism makes every nonzero overconvergent
-  series distinguished in `Y`, with a unit coefficient in the distinguished degree.
-* `TauCeti.Dagger.exists_isDistinguished_of_isDistinguished_one`: radius selection preserving a
-  one-variable distinguished degree.
-* `TauCeti.Dagger.exists_isDistinguished_isUnit_of_isDistinguished_one`: radius selection for a
-  `Y`-distinguished overconvergent series.
+  series distinguished in $`Y`, with a unit coefficient in the distinguished degree.
+* {forward}`TauCeti.Dagger.exists_isDistinguished_of_isDistinguished_one`: radius selection
+  preserving a one-variable distinguished degree.
+* {forward}`TauCeti.Dagger.exists_isDistinguished_isUnit_of_isDistinguished_one`: radius selection
+  for a $`Y`-distinguished overconvergent series.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.3.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.
 -/
 
 public section
@@ -82,9 +87,9 @@ section Triangular
 
 variable [Finite σ]
 
-/-- The triangular automorphism `Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i` of the Monsky–Washnitzer algebra
-in the variables `Option σ`, where `Y` is the variable `none` and the exponents `α` are
-positive. Its inverse is `Xᵢ ↦ Xᵢ - Y ^ α i`. -/
+/-- The triangular automorphism $`Y \mapsto Y`, $`X_i \mapsto X_i + Y^{\alpha} i` of the
+Monsky–Washnitzer algebra in the variables {lean}`Option σ`, where $`Y` is the variable {name}`none`
+and the exponents {lean}`α` are positive. Its inverse is $`X_i \mapsto X_i - Y^{\alpha} i`. -/
 noncomputable def triangularEquiv (α : σ → ℕ) (hα : ∀ i, α i ≠ 0) :
     washnitzerAlgebra (Option σ) R ≃ₐ[R] washnitzerAlgebra (Option σ) R :=
   substEquiv (triangularFamily α 1) (constantCoeff_triangularFamily hα 1)
@@ -93,26 +98,26 @@ noncomputable def triangularEquiv (α : σ → ℕ) (hα : ∀ i, α i ≠ 0) :
     (norm_coeff_triangularFamily_le (by simp : ‖(-1 : R)‖ ≤ 1) α)
     (aeval_triangularFamily α (neg_add_cancel 1)) (aeval_triangularFamily α (add_neg_cancel 1))
 
-/-- The triangular automorphism fixes the variable `Y`. -/
+/-- The triangular automorphism fixes the variable $`Y`. -/
 @[simp]
 theorem triangularEquiv_X_none (α : σ → ℕ) (hα : ∀ i, α i ≠ 0) :
     triangularEquiv α hα (X (Option σ) R none) = X (Option σ) R none := by
   simp [triangularEquiv]
 
-/-- The triangular automorphism sends `Xᵢ` to `Xᵢ + Y ^ α i`. -/
+/-- The triangular automorphism sends $`X_i` to $`X_i + Y^{\alpha} i`. -/
 @[simp]
 theorem triangularEquiv_X_some (α : σ → ℕ) (hα : ∀ i, α i ≠ 0) (i : σ) :
     triangularEquiv α hα (X (Option σ) R (some i)) =
       X (Option σ) R (some i) + X (Option σ) R none ^ α i := by
   simp [triangularEquiv]
 
-/-- The inverse triangular automorphism fixes the variable `Y`. -/
+/-- The inverse triangular automorphism fixes the variable $`Y`. -/
 @[simp]
 theorem triangularEquiv_symm_X_none (α : σ → ℕ) (hα : ∀ i, α i ≠ 0) :
     (triangularEquiv α hα).symm (X (Option σ) R none) = X (Option σ) R none := by
   simp [triangularEquiv]
 
-/-- The inverse triangular automorphism sends `Xᵢ` to `Xᵢ - Y ^ α i`. -/
+/-- The inverse triangular automorphism sends $`X_i` to $`X_i - Y^{\alpha} i`. -/
 @[simp]
 theorem triangularEquiv_symm_X_some (α : σ → ℕ) (hα : ∀ i, α i ≠ 0) (i : σ) :
     (triangularEquiv α hα).symm (X (Option σ) R (some i)) =
@@ -137,12 +142,13 @@ theorem norm_triangularEquiv (α : σ → ℕ) (hα : ∀ i, α i ≠ 0)
 
 end Triangular
 
-/-- **Distinguishing automorphisms of Monsky–Washnitzer algebras.** Over a nonarchimedean
-field `K`, every nonzero overconvergent series `f` in the variables `Option σ`,
-for finite `σ`, is carried by a triangular automorphism `Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i` of
-`K⟨X, Y⟩†` to a series which, as a restricted series in the variable `Y = none` over the Tate
-algebra in the variables `σ`, is distinguished of some degree `s` at radius `1` with a unit
-coefficient in degree `s`. -/
+/-- *Distinguishing automorphisms of Monsky–Washnitzer algebras.* Over a nonarchimedean field
+{lean}`K`, every nonzero overconvergent series {lean}`f` in the variables {lean}`Option σ`, for
+finite {lean}`σ`, is carried by a triangular automorphism $`Y \mapsto Y`,
+$`X_i \mapsto X_i + Y^{\alpha} i` of $`K\langle X, Y\rangle^{\dagger}` to a series which, as a
+restricted series in the variable {forward_lean}`Y = none` over the Tate algebra in the variables
+{lean}`σ`, is distinguished of some degree $`s` at radius $`1` with a unit coefficient in degree
+$`s`. -/
 theorem exists_triangularEquiv_isDistinguished_isUnit {K : Type*} [NormedField K]
     [IsUltrametricDist K] [Finite σ] (f : washnitzerAlgebra (Option σ) K)
     (hf : f ≠ 0) :
@@ -214,10 +220,10 @@ variable [NormedField K] [IsUltrametricDist K]
 
 local notation "Tate" => IsRestricted.subring (R := K) (fun _ : σ ↦ (1 : ℝ))
 
-/-- The unit-radius hypotheses of radius selection as bounds on the coefficients of `g`. Let `N`
-be the norm of the constant term of `g_s`. Then `N > 0`, every coefficient of `g` has norm at
-most `N`, and the coefficients in `Y`-degrees above `s`, as well as the nonconstant ones in
-`Y`-degree `s`, have norm less than `N`. -/
+/-- The unit-radius hypotheses of radius selection as bounds on the coefficients of {lean}`g`. Let
+$`N` be the norm of the constant term of $`g_s`. Then $`N > 0`, every coefficient of {lean}`g` has
+norm at most $`N`, and the coefficients in $`Y`-degrees above {lean}`s`, as well as the nonconstant
+ones in $`Y`-degree {lean}`s`, have norm less than $`N`. -/
 private theorem norm_coeff_le_of_isDistinguished_one {g : washnitzerAlgebra (Option σ) K}
     {s : ℕ} (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (washnitzerAlgebra.toTate _ K g) : PowerSeries Tate))
@@ -257,10 +263,11 @@ private theorem norm_coeff_le_of_isDistinguished_one {g : washnitzerAlgebra (Opt
     · rw [hu, ← hGt, ← hcN]
       simpa [hone] using hlt _ hu0
 
-/-- The weighted bounds in `Y`-degrees `m ≠ s` behind radius selection. If the weights
-`w u ρ₁ ^ |u|` stay below `N` in `Y`-degrees above `s`, and `w u ρ₂ ^ |u|` below `N r` in
-`Y`-degrees below `s`, then `w (t, m) ρ ^ |t| r ^ m < N r ^ s` whenever `0 ≤ w`, `0 < N`,
-`0 < ρ`, `ρ ≤ ρ₂`, `ρ ≤ r ≤ ρ₁`, `1 < r` and `1 < ρ₂`. -/
+/-- The weighted bounds in $`Y`-degrees $`m \ne s` behind radius selection. If the weights
+$`w(u) \rho_1^{|u|}` stay below {lean}`N` in $`Y`-degrees above {lean}`s`, and $`w(u) \rho_2^{|u|}`
+below $`N r` in $`Y`-degrees below {lean}`s`, then $`w(t, m) \rho^{|t|} r^m < N r^s` whenever
+$`0 \le w`, $`0 < N`, $`0 < \rho`, $`\rho \le \rho_2`, $`\rho \le r \le \rho_1`, $`1 < r` and
+$`1 < \rho_2`. -/
 private theorem mul_pow_mul_pow_lt_of_ne {w : (Option σ →₀ ℕ) → ℝ} (hw : ∀ u, 0 ≤ w u)
     {s m : ℕ} (hm : m ≠ s) {N ρ ρ₁ ρ₂ r : ℝ} (hN : 0 < N) (hρ0 : 0 < ρ) (hr : 1 < r)
     (hρ₂ : 1 < ρ₂) (hrρ₁ : r ≤ ρ₁) (hρρ₂ : ρ ≤ ρ₂) (hρr : ρ ≤ r)
@@ -287,15 +294,16 @@ private theorem mul_pow_mul_pow_lt_of_ne {w : (Option σ →₀ ℕ) → ℝ} (h
       _ < N := h₁ _ (by simpa using hm)
       _ ≤ N * r ^ s := le_mul_of_one_le_right hN.le (one_le_pow₀ hr.le)
 
-/-- **Radius selection for distinguished overconvergent series.** Let `g` be an overconvergent
-series in the variables `Option σ` which, as a series in `Y = X none` over the Tate algebra in the
-variables `σ`, is distinguished of degree `s` at radius `1` with a unit coefficient `g_s`. Then for
-every `ρ₀ > 1` there are radii `1 < ρ ≤ r ≤ ρ₀` such that `g` is restricted at `r`, and its
-coefficient slices `gₘ`, which are restricted at `ρ`, form a series `G = ∑ₘ gₘ Yᵐ` over the
-series restricted at `ρ` that is distinguished of degree `s` at radius `r`, with `g_s` a unit.
+/-- *Radius selection for distinguished overconvergent series.* Let {lean}`g` be an overconvergent
+series in the variables {lean}`Option σ` which, as a series in $`Y = X_{\operatorname{none}}` over
+the Tate algebra in the variables {lean}`σ`, is distinguished of degree {lean}`s` at radius $`1`
+with a unit coefficient $`g_s`. Then for every $`\rho_0 > 1` there are radii
+$`1 < \rho \le r \le \rho_0` such that {lean}`g` is restricted at $`r`, and its coefficient slices
+$`g_m`, which are restricted at $`\rho`, form a series $`G = \sum_m g_m Y^m` over the series
+restricted at $`\rho` that is distinguished of degree {lean}`s` at radius $`r`, with $`g_s` a unit.
 
-This is the radius selection behind Weierstrass division by `g` inside the Monsky–Washnitzer
-algebra. A single common radius `ρ = r > 1` does not suffice in general. -/
+This is the radius selection behind Weierstrass division by {lean}`g` inside the Monsky–Washnitzer
+algebra. A single common radius $`\rho = r > 1` does not suffice in general. -/
 theorem exists_isDistinguished_isUnit_of_isDistinguished_one {g : washnitzerAlgebra (Option σ) K}
     {s : ℕ} (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (washnitzerAlgebra.toTate _ K g) : PowerSeries Tate))

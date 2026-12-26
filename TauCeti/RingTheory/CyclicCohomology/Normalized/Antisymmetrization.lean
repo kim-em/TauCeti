@@ -14,23 +14,28 @@ import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antisymmetrized normalized Hochschild cycles
 
 Antisymmetrization supplies the differential-forms-to-homology direction of the
-Hochschild–Kostant–Rosenberg comparison. For a commutative algebra the signed
-permutation tensors give cycles and homology classes alternating in the entries
-after the initial coefficient. In every degree the classes are linear in the initial
-coefficient for the zeroth-factor action (`zerothFactorHomologyAction_antisymmetrizedClass`).
+Hochschild–Kostant–Rosenberg comparison. For a commutative algebra the signed permutation tensors
+give cycles and homology classes alternating in the entries after the initial coefficient. In every
+degree the classes are linear in the initial coefficient for the zeroth-factor action
+({forward (full := TauCeti.normalizedHochschildChains.zerothFactorHomologyAction_antisymmetrizedClass)}`zerothFactorHomologyAction_antisymmetrizedClass`).
 
-For any `A` with a unit, Connes' boundary `B` sends the antisymmetrization of
-`a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₙ` to that of `1 ⊗ a₀ ⊗ ⋯ ⊗ aₙ` (`B_antisymmetrizedChain`); this is the chain-level
-input to the comparison of `B` with the de Rham differential under the HKR map.
+For any $`A` with a unit, Connes' boundary $`B` sends the antisymmetrization of
+$`a_0 \otimes a_1 \otimes \cdots \otimes a_n` to that of $`1 \otimes a_0 \otimes \cdots \otimes a_n`
+({forward (full := TauCeti.normalizedHochschildChains.B_antisymmetrizedChain)}`B_antisymmetrizedChain`);
+this is the chain-level input to the comparison of $`B` with the de Rham differential under the HKR
+map.
 
 ## References
 
-* V. Ginzburg, *Lectures on noncommutative geometry*, arXiv:math/0506603, §9.2.
+* V. Ginzburg, _Lectures on noncommutative geometry_, arXiv:math/0506603, §9.2.
 -/
 
 public section
@@ -92,8 +97,9 @@ theorem antisymmetrizedChain_eq_zero_of_eq_one {n : ℕ} (a₀ : A) (a : Fin n �
   rw [tensor_eq_zero R A _ (σ.symm i).succ (Fin.succ_ne_zero _) (by simp [hi])]
   exact smul_zero (Perm.sign σ)
 
-/-- **Connes' boundary of an antisymmetrized chain**: `B` sends the antisymmetrization of
-`a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₙ` to the antisymmetrization of `1 ⊗ a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₙ`. -/
+/-- *Connes' boundary of an antisymmetrized chain*: {name}`B` sends the antisymmetrization of
+$`a_0 \otimes a_1 \otimes \cdots \otimes a_n` to the antisymmetrization of
+$`1 \otimes a_0 \otimes a_1 \otimes \cdots \otimes a_n`. -/
 @[simp]
 theorem B_antisymmetrizedChain (n : ℕ) (a₀ : A) (a : Fin n → A) :
     B R A n (antisymmetrizedChain R A n a₀ a) =
@@ -275,8 +281,8 @@ theorem antisymmetrizedClass_eq_zero_of_eq_one {n : ℕ} (a₀ : A) (a : Fin n �
   refine (antisymmetrizedClass_eq_homologyπ_of_chain R A ?_).trans (map_zero _)
   rw [map_zero, map_zero, antisymmetrizedChain_eq_zero_of_eq_one R A a₀ a i hi]
 
-/-- **Antisymmetrized classes are linear in the coefficient**: the zeroth-factor action of `x`
-sends `ε(a₀; a)` to `ε(x a₀; a)`. -/
+/-- *Antisymmetrized classes are linear in the coefficient*: the zeroth-factor action of {lean}`x`
+sends $`\varepsilon(a_0; a)` to $`\varepsilon(x a_0; a)`. -/
 theorem zerothFactorHomologyAction_antisymmetrizedClass (n : ℕ) (x a₀ : A) (a : Fin n → A) :
     zerothFactorHomologyAction R A n x (antisymmetrizedClass R A n a₀ a) =
       antisymmetrizedClass R A n (x * a₀) a := by

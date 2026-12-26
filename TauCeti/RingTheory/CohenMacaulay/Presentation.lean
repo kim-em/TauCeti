@@ -13,6 +13,8 @@ import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import Mathlib.RingTheory.Localization.Algebra
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso true
+
 /-!
 # Cohen–Macaulay local rings of complete intersections over fields
 
@@ -24,7 +26,7 @@ at arbitrary primes.
 
 ## References
 
-* The Stacks Project, Section 10.135, *Local complete intersections* (Tag 00S8).
+* The Stacks Project, Section 10.135, _Local complete intersections_ (Tag 00S8).
 * The Stacks Project, Proposition 10.103.4 (Tag 00N6).
 -/
 

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational integers near one at finitely many places
@@ -16,8 +19,10 @@ In particular, one can choose such an integer above any prescribed bound.
 
 ## Main results
 
-* `exists_pos_forall_natCast_one_add_mul_mem_adicCompletion` gives a common progression.
-* `exists_natCast_gt_mem_adicCompletion` provides arbitrarily large integer witnesses.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.exists_pos_forall_natCast_one_add_mul_mem_adicCompletion)}`exists_pos_forall_natCast_one_add_mul_mem_adicCompletion`
+  gives a common progression.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.exists_natCast_gt_mem_adicCompletion)}`exists_natCast_gt_mem_adicCompletion`
+  provides arbitrarily large integer witnesses.
 -/
 
 public section

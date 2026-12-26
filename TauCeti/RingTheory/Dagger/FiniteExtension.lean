@@ -14,47 +14,56 @@ import TauCeti.Analysis.Normed.Algebra.ScaleRoots
 import TauCeti.RingTheory.AdjoinRoot.Finite
 import TauCeti.RingTheory.Dagger.GaussNorm
 import TauCeti.RingTheory.Dagger.Weierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite algebras over dagger algebras
 
-Adjoining a root of a monic polynomial to a dagger algebra gives a dagger algebra, and
-consequently every finite algebra over a dagger algebra is a dagger algebra. Together with
-`TauCeti.Dagger.IsDaggerAlgebra.quotient`, this closes the class of dagger algebras under the two
-algebraic operations from which finite morphisms of affinoid dagger spaces are built.
+Adjoining a root of a monic polynomial to a dagger algebra gives a dagger algebra, and consequently
+every finite algebra over a dagger algebra is a dagger algebra. Together with
+{name}`TauCeti.Dagger.IsDaggerAlgebra.quotient`, this closes the class of dagger algebras under the
+two algebraic operations from which finite morphisms of affinoid dagger spaces are built.
 
-For a monic `p` over `A = K⟨X₁, …, Xₙ⟩† ⧸ I`, lift `p` to a monic polynomial `P` over the
-Monsky–Washnitzer algebra and rescale its roots by a small nonzero scalar `c`, so that all
-coefficients have Gauss norm at most one. The rescaling cannot be skipped: over `A = K`, the
-polynomial `X - c⁻¹` with `0 < ‖c‖ < 1` is a unit of `K⟨X⟩†`, so `K⟨X⟩† ⧸ (X - c⁻¹)` is zero,
-whereas `K[X] ⧸ (X - c⁻¹) ≅ K`. The rescaled polynomial `Q` is distinguished at the unit radius,
-so overconvergent Weierstrass division identifies `K⟨X₁, …, Xₙ⟩†[Y] ⧸ (Q)` with
-`K⟨X₁, …, Xₙ, Y⟩† ⧸ (Q)`, and this quotient maps onto `A[Y] ⧸ (p)`, sending `Y` to `c` times the
-root. A finite algebra is reached from `A` by adjoining finitely many integral generators one at
-a time.
+For a monic $`p` over $`A = K\langle X_1, \ldots, X_n \rangle^\dagger / I`, lift $`p` to a monic
+polynomial $`P` over the Monsky–Washnitzer algebra and rescale its roots by a small nonzero scalar
+$`c`, so that all coefficients have Gauss norm at most one. The rescaling cannot be skipped: over
+$`A = K`, the polynomial $`X - c^{-1}` with $`0 < \|c\| < 1` is a unit of
+$`K\langle X \rangle^\dagger`, so $`K\langle X \rangle^\dagger / (X - c^{-1})` is zero, whereas
+$`K[X] / (X - c^{-1}) \cong K`. The rescaled polynomial $`Q` is distinguished at the unit radius, so
+overconvergent Weierstrass division identifies $`K\langle X_1, \ldots, X_n \rangle^\dagger[Y] / (Q)`
+with $`K\langle X_1, \ldots, X_n, Y \rangle^\dagger / (Q)`, and this quotient maps onto
+$`A[Y] / (p)`, sending $`Y` to $`c` times the root. A finite algebra is reached from $`A` by
+adjoining finitely many integral generators one at a time.
 
 The coefficient field must be nontrivially normed, to rescale the roots. No reducedness,
 characteristic, or nontriviality assumption is placed on the algebras.
 
 ## Main results
 
-* `TauCeti.Dagger.IsDaggerAlgebra.adjoinRoot`: `A[X] ⧸ (p)` is a dagger algebra for monic `p`.
-* `TauCeti.Dagger.IsDaggerAlgebra.of_finite`: a finite algebra over a dagger algebra is a dagger
-  algebra.
-* `TauCeti.Dagger.IsDaggerAlgebra.of_algHom_finite`: the target of a finite algebra homomorphism
-  from a dagger algebra is a dagger algebra.
-* `TauCeti.Dagger.IsDaggerAlgebra.tensorProduct_of_finite`: `A ⊗[B] C` is a dagger algebra when
-  `A` is a dagger algebra and `C` is finite over `B`.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.adjoinRoot`: $`A[X] / (p)` is a dagger algebra for monic
+  $`p`.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.of_finite`: a finite algebra over a dagger algebra is a
+  dagger algebra.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.of_algHom_finite`: the target of a finite algebra
+  homomorphism from a dagger algebra is a dagger algebra.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.tensorProduct_of_finite`: $`A \otimes_{B} C` is a dagger
+  algebra when $`A` is a dagger algebra and $`C` is finite over $`B`.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1, Lemma 1.10.
 
-The argument follows `TauCeti.IsAffinoidAlgebra.adjoinRoot` and
-`TauCeti.IsAffinoidAlgebra.of_finite` in `TauCeti.RingTheory.Affinoid.Integral`, with the
-overconvergent quotient comparison `TauCeti.Dagger.washnitzerAlgebra.polynomialQuotientEquiv` in
-place of Weierstrass division in the Tate algebra.
+The argument follows
+{name (scope := "TauCeti.RingTheory.Affinoid.Integral.Basic")}`TauCeti.IsAffinoidAlgebra.adjoinRoot`
+and
+{name (scope := "TauCeti.RingTheory.Affinoid.Integral.Basic")}`TauCeti.IsAffinoidAlgebra.of_finite`
+in {module -checked}`TauCeti.RingTheory.Affinoid.Integral.Basic`, with the overconvergent
+quotient comparison
+{name}`TauCeti.Dagger.washnitzerAlgebra.polynomialQuotientEquiv` in place of Weierstrass division in
+the Tate algebra.
 -/
 
 public section
@@ -68,8 +77,8 @@ universe u v
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type u} [CommRing A] [Algebra K A]
 
-/-- **Adjoining a root of a monic polynomial.** If `A` is a dagger algebra and `p` is monic,
-then `A[X] ⧸ (p)` is a dagger algebra. -/
+/-- *Adjoining a root of a monic polynomial.* If {lean}`A` is a dagger algebra and {lean}`p` is
+monic, then $`A[X] / (p)` is a dagger algebra. -/
 theorem adjoinRoot [IsDaggerAlgebra K A] {p : A[X]} (hp : p.Monic) :
     IsDaggerAlgebra K (AdjoinRoot p) := by
   obtain ⟨n, π, hπ⟩ := exists_surjective (K := K) (A := A)
@@ -123,7 +132,7 @@ theorem adjoinRoot [IsDaggerAlgebra K A] {p : A[X]} (hp : p.Monic) :
   exact of_surjective_washnitzerAlgebra ψ
     (hg.comp (e.symm.surjective.comp Ideal.Quotient.mk_surjective))
 
-/-- **Finite algebras over dagger algebras are dagger algebras.** -/
+/-- *Finite algebras over dagger algebras are dagger algebras.* -/
 theorem of_finite [IsDaggerAlgebra K A] {B : Type v} [CommRing B] [Algebra K B] [Algebra A B]
     [IsScalarTower K A B] [Module.Finite A B] : IsDaggerAlgebra K B := by
   obtain ⟨A', _, _, f, hA', hf⟩ := exists_surjective_of_module_finite
@@ -140,8 +149,9 @@ theorem of_algHom_finite [IsDaggerAlgebra K A] {B : Type v} [CommRing B] [Algebr
   exact of_finite (A := A)
 
 open scoped TensorProduct in
-/-- **Finite base change of a dagger algebra.** If `A` is a dagger algebra and `C` is finite over
-`B`, then the algebraic tensor product `A ⊗[B] C` is a dagger algebra, being finite over `A`. -/
+/-- *Finite base change of a dagger algebra.* If {lean}`A` is a dagger algebra and {lean}`C` is
+finite over {lean}`B`, then the algebraic tensor product $`A \otimes_{B} C` is a dagger algebra,
+being finite over {lean}`A`. -/
 instance tensorProduct_of_finite [IsDaggerAlgebra K A] {B C : Type*} [CommRing B] [CommRing C]
     [Algebra B A] [Algebra B C] [SMulCommClass B K A] [Module.Finite B C] :
     IsDaggerAlgebra K (A ⊗[B] C) :=

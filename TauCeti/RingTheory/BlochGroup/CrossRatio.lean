@@ -8,33 +8,36 @@ module
 public import TauCeti.LinearAlgebra.Projectivization.CrossRatio
 public import TauCeti.RingTheory.BlochGroup.PreBloch
 import TauCeti.LinearAlgebra.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The five-term relation of the pre-Bloch group in terms of cross-ratios
 
-Let `F` be a field. For five points `s₀, …, s₄` of the projective line `ℙ F (Fin 2 → F)`, the
-faces of the configuration are the five quadruples obtained by deleting one point, and their
-cross-ratios `Projectivization.crossRatio` are, in column coordinates, the arguments of the
+Let $`F` be a field. For five points $`s_0, \ldots, s_4` of the projective line $`\mathbb{P}(F^2)`,
+the faces of the configuration are the five quadruples obtained by deleting one point, and their
+cross-ratios {name}`Projectivization.crossRatio` are, in column coordinates, the arguments of the
 five-term relation of the pre-Bloch group:
 
-* for `x`, `y` nonzero and distinct, on the configuration `(0, ∞, 1, x, y)` the alternating sum
-  of the symbols of the face cross-ratios `(1 - x) / (1 - y)`, `(1 - x⁻¹) / (1 - y⁻¹)`, `y / x`,
-  `y` and `x` is exactly the five-term element
-  `[x] - [y] + [y/x] - [(1 - x⁻¹)/(1 - y⁻¹)] + [(1 - x)/(1 - y)]`
-  (`TauCeti.preBlochFiveTerm_eq_crossRatio`);
+* for $`x`, $`y` nonzero and distinct, on the configuration $`(0, \infty, 1, x, y)` the alternating
+  sum of the symbols of the face cross-ratios $`(1 - x) / (1 - y)`, $`(1 - x^{-1}) / (1 - y^{-1})`,
+  $`y / x`, $`y` and $`x` is exactly the five-term element
+  $`[x] - [y] + [y/x] - [(1 - x^{-1})/(1 - y^{-1})] + [(1 - x)/(1 - y)]`
+  ({forward}`TauCeti.preBlochFiveTerm_eq_crossRatio`);
 * for five pairwise distinct points, the alternating sum of the pre-Bloch symbols of the face
-  cross-ratios vanishes in the pre-Bloch group `P(F)`
-  (`TauCeti.preBlochSymbol_crossRatio_fiveTerm`).
+  cross-ratios vanishes in the pre-Bloch group $`P(F)`
+  ({forward}`TauCeti.preBlochSymbol_crossRatio_fiveTerm`).
 
-So every five-term element `preBlochFiveTerm x y` with `x`, `y` nonzero and distinct is the face
-sum of the configuration `(0, ∞, 1, x, y)`, and the face sum of any five pairwise distinct points
-vanishes in `P(F)`, which is how the pre-Bloch group receives the symbols of configurations of
-points.
+So every five-term element $`\operatorname{preBlochFiveTerm}(x, y)` with $`x`, $`y` nonzero and
+distinct is the face sum of the configuration $`(0, \infty, 1, x, y)`, and the face sum of any five
+pairwise distinct points vanishes in $`P(F)`, which is how the pre-Bloch group receives the symbols
+of configurations of points.
 
 ## References
 
-* C. Weibel, *The K-book: an introduction to algebraic K-theory*, Graduate Studies in
-  Mathematics **145**, AMS, 2013, Chapter VI, proof of Lemma 5.6.
+* C. Weibel, _The K-book: an introduction to algebraic K-theory_, Graduate Studies in
+  Mathematics *145*, AMS, 2013, Chapter VI, proof of Lemma 5.6.
 -/
 
 public section
@@ -46,10 +49,11 @@ namespace TauCeti
 
 variable {F : Type*} [Field F]
 
-/-- **The five-term element as an alternating sum of face cross-ratios.** On the configuration
-`(0, ∞, 1, x, y)` of the projective line in column coordinates, the alternating sum of the raw
-symbols of the cross-ratios of the faces `(∞, 1, x, y)`, `(0, 1, x, y)`, `(0, ∞, x, y)`,
-`(0, ∞, 1, y)` and `(0, ∞, 1, x)` is the five-term element of `(x, y)`. -/
+/-- *The five-term element as an alternating sum of face cross-ratios.* On the configuration
+$`(0, \infty, 1, x, y)` of the projective line in column coordinates, the alternating sum of the raw
+symbols of the cross-ratios of the faces $`(\infty, 1, x, y)`, $`(0, 1, x, y)`,
+$`(0, \infty, x, y)`, $`(0, \infty, 1, y)` and $`(0, \infty, 1, x)` is the five-term element of
+$`(x, y)`. -/
 theorem preBlochFiveTerm_eq_crossRatio {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x ≠ y) :
     preBlochFiveTerm x y =
       preBlochRawSymbol ((mk F ![0, 1] (by simp)).crossRatio (mk F ![1, 1] (by simp))
@@ -68,9 +72,9 @@ theorem preBlochFiveTerm_eq_crossRatio {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) (
   simp only [Ring.inverse_eq_inv', div_eq_mul_inv]
   abel
 
-/-- **The projective five-term relation.** For five pairwise distinct points `s₀, …, s₄` of the
-projective line, the alternating sum over `i` of the pre-Bloch symbols of the cross-ratios of the
-faces obtained by deleting `sᵢ` vanishes in the pre-Bloch group. -/
+/-- *The projective five-term relation.* For five pairwise distinct points $`s_0, \ldots, s_4` of
+the projective line, the alternating sum over $`i` of the pre-Bloch symbols of the cross-ratios of
+the faces obtained by deleting $`s_i` vanishes in the pre-Bloch group. -/
 theorem preBlochSymbol_crossRatio_fiveTerm {s : Fin 5 → ℙ F (Fin 2 → F)} (hs : Injective s) :
     preBlochSymbol ((s 1).crossRatio (s 2) (s 3) (s 4)) -
           preBlochSymbol ((s 0).crossRatio (s 2) (s 3) (s 4)) +

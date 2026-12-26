@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.Dagger.Noetherian
 import TauCeti.RingTheory.Ideal.Quotient.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noether normalisation and residue fields of overconvergent algebras
@@ -24,35 +27,39 @@ This is the algebraic normalisation used to study residue fields and morphisms o
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.exists_finite_injective`: Noether normalisation. A nonzero
-  algebra finite over the Monsky–Washnitzer algebra `K⟨X⟩†` in finitely many variables `X` is
-  finite over an injectively embedded `K⟨Y_1, …, Y_n⟩†` with `n` at most the number of
-  variables `X`.
-* `TauCeti.Dagger.washnitzerAlgebra.finite_of_isField`: a field finite over such a `K⟨X⟩†` is
-  finite-dimensional over `K`.
-* `TauCeti.Dagger.washnitzerAlgebra.finite_quotient_of_isMaximal`: an algebra finite over such a
-  `K⟨X⟩†` has residue fields at its maximal ideals finite-dimensional over `K`.
-* `TauCeti.Dagger.washnitzerAlgebra.finite_quotient_of_isMaximal_radical`: its quotients by ideals
-  with maximal radical are finite-dimensional over `K`.
-* `TauCeti.Dagger.washnitzerAlgebra.finite_quotient_pow`: in particular, the quotients of
-  `K⟨X⟩†` by the powers of a maximal ideal are finite-dimensional over `K`.
-* `TauCeti.Dagger.IsDaggerAlgebra.finite_quotient_of_isMaximal`,
-  `TauCeti.Dagger.IsDaggerAlgebra.finite_quotient_of_isMaximal_radical` and
-  `TauCeti.Dagger.IsDaggerAlgebra.finite_quotient_pow_of_isMaximal_radical`: the same finiteness
-  for dagger algebras, which are finite over a Monsky–Washnitzer algebra through a presentation.
-* `TauCeti.Dagger.washnitzerAlgebra.algHom_ext`: `K`-algebra homomorphisms from `K⟨X⟩†` into a
-  dagger algebra are determined by the coordinate variables, with no continuity assumed (deduced
-  from `TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_forall_isMaximal_isIntegral`).
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.exists_finite_injective`: Noether normalisation. A
+  nonzero algebra finite over the Monsky–Washnitzer algebra $`K\langle X\rangle^\dagger` in finitely
+  many variables $`X` is finite over an injectively embedded
+  $`K\langle Y_1, \ldots, Y_n\rangle^\dagger` with $`n` at most the number of variables $`X`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.finite_of_isField`: a field finite over such a
+  $`K\langle X\rangle^\dagger` is finite-dimensional over $`K`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.finite_quotient_of_isMaximal`: an algebra finite over
+  such a $`K\langle X\rangle^\dagger` has residue fields at its maximal ideals finite-dimensional
+  over $`K`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.finite_quotient_of_isMaximal_radical`: its quotients by
+  ideals with maximal radical are finite-dimensional over $`K`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.finite_quotient_pow`: in particular, the quotients of
+  $`K\langle X\rangle^\dagger` by the powers of a maximal ideal are finite-dimensional over $`K`.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.finite_quotient_of_isMaximal`,
+  {forward}`TauCeti.Dagger.IsDaggerAlgebra.finite_quotient_of_isMaximal_radical` and
+  {forward}`TauCeti.Dagger.IsDaggerAlgebra.finite_quotient_pow_of_isMaximal_radical`: the same
+  finiteness for dagger algebras, which are finite over a Monsky–Washnitzer algebra through a
+  presentation.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.algHom_ext`: $`K`-algebra homomorphisms from
+  $`K\langle X\rangle^\dagger` into a dagger algebra are determined by the coordinate variables,
+  with no continuity assumed (deduced from
+  {name}`TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_forall_isMaximal_isIntegral`).
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.3(iii), §1.4(2)–(3).
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §6.1.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §6.1.2.
 
-The induction adapts `TauCeti.IsAffinoidAlgebra.exists_finite_injective` in
-`TauCeti.RingTheory.Affinoid.NoetherNormalization`. Here division and changes of variables
-are performed in the overconvergent algebra itself, without passing to its completion.
+The induction adapts
+{name (scope := "TauCeti.RingTheory.Affinoid.NoetherNormalization")}`TauCeti.IsAffinoidAlgebra.exists_finite_injective`
+in {module -checked}`TauCeti.RingTheory.Affinoid.NoetherNormalization`. Here division and changes of
+variables are performed in the overconvergent algebra itself, without passing to its completion.
 -/
 
 public section
@@ -84,7 +91,7 @@ private theorem exists_finite_map_of_not_injective {σ : Type*} [Finite σ]
     finite_comp_optionC_of_isDistinguished hd hu hψ hz⟩
 
 /-- An injective finite map already gives a normalisation, after indexing the variables by
-`Fin`. -/
+{name}`Fin`. -/
 private theorem exists_finite_injective_of_injective {R : Type*} [NormedCommRing R]
     [IsUltrametricDist R] {σ : Type*} [Finite σ]
     {A : Type*} [CommRing A] [Algebra R A] {π : washnitzerAlgebra σ R →ₐ[R] A}
@@ -96,10 +103,10 @@ private theorem exists_finite_injective_of_injective {R : Type*} [NormedCommRing
   exact ⟨_, π.comp r.toAlgHom, by simp [Nat.card_eq_fintype_card],
     hinj.comp r.injective, hπ.comp (AlgHom.Finite.of_surjective _ r.surjective)⟩
 
-/-- **Noether normalisation.** If a nonzero `K`-algebra is finite over a Monsky–Washnitzer
+/-- *Noether normalisation.* If a nonzero {lean}`K`-algebra is finite over a Monsky–Washnitzer
 algebra in finitely many variables, it is finite over an injectively embedded Monsky–Washnitzer
 algebra with no more variables. In particular a surjective presentation suffices, by
-`AlgHom.Finite.of_surjective`. Finiteness uses the algebra structure induced by the
+{name}`AlgHom.Finite.of_surjective`. Finiteness uses the algebra structure induced by the
 displayed map. -/
 theorem washnitzerAlgebra.exists_finite_injective {σ : Type v} [Finite σ]
     {A : Type w} [CommRing A] [Algebra K A] [Nontrivial A]
@@ -129,8 +136,9 @@ theorem washnitzerAlgebra.exists_finite_injective {σ : Type v} [Finite σ]
       obtain ⟨n, g, hn, hg, hfin⟩ := ih γ hγ
       exact ⟨n, g, hn.trans (by simp), hg, hfin⟩
 
-/-- A field finite over a finite-variable Monsky–Washnitzer algebra is finite-dimensional over
-the coefficient field `K`. The field is given as a commutative ring `A` with `IsField A`. -/
+/-- A field finite over a finite-variable Monsky–Washnitzer algebra is finite-dimensional over the
+coefficient field {lean}`K`. The field is given as a commutative ring {lean}`A` with
+{lean}`IsField A`. -/
 theorem washnitzerAlgebra.finite_of_isField {σ : Type*} [Finite σ]
     {A : Type*} [CommRing A] [Algebra K A] {π : W σ →ₐ[K] A}
     (hπ : π.Finite) (hA : IsField A) : Module.Finite K A := by
@@ -151,7 +159,7 @@ theorem washnitzerAlgebra.finite_of_isField {σ : Type*} [Finite σ]
   have : IsScalarTower K (W (Fin 0)) A := IsScalarTower.of_algebraMap_eq fun k ↦ (g.commutes k).symm
   exact Module.Finite.trans (W (Fin 0)) A
 
-/-- **Finiteness of residue fields.** Every maximal-ideal quotient of an algebra finite over
+/-- *Finiteness of residue fields.* Every maximal-ideal quotient of an algebra finite over
 a finite-variable Monsky–Washnitzer algebra is finite-dimensional over the coefficient field. -/
 theorem washnitzerAlgebra.finite_quotient_of_isMaximal {σ : Type*} [Finite σ]
     {A : Type*} [CommRing A] [Algebra K A] {π : W σ →ₐ[K] A}
@@ -160,10 +168,10 @@ theorem washnitzerAlgebra.finite_quotient_of_isMaximal {σ : Type*} [Finite σ]
     ((AlgHom.Finite.of_surjective (Ideal.Quotient.mkₐ K m) Ideal.Quotient.mk_surjective).comp hπ)
     ((Ideal.Quotient.maximal_ideal_iff_isField_quotient m).mp ‹_›)
 
-/-- If `A` is finite over a finite-variable Monsky–Washnitzer algebra and the radical of `q` is
-maximal, then `A ⧸ q` is finite-dimensional over the coefficient field `K`. This covers the
-nilpotent thickenings `A ⧸ m ^ n` of a residue field, for `m` maximal and `0 < n`. Such an ideal
-`q` is automatically primary, by `Ideal.isPrimary_of_isMaximal_radical`. -/
+/-- If {lean}`A` is finite over a finite-variable Monsky–Washnitzer algebra and the radical of
+{lean}`q` is maximal, then $`A / q` is finite-dimensional over the coefficient field {lean}`K`. This
+covers the nilpotent thickenings $`A / m^n` of a residue field, for $`m` maximal and $`0 < n`. Such
+an ideal {lean}`q` is automatically primary, by {name}`Ideal.isPrimary_of_isMaximal_radical`. -/
 theorem washnitzerAlgebra.finite_quotient_of_isMaximal_radical {σ : Type*} [Finite σ]
     {A : Type*} [CommRing A] [Algebra K A] {π : W σ →ₐ[K] A}
     (hπ : π.Finite) (q : Ideal A) [q.radical.IsMaximal] : Module.Finite K (A ⧸ q) := by
@@ -192,15 +200,15 @@ namespace IsDaggerAlgebra
 variable {A : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
 variable (K) in
-/-- **Residue fields of dagger algebras are finite.** Every maximal-ideal quotient of a
-`K`-dagger algebra is finite-dimensional over `K`. -/
+/-- *Residue fields of dagger algebras are finite.* Every maximal-ideal quotient of a
+{lean}`K`-dagger algebra is finite-dimensional over {lean}`K`. -/
 theorem finite_quotient_of_isMaximal (m : Ideal A) [m.IsMaximal] : Module.Finite K (A ⧸ m) := by
   obtain ⟨n, π, hπ⟩ := exists_surjective (K := K) (A := A)
   exact washnitzerAlgebra.finite_quotient_of_isMaximal (AlgHom.Finite.of_surjective π hπ) m
 
 variable (K) in
-/-- If the radical of an ideal `q` of a `K`-dagger algebra `A` is maximal, then `A ⧸ q` is
-finite-dimensional over `K`. -/
+/-- If the radical of an ideal {lean}`q` of a {lean}`K`-dagger algebra {lean}`A` is maximal, then
+$`A / q` is finite-dimensional over {lean}`K`. -/
 theorem finite_quotient_of_isMaximal_radical (q : Ideal A) [q.radical.IsMaximal] :
     Module.Finite K (A ⧸ q) := by
   obtain ⟨n, π, hπ⟩ := exists_surjective (K := K) (A := A)
@@ -208,8 +216,8 @@ theorem finite_quotient_of_isMaximal_radical (q : Ideal A) [q.radical.IsMaximal]
     (AlgHom.Finite.of_surjective π hπ) q
 
 variable (K) in
-/-- The quotients of a `K`-dagger algebra by all powers of an ideal with maximal radical are
-finite-dimensional over `K`, including the zero quotient for exponent zero. -/
+/-- The quotients of a {lean}`K`-dagger algebra by all powers of an ideal with maximal radical are
+finite-dimensional over {lean}`K`, including the zero quotient for exponent zero. -/
 theorem finite_quotient_pow_of_isMaximal_radical (q : Ideal A) [q.radical.IsMaximal] (n : ℕ) :
     Module.Finite K (A ⧸ q ^ n) := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -220,7 +228,7 @@ theorem finite_quotient_pow_of_isMaximal_radical (q : Ideal A) [q.radical.IsMaxi
 
 end IsDaggerAlgebra
 
-/-- **Homomorphisms into a dagger algebra are determined by the variables**, with no continuity
+/-- *Homomorphisms into a dagger algebra are determined by the variables*, with no continuity
 assumed. -/
 @[ext]
 theorem washnitzerAlgebra.algHom_ext {σ : Type*} [Finite σ]

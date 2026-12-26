@@ -9,22 +9,26 @@ public import Mathlib.Algebra.Polynomial.Monic
 public import TauCeti.RingTheory.CanonicalSubmonoid.Basic
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical submonoid of a polynomial ring
 
-For a commutative ring `R`, the canonical submonoid `TauCeti.canonicalSubmonoid R R[X]` consists
-of the polynomials `f` for which `R[X] ⧸ (f)` is a finitely generated `R`-module. Monic
-polynomials are canonical, and over a field `K` the canonical submonoid of `K[X]` is the set of
-nonzero polynomials. Together with the power-series computation in
-`TauCeti.RingTheory.CanonicalSubmonoid.PowerSeries`, this shows that whether `0` or a given
-element is canonical depends on the base ring `B` and not only on the ring `A`.
+For a commutative ring $`R`, the canonical submonoid
+{name}`TauCeti.canonicalSubmonoid` of $`R[X]` over $`R` consists of the polynomials
+$`f` for which $`R[X] / (f)` is a finitely generated $`R`-module. Monic polynomials
+are canonical, and over a field $`K` the canonical submonoid of $`K[X]` is the set of nonzero
+polynomials. Together with the power-series computation in
+{module -checked}`TauCeti.RingTheory.CanonicalSubmonoid.PowerSeries`, this shows that whether $`0`
+or a given element is canonical depends on the base ring $`B` and not only on the ring $`A`.
 
 ## Main results
 
-* `Polynomial.Monic.mem_canonicalSubmonoid`: a monic polynomial is canonical.
-* `Polynomial.mem_canonicalSubmonoid_iff_ne_zero`: over a field, the canonical polynomials are the
-  nonzero ones.
+* {forward}`Polynomial.Monic.mem_canonicalSubmonoid`: a monic polynomial is canonical.
+* {forward}`Polynomial.mem_canonicalSubmonoid_iff_ne_zero`: over a field, the canonical polynomials
+  are the nonzero ones.
 -/
 
 public section
@@ -33,13 +37,14 @@ open TauCeti
 
 namespace Polynomial
 
-/-- A monic polynomial `f` is canonical: `R[X] ⧸ (f)` is free over `R` on the classes of
-`1, X, …, X ^ (deg f - 1)`. -/
+/-- A monic polynomial {lean}`f` is canonical: $`R[X] / (f)` is free over {lean}`R` on the classes
+of $`1, X, \ldots, X^{\deg f - 1}`. -/
 theorem Monic.mem_canonicalSubmonoid {R : Type*} [CommRing R] {f : R[X]} (hf : f.Monic) :
     f ∈ canonicalSubmonoid R R[X] :=
   TauCeti.mem_canonicalSubmonoid.mpr hf.finite_quotient
 
-/-- Over a field `K`, the canonical submonoid of `K[X]` consists of the nonzero polynomials. -/
+/-- Over a field {lean}`K`, the canonical submonoid of $`K[X]` consists of the nonzero polynomials.
+-/
 theorem mem_canonicalSubmonoid_iff_ne_zero {K : Type*} [Field K] {f : K[X]} :
     f ∈ canonicalSubmonoid K K[X] ↔ f ≠ 0 := by
   refine ⟨?_, fun hf ↦ ?_⟩

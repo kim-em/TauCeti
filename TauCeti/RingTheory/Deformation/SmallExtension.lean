@@ -10,53 +10,62 @@ public import Mathlib.RingTheory.HopkinsLevitzki
 public import TauCeti.RingTheory.Deformation.ArtinLocalAlg
 public import TauCeti.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.LocalRing.MaximalIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring surjections into small extensions
 
-A small extension of the Artinian coefficient category `C_Λ` is a surjection `A' → A` whose
-kernel is a nonzero principal ideal annihilated by the maximal ideal of `A'`. Equivalently, its
-kernel is a minimal nonzero ideal of `A'` (`isSmallExtension_iff_isAtom_ker`), that is, a simple
-`A'`-module. In particular the kernel of a small extension has square zero
-(`IsSmallExtension.ker_sq_eq_bot`).
+A small extension of the Artinian coefficient category $`C_{\Lambda}` is a surjection $`A' \to A`
+whose kernel is a nonzero principal ideal annihilated by the maximal ideal of $`A'`. Equivalently,
+its kernel is a minimal nonzero ideal of $`A'`
+({forward (full := TauCeti.Deformation.ArtinLocalAlg.isSmallExtension_iff_isAtom_ker)}`isSmallExtension_iff_isAtom_ker`),
+that is, a simple $`A'`-module. In particular the kernel of a small extension has square zero
+({forward (full := TauCeti.Deformation.ArtinLocalAlg.IsSmallExtension.ker_sq_eq_bot)}`IsSmallExtension.ker_sq_eq_bot`).
 
-Every surjection `f : B → A` of `C_Λ` with nonzero kernel is a finite composite of small
-extensions (Stacks, Lemma 90.3.3 (06GE)). We state this as membership of `f` in the
-multiplicative closure of the class `smallExtension` of small extensions
-(`multiplicativeClosure_smallExtension`); conversely, every morphism in this closure is
-surjective. This is how properties of deformation functors are reduced from arbitrary surjections
-to small extensions, for instance Schlessinger's condition `(H1)` (Stacks, Lemma 90.10.2 (06HX)).
+Every surjection $`f : B \to A` of $`C_{\Lambda}` with nonzero kernel is a finite composite of small
+extensions (Stacks, Lemma 90.3.3 (06GE)). We state this as membership of $`f` in the multiplicative
+closure of the class
+{forward (full := TauCeti.Deformation.ArtinLocalAlg.smallExtension)}`smallExtension` of small
+extensions
+({forward (full := TauCeti.Deformation.ArtinLocalAlg.multiplicativeClosure_smallExtension)}`multiplicativeClosure_smallExtension`);
+conversely, every morphism in this closure is surjective. This is how properties of deformation
+functors are reduced from arbitrary surjections to small extensions, for instance Schlessinger's
+condition $`(H_1)` (Stacks, Lemma 90.10.2 (06HX)).
 
 ## Main definitions
 
-* `TauCeti.Deformation.ArtinLocalAlg.smallExtension`: the class of small extensions, as a
-  morphism property of `C_Λ`.
+* {forward}`TauCeti.Deformation.ArtinLocalAlg.smallExtension`: the class of small extensions, as a
+  morphism property of $`C_{\Lambda}`.
 
 ## Main results
 
-* `TauCeti.Deformation.ArtinLocalAlg.isSmallExtension_iff_isAtom_ker`: a morphism of `C_Λ` is a
-  small extension exactly when it is surjective and its kernel is a minimal nonzero ideal.
-* `TauCeti.Deformation.ArtinLocalAlg.IsSmallExtension.ker_sq_eq_bot`: the kernel of a small
+* {forward}`TauCeti.Deformation.ArtinLocalAlg.isSmallExtension_iff_isAtom_ker`: a morphism of
+  $`C_{\Lambda}` is a small extension exactly when it is surjective and its kernel is a minimal
+  nonzero ideal.
+* {forward}`TauCeti.Deformation.ArtinLocalAlg.IsSmallExtension.ker_sq_eq_bot`: the kernel of a small
   extension has square zero.
-* `TauCeti.Deformation.ArtinLocalAlg.isSmallExtension_quotientLift`: if `J` is covered by the
-  kernel of a surjection `f : B ⟶ A`, the induced map `B ⧸ J ⟶ A` is a small extension.
-* `TauCeti.Deformation.ArtinLocalAlg.multiplicativeClosure_smallExtension`: every surjection of
-  `C_Λ` with nonzero kernel is a composite of small extensions.
-* `TauCeti.Deformation.ArtinLocalAlg.multiplicativeClosure_smallExtension_iff`: a morphism with
-  nonzero kernel is a composite of small extensions exactly when it is surjective.
+* {forward}`TauCeti.Deformation.ArtinLocalAlg.isSmallExtension_quotientLift`: if $`J` is covered by
+  the kernel of a surjection $`f : B \longrightarrow A`, the induced map $`B / J \longrightarrow A`
+  is a small extension.
+* {forward}`TauCeti.Deformation.ArtinLocalAlg.multiplicativeClosure_smallExtension`: every
+  surjection of $`C_{\Lambda}` with nonzero kernel is a composite of small extensions.
+* {forward}`TauCeti.Deformation.ArtinLocalAlg.multiplicativeClosure_smallExtension_iff`: a morphism
+  with nonzero kernel is a composite of small extensions exactly when it is surjective.
 
 ## Implementation notes
 
-The factorisation is built from the target end: if `J` is an ideal of `B` covered by
-`I = ker f`, then `f` factors as the quotient map `B → B ⧸ J` followed by the map
-`B ⧸ J → A`, and the latter is a small extension because its kernel `I ⧸ J` is a minimal nonzero
-ideal of `B ⧸ J`. Such `J` exists since `B` is Noetherian, and the induction on `I` terminates
-since `B` is Artinian.
+The factorisation is built from the target end: if $`J` is an ideal of $`B` covered by
+$`I = \ker f`, then $`f` factors as the quotient map $`B \to B / J` followed by the map
+$`B / J \to A`, and the latter is a small extension because its kernel $`I / J` is a minimal nonzero
+ideal of $`B / J`. Such $`J` exists since $`B` is Noetherian, and the induction on $`I` terminates
+since $`B` is Artinian.
 
 ## References
 
 * [Stacks Project, Lemma 90.3.3 (06GE)](https://stacks.math.columbia.edu/tag/06GE)
-* M. Schlessinger, *Functors of Artin rings*, Trans. Amer. Math. Soc. 130 (1968), 208–222, §1.
+* M. Schlessinger, _Functors of Artin rings_, Trans. Amer. Math. Soc. 130 (1968), 208–222, §1.
 -/
 
 public section
@@ -69,8 +78,8 @@ namespace TauCeti.Deformation.ArtinLocalAlg
 
 variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
 
-/-- A morphism of `C_Λ` is a small extension exactly when it is surjective and its kernel is a
-minimal nonzero ideal, that is, a simple module. -/
+/-- A morphism of $`C_{\Lambda}` is a small extension exactly when it is surjective and its kernel
+is a minimal nonzero ideal, that is, a simple module. -/
 theorem isSmallExtension_iff_isAtom_ker {A' A : ArtinLocalAlg Λ k} (f : A' ⟶ A) :
     IsSmallExtension f ↔
       Function.Surjective f.hom.left.hom ∧
@@ -106,8 +115,9 @@ theorem IsSmallExtension.ker_sq_eq_bot {A' A : ArtinLocalAlg Λ k} {f : A' ⟶ A
   rw [eq_bot_iff, ← hf.maximalIdeal_mul_ker, sq]
   exact Ideal.mul_mono_left hle
 
-/-- If the kernel of a surjection `f : B ⟶ A` of `C_Λ` covers an ideal `J` of `B`, the induced
-morphism `B ⧸ J ⟶ A` is a small extension: its kernel `ker f ⧸ J` is a minimal nonzero ideal. -/
+/-- If the kernel of a surjection $`f : B \longrightarrow A` of $`C_{\Lambda}` covers an ideal
+{lean}`J` of {lean}`B`, the induced morphism $`B / J \longrightarrow A` is a small extension: its
+kernel $`\ker f / J` is a minimal nonzero ideal. -/
 theorem isSmallExtension_quotientLift {A B : ArtinLocalAlg Λ k} {f : B ⟶ A}
     (hf : Function.Surjective f.hom.left.hom) {J : Ideal B.obj.left}
     (hJ : J ⋖ RingHom.ker (f.hom.left.hom : B.obj.left →+* A.obj.left)) :
@@ -116,18 +126,19 @@ theorem isSmallExtension_quotientLift {A B : ArtinLocalAlg Λ k} {f : B ⟶ A}
   exact ⟨quotientLift_surjective _ _ hf, (Ideal.isAtom_map_mk_iff_covBy hJ.le).mpr hJ⟩
 
 variable (Λ k) in
-/-- The class of small extensions, as a morphism property of `C_Λ`. -/
+/-- The class of small extensions, as a morphism property of $`C_{\Lambda}`. -/
 def smallExtension : MorphismProperty (ArtinLocalAlg Λ k) :=
   fun _ _ f ↦ IsSmallExtension f
 
-/-- A morphism belongs to `smallExtension Λ k` exactly when it is a small extension. -/
+/-- A morphism belongs to {lean}`smallExtension Λ k` exactly when it is a small extension. -/
 @[simp]
 theorem smallExtension_iff {A' A : ArtinLocalAlg Λ k} (f : A' ⟶ A) :
     smallExtension Λ k f ↔ IsSmallExtension f :=
   Iff.rfl
 
-/-- **Factorisation into small extensions.** Every surjection `f : B ⟶ A` of `C_Λ` with nonzero
-kernel is a finite composite of small extensions. Stacks, Lemma 90.3.3 (06GE). -/
+/-- *Factorisation into small extensions.* Every surjection $`f : B \longrightarrow A` of
+$`C_{\Lambda}` with nonzero kernel is a finite composite of small extensions. Stacks, Lemma 90.3.3
+(06GE). -/
 theorem multiplicativeClosure_smallExtension {A B : ArtinLocalAlg Λ k} (f : B ⟶ A)
     (hf : Function.Surjective f.hom.left.hom)
     (hker : RingHom.ker (f.hom.left.hom : B.obj.left →+* A.obj.left) ≠ ⊥) :
@@ -154,8 +165,8 @@ theorem surjective_of_multiplicativeClosure_smallExtension {A B : ArtinLocalAlg 
   | id _ => exact Function.surjective_id
   | comp_of _ _ _ hg ih => exact hg.surjective.comp ih
 
-/-- A morphism of `C_Λ` with nonzero kernel is a composite of small extensions exactly when it is
-surjective. -/
+/-- A morphism of $`C_{\Lambda}` with nonzero kernel is a composite of small extensions exactly when
+it is surjective. -/
 theorem multiplicativeClosure_smallExtension_iff {A B : ArtinLocalAlg Λ k} (f : B ⟶ A)
     (hker : RingHom.ker (f.hom.left.hom : B.obj.left →+* A.obj.left) ≠ ⊥) :
     (smallExtension Λ k).multiplicativeClosure f ↔ Function.Surjective f.hom.left.hom :=

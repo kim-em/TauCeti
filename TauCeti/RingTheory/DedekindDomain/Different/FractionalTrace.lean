@@ -10,16 +10,18 @@ public import TauCeti.RingTheory.DedekindDomain.Different.Trace
 import TauCeti.FieldTheory.Separable.FractionRing.Basic
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
 
+set_option doc.verso true
+
 /-!
 # Traces of fractional powers of the maximal ideal
 
-In a finite extension of discrete valuation rings with separable fraction fields, the trace
-of the `m`-th power of the maximal ideal is the power with exponent `⌊(m + d) / e⌋`, where
-`d` is the different exponent and `e` the ramification index. The exponent `m` can be negative.
-Euclidean division by `e` reduces the computation to the integral trace formula
-`TauCeti.map_intTrace_pow_eq_maximalIdeal_pow` and linearity over the base field.
+In a finite extension of discrete valuation rings with separable fraction fields, the trace of the
+$`m`-th power of the maximal ideal is the power with exponent $`\lfloor(m + d) / e\rfloor`, where
+$`d` is the different exponent and $`e` the ramification index. The exponent $`m` can be negative.
+Euclidean division by $`e` reduces the computation to the integral trace formula
+{name}`TauCeti.map_intTrace_pow_eq_maximalIdeal_pow` and linearity over the base field.
 
-Reference: Serre, *Local Fields*, Chapter III, §3, Proposition 7.
+Reference: Serre, _Local Fields_, Chapter III, §3, Proposition 7.
 -/
 
 public section
@@ -37,8 +39,8 @@ variable (A B K L : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [IsScalarTower A K L] [IsScalarTower A B L] [IsFractionRing A K] [IsFractionRing B L]
   [Module.Finite A B] [Module.IsTorsionFree A B] [Algebra.IsSeparable K L]
 
-/-- The trace of any integer power of the maximal ideal of `B`, as a fractional ideal of `A`.
-Integer division by the positive ramification index rounds down. -/
+/-- The trace of any integer power of the maximal ideal of {lean}`B`, as a fractional ideal of
+{lean}`A`. Integer division by the positive ramification index rounds down. -/
 @[simp]
 theorem trace_maximalIdeal_zpow (m : ℤ) :
     ((maximalIdeal B : FractionalIdeal B⁰ L) ^ m).trace A K =

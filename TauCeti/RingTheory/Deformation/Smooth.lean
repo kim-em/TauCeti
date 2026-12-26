@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.Deformation.PredeformationFunctor
 public import TauCeti.RingTheory.Deformation.SmallExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth morphisms of predeformation functors
@@ -18,16 +21,19 @@ property over an isomorphism follows from naturality.
 
 ## Main declarations
 
-* `TauCeti.Deformation.relativeLiftingMap`: the map to the fibre product in the lifting condition.
-* `TauCeti.Deformation.IsSmoothMorphism`: smoothness of a natural transformation.
-* `TauCeti.Deformation.isSmoothMorphism_iff_smallExtensions`: the small-extension criterion.
+* {forward}`TauCeti.Deformation.relativeLiftingMap`: the map to the fibre product in the lifting
+  condition.
+* {forward}`TauCeti.Deformation.IsSmoothMorphism`: smoothness of a natural transformation.
+* {forward}`TauCeti.Deformation.isSmoothMorphism_iff_smallExtensions`: the small-extension
+  criterion.
 
 ## References
 
 * [Stacks Project, Tag 06HG](https://stacks.math.columbia.edu/tag/06HG)
 * [Stacks Project, Tag 06HH](https://stacks.math.columbia.edu/tag/06HH)
 * [Stacks Project, Tag 06HJ](https://stacks.math.columbia.edu/tag/06HJ)
-* [AxiomMath Stacks, SmoothMorphisms.lean](https://github.com/AxiomMath/Stacks/blob/c496df0d9beea9deaeabcea8492605f9a0a2313b/StacksFrontier/Deformation/SchlessingerConditions/SmoothMorphisms.lean)
+* [AxiomMath Stacks,
+  SmoothMorphisms.lean](https://github.com/AxiomMath/Stacks/blob/c496df0d9beea9deaeabcea8492605f9a0a2313b/StacksFrontier/Deformation/SchlessingerConditions/SmoothMorphisms.lean)
 -/
 
 public section
@@ -47,17 +53,17 @@ section LiftingMap
 
 variable (η : F ⟶ G) {B A : ArtinLocalAlg Λ k} (f : B ⟶ A)
 
-/-- The comparison `F(B) → F(A) ×_{G(A)} G(B)` associated to `η` and `f`. -/
+/-- The comparison $`F(B) \to F(A) \times_{G(A)} G(B)` associated to {lean}`η` and {lean}`f`. -/
 def relativeLiftingMap : F.obj.obj B → Types.PullbackObj (η.hom.app A) (G.obj.map f) :=
   (PullbackCone.mk (F.obj.map f) (η.hom.app B) (η.hom.naturality f)).toPullbackObj
 
-/-- The first coordinate of the lifting map is reduction along `f`. -/
+/-- The first coordinate of the lifting map is reduction along {lean}`f`. -/
 @[simp]
 theorem relativeLiftingMap_fst (x : F.obj.obj B) :
     (relativeLiftingMap η f x).val.1 = F.obj.map f x :=
   (rfl)
 
-/-- The second coordinate of the lifting map is application of `η`. -/
+/-- The second coordinate of the lifting map is application of {lean}`η`. -/
 @[simp]
 theorem relativeLiftingMap_snd (x : F.obj.obj B) :
     (relativeLiftingMap η f x).val.2 = η.hom.app B x :=

@@ -8,21 +8,24 @@ module
 public import Mathlib.Algebra.Field.Subfield.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan–Brauer–Hua theorem
 
-Let `K` be a division subring of a division ring `D`, given as a `Subfield D`, such that
-`u * x * u⁻¹ ∈ K` for every unit `u` of `D` and every `x ∈ K`. The Cartan–Brauer–Hua theorem
-says that then `K = D` or `K` lies in the center of `D`.
+Let $`K` be a division subring of a division ring $`D`, given as a {name}`Subfield` of $`D`,
+such that $`u \cdot x \cdot u^{-1} \in K` for every unit $`u` of $`D` and every $`x \in K`. The
+Cartan–Brauer–Hua theorem says that then $`K = D` or $`K` lies in the center of $`D`.
 
 ## Main statements
 
-* `Subfield.cartan_brauer_hua`: the Cartan–Brauer–Hua theorem.
+* {forward}`Subfield.cartan_brauer_hua`: the Cartan–Brauer–Hua theorem.
 
 ## References
 
-* I. Kaplansky, *A theorem on division rings*, Canad. J. Math. 3 (1951), 290–292,
+* I. Kaplansky, _A theorem on division rings_, Canad. J. Math. 3 (1951), 290–292,
   doi:10.4153/CJM-1951-033-7, p. 291: the theorem of Cartan, Brauer and Hua as quoted there.
 -/
 
@@ -32,8 +35,9 @@ namespace Subfield
 
 variable {D : Type*} [DivisionRing D] {K : Subfield D}
 
-/-- If a division subring `K` of `D` is carried into itself by every inner automorphism of `D`,
-then each element of `K` commutes with each element of `D` outside `K`. -/
+/-- If a division subring {lean}`K` of {lean}`D` is carried into itself by every inner automorphism
+of {lean}`D`, then each element of {lean}`K` commutes with each element of {lean}`D` outside
+{lean}`K`. -/
 private theorem commute_of_mem_of_notMem
     (hK : ∀ u : Dˣ, ∀ x ∈ K, (u : D) * x * (u⁻¹ : Dˣ) ∈ K) {a b : D} (ha : a ∈ K)
     (hb : b ∉ K) : Commute a b := by
@@ -59,9 +63,9 @@ private theorem commute_of_mem_of_notMem
   rw [ha₁, mul_inv_eq_iff_eq_mul₀ hb₀] at ha₁a
   exact ha₁a.symm
 
-/-- **The Cartan–Brauer–Hua theorem.** A division subring `K` of a division ring `D` that is
-carried into itself by every inner automorphism `x ↦ u * x * u⁻¹` is either all of `D` or
-contained in the center of `D`. -/
+/-- *The Cartan–Brauer–Hua theorem.* A division subring {lean}`K` of a division ring {lean}`D` that
+is carried into itself by every inner automorphism $`x \mapsto u \cdot x \cdot u^{-1}` is either all
+of {lean}`D` or contained in the center of {lean}`D`. -/
 theorem cartan_brauer_hua (K : Subfield D)
     (hK : ∀ u : Dˣ, ∀ x ∈ K, (u : D) * x * (u⁻¹ : Dˣ) ∈ K) :
     K = ⊤ ∨ (K : Set D) ⊆ Subring.center D := by

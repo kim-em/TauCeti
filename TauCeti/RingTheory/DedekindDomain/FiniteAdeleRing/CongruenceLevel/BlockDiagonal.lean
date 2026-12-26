@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 
+set_option doc.verso true
+
 /-!
 # Block-diagonal principal levels
 

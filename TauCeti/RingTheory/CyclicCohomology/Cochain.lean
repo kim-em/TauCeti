@@ -16,59 +16,67 @@ import TauCeti.Data.Fin.PartialProd
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Data.Fin.SuccAbove
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hochschild coboundary and cyclic cochains
 
-For a possibly nonunital and nonassociative `R`-algebra `A` and an `R`-module `M`, an
-`n`-cochain is an `R`-multilinear map `φ : Aⁿ⁺¹ → M`. This file constructs the Hochschild
-coboundary
-`b : Cⁿ → Cⁿ⁺¹`,
-`(bφ)(a₀, …, aₙ₊₁) = ∑_{j ≤ n} (-1)ʲ φ(a₀, …, aⱼaⱼ₊₁, …, aₙ₊₁) + (-1)ⁿ⁺¹ φ(aₙ₊₁a₀, a₁, …, aₙ)`,
-proves `b ∘ b = 0` when the multiplication is associative, and shows that `b` preserves the cyclic
-cochains, those with
-`φ(aₙ, a₀, …, aₙ₋₁) = (-1)ⁿ φ(a₀, …, aₙ)`. For unital `A` and `M = R` these are the data from
-which the Hochschild cochain complex of `A` with coefficients in its dual `A*` and Connes' cyclic
-subcomplex can be assembled; the cyclic complex and its cohomology are constructed in
-`TauCeti.RingTheory.CyclicCohomology.Cohomology`. Pulling cochains back along a linear map
-preserves cyclicity, and pulling back along a homomorphism of nonunital algebras commutes with `b`.
+For a possibly nonunital and nonassociative $`R`-algebra $`A` and an $`R`-module $`M`, an
+$`n`-cochain is an $`R`-multilinear map $`\varphi : A^{n+1} \to M`. This file constructs the
+Hochschild coboundary $`b : C^n \to C^{n+1}`,
+$`(b\varphi)(a_0, \ldots, a_{n+1}) = \sum_{j \le n} (-1)^j \varphi(a_0, \ldots, a_j a_{j+1}, \ldots, a_{n+1}) + (-1)^{n+1} \varphi(a_{n+1} a_0, a_1, \ldots, a_n)`,
+proves $`b \circ b = 0` when the multiplication is associative, and shows that $`b` preserves the
+cyclic cochains, those with
+$`\varphi(a_n, a_0, \ldots, a_{n-1}) = (-1)^n \varphi(a_0, \ldots, a_n)`. For unital $`A` and
+$`M = R` these are the data from which the Hochschild cochain complex of $`A` with coefficients in
+its dual $`A^*` and Connes' cyclic subcomplex can be assembled; the cyclic complex and its
+cohomology are constructed in {module -checked}`TauCeti.RingTheory.CyclicCohomology.Cohomology`.
+Pulling cochains back along a linear map preserves cyclicity, and pulling back along a homomorphism
+of nonunital algebras commutes with $`b`.
 
-The coboundary is the alternating sum of the cofaces `φ ↦ φ ∘ dᵢ`, where `dᵢ` are face maps
-on tuples. For unital `A`, these faces and the rotation are part of the Hochschild cyclic module;
-in the nonunital setting no degeneracies are provided. The two facts above are consequences of
-identities between faces and the cyclic rotation
-`t(a₀, …, aₙ₊₁) = (aₙ₊₁, a₀, …, aₙ)`: the simplicial identity
-`dᵢ ∘ d_{j+1} = d_j ∘ dᵢ` for `i ≤ j`, and `d₀ ∘ t = d_{n+1}`, `d_{i+1} ∘ t = t ∘ dᵢ`.
+The coboundary is the alternating sum of the cofaces $`\varphi \mapsto \varphi \circ d_i`, where
+$`d_i` are face maps on tuples. For unital $`A`, these faces and the rotation are part of the
+Hochschild cyclic module; in the nonunital setting no degeneracies are provided. The two facts above
+are consequences of identities between faces and the cyclic rotation
+$`t(a_0, \ldots, a_{n+1}) = (a_{n+1}, a_0, \ldots, a_n)`: the simplicial identity
+$`d_i \circ d_{j+1} = d_j \circ d_i` for $`i \le j`, and $`d_0 \circ t = d_{n+1}`,
+$`d_{i+1} \circ t = t \circ d_i`.
 
 ## Main definitions
 
-* `TauCeti.hochschildFace`: the faces `dᵢ` on tuples.
-* `TauCeti.hochschildCoface`: the cofaces `φ ↦ φ ∘ dᵢ` on multilinear cochains.
-* `TauCeti.hochschildCoboundary`: the Hochschild coboundary `b`.
-* `TauCeti.cyclicCochains`: the submodule of cyclic cochains.
-* `TauCeti.cyclicHochschildCoboundary`: the restriction of `b` to cyclic cochains.
-* `TauCeti.cyclicCochainsMap`: the pullback of cyclic cochains along a linear map.
+* {forward}`TauCeti.hochschildFace`: the faces $`d_i` on tuples.
+* {forward}`TauCeti.hochschildCoface`: the cofaces $`\varphi \mapsto \varphi \circ d_i` on
+  multilinear cochains.
+* {forward}`TauCeti.hochschildCoboundary`: the Hochschild coboundary $`b`.
+* {forward}`TauCeti.cyclicCochains`: the submodule of cyclic cochains.
+* {forward}`TauCeti.cyclicHochschildCoboundary`: the restriction of $`b` to cyclic cochains.
+* {forward}`TauCeti.cyclicCochainsMap`: the pullback of cyclic cochains along a linear map.
 
 ## Main results
 
-* `TauCeti.hochschildCoboundary_hochschildCoboundary`: `b (b φ) = 0`.
-* `TauCeti.hochschildCoboundary_mem_cyclicCochains`: `b` maps cyclic cochains to cyclic cochains.
-* `TauCeti.hochschildCoboundary_apply_eq_zero_of_add_add_mul_eq_zero`: the Hochschild
+* {forward}`TauCeti.hochschildCoboundary_hochschildCoboundary`: $`b(b(\varphi)) = 0`.
+* {forward}`TauCeti.hochschildCoboundary_mem_cyclicCochains`: $`b` maps cyclic cochains to cyclic
+  cochains.
+* {forward}`TauCeti.hochschildCoboundary_apply_eq_zero_of_add_add_mul_eq_zero`: the Hochschild
   coboundary of a cyclic cochain vanishes on a tuple whose cyclically adjacent entries are
   quasi-inverse.
-* `TauCeti.apply_update_const_eq_zero_of_isIdempotentElem`: an even-degree cyclic cocycle vanishes
-  on `(e, …, y, …, e)` when `e` is idempotent and `y` is tangent to the idempotents at `e`.
-* `TauCeti.cyclicHochschildCoboundary_cyclicHochschildCoboundary`: the restriction of `b` to
-  cyclic cochains also squares to zero.
-* `TauCeti.hochschildCoboundary_zero_eq_zero_iff`: the degree-zero cocycles are the traces.
-* `TauCeti.hochschildCoboundary_compLinearMap`: `b` commutes with pullback along a homomorphism.
-* `TauCeti.prod_hochschildFace`: over a commutative monoid the faces preserve the product of the
-  entries.
+* {forward}`TauCeti.apply_update_const_eq_zero_of_isIdempotentElem`: an even-degree cyclic cocycle
+  vanishes on $`(e, \ldots, y, \ldots, e)` when $`e` is idempotent and $`y` is tangent to the
+  idempotents at $`e`.
+* {forward}`TauCeti.cyclicHochschildCoboundary_cyclicHochschildCoboundary`: the restriction of $`b`
+  to cyclic cochains also squares to zero.
+* {forward}`TauCeti.hochschildCoboundary_zero_eq_zero_iff`: the degree-zero cocycles are the traces.
+* {forward}`TauCeti.hochschildCoboundary_compLinearMap`: $`b` commutes with pullback along a
+  homomorphism.
+* {forward}`TauCeti.prod_hochschildFace`: over a commutative monoid the faces preserve the product
+  of the entries.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §§1.1, 2.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§1.1, 2.1.
 -/
 
 public section
@@ -83,7 +91,8 @@ section NatFace
 
 variable {A : Type*}
 
-/-- Cyclic rotation `(b₀, …, bₙ) ↦ (bₙ, b₀, …, bₙ₋₁)` of a sequence of length `n + 1`. -/
+/-- Cyclic rotation $`(b_0, \ldots, b_n) \mapsto (b_n, b_0, \ldots, b_{n-1})` of a sequence of
+length $`n + 1`. -/
 private def natRotate (n : ℕ) (b : ℕ → A) (k : ℕ) : A :=
   if k = 0 then b n else b (k - 1)
 
@@ -99,7 +108,7 @@ section Mul
 
 variable [Mul A]
 
-/-- Contraction of the entries `i` and `i + 1` of a sequence. -/
+/-- Contraction of the entries {lean}`i` and $`i + 1` of a sequence. -/
 private def natContract (i : ℕ) (b : ℕ → A) (k : ℕ) : A :=
   if k < i then b k else if k = i then b k * b (k + 1) else b (k + 1)
 
@@ -165,14 +174,16 @@ section Mul
 
 variable [Mul A]
 
-/-- The `i`-th Hochschild face of a tuple `(a₀, …, aₙ₊₁)`. For `i ≤ n` it multiplies the adjacent
-entries `aᵢ` and `aᵢ₊₁`; the last face is `(aₙ₊₁ a₀, a₁, …, aₙ)`, i.e. the zeroth face of the
-cyclically rotated tuple `(aₙ₊₁, a₀, …, aₙ)`. -/
+/-- The {lean}`i`-th Hochschild face of a tuple $`(a_0, \ldots, a_{n+1})`. For $`i \le n` it
+multiplies the adjacent entries $`a_i` and $`a_{i+1}`; the last face is
+$`(a_{n+1} a_0, a_1, \ldots, a_n)`, i.e. the zeroth face of the cyclically rotated tuple
+$`(a_{n+1}, a_0, \ldots, a_n)`. -/
 def hochschildFace (i : Fin (n + 2)) (a : Fin (n + 2) → A) : Fin (n + 1) → A :=
   Fin.lastCases (Fin.contractNth 0 (· * ·) (a ∘ (finRotate _).symm))
     (fun j ↦ Fin.contractNth j.castSucc (· * ·) a) i
 
-/-- The `j`-th Hochschild face for `j ≤ n` multiplies the entries `j` and `j + 1`. -/
+/-- The {lean}`j`-th Hochschild face for $`j \le n` multiplies the entries {lean}`j` and $`j + 1`.
+-/
 @[simp]
 theorem hochschildFace_castSucc (j : Fin (n + 1)) (a : Fin (n + 2) → A) :
     hochschildFace j.castSucc a = Fin.contractNth j.castSucc (· * ·) a := by
@@ -184,7 +195,7 @@ theorem hochschildFace_last_eq_contractNth (a : Fin (n + 2) → A) :
       Fin.contractNth 0 (· * ·) (a ∘ (finRotate (n + 2)).symm) := by
   simp [hochschildFace]
 
-/-- The last Hochschild face is `(aₙ₊₁ a₀, a₁, …, aₙ)`. -/
+/-- The last Hochschild face is $`(a_{n+1} a_0, a_1, \ldots, a_n)`. -/
 @[simp]
 theorem hochschildFace_last (a : Fin (n + 2) → A) :
     hochschildFace (Fin.last (n + 1)) a =
@@ -206,13 +217,14 @@ private theorem hochschildFace_last_comp_val (b : ℕ → A) :
   rw [hochschildFace_last_eq_contractNth, comp_finRotate_symm_comp_val, contractNth_comp_val,
     Fin.val_zero]
 
-/-- The zeroth face of the rotated tuple `(aₙ₊₁, a₀, …, aₙ)` is the last face of `a`. -/
+/-- The zeroth face of the rotated tuple $`(a_{n+1}, a_0, \ldots, a_n)` is the last face of
+{lean}`a`. -/
 theorem hochschildFace_zero_comp_finRotate_symm (a : Fin (n + 2) → A) :
     hochschildFace 0 (a ∘ (finRotate (n + 2)).symm) = hochschildFace (Fin.last (n + 1)) a := by
   rw [← Fin.castSucc_zero, hochschildFace_castSucc, hochschildFace_last_eq_contractNth,
     Fin.castSucc_zero]
 
-/-- The faces commute with cyclic rotation: `d_{i+1} ∘ t = t ∘ dᵢ`. -/
+/-- The faces commute with cyclic rotation: $`d_{i+1} \circ t = t \circ d_i`. -/
 theorem hochschildFace_succ_comp_finRotate_symm (i : Fin (n + 1)) (a : Fin (n + 2) → A) :
     hochschildFace i.succ (a ∘ (finRotate (n + 2)).symm) =
       hochschildFace i.castSucc a ∘ (finRotate (n + 1)).symm := by
@@ -281,7 +293,8 @@ theorem prod_hochschildFace [CommMonoid A] (i : Fin (n + 2)) (a : Fin (n + 2) �
     exact Equiv.prod_comp (finRotate (n + 2)).symm a
   | cast j => rw [hochschildFace_castSucc, Fin.prod_contractNth_castSucc]
 
-/-- The simplicial identity `dᵢ ∘ d_{j+1} = d_j ∘ dᵢ` for `i ≤ j` between Hochschild faces. -/
+/-- The simplicial identity $`d_i \circ d_{j+1} = d_j \circ d_i` for $`i \le j` between Hochschild
+faces. -/
 theorem hochschildFace_hochschildFace [Semigroup A] {i j : Fin (n + 2)} (hij : i ≤ j)
     (a : Fin (n + 3) → A) :
     hochschildFace i (hochschildFace j.succ a) =
@@ -441,7 +454,8 @@ variable (R A M : Type*) [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [SMulCommClass R R M] {n : ℕ}
 
 variable {R A M} in
-/-- The multilinear map `a ↦ φ (dᵢ a)`, assembled from contractions and a cyclic reindexing. -/
+/-- The multilinear map $`a \mapsto \varphi(d_i(a))`, assembled from contractions and a cyclic
+reindexing. -/
 private def cofaceAux (i : Fin (n + 2)) (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦
     A) M) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M :=
@@ -461,8 +475,8 @@ private theorem cofaceAux_apply (i : Fin (n + 2))
     simp only [cofaceAux, Fin.lastCases_castSucc, MultilinearMap.compContractNth_apply,
       hochschildFace_castSucc]
 
-/-- The `i`-th Hochschild coface, sending an `n`-cochain `φ` (a multilinear map in `n + 1`
-arguments) to the `(n + 1)`-cochain `a ↦ φ (dᵢ a)`. -/
+/-- The {lean}`i`-th Hochschild coface, sending an {lean}`n`-cochain $`\varphi` (a multilinear map
+in $`n + 1` arguments) to the $`(n + 1)`-cochain $`a \mapsto \varphi(d_i(a))`. -/
 def hochschildCoface (i : Fin (n + 2)) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M where
@@ -470,7 +484,7 @@ def hochschildCoface (i : Fin (n + 2)) :
   map_add' φ ψ := by ext a; simp only [cofaceAux_apply, add_apply]
   map_smul' c φ := by ext a; simp only [cofaceAux_apply, smul_apply, RingHom.id_apply]
 
-/-- The `i`-th coface evaluates a cochain on the `i`-th Hochschild face of the tuple. -/
+/-- The {lean}`i`-th coface evaluates a cochain on the {lean}`i`-th Hochschild face of the tuple. -/
 @[simp]
 theorem hochschildCoface_apply (i : Fin (n + 2))
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) (a : Fin (n + 2) → A) :
@@ -486,8 +500,8 @@ section Cyclic
 variable (R A M : Type*) [Semiring R] [AddCommMonoid A] [Module R A] [AddCommGroup M]
   [Module R M] [SMulCommClass R R M] {n : ℕ}
 
-/-- The cyclic `n`-cochains: the multilinear maps `φ` in `n + 1` arguments with
-`φ(aₙ, a₀, …, aₙ₋₁) = (-1)ⁿ φ(a₀, …, aₙ)`. -/
+/-- The cyclic {lean}`n`-cochains: the multilinear maps $`\varphi` in $`n + 1` arguments with
+$`\varphi(a_n, a_0, \ldots, a_{n-1}) = (-1)^n \varphi(a_0, \ldots, a_n)`. -/
 def cyclicCochains (n : ℕ) : Submodule R (MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A)
     M) where
   carrier := {φ | ∀ a, φ (a ∘ (finRotate (n + 1)).symm) = (-1 : ℤ) ^ n • φ a}
@@ -496,7 +510,7 @@ def cyclicCochains (n : ℕ) : Submodule R (MultilinearMap (RingHom.id R) (fun _
   smul_mem' c φ hφ a := by simp [hφ a, smul_comm c]
 
 variable {R A M} in
-/-- A cochain is cyclic exactly when rotating its arguments multiplies its value by `(-1)ⁿ`. -/
+/-- A cochain is cyclic exactly when rotating its arguments multiplies its value by $`(-1)^n`. -/
 @[simp]
 theorem mem_cyclicCochains_iff {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} :
     φ ∈ cyclicCochains R A M n ↔
@@ -513,7 +527,7 @@ theorem cyclicCochains_apply_finRotate_symm (φ : cyclicCochains R A M n)
   (mem_cyclicCochains_iff.1 φ.property) a
 
 variable {R A M} in
-/-- On a constant tuple, a cyclic cochain of odd degree takes a value `v` with `v = -v`. -/
+/-- On a constant tuple, a cyclic cochain of odd degree takes a value $`v` with $`v = -v`. -/
 theorem apply_const_eq_neg_of_mem_cyclicCochains
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} (hφ : φ ∈ cyclicCochains R A M
         n)
@@ -538,13 +552,14 @@ private theorem apply_update_const_eq_apply_update_const_zero (hn : Even n)
     congr 2
     exact Fin.ext (by simp)
 
-/-- Every `0`-cochain is cyclic. -/
+/-- Every $`0`-cochain is cyclic. -/
 @[simp]
 theorem cyclicCochains_zero : cyclicCochains R A M 0 = ⊤ :=
   eq_top_iff.2 fun φ _ a ↦ by simp [finRotate_one]
 
 variable {R A M} in
-/-- A `1`-cochain is cyclic exactly when it is antisymmetric: `φ(a₁, a₀) = -φ(a₀, a₁)`. -/
+/-- A $`1`-cochain is cyclic exactly when it is antisymmetric:
+$`\varphi(a_1, a_0) = -\varphi(a_0, a_1)`. -/
 theorem mem_cyclicCochains_one_iff {φ : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ↦ A) M} :
     φ ∈ cyclicCochains R A M 1 ↔ ∀ x y : A, φ ![y, x] = -φ ![x, y] := by
   have hrot (a : Fin 2 → A) : a ∘ (finRotate 2).symm = ![a 1, a 0] := by
@@ -556,8 +571,8 @@ theorem mem_cyclicCochains_one_iff {φ : MultilinearMap (RingHom.id R) (fun _ : 
   · rw [hrot, hφ, ← heta, pow_one, neg_one_smul]
 
 variable {R A M} in
-/-- A `2`-cochain is cyclic exactly when it is invariant under cyclic rotation of its arguments:
-`φ(a₂, a₀, a₁) = φ(a₀, a₁, a₂)`. -/
+/-- A $`2`-cochain is cyclic exactly when it is invariant under cyclic rotation of its arguments:
+$`\varphi(a_2, a_0, a_1) = \varphi(a_0, a_1, a_2)`. -/
 theorem mem_cyclicCochains_two_iff {φ : MultilinearMap (RingHom.id R) (fun _ : Fin 3 ↦ A) M} :
     φ ∈ cyclicCochains R A M 2 ↔ ∀ x y z : A, φ ![z, x, y] = φ ![x, y, z] := by
   have hrot (a : Fin 3 → A) : a ∘ (finRotate 3).symm = ![a 2, a 0, a 1] := by
@@ -575,8 +590,8 @@ section QuasiInverse
 variable {R A M ι : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [AddCommGroup M] [Module R M] [DecidableEq ι]
 
-/-- A multilinear map evaluated on a product `pq` of quasi-inverse elements, `q + p + pq = 0`, in
-one slot is minus the sum of its values on `p` and on `q` in that slot. -/
+/-- A multilinear map evaluated on a product $`pq` of quasi-inverse elements, $`q + p + pq = 0`, in
+one slot is minus the sum of its values on {lean}`p` and on {lean}`q` in that slot. -/
 theorem _root_.MultilinearMap.map_update_mul_of_add_add_mul_eq_zero
     (f : MultilinearMap (RingHom.id R) (fun _ : ι ↦ A) M) (r : ι → A) (j : ι) {p q : A}
     (h : q + p + p * q = 0) :
@@ -586,9 +601,9 @@ theorem _root_.MultilinearMap.map_update_mul_of_add_add_mul_eq_zero
   rw [← h, f.map_update_add, f.map_update_add, add_comm (f _) (f (Function.update r j p))] at h0
   exact eq_neg_of_add_eq_zero_right h0
 
-/-- A multilinear map evaluated on a tuple `x` with the quasi-inverse entries `j` and `j + 1`
-multiplied together is minus the sum of its values on `x` with entry `j + 1` or entry `j`
-deleted. -/
+/-- A multilinear map evaluated on a tuple {lean}`x` with the quasi-inverse entries {lean}`j` and
+$`j + 1` multiplied together is minus the sum of its values on {lean}`x` with entry $`j + 1` or
+entry {lean}`j` deleted. -/
 theorem _root_.MultilinearMap.map_contractNth_castSucc_of_add_add_mul_eq_zero {n : ℕ}
     (f : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) (x : Fin (n + 2) → A) (j : Fin
         (n + 1))
@@ -609,9 +624,11 @@ variable (R A M : Type*) [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M]
 
-/-- The Hochschild coboundary `b` on `M`-valued cochains of `A`, the alternating sum
-`∑ᵢ (-1)ⁱ φ ∘ dᵢ` of the cofaces. Explicitly (`hochschildCoboundary_apply_eq_sum_contractNth_add`),
-`(bφ)(a₀, …, aₙ₊₁) = ∑_{j ≤ n} (-1)ʲ φ(a₀, …, aⱼaⱼ₊₁, …, aₙ₊₁) + (-1)ⁿ⁺¹ φ(aₙ₊₁a₀, a₁, …, aₙ)`. -/
+/-- The Hochschild coboundary $`b` on {lean}`M`-valued cochains of {lean}`A`, the alternating sum
+$`\sum_i (-1)^i \varphi \circ d_i` of the cofaces. Explicitly
+({forward}`hochschildCoboundary_apply_eq_sum_contractNth_add`),
+$`(b\varphi)(a_0, \ldots, a_{n+1}) = \sum_{j \le n} (-1)^j \varphi(a_0, \ldots, a_j a_{j+1}, \ldots, a_{n+1}) + (-1)^{n+1} \varphi(a_{n+1} a_0, a_1, \ldots, a_n)`.
+-/
 def hochschildCoboundary (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M :=
@@ -619,7 +636,8 @@ def hochschildCoboundary (n : ℕ) :
 
 variable {R A M} {n : ℕ}
 
-/-- The Hochschild coboundary evaluates as the alternating sum of `φ` on the faces of the tuple. -/
+/-- The Hochschild coboundary evaluates as the alternating sum of {lean}`φ` on the faces of the
+tuple. -/
 @[simp]
 theorem hochschildCoboundary_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M)
     (a : Fin (n + 2) → A) :
@@ -670,7 +688,7 @@ variable (R A M : Type*) [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M] {n : ℕ}
 
-/-- In degree zero, `(bφ)(a₀, a₁) = φ(a₀a₁) - φ(a₁a₀)`. -/
+/-- In degree zero, $`(b\varphi)(a_0, a_1) = \varphi(a_0a_1) - \varphi(a_1a_0)`. -/
 theorem hochschildCoboundary_zero_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin 1 ↦ A) M)
     (a : Fin 2 → A) :
     hochschildCoboundary R A M 0 φ a = φ (fun _ ↦ a 0 * a 1) - φ (fun _ ↦ a 1 * a 0) := by
@@ -686,7 +704,9 @@ theorem hochschildCoboundary_zero_apply (φ : MultilinearMap (RingHom.id R) (fun
   rw [hochschildCoboundary_apply_eq_sum_contractNth_add, Fin.sum_univ_one, h₀, h₁]
   simp [sub_eq_add_neg]
 
-/-- In degree one, `(bφ)(a₀, a₁, a₂) = φ(a₀a₁, a₂) - φ(a₀, a₁a₂) + φ(a₂a₀, a₁)`. -/
+/-- In degree one,
+$`(b\varphi)(a_0, a_1, a_2) = \varphi(a_0a_1, a_2) - \varphi(a_0, a_1a_2) + \varphi(a_2a_0, a_1)`.
+-/
 theorem hochschildCoboundary_one_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin 2 ↦ A) M)
     (a : Fin 3 → A) :
     hochschildCoboundary R A M 1 φ a =
@@ -701,8 +721,9 @@ theorem hochschildCoboundary_one_apply (φ : MultilinearMap (RingHom.id R) (fun 
   rw [hochschildCoboundary_apply_eq_sum_contractNth_add, Fin.sum_univ_two, h₀, h₁, h₂]
   simp [sub_eq_add_neg]
 
-/-- In degree two, `(bφ)(a₀, a₁, a₂, a₃)` is
-`φ(a₀a₁, a₂, a₃) - φ(a₀, a₁a₂, a₃) + φ(a₀, a₁, a₂a₃) - φ(a₃a₀, a₁, a₂)`. -/
+/-- In degree two, $`(b\varphi)(a_0, a_1, a_2, a_3)` is
+$`\varphi(a_0a_1, a_2, a_3) - \varphi(a_0, a_1a_2, a_3) + \varphi(a_0, a_1, a_2a_3) - \varphi(a_3a_0, a_1, a_2)`.
+-/
 theorem hochschildCoboundary_two_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin 3 ↦ A) M)
     (a : Fin 4 → A) :
     hochschildCoboundary R A M 2 φ a =
@@ -733,7 +754,8 @@ theorem hochschildCoboundary_zero_eq_zero_iff (φ : MultilinearMap (RingHom.id R
 
 variable {R A M} in
 /-- All faces fix a constant tuple with idempotent entry, so on such a tuple the Hochschild
-coboundary of a degree-`n` cochain vanishes for even `n` and is the cochain itself for odd `n`. -/
+coboundary of a degree-{lean}`n` cochain vanishes for even {lean}`n` and is the cochain itself for
+odd {lean}`n`. -/
 theorem hochschildCoboundary_apply_const_of_isIdempotentElem
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) {e : A} (he : IsIdempotentElem
         e) :
@@ -744,7 +766,7 @@ theorem hochschildCoboundary_apply_const_of_isIdempotentElem
   split_ifs <;> simp_all [Nat.even_add_one]
 
 /-- The Hochschild coboundary preserves cyclic cochains. When the multiplication is associative,
-so that `b ∘ b = 0`, the cyclic cochains therefore form a subcomplex. -/
+so that $`b \circ b = 0`, the cyclic cochains therefore form a subcomplex. -/
 theorem hochschildCoboundary_mem_cyclicCochains
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} (hφ : φ ∈ cyclicCochains R A M
         n) :
@@ -762,9 +784,10 @@ theorem hochschildCoboundary_mem_cyclicCochains
   · rw [← two_mul, pow_mul, neg_one_sq, one_pow, one_smul]
 
 variable {R A M} in
-/-- **The Hochschild coboundary of a cyclic cochain vanishes on quasi-inverse chains.** If the
-cyclically adjacent entries `xᵢ`, `xᵢ₊₁` (indices modulo `n + 2`) of a tuple satisfy
-`xᵢ₊₁ + xᵢ + xᵢxᵢ₊₁ = 0`, then `(bψ)(x₀, …, xₙ₊₁) = 0` for every cyclic `n`-cochain `ψ`. -/
+/-- *The Hochschild coboundary of a cyclic cochain vanishes on quasi-inverse chains.* If the
+cyclically adjacent entries $`x_i`, $`x_{i+1}` (indices modulo $`n + 2`) of a tuple satisfy
+$`x_{i+1} + x_i + x_ix_{i+1} = 0`, then $`(b\psi)(x_0, \ldots, x_{n+1}) = 0` for every cyclic
+{lean}`n`-cochain {lean}`ψ`. -/
 theorem hochschildCoboundary_apply_eq_zero_of_add_add_mul_eq_zero
     {ψ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} (hψ : ψ ∈ cyclicCochains R A M
         n)
@@ -814,13 +837,13 @@ theorem hochschildCoboundary_apply_eq_zero_of_add_add_mul_eq_zero
   rw [sub_add_sub_comm, ← sub_eq_zero_of_eq hsucc.symm]
   abel
 
-/-- The Hochschild coboundary `b` restricted to the submodules of cyclic cochains, as a linear
-map `C_λⁿ → C_λⁿ⁺¹`. It squares to zero when the multiplication is associative. -/
+/-- The Hochschild coboundary $`b` restricted to the submodules of cyclic cochains, as a linear map
+$`C_\lambda^n \to C_\lambda^{n+1}`. It squares to zero when the multiplication is associative. -/
 def cyclicHochschildCoboundary (n : ℕ) :
     cyclicCochains R A M n →ₗ[R] cyclicCochains R A M (n + 1) :=
   (hochschildCoboundary R A M n).restrict fun _ ↦ hochschildCoboundary_mem_cyclicCochains R A M
 
-/-- The restricted coboundary agrees with `b` on underlying cochains. -/
+/-- The restricted coboundary agrees with $`b` on underlying cochains. -/
 @[simp]
 theorem coe_cyclicHochschildCoboundary_apply (φ : cyclicCochains R A M n) :
     (cyclicHochschildCoboundary R A M n φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A)
@@ -857,9 +880,10 @@ section Idempotent
 variable {R A M : Type*} [Semiring R] [NonUnitalRing A] [Module R A] [IsScalarTower R A A]
   [SMulCommClass R A A] [AddCommGroup M] [Module R M] [SMulCommClass R R M]
 
-/-- **Infinitesimal invariance of the even pairing.** Let `φ` be a cyclic cocycle of even degree
-and `e` an idempotent. If `y` is tangent to the idempotents at `e`, that is `e y + y e = y`, then
-`φ` vanishes on the tuple `(e, …, e)` with one entry replaced by `y`. -/
+/-- *Infinitesimal invariance of the even pairing.* Let {lean}`φ` be a cyclic cocycle of even degree
+and {lean}`e` an idempotent. If {lean}`y` is tangent to the idempotents at {lean}`e`, that is
+$`e y + y e = y`, then {lean}`φ` vanishes on the tuple $`(e, \ldots, e)` with one entry replaced by
+{lean}`y`. -/
 theorem apply_update_const_eq_zero_of_isIdempotentElem {n : ℕ} (hn : Even n)
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} (hφ : φ ∈ cyclicCochains R A M
         n)
@@ -937,8 +961,9 @@ theorem compLinearMap_mem_cyclicCochains (f : A →ₗ[R] B)
   fun a ↦ hφ (f ∘ a)
 
 variable (M) in
-/-- The pullback `φ ↦ φ ∘ (f × ⋯ × f)` of cyclic cochains along a linear map. This is built
-directly rather than from `MultilinearMap.compLinearMapₗ`, which needs `R` to be commutative. -/
+/-- The pullback $`\varphi \mapsto \varphi \circ (f \times \cdots \times f)` of cyclic cochains
+along a linear map. This is built directly rather than from {name}`MultilinearMap.compLinearMapₗ`,
+which needs {lean}`R` to be commutative. -/
 def cyclicCochainsMap (f : A →ₗ[R] B) (n : ℕ) :
     cyclicCochains R B M n →ₗ[R] cyclicCochains R A M n where
   toFun φ := ⟨(φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ B) M).compLinearMap fun _ ↦

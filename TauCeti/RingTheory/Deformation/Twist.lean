@@ -10,65 +10,70 @@ public import TauCeti.RingTheory.Deformation.FixedDeterminant
 public import TauCeti.Topology.Algebra.Group.LocallyConstant
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting lifts and deformations by a character
 
-Let `ρbar : G →* GL n k` be a residual representation and `A` an object of the Artinian
-coefficient category `C_Λ`. A character `μ : G →* Aˣ`, continuous for the discrete topology on
-`A`, twists a lift `ρ` of `ρbar` to `A` into the lift `g ↦ μ(g) ρ(g)` of the twist of `ρbar` by the
-reduction `μbar` of `μ` (`MonoidHom.charTwist`). Twisting by `μ⁻¹` undoes it, so twisting is a
-bijection between the lifts of `ρbar` and those of `μbar ⊗ ρbar`. Scalar matrices are central, so
-twisting commutes with conjugation by the strict kernel `Γ̂ₙ(A)` and descends to a bijection of
-strict classes; it commutes with pushforward along morphisms of `C_Λ`. It multiplies determinants
-by `μ ^ n`, so it carries the lifts with determinant `χ` exactly onto those with determinant
-`μ ^ n χ`.
+Let $`\bar{\rho} : G \to \operatorname{GL}_n(k)` be a residual representation and $`A` an object of
+the Artinian coefficient category $`C_{\Lambda}`. A character $`\mu : G \to A^{\times}`, continuous
+for the discrete topology on $`A`, twists a lift $`\rho` of $`\bar{\rho}` to $`A` into the lift
+$`g \mapsto \mu(g) \rho(g)` of the twist of $`\bar{\rho}` by the reduction $`\bar{\mu}` of $`\mu`
+({name}`MonoidHom.charTwist`). Twisting by $`\mu^{-1}` undoes it, so twisting is a bijection between
+the lifts of $`\bar{\rho}` and those of $`\bar{\mu} \otimes \bar{\rho}`. Scalar matrices are
+central, so twisting commutes with conjugation by the strict kernel $`\hat{\Gamma}_n(A)` and
+descends to a bijection of strict classes; it commutes with pushforward along morphisms of
+$`C_{\Lambda}`. It multiplies determinants by $`\mu^n`, so it carries the lifts with determinant
+$`\chi` exactly onto those with determinant $`\mu^n \chi`.
 
-A character `μ : G →* Λˣ` of the coefficient ring whose images `μ_A` in every object `A` of `C_Λ`
-are continuous for the discrete topology twists over every `A` at once. This gives natural
-isomorphisms between the framed lifting functors, and between the deformation functors, of `ρbar`
-and of its twist by the reduction of `μ` to `k`, matching the fixed-determinant subfunctors for
-`χ` and `μ ^ n χ`. These are the functor-level form of the twisting isomorphisms between the
-corresponding representing rings. A residually trivial `μ` gives automorphisms of the framed
-lifting functor and of the deformation functor of `ρbar`, carrying the subfunctors with determinant
-`χ` onto those with determinant `μ ^ n χ`; in rank two it changes a fixed determinant `χ` into
-`μ² χ`.
+A character $`\mu : G \to \Lambda^{\times}` of the coefficient ring whose images $`\mu_A` in every
+object $`A` of $`C_{\Lambda}` are continuous for the discrete topology twists over every $`A` at
+once. This gives natural isomorphisms between the framed lifting functors, and between the
+deformation functors, of $`\bar{\rho}` and of its twist by the reduction of $`\mu` to $`k`, matching
+the fixed-determinant subfunctors for $`\chi` and $`\mu^n \chi`. These are the functor-level form of
+the twisting isomorphisms between the corresponding representing rings. A residually trivial $`\mu`
+gives automorphisms of the framed lifting functor and of the deformation functor of $`\bar{\rho}`,
+carrying the subfunctors with determinant $`\chi` onto those with determinant $`\mu^n \chi`; in rank
+two it changes a fixed determinant $`\chi` into $`\mu^2 \chi`.
 
-The target residual representation is an explicit argument `ρbar'` together with a proof that it
-is the twist of `ρbar`, so that twisting by a residually trivial character stays among the lifts
-of `ρbar` itself.
+The target residual representation is an explicit argument $`\bar{\rho}'` together with a proof that
+it is the twist of $`\bar{\rho}`, so that twisting by a residually trivial character stays among the
+lifts of $`\bar{\rho}` itself.
 
 ## Main definitions
 
-* `TauCeti.Deformation.Lift.twist μ hμ h ρ`: the twist `g ↦ μ(g) ρ(g)` of a lift by a locally
-  constant character `μ : G →* Aˣ`, and `TauCeti.Deformation.Lift.twistEquiv`: the bijection it
-  gives between lifts.
-* `TauCeti.Deformation.StrictClass.twist` and `TauCeti.Deformation.StrictClass.twistEquiv`: the
-  same for strict classes.
-* `TauCeti.Deformation.liftFunctorTwistIso Λ μ hμ h` and
-  `TauCeti.Deformation.strictClassFunctorTwistIso Λ μ hμ h`: the natural isomorphisms of framed
-  lifting functors and of deformation functors given by twisting by `μ : G →* Λˣ`.
+* {forward}`TauCeti.Deformation.Lift.twist` applied to μ, hμ, h and ρ: the twist
+  $`g \mapsto \mu(g) \rho(g)` of a lift by a locally constant character $`\mu : G \to A^{\times}`,
+  and {forward}`TauCeti.Deformation.Lift.twistEquiv`: the bijection it gives between lifts.
+* {forward}`TauCeti.Deformation.StrictClass.twist` and
+  {forward}`TauCeti.Deformation.StrictClass.twistEquiv`: the same for strict classes.
+* {forward}`TauCeti.Deformation.liftFunctorTwistIso` and
+  {forward}`TauCeti.Deformation.strictClassFunctorTwistIso`, applied to Λ, μ, hμ and h: the
+  natural isomorphisms of framed lifting functors and of deformation functors given by twisting by
+  $`\mu : G \to \Lambda^{\times}`.
 
 ## Main results
 
-* `TauCeti.Deformation.Lift.twist_one` and `TauCeti.Deformation.Lift.twist_twist`: twisting is an
-  action of the characters.
-* `TauCeti.Deformation.Lift.twist_smul` and `TauCeti.Deformation.Lift.map_twist`: twisting commutes
-  with strict conjugation and with pushforward.
-* `TauCeti.Deformation.Lift.twist_mem_fixedDetLifts_iff`: twisting by `μ` carries the lifts with
-  determinant `χ` onto those with determinant `μ ^ n χ`.
-* `TauCeti.Deformation.preimage_fixedDetLiftFunctor_liftFunctorTwistIso` and
-  `TauCeti.Deformation.preimage_fixedDetStrictClassFunctor_strictClassFunctorTwistIso`: the twisting
-  isomorphisms match the functors with determinant `χ` and `μ ^ n χ`.
+* {forward}`TauCeti.Deformation.Lift.twist_one` and {forward}`TauCeti.Deformation.Lift.twist_twist`:
+  twisting is an action of the characters.
+* {forward}`TauCeti.Deformation.Lift.twist_smul` and {forward}`TauCeti.Deformation.Lift.map_twist`:
+  twisting commutes with strict conjugation and with pushforward.
+* {forward}`TauCeti.Deformation.Lift.twist_mem_fixedDetLifts_iff`: twisting by $`\mu` carries the
+  lifts with determinant $`\chi` onto those with determinant $`\mu^n \chi`.
+* {forward}`TauCeti.Deformation.preimage_fixedDetLiftFunctor_liftFunctorTwistIso` and
+  {forward}`TauCeti.Deformation.preimage_fixedDetStrictClassFunctor_strictClassFunctorTwistIso`: the
+  twisting isomorphisms match the functors with determinant $`\chi` and $`\mu^n \chi`.
 
-* `TauCeti.Deformation.StrictClass.twist_eq_self_iff`: a twist fixing a rank-two strict
+* {forward}`TauCeti.Deformation.StrictClass.twist_eq_self_iff`: a twist fixing a rank-two strict
   class with nonsolvable residual image is trivial. The matrix-level input is
-  `MonoidHom.eq_one_of_forall_smul_eq_conj`.
+  {name}`MonoidHom.eq_one_of_forall_smul_eq_conj`.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §3.
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (II)*, Invent. Math. 178 (2009),
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §3.
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (II)_, Invent. Math. 178 (2009),
   §5.1 and Lemmas 5.1 and 7.10.
 -/
 
@@ -86,8 +91,9 @@ variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
 open ArtinLocalAlg
 
 omit [TopologicalSpace G] in
-/-- If twisting `ρbar` by the reduction of a character `μ : G →* Aˣ` gives `ρbar'`, then twisting
-`ρbar'` by the reduction of `μ⁻¹` gives back `ρbar`. -/
+/-- If twisting {lean}`ρbar` by the reduction of a character $`\mu : G \to A^{\times}` gives
+{lean}`ρbar'`, then twisting {lean}`ρbar'` by the reduction of $`\mu^{-1}` gives back {lean}`ρbar`.
+-/
 theorem charTwist_comp_inv_eq {ρbar ρbar' : G →* GL n k} {A : ArtinLocalAlg Λ k}
     {μ : G →* A.obj.leftˣ}
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar') :
@@ -99,9 +105,10 @@ namespace Lift
 
 variable {ρbar ρbar' ρbar'' : G →* GL n k} {A B : ArtinLocalAlg Λ k}
 
-/-- The *twist* of a lift `ρ` of `ρbar` to `A` by a character `μ : G →* Aˣ` continuous for the
-discrete topology on `A`: the lift `g ↦ μ(g) ρ(g)` of the twist `ρbar'` of `ρbar` by the reduction
-of `μ` to `k`. -/
+/-- The _twist_ of a lift {lean}`ρ` of {lean}`ρbar` to {lean}`A` by a character
+$`\mu : G \to A^{\times}` continuous for the discrete topology on {lean}`A`: the lift
+$`g \mapsto \mu(g) \rho(g)` of the twist {lean}`ρbar'` of {lean}`ρbar` by the reduction of {lean}`μ`
+to {lean}`k`. -/
 def twist (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar')
     (ρ : Lift ρbar A) : Lift ρbar' A where
@@ -129,7 +136,7 @@ theorem twist_one (hμ : IsLocallyConstant (1 : G →* A.obj.leftˣ))
     (ρ : Lift ρbar A) : twist 1 hμ h ρ = ρ :=
   ext fun g ↦ by simp
 
-/-- Twisting by `μ` and then by `ν` is twisting by `ν * μ`. -/
+/-- Twisting by {lean}`μ` and then by {lean}`ν` is twisting by $`\nu \cdot \mu`. -/
 theorem twist_twist (μ ν : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (hν : IsLocallyConstant ν) (hνμ : IsLocallyConstant (ν * μ))
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar')
@@ -147,8 +154,8 @@ theorem twist_smul (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
       ← MonoidHom.charTwist_apply, MonoidHom.conj_charTwist_apply, MonoidHom.charTwist_apply,
       MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
 
-/-- Twisting commutes with pushforward along a morphism `f` of `C_Λ`, the character being pushed
-forward along `f` as well. -/
+/-- Twisting commutes with pushforward along a morphism {lean}`f` of $`C_{\Lambda}`, the character
+being pushed forward along {lean}`f` as well. -/
 theorem map_twist (f : A ⟶ B) (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar')
     {μ' : G →* B.obj.leftˣ} (hμ' : IsLocallyConstant μ')
@@ -158,8 +165,8 @@ theorem map_twist (f : A ⟶ B) (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConst
   subst hf
   exact ext fun g ↦ by simp [GeneralLinearGroup.map_scalar]
 
-/-- Twisting by a locally constant character `μ` is a bijection from the lifts of `ρbar` to the
-lifts of its twist `ρbar'`; its inverse is twisting by `μ⁻¹`. -/
+/-- Twisting by a locally constant character {lean}`μ` is a bijection from the lifts of {lean}`ρbar`
+to the lifts of its twist {lean}`ρbar'`; its inverse is twisting by $`\mu^{-1}`. -/
 def twistEquiv (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar') :
     Lift ρbar A ≃ Lift ρbar' A where
@@ -181,8 +188,9 @@ theorem twistEquiv_symm_apply (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstan
     (twistEquiv μ hμ h).symm ρ = twist μ⁻¹ hμ.monoidHom_inv (charTwist_comp_inv_eq h) ρ :=
   (rfl)
 
-/-- **Twisting changes the determinant.** If `χ'_A = μ ^ n χ_A`, twisting by `μ` carries the lifts
-of `ρbar` with determinant `χ` exactly onto the lifts of `ρbar'` with determinant `χ'`. -/
+/-- *Twisting changes the determinant.* If $`\chi'_A = \mu^n \chi_A`, twisting by {lean}`μ` carries
+the lifts of {lean}`ρbar` with determinant {lean}`χ` exactly onto the lifts of {lean}`ρbar'` with
+determinant {lean}`χ'`. -/
 theorem twist_mem_fixedDetLifts_iff (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar')
     {χ χ' : G →* Λˣ}
@@ -200,7 +208,7 @@ namespace StrictClass
 
 variable {ρbar ρbar' ρbar'' : G →* GL n k} {A B : ArtinLocalAlg Λ k}
 
-/-- The twist of strict classes by a locally constant character `μ : G →* Aˣ`. -/
+/-- The twist of strict classes by a locally constant character $`\mu : G \to A^{\times}`. -/
 def twist (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar') :
     StrictClass ρbar A → StrictClass ρbar' A :=
@@ -222,7 +230,7 @@ theorem twist_one (hμ : IsLocallyConstant (1 : G →* A.obj.leftˣ))
   obtain ⟨ρ, rfl⟩ := mk_surjective c
   simp
 
-/-- Twisting strict classes by `μ` and then by `ν` is twisting by `ν * μ`. -/
+/-- Twisting strict classes by {lean}`μ` and then by {lean}`ν` is twisting by $`\nu \cdot \mu`. -/
 theorem twist_twist (μ ν : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (hν : IsLocallyConstant ν) (hνμ : IsLocallyConstant (ν * μ))
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar')
@@ -232,8 +240,8 @@ theorem twist_twist (μ ν : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
   obtain ⟨ρ, rfl⟩ := mk_surjective c
   simp [Lift.twist_twist μ ν hμ hν hνμ h h' h'']
 
-/-- Twisting strict classes commutes with pushforward along a morphism `f` of `C_Λ`, the
-character being pushed forward along `f` as well. -/
+/-- Twisting strict classes commutes with pushforward along a morphism {lean}`f` of $`C_{\Lambda}`,
+the character being pushed forward along {lean}`f` as well. -/
 theorem map_twist (f : A ⟶ B) (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar')
     {μ' : G →* B.obj.leftˣ} (hμ' : IsLocallyConstant μ')
@@ -243,8 +251,9 @@ theorem map_twist (f : A ⟶ B) (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConst
   obtain ⟨ρ, rfl⟩ := mk_surjective c
   rw [twist_mk, map_mk, map_mk, twist_mk, Lift.map_twist f μ hμ h hμ' h' hf]
 
-/-- Twisting by a locally constant character `μ` is a bijection from the strict classes of lifts
-of `ρbar` to those of its twist `ρbar'`; its inverse is twisting by `μ⁻¹`. -/
+/-- Twisting by a locally constant character {lean}`μ` is a bijection from the strict classes of
+lifts of {lean}`ρbar` to those of its twist {lean}`ρbar'`; its inverse is twisting by $`\mu^{-1}`.
+-/
 def twistEquiv (μ : G →* A.obj.leftˣ) (hμ : IsLocallyConstant μ)
     (h : ((Units.map (A.augmentation : A.obj.left →* k)).comp μ).charTwist ρbar = ρbar') :
     StrictClass ρbar A ≃ StrictClass ρbar' A where
@@ -308,8 +317,9 @@ variable {ρbar ρbar' : G →* GL n k} (μ : G →* Λˣ)
   (h : ((Units.map (algebraMap Λ k : Λ →* k)).comp μ).charTwist ρbar = ρbar')
 
 omit [TopologicalSpace G] in
-/-- Over an object `A` of `C_Λ`, the image `μ_A` of a character `μ : G →* Λˣ` reduces to the
-reduction of `μ` to `k`, so it twists `ρbar` into the twist of `ρbar` by the reduction of `μ`. -/
+/-- Over an object {lean}`A` of $`C_{\Lambda}`, the image $`\mu_A` of a character
+{lean}`μ : G →* Λˣ` reduces to the reduction of {lean}`μ` to {lean}`k`, so it twists {lean}`ρbar`
+into the twist of {lean}`ρbar` by the reduction of {lean}`μ`. -/
 theorem charTwist_comp_algebraMap_eq {μ : G →* Λˣ}
     (h : ((Units.map (algebraMap Λ k : Λ →* k)).comp μ).charTwist ρbar = ρbar')
     (A : ArtinLocalAlg Λ k) :
@@ -322,9 +332,9 @@ theorem charTwist_comp_algebraMap_eq {μ : G →* Λˣ}
   simp
 
 variable (Λ) in
-/-- Twisting by a character `μ : G →* Λˣ` whose images in all objects of `C_Λ` are continuous for
-their discrete topologies, as a natural isomorphism from the framed lifting functor of `ρbar` to
-that of its twist `ρbar'` by the reduction of `μ`. -/
+/-- Twisting by a character {lean}`μ : G →* Λˣ` whose images in all objects of $`C_{\Lambda}` are
+continuous for their discrete topologies, as a natural isomorphism from the framed lifting functor
+of {lean}`ρbar` to that of its twist {lean}`ρbar'` by the reduction of {lean}`μ`. -/
 def liftFunctorTwistIso : liftFunctor Λ ρbar ≅ liftFunctor Λ ρbar' :=
   NatIso.ofComponents
     (fun A ↦ (Lift.twistEquiv _ (hμ A) (charTwist_comp_algebraMap_eq h A)).toIso) fun f ↦ by
@@ -352,9 +362,9 @@ theorem liftFunctorTwistIso_inv_app_apply (A : ArtinLocalAlg Λ k) (ρ : Lift ρ
   (rfl)
 
 variable (Λ) in
-/-- Twisting by a character `μ : G →* Λˣ` whose images in all objects of `C_Λ` are continuous for
-their discrete topologies, as a natural isomorphism from the deformation functor of `ρbar` to that
-of its twist `ρbar'` by the reduction of `μ`. -/
+/-- Twisting by a character {lean}`μ : G →* Λˣ` whose images in all objects of $`C_{\Lambda}` are
+continuous for their discrete topologies, as a natural isomorphism from the deformation functor of
+{lean}`ρbar` to that of its twist {lean}`ρbar'` by the reduction of {lean}`μ`. -/
 def strictClassFunctorTwistIso : strictClassFunctor Λ ρbar ≅ strictClassFunctor Λ ρbar' :=
   NatIso.ofComponents
     (fun A ↦ (StrictClass.twistEquiv _ (hμ A) (charTwist_comp_algebraMap_eq h A)).toIso)
@@ -386,8 +396,8 @@ theorem strictClassFunctorTwistIso_inv_app_apply (A : ArtinLocalAlg Λ k)
 
 variable (χ : G →* Λˣ)
 
-/-- **Twisting changes the determinant.** Twisting by `μ` matches the lifts of `ρbar` with
-determinant `χ` with the lifts of the twist `ρbar'` with determinant `μ ^ n χ`. -/
+/-- *Twisting changes the determinant.* Twisting by {lean}`μ` matches the lifts of {lean}`ρbar` with
+determinant {lean}`χ` with the lifts of the twist {lean}`ρbar'` with determinant $`\mu^n \chi`. -/
 theorem preimage_fixedDetLiftFunctor_liftFunctorTwistIso :
     (fixedDetLiftFunctor Λ ρbar' (μ ^ Fintype.card n * χ)).preimage
         (liftFunctorTwistIso Λ μ hμ h).hom =
@@ -398,9 +408,9 @@ theorem preimage_fixedDetLiftFunctor_liftFunctorTwistIso :
     (Lift.twist_mem_fixedDetLifts_iff _ (hμ A) (charTwist_comp_algebraMap_eq h A)
       (fun g ↦ by ext; simp)).trans mem_fixedDetLiftFunctor_obj_iff.symm
 
-/-- **Twisting changes the determinant of strict classes.** Twisting by `μ` matches the strict
-classes of lifts of `ρbar` with determinant `χ` with those of the twist `ρbar'` with determinant
-`μ ^ n χ`. -/
+/-- *Twisting changes the determinant of strict classes.* Twisting by {lean}`μ` matches the strict
+classes of lifts of {lean}`ρbar` with determinant {lean}`χ` with those of the twist {lean}`ρbar'`
+with determinant $`\mu^n \chi`. -/
 theorem preimage_fixedDetStrictClassFunctor_strictClassFunctorTwistIso :
     (fixedDetStrictClassFunctor Λ ρbar' (μ ^ Fintype.card n * χ)).preimage
         (strictClassFunctorTwistIso Λ μ hμ h).hom =

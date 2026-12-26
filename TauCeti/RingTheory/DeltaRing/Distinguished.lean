@@ -8,54 +8,67 @@ module
 public import Mathlib.RingTheory.Jacobson.Ideal
 public import TauCeti.RingTheory.DeltaRing.Basic
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinguished elements of δ-rings
 
-An element `d` of a `δ`-ring `A` is *distinguished* when `δ d` is a unit. Distinguished elements
-are the generators of the ideals of oriented prisms. This file proves the basic properties of
-distinguished elements from Bhatt and Scholze, *Prisms and prismatic cohomology*, §2.3, where
-`rad(A)` is the Jacobson radical `Ring.jacobson A`:
+An element $`d` of a $`\delta`-ring $`A` is _distinguished_ when $`\delta d` is a unit.
+Distinguished elements are the generators of the ideals of oriented prisms. This file proves the
+basic properties of distinguished elements from Bhatt and Scholze, _Prisms and prismatic
+cohomology_, §2.3, where $`\operatorname{rad}(A)` is the Jacobson radical {name}`Ring.jacobson` of
+$`A`:
 
-* `δ`-maps preserve distinguished elements, and a distinguished `d` has `p ∈ (d, φ d)`;
-* if `p ∈ rad(A)` then `p` is distinguished, as `δ p = 1 - p ^ (p - 1)`;
-* if `d ∈ rad(A)`, a unit multiple of a distinguished `d` is distinguished (Lemma 2.23);
-* if `f * h` is distinguished and `f ∈ rad(A)`, then `f` is distinguished, and if moreover
-  `p ∈ rad(A)` then `h` is a unit (Lemma 2.24), so in a nonzero ring with `p ∈ rad(A)` no product
-  of two elements of `rad(A)`, such as `p ^ 2`, is distinguished;
-* if `d, p ∈ rad(A)`, then `d` is distinguished if and only if `p ∈ (d, φ d)` (Lemma 2.25);
-* if `d ∈ rad(A)`, distinguishedness only depends on the ideal `(d)` (Lemma 2.25).
+* $`\delta`-maps preserve distinguished elements, and a distinguished $`d` has
+  $`p \in (d, \varphi d)`;
+* if $`p \in \operatorname{rad}(A)` then $`p` is distinguished, as $`\delta p = 1 - p^{p - 1}`;
+* if $`d \in \operatorname{rad}(A)`, a unit multiple of a distinguished $`d` is distinguished (Lemma
+  2.23);
+* if $`f \cdot h` is distinguished and $`f \in \operatorname{rad}(A)`, then $`f` is distinguished,
+  and if moreover $`p \in \operatorname{rad}(A)` then $`h` is a unit (Lemma 2.24), so in a nonzero
+  ring with $`p \in \operatorname{rad}(A)` no product of two elements of $`\operatorname{rad}(A)`,
+  such as $`p^2`, is distinguished;
+* if $`d, p \in \operatorname{rad}(A)`, then $`d` is distinguished if and only if
+  $`p \in (d, \varphi d)` (Lemma 2.25);
+* if $`d \in \operatorname{rad}(A)`, distinguishedness only depends on the ideal $`(d)` (Lemma
+  2.25).
 
-Lemmas 2.23 and 2.24 and the last part of Lemma 2.25 assume `p ∈ rad(A)` in the source; the
-proofs here only use it to make `h` a unit, by writing `δ (x * y) = x ^ p * δ y + δ x * φ y`.
+Lemmas 2.23 and 2.24 and the last part of Lemma 2.25 assume $`p \in \operatorname{rad}(A)` in the
+source; the proofs here only use it to make $`h` a unit, by writing
+$`\delta(x \cdot y) = x^p \cdot \delta(y) + \delta(x) \cdot \varphi(y)`.
 
-The converse in Lemma 2.25 is proved modulo every maximal ideal `m` containing `δ d`, rather than
-after a completion as in the source: writing `p = a d + b φ d` gives
-`p * (1 - b δ d) = c * d`, and applying `δ` and reducing modulo `m` gives `1 = 0`.
+The converse in Lemma 2.25 is proved modulo every maximal ideal $`m` containing $`\delta d`, rather
+than after a completion as in the source: writing $`p = a d + b \varphi d` gives
+$`p \cdot (1 - b(\delta, d)) = c \cdot d`, and applying $`\delta` and reducing modulo $`m` gives
+$`1 = 0`.
 
 ## Main definitions
 
-* `TauCeti.DeltaRing.IsDistinguished p d`: `δ d` is a unit.
+* {forward}`TauCeti.DeltaRing.IsDistinguished` $`p` $`d`: $`\delta d` is a unit.
 
 ## Main results
 
-* `TauCeti.DeltaRing.IsDistinguished.map`: `δ`-maps preserve distinguished elements.
-* `TauCeti.DeltaRing.IsDistinguished.natCast_mem_span_frobenius`: `p ∈ (d, φ d)` for distinguished
-  `d`.
-* `TauCeti.DeltaRing.isDistinguished_natCast_self`: `p` is distinguished when `p ∈ rad(A)`.
-* `TauCeti.DeltaRing.IsDistinguished.unit_mul`: unit multiples (Lemma 2.23).
-* `TauCeti.DeltaRing.IsDistinguished.of_mul_left` and
-  `TauCeti.DeltaRing.IsDistinguished.isUnit_of_mul_right`: the factor lemma (Lemma 2.24).
-* `TauCeti.DeltaRing.not_isDistinguished_mul` and
-  `TauCeti.DeltaRing.not_isDistinguished_natCast_sq`: products of two elements of `rad(A)`, such
-  as `p ^ 2`, are not distinguished when `p ∈ rad(A)` and `A` is nonzero.
-* `TauCeti.DeltaRing.IsDistinguished.of_dvd`: divisors in the Jacobson radical.
-* `TauCeti.DeltaRing.isDistinguished_iff_natCast_mem_span_frobenius` and
-  `TauCeti.DeltaRing.isDistinguished_iff_of_span_singleton_eq`: Lemma 2.25.
+* {forward}`TauCeti.DeltaRing.IsDistinguished.map`: $`\delta`-maps preserve distinguished elements.
+* {forward}`TauCeti.DeltaRing.IsDistinguished.natCast_mem_span_frobenius`: $`p \in (d, \varphi d)`
+  for distinguished $`d`.
+* {forward}`TauCeti.DeltaRing.isDistinguished_natCast_self`: $`p` is distinguished when
+  $`p \in \operatorname{rad}(A)`.
+* {forward}`TauCeti.DeltaRing.IsDistinguished.unit_mul`: unit multiples (Lemma 2.23).
+* {forward}`TauCeti.DeltaRing.IsDistinguished.of_mul_left` and
+  {forward}`TauCeti.DeltaRing.IsDistinguished.isUnit_of_mul_right`: the factor lemma (Lemma 2.24).
+* {forward}`TauCeti.DeltaRing.not_isDistinguished_mul` and
+  {forward}`TauCeti.DeltaRing.not_isDistinguished_natCast_sq`: products of two elements of
+  $`\operatorname{rad}(A)`, such as $`p^2`, are not distinguished when
+  $`p \in \operatorname{rad}(A)` and $`A` is nonzero.
+* {forward}`TauCeti.DeltaRing.IsDistinguished.of_dvd`: divisors in the Jacobson radical.
+* {forward}`TauCeti.DeltaRing.isDistinguished_iff_natCast_mem_span_frobenius` and
+  {forward}`TauCeti.DeltaRing.isDistinguished_iff_of_span_singleton_eq`: Lemma 2.25.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Definition 2.19, Example 2.20 (1), Lemmas 2.23–2.25.
 -/
 
@@ -68,16 +81,16 @@ namespace DeltaRing
 variable {p : ℕ} {A B : Type*} [CommRing A] [CommRing B] [DeltaRing p A] [DeltaRing p B]
 
 variable (p) in
-/-- An element `d` of a `δ`-ring is **distinguished** when `δ d` is a unit (Bhatt and Scholze,
-*Prisms and prismatic cohomology*, Definition 2.19). -/
+/-- An element {lean}`d` of a $`\delta`-ring is *distinguished* when $`\delta d` is a unit (Bhatt
+and Scholze, _Prisms and prismatic cohomology_, Definition 2.19). -/
 def IsDistinguished (d : A) : Prop :=
   IsUnit (delta p d)
 
-/-- Unfolding lemma for `IsDistinguished`. -/
+/-- Unfolding lemma for {name}`IsDistinguished`. -/
 theorem isDistinguished_iff {d : A} : IsDistinguished p d ↔ IsUnit (delta p d) :=
   Iff.rfl
 
-/-- `δ`-maps preserve distinguished elements. -/
+/-- $`\delta`-maps preserve distinguished elements. -/
 theorem IsDistinguished.map {f : A →+* B} (hf : IsDeltaMap p f) {d : A}
     (hd : IsDistinguished p d) : IsDistinguished p (f d) := by
   rw [isDistinguished_iff, ← hf.map_delta]
@@ -85,8 +98,9 @@ theorem IsDistinguished.map {f : A →+* B} (hf : IsDeltaMap p f) {d : A}
 
 variable [hp : Fact p.Prime]
 
-/-- For `x` in the Jacobson radical, `δ (x * y) = x ^ p * δ y + δ x * φ y` is a unit if and only if
-`δ x * φ y` is. -/
+/-- For {lean}`x` in the Jacobson radical,
+$`\delta(x \cdot y) = x^p \cdot \delta(y) + \delta(x) \cdot \varphi(y)` is a unit if and only if
+$`\delta(x) \cdot \varphi(y)` is. -/
 private theorem isUnit_delta_mul_iff {x y : A} (hxJ : x ∈ Ring.jacobson A) :
     IsUnit (delta p (x * y)) ↔ IsUnit (delta p x * frobenius p A y) := by
   have h : delta p (x * y) = delta p x * frobenius p A y + x ^ p * delta p y := by
@@ -95,7 +109,8 @@ private theorem isUnit_delta_mul_iff {x y : A} (hxJ : x ∈ Ring.jacobson A) :
   rw [h, Ring.isUnit_add_iff_of_mem_jacobson
     (Ideal.mul_mem_right _ _ (Ideal.pow_mem_of_mem _ hxJ _ hp.out.pos))]
 
-/-- A distinguished element `d` has `p ∈ (d, φ d)`, as `φ d = d ^ p + p * δ d`. -/
+/-- A distinguished element {lean}`d` has $`p \in (d, \varphi d)`, as
+$`\varphi(d) = d^p + p \cdot \delta(d)`. -/
 theorem IsDistinguished.natCast_mem_span_frobenius {d : A} (hd : IsDistinguished p d) :
     (p : A) ∈ Ideal.span {d, frobenius p A d} := by
   obtain ⟨u, hu⟩ := isDistinguished_iff.1 hd
@@ -105,8 +120,9 @@ theorem IsDistinguished.natCast_mem_span_frobenius {d : A} (hd : IsDistinguished
   rw [frobenius_apply]
   linear_combination (-(↑u⁻¹ : A)) * hdp + (p : A) * hv
 
-/-- If `p` lies in the Jacobson radical, then `p` is distinguished: `δ p = 1 - p ^ (p - 1)`
-(Bhatt and Scholze, *Prisms and prismatic cohomology*, Example 2.20 (1)). -/
+/-- If {lean}`p` lies in the Jacobson radical, then {lean}`p` is distinguished:
+$`\delta p = 1 - p^{p - 1}` (Bhatt and Scholze, _Prisms and prismatic cohomology_, Example 2.20
+(1)). -/
 theorem isDistinguished_natCast_self (hpJ : (p : A) ∈ Ring.jacobson A) :
     IsDistinguished p (p : A) := by
   rw [isDistinguished_iff, delta_natCast_self, sub_eq_add_neg,
@@ -114,39 +130,40 @@ theorem isDistinguished_natCast_self (hpJ : (p : A) ∈ Ring.jacobson A) :
       (Nat.sub_pos_of_lt hp.out.one_lt)))]
   exact isUnit_one
 
-/-- **Unit multiples of distinguished elements.** If `d` is distinguished and lies in the Jacobson
-radical, then `u * d` is distinguished for every unit `u` (Bhatt and Scholze, *Prisms and
-prismatic cohomology*, Lemma 2.23, which also assumes `p` in the Jacobson radical). -/
+/-- *Unit multiples of distinguished elements.* If {lean}`d` is distinguished and lies in the
+Jacobson radical, then $`u \cdot d` is distinguished for every unit {lean}`u` (Bhatt and Scholze,
+*Prisms and prismatic cohomology*, Lemma 2.23, which also assumes {lean}`p` in the Jacobson
+radical). -/
 theorem IsDistinguished.unit_mul {d u : A} (hd : IsDistinguished p d) (hu : IsUnit u)
     (hdJ : d ∈ Ring.jacobson A) : IsDistinguished p (u * d) := by
   rw [mul_comm, isDistinguished_iff, isUnit_delta_mul_iff hdJ]
   exact (isDistinguished_iff.1 hd).mul (hu.map (frobenius p A))
 
-/-- **The factor lemma, distinguished factor.** If `f * h` is distinguished and `f` lies in the
-Jacobson radical, then `f` is distinguished (Bhatt and Scholze, *Prisms and prismatic cohomology*,
-Lemma 2.24, which also assumes `p` in the Jacobson radical). -/
+/-- *The factor lemma, distinguished factor.* If $`f \cdot h` is distinguished and {lean}`f` lies in
+the Jacobson radical, then {lean}`f` is distinguished (Bhatt and Scholze, _Prisms and prismatic
+cohomology_, Lemma 2.24, which also assumes {lean}`p` in the Jacobson radical). -/
 theorem IsDistinguished.of_mul_left {f h : A} (hd : IsDistinguished p (f * h))
     (hfJ : f ∈ Ring.jacobson A) : IsDistinguished p f :=
   isDistinguished_iff.2
     (isUnit_of_mul_isUnit_left ((isUnit_delta_mul_iff hfJ).1 (isDistinguished_iff.1 hd)))
 
-/-- **The factor lemma, unit factor.** If `f * h` is distinguished and `f` and `p` lie in the
-Jacobson radical, then `h` is a unit (Bhatt and Scholze, *Prisms and prismatic cohomology*,
-Lemma 2.24). -/
+/-- *The factor lemma, unit factor.* If $`f \cdot h` is distinguished and {lean}`f` and {lean}`p`
+lie in the Jacobson radical, then {lean}`h` is a unit (Bhatt and Scholze, _Prisms and prismatic
+cohomology_, Lemma 2.24). -/
 theorem IsDistinguished.isUnit_of_mul_right {f h : A} (hd : IsDistinguished p (f * h))
     (hfJ : f ∈ Ring.jacobson A) (hpJ : (p : A) ∈ Ring.jacobson A) : IsUnit h := by
   have hφ := isUnit_of_mul_isUnit_right ((isUnit_delta_mul_iff hfJ).1 (isDistinguished_iff.1 hd))
   rw [frobenius_apply, Ring.isUnit_add_iff_of_mem_jacobson (Ideal.mul_mem_right _ _ hpJ)] at hφ
   exact (isUnit_pow_iff hp.out.ne_zero).1 hφ
 
-/-- If `p` lies in the Jacobson radical of a nonzero `δ`-ring, then a product of two elements of
-the Jacobson radical is not distinguished. -/
+/-- If {lean}`p` lies in the Jacobson radical of a nonzero $`\delta`-ring, then a product of two
+elements of the Jacobson radical is not distinguished. -/
 theorem not_isDistinguished_mul [Nontrivial A] {f h : A} (hfJ : f ∈ Ring.jacobson A)
     (hhJ : h ∈ Ring.jacobson A) (hpJ : (p : A) ∈ Ring.jacobson A) :
     ¬ IsDistinguished p (f * h) := fun hd =>
   (Ring.jacobson_lt_top A).ne (Ideal.eq_top_of_isUnit_mem _ hhJ (hd.isUnit_of_mul_right hfJ hpJ))
 
-/-- If `p` lies in the Jacobson radical of a nonzero `δ`-ring, then `p ^ 2` is not
+/-- If {lean}`p` lies in the Jacobson radical of a nonzero $`\delta`-ring, then $`p^2` is not
 distinguished. -/
 theorem not_isDistinguished_natCast_sq [Nontrivial A] (hpJ : (p : A) ∈ Ring.jacobson A) :
     ¬ IsDistinguished p ((p : A) ^ 2) := by
@@ -159,8 +176,8 @@ theorem IsDistinguished.of_dvd {d e : A} (hd : IsDistinguished p d) (hed : e ∣
   obtain ⟨x, rfl⟩ := hed
   exact hd.of_mul_left heJ
 
-/-- If `p ∈ (d, φ d)` and `d` and `p` lie in the Jacobson radical, then `δ d` lies in no maximal
-ideal. -/
+/-- If $`p \in (d, \varphi d)` and {lean}`d` and {lean}`p` lie in the Jacobson radical, then
+$`\delta d` lies in no maximal ideal. -/
 private theorem delta_notMem_of_natCast_mem_span {d : A}
     (hspan : (p : A) ∈ Ideal.span {d, frobenius p A d}) (hdJ : d ∈ Ring.jacobson A)
     (hpJ : (p : A) ∈ Ring.jacobson A) (m : Ideal A) [hm : m.IsMaximal] : delta p d ∉ m := by
@@ -179,9 +196,9 @@ private theorem delta_notMem_of_natCast_mem_span {d : A}
   exact m.add_mem (m.add_mem (m.mul_mem_left _ hδ)
     (m.mul_mem_right _ (m.pow_mem_of_mem hdm _ hp.out.pos))) (m.mul_mem_left _ hδ)
 
-/-- **Distinguished elements in the Jacobson radical.** If `d` and `p` lie in the Jacobson
-radical, then `d` is distinguished if and only if `p ∈ (d, φ d)` (Bhatt and Scholze, *Prisms and
-prismatic cohomology*, Lemma 2.25). -/
+/-- *Distinguished elements in the Jacobson radical.* If {lean}`d` and {lean}`p` lie in the Jacobson
+radical, then {lean}`d` is distinguished if and only if $`p \in (d, \varphi d)` (Bhatt and Scholze,
+*Prisms and prismatic cohomology*, Lemma 2.25). -/
 theorem isDistinguished_iff_natCast_mem_span_frobenius {d : A} (hdJ : d ∈ Ring.jacobson A)
     (hpJ : (p : A) ∈ Ring.jacobson A) :
     IsDistinguished p d ↔ (p : A) ∈ Ideal.span {d, frobenius p A d} := by
@@ -191,9 +208,10 @@ theorem isDistinguished_iff_natCast_mem_span_frobenius {d : A} (hdJ : d ∈ Ring
   obtain ⟨m, hm, hδ⟩ := exists_max_ideal_of_mem_nonunits hd
   exact delta_notMem_of_natCast_mem_span hspan hdJ hpJ m hδ
 
-/-- **Distinguishedness depends only on the ideal.** If `(d) = (e)` and `d` lies in the Jacobson
-radical, then `d` is distinguished if and only if `e` is (Bhatt and Scholze, *Prisms and
-prismatic cohomology*, Lemma 2.25, which also assumes `p` in the Jacobson radical). -/
+/-- *Distinguishedness depends only on the ideal.* If $`(d) = (e)` and {lean}`d` lies in the
+Jacobson radical, then {lean}`d` is distinguished if and only if {lean}`e` is (Bhatt and Scholze,
+*Prisms and prismatic cohomology*, Lemma 2.25, which also assumes {lean}`p` in the Jacobson
+radical). -/
 theorem isDistinguished_iff_of_span_singleton_eq {d e : A}
     (hde : Ideal.span {d} = Ideal.span {e}) (hdJ : d ∈ Ring.jacobson A) :
     IsDistinguished p d ↔ IsDistinguished p e := by

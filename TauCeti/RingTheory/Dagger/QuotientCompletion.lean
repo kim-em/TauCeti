@@ -9,22 +9,25 @@ public import TauCeti.Analysis.Normed.Ring.Quotient.Isometry
 public import TauCeti.RingTheory.Dagger.ClosedIdeal
 public import TauCeti.Analysis.Normed.Algebra.Completion
 
+set_option doc.verso true
+
 /-!
 # Residue norms and completions of dagger presentation quotients
 
-For an ideal `I` in the Monsky–Washnitzer algebra `W`, the canonical map
-`W/I → T/IT` into the corresponding quotient of the unit-radius Tate algebra is an isometry
-for the residue Gauss norms and has dense image. Consequently `T/IT` is the metric completion
-of `W/I`, as an algebra over the coefficient field. This includes nonreduced and zero quotients;
+For an ideal $`I` in the Monsky–Washnitzer algebra $`W`, the canonical map
+$`W/I \to T/IT` into the corresponding quotient of the unit-radius Tate algebra is an isometry
+for the residue Gauss norms and has dense image. Consequently $`T/IT` is the metric completion
+of $`W/I`, as an algebra over the coefficient field. This includes nonreduced and zero quotients;
 the norm is the quotient Gauss norm, not the supremum seminorm on classical points.
 
-The comparison extends `TauCeti.Dagger.washnitzerAlgebra.completionAlgEquiv` from the
-relation-free case to arbitrary presentation ideals. Its equation on completion classes fixes
-the map under `W/I`, and hence identifies the completion for each dagger presentation.
+The comparison extends
+{name (scope := "TauCeti.RingTheory.Dagger.Completion")}`TauCeti.Dagger.washnitzerAlgebra.completionAlgEquiv`
+from the relation-free case to arbitrary presentation ideals. Its equation on completion classes
+fixes the map under $`W/I`, and hence identifies the completion for each dagger presentation.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), Proposition 1.6(1).
 -/
 
@@ -65,8 +68,8 @@ variable {σ K : Type*} [Finite σ] [NontriviallyNormedField K] [IsUltrametricDi
 local notation "W" => washnitzerAlgebra σ K
 local notation "T" => IsRestricted.subring (R := K) (fun _ : σ ↦ (1 : ℝ))
 
-/-- The metric completion of a dagger presentation quotient `W/I` is the affinoid quotient
-`T/IT`, as an algebra over the coefficient field. -/
+/-- The metric completion of a dagger presentation quotient $`W/I` is the affinoid quotient
+$`T/IT`, as an algebra over the coefficient field. -/
 def washnitzerCompletionAlgEquiv (I : Ideal W) :
     Completion (W ⧸ I) ≃ₐ[K] T ⧸ I.map (toTate σ K : W →+* T) :=
   AlgHom.completionAlgEquiv (R := K) (A := W ⧸ I) (B := T ⧸ I.map (toTate σ K : W →+* T))

@@ -12,37 +12,46 @@ public import TauCeti.RingTheory.DeltaRing.PowerSeries
 import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.PowerSeries.Dvd
 import TauCeti.RingTheory.PowerSeries.QInteger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `δ`-structure of the `q`-de Rham prism
+# The $`\delta`-structure of the $`q`-de Rham prism
 
-Write `t` for the variable of `ℤ_[p]⟦t⟧` and `q = 1 + t`, so that `ℤ_[p]⟦t⟧ = ℤ_[p]⟦q - 1⟧`. The
-cyclotomic Frobenius `TauCeti.cyclotomicFrobenius p (AlgHom.id ℤ_[p] ℤ_[p])`,
+Write $`t` for the variable of $`\mathbb{Z}_p[[t]]` and $`q = 1 + t`, so that
+$`\mathbb{Z}_p[[t]] = \mathbb{Z}_p[[q - 1]]`. The cyclotomic Frobenius
+{name}`TauCeti.cyclotomicFrobenius` at the identity {name}`AlgHom.id` of $`\mathbb{Z}_p`,
 
-`φ f = f((1 + t) ^ p - 1)`,
+$`\varphi f = f((1 + t)^p - 1)`,
 
-which substitutes `(1 + t) ^ p - 1` for `t`, so that `φ(q) = q ^ p`, is a Frobenius lift
-(`TauCeti.DeltaRing.IsFrobeniusLift.cyclotomicFrobenius`): modulo `p`, `(1 + t) ^ p - 1 = t ^ p`,
-and substituting `t ^ p` lifts Frobenius. Since `p` is a nonzerodivisor on the domain
-`ℤ_[p]⟦t⟧`, `φ` is the Frobenius of a `δ`-structure (`TauCeti.DeltaRing.qDeRham`), the `δ`-ring
-of the `q`-de Rham prism. For it `δ(q) = 0`, the constant coefficient `ℤ_[p]⟦t⟧ → ℤ_[p]`, that is
-`q ↦ 1`, is a `δ`-map, and the `q`-integer `[p]_q = 1 + q + ⋯ + q ^ (p - 1)` is distinguished
-(`TauCeti.DeltaRing.isDistinguished_qInteger_qDeRham`), since its constant coefficient is `p`.
+which substitutes $`(1 + t)^p - 1` for $`t`, so that $`\varphi(q) = q^p`, is a Frobenius lift
+({name}`TauCeti.DeltaRing.IsFrobeniusLift.cyclotomicFrobenius`): modulo $`p`,
+$`(1 + t)^p - 1 = t^p`, and substituting $`t^p` lifts Frobenius. Since $`p` is a nonzerodivisor on
+the domain $`\mathbb{Z}_p[[t]]`, $`\varphi` is the Frobenius of a $`\delta`-structure
+({forward}`TauCeti.DeltaRing.qDeRham`), the $`\delta`-ring of the $`q`-de Rham prism. For it
+$`\delta(q) = 0`, the constant coefficient $`\mathbb{Z}_p[[t]] \to \mathbb{Z}_p`, that is
+$`q \mapsto 1`, is a $`\delta`-map, and the $`q`-integer $`[p]_q = 1 + q + \cdots + q^{p - 1}` is
+distinguished ({forward}`TauCeti.DeltaRing.isDistinguished_qInteger_qDeRham`), since its constant
+coefficient is $`p`.
 
 ## Main definitions
 
-* `TauCeti.DeltaRing.qDeRham`: the `δ`-structure on `ℤ_[p]⟦q - 1⟧` with `φ(q) = q ^ p`.
+* {forward}`TauCeti.DeltaRing.qDeRham`: the $`\delta`-structure on $`\mathbb{Z}_p[[q - 1]]` with
+  $`\varphi(q) = q^p`.
 
 ## Main results
 
-* `TauCeti.DeltaRing.frobenius_qDeRham`, `TauCeti.DeltaRing.natCast_mul_delta_qDeRham`,
-  `TauCeti.DeltaRing.delta_one_add_X_qDeRham`: `φ`, `p * δ f = φ f - f ^ p` and `δ(q) = 0`.
-* `TauCeti.DeltaRing.isDeltaMap_constantCoeff_qDeRham`: `q ↦ 1` is a `δ`-map.
-* `TauCeti.DeltaRing.isDistinguished_qInteger_qDeRham`: `[p]_q` is distinguished.
+* {forward}`TauCeti.DeltaRing.frobenius_qDeRham`,
+  {forward}`TauCeti.DeltaRing.natCast_mul_delta_qDeRham`,
+  {forward}`TauCeti.DeltaRing.delta_one_add_X_qDeRham`: $`\varphi`,
+  $`p \cdot \delta(f) = \varphi(f) - f^p` and $`\delta(q) = 0`.
+* {forward}`TauCeti.DeltaRing.isDeltaMap_constantCoeff_qDeRham`: $`q \mapsto 1` is a $`\delta`-map.
+* {forward}`TauCeti.DeltaRing.isDistinguished_qInteger_qDeRham`: $`[p]_q` is distinguished.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Example 2.20 (2) and Notation 16.1.
 -/
 
@@ -57,34 +66,34 @@ namespace TauCeti.DeltaRing
 variable {p : ℕ} [hp : Fact p.Prime]
 
 variable (p) in
-/-- **The `δ`-structure of the `q`-de Rham prism** on `ℤ_[p]⟦q - 1⟧`, with variable `t = q - 1`:
-its Frobenius is `f(t) ↦ f((1 + t) ^ p - 1)`, so that `φ(q) = q ^ p`. -/
+/-- *The $`\delta`-structure of the $`q`-de Rham prism* on $`\mathbb{Z}_p[[q - 1]]`, with variable
+$`t = q - 1`: its Frobenius is $`f(t) \mapsto f((1 + t)^p - 1)`, so that $`\varphi(q) = q^p`. -/
 @[instance_reducible]
 def qDeRham : DeltaRing p ℤ_[p]⟦X⟧ :=
   ofFrobeniusLift (PowerSeries.isRegular_natCast_iff.mpr PadicInt.isRegular_natCast_p) _
     (IsFrobeniusLift.cyclotomicFrobenius (σ := AlgHom.id ℤ_[p] ℤ_[p]) isFrobeniusLift_id_padicInt)
 
-/-- The Frobenius of `TauCeti.DeltaRing.qDeRham` is the cyclotomic Frobenius, which substitutes
-`(1 + t) ^ p - 1` for `t`. -/
+/-- The Frobenius of {name}`TauCeti.DeltaRing.qDeRham` is the cyclotomic Frobenius, which
+substitutes $`(1 + t)^p - 1` for $`t`. -/
 theorem frobenius_qDeRham :
     letI := qDeRham p
     frobenius p ℤ_[p]⟦X⟧ = cyclotomicFrobenius p (AlgHom.id ℤ_[p] ℤ_[p]) :=
   frobenius_ofFrobeniusLift _ _ _
 
-/-- For `TauCeti.DeltaRing.qDeRham`, `φ(q) = q ^ p`. -/
+/-- For {name}`TauCeti.DeltaRing.qDeRham`, $`\varphi(q) = q^p`. -/
 theorem frobenius_one_add_X_qDeRham :
     letI := qDeRham p
     frobenius p ℤ_[p]⟦X⟧ (1 + PowerSeries.X) = (1 + PowerSeries.X) ^ p := by
   rw [frobenius_qDeRham, map_add, map_one, cyclotomicFrobenius_X, add_sub_cancel]
 
-/-- For `TauCeti.DeltaRing.qDeRham`, `δ f` is characterised by `p * δ f = φ f - f ^ p`, where `φ`
-is the cyclotomic Frobenius. -/
+/-- For {name}`TauCeti.DeltaRing.qDeRham`, $`\delta f` is characterised by
+$`p \cdot \delta(f) = \varphi(f) - f^p`, where $`\varphi` is the cyclotomic Frobenius. -/
 theorem natCast_mul_delta_qDeRham (f : ℤ_[p]⟦X⟧) :
     letI := qDeRham p
     (p : ℤ_[p]⟦X⟧) * delta p f = cyclotomicFrobenius p (AlgHom.id ℤ_[p] ℤ_[p]) f - f ^ p :=
   natCast_mul_delta_ofFrobeniusLift _ _ _ f
 
-/-- For `TauCeti.DeltaRing.qDeRham`, `δ(q) = 0`. -/
+/-- For {name}`TauCeti.DeltaRing.qDeRham`, $`\delta(q) = 0`. -/
 theorem delta_one_add_X_qDeRham :
     letI := qDeRham p
     delta p (1 + PowerSeries.X : ℤ_[p]⟦X⟧) = 0 := by
@@ -93,8 +102,8 @@ theorem delta_one_add_X_qDeRham :
       PadicInt.isRegular_natCast_p).left.mul_left_eq_zero_iff, natCast_mul_delta_qDeRham,
     ← frobenius_qDeRham, frobenius_one_add_X_qDeRham, sub_self]
 
-/-- For `TauCeti.DeltaRing.qDeRham`, the constant coefficient `ℤ_[p]⟦q - 1⟧ → ℤ_[p]`, that is
-`q ↦ 1`, is a `δ`-map. -/
+/-- For {name}`TauCeti.DeltaRing.qDeRham`, the constant coefficient
+$`\mathbb{Z}_p[[q - 1]] \to \mathbb{Z}_p`, that is $`q \mapsto 1`, is a $`\delta`-map. -/
 theorem isDeltaMap_constantCoeff_qDeRham :
     letI := qDeRham p
     IsDeltaMap p (PowerSeries.constantCoeff (R := ℤ_[p])) := by
@@ -104,7 +113,7 @@ theorem isDeltaMap_constantCoeff_qDeRham :
   ext f : 1
   simp
 
-/-- For `TauCeti.DeltaRing.qDeRham`, a power series is distinguished exactly when its constant
+/-- For {name}`TauCeti.DeltaRing.qDeRham`, a power series is distinguished exactly when its constant
 coefficient is. -/
 theorem isDistinguished_qDeRham_iff (f : ℤ_[p]⟦X⟧) :
     letI := qDeRham p
@@ -113,8 +122,8 @@ theorem isDistinguished_qDeRham_iff (f : ℤ_[p]⟦X⟧) :
   rw [isDistinguished_iff, isDistinguished_iff, PowerSeries.isUnit_iff_constantCoeff,
     ← isDeltaMap_constantCoeff_qDeRham.map_delta]
 
-/-- **`[p]_q` is distinguished** for `TauCeti.DeltaRing.qDeRham`: its constant coefficient is
-`p`, which is distinguished in `ℤ_[p]`. -/
+/-- *$`[p]_q` is distinguished* for {name}`TauCeti.DeltaRing.qDeRham`: its constant coefficient is
+{lean}`p`, which is distinguished in $`\mathbb{Z}_p`. -/
 theorem isDistinguished_qInteger_qDeRham :
     letI := qDeRham p
     IsDistinguished p (QCrys.qInteger (1 + PowerSeries.X : ℤ_[p]⟦X⟧) p) := by

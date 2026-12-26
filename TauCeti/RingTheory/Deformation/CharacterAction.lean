@@ -11,6 +11,9 @@ public import TauCeti.RingTheory.Deformation.Restriction
 public import TauCeti.RingTheory.Deformation.Twist
 public import TauCeti.RingTheory.Ideal.PrincipalUnitGroup
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting actions on framed deformations
@@ -23,21 +26,28 @@ local group maps killed by the quotient. The determinant changes by the rank-th 
 character, so characters killed by that power preserve the fixed-determinant locus.
 
 In rank two, a nonsolvable residual image forces this action to be free for a surjective quotient
-map. The matrix-level input is `MonoidHom.eq_one_of_forall_smul_eq_conj`.
+map. The matrix-level input is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroTrace")}`MonoidHom.eq_one_of_forall_smul_eq_conj`.
 
 ## Main definitions and results
 
-* `FramedLift.twist` and `FramedStrictClass.twist` twist framed lifts and their strict classes.
-* `pullbackCharacter` pulls principal-unit-valued characters back along the quotient.
-* `FramedStrictClass.twistAction` is the action of those characters on framed classes.
-  `FramedStrictClass.twistAction_apply` computes the action on a class, and
-  `FramedStrictClass.forgetFraming_twistAction` relates it to unframed twisting.
-* `FramedStrictClass.twistAction_apply_eq_self_iff` gives trivial stabilizers in rank two
-  for nonsolvable residual image.
+* {forward (full := TauCeti.Deformation.FramedLift.twist)}`FramedLift.twist` and
+  {forward (full := TauCeti.Deformation.FramedStrictClass.twist)}`FramedStrictClass.twist` twist
+  framed lifts and their strict classes.
+* {forward (full := TauCeti.Deformation.pullbackCharacter)}`pullbackCharacter` pulls
+  principal-unit-valued characters back along the quotient.
+* {forward (full := TauCeti.Deformation.FramedStrictClass.twistAction)}`FramedStrictClass.twistAction`
+  is the action of those characters on framed classes.
+  {forward (full := TauCeti.Deformation.FramedStrictClass.twistAction_apply)}`FramedStrictClass.twistAction_apply`
+  computes the action on a class, and
+  {forward (full := TauCeti.Deformation.FramedStrictClass.forgetFraming_twistAction)}`FramedStrictClass.forgetFraming_twistAction`
+  relates it to unframed twisting.
+* {forward (full := TauCeti.Deformation.FramedStrictClass.twistAction_apply_eq_self_iff)}`FramedStrictClass.twistAction_apply_eq_self_iff`
+  gives trivial stabilizers in rank two for nonsolvable residual image.
 
 ## References
 
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (II)*, Invent. Math. 178 (2009),
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (II)_, Invent. Math. 178 (2009),
   §§5.1–5.2 and Lemma 5.1.
 -/
 
@@ -175,7 +185,7 @@ section Quotient
 
 variable {Q : Type*} [Monoid Q]
 
-/-- Pull a principal-unit-valued character back along `q` and view it as a units-valued
+/-- Pull a principal-unit-valued character back along {lean}`q` and view it as a units-valued
 character of the source. -/
 def pullbackCharacter (A : ArtinLocalAlg Λ k) (q : G →* Q) :
     (Q →* (maximalIdeal A.obj.left).principalUnitGroup) →* G →* A.obj.leftˣ :=
@@ -271,14 +281,14 @@ private def twistEndHom (q : G →* Q) (hq : IsLocallyConstant q) :
     exact (twist_congr e (hc' := e ▸ isLocallyConstant_pullbackCharacter hq (χ * ψ))
       (hr' := e ▸ charTwist_pullbackCharacter_eq q (χ * ψ)) c).trans (twist_twist c).symm
 
-/-- Characters of a locally constant quotient `q` with values in the principal units act on
-framed deformations by twisting the representation with their pullbacks along `q`. -/
+/-- Characters of a locally constant quotient {lean}`q` with values in the principal units act on
+framed deformations by twisting the representation with their pullbacks along {lean}`q`. -/
 def twistAction (q : G →* Q) (hq : IsLocallyConstant q) :
     (Q →* (maximalIdeal A.obj.left).principalUnitGroup) →*
       Equiv.Perm (FramedStrictClass ρbar T A) :=
   (twistEndHom q hq).toHomPerm
 
-/-- The action on a framed class is twisting by the character pulled back along `q`. -/
+/-- The action on a framed class is twisting by the character pulled back along {lean}`q`. -/
 theorem twistAction_apply {q : G →* Q} (hq : IsLocallyConstant q)
     (χ : Q →* (maximalIdeal A.obj.left).principalUnitGroup) (c : FramedStrictClass ρbar T A) :
     twistAction q hq χ c = twist (pullbackCharacter A q χ)

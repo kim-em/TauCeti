@@ -8,31 +8,35 @@ module
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.RestrictedProduct
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocallyCompact
 public import TauCeti.Topology.MetricSpace.Polish.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borel structure of finite adele rings
 
-Let `R` be a Dedekind domain with countably many places and finite residue fields, and let `K` be
-its fraction field; for example `R` may be any countable such domain
-(`IsDedekindDomain.HeightOneSpectrum.countable`), such as the ring of integers of a number field.
-Its finite adele ring `FiniteAdeleRing R K = Πʳ v, [K_v, 𝒪_v]` is second countable
-(`IsDedekindDomain.FiniteAdeleRing.instSecondCountableTopology`), locally compact and Hausdorff,
-hence Polish.
+Let $`R` be a Dedekind domain with countably many places and finite residue fields, and let $`K` be
+its fraction field; for example $`R` may be any countable such domain
+({name}`IsDedekindDomain.HeightOneSpectrum.countable`), such as the ring of integers of a number
+field. Its finite adele ring
+$`\operatorname{FiniteAdeleRing}(R, K) = \prod^{\prime}_v [K_v, \mathcal{O}_v]` is second countable
+({name}`IsDedekindDomain.FiniteAdeleRing.instSecondCountableTopology`), locally compact and
+Hausdorff, hence Polish.
 
 The finite adele ring carries the Borel σ-algebra of its restricted-product topology. It is the
-σ-algebra `RestrictedProduct.measurableSpace` of the underlying restricted product, so the
-restricted products of local Haar measures (`TauCeti.restrictedAddHaar`) are measures on the
-finite adele ring.
+σ-algebra {name}`RestrictedProduct.measurableSpace` of the underlying restricted product, so the
+restricted products of local Haar measures (the restricted additive Haar measure construction) are
+measures on the finite adele ring.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.instPolishSpace`: the finite adele ring is Polish.
-* `IsDedekindDomain.FiniteAdeleRing.instMeasurableSpace`,
-  `IsDedekindDomain.FiniteAdeleRing.instBorelSpace`: its Borel σ-algebra.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.instPolishSpace`: the finite adele ring is Polish.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.instMeasurableSpace`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.instBorelSpace`: its Borel σ-algebra.
 
 ## References
 
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, Vol. 1,
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, Vol. 1,
   2nd ed., Cambridge University Press (2023), Lemma 3.63, pp. 188–189.
 -/
 

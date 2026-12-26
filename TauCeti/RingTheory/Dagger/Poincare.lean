@@ -7,14 +7,16 @@ module
 
 public import TauCeti.RingTheory.Dagger.Derivative
 
+set_option doc.verso true
+
 /-!
 # Potentials of closed overconvergent one-forms
 
-Over an ultrametric normed field of characteristic zero, a finite family of overconvergent
-series `f i` is the gradient of an overconvergent series exactly when
-`∂ᵢ fⱼ = ∂ⱼ fᵢ`. The potential is unique after prescribing its constant coefficient.
-These are the coordinate statements of exactness in degree one and of the constant kernel
-in degree zero for the de Rham complex of a dagger polydisc.
+Over an ultrametric normed field of characteristic zero, a finite family of overconvergent series
+$`f_i` is the gradient of an overconvergent series exactly when $`\partial_i f_j = \partial_j f_i`.
+The potential is unique after prescribing its constant coefficient. These are the coordinate
+statements of exactness in degree one and of the constant kernel in degree zero for the de Rham
+complex of a dagger polydisc.
 
 Termwise integration preserves overconvergence after shrinking the convergence radius.
 Successively correcting a potential by a primitive in one variable therefore stays inside the
@@ -23,11 +25,11 @@ as parameters. No completeness or nontriviality assumption on the norm is needed
 
 ## References
 
-* E. Grosse-Klönne, *Finiteness of de Rham cohomology in rigid analysis*,
+* E. Grosse-Klönne, _Finiteness of de Rham cohomology in rigid analysis_,
   Duke Math. J. 113 (2002), §2, Lemma 2.1, the polydisc calculation.
 
-The analytic input is `TauCeti.Dagger.primitive_mem_washnitzerAlgebra`; uniqueness uses
-Mathlib's `MvPowerSeries.pderiv.ext`.
+The analytic input is {name}`TauCeti.Dagger.primitive_mem_washnitzerAlgebra`; uniqueness uses
+Mathlib's {name}`MvPowerSeries.pderiv.ext`.
 -/
 
 public section

@@ -21,58 +21,67 @@ import TauCeti.RingTheory.RegularLocalRing.Flat
 import TauCeti.RingTheory.RegularLocalRing.Maximal
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
 import TauCeti.RingTheory.RingHom.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful flatness of the completion of a dagger algebra
 
-Let `K` be a complete nontrivially normed ultrametric field and `A ≅ W_n ⧸ I` a `K`-dagger
-algebra, with completion `τ : A → Â = T_n ⧸ I T_n`. This file shows that `τ` is faithfully flat,
-and compares `A` and `Â` locally at their classical points.
+Let $`K` be a complete nontrivially normed ultrametric field and $`A \cong W_n / I` a $`K`-dagger
+algebra, with completion $`\tau : A \to \hat{A} = T_n / I T_n`. This file shows that $`\tau` is
+faithfully flat, and compares $`A` and {forward_lean}`Â` locally at their classical points.
 
-* **Finite quotients.** For an ideal `J` of `A` of finite codimension, `A ⧸ J → Â ⧸ J Â` is
-  bijective. This reduces to the same statement for `W_n ⊆ T_n`
-  (`TauCeti.Dagger.washnitzerAlgebra.quotientMap_map_toTate_bijective`) applied to the preimage of
-  `J` in `W_n`, which contains `I`.
-* **Faithful flatness.** Modulo `I`, the faithfully flat map `W_n → T_n`
-  (`TauCeti.Dagger.washnitzerAlgebra.faithfullyFlat_toTate`) becomes `τ`, and faithful flatness is
-  stable under base change.
-* **Completed local rings.** For a maximal ideal `m` of `A`, the extended ideal `m Â` is the
-  maximal ideal of `Â` above `m`, so the residue fields of `A` at `m` and of `Â` at `m Â` agree,
-  and the quotients `A ⧸ m ^ k` and `Â ⧸ (m Â) ^ k` agree. Taking
-  the inverse limit, `τ` induces an isomorphism of the `m`-adic completion of `A` with the
-  `m Â`-adic completion of `Â`; more generally this holds for every ideal whose radical is maximal.
-* **Regularity.** At corresponding maximal ideals the localization of `τ` is a flat local
-  homomorphism of noetherian local rings under which the maximal ideal of `A_m` generates that of
-  `Â_{m Â}`, so one local ring is regular iff the other is. Hence `A` is a regular ring iff `Â` is.
+* *Finite quotients.* For an ideal $`J` of $`A` of finite codimension,
+  $`A / J \to \hat{A} / J \hat{A}` is bijective. This reduces to the same statement for
+  $`W_n \subseteq T_n` ({name}`TauCeti.Dagger.washnitzerAlgebra.quotientMap_map_toTate_bijective`)
+  applied to the preimage of $`J` in $`W_n`, which contains $`I`.
+* *Faithful flatness.* Modulo $`I`, the faithfully flat map $`W_n \to T_n`
+  ({name}`TauCeti.Dagger.washnitzerAlgebra.faithfullyFlat_toTate`) becomes $`\tau`, and faithful
+  flatness is stable under base change.
+* *Completed local rings.* For a maximal ideal $`m` of $`A`, the extended ideal $`m \hat{A}` is the
+  maximal ideal of {forward_lean}`Â` above $`m`, so the residue fields of $`A` at $`m` and of
+  {forward_lean}`Â` at $`m \hat{A}` agree, and the quotients $`A / m^k` and
+  $`\hat{A} / (m \hat{A})^k` agree. Taking the inverse limit, $`\tau` induces an isomorphism of the
+  $`m`-adic completion of $`A` with the $`m \hat{A}`-adic completion of {forward_lean}`Â`; more
+  generally this holds for every ideal whose radical is maximal.
+* *Regularity.* At corresponding maximal ideals the localization of $`\tau` is a flat local
+  homomorphism of noetherian local rings under which the maximal ideal of $`A_m` generates that of
+  $`\hat{A}_{m \hat{A}}`, so one local ring is regular iff the other is. Hence $`A` is a regular
+  ring iff {forward_lean}`Â` is.
 
-Since `τ` is injective, `A` is reduced, resp. a domain, as soon as `Â` is
-(`isReduced_of_injective`, `Function.Injective.isDomain`), and integral closedness descends along
-the faithfully flat `τ`.
+Since $`\tau` is injective, $`A` is reduced, resp. a domain, as soon as {forward_lean}`Â` is
+({name}`isReduced_of_injective`, {name}`Function.Injective.isDomain`), and integral closedness
+descends along the faithfully flat $`\tau`.
 
 ## Main results
 
-* `TauCeti.Dagger.faithfullyFlat_toCompletion` and
-  `TauCeti.Dagger.faithfullyFlat_completionAlgebra`: the completion map `τ : A → Â` is faithfully
-  flat, and `TauCeti.Dagger.toCompletion_injective`: it is injective.
-* `TauCeti.Dagger.comap_map_toCompletion`: every ideal `J` of `A` satisfies `J Â ∩ A = J`.
-* `TauCeti.Dagger.quotientMap_map_toCompletion_bijective`: for an ideal `J` of `A` of finite
-  codimension, the map `A ⧸ J → Â ⧸ J Â` is bijective.
-* `TauCeti.Dagger.isMaximal_map_toCompletion` and
-  `TauCeti.Dagger.map_comap_toCompletion_of_isMaximal`: maximal ideals of `A` and `Â` correspond by
-  extension and contraction.
-* `TauCeti.Dagger.quotientMap_toCompletion_bijective`: the residue fields of `A` and `Â` at
-  corresponding maximal ideals agree.
-* `TauCeti.Dagger.adicCompletionAlgEquiv`: the completions of `A` and `Â` along an ideal of `A`
-  with maximal radical and along its extension agree; for a maximal ideal these are the completed
-  local rings.
-* `TauCeti.Dagger.isRegularRing_completion_iff`: `Â` is a regular ring iff `A` is.
-* `TauCeti.Dagger.isIntegrallyClosed_of_completion`: if `Â` is integrally closed, so is `A`.
+* {forward}`TauCeti.Dagger.faithfullyFlat_toCompletion` and
+  {forward}`TauCeti.Dagger.faithfullyFlat_completionAlgebra`: the completion map
+  $`\tau : A \to \hat{A}` is faithfully flat, and {forward}`TauCeti.Dagger.toCompletion_injective`:
+  it is injective.
+* {forward}`TauCeti.Dagger.comap_map_toCompletion`: every ideal $`J` of $`A` satisfies
+  $`J \hat{A} \cap A = J`.
+* {forward}`TauCeti.Dagger.quotientMap_map_toCompletion_bijective`: for an ideal $`J` of $`A` of
+  finite codimension, the map $`A / J \to \hat{A} / J \hat{A}` is bijective.
+* {forward}`TauCeti.Dagger.isMaximal_map_toCompletion` and
+  {forward}`TauCeti.Dagger.map_comap_toCompletion_of_isMaximal`: maximal ideals of $`A` and
+  {forward_lean}`Â` correspond by extension and contraction.
+* {forward}`TauCeti.Dagger.quotientMap_toCompletion_bijective`: the residue fields of $`A` and
+  {forward_lean}`Â` at corresponding maximal ideals agree.
+* {forward}`TauCeti.Dagger.adicCompletionAlgEquiv`: the completions of $`A` and {forward_lean}`Â`
+  along an ideal of $`A` with maximal radical and along its extension agree; for a maximal ideal
+  these are the completed local rings.
+* {forward}`TauCeti.Dagger.isRegularRing_completion_iff`: {forward_lean}`Â` is a regular ring iff
+  $`A` is.
+* {forward}`TauCeti.Dagger.isIntegrallyClosed_of_completion`: if {forward_lean}`Â` is integrally
+  closed, so is $`A`.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1, Theorem 1.7 (1)–(3) and its proof.
-* H. Matsumura, *Commutative Ring Theory*, Theorem 23.7, for regularity along flat local
+* H. Matsumura, _Commutative Ring Theory_, Theorem 23.7, for regularity along flat local
   homomorphisms whose closed fibre is a field.
 -/
 
@@ -93,15 +102,15 @@ local notation "πₙ" => (presentation K A : Wₙ →+* A)
 local notation "ιₙ" => (washnitzerAlgebra.toTate (Fin (presentationDim K A)) K : Wₙ →+* Tₙ)
 
 variable (K) in
-/-- An ideal of `A` of finite codimension has a preimage of finite codimension in `W_n`. -/
+/-- An ideal of {lean}`A` of finite codimension has a preimage of finite codimension in $`W_n`. -/
 private theorem finite_quotient_comap_presentation (J : Ideal A) [Module.Finite K (A ⧸ J)] :
     Module.Finite K (Wₙ ⧸ J.comap πₙ) :=
   -- `W_n ⧸ J' → A ⧸ J` is an injective linear map into a finite-dimensional space.
   Module.Finite.of_injective (Ideal.quotientMapₐ J (presentation K A) le_rfl).toLinearMap
     Ideal.quotientMap_injective
 
-/-- The extension of an ideal `J` of `A` to `Â = T_n ⧸ I T_n` is the image of `J' T_n`, where
-`J'` is the preimage of `J` in `W_n`. -/
+/-- The extension of an ideal {lean}`J` of {lean}`A` to $`\hat{A} = T_n / I T_n` is the image of
+$`J' T_n`, where $`J'` is the preimage of {lean}`J` in $`W_n`. -/
 private theorem map_toCompletion_eq (J : Ideal A) :
     J.map (toCompletion K A : A →+* completion K A) =
       ((J.comap πₙ).map ιₙ).map (Ideal.Quotient.mk _) := by
@@ -111,7 +120,8 @@ private theorem map_toCompletion_eq (J : Ideal A) :
   conv_lhs => rw [← Ideal.map_comap_of_surjective πₙ (presentation_surjective K A) J]
   rw [Ideal.map_map, h, ← Ideal.map_map]
 
-/-- The ideal `I T_n` defining `Â` lies in `J' T_n` for the preimage `J'` of any ideal of `A`. -/
+/-- The ideal $`I T_n` defining {forward_lean}`Â` lies in $`J' T_n` for the preimage $`J'` of any
+ideal of {lean}`A`. -/
 private theorem map_ker_le_map_comap (J : Ideal A) :
     (RingHom.ker πₙ).map ιₙ ≤ (J.comap πₙ).map ιₙ :=
   Ideal.map_mono (Ideal.ker_le_comap _)
@@ -147,7 +157,7 @@ theorem faithfullyFlat_toCompletion : (toCompletion K A).toRingHom.FaithfullyFla
   rw [hmap]
   exact he.comp hq
 
-/-- `completion K A` is faithfully flat over `A` under `completionAlgebra K A`. -/
+/-- {lean}`completion K A` is faithfully flat over {lean}`A` under {lean}`completionAlgebra K A`. -/
 theorem faithfullyFlat_completionAlgebra :
     letI := completionAlgebra K A
     Module.FaithfullyFlat A (completion K A) :=
@@ -158,8 +168,8 @@ theorem toCompletion_injective : Function.Injective (toCompletion K A) :=
   faithfullyFlat_toCompletion.injective
 
 variable (K) in
-/-- **Ideals of a dagger algebra are contracted from its completion.** Every ideal `J` of `A`
-satisfies `J Â ∩ A = J`, since `τ` is faithfully flat. -/
+/-- *Ideals of a dagger algebra are contracted from its completion.* Every ideal {lean}`J` of
+{lean}`A` satisfies $`J \hat{A} \cap A = J`, since $`\tau` is faithfully flat. -/
 @[simp]
 theorem comap_map_toCompletion (J : Ideal A) :
     (J.map τₙ).comap τₙ = J := by
@@ -168,8 +178,8 @@ theorem comap_map_toCompletion (J : Ideal A) :
   exact J.comap_map_eq_self_of_faithfullyFlat (B := completion K A)
 
 variable (K) in
-/-- **Finite quotients of a dagger algebra are quotients of its completion.** For an ideal `J` of
-`A` of finite codimension, the map `A ⧸ J → Â ⧸ J Â` is bijective. -/
+/-- *Finite quotients of a dagger algebra are quotients of its completion.* For an ideal {lean}`J`
+of {lean}`A` of finite codimension, the map $`A / J \to \hat{A} / J \hat{A}` is bijective. -/
 theorem quotientMap_map_toCompletion_bijective (J : Ideal A) [Module.Finite K (A ⧸ J)] :
     Function.Bijective (Ideal.quotientMapₐ (J.map τₙ) (toCompletion K A)
       Ideal.le_comap_map) := by
@@ -190,8 +200,8 @@ theorem quotientMap_map_toCompletion_bijective (J : Ideal A) [Module.Finite K (A
   simpa using hx
 
 variable (K) in
-/-- **Maximal ideals extend to maximal ideals of the completion.** For a maximal ideal `m` of a
-dagger algebra `A`, the ideal `m Â` of the completion is maximal. -/
+/-- *Maximal ideals extend to maximal ideals of the completion.* For a maximal ideal {lean}`m` of a
+dagger algebra {lean}`A`, the ideal $`m \hat{A}` of the completion is maximal. -/
 theorem isMaximal_map_toCompletion (m : Ideal A) [hm : m.IsMaximal] :
     (m.map τₙ).IsMaximal := by
   have := IsDaggerAlgebra.finite_quotient_of_isMaximal K m
@@ -199,16 +209,17 @@ theorem isMaximal_map_toCompletion (m : Ideal A) [hm : m.IsMaximal] :
   exact MulEquiv.isField hm
     (AlgEquiv.ofBijective _ (quotientMap_map_toCompletion_bijective K m)).symm.toMulEquiv
 
-/-- **Maximal ideals of the completion are extended from the dagger algebra.** Every maximal
-ideal `m` of `Â` is generated by its contraction `m ∩ A`. -/
+/-- *Maximal ideals of the completion are extended from the dagger algebra.* Every maximal
+ideal {lean}`m` of {forward_lean}`Â` is generated by its contraction $`m \cap A`. -/
 @[simp]
 theorem map_comap_toCompletion_of_isMaximal (m : Ideal (completion K A)) [hm : m.IsMaximal] :
     (m.comap τₙ).map τₙ = m := by
   have : (m.comap τₙ).IsMaximal := isAffinoidAlgebra_completion.comap_isMaximal _ m
   exact (isMaximal_map_toCompletion K _).eq_of_le hm.ne_top Ideal.map_comap_le
 
-/-- **Residue fields of a dagger algebra and of its completion agree.** For a maximal ideal `m`
-of the completion `Â`, the induced map `A ⧸ (m ∩ A) → Â ⧸ m` is bijective. -/
+/-- *Residue fields of a dagger algebra and of its completion agree.* For a maximal ideal {lean}`m`
+of the completion {forward_lean}`Â`, the induced map $`A / (m \cap A) \to \hat{A} / m` is bijective.
+-/
 theorem quotientMap_toCompletion_bijective (m : Ideal (completion K A)) [m.IsMaximal] :
     Function.Bijective (Ideal.quotientMapₐ m (toCompletion K A) le_rfl) := by
   have : (m.comap τₙ).IsMaximal := isAffinoidAlgebra_completion.comap_isMaximal _ m
@@ -218,9 +229,10 @@ theorem quotientMap_toCompletion_bijective (m : Ideal (completion K A)) [m.IsMax
     (h₁ := Ideal.le_comap_map) (h₂ := le_rfl) (quotientMap_map_toCompletion_bijective K _)
 
 variable (K) in
-/-- **Completed local rings of a dagger algebra and of its completion agree.** For an ideal `J` of
-`A` whose radical is maximal, for instance a maximal ideal, the completion map `τ` induces an
-isomorphism of the `J`-adic completion of `A` with the `J Â`-adic completion of `Â`. -/
+/-- *Completed local rings of a dagger algebra and of its completion agree.* For an ideal {lean}`J`
+of {lean}`A` whose radical is maximal, for instance a maximal ideal, the completion map $`\tau`
+induces an isomorphism of the {lean}`J`-adic completion of {lean}`A` with the $`J \hat{A}`-adic
+completion of {forward_lean}`Â`. -/
 noncomputable def adicCompletionAlgEquiv (J : Ideal A) [J.radical.IsMaximal] :
     AdicCompletion J A ≃ₐ[K] AdicCompletion (J.map τₙ) (completion K A) :=
   AlgEquiv.ofBijective (AdicCompletion.mapₐ (toCompletion K A) Ideal.le_comap_map) <|
@@ -230,23 +242,23 @@ noncomputable def adicCompletionAlgEquiv (J : Ideal A) [J.radical.IsMaximal] :
       exact Ideal.quotientMap_bijective_of_eq (Ideal.map_pow τₙ J n) (h₁ := Ideal.le_comap_map)
         (quotientMap_map_toCompletion_bijective K _)
 
-/-- The comparison of completed local rings is the map of adic completions induced by `τ`. -/
+/-- The comparison of completed local rings is the map of adic completions induced by $`\tau`. -/
 @[simp]
 theorem toAlgHom_adicCompletionAlgEquiv (J : Ideal A) [J.radical.IsMaximal] :
     (adicCompletionAlgEquiv K J).toAlgHom =
       AdicCompletion.mapₐ (toCompletion K A) Ideal.le_comap_map :=
   (rfl)
 
-/-- The comparison of completed local rings extends the completion map `τ : A → Â`. -/
+/-- The comparison of completed local rings extends the completion map $`\tau : A \to \hat{A}`. -/
 @[simp]
 theorem adicCompletionAlgEquiv_of (J : Ideal A) [J.radical.IsMaximal] (a : A) :
     adicCompletionAlgEquiv K J (AdicCompletion.of J A a) =
       AdicCompletion.of (J.map τₙ) (completion K A) (toCompletion K A a) :=
   AdicCompletion.mapₐ_of _ _ a
 
-/-- At a maximal ideal `m` of `Â` and its contraction `m ∩ A`, the localization `Â_m` is a regular
-local ring iff `A_{m ∩ A}` is: the localized completion map is flat, and the maximal ideal of
-`A_{m ∩ A}` generates that of `Â_m`. -/
+/-- At a maximal ideal {lean}`m` of {forward_lean}`Â` and its contraction $`m \cap A`, the
+localization $`\hat{A}_m` is a regular local ring iff $`A_{m \cap A}` is: the localized completion
+map is flat, and the maximal ideal of $`A_{m \cap A}` generates that of $`\hat{A}_m`. -/
 private theorem isRegularLocalRing_localization_iff (m : Ideal (completion K A)) [m.IsMaximal] :
     IsRegularLocalRing (Localization.AtPrime m) ↔
       IsRegularLocalRing (Localization.AtPrime (m.comap τₙ)) := by
@@ -268,8 +280,8 @@ private theorem isRegularLocalRing_localization_iff (m : Ideal (completion K A))
     Ideal.map_map, hφ, ← Ideal.map_map]
   simp
 
-/-- **A dagger algebra is regular iff its completion is.** The completion `Â` of a dagger algebra
-`A` is a regular ring if and only if `A` is. -/
+/-- *A dagger algebra is regular iff its completion is.* The completion {forward_lean}`Â` of a
+dagger algebra {lean}`A` is a regular ring if and only if {lean}`A` is. -/
 theorem isRegularRing_completion_iff : IsRegularRing (completion K A) ↔ IsRegularRing A := by
   have : IsNoetherianRing A := IsDaggerAlgebra.isNoetherianRing (K := K)
   have : IsNoetherianRing (completion K A) := isAffinoidAlgebra_completion.isNoetherianRing
@@ -281,8 +293,8 @@ theorem isRegularRing_completion_iff : IsRegularRing (completion K A) ↔ IsRegu
       isAffinoidAlgebra_completion.comap_isMaximal _ m
     exact (isRegularLocalRing_localization_iff m).mpr (h _)
 
-/-- **Integral closedness descends from the completion.** If the completion `Â` of a dagger
-algebra `A` is integrally closed, then `A` is integrally closed. -/
+/-- *Integral closedness descends from the completion.* If the completion {forward_lean}`Â` of a
+dagger algebra {lean}`A` is integrally closed, then {lean}`A` is integrally closed. -/
 theorem isIntegrallyClosed_of_completion [IsIntegrallyClosed (completion K A)] :
     IsIntegrallyClosed A := by
   let := completionAlgebra K A

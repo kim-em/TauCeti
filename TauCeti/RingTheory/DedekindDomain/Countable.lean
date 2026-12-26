@@ -7,18 +7,21 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import TauCeti.RingTheory.Noetherian.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countably many height-one primes
 
 A countable Noetherian ring has only countably many ideals
-(`Submodule.countable_of_isNoetherian`), hence only countably many height-one primes. For
+({name}`Submodule.countable_of_isNoetherian`), hence only countably many height-one primes. For
 example, the ring of integers of a number field has countably many finite places.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.countable`: a countable Noetherian ring has countably many
-  height-one primes.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.countable`: a countable Noetherian ring has countably
+  many height-one primes.
 -/
 
 public section

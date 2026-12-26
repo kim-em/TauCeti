@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Unit.FiniteSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-finite generation of fraction field units
 
-`IsDedekindDomain.not_fg_units_of_infinite_heightOneSpectrum` contrasts the units of a fraction
-field with the units of a ring of `S`-integers for finite `S`. It uses
-`Subgroup.FG.exists_finset_le_unit` and the nontriviality of the height-one valuations.
+{forward}`IsDedekindDomain.not_fg_units_of_infinite_heightOneSpectrum` contrasts the units of a
+fraction field with the units of a ring of $`S`-integers for finite $`S`. It uses
+{name}`Subgroup.FG.exists_finset_le_unit` and the nontriviality of the height-one valuations.
 -/
 
 public section

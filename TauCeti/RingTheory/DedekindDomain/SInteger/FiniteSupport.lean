@@ -8,14 +8,17 @@ module
 public import Mathlib.RingTheory.DedekindDomain.SInteger
 import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite sets of elements are `S`-integral for almost all `S`
+# Finite sets of elements are $`S`-integral for almost all $`S`
 
-Every finite subset of the fraction field `K` of a Dedekind domain `R` lies in the `S`-integers
-for all `S` containing a suitable finite set of places
-(`Finset.exists_finset_forall_subset_integer`), since each element of `K` is integral away from
-finitely many places (`IsDedekindDomain.HeightOneSpectrum.Support.finite`).
+Every finite subset of the fraction field $`K` of a Dedekind domain $`R` lies in the $`S`-integers
+for all $`S` containing a suitable finite set of places
+({forward}`Finset.exists_finset_forall_subset_integer`), since each element of $`K` is integral away
+from finitely many places ({name}`IsDedekindDomain.HeightOneSpectrum.Support.finite`).
 -/
 
 public section
@@ -27,8 +30,8 @@ open IsDedekindDomain
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- Every finite set of elements of `K` lies in the `S`-integers for all `S` containing a suitable
-finite set of places. -/
+/-- Every finite set of elements of {lean}`K` lies in the $`S`-integers for all $`S` containing a
+suitable finite set of places. -/
 theorem exists_finset_forall_subset_integer (F : Finset K) :
     ∃ S₀ : Finset (HeightOneSpectrum R), ∀ S : Set (HeightOneSpectrum R), (S₀ : Set _) ⊆ S →
       (F : Set K) ⊆ S.integer K := by

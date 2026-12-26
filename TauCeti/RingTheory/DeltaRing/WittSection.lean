@@ -9,17 +9,19 @@ public import TauCeti.RingTheory.WittVector.Truncated.Basic
 
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Delta structures as length-two Witt-vector sections
 
-A delta structure on a commutative ring is equivalent to a ring section of the zeroth
-coordinate of its length-two Witt vectors. The section sends `x` to `(x, delta p x)`.
-Its ghost component at index one is the Frobenius lift. This description works with arbitrary
-`p`-torsion and therefore retains information that the Frobenius lift alone may forget.
+A delta structure on a commutative ring is equivalent to a ring section of the zeroth coordinate of
+its length-two Witt vectors. The section sends $`x` to $`(x, \operatorname{delta}(p, x))`. Its ghost
+component at index one is the Frobenius lift. This description works with arbitrary $`p`-torsion and
+therefore retains information that the Frobenius lift alone may forget.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Remark 2.4.
 -/
 
@@ -33,7 +35,7 @@ section Section
 
 variable [DeltaRing p A]
 
-/-- The length-two Witt-vector ring section `x ↦ (x, delta p x)` of a delta ring. -/
+/-- The length-two Witt-vector ring section {lean}`fun x : A => (x, delta p x)` of a delta ring. -/
 noncomputable def wittSection : A →+* TruncatedWittVector p 2 A where
   toFun x := TruncatedWittVector.mk p fun i => if i = 0 then x else delta p x
   map_zero' := by
@@ -132,9 +134,10 @@ theorem delta_equivWittSection_symm
 
 variable {p A}
 
-/-- The delta structure attached to a ring section `s` of the zeroth coordinate on length-two
-Witt vectors, with `delta x` the first coordinate of `s x`. It is `(equivWittSection p A).symm`
-with the delta operation exposed as a field, so that it unfolds directly. -/
+/-- The delta structure attached to a ring section {lean}`s` of the zeroth coordinate on length-two
+Witt vectors, with {tactic}`delta x` the first coordinate of {lean}`s` applied to $`x`. It is
+{lean}`(equivWittSection p A).symm` with the delta operation exposed as a field, so that it unfolds
+directly. -/
 @[instance_reducible]
 noncomputable def ofWittSection (s : A →+* TruncatedWittVector p 2 A)
     (hs : (TruncatedWittVector.constantCoeff (p := p)).comp s = RingHom.id A) : DeltaRing p A :=
@@ -146,13 +149,13 @@ noncomputable def ofWittSection (s : A →+* TruncatedWittVector p 2 A)
     delta_add x y := by simpa only [hd] using d.delta_add x y
     delta_mul x y := by simpa only [hd] using d.delta_mul x y }
 
-/-- The delta operation of `ofWittSection s hs` is the first coordinate of `s`. -/
+/-- The delta operation of {lean}`ofWittSection s hs` is the first coordinate of {lean}`s`. -/
 theorem delta_ofWittSection (s : A →+* TruncatedWittVector p 2 A)
     (hs : (TruncatedWittVector.constantCoeff (p := p)).comp s = RingHom.id A) (x : A) :
     (ofWittSection s hs).delta x = (s x).coeff 1 :=
   (rfl)
 
-/-- The Witt section of `ofWittSection s hs` is `s`. -/
+/-- The Witt section of {lean}`ofWittSection s hs` is {lean}`s`. -/
 theorem wittSection_ofWittSection (s : A →+* TruncatedWittVector p 2 A)
     (hs : (TruncatedWittVector.constantCoeff (p := p)).comp s = RingHom.id A) :
     @wittSection p A _ _ (ofWittSection s hs) = s := by

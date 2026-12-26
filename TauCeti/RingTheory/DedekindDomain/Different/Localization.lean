@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.Localization.Integer
 public import TauCeti.RingTheory.DedekindDomain.Different.Basic
 
+set_option doc.verso true
+
 /-!
 # Localization of the different ideal
 
@@ -19,8 +21,9 @@ a tower of discrete valuations.
 
 ## References
 
-- H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Sections III.4–III.5.
-- A. Yang, [Mathlib's different-ideal formalization](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/RingTheory/DedekindDomain/Different.lean).
+- H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Sections III.4–III.5.
+- A. Yang, [Mathlib's different-ideal
+  formalization](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/RingTheory/DedekindDomain/Different.lean).
 -/
 
 public section
@@ -220,8 +223,9 @@ theorem map_differentIdeal_eq_differentIdeal :
       (K := K) (L := L) (M := M))
 
 include K L in
-/-- **Localization preserves the coefficients of the different ideal**: at a nonzero prime `P` of
-`Sₘ`, the coefficient of `𝔇(Sₘ / Rₘ)` is the coefficient of `𝔇(S / R)` at `P ∩ S`. -/
+/-- *Localization preserves the coefficients of the different ideal*: at a nonzero prime {lean}`P`
+of {lean}`Sₘ`, the coefficient of $`\mathfrak{D}(S_m / R_m)` is the coefficient of
+$`\mathfrak{D}(S / R)` at $`P \cap S`. -/
 theorem multiplicity_differentIdeal_eq_multiplicity_under [IsDomain Rₘ] [IsDedekindDomain Sₘ]
     [IsTorsionFree R S] [IsTorsionFree Rₘ Sₘ] {P : Ideal Sₘ} [P.IsPrime] (hP : P ≠ ⊥) :
     multiplicity P (differentIdeal Rₘ Sₘ) = multiplicity (P.under S) (differentIdeal R S) := by

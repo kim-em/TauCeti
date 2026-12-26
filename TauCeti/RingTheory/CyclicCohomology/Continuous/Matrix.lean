@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.CyclicCohomology.Continuous.Cohomology
 public import TauCeti.RingTheory.CyclicCohomology.Matrix
 public import Mathlib.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Continuous generalized matrix traces
 
@@ -23,13 +25,13 @@ and cyclic pairings. No Morita isomorphism is asserted here. In particular, boun
 are not replaced by their closures, and cohomology need not be Hausdorff.
 
 The algebraic identities are reused from
-`TauCeti.RingTheory.CyclicCohomology.Matrix`. The construction uses Mathlib's
-`ContinuousMultilinearMap.compContinuousLinearMapL`.
+{module}`TauCeti.RingTheory.CyclicCohomology.Matrix`. The construction uses Mathlib's
+{name}`ContinuousMultilinearMap.compContinuousLinearMapL`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §1.2.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §1.2.
 -/
 
 public section

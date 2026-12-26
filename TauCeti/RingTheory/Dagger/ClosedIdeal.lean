@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal
 
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
 import TauCeti.Topology.Algebra.Ring.MaximalIdeals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly closed ideals of Monsky–Washnitzer algebras
@@ -18,7 +21,7 @@ Every ideal of the Monsky–Washnitzer algebra over a complete nontrivially norm
 field is closed for the unit Gauss norm. Moreover, every coset has an element of least norm:
 the infimum defining the residue norm is attained. Thus presentation quotients of
 overconvergent algebras carry genuine residue norms, not merely seminorms. Extension to
-the Tate algebra preserves these quotient Gauss norms (`Ideal.norm_mk_map_toTate`).
+the Tate algebra preserves these quotient Gauss norms ({forward}`Ideal.norm_mk_map_toTate`).
 
 Closedness follows by contracting the closed extended ideal in the Tate algebra, using
 faithful flatness. To obtain a least-norm representative, approximate a Tate-algebra
@@ -28,7 +31,7 @@ is handled by contraction instead.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.4(4).
 -/
 
@@ -50,7 +53,7 @@ instance isClosed_ideal (I : Ideal W) : IsClosed (I : Set W) := by
     TauCeti.MvPowerSeries.isClosed_ideal_isRestrictedSubring _
   exact I.comap_map_toTate ▸ hc.preimage (isometry_toTate (σ := σ) (R := K)).continuous
 
-/-- **Strict closedness of overconvergent ideals.** Every coset of an ideal in the
+/-- *Strict closedness of overconvergent ideals.* Every coset of an ideal in the
 Monsky–Washnitzer algebra has a representative of least Gauss norm. -/
 theorem _root_.Ideal.exists_norm_sub_le_washnitzerAlgebra (I : Ideal W) (f : W) :
     ∃ g ∈ I, ∀ h ∈ I, ‖f - g‖ ≤ ‖f - h‖ := by

@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Kaehler.FormallyEtale
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Coordinates of differential forms along a formally étale extension
 

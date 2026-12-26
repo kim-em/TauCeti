@@ -7,28 +7,31 @@ module
 
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import TauCeti.RingTheory.DedekindDomain.Different.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of the different ideal in a tower
 
-This file reads Mathlib's transitivity theorem for different ideals at a height-one prime.  If
-`A ⊆ B ⊆ C` is a tower of Dedekind domains and `Q` is a height-one prime of `C` above `P` in
-`B`, then
+This file reads Mathlib's transitivity theorem for different ideals at a height-one prime. If
+$`A \subseteq B \subseteq C` is a tower of Dedekind domains and $`Q` is a height-one prime of $`C`
+above $`P` in $`B`, then
 
-`mult_Q(𝔇(C/A)) = mult_Q(𝔇(C/B)) + e(Q/P) mult_P(𝔇(B/A))`.
+$`\operatorname{mult}_Q(\mathfrak{D}(C/A)) = \operatorname{mult}_Q(\mathfrak{D}(C/B)) + e(Q/P) \operatorname{mult}_P(\mathfrak{D}(B/A))`.
 
 The first term comes from additivity of multiplicities on products.  The second comes from the
-factorization law for an extended ideal: extending a prime from `B` to `C` multiplies its
-coefficient at `Q` by the ramification index.  This is the ideal-theoretic coefficient formula
+factorization law for an extended ideal: extending a prime from $`B` to $`C` multiplies its
+coefficient at $`Q` by the ramification index.  This is the ideal-theoretic coefficient formula
 used by the tower law for different exponents of function-field places.
 
 ## Main results
 
-* `TauCeti.multiplicity_differentIdeal_tower`: the coefficientwise transitivity formula.
+* {forward}`TauCeti.multiplicity_differentIdeal_tower`: the coefficientwise transitivity formula.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Corollary 3.4.12.
 -/
 
@@ -51,10 +54,10 @@ variable [Module.IsTorsionFree A B] [Module.IsTorsionFree B C] [Module.IsTorsion
 variable [Algebra.IsSeparable (FractionRing A) (FractionRing C)]
 
 variable (A) in
-/-- **The coefficientwise tower law for different ideals**: at a height-one prime `Q` of `C`
-above `P` in `B`, the coefficient of the different of `C / A` is the coefficient of the
-different of `C / B` plus the ramification index times the coefficient of the different of
-`B / A`.
+/-- *The coefficientwise tower law for different ideals*: at a height-one prime {lean}`Q` of
+{lean}`C` above {lean}`P` in {lean}`B`, the coefficient of the different of $`C / A` is the
+coefficient of the different of $`C / B` plus the ramification index times the coefficient of the
+different of $`B / A`.
 
 This is the ideal-theoretic form of Stichtenoth, Corollary 3.4.12. -/
 theorem multiplicity_differentIdeal_tower (P : HeightOneSpectrum B)

@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Cyclotomic.ComplexField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of exact cyclotomic integers
 
-The distinguished complex embedding of `TauCeti.Cyclotomic e` has image `ℤ[ζₑ]`.
-Every algebraic integer in the field `ℚ(ζₑ)` therefore has an exact coefficient-vector
-representative. This permits integral central-character values, which are initially expressed
-as quotients of ordinary character values, to enter exact cyclotomic computations.
+The distinguished complex embedding of {forward_lean}`TauCeti.Cyclotomic e` has image
+$`\mathbb{Z}[\zeta_e]`. Every algebraic integer in the field $`\mathbb{Q}(\zeta_e)` therefore has an
+exact coefficient-vector representative. This permits integral central-character values, which are
+initially expressed as quotients of ordinary character values, to enter exact cyclotomic
+computations.
 
 The integral-closure step uses Mathlib's
-`IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton`.
+{name}`IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton`.
 -/
 
 public section

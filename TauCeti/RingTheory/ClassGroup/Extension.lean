@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.ClassGroup.ExtendedHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of ideal classes and principalization criteria
 
-Mathlib's computation of `ClassGroup.extendedHom` on fractional ideals uses the canonical
-fraction fields, and Mathlib's `ClassGroup.extendedHom_eq_one_of_forall_isPrincipal` gives one
-implication between principalization of ideals and triviality of `ClassGroup.extendedHom`.
+Mathlib's computation of {name}`ClassGroup.extendedHom` on fractional ideals uses the canonical
+fraction fields, and Mathlib's {name}`ClassGroup.extendedHom_eq_one_of_forall_isPrincipal` gives one
+implication between principalization of ideals and triviality of {name}`ClassGroup.extendedHom`.
 
 This file supplies:
 
-* `ClassGroup.extendedHom_mk_of_isFractionRing`: evaluation of `ClassGroup.extendedHom` on a
-  fractional ideal over arbitrary fraction fields;
-* `ClassGroup.map_comp_extendedHom`: factorization of
-  `ClassGroup.extendedHom` along an injective algebra homomorphism without an `IsScalarTower`
-  assumption;
-* `ClassGroup.map_mk0_eq_one_iff`, `ClassGroup.map_eq_one_iff_forall_isPrincipal`,
-  `ClassGroup.extendedHom_mk0_eq_one_iff`, `ClassGroup.extendedHom_eq_one_iff_forall_isPrincipal`,
-  and `ClassGroup.extendedHom_eq_one_iff_forall_fractionalIdeal_isPrincipal`: equivalences between
-  triviality of induced class-group maps and principality of extended integral or fractional
+* {forward}`ClassGroup.extendedHom_mk_of_isFractionRing`: evaluation of
+  {name}`ClassGroup.extendedHom` on a fractional ideal over arbitrary fraction fields;
+* {forward}`ClassGroup.map_comp_extendedHom`: factorization of {name}`ClassGroup.extendedHom` along
+  an injective algebra homomorphism without an {name}`IsScalarTower` assumption;
+* {forward}`ClassGroup.map_mk0_eq_one_iff`, {forward}`ClassGroup.map_eq_one_iff_forall_isPrincipal`,
+  {forward}`ClassGroup.extendedHom_mk0_eq_one_iff`,
+  {forward}`ClassGroup.extendedHom_eq_one_iff_forall_isPrincipal`, and
+  {forward}`ClassGroup.extendedHom_eq_one_iff_forall_fractionalIdeal_isPrincipal`: equivalences
+  between triviality of induced class-group maps and principality of extended integral or fractional
   ideals.
 -/
 
@@ -46,7 +49,8 @@ theorem map_congr {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain
   subst hfg
   rfl
 
-/-- `ClassGroup.extendedHom R B` is `ClassGroup.map` applied to `algebraMap R B`. -/
+/-- {lean}`ClassGroup.extendedHom R B` is {name}`ClassGroup.map` applied to {lean}`algebraMap R B`.
+-/
 theorem extendedHom_eq_map (R B : Type*) [CommRing R] [IsDomain R]
     [CommRing B] [IsDomain B] [Algebra R B] [Module.IsTorsionFree R B] :
     extendedHom R B = map (algebraMap R B) (FaithfulSMul.algebraMap_injective R B) := by
@@ -54,8 +58,9 @@ theorem extendedHom_eq_map (R B : Type*) [CommRing R] [IsDomain R]
   induction x using QuotientGroup.induction_on with
   | H α => exact (extendedHom_quotientMk R B α).trans (map_quotientMk _ _ α).symm
 
-/-- Factorization of `ClassGroup.extendedHom` through an injective `R`-algebra homomorphism
-`f : B →ₐ[R] C`, without requiring an intermediate `Algebra B C` instance. -/
+/-- Factorization of {name}`ClassGroup.extendedHom` through an injective {lean}`R`-algebra
+homomorphism {lean}`f : B →ₐ[R] C`, without requiring an intermediate {lean}`Algebra B C` instance.
+-/
 theorem map_comp_extendedHom [CommRing C] [IsDomain C] [Algebra R C]
     [Module.IsTorsionFree R C] (f : B →ₐ[R] C) (hf : Function.Injective f) :
     (map (f : B →+* C) hf).comp (extendedHom R B) = extendedHom R C := by
@@ -108,9 +113,9 @@ section DedekindDomain
 
 variable {A B K L : Type*} [CommRing A] [CommRing B] [IsDedekindDomain A] [IsDomain B]
 
-/-- A nonzero integral ideal of a Dedekind domain `A` becomes principal along an injective ring
-homomorphism `f : A →+* B` into a domain `B` if and only if its class lies in the kernel of
-`ClassGroup.map f hf`. -/
+/-- A nonzero integral ideal of a Dedekind domain {lean}`A` becomes principal along an injective
+ring homomorphism {lean}`f : A →+* B` into a domain {lean}`B` if and only if its class lies in the
+kernel of {lean}`ClassGroup.map f hf`. -/
 theorem map_mk0_eq_one_iff (f : A →+* B) (hf : Function.Injective f) (I : (Ideal A)⁰) :
     map f hf (mk0 I) = 1 ↔ (I.val.map f).IsPrincipal := by
   have hmk : map f hf (mk0 I) = mk (FractionRing B)
@@ -125,9 +130,10 @@ theorem map_mk0_eq_one_iff (f : A →+* B) (hf : Function.Injective f) (I : (Ide
     FractionalIdeal.extended_coeIdeal_eq_map, FractionalIdeal.coeToSubmodule_coeIdeal,
     IsFractionRing.coeSubmodule_isPrincipal]
 
-/-- **Principalization criterion for `ClassGroup.map`.** For an injective ring homomorphism
-`f : A →+* B` from a Dedekind domain `A` into a domain `B`, the induced map on class groups is
-trivial if and only if every ideal of `A` extends to a principal ideal of `B`. -/
+/-- *Principalization criterion for {name}`ClassGroup.map`.* For an injective ring homomorphism
+{lean}`f : A →+* B` from a Dedekind domain {lean}`A` into a domain {lean}`B`, the induced map on
+class groups is trivial if and only if every ideal of {lean}`A` extends to a principal ideal of
+{lean}`B`. -/
 theorem map_eq_one_iff_forall_isPrincipal (f : A →+* B) (hf : Function.Injective f) :
     map f hf = 1 ↔ ∀ I : Ideal A, (I.map f).IsPrincipal := by
   constructor
@@ -144,26 +150,27 @@ theorem map_eq_one_iff_forall_isPrincipal (f : A →+* B) (hf : Function.Injecti
 
 variable (A B) [Algebra A B] [Module.IsTorsionFree A B]
 
-/-- A nonzero integral ideal of a Dedekind domain `A` becomes principal in a torsion-free domain
-extension `B` if and only if its class lies in the kernel of `ClassGroup.extendedHom A B`. -/
+/-- A nonzero integral ideal of a Dedekind domain {lean}`A` becomes principal in a torsion-free
+domain extension {lean}`B` if and only if its class lies in the kernel of
+{lean}`ClassGroup.extendedHom A B`. -/
 theorem extendedHom_mk0_eq_one_iff (I : (Ideal A)⁰) :
     extendedHom A B (mk0 I) = 1 ↔ (I.val.map (algebraMap A B)).IsPrincipal := by
   rw [extendedHom_eq_map A B]
   exact map_mk0_eq_one_iff (algebraMap A B) (FaithfulSMul.algebraMap_injective A B) I
 
-/-- **Principalization criterion for `ClassGroup.extendedHom` on ideals.** For a Dedekind domain
-`A` and a torsion-free domain `A`-algebra `B`, `ClassGroup.extendedHom A B` is trivial if and only
-if every ideal of `A` extends to a principal ideal of `B`. This upgrades Mathlib's
-`ClassGroup.extendedHom_eq_one_of_forall_isPrincipal` to an equivalence. -/
+/-- *Principalization criterion for {name}`ClassGroup.extendedHom` on ideals.* For a Dedekind domain
+{lean}`A` and a torsion-free domain {lean}`A`-algebra {lean}`B`, {lean}`ClassGroup.extendedHom A B`
+is trivial if and only if every ideal of {lean}`A` extends to a principal ideal of {lean}`B`. This
+upgrades Mathlib's {name}`ClassGroup.extendedHom_eq_one_of_forall_isPrincipal` to an equivalence. -/
 theorem extendedHom_eq_one_iff_forall_isPrincipal :
     extendedHom A B = 1 ↔ ∀ I : Ideal A, (I.map (algebraMap A B)).IsPrincipal := by
   rw [extendedHom_eq_map A B]
   exact map_eq_one_iff_forall_isPrincipal (algebraMap A B) (FaithfulSMul.algebraMap_injective A B)
 
-/-- **Principalization criterion for `ClassGroup.extendedHom` on fractional ideals.** For a
-Dedekind domain `A` and a torsion-free domain `A`-algebra `B` with fraction fields `K` and `L`,
-`ClassGroup.extendedHom A B` is trivial if and only if every fractional ideal of `A` extends to a
-principal `B`-submodule of `L`. -/
+/-- *Principalization criterion for {name}`ClassGroup.extendedHom` on fractional ideals.* For a
+Dedekind domain {lean}`A` and a torsion-free domain {lean}`A`-algebra {lean}`B` with fraction fields
+{lean}`K` and {lean}`L`, {lean}`ClassGroup.extendedHom A B` is trivial if and only if every
+fractional ideal of {lean}`A` extends to a principal {lean}`B`-submodule of {lean}`L`. -/
 theorem extendedHom_eq_one_iff_forall_fractionalIdeal_isPrincipal (K L : Type*)
     [Field K] [Algebra A K] [IsFractionRing A K]
     [Field L] [Algebra B L] [IsFractionRing B L] :

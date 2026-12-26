@@ -9,62 +9,70 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.RingTheory.Deformation.Lift
 -- Non-public: the rank-one fact `M = scalar n (det M)` is used in proofs only.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifts and deformations with fixed determinant
 
-Let `ρbar : G →* GL n k` be a residual representation and `χ : G →* Λˣ` a character with values
-in the coefficient ring. For an object `A` of the Artinian coefficient category `C_Λ`, write
-`χ_A` for the composite of `χ` with `Λˣ → Aˣ`. The lifts of `ρbar` to `A` *with determinant `χ`*
-are the lifts `ρ` with `det ρ(g) = χ_A(g)` for every `g ∈ G`. This is the actual fibre of the
-determinant: no assumption is made on the characteristic of `k` relative to the rank, and the
-determinant is not split off as a scalar factor, which would require `n` to be invertible in `k`.
+Let $`\bar{\rho}`, a monoid homomorphism from $`G` to $`\operatorname{GL}_n(k)`, be a residual
+representation and $`\chi`, a monoid homomorphism from $`G` to $`\Lambda^\times`, a character with
+values in the coefficient ring. For an object $`A` of the Artinian coefficient category
+$`C_{\Lambda}`, write $`\chi_A` for the composite of $`\chi` with $`\Lambda^x \to A^x`. The lifts of
+$`\bar{\rho}` to $`A` _with determinant $`\chi`_ are the lifts $`\rho` with
+$`\det \rho(g) = \chi_A(g)` for every $`g \in G`. This is the actual fibre of the determinant: no
+assumption is made on the characteristic of $`k` relative to the rank, and the determinant is not
+split off as a scalar factor, which would require $`n` to be invertible in $`k`.
 
-Conjugation preserves determinants, so the strict kernel `Γ̂ₙ(A)` preserves the lifts with
-determinant `χ`, and pushforward along morphisms of `C_Λ` preserves them since those morphisms
-are `Λ`-algebra maps. This gives subfunctors `Lift_{ρbar,χ}` of the framed lifting functor and
-`Def_{ρbar,χ}` of the deformation functor of strict classes; the strict classes with determinant
-`χ` are exactly the orbits of `Γ̂ₙ(A)` on the lifts with determinant `χ`. Fixed-determinant
-deformation rings represent these functors, and global deformation problems with prescribed
-determinant are built from them.
+Conjugation preserves determinants, so the strict kernel $`\hat{\Gamma}_n(A)` preserves the lifts
+with determinant $`\chi`, and pushforward along morphisms of $`C_{\Lambda}` preserves them since
+those morphisms are $`\Lambda`-algebra maps. This gives subfunctors
+$`\operatorname{Lift}_{\bar{\rho},\chi}` of the framed lifting functor and
+$`\operatorname{Def}_{\bar{\rho},\chi}` of the deformation functor of strict classes; the strict
+classes with determinant $`\chi` are exactly the orbits of $`\hat{\Gamma}_n(A)` on the lifts with
+determinant $`\chi`. Fixed-determinant deformation rings represent these functors, and global
+deformation problems with prescribed determinant are built from them.
 
-Reducing the determinant equation to `k` shows that a lift with determinant `χ` can only exist
-when `χ` reduces to `det ρbar`. In rank one the determinant is the representation itself, so
-there is at most one lift with determinant `χ`, namely `χ_A`.
+Reducing the determinant equation to $`k` shows that a lift with determinant $`\chi` can only exist
+when $`\chi` reduces to $`\det \bar{\rho}`. In rank one the determinant is the representation
+itself, so there is at most one lift with determinant $`\chi`, namely $`\chi_A`.
 
 ## Main definitions
 
-* `TauCeti.Deformation.fixedDetLifts ρbar χ A`: the lifts of `ρbar` to `A` with determinant `χ`,
-  as a set stable under the strict kernel `Γ̂ₙ(A)`.
-* `TauCeti.Deformation.fixedDetLiftFunctor Λ ρbar χ`: the subfunctor `Lift_{ρbar,χ}` of the
-  framed lifting functor.
-* `TauCeti.Deformation.fixedDetStrictClassFunctor Λ ρbar χ`: the subfunctor `Def_{ρbar,χ}` of
-  the deformation functor, the image of `Lift_{ρbar,χ}`.
-* `TauCeti.Deformation.fixedDetStrictClassEquiv ρbar χ A`: the strict classes with determinant
-  `χ` are the orbits of `Γ̂ₙ(A)` on the lifts with determinant `χ`.
+* {forward}`TauCeti.Deformation.fixedDetLifts` ρbar χ A: the lifts of $`\bar{\rho}` to $`A` with
+  determinant $`\chi`, as a set stable under the strict kernel $`\hat{\Gamma}_n(A)`.
+* {forward}`TauCeti.Deformation.fixedDetLiftFunctor` Λ ρbar χ: the subfunctor
+  $`\operatorname{Lift}_{\bar{\rho},\chi}` of the framed lifting functor.
+* {forward}`TauCeti.Deformation.fixedDetStrictClassFunctor` Λ ρbar χ: the subfunctor
+  $`\operatorname{Def}_{\bar{\rho},\chi}` of the deformation functor, the image of
+  $`\operatorname{Lift}_{\bar{\rho},\chi}`.
+* {forward}`TauCeti.Deformation.fixedDetStrictClassEquiv` ρbar χ A: the strict classes with
+  determinant $`\chi` are the orbits of $`\hat{\Gamma}_n(A)` on the lifts with determinant $`\chi`.
 
 ## Main results
 
-* `TauCeti.Deformation.mem_fixedDetLifts_iff_comp_eq`: `ρ` has determinant `χ` exactly when
-  `det ∘ ρ = χ_A`.
-* `TauCeti.Deformation.Lift.map_mem_fixedDetLifts`: pushforward preserves the determinant.
-* `TauCeti.Deformation.StrictClass.mk_mem_fixedDetStrictClassFunctor_obj_iff`: a strict class
-  has determinant `χ` exactly when one (equivalently every) representative does.
-* `TauCeti.Deformation.det_residual_eq_of_mem_fixedDetLifts`: if a lift with determinant `χ`
-  exists, then `χ` reduces to `det ρbar`. Otherwise both functors are empty:
-  `TauCeti.Deformation.fixedDetLiftFunctor_eq_bot` and
-  `TauCeti.Deformation.fixedDetStrictClassFunctor_eq_bot`.
-* `TauCeti.Deformation.mem_fixedDetLifts_residue_iff`: over `k`, the lift `ρbar` has
-  determinant `χ` exactly when `χ` reduces to `det ρbar`.
-* `TauCeti.Deformation.eq_scalar_of_mem_fixedDetLifts`,
-  `TauCeti.Deformation.subsingleton_fixedDetLifts` and
-  `TauCeti.Deformation.nonempty_fixedDetLifts_iff`: in rank one a lift with determinant `χ` is
-  `χ_A`, and there is one exactly when `χ_A` is locally constant and `χ` reduces to `ρbar`.
+* {forward}`TauCeti.Deformation.mem_fixedDetLifts_iff_comp_eq`: $`\rho` has determinant $`\chi`
+  exactly when $`\det \circ \rho = \chi_A`.
+* {forward}`TauCeti.Deformation.Lift.map_mem_fixedDetLifts`: pushforward preserves the determinant.
+* {forward}`TauCeti.Deformation.StrictClass.mk_mem_fixedDetStrictClassFunctor_obj_iff`: a strict
+  class has determinant $`\chi` exactly when one (equivalently every) representative does.
+* {forward}`TauCeti.Deformation.det_residual_eq_of_mem_fixedDetLifts`: if a lift with determinant
+  $`\chi` exists, then $`\chi` reduces to $`\det \bar{\rho}`. Otherwise both functors are empty:
+  {forward}`TauCeti.Deformation.fixedDetLiftFunctor_eq_bot` and
+  {forward}`TauCeti.Deformation.fixedDetStrictClassFunctor_eq_bot`.
+* {forward}`TauCeti.Deformation.mem_fixedDetLifts_residue_iff`: over $`k`, the lift $`\bar{\rho}`
+  has determinant $`\chi` exactly when $`\chi` reduces to $`\det \bar{\rho}`.
+* {forward}`TauCeti.Deformation.eq_scalar_of_mem_fixedDetLifts`,
+  {forward}`TauCeti.Deformation.subsingleton_fixedDetLifts` and
+  {forward}`TauCeti.Deformation.nonempty_fixedDetLifts_iff`: in rank one a lift with determinant
+  $`\chi` is $`\chi_A`, and there is one exactly when $`\chi_A` is locally constant and $`\chi`
+  reduces to $`\bar{\rho}`.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §3.18.
-* B. Mazur, *Deforming Galois representations*, in *Galois groups over `ℚ`*, MSRI Publ. 16
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §3.18.
+* B. Mazur, _Deforming Galois representations_, in _Galois groups over $`\mathbb{Q}`_, MSRI Publ. 16
   (1989), 385–437, §1.
 -/
 
@@ -85,37 +93,39 @@ section Lifts
 
 variable (ρbar : G →* GL n k) (χ : G →* Λˣ)
 
-/-- The lifts of `ρbar` to `A` *with determinant `χ`*: those `ρ` with
-`det ρ(g) = χ_A(g)` for every `g`, where `χ_A` is the image of `χ` in `Aˣ`. They form a set
-stable under conjugation by the strict kernel `Γ̂ₙ(A)`. -/
+/-- The lifts of {lean}`ρbar` to {lean}`A` _with determinant {lean}`χ`_: those $`\rho` with
+$`\det \rho(g) = \chi_A(g)` for every $`g`, where $`\chi_A` is the image of {lean}`χ` in $`A^x`.
+They form a set stable under conjugation by the strict kernel $`\hat{\Gamma}_n(A)`. -/
 def fixedDetLifts (A : ArtinLocalAlg Λ k) : SubMulAction (A.strictKernel n) (Lift ρbar A) where
   carrier := {ρ | ∀ g, GeneralLinearGroup.det (ρ g) = Units.map (algebraMap Λ A.obj.left) (χ g)}
   smul_mem' a ρ hρ g := by simpa [Lift.smul_apply, mul_inv_cancel_comm] using hρ g
 
 variable {ρbar χ} {A B : ArtinLocalAlg Λ k}
 
-/-- A lift has determinant `χ` exactly when `det ρ(g) = χ_A(g)` for every `g`. -/
+/-- A lift has determinant {lean}`χ` exactly when $`\det \rho(g) = \chi_A(g)` for every $`g`. -/
 @[simp]
 theorem mem_fixedDetLifts_iff {ρ : Lift ρbar A} :
     ρ ∈ fixedDetLifts ρbar χ A ↔
       ∀ g, GeneralLinearGroup.det (ρ g) = Units.map (algebraMap Λ A.obj.left) (χ g) :=
   Iff.rfl
 
-/-- A lift has determinant `χ` exactly when `det ∘ ρ = χ_A` as homomorphisms `G →* Aˣ`. -/
+/-- A lift has determinant {lean}`χ` exactly when $`\det \circ \rho = \chi_A` as homomorphisms
+from $`G` to $`A^\times`. -/
 theorem mem_fixedDetLifts_iff_comp_eq {ρ : Lift ρbar A} :
     ρ ∈ fixedDetLifts ρbar χ A ↔
       GeneralLinearGroup.det.comp ρ.toMonoidHom =
         (Units.map (algebraMap Λ A.obj.left : Λ →* A.obj.left)).comp χ := by
   simp [MonoidHom.ext_iff]
 
-/-- Pushforward along a morphism of `C_Λ` preserves the determinant `χ`. -/
+/-- Pushforward along a morphism of $`C_{\Lambda}` preserves the determinant {lean}`χ`. -/
 theorem Lift.map_mem_fixedDetLifts (f : A ⟶ B) {ρ : Lift ρbar A}
     (hρ : ρ ∈ fixedDetLifts ρbar χ A) : Lift.map f ρ ∈ fixedDetLifts ρbar χ B := fun g ↦ by
   rw [Lift.map_apply, GeneralLinearGroup.map_det, hρ g]
   ext
   simp
 
-/-- If a lift with determinant `χ` exists, then `χ` reduces to the determinant of `ρbar`. -/
+/-- If a lift with determinant {lean}`χ` exists, then {lean}`χ` reduces to the determinant of
+{lean}`ρbar`. -/
 theorem det_residual_eq_of_mem_fixedDetLifts {ρ : Lift ρbar A}
     (hρ : ρ ∈ fixedDetLifts ρbar χ A) (g : G) :
     GeneralLinearGroup.det (ρbar g) = Units.map (algebraMap Λ k) (χ g) := by
@@ -123,8 +133,8 @@ theorem det_residual_eq_of_mem_fixedDetLifts {ρ : Lift ρbar A}
   ext
   simp
 
-/-- Over the residue field, the lift `ρbar` has determinant `χ` exactly when `χ` reduces to the
-determinant of `ρbar`. -/
+/-- Over the residue field, the lift {lean}`ρbar` has determinant {lean}`χ` exactly when {lean}`χ`
+reduces to the determinant of {lean}`ρbar`. -/
 theorem mem_fixedDetLifts_residue_iff {ρ : Lift ρbar (residue Λ k)} :
     ρ ∈ fixedDetLifts ρbar χ (residue Λ k) ↔
       ∀ g, GeneralLinearGroup.det (ρbar g) = Units.map (algebraMap Λ k) (χ g) := by
@@ -139,22 +149,23 @@ section Functors
 variable (ρbar : G →* GL n k) (χ : G →* Λˣ)
 
 variable (Λ) in
-/-- The functor `Lift_{ρbar,χ}` of lifts with determinant `χ`, as a subfunctor of the framed
-lifting functor. -/
+/-- The functor $`\operatorname{Lift}_{\bar{\rho},\chi}` of lifts with determinant {lean}`χ`, as a
+subfunctor of the framed lifting functor. -/
 def fixedDetLiftFunctor : Subfunctor (liftFunctor Λ ρbar) where
   obj A := (fixedDetLifts ρbar χ A : Set (Lift ρbar A))
   map f _ hρ := Lift.map_mem_fixedDetLifts f hρ
 
 variable {ρbar χ} {A : ArtinLocalAlg Λ k}
 
-/-- The values of `Lift_{ρbar,χ}` are the lifts with determinant `χ`. -/
+/-- The values of $`\operatorname{Lift}_{\bar{\rho},\chi}` are the lifts with determinant {lean}`χ`.
+-/
 @[simp]
 theorem mem_fixedDetLiftFunctor_obj_iff {ρ : Lift ρbar A} :
     ρ ∈ (fixedDetLiftFunctor Λ ρbar χ).obj A ↔ ρ ∈ fixedDetLifts ρbar χ A :=
   Iff.rfl
 
-/-- If `χ` does not reduce to the determinant of `ρbar`, the functor of lifts with determinant `χ`
-is empty. -/
+/-- If {lean}`χ` does not reduce to the determinant of {lean}`ρbar`, the functor of lifts with
+determinant {lean}`χ` is empty. -/
 theorem fixedDetLiftFunctor_eq_bot
     (h : ∃ g, GeneralLinearGroup.det (ρbar g) ≠ Units.map (algebraMap Λ k) (χ g)) :
     fixedDetLiftFunctor Λ ρbar χ = ⊥ := by
@@ -166,23 +177,24 @@ theorem fixedDetLiftFunctor_eq_bot
 variable (ρbar χ)
 
 variable (Λ) in
-/-- The functor `Def_{ρbar,χ}` of strict classes of lifts with determinant `χ`, as a subfunctor of
-the deformation functor: the image of `Lift_{ρbar,χ}` under the quotient map to strict classes. -/
+/-- The functor $`\operatorname{Def}_{\bar{\rho},\chi}` of strict classes of lifts with determinant
+{lean}`χ`, as a subfunctor of the deformation functor: the image of
+$`\operatorname{Lift}_{\bar{\rho},\chi}` under the quotient map to strict classes. -/
 def fixedDetStrictClassFunctor : Subfunctor (strictClassFunctor Λ ρbar) :=
   (fixedDetLiftFunctor Λ ρbar χ).image (toStrictClass Λ ρbar)
 
 variable {ρbar χ}
 
-/-- A strict class has determinant `χ` exactly when a representative has determinant `χ`; as
-conjugation preserves determinants, every representative then does. -/
+/-- A strict class has determinant {lean}`χ` exactly when a representative has determinant
+{lean}`χ`; as conjugation preserves determinants, every representative then does. -/
 @[simp]
 theorem StrictClass.mk_mem_fixedDetStrictClassFunctor_obj_iff {ρ : Lift ρbar A} :
     StrictClass.mk ρ ∈ (fixedDetStrictClassFunctor Λ ρbar χ).obj A ↔
       ρ ∈ fixedDetLifts ρbar χ A :=
   StrictClass.mk_mem_image_toStrictClass_obj_iff fun a _ ↦ (fixedDetLifts ρbar χ A).smul_mem a
 
-/-- If `χ` does not reduce to the determinant of `ρbar`, the functor of strict classes with
-determinant `χ` is empty. -/
+/-- If {lean}`χ` does not reduce to the determinant of {lean}`ρbar`, the functor of strict classes
+with determinant {lean}`χ` is empty. -/
 theorem fixedDetStrictClassFunctor_eq_bot
     (h : ∃ g, GeneralLinearGroup.det (ρbar g) ≠ Units.map (algebraMap Λ k) (χ g)) :
     fixedDetStrictClassFunctor Λ ρbar χ = ⊥ := by
@@ -192,8 +204,8 @@ theorem fixedDetStrictClassFunctor_eq_bot
 
 variable (ρbar χ A)
 
-/-- The strict classes with determinant `χ` are the orbits of the strict kernel `Γ̂ₙ(A)` on the
-lifts with determinant `χ`. -/
+/-- The strict classes with determinant {lean}`χ` are the orbits of the strict kernel
+$`\hat{\Gamma}_n(A)` on the lifts with determinant {lean}`χ`. -/
 noncomputable def fixedDetStrictClassEquiv :
     MulAction.orbitRel.Quotient (A.strictKernel n) (fixedDetLifts ρbar χ A) ≃
       (fixedDetStrictClassFunctor Λ ρbar χ).obj A :=
@@ -224,19 +236,19 @@ section RankOne
 
 variable {ρbar : G →* GL n k} {χ : G →* Λˣ} {A : ArtinLocalAlg Λ k} [Unique n]
 
-/-- In rank one a lift with determinant `χ` is `χ_A`, viewed as a scalar matrix. -/
+/-- In rank one a lift with determinant {lean}`χ` is $`\chi_A`, viewed as a scalar matrix. -/
 theorem eq_scalar_of_mem_fixedDetLifts {ρ : Lift ρbar A} (hρ : ρ ∈ fixedDetLifts ρbar χ A)
     (g : G) :
     ρ g = GeneralLinearGroup.scalar n (Units.map (algebraMap Λ A.obj.left) (χ g)) := by
   rw [GeneralLinearGroup.eq_scalar_det (ρ g), hρ g]
 
-/-- In rank one there is at most one lift with determinant `χ`. -/
+/-- In rank one there is at most one lift with determinant {lean}`χ`. -/
 instance subsingleton_fixedDetLifts : Subsingleton (fixedDetLifts ρbar χ A) :=
   ⟨fun ρ ρ' ↦ Subtype.ext <| Lift.ext fun g ↦ by
     rw [eq_scalar_of_mem_fixedDetLifts ρ.property, eq_scalar_of_mem_fixedDetLifts ρ'.property]⟩
 
-/-- In rank one a lift with determinant `χ` exists exactly when `χ_A` is continuous for the
-discrete topology on `A` and `χ` reduces to `ρbar`. -/
+/-- In rank one a lift with determinant {lean}`χ` exists exactly when $`\chi_A` is continuous for
+the discrete topology on {lean}`A` and {lean}`χ` reduces to {lean}`ρbar`. -/
 theorem nonempty_fixedDetLifts_iff :
     Nonempty (fixedDetLifts ρbar χ A) ↔
       IsLocallyConstant ((Units.map (algebraMap Λ A.obj.left : Λ →* A.obj.left)).comp χ) ∧

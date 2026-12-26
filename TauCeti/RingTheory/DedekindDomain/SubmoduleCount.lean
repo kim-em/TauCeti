@@ -15,18 +15,22 @@ import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
 import TauCeti.RingTheory.Length.CardQuot
 import TauCeti.RingTheory.Localization.AtPrime.Quotient
 import TauCeti.RingTheory.Ideal.Quotient.ChineseRemainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting submodules over Dedekind domains
 
-For a finite flat module of positive rank over a Dedekind domain `R` with finite quotients,
-`TauCeti.card_submodule_cardQuot_eq_sum_gaussianBinomial_of_isDedekindDomain` counts submodules
-of index `i`, for `i` nonzero in `R`, by summing products of Gaussian binomials over the ideals
-of norm `i` (`Ideal.absNormFiber`). The proof splits the quotient by `i • ⊤` using Chinese
-remaindering and applies the discrete valuation ring count to each prime-power factor.
+For a finite flat module of positive rank over a Dedekind domain $`R` with finite quotients,
+{forward}`TauCeti.card_submodule_cardQuot_eq_sum_gaussianBinomial_of_isDedekindDomain` counts
+submodules of index $`i`, for $`i` nonzero in $`R`, by summing products of Gaussian binomials over
+the ideals of norm $`i` ({name}`Ideal.absNormFiber`). The proof splits the quotient by
+$`i \cdot \top` using Chinese remaindering and applies the discrete valuation ring count to each
+prime-power factor.
 
-`Ideal.finprod_gaussianBinomial_le_absNorm_pow` bounds each summand by the ideal norm raised
-to the rank of the module.
+{forward}`Ideal.finprod_gaussianBinomial_le_absNorm_pow` bounds each summand by the ideal norm
+raised to the rank of the module.
 -/
 
 public section
@@ -65,8 +69,8 @@ private theorem cardQuot_localQuotientEquiv (P : HeightOneSpectrum R) (a : ℕ)
   rw [cardQuot_comap_of_surjective (mkQ_surjective _), cardQuot, cardQuot,
     toAddSubgroup_equivOfScalarAction]
 
-/-- For `(i) = ∏ k, P k ^ a k`, the Chinese remainder theorem splits `M ⧸ (i) • ⊤` into the
-local quotients by the prime powers. -/
+/-- For $`(i) = \prod_{k} P(k)^{a(k)}`, the Chinese remainder theorem splits $`M / (i) \cdot \top`
+into the local quotients by the prime powers. -/
 private noncomputable def crtEquiv {ι : Type*} [Fintype ι]
     (P : ι → HeightOneSpectrum R) (hP : Injective P) (a : ι → ℕ) {i : ℕ}
     (ha : ∏ k, (P k).asIdeal ^ a k = span {(i : R)}) :
@@ -98,8 +102,8 @@ private theorem exists_smul_eq_ite {ι : Type*} [Finite ι] [DecidableEq ι]
   rw [sub_smul, sub_eq_zero, algebraMap_smul, algebraMap_smul] at hz
   simpa [ite_smul] using hz
 
-/-- For `(i) = ∏ k, P k ^ a k`, a local submodule whose index divides `i` contains the local
-power `P k ^ a k • ⊤`. -/
+/-- For $`(i) = \prod_{k} P(k)^{a(k)}`, a local submodule whose index divides {lean}`i` contains the
+local power $`P k^a k \cdot \top`. -/
 private theorem stalkPower_le_of_cardQuot_dvd {ι : Type*} [Fintype ι]
     (P : ι → HeightOneSpectrum R) (hP : Injective P) (a : ι → ℕ) {i : ℕ}
     (ha : ∏ k, (P k).asIdeal ^ a k = span {(i : R)}) (k : ι)
@@ -111,8 +115,8 @@ private theorem stalkPower_le_of_cardQuot_dvd {ι : Type*} [Fintype ι]
   rw [← hm]
   exact N.span_natCast_smul_top_le_of_cardQuot_dvd hd
 
-/-- Factorization of `(i)` and the Chinese remainder theorem identify the index-`i` fibre with
-the tuples of local submodules whose indices multiply to `i`. -/
+/-- Factorization of $`(i)` and the Chinese remainder theorem identify the index-{lean}`i` fibre
+with the tuples of local submodules whose indices multiply to {lean}`i`. -/
 private noncomputable def indexEquivPi {ι : Type*} [Fintype ι]
     (P : ι → HeightOneSpectrum R) (hP : Injective P) (a : ι → ℕ)
     {i : ℕ} (ha : ∏ k, (P k).asIdeal ^ a k = span {(i : R)}) :
@@ -146,7 +150,7 @@ private noncomputable def indexEquivPi {ι : Type*} [Fintype ι]
 private noncomputable abbrev multiplicityAt (J : Ideal R) (P : HeightOneSpectrum R) :=
   (Associates.mk P.asIdeal).count (Associates.mk J).factors
 
-/-- The nonzero ideal whose multiplicity at each `P ∈ S` is the length of the `P`-th local
+/-- The nonzero ideal whose multiplicity at each $`P \in S` is the length of the $`P`-th local
 quotient. -/
 private noncomputable def lengthIdeal {S : Finset (HeightOneSpectrum R)}
     (N : ∀ P : S, Submodule (PrimeLocalRing P.val) (Stalk P.val M)) : (Ideal R)⁰ :=
@@ -162,8 +166,8 @@ private theorem absNorm_lengthIdeal
   simp only [lengthIdeal, map_prod, map_pow, cardQuot_eq_pow_length (hN _),
     HeightOneSpectrum.absNorm_eq_natCard_residueField]
 
-/-- Ideal-fibre characterization: for tuples of nonzero index, `lengthIdeal N = J` exactly when
-each local index is the residue cardinality raised to the multiplicity of `J`. -/
+/-- Ideal-fibre characterization: for tuples of nonzero index, {lean}`lengthIdeal N = J` exactly
+when each local index is the residue cardinality raised to the multiplicity of {lean}`J`. -/
 private theorem lengthIdeal_eq_iff [Ring.HasFiniteQuotients R]
     {S : Finset (HeightOneSpectrum R)}
     {N : ∀ P : S, Submodule (PrimeLocalRing P.val) (Stalk P.val M)}
@@ -232,9 +236,9 @@ private theorem finprod_gaussian_eq_prod (J : Ideal R) (j : ℕ)
 
 end Dedekind
 
-/-- The number of submodules of index `i`, for `i` nonzero in `R`, in a finite flat module of
-rank `j + 1` is a sum over the nonzero ideals of norm `i`. A prime of norm `q` with multiplicity
-`e` in such an ideal contributes the Gaussian binomial `[e + j, j]_q`. -/
+/-- The number of submodules of index {lean}`i`, for {lean}`i` nonzero in {lean}`R`, in a finite
+flat module of rank $`j + 1` is a sum over the nonzero ideals of norm {lean}`i`. A prime of norm
+$`q` with multiplicity $`e` in such an ideal contributes the Gaussian binomial $`[e + j, j]_q`. -/
 theorem card_submodule_cardQuot_eq_sum_gaussianBinomial_of_isDedekindDomain
     {R : Type*} [CommRing R] [IsDedekindDomain R] [Ring.HasFiniteQuotients R]
     (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
@@ -285,8 +289,8 @@ theorem card_submodule_cardQuot_eq_sum_gaussianBinomial_of_isDedekindDomain
   exact IsDiscreteValuationRing.card_submodule_cardQuot_eq_gaussianBinomial
     ((TensorProduct.isBaseChange R M (PrimeLocalRing P.val)).finrank_eq.trans hM) _
 
-/-- The product of the rank-`j + 1` Gaussian factors of a nonzero ideal is bounded by
-its norm to the power `j + 1`. -/
+/-- The product of the rank-$`j + 1` Gaussian factors of a nonzero ideal is bounded by
+its norm to the power $`j + 1`. -/
 theorem _root_.Ideal.finprod_gaussianBinomial_le_absNorm_pow
     {R : Type*} [CommRing R] [IsDedekindDomain R] [Ring.HasFiniteQuotients R]
     (J : Ideal R) (hJ : J ≠ 0) (j : ℕ) :

@@ -10,36 +10,40 @@ public import TauCeti.RingTheory.Coherent.Basic
 public import TauCeti.RingTheory.Ideal.ArtinRees
 
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence from the Artin–Rees property and two charts
 
-An ideal `I` of a commutative ring `R` has the *Artin–Rees property* (`Ideal.IsArtinRees`) if for
-every inclusion `M ⊆ N` of finitely generated `R`-modules the `I`-adic topology of `N` induces the
-`I`-adic topology of `M`. The property is weaker than noetherianity, and it replaces noetherianity
-in coherence arguments for non-noetherian rings.
+An ideal $`I` of a commutative ring $`R` has the _Artin–Rees property_ ({name}`Ideal.IsArtinRees`)
+if for every inclusion $`M \subseteq N` of finitely generated $`R`-modules the $`I`-adic topology of
+$`N` induces the $`I`-adic topology of $`M`. The property is weaker than noetherianity, and it
+replaces noetherianity in coherence arguments for non-noetherian rings.
 
-The main result is a criterion for coherence (Bhatt–Morrow–Scholze, Lemma 3.27): if `f ∈ R` is a
-nonzerodivisor such that `(f)` has the Artin–Rees property, and both "charts" `R[1/f]` and
-`R ⧸ (f)` are coherent, then `R` is coherent (`TauCeti.IsCoherentRing.of_isArtinRees`).
+The main result is a criterion for coherence (Bhatt–Morrow–Scholze, Lemma 3.27): if $`f \in R` is a
+nonzerodivisor such that $`(f)` has the Artin–Rees property, and both "charts" $`R[1/f]` and
+$`R / (f)` are coherent, then $`R` is coherent ({forward}`TauCeti.IsCoherentRing.of_isArtinRees`).
 
 ## Main results
 
-* `TauCeti.IsCoherentRing.of_isArtinRees`: a ring is coherent if, for a nonzerodivisor `f` with the
-  Artin–Rees property, `R[1/f]` and `R ⧸ (f)` are coherent.
+* {forward}`TauCeti.IsCoherentRing.of_isArtinRees`: a ring is coherent if, for a nonzerodivisor $`f`
+  with the Artin–Rees property, $`R[1/f]` and $`R / (f)` are coherent.
 
 ## Implementation notes
 
-To show that the kernel `K` of `g : Rᵐ → R` is finitely generated, coherence of `R[1/f]` gives a
-finitely generated `K₀ ≤ K` such that `K / K₀` is `f`-power torsion, and coherence of the
-`R`-modules `R ⧸ (f ^ c)` (`Module.IsCoherent.quotient_span_singleton_pow`), with the Artin–Rees
-property for `range g ⊆ R`, gives a finitely generated `K₁ ≤ K` with `K ⊆ K₁ + f • K`. The
-Artin–Rees property for `K₀ + K₁ ⊆ Rᵐ` bounds the `f`-power torsion of `Rᵐ ⧸ (K₀ + K₁)`, which
-forces `K = K₀ + K₁`.
+To show that the kernel $`K` of $`g : R^m \to R` is finitely generated, coherence of $`R[1/f]` gives
+a finitely generated $`K_0 \le K` such that $`K / K_0` is $`f`-power torsion, and coherence of the
+$`R`-modules $`R / (f^c)` ({name}`Module.IsCoherent.quotient_span_singleton_pow`), with the
+Artin–Rees property for $`\operatorname{range}(g) \subseteq R`, gives a finitely generated
+$`K_1 \le K` with $`K \subseteq K_1 + f \cdot K`. The Artin–Rees property for
+$`K_0 + K_1 \subseteq R^m` bounds the $`f`-power torsion of $`R^m / (K_0 + K_1)`, which forces
+$`K = K_0 + K_1`.
 
 ## References
 
-* B. Bhatt, M. Morrow and P. Scholze, *Integral `p`-adic Hodge theory*,
+* B. Bhatt, M. Morrow and P. Scholze, _Integral $`p`-adic Hodge theory_,
   Publ. Math. IHÉS 128 (2018), §3.4, Lemma 3.27.
 -/
 
@@ -55,9 +59,10 @@ variable {R : Type u} [CommRing R]
 
 namespace TauCeti
 
-/-- If `f` is a nonzerodivisor of `R`, `K₂` is a finitely generated submodule of `Rᵐ` such that
-every element of a submodule `K` has a multiple `f ^ k • x` in `K₂` and is congruent modulo `f • K`
-to an element of `K₂`, and `(f)` has the Artin–Rees property, then `K ≤ K₂`. -/
+/-- If {lean}`f` is a nonzerodivisor of {lean}`R`, {lean}`K₂` is a finitely generated submodule of
+$`R^m` such that every element of a submodule {lean}`K` has a multiple $`f^k \cdot x` in {lean}`K₂`
+and is congruent modulo $`f \cdot K` to an element of {lean}`K₂`, and $`(f)` has the Artin–Rees
+property, then $`K \le K_2`. -/
 private theorem le_of_isArtinRees {m : ℕ} {f : R} (hf : f ∈ nonZeroDivisors R)
     (hAR : (Ideal.span {f}).IsArtinRees) {K K₂ : Submodule R (Fin m → R)} (hK₂ : K₂.FG)
     (hpow : ∀ x ∈ K, ∃ k : ℕ, f ^ k • x ∈ K₂) (hmod : ∀ x ∈ K, ∃ y ∈ K, x - f • y ∈ K₂) :
@@ -85,8 +90,8 @@ private theorem le_of_isArtinRees {m : ℕ} {f : R} (hf : f ∈ nonZeroDivisors 
   obtain ⟨y, hy, hxy⟩ := hiter c x hx
   simpa using K₂.add_mem hxy (hpowc y hy)
 
-/-- If `R[1/f]` is coherent, then for every `g : Rᵐ → R` there is a finitely generated
-`K₀ ≤ ker g` such that every element of `ker g` has a multiple `f ^ k • x` in `K₀`. -/
+/-- If $`R[1/f]` is coherent, then for every $`g : R^m \to R` there is a finitely generated
+$`K_0 \le \ker g` such that every element of $`\ker g` has a multiple $`f^k \cdot x` in $`K_0`. -/
 private theorem exists_fg_le_ker_pow_smul_mem {f : R} (S : Type*) [CommRing S] [Algebra R S]
     [IsLocalization.Away f S] [IsCoherentRing S] {m : ℕ} (g : (Fin m → R) →ₗ[R] R) :
     ∃ K₀ ≤ LinearMap.ker g, K₀.FG ∧ ∀ x ∈ LinearMap.ker g, ∃ k : ℕ, f ^ k • x ∈ K₀ := by
@@ -107,9 +112,9 @@ private theorem exists_fg_le_ker_pow_smul_mem {f : R} (S : Type*) [CommRing S] [
   obtain ⟨⟨_, k, rfl⟩, hk⟩ := (map_mem_localized'_iff S _ _ _ _).mp hφx
   exact ⟨k, hk⟩
 
-/-- If `f` is a nonzerodivisor of `R` with the Artin–Rees property and `R ⧸ (f)` is coherent, then
-for every `g : Rᵐ → R` there is a finitely generated `K₁ ≤ ker g` such that every element of
-`ker g` is congruent modulo `f • ker g` to an element of `K₁`. -/
+/-- If {lean}`f` is a nonzerodivisor of {lean}`R` with the Artin–Rees property and $`R / (f)` is
+coherent, then for every $`g : R^m \to R` there is a finitely generated $`K_1 \le \ker g` such that
+every element of $`\ker g` is congruent modulo $`f \cdot \ker g` to an element of $`K_1`. -/
 private theorem exists_fg_le_ker_sub_smul_mem {f : R} [IsCoherentRing (R ⧸ Ideal.span {f})]
     (hf : f ∈ nonZeroDivisors R) (hAR : (Ideal.span {f}).IsArtinRees) {m : ℕ}
     (g : (Fin m → R) →ₗ[R] R) :
@@ -153,9 +158,10 @@ private theorem exists_fg_le_ker_sub_smul_mem {f : R} [IsCoherentRing (R ⧸ Ide
   have hfy : f * g y = 0 := by simpa using sub_mem hx (hK₁K hy)
   exact ⟨y, (mul_right_mem_nonZeroDivisors_eq_zero_iff hf).mp (by rwa [mul_comm]), hy⟩
 
-/-- **Coherence from the Artin–Rees property and two charts** (Bhatt–Morrow–Scholze, Lemma 3.27).
-Let `f` be a nonzerodivisor of `R` such that the ideal `(f)` has the Artin–Rees property. If the
-localization `S = R[1/f]` and the quotient `R ⧸ (f)` are coherent rings, then `R` is coherent. -/
+/-- *Coherence from the Artin–Rees property and two charts* (Bhatt–Morrow–Scholze, Lemma 3.27). Let
+{lean}`f` be a nonzerodivisor of {lean}`R` such that the ideal $`(f)` has the Artin–Rees property.
+If the localization $`S = R[1/f]` and the quotient $`R / (f)` are coherent rings, then {lean}`R` is
+coherent. -/
 theorem IsCoherentRing.of_isArtinRees {f : R} (S : Type*) [CommRing S] [Algebra R S]
     [IsLocalization.Away f S] [IsCoherentRing S] [IsCoherentRing (R ⧸ Ideal.span {f})]
     (hf : f ∈ nonZeroDivisors R) (hAR : (Ideal.span {f}).IsArtinRees) : IsCoherentRing R := by

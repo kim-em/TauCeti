@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.CyclicCohomology.Derivation
 public import Mathlib.Topology.Algebra.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuity of trace-derivation cochains
 
 The degree-one and degree-two trace-derivation cochains are jointly continuous whenever
 the linear map and derivations defining them are continuous. No trace, invariance, or
 commutation identity is needed for continuity; those identities ensure cyclicity in
-`TauCeti.RingTheory.CyclicCohomology.Derivation`.
+{module}`TauCeti.RingTheory.CyclicCohomology.Derivation`.
 -/
 
 public section

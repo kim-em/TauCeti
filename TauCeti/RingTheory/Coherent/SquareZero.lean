@@ -7,34 +7,37 @@ module
 
 public import TauCeti.RingTheory.Coherent.Basic
 public import TauCeti.RingTheory.Ideal.Cotangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of ring extensions and of square-zero extensions
 
-Let `S → R` be a surjective map of commutative rings with finitely generated kernel `I`. Then `S`
-is coherent exactly when `R` is coherent and `I` is a coherent `S`-module: this is the
+Let $`S \to R` be a surjective map of commutative rings with finitely generated kernel $`I`. Then
+$`S` is coherent exactly when $`R` is coherent and $`I` is a coherent $`S`-module: this is the
 two-out-of-three property of coherent modules applied to the short exact sequence
-`0 → I → S → R → 0` of `S`-modules.
+$`0 \to I \to S \to R \to 0` of $`S`-modules.
 
-The main case is a *square-zero extension*, `I ^ 2 = 0`. Then `I` is a module over `S ⧸ I`, by
-the identification of `I` with the conormal module `I ⧸ I²`, and `S` is coherent as soon as
-`S ⧸ I` is coherent and `I` is finitely presented over `S ⧸ I`. Applied one square-zero step at
+The main case is a _square-zero extension_, $`I^2 = 0`. Then $`I` is a module over $`S / I`, by
+the identification of $`I` with the conormal module $`I / I^2`, and $`S` is coherent as soon as
+$`S / I` is coherent and $`I` is finitely presented over $`S / I`. Applied one square-zero step at
 a time, this lifts coherence along nilpotent thickenings.
 
 ## Main results
 
-* `TauCeti.isCoherentRing_iff_of_surjective`: along a surjection `S → R` with finitely generated
-  kernel `I`, `S` is coherent iff `R` is coherent and `I` is a coherent `S`-module.
-* `TauCeti.IsCoherentRing.of_isCoherent_ker`: the reverse implication, which needs no finiteness
-  hypothesis on the kernel.
-* `TauCeti.IsCoherentRing.of_sq_eq_bot`: if `I ^ 2 = ⊥`, `S ⧸ I` is coherent and `I ⧸ I²` (that
-  is, `I`) is finitely presented over `S ⧸ I`, then `S` is coherent.
-* `TauCeti.isCoherentRing_iff_of_sq_eq_bot`: for a finitely generated square-zero ideal `I`, the
-  converse holds as well.
+* {forward}`TauCeti.isCoherentRing_iff_of_surjective`: along a surjection $`S \to R` with finitely
+  generated kernel $`I`, $`S` is coherent iff $`R` is coherent and $`I` is a coherent $`S`-module.
+* {forward}`TauCeti.IsCoherentRing.of_isCoherent_ker`: the reverse implication, which needs no
+  finiteness hypothesis on the kernel.
+* {forward}`TauCeti.IsCoherentRing.of_sq_eq_bot`: if $`I^2 = \bot`, $`S / I` is coherent and
+  $`I / I^2` (that is, $`I`) is finitely presented over $`S / I`, then $`S` is coherent.
+* {forward}`TauCeti.isCoherentRing_iff_of_sq_eq_bot`: for a finitely generated square-zero ideal
+  $`I`, the converse holds as well.
 
 ## References
 
-* B. Bhatt, M. Morrow and P. Scholze, *Integral `p`-adic Hodge theory*,
+* B. Bhatt, M. Morrow and P. Scholze, _Integral $`p`-adic Hodge theory_,
   Publ. Math. IHÉS 128 (2018), Lemma 3.26.
 * [The Stacks Project, Lemma 10.90.3, Tag 05CU](https://stacks.math.columbia.edu/tag/05CU).
 -/
@@ -47,8 +50,8 @@ section Surjective
 
 variable {S R : Type*} [CommRing S] [CommRing R] [Algebra S R]
 
-/-- Let `S → R` be surjective with kernel `I`. If `R` is a coherent ring and `I` is a coherent
-`S`-module, then `S` is a coherent ring. -/
+/-- Let $`S \to R` be surjective with kernel $`I`. If {lean}`R` is a coherent ring and $`I` is a
+coherent {lean}`S`-module, then {lean}`S` is a coherent ring. -/
 theorem IsCoherentRing.of_isCoherent_ker (hsurj : Function.Surjective (algebraMap S R))
     [IsCoherentRing R] [Module.IsCoherent S (RingHom.ker (algebraMap S R))] :
     IsCoherentRing S := by
@@ -63,8 +66,8 @@ theorem IsCoherentRing.of_isCoherent_ker (hsurj : Function.Surjective (algebraMa
   ext x
   simp [I]
 
-/-- Along a surjection `S → R` with finitely generated kernel `I`, the ring `S` is coherent if and
-only if `R` is a coherent ring and `I` is a coherent `S`-module. -/
+/-- Along a surjection $`S \to R` with finitely generated kernel $`I`, the ring {lean}`S` is
+coherent if and only if {lean}`R` is a coherent ring and $`I` is a coherent {lean}`S`-module. -/
 theorem isCoherentRing_iff_of_surjective (hsurj : Function.Surjective (algebraMap S R))
     (hI : (RingHom.ker (algebraMap S R)).FG) :
     IsCoherentRing S ↔
@@ -79,9 +82,9 @@ section SqEqBot
 
 variable {S : Type*} [CommRing S] {I : Ideal S}
 
-/-- For a finitely generated square-zero ideal `I` of `S`, the ring `S` is coherent if and only if
-`S ⧸ I` is coherent and `I`, as a module over `S ⧸ I` through its identification with the conormal
-module `I ⧸ I²`, is finitely presented. -/
+/-- For a finitely generated square-zero ideal {lean}`I` of {lean}`S`, the ring {lean}`S` is
+coherent if and only if $`S / I` is coherent and {lean}`I`, as a module over $`S / I` through its
+identification with the conormal module $`I / I^2`, is finitely presented. -/
 theorem isCoherentRing_iff_of_sq_eq_bot (hI : I ^ 2 = ⊥) (hfg : I.FG) :
     IsCoherentRing S ↔
       IsCoherentRing (S ⧸ I) ∧ Module.FinitePresentation (S ⧸ I) I.Cotangent := by
@@ -92,10 +95,10 @@ theorem isCoherentRing_iff_of_sq_eq_bot (hI : I ^ 2 = ⊥) (hfg : I.FG) :
     ← Ideal.Quotient.isCoherent_iff hfg]
   exact and_congr_right fun _ ↦ IsCoherentRing.isCoherent_iff_finitePresentation
 
-/-- **Coherence of a square-zero extension.** Let `I` be an ideal of `S` with `I ^ 2 = ⊥`. If
-`S ⧸ I` is a coherent ring and `I`, as a module over `S ⧸ I` through its identification with the
-conormal module `I ⧸ I²`, is finitely presented, then `S` is a coherent ring
-(Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.26). -/
+/-- *Coherence of a square-zero extension.* Let {lean}`I` be an ideal of {lean}`S` with
+$`I^2 = \bot`. If $`S / I` is a coherent ring and {lean}`I`, as a module over $`S / I` through its
+identification with the conormal module $`I / I^2`, is finitely presented, then {lean}`S` is a
+coherent ring (Bhatt–Morrow–Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.26). -/
 theorem IsCoherentRing.of_sq_eq_bot (hI : I ^ 2 = ⊥) [IsCoherentRing (S ⧸ I)]
     [Module.FinitePresentation (S ⧸ I) I.Cotangent] : IsCoherentRing S := by
   -- A finite presentation of `I ⧸ I²` over `S ⧸ I` makes `I ≅ I ⧸ I²` finitely generated over `S`.

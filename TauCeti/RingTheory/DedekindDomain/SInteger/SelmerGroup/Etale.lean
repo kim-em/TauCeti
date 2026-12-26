@@ -6,52 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selmer groups of a finite etale algebra
 
 The finiteness of the Selmer group proved in
-`TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic` is stated for a Dedekind domain
-with a fraction *field*. The arithmetic application needs it for a finite etale algebra `A` over a
-number field, which is not a field but a product of them. This file makes that step: it forms the
-product of the Selmer groups of the factors and transports it along a decomposition of `A` into
+{module}`TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic` is stated for a Dedekind
+domain with a fraction _field_. The arithmetic application needs it for a finite etale algebra $`A`
+over a number field, which is not a field but a product of them. This file makes that step: it forms
+the product of the Selmer groups of the factors and transports it along a decomposition of $`A` into
 fields. The number-field case, where both finiteness hypotheses are theorems of Mathlib, is
-`TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.NumberField`.
+{module -checked}`TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.NumberField`.
 
 ## Main definitions
 
-* `IsDedekindDomain.selmerGroupPi`: the product of the Selmer groups of the factors.
-* `IsDedekindDomain.selmerGroupOfEquiv`: the Selmer group of `A`, defined by pulling
-  `selmerGroupPi` back along a decomposition of `A` into a product of fields.
+* {forward}`IsDedekindDomain.selmerGroupPi`: the product of the Selmer groups of the factors.
+* {forward}`IsDedekindDomain.selmerGroupOfEquiv`: the Selmer group of $`A`, defined by pulling
+  {forward (full := IsDedekindDomain.selmerGroupPi)}`selmerGroupPi` back along a decomposition of
+  $`A` into a product of fields.
 
 ## Main results
 
-* `IsDedekindDomain.finite_selmerGroupPi` and `IsDedekindDomain.finite_selmerGroupOfEquiv`: both
-  are finite, for finitely many factors each with finite class group and finitely generated units.
-* `IsDedekindDomain.card_selmerGroupOfEquiv`: the order of the Selmer group of `A` is the product
-  of the orders of the Selmer groups of its factors.
+* {forward}`IsDedekindDomain.finite_selmerGroupPi` and
+  {forward}`IsDedekindDomain.finite_selmerGroupOfEquiv`: both are finite, for finitely many factors
+  each with finite class group and finitely generated units.
+* {forward}`IsDedekindDomain.card_selmerGroupOfEquiv`: the order of the Selmer group of $`A` is the
+  product of the orders of the Selmer groups of its factors.
 
 ## Implementation notes
 
-The decomposition `e` is an input rather than something extracted from an `Algebra.IsEtale`
+The decomposition $`e` is an input rather than something extracted from an {name}`Algebra.Etale`
 hypothesis: Mathlib does not provide the splitting of an etale algebra into fields, and at the
 application site the decomposition is already in hand.
 
 Where the source this follows takes the finiteness of each factor's Selmer group as an explicit
-argument, here it is found by instance resolution: `IsDedekindDomain.selmerGroup.finite` is an
-`instance` whose two hypotheses are supplied by `IsDedekindDomain.finite_integer_classGroup` and
-`Set.unit_fg_of_units`, which are themselves instances. So a caller holding
-`[Finite (ClassGroup (B i))]`, `[Monoid.FG (B i)ˣ]` and the finiteness of `S i` gets it unaided;
-the `Set.Finite` hypotheses are converted to `Finite` instances with `Set.Finite.to_subtype`.
+argument, here it is found by instance resolution: {name}`IsDedekindDomain.selmerGroup.finite` is an
+{attr}`instance` whose two hypotheses are supplied by
+{name}`IsDedekindDomain.finite_integer_classGroup` and {name}`Set.unit_fg_of_units`, which are
+themselves instances. So a caller holding a {name}`Finite` instance on {name}`ClassGroup` of
+$`B(i)`, a {name}`Monoid.FG` instance on the units of $`B(i)` and the finiteness of $`S(i)` gets it
+unaided; the {name}`Set.Finite` hypotheses are converted to {name}`Finite` instances with
+{name}`Set.Finite.to_subtype`.
 
 ## References
 
 Adapted from Michael Stoll's elliptic-curves formalisation
-(`github.com/MichaelStollBayreuth/EllipticCurves`, `EllipticCurves/Mathlib/SelmerGroup.lean` at
-commit `66889eada51a`, Apache 2.0, by Michael Stoll), whose treatment this follows. The names
-differ: that source abbreviates the quotient `Kˣ ⧸ (Kˣ)ⁿ` as `Units.modPow` and states the
-per-factor finiteness as an explicit `finite_selmerGroup`, whereas here the quotient is spelled out
-as Mathlib does and the finiteness is the instance `IsDedekindDomain.selmerGroup.finite`.
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves],
+[EllipticCurves/Mathlib/SelmerGroup.lean][SelmerGroup] at commit
+[66889eada51a][EllipticCurves-66889ea], Apache 2.0, by Michael Stoll), whose treatment this follows.
+The names differ: that source abbreviates the quotient $`K^x / (K^x)^n` as a dedicated abbreviation
+for units modulo $`n`-th powers and states the per-factor finiteness as an explicit lemma, whereas
+here the quotient is spelled out as Mathlib does and the finiteness is the instance
+{name}`IsDedekindDomain.selmerGroup.finite`.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[SelmerGroup]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/SelmerGroup.lean
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
 -/
 
 public section
@@ -92,8 +105,8 @@ theorem finite_selmerGroupPi [Finite ι] [(i : ι) → Finite (ClassGroup (B i))
 
 variable {A : Type*} [CommRing A]
 
-/-- The Selmer group of the etale algebra `A`, transported along a decomposition of `A` into a
-product of fields. -/
+/-- The Selmer group of the etale algebra {lean}`A`, transported along a decomposition of {lean}`A`
+into a product of fields. -/
 noncomputable def selmerGroupOfEquiv
     (e : Aˣ ⧸ (powMonoidHom n : Aˣ →* Aˣ).range ≃*
       ((i : ι) → (L i)ˣ ⧸ (powMonoidHom n : (L i)ˣ →* (L i)ˣ).range)) :

@@ -7,40 +7,48 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.RingTheory.DeltaRing.WittSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensor products of `δ`-rings
+# Tensor products of $`\delta`-rings
 
-Pushouts of `δ`-rings are computed on the underlying rings (Bhatt and Scholze, *Prisms and
-prismatic cohomology*, Remark 2.7): for `δ`-maps `R → A` and `R → B`, the tensor product
-`A ⊗[R] B` carries a unique `δ`-structure for which `a ↦ a ⊗ 1` and `b ↦ 1 ⊗ b` are `δ`-maps
-(`TauCeti.DeltaRing.tensorProduct`, `TauCeti.DeltaRing.eq_tensorProduct`), and it is the pushout
-among `δ`-rings: a pair of `δ`-maps out of `A` and `B` agreeing on `R` induces a `δ`-map out of
-`A ⊗[R] B` (`TauCeti.DeltaRing.isDeltaMap_productMap`). Products of `δ`-rings are in
-`TauCeti.RingTheory.DeltaRing.Prod`.
+Pushouts of $`\delta`-rings are computed on the underlying rings (Bhatt and Scholze, *Prisms and
+prismatic cohomology*, Remark 2.7): for $`\delta`-maps $`R \to A` and $`R \to B`, the tensor product
+$`A \otimes_{R} B` carries a unique $`\delta`-structure for which $`a \mapsto a \otimes 1` and
+$`b \mapsto 1 \otimes b` are $`\delta`-maps ({forward}`TauCeti.DeltaRing.tensorProduct`,
+{forward}`TauCeti.DeltaRing.eq_tensorProduct`), and it is the pushout among $`\delta`-rings: a pair
+of $`\delta`-maps out of $`A` and $`B` agreeing on $`R` induces a $`\delta`-map out of
+$`A \otimes_{R} B` ({forward}`TauCeti.DeltaRing.isDeltaMap_productMap`). Products of $`\delta`-rings
+are in {module -checked}`TauCeti.RingTheory.DeltaRing.Prod`.
 
-No hypothesis on `p`-torsion is needed. The `δ`-structure on the tensor product is built from the
-length-two Witt-vector sections of `TauCeti.DeltaRing.wittSection`: the sections of `A` and `B`,
-pushed into `W₂(A ⊗[R] B)`, agree on `R` and so induce a ring section of the zeroth coordinate of
-`W₂(A ⊗[R] B)`, which is a `δ`-structure (`TauCeti.DeltaRing.ofWittSection`). Its value on a pure
-tensor is `δ(a ⊗ b) = a ^ p ⊗ δ b + δ a ⊗ b ^ p + p (δ a ⊗ δ b)`
-(`TauCeti.DeltaRing.delta_tmul_tensorProduct`).
+No hypothesis on $`p`-torsion is needed. The $`\delta`-structure on the tensor product is built from
+the length-two Witt-vector sections of {name}`TauCeti.DeltaRing.wittSection`: the sections of $`A`
+and $`B`, pushed into $`W_2(A \otimes_{R} B)`, agree on $`R` and so induce a ring section of the
+zeroth coordinate of $`W_2(A \otimes_{R} B)`, which is a $`\delta`-structure
+({name}`TauCeti.DeltaRing.ofWittSection`). Its value on a pure tensor is
+$`\delta(a \otimes b) = a^p \otimes \delta(b) + \delta(a) \otimes b^p + p(\delta(a) \otimes \delta(b))`
+({forward}`TauCeti.DeltaRing.delta_tmul_tensorProduct`).
 
 ## Main definitions
 
-* `TauCeti.DeltaRing.tensorProduct`: the `δ`-structure on `A ⊗[R] B`.
+* {forward}`TauCeti.DeltaRing.tensorProduct`: the $`\delta`-structure on $`A \otimes_{R} B`.
 
 ## Main results
 
-* `TauCeti.DeltaRing.isDeltaMap_includeLeft_tensorProduct`,
-  `TauCeti.DeltaRing.isDeltaMap_includeRight_tensorProduct`: the inclusions are `δ`-maps.
-* `TauCeti.DeltaRing.frobenius_tmul_tensorProduct`: `φ (a ⊗ b) = φ a ⊗ φ b`.
-* `TauCeti.DeltaRing.isDeltaMap_productMap`: the universal property of the pushout.
-* `TauCeti.DeltaRing.eq_tensorProduct`: uniqueness of the `δ`-structure on `A ⊗[R] B`.
+* {forward}`TauCeti.DeltaRing.isDeltaMap_includeLeft_tensorProduct`,
+  {forward}`TauCeti.DeltaRing.isDeltaMap_includeRight_tensorProduct`: the inclusions are
+  $`\delta`-maps.
+* {forward}`TauCeti.DeltaRing.frobenius_tmul_tensorProduct`:
+  $`\varphi (a \otimes b) = \varphi a \otimes \varphi b`.
+* {forward}`TauCeti.DeltaRing.isDeltaMap_productMap`: the universal property of the pushout.
+* {forward}`TauCeti.DeltaRing.eq_tensorProduct`: uniqueness of the $`\delta`-structure on
+  $`A \otimes_{R} B`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Remark 2.4 and Remark 2.7.
 -/
 
@@ -55,9 +63,10 @@ namespace TauCeti.DeltaRing
 variable {p : ℕ} [Fact p.Prime] {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R B] [DeltaRing p R] [DeltaRing p A] [DeltaRing p B]
 
-/-- The Witt section of a `δ`-ring `A` over `R`, pushed into `W₂(T)` along a ring map
-`i : A → T` compatible with the `R`-algebra structures, sends `algebraMap R A r` to the
-pushforward of the Witt section of `r` along `algebraMap R T`. -/
+/-- The Witt section of a $`\delta`-ring {lean}`A` over {lean}`R`, pushed into $`W_2(T)` along a
+ring map $`i : A \to T` compatible with the {lean}`R`-algebra structures, sends
+{lean}`algebraMap R A r` to the pushforward of the Witt section of {lean}`r` along
+{lean}`algebraMap R T`. -/
 private theorem map_wittSection_algebraMap {T : Type*} [CommRing T] [Algebra R T]
     (hA : IsDeltaMap p (algebraMap R A)) {i : A →+* T}
     (hi : i.comp (algebraMap R A) = algebraMap R T) (r : R) :
@@ -67,8 +76,8 @@ private theorem map_wittSection_algebraMap {T : Type*} [CommRing T] [Algebra R T
   simpa using congr_arg (TruncatedWittVector.map 2 i)
     (DFunLike.congr_fun ((isDeltaMap_iff_wittSection_comp _).1 hA) r)
 
-/-- The ring section of the zeroth coordinate of `W₂(A ⊗[R] B)` induced by the Witt sections of
-`A` and `B`. -/
+/-- The ring section of the zeroth coordinate of $`W_2(A \otimes_{R} B)` induced by the Witt
+sections of {lean}`A` and {lean}`B`. -/
 private def tensorWittSection (hA : IsDeltaMap p (algebraMap R A))
     (hB : IsDeltaMap p (algebraMap R B)) :
     A ⊗[R] B →+* TruncatedWittVector p 2 (A ⊗[R] B) :=
@@ -110,8 +119,9 @@ private theorem constantCoeff_comp_tensorWittSection (hA : IsDeltaMap p (algebra
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 variable (p) in
-/-- **The `δ`-structure on a tensor product** `A ⊗[R] B` of `δ`-rings over `δ`-maps `R → A` and
-`R → B`: the unique one for which `a ↦ a ⊗ 1` and `b ↦ 1 ⊗ b` are `δ`-maps. -/
+/-- *The $`\delta`-structure on a tensor product* $`A \otimes_{R} B` of $`\delta`-rings over
+$`\delta`-maps $`R \to A` and $`R \to B`: the unique one for which $`a \mapsto a \otimes 1` and
+$`b \mapsto 1 \otimes b` are $`\delta`-maps. -/
 @[instance_reducible]
 def tensorProduct (hA : IsDeltaMap p (algebraMap R A)) (hB : IsDeltaMap p (algebraMap R B)) :
     DeltaRing p (A ⊗[R] B) :=
@@ -119,7 +129,7 @@ def tensorProduct (hA : IsDeltaMap p (algebraMap R A)) (hB : IsDeltaMap p (algeb
 
 variable (hA : IsDeltaMap p (algebraMap R A)) (hB : IsDeltaMap p (algebraMap R B))
 
-/-- For `TauCeti.DeltaRing.tensorProduct`, `a ↦ a ⊗ 1` is a `δ`-map. -/
+/-- For {name}`TauCeti.DeltaRing.tensorProduct`, $`a \mapsto a \otimes 1` is a $`\delta`-map. -/
 theorem isDeltaMap_includeLeft_tensorProduct :
     letI := tensorProduct p hA hB
     IsDeltaMap p (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := A) (B := B)) := by
@@ -128,7 +138,7 @@ theorem isDeltaMap_includeLeft_tensorProduct :
   ext a : 1
   simp [tensorWittSection_tmul]
 
-/-- For `TauCeti.DeltaRing.tensorProduct`, `b ↦ 1 ⊗ b` is a `δ`-map. -/
+/-- For {name}`TauCeti.DeltaRing.tensorProduct`, $`b \mapsto 1 \otimes b` is a $`\delta`-map. -/
 theorem isDeltaMap_includeRight_tensorProduct :
     letI := tensorProduct p hA hB
     IsDeltaMap p
@@ -139,8 +149,9 @@ theorem isDeltaMap_includeRight_tensorProduct :
   simp [tensorWittSection_tmul]
 
 omit [Fact p.Prime] [DeltaRing p R] in
-/-- In a `δ`-structure on `A ⊗[R] B` for which both inclusions are `δ`-maps,
-`δ (a ⊗ b) = a ^ p ⊗ δ b + δ a ⊗ b ^ p + p (δ a ⊗ δ b)`. -/
+/-- In a $`\delta`-structure on $`A \otimes_{R} B` for which both inclusions are $`\delta`-maps,
+$`\delta(a \otimes b) = a^p \otimes \delta(b) + \delta(a) \otimes b^p + p(\delta(a) \otimes \delta(b))`.
+-/
 theorem delta_tmul_of_isDeltaMap [d : DeltaRing p (A ⊗[R] B)]
     (hl : IsDeltaMap p (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := A) (B := B)))
     (hr : IsDeltaMap p
@@ -155,8 +166,9 @@ theorem delta_tmul_of_isDeltaMap [d : DeltaRing p (A ⊗[R] B)]
   rw [hab, delta_mul, ← hl', ← hr']
   simp [Algebra.TensorProduct.tmul_mul_tmul, mul_assoc]
 
-/-- For `TauCeti.DeltaRing.tensorProduct`,
-`δ (a ⊗ b) = a ^ p ⊗ δ b + δ a ⊗ b ^ p + p (δ a ⊗ δ b)`. -/
+/-- For {name}`TauCeti.DeltaRing.tensorProduct`,
+$`\delta(a \otimes b) = a^p \otimes \delta(b) + \delta(a) \otimes b^p + p(\delta(a) \otimes \delta(b))`.
+-/
 theorem delta_tmul_tensorProduct (a : A) (b : B) :
     letI := tensorProduct p hA hB
     delta p (a ⊗ₜ[R] b) =
@@ -164,7 +176,8 @@ theorem delta_tmul_tensorProduct (a : A) (b : B) :
   delta_tmul_of_isDeltaMap (d := tensorProduct p hA hB)
     (isDeltaMap_includeLeft_tensorProduct hA hB) (isDeltaMap_includeRight_tensorProduct hA hB) a b
 
-/-- For `TauCeti.DeltaRing.tensorProduct`, the Frobenius lift is `φ (a ⊗ b) = φ a ⊗ φ b`. -/
+/-- For {name}`TauCeti.DeltaRing.tensorProduct`, the Frobenius lift is
+$`\varphi (a \otimes b) = \varphi a \otimes \varphi b`. -/
 theorem frobenius_tmul_tensorProduct (a : A) (b : B) :
     letI := tensorProduct p hA hB
     frobenius p (A ⊗[R] B) (a ⊗ₜ[R] b) = frobenius p A a ⊗ₜ frobenius p B b := by
@@ -177,8 +190,9 @@ theorem frobenius_tmul_tensorProduct (a : A) (b : B) :
     Algebra.TensorProduct.includeRight_apply] at hl hr
   rw [hab, map_mul, ← hl, ← hr, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
-/-- **Uniqueness of the `δ`-structure on a tensor product.** A `δ`-structure on `A ⊗[R] B` for
-which `a ↦ a ⊗ 1` and `b ↦ 1 ⊗ b` are `δ`-maps is `TauCeti.DeltaRing.tensorProduct`. -/
+/-- *Uniqueness of the $`\delta`-structure on a tensor product.* A $`\delta`-structure on
+$`A \otimes_{R} B` for which $`a \mapsto a \otimes 1` and $`b \mapsto 1 \otimes b` are
+$`\delta`-maps is {name}`TauCeti.DeltaRing.tensorProduct`. -/
 theorem eq_tensorProduct (d : DeltaRing p (A ⊗[R] B))
     (hl : IsDeltaMap p (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := A) (B := B)))
     (hr : IsDeltaMap p
@@ -193,9 +207,10 @@ theorem eq_tensorProduct (d : DeltaRing p (A ⊗[R] B))
         (isDeltaMap_includeRight_tensorProduct hA hB)]
   | add x y hx hy => rw [@delta_add, @delta_add, hx, hy]
 
-/-- **The tensor product is the pushout of `δ`-rings.** For `δ`-maps `f : A →ₐ[R] D` and
-`g : B →ₐ[R] D` into a `δ`-ring `D`, the induced map `a ⊗ b ↦ f a * g b` is a `δ`-map for
-`TauCeti.DeltaRing.tensorProduct`. -/
+/-- *The tensor product is the pushout of $`\delta`-rings.* For $`\delta`-maps {lean}`f : A →ₐ[R] D`
+and {lean}`g : B →ₐ[R] D` into a $`\delta`-ring {lean}`D`, the induced map
+$`a \otimes b \mapsto f(a) \cdot g(b)` is a $`\delta`-map for
+{name}`TauCeti.DeltaRing.tensorProduct`. -/
 theorem isDeltaMap_productMap {D : Type*} [CommRing D] [Algebra R D] [DeltaRing p D]
     {f : A →ₐ[R] D} {g : B →ₐ[R] D} (hf : IsDeltaMap p (f : A →+* D))
     (hg : IsDeltaMap p (g : B →+* D)) :

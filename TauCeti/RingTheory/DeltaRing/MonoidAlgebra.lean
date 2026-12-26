@@ -8,51 +8,63 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Lift
 public import TauCeti.Algebra.MonoidAlgebra.Basic
 public import TauCeti.RingTheory.DeltaRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `δ`-structure on a monoid algebra
+# The $`\delta`-structure on a monoid algebra
 
-Let `A` be a `δ`-ring and `M` a commutative monoid. The monoid algebra `A[M]` carries a
-`δ`-structure with `δ (single m a) = single (m ^ p) (δ a)`; equivalently, the coefficient
-inclusion `A → A[M]` is a `δ`-map and `δ (of m) = 0` for every `m ∈ M`. Its Frobenius sends
-`∑ aₘ m` to `∑ φ(aₘ) m ^ p`, so on the monoid it is the `p`-th power map. For `A = ℤ_(p)` this is
-the `δ`-structure on `ℤ_(p)[M]` underlying the rank-one `δ_log`-ring `(ℤ_(p)[M], M)` of
+Let $`A` be a $`\delta`-ring and $`M` a commutative monoid. The monoid algebra $`A[M]` carries a
+$`\delta`-structure with
+$`\delta(\operatorname{single}(m, a)) = \operatorname{single}(m^p, \delta(a))`; equivalently, the
+coefficient inclusion $`A \to A[M]` is a $`\delta`-map and $`\delta(\operatorname{of}(m)) = 0` for
+every $`m \in M`. Its Frobenius sends $`\sum a_m m` to $`\sum \varphi(a_m) m^p`, so on the monoid it
+is the $`p`-th power map. For $`A = \mathbb{Z}_p` this is the $`\delta`-structure on
+$`\mathbb{Z}_p[M]` underlying the rank-one $`\delta_{\log}`-ring $`(\mathbb{Z}_p[M], M)` of
 logarithmic prismatic cohomology.
 
-The formula `δ (single m a) = single (m ^ p) (δ a)` determines the `δ`-structure, because
-`δ (x + y) - δ x - δ y` is a universal polynomial in `x` and `y`; no hypothesis on `A` is needed
-for this uniqueness (`TauCeti.DeltaRing.eq_of_forall_delta_single`). The map
-`x ↦ ∑ φ(aₘ) m ^ p` is a Frobenius lift for every `δ`-ring `A`
-(`TauCeti.DeltaRing.isFrobeniusLift_monoidAlgebra`), and when `p` is a nonzerodivisor on `A` it is
-the Frobenius of a `δ`-structure on `A[M]` (`TauCeti.DeltaRing.monoidAlgebra`), constructed through
-`TauCeti.DeltaRing.ofFrobeniusLift`.
+The formula $`\delta(\operatorname{single}(m, a)) = \operatorname{single}(m^p, \delta(a))`
+determines the $`\delta`-structure, because $`\delta (x + y) - \delta x - \delta y` is a universal
+polynomial in $`x` and $`y`; no hypothesis on $`A` is needed for this uniqueness
+({forward}`TauCeti.DeltaRing.eq_of_forall_delta_single`). The map $`x \mapsto \sum \varphi(a_m) m^p`
+is a Frobenius lift for every $`\delta`-ring $`A`
+({forward}`TauCeti.DeltaRing.isFrobeniusLift_monoidAlgebra`), and when $`p` is a nonzerodivisor on
+$`A` it is the Frobenius of a $`\delta`-structure on $`A[M]`
+({forward}`TauCeti.DeltaRing.monoidAlgebra`), constructed through
+{name}`TauCeti.DeltaRing.ofFrobeniusLift`.
 
-Most results are stated for an arbitrary `δ`-structure on `A[M]` satisfying the monomial formula,
-so they apply to any construction of it.
+Most results are stated for an arbitrary $`\delta`-structure on $`A[M]` satisfying the monomial
+formula, so they apply to any construction of it.
 
 ## Main definitions
 
-* `TauCeti.DeltaRing.monoidAlgebra`: the `δ`-structure on `A[M]` for a `δ`-ring `A` on which `p`
-  is a nonzerodivisor.
-* `TauCeti.DeltaRing.monoidAlgebraLiftEquiv`: the universal property; `δ`-maps `A[M] → B`
-  correspond to pairs of a `δ`-map `A → B` and a monoid map `g : M →* B` with `δ ∘ g = 0`.
+* {forward}`TauCeti.DeltaRing.monoidAlgebra`: the $`\delta`-structure on $`A[M]` for a
+  $`\delta`-ring $`A` on which $`p` is a nonzerodivisor.
+* {forward}`TauCeti.DeltaRing.monoidAlgebraLiftEquiv`: the universal property; $`\delta`-maps
+  $`A[M] \to B` correspond to pairs of a $`\delta`-map $`A \to B` and a monoid map $`g` from $`M` to
+  $`B` with $`\delta \circ g = 0`.
 
 ## Main results
 
-* `TauCeti.DeltaRing.isFrobeniusLift_monoidAlgebra`: `∑ aₘ m ↦ ∑ φ(aₘ) m ^ p` lifts Frobenius.
-* `TauCeti.DeltaRing.ext_monoidAlgebra`: `δ`-structures on `A[M]` agreeing on monomials agree;
-  in particular the monomial formula determines the `δ`-structure
-  (`TauCeti.DeltaRing.eq_of_forall_delta_single`).
-* `TauCeti.DeltaRing.forall_delta_single_iff`: the monomial formula holds exactly when
-  `A → A[M]` is a `δ`-map and `δ` kills `M`.
-* `TauCeti.DeltaRing.frobenius_monoidAlgebra`: the Frobenius of `A[M]`.
-* `TauCeti.DeltaRing.isDeltaMap_liftNCRingHom`, `TauCeti.DeltaRing.isDeltaMap_mapRingHom` and
-  `TauCeti.DeltaRing.isDeltaMap_mapDomainRingHom`: the induced ring maps are `δ`-maps.
+* {forward}`TauCeti.DeltaRing.isFrobeniusLift_monoidAlgebra`:
+  $`\sum a_m m \mapsto \sum \varphi(a_m) m^p` lifts Frobenius.
+* {forward}`TauCeti.DeltaRing.ext_monoidAlgebra`: $`\delta`-structures on $`A[M]` agreeing on
+  monomials agree; in particular the monomial formula determines the $`\delta`-structure
+  ({forward}`TauCeti.DeltaRing.eq_of_forall_delta_single`).
+* {forward}`TauCeti.DeltaRing.forall_delta_single_iff`: the monomial formula holds exactly when
+  $`A \to A[M]` is a $`\delta`-map and $`\delta` kills $`M`.
+* {forward}`TauCeti.DeltaRing.frobenius_monoidAlgebra`: the Frobenius of $`A[M]`.
+* {forward}`TauCeti.DeltaRing.isDeltaMap_liftNCRingHom`,
+  {forward}`TauCeti.DeltaRing.isDeltaMap_mapRingHom` and
+  {forward}`TauCeti.DeltaRing.isDeltaMap_mapDomainRingHom`: the induced ring maps are
+  $`\delta`-maps.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022), §2.1.
-* T. Koshikawa, *Logarithmic prismatic cohomology I*, §2 (the monoid-algebra `δ_log`-rings).
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022), §2.1.
+* T. Koshikawa, _Logarithmic prismatic cohomology I_, §2 (the monoid-algebra
+  $`\delta_{\log}`-rings).
 -/
 
 public section
@@ -69,16 +81,16 @@ section FrobeniusLift
 
 variable [Fact p.Prime] [DeltaRing p A]
 
-/-- On a monomial, `∑ aₘ m ↦ ∑ φ(aₘ) m ^ p` differs from the `p`-th power map by
-`p * single (m ^ p) (δ a)`. -/
+/-- On a monomial, $`\sum a_m m \mapsto \sum \varphi(a_m) m^p` differs from the {lean}`p`-th power
+map by $`p \cdot \operatorname{single}(m^p, \delta(a))`. -/
 private theorem mapDomainRingHom_comp_mapRingHom_frobenius_single_sub_pow (m : M) (a : A) :
     (mapDomainRingHom A (powMonoidHom p : M →* M)).comp (mapRingHom M (frobenius p A))
         (single m a) - single m a ^ p = p * single (m ^ p) (delta p a) := by
   simp [frobenius_apply, natCast_def, single_mul_single, mapDomain_add]
 
 variable (p A M) in
-/-- For every `δ`-ring `A`, the ring endomorphism of `A[M]` sending `∑ aₘ m` to
-`∑ φ(aₘ) m ^ p` lifts Frobenius modulo `p`. -/
+/-- For every $`\delta`-ring {lean}`A`, the ring endomorphism of $`A[M]` sending $`\sum a_m m` to
+$`\sum \varphi(a_m) m^p` lifts Frobenius modulo {lean}`p`. -/
 theorem isFrobeniusLift_monoidAlgebra :
     IsFrobeniusLift p
       ((mapDomainRingHom A (powMonoidHom p : M →* M)).comp (mapRingHom M (frobenius p A))) := by
@@ -99,7 +111,8 @@ end FrobeniusLift
 
 section Characterization
 
-/-- Two `δ`-structures on a monoid algebra that agree on the monomials `single m a` agree. -/
+/-- Two $`\delta`-structures on a monoid algebra that agree on the monomials
+$`\operatorname{single}(m, a)` agree. -/
 theorem ext_monoidAlgebra {δ₁ δ₂ : DeltaRing p A[M]}
     (h : ∀ m a, δ₁.delta (single m a) = δ₂.delta (single m a)) : δ₁ = δ₂ := by
   refine DeltaRing.ext (funext fun x => ?_)
@@ -108,8 +121,8 @@ theorem ext_monoidAlgebra {δ₁ δ₂ : DeltaRing p A[M]}
   | add x y hx hy => rw [@delta_add p _ _ δ₁, @delta_add p _ _ δ₂, hx, hy]
   | single m a => exact h m a
 
-/-- A ring homomorphism out of a monoid algebra is a `δ`-map as soon as it commutes with `δ` on
-the monomials `single m a`. -/
+/-- A ring homomorphism out of a monoid algebra is a $`\delta`-map as soon as it commutes with
+$`\delta` on the monomials $`\operatorname{single}(m, a)`. -/
 theorem isDeltaMap_iff_forall_single [DeltaRing p A[M]] {B : Type*} [CommRing B] [DeltaRing p B]
     (f : A[M] →+* B) :
     IsDeltaMap p f ↔ ∀ m a, f (delta p (single m a)) = delta p (f (single m a)) := by
@@ -121,8 +134,10 @@ theorem isDeltaMap_iff_forall_single [DeltaRing p A[M]] {B : Type*} [CommRing B]
 
 variable [DeltaRing p A] [DeltaRing p A[M]]
 
-/-- A `δ`-structure on `A[M]` satisfies `δ (single m a) = single (m ^ p) (δ a)` exactly when the
-coefficient inclusion `A → A[M]` is a `δ`-map and `δ` vanishes on the monoid `M`. -/
+/-- A $`\delta`-structure on $`A[M]` satisfies
+$`\delta(\operatorname{single}(m, a)) = \operatorname{single}(m^p, \delta(a))` exactly when the
+coefficient inclusion $`A \to A[M]` is a $`\delta`-map and $`\delta` vanishes on the monoid
+{lean}`M`. -/
 theorem forall_delta_single_iff :
     (∀ (m : M) (a : A), delta p (single m a) = single (m ^ p) (delta p a)) ↔
       IsDeltaMap p (singleOneRingHom : A →+* A[M]) ∧ ∀ m, delta p (of A M m) = 0 := by
@@ -136,26 +151,29 @@ theorem forall_delta_single_iff :
 variable (hδ : ∀ (m : M) (a : A), delta p (single m a) = single (m ^ p) (delta p a))
 include hδ
 
-/-- The coefficient inclusion `A → A[M]` is a `δ`-map. -/
+/-- The coefficient inclusion $`A \to A[M]` is a $`\delta`-map. -/
 theorem isDeltaMap_singleOneRingHom : IsDeltaMap p (singleOneRingHom : A →+* A[M]) :=
   ((forall_delta_single_iff).mp hδ).1
 
-/-- `δ` vanishes on the image of the monoid. -/
+/-- $`\delta` vanishes on the image of the monoid. -/
 theorem delta_monoidAlgebra_of (m : M) : delta p (of A M m) = 0 :=
   ((forall_delta_single_iff).mp hδ).2 m
 
 variable [Fact p.Prime]
 
-/-- The Frobenius of `A[M]` on monomials: `φ (single m a) = single (m ^ p) (φ a)`. -/
+/-- The Frobenius of $`A[M]` on monomials:
+$`\varphi(\operatorname{single}(m, a)) = \operatorname{single}(m^p, \varphi(a))`. -/
 theorem frobenius_monoidAlgebra_single (m : M) (a : A) :
     frobenius p A[M] (single m a) = single (m ^ p) (frobenius p A a) := by
   simp [frobenius_apply, hδ, natCast_def, single_mul_single, single_add]
 
-/-- The Frobenius of `A[M]` is the `p`-th power map on the monoid: `φ (of m) = of (m ^ p)`. -/
+/-- The Frobenius of $`A[M]` is the {lean}`p`-th power map on the monoid:
+$`\varphi(\operatorname{of}(m)) = \operatorname{of}(m^p)`.
+-/
 theorem frobenius_monoidAlgebra_of (m : M) : frobenius p A[M] (of A M m) = of A M (m ^ p) := by
   simp [frobenius_monoidAlgebra_single hδ]
 
-/-- The Frobenius of `A[M]` sends `∑ aₘ m` to `∑ φ(aₘ) m ^ p`. -/
+/-- The Frobenius of $`A[M]` sends $`\sum a_m m` to $`\sum \varphi(a_m) m^p`. -/
 theorem frobenius_monoidAlgebra :
     frobenius p A[M] =
       (mapDomainRingHom A (powMonoidHom p : M →* M)).comp (mapRingHom M (frobenius p A)) :=
@@ -164,8 +182,9 @@ theorem frobenius_monoidAlgebra :
 
 end Characterization
 
-/-- If `δ`-structures on `A[M]` satisfy `δ (single m a) = single (m ^ p) (δ a)`, then they are
-equal. No hypothesis on `A` is needed. -/
+/-- If $`\delta`-structures on $`A[M]` satisfy
+$`\delta(\operatorname{single}(m, a)) = \operatorname{single}(m^p, \delta(a))`, then they are equal.
+No hypothesis on {lean}`A` is needed. -/
 theorem eq_of_forall_delta_single [DeltaRing p A] {δ₁ δ₂ : DeltaRing p A[M]}
     (h₁ : ∀ (m : M) (a : A), δ₁.delta (single m a) = single (m ^ p) (delta p a))
     (h₂ : ∀ (m : M) (a : A), δ₂.delta (single m a) = single (m ^ p) (delta p a)) : δ₁ = δ₂ :=
@@ -177,8 +196,8 @@ variable {B : Type*} [CommRing B] [DeltaRing p A] [DeltaRing p A[M]] [DeltaRing 
   (hδ : ∀ (m : M) (a : A), delta p (single m a) = single (m ^ p) (delta p a))
 include hδ
 
-/-- The ring map `A[M] → B` induced by a `δ`-map `f : A → B` and a monoid map `g : M →* B` with
-`δ (g m) = 0` for all `m` is a `δ`-map. -/
+/-- The ring map $`A[M] \to B` induced by a $`\delta`-map $`f : A \to B` and a monoid map
+{lean}`g : M →* B` with $`\delta(g(m)) = 0` for all $`m` is a $`\delta`-map. -/
 theorem isDeltaMap_liftNCRingHom {f : A →+* B} (hf : IsDeltaMap p f) {g : M →* B}
     (hg : ∀ m, delta p (g m) = 0) :
     IsDeltaMap p (liftNCRingHom f g fun _ _ => .all _ _) := by
@@ -186,14 +205,16 @@ theorem isDeltaMap_liftNCRingHom {f : A →+* B} (hf : IsDeltaMap p f) {g : M �
   rw [hδ, liftNCRingHom_single, liftNCRingHom_single, delta_mul, hg, hf.map_delta, map_pow]
   ring
 
-/-- A `δ`-map out of `A[M]` sends every element of the monoid to an element with `δ = 0`. -/
+/-- A $`\delta`-map out of $`A[M]` sends every element of the monoid to an element with
+$`\delta = 0`. -/
 theorem IsDeltaMap.delta_apply_monoidAlgebra_of {F : A[M] →+* B} (hF : IsDeltaMap p F) (m : M) :
     delta p (F (of A M m)) = 0 := by
   rw [← hF.map_delta, delta_monoidAlgebra_of hδ, map_zero]
 
 variable (p A M B) in
-/-- The universal property of the `δ`-ring `A[M]`: `δ`-maps `A[M] → B` correspond to pairs of a
-`δ`-map `A → B` and a monoid map `M →* B` landing in the elements with `δ = 0`. -/
+/-- The universal property of the $`\delta`-ring $`A[M]`: $`\delta`-maps $`A[M] \to B` correspond to
+pairs of a $`\delta`-map $`A \to B` and a monoid map {lean}`M →* B` landing in the elements with
+$`\delta = 0`. -/
 noncomputable def monoidAlgebraLiftEquiv :
     {F : A[M] →+* B // IsDeltaMap p F} ≃
       {f : A →+* B // IsDeltaMap p f} × {g : M →* B // ∀ m, delta p (g m) = 0} where
@@ -205,21 +226,21 @@ noncomputable def monoidAlgebraLiftEquiv :
     fun m => by simp [← one_def]
   right_inv fg := by ext <;> simp
 
-/-- The `δ`-map `A → B` attached to a `δ`-map `F : A[M] → B` is its restriction to the
-coefficients. -/
+/-- The $`\delta`-map $`A \to B` attached to a $`\delta`-map $`F : A[M] \to B` is its restriction to
+the coefficients. -/
 @[simp]
 theorem coe_monoidAlgebraLiftEquiv_apply_fst (F : {F : A[M] →+* B // IsDeltaMap p F}) :
     ((monoidAlgebraLiftEquiv p A M B hδ F).1 : A →+* B) = F.val.comp singleOneRingHom :=
   (rfl)
 
-/-- The monoid map `M →* B` attached to a `δ`-map `F : A[M] → B` is its restriction to the
-monoid. -/
+/-- The monoid map {lean}`M →* B` attached to a $`\delta`-map $`F : A[M] \to B` is its restriction
+to the monoid. -/
 @[simp]
 theorem coe_monoidAlgebraLiftEquiv_apply_snd (F : {F : A[M] →+* B // IsDeltaMap p F}) :
     ((monoidAlgebraLiftEquiv p A M B hδ F).2 : M →* B) = (F.val : A[M] →* B).comp (of A M) :=
   (rfl)
 
-/-- The `δ`-map attached to a pair `(f, g)` is `liftNCRingHom f g`. -/
+/-- The $`\delta`-map attached to a pair $`(f, g)` is $`\operatorname{liftNCRingHom}(f, g)`. -/
 @[simp]
 theorem coe_monoidAlgebraLiftEquiv_symm_apply
     (fg : {f : A →+* B // IsDeltaMap p f} × {g : M →* B // ∀ m, delta p (g m) = 0}) :
@@ -233,7 +254,7 @@ section Functoriality
 
 variable {B N : Type*} [CommRing B] [CommMonoid N] [DeltaRing p A] [DeltaRing p B]
 
-/-- A `δ`-map of coefficient rings induces a `δ`-map of monoid algebras. -/
+/-- A $`\delta`-map of coefficient rings induces a $`\delta`-map of monoid algebras. -/
 theorem isDeltaMap_mapRingHom [DeltaRing p A[M]] [DeltaRing p B[M]]
     (hA : ∀ (m : M) (a : A), delta p (single m a) = single (m ^ p) (delta p a))
     (hB : ∀ (m : M) (b : B), delta p (single m b) = single (m ^ p) (delta p b))
@@ -241,7 +262,7 @@ theorem isDeltaMap_mapRingHom [DeltaRing p A[M]] [DeltaRing p B[M]]
   refine (isDeltaMap_iff_forall_single _).mpr fun m a => ?_
   rw [hA, mapRingHom_single, mapRingHom_single, hB, hf.map_delta]
 
-/-- A monoid map induces a `δ`-map of monoid algebras. -/
+/-- A monoid map induces a $`\delta`-map of monoid algebras. -/
 theorem isDeltaMap_mapDomainRingHom [DeltaRing p A[M]] [DeltaRing p A[N]]
     (hM : ∀ (m : M) (a : A), delta p (single m a) = single (m ^ p) (delta p a))
     (hN : ∀ (n : N) (a : A), delta p (single n a) = single (n ^ p) (delta p a))
@@ -256,15 +277,17 @@ section Construction
 variable [Fact p.Prime] [DeltaRing p A]
 
 variable (M) in
-/-- The `δ`-structure on the monoid algebra `A[M]` of a `δ`-ring `A` on which `p` is a
-nonzerodivisor: its Frobenius sends `∑ aₘ m` to `∑ φ(aₘ) m ^ p`, and
-`δ (single m a) = single (m ^ p) (δ a)` (`delta_single_monoidAlgebra`). -/
+/-- The $`\delta`-structure on the monoid algebra $`A[M]` of a $`\delta`-ring {lean}`A` on which
+{lean}`p` is a nonzerodivisor: its Frobenius sends $`\sum a_m m` to $`\sum \varphi(a_m) m^p`, and
+$`\delta(\operatorname{single}(m, a)) = \operatorname{single}(m^p, \delta(a))`
+({forward}`delta_single_monoidAlgebra`). -/
 @[instance_reducible]
 noncomputable def monoidAlgebra (hA : IsRegular (p : A)) : DeltaRing p A[M] :=
   ofFrobeniusLift (MonoidAlgebra.isRegular_natCast_iff.mpr hA) _
     (isFrobeniusLift_monoidAlgebra p A M)
 
-/-- The `δ`-structure `monoidAlgebra M hA` satisfies `δ (single m a) = single (m ^ p) (δ a)`. -/
+/-- The $`\delta`-structure {lean}`monoidAlgebra M hA` satisfies
+$`\delta(\operatorname{single}(m, a)) = \operatorname{single}(m^p, \delta(a))`. -/
 theorem delta_single_monoidAlgebra (hA : IsRegular (p : A)) (m : M) (a : A) :
     @delta p _ _ (monoidAlgebra M hA) (single m a) = single (m ^ p) (delta p a) := by
   apply (MonoidAlgebra.isRegular_natCast_iff (M := M) |>.mpr hA).left

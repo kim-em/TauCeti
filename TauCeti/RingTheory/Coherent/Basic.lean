@@ -16,14 +16,17 @@ import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.Algebra.Module.FinitePresentation
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.LinearAlgebra.Submodule.InfSup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent modules and coherent rings
 
-An `R`-module `M` is *coherent* (`Module.IsCoherent R M`) if it is finitely generated and every
-finitely generated submodule of `M` is finitely presented. A ring `R` is *(left) coherent*
-(`TauCeti.IsCoherentRing R`) if it is coherent as a left module over itself, i.e. every finitely
-generated left ideal of `R` is finitely presented.
+An $`R`-module $`M` is _coherent_ ({forward}`Module.IsCoherent` of $`R` and $`M`) if it is finitely
+generated and every finitely generated submodule of $`M` is finitely presented. A ring $`R` is
+_(left) coherent_ ({forward}`TauCeti.IsCoherentRing` of $`R`) if it is coherent as a left module
+over itself, i.e. every finitely generated left ideal of $`R` is finitely presented.
 
 Coherence is the minimal finiteness condition under which finitely presented modules behave like
 finitely generated modules over a Noetherian ring without requiring ascending chains of arbitrary
@@ -31,54 +34,62 @@ submodules to stabilize. Over any ring, coherent modules form a full subcategory
 kernels, cokernels, images, extensions (the two-out-of-three property in short exact sequences),
 finite direct sums, and sums and intersections of coherent submodules inside a coherent ambient
 module. Over a coherent ring, a module is coherent if and only if it is finitely presented. Over a
-commutative ring, `M ⊗[R] N` and `M →ₗ[R] N` are coherent as soon as `M` is finitely presented and
-`N` is coherent (in particular whenever both `M` and `N` are coherent). Coherence is also preserved
-by localization and by quotients modulo finitely generated ideals.
+commutative ring, $`M \otimes_{R} N` and the module of $`R`-linear maps from $`M` to $`N` are
+coherent as soon as $`M` is finitely presented and $`N` is coherent (in particular whenever both
+$`M` and $`N` are coherent). Coherence is also preserved by localization and by quotients modulo
+finitely generated ideals.
 
 This algebra underpins coherent module theory over non-Noetherian rings such as polynomial rings in
-infinitely many variables (`TauCeti.RingTheory.Coherent.MvPolynomial`) and algebras topologically of
-finite presentation over non-discrete rank-one valuation rings.
+infinitely many variables ({module -checked}`TauCeti.RingTheory.Coherent.MvPolynomial`) and algebras
+topologically of finite presentation over non-discrete rank-one valuation rings.
 
 ## Main definitions
 
-* `Module.IsCoherent R M`: `M` is finitely generated and every finitely generated submodule of `M`
-  is finitely presented.
-* `TauCeti.IsCoherentRing R`: `R` is coherent as a module over itself.
+* {forward}`Module.IsCoherent` of $`R` and $`M`: $`M` is finitely generated and every finitely
+  generated submodule of $`M` is finitely presented.
+* {forward}`TauCeti.IsCoherentRing` of $`R`: $`R` is coherent as a module over itself.
 
 ## Main results
 
-* `Module.IsCoherent.toFinitePresentation`: every coherent module is finitely presented.
-* `Module.isCoherent_iff_forall_fg_ker`: `M` is coherent iff `M` is finitely generated and every
-  linear map `(Fin n → R) →ₗ[R] M` has finitely generated kernel.
-* `Submodule.isCoherent_iff_fg`: a submodule of a coherent module is coherent iff it is finitely
-  generated.
-* `Module.IsCoherent.of_exact_left`, `Module.IsCoherent.of_exact_right`,
-  `Module.IsCoherent.of_exact_middle`: the two-out-of-three property in short exact sequences.
-* `Module.IsCoherent.ker`, `Module.IsCoherent.coker`, `Module.IsCoherent.range`,
-  `Module.IsCoherent.sup`, `Module.IsCoherent.inf`, `Module.IsCoherent.prod`,
-  `Module.IsCoherent.pi`: abelian and finite-product closure properties of coherent modules.
-* `TauCeti.IsCoherentRing.isCoherent_iff_finitePresentation`: over a coherent ring, a module is
-  coherent iff it is finitely presented.
-* `Module.IsCoherent.tensorProduct`, `Module.IsCoherent.linearMap`: over a commutative ring, if `M`
-  is finitely presented and `N` is coherent, then `M ⊗[R] N` and `M →ₗ[R] N` are coherent.
-* `Module.isCoherent_iff_of_surjective`, `Ideal.Quotient.isCoherent_iff`,
-  `TauCeti.IsCoherentRing.quotient`: scalar restriction along a surjective finitely presented
-  algebra and coherence of quotients by finitely generated ideals.
-* `Module.IsCoherent.quotient_span_singleton_pow`: if `f` is a nonzerodivisor and `R ⧸ (f)` is a
-  coherent `R`-module, then so is `R ⧸ (f ^ n)` for every `n`;
-  `TauCeti.IsCoherentRing.quotient_span_singleton_pow` is the same statement for coherent rings.
-* `Module.IsCoherent.of_isLocalizedModule`, `TauCeti.IsCoherentRing.of_isLocalization`:
-  localization preserves coherent modules and coherent commutative rings.
-* `IsNoetherianRing.isCoherentRing`, `Module.isCoherent_iff_finite`: Noetherian rings are coherent,
-  and over them coherence coincides with finite generation.
+* {forward}`Module.IsCoherent.toFinitePresentation`: every coherent module is finitely presented.
+* {forward}`Module.isCoherent_iff_forall_fg_ker`: $`M` is coherent iff $`M` is finitely generated
+  and every linear map from $`\operatorname{Fin}(n) \to R` to $`M` has finitely generated kernel.
+* {forward}`Submodule.isCoherent_iff_fg`: a submodule of a coherent module is coherent iff it is
+  finitely generated.
+* {forward}`Module.IsCoherent.of_exact_left`, {forward}`Module.IsCoherent.of_exact_right`,
+  {forward}`Module.IsCoherent.of_exact_middle`: the two-out-of-three property in short exact
+  sequences.
+* {forward}`Module.IsCoherent.ker`, {forward}`Module.IsCoherent.coker`,
+  {forward}`Module.IsCoherent.range`, {forward}`Module.IsCoherent.sup`,
+  {forward}`Module.IsCoherent.inf`, {forward}`Module.IsCoherent.prod`,
+  {forward}`Module.IsCoherent.pi`: abelian and finite-product closure properties of coherent
+  modules.
+* {forward}`TauCeti.IsCoherentRing.isCoherent_iff_finitePresentation`: over a coherent ring, a
+  module is coherent iff it is finitely presented.
+* {forward}`Module.IsCoherent.tensorProduct`, {forward}`Module.IsCoherent.linearMap`: over a
+  commutative ring, if $`M` is finitely presented and $`N` is coherent, then $`M \otimes_{R} N` and
+  the module of $`R`-linear maps from $`M` to $`N` are coherent.
+* {forward}`Module.isCoherent_iff_of_surjective`, {forward}`Ideal.Quotient.isCoherent_iff`,
+  {forward}`TauCeti.IsCoherentRing.quotient`: scalar restriction along a surjective finitely
+  presented algebra and coherence of quotients by finitely generated ideals.
+* {forward}`Module.IsCoherent.quotient_span_singleton_pow`: if $`f` is a nonzerodivisor and
+  $`R / (f)` is a coherent $`R`-module, then so is $`R / (f^n)` for every $`n`;
+  {forward}`TauCeti.IsCoherentRing.quotient_span_singleton_pow` is the same statement for coherent
+  rings.
+* {forward}`Module.IsCoherent.of_isLocalizedModule`,
+  {forward}`TauCeti.IsCoherentRing.of_isLocalization`: localization preserves coherent modules and
+  coherent commutative rings.
+* {forward}`IsNoetherianRing.isCoherentRing`, {forward}`Module.isCoherent_iff_finite`: Noetherian
+  rings are coherent, and over them coherence coincides with finite generation.
 
 ## References
 
-* N. Bourbaki, *Algèbre Commutative*, Ch. I, §2, Exercise 12.
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 5.3.1–5.3.4.
-* S. Bosch and W. Lütkebohmert, *Formal and rigid geometry. I. Rigid spaces*,
+* N. Bourbaki, _Algèbre Commutative_, Ch. I, §2, Exercise 12.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 5.3.1–5.3.4.
+* S. Bosch and W. Lütkebohmert, _Formal and rigid geometry. I. Rigid spaces_,
   Math. Ann. 295 (1993), §1, p. 294.
-* [The Stacks Project, Section 10.90, Tags 05CU and 05CV](https://stacks.math.columbia.edu/tag/05CU).
+* [The Stacks Project, Section 10.90, Tags 05CU and
+  05CV](https://stacks.math.columbia.edu/tag/05CU).
 -/
 
 public section
@@ -93,8 +104,8 @@ namespace Module
 
 variable (R M : Type*) [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- An `R`-module `M` is *coherent* if it is finitely generated and every finitely generated
-submodule of `M` is finitely presented (Stacks, Definition 10.90.1, Tag 05CU). -/
+/-- An {lean}`R`-module {lean}`M` is _coherent_ if it is finitely generated and every finitely
+generated submodule of {lean}`M` is finitely presented (Stacks, Definition 10.90.1, Tag 05CU). -/
 @[stacks 05CU]
 class IsCoherent : Prop extends Module.Finite R M where
   /-- Every finitely generated submodule of a coherent module is finitely presented. -/
@@ -109,7 +120,7 @@ end Module
 
 namespace TauCeti
 
-/-- A (left) *coherent ring* is a semiring that is coherent as a left module over itself, i.e.
+/-- A (left) _coherent ring_ is a semiring that is coherent as a left module over itself, i.e.
 every finitely generated left ideal is finitely presented (Stacks, Definition 10.90.1, Tag 05CU). -/
 @[stacks 05CU]
 abbrev IsCoherentRing (R : Type*) [Semiring R] : Prop :=
@@ -147,7 +158,7 @@ instance (priority := 100) toFinitePresentation [h : Module.IsCoherent R M] :
     h.finitePresentation_of_fg Module.Finite.fg_top
   exact .of_equiv Submodule.topEquiv
 
-/-- Coherence is preserved along `R`-linear equivalences. -/
+/-- Coherence is preserved along {lean}`R`-linear equivalences. -/
 theorem of_equiv [h : Module.IsCoherent R M] (e : M ≃ₗ[R] N) : Module.IsCoherent R N := by
   have : Module.Finite R N := Module.Finite.equiv e
   refine ⟨fun K hK ↦ ?_⟩
@@ -173,14 +184,15 @@ theorem of_fg_submodule [h : Module.IsCoherent R M] {K : Submodule R M} (hK : K.
     h.finitePresentation_of_fg (hL.map K.subtype)
   exact .of_equiv (Submodule.equivMapOfInjective K.subtype K.injective_subtype L).symm
 
-/-- A module that embeds `R`-linearly into a coherent module with finitely generated range is
+/-- A module that embeds {lean}`R`-linearly into a coherent module with finitely generated range is
 coherent. -/
 theorem of_injective_of_fg_range [Module.IsCoherent R N] (f : M →ₗ[R] N)
     (hf : Function.Injective f) (hrf : (LinearMap.range f).FG) : Module.IsCoherent R M := by
   have : Module.IsCoherent R (LinearMap.range f) := of_fg_submodule hrf
   exact of_equiv (LinearEquiv.ofInjective f hf).symm
 
-/-- A finitely generated module that embeds `R`-linearly into a coherent module is coherent. -/
+/-- A finitely generated module that embeds {lean}`R`-linearly into a coherent module is coherent.
+-/
 theorem of_injective [Module.Finite R M] [Module.IsCoherent R N]
     (f : M →ₗ[R] N) (hf : Function.Injective f) : Module.IsCoherent R M :=
   of_injective_of_fg_range f hf (Submodule.fg_range f)
@@ -201,9 +213,9 @@ theorem Submodule.isCoherent_iff_fg [Module.IsCoherent R M] {K : Submodule R M} 
     Module.IsCoherent R K ↔ K.FG :=
   ⟨fun _ ↦ Module.Finite.iff_fg.mp inferInstance, Module.IsCoherent.of_fg_submodule⟩
 
-/-- A module `M` is coherent if and only if it is finitely generated and every linear map from a
-finite free module `(Fin n → R)` into `M` has finitely generated kernel
-(Bourbaki, *Algèbre Commutative*, Ch. I, §2, Exercise 12; Stacks, Lemma 10.90.2, Tag 05CU). -/
+/-- A module {lean}`M` is coherent if and only if it is finitely generated and every linear map from
+a finite free module {forward_lean}`(Fin n → R)` into {lean}`M` has finitely generated kernel
+(Bourbaki, _Algèbre Commutative_, Ch. I, §2, Exercise 12; Stacks, Lemma 10.90.2, Tag 05CU). -/
 @[stacks 05CU]
 theorem Module.isCoherent_iff_forall_fg_ker :
     Module.IsCoherent R M ↔
@@ -224,8 +236,10 @@ theorem Module.isCoherent_iff_forall_fg_ker :
 
 namespace Module.IsCoherent
 
-/-- In a left-exact sequence `0 → M →[f] N →[g] P`, if `N` and `P` are coherent, then `M` is
-coherent (Stacks, Lemma 10.90.3(1), Tag 05CU). Surjectivity of `g` is not needed. -/
+/-- In a left-exact sequence $`0 \to M \xrightarrow{f} N \xrightarrow{g} P`, if {lean}`N` and
+{lean}`P` are coherent, then {lean}`M` is coherent (Stacks, Lemma 10.90.3(1), Tag 05CU).
+Surjectivity of {lean}`g` is not needed.
+-/
 @[stacks 05CU]
 theorem of_exact_left [Module.IsCoherent R N] [Module.IsCoherent R P]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hf : Function.Injective f) (hfg : Function.Exact f g) :
@@ -234,8 +248,10 @@ theorem of_exact_left [Module.IsCoherent R N] [Module.IsCoherent R P]
   rw [← LinearMap.exact_iff.mp hfg]
   exact Module.FinitePresentation.fg_ker_of_range g
 
-/-- Variant of `Module.IsCoherent.of_exact_left` for a short exact sequence
-`0 → M →[f] N →[g] P → 0`: when `g` is surjective, `P` need only be finitely presented. -/
+/-- Variant of {name}`Module.IsCoherent.of_exact_left` for a short exact sequence
+$`0 \to M \xrightarrow{f} N \xrightarrow{g} P \to 0`: when {lean}`g` is surjective, {lean}`P` need
+only be finitely presented.
+-/
 theorem of_exact_left_of_surjective [Module.IsCoherent R N] [Module.FinitePresentation R P]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hf : Function.Injective f) (hg : Function.Surjective g)
     (hfg : Function.Exact f g) : Module.IsCoherent R M := by
@@ -243,9 +259,10 @@ theorem of_exact_left_of_surjective [Module.IsCoherent R N] [Module.FinitePresen
   rw [← LinearMap.exact_iff.mp hfg]
   exact Module.FinitePresentation.fg_ker g hg
 
-/-- In a right-exact sequence `M →[f] N →[g] P → 0`, if `M` is finitely generated (in particular
-if `M` is coherent) and `N` is coherent, then `P` is coherent
-(Stacks, Lemma 10.90.3(2), Tag 05CU). Injectivity of `f` is not needed. -/
+/-- In a right-exact sequence $`M \xrightarrow{f} N \xrightarrow{g} P \to 0`, if {lean}`M` is
+finitely generated (in particular if {lean}`M` is coherent) and {lean}`N` is coherent, then
+{lean}`P` is coherent (Stacks, Lemma 10.90.3(2), Tag 05CU). Injectivity of {lean}`f` is not needed.
+-/
 @[stacks 05CU]
 theorem of_exact_right [Module.Finite R M] [hN : Module.IsCoherent R N]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hg : Function.Surjective g) (hfg : Function.Exact f g) :
@@ -278,8 +295,8 @@ theorem of_exact_right [Module.Finite R M] [hN : Module.IsCoherent R N]
     exact Submodule.fg_range f
   exact Module.finitePresentation_of_surjective gL hgL hfg_ker
 
-/-- In a short exact sequence `0 → M →[f] N →[g] P → 0`, if `M` and `P` are coherent, then `N` is
-coherent (Stacks, Lemma 10.90.3(3), Tag 05CU). -/
+/-- In a short exact sequence $`0 \to M \xrightarrow{f} N \xrightarrow{g} P \to 0`, if {lean}`M` and
+{lean}`P` are coherent, then {lean}`N` is coherent (Stacks, Lemma 10.90.3(3), Tag 05CU). -/
 @[stacks 05CU]
 theorem of_exact_middle [hM : Module.IsCoherent R M] [hP : Module.IsCoherent R P]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hf : Function.Injective f) (hg : Function.Surjective g)
@@ -328,7 +345,7 @@ instance quotient [Module.IsCoherent R N] (K : Submodule R N) [Module.Finite R K
   of_exact_right K.subtype K.mkQ K.mkQ_surjective
     (LinearMap.exact_iff.mpr (by rw [Submodule.ker_mkQ, Submodule.range_subtype]))
 
-/-- The cokernel `N ⧸ LinearMap.range f` of a linear map from a finitely generated module (in
+/-- The cokernel {lean}`N ⧸ LinearMap.range f` of a linear map from a finitely generated module (in
 particular from a coherent module) to a coherent module is coherent
 (Stacks, Lemma 10.90.4, Tag 05CU). -/
 theorem coker [Module.Finite R M] [Module.IsCoherent R N] (f : M →ₗ[R] N) :
@@ -360,7 +377,7 @@ instance pi {ι : Type*} [Finite ι] (M : ι → Type*)
   · introv h₁ h₂
     infer_instance
 
-/-- Finite direct sums `ι →₀ M` of a coherent module are coherent. -/
+/-- Finite direct sums {lean}`ι →₀ M` of a coherent module are coherent. -/
 instance finsupp {ι : Type*} [Finite ι] [Module.IsCoherent R M] :
     Module.IsCoherent R (ι →₀ M) := by
   classical
@@ -398,8 +415,8 @@ theorem isCoherent_of_finitePresentation [IsCoherentRing R] [Module.FinitePresen
 
 end TauCeti.IsCoherentRing
 
-/-- A ring `R` is coherent if and only if every finitely presented `R`-module in the same universe
-is coherent. -/
+/-- A ring {lean}`R` is coherent if and only if every finitely presented {lean}`R`-module in the
+same universe is coherent. -/
 theorem TauCeti.isCoherentRing_iff_forall_finitePresentation.{u} {R : Type u} [Ring R] :
     TauCeti.IsCoherentRing R ↔
       ∀ (M : Type u) [AddCommGroup M] [Module R M],
@@ -459,7 +476,8 @@ instance IsNoetherianRing.isCoherentRing [IsNoetherianRing R] : TauCeti.IsCohere
 
 end Ring
 
-/-! ### Commutative ring operations: `⊗`, `Hom`, annihilators, quotients and localization -/
+/-! ### Commutative ring operations: $`\otimes`, $`\operatorname{Hom}`, annihilators, quotients and
+localization -/
 
 section CommRing
 
@@ -468,8 +486,8 @@ variable {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 namespace Module.IsCoherent
 
-/-- Over a commutative ring, if `M` is finitely presented and `N` is coherent (in particular when
-both `M` and `N` are coherent), `M ⊗[R] N` is coherent. -/
+/-- Over a commutative ring, if {lean}`M` is finitely presented and {lean}`N` is coherent (in
+particular when both {lean}`M` and {lean}`N` are coherent), $`M \otimes_{R} N` is coherent. -/
 instance tensorProduct [Module.FinitePresentation R M] [Module.IsCoherent R N] :
     Module.IsCoherent R (M ⊗[R] N) := by
   -- Tensor a finite presentation of `M` with `N` to get a presentation by finite products of `N`.
@@ -481,14 +499,14 @@ instance tensorProduct [Module.FinitePresentation R M] [Module.IsCoherent R N] :
   exact of_exact_right (g.rTensor N) (f.rTensor N) (LinearMap.rTensor_surjective N hf)
     (rTensor_exact N hgf hf)
 
-/-- Symmetrical version of `Module.IsCoherent.tensorProduct` when `M` is coherent and `N` is
-finitely presented. -/
+/-- Symmetrical version of {name}`Module.IsCoherent.tensorProduct` when {lean}`M` is coherent and
+{lean}`N` is finitely presented. -/
 theorem tensorProduct_of_left [Module.IsCoherent R M] [Module.FinitePresentation R N] :
     Module.IsCoherent R (M ⊗[R] N) :=
   .of_equiv (TensorProduct.comm R N M)
 
-/-- Over a commutative ring, if `M` is finitely presented and `N` is coherent (in particular when
-both `M` and `N` are coherent), `M →ₗ[R] N` is coherent. -/
+/-- Over a commutative ring, if {lean}`M` is finitely presented and {lean}`N` is coherent (in
+particular when both {lean}`M` and {lean}`N` are coherent), {lean}`M →ₗ[R] N` is coherent. -/
 instance linearMap [Module.FinitePresentation R M] [Module.IsCoherent R N] :
     Module.IsCoherent R (M →ₗ[R] N) := by
   -- Apply `Hom_R(-, N)` to a finite presentation of `M` to realize `M →ₗ[R] N` as a kernel.
@@ -501,14 +519,15 @@ instance linearMap [Module.FinitePresentation R M] [Module.IsCoherent R N] :
   exact of_exact_left (f.lcomp R N) (g.lcomp R N)
     (lcomp_injective_of_surjective f hf) (exact_lcomp_of_exact_of_surjective N hgf hf)
 
-/-- The `a`-torsion submodule `M[a]` of a coherent module over a commutative ring is coherent. -/
+/-- The {lean}`a`-torsion submodule $`M[a]` of a coherent module over a commutative ring is
+coherent. -/
 instance torsionBy [Module.IsCoherent R M] (a : R) :
     Module.IsCoherent R (Submodule.torsionBy R M a) := by
   rw [Submodule.torsionBy_eq_ker_lsmul]
   infer_instance
 
-/-- For a coherent module `M` and a finitely generated ideal `I`, the submodule of elements of `M`
-killed by `I` is coherent (Bosch–Lütkebohmert I, §1, Lemma 1.4(c)). -/
+/-- For a coherent module {lean}`M` and a finitely generated ideal {lean}`I`, the submodule of
+elements of {lean}`M` killed by {lean}`I` is coherent (Bosch–Lütkebohmert I, §1, Lemma 1.4(c)). -/
 theorem torsionBySet_of_fg [Module.IsCoherent R M] {I : Ideal R} (hI : I.FG) :
     Module.IsCoherent R (Submodule.torsionBySet R M I) := by
   obtain ⟨s, hs⟩ := hI
@@ -522,8 +541,9 @@ theorem torsionBySet_of_fg [Module.IsCoherent R M] {I : Ideal R} (hI : I.FG) :
 
 end Module.IsCoherent
 
-/-- Over a coherent commutative ring, the annihilator ideal `Ann_R(M)` of any finitely generated
-coherent module `M` is coherent (Bosch–Lütkebohmert I, §1, Lemma 1.4(c)). -/
+/-- Over a coherent commutative ring, the annihilator ideal $`\operatorname{Ann}_R(M)` of any
+finitely generated coherent module {lean}`M` is coherent (Bosch–Lütkebohmert I, §1, Lemma 1.4(c)).
+-/
 theorem TauCeti.IsCoherentRing.annihilator [TauCeti.IsCoherentRing R] [Module.IsCoherent R M] :
     Module.IsCoherent R ↥(Module.annihilator R M) := by
   obtain ⟨s, hs⟩ := ‹Module.IsCoherent R M›.toFinite
@@ -539,9 +559,9 @@ section SurjectiveAlgebra
 
 variable {P : Type*} [AddCommGroup P] [Module R P] [Module S P] [IsScalarTower R S P]
 
-/-- Along a surjective `R`-algebra `S` that is finitely presented as an `R`-module, an `S`-module
-`P` is coherent over `S` if and only if it is coherent over `R`
-(Stacks, Lemma 10.90.6, Tag 05CU). -/
+/-- Along a surjective {lean}`R`-algebra {lean}`S` that is finitely presented as an
+{lean}`R`-module, an {lean}`S`-module {lean}`P` is coherent over {lean}`S` if and only if it is
+coherent over {lean}`R` (Stacks, Lemma 10.90.6, Tag 05CU). -/
 @[stacks 05CU]
 theorem Module.isCoherent_iff_of_surjective
     (hsurj : Function.Surjective (algebraMap R S)) [Module.FinitePresentation R S] :
@@ -574,8 +594,9 @@ theorem Module.isCoherent_iff_of_surjective
 
 end SurjectiveAlgebra
 
-/-- For a finitely generated ideal `I` of `R`, an `(R ⧸ I)`-module `P` is coherent over `R ⧸ I` if
-and only if it is coherent over `R` (Stacks, Lemma 10.90.6, Tag 05CU). -/
+/-- For a finitely generated ideal {lean}`I` of {lean}`R`, an $`(R / I)`-module {lean}`P` is
+coherent over $`R / I` if and only if it is coherent over {lean}`R` (Stacks, Lemma 10.90.6, Tag
+05CU). -/
 @[stacks 05CU]
 theorem Ideal.Quotient.isCoherent_iff {I : Ideal R} (hI : I.FG)
     {P : Type*} [AddCommGroup P] [Module R P] [Module (R ⧸ I) P] [IsScalarTower R (R ⧸ I) P] :
@@ -592,8 +613,9 @@ theorem TauCeti.IsCoherentRing.quotient [TauCeti.IsCoherentRing R] {I : Ideal R}
     TauCeti.IsCoherentRing.isCoherent_iff_finitePresentation]
   exact Module.FinitePresentation.quotient hI
 
-/-- If `f` is a nonzerodivisor of `R` and `R ⧸ (f)` is a coherent `R`-module, then `R ⧸ (f ^ n)` is
-a coherent `R`-module for every `n`: it is an iterated extension of copies of `R ⧸ (f)`. -/
+/-- If {lean}`f` is a nonzerodivisor of {lean}`R` and $`R / (f)` is a coherent {lean}`R`-module,
+then $`R / (f^n)` is a coherent {lean}`R`-module for every {lean}`n`: it is an iterated extension of
+copies of $`R / (f)`. -/
 theorem Module.IsCoherent.quotient_span_singleton_pow {f : R} (hf : f ∈ nonZeroDivisors R)
     [Module.IsCoherent R (R ⧸ Ideal.span {f})] (n : ℕ) :
     Module.IsCoherent R (R ⧸ Ideal.span {f ^ n}) := by
@@ -637,8 +659,8 @@ theorem Module.IsCoherent.quotient_span_singleton_pow {f : R} (hf : f ∈ nonZer
           Submodule.Quotient.mk_eq_zero]
         exact Ideal.mul_mem_right x _ (Ideal.mem_span_singleton_self f)
 
-/-- If `f` is a nonzerodivisor of `R` and `R ⧸ (f)` is a coherent ring, then so is `R ⧸ (f ^ n)`
-for every `n`. -/
+/-- If {lean}`f` is a nonzerodivisor of {lean}`R` and $`R / (f)` is a coherent ring, then so is
+$`R / (f^n)` for every {lean}`n`. -/
 theorem TauCeti.IsCoherentRing.quotient_span_singleton_pow {f : R}
     (hf : f ∈ nonZeroDivisors R) [TauCeti.IsCoherentRing (R ⧸ Ideal.span {f})] (n : ℕ) :
     TauCeti.IsCoherentRing (R ⧸ Ideal.span {f ^ n}) := by

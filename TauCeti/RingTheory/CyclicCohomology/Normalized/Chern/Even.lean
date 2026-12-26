@@ -10,26 +10,28 @@ public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Even periodic Chern chains
 
-For an idempotent `e` in a unital algebra over a characteristic-zero field, the even
+For an idempotent $`e` in a unital algebra over a characteristic-zero field, the even
 periodic Chern chain has components
 
-* `ch₀(e) = e`,
-* `ch₂ₖ(e) = (-1)^k (2k)! / k! (e - 1/2) ⊗ e ⊗ ⋯ ⊗ e` for `k > 0`.
+* $`ch_0(e) = e`,
+* $`ch_{2k}(e) = (-1)^k (2k)! / k! (e - 1/2) \otimes e \otimes \cdots \otimes e` for $`k > 0`.
 
 These are normalized Hochschild chains. The components satisfy
-`b ch₂ₖ₊₂(e) + B ch₂ₖ(e) = 0`, including the exceptional degree-zero component.
+$`b ch_{2k+2}(e) + B ch_{2k}(e) = 0`, including the exceptional degree-zero component.
 Thus they form a cycle in the product totalization of chains; no finite-support claim
 is made for this infinite family. Component evaluations against normalized cochains are
 provided here; the totalization and descent to K-theory are not constructed in this file.
-The subtraction of `1/2` and the factorial coefficient are both essential for closedness.
+The subtraction of $`1/2` and the factorial coefficient are both essential for closedness.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §8.3.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §8.3.
 -/
 
 public section
@@ -43,7 +45,7 @@ section Chern
 
 variable (R A : Type*) [Field R] [NonAssocRing A] [Module R A]
 
-/-- The coefficient `(-1)^k (2k)! / k!` in the even Chern chain. -/
+/-- The coefficient $`(-1)^k (2k)! / k!` in the even Chern chain. -/
 def evenChernCoeff (k : ℕ) : R :=
   (-1 : R) ^ k * (Nat.factorial (2 * k) : R) / (Nat.factorial k : R)
 
@@ -70,7 +72,7 @@ theorem evenChernCoeff_succ [CharZero R] (k : ℕ) :
   field_simp
   ring
 
-/-- The centered idempotent word of degree `n`. The initial entry is `e - 1/2`. -/
+/-- The centered idempotent word of degree {lean}`n`. The initial entry is $`e - 1/2`. -/
 def centeredWord (e : A) (n : ℕ) : normalizedHochschildChains R A n :=
   tensor R A n (Fin.cons (e - (2 : R)⁻¹ • 1) (fun _ ↦ e))
 
@@ -102,12 +104,12 @@ theorem B_centeredWord (e : A) (k : ℕ) :
   rw [centeredWord_eq, map_sub, map_smul, B_tensor_const R A (even_two_mul k),
     B_tensor_eq_zero_of_eq_one R A _ 0 (Fin.cons_zero _ _), smul_zero, sub_zero]
 
-/-- The degree-`2k` component of the even periodic Chern chain. Degree zero is not centered. -/
+/-- The degree-$`2k` component of the even periodic Chern chain. Degree zero is not centered. -/
 def evenChernChain (e : A) : (k : ℕ) → normalizedHochschildChains R A (2 * k)
   | 0 => tensor R A 0 (fun _ ↦ e)
   | k + 1 => evenChernCoeff R (k + 1) • centeredWord R A e (2 * (k + 1))
 
-/-- The degree-zero Chern chain is the one-factor tensor `e`. -/
+/-- The degree-zero Chern chain is the one-factor tensor {lean}`e`. -/
 @[simp]
 theorem evenChernChain_zero (e : A) :
     evenChernChain R A e 0 = tensor R A 0 (fun _ ↦ e) := (rfl)
@@ -117,8 +119,8 @@ theorem evenChernChain_succ (e : A) (k : ℕ) :
     evenChernChain R A e (k + 1) =
       evenChernCoeff R (k + 1) • centeredWord R A e (2 * (k + 1)) := (rfl)
 
-/-- **The even periodic Chern chain is closed under `b + B`.** The displayed identity is
-in degree `2k + 1` and includes the exceptional degree-zero component. -/
+/-- *The even periodic Chern chain is closed under $`b + B`.* The displayed identity is
+in degree $`2k + 1` and includes the exceptional degree-zero component. -/
 theorem b_evenChernChain_add_B_evenChernChain
     [IsScalarTower R A A] [SMulCommClass R A A] [CharZero R] {e : A}
     (he : IsIdempotentElem e) (k : ℕ) :

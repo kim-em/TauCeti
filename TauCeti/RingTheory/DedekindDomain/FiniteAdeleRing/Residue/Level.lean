@@ -11,24 +11,27 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Divisibility
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FiniteIndexIdeal
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squarefree congruences on integral finite adeles
 
 Reduction of an integral adele at a place has kernel the completion of the corresponding prime
 ideal. Thus congruence modulo a squarefree product of primes can be tested in the individual
-residue fields, and congruence modulo any ideal `N` depends only on the components at the places
-dividing `N`. In particular an integral adele lies in the completion of the prime ideal of a
-place exactly when its component there has valuation at most `exp (-1)`.
+residue fields, and congruence modulo any ideal $`N` depends only on the components at the places
+dividing $`N`. In particular an integral adele lies in the completion of the prime ideal of a
+place exactly when its component there has valuation at most $`\exp (-1)`.
 
-On everywhere-integral finite ideles, reduction at `v` is `1` exactly on the components congruent
-to `1` modulo the maximal ideal, so its kernel is open and every character of the residue units,
+On everywhere-integral finite ideles, reduction at $`v` is $`1` exactly on the components congruent
+to $`1` modulo the maximal ideal, so its kernel is open and every character of the residue units,
 read through it, is continuous.
 
-For a place `v` dividing a nonzero ideal `𝔪`, reducing the class of `x ∈ Ô` in `R ⧸ 𝔪 ≃ Ô ⧸ 𝔪Ô`
-at `v` gives the residue of the component `x_v`. Both facts use that the component at `v` of the
-diagonal image of `r ∈ R` is the image of `r` in `𝒪_v`
-(`IsDedekindDomain.FiniteAdeleRing.integralProj_algebraMap`).
+For a place $`v` dividing a nonzero ideal $`\mathfrak{m}`, reducing the class of $`x \in \hat{O}` in
+$`R / \mathfrak{m} \simeq \hat{O} / \mathfrak{m}\hat{O}` at $`v` gives the residue of the component
+$`x_v`. Both facts use that the component at $`v` of the diagonal image of $`r \in R` is the image
+of $`r` in $`\mathcal{O}_v` ({forward}`IsDedekindDomain.FiniteAdeleRing.integralProj_algebraMap`).
 -/
 
 public section
@@ -38,7 +41,8 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-/-- The component at `v` of the diagonal image of `r ∈ R` in `Ô` is the image of `r` in `𝒪_v`. -/
+/-- The component at {lean}`v` of the diagonal image of $`r \in R` in {forward_lean}`Ô` is the image
+of {lean}`r` in $`\mathcal{O}_v`. -/
 @[simp]
 theorem integralProj_algebraMap (v : HeightOneSpectrum R) (r : R) :
     integralProj K v (algebraMap R (integralAdeles R K) r) =
@@ -76,8 +80,8 @@ theorem residue_integralProj_eq_zero_iff (v : HeightOneSpectrum R) (x : integral
         (by simpa only [map_zero] using he)
   simpa using add_mem hr (algebraMap_mem_completedIdeal (K := K) hr')
 
-/-- For a unit of the integral adeles, congruence to `1` modulo the completed prime `v`
-is equivalent to reduction of its finite idele to `1` at `v`. -/
+/-- For a unit of the integral adeles, congruence to $`1` modulo the completed prime {lean}`v`
+is equivalent to reduction of its finite idele to $`1` at {lean}`v`. -/
 theorem sub_one_mem_completedIdeal_iff_integralUnitsReduction_eq_one
     (v : HeightOneSpectrum R) (a : (integralAdeles R K)ˣ) (z : integralUnits R K)
     (hz : Units.map (integralAdeles R K).val.toRingHom a = z.val) :
@@ -86,8 +90,8 @@ theorem sub_one_mem_completedIdeal_iff_integralUnitsReduction_eq_one
   rw [← v.residue_integralProj_eq_zero_iff, map_sub, map_sub, map_one, map_one,
     sub_eq_zero, v.residue_integralProj_units a z hz, Units.ext_iff, Units.val_one]
 
-/-- An everywhere-integral finite idele reduces to `1` at `v` exactly when its component at `v`
-is congruent to `1` modulo the maximal ideal of `𝒪_v`. -/
+/-- An everywhere-integral finite idele reduces to $`1` at {lean}`v` exactly when its component at
+{lean}`v` is congruent to $`1` modulo the maximal ideal of $`\mathcal{O}_v`. -/
 theorem integralUnitsReduction_eq_one_iff (v : HeightOneSpectrum R) (x : integralUnits R K) :
     v.integralUnitsReduction x = 1 ↔
       Valued.v ((unitsProj K v x : v.adicCompletion K) - 1) ≤ WithZero.exp (-1) := by
@@ -100,7 +104,7 @@ theorem integralUnitsReduction_eq_one_iff (v : HeightOneSpectrum R) (x : integra
   rw [← pow_one (IsLocalRing.maximalIdeal _), v.mem_maximalIdeal_pow_iff]
   simp
 
-/-- The everywhere-integral finite ideles reducing to `1` at `v` form an open subgroup. -/
+/-- The everywhere-integral finite ideles reducing to $`1` at {lean}`v` form an open subgroup. -/
 theorem isOpen_ker_integralUnitsReduction (v : HeightOneSpectrum R) :
     IsOpen ((v.integralUnitsReduction (K := K)).ker : Set (integralUnits R K)) := by
   have h : ((v.integralUnitsReduction (K := K)).ker : Set (integralUnits R K)) =
@@ -114,8 +118,8 @@ theorem isOpen_ker_integralUnitsReduction (v : HeightOneSpectrum R) :
     ((Units.continuous_val.comp ((continuous_unitsProj v).comp continuous_subtypeVal)).sub
       continuous_const)
 
-/-- A homomorphism out of the residue units at `v`, read on the everywhere-integral finite
-ideles through reduction at `v`, is continuous for every topology on its target. -/
+/-- A homomorphism out of the residue units at {lean}`v`, read on the everywhere-integral finite
+ideles through reduction at {lean}`v`, is continuous for every topology on its target. -/
 theorem continuous_comp_integralUnitsReduction {M : Type*} [MulOneClass M] [TopologicalSpace M]
     (v : HeightOneSpectrum R)
     (φ : (IsLocalRing.ResidueField (v.adicCompletionIntegers K))ˣ →* M) :
@@ -124,8 +128,9 @@ theorem continuous_comp_integralUnitsReduction {M : Type*} [MulOneClass M] [Topo
     Subgroup.isOpen_mono (fun _ hx ↦ by simp [MonoidHom.mem_ker.mp hx])
       (isOpen_ker_integralUnitsReduction v)
 
-/-- For a place `v` dividing a nonzero ideal `𝔪`, the residue at `v` of the class in `R ⧸ 𝔪` of
-`x ∈ Ô`, read through `R ⧸ 𝔪 ≃ Ô ⧸ 𝔪Ô`, is the residue of the component `x_v`. -/
+/-- For a place {lean}`v` dividing a nonzero ideal {lean}`𝔪`, the residue at {lean}`v` of the class
+in $`R / \mathfrak{m}` of $`x \in \hat{O}`, read through
+$`R / \mathfrak{m} \simeq \hat{O} / \mathfrak{m}\hat{O}`, is the residue of the component $`x_v`. -/
 @[simp]
 theorem quotientResidue_quotientEquivQuotientCompletedIdeal_symm_mk (v : HeightOneSpectrum R)
     {𝔪 : Ideal R} (h𝔪 : 𝔪 ≠ ⊥) (h : 𝔪 ≤ v.asIdeal) (x : integralAdeles R K) :
@@ -157,8 +162,8 @@ theorem mem_completedIdeal_prod_asIdeal_iff {R K : Type*} [CommRing R] [IsDedeki
   rw [completedIdeal_prod_eq_iInf K (fun v _ w _ hvw ↦ v.isCoprime_of_ne w hvw)]
   simp only [Submodule.mem_iInf, HeightOneSpectrum.residue_integralProj_eq_zero_iff]
 
-/-- An integral finite adele lies in the completion `wÔ` of the prime `w` exactly when its
-`w`-component has valuation at most `exp (-1)`. -/
+/-- An integral finite adele lies in the completion $`w\hat{O}` of the prime {lean}`w` exactly when
+its {lean}`w`-component has valuation at most $`\exp (-1)`. -/
 theorem mem_completedIdeal_iff_valued_le {R K : Type*} [CommRing R] [IsDedekindDomain R]
     [Field K] [Algebra R K] [IsFractionRing R K] {w : HeightOneSpectrum R}
     {y : integralAdeles R K} :
@@ -168,8 +173,8 @@ theorem mem_completedIdeal_iff_valued_le {R K : Type*} [CommRing R] [IsDedekindD
     ← pow_one (IsLocalRing.maximalIdeal _), HeightOneSpectrum.mem_maximalIdeal_pow_iff,
     coe_integralProj_apply, Nat.cast_one]
 
-/-- An integral adele whose components vanish at every place dividing the ideal `N` lies in the
-completion `NÔ` of `N`. -/
+/-- An integral adele whose components vanish at every place dividing the ideal {lean}`N` lies in
+the completion $`N\hat{O}` of {lean}`N`. -/
 theorem mem_completedIdeal_of_forall_integralProj_eq_zero {R K : Type*} [CommRing R]
     [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K] {N : Ideal R}
     {x : integralAdeles R K}

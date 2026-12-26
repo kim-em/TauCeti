@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
 import Mathlib.Algebra.Divisibility.Prod
 
+set_option doc.verso true
+
 /-!
 # Divisibility in the integral finite adeles
 

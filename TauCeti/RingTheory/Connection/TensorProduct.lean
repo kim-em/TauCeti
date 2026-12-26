@@ -8,55 +8,63 @@ module
 public import TauCeti.RingTheory.Connection.DeRham
 
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of module connections
 
-Let `d : A → Ω` be a derivation and let `∇` and `∇'` be connections on `A`-modules `M` and `N`.
-The tensor product `M ⊗[A] N` carries the connection
+Let $`d : A \to \Omega` be a derivation and let $`\nabla` and $`\nabla'` be connections on
+$`A`-modules $`M` and $`N`. The tensor product $`M \otimes_{A} N` carries the connection
 
-`∇ (m ⊗ n) = ∇m ⊗ n + m ⊗ ∇'n`
+$`\nabla (m \otimes n) = \nabla m \otimes n + m \otimes \nabla'n`
 
-(`TauCeti.ModuleConnection.tensor`). It is well defined because both `(a • m) ⊗ n` and
-`m ⊗ (a • n)` are sent to `a • ∇(m ⊗ n) + (m ⊗ n) ⊗ d a`.
+({forward}`TauCeti.ModuleConnection.tensor`). It is well defined because both
+$`(a \cdot m) \otimes n` and $`m \otimes (a \cdot n)` are sent to
+$`a \cdot \nabla(m \otimes n) + (m \otimes n) \otimes d a`.
 
-Given an exterior derivative `D` on `⋀Ω` extending `d`, the curvature of the tensor product is
-`K (m ⊗ n) = K m ⊗ n + m ⊗ K' n` (`TauCeti.ModuleConnection.curvature_tensor_tmul`): the two mixed
-terms, `∇m ∧ ∇'n` taken in either order, cancel because one-forms anticommute. In particular the
-tensor product of integrable connections is integrable
-(`TauCeti.ModuleConnection.IsIntegrable.tensor`), so the de Rham complex of `M ⊗ N` is defined
-whenever those of `M` and `N` are.
+Given an exterior derivative $`D` on $`\bigwedge \Omega` extending $`d`, the curvature of the tensor
+product is $`K (m \otimes n) = K m \otimes n + m \otimes K' n`
+({forward}`TauCeti.ModuleConnection.curvature_tensor_tmul`): the two mixed terms,
+$`\nabla m \land \nabla'n` taken in either order, cancel because one-forms anticommute. In
+particular the tensor product of integrable connections is integrable
+({forward}`TauCeti.ModuleConnection.IsIntegrable.tensor`), so the de Rham complex of $`M \otimes N`
+is defined whenever those of $`M` and $`N` are.
 
-The construction is functorial for horizontal maps (`TauCeti.ModuleConnection.IsHorizontal.map`),
-and the symmetry, associativity and unit isomorphisms of the tensor product are horizontal, the
-unit being `A` with the connection `d`. These are the structure maps of the symmetric monoidal
-structure on modules with connection.
+The construction is functorial for horizontal maps
+({forward}`TauCeti.ModuleConnection.IsHorizontal.map`), and the symmetry, associativity and unit
+isomorphisms of the tensor product are horizontal, the unit being $`A` with the connection $`d`.
+These are the structure maps of the symmetric monoidal structure on modules with connection.
 
 ## Main definitions
 
-* `TauCeti.ModuleConnection.tensor c c'`: the tensor product connection on `M ⊗[A] N`.
+* {forward}`TauCeti.ModuleConnection.tensor` $`c` $`c'`: the tensor product connection on
+  $`M \otimes_{A} N`.
 
 ## Main results
 
-* `TauCeti.ModuleConnection.eq_tensor_iff`: `tensor` is characterized by its values on pure
-  tensors, and `TauCeti.ModuleConnection.isHorizontal_iff_tmul` tests horizontality of a map out
-  of `M ⊗[A] N` on pure tensors; `TauCeti.ModuleConnection.isIntegrable_iff_tmul` does the same
-  for integrability.
-* `TauCeti.ModuleConnection.curvature_tensor_tmul`: the curvature of the tensor product is
-  `K ⊗ 1 + 1 ⊗ K'`.
-* `TauCeti.ModuleConnection.IsIntegrable.tensor`: the tensor product of integrable connections is
-  integrable.
-* `TauCeti.ModuleConnection.IsHorizontal.map`: tensor products of horizontal maps are horizontal.
-* `TauCeti.ModuleConnection.isHorizontal_tensor_comm`,
-  `TauCeti.ModuleConnection.isHorizontal_tensor_assoc`,
-  `TauCeti.ModuleConnection.isHorizontal_tensor_lid`,
-  `TauCeti.ModuleConnection.isHorizontal_tensor_rid`: the canonical isomorphisms of the tensor
-  product are horizontal.
+* {forward}`TauCeti.ModuleConnection.eq_tensor_iff`: {forward}`TauCeti.ModuleConnection.tensor` is
+  characterized by its values on pure tensors, and
+  {forward}`TauCeti.ModuleConnection.isHorizontal_iff_tmul` tests horizontality of a map out of
+  $`M \otimes_{A} N` on pure tensors; {forward}`TauCeti.ModuleConnection.isIntegrable_iff_tmul` does
+  the same for integrability.
+* {forward}`TauCeti.ModuleConnection.curvature_tensor_tmul`: the curvature of the tensor product is
+  $`K \otimes 1 + 1 \otimes K'`.
+* {forward}`TauCeti.ModuleConnection.IsIntegrable.tensor`: the tensor product of integrable
+  connections is integrable.
+* {forward}`TauCeti.ModuleConnection.IsHorizontal.map`: tensor products of horizontal maps are
+  horizontal.
+* {forward}`TauCeti.ModuleConnection.isHorizontal_tensor_comm`,
+  {forward}`TauCeti.ModuleConnection.isHorizontal_tensor_assoc`,
+  {forward}`TauCeti.ModuleConnection.isHorizontal_tensor_lid`,
+  {forward}`TauCeti.ModuleConnection.isHorizontal_tensor_rid`: the canonical isomorphisms of the
+  tensor product are horizontal.
 
 ## References
 
-* N. M. Katz, *Nilpotent connections and the monodromy theorem*, Publ. Math. IHÉS 39 (1970),
-  §1.1. <https://www.numdam.org/item/PMIHES_1970__39__175_0/>
+* N. M. Katz, _Nilpotent connections and the monodromy theorem_, Publ. Math. IHÉS 39 (1970),
+  §1.1. {url}`https://www.numdam.org/item/PMIHES_1970__39__175_0/`
 -/
 
 public section
@@ -72,7 +80,8 @@ variable {R A Ω : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
   {M N P M' N' : Type*} [AddCommMonoid M] [Module A M] [AddCommMonoid N] [Module A N]
   [AddCommMonoid P] [Module A P] [AddCommMonoid M'] [Module A M'] [AddCommMonoid N'] [Module A N']
 
-/-- The value `∇m ⊗ n + m ⊗ ∇'n` of the tensor product connection on `m ⊗ n`. -/
+/-- The value $`\nabla m \otimes n + m \otimes \nabla'n` of the tensor product connection on
+$`m \otimes n`. -/
 private def tensorPair (c : ModuleConnection d M) (c' : ModuleConnection d N) :
     M →+ N →+ (M ⊗[A] N) ⊗[A] Ω where
   toFun m :=
@@ -97,16 +106,18 @@ private theorem tensorPair_apply (c : ModuleConnection d M) (c' : ModuleConnecti
         (TensorProduct.mk A M N m).rTensor Ω (c' n) :=
   (rfl)
 
-/-- `tensorPair` is balanced over `A`: both sides differ from `a • (∇m ⊗ n + m ⊗ ∇'n)` by
-`(m ⊗ n) ⊗ d a`. -/
+/-- {name}`tensorPair` is balanced over {lean}`A`: both sides differ from
+$`a \cdot (\nabla m \otimes n + m \otimes \nabla'n)` by $`(m \otimes n) \otimes d a`. -/
 private theorem tensorPair_smul (c : ModuleConnection d M) (c' : ModuleConnection d N) (a : A)
     (m : M) (n : N) : tensorPair c c' (a • m) n = tensorPair c c' m (a • n) := by
   simp only [tensorPair_apply, leibniz, map_add, LinearMap.map_smul, LinearMap.rTensor_smul,
     LinearMap.smul_apply, LinearMap.rTensor_tmul, LinearMap.flip_apply, TensorProduct.mk_apply]
   abel
 
-/-- The *tensor product* of connections `∇` on `M` and `∇'` on `N`, the connection on
-`M ⊗[A] N` with `∇ (m ⊗ n) = ∇m ⊗ n + m ⊗ ∇'n` (`TauCeti.ModuleConnection.tensor_tmul`). -/
+/-- The _tensor product_ of connections $`\nabla` on {lean}`M` and $`\nabla'` on {lean}`N`, the
+connection on $`M \otimes_{A} N` with
+$`\nabla (m \otimes n) = \nabla m \otimes n + m \otimes \nabla'n`
+({forward}`TauCeti.ModuleConnection.tensor_tmul`). -/
 def tensor (c : ModuleConnection d M) (c' : ModuleConnection d N) :
     ModuleConnection d (M ⊗[A] N) where
   toAddMonoidHom := liftAddHom (tensorPair c c') (tensorPair_smul c c')
@@ -121,7 +132,8 @@ def tensor (c : ModuleConnection d M) (c' : ModuleConnection d N) :
       simp only [smul_add, map_add, hx, hy, add_tmul]
       abel
 
-/-- The tensor product connection on `m ⊗ n` is `∇m ⊗ n + m ⊗ ∇'n`. -/
+/-- The tensor product connection on $`m \otimes n` is $`\nabla m \otimes n + m \otimes \nabla'n`.
+-/
 @[simp]
 theorem tensor_tmul (c : ModuleConnection d M) (c' : ModuleConnection d N) (m : M) (n : N) :
     c.tensor c' (m ⊗ₜ n) =
@@ -129,7 +141,7 @@ theorem tensor_tmul (c : ModuleConnection d M) (c' : ModuleConnection d N) (m : 
         (TensorProduct.mk A M N m).rTensor Ω (c' n) :=
   (liftAddHom_tmul _ (tensorPair_smul c c') m n).trans (tensorPair_apply c c' m n)
 
-/-- Two connections on `M ⊗[A] N` agree if they agree on pure tensors. -/
+/-- Two connections on $`M \otimes_{A} N` agree if they agree on pure tensors. -/
 theorem ext_tmul {c₁ c₂ : ModuleConnection d (M ⊗[A] N)}
     (h : ∀ (m : M) (n : N), c₁ (m ⊗ₜ n) = c₂ (m ⊗ₜ n)) : c₁ = c₂ := by
   ext z
@@ -146,7 +158,7 @@ theorem eq_tensor_iff (c : ModuleConnection d M) (c' : ModuleConnection d N)
   refine ⟨fun h m n ↦ h ▸ tensor_tmul c c' m n, fun h ↦ ext_tmul fun m n ↦ ?_⟩
   rw [h, tensor_tmul]
 
-/-- Horizontality of a map out of `M ⊗[A] N` can be tested on pure tensors. -/
+/-- Horizontality of a map out of $`M \otimes_{A} N` can be tested on pure tensors. -/
 theorem isHorizontal_iff_tmul (c₁ : ModuleConnection d (M ⊗[A] N)) (c₂ : ModuleConnection d P)
     (f : M ⊗[A] N →ₗ[A] P) :
     c₁.IsHorizontal c₂ f ↔ ∀ (m : M) (n : N), c₂ (f (m ⊗ₜ n)) = f.rTensor Ω (c₁ (m ⊗ₜ n)) := by
@@ -158,7 +170,7 @@ theorem isHorizontal_iff_tmul (c₁ : ModuleConnection d (M ⊗[A] N)) (c₂ : M
 
 /-! ### Horizontal maps -/
 
-/-- **Functoriality of the tensor product connection**: the tensor product of horizontal maps is
+/-- *Functoriality of the tensor product connection*: the tensor product of horizontal maps is
 horizontal. -/
 theorem IsHorizontal.map {c₁ : ModuleConnection d M} {c₁' : ModuleConnection d M'}
     {c₂ : ModuleConnection d N} {c₂' : ModuleConnection d N'} {f : M →ₗ[A] M'} {g : N →ₗ[A] N'}
@@ -173,7 +185,8 @@ theorem IsHorizontal.map {c₁ : ModuleConnection d M} {c₁' : ModuleConnection
     (isHorizontal_iff _ _ _).mp hg n, map_add]
   simp only [← LinearMap.rTensor_comp_apply, h₁, h₂]
 
-/-- The symmetry `M ⊗ N ≃ N ⊗ M` is horizontal for the tensor product connections. -/
+/-- The symmetry $`M \otimes N \simeq N \otimes M` is horizontal for the tensor product connections.
+-/
 theorem isHorizontal_tensor_comm (c : ModuleConnection d M) (c' : ModuleConnection d N) :
     (c.tensor c').IsHorizontal (c'.tensor c) (TensorProduct.comm A M N).toLinearMap := by
   refine (isHorizontal_iff_tmul _ _ _).2 fun m n ↦ ?_
@@ -185,8 +198,8 @@ theorem isHorizontal_tensor_comm (c : ModuleConnection d M) (c' : ModuleConnecti
   simp only [← LinearMap.rTensor_comp_apply, h₁, h₂]
   rw [add_comm]
 
-/-- The associativity `(M ⊗ N) ⊗ P ≃ M ⊗ (N ⊗ P)` is horizontal for the tensor product
-connections. -/
+/-- The associativity $`(M \otimes N) \otimes P \simeq M \otimes (N \otimes P)` is horizontal for
+the tensor product connections. -/
 theorem isHorizontal_tensor_assoc (c : ModuleConnection d M) (c' : ModuleConnection d N)
     (c'' : ModuleConnection d P) :
     ((c.tensor c').tensor c'').IsHorizontal (c.tensor (c'.tensor c''))
@@ -208,7 +221,8 @@ theorem isHorizontal_tensor_assoc (c : ModuleConnection d M) (c' : ModuleConnect
     simp only [map_add, ← LinearMap.rTensor_comp_apply, h₁, h₂, h₃, add_assoc]
   | add x y hx hy => simp only [add_tmul, map_add, hx, hy]
 
-/-- The left unit `A ⊗ M ≃ M` is horizontal, `A` carrying the connection `d`. -/
+/-- The left unit $`A \otimes M \simeq M` is horizontal, {lean}`A` carrying the connection
+{lean}`d`. -/
 theorem isHorizontal_tensor_lid (c : ModuleConnection d M) :
     (d.moduleConnection.tensor c).IsHorizontal c (TensorProduct.lid A M).toLinearMap := by
   refine (isHorizontal_iff_tmul _ _ _).2 fun a m ↦ ?_
@@ -218,7 +232,8 @@ theorem isHorizontal_tensor_lid (c : ModuleConnection d M) :
   simp only [← LinearMap.rTensor_comp_apply, h]
   simp [add_comm]
 
-/-- The right unit `M ⊗ A ≃ M` is horizontal, `A` carrying the connection `d`. -/
+/-- The right unit $`M \otimes A \simeq M` is horizontal, {lean}`A` carrying the connection
+{lean}`d`. -/
 theorem isHorizontal_tensor_rid (c : ModuleConnection d M) :
     (c.tensor d.moduleConnection).IsHorizontal c (TensorProduct.rid A M).toLinearMap := by
   refine (isHorizontal_iff_tmul _ _ _).2 fun m a ↦ ?_
@@ -240,8 +255,9 @@ variable {R A Ω : Type*} [CommRing R] [CommRing A] [Algebra R A]
   {M N : Type*} [AddCommGroup M] [Module A M] [Module R M] [IsScalarTower R A M]
   [AddCommGroup N] [Module A N] [Module R N] [IsScalarTower R A N]
 
-/-- The product `ω ∧ η` of an `M`-valued and an `N`-valued one-form, an `M ⊗ N`-valued two-form:
-on pure tensors, `(m ⊗ ω, n ⊗ η) ↦ (m ⊗ n) ⊗ (ω ∧ η)`. -/
+/-- The product $`\omega \land \eta` of an {lean}`M`-valued and an {lean}`N`-valued one-form, an
+$`M \otimes N`-valued two-form: on pure tensors,
+$`(m \otimes \omega, n \otimes \eta) \mapsto (m \otimes n) \otimes (\omega \land \eta)`. -/
 private def wedge (x : M ⊗[A] Ω) (y : N ⊗[A] Ω) : (M ⊗[A] N) ⊗[A] ExteriorAlgebra A Ω :=
   ((LinearMap.mul' A (ExteriorAlgebra A Ω)).comp
       (TensorProduct.map (ExteriorAlgebra.ι A) (ExteriorAlgebra.ι A))).lTensor (M ⊗[A] N)
@@ -252,8 +268,10 @@ private theorem wedge_tmul (m : M) (ω : Ω) (n : N) (η : Ω) :
       (m ⊗ₜ n) ⊗ₜ (ExteriorAlgebra.ι A ω * ExteriorAlgebra.ι A η) := by
   simp [wedge]
 
-/-- Wedging `ι.lTensor ((m ⊗ ·).rTensor y)` on the right with a one-form `ω` gives `-(m ⊗ ω) ∧ y`,
-since one-forms anticommute. -/
+/-- Wedging
+{lean}`(ExteriorAlgebra.ι A).lTensor (M ⊗[A] N) ((TensorProduct.mk A M N m).rTensor Ω y)` on the
+right with a one-form {lean}`ω` gives $`-(m \otimes \omega) \land y`, since one-forms anticommute.
+-/
 private theorem mulRight_ι_lTensor_rTensor_mk (m : M) (ω : Ω) (y : N ⊗[A] Ω) :
     (LinearMap.mulRight A (ExteriorAlgebra.ι A ω)).lTensor (M ⊗[A] N)
         ((ExteriorAlgebra.ι A).lTensor (M ⊗[A] N)
@@ -264,8 +282,9 @@ private theorem mulRight_ι_lTensor_rTensor_mk (m : M) (ω : Ω) (y : N ⊗[A] �
     simp
   | add x y hx hy => simp only [map_add, hx, hy, wedge, tmul_add, neg_add]
 
-/-- Wedging `ι.lTensor ((· ⊗ n).rTensor x)` on the right with a one-form `η` gives
-`x ∧ (n ⊗ η)`. -/
+/-- Wedging
+{lean}`(ExteriorAlgebra.ι A).lTensor (M ⊗[A] N) (((TensorProduct.mk A M N).flip n).rTensor Ω x)` on
+the right with a one-form {lean}`η` gives $`x \land (n \otimes \eta)`. -/
 private theorem mulRight_ι_lTensor_rTensor_flip_mk (n : N) (η : Ω) (x : M ⊗[A] Ω) :
     (LinearMap.mulRight A (ExteriorAlgebra.ι A η)).lTensor (M ⊗[A] N)
         ((ExteriorAlgebra.ι A).lTensor (M ⊗[A] N)
@@ -275,8 +294,8 @@ private theorem mulRight_ι_lTensor_rTensor_flip_mk (n : N) (η : Ω) (x : M ⊗
   | add x y hx hy => simp only [map_add, hx, hy, wedge, add_tmul]
 
 omit [Module R N] [IsScalarTower R A N] in
-/-- The exterior derivative of the tensor product connection on `x ⊗ n`, for an `M`-valued
-one-form `x`, is `d∇x ⊗ n - x ∧ ∇'n`. -/
+/-- The exterior derivative of the tensor product connection on $`x \otimes n`, for an
+{lean}`M`-valued one-form {lean}`x`, is $`d\nabla x \otimes n - x \land \nabla'n`. -/
 private theorem extDeriv_tensor_rTensor_flip_mk (c : ModuleConnection d M)
     (c' : ModuleConnection d N) (hD : d.IsExtDeriv D) (n : N) (x : M ⊗[A] Ω) :
     (c.tensor c').extDeriv hD ((ExteriorAlgebra.ι A).lTensor (M ⊗[A] N)
@@ -292,8 +311,8 @@ private theorem extDeriv_tensor_rTensor_flip_mk (c : ModuleConnection d M)
     abel
   | add x y hx hy => simp only [map_add, hx, hy, wedge, add_tmul]; abel
 
-/-- The exterior derivative of the tensor product connection on `m ⊗ y`, for an `N`-valued
-one-form `y`, is `m ⊗ d∇'y + ∇m ∧ y`. -/
+/-- The exterior derivative of the tensor product connection on $`m \otimes y`, for an
+{lean}`N`-valued one-form {lean}`y`, is $`m \otimes d\nabla'y + \nabla m \land y`. -/
 private theorem extDeriv_tensor_rTensor_mk (c : ModuleConnection d M) (c' : ModuleConnection d N)
     (hD : d.IsExtDeriv D) (m : M) (y : N ⊗[A] Ω) :
     (c.tensor c').extDeriv hD ((ExteriorAlgebra.ι A).lTensor (M ⊗[A] N)
@@ -309,8 +328,8 @@ private theorem extDeriv_tensor_rTensor_mk (c : ModuleConnection d M) (c' : Modu
     abel
   | add x y hx hy => simp only [map_add, hx, hy, wedge, tmul_add]; abel
 
-/-- **The curvature of a tensor product connection** is `K ⊗ 1 + 1 ⊗ K'`:
-`K (m ⊗ n) = K m ⊗ n + m ⊗ K' n`. -/
+/-- *The curvature of a tensor product connection* is $`K \otimes 1 + 1 \otimes K'`:
+$`K (m \otimes n) = K m \otimes n + m \otimes K' n`. -/
 @[simp]
 theorem curvature_tensor_tmul (c : ModuleConnection d M) (c' : ModuleConnection d N)
     (hD : d.IsExtDeriv D) (m : M) (n : N) :
@@ -323,7 +342,7 @@ theorem curvature_tensor_tmul (c : ModuleConnection d M) (c' : ModuleConnection 
   abel
 
 omit [Module R N] [IsScalarTower R A N] in
-/-- Integrability of a connection on `M ⊗[A] N` can be tested on pure tensors. -/
+/-- Integrability of a connection on $`M \otimes_{A} N` can be tested on pure tensors. -/
 theorem isIntegrable_iff_tmul (c : ModuleConnection d (M ⊗[A] N)) (hD : d.IsExtDeriv D) :
     c.IsIntegrable hD ↔ ∀ (m : M) (n : N), c.curvature hD (m ⊗ₜ n) = 0 := by
   rw [isIntegrable_iff]

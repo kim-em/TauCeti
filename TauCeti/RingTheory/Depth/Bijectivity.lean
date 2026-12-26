@@ -9,6 +9,9 @@ public import TauCeti.RingTheory.Depth.Basic
 public import TauCeti.RingTheory.Ideal.AssociatedPrime.Injectivity
 public import Mathlib.Algebra.Module.LocalizedModule.Exact
 public import Mathlib.Algebra.Module.LocalizedModule.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bijectivity from local depth conditions
@@ -47,11 +50,10 @@ private theorem injective_of_depth_alternative
     exact (Ideal.FG.one_le_depth_localizedModule_iff (IsNoetherian.noetherian prime)).mp
       (one_le_two.trans depth_bound)
 
-/-- A linear map between arbitrary additive-group modules over a Noetherian ring is
-bijective if, at each prime, its localization is bijective or the localized source `M_p` has
-depth at least two over `R_p` and the prime is not associated to the target. The additive-group
-structures are arbitrary; `LinearMap.bijective_of_depth` is the version for the canonical group
-structure.
+/-- A linear map between arbitrary additive-group modules over a Noetherian ring is bijective if, at
+each prime, its localization is bijective or the localized source $`M_p` has depth at least two over
+$`R_p` and the prime is not associated to the target. The additive-group structures are arbitrary;
+{forward}`LinearMap.bijective_of_depth` is the version for the canonical group structure.
 
 Divergence from Stacks: no finite-source hypothesis is needed here. -/
 @[stacks 0AV8 "The finite-source hypothesis is omitted."]
@@ -110,10 +112,10 @@ theorem bijective_of_depth_of_addCommGroup
     simp [depth_zero] at contradiction
 
 /-- A linear map between arbitrary modules over a Noetherian ring is
-bijective if, at each prime, its localization is bijective or the localized source `M_p` has
-depth at least two over `R_p` and the prime is not associated to the target. The depth hypothesis
+bijective if, at each prime, its localization is bijective or the localized source $`M_p` has
+depth at least two over $`R_p` and the prime is not associated to the target. The depth hypothesis
 uses the canonical additive group structure induced by the ring action; see
-`LinearMap.bijective_of_depth_of_addCommGroup` for arbitrary additive-group structures.
+{name}`LinearMap.bijective_of_depth_of_addCommGroup` for arbitrary additive-group structures.
 
 Divergence from Stacks: no finite-source hypothesis is needed here. -/
 @[stacks 0AV8 "The finite-source hypothesis is omitted."]

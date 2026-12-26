@@ -13,33 +13,43 @@ import Mathlib.RingTheory.Flat.EquationalCriterion
 import TauCeti.RingTheory.DedekindDomain.Different.DualFamily
 import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.NormTrace.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace-dual different under adic completion
 
-Let `R ⊆ B` be Dedekind domains with fraction fields `K ⊆ L`, with `B` the integral closure of `R`
-in the finite separable extension `L / K`, and `w ∣ v` height-one primes. With no finiteness or
-separability hypothesis on residue fields, the complementary module, different ideal and exponent,
-complementary-module length, and discriminant valuation all commute with passing to `𝒪_w / 𝒪_v` in
-`L_w / K_v`. All `HeightOneSpectrum` declarations use `open scoped AdicCompletionExtension`, which
-provides the completed algebra structures and scoped finiteness, integral-closure, and separability
-instances.
+Let $`R \subseteq B` be Dedekind domains with fraction fields $`K \subseteq L`, with $`B` the
+integral closure of $`R` in the finite separable extension $`L / K`, and $`w \mid v` height-one
+primes. With no finiteness or separability hypothesis on residue fields, the complementary module,
+different ideal and exponent, complementary-module length, and discriminant valuation all commute
+with passing to $`\mathcal{O}_w / \mathcal{O}_v` in $`L_w / K_v`. All
+{forward_lean (ns := IsDedekindDomain.HeightOneSpectrum)}`HeightOneSpectrum` declarations use
+{lit}`open scoped AdicCompletionExtension`, which
+provides the completed algebra structures and scoped finiteness,
+integral-closure, and separability instances.
 
 ## Main results
 
-* `sum_trace_adicCompletion_mul_smul_eq`, `traceDual_one_adicCompletionIntegers_eq_span`,
-  `dual_one_adicCompletionIntegers_eq_extended`: trace-dual expansions and complementary module.
-* `differentIdeal_adicCompletionIntegers_eq_map`, `differentIdeal_adicCompletionIntegersSemilocal`,
-  `multiplicity_differentIdeal_adicCompletionIntegers`,
-  `differentIdeal_adicCompletionIntegers_eq_maximalIdeal_pow`: completed different ideal & exponent.
-* `length_traceDual_adicCompletionIntegers_quotient`, `ord_discr_adicCompletionIntegers`,
-  `TauCeti.length_traceDual_adicCompletionIntegers_quotient_eq`,
-  `Module.Basis.ord_discr_adicCompletionIntegers_eq`: length and discriminant invariance.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.sum_trace_adicCompletion_mul_smul_eq)}`sum_trace_adicCompletion_mul_smul_eq`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.traceDual_one_adicCompletionIntegers_eq_span)}`traceDual_one_adicCompletionIntegers_eq_span`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.dual_one_adicCompletionIntegers_eq_extended)}`dual_one_adicCompletionIntegers_eq_extended`:
+  trace-dual expansions and complementary module.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.differentIdeal_adicCompletionIntegers_eq_map)}`differentIdeal_adicCompletionIntegers_eq_map`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.differentIdeal_adicCompletionIntegersSemilocal)}`differentIdeal_adicCompletionIntegersSemilocal`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_adicCompletionIntegers)}`multiplicity_differentIdeal_adicCompletionIntegers`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.differentIdeal_adicCompletionIntegers_eq_maximalIdeal_pow)}`differentIdeal_adicCompletionIntegers_eq_maximalIdeal_pow`:
+  completed different ideal & exponent.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.length_traceDual_adicCompletionIntegers_quotient)}`length_traceDual_adicCompletionIntegers_quotient`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.ord_discr_adicCompletionIntegers)}`ord_discr_adicCompletionIntegers`,
+  {forward}`TauCeti.length_traceDual_adicCompletionIntegers_quotient_eq`,
+  {forward}`Module.Basis.ord_discr_adicCompletionIntegers_eq`: length and discriminant invariance.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §§3–4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, Proposition (2.2).
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §§3–4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, Proposition (2.2).
 -/
 
 public section
@@ -63,8 +73,9 @@ private abbrev primeAbove : {u : HeightOneSpectrum B // u.asIdeal.LiesOver v.asI
   ⟨w, inferInstance⟩
 
 omit [Module.IsTorsionFree R B] in
-/-- **Trace-dual expansions pass to completions.** If `x = ∑ᵢ Tr_{L/K}(x bᵢ) yᵢ` for every `x ∈ L`,
-then `z = ∑ᵢ Tr_{L_w/K_v}(z bᵢ) yᵢ` for every `z ∈ L_w`. -/
+/-- *Trace-dual expansions pass to completions.* If $`x = \sum_i \operatorname{Tr}_{L/K}(x b_i) y_i`
+for every $`x \in L`, then $`z = \sum_i \operatorname{Tr}_{L_w/K_v}(z b_i) y_i` for every
+$`z \in L_w`. -/
 theorem sum_trace_adicCompletion_mul_smul_eq {ι : Type*} [Fintype ι] (b y : ι → L)
     (h : ∀ x : L, ∑ i, Algebra.trace K L (x * b i) • y i = x) (z : w.adicCompletion L) :
     ∑ i, Algebra.trace (v.adicCompletion K) (w.adicCompletion L)
@@ -121,8 +132,9 @@ private theorem algebraMap_mem_traceDual_adicCompletionIntegers {d : L}
     simp [ValuationSubring.algebraMap_apply, algebraMap_adicCompletionIntegers_apply]
 
 omit [Module.IsTorsionFree R B] in
-/-- **The completed complementary module is spanned by the global one** (with arbitrary residue
-fields): `Submodule.traceDual 𝒪_v K_v 1` is the `𝒪_w`-span of `Submodule.traceDual R K 1`. -/
+/-- *The completed complementary module is spanned by the global one* (with arbitrary residue
+fields): the {name}`Submodule.traceDual` of $`1` over $`\mathcal{O}_v \subseteq K_v` is the
+$`\mathcal{O}_w`-span of {lean}`Submodule.traceDual R K (1 : Submodule B L)`. -/
 theorem traceDual_one_adicCompletionIntegers_eq_span :
     Submodule.traceDual (v.adicCompletionIntegers K) (v.adicCompletion K)
         (1 : Submodule (w.adicCompletionIntegers L) (w.adicCompletion L)) =
@@ -145,8 +157,9 @@ theorem traceDual_one_adicCompletionIntegers_eq_span :
   exact Submodule.smul_of_tower_mem _ c (Submodule.subset_span ⟨y i, hy i, rfl⟩)
 
 omit [Module.IsTorsionFree R B] in
-/-- **The fractional-ideal trace dual of the ring of integers commutes with adic completion**: the
-trace dual of `B` over `R` (`1`) extends to the trace dual of `𝒪_w` over `𝒪_v`. -/
+/-- *The fractional-ideal trace dual of the ring of integers commutes with adic completion*: the
+trace dual of {lean}`B` over {lean}`R` ($`1`) extends to the trace dual of $`\mathcal{O}_w` over
+$`\mathcal{O}_v`. -/
 theorem dual_one_adicCompletionIntegers_eq_extended :
     haveI : Module.Finite R B := IsIntegralClosure.finite R K L B
     FractionalIdeal.dual (v.adicCompletionIntegers K) (v.adicCompletion K)
@@ -165,8 +178,8 @@ theorem dual_one_adicCompletionIntegers_eq_extended :
     (traceDual_one_adicCompletionIntegers_eq_span v w).symm
 
 include K L in
-/-- **The different ideal commutes with adic completion** (with arbitrary residue fields):
-`𝔇(𝒪_w / 𝒪_v) = 𝔇(B / R) · 𝒪_w`. -/
+/-- *The different ideal commutes with adic completion* (with arbitrary residue fields):
+$`\mathfrak{D}(\mathcal{O}_w / \mathcal{O}_v) = \mathfrak{D}(B / R) \cdot \mathcal{O}_w`. -/
 theorem differentIdeal_adicCompletionIntegers_eq_map :
     differentIdeal (v.adicCompletionIntegers K) (w.adicCompletionIntegers L) =
       (differentIdeal R B).map (algebraMap B (w.adicCompletionIntegers L)) := by
@@ -176,9 +189,10 @@ theorem differentIdeal_adicCompletionIntegers_eq_map :
     (K := K) (L := L) (K' := v.adicCompletion K) (L' := w.adicCompletion L)
     (dual_one_adicCompletionIntegers_eq_extended v w).symm
 
-/-- **The different of the integral semilocal algebra, read componentwise.** Extending
-`differentIdeal R B` to `𝒪_v ⊗[R] B` and transporting along `adicCompletionIntegersSemilocalEquiv`
-yields the product of the completed different ideals above `v`. -/
+/-- *The different of the integral semilocal algebra, read componentwise.* Extending
+{lean}`differentIdeal R B` to $`\mathcal{O}_v \otimes_{R} B` and transporting along
+{name}`adicCompletionIntegersSemilocalEquiv` yields the product of the completed different ideals
+above {lean}`v`. -/
 theorem differentIdeal_adicCompletionIntegersSemilocal :
     haveI : Module.Finite R B := IsIntegralClosure.finite R K L B
     ((differentIdeal R B).map
@@ -205,8 +219,9 @@ theorem differentIdeal_adicCompletionIntegersSemilocal :
   congr 1; ext x; simp [f]
 
 include K L in
-/-- **Completion preserves the different exponent**: the multiplicity of the maximal ideal of `𝒪_w`
-in `𝔇(𝒪_w / 𝒪_v)` equals the multiplicity of `w` in `𝔇(B / R)`. -/
+/-- *Completion preserves the different exponent*: the multiplicity of the maximal ideal of
+$`\mathcal{O}_w` in $`\mathfrak{D}(\mathcal{O}_w / \mathcal{O}_v)` equals the multiplicity of
+{lean}`w` in $`\mathfrak{D}(B / R)`. -/
 @[simp]
 theorem multiplicity_differentIdeal_adicCompletionIntegers :
     multiplicity (IsLocalRing.maximalIdeal (w.adicCompletionIntegers L))
@@ -218,7 +233,7 @@ theorem multiplicity_differentIdeal_adicCompletionIntegers :
     (differentIdeal_ne_bot_of_isSeparable (K := K) (L := L))
 
 include K L in
-/-- **The completed different ideal as a power of the maximal ideal.** -/
+/-- *The completed different ideal as a power of the maximal ideal.* -/
 theorem differentIdeal_adicCompletionIntegers_eq_maximalIdeal_pow :
     differentIdeal (v.adicCompletionIntegers K) (w.adicCompletionIntegers L) =
       IsLocalRing.maximalIdeal (w.adicCompletionIntegers L) ^
@@ -232,7 +247,8 @@ theorem differentIdeal_adicCompletionIntegers_eq_maximalIdeal_pow :
     ← Ideal.span_singleton_pow, ← hϖ.maximalIdeal_eq, multiplicity_pow_self_of_prime
       (Ideal.prime_of_isPrime (IsDiscreteValuationRing.not_a_field _) inferInstance)]
 
-/-- **Completed complementary-module length formula**: `length 𝒪_v (C_w / 𝒪_w) = d(w ∣ v) * f`. -/
+/-- *Completed complementary-module length formula*:
+$`\operatorname{length}_{\mathcal{O}_v}(C_w / \mathcal{O}_w) = d(w \mid v) \cdot f`. -/
 theorem length_traceDual_adicCompletionIntegers_quotient :
     Module.length (v.adicCompletionIntegers K)
         ((Submodule.traceDual (v.adicCompletionIntegers K) (v.adicCompletion K)
@@ -247,7 +263,9 @@ theorem length_traceDual_adicCompletionIntegers_quotient :
     finrank_residueField_adicCompletionIntegers (K := K) (L := L) v w]
 
 include K L in
-/-- **Completed discriminant valuation formula**: `Ring.ord 𝒪_v (discr 𝒪_v b) = d(w ∣ v) * f`. -/
+/-- *Completed discriminant valuation formula*:
+$`\operatorname{ord}_{\mathcal{O}_v}(\operatorname{discr}_{\mathcal{O}_v}(b)) = d(w \mid v) \cdot f`
+(with {name}`Ring.ord` and {name}`Algebra.discr`). -/
 theorem ord_discr_adicCompletionIntegers {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι (v.adicCompletionIntegers K) (w.adicCompletionIntegers L)) :
     Ring.ord (v.adicCompletionIntegers K) (Algebra.discr (v.adicCompletionIntegers K) b) =
@@ -271,7 +289,7 @@ variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [IsIntegralClosure B A L] [Module.IsTorsionFree A B] [IsLocalHom (algebraMap A B)]
   [Algebra.IsSeparable K L]
 
-/-- **Completing a DVR extension preserves the complementary-module length.** -/
+/-- *Completing a DVR extension preserves the complementary-module length.* -/
 theorem TauCeti.length_traceDual_adicCompletionIntegers_quotient_eq [FiniteDimensional K L] :
     Module.length ((maximalIdeal A).adicCompletionIntegers K)
         ((Submodule.traceDual ((maximalIdeal A).adicCompletionIntegers K)
@@ -293,7 +311,7 @@ theorem TauCeti.length_traceDual_adicCompletionIntegers_quotient_eq [FiniteDimen
     TauCeti.IsLocalRing.inertiaDeg_maximalIdeal]
 
 include K L in
-/-- **Completing a DVR extension preserves the discriminant valuation.** -/
+/-- *Completing a DVR extension preserves the discriminant valuation.* -/
 theorem _root_.Module.Basis.ord_discr_adicCompletionIntegers_eq {ι ι' : Type*} [Fintype ι]
     [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] (b : Module.Basis ι A B)
     (b' : Module.Basis ι' ((maximalIdeal A).adicCompletionIntegers K)

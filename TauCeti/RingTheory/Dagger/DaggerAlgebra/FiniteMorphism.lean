@@ -19,57 +19,71 @@ import TauCeti.RingTheory.Dagger.DaggerAlgebra.FaithfullyFlat
 import TauCeti.RingTheory.Dagger.DaggerAlgebra.ModuleTopology
 import TauCeti.RingTheory.Huber.OpenMapping
 import TauCeti.Topology.Algebra.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite morphisms of dagger algebras and their completions
 
-Let `K` be a complete nontrivially normed ultrametric field and `φ : A → B` a finite morphism of
-`K`-dagger algebras, with completions `τ_A : A → Â`, `τ_B : B → B̂` and completed morphism
-`φ̂ = φ.daggerCompletionMap : Â → B̂`. Completion of a finite morphism is base change along `τ_A`:
-the map `Â ⊗[A] B → B̂`, `x ⊗ b ↦ φ̂ x * τ_B b`, is an isomorphism
-(`TauCeti.Dagger.completionTensorAlgEquiv`). Its inverse is the extension of `b ↦ 1 ⊗ b` to `B̂`
-given by the universal property of `B̂`, which applies because `Â ⊗[A] B` is finite over the
-affinoid algebra `Â`, hence itself affinoid. The isomorphism is `Â`-linear for the action of `Â`
-on `B̂` through `φ̂` (`TauCeti.Dagger.completionTensorAlgEquiv_smul`).
+Let $`K` be a complete nontrivially normed ultrametric field and $`\varphi : A \to B` a finite
+morphism of $`K`-dagger algebras, with completions $`\tau_A : A \to \hat{A}`,
+$`\tau_B : B \to \hat{B}` and completed morphism $`\hat{\varphi}`, the map
+{name}`AlgHom.daggerCompletionMap` of $`\varphi`, from $`\hat{A}` to $`\hat{B}`. Completion of a
+finite morphism is base change along $`\tau_A`: the map $`\hat{A} \otimes_A B \to \hat{B}`,
+$`x \otimes b \mapsto \hat{\varphi}(x) \cdot \tau_B(b)`, is an isomorphism
+({forward}`TauCeti.Dagger.completionTensorAlgEquiv`). Its inverse is the extension of
+$`b \mapsto 1 \otimes b` to $`\hat{B}` given by the universal property of $`\hat{B}`, which applies
+because $`\hat{A} \otimes_A B` is finite over the affinoid algebra {forward_lean}`Â`, hence itself
+affinoid. The isomorphism is {forward_lean}`Â`-linear for the action of {forward_lean}`Â` on
+$`\hat{B}` through $`\hat{\varphi}` ({forward}`TauCeti.Dagger.completionTensorAlgEquiv_smul`).
 
-Since `Â` is faithfully flat over `A` (`TauCeti.Dagger.faithfullyFlat_completionAlgebra`),
-properties of `φ` are detected after this base change. For a finite morphism `φ` of dagger algebras:
+Since {forward_lean}`Â` is faithfully flat over $`A`
+({name}`TauCeti.Dagger.faithfullyFlat_completionAlgebra`), properties of $`\varphi` are detected
+after this base change. For a finite morphism $`\varphi` of dagger algebras:
 
-* `φ̂` is finite (`AlgHom.Finite.daggerCompletionMap`);
-* `φ̂` is injective iff `φ` is (`AlgHom.daggerCompletionMap_injective_iff`);
-* `φ̂` is surjective iff `φ` is (`AlgHom.daggerCompletionMap_surjective_iff`), and likewise for
-  bijectivity (`AlgHom.daggerCompletionMap_bijective_iff`).
+* $`\hat{\varphi}` is finite ({forward}`AlgHom.Finite.daggerCompletionMap`);
+* $`\hat{\varphi}` is injective iff $`\varphi` is
+  ({forward}`AlgHom.daggerCompletionMap_injective_iff`);
+* $`\hat{\varphi}` is surjective iff $`\varphi` is
+  ({forward}`AlgHom.daggerCompletionMap_surjective_iff`), and likewise for bijectivity
+  ({forward}`AlgHom.daggerCompletionMap_bijective_iff`).
 
-Two of these implications hold without finiteness: if `φ̂` is injective then so is `φ`
-(`AlgHom.injective_of_daggerCompletionMap_injective`), since `τ_A` is injective, and if `φ` is
-surjective then so is `φ̂` (`AlgHom.daggerCompletionMap_surjective`), since a surjective morphism
-is finite.
+Two of these implications hold without finiteness: if $`\hat{\varphi}` is injective then so is
+$`\varphi` ({forward}`AlgHom.injective_of_daggerCompletionMap_injective`), since $`\tau_A` is
+injective, and if $`\varphi` is surjective then so is $`\hat{\varphi}`
+({forward}`AlgHom.daggerCompletionMap_surjective`), since a surjective morphism is finite.
 
-The isomorphism also compares topologies. Give `A` and `B` the topologies induced by `τ_A` and
-`τ_B`, as in `TauCeti.RingTheory.Dagger.DaggerAlgebra.ModuleTopology`. Then the topology of a
-finite `A`-algebra `B` is its `A`-module topology (`TauCeti.Dagger.isModuleTopology_of_isInducing`):
-the `A`-module topology of `B` is induced from the `Â`-module topology of `Â ⊗[A] B`, which the
-isomorphism identifies with the topology of the finite `Â`-module `B̂`. Consequently a finite
-morphism `φ` is strict (`AlgHom.Finite.isStrictMap_of_isInducing`), and so is `φ̂`
-(`AlgHom.isStrictMap_daggerCompletionMap`), by the open mapping theorem over the Tate ring `Â`.
+The isomorphism also compares topologies. Give $`A` and $`B` the topologies induced by $`\tau_A` and
+$`\tau_B`, as in {module}`TauCeti.RingTheory.Dagger.DaggerAlgebra.ModuleTopology`. Then the topology
+of a finite $`A`-algebra $`B` is its $`A`-module topology
+({forward}`TauCeti.Dagger.isModuleTopology_of_isInducing`): the $`A`-module topology of $`B` is
+induced from the {forward_lean}`Â`-module topology of $`\hat{A} \otimes_A B`, which the isomorphism
+identifies with the topology of the finite {forward_lean}`Â`-module $`\hat{B}`. Consequently a
+finite morphism $`\varphi` is strict ({forward}`AlgHom.Finite.isStrictMap_of_isInducing`), and so is
+$`\hat{\varphi}` ({forward}`AlgHom.isStrictMap_daggerCompletionMap`), by the open mapping theorem
+over the Tate ring {forward_lean}`Â`.
 
 ## Main definitions
 
-* `TauCeti.Dagger.completionTensorAlgEquiv`: for a finite `A`-algebra `B` that is a dagger algebra,
-  the `K`-algebra isomorphism `Â ⊗[A] B ≃ₐ[K] B̂`.
+* {forward}`TauCeti.Dagger.completionTensorAlgEquiv`: for a finite $`A`-algebra $`B` that is a
+  dagger algebra, the $`K`-algebra isomorphism $`\hat{A} \otimes_A B \simeq_{K\text{-alg}} \hat{B}`.
 
 ## Main results
 
-* `AlgHom.Finite.daggerCompletionMap`, `AlgHom.daggerCompletionMap_injective_iff`,
-  `AlgHom.daggerCompletionMap_surjective_iff`, `AlgHom.daggerCompletionMap_bijective_iff`:
-  finiteness, injectivity and surjectivity of a finite morphism and of its completion.
-* `TauCeti.Dagger.isModuleTopology_of_isInducing`: a finite algebra carries its module topology.
-* `AlgHom.Finite.isStrictMap_of_isInducing`, `AlgHom.isStrictMap_daggerCompletionMap`: a finite
-  morphism and its completion are strict.
+* {forward}`AlgHom.Finite.daggerCompletionMap`, {forward}`AlgHom.daggerCompletionMap_injective_iff`,
+  {forward}`AlgHom.daggerCompletionMap_surjective_iff`,
+  {forward}`AlgHom.daggerCompletionMap_bijective_iff`: finiteness, injectivity and surjectivity of a
+  finite morphism and of its completion.
+* {forward}`TauCeti.Dagger.isModuleTopology_of_isInducing`: a finite algebra carries its module
+  topology.
+* {forward}`AlgHom.Finite.isStrictMap_of_isInducing`,
+  {forward}`AlgHom.isStrictMap_daggerCompletionMap`: a finite morphism and its completion are
+  strict.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1, Theorem 1.12 (a)–(e).
 -/
 
@@ -87,11 +101,12 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 attribute [local instance] completionAlgebra
 
-/-- The `A`-algebra structure on `completion K B` through `A → B → B̂`. -/
+/-- The {lean}`A`-algebra structure on {lean}`completion K B` through $`A \to B \to \hat{B}`. -/
 private noncomputable abbrev completionAlgebraOfTower : Algebra A (completion K B) :=
   ((toCompletion K B).toRingHom.comp (algebraMap A B)).toAlgebra
 
-/-- The completed morphism `Â → B̂` of `A → B`, as an `A`-algebra homomorphism. -/
+/-- The completed morphism $`\hat{A} \to \hat{B}` of $`A \to B`, as an {lean}`A`-algebra
+homomorphism. -/
 private noncomputable def daggerCompletionMapₐ :
     letI := completionAlgebraOfTower (K := K) (A := A) (B := B)
     completion K A →ₐ[A] completion K B :=
@@ -99,14 +114,15 @@ private noncomputable def daggerCompletionMapₐ :
   { toRingHom := (IsScalarTower.toAlgHom K A B).daggerCompletionMap.toRingHom
     commutes' a := by simp [RingHom.algebraMap_toAlgebra] }
 
-/-- The completion map of `B`, as an `A`-algebra homomorphism. -/
+/-- The completion map of {lean}`B`, as an {lean}`A`-algebra homomorphism. -/
 private noncomputable def toCompletionₐ :
     letI := completionAlgebraOfTower (K := K) (A := A) (B := B)
     B →ₐ[A] completion K B :=
   letI := completionAlgebraOfTower (K := K) (A := A) (B := B)
   { toRingHom := (toCompletion K B).toRingHom, commutes' _ := rfl }
 
-/-- The canonical `K`-algebra homomorphism `Â ⊗[A] B → B̂`, `x ⊗ b ↦ φ̂ x * τ_B b`. -/
+/-- The canonical {lean}`K`-algebra homomorphism $`\hat{A} \otimes_A B \to \hat{B}`,
+$`x \otimes b \mapsto \hat{\varphi}(x) \cdot \tau_B(b)`. -/
 private noncomputable def completionTensorToCompletion :
     completion K A ⊗[A] B →ₐ[K] completion K B :=
   letI := completionAlgebraOfTower (K := K) (A := A) (B := B)
@@ -127,7 +143,8 @@ private theorem isAffinoidAlgebra_completion_tensor :
     IsAffinoidAlgebra K (completion K A ⊗[A] B) :=
   isAffinoidAlgebra_completion.of_finite (A := completion K A)
 
-/-- The inverse `B̂ → Â ⊗[A] B` of `completionTensorToCompletion`, extending `b ↦ 1 ⊗ b`. -/
+/-- The inverse $`\hat{B} \to \hat{A} \otimes_A B` of {name}`completionTensorToCompletion`,
+extending $`b \mapsto 1 \otimes b`. -/
 private noncomputable def completionToCompletionTensor :
     completion K B →ₐ[K] completion K A ⊗[A] B :=
   completionLift isAffinoidAlgebra_completion_tensor
@@ -147,9 +164,10 @@ private theorem completionToCompletionTensor_daggerCompletionMap (x : completion
   exact DFunLike.congr_fun h x
 
 variable (K A B) in
-/-- **Completion of a finite morphism is base change.** For a finite `A`-algebra `B` with `A` and
-`B` dagger algebras, the map `Â ⊗[A] B → B̂`, `x ⊗ b ↦ φ̂ x * τ_B b`, is a `K`-algebra isomorphism,
-where `φ̂` is the completion of the structure map `A → B`. -/
+/-- *Completion of a finite morphism is base change.* For a finite {lean}`A`-algebra {lean}`B` with
+{lean}`A` and {lean}`B` dagger algebras, the map $`\hat{A} \otimes_A B \to \hat{B}`,
+$`x \otimes b \mapsto \hat{\varphi}(x) \cdot \tau_B(b)`, is a {lean}`K`-algebra isomorphism, where
+$`\hat{\varphi}` is the completion of the structure map $`A \to B`. -/
 noncomputable def completionTensorAlgEquiv :
     letI := completionAlgebra K A
     completion K A ⊗[A] B ≃ₐ[K] completion K B :=
@@ -164,20 +182,20 @@ noncomputable def completionTensorAlgEquiv :
           completionToCompletionTensor_toCompletion, ← hx]
       | add t₁ t₂ h₁ h₂ => simp_all)
 
-/-- `completionTensorAlgEquiv` sends `x ⊗ b` to `φ̂ x * τ_B b`. -/
+/-- {name}`completionTensorAlgEquiv` sends $`x \otimes b` to $`\hat{\varphi}(x) \cdot \tau_B(b)`. -/
 @[simp]
 theorem completionTensorAlgEquiv_tmul (x : completion K A) (b : B) :
     completionTensorAlgEquiv K A B (x ⊗ₜ[A] b) =
       (IsScalarTower.toAlgHom K A B).daggerCompletionMap x * toCompletion K B b :=
   completionTensorToCompletion_tmul x b
 
-/-- The inverse of `completionTensorAlgEquiv` sends `τ_B b` to `1 ⊗ b`. -/
+/-- The inverse of {name}`completionTensorAlgEquiv` sends $`\tau_B b` to $`1 \otimes b`. -/
 @[simp]
 theorem completionTensorAlgEquiv_symm_toCompletion (b : B) :
     (completionTensorAlgEquiv K A B).symm (toCompletion K B b) = (1 : completion K A) ⊗ₜ[A] b :=
   completionToCompletionTensor_toCompletion (K := K) (A := A) b
 
-/-- The inverse of `completionTensorAlgEquiv` sends `φ̂ x` to `x ⊗ 1`. -/
+/-- The inverse of {name}`completionTensorAlgEquiv` sends $`\hat{\varphi} x` to $`x \otimes 1`. -/
 @[simp]
 theorem completionTensorAlgEquiv_symm_daggerCompletionMap (x : completion K A) :
     (completionTensorAlgEquiv K A B).symm ((IsScalarTower.toAlgHom K A B).daggerCompletionMap x) =
@@ -186,9 +204,9 @@ theorem completionTensorAlgEquiv_symm_daggerCompletionMap (x : completion K A) :
 
 -- Not `@[simp]`: on its left-hand side `simp` times out synthesizing a
 -- `MulActionSemiHomClass` instance for `completionTensorAlgEquiv`, so `simpNF` cannot check it.
-/-- `completionTensorAlgEquiv` is compatible with the `completion K A`-actions: it sends
-`x • t` to `φ̂ x * e t`, where `e` is the isomorphism, so it is `Â`-linear for the action on `B̂`
-through `φ̂`. -/
+/-- {name}`completionTensorAlgEquiv` is compatible with the {lean}`completion K A`-actions: it sends
+$`x \cdot t` to $`\hat{\varphi}(x) \cdot e(t)`, where $`e` is the isomorphism, so it is
+{forward_lean}`Â`-linear for the action on $`\hat{B}` through $`\hat{\varphi}`. -/
 theorem completionTensorAlgEquiv_smul (x : completion K A) (t : completion K A ⊗[A] B) :
     completionTensorAlgEquiv K A B (x • t) =
       (IsScalarTower.toAlgHom K A B).daggerCompletionMap x * completionTensorAlgEquiv K A B t := by
@@ -196,8 +214,8 @@ theorem completionTensorAlgEquiv_smul (x : completion K A) (t : completion K A �
   | tmul y b => simp [TensorProduct.smul_tmul', mul_assoc]
   | add t₁ t₂ h₁ h₂ => rw [smul_add, map_add, map_add, h₁, h₂, mul_add]
 
-/-- The completed structure map `Â → B̂` factors as `x ↦ x ⊗ 1` followed by
-`completionTensorAlgEquiv`. -/
+/-- The completed structure map $`\hat{A} \to \hat{B}` factors as $`x \mapsto x \otimes 1` followed
+by {name}`completionTensorAlgEquiv`. -/
 private theorem daggerCompletionMap_eq_comp_includeLeft :
     ⇑(IsScalarTower.toAlgHom K A B).daggerCompletionMap =
       completionTensorAlgEquiv K A B ∘ (Algebra.linearMap A B).lTensor (completion K A) ∘
@@ -205,7 +223,7 @@ private theorem daggerCompletionMap_eq_comp_includeLeft :
   ext x
   simp
 
-/-- The completion of the structure map of a finite `A`-algebra is finite. -/
+/-- The completion of the structure map of a finite {lean}`A`-algebra is finite. -/
 private theorem finite_daggerCompletionMap_toAlgHom :
     (IsScalarTower.toAlgHom K A B).daggerCompletionMap.Finite := by
   have h : (IsScalarTower.toAlgHom K A B).daggerCompletionMap.toRingHom =
@@ -248,12 +266,12 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 attribute [local instance] completionAlgebra
 
-/-- The `completion K A`-algebra structure on `completion K B` through the completed structure
-map. -/
+/-- The {lean}`completion K A`-algebra structure on {lean}`completion K B` through the completed
+structure map. -/
 private noncomputable abbrev completionAlgebraOfMap : Algebra (completion K A) (completion K B) :=
   (IsScalarTower.toAlgHom K A B).daggerCompletionMap.toAlgebra
 
-/-- `completionTensorAlgEquiv` as a `completion K A`-linear equivalence. -/
+/-- {name}`completionTensorAlgEquiv` as a {lean}`completion K A`-linear equivalence. -/
 private noncomputable def completionTensorLinearEquiv :
     letI := completionAlgebraOfMap (K := K) (A := A) (B := B)
     completion K A ⊗[A] B ≃ₗ[completion K A] completion K B :=
@@ -262,7 +280,7 @@ private noncomputable def completionTensorLinearEquiv :
     map_smul' x t := by
       simp [completionTensorAlgEquiv_smul, Algebra.smul_def, RingHom.algebraMap_toAlgebra] }
 
-/-- The `completion K A`-module topology on `completion K B` is its own topology. -/
+/-- The {lean}`completion K A`-module topology on {lean}`completion K B` is its own topology. -/
 private theorem isModuleTopology_completionAlgebraOfMap :
     letI := completionAlgebraOfMap (K := K) (A := A) (B := B)
     IsModuleTopology (completion K A) (completion K B) :=
@@ -279,7 +297,8 @@ private theorem isModuleTopology_completionAlgebraOfMap :
       (PseudoMetricSpace.toIsCompletelyPseudoMetrizableSpace (X := completion K B))
   Huber.IsTateRing.isModuleTopology (A := completion K A) (M := completion K B)
 
-/-- The `A`-module topology on a finite `A`-algebra `B` is induced by `toCompletion K B`. -/
+/-- The {lean}`A`-module topology on a finite {lean}`A`-algebra {lean}`B` is induced by
+{lean}`toCompletion K B`. -/
 private theorem moduleTopology_eq_induced_toCompletion [TopologicalSpace A]
     (hA : Topology.IsInducing (toCompletion K A)) :
     moduleTopology A B = TopologicalSpace.induced (toCompletion K B) inferInstance := by
@@ -303,16 +322,16 @@ private theorem moduleTopology_eq_induced_toCompletion [TopologicalSpace A]
     simp [h, e, completionTensorLinearEquiv]
   exact (hcomp ▸ h.isEmbedding.comp hemb).eq_induced
 
-/-- **A finite algebra carries its module topology** (Grosse-Klönne, Theorem 1.12 (d)). If the
-dagger algebras `A` and `B` carry the topologies induced by their completion maps and `B` is finite
-over `A`, then the topology of `B` is the `A`-module topology. -/
+/-- *A finite algebra carries its module topology* (Grosse-Klönne, Theorem 1.12 (d)). If the dagger
+algebras {lean}`A` and {lean}`B` carry the topologies induced by their completion maps and {lean}`B`
+is finite over {lean}`A`, then the topology of {lean}`B` is the {lean}`A`-module topology. -/
 theorem isModuleTopology_of_isInducing [TopologicalSpace A] [TopologicalSpace B]
     (hA : Topology.IsInducing (toCompletion K A)) (hB : Topology.IsInducing (toCompletion K B)) :
     IsModuleTopology A B :=
   ⟨hB.eq_induced.trans (moduleTopology_eq_induced_toCompletion hA).symm⟩
 
 /-- The structure map of a finite algebra is strict for the topologies induced by the completion
-maps of the dagger algebras `A` and `B`. -/
+maps of the dagger algebras {lean}`A` and {lean}`B`. -/
 private theorem isStrictMap_algebraMap_of_isInducing [TopologicalSpace A] [TopologicalSpace B]
     (hA : Topology.IsInducing (toCompletion K A)) (hB : Topology.IsInducing (toCompletion K B)) :
     Topology.IsStrictMap (algebraMap A B) :=
@@ -332,12 +351,13 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A B : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [CommRing B] [Algebra K B] [IsDaggerAlgebra K B] {φ : A →ₐ[K] B}
 
-/-- A morphism of dagger algebras is injective if its completion is, since `A → Â` is injective. -/
+/-- A morphism of dagger algebras is injective if its completion is, since {forward_lean}`A → Â` is
+injective. -/
 theorem injective_of_daggerCompletionMap_injective
     (h : Function.Injective φ.daggerCompletionMap) : Function.Injective φ := fun x y hxy ↦
   toCompletion_injective (K := K) (A := A) <| h <| by simp [hxy]
 
-/-- **The completion of a finite morphism of dagger algebras is finite.** -/
+/-- *The completion of a finite morphism of dagger algebras is finite.* -/
 theorem Finite.daggerCompletionMap (hφ : φ.Finite) : φ.daggerCompletionMap.Finite := by
   let := φ.toAlgebra
   let := IsScalarTower.of_algHom φ
@@ -345,7 +365,7 @@ theorem Finite.daggerCompletionMap (hφ : φ.Finite) : φ.daggerCompletionMap.Fi
   -- Under `φ.toAlgebra`, `IsScalarTower.toAlgHom K A B` and `algebraMap A B` are `φ` by definition.
   exact finite_daggerCompletionMap_toAlgHom (K := K) (A := A) (B := B)
 
-/-- **A finite morphism of dagger algebras is injective iff its completion is.** -/
+/-- *A finite morphism of dagger algebras is injective iff its completion is.* -/
 theorem daggerCompletionMap_injective_iff (hφ : φ.Finite) :
     Function.Injective φ.daggerCompletionMap ↔ Function.Injective φ := by
   let := φ.toAlgebra
@@ -353,7 +373,7 @@ theorem daggerCompletionMap_injective_iff (hφ : φ.Finite) :
   have : Module.Finite A B := hφ
   exact daggerCompletionMap_toAlgHom_injective_iff (K := K) (A := A) (B := B)
 
-/-- **A finite morphism of dagger algebras is surjective iff its completion is.** -/
+/-- *A finite morphism of dagger algebras is surjective iff its completion is.* -/
 theorem daggerCompletionMap_surjective_iff (hφ : φ.Finite) :
     Function.Surjective φ.daggerCompletionMap ↔ Function.Surjective φ := by
   let := φ.toAlgebra
@@ -361,12 +381,12 @@ theorem daggerCompletionMap_surjective_iff (hφ : φ.Finite) :
   have : Module.Finite A B := hφ
   exact daggerCompletionMap_toAlgHom_surjective_iff (K := K) (A := A) (B := B)
 
-/-- **A finite morphism of dagger algebras is bijective iff its completion is.** -/
+/-- *A finite morphism of dagger algebras is bijective iff its completion is.* -/
 theorem daggerCompletionMap_bijective_iff (hφ : φ.Finite) :
     Function.Bijective φ.daggerCompletionMap ↔ Function.Bijective φ :=
   and_congr (daggerCompletionMap_injective_iff hφ) (daggerCompletionMap_surjective_iff hφ)
 
-/-- **The completion of a finite morphism of dagger algebras is strict** (Grosse-Klönne,
+/-- *The completion of a finite morphism of dagger algebras is strict* (Grosse-Klönne,
 Theorem 1.12 (e)). -/
 theorem isStrictMap_daggerCompletionMap (hφ : φ.Finite) :
     Topology.IsStrictMap φ.daggerCompletionMap :=
@@ -374,7 +394,7 @@ theorem isStrictMap_daggerCompletionMap (hφ : φ.Finite) :
   IsAffinoidAlgebra.isStrictMap_of_finite (K := K) (A := completion K A) (B := completion K B)
     isAffinoidAlgebra_completion φ.daggerCompletionMap hφ.daggerCompletionMap
 
-/-- **A finite morphism of dagger algebras is strict** (Grosse-Klönne, Theorem 1.12 (e)), for the
+/-- *A finite morphism of dagger algebras is strict* (Grosse-Klönne, Theorem 1.12 (e)), for the
 topologies induced by the completion maps. -/
 theorem Finite.isStrictMap_of_isInducing [TopologicalSpace A] [TopologicalSpace B]
     (hφ : φ.Finite) (hA : Topology.IsInducing (toCompletion K A))

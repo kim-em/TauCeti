@@ -9,64 +9,70 @@ public import TauCeti.RingTheory.CyclicCohomology.Cochain
 import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.BigOperators.AlternatingSum
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cyclic operator, the bar coboundary and Connes' operator `B`
+# The cyclic operator, the bar coboundary and Connes' operator $`B`
 
-For an `R`-algebra `A` and an `R`-module `M`, this file constructs the operators on the
-`M`-valued multilinear cochains `Cⁿ` of `A` from which Connes' cyclic bicomplex and the
-`(b, B)` mixed complex are built:
+For an $`R`-algebra $`A` and an $`R`-module $`M`, this file constructs the operators on the
+$`M`-valued multilinear cochains $`C^n` of $`A` from which Connes' cyclic bicomplex and the
+$`(b, B)` mixed complex are built:
 
-* the cyclic operator `λ : Cⁿ → Cⁿ`, `(λφ)(a₀, …, aₙ) = (-1)ⁿ φ(aₙ, a₀, …, aₙ₋₁)`, whose fixed
-  points are the cyclic cochains and which satisfies `λⁿ⁺¹ = 1`;
-* the cyclic norm `N = 1 + λ + ⋯ + λⁿ`;
-* the bar coboundary `b' : Cⁿ → Cⁿ⁺¹`, the alternating sum of all Hochschild cofaces but the
+* the cyclic operator $`\lambda : C^n \to C^n`,
+  $`(\lambda\varphi)(a_0, \ldots, a_n) = (-1)^n \varphi(a_n, a_0, \ldots, a_{n-1})`, whose fixed
+  points are the cyclic cochains and which satisfies $`\lambda^{n+1} = 1`;
+* the cyclic norm $`N = 1 + \lambda + \cdots + \lambda^n`;
+* the bar coboundary $`b' : C^n \to C^{n+1}`, the alternating sum of all Hochschild cofaces but the
   last one;
-* for unital `A`, the contraction `s : Cⁿ⁺¹ → Cⁿ`, `(sφ)(a₀, …, aₙ) = φ(1, a₀, …, aₙ)`, of the
-  bar complex;
-* Connes' operator `B = N s (1 - λ) : Cⁿ⁺¹ → Cⁿ`.
+* for unital $`A`, the contraction $`s : C^{n+1} \to C^n`,
+  $`(s\varphi)(a_0, \ldots, a_n) = \varphi(1, a_0, \ldots, a_n)`, of the bar complex;
+* Connes' operator $`B = N s (1 - \lambda) : C^{n+1} \to C^n`.
 
-The identities `(1 - λ) b = b' (1 - λ)` and `b N = N b'` are the commutation relations of the
-cyclic bicomplex, whose columns alternate between `b` and `-b'` and whose rows alternate between
-`1 - λ` and `N`. Together with `b' s + s b' = 1` they give `B ∘ B = 0` and `b B + B b = 0`, so
-that `(C*, b, B)` is a mixed complex. These are the cochain (transposed) forms of the chain-level
-identities in Loday's book; for example `B` is the transpose of `(1 - t) s N`. The operator `B`
-vanishes on cyclic cochains and takes values in them.
+The identities $`(1 - \lambda) b = b' (1 - \lambda)` and $`b N = N b'` are the commutation relations
+of the cyclic bicomplex, whose columns alternate between $`b` and $`-b'` and whose rows alternate
+between $`1 - \lambda` and $`N`. Together with $`b' s + s b' = 1` they give $`B \circ B = 0` and
+$`b B + B b = 0`, so that $`(C^*, b, B)` is a mixed complex. These are the cochain (transposed)
+forms of the chain-level identities in Loday's book; for example $`B` is the transpose of
+$`(1 - t) s N`. The operator $`B` vanishes on cyclic cochains and takes values in them.
 
-The bicomplex identities hold for nonunital and nonassociative `A`; among the results here only
-`b' ∘ b' = 0` uses associativity, and the identities for `B` only use that `1` is a left unit.
+The bicomplex identities hold for nonunital and nonassociative $`A`; among the results here only
+$`b' \circ b' = 0` uses associativity, and the identities for $`B` only use that $`1` is a left
+unit.
 
 ## Main definitions
 
-* `TauCeti.cyclicOperator`: the cyclic operator `λ`.
-* `TauCeti.cyclicNorm`: the cyclic norm `N`.
-* `TauCeti.barCoboundary`: the bar coboundary `b'`.
-* `TauCeti.barContraction`: the contraction `s` of the bar complex of a unital algebra.
-* `TauCeti.connesB`: Connes' operator `B`.
+* {forward}`TauCeti.cyclicOperator`: the cyclic operator $`\lambda`.
+* {forward}`TauCeti.cyclicNorm`: the cyclic norm $`N`.
+* {forward}`TauCeti.barCoboundary`: the bar coboundary $`b'`.
+* {forward}`TauCeti.barContraction`: the contraction $`s` of the bar complex of a unital algebra.
+* {forward}`TauCeti.connesB`: Connes' operator $`B`.
 
 ## Main results
 
-* `TauCeti.cyclicOperator_pow_eq_one`: `λⁿ⁺¹ = 1`.
-* `TauCeti.mem_cyclicCochains_iff_cyclicOperator_apply_eq_self`: the cyclic cochains are the
-  fixed points of `λ`.
-* `TauCeti.barCoboundary_barCoboundary`: `b' ∘ b' = 0`.
-* `TauCeti.one_sub_cyclicOperator_comp_hochschildCoboundary`: `(1 - λ) b = b' (1 - λ)`.
-* `TauCeti.cyclicNorm_hochschildCoface_of_mem_cyclicCochains`: `N (δᵢ φ) = (-1)ⁱ b φ` on cyclic
-  cochains.
-* `TauCeti.hochschildCoboundary_comp_cyclicNorm`: `b N = N b'`.
-* `TauCeti.barCoboundary_comp_barContraction_add_barContraction_comp_barCoboundary`:
-  `b' s + s b' = 1`.
-* `TauCeti.barCoboundary_barContraction_one_sub_cyclicOperator`: `b' s (1 - λ) φ = (1 - λ) φ`
-  for a Hochschild cocycle `φ`.
-* `TauCeti.connesB_comp_connesB`: `B ∘ B = 0`.
-* `TauCeti.hochschildCoboundary_comp_connesB_add_connesB_comp_hochschildCoboundary`:
-  `b B + B b = 0`.
-* `TauCeti.connesB_hochschildCoboundary_zero`: `B b = 0` on degree-zero cochains.
+* {forward}`TauCeti.cyclicOperator_pow_eq_one`: $`\lambda^{n+1} = 1`.
+* {forward}`TauCeti.mem_cyclicCochains_iff_cyclicOperator_apply_eq_self`: the cyclic cochains are
+  the fixed points of $`\lambda`.
+* {forward}`TauCeti.barCoboundary_barCoboundary`: $`b' \circ b' = 0`.
+* {forward}`TauCeti.one_sub_cyclicOperator_comp_hochschildCoboundary`:
+  $`(1 - \lambda) b = b' (1 - \lambda)`.
+* {forward}`TauCeti.cyclicNorm_hochschildCoface_of_mem_cyclicCochains`:
+  $`N (\delta_i \varphi) = (-1)^i b \varphi` on cyclic cochains.
+* {forward}`TauCeti.hochschildCoboundary_comp_cyclicNorm`: $`b N = N b'`.
+* {forward}`TauCeti.barCoboundary_comp_barContraction_add_barContraction_comp_barCoboundary`:
+  $`b' s + s b' = 1`.
+* {forward}`TauCeti.barCoboundary_barContraction_one_sub_cyclicOperator`:
+  $`b' s (1 - \lambda) \varphi = (1 - \lambda) \varphi` for a Hochschild cocycle $`\varphi`.
+* {forward}`TauCeti.connesB_comp_connesB`: $`B \circ B = 0`.
+* {forward}`TauCeti.hochschildCoboundary_comp_connesB_add_connesB_comp_hochschildCoboundary`:
+  $`b B + B b = 0`.
+* {forward}`TauCeti.connesB_hochschildCoboundary_zero`: $`B b = 0` on degree-zero cochains.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §§1.1, 2.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§1.1, 2.1.
 -/
 
 public section
@@ -82,7 +88,8 @@ section CyclicOperator
 variable (R A M : Type*) [Semiring R] [AddCommMonoid A] [Module R A] [AddCommGroup M]
   [Module R M] [SMulCommClass R R M]
 
-/-- The cyclic operator `λ` on `n`-cochains, `(λφ)(a₀, …, aₙ) = (-1)ⁿ φ(aₙ, a₀, …, aₙ₋₁)`. -/
+/-- The cyclic operator $`\lambda` on {lean}`n`-cochains,
+$`(\lambda\varphi)(a_0, \ldots, a_n) = (-1)^n \varphi(a_n, a_0, \ldots, a_{n-1})`. -/
 def cyclicOperator (n : ℕ) : Module.End R (MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A)
     M) where
   toFun φ := (-1 : ℤ) ^ n • φ.domDomCongr (finRotate (n + 1)).symm
@@ -95,15 +102,15 @@ def cyclicOperator (n : ℕ) : Module.End R (MultilinearMap (RingHom.id R) (fun 
 
 variable {R A M} {n : ℕ}
 
-/-- The cyclic operator rotates the arguments cyclically and multiplies by `(-1)ⁿ`. -/
+/-- The cyclic operator rotates the arguments cyclically and multiplies by $`(-1)^n`. -/
 @[simp]
 theorem cyclicOperator_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M)
     (a : Fin (n + 1) → A) :
     cyclicOperator R A M n φ a = (-1 : ℤ) ^ n • φ (a ∘ (finRotate (n + 1)).symm) :=
   (rfl)
 
-/-- The powers of the cyclic operator: `(λᵏφ)(a) = (-1)ⁿᵏ φ(a ∘ t⁻ᵏ)` for the cyclic rotation
-`t` of the arguments. -/
+/-- The powers of the cyclic operator: $`(\lambda^k\varphi)(a) = (-1)^{nk} \varphi(a \circ t^{-k})`
+for the cyclic rotation $`t` of the arguments. -/
 theorem cyclicOperator_pow_apply (k : ℕ) (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦
     A) M)
     (a : Fin (n + 1) → A) :
@@ -118,7 +125,7 @@ theorem cyclicOperator_pow_apply (k : ℕ) (φ : MultilinearMap (RingHom.id R) (
       mul_add_one, add_comm (n * k), pow_succ, Equiv.Perm.mul_def, Equiv.symm_trans,
       Equiv.coe_trans, comp_assoc]
 
-/-- The cyclic operator on `n`-cochains has order dividing `n + 1`. -/
+/-- The cyclic operator on {lean}`n`-cochains has order dividing $`n + 1`. -/
 theorem cyclicOperator_pow_eq_one (n : ℕ) : cyclicOperator R A M n ^ (n + 1) = 1 := by
   have hrot : finRotate (n + 1) ^ (n + 1) = 1 :=
     Equiv.ext fun c ↦ Fin.ext <| by
@@ -139,17 +146,17 @@ theorem mem_cyclicCochains_iff_cyclicOperator_apply_eq_self
   · rw [← h, smul_smul, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, one_smul]
 
 variable (R A M) in
-/-- The cyclic norm `N = 1 + λ + ⋯ + λⁿ` on `n`-cochains. -/
+/-- The cyclic norm $`N = 1 + \lambda + \cdots + \lambda^n` on {lean}`n`-cochains. -/
 def cyclicNorm (n : ℕ) : Module.End R (MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) :=
   ∑ k ∈ Finset.range (n + 1), cyclicOperator R A M n ^ k
 
 variable (R A M n) in
-/-- The cyclic norm is the sum of the powers `λᵏ`, `k ≤ n`, of the cyclic operator. -/
+/-- The cyclic norm is the sum of the powers $`\lambda^k`, $`k \le n`, of the cyclic operator. -/
 theorem cyclicNorm_def :
     cyclicNorm R A M n = ∑ k ∈ Finset.range (n + 1), cyclicOperator R A M n ^ k :=
   (rfl)
 
-/-- The cyclic norm evaluates as the signed sum of `φ` over the cyclic rotations of the
+/-- The cyclic norm evaluates as the signed sum of {lean}`φ` over the cyclic rotations of the
 arguments. -/
 theorem cyclicNorm_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M)
     (a : Fin (n + 1) → A) :
@@ -157,7 +164,7 @@ theorem cyclicNorm_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1
       ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n * k) • φ (a ∘ (finRotate (n + 1) ^ k).symm) := by
   simp [cyclicNorm_def, LinearMap.sum_apply, cyclicOperator_pow_apply]
 
-/-- The cyclic norm absorbs the cyclic operator on the left: `λ N = N`. -/
+/-- The cyclic norm absorbs the cyclic operator on the left: $`\lambda N = N`. -/
 @[simp]
 theorem cyclicOperator_mul_cyclicNorm :
     cyclicOperator R A M n * cyclicNorm R A M n = cyclicNorm R A M n := by
@@ -168,7 +175,7 @@ theorem cyclicOperator_mul_cyclicNorm :
   simp_rw [← pow_succ']
   exact h
 
-/-- The cyclic norm absorbs the cyclic operator on the right: `N λ = N`. -/
+/-- The cyclic norm absorbs the cyclic operator on the right: $`N \lambda = N`. -/
 @[simp]
 theorem cyclicNorm_mul_cyclicOperator :
     cyclicNorm R A M n * cyclicOperator R A M n = cyclicNorm R A M n := by
@@ -209,7 +216,7 @@ theorem cyclicNorm_apply_of_mem_cyclicCochains
   rw [Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul R,
     Nat.cast_add, Nat.cast_one]
 
-/-- The fixed-point submodule of the cyclic operator is the kernel of `1 - λ`. -/
+/-- The fixed-point submodule of the cyclic operator is the kernel of $`1 - \lambda`. -/
 theorem ker_one_sub_cyclicOperator :
     LinearMap.ker (1 - cyclicOperator R A M n) = cyclicCochains R A M n := by
   ext φ
@@ -225,15 +232,15 @@ section Face
 
 variable {A : Type*} {n : ℕ}
 
-/-- The zeroth Hochschild face of `(1, a₀, …, aₙ)` is `(a₀, …, aₙ)`. -/
+/-- The zeroth Hochschild face of $`(1, a_0, \ldots, a_n)` is $`(a_0, \ldots, a_n)`. -/
 theorem hochschildFace_zero_cons_one [MulOneClass A] (a : Fin (n + 1) → A) :
     hochschildFace 0 (Fin.cons 1 a : Fin (n + 2) → A) = a := by
   rw [← Fin.castSucc_zero, hochschildFace_castSucc]
   funext k
   cases k using Fin.cases <;> simp [Fin.contractNth]
 
-/-- A Hochschild face other than the last one of `(x, a₀, …, aₙ₊₁)` is `x` followed by the
-previous face of `(a₀, …, aₙ₊₁)`. -/
+/-- A Hochschild face other than the last one of $`(x, a_0, \ldots, a_{n+1})` is {lean}`x` followed
+by the previous face of $`(a_0, \ldots, a_{n+1})`. -/
 theorem hochschildFace_succ_castSucc_cons [Mul A] (i : Fin (n + 1)) (x : A)
     (a : Fin (n + 2) → A) :
     hochschildFace i.succ.castSucc (Fin.cons x a : Fin (n + 3) → A) =
@@ -253,7 +260,7 @@ variable {R A M : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [SMulCommClass R R M] {n : ℕ}
 
 /-- The cyclic operator turns the zeroth coface into the last one:
-`λ (δ₀ φ) = (-1)ⁿ⁺¹ δₙ₊₁ φ`. -/
+$`\lambda(\delta_0 \varphi) = (-1)^{n+1} \delta_{n+1} \varphi`. -/
 theorem cyclicOperator_hochschildCoface_zero (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n +
     1) ↦ A) M) :
     cyclicOperator R A M (n + 1) (hochschildCoface R A M 0 φ) =
@@ -261,7 +268,8 @@ theorem cyclicOperator_hochschildCoface_zero (φ : MultilinearMap (RingHom.id R)
   ext a
   simp [hochschildFace_zero_comp_finRotate_symm]
 
-/-- The cyclic operator moves the cofaces down: `λ (δᵢ₊₁ φ) = -δᵢ (λ φ)`. -/
+/-- The cyclic operator moves the cofaces down:
+$`\lambda(\delta_{i+1} \varphi) = -\delta_i(\lambda \varphi)`. -/
 theorem cyclicOperator_hochschildCoface_succ (i : Fin (n + 1))
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) :
     cyclicOperator R A M (n + 1) (hochschildCoface R A M i.succ φ) =
@@ -270,8 +278,8 @@ theorem cyclicOperator_hochschildCoface_succ (i : Fin (n + 1))
   simp only [cyclicOperator_apply, hochschildCoface_apply, hochschildFace_succ_comp_finRotate_symm,
     _root_.neg_apply, pow_succ' (-1 : ℤ) n, neg_one_mul, neg_smul]
 
-/-- The `k`-th power of the cyclic operator moves the `k`-th coface to the zeroth one:
-`λᵏ (δₖ φ) = (-1)ᵏ δ₀ (λᵏ φ)`. -/
+/-- The {lean}`k`-th power of the cyclic operator moves the {lean}`k`-th coface to the zeroth one:
+$`\lambda^k(\delta_k \varphi) = (-1)^k \delta_0(\lambda^k \varphi)`. -/
 theorem cyclicOperator_pow_hochschildCoface (k : ℕ) (hk : k < n + 2)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) :
     (cyclicOperator R A M (n + 1) ^ k) (hochschildCoface R A M ⟨k, hk⟩ φ) =
@@ -296,14 +304,14 @@ variable (R A M : Type*) [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M]
 
-/-- The bar coboundary `b' : Cⁿ → Cⁿ⁺¹`, the alternating sum `∑_{i ≤ n} (-1)ⁱ δᵢ` of the
-Hochschild cofaces other than the last one. -/
+/-- The bar coboundary $`b' : C^n \to C^{n+1}`, the alternating sum
+$`\sum_{i \le n} (-1)^i \delta_i` of the Hochschild cofaces other than the last one. -/
 def barCoboundary (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M :=
   ∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) • hochschildCoface R A M i.castSucc
 
-/-- Defining formula for `barCoboundary` as an alternating sum of Hochschild cofaces. -/
+/-- Defining formula for {name}`barCoboundary` as an alternating sum of Hochschild cofaces. -/
 theorem barCoboundary_def (n : ℕ) :
     barCoboundary R A M n =
       ∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) • hochschildCoface R A M i.castSucc :=
@@ -311,8 +319,10 @@ theorem barCoboundary_def (n : ℕ) :
 
 variable {R A M} {n : ℕ}
 
-/-- The bar coboundary evaluates as the alternating sum of `φ` on the contractions of adjacent
-entries, `(b'φ)(a₀, …, aₙ₊₁) = ∑_{j ≤ n} (-1)ʲ φ(a₀, …, aⱼaⱼ₊₁, …, aₙ₊₁)`. -/
+/-- The bar coboundary evaluates as the alternating sum of {lean}`φ` on the contractions of adjacent
+entries,
+$`(b'\varphi)(a_0, \ldots, a_{n+1}) = \sum_{j \le n} (-1)^j \varphi(a_0, \ldots, a_ja_{j+1}, \ldots, a_{n+1})`.
+-/
 @[simp]
 theorem barCoboundary_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M)
     (a : Fin (n + 2) → A) :
@@ -320,7 +330,7 @@ theorem barCoboundary_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n 
       ∑ j : Fin (n + 1), (-1 : ℤ) ^ (j : ℕ) • φ (Fin.contractNth j.castSucc (· * ·) a) := by
   simp [barCoboundary]
 
-/-- The Hochschild coboundary of `φ` is the alternating sum of its cofaces. -/
+/-- The Hochschild coboundary of {lean}`φ` is the alternating sum of its cofaces. -/
 private theorem hochschildCoboundary_eq_sum (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1)
     ↦ A) M) :
     hochschildCoboundary R A M n φ =
@@ -339,7 +349,7 @@ theorem hochschildCoboundary_eq_barCoboundary_add
   simp
 
 /-- Conjugating the Hochschild coboundary by the cyclic operator gives the bar coboundary up to
-the last coface: `λ (b φ) = b' (λ φ) + (-1)ⁿ⁺¹ δₙ₊₁ φ`. -/
+the last coface: $`\lambda(b \varphi) = b'(\lambda \varphi) + (-1)^{n+1} \delta_{n+1} \varphi`. -/
 theorem cyclicOperator_hochschildCoboundary (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1)
     ↦ A) M) :
     cyclicOperator R A M (n + 1) (hochschildCoboundary R A M n φ) =
@@ -355,7 +365,8 @@ theorem cyclicOperator_hochschildCoboundary (φ : MultilinearMap (RingHom.id R) 
     pow_succ, mul_neg_one, neg_smul, smul_neg, neg_neg]
 
 variable (R A M n) in
-/-- The first commutation relation of the cyclic bicomplex: `(1 - λ) b = b' (1 - λ)`. -/
+/-- The first commutation relation of the cyclic bicomplex: $`(1 - \lambda) b = b' (1 - \lambda)`.
+-/
 theorem one_sub_cyclicOperator_comp_hochschildCoboundary :
     (1 - cyclicOperator R A M (n + 1)) ∘ₗ hochschildCoboundary R A M n =
       barCoboundary R A M n ∘ₗ (1 - cyclicOperator R A M n) := by
@@ -365,8 +376,8 @@ theorem one_sub_cyclicOperator_comp_hochschildCoboundary :
     hochschildCoboundary_eq_barCoboundary_add, map_sub]
   abel
 
-/-- `N (b' φ) = N (δ₀ (N φ))`: after the cyclic norm, every face of the bar coboundary becomes
-the zeroth one. -/
+/-- $`N(b' \varphi) = N(\delta_0(N \varphi))`: after the cyclic norm, every face of the bar
+coboundary becomes the zeroth one. -/
 private theorem cyclicNorm_barCoboundary (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦
     A) M) :
     cyclicNorm R A M (n + 1) (barCoboundary R A M n φ) =
@@ -386,8 +397,8 @@ private theorem cyclicNorm_barCoboundary (φ : MultilinearMap (RingHom.id R) (fu
   congr 2
   rw [cyclicNorm_def, LinearMap.sum_apply]
 
-/-- On a cyclic `n`-cochain `φ`, the cyclic norm of the `i`-th Hochschild coface is `(-1)ⁱ` times
-the Hochschild coboundary `b φ`. -/
+/-- On a cyclic {lean}`n`-cochain {lean}`φ`, the cyclic norm of the {lean}`i`-th Hochschild coface
+is $`(-1)^i` times the Hochschild coboundary $`b \varphi`. -/
 theorem cyclicNorm_hochschildCoface_of_mem_cyclicCochains
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M}
     (hφ : φ ∈ cyclicCochains R A M n)
@@ -428,7 +439,7 @@ theorem cyclicNorm_hochschildCoface_of_mem_cyclicCochains
   rw [← hsign, ← map_zsmul (cyclicNorm R A M (n + 1)), hface i, ← _root_.mul_apply_eq_comp,
     cyclicNorm_mul_cyclicOperator_pow, ← hb]
 
-/-- `b (N φ) = N (δ₀ (N φ))`. -/
+/-- $`b(N \varphi) = N(\delta_0(N \varphi))`. -/
 private theorem hochschildCoboundary_cyclicNorm
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) :
     hochschildCoboundary R A M n (cyclicNorm R A M n φ) =
@@ -437,7 +448,7 @@ private theorem hochschildCoboundary_cyclicNorm
     (cyclicNorm_mem_cyclicCochains φ) 0).symm
 
 variable (R A M n) in
-/-- The second commutation relation of the cyclic bicomplex: `b N = N b'`. -/
+/-- The second commutation relation of the cyclic bicomplex: $`b N = N b'`. -/
 theorem hochschildCoboundary_comp_cyclicNorm :
     hochschildCoboundary R A M n ∘ₗ cyclicNorm R A M n =
       cyclicNorm R A M (n + 1) ∘ₗ barCoboundary R A M n := by
@@ -474,14 +485,16 @@ theorem barCoboundary_barCoboundary (φ : MultilinearMap (RingHom.id R) (fun _ :
 
 end BarAssoc
 
-/-! ### The contraction of the bar complex and Connes' operator `B` -/
+/-! ### The contraction of the bar complex and Connes' operator $`B` -/
 
 section Contraction
 
 variable (R A M : Type*) [Semiring R] [AddCommMonoid A] [One A] [Module R A] [AddCommGroup M]
   [Module R M] [SMulCommClass R R M]
 
-/-- The contraction `s : Cⁿ⁺¹ → Cⁿ` of the bar complex, `(sφ)(a₀, …, aₙ) = φ(1, a₀, …, aₙ)`. -/
+/-- The contraction $`s : C^{n+1} \to C^n` of the bar complex,
+$`(s\varphi)(a_0, \ldots, a_n) = \varphi(1, a_0, \ldots, a_n)`.
+-/
 def barContraction (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M where
@@ -500,7 +513,7 @@ def barContraction (n : ℕ) :
 
 variable {R A M} {n : ℕ}
 
-/-- The contraction evaluates `φ` with `1` inserted as the zeroth argument. -/
+/-- The contraction evaluates {lean}`φ` with $`1` inserted as the zeroth argument. -/
 @[simp]
 theorem barContraction_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M)
     (a : Fin (n + 1) → A) :
@@ -508,24 +521,25 @@ theorem barContraction_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n
   (rfl)
 
 variable (R A M) in
-/-- Connes' operator `B = N s (1 - λ) : Cⁿ⁺¹ → Cⁿ` on the cochains of a unital algebra. -/
+/-- Connes' operator $`B = N s (1 - \lambda) : C^{n+1} \to C^n` on the cochains of a unital algebra.
+-/
 def connesB (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M :=
   cyclicNorm R A M n ∘ₗ barContraction R A M n ∘ₗ (1 - cyclicOperator R A M (n + 1))
 
-/-- Connes' operator evaluates as `B φ = N (s (φ - λ φ))`. -/
+/-- Connes' operator evaluates as $`B \varphi = N(s(\varphi - \lambda \varphi))`. -/
 theorem connesB_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M) :
     connesB R A M n φ =
       cyclicNorm R A M n (barContraction R A M n (φ - cyclicOperator R A M (n + 1) φ)) :=
   (rfl)
 
-/-- Connes' operator `B` takes values in the cyclic cochains. -/
+/-- Connes' operator $`B` takes values in the cyclic cochains. -/
 theorem connesB_mem_cyclicCochains (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M) :
     connesB R A M n φ ∈ cyclicCochains R A M n :=
   cyclicNorm_mem_cyclicCochains _
 
-/-- Connes' operator `B` vanishes on cyclic cochains. -/
+/-- Connes' operator $`B` vanishes on cyclic cochains. -/
 theorem connesB_eq_zero_of_mem_cyclicCochains
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M} (hφ : φ ∈ cyclicCochains R A M
         (n + 1)) :
@@ -533,14 +547,14 @@ theorem connesB_eq_zero_of_mem_cyclicCochains
   rw [connesB_apply, mem_cyclicCochains_iff_cyclicOperator_apply_eq_self.1 hφ, sub_self, map_zero,
     map_zero]
 
-/-- Connes' operator `B` squares to zero. -/
+/-- Connes' operator $`B` squares to zero. -/
 @[simp]
 theorem connesB_connesB (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 3) ↦ A) M) :
     connesB R A M n (connesB R A M (n + 1) φ) = 0 :=
   connesB_eq_zero_of_mem_cyclicCochains (connesB_mem_cyclicCochains φ)
 
 variable (R A M n) in
-/-- Connes' operator `B` squares to zero, as a composite of linear maps. -/
+/-- Connes' operator $`B` squares to zero, as a composite of linear maps. -/
 theorem connesB_comp_connesB : connesB R A M n ∘ₗ connesB R A M (n + 1) = 0 :=
   LinearMap.ext connesB_connesB
 
@@ -552,8 +566,8 @@ variable {R A M : Type*} [Semiring R] [NonAssocSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M] {n : ℕ}
 
-/-- The contraction `s` is a contracting homotopy of the bar complex in degree zero:
-`s (b' φ) = φ`. -/
+/-- The contraction $`s` is a contracting homotopy of the bar complex in degree zero:
+$`s (b' \varphi) = \varphi`. -/
 @[simp]
 theorem barContraction_barCoboundary_zero (φ : MultilinearMap (RingHom.id R) (fun _ : Fin 1 ↦ A)
     M) :
@@ -563,8 +577,8 @@ theorem barContraction_barCoboundary_zero (φ : MultilinearMap (RingHom.id R) (f
     ← hochschildFace_castSucc, Fin.castSucc_zero, hochschildFace_zero_cons_one, Fin.val_zero,
     pow_zero, one_smul, add_zero]
 
-/-- The contraction `s` is a contracting homotopy of the bar complex in positive degrees:
-`b' (s φ) + s (b' φ) = φ`. -/
+/-- The contraction $`s` is a contracting homotopy of the bar complex in positive degrees:
+$`b'(s \varphi) + s(b' \varphi) = \varphi`. -/
 theorem barCoboundary_barContraction_add_barContraction_barCoboundary
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M) :
     barCoboundary R A M n (barContraction R A M n φ) +
@@ -577,7 +591,8 @@ theorem barCoboundary_barContraction_add_barContraction_barCoboundary
   rw [Fin.castSucc_zero, hochschildFace_zero_cons_one]
   abel
 
-/-- For a Hochschild cocycle `φ`, the contraction `s (1 - λ) φ` has bar coboundary `(1 - λ) φ`. -/
+/-- For a Hochschild cocycle {lean}`φ`, the contraction $`s (1 - \lambda) \varphi` has bar
+coboundary $`(1 - \lambda) \varphi`. -/
 theorem barCoboundary_barContraction_one_sub_cyclicOperator
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1 + 1) ↦ A) M}
     (hφ : hochschildCoboundary R A M (n + 1) φ = 0) :
@@ -590,7 +605,8 @@ theorem barCoboundary_barContraction_one_sub_cyclicOperator
     ((1 - cyclicOperator R A M (n + 1)) φ)
   rwa [← hb, map_zero, add_zero] at h
 
-/-- Connes' operator `B` anticommutes with the Hochschild coboundary: `b (B φ) + B (b φ) = 0`. -/
+/-- Connes' operator $`B` anticommutes with the Hochschild coboundary:
+$`b(B \varphi) + B(b \varphi) = 0`. -/
 theorem hochschildCoboundary_connesB_add_connesB_hochschildCoboundary
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M) :
     hochschildCoboundary R A M n (connesB R A M n φ) +
@@ -605,15 +621,15 @@ theorem hochschildCoboundary_connesB_add_connesB_hochschildCoboundary
     ← _root_.mul_apply_eq_comp, cyclicNorm_mul_cyclicOperator, sub_self]
 
 variable (R A M n) in
-/-- Connes' operator `B` anticommutes with the Hochschild coboundary, as linear maps:
-`b B + B b = 0`. -/
+/-- Connes' operator $`B` anticommutes with the Hochschild coboundary, as linear maps:
+$`b B + B b = 0`. -/
 theorem hochschildCoboundary_comp_connesB_add_connesB_comp_hochschildCoboundary :
     hochschildCoboundary R A M n ∘ₗ connesB R A M n +
       connesB R A M (n + 1) ∘ₗ hochschildCoboundary R A M (n + 1) = 0 :=
   LinearMap.ext hochschildCoboundary_connesB_add_connesB_hochschildCoboundary
 
-/-- The mixed-complex identity at the bottom degree: `B (b φ) = 0` for every degree-zero
-cochain `φ`. -/
+/-- The mixed-complex identity at the bottom degree: $`B(b \varphi) = 0` for every degree-zero
+cochain {lean}`φ`. -/
 @[simp]
 theorem connesB_hochschildCoboundary_zero (φ : MultilinearMap (RingHom.id R) (fun _ : Fin 1 ↦ A)
     M) :

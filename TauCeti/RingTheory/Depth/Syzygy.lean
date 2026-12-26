@@ -8,17 +8,20 @@ module
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.Resolution.ChainComplex
 public import TauCeti.RingTheory.Depth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth of syzygies
 
-`TauCeti.ExactStructure.FiniteResolution.inf_depth_add_le_depth_syzygy` iterates the depth
-lemma for `ModuleCat.depth` of short exact sequences. In particular,
-`TauCeti.ExactStructure.FiniteResolution.inf_depth_add_le_depth_syzygy_of_projective` bounds
-`Ideal.depth` of each syzygy in a finite segment of a finitely generated projective resolution.
-Both bounds also apply beyond the length, where the syzygy stays at its final value and
-the term at the length is that final syzygy.
-No minimality condition is needed, and the depth convention for the zero module is `⊤`.
+{forward}`TauCeti.ExactStructure.FiniteResolution.inf_depth_add_le_depth_syzygy` iterates the depth
+lemma for {name}`ModuleCat.depth` of short exact sequences. In particular,
+{forward}`TauCeti.ExactStructure.FiniteResolution.inf_depth_add_le_depth_syzygy_of_projective`
+bounds {name}`Ideal.depth` of each syzygy in a finite segment of a finitely generated projective
+resolution. Both bounds also apply beyond the length, where the syzygy stays at its final value and
+the term at the length is that final syzygy. No minimality condition is needed, and the depth
+convention for the zero module is `⊤`.
 -/
 
 public section
@@ -32,8 +35,9 @@ namespace TauCeti.ExactStructure.FiniteResolution
 variable {R : Type u} [CommRing R]
   {P : ObjectProperty (ModuleCat.{v} R)} {M : ModuleCat.{v} R}
 
-/-- If the first `j` resolving terms have depth relative to `N` at least `d`, the `j`-th syzygy
-has depth at least `min d (N.depth M + j)`, by the depth lemma (Stacks, Tag 00LX). -/
+/-- If the first {lean}`j` resolving terms have depth relative to {lean}`N` at least {name}`d`, the
+{lean}`j`-th syzygy has depth at least {lean}`min d (N.depth M + j)`, by the depth lemma (Stacks,
+Tag 00LX). -/
 theorem inf_depth_add_le_depth_syzygy [Small.{v} R]
     (r : (ExactStructure.abelian (ModuleCat.{v} R)).FiniteResolution P M) (N : ModuleCat.{v} R)
     {j : ℕ} {d : ℕ∞}
@@ -65,9 +69,9 @@ theorem inf_depth_add_le_depth_syzygy [Small.{v} R]
           exact inf_le_inf le_self_add le_rfl
         _ ≤ N.depth K + j := add_le_add_left hstep _
 
-/-- If the first `j` resolving terms are finitely generated projectives, the `j`-th syzygy
-has depth along `I` at least `min (I.depth R) (I.depth M + j)`. For `j ≤ r.length`
-the final syzygy need not be projective. -/
+/-- If the first {lean}`j` resolving terms are finitely generated projectives, the {lean}`j`-th
+syzygy has depth along {lean}`I` at least `min (I.depth R) (I.depth M + j)`. For
+{lean}`j ≤ r.length` the final syzygy need not be projective. -/
 theorem inf_depth_add_le_depth_syzygy_of_projective [Small.{v} R]
     (r : (ExactStructure.abelian (ModuleCat.{v} R)).FiniteResolution P M) (I : Ideal R) {j : ℕ}
     (hterm : ∀ i < j, Module.Finite R (r.term i) ∧ Module.Projective R (r.term i)) :

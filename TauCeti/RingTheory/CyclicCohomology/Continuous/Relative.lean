@@ -8,10 +8,12 @@ module
 public import TauCeti.RingTheory.CyclicCohomology.Continuous.Cohomology
 public import TauCeti.Topology.Algebra.Algebra.Unitization
 
+set_option doc.verso true
+
 /-!
 # Relative continuous cyclic cochains
 
-For a possibly nonunital topological algebra `A`, relative continuous cyclic cochains are the
+For a possibly nonunital topological algebra $`A`, relative continuous cyclic cochains are the
 kernel of restriction from its forced unitization to the scalars. The augmentation splits this
 restriction continuously for uniform convergence on products of bounded sets. The resulting
 projection commutes with the Hochschild differential, giving the relative continuous cyclic
@@ -25,10 +27,10 @@ It is not the reduced theory obtained from an algebra's own unit inclusion.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §1.4.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §1.4.
 
-The splitting uses Mathlib's `ContinuousLinearEquiv.equivOfRightInverse`.
+The splitting uses Mathlib's {name}`ContinuousLinearEquiv.equivOfRightInverse`.
 -/
 
 public section

@@ -7,34 +7,39 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Computable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computable cyclotomic integers
 
-This file defines `TauCeti.Cyclotomic e`, an exact, computable model of
-`ℤ[X] / (Polynomial.cyclotomic e ℤ)`.  Its elements are the `e.totient` coefficients of the
-canonical representative, in descending order; `TauCeti.Cyclotomic.coeff` reads off the coordinate
-of a single power of `ζ`.  Addition, negation, multiplication, and equality are genuine
-computations on finite lists of integers; multiplication convolves coefficient lists with
-`TauCeti.Polynomial.mulCoeffList` and then applies the computable cyclotomic reduction from
-`TauCeti.RingTheory.Polynomial.Cyclotomic.Computable`.
+This file defines {forward_lean}`TauCeti.Cyclotomic e`, an exact, computable model of
+$`\mathbb{Z}[X]` modulo {forward_lean}`Polynomial.cyclotomic e ℤ`. Its elements are the
+{forward_lean}`(e : ℕ).totient` coefficients of the canonical representative, in descending order;
+{forward}`TauCeti.Cyclotomic.coeff` reads off the coordinate of a single power of $`\zeta`.
+Addition, negation, multiplication, and equality are genuine computations on finite lists of
+integers; multiplication convolves coefficient lists with {name}`TauCeti.Polynomial.mulCoeffList`
+and then applies the computable cyclotomic reduction from
+{module}`TauCeti.RingTheory.Polynomial.Cyclotomic.Computable`.
 
-The coefficient accessor is additive (`TauCeti.Cyclotomic.coeffAddHom`), and multiplying by an
-integer cast scales each coordinate (`TauCeti.Cyclotomic.coeff_intCast_mul`, and
-`TauCeti.Cyclotomic.coeff_zsmul` for the scalar form).
+The coefficient accessor is additive ({forward}`TauCeti.Cyclotomic.coeffAddHom`), and multiplying by
+an integer cast scales each coordinate ({forward}`TauCeti.Cyclotomic.coeff_intCast_mul`, and
+{forward}`TauCeti.Cyclotomic.coeff_zsmul` for the scalar form).
 
-The ring is identified with Mathlib's `AdjoinRoot (Polynomial.cyclotomic e ℤ)`.  For nonzero `e`,
-evaluation at `exp (2 * π * I / e)` then gives the distinguished embedding into `ℂ` used to state
-the correctness of exact character-table computations.
+The ring is identified with Mathlib's {forward_lean}`AdjoinRoot (Polynomial.cyclotomic e ℤ)`. For
+nonzero $`e`, evaluation at $`\exp (2 \cdot \pi \cdot I / e)` then gives the distinguished embedding
+into $`\mathbb{C}` used to state the correctness of exact character-table computations.
 
-A ring homomorphism out of `Cyclotomic e` is determined by the image of `ζ`
-(`TauCeti.Cyclotomic.ringHom_ext`).  Evaluating at a root of the cyclotomic polynomial gives a ring
-homomorphism (`TauCeti.Cyclotomic.evalRingHom`); `TauCeti.Cyclotomic.evalCoeffs` evaluates a
-coefficient list by Horner's rule.  Evaluation specialises to the reduction modulo a prime `p` at a
-primitive `e`-th root in `ZMod p` (`TauCeti.Cyclotomic.reduce`, bundled as
-`TauCeti.Cyclotomic.reduceRingHom`) and to the complex embedding
-`TauCeti.Cyclotomic.complexEmbedding`, which is injective
-(`TauCeti.Cyclotomic.complexEmbedding_injective`).
+A ring homomorphism out of {forward_lean (ns := TauCeti.Cyclotomic)}`Cyclotomic e` is determined by
+the image of $`\zeta` ({forward}`TauCeti.Cyclotomic.ringHom_ext`). Evaluating at a root of the
+cyclotomic polynomial gives a ring homomorphism ({forward}`TauCeti.Cyclotomic.evalRingHom`);
+{forward}`TauCeti.Cyclotomic.evalCoeffs` evaluates a coefficient list by Horner's rule. Evaluation
+specialises to the reduction modulo a prime $`p` at a primitive $`e`-th root in
+{forward_lean}`ZMod p` ({forward}`TauCeti.Cyclotomic.reduce`, bundled as
+{forward}`TauCeti.Cyclotomic.reduceRingHom`) and to the complex embedding
+{forward}`TauCeti.Cyclotomic.complexEmbedding`, which is injective
+({forward}`TauCeti.Cyclotomic.complexEmbedding_injective`).
 -/
 
 public section
@@ -45,7 +50,7 @@ namespace TauCeti
 
 /-! ## The exact ring -/
 
-/-- Exact `e`-th cyclotomic integers, represented by the `e.totient` coefficients of the
+/-- Exact {lean}`e`-th cyclotomic integers, represented by the {lean}`e.totient` coefficients of the
 canonical polynomial representative in descending order. -/
 @[expose] def Cyclotomic (e : ℕ) : Type _ := {l : List ℤ // l.length = e.totient}
 
@@ -65,27 +70,27 @@ theorem length_coeffs (x : Cyclotomic e) : x.coeffs.length = e.totient := x.prop
 /-- An exact cyclotomic integer is determined by its coefficient list. -/
 theorem ext_coeffs {x y : Cyclotomic e} (h : x.coeffs = y.coeffs) : x = y := Subtype.ext h
 
-/-- The coordinate of `ζ ^ j` on the power basis `ζ ^ (φ e - 1), …, ζ, 1`.  Since
-`TauCeti.Cyclotomic.coeffs` is in descending order this reads it backwards, and it is `0` beyond
-the `e.totient` slots the basis has. -/
+/-- The coordinate of $`\zeta^j` on the power basis $`\zeta^{\varphi e - 1}, \ldots, \zeta, 1`.
+Since {name}`TauCeti.Cyclotomic.coeffs` is in descending order this reads it backwards, and it is
+$`0` beyond the {lean}`e.totient` slots the basis has. -/
 @[expose] def coeff (x : Cyclotomic e) (j : ℕ) : ℤ := x.coeffs.reverse.getD j 0
 
-/-- There is no coordinate beyond the `e.totient` elements of the power basis. -/
+/-- There is no coordinate beyond the {lean}`e.totient` elements of the power basis. -/
 theorem coeff_eq_zero_of_totient_le (x : Cyclotomic e) {j : ℕ} (h : e.totient ≤ j) :
     x.coeff j = 0 := by
   rw [coeff, List.getD_eq_getElem?_getD, List.getElem?_eq_none (by simpa using h),
     Option.getD_none]
 
 /-- An exact cyclotomic integer is determined by its coordinates on the power basis.  Only the
-`e.totient` coordinates the basis has are needed: the rest vanish by
-`TauCeti.Cyclotomic.coeff_eq_zero_of_totient_le`. -/
+{lean}`e.totient` coordinates the basis has are needed: the rest vanish by
+{name}`TauCeti.Cyclotomic.coeff_eq_zero_of_totient_le`. -/
 @[ext]
 theorem ext {x y : Cyclotomic e} (h : ∀ j : Fin e.totient, x.coeff j = y.coeff j) : x = y := by
   refine ext_coeffs (List.reverse_injective (List.ext_getElem (by simp) fun j hj hj' => ?_))
   have hj₁ := h ⟨j, by simpa using hj⟩
   rwa [coeff, coeff, List.getD_eq_getElem _ _ hj, List.getD_eq_getElem _ _ hj'] at hj₁
 
-/-- Reduce a descending coefficient list modulo `Φ_e` and regard the result as an exact
+/-- Reduce a descending coefficient list modulo $`\Phi_e` and regard the result as an exact
 cyclotomic integer. -/
 @[expose] def ofCoeffList (e : ℕ) (l : List ℤ) : Cyclotomic e :=
   ⟨modByCyclotomic e l, length_modByCyclotomic e l⟩
@@ -94,8 +99,8 @@ cyclotomic integer. -/
 theorem coeffs_ofCoeffList (e : ℕ) (l : List ℤ) :
     (ofCoeffList e l).coeffs = modByCyclotomic e l := rfl
 
-/-- A coefficient list that already has the canonical length `φ e` is its own reduction modulo
-`Φ_e`, the polynomial it presents having degree less than `φ e` already. -/
+/-- A coefficient list that already has the canonical length $`\varphi e` is its own reduction
+modulo $`\Phi_e`, the polynomial it presents having degree less than $`\varphi e` already. -/
 theorem coeffs_ofCoeffList_of_length_eq {l : List ℤ} (h : l.length = e.totient) :
     (ofCoeffList e l).coeffs = l :=
   (ofCoeffList_reverse_inj (by simp [h])).1
@@ -140,19 +145,19 @@ instance : Pow (Cyclotomic e) ℕ := ⟨fun x n => npowRec n x⟩
 instance : NatCast (Cyclotomic e) := ⟨fun n => ofCoeffList e [n]⟩
 instance : IntCast (Cyclotomic e) := ⟨fun z => ofCoeffList e [z]⟩
 
-/-! The notation of the classes above, and the fields of the `CommRing` structure assembled below,
-are the standalone operations defined here.  The next few lemmas name that identification once, so
-that the proofs which need it can rewrite rather than appeal to definitional unfolding.  None of
-them is `simp`: they unfold arithmetic into coefficient lists, which is the opposite direction to
-the normal form everything else is stated in. -/
+/-! The notation of the classes above, and the fields of the {name}`CommRing` structure assembled
+below, are the standalone operations defined here. The next few lemmas name that identification
+once, so that the proofs which need it can rewrite rather than appeal to definitional unfolding.
+None of them is {tactic}`simp`: they unfold arithmetic into coefficient lists, which is the opposite
+direction to the normal form everything else is stated in. -/
 
-/-- Zero is the reduction `ofCoeffList e []` of the empty coefficient list. -/
+/-- Zero is the reduction {lean}`ofCoeffList e []` of the empty coefficient list. -/
 theorem zero_def : (0 : Cyclotomic e) = ofCoeffList e [] := rfl
 
-/-- One is the reduction `ofCoeffList e [1]` of the coefficient list `[1]`. -/
+/-- One is the reduction {lean}`ofCoeffList e [1]` of the coefficient list $`[1]`. -/
 theorem one_def : (1 : Cyclotomic e) = ofCoeffList e [1] := rfl
 
-/-- An integer cast is the reduction `ofCoeffList e [z]` of its singleton coefficient list. -/
+/-- An integer cast is the reduction {lean}`ofCoeffList e [z]` of its singleton coefficient list. -/
 theorem intCast_def (z : ℤ) : (z : Cyclotomic e) = ofCoeffList e [z] := rfl
 
 /-- Addition adds coefficient lists entrywise. -/
@@ -162,7 +167,7 @@ theorem add_def (x y : Cyclotomic e) :
 /-- Negation negates every coefficient. -/
 theorem neg_def (x : Cyclotomic e) : -x = ofCoeffList e (x.coeffs.map (-·)) := rfl
 
-/-- Multiplication convolves coefficient lists and reduces modulo `Φ_e`. -/
+/-- Multiplication convolves coefficient lists and reduces modulo $`\Phi_e`. -/
 theorem mul_def (x y : Cyclotomic e) :
     x * y = ofCoeffList e (mulCoeffList x.coeffs y.coeffs) := rfl
 
@@ -176,7 +181,7 @@ polynomial representative. -/
 theorem coeff_toPolynomial (x : Cyclotomic e) (j : ℕ) : x.toPolynomial.coeff j = x.coeff j := by
   rw [toPolynomial, Polynomial.coeff_ofCoeffList, coeff]
 
-/-- The comparison map from computable cyclotomic integers to Mathlib's quotient by `Φ_e`. -/
+/-- The comparison map from computable cyclotomic integers to Mathlib's quotient by $`\Phi_e`. -/
 noncomputable def toAdjoinRoot (x : Cyclotomic e) : AdjoinRoot (cyclotomic e ℤ) :=
   AdjoinRoot.mk _ x.toPolynomial
 
@@ -192,7 +197,7 @@ theorem toPolynomial_modByMonic (x : Cyclotomic e) :
     x.toPolynomial %ₘ cyclotomic e ℤ = x.toPolynomial :=
   (modByMonic_eq_self_iff (cyclotomic.monic e ℤ)).2 x.degree_toPolynomial_lt
 
-/-- The comparison with `AdjoinRoot` is injective. -/
+/-- The comparison with {name}`AdjoinRoot` is injective. -/
 theorem toAdjoinRoot_injective : Function.Injective (toAdjoinRoot : Cyclotomic e → _) := by
   intro x y h
   have h' := congrArg (AdjoinRoot.modByMonicHom (cyclotomic.monic e ℤ)) h
@@ -201,7 +206,7 @@ theorem toAdjoinRoot_injective : Function.Injective (toAdjoinRoot : Cyclotomic e
     ((ofCoeffList_reverse_inj (x.length_coeffs.trans y.length_coeffs.symm)).1 h')
 
 /-- The comparison map sends the exact cyclotomic integer built from a coefficient list to the
-class of the polynomial with those coefficients: reduction modulo `Φ_e` is invisible in the
+class of the polynomial with those coefficients: reduction modulo $`\Phi_e` is invisible in the
 quotient. -/
 @[simp]
 theorem toAdjoinRoot_ofCoeffList (l : List ℤ) :
@@ -268,7 +273,7 @@ instance : CommRing (Cyclotomic e) := fast_instance% by
     simp [toAdjoinRoot_ofCoeffList, Polynomial.ofCoeffList_cons]
   · simp [intCast_def, toAdjoinRoot_ofCoeffList, Polynomial.ofCoeffList_cons]
 
-/-- Every coordinate of `0` vanishes, its canonical representative being the zero polynomial. -/
+/-- Every coordinate of $`0` vanishes, its canonical representative being the zero polynomial. -/
 @[simp]
 theorem coeff_zero (j : ℕ) : (0 : Cyclotomic e).coeff j = 0 := by
   have hdvd : cyclotomic e ℤ ∣ (0 : Cyclotomic e).toPolynomial := by
@@ -298,21 +303,21 @@ theorem coeff_natCast [NeZero e] (n j : ℕ) :
     (n : Cyclotomic e).coeff j = if j = 0 then (n : ℤ) else 0 := by
   exact_mod_cast coeff_intCast (e := e) (n : ℤ) j
 
-/-- The power-basis coordinate of `1` is the Kronecker delta at `0` when the conductor is
+/-- The power-basis coordinate of $`1` is the Kronecker delta at $`0` when the conductor is
 nonzero. -/
 @[simp]
 theorem coeff_one [NeZero e] (j : ℕ) : (1 : Cyclotomic e).coeff j = if j = 0 then 1 else 0 := by
   exact_mod_cast coeff_intCast (e := e) 1 j
 
-/-- A numeral at least `2` has only a constant power-basis coordinate when the conductor is
+/-- A numeral at least $`2` has only a constant power-basis coordinate when the conductor is
 nonzero. -/
 @[simp]
 theorem coeff_ofNat [NeZero e] (n : ℕ) [n.AtLeastTwo] (j : ℕ) :
     (ofNat(n) : Cyclotomic e).coeff j = if j = 0 then ofNat(n) else 0 :=
   coeff_natCast (e := e) n j
 
-/-- **Multiplication by an integer constant scales every coefficient.**  A constant multiple
-raises no power of `ζ`, so no reduction modulo `Φ_e` takes place. -/
+/-- *Multiplication by an integer constant scales every coefficient.*  A constant multiple
+raises no power of $`\zeta`, so no reduction modulo $`\Phi_e` takes place. -/
 @[simp]
 theorem coeffs_intCast_mul (z : ℤ) (x : Cyclotomic e) :
     ((z : Cyclotomic e) * x).coeffs = x.coeffs.map (z * ·) := by
@@ -333,13 +338,13 @@ theorem coeffs_natCast_mul (n : ℕ) (x : Cyclotomic e) :
     ((n : Cyclotomic e) * x).coeffs = x.coeffs.map ((n : ℤ) * ·) := by
   exact_mod_cast coeffs_intCast_mul (n : ℤ) x
 
-/-- Multiplication by a numeral at least `2` scales every coefficient. -/
+/-- Multiplication by a numeral at least $`2` scales every coefficient. -/
 @[simp]
 theorem coeffs_ofNat_mul (n : ℕ) [n.AtLeastTwo] (x : Cyclotomic e) :
     ((ofNat(n) : Cyclotomic e) * x).coeffs = x.coeffs.map (ofNat(n) * ·) :=
   coeffs_natCast_mul n x
 
-/-! ## Comparison with `AdjoinRoot` -/
+/-! ## Comparison with {name}`AdjoinRoot` -/
 
 /-- The ring homomorphism identifying exact cyclotomic integers with the polynomial quotient. -/
 noncomputable def toAdjoinRootRingHom : Cyclotomic e →+* AdjoinRoot (cyclotomic e ℤ) where
@@ -406,7 +411,7 @@ theorem coeff_natCast_mul (n : ℕ) (x : Cyclotomic e) (j : ℕ) :
     ((n : Cyclotomic e) * x).coeff j = n * x.coeff j := by
   exact_mod_cast coeff_intCast_mul (n : ℤ) x j
 
-/-- Multiplying by a numeral at least `2` scales every power-basis coefficient. -/
+/-- Multiplying by a numeral at least $`2` scales every power-basis coefficient. -/
 @[simp]
 theorem coeff_ofNat_mul (n : ℕ) [n.AtLeastTwo] (x : Cyclotomic e) (j : ℕ) :
     ((ofNat(n) : Cyclotomic e) * x).coeff j = ofNat(n) * x.coeff j :=
@@ -418,7 +423,7 @@ theorem coeff_sum {ι : Type*} (s : Finset ι) (f : ι → Cyclotomic e) (j : �
     (∑ i ∈ s, f i).coeff j = ∑ i ∈ s, (f i).coeff j := by
   simpa only [coeffAddHom_apply] using map_sum (coeffAddHom e j) f s
 
-/-- Every class modulo `Φ_e` has an exact coefficient-vector representative. -/
+/-- Every class modulo $`\Phi_e` has an exact coefficient-vector representative. -/
 theorem toAdjoinRoot_surjective : Function.Surjective (toAdjoinRoot : Cyclotomic e → _) := by
   intro z
   obtain ⟨p, rfl⟩ := AdjoinRoot.mk_surjective z
@@ -429,7 +434,7 @@ private theorem toAdjoinRootRingHom_bijective :
     Function.Bijective (toAdjoinRootRingHom (e := e)) :=
   ⟨toAdjoinRoot_injective, toAdjoinRoot_surjective⟩
 
-/-- Exact cyclotomic integers are the quotient `ℤ[X] / (Φ_e)`. -/
+/-- Exact cyclotomic integers are the quotient $`\mathbb{Z}[X] / (\Phi_e)`. -/
 noncomputable def equivAdjoinRoot :
     Cyclotomic e ≃+* AdjoinRoot (cyclotomic e ℤ) :=
   RingEquiv.ofBijective toAdjoinRootRingHom toAdjoinRootRingHom_bijective
@@ -438,7 +443,7 @@ noncomputable def equivAdjoinRoot :
 theorem equivAdjoinRoot_apply (x : Cyclotomic e) : equivAdjoinRoot x = toAdjoinRoot x := by
   rw [equivAdjoinRoot, RingEquiv.ofBijective_apply, toAdjoinRootRingHom_apply]
 
-/-- The distinguished generator `ζ`, represented by the polynomial `X`. -/
+/-- The distinguished generator $`\zeta`, represented by the polynomial {name}`X`. -/
 @[expose] def zeta (e : ℕ) : Cyclotomic e := ofCoeffList e [1, 0]
 
 @[simp]
@@ -453,8 +458,8 @@ theorem equivAdjoinRoot_symm_root :
   equivAdjoinRoot.symm_apply_eq.2 (by rw [equivAdjoinRoot_apply, toAdjoinRoot_zeta])
 
 /-- A ring homomorphism out of the exact cyclotomic integers is determined by the image of the
-distinguished generator `ζ`: the integers admit a unique ring homomorphism, and `ζ` generates
-everything else. -/
+distinguished generator $`\zeta`: the integers admit a unique ring homomorphism, and $`\zeta`
+generates everything else. -/
 @[ext high]
 theorem ringHom_ext {R : Type*} [Semiring R] {g₁ g₂ : Cyclotomic e →+* R}
     (h : g₁ (zeta e) = g₂ (zeta e)) : g₁ = g₂ := by
@@ -472,7 +477,7 @@ noncomputable def evalRingHom {R : Type*} [CommRing R] (f : ℤ →+* R) (r : R)
     (hr : (cyclotomic e ℤ).eval₂ f r = 0) : Cyclotomic e →+* R :=
   (AdjoinRoot.lift f r hr).comp toAdjoinRootRingHom
 
-/-- Evaluation at a root of `Φ_e` is evaluation of the canonical polynomial representative. -/
+/-- Evaluation at a root of $`\Phi_e` is evaluation of the canonical polynomial representative. -/
 theorem evalRingHom_apply {R : Type*} [CommRing R] (f : ℤ →+* R) (r : R)
     (hr : (cyclotomic e ℤ).eval₂ f r = 0) (x : Cyclotomic e) :
     evalRingHom f r hr x = x.toPolynomial.eval₂ f r := by
@@ -487,22 +492,23 @@ theorem evalRingHom_ofCoeffList {R : Type*} [CommRing R] (f : ℤ →+* R) (r : 
   rw [evalRingHom, RingHom.comp_apply, toAdjoinRootRingHom_apply, toAdjoinRoot_ofCoeffList,
     AdjoinRoot.lift_mk]
 
-/-- Evaluation at a root `r` of `Φ_e` sends the distinguished generator `ζ` to `r`. -/
+/-- Evaluation at a root {lean}`r` of $`\Phi_e` sends the distinguished generator $`\zeta` to
+{lean}`r`. -/
 @[simp]
 theorem evalRingHom_zeta {R : Type*} [CommRing R] (f : ℤ →+* R) (r : R)
     (hr : (cyclotomic e ℤ).eval₂ f r = 0) : evalRingHom f r hr (zeta e) = r := by
   rw [evalRingHom, RingHom.comp_apply, toAdjoinRootRingHom_apply, toAdjoinRoot_zeta,
     AdjoinRoot.lift_root]
 
-/-- `TauCeti.Cyclotomic.evalRingHom f r hr` is the *only* ring homomorphism sending the
-distinguished generator `ζ` to `r`. -/
+/-- {lean}`TauCeti.Cyclotomic.evalRingHom f r hr` is the _only_ ring homomorphism sending the
+distinguished generator $`\zeta` to {lean}`r`. -/
 theorem eq_evalRingHom {R : Type*} [CommRing R] (f : ℤ →+* R) (r : R)
     (hr : (cyclotomic e ℤ).eval₂ f r = 0) (g : Cyclotomic e →+* R) (hg : g (zeta e) = r) :
     g = evalRingHom f r hr :=
   ringHom_ext (by rw [hg, evalRingHom_zeta])
 
-/-- Evaluate a coefficient vector by Horner's rule.  Unlike `Polynomial.eval₂`, this is a genuine
-computation because it works directly on the finite list. -/
+/-- Evaluate a coefficient vector by Horner's rule. Unlike {name}`Polynomial.eval₂`, this is a
+genuine computation because it works directly on the finite list. -/
 @[expose] def evalCoeffs {R : Type*} [Semiring R] (f : ℤ →+* R) (r : R)
     (x : Cyclotomic e) : R :=
   x.coeffs.foldl (fun y a => y * r + f a) 0
@@ -521,14 +527,14 @@ theorem _root_.RingHom.map_evalCoeffs {R S : Type*} [Semiring R] [Semiring S]
   rw [evalCoeffs_eq_eval₂, Polynomial.hom_eval₂, evalCoeffs_eq_eval₂]
 
 /-- The bundled evaluation at a root of the cyclotomic polynomial is the Horner evaluation
-`TauCeti.Cyclotomic.evalCoeffs`. -/
+{name}`TauCeti.Cyclotomic.evalCoeffs`. -/
 theorem evalRingHom_eq_evalCoeffs {R : Type*} [CommRing R] (f : ℤ →+* R) (r : R)
     (hr : (cyclotomic e ℤ).eval₂ f r = 0) (x : Cyclotomic e) :
     evalRingHom f r hr x = evalCoeffs f r x := by
   rw [evalRingHom_apply, evalCoeffs_eq_eval₂]
 
 /-- Horner's rule in closed form: coefficient-list evaluation is the sum of the evaluated
-coordinates against the powers of `r`, one term for each element of the power basis. -/
+coordinates against the powers of {lean}`r`, one term for each element of the power basis. -/
 theorem evalCoeffs_eq_sum {R : Type*} [Semiring R] (f : ℤ →+* R) (r : R) (x : Cyclotomic e) :
     evalCoeffs f r x = ∑ j : Fin e.totient, f (x.coeff j) * r ^ (j : ℕ) := by
   rw [evalCoeffs_eq_eval₂, eval₂_eq_sum,
@@ -540,9 +546,9 @@ theorem evalCoeffs_eq_sum {R : Type*} [Semiring R] (f : ℤ →+* R) (r : R) (x 
     exact Finset.mem_range.mpr (lt_of_not_ge fun h =>
       (mem_support_iff.mp hj) (by rw [coeff_toPolynomial]; exact x.coeff_eq_zero_of_totient_le h))
 
-/-- Reduction of exact cyclotomic integers in `ZMod p`, evaluated at a chosen residue `r`.
-When `p` is prime and `r` is a primitive `e`-th root, `TauCeti.Cyclotomic.reduceRingHom` packages
-this as a ring homomorphism. -/
+/-- Reduction of exact cyclotomic integers in {lean}`ZMod p`, evaluated at a chosen residue
+{lean}`r`. When {lean}`p` is prime and {lean}`r` is a primitive {lean}`e`-th root,
+{forward}`TauCeti.Cyclotomic.reduceRingHom` packages this as a ring homomorphism. -/
 @[expose] def reduce (p : ℕ) (r : ZMod p) (x : Cyclotomic e) : ZMod p :=
   evalCoeffs (Int.castRingHom (ZMod p)) r x
 
@@ -551,7 +557,7 @@ theorem reduce_eq_sum (p : ℕ) (r : ZMod p) (x : Cyclotomic e) :
     reduce p r x = ∑ j : Fin e.totient, ((x.coeff j : ℤ) : ZMod p) * r ^ (j : ℕ) :=
   evalCoeffs_eq_sum _ _ _
 
-/-- Reduction of `0` is `0`, for every residue. -/
+/-- Reduction of $`0` is $`0`, for every residue. -/
 @[simp]
 theorem reduce_zero (p : ℕ) (r : ZMod p) : reduce p r (0 : Cyclotomic e) = 0 := by
   simp [reduce_eq_sum]
@@ -568,7 +574,7 @@ theorem reduce_neg (p : ℕ) (r : ZMod p) (x : Cyclotomic e) :
     reduce p r (-x) = -reduce p r x := by
   simp [reduce_eq_sum, coeff_neg]
 
-/-- Reduction at an `e`-th primitive root in a prime field is a ring homomorphism. -/
+/-- Reduction at an {lean}`e`-th primitive root in a prime field is a ring homomorphism. -/
 noncomputable def reduceRingHom (p : ℕ) [Fact p.Prime] [NeZero e]
     (r : ZMod p) (hr : IsPrimitiveRoot r e) : Cyclotomic e →+* ZMod p :=
   evalRingHom (Int.castRingHom (ZMod p)) r (hr.eval₂_cyclotomic _)
@@ -582,7 +588,7 @@ theorem reduceRingHom_apply (p : ℕ) [Fact p.Prime] [NeZero e]
   rw [reduceRingHom, evalRingHom_eq_evalCoeffs, reduce]
 
 /-- Reduction at a root of the cyclotomic polynomial, over any modulus, sends the distinguished
-generator `ζ` to that root. -/
+generator $`\zeta` to that root. -/
 @[simp]
 theorem reduce_zeta {p : ℕ} {r : ZMod p}
     (hr : (cyclotomic e ℤ).eval₂ (Int.castRingHom (ZMod p)) r = 0) :
@@ -591,26 +597,28 @@ theorem reduce_zeta {p : ℕ} {r : ZMod p}
 
 /-! ## The distinguished complex embedding -/
 
-/-- The distinguished complex `e`-th root of unity `exp (2πi/e)`.  It is primitive for `e ≠ 0`
-(`TauCeti.Cyclotomic.isPrimitiveRoot_complexRoot`); at `e = 0` it is `exp 0 = 1`. -/
+/-- The distinguished complex {lean}`e`-th root of unity $`\exp(2\pi i/e)`. It is primitive for
+$`e \ne 0` ({forward}`TauCeti.Cyclotomic.isPrimitiveRoot_complexRoot`); at $`e = 0` it is
+$`\exp 0 = 1`. -/
 noncomputable def complexRoot (e : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / e)
 
-/-- The defining equation `complexRoot e = exp (2πi/e)` of the distinguished complex root. -/
+/-- The defining equation $`\operatorname{complexRoot}(e) = \exp(2\pi i/e)` of the distinguished
+complex root. -/
 theorem complexRoot_def (e : ℕ) : complexRoot e = Complex.exp (2 * Real.pi * Complex.I / e) :=
   (rfl)
 
-/-- The distinguished first root of unity is `1`. -/
+/-- The distinguished first root of unity is $`1`. -/
 @[simp]
 theorem complexRoot_one : complexRoot 1 = 1 := by
   rw [complexRoot_def, Nat.cast_one, div_one, Complex.exp_two_pi_mul_I]
 
-/-- For nonzero `e`, the distinguished root `TauCeti.Cyclotomic.complexRoot e` is a primitive
-`e`-th root of unity.  Which primitive root it is, and hence which embedding
-`TauCeti.Cyclotomic.complexEmbedding` is, is fixed by the definition `exp (2πi/e)`. -/
+/-- For nonzero {lean}`e`, the distinguished root {lean}`TauCeti.Cyclotomic.complexRoot e` is a
+primitive {lean}`e`-th root of unity. Which primitive root it is, and hence which embedding
+{forward}`TauCeti.Cyclotomic.complexEmbedding` is, is fixed by the definition $`\exp(2\pi i/e)`. -/
 theorem isPrimitiveRoot_complexRoot [NeZero e] : IsPrimitiveRoot (complexRoot e) e :=
   Complex.isPrimitiveRoot_exp e (NeZero.ne e)
 
-/-- A power of a distinguished root of unity: `complexRoot (m * n) ^ m = complexRoot n`. -/
+/-- A power of a distinguished root of unity: {lean}`complexRoot (m * n) ^ m = complexRoot n`. -/
 theorem complexRoot_mul_pow {m : ℕ} (hm : m ≠ 0) (n : ℕ) :
     complexRoot (m * n) ^ m = complexRoot n := by
   rw [complexRoot_def, complexRoot_def, ← Complex.exp_natCast_mul]
@@ -620,17 +628,18 @@ theorem complexRoot_mul_pow {m : ℕ} (hm : m ≠ 0) (n : ℕ) :
   · simp
   field_simp
 
-/-- The power of `complexRoot e` by the `p`-part of `e` is `complexRoot e'`, with `e'` the part
-of `e` prime to `p`. -/
+/-- The power of {lean}`complexRoot e` by the {lean}`p`-part of {lean}`e` is
+{forward_lean}`complexRoot e'`, with $`e'` the part of {lean}`e` prime to {lean}`p`. -/
 theorem complexRoot_pow_ordProj (e p : ℕ) :
     complexRoot e ^ ordProj[p] e = complexRoot (ordCompl[p] e) := by
   have := complexRoot_mul_pow (Nat.ordProj_pos e p).ne' (ordCompl[p] e)
   rwa [Nat.ordProj_mul_ordCompl_eq_self] at this
 
-/-- Complex conjugation sends the distinguished root `complexRoot e` to its inverse.  The root is
-primitive for `e ≠ 0` (`TauCeti.Cyclotomic.isPrimitiveRoot_complexRoot`), and `complexRoot 0 = 1`.
-The `(e - 1)`-st power `TauCeti.Cyclotomic.conj_complexRoot_eq_pow_sub_one` is the simp normal
-form, since it stays inside the subring generated by the root. -/
+/-- Complex conjugation sends the distinguished root {lean}`complexRoot e` to its inverse. The root
+is primitive for $`e \ne 0` ({name}`TauCeti.Cyclotomic.isPrimitiveRoot_complexRoot`), and
+{lean}`complexRoot 0 = 1`. The $`(e - 1)`-st power
+{forward}`TauCeti.Cyclotomic.conj_complexRoot_eq_pow_sub_one` is the simp normal form, since it
+stays inside the subring generated by the root. -/
 theorem conj_complexRoot :
     starRingEnd ℂ (complexRoot e) = (complexRoot e)⁻¹ := by
   rcases eq_or_ne e 0 with rfl | he
@@ -638,8 +647,8 @@ theorem conj_complexRoot :
   have : NeZero e := ⟨he⟩
   exact (Complex.inv_eq_conj (isPrimitiveRoot_complexRoot.norm'_eq_one he)).symm
 
-/-- Complex conjugation sends the distinguished root `complexRoot e` to its `(e - 1)`-st power.
-For `e = 0` both sides are `1`. -/
+/-- Complex conjugation sends the distinguished root {lean}`complexRoot e` to its $`(e - 1)`-st
+power. For $`e = 0` both sides are $`1`. -/
 @[simp]
 theorem conj_complexRoot_eq_pow_sub_one :
     starRingEnd ℂ (complexRoot e) = complexRoot e ^ (e - 1) := by
@@ -651,12 +660,12 @@ theorem conj_complexRoot_eq_pow_sub_one :
   rw [← pow_succ', Nat.sub_add_cancel (NeZero.pos e)]
   exact isPrimitiveRoot_complexRoot.pow_eq_one
 
-/-- The pinned embedding of exact cyclotomic integers into `ℂ`, sending `ζ` to
-`exp (2πi/e)`. -/
+/-- The pinned embedding of exact cyclotomic integers into $`\mathbb{C}`, sending $`\zeta` to
+$`\exp(2\pi i/e)`. -/
 noncomputable def complexEmbedding [NeZero e] : Cyclotomic e →+* ℂ :=
   evalRingHom (Int.castRingHom ℂ) (complexRoot e) (isPrimitiveRoot_complexRoot.eval₂_cyclotomic _)
 
-/-- The pinned embedding evaluates the canonical polynomial representative at `exp (2πi/e)`. -/
+/-- The pinned embedding evaluates the canonical polynomial representative at $`\exp(2\pi i/e)`. -/
 theorem complexEmbedding_apply [NeZero e] (x : Cyclotomic e) :
     complexEmbedding x = Polynomial.aeval (complexRoot e) x.toPolynomial := by
   rw [complexEmbedding, evalRingHom_apply, aeval_def, algebraMap_int_eq]
@@ -682,8 +691,9 @@ theorem complexEmbedding_injective [NeZero e] :
   apply toAdjoinRoot_injective
   rw [toAdjoinRoot, hp, map_zero, toAdjoinRoot_zero]
 
-/-! The exact arithmetic reduces in the kernel.  In `Cyclotomic 5`, `ζ₅⁵ = 1`; in `Cyclotomic 4`,
-reduction at `2 : ZMod 5`, a primitive fourth root, sends `ζ₄ + 1` to `3`. -/
+/-! The exact arithmetic reduces in the kernel. In {lean}`Cyclotomic 5`, $`\zeta_5^5 = 1`; in
+{lean}`Cyclotomic 4`, reduction at {lean}`2 : ZMod 5`, a primitive fourth root, sends $`\zeta_4 + 1`
+to $`3`. -/
 
 example : (zeta 5 ^ 5).coeffs = (1 : Cyclotomic 5).coeffs := by decide
 

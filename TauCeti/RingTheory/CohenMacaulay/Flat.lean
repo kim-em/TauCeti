@@ -19,18 +19,22 @@ import TauCeti.RingTheory.Depth.Flat
 import TauCeti.RingTheory.Flat.Noetherian
 import TauCeti.RingTheory.KrullDimension.Module
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohen–Macaulay rings along flat homomorphisms
 
-For a flat local homomorphism `R → S` of Noetherian local rings, both the depth and the Krull
-dimension are additive: `depth S = depth R + depth (S ⧸ 𝔪_R S)` and
-`dim S = dim R + dim (S ⧸ 𝔪_R S)`. Since depth never exceeds dimension, `S` is Cohen–Macaulay
-exactly when `R` and the closed fibre `S ⧸ 𝔪_R S` are. Applied at every prime, a flat Noetherian
-algebra over a Cohen–Macaulay ring whose fibres `κ(p) ⊗[R] S` have Cohen–Macaulay local rings is
-Cohen–Macaulay.
+For a flat local homomorphism $`R \to S` of Noetherian local rings, both the depth and the Krull
+dimension are additive:
+$`\operatorname{depth}(S) = \operatorname{depth}(R) + \operatorname{depth}(S / \mathfrak{m}_R(S))`
+and $`\dim S = \dim R + \dim(S / \mathfrak{m}_R(S))`. Since depth never exceeds dimension, $`S` is
+Cohen–Macaulay exactly when $`R` and the closed fibre $`S / \mathfrak{m}_R S` are. Applied at every
+prime, a flat Noetherian algebra over a Cohen–Macaulay ring whose fibres $`\kappa(p) \otimes_{R} S`
+have Cohen–Macaulay local rings is Cohen–Macaulay.
 
-The fibres of a polynomial ring over `R` are polynomial rings over the residue fields of `R`,
+The fibres of a polynomial ring over $`R` are polynomial rings over the residue fields of $`R`,
 which are regular, so polynomial rings in finitely many variables over a Cohen–Macaulay ring are
 Cohen–Macaulay. This is what makes Cohen–Macaulay rings universally catenary.
 
@@ -39,22 +43,25 @@ over themselves (Stacks, Definition 10.103.12 (0AAH)).
 
 ## Main results
 
-* `Module.isCohenMacaulay_self_iff_of_flat`: for a flat local homomorphism `R → S` of Noetherian
-  local rings, `S` is Cohen–Macaulay if and only if `R` and the closed fibre `S ⧸ 𝔪_R S` are.
-* `Module.isCohenMacaulay_self_iff_of_flat_of_map_maximalIdeal_eq`: for a flat homomorphism
-  `R → S` of Noetherian local rings with `𝔪_R S = 𝔪_S`, `S` is Cohen–Macaulay if and only if `R` is.
-* `Module.isCohenMacaulay_localization_atPrime_of_flat`: for a flat Noetherian `R`-algebra `S` and
-  a prime `q` of `S` over `p`, the local ring `S_q` is Cohen–Macaulay when `R_p` is and the local
-  ring of the fibre `κ(p) ⊗[R] S` at the point corresponding to `q` is.
-* `TauCeti.Ring.IsCohenMacaulay.of_flat`: a flat Noetherian algebra over a Cohen–Macaulay ring
-  whose fibres `κ(p) ⊗[R] S` are Cohen–Macaulay rings is a Cohen–Macaulay ring.
-* `Polynomial.isCohenMacaulay_localization_atPrime` and
-  `MvPolynomial.isCohenMacaulay_localization_atPrime`: polynomial rings in finitely many variables
-  over a Noetherian Cohen–Macaulay ring are Cohen–Macaulay (Stacks, Lemma 10.103.13 (0AAI)).
+* {forward}`Module.isCohenMacaulay_self_iff_of_flat`: for a flat local homomorphism $`R \to S` of
+  Noetherian local rings, $`S` is Cohen–Macaulay if and only if $`R` and the closed fibre
+  $`S / \mathfrak{m}_R S` are.
+* {forward}`Module.isCohenMacaulay_self_iff_of_flat_of_map_maximalIdeal_eq`: for a flat homomorphism
+  $`R \to S` of Noetherian local rings with $`\mathfrak{m}_R S = \mathfrak{m}_S`, $`S` is
+  Cohen–Macaulay if and only if $`R` is.
+* {forward}`Module.isCohenMacaulay_localization_atPrime_of_flat`: for a flat Noetherian $`R`-algebra
+  $`S` and a prime $`q` of $`S` over $`p`, the local ring $`S_q` is Cohen–Macaulay when $`R_p` is
+  and the local ring of the fibre $`\kappa(p) \otimes_{R} S` at the point corresponding to $`q` is.
+* {forward}`TauCeti.Ring.IsCohenMacaulay.of_flat`: a flat Noetherian algebra over a Cohen–Macaulay
+  ring whose fibres $`\kappa(p) \otimes_{R} S` are Cohen–Macaulay rings is a Cohen–Macaulay ring.
+* {forward}`Polynomial.isCohenMacaulay_localization_atPrime` and
+  {forward}`MvPolynomial.isCohenMacaulay_localization_atPrime`: polynomial rings in finitely many
+  variables over a Noetherian Cohen–Macaulay ring are Cohen–Macaulay (Stacks, Lemma 10.103.13
+  (0AAI)).
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 23.3 and its Corollary.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 23.3 and its Corollary.
 * [Stacks Project, Lemma 10.103.13](https://stacks.math.columbia.edu/tag/0AAI)
 -/
 
@@ -71,12 +78,12 @@ section Local
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [IsLocalRing R] [IsLocalRing S]
   [IsNoetherianRing R] [IsNoetherianRing S] [IsLocalHom (algebraMap R S)] [Module.Flat R S]
 
-/-- **Cohen–Macaulay rings along a flat local homomorphism.** For a flat local homomorphism
-`R → S` of Noetherian local rings, `S` is Cohen–Macaulay if and only if `R` and the closed fibre
-`S ⧸ 𝔪_R S` are. The closed fibre is taken as an `S`-module; by
-`Module.isCohenMacaulay_iff_isCohenMacaulay_of_surjective` this is the same as asking the
-local ring `S ⧸ 𝔪_R S` to be Cohen–Macaulay over itself. H. Matsumura, *Commutative Ring Theory*,
-Corollary of Theorem 23.3. -/
+/-- *Cohen–Macaulay rings along a flat local homomorphism.* For a flat local homomorphism $`R \to S`
+of Noetherian local rings, {lean}`S` is Cohen–Macaulay if and only if {lean}`R` and the closed fibre
+$`S / \mathfrak{m}_R S` are. The closed fibre is taken as an {lean}`S`-module; by
+{name}`Module.isCohenMacaulay_iff_isCohenMacaulay_of_surjective` this is the same as asking the
+local ring $`S / \mathfrak{m}_R S` to be Cohen–Macaulay over itself. H. Matsumura, _Commutative Ring
+Theory_, Corollary of Theorem 23.3. -/
 theorem isCohenMacaulay_self_iff_of_flat :
     IsCohenMacaulay S S ↔ IsCohenMacaulay R R ∧
       IsCohenMacaulay S (S ⧸ (maximalIdeal R).map (algebraMap R S)) := by
@@ -133,10 +140,11 @@ section Global
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing S]
   [Module.Flat R S]
 
-/-- **Cohen–Macaulay local rings of a flat algebra.** Let `S` be a flat Noetherian algebra over a
-ring `R`, and `q` a prime of `S` lying over `p`. If `R_p` is Cohen–Macaulay, and so is
-the local ring of the fibre `κ(p) ⊗[R] S` at the prime corresponding to `q`, then `S_q` is
-Cohen–Macaulay. H. Matsumura, *Commutative Ring Theory*, Corollary of Theorem 23.3. -/
+/-- *Cohen–Macaulay local rings of a flat algebra.* Let {lean}`S` be a flat Noetherian algebra over
+a ring {lean}`R`, and {lean}`q` a prime of {lean}`S` lying over {lean}`p`. If $`R_p` is
+Cohen–Macaulay, and so is the local ring of the fibre $`\kappa(p) \otimes_{R} S` at the prime
+corresponding to {lean}`q`, then $`S_q` is Cohen–Macaulay. H. Matsumura, _Commutative Ring Theory_,
+Corollary of Theorem 23.3. -/
 theorem isCohenMacaulay_localization_atPrime_of_flat (p : Ideal R) [p.IsPrime] (q : Ideal S)
     [q.IsPrime] [q.LiesOver p]
     (hp : IsCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p))
@@ -183,9 +191,9 @@ namespace TauCeti.Ring
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **Cohen–Macaulay rings along flat homomorphisms.** A flat Noetherian algebra `S` over a
-Cohen–Macaulay ring `R` is Cohen–Macaulay when each fibre `κ(p) ⊗[R] S` is a Cohen–Macaulay
-ring. H. Matsumura, *Commutative Ring Theory*, Corollary of Theorem 23.3. -/
+/-- *Cohen–Macaulay rings along flat homomorphisms.* A flat Noetherian algebra {lean}`S` over a
+Cohen–Macaulay ring {lean}`R` is Cohen–Macaulay when each fibre $`\kappa(p) \otimes_{R} S` is a
+Cohen–Macaulay ring. H. Matsumura, _Commutative Ring Theory_, Corollary of Theorem 23.3. -/
 theorem IsCohenMacaulay.of_flat [IsCohenMacaulay R] [IsNoetherianRing S] [Module.Flat R S]
     (h : ∀ (p : Ideal R) [p.IsPrime], IsCohenMacaulay (p.Fiber S)) : IsCohenMacaulay S :=
   isCohenMacaulay_iff_forall_localization.mpr fun q _ ↦
@@ -199,9 +207,9 @@ open Module
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 
-/-- **Polynomial rings over Cohen–Macaulay rings.** If every local ring of a Noetherian ring `R`
-is Cohen–Macaulay, then so is every local ring of `R[X]`. The fibres of `R → R[X]` are the
-polynomial rings `κ(p)[X]`, which are regular. Stacks, Lemma 10.103.13 (0AAI). -/
+/-- *Polynomial rings over Cohen–Macaulay rings.* If every local ring of a Noetherian ring {lean}`R`
+is Cohen–Macaulay, then so is every local ring of $`R[X]`. The fibres of $`R \to R[X]` are the
+polynomial rings $`\kappa(p)[X]`, which are regular. Stacks, Lemma 10.103.13 (0AAI). -/
 @[stacks 0AAI]
 theorem Polynomial.isCohenMacaulay_localization_atPrime
     (h : ∀ (p : Ideal R) [p.IsPrime],
@@ -213,10 +221,10 @@ theorem Polynomial.isCohenMacaulay_localization_atPrime
       .of_ringEquiv (polyEquivTensor R (q.under R).ResidueField).toRingEquiv
     TauCeti.IsRegularLocalRing.isCohenMacaulay
 
-/-- **Polynomial rings over Cohen–Macaulay rings.** If every local ring of a Noetherian ring `R`
-is Cohen–Macaulay, then so is every local ring of a polynomial ring over `R` in finitely many
-variables. The fibres of `R → R[X₁, …, Xₙ]` are the polynomial rings `κ(p)[X₁, …, Xₙ]`, which are
-regular. Stacks, Lemma 10.103.13 (0AAI). -/
+/-- *Polynomial rings over Cohen–Macaulay rings.* If every local ring of a Noetherian ring {lean}`R`
+is Cohen–Macaulay, then so is every local ring of a polynomial ring over {lean}`R` in finitely many
+variables. The fibres of $`R \to R[X_1, \ldots, X_n]` are the polynomial rings
+$`\kappa(p)[X_1, \ldots, X_n]`, which are regular. Stacks, Lemma 10.103.13 (0AAI). -/
 @[stacks 0AAI]
 theorem MvPolynomial.isCohenMacaulay_localization_atPrime {σ : Type v} [Finite σ]
     (h : ∀ (p : Ideal R) [p.IsPrime],

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.CohenMacaulay.RegularSequence
 
+set_option doc.verso true
+
 /-!
 # Quotients of the expected dimension
 

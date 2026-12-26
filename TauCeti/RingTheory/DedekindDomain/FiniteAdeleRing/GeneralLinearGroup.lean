@@ -9,57 +9,65 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices over the finite adeles, place by place
 
-Let `R` be a Dedekind domain with fraction field `K` and finite adele ring `𝔸ᶠ = 𝔸ᶠ[R, K]`, and
-let `ι` be a finite index type of size `n`. A matrix over `𝔸ᶠ` has a component in
-`M_n(K_v)` at every finite place `v`, obtained by applying the projection
-`IsDedekindDomain.FiniteAdeleRing.proj K v` to its entries, and it is determined by these
-components. This file places a matrix of `M_n(K_v)`, or of `GL_n(K_v)`, at the single place `v`:
-`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL K v g` is the element of `GL_n(𝔸ᶠ)` with
-component `g` at `v` and `1` at every other place. It is the matrix counterpart of Mathlib's
-`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletion`, which does the same for `n = 1`, and it is a
-continuous injective group homomorphism onto the elements of `GL_n(𝔸ᶠ)` trivial away from `v`.
+Let $`R` be a Dedekind domain with fraction field $`K` and finite adele ring
+$`\mathbb{A}^f = \mathbb{A}^f[R, K]`, and let $`\iota` be a finite index type of size $`n`. A matrix
+over $`\mathbb{A}^f` has a component in $`M_n(K_v)` at every finite place $`v`, obtained by applying
+the projection {name}`IsDedekindDomain.FiniteAdeleRing.proj` (for $`K`, at the place $`v`) to its
+entries, and it is determined by these components. This file places a matrix of $`M_n(K_v)`, or of
+$`\operatorname{GL}_n(K_v)`, at the single place $`v`:
+{forward}`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL` applied to $`K`, $`v` and $`g` is the
+element of $`\operatorname{GL}_n(\mathbb{A}^f)` with component $`g` at $`v` and $`1` at every other
+place. It is the matrix counterpart of Mathlib's
+{name}`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletion`, which does the same for $`n = 1`, and it
+is a continuous injective group homomorphism onto the elements of
+$`\operatorname{GL}_n(\mathbb{A}^f)` trivial away from $`v`.
 
 These are the local factors from which elements of adelic groups supported at finitely many places
-are built, such as the embedding of `GL_n(E_w)` in the finite adelic unitary group of a CM field
-`E` at a split place `w` (`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`). Elements of
-`GL_n(𝔸ᶠ)` whose components commute at every place commute
-(`IsDedekindDomain.FiniteAdeleRing.commute_of_forall_commute_map_proj`), in particular elements
-trivial at complementary sets of places
-(`IsDedekindDomain.FiniteAdeleRing.commute_of_forall_map_proj_eq_one_or`).
+are built, such as the embedding of $`\operatorname{GL}_n(E_w)` in the finite adelic unitary group
+of a CM field $`E` at a split place $`w`
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitPlace.Basic")}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`).
+Elements of $`\operatorname{GL}_n(\mathbb{A}^f)` whose components commute at every place commute
+({forward}`IsDedekindDomain.FiniteAdeleRing.commute_of_forall_commute_map_proj`), in particular
+elements trivial at complementary sets of places
+({forward}`IsDedekindDomain.FiniteAdeleRing.commute_of_forall_map_proj_eq_one_or`).
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionMatrix K v`: the multiplicative map
-  `M_n(K_v) → M_n(𝔸ᶠ)` placing a matrix at `v`, with the identity matrix at the other places.
-* `IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL K v`: the induced group homomorphism
-  `GL_n(K_v) → GL_n(𝔸ᶠ)`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionMatrix` applied to $`K` and $`v`: the
+  multiplicative map $`M_n(K_v) \to M_n(\mathbb{A}^f)` placing a matrix at $`v`, with the identity
+  matrix at the other places.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL` applied to $`K` and $`v`: the
+  induced group homomorphism $`\operatorname{GL}_n(K_v) \to \operatorname{GL}_n(\mathbb{A}^f)`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.matrix_ext`,
-  `IsDedekindDomain.FiniteAdeleRing.generalLinearGroup_ext`: matrices over `𝔸ᶠ`, and elements of
-  `GL_n(𝔸ᶠ)`, are determined by their components.
-* `IsDedekindDomain.FiniteAdeleRing.map_proj_ofAdicCompletionGL_self`,
-  `IsDedekindDomain.FiniteAdeleRing.map_proj_ofAdicCompletionGL_of_ne`: the components of
-  `ofAdicCompletionGL K v g`.
-* `IsDedekindDomain.FiniteAdeleRing.range_ofAdicCompletionGL`: its range is the set of elements
-  of `GL_n(𝔸ᶠ)` whose components away from `v` are `1`.
-* `IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL_injective`,
-  `IsDedekindDomain.FiniteAdeleRing.continuous_ofAdicCompletionGL`: it is injective and
+* {forward}`IsDedekindDomain.FiniteAdeleRing.matrix_ext`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.generalLinearGroup_ext`: matrices over $`\mathbb{A}^f`,
+  and elements of $`\operatorname{GL}_n(\mathbb{A}^f)`, are determined by their components.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.map_proj_ofAdicCompletionGL_self`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.map_proj_ofAdicCompletionGL_of_ne`: the components of
+  {forward}`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL` applied to $`K`, $`v` and $`g`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.range_ofAdicCompletionGL`: its range is the set of
+  elements of $`\operatorname{GL}_n(\mathbb{A}^f)` whose components away from $`v` are $`1`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL_injective`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.continuous_ofAdicCompletionGL`: it is injective and
   continuous.
-* `IsDedekindDomain.FiniteAdeleRing.commute_of_forall_commute_map_proj`: two elements of
-  `GL_n(𝔸ᶠ)` commute when their components commute at every place.
-* `IsDedekindDomain.FiniteAdeleRing.commute_of_forall_map_proj_eq_one_or`: two elements of
-  `GL_n(𝔸ᶠ)` commute when at every place one of them has component `1`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.commute_of_forall_commute_map_proj`: two elements of
+  $`\operatorname{GL}_n(\mathbb{A}^f)` commute when their components commute at every place.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.commute_of_forall_map_proj_eq_one_or`: two elements of
+  $`\operatorname{GL}_n(\mathbb{A}^f)` commute when at every place one of them has component $`1`.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter IV, §1.
-* V. Platonov and A. Rapinchuk, *Algebraic Groups and Number Theory*, Academic Press (1994),
+* A. Weil, _Basic Number Theory_, Chapter IV, §1.
+* V. Platonov and A. Rapinchuk, _Algebraic Groups and Number Theory_, Academic Press (1994),
   §5.1.
 -/
 
@@ -75,8 +83,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
 
 /-! ### Components of matrices over the finite adeles -/
 
-/-- **Matrices over the finite adeles are determined by their components**: two matrices whose
-images under the projection to `K_v` agree at every finite place `v` are equal. -/
+/-- *Matrices over the finite adeles are determined by their components*: two matrices whose
+images under the projection to $`K_v` agree at every finite place $`v` are equal. -/
 theorem matrix_ext {m n : Type*} {X Y : Matrix m n (FiniteAdeleRing R K)}
     (h : ∀ v : HeightOneSpectrum R, X.map (proj K v) = Y.map (proj K v)) : X = Y :=
   Matrix.ext fun i j ↦ FiniteAdeleRing.ext K fun v ↦ by
@@ -84,14 +92,16 @@ theorem matrix_ext {m n : Type*} {X Y : Matrix m n (FiniteAdeleRing R K)}
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- An element of `GL_n(𝔸ᶠ)` is determined by its components at the finite places. -/
+/-- An element of $`\operatorname{GL}_n(\mathbb{A}^f)` is determined by its components at the finite
+places. -/
 theorem generalLinearGroup_ext {g h : GL ι (FiniteAdeleRing R K)}
     (H : ∀ v : HeightOneSpectrum R, Matrix.GeneralLinearGroup.map (proj K v).toRingHom g =
       Matrix.GeneralLinearGroup.map (proj K v).toRingHom h) : g = h := by
   refine Units.ext <| Matrix.ext fun i j ↦ ext K fun v ↦ ?_
   simpa using congrArg (fun x : GL ι (v.adicCompletion K) ↦ x.val i j) (H v)
 
-/-- Two elements of `GL_n(𝔸ᶠ)` **commute when their components commute at every place**. -/
+/-- Two elements of $`\operatorname{GL}_n(\mathbb{A}^f)` *commute when their components commute at
+every place*. -/
 theorem commute_of_forall_commute_map_proj {x y : GL ι (FiniteAdeleRing R K)}
     (h : ∀ v : HeightOneSpectrum R,
       Commute (GeneralLinearGroup.map (proj K v : _ →+* v.adicCompletion K) x)
@@ -105,8 +115,8 @@ theorem commute_of_forall_commute_map_proj {x y : GL ι (FiniteAdeleRing R K)}
     rw [map_mul, map_mul]
     exact (h v).eq
 
-/-- Two elements of `GL_n(𝔸ᶠ)` **commute when at every place one of them has component `1`**,
-for instance two elements trivial away from two different places. -/
+/-- Two elements of $`\operatorname{GL}_n(\mathbb{A}^f)` *commute when at every place one of them
+has component $`1`*, for instance two elements trivial away from two different places. -/
 theorem commute_of_forall_map_proj_eq_one_or {x y : GL ι (FiniteAdeleRing R K)}
     (h : ∀ v : HeightOneSpectrum R,
       GeneralLinearGroup.map (proj K v : _ →+* v.adicCompletion K) x = 1 ∨
@@ -121,14 +131,14 @@ theorem commute_of_forall_map_proj_eq_one_or {x y : GL ι (FiniteAdeleRing R K)}
 /-! ### Matrices placed at a single place -/
 
 omit [Fintype ι] in
-/-- The component at a place `u` of the matrix `(A - 1).map (single K v) + 1`. -/
+/-- The component at a place {lean}`u` of the matrix {lean}`(A - 1).map (single K v) + 1`. -/
 private theorem map_proj_sub_one_map_single_add_one (u v : HeightOneSpectrum R)
     (A : Matrix ι ι (v.adicCompletion K)) :
     ((A - 1).map (single K v) + 1).map (proj K u) = (A - 1).map (proj K u ∘ single K v) + 1 := by
   rw [Matrix.map_add _ (map_add _), Matrix.map_one _ (map_zero _) (map_one _), Matrix.map_map]
 
 omit [Fintype ι] in
-/-- The component at `v` of the matrix `(A - 1).map (single K v) + 1` is `A`. -/
+/-- The component at {lean}`v` of the matrix {lean}`(A - 1).map (single K v) + 1` is {lean}`A`. -/
 private theorem map_proj_sub_one_map_single_add_one_self (v : HeightOneSpectrum R)
     (A : Matrix ι ι (v.adicCompletion K)) :
     ((A - 1).map (single K v) + 1).map (proj K v) = A := by
@@ -136,7 +146,7 @@ private theorem map_proj_sub_one_map_single_add_one_self (v : HeightOneSpectrum 
     sub_add_cancel]
 
 omit [Fintype ι] in
-/-- The component at `u ≠ v` of the matrix `(A - 1).map (single K v) + 1` is `1`. -/
+/-- The component at $`u \ne v` of the matrix {lean}`(A - 1).map (single K v) + 1` is $`1`. -/
 private theorem map_proj_sub_one_map_single_add_one_of_ne {u v : HeightOneSpectrum R}
     (h : u ≠ v) (A : Matrix ι ι (v.adicCompletion K)) :
     ((A - 1).map (single K v) + 1).map (proj K u) = 1 := by
@@ -145,9 +155,9 @@ private theorem map_proj_sub_one_map_single_add_one_of_ne {u v : HeightOneSpectr
   simp [single_apply_of_ne h]
 
 variable (K) in
-/-- The matrix over the finite adeles with **component `A` at the place `v`** and the identity
-matrix at every other place, as a multiplicative map `M_n(K_v) → M_n(𝔸ᶠ)`. Its entries are
-`single K v (A i j - δ i j) + δ i j`. -/
+/-- The matrix over the finite adeles with *component $`A` at the place {lean}`v`* and the identity
+matrix at every other place, as a multiplicative map $`M_n(K_v) \to M_n(\mathbb{A}^f)`. Its entries
+are $`\operatorname{single}(K, v, A(i, j) - \delta(i, j)) + \delta(i, j)`. -/
 def ofAdicCompletionMatrix (v : HeightOneSpectrum R) :
     Matrix ι ι (v.adicCompletion K) →* Matrix ι ι (FiniteAdeleRing R K) where
   toFun A := (A - 1).map (single K v) + 1
@@ -158,20 +168,22 @@ def ofAdicCompletionMatrix (v : HeightOneSpectrum R) :
     · simp only [map_proj_sub_one_map_single_add_one_self]
     · simp only [map_proj_sub_one_map_single_add_one_of_ne hu, one_mul]
 
-/-- The entries of `ofAdicCompletionMatrix K v A` are `single K v (A i j - δ i j) + δ i j`. -/
+/-- The entries of {lean}`ofAdicCompletionMatrix K v A` are
+$`\operatorname{single}(K, v, A(i, j) - \delta(i, j)) + \delta(i, j)`. -/
 theorem ofAdicCompletionMatrix_apply (v : HeightOneSpectrum R)
     (A : Matrix ι ι (v.adicCompletion K)) :
     ofAdicCompletionMatrix K v A = (A - 1).map (single K v) + 1 :=
   (rfl)
 
-/-- The component of `ofAdicCompletionMatrix K v A` at `v` is `A`. -/
+/-- The component of {lean}`ofAdicCompletionMatrix K v A` at {lean}`v` is {lean}`A`. -/
 @[simp]
 theorem map_proj_ofAdicCompletionMatrix_self (v : HeightOneSpectrum R)
     (A : Matrix ι ι (v.adicCompletion K)) :
     (ofAdicCompletionMatrix K v A).map (proj K v) = A :=
   map_proj_sub_one_map_single_add_one_self v A
 
-/-- The component of `ofAdicCompletionMatrix K v A` at a place `u ≠ v` is the identity matrix. -/
+/-- The component of {lean}`ofAdicCompletionMatrix K v A` at a place $`u \ne v` is the identity
+matrix. -/
 @[simp]
 theorem map_proj_ofAdicCompletionMatrix_of_ne {u v : HeightOneSpectrum R} (h : u ≠ v)
     (A : Matrix ι ι (v.adicCompletion K)) :
@@ -179,21 +191,23 @@ theorem map_proj_ofAdicCompletionMatrix_of_ne {u v : HeightOneSpectrum R} (h : u
   map_proj_sub_one_map_single_add_one_of_ne h A
 
 variable (K) in
-/-- The element of `GL_n(𝔸ᶠ)` with **component `g` at the place `v`** and `1` at every other
-place, as a group homomorphism `GL_n(K_v) → GL_n(𝔸ᶠ)`: the units of
-`ofAdicCompletionMatrix K v`. -/
+/-- The element of $`\operatorname{GL}_n(\mathbb{A}^f)` with *component $`g` at the place {lean}`v`*
+and $`1` at every other place, as a group homomorphism
+$`\operatorname{GL}_n(K_v) \to \operatorname{GL}_n(\mathbb{A}^f)`: the units of
+{lean}`ofAdicCompletionMatrix (ι := ι) K v`. -/
 def ofAdicCompletionGL (v : HeightOneSpectrum R) :
     GL ι (v.adicCompletion K) →* GL ι (FiniteAdeleRing R K) :=
   Units.map (ofAdicCompletionMatrix K v)
 
-/-- The matrix underlying `ofAdicCompletionGL K v g` is `ofAdicCompletionMatrix K v g`. -/
+/-- The matrix underlying {lean}`ofAdicCompletionGL K v g` is
+{lean}`ofAdicCompletionMatrix K v (g : Matrix ι ι (v.adicCompletion K))`. -/
 @[simp]
 theorem coe_ofAdicCompletionGL (v : HeightOneSpectrum R) (g : GL ι (v.adicCompletion K)) :
     (ofAdicCompletionGL K v g : Matrix ι ι (FiniteAdeleRing R K)) =
       ofAdicCompletionMatrix K v g :=
   (rfl)
 
-/-- The component of `ofAdicCompletionGL K v g` at `v` is `g`. -/
+/-- The component of {lean}`ofAdicCompletionGL K v g` at {lean}`v` is {lean}`g`. -/
 @[simp]
 theorem map_proj_ofAdicCompletionGL_self (v : HeightOneSpectrum R)
     (g : GL ι (v.adicCompletion K)) :
@@ -201,7 +215,7 @@ theorem map_proj_ofAdicCompletionGL_self (v : HeightOneSpectrum R)
   GeneralLinearGroup.ext fun i j ↦ by
     simpa using congr_fun₂ (map_proj_ofAdicCompletionMatrix_self (K := K) v g.val) i j
 
-/-- The component of `ofAdicCompletionGL K v g` at a place `u ≠ v` is `1`. -/
+/-- The component of {lean}`ofAdicCompletionGL K v g` at a place $`u \ne v` is $`1`. -/
 @[simp]
 theorem map_proj_ofAdicCompletionGL_of_ne {u v : HeightOneSpectrum R} (h : u ≠ v)
     (g : GL ι (v.adicCompletion K)) :
@@ -209,19 +223,20 @@ theorem map_proj_ofAdicCompletionGL_of_ne {u v : HeightOneSpectrum R} (h : u ≠
   GeneralLinearGroup.ext fun i j ↦ by
     simpa using congr_fun₂ (map_proj_ofAdicCompletionMatrix_of_ne (K := K) h g.val) i j
 
-/-- The projection to the component at `v` is a left inverse of `ofAdicCompletionGL K v`. -/
+/-- The projection to the component at {lean}`v` is a left inverse of
+{lean}`ofAdicCompletionGL (ι := ι) K v`. -/
 theorem leftInverse_map_proj_ofAdicCompletionGL (v : HeightOneSpectrum R) :
     Function.LeftInverse (GeneralLinearGroup.map (n := ι) (proj K v : _ →+* v.adicCompletion K))
       (ofAdicCompletionGL K v) :=
   map_proj_ofAdicCompletionGL_self v
 
-/-- `ofAdicCompletionGL K v` is injective. -/
+/-- {lean}`ofAdicCompletionGL (ι := ι) K v` is injective. -/
 theorem ofAdicCompletionGL_injective (v : HeightOneSpectrum R) :
     Function.Injective (ofAdicCompletionGL (ι := ι) K v) :=
   (leftInverse_map_proj_ofAdicCompletionGL v).injective
 
-/-- **The range of `ofAdicCompletionGL K v`** is the set of elements of `GL_n(𝔸ᶠ)` whose
-component at every place other than `v` is `1`. -/
+/-- *The range of {lean}`ofAdicCompletionGL (ι := ι) K v`* is the set of elements of
+$`\operatorname{GL}_n(\mathbb{A}^f)` whose component at every place other than {lean}`v` is $`1`. -/
 theorem range_ofAdicCompletionGL (v : HeightOneSpectrum R) :
     Set.range (ofAdicCompletionGL (ι := ι) K v) =
       {x | ∀ u ≠ v, GeneralLinearGroup.map (proj K u : _ →+* u.adicCompletion K) x = 1} := by
@@ -238,13 +253,13 @@ theorem range_ofAdicCompletionGL (v : HeightOneSpectrum R) :
     · exact map_proj_ofAdicCompletionGL_self u _
     · rw [map_proj_ofAdicCompletionGL_of_ne hu, hx u hu]
 
-/-- `ofAdicCompletionMatrix K v` is continuous. -/
+/-- {lean}`ofAdicCompletionMatrix (ι := ι) K v` is continuous. -/
 @[fun_prop]
 theorem continuous_ofAdicCompletionMatrix (v : HeightOneSpectrum R) :
     Continuous (ofAdicCompletionMatrix (ι := ι) K v) :=
   ((continuous_id.sub continuous_const).matrix_map (single K v).continuous).add continuous_const
 
-/-- `ofAdicCompletionGL K v` is continuous. -/
+/-- {lean}`ofAdicCompletionGL (ι := ι) K v` is continuous. -/
 @[fun_prop]
 theorem continuous_ofAdicCompletionGL (v : HeightOneSpectrum R) :
     Continuous (ofAdicCompletionGL (ι := ι) K v) :=

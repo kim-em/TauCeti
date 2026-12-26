@@ -7,33 +7,37 @@ module
 
 public import TauCeti.RingTheory.CyclicCohomology.Normalized.Chains
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of normalized Hochschild chains
 
-An `R`-algebra homomorphism `f : A →ₐ[R] A'` induces the map
-`a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₙ ↦ f a₀ ⊗ f a₁ ⊗ ⋯ ⊗ f aₙ` on normalized Hochschild chains: it preserves the
-unit, so it kills degenerate tensors. It commutes with the Hochschild boundary `b`, since `f` is
-multiplicative, and with Connes' boundary `B`. So it is a chain map and induces a map on
-normalized Hochschild homology. These maps are functorial in `f` and commute with Connes' operator
-on homology.
+An $`R`-algebra homomorphism $`f` from $`A` to $`A'` induces the map
+$`a_0 \otimes a_1 \otimes \cdots \otimes a_n \mapsto f a_0 \otimes f a_1 \otimes \cdots \otimes f a_n`
+on normalized Hochschild chains: it preserves the unit, so it kills degenerate tensors. It commutes
+with the Hochschild boundary $`b`, since $`f` is multiplicative, and with Connes' boundary $`B`. So
+it is a chain map and induces a map on normalized Hochschild homology. These maps are functorial in
+$`f` and commute with Connes' operator on homology.
 
 ## Main definitions
 
-* `TauCeti.normalizedHochschildChains.map f n`: the map on normalized chains of degree `n`.
-* `TauCeti.normalizedHochschildChains.chainMap f`: the induced chain map.
-* `TauCeti.normalizedHochschildChains.homologyMap f n`: the induced map on homology.
+* {forward}`TauCeti.normalizedHochschildChains.map` $`f` $`n`: the map on normalized chains of
+  degree $`n`.
+* {forward}`TauCeti.normalizedHochschildChains.chainMap` $`f`: the induced chain map.
+* {forward}`TauCeti.normalizedHochschildChains.homologyMap` $`f` $`n`: the induced map on homology.
 
 ## Main results
 
-* `TauCeti.normalizedHochschildChains.b_comp_map`, `TauCeti.normalizedHochschildChains.B_comp_map`:
-  compatibility with `b` and `B`.
-* `TauCeti.normalizedHochschildChains.homologyMap_homologyπ_of_chain`: the homology map is
+* {forward}`TauCeti.normalizedHochschildChains.b_comp_map`,
+  {forward}`TauCeti.normalizedHochschildChains.B_comp_map`: compatibility with $`b` and $`B`.
+* {forward}`TauCeti.normalizedHochschildChains.homologyMap_homologyπ_of_chain`: the homology map is
   computed on representing cycles.
-* `TauCeti.normalizedHochschildChains.homologyMap_id`,
-  `TauCeti.normalizedHochschildChains.homologyMap_comp`: functoriality.
-* `TauCeti.normalizedHochschildChains.homologyMap_homologyB`: the homology maps commute with
-  Connes' operator `homologyB`.
+* {forward}`TauCeti.normalizedHochschildChains.homologyMap_id`,
+  {forward}`TauCeti.normalizedHochschildChains.homologyMap_comp`: functoriality.
+* {forward}`TauCeti.normalizedHochschildChains.homologyMap_homologyB`: the homology maps commute
+  with Connes' operator {forward_lean (ns := TauCeti.normalizedHochschildChains)}`homologyB`.
 -/
 
 public section
@@ -51,15 +55,15 @@ section Chains
 variable {R : Type u} {A : Type v} {A' : Type w} {A'' : Type x} [CommRing R] [Ring A] [Ring A']
   [Ring A''] [Algebra R A] [Algebra R A'] [Algebra R A'']
 
-/-- The map `a₀ ⊗ ⋯ ⊗ aₙ ↦ f a₀ ⊗ ⋯ ⊗ f aₙ` on normalized Hochschild chains induced by an
-algebra homomorphism `f`. -/
+/-- The map $`a_0 \otimes \cdots \otimes a_n \mapsto f a_0 \otimes \cdots \otimes f a_n` on
+normalized Hochschild chains induced by an algebra homomorphism {lean}`f`. -/
 def map (f : A →ₐ[R] A') (n : ℕ) :
     normalizedHochschildChains R A n →ₗ[R] normalizedHochschildChains R A' n :=
   lift ⟨(tensor R A' n).compLinearMap fun _ ↦ f.toLinearMap,
     f.toLinearMap.compLinearMap_mem_normalizedHochschildCochains (map_one f)
       (tensor_mem_normalizedHochschildCochains R A' n)⟩
 
-/-- On tensors, the induced map applies `f` to every entry. -/
+/-- On tensors, the induced map applies {lean}`f` to every entry. -/
 @[simp]
 theorem map_tensor (f : A →ₐ[R] A') (n : ℕ) (a : Fin (n + 1) → A) :
     map f n (tensor R A n a) = tensor R A' n (f ∘ a) := by
@@ -110,7 +114,7 @@ section Complex
 variable {R : Type u} {A A' A'' : Type v} [CommRing R] [Ring A] [Ring A'] [Ring A'']
   [Algebra R A] [Algebra R A'] [Algebra R A'']
 
-/-- The chain map of normalized Hochschild complexes induced by `f`. -/
+/-- The chain map of normalized Hochschild complexes induced by {lean}`f`. -/
 def chainMap (f : A →ₐ[R] A') : chainComplex R A ⟶ chainComplex R A' :=
   chainMapOfComm (map f) (b_comp_map f)
 
@@ -140,7 +144,7 @@ theorem chainMap_comp (g : A' →ₐ[R] A'') (f : A →ₐ[R] A') :
   rw [← cancel_mono (chainComplexXIso R A'' n).hom]
   simp [chainMap_f, reassoc_of% chainMap_f, map_comp]
 
-/-- The map on normalized Hochschild homology induced by `f`. -/
+/-- The map on normalized Hochschild homology induced by {lean}`f`. -/
 def homologyMap (f : A →ₐ[R] A') (n : ℕ) :
     (chainComplex R A).homology n →ₗ[R] (chainComplex R A').homology n :=
   (HomologicalComplex.homologyMap (chainMap f) n).hom
@@ -159,7 +163,7 @@ theorem homologyMap_homologyπ (f : A →ₐ[R] A') (n : ℕ) (z : (chainComplex
       (chainComplex R A').homologyπ n (HomologicalComplex.cyclesMap (chainMap f) n z) :=
   HomologicalComplex.moduleCat_homologyMap_homologyπ (chainMap f) n z
 
-/-- The homology map is computed by `map f` on any representing cycles. -/
+/-- The homology map is computed by {lean}`map f` on any representing cycles. -/
 theorem homologyMap_homologyπ_of_chain (f : A →ₐ[R] A') {n : ℕ}
     {z : (chainComplex R A).cycles n} {w : (chainComplex R A').cycles n}
     (h : (chainComplexXIso R A' n).hom ((chainComplex R A').iCycles n w) =
@@ -186,8 +190,8 @@ theorem homologyMap_comp_apply (g : A' →ₐ[R] A'') (f : A →ₐ[R] A') (n : 
     homologyMap (g.comp f) n h = homologyMap g n (homologyMap f n h) := by
   rw [homologyMap_comp, LinearMap.comp_apply]
 
-/-- **Connes' operator is natural**: the map on normalized Hochschild homology induced by `f`
-commutes with `homologyB : HH_n → HH_{n+1}`. -/
+/-- *Connes' operator is natural*: the map on normalized Hochschild homology induced by {lean}`f`
+commutes with {name}`homologyB` $`: HH_n \to HH_{n+1}`. -/
 theorem homologyMap_comp_homologyB (f : A →ₐ[R] A') (n : ℕ) :
     homologyMap f (n + 1) ∘ₗ homologyB R A n = homologyB R A' n ∘ₗ homologyMap f n := by
   ext h

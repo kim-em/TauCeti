@@ -7,28 +7,32 @@ module
 
 public import TauCeti.RingTheory.Dagger.Distinguished
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass division and preparation for overconvergent series in one variable
 
-A series in `R⟨X⟩†` distinguished of degree `s` at the unit radius stays distinguished of that
-same degree at some radius strictly greater than one. Division and preparation at that radius
-therefore produce overconvergent quotients and units. Their uniqueness follows at unit radius.
+A series in $`R\langle X\rangle^\dagger` distinguished of degree $`s` at the unit radius stays
+distinguished of that same degree at some radius strictly greater than one. Division and preparation
+at that radius therefore produce overconvergent quotients and units. Their uniqueness follows at
+unit radius.
 
 Division and preparation hold over any complete ultrametric normed commutative ring, provided
 the divisor is multiplicatively distinguished: its distinguished coefficient is a
 norm-multiplicative unit. The norm on the coefficient ring need not be multiplicative.
 
-The algebra is `washnitzerAlgebra Unit R`, whose underlying formal series are `PowerSeries R`.
-No completeness of this algebra is asserted: completeness is used only for the coefficient
-ring when applying `TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq` and its
-preparation theorem.
+The algebra is {name}`TauCeti.Dagger.washnitzerAlgebra` over the index type {name}`Unit` and
+coefficients $`R`, whose underlying formal series are {forward_lean}`PowerSeries R`. No completeness
+of this algebra is asserted: completeness is used only for the coefficient ring when applying
+{name}`TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq` and its preparation theorem.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.3(i)–(ii).
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§5.2.1–5.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§5.2.1–5.2.2.
 -/
 
 public section
@@ -41,9 +45,9 @@ section Ring
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 
-/-- Weierstrass division in `R⟨X⟩†`: a divisor multiplicatively distinguished of degree `s` at
-radius one gives a unique overconvergent quotient and a remainder with every coefficient in
-degree `≥ s` zero. -/
+/-- Weierstrass division in $`R\langle X\rangle^\dagger`: a divisor multiplicatively distinguished
+of degree {lean}`s` at radius one gives a unique overconvergent quotient and a remainder with every
+coefficient in degree $`\ge s` zero. -/
 theorem existsUnique_mul_add_eq_of_isMulDistinguished_one
     {f : washnitzerAlgebra Unit R} {s : ℕ}
     (hf : IsMulDistinguished 1 s (f : PowerSeries R)) (g : washnitzerAlgebra Unit R) :
@@ -69,9 +73,9 @@ theorem existsUnique_mul_add_eq_of_isMulDistinguished_one
     ((congrArg (fun a : washnitzerAlgebra Unit R ↦ (a : PowerSeries R)) heq).trans hqr.symm)
   exact Prod.ext (Subtype.ext heqQ) (Subtype.ext heqR)
 
-/-- Weierstrass preparation in `R⟨X⟩†`: a series multiplicatively distinguished of degree `s` at
-radius one has a unique factorisation as an overconvergent unit times a monic polynomial of
-degree `s`. -/
+/-- Weierstrass preparation in $`R\langle X\rangle^\dagger`: a series multiplicatively distinguished
+of degree {lean}`s` at radius one has a unique factorisation as an overconvergent unit times a monic
+polynomial of degree {lean}`s`. -/
 theorem existsUnique_isUnit_isMonicOfDegree_mul_eq_of_isMulDistinguished_one
     {f : washnitzerAlgebra Unit R} {s : ℕ}
     (hf : IsMulDistinguished 1 s (f : PowerSeries R)) :

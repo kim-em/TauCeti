@@ -9,77 +9,84 @@ public import TauCeti.RingTheory.CyclicCohomology.Bicomplex
 public import TauCeti.RingTheory.CyclicCohomology.Hochschild
 public import TauCeti.Algebra.Homology.Embedding.UpAdd
 public import TauCeti.Algebra.Homology.ModuleCat.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodicity map of the cyclic bicomplex
 
 The differentials of Connes' cyclic bicomplex only depend on the parity of the column
-(`TauCeti.cyclicBicomplexHorizontal_add_two`, `TauCeti.cyclicBicomplexVertical_add_two`). Hence
-moving every component of a total cochain two columns to the right is a cochain map from the total
-complex, shifted two degrees up, to itself. In the row-indexed description of
-`TauCeti.RingTheory.CyclicCohomology.Bicomplex`, where a total cochain of degree `m` is a family
-`(x_q)_q` with `x_q = 0` for `q > m`, this map is the identity on families: a total cochain of
-degree `m` is also one of degree `m + 2`, its component `x_q` now sitting in column `m + 2 - q`.
-The induced map `S : H^m(Tot) → H^(m+2)(Tot)` is the periodicity map of the bicomplex. Its
-cokernel is the total complex of the first two columns, the Hochschild complex `(C, b)` and the
-bar complex `(C, -b')`.
+({name}`TauCeti.cyclicBicomplexHorizontal_add_two`,
+{name}`TauCeti.cyclicBicomplexVertical_add_two`). Hence moving every component of a total cochain
+two columns to the right is a cochain map from the total complex, shifted two degrees up, to itself.
+In the row-indexed description of {module}`TauCeti.RingTheory.CyclicCohomology.Bicomplex`, where a
+total cochain of degree $`m` is a family $`(x_q)_q` with $`x_q = 0` for $`q > m`, this map is the
+identity on families: a total cochain of degree $`m` is also one of degree $`m + 2`, its component
+$`x_q` now sitting in column $`m + 2 - q`. The induced map
+$`S : H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` is the periodicity map of the
+bicomplex. Its cokernel is the total complex of the first two columns, the Hochschild complex
+$`(C, b)` and the bar complex $`(C, -b')`.
 
-Projecting a total cochain of degree `m` onto its column-zero component `x_m` is a cochain map
+Projecting a total cochain of degree $`m` onto its column-zero component $`x_m` is a cochain map
 from the total complex to the Hochschild cochain complex, whose restriction to Connes' cyclic
-cochain complex is the inclusion `TauCeti.cyclicCochainComplexι`. On cohomology it is the map
-`I : H^m(Tot) → HH^m(A, Hom_R(A, M))` of the bicomplex. Since `S` lands in the columns `≥ 2`, the
-composite `I ∘ S` vanishes already on cochains. For a unital algebra the contraction
-`s φ = φ(1, -)` of the bar complex shows that conversely every class killed by `I` comes from
-`S`, so
+cochain complex is the inclusion {name}`TauCeti.cyclicCochainComplexι`. On cohomology it is the map
+$`I : H^m(\operatorname{Tot}) \to HH^m(A, \operatorname{Hom}_R(A, M))` of the bicomplex. Since $`S`
+lands in the columns $`\ge 2`, the composite $`I \circ S` vanishes already on cochains. For a unital
+algebra the contraction $`s \varphi = \varphi(1, -)` of the bar complex shows that conversely every
+class killed by $`I` comes from $`S`, so
 
-`H^m(Tot) → H^(m+2)(Tot) → HH^(m+2)(A, Hom_R(A, M))`
+$`H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot}) \to HH^{m+2}(A, \operatorname{Hom}_R(A, M))`
 
 is exact. This is one of the three exactness statements of Connes' SBI sequence, in the bicomplex
-model. Over a ring containing `ℚ`, the total cohomology is cyclic cohomology
-(`TauCeti.quasiIso_cyclicCochainComplexToTotal`), and the composite of this identification with
-`I` is the map `TauCeti.cyclicCohomology.toHochschild`.
+model. Over a ring containing $`\mathbb{Q}`, the total cohomology is cyclic cohomology
+({name}`TauCeti.quasiIso_cyclicCochainComplexToTotal`), and the composite of this identification
+with $`I` is the map {name}`TauCeti.cyclicCohomology.toHochschild`.
 
 The shift of total cochains and the projection onto column zero, together with their support
 formulas, require only additive commutative monoids of coefficients.
 
-The periodicity map here is the shift of columns of the bicomplex. Connes' operator `S` is
-instead normalized as the exterior product with the cyclic `2`-cocycle `(a₀, a₁, a₂) ↦ a₀a₁a₂`;
-no comparison of the two normalizations is made here.
+The periodicity map here is the shift of columns of the bicomplex. Connes' operator $`S` is instead
+normalized as the exterior product with the cyclic $`2`-cocycle
+$`(a_0, a_1, a_2) \mapsto a_0a_1a_2`; no comparison of the two normalizations is made here.
 
 ## Main definitions
 
-* `TauCeti.cyclicTotalPeriodicity`: the periodicity map `Tot^m → Tot^(m+2)` on total cochains.
-* `TauCeti.cyclicTotalComplexPeriodicity`: the periodicity cochain map from the total complex
-  shifted two degrees up to the total complex.
-* `TauCeti.cyclicTotalHomologyPeriodicity`: the periodicity map `S : H^m(Tot) → H^(m+2)(Tot)`.
-* `TauCeti.cyclicTotalToHochschild`, `TauCeti.cyclicTotalComplexToHochschild`: the projection onto
-  column zero, and the resulting cochain map to the Hochschild cochain complex.
+* {forward}`TauCeti.cyclicTotalPeriodicity`: the periodicity map
+  $`\operatorname{Tot}^m \to \operatorname{Tot}^{m+2}` on total cochains.
+* {forward}`TauCeti.cyclicTotalComplexPeriodicity`: the periodicity cochain map from the total
+  complex shifted two degrees up to the total complex.
+* {forward}`TauCeti.cyclicTotalHomologyPeriodicity`: the periodicity map
+  $`S : H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})`.
+* {forward}`TauCeti.cyclicTotalToHochschild`, {forward}`TauCeti.cyclicTotalComplexToHochschild`: the
+  projection onto column zero, and the resulting cochain map to the Hochschild cochain complex.
 
 ## Main results
 
-* `TauCeti.cyclicTotalDifferential_cyclicTotalPeriodicity`: the periodicity map commutes with the
-  total differential.
-* `TauCeti.cyclicCochainComplexToTotal_comp_cyclicTotalComplexToHochschild`: on cyclic cochains
-  the projection onto column zero is the inclusion into Hochschild cochains.
-* `TauCeti.cyclicTotalComplexPeriodicity_comp_cyclicTotalComplexToHochschild`: `I ∘ S = 0` on
-  cochains.
-* `TauCeti.exists_cyclicTotalPeriodicity_eq_add_cyclicTotalDifferential`: for a unital algebra, a
-  total cochain vanishing in column zero whose column-one component is a bar cocycle lies in the
-  image of the periodicity map up to a total coboundary.
-* `TauCeti.cyclicTotalHomologyPeriodicity_homologyπ`: `S` sends the class of a total cocycle of
-  degree `m` to the class of the same family of cochains in degree `m + 2`.
-* `TauCeti.homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyMk`,
-  `TauCeti.cyclicTotalHomologyPeriodicity_cyclicTotalHomologyMk`: `I` and `S` on classes of total
-  cocycles.
-* `TauCeti.homologyMap_cyclicCochainComplexToTotal_comp_homologyMap_cyclicTotalComplexToHochschild`:
-  `I` on cyclic cohomology factors through the cohomology of the total complex.
-* `TauCeti.exact_cyclicTotalHomologyPeriodicity_homologyMap_cyclicTotalComplexToHochschild`: for a
-  unital algebra, `H^m(Tot) → H^(m+2)(Tot) → HH^(m+2)` is exact.
+* {forward}`TauCeti.cyclicTotalDifferential_cyclicTotalPeriodicity`: the periodicity map commutes
+  with the total differential.
+* {forward}`TauCeti.cyclicCochainComplexToTotal_comp_cyclicTotalComplexToHochschild`: on cyclic
+  cochains the projection onto column zero is the inclusion into Hochschild cochains.
+* {forward}`TauCeti.cyclicTotalComplexPeriodicity_comp_cyclicTotalComplexToHochschild`:
+  $`I \circ S = 0` on cochains.
+* {forward}`TauCeti.exists_cyclicTotalPeriodicity_eq_add_cyclicTotalDifferential`: for a unital
+  algebra, a total cochain vanishing in column zero whose column-one component is a bar cocycle lies
+  in the image of the periodicity map up to a total coboundary.
+* {forward}`TauCeti.cyclicTotalHomologyPeriodicity_homologyπ`: $`S` sends the class of a total
+  cocycle of degree $`m` to the class of the same family of cochains in degree $`m + 2`.
+* {forward}`TauCeti.homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyMk`,
+  {forward}`TauCeti.cyclicTotalHomologyPeriodicity_cyclicTotalHomologyMk`: $`I` and $`S` on classes
+  of total cocycles.
+* {forward}`TauCeti.homologyMap_cyclicCochainComplexToTotal_comp_homologyMap_cyclicTotalComplexToHochschild`:
+  $`I` on cyclic cohomology factors through the cohomology of the total complex.
+* {forward}`TauCeti.exact_cyclicTotalHomologyPeriodicity_homologyMap_cyclicTotalComplexToHochschild`:
+  for a unital algebra, $`H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot}) \to HH^{m+2}` is
+  exact.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §§2.1–2.2.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§2.1–2.2.
 -/
 
 public section
@@ -100,8 +107,9 @@ variable {R A M : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A] [AddCom
   [Module R M]
 
 variable (R A M) in
-/-- The periodicity map `Tot^m → Tot^(m+2)` of the cyclic bicomplex. It is the identity on
-families of cochains: the component in row `q` moves from column `m - q` to column `m + 2 - q`. -/
+/-- The periodicity map $`\operatorname{Tot}^m \to \operatorname{Tot}^{m+2}` of the cyclic
+bicomplex. It is the identity on families of cochains: the component in row $`q` moves from column
+$`m - q` to column $`m + 2 - q`. -/
 def cyclicTotalPeriodicity (m : ℕ) :
     cyclicTotalCochains R A M m →ₗ[R] cyclicTotalCochains R A M (m + 2) :=
   Submodule.inclusion (cyclicTotalCochains_mono (Nat.le_add_right m 2))
@@ -120,8 +128,8 @@ theorem cyclicTotalPeriodicity_injective (m : ℕ) :
     Function.Injective (cyclicTotalPeriodicity R A M m) :=
   Submodule.inclusion_injective _
 
-/-- A total cochain of degree `m + 2` lies in the image of the periodicity map exactly when its
-components in columns zero and one, the rows `m + 2` and `m + 1`, vanish. -/
+/-- A total cochain of degree $`m + 2` lies in the image of the periodicity map exactly when its
+components in columns zero and one, the rows $`m + 2` and $`m + 1`, vanish. -/
 theorem mem_range_cyclicTotalPeriodicity_iff {m : ℕ} {x : cyclicTotalCochains R A M (m + 2)} :
     x ∈ LinearMap.range (cyclicTotalPeriodicity R A M m) ↔ x.val (m + 1) = 0 ∧ x.val (m + 2) = 0
         := by
@@ -138,13 +146,13 @@ theorem mem_range_cyclicTotalPeriodicity_iff {m : ℕ} {x : cyclicTotalCochains 
 /-! ### The projection onto column zero -/
 
 variable (R A M) in
-/-- The projection of a total cochain of degree `m` onto its component in column zero, the
-Hochschild `m`-cochain in row `m`. -/
+/-- The projection of a total cochain of degree {lean}`m` onto its component in column zero, the
+Hochschild {lean}`m`-cochain in row {lean}`m`. -/
 def cyclicTotalToHochschild (m : ℕ) :
     cyclicTotalCochains R A M m →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin (m + 1) ↦ A) M :=
   LinearMap.proj m ∘ₗ (cyclicTotalCochains R A M m).subtype
 
-/-- The projection onto column zero takes the component in row `m`. -/
+/-- The projection onto column zero takes the component in row {lean}`m`. -/
 @[simp]
 theorem cyclicTotalToHochschild_apply {m : ℕ} (x : cyclicTotalCochains R A M m) :
     cyclicTotalToHochschild R A M m x = x.val m :=
@@ -169,8 +177,8 @@ theorem cyclicTotalToHochschild_cyclicCochainsToTotal {m : ℕ} (φ : cyclicCoch
     cyclicTotalToHochschild R A M m (cyclicCochainsToTotal R A M m φ) = φ := by
   rw [cyclicTotalToHochschild_apply, coe_cyclicCochainsToTotal_apply, Pi.single_eq_same]
 
-/-- Moving the component of a total cochain of degree `m` in row `k` two columns to the right
-does not change its horizontal differential. -/
+/-- Moving the component of a total cochain of degree {lean}`m` in row {lean}`k` two columns to the
+right does not change its horizontal differential. -/
 private theorem cyclicBicomplexHorizontal_sub_apply {m : ℕ} (x : cyclicTotalCochains R A M m)
     (k : ℕ) :
     cyclicBicomplexHorizontal R A M (m + 2 - k) k (x.val k) =
@@ -186,8 +194,8 @@ section Differential
 variable {R A M : Type*} [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
-/-- Moving the component of a total cochain of degree `m` in row `k` two columns to the right
-does not change its vertical differential. -/
+/-- Moving the component of a total cochain of degree {lean}`m` in row {lean}`k` two columns to the
+right does not change its vertical differential. -/
 private theorem cyclicBicomplexVertical_sub_apply {m : ℕ} (x : cyclicTotalCochains R A M m)
     (k : ℕ) :
     cyclicBicomplexVertical R A M (m + 2 - k) k (x.val k) =
@@ -212,7 +220,8 @@ theorem cyclicTotalDifferential_cyclicTotalPeriodicity {m : ℕ} (x : cyclicTota
     rw [cyclicBicomplexVertical_sub_apply x q, ← cyclicBicomplexHorizontal_sub_apply x (q + 1)]
 
 /-- The projection onto column zero commutes with the differentials: the column-zero component of
-the total differential of `x` is the Hochschild coboundary of the column-zero component of `x`. -/
+the total differential of {lean}`x` is the Hochschild coboundary of the column-zero component of
+{lean}`x`. -/
 theorem cyclicTotalToHochschild_cyclicTotalDifferential {m : ℕ}
     (x : cyclicTotalCochains R A M m) :
     cyclicTotalToHochschild R A M (m + 1) (cyclicTotalDifferential R A M m x) =
@@ -229,10 +238,10 @@ section KillingColumnOne
 variable {R A M : Type*} [CommSemiring R] [NonAssocSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
-/-- **Killing column one.** Let `y` be a total cochain of degree `m + 2` of a unital algebra which
-vanishes in column zero and whose column-one component is a cocycle for the bar coboundary. Since
-the contraction `s` gives `y (m + 1) = b' (s (y (m + 1)))`, adding the total differential of
-`s (y (m + 1))`, placed in column one, moves `y` into the image of the periodicity map. -/
+/-- *Killing column one.* Let {lean}`y` be a total cochain of degree $`m + 2` of a unital algebra
+which vanishes in column zero and whose column-one component is a cocycle for the bar coboundary.
+Since the contraction $`s` gives $`y(m + 1) = b'(s(y(m + 1)))`, adding the total differential of
+$`s(y(m + 1))`, placed in column one, moves {lean}`y` into the image of the periodicity map. -/
 theorem exists_cyclicTotalPeriodicity_eq_add_cyclicTotalDifferential {m : ℕ}
     (y : cyclicTotalCochains R A M (m + 2)) (hy₂ : y.val (m + 2) = 0)
     (hy₁ : barCoboundary R A M (m + 1) (y.val (m + 1)) = 0) :
@@ -258,10 +267,10 @@ section Contraction
 variable {R A M : Type*} [CommRing R] [Semiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
-/-- **Killing the first two columns.** Let `x` be a total cocycle of degree `m + 2` of a unital
-algebra whose column-zero component is the Hochschild coboundary of a cochain `χ`. Then `x` is
-the sum of the image under the periodicity map of a total cochain of degree `m` and a total
-coboundary. -/
+/-- *Killing the first two columns.* Let {lean}`x` be a total cocycle of degree $`m + 2` of a unital
+algebra whose column-zero component is the Hochschild coboundary of a cochain {lean}`χ`. Then
+{lean}`x` is the sum of the image under the periodicity map of a total cochain of degree {lean}`m`
+and a total coboundary. -/
 private theorem exists_eq_cyclicTotalPeriodicity_add_cyclicTotalDifferential {m : ℕ}
     (x : cyclicTotalCochains R A M (m + 2)) (hx : cyclicTotalDifferential R A M (m + 2) x = 0)
     (χ : MultilinearMap (RingHom.id R) (fun _ : Fin (m + 2) ↦ A) M)
@@ -305,7 +314,8 @@ private theorem exists_eq_cyclicTotalPeriodicity_add_cyclicTotalDifferential {m 
 
 end Contraction
 
-/-! ### The cochain maps and the exactness of `H^m(Tot) → H^(m+2)(Tot) → HH^(m+2)` -/
+/-! ### The cochain maps and the exactness of
+$`H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot}) \to HH^{m+2}` -/
 
 section Complex
 
@@ -313,8 +323,9 @@ variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [NonUnitalSemiring A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
 /-- The periodicity cochain map of the cyclic bicomplex, from the total complex shifted two degrees
-up to the total complex. In degree `m + 2` it is the periodicity map `Tot^m → Tot^(m+2)`; the
-shifted complex vanishes in degrees zero and one. -/
+up to the total complex. In degree $`m + 2` it is the periodicity map
+$`\operatorname{Tot}^m \to \operatorname{Tot}^{m+2}`; the shifted complex vanishes in degrees zero
+and one. -/
 def cyclicTotalComplexPeriodicity :
     (cyclicTotalComplex R A M).extend (ComplexShape.embeddingUpAdd 2) ⟶
       cyclicTotalComplex R A M where
@@ -344,7 +355,7 @@ def cyclicTotalComplexPeriodicity :
       exact cyclicTotalDifferential_cyclicTotalPeriodicity _
 
 /-- Under the identifications of the terms with modules of total cochains, the periodicity cochain
-map is the periodicity map in degree `m + 2`. -/
+map is the periodicity map in degree $`m + 2`. -/
 @[reassoc, elementwise]
 theorem cyclicTotalComplexPeriodicity_f (m : ℕ) :
     (cyclicTotalComplexPeriodicity R A M).f (m + 2) ≫
@@ -354,7 +365,8 @@ theorem cyclicTotalComplexPeriodicity_f (m : ℕ) :
           ModuleCat.ofHom (cyclicTotalPeriodicity R A M m) := by
   simp [cyclicTotalComplexPeriodicity]
 
-/-- The periodicity map `S : H^m(Tot) → H^(m+2)(Tot)` of the cyclic bicomplex. -/
+/-- The periodicity map $`S : H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot})` of the cyclic
+bicomplex. -/
 def cyclicTotalHomologyPeriodicity (m : ℕ) :
     (cyclicTotalComplex R A M).homology m ⟶ (cyclicTotalComplex R A M).homology (m + 2) :=
   ((cyclicTotalComplex R A M).extendHomologyIso (ComplexShape.embeddingUpAdd 2)
@@ -400,7 +412,7 @@ theorem cyclicCochainComplexToTotal_comp_cyclicTotalComplexToHochschild :
   exact cyclicTotalToHochschild_cyclicCochainsToTotal _
 
 /-- The projection onto column zero vanishes on the image of the periodicity cochain map:
-`I ∘ S = 0` on cochains. -/
+$`I \circ S = 0` on cochains. -/
 @[reassoc (attr := simp)]
 theorem cyclicTotalComplexPeriodicity_comp_cyclicTotalComplexToHochschild :
     cyclicTotalComplexPeriodicity R A M ≫ cyclicTotalComplexToHochschild R A M = 0 := by
@@ -419,8 +431,8 @@ theorem cyclicTotalComplexPeriodicity_comp_cyclicTotalComplexToHochschild :
       HomologicalComplex.zero_f, ModuleCat.hom_zero, LinearMap.zero_apply, map_zero]
     exact cyclicTotalToHochschild_cyclicTotalPeriodicity _
 
-/-- The periodicity map sends the class of a total cocycle `x` of degree `m` to the class of `x`,
-regarded as a total cocycle of degree `m + 2`. -/
+/-- The periodicity map sends the class of a total cocycle {lean}`x` of degree {lean}`m` to the
+class of {lean}`x`, regarded as a total cocycle of degree $`m + 2`. -/
 theorem cyclicTotalHomologyPeriodicity_homologyπ (m : ℕ) (x : (cyclicTotalComplex R A M).X m)
     (hx : (cyclicTotalComplex R A M).d m (m + 1) x = 0) :
     cyclicTotalHomologyPeriodicity R A M m ((cyclicTotalComplex R A M).homologyπ m
@@ -462,8 +474,8 @@ theorem homologyMap_cyclicTotalComplexToHochschild_cyclicTotalHomologyMk {m : �
   exact (hochschildCohomology.mk_eq_homologyπ R A M _ _
     (by simp [cyclicTotalComplexToHochschild_f_apply])).symm
 
-/-- The periodicity map sends the class of a total cocycle `x` to the class of its image under the
-periodicity map. -/
+/-- The periodicity map sends the class of a total cocycle {lean}`x` to the class of its image under
+the periodicity map. -/
 @[simp]
 theorem cyclicTotalHomologyPeriodicity_cyclicTotalHomologyMk {m : ℕ}
     (x : LinearMap.ker (cyclicTotalDifferential R A M m)) :
@@ -478,7 +490,7 @@ theorem cyclicTotalHomologyPeriodicity_cyclicTotalHomologyMk {m : ℕ}
   exact (cyclicTotalHomologyMk_eq_homologyπ _ _ (by simp)).symm
 
 /-- The projection onto column zero kills the image of the periodicity map on cohomology:
-`I ∘ S = 0`. -/
+$`I \circ S = 0`. -/
 @[reassoc (attr := simp)]
 theorem cyclicTotalHomologyPeriodicity_comp_homologyMap_cyclicTotalComplexToHochschild (m : ℕ) :
     cyclicTotalHomologyPeriodicity R A M m ≫
@@ -494,9 +506,9 @@ section Exactness
 variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [Semiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
-/-- **Exactness of `H^m(Tot) → H^(m+2)(Tot) → HH^(m+2)`.** For a unital algebra, a class in the
-cohomology of the total cyclic bicomplex is in the image of the periodicity map exactly when its
-projection onto column zero vanishes in Hochschild cohomology. -/
+/-- *Exactness of $`H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot}) \to HH^{m+2}`.* For a
+unital algebra, a class in the cohomology of the total cyclic bicomplex is in the image of the
+periodicity map exactly when its projection onto column zero vanishes in Hochschild cohomology. -/
 theorem exact_cyclicTotalHomologyPeriodicity_homologyMap_cyclicTotalComplexToHochschild (m : ℕ) :
     Function.Exact (cyclicTotalHomologyPeriodicity R A M m)
       (HomologicalComplex.homologyMap (cyclicTotalComplexToHochschild R A M) (m + 2)) := by
@@ -532,8 +544,8 @@ section CyclicCohomology
 variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M]
   [Module R M]
 
-/-- The map `I : HCⁿ(A; M) → HHⁿ(A, Hom_R(A, M))` on cyclic cohomology factors through the
-cohomology of the total complex. -/
+/-- The map $`I : HC^n(A; M) \to HH^n(A, \operatorname{Hom}_R(A, M))` on cyclic cohomology factors
+through the cohomology of the total complex. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_cyclicCochainComplexToTotal_comp_homologyMap_cyclicTotalComplexToHochschild
     (n : ℕ) :
@@ -552,7 +564,8 @@ variable {R A B M N : Type*} [CommRing R] [NonUnitalSemiring A] [Module R A]
   [IsScalarTower R B B] [SMulCommClass R B B] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N]
 
-/-- A rowwise induced map on `Hᵐ(Tot)` commutes with `cyclicTotalHomologyPeriodicity`. -/
+/-- A rowwise induced map on $`H^m(\operatorname{Tot})` commutes with
+{name}`cyclicTotalHomologyPeriodicity`. -/
 @[simp] theorem cyclicTotalHomologyMapRows_cyclicTotalHomologyPeriodicity
     (g : ∀ q : ℕ, MultilinearMap (RingHom.id R) (fun _ : Fin (q + 1) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (q + 1) ↦ B) N)

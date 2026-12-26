@@ -8,72 +8,80 @@ module
 public import TauCeti.RingTheory.Deformation.CompleteLocalAlg
 public import TauCeti.RingTheory.Deformation.Lift
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous lifts of a residual representation to complete coefficient rings
 
-Let `G` be a topological monoid (in practice a profinite group), `k` a field and
-`ρbar : G →* GL n k` a residual representation. `TauCeti.Deformation.Lift` defines the lifts of
-`ρbar` to the objects of the Artinian coefficient category `C_Λ`. Universal lifts do not live
-there: a ring representing the lifting functor is complete and Noetherian but in general not
-Artinian. For the trivial character of `ℤ_p` with values in a finite field of characteristic `p`,
-for instance, it is the power series ring `Λ⟦T⟧` over a complete discrete valuation ring `Λ`, with
-universal lift `1 ↦ 1 + T`. This file defines the lifts of `ρbar` to an object `A` of the complete
-coefficient category `\hat{C}_Λ`.
+Let $`G` be a topological monoid (in practice a profinite group), $`k` a field and $`\bar{\rho}`, a
+monoid homomorphism from $`G` to $`\operatorname{GL}_n(k)`, a residual representation.
+{name}`TauCeti.Deformation.Lift` defines the lifts of $`\bar{\rho}` to the objects of the Artinian
+coefficient category $`C_{\Lambda}`. Universal lifts do not live there: a ring representing the
+lifting functor is complete and Noetherian but in general not Artinian. For the trivial character of
+$`\mathbb{Z}_p` with values in a finite field of characteristic $`p`, for instance, it is the power
+series ring $`\Lambda[[T]]` over a complete discrete valuation ring $`\Lambda`, with universal lift
+$`1 \mapsto 1 + T`. This file defines the lifts of $`\bar{\rho}` to an object $`A` of the complete
+coefficient category $`\hat{C}_{\Lambda}`.
 
-A *continuous lift* of `ρbar` to `A` is a homomorphism `ρ : G →* GL n A`, continuous for the
-`𝔪_A`-adic topology on `A`, whose reduction along the augmentation `A → k` is `ρbar`. Since an
-object of `\hat{C}_Λ` carries no topology, continuity is expressed through the truncations of `A`:
-for every `m` the reduction of `ρ` modulo `𝔪_A ^ (m + 1)` is locally constant. This is equivalent
-to continuity of every matrix entry of `ρ` for the `𝔪_A`-adic topology
-(`TauCeti.Deformation.ContinuousLift.continuous_apply` and
-`Matrix.GeneralLinearGroup.forall_continuous_adicTopology_apply_iff`).
+A _continuous lift_ of $`\bar{\rho}` to $`A` is a homomorphism $`\rho` from $`G` to
+$`\operatorname{GL}_n(A)`, continuous for the $`\mathfrak{m}_A`-adic topology on $`A`, whose
+reduction along the augmentation $`A \to k` is $`\bar{\rho}`. Since an object of
+$`\hat{C}_{\Lambda}` carries no topology, continuity is expressed through the truncations of $`A`:
+for every $`m` the reduction of $`\rho` modulo $`\mathfrak{m}_A^{m + 1}` is locally constant. This
+is equivalent to continuity of every matrix entry of $`\rho` for the $`\mathfrak{m}_A`-adic topology
+({forward}`TauCeti.Deformation.ContinuousLift.continuous_apply` and
+{name}`Matrix.GeneralLinearGroup.forall_continuous_adicTopology_apply_iff`).
 
-Continuous lifts are pushed forward along the morphisms of `\hat{C}_Λ`, which gives the framed
-lifting functor on `\hat{C}_Λ`. On the Artinian objects it is the framed lifting functor of
-`TauCeti.Deformation.Lift`: for an object `B` of `C_Λ` some power of `𝔪_B` vanishes, so a
-continuous lift to `B` is the same as a lift to `B`. In the other direction, reducing a continuous
-lift to `A` modulo `𝔪_A ^ (m + 1)` gives a lift to the truncation `A ⧸ 𝔪_A ^ (m + 1)`. These
-truncations are compatible with the transition morphisms, and they determine the continuous lift,
-because `A` is separated.
+Continuous lifts are pushed forward along the morphisms of $`\hat{C}_{\Lambda}`, which gives the
+framed lifting functor on $`\hat{C}_{\Lambda}`. On the Artinian objects it is the framed lifting
+functor of {name}`TauCeti.Deformation.Lift`: for an object $`B` of $`C_{\Lambda}` some power of
+$`\mathfrak{m}_B` vanishes, so a continuous lift to $`B` is the same as a lift to $`B`. In the other
+direction, reducing a continuous lift to $`A` modulo $`\mathfrak{m}_A^{m + 1}` gives a lift to the
+truncation $`A / \mathfrak{m}_A^{m + 1}`. These truncations are compatible with the transition
+morphisms, and they determine the continuous lift, because $`A` is separated.
 
 ## Main definitions
 
-* `TauCeti.Deformation.ContinuousLift ρbar A`: the continuous lifts of `ρbar` to an object `A` of
-  `\hat{C}_Λ`.
-* `TauCeti.Deformation.ContinuousLift.map f`: the pushforward of continuous lifts along a
-  morphism `f` of `\hat{C}_Λ`.
-* `TauCeti.Deformation.continuousLiftFunctor Λ ρbar`: the framed lifting functor
-  `\hat{C}_Λ ⥤ Type`.
-* `TauCeti.Deformation.Lift.equivContinuousLift`: lifts to an object of `C_Λ` are the continuous
-  lifts to it, and `TauCeti.Deformation.liftFunctorIsoContinuousLiftFunctor Λ ρbar`: the framed
-  lifting functor on `C_Λ` is the restriction of the one on `\hat{C}_Λ`.
-* `TauCeti.Deformation.ContinuousLift.truncation ρ m`: the reduction of a continuous lift modulo
-  `𝔪_A ^ (m + 1)`, a lift to the truncation `A ⧸ 𝔪_A ^ (m + 1)`.
+* {forward}`TauCeti.Deformation.ContinuousLift` applied to ρbar and $`A`: the continuous lifts of
+  $`\bar{\rho}` to an object $`A` of $`\hat{C}_{\Lambda}`.
+* {forward}`TauCeti.Deformation.ContinuousLift.map` $`f`: the pushforward of continuous lifts along
+  a morphism $`f` of $`\hat{C}_{\Lambda}`.
+* {forward}`TauCeti.Deformation.continuousLiftFunctor` applied to Λ and ρbar: the framed lifting
+  functor $`\hat{C}_{\Lambda} \longrightarrow \mathrm{Type}`.
+* {forward}`TauCeti.Deformation.Lift.equivContinuousLift`: lifts to an object of $`C_{\Lambda}` are
+  the continuous lifts to it, and
+  {forward}`TauCeti.Deformation.liftFunctorIsoContinuousLiftFunctor`
+  applied to Λ and ρbar: the framed lifting functor on $`C_{\Lambda}` is the restriction of the
+  one on $`\hat{C}_{\Lambda}`.
+* {forward}`TauCeti.Deformation.ContinuousLift.truncation` applied to ρ and m: the reduction of a
+  continuous lift modulo $`\mathfrak{m}_A^{m + 1}`, a lift to the truncation
+  $`A / \mathfrak{m}_A^{m + 1}`.
 
 ## Main results
 
-* `TauCeti.Deformation.ContinuousLift.isLocallyConstant_map_of_pow_le_ker`: a continuous lift is
-  locally constant after any ring homomorphism killing a power of the maximal ideal.
-* `TauCeti.Deformation.ContinuousLift.continuous_apply`: the matrix entries of a continuous lift
-  are continuous for the `𝔪_A`-adic topology.
-* `TauCeti.Deformation.Lift.equivContinuousLift_map`: the identification of lifts with continuous
-  lifts over an object of `C_Λ` commutes with pushforward.
-* `TauCeti.Deformation.ContinuousLift.map_truncationMap_truncation`: the truncations of a
+* {forward}`TauCeti.Deformation.ContinuousLift.isLocallyConstant_map_of_pow_le_ker`: a continuous
+  lift is locally constant after any ring homomorphism killing a power of the maximal ideal.
+* {forward}`TauCeti.Deformation.ContinuousLift.continuous_apply`: the matrix entries of a continuous
+  lift are continuous for the $`\mathfrak{m}_A`-adic topology.
+* {forward}`TauCeti.Deformation.Lift.equivContinuousLift_map`: the identification of lifts with
+  continuous lifts over an object of $`C_{\Lambda}` commutes with pushforward.
+* {forward}`TauCeti.Deformation.ContinuousLift.map_truncationMap_truncation`: the truncations of a
   continuous lift are compatible with the transition morphisms, and
-  `TauCeti.Deformation.ContinuousLift.map_toTruncation`: the truncation at level `m` is the
-  pushforward along the quotient morphism `A ⟶ A ⧸ 𝔪_A ^ (m + 1)`.
-* `TauCeti.Deformation.ContinuousLift.ext_of_truncation`: a continuous lift is determined by its
-  truncations.
-* `TauCeti.Deformation.ContinuousLift.map_truncationHom_truncation`: truncation commutes with
-  pushforward along morphisms of `\hat{C}_Λ`.
+  {forward}`TauCeti.Deformation.ContinuousLift.map_toTruncation`: the truncation at level $`m` is
+  the pushforward along the quotient morphism $`A \longrightarrow A / \mathfrak{m}_A^{m + 1}`.
+* {forward}`TauCeti.Deformation.ContinuousLift.ext_of_truncation`: a continuous lift is determined
+  by its truncations.
+* {forward}`TauCeti.Deformation.ContinuousLift.map_truncationHom_truncation`: truncation commutes
+  with pushforward along morphisms of $`\hat{C}_{\Lambda}`.
 
 ## References
 
-* B. Mazur, *Deforming Galois representations*, in *Galois groups over `ℚ`*, MSRI Publ. 16
+* B. Mazur, _Deforming Galois representations_, in _Galois groups over $`\mathbb{Q}`_, MSRI Publ. 16
   (1989), 385–437, §§1.1–1.2.
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §3.1.
-* M. Kisin, *Lectures on deformations of Galois representations*, Lecture 1, (1.1)–(1.2).
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §3.1.
+* M. Kisin, _Lectures on deformations of Galois representations_, Lecture 1, (1.1)–(1.2).
 -/
 
 public section
@@ -90,8 +98,8 @@ open ArtinLocalAlg
 variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
   {n : Type x} [Fintype n] [DecidableEq n]
 
-/-- Reducing a matrix over `A` to `k` after pushing it forward along a morphism `f : A ⟶ B` of
-`\hat{C}_Λ` is reducing it to `k`. -/
+/-- Reducing a matrix over {lean}`A` to {lean}`k` after pushing it forward along a morphism
+$`f : A \longrightarrow B` of $`\hat{C}_{\Lambda}` is reducing it to {lean}`k`. -/
 @[simp]
 theorem CompleteLocalAlg.map_augmentation_map {A B : CompleteLocalAlg Λ k} (f : A ⟶ B)
     (a : GL n A.obj.left) :
@@ -102,19 +110,20 @@ theorem CompleteLocalAlg.map_augmentation_map {A B : CompleteLocalAlg Λ k} (f :
 
 variable {G : Type w} [Monoid G] [TopologicalSpace G]
 
-/-- A *continuous lift* of the residual representation `ρbar : G →* GL n k` to an object `A` of the
-complete coefficient category `\hat{C}_Λ`: a homomorphism `ρ : G →* GL n A` whose reduction along
-the augmentation `A → k` is `ρbar` and which is continuous for the `𝔪_A`-adic topology on `A`.
-Continuity is stated without a topology on `A`: for every `m`, the reduction of `ρ` modulo
-`𝔪_A ^ (m + 1)` is locally constant. -/
+/-- A _continuous lift_ of the residual representation {lean}`ρbar : G →* GL n k` to an object
+{lean}`A` of the complete coefficient category $`\hat{C}_{\Lambda}`: a homomorphism $`\rho` from
+$`G` to $`\operatorname{GL}_n(A)` whose reduction along the augmentation $`A \to k` is {lean}`ρbar`
+and which is continuous for the $`\mathfrak{m}_A`-adic topology on {lean}`A`. Continuity is stated
+without a topology on {lean}`A`: for every $`m`, the reduction of $`\rho` modulo
+$`\mathfrak{m}_A^{m + 1}` is locally constant. -/
 structure ContinuousLift (ρbar : G →* GL n k) (A : CompleteLocalAlg Λ k) where
-  /-- The underlying homomorphism `G →* GL n A`. -/
+  /-- The underlying homomorphism {lean}`G →* GL n A.obj.left`. -/
   toMonoidHom : G →* GL n A.obj.left
-  /-- The lift is continuous for the `𝔪_A`-adic topology: each of its reductions modulo a power of
-  the maximal ideal is locally constant. -/
+  /-- The lift is continuous for the $`\mathfrak{m}_A`-adic topology: each of its reductions modulo
+  a power of the maximal ideal is locally constant. -/
   isLocallyConstant_map_mk' (m : ℕ) : IsLocallyConstant fun g ↦
     GeneralLinearGroup.map (Ideal.Quotient.mk (maximalIdeal A.obj.left ^ (m + 1))) (toMonoidHom g)
-  /-- The lift reduces to `ρbar`. -/
+  /-- The lift reduces to {lean}`ρbar`. -/
   map_augmentation_comp' :
     (GeneralLinearGroup.map (A.augmentation : A.obj.left →+* k)).comp toMonoidHom = ρbar
 
@@ -147,7 +156,7 @@ theorem coe_toMonoidHom (ρ : ContinuousLift ρbar A) : ⇑ρ.toMonoidHom = ρ :
 theorem coe_mk (ρ : G →* GL n A.obj.left) (h₁ h₂) : ⇑(⟨ρ, h₁, h₂⟩ : ContinuousLift ρbar A) = ρ :=
   (rfl)
 
-/-- The reduction of a continuous lift modulo `𝔪_A ^ (m + 1)` is locally constant. -/
+/-- The reduction of a continuous lift modulo $`\mathfrak{m}_A^{m + 1}` is locally constant. -/
 theorem isLocallyConstant_map_mk (ρ : ContinuousLift ρbar A) (m : ℕ) :
     IsLocallyConstant fun g ↦
       GeneralLinearGroup.map (Ideal.Quotient.mk (maximalIdeal A.obj.left ^ (m + 1))) (ρ g) :=
@@ -165,7 +174,8 @@ theorem isLocallyConstant_map_of_pow_le_ker (ρ : ContinuousLift ρbar A) {S : T
   simp only [hφ, MonoidHom.comp_apply]
   exact (ρ.isLocallyConstant_map_mk m).comp _
 
-/-- The matrix entries of a continuous lift are continuous for the `𝔪_A`-adic topology. -/
+/-- The matrix entries of a continuous lift are continuous for the $`\mathfrak{m}_A`-adic topology.
+-/
 theorem continuous_apply (ρ : ContinuousLift ρbar A) (i j : n) :
     Continuous[_, (maximalIdeal A.obj.left).adicTopology] fun g ↦ ρ g i j :=
   (GeneralLinearGroup.forall_continuous_adicTopology_apply_iff _).mpr ρ.isLocallyConstant_map_mk i j
@@ -177,7 +187,7 @@ theorem map_augmentation_apply (ρ : ContinuousLift ρbar A) (g : G) :
   DFunLike.congr_fun ρ.map_augmentation_comp' g
 
 /-- A residual representation admitting a continuous lift is continuous for the discrete topology
-on `k`. -/
+on {lean}`k`. -/
 theorem isLocallyConstant_residual (ρ : ContinuousLift ρbar A) : IsLocallyConstant ρbar := by
   have h : maximalIdeal A.obj.left ^ (0 + 1) ≤ RingHom.ker (A.augmentation : A.obj.left →+* k) :=
     fun a ha ↦ A.augmentation_eq_zero_of_mem_maximalIdeal_pow 0 ha
@@ -185,8 +195,8 @@ theorem isLocallyConstant_residual (ρ : ContinuousLift ρbar A) : IsLocallyCons
 
 section Map
 
-/-- The pushforward `g ↦ GL n f (ρ g)` of a continuous lift `ρ` along a morphism `f : A ⟶ B` of
-`\hat{C}_Λ`. -/
+/-- The pushforward $`g \mapsto \operatorname{GL}_n(f)(\rho(g))` of a continuous lift {lean}`ρ`
+along a morphism $`f : A \longrightarrow B` of $`\hat{C}_{\Lambda}`. -/
 def map (f : A ⟶ B) (ρ : ContinuousLift ρbar A) : ContinuousLift ρbar B where
   toMonoidHom :=
     (GeneralLinearGroup.map (f.hom.left.hom : A.obj.left →+* B.obj.left)).comp ρ.toMonoidHom
@@ -223,9 +233,10 @@ section Artinian
 
 variable {ρbar : G →* GL n k} {A B : ArtinLocalAlg Λ k}
 
-/-- Lifts of `ρbar` to an object `B` of `C_Λ` are the continuous lifts of `ρbar` to `B` regarded as
-an object of `\hat{C}_Λ`: a power of the maximal ideal of `B` vanishes, so a homomorphism to
-`GL n B` is locally constant exactly when its reductions modulo all powers of `𝔪_B` are. -/
+/-- Lifts of {lean}`ρbar` to an object {lean}`B` of $`C_{\Lambda}` are the continuous lifts of
+{lean}`ρbar` to {lean}`B` regarded as an object of $`\hat{C}_{\Lambda}`: a power of the maximal
+ideal of {lean}`B` vanishes, so a homomorphism to $`\operatorname{GL}(n, B)` is locally constant
+exactly when its reductions modulo all powers of $`\mathfrak{m}_B` are. -/
 def Lift.equivContinuousLift :
     Lift ρbar B ≃ ContinuousLift ρbar ((toCompleteLocalAlg Λ k).obj B) where
   toFun ρ :=
@@ -251,13 +262,15 @@ def Lift.equivContinuousLift :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The continuous lift attached to a lift to an object of `C_Λ` has the same matrix entries. -/
+/-- The continuous lift attached to a lift to an object of $`C_{\Lambda}` has the same matrix
+entries. -/
 @[simp]
 theorem Lift.equivContinuousLift_apply (ρ : Lift ρbar B) (g : G) (i j : n) :
     Lift.equivContinuousLift ρ g i j = ρ g i j :=
   (rfl)
 
-/-- The lift attached to a continuous lift to an object of `C_Λ` has the same matrix entries. -/
+/-- The lift attached to a continuous lift to an object of $`C_{\Lambda}` has the same matrix
+entries. -/
 @[simp]
 theorem Lift.equivContinuousLift_symm_apply
     (ρ : ContinuousLift ρbar ((toCompleteLocalAlg Λ k).obj B)) (g : G) (i j : n) :
@@ -265,7 +278,7 @@ theorem Lift.equivContinuousLift_symm_apply
   (rfl)
 
 /-- The identification of lifts with continuous lifts commutes with pushforward along a morphism
-of `C_Λ`. -/
+of $`C_{\Lambda}`. -/
 theorem Lift.equivContinuousLift_map (f : A ⟶ B) (ρ : Lift ρbar A) :
     Lift.equivContinuousLift (Lift.map f ρ) =
       (Lift.equivContinuousLift ρ).map ((toCompleteLocalAlg Λ k).map f) :=
@@ -283,8 +296,9 @@ variable {ρbar : G →* GL n k} {A : CompleteLocalAlg Λ k}
 
 section Truncation
 
-/-- The *truncation* of a continuous lift `ρ` to `A` at level `m`: its reduction modulo
-`𝔪_A ^ (m + 1)`, a lift of `ρbar` to the object `A ⧸ 𝔪_A ^ (m + 1)` of `C_Λ`. -/
+/-- The _truncation_ of a continuous lift {lean}`ρ` to {lean}`A` at level {lean}`m`: its reduction
+modulo $`\mathfrak{m}_A^{m + 1}`, a lift of {lean}`ρbar` to the object $`A / \mathfrak{m}_A^{m + 1}`
+of $`C_{\Lambda}`. -/
 noncomputable def truncation (ρ : ContinuousLift ρbar A) (m : ℕ) : Lift ρbar (A.truncation m) where
   toMonoidHom := (GeneralLinearGroup.map
     (Ideal.Quotient.mk (maximalIdeal A.obj.left ^ (m + 1)))).comp ρ.toMonoidHom
@@ -293,8 +307,8 @@ noncomputable def truncation (ρ : ContinuousLift ρbar A) (m : ℕ) : Lift ρba
     rw [← ρ.map_augmentation_apply g]
     exact GeneralLinearGroup.ext fun i j ↦ A.augmentation_truncation_mk m _
 
-/-- The entries of the truncation of a continuous lift at level `m` are the classes modulo
-`𝔪_A ^ (m + 1)` of its entries. -/
+/-- The entries of the truncation of a continuous lift at level {lean}`m` are the classes modulo
+$`\mathfrak{m}_A^{m + 1}` of its entries. -/
 @[simp]
 theorem truncation_apply (ρ : ContinuousLift ρbar A) (m : ℕ) (g : G) (i j : n) :
     ρ.truncation m g i j = Ideal.Quotient.mk (maximalIdeal A.obj.left ^ (m + 1)) (ρ g i j) :=
@@ -307,7 +321,7 @@ theorem truncation_apply_eq_map (ρ : ContinuousLift ρbar A) (m : ℕ) (g : G) 
   GeneralLinearGroup.ext fun i j ↦ truncation_apply ρ m g i j
 
 /-- The truncations of a continuous lift are compatible with the transition morphisms between the
-truncations of `A`. -/
+truncations of {lean}`A`. -/
 @[simp]
 theorem map_truncationMap_truncation (ρ : ContinuousLift ρbar A) {m m' : ℕ} (h : m ≤ m') :
     Lift.map (A.truncationMap h) (ρ.truncation m') = ρ.truncation m :=
@@ -315,16 +329,17 @@ theorem map_truncationMap_truncation (ρ : ContinuousLift ρbar A) {m m' : ℕ} 
     rw [Lift.map_apply, GeneralLinearGroup.map_apply, truncation_apply, truncation_apply]
     exact A.truncationMap_hom_left_hom_mk h (ρ g i j)
 
-/-- Pushing a continuous lift forward along the quotient morphism `A ⟶ A ⧸ 𝔪_A ^ (m + 1)` gives
-its truncation at level `m`. -/
+/-- Pushing a continuous lift forward along the quotient morphism
+$`A \longrightarrow A / \mathfrak{m}_A^{m + 1}` gives its truncation at level {lean}`m`. -/
 theorem map_toTruncation (ρ : ContinuousLift ρbar A) (m : ℕ) :
     ρ.map (A.toTruncation m) = Lift.equivContinuousLift (ρ.truncation m) :=
   ext fun g ↦ GeneralLinearGroup.ext fun i j ↦ by
     rw [Lift.equivContinuousLift_apply, truncation_apply, map_apply, GeneralLinearGroup.map_apply]
     exact A.toTruncation_hom_left_hom_apply m (ρ g i j)
 
-/-- The truncations of a continuous lift and of its pushforward along a morphism `f : A ⟶ B` are
-related by the morphism `truncationHom f h` of truncations induced by `f`. -/
+/-- The truncations of a continuous lift and of its pushforward along a morphism
+$`f : A \longrightarrow B` are related by the morphism $`\operatorname{truncationHom}(f, h)` of
+truncations induced by {lean}`f`. -/
 @[simp]
 theorem map_truncationHom_truncation {B : CompleteLocalAlg Λ k} (ρ : ContinuousLift ρbar A)
     (f : A ⟶ B) {m m' : ℕ} (h : m' ≤ m) :
@@ -334,8 +349,8 @@ theorem map_truncationHom_truncation {B : CompleteLocalAlg Λ k} (ρ : Continuou
       GeneralLinearGroup.map_apply]
     exact CompleteLocalAlg.truncationHom_hom_left_hom_mk f h (ρ g i j)
 
-/-- A continuous lift is determined by its truncations, as `A` is separated for the `𝔪_A`-adic
-topology. -/
+/-- A continuous lift is determined by its truncations, as {lean}`A` is separated for the
+$`\mathfrak{m}_A`-adic topology. -/
 theorem ext_of_truncation {ρ ρ' : ContinuousLift ρbar A}
     (h : ∀ m, ρ.truncation m = ρ'.truncation m) : ρ = ρ' :=
   ext fun g ↦ GeneralLinearGroup.ext fun i j ↦
@@ -353,9 +368,9 @@ end ContinuousLift
 variable (ρbar : G →* GL n k)
 
 variable (Λ) in
-/-- The *framed lifting functor* `\hat{C}_Λ ⥤ Type` of the residual representation `ρbar` on the
-complete coefficient category, sending `A` to the continuous lifts of `ρbar` to `A` and a morphism
-to pushforward of continuous lifts. -/
+/-- The _framed lifting functor_ $`\hat{C}_{\Lambda} \longrightarrow \mathrm{Type}` of the residual
+representation {lean}`ρbar` on the complete coefficient category, sending $`A` to the continuous
+lifts of {lean}`ρbar` to $`A` and a morphism to pushforward of continuous lifts. -/
 -- Exposed so that `(continuousLiftFunctor Λ ρbar).obj A` unfolds to `ContinuousLift ρbar A` in
 -- statements.
 @[expose] def continuousLiftFunctor : CompleteLocalAlg Λ k ⥤ Type (max w v x) where
@@ -382,8 +397,9 @@ theorem continuousLiftFunctor_map_apply {A B : CompleteLocalAlg Λ k} (f : A ⟶
   (rfl)
 
 variable (Λ) in
-/-- The framed lifting functor on the Artinian coefficient category `C_Λ` is the restriction of the
-framed lifting functor on `\hat{C}_Λ` along the inclusion `C_Λ ⥤ \hat{C}_Λ`. -/
+/-- The framed lifting functor on the Artinian coefficient category $`C_{\Lambda}` is the
+restriction of the framed lifting functor on $`\hat{C}_{\Lambda}` along the inclusion
+$`C_{\Lambda} \longrightarrow \hat{C}_{\Lambda}`. -/
 def liftFunctorIsoContinuousLiftFunctor :
     liftFunctor Λ ρbar ≅ toCompleteLocalAlg Λ k ⋙ continuousLiftFunctor Λ ρbar :=
   NatIso.ofComponents (fun _ ↦ Lift.equivContinuousLift.toIso) fun f ↦ by
@@ -391,8 +407,8 @@ def liftFunctorIsoContinuousLiftFunctor :
     exact Lift.equivContinuousLift_map f ρ
 
 variable (Λ) in
-/-- The components of `liftFunctorIsoContinuousLiftFunctor` are the bijections
-`Lift.equivContinuousLift`. -/
+/-- The components of {name}`liftFunctorIsoContinuousLiftFunctor` are the bijections
+{name}`Lift.equivContinuousLift`. -/
 @[simp]
 theorem liftFunctorIsoContinuousLiftFunctor_hom_app_apply (B : ArtinLocalAlg Λ k)
     (ρ : Lift ρbar B) :
@@ -403,8 +419,8 @@ theorem liftFunctorIsoContinuousLiftFunctor_hom_app_apply (B : ArtinLocalAlg Λ 
   (rfl)
 
 variable (Λ) in
-/-- The inverse components of `liftFunctorIsoContinuousLiftFunctor` are the inverses of the
-bijections `Lift.equivContinuousLift`. -/
+/-- The inverse components of {name}`liftFunctorIsoContinuousLiftFunctor` are the inverses of the
+bijections {name}`Lift.equivContinuousLift`. -/
 @[simp]
 theorem liftFunctorIsoContinuousLiftFunctor_inv_app_apply (B : ArtinLocalAlg Λ k)
     (ρ : ContinuousLift ρbar ((toCompleteLocalAlg Λ k).obj B)) :

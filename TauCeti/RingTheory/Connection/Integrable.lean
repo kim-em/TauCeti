@@ -10,48 +10,56 @@ public import TauCeti.RingTheory.Connection.Flat
 public import TauCeti.RingTheory.Kaehler.DeRham.Basic
 public import TauCeti.RingTheory.Kaehler.DeRham.LieDerivative
 import TauCeti.LinearAlgebra.ExteriorPower.PairingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Katz's formula and the flatness criterion for Kähler-valued connections
 
-Let `∇` be a connection on an `A`-module `M` with values in the Kähler differentials `Ω = Ω[A⁄R]`,
-and let `F_∇ : M → M ⊗ ⋀²Ω` be its curvature (`TauCeti.ModuleConnection.curvature`), formed with
-the algebraic exterior derivative of `Ω`. Contracting `F_∇` with two `R`-derivations `D` and `E` of
-`A` gives an `A`-linear endomorphism `F_∇(D, E)` of `M` (`TauCeti.ModuleConnection.evalCurvature`),
-and Katz's formula computes it from the covariant derivatives:
+Let $`\nabla` be a connection on an $`A`-module $`M` with values in the Kähler differentials
+$`\Omega = \Omega[A/R]`, and let $`F_\nabla : M \to M \otimes \bigwedge^2 \Omega` be its curvature
+({name}`TauCeti.ModuleConnection.curvature`), formed with the algebraic exterior derivative of
+$`\Omega`. Contracting $`F_\nabla` with two $`R`-derivations $`D` and $`E` of $`A` gives an
+$`A`-linear endomorphism $`F_\nabla(D, E)` of $`M`
+({forward}`TauCeti.ModuleConnection.evalCurvature`), and Katz's formula computes it from the
+covariant derivatives:
 
-`F_∇(D, E) = ⁅∇_D, ∇_E⁆ - ∇_⁅D, E⁆`
+$`F_\nabla(D, E) = [\nabla_D, \nabla_E] - \nabla_{[D, E]}`
 
-(`TauCeti.ModuleConnection.evalCurvature_apply`). Hence an integrable connection, one with zero
-curvature, is flat in the bracket form of `TauCeti.ModuleConnection.IsFlat`
-(`TauCeti.ModuleConnection.IsIntegrable.isFlat`).
+({forward}`TauCeti.ModuleConnection.evalCurvature_apply`). Hence an integrable connection, one with
+zero curvature, is flat in the bracket form of {name}`TauCeti.ModuleConnection.IsFlat`
+({forward}`TauCeti.ModuleConnection.IsIntegrable.isFlat`).
 
-The converse holds when `Ω` is a projective `A`-module, for instance when `A` is smooth over `R`:
-the pairings of `M ⊗ ⋀²Ω` with the bivectors `D ∧ E` then detect zero, so the curvature is
-determined by its values on pairs of derivations, and integrability is equivalent to flatness in
-bracket form (`TauCeti.ModuleConnection.isIntegrable_iff_isFlat`). Some hypothesis on `Ω` is
-needed: over `A = k[x, y]/(x, y)²` with `k` of characteristic zero, the connection `d + x dy` on `A`
-has curvature `dx ∧ dy ≠ 0`, yet every derivation of `A` maps `x` and `y` into `(x, y)`, so that
-`x dy` vanishes on every derivation and the connection is flat in bracket form.
+The converse holds when $`\Omega` is a projective $`A`-module, for instance when $`A` is smooth over
+$`R`: the pairings of $`M \otimes \bigwedge^2 \Omega` with the bivectors $`D \land E` then detect
+zero, so the curvature is determined by its values on pairs of derivations, and integrability is
+equivalent to flatness in bracket form
+({forward}`TauCeti.ModuleConnection.isIntegrable_iff_isFlat`). Some hypothesis on $`\Omega` is
+needed: over $`A = k[x, y]/(x, y)^2` with $`k` of characteristic zero, the connection $`d + x\,dy`
+on $`A` has curvature $`dx \land dy \ne 0`, yet every derivation of $`A` maps $`x` and $`y` into
+$`(x, y)`, so that $`x\,dy` vanishes on every derivation and the connection is flat in bracket form.
 
 ## Main definitions
 
-* `TauCeti.ModuleConnection.evalCurvature c D E`: the curvature of `c` evaluated on the
-  derivations `D` and `E`.
+* {forward}`TauCeti.ModuleConnection.evalCurvature` applied to $`c`, $`D` and $`E`: the curvature of
+  $`c` evaluated on the derivations $`D` and $`E`.
 
 ## Main results
 
-* `TauCeti.ModuleConnection.evalCurvature_apply`: Katz's formula
-  `F_∇(D, E) = ⁅∇_D, ∇_E⁆ - ∇_⁅D, E⁆`.
-* `TauCeti.ModuleConnection.IsIntegrable.isFlat`: an integrable connection is flat in bracket form.
-* `TauCeti.ModuleConnection.isIntegrable_iff_forall_evalCurvature_eq_zero`: for projective `Ω`,
-  the curvature vanishes as soon as it vanishes on every pair of derivations.
-* `TauCeti.ModuleConnection.isIntegrable_iff_isFlat`: the flatness criterion, for projective `Ω`.
+* {forward}`TauCeti.ModuleConnection.evalCurvature_apply`: Katz's formula
+  $`F_\nabla(D, E) = [\nabla_D, \nabla_E] - \nabla_{[D, E]}`.
+* {forward}`TauCeti.ModuleConnection.IsIntegrable.isFlat`: an integrable connection is flat in
+  bracket form.
+* {forward}`TauCeti.ModuleConnection.isIntegrable_iff_forall_evalCurvature_eq_zero`: for projective
+  $`\Omega`, the curvature vanishes as soon as it vanishes on every pair of derivations.
+* {forward}`TauCeti.ModuleConnection.isIntegrable_iff_isFlat`: the flatness criterion, for
+  projective $`\Omega`.
 
 ## References
 
-* N. M. Katz, *Nilpotent connections and the monodromy theorem*, Publ. Math. IHÉS 39 (1970),
-  (1.0.5). <https://www.numdam.org/item/PMIHES_1970__39__175_0/>
+* N. M. Katz, _Nilpotent connections and the monodromy theorem_, Publ. Math. IHÉS 39 (1970),
+  (1.0.5). {url}`https://www.numdam.org/item/PMIHES_1970__39__175_0/`
 -/
 
 public section
@@ -64,23 +72,24 @@ variable {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module A M] [Module R M] [IsScalarTower R A M]
   (c : ModuleConnection (KaehlerDifferential.D R A) M)
 
-/-- The **curvature of a connection evaluated on two derivations** `D` and `E`: the `A`-linear
-endomorphism `F_∇(D, E)` of `M` obtained by contracting the curvature `F_∇ m ∈ M ⊗ ⋀²Ω` first with
-`D` and then with `E`. Katz's formula `TauCeti.ModuleConnection.evalCurvature_apply` computes it as
-`⁅∇_D, ∇_E⁆ - ∇_⁅D, E⁆`. -/
+/-- The *curvature of a connection evaluated on two derivations* {lean}`D` and {lean}`E`: the
+{lean}`A`-linear endomorphism $`F_\nabla(D, E)` of {lean}`M` obtained by contracting the curvature
+$`F_\nabla(m) \in M \otimes \bigwedge^2 \Omega` first with {lean}`D` and then with {lean}`E`. Katz's
+formula {forward}`TauCeti.ModuleConnection.evalCurvature_apply` computes it as
+$`[\nabla_D, \nabla_E] - \nabla_{[D, E]}`. -/
 noncomputable def evalCurvature (D E : Derivation R A A) : M →ₗ[A] M :=
   LinearMap.tensorComponent (D.evalForm E) ∘ₗ c.curvature (KaehlerDeRham.isExtDeriv_extDeriv R A)
 
-/-- The curvature evaluated on `D` and `E` is the contraction of the curvature against the form
-`D.evalForm E` evaluating `2`-forms on `D` and `E`. -/
+/-- The curvature evaluated on {lean}`D` and {lean}`E` is the contraction of the curvature against
+the form {lean}`D.evalForm E` evaluating $`2`-forms on {lean}`D` and {lean}`E`. -/
 theorem evalCurvature_def (D E : Derivation R A A) :
     c.evalCurvature D E = LinearMap.tensorComponent (D.evalForm E) ∘ₗ
       c.curvature (KaehlerDeRham.isExtDeriv_extDeriv R A) :=
   (rfl)
 
 /-- Contracting a one-form with derivations, for the exterior derivative of the connection: on the
-image of `x ∈ M ⊗ Ω` in `M ⊗ ⋀Ω`, evaluating `d∇ x` on `D` and `E` gives
-`∇_D (x E) - ∇_E (x D) - x ⁅D, E⁆`. -/
+image of $`x \in M \otimes \Omega` in $`M \otimes \bigwedge \Omega`, evaluating $`d\nabla x` on
+{lean}`D` and {lean}`E` gives $`\nabla_D(x(E)) - \nabla_E(x(D)) - x([D, E])`. -/
 private theorem tensorComponent_evalForm_extDeriv (D E : Derivation R A A)
     (x : M ⊗[A] Ω[A⁄R]) :
     LinearMap.tensorComponent (D.evalForm E)
@@ -113,9 +122,9 @@ private theorem tensorComponent_evalForm_extDeriv (D E : Derivation R A A)
     simp only [map_add, hx, hy]
     abel
 
-/-- **Katz's formula.** The curvature of a Kähler-valued connection evaluated on two derivations is
+/-- *Katz's formula.* The curvature of a Kähler-valued connection evaluated on two derivations is
 the defect of the covariant derivative from preserving their bracket:
-`F_∇(D, E) = ⁅∇_D, ∇_E⁆ - ∇_⁅D, E⁆`. -/
+$`F_\nabla(D, E) = [\nabla_D, \nabla_E] - \nabla_{[D, E]}`. -/
 @[simp]
 theorem evalCurvature_apply (D E : Derivation R A A) (m : M) :
     c.evalCurvature D E m =
@@ -124,7 +133,7 @@ theorem evalCurvature_apply (D E : Derivation R A A) (m : M) :
   simp only [← contract_apply, ← evalDerivation_eq_contract, Ring.lie_def, LinearMap.sub_apply,
     mul_apply_eq_comp]
 
-/-- Katz's formula as an identity of `R`-linear endomorphisms of `M`. -/
+/-- Katz's formula as an identity of {lean}`R`-linear endomorphisms of {lean}`M`. -/
 theorem restrictScalars_evalCurvature (D E : Derivation R A A) :
     (c.evalCurvature D E).restrictScalars R =
       ⁅c.evalDerivation D, c.evalDerivation E⁆ - c.evalDerivation ⁅D, E⁆ :=
@@ -152,13 +161,13 @@ theorem IsIntegrable.evalCurvature_eq_zero
     rw [evalCurvature, LinearMap.comp_apply, (isIntegrable_iff c _).mp hc m, map_zero,
       LinearMap.zero_apply]
 
-/-- **An integrable connection is flat in bracket form**: if the curvature vanishes, then
-`∇_⁅D, E⁆ = ⁅∇_D, ∇_E⁆` for all derivations `D` and `E`. -/
+/-- *An integrable connection is flat in bracket form*: if the curvature vanishes, then
+$`\nabla_{[D, E]} = [\nabla_D, \nabla_E]` for all derivations {lean}`D` and {lean}`E`. -/
 theorem IsIntegrable.isFlat (hc : c.IsIntegrable (KaehlerDeRham.isExtDeriv_extDeriv R A)) :
     c.IsFlat :=
   isFlat_iff_forall_evalCurvature_eq_zero.mpr hc.evalCurvature_eq_zero
 
-/-- **The curvature is determined by its values on pairs of derivations** when the Kähler
+/-- *The curvature is determined by its values on pairs of derivations* when the Kähler
 differentials are projective: then a connection is integrable as soon as its curvature vanishes on
 every pair of derivations. -/
 theorem isIntegrable_iff_forall_evalCurvature_eq_zero [Module.Projective A Ω[A⁄R]] :
@@ -181,9 +190,9 @@ theorem isIntegrable_iff_forall_evalCurvature_eq_zero [Module.Projective A Ω[A�
   have hm := LinearMap.congr_fun (h D E) m
   rwa [evalCurvature, LinearMap.comp_apply, LinearMap.zero_apply] at hm
 
-/-- **The flatness criterion.** When the Kähler differentials `Ω[A⁄R]` are projective, a
+/-- *The flatness criterion.* When the Kähler differentials {lean}`Ω[A⁄R]` are projective, a
 Kähler-valued connection is integrable, that is, has zero curvature, exactly when it is flat in
-bracket form, `∇_⁅D, E⁆ = ⁅∇_D, ∇_E⁆` for all derivations `D` and `E`. -/
+bracket form, $`\nabla_{[D, E]} = [\nabla_D, \nabla_E]` for all derivations $`D` and $`E`. -/
 theorem isIntegrable_iff_isFlat [Module.Projective A Ω[A⁄R]] :
     c.IsIntegrable (KaehlerDeRham.isExtDeriv_extDeriv R A) ↔ c.IsFlat := by
   rw [isIntegrable_iff_forall_evalCurvature_eq_zero, isFlat_iff_forall_evalCurvature_eq_zero]

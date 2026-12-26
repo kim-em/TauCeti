@@ -8,38 +8,43 @@ module
 public import TauCeti.RingTheory.CyclicCohomology.Cohomology
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import Mathlib.Algebra.Homology.HomologicalComplexLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced cyclic cohomology of a unital algebra
 
-For a unital algebra `A` over `R`, reduced cyclic cochains are cyclic cochains on `A` whose
+For a unital algebra $`A` over $`R`, reduced cyclic cochains are cyclic cochains on $`A` whose
 restriction to the scalar subalgebra vanishes. Thus they are the kernel of restriction along the
-unit-preserving scalar inclusion `R → A`. The Hochschild coboundary preserves this kernel and
+unit-preserving scalar inclusion $`R \to A`. The Hochschild coboundary preserves this kernel and
 defines the reduced cyclic cochain complex.
 
-The relative cyclic cohomology of a possibly nonunital algebra `A`
-(`TauCeti.relativeCyclicCohomology`) is the reduced cyclic cohomology of its forced unitization
-`Unitization R A`. It is a different functor of `A` from the reduced theory here, which uses the
-given unit of `A`: the reduced complex of the ground ring is zero, whereas the relative
-forced-unitization cohomology of a unital algebra recovers its full cyclic theory.
+The relative cyclic cohomology of a possibly nonunital algebra $`A`
+({name (scope := "TauCeti.RingTheory.CyclicCohomology.Relative.Basic")}`TauCeti.relativeCyclicCohomology`)
+is the reduced cyclic cohomology of its forced unitization $`\operatorname{Unitization}(R, A)`. It
+is a different functor of $`A` from the reduced theory here, which uses the given unit of $`A`: the
+reduced complex of the ground ring is zero, whereas the relative forced-unitization cohomology of a
+unital algebra recovers its full cyclic theory.
 
 ## Main definitions
 
-* `TauCeti.scalarCyclicRestriction`: restriction to the scalar subalgebra.
-* `TauCeti.reducedCyclicCochains`: the kernel of scalar restriction.
-* `TauCeti.reducedCyclicCocycles`, `TauCeti.reducedCyclicCoboundaries`: concrete cocycles and
-  coboundaries.
-* `TauCeti.reducedCyclicCochainComplex`: the reduced cyclic cochain complex.
-* `TauCeti.reducedCyclicCohomology`: reduced cyclic cohomology.
-* `TauCeti.reducedCyclicCohomology.mk`: the class of a reduced cyclic cocycle.
-* `TauCeti.reducedCyclicCochainsMap`: contravariant pullback along a unital algebra homomorphism.
-* `TauCeti.reducedCyclicCohomology.toCyclic`: the map from reduced cyclic cohomology to cyclic
-  cohomology induced by the inclusion of reduced cochains.
+* {forward}`TauCeti.scalarCyclicRestriction`: restriction to the scalar subalgebra.
+* {forward}`TauCeti.reducedCyclicCochains`: the kernel of scalar restriction.
+* {forward}`TauCeti.reducedCyclicCocycles`, {forward}`TauCeti.reducedCyclicCoboundaries`: concrete
+  cocycles and coboundaries.
+* {forward}`TauCeti.reducedCyclicCochainComplex`: the reduced cyclic cochain complex.
+* {forward}`TauCeti.reducedCyclicCohomology`: reduced cyclic cohomology.
+* {forward}`TauCeti.reducedCyclicCohomology.mk`: the class of a reduced cyclic cocycle.
+* {forward}`TauCeti.reducedCyclicCochainsMap`: contravariant pullback along a unital algebra
+  homomorphism.
+* {forward}`TauCeti.reducedCyclicCohomology.toCyclic`: the map from reduced cyclic cohomology to
+  cyclic cohomology induced by the inclusion of reduced cochains.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §2.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §2.1.
 -/
 
 public section
@@ -75,7 +80,7 @@ theorem scalarCyclicRestriction_apply (n : ℕ) (phi : cyclicCochains R A M n)
     MultilinearMap.compLinearMap_apply]
   congr 1
 
-/-- The reduced cyclic `n`-cochains of a unital algebra: cyclic cochains which vanish on the
+/-- The reduced cyclic {lean}`n`-cochains of a unital algebra: cyclic cochains which vanish on the
 scalar subalgebra. -/
 def reducedCyclicCochains (n : ℕ) : Submodule R (cyclicCochains R A M n) :=
   LinearMap.ker (scalarCyclicRestriction R A M n)
@@ -154,8 +159,8 @@ section Cocycles
 variable (R : Type*) (A : Type u) (M : Type*) [CommSemiring R] [Semiring A] [Algebra R A]
   [AddCommGroup M] [Module R M]
 
-/-- The reduced cyclic `n`-cocycles: reduced cyclic cochains annihilated by the reduced Hochschild
-coboundary. -/
+/-- The reduced cyclic {lean}`n`-cocycles: reduced cyclic cochains annihilated by the reduced
+Hochschild coboundary. -/
 def reducedCyclicCocycles (n : ℕ) : Submodule R (reducedCyclicCochains R A M n) :=
   LinearMap.ker (reducedCyclicHochschildCoboundary R A M n)
 
@@ -218,7 +223,7 @@ section Complex
 variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [Semiring A] [Algebra R A]
   [AddCommGroup M] [Module R M]
 
-/-- The reduced cyclic cochain complex of a unital algebra. Its degree-`n` term is the kernel of
+/-- The reduced cyclic cochain complex of a unital algebra. Its degree-$`n` term is the kernel of
 restriction from cyclic cochains on the algebra to cyclic cochains on the ground ring. -/
 def reducedCyclicCochainComplex : CochainComplex (ModuleCat R) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (reducedCyclicCochains R A M n))
@@ -226,8 +231,8 @@ def reducedCyclicCochainComplex : CochainComplex (ModuleCat R) ℕ :=
     fun n ↦ ModuleCat.hom_ext
       (reducedCyclicHochschildCoboundary_comp_reducedCyclicHochschildCoboundary R A M n)
 
-/-- The degree-`n` term of the reduced cyclic cochain complex is the module of reduced cyclic
-`n`-cochains. -/
+/-- The degree-{lean}`n` term of the reduced cyclic cochain complex is the module of reduced cyclic
+{lean}`n`-cochains. -/
 def reducedCyclicCochainComplexXIso (n : ℕ) :
     (reducedCyclicCochainComplex R A M).X n ≅ ModuleCat.of R (reducedCyclicCochains R A M n) :=
   Iso.refl _

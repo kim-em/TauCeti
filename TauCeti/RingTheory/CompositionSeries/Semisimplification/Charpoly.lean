@@ -11,30 +11,36 @@ public import TauCeti.LinearAlgebra.Charpoly.Quotient
 public import TauCeti.LinearAlgebra.Charpoly.Trace
 public import TauCeti.RingTheory.CompositionSeries.Semisimplification.Basic
 public import TauCeti.RingTheory.Semisimple.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials on the semisimplification
 
-Let `A` be an algebra over a field `k` and `M` an `A`-module that is finite-dimensional over `k`.
-The semisimplification `M^ss` is again a finite-dimensional `k`-vector space
-(`TauCeti.semisimplification.instModule`), and every `a : A` has the same characteristic polynomial
-on `M^ss` as on `M` (`TauCeti.charpoly_lsmul_semisimplification`). Applied to `A = k[Γ]`, a
-finite-dimensional representation and its semisimplification have the same characteristic
-polynomial, hence the same trace and determinant, at every element of `Γ`
-(`TauCeti.trace_lsmul_semisimplification`, `TauCeti.det_lsmul_semisimplification`).
+Let $`A` be an algebra over a field $`k` and $`M` an $`A`-module that is finite-dimensional over
+$`k`. The semisimplification $`M^{ss}` is again a finite-dimensional $`k`-vector space
+({name}`TauCeti.semisimplification.instModule`), and every $`a : A` has the same characteristic
+polynomial on $`M^{ss}` as on $`M` ({forward}`TauCeti.charpoly_lsmul_semisimplification`). Applied
+to $`A = k[\Gamma]`, a finite-dimensional representation and its semisimplification have the same
+characteristic polynomial, hence the same trace and determinant, at every element of $`\Gamma`
+({forward}`TauCeti.trace_lsmul_semisimplification`,
+{forward}`TauCeti.det_lsmul_semisimplification`).
 
-The proof is by induction on the dimension: a nonzero proper submodule `P` gives
-`M^ss ≅ P^ss × (M/P)^ss`, and the characteristic polynomial is multiplicative on `P` and `M/P`
-(`Submodule.charpoly_lsmul_eq_mul_quotient`); a module with no such submodule is zero or simple,
-hence semisimple and isomorphic to `M^ss`.
+The proof is by induction on the dimension: a nonzero proper submodule $`P` gives
+$`M^{ss} \cong P^{ss} \times (M/P)^{ss}`, and the characteristic polynomial is multiplicative on
+$`P` and $`M/P` ({name}`Submodule.charpoly_lsmul_eq_mul_quotient`); a module with no such submodule
+is zero or simple, hence semisimple and isomorphic to $`M^{ss}`.
 
 ## Main results
 
-* `TauCeti.charpoly_lsmul_semisimplification`: `charpoly (a | M^ss) = charpoly (a | M)`.
-* `TauCeti.trace_lsmul_semisimplification`: `trace (a | M^ss) = trace (a | M)`.
-* `TauCeti.det_lsmul_semisimplification`: `det (a | M^ss) = det (a | M)`.
-* `TauCeti.nonempty_linearEquiv_semisimplification_iff_charpoly_eq`: conversely, over any field
-  the characteristic polynomials of all `a : A` determine `M^ss` up to isomorphism.
+* {forward}`TauCeti.charpoly_lsmul_semisimplification`:
+  $`\operatorname{charpoly}(a \mid M^{ss}) = \operatorname{charpoly}(a \mid M)`.
+* {forward}`TauCeti.trace_lsmul_semisimplification`:
+  $`\operatorname{trace}(a \mid M^{ss}) = \operatorname{trace}(a \mid M)`.
+* {forward}`TauCeti.det_lsmul_semisimplification`: $`\det(a \mid M^{ss}) = \det(a \mid M)`.
+* {forward}`TauCeti.nonempty_linearEquiv_semisimplification_iff_charpoly_eq`: conversely, over any
+  field the characteristic polynomials of all $`a : A` determine $`M^{ss}` up to isomorphism.
 -/
 
 public section
@@ -48,9 +54,11 @@ section Charpoly
 variable {M : Type*} [AddCommGroup M] [Module A M] [Module k M] [IsScalarTower k A M]
   [FiniteDimensional k M] [IsNoetherian A M] [IsArtinian A M]
 
-/-- **The semisimplification has the characteristic polynomials of the module.** For an
-`A`-module `M` that is finite-dimensional over a field `k` (with `A` a `k`-algebra), every
-`a : A` has the same characteristic polynomial on `M^ss` as on `M`. -/
+/-- *The semisimplification has the characteristic polynomials of the module.* For an
+{lean}`A`-module {lean}`M` that is finite-dimensional over a field {lean}`k` (with {lean}`A` a
+{lean}`k`-algebra), every $`a : A` has the same characteristic polynomial on $`M^{ss}` as on
+{lean}`M`.
+-/
 @[simp]
 theorem charpoly_lsmul_semisimplification (a : A) :
     (Algebra.lsmul k k (semisimplification A M) a).charpoly =
@@ -82,14 +90,16 @@ theorem charpoly_lsmul_semisimplification (a : A) :
     obtain ⟨e⟩ := nonempty_linearEquiv_semisimplification_of_isSemisimpleModule (R := A) (M := M)
     exact e.charpoly_lsmul_eq a
 
-/-- Every `a : A` has the same trace over `k` on the semisimplification `M^ss` as on `M`. -/
+/-- Every $`a : A` has the same trace over {lean}`k` on the semisimplification $`M^{ss}` as on
+{lean}`M`. -/
 @[simp]
 theorem trace_lsmul_semisimplification (a : A) :
     LinearMap.trace k (semisimplification A M) (Algebra.lsmul k k (semisimplification A M) a) =
       LinearMap.trace k M (Algebra.lsmul k k M a) :=
   LinearMap.trace_eq_of_charpoly_eq (charpoly_lsmul_semisimplification a)
 
-/-- Every `a : A` has the same determinant over `k` on the semisimplification `M^ss` as on `M`. -/
+/-- Every $`a : A` has the same determinant over {lean}`k` on the semisimplification $`M^{ss}` as on
+{lean}`M`. -/
 @[simp]
 theorem det_lsmul_semisimplification (a : A) :
     LinearMap.det (Algebra.lsmul k k (semisimplification A M) a) =
@@ -99,10 +109,10 @@ theorem det_lsmul_semisimplification (a : A) :
 variable {N : Type*} [AddCommGroup N] [Module A N] [Module k N] [IsScalarTower k A N]
   [FiniteDimensional k N] [IsNoetherian A N] [IsArtinian A N]
 
-/-- **The characteristic polynomials determine the semisimplification**, over any field: for
-`A`-modules `M` and `N` that are finite-dimensional over a field `k` (with `A` a `k`-algebra),
-`M^ss ≅ N^ss` if and only if every `a : A` has the same characteristic polynomial on `M` as on
-`N`. -/
+/-- *The characteristic polynomials determine the semisimplification*, over any field: for
+{lean}`A`-modules {lean}`M` and {lean}`N` that are finite-dimensional over a field {lean}`k` (with
+{lean}`A` a {lean}`k`-algebra), $`M^{ss} \cong N^{ss}` if and only if every $`a : A` has the same
+characteristic polynomial on {lean}`M` as on {lean}`N`. -/
 theorem nonempty_linearEquiv_semisimplification_iff_charpoly_eq :
     Nonempty (semisimplification A M ≃ₗ[A] semisimplification A N) ↔
       ∀ a : A, (Algebra.lsmul k k M a).charpoly = (Algebra.lsmul k k N a).charpoly := by

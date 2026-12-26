@@ -15,19 +15,22 @@ import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Derivation
 
+set_option doc.verso true
+
 /-!
 # The Hochschild–Kostant–Rosenberg projection
 
-For a commutative algebra the map `a₀ ⊗ ⋯ ⊗ aₙ ↦ a₀ • (da₁ ∧ ⋯ ∧ daₙ)` is defined on
-normalized Hochschild chains and vanishes on boundaries. The derivation sends the unit to
-zero, so the map kills degenerate tensors. On each interior face, the Leibniz rule gives
-terms that cancel with the neighbouring faces. This gives a chain map to forms with zero
-differential and a linear map on Hochschild homology. The projection of the antisymmetrized
-chain of `a₀, a₁, …, aₙ` is `n! • a₀ da₁ ∧ ⋯ ∧ daₙ`.
+For a commutative algebra the map
+$`a_0 \otimes \cdots \otimes a_n \mapsto a_0 \cdot (da_1 \land \cdots \land da_n)` is defined on
+normalized Hochschild chains and vanishes on boundaries. The derivation sends the unit to zero, so
+the map kills degenerate tensors. On each interior face, the Leibniz rule gives terms that cancel
+with the neighbouring faces. This gives a chain map to forms with zero differential and a linear map
+on Hochschild homology. The projection of the antisymmetrized chain of $`a_0, a_1, \ldots, a_n` is
+$`n! \cdot a_0 da_1 \land \cdots \land da_n`.
 
 ## References
 
-* V. Ginzburg, *Lectures on noncommutative geometry*, arXiv:math/0506603, §9.2.
+* V. Ginzburg, _Lectures on noncommutative geometry_, arXiv:math/0506603, §9.2.
 -/
 
 public section
@@ -92,7 +95,8 @@ theorem hkrProjection_tensor (n : ℕ) (a : Fin (n + 1) → A) :
   rw [hkrProjection, lift_tensor]
   exact hkrMultilinear_apply R A n a
 
-/-- The HKR projection of `c ⊗ a_σ(1) ⊗ ⋯ ⊗ a_σ(n)` is `sgn σ • c da₁ ∧ ⋯ ∧ daₙ`. -/
+/-- The HKR projection of $`c \otimes a_{\sigma}(1) \otimes \cdots \otimes a_{\sigma}(n)` is
+$`\operatorname{sgn} \sigma \cdot c da_1 \land \cdots \land da_n`. -/
 theorem hkrProjection_tensor_cons_comp_perm (n : ℕ) (c : A) (a : Fin n → A)
     (σ : Equiv.Perm (Fin n)) :
     hkrProjection R A n (tensor R A n (Fin.cons c (a ∘ σ))) =
@@ -238,8 +242,9 @@ theorem hkrHomologyProjection_homologyπ (n : ℕ) (z : (chainComplex R A).cycle
   exact congrArg (fun w ↦ ((hkrTargetComplexXIso R A n).hom w).down)
     (ConcreteCategory.congr_hom h z)
 
-/-- The HKR projection of an antisymmetrized chain is `n!` times the corresponding form:
-`π_n (∑_σ sgn σ • a₀ ⊗ a_σ(1) ⊗ ⋯ ⊗ a_σ(n)) = n! • a₀ da₁ ∧ ⋯ ∧ daₙ`. -/
+/-- The HKR projection of an antisymmetrized chain is $`n!` times the corresponding form:
+$`\pi_n (\sum_{\sigma} \operatorname{sgn} \sigma \cdot a_0 \otimes a_{\sigma}(1) \otimes \cdots \otimes a_{\sigma}(n)) = n! \cdot a_0 da_1 \land \cdots \land da_n`.
+-/
 @[simp]
 theorem hkrProjection_antisymmetrizedChain (n : ℕ) (a₀ : A) (a : Fin n → A) :
     hkrProjection R A n (antisymmetrizedChain R A n a₀ a) =
@@ -252,7 +257,7 @@ theorem hkrProjection_antisymmetrizedChain (n : ℕ) (a₀ : A) (a : Fin n → A
   rw [antisymmetrizedChain_apply, map_sum, Finset.sum_congr rfl fun σ _ ↦ hterm σ,
     Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
 
-/-- On homology the HKR projection of an antisymmetrized class is `n!` times the form. -/
+/-- On homology the HKR projection of an antisymmetrized class is $`n!` times the form. -/
 @[simp]
 theorem hkrHomologyProjection_antisymmetrizedClass (n : ℕ) (a₀ : A) (a : Fin n → A) :
     hkrHomologyProjection R A n (antisymmetrizedClass R A n a₀ a) =

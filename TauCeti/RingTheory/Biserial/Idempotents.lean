@@ -14,7 +14,7 @@ set_option doc.verso true
 /-!
 # Biseriality at a complete family of local idempotents
 
-For a complete family of orthogonal idempotents `e i` with local corners, every simple left
+For a complete family of orthogonal idempotents $`e_i` with local corners, every simple left
 module admits a projective cover by some $`R e_i` according to
 {name}`CompleteOrthogonalIdempotents.exists_isProjectiveCover_of_isLocalRing_corner`.
 Thus the labelled cover criterion applies even if the projectives repeat up to isomorphism.

@@ -10,58 +10,66 @@ import TauCeti.Algebra.Module.Lattice
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Approximation
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing submodules from prescribed completions
 
-Let `R` be a Dedekind domain with fraction field `K`, and let `V` be a `K`-vector space. For each
-height-one prime `v` of `R` write `𝒪_v = v.adicCompletionIntegers K`. Given an `𝒪_v`-submodule
-`L v` of `𝒪_v ⊗[R] V` for every `v`, the elements of `V` whose image lies in every `L v` form an
-`R`-submodule `glueCompletions K L` of `V`. It is the largest `R`-submodule whose completions
-`M.baseChange 𝒪_v` lie in the `L v`.
+Let $`R` be a Dedekind domain with fraction field $`K`, and let $`V` be a $`K`-vector space. For
+each height-one prime $`v` of $`R` write $`\mathcal{O}_v` for
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers` $`K` at $`v`. Given an
+$`\mathcal{O}_v`-submodule $`L(v)` of $`\mathcal{O}_v \otimes_{R} V` for every $`v`, the elements of
+$`V` whose image lies in every $`L(v)` form an $`R`-submodule
+$`\operatorname{glueCompletions}(K, L)` of $`V`. It is the largest $`R`-submodule whose completions
+$`\operatorname{baseChange}_{\mathcal{O}_v}(M)` lie in the $`L(v)`.
 
-The main result is that the gluing recovers the prescribed local data as soon as it is large
-enough to span: if `glueCompletions K L` spans `V` over `K` (for instance, if some spanning
-`R`-submodule `Λ` has `Λ.baseChange 𝒪_v ≤ L v` for every `v`), then its completion at every `v`
-is exactly `L v`. The proof is an approximation argument: an element of `L v` is approximated
-modulo the completion of the gluing by the image of a global vector that is integral at every
-other place, using the approximation theorem
-`IsDedekindDomain.HeightOneSpectrum.exists_forall_sub_mem_span_singleton`.
+The main result is that the gluing recovers the prescribed local data as soon as it is large enough
+to span: if $`\operatorname{glueCompletions}(K, L)` spans $`V` over $`K` (for instance, if some
+spanning $`R`-submodule $`\Lambda` has
+$`\operatorname{baseChange}_{\mathcal{O}_v}(\Lambda) \le L(v)` for every $`v`), then its completion
+at every $`v` is exactly $`L(v)`. The proof is an approximation argument: an element of $`L(v)` is
+approximated modulo the completion of the gluing by the image of a global vector that is integral at
+every other place, using the approximation theorem
+{name}`IsDedekindDomain.HeightOneSpectrum.exists_forall_sub_mem_span_singleton`.
 
-When `R` is not a field, submodules are determined by their completions
-(`TauCeti.eq_iff_forall_baseChange_adicCompletionIntegers_eq`). Combined with the gluing result,
-this gives the local–global correspondence for lattices over a Dedekind domain that is not a
-field: lattices are glued from their completions, and the glued lattice is the unique one with
-the prescribed completions. It is the input for the lattices `B ∩ ∏_v α_v Λ_v` attached to ideles
-of an order.
+When $`R` is not a field, submodules are determined by their completions
+({name}`TauCeti.eq_iff_forall_baseChange_adicCompletionIntegers_eq`). Combined with the gluing
+result, this gives the local–global correspondence for lattices over a Dedekind domain that is not a
+field: lattices are glued from their completions, and the glued lattice is the unique one with the
+prescribed completions. It is the input for the lattices $`B \cap \prod_v \alpha_v \Lambda_v`
+attached to ideles of an order.
 
 ## Main definitions
 
-* `TauCeti.glueCompletions K L`: the elements of `V` lying in `L v` after completion at every `v`.
+* {forward}`TauCeti.glueCompletions` $`K` $`L`: the elements of $`V` lying in $`L(v)` after
+  completion at every $`v`.
 
 ## Main results
 
-* `TauCeti.le_glueCompletions_iff`: `M ≤ glueCompletions K L` if and only if every completion of
-  `M` lies in the corresponding `L v`.
-* `TauCeti.eventually_one_tmul_mem_baseChange`: every vector is integral for a spanning submodule
-  at all but finitely many places.
-* `TauCeti.eventually_baseChange_le`: the completions of a finitely generated submodule lie in
-  those of a spanning submodule at all but finitely many places.
-* `TauCeti.exists_sub_tmul_mem_baseChange_and_forall_ne`: strong approximation for a spanning
-  submodule `N`: every element of `𝒪_v ⊗[R] V` is congruent modulo `N.baseChange 𝒪_v` to the image
-  of a vector whose image lies in `N.baseChange 𝒪_w` at every other place `w`.
-* `TauCeti.baseChange_glueCompletions`: if the gluing spans `V`, its completion at every `v` is
-  `L v`.
-* `TauCeti.glueCompletions_baseChange`: when `R` is not a field, gluing the completions of a
-  submodule gives it back.
-* `TauCeti.eq_glueCompletions_iff`: when `R` is not a field, if the gluing spans `V`, it is the
-  unique submodule with completions `L v`.
+* {forward}`TauCeti.le_glueCompletions_iff`: $`M \le \operatorname{glueCompletions}(K, L)` if and
+  only if every completion of $`M` lies in the corresponding $`L(v)`.
+* {forward}`TauCeti.eventually_one_tmul_mem_baseChange`: every vector is integral for a spanning
+  submodule at all but finitely many places.
+* {forward}`TauCeti.eventually_baseChange_le`: the completions of a finitely generated submodule lie
+  in those of a spanning submodule at all but finitely many places.
+* {forward}`TauCeti.exists_sub_tmul_mem_baseChange_and_forall_ne`: strong approximation for a
+  spanning submodule $`N`: every element of $`\mathcal{O}_v \otimes_{R} V` is congruent modulo
+  $`\operatorname{baseChange}_{\mathcal{O}_v}(N)` to the image of a vector whose image lies in
+  $`\operatorname{baseChange}_{\mathcal{O}_w}(N)` at every other place $`w`.
+* {forward}`TauCeti.baseChange_glueCompletions`: if the gluing spans $`V`, its completion at every
+  $`v` is $`L(v)`.
+* {forward}`TauCeti.glueCompletions_baseChange`: when $`R` is not a field, gluing the completions of
+  a submodule gives it back.
+* {forward}`TauCeti.eq_glueCompletions_iff`: when $`R` is not a field, if the gluing spans $`V`, it
+  is the unique submodule with completions $`L(v)`.
 
 ## References
 
-* J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer, 2021,
+* J. Voight, _Quaternion Algebras_, Graduate Texts in Mathematics 288, Springer, 2021,
   Chapter 9 (the local–global dictionary for lattices).
-* A. Fröhlich, *Locally free modules over arithmetic orders*, J. Reine Angew. Math. 274/275
+* A. Fröhlich, _Locally free modules over arithmetic orders_, J. Reine Angew. Math. 274/275
   (1975), 112–138, §2.
 -/
 
@@ -75,8 +83,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
   {V : Type*} [AddCommGroup V] [Module R V]
 
-/-- **Gluing local submodules.** Given an `𝒪_v`-submodule `L v` of `𝒪_v ⊗[R] V` at every
-height-one prime `v`, the `R`-submodule of those `x : V` with `1 ⊗ₜ x ∈ L v` for every `v`. -/
+/-- *Gluing local submodules.* Given an $`\mathcal{O}_v`-submodule $`L(v)` of
+$`\mathcal{O}_v \otimes_{R} V` at every height-one prime $`v`, the {lean}`R`-submodule of those
+$`x : V` with $`1 \otimes x \in L(v)` for every $`v`. -/
 noncomputable def glueCompletions
     (L : ∀ v : HeightOneSpectrum R,
       Submodule (v.adicCompletionIntegers K) (v.adicCompletionIntegers K ⊗[R] V)) :
@@ -100,7 +109,7 @@ theorem le_glueCompletions_iff {M : Submodule R V} :
       ∀ v : HeightOneSpectrum R, M.baseChange (v.adicCompletionIntegers K) ≤ L v := by
   simp only [glueCompletions, le_iInf_iff, baseChange_le_iff_le_comap]
 
-/-- The completion of the gluing at `v` lies in `L v`. -/
+/-- The completion of the gluing at {lean}`v` lies in {lean}`L v`. -/
 theorem baseChange_glueCompletions_le (v : HeightOneSpectrum R) :
     (glueCompletions K L).baseChange (v.adicCompletionIntegers K) ≤ L v :=
   le_glueCompletions_iff.1 le_rfl v
@@ -114,8 +123,9 @@ theorem glueCompletions_mono
 
 variable [Module K V] [IsScalarTower R K V]
 
-/-- **Vectors are integral almost everywhere.** If `N` spans `V` over `K`, then `1 ⊗ₜ x` lies in
-the completion of `N` at all but finitely many height-one primes `v`. -/
+/-- *Vectors are integral almost everywhere.* If {lean}`N` spans {lean}`V` over {lean}`K`, then
+$`1 \otimes x` lies in the completion of {lean}`N` at all but finitely many height-one primes $`v`.
+-/
 theorem eventually_one_tmul_mem_baseChange {N : Submodule R V} (hN : span K (N : Set V) = ⊤)
     (x : V) :
     ∀ᶠ v : HeightOneSpectrum R in Filter.cofinite,
@@ -128,9 +138,9 @@ theorem eventually_one_tmul_mem_baseChange {N : Submodule R V} (hN : span K (N :
   exact hv (N.one_tmul_mem_baseChange_of_smul_mem
     ((v.isUnit_algebraMap_adicCompletionIntegers_iff _).2 h) hax)
 
-/-- **Completions of lattices agree almost everywhere.** If `M` is finitely generated and `N` spans
-`V` over `K`, then the completion of `M` at `v` lies in that of `N` for all but finitely many
-height-one primes `v`. -/
+/-- *Completions of lattices agree almost everywhere.* If {lean}`M` is finitely generated and
+{lean}`N` spans {lean}`V` over {lean}`K`, then the completion of {lean}`M` at $`v` lies in that of
+{lean}`N` for all but finitely many height-one primes $`v`. -/
 theorem eventually_baseChange_le {M N : Submodule R V} (hM : M.FG)
     (hN : span K (N : Set V) = ⊤) :
     ∀ᶠ v : HeightOneSpectrum R in Filter.cofinite,
@@ -141,9 +151,11 @@ theorem eventually_baseChange_le {M N : Submodule R V} (hM : M.FG)
   rw [baseChange_le_iff_le_comap, span_le]
   exact hv
 
-/-- **Strong approximation for a spanning submodule.** Let `N` be an `R`-submodule spanning `V`
-over `K`. Every element `y` of `𝒪_v ⊗[R] V` is congruent modulo `N.baseChange 𝒪_v` to the image
-`1 ⊗ₜ x` of a vector `x : V` that lies in `N.baseChange 𝒪_w` at every other place `w`. -/
+/-- *Strong approximation for a spanning submodule.* Let {lean}`N` be an {lean}`R`-submodule
+spanning {lean}`V` over {lean}`K`. Every element {lean}`y` of $`\mathcal{O}_v \otimes_{R} V` is
+congruent modulo $`\operatorname{baseChange}_{\mathcal{O}_v}(N)` to the image $`1 \otimes x` of a
+vector $`x : V` that lies in $`\operatorname{baseChange}_{\mathcal{O}_w}(N)` at every other place
+$`w`. -/
 theorem exists_sub_tmul_mem_baseChange_and_forall_ne {N : Submodule R V}
     (hN : span K (N : Set V) = ⊤) (v : HeightOneSpectrum R)
     (y : v.adicCompletionIntegers K ⊗[R] V) :
@@ -182,9 +194,10 @@ theorem exists_sub_tmul_mem_baseChange_and_forall_ne {N : Submodule R V}
       rw [Pi.single_eq_of_ne hw, sub_zero] at this
       rwa [← smul_tmul, ← Algebra.algebraMap_eq_smul_one]
 
-/-- **Lattice gluing.** If the gluing of the local submodules `L v` spans `V` over `K`, then its
-completion at every height-one prime `v` is exactly `L v`. In particular this holds when some
-`R`-submodule spanning `V` has all its completions inside the `L v`. -/
+/-- *Lattice gluing.* If the gluing of the local submodules {lean}`L v` spans {lean}`V` over
+{lean}`K`, then its completion at every height-one prime {lean}`v` is exactly {lean}`L v`. In
+particular this holds when some {lean}`R`-submodule spanning {lean}`V` has all its completions
+inside the {lean}`L v`. -/
 theorem baseChange_glueCompletions (hspan : span K (glueCompletions K L : Set V) = ⊤)
     (v : HeightOneSpectrum R) :
     (glueCompletions K L).baseChange (v.adicCompletionIntegers K) = L v := by
@@ -202,7 +215,7 @@ theorem baseChange_glueCompletions (hspan : span K (glueCompletions K L : Set V)
   rwa [sub_add_cancel] at this
 
 omit [Module K V] [IsScalarTower R K V] in
-/-- When `R` is not a field, gluing the completions of a submodule gives back the submodule,
+/-- When {lean}`R` is not a field, gluing the completions of a submodule gives back the submodule,
 since submodules are determined by their completions. -/
 @[simp]
 theorem glueCompletions_baseChange (hR : ¬IsField R) (M : Submodule R V) :
@@ -213,8 +226,9 @@ theorem glueCompletions_baseChange (hR : ¬IsField R) (M : Submodule R V) :
   rw [baseChange_span, Set.image_singleton, span_le, Set.singleton_subset_iff]
   exact mem_glueCompletions.1 hx v
 
-/-- **Uniqueness of the glued lattice.** When `R` is not a field, if the gluing of the `L v`
-spans `V` over `K`, it is the unique `R`-submodule of `V` whose completion at every `v` is `L v`. -/
+/-- *Uniqueness of the glued lattice.* When {lean}`R` is not a field, if the gluing of the $`L(v)`
+spans {lean}`V` over {lean}`K`, it is the unique {lean}`R`-submodule of {lean}`V` whose completion
+at every $`v` is $`L(v)`. -/
 theorem eq_glueCompletions_iff (hR : ¬IsField R)
     (hspan : span K (glueCompletions K L : Set V) = ⊤) {M : Submodule R V} :
     M = glueCompletions K L ↔

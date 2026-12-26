@@ -7,16 +7,20 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.SelmerGroup
 
+set_option doc.verso true
+
 /-!
 # Power classes over fraction fields
 
-A class in `Kˣ/(Kˣ)ⁿ` has nontrivial valuation modulo `n` at only finitely many primes.
-For `n ≠ 1`, every height-one prime occurs in such a support. Thus infinitely many primes
+A class in $`K^x/(K^x)^n` has nontrivial valuation modulo $`n` at only finitely many primes.
+For $`n \ne 1`, every height-one prime occurs in such a support. Thus infinitely many primes
 force infinitely many classes, even though imposing the Selmer condition outside a fixed
 finite set can leave a finite group.
 
-This uses Mathlib's `HeightOneSpectrum.valuationOfNeZeroMod` and the finite support
-argument of `IsDedekindDomain.not_fg_units_of_infinite_heightOneSpectrum`.
+This uses Mathlib's
+{name (full := IsDedekindDomain.HeightOneSpectrum.valuationOfNeZeroMod)}`HeightOneSpectrum.valuationOfNeZeroMod`
+and the finite support argument of
+{name (scope := "TauCeti.RingTheory.DedekindDomain.SInteger.Unit.FractionField")}`IsDedekindDomain.not_fg_units_of_infinite_heightOneSpectrum`.
 -/
 
 public section
@@ -27,7 +31,8 @@ variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
 variable {K} in
-/-- Only finitely many height-one primes detect a given power class by valuation modulo `n`. -/
+/-- Only finitely many height-one primes detect a given power class by valuation modulo {lean}`n`.
+-/
 theorem HeightOneSpectrum.finite_setOf_valuationOfNeZeroMod_ne_one {n : ℕ}
     (x : Units.ModPow K n) :
     {v : HeightOneSpectrum R | v.valuationOfNeZeroMod n x ≠ 1}.Finite := by
@@ -37,7 +42,7 @@ theorem HeightOneSpectrum.finite_setOf_valuationOfNeZeroMod_ne_one {n : ℕ}
     exact hv (v.valuationOfNeZeroMod_mk_eq_one_iff.mpr (by simp [hu]))
 
 /-- For a Dedekind domain with infinitely many height-one primes, the fraction field has
-infinitely many `n`th power classes unless `n = 1`. This includes `n = 0`. -/
+infinitely many {lean}`n`th power classes unless $`n = 1`. This includes $`n = 0`. -/
 theorem infinite_unitsModPow_of_infinite_heightOneSpectrum [Infinite (HeightOneSpectrum R)]
     {n : ℕ} (hn : n ≠ 1) : Infinite (Units.ModPow K n) := by
   have := ZMod.nontrivial_iff.mpr hn

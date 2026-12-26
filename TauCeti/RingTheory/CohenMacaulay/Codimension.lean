@@ -10,52 +10,62 @@ import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import TauCeti.RingTheory.CohenMacaulay.Catenary
 import TauCeti.RingTheory.KrullDimension.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The codimension formula in Cohen–Macaulay rings
 
-For an ideal `I` of a ring `R` and a prime `p ⊇ I`, the closed subset `V(I)` of `Spec R` has local
-codimension `ht p - ht (p / I)` at `p`: the height of `p` in `Spec R` minus its height in
-`Spec (R ⧸ I)`. In every ring this is at least the height of `I`
-(`Ideal.height_add_height_map_quotientMk_le`), with equality at the minimal primes of `I` of least
-height. In a Cohen–Macaulay ring equality also holds at some maximal ideal, so the infimum of the
-local codimensions of `V(I)` over its closed points is the height of `I`. This is what computes
-codimensions on a formal spectrum `Spf A`, whose points are the open primes of `A`: they include
-all maximal ideals, but in general no minimal prime of `I`. Indeed, a prime `q ⊇ I` of height
-`ht I` lies in a maximal ideal `m`, and in the Cohen–Macaulay local ring `R_m` heights add:
-`ht q + ht (m / q) = ht m` (`Module.IsCohenMacaulay.height_add_height_map_quotientMk`). Since
-`ht (m / q) ≤ ht (m / I)`, the local codimension of `V(I)` at `m` is at most `ht I`.
+For an ideal $`I` of a ring $`R` and a prime $`p \supseteq I`, the closed subset $`V(I)` of
+$`\operatorname{Spec} R` has local codimension $`\operatorname{ht}(p) - \operatorname{ht}(p / I)` at
+$`p`: the height of $`p` in $`\operatorname{Spec} R` minus its height in
+$`\operatorname{Spec} (R / I)`. In every ring this is at least the height of $`I`
+({name}`Ideal.height_add_height_map_quotientMk_le`), with equality at the minimal primes of $`I` of
+least height. In a Cohen–Macaulay ring equality also holds at some maximal ideal, so the infimum of
+the local codimensions of $`V(I)` over its closed points is the height of $`I`. This is what
+computes codimensions on a formal spectrum $`\operatorname{Spf} A`, whose points are the open primes
+of $`A`: they include all maximal ideals, but in general no minimal prime of $`I`. Indeed, a prime
+$`q \supseteq I` of height $`\operatorname{ht}(I)` lies in a maximal ideal $`m`, and in the
+Cohen–Macaulay local ring $`R_m` heights add:
+$`\operatorname{ht}(q) + \operatorname{ht}(m / q) = \operatorname{ht}(m)`
+({name}`Module.IsCohenMacaulay.height_add_height_map_quotientMk`). Since
+$`ht (m / q) \le ht (m / I)`, the local codimension of $`V(I)` at $`m` is at most
+$`\operatorname{ht}(I)`.
 
-If moreover every maximal ideal of `R` has the same height `d`, then
-`ht I + dim (R ⧸ I) = d` for every proper ideal `I`: the codimension of `V(I)` is `d - dim V(I)`.
-For a Noetherian local ring that is Cohen–Macaulay over itself this says that
-`ht I + dim (R ⧸ I) = dim R`, extending the dimension formula for primes
-(`Module.IsCohenMacaulay.height_add_ringKrullDim_quotient`, Stacks, Lemma 10.103.10 (0AAF)) to all
-proper ideals. These are the algebraic forms of the codimension formula for closed formal
-subschemes of Cohen–Macaulay formal schemes, whose local rings are computed by localizations of the
-coordinate rings of their affine charts.
+If moreover every maximal ideal of $`R` has the same height $`d`, then $`ht I + \dim (R / I) = d`
+for every proper ideal $`I`: the codimension of $`V(I)` is $`d - \dim V(I)`. For a Noetherian local
+ring that is Cohen–Macaulay over itself this says that $`ht I + \dim (R / I) = \dim R`, extending
+the dimension formula for primes
+({name (scope := "TauCeti.RingTheory.CohenMacaulay.Height")}`Module.IsCohenMacaulay.height_add_ringKrullDim_quotient`,
+Stacks, Lemma 10.103.10 (0AAF)) to all proper ideals. These are the algebraic forms of the
+codimension formula for closed formal subschemes of Cohen–Macaulay formal schemes, whose local rings
+are computed by localizations of the coordinate rings of their affine charts.
 
 The Cohen–Macaulay hypothesis is needed. In the local ring at the origin of the union of a plane and
-a line meeting it transversally, `k[x, y, z]_{(x, y, z)} ⧸ (x z, y z)`, the ideal `(x, y)` of the
-line is a minimal prime, of height `0`, while the line has dimension `1` and the ring has
-dimension `2`.
+a line meeting it transversally, $`k[x, y, z]_{(x, y, z)} / (x z, y z)`, the ideal $`(x, y)` of the
+line is a minimal prime, of height $`0`, while the line has dimension $`1` and the ring has
+dimension $`2`.
 
 ## Main results
 
-* `Ideal.exists_isMaximal_height_add_height_map_quotientMk_eq`: in a Cohen–Macaulay ring, a proper
-  ideal `I` lies in a maximal ideal `m` with `ht I + ht (m / I) = ht m`.
-* `Ideal.iInf_isMaximal_height_sub_height_map_quotientMk`: in a Cohen–Macaulay ring, the infimum
-  over the maximal ideals `m ⊇ I` of `ht m - ht (m / I)` is `ht I`.
-* `Ideal.height_add_ringKrullDim_quotient_eq_of_forall_isMaximal`: in a Cohen–Macaulay ring whose
-  maximal ideals all have height `d`, `ht I + dim (R ⧸ I) = d` for every proper ideal `I`.
-* `Module.IsCohenMacaulay.height_add_ringKrullDim_quotient_of_ne_top`: in a Noetherian local ring
-  that is Cohen–Macaulay over itself, `ht I + dim (R ⧸ I) = dim R` for every proper ideal `I`.
+* {forward}`Ideal.exists_isMaximal_height_add_height_map_quotientMk_eq`: in a Cohen–Macaulay ring, a
+  proper ideal $`I` lies in a maximal ideal $`m` with
+  $`\operatorname{ht}(I) + \operatorname{ht}(m / I) = \operatorname{ht}(m)`.
+* {forward}`Ideal.iInf_isMaximal_height_sub_height_map_quotientMk`: in a Cohen–Macaulay ring, the
+  infimum over the maximal ideals $`m \supseteq I` of
+  $`\operatorname{ht}(m) - \operatorname{ht}(m / I)` is $`\operatorname{ht}(I)`.
+* {forward}`Ideal.height_add_ringKrullDim_quotient_eq_of_forall_isMaximal`: in a Cohen–Macaulay ring
+  whose maximal ideals all have height $`d`, $`ht I + \dim (R / I) = d` for every proper ideal $`I`.
+* {forward}`Module.IsCohenMacaulay.height_add_ringKrullDim_quotient_of_ne_top`: in a Noetherian
+  local ring that is Cohen–Macaulay over itself, $`ht I + \dim (R / I) = \dim R` for every proper
+  ideal $`I`.
 
 ## References
 
 * [Stacks Project, Lemma 10.103.10](https://stacks.math.columbia.edu/tag/0AAF)
-* H. Matsumura, *Commutative Ring Theory*, Theorem 17.4 (i).
-* W. Zhang, *Weil representation and arithmetic fundamental lemma*, Ann. of Math. 193 (2021),
+* H. Matsumura, _Commutative Ring Theory_, Theorem 17.4 (i).
+* W. Zhang, _Weil representation and arithmetic fundamental lemma_, Ann. of Math. 193 (2021),
   Appendix B.1.
 -/
 
@@ -69,9 +79,11 @@ open TauCeti
 
 variable {R : Type u} [CommRing R]
 
-/-- **The codimension of `V(I)` is attained at a closed point.** In a Cohen–Macaulay ring, a proper
-ideal `I` lies in a maximal ideal `m` at which `ht I + ht (m / I) = ht m`, where `m / I` is the
-image of `m` in `R ⧸ I`: the local codimension `ht m - ht (m / I)` of `V(I)` at `m` is `ht I`. -/
+/-- *The codimension of $`V(I)` is attained at a closed point.* In a Cohen–Macaulay ring, a proper
+ideal {lean}`I` lies in a maximal ideal $`m` at which
+$`\operatorname{ht}(I) + \operatorname{ht}(m / I) = \operatorname{ht}(m)`, where $`m / I` is the
+image of $`m` in $`R / I`: the local codimension $`\operatorname{ht}(m) - \operatorname{ht}(m / I)`
+of $`V(I)` at $`m` is $`\operatorname{ht}(I)`. -/
 theorem exists_isMaximal_height_add_height_map_quotientMk_eq [Ring.IsCohenMacaulay R] {I : Ideal R}
     (hI : I ≠ ⊤) :
     ∃ m : Ideal R, m.IsMaximal ∧ I ≤ m ∧ I.height + (m.map (Quotient.mk I)).height = m.height := by
@@ -88,9 +100,11 @@ theorem exists_isMaximal_height_add_height_map_quotientMk_eq [Ring.IsCohenMacaul
         gcongr
         exact height_map_quotientMk_le_height_map_quotientMk hIq hqm
 
-/-- **The codimension of `V(I)` in a Cohen–Macaulay ring is computed at closed points.** The
-infimum over the maximal ideals `m ⊇ I` of the local codimension `ht m - ht (m / I)` of `V(I)` at
-`m` is `ht I`, where `m / I` is the image of `m` in `R ⧸ I`. Both sides are `⊤` when `I = ⊤`. -/
+/-- *The codimension of $`V(I)` in a Cohen–Macaulay ring is computed at closed points.* The infimum
+over the maximal ideals $`m \supseteq I` of the local codimension
+$`\operatorname{ht}(m) - \operatorname{ht}(m / I)` of $`V(I)` at $`m` is $`\operatorname{ht}(I)`,
+where $`m / I` is the image of $`m` in $`R / I`. Both sides are {lean}`(⊤ : ℕ∞)` when $`I = \top`.
+-/
 theorem iInf_isMaximal_height_sub_height_map_quotientMk [Ring.IsCohenMacaulay R] (I : Ideal R) :
     ⨅ (m : Ideal R) (_ : m.IsMaximal) (_ : I ≤ m), (m.height - (m.map (Quotient.mk I)).height) =
       I.height := by
@@ -107,9 +121,10 @@ theorem iInf_isMaximal_height_sub_height_map_quotientMk [Ring.IsCohenMacaulay R]
   refine (iInf₂_le m hm).trans ((iInf_le _ hIm).trans_eq ?_)
   rw [← h, (ENat.addLECancellable_of_ne_top (hfin m hIm)).add_tsub_cancel_right]
 
-/-- **The codimension formula in an equidimensional Cohen–Macaulay ring.** If `R` is a
-Cohen–Macaulay ring all of whose maximal ideals have height `d`, then `ht I + dim (R ⧸ I) = d` for
-every proper ideal `I`: the codimension of `V(I)` in `Spec R` is `d - dim V(I)`. -/
+/-- *The codimension formula in an equidimensional Cohen–Macaulay ring.* If {lean}`R` is a
+Cohen–Macaulay ring all of whose maximal ideals have height {lean}`d`, then
+$`ht I + \dim (R / I) = d` for every proper ideal {lean}`I`: the codimension of $`V(I)` in
+$`\operatorname{Spec} R` is $`d - \dim V(I)`. -/
 theorem height_add_ringKrullDim_quotient_eq_of_forall_isMaximal [Ring.IsCohenMacaulay R] {d : ℕ∞}
     (hd : ∀ m : Ideal R, m.IsMaximal → m.height = d) {I : Ideal R} (hI : I ≠ ⊤) :
     I.height + ringKrullDim (R ⧸ I) = d := by
@@ -127,10 +142,11 @@ namespace Module.IsCohenMacaulay
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- **The dimension formula in a Cohen–Macaulay local ring, for proper ideals.** For a Noetherian
-local ring `R` that is Cohen–Macaulay over itself and a proper ideal `I`,
-`ht I + dim (R ⧸ I) = dim R`. The case of a prime `I` is
-`Module.IsCohenMacaulay.height_add_ringKrullDim_quotient`. -/
+/-- *The dimension formula in a Cohen–Macaulay local ring, for proper ideals.* For a Noetherian
+local ring {lean}`R` that is Cohen–Macaulay over itself and a proper ideal {lean}`I`,
+$`ht I + \dim (R / I) = \dim R`. The case of a prime {lean}`I` is
+{name (scope := "TauCeti.RingTheory.CohenMacaulay.Height")}`Module.IsCohenMacaulay.height_add_ringKrullDim_quotient`.
+-/
 theorem height_add_ringKrullDim_quotient_of_ne_top (h : IsCohenMacaulay R R) {I : Ideal R}
     (hI : I ≠ ⊤) : I.height + ringKrullDim (R ⧸ I) = ringKrullDim R := by
   have := TauCeti.Ring.isCohenMacaulay_iff_of_isLocalRing.mpr h

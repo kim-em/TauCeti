@@ -9,13 +9,16 @@ public import Mathlib.Algebra.Ring.Prod
 public import Mathlib.Algebra.Ring.Subsemiring.Defs
 public import Mathlib.RingTheory.Congruence.Basic
 
+set_option doc.verso true
+
 /-!
 # A congruence as a subsemiring of the square
 
-A congruence `c` on a semiring `R` is a subsemiring `c.subsemiring` of `R × R`: the set of pairs
-`(x, y)` with `c x y`. This is the ring analogue of Mathlib's `Con.submonoid`. For the kernel
-congruence `RingCon.ker f` of a semiring map `f`, it carries the kernel pair of `f`, the pullback
-of `f` along itself.
+A congruence $`c` on a semiring $`R` is a subsemiring $`\operatorname{subsemiring}(c)` of
+$`R \times R`: the set of pairs $`(x, y)` with $`c(x, y)`. This is the ring analogue of Mathlib's
+{name}`Con.submonoid`. For the kernel congruence
+{name (scope := "Mathlib.RingTheory.Congruence.Hom")}`RingCon.ker`
+of a semiring map $`f`, it carries the kernel pair of $`f`, the pullback of $`f` along itself.
 -/
 
 public section
@@ -24,7 +27,7 @@ namespace RingCon
 
 variable {R : Type*} [NonAssocSemiring R]
 
-/-- The subsemiring of `R × R` of pairs related by the congruence `c`. -/
+/-- The subsemiring of $`R \times R` of pairs related by the congruence {lean}`c`. -/
 protected def subsemiring (c : RingCon R) : Subsemiring (R × R) where
   carrier := {x | c x.1 x.2}
   one_mem' := c.refl 1
@@ -32,7 +35,7 @@ protected def subsemiring (c : RingCon R) : Subsemiring (R × R) where
   zero_mem' := c.refl 0
   add_mem' := c.add
 
-/-- A pair belongs to `c.subsemiring` exactly when its components are related by `c`. -/
+/-- A pair belongs to {lean}`c.subsemiring` exactly when its components are related by {lean}`c`. -/
 @[simp]
 theorem mem_subsemiring {c : RingCon R} {x : R × R} : x ∈ c.subsemiring ↔ c x.1 x.2 :=
   Iff.rfl

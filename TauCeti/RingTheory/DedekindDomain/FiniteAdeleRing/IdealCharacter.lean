@@ -8,51 +8,58 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler coefficients and the ideal character of a character of the finite ideles
 
-Let `R` be a Dedekind domain with fraction field `K` and `ψ : 𝔸ᶠ[R, K]ˣ →* ℂˣ` a character of the
-finite ideles. Given a unit `ϖ_v` of every completion `K_v`, typically a uniformizer, the *Euler
-coefficient* of `ψ` at a place `v` is the value `ψ(ι_v(ϖ_v))` of `ψ` at the finite idele with
-component `ϖ_v` at `v` and `1` elsewhere (`MonoidHom.heckeCoeff`). Where `ψ` is trivial on the local
-units it depends only on the valuation of `ϖ_v`.
+Let $`R` be a Dedekind domain with fraction field $`K` and $`\psi`, a monoid homomorphism from
+$`(\mathbb{A}^f_{R,K})^\times` to $`\mathbb{C}^\times`, a character of the finite ideles. Given a
+unit $`\varpi_v` of every completion $`K_v`, typically a uniformizer, the *Euler coefficient* of
+$`\psi` at a place $`v` is the value $`\psi(\iota_v(\varpi_v))` of $`\psi` at the finite idele with
+component $`\varpi_v` at $`v` and $`1` elsewhere ({forward}`MonoidHom.heckeCoeff`). Where $`\psi` is
+trivial on the local units it depends only on the valuation of $`\varpi_v`.
 
-Away from a set `S` of places these values assemble into the *ideal character* of `ψ`
-(`MonoidHom.heckeIdealCharacter`): the completely multiplicative function on the integral ideals
-that sends an ideal `𝔞` prime to `S` to `ψ(ϖ ^ 𝔞)`, with `ϖ ^ 𝔞 = ∏_v ϖ_v ^ ord_v(𝔞)` the finite
-idele `IsDedekindDomain.FiniteAdeleRing.uniformizerPow`, and every other ideal to `0`. At a prime
-`v` it takes the Euler coefficient at `v` if `v ∉ S` and `0` otherwise, so its Dirichlet series is
-the Euler product of the Euler coefficients outside `S`. This is how Tate's integral at the finite
-places of a number field produces partial `L`-functions.
+Away from a set $`S` of places these values assemble into the _ideal character_ of $`\psi`
+({forward}`MonoidHom.heckeIdealCharacter`): the completely multiplicative function on the integral
+ideals that sends an ideal $`\mathfrak{a}` prime to $`S` to $`\psi(\varpi^{\mathfrak{a}})`, with
+$`\varpi^{\mathfrak{a}} = \prod_v \varpi_v^{\operatorname{ord}_v(\mathfrak{a})}` the finite idele
+{name}`IsDedekindDomain.FiniteAdeleRing.uniformizerPow`, and every other ideal to $`0`. At a prime
+$`v` it takes the Euler coefficient at $`v` if $`v \notin S` and $`0` otherwise, so its Dirichlet
+series is the Euler product of the Euler coefficients outside $`S`. This is how Tate's integral at
+the finite places of a number field produces partial $`L`-functions.
 
 ## Main definitions
 
-* `MonoidHom.heckeCoeff`: the Euler coefficient `ψ(ι_v(ϖ_v))` of a character of the finite ideles.
-* `MonoidHom.heckeIdealCharacter`: the completely multiplicative function `𝔞 ↦ ψ(ϖ ^ 𝔞)` on the
-  ideals prime to `S`, extended by zero.
+* {forward}`MonoidHom.heckeCoeff`: the Euler coefficient $`\psi(\iota_v(\varpi_v))` of a character
+  of the finite ideles.
+* {forward}`MonoidHom.heckeIdealCharacter`: the completely multiplicative function
+  $`\mathfrak{a} \mapsto \psi(\varpi^{\mathfrak{a}})` on the ideals prime to $`S`, extended by zero.
 
 ## Main results
 
-* `MonoidHom.heckeCoeff_eq_of_valued_eq`: where `ψ` is trivial on the local units, the Euler
-  coefficient does not depend on the choice of the uniformizer.
-* `MonoidHom.heckeIdealCharacter_apply_asIdeal`: at a prime `v` the ideal character is the Euler
-  coefficient if `v ∉ S` and `0` if `v ∈ S`.
-* `MonoidHom.norm_heckeIdealCharacter_le_one`: if the Euler coefficients outside `S` have modulus
-  at most one, so do all values of the ideal character.
+* {forward}`MonoidHom.heckeCoeff_eq_of_valued_eq`: where $`\psi` is trivial on the local units, the
+  Euler coefficient does not depend on the choice of the uniformizer.
+* {forward}`MonoidHom.heckeIdealCharacter_apply_asIdeal`: at a prime $`v` the ideal character is the
+  Euler coefficient if $`v \notin S` and $`0` if $`v \in S`.
+* {forward}`MonoidHom.norm_heckeIdealCharacter_le_one`: if the Euler coefficients outside $`S` have
+  modulus at most one, so do all values of the ideal character.
 
 ## Provenance
 
-The Euler coefficient `MonoidHom.heckeCoeff` corresponds to `New.heckeCoeff` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), file
-`src/Lib/ClassField/HeckeL/EulerProduct.lean`. The ideal character corresponds to
-`New.IsHeckeOfType.exists_monoidHom_asIdeal_eq_heckeCoeff` of grh-lean, file
-`src/Lib/ClassField/HeckeL/ContinuationAtOne.lean`; here it is a definition for a character of the
-finite ideles of any Dedekind domain.
+The Euler coefficient {forward}`MonoidHom.heckeCoeff` corresponds to the definition New.heckeCoeff
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), file
+[src/Lib/ClassField/HeckeL/EulerProduct.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/ClassField/HeckeL/EulerProduct.lean).
+The ideal character corresponds to the theorem
+New.IsHeckeOfType.exists_monoidHom_asIdeal_eq_heckeCoeff of grh-lean, file
+[src/Lib/ClassField/HeckeL/ContinuationAtOne.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean);
+here it is a definition for a character of the finite ideles of any Dedekind domain.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
 -/
 
 public section
@@ -68,10 +75,11 @@ section IdealCharacter
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- The **Euler coefficient** at a place `v` of a character `ψ` of the finite ideles, for a choice
-`ϖ` of units of the completions: the value `ψ(ι_v(ϖ_v))` of `ψ` at the finite idele with component
-`ϖ_v` at `v` and `1` elsewhere. When `ϖ_v` is a uniformizer and `ψ` is trivial on the local units at
-`v`, it does not depend on the choice of `ϖ_v` (`MonoidHom.heckeCoeff_eq_of_valued_eq`). -/
+/-- The *Euler coefficient* at a place {lean}`v` of a character {lean}`ψ` of the finite ideles, for
+a choice {lean}`ϖ` of units of the completions: the value $`\psi(\iota_v(\varpi_v))` of {lean}`ψ` at
+the finite idele with component $`\varpi_v` at {lean}`v` and $`1` elsewhere. When $`\varpi_v` is a
+uniformizer and {lean}`ψ` is trivial on the local units at {lean}`v`, it does not depend on the
+choice of $`\varpi_v` ({forward}`MonoidHom.heckeCoeff_eq_of_valued_eq`). -/
 def heckeCoeff (ψ : 𝔸ᶠ[R, K]ˣ →* ℂˣ) (ϖ : ∀ v : HeightOneSpectrum R, (v.adicCompletion K)ˣ)
     (v : HeightOneSpectrum R) : ℂ :=
   ψ (unitsOfAdicCompletion K v (ϖ v))
@@ -79,14 +87,15 @@ def heckeCoeff (ψ : 𝔸ᶠ[R, K]ˣ →* ℂˣ) (ϖ : ∀ v : HeightOneSpectrum
 variable {ψ : 𝔸ᶠ[R, K]ˣ →* ℂˣ} {ϖ : ∀ v : HeightOneSpectrum R, (v.adicCompletion K)ˣ}
   {S : Set (HeightOneSpectrum R)}
 
-/-- The defining formula of `MonoidHom.heckeCoeff`. -/
+/-- The defining formula of {name}`MonoidHom.heckeCoeff`. -/
 theorem heckeCoeff_def (v : HeightOneSpectrum R) :
     ψ.heckeCoeff ϖ v = ψ (unitsOfAdicCompletion K v (ϖ v)) :=
   (rfl)
 
-/-- **The Euler coefficient does not depend on the uniformizer** at a place `v` where `ψ` is
-trivial on the local units: `ψ.heckeCoeff ϖ v = ψ(ι_v(π))` for every `π ∈ K_vˣ` with the valuation
-of `ϖ_v`, for instance for every uniformizer `π` if `ϖ_v` is one. -/
+/-- *The Euler coefficient does not depend on the uniformizer* at a place {lean}`v` where {lean}`ψ`
+is trivial on the local units: $`\psi(\iota_v(\varpi_v)) = \psi(\iota_v(\pi))` for every
+$`\pi \in K_v^x` with the valuation of $`\varpi_v`, for instance for every uniformizer {lean}`π` if
+$`\varpi_v` is one. -/
 theorem heckeCoeff_eq_of_valued_eq {v : HeightOneSpectrum R}
     (hψ : ∀ u : (v.adicCompletion K)ˣ, Valued.v (u : v.adicCompletion K) = 1 →
       ψ (unitsOfAdicCompletion K v u) = 1)
@@ -99,12 +108,14 @@ theorem heckeCoeff_eq_of_valued_eq {v : HeightOneSpectrum R}
     inv_mul_cancel₀ (Valued.v.ne_zero_iff.mpr (ϖ v).ne_zero)]
 
 open scoped Classical in
-/-- The **ideal character** of a character `ψ` of the finite ideles away from a set `S` of places,
-for a choice `ϖ` of units of the completions: the completely multiplicative function on the
-integral ideals sending an ideal `𝔞` prime to `S` to `ψ(ϖ ^ 𝔞)`, where
-`ϖ ^ 𝔞 = ∏_v ϖ_v ^ ord_v(𝔞)` (`IsDedekindDomain.FiniteAdeleRing.uniformizerPow`), and every other
-ideal to `0`. At a prime `v` it is the Euler coefficient `ψ.heckeCoeff ϖ v` if `v ∉ S` and `0` if
-`v ∈ S` (`MonoidHom.heckeIdealCharacter_apply_asIdeal`). -/
+/-- The *ideal character* of a character {lean}`ψ` of the finite ideles away from a set {lean}`S` of
+places, for a choice {lean}`ϖ` of units of the completions: the completely multiplicative function
+on the integral ideals sending an ideal $`\mathfrak{a}` prime to {lean}`S` to
+$`\psi(\varpi^{\mathfrak{a}})`, where
+$`\varpi^{\mathfrak{a}} = \prod_v \varpi_v^{\operatorname{ord}_v(\mathfrak{a})}`
+({name}`IsDedekindDomain.FiniteAdeleRing.uniformizerPow`), and every other ideal to $`0`. At a prime
+$`v` it is the Euler coefficient $`\psi(\iota_v(\varpi_v))` if $`v \notin S` and $`0` if $`v \in S`
+({forward}`MonoidHom.heckeIdealCharacter_apply_asIdeal`). -/
 def heckeIdealCharacter (ψ : 𝔸ᶠ[R, K]ˣ →* ℂˣ)
     (ϖ : ∀ v : HeightOneSpectrum R, (v.adicCompletion K)ˣ) (S : Set (HeightOneSpectrum R)) :
     Ideal R →*₀ ℂ where
@@ -128,7 +139,8 @@ def heckeIdealCharacter (ψ : 𝔸ᶠ[R, K]ˣ →* ℂˣ)
     · rcases not_and_or.mp (fun hc ↦ h (Ideal.isPrimeTo_mul_iff.mpr hc)) with h' | h' <;>
         simp [h, h']
 
-/-- On an ideal `𝔞` prime to `S`, the ideal character is `ψ(ϖ ^ 𝔞)`. -/
+/-- On an ideal $`\mathfrak{a}` prime to {lean}`S`, the ideal character is
+$`\psi(\varpi^{\mathfrak{a}})`. -/
 @[simp]
 theorem heckeIdealCharacter_apply_of_isPrimeTo {I : Ideal R} (hI : I.IsPrimeTo S) :
     ψ.heckeIdealCharacter ϖ S I =
@@ -136,14 +148,14 @@ theorem heckeIdealCharacter_apply_of_isPrimeTo {I : Ideal R} (hI : I.IsPrimeTo S
         (FractionalIdeal.mk0 K ⟨I, mem_nonZeroDivisors_of_ne_zero hI.ne_bot⟩)) :=
   dite_eq_left hI
 
-/-- On an ideal not prime to `S`, the ideal character vanishes. -/
+/-- On an ideal not prime to {lean}`S`, the ideal character vanishes. -/
 @[simp]
 theorem heckeIdealCharacter_apply_of_not_isPrimeTo {I : Ideal R} (hI : ¬ I.IsPrimeTo S) :
     ψ.heckeIdealCharacter ϖ S I = 0 :=
   dite_eq_right hI
 
-/-- **The ideal character at a prime** `v` is the Euler coefficient `ψ.heckeCoeff ϖ v` if `v ∉ S`
-and `0` if `v ∈ S`. -/
+/-- *The ideal character at a prime* {lean}`v` is the Euler coefficient {lean}`ψ.heckeCoeff ϖ v` if
+$`v \notin S` and $`0` if $`v \in S`. -/
 @[simp]
 theorem heckeIdealCharacter_apply_asIdeal (v : HeightOneSpectrum R) :
     ψ.heckeIdealCharacter ϖ S v.asIdeal = Sᶜ.indicator (ψ.heckeCoeff ϖ) v := by
@@ -155,8 +167,8 @@ theorem heckeIdealCharacter_apply_asIdeal (v : HeightOneSpectrum R) :
     congr 3
     exact Units.ext (by rw [FractionalIdeal.coe_mk0, HeightOneSpectrum.coe_unitOfPrime])
 
-/-- If the Euler coefficients outside `S` have modulus at most one, so do all values of the ideal
-character. -/
+/-- If the Euler coefficients outside {lean}`S` have modulus at most one, so do all values of the
+ideal character. -/
 theorem norm_heckeIdealCharacter_le_one (hψ : ∀ v ∉ S, ‖ψ.heckeCoeff ϖ v‖ ≤ 1) (I : Ideal R) :
     ‖ψ.heckeIdealCharacter ϖ S I‖ ≤ 1 := by
   by_cases hI : I.IsPrimeTo S

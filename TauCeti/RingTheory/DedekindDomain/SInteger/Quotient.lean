@@ -7,28 +7,31 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
 import TauCeti.RingTheory.Ideal.CoprimeCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of locally integral elements modulo an ideal
 
-Let `R` be a Dedekind domain with fraction field `K` and `I` an ideal. An element of `K`
-integral at every prime dividing `I` admits a denominator congruent to one modulo `I`.
-Its numerator therefore has a well-defined residue class modulo `I`.
+Let $`R` be a Dedekind domain with fraction field $`K` and $`I` an ideal. An element of $`K`
+integral at every prime dividing $`I` admits a denominator congruent to one modulo $`I`.
+Its numerator therefore has a well-defined residue class modulo $`I`.
 
-`Ideal.sIntegerToQuotient` packages this reduction as a surjective ring homomorphism from
-Mathlib's ring of `S`-integers, where `S` is the complement of the primes dividing `I`,
-to `R ⧸ I`. Its kernel is the extension of `I`. Its restriction to units enters the
+{forward}`Ideal.sIntegerToQuotient` packages this reduction as a surjective ring homomorphism from
+Mathlib's ring of $`S`-integers, where $`S` is the complement of the primes dividing $`I`,
+to $`R / I`. Its kernel is the extension of $`I`. Its restriction to units enters the
 ray-class exact sequence, without imposing a number-field or finite-residue-ring hypothesis.
 
-Local integrality makes the denominator ideal coprime to `I`.
-The construction includes the unit ideal, where the
-residue ring is the zero ring. The numerator construction generalizes the existing
-`TauCeti.GlobalNumberFields.residueHom` for number-field moduli.
+Local integrality makes the denominator ideal coprime to $`I`. The construction includes the unit
+ideal, where the residue ring is the zero ring. The numerator construction generalizes the existing
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.RayClass.Residue")}`TauCeti.GlobalNumberFields.residueHom`
+for number-field moduli.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -41,8 +44,8 @@ namespace Ideal
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- An element integral at the primes dividing `I` has a denominator congruent to one
-modulo `I`. The numerator and denominator need not be globally invertible. -/
+/-- An element integral at the primes dividing {lean}`I` has a denominator congruent to one
+modulo {lean}`I`. The numerator and denominator need not be globally invertible. -/
 theorem exists_algebraMap_eq_mul_and_sub_one_mem_of_valuation_le_one (I : Ideal R) {x : K}
     (hx : ∀ v : HeightOneSpectrum R, v.asIdeal ∣ I → v.valuation K x ≤ 1) :
     ∃ a b : R, b - 1 ∈ I ∧ algebraMap R K a = algebraMap R K b * x := by
@@ -59,8 +62,8 @@ theorem exists_algebraMap_eq_mul_and_sub_one_mem_of_valuation_le_one (I : Ideal 
   obtain ⟨a, ha⟩ := (Algebra.mem_denIdeal_iff K).mp hb
   exact ⟨a, b, hbI, ha.symm⟩
 
-/-- Every fraction that is a unit at all primes dividing `I` is a quotient of two elements of
-`R` whose images in `K` are also units at all primes dividing `I`. -/
+/-- Every fraction that is a unit at all primes dividing {lean}`I` is a quotient of two elements of
+{lean}`R` whose images in {lean}`K` are also units at all primes dividing {lean}`I`. -/
 theorem exists_unit_eq_mul (I : Ideal R)
     (x : ({v : HeightOneSpectrum R | v.asIdeal ∣ I}ᶜ).unit K) :
     ∃ (a b : R) (xa xb : ({v : HeightOneSpectrum R | v.asIdeal ∣ I}ᶜ).unit K),
@@ -131,8 +134,8 @@ private theorem sIntegerResidue_eq (I : Ideal R)
   rw [map_mul, map_mul, hmk hb, hmk hb', mul_one, mul_one] at h
   exact hr.trans h.symm
 
-/-- Reduction modulo `I` on the ring of fraction-field elements integral at all primes
-dividing `I`. Its kernel is the extension of `I` to that ring. -/
+/-- Reduction modulo {lean}`I` on the ring of fraction-field elements integral at all primes
+dividing {lean}`I`. Its kernel is the extension of {lean}`I` to that ring. -/
 def sIntegerToQuotient (I : Ideal R) :
     ({v : HeightOneSpectrum R | v.asIdeal ∣ I}ᶜ).integer K →+* R ⧸ I where
   toFun := sIntegerResidue I

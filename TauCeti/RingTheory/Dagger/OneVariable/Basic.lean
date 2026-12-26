@@ -8,60 +8,70 @@ module
 public import TauCeti.RingTheory.Dagger.Eval
 public import TauCeti.RingTheory.PowerSeries.Entire.Topology
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Univariate overconvergent series and comparisons with entire and open-disc series
 
-In one variable `Unit`, `MvPowerSeries Unit R` is definitionally `PowerSeries R` and
-`MvPowerSeries.IsRestricted (fun _ : Unit ↦ ρ)` is `PowerSeries.IsRestricted ρ`. Over an
-ultrametric normed commutative ring `R`, the univariate Monsky–Washnitzer algebra
-`TauCeti.Dagger.washnitzerAlgebra Unit R` therefore sits in the chain of power-series subrings
+In one variable {name}`Unit`, {forward_lean}`MvPowerSeries Unit R` is definitionally
+{forward_lean}`PowerSeries R`, and {name}`MvPowerSeries.IsRestricted` at the constant radius
+$`\rho` is {name}`PowerSeries.IsRestricted` at $`\rho`. Over an ultrametric normed commutative
+ring $`R`, the univariate Monsky–Washnitzer algebra {name}`TauCeti.Dagger.washnitzerAlgebra`
+{name}`Unit` $`R` therefore sits in the chain of power-series subrings
 
-```text
+```
 IsEntire.subring R ≤ (washnitzerAlgebra Unit R).toSubring
   ≤ IsRestricted.subring 1 ≤ OnOpenDisc.subring R 1 ≤ R⟦X⟧,
 ```
 
-and a series is overconvergent iff it lies on the open disc of some radius `R₀ > 1`. Each
+and a series is overconvergent iff it lies on the open disc of some radius $`R_0 > 1`. Each
 inclusion in this chain is uniformly continuous for the respective Gauss topologies (all positive
-radii on entire series, the unit Gauss norm on overconvergent series, and all radii in `(0, 1)` on
-the open unit disc), and all four algebras share `PowerSeries.evalAt` on the closed or open unit
-disc.
+radii on entire series, the unit Gauss norm on overconvergent series, and all radii in $`(0, 1)` on
+the open unit disc), and all four algebras share {name}`PowerSeries.evalAt` on the closed or open
+unit disc.
 
 ## Main definitions
 
-* `TauCeti.Dagger.washnitzerAlgebra.ofEntire`: inclusion of entire series into `R⟨X⟩†`.
-* `TauCeti.Dagger.washnitzerAlgebra.ofOnOpenDisc`: inclusion of series on an open disc of radius
-  `R₀ > 1` into `R⟨X⟩†`.
-* `TauCeti.Dagger.washnitzerAlgebra.toOnOpenDiscOne`: inclusion of `R⟨X⟩†` into series on the open
-  unit disc.
-* `TauCeti.Dagger.washnitzerAlgebra.evalAtHom`: evaluation of `R⟨X⟩†` at `b` with `‖b‖ ≤ 1` in any
-  complete ultrametric normed `R`-algebra (not necessarily commutative).
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.ofEntire`: inclusion of entire series into
+  $`R\langle X\rangle^\dagger`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.ofOnOpenDisc`: inclusion of series on an open disc of
+  radius $`R_0 > 1` into $`R\langle X\rangle^\dagger`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.toOnOpenDiscOne`: inclusion of
+  $`R\langle X\rangle^\dagger` into series on the open unit disc.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.evalAtHom`: evaluation of $`R\langle X\rangle^\dagger`
+  at $`b` with $`\|b\| \le 1` in any complete ultrametric normed $`R`-algebra (not necessarily
+  commutative).
 
 ## Main results
 
-* `TauCeti.Dagger.mem_washnitzerAlgebra_unit_iff` and
-  `TauCeti.Dagger.mem_washnitzerAlgebra_unit_iff_exists_onOpenDisc`: univariate overconvergence
-  via restrictedness at `ρ > 1` or analyticity on an open disc of radius `R₀ > 1`.
-* `PowerSeries.IsEntire.mem_washnitzerAlgebra`, `PowerSeries.OnOpenDisc.mem_washnitzerAlgebra`,
-  and `TauCeti.Dagger.onOpenDisc_one_of_mem_washnitzerAlgebra`: membership comparisons.
-* `TauCeti.Dagger.mk_pow_mem_washnitzerAlgebra`: for `‖a‖ < 1`, the geometric series `∑ aⁿ Xⁿ` is
-  overconvergent.
-* `TauCeti.Dagger.washnitzerAlgebra.norm_unit_eq_gaussNorm`: the norm on `washnitzerAlgebra Unit R`
-  is `PowerSeries.gaussNorm norm 1`.
-* `TauCeti.Dagger.washnitzerAlgebra.uniformContinuous_ofEntire`,
-  `TauCeti.Dagger.washnitzerAlgebra.uniformContinuous_ofOnOpenDisc`, and
-  `TauCeti.Dagger.washnitzerAlgebra.uniformContinuous_toOnOpenDiscOne`: compatibility of the
-  distinct Gauss topologies.
-* `TauCeti.Dagger.washnitzerAlgebra.evalAtHom_comp_ofEntire`,
-  `TauCeti.Dagger.washnitzerAlgebra.evalAtHom_comp_ofOnOpenDisc`,
-  `TauCeti.Dagger.washnitzerAlgebra.onOpenDiscEvalAtHom_comp_toOnOpenDiscOne`, and
-  `TauCeti.Dagger.washnitzerAlgebra.aeval_renameAlgEquiv_unit`: compatibility of evaluations.
+* {forward}`TauCeti.Dagger.mem_washnitzerAlgebra_unit_iff` and
+  {forward}`TauCeti.Dagger.mem_washnitzerAlgebra_unit_iff_exists_onOpenDisc`: univariate
+  overconvergence via restrictedness at $`\rho > 1` or analyticity on an open disc of radius
+  $`R_0 > 1`.
+* {forward}`PowerSeries.IsEntire.mem_washnitzerAlgebra`,
+  {forward}`PowerSeries.OnOpenDisc.mem_washnitzerAlgebra`, and
+  {forward}`TauCeti.Dagger.onOpenDisc_one_of_mem_washnitzerAlgebra`: membership comparisons.
+* {forward}`TauCeti.Dagger.mk_pow_mem_washnitzerAlgebra`: for $`\|a\| < 1`, the geometric series
+  $`\sum a^n X^n` is overconvergent.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.norm_unit_eq_gaussNorm`: the norm on
+  {name (full := TauCeti.Dagger.washnitzerAlgebra)}`washnitzerAlgebra` {name}`Unit` $`R` is
+  {name}`PowerSeries.gaussNorm` of the norm at radius $`1`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.uniformContinuous_ofEntire`,
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.uniformContinuous_ofOnOpenDisc`, and
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.uniformContinuous_toOnOpenDiscOne`: compatibility of
+  the distinct Gauss topologies.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.evalAtHom_comp_ofEntire`,
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.evalAtHom_comp_ofOnOpenDisc`,
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.onOpenDiscEvalAtHom_comp_toOnOpenDiscOne`, and
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.aeval_renameAlgEquiv_unit`: compatibility of
+  evaluations.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.
 -/
 
@@ -71,8 +81,8 @@ namespace PowerSeries
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {R₀ : ℝ} {f : R⟦X⟧}
 
-/-- A power series on an open disc of radius `R₀ > 1` is overconvergent: it is restricted at any
-radius strictly between `1` and `R₀`. -/
+/-- A power series on an open disc of radius $`R_0 > 1` is overconvergent: it is restricted at any
+radius strictly between $`1` and {lean}`R₀`. -/
 theorem OnOpenDisc.mem_washnitzerAlgebra (hf : f.OnOpenDisc R₀) (hR₀ : 1 < R₀) :
     f ∈ TauCeti.Dagger.washnitzerAlgebra Unit R := by
   obtain ⟨ρ, h1, hρR⟩ := exists_between hR₀
@@ -94,14 +104,14 @@ section Membership
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {R₀ : ℝ} {f : R⟦X⟧}
 
-/-- A one-variable power series belongs to `washnitzerAlgebra Unit R` iff it is restricted at some
-radius `ρ > 1`. -/
+/-- A one-variable power series belongs to {lean}`washnitzerAlgebra Unit R` iff it is restricted at
+some radius $`\rho > 1`. -/
 theorem mem_washnitzerAlgebra_unit_iff :
     f ∈ washnitzerAlgebra Unit R ↔ ∃ ρ > (1 : ℝ), f.IsRestricted ρ :=
   mem_washnitzerAlgebra
 
-/-- **Open-disc characterisation of univariate overconvergence.** A one-variable power series is
-overconvergent iff it lies on the open disc of some radius `R₀ > 1`. -/
+/-- *Open-disc characterisation of univariate overconvergence.* A one-variable power series is
+overconvergent iff it lies on the open disc of some radius $`R_0 > 1`. -/
 theorem mem_washnitzerAlgebra_unit_iff_exists_onOpenDisc :
     f ∈ washnitzerAlgebra Unit R ↔ ∃ R₀ > (1 : ℝ), f.OnOpenDisc R₀ :=
   ⟨fun hf ↦ by
@@ -114,7 +124,7 @@ theorem onOpenDisc_one_of_mem_washnitzerAlgebra (hf : f ∈ washnitzerAlgebra Un
     f.OnOpenDisc 1 :=
   IsRestricted.onOpenDisc (isRestricted_of_mem_washnitzerAlgebra hf zero_le_one le_rfl)
 
-/-- For `‖a‖ < 1`, the geometric series `∑ aⁿ Xⁿ` is overconvergent. -/
+/-- For $`\|a\| < 1`, the geometric series $`\sum a^n X^n` is overconvergent. -/
 theorem mk_pow_mem_washnitzerAlgebra {a : R} (ha : ‖a‖ < 1) :
     (PowerSeries.mk fun n ↦ a ^ n) ∈ washnitzerAlgebra Unit R := by
   rcases eq_or_ne a 0 with rfl | ha0
@@ -128,8 +138,8 @@ theorem isEntireSubring_le_washnitzerAlgebra :
     IsEntire.subring R ≤ (washnitzerAlgebra Unit R).toSubring :=
   fun _ hf ↦ (IsEntire.mem_subring.mp hf).mem_washnitzerAlgebra
 
-/-- For `1 < R₀`, the subring of series on the open disc of radius `R₀` lies in the univariate
-Monsky–Washnitzer algebra. -/
+/-- For $`1 < R_0`, the subring of series on the open disc of radius {lean}`R₀` lies in the
+univariate Monsky–Washnitzer algebra. -/
 theorem onOpenDiscSubring_le_washnitzerAlgebra (hR₀ : 1 < R₀) :
     OnOpenDisc.subring R R₀ ≤ (washnitzerAlgebra Unit R).toSubring :=
   fun _ hf ↦ (OnOpenDisc.mem_subring.mp hf).mem_washnitzerAlgebra hR₀
@@ -149,41 +159,41 @@ variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {R₀ : ℝ}
 
 local instance (r : Set.Ioo (0 : ℝ) 1) : Fact (0 < (r : ℝ)) := ⟨r.property.1⟩
 
-/-- The unit Gauss norm on `washnitzerAlgebra Unit R` agrees with the univariate unit Gauss norm
-`PowerSeries.gaussNorm norm 1`. -/
+/-- The unit Gauss norm on {lean}`washnitzerAlgebra Unit R` agrees with the univariate unit Gauss
+norm {lean}`PowerSeries.gaussNorm (norm : R → ℝ) 1`. -/
 theorem norm_unit_eq_gaussNorm (f : washnitzerAlgebra Unit R) :
     ‖f‖ = PowerSeries.gaussNorm norm 1 (f : R⟦X⟧) :=
   norm_eq_gaussNorm f
 
-/-- The ring homomorphism including entire series into `R⟨X⟩†`. -/
+/-- The ring homomorphism including entire series into $`R\langle X\rangle^\dagger`. -/
 noncomputable def ofEntire : IsEntire.subring R →+* washnitzerAlgebra Unit R :=
   Subring.inclusion isEntireSubring_le_washnitzerAlgebra
 
-/-- `ofEntire` leaves the underlying formal power series unchanged. -/
+/-- {name}`ofEntire` leaves the underlying formal power series unchanged. -/
 @[simp]
 theorem coe_ofEntire (f : IsEntire.subring R) :
     (ofEntire f : R⟦X⟧) = f :=
   (rfl)
 
-/-- `ofEntire` is injective. -/
+/-- {name}`ofEntire` is injective. -/
 theorem ofEntire_injective : Function.Injective (ofEntire (R := R)) :=
   fun _ _ h ↦ Subtype.ext (congrArg (fun g : washnitzerAlgebra Unit R ↦ (g : R⟦X⟧)) h)
 
-/-- `ofEntire` commutes with polynomial inclusions. -/
+/-- {name}`ofEntire` commutes with polynomial inclusions. -/
 @[simp]
 theorem ofEntire_polynomialHom (p : Polynomial R) :
     ofEntire (IsEntire.polynomialHom p) = ofPolynomial R p :=
   Subtype.ext (by simp)
 
-/-- On an entire series, the unit Gauss norm in `R⟨X⟩†` equals the norm of its unit-disc
-restriction. -/
+/-- On an entire series, the unit Gauss norm in $`R\langle X\rangle^\dagger` equals the norm of its
+unit-disc restriction. -/
 theorem norm_ofEntire (f : IsEntire.subring R) :
     ‖ofEntire f‖ = ‖TauCeti.PowerSeries.IsEntire.restrict ⟨1, zero_lt_one⟩ f‖ := by
   rw [norm_unit_eq_gaussNorm, TauCeti.PowerSeries.norm_eq_gaussNorm,
     TauCeti.PowerSeries.IsEntire.coe_restrict, coe_ofEntire]
 
-/-- The inclusion of entire series into `R⟨X⟩†` is uniformly continuous from the family of all
-positive-radius Gauss norms to the unit Gauss norm. -/
+/-- The inclusion of entire series into $`R\langle X\rangle^\dagger` is uniformly continuous from
+the family of all positive-radius Gauss norms to the unit Gauss norm. -/
 theorem uniformContinuous_ofEntire : UniformContinuous (ofEntire (R := R)) := by
   refine uniformContinuous_of_continuousAt_zero (ofEntire (R := R)) ?_
   rw [ContinuousAt, map_zero, tendsto_zero_iff_norm_tendsto_zero]
@@ -192,43 +202,44 @@ theorem uniformContinuous_ofEntire : UniformContinuous (ofEntire (R := R)) := by
   rw [map_zero, tendsto_zero_iff_norm_tendsto_zero] at h
   simpa only [norm_ofEntire] using h
 
-/-- The inclusion of entire series into `R⟨X⟩†` is continuous. -/
+/-- The inclusion of entire series into $`R\langle X\rangle^\dagger` is continuous. -/
 @[continuity]
 theorem continuous_ofEntire : Continuous (ofEntire (R := R)) :=
   uniformContinuous_ofEntire.continuous
 
-/-- For `1 < R₀`, the ring homomorphism including series on the open disc of radius `R₀` into
-`R⟨X⟩†`. -/
+/-- For $`1 < R_0`, the ring homomorphism including series on the open disc of radius {lean}`R₀`
+into $`R\langle X\rangle^\dagger`. -/
 noncomputable def ofOnOpenDisc (hR₀ : 1 < R₀) :
     OnOpenDisc.subring R R₀ →+* washnitzerAlgebra Unit R :=
   Subring.inclusion (onOpenDiscSubring_le_washnitzerAlgebra hR₀)
 
-/-- `ofOnOpenDisc` leaves the underlying formal power series unchanged. -/
+/-- {name}`ofOnOpenDisc` leaves the underlying formal power series unchanged. -/
 @[simp]
 theorem coe_ofOnOpenDisc (hR₀ : 1 < R₀) (f : OnOpenDisc.subring R R₀) :
     (ofOnOpenDisc hR₀ f : R⟦X⟧) = f :=
   (rfl)
 
-/-- `ofOnOpenDisc` is injective. -/
+/-- {name}`ofOnOpenDisc` is injective. -/
 theorem ofOnOpenDisc_injective (hR₀ : 1 < R₀) : Function.Injective (ofOnOpenDisc (R := R) hR₀) :=
   fun _ _ h ↦ Subtype.ext (congrArg (fun g : washnitzerAlgebra Unit R ↦ (g : R⟦X⟧)) h)
 
-/-- `ofOnOpenDisc` commutes with polynomial inclusions. -/
+/-- {name}`ofOnOpenDisc` commutes with polynomial inclusions. -/
 @[simp]
 theorem ofOnOpenDisc_polynomialHom (hR₀ : 1 < R₀) (p : Polynomial R) :
     ofOnOpenDisc hR₀ (OnOpenDisc.polynomialHom p) = ofPolynomial R p :=
   Subtype.ext (by simp)
 
-/-- On a series on the open disc of radius `R₀ > 1`, the unit Gauss norm in `R⟨X⟩†` equals the norm
-of its unit-disc restriction. -/
+/-- On a series on the open disc of radius $`R_0 > 1`, the unit Gauss norm in
+$`R\langle X\rangle^\dagger` equals the norm of its unit-disc restriction. -/
 theorem norm_ofOnOpenDisc (hR₀ : 1 < R₀) (f : OnOpenDisc.subring R R₀) :
     ‖ofOnOpenDisc hR₀ f‖ =
       ‖TauCeti.PowerSeries.OnOpenDisc.restrict ⟨1, zero_lt_one, hR₀⟩ f‖ := by
   rw [norm_unit_eq_gaussNorm, TauCeti.PowerSeries.norm_eq_gaussNorm,
     TauCeti.PowerSeries.OnOpenDisc.coe_restrict, coe_ofOnOpenDisc]
 
-/-- For `1 < R₀`, the inclusion of series on the open disc of radius `R₀` into `R⟨X⟩†` is uniformly
-continuous from the open-disc Gauss topology to the unit Gauss norm. -/
+/-- For $`1 < R_0`, the inclusion of series on the open disc of radius {lean}`R₀` into
+$`R\langle X\rangle^\dagger` is uniformly continuous from the open-disc Gauss topology to the unit
+Gauss norm. -/
 theorem uniformContinuous_ofOnOpenDisc (hR₀ : 1 < R₀) :
     UniformContinuous (ofOnOpenDisc (R := R) hR₀) := by
   refine uniformContinuous_of_continuousAt_zero (ofOnOpenDisc (R := R) hR₀) ?_
@@ -238,34 +249,35 @@ theorem uniformContinuous_ofOnOpenDisc (hR₀ : 1 < R₀) :
   rw [map_zero, tendsto_zero_iff_norm_tendsto_zero] at h
   simpa only [norm_ofOnOpenDisc hR₀] using h
 
-/-- For `1 < R₀`, the inclusion of series on the open disc of radius `R₀` into `R⟨X⟩†` is
-continuous. -/
+/-- For $`1 < R_0`, the inclusion of series on the open disc of radius {lean}`R₀` into
+$`R\langle X\rangle^\dagger` is continuous. -/
 @[continuity]
 theorem continuous_ofOnOpenDisc (hR₀ : 1 < R₀) : Continuous (ofOnOpenDisc (R := R) hR₀) :=
   (uniformContinuous_ofOnOpenDisc hR₀).continuous
 
-/-- The ring homomorphism including `R⟨X⟩†` into series on the open unit disc. -/
+/-- The ring homomorphism including $`R\langle X\rangle^\dagger` into series on the open unit disc.
+-/
 noncomputable def toOnOpenDiscOne : washnitzerAlgebra Unit R →+* OnOpenDisc.subring R 1 :=
   Subring.inclusion washnitzerAlgebra_unit_toSubring_le_onOpenDisc
 
-/-- `toOnOpenDiscOne` leaves the underlying formal power series unchanged. -/
+/-- {name}`toOnOpenDiscOne` leaves the underlying formal power series unchanged. -/
 @[simp]
 theorem coe_toOnOpenDiscOne (f : washnitzerAlgebra Unit R) :
     (toOnOpenDiscOne f : R⟦X⟧) = f :=
   (rfl)
 
-/-- `toOnOpenDiscOne` is injective. -/
+/-- {name}`toOnOpenDiscOne` is injective. -/
 theorem toOnOpenDiscOne_injective : Function.Injective (toOnOpenDiscOne (R := R)) :=
   fun _ _ h ↦ Subtype.ext (congrArg (fun g : OnOpenDisc.subring R 1 ↦ (g : R⟦X⟧)) h)
 
-/-- `toOnOpenDiscOne` commutes with polynomial inclusions. -/
+/-- {name}`toOnOpenDiscOne` commutes with polynomial inclusions. -/
 @[simp]
 theorem toOnOpenDiscOne_ofPolynomial (p : Polynomial R) :
     toOnOpenDiscOne (ofPolynomial R p) = OnOpenDisc.polynomialHom p :=
   Subtype.ext (by simp)
 
-/-- The inclusion of `R⟨X⟩†` into series on the open unit disc is uniformly continuous from the unit
-Gauss norm to the open-disc Gauss topology. -/
+/-- The inclusion of $`R\langle X\rangle^\dagger` into series on the open unit disc is uniformly
+continuous from the unit Gauss norm to the open-disc Gauss topology. -/
 theorem uniformContinuous_toOnOpenDiscOne : UniformContinuous (toOnOpenDiscOne (R := R)) := by
   refine TauCeti.PowerSeries.OnOpenDisc.uniformContinuous_iff.mpr fun r ↦ ?_
   refine AddMonoidHomClass.uniformContinuous_of_bound
@@ -279,7 +291,8 @@ theorem uniformContinuous_toOnOpenDiscOne : UniformContinuous (toOnOpenDiscOne (
       (TauCeti.PowerSeries.hasGaussNorm_of_isRestricted
         (isRestricted_of_mem_washnitzerAlgebra f.property zero_le_one le_rfl))
 
-/-- The inclusion of `R⟨X⟩†` into series on the open unit disc is continuous. -/
+/-- The inclusion of $`R\langle X\rangle^\dagger` into series on the open unit disc is continuous.
+-/
 @[continuity]
 theorem continuous_toOnOpenDiscOne : Continuous (toOnOpenDiscOne (R := R)) :=
   uniformContinuous_toOnOpenDiscOne.continuous
@@ -292,53 +305,54 @@ variable {R A : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [NormedRing A] [IsUltrametricDist A] [Algebra R A] [IsBoundedSMul R A] [CompleteSpace A]
   {R₀ : ℝ} {b : A}
 
-/-- **Evaluation of univariate overconvergent series at `b`**, for `‖b‖ ≤ 1` in any complete
-ultrametric normed `R`-algebra `A` (not necessarily commutative), via `PowerSeries.evalAt`. -/
+/-- *Evaluation of univariate overconvergent series at {lean}`b`*, for $`\|b\| \le 1` in any
+complete ultrametric normed {lean}`R`-algebra {lean}`A` (not necessarily commutative), via
+{name}`PowerSeries.evalAt`. -/
 noncomputable def evalAtHom (hb : ‖b‖ ≤ 1) : washnitzerAlgebra Unit R →+* A :=
   (IsRestricted.evalAtHom R hb).comp
     (Subring.inclusion (S := (washnitzerAlgebra Unit R).toSubring) (T := IsRestricted.subring 1)
       fun _ hf ↦ isRestricted_of_mem_washnitzerAlgebra hf zero_le_one le_rfl)
 
-/-- `evalAtHom` evaluates the underlying formal power series at `b`. -/
+/-- {name}`evalAtHom` evaluates the underlying formal power series at {lean}`b`. -/
 @[simp]
 theorem evalAtHom_apply (hb : ‖b‖ ≤ 1) (f : washnitzerAlgebra Unit R) :
     evalAtHom hb f = PowerSeries.evalAt (f : R⟦X⟧) b := by
   rw [evalAtHom, RingHom.comp_apply, IsRestricted.evalAtHom_apply]
   rfl
 
-/-- On polynomials, `evalAtHom` agrees with `Polynomial.aeval`. -/
+/-- On polynomials, {name}`evalAtHom` agrees with {name}`Polynomial.aeval`. -/
 theorem evalAtHom_ofPolynomial (hb : ‖b‖ ≤ 1) (p : Polynomial R) :
     evalAtHom hb (ofPolynomial R p) = Polynomial.aeval b p := by
   rw [evalAtHom_apply, coe_ofPolynomial, PowerSeries.evalAt_coe]
 
-/-- `evalAtHom` sends the variable `X` to `b`. -/
+/-- {name}`evalAtHom` sends the variable {name}`X` to {lean}`b`. -/
 theorem evalAtHom_X (hb : ‖b‖ ≤ 1) :
     evalAtHom hb (X Unit R ()) = b := by
   rw [← ofPolynomial_X, evalAtHom_ofPolynomial, Polynomial.aeval_X]
 
-/-- On entire series, `evalAtHom` agrees with `PowerSeries.IsEntire.evalAtHom`. -/
+/-- On entire series, {name}`evalAtHom` agrees with {name}`PowerSeries.IsEntire.evalAtHom`. -/
 theorem evalAtHom_comp_ofEntire (hb : ‖b‖ ≤ 1) :
     (evalAtHom hb).comp (ofEntire (R := R)) = IsEntire.evalAtHom R b := by
   ext f
   simp
 
-/-- On series analytic on an open disc of radius `R₀ > 1`, `evalAtHom` at `‖b‖ ≤ 1` agrees with
-`PowerSeries.OnOpenDisc.evalAtHom`. -/
+/-- On series analytic on an open disc of radius $`R_0 > 1`, {name}`evalAtHom` at $`\|b\| \le 1`
+agrees with {name}`PowerSeries.OnOpenDisc.evalAtHom`. -/
 theorem evalAtHom_comp_ofOnOpenDisc (hR₀ : 1 < R₀) (hb : ‖b‖ ≤ 1) :
     (evalAtHom hb).comp (ofOnOpenDisc (R := R) hR₀) = OnOpenDisc.evalAtHom R (hb.trans_lt hR₀) := by
   ext f
   simp
 
-/-- At points `‖b‖ < 1` of the open unit disc, evaluating an overconvergent series through
-`toOnOpenDiscOne` agrees with `evalAtHom`. -/
+/-- At points $`\|b\| < 1` of the open unit disc, evaluating an overconvergent series through
+{name}`toOnOpenDiscOne` agrees with {name}`evalAtHom`. -/
 theorem onOpenDiscEvalAtHom_comp_toOnOpenDiscOne (hb : ‖b‖ < 1) :
     (OnOpenDisc.evalAtHom R hb).comp (toOnOpenDiscOne (R := R)) = evalAtHom hb.le := by
   ext f
   simp
 
 omit [CompleteSpace A] in
-/-- Value bound for `PowerSeries.evalAt` on `R⟨X⟩†`: in an ultrametric normed `R`-algebra,
-`‖f(b)‖ ≤ ‖(1 : A)‖ * ‖f‖` for `‖b‖ ≤ 1`. -/
+/-- Value bound for {name}`PowerSeries.evalAt` on $`R\langle X\rangle^\dagger`: in an ultrametric
+normed {lean}`R`-algebra, $`\|f(b)\| \le \|(1 : A)\| \cdot \|f\|` for $`\|b\| \le 1`. -/
 theorem norm_evalAt_le_mul_norm (hb : ‖b‖ ≤ 1) (f : washnitzerAlgebra Unit R) :
     ‖PowerSeries.evalAt (f : R⟦X⟧) b‖ ≤ ‖(1 : A)‖ * ‖f‖ := by
   rw [norm_unit_eq_gaussNorm]
@@ -348,8 +362,8 @@ theorem norm_evalAt_le_mul_norm (hb : ‖b‖ ≤ 1) (f : washnitzerAlgebra Unit
     TauCeti.norm_algebraMap_le_norm_one_mul hb
 
 omit [IsBoundedSMul R A] [CompleteSpace A] in
-/-- In an ultrametric normed `R`-algebra with contractive `algebraMap`, `‖f(b)‖ ≤ ‖f‖` for
-`‖b‖ ≤ 1`. -/
+/-- In an ultrametric normed {lean}`R`-algebra with contractive {name}`algebraMap`,
+$`\|f(b)\| \le \|f\|` for $`\|b\| \le 1`. -/
 theorem norm_evalAt_le_of_norm_algebraMap_le (halg : ∀ r : R, ‖algebraMap R A r‖ ≤ ‖r‖)
     (hb : ‖b‖ ≤ 1) (f : washnitzerAlgebra Unit R) :
     ‖PowerSeries.evalAt (f : R⟦X⟧) b‖ ≤ ‖f‖ := by
@@ -358,7 +372,8 @@ theorem norm_evalAt_le_of_norm_algebraMap_le (halg : ∀ r : R, ‖algebraMap R 
     (TauCeti.PowerSeries.hasGaussNorm_of_isRestricted
       (isRestricted_of_mem_washnitzerAlgebra f.property zero_le_one le_rfl)) halg hb
 
-/-- `evalAtHom` is continuous for the unit Gauss norm topology on `R⟨X⟩†`. -/
+/-- {name}`evalAtHom` is continuous for the unit Gauss norm topology on
+$`R\langle X\rangle^\dagger`. -/
 @[continuity]
 theorem continuous_evalAtHom (hb : ‖b‖ ≤ 1) : Continuous (evalAtHom (R := R) hb) :=
   AddMonoidHomClass.continuous_of_bound (evalAtHom (R := R) hb) ‖(1 : A)‖ fun f ↦ by
@@ -367,9 +382,9 @@ theorem continuous_evalAtHom (hb : ‖b‖ ≤ 1) : Continuous (evalAtHom (R := 
 
 end EvalAt
 
-/-- In a complete commutative ultrametric `R`-algebra with contractive `algebraMap`, multivariate
-`washnitzerAlgebra.aeval` in one variable `Fin 1` agrees with univariate `PowerSeries.evalAt` under
-the variable identification `Unit ≃ Fin 1`. -/
+/-- In a complete commutative ultrametric {lean}`R`-algebra with contractive {name}`algebraMap`,
+multivariate {name}`washnitzerAlgebra.aeval` in one variable {lean}`Fin 1` agrees with univariate
+{name}`PowerSeries.evalAt` under the variable identification {lean}`Unit ≃ Fin 1`. -/
 theorem aeval_renameAlgEquiv_unit {R S : Type*} [NormedCommRing R] [IsUltrametricDist R]
     [NormedCommRing S] [IsUltrametricDist S] [CompleteSpace S] [Algebra R S]
     (halg : ∀ r : R, ‖algebraMap R S r‖ ≤ ‖r‖) {s : S} (hs : ‖s‖ ≤ 1)

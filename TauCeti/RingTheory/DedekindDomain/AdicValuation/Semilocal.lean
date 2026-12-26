@@ -21,40 +21,56 @@ import TauCeti.RingTheory.Localization.FiniteDimensional
 import TauCeti.RingTheory.NormTrace.BaseChange
 import TauCeti.RingTheory.NormTrace.Pi
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semilocal decomposition of a finite extension of Dedekind domains
 
-Let `R ⊆ B` be Dedekind domains with fraction fields `K ⊆ L`, with `[Module.Finite R B]`, and let
-`v` be a height-one prime of `R`. With no finiteness or separability hypothesis on residue fields,
-scalar extension along `R → 𝒪_v` and `K → K_v` decomposes as `𝒪_v ⊗[R] B ≃ₐ[𝒪_v] ∏_{w ∣ v} 𝒪_w`
-(`adicCompletionIntegersSemilocalEquiv`) and `K_v ⊗[K] L ≃ₐ[K_v] ∏_{w ∣ v} L_w`
-(`adicCompletionSemilocalEquiv`). Hence each `𝒪_w / 𝒪_v` is finite free of rank
-`[L_w : K_v] = e(w ∣ v) · f(w ∣ v)`, `𝒪_w` is the integral closure of `𝒪_v` in `L_w`, `L_w / K_v`
-is separable when `L / K` is separable, and norms and traces decompose locally. This complements
-`AdicValuation.IntegralClosure` and `AdicValuation.LocalDegree`, which assume finite residue
-fields. All `HeightOneSpectrum` declarations use `open scoped AdicCompletionExtension`, which
-provides the completed algebra structures and the scoped finiteness, freeness, integral-closure,
-and separability instances below.
+Let $`R \subseteq B` be Dedekind domains with fraction fields $`K \subseteq L`, with $`B` finite as
+an $`R`-module, and let $`v` be a height-one prime of $`R`. With no finiteness or separability
+hypothesis on residue fields, scalar extension along $`R \to \mathcal{O}_v` and $`K \to K_v`
+decomposes as $`\mathcal{O}_v \otimes_R B \simeq_{\mathcal{O}_v} \prod_{w \mid v} \mathcal{O}_w` (an
+isomorphism of $`\mathcal{O}_v`-algebras)
+({forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSemilocalEquiv)}`adicCompletionIntegersSemilocalEquiv`)
+and $`K_v \otimes_K L \simeq_{K_v} \prod_{w \mid v} L_w` (an isomorphism of $`K_v`-algebras)
+({forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv)}`adicCompletionSemilocalEquiv`).
+Hence each $`\mathcal{O}_w / \mathcal{O}_v` is finite free of rank
+$`[L_w : K_v] = e(w \mid v) \cdot f(w \mid v)`, $`\mathcal{O}_w` is the integral closure of
+$`\mathcal{O}_v` in $`L_w`, $`L_w / K_v` is separable when $`L / K` is separable, and norms and
+traces decompose locally. This complements the sibling integral-closure file of the adic valuation
+library and the sibling local-degree file of the adic valuation library, which assume finite residue
+fields. All {forward_lean (ns := IsDedekindDomain.HeightOneSpectrum)}`HeightOneSpectrum`
+declarations use {syntax command}`open scoped AdicCompletionExtension`, which provides the
+completed algebra structures and the scoped finiteness, freeness, integral-closure, and separability
+instances below.
 
 ## Main results
 
-* `adicCompletionIntegersSemilocalHom`, `adicCompletionIntegersSemilocalEquiv`,
-  `adicCompletionSemilocalHom`, `adicCompletionSemilocalEquiv`,
-  `adicCompletionIntegersSemilocalToField`: semilocal maps, isomorphisms, and integral inclusion.
-* `moduleFinite_adicCompletionIntegers_of_finite`, `moduleFree_adicCompletionIntegers_of_finite`,
-  `isIntegralClosure_adicCompletionIntegers_of_finite`,
-  `finiteDimensional_adicCompletion_of_finite`, `isSeparable_adicCompletion_of_isSeparable`.
-* `finrank_adicCompletionIntegers_of_finite`, `finrank_adicCompletion_of_finite`,
-  `sum_finrank_adicCompletion_of_finite`, `finrank_adicCompletion_le_finrank`,
-  `algebraMap_norm_eq_prod_norm_adicCompletion`,
-  `algebraMap_trace_eq_sum_trace_adicCompletion`,
-  `trace_adicCompletionSemilocalEquiv_symm_single_mul`.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSemilocalHom)}`adicCompletionIntegersSemilocalHom`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSemilocalEquiv)}`adicCompletionIntegersSemilocalEquiv`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalHom)}`adicCompletionSemilocalHom`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv)}`adicCompletionSemilocalEquiv`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSemilocalToField)}`adicCompletionIntegersSemilocalToField`:
+  semilocal maps, isomorphisms, and integral inclusion.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.moduleFinite_adicCompletionIntegers_of_finite)}`moduleFinite_adicCompletionIntegers_of_finite`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.moduleFree_adicCompletionIntegers_of_finite)}`moduleFree_adicCompletionIntegers_of_finite`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.isIntegralClosure_adicCompletionIntegers_of_finite)}`isIntegralClosure_adicCompletionIntegers_of_finite`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.finiteDimensional_adicCompletion_of_finite)}`finiteDimensional_adicCompletion_of_finite`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.isSeparable_adicCompletion_of_isSeparable)}`isSeparable_adicCompletion_of_isSeparable`.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletionIntegers_of_finite)}`finrank_adicCompletionIntegers_of_finite`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_of_finite)}`finrank_adicCompletion_of_finite`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.sum_finrank_adicCompletion_of_finite)}`sum_finrank_adicCompletion_of_finite`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_le_finrank)}`finrank_adicCompletion_le_finrank`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.algebraMap_norm_eq_prod_norm_adicCompletion)}`algebraMap_norm_eq_prod_norm_adicCompletion`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.algebraMap_trace_eq_sum_trace_adicCompletion)}`algebraMap_trace_eq_sum_trace_adicCompletion`,
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.trace_adicCompletionSemilocalEquiv_symm_single_mul)}`trace_adicCompletionSemilocalEquiv_symm_single_mul`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §8.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §§2–3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §8.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §§2–3.
 -/
 
 public section
@@ -74,7 +90,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] (v : HeightOneSpectrum R)
   [Algebra B L] [IsFractionRing B L] [IsScalarTower R B L]
 
 variable (K B L) in
-/-- The canonical `𝒪_v`-algebra map from `𝒪_v ⊗[R] B` to `∏_{w ∣ v} 𝒪_w`. -/
+/-- The canonical $`\mathcal{O}_v`-algebra map from $`\mathcal{O}_v \otimes_{R} B` to
+$`\prod_{w \mid v} \mathcal{O}_w`. -/
 def adicCompletionIntegersSemilocalHom :
     v.adicCompletionIntegers K ⊗[R] B →ₐ[v.adicCompletionIntegers K]
       ∀ w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal},
@@ -93,7 +110,8 @@ def adicCompletionIntegersSemilocalHom :
             (w.val.adicCompletionIntegers L), algebraMap_adicCompletionIntegersExtensionAlgebra,
           adicCompletionIntegersExtension_algebraMap] }) fun _ _ ↦ .all _ _
 
-/-- `adicCompletionIntegersSemilocalHom` sends a pure tensor `a ⊗ b` to `(a · b)_{w ∣ v}`. -/
+/-- {name}`adicCompletionIntegersSemilocalHom` sends a pure tensor $`a \otimes b` to
+$`(a \cdot b)_{w \mid v}`. -/
 @[simp]
 theorem adicCompletionIntegersSemilocalHom_tmul (a : v.adicCompletionIntegers K) (b : B)
     (w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}) :
@@ -103,7 +121,7 @@ theorem adicCompletionIntegersSemilocalHom_tmul (a : v.adicCompletionIntegers K)
   simp [adicCompletionIntegersSemilocalHom]
 
 variable (K B L) in
-/-- The canonical `K_v`-algebra map from `K_v ⊗[K] L` to `∏_{w ∣ v} L_w`. -/
+/-- The canonical $`K_v`-algebra map from $`K_v \otimes_{K} L` to $`\prod_{w \mid v} L_w`. -/
 def adicCompletionSemilocalHom :
     v.adicCompletion K ⊗[K] L →ₐ[v.adicCompletion K]
       ∀ w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}, w.val.adicCompletion L :=
@@ -121,7 +139,8 @@ def adicCompletionSemilocalHom :
           IsScalarTower.algebraMap_apply K (v.adicCompletion K) (w.val.adicCompletion L),
           v.algebraMap_adicCompletionExtension_algebraMap w.val] }) fun _ _ ↦ .all _ _
 
-/-- `adicCompletionSemilocalHom` sends a pure tensor `a ⊗ x` to `(a · x)_{w ∣ v}`. -/
+/-- {name}`adicCompletionSemilocalHom` sends a pure tensor $`a \otimes x` to
+$`(a \cdot x)_{w \mid v}`. -/
 @[simp]
 theorem adicCompletionSemilocalHom_tmul (a : v.adicCompletion K) (x : L)
     (w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}) :
@@ -140,7 +159,7 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] (v : HeightOneSpectrum R)
   {L : Type*} [Field L] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
   [Algebra B L] [IsFractionRing B L] [IsScalarTower R B L]
 
-/-- **Surjectivity of the integral semilocal map** (with arbitrary residue fields). -/
+/-- *Surjectivity of the integral semilocal map* (with arbitrary residue fields). -/
 theorem adicCompletionIntegersSemilocalHom_surjective :
     Function.Surjective (v.adicCompletionIntegersSemilocalHom K B L) := by
   classical
@@ -179,7 +198,8 @@ theorem adicCompletionIntegersSemilocalHom_surjective :
   choose q hq using hsub
   exact ⟨q, Submodule.mem_top, funext hq⟩
 
-/-- **`𝒪_w` is module-finite over `𝒪_v`** when `B` is finite over `R`. -/
+/-- *$`\mathcal{O}_w` is module-finite over $`\mathcal{O}_v`* when {lean}`B` is finite over
+{lean}`R`. -/
 theorem moduleFinite_adicCompletionIntegers_of_finite (w : HeightOneSpectrum B)
     [w.asIdeal.LiesOver v.asIdeal] :
     Module.Finite (v.adicCompletionIntegers K) (w.adicCompletionIntegers L) :=
@@ -191,7 +211,7 @@ theorem moduleFinite_adicCompletionIntegers_of_finite (w : HeightOneSpectrum B)
 scoped[AdicCompletionExtension] attribute [instance]
   IsDedekindDomain.HeightOneSpectrum.moduleFinite_adicCompletionIntegers_of_finite
 
-/-- **`𝒪_w` is a free `𝒪_v`-module** when `B` is finite over `R`. -/
+/-- *$`\mathcal{O}_w` is a free $`\mathcal{O}_v`-module* when {lean}`B` is finite over {lean}`R`. -/
 theorem moduleFree_adicCompletionIntegers_of_finite (w : HeightOneSpectrum B)
     [w.asIdeal.LiesOver v.asIdeal] :
     Module.Free (v.adicCompletionIntegers K) (w.adicCompletionIntegers L) :=
@@ -200,7 +220,7 @@ theorem moduleFree_adicCompletionIntegers_of_finite (w : HeightOneSpectrum B)
 scoped[AdicCompletionExtension] attribute [instance]
   IsDedekindDomain.HeightOneSpectrum.moduleFree_adicCompletionIntegers_of_finite
 
-/-- **`L_w` is finite-dimensional over `K_v`** when `B` is finite over `R`. -/
+/-- *$`L_w` is finite-dimensional over $`K_v`* when {lean}`B` is finite over {lean}`R`. -/
 theorem finiteDimensional_adicCompletion_of_finite (w : HeightOneSpectrum B)
     [w.asIdeal.LiesOver v.asIdeal] :
     FiniteDimensional (v.adicCompletion K) (w.adicCompletion L) :=
@@ -210,7 +230,8 @@ theorem finiteDimensional_adicCompletion_of_finite (w : HeightOneSpectrum B)
 scoped[AdicCompletionExtension] attribute [instance]
   IsDedekindDomain.HeightOneSpectrum.finiteDimensional_adicCompletion_of_finite
 
-/-- **`𝒪_w` is the integral closure of `𝒪_v` in `L_w`** when `B` is finite over `R`. -/
+/-- *$`\mathcal{O}_w` is the integral closure of $`\mathcal{O}_v` in $`L_w`* when {lean}`B` is
+finite over {lean}`R`. -/
 theorem isIntegralClosure_adicCompletionIntegers_of_finite (w : HeightOneSpectrum B)
     [w.asIdeal.LiesOver v.asIdeal] :
     IsIntegralClosure (w.adicCompletionIntegers L) (v.adicCompletionIntegers K)
@@ -233,13 +254,15 @@ private def adicCompletionIntegersTensorToBaseChange :
     (AlgHom.id R B)
 
 variable (K B L) in
-/-- The canonical inclusion `𝒪_v ⊗[R] B →ₐ[R] K_v ⊗[K] L`. -/
+/-- The canonical inclusion (an $`R`-algebra homomorphism) from $`\mathcal{O}_v \otimes_R B` to
+$`K_v \otimes_K L`. -/
 def adicCompletionIntegersSemilocalToField :
     v.adicCompletionIntegers K ⊗[R] B →ₐ[R] v.adicCompletion K ⊗[K] L :=
   ((v.adicCompletionFieldBaseChangeEquiv (K := K) (B := B) (L := L)).toAlgHom.restrictScalars
     R).comp (v.adicCompletionIntegersTensorToBaseChange (K := K) (B := B))
 
-/-- `adicCompletionIntegersSemilocalToField` sends `a ⊗ b` to `(a : K_v) ⊗ (b : L)`. -/
+/-- {name}`adicCompletionIntegersSemilocalToField` sends $`a \otimes b` to
+$`(a : K_v) \otimes (b : L)`. -/
 @[simp]
 theorem adicCompletionIntegersSemilocalToField_tmul (a : v.adicCompletionIntegers K) (b : B) :
     v.adicCompletionIntegersSemilocalToField K B L (a ⊗ₜ b) =
@@ -261,7 +284,7 @@ private theorem adicCompletionSemilocalHom_toField (z : v.adicCompletionIntegers
       algebraMap_adicCompletionIntegersExtensionAlgebra, algebraMap_adicCompletionExtensionAlgebra,
       coe_adicCompletionIntegersExtension]; rfl
 
-/-- **Surjectivity of the field semilocal map** (with arbitrary residue fields). -/
+/-- *Surjectivity of the field semilocal map* (with arbitrary residue fields). -/
 theorem adicCompletionSemilocalHom_surjective :
     Function.Surjective (v.adicCompletionSemilocalHom K B L) := by
   classical
@@ -281,7 +304,8 @@ theorem adicCompletionSemilocalHom_surjective :
   rw [map_smul, Pi.smul_apply, v.adicCompletionSemilocalHom_toField t, ht]
   exact inv_smul_smul₀ (pow_ne_zero M hπ0) (y w)
 
-/-- **The rank of `𝒪_w` over `𝒪_v` is `e(w ∣ v) · f(w ∣ v)`** (with arbitrary residue fields). -/
+/-- *The rank of $`\mathcal{O}_w` over $`\mathcal{O}_v` is $`e(w \mid v) \cdot f(w \mid v)`* (with
+arbitrary residue fields). -/
 theorem finrank_adicCompletionIntegers_of_finite (w : HeightOneSpectrum B)
     [w.asIdeal.LiesOver v.asIdeal] :
     Module.finrank (v.adicCompletionIntegers K) (w.adicCompletionIntegers L) =
@@ -304,7 +328,8 @@ theorem finrank_adicCompletionIntegers_of_finite (w : HeightOneSpectrum B)
     v.map_maximalIdeal_adicCompletionIntegers_eq_pow (K := K) (L := L) w,
     multiplicity_pow_self_of_prime (Ideal.prime_of_isPrime hQ0 inferInstance)]
 
-/-- **The local degree `[L_w : K_v]` is `e(w ∣ v) · f(w ∣ v)`** (with arbitrary residue fields). -/
+/-- *The local degree $`[L_w : K_v]` is $`e(w \mid v) \cdot f(w \mid v)`* (with arbitrary residue
+fields). -/
 theorem finrank_adicCompletion_of_finite (w : HeightOneSpectrum B) [w.asIdeal.LiesOver v.asIdeal] :
     Module.finrank (v.adicCompletion K) (w.adicCompletion L) =
       w.asIdeal.ramificationIdx R * w.asIdeal.inertiaDeg R :=
@@ -312,7 +337,7 @@ theorem finrank_adicCompletion_of_finite (w : HeightOneSpectrum B) [w.asIdeal.Li
     (w.adicCompletionIntegers L) (w.adicCompletion L)).trans
     (v.finrank_adicCompletionIntegers_of_finite (K := K) (L := L) w)
 
-/-- **The sum of the local degrees above `v` equals `[L : K]`.** -/
+/-- *The sum of the local degrees above {lean}`v` equals $`[L : K]`.* -/
 theorem sum_finrank_adicCompletion_of_finite
     [Fintype {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}] :
     (∑ w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal},
@@ -329,7 +354,7 @@ theorem sum_finrank_adicCompletion_of_finite
       fun w ↦ by rw [liesOverEquivPrimesOver_apply],
     Ideal.sum_ramification_inertia_eq_finrank v.asIdeal B, IsFractionRing.finrank_eq R K B L]
 
-/-- **The local degree `[L_w : K_v]` is at most `[L : K]`.** -/
+/-- *The local degree $`[L_w : K_v]` is at most $`[L : K]`.* -/
 theorem finrank_adicCompletion_le_finrank (w : HeightOneSpectrum B)
     [w.asIdeal.LiesOver v.asIdeal] :
     Module.finrank (v.adicCompletion K) (w.adicCompletion L) ≤ Module.finrank K L := by
@@ -339,7 +364,7 @@ theorem finrank_adicCompletion_le_finrank (w : HeightOneSpectrum B)
   rw [v.finrank_adicCompletion_of_finite w, IsFractionRing.finrank_eq R K B L]
   exact TauCeti.RamificationInertia.ramificationIdx_mul_inertiaDeg_le_finrank R w.asIdeal
 
-/-- **Injectivity of the field semilocal map** (with arbitrary residue fields). -/
+/-- *Injectivity of the field semilocal map* (with arbitrary residue fields). -/
 theorem adicCompletionSemilocalHom_injective :
     Function.Injective (v.adicCompletionSemilocalHom K B L) := by
   classical
@@ -356,7 +381,8 @@ theorem adicCompletionSemilocalHom_injective :
     (v.adicCompletionSemilocalHom_surjective (K := K) (B := B) (L := L))
 
 variable (K B L) in
-/-- **The field semilocal isomorphism** `K_v ⊗[K] L ≃ₐ[K_v] ∏_{w ∣ v} L_w`. -/
+/-- *The field semilocal isomorphism*
+$`K_v \otimes_K L \simeq_{K_v\text{-alg}} \prod_{w \mid v} L_w`. -/
 def adicCompletionSemilocalEquiv :
     v.adicCompletion K ⊗[K] L ≃ₐ[v.adicCompletion K]
       ∀ w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}, w.val.adicCompletion L :=
@@ -366,17 +392,19 @@ def adicCompletionSemilocalEquiv :
     (show Function.Bijective (v.adicCompletionSemilocalHom K B L) from
       ⟨v.adicCompletionSemilocalHom_injective, v.adicCompletionSemilocalHom_surjective⟩)
 
-/-- As a function, `adicCompletionSemilocalEquiv` is `adicCompletionSemilocalHom`. -/
+/-- As a function, {name}`adicCompletionSemilocalEquiv` is {name}`adicCompletionSemilocalHom`. -/
 theorem coe_adicCompletionSemilocalEquiv :
     ⇑(v.adicCompletionSemilocalEquiv K B L) = v.adicCompletionSemilocalHom K B L :=
   AlgEquiv.coe_ofBijective ..
 
-/-- As an algebra homomorphism, `adicCompletionSemilocalEquiv` is `adicCompletionSemilocalHom`. -/
+/-- As an algebra homomorphism, {name}`adicCompletionSemilocalEquiv` is
+{name}`adicCompletionSemilocalHom`. -/
 theorem toAlgHom_adicCompletionSemilocalEquiv :
     (v.adicCompletionSemilocalEquiv K B L).toAlgHom = v.adicCompletionSemilocalHom K B L :=
   AlgHom.ext fun x ↦ congrFun (v.coe_adicCompletionSemilocalEquiv (K := K) (B := B) (L := L)) x
 
-/-- `adicCompletionSemilocalEquiv` sends a pure tensor `a ⊗ x` to `(a · x)_{w ∣ v}`. -/
+/-- {name}`adicCompletionSemilocalEquiv` sends a pure tensor $`a \otimes x` to
+$`(a \cdot x)_{w \mid v}`. -/
 @[simp]
 theorem adicCompletionSemilocalEquiv_tmul (a : v.adicCompletion K) (x : L)
     (w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}) :
@@ -386,7 +414,8 @@ theorem adicCompletionSemilocalEquiv_tmul (a : v.adicCompletion K) (x : L)
   (congrFun (v.coe_adicCompletionSemilocalEquiv (K := K) (B := B) (L := L)) (a ⊗ₜ x) ▸
     v.adicCompletionSemilocalHom_tmul a x w)
 
-/-- The inverse field semilocal isomorphism sends the diagonal image of `x ∈ L` to `1 ⊗ x`. -/
+/-- The inverse field semilocal isomorphism sends the diagonal image of $`x \in L` to
+$`1 \otimes x`. -/
 @[simp]
 theorem adicCompletionSemilocalEquiv_symm_algebraMap (x : L) :
     (v.adicCompletionSemilocalEquiv K B L).symm
@@ -402,7 +431,8 @@ theorem adicCompletionIntegersSemilocalHom_fieldCompatibility
   congrFun (v.coe_adicCompletionSemilocalEquiv (K := K) (B := B) (L := L)) _ ▸
     v.adicCompletionSemilocalHom_toField z
 
-/-- `adicCompletionIntegersSemilocalToField` is injective when `B` is finite over `R`. -/
+/-- {name}`adicCompletionIntegersSemilocalToField` is injective when {lean}`B` is finite over
+{lean}`R`. -/
 theorem adicCompletionIntegersSemilocalToField_injective :
     Function.Injective (v.adicCompletionIntegersSemilocalToField K B L) := by
   have : FaithfulSMul R B := FaithfulSMul.of_field_isFractionRing R B K L
@@ -417,7 +447,7 @@ theorem adicCompletionIntegersSemilocalToField_injective :
       (IsScalarTower.toAlgHom R (v.adicCompletionIntegers K) _).toLinearMap
       (AlgHom.id R B).toLinearMap Subtype.val_injective Function.injective_id)
 
-/-- **Injectivity of the integral semilocal map** (with arbitrary residue fields). -/
+/-- *Injectivity of the integral semilocal map* (with arbitrary residue fields). -/
 theorem adicCompletionIntegersSemilocalHom_injective :
     Function.Injective (v.adicCompletionIntegersSemilocalHom K B L) := fun _ _ hxy ↦
   v.adicCompletionIntegersSemilocalToField_injective (K := K) (B := B) (L := L) <|
@@ -426,7 +456,8 @@ theorem adicCompletionIntegersSemilocalHom_injective :
         adicCompletionIntegersSemilocalHom_fieldCompatibility, hxy]
 
 variable (K B L) in
-/-- **The integral semilocal isomorphism** `𝒪_v ⊗[R] B ≃ₐ[𝒪_v] ∏_{w ∣ v} 𝒪_w`. -/
+/-- *The integral semilocal isomorphism*
+$`\mathcal{O}_v \otimes_R B \simeq_{\mathcal{O}_v\text{-alg}} \prod_{w \mid v} \mathcal{O}_w`. -/
 def adicCompletionIntegersSemilocalEquiv :
     v.adicCompletionIntegers K ⊗[R] B ≃ₐ[v.adicCompletionIntegers K]
       ∀ w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal},
@@ -437,20 +468,23 @@ def adicCompletionIntegersSemilocalEquiv :
       ⟨v.adicCompletionIntegersSemilocalHom_injective,
         v.adicCompletionIntegersSemilocalHom_surjective⟩)
 
-/-- As a function, `adicCompletionIntegersSemilocalEquiv` equals the integral semilocal map. -/
+/-- As a function, {name}`adicCompletionIntegersSemilocalEquiv` equals the integral semilocal map.
+-/
 theorem coe_adicCompletionIntegersSemilocalEquiv :
     ⇑(v.adicCompletionIntegersSemilocalEquiv K B L) =
       v.adicCompletionIntegersSemilocalHom K B L :=
   AlgEquiv.coe_ofBijective ..
 
-/-- As an `AlgHom`, `adicCompletionIntegersSemilocalEquiv` equals the integral semilocal map. -/
+/-- As an {name}`AlgHom`, {name}`adicCompletionIntegersSemilocalEquiv` equals the integral semilocal
+map. -/
 theorem toAlgHom_adicCompletionIntegersSemilocalEquiv :
     (v.adicCompletionIntegersSemilocalEquiv K B L).toAlgHom =
       v.adicCompletionIntegersSemilocalHom K B L :=
   AlgHom.ext fun x ↦
     congrFun (v.coe_adicCompletionIntegersSemilocalEquiv (K := K) (B := B) (L := L)) x
 
-/-- `adicCompletionIntegersSemilocalEquiv` sends a pure tensor `a ⊗ b` to `(a · b)_{w ∣ v}`. -/
+/-- {name}`adicCompletionIntegersSemilocalEquiv` sends a pure tensor $`a \otimes b` to
+$`(a \cdot b)_{w \mid v}`. -/
 @[simp]
 theorem adicCompletionIntegersSemilocalEquiv_tmul (a : v.adicCompletionIntegers K) (b : B)
     (w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}) :
@@ -460,7 +494,8 @@ theorem adicCompletionIntegersSemilocalEquiv_tmul (a : v.adicCompletionIntegers 
   congrFun (v.coe_adicCompletionIntegersSemilocalEquiv (K := K) (B := B) (L := L)) (a ⊗ₜ b) ▸
     v.adicCompletionIntegersSemilocalHom_tmul a b w
 
-/-- The inverse integral semilocal isomorphism sends the diagonal image of `b ∈ B` to `1 ⊗ b`. -/
+/-- The inverse integral semilocal isomorphism sends the diagonal image of $`b \in B` to
+$`1 \otimes b`. -/
 @[simp]
 theorem adicCompletionIntegersSemilocalEquiv_symm_algebraMap (b : B) :
     (v.adicCompletionIntegersSemilocalEquiv K B L).symm
@@ -468,14 +503,16 @@ theorem adicCompletionIntegersSemilocalEquiv_symm_algebraMap (b : B) :
           algebraMap B (w.val.adicCompletionIntegers L) b) = 1 ⊗ₜ[R] b :=
   (v.adicCompletionIntegersSemilocalEquiv K B L).symm_apply_eq.mpr (funext fun w ↦ by simp)
 
-/-- Compatibility of `adicCompletionIntegersSemilocalEquiv` with `adicCompletionSemilocalEquiv`. -/
+/-- Compatibility of {name}`adicCompletionIntegersSemilocalEquiv` with
+{name}`adicCompletionSemilocalEquiv`. -/
 theorem adicCompletionIntegersSemilocalEquiv_fieldCompatibility
     (z : v.adicCompletionIntegers K ⊗[R] B) :
     v.adicCompletionSemilocalEquiv K B L (v.adicCompletionIntegersSemilocalToField K B L z) =
       fun w ↦ (v.adicCompletionIntegersSemilocalEquiv K B L z w : w.val.adicCompletion L) :=
   v.adicCompletionIntegersSemilocalHom_fieldCompatibility z
 
-/-- The norm of `K_v ⊗[K] L` over `K_v` is the product of the local norms of its components. -/
+/-- The norm of $`K_v \otimes_{K} L` over $`K_v` is the product of the local norms of its
+components. -/
 theorem norm_eq_prod_norm_adicCompletionSemilocalEquiv
     [Fintype {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}]
     (ξ : v.adicCompletion K ⊗[K] L) :
@@ -485,7 +522,7 @@ theorem norm_eq_prod_norm_adicCompletionSemilocalEquiv
   classical
   rw [← Algebra.norm_eq_of_algEquiv (v.adicCompletionSemilocalEquiv K B L), Algebra.norm_pi]
 
-/-- **Local-global norm formula**: `N_{L/K}(x) = ∏_{w ∣ v} N_{L_w/K_v}(x)` in `K_v`. -/
+/-- *Local-global norm formula*: $`N_{L/K}(x) = \prod_{w \mid v} N_{L_w/K_v}(x)` in $`K_v`. -/
 theorem algebraMap_norm_eq_prod_norm_adicCompletion
     [Fintype {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}] (x : L) :
     algebraMap K (v.adicCompletion K) (Algebra.norm K x) =
@@ -496,7 +533,8 @@ theorem algebraMap_norm_eq_prod_norm_adicCompletion
     v.norm_eq_prod_norm_adicCompletionSemilocalEquiv (B := B)]
   exact Finset.prod_congr rfl fun w _ ↦ by rw [adicCompletionSemilocalEquiv_tmul, map_one, one_mul]
 
-/-- The trace of a pure integral tensor paired with `d ∈ L` extends the global trace to `K_v`. -/
+/-- The trace of a pure integral tensor paired with $`d \in L` extends the global trace to $`K_v`.
+-/
 theorem trace_adicCompletionIntegersSemilocalToField_tmul_mul (a : v.adicCompletionIntegers K)
     (b : B) (d : L) :
     Algebra.trace (v.adicCompletion K) (v.adicCompletion K ⊗[K] L)
@@ -508,7 +546,8 @@ theorem trace_adicCompletionIntegersSemilocalToField_tmul_mul (a : v.adicComplet
     ← Algebra.trace_baseChange_tmul (K := K) (A := v.adicCompletion K), ← smul_eq_mul a.val,
     ← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
-/-- The trace of `K_v ⊗[K] L` over `K_v` is the sum of the local traces of its components. -/
+/-- The trace of $`K_v \otimes_{K} L` over $`K_v` is the sum of the local traces of its components.
+-/
 theorem trace_eq_sum_trace_adicCompletionSemilocalEquiv
     [Fintype {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}]
     (ξ : v.adicCompletion K ⊗[K] L) :
@@ -520,7 +559,8 @@ theorem trace_eq_sum_trace_adicCompletionSemilocalEquiv
   rw [← Algebra.trace_eq_of_algEquiv (v.adicCompletionSemilocalEquiv K B L), Algebra.trace_pi]
 
 open scoped Classical in
-/-- Placing `z ∈ L_w` in the `w`-component of `K_v ⊗[K] L` preserves its trace pairing with `L`. -/
+/-- Placing $`z \in L_w` in the {lean}`w`-component of $`K_v \otimes_{K} L` preserves its trace
+pairing with {lean}`L`. -/
 theorem trace_adicCompletionSemilocalEquiv_symm_single_mul (w : HeightOneSpectrum B)
     [w.asIdeal.LiesOver v.asIdeal] (z : w.adicCompletion L) (x : L) :
     Algebra.trace (v.adicCompletion K) (v.adicCompletion K ⊗[K] L)
@@ -537,7 +577,8 @@ theorem trace_adicCompletionSemilocalEquiv_symm_single_mul (w : HeightOneSpectru
       (fun _ _ hw' ↦ by simp [Pi.single_eq_of_ne hw']) (by simp)]
   simp [adicCompletionSemilocalEquiv_tmul]
 
-/-- **Local-global trace formula**: `Tr_{L/K}(x) = ∑_{w ∣ v} Tr_{L_w/K_v}(x)` in `K_v`. -/
+/-- *Local-global trace formula*:
+$`\operatorname{Tr}_{L/K}(x) = \sum_{w \mid v} \operatorname{Tr}_{L_w/K_v}(x)` in $`K_v`. -/
 theorem algebraMap_trace_eq_sum_trace_adicCompletion
     [Fintype {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}] (x : L) :
     algebraMap K (v.adicCompletion K) (Algebra.trace K L x) =
@@ -549,7 +590,7 @@ theorem algebraMap_trace_eq_sum_trace_adicCompletion
     v.trace_eq_sum_trace_adicCompletionSemilocalEquiv (B := B)]
   exact Finset.sum_congr rfl fun w _ ↦ by rw [adicCompletionSemilocalEquiv_tmul, map_one, one_mul]
 
-/-- **Separability passes to completions** (even when the residue extension is inseparable). -/
+/-- *Separability passes to completions* (even when the residue extension is inseparable). -/
 theorem isSeparable_adicCompletion_of_isSeparable [Algebra.IsSeparable K L]
     (w : HeightOneSpectrum B) [w.asIdeal.LiesOver v.asIdeal] :
     Algebra.IsSeparable (v.adicCompletion K) (w.adicCompletion L) := by

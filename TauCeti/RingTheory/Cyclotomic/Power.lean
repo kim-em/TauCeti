@@ -8,19 +8,21 @@ module
 public import TauCeti.RingTheory.Cyclotomic.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
 
+set_option doc.verso true
+
 /-!
 # Coprime power substitutions on exact cyclotomic integers
 
-Substitution `ζ_e ↦ ζ_e ^ n`, for `n` coprime to `e`, preserves the cyclotomic relation.
-The resulting ring homomorphism is computed by Horner evaluation of coefficient vectors.
-Evaluation at another cyclotomic root intertwines it with the same power substitution on that
-root. This allows all conjugate residues to be recovered from one reduction. A field embedded in
-`ℂ` containing a primitive `e`-th root receives the exact integers compatibly with these
+Substitution $`\zeta_e \mapsto \zeta_e^n`, for $`n` coprime to $`e`, preserves the cyclotomic
+relation. The resulting ring homomorphism is computed by Horner evaluation of coefficient vectors.
+Evaluation at another cyclotomic root intertwines it with the same power substitution on that root.
+This allows all conjugate residues to be recovered from one reduction. A field embedded in
+$`\mathbb{C}` containing a primitive $`e`-th root receives the exact integers compatibly with these
 substitutions.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §12.4.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §12.4.
 -/
 
 public section
@@ -29,8 +31,9 @@ namespace TauCeti.Cyclotomic
 
 variable {e n : ℕ}
 
-/-- For `n` coprime to `e`, the power `ζ_e ^ n` of the distinguished generator is a root of the
-cyclotomic polynomial `Φ_e`, so `TauCeti.Cyclotomic.evalRingHom` can evaluate at it. -/
+/-- For {lean}`n` coprime to {lean}`e`, the power $`\zeta_e^n` of the distinguished generator is a
+root of the cyclotomic polynomial $`\Phi_e`, so {name}`TauCeti.Cyclotomic.evalRingHom` can evaluate
+at it. -/
 theorem eval₂_cyclotomic_zeta_pow (hn : e.Coprime n) :
     (Polynomial.cyclotomic e ℤ).eval₂ (Int.castRingHom (Cyclotomic e)) (zeta e ^ n) = 0 := by
   rcases eq_or_ne e 0 with rfl | he
@@ -41,7 +44,7 @@ theorem eval₂_cyclotomic_zeta_pow (hn : e.Coprime n) :
   rw [Polynomial.hom_eval₂, map_pow, complexEmbedding_zeta, map_zero]
   exact (isPrimitiveRoot_complexRoot.pow_of_coprime n hn.symm).eval₂_cyclotomic _
 
-/-- The computable coprime power substitution `ζ_e ↦ ζ_e ^ n`. -/
+/-- The computable coprime power substitution $`\zeta_e \mapsto \zeta_e^n`. -/
 def powRingHom (hn : e.Coprime n) : Cyclotomic e →+* Cyclotomic e where
   toFun := evalCoeffs (Int.castRingHom (Cyclotomic e)) (zeta e ^ n)
   map_one' := by
@@ -57,7 +60,7 @@ def powRingHom (hn : e.Coprime n) : Cyclotomic e →+* Cyclotomic e where
     simp only [← evalRingHom_eq_evalCoeffs _ _ (eval₂_cyclotomic_zeta_pow hn)]
     exact map_mul _ x y
 
-/-- Power substitution evaluates the canonical coefficient vector at `ζ_e ^ n`. -/
+/-- Power substitution evaluates the canonical coefficient vector at $`\zeta_e^n`. -/
 theorem powRingHom_apply (hn : e.Coprime n) (x : Cyclotomic e) :
     powRingHom hn x = evalCoeffs (Int.castRingHom (Cyclotomic e)) (zeta e ^ n) x := (rfl)
 
@@ -88,9 +91,10 @@ theorem reduce_powRingHom {p : ℕ} (hn : e.Coprime n)
   rw [reduce, ← evalRingHom_eq_evalCoeffs _ _ hα, map_powRingHom,
     evalRingHom_zeta, reduce]
 
-/-- A subfield of `ℂ`, presented through an embedding `ι`, that contains a primitive `e`-th root of
-unity receives the exact cyclotomic integers compatibly with `complexEmbedding`. Any endomorphism
-of the field powering the given root intertwines this map with the matching power substitution. -/
+/-- A subfield of $`\mathbb{C}`, presented through an embedding {lean}`ι`, that contains a primitive
+{lean}`e`-th root of unity receives the exact cyclotomic integers compatibly with
+{name}`complexEmbedding`. Any endomorphism of the field powering the given root intertwines this map
+with the matching power substitution. -/
 theorem exists_ringHom_comp_eq_complexEmbedding [NeZero e] {K : Type*} [Field K] (ι : K →+* ℂ)
     {ζ : K}
     (hζ : IsPrimitiveRoot ζ e) :

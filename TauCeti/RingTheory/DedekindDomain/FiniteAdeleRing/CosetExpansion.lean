@@ -9,27 +9,31 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CompletedIdeal
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.CosetDecomposition
 public import TauCeti.Topology.LocallyConstant.CompactSupport
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coset expansions of test functions on the finite adeles
 
-Let `R` be a Dedekind domain with fraction field `K`, `𝔸_f` its finite adeles and `Ô` the
-integral finite adeles. The adelic ideals `t Ô`, for finite ideles `t`, form a basis of
-neighbourhoods of `0`
-(`IsDedekindDomain.FiniteAdeleRing.exists_finiteAdelicIdeal_subset_of_mem_nhds_zero`). So a
-locally constant compactly supported function on `𝔸_f`, which is invariant under translation by an
-open subgroup, is invariant under translation by some `t Ô`
-(`IsDedekindDomain.FiniteAdeleRing.exists_finiteAdelicIdeal_forall_add_eq`), and is then a finite
-sum of indicators of cosets of `t Ô` with coefficients its values
-(`IsDedekindDomain.FiniteAdeleRing.exists_eq_sum_indicator_finiteAdelicIdeal`). In the same way
-a locally constant compactly supported function on `𝔸_f^ι`, for a finite type `ι`, is a finite sum
-of products `∏ᵢ 1_{yᵢ + tᵢ Ô} (xᵢ)` of coset indicators, with coefficients its values
-(`IsDedekindDomain.FiniteAdeleRing.exists_eq_sum_prod_indicator_finiteAdelicIdeal`).
+Let $`R` be a Dedekind domain with fraction field $`K`, $`\mathbb{A}_f` its finite adeles and
+{forward_lean}`Ô` the integral finite adeles. The adelic ideals $`t \hat{O}`, for finite ideles
+$`t`, form a basis of neighbourhoods of $`0`
+({name}`IsDedekindDomain.FiniteAdeleRing.exists_finiteAdelicIdeal_subset_of_mem_nhds_zero`). So a
+locally constant compactly supported function on $`\mathbb{A}_f`, which is invariant under
+translation by an open subgroup, is invariant under translation by some $`t \hat{O}`
+({forward}`IsDedekindDomain.FiniteAdeleRing.exists_finiteAdelicIdeal_forall_add_eq`), and is then a
+finite sum of indicators of cosets of $`t \hat{O}` with coefficients its values
+({forward}`IsDedekindDomain.FiniteAdeleRing.exists_eq_sum_indicator_finiteAdelicIdeal`). In the same
+way a locally constant compactly supported function on $`\mathbb{A}_f^{\iota}`, for a finite type
+$`\iota`, is a finite sum of products $`\prod_i 1_{y_i + t_i \hat{O}}(x_i)` of coset indicators,
+with coefficients its values
+({forward}`IsDedekindDomain.FiniteAdeleRing.exists_eq_sum_prod_indicator_finiteAdelicIdeal`).
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §3.2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §3.2.
 -/
 
 public section
@@ -42,9 +46,9 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- **A test function on the finite adeles has an adelic ideal of periods.** A locally constant
-compactly supported function on the finite adeles is invariant under translation by `t Ô` for some
-finite idele `t`. -/
+/-- *A test function on the finite adeles has an adelic ideal of periods.* A locally constant
+compactly supported function on the finite adeles is invariant under translation by $`t \hat{O}` for
+some finite idele $`t`. -/
 theorem exists_finiteAdelicIdeal_forall_add_eq {M : Type*} [Zero M] {g : FiniteAdeleRing R K → M}
     (hg : IsLocallyConstant g) (hgc : HasCompactSupport g) :
     ∃ t : (FiniteAdeleRing R K)ˣ, ∀ u ∈ finiteAdelicIdeal (toFractionalIdeal t), ∀ x,
@@ -55,9 +59,9 @@ theorem exists_finiteAdelicIdeal_forall_add_eq {M : Type*} [Zero M] {g : FiniteA
   exact ⟨t, fun u hu ↦ TauCeti.mem_addRightTranslationStabilizer.mp (ht hu)⟩
 
 open scoped Classical in
-/-- **Coset expansion of a test function on the finite adeles.** A locally constant compactly
-supported function on the finite adeles is a finite sum of indicators of cosets `y + t Ô` of one
-adelic ideal, with coefficients its values. -/
+/-- *Coset expansion of a test function on the finite adeles.* A locally constant compactly
+supported function on the finite adeles is a finite sum of indicators of cosets $`y + t \hat{O}` of
+one adelic ideal, with coefficients its values. -/
 theorem exists_eq_sum_indicator_finiteAdelicIdeal {M : Type*} [AddCommMonoid M]
     {g : FiniteAdeleRing R K → M} (hg : IsLocallyConstant g) (hgc : HasCompactSupport g) :
     ∃ (t : (FiniteAdeleRing R K)ˣ) (s : Finset (FiniteAdeleRing R K)), ∀ x, g x = ∑ y ∈ s,
@@ -76,9 +80,10 @@ theorem exists_eq_sum_indicator_finiteAdelicIdeal {M : Type*} [AddCommMonoid M]
   refine ⟨t, s, fun x ↦ (hs x).trans (Finset.sum_congr rfl fun y _ ↦ ?_)⟩
   simp only [hH, Set.indicator_apply, SetLike.mem_coe]
 
-/-- **Coset expansion of a test function on `𝔸_f^ι`.** A locally constant compactly supported
-function on `𝔸_f^ι` is a finite sum of products `∏ᵢ 1_{yᵢ + tᵢ Ô} (xᵢ)` of indicators of cosets of
-adelic ideals, with coefficients its values. -/
+/-- *Coset expansion of a test function on $`\mathbb{A}_f^{\iota}`.* A locally constant compactly
+supported function on $`\mathbb{A}_f^{\iota}` is a finite sum of products
+$`\prod_i 1_{y_i + t_i \hat{O}}(x_i)` of indicators of cosets of adelic ideals, with coefficients
+its values. -/
 theorem exists_eq_sum_prod_indicator_finiteAdelicIdeal {ι M : Type*} [Fintype ι] [CommSemiring M]
     {g : (ι → FiniteAdeleRing R K) → M} (hg : IsLocallyConstant g) (hgc : HasCompactSupport g) :
     ∃ (t : ι → (FiniteAdeleRing R K)ˣ) (s : Finset (ι → FiniteAdeleRing R K)), ∀ x,

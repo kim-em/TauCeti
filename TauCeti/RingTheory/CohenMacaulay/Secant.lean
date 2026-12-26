@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Homology.LocalCohomology.AnnihilatorProduct
 public import TauCeti.RingTheory.KrullDimension.Secant
 import TauCeti.RingTheory.CohenMacaulay.RegularSequence
 import TauCeti.RingTheory.KrullDimension.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CM-secant sequences and completion to parameters
@@ -19,17 +22,16 @@ annihilators of the local cohomology of the preceding prefix quotients, below th
 dimensions. The intermediate quotients need not be Cohen–Macaulay. In particular, a prefix
 of a CM-secant sequence need not be CM-secant.
 
-This file defines `TauCeti.IsCMSecant`, gives its empty-list and recursive characterizations,
-and proves invariance under linear equivalence and concatenation with a CM-secant sequence
-on the terminal quotient. Every secant sequence on a Cohen–Macaulay module is CM-secant.
-Consequently every CM-secant sequence on a nonzero finite module extends to a CM-secant
-system of parameters. This extension allows arguments about partial parameter sequences
-to be reduced to full systems of parameters without assuming the original module is
-Cohen–Macaulay.
+This file defines {forward}`TauCeti.IsCMSecant`, gives its empty-list and recursive
+characterizations, and proves invariance under linear equivalence and concatenation with a CM-secant
+sequence on the terminal quotient. Every secant sequence on a Cohen–Macaulay module is CM-secant.
+Consequently every CM-secant sequence on a nonzero finite module extends to a CM-secant system of
+parameters. This extension allows arguments about partial parameter sequences to be reduced to full
+systems of parameters without assuming the original module is Cohen–Macaulay.
 
 ## References
 
-* K. Česnavičius, *Macaulayfication of Noetherian schemes*, Duke Math. J. 170 (2021),
+* K. Česnavičius, _Macaulayfication of Noetherian schemes_, Duke Math. J. 170 (2021),
   arXiv:1810.04493v2, Definition 3.1(ii) and Remarks 3.3–3.4.
 -/
 

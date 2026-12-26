@@ -11,50 +11,58 @@ import Mathlib.Algebra.Polynomial.Derivative
 import TauCeti.Algebra.Group.Idempotent
 import TauCeti.Algebra.Polynomial.Eval.AlgebraMap
 import TauCeti.LinearAlgebra.Multilinear.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy and conjugation invariance of the even pairing
 
-Let `φ` be a cyclic cocycle of even degree on an algebra `A`. This file shows that the value
-`φ(e, …, e)` on an idempotent `e`, and hence Connes' even pairing `⟨[e], [φ]⟩`, is unchanged by
-moving `e` along a polynomial path of idempotents and by conjugating `e` by an invertible element.
-These are the invariances needed before the even pairing can descend from idempotents to `K₀`.
+Let $`\varphi` be a cyclic cocycle of even degree on an algebra $`A`. This file shows that the value
+$`\varphi(e, \ldots, e)` on an idempotent $`e`, and hence Connes' even pairing
+$`\langle[e], [\varphi]\rangle`, is unchanged by moving $`e` along a polynomial path of idempotents
+and by conjugating $`e` by an invertible element. These are the invariances needed before the even
+pairing can descend from idempotents to $`K_0`.
 
 The argument has three steps.
 
-* **Infinitesimal invariance.** If `e` is idempotent and `y` is tangent to the idempotents at `e`,
-  that is `e y + y e = y`, then `φ(e, …, y, …, e) = 0` in every slot. Indeed `y = x e - e x` for
-  `x = y e - e y`, and evaluating `bφ = 0` on `(x, e, …, e)` gives
-  `φ(x e, e, …, e) = φ(e x, e, …, e)` in even degree; cyclicity moves the distinguished entry to
-  any slot. This is `TauCeti.apply_update_const_eq_zero_of_isIdempotentElem`, proved in
-  `TauCeti.RingTheory.CyclicCohomology.Cochain`.
-* **Polynomial homotopy invariance.** For an idempotent `e(X)` with coefficients in `A`, the
-  derivative of `t ↦ φ(e(t), …, e(t))` is a sum of such infinitesimal terms, because
-  `e′ = e e′ + e′ e`. By the zero-derivative principle of
-  `MultilinearMap.apply_eval_algebraMap_eq_of_linearDeriv_eq_zero`, it is constant.
-* **Conjugation invariance.** For `N² = 0` the path `t ↦ (1 + tN) e (1 - tN)` joins `e` to
-  `(1 + N) e (1 - N)`. In `2 × 2` matrices, conjugating the corner `e ⊕ 0` by
-  `!![0, u; -u⁻¹, 0]`, a product of three such unipotents, gives the corner `0 ⊕ u⁻¹ e u`; matrix
-  extension `φ#Tr` recovers `φ` on either corner.
+* *Infinitesimal invariance.* If $`e` is idempotent and $`y` is tangent to the idempotents at $`e`,
+  that is $`e y + y e = y`, then $`\varphi(e, \ldots, y, \ldots, e) = 0` in every slot. Indeed
+  $`y = x e - e x` for $`x = y e - e y`, and evaluating $`b\varphi = 0` on $`(x, e, \ldots, e)`
+  gives $`\varphi(x e, e, \ldots, e) = \varphi(e x, e, \ldots, e)` in even degree; cyclicity moves
+  the distinguished entry to any slot. This is
+  {name}`TauCeti.apply_update_const_eq_zero_of_isIdempotentElem`, proved in
+  {module}`TauCeti.RingTheory.CyclicCohomology.Cochain`.
+* *Polynomial homotopy invariance.* For an idempotent $`e(X)` with coefficients in $`A`, the
+  derivative of $`t \mapsto \varphi(e(t), \ldots, e(t))` is a sum of such infinitesimal terms,
+  because $`e' = e e' + e' e`. By the zero-derivative principle of
+  {name}`MultilinearMap.apply_eval_algebraMap_eq_of_linearDeriv_eq_zero`, it is constant.
+* *Conjugation invariance.* For $`N^2 = 0` the path $`t \mapsto (1 + tN) e (1 - tN)` joins $`e` to
+  $`(1 + N) e (1 - N)`. In $`2 \times 2` matrices, conjugating the corner $`e \oplus 0` by
+  $`\begin{pmatrix} 0 & u \\ -u^{-1} & 0 \end{pmatrix}`, a product of three such unipotents, gives
+  the corner $`0 \oplus u^{-1} e u`; matrix extension $`\varphi \# \operatorname{Tr}` recovers
+  $`\varphi` on either corner.
 
-Applied to the algebra `Matrix ι ι A`, the conjugation statements cover conjugation of idempotent
-matrices by invertible matrices.
+Applied to the algebra {forward_lean}`Matrix ι ι A`, the conjugation statements cover conjugation of
+idempotent matrices by invertible matrices.
 
 ## Main results
 
-* `TauCeti.apply_const_eval_algebraMap_eq`: invariance of `φ(e, …, e)` along polynomial paths of
-  idempotents.
-* `TauCeti.apply_const_units_conj`: invariance of `φ(e, …, e)` under conjugation by a unit.
-* `TauCeti.cyclicCohomology.evenPairing_eval_algebraMap_eq` and
-  `TauCeti.cyclicCohomology.evenPairing_units_conj`: the corresponding invariances of the even
-  pairing.
-* `TauCeti.cyclicCohomology.evenPairing_matrixExtension_eq_of_mul_eq`: Murray–von Neumann
-  invariance, for idempotent matrices `e = a * b` and `f = b * a` of possibly different sizes.
+* {forward}`TauCeti.apply_const_eval_algebraMap_eq`: invariance of $`\varphi(e, \ldots, e)` along
+  polynomial paths of idempotents.
+* {forward}`TauCeti.apply_const_units_conj`: invariance of $`\varphi(e, \ldots, e)` under
+  conjugation by a unit.
+* {forward}`TauCeti.cyclicCohomology.evenPairing_eval_algebraMap_eq` and
+  {forward}`TauCeti.cyclicCohomology.evenPairing_units_conj`: the corresponding invariances of the
+  even pairing.
+* {forward}`TauCeti.cyclicCohomology.evenPairing_matrixExtension_eq_of_mul_eq`: Murray–von Neumann
+  invariance, for idempotent matrices $`e = a \cdot b` and $`f = b \cdot a` of possibly different
+  sizes.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §3.
-* J.-L. Loday, *Cyclic Homology*, §8.3.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §3.
+* J.-L. Loday, _Cyclic Homology_, §8.3.
 -/
 
 public section
@@ -70,9 +78,9 @@ section Homotopy
 variable {R A M : Type*} [Field R] [CharZero R] [Ring A] [Algebra R A] [AddCommGroup M]
   [Module R M]
 
-/-- **Polynomial homotopy invariance.** Let `φ` be a cyclic cocycle of even degree and `e` an
-idempotent polynomial with coefficients in `A`. Then `φ(e(t), …, e(t))` does not depend on the
-scalar `t`. -/
+/-- *Polynomial homotopy invariance.* Let {lean}`φ` be a cyclic cocycle of even degree and {lean}`e`
+an idempotent polynomial with coefficients in {lean}`A`. Then $`\varphi(e(t), \ldots, e(t))` does
+not depend on the scalar {lean}`t`. -/
 theorem apply_const_eval_algebraMap_eq {n : ℕ} (hn : Even n)
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} (hφ : φ ∈ cyclicCochains R A M
         n)
@@ -90,7 +98,7 @@ theorem apply_const_eval_algebraMap_eq {n : ℕ} (hn : Even n)
   refine apply_update_const_eq_zero_of_isIdempotentElem hn hφ hbφ (he.map _) ?_ k
   rw [← map_mul, ← map_mul, ← map_add, add_comm, ← hd]
 
-/-- Conjugating an idempotent by a square-zero unipotent `1 + N` preserves the value of an
+/-- Conjugating an idempotent by a square-zero unipotent $`1 + N` preserves the value of an
 even-degree cyclic cocycle on constant tuples. -/
 private theorem apply_const_one_add_mul_mul_one_sub_eq {n : ℕ} (hn : Even n)
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} (hφ : φ ∈ cyclicCochains R A M
@@ -111,8 +119,8 @@ private theorem apply_const_one_add_mul_mul_one_sub_eq {n : ℕ} (hn : Even n)
   simpa only [evalAlgebraMapRingHom_apply, eval_C, eval_X, map_one, map_zero, mul_one, one_mul,
     mul_zero, add_zero, sub_zero] using h
 
-/-- Conjugating an idempotent `e` to `u⁻¹ e u` by a unit `u` preserves the value of an
-even-degree cyclic cocycle on constant tuples. -/
+/-- Conjugating an idempotent {lean}`e` to $`u^{-1} e u` by a unit {lean}`u` preserves the value of
+an even-degree cyclic cocycle on constant tuples. -/
 private theorem apply_const_units_conj' {n : ℕ} (hn : Even n)
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} (hφ : φ ∈ cyclicCochains R A M
         n)
@@ -151,8 +159,8 @@ private theorem apply_const_units_conj' {n : ℕ} (hn : Even n)
     ← matrixCochainExtension_single (Fin 2) (0 : Fin 2) n φ, ← hconj]
   exact h₃.trans (h₂.trans h₁)
 
-/-- **Conjugation invariance.** Conjugating an idempotent `e` by a unit `u` preserves the value
-`φ(e, …, e)` of a cyclic cocycle `φ` of even degree. -/
+/-- *Conjugation invariance.* Conjugating an idempotent {lean}`e` by a unit {lean}`u` preserves the
+value $`\varphi(e, \ldots, e)` of a cyclic cocycle {lean}`φ` of even degree. -/
 theorem apply_const_units_conj {n : ℕ} (hn : Even n)
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M} (hφ : φ ∈ cyclicCochains R A M
         n)
@@ -162,8 +170,9 @@ theorem apply_const_units_conj {n : ℕ} (hn : Even n)
 
 namespace cyclicCohomology
 
-/-- **Polynomial homotopy invariance of the even pairing.** For an idempotent polynomial `e` with
-coefficients in `A`, the even pairing with `e(t)` does not depend on the scalar `t`. -/
+/-- *Polynomial homotopy invariance of the even pairing.* For an idempotent polynomial {lean}`e`
+with coefficients in {lean}`A`, the even pairing with $`e(t)` does not depend on the scalar
+{lean}`t`. -/
 theorem evenPairing_eval_algebraMap_eq {e : A[X]} (he : IsIdempotentElem e) (s t : R)
     (hs : IsIdempotentElem (e.eval (algebraMap R A s)))
     (ht : IsIdempotentElem (e.eval (algebraMap R A t))) (m : ℕ) :
@@ -174,7 +183,7 @@ theorem evenPairing_eval_algebraMap_eq {e : A[X]} (he : IsIdempotentElem e) (s t
   simp only [LinearMap.coe_comp, Function.comp_apply, evenPairing_mk]
   rw [apply_const_eval_algebraMap_eq (even_two_mul m) φ.val.property hb he s t]
 
-/-- **Conjugation invariance of the even pairing.** Conjugating an idempotent by a unit does not
+/-- *Conjugation invariance of the even pairing.* Conjugating an idempotent by a unit does not
 change its even pairing with cyclic cohomology. -/
 theorem evenPairing_units_conj (u : Aˣ) {e : A} (he : IsIdempotentElem e)
     (hue : IsIdempotentElem (↑u * e * ↑u⁻¹)) (m : ℕ) :
@@ -184,9 +193,10 @@ theorem evenPairing_units_conj (u : Aˣ) {e : A} (he : IsIdempotentElem e)
   simp only [LinearMap.coe_comp, Function.comp_apply, evenPairing_mk]
   rw [apply_const_units_conj (even_two_mul m) φ.val.property hb u he]
 
-/-- **Murray–von Neumann invariance of the even pairing.** If idempotent matrices `e` and `f`,
-possibly of different sizes, factor as `e = a * b` and `f = b * a` through rectangular matrices,
-then they have the same even pairing with every cyclic cohomology class of `A`. -/
+/-- *Murray–von Neumann invariance of the even pairing.* If idempotent matrices {lean}`e` and
+{lean}`f`, possibly of different sizes, factor as $`e = a \cdot b` and $`f = b \cdot a` through
+rectangular matrices, then they have the same even pairing with every cyclic cohomology class of
+{lean}`A`. -/
 theorem evenPairing_matrixExtension_eq_of_mul_eq {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ] {e : Matrix ι ι A} {f : Matrix κ κ A} (he : IsIdempotentElem e)
     (hf : IsIdempotentElem f) {a : Matrix ι κ A} {b : Matrix κ ι A} (hab : a * b = e)

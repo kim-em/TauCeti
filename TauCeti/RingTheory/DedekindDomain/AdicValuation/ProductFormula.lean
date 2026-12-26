@@ -11,50 +11,64 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-place product formula for normalized absolute values on adic completions
 
-Let `R` be a Dedekind domain with fraction field `K`. At a height-one prime `v` of `R` with finite
-residue field, the completion `K_v = v.adicCompletion K` is a nonarchimedean local field and
-carries the rational-valued normalized absolute value `TauCeti.normalizedAbsoluteValue K_v`.
+Let $`R` be a Dedekind domain with fraction field $`K`. At a height-one prime $`v` of $`R` with
+finite residue field, the completion $`K_v`, the
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`K` at $`v` is a nonarchimedean local
+field and carries the rational-valued normalized absolute value
+{name}`TauCeti.normalizedAbsoluteValue` on $`K_v`.
 
-For a nonzero `a ∈ R`, the local factor `|a|_v` in `ℚ≥0` is the inverse of the absolute norm of
-the `v`-primary factor `v.maxPowDividing (Ideal.span {a})` of the principal ideal `(a)`. When `R`
-has finite quotients, ideal factorization (`Ideal.finprod_heightOneSpectrum_factorization`)
-assembles these local factors into the finite-place product formula
+For a nonzero $`a \in R`, the local factor $`|a|_v` in $`\mathbb{Q}\ge0` is the inverse of the
+absolute norm of the $`v`-primary factor $`\operatorname{maxPowDividing}_v((a))` of the principal
+ideal $`(a)`. When $`R` has finite quotients, ideal factorization
+({name}`Ideal.finprod_heightOneSpectrum_factorization`) assembles these local factors into the
+finite-place product formula
 
-`∏ᶠ v : HeightOneSpectrum R, |a|_v = (Ideal.absNorm (Ideal.span {a}))⁻¹`
+$$`\prod_{v \in \operatorname{HeightOneSpectrum}(R)} |a|_v = \operatorname{absNorm}((a))^{-1}`
 
-in `ℚ≥0`, without passing through `ℝ` or assuming `R` is the ring of integers of a number field
-(compare Mathlib's `NumberField.FinitePlace.prod_eq_inv_abs_norm`, which takes values in `ℝ` on
-`NumberField.FinitePlace K`, whereas `TauCeti.normalizedAbsoluteValue` takes exact rational values
-in `ℚ≥0` on `v.adicCompletion K` and also covers global function fields). When `R` is finite and
-free over `ℤ`, `Ideal.absNorm (Ideal.span {a})` is `|N_{R/ℤ}(a)|`. Over `ℚ` (`R = ℤ`), dividing
-numerators by denominators gives `∏ᶠ v : HeightOneSpectrum ℤ, |x|_v = |x|⁻¹` in `ℚ` for every
-nonzero rational number `x`.
+in $`\mathbb{Q}\ge0`, without passing through $`\mathbb{R}` or assuming $`R` is the ring of integers
+of a number field (compare Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.ProductFormula")}`NumberField.FinitePlace.prod_eq_inv_abs_norm`,
+which takes values in $`\mathbb{R}` on {name}`NumberField.FinitePlace` of $`K`, whereas
+{name}`TauCeti.normalizedAbsoluteValue` takes exact rational values in $`\mathbb{Q}\ge0` on
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`K` at $`v` and also covers global
+function fields). When $`R` is finite and free over $`\mathbb{Z}`, {name}`Ideal.absNorm` of
+{name}`Ideal.span` $`\{a\}` is $`|N_{R/\mathbb{Z}}(a)|`. Over $`\mathbb{Q}` ($`R = \mathbb{Z}`),
+dividing numerators by denominators gives
+$`\prod_{v \in \operatorname{HeightOneSpectrum}(\mathbb{Z})} |x|_v = |x|^{-1}` in $`\mathbb{Q}` for
+every nonzero rational number $`x`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.normalizedAbsoluteValue_algebraMap_ring_eq_one_iff`: for
-  `a : R`, `|a|_v = 1` in `K_v` if and only if `a ∉ v.asIdeal`.
-* `IsDedekindDomain.HeightOneSpectrum.normalizedAbsoluteValue_algebraMap_ring_eq_inv_absNorm` and
-  `normalizedAbsoluteValue_algebraMap_ring_mul_absNorm`: for `a ≠ 0` in `R`, `|a|_v` is the
-  inverse of `Ideal.absNorm (v.maxPowDividing (Ideal.span {a}))`.
-* `TauCeti.hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap_ring` and
-  `TauCeti.hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap`: for nonzero elements of `R` or
-  `K`, `|x|_v = 1` outside finitely many height-one primes of `R`.
-* `TauCeti.finprod_normalizedAbsoluteValue_algebraMap_ring` and
-  `TauCeti.finprod_normalizedAbsoluteValue_algebraMap_ring_eq_inv_natAbs_norm`: the finite-place
-  product formula in `ℚ≥0` on `R \ {0}`.
-* `TauCeti.finprod_normalizedAbsoluteValue_rat` and
-  `TauCeti.finprod_inv_normalizedAbsoluteValue_rat`: for `x : ℚ` with `x ≠ 0`,
-  `∏ᶠ v : HeightOneSpectrum ℤ, |x|_v = |x|⁻¹` and `∏ᶠ v : HeightOneSpectrum ℤ, |x|_v⁻¹ = |x|`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.normalizedAbsoluteValue_algebraMap_ring_eq_one_iff`:
+  for $`a : R`, $`|a|_v = 1` in $`K_v` if and only if $`a` is not in
+  {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.normalizedAbsoluteValue_algebraMap_ring_eq_inv_absNorm`
+  and
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.normalizedAbsoluteValue_algebraMap_ring_mul_absNorm)}`normalizedAbsoluteValue_algebraMap_ring_mul_absNorm`:
+  for $`a \ne 0` in $`R`, $`|a|_v` is the inverse of
+  {name}`Ideal.absNorm` of $`\operatorname{maxPowDividing}_v((a))`.
+* {forward}`TauCeti.hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap_ring` and
+  {forward}`TauCeti.hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap`: for nonzero elements of
+  $`R` or $`K`, $`|x|_v = 1` outside finitely many height-one primes of $`R`.
+* {forward}`TauCeti.finprod_normalizedAbsoluteValue_algebraMap_ring` and
+  {forward}`TauCeti.finprod_normalizedAbsoluteValue_algebraMap_ring_eq_inv_natAbs_norm`: the
+  finite-place product formula in $`\mathbb{Q}\ge0` on $`R \setminus \{0\}`.
+* {forward}`TauCeti.finprod_normalizedAbsoluteValue_rat` and
+  {forward}`TauCeti.finprod_inv_normalizedAbsoluteValue_rat`: for $`x : \mathbb{Q}` with $`x \ne 0`,
+  $`\prod_{v \in \operatorname{HeightOneSpectrum}(\mathbb{Z})} |x|_v = |x|^{-1}` and
+  $`\prod_{v \in \operatorname{HeightOneSpectrum}(\mathbb{Z})} |x|_v^{-1} = |x|`.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter III, §1.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §1.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter III, §1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §1.
 -/
 
 public section
@@ -69,8 +83,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 variable (K) (v : HeightOneSpectrum R) [Finite (R ⧸ v.asIdeal)]
 
-/-- **An element of `R` has normalized absolute value `1` in `K_v` exactly when it lies outside
-`v`.** The equivalence holds for `a = 0` as well, since `0 ∈ v.asIdeal` and `|0|_v = 0`. -/
+/-- *An element of {lean}`R` has normalized absolute value $`1` in $`K_v` exactly when it lies
+outside {lean}`v`.* The equivalence holds for $`a = 0` as well, since {lean}`0 ∈ v.asIdeal` and
+$`|0|_v = 0`. -/
 theorem normalizedAbsoluteValue_algebraMap_ring_eq_one_iff (a : R) :
     TauCeti.normalizedAbsoluteValue (v.adicCompletion K)
         (algebraMap R (v.adicCompletion K) a) = 1 ↔
@@ -86,8 +101,8 @@ theorem normalizedAbsoluteValue_algebraMap_ring_eq_one_iff (a : R) :
     ← v.intValuation_lt_one_iff_mem]
   exact ⟨fun h ↦ lt_of_le_of_ne (v.intValuation_le_one a) h, ne_of_lt⟩
 
-/-- **The normalized absolute value in `K_v` of a nonzero `a ∈ R` is the inverse of the norm of
-its `v`-primary factor.** -/
+/-- *The normalized absolute value in $`K_v` of a nonzero $`a \in R` is the inverse of the norm of
+its {lean}`v`-primary factor.* -/
 theorem normalizedAbsoluteValue_algebraMap_ring_eq_inv_absNorm {a : R} (ha : a ≠ 0) :
     TauCeti.normalizedAbsoluteValue (v.adicCompletion K)
         (algebraMap R (v.adicCompletion K) a) =
@@ -112,8 +127,8 @@ theorem normalizedAbsoluteValue_algebraMap_ring_eq_inv_absNorm {a : R} (ha : a �
     map_pow, Nat.cast_pow]
   simp only [e, Ideal.count_associates_factors_eq_multiplicity]
 
-/-- **Local norm-cancellation identity**: for `a ≠ 0` in `R`, `|a|_v` times the absolute norm of
-the `v`-primary part of `(a)` is `1` in `ℚ≥0`. -/
+/-- *Local norm-cancellation identity*: for $`a \ne 0` in {lean}`R`, $`|a|_v` times the absolute
+norm of the {lean}`v`-primary part of $`(a)` is $`1` in $`\mathbb{Q}\ge0`. -/
 theorem normalizedAbsoluteValue_algebraMap_ring_mul_absNorm {a : R} (ha : a ≠ 0) :
     TauCeti.normalizedAbsoluteValue (v.adicCompletion K)
         (algebraMap R (v.adicCompletion K) a) *
@@ -134,8 +149,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Ring.HasFiniteQuotients 
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
 variable (K) in
-/-- **Finite multiplicative support on `R \ {0}`**: a nonzero element of `R` has normalized
-absolute value `1` in `K_v` at all but finitely many height-one primes `v` of `R`. -/
+/-- *Finite multiplicative support on $`R \setminus \{0\}`*: a nonzero element of {lean}`R` has
+normalized absolute value $`1` in $`K_v` at all but finitely many height-one primes $`v` of
+{lean}`R`. -/
 theorem hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap_ring {a : R} (ha : a ≠ 0) :
     Function.HasFiniteMulSupport (fun v : HeightOneSpectrum R ↦
       normalizedAbsoluteValue (v.adicCompletion K) (algebraMap R (v.adicCompletion K) a)) := by
@@ -144,8 +160,9 @@ theorem hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap_ring {a : R} (ha 
     v.normalizedAbsoluteValue_algebraMap_ring_eq_one_iff K, not_not] at hv
 
 variable (R) in
-/-- **Finite multiplicative support on `K \ {0}`**: a nonzero element of the fraction field `K` has
-normalized absolute value `1` in `K_v` at all but finitely many height-one primes `v` of `R`. -/
+/-- *Finite multiplicative support on $`K \setminus \{0\}`*: a nonzero element of the fraction field
+{lean}`K` has normalized absolute value $`1` in $`K_v` at all but finitely many height-one primes
+$`v` of {lean}`R`. -/
 theorem hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap {x : K} (hx : x ≠ 0) :
     Function.HasFiniteMulSupport (fun v : HeightOneSpectrum R ↦
       normalizedAbsoluteValue (v.adicCompletion K) (algebraMap K (v.adicCompletion K) x)) := by
@@ -159,9 +176,10 @@ theorem hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap {x : K} (hx : x �
     (hasFiniteMulSupport_normalizedAbsoluteValue_algebraMap_ring K hb0)
 
 variable (K) in
-/-- **The finite-place product formula on `R \ {0}`**: for a Dedekind domain `R` with finite
-quotients and `a ≠ 0` in `R`, the product over all height-one primes `v` of `R` of the normalized
-absolute value `|a|_v` in `K_v` is `(Ideal.absNorm (Ideal.span {a}))⁻¹` in `ℚ≥0`. -/
+/-- *The finite-place product formula on $`R \setminus \{0\}`*: for a Dedekind domain {lean}`R` with
+finite quotients and $`a \ne 0` in {lean}`R`, the product over all height-one primes $`v` of
+{lean}`R` of the normalized absolute value $`|a|_v` in $`K_v` is
+{lean}`(Ideal.absNorm (Ideal.span {a}) : ℚ≥0)⁻¹` in $`\mathbb{Q}\ge0`. -/
 theorem finprod_normalizedAbsoluteValue_algebraMap_ring {a : R} (ha : a ≠ 0) :
     ∏ᶠ v : HeightOneSpectrum R,
         normalizedAbsoluteValue (v.adicCompletion K) (algebraMap R (v.adicCompletion K) a) =
@@ -175,8 +193,9 @@ theorem finprod_normalizedAbsoluteValue_algebraMap_ring {a : R} (ha : a ≠ 0) :
   simp_rw [HeightOneSpectrum.normalizedAbsoluteValue_algebraMap_ring_eq_inv_absNorm K _ ha]
   rw [finprod_inv_distrib, ← hprod, Ideal.finprod_heightOneSpectrum_factorization hspan]
 
-/-- **The finite-place product formula on `R \ {0}` in terms of `Algebra.norm ℤ`**: when `R` is a
-Dedekind domain finite and free as a `ℤ`-module, `∏ᶠ v, |a|_v = |N_{R/ℤ}(a)|⁻¹` in `ℚ≥0`. -/
+/-- *The finite-place product formula on $`R \setminus \{0\}` in terms of
+{lean}`Algebra.norm ℤ (S := R)`*: when {lean}`R` is a Dedekind domain finite and free as a
+$`\mathbb{Z}`-module, $`\prod_v |a|_v = |N_{R/\mathbb{Z}}(a)|^{-1}` in $`\mathbb{Q}\ge0`. -/
 theorem finprod_normalizedAbsoluteValue_algebraMap_ring_eq_inv_natAbs_norm (K : Type*) [Field K]
     [Algebra R K] [IsFractionRing R K] [Module.Free ℤ R] [Module.Finite ℤ R] {a : R} (ha : a ≠ 0) :
     ∏ᶠ v : HeightOneSpectrum R,
@@ -188,10 +207,10 @@ end HasFiniteQuotients
 
 section Rat
 
-/-- **The finite-place product formula over `ℚ`**: for every nonzero `x : ℚ`, the product over all
-maximal ideals `v` of `ℤ` of the `v`-adic normalized absolute value of `x` equals `|x|⁻¹` in `ℚ`.
-Together with the archimedean factor `|x|` this is Ostrowski's product formula `|x|_∞ ∏_p |x|_p = 1`
-with rational values. -/
+/-- *The finite-place product formula over $`\mathbb{Q}`*: for every nonzero $`x : \mathbb{Q}`, the
+product over all maximal ideals $`v` of $`\mathbb{Z}` of the $`v`-adic normalized absolute value of
+{lean}`x` equals {lean}`|x|⁻¹` in $`\mathbb{Q}`. Together with the archimedean factor $`|x|` this is
+Ostrowski's product formula $`|x|_{\infty} \prod_p |x|_p = 1` with rational values. -/
 theorem finprod_normalizedAbsoluteValue_rat {x : ℚ} (hx : x ≠ 0) :
     ∏ᶠ v : HeightOneSpectrum ℤ,
         (normalizedAbsoluteValue (v.adicCompletion ℚ) (algebraMap ℚ (v.adicCompletion ℚ) x) : ℚ) =
@@ -230,8 +249,8 @@ theorem finprod_normalizedAbsoluteValue_rat {x : ℚ} (hx : x ≠ 0) :
   rw [finprod_div_distrib (hsupp a ha0) (hsupp b hb0), hcast a ha0, hcast b hb0,
     algebraMap_int_eq, eq_intCast, eq_intCast, abs_div, inv_div_inv, ← inv_div]
 
-/-- **Inverted finite-place product formula over `ℚ`**: for `x ≠ 0` in `ℚ`, the product over all
-finite places `v` of `ℤ` of `|x|_v⁻¹` equals `|x|`. -/
+/-- *Inverted finite-place product formula over $`\mathbb{Q}`*: for $`x \ne 0` in $`\mathbb{Q}`, the
+product over all finite places $`v` of $`\mathbb{Z}` of $`|x|_v^{-1}` equals $`|x|`. -/
 theorem finprod_inv_normalizedAbsoluteValue_rat {x : ℚ} (hx : x ≠ 0) :
     ∏ᶠ v : HeightOneSpectrum ℤ,
         (normalizedAbsoluteValue (v.adicCompletion ℚ)

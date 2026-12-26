@@ -7,70 +7,82 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.MulIndicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite adele ring at a single place or a set of places
 
-Let `R` be a Dedekind domain with fraction field `K`. The finite adele ring `𝔸ᶠ = 𝔸ᶠ[R, K]` is the
-restricted product of the completions `K_v = v.adicCompletion K` over the height one primes `v`
-of `R`. This file relates `𝔸ᶠ` to one completion `K_v` at a time, in both directions:
+Let $`R` be a Dedekind domain with fraction field $`K`. The finite adele ring
+$`\mathbb{A}^f = \mathbb{A}^f[R, K]` is the restricted product of the completions $`K_v`, the
+completion {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`K` at $`v`, over the
+height one primes $`v` of $`R`. This file relates $`\mathbb{A}^f` to one completion $`K_v` at a
+time, in both directions:
 
-* the projection `proj K v : 𝔸ᶠ →A[K] K_v`, reading off the `v`-component, is a continuous
-  `K`-algebra homomorphism. It is surjective and open, hence a quotient map, and it carries the
-  integral finite adeles onto the local integers `𝒪_v`. That it is a `K`-algebra homomorphism is
-  the statement that the diagonal embedding `K → 𝔸ᶠ` followed by the projection is the
-  completion map `K → K_v`;
-* the map `single K v : K_v →L[K] 𝔸ᶠ` sends `x` to the finite adele with `v`-component `x` and all
-  other components `0`. It is a closed embedding onto the finite adeles supported at `v`, it is
-  linear over `𝔸ᶠ` acting on `K_v` through the projection, and `single K v x` is integral exactly
-  when `x` is.
+* the projection $`\operatorname{proj}(K, v)` from $`\mathbb{A}^f` to $`K_v`, reading off the
+  $`v`-component, is a continuous $`K`-algebra homomorphism. It is surjective and open, hence a
+  quotient map, and it carries the integral finite adeles onto the local integers $`\mathcal{O}_v`.
+  That it is a $`K`-algebra homomorphism is the statement that the diagonal embedding
+  $`K \to \mathbb{A}^f` followed by the projection is the completion map $`K \to K_v`;
+* the continuous $`K`-linear map {forward}`IsDedekindDomain.FiniteAdeleRing.single` $`K` $`v`
+  from $`K_v` to $`\mathbb{A}^f` sends $`x` to the finite adele with $`v`-component $`x` and all
+  other components $`0`. It is a closed embedding onto the finite adeles supported at $`v`, it
+  is linear over $`\mathbb{A}^f` acting on $`K_v` through the projection, and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.single` $`K` $`v` applied to $`x` is integral exactly
+  when $`x` is.
 
-The multiplicative counterpart of `single K v` is Mathlib's
-`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletion`, which puts `1` rather than `0` at the other
-places; it is a closed embedding as well.
+The multiplicative counterpart of {forward}`IsDedekindDomain.FiniteAdeleRing.single` $`K` $`v` is
+Mathlib's {name}`IsDedekindDomain.FiniteAdeleRing.ofAdicCompletion`, which puts $`1` rather than
+$`0` at the other places; it is a closed embedding as well.
 
-For a set `S` of places, possibly infinite or empty, `projectPlaces S` multiplies each
-coordinate of a vector in a power of `𝔸ᶠ` by the indicator
-`IsDedekindDomain.FiniteAdeleRing.indicatorOne S`, keeping the components at `S` and setting the
-others to `0`. This projection is continuous, additive, idempotent and commutes with finite ideles.
+For a set $`S` of places, possibly infinite or empty,
+{forward}`IsDedekindDomain.FiniteAdeleRing.projectPlaces` $`S` multiplies each coordinate of a
+vector in a power of $`\mathbb{A}^f` by the indicator
+{name}`IsDedekindDomain.FiniteAdeleRing.indicatorOne` $`S`, keeping the components at $`S` and
+setting the others to $`0`. This projection is continuous, additive, idempotent and commutes with
+finite ideles.
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.proj`: the projection onto the completion at a finite place.
-* `IsDedekindDomain.FiniteAdeleRing.single`: the finite adeles supported at a single place.
-* `IsDedekindDomain.FiniteAdeleRing.projectPlaces`: projection of an adelic vector onto a set of
-  places.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.proj`: the projection onto the completion at a finite
+  place.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.single`: the finite adeles supported at a single place.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.projectPlaces`: projection of an adelic vector onto a
+  set of places.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.isOpenQuotientMap_proj`: the projection is an open quotient
-  map.
-* `IsDedekindDomain.FiniteAdeleRing.proj_surjective`: the projection is surjective, so the finite
-  adele ring is nontrivial when `R` has a height one prime.
-* `IsDedekindDomain.FiniteAdeleRing.image_proj_integralAdeles`: the integral finite adeles project
-  onto the local integers.
-* `IsDedekindDomain.FiniteAdeleRing.isClosedEmbedding_single` and
-  `IsDedekindDomain.FiniteAdeleRing.range_single`: `single K v` is a closed embedding whose range
-  is the set of finite adeles vanishing away from `v`;
-  `IsDedekindDomain.FiniteAdeleRing.isClosedEmbedding_ofAdicCompletion` is the multiplicative
-  counterpart.
-* `IsDedekindDomain.FiniteAdeleRing.sum_single_apply`: a finite sum of finite adeles supported at
-  the places of `S` has the prescribed components at `S` and `0` elsewhere.
-* `IsDedekindDomain.FiniteAdeleRing.tendsto_ofAdicCompletion_cofinite`: local integers placed at
-  single places tend to `1` in the finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.single_mem_integralAdeles_iff`: a finite adele supported at
-  `v` is integral exactly when its `v`-component is.
-  `IsDedekindDomain.FiniteAdeleRing.single_mem_integralAdeles` states the forward direction as
-  membership in the integral finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.exists_isUnit_of_forall_mul_mem_integralAdeles_iff`: a
-  finite adele `c` with `c z ∈ Ô ↔ z ∈ Ô` for every finite adele `z` is a unit of the integral
-  finite adeles; `IsDedekindDomain.FiniteAdeleRing.isUnit_of_forall_mul_mem_integralAdeles_iff`
-  states that it is a unit of the finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.isOpenQuotientMap_proj`: the projection is an open
+  quotient map.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.proj_surjective`: the projection is surjective, so the
+  finite adele ring is nontrivial when $`R` has a height one prime.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.image_proj_integralAdeles`: the integral finite adeles
+  project onto the local integers.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.isClosedEmbedding_single` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.range_single`:
+  {forward}`IsDedekindDomain.FiniteAdeleRing.single` $`K` $`v` is a closed embedding whose range is
+  the set of finite adeles vanishing away from $`v`;
+  {forward}`IsDedekindDomain.FiniteAdeleRing.isClosedEmbedding_ofAdicCompletion` is the
+  multiplicative counterpart.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.sum_single_apply`: a finite sum of finite adeles
+  supported at the places of $`S` has the prescribed components at $`S` and $`0` elsewhere.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.tendsto_ofAdicCompletion_cofinite`: local integers
+  placed at single places tend to $`1` in the finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.single_mem_integralAdeles_iff`: a finite adele
+  supported at $`v` is integral exactly when its $`v`-component is.
+  {forward}`IsDedekindDomain.FiniteAdeleRing.single_mem_integralAdeles` states the forward direction
+  as membership in the integral finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_isUnit_of_forall_mul_mem_integralAdeles_iff`: a
+  finite adele $`c` with $`c z \in \hat{O} \iff z \in \hat{O}` for every finite adele $`z` is a unit
+  of the integral finite adeles;
+  {forward}`IsDedekindDomain.FiniteAdeleRing.isUnit_of_forall_mul_mem_integralAdeles_iff` states
+  that it is a unit of the finite adeles.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
-* A. Weil, *Basic Number Theory*, Chapter IV, §1.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
+* A. Weil, _Basic Number Theory_, Chapter IV, §1.
 -/
 
 public section
@@ -85,8 +97,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
 /-! ### The projection onto one completion -/
 
 variable (K) in
-/-- The projection of the finite adele ring onto the completion `v.adicCompletion K` at a finite
-place `v`, as a continuous `K`-algebra homomorphism. -/
+/-- The projection of the finite adele ring onto the completion {lean}`v.adicCompletion K` at a
+finite place {lean}`v`, as a continuous {lean}`K`-algebra homomorphism. -/
 def proj (v : HeightOneSpectrum R) : FiniteAdeleRing R K →A[K] v.adicCompletion K where
   toFun a := a v
   map_one' := (rfl)
@@ -98,13 +110,13 @@ def proj (v : HeightOneSpectrum R) : FiniteAdeleRing R K →A[K] v.adicCompletio
   cont := RestrictedProduct.continuous_eval (R := fun w : HeightOneSpectrum R ↦ w.adicCompletion K)
     (A := fun w ↦ w.adicCompletionIntegers K) v
 
-/-- The projection onto the completion at `v` reads off the `v`-component. -/
+/-- The projection onto the completion at {lean}`v` reads off the {lean}`v`-component. -/
 @[simp]
 theorem proj_apply (v : HeightOneSpectrum R) (a : FiniteAdeleRing R K) : proj K v a = a v :=
   (rfl)
 
-/-- The component at a finite place `v` of the diagonal image of `x ∈ K` in the finite adeles is
-the image of `x` in the completion at `v`. -/
+/-- The component at a finite place {lean}`v` of the diagonal image of $`x \in K` in the finite
+adeles is the image of {lean}`x` in the completion at {lean}`v`. -/
 theorem algebraMap_apply_eq_algebraMap (x : K) (v : HeightOneSpectrum R) :
     algebraMap K (FiniteAdeleRing R K) x v = algebraMap K (v.adicCompletion K) x :=
   (proj K v).commutes x
@@ -178,8 +190,9 @@ theorem integralAdeles_ext {a b : integralAdeles R K}
 /-! ### Finite adeles supported at one place -/
 
 variable (K) in
-/-- The finite adele supported at the single place `v`: its `v`-component is `x` and all its
-other components are `0`. It is a continuous `K`-linear map `v.adicCompletion K → 𝔸ᶠ[R, K]`. -/
+/-- The finite adele supported at the single place {lean}`v`: its {lean}`v`-component is $`x` and
+all its other components are $`0`. It is a continuous {lean}`K`-linear map
+{lean}`v.adicCompletion K → 𝔸ᶠ[R, K]`. -/
 noncomputable def single (v : HeightOneSpectrum R) :
     v.adicCompletion K →L[K] FiniteAdeleRing R K :=
   letI := Classical.decEq (HeightOneSpectrum R)
@@ -191,21 +204,22 @@ noncomputable def single (v : HeightOneSpectrum R) :
         (Algebra.smul_def (A := FiniteAdeleRing R K) c _).symm
     cont := TauCeti.continuous_restrictedProduct_single _ v }
 
-/-- The finite adele supported at `v` has `v`-component `x`. -/
+/-- The finite adele supported at {lean}`v` has {lean}`v`-component {lean}`x`. -/
 @[simp]
 theorem single_apply_self (v : HeightOneSpectrum R) (x : v.adicCompletion K) :
     single K v x v = x := by
   classical
   exact RestrictedProduct.single_eq_same _ v x
 
-/-- The finite adele supported at `v` vanishes at every other place. -/
+/-- The finite adele supported at {lean}`v` vanishes at every other place. -/
 @[simp]
 theorem single_apply_of_ne {v w : HeightOneSpectrum R} (h : w ≠ v) (x : v.adicCompletion K) :
     single K v x w = 0 := by
   classical
   exact RestrictedProduct.single_eq_of_ne _ x h
 
-/-- A finite adele is supported at `v` exactly when it is `single K v` of its `v`-component. -/
+/-- A finite adele is supported at {lean}`v` exactly when it is {lean}`single K v` of its
+{lean}`v`-component. -/
 theorem eq_single_iff (v : HeightOneSpectrum R) (a : FiniteAdeleRing R K) :
     a = single K v (a v) ↔ ∀ w ≠ v, a w = 0 := by
   refine ⟨fun h w hw ↦ by rw [h, single_apply_of_ne hw], fun h ↦ FiniteAdeleRing.ext K fun w ↦ ?_⟩
@@ -213,8 +227,8 @@ theorem eq_single_iff (v : HeightOneSpectrum R) (a : FiniteAdeleRing R K) :
   · rw [single_apply_self]
   · rw [single_apply_of_ne hw, h w hw]
 
-/-- The range of `single K v` is the set of finite adeles vanishing at every place other than
-`v`. -/
+/-- The range of {lean}`single K v` is the set of finite adeles vanishing at every place other than
+{lean}`v`. -/
 theorem range_single (v : HeightOneSpectrum R) :
     Set.range (single K v) = {a : FiniteAdeleRing R K | ∀ w ≠ v, a w = 0} := by
   ext a
@@ -222,28 +236,28 @@ theorem range_single (v : HeightOneSpectrum R) :
   rintro ⟨x, rfl⟩ w hw
   exact single_apply_of_ne hw x
 
-/-- The projection onto the completion at `v` is a left inverse of `single K v`. -/
+/-- The projection onto the completion at {lean}`v` is a left inverse of {lean}`single K v`. -/
 theorem leftInverse_proj_single (v : HeightOneSpectrum R) :
     Function.LeftInverse (proj K v) (single K v) :=
   single_apply_self v
 
-/-- Multiplying a finite adele supported at `v` by any finite adele `a` multiplies its
-`v`-component by `a v`: `single K v` is linear over `𝔸ᶠ[R, K]` acting on the completion through
-the projection. -/
+/-- Multiplying a finite adele supported at {lean}`v` by any finite adele {lean}`a` multiplies its
+{lean}`v`-component by {lean}`a v`: {lean}`single K v` is linear over $`\mathbb{A}^f[R, K]` acting
+on the completion through the projection. -/
 @[simp]
 theorem mul_single (v : HeightOneSpectrum R) (x : v.adicCompletion K) (a : FiniteAdeleRing R K) :
     single K v (a v * x) = a * single K v x := by
   classical
   exact RestrictedProduct.mul_single _ v x a
 
-/-- The right-handed form of `mul_single`. -/
+/-- The right-handed form of {name}`mul_single`. -/
 @[simp]
 theorem single_mul (v : HeightOneSpectrum R) (x : v.adicCompletion K) (a : FiniteAdeleRing R K) :
     single K v (x * a v) = single K v x * a := by
   rw [mul_comm x, mul_single, mul_comm]
 
-/-- A finite sum of finite adeles supported at single places: the sum over `u ∈ S` of the finite
-adeles supported at `u` with component `x u` has the component `x w` at `w ∈ S` and `0`
+/-- A finite sum of finite adeles supported at single places: the sum over $`u \in S` of the finite
+adeles supported at $`u` with component $`x(u)` has the component {lean}`x w` at $`w \in S` and $`0`
 elsewhere. -/
 @[simp]
 theorem sum_single_apply [DecidableEq (HeightOneSpectrum R)]
@@ -257,7 +271,8 @@ theorem sum_single_apply [DecidableEq (HeightOneSpectrum R)]
       single_apply_self]
   · exact Finset.sum_eq_zero fun u hu ↦ single_apply_of_ne (ne_of_mem_of_not_mem hu hw).symm _
 
-/-- `single K v` is a closed embedding of the completion at `v` into the finite adele ring. -/
+/-- {lean}`single K v` is a closed embedding of the completion at {lean}`v` into the finite adele
+ring. -/
 theorem isClosedEmbedding_single (v : HeightOneSpectrum R) :
     IsClosedEmbedding (single K v) := by
   classical
@@ -265,8 +280,9 @@ theorem isClosedEmbedding_single (v : HeightOneSpectrum R) :
     (fun w : HeightOneSpectrum R ↦ w.adicCompletionIntegers K) v
 
 variable (K) in
-/-- The finite adele `ofAdicCompletion K v x`, which is `x` at `v` and `1` at every other place,
-gives a closed embedding of the completion at `v` into the finite adele ring. -/
+/-- The finite adele $`\operatorname{ofAdicCompletion}(K, v, x)`, which is $`x` at {lean}`v` and
+$`1` at every other place, gives a closed embedding of the completion at {lean}`v` into the finite
+adele ring. -/
 theorem isClosedEmbedding_ofAdicCompletion (v : HeightOneSpectrum R) :
     IsClosedEmbedding (ofAdicCompletion K v) := by
   classical
@@ -274,7 +290,7 @@ theorem isClosedEmbedding_ofAdicCompletion (v : HeightOneSpectrum R) :
     (fun w : HeightOneSpectrum R ↦ w.adicCompletionIntegers K) v
 
 variable (K) in
-/-- The finite adele `ofAdicCompletion K v x` has `v`-component `x`. -/
+/-- The finite adele {lean}`ofAdicCompletion K v x` has {lean}`v`-component {lean}`x`. -/
 @[simp]
 theorem ofAdicCompletion_apply_self (v : HeightOneSpectrum R) (x : v.adicCompletion K) :
     ofAdicCompletion K v x v = x := by
@@ -283,7 +299,7 @@ theorem ofAdicCompletion_apply_self (v : HeightOneSpectrum R) (x : v.adicComplet
   exact (ofAdicCompletion_apply_coe K v x v).trans (Pi.mulSingle_eq_same v x)
 
 variable (K) in
-/-- The finite adele `ofAdicCompletion K v x` is `1` at every place other than `v`. -/
+/-- The finite adele {lean}`ofAdicCompletion K v x` is $`1` at every place other than {lean}`v`. -/
 @[simp]
 theorem ofAdicCompletion_apply_of_ne {v w : HeightOneSpectrum R} (h : w ≠ v)
     (x : v.adicCompletion K) : ofAdicCompletion K v x w = 1 := by
@@ -291,8 +307,9 @@ theorem ofAdicCompletion_apply_of_ne {v w : HeightOneSpectrum R} (h : w ≠ v)
   -- Mathlib's `ofAdicCompletion_apply_coe` reads the coordinate through `Subtype.val`
   exact (ofAdicCompletion_apply_coe K v x w).trans (Pi.mulSingle_eq_of_ne h x)
 
-/-- For local integers `x v ∈ 𝒪_v`, the finite adeles `ofAdicCompletion K v (x v)`, equal to `x v`
-at `v` and to `1` at every other place, tend to `1` as `v` leaves every finite set of places. -/
+/-- For local integers $`x v \in \mathcal{O}_v`, the finite adeles
+$`\operatorname{ofAdicCompletion}(K, v, x(v))`, equal to $`x(v)` at $`v` and to $`1` at every other
+place, tend to $`1` as $`v` leaves every finite set of places. -/
 theorem tendsto_ofAdicCompletion_cofinite {x : ∀ v : HeightOneSpectrum R, v.adicCompletion K}
     (hx : ∀ v, x v ∈ v.adicCompletionIntegers K) :
     Filter.Tendsto (fun v ↦ ofAdicCompletion K v (x v)) Filter.cofinite (𝓝 1) := by
@@ -301,8 +318,8 @@ theorem tendsto_ofAdicCompletion_cofinite {x : ∀ v : HeightOneSpectrum R, v.ad
   exact TauCeti.tendsto_restrictedProduct_mulSingle_cofinite
     (fun w : HeightOneSpectrum R ↦ w.adicCompletionIntegers K) hx
 
-/-- A finite adele supported at `v` is integral exactly when its `v`-component lies in the local
-integers. -/
+/-- A finite adele supported at {lean}`v` is integral exactly when its {lean}`v`-component lies in
+the local integers. -/
 @[simp]
 theorem single_mem_integralAdeles_iff (v : HeightOneSpectrum R) {x : v.adicCompletion K} :
     (∀ w, single K v x w ∈ w.adicCompletionIntegers K) ↔
@@ -313,35 +330,35 @@ theorem single_mem_integralAdeles_iff (v : HeightOneSpectrum R) {x : v.adicCompl
   · rw [single_apply_of_ne hw]
     exact zero_mem _
 
-/-- A finite adele supported at `v` whose `v`-component lies in the local integers is an integral
-finite adele. -/
+/-- A finite adele supported at {lean}`v` whose {lean}`v`-component lies in the local integers is an
+integral finite adele. -/
 theorem single_mem_integralAdeles (v : HeightOneSpectrum R) {x : v.adicCompletion K}
     (hx : x ∈ v.adicCompletionIntegers K) : single K v x ∈ integralAdeles R K :=
   mem_integralAdeles.2 ((single_mem_integralAdeles_iff v).2 hx)
 
 /-! ### Topological properties of the projection -/
 
-/-- The projection onto the completion at `v` is surjective. -/
+/-- The projection onto the completion at {lean}`v` is surjective. -/
 theorem proj_surjective (v : HeightOneSpectrum R) :
     Function.Surjective (proj K v : FiniteAdeleRing R K → v.adicCompletion K) :=
   (leftInverse_proj_single v).surjective
 
-/-- The finite adele ring is nontrivial as soon as `R` has a height one prime. -/
+/-- The finite adele ring is nontrivial as soon as {lean}`R` has a height one prime. -/
 instance [Nonempty (HeightOneSpectrum R)] : Nontrivial (FiniteAdeleRing R K) :=
   (proj_surjective (K := K) (Classical.arbitrary (HeightOneSpectrum R))).nontrivial
 
-/-- The projection onto the completion at `v` is an open map. -/
+/-- The projection onto the completion at {lean}`v` is an open map. -/
 theorem isOpenMap_proj (v : HeightOneSpectrum R) :
     IsOpenMap (proj K v : FiniteAdeleRing R K → v.adicCompletion K) :=
   TauCeti.isOpenMap_restrictedProduct_eval (R := fun w : HeightOneSpectrum R ↦ w.adicCompletion K)
     (A := fun w ↦ w.adicCompletionIntegers K) v
 
-/-- The projection onto the completion at `v` is an open quotient map. -/
+/-- The projection onto the completion at {lean}`v` is an open quotient map. -/
 theorem isOpenQuotientMap_proj (v : HeightOneSpectrum R) :
     IsOpenQuotientMap (proj K v : FiniteAdeleRing R K → v.adicCompletion K) :=
   ⟨proj_surjective v, map_continuous _, isOpenMap_proj v⟩
 
-/-- The integral finite adeles project onto the local integers at `v`. -/
+/-- The integral finite adeles project onto the local integers at {lean}`v`. -/
 theorem image_proj_integralAdeles (v : HeightOneSpectrum R) :
     proj K v '' (integralAdeles R K : Set (FiniteAdeleRing R K)) = v.adicCompletionIntegers K := by
   ext x
@@ -360,7 +377,7 @@ variable {ι : Type*}
 noncomputable def projectPlaces (S : Set (HeightOneSpectrum R)) (x : ι → FiniteAdeleRing R K) :
     ι → FiniteAdeleRing R K := fun i ↦ indicatorOne S * x i
 
-/-- Projection onto `S` is multiplication by the indicator of `S`. -/
+/-- Projection onto {lean}`S` is multiplication by the indicator of {lean}`S`. -/
 theorem projectPlaces_eq_smul (S : Set (HeightOneSpectrum R)) (x : ι → FiniteAdeleRing R K) :
     projectPlaces S x = indicatorOne (K := K) S • x := (rfl)
 
@@ -426,19 +443,20 @@ theorem projectPlaces_empty (x : ι → FiniteAdeleRing R K) : projectPlaces ∅
   ext i v
   simp
 
-/-- Projecting onto `T` and then onto `S` is projecting onto `S ∩ T`. -/
+/-- Projecting onto {lean}`T` and then onto {lean}`S` is projecting onto $`S \cap T`. -/
 @[simp]
 theorem projectPlaces_projectPlaces_eq_inter (S T : Set (HeightOneSpectrum R))
     (x : ι → FiniteAdeleRing R K) :
     projectPlaces S (projectPlaces T x) = projectPlaces (S ∩ T) x := by
   simp only [projectPlaces_eq_smul, smul_smul, indicatorOne_mul_indicatorOne]
 
-/-- Projecting onto `T` and then onto a superset `S` of `T` is projecting onto `T`. -/
+/-- Projecting onto {lean}`T` and then onto a superset {lean}`S` of {lean}`T` is projecting onto
+{lean}`T`. -/
 theorem projectPlaces_projectPlaces_of_subset {S T : Set (HeightOneSpectrum R)} (h : T ⊆ S)
     (x : ι → FiniteAdeleRing R K) : projectPlaces S (projectPlaces T x) = projectPlaces T x := by
   rw [projectPlaces_projectPlaces_eq_inter, Set.inter_eq_right.2 h]
 
-/-- Projecting onto `T` and then onto a set `S` disjoint from `T` gives `0`. -/
+/-- Projecting onto {lean}`T` and then onto a set {lean}`S` disjoint from {lean}`T` gives $`0`. -/
 theorem projectPlaces_projectPlaces_of_disjoint {S T : Set (HeightOneSpectrum R)}
     (h : Disjoint S T) (x : ι → FiniteAdeleRing R K) : projectPlaces S (projectPlaces T x) = 0 := by
   rw [projectPlaces_projectPlaces_eq_inter, h.inter_eq, projectPlaces_empty]
@@ -454,8 +472,10 @@ theorem projectPlaces_smul (S : Set (HeightOneSpectrum R)) (t : (FiniteAdeleRing
 
 end ProjectPlaces
 
-/-- **A finite adele that preserves `Ô` under multiplication is an integral unit**: if `c z ∈ Ô`
-exactly when `z ∈ Ô`, then `c` is integral and a unit of the integral finite adeles. -/
+/-- *A finite adele that preserves {forward_lean}`Ô` under multiplication is an integral unit*: if
+$`c z \in \hat{O}` exactly when $`z \in \hat{O}`, then {lean}`c` is integral and a unit of the
+integral finite adeles.
+-/
 theorem exists_isUnit_of_forall_mul_mem_integralAdeles_iff {c : FiniteAdeleRing R K}
     (h : ∀ z, c * z ∈ integralAdeles R K ↔ z ∈ integralAdeles R K) :
     ∃ hc : c ∈ integralAdeles R K, IsUnit (⟨c, hc⟩ : integralAdeles R K) := by
@@ -480,8 +500,8 @@ theorem exists_isUnit_of_forall_mul_mem_integralAdeles_iff {c : FiniteAdeleRing 
     have hmem := (single_mem_integralAdeles_iff v).1 (mem_integralAdeles.1 hz)
     exact hv (.of_mul_eq_one ⟨_, hmem⟩ (Subtype.ext (by simp [mul_inv_cancel₀ h0])))
 
-/-- **A finite adele that preserves `Ô` under multiplication is a unit**: if `c z ∈ Ô` exactly
-when `z ∈ Ô`, then `c` is a unit of the finite adeles. -/
+/-- *A finite adele that preserves {forward_lean}`Ô` under multiplication is a unit*: if
+$`c z \in \hat{O}` exactly when $`z \in \hat{O}`, then {lean}`c` is a unit of the finite adeles. -/
 theorem isUnit_of_forall_mul_mem_integralAdeles_iff {c : FiniteAdeleRing R K}
     (h : ∀ z, c * z ∈ integralAdeles R K ↔ z ∈ integralAdeles R K) : IsUnit c :=
   have ⟨_, hu⟩ := exists_isUnit_of_forall_mul_mem_integralAdeles_iff h

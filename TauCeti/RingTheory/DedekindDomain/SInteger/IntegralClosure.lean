@@ -11,53 +11,60 @@ public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import TauCeti.RingTheory.DedekindDomain.IntegralClosure
 public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `S`-integers in an extension of Dedekind domains
+# $`S`-integers in an extension of Dedekind domains
 
-Let `R ⊆ B` be Dedekind domains with `B` integral over `R`, with fraction fields `K ⊆ L`, and let
-`S` be an arbitrary set of height-one primes of `R`. Write `T = primesAbove R B S` for the full
-set of primes of `B` lying over `S`. This file shows that the ring of `T`-integers of `L` is the
-integral closure of the ring of `S`-integers of `K`:
+Let $`R \subseteq B` be Dedekind domains with $`B` integral over $`R`, with fraction fields
+$`K \subseteq L`, and let $`S` be an arbitrary set of height-one primes of $`R`. Write
+$`T = \operatorname{primesAbove}(R, B, S)` for the full set of primes of $`B` lying over $`S`. This
+file shows that the ring of $`T`-integers of $`L` is the integral closure of the ring of
+$`S`-integers of $`K`:
 
-`𝒪_{L,T} = integral closure of 𝒪_{K,S} in L`.
+$`\mathcal{O}_{L,T}` = integral closure of $`\mathcal{O}_{K,S}` in $`L`.
 
-So the `S`-integers of an extension are obtained by inverting exactly the primes above `S`, and no
-others. In fact `𝒪_{L,T}` is spanned over `𝒪_{K,S}` by `B`, so when `B` is a finite `R`-module (for
-instance when `L / K` is finite and separable), `𝒪_{L,T}` is a finite projective `𝒪_{K,S}`-module,
-of rank `[L : K]`. This is the finite projective algebra along which
-`S`-integer rings are compared under a field extension, for instance by transfer maps.
+So the $`S`-integers of an extension are obtained by inverting exactly the primes above $`S`, and no
+others. In fact $`\mathcal{O}_{L,T}` is spanned over $`\mathcal{O}_{K,S}` by $`B`, so when $`B` is a
+finite $`R`-module (for instance when $`L / K` is finite and separable), $`\mathcal{O}_{L,T}` is a
+finite projective $`\mathcal{O}_{K,S}`-module, of rank $`[L : K]`. This is the finite projective
+algebra along which $`S`-integer rings are compared under a field extension, for instance by
+transfer maps.
 
-Every element of `𝒪_{K,S}` is `w`-integral at each prime `w` of `B` outside `T`, since the
-valuation at `w` is a positive power of the valuation at the prime of `R` below it. This gives
-the algebra map `𝒪_{K,S} → 𝒪_{L,T}`, and integral elements lie in `𝒪_{L,T}` because that ring
-is integrally closed. Conversely, the contraction to `R` of the denominator ideal in `B` of an
-element of `𝒪_{L,T}` extends to the unit ideal of `𝒪_{K,S}`: a prime of `R` outside `S`
-containing it would, by going up, lie under a prime of `B` outside `T` containing the denominator
-ideal. Writing `1` through that ideal exhibits the element as an `𝒪_{K,S}`-combination of
-elements of `B`, so `𝒪_{L,T}` is spanned over `𝒪_{K,S}` by `B`.
+Every element of $`\mathcal{O}_{K,S}` is $`w`-integral at each prime $`w` of $`B` outside $`T`,
+since the valuation at $`w` is a positive power of the valuation at the prime of $`R` below it. This
+gives the algebra map $`\mathcal{O}_{K,S} \to \mathcal{O}_{L,T}`, and integral elements lie in
+$`\mathcal{O}_{L,T}` because that ring is integrally closed. Conversely, the contraction to $`R` of
+the denominator ideal in $`B` of an element of $`\mathcal{O}_{L,T}` extends to the unit ideal of
+$`\mathcal{O}_{K,S}`: a prime of $`R` outside $`S` containing it would, by going up, lie under a
+prime of $`B` outside $`T` containing the denominator ideal. Writing $`1` through that ideal
+exhibits the element as an $`\mathcal{O}_{K,S}`-combination of elements of $`B`, so
+$`\mathcal{O}_{L,T}` is spanned over $`\mathcal{O}_{K,S}` by $`B`.
 
 ## Main definitions
 
-* `IsDedekindDomain.integerAlgebraIntegerPrimesAbove`: the algebra structure of `𝒪_{L,T}` over
-  `𝒪_{K,S}`, given by the inclusion `K → L`.
+* {forward}`IsDedekindDomain.integerAlgebraIntegerPrimesAbove`: the algebra structure of
+  $`\mathcal{O}_{L,T}` over $`\mathcal{O}_{K,S}`, given by the inclusion $`K \to L`.
 
 ## Main results
 
-* `IsDedekindDomain.mem_span_of_mem_integer_primesAbove`: every `T`-integer of `L` lies in the
-  `𝒪_{K,S}`-span of the image of `B`.
-* `IsDedekindDomain.mem_integer_primesAbove_iff`: an element of `L` is a `T`-integer exactly when
-  it is integral over `𝒪_{K,S}`.
-* `IsDedekindDomain.isIntegralClosure_integer_primesAbove`: `𝒪_{L,T}` is an integral closure of
-  `𝒪_{K,S}` in `L`.
-* `IsDedekindDomain.finrank_integer_primesAbove`: the rank of `𝒪_{L,T}` over `𝒪_{K,S}` is
-  `[L : K]`.
-* The instances `Module.Finite` of `𝒪_{L,T}` over `𝒪_{K,S}`, for `B` finite over `R` and for
-  `L / K` finite and separable, and `Module.Projective`, whenever `𝒪_{L,T}` is finite.
+* {forward}`IsDedekindDomain.mem_span_of_mem_integer_primesAbove`: every $`T`-integer of $`L` lies
+  in the $`\mathcal{O}_{K,S}`-span of the image of $`B`.
+* {forward}`IsDedekindDomain.mem_integer_primesAbove_iff`: an element of $`L` is a $`T`-integer
+  exactly when it is integral over $`\mathcal{O}_{K,S}`.
+* {forward}`IsDedekindDomain.isIntegralClosure_integer_primesAbove`: $`\mathcal{O}_{L,T}` is an
+  integral closure of $`\mathcal{O}_{K,S}` in $`L`.
+* {forward}`IsDedekindDomain.finrank_integer_primesAbove`: the rank of $`\mathcal{O}_{L,T}` over
+  $`\mathcal{O}_{K,S}` is $`[L : K]`.
+* The instances {name}`Module.Finite` of $`\mathcal{O}_{L,T}` over $`\mathcal{O}_{K,S}`, for $`B`
+  finite over $`R` and for $`L / K` finite and separable, and {name}`Module.Projective`, whenever
+  $`\mathcal{O}_{L,T}` is finite.
 
 ## References
 
-* Charles A. Weibel, *The K-book*, Chapter I, Section 3, p. 21, and Chapter V, 6.6.3, p. 410.
+* Charles A. Weibel, _The K-book_, Chapter I, Section 3, p. 21, and Chapter V, 6.6.3, p. 410.
 -/
 
 public section
@@ -71,8 +78,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
   [Algebra.IsIntegral R B] (L : Type*) [Field L] [Algebra B L] [IsFractionRing B L] [Algebra K L]
   [Algebra R L] [IsScalarTower R K L] [IsScalarTower R B L] (S : Set (HeightOneSpectrum R))
 
-/-- The image in `L` of an `S`-integer of `K` is an integer at every prime of `B` not lying over
-`S`: the valuation at such a prime is a positive power of the valuation at the prime below it. -/
+/-- The image in {lean}`L` of an {lean}`S`-integer of {lean}`K` is an integer at every prime of
+{lean}`B` not lying over {lean}`S`: the valuation at such a prime is a positive power of the
+valuation at the prime below it. -/
 theorem algebraMap_mem_integer_primesAbove (x : S.integer K) :
     algebraMap K L x ∈ (primesAbove R B S).integer L := by
   have : Module.IsTorsionFree R L := .trans_faithfulSMul R K L
@@ -82,30 +90,33 @@ theorem algebraMap_mem_integer_primesAbove (x : S.integer K) :
   exact pow_le_one₀ zero_le
     (S.integer_valuation_le_one K x (mt (mem_primesAbove_iff R B S w).mpr hw))
 
-/-- The ring of `T`-integers of `L`, for `T` the primes of `B` above `S`, as an algebra over the
-ring of `S`-integers of `K`, through the inclusion `K → L`. -/
+/-- The ring of $`T`-integers of {lean}`L`, for $`T` the primes of {lean}`B` above {lean}`S`, as an
+algebra over the ring of {lean}`S`-integers of {lean}`K`, through the inclusion $`K \to L`. -/
 noncomputable instance integerAlgebraIntegerPrimesAbove :
     Algebra (S.integer K) ((primesAbove R B S).integer L) :=
   ((algebraMap (S.integer K) L).codRestrict _
     (algebraMap_mem_integer_primesAbove L S)).toAlgebra
 
-/-- The algebra map from the `S`-integers of `K` to the `T`-integers of `L` is the inclusion
-`K → L`. -/
+/-- The algebra map from the {lean}`S`-integers of {lean}`K` to the $`T`-integers of {lean}`L` is
+the inclusion $`K \to L`. -/
 @[simp] theorem coe_algebraMap_integer_primesAbove (x : S.integer K) :
     (algebraMap (S.integer K) ((primesAbove R B S).integer L) x : L) = algebraMap K L x :=
   (rfl)
 
-/-- The inclusions `𝒪_{K,S} → 𝒪_{L,T} → L` compose to the inclusion `𝒪_{K,S} → K → L`. -/
+/-- The inclusions $`\mathcal{O}_{K,S} \to \mathcal{O}_{L,T} \to L` compose to the inclusion
+$`\mathcal{O}_{K,S} \to K \to L`. -/
 instance : IsScalarTower (S.integer K) ((primesAbove R B S).integer L) L :=
   .of_algebraMap_eq fun _ ↦ (rfl)
 
-/-- The inclusions `R → 𝒪_{K,S} → 𝒪_{L,T}` compose to the inclusion `R → 𝒪_{L,T}`. -/
+/-- The inclusions $`R \to \mathcal{O}_{K,S} \to \mathcal{O}_{L,T}` compose to the inclusion
+$`R \to \mathcal{O}_{L,T}`. -/
 instance : IsScalarTower R (S.integer K) ((primesAbove R B S).integer L) :=
   .of_algebraMap_eq fun r ↦ Subtype.ext (IsScalarTower.algebraMap_apply R K L r)
 
-/-- A `T`-integer of `L` is an `𝒪_{K,S}`-combination of elements of `B`. The contraction to `R` of
-its denominator ideal in `B` extends to the unit ideal of `𝒪_{K,S}`, so `1` is a combination of
-elements `c` of `𝒪_{K,S}` with `c • x` in the image of `B`. -/
+/-- A $`T`-integer of {lean}`L` is an $`\mathcal{O}_{K,S}`-combination of elements of {lean}`B`. The
+contraction to {lean}`R` of its denominator ideal in {lean}`B` extends to the unit ideal of
+$`\mathcal{O}_{K,S}`, so $`1` is a combination of elements $`c` of $`\mathcal{O}_{K,S}` with
+$`c \cdot x` in the image of {lean}`B`. -/
 theorem mem_span_of_mem_integer_primesAbove {x : L}
     (hx : x ∈ (primesAbove R B S).integer L) :
     x ∈ Submodule.span (S.integer K) (Set.range (algebraMap B L)) := by
@@ -138,9 +149,9 @@ theorem mem_span_of_mem_integer_primesAbove {x : L}
     rwa [mem_primesAbove_iff, show under R w = v from HeightOneSpectrum.ext hQP]
   exact denIdeal_not_le L ((Set.mem_integer_iff L _).mp hx w hw) hIQ
 
-/-- **The `T`-integers of `L` are the integral closure of the `S`-integers of `K`**, for `T` the
-primes of `B` above `S`: an element of `L` is a `T`-integer exactly when it is integral over
-`𝒪_{K,S}`. -/
+/-- *The $`T`-integers of {lean}`L` are the integral closure of the {lean}`S`-integers of
+{lean}`K`*, for $`T` the primes of {lean}`B` above {lean}`S`: an element of {lean}`L` is a
+$`T`-integer exactly when it is integral over $`\mathcal{O}_{K,S}`. -/
 theorem mem_integer_primesAbove_iff {x : L} :
     x ∈ (primesAbove R B S).integer L ↔ IsIntegral (S.integer K) x := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
@@ -155,20 +166,23 @@ theorem mem_integer_primesAbove_iff {x : L} :
     (hx.tower_top (A := (primesAbove R B S).integer L))
   exact y.property
 
-/-- The `T`-integers of `L` are an integral closure of the `S`-integers of `K` in `L`. -/
+/-- The $`T`-integers of {lean}`L` are an integral closure of the {lean}`S`-integers of {lean}`K` in
+{lean}`L`. -/
 instance isIntegralClosure_integer_primesAbove :
     IsIntegralClosure ((primesAbove R B S).integer L) (S.integer K) L where
   algebraMap_injective := Subtype.val_injective
   isIntegral_iff {x} := (mem_integer_primesAbove_iff L S).symm.trans ⟨fun hx ↦ ⟨⟨x, hx⟩, rfl⟩,
     by rintro ⟨y, rfl⟩; exact y.property⟩
 
-/-- The rank of the `T`-integers of `L` over the `S`-integers of `K` is the degree `[L : K]`. -/
+/-- The rank of the $`T`-integers of {lean}`L` over the {lean}`S`-integers of {lean}`K` is the
+degree $`[L : K]`. -/
 theorem finrank_integer_primesAbove :
     Module.finrank (S.integer K) ((primesAbove R B S).integer L) = Module.finrank K L :=
   (IsFractionRing.finrank_eq (S.integer K) K ((primesAbove R B S).integer L) L).symm
 
-/-- When `B` is a finite `R`-module, the `T`-integers of `L` are a finite module over the
-`S`-integers of `K`: they are spanned by the images of generators of `B` over `R`. -/
+/-- When {lean}`B` is a finite {lean}`R`-module, the $`T`-integers of {lean}`L` are a finite module
+over the {lean}`S`-integers of {lean}`K`: they are spanned by the images of generators of {lean}`B`
+over {lean}`R`. -/
 instance [Module.Finite R B] : Module.Finite (S.integer K) ((primesAbove R B S).integer L) := by
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R) (M := B)
   let f := (IsScalarTower.toAlgHom R B L).toLinearMap
@@ -186,14 +200,14 @@ instance [Module.Finite R B] : Module.Finite (S.integer K) ((primesAbove R B S).
     ((LinearMap.injective_codRestrict_iff _).mpr
       (IsIntegralClosure.algebraMap_injective _ (S.integer K) L))
 
-/-- For a finite separable extension `L / K`, the `T`-integers of `L` are a finite module over the
-`S`-integers of `K`. -/
+/-- For a finite separable extension $`L / K`, the $`T`-integers of {lean}`L` are a finite module
+over the {lean}`S`-integers of {lean}`K`. -/
 instance [FiniteDimensional K L] [Algebra.IsSeparable K L] :
     Module.Finite (S.integer K) ((primesAbove R B S).integer L) :=
   IsIntegralClosure.finite (S.integer K) K L _
 
-/-- The `T`-integers of `L` are a projective module over the `S`-integers of `K` whenever they are
-a finite module. -/
+/-- The $`T`-integers of {lean}`L` are a projective module over the {lean}`S`-integers of {lean}`K`
+whenever they are a finite module. -/
 instance [Module.Finite (S.integer K) ((primesAbove R B S).integer L)] :
     Module.Projective (S.integer K) ((primesAbove R B S).integer L) :=
   have := TauCeti.IsIntegralClosure.flat (S.integer K) L ((primesAbove R B S).integer L)

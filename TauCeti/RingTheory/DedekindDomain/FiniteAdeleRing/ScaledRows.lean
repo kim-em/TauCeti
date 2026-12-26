@@ -9,17 +9,22 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Denominator
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.MulIndicator
 public import Mathlib.Data.Matrix.Mul
 
+set_option doc.verso true
+
 /-!
 # Away-from-level classes of row-scaled adelic lattices
 
-For a set of places `S`, take integral matrices, scale their rows, and set their components
-on `S` to zero. This is the part vanishing on `S` of any lattice obtained from the row-scaled
-lattice by a left matrix action that is the identity off `S`. In particular the away-from-level
+For a set of places $`S`, take integral matrices, scale their rows, and set their components
+on $`S` to zero. This is the part vanishing on $`S` of any lattice obtained from the row-scaled
+lattice by a left matrix action that is the identity off $`S`. In particular the away-from-level
 coset count in a two-edge theta lift does not require the matrix calculation at the level places.
-A common denominator for the row factors off `S` bounds the classes modulo integral matrices.
+A common denominator for the row factors off $`S` bounds the classes modulo integral matrices.
 
-The application is the away-lattice quotient in `New/UpperBound/Seesaw/NeighbourLattice.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+The application is the away-lattice quotient in
+[New/UpperBound/Seesaw/NeighbourLattice.lean][NeighbourLattice] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[NeighbourLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/NeighbourLattice.lean
 -/
 
 public noncomputable section
@@ -31,14 +36,14 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable {R K r c : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- Integral matrices (indexed by row-column pairs), with row factors `κ` and with their
-components on `S` set to zero. -/
+/-- Integral matrices (indexed by row-column pairs), with row factors {lean}`κ` and with their
+components on {lean}`S` set to zero. -/
 def awayRowLattice (S : Set (HeightOneSpectrum R)) (κ : r → 𝔸ᶠ[R, K]) (c : Type*) :
     AddSubgroup (r × c → 𝔸ᶠ[R, K]) :=
   (piIntegralAdeles R K (r × c)).map
     (AddMonoidHom.mulLeft (fun ij ↦ indicatorOne Sᶜ * κ ij.1))
 
-/-- Membership in the away lattice means being a row-scaled integral array, cut off `S`. -/
+/-- Membership in the away lattice means being a row-scaled integral array, cut off {lean}`S`. -/
 theorem mem_awayRowLattice_iff {S : Set (HeightOneSpectrum R)} {κ : r → 𝔸ᶠ[R, K]}
     {x : r × c → 𝔸ᶠ[R, K]} :
     x ∈ awayRowLattice S κ c ↔ ∃ z ∈ piIntegralAdeles R K (r × c),
@@ -46,9 +51,9 @@ theorem mem_awayRowLattice_iff {S : Set (HeightOneSpectrum R)} {κ : r → 𝔸�
   rw [awayRowLattice, AddSubgroup.mem_map]
   exact exists_congr fun z ↦ and_congr_right fun _ ↦ eq_comm.trans funext_iff
 
-/-- The away lattice of the row factors is exactly the part vanishing at `S` of the lattice
-obtained by left multiplication by `γ`, provided `γ` is the identity off `S`. No invertibility
-or integrality of `γ` on `S` is needed. -/
+/-- The away lattice of the row factors is exactly the part vanishing at {lean}`S` of the lattice
+obtained by left multiplication by {lean}`γ`, provided {lean}`γ` is the identity off {lean}`S`. No
+invertibility or integrality of {lean}`γ` on {lean}`S` is needed. -/
 theorem mem_awayRowLattice_iff_exists_mulVec [Fintype r] [DecidableEq r]
     {S : Set (HeightOneSpectrum R)} {κ : r → 𝔸ᶠ[R, K]} (γ : Matrix r r 𝔸ᶠ[R, K])
     (hγ : ∀ v ∉ S, γ.map (fun a ↦ a v) = 1) {x : r × c → 𝔸ᶠ[R, K]} :
@@ -84,8 +89,9 @@ theorem mem_awayRowLattice_iff_exists_mulVec [Fintype r] [DecidableEq r]
     · rw [hx i j, hmul _ v hv i]
       simp [Set.mem_compl hv]
 
-/-- Choose one away-lattice representative of each class modulo integral matrices. Their
-number divides the number of matrices over `Ô/(β)` if `β` clears each row factor off `S`. -/
+/-- Choose one away-lattice representative of each class modulo integral matrices. Their number
+divides the number of matrices over $`\hat{O}/(\beta)` if {lean}`β` clears each row factor off
+{lean}`S`. -/
 theorem exists_finset_awayRowLattice_representatives
     [Ring.HasFiniteQuotients R] [Finite r] [Finite c]
     (S : Set (HeightOneSpectrum R)) (κ : r → 𝔸ᶠ[R, K]) (β : integralAdeles R K)

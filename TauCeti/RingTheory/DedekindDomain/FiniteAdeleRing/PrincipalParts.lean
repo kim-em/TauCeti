@@ -8,57 +8,62 @@ module
 public import Mathlib.Algebra.DirectSum.Module
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal parts of finite adeles
 
-Let `R` be a Dedekind domain with fraction field `K`. At a height one prime `v` of `R`, the
-*principal part* of an element `x` of the completion `K_v` is its class in `K_v / 𝒪_v`, where
-`𝒪_v` is the ring of local integers. A finite adele `a = (a_v)_v` is integral at all but finitely
-many places, so all but finitely many of its principal parts vanish, and reading them off gives
-an `R`-linear map
+Let $`R` be a Dedekind domain with fraction field $`K`. At a height one prime $`v` of $`R`, the
+_principal part_ of an element $`x` of the completion $`K_v` is its class in $`K_v / \mathcal{O}_v`,
+where $`\mathcal{O}_v` is the ring of local integers. A finite adele $`a = (a_v)_v` is integral at
+all but finitely many places, so all but finitely many of its principal parts vanish, and reading
+them off gives an $`R`-linear map
 
-`principalParts : 𝔸ᶠ → ⨁_v K_v / 𝒪_v`
+$`\operatorname{principalParts} : \mathbb{A}^f \to \bigoplus_v K_v / \mathcal{O}_v`
 
-to the direct sum of the local quotients. Its kernel is the subalgebra `∏_v 𝒪_v` of integral
-finite adeles, and it is surjective, since a finite family of principal parts is realized by a
-sum of finite adeles supported at single places. This is the restricted-product condition read
+to the direct sum of the local quotients. Its kernel is the subalgebra $`\prod_v \mathcal{O}_v` of
+integral finite adeles, and it is surjective, since a finite family of principal parts is realized
+by a sum of finite adeles supported at single places. This is the restricted-product condition read
 modulo the integral finite adeles:
 
-`𝔸ᶠ / ∏_v 𝒪_v ≃ ⨁_v K_v / 𝒪_v`.
+$`\mathbb{A}^f / \prod_v \mathcal{O}_v \simeq \bigoplus_v K_v / \mathcal{O}_v`.
 
-Composed with the isomorphism `K / R ≃ 𝔸ᶠ / ∏_v 𝒪_v` given by strong approximation
-(`IsDedekindDomain.FiniteAdeleRing.quotientEquivQuotientIntegralAdeles`), it gives the
-decomposition of `K / R` into its local components
+Composed with the isomorphism $`K / R \simeq \mathbb{A}^f / \prod_v \mathcal{O}_v` given by strong
+approximation ({name}`IsDedekindDomain.FiniteAdeleRing.quotientEquivQuotientIntegralAdeles`), it
+gives the decomposition of $`K / R` into its local components
 
-`K / R ≃ ⨁_v K_v / 𝒪_v`,
+$`K / R \simeq \bigoplus_v K_v / \mathcal{O}_v`,
 
-which sends the class of `x ∈ K` to the family of its principal parts at the finite places. For
-`R = ℤ` this is the decomposition `ℚ / ℤ ≃ ⨁_p ℚ_p / ℤ_p`, and for `R = k[t]` it is the partial
-fraction decomposition of a rational function modulo polynomials.
+which sends the class of $`x \in K` to the family of its principal parts at the finite places. For
+$`R = \mathbb{Z}` this is the decomposition
+$`\mathbb{Q} / \mathbb{Z} \simeq \bigoplus_p \mathbb{Q}_p / \mathbb{Z}_p`, and for $`R = k[t]` it is
+the partial fraction decomposition of a rational function modulo polynomials.
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.principalParts`: the `R`-linear map
-  `𝔸ᶠ → ⨁_v K_v / 𝒪_v` taking a finite adele to its principal parts.
-* `IsDedekindDomain.FiniteAdeleRing.quotientIntegralAdelesEquivDirectSum`: the isomorphism
-  `𝔸ᶠ / ∏_v 𝒪_v ≃ ⨁_v K_v / 𝒪_v`.
-* `IsDedekindDomain.FiniteAdeleRing.quotientEquivDirectSum`: the isomorphism
-  `K / R ≃ ⨁_v K_v / 𝒪_v`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.principalParts`: the $`R`-linear map
+  $`\mathbb{A}^f \to \bigoplus_v K_v / \mathcal{O}_v` taking a finite adele to its principal parts.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.quotientIntegralAdelesEquivDirectSum`: the isomorphism
+  $`\mathbb{A}^f / \prod_v \mathcal{O}_v \simeq \bigoplus_v K_v / \mathcal{O}_v`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.quotientEquivDirectSum`: the isomorphism
+  $`K / R \simeq \bigoplus_v K_v / \mathcal{O}_v`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.ker_principalParts`: the kernel of `principalParts` is the
+* {forward}`IsDedekindDomain.FiniteAdeleRing.ker_principalParts`: the kernel of
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.principalParts)}`principalParts` is the
   subalgebra of integral finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.principalParts_single`: a finite adele supported at `v` has a
-  single principal part, at `v`.
-* `IsDedekindDomain.FiniteAdeleRing.principalParts_surjective`: every finitely supported family of
-  principal parts comes from a finite adele.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.principalParts_single`: a finite adele supported at
+  $`v` has a single principal part, at $`v`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.principalParts_surjective`: every finitely supported
+  family of principal parts comes from a finite adele.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §5.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §5.
 -/
 
 public section
@@ -74,9 +79,10 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Al
 namespace FiniteAdeleRing
 
 variable (R) in
-/-- The **principal parts** of a finite adele `a`: the family of classes of its components `a v`
-in `K_v ⧸ 𝒪_v`. All but finitely many of them vanish, because `a` is integral at all but finitely
-many places, so this is an `R`-linear map to the direct sum of the local quotients. -/
+/-- The *principal parts* of a finite adele $`a`: the family of classes of its components $`a(v)` in
+$`K_v / \mathcal{O}_v`. All but finitely many of them vanish, because $`a` is integral at all but
+finitely many places, so this is an {lean}`R`-linear map to the direct sum of the local quotients.
+-/
 noncomputable def principalParts :
     FiniteAdeleRing R K →ₗ[R]
       ⨁ v : HeightOneSpectrum R, v.adicCompletion K ⧸ v.adicCompletionIntegersSubmodule K where
@@ -99,7 +105,7 @@ noncomputable def principalParts :
       algebraMap_apply]
     rfl
 
-/-- The principal part of a finite adele at `v` is the class of its `v`-component. -/
+/-- The principal part of a finite adele at {lean}`v` is the class of its {lean}`v`-component. -/
 @[simp]
 theorem principalParts_apply (a : FiniteAdeleRing R K) (v : HeightOneSpectrum R) :
     principalParts R K a v = Submodule.Quotient.mk (a v) :=
@@ -112,14 +118,14 @@ theorem principalParts_eq_zero_iff {a : FiniteAdeleRing R K} :
   simp [DirectSum.ext_iff]
 
 variable (R) in
-/-- The kernel of `principalParts` is the subalgebra of integral finite adeles. -/
+/-- The kernel of {name}`principalParts` is the subalgebra of integral finite adeles. -/
 theorem ker_principalParts :
     LinearMap.ker (principalParts R K) = Subalgebra.toSubmodule (integralAdeles R K) := by
   ext a
   simp
 
-/-- The finite adele supported at `v` with `v`-component `x` has a single principal part: the
-class of `x` at `v`. -/
+/-- The finite adele supported at {lean}`v` with {lean}`v`-component {lean}`x` has a single
+principal part: the class of {lean}`x` at {lean}`v`. -/
 @[simp]
 theorem principalParts_single [DecidableEq (HeightOneSpectrum R)] (v : HeightOneSpectrum R)
     (x : v.adicCompletion K) :
@@ -144,9 +150,9 @@ theorem principalParts_surjective : Function.Surjective (principalParts R K) := 
   | add d e hd he => exact add_mem hd he
 
 variable (R) in
-/-- **The finite adeles modulo the integral finite adeles are the direct sum of the local
-quotients**: `principalParts` induces an isomorphism of `R`-modules
-`𝔸ᶠ / ∏_v 𝒪_v ≃ ⨁_v K_v / 𝒪_v`. -/
+/-- *The finite adeles modulo the integral finite adeles are the direct sum of the local
+quotients*: {name}`principalParts` induces an isomorphism of {lean}`R`-modules
+$`\mathbb{A}^f / \prod_v \mathcal{O}_v \simeq \bigoplus_v K_v / \mathcal{O}_v`. -/
 noncomputable def quotientIntegralAdelesEquivDirectSum :
     (FiniteAdeleRing R K ⧸ Subalgebra.toSubmodule (integralAdeles R K)) ≃ₗ[R]
       ⨁ v : HeightOneSpectrum R, v.adicCompletion K ⧸ v.adicCompletionIntegersSubmodule K :=
@@ -159,8 +165,8 @@ noncomputable def quotientIntegralAdelesEquivDirectSum :
       (M₂ := ⨁ v : HeightOneSpectrum R, v.adicCompletion K ⧸ v.adicCompletionIntegersSubmodule K)
       (principalParts R K) (principalParts_surjective R K) :)
 
-/-- The isomorphism `𝔸ᶠ / ∏_v 𝒪_v ≃ ⨁_v K_v / 𝒪_v` sends the class of a finite adele to its
-principal parts. -/
+/-- The isomorphism $`\mathbb{A}^f / \prod_v \mathcal{O}_v \simeq \bigoplus_v K_v / \mathcal{O}_v`
+sends the class of a finite adele to its principal parts. -/
 @[simp]
 theorem quotientIntegralAdelesEquivDirectSum_mk (a : FiniteAdeleRing R K) :
     quotientIntegralAdelesEquivDirectSum R K (Submodule.Quotient.mk a) = principalParts R K a := by
@@ -169,16 +175,18 @@ theorem quotientIntegralAdelesEquivDirectSum_mk (a : FiniteAdeleRing R K) :
   exact LinearMap.quotKerEquivOfSurjective_apply_mk _ _ a
 
 variable (R) in
-/-- **The decomposition of `K / R` into local components.** The class of `x ∈ K` modulo `R` is
-determined by its principal parts at the finite places, and every finitely supported family of
-local principal parts occurs: `K / R ≃ ⨁_v K_v / 𝒪_v` as `R`-modules. -/
+/-- *The decomposition of $`K / R` into local components.* The class of $`x \in K` modulo {lean}`R`
+is determined by its principal parts at the finite places, and every finitely supported family of
+local principal parts occurs: $`K / R \simeq \bigoplus_v K_v / \mathcal{O}_v` as {lean}`R`-modules.
+-/
 noncomputable def quotientEquivDirectSum :
     (K ⧸ (1 : Submodule R K)) ≃ₗ[R]
       ⨁ v : HeightOneSpectrum R, v.adicCompletion K ⧸ v.adicCompletionIntegersSubmodule K :=
   (quotientEquivQuotientIntegralAdeles R K).trans (quotientIntegralAdelesEquivDirectSum R K)
 
-/-- The isomorphism `K / R ≃ ⨁_v K_v / 𝒪_v` sends the class of `x` to the principal parts of its
-diagonal image, so its component at `v` is the class of `x` in `K_v ⧸ 𝒪_v`. -/
+/-- The isomorphism $`K / R \simeq \bigoplus_v K_v / \mathcal{O}_v` sends the class of {lean}`x` to
+the principal parts of its diagonal image, so its component at $`v` is the class of {lean}`x` in
+$`K_v / \mathcal{O}_v`. -/
 @[simp]
 theorem quotientEquivDirectSum_mk (x : K) :
     quotientEquivDirectSum R K (Submodule.Quotient.mk x) =

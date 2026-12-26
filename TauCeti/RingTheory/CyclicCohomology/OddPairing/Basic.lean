@@ -10,48 +10,57 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence
 public import TauCeti.RingTheory.CyclicCohomology.Matrix
 
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The odd pairing of cyclic cohomology with invertibles
 
-Let `A` be a unital complex algebra and `M` a complex vector space. For an invertible `u` of `A`
-and a cyclic `M`-valued cocycle `φ` of odd degree `n = 2m + 1`, Connes' odd pairing is
-`⟨[u], [φ]⟩ = (1 + i)⁻¹ 2⁻ⁿ Γ(n/2 + 1)⁻¹ φ(u⁻¹ - 1, u - 1, …, u⁻¹ - 1, u - 1)`,
-with `n + 1` alternating arguments. This file shows that the value depends only on the cyclic
-cohomology class of `φ`, and constructs the resulting linear map `HC²ᵐ⁺¹(A; M) → M`. Composed with
-matrix extension `HC²ᵐ⁺¹(A; M) → HC²ᵐ⁺¹(Matrix ι ι A; M)`, it pairs invertible matrices with cyclic
-cohomology through `φ#Tr`. Its homotopy invariance and multiplicativity, the relations through
-which it descends to algebraic `K₁`, are proved in
-`TauCeti.RingTheory.CyclicCohomology.OddPairing.Invariance`.
+Let $`A` be a unital complex algebra and $`M` a complex vector space. For an invertible $`u` of $`A`
+and a cyclic $`M`-valued cocycle $`\varphi` of odd degree $`n = 2m + 1`, Connes' odd pairing is
+$`\langle[u], [\varphi]\rangle = (1 + i)^{-1} 2^{-n} \Gamma(n/2 + 1)^{-1} \varphi(u^{-1} - 1, u - 1, \ldots, u^{-1} - 1, u - 1)`,
+with $`n + 1` alternating arguments. This file shows that the value depends only on the cyclic
+cohomology class of $`\varphi`, and constructs the resulting linear map
+$`\operatorname{HC}^{2m+1}(A; M) \to M`. Composed with matrix extension
+$`\operatorname{HC}^{2m+1}(A; M) \to \operatorname{HC}^{2m+1}(\operatorname{Matrix}(\iota, \iota, A); M)`,
+it pairs invertible matrices with cyclic cohomology through $`\varphi\#\operatorname{Tr}`. Its
+homotopy invariance and multiplicativity, the relations through which it descends to algebraic
+$`K_1`, are proved in {module -checked}`TauCeti.RingTheory.CyclicCohomology.OddPairing.Invariance`.
 
-The pairing descends to cohomology because the entries `x = u⁻¹ - 1` and `y = u - 1` are
-quasi-inverse to each other in both orders: `y + x + xy = 0 = x + y + yx`. More generally, if
-cyclically adjacent entries of a tuple `(x₀, …, xₙ₊₁)` are quasi-inverse, then every Hochschild
-face `xᵢxᵢ₊₁ = -(xᵢ + xᵢ₊₁)` splits into the two tuples deleting `xᵢ₊₁` or `xᵢ`. For a cyclic
-cochain `ψ` the alternating sum of these terms telescopes, so `(bψ)(x₀, …, xₙ₊₁) = 0`
-(`TauCeti.hochschildCoboundary_apply_eq_zero_of_add_add_mul_eq_zero`).
+The pairing descends to cohomology because the entries $`x = u^{-1} - 1` and $`y = u - 1` are
+quasi-inverse to each other in both orders: $`y + x + xy = 0 = x + y + yx`. More generally, if
+cyclically adjacent entries of a tuple $`(x_0, \ldots, x_{n+1})` are quasi-inverse, then every
+Hochschild face $`x_ix_{i+1} = -(x_i + x_{i+1})` splits into the two tuples deleting $`x_{i+1}` or
+$`x_i`. For a cyclic cochain $`\psi` the alternating sum of these terms telescopes, so
+$`(b\psi)(x_0, \ldots, x_{n+1}) = 0`
+({name}`TauCeti.hochschildCoboundary_apply_eq_zero_of_add_add_mul_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.cyclicCohomology.oddPairing`: the pairing `HC²ᵐ⁺¹(A; M) → M` with an invertible.
+* {forward}`TauCeti.cyclicCohomology.oddPairing`: the pairing
+  $`\operatorname{HC}^{2m+1}(A; M) \to M` with an invertible.
 
 ## Main results
 
-* `TauCeti.cyclicCohomology.oddPairing_mk`: the pairing evaluated on the class of a cocycle.
-* `TauCeti.cyclicCohomology.oddPairing_matrixExtension_mk`: Connes' formula
-  `⟨[u], [φ]⟩ = (1 + i)⁻¹ 2⁻ⁿ Γ(n/2 + 1)⁻¹ (φ#Tr)(u⁻¹ - 1, u - 1, …, u⁻¹ - 1, u - 1)` for an
-  invertible matrix `u`.
-* `TauCeti.cyclicCohomology.oddPairing_matrixExtension_of_val_eq_fromBlocks`: the pairing is
-  additive on direct sums, `⟨[u ⊕ v], [φ]⟩ = ⟨[u], [φ]⟩ + ⟨[v], [φ]⟩`.
-* `TauCeti.cyclicCohomology.oddPairing_matrixExtension_of_val_eq_fromBlocks_one`: the pairing is
-  unchanged by stabilization `u ↦ u ⊕ 1`.
-* `Equiv.oddPairing_reindexGL`: the pairing is unchanged by relabelling the matrix indices.
-* `TauCeti.cyclicCohomology.oddPairing_map`: naturality of the pairing for algebra homomorphisms.
+* {forward}`TauCeti.cyclicCohomology.oddPairing_mk`: the pairing evaluated on the class of a
+  cocycle.
+* {forward}`TauCeti.cyclicCohomology.oddPairing_matrixExtension_mk`: Connes' formula
+  $`\langle[u], [\varphi]\rangle = (1 + i)^{-1} 2^{-n} \Gamma(n/2 + 1)^{-1} (\varphi\#\operatorname{Tr})(u^{-1} - 1, u - 1, \ldots, u^{-1} - 1, u - 1)`
+  for an invertible matrix $`u`.
+* {forward}`TauCeti.cyclicCohomology.oddPairing_matrixExtension_of_val_eq_fromBlocks`: the pairing
+  is additive on direct sums,
+  $`\langle[u \oplus v], [\varphi]\rangle = \langle[u], [\varphi]\rangle + \langle[v], [\varphi]\rangle`.
+* {forward}`TauCeti.cyclicCohomology.oddPairing_matrixExtension_of_val_eq_fromBlocks_one`: the
+  pairing is unchanged by stabilization $`u \mapsto u \oplus 1`.
+* {forward}`Equiv.oddPairing_reindexGL`: the pairing is unchanged by relabelling the matrix indices.
+* {forward}`TauCeti.cyclicCohomology.oddPairing_map`: naturality of the pairing for algebra
+  homomorphisms.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §3.
-* J.-L. Loday, *Cyclic Homology*, §8.3.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §3.
+* J.-L. Loday, _Cyclic Homology_, §8.3.
 -/
 
 public section
@@ -65,7 +74,8 @@ section Units
 variable {R A M : Type*} [Semiring R] [Ring A] [Module R A] [IsScalarTower R A A]
   [SMulCommClass R A A] [AddCommGroup M] [Module R M] [SMulCommClass R R M]
 
-/-- The cyclically adjacent entries of `(u⁻¹ - 1, u - 1, …, u⁻¹ - 1, u - 1)` are quasi-inverse. -/
+/-- The cyclically adjacent entries of $`(u^{-1} - 1, u - 1, \ldots, u^{-1} - 1, u - 1)` are
+quasi-inverse. -/
 private theorem add_add_mul_eq_zero_of_units (u : Aˣ) {m : ℕ} {x : Fin (2 * m + 2) → A}
     (hx : x = fun k : Fin (2 * m + 2) ↦ if Even (k : ℕ) then (↑u⁻¹ - 1 : A) else ↑u - 1)
     (i : Fin (2 * m + 2)) :
@@ -87,8 +97,8 @@ private theorem add_add_mul_eq_zero_of_units (u : Aˣ) {m : ℕ} {x : Fin (2 * m
     · simpa [hj, Nat.even_add_one] using h₁
     · simpa [hj, Nat.even_add_one] using h₂
 
-/-- A cyclic coboundary of odd degree `2m + 1` vanishes on the tuple
-`(u⁻¹ - 1, u - 1, …, u⁻¹ - 1, u - 1)` of an invertible `u`. -/
+/-- A cyclic coboundary of odd degree $`2m + 1` vanishes on the tuple
+$`(u^{-1} - 1, u - 1, \ldots, u^{-1} - 1, u - 1)` of an invertible {lean}`u`. -/
 theorem apply_units_eq_zero_of_mem_cyclicCoboundaries (u : Aˣ) {m : ℕ}
     {φ : cyclicCochains R A M (2 * m + 1)} (hφ : φ ∈ cyclicCoboundaries R A M (2 * m + 1)) :
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (2 * m + 2) ↦ A) M)
@@ -102,8 +112,9 @@ namespace cyclicCohomology
 
 variable {A M : Type*} [Ring A] [Algebra ℂ A] [AddCommGroup M] [Module ℂ M]
 
-/-- **Connes' odd pairing** `⟨[u], [φ]⟩ = (1 + i)⁻¹ 2⁻ⁿ Γ(n/2 + 1)⁻¹ φ(u⁻¹ - 1, u - 1, …, u - 1)`
-of an invertible `u` with cyclic cohomology classes of odd degree `n = 2m + 1`. -/
+/-- *Connes' odd pairing*
+$`\langle[u], [\varphi]\rangle = (1 + i)^{-1} 2^{-n} \Gamma(n/2 + 1)^{-1} \varphi(u^{-1} - 1, u - 1, \ldots, u - 1)`
+of an invertible {lean}`u` with cyclic cohomology classes of odd degree $`n = 2m + 1`. -/
 def oddPairing (u : Aˣ) (m : ℕ) : cyclicCohomology ℂ A M (2 * m + 1) →ₗ[ℂ] M :=
   desc (2 * m + 1)
     (((1 + Complex.I)⁻¹ * ((2 : ℂ) ^ (2 * m + 1))⁻¹ *
@@ -115,8 +126,10 @@ def oddPairing (u : Aˣ) (m : ℕ) : cyclicCohomology ℂ A M (2 * m + 1) →ₗ
         map_smul' _ _ := rfl })
     fun _ hφ ↦ by simp [apply_units_eq_zero_of_mem_cyclicCoboundaries u hφ]
 
-/-- The odd pairing of an invertible `u` with the class of a cyclic cocycle `φ` of degree
-`n = 2m + 1` is `(1 + i)⁻¹ 2⁻ⁿ Γ(n/2 + 1)⁻¹ φ(u⁻¹ - 1, u - 1, …, u⁻¹ - 1, u - 1)`. -/
+/-- The odd pairing of an invertible {lean}`u` with the class of a cyclic cocycle {lean}`φ` of
+degree $`n = 2m + 1` is
+$`(1 + i)^{-1} 2^{-n} \Gamma(n/2 + 1)^{-1} \varphi(u^{-1} - 1, u - 1, \ldots, u^{-1} - 1, u - 1)`.
+-/
 @[simp]
 theorem oddPairing_mk (u : Aˣ) (m : ℕ) (φ : cyclicCocycles ℂ A M (2 * m + 1)) :
     oddPairing u m (mk ℂ A M (2 * m + 1) φ) =
@@ -134,9 +147,9 @@ theorem oddPairing_one (m : ℕ) :
   ext φ
   simp [← Pi.zero_def]
 
-/-- **Naturality of the odd pairing**: the image of an invertible `u` under an algebra
-homomorphism `f : A →ₐ[ℂ] B` pairs with a class of `B` as `u` pairs with the pullback of the class
-along `f`. -/
+/-- *Naturality of the odd pairing*: the image of an invertible {lean}`u` under an algebra
+homomorphism {lean}`f : A →ₐ[ℂ] B` pairs with a class of {lean}`B` as {lean}`u` pairs with the
+pullback of the class along {lean}`f`. -/
 theorem oddPairing_map {B : Type _} [Ring B] [Algebra ℂ B] (f : A →ₐ[ℂ] B) (u : Aˣ) (m : ℕ)
     (c : cyclicCohomology ℂ B M (2 * m + 1)) :
     oddPairing (Units.map (f : A →* B) u) m c =
@@ -150,9 +163,10 @@ theorem oddPairing_map {B : Type _} [Ring B] [Algebra ℂ B] (f : A →ₐ[ℂ] 
   funext k
   split_ifs <;> simp [hf]
 
-/-- **Connes' odd pairing** of an invertible matrix `u` with cyclic cohomology: on the class of a
-cyclic cocycle `φ` of degree `n = 2m + 1`, it is
-`(1 + i)⁻¹ 2⁻ⁿ Γ(n/2 + 1)⁻¹ (φ#Tr)(u⁻¹ - 1, u - 1, …, u⁻¹ - 1, u - 1)`. -/
+/-- *Connes' odd pairing* of an invertible matrix {lean}`u` with cyclic cohomology: on the class of
+a cyclic cocycle {lean}`φ` of degree $`n = 2m + 1`, it is
+$`(1 + i)^{-1} 2^{-n} \Gamma(n/2 + 1)^{-1} (\varphi\#\operatorname{Tr})(u^{-1} - 1, u - 1, \ldots, u^{-1} - 1, u - 1)`.
+-/
 theorem oddPairing_matrixExtension_mk {ι : Type*} [Fintype ι] [DecidableEq ι]
     (u : (Matrix ι ι A)ˣ) (m : ℕ) (φ : cyclicCocycles ℂ A M (2 * m + 1)) :
     oddPairing u m (matrixExtension M ι (2 * m + 1) (mk ℂ A M (2 * m + 1) φ)) =
@@ -164,9 +178,9 @@ theorem oddPairing_matrixExtension_mk {ι : Type*} [Fintype ι] [DecidableEq ι]
           fun k ↦ if Even (k : ℕ) then ↑u⁻¹ - 1 else ↑u - 1 := by
   rw [matrixExtension_mk, oddPairing_mk, coe_matrixCyclicCochainExtension_apply]
 
-/-- **Additivity of the odd pairing on direct sums**: the odd pairing of an invertible matrix `w`
-which is block diagonal with diagonal blocks `u` and `v` is the sum of the odd pairings of `u`
-and `v`. -/
+/-- *Additivity of the odd pairing on direct sums*: the odd pairing of an invertible matrix
+{lean}`w` which is block diagonal with diagonal blocks {lean}`u` and {lean}`v` is the sum of the odd
+pairings of {lean}`u` and {lean}`v`. -/
 theorem oddPairing_matrixExtension_of_val_eq_fromBlocks {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ] {w : (Matrix (ι ⊕ κ) (ι ⊕ κ) A)ˣ} {u : (Matrix ι ι A)ˣ}
     {v : (Matrix κ κ A)ˣ} (hw : (w : Matrix (ι ⊕ κ) (ι ⊕ κ) A) = Matrix.fromBlocks u 0 0 v)
@@ -189,8 +203,8 @@ theorem oddPairing_matrixExtension_of_val_eq_fromBlocks {ι κ : Type*} [Fintype
   simp only [oddPairing_matrixExtension_mk, hx, matrixCochainExtension_fromBlocks_zero₁₂_zero₂₁,
     smul_add]
 
-/-- **Stabilization of the odd pairing**: enlarging an invertible matrix `u` to the block diagonal
-matrix `u ⊕ 1` does not change its odd pairing. -/
+/-- *Stabilization of the odd pairing*: enlarging an invertible matrix {lean}`u` to the block
+diagonal matrix $`u \oplus 1` does not change its odd pairing. -/
 theorem oddPairing_matrixExtension_of_val_eq_fromBlocks_one {ι κ : Type*} [Fintype ι]
     [DecidableEq ι] [Fintype κ] [DecidableEq κ] {w : (Matrix (ι ⊕ κ) (ι ⊕ κ) A)ˣ}
     {u : (Matrix ι ι A)ˣ} (hw : (w : Matrix (ι ⊕ κ) (ι ⊕ κ) A) = Matrix.fromBlocks u 0 0 1)
@@ -210,7 +224,7 @@ open TauCeti TauCeti.cyclicCohomology
 
 variable {A M : Type*} [Ring A] [Algebra ℂ A] [AddCommGroup M] [Module ℂ M]
 
-/-- **Relabelling invariance of the odd pairing**: reindexing the rows and columns of an invertible
+/-- *Relabelling invariance of the odd pairing*: reindexing the rows and columns of an invertible
 matrix along an equivalence of index types does not change its odd pairing. -/
 theorem oddPairing_reindexGL {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
     [DecidableEq κ] (e : ι ≃ κ) (u : GL ι A) (m : ℕ) (c : cyclicCohomology ℂ A M (2 * m + 1)) :

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Different
 public import TauCeti.RingTheory.DedekindDomain.Discriminant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative discriminants of separable extensions
@@ -17,10 +20,11 @@ Dedekind domains it satisfies the usual transitivity formula.
 
 ## Main results
 
-* `TauCeti.relDiscr_ne_bot`: the relative discriminant of a separable extension is nonzero.
-* `TauCeti.relDiscr_tower`: the relative discriminant formula for a tower of Dedekind domains.
+* {forward}`TauCeti.relDiscr_ne_bot`: the relative discriminant of a separable extension is nonzero.
+* {forward}`TauCeti.relDiscr_tower`: the relative discriminant formula for a tower of Dedekind
+  domains.
 
-The tower formula is the ideal version of Neukirch, *Algebraic Number Theory*, Chapter III,
+The tower formula is the ideal version of Neukirch, _Algebraic Number Theory_, Chapter III,
 §2, Proposition 10.
 -/
 

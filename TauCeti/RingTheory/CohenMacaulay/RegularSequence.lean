@@ -18,73 +18,80 @@ import TauCeti.RingTheory.KrullDimension.Module
 import TauCeti.RingTheory.LocalRing.Quotient
 import TauCeti.RingTheory.QuasiFinite.Height
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular sequences in Cohen–Macaulay modules
 
-Let `M` be a nonzero finite Cohen–Macaulay module over a Noetherian local ring `(R, 𝔪)`. A
-sequence `r₁, …, rₙ` of elements of `𝔪` is `M`-regular if and only if it cuts the dimension of
-the support down by its length, `dim M ⧸ (r₁, …, rₙ) M + n = dim M` (Stacks, Proposition 10.103.4
-(00N6)). One direction holds for every finite module
-(`Module.supportDim_add_length_eq_supportDim_of_isRegular`); the content is the converse, for
-which the Cohen–Macaulay hypothesis is essential.
+Let $`M` be a nonzero finite Cohen–Macaulay module over a Noetherian local ring
+$`(R, \mathfrak{m})`. A sequence $`r_1, \ldots, r_n` of elements of $`\mathfrak{m}` is $`M`-regular
+if and only if it cuts the dimension of the support down by its length,
+$`\dim M / (r_1, \ldots, r_n) M + n = \dim M` (Stacks, Proposition 10.103.4 (00N6)). One direction
+holds for every finite module ({name}`Module.supportDim_add_length_eq_supportDim_of_isRegular`); the
+content is the converse, for which the Cohen–Macaulay hypothesis is essential.
 
-The single-element case rests on unmixedness: every associated prime `p` of a Cohen–Macaulay
-module satisfies `dim R ⧸ p = dim M`, so if `x` is a zero divisor on `M`, it lies in such a `p`,
-which then lies in the support of `M ⧸ x M`, and the dimension does not drop at all.
+The single-element case rests on unmixedness: every associated prime $`p` of a Cohen–Macaulay module
+satisfies $`\dim R / p = \dim M`, so if $`x` is a zero divisor on $`M`, it lies in such a $`p`,
+which then lies in the support of $`M / x M`, and the dimension does not drop at all.
 
-The main application is to a local homomorphism `R → S` of local rings with `S` Noetherian and
-Cohen–Macaulay. If `r₁, …, rₙ` generate the maximal ideal of `R` and
-`dim S = dim S ⧸ 𝔪_R S + n`, then the images of the `rᵢ` form an `S`-regular sequence. For a
-regular local ring `R` and a regular system of parameters, `n = dim R` and the hypothesis is the
-dimension formula `dim S = dim R + dim S ⧸ 𝔪_R S` of miracle flatness (Stacks, Lemma 10.128.1
-(00R4)), whose proof starts from exactly this regular sequence.
+The main application is to a local homomorphism $`R \to S` of local rings with $`S` Noetherian and
+Cohen–Macaulay. If $`r_1, \ldots, r_n` generate the maximal ideal of $`R` and
+$`\dim S = \dim S / \mathfrak{m}_R S + n`, then the images of the $`r_i` form an $`S`-regular
+sequence. For a regular local ring $`R` and a regular system of parameters, $`n = \dim R` and the
+hypothesis is the dimension formula $`\dim S = \dim R + \dim S / \mathfrak{m}_R S` of miracle
+flatness (Stacks, Lemma 10.128.1 (00R4)), whose proof starts from exactly this regular sequence.
 
-The same holds one element at a time, which is the form an induction on `dim R` uses. If
-`dim S = dim R + dim S ⧸ 𝔪_R S` and `x ∈ R` satisfies `dim R ⧸ (x) + 1 = dim R`, for instance
-`x ∈ 𝔪 ∖ 𝔪²` in a regular local ring, then `x` is `S`-regular, `S ⧸ x S` is a Cohen–Macaulay
-ring, and `R ⧸ (x) → S ⧸ x S` again satisfies the dimension formula, since its closed fibre is
-that of `R → S`. Regularity of `x` comes from the fibre inequality
-`dim S ⧸ x S ≤ dim R ⧸ (x) + dim S ⧸ 𝔪_R S`, which forces the dimension of `S` to drop.
+The same holds one element at a time, which is the form an induction on $`\dim R` uses. If
+$`\dim S = \dim R + \dim S / \mathfrak{m}_R S` and $`x \in R` satisfies
+$`\dim R / (x) + 1 = \dim R`, for instance $`x \in \mathfrak{m} \setminus \mathfrak{m}^2` in a
+regular local ring, then $`x` is $`S`-regular, $`S / x S` is a Cohen–Macaulay ring, and
+$`R / (x) \to S / x S` again satisfies the dimension formula, since its closed fibre is that of
+$`R \to S`. Regularity of $`x` comes from the fibre inequality
+$`\dim S / x S \le \dim R / (x) + \dim S / \mathfrak{m}_R S`, which forces the dimension of $`S` to
+drop.
 
-For a finite torsion-free algebra `B` over a Noetherian integrally closed local domain `A`, the
-localization `B_𝔮` at a maximal ideal need not be finite over `A`, but going down along `A → B`
-gives it the dimension of `A`, and its closed fibre `B_𝔮 ⧸ 𝔪_A B_𝔮` is Artinian. So `B_𝔮`
-satisfies the dimension formula of miracle flatness, and a Cohen–Macaulay `B_𝔮` receives a
-regular sequence from a regular system of parameters of `A`. In dimension two, normality of
-`B_𝔮` already implies that it is Cohen–Macaulay (Stacks, Lemma 10.157.4 (031S)). This is the
-input to miracle flatness for the localizations of finite normal algebras over a normal local
+For a finite torsion-free algebra $`B` over a Noetherian integrally closed local domain $`A`, the
+localization $`B_{\mathfrak{q}}` at a maximal ideal need not be finite over $`A`, but going down
+along $`A \to B` gives it the dimension of $`A`, and its closed fibre
+$`B_{\mathfrak{q}} / \mathfrak{m}_A B_{\mathfrak{q}}` is Artinian. So $`B_{\mathfrak{q}}` satisfies
+the dimension formula of miracle flatness, and a Cohen–Macaulay $`B_{\mathfrak{q}}` receives a
+regular sequence from a regular system of parameters of $`A`. In dimension two, normality of
+$`B_{\mathfrak{q}}` already implies that it is Cohen–Macaulay (Stacks, Lemma 10.157.4 (031S)). This
+is the input to miracle flatness for the localizations of finite normal algebras over a normal local
 domain of dimension two, such as a regular local ring of dimension two, as in the proof of purity
 for regular local rings (Stacks, Lemma 58.21.3 (0BMA)).
 
 ## Main results
 
-* `Module.IsCohenMacaulay.isSMulRegular_of_supportDim_quotSMulTop_lt`: an element `x` with
-  `dim M ⧸ x M < dim M` is `M`-regular (Stacks, Lemma 10.103.3 (00N5), part (a)).
-* `Module.IsCohenMacaulay.isSMulRegular_iff_supportDim_quotSMulTop_lt`: for `M ≠ 0`, this is a
-  characterization of `M`-regular elements.
-* `Module.IsCohenMacaulay.quotSMulTop`: under the same hypothesis `M ⧸ x M` is again
+* {forward}`Module.IsCohenMacaulay.isSMulRegular_of_supportDim_quotSMulTop_lt`: an element $`x` with
+  $`\dim M / x M < \dim M` is $`M`-regular (Stacks, Lemma 10.103.3 (00N5), part (a)).
+* {forward}`Module.IsCohenMacaulay.isSMulRegular_iff_supportDim_quotSMulTop_lt`: for $`M \ne 0`,
+  this is a characterization of $`M`-regular elements.
+* {forward}`Module.IsCohenMacaulay.quotSMulTop`: under the same hypothesis $`M / x M` is again
   Cohen–Macaulay (Stacks, Lemma 10.103.3 (00N5), part (b)).
-* `Module.IsCohenMacaulay.isRegular_iff_supportDim_add_length_eq_supportDim`: for `M ≠ 0`, a
-  sequence in `𝔪` is `M`-regular if and only if it cuts the dimension of the support down by its
-  length (Stacks, Proposition 10.103.4 (00N6)).
-* `Module.IsCohenMacaulay.isRegular_of_le_radical`: a system of parameters, that is `dim M`
-  elements of `𝔪` cutting `M` down to a module supported at the closed point, is `M`-regular.
-* `Module.IsCohenMacaulay.isRegular_map_algebraMap`: generators of the maximal ideal of `R` whose
-  number is `dim S - dim S ⧸ 𝔪_R S` map to an `S`-regular sequence.
-* `Module.IsCohenMacaulay.isRegular_map_algebraMap_localization`: for a finite torsion-free
-  algebra `B` over a Noetherian integrally closed local domain `A` and a maximal ideal `𝔮` of `B`
-  with `B_𝔮` Cohen–Macaulay, `dim A` generators of the maximal ideal of `A` map to a
-  `B_𝔮`-regular sequence.
-* `Module.IsCohenMacaulay.isSMulRegular_algebraMap`,
-  `Module.IsCohenMacaulay.quotient_map_span_singleton` and
-  `Module.IsCohenMacaulay.ringKrullDim_quotient_map_span_singleton_eq`: if `R → S` satisfies the
-  dimension formula `dim S = dim R + dim S ⧸ 𝔪_R S` with `S` Cohen–Macaulay, and
-  `dim R ⧸ (x) + 1 = dim R`, then `x` is `S`-regular, `S ⧸ x S` is a Cohen–Macaulay ring, and
-  `R ⧸ (x) → S ⧸ x S` again satisfies the dimension formula.
-* `TauCeti.isRegular_pair_localization_of_isIntegrallyClosed`: when `A` has dimension two and
-  `B_𝔮` is a normal domain, `B_𝔮` is automatically Cohen–Macaulay, so every pair generating the
-  maximal ideal of `A` maps to a `B_𝔮`-regular sequence.
+* {forward}`Module.IsCohenMacaulay.isRegular_iff_supportDim_add_length_eq_supportDim`: for
+  $`M \ne 0`, a sequence in $`\mathfrak{m}` is $`M`-regular if and only if it cuts the dimension of
+  the support down by its length (Stacks, Proposition 10.103.4 (00N6)).
+* {forward}`Module.IsCohenMacaulay.isRegular_of_le_radical`: a system of parameters, that is
+  $`\dim M` elements of $`\mathfrak{m}` cutting $`M` down to a module supported at the closed point,
+  is $`M`-regular.
+* {forward}`Module.IsCohenMacaulay.isRegular_map_algebraMap`: generators of the maximal ideal of
+  $`R` whose number is $`\dim S - \dim S / \mathfrak{m}_R S` map to an $`S`-regular sequence.
+* {forward}`Module.IsCohenMacaulay.isRegular_map_algebraMap_localization`: for a finite torsion-free
+  algebra $`B` over a Noetherian integrally closed local domain $`A` and a maximal ideal
+  $`\mathfrak{q}` of $`B` with $`B_{\mathfrak{q}}` Cohen–Macaulay, $`\dim A` generators of the
+  maximal ideal of $`A` map to a $`B_{\mathfrak{q}}`-regular sequence.
+* {forward}`Module.IsCohenMacaulay.isSMulRegular_algebraMap`,
+  {forward}`Module.IsCohenMacaulay.quotient_map_span_singleton` and
+  {forward}`Module.IsCohenMacaulay.ringKrullDim_quotient_map_span_singleton_eq`: if $`R \to S`
+  satisfies the dimension formula $`\dim S = \dim R + \dim S / \mathfrak{m}_R S` with $`S`
+  Cohen–Macaulay, and $`\dim R / (x) + 1 = \dim R`, then $`x` is $`S`-regular, $`S / x S` is a
+  Cohen–Macaulay ring, and $`R / (x) \to S / x S` again satisfies the dimension formula.
+* {forward}`TauCeti.isRegular_pair_localization_of_isIntegrallyClosed`: when $`A` has dimension two
+  and $`B_{\mathfrak{q}}` is a normal domain, $`B_{\mathfrak{q}}` is automatically Cohen–Macaulay,
+  so every pair generating the maximal ideal of $`A` maps to a $`B_{\mathfrak{q}}`-regular sequence.
 
 ## References
 
@@ -107,9 +114,9 @@ namespace Module.IsCohenMacaulay
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [Small.{v} R]
   {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- In a finite Cohen–Macaulay module over a Noetherian local ring, an element `x` with
-`dim M ⧸ x M < dim M` is `M`-regular. Stacks, Lemma 10.103.3 (00N5), part (a), where the drop is
-assumed to be exactly one. -/
+/-- In a finite Cohen–Macaulay module over a Noetherian local ring, an element {lean}`x` with
+$`\dim M / x M < \dim M` is {lean}`M`-regular. Stacks, Lemma 10.103.3 (00N5), part (a), where the
+drop is assumed to be exactly one. -/
 @[stacks 00N5 "(a)"]
 theorem isSMulRegular_of_supportDim_quotSMulTop_lt (h : IsCohenMacaulay R M) {x : R}
     (hx : supportDim R (QuotSMulTop x M) < supportDim R M) : IsSMulRegular M x := by
@@ -132,9 +139,9 @@ theorem isSMulRegular_of_supportDim_quotSMulTop_lt (h : IsCohenMacaulay R M) {x 
   -- By unmixedness `dim R ⧸ p = dim M`, so the dimension does not drop.
   exact (h.ringKrullDim_quotient_eq_supportDim hp ▸ hle).not_gt hx
 
-/-- For a nonzero finite Cohen–Macaulay module `M` over a Noetherian local ring, `x` is
-`M`-regular if and only if `dim M ⧸ x M < dim M`; for `x` in the maximal ideal the drop is then
-exactly one (`Module.supportDim_quotSMulTop_succ_eq_supportDim`). -/
+/-- For a nonzero finite Cohen–Macaulay module {lean}`M` over a Noetherian local ring, {lean}`x` is
+{lean}`M`-regular if and only if $`\dim M / x M < \dim M`; for {lean}`x` in the maximal ideal the
+drop is then exactly one ({name}`Module.supportDim_quotSMulTop_succ_eq_supportDim`). -/
 theorem isSMulRegular_iff_supportDim_quotSMulTop_lt [Nontrivial M] (h : IsCohenMacaulay R M)
     (x : R) : IsSMulRegular M x ↔ supportDim R (QuotSMulTop x M) < supportDim R M := by
   refine ⟨fun reg ↦ ?_, h.isSMulRegular_of_supportDim_quotSMulTop_lt⟩
@@ -148,9 +155,9 @@ theorem isSMulRegular_iff_supportDim_quotSMulTop_lt [Nontrivial M] (h : IsCohenM
   exact ENat.WithBot.lt_natCast_of_add_one_eq
     (hk ▸ supportDim_quotSMulTop_succ_eq_supportDim reg hx)
 
-/-- If `x` satisfies `dim M ⧸ x M < dim M` for a finite Cohen–Macaulay module `M` over a
-Noetherian local ring, then `M ⧸ x M` is Cohen–Macaulay. Stacks, Lemma 10.103.3 (00N5),
-part (b). -/
+/-- If {lean}`x` satisfies $`\dim M / x M < \dim M` for a finite Cohen–Macaulay module {lean}`M`
+over a Noetherian local ring, then $`M / x M` is Cohen–Macaulay. Stacks, Lemma 10.103.3 (00N5), part
+(b). -/
 @[stacks 00N5 "(b)"]
 theorem quotSMulTop (h : IsCohenMacaulay R M) {x : R}
     (hdim : supportDim R (QuotSMulTop x M) < supportDim R M) :
@@ -161,10 +168,10 @@ theorem quotSMulTop (h : IsCohenMacaulay R M) {x : R}
   · have := QuotSMulTop.subsingleton_of_isUnit (M := M) (notMem_maximalIdeal.mp hx)
     exact isCohenMacaulay_of_subsingleton
 
-/-- **Regular sequences in a Cohen–Macaulay module.** For a nonzero finite Cohen–Macaulay module
-`M` over a Noetherian local ring, a sequence `r₁, …, rₙ` of elements of the maximal ideal is
-`M`-regular if and only if `dim M ⧸ (r₁, …, rₙ) M + n = dim M`. Stacks, Proposition 10.103.4
-(00N6). -/
+/-- *Regular sequences in a Cohen–Macaulay module.* For a nonzero finite Cohen–Macaulay module
+{lean}`M` over a Noetherian local ring, a sequence $`r_1, \ldots, r_n` of elements of the maximal
+ideal is {lean}`M`-regular if and only if $`\dim M / (r_1, \ldots, r_n) M + n = \dim M`. Stacks,
+Proposition 10.103.4 (00N6). -/
 @[stacks 00N6]
 theorem isRegular_iff_supportDim_add_length_eq_supportDim [Nontrivial M]
     (h : IsCohenMacaulay R M) (rs : List R) (hrs : ∀ r ∈ rs, r ∈ maximalIdeal R) :
@@ -190,12 +197,13 @@ theorem isRegular_iff_supportDim_add_length_eq_supportDim [Nontrivial M]
     rw [← supportDim_quotSMulTop_succ_eq_supportDim reg hx, ENat.WithBot.add_one_cancel] at hdim
     exact (isRegular_cons_iff M x rs).2 ⟨reg, ih (h.quotSMulTop hlt) hrs' hdim⟩
 
-/-- **Systems of parameters are regular sequences.** Let `M` be a finite Cohen–Macaulay
-module over a Noetherian local ring `(R, 𝔪)`; it is nonzero since its dimension is a length. A
-sequence `r₁, …, rₙ` of `dim M` elements of `𝔪` such that `(r₁, …, rₙ) + Ann M` has radical `𝔪`
-is `M`-regular. This is the case of
-`isRegular_iff_supportDim_add_length_eq_supportDim` (Stacks, Proposition 10.103.4 (00N6)) in
-which `M ⧸ (r₁, …, rₙ) M` is supported at the closed point, hence has dimension zero. -/
+/-- *Systems of parameters are regular sequences.* Let {lean}`M` be a finite Cohen–Macaulay module
+over a Noetherian local ring $`(R, \mathfrak{m})`; it is nonzero since its dimension is a length. A
+sequence $`r_1, \ldots, r_n` of $`\dim M` elements of $`\mathfrak{m}` such that
+$`(r_1, \ldots, r_n) + \operatorname{Ann} M` has radical $`\mathfrak{m}` is {lean}`M`-regular. This
+is the case of {name}`isRegular_iff_supportDim_add_length_eq_supportDim` (Stacks, Proposition
+10.103.4 (00N6)) in which $`M / (r_1, \ldots, r_n) M` is supported at the closed point, hence has
+dimension zero. -/
 theorem isRegular_of_le_radical (h : IsCohenMacaulay R M) {rs : List R}
     (hrs : ∀ r ∈ rs, r ∈ maximalIdeal R)
     (hrad : maximalIdeal R ≤ (ofList rs ⊔ annihilator R M).radical)
@@ -235,11 +243,11 @@ namespace Module.IsCohenMacaulay
 variable {R : Type*} {S : Type u} [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S]
   [IsNoetherianRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
 
-/-- Let `R → S` be a local homomorphism of local rings with `S` Noetherian and Cohen–Macaulay. If
-`r₁, …, rₙ` generate the maximal ideal of `R` and `dim S ⧸ 𝔪_R S + n = dim S`, then the images of
-the `rᵢ` form an `S`-regular sequence. For a regular system of parameters of a regular local ring
-`R`, this hypothesis is the dimension formula of miracle flatness (Stacks, Lemma 10.128.1
-(00R4)). -/
+/-- Let $`R \to S` be a local homomorphism of local rings with {lean}`S` Noetherian and
+Cohen–Macaulay. If $`r_1, \ldots, r_n` generate the maximal ideal of {lean}`R` and
+$`\dim S / \mathfrak{m}_R S + n = \dim S`, then the images of the $`r_i` form an {lean}`S`-regular
+sequence. For a regular system of parameters of a regular local ring {lean}`R`, this hypothesis is
+the dimension formula of miracle flatness (Stacks, Lemma 10.128.1 (00R4)). -/
 theorem isRegular_map_algebraMap (hS : IsCohenMacaulay S S) {rs : List R}
     (hrs : ofList rs = maximalIdeal R)
     (hdim : ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S)) + rs.length =
@@ -258,10 +266,10 @@ namespace Module.IsCohenMacaulay
 variable {R : Type*} {S : Type u} [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S]
   [IsNoetherianRing S] [Algebra R S]
 
-/-- Let `R → S` be a homomorphism of local rings with `S` Noetherian and Cohen–Macaulay and
-`dim S = dim R + dim S ⧸ 𝔪_R S`, which forces `R → S` to be local. If `x ∈ R` satisfies
-`dim R ⧸ (x) + 1 = dim R`, for instance a nonzero element of the maximal ideal of a regular local
-ring, then its image in `S` is `S`-regular. -/
+/-- Let $`R \to S` be a homomorphism of local rings with {lean}`S` Noetherian and Cohen–Macaulay and
+$`\dim S = \dim R + \dim S / \mathfrak{m}_R S`, which forces $`R \to S` to be local. If $`x \in R`
+satisfies $`\dim R / (x) + 1 = \dim R`, for instance a nonzero element of the maximal ideal of a
+regular local ring, then its image in {lean}`S` is {lean}`S`-regular. -/
 theorem isSMulRegular_algebraMap (hS : IsCohenMacaulay S S) (hdim : ringKrullDim S =
       ringKrullDim R + ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S)))
     {x : R} (hx : ringKrullDim (R ⧸ span {x}) + 1 = ringKrullDim R) :
@@ -299,8 +307,8 @@ theorem isSMulRegular_algebraMap (hS : IsCohenMacaulay S S) (hdim : ringKrullDim
     (hk ▸ ENat.WithBot.lt_natCast_of_add_one_eq ?_)
   exact hk ▸ le_antisymm hle (supportDim_le_supportDim_quotSMulTop_succ hxS)
 
-/-- Under the hypotheses of `Module.IsCohenMacaulay.isSMulRegular_algebraMap`, the quotient
-`S ⧸ x S` is a Cohen–Macaulay ring. -/
+/-- Under the hypotheses of {name}`Module.IsCohenMacaulay.isSMulRegular_algebraMap`, the quotient
+$`S / x S` is a Cohen–Macaulay ring. -/
 theorem quotient_map_span_singleton (hS : IsCohenMacaulay S S) (hdim : ringKrullDim S =
       ringKrullDim R + ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S)))
     {x : R} (hx : ringKrullDim (R ⧸ span {x}) + 1 = ringKrullDim R)
@@ -318,11 +326,11 @@ theorem quotient_map_span_singleton (hS : IsCohenMacaulay S S) (hdim : ringKrull
   rw [(Submodule.quotEquivOfEq _ _ hspan).isCohenMacaulay_iff] at h
   exact (isCohenMacaulay_iff_isCohenMacaulay_of_surjective Ideal.Quotient.mk_surjective).1 h
 
-/-- Under the hypotheses of `Module.IsCohenMacaulay.isSMulRegular_algebraMap`, the dimension
-formula `dim S = dim R + dim S ⧸ 𝔪_R S` passes to the local homomorphism `R ⧸ (x) → S ⧸ x S`.
-Together with `Module.IsCohenMacaulay.quotient_map_span_singleton`, this lets an induction on
-`dim R` replace `R → S` by `R ⧸ (x) → S ⧸ x S`, as in the proof of miracle flatness (Stacks,
-Lemma 10.128.1 (00R4)). -/
+/-- Under the hypotheses of {name}`Module.IsCohenMacaulay.isSMulRegular_algebraMap`, the dimension
+formula $`\dim S = \dim R + \dim S / \mathfrak{m}_R S` passes to the local homomorphism
+$`R / (x) \to S / x S`. Together with {name}`Module.IsCohenMacaulay.quotient_map_span_singleton`,
+this lets an induction on $`\dim R` replace $`R \to S` by $`R / (x) \to S / x S`, as in the proof of
+miracle flatness (Stacks, Lemma 10.128.1 (00R4)). -/
 theorem ringKrullDim_quotient_map_span_singleton_eq (hS : IsCohenMacaulay S S)
     (hdim : ringKrullDim S =
       ringKrullDim R + ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S)))
@@ -350,9 +358,10 @@ namespace Module.IsCohenMacaulay
 variable {A B : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsDomain A]
   [IsIntegrallyClosed A] [CommRing B] [Algebra A B] [Module.Finite A B] [Module.IsTorsionFree A B]
 
-/-- Let `A` be a Noetherian integrally closed local domain, `B` a finite torsion-free `A`-algebra
-and `𝔮` a maximal ideal of `B` such that `B_𝔮` is Cohen–Macaulay. If `r₁, …, r_d` generate the
-maximal ideal of `A`, where `d = dim A`, then their images form a `B_𝔮`-regular sequence. -/
+/-- Let {lean}`A` be a Noetherian integrally closed local domain, {lean}`B` a finite torsion-free
+{lean}`A`-algebra and {lean}`𝔮` a maximal ideal of {lean}`B` such that $`B_{\mathfrak{q}}` is
+Cohen–Macaulay. If $`r_1, \ldots, r_d` generate the maximal ideal of {lean}`A`, where $`d = \dim A`,
+then their images form a $`B_{\mathfrak{q}}`-regular sequence. -/
 theorem isRegular_map_algebraMap_localization {𝔮 : Ideal B} [𝔮.IsMaximal]
     (h : IsCohenMacaulay (Localization.AtPrime 𝔮) (Localization.AtPrime 𝔮)) {rs : List A}
     (hrs : ofList rs = maximalIdeal A) (hlen : (rs.length : WithBot ℕ∞) = ringKrullDim A) :
@@ -378,10 +387,11 @@ namespace TauCeti
 variable {A B : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsDomain A]
   [IsIntegrallyClosed A] [CommRing B] [Algebra A B] [Module.Finite A B] [Module.IsTorsionFree A B]
 
-/-- Let `A` be a two-dimensional Noetherian integrally closed local domain, `B` a finite
-torsion-free `A`-algebra and `𝔮` a maximal ideal of `B` such that `B_𝔮` is a normal domain. Every
-pair generating the maximal ideal of `A` maps to a regular sequence on `B_𝔮`. Here `B` need not
-be local, and `B_𝔮` need not be finite over `A`. -/
+/-- Let {lean}`A` be a two-dimensional Noetherian integrally closed local domain, {lean}`B` a finite
+torsion-free {lean}`A`-algebra and {lean}`𝔮` a maximal ideal of {lean}`B` such that
+$`B_{\mathfrak{q}}` is a normal domain. Every pair generating the maximal ideal of {lean}`A` maps to
+a regular sequence on $`B_{\mathfrak{q}}`. Here {lean}`B` need not be local, and $`B_{\mathfrak{q}}`
+need not be finite over {lean}`A`. -/
 theorem isRegular_pair_localization_of_isIntegrallyClosed (hdim : ringKrullDim A = 2)
     (𝔮 : Ideal B) [𝔮.IsMaximal] [IsDomain (Localization.AtPrime 𝔮)]
     [IsIntegrallyClosed (Localization.AtPrime 𝔮)] {x y : A} (hxy : span {x, y} = maximalIdeal A) :

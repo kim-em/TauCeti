@@ -14,66 +14,75 @@ public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.RingTheory.Deformation.ArtinLocalAlg
 
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifts of a residual representation and their strict classes
 
-Let `G` be a topological monoid (in practice a profinite group, such as a Galois group), `k` a
-field and `ρbar : G →* GL n k` a residual representation. For an object `A` of the Artinian
-coefficient category `C_Λ`, a *lift* of `ρbar` to `A` is a homomorphism `ρ : G →* GL n A` which
-is continuous for the discrete topology on `A` and whose reduction along the augmentation
-`A → k` is `ρbar`. Lifts are framed: they are matrices in a basis reducing to the standard basis
-of `kⁿ`. Pushing a lift forward along a morphism `A ⟶ B` of `C_Λ` makes lifts a functor
-`C_Λ ⥤ Type`, the *framed lifting functor* of Mazur's deformation theory.
+Let $`G` be a topological monoid (in practice a profinite group, such as a Galois group), $`k` a
+field and $`\bar{\rho} : G \to \operatorname{GL}(n, k)` a residual representation (a monoid
+homomorphism). For an object $`A` of the Artinian coefficient category $`C_{\Lambda}`, a _lift_
+of $`\bar{\rho}` to $`A` is a homomorphism $`\rho : G \to \operatorname{GL}(n, A)` which is
+continuous for the discrete topology on $`A` and whose reduction along the augmentation
+$`A \to k` is $`\bar{\rho}`. Lifts are framed: they are matrices in a basis reducing to the
+standard basis of $`k^n`. Pushing a lift forward along a
+morphism $`A \longrightarrow B` of $`C_{\Lambda}` makes lifts a functor
+$`C_{\Lambda} \to \mathbf{Type}`, the _framed lifting functor_ of Mazur's deformation theory.
 
-The *strict kernel* `Γ̂ₙ(A)`, the kernel of the reduction `GL n A →* GL n k`, acts on lifts by
-conjugation, and pushforward is equivariant. The orbits are the *strict classes* of lifts, which
-form the unframed deformation functor `Def_ρbar : C_Λ ⥤ Type`. Strict classes are finer than
-`GL n A`-conjugacy classes: two lifts that are conjugate only by a matrix not reducing to the
-identity are in general different deformations.
+The _strict kernel_ $`\hat{\Gamma}_n(A)`, the kernel of the reduction
+$`\operatorname{GL}(n, A) \to \operatorname{GL}(n, k)`, acts on lifts by conjugation, and
+pushforward is equivariant. The orbits are the _strict classes_ of lifts, which form the unframed
+deformation functor $`\operatorname{Def}_{\bar{\rho}} : C_{\Lambda} \to \mathbf{Type}`. Strict
+classes are finer than $`\operatorname{GL}(n, A)`-conjugacy classes: two lifts that are conjugate
+only by a matrix not reducing to the identity are in general different deformations.
 
-Since an object of `C_Λ` carries no topology, continuity for the discrete topology is expressed as
-`IsLocallyConstant`. A residual representation admitting a lift is itself locally constant, and
-over the residue field `k` its only lift is itself; so both functors take a single value on `k`
-exactly when `ρbar` is continuous for the discrete topology on `k`.
+Since an object of $`C_{\Lambda}` carries no topology, continuity for the discrete topology is
+expressed as {name}`IsLocallyConstant`. A residual representation admitting a lift is itself locally
+constant, and over the residue field $`k` its only lift is itself; so both functors take a single
+value on $`k` exactly when $`\bar{\rho}` is continuous for the discrete topology on $`k`.
 
 ## Main definitions
 
-* `TauCeti.Deformation.ArtinLocalAlg.strictKernel n A`: the kernel `Γ̂ₙ(A)` of the reduction
-  `GL n A →* GL n k`.
-* `TauCeti.Deformation.ArtinLocalAlg.strictKernelMap n f`: the homomorphism of strict kernels
-  induced by a morphism `f` of `C_Λ`.
-* `TauCeti.Deformation.Lift ρbar A`: the lifts of `ρbar` to `A`.
-* `TauCeti.Deformation.Lift.map f`: the pushforward of lifts along a morphism `f` of `C_Λ`.
-* `TauCeti.Deformation.liftFunctor Λ ρbar`: the framed lifting functor `C_Λ ⥤ Type`.
-* `TauCeti.Deformation.StrictClass ρbar A`: strict classes of lifts, the orbits of the
-  conjugation action of `Γ̂ₙ(A)`.
-* `TauCeti.Deformation.strictClassFunctor Λ ρbar`: the deformation functor `Def_ρbar : C_Λ ⥤ Type`
-  of strict classes, with the natural quotient map `TauCeti.Deformation.toStrictClass Λ ρbar`.
+* {forward}`TauCeti.Deformation.ArtinLocalAlg.strictKernel` $`n` $`A`: the kernel
+  $`\hat{\Gamma}_n(A)` of the reduction $`\operatorname{GL}(n, A) \to \operatorname{GL}(n, k)`.
+* {forward}`TauCeti.Deformation.ArtinLocalAlg.strictKernelMap` $`n` $`f`: the homomorphism of strict
+  kernels induced by a morphism $`f` of $`C_{\Lambda}`.
+* {forward}`TauCeti.Deformation.Lift` ρbar $`A`: the lifts of $`\bar{\rho}` to $`A`.
+* {forward}`TauCeti.Deformation.Lift.map` $`f`: the pushforward of lifts along a morphism $`f` of
+  $`C_{\Lambda}`.
+* {forward}`TauCeti.Deformation.liftFunctor` $`\Lambda` ρbar: the framed lifting functor
+  $`C_{\Lambda} \to \mathbf{Type}`.
+* {forward}`TauCeti.Deformation.StrictClass` ρbar $`A`: strict classes of lifts, the orbits of the
+  conjugation action of $`\hat{\Gamma}_n(A)`.
+* {forward}`TauCeti.Deformation.strictClassFunctor` $`\Lambda` ρbar: the deformation functor
+  $`\operatorname{Def}_{\bar{\rho}} : C_{\Lambda} \to \mathbf{Type}` of strict classes, with the
+  natural quotient map {forward}`TauCeti.Deformation.toStrictClass` $`\Lambda` ρbar.
 
 ## Main results
 
-* `TauCeti.Deformation.Lift.isLocallyConstant_residual`: a residual representation with a lift is
-  locally constant.
-* `TauCeti.Deformation.Lift.nonempty_residue_iff`: `ρbar` lifts to `k` exactly when it is locally
-  constant, and the lift is then unique.
-* `TauCeti.Deformation.Lift.not_isSolvable_residue_range`: nonsolvability of the specified
+* {forward}`TauCeti.Deformation.Lift.isLocallyConstant_residual`: a residual representation with a
+  lift is locally constant.
+* {forward}`TauCeti.Deformation.Lift.nonempty_residue_iff`: $`\bar{\rho}` lifts to $`k` exactly when
+  it is locally constant, and the lift is then unique.
+* {forward}`TauCeti.Deformation.Lift.not_isSolvable_residue_range`: nonsolvability of the specified
   residual image implies nonsolvability of the image under canonical residue reduction.
-* `TauCeti.Deformation.Lift.map_smul`: pushforward of lifts is equivariant for the conjugation
-  actions of the strict kernels.
-* `TauCeti.Deformation.StrictClass.mk_eq_mk_iff`: two lifts have the same strict class exactly
-  when they are conjugate by an element of the strict kernel.
-* `TauCeti.Deformation.StrictClass.mk_mem_image_toStrictClass_obj_iff`: for a subfunctor of the
-  framed lifting functor stable under strict conjugation, a strict class lies in its image exactly
-  when a representative lies in it.
+* {forward}`TauCeti.Deformation.Lift.map_smul`: pushforward of lifts is equivariant for the
+  conjugation actions of the strict kernels.
+* {forward}`TauCeti.Deformation.StrictClass.mk_eq_mk_iff`: two lifts have the same strict class
+  exactly when they are conjugate by an element of the strict kernel.
+* {forward}`TauCeti.Deformation.StrictClass.mk_mem_image_toStrictClass_obj_iff`: for a subfunctor of
+  the framed lifting functor stable under strict conjugation, a strict class lies in its image
+  exactly when a representative lies in it.
 
 ## References
 
-* B. Mazur, *Deforming Galois representations*, in *Galois groups over `ℚ`*, MSRI Publ. 16
+* B. Mazur, _Deforming Galois representations_, in _Galois groups over $`\mathbb{Q}`_, MSRI Publ. 16
   (1989), 385–437, §§1.1–1.2.
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §3.1.
-* M. Kisin, *Moduli of finite flat group schemes and modularity*, Ann. of Math. 170 (2009),
-  §1.1 (lecture notes version: *Lectures on deformations of Galois representations*, Lecture 1).
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §3.1.
+* M. Kisin, _Moduli of finite flat group schemes and modularity_, Ann. of Math. 170 (2009),
+  §1.1 (lecture notes version: _Lectures on deformations of Galois representations_, Lecture 1).
 -/
 
 public section
@@ -89,8 +98,8 @@ variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
 
 namespace ArtinLocalAlg
 
-/-- Reducing a matrix over `A` to `k` after pushing it forward along a morphism `f : A ⟶ B` of
-`C_Λ` is reducing it to `k`. -/
+/-- Reducing a matrix over {lean}`A` to {lean}`k` after pushing it forward along a morphism
+$`f : A \longrightarrow B` of $`C_{\Lambda}` is reducing it to {lean}`k`. -/
 @[simp]
 theorem map_augmentation_map {A B : ArtinLocalAlg Λ k} (f : A ⟶ B) (a : GL n A.obj.left) :
     GeneralLinearGroup.map (B.augmentation : B.obj.left →+* k)
@@ -98,7 +107,7 @@ theorem map_augmentation_map {A B : ArtinLocalAlg Λ k} (f : A ⟶ B) (a : GL n 
       GeneralLinearGroup.map (A.augmentation : A.obj.left →+* k) a :=
   GeneralLinearGroup.ext fun i j ↦ by simp
 
-/-- Reduction to `k` is the identity on matrices over the residue field. -/
+/-- Reduction to {lean}`k` is the identity on matrices over the residue field. -/
 theorem map_augmentation_residue (a : GL n (residue Λ k).obj.left) :
     GeneralLinearGroup.map ((residue Λ k).augmentation : (residue Λ k).obj.left →+* k) a = a := by
   rw [augmentation_residue]
@@ -106,8 +115,9 @@ theorem map_augmentation_residue (a : GL n (residue Λ k).obj.left) :
   exact DFunLike.congr_fun GeneralLinearGroup.map_id a
 
 variable (n) in
-/-- The *strict kernel* `Γ̂ₙ(A)` of an object `A` of `C_Λ`: the kernel of the reduction
-`GL n A →* GL n k` along the augmentation, the matrices reducing to the identity. -/
+/-- The _strict kernel_ $`\hat{\Gamma}_n(A)` of an object {lean}`A` of $`C_{\Lambda}`: the kernel of
+the reduction $`\operatorname{GL}(n, A) \to \operatorname{GL}(n, k)` along the augmentation, the
+matrices reducing to the identity. -/
 def strictKernel (A : ArtinLocalAlg Λ k) : Subgroup (GL n A.obj.left) :=
   (GeneralLinearGroup.map (A.augmentation : A.obj.left →+* k)).ker
 
@@ -122,7 +132,7 @@ theorem mem_strictKernel_iff_apply {A : ArtinLocalAlg Λ k} {a : GL n A.obj.left
   rw [mem_strictKernel_iff, GeneralLinearGroup.ext_iff]
   simp
 
-/-- A morphism of `C_Λ` maps the strict kernel of its source into that of its target. -/
+/-- A morphism of $`C_{\Lambda}` maps the strict kernel of its source into that of its target. -/
 theorem map_mem_strictKernel {A B : ArtinLocalAlg Λ k} (f : A ⟶ B) {a : GL n A.obj.left}
     (ha : a ∈ A.strictKernel n) :
     GeneralLinearGroup.map (f.hom.left.hom : A.obj.left →+* B.obj.left) a ∈ B.strictKernel n := by
@@ -130,8 +140,8 @@ theorem map_mem_strictKernel {A B : ArtinLocalAlg Λ k} (f : A ⟶ B) {a : GL n 
   exact ha
 
 variable (n) in
-/-- The homomorphism `Γ̂ₙ(A) →* Γ̂ₙ(B)` of strict kernels induced by a morphism `f : A ⟶ B` of
-`C_Λ`, applying `f` to the matrix entries. -/
+/-- The homomorphism $`\hat{\Gamma}_n(A) \to \hat{\Gamma}_n(B)` of strict kernels induced by a
+morphism $`f : A \longrightarrow B` of $`C_{\Lambda}`, applying {lean}`f` to the matrix entries. -/
 def strictKernelMap {A B : ArtinLocalAlg Λ k} (f : A ⟶ B) : A.strictKernel n →* B.strictKernel n :=
   ((GeneralLinearGroup.map (f.hom.left.hom : A.obj.left →+* B.obj.left)).comp
     (A.strictKernel n).subtype).codRestrict _ fun a ↦ map_mem_strictKernel f a.property
@@ -152,7 +162,7 @@ theorem strictKernelMap_comp {A B C : ArtinLocalAlg Λ k} (f : A ⟶ B) (g : B �
     strictKernelMap n (f ≫ g) a = strictKernelMap n g (strictKernelMap n f a) :=
   Subtype.ext <| GeneralLinearGroup.ext fun i j ↦ by simp
 
-/-- Over the residue field the strict kernel is trivial: reduction to `k` is the identity. -/
+/-- Over the residue field the strict kernel is trivial: reduction to {lean}`k` is the identity. -/
 @[simp]
 theorem strictKernel_residue : (residue Λ k).strictKernel n = ⊥ :=
   eq_bot_iff.mpr fun a ha ↦ by
@@ -169,15 +179,15 @@ open ArtinLocalAlg
 
 variable {G : Type w} [Monoid G] [TopologicalSpace G]
 
-/-- A *lift* of the residual representation `ρbar : G →* GL n k` to an object `A` of `C_Λ`: a
-homomorphism `G →* GL n A`, continuous for the discrete topology on `A`, whose reduction along
-the augmentation `A → k` is `ρbar`. -/
+/-- A _lift_ of the residual representation {lean}`ρbar : G →* GL n k` to an object {lean}`A` of
+$`C_{\Lambda}`: a homomorphism $`G \to \operatorname{GL}(n, A)`, continuous for the discrete
+topology on {lean}`A`, whose reduction along the augmentation $`A \to k` is {lean}`ρbar`. -/
 structure Lift (ρbar : G →* GL n k) (A : ArtinLocalAlg Λ k) where
-  /-- The underlying homomorphism `G →* GL n A`. -/
+  /-- The underlying homomorphism $`G \to \operatorname{GL}(n, A)`. -/
   toMonoidHom : G →* GL n A.obj.left
-  /-- The lift is continuous for the discrete topology on `A`. -/
+  /-- The lift is continuous for the discrete topology on {lean}`A`. -/
   isLocallyConstant' : IsLocallyConstant toMonoidHom
-  /-- The lift reduces to `ρbar`. -/
+  /-- The lift reduces to {lean}`ρbar`. -/
   map_augmentation_comp' :
     (GeneralLinearGroup.map (A.augmentation : A.obj.left →+* k)).comp toMonoidHom = ρbar
 
@@ -210,7 +220,7 @@ theorem coe_toMonoidHom (ρ : Lift ρbar A) : ⇑ρ.toMonoidHom = ρ :=
 theorem coe_mk (ρ : G →* GL n A.obj.left) (h₁ h₂) : ⇑(⟨ρ, h₁, h₂⟩ : Lift ρbar A) = ρ :=
   (rfl)
 
-/-- A lift is continuous for the discrete topology on `A`. -/
+/-- A lift is continuous for the discrete topology on {lean}`A`. -/
 theorem isLocallyConstant (ρ : Lift ρbar A) : IsLocallyConstant ρ :=
   ρ.isLocallyConstant'
 
@@ -220,7 +230,8 @@ theorem map_augmentation_apply (ρ : Lift ρbar A) (g : G) :
     GeneralLinearGroup.map (A.augmentation : A.obj.left →+* k) (ρ g) = ρbar g :=
   DFunLike.congr_fun ρ.map_augmentation_comp' g
 
-/-- A residual representation admitting a lift is continuous for the discrete topology on `k`. -/
+/-- A residual representation admitting a lift is continuous for the discrete topology on {lean}`k`.
+-/
 theorem isLocallyConstant_residual (ρ : Lift ρbar A) : IsLocallyConstant ρbar := by
   have h : ⇑ρbar = GeneralLinearGroup.map (A.augmentation : A.obj.left →+* k) ∘ ρ :=
     funext fun g ↦ (ρ.map_augmentation_apply g).symm
@@ -229,7 +240,8 @@ theorem isLocallyConstant_residual (ρ : Lift ρbar A) : IsLocallyConstant ρbar
 
 section Map
 
-/-- The pushforward `g ↦ GL n f (ρ g)` of a lift `ρ` along a morphism `f : A ⟶ B` of `C_Λ`. -/
+/-- The pushforward $`g \mapsto \operatorname{GL}(n, f)(\rho(g))` of a lift {lean}`ρ` along a
+morphism $`f : A \longrightarrow B` of $`C_{\Lambda}`. -/
 def map (f : A ⟶ B) (ρ : Lift ρbar A) : Lift ρbar B where
   toMonoidHom :=
     (GeneralLinearGroup.map (f.hom.left.hom : A.obj.left →+* B.obj.left)).comp ρ.toMonoidHom
@@ -262,8 +274,8 @@ instance : Subsingleton (Lift ρbar (residue Λ k)) where
     rw [← map_augmentation_residue (ρ g), ← map_augmentation_residue (ρ' g),
       map_augmentation_apply, map_augmentation_apply]
 
-/-- The residual representation lifts to `k` exactly when it is continuous for the discrete
-topology on `k`; the lift is then unique. -/
+/-- The residual representation lifts to {lean}`k` exactly when it is continuous for the discrete
+topology on {lean}`k`; the lift is then unique. -/
 theorem nonempty_residue_iff : Nonempty (Lift ρbar (residue Λ k)) ↔ IsLocallyConstant ρbar :=
   ⟨fun ⟨ρ⟩ ↦ ρ.isLocallyConstant_residual,
    fun h ↦ ⟨⟨ρbar, h, MonoidHom.ext fun g ↦ map_augmentation_residue (ρbar g)⟩⟩⟩
@@ -294,7 +306,7 @@ end Residue
 
 section Conjugation
 
-/-- The strict kernel `Γ̂ₙ(A)` acts on lifts to `A` by conjugation. -/
+/-- The strict kernel $`\hat{\Gamma}_n(A)` acts on lifts to {lean}`A` by conjugation. -/
 instance : SMul (A.strictKernel n) (Lift ρbar A) where
   smul a ρ :=
     { toMonoidHom := (MulAut.conj (a : GL n A.obj.left)).toMonoidHom.comp ρ.toMonoidHom
@@ -310,8 +322,8 @@ instance : MulAction (A.strictKernel n) (Lift ρbar A) where
   one_smul ρ := ext fun g ↦ by simp
   mul_smul a b ρ := ext fun g ↦ by simp [mul_assoc]
 
-/-- Pushforward along a morphism `f` of `C_Λ` intertwines conjugation by `a` with conjugation by
-the image of `a`. -/
+/-- Pushforward along a morphism {lean}`f` of $`C_{\Lambda}` intertwines conjugation by {lean}`a`
+with conjugation by the image of {lean}`a`. -/
 theorem map_smul (f : A ⟶ B) (a : A.strictKernel n) (ρ : Lift ρbar A) :
     map f (a • ρ) = strictKernelMap n f a • map f ρ :=
   ext fun g ↦ by simp
@@ -323,8 +335,9 @@ end Lift
 variable (ρbar : G →* GL n k)
 
 variable (Λ) in
-/-- The *framed lifting functor* `C_Λ ⥤ Type` of the residual representation `ρbar`, sending
-`A` to the lifts of `ρbar` to `A` and a morphism to pushforward of lifts. -/
+/-- The _framed lifting functor_ $`C_{\Lambda} \to \mathbf{Type}` of the residual representation
+{lean}`ρbar`, sending $`A` to the lifts of {lean}`ρbar` to $`A` and a morphism to pushforward of
+lifts. -/
 -- Exposed so that `(liftFunctor Λ ρbar).obj A` unfolds to `Lift ρbar A` in statements.
 @[expose] def liftFunctor : ArtinLocalAlg Λ k ⥤ Type (max w v x) where
   obj A := Lift ρbar A
@@ -347,8 +360,9 @@ theorem liftFunctor_map_apply {A B : ArtinLocalAlg Λ k} (f : A ⟶ B) (ρ : Lif
     (liftFunctor Λ ρbar).map f ρ = Lift.map f ρ :=
   (rfl)
 
-/-- The *strict classes* of lifts of `ρbar` to `A`: lifts up to conjugation by the strict kernel
-`Γ̂ₙ(A)`. These are the values of the deformation functor of `ρbar`. -/
+/-- The _strict classes_ of lifts of {lean}`ρbar` to {lean}`A`: lifts up to conjugation by the
+strict kernel $`\hat{\Gamma}_n(A)`. These are the values of the deformation functor of {lean}`ρbar`.
+-/
 -- Exposed as a quotient type: code generation needs its representation in other modules.
 @[expose] def StrictClass (A : ArtinLocalAlg Λ k) : Type (max w v x) :=
   MulAction.orbitRel.Quotient (A.strictKernel n) (Lift ρbar A)
@@ -393,7 +407,8 @@ theorem lift_unique {β : Sort*} (f : Lift ρbar A → β)
     obtain ⟨ρ, rfl⟩ := mk_surjective c
     exact hg ρ
 
-/-- The pushforward of strict classes along a morphism `f : A ⟶ B` of `C_Λ`. -/
+/-- The pushforward of strict classes along a morphism $`f : A \longrightarrow B` of $`C_{\Lambda}`.
+-/
 def map (f : A ⟶ B) : StrictClass ρbar A → StrictClass ρbar B :=
   Quotient.map' (Lift.map f) fun ρ ρ' h ↦ by
     obtain ⟨a, rfl⟩ := MulAction.mem_orbit_iff.mp (MulAction.orbitRel_apply.mp h)
@@ -423,8 +438,9 @@ instance : Subsingleton (StrictClass ρbar (residue Λ k)) :=
 end StrictClass
 
 variable (Λ) in
-/-- The *deformation functor* `Def_ρbar : C_Λ ⥤ Type` of the residual representation `ρbar`,
-sending `A` to the strict classes of lifts of `ρbar` to `A`. -/
+/-- The _deformation functor_ $`\operatorname{Def}_{\bar{\rho}} : C_{\Lambda} \to \mathbf{Type}` of
+the residual representation {lean}`ρbar`, sending $`A` to the strict classes of lifts of
+{lean}`ρbar` to $`A`. -/
 -- Exposed so that `(strictClassFunctor Λ ρbar).obj A` unfolds to `StrictClass ρbar A` in
 -- statements.
 @[expose] def strictClassFunctor : ArtinLocalAlg Λ k ⥤ Type (max w v x) where
@@ -461,9 +477,9 @@ theorem toStrictClass_app_apply (A : ArtinLocalAlg Λ k) (ρ : Lift ρbar A) :
   (rfl)
 
 variable {ρbar} in
-/-- For a subfunctor `F` of the framed lifting functor whose values are stable under conjugation
-by the strict kernel, a strict class lies in the image of `F` exactly when a representative lies in
-`F`; every representative then does. -/
+/-- For a subfunctor {lean}`F` of the framed lifting functor whose values are stable under
+conjugation by the strict kernel, a strict class lies in the image of {lean}`F` exactly when a
+representative lies in {lean}`F`; every representative then does. -/
 theorem StrictClass.mk_mem_image_toStrictClass_obj_iff {A : ArtinLocalAlg Λ k}
     {F : Subfunctor (liftFunctor Λ ρbar)}
     (hF : ∀ (a : A.strictKernel n) (ρ : Lift ρbar A), ρ ∈ F.obj A → a • ρ ∈ F.obj A)

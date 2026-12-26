@@ -11,80 +11,86 @@ public import TauCeti.RingTheory.MvPowerSeries.Primitive.GaussNorm
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Coefficients
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Radius
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Monsky–Washnitzer algebra of overconvergent power series
 
-Let `R` be an ultrametric normed commutative ring. A formal power series `f = ∑ aᵥ Xᵛ` in the
-variables `σ` is *overconvergent* if it is restricted at some constant radius `ρ > 1`, that is,
-`‖aᵥ‖ ρ^|ν| → 0`. The overconvergent series form the `R`-subalgebra
+Let $`R` be an ultrametric normed commutative ring. A formal power series $`f = \sum a_v X^v` in the
+variables $`\sigma` is _overconvergent_ if it is restricted at some constant radius $`\rho > 1`,
+that is, $`\|a_v\| \rho^{|\nu|} \to 0`. The overconvergent series form the $`R`-subalgebra
 
-```text
+```
 W = R⟨X⟩† = ⋃_{ρ > 1} R{X/ρ}  ⊆  R[[X]],
 ```
 
-the algebra of Monsky and Washnitzer. Over a complete field `K` it is the basic object of
-Grosse-Klönne's dagger geometry, playing the role that the Tate algebra `K⟨X⟩` plays in rigid
-geometry: the overconvergent series are those converging on some polydisc strictly larger than
-the closed unit polydisc. Every overconvergent series is restricted at radius `1`, so `W` lies in
-the Tate algebra `T = R{X/1}` and carries the restricted Gauss norm.
+the algebra of Monsky and Washnitzer. Over a complete field $`K` it is the basic object of
+Grosse-Klönne's dagger geometry, playing the role that the Tate algebra $`K\langle X\rangle` plays
+in rigid geometry: the overconvergent series are those converging on some polydisc strictly larger
+than the closed unit polydisc. Every overconvergent series is restricted at radius $`1`, so $`W`
+lies in the Tate algebra $`T = R\{X/1\}` and carries the restricted Gauss norm.
 
 ## Main definitions
 
-* `TauCeti.Dagger.washnitzerAlgebra σ R`: the subalgebra of series restricted at some constant
-  radius `ρ > 1`.
-* `TauCeti.Dagger.washnitzerAlgebra.X`: the variables, and
-  `TauCeti.Dagger.washnitzerAlgebra.ofMvPolynomial`: the inclusion of the polynomials, with
-  `TauCeti.Dagger.washnitzerAlgebra.ofPolynomial` for one variable.
-* `TauCeti.Dagger.washnitzerAlgebra.toTate`: the inclusion of `W` into the unit-radius Tate
-  algebra.
-* `TauCeti.Dagger.washnitzerAlgebra.ofRestricted`: the inclusion into `W` of the series
-  restricted at a polyradius bounded below by some `ρ > 1`.
-* `TauCeti.Dagger.washnitzerAlgebra.renameAlgEquiv`: renaming the variables along an equivalence.
-* `TauCeti.Dagger.washnitzerAlgebra.isEmptyAlgEquiv`: with no variables, `W` is the coefficient
-  ring, via the constant coefficient.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra` of $`\sigma` and $`R`: the subalgebra of series
+  restricted at some constant radius $`\rho > 1`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.X`: the variables, and
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.ofMvPolynomial`: the inclusion of the polynomials, with
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.ofPolynomial` for one variable.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.toTate`: the inclusion of $`W` into the unit-radius
+  Tate algebra.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.ofRestricted`: the inclusion into $`W` of the series
+  restricted at a polyradius bounded below by some $`\rho > 1`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.renameAlgEquiv`: renaming the variables along an
+  equivalence.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.isEmptyAlgEquiv`: with no variables, $`W` is the
+  coefficient ring, via the constant coefficient.
 
 ## Main results
 
-* `TauCeti.Dagger.mem_washnitzerAlgebra_iff_norm_coeff_le`: for finitely many variables,
-  `f ∈ W` iff `‖aᵥ‖ ≤ C ρ^{-|ν|}` for some `ρ > 1` and `C`; such bounds follow from the
-  geometric decay `‖aᵥ‖ ≤ q ^ ⌊|ν| / c⌋` with `0 < q < 1`
-  (`MvPowerSeries.exists_norm_coeff_le_mul_inv_pow_of_le_pow`).
-* `TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_pow_eq_norm`: over a nontrivially normed
-  field the radii may be taken in the divisible hull `√|K^×|` of the value group.
-* `TauCeti.Dagger.washnitzerAlgebra.denseRange_toTate`: `W` is dense in the Tate algebra;
-  `TauCeti.Dagger.washnitzerAlgebra_toSubring_lt`: over a nontrivially normed field it is a
-  proper subring as soon as there is a variable, while `W` is everything when there is none
-  (`TauCeti.Dagger.washnitzerAlgebra_eq_top`), and then every series is a constant
-  (`TauCeti.Dagger.washnitzerAlgebra.algebraMap_surjective`).
-* `TauCeti.Dagger.eventually_isRestricted_of_mem_washnitzerAlgebra`: an overconvergent series is
-  restricted at every radius `ρ > 1` close enough to `1`, so finitely many overconvergent series
-  share such a radius.
-* `TauCeti.Dagger.exists_isRestricted_forall_norm_coeff_mul_pow_lt`: strict coefficient bounds
-  on an overconvergent series persist to some radius `ρ > 1`; by
-  `TauCeti.Dagger.exists_isRestricted_forall_mem_norm_coeff_mul_pow_lt` this holds for the
+* {forward}`TauCeti.Dagger.mem_washnitzerAlgebra_iff_norm_coeff_le`: for finitely many variables,
+  $`f \in W` iff $`\|a_v\| \le C \rho^{-|\nu|}` for some $`\rho > 1` and $`C`; such bounds follow
+  from the geometric decay $`\|a_v\| \le q^{\lfloor |\nu| / c \rfloor}` with $`0 < q < 1`
+  ({name}`MvPowerSeries.exists_norm_coeff_le_mul_inv_pow_of_le_pow`).
+* {forward}`TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_pow_eq_norm`: over a nontrivially normed
+  field the radii may be taken in the divisible hull $`\sqrt{|K^\times|}` of the value group.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.denseRange_toTate`: $`W` is dense in the Tate algebra;
+  {forward}`TauCeti.Dagger.washnitzerAlgebra_toSubring_lt`: over a nontrivially normed field it is a
+  proper subring as soon as there is a variable, while $`W` is everything when there is none
+  ({forward}`TauCeti.Dagger.washnitzerAlgebra_eq_top`), and then every series is a constant
+  ({forward}`TauCeti.Dagger.washnitzerAlgebra.algebraMap_surjective`).
+* {forward}`TauCeti.Dagger.eventually_isRestricted_of_mem_washnitzerAlgebra`: an overconvergent
+  series is restricted at every radius $`\rho > 1` close enough to $`1`, so finitely many
+  overconvergent series share such a radius.
+* {forward}`TauCeti.Dagger.exists_isRestricted_forall_norm_coeff_mul_pow_lt`: strict coefficient
+  bounds on an overconvergent series persist to some radius $`\rho > 1`; by
+  {forward}`TauCeti.Dagger.exists_isRestricted_forall_mem_norm_coeff_mul_pow_lt` this holds for the
   coefficients at any set of exponents, and by
-  `TauCeti.Dagger.eventually_isRestricted_forall_norm_coeff_mul_pow_lt` at every radius close
-  enough to `1`.
-* `TauCeti.Dagger.isUnit_washnitzerAlgebra_iff_isUnit_constantCoeff_and_norm_coeff_lt` and
-  `TauCeti.Dagger.washnitzerAlgebra.isUnit_toTate_iff`: over an ultrametric normed ring with
-  multiplicative norm an overconvergent series is a unit of `W` iff it is a unit of the Tate
+  {forward}`TauCeti.Dagger.eventually_isRestricted_forall_norm_coeff_mul_pow_lt` at every radius
+  close enough to $`1`.
+* {forward}`TauCeti.Dagger.isUnit_washnitzerAlgebra_iff_isUnit_constantCoeff_and_norm_coeff_lt` and
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.isUnit_toTate_iff`: over an ultrametric normed ring
+  with multiplicative norm an overconvergent series is a unit of $`W` iff it is a unit of the Tate
   algebra, iff its constant coefficient is a unit and strictly dominates all others, so
-  `toTate` is a local homomorphism (`TauCeti.Dagger.washnitzerAlgebra.isLocalHom_toTate`).
-  Over a field, `TauCeti.Dagger.isUnit_washnitzerAlgebra_iff` asks only for a nonzero constant
+  {forward (full := TauCeti.Dagger.washnitzerAlgebra.toTate)}`toTate` is a local homomorphism
+  ({forward}`TauCeti.Dagger.washnitzerAlgebra.isLocalHom_toTate`). Over a field,
+  {forward}`TauCeti.Dagger.isUnit_washnitzerAlgebra_iff` asks only for a nonzero constant
   coefficient. In Gauss norm form,
-  `TauCeti.Dagger.isUnit_washnitzerAlgebra_iff_norm_sub_lt` reads `|f - f(0)| < |f(0)|`.
-  Consequently `1 + c • f` is a unit for all scalars `c` near `0`
-  (`TauCeti.Dagger.washnitzerAlgebra.eventually_isUnit_one_add_smul`).
-* `TauCeti.Dagger.primitive_mem_washnitzerAlgebra` and `TauCeti.Dagger.washnitzerAlgebra.primitive`:
-  over a field of characteristic zero, termwise primitives `∑ aᵥ Xᵛ ↦ ∑ aᵥ Xᵛ⁺ᵉⁱ / (νᵢ + 1)` of
-  overconvergent series are overconvergent.
+  {forward}`TauCeti.Dagger.isUnit_washnitzerAlgebra_iff_norm_sub_lt` reads $`|f - f(0)| < |f(0)|`.
+  Consequently $`1 + c \cdot f` is a unit for all scalars $`c` near $`0`
+  ({forward}`TauCeti.Dagger.washnitzerAlgebra.eventually_isUnit_one_add_smul`).
+* {forward}`TauCeti.Dagger.primitive_mem_washnitzerAlgebra` and
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.primitive`: over a field of characteristic zero,
+  termwise primitives $`\sum a_v X^v \mapsto \sum a_v X^{v + e_i} / (\nu_i + 1)` of overconvergent
+  series are overconvergent.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.2.
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968).
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968).
 -/
 
 public section
@@ -98,7 +104,8 @@ section ConstantRadius
 
 variable {σ R : Type*} [NormedRing R]
 
-/-- Series restricted at constant radii `ρ, ρ' > 1` are both restricted at `min ρ ρ' > 1`. -/
+/-- Series restricted at constant radii $`\rho, \rho' > 1` are both restricted at
+{lean}`min ρ ρ' > 1`. -/
 private theorem isRestricted_min_of_one_lt {f g : MvPowerSeries σ R} {ρ ρ' : ℝ} (hρ : 1 < ρ)
     (hρ' : 1 < ρ') (hf : IsRestricted (fun _ : σ ↦ ρ) f) (hg : IsRestricted (fun _ : σ ↦ ρ') g) :
     IsRestricted (fun _ : σ ↦ min ρ ρ') f ∧ IsRestricted (fun _ : σ ↦ min ρ ρ') g := by
@@ -112,8 +119,8 @@ section Defs
 
 variable (σ R : Type*) [NormedCommRing R] [IsUltrametricDist R]
 
-/-- The **Monsky–Washnitzer algebra** `R⟨X⟩†` of overconvergent power series: the series
-restricted at some constant radius `ρ > 1`. -/
+/-- The *Monsky–Washnitzer algebra* $`R\langle X\rangle^\dagger` of overconvergent power series: the
+series restricted at some constant radius $`\rho > 1`. -/
 def washnitzerAlgebra : Subalgebra R (MvPowerSeries σ R) where
   carrier := {f | ∃ ρ > (1 : ℝ), IsRestricted (fun _ : σ ↦ ρ) f}
   mul_mem' := by
@@ -129,12 +136,12 @@ def washnitzerAlgebra : Subalgebra R (MvPowerSeries σ R) where
 
 variable {σ R}
 
-/-- A series is overconvergent iff it is restricted at some constant radius `ρ > 1`. -/
+/-- A series is overconvergent iff it is restricted at some constant radius $`\rho > 1`. -/
 theorem mem_washnitzerAlgebra {f : MvPowerSeries σ R} :
     f ∈ washnitzerAlgebra σ R ↔ ∃ ρ > (1 : ℝ), IsRestricted (fun _ : σ ↦ ρ) f :=
   Iff.rfl
 
-/-- An overconvergent series is restricted at every constant radius in `[0, 1]`; in particular
+/-- An overconvergent series is restricted at every constant radius in $`[0, 1]`; in particular
 it lies in the unit-radius Tate algebra. -/
 theorem isRestricted_of_mem_washnitzerAlgebra {f : MvPowerSeries σ R}
     (hf : f ∈ washnitzerAlgebra σ R) {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) :
@@ -146,8 +153,8 @@ theorem isRestricted_of_mem_washnitzerAlgebra {f : MvPowerSeries σ R}
 theorem C_mem_washnitzerAlgebra (a : R) : C a ∈ washnitzerAlgebra σ R :=
   ⟨2, one_lt_two, isRestricted_C _ a⟩
 
-/-- An overconvergent series is restricted at every constant radius `ρ > 1` close enough to `1`.
-This allows one radius to be chosen for finitely many overconvergent series at once. -/
+/-- An overconvergent series is restricted at every constant radius $`\rho > 1` close enough to
+$`1`. This allows one radius to be chosen for finitely many overconvergent series at once. -/
 theorem eventually_isRestricted_of_mem_washnitzerAlgebra {f : MvPowerSeries σ R}
     (hf : f ∈ washnitzerAlgebra σ R) :
     ∀ᶠ ρ in 𝓝[>] (1 : ℝ), IsRestricted (fun _ : σ ↦ ρ) f := by
@@ -160,8 +167,8 @@ theorem coe_mem_washnitzerAlgebra (p : MvPolynomial σ R) :
     (p : MvPowerSeries σ R) ∈ washnitzerAlgebra σ R :=
   ⟨2, one_lt_two, p.isRestricted _⟩
 
-/-- **Overconvergence by coefficient bounds.** For finitely many variables, a series is
-overconvergent iff its coefficients satisfy `‖aᵥ‖ ≤ C ρ^{-|ν|}` for some `ρ > 1` and `C`. -/
+/-- *Overconvergence by coefficient bounds.* For finitely many variables, a series is overconvergent
+iff its coefficients satisfy $`\|a_v\| \le C \rho^{-|\nu|}` for some $`\rho > 1` and {name}`C`. -/
 theorem mem_washnitzerAlgebra_iff_norm_coeff_le [Finite σ] {f : MvPowerSeries σ R} :
     f ∈ washnitzerAlgebra σ R ↔ ∃ ρ > (1 : ℝ), ∃ C : ℝ, ∀ ν : σ →₀ ℕ,
       ‖coeff ν f‖ ≤ C * (ρ ^ ν.degree)⁻¹ := by
@@ -208,8 +215,9 @@ theorem algebraMap_surjective [IsEmpty σ] :
   obtain ⟨c, hc⟩ := C_surjective (σ := σ) (f : MvPowerSeries σ R)
   exact ⟨c, Subtype.ext (by simpa [MvPowerSeries.algebraMap_apply] using hc)⟩
 
-/-- **Renaming the variables of overconvergent series.** Renaming along an equivalence
-`e : σ ≃ τ` is an `R`-algebra isomorphism `R⟨X_σ⟩† ≃ R⟨X_τ⟩†`. -/
+/-- *Renaming the variables of overconvergent series.* Renaming along an equivalence
+$`e : \sigma \simeq \tau` is an {lean}`R`-algebra isomorphism
+$`R\langle X_\sigma\rangle^\dagger \simeq R\langle X_\tau\rangle^\dagger`. -/
 noncomputable def renameAlgEquiv {τ : Type*} (e : σ ≃ τ) :
     washnitzerAlgebra σ R ≃ₐ[R] washnitzerAlgebra τ R :=
   AlgEquiv.ofCommutes
@@ -226,11 +234,11 @@ theorem coe_renameAlgEquiv {τ : Type*} (e : σ ≃ τ) (f : washnitzerAlgebra �
   (rfl)
 
 variable (σ R) in
-/-- The variable `Xᵢ` as an element of the Monsky–Washnitzer algebra. -/
+/-- The variable $`X_i` as an element of the Monsky–Washnitzer algebra. -/
 noncomputable def X (i : σ) : washnitzerAlgebra σ R :=
   ⟨MvPowerSeries.X i, 2, one_lt_two, isRestricted_X _ i⟩
 
-/-- The variable `Xᵢ ∈ W` is the formal variable `Xᵢ`. -/
+/-- The variable $`X_i \in W` is the formal variable $`X_i`. -/
 @[simp]
 theorem coe_X (i : σ) : (X σ R i : MvPowerSeries σ R) = MvPowerSeries.X i :=
   (rfl)
@@ -256,7 +264,7 @@ noncomputable def ofMvPolynomial : MvPolynomial σ R →ₐ[R] washnitzerAlgebra
   (MvPolynomial.coeToMvPowerSeries.algHom R).codRestrict _ fun p ↦ by
     simpa [MvPolynomial.coeToMvPowerSeries.algHom_apply] using coe_mem_washnitzerAlgebra p
 
-/-- A polynomial viewed in `W` is the polynomial viewed as a power series. -/
+/-- A polynomial viewed in $`W` is the polynomial viewed as a power series. -/
 @[simp]
 theorem coe_ofMvPolynomial (p : MvPolynomial σ R) :
     (ofMvPolynomial σ R p : MvPowerSeries σ R) = p := by
@@ -274,7 +282,7 @@ theorem coe_ofPolynomial (p : Polynomial R) :
     (ofPolynomial R p : PowerSeries R) = p := by
   simp [ofPolynomial, Polynomial.coeToPowerSeries.algHom_apply]
 
-/-- The one-variable polynomial inclusion sends `Polynomial.X` to the variable of `W`. -/
+/-- The one-variable polynomial inclusion sends {name}`Polynomial.X` to the variable of $`W`. -/
 @[simp]
 theorem ofPolynomial_X : ofPolynomial R Polynomial.X = X Unit R () :=
   Subtype.ext (by simp [PowerSeries.X_apply])
@@ -283,7 +291,7 @@ theorem ofPolynomial_X : ofPolynomial R Polynomial.X = X Unit R () :=
 theorem ofPolynomial_injective : Function.Injective (ofPolynomial R) :=
   fun p q h ↦ Polynomial.coe_injective R (by simpa using congrArg Subtype.val h)
 
-/-- The polynomial inclusion sends the polynomial variables to the variables of `W`. -/
+/-- The polynomial inclusion sends the polynomial variables to the variables of $`W`. -/
 @[simp]
 theorem ofMvPolynomial_X (i : σ) : ofMvPolynomial σ R (MvPolynomial.X i) = X σ R i :=
   Subtype.ext (by simp)
@@ -293,8 +301,8 @@ theorem ofMvPolynomial_injective : Function.Injective (ofMvPolynomial σ R) :=
   fun p q h ↦ MvPolynomial.coe_inj.1 (by simpa using congrArg Subtype.val h)
 
 variable (σ R) in
-/-- The inclusion of the Monsky–Washnitzer algebra into the unit-radius Tate algebra `R{X/1}`,
-through which `W` carries the Gauss norm. -/
+/-- The inclusion of the Monsky–Washnitzer algebra into the unit-radius Tate algebra $`R\{X/1\}`,
+through which $`W` carries the Gauss norm. -/
 noncomputable def toTate :
     washnitzerAlgebra σ R →ₐ[R] IsRestricted.subring (R := R) (fun _ : σ ↦ (1 : ℝ)) where
   __ := Subring.inclusion washnitzerAlgebra_toSubring_le
@@ -310,7 +318,7 @@ theorem coe_toTate (f : washnitzerAlgebra σ R) :
 theorem toTate_injective : Function.Injective (toTate σ R) :=
   fun f g h ↦ Subtype.ext (by simpa using congrArg Subtype.val h)
 
-/-- The inclusion into the Tate algebra sends the variable `Xᵢ` to the variable `Xᵢ`. -/
+/-- The inclusion into the Tate algebra sends the variable $`X_i` to the variable $`X_i`. -/
 @[simp]
 theorem toTate_X (i : σ) :
     toTate σ R (X σ R i) = ⟨MvPowerSeries.X i, isRestricted_monomial _ (Finsupp.single i 1) 1⟩ :=
@@ -323,8 +331,8 @@ theorem denseRange_toTate : DenseRange (toTate σ R) := by
   rintro _ ⟨f, rfl⟩
   exact ⟨⟨f, 2, one_lt_two, f.property⟩, Subtype.ext (by simp)⟩
 
-/-- For a polyradius `c` bounded below by some `ρ > 1`, the inclusion of the series restricted at
-`c` into the Monsky–Washnitzer algebra. -/
+/-- For a polyradius {lean}`c` bounded below by some $`\rho > 1`, the inclusion of the series
+restricted at {lean}`c` into the Monsky–Washnitzer algebra. -/
 noncomputable def ofRestricted {c : σ → ℝ} {ρ : ℝ} (hρ : 1 < ρ) (hc : ∀ i, ρ ≤ c i) :
     IsRestricted.subring (R := R) c →ₐ[R] washnitzerAlgebra σ R where
   toRingHom := (IsRestricted.subring (R := R) c).subtype.codRestrict
@@ -345,26 +353,26 @@ theorem renameAlgEquiv_ofMvPolynomial {τ : Type*} (e : σ ≃ τ) (p : MvPolyno
       ofMvPolynomial τ R (MvPolynomial.rename e p) :=
   Subtype.ext (by simp [_root_.MvPowerSeries.rename_coe])
 
-/-- Renaming the variables along `e` sends the variable `Xᵢ` to `X_{e i}`. -/
+/-- Renaming the variables along {lean}`e` sends the variable $`X_i` to $`X_{e i}`. -/
 @[simp]
 theorem renameAlgEquiv_X {τ : Type*} (e : σ ≃ τ) (i : σ) :
     renameAlgEquiv e (X σ R i) = X τ R (e i) := by
   rw [← ofMvPolynomial_X, renameAlgEquiv_ofMvPolynomial, MvPolynomial.rename_X, ofMvPolynomial_X]
 
 variable (σ R) in
-/-- **Overconvergent series in no variables.** With no variables every series is a constant, so
-the constant coefficient is an `R`-algebra isomorphism `R⟨⟩† ≃ R`. -/
+/-- *Overconvergent series in no variables.* With no variables every series is a constant, so
+the constant coefficient is an {lean}`R`-algebra isomorphism $`R\langle\rangle^\dagger \simeq R`. -/
 noncomputable def isEmptyAlgEquiv [IsEmpty σ] : washnitzerAlgebra σ R ≃ₐ[R] R :=
   (Subalgebra.equivOfEq _ _ washnitzerAlgebra_eq_top).trans <|
     Subalgebra.topEquiv.trans (_root_.MvPowerSeries.isEmptyEquiv σ R)
 
-/-- The isomorphism `R⟨⟩† ≃ R` is the constant coefficient. -/
+/-- The isomorphism $`R\langle\rangle^\dagger \simeq R` is the constant coefficient. -/
 @[simp]
 theorem isEmptyAlgEquiv_apply [IsEmpty σ] (f : washnitzerAlgebra σ R) :
     isEmptyAlgEquiv σ R f = constantCoeff (f : MvPowerSeries σ R) :=
   (rfl)
 
-/-- The inverse of `R⟨⟩† ≃ R` sends a scalar to the constant series. -/
+/-- The inverse of $`R\langle\rangle^\dagger \simeq R` sends a scalar to the constant series. -/
 @[simp]
 theorem coe_isEmptyAlgEquiv_symm_apply [IsEmpty σ] (r : R) :
     ((isEmptyAlgEquiv σ R).symm r : MvPowerSeries σ R) = C r :=
@@ -372,10 +380,10 @@ theorem coe_isEmptyAlgEquiv_symm_apply [IsEmpty σ] (r : R) :
 
 end washnitzerAlgebra
 
-/-- **Radius selection on a set of exponents.** If the coefficients of an overconvergent series at
-the exponents in `S` all have norm strictly less than `r`, then for some radius `ρ > 1` at which
-the series is restricted, the weighted coefficient norms `‖aᵥ‖ ρ^|ν|` with `ν ∈ S` are still
-strictly less than `r`. -/
+/-- *Radius selection on a set of exponents.* If the coefficients of an overconvergent series at the
+exponents in {lean}`S` all have norm strictly less than {lean}`r`, then for some radius $`\rho > 1`
+at which the series is restricted, the weighted coefficient norms $`\|a_v\| \rho^{|\nu|}` with
+$`\nu \in S` are still strictly less than {lean}`r`. -/
 theorem exists_isRestricted_forall_mem_norm_coeff_mul_pow_lt {f : MvPowerSeries σ R}
     (hf : f ∈ washnitzerAlgebra σ R) {S : Set (σ →₀ ℕ)} {r : ℝ}
     (h : ∀ t ∈ S, ‖coeff t f‖ < r) :
@@ -406,9 +414,9 @@ theorem exists_isRestricted_forall_mem_norm_coeff_mul_pow_lt {f : MvPowerSeries 
       (pow_le_pow_left₀ (zero_le_one.trans (le_of_lt hρ)) hρ₀'.le _)
       (norm_nonneg _)).trans_lt (not_le.1 ht)
 
-/-- **Radius selection.** If every coefficient of an overconvergent series has norm strictly less
-than `r`, then for some radius `ρ > 1` at which the series is restricted, every weighted
-coefficient norm `‖aᵥ‖ ρ^|ν|` is still strictly less than `r`. -/
+/-- *Radius selection.* If every coefficient of an overconvergent series has norm strictly less
+than {lean}`r`, then for some radius $`\rho > 1` at which the series is restricted, every weighted
+coefficient norm $`\|a_v\| \rho^{|\nu|}` is still strictly less than {lean}`r`. -/
 theorem exists_isRestricted_forall_norm_coeff_mul_pow_lt {f : MvPowerSeries σ R}
     (hf : f ∈ washnitzerAlgebra σ R) {r : ℝ} (h : ∀ t, ‖coeff t f‖ < r) :
     ∃ ρ > (1 : ℝ), IsRestricted (fun _ : σ ↦ ρ) f ∧ ∀ t, ‖coeff t f‖ * ρ ^ t.degree < r := by
@@ -416,11 +424,11 @@ theorem exists_isRestricted_forall_norm_coeff_mul_pow_lt {f : MvPowerSeries σ R
     exists_isRestricted_forall_mem_norm_coeff_mul_pow_lt hf (S := Set.univ) fun t _ ↦ h t
   exact ⟨ρ, hρ, hf, fun t ↦ hρt t trivial⟩
 
-/-- **Radius selection near `1`.** If every coefficient of an overconvergent series has norm
-strictly less than `r`, then at every radius `ρ > 1` close enough to `1` the series is restricted
-and every weighted coefficient norm `‖aᵥ‖ ρ^|ν|` is still strictly less than `r`. Unlike
-`exists_isRestricted_forall_norm_coeff_mul_pow_lt`, this allows one radius to be chosen for
-finitely many series at once. -/
+/-- *Radius selection near $`1`.* If every coefficient of an overconvergent series has norm strictly
+less than {lean}`r`, then at every radius $`\rho > 1` close enough to $`1` the series is restricted
+and every weighted coefficient norm $`\|a_v\| \rho^{|\nu|}` is still strictly less than {lean}`r`.
+Unlike {name}`exists_isRestricted_forall_norm_coeff_mul_pow_lt`, this allows one radius to be chosen
+for finitely many series at once. -/
 theorem eventually_isRestricted_forall_norm_coeff_mul_pow_lt {f : MvPowerSeries σ R}
     (hf : f ∈ washnitzerAlgebra σ R) {r : ℝ} (h : ∀ t, ‖coeff t f‖ < r) :
     ∀ᶠ ρ in 𝓝[>] (1 : ℝ),
@@ -437,9 +445,9 @@ section NontriviallyNormedField
 
 variable {σ K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-/-- **Radii in the divisible hull of the value group suffice.** Over a nontrivially normed field
-`K`, a series is overconvergent iff it is restricted at some radius `ρ > 1` with `ρ^m = ‖a‖` for
-some `m ≠ 0` and `a ∈ K`. -/
+/-- *Radii in the divisible hull of the value group suffice.* Over a nontrivially normed field
+{lean}`K`, a series is overconvergent iff it is restricted at some radius $`\rho > 1` with
+$`\rho^m = \|a\|` for some $`m \ne 0` and $`a \in K`. -/
 theorem mem_washnitzerAlgebra_iff_exists_pow_eq_norm {f : MvPowerSeries σ K} :
     f ∈ washnitzerAlgebra σ K ↔
       ∃ ρ > (1 : ℝ), (∃ m ≠ 0, ∃ a : K, ρ ^ m = ‖a‖) ∧ IsRestricted (fun _ : σ ↦ ρ) f := by
@@ -459,7 +467,8 @@ theorem mem_washnitzerAlgebra_iff_exists_pow_eq_norm {f : MvPowerSeries σ K} :
   exact hm.le
 
 omit [IsUltrametricDist K] in
-/-- The series `∑ₖ c^⌊√k⌋ Xᵢᵏ` for `‖c‖ < 1` is restricted at unit radius. -/
+/-- The series $`\sum_k c^{\lfloor\sqrt{k}\rfloor} X_i^k` for $`\|c\| < 1` is restricted at unit
+radius. -/
 private theorem isRestricted_one_sqrtSeries [DecidableEq σ] {c : K} (hc1 : ‖c‖ < 1) (i : σ)
     {f : MvPowerSeries σ K}
     (hcoeff : ∀ t, coeff t f = if t = Finsupp.single i (t i) then c ^ Nat.sqrt (t i) else 0) :
@@ -479,8 +488,9 @@ private theorem isRestricted_one_sqrtSeries [DecidableEq σ] {c : K} (hc1 : ‖c
   · rw [norm_zero] at ht
     exact absurd ht (not_le.2 hε)
 
-/-- The series `∑ₖ c^⌊√k⌋ Xᵢᵏ` for `0 < ‖c‖ < 1` is not overconvergent: its weighted coefficients at
-radius `ρ > 1` grow along `k = m²` like `(‖c‖ ρ^m)^m`. -/
+/-- The series $`\sum_k c^{\lfloor\sqrt{k}\rfloor} X_i^k` for $`0 < \|c\| < 1` is not
+overconvergent: its weighted coefficients at radius $`\rho > 1` grow along $`k = m^2` like
+$`(\|c\| \rho^m)^m`. -/
 private theorem sqrtSeries_notMem_washnitzerAlgebra [DecidableEq σ] {c : K} (hc0 : 0 < ‖c‖)
     (i : σ) {f : MvPowerSeries σ K}
     (hcoeff : ∀ t, coeff t f = if t = Finsupp.single i (t i) then c ^ Nat.sqrt (t i) else 0) :
@@ -505,9 +515,9 @@ private theorem sqrtSeries_notMem_washnitzerAlgebra [DecidableEq σ] {c : K} (hc
   simp only [Function.comp_apply, Finsupp.degree_single] at hm1
   exact (hge m hm2).not_gt hm1
 
-/-- A unit-radius restricted series which is not overconvergent: `∑ₖ c^⌊√k⌋ Xᵢᵏ` for any
-`0 < ‖c‖ < 1`, whose weighted coefficients at radius `ρ > 1` grow along `k = m²` like
-`(‖c‖ ρ^m)^m`. -/
+/-- A unit-radius restricted series which is not overconvergent:
+$`\sum_k c^{\lfloor\sqrt{k}\rfloor} X_i^k` for any $`0 < \|c\| < 1`, whose weighted coefficients at
+radius $`\rho > 1` grow along $`k = m^2` like $`(\|c\| \rho^m)^m`. -/
 private theorem exists_isRestricted_one_notMem_washnitzerAlgebra [Nonempty σ] :
     ∃ f : MvPowerSeries σ K, IsRestricted (fun _ : σ ↦ (1 : ℝ)) f ∧
       f ∉ washnitzerAlgebra σ K := by
@@ -551,8 +561,8 @@ private theorem isUnit_constantCoeff_of_isUnit_toTate {f : washnitzerAlgebra σ 
     IsUnit (constantCoeff (f : MvPowerSeries σ R)) :=
   hf.map (constantCoeff.comp (IsRestricted.subring (R := R) (fun _ : σ ↦ (1 : ℝ))).subtype)
 
-/-- **Units of the Monsky–Washnitzer algebra.** Over an ultrametric normed commutative ring with
-multiplicative norm, an overconvergent series is a unit of `W` iff its constant coefficient is a
+/-- *Units of the Monsky–Washnitzer algebra.* Over an ultrametric normed commutative ring with
+multiplicative norm, an overconvergent series is a unit of $`W` iff its constant coefficient is a
 unit and strictly dominates the norm of every other coefficient. -/
 theorem isUnit_washnitzerAlgebra_iff_isUnit_constantCoeff_and_norm_coeff_lt [Nontrivial R]
     (f : washnitzerAlgebra σ R) :
@@ -612,16 +622,16 @@ end NormMulClass
 
 variable {σ K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- **Units of the Monsky–Washnitzer algebra over a field.** Over an ultrametric normed field, an
-overconvergent series is a unit of `W` iff its constant coefficient is nonzero and strictly
+/-- *Units of the Monsky–Washnitzer algebra over a field.* Over an ultrametric normed field, an
+overconvergent series is a unit of $`W` iff its constant coefficient is nonzero and strictly
 dominates the norm of every other coefficient. -/
 theorem isUnit_washnitzerAlgebra_iff (f : washnitzerAlgebra σ K) :
     IsUnit f ↔ constantCoeff (f : MvPowerSeries σ K) ≠ 0 ∧
       ∀ t ≠ 0, ‖coeff t (f : MvPowerSeries σ K)‖ < ‖constantCoeff (f : MvPowerSeries σ K)‖ := by
   rw [isUnit_washnitzerAlgebra_iff_isUnit_constantCoeff_and_norm_coeff_lt, isUnit_iff_ne_zero]
 
-/-- **The unit criterion in Gauss norm form.** An overconvergent series `f` is a unit of `W` iff
-`|f - f(0)| < |f(0)|` for the Gauss norm of the Tate algebra. -/
+/-- *The unit criterion in Gauss norm form.* An overconvergent series {lean}`f` is a unit of $`W`
+iff $`|f - f(0)| < |f(0)|` for the Gauss norm of the Tate algebra. -/
 theorem isUnit_washnitzerAlgebra_iff_norm_sub_lt (f : washnitzerAlgebra σ K) :
     IsUnit f ↔ ‖washnitzerAlgebra.toTate σ K f -
         algebraMap K _ (constantCoeff (f : MvPowerSeries σ K))‖ <
@@ -630,9 +640,9 @@ theorem isUnit_washnitzerAlgebra_iff_norm_sub_lt (f : washnitzerAlgebra σ K) :
     ← forall_norm_coeff_sub_C_lt_iff]
   simp [coe_algebraMap_isRestrictedSubring]
 
-/-- **Small perturbations of `1` are units.** Over an ultrametric normed field, for every
-overconvergent series `f`, `1 + c • f` is a unit of the Monsky–Washnitzer algebra for all scalars
-`c` near `0`. -/
+/-- *Small perturbations of $`1` are units.* Over an ultrametric normed field, for every
+overconvergent series {lean}`f`, $`1 + c \cdot f` is a unit of the Monsky–Washnitzer algebra for all
+scalars $`c` near $`0`. -/
 theorem washnitzerAlgebra.eventually_isUnit_one_add_smul (f : washnitzerAlgebra σ K) :
     ∀ᶠ c in 𝓝 (0 : K), IsUnit (1 + c • f) := by
   have hc : ∀ᶠ c in 𝓝 (0 : K), ‖c‖ * ‖washnitzerAlgebra.toTate σ K f‖ < 1 :=
@@ -653,9 +663,10 @@ section Primitive
 
 variable {σ K : Type*} [NormedField K] [IsUltrametricDist K] [CharZero K]
 
-/-- **Primitives of overconvergent series are overconvergent.** Over an ultrametric normed field
-of characteristic zero, the termwise primitive with respect to `Xᵢ` of an overconvergent series is
-overconvergent. See `MvPowerSeries.IsRestricted.primitive` for the radius-by-radius version. -/
+/-- *Primitives of overconvergent series are overconvergent.* Over an ultrametric normed field of
+characteristic zero, the termwise primitive with respect to $`X_i` of an overconvergent series is
+overconvergent. See {name}`MvPowerSeries.IsRestricted.primitive` for the radius-by-radius version.
+-/
 theorem primitive_mem_washnitzerAlgebra {f : MvPowerSeries σ K} (hf : f ∈ washnitzerAlgebra σ K)
     (i : σ) : MvPowerSeries.primitive i f ∈ washnitzerAlgebra σ K := by
   obtain ⟨ρ, hρ, hf⟩ := hf
@@ -663,14 +674,14 @@ theorem primitive_mem_washnitzerAlgebra {f : MvPowerSeries σ K} (hf : f ∈ was
   exact ⟨ρ', h1, hf.primitive (fun _ ↦ zero_le_one.trans h1.le) (fun _ ↦ h2.le) h2⟩
 
 variable (σ K) in
-/-- The termwise primitive with respect to `Xᵢ`, as a `K`-linear endomorphism of the
+/-- The termwise primitive with respect to $`X_i`, as a {lean}`K`-linear endomorphism of the
 Monsky–Washnitzer algebra. -/
 noncomputable def washnitzerAlgebra.primitive (i : σ) :
     washnitzerAlgebra σ K →ₗ[K] washnitzerAlgebra σ K :=
   (MvPowerSeries.primitive i ∘ₗ (washnitzerAlgebra σ K).toSubmodule.subtype).codRestrict
     (washnitzerAlgebra σ K).toSubmodule fun f ↦ primitive_mem_washnitzerAlgebra f.property i
 
-/-- The primitive in `W` is the termwise primitive of the underlying series. -/
+/-- The primitive in $`W` is the termwise primitive of the underlying series. -/
 @[simp]
 theorem washnitzerAlgebra.coe_primitive (i : σ) (f : washnitzerAlgebra σ K) :
     (washnitzerAlgebra.primitive σ K i f : MvPowerSeries σ K) = MvPowerSeries.primitive i f :=

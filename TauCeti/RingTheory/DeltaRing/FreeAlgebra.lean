@@ -7,48 +7,56 @@ module
 
 public import TauCeti.RingTheory.DeltaRing.Free
 public import TauCeti.RingTheory.DeltaRing.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Free `δ`-algebras over a `δ`-ring
+# Free $`\delta`-algebras over a $`\delta`-ring
 
-Fix a prime `p`, a `δ`-ring `B` and a type `S`. The free `δ`-`B`-algebra on `S` is
-`B ⊗[ℤ] FreeDeltaRing p S = B[x_{s,n} | s ∈ S, n ∈ ℕ]`, with the tensor product `δ`-structure
-(`TauCeti.DeltaRing.tensorProduct`), so that `b ↦ b ⊗ 1` is a `δ`-map and
-`δ x_{s,n} = x_{s,n+1}`. It is free on `S` among `δ`-rings under `B`: for a `δ`-ring `D` whose
-structure map `B → D` is a `δ`-map, the `B`-algebra maps `FreeDeltaAlgebra p B S → D` that are
-`δ`-maps correspond to functions `S → D`, by restriction to the generators `x_{s,0}`
-(`TauCeti.FreeDeltaAlgebra.lift`). This is the construction used to freely `δ`-adjoin
-elements to a `δ`-ring (Bhatt and Scholze, *Prisms and prismatic cohomology*, Lemma 2.11 and
+Fix a prime $`p`, a $`\delta`-ring $`B` and a type $`S`. The free $`\delta`-$`B`-algebra on $`S` is
+$`B \otimes_{\mathbb{Z}} \operatorname{FreeDeltaRing}(p, S) = B[x_{s,n} \mid s \in S, n \in \mathbb{N}]`,
+with the tensor product $`\delta`-structure ({name}`TauCeti.DeltaRing.tensorProduct`), so that
+$`b \mapsto b \otimes 1` is a $`\delta`-map and $`\delta x_{s,n} = x_{s,n+1}`. It is free on $`S`
+among $`\delta`-rings under $`B`: for a $`\delta`-ring $`D` whose structure map $`B \to D` is a
+$`\delta`-map, the $`B`-algebra maps $`\operatorname{FreeDeltaAlgebra}(p, B, S) \to D` that are
+$`\delta`-maps correspond to functions $`S \to D`, by restriction to the generators $`x_{s,0}`
+({forward}`TauCeti.FreeDeltaAlgebra.lift`). This is the construction used to freely $`\delta`-adjoin
+elements to a $`\delta`-ring (Bhatt and Scholze, _Prisms and prismatic cohomology_, Lemma 2.11 and
 Remark 2.7).
 
-As for `TauCeti.FreeDeltaRing`, the free `δ`-algebra is a type synonym, here for
-`B ⊗[ℤ] FreeDeltaRing p S`, so that its `δ`-structure is an instance only on the synonym.
+As for {name}`TauCeti.FreeDeltaRing`, the free $`\delta`-algebra is a type synonym, here for
+$`B \otimes_{\mathbb{Z}} \operatorname{FreeDeltaRing}(p, S)`, so that its $`\delta`-structure is an
+instance only on the synonym.
 
 ## Main definitions
 
-* `TauCeti.FreeDeltaAlgebra p B S`: the free `δ`-`B`-algebra on `S`, with generators
-  `TauCeti.FreeDeltaAlgebra.X s n` standing for `x_{s,n}`.
-* `TauCeti.FreeDeltaAlgebra.ofFreeDeltaRing`: the inclusion of the free `δ`-ring, a `δ`-map
-  (`TauCeti.FreeDeltaAlgebra.isDeltaMap_ofFreeDeltaRing`).
-* `TauCeti.FreeDeltaAlgebra.lift`: the universal property, `(S → D) ≃` the `B`-algebra maps
-  `FreeDeltaAlgebra p B S →ₐ[B] D` that are `δ`-maps.
+* {forward}`TauCeti.FreeDeltaAlgebra` of $`p`, $`B` and $`S`: the free $`\delta`-$`B`-algebra on
+  $`S`, with generators {forward}`TauCeti.FreeDeltaAlgebra.X` applied to $`s` and $`n` standing for
+  $`x_{s,n}`.
+* {forward}`TauCeti.FreeDeltaAlgebra.ofFreeDeltaRing`: the inclusion of the free $`\delta`-ring, a
+  $`\delta`-map ({forward}`TauCeti.FreeDeltaAlgebra.isDeltaMap_ofFreeDeltaRing`).
+* {forward}`TauCeti.FreeDeltaAlgebra.lift`: the universal property, $`(S \to D) \simeq` the
+  $`B`-algebra maps from {forward_lean (ns := TauCeti)}`FreeDeltaAlgebra p B S` to $`D` that are
+  $`\delta`-maps.
 
 ## Main results
 
-* `TauCeti.FreeDeltaAlgebra.isDeltaMap_algebraMap`: the structure map `B → FreeDeltaAlgebra p B S`
-  is a `δ`-map.
-* `TauCeti.FreeDeltaAlgebra.delta_X`: `δ x_{s,n} = x_{s,n+1}`.
-* `TauCeti.FreeDeltaAlgebra.frobenius_X`: `φ x_{s,n} = x_{s,n} ^ p + p * x_{s,n+1}`.
-* `TauCeti.FreeDeltaAlgebra.lift_apply_X`: the `δ`-map attached to `f` sends `x_{s,n}` to
-  `δ^[n] (f s)`.
-* `TauCeti.FreeDeltaAlgebra.algHom_ext`: `B`-algebra maps out of the free `δ`-algebra agreeing
-  on every `x_{s,n}` are equal.
-* `TauCeti.FreeDeltaAlgebra.isDeltaMap_ext`: `B`-algebra `δ`-maps out of the free `δ`-algebra
-  agreeing on every `x_{s,0}` are equal.
+* {forward}`TauCeti.FreeDeltaAlgebra.isDeltaMap_algebraMap`: the structure map
+  $`B \to \operatorname{FreeDeltaAlgebra}(p, B, S)` is a $`\delta`-map.
+* {forward}`TauCeti.FreeDeltaAlgebra.delta_X`: $`\delta x_{s,n} = x_{s,n+1}`.
+* {forward}`TauCeti.FreeDeltaAlgebra.frobenius_X`:
+  $`\varphi(x_{s,n}) = x_{s,n}^p + p \cdot x_{s,n+1}`.
+* {forward}`TauCeti.FreeDeltaAlgebra.lift_apply_X`: the $`\delta`-map attached to $`f` sends
+  $`x_{s,n}` to $`\delta^n (f s)`.
+* {forward}`TauCeti.FreeDeltaAlgebra.algHom_ext`: $`B`-algebra maps out of the free
+  $`\delta`-algebra agreeing on every $`x_{s,n}` are equal.
+* {forward}`TauCeti.FreeDeltaAlgebra.isDeltaMap_ext`: $`B`-algebra $`\delta`-maps out of the free
+  $`\delta`-algebra agreeing on every $`x_{s,0}` are equal.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Remark 2.7 and Lemma 2.11.
 -/
 
@@ -62,10 +70,12 @@ namespace TauCeti
 
 open DeltaRing
 
-/-- The free `δ`-algebra on a type `S` over a ring `B`, for the prime `p`: the polynomial ring
-`B ⊗[ℤ] FreeDeltaRing p S = B[x_{s,n} | s ∈ S, n ∈ ℕ]`. When `B` is a `δ`-ring it carries the
-tensor product `δ`-structure, with `δ x_{s,n} = x_{s,n+1}` (`TauCeti.FreeDeltaAlgebra.delta_X`),
-and is free on `S` among `δ`-rings under `B` (`TauCeti.FreeDeltaAlgebra.lift`). -/
+/-- The free $`\delta`-algebra on a type {lean}`S` over a ring {lean}`B`, for the prime {lean}`p`:
+the polynomial ring
+$`B \otimes_{\mathbb{Z}} \operatorname{FreeDeltaRing}(p, S) = B[x_{s,n} \mid s \in S, n \in \mathbb{N}]`.
+When {lean}`B` is a $`\delta`-ring it carries the tensor product $`\delta`-structure, with
+$`\delta x_{s,n} = x_{s,n+1}` ({forward}`TauCeti.FreeDeltaAlgebra.delta_X`), and is free on
+{lean}`S` among $`\delta`-rings under {lean}`B` ({forward}`TauCeti.FreeDeltaAlgebra.lift`). -/
 def FreeDeltaAlgebra (p : ℕ) (B : Type*) [CommRing B] (S : Type*) : Type _ :=
   B ⊗[ℤ] FreeDeltaRing p S
 
@@ -79,39 +89,40 @@ instance instCommRing : CommRing (FreeDeltaAlgebra p B S) :=
 instance instAlgebra : Algebra B (FreeDeltaAlgebra p B S) :=
   inferInstanceAs (Algebra B (B ⊗[ℤ] FreeDeltaRing p S))
 
-/-- The free `δ`-algebra on `S` over `B` is the tensor product `B ⊗[ℤ] FreeDeltaRing p S`. -/
+/-- The free $`\delta`-algebra on {lean}`S` over {lean}`B` is the tensor product
+{lean}`B ⊗[ℤ] FreeDeltaRing p S`. -/
 def equivTensorProduct : FreeDeltaAlgebra p B S ≃ₐ[B] B ⊗[ℤ] FreeDeltaRing p S :=
   AlgEquiv.refl
 
 variable {p B S}
 
-/-- The generator `x_{s,n}` of the free `δ`-algebra, the image of the generator of the free
-`δ`-ring. -/
+/-- The generator $`x_{s,n}` of the free $`\delta`-algebra, the image of the generator of the free
+$`\delta`-ring. -/
 def X (s : S) (n : ℕ) : FreeDeltaAlgebra p B S :=
   (equivTensorProduct p B S).symm ((1 : B) ⊗ₜ FreeDeltaRing.X s n)
 
-/-- The identification with the tensor product sends `x_{s,n}` to `1 ⊗ x_{s,n}`. -/
+/-- The identification with the tensor product sends $`x_{s,n}` to $`1 \otimes x_{s,n}`. -/
 @[simp]
 theorem equivTensorProduct_X (s : S) (n : ℕ) :
     equivTensorProduct p B S (X s n) = (1 : B) ⊗ₜ FreeDeltaRing.X s n :=
   (equivTensorProduct p B S).apply_symm_apply _
 
 variable (B) in
-/-- The inclusion of the free `δ`-ring, `x_{s,n} ↦ x_{s,n}`, as the ring homomorphism
-`y ↦ 1 ⊗ y`. -/
+/-- The inclusion of the free $`\delta`-ring, $`x_{s,n} \mapsto x_{s,n}`, as the ring homomorphism
+$`y \mapsto 1 \otimes y`. -/
 def ofFreeDeltaRing : FreeDeltaRing p S →+* FreeDeltaAlgebra p B S :=
   (equivTensorProduct p B S).symm.toRingHom.comp
     (Algebra.TensorProduct.includeRight (R := ℤ) (A := B) (B := FreeDeltaRing p S) :
       FreeDeltaRing p S →+* B ⊗[ℤ] FreeDeltaRing p S)
 
-/-- The inclusion of the free `δ`-ring sends `x_{s,n}` to `x_{s,n}`. -/
+/-- The inclusion of the free $`\delta`-ring sends $`x_{s,n}` to $`x_{s,n}`. -/
 @[simp]
 theorem ofFreeDeltaRing_X (s : S) (n : ℕ) :
     ofFreeDeltaRing B (FreeDeltaRing.X (p := p) s n) = X s n := by
   simp [ofFreeDeltaRing, X]
 
-/-- Two `B`-algebra maps out of the free `δ`-algebra agreeing on every generator `x_{s,n}` are
-equal. -/
+/-- Two {lean}`B`-algebra maps out of the free $`\delta`-algebra agreeing on every generator
+$`x_{s,n}` are equal. -/
 @[ext]
 theorem algHom_ext {D : Type*} [Semiring D] [Algebra B D] {f g : FreeDeltaAlgebra p B S →ₐ[B] D}
     (h : ∀ s n, f (X s n) = g (X s n)) : f = g := by
@@ -137,8 +148,8 @@ theorem algHom_ext {D : Type*} [Semiring D] [Algebra B D] {f g : FreeDeltaAlgebr
 variable [Fact p.Prime] [DeltaRing p B]
 
 variable (p B S) in
-/-- The tensor product `δ`-structure on `B ⊗[ℤ] FreeDeltaRing p S`, a local instance in this
-file. -/
+/-- The tensor product $`\delta`-structure on {lean}`B ⊗[ℤ] FreeDeltaRing p S`, a local instance in
+this file. -/
 @[instance_reducible]
 private def tensorDeltaRing : DeltaRing p (B ⊗[ℤ] FreeDeltaRing p S) :=
   DeltaRing.tensorProduct p isDeltaMap_algebraMap_int isDeltaMap_algebraMap_int
@@ -146,22 +157,23 @@ private def tensorDeltaRing : DeltaRing p (B ⊗[ℤ] FreeDeltaRing p S) :=
 attribute [local instance] tensorDeltaRing
 
 variable (p B S) in
-/-- The `δ`-structure of the free `δ`-algebra: the tensor product `δ`-structure on
-`B ⊗[ℤ] FreeDeltaRing p S`. -/
+/-- The $`\delta`-structure of the free $`\delta`-algebra: the tensor product $`\delta`-structure on
+{lean}`B ⊗[ℤ] FreeDeltaRing p S`. -/
 @[instance_reducible]
 def instDeltaRing : DeltaRing p (FreeDeltaAlgebra p B S) :=
   tensorDeltaRing p B S
 
 attribute [instance] instDeltaRing
 
-/-- The identification with the tensor product is a `δ`-map in both directions, since the
-`δ`-structure of the free `δ`-algebra is by definition the tensor product `δ`-structure. -/
+/-- The identification with the tensor product is a $`\delta`-map in both directions, since the
+$`\delta`-structure of the free $`\delta`-algebra is by definition the tensor product
+$`\delta`-structure. -/
 private theorem isDeltaMap_equivTensorProduct :
     IsDeltaMap p (equivTensorProduct p B S).toRingHom ∧
       IsDeltaMap p (equivTensorProduct p B S).symm.toRingHom :=
   ⟨⟨fun _ => rfl⟩, ⟨fun _ => rfl⟩⟩
 
-/-- The structure map `B → FreeDeltaAlgebra p B S` is a `δ`-map. -/
+/-- The structure map {lean}`B → FreeDeltaAlgebra p B S` is a $`\delta`-map. -/
 theorem isDeltaMap_algebraMap : IsDeltaMap p (algebraMap B (FreeDeltaAlgebra p B S)) := by
   have h : algebraMap B (FreeDeltaAlgebra p B S) =
       (equivTensorProduct p B S).symm.toRingHom.comp
@@ -172,25 +184,25 @@ theorem isDeltaMap_algebraMap : IsDeltaMap p (algebraMap B (FreeDeltaAlgebra p B
   exact isDeltaMap_equivTensorProduct.2.comp
     (isDeltaMap_includeLeft_tensorProduct isDeltaMap_algebraMap_int isDeltaMap_algebraMap_int)
 
-/-- `δ` of a scalar `b` in the free `δ`-algebra is the scalar `δ b`. -/
+/-- $`\delta` of a scalar {lean}`b` in the free $`\delta`-algebra is the scalar $`\delta b`. -/
 @[simp]
 theorem delta_algebraMap (b : B) :
     delta p (algebraMap B (FreeDeltaAlgebra p B S) b) = algebraMap B _ (delta p b) :=
   (isDeltaMap_algebraMap.map_delta b).symm
 
-/-- The inclusion of the free `δ`-ring, `x_{s,n} ↦ x_{s,n}`, is a `δ`-map. -/
+/-- The inclusion of the free $`\delta`-ring, $`x_{s,n} \mapsto x_{s,n}`, is a $`\delta`-map. -/
 theorem isDeltaMap_ofFreeDeltaRing : IsDeltaMap p (ofFreeDeltaRing (p := p) B (S := S)) := by
   rw [ofFreeDeltaRing]
   exact isDeltaMap_equivTensorProduct.2.comp
     (isDeltaMap_includeRight_tensorProduct isDeltaMap_algebraMap_int isDeltaMap_algebraMap_int)
 
-/-- `δ x_{s,n} = x_{s,n+1}` in the free `δ`-algebra. -/
+/-- $`\delta x_{s,n} = x_{s,n+1}` in the free $`\delta`-algebra. -/
 @[simp]
 theorem delta_X (s : S) (n : ℕ) :
     delta p (X s n : FreeDeltaAlgebra p B S) = X s (n + 1) := by
   simpa using ((isDeltaMap_ofFreeDeltaRing (p := p) (B := B)).map_delta (FreeDeltaRing.X s n)).symm
 
-/-- `δ^[k] x_{s,n} = x_{s,n+k}` in the free `δ`-algebra. -/
+/-- $`\delta^k x_{s,n} = x_{s,n+k}` in the free $`\delta`-algebra. -/
 @[simp]
 theorem delta_iterate_X (s : S) (n k : ℕ) :
     (delta p)^[k] (X s n : FreeDeltaAlgebra p B S) = X s (n + k) := by
@@ -198,7 +210,8 @@ theorem delta_iterate_X (s : S) (n k : ℕ) :
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', ih, delta_X, add_assoc]
 
-/-- The Frobenius of the free `δ`-algebra: `φ x_{s,n} = x_{s,n} ^ p + p * x_{s,n+1}`. -/
+/-- The Frobenius of the free $`\delta`-algebra:
+$`\varphi(x_{s,n}) = x_{s,n}^p + p \cdot x_{s,n+1}`. -/
 @[simp]
 theorem frobenius_X (s : S) (n : ℕ) :
     frobenius p (FreeDeltaAlgebra p B S) (X s n) =
@@ -209,8 +222,8 @@ section Lift
 
 variable {D : Type*} [CommRing D] [DeltaRing p D] [Algebra B D]
 
-/-- Two `B`-algebra maps out of the free `δ`-algebra that are `δ`-maps and agree on every
-generator `x_{s,0}` are equal. -/
+/-- Two {lean}`B`-algebra maps out of the free $`\delta`-algebra that are $`\delta`-maps and agree
+on every generator $`x_{s,0}` are equal. -/
 theorem isDeltaMap_ext {f g : FreeDeltaAlgebra p B S →ₐ[B] D}
     (hf : IsDeltaMap p (f : FreeDeltaAlgebra p B S →+* D))
     (hg : IsDeltaMap p (g : FreeDeltaAlgebra p B S →+* D))
@@ -220,8 +233,8 @@ theorem isDeltaMap_ext {f g : FreeDeltaAlgebra p B S →ₐ[B] D}
   exact algHom_ext fun s n => by simpa using RingHom.congr_fun hr (FreeDeltaRing.X s n)
 
 variable (p B) in
-/-- The `B`-algebra map out of the free `δ`-algebra attached to `f : S → D`, sending `x_{s,n}`
-to `δ^[n] (f s)`. -/
+/-- The {lean}`B`-algebra map out of the free $`\delta`-algebra attached to $`f : S \to D`, sending
+$`x_{s,n}` to $`\delta^n (f s)`. -/
 private def liftAlgHom (f : S → D) : FreeDeltaAlgebra p B S →ₐ[B] D :=
   (Algebra.TensorProduct.lift (Algebra.ofId B D)
     (FreeDeltaRing.lift p S D f).val.toIntAlgHom fun _ _ => Commute.all _ _).comp
@@ -254,11 +267,11 @@ private theorem liftAlgHom_X (f : S → D) (s : S) (n : ℕ) :
   simp [liftAlgHom, FreeDeltaRing.lift_apply_X]
 
 variable (p B S) in
-/-- **The universal property of the free `δ`-algebra.** For a `δ`-ring `D` whose structure map
-`B → D` is a `δ`-map, the `B`-algebra maps `FreeDeltaAlgebra p B S →ₐ[B] D` that are `δ`-maps
-correspond to functions `S → D`. The map attached to `f` sends `x_{s,n}` to `δ^[n] (f s)`
-(`lift_apply_X`), and a map corresponds to its values on the generators `x_{s,0}`
-(`lift_symm_apply`). -/
+/-- *The universal property of the free $`\delta`-algebra.* For a $`\delta`-ring {lean}`D` whose
+structure map $`B \to D` is a $`\delta`-map, the {lean}`B`-algebra maps
+{lean}`FreeDeltaAlgebra p B S →ₐ[B] D` that are $`\delta`-maps correspond to functions $`S \to D`.
+The map attached to $`f` sends $`x_{s,n}` to $`\delta^n (f s)` ({forward}`lift_apply_X`), and a map
+corresponds to its values on the generators $`x_{s,0}` ({forward}`lift_symm_apply`). -/
 def lift : (S → D) ≃
     {f : FreeDeltaAlgebra p B S →ₐ[B] D // IsDeltaMap p (f : FreeDeltaAlgebra p B S →+* D)} where
   toFun f := ⟨liftAlgHom p B f, isDeltaMap_liftAlgHom hD f⟩
@@ -268,14 +281,14 @@ def lift : (S → D) ≃
   right_inv f := Subtype.ext <| isDeltaMap_ext (isDeltaMap_liftAlgHom hD _) f.property fun s => by
     simp only [liftAlgHom_X, Function.iterate_zero_apply]
 
-/-- The `δ`-map attached to `f : S → D` sends `x_{s,n}` to `δ^[n] (f s)`. -/
+/-- The $`\delta`-map attached to $`f : S \to D` sends $`x_{s,n}` to $`\delta^n (f s)`. -/
 @[simp]
 theorem lift_apply_X (f : S → D) (s : S) (n : ℕ) :
     (lift p B S hD f).val (X s n) = (delta p)^[n] (f s) :=
   liftAlgHom_X f s n
 
-/-- The function attached to a `δ`-map out of the free `δ`-algebra is its restriction to the
-generators `x_{s,0}`. -/
+/-- The function attached to a $`\delta`-map out of the free $`\delta`-algebra is its restriction to
+the generators $`x_{s,0}`. -/
 @[simp]
 theorem lift_symm_apply
     (f : {f : FreeDeltaAlgebra p B S →ₐ[B] D // IsDeltaMap p (f : FreeDeltaAlgebra p B S →+* D)})

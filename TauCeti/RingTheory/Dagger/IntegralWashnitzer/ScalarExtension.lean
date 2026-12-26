@@ -8,30 +8,38 @@ module
 public import TauCeti.RingTheory.Dagger.IntegralWashnitzer.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.Topology.Algebra.Ring.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of the integral Monsky–Washnitzer algebra
 
-Inverting a nonzero scalar of norm less than one in `K°⟨X⟩†` gives `K⟨X⟩†`.
-Consequently the natural map `K ⊗[K°] K°⟨X⟩† → K⟨X⟩†` is an isomorphism of
-`K`-algebras; when the norm is trivial there is no such scalar, but then `K° = K`
-and `K°⟨X⟩† = K⟨X⟩†`. This is the basic generic-fibre comparison for integral overconvergent
-power series. Neither completeness, nor discreteness of the valuation, nor nontriviality of
-the norm is needed, and the variable type may be infinite.
+Inverting a nonzero scalar of norm less than one in $`K^\circ\langle X\rangle^\dagger` gives
+$`K\langle X\rangle^\dagger`. Consequently the natural map
+$`K \otimes_{K^\circ} K^\circ\langle X\rangle^\dagger \to K\langle X\rangle^\dagger` is an
+isomorphism of $`K`-algebras; when the norm is trivial there is no such scalar, but then
+$`K^\circ = K` and $`K^\circ\langle X\rangle^\dagger = K\langle X\rangle^\dagger`. This is the basic
+generic-fibre comparison for integral overconvergent power series. Neither completeness, nor
+discreteness of the valuation, nor nontriviality of the norm is needed, and the variable type may be
+infinite.
 
-`isLocalizationAway` gives access to Mathlib's localization API for extending maps
-out of the integral algebra after inverting the chosen scalar. The comparison
-`scalarExtensionEquiv` sends `c ⊗ f` to `c • f` by `scalarExtensionEquiv_tmul`;
-`scalarExtensionEquiv_symm_toWashnitzerAlgebra` sends an included integral series
-back to `1 ⊗ f`.
+{forward (full := TauCeti.Dagger.intWashnitzerAlgebra.isLocalizationAway)}`isLocalizationAway` gives
+access to Mathlib's localization API for extending maps out of the integral algebra after inverting
+the chosen scalar. The comparison
+{forward (full := TauCeti.Dagger.intWashnitzerAlgebra.scalarExtensionEquiv)}`scalarExtensionEquiv`
+sends $`c \otimes f` to $`c \cdot f` by
+{forward (full := TauCeti.Dagger.intWashnitzerAlgebra.scalarExtensionEquiv_tmul)}`scalarExtensionEquiv_tmul`;
+{forward (full := TauCeti.Dagger.intWashnitzerAlgebra.scalarExtensionEquiv_symm_toWashnitzerAlgebra)}`scalarExtensionEquiv_symm_toWashnitzerAlgebra`
+sends an included integral series back to $`1 \otimes f`.
 
 ## References
 
-* M. van der Put, *The cohomology of Monsky and Washnitzer*,
+* M. van der Put, _The cohomology of Monsky and Washnitzer_,
   Mém. Soc. Math. France 23 (1986), §2.
 * Formal constructions: the denominator-clearing criterion
-  `TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_C_pow_mul_mem` and Mathlib's
-  `Algebra.isPushout_of_isLocalization`.
+  {name}`TauCeti.Dagger.mem_washnitzerAlgebra_iff_exists_C_pow_mul_mem` and Mathlib's
+  {name}`Algebra.isPushout_of_isLocalization`.
 -/
 
 public section
@@ -68,7 +76,7 @@ theorem isLocalizationAway (π : K°) (hπ0 : (π : K) ≠ 0) (hπ1 : ‖(π : K
     simpa using congrArg (fun f : W ↦ (f : MvPowerSeries σ K)) hab
 
 /-- The square from integral scalars and integral overconvergent series to
-`K` and `K⟨X⟩†` is a pushout of commutative algebras. -/
+{lean}`K` and $`K\langle X\rangle^\dagger` is a pushout of commutative algebras. -/
 instance isPushout : Algebra.IsPushout K° K W° W := by
   suffices ∃ p : K°, IsLocalization.Away p K ∧ IsLocalization.Away (algebraMap K° W° p) W by
     obtain ⟨p, _, _⟩ := this
@@ -92,7 +100,7 @@ instance isPushout : Algebra.IsPushout K° K W° W := by
   exact mem_intWashnitzerAlgebra_iff.mpr ⟨f.property, fun _ ↦ hK _⟩
 
 variable (σ K) in
-/-- Extending scalars from `K°` to `K` turns integral overconvergent series
+/-- Extending scalars from $`K^\circ` to {lean}`K` turns integral overconvergent series
 into the Monsky–Washnitzer algebra. -/
 noncomputable def scalarExtensionEquiv : K ⊗[K°] W° ≃ₐ[K] W :=
   Algebra.IsPushout.equiv K° K W° W

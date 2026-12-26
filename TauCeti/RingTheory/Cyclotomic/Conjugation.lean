@@ -7,43 +7,46 @@ module
 
 public import Mathlib.Algebra.Star.Basic
 public import TauCeti.RingTheory.Cyclotomic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation on exact cyclotomic integers
 
-For positive `e`, complex conjugation preserves `ℤ[ζ_e]` and is determined by
-`ζ_e ↦ ζ_e⁻¹ = ζ_e ^ (e - 1)`.  This file implements that substitution directly on the
-coefficient-vector type `TauCeti.Cyclotomic e`, proves that it agrees with complex conjugation
-under the distinguished embedding into `ℂ`, and equips the exact ring with its canonical
-star-ring structure.
+For positive $`e`, complex conjugation preserves $`\mathbb{Z}[\zeta_e]` and is determined by
+$`\zeta_e \mapsto \zeta_e^{-1} = \zeta_e^{e - 1}`. This file implements that substitution directly
+on the coefficient-vector type {forward_lean}`TauCeti.Cyclotomic e`, proves that it agrees with
+complex conjugation under the distinguished embedding into $`\mathbb{C}`, and equips the exact ring
+with its canonical star-ring structure.
 
 The operation is a genuine computation: it evaluates the canonical coefficient list at
-`ζ_e ^ (e - 1)` using `TauCeti.Cyclotomic.evalCoeffs`.  In particular, exact Hermitian products
-can be checked before any passage to `ℂ`; this is needed by the cyclotomic stage of the
-Burnside--Dixon--Schneider character-table solver.
+$`\zeta_e^{e - 1}` using {name}`TauCeti.Cyclotomic.evalCoeffs`. In particular, exact Hermitian
+products can be checked before any passage to $`\mathbb{C}`; this is needed by the cyclotomic stage
+of the Burnside--Dixon--Schneider character-table solver.
 
 ## Main definitions
 
-* `TauCeti.Cyclotomic.instStar`: computable conjugation on exact cyclotomic integers, given by the
-  substitution `ζ_e ↦ ζ_e ^ (e - 1)`.
-* `TauCeti.Cyclotomic.instStarRing`: the canonical star-ring structure, including the zero ring
-  at conductor zero.
+* {forward}`TauCeti.Cyclotomic.instStar`: computable conjugation on exact cyclotomic integers, given
+  by the substitution $`\zeta_e \mapsto \zeta_e^{e - 1}`.
+* {forward}`TauCeti.Cyclotomic.instStarRing`: the canonical star-ring structure, including the zero
+  ring at conductor zero.
 
 ## Main results
 
-* `TauCeti.Cyclotomic.star_def`: `star` evaluates the canonical coefficient vector at
-  `ζ_e ^ (e - 1)`.
-* `TauCeti.Cyclotomic.star_zeta`: conjugation sends `ζ_e` to `ζ_e ^ (e - 1)`.
-* `TauCeti.Cyclotomic.complexEmbedding_star`: the distinguished complex embedding intertwines
-  exact and complex conjugation.
-* `RingHom.map_star_eq_evalCoeffs`: a ring homomorphism evaluates conjugates at the `(e - 1)`-st
-  power of the image of `ζ_e`.
-* `TauCeti.Cyclotomic.reduce_star`: reducing a conjugate at a cyclotomic root `r` is reduction of
-  the original exact integer at `r ^ (e - 1)`.
+* {forward}`TauCeti.Cyclotomic.star_def`: {name}`star` evaluates the canonical coefficient vector at
+  $`\zeta_e^{e - 1}`.
+* {forward}`TauCeti.Cyclotomic.star_zeta`: conjugation sends $`\zeta_e` to $`\zeta_e^{e - 1}`.
+* {forward}`TauCeti.Cyclotomic.complexEmbedding_star`: the distinguished complex embedding
+  intertwines exact and complex conjugation.
+* {forward}`RingHom.map_star_eq_evalCoeffs`: a ring homomorphism evaluates conjugates at the
+  $`(e - 1)`-st power of the image of $`\zeta_e`.
+* {forward}`TauCeti.Cyclotomic.reduce_star`: reducing a conjugate at a cyclotomic root $`r` is
+  reduction of the original exact integer at $`r^{e - 1}`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 2, Corollary 2.14 and Lemma 2.15(d),
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 2, Corollary 2.14 and Lemma 2.15(d),
   for row orthogonality and complex conjugation of character values.
 -/
 
@@ -53,20 +56,20 @@ namespace TauCeti.Cyclotomic
 
 variable {e : ℕ}
 
-/-- `star` on exact cyclotomic integers evaluates the canonical coefficient vector after replacing
-`ζ_e` by `ζ_e ^ (e - 1)`.  For positive `e` this power is `ζ_e⁻¹`, so the substitution is complex
-conjugation on exact `e`-th cyclotomic integers. -/
+/-- {name}`star` on exact cyclotomic integers evaluates the canonical coefficient vector after
+replacing $`\zeta_e` by $`\zeta_e^{e - 1}`. For positive {lean}`e` this power is $`\zeta_e^{-1}`, so
+the substitution is complex conjugation on exact {lean}`e`-th cyclotomic integers. -/
 instance instStar : Star (Cyclotomic e) where
   star x := evalCoeffs (Int.castRingHom (Cyclotomic e)) (zeta e ^ (e - 1)) x
 
-/-- `star` is the computable substitution `ζ_e ↦ ζ_e ^ (e - 1)`: it evaluates the canonical
-coefficient vector at that power.  This is the defining equation of `Star (Cyclotomic e)`; it is
-not `simp`, since it unfolds into coefficient lists. -/
+/-- {name}`star` is the computable substitution $`\zeta_e \mapsto \zeta_e^{e - 1}`: it evaluates the
+canonical coefficient vector at that power. This is the defining equation of
+{lean}`Star (Cyclotomic e)`; it is not {tactic}`simp`, since it unfolds into coefficient lists. -/
 theorem star_def (x : Cyclotomic e) :
     star x = evalCoeffs (Int.castRingHom (Cyclotomic e)) (zeta e ^ (e - 1)) x :=
   rfl
 
-/-- A ring homomorphism evaluates conjugates at the `(e - 1)`-st power of the image of the
+/-- A ring homomorphism evaluates conjugates at the $`(e - 1)`-st power of the image of the
 distinguished generator. The target ring need not be commutative or carry a star operation. -/
 theorem _root_.RingHom.map_star_eq_evalCoeffs {R : Type*} [Ring R]
     (f : Cyclotomic e →+* R) (x : Cyclotomic e) :
@@ -76,8 +79,8 @@ theorem _root_.RingHom.map_star_eq_evalCoeffs {R : Type*} [Ring R]
   · exact RingHom.ext_int _ _
   · exact map_pow _ _ _
 
-/-- **The distinguished complex embedding intertwines exact conjugation with complex
-conjugation.** -/
+/-- *The distinguished complex embedding intertwines exact conjugation with complex
+conjugation.* -/
 @[simp]
 theorem complexEmbedding_star [NeZero e] (x : Cyclotomic e) :
     complexEmbedding (star x) = star (complexEmbedding x) := by
@@ -107,7 +110,7 @@ instance instStarRing : StarRing (Cyclotomic e) := by
       exact ⟨transported.star_involutive, transported.star_add, transported.star_mul⟩
   exact { star_involutive := laws.1, star_add := laws.2.1, star_mul := laws.2.2 }
 
-/-- Conjugation sends the distinguished generator to `ζ_e ^ (e - 1)`. -/
+/-- Conjugation sends the distinguished generator to $`\zeta_e^{e - 1}`. -/
 @[simp]
 theorem star_zeta : star (zeta e) = zeta e ^ (e - 1) := by
   by_cases he : e = 0
@@ -118,10 +121,10 @@ theorem star_zeta : star (zeta e) = zeta e ^ (e - 1) := by
     simpa only [complexEmbedding_star, complexEmbedding_zeta, map_pow, starRingEnd_apply] using
       (conj_complexRoot_eq_pow_sub_one (e := e))
 
-/-- **Reduction intertwines `star` with passing to the `(e - 1)`-st power of the chosen cyclotomic
-root.** Reducing `star x` at `r` is the same as reducing `x` at `r ^ (e - 1)`, which for positive
-`e` and primitive `r` is `r⁻¹`. This is the exact relation between conjugate cyclotomic entries
-and the residue tuples used by the Dixon lift. -/
+/-- *Reduction intertwines {name}`star` with passing to the $`(e - 1)`-st power of the chosen
+cyclotomic root.* Reducing {lean}`star x` at {lean}`r` is the same as reducing {lean}`x` at
+$`r^{e - 1}`, which for positive {lean}`e` and primitive {lean}`r` is $`r^{-1}`. This is the exact
+relation between conjugate cyclotomic entries and the residue tuples used by the Dixon lift. -/
 theorem reduce_star (p : ℕ) (r : ZMod p)
     (hr : (Polynomial.cyclotomic e ℤ).eval₂ (Int.castRingHom (ZMod p)) r = 0)
     (x : Cyclotomic e) :

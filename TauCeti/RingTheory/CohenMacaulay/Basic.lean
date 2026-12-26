@@ -10,45 +10,51 @@ public import Mathlib.RingTheory.KrullDimension.Field
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
 public import TauCeti.RingTheory.Depth.Basic
 import TauCeti.RingTheory.KrullDimension.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohen–Macaulay modules over a local ring
 
-A finite module `M` over a Noetherian local ring `R` is *Cohen–Macaulay* if `M = 0` or its depth
+A finite module $`M` over a Noetherian local ring $`R` is _Cohen–Macaulay_ if $`M = 0` or its depth
 equals the dimension of its support (Stacks, Definition 10.103.1 (00N3)). Depth is Mathlib's
-`IsLocalRing.depth`, defined through the vanishing of `Ext (R ⧸ 𝔪) M`, and the dimension of the
-support is Mathlib's `Module.supportDim`. Since the depth of a finite nonzero module never exceeds
-the dimension of its support (`IsLocalRing.depth_le_supportDim`), being Cohen–Macaulay is the
-reverse inequality.
+{name}`IsLocalRing.depth`, defined through the vanishing of
+$`\operatorname{Ext} (R / \mathfrak{m}) M`, and the dimension of the support is Mathlib's
+{name}`Module.supportDim`. Since the depth of a finite nonzero module never exceeds the dimension of
+its support ({name}`IsLocalRing.depth_le_supportDim`), being Cohen–Macaulay is the reverse
+inequality.
 
-The zero module is Cohen–Macaulay by convention: its depth is `⊤` while its support dimension is
-`⊥`, so the depth equation alone would exclude it.
+The zero module is Cohen–Macaulay by convention: its depth is $`\top` while its support dimension is
+$`\bot`, so the depth equation alone would exclude it.
 
 ## Main definitions and results
 
-* `Module.IsCohenMacaulay R M`: the `R`-module `M` is Cohen–Macaulay.
-* `Module.isCohenMacaulay_iff_supportDim_le_depth`: a finite nonzero module over a Noetherian local
-  ring is Cohen–Macaulay if and only if the dimension of its support is at most its depth.
-* `RingEquiv.isCohenMacaulay_self_iff`: being Cohen–Macaulay over itself is invariant under
+* {forward}`Module.IsCohenMacaulay` for $`R` and $`M`: the $`R`-module $`M` is Cohen–Macaulay.
+* {forward}`Module.isCohenMacaulay_iff_supportDim_le_depth`: a finite nonzero module over a
+  Noetherian local ring is Cohen–Macaulay if and only if the dimension of its support is at most its
+  depth.
+* {forward}`RingEquiv.isCohenMacaulay_self_iff`: being Cohen–Macaulay over itself is invariant under
   isomorphisms of local rings.
-* `Module.isCohenMacaulay_iff_isCohenMacaulay_of_surjective`: along a surjective homomorphism of
-  local rings `R → T`, a finite `T`-module is Cohen–Macaulay over `R` exactly when it is over `T`.
-  For instance, a quotient `R ⧸ I` that is Cohen–Macaulay as an `R`-module is a Cohen–Macaulay
-  ring.
-* `IsLocalization.AtPrime.isCohenMacaulay_self_iff`: a localization of a ring at a
-  prime is Cohen–Macaulay over itself exactly when `Localization.AtPrime p` is.
-* `Module.isCohenMacaulay_quotSMulTop_iff`: for an `M`-regular element `x` of the maximal ideal,
-  `M ⧸ x M` is Cohen–Macaulay if and only if `M` is (Stacks, Lemma 10.103.5 (0C6G)), and
-  `Module.isCohenMacaulay_quotient_ofList_smul_iff` is the same for an `M`-regular sequence.
-* `Module.isCohenMacaulay_of_krullDimLE_zero`: every module over a Noetherian local ring of
+* {forward}`Module.isCohenMacaulay_iff_isCohenMacaulay_of_surjective`: along a surjective
+  homomorphism of local rings $`R \to T`, a finite $`T`-module is Cohen–Macaulay over $`R` exactly
+  when it is over $`T`. For instance, a quotient $`R / I` that is Cohen–Macaulay as an $`R`-module
+  is a Cohen–Macaulay ring.
+* {forward}`IsLocalization.AtPrime.isCohenMacaulay_self_iff`: a localization of a ring at a
+  prime is Cohen–Macaulay over itself exactly when {name}`Localization.AtPrime` at $`p` is.
+* {forward}`Module.isCohenMacaulay_quotSMulTop_iff`: for an $`M`-regular element $`x` of the maximal
+  ideal, $`M / x M` is Cohen–Macaulay if and only if $`M` is (Stacks, Lemma 10.103.5 (0C6G)), and
+  {forward}`Module.isCohenMacaulay_quotient_ofList_smul_iff` is the same for an $`M`-regular
+  sequence.
+* {forward}`Module.isCohenMacaulay_of_krullDimLE_zero`: every module over a Noetherian local ring of
   dimension zero, such as a field, is Cohen–Macaulay.
-* `Module.isCohenMacaulay_self_of_isDomain_of_krullDimLE_one`: a Noetherian local domain of
+* {forward}`Module.isCohenMacaulay_self_of_isDomain_of_krullDimLE_one`: a Noetherian local domain of
   dimension at most one, such as a discrete valuation ring, is Cohen–Macaulay over itself.
-* `Module.IsCohenMacaulay.ringKrullDim_quotient_eq_supportDim` and
-  `Module.IsCohenMacaulay.associatedPrimes_eq_minimalPrimes`: a Cohen–Macaulay module is unmixed.
-  For every associated prime `p`, the dimension of `R ⧸ p` is the dimension of the support, and
-  the associated primes are exactly the minimal primes of the support, so there are no embedded
-  primes (Stacks, Lemma 10.103.7 (0BUS)).
+* {forward}`Module.IsCohenMacaulay.ringKrullDim_quotient_eq_supportDim` and
+  {forward}`Module.IsCohenMacaulay.associatedPrimes_eq_minimalPrimes`: a Cohen–Macaulay module is
+  unmixed. For every associated prime $`p`, the dimension of $`R / p` is the dimension of the
+  support, and the associated primes are exactly the minimal primes of the support, so there are no
+  embedded primes (Stacks, Lemma 10.103.7 (0BUS)).
 -/
 
 public section
@@ -62,14 +68,15 @@ namespace Module
 variable (R : Type u) [CommRing R] [IsLocalRing R] [Small.{v} R]
   (M : Type v) [AddCommGroup M] [Module R M]
 
-/-- An `R`-module `M` over a local ring `R` is *Cohen–Macaulay* if it is zero or its depth equals
-the dimension of its support. This is meant for finite modules over a Noetherian local ring, where
-the depth never exceeds the dimension of the support. Stacks, Definition 10.103.1 (00N3). -/
+/-- An {lean}`R`-module {lean}`M` over a local ring {lean}`R` is _Cohen–Macaulay_ if it is zero or
+its depth equals the dimension of its support. This is meant for finite modules over a Noetherian
+local ring, where the depth never exceeds the dimension of the support. Stacks, Definition 10.103.1
+(00N3). -/
 @[stacks 00N3]
 def IsCohenMacaulay : Prop :=
   Subsingleton M ∨ (depth (ModuleCat.of R M) : WithBot ℕ∞) = supportDim R M
 
-/-- Unfolds `Module.IsCohenMacaulay`. -/
+/-- Unfolds {name}`Module.IsCohenMacaulay`. -/
 theorem isCohenMacaulay_iff : IsCohenMacaulay R M ↔
     Subsingleton M ∨ (depth (ModuleCat.of R M) : WithBot ℕ∞) = supportDim R M :=
   Iff.rfl
@@ -93,7 +100,7 @@ theorem IsCohenMacaulay.depth_eq [Nontrivial M] (h : IsCohenMacaulay R M) :
 
 /-- A finite nonzero module over a Noetherian local ring is Cohen–Macaulay if and only if the
 dimension of its support is at most its depth, the reverse inequality being
-`IsLocalRing.depth_le_supportDim`. -/
+{name}`IsLocalRing.depth_le_supportDim`. -/
 theorem isCohenMacaulay_iff_supportDim_le_depth [IsNoetherianRing R] [Module.Finite R M]
     [Nontrivial M] :
     IsCohenMacaulay R M ↔ supportDim R M ≤ (depth (ModuleCat.of R M) : WithBot ℕ∞) := by
@@ -132,9 +139,9 @@ namespace Module
 variable {R : Type u} {T : Type v} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
   [CommRing T] [IsLocalRing T] [Algebra R T]
 
-/-- Along a surjective homomorphism of local rings `R → T` with `R` Noetherian, a finite `T`-module
-is Cohen–Macaulay over `R` exactly when it is Cohen–Macaulay over `T`: both the depth and the
-dimension of the support are unchanged by restriction of scalars. -/
+/-- Along a surjective homomorphism of local rings $`R \to T` with {lean}`R` Noetherian, a finite
+{lean}`T`-module is Cohen–Macaulay over {lean}`R` exactly when it is Cohen–Macaulay over {lean}`T`:
+both the depth and the dimension of the support are unchanged by restriction of scalars. -/
 theorem isCohenMacaulay_iff_isCohenMacaulay_of_surjective {M : Type w} [AddCommGroup M]
     [Module R M] [Module T M] [IsScalarTower R T M] [Module.Finite T M] [Small.{w} R]
     [Small.{w} T] (hsurj : Function.Surjective (algebraMap R T)) :
@@ -150,10 +157,10 @@ namespace IsLocalization.AtPrime
 variable {A : Type u} [CommRing A] (p : Ideal A) [p.IsPrime]
   (B : Type v) [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalization.AtPrime B p]
 
-/-- A localization `B` of a ring `A` at a prime `p` is Cohen–Macaulay over itself
-exactly when `Localization.AtPrime p` is. The local-ring instance on `B` is taken as an argument
-so that it can be the one already present, as on the stalks of a scheme; it always holds, by
-`IsLocalization.AtPrime.isLocalRing`. -/
+/-- A localization {lean}`B` of a ring {lean}`A` at a prime {lean}`p` is Cohen–Macaulay over itself
+exactly when {lean}`Localization.AtPrime p` is. The local-ring instance on {lean}`B` is taken as an
+argument so that it can be the one already present, as on the stalks of a scheme; it always holds,
+by {name}`IsLocalization.AtPrime.isLocalRing`. -/
 theorem isCohenMacaulay_self_iff :
     Module.IsCohenMacaulay B B ↔
       Module.IsCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p) :=
@@ -167,8 +174,8 @@ namespace Module
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [Small.{v} R]
   {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- For an `M`-regular element `x` of the maximal ideal, `M ⧸ x M` is Cohen–Macaulay if and only if
-`M` is. Stacks, Lemma 10.103.5 (0C6G). -/
+/-- For an {lean}`M`-regular element {lean}`x` of the maximal ideal, $`M / x M` is Cohen–Macaulay if
+and only if {lean}`M` is. Stacks, Lemma 10.103.5 (0C6G). -/
 @[stacks 0C6G]
 theorem isCohenMacaulay_quotSMulTop_iff {x : R} (reg : IsSMulRegular M x)
     (hx : x ∈ maximalIdeal R) : IsCohenMacaulay R (QuotSMulTop x M) ↔ IsCohenMacaulay R M := by
@@ -179,8 +186,8 @@ theorem isCohenMacaulay_quotSMulTop_iff {x : R} (reg : IsSMulRegular M x)
     ← depth_quotSMulTop_succ_eq_depth reg hx, ← supportDim_quotSMulTop_succ_eq_supportDim reg hx,
     WithBot.coe_add, WithBot.coe_one, ENat.WithBot.add_one_cancel]
 
-/-- For an `M`-regular sequence `r₁, …, rₙ`, `M ⧸ (r₁, …, rₙ) M` is Cohen–Macaulay if and only if
-`M` is. Stacks, Lemma 10.103.5 (0C6G), applied `n` times. -/
+/-- For an {lean}`M`-regular sequence $`r_1, \ldots, r_n`, $`M / (r_1, \ldots, r_n) M` is
+Cohen–Macaulay if and only if {lean}`M` is. Stacks, Lemma 10.103.5 (0C6G), applied $`n` times. -/
 theorem isCohenMacaulay_quotient_ofList_smul_iff (rs : List R) (reg : IsRegular M rs) :
     IsCohenMacaulay R (M ⧸ Ideal.ofList rs • (⊤ : Submodule R M)) ↔ IsCohenMacaulay R M := by
   have := reg.nontrivial
@@ -211,7 +218,7 @@ theorem isCohenMacaulay_of_krullDimLE_zero [Ring.KrullDimLE 0 R] : IsCohenMacaul
 
 /-- Over a Noetherian local ring, the quotient by an associated prime of a Cohen–Macaulay module
 has the dimension of the support of the module. Stacks, Lemma 10.103.7 (0BUS); H. Matsumura,
-*Commutative Ring Theory*, Theorem 17.3 (i). -/
+_Commutative Ring Theory_, Theorem 17.3 (i). -/
 @[stacks 0BUS]
 theorem IsCohenMacaulay.ringKrullDim_quotient_eq_supportDim (h : IsCohenMacaulay R M)
     {p : Ideal R} (hp : IsAssociatedPrime p M) : ringKrullDim (R ⧸ p) = supportDim R M := by

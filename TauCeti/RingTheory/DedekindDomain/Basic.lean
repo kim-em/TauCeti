@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.DedekindDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dedekind domains and ring isomorphisms
 
 Being a Dedekind domain is invariant under ring isomorphisms
-(`IsDedekindDomain.of_ringEquiv`), as each of its conditions is: being a domain, being Noetherian,
-having Krull dimension at most one and being integrally closed. This transports the Dedekind
-property of a ring of integers `𝓞 K` to an explicit model of it, such as `ℤ[√d]`.
+({forward}`IsDedekindDomain.of_ringEquiv`), as each of its conditions is: being a domain, being
+Noetherian, having Krull dimension at most one and being integrally closed. This transports the
+Dedekind property of a ring of integers $`\mathcal{O} K` to an explicit model of it, such as
+$`\mathbb{Z}[\sqrt{d}]`.
 -/
 
 public section

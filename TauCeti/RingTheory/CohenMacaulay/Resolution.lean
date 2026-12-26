@@ -8,40 +8,48 @@ module
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.Resolution.ChainComplex
 public import TauCeti.RingTheory.CohenMacaulay.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free resolutions ending in a maximal Cohen–Macaulay module
 
-Let `R` be a Noetherian local ring and `M` a finite `R`-module. Resolving `M` by finite free
-modules raises the depth of the syzygies: in a short exact sequence `0 → K → F → M → 0` with `F`
-finite free, the depth lemma gives `depth K ≥ min (depth R, depth M + 1)`. After `n` steps with
-`depth R ≤ depth M + n`, the syzygy reached has depth at least `depth R`.
+Let $`R` be a Noetherian local ring and $`M` a finite $`R`-module. Resolving $`M` by finite free
+modules raises the depth of the syzygies: in a short exact sequence $`0 \to K \to F \to M \to 0`
+with $`F` finite free, the depth lemma gives
+$`\operatorname{depth}(K) \ge \min(\operatorname{depth}(R), \operatorname{depth}(M) + 1)`. After
+$`n` steps with $`\operatorname{depth}(R) \le \operatorname{depth}(M) + n`, the syzygy reached has
+depth at least $`\operatorname{depth}(R)`.
 
-Over a Cohen–Macaulay local ring of dimension `d`, this says that a finite module of depth `e`
-has an exact complex `0 → K → F_{d-e-1} → ⋯ → F₀ → M → 0` with finite free terms `Fᵢ` and with `K`
-finite of depth at least `d`. A finite module of depth at least `d` is zero or maximal
-Cohen–Macaulay, since its depth is at most the dimension of its support; this is Stacks,
+Over a Cohen–Macaulay local ring of dimension $`d`, this says that a finite module of depth $`e` has
+an exact complex $`0 \to K \to F_{d-e-1} \to \cdots \to F_0 \to M \to 0` with finite free terms
+$`F_i` and with $`K` finite of depth at least $`d`. A finite module of depth at least $`d` is zero
+or maximal Cohen–Macaulay, since its depth is at most the dimension of its support; this is Stacks,
 Lemma 10.104.9 (00NG).
 
-The resolutions are `TauCeti.ExactStructure.FiniteResolution`s for the abelian exact structure on
-`ModuleCat R`. Their objects all satisfy the resolving property: they are finite of depth at
-least `depth R`, respectively at least `d`. This holds for the last syzygy by construction and
-for the finite free terms because their depth is at least that of the ring, with equality for the
-nonzero ones (a zero term has infinite depth). The terms other than the last syzygy are moreover
-free, which is stated through `TauCeti.ExactStructure.FiniteResolution.term`.
+The resolutions are {name}`TauCeti.ExactStructure.FiniteResolution`s for the abelian exact structure
+on {name}`ModuleCat` over $`R`. Their objects all satisfy the resolving property: they are finite of
+depth at least $`\operatorname{depth}(R)`, respectively at least $`d`. This holds for the last
+syzygy by construction and for the finite free terms because their depth is at least that of the
+ring, with equality for the nonzero ones (a zero term has infinite depth). The terms other than the
+last syzygy are moreover free, which is stated through
+{name}`TauCeti.ExactStructure.FiniteResolution.term`.
 
 The construction adapts the induction of
-`TauCeti.exists_finiteProjectiveResolution_of_hasProjectiveDimensionLE`, which iterates finite
-free covers (`Module.Finite.exists_fin'`) and their kernels; here the induction carries a depth
-bound on the syzygies instead of a projective dimension bound.
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.CartanMap.ProjectiveDimension")}`TauCeti.exists_finiteProjectiveResolution_of_hasProjectiveDimensionLE`,
+which iterates finite free covers ({name}`Module.Finite.exists_fin'`) and their kernels; here the
+induction carries a depth bound on the syzygies instead of a projective dimension bound.
 
 ## Main results
 
-* `ModuleCat.exists_finiteResolution_free_of_depth_le_depth_add`: over a Noetherian local ring, if
-  `depth R ≤ depth M + n`, then `M` has a finite resolution of length `n` by finite free modules
-  whose `n`-th syzygy is finite of depth at least `depth R`.
-* `TauCeti.exists_resolution_maximalCohenMacaulay`: the same over a Cohen–Macaulay local ring,
-  with `ringKrullDim R` in place of `depth R` (Stacks, Lemma 10.104.9 (00NG)).
+* {forward}`ModuleCat.exists_finiteResolution_free_of_depth_le_depth_add`: over a Noetherian local
+  ring, if $`\operatorname{depth}(R) \le \operatorname{depth}(M) + n`, then $`M` has a finite
+  resolution of length $`n` by finite free modules whose $`n`-th syzygy is finite of depth at least
+  $`\operatorname{depth}(R)`.
+* {forward}`TauCeti.exists_resolution_maximalCohenMacaulay`: the same over a Cohen–Macaulay local
+  ring, with $`\operatorname{ringKrullDim}(R)` in place of $`\operatorname{depth}(R)` (Stacks, Lemma
+  10.104.9 (00NG)).
 
 ## References
 
@@ -61,9 +69,11 @@ namespace ModuleCat
 
 open TauCeti
 
-/-- Over a Noetherian local ring, a finite module `M` with `depth R ≤ depth M + n` has a finite
-resolution of length `n` by finite free modules whose `n`-th syzygy is a finite module of depth at
-least `depth R`. Every object of the resolution is finite of depth at least `depth R`. -/
+/-- Over a Noetherian local ring, a finite module {lean}`M` with
+$`\operatorname{depth}(R) \le \operatorname{depth}(M) + n` has a finite resolution of length
+{lean}`n` by finite free modules whose {lean}`n`-th syzygy is a finite module of depth at least
+$`\operatorname{depth}(R)`. Every object of the resolution is finite of depth at least
+$`\operatorname{depth}(R)`. -/
 theorem exists_finiteResolution_free_of_depth_le_depth_add (M : ModuleCat.{u} R)
     [Module.Finite R M] {n : ℕ}
     (h : IsLocalRing.depth (ModuleCat.of R R) ≤ IsLocalRing.depth M + n) :
@@ -105,12 +115,13 @@ end ModuleCat
 
 namespace TauCeti
 
-/-- **Free resolutions ending in a maximal Cohen–Macaulay module.** Over a Cohen–Macaulay local
-ring `R` of dimension `d`, a finite module `M` with `d ≤ depth M + n` has a finite resolution of
-length `n` by finite free modules whose `n`-th syzygy is a finite module of depth at least `d`,
-so zero or maximal Cohen–Macaulay. Taking `n = d - depth M`, this is an exact complex
-`0 → K → F_{n-1} → ⋯ → F₀ → M → 0` with finite free `Fᵢ` and `K` zero or maximal
-Cohen–Macaulay. -/
+/-- *Free resolutions ending in a maximal Cohen–Macaulay module.* Over a Cohen–Macaulay local ring
+{lean}`R` of dimension $`d`, a finite module {lean}`M` with $`d \le \operatorname{depth}(M) + n` has
+a finite resolution of length {lean}`n` by finite free modules whose {lean}`n`-th syzygy is a finite
+module of depth at least $`d`, so zero or maximal Cohen–Macaulay. Taking
+$`n = d - \operatorname{depth}(M)`, this is an exact complex
+$`0 \to K \to F_{n-1} \to \cdots \to F_0 \to M \to 0` with finite free $`F_i` and $`K` zero or
+maximal Cohen–Macaulay. -/
 @[stacks 00NG]
 theorem exists_resolution_maximalCohenMacaulay (hR : Module.IsCohenMacaulay R R)
     (M : ModuleCat.{u} R) [Module.Finite R M] {n : ℕ}

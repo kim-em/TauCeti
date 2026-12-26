@@ -8,24 +8,27 @@ module
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Basic
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
 
+set_option doc.verso true
+
 /-!
 # Functoriality of the Monsky–Washnitzer weak completion
 
-An algebra homomorphism `f : S →ₐ[O] T` between finitely generated algebras induces
-`S† →ₐ[O] T†`. The induced map is the restriction of `AdicCompletion.mapₐ`: an expansion
-`∑ πʲ Pⱼ(x)` maps to `∑ πʲ Pⱼ(f(x))`, with the same degree bound. Changing generators
-in the target then proves that the image lies in its weak completion.
+An algebra homomorphism $`f : S \to T` over $`O` between finitely generated algebras induces an
+$`O`-algebra homomorphism from $`S^\dagger` to $`T^\dagger`. The induced map is the restriction of
+{name}`AdicCompletion.mapₐ`: an expansion $`\sum \pi^j P_j(x)` maps to $`\sum \pi^j P_j(f(x))`, with
+the same degree bound. Changing generators in the target then proves that the image lies in its weak
+completion.
 
 The maps preserve identities and composition on every weakly completed element, not only
 on the image of the original algebra. Consequently they preserve retractions. In particular,
-evaluation at any `a : S` retracts the constant inclusion `S† → (S[X])†`.
+evaluation at any $`a : S` retracts the constant inclusion $`S^\dagger \to (S[X])^\dagger`.
 
 No completeness, noetherianity, valuation, or regularity of the parameter is required.
 
 ## References
 
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968), §2.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968), §2.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23
   (1986), §2.
 -/
 
@@ -73,13 +76,13 @@ private theorem map_mem_weakCompletion (f : S →ₐ[O] T) (z : weakCompletion �
 
 namespace weakCompletion
 
-/-- The homomorphism `S† → T†` induced by an algebra homomorphism `S → T`, obtained by
-restricting the map of parameter-adic completions. -/
+/-- The homomorphism $`S^\dagger \to T^\dagger` induced by an algebra homomorphism $`S \to T`,
+obtained by restricting the map of parameter-adic completions. -/
 noncomputable def map (f : S →ₐ[O] T) : weakCompletion π S →ₐ[O] weakCompletion π T :=
   ((AdicCompletion.mapₐ f (by simp [← Ideal.map_le_iff_le_comap, Ideal.map_span])).comp
     (weakCompletion π S).val).codRestrict _ (map_mem_weakCompletion π f)
 
-/-- On the ambient adic completions, the induced map is `AdicCompletion.mapₐ`. -/
+/-- On the ambient adic completions, the induced map is {name}`AdicCompletion.mapₐ`. -/
 @[simp]
 theorem coe_map (f : S →ₐ[O] T) (z : weakCompletion π S) :
     (map π f z : piAdicCompletion π T) =
@@ -126,8 +129,8 @@ theorem leftInverse_map {f : S →ₐ[O] T} {g : T →ₐ[O] S} (h : Function.Le
   rw [map_map, hcomp, map_id]
   rfl
 
-/-- Evaluation at `a` retracts the constant inclusion on weak completions of polynomial
-algebras, for every `a : S`, including zero and one. -/
+/-- Evaluation at {lean}`a` retracts the constant inclusion on weak completions of polynomial
+algebras, for every $`a : S`, including zero and one. -/
 theorem leftInverse_map_aeval (a : S) :
     Function.LeftInverse (map π ((Polynomial.aeval a).restrictScalars O))
       (map π (IsScalarTower.toAlgHom O S (Polynomial S))) := by

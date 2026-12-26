@@ -8,30 +8,38 @@ module
 public import TauCeti.RingTheory.Deformation.CompleteLocalAlg
 public import TauCeti.RingTheory.Deformation.Smooth
 public import TauCeti.RingTheory.Deformation.TangentMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Versal formal elements and hulls of predeformation functors
 
-A complete local coefficient algebra `R` defines the functor `h_R` of maps into Artinian
-coefficient algebras. A formal element of `F` over `R` is a map `h_R ⟶ F`. A hull is a smooth
-such map that induces a bijection on tangent elements. An isomorphism `h_R ≅ F` gives a hull.
+A complete local coefficient algebra $`R` defines the functor $`h_R` of maps into Artinian
+coefficient algebras. A formal element of $`F` over $`R` is a map $`h_R \longrightarrow F`. A hull
+is a smooth such map that induces a bijection on tangent elements. An isomorphism $`h_R \cong F`
+gives a hull.
 
-A formal element is equivalently a compatible family of elements on the truncations of `R`.
-Every map from `R` to an Artinian algebra factors through a truncation. Two factorizations
+A formal element is equivalently a compatible family of elements on the truncations of $`R`.
+Every map from $`R` to an Artinian algebra factors through a truncation. Two factorizations
 become equal after passage to a common higher truncation, by surjectivity of the quotient map.
 
 ## Main declarations
 
-* `TauCeti.Deformation.CompleteLocalAlg.truncationPoint`: the quotient map as a point of `h_R`.
-* `TauCeti.Deformation.FormalElement`: formal elements over a complete local algebra.
-* `TauCeti.Deformation.FormalElement.TruncationElements`: compatible truncation points.
-* `TauCeti.Deformation.FormalElement.truncationEquiv`: formal elements as compatible families.
-* `TauCeti.Deformation.IsVersal`: versality of a formal element.
-* `TauCeti.Deformation.IsHull`: versality with bijective tangent map.
-* `TauCeti.Deformation.IsHull.tangentEquiv`: the differential of a hull, a linear isomorphism of
-  tangent spaces.
-* `TauCeti.Deformation.IsProrepresentable`: prorepresentability by a complete local algebra.
-* `TauCeti.Deformation.IsProrepresentable.exists_isHull`: a prorepresentable functor has a hull.
+* {forward}`TauCeti.Deformation.CompleteLocalAlg.truncationPoint`: the quotient map as a point of
+  $`h_R`.
+* {forward}`TauCeti.Deformation.FormalElement`: formal elements over a complete local algebra.
+* {forward}`TauCeti.Deformation.FormalElement.TruncationElements`: compatible truncation points.
+* {forward}`TauCeti.Deformation.FormalElement.truncationEquiv`: formal elements as compatible
+  families.
+* {forward}`TauCeti.Deformation.IsVersal`: versality of a formal element.
+* {forward}`TauCeti.Deformation.IsHull`: versality with bijective tangent map.
+* {forward}`TauCeti.Deformation.IsHull.tangentEquiv`: the differential of a hull, a linear
+  isomorphism of tangent spaces.
+* {forward}`TauCeti.Deformation.IsProrepresentable`: prorepresentability by a complete local
+  algebra.
+* {forward}`TauCeti.Deformation.IsProrepresentable.exists_isHull`: a prorepresentable functor has a
+  hull.
 
 ## References
 
@@ -54,11 +62,13 @@ open ArtinLocalAlg
 variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
   {F : PredeformationFunctor.{v} Λ k} {R : CompleteLocalAlg Λ k}
 
-/-- A formal element of `F` over `R` is a morphism `h_R ⟶ F` of predeformation functors. -/
+/-- A formal element of {lean}`F` over {lean}`R` is a morphism $`h_R \longrightarrow F` of
+predeformation functors. -/
 abbrev FormalElement (F : PredeformationFunctor.{v} Λ k) (R : CompleteLocalAlg Λ k) :=
   prorep R.obj ⟶ F
 
-/-- The quotient to the `n`th truncation of `R`, viewed as a point of `h_R` on that truncation. -/
+/-- The quotient to the {lean}`n`th truncation of {lean}`R`, viewed as a point of $`h_R` on that
+truncation. -/
 noncomputable def CompleteLocalAlg.truncationPoint (R : CompleteLocalAlg Λ k) (n : ℕ) :
     (prorep R.obj).obj.obj (R.truncation n) :=
   (R.toTruncation n).hom
@@ -93,7 +103,7 @@ theorem CompleteLocalAlg.truncationPoint_comp_truncationMap (R : CompleteLocalAl
   rw [← prorep_obj_map_apply, prorep_obj_map_truncationPoint, R.toTruncation_comp_truncationMap,
     R.truncationPoint_def]
 
-/-- Every point of `h_R` on an Artinian algebra is the image of a truncation quotient point. -/
+/-- Every point of $`h_R` on an Artinian algebra is the image of a truncation quotient point. -/
 theorem CompleteLocalAlg.exists_prorep_map_truncationPoint_eq (R : CompleteLocalAlg Λ k)
     {A : ArtinLocalAlg Λ k} (x : (prorep R.obj).obj.obj A) :
     ∃ (n : ℕ) (g : R.truncation n ⟶ A), (prorep R.obj).obj.map g (R.truncationPoint n) = x := by
@@ -106,8 +116,8 @@ theorem CompleteLocalAlg.exists_prorep_map_truncationPoint_eq (R : CompleteLocal
 
 namespace FormalElement
 
-/-- The families of elements of `F` on the truncations of `R` compatible with the transition
-morphisms. -/
+/-- The families of elements of {lean}`F` on the truncations of {lean}`R` compatible with the
+transition morphisms. -/
 abbrev TruncationElements (F : PredeformationFunctor.{v} Λ k) (R : CompleteLocalAlg Λ k) :=
   {x : (n : ℕ) → F.obj.obj (R.truncation n) //
     ∀ ⦃m n : ℕ⦄ (h : m ≤ n), F.obj.map (R.truncationMap h) (x n) = x m}
@@ -172,7 +182,7 @@ private theorem ofTruncationElements_app (t : TruncationElements F R) {A : Artin
     (ofTruncationElements t).hom.app A x = evalAtFactorization t x :=
   (rfl)
 
-/-- Giving a formal element over `R` is equivalent to giving a compatible family of elements
+/-- Giving a formal element over {lean}`R` is equivalent to giving a compatible family of elements
 on its Artinian truncations. This is the set-valued case of Stacks Project, Tag 06HC. -/
 noncomputable def truncationEquiv : FormalElement F R ≃ TruncationElements F R where
   toFun := toTruncationElements
@@ -194,7 +204,7 @@ noncomputable def truncationEquiv : FormalElement F R ≃ TruncationElements F R
         R.truncationPoint n := Functor.map_id_apply _ _ _
     rw [evalAtFactorization_eq t _ hf, Functor.map_id_apply]
 
-/-- `truncationEquiv` evaluates a formal element on the truncation quotient maps. -/
+/-- {name}`truncationEquiv` evaluates a formal element on the truncation quotient maps. -/
 @[simp]
 theorem truncationEquiv_apply (ξ : FormalElement F R) (n : ℕ) :
     (truncationEquiv ξ).val n = ξ.hom.app (R.truncation n) (R.truncationPoint n) :=
@@ -210,7 +220,7 @@ theorem truncationEquiv_symm_app (t : TruncationElements F R) {A : ArtinLocalAlg
 
 end FormalElement
 
-/-- A formal element is versal when its map `h_R ⟶ F` is smooth. -/
+/-- A formal element is versal when its map $`h_R \longrightarrow F` is smooth. -/
 abbrev IsVersal (ξ : FormalElement F R) : Prop := IsSmoothMorphism ξ
 
 /-- A formal element is a hull if it is versal and induces a bijection at the dual numbers. -/
@@ -220,12 +230,12 @@ structure IsHull (ξ : FormalElement F R) : Prop where
   /-- The map on tangent elements is bijective. -/
   bijective_tangent : Function.Bijective (ξ.hom.app (dualNumbers Λ k))
 
-/-- An isomorphism from `h_R` to `F` gives a hull over `R`. -/
+/-- An isomorphism from $`h_R` to {lean}`F` gives a hull over {lean}`R`. -/
 theorem IsHull.of_isIso (ξ : FormalElement F R) [IsIso ξ] : IsHull ξ :=
   ⟨IsSmoothMorphism.of_isIso ξ, PredeformationFunctor.app_bijective_of_isIso ξ (dualNumbers Λ k)⟩
 
-/-- When `F` satisfies (H2), the differential `T_{h_R} → T_F` of a hull `ξ` is a linear
-isomorphism. -/
+/-- When {lean}`F` satisfies (H2), the differential $`T_{h_R} \to T_F` of a hull {lean}`ξ` is a
+linear isomorphism. -/
 noncomputable def IsHull.tangentEquiv [F.SatisfiesH2] {ξ : FormalElement F R} (h : IsHull ξ) :
     (prorep R.obj).TangentSpace ≃ₗ[k] F.TangentSpace :=
   LinearEquiv.ofBijective (PredeformationFunctor.tangentMap ξ)
@@ -237,7 +247,8 @@ theorem IsHull.tangentEquiv_apply [F.SatisfiesH2] {ξ : FormalElement F R} (h : 
     (v : (prorep R.obj).TangentSpace) : h.tangentEquiv v = ξ.hom.app (dualNumbers Λ k) v :=
   (LinearEquiv.ofBijective_apply _ v).trans (PredeformationFunctor.tangentMap_apply ξ v)
 
-/-- `F` is prorepresentable if it is isomorphic to `h_R` for some complete local algebra `R`. -/
+/-- {lean}`F` is prorepresentable if it is isomorphic to $`h_R` for some complete local algebra
+$`R`. -/
 def IsProrepresentable (F : PredeformationFunctor.{v} Λ k) : Prop :=
   ∃ R : CompleteLocalAlg Λ k, Nonempty (prorep R.obj ≅ F)
 

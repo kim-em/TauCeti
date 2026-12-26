@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Deformation.Complete.Framed.Lift
 public import TauCeti.RingTheory.Deformation.DeformationType
 
+set_option doc.verso true
+
 /-!
 # Continuous framed deformations satisfying global conditions
 
@@ -16,7 +18,7 @@ coefficients on the underlying lift. This gives the complete-coefficient framed 
 functor of a global deformation type. Its local representatives satisfy the specified local
 problems and are natural in the coefficients. With no frames, forgetting frames is an isomorphism.
 On Artinian coefficients the construction recovers the existing framed subfunctor. There is at
-most one residual point, and exactly one when `IsLocallyConstant ρbar`.
+most one residual point, and exactly one when {name}`IsLocallyConstant` holds for ρbar.
 
 Membership in a global type is characterized by the determinant equation over the complete ring
 itself and the extended local conditions. The determinant equation is detected on all Artinian
@@ -24,8 +26,8 @@ truncations because the coefficient ring is separated.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §§3.20–3.23.
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (II)*,
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §§3.20–3.23.
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (II)_,
   Invent. Math. 178 (2009), §4.1.
 -/
 
@@ -48,7 +50,7 @@ namespace DeformationProblem
 
 variable (D : DeformationProblem Λ ρbar)
 
-/-- The continuous `T`-framed deformations satisfying a deformation problem. -/
+/-- The continuous {lean}`T`-framed deformations satisfying a deformation problem. -/
 def continuousFramedStrictClassSubfunctor (T : Type y) :
     Subfunctor (continuousFramedStrictClassFunctor Λ ρbar T) where
   obj A := {c | c.forgetFraming ∈ D.continuousStrictClassSubfunctor.obj A}
@@ -62,7 +64,7 @@ theorem mem_continuousFramedStrictClassSubfunctor_obj_iff {T : Type y}
     c ∈ (D.continuousFramedStrictClassSubfunctor T).obj A ↔
       c.forgetFraming ∈ D.continuousStrictClassSubfunctor.obj A := Iff.rfl
 
-/-- A continuous framed class satisfies `D` exactly when its underlying lift does. -/
+/-- A continuous framed class satisfies {lean}`D` exactly when its underlying lift does. -/
 theorem mk_mem_continuousFramedStrictClassSubfunctor_obj_iff {T : Type y}
     {x : ContinuousFramedLift ρbar T A} :
     ContinuousFramedStrictClass.mk x ∈ (D.continuousFramedStrictClassSubfunctor T).obj A ↔
@@ -78,7 +80,8 @@ theorem equivContinuousFramedStrictClass_mem_iff {T : Type y} {A : ArtinLocalAlg
   obtain ⟨x, rfl⟩ := FramedStrictClass.mk_surjective c
   simp
 
-/-- Forgetting continuous frames as a natural transformation on deformations satisfying `D`. -/
+/-- Forgetting continuous frames as a natural transformation on deformations satisfying {lean}`D`.
+-/
 def forgetContinuousFraming (T : Type w) :
     (D.continuousFramedStrictClassSubfunctor T).toFunctor ⟶
       D.continuousStrictClassSubfunctor.toFunctor where
@@ -91,7 +94,7 @@ theorem coe_forgetContinuousFraming_app_apply (T : Type w) (A : CompleteLocalAlg
     (c : (D.continuousFramedStrictClassSubfunctor T).toFunctor.obj A) :
     ((D.forgetContinuousFraming T).app A c).val = c.val.forgetFraming := (rfl)
 
-/-- Every continuous deformation satisfying `D` carries frames. -/
+/-- Every continuous deformation satisfying {lean}`D` carries frames. -/
 theorem forgetContinuousFraming_app_surjective (T : Type w) (A : CompleteLocalAlg Λ k) :
     Function.Surjective ((D.forgetContinuousFraming T).app A) := by
   intro c
@@ -106,7 +109,7 @@ theorem forgetContinuousFraming_app_injective (T : Type w) [IsEmpty T]
   exact Subtype.ext (ContinuousFramedStrictClass.forgetFraming_injective_of_isEmpty
     (congrArg Subtype.val h))
 
-/-- With an empty framing set the continuous framed and unframed functors of `D` agree. -/
+/-- With an empty framing set the continuous framed and unframed functors of {lean}`D` agree. -/
 instance (T : Type w) [IsEmpty T] : IsIso (D.forgetContinuousFraming T) :=
   (NatTrans.isIso_iff_isIso_app _).mpr fun A ↦ (isIso_iff_bijective _).mpr
     ⟨D.forgetContinuousFraming_app_injective T A, D.forgetContinuousFraming_app_surjective T A⟩
@@ -124,7 +127,8 @@ theorem continuousLocalLift_mem_iff {H : Type w'} [Monoid H] [TopologicalSpace H
     mk_mem_continuousFramedStrictClassSubfunctor_obj_iff,
     mem_comap_continuousLiftSubfunctor_obj_iff]
 
-/-- There is at most one continuous framed deformation satisfying `D` over the residue field. -/
+/-- There is at most one continuous framed deformation satisfying {lean}`D` over the residue field.
+-/
 instance (T : Type y) : Subsingleton
     ((D.continuousFramedStrictClassSubfunctor T).toFunctor.obj
       ((toCompleteLocalAlg Λ k).obj (residue Λ k))) := by
@@ -135,7 +139,7 @@ instance (T : Type y) : Subsingleton
     (α := ContinuousFramedStrictClass ρbar T
       ((toCompleteLocalAlg Λ k).obj (residue Λ k))) c.val c'.val)⟩
 
-/-- The residue field has a continuous framed deformation satisfying `D` exactly when the
+/-- The residue field has a continuous framed deformation satisfying {lean}`D` exactly when the
 residual representation is continuous for the discrete topology. -/
 theorem nonempty_continuousFramedStrictClassSubfunctor_residue_iff (T : Type y) :
     Nonempty ((D.continuousFramedStrictClassSubfunctor T).toFunctor.obj
@@ -156,7 +160,7 @@ namespace DeformationType
 variable {S : Type*} {H : S → Type*} [∀ v, Monoid (H v)] [∀ v, TopologicalSpace (H v)]
   {ι : ∀ v, H v →ₜ* G} (𝒮 : DeformationType Λ ρbar ι)
 
-/-- A continuous lift has global type `𝒮` precisely when it has the prescribed determinant
+/-- A continuous lift has global type {lean}`𝒮` precisely when it has the prescribed determinant
 over the complete ring and satisfies every extended local problem. -/
 theorem mem_problem_continuousLiftSubfunctor_obj_iff {ρ : ContinuousLift ρbar A} :
     ρ ∈ 𝒮.problem.continuousLiftSubfunctor.obj A ↔
@@ -168,7 +172,7 @@ theorem mem_problem_continuousLiftSubfunctor_obj_iff {ρ : ContinuousLift ρbar 
     ContinuousLift.truncation_restrict]
   exact and_congr Iff.rfl forall_comm
 
-/-- The invariant local lift of a continuous framed deformation of type `𝒮` satisfies its
+/-- The invariant local lift of a continuous framed deformation of type {lean}`𝒮` satisfies its
 local condition over the complete coefficient algebra. -/
 theorem continuousLocalLift_mem_localProblem {T : Type y}
     {c : ContinuousFramedStrictClass ρbar T A}
@@ -188,8 +192,8 @@ namespace DeformationType
 variable {S : Type*} {H : S → Type w} [∀ v, Monoid (H v)] [∀ v, TopologicalSpace (H v)]
   {ι : ∀ v, H v →ₜ* G} (𝒮 : DeformationType Λ ρbar ι) {T : Type w}
 
-/-- The local representative at a frame of a deformation of type `𝒮`, as a natural transformation
-on complete coefficient rings, taking values in the prescribed local problem. -/
+/-- The local representative at a frame of a deformation of type {lean}`𝒮`, as a natural
+transformation on complete coefficient rings, taking values in the prescribed local problem. -/
 def continuousLocalLift (v : S) (t : T) :
     (𝒮.problem.continuousFramedStrictClassSubfunctor T).toFunctor ⟶
       (𝒮.localProblem v).continuousLiftSubfunctor.toFunctor where

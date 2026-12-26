@@ -9,104 +9,127 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 public import TauCeti.RingTheory.AdjoinRoot.Factors
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 public import TauCeti.RingTheory.DedekindDomain.ValuationOfNeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of adic completions along an extension of Dedekind domains
 
-Let `R` be a Dedekind domain with fraction field `K`, let `L/K` be an extension and `B` a
-Dedekind domain with fraction field `L` extending `R`, and let `w` be a height-one prime of `B`
-lying over the height-one prime `v` of `R`. Completing at `v` and at `w` gives fields `K_v` and
-`L_w`, and the inclusion `K → L` extends continuously to a ring homomorphism `K_v →+* L_w`.
+Let $`R` be a Dedekind domain with fraction field $`K`, let $`L/K` be an extension and $`B` a
+Dedekind domain with fraction field $`L` extending $`R`, and let $`w` be a height-one prime of $`B`
+lying over the height-one prime $`v` of $`R`. Completing at $`v` and at $`w` gives fields $`K_v` and
+$`L_w`, and the inclusion $`K \to L` extends continuously to a ring homomorphism from $`K_v` to
+$`L_w`.
 
-This file constructs that homomorphism, `adicCompletionExtension`, records that the valuation of
-`L_w` restricted along it is the valuation of `K_v` raised to the ramification index, restricts it
-to the rings of integers as `adicCompletionIntegersExtension`, and shows that the maximal ideal
-contracts to the maximal ideal. It also provides the induced algebra structure in the
-`AdicCompletionExtension` scope, and identifies the valuation attached to the maximal ideal of
-`𝒪_v` — a discrete valuation ring — with the valuation of the completion itself, which is what
-lets a statement about height-one primes of `𝒪_v` be read as a statement about `K_v`.
+This file constructs that homomorphism,
+{forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension)}`adicCompletionExtension`,
+records that the valuation of $`L_w` restricted along it is the valuation of $`K_v` raised to the
+ramification index, restricts it to the rings of integers as
+{forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersExtension)}`adicCompletionIntegersExtension`,
+and shows that the maximal ideal contracts to the maximal ideal. It also provides the induced
+algebra structure, available after {lit}`open scoped AdicCompletionExtension`, and identifies the
+valuation attached to the maximal ideal of $`\mathcal{O}_v` — a discrete valuation ring — with the
+valuation of the completion itself, which is what lets a statement about height-one primes of
+$`\mathcal{O}_v` be read as a statement about $`K_v`.
 
-This is the local-to-global bridge of the explicit `2`-descent: comparing a square class of a
+This is the local-to-global bridge of the explicit $`2`-descent: comparing a square class of a
 global étale algebra with its images in the completions passes through exactly these maps.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension`: the induced ring homomorphism
-  `K_v →+* L_w`.
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionExtensionAlgebra`: the algebra structure
-  induced by that map, available in the `AdicCompletionExtension` scope.
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersExtension`: its restriction
-  `𝒪_v →+* 𝒪_w` to the rings of integers.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension`: the induced ring
+  homomorphism from $`K_v` to $`L_w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtensionAlgebra`: the algebra
+  structure induced by that map, available after {lit}`open scoped AdicCompletionExtension`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersExtension`: its restriction
+  to the rings of integers, a ring homomorphism $`\mathcal{O}_v \to \mathcal{O}_w`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.valuation_maximalIdeal_adicCompletionIntegers`: the
-  valuation attached to the maximal ideal of `𝒪_v` is the valuation of `K_v`.
-* `IsDedekindDomain.HeightOneSpectrum.valuation_adicCompletionIntegers`: the same identification
-  at an arbitrary height-one prime of `𝒪_v`, for every element of `K_v`.
-* `IsDedekindDomain.HeightOneSpectrum.valuationOfNeZero_maximalIdeal_adicCompletionIntegers` and
-  `IsDedekindDomain.HeightOneSpectrum.valuation_adicCompletion_algebraMap`: the two restrictions
-  of it the square-class conditions of the `2`-descent are stated in — on units of `K`, and on the
-  image of `K`.
-* `IsDedekindDomain.HeightOneSpectrum.ringChar_residueField_adicCompletionIntegers_ne_two`: at a
-  place not dividing `2`, the residue field of `𝒪_v` does not have characteristic `2`.
-* `IsDedekindDomain.HeightOneSpectrum.exists_unit_not_isSquare`: at such a place, with finite
-  residue field, `𝒪_v` carries a unit that is not a square in `K_v`. This is the input the
-  local image count at a good odd place needs.
-* `IsDedekindDomain.HeightOneSpectrum.valued_adicCompletionExtension`: along the extension the
-  valuation is raised to the ramification index.
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension_mem_adicCompletionIntegers_iff`: the
-  extension preserves and reflects integrality.
-* `IsDedekindDomain.HeightOneSpectrum.comap_maximalIdeal_adicCompletionIntegersExtension`: the
-  maximal ideal of `𝒪_w` contracts to the maximal ideal of `𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.continuous_adicCompletionExtension` and
-  `IsDedekindDomain.HeightOneSpectrum.eq_adicCompletionExtension_of_continuous`: the extension is
-  continuous, and is the only continuous ring homomorphism `K_v →+* L_w` extending `K → L`. Together
-  these are its universal property, usable without unfolding the definition.
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension_bijective_of_finrank_eq_one`: when
-  the local degree `[L_w : K_v]` is `1`, the extension is bijective.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valuation_maximalIdeal_adicCompletionIntegers`: the
+  valuation attached to the maximal ideal of $`\mathcal{O}_v` is the valuation of $`K_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valuation_adicCompletionIntegers`: the same
+  identification at an arbitrary height-one prime of $`\mathcal{O}_v`, for every element of $`K_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valuationOfNeZero_maximalIdeal_adicCompletionIntegers`
+  and {forward}`IsDedekindDomain.HeightOneSpectrum.valuation_adicCompletion_algebraMap`: the two
+  restrictions of it the square-class conditions of the $`2`-descent are stated in — on units of
+  $`K`, and on the image of $`K`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.ringChar_residueField_adicCompletionIntegers_ne_two`:
+  at a place not dividing $`2`, the residue field of $`\mathcal{O}_v` does not have characteristic
+  $`2`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.exists_unit_not_isSquare`: at such a place, with
+  finite residue field, $`\mathcal{O}_v` carries a unit that is not a square in $`K_v`. This is the
+  input the local image count at a good odd place needs.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valued_adicCompletionExtension`: along the extension
+  the valuation is raised to the ramification index.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension_mem_adicCompletionIntegers_iff`:
+  the extension preserves and reflects integrality.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.comap_maximalIdeal_adicCompletionIntegersExtension`:
+  the maximal ideal of $`\mathcal{O}_w` contracts to the maximal ideal of $`\mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.continuous_adicCompletionExtension` and
+  {forward}`IsDedekindDomain.HeightOneSpectrum.eq_adicCompletionExtension_of_continuous`: the
+  extension is continuous, and is the only continuous ring homomorphism from $`K_v` to $`L_w`
+  extending $`K \to L`. Together these are its universal property, usable without unfolding the
+  definition.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension_bijective_of_finrank_eq_one`:
+  when the local degree $`[L_w : K_v]` is $`1`, the extension is bijective.
 
 ## Motivation
 
-Every result here is consumed by a semilocal comparison in explicit `2`-descent: matching the
+Every result here is consumed by a semilocal comparison in explicit $`2`-descent: matching the
 unramifiedness of a square class at the primes of the field factors with unramifiedness over the
-valuation ring of `K_v`. Nothing in this file mentions a curve — each statement is about a
+valuation ring of $`K_v`. Nothing in this file mentions a curve — each statement is about a
 Dedekind domain and one of its completions.
 
 ## Provenance
 
-Adapted, with the authors' proofs, from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at commit `66889eada51a`),
-`EllipticCurves/Mathlib/AdicCompletionExtension.lean`.
+Adapted, with the authors' proofs, from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at commit
+[66889eada51a][EllipticCurves-66889ea]),
+[EllipticCurves/Mathlib/AdicCompletionExtension.lean][AdicCompletionExtension].
 
-That file in turn credits the FLT project
-(`github.com/ImperialCollegeLondon/FLT`, `FLT/DedekindDomain/Completion/BaseChange.lean`, by
-Kevin Buzzard, Andrew Yang and Matthew Jasper) for the completion-extension material, rebased
-there onto Mathlib's `valuation_liesOver` and `uniformContinuous_algebraMap_liesOver`; the same
-rebasing is used here, so both are credited.
+That file in turn credits the FLT project ([github.com/ImperialCollegeLondon/FLT][FLT], the file
+BaseChange.lean in its Completion folder, by Kevin Buzzard, Andrew Yang and Matthew Jasper) for the
+completion-extension material, rebased there onto Mathlib's
+{name (full := IsDedekindDomain.HeightOneSpectrum.valuation_liesOver)}`valuation_liesOver` and
+{name (full := IsDedekindDomain.HeightOneSpectrum.uniformContinuous_algebraMap_liesOver)}`uniformContinuous_algebraMap_liesOver`;
+the same rebasing is used here, so both are credited.
 
-`span_singleton_eq_maximalIdeal_pow` comes from that same Stoll file, restated here against this
-repository's `HeightOneSpectrum` interface.
+{forward (full := IsDedekindDomain.HeightOneSpectrum.span_singleton_eq_maximalIdeal_pow)}`span_singleton_eq_maximalIdeal_pow`
+comes from that same Stoll file, restated here against this repository's
+{forward_lean (ns := IsDedekindDomain.HeightOneSpectrum)}`HeightOneSpectrum` interface.
 
-`exists_unit_not_isSquare` comes from the same source file (`:183`). Two deliberate departures from
-its proof: the source contracts the maximal ideal with its own
-`comap_maximalIdeal_adicCompletionIntegers`, which this repository states as
-`under_maximalIdeal_adicCompletionIntegers` (`Ideal.under R I` is by definition
-`I.comap (algebraMap R S)`); and where the source derives `v d = 1` from a square by manipulating
-`WithZero.log`, this uses Mathlib's `mul_self_le_one_iff` and `one_le_mul_self_iff`, which say the
-same thing about the ordered value monoid in one line. The odd-residue-characteristic step is split
-out as `ringChar_residueField_adicCompletionIntegers_ne_two`, which the source keeps inline.
+{forward (full := IsDedekindDomain.HeightOneSpectrum.exists_unit_not_isSquare)}`exists_unit_not_isSquare`
+comes from the same source file ([:183][AdicCompletionExtension-183]). Two deliberate departures
+from its proof: the source contracts the maximal ideal with its own lemma on the comap of the
+maximal ideal of the ring of integers, which this repository states as
+{name (full := IsDedekindDomain.HeightOneSpectrum.under_maximalIdeal_adicCompletionIntegers)}`under_maximalIdeal_adicCompletionIntegers`
+({name}`Ideal.under` applied to $`R` and $`I` is by definition {name}`Ideal.comap` of $`I` along
+{name}`algebraMap` from $`R` to $`S`); and where the source derives $`v(d) = 1` from a square by
+manipulating {name}`WithZero.log`, this uses Mathlib's {name}`mul_self_le_one_iff` and
+{name}`one_le_mul_self_iff`, which say the same thing about the ordered value monoid in one line.
+The odd-residue-characteristic step is split out as
+{forward (full := IsDedekindDomain.HeightOneSpectrum.ringChar_residueField_adicCompletionIntegers_ne_two)}`ringChar_residueField_adicCompletionIntegers_ne_two`,
+which the source keeps inline.
 
 The Henselian and completeness chain from that same Stoll file lives in
-`TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion`, with the single-completion
+{module}`TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion`, with the single-completion
 valuation and residue-field results it rests on — among them
-`residueFieldEquivAdicCompletionIntegers`, which this file uses.
+{name (full := IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletionIntegers)}`residueFieldEquivAdicCompletionIntegers`,
+which this file uses.
 
 ## Implementation notes
 
 Every Mathlib module this file needs arrives through
-`TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion`, which is imported for the
+{module}`TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion`, which is imported for the
 single-completion results and publicly re-exports them.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[AdicCompletionExtension]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/AdicCompletionExtension.lean
+[FLT]: https://github.com/ImperialCollegeLondon/FLT
+[AdicCompletionExtension-183]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/AdicCompletionExtension.lean#L183
 -/
 
 public section
@@ -121,12 +144,16 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 /-- The valuation associated to the maximal ideal of the ring of integers of an adic completion is
 the valuation of the completion.
 
-This is what lets a condition stated at the height-one primes of `𝒪_v` be read as a condition on
-`K_v`: `𝒪_v` is a discrete valuation ring, so it has exactly one, and it induces `Valued.v`.
+This is what lets a condition stated at the height-one primes of $`\mathcal{O}_v` be read as a
+condition on $`K_v`: $`\mathcal{O}_v` is a discrete valuation ring, so it has exactly one, and it
+induces {name}`Valued.v`.
 
-Not `@[simp]`: this is the special case `P = IsDiscreteValuationRing.maximalIdeal _` of
-`valuation_adicCompletionIntegers`, which carries the annotation instead. With both marked, the
-`simpNF` linter rejects this one — "simp can prove this" — because the general form subsumes it. -/
+Not {attr}`@[simp]`: this is the special case where $`P` is
+{name}`IsDiscreteValuationRing.maximalIdeal`, of {forward}`valuation_adicCompletionIntegers`, which
+carries the annotation instead. With both marked, the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects this one — "simp can prove this" —
+because the general form subsumes it.
+-/
 theorem valuation_maximalIdeal_adicCompletionIntegers (x : v.adicCompletion K) :
     (IsDiscreteValuationRing.maximalIdeal (v.adicCompletionIntegers K)).valuation
       (v.adicCompletion K) x = Valued.v x := by
@@ -159,9 +186,9 @@ theorem valuation_maximalIdeal_adicCompletionIntegers (x : v.adicCompletion K) :
   simp only [map_mul, map_pow]
   rw [hu1, hu2, hπ1, hπ2]
 
-/-- The valuation of the height-one prime of `𝒪_v` at the image of a unit of `K` is the `v`-adic
-valuation of that unit. This is the form the square-class conditions of the `2`-descent are
-stated in. -/
+/-- The valuation of the height-one prime of $`\mathcal{O}_v` at the image of a unit of {lean}`K` is
+the {lean}`v`-adic valuation of that unit. This is the form the square-class conditions of the
+$`2`-descent are stated in. -/
 theorem valuationOfNeZero_maximalIdeal_adicCompletionIntegers (u : Kˣ) :
     (IsDiscreteValuationRing.maximalIdeal
         (v.adicCompletionIntegers K)).valuationOfNeZero
@@ -171,25 +198,25 @@ theorem valuationOfNeZero_maximalIdeal_adicCompletionIntegers (u : Kˣ) :
     valuation_maximalIdeal_adicCompletionIntegers]
   exact v.valuedAdicCompletion_eq_valuation' _
 
-/-- Any height-one prime `P` of the valuation ring `𝒪_v` — necessarily its maximal ideal —
-induces on `K_v` the valuation of the completion. -/
+/-- Any height-one prime {lean}`P` of the valuation ring $`\mathcal{O}_v` — necessarily its maximal
+ideal — induces on $`K_v` the valuation of the completion. -/
 @[simp]
 theorem valuation_adicCompletionIntegers (P : HeightOneSpectrum (v.adicCompletionIntegers K))
     (x : v.adicCompletion K) :
     P.valuation (v.adicCompletion K) x = Valued.v x := by
   rw [P.eq_maximalIdeal, valuation_maximalIdeal_adicCompletionIntegers]
 
-/-- Any height-one prime `P` of the valuation ring `𝒪_v` — necessarily its maximal ideal —
-induces on `K` the valuation `v` itself: the restriction to `K` of
-`valuation_adicCompletionIntegers`. -/
+/-- Any height-one prime {lean}`P` of the valuation ring $`\mathcal{O}_v` — necessarily its maximal
+ideal — induces on {lean}`K` the valuation {lean}`v` itself: the restriction to {lean}`K` of
+{name}`valuation_adicCompletionIntegers`. -/
 theorem valuation_adicCompletion_algebraMap (P : HeightOneSpectrum (v.adicCompletionIntegers K))
     (z : K) :
     P.valuation (v.adicCompletion K) (algebraMap K (v.adicCompletion K) z) = v.valuation K z := by
   rw [valuation_adicCompletionIntegers]
   exact v.valuedAdicCompletion_eq_valuation' z
 
-/-- An element of the ring of integers of a completion of valuation `exp (-e)` generates the
-`e`-th power of the maximal ideal. -/
+/-- An element of the ring of integers of a completion of valuation $`\exp (-e)` generates the
+{lean}`e`-th power of the maximal ideal. -/
 theorem span_singleton_eq_maximalIdeal_pow {x : v.adicCompletionIntegers K} {e : ℕ}
     (hx : Valued.v (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) x) =
       exp (-(e : ℤ))) :
@@ -213,11 +240,12 @@ theorem span_singleton_eq_maximalIdeal_pow {x : v.adicCompletionIntegers K} {e :
   rw [Ideal.span_singleton_eq_span_singleton.mpr (associated_unit_mul_left _ _ u.isUnit),
     ← Ideal.span_singleton_pow, hπ.maximalIdeal_eq]
 
-/-- **At a place not dividing `2`, the residue characteristic is not `2`.** The residue field of
-`𝒪_v` is the residue field of `v` by `residueFieldEquivAdicCompletionIntegers`, so this is the
-hypothesis `2 ∉ v` transported along that equivalence — stated as a statement about `ringChar`
-because that is the form `FiniteField.exists_nonsquare` consumes. The characteristic may also be
-`0`, as at the place `(X)` of `ℚ[X]`. -/
+/-- *At a place not dividing $`2`, the residue characteristic is not $`2`.* The residue field of
+$`\mathcal{O}_v` is the residue field of {lean}`v` by
+{name}`residueFieldEquivAdicCompletionIntegers`, so this is the hypothesis $`2 \notin v` transported
+along that equivalence — stated as a statement about {name}`ringChar` because that is the form
+{name}`FiniteField.exists_nonsquare` consumes. The characteristic may also be $`0`, as at the place
+$`(X)` of $`\mathbb{Q}[X]`. -/
 theorem ringChar_residueField_adicCompletionIntegers_ne_two (hv2 : (2 : R) ∉ v.asIdeal) :
     ringChar (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) ≠ 2 := by
   -- first, `2` is not in the maximal ideal of `𝒪_v`: it contracts to `v`
@@ -233,10 +261,10 @@ theorem ringChar_residueField_adicCompletionIntegers_ne_two (hv2 : (2 : R) ∉ v
   rw [map_ofNat, ← Nat.cast_ofNat, ← h]
   exact ringChar.Nat.cast_ringChar
 
-/-- **At a place of odd residue characteristic and finite residue field, `𝒪_v` has a unit that is
-not a square in `K_v`.** Any lift of a non-square of the residue field works: a square root in
-`K_v` would have valuation `1`, hence lie in `𝒪_v`, and would reduce to a square root of the
-non-square. -/
+/-- *At a place of odd residue characteristic and finite residue field, $`\mathcal{O}_v` has a unit
+that is not a square in $`K_v`.* Any lift of a non-square of the residue field works: a square root
+in $`K_v` would have valuation $`1`, hence lie in $`\mathcal{O}_v`, and would reduce to a square
+root of the non-square. -/
 theorem exists_unit_not_isSquare [Finite (R ⧸ v.asIdeal)] (hv2 : (2 : R) ∉ v.asIdeal) :
     ∃ c : (v.adicCompletionIntegers K)ˣ,
       ¬ IsSquare (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K)
@@ -281,8 +309,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 
 variable (K L)
 
-/-- The extension of adic completions along `w ∣ v`: the ring homomorphism `K_v →+* L_w`
-continuously extending `K → L`. -/
+/-- The extension of adic completions along $`w \mid v`: the ring homomorphism from $`K_v` to $`L_w`
+continuously extending $`K \to L`. -/
 noncomputable def adicCompletionExtension : v.adicCompletion K →+* w.adicCompletion L :=
   haveI : FaithfulSMul R B := FaithfulSMul.of_field_isFractionRing R B K L
   (adicCompletion.equiv L w).symm.toRingHom.comp <|
@@ -291,8 +319,8 @@ noncomputable def adicCompletionExtension : v.adicCompletion K →+* w.adicCompl
       (uniformContinuous_algebraMap_liesOver (K := K) (L := L) v w).continuous).comp
       (adicCompletion.equiv K v).toRingHom
 
-/-- The algebra structure on `L_w` over `K_v` induced by `adicCompletionExtension`, available in
-the `AdicCompletionExtension` scope. -/
+/-- The algebra structure on $`L_w` over $`K_v` induced by {name}`adicCompletionExtension`,
+available after {lit}`open scoped AdicCompletionExtension`. -/
 @[reducible]
 noncomputable def adicCompletionExtensionAlgebra :
     Algebra (v.adicCompletion K) (w.adicCompletion L) :=
@@ -303,7 +331,7 @@ scoped[AdicCompletionExtension] attribute [instance]
 
 open scoped AdicCompletionExtension
 
-/-- The algebra map of `adicCompletionExtensionAlgebra` is `adicCompletionExtension`. -/
+/-- The algebra map of {name}`adicCompletionExtensionAlgebra` is {name}`adicCompletionExtension`. -/
 @[simp]
 theorem algebraMap_adicCompletionExtensionAlgebra :
     algebraMap (v.adicCompletion K) (w.adicCompletion L) =
@@ -311,15 +339,17 @@ theorem algebraMap_adicCompletionExtensionAlgebra :
   RingHom.algebraMap_toAlgebra _
 
 variable {K L} in
-/-- When the local degree `[L_w : K_v]` is `1`, the canonical map `K_v → L_w` is bijective. -/
+/-- When the local degree $`[L_w : K_v]` is $`1`, the canonical map $`K_v \to L_w` is bijective. -/
 theorem adicCompletionExtension_bijective_of_finrank_eq_one
     (h : Module.finrank (v.adicCompletion K) (w.adicCompletion L) = 1) :
     Function.Bijective (v.adicCompletionExtension K L w) := by
   rw [← algebraMap_adicCompletionExtensionAlgebra]
   exact Algebra.finrank_eq_one_iff_bijective_algebraMap.1 h
 
-/-- Under `toCompletion`, the image of `x` is `UniformSpace.Completion.map` of the algebra map
-applied to `x.toCompletion`. -/
+/-- Under
+{name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletion.toCompletion)}`toCompletion`, the
+image of {lean}`x` is {name}`UniformSpace.Completion.map` of the algebra map applied to
+{lean}`x.toCompletion`. -/
 @[simp]
 lemma toCompletion_adicCompletionExtension (x : v.adicCompletion K) :
     (adicCompletionExtension K L v w x).toCompletion =
@@ -327,7 +357,7 @@ lemma toCompletion_adicCompletionExtension (x : v.adicCompletion K) :
         (algebraMap (WithVal (v.valuation K)) (WithVal (w.valuation L))) x.toCompletion :=
   (rfl)
 
-/-- The square with sides `K → K_v → L_w` and `K → L → L_w` commutes. -/
+/-- The square with sides $`K \to K_v \to L_w` and $`K \to L \to L_w` commutes. -/
 -- Not `@[simp]`: the `simpNF` linter rejects it, because `simp` rewrites the left-hand side
 -- further through `WithVal.equiv_symm_apply`, so this is not in simp normal form.
 lemma adicCompletionExtension_coe (x : K) :
@@ -343,7 +373,7 @@ lemma adicCompletionExtension_coe (x : K) :
   -- a bare `rfl`.
   rw [WithVal.algebraMap_left_apply, WithVal.algebraMap_right_apply]
 
-/-- The square with sides `R → K_v → L_w` and `R → B → L_w` commutes. -/
+/-- The square with sides $`R \to K_v \to L_w` and $`R \to B \to L_w` commutes. -/
 @[simp]
 lemma adicCompletionExtension_algebraMap (a : R) :
     adicCompletionExtension K L v w (algebraMap R (v.adicCompletion K) a) =
@@ -353,7 +383,7 @@ lemma adicCompletionExtension_algebraMap (a : R) :
     RingHom.id_apply, adicCompletionExtension_coe, ← IsScalarTower.algebraMap_apply R K L,
     ← IsScalarTower.algebraMap_apply R B L]
 
-/-- `adicCompletionExtension` is continuous. -/
+/-- {name}`adicCompletionExtension` is continuous. -/
 theorem continuous_adicCompletionExtension :
     Continuous (adicCompletionExtension K L v w) := by
   have h : (adicCompletionExtension K L v w : v.adicCompletion K → w.adicCompletion L) =
@@ -367,8 +397,9 @@ theorem continuous_adicCompletionExtension :
   exact (adicCompletion.continuous_ofCompletion L w).comp
     (UniformSpace.Completion.continuous_map.comp (adicCompletion.continuous_toCompletion K v))
 
-/-- `adicCompletionExtension` is the *only* continuous ring homomorphism `K_v →+* L_w` extending
-`K → L`: `K` is dense in `K_v`, so a continuous map out of it is pinned by its values there.
+/-- {name}`adicCompletionExtension` is the _only_ continuous ring homomorphism from $`K_v` to $`L_w`
+extending $`K \to L`: {lean}`K` is dense in $`K_v`, so a continuous map out of it is pinned by its
+values there.
 
 This is the universal property, available without unfolding the definition. -/
 theorem eq_adicCompletionExtension_of_continuous {f : v.adicCompletion K →+* w.adicCompletion L}
@@ -382,8 +413,8 @@ theorem eq_adicCompletionExtension_of_continuous {f : v.adicCompletion K →+* w
       rw [hfK x, adicCompletionExtension_coe])
 
 open WithZeroTopology in
-/-- The valuation on `L_w` restricted along `K_v → L_w` is the valuation on `K_v` raised to the
-ramification index of `w` over `v`. -/
+/-- The valuation on $`L_w` restricted along $`K_v \to L_w` is the valuation on $`K_v` raised to the
+ramification index of {lean}`w` over {lean}`v`. -/
 @[simp]
 lemma valued_adicCompletionExtension (x : v.adicCompletion K) :
     Valued.v (adicCompletionExtension K L v w x) =
@@ -409,14 +440,14 @@ lemma valued_adicCompletionExtension (x : v.adicCompletion K) :
     Valued.valuedCompletion_apply, Valued.valuedCompletion_apply]
   exact valuation_liesOver (K := K) L v w (WithVal.equiv (v.valuation K) a)
 
-/-- The extension maps the ring of integers of `K_v` into the ring of integers of `L_w`. -/
+/-- The extension maps the ring of integers of $`K_v` into the ring of integers of $`L_w`. -/
 @[simp]
 lemma adicCompletionExtension_mem_adicCompletionIntegers (x : v.adicCompletionIntegers K) :
     adicCompletionExtension K L v w (x : v.adicCompletion K) ∈ w.adicCompletionIntegers L := by
   rw [mem_adicCompletionIntegers, valued_adicCompletionExtension]
   exact pow_le_one ((mem_adicCompletionIntegers ..).mp x.property) _
 
-/-- The extension `K_v → L_w` preserves and reflects integrality. -/
+/-- The extension $`K_v \to L_w` preserves and reflects integrality. -/
 theorem adicCompletionExtension_mem_adicCompletionIntegers_iff (x : v.adicCompletion K) :
     adicCompletionExtension K L v w x ∈ w.adicCompletionIntegers L ↔
       x ∈ v.adicCompletionIntegers K := by
@@ -425,7 +456,7 @@ theorem adicCompletionExtension_mem_adicCompletionIntegers_iff (x : v.adicComple
   -- The valuation is raised to the ramification index of `w` over `v`, which is positive.
   exact pow_le_one_iff (Ideal.ramificationIdx_pos_of_isDedekindDomain' w.asIdeal v.ne_bot).ne'
 
-/-- The restriction of `adicCompletionExtension` to the rings of integers. -/
+/-- The restriction of {name}`adicCompletionExtension` to the rings of integers. -/
 noncomputable def adicCompletionIntegersExtension :
     v.adicCompletionIntegers K →+* w.adicCompletionIntegers L :=
   ((adicCompletionExtension K L v w).comp
@@ -433,21 +464,25 @@ noncomputable def adicCompletionIntegersExtension :
       (w.adicCompletionIntegers L).toSubring
       fun x ↦ adicCompletionExtension_mem_adicCompletionIntegers K L v w x
 
-/-- `adicCompletionIntegersExtension` agrees with `adicCompletionExtension` on the integers. -/
+/-- {name}`adicCompletionIntegersExtension` agrees with {name}`adicCompletionExtension` on the
+integers. -/
 @[simp]
 lemma coe_adicCompletionIntegersExtension (x : v.adicCompletionIntegers K) :
     (adicCompletionIntegersExtension K L v w x : w.adicCompletion L) =
       adicCompletionExtension K L v w (x : v.adicCompletion K) :=
   (rfl)
 
-/-- The maximal ideal of the ring of integers of `L_w` contracts to the maximal ideal of the ring
-of integers of `K_v`.
+/-- The maximal ideal of the ring of integers of $`L_w` contracts to the maximal ideal of the ring
+of integers of $`K_v`.
 
-Stated with `Ideal.comap` of the explicit ring homomorphism, not `Ideal.under`: `Ideal.under A` is
-`Ideal.comap (algebraMap A B)` and so needs an `Algebra (v.adicCompletionIntegers K)
-(w.adicCompletionIntegers L)` instance, which is only installed in the `AdicCompletionExtension`
-scope. The `Ideal.LiesOver` form for that scoped algebra is
-`maximalIdeal_adicCompletionIntegers_liesOver`. -/
+Stated with {name}`Ideal.comap` of the explicit ring homomorphism, not {name}`Ideal.under`:
+{name}`Ideal.under` applied to $`A` is {name}`Ideal.comap` along {name}`algebraMap` from $`A` to
+$`B` and so needs an {lean}`Algebra (v.adicCompletionIntegers K) (w.adicCompletionIntegers L)`
+instance, which is only installed after {lit}`open scoped AdicCompletionExtension`. The
+{name}`Ideal.LiesOver`
+form for that scoped algebra is
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.IntegersExtension")}`IsDedekindDomain.HeightOneSpectrum.maximalIdeal_adicCompletionIntegers_liesOver`.
+-/
 @[simp]
 lemma comap_maximalIdeal_adicCompletionIntegersExtension :
     (IsLocalRing.maximalIdeal (w.adicCompletionIntegers L)).comap
@@ -471,9 +506,9 @@ open Polynomial
 
 namespace AdjoinRoot
 
-/-- The base-change map `K[X] ⧸ (p) →+* K_v[X] ⧸ (q)` of `AdjoinRoot`s at a completion is
-compatible with the algebra maps from the underlying Dedekind domain `R` and from the ring of
-integers of the completion. -/
+/-- The base-change map (a ring homomorphism from $`K[X] / (p)` to $`K_v[X] / (q)`) of
+{name}`AdjoinRoot`s at a completion is compatible with the algebra maps from the underlying Dedekind
+domain {lean}`R` and from the ring of integers of the completion. -/
 -- Lives here rather than beside `AdjoinRoot.map` in `TauCeti.RingTheory.AdjoinRoot.Factors`
 -- because it is not a fact about `AdjoinRoot` alone: it names `adicCompletion` and
 -- `adicCompletionIntegers`, and this module is where those two developments first meet.

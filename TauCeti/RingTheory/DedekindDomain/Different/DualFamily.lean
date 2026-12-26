@@ -8,32 +8,37 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Different
 public import Mathlib.RingTheory.Finiteness.Projective
 public import TauCeti.RingTheory.Localization.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace-dual families of a projective extension
 
-Let `A` be a domain with fraction field `K`, let `L / K` be a finite separable extension, and let
-`B` be the integral closure of `A` in `L`. Every `A`-linear form `B → A` is the restriction of a
-trace pairing `x ↦ Tr_{L/K}(y x)`, and the element `y` then lies in the trace dual
-`Bᵛ = {y ∈ L | Tr_{L/K}(y B) ⊆ A}`.
+Let $`A` be a domain with fraction field $`K`, let $`L / K` be a finite separable extension, and let
+$`B` be the integral closure of $`A` in $`L`. Every $`A`-linear form $`B \to A` is the restriction
+of a trace pairing $`x \mapsto \operatorname{Tr}_{L/K}(y x)`, and the element $`y` then lies in the
+trace dual $`B^v = \{y \in L \mid \operatorname{Tr}_{L/K}(y B) \subseteq A\}`.
 
-When `B` is moreover a finite projective `A`-module, as it is over a Dedekind domain, there is a
-finite trace-dual family `bᵢ ∈ B` and `yᵢ ∈ Bᵛ` satisfying
+When $`B` is moreover a finite projective $`A`-module, as it is over a Dedekind domain, there is a
+finite trace-dual family $`b_i \in B` and $`y_i \in B^v` satisfying
 
-`x = ∑ᵢ Tr_{L/K}(x bᵢ) yᵢ` for every `x ∈ L`.
+$`x = \sum_i \operatorname{Tr}_{L/K}(x b_i) y_i` for every $`x \in L`.
 
 This identity is used to compare trace duals after extending scalars, in particular when
 comparing a number-field different with the different of a completed extension.
 
 ## Main results
 
-* `TauCeti.exists_trace_mul_algebraMap_eq`: every `A`-linear form on `B` is a trace pairing.
-* `TauCeti.exists_sum_trace_mul_smul_eq`: a projective integral closure has a finite trace-dual
-  family `(bᵢ, yᵢ)` with `bᵢ ∈ B`, `yᵢ ∈ Bᵛ` and `x = ∑ᵢ Tr(x bᵢ) yᵢ`.
+* {forward}`TauCeti.exists_trace_mul_algebraMap_eq`: every $`A`-linear form on $`B` is a trace
+  pairing.
+* {forward}`TauCeti.exists_sum_trace_mul_smul_eq`: a projective integral closure has a finite
+  trace-dual family $`(b_i, y_i)` with $`b_i \in B`, $`y_i \in B^v` and
+  $`x = \sum_i \operatorname{Tr}(x b_i) y_i`.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter III, §2.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter III, §2.
 -/
 
 public section
@@ -51,8 +56,9 @@ variable (A K : Type*) {L B : Type*} [CommRing A] [Field K] [CommRing B] [Field 
   [IsIntegralClosure B A L]
 
 variable {A} in
-/-- **Linear forms are trace pairings.** Every `A`-linear form `f : B → A` on the integral closure
-of `A` in a finite separable extension `L / K` is `x ↦ Tr_{L/K}(y x)` for some `y ∈ L`. -/
+/-- *Linear forms are trace pairings.* Every {lean}`A`-linear form $`f : B \to A` on the integral
+closure of {lean}`A` in a finite separable extension $`L / K` is
+$`x \mapsto \operatorname{Tr}_{L/K}(y x)` for some $`y \in L`. -/
 theorem exists_trace_mul_algebraMap_eq (f : B →ₗ[A] A) :
     ∃ y : L, ∀ x : B, Algebra.trace K L (y * algebraMap B L x) = algebraMap A K (f x) := by
   classical
@@ -82,9 +88,10 @@ theorem exists_trace_mul_algebraMap_eq (f : B →ₗ[A] A) :
 
 variable [Module.Finite A B] [Module.Projective A B]
 
-/-- **A finite trace-dual family.** If the integral closure `B` of `A` in a finite separable
-extension `L / K` is a finite projective `A`-module, there are finitely many `bᵢ ∈ B` and
-`yᵢ ∈ Bᵛ` such that `x = ∑ᵢ Tr_{L/K}(x bᵢ) yᵢ` for every `x ∈ L`. -/
+/-- *A finite trace-dual family.* If the integral closure {lean}`B` of {lean}`A` in a finite
+separable extension $`L / K` is a finite projective {lean}`A`-module, there are finitely many
+$`b_i \in B` and $`y_i \in B^v` such that $`x = \sum_i \operatorname{Tr}_{L/K}(x b_i) y_i` for every
+$`x \in L`. -/
 theorem exists_sum_trace_mul_smul_eq :
     ∃ (n : ℕ) (b : Fin n → B) (y : Fin n → L),
       (∀ i, y i ∈ Submodule.traceDual A K (1 : Submodule B L)) ∧

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.RingTheory.DeRham.Differential
 import TauCeti.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius linearity of the de Rham differential
 
-`TauCeti.DeRham.d_pow_smul_of_natCast_eq_zero` gives the scalar identity for powers whose
-exponent vanishes in the ring. In prime characteristic, `TauCeti.DeRham.d_frobenius_smul`
+{forward}`TauCeti.DeRham.d_pow_smul_of_natCast_eq_zero` gives the scalar identity for powers whose
+exponent vanishes in the ring. In prime characteristic, {forward}`TauCeti.DeRham.d_frobenius_smul`
 gives the scalar identity for the action through relative Frobenius in Bhatt,
-*p-adic derived de Rham cohomology*, Notation 3.1.
+_p-adic derived de Rham cohomology_, Notation 3.1.
 
-The underlying scalar law is `TauCeti.DeRham.d_smul_of_D_eq_zero` for scalars with vanishing
+The underlying scalar law is {name}`TauCeti.DeRham.d_smul_of_D_eq_zero` for scalars with vanishing
 Kähler differential. The vanishing on powers follows from
-`Derivation.map_pow_eq_zero_of_natCast_eq_zero`.
+{name}`Derivation.map_pow_eq_zero_of_natCast_eq_zero`.
 -/
 
 public section
@@ -29,14 +32,14 @@ open _root_.KaehlerDifferential
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] {n : ℕ}
 
-/-- If `m` vanishes in `B`, the de Rham differential commutes with multiplication by
-`b ^ m`. In prime characteristic this is linearity for the action through Frobenius. -/
+/-- If {lean}`m` vanishes in {lean}`B`, the de Rham differential commutes with multiplication by
+$`b^m`. In prime characteristic this is linearity for the action through Frobenius. -/
 theorem d_pow_smul_of_natCast_eq_zero {m : ℕ} (b : B) (ω : Forms A B n) (hm : (m : B) = 0) :
     d A B n (b ^ m • ω) = b ^ m • d A B n ω :=
   d_smul_of_D_eq_zero ((D A B).map_pow_eq_zero_of_natCast_eq_zero hm b) ω
 
-/-- In characteristic `p`, the de Rham differential commutes with multiplication by
-`p`-th powers. This gives the scalar identity for the action through Frobenius in prime
+/-- In characteristic {lean}`p`, the de Rham differential commutes with multiplication by
+{lean}`p`-th powers. This gives the scalar identity for the action through Frobenius in prime
 characteristic. -/
 theorem d_frobenius_smul (p : ℕ) [CharP B p] (b : B) (ω : Forms A B n) :
     d A B n (b ^ p • ω) = b ^ p • d A B n ω :=

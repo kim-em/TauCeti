@@ -7,15 +7,19 @@ module
 
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import TauCeti.RingTheory.DedekindDomain.Different.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative discriminant ideals
 
-For a finite torsion-free extension `A → B` of Dedekind domains, the relative discriminant is the
-ideal of `A` obtained by taking the relative norm of Mathlib's different ideal of `B`. This file
+For a finite torsion-free extension $`A \to B` of Dedekind domains, the relative discriminant is the
+ideal of $`A` obtained by taking the relative norm of Mathlib's different ideal of $`B`. This file
 introduces that carrier, together with the two defining identities that are valid without a
-separability assumption. The later arithmetic theory uses `relDiscr` rather than expanding this
-relative norm of the different at each use site.
+separability assumption. The later arithmetic theory uses
+{forward (full := TauCeti.relDiscr)}`relDiscr` rather than expanding this relative norm of the
+different at each use site.
 
 -/
 
@@ -29,7 +33,7 @@ variable {A B : Type*} [CommRing A] [IsDedekindDomain A]
   [CommRing B] [IsDedekindDomain B] [Algebra A B] [Module.Finite A B]
   [Module.IsTorsionFree A B]
 
-/-- The relative discriminant ideal of the finite torsion-free extension `A → B`. -/
+/-- The relative discriminant ideal of the finite torsion-free extension $`A \to B`. -/
 noncomputable def relDiscr (A B : Type*) [CommRing A] [IsDedekindDomain A]
     [CommRing B] [IsDedekindDomain B] [Algebra A B] [Module.Finite A B]
     [Module.IsTorsionFree A B] : Ideal A :=

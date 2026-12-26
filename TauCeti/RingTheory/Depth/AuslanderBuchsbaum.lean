@@ -14,46 +14,56 @@ import TauCeti.Algebra.Category.ModuleCat.Projective.Dimension
 import TauCeti.Data.ENat.Basic
 import TauCeti.RingTheory.Depth.WeaklyRegular
 import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander–Buchsbaum formula
 
-Let `M` be a nonzero finite module of finite projective dimension over a Noetherian local ring
-`R`. The **Auslander–Buchsbaum formula** states
-`projectiveDimension M + depth M = depth R`.
+Let $`M` be a nonzero finite module of finite projective dimension over a Noetherian local ring
+$`R`. The *Auslander–Buchsbaum formula* states
+$`\operatorname{projectiveDimension}(M) + \operatorname{depth}(M) = \operatorname{depth}(R)`.
 
-Applied to the residue field `κ = R ⧸ 𝔪`, whose depth is zero, it shows that if `κ` has finite
-projective dimension, then that dimension is `depth R`, hence at most `dim R`. This is the
-upper bound in Serre's characterization of regular local rings by finite global dimension.
+Applied to the residue field $`\kappa = R / \mathfrak{m}`, whose depth is zero, it shows that if
+$`\kappa` has finite projective dimension, then that dimension is $`\operatorname{depth}(R)`, hence
+at most $`\dim R`. This is the upper bound in Serre's characterization of regular local rings by
+finite global dimension.
 
 ## Main results
 
-* `ModuleCat.projectiveDimension_add_depth_eq_depth`: the Auslander–Buchsbaum formula
+* {forward}`ModuleCat.projectiveDimension_add_depth_eq_depth`: the Auslander–Buchsbaum formula
   (Stacks, Proposition 10.111.1 (090V)).
-* `IsLocalRing.projectiveDimension_quotient_maximalIdeal_eq_depth`: a residue field of finite
-  projective dimension has projective dimension `depth R`.
-* `IsLocalRing.projectiveDimension_quotient_maximalIdeal_le_ringKrullDim`: a residue field of
-  finite projective dimension has projective dimension at most `dim R`
-  (Stacks, Lemma 10.110.4 (00OB)).
+* {forward}`IsLocalRing.projectiveDimension_quotient_maximalIdeal_eq_depth`: a residue field of
+  finite projective dimension has projective dimension $`\operatorname{depth}(R)`.
+* {forward}`IsLocalRing.projectiveDimension_quotient_maximalIdeal_le_ringKrullDim`: a residue field
+  of finite projective dimension has projective dimension at most $`\dim R` (Stacks, Lemma 10.110.4
+  (00OB)).
 
 ## Proof
 
-Induction on `p = projectiveDimension M`. If `p = 0`, then `M` is projective, hence free, and a
-nonzero finite free module has the depth of `R`. If `p > 0`, choose a minimal free presentation
-`0 → K → F → M → 0`, with `K ⊆ 𝔪 F`; then `K` has projective dimension `p - 1`, so
-`depth K + (p - 1) = depth R` by induction. The depth inequalities for short exact sequences give
-`depth K - 1 ≤ depth M`. For the reverse inequality `depth M + 1 ≤ depth K`:
+Induction on $`p = \operatorname{projectiveDimension}(M)`. If $`p = 0`, then $`M` is projective,
+hence free, and a nonzero finite free module has the depth of $`R`. If $`p > 0`, choose a minimal
+free presentation $`0 \to K \to F \to M \to 0`, with $`K \subseteq \mathfrak{m} F`; then $`K` has
+projective dimension $`p - 1`, so $`\operatorname{depth}(K) + (p - 1) = \operatorname{depth}(R)` by
+induction. The depth inequalities for short exact sequences give
+$`\operatorname{depth}(K) - 1 \le \operatorname{depth}(M)`. For the reverse inequality
+$`\operatorname{depth}(M) + 1 \le \operatorname{depth}(K)`:
 
-* if `p ≥ 2`, then `depth K < depth R = depth F`, and the depth inequalities suffice;
-* if `p = 1`, then `K` is free, and the inclusion `K → F` has image in `𝔪 F`, so it induces zero
-  on `Ext (R ⧸ 𝔪) - n`; the long exact sequence then shows that every connecting map
-  `Ext (R ⧸ 𝔪) M n → Ext (R ⧸ 𝔪) K (n + 1)` is surjective.
+* if $`p \ge 2`, then
+  $`\operatorname{depth}(K) < \operatorname{depth}(R) = \operatorname{depth}(F)`, and the depth
+  inequalities suffice;
+* if $`p = 1`, then $`K` is free, and the inclusion $`K \to F` has image in $`\mathfrak{m} F`, so it
+  induces zero on $`\operatorname{Ext} (R / \mathfrak{m}) - n`; the long exact sequence then shows
+  that every connecting map
+  $`\operatorname{Ext} (R / \mathfrak{m}) M n \to \operatorname{Ext} (R / \mathfrak{m}) K (n + 1)`
+  is surjective.
 
 ## References
 
 * [Stacks Project, Proposition 10.111.1](https://stacks.math.columbia.edu/tag/090V).
 * [Stacks Project, Lemma 10.110.4](https://stacks.math.columbia.edu/tag/00OB).
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Theorem 1.3.3.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Theorem 1.3.3.
 -/
 
 public section
@@ -71,8 +81,9 @@ variable [IsNoetherianRing R]
 
 omit [IsNoetherianRing R] in
 /-- The inductive step of the Auslander–Buchsbaum formula: for a minimal free presentation
-`0 → K → F → M → 0` whose kernel `K` has projective dimension `p` and `depth K + p = depth R`,
-one has `depth M + 1 ≤ depth K`. -/
+$`0 \to K \to F \to M \to 0` whose kernel $`K` has projective dimension {lean}`p` and
+$`\operatorname{depth}(K) + p = \operatorname{depth}(R)`, one has
+$`\operatorname{depth}(M) + 1 \le \operatorname{depth}(K)`. -/
 private theorem _root_.TauCeti.IsLocalRing.depth_add_one_le_depth_ker_of_depth_add_eq
     (p : ℕ) {M : Type v} [AddCommGroup M] [Module R M] {n : ℕ}
     {g : (Fin n → Shrink.{v} R) →ₗ[R] M} (hg : Function.Surjective g)
@@ -99,8 +110,8 @@ private theorem _root_.TauCeti.IsLocalRing.depth_add_one_le_depth_ker_of_depth_a
     | top => exact hKtop rfl
     | coe b => norm_cast at h'; omega
 
-/-- The Auslander–Buchsbaum formula for a module of projective dimension `p : ℕ`, by induction
-on `p`. -/
+/-- The Auslander–Buchsbaum formula for a module of projective dimension $`p : \mathbb{N}`, by
+induction on {lean}`p`. -/
 private theorem depth_add_eq_of_projectiveDimension_eq (p : ℕ) (M : Type v) [AddCommGroup M]
     [Module R M] [Module.Finite R M] [Nontrivial M]
     (hp : projectiveDimension (ModuleCat.of R M) = p) :
@@ -148,8 +159,9 @@ end IsLocalRing
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [Small.{v} R]
 
-/-- **The Auslander–Buchsbaum formula.** For a nonzero finite module `M` of finite projective
-dimension over a Noetherian local ring `R`, `projectiveDimension M + depth M = depth R`.
+/-- *The Auslander–Buchsbaum formula.* For a nonzero finite module {lean}`M` of finite projective
+dimension over a Noetherian local ring {lean}`R`,
+$`\operatorname{projectiveDimension}(M) + \operatorname{depth}(M) = \operatorname{depth}(R)`.
 Stacks, Proposition 10.111.1 (090V). -/
 @[stacks 090V]
 theorem ModuleCat.projectiveDimension_add_depth_eq_depth (M : ModuleCat.{v} R)
@@ -167,8 +179,8 @@ theorem ModuleCat.projectiveDimension_add_depth_eq_depth (M : ModuleCat.{v} R)
 
 namespace IsLocalRing
 
-/-- If the residue field `κ` of a Noetherian local ring `R` has finite projective dimension, that
-dimension is `depth R`. -/
+/-- If the residue field $`\kappa` of a Noetherian local ring {lean}`R` has finite projective
+dimension, that dimension is $`\operatorname{depth}(R)`. -/
 theorem projectiveDimension_quotient_maximalIdeal_eq_depth
     (h : projectiveDimension (ModuleCat.of R (Shrink.{v} (R ⧸ maximalIdeal R))) ≠ ⊤) :
     projectiveDimension (ModuleCat.of R (Shrink.{v} (R ⧸ maximalIdeal R))) =
@@ -185,8 +197,9 @@ theorem projectiveDimension_quotient_maximalIdeal_eq_depth
   rw [← ModuleCat.projectiveDimension_add_depth_eq_depth _ h, h0]
   simp
 
-/-- If the residue field `κ` of a Noetherian local ring `R` has finite projective dimension, that
-dimension is at most the Krull dimension of `R`. Stacks, Lemma 10.110.4 (00OB). -/
+/-- If the residue field $`\kappa` of a Noetherian local ring {lean}`R` has finite projective
+dimension, that dimension is at most the Krull dimension of {lean}`R`. Stacks, Lemma 10.110.4
+(00OB). -/
 @[stacks 00OB]
 theorem projectiveDimension_quotient_maximalIdeal_le_ringKrullDim
     (h : projectiveDimension (ModuleCat.of R (Shrink.{v} (R ⧸ maximalIdeal R))) ≠ ⊤) :

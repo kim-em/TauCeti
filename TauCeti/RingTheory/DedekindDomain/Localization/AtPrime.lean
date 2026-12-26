@@ -8,58 +8,66 @@ module
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 public import TauCeti.RingTheory.Localization.AtPrime.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The localisation of a Dedekind domain at a height-one prime
 
-Let `O` be a Dedekind domain with fraction field `K` and let `v` be a height-one prime of `O`.
-Mathlib's `IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain` says that the
-localisation `Oᵥ := Localization.AtPrime v.asIdeal` is a discrete valuation ring, as a theorem with
-the nonzero-prime hypothesis explicit. This file records it as an instance for height-one primes,
-which carry that hypothesis as `v.ne_bot`. Together with the `Algebra Oᵥ K`, `IsScalarTower O Oᵥ K`
-and `IsFractionRing Oᵥ K` instances of `TauCeti/RingTheory/Localization/AtPrime/FractionRing.lean`,
-every result Mathlib states over a discrete valuation ring `R` with fraction field `K` — in
-particular its theory of integral and minimal Weierstrass equations — now applies to `Oᵥ ⊆ K` by
-instance search, for arbitrary `O` and `K`.
+Let $`O` be a Dedekind domain with fraction field $`K` and let $`v` be a height-one prime of $`O`.
+Mathlib's {name}`IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain` says that the
+localisation $`O_v` ({name}`Localization.AtPrime` of the ideal of $`v`) is a discrete valuation
+ring, as a theorem with the nonzero-prime hypothesis explicit. This file records it as an
+instance for height-one primes, which carry that hypothesis as the fact that the ideal of $`v` is
+nonzero. Together with the $`O_v`-algebra structure on $`K` ({name}`Algebra`), scalar
+tower $`O \to O_v \to K` ({name}`IsScalarTower`) and fraction-ring structure of $`K` over
+$`O_v` ({name}`IsFractionRing`) instances of
+{module}`TauCeti.RingTheory.Localization.AtPrime.FractionRing`, every result Mathlib
+states over a discrete valuation ring $`R` with fraction field $`K` — in particular its theory of
+integral and minimal Weierstrass equations — now applies to $`O_v \subseteq K` by instance search,
+for arbitrary $`O` and $`K`.
 
-Two bridges between `v` and `Oᵥ` inside `K` follow. Downwards: an element of `K` that
-comes from `Oᵥ` has `v`-adic valuation at most one; hence, by Mathlib's
-`IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one`, an element that comes from
-every `Oᵥ` comes from `O`. The latter is `O = ⋂ᵥ Oᵥ` inside `K`, and is what lets a property that
-holds over every localisation descend to `O`. The ring-of-integers identification is stated for any
-`IsLocalization.AtPrime` model of `Oᵥ` mapping to `K` over `O`, not only for
-`Localization.AtPrime v.asIdeal` itself.
+Two bridges between $`v` and $`O_v` inside $`K` follow. Downwards: an element of $`K` that comes
+from $`O_v` has $`v`-adic valuation at most one; hence, by Mathlib's
+{name}`IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one`, an element that comes
+from every $`O_v` comes from $`O`. The latter is $`O = \bigcap_v O_v` inside $`K`, and is what lets
+a property that holds over every localisation descend to $`O`. The ring-of-integers identification
+is stated for any {name}`IsLocalization.AtPrime` model of $`O_v` mapping to $`K` over $`O`, not only
+for $`O_v` itself.
 
-Sideways: `Oᵥ` is exactly the ring of integers of the `v`-adic valuation, and the discrete
-valuation `Oᵥ` carries as a discrete valuation ring — Mathlib's
-`IsDiscreteValuationRing.maximalIdeal Oᵥ`, the phrasing of every statement it makes over a discrete
-valuation ring — is the `v`-adic valuation itself. Without that identification a result proved at
-`Oᵥ` cannot be compared with the `v`-adic factorisation of an element of `O`.
+Sideways: $`O_v` is exactly the ring of integers of the $`v`-adic valuation, and the discrete
+valuation $`O_v` carries as a discrete valuation ring — Mathlib's maximal ideal
+{name}`IsDiscreteValuationRing.maximalIdeal` of $`O_v`, the phrasing of every statement it makes
+over a discrete valuation ring — is the $`v`-adic valuation itself. Without that identification a
+result proved at $`O_v` cannot be compared with the $`v`-adic factorisation of an element of $`O`.
 
-The final result localises a product `∏ₖ vₖ ^ aₖ` of powers of distinct height-one primes at one
-of them, retaining only that prime's power. The general comparison of prime-power quotients and
-the corresponding tensor products is in `TauCeti.RingTheory.Localization.AtPrime.Quotient`.
+The final result localises a product $`\prod_k v_k^{a_k}` of powers of distinct height-one primes at
+one of them, retaining only that prime's power. The general comparison of prime-power quotients and
+the corresponding tensor products is in
+{module -checked}`TauCeti.RingTheory.Localization.AtPrime.Quotient`.
 
 ## Main declarations
 
-* `IsDedekindDomain.HeightOneSpectrum.isDiscreteValuationRing_localizationAtPrime`:
-  `IsDiscreteValuationRing (Localization.AtPrime v.asIdeal)`, as an instance;
-* `IsDedekindDomain.HeightOneSpectrum.isInteger_of_forall_isInteger_localizationAtPrime`:
-  an element of `K` lying in every `Localization.AtPrime v.asIdeal` lies in `O`;
-* `IsDedekindDomain.HeightOneSpectrum.isUnit_of_forall_isUnit_localizationAtPrime`:
-  a nonzero element of `K` that is a unit in every such localisation is a unit of `O`;
-* `IsDedekindDomain.HeightOneSpectrum.integers_valuation_of_isLocalizationAtPrime`:
-  any model of `Oᵥ` is the ring of integers of the `v`-adic valuation on `K`;
-* `IsDedekindDomain.HeightOneSpectrum.irreducible_algebraMap_localizationAtPrime`:
-  a `v`-adic uniformiser of `O` is irreducible in `Oᵥ`;
-* `IsDedekindDomain.HeightOneSpectrum.irreducible_algebraMap_localizationAtPrime_of_prime`:
-  so is a prime element of `O` lying in `v`;
-* `IsDedekindDomain.HeightOneSpectrum.irreducible_natCast_localizationAtPrime`:
-  in particular, a prime number lying in a height-one prime `v` of `ℤ` is irreducible in `ℤ_(v)`;
-* `IsDedekindDomain.HeightOneSpectrum.valuation_maximalIdeal_localizationAtPrime`:
-  the valuation of `Oᵥ` as a discrete valuation ring is the `v`-adic valuation;
-* `Ideal.map_algebraMap_localizationAtPrime_prod_asIdeal_pow`: localising a product of powers of
-  distinct height-one primes at one of them retains only that prime's power.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isDiscreteValuationRing_localizationAtPrime`:
+  $`O_v` is a discrete valuation ring, as an instance;
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isInteger_of_forall_isInteger_localizationAtPrime`:
+  an element of $`K` lying in every $`O_v` lies in $`O`;
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isUnit_of_forall_isUnit_localizationAtPrime`:
+  a nonzero element of $`K` that is a unit in every such localisation is a unit of $`O`;
+* {forward}`IsDedekindDomain.HeightOneSpectrum.integers_valuation_of_isLocalizationAtPrime`:
+  any model of $`O_v` is the ring of integers of the $`v`-adic valuation on $`K`;
+* {forward}`IsDedekindDomain.HeightOneSpectrum.irreducible_algebraMap_localizationAtPrime`:
+  a $`v`-adic uniformiser of $`O` is irreducible in $`O_v`;
+* {forward}`IsDedekindDomain.HeightOneSpectrum.irreducible_algebraMap_localizationAtPrime_of_prime`:
+  so is a prime element of $`O` lying in $`v`;
+* {forward}`IsDedekindDomain.HeightOneSpectrum.irreducible_natCast_localizationAtPrime`: in
+  particular, a prime number lying in a height-one prime $`v` of $`\mathbb{Z}` is irreducible in
+  $`\mathbb{Z}_v`;
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valuation_maximalIdeal_localizationAtPrime`:
+  the valuation of $`O_v` as a discrete valuation ring is the $`v`-adic valuation;
+* {forward}`Ideal.map_algebraMap_localizationAtPrime_prod_asIdeal_pow`: localising a product of
+  powers of distinct height-one primes at one of them retains only that prime's power.
 -/
 
 public section
@@ -70,16 +78,18 @@ variable {O : Type*} [CommRing O] [IsDedekindDomain O] {K : Type*} [Field K] [Al
   [IsFractionRing O K] (v : HeightOneSpectrum O)
 
 /-- The localisation of a Dedekind domain at a height-one prime is a discrete valuation ring. With
-the `Algebra`, `IsScalarTower` and `IsFractionRing` instances of
-`TauCeti/RingTheory/Localization/AtPrime/FractionRing.lean`, this is what lets Mathlib's theory over
-a discrete valuation ring and its fraction field apply at each height-one prime of `O`. -/
+the {name}`Algebra`, {name}`IsScalarTower` and {name}`IsFractionRing` instances of
+{module}`TauCeti.RingTheory.Localization.AtPrime.FractionRing`, this is what lets Mathlib's theory
+over a discrete valuation ring and its fraction field apply at each height-one prime of {lean}`O`.
+-/
 instance isDiscreteValuationRing_localizationAtPrime :
     IsDiscreteValuationRing (Localization.AtPrime v.asIdeal) :=
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain O v.ne_bot _
 
-/-- Any model of the localisation at `v` mapping to `K` over `O` is the ring of integers
-of the `v`-adic valuation. This gives the valuation bound on its elements as `map_le_one`,
-and makes the unit and divisibility API of `Valuation.Integers` available. -/
+/-- Any model of the localisation at {lean}`v` mapping to {lean}`K` over {lean}`O` is the ring of
+integers of the {lean}`v`-adic valuation. This gives the valuation bound on its elements as
+{name (full := Valuation.Integers.map_le_one)}`map_le_one`, and makes the unit and divisibility API
+of {name}`Valuation.Integers` available. -/
 theorem integers_valuation_of_isLocalizationAtPrime (S : Type*) [CommRing S]
     [Algebra O S] [IsLocalization.AtPrime S v.asIdeal] [Algebra S K] [IsScalarTower O S K] :
     (v.valuation K).Integers S where
@@ -102,11 +112,12 @@ theorem integers_valuation_of_isLocalizationAtPrime (S : Type*) [CommRing S]
       IsLocalization.mk'_eq_iff_eq_mul]
     exact hs.symm
 
-/-- **`O` is the intersection of its localisations at height-one primes**, inside `K`: an element
-of `K` that comes from `Localization.AtPrime v.asIdeal` for every `v` comes from `O`. This is the
-form in which a property holding over every localisation descends to `O`, as for the coefficients
-of a Weierstrass equation in
-`WeierstrassCurve.isIntegral_of_forall_isIntegral_localizationAtPrime`. -/
+/-- *{lean}`O` is the intersection of its localisations at height-one primes*, inside {lean}`K`: an
+element of {lean}`K` that comes from $`O_v` for every $`v` comes from {lean}`O`. This is the form in
+which a property holding over every localisation descends to {lean}`O`, as for the coefficients of a
+Weierstrass equation in
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel")}`WeierstrassCurve.isIntegral_of_forall_isIntegral_localizationAtPrime`.
+-/
 theorem isInteger_of_forall_isInteger_localizationAtPrime (x : K)
     (h : ∀ v : HeightOneSpectrum O, IsLocalization.IsInteger (Localization.AtPrime v.asIdeal) x) :
     IsLocalization.IsInteger O x := by
@@ -135,9 +146,9 @@ theorem isUnit_of_forall_isUnit_localizationAtPrime (x : K)
     rw [map_mul, ha, hb, map_one, mul_inv_cancel₀ hx])
   exact ⟨⟨a, b, hab, by rw [mul_comm, hab]⟩, ha⟩
 
-/-- **A `v`-adic uniformiser of `O` is irreducible in the localisation at `v`.** This is what
-identifies the discrete valuation of `Oᵥ` with the `v`-adic valuation in
-`valuation_maximalIdeal_localizationAtPrime`. -/
+/-- *A {lean}`v`-adic uniformiser of {lean}`O` is irreducible in the localisation at {lean}`v`.*
+This is what identifies the discrete valuation of $`O_v` with the {lean}`v`-adic valuation in
+{forward}`valuation_maximalIdeal_localizationAtPrime`. -/
 theorem irreducible_algebraMap_localizationAtPrime {ϖ : O}
     (hϖ : v.intValuation ϖ = WithZero.exp (-1 : ℤ)) :
     Irreducible (algebraMap O (Localization.AtPrime v.asIdeal) ϖ) := by
@@ -161,9 +172,9 @@ theorem irreducible_algebraMap_localizationAtPrime {ϖ : O}
     rw [hv.isUnit_iff_valuation_eq_one, hϖL] at hu
     simp at hu
 
-/-- **A prime element of `O` lying in `v` is irreducible in the localisation at `v`.** The ideal it
-generates is a nonzero prime, hence maximal, so it is `v` itself and the element is a `v`-adic
-uniformiser. -/
+/-- *A prime element of {lean}`O` lying in {lean}`v` is irreducible in the localisation at
+{lean}`v`.* The ideal it generates is a nonzero prime, hence maximal, so it is {lean}`v` itself and
+the element is a {lean}`v`-adic uniformiser. -/
 theorem irreducible_algebraMap_localizationAtPrime_of_prime {ϖ : O} (hϖ : Prime ϖ)
     (hv : ϖ ∈ v.asIdeal) : Irreducible (algebraMap O (Localization.AtPrime v.asIdeal) ϖ) := by
   have hmax : (Ideal.span {ϖ}).IsMaximal :=
@@ -171,18 +182,18 @@ theorem irreducible_algebraMap_localizationAtPrime_of_prime {ϖ : O} (hϖ : Prim
   exact v.irreducible_algebraMap_localizationAtPrime (v.intValuation_singleton hϖ.ne_zero
     (hmax.eq_of_le v.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).2 hv)).symm)
 
-/-- **A prime number lying in a height-one prime `v` of `ℤ` is irreducible in the localisation
-at `v`**, so it is a uniformiser of `ℤ_(v)`. -/
+/-- *A prime number lying in a height-one prime {lean}`v` of $`\mathbb{Z}` is irreducible in the
+localisation at {lean}`v`*, so it is a uniformiser of $`\mathbb{Z}_v`. -/
 theorem irreducible_natCast_localizationAtPrime (v : HeightOneSpectrum ℤ) {p : ℕ} (hp : p.Prime)
     (hv : (p : ℤ) ∈ v.asIdeal) : Irreducible (p : Localization.AtPrime v.asIdeal) := by
   simpa using v.irreducible_algebraMap_localizationAtPrime_of_prime
     (Nat.prime_iff_prime_int.mp hp) hv
 
-/-- **The valuation of the discrete valuation ring `Oᵥ` is the `v`-adic valuation.** Mathlib's
+/-- *The valuation of the discrete valuation ring $`O_v` is the {lean}`v`-adic valuation.* Mathlib's
 theory of minimal Weierstrass equations, like every other statement it makes over a discrete
-valuation ring, is phrased through `IsDiscreteValuationRing.maximalIdeal Oᵥ`; this lemma reads such
-a statement as one about `v`, which is what lets the local data at the height-one primes of `O` be
-assembled into a single object over `O`. -/
+valuation ring, is phrased through maximal ideal {name}`IsDiscreteValuationRing.maximalIdeal` of
+$`O_v`; this lemma reads such a statement as one about {lean}`v`, which is what lets the local data
+at the height-one primes of {lean}`O` be assembled into a single object over {lean}`O`. -/
 theorem valuation_maximalIdeal_localizationAtPrime (x : K) :
     (IsDiscreteValuationRing.maximalIdeal (Localization.AtPrime v.asIdeal)).valuation K x =
       v.valuation K x := by

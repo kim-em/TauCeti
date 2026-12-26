@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Dagger.Omega.Basic
 
+set_option doc.verso true
+
 /-!
 # Comparison with algebraic Kähler differentials
 
@@ -21,9 +23,9 @@ the comparison here does not assert injectivity in that case.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §4.1.
-* E. Grosse-Klönne, *Finiteness of de Rham cohomology in rigid analysis*,
+* E. Grosse-Klönne, _Finiteness of de Rham cohomology in rigid analysis_,
   Duke Math. J. 113 (2002), §1.2.
 -/
 
@@ -57,7 +59,7 @@ theorem ofKaehlerEquiv_apply (x : Ω[A⁄R]) :
     ofKaehlerEquiv R A x = ofKaehler R A x :=
   (rfl)
 
-/-- The inverse comparison takes the universally finite differential of `a` to its algebraic
+/-- The inverse comparison takes the universally finite differential of {lean}`a` to its algebraic
 Kähler differential. -/
 @[simp]
 theorem ofKaehlerEquiv_symm_d (a : A) :

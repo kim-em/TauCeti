@@ -9,23 +9,25 @@ public import TauCeti.RingTheory.CyclicCohomology.Normalized.Chains
 import TauCeti.Logic.Equiv.Fin.Rotate
 import Mathlib.Data.Nat.Factorial.Basic
 
+set_option doc.verso true
+
 /-!
 # Odd periodic Chern chains
 
-For a unit `u`, the degree `2k + 1` component of its periodic Chern chain is
-`(-1)^k k! (u⁻¹ ⊗ bar u ⊗ bar u⁻¹ ⊗ ⋯ ⊗ bar u)`.
-The components satisfy the mixed-boundary equation `b ch₍₂ₖ₊₃₎ + B ch₍₂ₖ₊₁₎ = 0`,
-and the lowest component is a Hochschild cycle. Thus an infinite chain family can be
-paired with finitely supported periodic cochains; no finite-support assertion about
-this chain family, or descent to K-theory, is made here.
+For a unit $`u`, the degree $`2k + 1` component of its periodic Chern chain is
+$`(-1)^k k! (u^{-1} \otimes \operatorname{bar} u \otimes \operatorname{bar} u^{-1} \otimes \cdots \otimes \operatorname{bar} u)`.
+The components satisfy the mixed-boundary equation $`b ch_{(2k+3)} + B ch_{(2k+1)} = 0`, and the
+lowest component is a Hochschild cycle. Thus an infinite chain family can be paired with finitely
+supported periodic cochains; no finite-support assertion about this chain family, or descent to
+K-theory, is made here.
 
 The construction works over any commutative base ring, including for matrix algebras.
 We also give its evaluation against normalized cochains and its unit normalization.
 
 ## References
 
-* J.-L. Loday, *Cyclic Homology*, §8.3.
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §8.3.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
 -/
 
 public section
@@ -126,7 +128,7 @@ private theorem B_word (u : Aˣ) (k : ℕ) :
   simp_rw [hterm]
   exact hsum (k + 1)
 
-/-- The degree `2k + 1` component of the odd periodic Chern chain of a unit. -/
+/-- The degree $`2k + 1` component of the odd periodic Chern chain of a unit. -/
 def oddChernChain (u : Aˣ) (k : ℕ) : normalizedHochschildChains R A (2 * k + 1) :=
   ((-1 : ℤ) ^ k * k.factorial) •
     tensor R A (2 * k + 1) (word u (2 * k + 1))
@@ -136,7 +138,7 @@ theorem oddChernChain_def (u : Aˣ) (k : ℕ) :
     oddChernChain R u k = ((-1 : ℤ) ^ k * k.factorial) •
       tensor R A (2 * k + 1) (fun i ↦ if Even (i : ℕ) then ↑u⁻¹ else ↑u) := (rfl)
 
-/-- The lowest odd Chern component is `u⁻¹ ⊗ bar u`. -/
+/-- The lowest odd Chern component is $`u^{-1} \otimes \operatorname{bar}(u)`. -/
 theorem oddChernChain_zero (u : Aˣ) :
     oddChernChain R u 0 = tensor R A 1 ![↑u⁻¹, ↑u] := by
   have hword : word u 1 = ![↑u⁻¹, ↑u] := by
@@ -153,7 +155,7 @@ theorem oddChernChain_one (k : ℕ) : oddChernChain R (1 : Aˣ) k = 0 := by
   rw [oddChernChain, hword, zsmul_zero]
 
 /-- Evaluating an odd Chern component on a normalized cochain gives the alternating
-invertible/inverse formula with coefficient `(-1)^k k!`. -/
+invertible/inverse formula with coefficient $`(-1)^k k!`. -/
 @[simp]
 theorem lift_oddChernChain {M : Type*} [AddCommGroup M] [Module R M]
     (u : Aˣ) (k : ℕ) (φ : normalizedHochschildCochains R A M (2 * k + 1)) :
@@ -174,7 +176,7 @@ theorem b_oddChernChain_zero (u : Aˣ) : b R A 0 (oddChernChain R u 0) = 0 := by
   simp [Fin.contractNth]
 
 /-- Successive odd Chern components satisfy the periodic mixed-boundary equation.
-Together with `b_oddChernChain_zero`, this is `(b + B) ch(u) = 0`. -/
+Together with {name}`b_oddChernChain_zero`, this is $`(b + B) \operatorname{ch}(u) = 0`. -/
 theorem b_oddChernChain_succ_add_B_oddChernChain (u : Aˣ) (k : ℕ) :
     b R A (2 * k + 2) (oddChernChain R u (k + 1)) +
       B R A (2 * k + 1) (oddChernChain R u k) = 0 := by

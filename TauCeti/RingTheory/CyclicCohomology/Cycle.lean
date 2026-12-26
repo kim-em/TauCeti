@@ -9,59 +9,67 @@ public import TauCeti.RingTheory.CyclicCohomology.Cohomology
 public import TauCeti.RingTheory.CyclicCohomology.ConnesOperator
 public import TauCeti.Algebra.Homology.DG.Algebra.Cohomology
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character of a cycle
 
-Connes' cycles are the geometric source of cyclic cocycles. A cycle of dimension `n` over an
-algebra `A` consists of a differential graded algebra `(Ω, d)`, a closed graded trace
-`∫ : Ωⁿ → M` and a homomorphism `ρ : A → Ω⁰`. Its character is the cochain
+Connes' cycles are the geometric source of cyclic cocycles. A cycle of dimension $`n` over an
+algebra $`A` consists of a differential graded algebra $`(\Omega, d)`, a closed graded trace
+$`\int : \Omega^n \to M` and a homomorphism $`\rho : A \to \Omega^0`. Its character is the cochain
 
-`τ(a₀, …, aₙ) = ∫ ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)`,
+$`\tau(a_0, \ldots, a_n) = \int \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)`,
 
-and this file proves that it is a cyclic cocycle: the graded trace property together with
-closedness gives the cyclic symmetry `τ(aₙ, a₀, …, aₙ₋₁) = (-1)ⁿ τ(a₀, …, aₙ)`, and the Leibniz
-rule in degree zero together with the trace property gives `bτ = 0`.
+and this file proves that it is a cyclic cocycle: the graded trace property together with closedness
+gives the cyclic symmetry $`\tau(a_n, a_0, \ldots, a_{n-1}) = (-1)^n \tau(a_0, \ldots, a_n)`, and
+the Leibniz rule in degree zero together with the trace property gives $`b\tau = 0`.
 
-The graded algebra `Ω` is unital, with its grading stored internally as for
-`TauCeti.IsDGAlgebra`. The algebra `A` may be nonunital, and `ρ` is a homomorphism of nonunital
-algebras: even when `A` has a unit, `ρ` need not preserve it. This is needed, for instance, to
-realize the cyclic cocycle `(a, b, c) ↦ abc` on `ℂ`, which is nonzero on `(1, 1, 1)`, by universal
-forms over the forced unitization.
+The graded algebra $`\Omega` is unital, with its grading stored internally as for
+{name}`TauCeti.IsDGAlgebra`. The algebra $`A` may be nonunital, and $`\rho` is a homomorphism of
+nonunital algebras: even when $`A` has a unit, $`\rho` need not preserve it. This is needed, for
+instance, to realize the cyclic cocycle $`(a, b, c) \mapsto abc` on $`\mathbb{C}`, which is nonzero
+on $`(1, 1, 1)`, by universal forms over the forced unitization.
 
-The trace is a linear functional `∫ : Ω → M` on the whole algebra, of which only the restriction
-to degree `n` is constrained: closedness asks `∫ dω = 0` for `ω` of degree `n - 1`, and the graded
-trace property `∫ xy = (-1) ^ (pq) ∫ yx` is asked for `x` of degree `p` and `y` of degree `q` with
-`p + q = n`. Composing a functional on `Ωⁿ` with the projection to degree `n` gives such a map.
+The trace is a linear functional $`\int : \Omega \to M` on the whole algebra, of which only the
+restriction to degree $`n` is constrained: closedness asks $`\int d\omega = 0` for $`\omega` of
+degree $`n - 1`, and the graded trace property $`\int xy = (-1)^{pq} \int yx` is asked for $`x` of
+degree $`p` and $`y` of degree $`q` with $`p + q = n`. Composing a functional on $`\Omega^n` with
+the projection to degree $`n` gives such a map.
 
-The Ω-valued cochain `(a₀, …, aₙ) ↦ ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)` is `TauCeti.cycleForm`. Its bar
-coboundary is `(-1)ⁿ ρ(a₀) dρ(a₁) ⋯ dρ(aₙ) ρ(aₙ₊₁)`, which is the algebraic heart of the cocycle
-identity.
+The Ω-valued cochain $`(a_0, \ldots, a_n) \mapsto \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)` is
+{forward}`TauCeti.cycleForm`. Its bar coboundary is
+$`(-1)^n \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)\, \rho(a_{n+1})`, which is the algebraic heart of
+the cocycle identity.
 
 ## Main definitions
 
-* `TauCeti.IsClosedGradedTrace`: a closed graded trace of dimension `n` on a graded algebra with
-  a differential.
-* `TauCeti.cycleForm`: the cochain `(a₀, …, aₙ) ↦ ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)` with values in `Ω`.
-* `TauCeti.cycleCharacter`: the character `(a₀, …, aₙ) ↦ ∫ ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)` of a cycle.
-* `TauCeti.cycleCocycle`: the character of a cycle, as a cyclic cocycle.
+* {forward}`TauCeti.IsClosedGradedTrace`: a closed graded trace of dimension $`n` on a graded
+  algebra with a differential.
+* {forward}`TauCeti.cycleForm`: the cochain
+  $`(a_0, \ldots, a_n) \mapsto \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)` with values in $`\Omega`.
+* {forward}`TauCeti.cycleCharacter`: the character
+  $`(a_0, \ldots, a_n) \mapsto \int \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)` of a cycle.
+* {forward}`TauCeti.cycleCocycle`: the character of a cycle, as a cyclic cocycle.
 
 ## Main results
 
-* `TauCeti.barCoboundary_cycleForm`: the bar coboundary of `TauCeti.cycleForm`.
-* `TauCeti.cycleCharacter_mem_cyclicCochains`: the character of a cycle is a cyclic cochain.
-* `TauCeti.hochschildCoboundary_cycleCharacter_apply`: the Hochschild coboundary of the
-  character measures the failure of `τ` to commute with zero-forms.
-* `TauCeti.hochschildCoboundary_cycleCharacter`: the character of a cycle is a Hochschild
+* {forward}`TauCeti.barCoboundary_cycleForm`: the bar coboundary of {forward}`TauCeti.cycleForm`.
+* {forward}`TauCeti.cycleCharacter_mem_cyclicCochains`: the character of a cycle is a cyclic
+  cochain.
+* {forward}`TauCeti.hochschildCoboundary_cycleCharacter_apply`: the Hochschild coboundary of the
+  character measures the failure of $`\tau` to commute with zero-forms.
+* {forward}`TauCeti.hochschildCoboundary_cycleCharacter`: the character of a cycle is a Hochschild
   cocycle.
-* `TauCeti.cycleCharacter_comp`: the character of the cycle pulled back along a homomorphism is
-  the pulled-back character.
-* `TauCeti.cycleCocycle_comp`: the same naturality for the character as a cyclic cocycle.
+* {forward}`TauCeti.cycleCharacter_comp`: the character of the cycle pulled back along a
+  homomorphism is the pulled-back character.
+* {forward}`TauCeti.cycleCocycle_comp`: the same naturality for the character as a cyclic cocycle.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1 (cycles and their characters).
-* A. Connes, *Noncommutative differential geometry*, Publ. Math. IHÉS 62 (1985), Part II, §1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1 (cycles and their characters).
+* A. Connes, _Noncommutative differential geometry_, Publ. Math. IHÉS 62 (1985), Part II, §1.
 -/
 
 public section
@@ -77,14 +85,14 @@ section Trace
 
 variable (𝒜 : ℤ → Submodule R Ω) (d : Ω →ₗ[R] Ω)
 
-/-- A **closed graded trace of dimension `n`** on the graded algebra `𝒜` with differential `d`:
-a linear map `τ` which vanishes on the differentials of elements of degree `n - 1` and satisfies
-`τ (x * y) = (-1) ^ (p q) τ (y * x)` for `x` of degree `p` and `y` of degree `q` with `p + q = n`.
-Only the restriction of `τ` to degree `n` is constrained. -/
+/-- A *closed graded trace of dimension {lean}`n`* on the graded algebra {lean}`𝒜` with differential
+{lean}`d`: a linear map {lean}`τ` which vanishes on the differentials of elements of degree $`n - 1`
+and satisfies $`\tau(x y) = (-1)^{p q} \tau(y x)` for $`x` of degree $`p` and $`y` of degree $`q`
+with $`p + q = n`. Only the restriction of {lean}`τ` to degree {lean}`n` is constrained. -/
 structure IsClosedGradedTrace (n : ℕ) (τ : Ω →ₗ[R] M) : Prop where
   /-- The trace vanishes on exact forms of top degree. -/
   map_map_eq_zero : ∀ {x : Ω}, x ∈ 𝒜 (n - 1) → τ (d x) = 0
-  /-- The graded trace property in total degree `n`. -/
+  /-- The graded trace property in total degree {lean}`n`. -/
   map_mul_comm : ∀ {p q : ℤ} {x y : Ω}, x ∈ 𝒜 p → y ∈ 𝒜 q → p + q = n →
     τ (x * y) = (p * q).negOnePow • τ (y * x)
 
@@ -98,37 +106,38 @@ theorem IsClosedGradedTrace.map_mul_comm_of_mem_zero {n : ℕ} {τ : Ω →ₗ[R
 
 end Trace
 
-/-! ### The forms `ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)` -/
+/-! ### The forms $`\rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)` -/
 
 section Form
 
 variable (d : Ω →ₗ[R] Ω) (ρ : A →ₙₐ[R] Ω)
 
-/-- The `Ω`-valued `n`-cochain `(a₀, …, aₙ) ↦ ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)` of a cycle. -/
+/-- The {lean}`Ω`-valued {lean}`n`-cochain
+$`(a_0, \ldots, a_n) \mapsto \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)` of a cycle. -/
 def cycleForm (n : ℕ) : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) Ω :=
   (MultilinearMap.mkPiAlgebraFin R (n + 1) Ω).compLinearMap
     (Fin.cons (ρ : A →ₗ[R] Ω) fun _ ↦ d ∘ₗ (ρ : A →ₗ[R] Ω))
 
 variable {d ρ} {n : ℕ}
 
-/-- The defining formula `ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)`. -/
+/-- The defining formula $`\rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)`. -/
 theorem cycleForm_apply (a : Fin (n + 1) → A) :
     cycleForm d ρ n a = ρ (a 0) * (List.ofFn fun i : Fin n ↦ d (ρ (a i.succ))).prod := by
   simp [cycleForm, MultilinearMap.mkPiAlgebraFin_apply, List.ofFn_succ]
 
-/-- In degree zero the form is `ρ(a₀)`. -/
+/-- In degree zero the form is $`\rho(a_0)`. -/
 @[simp]
 theorem cycleForm_zero_apply (a : Fin 1 → A) : cycleForm d ρ 0 a = ρ (a 0) := by
   simp [cycleForm_apply]
 
-/-- The form of degree `n + 1` is that of degree `n` on the first arguments, multiplied on the
-right by `dρ(aₙ₊₁)`. -/
+/-- The form of degree $`n + 1` is that of degree {lean}`n` on the first arguments, multiplied on
+the right by $`d\rho(a_{n+1})`. -/
 theorem cycleForm_succ_apply (a : Fin (n + 2) → A) :
     cycleForm d ρ (n + 1) a = cycleForm d ρ n (Fin.init a) * d (ρ (a (Fin.last (n + 1)))) := by
   rw [cycleForm_apply, cycleForm_apply, List.ofFn_succ', List.prod_concat, mul_assoc]
   simp only [Fin.init, Fin.castSucc_zero, Fin.succ_castSucc, Fin.succ_last]
 
-/-- Pulling the form back along a homomorphism `f` gives the form of `ρ ∘ f`. -/
+/-- Pulling the form back along a homomorphism {lean}`f` gives the form of $`\rho \circ f`. -/
 theorem cycleForm_comp {B : Type*} [NonUnitalSemiring B] [Module R B] (f : B →ₙₐ[R] A) :
     cycleForm d (ρ.comp f) n = (cycleForm d ρ n).compLinearMap fun _ ↦ (f : B →ₗ[R] A) := by
   ext a
@@ -143,13 +152,14 @@ private theorem prod_ofFn_map_mem (hd : IsDGAlgebra 𝒜 d) (hρ : ∀ a, ρ a �
   simpa using SetLike.list_prod_ofFn_mem_graded (fun _ ↦ (1 : ℤ)) _
     fun i ↦ by simpa using hd.map_mem (hρ (b i))
 
-/-- The form `ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)` has degree `n`. -/
+/-- The form $`\rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)` has degree {lean}`n`. -/
 theorem cycleForm_mem (hd : IsDGAlgebra 𝒜 d) (hρ : ∀ a, ρ a ∈ 𝒜 0) (a : Fin (n + 1) → A) :
     cycleForm d ρ n a ∈ 𝒜 n := by
   rw [cycleForm_apply]
   simpa using SetLike.mul_mem_graded (hρ (a 0)) (prod_ofFn_map_mem hd hρ fun i : Fin n ↦ a i.succ)
 
-/-- The differential of `ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)` is `dρ(a₀) dρ(a₁) ⋯ dρ(aₙ)`. -/
+/-- The differential of $`\rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)` is
+$`d\rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)`. -/
 theorem map_cycleForm (hd : IsDGAlgebra 𝒜 d) (a : Fin (n + 1) → A) :
     d (cycleForm d ρ n a) = (List.ofFn fun i ↦ d (ρ (a i))).prod := by
   have hcycle : d (List.ofFn fun i : Fin n ↦ d (ρ (a i.succ))).prod = 0 :=
@@ -161,8 +171,8 @@ theorem map_cycleForm (hd : IsDGAlgebra 𝒜 d) (a : Fin (n + 1) → A) :
 
 variable [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- The bar coboundary of `ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)` telescopes to
-`(-1)ⁿ ρ(a₀) dρ(a₁) ⋯ dρ(aₙ) ρ(aₙ₊₁)`. -/
+/-- The bar coboundary of $`\rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)` telescopes to
+$`(-1)^n \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)\, \rho(a_{n+1})`. -/
 theorem barCoboundary_cycleForm (hd : IsDGAlgebra 𝒜 d) (hρ : ∀ a, ρ a ∈ 𝒜 0)
     (a : Fin (n + 2) → A) :
     barCoboundary R A Ω n (cycleForm d ρ n) a =
@@ -189,20 +199,21 @@ section Character
 
 variable (d : Ω →ₗ[R] Ω) (τ : Ω →ₗ[R] M) (ρ : A →ₙₐ[R] Ω)
 
-/-- The **character** of a cycle: the `n`-cochain `(a₀, …, aₙ) ↦ τ (ρ(a₀) dρ(a₁) ⋯ dρ(aₙ))`. -/
+/-- The *character* of a cycle: the {lean}`n`-cochain
+$`(a_0, \ldots, a_n) \mapsto \tau(\rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n))`. -/
 def cycleCharacter (n : ℕ) : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M :=
   τ.compMultilinearMap (cycleForm d ρ n)
 
 variable {d τ ρ} {n : ℕ}
 
-/-- The character evaluates the trace on the form `ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)`. -/
+/-- The character evaluates the trace on the form $`\rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)`. -/
 @[simp]
 theorem cycleCharacter_apply (a : Fin (n + 1) → A) :
     cycleCharacter d τ ρ n a = τ (cycleForm d ρ n a) :=
   (rfl)
 
-/-- The character of the cycle pulled back along a homomorphism `f` is the pullback of the
-character along `f`. -/
+/-- The character of the cycle pulled back along a homomorphism {lean}`f` is the pullback of the
+character along {lean}`f`. -/
 theorem cycleCharacter_comp {B : Type*} [NonUnitalSemiring B] [Module R B] (f : B →ₙₐ[R] A) :
     cycleCharacter d τ (ρ.comp f) n =
       (cycleCharacter d τ ρ n).compLinearMap fun _ ↦ (f : B →ₗ[R] A) := by
@@ -212,7 +223,7 @@ theorem cycleCharacter_comp {B : Type*} [NonUnitalSemiring B] [Module R B] (f : 
 variable {𝒜 : ℤ → Submodule R Ω} [GradedAlgebra 𝒜]
 
 /-- The character of a cycle is a cyclic cochain:
-`τ(aₙ, a₀, …, aₙ₋₁) = (-1)ⁿ τ(a₀, …, aₙ)`. -/
+$`\tau(a_n, a_0, \ldots, a_{n-1}) = (-1)^n \tau(a_0, \ldots, a_n)`. -/
 theorem cycleCharacter_mem_cyclicCochains (hd : IsDGAlgebra 𝒜 d) (hρ : ∀ a, ρ a ∈ 𝒜 0)
     (hτ : IsClosedGradedTrace 𝒜 d n τ) : cycleCharacter d τ ρ n ∈ cyclicCochains R A M n := by
   cases n with
@@ -248,8 +259,9 @@ theorem cycleCharacter_mem_cyclicCochains (hd : IsDGAlgebra 𝒜 d) (hρ : ∀ a
 
 variable [IsScalarTower R A A] [SMulCommClass R A A]
 
-/-- The Hochschild coboundary of the character of a cycle, for an arbitrary functional `τ`:
-`(bτ)(a₀, …, aₙ₊₁) = (-1)ⁿ (τ(X ρ(aₙ₊₁)) - τ(ρ(aₙ₊₁) X))` with `X = ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)`. -/
+/-- The Hochschild coboundary of the character of a cycle, for an arbitrary functional {lean}`τ`:
+$`(b\tau)(a_0, \ldots, a_{n+1}) = (-1)^n (\tau(X \rho(a_{n+1})) - \tau(\rho(a_{n+1}) X))` with
+$`X = \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)`. -/
 theorem hochschildCoboundary_cycleCharacter_apply (hd : IsDGAlgebra 𝒜 d) (hρ : ∀ a, ρ a ∈ 𝒜 0)
     (a : Fin (n + 2) → A) :
     hochschildCoboundary R A M n (cycleCharacter d τ ρ n) a =
@@ -289,8 +301,8 @@ theorem coe_cycleCocycle (hd : IsDGAlgebra 𝒜 d) (hρ : ∀ a, ρ a ∈ 𝒜 0
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) = cycleCharacter d τ ρ n :=
   (rfl)
 
-/-- The cyclic cocycle of the cycle pulled back along a homomorphism `f` is the pullback of the
-cyclic cocycle along `f`. -/
+/-- The cyclic cocycle of the cycle pulled back along a homomorphism {lean}`f` is the pullback of
+the cyclic cocycle along {lean}`f`. -/
 theorem cycleCocycle_comp {B : Type*} [NonUnitalSemiring B] [Module R B] [IsScalarTower R B B]
     [SMulCommClass R B B] (f : B →ₙₐ[R] A) (hd : IsDGAlgebra 𝒜 d) (hρ : ∀ a, ρ a ∈ 𝒜 0)
     (hτ : IsClosedGradedTrace 𝒜 d n τ) :

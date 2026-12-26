@@ -7,50 +7,61 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import TauCeti.RingTheory.FractionalIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements on the ideal class group
 
-Facts about Mathlib's `ClassGroup R` and its principal-ideal map that Mathlib's own file does
-not carry: the generator form of triviality of a class, that a principal fractional ideal has
-trivial class, and the class `[v]` of a height one prime.
+Facts about Mathlib's {name}`ClassGroup` of $`R` and its principal-ideal map that Mathlib's own file
+does not carry: the generator form of triviality of a class, that a principal fractional ideal has
+trivial class, and the class $`[v]` of a height one prime.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.classGroupMk`: the class `[v]` of a height one prime of a
-  Dedekind domain.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.classGroupMk`: the class $`[v]` of a height one prime
+  of a Dedekind domain.
 
 ## Main results
 
-* `ClassGroup.mk_eq_one_iff_exists`: a class is trivial exactly when some `x : Kˣ` generates it.
-  This is Mathlib's `ClassGroup.mk_eq_one_iff` with `Submodule.IsPrincipal` traded for the range
-  of `toPrincipalIdeal`, which is the form a consumer that wants to *name* the generator can use.
-* `ClassGroup.mk_toPrincipalIdeal`: a principal fractional ideal has trivial class. This is the
-  `simp` form of `ClassGroup.mk_eq_one_iff` for the one witness that arises in practice, and it
-  holds over any domain.
-* `ClassGroup.mk_num`: an invertible fractional ideal and its integral numerator have the
+* {forward}`ClassGroup.mk_eq_one_iff_exists`: a class is trivial exactly when some $`x : K^x`
+  generates it. This is Mathlib's {name}`ClassGroup.mk_eq_one_iff` with
+  {name}`Submodule.IsPrincipal` traded for the range of {name}`toPrincipalIdeal`, which is the form
+  a consumer that wants to _name_ the generator can use.
+* {forward}`ClassGroup.mk_toPrincipalIdeal`: a principal fractional ideal has trivial class. This is
+  the {tactic}`simp` form of {name}`ClassGroup.mk_eq_one_iff` for the one witness that arises in
+  practice, and it holds over any domain.
+* {forward}`ClassGroup.mk_num`: an invertible fractional ideal and its integral numerator have the
   same class, over any domain and any choice of fraction field.
-* `TauCeti.isPrincipalIdealRing_iff_subsingleton_classGroup`: a Dedekind domain is a principal
-  ideal ring exactly when its class group is trivial, with no finiteness of the class group
-  assumed.
-* `IsDedekindDomain.HeightOneSpectrum.classGroupMk_eq_mk0`: the defining formula for `[v]`, as
-  `ClassGroup.mk0` of `v.asIdeal`. This needs no fraction field.
-* `IsDedekindDomain.HeightOneSpectrum.classGroupMk_eq_mk`: `[v]` is the class of `v.asIdeal` seen
-  as an invertible fractional ideal of any fraction field `K`.
-* `ClassGroup.mk0_eq_inv_mk_iff`: a nonzero ideal `J` has class `[I]⁻¹` exactly when `J * I` is
-  principal, with the generator delivered as a unit of `K`.
+* {forward}`TauCeti.isPrincipalIdealRing_iff_subsingleton_classGroup`: a Dedekind domain is a
+  principal ideal ring exactly when its class group is trivial, with no finiteness of the class
+  group assumed.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.classGroupMk_eq_mk0`: the defining formula for
+  $`[v]`, as {name}`ClassGroup.mk0` of the ideal
+  {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v`. This needs no fraction field.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.classGroupMk_eq_mk`: $`[v]` is the class of
+  {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v` seen as an invertible fractional
+  ideal of any fraction field $`K`.
+* {forward}`ClassGroup.mk0_eq_inv_mk_iff`: a nonzero ideal $`J` has class $`[I]^{-1}` exactly when
+  $`J \cdot I` is principal, with the generator delivered as a unit of $`K`.
 
-The two class-triviality results use `[IsDomain R]`, since neither is Dedekind-specific. None
-of them needs the factorization of a fractional ideal into primes, so this file does not import
-it; the results that do live in
-`TauCeti.RingTheory.ClassGroup.HeightOneSpectrum`, which every consumer of *those* pays for and
-consumers of these do not.
+The two class-triviality results use the hypothesis {name}`IsDomain` on $`R`, since neither is
+Dedekind-specific. None of them needs the factorization of a fractional ideal into primes, so this
+file does not import it; the results that do live in
+{module -checked}`TauCeti.RingTheory.ClassGroup.HeightOneSpectrum`, which every consumer of _those_
+pays for and consumers of these do not.
 
 Split out of material adapted from Michael Stoll's elliptic-curves formalisation
-(`github.com/MichaelStollBayreuth/EllipticCurves`, `EllipticCurves/Mathlib/FractionalIdeal.lean`
-at revision `66889eada51a`, Apache 2.0, by Michael Stoll). Following this repository's
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves],
+[EllipticCurves/Mathlib/FractionalIdeal.lean][FractionalIdeal] at revision
+[66889eada51a][EllipticCurves-66889ea], Apache 2.0, by Michael Stoll). Following this repository's
 convention for adapted material, the upstream authorship is credited here rather than in the
 copyright header.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[FractionalIdeal]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/FractionalIdeal.lean
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
 -/
 
 public section
@@ -59,9 +70,9 @@ open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 open scoped nonZeroDivisors
 
 /-- A unit fractional ideal has trivial class exactly when it is principal, with the generator
-delivered as a unit of `K`. This is Mathlib's `ClassGroup.mk_eq_one_iff` with
-`Submodule.IsPrincipal` traded for the range of `toPrincipalIdeal`, which is the form a consumer
-that wants to *name* the generator can use. -/
+delivered as a unit of {lean}`K`. This is Mathlib's {name}`ClassGroup.mk_eq_one_iff` with
+{name}`Submodule.IsPrincipal` traded for the range of {name}`toPrincipalIdeal`, which is the form a
+consumer that wants to _name_ the generator can use. -/
 lemma ClassGroup.mk_eq_one_iff_exists {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Field K]
     [Algebra R K] [IsFractionRing R K] {I : (FractionalIdeal R⁰ K)ˣ} :
     ClassGroup.mk K I = 1 ↔ ∃ x : Kˣ, toPrincipalIdeal R K x = I := by
@@ -98,9 +109,9 @@ theorem ClassGroup.mk_num {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Fie
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 
-/-- **A Dedekind domain is a principal ideal ring exactly when its class group is trivial.**
-Mathlib's `card_classGroup_eq_one_iff` is the same statement with the class number, and needs a
-`Fintype` instance on the class group that this form does not ask for. -/
+/-- *A Dedekind domain is a principal ideal ring exactly when its class group is trivial.* Mathlib's
+{name}`card_classGroup_eq_one_iff` is the same statement with the class number, and needs a
+{name}`Fintype` instance on the class group that this form does not ask for. -/
 theorem TauCeti.isPrincipalIdealRing_iff_subsingleton_classGroup :
     IsPrincipalIdealRing R ↔ Subsingleton (ClassGroup R) := by
   refine ⟨fun _ ↦ Fintype.card_le_one_iff_subsingleton.mp (card_classGroup_eq_one (R := R)).le,
@@ -109,7 +120,7 @@ theorem TauCeti.isPrincipalIdealRing_iff_subsingleton_classGroup :
   exact card_classGroup_eq_one_iff.mp
     (Fintype.card_eq_one_iff.mpr ⟨1, fun _ ↦ Subsingleton.elim _ _⟩)
 
-/-- The class of a height one prime `v` in the ideal class group of `R`. -/
+/-- The class of a height one prime {lean}`v` in the ideal class group of {lean}`R`. -/
 noncomputable def IsDedekindDomain.HeightOneSpectrum.classGroupMk (v : HeightOneSpectrum R) :
     ClassGroup R :=
   ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩
@@ -117,15 +128,15 @@ noncomputable def IsDedekindDomain.HeightOneSpectrum.classGroupMk (v : HeightOne
 -- Deliberately not `@[simp]`: the statements that matter here are phrased in the folded form,
 -- and in `HeightOneSpectrum.classGroupMk '' T` the occurrence is unapplied, so `simp` could not
 -- unfold it there anyway — tagging this would only leave goals in mixed normal forms.
-/-- The class of `v` is the class of the nonzero ideal `v.asIdeal`. -/
+/-- The class of {lean}`v` is the class of the nonzero ideal {lean}`v.asIdeal`. -/
 lemma IsDedekindDomain.HeightOneSpectrum.classGroupMk_eq_mk0 (v : HeightOneSpectrum R) :
     v.classGroupMk = ClassGroup.mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩ := by
   -- Not `rfl`: a `public section` leaves the body of `classGroupMk` unexposed, so the equation
   -- has to come from the definition's own equation lemma.
   simp only [IsDedekindDomain.HeightOneSpectrum.classGroupMk]
 
-/-- The class of `v` is the class of `v.asIdeal` viewed as an invertible fractional ideal of a
-fraction field `K`. -/
+/-- The class of {lean}`v` is the class of {lean}`v.asIdeal` viewed as an invertible fractional
+ideal of a fraction field {lean}`K`. -/
 lemma IsDedekindDomain.HeightOneSpectrum.classGroupMk_eq_mk (K : Type*) [Field K] [Algebra R K]
     [IsFractionRing R K] (v : HeightOneSpectrum R) :
     v.classGroupMk = ClassGroup.mk K (Units.mk0 (v.asIdeal : FractionalIdeal R⁰ K)
@@ -133,8 +144,8 @@ lemma IsDedekindDomain.HeightOneSpectrum.classGroupMk_eq_mk (K : Type*) [Field K
   rw [classGroupMk_eq_mk0, ← ClassGroup.mk_mk0 K]
   exact congrArg _ (Units.ext (FractionalIdeal.coe_mk0 K _))
 
-/-- A nonzero ideal `J` lies in the inverse class `(ClassGroup.mk K I)⁻¹` exactly when `J * I` is
-the principal fractional ideal generated by some `x : Kˣ`. -/
+/-- A nonzero ideal {lean}`J` lies in the inverse class {lean}`(ClassGroup.mk K I)⁻¹` exactly when
+$`J \cdot I` is the principal fractional ideal generated by some $`x : K^x`. -/
 lemma ClassGroup.mk0_eq_inv_mk_iff {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
     (I : (FractionalIdeal R⁰ K)ˣ) (J : (Ideal R)⁰) :
     ClassGroup.mk0 J = (ClassGroup.mk K I)⁻¹ ↔
@@ -143,8 +154,8 @@ lemma ClassGroup.mk0_eq_inv_mk_iff {K : Type*} [Field K] [Algebra R K] [IsFracti
   rw [eq_inv_iff_mul_eq_one, ← ClassGroup.mk_mk0 K, ← map_mul, ClassGroup.mk_eq_one_iff_exists]
   simp only [Units.ext_iff, Units.val_mul, FractionalIdeal.coe_mk0, coe_toPrincipalIdeal, eq_comm]
 
-/-- The ideal class `ClassGroup.mk0 ⟨I, hI⟩` has finite order in `ClassGroup R` if and only if
-some positive power `I ^ n` is principal. -/
+/-- The ideal class {lean}`ClassGroup.mk0 ⟨I, hI⟩` has finite order in {lean}`ClassGroup R` if and
+only if some positive power $`I^n` is principal. -/
 theorem ClassGroup.isOfFinOrder_mk0_iff_exists_pow_isPrincipal {I : Ideal R}
     (hI : I ∈ (Ideal R)⁰) :
     IsOfFinOrder (ClassGroup.mk0 ⟨I, hI⟩) ↔ ∃ n : ℕ, 0 < n ∧ (I ^ n).IsPrincipal := by

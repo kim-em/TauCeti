@@ -12,42 +12,48 @@ public import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.RingTheory.Polynomial.Basic
 import TauCeti.RingTheory.Ideal.Quotient.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monsky–Washnitzer algebras are noetherian
 
-Over a complete ultrametric normed field `K`, the Monsky–Washnitzer algebra `K⟨X⟩†` in finitely
-many variables is a noetherian ring.
+Over a complete ultrametric normed field $`K`, the Monsky–Washnitzer algebra
+$`K\langle X\rangle^\dagger` in finitely many variables is a noetherian ring.
 
 The proof is the classical induction on the number of variables via Weierstrass theory. Write
-`W = K⟨X⟩†` and `W' = K⟨X, Y⟩†`, with `Y = X none`, and regard `W'` as a `W`-algebra through
-`washnitzerAlgebra.optionC`. A nonzero ideal `I` of `W'` contains a nonzero series `f`, and a
-triangular automorphism of `W'` makes `f` distinguished in `Y` of some degree `s`, with a unit
-coefficient in degree `s`. Overconvergent Weierstrass division by `f` shows that `W' ⧸ (f)` is
-spanned over `W` by `1, Y, …, Y ^ (s - 1)`, so it is a finite `W`-module. If `W` is noetherian,
-`W' ⧸ (f)` is then a noetherian module, hence `I` is finitely generated.
+$`W = K\langle X\rangle^\dagger` and $`W' = K\langle X, Y\rangle^\dagger`, with
+$`Y = X(\operatorname{none})`, and regard $`W'` as a $`W`-algebra through
+{name (full := TauCeti.Dagger.washnitzerAlgebra.optionC)}`washnitzerAlgebra.optionC`. A nonzero
+ideal $`I` of $`W'` contains a nonzero series $`f`, and a triangular automorphism of $`W'` makes
+$`f` distinguished in $`Y` of some degree $`s`, with a unit coefficient in degree $`s`.
+Overconvergent Weierstrass division by $`f` shows that $`W' / (f)` is spanned over $`W` by
+$`1, Y, \ldots, Y^{s - 1}`, so it is a finite $`W`-module. If $`W` is noetherian, $`W' / (f)` is
+then a noetherian module, hence $`I` is finitely generated.
 
 The Weierstrass-division finiteness step is also exposed for any finite map annihilating a
 distinguished series with a unit coefficient in the distinguished degree. A Weierstrass polynomial
-`ω ∈ K⟨X⟩†[Y]`, monic with coefficients of Gauss norm at most `1`, is such a series, so a finite
-map whose kernel contains `ω` is finite over `K⟨X⟩†`. Dagger algebras, the quotients of
-Monsky–Washnitzer algebras, are noetherian.
+$`\omega \in K\langle X\rangle^\dagger[Y]`, monic with coefficients of Gauss norm at most $`1`, is
+such a series, so a finite map whose kernel contains $`\omega` is finite over
+$`K\langle X\rangle^\dagger`. Dagger algebras, the quotients of Monsky–Washnitzer algebras, are
+noetherian.
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.finite_comp_optionC_of_isDistinguished`: a finite map
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.finite_comp_optionC_of_isDistinguished`: a finite map
   annihilating such a distinguished series is finite over the algebra in one fewer variable.
-* `TauCeti.Dagger.washnitzerAlgebra.finite_comp_optionC_of_isMonicOfDegree`: the same for a
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.finite_comp_optionC_of_isMonicOfDegree`: the same for a
   finite map annihilating a Weierstrass polynomial.
-* `TauCeti.Dagger.washnitzerAlgebra.isNoetherianRing`: `K⟨X⟩†` is noetherian for finitely many
-  variables.
-* `TauCeti.Dagger.IsDaggerAlgebra.isNoetherianRing`: dagger algebras are noetherian.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.isNoetherianRing`: $`K\langle X\rangle^\dagger` is
+  noetherian for finitely many variables.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.isNoetherianRing`: dagger algebras are noetherian.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.3 (iii) and §1.4 (1).
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.6, Theorem 1 (the same argument for
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.6, Theorem 1 (the same argument for
   Tate algebras).
 -/
 
@@ -110,10 +116,10 @@ theorem finite_comp_optionC_of_isDistinguished {A : Type*}
   have hfin := hval.comp hsmall
   rwa [← AlgHom.comp_assoc, AlgHom.val_comp_rangeRestrict] at hfin
 
-/-- A finite map annihilating a Weierstrass polynomial `ω ∈ K⟨X⟩†[Y]`, evaluated at `Y`, is
-already finite over `K⟨X⟩†`. Here `ω` is monic of degree `s` and its lower coefficients have
-Gauss norm at most `1`; such an `ω` is distinguished of degree `s` in `Y` at unit radius, with
-leading coefficient `1`. -/
+/-- A finite map annihilating a Weierstrass polynomial $`\omega \in K\langle X\rangle^\dagger[Y]`,
+evaluated at $`Y`, is already finite over $`K\langle X\rangle^\dagger`. Here {lean}`ω` is monic of
+degree {lean}`s` and its lower coefficients have Gauss norm at most $`1`; such an {lean}`ω` is
+distinguished of degree {lean}`s` in $`Y` at unit radius, with leading coefficient $`1`. -/
 theorem finite_comp_optionC_of_isMonicOfDegree {A : Type*} [CommRing A] [Algebra K A]
     {ω : Polynomial W} {s : ℕ} (hm : ω.IsMonicOfDegree s) (hle : ∀ k < s, ‖ω.coeff k‖ ≤ 1)
     {π : W' →ₐ[K] A} (hπ : π.Finite) (hzero : π (polynomialToOption ω) = 0) :
@@ -130,9 +136,10 @@ theorem finite_comp_optionC_of_isMonicOfDegree {A : Type*} [CommRing A] [Algebra
       ← hm.natDegree_eq, hm.monic.coeff_natDegree]
   exact finite_comp_optionC_of_isDistinguished hg hu hπ hzero
 
-/-- An ideal of `K⟨X, Y⟩†` containing a series which is distinguished in `Y`, with a unit
-coefficient in the distinguished degree, is finitely generated as soon as `K⟨X⟩†` is
-noetherian: by Weierstrass division, the quotient by that series is a finite `K⟨X⟩†`-module. -/
+/-- An ideal of $`K\langle X, Y\rangle^\dagger` containing a series which is distinguished in $`Y`,
+with a unit coefficient in the distinguished degree, is finitely generated as soon as
+$`K\langle X\rangle^\dagger` is noetherian: by Weierstrass division, the quotient by that series is
+a finite $`K\langle X\rangle^\dagger`-module. -/
 private theorem fg_of_isDistinguished_mem [IsNoetherianRing W] {I : Ideal W'} {g : W'}
     (hgI : g ∈ I) {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
@@ -152,7 +159,7 @@ private theorem fg_of_isDistinguished_mem [IsNoetherianRing W] {I : Ideal W'} {g
   exact Ideal.fg_of_le_of_finite_quotient (A := W) (Submodule.fg_span_singleton g)
     (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hgI))
 
-/-- If `K⟨X⟩†` is noetherian, so is `K⟨X, Y⟩†`. -/
+/-- If $`K\langle X\rangle^\dagger` is noetherian, so is $`K\langle X, Y\rangle^\dagger`. -/
 private theorem isNoetherianRing_option [Finite σ] [IsNoetherianRing W] : IsNoetherianRing W' := by
   refine (isNoetherianRing_iff_ideal_fg _).mpr fun I ↦ ?_
   by_cases hI : I = ⊥
@@ -166,19 +173,20 @@ private theorem isNoetherianRing_option [Finite σ] [IsNoetherianRing W] : IsNoe
   exact h.map _
 
 omit [CompleteSpace K] in
-/-- Renaming the variables along an equivalence preserves noetherianity of `K⟨X⟩†`. -/
+/-- Renaming the variables along an equivalence preserves noetherianity of
+$`K\langle X\rangle^\dagger`. -/
 private theorem isNoetherianRing_of_equiv {τ : Type*} (e : σ ≃ τ)
     [IsNoetherianRing W] : IsNoetherianRing (washnitzerAlgebra τ K) := by
   exact isNoetherianRing_of_ringEquiv W (renameAlgEquiv (R := K) e).toRingEquiv
 
 omit [CompleteSpace K] in
-/-- With no variables, `K⟨X⟩† = K` is noetherian. -/
+/-- With no variables, $`K\langle X\rangle^\dagger = K` is noetherian. -/
 private theorem isNoetherianRing_of_isEmpty [IsEmpty σ] : IsNoetherianRing W := by
   exact isNoetherianRing_of_surjective K W (algebraMap K W) algebraMap_surjective
 
-/-- **Monsky–Washnitzer algebras are noetherian.** Over a complete ultrametric normed field `K`,
-the algebra `K⟨X⟩†` of overconvergent power series in finitely many variables is a noetherian
-ring. No characteristic or nontrivial-norm assumption is needed. -/
+/-- *Monsky–Washnitzer algebras are noetherian.* Over a complete ultrametric normed field {lean}`K`,
+the algebra $`K\langle X\rangle^\dagger` of overconvergent power series in finitely many variables
+is a noetherian ring. No characteristic or nontrivial-norm assumption is needed. -/
 instance isNoetherianRing [Finite σ] : IsNoetherianRing (washnitzerAlgebra σ K) :=
   Finite.induction_empty_option
     (P := fun σ ↦ ∀ [Finite σ], IsNoetherianRing (washnitzerAlgebra σ K))
@@ -199,8 +207,8 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
 include K in
-/-- **Dagger algebras are noetherian.** Over a complete ultrametric normed field `K`, every
-`K`-dagger algebra is a quotient of a noetherian Monsky–Washnitzer algebra. -/
+/-- *Dagger algebras are noetherian.* Over a complete ultrametric normed field {lean}`K`, every
+{lean}`K`-dagger algebra is a quotient of a noetherian Monsky–Washnitzer algebra. -/
 theorem isNoetherianRing : IsNoetherianRing A := by
   obtain ⟨n, π, hπ⟩ := exists_surjective (K := K) (A := A)
   exact isNoetherianRing_of_surjective _ _ π.toRingHom hπ

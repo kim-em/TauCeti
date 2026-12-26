@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RingTheory.CohenMacaulay.Flat
 public import TauCeti.RingTheory.Smooth.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth algebras over Cohen–Macaulay rings
 
-A smooth algebra `S` over a Cohen–Macaulay ring `R` is Cohen–Macaulay. The algebra is flat and
-Noetherian, and its fibres `κ(p) ⊗[R] S` are smooth over fields, hence regular and in particular
-Cohen–Macaulay, so `TauCeti.Ring.IsCohenMacaulay.of_flat` applies.
+A smooth algebra $`S` over a Cohen–Macaulay ring $`R` is Cohen–Macaulay. The algebra is flat and
+Noetherian, and its fibres $`\kappa(p) \otimes_{R} S` are smooth over fields, hence regular and in
+particular Cohen–Macaulay, so {name}`TauCeti.Ring.IsCohenMacaulay.of_flat` applies.
 
 ## Main results
 
-* `TauCeti.Ring.IsCohenMacaulay.of_smooth`: a smooth algebra over a Cohen–Macaulay ring is a
-  Cohen–Macaulay ring.
+* {forward}`TauCeti.Ring.IsCohenMacaulay.of_smooth`: a smooth algebra over a Cohen–Macaulay ring is
+  a Cohen–Macaulay ring.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Corollary of Theorem 23.3.
+* H. Matsumura, _Commutative Ring Theory_, Corollary of Theorem 23.3.
 -/
 
 public section

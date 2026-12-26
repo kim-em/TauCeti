@@ -7,45 +7,50 @@ module
 
 public import TauCeti.RingTheory.Dagger.Noetherian
 public import TauCeti.RingTheory.Jacobson.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monsky–Washnitzer algebras are Jacobson rings
 
-Over a complete ultrametric normed field `K`, the Monsky–Washnitzer algebra `K⟨X⟩†` in finitely
-many variables is a Jacobson ring: every prime ideal is an intersection of maximal ideals.
-Together with the finiteness of residue fields,
-`TauCeti.Dagger.washnitzerAlgebra.finite_quotient_of_isMaximal`, this lets the maximal ideals
-detect every radical ideal of `K⟨X⟩†` and of its quotients. In particular every dagger algebra,
-being such a quotient, is a Jacobson ring.
+Over a complete ultrametric normed field $`K`, the Monsky–Washnitzer algebra
+$`K\langle X\rangle^\dagger` in finitely many variables is a Jacobson ring: every prime ideal is an
+intersection of maximal ideals. Together with the finiteness of residue fields,
+{name (scope := "TauCeti.RingTheory.Dagger.NoetherNormalization")}`TauCeti.Dagger.washnitzerAlgebra.finite_quotient_of_isMaximal`,
+this lets the maximal ideals detect every radical ideal of $`K\langle X\rangle^\dagger` and of its
+quotients. In particular every dagger algebra, being such a quotient, is a Jacobson ring.
 
 The proof is by induction on the number of variables, applying
-`TauCeti.isJacobsonRing_of_quotient_span_singleton` to `K⟨X, Y⟩†` with `Y = X none`.
+{name}`TauCeti.isJacobsonRing_of_quotient_span_singleton` to $`K\langle X, Y\rangle^\dagger` with
+$`Y = X(\operatorname{none})`.
 
-* The Jacobson radical of `K⟨X, Y⟩†` vanishes. If `f` lies in it, then `1 + f * a Y` is a unit
-  for every `a ∈ K`, so by the unit criterion its constant coefficient `1` strictly dominates all
-  its other coefficients. Choosing `a` as the inverse of a nonzero coefficient of `f` produces a
-  coefficient equal to `1`, unless `f = 0`.
-* For a nonzero `f`, a triangular automorphism makes `f` distinguished in `Y` with a unit
+* The Jacobson radical of $`K\langle X, Y\rangle^\dagger` vanishes. If $`f` lies in it, then
+  $`1 + f \cdot a(Y)` is a unit for every $`a \in K`, so by the unit criterion its constant
+  coefficient $`1` strictly dominates all its other coefficients. Choosing $`a` as the inverse of a
+  nonzero coefficient of $`f` produces a coefficient equal to $`1`, unless $`f = 0`.
+* For a nonzero $`f`, a triangular automorphism makes $`f` distinguished in $`Y` with a unit
   coefficient in the distinguished degree, and overconvergent Weierstrass division makes
-  `K⟨X, Y⟩† ⧸ (f)` finite over `K⟨X⟩†`, which is Jacobson by induction. Integral extensions of
-  Jacobson rings are Jacobson.
+  $`K\langle X, Y\rangle^\dagger / (f)` finite over $`K\langle X\rangle^\dagger`, which is Jacobson
+  by induction. Integral extensions of Jacobson rings are Jacobson.
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.isJacobsonRing`: `K⟨X⟩†` is a Jacobson ring for finitely
-  many variables.
-* `TauCeti.Dagger.IsDaggerAlgebra.isJacobsonRing`: dagger algebras are Jacobson rings.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.isJacobsonRing`: $`K\langle X\rangle^\dagger` is a
+  Jacobson ring for finitely many variables.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.isJacobsonRing`: dagger algebras are Jacobson rings.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.4 (1).
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§5.2.5–5.2.6
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§5.2.5–5.2.6
   (the same argument for Tate algebras).
 
-The argument follows `TauCeti.MvPowerSeries.isJacobsonRing` in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Jacobson`, with overconvergent division and
-the overconvergent unit criterion in place of their Tate-algebra counterparts.
+The argument follows
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Jacobson")}`TauCeti.MvPowerSeries.isJacobsonRing`
+in {module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Jacobson`, with overconvergent
+division and the overconvergent unit criterion in place of their Tate-algebra counterparts.
 -/
 
 public section
@@ -58,8 +63,9 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 local notation "W " σ:max => washnitzerAlgebra σ K
 
-/-- The Jacobson radical of `K⟨X, Y⟩†` vanishes: a nonzero element `f` has a multiple `f * a Y`
-for which `1 + f * a Y` has a nonconstant coefficient equal to `1`, so it is not a unit. -/
+/-- The Jacobson radical of $`K\langle X, Y\rangle^\dagger` vanishes: a nonzero element $`f` has a
+multiple $`f \cdot a(Y)` for which $`1 + f \cdot a(Y)` has a nonconstant coefficient equal to $`1`,
+so it is not a unit. -/
 private theorem jacobson_option_eq_bot {σ : Type*} :
     Ring.jacobson (W (Option σ)) = ⊥ := by
   refine eq_bot_iff.mpr fun f hf ↦ (Ideal.mem_bot).mpr ?_
@@ -90,7 +96,8 @@ private theorem jacobson_option_eq_bot {σ : Type*} :
 
 variable [CompleteSpace K]
 
-/-- The inductive step: if `K⟨X⟩†` is Jacobson, so is `K⟨X, Y⟩†`. -/
+/-- The inductive step: if $`K\langle X\rangle^\dagger` is Jacobson, so is
+$`K\langle X, Y\rangle^\dagger`. -/
 private theorem isJacobsonRing_option {σ : Type*} [Finite σ] [IsJacobsonRing (W σ)] :
     IsJacobsonRing (W (Option σ)) := by
   refine isJacobsonRing_of_quotient_span_singleton jacobson_option_eq_bot fun f hf ↦ ?_
@@ -108,9 +115,9 @@ private theorem isJacobsonRing_option {σ : Type*} [Finite σ] [IsJacobsonRing (
     simp [J, Ideal.map_span]
   exact (isJacobsonRing_iso (Ideal.quotientEquiv _ _ e.toRingEquiv hmap.symm)).mpr this
 
-/-- **Monsky–Washnitzer algebras are Jacobson rings.** Over a complete ultrametric normed field
-`K`, every prime ideal of the algebra `K⟨X⟩†` of overconvergent power series in finitely many
-variables is the intersection of the maximal ideals containing it. -/
+/-- *Monsky–Washnitzer algebras are Jacobson rings.* Over a complete ultrametric normed field
+{lean}`K`, every prime ideal of the algebra $`K\langle X\rangle^\dagger` of overconvergent power
+series in finitely many variables is the intersection of the maximal ideals containing it. -/
 instance isJacobsonRing {σ : Type*} [Finite σ] : IsJacobsonRing (W σ) :=
   Finite.induction_empty_option (P := fun σ ↦ ∀ [Finite σ], IsJacobsonRing (W σ))
     (fun {α β} e h _ ↦
@@ -129,8 +136,9 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
 include K in
-/-- **Dagger algebras are Jacobson rings.** Over a complete ultrametric normed field `K`, every
-prime ideal of a `K`-dagger algebra is the intersection of the maximal ideals containing it. -/
+/-- *Dagger algebras are Jacobson rings.* Over a complete ultrametric normed field {lean}`K`, every
+prime ideal of a {lean}`K`-dagger algebra is the intersection of the maximal ideals containing it.
+-/
 theorem isJacobsonRing : IsJacobsonRing A := by
   obtain ⟨n, π, hπ⟩ := exists_surjective (K := K) (A := A)
   exact isJacobsonRing_of_surjective ⟨π.toRingHom, hπ⟩

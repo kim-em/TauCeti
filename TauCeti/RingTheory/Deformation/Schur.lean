@@ -8,46 +8,53 @@ module
 public import Mathlib.Data.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 public import TauCeti.RingTheory.Deformation.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur residual representations: strict and full conjugacy agree
 
-A residual representation `ρbar : G →* GL n k` is *Schur* if its only endomorphisms are the
-scalars: every matrix over `k` commuting with all `ρbar g` is a scalar matrix. Together with
-Mazur's finiteness condition `Φ_p`, this is the hypothesis under which the deformation functor
-`Def_ρbar` of strict classes of lifts is representable.
+A residual representation $`\bar{\rho}`, a monoid homomorphism from $`G` to
+$`\operatorname{GL}_n(k)`, is _Schur_ if its only endomorphisms are the scalars: every matrix over
+$`k` commuting with all $`\bar{\rho}(g)` is a scalar matrix. Together with Mazur's finiteness
+condition $`\Phi_p`, this is the hypothesis under which the deformation functor
+$`\operatorname{Def}_{\bar{\rho}}` of strict classes of lifts is representable.
 
 The main result is that for a Schur residual representation, two lifts that are conjugate by an
 arbitrary invertible matrix over the coefficient ring are already conjugate by a matrix reducing to
-the identity, so strict classes of lifts are just their `GL n`-conjugacy classes. On the
-coefficient ring it only needs that units of `k` lift to units, which holds for every surjection
-from a local ring, in particular for every object of the Artinian coefficient category `C_Λ`.
-Neither hypothesis can be dropped: the statement fails for the non-Schur trivial representation of
-rank two over the dual numbers, and for a Schur representation over the nonlocal ring `ℤ` mapping
-onto `𝔽₅`.
+the identity, so strict classes of lifts are just their $`\operatorname{GL} n`-conjugacy classes. On
+the coefficient ring it only needs that units of $`k` lift to units, which holds for every
+surjection from a local ring, in particular for every object of the Artinian coefficient category
+$`C_{\Lambda}`. Neither hypothesis can be dropped: the statement fails for the non-Schur trivial
+representation of rank two over the dual numbers, and for a Schur representation over the nonlocal
+ring $`\mathbb{Z}` mapping onto $`\mathbb{F}_5`.
 
 ## Main definitions
 
-* `MonoidHom.IsSchur ρbar`: every matrix commuting with the image of `ρbar` is scalar.
+* {forward}`MonoidHom.IsSchur` ρbar: every matrix commuting with the image of $`\bar{\rho}` is
+  scalar.
 
 ## Main results
 
-* `MonoidHom.IsSchur.mem_range_scalar_of_commute`: an invertible matrix centralising a Schur
-  representation is a scalar unit.
-* `MonoidHom.IsSchur.of_span_eq_top`: a representation whose image spans the full matrix algebra
-  (for instance an absolutely irreducible one) is Schur.
-* `MonoidHom.isSchur_one_iff`: the trivial representation is Schur exactly in rank at most one.
-* `MonoidHom.IsSchur.exists_mem_ker_map_conj_eq`: over a coefficient ring whose units surject onto
-  those of `k`, two lifts of a Schur representation that are conjugate are strictly conjugate.
-* `TauCeti.Deformation.StrictClass.mk_eq_mk_iff_of_isSchur`: two lifts of a Schur residual
-  representation to an object of `C_Λ` have the same strict class exactly when they are conjugate
-  by some invertible matrix.
+* {forward}`MonoidHom.IsSchur.mem_range_scalar_of_commute`: an invertible matrix centralising a
+  Schur representation is a scalar unit.
+* {forward}`MonoidHom.IsSchur.of_span_eq_top`: a representation whose image spans the full matrix
+  algebra (for instance an absolutely irreducible one) is Schur.
+* {forward}`MonoidHom.isSchur_one_iff`: the trivial representation is Schur exactly in rank at most
+  one.
+* {forward}`MonoidHom.IsSchur.exists_mem_ker_map_conj_eq`: over a coefficient ring whose units
+  surject onto those of $`k`, two lifts of a Schur representation that are conjugate are strictly
+  conjugate.
+* {forward}`TauCeti.Deformation.StrictClass.mk_eq_mk_iff_of_isSchur`: two lifts of a Schur residual
+  representation to an object of $`C_{\Lambda}` have the same strict class exactly when they are
+  conjugate by some invertible matrix.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §3.1, Definition 3.4 and
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §3.1, Definition 3.4 and
   the remark following it.
-* B. Mazur, *Deforming Galois representations*, in *Galois groups over `ℚ`*, MSRI Publ. 16
+* B. Mazur, _Deforming Galois representations_, in _Galois groups over $`\mathbb{Q}`_, MSRI Publ. 16
   (1989), 385–437, §1.1.
 -/
 
@@ -61,12 +68,12 @@ namespace MonoidHom
 
 variable {G : Type w} [Monoid G] {k : Type v} [CommRing k] {n : Type x} [Fintype n] [DecidableEq n]
 
-/-- A representation `ρbar : G →* GL n k` is *Schur* if its only endomorphisms are the scalars:
-every matrix over `k` commuting with all `ρbar g` is a scalar matrix. -/
+/-- A representation {lean}`ρbar : G →* GL n k` is _Schur_ if its only endomorphisms are the
+scalars: every matrix over {lean}`k` commuting with all $`\bar{\rho}(g)` is a scalar matrix. -/
 def IsSchur (ρbar : G →* GL n k) : Prop :=
   ∀ M : Matrix n n k, (∀ g, Commute M (ρbar g : Matrix n n k)) → M ∈ Set.range (scalar n)
 
-/-- Unfolding `MonoidHom.IsSchur`. -/
+/-- Unfolding {name}`MonoidHom.IsSchur`. -/
 theorem isSchur_iff {ρbar : G →* GL n k} :
     ρbar.IsSchur ↔
       ∀ M : Matrix n n k, (∀ g, Commute M (ρbar g : Matrix n n k)) → M ∈ Set.range (scalar n) :=
@@ -119,11 +126,11 @@ namespace IsSchur
 
 variable {ρbar : G →* GL n k} {A : Type u} [CommRing A]
 
-/-- Let `π : A →+* k` be a ring map whose induced map on units is surjective, for instance the
-residue map of a local ring (`IsLocalRing.surjective_units_map_of_local_ringHom`). If two
-homomorphisms `ρ ρ' : G →* GL n A` both reduce to a Schur representation `ρbar` along `π` and are
-conjugate by some `a : GL n A`, then they are conjugate by an element of the kernel of the
-reduction `GL n A →* GL n k`. -/
+/-- Let {lean}`π : A →+* k` be a ring map whose induced map on units is surjective, for instance the
+residue map of a local ring ({name}`IsLocalRing.surjective_units_map_of_local_ringHom`). If two
+homomorphisms {lean}`ρ : G →* GL n A` and {lean}`ρ' : G →* GL n A` both reduce to a Schur
+representation {lean}`ρbar` along {lean}`π` and are conjugate by some {lean}`a : GL n A`, then they
+are conjugate by an element of the kernel of the reduction {lean}`GL n A →* GL n k`. -/
 theorem exists_mem_ker_map_conj_eq (hρbar : ρbar.IsSchur) (π : A →+* k)
     (hπ : Function.Surjective (Units.map (π : A →* k))) {ρ ρ' : G →* GL n A}
     (hρ : ∀ g, GeneralLinearGroup.map π (ρ g) = ρbar g)
@@ -160,8 +167,8 @@ variable {Λ : Type u} [CommRing Λ] {k : Type v} [Field k] [Algebra Λ k]
 
 namespace Lift
 
-/-- Two lifts of a Schur residual representation to an object of `C_Λ` that are conjugate by an
-invertible matrix are conjugate by an element of the strict kernel. -/
+/-- Two lifts of a Schur residual representation to an object of $`C_{\Lambda}` that are conjugate
+by an invertible matrix are conjugate by an element of the strict kernel. -/
 theorem exists_smul_eq_of_isSchur (hρbar : ρbar.IsSchur) {ρ ρ' : Lift ρbar A}
     {a : GL n A.obj.left} (ha : ∀ g, a * ρ g * a⁻¹ = ρ' g) :
     ∃ b : A.strictKernel n, b • ρ = ρ' := by
@@ -177,8 +184,8 @@ end Lift
 
 namespace StrictClass
 
-/-- Two lifts of a Schur residual representation to an object of `C_Λ` have the same strict class
-exactly when they are conjugate by some invertible matrix, not necessarily one reducing to the
+/-- Two lifts of a Schur residual representation to an object of $`C_{\Lambda}` have the same strict
+class exactly when they are conjugate by some invertible matrix, not necessarily one reducing to the
 identity. -/
 theorem mk_eq_mk_iff_of_isSchur (hρbar : ρbar.IsSchur) {ρ ρ' : Lift ρbar A} :
     mk ρ = mk ρ' ↔ ∃ a : GL n A.obj.left, ∀ g, a * ρ g * a⁻¹ = ρ' g := by

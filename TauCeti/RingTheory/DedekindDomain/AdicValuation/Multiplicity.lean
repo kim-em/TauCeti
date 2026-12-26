@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 
+set_option doc.verso true
+
 /-!
 # Multiplicities of ideals in a completed integer ring
 
@@ -27,8 +29,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- The coefficient at `v` of a nonzero ideal equals the coefficient at the maximal ideal after
-extension to the integer ring of the `v`-adic completion. -/
+/-- The coefficient at {lean}`v` of a nonzero ideal equals the coefficient at the maximal ideal
+after extension to the integer ring of the {lean}`v`-adic completion. -/
 @[simp]
 theorem multiplicity_map_adicCompletionIntegers (v : HeightOneSpectrum R)
     (I : Ideal R) (_hI : I ≠ ⊥) :

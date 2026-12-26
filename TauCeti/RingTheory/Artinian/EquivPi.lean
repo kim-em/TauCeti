@@ -51,8 +51,9 @@ for each maximal ideal $`m'` of $`Q'`, a homomorphism from a residue field of $`
 maximal.
 
 Conversely, a maximal ideal $`p` of a ring $`R` extends along a ring homomorphism
-$`f \colon R \to Q` to a maximal ideal of a reduced Artinian ring $`Q`, unless the extension is the unit ideal, provided distinct primes of $`Q`
-contract to distinct primes of $`R` ({forward}`IsArtinianRing.isMaximal_map_of_injective_comap`).
+$`f \colon R \to Q` to a maximal ideal of a reduced Artinian ring $`Q`, unless the
+extension is the unit ideal, provided distinct primes of $`Q` contract to distinct primes of $`R`
+({forward}`IsArtinianRing.isMaximal_map_of_injective_comap`).
 Then $`Q / p Q` is a single residue field of $`Q`. The extension is never the unit ideal when $`Q`
 is a faithfully flat $`R`-algebra, for instance free and nontrivial
 ({forward}`IsArtinianRing.isMaximal_map_of_faithfullyFlat`): then the residue field $`R / p` has

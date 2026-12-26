@@ -8,48 +8,64 @@ module
 public import TauCeti.RingTheory.CyclicCohomology.Periodicity.Basic
 public import TauCeti.RingTheory.CyclicCohomology.Periodicity.Cochain
 import TauCeti.Algebra.Algebra.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of Connes' periodicity operator with the bicomplex shift
 
-Connes' periodicity operator `S : HCⁿ(A; M) → HCⁿ⁺²(A; M)` sends the class of a cyclic cocycle `φ`
-to `[S₀ φ]`, whereas the periodicity map `TauCeti.cyclicTotalHomologyPeriodicity` of the cyclic
-bicomplex shifts every component of a total cocycle two columns to the right.
+Connes' periodicity operator $`S : HC^n(A; M) \to HC^{n+2}(A; M)` sends the class of a cyclic
+cocycle $`\varphi` to $`[S_0 \varphi]`, whereas the periodicity map
+{name}`TauCeti.cyclicTotalHomologyPeriodicity` of the cyclic bicomplex shifts every component of a
+total cocycle two columns to the right.
 
-For a cyclic `n`-cocycle `φ` over any commutative ring `R`, consider the total cochain of degree
-`n + 1` with component `H' (b' φ)` in row `n + 1` (column zero) and `(n + 2) • φ` in row `n`
-(column one), where `H' = TauCeti.cyclicRowHomotopySum` satisfies `(1 - λ) H' = (n + 2) - N`. Its
+For a cyclic $`n`-cocycle $`\varphi` over any commutative ring $`R`, consider the total cochain of
+degree $`n + 1` with component $`H' (b' \varphi)` in row $`n + 1` (column zero) and
+$`(n + 2) \cdot \varphi` in row $`n` (column one), where
+{forward_lean}`H' = TauCeti.cyclicRowHomotopySum` satisfies $`(1 - \lambda) H' = (n + 2) - N`. Its
 total differential has:
 
-* `b (H' (b' φ)) = S₀ φ` in row `n + 2` (column zero), by
-  `TauCeti.hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_of_mem_cyclicCocycles`;
-* `-(n + 2) • b' φ + (1 - λ) (H' (b' φ)) = -N (b' φ) = -b (N φ) = 0` in row `n + 1` (column one);
-* `N ((n + 2) • φ) = ((n + 1) * (n + 2)) • φ` in row `n` (column two).
+* $`b (H' (b' \varphi)) = S_0 \varphi` in row $`n + 2` (column zero), by
+  {name}`TauCeti.hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_of_mem_cyclicCocycles`;
+* $`-(n + 2) \cdot b' \varphi + (1 - \lambda) (H' (b' \varphi)) = -N (b' \varphi) = -b (N \varphi) = 0`
+  in row $`n + 1` (column one);
+* $`N((n + 2) \cdot \varphi) = ((n + 1) \cdot (n + 2)) \cdot \varphi` in row $`n` (column two).
 
-Thus `S₀ φ` in column zero and `-((n + 1) * (n + 2)) • φ` in column two represent the same class in
-`Hⁿ⁺²(Tot)`. Over a `ℚ`-algebra, where the inclusion of cyclic cochains into column zero is a
-quasi-isomorphism (`TauCeti.quasiIso_cyclicCochainComplexToTotal`), Connes' operator `S` on cyclic
-cohomology therefore corresponds under this quasi-isomorphism to `-((n + 1) * (n + 2))` times the
-bicomplex periodicity map. Because `-(n + 1) * (n + 2)` is a unit in `R`, this transfers the
-exactness of `Hᵐ(Tot) → Hᵐ⁺²(Tot) → HHᵐ⁺²` (`Periodicity.Basic`) to Connes' operator `S` and `I` on
-cyclic cohomology.
+Thus $`S_0 \varphi` in column zero and $`-((n + 1) \cdot (n + 2)) \cdot \varphi` in column two
+represent the same class in $`H^{n+2}(\operatorname{Tot})`. Over a $`\mathbb{Q}`-algebra, where the
+inclusion of cyclic cochains into column zero is a quasi-isomorphism
+({name}`TauCeti.quasiIso_cyclicCochainComplexToTotal`), Connes' operator $`S` on cyclic cohomology
+therefore corresponds under this quasi-isomorphism to $`-((n + 1) \cdot (n + 2))` times the
+bicomplex periodicity map. Because $`-(n + 1) \cdot (n + 2)` is a unit in $`R`, this transfers the
+exactness of $`H^m(\operatorname{Tot}) \to H^{m+2}(\operatorname{Tot}) \to HH^{m+2}`
+({module}`TauCeti.RingTheory.CyclicCohomology.Periodicity.Basic`) to Connes' operator $`S` and $`I`
+on cyclic cohomology.
 
 ## Main results
 
-* `TauCeti.exists_cyclicTotalDifferential_eq_cyclicCocyclesPeriodicity_add`: the explicit total
-  coboundary relating `S₀ φ` in column zero to `((n + 1) * (n + 2)) • φ` in column two.
-* `TauCeti.cyclicTotalHomologyMk_cyclicCocyclesPeriodicity`: in `Hⁿ⁺²(Tot)`, `[S₀ φ] =
-  -((n + 1) * (n + 2)) • S_Tot [φ]` over every commutative ring.
-* `TauCeti.cyclicCohomology.periodicity_comp_homologyMap_cyclicCochainComplexToTotal`: compatibility
-  of `cyclicCohomology.periodicity` with `cyclicTotalHomologyPeriodicity` over a `ℚ`-algebra.
-* `TauCeti.cyclicCohomology.periodicity_comp_toHochschild`: `I ∘ S = 0` on cyclic cohomology.
-* `TauCeti.cyclicCohomology.exact_periodicity_toHochschild`: exactness of
-  `HCᵐ(A; M) →S HCᵐ⁺²(A; M) →I HHᵐ⁺²(A, Hom_R(A, M))` for a unital algebra over a `ℚ`-algebra.
+* {forward}`TauCeti.exists_cyclicTotalDifferential_eq_cyclicCocyclesPeriodicity_add`: the explicit
+  total coboundary relating $`S_0 \varphi` in column zero to
+  $`((n + 1) \cdot (n + 2)) \cdot \varphi` in column two.
+* {forward}`TauCeti.cyclicTotalHomologyMk_cyclicCocyclesPeriodicity`: in
+  $`H^{n+2}(\operatorname{Tot})`,
+  $`[S_0 \varphi] = -((n + 1) (n + 2)) \cdot S_{\operatorname{Tot}} [\varphi]` over every
+  commutative ring.
+* {forward}`TauCeti.cyclicCohomology.periodicity_comp_homologyMap_cyclicCochainComplexToTotal`:
+  compatibility of
+  {name (full := TauCeti.cyclicCohomology.periodicity)}`cyclicCohomology.periodicity` with
+  {forward_lean (ns := TauCeti.cyclicCohomology)}`cyclicTotalHomologyPeriodicity` over a
+  $`\mathbb{Q}`-algebra.
+* {forward}`TauCeti.cyclicCohomology.periodicity_comp_toHochschild`: $`I \circ S = 0` on cyclic
+  cohomology.
+* {forward}`TauCeti.cyclicCohomology.exact_periodicity_toHochschild`: exactness of
+  $`HC^m(A; M) \xrightarrow{S} HC^{m+2}(A; M) \xrightarrow{I} HH^{m+2}(A, \operatorname{Hom}_R(A, M))`
+  for a unital algebra over a $`\mathbb{Q}`-algebra.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §2.2, Theorem 2.2.7.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §2.2, Theorem 2.2.7.
 -/
 
 public section
@@ -62,15 +78,16 @@ namespace TauCeti
 
 universe u
 
-/-! ### Total coboundary comparing `S₀` with the bicomplex shift -/
+/-! ### Total coboundary comparing $`S_0` with the bicomplex shift -/
 
 section TotalHomotopy
 
 variable {R : Type*} {A : Type u} {M : Type*} [CommRing R] [NonUnitalSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M] {n : ℕ}
 
-/-- The total `(n + 1)`-cochain `H' (b' φ) + (n + 2) • φ` in columns zero and one whose total
-differential relates `S₀ φ` in column zero to `((n + 1) * (n + 2)) • φ` in column two. -/
+/-- The total $`(n + 1)`-cochain $`H' (b' \varphi) + (n + 2) \cdot \varphi` in columns zero and one
+whose total differential relates $`S_0 \varphi` in column zero to
+$`((n + 1) \cdot (n + 2)) \cdot \varphi` in column two. -/
 private def cyclicTotalPeriodicityHomotopy (φ : cyclicCocycles R A M n) :
     cyclicTotalCochains R A M (n + 1) :=
   ⟨Pi.single (n + 1) (cyclicRowHomotopySum R A M (n + 1) (barCoboundary R A M n φ.val.val)) +
@@ -78,9 +95,9 @@ private def cyclicTotalPeriodicityHomotopy (φ : cyclicCocycles R A M n) :
     add_mem (single_mem_cyclicTotalCochains le_rfl _)
       (single_mem_cyclicTotalCochains (Nat.le_succ n) _)⟩
 
-/-- **Cochain comparison between `S₀` and the bicomplex shift.** For every cyclic `n`-cocycle `φ`,
-the sum of `S₀ φ` in column zero and `((n + 1) * (n + 2)) • φ` in column two is a total
-coboundary. -/
+/-- *Cochain comparison between $`S_0` and the bicomplex shift.* For every cyclic {lean}`n`-cocycle
+{lean}`φ`, the sum of $`S_0 \varphi` in column zero and $`((n + 1) \cdot (n + 2)) \cdot \varphi` in
+column two is a total coboundary. -/
 theorem exists_cyclicTotalDifferential_eq_cyclicCocyclesPeriodicity_add
     (φ : cyclicCocycles R A M n) :
     ∃ z : cyclicTotalCochains R A M (n + 1),
@@ -146,9 +163,9 @@ theorem exists_cyclicTotalDifferential_eq_cyclicCocyclesPeriodicity_add
   · rw [Pi.single_eq_of_ne hq.ne', Pi.single_eq_of_ne (by omega), smul_zero, add_zero]
     exact coe_cyclicTotalCochains_apply_of_lt _ hq
 
-/-- In the cohomology of the total cyclic bicomplex over any commutative ring `R`, the class of
-`S₀ φ` in column zero equals `-((n + 1) * (n + 2))` times the bicomplex periodicity map applied to
-the class of `φ`. -/
+/-- In the cohomology of the total cyclic bicomplex over any commutative ring {lean}`R`, the class
+of $`S_0 \varphi` in column zero equals $`-((n + 1) \cdot (n + 2))` times the bicomplex periodicity
+map applied to the class of {lean}`φ`. -/
 theorem cyclicTotalHomologyMk_cyclicCocyclesPeriodicity (φ : cyclicCocycles R A M n) :
     cyclicTotalHomologyMk R A M (n + 2)
         ⟨_, cyclicCochainsToTotal_mem_ker (cyclicCocyclesPeriodicity R A M n φ)⟩ =
@@ -161,7 +178,8 @@ theorem cyclicTotalHomologyMk_cyclicCocyclesPeriodicity (φ : cyclicCocycles R A
 
 end TotalHomotopy
 
-/-! ### Comparison on cyclic cohomology and exactness of `HC^m →S HC^{m+2} →I HH^{m+2}` -/
+/-! ### Comparison on cyclic cohomology and exactness of
+$`HC^m \xrightarrow{S} HC^{m+2} \xrightarrow{I} HH^{m+2}` -/
 
 section CyclicCohomology
 
@@ -169,8 +187,9 @@ variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [Ring A] [Algebra R A
   [AddCommGroup M] [Module R M]
 
 variable {R A M} in
-/-- Including cyclic cochains into the total complex sends `[S₀ φ]` to `-((n + 1) * (n + 2))` times
-the bicomplex periodicity map on `[φ]`, over any commutative ring `R`. -/
+/-- Including cyclic cochains into the total complex sends $`[S_0 \varphi]` to
+$`-((n + 1) \cdot (n + 2))` times the bicomplex periodicity map on $`[\varphi]`, over any
+commutative ring {lean}`R`. -/
 theorem homologyMap_cyclicCochainComplexToTotal_mk_cyclicCocyclesPeriodicity {n : ℕ}
     (φ : cyclicCocycles R A M n) :
     HomologicalComplex.homologyMap (cyclicCochainComplexToTotal R A M) (n + 2)
@@ -188,9 +207,9 @@ section Rational
 
 variable [Algebra ℚ R]
 
-/-- Under the quasi-isomorphism `cyclicCochainComplexToTotal`, Connes' periodicity map on cyclic
-cohomology corresponds to `-((n + 1) * (n + 2))` times the periodicity map of the total cyclic
-bicomplex. -/
+/-- Under the quasi-isomorphism {name}`cyclicCochainComplexToTotal`, Connes' periodicity map on
+cyclic cohomology corresponds to $`-((n + 1) \cdot (n + 2))` times the periodicity map of the total
+cyclic bicomplex. -/
 @[reassoc, elementwise]
 theorem periodicity_comp_homologyMap_cyclicCochainComplexToTotal (n : ℕ) :
     periodicity R A M n ≫
@@ -203,7 +222,9 @@ theorem periodicity_comp_homologyMap_cyclicCochainComplexToTotal (n : ℕ) :
     LinearMap.smul_apply, periodicity_mk]
   exact homologyMap_cyclicCochainComplexToTotal_mk_cyclicCocyclesPeriodicity φ
 
-/-- The composite `I ∘ S : HCⁿ(A; M) → HCⁿ⁺²(A; M) → HHⁿ⁺²(A, Hom_R(A, M))` vanishes. -/
+/-- The composite
+$`I \circ S : HC^n(A; M) \to HC^{n+2}(A; M) \to HH^{n+2}(A, \operatorname{Hom}_R(A, M))` vanishes.
+-/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem periodicity_comp_toHochschild (n : ℕ) :
     periodicity R A M n ≫ toHochschild R A M (n + 2) = 0 := by
@@ -213,9 +234,10 @@ theorem periodicity_comp_toHochschild (n : ℕ) :
     cyclicTotalHomologyPeriodicity_comp_homologyMap_cyclicTotalComplexToHochschild,
     Limits.comp_zero, smul_zero]
 
-/-- **Exactness of `HCᵐ →S HCᵐ⁺² →I HHᵐ⁺²`.** For a unital algebra over a ring containing `ℚ`, a
-cyclic cohomology class in degree `m + 2` lies in the image of Connes' periodicity map `S` if and
-only if its image under `I : HCᵐ⁺² → HHᵐ⁺²` vanishes. -/
+/-- *Exactness of $`HC^m \xrightarrow{S} HC^{m+2} \xrightarrow{I} HH^{m+2}`.* For a unital algebra
+over a ring containing $`\mathbb{Q}`, a cyclic cohomology class in degree $`m + 2` lies in the image
+of Connes' periodicity map $`S` if and only if its image under $`I : HC^{m+2} \to HH^{m+2}`
+vanishes. -/
 theorem exact_periodicity_toHochschild (m : ℕ) :
     Function.Exact (periodicity R A M m) (toHochschild R A M (m + 2)) := by
   have hbij₀ := bijective_homologyMap_cyclicCochainComplexToTotal R A M m

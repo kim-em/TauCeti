@@ -10,6 +10,8 @@ import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import TauCeti.LinearAlgebra.Matrix.PrimitiveFrame
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
 
+set_option doc.verso true
+
 /-!
 # Integral left inverses for saturated adelic frames
 

@@ -12,45 +12,50 @@ public import TauCeti.RingTheory.DennisStein.Relative
 import Mathlib.Tactic.LinearCombination
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lift-change sequence of Dennis–Stein groups
 
-Let `g : B →+* B'` be a surjective homomorphism of commutative rings whose kernel `L` lies in the
-Jacobson radical of `B`. This file proves that the sequence of Dennis–Stein groups
+Let $`g : B \to B'` be a surjective homomorphism of commutative rings whose kernel $`L` lies in the
+Jacobson radical of $`B`. This file proves that the sequence of Dennis–Stein groups
 
-`D(B, L) → D(B) → D(B') → 0`
+$`D(B, L) \to D(B) \to D(B') \to 0`
 
 is exact, where the first map is the generator map
-`TauCeti.RelativeDennisSteinGroup.toDennisSteinGroup` and the second is
-`TauCeti.DennisSteinGroup.map g`. Equivalently, `D(B')` is the quotient of `D(B)` by the image of
-the relative group.
+{name}`TauCeti.RelativeDennisSteinGroup.toDennisSteinGroup` and the second is
+{name}`TauCeti.DennisSteinGroup.map` applied to $`g`. Equivalently, $`D(B')` is the quotient of
+$`D(B)` by the image of the relative group.
 
-The argument is a direct one from the relations D1–D3 and does not use any comparison with `K₂`.
+The argument is a direct one from the relations D1–D3 and does not use any comparison with $`K_2`.
 
-* Every admissible pair of `B'` lifts to an admissible pair of `B`, since an element of `B` that is
-  a unit modulo `L ⊆ Jac(B)` is a unit. This gives surjectivity.
+* Every admissible pair of $`B'` lifts to an admissible pair of $`B`, since an element of $`B` that
+  is a unit modulo $`L \subseteq \operatorname{Jac}(B)` is a unit. This gives surjectivity.
 * Two lifts of the same pair have symbols differing by the image of relative symbols. Changing the
-  second entry of an admissible pair `(x, y)` by `l ∈ L` is the D2 relation
-  `⟨x, y⟩ + ⟨x, l * (1 - x * y)⁻¹⟩ = ⟨x, y + l⟩`, whose middle term is a relative symbol; the first
-  entry is changed in the same way after D1.
-* Hence choosing lifts defines a map `D(B') → D(B) / im D(B, L)`, which respects D1–D3 because the
-  lifted relations are again instances of D1–D3. It is inverse to the map induced by `g`, which
+  second entry of an admissible pair $`(x, y)` by $`l \in L` is the D2 relation
+  $`\langle x, y\rangle + \langle x, l \cdot (1 - x \cdot y)^{-1}\rangle = \langle x, y + l\rangle`,
+  whose middle term is a relative symbol; the first entry is changed in the same way after D1.
+* Hence choosing lifts defines a map $`D(B') \to D(B) / im D(B, L)`, which respects D1–D3 because
+  the lifted relations are again instances of D1–D3. It is inverse to the map induced by $`g`, which
   proves exactness in the middle.
 
 ## Main results
 
-* `TauCeti.DennisSteinGroup.map_surjective_of_ker_le_jacobson`: `D(B) → D(B')` is surjective.
-* `TauCeti.DennisSteinGroup.exact_toDennisSteinGroup_map`: the sequence
-  `D(B, L) → D(B) → D(B')` is exact.
-* `TauCeti.DennisSteinGroup.quotientRangeEquiv`: `D(B) / im D(B, L) ≃+ D(B')`.
+* {forward}`TauCeti.DennisSteinGroup.map_surjective_of_ker_le_jacobson`: $`D(B) \to D(B')` is
+  surjective.
+* {forward}`TauCeti.DennisSteinGroup.exact_toDennisSteinGroup_map`: the sequence
+  $`D(B, L) \to D(B) \to D(B')` is exact.
+* {forward}`TauCeti.DennisSteinGroup.quotientRangeEquiv`:
+  $`D(B) / \operatorname{im} D(B, L) \simeq_{+} D(B')` (an additive isomorphism).
 
 ## References
 
-* R. K. Dennis, M. R. Stein, *K₂ of radical ideals and semi-local rings*, in *Algebraic K-theory
+* R. K. Dennis, M. R. Stein, _K₂ of radical ideals and semi-local rings_, in *Algebraic K-theory
   II*, Lecture Notes in Math. 342 (1973), Proposition 1.1 (the relations D1–D3).
-* W. van der Kallen, H. Maazen, J. Stienstra, *A presentation for some K₂(n, R)*, Bull. Amer.
-  Math. Soc. 81 (1975), 934–936, where this sequence reduces the local presentation of `K₂` to
+* W. van der Kallen, H. Maazen, J. Stienstra, _A presentation for some K₂(n, R)_, Bull. Amer.
+  Math. Soc. 81 (1975), 934–936, where this sequence reduces the local presentation of $`K_2` to
   split radical pairs and to discrete valuation rings.
 -/
 
@@ -62,7 +67,7 @@ namespace DennisSteinGroup
 
 variable {B B' : Type*} [CommRing B] [CommRing B'] {g : B →+* B'}
 
-/-- An element of `B` whose image under a surjection with kernel in the Jacobson radical is a
+/-- An element of {lean}`B` whose image under a surjection with kernel in the Jacobson radical is a
 unit is itself a unit. -/
 private theorem isUnit_of_isUnit_map (hg : Function.Surjective g)
     (hL : RingHom.ker g ≤ Ring.jacobson B) {x : B} (hx : IsUnit (g x)) : IsUnit x :=
@@ -109,7 +114,7 @@ private theorem symbol_sub_symbol_mem_range {x y x₁ y₁ : B} (hx : g x = g x�
   have := sub_mem h₁ h₂
   rwa [sub_sub_sub_cancel_right] at this
 
-/-- The symbol of chosen lifts, in the quotient of `D(B)` by the image of the relative group. -/
+/-- The symbol of chosen lifts, in the quotient of $`D(B)` by the image of the relative group. -/
 private noncomputable def liftSymbol (x y : B') :
     DennisSteinGroup B ⧸ (RelativeDennisSteinGroup.toDennisSteinGroup hL).range :=
   QuotientAddGroup.mk (symbol (Function.surjInv hg x) (Function.surjInv hg y))
@@ -120,8 +125,8 @@ private theorem liftSymbol_map (x y : B) :
   exact symbol_sub_symbol_mem_range hg hL (Function.surjInv_eq hg _).symm
     (Function.surjInv_eq hg _).symm
 
-/-- The inverse of the map `D(B) / im D(B, L) → D(B')` induced by `g`, sending `⟨x, y⟩` to the
-class of the symbol of any lift. -/
+/-- The inverse of the map $`D(B) / im D(B, L) \to D(B')` induced by {lean}`g`, sending
+$`\langle x, y\rangle` to the class of the symbol of any lift. -/
 private noncomputable def liftHom :
     DennisSteinGroup B' →+
       DennisSteinGroup B ⧸ (RelativeDennisSteinGroup.toDennisSteinGroup hL).range :=
@@ -153,8 +158,9 @@ private theorem liftHom_comp_map :
   have h' : IsUnit (1 - g x * g y) := by simpa using h.map g
   simp [liftHom, h, h', liftSymbol_map]
 
-/-- **Lifting Dennis–Stein symbols**: for a surjection `g : B →+* B'` of commutative rings whose
-kernel lies in the Jacobson radical of `B`, the induced map `D(B) →+ D(B')` is surjective. -/
+/-- *Lifting Dennis–Stein symbols*: for a surjection {lean}`g : B →+* B'` of commutative rings whose
+kernel lies in the Jacobson radical of {lean}`B`, the induced map {lean}`map g` from $`D(B)` to
+$`D(B')` is surjective. -/
 theorem map_surjective_of_ker_le_jacobson : Function.Surjective (map g) := by
   intro x
   induction x using induction_on with
@@ -172,9 +178,10 @@ theorem map_surjective_of_ker_le_jacobson : Function.Surjective (map g) := by
     obtain ⟨a, rfl⟩ := hx
     exact ⟨-a, map_neg _ a⟩
 
-/-- **The lift-change sequence** `D(B, L) → D(B) → D(B') → 0` is exact in the middle: for a
-surjection `g : B →+* B'` of commutative rings with kernel `L` in the Jacobson radical of `B`, the
-kernel of `D(B) →+ D(B')` is the image of the relative group `D(B, L)`. -/
+/-- *The lift-change sequence* $`D(B, L) \to D(B) \to D(B') \to 0` is exact in the middle: for a
+surjection {lean}`g : B →+* B'` of commutative rings with kernel $`L` in the Jacobson radical of
+{lean}`B`, the kernel of {lean}`map g` from $`D(B)` to $`D(B')` is the image of the relative group
+$`D(B, L)`. -/
 theorem exact_toDennisSteinGroup_map :
     Function.Exact (RelativeDennisSteinGroup.toDennisSteinGroup hL) (map g) := by
   refine Function.Exact.of_comp_of_mem_range ?_ fun x hx => ?_
@@ -190,9 +197,9 @@ theorem exact_toDennisSteinGroup_map :
       QuotientAddGroup.eq_zero_iff] at this
     exact this
 
-/-- **`D(B')` as a quotient of `D(B)`**: for a surjection `g : B →+* B'` of commutative rings with
-kernel `L` in the Jacobson radical of `B`, the map induced by `g` identifies the quotient of
-`D(B)` by the image of the relative group `D(B, L)` with `D(B')`. -/
+/-- *$`D(B')` as a quotient of $`D(B)`*: for a surjection {lean}`g : B →+* B'` of commutative rings
+with kernel $`L` in the Jacobson radical of {lean}`B`, the map induced by {lean}`g` identifies the
+quotient of $`D(B)` by the image of the relative group $`D(B, L)` with $`D(B')`. -/
 noncomputable def quotientRangeEquiv :
     DennisSteinGroup B ⧸ (RelativeDennisSteinGroup.toDennisSteinGroup hL).range ≃+
       DennisSteinGroup B' :=
@@ -200,7 +207,8 @@ noncomputable def quotientRangeEquiv :
       (exact_toDennisSteinGroup_map hg hL).addMonoidHom_ker_eq.symm).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective _ (map_surjective_of_ker_le_jacobson hg hL))
 
-/-- `TauCeti.DennisSteinGroup.quotientRangeEquiv` sends the class of `x` to its image under `g`. -/
+/-- {name}`TauCeti.DennisSteinGroup.quotientRangeEquiv` sends the class of {lean}`x` to its image
+under {lean}`g`. -/
 @[simp]
 theorem quotientRangeEquiv_mk (x : DennisSteinGroup B) :
     quotientRangeEquiv hg hL (QuotientAddGroup.mk x) = map g x := by

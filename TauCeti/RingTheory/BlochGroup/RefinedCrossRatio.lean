@@ -10,54 +10,65 @@ public import TauCeti.LinearAlgebra.Projectivization.CrossRatio
 public import TauCeti.RingTheory.BlochGroup.RefinedPreBloch
 import TauCeti.LinearAlgebra.Matrix.Determinant.FinTwo
 import TauCeti.LinearAlgebra.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The refined cross-ratio of four points of the projective line
 
-Let `F` be a field and `RP(F)` its refined pre-Bloch module (`TauCeti.refinedPreBloch`), a module
-over `ℤ[Fˣ/(Fˣ)²]`, in which `⟨u⟩` is the square class of `u`. Write the points of the projective
-line `ℙ F (Fin 2 → F)` in column coordinates, as `Projectivization.crossRatio` does: `x = [1 : x]`
-for `x : F`, `0 = [1 : 0]` and `∞ = [0 : 1]`, and write `[u, v] = u₀ v₁ - u₁ v₀` for the bracket of
-two columns. Hutchinson's *refined cross-ratio* of four distinct points `a, b, c, d` is computed by
-choosing `g ∈ SL₂(F)` carrying `a` to `0` and `b` to `∞`: if `g` carries `c` and `d` to `[1 : r]`
-and `[1 : s]`, the refined cross-ratio is `⟨r⟩[s/r] ∈ RP(F)`. Another choice of `g` multiplies `r`
-and `s` by the same square, so the value does not depend on the choice.
+Let $`F` be a field and $`\operatorname{RP}(F)` its refined pre-Bloch module
+({name}`TauCeti.refinedPreBloch`), a module over $`\mathbb{Z}[F^x/(F^x)^2]`, in which
+$`\langle u\rangle` is the square class of $`u`. Write the points of the projective line
+$`\mathbb{P}_F(\operatorname{Fin} 2 \to F)` in column coordinates, as
+{name}`Projectivization.crossRatio` does: $`x = [1 : x]` for $`x : F`, $`0 = [1 : 0]` and
+$`\infty = [0 : 1]`, and write $`[u, v] = u_0 v_1 - u_1 v_0` for the bracket of two columns.
+Hutchinson's _refined cross-ratio_ of four distinct points $`a, b, c, d` is computed by choosing
+$`g \in \operatorname{SL}_2(F)` carrying $`a` to $`0` and $`b` to $`\infty`: if $`g` carries $`c`
+and $`d` to $`[1 : r]` and $`[1 : s]`, the refined cross-ratio is
+$`\langle r\rangle[s/r] \in \operatorname{RP}(F)`. Another choice of $`g` multiplies $`r` and $`s`
+by the same square, so the value does not depend on the choice.
 
-This file defines it on representatives (`TauCeti.refinedCrossRatio`) as
+This file defines it on representatives ({forward}`TauCeti.refinedCrossRatio`) as
 
-  `⟨-[a, b] [a, c] [b, c]⟩ [[d, a] [c, b] / ([d, b] [c, a])]`.
+  $`\langle-[a, b] [a, c] [b, c]\rangle [[d, a] [c, b] / ([d, b] [c, a])]`.
 
-Rescaling a representative multiplies the coefficient by a square and leaves the argument
-unchanged (`TauCeti.refinedCrossRatio_mk`). When `a ≠ b` and `c ≠ d` the argument is the
-cross-ratio `Projectivization.crossRatio a b c d` (`Projectivization.crossRatio_mk`), and for `g` of
-determinant one carrying `a, b, c, d` to `0, ∞, [1 : r], [1 : s]` the value is `⟨r⟩[s/r]`
-(`TauCeti.refinedCrossRatio_eq_of_smul_eq`), so this is Hutchinson's refined cross-ratio.
+Rescaling a representative multiplies the coefficient by a square and leaves the argument unchanged
+({forward}`TauCeti.refinedCrossRatio_mk`). When $`a \ne b` and $`c \ne d` the argument is the
+cross-ratio {name}`Projectivization.crossRatio` of $`a, b, c, d`
+({name}`Projectivization.crossRatio_mk`), and for $`g` of determinant one carrying $`a, b, c, d` to
+$`0, \infty, [1 : r], [1 : s]` the value is $`\langle r\rangle[s/r]`
+({forward}`TauCeti.refinedCrossRatio_eq_of_smul_eq`), so this is Hutchinson's refined cross-ratio.
 
 ## Main definitions
 
-* `TauCeti.refinedCrossRatio a b c d`: the refined cross-ratio of four points of the projective
-  line.
+* {forward}`TauCeti.refinedCrossRatio` of $`a, b, c, d`: the refined cross-ratio of four points of
+  the projective line.
 
 ## Main results
 
-* `TauCeti.refinedCrossRatio_mk`: the bracket formula on arbitrary nonzero representatives.
-* `TauCeti.refinedCrossRatio_zero_infty` and `TauCeti.refinedCrossRatio_zero_infty_one`: the
-  normalization: `(0, ∞, x, y)` has refined cross-ratio `⟨x⟩[y/x]` and `(0, ∞, 1, x)` has `[x]`.
-* `TauCeti.refinedCrossRatio_smul`: an invertible matrix `g` multiplies the refined cross-ratio by
-  the square class of `det g`. `TauCeti.refinedCrossRatio_smul_of_det_eq_one` is the invariance
-  under `SL₂(F)`, and `TauCeti.refinedCrossRatio_eq_of_smul_eq` the computation through a matrix of
-  determinant one.
-* `TauCeti.refinedPreBloch.forget_refinedCrossRatio`: forgetting the square-class coefficients
-  sends the refined cross-ratio of any four points to the pre-Bloch symbol of their cross-ratio.
-* `TauCeti.refinedCrossRatio_fiveTerm`: for five distinct points, the alternating sum of the refined
-  cross-ratios of the five faces vanishes. On the configuration `(0, ∞, 1, x, y)` this sum is the
-  defining relation of `RP(F)` at `(x, y)` (`TauCeti.refinedCrossRatio_faces_zero_infty_one`).
-* `TauCeti.refinedCrossRatio_mapProjective`: a homomorphism of fields carries refined cross-ratios
-  to refined cross-ratios.
+* {forward}`TauCeti.refinedCrossRatio_mk`: the bracket formula on arbitrary nonzero representatives.
+* {forward}`TauCeti.refinedCrossRatio_zero_infty` and
+  {forward}`TauCeti.refinedCrossRatio_zero_infty_one`: the normalization: $`(0, \infty, x, y)` has
+  refined cross-ratio $`\langle x\rangle[y/x]` and $`(0, \infty, 1, x)` has $`[x]`.
+* {forward}`TauCeti.refinedCrossRatio_smul`: an invertible matrix $`g` multiplies the refined
+  cross-ratio by the square class of $`\det g`.
+  {forward}`TauCeti.refinedCrossRatio_smul_of_det_eq_one` is the invariance under
+  $`\operatorname{SL}_2(F)`, and {forward}`TauCeti.refinedCrossRatio_eq_of_smul_eq` the computation
+  through a matrix of determinant one.
+* {forward}`TauCeti.refinedPreBloch.forget_refinedCrossRatio`: forgetting the square-class
+  coefficients sends the refined cross-ratio of any four points to the pre-Bloch symbol of their
+  cross-ratio.
+* {forward}`TauCeti.refinedCrossRatio_fiveTerm`: for five distinct points, the alternating sum of
+  the refined cross-ratios of the five faces vanishes. On the configuration $`(0, \infty, 1, x, y)`
+  this sum is the defining relation of $`\operatorname{RP}(F)` at $`(x, y)`
+  ({forward}`TauCeti.refinedCrossRatio_faces_zero_infty_one`).
+* {forward}`TauCeti.refinedCrossRatio_mapProjective`: a homomorphism of fields carries refined
+  cross-ratios to refined cross-ratios.
 
 ## References
 
-* K. Hutchinson, *A Bloch–Wigner complex for SL₂*, arXiv:1107.0264v2, Lemma 2.1, Corollary 2.2
+* K. Hutchinson, _A Bloch–Wigner complex for SL₂_, arXiv:1107.0264v2, Lemma 2.1, Corollary 2.2
   and §6.3 (the refined cross-ratio).
 -/
 
@@ -78,22 +89,24 @@ private theorem div_eq_div_of_eq_mul {a b a' b' t : F} (ht : t ≠ 0) (ha : a' =
 
 /-! ### The refined cross-ratio -/
 
-/-- The *refined cross-ratio* `⟨-[a, b] [a, c] [b, c]⟩ [[d, a] [c, b] / ([d, b] [c, a])] ∈ RP(F)` of
-four points of the projective line, computed on the representatives `Projectivization.rep`, where
-`[u, v] = u₀ v₁ - u₁ v₀`. It does not depend on the representatives
-(`TauCeti.refinedCrossRatio_mk`). For four distinct points it is Hutchinson's refined cross-ratio
-(`TauCeti.refinedCrossRatio_eq_of_smul_eq`). When `a`, `b` and `c` are not distinct its coefficient
-vanishes, and so does its value. -/
+/-- The _refined cross-ratio_
+$`\langle -[a, b][a, c][b, c]\rangle \left[\frac{[d, a][c, b]}{[d, b][c, a]}\right] \in \operatorname{RP}(F)`
+of four points of the projective line, computed on the representatives {name}`Projectivization.rep`,
+where $`[u, v] = u_0 v_1 - u_1 v_0`. It does not depend on the representatives
+({forward}`TauCeti.refinedCrossRatio_mk`). For four distinct points it is Hutchinson's refined
+cross-ratio ({forward}`TauCeti.refinedCrossRatio_eq_of_smul_eq`). When {lean}`a`, {lean}`b` and
+{lean}`c` are not distinct its coefficient vanishes, and so does its value. -/
 noncomputable def refinedCrossRatio (a b c d : ℙ F (Fin 2 → F)) : refinedPreBloch F :=
   unitSquareClass F (-((of ![a.rep, b.rep]).det * (of ![a.rep, c.rep]).det *
       (of ![b.rep, c.rep]).det)) •
     refinedPreBlochSymbol ((of ![d.rep, a.rep]).det * (of ![c.rep, b.rep]).det /
       ((of ![d.rep, b.rep]).det * (of ![c.rep, a.rep]).det))
 
-/-- **The refined cross-ratio on representatives.** For nonzero columns `v₀`, `v₁`, `v₂`, `v₃`, the
-refined cross-ratio of the points they represent is
-`⟨-[v₀, v₁] [v₀, v₂] [v₁, v₂]⟩ [[v₃, v₀] [v₂, v₁] / ([v₃, v₁] [v₂, v₀])]`: rescaling the
-representatives multiplies the coefficient by a square and leaves the argument unchanged. -/
+/-- *The refined cross-ratio on representatives.* For nonzero columns {lean}`v₀`, {lean}`v₁`,
+{lean}`v₂`, {lean}`v₃`, the refined cross-ratio of the points they represent is
+$`\langle-[v_0, v_1] [v_0, v_2] [v_1, v_2]\rangle [[v_3, v_0] [v_2, v_1] / ([v_3, v_1] [v_2, v_0])]`:
+rescaling the representatives multiplies the coefficient by a square and leaves the argument
+unchanged. -/
 theorem refinedCrossRatio_mk {v₀ v₁ v₂ v₃ : Fin 2 → F} (hv₀ : v₀ ≠ 0) (hv₁ : v₁ ≠ 0)
     (hv₂ : v₂ ≠ 0) (hv₃ : v₃ ≠ 0) :
     refinedCrossRatio (mk F v₀ hv₀) (mk F v₁ hv₁) (mk F v₂ hv₂) (mk F v₃ hv₃) =
@@ -111,17 +124,17 @@ theorem refinedCrossRatio_mk {v₀ v₁ v₂ v₃ : Fin 2 → F} (hv₀ : v₀ �
   · congr 1
     exact div_eq_div_of_eq_mul (t := (t₀ * t₁ * t₂ * t₃ : F)) (by simp) (by ring) (by ring)
 
-/-- **Normalization of the refined cross-ratio.** In column coordinates the configuration
-`(0, ∞, x, y)` has refined cross-ratio `⟨x⟩[y/x]`, where `0 = [1 : 0]`, `∞ = [0 : 1]`,
-`x = [1 : x]` and `y = [1 : y]`. -/
+/-- *Normalization of the refined cross-ratio.* In column coordinates the configuration
+$`(0, \infty, x, y)` has refined cross-ratio $`\langle x\rangle[y/x]`, where $`0 = [1 : 0]`,
+$`\infty = [0 : 1]`, $`x = [1 : x]` and $`y = [1 : y]`. -/
 theorem refinedCrossRatio_zero_infty (x y : F) :
     refinedCrossRatio (mk F ![1, 0] (by simp)) (mk F ![0, 1] (by simp)) (mk F ![1, x] (by simp))
       (mk F ![1, y] (by simp)) = unitSquareClass F x • refinedPreBlochSymbol (y / x) := by
   rw [refinedCrossRatio_mk]
   congr 2 <;> simp [det_fin_two]
 
-/-- **Normalization of the refined cross-ratio**: in column coordinates the configuration
-`(0, ∞, 1, x)` has refined cross-ratio `[x]`. -/
+/-- *Normalization of the refined cross-ratio*: in column coordinates the configuration
+$`(0, \infty, 1, x)` has refined cross-ratio $`[x]`. -/
 @[simp]
 theorem refinedCrossRatio_zero_infty_one (x : F) :
     refinedCrossRatio (mk F ![1, 0] (by simp)) (mk F ![0, 1] (by simp)) (mk F ![1, 1] (by simp))
@@ -130,9 +143,10 @@ theorem refinedCrossRatio_zero_infty_one (x : F) :
 
 /-! ### Equivariance -/
 
-/-- **Equivariance under `GL₂(F)`.** An invertible matrix `g` multiplies the refined cross-ratio by
-the square class of `det g`: it multiplies every bracket by `det g`, hence the coefficient by
-`(det g)³`, and leaves the argument unchanged. No point needs to be distinct from another. -/
+/-- *Equivariance under $`\operatorname{GL}_2(F)`.* An invertible matrix {lean}`g` multiplies the
+refined cross-ratio by the square class of $`\det g`: it multiplies every bracket by $`\det g`,
+hence the coefficient by $`(\det g)^3`, and leaves the argument unchanged. No point needs to be
+distinct from another. -/
 @[simp]
 theorem refinedCrossRatio_smul (g : GL (Fin 2) F) (a b c d : ℙ F (Fin 2 → F)) :
     refinedCrossRatio (g • a) (g • b) (g • c) (g • d) =
@@ -149,15 +163,17 @@ theorem refinedCrossRatio_smul (g : GL (Fin 2) F) (a b c d : ℙ F (Fin 2 → F)
   · congr 1
     exact div_eq_div_of_eq_mul (mul_ne_zero hg hg) (by ring) (by ring)
 
-/-- **Invariance under `SL₂(F)`.** A matrix of determinant one preserves the refined cross-ratio. -/
+/-- *Invariance under $`\operatorname{SL}_2(F)`.* A matrix of determinant one preserves the refined
+cross-ratio. -/
 theorem refinedCrossRatio_smul_of_det_eq_one {g : GL (Fin 2) F}
     (hg : (g : Matrix (Fin 2) (Fin 2) F).det = 1) (a b c d : ℙ F (Fin 2 → F)) :
     refinedCrossRatio (g • a) (g • b) (g • c) (g • d) = refinedCrossRatio a b c d := by
   rw [refinedCrossRatio_smul, hg, map_one, one_smul]
 
-/-- **Computation through `SL₂(F)`.** If a matrix of determinant one carries `a`, `b`, `c` and `d`
-to `0`, `∞`, `[1 : r]` and `[1 : s]`, the refined cross-ratio of `(a, b, c, d)` is `⟨r⟩[s/r]`. This
-is Hutchinson's definition of the refined cross-ratio. -/
+/-- *Computation through $`\operatorname{SL}_2(F)`.* If a matrix of determinant one carries
+{lean}`a`, {lean}`b`, {lean}`c` and {lean}`d` to $`0`, $`\infty`, $`[1 : r]` and $`[1 : s]`, the
+refined cross-ratio of $`(a, b, c, d)` is $`\langle r\rangle[s/r]`. This is Hutchinson's definition
+of the refined cross-ratio. -/
 theorem refinedCrossRatio_eq_of_smul_eq {g : GL (Fin 2) F}
     (hg : (g : Matrix (Fin 2) (Fin 2) F).det = 1) {a b c d : ℙ F (Fin 2 → F)} {r s : F}
     (ha : g • a = mk F ![1, 0] (by simp)) (hb : g • b = mk F ![0, 1] (by simp))
@@ -167,12 +183,12 @@ theorem refinedCrossRatio_eq_of_smul_eq {g : GL (Fin 2) F}
 
 /-! ### The augmentation -/
 
-/-- **The augmentation of the refined cross-ratio is the cross-ratio.** The forgetful map
-`RP(F) → P(F)` sends the refined cross-ratio of any four points `(a, b, c, d)` to the pre-Bloch
-symbol of their cross-ratio. When `a`, `b` and `c` are pairwise distinct and `c ≠ d`, the
-coefficient is the class of a unit, whose augmentation is `1`. Otherwise both sides vanish: the
-cross-ratio is then `0` or `1`, and either the coefficient vanishes or `c = d` and the argument is
-`0` or `1`. -/
+/-- *The augmentation of the refined cross-ratio is the cross-ratio.* The forgetful map
+$`\operatorname{RP}(F) \to \operatorname{P}(F)` sends the refined cross-ratio of any four points
+$`(a, b, c, d)` to the pre-Bloch symbol of their cross-ratio. When {lean}`a`, {lean}`b` and
+{lean}`c` are pairwise distinct and $`c \ne d`, the coefficient is the class of a unit, whose
+augmentation is $`1`. Otherwise both sides vanish: the cross-ratio is then $`0` or $`1`, and either
+the coefficient vanishes or $`c = d` and the argument is $`0` or $`1`. -/
 theorem refinedPreBloch.forget_refinedCrossRatio (a b c d : ℙ F (Fin 2 → F)) :
     refinedPreBloch.forget F (refinedCrossRatio a b c d) = preBlochSymbol (a.crossRatio b c d) := by
   by_cases h : a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ c ≠ d
@@ -210,11 +226,11 @@ theorem refinedPreBloch.forget_refinedCrossRatio (a b c d : ℙ F (Fin 2 → F))
 
 /-! ### The five-term relation -/
 
-/-- **The faces of `(0, ∞, 1, x, y)`.** For `x` and `y` nonzero, the alternating sum of the refined
-cross-ratios of the faces `(∞, 1, x, y)`, `(0, 1, x, y)`, `(0, ∞, x, y)`, `(0, ∞, 1, y)`
-and `(0, ∞, 1, x)` is the left side of the refined five-term relation at `(x, y)`
-(`TauCeti.refinedPreBlochSymbol_fiveTerm`). The square class `⟨x (1 - x)⟩` of the second face is
-`⟨x⁻¹ - 1⟩`. -/
+/-- *The faces of $`(0, \infty, 1, x, y)`.* For {lean}`x` and {lean}`y` nonzero, the alternating sum
+of the refined cross-ratios of the faces $`(\infty, 1, x, y)`, $`(0, 1, x, y)`,
+$`(0, \infty, x, y)`, $`(0, \infty, 1, y)` and $`(0, \infty, 1, x)` is the left side of the refined
+five-term relation at $`(x, y)` ({name}`TauCeti.refinedPreBlochSymbol_fiveTerm`). The square class
+$`\langle x (1 - x)\rangle` of the second face is $`\langle x^{-1} - 1\rangle`. -/
 theorem refinedCrossRatio_faces_zero_infty_one {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
     refinedCrossRatio (mk F ![0, 1] (by simp)) (mk F ![1, 1] (by simp)) (mk F ![1, x] (by simp))
           (mk F ![1, y] (by simp)) -
@@ -258,9 +274,9 @@ theorem refinedCrossRatio_faces_zero_infty_one {x y : F} (hx : x ≠ 0) (hy : y 
     refinedCrossRatio_zero_infty_one, div_eq_mul_inv, Ring.inverse_eq_inv']
   abel
 
-/-- **The refined five-term relation of configurations.** For five pairwise distinct points
-`s₀, …, s₄` of the projective line, the alternating sum over `i` of the refined cross-ratios of the
-faces obtained by deleting `sᵢ` vanishes in `RP(F)`. -/
+/-- *The refined five-term relation of configurations.* For five pairwise distinct points
+$`s_0, \ldots, s_4` of the projective line, the alternating sum over $`i` of the refined
+cross-ratios of the faces obtained by deleting $`s_i` vanishes in $`\operatorname{RP}(F)`. -/
 theorem refinedCrossRatio_fiveTerm {s : Fin 5 → ℙ F (Fin 2 → F)} (hs : Injective s) :
     refinedCrossRatio (s 1) (s 2) (s 3) (s 4) - refinedCrossRatio (s 0) (s 2) (s 3) (s 4) +
         refinedCrossRatio (s 0) (s 1) (s 3) (s 4) - refinedCrossRatio (s 0) (s 1) (s 2) (s 4) +
@@ -301,8 +317,8 @@ theorem refinedCrossRatio_fiveTerm {s : Fin 5 → ℙ F (Fin 2 → F)} (hs : Inj
 
 /-! ### Change of field -/
 
-/-- **Change of field.** A homomorphism of fields `f : F →+* K` carries the refined cross-ratio of
-four points to the refined cross-ratio of their images: it carries brackets of representatives to
+/-- *Change of field.* A homomorphism of fields {lean}`f : F →+* K` carries the refined cross-ratio
+of four points to the refined cross-ratio of their images: it carries brackets of representatives to
 brackets and square classes to square classes. -/
 theorem refinedCrossRatio_mapProjective {K : Type*} [Field K] (f : F →+* K)
     (a b c d : ℙ F (Fin 2 → F)) :

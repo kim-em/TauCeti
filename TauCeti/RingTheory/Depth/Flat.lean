@@ -12,37 +12,44 @@ public import TauCeti.RingTheory.Regular.RegularSequence
 public import TauCeti.RingTheory.Flat.Noetherian
 public import TauCeti.RingTheory.Flat.QuotSMulTop
 public import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth along flat local homomorphisms
 
-Let `R → S` be a local homomorphism of Noetherian local rings, `M` a finite `R`-module and `N` a
-finite `S`-module which is flat over `R`. Then the depth of `N ⊗[R] M` over `S` is the depth of
-`M` over `R` plus the depth over `S` of the closed fibre `N ⧸ 𝔪_R N`. For `N = S` and `M = R`,
-the depth of `S` is the depth of `R` plus the depth of `S ⧸ 𝔪_R S`.
+Let $`R \to S` be a local homomorphism of Noetherian local rings, $`M` a finite $`R`-module and $`N`
+a finite $`S`-module which is flat over $`R`. Then the depth of $`N \otimes_{R} M` over $`S` is the
+depth of $`M` over $`R` plus the depth over $`S` of the closed fibre $`N / \mathfrak{m}_R N`. For
+$`N = S` and $`M = R`, the depth of $`S` is the depth of $`R` plus the depth of
+$`S / \mathfrak{m}_R S`.
 
 This is the depth half of the dimension and depth formulas for flat local homomorphisms. It is
-what makes Cohen–Macaulayness and the conditions `(S_n)` ascend and descend along flat local
+what makes Cohen–Macaulayness and the conditions $`(S_n)` ascend and descend along flat local
 homomorphisms with well-behaved closed fibres.
 
-The proof is by induction on the two depths. An `M`-regular element `x ∈ 𝔪_R` stays regular on
-`N ⊗[R] M`, since tensoring the injective multiplication by `x` on `M` with the flat module `N`
-keeps it injective, and `N ⊗[R] (M ⧸ x M) = (N ⊗[R] M) ⧸ x (N ⊗[R] M)`. When `M` has depth
-zero, an element `y ∈ 𝔪_S` regular on the closed fibre is regular on `N ⊗[R] M`, and `N ⧸ y N` is
-again flat over `R` (`Module.Flat.quotSMulTop_of_isSMulRegular_quotient`), with closed fibre
-`(N ⧸ 𝔪_R N) ⧸ y (N ⧸ 𝔪_R N)`. When both depths vanish, the residue field of `S` embeds in the
-closed fibre, which embeds in `N ⊗[R] M` by flatness, so `N ⊗[R] M` has depth zero.
+The proof is by induction on the two depths. An $`M`-regular element $`x \in \mathfrak{m}_R` stays
+regular on $`N \otimes_{R} M`, since tensoring the injective multiplication by $`x` on $`M` with the
+flat module $`N` keeps it injective, and
+$`N \otimes_{R} (M / x M) = (N \otimes_{R} M) / x (N \otimes_{R} M)`. When $`M` has depth zero, an
+element $`y \in \mathfrak{m}_S` regular on the closed fibre is regular on $`N \otimes_{R} M`, and
+$`N / y N` is again flat over $`R` ({name}`Module.Flat.quotSMulTop_of_isSMulRegular_quotient`), with
+closed fibre $`(N / \mathfrak{m}_R N) / y (N / \mathfrak{m}_R N)`. When both depths vanish, the
+residue field of $`S` embeds in the closed fibre, which embeds in $`N \otimes_{R} M` by flatness, so
+$`N \otimes_{R} M` has depth zero.
 
 ## Main results
 
-* `IsLocalRing.depth_tensorProduct_eq_add_of_flat`:
-  `depth (N ⊗[R] M) = depth M + depth (N ⧸ 𝔪_R N)`.
-* `IsLocalRing.depth_eq_add_of_flat`: `depth S = depth R + depth (S ⧸ 𝔪_R S)` for a flat local
-  homomorphism `R → S` with `S` Noetherian.
+* {forward}`IsLocalRing.depth_tensorProduct_eq_add_of_flat`:
+  $`\operatorname{depth}(N \otimes_{R} M) = \operatorname{depth}(M) + \operatorname{depth}(N / \mathfrak{m}_R(N))`.
+* {forward}`IsLocalRing.depth_eq_add_of_flat`:
+  $`\operatorname{depth}(S) = \operatorname{depth}(R) + \operatorname{depth}(S / \mathfrak{m}_R(S))`
+  for a flat local homomorphism $`R \to S` with $`S` Noetherian.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 23.3.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 23.3.
 * The Stacks Project, Tag 0337, for the ring version.
 -/
 
@@ -66,8 +73,9 @@ variable {R : Type u'} [CommRing R] [Algebra R S] [IsLocalRing R] [IsNoetherianR
   {M : Type v} [AddCommGroup M] [Module R M]
 
 omit [IsNoetherianRing S] [IsNoetherianRing R] [IsLocalHom (algebraMap R S)] in
-/-- If `M` and the closed fibre `N ⧸ 𝔪_R N` have depth zero, so does `N ⊗[R] M`: the residue field
-of `S` embeds in the closed fibre `N ⊗[R] κ(R)`, which embeds in `N ⊗[R] M` by flatness. -/
+/-- If {lean}`M` and the closed fibre $`N / \mathfrak{m}_R N` have depth zero, so does
+$`N \otimes_{R} M`: the residue field of {lean}`S` embeds in the closed fibre
+$`N \otimes_{R} \kappa(R)`, which embeds in $`N \otimes_{R} M` by flatness. -/
 private theorem depth_tensorProduct_eq_zero [Module.Flat R N]
     (hM : depth (ModuleCat.of R M) = 0)
     (hN : depth (ModuleCat.of S (N ⧸ ((maximalIdeal R).map (algebraMap R S) • ⊤ :
@@ -87,8 +95,9 @@ private theorem depth_tensorProduct_eq_zero [Module.Flat R N]
   refine nontrivial_of_ne (h ∘ₗ g) 0 fun H ↦ hg (LinearMap.ext fun q ↦ hh ?_)
   simpa using LinearMap.congr_fun H q
 
-/-- When `M` has depth zero, the depth of `N ⊗[R] M` is that of the closed fibre of `N`. The
-induction on the depth of the closed fibre divides `N` by an element of `𝔪_S` regular on it. -/
+/-- When {lean}`M` has depth zero, the depth of $`N \otimes_{R} M` is that of the closed fibre of
+{lean}`N`. The induction on the depth of the closed fibre divides {lean}`N` by an element of
+$`\mathfrak{m}_S` regular on it. -/
 private theorem depth_tensorProduct_eq_of_depth_eq_zero [Module.Finite R M]
     (hM : depth (ModuleCat.of R M) = 0) (e : ℕ) :
     ∀ (N : Type v) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
@@ -115,8 +124,8 @@ private theorem depth_tensorProduct_eq_of_depth_eq_zero [Module.Finite R M]
       ih (QuotSMulTop y N) (ENat.add_left_injective_of_ne_top ENat.one_ne_top hfib).symm,
       Nat.cast_succ]
 
-/-- The depth formula when both depths are finite, by induction on the depth of `M`, dividing `M`
-by an element of `𝔪_R` regular on it. -/
+/-- The depth formula when both depths are finite, by induction on the depth of {lean}`M`, dividing
+{lean}`M` by an element of $`\mathfrak{m}_R` regular on it. -/
 private theorem depth_tensorProduct_eq_add_of_eq [Module.Finite S N] [Module.Flat R N] {e : ℕ}
     (hN : depth (ModuleCat.of S (N ⧸ ((maximalIdeal R).map (algebraMap R S) • ⊤ :
       Submodule S N))) = e) (d : ℕ) :
@@ -142,10 +151,10 @@ private theorem depth_tensorProduct_eq_add_of_eq [Module.Finite S N] [Module.Fla
       ih (QuotSMulTop x M) (ENat.add_left_injective_of_ne_top ENat.one_ne_top hM'),
       Nat.cast_succ, add_right_comm]
 
-/-- **Depth along a flat local homomorphism.** Let `R → S` be a local homomorphism of Noetherian
-local rings, `M` a finite `R`-module and `N` a finite `S`-module which is flat over `R`. Then the
-depth of `N ⊗[R] M` over `S` is the depth of `M` over `R` plus the depth over `S` of the closed
-fibre `N ⧸ 𝔪_R N`. -/
+/-- *Depth along a flat local homomorphism.* Let $`R \to S` be a local homomorphism of Noetherian
+local rings, {lean}`M` a finite {lean}`R`-module and {lean}`N` a finite {lean}`S`-module which is
+flat over {lean}`R`. Then the depth of $`N \otimes_{R} M` over {lean}`S` is the depth of {lean}`M`
+over {lean}`R` plus the depth over {lean}`S` of the closed fibre $`N / \mathfrak{m}_R N`. -/
 theorem depth_tensorProduct_eq_add_of_flat [Module.Finite S N] [Module.Flat R N]
     [Module.Finite R M] :
     depth (ModuleCat.of S (N ⊗[R] M)) = depth (ModuleCat.of R M) +
@@ -180,9 +189,10 @@ end Flat
 
 end Depth
 
-/-- **Depth along a flat local homomorphism of rings.** For a flat local homomorphism `R → S` of
-local rings with `S` Noetherian (so `R` is Noetherian too, by faithful flatness), the depth of `S`
-is the depth of `R` plus the depth of the closed fibre `S ⧸ 𝔪_R S`, as a module over `S`. -/
+/-- *Depth along a flat local homomorphism of rings.* For a flat local homomorphism $`R \to S` of
+local rings with {lean}`S` Noetherian (so {lean}`R` is Noetherian too, by faithful flatness), the
+depth of {lean}`S` is the depth of {lean}`R` plus the depth of the closed fibre
+$`S / \mathfrak{m}_R S`, as a module over {lean}`S`. -/
 @[stacks 0337]
 theorem depth_eq_add_of_flat {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [IsLocalRing R] [IsLocalRing S] [IsNoetherianRing S]

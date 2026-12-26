@@ -11,60 +11,82 @@ public import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Transport
 
 import TauCeti.RingTheory.Localization.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance and isomorphism transport for Selmer groups of Dedekind domains
 
-An isomorphism `e : R ≃+* R'` of Dedekind domains induces an isomorphism
-`σ = IsFractionRing.ringEquivOfRingEquiv e : K ≃+* K'` of their fraction fields, transports the
-height one primes via `HeightOneSpectrum.equivOfRingEquiv e`, and preserves the adic valuations,
-also modulo `n`. Whenever a set of primes `S : Set (HeightOneSpectrum R)` maps into (respectively
-onto) `S' : Set (HeightOneSpectrum R')`, pushing power classes along `σ` maps `selmerGroup` into
-`selmerGroup` (respectively yields a group isomorphism `selmerGroup.equivOfRingEquiv` between the
-two Selmer groups, over the ring isomorphism `IsDedekindDomain.integerRingEquiv` of the rings of
-`S`-integers).
+An isomorphism $`e : R \simeq_{+*} R'` of Dedekind domains induces an isomorphism
+$`\sigma : K \simeq_{+*} K'` of their fraction fields, namely
+{name}`IsFractionRing.ringEquivOfRingEquiv` applied to $`e`, transports the
+height one primes via
+{name (full := IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv)}`HeightOneSpectrum.equivOfRingEquiv`
+applied to $`e`, and preserves the adic valuations, also modulo $`n`. Whenever a set of primes
+$`S \subseteq \operatorname{HeightOneSpectrum}(R)` maps into (respectively onto)
+$`S' \subseteq \operatorname{HeightOneSpectrum}(R')`, pushing power classes along $`\sigma` maps
+{name (full := IsDedekindDomain.selmerGroup)}`selmerGroup` into
+{name (full := IsDedekindDomain.selmerGroup)}`selmerGroup` (respectively yields a group isomorphism
+{forward (full := IsDedekindDomain.selmerGroup.equivOfRingEquiv)}`selmerGroup.equivOfRingEquiv`
+between the two Selmer groups, over the ring isomorphism {name}`IsDedekindDomain.integerRingEquiv`
+of the rings of $`S`-integers).
 
-The right-hand map `IsDedekindDomain.selmerGroup.toClassGroup` sends a Selmer class represented by
-an `n`-divisible unit `u` to the ideal class of an `n`-th root of the principal fractional ideal
-`(u)`. For `n ≠ 0` that root is unique, the invertible fractional ideals having unique `n`-th
-roots; for `n = 0` the construction takes the unit ideal, and the class is trivial. Because
-`FractionalIdeal.ringEquivOfRingEquiv` commutes with forming principal ideals and with `n`-th
-powers, `toClassGroup` is functorial under `e` (`selmerGroup.toClassGroup_equivOfRingEquiv`), and
-for the empty-set Selmer group `K⟮∅, n⟯` it is intertwined with `ClassGroup.mulEquiv e` on
-`ClassGroup R` (`selmerGroup.toClassGroup_empty_equivOfRingEquiv`).
+The right-hand map {name}`IsDedekindDomain.selmerGroup.toClassGroup` sends a Selmer class
+represented by an $`n`-divisible unit $`u` to the ideal class of an $`n`-th root of the principal
+fractional ideal $`(u)`. For $`n \ne 0` that root is unique, the invertible fractional ideals having
+unique $`n`-th roots; for $`n = 0` the construction takes the unit ideal, and the class is trivial.
+Because {name}`FractionalIdeal.ringEquivOfRingEquiv` commutes with forming principal ideals and with
+$`n`-th powers, {name (full := IsDedekindDomain.selmerGroup.toClassGroup)}`toClassGroup` is
+functorial under $`e`
+({forward (full := IsDedekindDomain.selmerGroup.toClassGroup_equivOfRingEquiv)}`selmerGroup.toClassGroup_equivOfRingEquiv`),
+and for the empty-set Selmer group $`K(\emptyset, n)` it is intertwined with
+{name}`ClassGroup.mulEquiv` applied to $`e` on {name}`ClassGroup` of $`R`
+({forward (full := IsDedekindDomain.selmerGroup.toClassGroup_empty_equivOfRingEquiv)}`selmerGroup.toClassGroup_empty_equivOfRingEquiv`).
 
-Specialising to a group `G` acting on `R` by ring automorphisms gives an action of `G` on
-`selmerGroup K S n` for a `G`-stable `S`, and `G`-equivariance of `toClassGroup`
-(`selmerGroup.mulAutAction`, `selmerGroup.toClassGroup_mulAutAction`), in particular for the
-empty-set Selmer group (`selmerGroup.emptyMulAutAction`,
-`selmerGroup.toClassGroup_emptyMulAutAction`). When `G` also acts on `K` compatibly with its action
-on `R`, this is the action on power classes induced by the action on `K`
-(`selmerGroup.coe_mulAutAction`).
+Specialising to a group $`G` acting on $`R` by ring automorphisms gives an action of $`G` on
+$`\operatorname{selmerGroup}(K, S, n)` for a $`G`-stable $`S`, and $`G`-equivariance of
+{name (full := IsDedekindDomain.selmerGroup.toClassGroup)}`toClassGroup`
+({forward (full := IsDedekindDomain.selmerGroup.mulAutAction)}`selmerGroup.mulAutAction`,
+{forward (full := IsDedekindDomain.selmerGroup.toClassGroup_mulAutAction)}`selmerGroup.toClassGroup_mulAutAction`),
+in particular for the empty-set Selmer group
+({forward (full := IsDedekindDomain.selmerGroup.emptyMulAutAction)}`selmerGroup.emptyMulAutAction`,
+{forward (full := IsDedekindDomain.selmerGroup.toClassGroup_emptyMulAutAction)}`selmerGroup.toClassGroup_emptyMulAutAction`).
+When $`G` also acts on $`K` compatibly with its action on $`R`, this is the action on power classes
+induced by the action on $`K`
+({forward (full := IsDedekindDomain.selmerGroup.coe_mulAutAction)}`selmerGroup.coe_mulAutAction`).
 
-The empty-set Selmer group `K⟮∅, n⟯` consists of the classes whose valuation is divisible by `n` at
-every height one prime; it is not the unramified Kummer radical. That radical is defined when `K`
-is a number field, `n = p` is an odd prime and `K` contains the `p`-th roots of unity, so that
-the field `K(α)` generated by a root `α` of `X ^ p - a` does not depend on the chosen root. It is
-the group of classes `[a]` for which `K(α)/K` is unramified at every finite prime. It lies in
-`K⟮∅, p⟯` (`IsDedekindDomain.selmerGroup.mk_mem_of_pow_eq` with `S = ∅`), and it is stable under
-the ring automorphisms of `K`, which is not formalized here. Given both facts, the equivariance
-results below restrict to the radical.
+The empty-set Selmer group $`K(\emptyset, n)` consists of the classes whose valuation is divisible
+by $`n` at every height one prime; it is not the unramified Kummer radical. That radical is defined
+when $`K` is a number field, $`n = p` is an odd prime and $`K` contains the $`p`-th roots of unity,
+so that the field $`K(\alpha)` generated by a root $`\alpha` of $`X^p - a` does not depend on the
+chosen root. It is the group of classes $`[a]` for which $`K(\alpha)/K` is unramified at every
+finite prime. It lies in $`K(\emptyset, p)`
+({name (scope := "TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Radical")}`IsDedekindDomain.selmerGroup.mk_mem_of_pow_eq`
+with $`S = \emptyset`), and it is stable under the ring automorphisms of $`K`, which is not
+formalized here. Given both facts, the equivariance results below restrict to the radical.
 
 ## Main results
 
-* `IsDedekindDomain.selmerGroup.equivOfRingEquiv`: the group isomorphism
-  `selmerGroup K S n ≃* selmerGroup K' S' n` induced by `e`, with `_refl`, `_symm` and `_trans`.
-* `IsDedekindDomain.selmerGroup.toClassGroup_equivOfRingEquiv` and
-  `IsDedekindDomain.selmerGroup.toClassGroup_empty_equivOfRingEquiv`: functoriality of
-  `toClassGroup` with respect to `ClassGroup.mulEquiv`.
-* `IsDedekindDomain.selmerGroup.mulAutAction`,
-  `IsDedekindDomain.selmerGroup.toClassGroup_mulAutAction`,
-  `IsDedekindDomain.selmerGroup.emptyMulAutAction`, and
-  `IsDedekindDomain.selmerGroup.toClassGroup_emptyMulAutAction`: for `G` acting on `R`, the action
-  of `G` on `selmerGroup K S n` (for `G`-stable `S`, and unconditionally for `S = ∅`) and
-  `G`-equivariance of `toClassGroup`.
-* `IsDedekindDomain.selmerGroup.coe_mulAutAction`: for an action of `G` on `K` compatible with the
-  one on `R`, the action of `g` on Selmer classes is the action of `g` on representatives.
+* {forward}`IsDedekindDomain.selmerGroup.equivOfRingEquiv`: the group isomorphism
+  $`\operatorname{selmerGroup}(K, S, n) \simeq_{*} \operatorname{selmerGroup}(K', S', n)` induced by
+  $`e`, with {forward}`IsDedekindDomain.selmerGroup.equivOfRingEquiv_refl`,
+  {forward}`IsDedekindDomain.selmerGroup.equivOfRingEquiv_symm` and
+  {forward}`IsDedekindDomain.selmerGroup.equivOfRingEquiv_trans`.
+* {forward}`IsDedekindDomain.selmerGroup.toClassGroup_equivOfRingEquiv` and
+  {forward}`IsDedekindDomain.selmerGroup.toClassGroup_empty_equivOfRingEquiv`: functoriality of
+  {name (full := IsDedekindDomain.selmerGroup.toClassGroup)}`toClassGroup` with respect to
+  {name}`ClassGroup.mulEquiv`.
+* {forward}`IsDedekindDomain.selmerGroup.mulAutAction`,
+  {forward}`IsDedekindDomain.selmerGroup.toClassGroup_mulAutAction`,
+  {forward}`IsDedekindDomain.selmerGroup.emptyMulAutAction`, and
+  {forward}`IsDedekindDomain.selmerGroup.toClassGroup_emptyMulAutAction`: for $`G` acting on $`R`,
+  the action of $`G` on $`\operatorname{selmerGroup}(K, S, n)` (for $`G`-stable $`S`, and
+  unconditionally for $`S = \emptyset`) and $`G`-equivariance of
+  {name (full := IsDedekindDomain.selmerGroup.toClassGroup)}`toClassGroup`.
+* {forward}`IsDedekindDomain.selmerGroup.coe_mulAutAction`: for an action of $`G` on $`K` compatible
+  with the one on $`R`, the action of $`g` on Selmer classes is the action of $`g` on
+  representatives.
 -/
 
 public section
@@ -81,8 +103,9 @@ variable {R R' : Type*} [CommRing R] [IsDedekindDomain R] [CommRing R'] [IsDedek
   {K K' : Type*} [Field K] [Field K'] [Algebra R K] [IsFractionRing R K] [Algebra R' K']
   [IsFractionRing R' K']
 
-/-- Pushing a Selmer class in `K⟮S, n⟯` forward along `σ = IsFractionRing.ringEquivOfRingEquiv e`
-lands in `K'⟮S', n⟯` whenever `HeightOneSpectrum.equivOfRingEquiv e '' S ⊆ S'`. -/
+/-- Pushing a Selmer class in {lean}`K⟮S, n⟯` forward along $`\sigma` =
+{lean}`(IsFractionRing.ringEquivOfRingEquiv e : K ≃+* K')` lands in {lean}`K'⟮S', n⟯` whenever
+{lean}`HeightOneSpectrum.equivOfRingEquiv e '' S ⊆ S'`. -/
 theorem congrRangePowMonoidHom_mem_of_subset (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
     (hS : HeightOneSpectrum.equivOfRingEquiv e '' S ⊆ S') {n : ℕ}
@@ -96,9 +119,9 @@ theorem congrRangePowMonoidHom_mem_of_subset (e : R ≃+* R')
   rw [HeightOneSpectrum.valuationOfNeZeroMod_equivOfRingEquiv]
   exact hx v fun hv ↦ hwS' (hS (Set.mem_image_of_mem _ hv))
 
-/-- A power class belongs to `K⟮S, n⟯` if and only if its pushforward along
-`IsFractionRing.ringEquivOfRingEquiv e` belongs to `K'⟮S', n⟯`, when
-`equivOfRingEquiv e '' S = S'`. -/
+/-- A power class belongs to {lean}`K⟮S, n⟯` if and only if its pushforward along
+{lean}`(IsFractionRing.ringEquivOfRingEquiv e : K ≃+* K')` belongs to {lean}`K'⟮S', n⟯`, when
+{lean}`HeightOneSpectrum.equivOfRingEquiv e '' S = S'`. -/
 theorem congrRangePowMonoidHom_mem_iff (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
     (hS : HeightOneSpectrum.equivOfRingEquiv e '' S = S') {n : ℕ}
@@ -114,8 +137,8 @@ theorem congrRangePowMonoidHom_mem_iff (e : R ≃+* R')
   exact hvS
 
 variable (K K') in
-/-- An isomorphism `e : R ≃+* R'` matching `S` with `S'` induces a group isomorphism between
-Selmer groups `K⟮S, n⟯ ≃* K'⟮S', n⟯`. -/
+/-- An isomorphism {lean}`e : R ≃+* R'` matching {lean}`S` with {lean}`S'` induces a group
+isomorphism between Selmer groups {lean}`K⟮S, n⟯ ≃* K'⟮S', n⟯`. -/
 noncomputable def equivOfRingEquiv (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
     (hS : HeightOneSpectrum.equivOfRingEquiv e '' S = S') (n : ℕ) :
@@ -129,8 +152,9 @@ noncomputable def equivOfRingEquiv (e : R ≃+* R')
       rw [← MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_map_equiv,
         ← congrRangePowMonoidHom_mem_iff (K := K) (K' := K') e hS, MulEquiv.apply_symm_apply]
 
-/-- Underneath the subgroup coercion, `selmerGroup.equivOfRingEquiv` is
-`QuotientGroup.congrRangePowMonoidHom` along `IsFractionRing.ringEquivOfRingEquiv e`. -/
+/-- Underneath the subgroup coercion, {name}`selmerGroup.equivOfRingEquiv` is
+{name}`QuotientGroup.congrRangePowMonoidHom` along
+{lean}`(IsFractionRing.ringEquivOfRingEquiv e : K ≃+* K')`. -/
 @[simp]
 theorem coe_equivOfRingEquiv (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
@@ -143,8 +167,8 @@ theorem coe_equivOfRingEquiv (e : R ≃+* R')
   -- `MulEquiv.subgroupMap` and `MulEquiv.subgroupCongr` leave the underlying element unchanged
   (rfl)
 
-/-- `selmerGroup.equivOfRingEquiv` sends the class of an `n`-divisible unit to the class of its
-transported `n`-divisible unit. -/
+/-- {name}`selmerGroup.equivOfRingEquiv` sends the class of an {lean}`n`-divisible unit to the class
+of its transported {lean}`n`-divisible unit. -/
 @[simp]
 theorem equivOfRingEquiv_fromUnitsNDivisible (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
@@ -157,7 +181,7 @@ theorem equivOfRingEquiv_fromUnitsNDivisible (e : R ≃+* R')
     QuotientGroup.congrRangePowMonoidHom_mk, coe_unitsNDivisibleEquiv,
     ringEquivOfRingEquiv_integerRingEquiv e hS]
 
-/-- The identity isomorphism induces the identity on `selmerGroup`. -/
+/-- The identity isomorphism induces the identity on {name}`selmerGroup`. -/
 @[simp]
 theorem equivOfRingEquiv_refl (S : Set (HeightOneSpectrum R)) (n : ℕ) :
     equivOfRingEquiv K K (RingEquiv.refl R) (S' := S)
@@ -171,7 +195,8 @@ theorem equivOfRingEquiv_refl (S : Set (HeightOneSpectrum R)) (n : ℕ) :
   rw [coe_equivOfRingEquiv, IsFractionRing.ringEquivOfRingEquiv_refl, hK,
     QuotientGroup.congrRangePowMonoidHom_refl, MulEquiv.refl_apply, MulEquiv.refl_apply]
 
-/-- The inverse of `equivOfRingEquiv e` is `equivOfRingEquiv e.symm`. -/
+/-- The inverse of {lean}`equivOfRingEquiv K K' e hS n` is {name}`equivOfRingEquiv` applied to
+{lean}`e.symm`. -/
 @[simp]
 theorem equivOfRingEquiv_symm (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
@@ -185,7 +210,7 @@ theorem equivOfRingEquiv_symm (e : R ≃+* R')
     RingEquiv.toMulEquiv_eq_coe, RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv_symm,
     ← Units.mapEquiv_symm, ← QuotientGroup.congrRangePowMonoidHom_symm, MulEquiv.apply_symm_apply]
 
-/-- Composition of `selmerGroup.equivOfRingEquiv` along two ring isomorphisms. -/
+/-- Composition of {name}`selmerGroup.equivOfRingEquiv` along two ring isomorphisms. -/
 theorem equivOfRingEquiv_trans {R'' K'' : Type*} [CommRing R''] [IsDedekindDomain R'']
     [Field K''] [Algebra R'' K''] [IsFractionRing R'' K'']
     (e : R ≃+* R') (e' : R' ≃+* R'')
@@ -211,9 +236,9 @@ theorem equivOfRingEquiv_trans {R'' K'' : Type*} [CommRing R''] [IsDedekindDomai
   rw [MulEquiv.trans_apply, coe_equivOfRingEquiv, coe_equivOfRingEquiv, coe_equivOfRingEquiv,
     ← MulEquiv.trans_apply, ← QuotientGroup.congrRangePowMonoidHom_trans, hU]
 
-/-- **Functoriality of `selmerGroup.toClassGroup`.** Passing to the `S`-integer class group via
-`toClassGroup` intertwines `selmerGroup.equivOfRingEquiv` with
-`ClassGroup.mulEquiv (integerRingEquiv ...)`. -/
+/-- *Functoriality of {name}`selmerGroup.toClassGroup`.* Passing to the {lean}`S`-integer class
+group via {name}`toClassGroup` intertwines {name}`selmerGroup.equivOfRingEquiv` with
+{lean}`ClassGroup.mulEquiv (integerRingEquiv K K' e hS)`. -/
 theorem toClassGroup_equivOfRingEquiv (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
     (hS : HeightOneSpectrum.equivOfRingEquiv e '' S = S') (n : ℕ)
@@ -225,9 +250,10 @@ theorem toClassGroup_equivOfRingEquiv (e : R ≃+* R')
     toClassGroup_fromUnitsNDivisible,
     nthRootClass_unitsNDivisibleEquiv K' (integerRingEquiv K K' e hS) n u]
 
-/-- **Functoriality into the base class group, for the empty-set Selmer group.** For `S = ∅`,
-composing `toClassGroup` with `ClassGroup.mulEquiv (integerEmptyEquiv R K)` into `ClassGroup R`
-intertwines `selmerGroup.equivOfRingEquiv` with `ClassGroup.mulEquiv e`. -/
+/-- *Functoriality into the base class group, for the empty-set Selmer group.* For $`S = \emptyset`,
+composing {name}`toClassGroup` with {lean}`ClassGroup.mulEquiv (integerEmptyEquiv R K)` into
+{lean}`ClassGroup R` intertwines {name}`selmerGroup.equivOfRingEquiv` with
+{lean}`ClassGroup.mulEquiv e`. -/
 theorem toClassGroup_empty_equivOfRingEquiv (e : R ≃+* R') (n : ℕ)
     (x : selmerGroup (R := R) (K := K) (S := (∅ : Set (HeightOneSpectrum R))) (n := n)) :
     ClassGroup.mulEquiv e
@@ -246,11 +272,12 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
 variable (G K) in
-/-- **The `G`-action on a `G`-stable Selmer group `K⟮S, n⟯`.** When `G` acts on `R` by ring
-automorphisms and stabilizes `S` setwise, it acts by group automorphisms on `selmerGroup K S n`:
-the element `g` acts by `selmerGroup.equivOfRingEquiv` along the automorphism `g` of `R`. For an
-action of `G` on `K` compatible with the one on `R`, this is the action on power classes induced
-by the action on `K` (`coe_mulAutAction`). -/
+/-- *The {lean}`G`-action on a {lean}`G`-stable Selmer group {lean}`K⟮S, n⟯`.* When {lean}`G` acts
+on {lean}`R` by ring automorphisms and stabilizes {lean}`S` setwise, it acts by group automorphisms
+on $`\operatorname{selmerGroup}(K, S, n)`: the element $`g` acts by
+{name}`selmerGroup.equivOfRingEquiv` along the automorphism $`g` of {lean}`R`. For an action of
+{lean}`G` on {lean}`K` compatible with the one on {lean}`R`, this is the action on power classes
+induced by the action on {lean}`K` ({forward}`coe_mulAutAction`). -/
 noncomputable def mulAutAction (S : Set (HeightOneSpectrum R))
     (hS : ∀ g : G, g • S = S) (n : ℕ) :
     G →* MulAut (selmerGroup (R := R) (K := K) (S := S) (n := n)) where
@@ -268,8 +295,8 @@ noncomputable def mulAutAction (S : Set (HeightOneSpectrum R))
     -- the image hypotheses on the two sides agree by proof irrelevance
     simp only [hgh]
 
-/-- `mulAutAction G K S hS n g` is `selmerGroup.equivOfRingEquiv` along the automorphism `g` of
-`R`. -/
+/-- {lean}`mulAutAction G K S hS n g` is {name}`selmerGroup.equivOfRingEquiv` along the automorphism
+{lean}`g` of {lean}`R`. -/
 theorem mulAutAction_apply (S : Set (HeightOneSpectrum R)) (hS : ∀ g : G, g • S = S) (n : ℕ)
     (g : G) :
     mulAutAction G K S hS n g =
@@ -277,9 +304,10 @@ theorem mulAutAction_apply (S : Set (HeightOneSpectrum R)) (hS : ∀ g : G, g �
         ((HeightOneSpectrum.image_equivOfRingEquiv_toRingEquiv g S).trans (hS g)) n :=
   (rfl)
 
-/-- **Equivariance of `toClassGroup` for a `G`-stable set `S`.** When `G` stabilizes `S` setwise,
-`toClassGroup K S n` intertwines `mulAutAction G K S hS n g` with `ClassGroup.mulEquiv` of the
-restricted action on `S.integer K`. -/
+/-- *Equivariance of {name}`toClassGroup` for a {lean}`G`-stable set {lean}`S`.* When {lean}`G`
+stabilizes {lean}`S` setwise, {lean}`toClassGroup K S n` intertwines
+{lean}`mulAutAction G K S hS n g` with {name}`ClassGroup.mulEquiv` of the restricted action on
+{lean}`S.integer K`. -/
 theorem toClassGroup_mulAutAction {S : Set (HeightOneSpectrum R)} (hS : ∀ g : G, g • S = S)
     (n : ℕ) (g : G) (x : selmerGroup (R := R) (K := K) (S := S) (n := n)) :
     ClassGroup.mulEquiv
@@ -291,18 +319,18 @@ theorem toClassGroup_mulAutAction {S : Set (HeightOneSpectrum R)} (hS : ∀ g : 
   exact toClassGroup_equivOfRingEquiv (MulSemiringAction.toRingEquiv G R g) _ n x
 
 variable (G K) in
-/-- **The `G`-action on the empty-set Selmer group `K⟮∅, n⟯`.** When `G` acts on `R` by ring
-automorphisms, it stabilizes the empty set of primes and therefore acts by group automorphisms on
-`selmerGroup K ∅ n`. -/
+/-- *The {lean}`G`-action on the empty-set Selmer group $`K(\emptyset, n)`.* When {lean}`G` acts on
+{lean}`R` by ring automorphisms, it stabilizes the empty set of primes and therefore acts by group
+automorphisms on $`\operatorname{selmerGroup}(K) \emptyset n`. -/
 noncomputable def emptyMulAutAction (n : ℕ) :
     G →* MulAut
       (selmerGroup (R := R) (K := K) (S := (∅ : Set (HeightOneSpectrum R))) (n := n)) :=
   mulAutAction G K ∅ (fun _ ↦ Set.smul_set_empty) n
 
-/-- **Galois / automorphism equivariance of `toClassGroup` on the empty-set Selmer group.** For
-`S = ∅`, composing `toClassGroup` with `ClassGroup.mulEquiv (integerEmptyEquiv R K)` into
-`ClassGroup R` is equivariant for the `G`-actions given by `ClassGroup.mulEquivHom` and
-`emptyMulAutAction`. -/
+/-- *Galois / automorphism equivariance of {name}`toClassGroup` on the empty-set Selmer group.* For
+$`S = \emptyset`, composing {name}`toClassGroup` with
+{lean}`ClassGroup.mulEquiv (integerEmptyEquiv R K)` into {lean}`ClassGroup R` is equivariant for the
+{lean}`G`-actions given by {name}`ClassGroup.mulEquivHom` and {name}`emptyMulAutAction`. -/
 theorem toClassGroup_emptyMulAutAction (n : ℕ) (g : G)
     (x : selmerGroup (R := R) (K := K) (S := (∅ : Set (HeightOneSpectrum R))) (n := n)) :
     ClassGroup.mulEquivHom (MulSemiringAction.toRingAut G R g)
@@ -318,7 +346,8 @@ theorem toClassGroup_emptyMulAutAction (n : ℕ) (g : G)
 
 variable [MulSemiringAction G K] [SMulDistribClass G R K]
 
-/-- Pushing a Selmer class in `K⟮S, n⟯` along `g : G` lands in `K⟮S', n⟯` whenever `g • S ⊆ S'`. -/
+/-- Pushing a Selmer class in {lean}`K⟮S, n⟯` along $`g : G` lands in {lean}`K⟮S', n⟯` whenever
+$`g \cdot S \subseteq S'`. -/
 theorem congrRangePowMonoidHom_toRingEquiv_mem_of_subset (g : G)
     {S S' : Set (HeightOneSpectrum R)} (hS : g • S ⊆ S') {n : ℕ}
     {x : Kˣ ⧸ (powMonoidHom n : Kˣ →* Kˣ).range}
@@ -331,8 +360,8 @@ theorem congrRangePowMonoidHom_toRingEquiv_mem_of_subset (g : G)
     (by rw [HeightOneSpectrum.image_equivOfRingEquiv_toRingEquiv]; exact hS) hx
   rwa [TauCeti.IsFractionRing.ringEquivOfRingEquiv_toRingEquiv] at h
 
-/-- A power class belongs to `K⟮S, n⟯` if and only if its `g`-translate belongs to `K⟮S', n⟯`,
-whenever `g • S = S'`. -/
+/-- A power class belongs to {lean}`K⟮S, n⟯` if and only if its {lean}`g`-translate belongs to
+{lean}`K⟮S', n⟯`, whenever $`g \cdot S = S'`. -/
 theorem congrRangePowMonoidHom_toRingEquiv_mem_iff (g : G)
     {S S' : Set (HeightOneSpectrum R)} (hS : g • S = S') {n : ℕ}
     (x : Kˣ ⧸ (powMonoidHom n : Kˣ →* Kˣ).range) :
@@ -345,8 +374,8 @@ theorem congrRangePowMonoidHom_toRingEquiv_mem_iff (g : G)
     ((HeightOneSpectrum.image_equivOfRingEquiv_toRingEquiv g S).trans hS) x
   rwa [TauCeti.IsFractionRing.ringEquivOfRingEquiv_toRingEquiv] at h
 
-/-- On the quotient `Kˣ ⧸ (Kˣ)ⁿ`, `mulAutAction G K S hS n g` acts by
-`MulSemiringAction.toRingEquiv G K g`. -/
+/-- On the quotient $`K^x / (K^x)^n`, {lean}`mulAutAction G K S hS n g` acts by
+{lean}`MulSemiringAction.toRingEquiv G K g`. -/
 @[simp]
 theorem coe_mulAutAction (S : Set (HeightOneSpectrum R)) (hS : ∀ g : G, g • S = S) (n : ℕ)
     (g : G) (x : selmerGroup (R := R) (K := K) (S := S) (n := n)) :
@@ -357,8 +386,8 @@ theorem coe_mulAutAction (S : Set (HeightOneSpectrum R)) (hS : ∀ g : G, g • 
   rw [mulAutAction_apply, coe_equivOfRingEquiv,
     TauCeti.IsFractionRing.ringEquivOfRingEquiv_toRingEquiv]
 
-/-- On the quotient `Kˣ ⧸ (Kˣ)ⁿ`, `emptyMulAutAction G K n g` acts by
-`MulSemiringAction.toRingEquiv G K g`. -/
+/-- On the quotient $`K^x / (K^x)^n`, {lean}`emptyMulAutAction (R := R) G K n g` acts by
+{lean}`MulSemiringAction.toRingEquiv G K g`. -/
 @[simp]
 theorem coe_emptyMulAutAction (n : ℕ) (g : G)
     (x : selmerGroup (R := R) (K := K) (S := (∅ : Set (HeightOneSpectrum R))) (n := n)) :

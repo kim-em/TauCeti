@@ -9,22 +9,24 @@ public import TauCeti.RingTheory.DedekindDomain.Different.Basic
 public import Mathlib.RingTheory.LocalRing.Length
 public import TauCeti.RingTheory.DiscreteValuationRing.Length
 
+set_option doc.verso true
+
 /-!
 # Length of the complementary-module quotient
 
-For a local integrally closed base domain `A` and a discrete valuation ring `B` upstairs,
-with finite separable fraction-field extension, the complementary module `C` is the inverse
-of the different ideal `𝔡`. Multiplication by a generator of `𝔡` identifies `C/B` with `B/𝔡`.
-For a local algebra map and finite residue extension, its length over `A` is therefore the
-different exponent times the full residue degree. In particular the residue degree includes
-its inseparable factor; no separability of residue fields is required.
+For a local integrally closed base domain $`A` and a discrete valuation ring $`B` upstairs, with
+finite separable fraction-field extension, the complementary module $`C` is the inverse of the
+different ideal $`\mathfrak{d}`. Multiplication by a generator of $`\mathfrak{d}` identifies $`C/B`
+with $`B/\mathfrak{d}`. For a local algebra map and finite residue extension, its length over $`A`
+is therefore the different exponent times the full residue degree. In particular the residue degree
+includes its inseparable factor; no separability of residue fields is required.
 
 The quotient comparison only requires that the different be principal, and is proved with
-`B` a Dedekind domain before specializing to a discrete valuation ring.
+$`B` a Dedekind domain before specializing to a discrete valuation ring.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §3 (the complementary module and the different).
+* J.-P. Serre, _Local Fields_, Chapter III, §3 (the complementary module and the different).
 -/
 
 public section
@@ -40,8 +42,8 @@ variable {A B K L : Type*} [CommRing A] [CommRing B] [Field K] [Field L]
   [IsIntegrallyClosed A] [IsIntegralClosure B A L] [Module.IsTorsionFree A B]
   [FiniteDimensional K L] [Algebra.IsSeparable K L]
 
-/-- If `δ` generates the different, division by `δ` identifies `B/𝔡` with the
-complementary module modulo the integral elements. -/
+/-- If {lean}`δ` generates the different, division by {lean}`δ` identifies $`B/\mathfrak{d}` with
+the complementary module modulo the integral elements. -/
 noncomputable def quotientDifferentIdealEquivTraceDualQuotient {δ : B}
     (hδ : differentIdeal A B = Ideal.span {δ}) :
     (B ⧸ differentIdeal A B) ≃ₗ[B]
@@ -90,7 +92,7 @@ theorem quotientDifferentIdealEquivTraceDualQuotient_symm_mk {δ : B}
     (quotientDifferentIdealEquivTraceDualQuotient_mk hδ b x hx).symm
 
 /-- The complementary-module quotient and the quotient by the different have the same length
-over the base ring `A` whenever the different is principal. -/
+over the base ring {lean}`A` whenever the different is principal. -/
 theorem length_traceDual_quotient_eq_length_quotient_differentIdeal
     [Submodule.IsPrincipal (differentIdeal A B)] :
     Module.length A ((Submodule.traceDual A K (1 : Submodule B L)) ⧸
@@ -102,9 +104,10 @@ theorem length_traceDual_quotient_eq_length_quotient_differentIdeal
   exact ((quotientDifferentIdealEquivTraceDualQuotient (K := K) (L := L) hδ).restrictScalars
     A).length_eq.symm
 
-/-- **The complementary-module length formula.** Over a local base and a discrete valuation
-ring upstairs, `length_A(C/B) = d * [κ(B) : κ(A)]`, with `d` the multiplicity of the maximal
-ideal in the different. The residue degree is the full degree, not just its separable part. -/
+/-- *The complementary-module length formula.* Over a local base and a discrete valuation ring
+upstairs, $`\operatorname{length}_A(C/B) = d \cdot [\kappa(B) : \kappa(A)]`, with $`d` the
+multiplicity of the maximal ideal in the different. The residue degree is the full degree, not just
+its separable part. -/
 theorem length_traceDual_quotient_eq_multiplicity_mul_finrank
     [IsLocalRing A] [IsDiscreteValuationRing B] [IsLocalHom (algebraMap A B)]
     [Module.Finite (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)] :

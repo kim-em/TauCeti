@@ -16,69 +16,93 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral matrices over the finite adeles
 
-For a Dedekind domain `R` with fraction field `K` (for instance the ring of integers of a number
-field), write `𝔸_f` for the finite adeles and `Ô = ∏_v 𝒪_v` for the integral ones. For a finite
-index type `ι` of size `n`, this file studies the inclusion `GL_n(Ô) → GL_n(𝔸_f)` induced by
-`Ô ⊆ 𝔸_f` (`IsDedekindDomain.FiniteAdeleRing.integralGL`).
+For a Dedekind domain $`R` with fraction field $`K` (for instance the ring of integers of a number
+field), write $`\mathbb{A}_f` for the finite adeles and
+$`\hat{\mathcal{O}} = \prod_v \mathcal{O}_v` for the integral ones. For a finite index type
+$`\iota` of size $`n`, this file studies the inclusion
+$`\mathrm{GL}_n(\hat{\mathcal{O}}) \to \mathrm{GL}_n(\mathbb{A}_f)` induced by
+$`\hat{\mathcal{O}} \subseteq \mathbb{A}_f`
+({forward}`IsDedekindDomain.FiniteAdeleRing.integralGL`).
 
 It is injective, and its image consists of the matrices whose entries and inverse entries are
-integral; it is an open embedding, as `Ô` is open in `𝔸_f`. A matrix of `GL_n(Ô)` carries the
-integral vectors `Ô^n` onto themselves, and a matrix of `GL_n(K)` of determinant `1` with integral
-entries comes from `SL_n(R)`. Membership in the image of a subgroup of `GL_n(Ô)` cut out by a
-condition on the entries is again a condition on the entries, which is how the congruence levels
-of `GL₂(𝔸_f)` (`TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel`) are described.
-These are the cases `Ô ⊆ 𝔸_f` of the general statements for a subalgebra
-(`Matrix.GeneralLinearGroup.mem_range_map_val_iff`,
-`Matrix.GeneralLinearGroup.forall_mulVec_mem_iff`,
-`Matrix.GeneralLinearGroup.mem_map_map_val_iff`) and for an open embedding
-(`Topology.IsOpenEmbedding.generalLinearGroup_map`).
+integral; it is an open embedding, as $`\hat{\mathcal{O}}` is open in $`\mathbb{A}_f`. A matrix of
+$`\mathrm{GL}_n(\hat{\mathcal{O}})` carries the integral vectors $`\hat{\mathcal{O}}^n` onto
+themselves, and a matrix of $`\mathrm{GL}_n(K)` of determinant $`1` with integral entries comes
+from $`\mathrm{SL}_n(R)`. Membership in the image of a subgroup of
+$`\mathrm{GL}_n(\hat{\mathcal{O}})` cut out by a condition on the entries is again a condition on
+the entries, which is how the congruence levels of $`\mathrm{GL}_2(\mathbb{A}_f)`
+({module -checked}`TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel`)
+are described. These are the cases $`\hat{\mathcal{O}} \subseteq \mathbb{A}_f` of the general
+statements for a subalgebra
+({name}`Matrix.GeneralLinearGroup.mem_range_map_val_iff`,
+{name}`Matrix.GeneralLinearGroup.forall_mulVec_mem_iff`,
+{name}`Matrix.GeneralLinearGroup.mem_map_map_val_iff`) and for an open embedding
+({name}`Topology.IsOpenEmbedding.generalLinearGroup_map`).
 
-## Main declarations
+# Main declarations
 
-* `IsDedekindDomain.FiniteAdeleRing.integralGL`: the inclusion `GL_n(Ô) → GL_n(𝔸_f)`, which is
-  `Matrix.GeneralLinearGroup.map` along `Ô ⊆ 𝔸_f`
-  (`IsDedekindDomain.FiniteAdeleRing.integralGL_def`).
-* `IsDedekindDomain.FiniteAdeleRing.mem_range_integralGL_iff`: its range is the set of matrices
-  whose entries and inverse entries are integral.
-* `IsDedekindDomain.FiniteAdeleRing.isOpenEmbedding_integralGL`: it is an open embedding.
-* `IsDedekindDomain.FiniteAdeleRing.forall_mulVec_mem_integralAdeles_iff`: a matrix of `GL_n(Ô)`
-  carries a vector to an integral vector exactly when the vector is integral.
-* `IsDedekindDomain.FiniteAdeleRing.comap_piIntegralAdeles_eq_of_mem_range_integralGL`: a matrix
-  of `GL_n(Ô)` carries the integral vectors `Ôⁱ` onto themselves.
-* `IsDedekindDomain.FiniteAdeleRing.mem_range_mapGL_of_det_eq_one`: a matrix in `GL_n(K)` of
-  determinant `1` whose entries are integral at every finite place comes from `SL_n(R)`.
-* `IsDedekindDomain.FiniteAdeleRing.mem_map_integralGL_iff`: entrywise membership in the image of
-  a subgroup of `GL_n(Ô)`.
-* `IsDedekindDomain.FiniteAdeleRing.map_subtype_map_integralProj`: integral projection followed
-  by inclusion is projection of the adelic matrix.
-* `IsDedekindDomain.FiniteAdeleRing.mem_range_integralGL_iff_forall_place`: membership in the
-  image of `integralGL` is equivalent to integrality of every local component.
-* `IsDedekindDomain.FiniteAdeleRing.integralGLResiduePi`: reduction of integral matrices at
-  a family of finite places.
-* `IsDedekindDomain.FiniteAdeleRing.eventually_map_proj_mem_range`: the component at `v` of a
-  matrix of `GL_n(𝔸_f)` lies in `GL_n(𝒪_v)` for all but finitely many finite places `v`.
-* `IsDedekindDomain.FiniteAdeleRing.ofLocalIntegralGL`,
-  `IsDedekindDomain.FiniteAdeleRing.map_proj_ofLocalIntegralGL`,
-  `IsDedekindDomain.FiniteAdeleRing.ofLocalIntegralGL_mem_range_integralGL`: assemble a family of
-  local integral matrices in `∏_v GL_n(𝒪_v)` into a global matrix in the range of `integralGL`.
-* `IsDedekindDomain.FiniteAdeleRing.det_integralGL`,
-  `IsDedekindDomain.FiniteAdeleRing.map_det_map_integralGL`: compatibility with determinants.
-* `Matrix.GeneralLinearGroup.IsSaturating.valued_det_apply_eq_one_of_forall_mem`: the determinant
-  of a saturating matrix of `g` is a local unit at every place where `g` is integral.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.integralGL`: the inclusion
+  $`\mathrm{GL}_n(\hat{\mathcal{O}}) \to \mathrm{GL}_n(\mathbb{A}_f)`, which is
+  {name}`Matrix.GeneralLinearGroup.map` along $`\hat{\mathcal{O}} \subseteq \mathbb{A}_f`
+  ({forward}`IsDedekindDomain.FiniteAdeleRing.integralGL_def`).
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_range_integralGL_iff`: its range is the set of
+  matrices whose entries and inverse entries are integral.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.isOpenEmbedding_integralGL`: it is an open embedding.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.forall_mulVec_mem_integralAdeles_iff`: a matrix of
+  $`\mathrm{GL}_n(\hat{\mathcal{O}})` carries a vector to an integral vector exactly when the
+  vector is integral.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.comap_piIntegralAdeles_eq_of_mem_range_integralGL`:
+  a matrix of $`\mathrm{GL}_n(\hat{\mathcal{O}})` carries the integral vectors
+  $`\hat{\mathcal{O}}^\iota` onto themselves.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_range_mapGL_of_det_eq_one`: a matrix in
+  $`\mathrm{GL}_n(K)` of determinant $`1` whose entries are integral at every finite place comes
+  from $`\mathrm{SL}_n(R)`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_map_integralGL_iff`: entrywise membership in the
+  image of a subgroup of $`\mathrm{GL}_n(\hat{\mathcal{O}})`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.map_subtype_map_integralProj`: integral projection
+  followed by inclusion is projection of the adelic matrix.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_range_integralGL_iff_forall_place`: membership in
+  the image of {forward}`IsDedekindDomain.FiniteAdeleRing.integralGL` is equivalent to integrality
+  of every local component.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.integralGLResiduePi`: reduction of integral matrices
+  at a family of finite places.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.eventually_map_proj_mem_range`: the component at
+  $`v` of a matrix of $`\mathrm{GL}_n(\mathbb{A}_f)` lies in $`\mathrm{GL}_n(\mathcal{O}_v)` for
+  all but finitely many finite places $`v`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.ofLocalIntegralGL`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.map_proj_ofLocalIntegralGL`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.ofLocalIntegralGL_mem_range_integralGL`: assemble a
+  family of local integral matrices in $`\prod_v \mathrm{GL}_n(\mathcal{O}_v)` into a global
+  matrix in the range of {forward}`IsDedekindDomain.FiniteAdeleRing.integralGL`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.det_integralGL`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.map_det_map_integralGL`: compatibility with
+  determinants.
+* {forward}`Matrix.GeneralLinearGroup.IsSaturating.valued_det_apply_eq_one_of_forall_mem`: the
+  determinant of a saturating matrix of $`g` is a local unit at every place where $`g` is
+  integral.
 
-## Attribution
+# Attribution
 
-`Matrix.GeneralLinearGroup.IsSaturating.valued_det_apply_eq_one_of_forall_mem` adapts
-`New.IsSaturating.v_det_saturatingElem` and its application in
-`New.Parameters.norm_finMultiplier_eq_one` from
-`src/Lib/Weil/Construction/FiniteMultiplier.lean` and
-`src/New/UpperBound/Seesaw/AdmissibleCombinations.lean` of
-[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
-Anthropic, PBC).
+{forward}`Matrix.GeneralLinearGroup.IsSaturating.valued_det_apply_eq_one_of_forall_mem` adapts
+[New.IsSaturating.v\_det\_saturatingElem][grh-lean-641] and its application in
+[New.Parameters.norm\_finMultiplier\_eq\_one][grh-lean-451] from
+[src/Lib/Weil/Construction/FiniteMultiplier.lean][grh-lean-fm] and
+[src/New/UpperBound/Seesaw/AdmissibleCombinations.lean][grh-lean-ac] of
+[grh-lean](https://github.com/lsernau/grh-lean) at commit [72fead1][grh-lean-commit] (Apache 2.0,
+Copyright 2026 Anthropic, PBC).
+
+[grh-lean-641]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/FiniteMultiplier.lean#L641
+[grh-lean-451]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/AdmissibleCombinations.lean#L451
+[grh-lean-fm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/FiniteMultiplier.lean
+[grh-lean-ac]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/AdmissibleCombinations.lean
+[grh-lean-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -93,13 +117,14 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The inclusion `GL_n(Ô) → GL_n(𝔸_f)` induced by `Ô ⊆ 𝔸_f`, for a finite index type `ι` of
-size `n`. -/
+/-- The inclusion $`\operatorname{GL}_n(\hat{O}) \to \operatorname{GL}_n(\mathbb{A}_f)` induced by
+$`\hat{O} \subseteq \mathbb{A}_f`, for a finite index type {lean}`ι` of size $`n`. -/
 def integralGL : GL ι (integralAdeles R K) →* GL ι 𝔸ᶠ[R, K] :=
   Matrix.GeneralLinearGroup.map (integralAdeles R K).val.toRingHom
 
-/-- The inclusion `GL_n(Ô) → GL_n(𝔸_f)` is `Matrix.GeneralLinearGroup.map` along `Ô ⊆ 𝔸_f`, so the
-general lemmas about `Matrix.GeneralLinearGroup.map` apply to it. -/
+/-- The inclusion $`\operatorname{GL}_n(\hat{O}) \to \operatorname{GL}_n(\mathbb{A}_f)` is
+{name}`Matrix.GeneralLinearGroup.map` along $`\hat{O} \subseteq \mathbb{A}_f`, so the general lemmas
+about {name}`Matrix.GeneralLinearGroup.map` apply to it. -/
 theorem integralGL_def :
     integralGL K ι = Matrix.GeneralLinearGroup.map (integralAdeles R K).val.toRingHom :=
   (rfl)
@@ -113,8 +138,8 @@ theorem integralGL_apply (g : GL ι (integralAdeles R K)) (i j : ι) :
       (g : Matrix ι ι (integralAdeles R K)) i j :=
   (rfl)
 
-/-- The image of an integral matrix is the matrix with the same entries, read in `𝔸_f`. Not a
-`simp` lemma: `integralGL_apply` already computes the entries. -/
+/-- The image of an integral matrix is the matrix with the same entries, read in $`\mathbb{A}_f`.
+Not a {tactic}`simp` lemma: {name}`integralGL_apply` already computes the entries. -/
 theorem coe_integralGL (g : GL ι (integralAdeles R K)) :
     (integralGL K ι g : Matrix ι ι 𝔸ᶠ[R, K]) =
       (g : Matrix ι ι (integralAdeles R K)).map (integralAdeles R K).val.toRingHom := by
@@ -128,8 +153,8 @@ theorem integralGL_inv_apply (g : GL ι (integralAdeles R K)) (i j : ι) :
       (↑g⁻¹ : Matrix ι ι (integralAdeles R K)) i j :=
   (rfl)
 
-/-- The determinant of the image in `GL_n(𝔸_f)` of a matrix of `GL_n(Ô)` is the image in `𝔸_f^×`
-of its determinant. -/
+/-- The determinant of the image in $`\operatorname{GL}_n(\mathbb{A}_f)` of a matrix of
+$`\operatorname{GL}_n(\hat{O})` is the image in $`\mathbb{A}_f^\times` of its determinant. -/
 @[simp]
 theorem det_integralGL (g : GL ι (integralAdeles R K)) :
     Matrix.GeneralLinearGroup.det (integralGL K ι g) =
@@ -137,8 +162,9 @@ theorem det_integralGL (g : GL ι (integralAdeles R K)) :
         (Matrix.GeneralLinearGroup.det g) :=
   Matrix.GeneralLinearGroup.map_det _ g
 
-/-- The determinant of the image in `GL_n(𝔸_f)` of a subgroup `H ≤ GL_n(Ô)` is the image in
-`𝔸_f^×` of the determinant of `H`. -/
+/-- The determinant of the image in $`\operatorname{GL}_n(\mathbb{A}_f)` of a subgroup
+$`H \le \operatorname{GL}_n(\hat{O})` is the image in $`\mathbb{A}_f^\times` of the determinant of
+{lean}`H`. -/
 theorem map_det_map_integralGL (H : Subgroup (GL ι (integralAdeles R K))) :
     (H.map (integralGL K ι)).map Matrix.GeneralLinearGroup.det =
       (H.map Matrix.GeneralLinearGroup.det).map
@@ -148,29 +174,32 @@ theorem map_det_map_integralGL (H : Subgroup (GL ι (integralAdeles R K))) :
   exact MonoidHom.ext fun g ↦ det_integralGL g
 
 variable (K ι) in
-/-- The inclusion `GL_n(Ô) → GL_n(𝔸_f)` is injective. -/
+/-- The inclusion $`\operatorname{GL}_n(\hat{O}) \to \operatorname{GL}_n(\mathbb{A}_f)` is
+injective. -/
 theorem integralGL_injective : Function.Injective (integralGL K ι (R := R)) :=
   Matrix.GeneralLinearGroup.map_injective Subtype.val_injective
 
-/-- A matrix in `GL_n(𝔸_f)` lies in `GL_n(Ô)` exactly when its entries and the entries of its
-inverse are integral. -/
+/-- A matrix in $`\operatorname{GL}_n(\mathbb{A}_f)` lies in $`\operatorname{GL}_n(\hat{O})` exactly
+when its entries and the entries of its inverse are integral. -/
 theorem mem_range_integralGL_iff {g : GL ι 𝔸ᶠ[R, K]} :
     g ∈ (integralGL K ι).range ↔
       (∀ i j, (g : Matrix ι ι 𝔸ᶠ[R, K]) i j ∈ integralAdeles R K) ∧
         ∀ i j, (↑g⁻¹ : Matrix ι ι 𝔸ᶠ[R, K]) i j ∈ integralAdeles R K :=
   Matrix.GeneralLinearGroup.mem_range_map_val_iff (integralAdeles R K) g
 
-/-- **Integral matrices preserve integral vectors.** For `g ∈ GL_n(Ô)`, the vector `g v` is
-integral exactly when `v` is: the entries of `g` and of `g⁻¹` are integral. -/
+/-- *Integral matrices preserve integral vectors.* For $`g \in \operatorname{GL}_n(\hat{O})`, the
+vector $`g v` is integral exactly when {lean}`v` is: the entries of {lean}`g` and of $`g^{-1}` are
+integral. -/
 theorem forall_mulVec_mem_integralAdeles_iff {g : GL ι 𝔸ᶠ[R, K]}
     (hg : g ∈ (integralGL K ι).range) {v : ι → 𝔸ᶠ[R, K]} :
     (∀ i, ((g : Matrix ι ι 𝔸ᶠ[R, K]) *ᵥ v) i ∈ integralAdeles R K) ↔
       ∀ i, v i ∈ integralAdeles R K :=
   Matrix.GeneralLinearGroup.forall_mulVec_mem_iff hg
 
-/-- **Integral matrices preserve the lattice `Ôⁱ`.** For `g ∈ GL_n(Ô)`, the preimage of the
-integral vectors `Ôⁱ` (`piIntegralAdeles R K ι`) under `g` is `Ôⁱ` itself: a vector is integral
-exactly when its image under `g` is. -/
+/-- *Integral matrices preserve the lattice $`\hat{O}^i`.* For
+$`g \in \operatorname{GL}_n(\hat{O})`, the preimage of the integral vectors $`\hat{O}^i`
+({lean}`piIntegralAdeles R K ι`) under {lean}`g` is $`\hat{O}^i` itself: a vector is integral
+exactly when its image under {lean}`g` is. -/
 theorem comap_piIntegralAdeles_eq_of_mem_range_integralGL {g : GL ι 𝔸ᶠ[R, K]}
     (hg : g ∈ (integralGL K ι).range) :
     (piIntegralAdeles R K ι).comap (g : Matrix ι ι 𝔸ᶠ[R, K]).mulVecLin.toAddMonoidHom =
@@ -179,8 +208,9 @@ theorem comap_piIntegralAdeles_eq_of_mem_range_integralGL {g : GL ι 𝔸ᶠ[R, 
   rw [mem_comap_piIntegralAdeles, forall_mulVec_mem_integralAdeles_iff hg,
     mem_piIntegralAdeles]
 
-/-- A matrix in `GL_n(K)` of determinant `1` whose entries are integral at every finite place,
-that is whose diagonal images in `𝔸_f` lie in `Ô`, comes from `SL_n(R)`. -/
+/-- A matrix in $`\operatorname{GL}_n(K)` of determinant $`1` whose entries are integral at every
+finite place, that is whose diagonal images in $`\mathbb{A}_f` lie in {forward_lean}`Ô`, comes from
+$`\operatorname{SL}_n(R)`. -/
 theorem mem_range_mapGL_of_det_eq_one {γ : GL ι K}
     (hdet : Matrix.GeneralLinearGroup.det γ = 1)
     (hint : ∀ i j, algebraMap K 𝔸ᶠ[R, K] ((γ : Matrix ι ι K) i j) ∈ integralAdeles R K) :
@@ -193,19 +223,21 @@ theorem mem_range_mapGL_of_det_eq_one {γ : GL ι K}
     (congrArg Subtype.val hσ))⟩
 
 variable (K ι) in
-/-- The inclusion `GL_n(Ô) → GL_n(𝔸_f)` is an open embedding, as `Ô ⊆ 𝔸_f` is one. -/
+/-- The inclusion $`\operatorname{GL}_n(\hat{O}) \to \operatorname{GL}_n(\mathbb{A}_f)` is an open
+embedding, as $`\hat{O} \subseteq \mathbb{A}_f` is one. -/
 theorem isOpenEmbedding_integralGL : IsOpenEmbedding (integralGL K ι (R := R)) :=
   (isOpen_integralAdeles R K).isOpenEmbedding_subtypeVal.generalLinearGroup_map
 
 variable (K ι) in
-/-- The inclusion `GL_n(Ô) → GL_n(𝔸_f)` is continuous. -/
+/-- The inclusion $`\operatorname{GL}_n(\hat{O}) \to \operatorname{GL}_n(\mathbb{A}_f)` is
+continuous. -/
 theorem continuous_integralGL : Continuous (integralGL K ι (R := R)) :=
   (isOpenEmbedding_integralGL K ι).continuous
 
 variable (ι) in
-/-- Entrywise membership in the image of a subgroup `H ≤ GL_n(Ô)`, when membership in `H` is a
-condition `P` on the matrix entries: integral entries, integral inverse entries, and `P` for the
-matrix of entries viewed in `Ô`. -/
+/-- Entrywise membership in the image of a subgroup $`H \le \operatorname{GL}_n(\hat{O})`, when
+membership in {lean}`H` is a condition {lean}`P` on the matrix entries: integral entries, integral
+inverse entries, and {lean}`P` for the matrix of entries viewed in {forward_lean}`Ô`. -/
 theorem mem_map_integralGL_iff {H : Subgroup (GL ι (integralAdeles R K))}
     {P : Matrix ι ι (integralAdeles R K) → Prop} (hH : ∀ h, h ∈ H ↔ P h)
     {g : GL ι 𝔸ᶠ[R, K]} :
@@ -215,7 +247,7 @@ theorem mem_map_integralGL_iff {H : Subgroup (GL ι (integralAdeles R K))}
           P (Matrix.of fun i j ↦ ⟨_, hg i j⟩) :=
   Matrix.GeneralLinearGroup.mem_map_map_val_iff hH
 
-/-! ### Components at the finite places -/
+/-! # Components at the finite places -/
 
 /-- The integral projection of a matrix gives its adelic component after inclusion into
 the completion. -/
@@ -262,9 +294,10 @@ def integralGLResiduePi {σ : Type*} (w : σ → HeightOneSpectrum R) :
       (IsLocalRing.residue ((w i).adicCompletionIntegers K))
       (GeneralLinearGroup.map (integralProj K (w i)) g) := (rfl)
 
-/-- **Almost all components are integral.** The component at `v` of a matrix of `GL_n(𝔸_f)` lies
-in the image `GL_n(𝒪_v)` of the general linear group over the local integers for all but finitely
-many finite places `v`: the entries of the matrix and of its inverse are integral there. -/
+/-- *Almost all components are integral.* The component at $`v` of a matrix of
+$`\operatorname{GL}_n(\mathbb{A}_f)` lies in the image $`\operatorname{GL}_n(\mathcal{O}_v)` of the
+general linear group over the local integers for all but finitely many finite places $`v`: the
+entries of the matrix and of its inverse are integral there. -/
 theorem eventually_map_proj_mem_range (g : GL ι 𝔸ᶠ[R, K]) :
     ∀ᶠ v in Filter.cofinite, Matrix.GeneralLinearGroup.map (proj K v).toRingHom g ∈
       (Matrix.GeneralLinearGroup.map (n := ι) (v.adicCompletionIntegers K).subtype).range := by
@@ -282,9 +315,11 @@ theorem eventually_map_proj_mem_range (g : GL ι 𝔸ᶠ[R, K]) :
     proj_apply] using And.intro h₁ h₂
 
 variable (K ι) in
-/-- Assemble a family of local integral matrices `k v ∈ GL_n(𝒪_v)` into a global matrix in
-`GL_n(𝔸_f)`: combine them into a matrix over `Ô` via `Matrix.GeneralLinearGroup.piEquiv.symm`
-and `integralAdelesEquivPi.symm`, then include it with `integralGL`. -/
+/-- Assemble a family of local integral matrices $`k v \in \operatorname{GL}_n(\mathcal{O}_v)` into
+a global matrix in $`\operatorname{GL}_n(\mathbb{A}_f)`: combine them into a matrix over
+{forward_lean}`Ô` via the inverse ({name}`MulEquiv.symm`) of
+{name}`Matrix.GeneralLinearGroup.piEquiv` and the inverse of {name}`integralAdelesEquivPi`, then
+include it with {name}`integralGL`. -/
 def ofLocalIntegralGL :
     (∀ v : HeightOneSpectrum R, GL ι (v.adicCompletionIntegers K)) →* GL ι 𝔸ᶠ[R, K] :=
   (integralGL K ι).comp
@@ -292,7 +327,8 @@ def ofLocalIntegralGL :
       (Matrix.GeneralLinearGroup.piEquiv
         (fun v : HeightOneSpectrum R ↦ v.adicCompletionIntegers K)).symm.toMonoidHom)
 
-/-- The component at `v` of `ofLocalIntegralGL K ι k` is `k v`, viewed in `GL_n(K_v)`. -/
+/-- The component at {lean}`v` of {lean}`ofLocalIntegralGL K ι k` is {lean}`k v`, viewed in
+$`\operatorname{GL}_n(K_v)`. -/
 @[simp]
 theorem map_proj_ofLocalIntegralGL
     (k : ∀ v : HeightOneSpectrum R, GL ι (v.adicCompletionIntegers K))
@@ -304,14 +340,15 @@ theorem map_proj_ofLocalIntegralGL
     simp [ofLocalIntegralGL, integralGL_apply, ← coe_integralProj_apply,
       integralProj_integralAdelesEquivPi_symm]
 
-/-- Every matrix assembled from local integral matrices lies in the range of `integralGL`. -/
+/-- Every matrix assembled from local integral matrices lies in the range of {name}`integralGL`. -/
 theorem ofLocalIntegralGL_mem_range_integralGL
     (k : ∀ v : HeightOneSpectrum R, GL ι (v.adicCompletionIntegers K)) :
     ofLocalIntegralGL K ι k ∈ (integralGL K ι).range :=
   ⟨_, rfl⟩
 
-/-- If every entry of `g ∈ GL_n(𝔸_f)` is integral at a finite place `v`, then the determinant of
-any saturating matrix `u` of `g` is a local unit at `v`. -/
+/-- If every entry of $`g \in \operatorname{GL}_n(\mathbb{A}_f)` is integral at a finite place
+{lean}`v`, then the determinant of any saturating matrix {lean}`u` of {lean}`g` is a local unit at
+{lean}`v`. -/
 theorem _root_.Matrix.GeneralLinearGroup.IsSaturating.valued_det_apply_eq_one_of_forall_mem
     {g u : GL ι 𝔸ᶠ[R, K]} (hu : Matrix.GeneralLinearGroup.IsSaturating (integralAdeles R K) g u)
     {v : HeightOneSpectrum R}

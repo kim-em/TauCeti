@@ -13,6 +13,8 @@ import TauCeti.Algebra.Homology.Linear
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient action on normalized Hochschild chains
 

@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Dagger.WeakCompletion.Quotient
 import TauCeti.RingTheory.AdicCompletion.AlgHom
 import TauCeti.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Weak-completion Frobenius on the completed generic field
 
@@ -19,7 +21,7 @@ the completed generic field, with the prescribed power map on its residue field.
 
 ## References
 
-* [N. Tsuzuki, *Minimal slope conjecture of F-isocrystals*](https://arxiv.org/abs/1910.03871v3),
+* [N. Tsuzuki, _Minimal slope conjecture of F-isocrystals_](https://arxiv.org/abs/1910.03871v3),
   §3.1.
 -/
 

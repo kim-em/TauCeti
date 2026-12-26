@@ -9,47 +9,53 @@ public import TauCeti.RingTheory.Deformation.FirstOrder
 public import TauCeti.RingTheory.PowerSeries.Jet
 import TauCeti.RingTheory.Polynomial.Truncated.Derivative
 import TauCeti.RingTheory.PowerSeries.Matrix.Jet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constancy criterion for power-series deformations
 
-Let `K` be a commutative `ℚ`-algebra, `G` a group with a normal subgroup `N`, and
-`ρ_∞ : G →* GL_r(K⟦t⟧)` a representation with constant determinant reducing to `ρ₀ : G →* GL_r(K)`
-modulo `t`. Write `B_k = K[t]/(t^{k+1})` (`AdjoinRoot (X ^ (k + 1))`). The *constancy criterion*
-of Landesman and Litt says: if for every `k ≥ 0` and every deformation `γ : G →* GL_r(B_k)` of `ρ₀`
-whose restriction to `N` is constant, the group `H¹(N, ad⁰ γ)` has no nonzero `G ⧸ N`-invariants,
-then the restriction of `ρ_∞` to `N` is conjugate over `K⟦t⟧` to the constant representation `ρ₀`,
-by a matrix congruent to the identity modulo `t`
-(`TauCeti.exists_conj_eq_map_C_of_forall_invariants_eq_bot`).
+Let $`K` be a commutative $`\mathbb{Q}`-algebra, $`G` a group with a normal subgroup $`N`, and
+$`\rho_{\infty}`, a group homomorphism from $`G` to $`GL_r(K[[t]])`, a representation with constant
+determinant reducing to $`\rho_0 : G \to GL_r(K)` modulo $`t`. Write $`B_k = K[t]/(t^{k+1})`
+({name}`AdjoinRoot` of $`X^{k+1}`). The _constancy criterion_ of Landesman and Litt says: if for
+every $`k \ge 0` and every deformation $`\gamma`, a group homomorphism from $`G` to $`GL_r(B_k)`, of
+$`\rho_0` whose restriction to $`N` is constant, the group $`H^1(N, ad^0 \gamma)` has no nonzero
+$`G / N`-invariants, then the restriction of $`\rho_{\infty}` to $`N` is conjugate over $`K[[t]]` to
+the constant representation $`\rho_0`, by a matrix congruent to the identity modulo $`t`
+({forward}`TauCeti.exists_conj_eq_map_C_of_forall_invariants_eq_bot`).
 
-The conjugating matrix is an infinite product `⋯ (1 + t³ Z₂) (1 + t² Z₁) (1 + t Z₀)` of corrections
-with constant `Zₖ`, which converges `t`-adically. Suppose `ρ_∞(m) ≡ ρ₀(m)` modulo `t^{k+1}` for
-`m ∈ N`, and write `ρ_∞(m) ≡ ρ₀(m) + t^{k+1} W(m)` modulo `t^{k+2}`. Reducing `ρ_∞` modulo
-`t^{k+1}` gives a deformation `γ` of `ρ₀` over `B_k` that is constant on `N`. Applying the
-truncated derivative `d_{k+1} : B_{k+1} → B_k[ε]`, `f ↦ f + ε f′`
-(`TauCeti.truncatedDerivative`), to `ρ_∞` modulo `t^{k+2}` gives a first-order deformation of `γ`
-with constant determinant, whose restriction to `N` is `γ + ε (k + 1) t^k W`. By Lemma 3.1.2 of
-Landesman–Litt (`TauCeti.DualNumberLift.exists_trace_eq_zero_restrict_eq_smul_const`) it is the
-conjugate of the constant lift by some `1 + εY`, so `(k + 1) t^k W(m) = Y ρ₀(m) - ρ₀(m) Y` over
-`B_k`. Comparing coefficients of `t^k` gives a constant matrix `Z` with
-`W(m) = ρ₀(m) Z - Z ρ₀(m)`, and conjugating by `1 + t^{k+1} Z` makes `ρ_∞(m) ≡ ρ₀(m)` modulo
-`t^{k+2}`. Each correction is congruent to the identity modulo `t^{k+1}`, so the partial products
-converge.
+The conjugating matrix is an infinite product $`\cdots (1 + t^3 Z_2) (1 + t^2 Z_1) (1 + t Z_0)` of
+corrections with constant $`Z_k`, which converges $`t`-adically. Suppose
+$`\rho_{\infty}(m) \equiv \rho_0(m)` modulo $`t^{k+1}` for $`m \in N`, and write
+$`\rho_{\infty}(m) \equiv \rho_0(m) + t^{k+1} W(m)` modulo $`t^{k+2}`. Reducing $`\rho_{\infty}`
+modulo $`t^{k+1}` gives a deformation $`\gamma` of $`\rho_0` over $`B_k` that is constant on $`N`.
+Applying the truncated derivative $`d_{k+1} : B_{k+1} \to B_k[\varepsilon]`,
+$`f \mapsto f + \varepsilon f'` ({name}`TauCeti.truncatedDerivative`), to $`\rho_{\infty}` modulo
+$`t^{k+2}` gives a first-order deformation of $`\gamma` with constant determinant, whose restriction
+to $`N` is $`\gamma + \varepsilon (k + 1) t^k W`. By Lemma 3.1.2 of Landesman–Litt
+({name}`TauCeti.DualNumberLift.exists_trace_eq_zero_restrict_eq_smul_const`) it is the conjugate of
+the constant lift by some $`1 + \varepsilon Y`, so $`(k + 1) t^k W(m) = Y \rho_0(m) - \rho_0(m) Y`
+over $`B_k`. Comparing coefficients of $`t^k` gives a constant matrix $`Z` with
+$`W(m) = \rho_0(m) Z - Z \rho_0(m)`, and conjugating by $`1 + t^{k+1} Z` makes
+$`\rho_{\infty}(m) \equiv \rho_0(m)` modulo $`t^{k+2}`. Each correction is congruent to the identity
+modulo $`t^{k+1}`, so the partial products converge.
 
-The hypothesis is stated with the trace-zero adjoint representation `ad⁰ γ`, as in
-`TauCeti.DualNumberLift.exists_trace_eq_zero_restrict_eq_smul_const`. Since the rank is a unit in
-the `ℚ`-algebra `B_k`, `ad γ` is the direct sum of `ad⁰ γ` and the scalars, so this hypothesis is
-implied by the same one for `ad γ`. It cannot be dropped: `TauCeti.Examples.PowerSeriesDeformation`
-gives a constant-determinant deformation of the trivial representation of `ℤ` that is not conjugate
-to a constant one.
+The hypothesis is stated with the trace-zero adjoint representation $`ad^0 \gamma`, as in
+{name}`TauCeti.DualNumberLift.exists_trace_eq_zero_restrict_eq_smul_const`. Since the rank is a unit
+in the $`\mathbb{Q}`-algebra $`B_k`, $`ad \gamma` is the direct sum of $`ad^0 \gamma` and the
+scalars, so this hypothesis is implied by the same one for $`ad \gamma`. It cannot be dropped: the
+example file TauCeti.Examples.PowerSeriesDeformation gives a constant-determinant deformation of the
+trivial representation of $`\mathbb{Z}` that is not conjugate to a constant one.
 
 ## Main results
 
-* `TauCeti.exists_conj_eq_map_C_of_forall_invariants_eq_bot`: the constancy criterion.
+* {forward}`TauCeti.exists_conj_eq_map_C_of_forall_invariants_eq_bot`: the constancy criterion.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), arXiv:2205.15352v4, Proposition 3.2.1, pp. 21–23.
 -/
 
@@ -64,11 +70,11 @@ universe u
 
 variable {K G n : Type u} [CommRing K] [Group G] [Fintype n] [DecidableEq n]
 
-/-- **The first-order analysis.** Let `ρ` agree with `ρ₀` on `N` modulo `t^{k+1}`. The
-truncated derivative of `ρ` modulo `t^{k+2}` is a first-order deformation of `γ = ρ mod t^{k+1}`
-with constant determinant, so by Landesman–Litt's Lemma 3.1.2 its restriction to `N` is the
-conjugate of the constant lift by some `1 + εY`: the `(k + 1)`-jet of `ρ′` is the commutator of
-`Y` with `ρ₀` on `N`. -/
+/-- *The first-order analysis.* Let {lean}`ρ` agree with {lean}`ρ₀` on {lean}`N` modulo $`t^{k+1}`.
+The truncated derivative of {lean}`ρ` modulo $`t^{k+2}` is a first-order deformation of
+$`\gamma = \rho \bmod t^{k+1}` with constant determinant, so by Landesman–Litt's Lemma 3.1.2 its
+restriction to {lean}`N` is the conjugate of the constant lift by some $`1 + \varepsilon Y`: the
+$`(k + 1)`-jet of $`\rho'` is the commutator of $`Y` with {lean}`ρ₀` on {lean}`N`. -/
 private theorem exists_jet_derivative_eq (N : Subgroup G) [N.Normal] (ρ₀ : G →* GL n K)
     (hN : ∀ (k : ℕ) (γ : G →* GL n (AdjoinRoot (Polynomial.X ^ (k + 1) : K[X]))),
       (GeneralLinearGroup.map (jetConstantCoeff K k)).comp γ = ρ₀ →
@@ -125,9 +131,9 @@ private theorem exists_jet_derivative_eq (N : Subgroup G) [N.Normal] (ρ₀ : G 
   rw [← hγg, ← h]
   simp [σ, Φ]
 
-/-- **Comparing coefficients of `t^k`.** If the `(k + 1)`-jet of `ρ′` is the commutator of a
-matrix `Y` over `B_k` with `ρ₀`, then `(k + 1)` times the coefficient matrix `W` of `t^{k+1}` in
-`ρ` is the commutator of a constant matrix with `ρ₀`. -/
+/-- *Comparing coefficients of $`t^k`.* If the $`(k + 1)`-jet of $`\rho'` is the commutator of a
+matrix {lean}`Y` over $`B_k` with {lean}`ρ₀`, then $`(k + 1)` times the coefficient matrix $`W` of
+$`t^{k+1}` in {lean}`ρ` is the commutator of a constant matrix with {lean}`ρ₀`. -/
 private theorem exists_smul_map_coeff_eq (N : Subgroup G) (ρ₀ : G →* GL n K)
     (ρ : G →* GL n K⟦X⟧) (k : ℕ) (Y : Matrix n n (AdjoinRoot (Polynomial.X ^ (k + 1) : K[X])))
     (hY : ∀ g ∈ N, ∀ i j, jet K (k + 1) (d⁄dX ((ρ g : Matrix n n K⟦X⟧) i j)) =
@@ -157,9 +163,10 @@ private theorem exists_smul_map_coeff_eq (N : Subgroup G) (ρ₀ : G →* GL n K
   push_cast
   ring
 
-/-- **The correction.** If `ρ` agrees with `ρ₀` on `N` modulo `t^{k+1}`, and the coefficient
-matrix `W` of `t^{k+1}` in `ρ` satisfies `W + Z ρ₀ - ρ₀ Z = 0` on `N`, then conjugating by
-`1 + t^{k+1} Z` makes `ρ` agree with `ρ₀` on `N` modulo `t^{k+2}`. -/
+/-- *The correction.* If {lean}`ρ` agrees with {lean}`ρ₀` on {lean}`N` modulo $`t^{k+1}`, and the
+coefficient matrix $`W` of $`t^{k+1}` in {lean}`ρ` satisfies $`W + Z \rho_0 - \rho_0 Z = 0` on
+{lean}`N`, then conjugating by $`1 + t^{k+1} Z` makes {lean}`ρ` agree with {lean}`ρ₀` on {lean}`N`
+modulo $`t^{k+2}`. -/
 private theorem exists_conj_map_jet_eq (N : Subgroup G) (ρ₀ : G →* GL n K)
     (ρ : G →* GL n K⟦X⟧) (k : ℕ)
     (hk : ∀ g ∈ N, GeneralLinearGroup.map (jet K (k + 1)).toRingHom (ρ g) =
@@ -214,9 +221,9 @@ private theorem exists_conj_map_jet_eq (N : Subgroup G) (ρ₀ : G →* GL n K)
   rw [← sub_eq_zero, ← hZa]
   abel
 
-/-- **The inductive step of the constancy criterion.** If `ρ` agrees with the constant
-representation `ρ₀` on `N` modulo `t^{k+1}`, then conjugating by a matrix congruent to the
-identity modulo `t^{k+1}` makes it agree with `ρ₀` on `N` modulo `t^{k+2}`. -/
+/-- *The inductive step of the constancy criterion.* If {lean}`ρ` agrees with the constant
+representation {lean}`ρ₀` on {lean}`N` modulo $`t^{k+1}`, then conjugating by a matrix congruent to
+the identity modulo $`t^{k+1}` makes it agree with {lean}`ρ₀` on {lean}`N` modulo $`t^{k+2}`. -/
 private theorem exists_step [Algebra ℚ K] (N : Subgroup G) [N.Normal] (ρ₀ : G →* GL n K)
     (hN : ∀ (k : ℕ) (γ : G →* GL n (AdjoinRoot (Polynomial.X ^ (k + 1) : K[X]))),
       (GeneralLinearGroup.map (jetConstantCoeff K k)).comp γ = ρ₀ →
@@ -242,12 +249,14 @@ private theorem exists_step [Algebra ℚ K] (N : Subgroup G) [N.Normal] (ρ₀ :
   rw [this, neg_mul, mul_neg, Matrix.smul_mul, Matrix.mul_smul]
   abel
 
-/-- **The constancy criterion** (Landesman–Litt, Proposition 3.2.1). Let `K` be a commutative
-`ℚ`-algebra, `N` a normal subgroup of `G`, and `ρ : G →* GL_r(K⟦t⟧)` a representation with
-constant determinant reducing to `ρ₀` modulo `t`. Suppose that for every `k` and every deformation
-`γ : G →* GL_r(K[t]/(t^{k+1}))` of `ρ₀` whose restriction to `N` is constant, `H¹(N, ad⁰ γ)` has
-no nonzero `G ⧸ N`-invariants. Then some `P ∈ GL_r(K⟦t⟧)` congruent to the identity modulo `t`
-conjugates the restriction of `ρ` to `N` to the constant representation `ρ₀`. -/
+/-- *The constancy criterion* (Landesman–Litt, Proposition 3.2.1). Let {lean}`K` be a commutative
+$`\mathbb{Q}`-algebra, {lean}`N` a normal subgroup of {lean}`G`, and $`\rho`, a group homomorphism
+from $`G` to $`GL_r(K[[t]])`, a representation with constant determinant reducing to {lean}`ρ₀`
+modulo $`t`. Suppose that for every $`k` and every deformation $`\gamma`, a group homomorphism from
+$`G` to $`GL_r(K[t]/(t^{k+1}))`, of {lean}`ρ₀` whose restriction to {lean}`N` is constant,
+$`H^1(N, ad^0 \gamma)` has no nonzero $`G / N`-invariants. Then some $`P \in GL_r(K[[t]])` congruent
+to the identity modulo $`t` conjugates the restriction of {lean}`ρ` to {lean}`N` to the constant
+representation {lean}`ρ₀`. -/
 theorem exists_conj_eq_map_C_of_forall_invariants_eq_bot [Algebra ℚ K] (N : Subgroup G)
     [N.Normal] (ρ₀ : G →* GL n K) (ρ : G →* GL n K⟦X⟧)
     (h₀ : (GeneralLinearGroup.map (constantCoeff (R := K))).comp ρ = ρ₀)

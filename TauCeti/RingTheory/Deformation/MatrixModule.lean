@@ -10,81 +10,93 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import TauCeti.RingTheory.Deformation.Module
 
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module deformations are lifts up to strict conjugation
 
-Let `ρbar : G →* GL n k` be a residual representation and `A` an object of the Artinian
-coefficient category `C_Λ`. Deformations of `ρbar` to `A` have a matrix description, by lifts
-`G →* GL n A` and their strict classes (`TauCeti.Deformation.Lift`,
-`TauCeti.Deformation.StrictClass`), and a module description, by free `A`-modules with an action
-of `G` and an identification of their reduction with `kⁿ`
-(`TauCeti.Deformation.ModuleDeformation`). This file shows that the two descriptions agree: there
-are bijections, natural in `A`,
-* between lifts of `ρbar` to `A` and isomorphism classes of framed module deformations, and
+Let $`\bar{\rho}`, a monoid homomorphism from $`G` to $`\operatorname{GL}(n, k)`, be a residual
+representation and $`A` an object of the Artinian coefficient category $`C_{\Lambda}`. Deformations
+of $`\bar{\rho}` to $`A` have a matrix description, by lifts (monoid homomorphisms from $`G` to
+$`\operatorname{GL}(n, A)`) and their strict classes ({name}`TauCeti.Deformation.Lift`,
+{name}`TauCeti.Deformation.StrictClass`), and a module description, by free $`A`-modules with an
+action of $`G` and an identification of their reduction with $`k^n`
+({name}`TauCeti.Deformation.ModuleDeformation`). This file shows that the two descriptions agree:
+there are bijections, natural in $`A`,
+* between lifts of $`\bar{\rho}` to $`A` and isomorphism classes of framed module deformations, and
 * between strict classes of lifts and isomorphism classes of module deformations.
 
-A basis `b` of a module deformation `V` lifting the standard basis of `kⁿ` turns the action of `G`
-into the lift `g ↦ [ρ(g)]_b` of matrices in `b`: these matrices reduce to `ρbar g`, and since `A`
-is local they are invertible, even when `G` is only a monoid. Conversely a lift `ρ` acts on the
-free module of rank `n` through its matrices in the standard basis, which reduces to the standard
-basis of `kⁿ`. Isomorphisms of module deformations reduce to the identity of `kⁿ`, so they
-preserve the matrices in bases lifting the standard basis; this is why framed module deformations
-up to isomorphism are exactly lifts. Two bases `b`, `b'` lifting the standard basis differ by the
-change-of-basis matrix `b'.toMatrix b`, which reduces to the identity, so it lies in the strict
-kernel `Γ̂ₙ(A)` and conjugates the lift in `b` to the lift in `b'`; conversely every element of
-the strict kernel arises in this way. Forgetting the framing therefore matches isomorphism classes
-of module deformations with strict classes of lifts, and not with the coarser `GL n A`-conjugacy
-classes.
+A basis $`b` of a module deformation $`V` lifting the standard basis of $`k^n` turns the action of
+$`G` into the lift $`g \mapsto [\rho(g)]_b` of matrices in $`b`: these matrices reduce to
+$`\bar{\rho}(g)`, and since $`A` is local they are invertible, even when $`G` is only a monoid.
+Conversely a lift $`\rho` acts on the free module of rank $`n` through its matrices in the standard
+basis, which reduces to the standard basis of $`k^n`. Isomorphisms of module deformations reduce to
+the identity of $`k^n`, so they preserve the matrices in bases lifting the standard basis; this is
+why framed module deformations up to isomorphism are exactly lifts. Two bases $`b`, $`b'` lifting
+the standard basis differ by the change-of-basis matrix {name}`Module.Basis.toMatrix` of $`b'` and
+$`b`, which reduces to the identity, so it lies in the strict kernel $`\hat{\Gamma}_n(A)` and
+conjugates the lift in $`b` to the lift in $`b'`; conversely every element of the strict kernel
+arises in this way. Forgetting the framing therefore matches isomorphism classes of module
+deformations with strict classes of lifts, and not with the coarser
+$`\operatorname{GL}(n, A)`-conjugacy classes.
 
-The underlying module of the framed module deformation of a lift is `Fin (Fintype.card n) → A`,
-with its standard basis reindexed by `n`, rather than `n → A`: the carrier of a module deformation
-lives in the universe of `k`, while `n` may live in a larger universe. For the same reason the
-functors of module deformations take values in a larger universe than the functors of lifts, and
-the natural isomorphisms of functors are stated after lifting universes along `uliftFunctor`.
+The underlying module of the framed module deformation of a lift is
+$`\operatorname{Fin}(\operatorname{card}(n)) \to A`, with its standard basis reindexed by $`n`,
+rather than $`n \to A`: the carrier of a module deformation lives in the universe of $`k`, while
+$`n` may live in a larger universe. For the same reason the functors of module deformations take
+values in a larger universe than the functors of lifts, and the natural isomorphisms of functors are
+stated after lifting universes along {name}`CategoryTheory.uliftFunctor`.
 
 ## Main definitions
 
-* `TauCeti.Deformation.ModuleDeformation.toLift D b hb`: the lift given by the matrices of the
-  action of a module deformation in a basis `b` lifting the standard basis of `kⁿ`.
-* `TauCeti.Deformation.FramedModuleDeformation.toLift D`: the lift of a framed module deformation,
-  in its framing.
-* `TauCeti.Deformation.FramedModuleDeformation.ofLift ρ`: the framed module deformation of a lift.
-* `TauCeti.Deformation.liftEquivFramedModuleDeformationClass ρbar A`: the bijection between lifts
-  and isomorphism classes of framed module deformations.
-* `TauCeti.Deformation.strictClassEquivModuleDeformationClass ρbar A`: the bijection between
-  strict classes of lifts and isomorphism classes of module deformations.
-* `TauCeti.Deformation.liftFunctorIsoFramedModuleDeformationFunctor Λ ρbar` and
-  `TauCeti.Deformation.strictClassFunctorIsoModuleDeformationFunctor Λ ρbar`: the corresponding
-  natural isomorphisms `Lift_ρbar ≅ Def^{mod,□}_ρbar` and `Def_ρbar ≅ Def^mod_ρbar`.
+* {forward}`TauCeti.Deformation.ModuleDeformation.toLift` applied to $`D`, $`b` and $`hb`: the lift
+  given by the matrices of the action of a module deformation in a basis $`b` lifting the standard
+  basis of $`k^n`.
+* {forward}`TauCeti.Deformation.FramedModuleDeformation.toLift` applied to $`D`: the lift of a
+  framed module deformation, in its framing.
+* {forward}`TauCeti.Deformation.FramedModuleDeformation.ofLift` applied to $`\rho`: the framed
+  module deformation of a lift.
+* {forward}`TauCeti.Deformation.liftEquivFramedModuleDeformationClass` applied to $`\bar{\rho}`
+  (ρbar) and $`A`: the bijection between lifts and isomorphism classes of framed module
+  deformations.
+* {forward}`TauCeti.Deformation.strictClassEquivModuleDeformationClass` applied to $`\bar{\rho}`
+  (ρbar) and $`A`: the bijection between strict classes of lifts and isomorphism classes of module
+  deformations.
+* {forward}`TauCeti.Deformation.liftFunctorIsoFramedModuleDeformationFunctor` and
+  {forward}`TauCeti.Deformation.strictClassFunctorIsoModuleDeformationFunctor`, applied to
+  $`\Lambda` and $`\bar{\rho}` (ρbar): the corresponding natural isomorphisms
+  $`\operatorname{Lift}_{\bar{\rho}} \cong \operatorname{Def}^{\mathrm{mod},\square}_{\bar{\rho}}`
+  and $`\operatorname{Def}_{\bar{\rho}} \cong \operatorname{Def}^{\mathrm{mod}}_{\bar{\rho}}`.
 
 ## Main results
 
-* `TauCeti.Deformation.ModuleDeformation.toLift_map_equiv`: an isomorphism of module deformations
-  preserves the lift in a basis and its image.
-* `TauCeti.Deformation.ModuleDeformation.toLift_baseChange`: the lift of a base change is the
-  pushforward of the lift.
-* `TauCeti.Deformation.ModuleDeformation.exists_smul_toLift_eq`: changing the basis conjugates the
-  lift by the change-of-basis matrix, an element of the strict kernel, and
-  `TauCeti.Deformation.ModuleDeformation.exists_toLift_eq_smul`: every strict conjugate of the
-  lift arises from a change of basis.
-* `TauCeti.Deformation.FramedModuleDeformation.nonempty_equiv_iff`: two framed module deformations
-  are isomorphic exactly when they have the same lift.
-* `TauCeti.Deformation.strictClassEquivModuleDeformationClass_mk`: the strict class of a lift
-  corresponds to the class of the module deformation obtained by forgetting the framing, and
-  `TauCeti.Deformation.strictClassEquivModuleDeformationClass_symm_mk`: the class of a module
-  deformation corresponds to the strict class of its lift in any basis lifting the standard basis
-  of `kⁿ`.
-* `TauCeti.Deformation.ModuleDeformation.det_toLift_apply`,
-  `TauCeti.Deformation.ModuleDeformation.trace_toLift_apply` and
-  `TauCeti.Deformation.ModuleDeformation.charpoly_toLift_apply`: the determinant, trace and
+* {forward}`TauCeti.Deformation.ModuleDeformation.toLift_map_equiv`: an isomorphism of module
+  deformations preserves the lift in a basis and its image.
+* {forward}`TauCeti.Deformation.ModuleDeformation.toLift_baseChange`: the lift of a base change is
+  the pushforward of the lift.
+* {forward}`TauCeti.Deformation.ModuleDeformation.exists_smul_toLift_eq`: changing the basis
+  conjugates the lift by the change-of-basis matrix, an element of the strict kernel, and
+  {forward}`TauCeti.Deformation.ModuleDeformation.exists_toLift_eq_smul`: every strict conjugate of
+  the lift arises from a change of basis.
+* {forward}`TauCeti.Deformation.FramedModuleDeformation.nonempty_equiv_iff`: two framed module
+  deformations are isomorphic exactly when they have the same lift.
+* {forward}`TauCeti.Deformation.strictClassEquivModuleDeformationClass_mk`: the strict class of a
+  lift corresponds to the class of the module deformation obtained by forgetting the framing, and
+  {forward}`TauCeti.Deformation.strictClassEquivModuleDeformationClass_symm_mk`: the class of a
+  module deformation corresponds to the strict class of its lift in any basis lifting the standard
+  basis of $`k^n`.
+* {forward}`TauCeti.Deformation.ModuleDeformation.det_toLift_apply`,
+  {forward}`TauCeti.Deformation.ModuleDeformation.trace_toLift_apply` and
+  {forward}`TauCeti.Deformation.ModuleDeformation.charpoly_toLift_apply`: the determinant, trace and
   characteristic polynomial of the lift in any basis are those of the action.
 
 ## References
 
-* B. Mazur, *Deforming Galois representations*, in *Galois groups over `ℚ`*, MSRI Publ. 16
+* B. Mazur, _Deforming Galois representations_, in _Galois groups over $`\mathbb{Q}`_, MSRI Publ. 16
   (1989), 385–437, §1.2.
-* M. Kisin, *Lectures on deformations of Galois representations* (Clay Mathematics Institute
+* M. Kisin, _Lectures on deformations of Galois representations_ (Clay Mathematics Institute
   summer school notes), Lecture 1, Remark (1.1.2)(1),
   https://people.math.harvard.edu/~kisin/notes/notes.pdf.
 -/
@@ -112,23 +124,23 @@ variable (D : ModuleDeformation ρbar A) (b : Module.Basis n A.obj.left D)
   (hb : ∀ i, D.reduction (b i) = Pi.single i 1)
 
 include hb in
-/-- The augmentation of a coordinate in a basis lifting the standard basis of `kⁿ` is the
+/-- The augmentation of a coordinate in a basis lifting the standard basis of $`k^n` is the
 corresponding coordinate of the reduction. -/
 private theorem augmentation_repr (v : D) (i : n) :
     A.augmentation (b.repr v i) = D.reduction v i :=
   (congrFun (D.reduction_eq_augmentation_repr b hb v) i).symm
 
 include hb in
-/-- In a basis lifting the standard basis of `kⁿ`, the matrix of the action of `g` reduces to
-`ρbar g`. -/
+/-- In a basis lifting the standard basis of $`k^n`, the matrix of the action of {lean}`g` reduces
+to {lean}`ρbar g`. -/
 theorem map_augmentation_toMatrix_action (g : G) :
     (LinearMap.toMatrix b b (D.action g)).map A.augmentation = (ρbar g : Matrix n n k) := by
   ext i j
   simp [LinearMap.toMatrix_apply, D.augmentation_repr b hb, D.reduction_action, hb]
 
 include hb in
-/-- In a basis lifting the standard basis of `kⁿ`, the matrix of the action of `g` is invertible:
-its determinant reduces to the nonzero determinant of `ρbar g`. -/
+/-- In a basis lifting the standard basis of $`k^n`, the matrix of the action of {lean}`g` is
+invertible: its determinant reduces to the nonzero determinant of {lean}`ρbar g`. -/
 private theorem isUnit_toMatrix_action (g : G) : IsUnit (LinearMap.toMatrix b b (D.action g)) := by
   rw [isUnit_iff_isUnit_det, isUnit_iff_augmentation_ne_zero]
   have h := (A.augmentation : A.obj.left →+* k).map_det (LinearMap.toMatrix b b (D.action g))
@@ -137,8 +149,8 @@ private theorem isUnit_toMatrix_action (g : G) : IsUnit (LinearMap.toMatrix b b 
   rw [h]
   exact ((isUnit_iff_isUnit_det _).mp (ρbar g).isUnit).ne_zero
 
-/-- The *lift of a module deformation in a basis* `b` lifting the standard basis of `kⁿ`: `g`
-goes to the matrix of its action in `b`. -/
+/-- The _lift of a module deformation in a basis_ {lean}`b` lifting the standard basis of $`k^n`:
+$`g` goes to the matrix of its action in {lean}`b`. -/
 noncomputable def toLift : Lift ρbar A where
   toMonoidHom := IsUnit.liftRight ((LinearMap.toMatrixAlgEquiv b).toMonoidHom.comp D.action)
     fun g ↦ D.isUnit_toMatrix_action b hb g
@@ -155,7 +167,8 @@ noncomputable def toLift : Lift ρbar A where
     -- The matrix of the unit `IsUnit.liftRight _ _ g` is the matrix of the action of `g`.
     exact congrFun₂ (D.map_augmentation_toMatrix_action b hb g) i j
 
-/-- The matrix of the lift `D.toLift b hb` at `g` is the matrix of the action of `g` in `b`. -/
+/-- The matrix of the lift {lean}`D.toLift b hb` at {lean}`g` is the matrix of the action of
+{lean}`g` in {lean}`b`. -/
 @[simp]
 theorem coe_toLift_apply (g : G) :
     (D.toLift b hb g : Matrix n n A.obj.left) = LinearMap.toMatrix b b (D.action g) :=
@@ -188,8 +201,8 @@ private theorem toLift_congr (D : ModuleDeformation ρbar A) {b b' : Module.Basi
   subst h
   rfl
 
-/-- An isomorphism `e` of module deformations sends the lift in a basis `b` to the lift in the
-basis `e ∘ b`. -/
+/-- An isomorphism {lean}`e` of module deformations sends the lift in a basis {lean}`b` to the lift
+in the basis $`e \circ b`. -/
 theorem toLift_map_equiv {D D' : ModuleDeformation ρbar A} (e : D.Equiv D')
     (b : Module.Basis n A.obj.left D) (hb : ∀ i, D.reduction (b i) = Pi.single i 1) :
     D'.toLift (b.map e.toLinearEquiv) (fun i ↦ by simpa using hb i) = D.toLift b hb := by
@@ -235,7 +248,7 @@ theorem exists_smul_toLift_eq :
 
 include hb in
 /-- Every conjugate of the lift of a module deformation by an element of the strict kernel is the
-lift in another basis lifting the standard basis of `kⁿ`. -/
+lift in another basis lifting the standard basis of $`k^n`. -/
 theorem exists_toLift_eq_smul (a : A.strictKernel n) :
     ∃ (b' : Module.Basis n A.obj.left D) (hb' : ∀ i, D.reduction (b' i) = Pi.single i 1),
       D.toLift b' hb' = a • D.toLift b hb := by
@@ -267,7 +280,7 @@ namespace FramedModuleDeformation
 
 variable {ρbar : G →* GL n k} {A B : ArtinLocalAlg Λ k}
 
-/-- The *lift of a framed module deformation*: the matrices of the action in the framing. -/
+/-- The _lift of a framed module deformation_: the matrices of the action in the framing. -/
 -- An abbreviation, so that the lemmas about `ModuleDeformation.toLift` apply to it.
 noncomputable abbrev toLift (D : FramedModuleDeformation ρbar A) : Lift ρbar A :=
   D.toModuleDeformation.toLift D.basis D.reduction_basis
@@ -311,14 +324,15 @@ theorem nonempty_equiv_iff {D D' : FramedModuleDeformation ρbar A} :
 section OfLift
 
 variable (n) in
-/-- The standard basis of `Fin (Fintype.card n) → A`, reindexed by `n`. -/
+/-- The standard basis of $`\operatorname{Fin}(\operatorname{card}(n)) \to A`, reindexed by
+{lean}`n`. -/
 private noncomputable def stdBasis (A : ArtinLocalAlg Λ k) :
     Module.Basis n A.obj.left (Fin (Fintype.card n) → A.obj.left) :=
   (Pi.basisFun A.obj.left (Fin (Fintype.card n))).reindex (Fintype.equivFin n).symm
 
 variable (n) in
-/-- The reduction map `Fin (Fintype.card n) → A` to `kⁿ`: the augmentations of the coordinates in
-the standard basis reindexed by `n`. -/
+/-- The reduction map $`\operatorname{Fin}(\operatorname{card}(n)) \to A` to $`k^n`: the
+augmentations of the coordinates in the standard basis reindexed by {lean}`n`. -/
 private noncomputable def stdReduction (A : ArtinLocalAlg Λ k) :
     (Fin (Fintype.card n) → A.obj.left) →ₛₗ[(A.augmentation : A.obj.left →+* k)] n → k where
   toFun v i := A.augmentation ((stdBasis n A).repr v i)
@@ -331,9 +345,9 @@ private theorem stdReduction_apply (A : ArtinLocalAlg Λ k) (v : Fin (Fintype.ca
     (i : n) : stdReduction n A v i = A.augmentation ((stdBasis n A).repr v i) :=
   rfl
 
-/-- The *framed module deformation of a lift* `ρ`: the free module `Fin (Fintype.card n) → A`,
-on which `g` acts by the matrix `ρ g` in the standard basis reindexed by `n`, framed by that
-basis. -/
+/-- The _framed module deformation of a lift_ {lean}`ρ`: the free module
+$`\operatorname{Fin}(\operatorname{card}(n)) \to A`, on which $`g` acts by the matrix $`\rho g` in
+the standard basis reindexed by {lean}`n`, framed by that basis. -/
 noncomputable def ofLift (ρ : Lift ρbar A) : FramedModuleDeformation ρbar A where
   carrier := Fin (Fintype.card n) → A.obj.left
   action :=
@@ -365,15 +379,15 @@ noncomputable def ofLift (ρ : Lift ρbar A) : FramedModuleDeformation ρbar A w
   reduction_basis i := funext fun j ↦ by
     simp [stdReduction_apply, Finsupp.single_apply, Pi.single_apply, eq_comm]
 
-/-- In the framed module deformation of a lift `ρ`, `g` acts by the matrix `ρ g` in the
-framing. -/
+/-- In the framed module deformation of a lift {lean}`ρ`, {lean}`g` acts by the matrix {lean}`ρ g`
+in the framing. -/
 @[simp]
 theorem ofLift_action_apply (ρ : Lift ρbar A) (g : G) :
     (ofLift ρ).action g =
       Matrix.toLin (ofLift ρ).basis (ofLift ρ).basis (ρ g : Matrix n n A.obj.left) :=
   (rfl)
 
-/-- The lift of the framed module deformation of a lift `ρ` is `ρ`. -/
+/-- The lift of the framed module deformation of a lift {lean}`ρ` is {lean}`ρ`. -/
 @[simp]
 theorem toLift_ofLift (ρ : Lift ρbar A) : (ofLift ρ).toLift = ρ := by
   ext g : 1
@@ -388,8 +402,8 @@ namespace ModuleDeformation
 
 variable {ρbar : G →* GL n k} {A : ArtinLocalAlg Λ k}
 
-/-- The lifts of a module deformation in two bases lifting the standard basis of `kⁿ` have the same
-strict class. -/
+/-- The lifts of a module deformation in two bases lifting the standard basis of $`k^n` have the
+same strict class. -/
 theorem mk_toLift_eq_mk_toLift (D : ModuleDeformation ρbar A) {b b' : Module.Basis n A.obj.left D}
     (hb : ∀ i, D.reduction (b i) = Pi.single i 1) (hb' : ∀ i, D.reduction (b' i) = Pi.single i 1) :
     StrictClass.mk (D.toLift b hb) = StrictClass.mk (D.toLift b' hb') := by
@@ -397,7 +411,7 @@ theorem mk_toLift_eq_mk_toLift (D : ModuleDeformation ρbar A) {b b' : Module.Ba
   exact StrictClass.mk_eq_mk_iff.mpr ⟨a, h⟩
 
 /-- Isomorphic module deformations have lifts with the same strict class, in any bases lifting the
-standard basis of `kⁿ`. -/
+standard basis of $`k^n`. -/
 theorem mk_toLift_eq_of_equiv {D D' : ModuleDeformation ρbar A} (e : D.Equiv D')
     {b : Module.Basis n A.obj.left D} {b' : Module.Basis n A.obj.left D'}
     (hb : ∀ i, D.reduction (b i) = Pi.single i 1) (hb' : ∀ i, D'.reduction (b' i) = Pi.single i 1) :
@@ -411,9 +425,9 @@ section Comparison
 
 variable (ρbar : G →* GL n k) (A : ArtinLocalAlg Λ k)
 
-/-- Lifts of `ρbar` to `A` are isomorphism classes of framed module deformations: a lift goes to
-the class of its framed module deformation, and the class of a framed module deformation goes to
-its lift. -/
+/-- Lifts of {lean}`ρbar` to {lean}`A` are isomorphism classes of framed module deformations: a lift
+goes to the class of its framed module deformation, and the class of a framed module deformation
+goes to its lift. -/
 noncomputable def liftEquivFramedModuleDeformationClass :
     Lift ρbar A ≃ FramedModuleDeformationClass ρbar A where
   toFun ρ := .mk (.ofLift ρ)
@@ -466,10 +480,10 @@ private theorem forget_mk_ofLift_smul (a : A.strictKernel n) (ρ : Lift ρbar A)
     FramedModuleDeformationClass.forget_mk, FramedModuleDeformationClass.forget_mk]
 
 variable (ρbar A) in
-/-- Strict classes of lifts of `ρbar` to `A` are isomorphism classes of module deformations: the
-strict class of a lift goes to the class of its module deformation, and the class of a module
-deformation goes to the strict class of its lift in any basis lifting the standard basis of
-`kⁿ`. -/
+/-- Strict classes of lifts of {lean}`ρbar` to {lean}`A` are isomorphism classes of module
+deformations: the strict class of a lift goes to the class of its module deformation, and the class
+of a module deformation goes to the strict class of its lift in any basis lifting the standard basis
+of $`k^n`. -/
 noncomputable def strictClassEquivModuleDeformationClass :
     StrictClass ρbar A ≃ ModuleDeformationClass ρbar A where
   toFun := StrictClass.lift (fun ρ ↦ FramedModuleDeformationClass.forget (.mk (.ofLift ρ)))
@@ -500,8 +514,8 @@ theorem strictClassEquivModuleDeformationClass_mk (ρ : Lift ρbar A) :
       (liftEquivFramedModuleDeformationClass ρbar A ρ).forget :=
   StrictClass.lift_mk _ _ ρ
 
-/-- The inverse of `strictClassEquivModuleDeformationClass` sends the class of a module deformation
-to the strict class of its lift in any basis lifting the standard basis of `kⁿ`. -/
+/-- The inverse of {name}`strictClassEquivModuleDeformationClass` sends the class of a module
+deformation to the strict class of its lift in any basis lifting the standard basis of $`k^n`. -/
 theorem strictClassEquivModuleDeformationClass_symm_mk (D : ModuleDeformation ρbar A)
     (b : Module.Basis n A.obj.left D) (hb : ∀ i, D.reduction (b i) = Pi.single i 1) :
     (strictClassEquivModuleDeformationClass ρbar A).symm (.mk D) =
@@ -523,8 +537,10 @@ end Comparison
 
 variable (Λ) (ρbar : G →* GL n k)
 
-/-- The natural isomorphism `Lift_ρbar ≅ Def^{mod,□}_ρbar` between the framed lifting functor and
-the framed module deformation functor, after lifting the universe of the former. -/
+/-- The natural isomorphism
+$`\operatorname{Lift}_{\bar{\rho}} \cong \operatorname{Def}^{\mathrm{mod},\square}_{\bar{\rho}}`
+between the framed lifting functor and the framed module deformation functor, after lifting the
+universe of the former. -/
 noncomputable def liftFunctorIsoFramedModuleDeformationFunctor :
     liftFunctor Λ ρbar ⋙ uliftFunctor.{v + 1} ≅ framedModuleDeformationFunctor Λ ρbar :=
   NatIso.ofComponents
@@ -533,8 +549,8 @@ noncomputable def liftFunctorIsoFramedModuleDeformationFunctor :
       ext ⟨ρ⟩ : 3
       exact liftEquivFramedModuleDeformationClass_map f ρ
 
-/-- The components of `liftFunctorIsoFramedModuleDeformationFunctor` are the bijections
-`liftEquivFramedModuleDeformationClass`. -/
+/-- The components of {name}`liftFunctorIsoFramedModuleDeformationFunctor` are the bijections
+{name}`liftEquivFramedModuleDeformationClass`. -/
 @[simp]
 theorem liftFunctorIsoFramedModuleDeformationFunctor_hom_app_apply (A : ArtinLocalAlg Λ k)
     (ρ : Lift ρbar A) :
@@ -543,8 +559,8 @@ theorem liftFunctorIsoFramedModuleDeformationFunctor_hom_app_apply (A : ArtinLoc
       liftEquivFramedModuleDeformationClass ρbar A ρ :=
   (rfl)
 
-/-- The inverse components of `liftFunctorIsoFramedModuleDeformationFunctor` are the inverses of
-the bijections `liftEquivFramedModuleDeformationClass`. -/
+/-- The inverse components of {name}`liftFunctorIsoFramedModuleDeformationFunctor` are the inverses
+of the bijections {name}`liftEquivFramedModuleDeformationClass`. -/
 @[simp]
 theorem liftFunctorIsoFramedModuleDeformationFunctor_inv_app_apply (A : ArtinLocalAlg Λ k)
     (c : FramedModuleDeformationClass ρbar A) :
@@ -553,8 +569,10 @@ theorem liftFunctorIsoFramedModuleDeformationFunctor_inv_app_apply (A : ArtinLoc
       ULift.up ((liftEquivFramedModuleDeformationClass ρbar A).symm c) :=
   (rfl)
 
-/-- The natural isomorphism `Def_ρbar ≅ Def^mod_ρbar` between the deformation functor of strict
-classes and the module deformation functor, after lifting the universe of the former. -/
+/-- The natural isomorphism
+$`\operatorname{Def}_{\bar{\rho}} \cong \operatorname{Def}^{\mathrm{mod}}_{\bar{\rho}}` between the
+deformation functor of strict classes and the module deformation functor, after lifting the universe
+of the former. -/
 noncomputable def strictClassFunctorIsoModuleDeformationFunctor :
     strictClassFunctor Λ ρbar ⋙ uliftFunctor.{v + 1} ≅ moduleDeformationFunctor Λ ρbar :=
   NatIso.ofComponents
@@ -563,8 +581,8 @@ noncomputable def strictClassFunctorIsoModuleDeformationFunctor :
       ext ⟨c⟩ : 3
       exact strictClassEquivModuleDeformationClass_map f c
 
-/-- The components of `strictClassFunctorIsoModuleDeformationFunctor` are the bijections
-`strictClassEquivModuleDeformationClass`. -/
+/-- The components of {name}`strictClassFunctorIsoModuleDeformationFunctor` are the bijections
+{name}`strictClassEquivModuleDeformationClass`. -/
 @[simp]
 theorem strictClassFunctorIsoModuleDeformationFunctor_hom_app_apply (A : ArtinLocalAlg Λ k)
     (c : StrictClass ρbar A) :
@@ -573,8 +591,8 @@ theorem strictClassFunctorIsoModuleDeformationFunctor_hom_app_apply (A : ArtinLo
       strictClassEquivModuleDeformationClass ρbar A c :=
   (rfl)
 
-/-- The inverse components of `strictClassFunctorIsoModuleDeformationFunctor` are the inverses of
-the bijections `strictClassEquivModuleDeformationClass`. -/
+/-- The inverse components of {name}`strictClassFunctorIsoModuleDeformationFunctor` are the inverses
+of the bijections {name}`strictClassEquivModuleDeformationClass`. -/
 @[simp]
 theorem strictClassFunctorIsoModuleDeformationFunctor_inv_app_apply (A : ArtinLocalAlg Λ k)
     (c : ModuleDeformationClass ρbar A) :

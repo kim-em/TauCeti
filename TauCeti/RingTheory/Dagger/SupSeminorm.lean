@@ -7,58 +7,63 @@ module
 
 public import TauCeti.RingTheory.Affinoid.MaximumModulus
 public import TauCeti.RingTheory.Dagger.MaximalSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The supremum seminorm of Monsky–Washnitzer and dagger algebras
 
-Let `K` be a complete nontrivially normed ultrametric field. The supremum seminorm
-`|f|sup = sup_x |f(x)|` of an element `f` of a `K`-algebra is the supremum of its absolute values
-at the classical points (`TauCeti.supSeminorm`). This file computes it on the Monsky–Washnitzer
-algebra `W = K⟨X₁, …, Xₙ⟩†` and bounds it on every dagger algebra, a quotient of some `W`.
+Let $`K` be a complete nontrivially normed ultrametric field. The supremum seminorm
+$`|f|\sup = \sup_x |f(x)|` of an element $`f` of a $`K`-algebra is the supremum of its absolute
+values at the classical points ({name}`TauCeti.supSeminorm`). This file computes it on the
+Monsky–Washnitzer algebra $`W = K\langle X_1, \ldots, X_n\rangle^\dagger` and bounds it on every
+dagger algebra, a quotient of some $`W`.
 
-On `W` the supremum seminorm is the Gauss norm, and it is attained at a classical point. The
-classical points of `W` are those of the Tate algebra `T = K⟨X₁, …, Xₙ⟩`, with the same residue
-fields (`TauCeti.Dagger.washnitzerAlgebra.maximalSpectrumComap_toTate_bijective`), so this is the
-maximum modulus principle for `T` (`TauCeti.MvPowerSeries.supSeminorm_eq_norm`) read through the
-isometric inclusion `W ⊆ T`. Since the power-bounded elements of `W` are its Gauss unit ball
-(`TauCeti.Dagger.washnitzerAlgebra.isPowerBounded_iff_norm_le_one`), an overconvergent series is
-power-bounded exactly when its supremum seminorm is at most one.
+On $`W` the supremum seminorm is the Gauss norm, and it is attained at a classical point. The
+classical points of $`W` are those of the Tate algebra $`T = K\langle X_1, \ldots, X_n\rangle`, with
+the same residue fields
+({name}`TauCeti.Dagger.washnitzerAlgebra.maximalSpectrumComap_toTate_bijective`), so this is the
+maximum modulus principle for $`T` ({name}`TauCeti.MvPowerSeries.supSeminorm_eq_norm`) read through
+the isometric inclusion $`W \subseteq T`. Since the power-bounded elements of $`W` are its Gauss
+unit ball ({name}`TauCeti.Dagger.washnitzerAlgebra.isPowerBounded_iff_norm_le_one`), an
+overconvergent series is power-bounded exactly when its supremum seminorm is at most one.
 
-For a surjection `φ : W ↠ A`, every classical point of `A` pulls back to one of `W` with the same
-values, so `|φ f|sup ≤ ‖f‖`: the supremum seminorm of a dagger algebra is bounded by the residue
-seminorm of every presentation. In particular its values at classical points are bounded, and
-`1 - a` is a unit whenever `|a|sup < 1`.
+For a surjection $`\varphi : W \twoheadrightarrow A`, every classical point of $`A` pulls back to
+one of $`W` with the same values, so $`|\varphi f|\sup \le \|f\|`: the supremum seminorm of a dagger
+algebra is bounded by the residue seminorm of every presentation. In particular its values at
+classical points are bounded, and $`1 - a` is a unit whenever $`|a|\sup < 1`.
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.supSeminorm_eq_norm`: on `W` the supremum seminorm is the
-  Gauss norm, which is attained at a classical point
-  (`TauCeti.Dagger.washnitzerAlgebra.exists_pointNorm_eq_norm`).
-* `TauCeti.Dagger.washnitzerAlgebra.isPowerBounded_iff_supSeminorm_le_one`: the power-bounded
-  elements of `W` are the elements with `|f|sup ≤ 1`.
-* `TauCeti.Dagger.washnitzerAlgebra.supSeminorm_map_le_norm`: `|φ f|sup ≤ ‖f‖` for every
-  surjection `φ : W ↠ A`.
-* `TauCeti.Dagger.IsDaggerAlgebra.pointNorm_le_supSeminorm`: on a dagger algebra the supremum
-  seminorm bounds the value at every classical point.
-* `TauCeti.Dagger.IsDaggerAlgebra.isUnit_one_sub_of_supSeminorm_lt_one`: in a dagger algebra,
-  `1 - a` is a unit whenever `|a|sup < 1`.
-* `TauCeti.Dagger.IsDaggerAlgebra.isAlgebraic_quotient`: the residue fields at classical points
-  are algebraic over `K`. Hence the general point-norm lemmas of
-  `TauCeti.RingTheory.Affinoid.SupSeminorm` apply: the absolute values at classical points are
-  multiplicative and vanish exactly on the point, and the units are the elements without zeros
-  (`TauCeti.isUnit_iff_forall_pointNorm_ne_zero`).
-* `TauCeti.Dagger.IsDaggerAlgebra.supSeminorm_mul_inverse_le_one_iff`: for a unit `c`,
-  `|b c⁻¹|sup ≤ 1` iff `|b(x)| ≤ |c(x)|` at every classical point `x`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.supSeminorm_eq_norm`: on $`W` the supremum seminorm is
+  the Gauss norm, which is attained at a classical point
+  ({forward}`TauCeti.Dagger.washnitzerAlgebra.exists_pointNorm_eq_norm`).
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.isPowerBounded_iff_supSeminorm_le_one`: the
+  power-bounded elements of $`W` are the elements with $`|f|\sup \le 1`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.supSeminorm_map_le_norm`: $`|\varphi f|\sup \le \|f\|`
+  for every surjection $`\varphi : W \twoheadrightarrow A`.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.pointNorm_le_supSeminorm`: on a dagger algebra the
+  supremum seminorm bounds the value at every classical point.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.isUnit_one_sub_of_supSeminorm_lt_one`: in a dagger
+  algebra, $`1 - a` is a unit whenever $`|a|\sup < 1`.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.isAlgebraic_quotient`: the residue fields at classical
+  points are algebraic over $`K`. Hence the general point-norm lemmas of
+  {module}`TauCeti.RingTheory.Affinoid.SupSeminorm` apply: the absolute values at classical points
+  are multiplicative and vanish exactly on the point, and the units are the elements without zeros
+  ({name}`TauCeti.isUnit_iff_forall_pointNorm_ne_zero`).
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.supSeminorm_mul_inverse_le_one_iff`: for a unit $`c`,
+  $`|b c^{-1}|\sup \le 1` iff $`|b(x)| \le |c(x)|` at every classical point $`x`.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.2 and §1.9.
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §5.1.4 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §5.1.4 and
   §6.2.3 (the same statements for Tate and affinoid algebras).
 
-The point-norm lemmas are the general ones of `TauCeti.RingTheory.Affinoid.SupSeminorm`, which
-apply because the residue fields of dagger algebras are finite over `K`.
+The point-norm lemmas are the general ones of {module}`TauCeti.RingTheory.Affinoid.SupSeminorm`,
+which apply because the residue fields of dagger algebras are finite over $`K`.
 -/
 
 public section
@@ -83,8 +88,9 @@ theorem pointNorm_le_norm (x : MaximalSpectrum (W σ)) (f : W σ) : pointNorm K 
   rw [IsAffinoidAlgebra.pointNorm_maximalSpectrumComap, ← norm_toTate]
   exact isAffinoidAlgebra_tate.pointNorm_le_norm y _
 
-/-- **Maximum modulus principle for overconvergent series.** Every `f ∈ K⟨X₁, …, Xₙ⟩†` attains
-its Gauss norm at a classical point: `|f(x)| = ‖f‖` for some maximal ideal `x`. -/
+/-- *Maximum modulus principle for overconvergent series.* Every
+$`f \in K\langle X_1, \ldots, X_n\rangle^\dagger` attains its Gauss norm at a classical point:
+$`|f(x)| = \|f\|` for some maximal ideal $`x`. -/
 theorem exists_pointNorm_eq_norm (f : W σ) :
     ∃ x : MaximalSpectrum (W σ), pointNorm K x f = ‖f‖ := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin σ
@@ -97,8 +103,8 @@ theorem exists_pointNorm_eq_norm (f : W σ) :
   rw [IsAffinoidAlgebra.pointNorm_maximalSpectrumComap, hy]
   exact (he' _).trans (norm_toTate f)
 
-/-- **On the Monsky–Washnitzer algebra the supremum seminorm is the Gauss norm**:
-`|f|sup = ‖f‖`. -/
+/-- *On the Monsky–Washnitzer algebra the supremum seminorm is the Gauss norm*:
+$`|f|\sup = \|f\|`. -/
 @[simp]
 theorem supSeminorm_eq_norm (f : W σ) : supSeminorm K f = ‖f‖ := by
   obtain ⟨x, hx⟩ := exists_pointNorm_eq_norm f
@@ -114,8 +120,8 @@ theorem isPowerBounded_iff_supSeminorm_le_one {f : W σ} :
 
 variable {A : Type*} [CommRing A] [Algebra K A]
 
-/-- The absolute value of `φ f` at a classical point of `A` is at most the Gauss norm of `f`, for
-a surjection `φ : W ↠ A`. -/
+/-- The absolute value of {lean}`φ f` at a classical point of {lean}`A` is at most the Gauss norm of
+{lean}`f`, for a surjection $`\varphi : W \twoheadrightarrow A`. -/
 theorem pointNorm_map_le_norm {φ : W σ →ₐ[K] A} (hφ : Function.Surjective φ)
     (x : MaximalSpectrum A) (f : W σ) : pointNorm K x (φ f) ≤ ‖f‖ := by
   -- The pullback of `x` is a classical point of `W` at which `f` has the same absolute value.
@@ -124,9 +130,9 @@ theorem pointNorm_map_le_norm {φ : W σ →ₐ[K] A} (hφ : Function.Surjective
   rw [← pointNorm_comap φ x hx]
   exact pointNorm_le_norm _ f
 
-/-- **The supremum seminorm is bounded by residue norms.** For a surjection `φ : W ↠ A`,
-`|φ f|sup ≤ ‖f‖`; so on a dagger algebra `|a|sup` is at most the residue seminorm
-`inf {‖f‖ : φ f = a}` of every presentation. -/
+/-- *The supremum seminorm is bounded by residue norms.* For a surjection
+$`\varphi : W \twoheadrightarrow A`, $`|\varphi f|\sup \le \|f\|`; so on a dagger algebra $`|a|\sup`
+is at most the residue seminorm $`\inf \{\|f\| : \varphi(f) = a\}` of every presentation. -/
 theorem supSeminorm_map_le_norm {φ : W σ →ₐ[K] A} (hφ : Function.Surjective φ) (f : W σ) :
     supSeminorm K (φ f) ≤ ‖f‖ :=
   supSeminorm_le (norm_nonneg f) fun x ↦ pointNorm_map_le_norm hφ x f
@@ -145,34 +151,35 @@ theorem bddAbove_range_pointNorm (a : A) :
   exact ⟨‖f‖, Set.forall_mem_range.mpr fun x ↦ washnitzerAlgebra.pointNorm_map_le_norm hφ x f⟩
 
 /-- On a dagger algebra the supremum seminorm bounds the absolute value at every classical
-point: `|a(x)| ≤ |a|sup`. -/
+point: $`|a(x)| \le |a|\sup`. -/
 theorem pointNorm_le_supSeminorm (x : MaximalSpectrum A) (a : A) :
     pointNorm K x a ≤ supSeminorm K a :=
   pointNorm_le_supSeminorm_of_bddAbove (bddAbove_range_pointNorm a) x
 
-/-- On a dagger algebra, `|a|sup ≤ r` for `r ≥ 0` iff `|a(x)| ≤ r` at every classical point. -/
+/-- On a dagger algebra, $`|a|\sup \le r` for $`r \ge 0` iff $`|a(x)| \le r` at every classical
+point. -/
 theorem supSeminorm_le_iff {a : A} {r : ℝ} (hr : 0 ≤ r) :
     supSeminorm K a ≤ r ↔ ∀ x : MaximalSpectrum A, pointNorm K x a ≤ r :=
   supSeminorm_le_iff_of_bddAbove (bddAbove_range_pointNorm a) hr
 
-/-- The residue fields of a dagger algebra at its classical points are algebraic over `K`, so
-the absolute values there are multiplicative (`MaximalSpectrum.pointNorm_mul`) and vanish exactly
-on the point (`MaximalSpectrum.pointNorm_eq_zero_iff`), and the units are the functions without
-zeros (`TauCeti.isUnit_iff_forall_pointNorm_ne_zero`). -/
+/-- The residue fields of a dagger algebra at its classical points are algebraic over {lean}`K`, so
+the absolute values there are multiplicative ({name}`MaximalSpectrum.pointNorm_mul`) and vanish
+exactly on the point ({name}`MaximalSpectrum.pointNorm_eq_zero_iff`), and the units are the
+functions without zeros ({name}`TauCeti.isUnit_iff_forall_pointNorm_ne_zero`). -/
 instance isAlgebraic_quotient (x : MaximalSpectrum A) : Algebra.IsAlgebraic K (A ⧸ x.asIdeal) :=
   have := finite_quotient_of_isMaximal K x.asIdeal
   inferInstance
 
-/-- **Ratios in the unit ball.** In a dagger algebra, for a unit `c`, the ratio `b c⁻¹` has
-supremum seminorm at most `1` if and only if `|b(x)| ≤ |c(x)|` at every classical point `x`. -/
+/-- *Ratios in the unit ball.* In a dagger algebra, for a unit {lean}`c`, the ratio $`b c^{-1}` has
+supremum seminorm at most $`1` if and only if $`|b(x)| \le |c(x)|` at every classical point $`x`. -/
 theorem supSeminorm_mul_inverse_le_one_iff {b c : A} (hc : IsUnit c) :
     supSeminorm K (b * Ring.inverse c) ≤ 1 ↔
       ∀ x : MaximalSpectrum A, pointNorm K x b ≤ pointNorm K x c := by
   rw [supSeminorm_le_iff zero_le_one]
   exact forall_congr' fun x ↦ x.pointNorm_mul_inverse_le_one_iff hc
 
-/-- **Perturbations of `1` by elements of supremum seminorm `< 1` are units.** In a dagger
-algebra, `1 - a` is a unit whenever `|a|sup < 1`. -/
+/-- *Perturbations of $`1` by elements of supremum seminorm $`< 1` are units.* In a dagger
+algebra, $`1 - a` is a unit whenever $`|a|\sup < 1`. -/
 theorem isUnit_one_sub_of_supSeminorm_lt_one {a : A} (ha : supSeminorm K a < 1) :
     IsUnit (1 - a) :=
   _root_.TauCeti.isUnit_one_sub_of_supSeminorm_lt_one (bddAbove_range_pointNorm a) ha

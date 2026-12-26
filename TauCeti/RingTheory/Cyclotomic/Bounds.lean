@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Cyclotomic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds for sums of roots of unity
 
-`Cyclotomic.rootCoeffBound e` is the largest absolute power-basis coefficient of any of
-`1, ζ, …, ζ^(e-1)` in the exact coefficient-vector ring. It is computable from the cyclotomic
-polynomial, and bounds each coefficient of a sum of `n` such roots by `n * rootCoeffBound e`.
-This converts the eigenvalue description of a character into a quantitative bound suitable for
-reconstruction from modular residues. Reduction modulo the cyclotomic polynomial can increase
-coefficients, so the bound retains this dependence on the exponent.
+{forward_lean (ns := TauCeti.Cyclotomic)}`Cyclotomic.rootCoeffBound e` is the largest absolute
+power-basis coefficient of any of $`1, \zeta, \ldots, \zeta^{e-1}` in the exact coefficient-vector
+ring. It is computable from the cyclotomic polynomial, and bounds each coefficient of a sum of $`n`
+such roots by {forward_lean (ns := TauCeti.Cyclotomic)}`n * rootCoeffBound e`. This converts the
+eigenvalue description of a character into a quantitative bound suitable for reconstruction from
+modular residues. Reduction modulo the cyclotomic polynomial can increase coefficients, so the bound
+retains this dependence on the exponent.
 
-The coefficient maps reuse Mathlib's linear remainder map `AdjoinRoot.modByMonicHom`.
+The coefficient maps reuse Mathlib's linear remainder map {name}`AdjoinRoot.modByMonicHom`.
 -/
 
 public section
@@ -26,7 +30,7 @@ namespace TauCeti.Cyclotomic
 
 variable {e : ℕ}
 
-/-- The maximum absolute coefficient of the `e` powers of the distinguished root of unity,
+/-- The maximum absolute coefficient of the {lean}`e` powers of the distinguished root of unity,
 computed in the canonical power basis. -/
 def rootCoeffBound (e : ℕ) : ℕ :=
   (Finset.range e).sup fun k ↦
@@ -37,7 +41,7 @@ theorem rootCoeffBound_def (e : ℕ) : rootCoeffBound e =
     (Finset.range e).sup (fun k ↦
       (Finset.range e.totient).sup fun j ↦ ((zeta e ^ k).coeff j).natAbs) := (rfl)
 
-/-- Every coefficient of a power of `ζ` satisfies the root coefficient bound. -/
+/-- Every coefficient of a power of $`\zeta` satisfies the root coefficient bound. -/
 theorem coeff_pow_natAbs_le_rootCoeffBound {k : ℕ} (j : ℕ) :
     ((zeta e ^ k).coeff j).natAbs ≤ rootCoeffBound e := by
   by_cases hj : j < e.totient
@@ -55,14 +59,15 @@ theorem coeff_pow_natAbs_le_rootCoeffBound {k : ℕ} (j : ℕ) :
   · simp [coeff_eq_zero_of_totient_le _ (Nat.le_of_not_gt hj)]
 
 /-- For a nonzero conductor the root coefficient bound is positive, since the constant
-coefficient of `ζ ^ 0 = 1` is `1`. -/
+coefficient of $`\zeta^0 = 1` is $`1`. -/
 theorem one_le_rootCoeffBound [NeZero e] : 1 ≤ rootCoeffBound e := by
   have h := coeff_pow_natAbs_le_rootCoeffBound (e := e) (k := 0) 0
   rw [pow_zero, ← Int.cast_one, coeff_intCast] at h
   simpa using h
 
-/-- A sum of `e`-th roots of unity has an exact cyclotomic representative whose coefficients
-are bounded by the number of summands times `rootCoeffBound e`. Multiplicities are retained. -/
+/-- A sum of {lean}`e`-th roots of unity has an exact cyclotomic representative whose coefficients
+are bounded by the number of summands times {lean}`rootCoeffBound e`. Multiplicities are retained.
+-/
 theorem exists_complexEmbedding_eq_sum_and_coeff_natAbs_le [NeZero e] (s : Multiset ℂ)
     (hs : ∀ μ ∈ s, μ ^ e = 1) :
     ∃ x : Cyclotomic e, complexEmbedding x = s.sum ∧

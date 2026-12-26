@@ -9,82 +9,105 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.Algebra.Algebra.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion classes of vectors under adelic matrices
 
-Let `R` be a Dedekind domain with fraction field `K`, `𝔸_f` its finite adeles and `Ô` the
-integral finite adeles. For a finite type `n`, the diagonal map `K → 𝔸_f` induces an
-isomorphism from `(K/R)ⁿ` to the `R`-module `T_n = (𝔸_f/Ô)ⁿ`
-(`IsDedekindDomain.FiniteAdeleRing.quotientEquivQuotientIntegralAdeles`, coordinatewise).
-A matrix `h ∈ M_{m×n}(𝔸_f)` gives the `R`-linear map `Kⁿ → T_m`, `y ↦ class of h y`, and for
-`g ∈ GL_n(𝔸_f)` the *torsion class* `[y]_g` of `y ∈ Kⁿ` is the class of `g⁻¹ y`. Its kernel is
-`Kⁿ ∩ g Ôⁿ`, and every class is a torsion class: `Kⁿ` is dense in `𝔸_fⁿ` and `g Ôⁿ` is an open
-subgroup, so every coset `g a + g Ôⁿ` meets `Kⁿ`. The proof makes this explicit with a common
-denominator `d` of `g⁻¹` and an approximation of `(g a)/d` by `Kⁿ` modulo `Ôⁿ`
-(`IsDedekindDomain.FiniteAdeleRing.exists_sub_algebraMap_mem_integralAdeles`). So the torsion class
-induces an isomorphism `Kⁿ ⧸ (Kⁿ ∩ g Ôⁿ) ≃ (𝔸_f/Ô)ⁿ`.
+Let $`R` be a Dedekind domain with fraction field $`K`, $`\mathbb{A}_f` its finite adeles and
+{forward_lean}`Ô` the integral finite adeles. For a finite type $`n`, the diagonal map
+$`K \to \mathbb{A}_f` induces an isomorphism from $`(K/R)^n` to the $`R`-module
+$`T_n = (\mathbb{A}_f/\hat{O})^n`
+({name}`IsDedekindDomain.FiniteAdeleRing.quotientEquivQuotientIntegralAdeles`, coordinatewise). A
+matrix $`h \in M_{m\times n}(\mathbb{A}_f)` gives the $`R`-linear map $`K^n \to T_m`,
+$`y \mapsto \text{class of } h y`, and for $`g \in \operatorname{GL}_n(\mathbb{A}_f)` the _torsion
+class_ $`[y]_g` of $`y \in K^n` is the class of $`g^{-1} y`. Its kernel is $`K^n \cap g \hat{O}^n`,
+and every class is a torsion class: $`K^n` is dense in $`\mathbb{A}_f^n` and $`g \hat{O}^n` is an
+open subgroup, so every coset $`g a + g \hat{O}^n` meets $`K^n`. The proof makes this explicit with
+a common denominator $`d` of $`g^{-1}` and an approximation of $`(g a)/d` by $`K^n` modulo
+$`\hat{O}^n` ({name}`IsDedekindDomain.FiniteAdeleRing.exists_sub_algebraMap_mem_integralAdeles`). So
+the torsion class induces an isomorphism
+$`K^n / (K^n \cap g \hat{O}^n) \simeq (\mathbb{A}_f/\hat{O})^n`.
 
-When the local integer rings are compact (for instance for the ring of integers of a number
-field), every `R`-linear map `Kⁿ → T_m` is of the form `y ↦ class of h y`. For one coordinate,
-let `ψ : K → 𝔸_f/Ô` be `R`-linear. For every nonzero `d ∈ R` the adeles `h` with
-`[h/d] = ψ(1/d)` form a coset of `dÔ`, hence a nonempty compact set, and these sets decrease
-along divisibility, so they have a common point `h`. Writing `y = b/d` gives
-`ψ(y) = b·ψ(1/d) = [h y]`.
+When the local integer rings are compact (for instance for the ring of integers of a number field),
+every $`R`-linear map $`K^n \to T_m` is of the form $`y \mapsto \text{class of } h y`. For one
+coordinate, let $`\psi : K \to \mathbb{A}_f/\hat{O}` be $`R`-linear. For every nonzero $`d \in R`
+the adeles $`h` with $`[h/d] = \psi(1/d)` form a coset of $`d\hat{O}`, hence a nonempty compact set,
+and these sets decrease along divisibility, so they have a common point $`h`. Writing $`y = b/d`
+gives $`\psi(y) = b\cdot\psi(1/d) = [h y]`.
 
-Finally `Kⁿ ∩ g Ôⁿ` is a finitely generated `R`-module spanning `Kⁿ`: if `d ∈ R` is a common
-denominator of the entries of `g` and `g⁻¹`
-(`IsDedekindDomain.FiniteAdeleRing.exists_mem_nonZeroDivisors_forall_mul_mem_integralAdeles`),
-it contains `d Rⁿ` and is contained in `d⁻¹ Rⁿ`.
+Finally $`K^n \cap g \hat{O}^n` is a finitely generated $`R`-module spanning $`K^n`: if $`d \in R`
+is a common denominator of the entries of $`g` and $`g^{-1}`
+({name}`IsDedekindDomain.FiniteAdeleRing.exists_mem_nonZeroDivisors_forall_mul_mem_integralAdeles`),
+it contains $`d R^n` and is contained in $`d^{-1} R^n`.
 
 ## Main definitions
 
-* `IsDedekindDomain.FiniteAdeleRing.adelicTorsionEquiv`: `(K/R)ⁿ ≃ (𝔸_f/Ô)ⁿ`.
-* `Matrix.mulVecQuotient`: the map `y ↦ class of h y` of a matrix `h` over `𝔸_f`.
-* `Matrix.GeneralLinearGroup.torsionClass`: the map `y ↦ [y]_g`, the class of `g⁻¹ y`.
-* `Matrix.GeneralLinearGroup.frameLattice`: the `R`-module `Kⁿ ∩ g Ôⁿ`.
-* `Matrix.GeneralLinearGroup.torsionClassEquiv`: `Kⁿ ⧸ (Kⁿ ∩ g Ôⁿ) ≃ (𝔸_f/Ô)ⁿ`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.adelicTorsionEquiv`:
+  $`(K/R)^n \simeq (\mathbb{A}_f/\hat{O})^n`.
+* {forward}`Matrix.mulVecQuotient`: the map $`y \mapsto \text{class of } h y` of a matrix $`h` over
+  $`\mathbb{A}_f`.
+* {forward}`Matrix.GeneralLinearGroup.torsionClass`: the map $`y \mapsto [y]_g`, the class of
+  $`g^{-1} y`.
+* {forward}`Matrix.GeneralLinearGroup.frameLattice`: the $`R`-module $`K^n \cap g \hat{O}^n`.
+* {forward}`Matrix.GeneralLinearGroup.torsionClassEquiv`:
+  $`K^n / (K^n \cap g \hat{O}^n) \simeq (\mathbb{A}_f/\hat{O})^n`.
 
 ## Main results
 
-* `LinearMap.exists_forall_eq_mk_mul`: if every local integer ring is compact, an `R`-linear map
-  `ψ : K → 𝔸_f/Ô` is `y ↦ [h y]` for a single finite adele `h`.
-* `LinearMap.exists_eq_mulVecQuotient`: if every local integer ring is compact, every `R`-linear
-  map `Kⁿ → T_m` is `mulVecQuotient h` for a matrix `h` over `𝔸_f`.
-* `IsDedekindDomain.FiniteAdeleRing.mk_comp_eq_zero_iff`,
-  `Matrix.GeneralLinearGroup.torsionClass_eq_mk_comp`: the class of a vector of `𝔸_fⁿ` vanishes
-  exactly when the vector is integral, and `[y]_g` is the class of `g⁻¹ y`.
-* `IsDedekindDomain.FiniteAdeleRing.exists_addSubgroup_mk_comp_mem_iff`: a subgroup of `𝔸_fⁿ`
-  containing `Ôⁿ` is the preimage of a subgroup of `(𝔸_f/Ô)ⁿ`.
-* `IsDedekindDomain.FiniteAdeleRing.nsmul_mk_comp_eq_zero_iff`: the class of a vector `z` of
-  `𝔸_fⁿ` is killed by `r` exactly when `r z` is integral.
-* `Matrix.GeneralLinearGroup.torsionClass_surjective`: every class in `T_n` is a torsion class.
-* `Matrix.GeneralLinearGroup.mem_of_forall_torsionClass_mem`: a closed condition on `𝔸_fⁿ` that
-  holds at `g⁻¹ y` for every `y ∈ Kⁿ` with `[y]_g` in a set `S` of classes holds at every vector
-  whose class lies in `S`, as the vectors `g⁻¹ y` are dense.
-* `Matrix.GeneralLinearGroup.fg_frameLattice`,
-  `Matrix.GeneralLinearGroup.span_frameLattice_eq_top`: `Kⁿ ∩ g Ôⁿ` is finitely generated and
-  spans `Kⁿ`.
-* `Matrix.GeneralLinearGroup.mulVec_mem_frameLattice`: `z ∈ M_n(K)` carries `Kⁿ ∩ g Ôⁿ` into
-  `Kⁿ ∩ g' Ôⁿ` when `g'⁻¹ z g` is integral; in particular
-  `Matrix.GeneralLinearGroup.frameLattice_le_frameLattice_mul`: `Kⁿ ∩ g Ôⁿ ⊆ Kⁿ ∩ g h Ôⁿ` when
-  `h⁻¹` is integral.
-* `Matrix.GeneralLinearGroup.torsionClass_map_mul_mulVec`,
-  `Matrix.GeneralLinearGroup.mulVec_mem_frameLattice_map_mul_iff`: change of rational basis,
-  `[z y]_{z g} = [y]_g` for `z ∈ GL_n(K)`.
+* {forward}`LinearMap.exists_forall_eq_mk_mul`: if every local integer ring is compact, an
+  $`R`-linear map $`\psi : K \to \mathbb{A}_f/\hat{O}` is $`y \mapsto [h y]` for a single finite
+  adele $`h`.
+* {forward}`LinearMap.exists_eq_mulVecQuotient`: if every local integer ring is compact, every
+  $`R`-linear map $`K^n \to T_m` is {forward}`Matrix.mulVecQuotient` applied to $`h` for a matrix
+  $`h` over $`\mathbb{A}_f`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mk_comp_eq_zero_iff`,
+  {forward}`Matrix.GeneralLinearGroup.torsionClass_eq_mk_comp`: the class of a vector of
+  $`\mathbb{A}_f^n` vanishes exactly when the vector is integral, and $`[y]_g` is the class of
+  $`g^{-1} y`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_addSubgroup_mk_comp_mem_iff`: a subgroup of
+  $`\mathbb{A}_f^n` containing $`\hat{O}^n` is the preimage of a subgroup of
+  $`(\mathbb{A}_f/\hat{O})^n`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.nsmul_mk_comp_eq_zero_iff`: the class of a vector $`z`
+  of $`\mathbb{A}_f^n` is killed by $`r` exactly when $`r z` is integral.
+* {forward}`Matrix.GeneralLinearGroup.torsionClass_surjective`: every class in $`T_n` is a torsion
+  class.
+* {forward}`Matrix.GeneralLinearGroup.mem_of_forall_torsionClass_mem`: a closed condition on
+  $`\mathbb{A}_f^n` that holds at $`g^{-1} y` for every $`y \in K^n` with $`[y]_g` in a set $`S` of
+  classes holds at every vector whose class lies in $`S`, as the vectors $`g^{-1} y` are dense.
+* {forward}`Matrix.GeneralLinearGroup.fg_frameLattice`,
+  {forward}`Matrix.GeneralLinearGroup.span_frameLattice_eq_top`: $`K^n \cap g \hat{O}^n` is finitely
+  generated and spans $`K^n`.
+* {forward}`Matrix.GeneralLinearGroup.mulVec_mem_frameLattice`: $`z \in M_n(K)` carries
+  $`K^n \cap g \hat{O}^n` into $`K^n \cap g' \hat{O}^n` when $`g'^{-1} z g` is integral; in
+  particular {forward}`Matrix.GeneralLinearGroup.frameLattice_le_frameLattice_mul`:
+  $`K^n \cap g \hat{O}^n \subseteq K^n \cap g h \hat{O}^n` when $`h^{-1}` is integral.
+* {forward}`Matrix.GeneralLinearGroup.torsionClass_map_mul_mulVec`,
+  {forward}`Matrix.GeneralLinearGroup.mulVec_mem_frameLattice_map_mul_iff`: change of rational
+  basis, $`[z y]_{z g} = [y]_g` for $`z \in \operatorname{GL}_n(K)`.
 
 ## References
 
-* the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (`New.AdelicTorsion`,
-  `New.Variety.exists_matrix_torsionClass_eq`, `New.torsionClass_mulVec_eq_zero`,
-  `New.Variety.realVecAction_mem_frameLattice`; the density argument of
-  `Matrix.GeneralLinearGroup.mem_of_forall_torsionClass_mem` follows the proof of
-  `New.ThetaTori.PeriodMap.dualLattice_inf_latticeOver_top` in
-  `Lib/Shimura/ThetaModuli/PELThetaTori.lean`;
-  `IsDedekindDomain.FiniteAdeleRing.exists_addSubgroup_mk_comp_mem_iff` is the step `mem_map` of
-  `New.Variety.exists_forall_dvd_exists_isSafeGoodPEL` in
-  `Lib/Shimura/IntegralModel/PELDataExistence.lean`).
+* the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207 (the source's file on adelic torsion,
+  [New.Variety.exists\_matrix\_torsionClass\_eq][AdelicFrames-628],
+  [New.torsionClass\_mulVec\_eq\_zero][AdelicFrames-256],
+  [New.Variety.realVecAction\_mem\_frameLattice][AdelicFrames-460]; the density argument of
+  {forward}`Matrix.GeneralLinearGroup.mem_of_forall_torsionClass_mem` follows the proof of
+  [New.ThetaTori.PeriodMap.dualLattice\_inf\_latticeOver\_top][PELThetaTori-463] in
+  [Lib/Shimura/ThetaModuli/PELThetaTori.lean][PELThetaTori];
+  {forward}`IsDedekindDomain.FiniteAdeleRing.exists_addSubgroup_mk_comp_mem_iff` is the step
+  on membership in the image of the source's existence theorem for safe good PEL data in
+  [Lib/Shimura/IntegralModel/PELDataExistence.lean][PELDataExistence]).
+
+[PELThetaTori]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean
+[PELDataExistence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/IntegralModel/PELDataExistence.lean
+[AdelicFrames-256]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Uniformisation/AdelicFrames.lean#L256
+[AdelicFrames-460]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Uniformisation/AdelicFrames.lean#L460
+[AdelicFrames-628]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Uniformisation/AdelicFrames.lean#L628
+[PELThetaTori-463]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean#L463
 -/
 
 public section
@@ -99,8 +122,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
 namespace IsDedekindDomain.FiniteAdeleRing
 
 variable (R K) in
-/-- The diagonal map `K → 𝔸_f` induces, coordinatewise, an `R`-linear isomorphism from
-`(K/R)ⁿ` to `(𝔸_f/Ô)ⁿ`. -/
+/-- The diagonal map $`K \to \mathbb{A}_f` induces, coordinatewise, an {lean}`R`-linear isomorphism
+from $`(K/R)^n` to $`(\mathbb{A}_f/\hat{O})^n`. -/
 def adelicTorsionEquiv (n : Type*) : (n → K ⧸ (1 : Submodule R K)) ≃ₗ[R] n → AdeleQuotient R K :=
   LinearEquiv.piCongrRight fun _ ↦ quotientEquivQuotientIntegralAdeles R K
 
@@ -109,16 +132,17 @@ theorem adelicTorsionEquiv_apply {n : Type*} (y : n → K ⧸ (1 : Submodule R K
     adelicTorsionEquiv R K n y i = quotientEquivQuotientIntegralAdeles R K (y i) :=
   (rfl)
 
-/-- The class of a vector of `𝔸_fⁿ` in `(𝔸_f/Ô)ⁿ` vanishes exactly when the vector is
-integral. -/
+/-- The class of a vector of $`\mathbb{A}_f^n` in $`(\mathbb{A}_f/\hat{O})^n` vanishes exactly when
+the vector is integral. -/
 theorem mk_comp_eq_zero_iff {n : Type*} {z : n → FiniteAdeleRing R K} :
     Submodule.Quotient.mk (p := Subalgebra.toSubmodule (integralAdeles R K)) ∘ z = 0 ↔
       ∀ i, z i ∈ integralAdeles R K := by
   simp [funext_iff, Submodule.Quotient.mk_eq_zero]
 
-/-- **Subgroups of `(𝔸_f/Ô)ⁿ` from subgroups of `𝔸_fⁿ`.** A subgroup `H` of `𝔸_fⁿ` that contains
-the integral vectors is the preimage of a subgroup of `(𝔸_f/Ô)ⁿ`, its image: the class of `y`
-lies in that subgroup exactly when `y ∈ H`. -/
+/-- *Subgroups of $`(\mathbb{A}_f/\hat{O})^n` from subgroups of $`\mathbb{A}_f^n`.* A subgroup
+{lean}`H` of $`\mathbb{A}_f^n` that contains the integral vectors is the preimage of a subgroup of
+$`(\mathbb{A}_f/\hat{O})^n`, its image: the class of $`y` lies in that subgroup exactly when
+$`y \in H`. -/
 theorem exists_addSubgroup_mk_comp_mem_iff {n : Type*} (H : AddSubgroup (n → FiniteAdeleRing R K))
     (hH : ∀ z : n → FiniteAdeleRing R K, (∀ i, z i ∈ integralAdeles R K) → z ∈ H) :
     ∃ H' : AddSubgroup (n → AdeleQuotient R K), ∀ y : n → FiniteAdeleRing R K,
@@ -131,8 +155,8 @@ theorem exists_addSubgroup_mk_comp_mem_iff {n : Type*} (H : AddSubgroup (n → F
   refine ⟨H.map f, fun y ↦ ?_⟩
   rw [← hf, ← AddSubgroup.mem_comap, AddSubgroup.comap_map_eq_self hker]
 
-/-- The class of a vector `z` of `𝔸_fⁿ` in `(𝔸_f/Ô)ⁿ` is killed by `r` exactly when `r z` is
-integral. -/
+/-- The class of a vector {lean}`z` of $`\mathbb{A}_f^n` in $`(\mathbb{A}_f/\hat{O})^n` is killed by
+{lean}`r` exactly when $`r z` is integral. -/
 theorem nsmul_mk_comp_eq_zero_iff {n : Type*} {r : ℕ} {z : n → FiniteAdeleRing R K} :
     r • (Submodule.Quotient.mk (p := Subalgebra.toSubmodule (integralAdeles R K)) ∘ z) = 0 ↔
       ∀ i, (r : FiniteAdeleRing R K) * z i ∈ integralAdeles R K := by
@@ -143,7 +167,8 @@ theorem nsmul_mk_comp_eq_zero_iff {n : Type*} {r : ℕ} {z : n → FiniteAdeleRi
     exact (map_nsmul (Submodule.mkQ _) r (z i)).symm
   rw [this, mk_comp_eq_zero_iff]
 
-/-- The `R`-linear map `K → 𝔸_f/Ô`, `y ↦ [h y]`, of a finite adele `h`. -/
+/-- The {lean}`R`-linear map $`K \to \mathbb{A}_f/\hat{O}`, $`y \mapsto [h y]`, of a finite adele
+{lean}`h`. -/
 private def mulMkQ (h : FiniteAdeleRing R K) : K →ₗ[R] AdeleQuotient R K :=
   (Subalgebra.toSubmodule (integralAdeles R K)).mkQ ∘ₗ LinearMap.mulLeft R h ∘ₗ
     (Algebra.linearMap K (FiniteAdeleRing R K)).restrictScalars R
@@ -152,7 +177,8 @@ private theorem mulMkQ_apply (h : FiniteAdeleRing R K) (y : K) :
     mulMkQ h y = Submodule.Quotient.mk (h * algebraMap K (FiniteAdeleRing R K) y) :=
   (rfl)
 
-/-- If `d` clears the denominators of `M`, then `d • M w` is integral for an integral vector `w`. -/
+/-- If {lean}`d` clears the denominators of {lean}`M`, then $`d \cdot M w` is integral for an
+integral vector {lean}`w`. -/
 private theorem smul_mulVec_mem_integralAdeles {m n : Type*} [Fintype n]
     {M : Matrix m n (FiniteAdeleRing R K)} {d : R}
     (hd : ∀ i j, M i j * algebraMap R (FiniteAdeleRing R K) d ∈ integralAdeles R K)
@@ -173,8 +199,8 @@ variable {m n : Type*} [Fintype n]
 
 namespace Matrix
 
-/-- The `R`-linear map `Kⁿ → (𝔸_f/Ô)ᵐ`, `y ↦ class of h y`, of a matrix `h` over the finite
-adeles. -/
+/-- The {lean}`R`-linear map $`K^n \to (\mathbb{A}_f/\hat{O})^m`, $`y \mapsto \text{class of } h y`,
+of a matrix {lean}`h` over the finite adeles. -/
 def mulVecQuotient (h : Matrix m n (FiniteAdeleRing R K)) : (n → K) →ₗ[R] m → AdeleQuotient R K :=
   (Subalgebra.toSubmodule (integralAdeles R K)).mkQ.compLeft m ∘ₗ
     (h.mulVecLin.restrictScalars R) ∘ₗ
@@ -190,8 +216,9 @@ end Matrix
 
 namespace LinearMap
 
-/-- **An `R`-linear map `K → 𝔸_f/Ô` is multiplication by a finite adele**: if every local integer
-ring is compact, there is a single finite adele `h` with `ψ(y) = [h y]` for every `y ∈ K`. -/
+/-- *An {lean}`R`-linear map $`K \to \mathbb{A}_f/\hat{O}` is multiplication by a finite adele*: if
+every local integer ring is compact, there is a single finite adele $`h` with $`\psi(y) = [h y]` for
+every $`y \in K`. -/
 theorem exists_forall_eq_mk_mul
     [∀ v : HeightOneSpectrum R, CompactSpace (v.adicCompletionIntegers K)]
     (ψ : K →ₗ[R] AdeleQuotient R K) :
@@ -236,8 +263,9 @@ theorem exists_forall_eq_mk_mul
     rw [Algebra.smul_def, div_eq_mul_inv]
   rw [← mulMkQ_apply, hy, map_smul, map_smul, hd]
 
-/-- **Every `R`-linear map `Kⁿ → (𝔸_f/Ô)ᵐ` is `y ↦ class of h y`** for a matrix `h` over the
-finite adeles, if every local integer ring is compact. -/
+/-- *Every {lean}`R`-linear map $`K^n \to (\mathbb{A}_f/\hat{O})^m` is
+$`y \mapsto \text{class of } h y`* for a matrix $`h` over the finite adeles, if every local integer
+ring is compact. -/
 theorem exists_eq_mulVecQuotient
     [∀ v : HeightOneSpectrum R, CompactSpace (v.adicCompletionIntegers K)]
     (φ : (n → K) →ₗ[R] m → AdeleQuotient R K) :
@@ -256,8 +284,8 @@ variable [DecidableEq n]
 
 namespace Matrix.GeneralLinearGroup
 
-/-- The **torsion class** `[y]_g ∈ (𝔸_f/Ô)ⁿ` of `y ∈ Kⁿ` under `g ∈ GL_n(𝔸_f)`: the class of
-`g⁻¹ y`. -/
+/-- The *torsion class* $`[y]_g \in (\mathbb{A}_f/\hat{O})^n` of $`y \in K^n` under
+$`g \in \operatorname{GL}_n(\mathbb{A}_f)`: the class of $`g^{-1} y`. -/
 def torsionClass (g : GL n (FiniteAdeleRing R K)) : (n → K) →ₗ[R] n → AdeleQuotient R K :=
   (↑g⁻¹ : Matrix n n (FiniteAdeleRing R K)).mulVecQuotient
 
@@ -267,13 +295,13 @@ theorem torsionClass_apply (g : GL n (FiniteAdeleRing R K)) (y : n → K) (i : n
       (((↑g⁻¹ : Matrix n n (FiniteAdeleRing R K)) *ᵥ fun j ↦ algebraMap K _ (y j)) i) :=
   (rfl)
 
-/-- The torsion class `[y]_g` is the class of `g⁻¹ y`, as a function of the coordinates. -/
+/-- The torsion class $`[y]_g` is the class of $`g^{-1} y`, as a function of the coordinates. -/
 theorem torsionClass_eq_mk_comp (g : GL n (FiniteAdeleRing R K)) (y : n → K) :
     g.torsionClass y = Submodule.Quotient.mk ∘
       ((↑g⁻¹ : Matrix n n (FiniteAdeleRing R K)) *ᵥ fun j ↦ algebraMap K _ (y j)) :=
   funext (torsionClass_apply g y)
 
-/-- **Every class of `(𝔸_f/Ô)ⁿ` is a torsion class.** -/
+/-- *Every class of $`(\mathbb{A}_f/\hat{O})^n` is a torsion class.* -/
 theorem torsionClass_surjective (g : GL n (FiniteAdeleRing R K)) :
     Function.Surjective g.torsionClass := by
   intro t
@@ -300,10 +328,11 @@ theorem torsionClass_surjective (g : GL n (FiniteAdeleRing R K)) :
     mulVec_sub, inv_mulVec_mulVec, mulVec_smul, Pi.sub_apply, sub_sub_cancel_left]
   exact neg_mem (smul_mulVec_mem_integralAdeles (fun i j ↦ hd (i, j)) (fun j ↦ hx j) i)
 
-/-- **Closed conditions extend from rational representatives.** Let `S` be a set of classes in
-`(𝔸_f/Ô)ⁿ` and `P` a closed subset of `𝔸_fⁿ`. If `g⁻¹ y ∈ P` for every `y ∈ Kⁿ` with `[y]_g ∈ S`,
-then every `z ∈ 𝔸_fⁿ` whose class lies in `S` lies in `P`: these `z` form an open set, in which
-the vectors `g⁻¹ y`, `y ∈ Kⁿ`, are dense. -/
+/-- *Closed conditions extend from rational representatives.* Let {lean}`S` be a set of classes in
+$`(\mathbb{A}_f/\hat{O})^n` and {lean}`P` a closed subset of $`\mathbb{A}_f^n`. If $`g^{-1} y \in P`
+for every $`y \in K^n` with $`[y]_g \in S`, then every $`z \in \mathbb{A}_f^n` whose class lies in
+{lean}`S` lies in {lean}`P`: these {lean}`z` form an open set, in which the vectors $`g^{-1} y`,
+$`y \in K^n`, are dense. -/
 theorem mem_of_forall_torsionClass_mem (g : GL n (FiniteAdeleRing R K))
     {S : Set (n → AdeleQuotient R K)} {P : Set (n → FiniteAdeleRing R K)} (hP : IsClosed P)
     (h : ∀ y : n → K, g.torsionClass y ∈ S →
@@ -331,18 +360,19 @@ theorem mem_of_forall_torsionClass_mem (g : GL n (FiniteAdeleRing R K))
   rintro _ ⟨hy, ⟨y, rfl⟩⟩
   exact h y (by rwa [torsionClass_eq_mk_comp])
 
-/-- The `R`-module `Kⁿ ∩ g Ôⁿ` of `g ∈ GL_n(𝔸_f)`: the vectors whose torsion class under `g`
-vanishes. -/
+/-- The {lean}`R`-module $`K^n \cap g \hat{O}^n` of $`g \in \operatorname{GL}_n(\mathbb{A}_f)`: the
+vectors whose torsion class under {lean}`g` vanishes. -/
 def frameLattice (g : GL n (FiniteAdeleRing R K)) : Submodule R (n → K) :=
   LinearMap.ker g.torsionClass
 
-/-- The torsion class of `y` vanishes exactly when `y ∈ Kⁿ ∩ g Ôⁿ`. -/
+/-- The torsion class of {lean}`y` vanishes exactly when $`y \in K^n \cap g \hat{O}^n`. -/
 @[simp]
 theorem torsionClass_eq_zero_iff {g : GL n (FiniteAdeleRing R K)} {y : n → K} :
     g.torsionClass y = 0 ↔ y ∈ g.frameLattice :=
   LinearMap.mem_ker.symm
 
-/-- The torsion class induces an `R`-linear isomorphism `Kⁿ ⧸ (Kⁿ ∩ g Ôⁿ) ≃ (𝔸_f/Ô)ⁿ`. -/
+/-- The torsion class induces an {lean}`R`-linear isomorphism
+$`K^n / (K^n \cap g \hat{O}^n) \simeq (\mathbb{A}_f/\hat{O})^n`. -/
 def torsionClassEquiv (g : GL n (FiniteAdeleRing R K)) :
     ((n → K) ⧸ g.frameLattice) ≃ₗ[R] n → AdeleQuotient R K :=
   g.torsionClass.quotKerEquivOfSurjective g.torsionClass_surjective
@@ -352,8 +382,8 @@ theorem torsionClassEquiv_mk (g : GL n (FiniteAdeleRing R K)) (y : n → K) :
     g.torsionClassEquiv (Submodule.Quotient.mk y) = g.torsionClass y :=
   LinearMap.quotKerEquivOfSurjective_apply_mk _ _ _
 
-/-- **Change of rational basis**: for `z ∈ GL_n(K)` with diagonal image `ι(z) ∈ GL_n(𝔸_f)`,
-`[z y]_{ι(z) g} = [y]_g`. -/
+/-- *Change of rational basis*: for $`z \in \operatorname{GL}_n(K)` with diagonal image
+$`\iota(z) \in \operatorname{GL}_n(\mathbb{A}_f)`, $`[z y]_{\iota(z) g} = [y]_g`. -/
 theorem torsionClass_map_mul_mulVec (z : GL n K) (g : GL n (FiniteAdeleRing R K)) (y : n → K) :
     (map (algebraMap K (FiniteAdeleRing R K)) z * g).torsionClass ((z : Matrix n n K) *ᵥ y) =
       g.torsionClass y := by
@@ -365,24 +395,24 @@ theorem torsionClass_map_mul_mulVec (z : GL n K) (g : GL n (FiniteAdeleRing R K)
   rw [torsionClass_apply, torsionClass_apply, _root_.mul_inv_rev, Units.val_mul,
     ← mulVec_mulVec, hz, inv_mulVec_mulVec]
 
-/-- **Change of rational basis for frame lattices**: for `z ∈ GL_n(K)`,
-`z y ∈ Kⁿ ∩ ι(z) g Ôⁿ` exactly when `y ∈ Kⁿ ∩ g Ôⁿ`. -/
+/-- *Change of rational basis for frame lattices*: for $`z \in \operatorname{GL}_n(K)`,
+$`z y \in K^n \cap \iota(z) g \hat{O}^n` exactly when $`y \in K^n \cap g \hat{O}^n`. -/
 theorem mulVec_mem_frameLattice_map_mul_iff (z : GL n K) (g : GL n (FiniteAdeleRing R K))
     {y : n → K} :
     (z : Matrix n n K) *ᵥ y ∈ (map (algebraMap K (FiniteAdeleRing R K)) z * g).frameLattice ↔
       y ∈ g.frameLattice := by
   rw [← torsionClass_eq_zero_iff, ← torsionClass_eq_zero_iff, torsionClass_map_mul_mulVec]
 
-/-- `y` lies in `Kⁿ ∩ g Ôⁿ` exactly when `g⁻¹ y` is integral. -/
+/-- {lean}`y` lies in $`K^n \cap g \hat{O}^n` exactly when $`g^{-1} y` is integral. -/
 theorem mem_frameLattice_iff {g : GL n (FiniteAdeleRing R K)} {y : n → K} :
     y ∈ g.frameLattice ↔ ∀ i, ((↑g⁻¹ : Matrix n n (FiniteAdeleRing R K)) *ᵥ
       fun j ↦ algebraMap K _ (y j)) i ∈ integralAdeles R K := by
   simp only [frameLattice, LinearMap.mem_ker, funext_iff, torsionClass_apply, Pi.zero_apply,
     Submodule.Quotient.mk_eq_zero, Subalgebra.mem_toSubmodule]
 
-/-- **Matrices carrying one frame lattice into another**: if `z ∈ M_n(K)` and `g'⁻¹ ι(z) g` has
-integral entries, then `z` carries `Kⁿ ∩ g Ôⁿ` into `Kⁿ ∩ g' Ôⁿ`, as
-`g'⁻¹ (z y) = (g'⁻¹ ι(z) g) (g⁻¹ y)`. -/
+/-- *Matrices carrying one frame lattice into another*: if $`z \in M_n(K)` and $`g'^{-1} \iota(z) g`
+has integral entries, then {lean}`z` carries $`K^n \cap g \hat{O}^n` into $`K^n \cap g' \hat{O}^n`,
+as $`g'^{-1} (z y) = (g'^{-1} \iota(z) g) (g^{-1} y)`. -/
 theorem mulVec_mem_frameLattice {g g' : GL n (FiniteAdeleRing R K)} {z : Matrix n n K}
     (hz : ∀ i j, ((↑g'⁻¹ : Matrix n n (FiniteAdeleRing R K)) *
       z.map (algebraMap K (FiniteAdeleRing R K)) * (↑g : Matrix n n (FiniteAdeleRing R K))) i j ∈
@@ -400,8 +430,9 @@ theorem mulVec_mem_frameLattice {g g' : GL n (FiniteAdeleRing R K)} {z : Matrix 
   rw [h, hv, mulVec_mulVec, mulVec_mulVec]
   exact Subalgebra.sum_mem _ fun j _ ↦ Subalgebra.mul_mem _ (hz i j) (hy j)
 
-/-- **Frame lattices grow under integral right multiplication**: if `h⁻¹` has integral entries,
-then `h⁻¹ Ôⁿ ⊆ Ôⁿ`, so `Kⁿ ∩ g Ôⁿ ⊆ Kⁿ ∩ g h Ôⁿ`. -/
+/-- *Frame lattices grow under integral right multiplication*: if $`h^{-1}` has integral entries,
+then $`h^{-1} \hat{O}^n \subseteq \hat{O}^n`, so
+$`K^n \cap g \hat{O}^n \subseteq K^n \cap g h \hat{O}^n`. -/
 theorem frameLattice_le_frameLattice_mul {g h : GL n (FiniteAdeleRing R K)}
     (hh : ∀ i j, (↑h⁻¹ : Matrix n n (FiniteAdeleRing R K)) i j ∈ integralAdeles R K) :
     g.frameLattice ≤ (g * h).frameLattice := fun y hy ↦ by
@@ -413,7 +444,8 @@ theorem frameLattice_le_frameLattice_mul {g h : GL n (FiniteAdeleRing R K)}
   have h1 := mulVec_mem_frameLattice (g' := g * h) (z := 1) (fun i j ↦ by rw [e]; exact hh i j) hy
   rwa [one_mulVec] at h1
 
-/-- `y` lies in `Kⁿ ∩ g Ôⁿ` exactly when `y = g z` for an integral vector `z`. -/
+/-- {lean}`y` lies in $`K^n \cap g \hat{O}^n` exactly when $`y = g z` for an integral vector $`z`.
+-/
 theorem mem_frameLattice_iff_exists {g : GL n (FiniteAdeleRing R K)} {y : n → K} :
     y ∈ g.frameLattice ↔ ∃ z : n → FiniteAdeleRing R K, (∀ i, z i ∈ integralAdeles R K) ∧
       (fun j ↦ algebraMap K _ (y j)) = (↑g : Matrix n n (FiniteAdeleRing R K)) *ᵥ z := by
@@ -425,8 +457,8 @@ theorem mem_frameLattice_iff_exists {g : GL n (FiniteAdeleRing R K)} {y : n → 
     exact h.symm
   · rwa [hyz, inv_mulVec_mulVec]
 
-/-- `Kⁿ ∩ g Ôⁿ` is a finitely generated `R`-module: it lies in `d⁻¹ Rⁿ` when `d · g` is
-integral. -/
+/-- $`K^n \cap g \hat{O}^n` is a finitely generated {lean}`R`-module: it lies in $`d^{-1} R^n` when
+$`d \cdot g` is integral. -/
 theorem fg_frameLattice (g : GL n (FiniteAdeleRing R K)) : g.frameLattice.FG := by
   obtain ⟨d, hd0, hd⟩ := exists_mem_nonZeroDivisors_forall_mul_mem_integralAdeles
     fun p : n × n ↦ (↑g : Matrix n n (FiniteAdeleRing R K)) p.1 p.2
@@ -445,13 +477,16 @@ theorem fg_frameLattice (g : GL n (FiniteAdeleRing R K)) : g.frameLattice.FG := 
   choose r hr using fun i ↦ (algebraMap_mem_integralAdeles_iff _).mp (hint i)
   exact ⟨r, Submodule.mem_top, funext fun i ↦ hr i⟩
 
-/-- `Kⁿ ∩ g Ôⁿ` is a finite `R`-module (`fg_frameLattice`). Over the ring of integers of a number
-field this is the hypothesis under which the mixed image of `Kⁿ ∩ g Ôⁿ` is discrete
-(`Submodule.isZLattice_mixedImage`). -/
+/-- $`K^n \cap g \hat{O}^n` is a finite {lean}`R`-module ({name}`fg_frameLattice`). Over the ring of
+integers of a number field this is the hypothesis under which the mixed image of
+$`K^n \cap g \hat{O}^n` is discrete
+({name (scope := "TauCeti.NumberTheory.NumberField.CanonicalEmbedding.MixedImage")}`Submodule.isZLattice_mixedImage`).
+-/
 instance (g : GL n (FiniteAdeleRing R K)) : Module.Finite R g.frameLattice :=
   Module.Finite.iff_fg.mpr g.fg_frameLattice
 
-/-- `Kⁿ ∩ g Ôⁿ` spans `Kⁿ` over `K`: it contains `d Rⁿ` when `d · g⁻¹` is integral. -/
+/-- $`K^n \cap g \hat{O}^n` spans $`K^n` over {lean}`K`: it contains $`d R^n` when $`d \cdot g^{-1}`
+is integral. -/
 theorem span_frameLattice_eq_top (g : GL n (FiniteAdeleRing R K)) :
     Submodule.span K (g.frameLattice : Set (n → K)) = ⊤ := by
   obtain ⟨d, hd0, hd⟩ := exists_mem_nonZeroDivisors_forall_mul_mem_integralAdeles

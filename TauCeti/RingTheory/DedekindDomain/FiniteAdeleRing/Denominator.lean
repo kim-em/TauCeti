@@ -10,10 +10,12 @@ public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.PiIntegralAdeles
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FiniteIndexIdeal
 
+set_option doc.verso true
+
 /-!
 # Classes of adelic vectors with a common denominator
 
-Multiplication by an integral non-zero-divisor `β`, followed by reduction modulo `(β)`,
+Multiplication by an integral non-zero-divisor $`\beta`, followed by reduction modulo $`(\beta)`,
 identifies the classes of a subgroup of bounded-denominator vectors modulo integrality
 with a subgroup of the product of the residue rings. This gives divisibility, not just
 an upper bound, for the number of classes. The classes can index a sum of translates
@@ -27,8 +29,8 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable {R K ι : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- With common integral denominator `β`, the relative index of integral vectors in `L`
-divides the cardinality of the `ι`-fold product of `Ô/(β)`. -/
+/-- With common integral denominator {lean}`β`, the relative index of integral vectors in {lean}`L`
+divides the cardinality of the {lean}`ι`-fold product of $`\hat{O}/(\beta)`. -/
 theorem relIndex_piIntegralAdeles_dvd_card (L : AddSubgroup (ι → 𝔸ᶠ[R, K]))
     (β : integralAdeles R K) (hβ : IsLeftRegular (β : 𝔸ᶠ[R, K]))
     (hL : ∀ x ∈ L, ∀ i, (β : 𝔸ᶠ[R, K]) * x i ∈ integralAdeles R K) :
@@ -55,8 +57,9 @@ theorem relIndex_piIntegralAdeles_dvd_card (L : AddSubgroup (ι → 𝔸ᶠ[R, K
   rw [AddSubgroup.relIndex, ← hf, AddSubgroup.index_ker]
   exact AddSubgroup.card_addSubgroup_dvd_card f.range
 
-/-- Choose one representative in `L` for every class modulo integral vectors. With a common
-integral denominator `β`, the number chosen divides the number of residue vectors modulo `β`. -/
+/-- Choose one representative in {lean}`L` for every class modulo integral vectors. With a common
+integral denominator {lean}`β`, the number chosen divides the number of residue vectors modulo
+{lean}`β`. -/
 theorem exists_finset_sub_mem_piIntegralAdeles [Ring.HasFiniteQuotients R] [Finite ι]
     (L : AddSubgroup (ι → 𝔸ᶠ[R, K])) (β : integralAdeles R K)
     (hβ : IsUnit (β : 𝔸ᶠ[R, K]))

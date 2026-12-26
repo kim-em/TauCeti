@@ -7,27 +7,33 @@ module
 
 public import TauCeti.RingTheory.Dagger.DaggerAlgebra.IntSubring
 public import TauCeti.RingTheory.Dagger.IntegralWashnitzer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral Monsky–Washnitzer algebra is the integral subring of `K⟨X⟩†`
+# The integral Monsky–Washnitzer algebra is the integral subring of $`K\langle X\rangle^\dagger`
 
-Let `K` be a complete nontrivially normed ultrametric field and `W = K⟨X⟩†` the Monsky–Washnitzer
-algebra in finitely many variables. Its integral subring `W^int = {f | |f|sup ≤ 1}`
-(`TauCeti.Dagger.intSubring`) is the Gauss unit ball of `W`, which is exactly the integral
-Monsky–Washnitzer algebra `K°⟨X⟩†` of overconvergent series with coefficients in `K°`.
+Let $`K` be a complete nontrivially normed ultrametric field and $`W = K\langle X\rangle^\dagger`
+the Monsky–Washnitzer algebra in finitely many variables. Its integral subring
+$`W^{\mathrm{int}} = \{f \mid |f|_{\sup} \le 1\}` ({name}`TauCeti.Dagger.intSubring`) is the Gauss
+unit ball of $`W`, which is exactly the integral Monsky–Washnitzer algebra
+$`K^\circ\langle X\rangle^\dagger` of overconvergent series with coefficients in $`K^\circ`.
 
 ## Main results
 
-* `TauCeti.Dagger.intWashnitzerAlgebra.range_toWashnitzerAlgebra`: `W^int = K°⟨X⟩†` inside `W`.
-* `TauCeti.Dagger.intWashnitzerAlgebra.algEquivIntSubalgebra`: the induced isomorphism
-  `K°⟨X⟩† ≃ₐ[K°] W^int` of `K°`-algebras onto the integral subalgebra, with
-  `TauCeti.Dagger.intWashnitzerAlgebra.coe_algEquivIntSubalgebra` and
-  `TauCeti.Dagger.intWashnitzerAlgebra.coe_algEquivIntSubalgebra_symm` describing it and its
-  inverse on series.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.range_toWashnitzerAlgebra`:
+  $`W^{\mathrm{int}} = K^\circ\langle X\rangle^\dagger` inside $`W`.
+* {forward}`TauCeti.Dagger.intWashnitzerAlgebra.algEquivIntSubalgebra`: the induced isomorphism
+  $`K^\circ\langle X\rangle^\dagger \simeq_{K^\circ\text{-alg}} W^{\mathrm{int}}` of
+  $`K^\circ`-algebras onto the integral subalgebra, with
+  {forward}`TauCeti.Dagger.intWashnitzerAlgebra.coe_algEquivIntSubalgebra` and
+  {forward}`TauCeti.Dagger.intWashnitzerAlgebra.coe_algEquivIntSubalgebra_symm` describing it and
+  its inverse on series.
 
 ## References
 
-* K. Kedlaya, *Finiteness of rigid cohomology with coefficients*, Duke Math. J. 134 (2006),
+* K. Kedlaya, _Finiteness of rigid cohomology with coefficients_, Duke Math. J. 134 (2006),
   §3.2.
 -/
 
@@ -38,8 +44,9 @@ namespace TauCeti.Dagger.intWashnitzerAlgebra
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   (σ : Type*) [Finite σ]
 
-/-- **`W^int = K°⟨X⟩†`.** The integral subring of the Monsky–Washnitzer algebra `W = K⟨X⟩†` is the
-integral Monsky–Washnitzer algebra of overconvergent series with coefficients in `K°`. -/
+/-- *$`W^{\mathrm{int}} = K^\circ\langle X\rangle^\dagger`.* The integral subring of the
+Monsky–Washnitzer algebra $`W = K\langle X\rangle^\dagger` is the integral Monsky–Washnitzer algebra
+of overconvergent series with coefficients in $`K^\circ`. -/
 theorem range_toWashnitzerAlgebra :
     (toWashnitzerAlgebra σ K).range = intSubring K (washnitzerAlgebra σ K) := by
   have hle : (intWashnitzerAlgebra σ K : Set (MvPowerSeries σ K)) ⊆ washnitzerAlgebra σ K :=
@@ -51,9 +58,11 @@ theorem range_toWashnitzerAlgebra :
   exact mem_intWashnitzerAlgebra_iff_norm_le_one.trans
     washnitzerAlgebra.mem_intSubring_iff_norm_le_one.symm
 
-/-- The `K°`-algebra isomorphism `K°⟨X⟩† ≃ₐ[K°] W^int` between the integral Monsky–Washnitzer
-algebra and the integral subalgebra of `W = K⟨X⟩†`: the inclusion of `K°⟨X⟩†` into `W` is an
-isomorphism onto `W^int` (`range_toWashnitzerAlgebra`). -/
+/-- The $`K^\circ`-algebra isomorphism
+$`K^\circ\langle X\rangle^\dagger \simeq_{K^\circ\text{-alg}} W^{\mathrm{int}}` between the integral
+Monsky–Washnitzer algebra and the integral subalgebra of $`W = K\langle X\rangle^\dagger`: the
+inclusion of $`K^\circ\langle X\rangle^\dagger` into $`W` is an isomorphism onto $`W^{\mathrm{int}}`
+({name}`range_toWashnitzerAlgebra`). -/
 noncomputable def algEquivIntSubalgebra :
     intWashnitzerAlgebra σ K ≃ₐ[Subring.unitClosedBall K]
       intSubalgebra K (washnitzerAlgebra σ K) :=
@@ -65,7 +74,8 @@ noncomputable def algEquivIntSubalgebra :
       rw [AlgHom.mem_range, mem_intSubalgebra, ← range_toWashnitzerAlgebra, RingHom.mem_range]
       simp
 
-/-- The isomorphism `K°⟨X⟩† ≃ₐ[K°] W^int` is the inclusion `toWashnitzerAlgebra` on series. -/
+/-- The isomorphism $`K^\circ\langle X\rangle^\dagger \simeq_{K^\circ\text{-alg}} W^{\mathrm{int}}`
+is the inclusion {name}`toWashnitzerAlgebra` on series. -/
 @[simp]
 theorem coe_algEquivIntSubalgebra (f : intWashnitzerAlgebra σ K) :
     (algEquivIntSubalgebra σ f : washnitzerAlgebra σ K) = toWashnitzerAlgebra σ K f := by
@@ -74,7 +84,9 @@ theorem coe_algEquivIntSubalgebra (f : intWashnitzerAlgebra σ K) :
   -- `AlgEquiv.ofInjective_apply`; applying the lemma as a term unifies it.
   exact (AlgEquiv.ofInjective_apply _ _ f).trans (algebraMap_apply f)
 
-/-- The inverse isomorphism `W^int ≃ₐ[K°] K°⟨X⟩†` does not change the underlying series. -/
+/-- The inverse isomorphism
+$`W^{\mathrm{int}} \simeq_{K^\circ\text{-alg}} K^\circ\langle X\rangle^\dagger` does not change the
+underlying series. -/
 @[simp]
 theorem coe_algEquivIntSubalgebra_symm (f : intSubalgebra K (washnitzerAlgebra σ K)) :
     (((algEquivIntSubalgebra σ).symm f : intWashnitzerAlgebra σ K) : MvPowerSeries σ K) =

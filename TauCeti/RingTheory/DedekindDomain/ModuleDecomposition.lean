@@ -7,21 +7,24 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.PseudoBasis
 public import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposing finite flat modules over a Dedekind domain
 
-A pseudo-basis identifies a lattice with a finite product of nonzero integral ideals.
-Applying this to the image of a finite flat module in its scalar extension to the fraction
-field gives the corresponding module decomposition, with one ideal for each generic dimension.
-This makes the pseudo-basis theorem available for abstract projective modules, in particular
-for computing their classes in projective `K₀`. Recording the factors as non-zero-divisors of the
-ideal monoid (`Module.exists_linearEquiv_pi_nonZeroDivisors`) is the form used to take ideal
-classes of them.
+A pseudo-basis identifies a lattice with a finite product of nonzero integral ideals. Applying this
+to the image of a finite flat module in its scalar extension to the fraction field gives the
+corresponding module decomposition, with one ideal for each generic dimension. This makes the
+pseudo-basis theorem available for abstract projective modules, in particular for computing their
+classes in projective $`K_0`. Recording the factors as non-zero-divisors of the ideal monoid
+({forward}`Module.exists_linearEquiv_pi_nonZeroDivisors`) is the form used to take ideal classes of
+them.
 
 ## References
 
-* C. A. Weibel, *The K-book*, Chapter I, §3, Proposition 3.4.
+* C. A. Weibel, _The K-book_, Chapter I, §3, Proposition 3.4.
 -/
 
 public section

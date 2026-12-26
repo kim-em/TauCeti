@@ -14,43 +14,49 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.RingTheory.DedekindDomain.ModuleDecomposition
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lengths of quotients over Dedekind domains
 
-This file relates quotient lengths to the factorization of a nonzero ideal `J` in a Dedekind
-domain `B` and gives length bounds for quotients of finite torsion-free modules.
+This file relates quotient lengths to the factorization of a nonzero ideal $`J` in a Dedekind
+domain $`B` and gives length bounds for quotients of finite torsion-free modules.
 
-* For a prime `P` of `B`, the localization `B_P` is a discrete valuation ring (or the fraction
-  field), and `length_{B_P} (B_P ⧸ J B_P)` is the exponent of `P` in the factorization of `J`.
-* If `B` is integral over a local ring `A`, the local length formula of
-  `Ideal.length_quotient_eq_finsum_length_localization` becomes
-  `length_A (B ⧸ J) = Σ_m v_m(J) · length_A (B ⧸ m)`, the sum over the maximal ideals `m` of `B`,
-  where `length_A (B ⧸ m)` is the residue degree `[κ(m) : κ(A)]`.
-* Over a Dedekind domain `O`, for a finite torsion-free module `E` and an ideal `I`,
-  `length_O (E / IE) = rank_O E · length_O (O / I)`. The resulting bound applies to the colength
-  of a submodule of `N` containing both the kernel of a map `N →ₗ[O] E` and `I • N`.
-  This form is used for the support filtration in
-  `TauCeti/RingTheory/CongruenceModule/RelativeLength.lean`.
+* For a prime $`P` of $`B`, the localization $`B_P` is a discrete valuation ring (or the fraction
+  field), and $`\operatorname{length}_{B_P}(B_P / J B_P)` is the exponent of $`P` in the
+  factorization of $`J`.
+* If $`B` is integral over a local ring $`A`, the local length formula of
+  {name}`Ideal.length_quotient_eq_finsum_length_localization` becomes
+  $`\operatorname{length}_A(B / J) = \sum_m v_m(J) \cdot \operatorname{length}_A(B / m)`, the sum
+  over the maximal ideals $`m` of $`B`, where $`\operatorname{length}_A(B / m)` is the residue
+  degree $`[\kappa(m) : \kappa(A)]`.
+* Over a Dedekind domain $`O`, for a finite torsion-free module $`E` and an ideal $`I`,
+  $`\operatorname{length}_O(E / IE) = \operatorname{rank}_O E \cdot \operatorname{length}_O(O / I)`.
+  The resulting bound applies to the colength of a submodule of $`N` containing both the kernel of a
+  map from $`N` to $`E` that is $`O`-linear and $`I \cdot N`. This form is used for the support
+  filtration in {module -checked}`TauCeti.RingTheory.CongruenceModule.RelativeLength`.
 
 ## Main results
 
-* `Ideal.length_localization_quotient_map_eq_count_normalizedFactors`: for a nonzero ideal `J` and
-  a prime `P` of a Dedekind domain, `length_{B_P} (B_P ⧸ J B_P)` is the multiplicity of `P` in the
-  factorization of `J`. The proof adapts Mathlib's
-  `Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count` (the case `J = pB`).
-* `Ideal.length_quotient_eq_finsum_count_normalizedFactors_mul`: over a local ring `A`,
-  `length_A (B ⧸ J) = Σ_m v_m(J) · length_A (B ⧸ m)`.
-* `Ideal.length_quotient_smul_top_eq`: over a Dedekind domain, the length of `J / IJ` equals the
-  length of `O / I` for a nonzero ideal `J`.
-* `TauCeti.length_quotient_smul_top_eq_finrank_mul`: the length of `E / IE` is the rank of a
-  finite torsion-free module `E` times the length of `O / I`.
-* `LinearMap.length_quotient_le_finrank_mul_length_of_ker_le`: this rank bound also applies to
-  the colength of `K` when `K` contains `ker f` and `I • N` for a map `f : N →ₗ[O] E`.
+* {forward}`Ideal.length_localization_quotient_map_eq_count_normalizedFactors`: for a nonzero ideal
+  $`J` and a prime $`P` of a Dedekind domain, $`\operatorname{length}_{B_P}(B_P / J B_P)` is the
+  multiplicity of $`P` in the factorization of $`J`. The proof adapts Mathlib's
+  {name}`Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count` (the case $`J = pB`).
+* {forward}`Ideal.length_quotient_eq_finsum_count_normalizedFactors_mul`: over a local ring $`A`,
+  $`\operatorname{length}_A(B / J) = \sum_m v_m(J) \cdot \operatorname{length}_A(B / m)`.
+* {forward}`Ideal.length_quotient_smul_top_eq`: over a Dedekind domain, the length of $`J / IJ`
+  equals the length of $`O / I` for a nonzero ideal $`J`.
+* {forward}`TauCeti.length_quotient_smul_top_eq_finrank_mul`: the length of $`E / IE` is the rank of
+  a finite torsion-free module $`E` times the length of $`O / I`.
+* {forward}`LinearMap.length_quotient_le_finrank_mul_length_of_ker_le`: this rank bound also applies
+  to the colength of $`K` when $`K` contains $`\ker f` and $`I \cdot N` for a map $`f` from $`N` to
+  $`E` that is $`O`-linear.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, Appendix A.3.
+* W. Fulton, _Intersection Theory_, Appendix A.3.
 -/
 
 public section
@@ -63,10 +69,11 @@ section Dedekind
 
 variable {B : Type*} [CommRing B] [IsDedekindDomain B]
 
-/-- **The local length of a quotient of a Dedekind domain is a multiplicity.** For a nonzero ideal
-`J` and a prime `P` of a Dedekind domain `B`, `B_P ⧸ J B_P` has length over `B_P` equal to the
-multiplicity of `P` in the factorization of `J`. The proof adapts the one of Mathlib's
-`Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count`, the case `J = pB`. -/
+/-- *The local length of a quotient of a Dedekind domain is a multiplicity.* For a nonzero ideal
+{lean}`J` and a prime {lean}`P` of a Dedekind domain {lean}`B`, $`B_P / J B_P` has length over
+$`B_P` equal to the multiplicity of {lean}`P` in the factorization of {lean}`J`. The proof adapts
+the one of Mathlib's {name}`Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count`, the
+case $`J = pB`. -/
 theorem length_localization_quotient_map_eq_count_normalizedFactors {J : Ideal B} (hJ : J ≠ ⊥)
     (P : Ideal B) [P.IsPrime] :
     Module.length (Localization.AtPrime P)
@@ -92,11 +99,12 @@ theorem length_localization_quotient_map_eq_count_normalizedFactors {J : Ideal B
     rw [hcount, Nat.cast_zero, Module.length_eq_zero_iff, Submodule.Quotient.subsingleton_iff]
     exact IsLocalization.AtPrime.map_eq_top_of_not_le _ hJP
 
-/-- **The length of `B ⧸ J` over a local base, for a Dedekind domain `B`.** If the Dedekind domain
-`B` is integral over a local ring `A` and `J ≠ ⊥`, then
-`length_A (B ⧸ J) = Σ_m v_m(J) · length_A (B ⧸ m)`, the sum over the maximal ideals `m` of `B`,
-where `v_m(J)` is the multiplicity of `m` in the factorization of `J` and `length_A (B ⧸ m)` is
-the residue degree `[κ(m) : κ(A)]` read as a length. -/
+/-- *The length of $`B / J` over a local base, for a Dedekind domain {lean}`B`.* If the Dedekind
+domain {lean}`B` is integral over a local ring {lean}`A` and $`J \ne \bot`, then
+$`\operatorname{length}_A(B / J) = \sum_m v_m(J) \cdot \operatorname{length}_A(B / m)`, the sum over
+the maximal ideals $`m` of {lean}`B`, where $`v_m(J)` is the multiplicity of $`m` in the
+factorization of {lean}`J` and $`\operatorname{length}_A(B / m)` is the residue degree
+$`[\kappa(m) : \kappa(A)]` read as a length. -/
 theorem length_quotient_eq_finsum_count_normalizedFactors_mul {A : Type*} [CommRing A]
     [IsLocalRing A] [Algebra A B] [Algebra.IsIntegral A B] {J : Ideal B} (hJ : J ≠ ⊥) :
     Module.length A (B ⧸ J) =
@@ -119,8 +127,8 @@ end Ideal
 
 open scoped nonZeroDivisors in
 open Submodule in
-/-- Over a Dedekind domain, for a nonzero ideal `J`, the length of `J / IJ` is the length of
-`O / I`. -/
+/-- Over a Dedekind domain, for a nonzero ideal {lean}`J`, the length of $`J / IJ` is the length of
+$`O / I`. -/
 theorem Ideal.length_quotient_smul_top_eq {O : Type*} [CommRing O] [IsDedekindDomain O]
     {J : Ideal O} (hJ : J ≠ ⊥) (I : Ideal O) :
     Module.length O (↥J ⧸ I • (⊤ : Submodule O J)) = Module.length O (O ⧸ I) := by
@@ -166,8 +174,8 @@ theorem Ideal.length_quotient_smul_top_eq {O : Type*} [CommRing O] [IsDedekindDo
 
 namespace TauCeti
 
-/-- Over a Dedekind domain, the length of `E / IE` for a finite torsion-free module is
-the rank of `E` times the length of `O / I`. -/
+/-- Over a Dedekind domain, the length of $`E / IE` for a finite torsion-free module is
+the rank of {lean}`E` times the length of $`O / I`. -/
 theorem length_quotient_smul_top_eq_finrank_mul {O E : Type*} [CommRing O]
     [IsDedekindDomain O] [AddCommGroup E] [Module O E] [Module.Finite O E]
     [Module.IsTorsionFree O E] (I : Ideal O) :
@@ -184,8 +192,9 @@ end TauCeti
 
 namespace LinearMap
 
-/-- Over a Dedekind domain, if `ker f ≤ K` and `I • N ≤ K`, then the colength of `K` is at most
-the colength of `I` times the rank of the finite torsion-free codomain of `f`. -/
+/-- Over a Dedekind domain, if {lean}`ker f ≤ K` and $`I \cdot N \le K`, then the colength of
+{lean}`K` is at most the colength of {lean}`I` times the rank of the finite torsion-free codomain of
+{lean}`f`. -/
 theorem length_quotient_le_finrank_mul_length_of_ker_le
     {O N E : Type*} [CommRing O] [IsDedekindDomain O] [AddCommGroup N] [Module O N]
     [AddCommGroup E] [Module O E] [Module.Finite O E] [Module.IsTorsionFree O E]

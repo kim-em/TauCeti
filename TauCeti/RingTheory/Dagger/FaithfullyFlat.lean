@@ -13,49 +13,55 @@ import TauCeti.RingTheory.Affinoid.PowerBounded
 import TauCeti.RingTheory.Affinoid.Restricted
 import TauCeti.RingTheory.Flat.QuotientPow
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate algebra is faithfully flat over the Monsky–Washnitzer algebra
 
-Let `K` be a complete nontrivially normed ultrametric field, `T = K⟨X₁, …, Xₙ⟩` the Tate algebra
-and `W = K⟨X₁, …, Xₙ⟩†` the Monsky–Washnitzer algebra. This file shows that the inclusion
-`W → T` is faithfully flat.
+Let $`K` be a complete nontrivially normed ultrametric field,
+$`T = K\langle X_1, \ldots, X_n\rangle` the Tate algebra and
+$`W = K\langle X_1, \ldots, X_n\rangle^\dagger` the Monsky–Washnitzer algebra. This file shows that
+the inclusion $`W \to T` is faithfully flat.
 
-The heart of the matter is that `W` and `T` have the same finite quotients: for every ideal `J`
-of `W` of finite codimension, `J T ∩ W = J` and `W ⧸ J → T ⧸ J T` is bijective. Surjectivity was
-already known from the density of `W` in `T`. For injectivity we construct a retraction
-`T → W ⧸ J` of `W → W ⧸ J`.
+The heart of the matter is that $`W` and $`T` have the same finite quotients: for every ideal $`J`
+of $`W` of finite codimension, $`J T \cap W = J` and $`W / J \to T / J T` is bijective. Surjectivity
+was already known from the density of $`W` in $`T`. For injectivity we construct a retraction
+$`T \to W / J` of $`W \to W / J`.
 
-* For every radius `ρ > 1` the restricted series `K{X/ρ}` lie in `W`, and they surject onto
-  `W ⧸ J` because the polynomials already do. When some power `ρ ^ m` lies in `|K×|`, for
-  instance `ρ = ‖c‖ ^ (1 / m)` with `‖c‖ > 1`, the algebra `K{X/ρ}` is affinoid. So `W ⧸ J` is a
-  quotient of an affinoid algebra, and it inherits a complete ultrametric residue norm.
-* For each such affinoid radius `ρ`, the class of each variable `Xᵢ` in `W ⧸ J` has supremum
-  seminorm at most `ρ`, since homomorphisms of affinoid algebras contract the supremum seminorm.
-  These radii come arbitrarily close to `1`, so the seminorm is at most `1`.
-  It is therefore power-bounded, and the universal property of `T` gives a continuous
-  homomorphism `T → W ⧸ J` sending `Xᵢ` to its class.
-* Composed with `W → T`, this homomorphism agrees with the projection `W → W ⧸ J` on the
-  variables, so it is the projection: homomorphisms from `W` into a finite-dimensional algebra
-  are determined by the variables (`washnitzerAlgebra.algHom_ext_of_isIntegral`).
+* For every radius $`\rho > 1` the restricted series $`K\{X/\rho\}` lie in $`W`, and they surject
+  onto $`W / J` because the polynomials already do. When some power $`\rho^m` lies in $`|K\times|`,
+  for instance $`\rho = \|c\|^{1 / m}` with $`\|c\| > 1`, the algebra $`K\{X/\rho\}` is affinoid. So
+  $`W / J` is a quotient of an affinoid algebra, and it inherits a complete ultrametric residue
+  norm.
+* For each such affinoid radius $`\rho`, the class of each variable $`X_i` in $`W / J` has supremum
+  seminorm at most $`\rho`, since homomorphisms of affinoid algebras contract the supremum seminorm.
+  These radii come arbitrarily close to $`1`, so the seminorm is at most $`1`.
+  It is therefore power-bounded, and the universal property of $`T` gives a continuous
+  homomorphism $`T \to W / J` sending $`X_i` to its class.
+* Composed with $`W \to T`, this homomorphism agrees with the projection $`W \to W / J` on the
+  variables, so it is the projection: homomorphisms from $`W` into a finite-dimensional algebra are
+  determined by the variables
+  ({name (full := TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_isIntegral)}`washnitzerAlgebra.algHom_ext_of_isIntegral`).
 
-Taking `J = 𝔪 ^ k` for the maximal ideals `𝔪` of `W`, the infinitesimal neighbourhoods of `W` and
-`T` at every classical point agree, which gives flatness by
-`Module.Flat.of_bijective_quotientMap_pow`. Faithfulness holds because every maximal ideal of `W`
-generates a maximal ideal of `T`.
+Taking $`J = \mathfrak{m}^k` for the maximal ideals $`\mathfrak{m}` of $`W`, the infinitesimal
+neighbourhoods of $`W` and $`T` at every classical point agree, which gives flatness by
+{name}`Module.Flat.of_bijective_quotientMap_pow`. Faithfulness holds because every maximal ideal of
+$`W` generates a maximal ideal of $`T`.
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.quotientMap_map_toTate_bijective`: for every ideal `J` of
-  finite codimension, the map `W ⧸ J → T ⧸ J T` is bijective.
-* `TauCeti.Dagger.washnitzerAlgebra.faithfullyFlat_toTate`: `W → T` is faithfully flat.
-* `Ideal.comap_map_toTate`: every ideal `J` of `W` satisfies `J T ∩ W = J`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.quotientMap_map_toTate_bijective`: for every ideal $`J`
+  of finite codimension, the map $`W / J \to T / J T` is bijective.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.faithfullyFlat_toTate`: $`W \to T` is faithfully flat.
+* {forward}`Ideal.comap_map_toTate`: every ideal $`J` of $`W` satisfies $`J T \cap W = J`.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1, Proposition 1.5 and its proof.
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§6.1.1 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§6.1.1 and
   6.2.3, for the universal property of Tate algebras and power-bounded elements.
 -/
 
@@ -72,8 +78,8 @@ local notation "W " σ:max => washnitzerAlgebra σ K
 local notation "T " σ:max => IsRestricted.subring (R := K) (fun _ : σ ↦ (1 : ℝ))
 local notation "T[" ρ "] " σ:max => IsRestricted.subring (R := K) (fun _ : σ ↦ ρ)
 
-/-- For a radius `ρ > 1`, every class of a finite quotient `W ⧸ J` is represented by a series
-restricted at `ρ`, since it is represented by a polynomial. -/
+/-- For a radius $`\rho > 1`, every class of a finite quotient $`W / J` is represented by a series
+restricted at {lean}`ρ`, since it is represented by a polynomial. -/
 private theorem surjective_mkₐ_comp_ofRestricted (J : Ideal (W σ))
     [Module.Finite K (W σ ⧸ J)] {ρ : ℝ} (hρ : 1 < ρ) :
     Function.Surjective
@@ -86,9 +92,9 @@ private theorem surjective_mkₐ_comp_ofRestricted (J : Ideal (W σ))
   congr 1
   exact Subtype.ext (by simp [TauCeti.MvPowerSeries.coe_polynomialToRestricted])
 
-/-- In an affinoid model `S` of a finite quotient `W ⧸ J`, the class of every variable has
-supremum seminorm at most `1`: it is the image of the variable of `K{X/r}` for radii `r > 1`
-arbitrarily close to `1`. -/
+/-- In an affinoid model {lean}`S` of a finite quotient $`W / J`, the class of every variable has
+supremum seminorm at most $`1`: it is the image of the variable of $`K\{X/r\}` for radii $`r > 1`
+arbitrarily close to $`1`. -/
 private theorem supSeminorm_le_one (J : Ideal (W σ)) {S : Type*}
     [CommRing S] [Algebra K S] (hS : IsAffinoidAlgebra K S) (e : (W σ ⧸ J) ≃ₐ[K] S) (i : σ) :
     supSeminorm K (e (Ideal.Quotient.mk J (X σ K i))) ≤ 1 := by
@@ -123,8 +129,8 @@ private theorem supSeminorm_le_one (J : Ideal (W σ)) {S : Type*}
     exact hm.not_gt hc
   exact (key m hm0).not_gt hm
 
-/-- Given a complete ultrametric normed affinoid model `S` of a finite quotient `W ⧸ J`, the
-projection `W → W ⧸ J` extends along `W → T`, by the universal property of `T`. -/
+/-- Given a complete ultrametric normed affinoid model {lean}`S` of a finite quotient $`W / J`, the
+projection $`W \to W / J` extends along $`W \to T`, by the universal property of $`T`. -/
 private theorem exists_algHom_comp_toTate_eq_of_algEquiv (J : Ideal (W σ))
     [Module.Finite K (W σ ⧸ J)] {S : Type*} [NormedCommRing S] [NormedAlgebra K S]
     [IsUltrametricDist S] [CompleteSpace S] (hS : IsAffinoidAlgebra K S)
@@ -148,8 +154,8 @@ private theorem exists_algHom_comp_toTate_eq_of_algEquiv (J : Ideal (W σ))
     exact IsAffinoidAlgebra.restrictedLift_X _ hS _ hb _
   simpa [b] using congrArg e.symm hψ₀
 
-/-- **A retraction of the Tate algebra onto a finite quotient of `W`.** For an ideal `J` of `W` of
-finite codimension, the projection `W → W ⧸ J` extends along `W → T`. -/
+/-- *A retraction of the Tate algebra onto a finite quotient of $`W`.* For an ideal {lean}`J` of
+$`W` of finite codimension, the projection $`W \to W / J` extends along $`W \to T`. -/
 private theorem exists_algHom_comp_toTate_eq (J : Ideal (W σ)) [Module.Finite K (W σ ⧸ J)] :
     ∃ ψ : T σ →ₐ[K] W σ ⧸ J, ψ.comp (toTate σ K) = Ideal.Quotient.mkₐ K J := by
   -- `W ⧸ J` is a quotient of the affinoid algebra `K{X/ρ}` for `ρ = ‖c‖ > 1`.
@@ -163,8 +169,9 @@ private theorem exists_algHom_comp_toTate_eq (J : Ideal (W σ)) [Module.Finite K
   exact exists_algHom_comp_toTate_eq_of_algEquiv J hS
     (Ideal.quotientKerAlgEquivOfSurjective (surjective_mkₐ_comp_ofRestricted J hc)).symm
 
-/-- **Finite quotients of the Monsky–Washnitzer algebra and of the Tate algebra agree.** An ideal
-`J` of `W` whose quotient is finite-dimensional over `K` satisfies `J T ∩ W = J`. -/
+/-- *Finite quotients of the Monsky–Washnitzer algebra and of the Tate algebra agree.* An ideal
+{lean}`J` of $`W` whose quotient is finite-dimensional over {lean}`K` satisfies $`J T \cap W = J`.
+-/
 private theorem comap_map_toTate_of_finite (J : Ideal (W σ)) [Module.Finite K (W σ ⧸ J)] :
     (J.map (toTate σ K : W σ →+* T σ)).comap (toTate σ K : W σ →+* T σ) = J := by
   refine le_antisymm (fun f hf ↦ ?_) Ideal.le_comap_map
@@ -180,8 +187,8 @@ private theorem comap_map_toTate_of_finite (J : Ideal (W σ)) [Module.Finite K (
   rwa [RingHom.mem_ker, RingHom.coe_coe, RingHom.coe_coe, ← AlgHom.comp_apply, hψ,
     Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem] at this
 
-/-- **Finite quotients of the Monsky–Washnitzer algebra are quotients of the Tate algebra.** For an
-ideal `J` of `W` of finite codimension, the map `W ⧸ J → T ⧸ J T` is bijective. -/
+/-- *Finite quotients of the Monsky–Washnitzer algebra are quotients of the Tate algebra.* For an
+ideal {lean}`J` of $`W` of finite codimension, the map $`W / J \to T / J T` is bijective. -/
 theorem quotientMap_map_toTate_bijective (J : Ideal (W σ)) [Module.Finite K (W σ ⧸ J)] :
     Function.Bijective (Ideal.quotientMapₐ (J.map (toTate σ K : W σ →+* T σ)) (toTate σ K)
       Ideal.le_comap_map) := by
@@ -195,7 +202,7 @@ theorem quotientMap_map_toTate_bijective (J : Ideal (W σ)) [Module.Finite K (W 
   obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective x
   exact ⟨Ideal.Quotient.mk J f, by simpa using hx⟩
 
-/-- The infinitesimal neighbourhoods of `W` and `T` at a maximal ideal `𝔫` of `T` agree. -/
+/-- The infinitesimal neighbourhoods of $`W` and $`T` at a maximal ideal {lean}`𝔫` of $`T` agree. -/
 private theorem quotientMap_map_pow_comap_toTate_bijective (𝔫 : Ideal (T σ)) [𝔫.IsMaximal]
     (k : ℕ) : Function.Bijective (Ideal.quotientMap
       ((𝔫.comap (toTate σ K : W σ →+* T σ) ^ k).map (toTate σ K : W σ →+* T σ))
@@ -205,7 +212,7 @@ private theorem quotientMap_map_pow_comap_toTate_bijective (𝔫 : Ideal (T σ))
   have := finite_quotient_pow (𝔫.comap (toTate σ K : W σ →+* T σ)) k
   exact quotientMap_map_toTate_bijective (𝔫.comap (toTate σ K : W σ →+* T σ) ^ k)
 
-/-- **The Tate algebra is faithfully flat over the Monsky–Washnitzer algebra.** -/
+/-- *The Tate algebra is faithfully flat over the Monsky–Washnitzer algebra.* -/
 theorem faithfullyFlat_toTate : (toTate σ K).toRingHom.FaithfullyFlat := by
   have : IsNoetherianRing (T σ) := TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring
   -- After `algebraize`, `algebraMap (W σ) (T σ)` is `toTate σ K` by definition, so the statements

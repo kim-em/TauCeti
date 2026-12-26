@@ -7,14 +7,18 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FractionalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizers of rank-two finite adelic row lattices
 
-For a nonzero fractional ideal `J`, the finite adelic row lattice is `Ô ⊕ JÔ`.
-Its endomorphism order consists of matrices with entries in `[[Ô, JÔ], [J⁻¹Ô, Ô]]`.
-Its stabilizer consists of the matrices in this order whose determinant is an everywhere
-integral unit. These constructions require no choice of generator for `J`.
+For a nonzero fractional ideal $`J`, the finite adelic row lattice is $`\hat{O} \oplus J\hat{O}`.
+Its endomorphism order consists of matrices with entries in
+$`\begin{pmatrix} \hat{O} & J\hat{O} \\ J^{-1}\hat{O} & \hat{O} \end{pmatrix}`. Its stabilizer
+consists of the matrices in this order whose determinant is an everywhere integral unit. These
+constructions require no choice of generator for $`J`.
 
 ## References
 
@@ -34,8 +38,9 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- The finite adelic row lattice `Ô ⊕ JÔ`, with its natural `Ô`-module structure.
-The unit parameter `J` records that the fractional ideal is nonzero. -/
+/-- The finite adelic row lattice $`\hat{O} \oplus J\hat{O}`, with its natural
+{forward_lean}`Ô`-module structure. The unit parameter {lean}`J` records that the fractional ideal
+is nonzero. -/
 def finiteAdelicRowLattice (J : (FractionalIdeal R⁰ K)ˣ) :
     Submodule (integralAdeles R K) (Fin 2 → 𝔸ᶠ[R, K]) where
   carrier := {x | x 0 ∈ integralAdeles R K ∧
@@ -45,8 +50,8 @@ def finiteAdelicRowLattice (J : (FractionalIdeal R⁰ K)ˣ) :
   smul_mem' a _ hx := ⟨mul_mem a.property hx.1,
     (finiteAdelicIdeal J).smul_mem a hx.2⟩
 
-/-- Membership in the finite adelic row lattice is coordinatewise membership in `Ô` and
-`JÔ`. -/
+/-- Membership in the finite adelic row lattice is coordinatewise membership in {forward_lean}`Ô`
+and $`J\hat{O}`. -/
 @[simp]
 theorem mem_finiteAdelicRowLattice {J : (FractionalIdeal R⁰ K)ˣ}
     {x : Fin 2 → 𝔸ᶠ[R, K]} :
@@ -74,7 +79,7 @@ theorem mem_finiteAdelicRowOrder {J : (FractionalIdeal R⁰ K)ˣ}
       ∀ x ∈ finiteAdelicRowLattice J, x ᵥ* M ∈ finiteAdelicRowLattice J := Iff.rfl
 
 /-- The four entry ideals of the row endomorphism order, listed row by row as
-`Ô, JÔ, J⁻¹Ô, Ô`. -/
+$`\hat{O}, J\hat{O}, J^{-1}\hat{O}, \hat{O}`. -/
 theorem mem_finiteAdelicRowOrder_iff_entries {J : (FractionalIdeal R⁰ K)ˣ}
     {M : Matrix (Fin 2) (Fin 2) 𝔸ᶠ[R, K]} :
     M ∈ finiteAdelicRowOrder J ↔
@@ -177,8 +182,8 @@ theorem range_unitsMap_finiteAdelicRowOrder (J : (FractionalIdeal R⁰ K)ˣ) :
     apply Units.ext
     rfl
 
-/-- A matrix in `GL₂(A_f)` stabilizes the lattice precisely when it belongs to the row order
-and its determinant is an everywhere integral unit. -/
+/-- A matrix in $`\operatorname{GL}_2(A_f)` stabilizes the lattice precisely when it belongs to the
+row order and its determinant is an everywhere integral unit. -/
 theorem mem_finiteAdelicRowStabilizer_iff_order_and_det
     {J : (FractionalIdeal R⁰ K)ˣ}
     {g : Matrix.GeneralLinearGroup (Fin 2) 𝔸ᶠ[R, K]} :

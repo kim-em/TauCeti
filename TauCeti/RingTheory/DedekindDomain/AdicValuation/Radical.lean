@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification of radicals in extensions of Dedekind domains
 
-Let `R ⊆ B` be Dedekind domains with fraction fields `K ⊆ L`, and let `w` be a height-one prime of
-`B` over the height-one prime `v` of `R`. If an element `b` of `K` whose order at `v` is prime to
-`n` becomes an `n`-th power in `L`, then `n` divides the ramification index of `w` over `R`: the
-order of `b` at `w` is `e(w ∣ v)` times its order at `v`, and it is divisible by `n`.
+Let $`R \subseteq B` be Dedekind domains with fraction fields $`K \subseteq L`, and let $`w` be a
+height-one prime of $`B` over the height-one prime $`v` of $`R`. If an element $`b` of $`K` whose
+order at $`v` is prime to $`n` becomes an $`n`-th power in $`L`, then $`n` divides the ramification
+index of $`w` over $`R`: the order of $`b` at $`w` is $`e(w \mid v)` times its order at $`v`, and it
+is divisible by $`n`.
 
-If moreover `B` is module-finite over `R` and `[L : K] ≤ n`, as for `L = K(ⁿ√b)`, there is no room
-for anything else: `w` is the only prime above `v`, it is totally ramified, and the local degree
-`[L_w : K_v]` is `n`. This holds for every `n`, including multiples of the residue characteristic,
-so it produces extensions with full local degree at prescribed primes.
+If moreover $`B` is module-finite over $`R` and $`[L : K] \le n`, as for $`L = K(\sqrt[n]{b})`,
+there is no room for anything else: $`w` is the only prime above $`v`, it is totally ramified, and
+the local degree $`[L_w : K_v]` is $`n`. This holds for every $`n`, including multiples of the
+residue characteristic, so it produces extensions with full local degree at prescribed primes.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.dvd_ramificationIdx_of_pow_eq`: `n` divides `e(w ∣ v)` if an
-  element of `K` of order prime to `n` at `v` is an `n`-th power in `L`.
-* `IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_eq_of_pow_eq`: if moreover `B` is
-  module-finite over `R` and `[L : K] ≤ n`, then `[L_w : K_v] = n`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.dvd_ramificationIdx_of_pow_eq`: $`n` divides
+  $`e(w \mid v)` if an element of $`K` of order prime to $`n` at $`v` is an $`n`-th power in $`L`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_eq_of_pow_eq`: if moreover
+  $`B` is module-finite over $`R` and $`[L : K] \le n`, then $`[L_w : K_v] = n`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§6–7.
-* J.-P. Serre, *Local Fields*, Chapter I, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§6–7.
+* J.-P. Serre, _Local Fields_, Chapter I, §6.
 -/
 
 public section
@@ -46,9 +50,10 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   [Algebra B L] [IsFractionRing B L] [IsScalarTower R B L]
   (v : HeightOneSpectrum R) (w : HeightOneSpectrum B) [w.asIdeal.LiesOver v.asIdeal]
 
-/-- **An `n`-th root of an element of order prime to `n` forces ramification divisible by `n`.**
-If `b ∈ K` has order prime to `n` at `v` and its image in `L` is an `n`-th power, then `n` divides
-the ramification index of every prime `w` of `B` above `v`. -/
+/-- *An {lean}`n`-th root of an element of order prime to {lean}`n` forces ramification divisible by
+{lean}`n`.* If $`b \in K` has order prime to {lean}`n` at {lean}`v` and its image in {lean}`L` is an
+{lean}`n`-th power, then {lean}`n` divides the ramification index of every prime {lean}`w` of
+{lean}`B` above {lean}`v`. -/
 theorem dvd_ramificationIdx_of_pow_eq {n : ℕ} {b : K} {m : ℤ}
     (hb : v.valuation K b = WithZero.exp m) (hm : IsCoprime (n : ℤ) m) {y : L}
     (hy : y ^ n = algebraMap K L b) : n ∣ w.asIdeal.ramificationIdx R := by
@@ -61,9 +66,10 @@ theorem dvd_ramificationIdx_of_pow_eq {n : ℕ} {b : K} {m : ℤ}
   simp only [WithZero.log_pow, WithZero.log_exp, nsmul_eq_mul] at h
   exact Int.natCast_dvd_natCast.1 (hm.dvd_of_dvd_mul_right ⟨_, h⟩)
 
-/-- **An `n`-th root of an element of order prime to `n` has full local degree.** If `b ∈ K` has
-order prime to `n` at `v`, its image in `L` is an `n`-th power, `B` is module-finite over `R` and
-`[L : K] ≤ n`, then the local degree `[L_w : K_v]` is `n` at every prime `w` of `B` above `v`. -/
+/-- *An {lean}`n`-th root of an element of order prime to {lean}`n` has full local degree.* If
+$`b \in K` has order prime to {lean}`n` at {lean}`v`, its image in {lean}`L` is an {lean}`n`-th
+power, {lean}`B` is module-finite over {lean}`R` and $`[L : K] \le n`, then the local degree
+$`[L_w : K_v]` is {lean}`n` at every prime {lean}`w` of {lean}`B` above {lean}`v`. -/
 theorem finrank_adicCompletion_eq_of_pow_eq [Module.Finite R B] {n : ℕ} {b : K} {m : ℤ}
     (hb : v.valuation K b = WithZero.exp m) (hm : IsCoprime (n : ℤ) m) {y : L}
     (hy : y ^ n = algebraMap K L b) (hn : Module.finrank K L ≤ n) :

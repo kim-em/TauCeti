@@ -13,34 +13,41 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Determinant
 -- Non-public: the determinants of the reduction kernel, used only in the proofs.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Determinants of the congruence levels of `GL₂(𝔸_f)`
+# Determinants of the congruence levels of $`\operatorname{GL}_2(\mathbb{A}_f)`
 
-Over the finite adeles of a Dedekind domain `R` with fraction field `K`, with `Ô` the integral
-adeles, the determinants of the levels of `GL₂` over a commutative ring
-(`TauCeti.GL2K1.map_det`, `TauCeti.GL2K0.map_det`) and of the reduction kernel
-(`Matrix.GeneralLinearGroup.map_det_ker_map_quotientMk`), transported along the inclusion
-`GL₂(Ô) → GL₂(𝔸_f)` (`IsDedekindDomain.FiniteAdeleRing.map_det_map_integralGL`), give for every
-ideal `N` of `R`:
+Over the finite adeles of a Dedekind domain $`R` with fraction field $`K`, with {forward_lean}`Ô`
+the integral adeles, the determinants of the levels of $`\operatorname{GL}_2` over a commutative
+ring ({name}`TauCeti.GL2K1.map_det`, {name}`TauCeti.GL2K0.map_det`) and of the reduction kernel
+({name}`Matrix.GeneralLinearGroup.map_det_ker_map_quotientMk`), transported along the inclusion
+$`\operatorname{GL}_2(\hat{O}) \to \operatorname{GL}_2(\mathbb{A}_f)`
+({name}`IsDedekindDomain.FiniteAdeleRing.map_det_map_integralGL`), give for every ideal $`N` of
+$`R`:
 
-* `det K₀(N) = det K₁(N) = Ô^×`, the everywhere-integral units `integralUnits R K` of `𝔸_f`;
-* `det K(N) = {x ∈ Ô^× : x ≡ 1 mod NÔ}`.
+* $`\det K_0(N) = \det K_1(N) = \hat{O}^\times`, the everywhere-integral units
+  $`\operatorname{integralUnits}(R, K)` of $`\mathbb{A}_f`;
+* $`\det K(N) = \{x \in \hat{O}^\times : x \equiv 1 \bmod N\hat{O}\}`.
 
-For `R = ℤ` these are the determinants of `K₀(N)`, `K₁(N)` and `K(N)` in `GL₂(ℤ̂)`.
+For $`R = \mathbb{Z}` these are the determinants of $`K_0(N)`, $`K_1(N)` and $`K(N)` in
+$`\operatorname{GL}_2(\hat{\mathbb{Z}})`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.map_det_level1`,
-  `IsDedekindDomain.FiniteAdeleRing.map_det_level0`: `det K₁(N) = det K₀(N) = Ô^×`.
-* `IsDedekindDomain.FiniteAdeleRing.map_det_principalLevel`:
-  `det K(N) = {x ∈ Ô^× : x ≡ 1 mod NÔ}`.
-* `IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`: for `u ∈ Ô^×`, `diag(u, 1)`
-  lies in `K₁(N) ⊆ K₀(N)`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.map_det_level1`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.map_det_level0`:
+  $`\det K_1(N) = \det K_0(N) = \hat{O}^\times`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.map_det_principalLevel`:
+  $`\det K(N) = \{x \in \hat{O}^\times : x \equiv 1 \bmod N\hat{O}\}`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`: for
+  $`u \in \hat{O}^\times`, $`\operatorname{diag}(u, 1)` lies in $`K_1(N) \subseteq K_0(N)`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, revision of 16 September 2017, Lemma 5.13,
+* J. S. Milne, _Introduction to Shimura varieties_, revision of 16 September 2017, Lemma 5.13,
   p. 57.
 -/
 
@@ -55,20 +62,23 @@ open TauCeti
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **`det K₁(N) = Ô^×`**: the determinants of `K₁(N)` are the everywhere-integral units. -/
+/-- *$`\det K_1(N) = \hat{O}^\times`*: the determinants of $`K_1(N)` are the everywhere-integral
+units. -/
 theorem map_det_level1 (N : Ideal R) :
     (level1 K N).map GeneralLinearGroup.det = integralUnits R K := by
   rw [level1_def, map_det_map_integralGL, GL2K1.map_det, ← MonoidHom.range_eq_map,
     range_units_map_val_eq_integralUnits]
 
-/-- **`det K₀(N) = Ô^×`**: the determinants of `K₀(N)` are the everywhere-integral units. -/
+/-- *$`\det K_0(N) = \hat{O}^\times`*: the determinants of $`K_0(N)` are the everywhere-integral
+units. -/
 theorem map_det_level0 (N : Ideal R) :
     (level0 K N).map GeneralLinearGroup.det = integralUnits R K := by
   rw [level0_def, map_det_map_integralGL, GL2K0.map_det, ← MonoidHom.range_eq_map,
     range_units_map_val_eq_integralUnits]
 
-/-- **`det K(N) = {x ∈ Ô^× : x ≡ 1 mod NÔ}`**: the determinants of the principal level `K(N)` are
-the images in `𝔸_f^×` of the units of the integral adeles congruent to `1` modulo `NÔ`. -/
+/-- *$`\det K(N) = \{x \in \hat{O}^\times : x \equiv 1 \bmod N\hat{O}\}`*: the determinants of the
+principal level $`K(N)` are the images in $`\mathbb{A}_f^\times` of the units of the integral adeles
+congruent to $`1` modulo $`N\hat{O}`. -/
 theorem map_det_principalLevel (N : Ideal R) :
     (principalLevel K (Fin 2) N).map GeneralLinearGroup.det =
       (Units.map (Ideal.Quotient.mk (completedIdeal K N) :
@@ -79,13 +89,13 @@ theorem map_det_principalLevel (N : Ideal R) :
 
 variable {K}
 
-/-- For a unit `u` of the integral adeles, `diag(u, 1)` lies in `K₁(N)`. -/
+/-- For a unit {lean}`u` of the integral adeles, $`\operatorname{diag}(u, 1)` lies in $`K_1(N)`. -/
 theorem integralGL_diagGL_mem_level1 (N : Ideal R) (u : (integralAdeles R K)ˣ) :
     integralGL K (Fin 2) (GeneralLinearGroup.diagonal ![u, 1]) ∈ level1 K N := by
   rw [level1_def]
   exact Subgroup.mem_map_of_mem _ (GL2K1.diagGL_mem _ u)
 
-/-- For a unit `u` of the integral adeles, `diag(u, 1)` lies in `K₀(N)`. -/
+/-- For a unit {lean}`u` of the integral adeles, $`\operatorname{diag}(u, 1)` lies in $`K_0(N)`. -/
 theorem integralGL_diagGL_mem_level0 (N : Ideal R) (u : (integralAdeles R K)ˣ) :
     integralGL K (Fin 2) (GeneralLinearGroup.diagonal ![u, 1]) ∈ level0 K N :=
   level1_le_level0 K N (integralGL_diagGL_mem_level1 N u)

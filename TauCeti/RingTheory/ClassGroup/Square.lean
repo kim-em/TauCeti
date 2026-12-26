@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.ClassGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Square ideal classes
 

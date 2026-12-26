@@ -9,45 +9,54 @@ public import Mathlib.RingTheory.Jacobson.Ideal
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Quotient
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobson radical and units of a weak completion
 
-For any commutative ring `O`, parameter `π : O`, and finitely generated `O`-algebra `S`, the image
-of `π` in the Monsky–Washnitzer weak completion `S†` lies in the Jacobson radical of `S†`.
+For any commutative ring $`O`, parameter $`\pi : O`, and finitely generated $`O`-algebra $`S`, the
+image of $`\pi` in the Monsky–Washnitzer weak completion $`S^\dagger` lies in the Jacobson radical
+of $`S^\dagger`.
 
-The point is that the geometric series `(1 - π z)⁻¹ = ∑_{m ≥ 0} (π z)^m` of an overconvergent
-expansion `z = ∑_{j ≥ 0} πʲ Pⱼ(x)` with `deg Pⱼ ≤ c (j + 1)` remains overconvergent: shifting by
-the factor `π` gives `π z = ∑_{k ≥ 1} πᵏ Pₖ₋₁(x)` with homogeneous degree bound `c k`, so the
-Cauchy recurrence `R₀ = 1`, `Rₙ₊₁ = ∑_{j ≤ n} Pⱼ Rₙ₋ⱼ` produces polynomials of total degree at
-most `c n ≤ c (n + 1)` whose `π`-adic series solves `(1 - π z) u = 1` inside the degree-growth set.
+The point is that the geometric series $`(1 - \pi z)^{-1} = \sum_{m \ge 0} (\pi z)^m` of an
+overconvergent expansion $`z = \sum_{j \ge 0} \pi^j P_j(x)` with $`\deg P_j \le c (j + 1)` remains
+overconvergent: shifting by the factor $`\pi` gives $`\pi z = \sum_{k \ge 1} \pi^k P_{k-1}(x)` with
+homogeneous degree bound $`c k`, so the Cauchy recurrence $`R_0 = 1`,
+$`R_{n+1} = \sum_{j \le n} P_j R_{n-j}` produces polynomials of total degree at most
+$`c n \le c (n + 1)` whose $`\pi`-adic series solves $`(1 - \pi z) u = 1` inside the degree-growth
+set.
 
-Consequently, reduction modulo any positive power `πⁿ` is a local homomorphism, and an element
-of `S†` is a unit if and only if its reduction modulo `π` is a unit of `S ⧸ π S`. In particular,
-while for module-finite `S` the map `S → S†` is bijective if and only if `S` is `π`-adically
-complete, in at least one variable `1 ± π Xᵢ` are invertible in `S[X]†`, so `S[X] → S[X]†` is
-bijective if and only if the image of `π` in `S` is nilpotent.
+Consequently, reduction modulo any positive power $`\pi^n` is a local homomorphism, and an element
+of $`S^\dagger` is a unit if and only if its reduction modulo $`\pi` is a unit of $`S / \pi S`. In
+particular, while for module-finite $`S` the map $`S \to S^\dagger` is bijective if and only if $`S`
+is $`\pi`-adically complete, in at least one variable $`1 \pm \pi X_i` are invertible in
+$`S[X]^\dagger`, so $`S[X] \to S[X]^\dagger` is bijective if and only if the image of $`\pi` in $`S`
+is nilpotent.
 
-Nothing here requires `O` to be noetherian, a valuation ring, or `π`-adically complete.
+Nothing here requires $`O` to be noetherian, a valuation ring, or $`\pi`-adically complete.
 
 ## Main results
 
-* `TauCeti.Dagger.exists_mem_weakCompletionSet_one_sub_algebraMap_mul_mul_eq_one`: `1 - π z` has an
-  inverse in `weakCompletionSet π x` whenever `z ∈ weakCompletionSet π x`.
-* `TauCeti.Dagger.weakCompletion.algebraMap_mem_jacobson` and
-  `TauCeti.Dagger.weakCompletion.span_algebraMap_le_jacobson`: `algebraMap O S† π` lies in the
-  Jacobson radical of `S†`.
-* `TauCeti.Dagger.weakCompletion.isLocalHom_eval` and
-  `TauCeti.Dagger.weakCompletion.isUnit_of_iff`: reduction modulo any positive power `πⁿ` is a
-  local homomorphism, so the image of `s : S` in `S†` is a unit iff its residue class in `S ⧸ π S`
-  is a unit.
-* `TauCeti.Dagger.weakCompletion.of_mvPolynomial_bijective_iff`: for nonempty finite `σ`,
-  `S[X_σ] → S[X_σ]†` is bijective iff `algebraMap O S π` is nilpotent.
+* {forward}`TauCeti.Dagger.exists_mem_weakCompletionSet_one_sub_algebraMap_mul_mul_eq_one`:
+  $`1 - \pi z` has an inverse in $`\operatorname{weakCompletionSet}(\pi, x)` whenever
+  $`z \in \operatorname{weakCompletionSet}(\pi, x)`.
+* {forward}`TauCeti.Dagger.weakCompletion.algebraMap_mem_jacobson` and
+  {forward}`TauCeti.Dagger.weakCompletion.span_algebraMap_le_jacobson`:
+  $`\operatorname{algebraMap}(O, S^\dagger, \pi)` lies in the Jacobson radical of $`S^\dagger`.
+* {forward}`TauCeti.Dagger.weakCompletion.isLocalHom_eval` and
+  {forward}`TauCeti.Dagger.weakCompletion.isUnit_of_iff`: reduction modulo any positive power
+  $`\pi^n` is a local homomorphism, so the image of $`s : S` in $`S^\dagger` is a unit iff its
+  residue class in $`S / \pi S` is a unit.
+* {forward}`TauCeti.Dagger.weakCompletion.of_mvPolynomial_bijective_iff`: for nonempty finite
+  $`\sigma`, $`S[X_\sigma] \to S[X_\sigma]^\dagger` is bijective iff
+  $`\operatorname{algebraMap}(O, S, \pi)` is nilpotent.
 
 ## References
 
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968), §2, Theorem 2.1.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23 (1986),
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968), §2, Theorem 2.1.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23 (1986),
   §2, (2.1).
 -/
 
@@ -61,8 +70,8 @@ section GeometricSeries
 
 variable {O S ι : Type*} [CommRing O] [CommRing S] [Algebra O S]
 
-/-- Recursive polynomial coefficients for the formal geometric inverse `u = 1 + (π z) u` of
-`1 - π z`, when `z` has expansion polynomials `P`. -/
+/-- Recursive polynomial coefficients for the formal geometric inverse $`u = 1 + (\pi z) u` of
+$`1 - \pi z`, when $`z` has expansion polynomials {lean}`P`. -/
 private noncomputable def geomPoly (P : ℕ → MvPolynomial ι O) : ℕ → MvPolynomial ι O
   | 0 => 1
   | n + 1 =>
@@ -105,8 +114,8 @@ private theorem geomPoly_eq_ite_add_sum_antidiagonal (P : ℕ → MvPolynomial �
       sum_range_succ' (fun i ↦ Nat.casesOn i 0 P * geomPoly P (n + 1 - i)), geomPoly_succ]
     simp
 
-/-- For any `z` in the degree-growth set of `x`, `1 - π z` has a multiplicative inverse in the same
-degree-growth set. -/
+/-- For any {lean}`z` in the degree-growth set of {lean}`x`, $`1 - \pi z` has a multiplicative
+inverse in the same degree-growth set. -/
 theorem exists_mem_weakCompletionSet_one_sub_algebraMap_mul_mul_eq_one (π : O) {x : ι → S}
     {z : piAdicCompletion π S} (hz : z ∈ weakCompletionSet π x) :
     ∃ u ∈ weakCompletionSet π x,
@@ -163,7 +172,7 @@ namespace weakCompletion
 variable {O : Type*} [CommRing O] (π : O) {S : Type*} [CommRing S] [Algebra O S]
   [Algebra.FiniteType O S]
 
-/-- Every element of the form `1 - π z` in a weak completion is a unit. -/
+/-- Every element of the form $`1 - \pi z` in a weak completion is a unit. -/
 theorem isUnit_one_sub_algebraMap_mul (z : weakCompletion π S) :
     IsUnit (1 - algebraMap O (weakCompletion π S) π * z) := by
   classical
@@ -180,25 +189,29 @@ theorem isUnit_one_sub_algebraMap_mul (z : weakCompletion π S) :
   refine IsUnit.of_mul_eq_one ⟨u, hu'⟩ (Subtype.ext ?_)
   simpa using hmul
 
-/-- Every element of the form `1 + π z` in a weak completion is a unit. -/
+/-- Every element of the form $`1 + \pi z` in a weak completion is a unit. -/
 theorem isUnit_one_add_algebraMap_mul (z : weakCompletion π S) :
     IsUnit (1 + algebraMap O (weakCompletion π S) π * z) := by
   simpa [sub_neg_eq_add] using isUnit_one_sub_algebraMap_mul π (-z)
 
 variable (S) in
-/-- The image of the parameter `π` lies in the Jacobson radical of the weak completion `S†`. -/
+/-- The image of the parameter {lean}`π` lies in the Jacobson radical of the weak completion
+$`S^\dagger`.
+-/
 theorem algebraMap_mem_jacobson :
     algebraMap O (weakCompletion π S) π ∈ Ring.jacobson (weakCompletion π S) :=
   Ring.mem_jacobson_iff.mpr fun z ↦ by
     simpa [add_comm] using isUnit_one_add_algebraMap_mul π z
 
 variable (S) in
-/-- The principal ideal generated by `π` in `S†` is contained in the Jacobson radical of `S†`. -/
+/-- The principal ideal generated by {lean}`π` in $`S^\dagger` is contained in the Jacobson radical
+of $`S^\dagger`.
+-/
 theorem span_algebraMap_le_jacobson :
     Ideal.span {algebraMap O (weakCompletion π S) π} ≤ Ring.jacobson (weakCompletion π S) :=
   (Ring.jacobson (weakCompletion π S)).span_singleton_le_iff_mem.mpr (algebraMap_mem_jacobson π S)
 
-/-- Reduction modulo any positive power `πⁿ` is a local homomorphism on `S†`. -/
+/-- Reduction modulo any positive power $`\pi^n` is a local homomorphism on $`S^\dagger`. -/
 instance isLocalHom_eval (n : ℕ) [NeZero n] : IsLocalHom (eval π n (S := S)) := by
   have h : IsLocalHom (eval π n (S := S)).toRingHom := by
     rw [RingHom.isLocalHom_iff_ker_le_jacobson (eval_surjective π n), AlgHom.toRingHom_eq_coe,
@@ -206,16 +219,17 @@ instance isLocalHom_eval (n : ℕ) [NeZero n] : IsLocalHom (eval π n (S := S)) 
     exact (Ideal.pow_le_self (NeZero.ne n)).trans (span_algebraMap_le_jacobson π S)
   exact ⟨h.map_nonunit⟩
 
-/-- The image of `s : S` in `S†` is a unit if and only if the residue class of `s` modulo `π` is
-a unit in `S ⧸ π S`. -/
+/-- The image of $`s : S` in $`S^\dagger` is a unit if and only if the residue class of {lean}`s`
+modulo {lean}`π` is a unit in $`S / \pi S`. -/
 theorem isUnit_of_iff (s : S) :
     IsUnit (of π S s) ↔ IsUnit (Ideal.Quotient.mk (Ideal.span {algebraMap O S π}) s) := by
   rw [← isUnit_map_iff (eval π 1), eval_of,
     ← MulEquiv.isUnit_map (Ideal.quotEquivOfEq (pow_one (Ideal.span {algebraMap O S π}))),
     Ideal.quotEquivOfEq_mk]
 
-/-- For a nonempty finite index type `σ`, the canonical map `S[X_σ] → S[X_σ]†` is bijective if
-and only if the image of `π` in `S` is nilpotent. -/
+/-- For a nonempty finite index type {lean}`σ`, the canonical map
+$`S[X_\sigma] \to S[X_\sigma]^\dagger` is bijective if and only if the image of {lean}`π` in
+{lean}`S` is nilpotent. -/
 theorem of_mvPolynomial_bijective_iff {σ : Type*} [Nonempty σ] [Finite σ] :
     Function.Bijective (of π (MvPolynomial σ S)) ↔ IsNilpotent (algebraMap O S π) := by
   refine ⟨fun hbij ↦ ?_, fun hπ ↦ of_bijective_of_isNilpotent ?_⟩

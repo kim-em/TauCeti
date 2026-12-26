@@ -9,42 +9,49 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import TauCeti.Algebra.Polynomial.ZeroSumFree
 public import TauCeti.RingTheory.Congruence.Nat
 public import TauCeti.RingTheory.Congruence.Saturated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The prime spectrum of a quotient by a congruence
 
-Over a commutative semiring `R`, quotients are taken by congruences `c : RingCon R`, while the
-points of the spectrum are prime ideals. An ideal `p` is *saturated* for `c`
-(`RingCon.IsSaturated`) when it is a union of `c`-classes. This file identifies the spectrum of
-the quotient semiring `c.Quotient` with the saturated primes of `R`.
+Over a commutative semiring $`R`, quotients are taken by congruences $`c` of type {name}`RingCon`
+$`R`, while the points of the spectrum are prime ideals. An ideal $`p` is _saturated_ for $`c`
+({name}`RingCon.IsSaturated`) when it is a union of $`c`-classes. This file identifies the spectrum
+of the quotient semiring {name}`RingCon.Quotient` of $`c` with the saturated primes of $`R`.
 
-* `PrimeSpectrum.range_comap_eq_isSaturated_of_surjective`: for a surjective homomorphism `f`, the
-  range of `PrimeSpectrum.comap f` is the set of primes saturated for its kernel congruence.
-* `PrimeSpectrum.range_comap_mk'`: the range of `PrimeSpectrum.comap c.mk'` is the set of primes
-  saturated for `c`, and `RingCon.primeSpectrumQuotientHomeomorph` identifies `Spec c.Quotient`
-  with this set, in its subspace topology.
-* `PrimeSpectrum.range_comap_mk'_subset_zeroLocus`: the range lies in the zero locus of the zero
-  class `c.zeroIdeal`.
-* `PrimeSpectrum.mem_range_comap_mk'_toRingCon_iff`: by `Ideal.isSaturated_toRingCon_iff`, a prime
-  comes from the quotient by the Bourne congruence of an ideal `I` exactly when it contains `I`
-  and is subtractive with respect to `I`; in particular every subtractive prime containing `I`
-  lies in the range (`PrimeSpectrum.mem_range_comap_mk'_toRingCon_of_isSubtractive`).
+* {forward}`PrimeSpectrum.range_comap_eq_isSaturated_of_surjective`: for a surjective homomorphism
+  $`f`, the range of {name}`PrimeSpectrum.comap` $`f` is the set of primes saturated for its kernel
+  congruence.
+* {forward}`PrimeSpectrum.range_comap_mk'`: the range of {name}`PrimeSpectrum.comap` applied to
+  {name}`RingCon.mk'` $`c` is the set of primes saturated for $`c`, and
+  {forward}`RingCon.primeSpectrumQuotientHomeomorph` identifies $`\operatorname{Spec}` of the
+  quotient {name}`RingCon.Quotient` by $`c` with this set, in its subspace topology.
+* {forward}`PrimeSpectrum.range_comap_mk'_subset_zeroLocus`: the range lies in the zero locus of the
+  zero class {name}`RingCon.zeroIdeal` of $`c`.
+* {forward}`PrimeSpectrum.mem_range_comap_mk'_toRingCon_iff`: by
+  {name}`Ideal.isSaturated_toRingCon_iff`, a prime comes from the quotient by the Bourne congruence
+  of an ideal $`I` exactly when it contains $`I` and is subtractive with respect to $`I`; in
+  particular every subtractive prime containing $`I` lies in the range
+  ({forward}`PrimeSpectrum.mem_range_comap_mk'_toRingCon_of_isSubtractive`).
 
 Over a ring, the range is the zero locus of the zero class, a closed set. Over a semiring it need
 not be closed, nor even stable under specialization, nor equal to that zero locus:
 
-* for a nontrivial semiring `K` without zero divisors in which a sum vanishes only when every
-  summand does (for instance `ℕ`, `ℚ≥0` or the Boolean semifield), evaluation at `1` is a
-  surjection `K[X] → K` whose kernel congruence has zero class `⊥`. The range of its `comap`
-  contains the generic point `⊥` of `Spec K[X]` but not the prime `(X)`, to which `⊥`
-  specializes (`Polynomial.not_isClosed_range_comap_evalRingHom_one`); for a semifield `K` the
-  range is the single point `⊥` (`Polynomial.range_comap_evalRingHom_one`);
-* the zero locus of the maximal ideal `ℕ \ {1}` of `ℕ` is the single point `ℕ \ {1}`, but its
-  Bourne congruence relates all natural numbers, so the range is empty
-  (`Nat.range_comap_mk'_toRingCon_maximalIdeal_eq_empty`).
+* for a nontrivial semiring $`K` without zero divisors in which a sum vanishes only when every
+  summand does (for instance $`\mathbb{N}`, $`\mathbb{Q}\ge0` or the Boolean semifield), evaluation
+  at $`1` is a surjection $`K[X] \to K` whose kernel congruence has zero class $`\bot`. The range of
+  its {name (full := PrimeSpectrum.comap)}`comap` contains the generic point $`\bot` of
+  $`\operatorname{Spec} K[X]` but not the prime $`(X)`, to which $`\bot` specializes
+  ({forward}`Polynomial.not_isClosed_range_comap_evalRingHom_one`); for a semifield $`K` the range
+  is the single point $`\bot` ({forward}`Polynomial.range_comap_evalRingHom_one`);
+* the zero locus of the maximal ideal $`\mathbb{N} \setminus \{1\}` of $`\mathbb{N}` is the single
+  point $`\mathbb{N} \setminus \{1\}`, but its Bourne congruence relates all natural numbers, so the
+  range is empty ({forward}`Nat.range_comap_mk'_toRingCon_maximalIdeal_eq_empty`).
 
 ## References
 
-* J. Giansiracusa, N. Giansiracusa, *Equations of tropical varieties*, Duke Math. J. 165 (2016),
+* J. Giansiracusa, N. Giansiracusa, _Equations of tropical varieties_, Duke Math. J. 165 (2016),
   Remark 3.3.2.
 -/
 
@@ -56,10 +63,12 @@ namespace PrimeSpectrum
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- For a surjective homomorphism `f : R →+* S`, the primes of `R` coming from `S` are exactly
-those saturated for the kernel congruence of `f`. Over a ring this set is the zero locus of the
-kernel ideal (`PrimeSpectrum.range_comap_of_surjective`), but over a semiring it need not be
-closed (`Polynomial.not_isClosed_range_comap_evalRingHom_one`). -/
+/-- For a surjective homomorphism {lean}`f : R →+* S`, the primes of {lean}`R` coming from {lean}`S`
+are exactly those saturated for the kernel congruence of {lean}`f`. Over a ring this set is the zero
+locus of the kernel ideal
+({name (scope := "Mathlib.RingTheory.Spectrum.Prime.RingHom")}`PrimeSpectrum.range_comap_of_surjective`),
+but over a semiring it need not be closed
+({forward}`Polynomial.not_isClosed_range_comap_evalRingHom_one`). -/
 theorem range_comap_eq_isSaturated_of_surjective {f : R →+* S} (hf : Function.Surjective f) :
     Set.range (comap f) = {p | (RingCon.ker f).IsSaturated p.asIdeal} := by
   refine Set.ext fun p ↦ ⟨?_, fun hp ↦ ?_⟩
@@ -69,19 +78,21 @@ theorem range_comap_eq_isSaturated_of_surjective {f : R →+* S} (hf : Function.
     exact ⟨⟨p.asIdeal.map f, this⟩, PrimeSpectrum.ext
       ((RingCon.isSaturated_ker_iff_comap_map_eq hf _).mp hp)⟩
 
-/-- A prime of `R` comes from the quotient by `c` exactly when it is saturated for `c`. -/
+/-- A prime of {lean}`R` comes from the quotient by {lean}`c` exactly when it is saturated for
+{lean}`c`. -/
 theorem mem_range_comap_mk'_iff (c : RingCon R) (p : PrimeSpectrum R) :
     p ∈ Set.range (comap c.mk') ↔ c.IsSaturated p.asIdeal := by
   rw [range_comap_eq_isSaturated_of_surjective c.mk'_surjective, c.ker_mk'_eq, Set.mem_ofPred_eq]
 
-/-- The spectrum of the quotient by a congruence `c` is identified with the set of primes
-saturated for `c`. -/
+/-- The spectrum of the quotient by a congruence {lean}`c` is identified with the set of primes
+saturated for {lean}`c`. -/
 theorem range_comap_mk' (c : RingCon R) :
     Set.range (comap c.mk') = {p | c.IsSaturated p.asIdeal} :=
   Set.ext (mem_range_comap_mk'_iff c)
 
-/-- The primes coming from the quotient by `c` contain the zero class of `c`. Unlike over rings,
-the inclusion can be strict (`Polynomial.range_comap_evalRingHom_one_ne_zeroLocus`). -/
+/-- The primes coming from the quotient by {lean}`c` contain the zero class of {lean}`c`. Unlike
+over rings, the inclusion can be strict
+({forward}`Polynomial.range_comap_evalRingHom_one_ne_zeroLocus`). -/
 theorem range_comap_mk'_subset_zeroLocus (c : RingCon R) :
     Set.range (comap c.mk') ⊆ zeroLocus c.zeroIdeal :=
   fun p hp ↦ ((mem_range_comap_mk'_iff c p).mp hp).zeroIdeal_le
@@ -92,22 +103,23 @@ namespace RingCon
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The spectrum of the quotient by a congruence `c` is homeomorphic, through
-`PrimeSpectrum.comap c.mk'`, to the subspace of primes of `R` saturated for `c`. -/
+/-- The spectrum of the quotient by a congruence {lean}`c` is homeomorphic, through
+{lean}`PrimeSpectrum.comap c.mk'`, to the subspace of primes of {lean}`R` saturated for {lean}`c`.
+-/
 noncomputable def primeSpectrumQuotientHomeomorph (c : RingCon R) :
     PrimeSpectrum c.Quotient ≃ₜ {p : PrimeSpectrum R // c.IsSaturated p.asIdeal} :=
   (PrimeSpectrum.isEmbedding_comap_of_surjective _ c.mk' c.mk'_surjective).toHomeomorph.trans
     (Homeomorph.setCongr (PrimeSpectrum.range_comap_mk' c))
 
-/-- The homeomorphism `RingCon.primeSpectrumQuotientHomeomorph` sends a prime of the quotient to
-its preimage in `R`. -/
+/-- The homeomorphism {name}`RingCon.primeSpectrumQuotientHomeomorph` sends a prime of the quotient
+to its preimage in {lean}`R`. -/
 @[simp] theorem coe_primeSpectrumQuotientHomeomorph_apply (c : RingCon R)
     (q : PrimeSpectrum c.Quotient) :
     (c.primeSpectrumQuotientHomeomorph q : PrimeSpectrum R) = PrimeSpectrum.comap c.mk' q :=
   (rfl)
 
-/-- The inverse of `RingCon.primeSpectrumQuotientHomeomorph` sends a saturated prime to its image
-in the quotient. -/
+/-- The inverse of {name}`RingCon.primeSpectrumQuotientHomeomorph` sends a saturated prime to its
+image in the quotient. -/
 @[simp] theorem primeSpectrumQuotientHomeomorph_symm_apply_asIdeal (c : RingCon R)
     (p : {p : PrimeSpectrum R // c.IsSaturated p.asIdeal}) :
     (c.primeSpectrumQuotientHomeomorph.symm p).asIdeal = p.val.asIdeal.map c.mk' := by
@@ -122,15 +134,15 @@ section BourneSpectrum
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A prime comes from the quotient by the Bourne congruence of `I` exactly when it contains `I`
-and is subtractive with respect to `I`. -/
+/-- A prime comes from the quotient by the Bourne congruence of {lean}`I` exactly when it contains
+{lean}`I` and is subtractive with respect to {lean}`I`. -/
 theorem PrimeSpectrum.mem_range_comap_mk'_toRingCon_iff (I : Ideal R) (p : PrimeSpectrum R) :
     p ∈ Set.range (comap I.toRingCon.mk') ↔
       I ≤ p.asIdeal ∧ ∀ ⦃a i : R⦄, i ∈ I → a + i ∈ p.asIdeal → a ∈ p.asIdeal := by
   rw [mem_range_comap_mk'_iff, Ideal.isSaturated_toRingCon_iff]
 
-/-- Every subtractive prime containing `I` comes from the quotient by the Bourne congruence
-of `I`. -/
+/-- Every subtractive prime containing {lean}`I` comes from the quotient by the Bourne congruence
+of {lean}`I`. -/
 theorem PrimeSpectrum.mem_range_comap_mk'_toRingCon_of_isSubtractive {I : Ideal R}
     {p : PrimeSpectrum R} (hp : p.asIdeal.IsSubtractive) (hIp : I ≤ p.asIdeal) :
     p ∈ Set.range (comap I.toRingCon.mk') :=
@@ -138,10 +150,11 @@ theorem PrimeSpectrum.mem_range_comap_mk'_toRingCon_of_isSubtractive {I : Ideal 
 
 end BourneSpectrum
 
-/-- The maximal ideal `ℕ \ {1}` of `ℕ` lies in its own zero locus, but no prime of `ℕ` comes from
-the quotient by its Bourne congruence: that congruence relates all natural numbers
-(`Nat.toRingCon_maximalIdeal`). So the range of `PrimeSpectrum.comap` of a quotient map can be
-strictly smaller than the zero locus of a generating ideal. -/
+/-- The maximal ideal $`\mathbb{N} \setminus \{1\}` of $`\mathbb{N}` lies in its own zero locus, but
+no prime of $`\mathbb{N}` comes from the quotient by its Bourne congruence: that congruence relates
+all natural numbers ({name}`Nat.toRingCon_maximalIdeal`). So the range of
+{name}`PrimeSpectrum.comap` of a quotient map can be strictly smaller than the zero locus of a
+generating ideal. -/
 theorem Nat.range_comap_mk'_toRingCon_maximalIdeal_eq_empty :
     Set.range (comap (IsLocalRing.maximalIdeal ℕ).toRingCon.mk') = ∅ := by
   refine Set.eq_empty_of_forall_notMem fun p hp ↦ p.isPrime.ne_top ?_
@@ -154,7 +167,8 @@ namespace Polynomial
 
 variable {K : Type*}
 
-/-- No prime of `K[X]` containing `X` comes from evaluation at `1`, which sends `X` to `1`. -/
+/-- No prime of $`K[X]` containing {name}`X` comes from evaluation at $`1`, which sends {name}`X` to
+$`1`. -/
 theorem notMem_range_comap_evalRingHom_one_of_X_mem [CommSemiring K] {p : PrimeSpectrum K[X]}
     (hX : X ∈ p.asIdeal) : p ∉ Set.range (comap (evalRingHom (1 : K))) := by
   rintro ⟨q, rfl⟩
@@ -164,21 +178,24 @@ section NoZeroDivisors
 
 variable [CommSemiring K] [NoZeroDivisors K] [Nontrivial K] [Subsingleton (AddUnits K)]
 
-/-- Over a nontrivial semiring without zero divisors in which a sum vanishes only when every
-summand does, such as `ℕ`, `ℚ≥0` or the Boolean semifield, the generic point `⊥` of `Spec K[X]`
-comes from evaluation at `1`: it is the preimage of the prime `⊥` of `K`. -/
+/-- Over a nontrivial semiring without zero divisors in which a sum vanishes only when every summand
+does, such as $`\mathbb{N}`, $`\mathbb{Q}\ge0` or the Boolean semifield, the generic point $`\bot`
+of $`\operatorname{Spec} K[X]` comes from evaluation at $`1`: it is the preimage of the prime
+$`\bot` of {lean}`K`. -/
 theorem bot_mem_range_comap_evalRingHom_one :
     (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum K[X]) ∈ Set.range (comap (evalRingHom (1 : K))) :=
   ⟨⟨⊥, Ideal.isPrime_bot⟩, PrimeSpectrum.ext <| by rw [comap_asIdeal, comap_evalRingHom_one_bot]⟩
 
-/-- The range of `PrimeSpectrum.comap` of evaluation at `1` is dense in `Spec K[X]`. -/
+/-- The range of {name}`PrimeSpectrum.comap` of evaluation at $`1` is dense in
+$`\operatorname{Spec} K[X]`. -/
 theorem dense_range_comap_evalRingHom_one :
     Dense (Set.range (comap (evalRingHom (1 : K)))) := by
   refine Dense.mono (Set.singleton_subset_iff.mpr bot_mem_range_comap_evalRingHom_one) ?_
   rw [dense_iff_closure_eq, PrimeSpectrum.closure_singleton, zeroLocus_bot]
 
-/-- The generic point of `Spec K[X]`, which comes from evaluation at `1`, specializes to the
-prime `(X)`, the preimage of `⊥` under evaluation at `0`, which does not. -/
+/-- The generic point of $`\operatorname{Spec} K[X]`, which comes from evaluation at $`1`,
+specializes to the prime $`(X)`, the preimage of $`\bot` under evaluation at $`0`, which does not.
+-/
 private theorem exists_specializes_notMem_range_comap_evalRingHom_one :
     ∃ p ∈ Set.range (comap (evalRingHom (1 : K))),
       ∃ q ∉ Set.range (comap (evalRingHom (1 : K))), p ⤳ q := by
@@ -188,22 +205,23 @@ private theorem exists_specializes_notMem_range_comap_evalRingHom_one :
     (le_iff_specializes _ _).mp ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mp bot_le)⟩
   simp
 
-/-- The range of `PrimeSpectrum.comap` of evaluation at `1` is not stable under specialization:
-its generic point specializes to the prime `(X)`. -/
+/-- The range of {name}`PrimeSpectrum.comap` of evaluation at $`1` is not stable under
+specialization: its generic point specializes to the prime $`(X)`. -/
 theorem not_stableUnderSpecialization_range_comap_evalRingHom_one :
     ¬ StableUnderSpecialization (Set.range (comap (evalRingHom (1 : K)))) := fun h ↦
   have ⟨_, hp, _, hq, hpq⟩ := exists_specializes_notMem_range_comap_evalRingHom_one (K := K)
   hq (h hpq hp)
 
-/-- The range of `PrimeSpectrum.comap` of the surjection given by evaluation at `1` is not
-closed, unlike for surjections of rings (`PrimeSpectrum.isClosedEmbedding_comap_of_surjective`).
+/-- The range of {name}`PrimeSpectrum.comap` of the surjection given by evaluation at $`1` is not
+closed, unlike for surjections of rings
+({name}`PrimeSpectrum.isClosedEmbedding_comap_of_surjective`).
 -/
 theorem not_isClosed_range_comap_evalRingHom_one :
     ¬ IsClosed (Set.range (comap (evalRingHom (1 : K)))) := fun h ↦
   not_stableUnderSpecialization_range_comap_evalRingHom_one h.stableUnderSpecialization
 
-/-- The range of `PrimeSpectrum.comap` of evaluation at `1` is not the zero locus of the zero
-class of its kernel congruence, which is all of `Spec K[X]`. -/
+/-- The range of {name}`PrimeSpectrum.comap` of evaluation at $`1` is not the zero locus of the zero
+class of its kernel congruence, which is all of $`\operatorname{Spec} K[X]`. -/
 theorem range_comap_evalRingHom_one_ne_zeroLocus :
     Set.range (comap (evalRingHom (1 : K))) ≠
       zeroLocus (RingCon.ker (evalRingHom (1 : K))).zeroIdeal := by
@@ -213,9 +231,9 @@ theorem range_comap_evalRingHom_one_ne_zeroLocus :
 
 end NoZeroDivisors
 
-/-- For a semifield `K` in which a sum vanishes only when every summand does, such as `ℚ≥0`,
-`ℝ≥0` or the Boolean semifield, the only prime of `K[X]` coming from evaluation at `1` is the
-generic point `⊥`. -/
+/-- For a semifield {lean}`K` in which a sum vanishes only when every summand does, such as
+$`\mathbb{Q}\ge0`, $`\mathbb{R}\ge0` or the Boolean semifield, the only prime of $`K[X]` coming from
+evaluation at $`1` is the generic point $`\bot`. -/
 theorem range_comap_evalRingHom_one [Semifield K] [Subsingleton (AddUnits K)] :
     Set.range (comap (evalRingHom (1 : K))) = {⟨⊥, Ideal.isPrime_bot⟩} := by
   refine Set.eq_singleton_iff_unique_mem.mpr ⟨bot_mem_range_comap_evalRingHom_one, ?_⟩

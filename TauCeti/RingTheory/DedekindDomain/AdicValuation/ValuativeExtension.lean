@@ -7,31 +7,36 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion of an extension of Dedekind domains is a valuative extension
 
-Let `R ⊆ B` be Dedekind domains with fraction fields `K ⊆ L`, and let `w` be a height-one prime
-of `B` lying over the height-one prime `v` of `R`. The completions `K_v` and `L_w` carry the
-valuative relations induced by their adic valuations, and the canonical continuous extension
-`adicCompletionExtension : K_v →+* L_w` of `K → L` makes `L_w` a `K_v`-algebra in the
-`AdicCompletionExtension` scope.
+Let $`R \subseteq B` be Dedekind domains with fraction fields $`K \subseteq L`, and let $`w` be a
+height-one prime of $`B` lying over the height-one prime $`v` of $`R`. The completions $`K_v` and
+$`L_w` carry the valuative relations induced by their adic valuations, and the canonical continuous
+extension {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension`, a ring homomorphism
+from $`K_v` to $`L_w`, of $`K \to L` makes $`L_w` a $`K_v`-algebra in the AdicCompletionExtension
+scope.
 
-This file proves that this canonical map reflects and preserves the valuative relations, so
-that `L_w` is a `ValuativeExtension` of `K_v`. Local statements about valuative extensions can
+This file proves that this canonical map reflects and preserves the valuative relations, so that
+$`L_w` is a {name}`ValuativeExtension` of $`K_v`. Local statements about valuative extensions can
 then be applied to the completion of a global extension through this canonical structure, rather
 than through an arbitrary compatible algebra or valuative relation.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension_vle_iff_vle`: the canonical map
-  `K_v → L_w` preserves and reflects the valuative relations.
-* `IsDedekindDomain.HeightOneSpectrum.completionValuativeExtension`: the resulting canonical
-  `ValuativeExtension K_v L_w` instance, in the `AdicCompletionExtension` scope.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension_vle_iff_vle`: the canonical
+  map $`K_v \to L_w` preserves and reflects the valuative relations.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.completionValuativeExtension`: the resulting
+  canonical {name}`ValuativeExtension` $`K_v` $`L_w` instance, in the AdicCompletionExtension
+  scope.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, §4 and §6.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, §4 and §6.
 -/
 
 public section
@@ -50,7 +55,7 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   (v : HeightOneSpectrum R) (w : HeightOneSpectrum B) [w.asIdeal.LiesOver v.asIdeal]
 
 variable (K L) in
-/-- The canonical map `K_v → L_w` preserves and reflects the valuative relations induced by the
+/-- The canonical map $`K_v \to L_w` preserves and reflects the valuative relations induced by the
 adic valuations. -/
 @[simp] theorem adicCompletionExtension_vle_iff_vle (a b : v.adicCompletion K) :
     adicCompletionExtension K L v w a ≤ᵥ adicCompletionExtension K L v w b ↔ a ≤ᵥ b := by
@@ -61,8 +66,8 @@ adic valuations. -/
   exact pow_le_pow_iff_left₀ zero_le zero_le
     (Ideal.ramificationIdx_pos_of_isDedekindDomain' w.asIdeal v.ne_bot).ne'
 
-/-- The completion `L_w` of `L` above `v` is a valuative extension of `K_v`, for the canonical
-algebra structure given by `adicCompletionExtension`. -/
+/-- The completion $`L_w` of {lean}`L` above {lean}`v` is a valuative extension of $`K_v`, for the
+canonical algebra structure given by {name}`adicCompletionExtension`. -/
 theorem completionValuativeExtension :
     ValuativeExtension (v.adicCompletion K) (w.adicCompletion L) where
   vle_iff_vle {a b} := by

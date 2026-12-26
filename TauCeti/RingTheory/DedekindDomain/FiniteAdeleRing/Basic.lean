@@ -13,103 +13,124 @@ public import TauCeti.Topology.Algebra.Algebra.Subalgebra
 public import TauCeti.Topology.Algebra.RestrictedProduct.TopologicalSpace
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Approximation
 import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite adele ring: separation, integral elements, and strong approximation
 
-Mathlib's `IsDedekindDomain.FiniteAdeleRing R K` is the restricted product of the completions
-`v.adicCompletion K` over the height one primes `v` of a Dedekind domain `R` with fraction field
-`K`, with respect to the integer rings `v.adicCompletionIntegers K`.  This file records basic facts
-about it that are not stated in Mathlib:
+Mathlib's {name}`IsDedekindDomain.FiniteAdeleRing` of $`R` and $`K` is the restricted product of the
+completions {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`K` at $`v` over the
+height one primes $`v` of a Dedekind domain $`R` with fraction field $`K`, with respect to the
+integer rings {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers` of $`K` at $`v`.
+This file records basic facts about it that are not stated in Mathlib:
 
 * the finite adele ring is Hausdorff, since each completion is;
 * addition, subtraction, multiplication, and the multiplicative unit are computed place by place;
-* the finite adeles integral at every place form an open `R`-subalgebra `∏_v 𝒪_v`, the integral
-  finite adeles, onto which the product of the local integer rings embeds continuously;
-* an element of `K` is integral at every finite place exactly when it lies in `R`, so the integral
-  finite adeles meet the diagonal copy of `K` in `R`;
-* **strong approximation**: `K` is dense in the finite adele ring, and `R` is dense in the integral
+* the finite adeles integral at every place form an open $`R`-subalgebra $`\prod_v \mathcal{O}_v`,
+  the integral finite adeles, onto which the product of the local integer rings embeds continuously;
+* an element of $`K` is integral at every finite place exactly when it lies in $`R`, so the integral
+  finite adeles meet the diagonal copy of $`K` in $`R`;
+* *strong approximation*: $`K` is dense in the finite adele ring, and $`R` is dense in the integral
   finite adeles;
-* consequently `K / R` is the quotient of the finite adeles by the integral finite adeles.
+* consequently $`K / R` is the quotient of the finite adeles by the integral finite adeles.
 
-The fourth fact is the finite half of the discreteness of a number field in its adele ring.  The
-fifth says that an element of `K` can be made close to a given finite adele `a` at finitely many
-places while differing from `a` by an integral element at every other place.  Since the integral
-finite adeles are open, it implies that `K` and the integral finite adeles together span the finite
-adele ring additively, which with the fourth fact gives `K / R ≃ 𝔸ᶠ / ∏_v 𝒪_v`.  For a number field
-the infinite places are what is omitted here: `K` is discrete, not dense, in the full adele ring.
+The fourth fact is the finite half of the discreteness of a number field in its adele ring. The
+fifth says that an element of $`K` can be made close to a given finite adele $`a` at finitely many
+places while differing from $`a` by an integral element at every other place. Since the integral
+finite adeles are open, it implies that $`K` and the integral finite adeles together span the finite
+adele ring additively, which with the fourth fact gives
+$`K / R \simeq \mathbb{A}^f / \prod_v \mathcal{O}_v`. For a number field the infinite places are
+what is omitted here: $`K` is discrete, not dense, in the full adele ring.
 
-More generally, for a set `S` of finite places, the finite adeles integral outside `S` form an
-open and closed `R`-subalgebra `∏_{v ∈ S} K_v × ∏_{v ∉ S} 𝒪_v`, the `S`-integral finite adeles.
-The restricted-product condition says exactly that every finite adele is `S`-integral for some
-finite `S`, so the finite adele ring is the union of these subalgebras; for finite `S` they carry
-the product topology. They meet `K` in the `S`-integers `S.integer K`, which are dense in them by
-strong approximation. The case `S = ∅` recovers the integral finite adeles and `R`.
+More generally, for a set $`S` of finite places, the finite adeles integral outside $`S` form an
+open and closed $`R`-subalgebra $`\prod_{v \in S} K_v \times \prod_{v \notin S} \mathcal{O}_v`, the
+$`S`-integral finite adeles. The restricted-product condition says exactly that every finite adele
+is $`S`-integral for some finite $`S`, so the finite adele ring is the union of these subalgebras;
+for finite $`S` they carry the product topology. They meet $`K` in the $`S`-integers
+{name}`Set.integer` of $`S` and $`K`, which are dense in them by strong approximation. The case
+$`S = \emptyset` recovers the integral finite adeles and $`R`.
 
-The proof clears denominators: a finite adele `a` has a common denominator `d ∈ R`, and the
-integral adele `a * d` is approximated by an element `r ∈ R` at finitely many places by the Chinese
-remainder theorem, with enough extra precision at the primes dividing `d` that `r / d`
-approximates `a`.
+The proof clears denominators: a finite adele $`a` has a common denominator $`d \in R`, and the
+integral adele $`a \cdot d` is approximated by an element $`r \in R` at finitely many places by the
+Chinese remainder theorem, with enough extra precision at the primes dividing $`d` that $`r / d`
+approximates $`a`.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.integralAdeles`: the `R`-subalgebra of integral finite adeles,
-  with `isOpen_integralAdeles`, `isClosed_integralAdeles`, `isCompact_integralAdeles`, and the
-  instance `compactSpace_integralAdeles`; it contains every idempotent finite adele
-  (`mem_integralAdeles_of_isIdempotentElem`).
-* `IsDedekindDomain.FiniteAdeleRing.integralEmbedding`: the continuous embedding of the product of
-  the local integer rings into the finite adeles, with range `integralAdeles`.
-* `IsDedekindDomain.FiniteAdeleRing.isValuationPair_integralAdeles`: the integral finite adeles
-  form a valuation pair (`Subring.IsValuationPair`) inside the finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.one_apply`, `add_apply`, `neg_apply`, `sub_apply`, and
-  `mul_apply`: the corresponding operations are computed place by place.
-* `IsDedekindDomain.FiniteAdeleRing.continuous_ofAdicCompletion`: the embedding of the completion
-  at a finite place into the finite adeles is continuous.
-* `IsDedekindDomain.FiniteAdeleRing.sIntegralAdeles`: the `R`-subalgebra of `S`-integral finite
-  adeles, with `isOpen_sIntegralAdeles` and `isClosed_sIntegralAdeles`.
-* `IsDedekindDomain.FiniteAdeleRing.mem_sIntegralAdeles_iff_subset` and
-  `IsDedekindDomain.FiniteAdeleRing.iSup_sIntegralAdeles`: a finite adele is `S`-integral exactly
-  when `S` contains its non-integral places, so the `S`-integral finite adeles over finite `S`
-  exhaust the finite adele ring.
-* `IsDedekindDomain.FiniteAdeleRing.isEmbedding_coe_sIntegralAdeles`: for finite `S`, the
-  `S`-integral finite adeles carry the product topology.
-* `IsDedekindDomain.FiniteAdeleRing.algebraMap_mem_sIntegralAdeles_iff` and
-  `IsDedekindDomain.FiniteAdeleRing.algebraMap_mem_integralAdeles_iff`: the diagonal image of
-  `x : K` is an `S`-integral finite adele if and only if `x` is an `S`-integer, and an integral
-  finite adele if and only if `x` lies in `R`.
-* `IsDedekindDomain.FiniteAdeleRing.coe_algebraMap_integralAdeles`: the image of `y ∈ R` in the
-  integral finite adeles, as a finite adele, is the image of `y` through `K`.
-* `IsDedekindDomain.FiniteAdeleRing.mul_nonZeroDivisor_mem_integralAdeles`: a finite adele has a
-  common denominator in `R`.
-* `IsDedekindDomain.FiniteAdeleRing.exists_mem_nonZeroDivisors_forall_mul_mem_integralAdeles`: so
-  has a finite family of finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.mul_nonZeroDivisor_mem_integralAdeles_of_isCompact`: so has a
-  compact set of finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.exists_forall_valued_sub_le_and_forall_valued_sub_le_one`:
+* {forward}`IsDedekindDomain.FiniteAdeleRing.integralAdeles`: the $`R`-subalgebra of integral finite
+  adeles, with
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.isOpen_integralAdeles)}`isOpen_integralAdeles`,
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.isClosed_integralAdeles)}`isClosed_integralAdeles`,
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.isCompact_integralAdeles)}`isCompact_integralAdeles`,
+  and the instance
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.compactSpace_integralAdeles)}`compactSpace_integralAdeles`;
+  it contains every idempotent finite adele
+  ({forward (full := IsDedekindDomain.FiniteAdeleRing.mem_integralAdeles_of_isIdempotentElem)}`mem_integralAdeles_of_isIdempotentElem`).
+* {forward}`IsDedekindDomain.FiniteAdeleRing.integralEmbedding`: the continuous embedding of the
+  product of the local integer rings into the finite adeles, with range
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.integralAdeles)}`integralAdeles`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.isValuationPair_integralAdeles`: the integral finite
+  adeles form a valuation pair ({name}`Subring.IsValuationPair`) inside the finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.one_apply`, {name}`add_apply`, {name}`neg_apply`,
+  {name}`sub_apply`, and {name}`mul_apply`: the corresponding operations are computed place by
+  place.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.continuous_ofAdicCompletion`: the embedding of the
+  completion at a finite place into the finite adeles is continuous.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.sIntegralAdeles`: the $`R`-subalgebra of $`S`-integral
+  finite adeles, with
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.isOpen_sIntegralAdeles)}`isOpen_sIntegralAdeles`
+  and
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.isClosed_sIntegralAdeles)}`isClosed_sIntegralAdeles`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mem_sIntegralAdeles_iff_subset` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.iSup_sIntegralAdeles`: a finite adele is $`S`-integral
+  exactly when $`S` contains its non-integral places, so the $`S`-integral finite adeles over finite
+  $`S` exhaust the finite adele ring.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.isEmbedding_coe_sIntegralAdeles`: for finite $`S`, the
+  $`S`-integral finite adeles carry the product topology.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.algebraMap_mem_sIntegralAdeles_iff` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.algebraMap_mem_integralAdeles_iff`: the diagonal image
+  of $`x : K` is an $`S`-integral finite adele if and only if $`x` is an $`S`-integer, and an
+  integral finite adele if and only if $`x` lies in $`R`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.coe_algebraMap_integralAdeles`: the image of $`y \in R`
+  in the integral finite adeles, as a finite adele, is the image of $`y` through $`K`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mul_nonZeroDivisor_mem_integralAdeles`: a finite adele
+  has a common denominator in $`R`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_mem_nonZeroDivisors_forall_mul_mem_integralAdeles`:
+  so has a finite family of finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.mul_nonZeroDivisor_mem_integralAdeles_of_isCompact`: so
+  has a compact set of finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_forall_valued_sub_le_and_forall_valued_sub_le_one`:
   strong approximation with explicit precision at finitely many places and integrality everywhere.
-* `IsDedekindDomain.FiniteAdeleRing.exists_sub_algebraMap_mem_integralAdeles`: every finite adele
-  differs from a diagonal element by an integral finite adele.
-* `IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`: `K` is dense in the finite adele ring.
-* `IsDedekindDomain.FiniteAdeleRing.eq_zero_of_forall_algebraMap_mul_mem_integralAdeles`: a finite
-  adele whose multiples by every element of `K` are integral is zero.
-* `IsDedekindDomain.FiniteAdeleRing.closure_image_algebraMap_integer` and
-  `IsDedekindDomain.FiniteAdeleRing.closure_range_algebraMap`: the closure of the `S`-integers in
-  the finite adele ring is the subalgebra of `S`-integral finite adeles, and the closure of `R` is
-  the subalgebra of integral finite adeles.
-* `IsDedekindDomain.FiniteAdeleRing.quotientEquivQuotientIntegralAdeles`: the `R`-linear
-  isomorphism `K / R ≃ 𝔸ᶠ / ∏_v 𝒪_v` induced by the diagonal embedding.
-* `IsDedekindDomain.FiniteAdeleRing.AdeleQuotient`: the quotient `𝔸ᶠ / ∏_v 𝒪_v` as an
-  `R`-module.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.exists_sub_algebraMap_mem_integralAdeles`: every finite
+  adele differs from a diagonal element by an integral finite adele.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.denseRange_algebraMap`: $`K` is dense in the finite
+  adele ring.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.eq_zero_of_forall_algebraMap_mul_mem_integralAdeles`: a
+  finite adele whose multiples by every element of $`K` are integral is zero.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.closure_image_algebraMap_integer` and
+  {forward}`IsDedekindDomain.FiniteAdeleRing.closure_range_algebraMap`: the closure of the
+  $`S`-integers in the finite adele ring is the subalgebra of $`S`-integral finite adeles, and the
+  closure of $`R` is the subalgebra of integral finite adeles.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.quotientEquivQuotientIntegralAdeles`: the $`R`-linear
+  isomorphism $`K / R \simeq \mathbb{A}^f / \prod_v \mathcal{O}_v` induced by the diagonal
+  embedding.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.AdeleQuotient`: the quotient
+  $`\mathbb{A}^f / \prod_v \mathcal{O}_v` as an $`R`-module.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §§14–15.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §3 (the Chinese remainder theorem).
-* grh-lean (https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic PBC), file
-  `grh/src/Lib/Adelic/Adeles/StrongApproximation.lean`:
-  `eq_zero_of_forall_algebraMap_mul_mem_integralAdeles` is adapted from
-  `New.eq_zero_of_forall_mul_integral`, stated there for the finite adeles of a number field.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §§14–15.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §3 (the Chinese remainder theorem).
+* grh-lean (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+  Apache 2.0, Copyright 2026 Anthropic PBC), file
+  [grh/src/Lib/Adelic/Adeles/StrongApproximation.lean][StrongApproximation]:
+  {forward (full := IsDedekindDomain.FiniteAdeleRing.eq_zero_of_forall_algebraMap_mul_mem_integralAdeles)}`eq_zero_of_forall_algebraMap_mul_mem_integralAdeles`
+  is adapted from the source's corresponding lemma, stated there for the finite adeles of a number
+  field.
+
+[StrongApproximation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/StrongApproximation.lean
 -/
 
 public section
@@ -132,7 +153,7 @@ variable {R K}
 -- `FiniteAdeleRing R K` is a `def` wrapping the restricted product, so
 -- the corresponding `RestrictedProduct` lemmas do not apply to it directly;
 -- these are their restatements, and like them they hold by `rfl`.
-/-- The value of `1 : 𝔸ᶠ[R, K]` at a finite place is `1`. -/
+/-- The value of $`1 : \mathbb{A}^f[R, K]` at a finite place is $`1`. -/
 @[simp] theorem one_apply (v : HeightOneSpectrum R) : (1 : FiniteAdeleRing R K) v = 1 := rfl
 
 /-- The value of the zero finite adele at every finite place is zero. -/
@@ -155,8 +176,8 @@ variable {R K}
     (a * b) v = a v * b v := rfl
 
 variable (R K) in
-/-- The **integral finite adeles** `∏_v 𝒪_v`: the finite adeles that are integral at every finite
-place, as an `R`-subalgebra of the finite adele ring. -/
+/-- The *integral finite adeles* $`\prod_v \mathcal{O}_v`: the finite adeles that are integral at
+every finite place, as an {lean}`R`-subalgebra of the finite adele ring. -/
 def integralAdeles : Subalgebra R (FiniteAdeleRing R K) where
   carrier := {a | ∀ v, a v ∈ v.adicCompletionIntegers K}
   mul_mem' ha hb v := by
@@ -182,7 +203,7 @@ theorem coe_integralAdeles :
       {a | ∀ v, a v ∈ v.adicCompletionIntegers K} :=
   (rfl)
 
-/-- An idempotent finite adele is integral: each of its components is `0` or `1`. -/
+/-- An idempotent finite adele is integral: each of its components is $`0` or $`1`. -/
 theorem mem_integralAdeles_of_isIdempotentElem {e : FiniteAdeleRing R K}
     (he : IsIdempotentElem e) : e ∈ integralAdeles R K := mem_integralAdeles.2 fun v ↦ by
   have hv : IsIdempotentElem (e v) := by rw [IsIdempotentElem, ← mul_apply, he.eq]
@@ -190,7 +211,7 @@ theorem mem_integralAdeles_of_isIdempotentElem {e : FiniteAdeleRing R K}
   exacts [zero_mem _, one_mem _]
 
 /-- The product of the local integer rings embedded continuously in the finite adele ring. Its
-range is the subalgebra `integralAdeles` of finite adeles integral at every finite place. -/
+range is the subalgebra {name}`integralAdeles` of finite adeles integral at every finite place. -/
 noncomputable def integralEmbedding :
     (∀ v : HeightOneSpectrum R, v.adicCompletionIntegers K) →A[ℤ] FiniteAdeleRing R K where
   toFun := RestrictedProduct.structureMap
@@ -227,9 +248,9 @@ theorem range_integralEmbedding :
   RestrictedProduct.range_structureMap _ _
 
 variable (R K) in
-/-- The integral finite adeles `Ô` form a valuation pair inside the finite adeles: for any two
-finite adeles `a` and `b` there is an idempotent `e ∈ Ô` such that `a` and `b` are `Ô`-multiples
-of `a - e (a - b)`. -/
+/-- The integral finite adeles {forward_lean}`Ô` form a valuation pair inside the finite adeles: for
+any two finite adeles {lean}`a` and {lean}`b` there is an idempotent $`e \in \hat{O}` such that
+{lean}`a` and {lean}`b` are {forward_lean}`Ô`-multiples of $`a - e(a - b)`. -/
 theorem isValuationPair_integralAdeles : (integralAdeles R K).toSubring.IsValuationPair := by
   -- the injection of `𝔸_f` into the full product of the completions
   let f : FiniteAdeleRing R K →+* ∀ v : HeightOneSpectrum R, v.adicCompletion K :=
@@ -252,7 +273,7 @@ theorem isValuationPair_integralAdeles : (integralAdeles R K).toSubring.IsValuat
 
 variable (K) in
 /-- The embedding of the completion at a finite place into the finite adele ring is continuous: it
-is the coordinate inclusion `RestrictedProduct.mulSingle v`. -/
+is the coordinate inclusion {name}`RestrictedProduct.mulSingle` at $`v`. -/
 @[continuity, fun_prop]
 theorem continuous_ofAdicCompletion (v : HeightOneSpectrum R) :
     Continuous (ofAdicCompletion K v) := by
@@ -273,13 +294,14 @@ instance compactSpace_integralAdeles
     CompactSpace (integralAdeles R K) :=
   isCompact_iff_compactSpace.mp isCompact_integralAdeles
 
-/-! ### `S`-integral finite adeles -/
+/-! ### $`S`-integral finite adeles -/
 
 variable (R K) in
-/-- The **`S`-integral finite adeles** `∏_{v ∈ S} K_v × ∏_{v ∉ S} 𝒪_v`: the finite adeles that are
-integral at every finite place outside `S`, as an `R`-subalgebra of the finite adele ring. For
-`S = ∅` these are the integral finite adeles, and every finite adele is `S`-integral for some
-finite `S`. -/
+/-- The *{lean}`S`-integral finite adeles*
+$`\prod_{v \in S} K_v \times \prod_{v \notin S} \mathcal{O}_v`: the finite adeles that are integral
+at every finite place outside {lean}`S`, as an {lean}`R`-subalgebra of the finite adele ring. For
+$`S = \emptyset` these are the integral finite adeles, and every finite adele is {lean}`S`-integral
+for some finite {lean}`S`. -/
 def sIntegralAdeles (S : Set (HeightOneSpectrum R)) : Subalgebra R (FiniteAdeleRing R K) where
   carrier := {a | ∀ v ∉ S, a v ∈ v.adicCompletionIntegers K}
   mul_mem' ha hb v hv := by
@@ -290,15 +312,15 @@ def sIntegralAdeles (S : Set (HeightOneSpectrum R)) : Subalgebra R (FiniteAdeleR
     exact add_mem (ha v hv) (hb v hv)
   algebraMap_mem' r v _ := (integralAdeles R K).algebraMap_mem r v
 
-/-- A finite adele is `S`-integral exactly when it is integral at every finite place outside
-`S`. -/
+/-- A finite adele is {lean}`S`-integral exactly when it is integral at every finite place outside
+{lean}`S`. -/
 @[simp]
 theorem mem_sIntegralAdeles {S : Set (HeightOneSpectrum R)} {a : FiniteAdeleRing R K} :
     a ∈ sIntegralAdeles R K S ↔ ∀ v ∉ S, a v ∈ v.adicCompletionIntegers K :=
   Iff.rfl
 
 variable (R K) in
-/-- The `∅`-integral finite adeles are the integral finite adeles. -/
+/-- The $`\emptyset`-integral finite adeles are the integral finite adeles. -/
 @[simp]
 theorem sIntegralAdeles_empty : sIntegralAdeles R K ∅ = integralAdeles R K := by
   ext a
@@ -312,27 +334,27 @@ theorem sIntegralAdeles_univ : sIntegralAdeles R K Set.univ = ⊤ := by
   simp
 
 variable (R K) in
-/-- Allowing more non-integral places gives more `S`-integral finite adeles. -/
+/-- Allowing more non-integral places gives more $`S`-integral finite adeles. -/
 theorem sIntegralAdeles_mono : Monotone (sIntegralAdeles R K) :=
   fun _ _ hST _ ha v hv ↦ ha v fun hvS ↦ hv (hST hvS)
 
-/-- **The restricted-product condition, in terms of `S`-integral adeles.** A finite adele is
-`S`-integral exactly when `S` contains the finitely many places
-(`IsDedekindDomain.FiniteAdeleRing.finite_valued_one_lt`) at which it is not integral. -/
+/-- *The restricted-product condition, in terms of {lean}`S`-integral adeles.* A finite adele is
+{lean}`S`-integral exactly when {lean}`S` contains the finitely many places
+({name}`IsDedekindDomain.FiniteAdeleRing.finite_valued_one_lt`) at which it is not integral. -/
 theorem mem_sIntegralAdeles_iff_subset {S : Set (HeightOneSpectrum R)}
     {a : FiniteAdeleRing R K} :
     a ∈ sIntegralAdeles R K S ↔ {v | 1 < Valued.v (a v)} ⊆ S := by
   simp only [mem_sIntegralAdeles, mem_adicCompletionIntegers, Set.subset_def, Set.mem_ofPred_eq]
   exact forall_congr' fun v ↦ by rw [not_imp_comm, not_le]
 
-/-- Every finite adele is `S`-integral for some finite set `S` of places. -/
+/-- Every finite adele is $`S`-integral for some finite set $`S` of places. -/
 theorem exists_finset_mem_sIntegralAdeles (a : FiniteAdeleRing R K) :
     ∃ S : Finset (HeightOneSpectrum R), a ∈ sIntegralAdeles R K S :=
   ⟨(finite_valued_one_lt a).toFinset,
     mem_sIntegralAdeles_iff_subset.mpr (finite_valued_one_lt a).coe_toFinset.ge⟩
 
 variable (R K) in
-/-- The finite adele ring is the union of its `S`-integral subalgebras over finite sets `S` of
+/-- The finite adele ring is the union of its $`S`-integral subalgebras over finite sets $`S` of
 places. -/
 theorem iSup_sIntegralAdeles :
     ⨆ S : Finset (HeightOneSpectrum R), sIntegralAdeles R K S = ⊤ :=
@@ -341,13 +363,15 @@ theorem iSup_sIntegralAdeles :
     Algebra.mem_iSup_of_mem S hS
 
 variable (R K) in
-/-- The `S`-integral finite adeles are open in the finite adele ring, for every set `S`. -/
+/-- The {lean}`S`-integral finite adeles are open in the finite adele ring, for every set {lean}`S`.
+-/
 theorem isOpen_sIntegralAdeles (S : Set (HeightOneSpectrum R)) :
     IsOpen (sIntegralAdeles R K S : Set (FiniteAdeleRing R K)) :=
   RestrictedProduct.isOpen_forall_imp_mem (fun _ ↦ Valued.isOpen_valuationSubring _)
 
 variable (R K) in
-/-- The `S`-integral finite adeles are closed in the finite adele ring, being an open subgroup. -/
+/-- The {lean}`S`-integral finite adeles are closed in the finite adele ring, being an open
+subgroup. -/
 theorem isClosed_sIntegralAdeles (S : Set (HeightOneSpectrum R)) :
     IsClosed (sIntegralAdeles R K S : Set (FiniteAdeleRing R K)) :=
   AddSubgroup.isClosed_of_isOpen (sIntegralAdeles R K S).toSubring.toAddSubgroup
@@ -363,27 +387,29 @@ variable (R K) in
 theorem isClosed_integralAdeles : IsClosed (integralAdeles R K : Set (FiniteAdeleRing R K)) :=
   sIntegralAdeles_empty R K ▸ isClosed_sIntegralAdeles R K ∅
 
-/-- **For finite `S`, the `S`-integral finite adeles carry the product topology** of
-`∏_{v ∈ S} K_v × ∏_{v ∉ S} 𝒪_v`: reading off all components embeds them topologically into the
-full product `∏_v K_v`. Finiteness of `S` cannot be dropped in general: for `S = Set.univ` this
-would say that the whole finite adele ring carries the product topology. -/
+/-- *For finite {lean}`S`, the {lean}`S`-integral finite adeles carry the product topology* of
+$`\prod_{v \in S} K_v \times \prod_{v \notin S} \mathcal{O}_v`: reading off all components embeds
+them topologically into the full product $`\prod_v K_v`. Finiteness of {lean}`S` cannot be dropped
+in general: for {lean}`S = Set.univ` this would say that the whole finite adele ring carries the
+product topology. -/
 theorem isEmbedding_coe_sIntegralAdeles {S : Set (HeightOneSpectrum R)} (hS : S.Finite) :
     Topology.IsEmbedding fun a : sIntegralAdeles R K S ↦ ⇑(a : FiniteAdeleRing R K) :=
   TauCeti.isEmbedding_restrictedProduct_coe_comp
     (Filter.le_principal_iff.mpr hS.compl_mem_cofinite) Topology.IsEmbedding.subtypeVal fun a ↦
         a.property
 
-/-- The diagonal image of an element of `K` in the finite adele ring is `S`-integral exactly when
-the element is an `S`-integer: the `S`-integral finite adeles meet `K` in `S.integer K`. It takes
-priority over the place-by-place unfolding `mem_sIntegralAdeles` as a `simp` lemma. -/
+/-- The diagonal image of an element of {lean}`K` in the finite adele ring is {lean}`S`-integral
+exactly when the element is an {lean}`S`-integer: the {lean}`S`-integral finite adeles meet
+{lean}`K` in {lean}`S.integer K`. It takes priority over the place-by-place unfolding
+{name}`mem_sIntegralAdeles` as a {tactic}`simp` lemma. -/
 @[simp high]
 theorem algebraMap_mem_sIntegralAdeles_iff (S : Set (HeightOneSpectrum R)) (x : K) :
     algebraMap K (FiniteAdeleRing R K) x ∈ sIntegralAdeles R K S ↔ x ∈ S.integer K := by
   simp only [mem_sIntegralAdeles, algebraMap_apply, mem_adicCompletionIntegers,
     valuedAdicCompletion_eq_valuation', Set.mem_integer_iff]
 
-/-- The diagonal reciprocal of `a ≠ 0` is integral outside `S` exactly when every height-one
-prime containing `a` belongs to `S`. -/
+/-- The diagonal reciprocal of $`a \ne 0` is integral outside {lean}`S` exactly when every
+height-one prime containing {lean}`a` belongs to {lean}`S`. -/
 theorem algebraMap_inv_mem_sIntegralAdeles_iff {a : R} (ha : a ≠ 0)
     {S : Set (HeightOneSpectrum R)} :
     algebraMap K (FiniteAdeleRing R K) (algebraMap R K a)⁻¹ ∈ sIntegralAdeles R K S ↔
@@ -397,24 +423,24 @@ theorem algebraMap_inv_mem_sIntegralAdeles_iff {a : R} (ha : a ≠ 0)
   exact ⟨fun h v hmem ↦ by_contra fun hvS ↦ h v hvS hmem,
     fun h v hvS hmem ↦ hvS (h v hmem)⟩
 
-/-- The diagonal image of an element of `K` in the finite adele ring is integral exactly when the
-element lies in `R`: the integral finite adeles meet `K` in `R`. It takes priority over the
-place-by-place unfolding `mem_integralAdeles` as a `simp` lemma. -/
+/-- The diagonal image of an element of {lean}`K` in the finite adele ring is integral exactly when
+the element lies in {lean}`R`: the integral finite adeles meet {lean}`K` in {lean}`R`. It takes
+priority over the place-by-place unfolding {name}`mem_integralAdeles` as a {tactic}`simp` lemma. -/
 @[simp high]
 theorem algebraMap_mem_integralAdeles_iff (x : K) :
     algebraMap K (FiniteAdeleRing R K) x ∈ integralAdeles R K ↔ x ∈ (algebraMap R K).range := by
   rw [← sIntegralAdeles_empty, algebraMap_mem_sIntegralAdeles_iff, Set.mem_integer_empty_iff,
     RingHom.mem_range]
 
-/-- The image of `y ∈ R` in the integral finite adeles, viewed as a finite adele, is the
-image of `y` in `K` viewed as a principal finite adele. -/
+/-- The image of $`y \in R` in the integral finite adeles, viewed as a finite adele, is the
+image of {lean}`y` in {lean}`K` viewed as a principal finite adele. -/
 theorem coe_algebraMap_integralAdeles (y : R) :
     (algebraMap R (integralAdeles R K) y : FiniteAdeleRing R K) =
       algebraMap K (FiniteAdeleRing R K) (algebraMap R K y) := by
   rw [Subalgebra.coe_algebraMap, ← IsScalarTower.algebraMap_apply]
 
-/-- Subtracting the diagonal image of `x + y`, for `y ∈ R`, from a finite adele that is integral
-after subtracting the diagonal image of `x` keeps it integral. -/
+/-- Subtracting the diagonal image of $`x + y`, for $`y \in R`, from a finite adele that is integral
+after subtracting the diagonal image of {lean}`x` keeps it integral. -/
 theorem sub_algebraMap_add_algebraMap_mem_integralAdeles {f : FiniteAdeleRing R K} {x : K}
     (hx : f - algebraMap K (FiniteAdeleRing R K) x ∈ integralAdeles R K) (y : R) :
     f - algebraMap K (FiniteAdeleRing R K) (x + algebraMap R K y) ∈ integralAdeles R K := by
@@ -422,8 +448,8 @@ theorem sub_algebraMap_add_algebraMap_mem_integralAdeles {f : FiniteAdeleRing R 
   exact sub_mem hx ((integralAdeles R K).algebraMap_mem y)
 
 variable (K) in
-/-- If `R` is not a field, the diagonal map `K → 𝔸_f` is injective: `R` then has a maximal
-ideal, hence a finite place, and `K` embeds in its completion there. -/
+/-- If {lean}`R` is not a field, the diagonal map $`K \to \mathbb{A}_f` is injective: {lean}`R` then
+has a maximal ideal, hence a finite place, and {lean}`K` embeds in its completion there. -/
 theorem algebraMap_injective (hR : ¬ IsField R) :
     Function.Injective (algebraMap K (FiniteAdeleRing R K)) := by
   obtain ⟨M, hM⟩ := Ideal.exists_maximal R
@@ -443,8 +469,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
 
 namespace FiniteAdeleRing
 
-/-- **A finite adele has a common denominator**: some nonzero divisor `b` of `R` makes `a * b`
-an integral finite adele. -/
+/-- *A finite adele has a common denominator*: some nonzero divisor $`b` of {lean}`R` makes
+$`a \cdot b` an integral finite adele. -/
 theorem mul_nonZeroDivisor_mem_integralAdeles (a : FiniteAdeleRing R K) :
     ∃ b ∈ nonZeroDivisors R, a * algebraMap R (FiniteAdeleRing R K) b ∈ integralAdeles R K := by
   classical
@@ -461,8 +487,8 @@ theorem mul_nonZeroDivisor_mem_integralAdeles (a : FiniteAdeleRing R K) :
     exact mul_mem (hb v) (v.coe_mem_adicCompletionIntegers _)
   · exact mul_mem (by simpa using hv) (v.coe_mem_adicCompletionIntegers _)
 
-/-- **A finite family of finite adeles has a common denominator**: some nonzero divisor `b` of `R`
-makes every `a i * b` an integral finite adele. -/
+/-- *A finite family of finite adeles has a common denominator*: some nonzero divisor $`b` of
+{lean}`R` makes every $`a(i) \cdot b` an integral finite adele. -/
 theorem exists_mem_nonZeroDivisors_forall_mul_mem_integralAdeles {ι : Type*} [Finite ι]
     (a : ι → FiniteAdeleRing R K) :
     ∃ b ∈ nonZeroDivisors R, ∀ i, a i * algebraMap R (FiniteAdeleRing R K) b ∈
@@ -474,8 +500,8 @@ theorem exists_mem_nonZeroDivisors_forall_mul_mem_integralAdeles {ι : Type*} [F
   rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), map_mul, ← mul_assoc]
   exact mul_mem (hb i) (Subalgebra.algebraMap_mem _ _)
 
-/-- **A compact set of finite adeles has a common denominator**: some nonzero divisor `b` of `R`
-makes `a * b` an integral finite adele for every `a` in the set. -/
+/-- *A compact set of finite adeles has a common denominator*: some nonzero divisor $`b` of
+{lean}`R` makes $`a \cdot b` an integral finite adele for every $`a` in the set. -/
 theorem mul_nonZeroDivisor_mem_integralAdeles_of_isCompact {s : Set (FiniteAdeleRing R K)}
     (hs : IsCompact s) : ∃ b ∈ nonZeroDivisors R,
       ∀ a ∈ s, a * algebraMap R (FiniteAdeleRing R K) b ∈ integralAdeles R K := by
@@ -492,9 +518,9 @@ theorem mul_nonZeroDivisor_mem_integralAdeles_of_isCompact {s : Set (FiniteAdele
   rw [← Finset.mul_prod_erase _ _ ha, map_mul, ← mul_assoc]
   exact mul_mem hya ((integralAdeles R K).algebraMap_mem _)
 
-/-- **Strong approximation for the finite adeles, in explicit form.** Every finite adele `a` is
-approximated by an element `x` of `K` to any prescribed precision at finitely many places, while
-`x - a` is integral at every place. -/
+/-- *Strong approximation for the finite adeles, in explicit form.* Every finite adele {lean}`a` is
+approximated by an element $`x` of {lean}`K` to any prescribed precision at finitely many places,
+while $`x - a` is integral at every place. -/
 theorem exists_forall_valued_sub_le_and_forall_valued_sub_le_one (a : FiniteAdeleRing R K)
     (s : Finset (HeightOneSpectrum R))
     (n : HeightOneSpectrum R → ℕ) :
@@ -559,7 +585,7 @@ theorem exists_forall_sub_algebraMap_mem_adicCompletionIntegers (a : FiniteAdele
   simpa only [neg_sub] using neg_mem hxa
 
 /-- Every finite adele differs from a diagonal element by an element of the subalgebra
-`integralAdeles` of integral finite adeles. -/
+{name}`integralAdeles` of integral finite adeles. -/
 theorem exists_sub_algebraMap_mem_integralAdeles (a : FiniteAdeleRing R K) :
     ∃ x : K, a - algebraMap K (FiniteAdeleRing R K) x ∈ integralAdeles R K :=
   (exists_forall_sub_algebraMap_mem_adicCompletionIntegers a).imp fun _ hx ↦
@@ -567,10 +593,10 @@ theorem exists_sub_algebraMap_mem_integralAdeles (a : FiniteAdeleRing R K) :
       rw [sub_apply, algebraMap_apply]
       exact hx v
 
-/-- **Every neighbourhood of `0` in the finite adele ring contains a basic congruence
-neighbourhood.**  There are a finite set `I` of places and exponents `n` such that every finite
-adele integral at every place, with `v`-adic valuation at most `exp (-n v)` at each `v ∈ I`, lies in
-the neighbourhood. -/
+/-- *Every neighbourhood of $`0` in the finite adele ring contains a basic congruence
+neighbourhood.* There are a finite set $`I` of places and exponents $`n` such that every finite
+adele integral at every place, with $`v`-adic valuation at most $`\exp(-n(v))` at each $`v \in I`,
+lies in the neighbourhood. -/
 theorem exists_finset_forall_mem_of_mem_nhds_zero {U : Set (FiniteAdeleRing R K)} (hU : U ∈ 𝓝 0) :
     ∃ (I : Finset (HeightOneSpectrum R)) (n : HeightOneSpectrum R → ℕ),
       ∀ a ∈ integralAdeles R K, (∀ v ∈ I, Valued.v (a v) ≤ exp (-(n v : ℤ))) → a ∈ U := by
@@ -597,8 +623,8 @@ theorem exists_finset_forall_mem_of_mem_nhds_zero {U : Set (FiniteAdeleRing R K)
   rw [← heq]
   exact hIt hw
 
-/-- **A finite adele whose multiples by `K` are all integral is zero**: if `x z` is an integral
-finite adele for every `x ∈ K`, then `z = 0`. -/
+/-- *A finite adele whose multiples by {lean}`K` are all integral is zero*: if $`x z` is an integral
+finite adele for every $`x \in K`, then $`z = 0`. -/
 theorem eq_zero_of_forall_algebraMap_mul_mem_integralAdeles {z : FiniteAdeleRing R K}
     (hz : ∀ x : K, algebraMap K (FiniteAdeleRing R K) x * z ∈ integralAdeles R K) : z = 0 := by
   -- `z` lies in every neighbourhood `r Ô` of `0`, `r ∈ R` nonzero
@@ -624,8 +650,9 @@ theorem eq_zero_of_forall_algebraMap_mul_mem_integralAdeles {z : FiniteAdeleRing
   calc v.intValuation r * Valued.v (w v) ≤ v.intValuation r * 1 := by gcongr
     _ ≤ _ := by rw [mul_one]; exact (v.intValuation_le_pow_iff_mem r (n v)).mpr hrv
 
-/-- **Strong approximation, neighbourhood form.** Every neighbourhood of a finite adele `a`
-contains the diagonal image of some `x : K` that differs from `a` by an integral finite adele. -/
+/-- *Strong approximation, neighbourhood form.* Every neighbourhood of a finite adele {lean}`a`
+contains the diagonal image of some $`x : K` that differs from {lean}`a` by an integral finite
+adele. -/
 theorem exists_algebraMap_mem_and_sub_mem_integralAdeles (a : FiniteAdeleRing R K)
     {U : Set (FiniteAdeleRing R K)} (hU : U ∈ 𝓝 a) :
     ∃ x : K, algebraMap K (FiniteAdeleRing R K) x ∈ U ∧
@@ -644,7 +671,7 @@ theorem exists_algebraMap_mem_and_sub_mem_integralAdeles (a : FiniteAdeleRing R 
   rwa [Set.mem_preimage, add_sub_cancel] at h
 
 variable (R K) in
-/-- **Strong approximation**: `K` is dense in the finite adele ring of `R`. -/
+/-- *Strong approximation*: {lean}`K` is dense in the finite adele ring of {lean}`R`. -/
 theorem denseRange_algebraMap : DenseRange (algebraMap K (FiniteAdeleRing R K)) := by
   intro a
   refine mem_closure_iff_nhds.mpr fun U hU ↦ ?_
@@ -652,8 +679,8 @@ theorem denseRange_algebraMap : DenseRange (algebraMap K (FiniteAdeleRing R K)) 
   exact ⟨_, hxU, x, rfl⟩
 
 variable (R K) in
-/-- **Strong approximation for the `S`-integral finite adeles**: they are the closure of the
-`S`-integers `S.integer K`. -/
+/-- *Strong approximation for the {lean}`S`-integral finite adeles*: they are the closure of the
+{lean}`S`-integers {lean}`S.integer K`. -/
 theorem closure_image_algebraMap_integer (S : Set (HeightOneSpectrum R)) :
     closure (algebraMap K (FiniteAdeleRing R K) '' S.integer K) = sIntegralAdeles R K S := by
   refine subset_antisymm ((isClosed_sIntegralAdeles R K S).closure_subset_iff.mpr ?_)
@@ -669,7 +696,7 @@ theorem closure_image_algebraMap_integer (S : Set (HeightOneSpectrum R)) :
   exact ⟨_, hxU, x, hxS, rfl⟩
 
 variable (R K) in
-/-- **Strong approximation for the integral finite adeles**: they are the closure of `R`. -/
+/-- *Strong approximation for the integral finite adeles*: they are the closure of {lean}`R`. -/
 theorem closure_range_algebraMap :
     closure (Set.range (algebraMap R (FiniteAdeleRing R K))) = integralAdeles R K := by
   have h : algebraMap K (FiniteAdeleRing R K) '' (∅ : Set (HeightOneSpectrum R)).integer K =
@@ -680,22 +707,23 @@ theorem closure_range_algebraMap :
   rw [← h, closure_image_algebraMap_integer, sIntegralAdeles_empty]
 
 variable (R K) in
-/-- `R` is dense in the integral finite adeles. -/
+/-- {lean}`R` is dense in the integral finite adeles. -/
 theorem denseRange_algebraMap_integralAdeles :
     DenseRange (algebraMap R (integralAdeles R K)) := by
   rw [DenseRange, Subtype.dense_iff, ← Set.range_comp]
   simpa only [Function.comp_def, Subalgebra.coe_algebraMap] using (closure_range_algebraMap R K).ge
 
 variable (R K) in
-/-- The quotient `𝔸ᶠ / ∏_v 𝒪_v` of the finite adeles by the integral finite adeles, as an
-`R`-module. -/
+/-- The quotient $`\mathbb{A}^f / \prod_v \mathcal{O}_v` of the finite adeles by the integral finite
+adeles, as an {lean}`R`-module. -/
 abbrev AdeleQuotient : Type _ :=
   FiniteAdeleRing R K ⧸ Subalgebra.toSubmodule (integralAdeles R K)
 
 variable (R K) in
-/-- **`K / R` is the quotient of the finite adeles by the integral finite adeles.** The diagonal
-embedding of `K` induces an isomorphism of `R`-modules `K / R ≃ 𝔸ᶠ / ∏_v 𝒪_v`: it is surjective
-by strong approximation, and injective because the integral finite adeles meet `K` in `R`. -/
+/-- *$`K / R` is the quotient of the finite adeles by the integral finite adeles.* The diagonal
+embedding of {lean}`K` induces an isomorphism of {lean}`R`-modules
+$`K / R \simeq \mathbb{A}^f / \prod_v \mathcal{O}_v`: it is surjective by strong approximation, and
+injective because the integral finite adeles meet {lean}`K` in {lean}`R`. -/
 noncomputable def quotientEquivQuotientIntegralAdeles :
     (K ⧸ (1 : Submodule R K)) ≃ₗ[R]
       AdeleQuotient R K :=
@@ -712,8 +740,8 @@ noncomputable def quotientEquivQuotientIntegralAdeles :
     simp [f, Submodule.mem_one]
   (Submodule.quotEquivOfEq _ _ hker.symm).trans (f.quotKerEquivOfSurjective hf)
 
-/-- The isomorphism `K / R ≃ 𝔸ᶠ / ∏_v 𝒪_v` sends the class of `x` to the class of its diagonal
-image. -/
+/-- The isomorphism $`K / R \simeq \mathbb{A}^f / \prod_v \mathcal{O}_v` sends the class of
+{lean}`x` to the class of its diagonal image. -/
 @[simp]
 theorem quotientEquivQuotientIntegralAdeles_mk (x : K) :
     quotientEquivQuotientIntegralAdeles R K (Submodule.Quotient.mk x) =

@@ -7,89 +7,94 @@ module
 
 public import TauCeti.RingTheory.CohenMacaulay.AlgebraModification
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochster's modification criterion
 
-Let `R` be a commutative ring, `xs = [x₁, …, x_d]` a list of elements of `R`, `I` an ideal of `R`
-and `T` a commutative `R`-algebra. If `T` maps to an `R`-algebra `B` on which `xs` is weakly
-regular and `I B ≠ B`, then `I T' ≠ T'` for every sequence `T → T'` of algebra modifications of
-`T` with respect to `xs` (`TauCeti.IsModificationSequence.map_ne_top`). This file proves the
-converse: if no sequence of algebra modifications of `T` is bad in this sense, then `T` maps to an
-`R`-algebra `B` on which `xs` is weakly regular with `I B ≠ B`.
+Let $`R` be a commutative ring, $`xs = [x_1, \ldots, x_d]` a list of elements of $`R`, $`I` an ideal
+of $`R` and $`T` a commutative $`R`-algebra. If $`T` maps to an $`R`-algebra $`B` on which $`xs` is
+weakly regular and $`I B \ne B`, then $`I T' \ne T'` for every sequence $`T \to T'` of algebra
+modifications of $`T` with respect to $`xs` ({name}`TauCeti.IsModificationSequence.map_ne_top`).
+This file proves the converse: if no sequence of algebra modifications of $`T` is bad in this sense,
+then $`T` maps to an $`R`-algebra $`B` on which $`xs` is weakly regular with $`I B \ne B`.
 
-Over a Noetherian local ring `(R, 𝔪)` with a system of parameters `xs` and `I = 𝔪`, this is
-Hochster's criterion: `T` maps to an `R`-algebra on which `xs` is a regular sequence, a big
-Cohen–Macaulay algebra, if and only if no sequence of algebra modifications of `T` with respect to
-`xs` is bad. In particular `R` has a big Cohen–Macaulay algebra as soon as no sequence of algebra
-modifications of `R` itself is bad.
+Over a Noetherian local ring $`(R, \mathfrak{m})` with a system of parameters $`xs` and
+$`I = \mathfrak{m}`, this is Hochster's criterion: $`T` maps to an $`R`-algebra on which $`xs` is a
+regular sequence, a big Cohen–Macaulay algebra, if and only if no sequence of algebra modifications
+of $`T` with respect to $`xs` is bad. In particular $`R` has a big Cohen–Macaulay algebra as soon as
+no sequence of algebra modifications of $`R` itself is bad.
 
-The same holds for *double sequences* over an `R`-algebra `S` with a list `ys` of elements of `S`:
-a sequence `T → T'` of algebra modifications with respect to `xs` followed by a sequence
-`S ⊗[R] T' → U` with respect to `ys`. If `J U ≠ U` for an ideal `J` of `S` and every double
-sequence, then `T` maps to an `R`-algebra `B` on which `xs` is weakly regular and `B` maps
-compatibly with `R → S` to an `S`-algebra `C` on which `ys` is weakly regular with `J C ≠ C`. Over a
-local homomorphism of Noetherian local rings with systems of parameters `xs` and `ys`, this is
-Hochster's weakly functorial criterion: it produces a commutative square `R → B → C`, `R → S → C`
-of big Cohen–Macaulay algebras exactly when no double sequence is bad.
+The same holds for _double sequences_ over an $`R`-algebra $`S` with a list $`ys` of elements of
+$`S`: a sequence $`T \to T'` of algebra modifications with respect to $`xs` followed by a sequence
+$`S \otimes_{R} T' \to U` with respect to $`ys`. If $`J U \ne U` for an ideal $`J` of $`S` and every
+double sequence, then $`T` maps to an $`R`-algebra $`B` on which $`xs` is weakly regular and $`B`
+maps compatibly with $`R \to S` to an $`S`-algebra $`C` on which $`ys` is weakly regular with
+$`J C \ne C`. Over a local homomorphism of Noetherian local rings with systems of parameters $`xs`
+and $`ys`, this is Hochster's weakly functorial criterion: it produces a commutative square
+$`R \to B \to C`, $`R \to S \to C` of big Cohen–Macaulay algebras exactly when no double sequence is
+bad.
 
 ## The construction
 
-Instead of the direct limit of the tower `T = B₀ → B₁ → ⋯` in which `B_{n+1}` is the
-simultaneous algebra modification of `B_n` for all relations `x_{k+1} u ∈ (x₁, …, x_k) B_n`, we
-use one quotient of a polynomial ring over `T` that plays the same role. The variables adjoined at
-stage `n` are indexed by triples `(u, k, j)`, where `u` is a polynomial in the variables of the
-earlier stages; at stage `n` the relation `u = ∑_{j < k} x_{j+1} X_{(u, k, j)}` is imposed for
-every `u` that satisfies `x_{k+1} u ∈ (x₁, …, x_k)` modulo the relations of the earlier stages.
-This quotient is not the direct limit itself: the variables `X_{(u, k, j)}` with `j ≥ k`, or whose
-`u` does not satisfy the hypothesis, are left free, and distinct polynomials `u` with the same
-image get separate variables. Only two properties of the quotient are used. Any relation in
-the quotient involves finitely many variables and relations, so it holds at a finite stage and is
-solved at the next one: `xs` is weakly regular on `B`. Conversely, finitely many relations of the
-first `n` stages are realised by a finite sequence of algebra modifications of `T`, by induction
-on `n`; this is where the stratification by stages is used, because the variables adjoined at
-stage `n` do not occur in the relations of the earlier stages. Hence `1 ∈ I B` would produce a
-bad sequence.
+Instead of the direct limit of the tower $`T = B_0 \to B_1 \to \cdots` in which $`B_{n+1}` is the
+simultaneous algebra modification of $`B_n` for all relations
+$`x_{k+1} u \in (x_1, \ldots, x_k) B_n`, we use one quotient of a polynomial ring over $`T` that
+plays the same role. The variables adjoined at stage $`n` are indexed by triples $`(u, k, j)`, where
+$`u` is a polynomial in the variables of the earlier stages; at stage $`n` the relation
+$`u = \sum_{j < k} x_{j+1} X_{(u, k, j)}` is imposed for every $`u` that satisfies
+$`x_{k+1} u \in (x_1, \ldots, x_k)` modulo the relations of the earlier stages. This quotient is not
+the direct limit itself: the variables $`X_{(u, k, j)}` with $`j \ge k`, or whose $`u` does not
+satisfy the hypothesis, are left free, and distinct polynomials $`u` with the same image get
+separate variables. Only two properties of the quotient are used. Any relation in the quotient
+involves finitely many variables and relations, so it holds at a finite stage and is solved at the
+next one: $`xs` is weakly regular on $`B`. Conversely, finitely many relations of the first $`n`
+stages are realised by a finite sequence of algebra modifications of $`T`, by induction on $`n`;
+this is where the stratification by stages is used, because the variables adjoined at stage $`n` do
+not occur in the relations of the earlier stages. Hence $`1 \in I B` would produce a bad sequence.
 
-The construction may also impose a set `G₀` of elements of `T` from the start, and may realise
-finitely many relations by maps out of `T` of any class closed under algebra modifications, not
+The construction may also impose a set $`G_0` of elements of $`T` from the start, and may realise
+finitely many relations by maps out of $`T` of any class closed under algebra modifications, not
 only by sequences of algebra modifications. Both are used for double sequences. The second
-construction is run over `S ⊗[R] P`, where `P` is the polynomial ring of the first construction
-for `T` and `xs`, with `ys`, and imposes from the start the relations of the first construction.
-Then `B = P ⧸ (relations)` maps to the result `C`, and `S ⊗[R] B → C` is the required map. A
-finite computation in `C` involves finitely many relations of the first construction, which are
-killed by a map `P → T'` for a sequence of algebra modifications `T → T'`. So it is realised by a
-sequence of algebra modifications of `S ⊗[R] T'`, and `1 ∈ J C` would produce a bad double
-sequence. No direct limit, and no comparison of `S ⊗[R] B` with `S ⊗[R] T'`, is needed.
+construction is run over $`S \otimes_{R} P`, where $`P` is the polynomial ring of the first
+construction for $`T` and $`xs`, with $`ys`, and imposes from the start the relations of the first
+construction. Then $`B = P / (\text{relations})` maps to the result $`C`, and
+$`S \otimes_{R} B \to C` is the required map. A finite computation in $`C` involves finitely many
+relations of the first construction, which are killed by a map $`P \to T'` for a sequence of algebra
+modifications $`T \to T'`. So it is realised by a sequence of algebra modifications of
+$`S \otimes_{R} T'`, and $`1 \in J C` would produce a bad double sequence. No direct limit, and no
+comparison of $`S \otimes_{R} B` with $`S \otimes_{R} T'`, is needed.
 
 ## Main results
 
-* `TauCeti.exists_algHom_isWeaklyRegular_and_exists_isModificationSequence`: `T` maps to an
-  `R`-algebra `B` on which `xs` is weakly regular and such that every finite system of polynomial
-  equations over `T` that has a solution in `B` also has a solution in the target of some sequence
-  of algebra modifications `T → T'`.
-* `TauCeti.exists_algHom_isWeaklyRegular_iff`: `T` maps to an `R`-algebra on which `xs` is weakly
-  regular and `I B ≠ B` if and only if `I T' ≠ T'` for every sequence of algebra modifications
-  `T → T'` with respect to `xs`.
-* `TauCeti.IsSystemOfParameters.exists_algHom_isRegular_iff`: over a Noetherian local ring, with
-  `xs` a system of parameters, `T` maps to an `R`-algebra on which `xs` is a regular sequence if
-  and only if no sequence of algebra modifications of `T` is bad.
-* `TauCeti.IsSystemOfParameters.exists_isBigCohenMacaulay`: if no sequence of algebra
-  modifications of `R` itself is bad, then `R` has a big Cohen–Macaulay algebra.
-* `TauCeti.exists_algHom_isWeaklyRegular_tensorProduct_iff`: the criterion for double sequences
-  over an `R`-algebra `S`.
-* `TauCeti.IsSystemOfParameters.exists_algHom_isRegular_tensorProduct_iff`: over a local
-  homomorphism `R → S` of Noetherian local rings, `T` maps to an `R`-algebra `B` on which `xs` is a
-  regular sequence, with a compatible map to an `S`-algebra on which `ys` is a regular sequence, if
-  and only if no double sequence of algebra modifications is bad.
+* {forward}`TauCeti.exists_algHom_isWeaklyRegular_and_exists_isModificationSequence`: $`T` maps to
+  an $`R`-algebra $`B` on which $`xs` is weakly regular and such that every finite system of
+  polynomial equations over $`T` that has a solution in $`B` also has a solution in the target of
+  some sequence of algebra modifications $`T \to T'`.
+* {forward}`TauCeti.exists_algHom_isWeaklyRegular_iff`: $`T` maps to an $`R`-algebra on which $`xs`
+  is weakly regular and $`I B \ne B` if and only if $`I T' \ne T'` for every sequence of algebra
+  modifications $`T \to T'` with respect to $`xs`.
+* {forward}`TauCeti.IsSystemOfParameters.exists_algHom_isRegular_iff`: over a Noetherian local ring,
+  with $`xs` a system of parameters, $`T` maps to an $`R`-algebra on which $`xs` is a regular
+  sequence if and only if no sequence of algebra modifications of $`T` is bad.
+* {forward}`TauCeti.IsSystemOfParameters.exists_isBigCohenMacaulay`: if no sequence of algebra
+  modifications of $`R` itself is bad, then $`R` has a big Cohen–Macaulay algebra.
+* {forward}`TauCeti.exists_algHom_isWeaklyRegular_tensorProduct_iff`: the criterion for double
+  sequences over an $`R`-algebra $`S`.
+* {forward}`TauCeti.IsSystemOfParameters.exists_algHom_isRegular_tensorProduct_iff`: over a local
+  homomorphism $`R \to S` of Noetherian local rings, $`T` maps to an $`R`-algebra $`B` on which
+  $`xs` is a regular sequence, with a compatible map to an $`S`-algebra on which $`ys` is a regular
+  sequence, if and only if no double sequence of algebra modifications is bad.
 
 ## References
 
-* M. Hochster, *Big Cohen–Macaulay algebras in dimension three via Heitmann's theorem*,
+* M. Hochster, _Big Cohen–Macaulay algebras in dimension three via Heitmann's theorem_,
   J. Algebra 254 (2002), 395–408, §3.
 * R. Heitmann, L. Ma, *Big Cohen–Macaulay algebras and the vanishing conjecture for maps of Tor in
   mixed characteristic*, Algebra Number Theory 12 (2018), Theorem 1.6.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, §8.5.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, §8.5.
 -/
 
 public section
@@ -108,19 +113,19 @@ section Variables
 
 variable (T : Type v) [CommRing T]
 
-/-- The variables adjoined at the first `n` stages. Stage `n` adjoins a variable for every
-polynomial `u` in the variables of the earlier stages and every pair of indices `(k, j)`. -/
+/-- The variables adjoined at the first $`n` stages. Stage $`n` adjoins a variable for every
+polynomial $`u` in the variables of the earlier stages and every pair of indices $`(k, j)`. -/
 private def Var : ℕ → Type v
   | 0 => PEmpty
   | n + 1 => Var n ⊕ (MvPolynomial (Var n) T × ℕ × ℕ)
 
 variable {T} in
-/-- A variable of the first `n` stages as one of the first `n + 1` stages. -/
+/-- A variable of the first {lean}`n` stages as one of the first $`n + 1` stages. -/
 private def Var.up {n : ℕ} (v : Var T n) : Var T (n + 1) :=
   Sum.inl v
 
 variable {T} in
-/-- The variable adjoined at stage `n` for the triple `w = (u, k, j)`. -/
+/-- The variable adjoined at stage {lean}`n` for the triple $`w = (u, k, j)`. -/
 private def Var.new {n : ℕ} (w : MvPolynomial (Var T n) T × ℕ × ℕ) : Var T (n + 1) :=
   Sum.inr w
 
@@ -128,7 +133,7 @@ private def Var.new {n : ℕ} (w : MvPolynomial (Var T n) T × ℕ × ℕ) : Var
 private abbrev Name : Type v :=
   Σ n : ℕ, MvPolynomial (Var T n) T × ℕ × ℕ
 
-/-- The variables of the first `n` stages among all variables. -/
+/-- The variables of the first {lean}`n` stages among all variables. -/
 private def emb : (n : ℕ) → Var T n → Name T
   | 0, v => PEmpty.elim v
   | n + 1, .inl v => emb n v
@@ -141,14 +146,14 @@ private theorem emb_new (n : ℕ) (w : MvPolynomial (Var T n) T × ℕ × ℕ) :
     emb T (n + 1) (Var.new w) = ⟨n, w⟩ :=
   rfl
 
-/-- The variables of the first `n` stages are tagged with stages below `n`. -/
+/-- The variables of the first {lean}`n` stages are tagged with stages below {lean}`n`. -/
 private theorem emb_fst_lt : ∀ (n : ℕ) (v : Var T n), (emb T n v).1 < n
   | 0, v => PEmpty.elim v
   | n + 1, .inl v => (emb_fst_lt n v).trans (Nat.lt_succ_self n)
   | n + 1, .inr _ => Nat.lt_succ_self n
 
-/-- A polynomial in the variables of the first `m` stages is one in the variables of the first
-`n` stages for `m ≤ n`. -/
+/-- A polynomial in the variables of the first {lean}`m` stages is one in the variables of the first
+{lean}`n` stages for $`m \le n`. -/
 private theorem exists_rename_emb_eq {m n : ℕ} (hmn : m ≤ n) (q : MvPolynomial (Var T m) T) :
     ∃ q' : MvPolynomial (Var T n) T, rename (emb T n) q' = rename (emb T m) q := by
   induction n, hmn using Nat.le_induction with
@@ -179,7 +184,7 @@ private theorem exists_rename_emb (p : MvPolynomial (Name T) T) :
 variable {T} {R : Type u} [CommRing R] [Algebra R T] {D : Type*} [CommRing D] [Algebra R D]
 
 /-- Two algebra maps out of the polynomial ring that agree on the coefficients and on the
-variables of the first `n` stages agree on polynomials in these variables. -/
+variables of the first {lean}`n` stages agree on polynomials in these variables. -/
 private theorem apply_rename_emb_eq {n : ℕ} {ψ₁ ψ₂ : MvPolynomial (Name T) T →ₐ[R] D}
     (hC : ∀ t, ψ₁ (C t) = ψ₂ (C t)) (hX : ∀ v : Name T, v.1 < n → ψ₁ (X v) = ψ₂ (X v))
     (q : MvPolynomial (Var T n) T) : ψ₁ (rename (emb T n) q) = ψ₂ (rename (emb T n) q) := by
@@ -194,8 +199,9 @@ section Construction
 
 variable {R : Type u} [CommRing R] (xs : List R) (T : Type v) [CommRing T] [Algebra R T]
 
-/-- The relation `u = ∑_{j < k} x_{j+1} X_{(u, k, j)}` imposed at stage `n` for the polynomial `u`
-in the variables of the earlier stages; the variable index `j < k` is paired with `x_{j+1}`. -/
+/-- The relation $`u = \sum_{j < k} x_{j+1} X_{(u, k, j)}` imposed at stage {lean}`n` for the
+polynomial {lean}`u` in the variables of the earlier stages; the variable index $`j < k` is paired
+with $`x_{j+1}`. -/
 private def gen (n : ℕ) (u : MvPolynomial (Var T n) T) (k : ℕ) : MvPolynomial (Name T) T :=
   rename (emb T n) u -
     ∑ j : Fin (xs.take k).length,
@@ -203,9 +209,9 @@ private def gen (n : ℕ) (u : MvPolynomial (Var T n) T) (k : ℕ) : MvPolynomia
 
 variable {T} (G₀ : Set T)
 
-/-- The relations imposed at the first `n` stages. The elements of `G₀` are imposed from the start;
-stage `n` imposes `gen n u k` whenever `x_{k+1} u ∈ (x₁, …, x_k)` modulo the relations of the
-earlier stages. -/
+/-- The relations imposed at the first $`n` stages. The elements of {lean}`G₀` are imposed from the
+start; stage $`n` imposes {name}`gen` at $`n`, $`u` and $`k` whenever
+$`x_{k+1} u \in (x_1, \ldots, x_k)` modulo the relations of the earlier stages. -/
 private def gens : ℕ → Set (MvPolynomial (Name T) T)
   | 0 => C '' G₀
   | n + 1 => gens n ∪ {g | ∃ (u : MvPolynomial (Var T n) T) (k : ℕ) (hk : k < xs.length),
@@ -227,7 +233,7 @@ private theorem gen_mem_gens {n : ℕ} {u : MvPolynomial (Var T n) T} {k : ℕ} 
     gen xs T n u k ∈ gens xs G₀ (n + 1) :=
   Or.inr ⟨u, k, hk, hu, rfl⟩
 
-/-- The relations of the first `n` stages only involve the variables of these stages. -/
+/-- The relations of the first {lean}`n` stages only involve the variables of these stages. -/
 private theorem exists_rename_emb_eq_of_mem_gens :
     ∀ {n : ℕ} {g : MvPolynomial (Name T) T}, g ∈ gens xs G₀ n →
       ∃ q : MvPolynomial (Var T n) T, rename (emb T n) q = g
@@ -243,7 +249,7 @@ private theorem exists_rename_emb_eq_of_mem_gens :
 
 variable (xs G₀) in
 /-- The ideal generated by the relations imposed at all stages. The polynomial ring modulo it plays
-the role of the direct limit of the tower of simultaneous algebra modifications of `T ⧸ (G₀)`, but
+the role of the direct limit of the tower of simultaneous algebra modifications of $`T / (G_0)`, but
 it is not that limit: it also has free variables, those not constrained by any relation. -/
 private def ideal : Ideal (MvPolynomial (Name T) T) :=
   ⨆ n, Ideal.span (gens xs G₀ n)
@@ -260,8 +266,9 @@ private theorem span_gens_le_ideal (n : ℕ) : Ideal.span (gens xs G₀ n) ≤ i
   le_iSup (fun n ↦ Ideal.span (gens xs G₀ n)) n
 
 variable (xs T) in
-/-- A class `𝒢` of `R`-algebra maps out of `T` is closed under algebra modifications with respect
-to `xs` if following a member of `𝒢` by one more algebra modification gives a member of `𝒢`. -/
+/-- A class {lean}`𝒢` of {lean}`R`-algebra maps out of {lean}`T` is closed under algebra
+modifications with respect to {lean}`xs` if following a member of {lean}`𝒢` by one more algebra
+modification gives a member of {lean}`𝒢`. -/
 private def StepClosed (𝒢 : ∀ (T' : Type v) [CommRing T'] [Algebra R T'], (T →ₐ[R] T') → Prop) :
     Prop :=
   ∀ (T' : Type v) [CommRing T'] [Algebra R T'] (f : T →ₐ[R] T'), 𝒢 T' f →
@@ -269,15 +276,15 @@ private def StepClosed (𝒢 : ∀ (T' : Type v) [CommRing T'] [Algebra R T'], (
       algebraMap R T' xs[k] * u ∈ (Ideal.ofList (xs.take k)).map (algebraMap R T') →
       𝒢 _ ((IsScalarTower.toAlgHom R T' (AlgebraModification.ofList xs k u)).comp f)
 
-/-- A map `f : T → T'` of the class `𝒢` with an extension `φ` of `f` to the polynomial ring that
-kills every polynomial of `s`. -/
+/-- A map $`f : T \to T'` of the class {lean}`𝒢` with an extension $`\varphi` of $`f` to the
+polynomial ring that kills every polynomial of {lean}`s`. -/
 private def Realizes (𝒢 : ∀ (T' : Type v) [CommRing T'] [Algebra R T'], (T →ₐ[R] T') → Prop)
     (s : Set (MvPolynomial (Name T) T)) : Prop :=
   ∃ (T' : Type v) (_ : CommRing T') (_ : Algebra R T') (f : T →ₐ[R] T')
     (φ : MvPolynomial (Name T) T →ₐ[R] T'), 𝒢 T' f ∧
     (∀ t, φ (C t) = f t) ∧ ∀ q ∈ s, φ q = 0
 
-/-- Every finite subset of `G₀` is killed by some map of the class `𝒢`. -/
+/-- Every finite subset of {lean}`G₀` is killed by some map of the class {lean}`𝒢`. -/
 private def KillsFinite (𝒢 : ∀ (T' : Type v) [CommRing T'] [Algebra R T'], (T →ₐ[R] T') → Prop)
     (G₀ : Set T) : Prop :=
   ∀ s : Finset T, ↑s ⊆ G₀ → ∃ (T' : Type v) (_ : CommRing T') (_ : Algebra R T')
@@ -291,10 +298,11 @@ private theorem apply_gen (ψ : MvPolynomial (Name T) T →ₐ[R] D) (n : ℕ)
 
 variable {𝒢 : ∀ (T' : Type v) [CommRing T'] [Algebra R T'], (T →ₐ[R] T') → Prop}
 
-/-- **One algebra modification at stage `n`.** If `φ` extends a map `T → T₁` of a class `𝒢` closed
-under algebra modifications and the image of `u` satisfies `x_{k+1} φ(u) ∈ (x₁, …, x_k) T₁`, then
-the algebra modification of `T₁` for this relation carries an extension of `φ` that kills
-`gen n u k` and only changes the values of the variables `X_{(u, k, j)}`. -/
+/-- *One algebra modification at stage {lean}`n`.* If $`\varphi` extends a map $`T \to T_1` of a
+class {lean}`𝒢` closed under algebra modifications and the image of {lean}`u` satisfies
+$`x_{k+1} \varphi(u) \in (x_1, \ldots, x_k) T_1`, then the algebra modification of {lean}`T₁` for
+this relation carries an extension of $`\varphi` that kills $`\operatorname{gen}(n, u, k)` and only
+changes the values of the variables $`X_{(u, k, j)}`. -/
 private theorem exists_extend_one (h𝒢 : StepClosed xs T 𝒢) {T₁ : Type v} [CommRing T₁]
     [Algebra R T₁] {f₁ : T →ₐ[R] T₁} (hf₁ : 𝒢 T₁ f₁) (φ₁ : MvPolynomial (Name T) T →ₐ[R] T₁)
     (hφ₁ : ∀ t, φ₁ (C t) = f₁ t) {n : ℕ} (u : MvPolynomial (Var T n) T) {k : ℕ}
@@ -340,11 +348,12 @@ private theorem exists_extend_one (h𝒢 : StepClosed xs T 𝒢) {T₁ : Type v}
   refine (AlgebraModification.algebraMap_eq_sum _ a).trans ?_
   simp only [T₂, ← IsScalarTower.algebraMap_apply]
 
-/-- **Finitely many algebra modifications at stage `n`.** If `φ` extends a map `T → T₁` of a class
-`𝒢` closed under algebra modifications and every relation of the list `L` maps to a relation in
-`T₁`, then a map of `𝒢` through finitely many more algebra modifications carries an extension of
-`φ` that kills `gen n u k` for every `(u, k)` in `L` and agrees with `φ` on the variables of the
-first `n` stages. -/
+/-- *Finitely many algebra modifications at stage {lean}`n`.* If $`\varphi` extends a map
+$`T \to T_1` of a class {lean}`𝒢` closed under algebra modifications and every relation of the list
+{lean}`L` maps to a relation in {lean}`T₁`, then a map of {lean}`𝒢` through finitely many more
+algebra modifications carries an extension of $`\varphi` that kills {name}`gen` at $`n`, $`u` and
+$`k` for every $`(u, k)` in {lean}`L` and agrees with $`\varphi` on the variables of the first
+{lean}`n` stages. -/
 private theorem exists_extend (h𝒢 : StepClosed xs T 𝒢) {n : ℕ} :
     ∀ (L : List (MvPolynomial (Var T n) T × ℕ)) {T₁ : Type v} [CommRing T₁] [Algebra R T₁]
       {f₁ : T →ₐ[R] T₁} (_ : 𝒢 T₁ f₁)
@@ -384,9 +393,9 @@ private theorem exists_extend (h𝒢 : StepClosed xs T 𝒢) {n : ℕ} :
       simp only [hvar, ← AlgHom.commutes ι, ← map_mul, ← map_sum, ← map_sub]
       rw [← apply_gen, hL₂ _ hr', map_zero]
 
-/-- A finite set of relations of the first `n + 1` stages consists of relations of the first `n`
-stages and of relations `gen n u k` for finitely many pairs `(u, k)`, each valid modulo finitely
-many relations of the first `n` stages. -/
+/-- A finite set of relations of the first $`n + 1` stages consists of relations of the first
+{lean}`n` stages and of relations {name}`gen` at $`n`, $`u` and $`k` for finitely many pairs
+$`(u, k)`, each valid modulo finitely many relations of the first {lean}`n` stages. -/
 private theorem exists_finset_of_subset_gens_succ {n : ℕ} (s : Finset (MvPolynomial (Name T) T))
     (hs : ↑s ⊆ gens xs G₀ (n + 1)) :
     ∃ (s₀ : Finset (MvPolynomial (Name T) T)) (L : List (MvPolynomial (Var T n) T × ℕ)),
@@ -424,9 +433,9 @@ private theorem exists_finset_of_subset_gens_succ {n : ℕ} (s : Finset (MvPolyn
         exact ⟨by simp, fun q' hq' ↦ (hsL q' hq').imp
           (fun h ↦ Finset.mem_union_left _ h) Or.inr⟩
 
-/-- **Finitely many relations of the first `n` stages are realised by a map of `𝒢`**, provided
-`𝒢` is closed under algebra modifications and finitely many elements of `G₀` are killed by a map
-of `𝒢`. -/
+/-- *Finitely many relations of the first {lean}`n` stages are realised by a map of {lean}`𝒢`*,
+provided {lean}`𝒢` is closed under algebra modifications and finitely many elements of {lean}`G₀`
+are killed by a map of {lean}`𝒢`. -/
 private theorem realizes_of_subset_gens (h𝒢 : StepClosed xs T 𝒢)
     (h₀ : KillsFinite 𝒢 G₀) :
     ∀ (n : ℕ) (s : Finset (MvPolynomial (Name T) T)), ↑s ⊆ gens xs G₀ n → Realizes 𝒢 ↑s
@@ -453,8 +462,8 @@ private theorem realizes_of_subset_gens (h𝒢 : StepClosed xs T 𝒢)
       rw [hφ₂₁, hs₀φ _ hq₀, map_zero]
     · exact hgen r hr
 
-/-- **Finitely many elements of the ideal of all relations are killed by an extension of a map of
-`𝒢`.** -/
+/-- *Finitely many elements of the ideal of all relations are killed by an extension of a map of
+{lean}`𝒢`.* -/
 private theorem realizes_of_subset_ideal (h𝒢 : StepClosed xs T 𝒢)
     (h₀ : KillsFinite 𝒢 G₀)
     (s : Finset (MvPolynomial (Name T) T))
@@ -513,9 +522,9 @@ private theorem isWeaklyRegular_limit :
   rw [← sub_add_cancel (rename (emb T (max N₀ N₁)) u) (gen xs T (max N₀ N₁) u k)]
   exact Submodule.add_mem_sup hsum (span_gens_le_ideal _ (Ideal.subset_span hgen))
 
-/-- **Finite systems of equations in the limit are solved by a map of `𝒢`.** If elements of the
-limit satisfy finitely many polynomial equations over `T`, then these equations have a solution in
-the target of a map of `𝒢`. -/
+/-- *Finite systems of equations in the limit are solved by a map of {lean}`𝒢`.* If elements of the
+limit satisfy finitely many polynomial equations over {lean}`T`, then these equations have a
+solution in the target of a map of {lean}`𝒢`. -/
 private theorem exists_solution_limit (h𝒢 : StepClosed xs T 𝒢)
     (h₀ : KillsFinite 𝒢 G₀)
     (E : Finset (MvPolynomial (Limit xs G₀) T))
@@ -542,9 +551,9 @@ private theorem exists_solution_limit (h𝒢 : StepClosed xs T 𝒢)
   exact (eval₂_comp_left (φ : MvPolynomial (Name T) T →+* T') C s e).symm.trans
     (hφ _ (Finset.mem_image_of_mem _ he))
 
-/-- If every finite system of polynomial equations over `T` that is satisfied in `B` has a
-solution in the target of a map of `𝒢`, and `I T' ≠ T'` for every map `T → T'` of `𝒢`, then
-`I B ≠ B`. -/
+/-- If every finite system of polynomial equations over {lean}`T` that is satisfied in {lean}`B` has
+a solution in the target of a map of {lean}`𝒢`, and $`I T' \ne T'` for every map $`T \to T'` of
+{lean}`𝒢`, then $`I B \ne B`. -/
 private theorem map_ne_top_of_solutions {B : Type*} [CommRing B] [Algebra R B] {α : T →ₐ[R] B}
     {I : Ideal R}
     (hB : ∀ E : Finset (MvPolynomial B T), (∀ e ∈ E, eval₂ (α : T →+* B) id e = 0) →
@@ -583,21 +592,22 @@ end Construction
 
 section DoubleSequence
 
-/-! For a double sequence over an `R`-algebra `S`, the second construction is run over
-`S ⊗[R] P`, where `P` is the polynomial ring of the first construction, starting from the relations
-of the first construction. Finitely many of them are killed by a sequence of algebra modifications
-`T → T'`, so a finite computation in the second construction descends to `S ⊗[R] T'`. -/
+/-! For a double sequence over an $`R`-algebra $`S`, the second construction is run over
+$`S \otimes_{R} P`, where $`P` is the polynomial ring of the first construction, starting from the
+relations of the first construction. Finitely many of them are killed by a sequence of algebra
+modifications $`T \to T'`, so a finite computation in the second construction descends to
+$`S \otimes_{R} T'`. -/
 
 variable {R : Type u} [CommRing R] {S : Type w} [CommRing S] [Algebra R S] (xs : List R)
   (ys : List S) (T : Type v) [CommRing T] [Algebra R T]
 
-/-- The relations of the first construction, as elements of `S ⊗[R] P`. -/
+/-- The relations of the first construction, as elements of $`S \otimes_{R} P`. -/
 private def rels₂ : Set (S ⊗[R] MvPolynomial (Name T) T) :=
   Algebra.TensorProduct.includeRight '' (ideal xs (∅ : Set T) : Set (MvPolynomial (Name T) T))
 
-/-- The maps out of `S ⊗[R] P` whose target is the target of a double sequence of algebra
-modifications: a sequence `T → T'` with respect to `xs` followed by a sequence `S ⊗[R] T' → V` with
-respect to `ys`. -/
+/-- The maps out of $`S \otimes_{R} P` whose target is the target of a double sequence of algebra
+modifications: a sequence $`T \to T'` with respect to {lean}`xs` followed by a sequence
+$`S \otimes_{R} T' \to V` with respect to {lean}`ys`. -/
 private def Good₂ (V : Type (max w v)) [CommRing V] [Algebra S V]
     (_ : S ⊗[R] MvPolynomial (Name T) T →ₐ[S] V) : Prop :=
   ∃ (T' : Type v) (_ : CommRing T') (_ : Algebra R T') (f : T →ₐ[R] T')
@@ -608,8 +618,8 @@ private theorem stepClosed_good₂ : StepClosed ys _ (Good₂ (S := S) xs ys T) 
     ⟨T', inferInstance, inferInstance, f, (IsScalarTower.toAlgHom S _ _).comp g, hf,
       hg.step k hk u hu⟩
 
-/-- Finitely many relations of the first construction are killed in `S ⊗[R] T'` for a sequence
-of algebra modifications `T → T'`. -/
+/-- Finitely many relations of the first construction are killed in $`S \otimes_{R} T'` for a
+sequence of algebra modifications $`T \to T'`. -/
 private theorem killsFinite_good₂ : KillsFinite (Good₂ (S := S) xs ys T) (rels₂ xs T) := by
   classical
   intro s hs
@@ -633,8 +643,8 @@ private theorem const₂_eq_zero {a : S ⊗[R] MvPolynomial (Name T) T} (ha : a 
     IsScalarTower.coe_toAlgHom', MvPolynomial.algebraMap_eq]
   exact span_gens_le_ideal 0 (Ideal.subset_span (by rw [gens_zero]; exact ⟨a, ha, rfl⟩))
 
-/-- The map from `S ⊗[R] B`, for the result `B` of the first construction, to the result of the
-second construction. -/
+/-- The map from $`S \otimes_{R} B`, for the result $`B` of the first construction, to the result of
+the second construction. -/
 private def toLimit₂ :
     S ⊗[R] Limit xs (∅ : Set T) →ₐ[S] Limit ys (rels₂ (S := S) xs T) :=
   Algebra.TensorProduct.lift (Algebra.ofId S _)
@@ -647,12 +657,12 @@ end DoubleSequence
 end ModificationCriterion
 
 open ModificationCriterion in
-/-- **An algebra approximated by algebra modifications.** Every `R`-algebra `T` maps to an
-`R`-algebra `B`, in the universe of `T`, on which `xs` is weakly regular and which is approximated
-by finite sequences of algebra modifications of `T`: a finite system of polynomial equations over
-`T` that is satisfied by elements of `B` has a solution in `T'` for some sequence of algebra
-modifications `T → T'` with respect to `xs`. In particular, if `1 ∈ I B` then `1 ∈ I T'` for
-some sequence of algebra modifications `T → T'`. -/
+/-- *An algebra approximated by algebra modifications.* Every {lean}`R`-algebra {lean}`T` maps to an
+{lean}`R`-algebra $`B`, in the universe of {lean}`T`, on which {lean}`xs` is weakly regular and
+which is approximated by finite sequences of algebra modifications of {lean}`T`: a finite system of
+polynomial equations over {lean}`T` that is satisfied by elements of $`B` has a solution in $`T'`
+for some sequence of algebra modifications $`T \to T'` with respect to {lean}`xs`. In particular, if
+$`1 \in I B` then $`1 \in I T'` for some sequence of algebra modifications $`T \to T'`. -/
 theorem exists_algHom_isWeaklyRegular_and_exists_isModificationSequence {R : Type u} [CommRing R]
     (xs : List R) (T : Type v) [CommRing T] [Algebra R T] :
     ∃ (B : Type v) (_ : CommRing B) (_ : Algebra R B) (α : T →ₐ[R] B),
@@ -664,10 +674,11 @@ theorem exists_algHom_isWeaklyRegular_and_exists_isModificationSequence {R : Typ
     exists_solution_limit (stepClosed_isModificationSequence xs T) (killsFinite_empty xs T)⟩
 
 open ModificationCriterion in
-/-- **Hochster's modification criterion.** Let `xs` be a list of elements of `R` and `I` an ideal
-of `R`. An `R`-algebra `T` maps to an `R`-algebra `B` on which `xs` is weakly regular and
-`I B ≠ B` if and only if `I T' ≠ T'` for every sequence of algebra modifications `T → T'` of `T`
-with respect to `xs`. The algebra `B` can be taken in the universe of `T`. -/
+/-- *Hochster's modification criterion.* Let {lean}`xs` be a list of elements of {lean}`R` and
+{lean}`I` an ideal of {lean}`R`. An {lean}`R`-algebra {lean}`T` maps to an {lean}`R`-algebra $`B` on
+which {lean}`xs` is weakly regular and $`I B \ne B` if and only if $`I T' \ne T'` for every sequence
+of algebra modifications $`T \to T'` of {lean}`T` with respect to {lean}`xs`. The algebra $`B` can
+be taken in the universe of {lean}`T`. -/
 theorem exists_algHom_isWeaklyRegular_iff {R : Type u} [CommRing R] {xs : List R} {T : Type v}
     [CommRing T] [Algebra R T] {I : Ideal R} :
     (∃ (B : Type v) (_ : CommRing B) (_ : Algebra R B) (_ : T →ₐ[R] B),
@@ -680,13 +691,14 @@ theorem exists_algHom_isWeaklyRegular_iff {R : Type u} [CommRing R] {xs : List R
   exact ⟨B, inferInstance, inferInstance, α, hB, map_ne_top_of_solutions hsol h⟩
 
 open ModificationCriterion in
-/-- **Hochster's modification criterion for double sequences.** Let `S` be an `R`-algebra, `xs` a
-list of elements of `R`, `ys` one of `S` and `J` an ideal of `S`. An `R`-algebra `T` maps to an
-`R`-algebra `B` on which `xs` is weakly regular, together with an `S`-algebra map
-`S ⊗[R] B → C` to an `S`-algebra `C` on which `ys` is weakly regular and `J C ≠ C`, if and only if
-`J U ≠ U` for every double sequence of algebra modifications: a sequence `T → T'` with respect to
-`xs` followed by a sequence `S ⊗[R] T' → U` with respect to `ys`. The algebras `B` and `C` can be
-taken in the universes of `T` and of `S ⊗[R] T`. -/
+/-- *Hochster's modification criterion for double sequences.* Let {lean}`S` be an {lean}`R`-algebra,
+{lean}`xs` a list of elements of {lean}`R`, {lean}`ys` one of {lean}`S` and {lean}`J` an ideal of
+{lean}`S`. An {lean}`R`-algebra {lean}`T` maps to an {lean}`R`-algebra $`B` on which {lean}`xs` is
+weakly regular, together with an {lean}`S`-algebra map $`S \otimes_{R} B \to C` to an
+{lean}`S`-algebra {name}`C` on which {lean}`ys` is weakly regular and $`J C \ne C`, if and only if
+$`J U \ne U` for every double sequence of algebra modifications: a sequence $`T \to T'` with respect
+to {lean}`xs` followed by a sequence $`S \otimes_{R} T' \to U` with respect to {lean}`ys`. The
+algebras $`B` and {name}`C` can be taken in the universes of {lean}`T` and of $`S \otimes_{R} T`. -/
 theorem exists_algHom_isWeaklyRegular_tensorProduct_iff {R : Type u} [CommRing R] {S : Type w}
     [CommRing S] [Algebra R S] {xs : List R} {ys : List S} {T : Type v} [CommRing T]
     [Algebra R T] {J : Ideal S} :
@@ -714,10 +726,11 @@ open IsLocalRing
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {xs : List R}
 
-/-- **Hochster's criterion for big Cohen–Macaulay algebras.** Let `xs` be a system of parameters
-of a Noetherian local ring `(R, 𝔪)`. An `R`-algebra `T` maps to an `R`-algebra on which `xs` is a
-regular sequence if and only if no sequence of algebra modifications `T → T'` of `T` with respect
-to `xs` is bad, that is, `𝔪 T' ≠ T'` for each of them. -/
+/-- *Hochster's criterion for big Cohen–Macaulay algebras.* Let {lean}`xs` be a system of parameters
+of a Noetherian local ring $`(R, \mathfrak{m})`. An {lean}`R`-algebra {lean}`T` maps to an
+{lean}`R`-algebra on which {lean}`xs` is a regular sequence if and only if no sequence of algebra
+modifications $`T \to T'` of {lean}`T` with respect to {lean}`xs` is bad, that is,
+$`\mathfrak{m} T' \ne T'` for each of them. -/
 theorem exists_algHom_isRegular_iff (hxs : IsSystemOfParameters R xs) {T : Type v} [CommRing T]
     [Algebra R T] :
     (∃ (B : Type v) (_ : CommRing B) (_ : Algebra R B) (_ : T →ₐ[R] B),
@@ -727,9 +740,10 @@ theorem exists_algHom_isRegular_iff (hxs : IsSystemOfParameters R xs) {T : Type 
   simp only [hxs.isRegular_iff_map_ne_top]
   exact exists_algHom_isWeaklyRegular_iff
 
-/-- **Existence of big Cohen–Macaulay algebras from Hochster's criterion.** If `xs` is a system of
-parameters of a Noetherian local ring `(R, 𝔪)` and no sequence of algebra modifications `R → T'`
-of `R` with respect to `xs` is bad, then `R` has a big Cohen–Macaulay algebra. -/
+/-- *Existence of big Cohen–Macaulay algebras from Hochster's criterion.* If {lean}`xs` is a system
+of parameters of a Noetherian local ring $`(R, \mathfrak{m})` and no sequence of algebra
+modifications $`R \to T'` of {lean}`R` with respect to {lean}`xs` is bad, then {lean}`R` has a big
+Cohen–Macaulay algebra. -/
 theorem exists_isBigCohenMacaulay (hxs : IsSystemOfParameters R xs)
     (h : ∀ (T' : Type u) [CommRing T'] [Algebra R T'] (f : R →ₐ[R] T'),
       IsModificationSequence xs f → (maximalIdeal R).map (algebraMap R T') ≠ ⊤) :
@@ -737,14 +751,15 @@ theorem exists_isBigCohenMacaulay (hxs : IsSystemOfParameters R xs)
   obtain ⟨B, _, _, -, hB⟩ := (hxs.exists_algHom_isRegular_iff (T := R)).2 h
   exact ⟨B, inferInstance, inferInstance, .of_isRegular hxs hB⟩
 
-/-- **Hochster's weakly functorial criterion for big Cohen–Macaulay algebras.** Let `R → S` be a
-local homomorphism of Noetherian local rings `(R, 𝔪)` and `(S, 𝔫)`, with systems of parameters
-`xs` of `R` and `ys` of `S`. An `R`-algebra `T` maps to an `R`-algebra `B` on which `xs` is a
-regular sequence, together with an `S`-algebra map `S ⊗[R] B → C` to an `S`-algebra `C` on which
-`ys` is a regular sequence, if and only if no double sequence of algebra modifications is bad:
-`𝔫 U ≠ U` for every sequence `T → T'` with respect to `xs` followed by a sequence
-`S ⊗[R] T' → U` with respect to `ys`. The map `S ⊗[R] B → C` is the same as a commutative square
-of ring maps `R → B → C`, `R → S → C`. -/
+/-- *Hochster's weakly functorial criterion for big Cohen–Macaulay algebras.* Let $`R \to S` be a
+local homomorphism of Noetherian local rings $`(R, \mathfrak{m})` and $`(S, \mathfrak{n})`, with
+systems of parameters {lean}`xs` of {lean}`R` and {lean}`ys` of {lean}`S`. An {lean}`R`-algebra
+{lean}`T` maps to an {lean}`R`-algebra $`B` on which {lean}`xs` is a regular sequence, together with
+an {lean}`S`-algebra map $`S \otimes_{R} B \to C` to an {lean}`S`-algebra {name}`C` on which
+{lean}`ys` is a regular sequence, if and only if no double sequence of algebra modifications is bad:
+$`\mathfrak{n} U \ne U` for every sequence $`T \to T'` with respect to {lean}`xs` followed by a
+sequence $`S \otimes_{R} T' \to U` with respect to {lean}`ys`. The map $`S \otimes_{R} B \to C` is
+the same as a commutative square of ring maps $`R \to B \to C`, $`R \to S \to C`. -/
 theorem exists_algHom_isRegular_tensorProduct_iff (hxs : IsSystemOfParameters R xs) {S : Type w}
     [CommRing S] [IsLocalRing S] [IsNoetherianRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] {ys : List S} (hys : IsSystemOfParameters S ys) {T : Type v}

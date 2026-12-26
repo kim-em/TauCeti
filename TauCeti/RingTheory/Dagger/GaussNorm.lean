@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.Dagger.WashnitzerAlgebra
 public import TauCeti.RingTheory.Huber.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss norm on overconvergent series
@@ -16,14 +19,15 @@ into the Tate algebra. This makes it an ultrametric normed commutative ring, wit
 multiplicative norm when the coefficient norm is multiplicative. Over a normed field it is
 a normed algebra. This is the norm used to form residue norms of dagger algebras.
 
-The inclusion `toTate` is an isometry. Coefficient bounds characterize the norm, constants
-retain their norm, the variables have norm one, and renaming the variables preserves the norm.
-Polynomials are dense for this norm. Over a nontrivially normed ultrametric field, the
-power-bounded elements for the Gauss norm topology are the series of Gauss norm at most one.
+The inclusion {forward_lean (ns := TauCeti.Dagger.washnitzerAlgebra)}`toTate` is an isometry.
+Coefficient bounds characterize the norm, constants retain their norm, the variables have norm one,
+and renaming the variables preserves the norm. Polynomials are dense for this norm. Over a
+nontrivially normed ultrametric field, the power-bounded elements for the Gauss norm topology are
+the series of Gauss norm at most one.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.2.
 -/
 
@@ -139,8 +143,9 @@ section NontriviallyNormedField
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-/-- **The power-bounded overconvergent series are the Gauss unit ball**: `f ∈ K⟨X⟩†` is
-power-bounded for the Gauss norm topology iff `‖f‖ ≤ 1`. -/
+/-- *The power-bounded overconvergent series are the Gauss unit ball*:
+$`f \in K\langle X\rangle^\dagger` is power-bounded for the Gauss norm topology iff $`\|f\| \le 1`.
+-/
 theorem isPowerBounded_iff_norm_le_one {f : washnitzerAlgebra σ K} :
     Huber.IsPowerBounded f ↔ ‖f‖ ≤ 1 := by
   obtain ⟨ϖ, hϖ⟩ :=

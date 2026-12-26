@@ -14,48 +14,57 @@ import TauCeti.RingTheory.Dagger.Preparation
 import TauCeti.RingTheory.KrullDimension.Basic
 public import TauCeti.RingTheory.KrullDimension.Integral
 import TauCeti.RingTheory.KrullDimension.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of overconvergent algebras
 
-The Monsky–Washnitzer algebra `K⟨X₁, …, Xₙ⟩†` over a complete ultrametric normed field has
-Krull dimension `n`. Consequently the number of variables in a finite injective Noether
-normalisation of a nonzero dagger algebra is its Krull dimension. In particular nonzero
-dagger algebras have finite Krull dimension. Presentation dimension is only an upper bound:
+The Monsky–Washnitzer algebra $`K\langle X_1, \ldots, X_n\rangle^\dagger` over a complete
+ultrametric normed field has Krull dimension $`n`. Consequently the number of variables in a finite
+injective Noether normalisation of a nonzero dagger algebra is its Krull dimension. In particular
+nonzero dagger algebras have finite Krull dimension. Presentation dimension is only an upper bound:
 it counts variables in a surjective presentation, rather than in a normalisation.
 
 For the dimension calculation, setting one variable to zero gives the lower bound. A change
 of variables and Weierstrass division make every quotient by a nonzero principal ideal finite
 over an overconvergent algebra in one fewer variable, giving the upper bound.
 
-Every maximal ideal of `K⟨X₁, …, Xₙ⟩†` moreover has height `n`, so the algebra is
-equidimensional. Writing `K⟨X, Y⟩†` for the algebra in one more variable `Y`, a nonzero maximal
-ideal `M` of `K⟨X, Y⟩†` contains, after a change of variables, the evaluation at `Y` of a
-Weierstrass polynomial `ω ∈ K⟨X⟩†[Y]`. Then `K⟨X, Y⟩† ⧸ (ω) ≅ K⟨X⟩†[Y] ⧸ (ω)` is finite free over
-`K⟨X⟩†`, so going down bounds the height of the image of `M` below by that of a maximal ideal of
-`K⟨X⟩†`, and quotienting by the non-zero-divisor `ω` lowers heights by one.
+Every maximal ideal of $`K\langle X_1, \ldots, X_n\rangle^\dagger` moreover has height $`n`, so the
+algebra is equidimensional. Writing $`K\langle X, Y\rangle^\dagger` for the algebra in one more
+variable $`Y`, a nonzero maximal ideal $`M` of $`K\langle X, Y\rangle^\dagger` contains, after a
+change of variables, the evaluation at $`Y` of a Weierstrass polynomial
+$`\omega \in K\langle X\rangle^\dagger[Y]`. Then
+$`K\langle X, Y\rangle^\dagger / (\omega) \cong K\langle X\rangle^\dagger[Y] / (\omega)` is finite
+free over $`K\langle X\rangle^\dagger`, so going down bounds the height of the image of $`M` below
+by that of a maximal ideal of $`K\langle X\rangle^\dagger`, and quotienting by the non-zero-divisor
+$`\omega` lowers heights by one.
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.ringKrullDim_eq_natCard`: `K⟨X⟩†` in the variables `σ` has
-  Krull dimension `Nat.card σ`.
-* `Ideal.height_eq_natCard_of_isMaximal_washnitzerAlgebra`: every maximal ideal of `K⟨X⟩†` in the
-  variables `σ` has height `Nat.card σ`.
-* `Ideal.ringKrullDim_localization_atPrime_of_isMaximal_washnitzerAlgebra`: the localization of
-  `K⟨X⟩†` at a maximal ideal has Krull dimension `Nat.card σ`.
-* `TauCeti.Dagger.IsDaggerAlgebra.exists_ringKrullDim_eq_finite_injective`: a nonzero dagger
-  algebra is finite over an overconvergent algebra in `dim A` variables.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.ringKrullDim_eq_natCard`: $`K\langle X\rangle^\dagger`
+  in the variables $`\sigma` has Krull dimension {forward_lean}`Nat.card σ`.
+* {forward}`Ideal.height_eq_natCard_of_isMaximal_washnitzerAlgebra`: every maximal ideal of
+  $`K\langle X\rangle^\dagger` in the variables $`\sigma` has height {forward_lean}`Nat.card σ`.
+* {forward}`Ideal.ringKrullDim_localization_atPrime_of_isMaximal_washnitzerAlgebra`: the
+  localization of $`K\langle X\rangle^\dagger` at a maximal ideal has Krull dimension
+  {forward_lean}`Nat.card σ`.
+* {forward}`TauCeti.Dagger.IsDaggerAlgebra.exists_ringKrullDim_eq_finite_injective`: a nonzero
+  dagger algebra is finite over an overconvergent algebra in $`\dim A` variables.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.4(2) and Proposition 1.5.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §6.1.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §6.1.2.
 
-The dimension and height inductions follow `TauCeti.MvPowerSeries.ringKrullDim_isRestricted_subring`
-and `Ideal.height_eq_natCard_of_isMaximal_isRestricted_subring` in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.KrullDimension`, using overconvergent Weierstrass
-preparation and division in place of division in a complete Tate algebra.
+The dimension and height inductions follow
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.KrullDimension")}`TauCeti.MvPowerSeries.ringKrullDim_isRestricted_subring`
+and
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.KrullDimension")}`Ideal.height_eq_natCard_of_isMaximal_isRestricted_subring`
+in {module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.KrullDimension`, using
+overconvergent Weierstrass preparation and division in place of division in a complete Tate algebra.
 -/
 
 public section
@@ -94,7 +103,7 @@ private theorem ringKrullDim_quotient_span_le_option {σ : Type*} [Finite σ]
     (by simp [J, Ideal.map_span]))]
   exact ringKrullDim_le_of_isIntegral (R := W σ)
 
-/-- **Krull dimension of the Monsky–Washnitzer algebra.** The overconvergent algebra over a
+/-- *Krull dimension of the Monsky–Washnitzer algebra.* The overconvergent algebra over a
 complete ultrametric normed field has dimension equal to its number of variables. -/
 @[simp]
 theorem ringKrullDim_eq_natCard {σ : Type*} [Finite σ] :
@@ -130,8 +139,9 @@ theorem ringKrullDim_eq_natCard_of_isIntegral {σ : Type*} [Finite σ]
   rw [ringKrullDim_eq_of_isIntegral_of_faithfulSMul (R := W σ), ringKrullDim_eq_natCard]
 
 open scoped nonZeroDivisors in
-/-- The inductive step for heights: if every maximal ideal of `K⟨X⟩†` has height at least the
-number `n` of variables, then every maximal ideal of `K⟨X, Y⟩†` has height at least `n + 1`. -/
+/-- The inductive step for heights: if every maximal ideal of $`K\langle X\rangle^\dagger` has
+height at least the number $`n` of variables, then every maximal ideal of
+$`K\langle X, Y\rangle^\dagger` has height at least $`n + 1`. -/
 private theorem natCard_add_one_le_height_option {σ : Type*} [Finite σ]
     (IH : ∀ (p : Ideal (W σ)) [p.IsMaximal], Nat.card σ ≤ p.height)
     (M : Ideal (W (Option σ))) [M.IsMaximal] : Nat.card (Option σ) ≤ M.height := by
@@ -168,8 +178,8 @@ namespace IsDaggerAlgebra
 
 variable {A : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
-/-- **Noether normalisation in the dimension of the algebra.** A nonzero dagger algebra is
-finite over an injectively embedded overconvergent algebra in `dim A` variables. -/
+/-- *Noether normalisation in the dimension of the algebra.* A nonzero dagger algebra is
+finite over an injectively embedded overconvergent algebra in $`\dim A` variables. -/
 theorem exists_ringKrullDim_eq_finite_injective [Nontrivial A] :
     ∃ n : ℕ, ringKrullDim A = n ∧ ∃ g : W (Fin n) →ₐ[K] A,
       Function.Injective g ∧ g.Finite := by
@@ -186,7 +196,7 @@ theorem exists_ringKrullDim_eq_finite_injective [Nontrivial A] :
 
 include K in
 /-- A nonzero dagger algebra has finite Krull dimension. The zero algebra instead has
-dimension `⊥`. -/
+dimension {lean}`(⊥ : WithBot ℕ∞)`. -/
 theorem finiteRingKrullDim [Nontrivial A] : FiniteRingKrullDim A := by
   obtain ⟨n, hn, -⟩ := exists_ringKrullDim_eq_finite_injective (K := K) (A := A)
   exact .of_ringKrullDim_eq_natCast hn
@@ -207,8 +217,9 @@ open TauCeti.Dagger
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- **Heights of maximal ideals of Monsky–Washnitzer algebras.** Over a complete ultrametric
-normed field, every maximal ideal of `K⟨X₁, …, Xₙ⟩†` has height `n`, its Krull dimension. -/
+/-- *Heights of maximal ideals of Monsky–Washnitzer algebras.* Over a complete ultrametric normed
+field, every maximal ideal of $`K\langle X_1, \ldots, X_n\rangle^\dagger` has height $`n`, its Krull
+dimension. -/
 @[simp]
 theorem height_eq_natCard_of_isMaximal_washnitzerAlgebra {σ : Type*} [Finite σ]
     (M : Ideal (washnitzerAlgebra σ K)) [M.IsMaximal] : M.height = Nat.card σ := by
@@ -227,8 +238,8 @@ theorem height_eq_natCard_of_isMaximal_washnitzerAlgebra {σ : Type*} [Finite σ
   | h_empty => simp
   | h_option IH => exact washnitzerAlgebra.natCard_add_one_le_height_option IH
 
-/-- **Monsky–Washnitzer algebras are equidimensional.** The localization of `K⟨X₁, …, Xₙ⟩†` at
-any maximal ideal has Krull dimension `n`. -/
+/-- *Monsky–Washnitzer algebras are equidimensional.* The localization of
+$`K\langle X_1, \ldots, X_n\rangle^\dagger` at any maximal ideal has Krull dimension $`n`. -/
 @[simp]
 theorem ringKrullDim_localization_atPrime_of_isMaximal_washnitzerAlgebra {σ : Type*} [Finite σ]
     (M : Ideal (washnitzerAlgebra σ K)) [M.IsMaximal] :

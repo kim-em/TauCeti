@@ -6,54 +6,66 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rings of `S`-integers as localizations
+# Rings of $`S`-integers as localizations
 
-Let `R` be a Dedekind domain with fraction field `K` and `S` an arbitrary set of height-one primes
-of `R`. This file decides exactly when the ring of `S`-integers `S.integer K` is a localization of
-`R`, and at which submonoids.
+Let $`R` be a Dedekind domain with fraction field $`K` and $`S` an arbitrary set of height-one
+primes of $`R`. This file decides exactly when the ring of $`S`-integers {name}`Set.integer` of $`S`
+and $`K` is a localization of $`R`, and at which submonoids.
 
-The candidate denominators form Mathlib's `Localization.submonoid S`, the nonzero elements of `R`
-lying in no prime outside `S`. `Localization.mem_submonoid_iff_isUnit` identifies it with the
-elements of `R` that become units in `S.integer K`, so it is the inverse image of the units of
-the existing subalgebra (`Localization.submonoid_eq_comap_isUnitSubmonoid`); its basic laws are
-`Localization.zero_notMem_submonoid`, `Localization.submonoid_mono`,
-`Localization.submonoid_empty` and `Localization.submonoid_univ`.
+The candidate denominators form Mathlib's {name}`Localization.submonoid` of $`S`, the nonzero
+elements of $`R` lying in no prime outside $`S`. {forward}`Localization.mem_submonoid_iff_isUnit`
+identifies it with the elements of $`R` that become units in {name}`Set.integer` of $`S` and $`K`,
+so it is the inverse image of the units of the existing subalgebra
+({forward}`Localization.submonoid_eq_comap_isUnitSubmonoid`); its basic laws are
+{forward}`Localization.zero_notMem_submonoid`, {forward}`Localization.submonoid_mono`,
+{forward}`Localization.submonoid_empty` and {forward}`Localization.submonoid_univ`.
 
-The main result is the localization criterion `IsDedekindDomain.integer_isLocalization_iff`: for
-a submonoid `M` of `R`,
-`IsLocalization M (S.integer K) ↔ M ≤ Localization.submonoid S ∧ ∀ v ∈ S, ∃ m ∈ M, m ∈ v`.
-It needs no hypothesis on the class group, and it identifies any two valid denominator
-presentations over `R` through Mathlib's `IsLocalization.algEquiv`. The criterion does not
-always have a solution: for `S = {v}` with the class of `v` of infinite order, no nonzero element
-of `R` has `v` as its only prime factor, so the `{v}`-integers are no localization of `R` at all
-(see the module docstring of `TauCeti/RingTheory/DedekindDomain/SInteger/Basic.lean`).
-Conversely, every localization of `R` at a submonoid `M` without zero is a ring of `S`-integers,
-for `S` the set of primes meeting `M`
-(`IsDedekindDomain.integer_setOf_exists_mem_isLocalization`).
+The main result is the localization criterion
+{forward}`IsDedekindDomain.integer_isLocalization_iff`: for a submonoid $`M` of $`R`,
+{name}`IsLocalization` holds for $`M` and {name}`Set.integer` of $`S` and $`K` if and only if
+$`M` lies in {name}`Localization.submonoid` of $`S` and every $`v \in S` contains some
+$`m \in M`. It needs
+no hypothesis on the class group, and it identifies any two valid denominator presentations over
+$`R` through Mathlib's {name}`IsLocalization.algEquiv`. The criterion does not always have a
+solution: for $`S = \{v\}` with the class of $`v` of infinite order, no nonzero element of $`R` has
+$`v` as its only prime factor, so the $`\{v\}`-integers are no localization of $`R` at all (see the
+module docstring of {module}`TauCeti.RingTheory.DedekindDomain.SInteger.Basic`). Conversely, every
+localization of $`R` at a submonoid $`M` without zero is a ring of $`S`-integers, for $`S` the set
+of primes meeting $`M` ({forward}`IsDedekindDomain.integer_setOf_exists_mem_isLocalization`).
 
-When the class group is torsion, Mathlib's instance `IsDedekindDomain.isLocalizationSInteger`
-shows that the full candidate monoid works for every `S`. The criterion then shows that each
-prime of `S` contains a candidate denominator (`exists_mem_submonoid_mem_asIdeal`), and for
-finite `S` the product of such denominators is a single element `s` with `S.integer K = R[1/s]`
-(`exists_integer_isLocalization_away`). Without the torsion hypothesis, finite `S` admits such
-a single denominator exactly when each of its primes contains a candidate denominator
-(`exists_integer_isLocalization_away_iff`). No prime of `S` need be principal: in `ℤ[√-5]` the
-prime `p = (2, 1 + √-5)` is not principal, but `p ^ 2 = (2)` and inverting `2` gives the
-`{p}`-integers.
+When the class group is torsion, Mathlib's instance {name}`IsDedekindDomain.isLocalizationSInteger`
+shows that the full candidate monoid works for every $`S`. The criterion then shows that each prime
+of $`S` contains a candidate denominator
+({forward (full := IsDedekindDomain.exists_mem_submonoid_mem_asIdeal)}`exists_mem_submonoid_mem_asIdeal`),
+and for finite $`S` the product of such denominators is a single element $`s` with
+$`\operatorname{integer}(S, K) = R[1/s]`
+({forward (full := IsDedekindDomain.exists_integer_isLocalization_away)}`exists_integer_isLocalization_away`).
+Without the torsion hypothesis, finite $`S` admits such a single denominator exactly when each of
+its primes contains a candidate denominator
+({forward (full := IsDedekindDomain.exists_integer_isLocalization_away_iff)}`exists_integer_isLocalization_away_iff`).
+No prime of $`S` need be principal: in $`\mathbb{Z}[\sqrt{-}5]` the prime $`p = (2, 1 + \sqrt{-}5)`
+is not principal, but $`p^2 = (2)` and inverting $`2` gives the $`\{p\}`-integers.
 
-Inverting a single nonzero element `r` always gives the `S`-integers for the set `S` of primes
-containing `r` (`integer_isLocalization_away_setOf_mem`). Elementwise, some `r ^ n * x` lies in
-`R` exactly when `x` is an `S`-integer, that is, integral at every prime not containing `r`
-(`exists_pow_mul_mem_range_iff_mem_integer`). When `R` is the integral closure of `A` in `K`,
-the same holds with `r ^ n * x` integral over `A` (`exists_isIntegral_pow_mul_iff_mem_integer`);
-this describes the elements of a number field that are integral away from a rational prime `l`,
-as `ℤ[1/l]`-multiples of algebraic integers.
+Inverting a single nonzero element $`r` always gives the $`S`-integers for the set $`S` of primes
+containing $`r`
+({forward (full := IsDedekindDomain.integer_isLocalization_away_setOf_mem)}`integer_isLocalization_away_setOf_mem`).
+Elementwise, some $`r^n \cdot x` lies in $`R` exactly when $`x` is an $`S`-integer, that is,
+integral at every prime not containing $`r`
+({forward (full := IsDedekindDomain.exists_pow_mul_mem_range_iff_mem_integer)}`exists_pow_mul_mem_range_iff_mem_integer`).
+When $`R` is the integral closure of $`A` in $`K`, the same holds with $`r^n \cdot x` integral over
+$`A`
+({forward (full := IsDedekindDomain.exists_isIntegral_pow_mul_iff_mem_integer)}`exists_isIntegral_pow_mul_iff_mem_integer`);
+this describes the elements of a number field that are integral away from a rational prime $`l`, as
+$`\mathbb{Z}[1/l]`-multiples of algebraic integers.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter I, Section 3,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter I, Section 3,
   pp. 21–22, and Exercise I.3.8, p. 29.
 -/
 
@@ -80,7 +92,7 @@ lemma submonoid_mono {S S' : Set (HeightOneSpectrum R)} (h : S ⊆ S') :
     Localization.submonoid S ≤ Localization.submonoid S' :=
   inf_le_inf_right _ (Ideal.sInfPrimeCompl_anti (Set.image_mono (Set.compl_subset_compl.2 h)) _)
 
-/-- With no prime allowed in the support, the candidate denominators are the units of `R`. -/
+/-- With no prime allowed in the support, the candidate denominators are the units of {lean}`R`. -/
 @[simp]
 lemma submonoid_empty :
     Localization.submonoid (∅ : Set (HeightOneSpectrum R)) = IsUnit.submonoid R := by
@@ -96,7 +108,7 @@ lemma submonoid_empty :
   exact h ⟨P, hP.isPrime, fun hP0 ↦ hr0 (by simpa [hP0] using hrP)⟩ hrP
 
 /-- With every prime allowed in the support, the candidate denominators are all nonzero
-elements of `R`. -/
+elements of {lean}`R`. -/
 @[simp]
 lemma submonoid_univ :
     Localization.submonoid (Set.univ : Set (HeightOneSpectrum R)) = R⁰ := by
@@ -109,8 +121,8 @@ variable [IsDedekindDomain R]
 
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (S : Set (HeightOneSpectrum R))
 
-/-- An element of `R` is a candidate denominator for the `S`-integers exactly when it becomes a
-unit in `S.integer K`. -/
+/-- An element of {lean}`R` is a candidate denominator for the {lean}`S`-integers exactly when it
+becomes a unit in {lean}`S.integer K`. -/
 theorem mem_submonoid_iff_isUnit {r : R} :
     r ∈ Localization.submonoid S ↔ IsUnit (algebraMap R (S.integer K) r) := by
   rw [Localization.mem_submonoid_iff]
@@ -129,8 +141,8 @@ theorem mem_submonoid_iff_isUnit {r : R} :
         (by rw [← map_mul, hb', map_one])
     exact (v.valuation_eq_one_iff_notMem (K := K)).1 h1 hrv
 
-/-- The candidate denominator monoid is the inverse image in `R` of the units of the ring of
-`S`-integers. -/
+/-- The candidate denominator monoid is the inverse image in {lean}`R` of the units of the ring of
+{lean}`S`-integers. -/
 theorem submonoid_eq_comap_isUnitSubmonoid :
     Localization.submonoid S =
       (IsUnit.submonoid (S.integer K)).comap (algebraMap R (S.integer K)) := by
@@ -145,10 +157,10 @@ variable [IsDedekindDomain R]
 
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (S : Set (HeightOneSpectrum R))
 
-/-- **Localization criterion for `S`-integers.** For an arbitrary set `S` of height-one primes,
-the ring of `S`-integers is the localization of `R` at a submonoid `M` exactly when every element
-of `M` is a candidate denominator (it lies in no prime outside `S`) and every prime of `S`
-contains an element of `M`. -/
+/-- *Localization criterion for {lean}`S`-integers.* For an arbitrary set {lean}`S` of height-one
+primes, the ring of {lean}`S`-integers is the localization of {lean}`R` at a submonoid {lean}`M`
+exactly when every element of {lean}`M` is a candidate denominator (it lies in no prime outside
+{lean}`S`) and every prime of {lean}`S` contains an element of {lean}`M`. -/
 theorem integer_isLocalization_iff (M : Submonoid R) :
     IsLocalization M (S.integer K) ↔
       M ≤ Localization.submonoid S ∧ ∀ v ∈ S, ∃ m ∈ M, m ∈ v.asIdeal := by
@@ -180,28 +192,30 @@ theorem integer_isLocalization_iff (M : Submonoid R) :
     obtain ⟨s, hs⟩ := (Algebra.mem_denIdeal_iff K).1 hmD
     exact ⟨(s, ⟨m, hmM⟩), Subtype.ext (by simpa [mul_comm] using hs)⟩
 
-/-- **Every localization of a Dedekind domain is a ring of `S`-integers.** Inverting a submonoid
-`M` without zero gives the ring of `S`-integers for `S` the set of height-one primes meeting `M`.
-For instance, inverting the powers of a nonzero `r` gives the `S`-integers for the primes dividing
-`r`. -/
+/-- *Every localization of a Dedekind domain is a ring of $`S`-integers.* Inverting a submonoid
+{lean}`M` without zero gives the ring of $`S`-integers for $`S` the set of height-one primes meeting
+{lean}`M`. For instance, inverting the powers of a nonzero $`r` gives the $`S`-integers for the
+primes dividing $`r`. -/
 theorem integer_setOf_exists_mem_isLocalization (M : Submonoid R) (hM : M ≤ R⁰) :
     IsLocalization M ({v : HeightOneSpectrum R | ∃ m ∈ M, m ∈ v.asIdeal}.integer K) :=
   (integer_isLocalization_iff K _ M).2
     ⟨fun m hm ↦ (Localization.mem_submonoid_iff _).2 ⟨fun _ hv hmv ↦ hv ⟨m, hm, hmv⟩, hM hm⟩,
       fun _ hv ↦ hv⟩
 
-/-- When the class group is torsion, every prime of `S` contains a candidate denominator for the
-`S`-integers: some nonzero element of `v` lies in no prime outside `S`. For `S = {v}` this is an
-element whose only prime factor is `v`, for instance a generator of a principal power of `v`. -/
+/-- When the class group is torsion, every prime of {lean}`S` contains a candidate denominator for
+the {lean}`S`-integers: some nonzero element of {lean}`v` lies in no prime outside {lean}`S`. For
+{lean}`S = {v}` this is an element whose only prime factor is {lean}`v`, for instance a generator of
+a principal power of {lean}`v`. -/
 theorem exists_mem_submonoid_mem_asIdeal [Fact (IsMulTorsion (ClassGroup R))]
     {v : HeightOneSpectrum R} (hv : v ∈ S) :
     ∃ m ∈ Localization.submonoid S, m ∈ v.asIdeal :=
   ((integer_isLocalization_iff (FractionRing R) S _).1
     (isLocalizationSInteger R S (FractionRing R))).2 v hv
 
-/-- For finite `S`, the ring of `S`-integers is obtained from `R` by inverting a single candidate
-denominator `s` exactly when every prime of `S` contains a candidate denominator. For instance,
-the product of one candidate denominator from each prime of `S` works as `s`. -/
+/-- For finite {lean}`S`, the ring of {lean}`S`-integers is obtained from {lean}`R` by inverting a
+single candidate denominator $`s` exactly when every prime of {lean}`S` contains a candidate
+denominator. For instance, the product of one candidate denominator from each prime of {lean}`S`
+works as $`s`. -/
 theorem exists_integer_isLocalization_away_iff [Finite S] :
     (∃ s ∈ Localization.submonoid S, IsLocalization.Away s (S.integer K)) ↔
       ∀ v ∈ S, ∃ m ∈ Localization.submonoid S, m ∈ v.asIdeal := by
@@ -215,16 +229,16 @@ theorem exists_integer_isLocalization_away_iff [Finite S] :
     ⟨Submonoid.powers_le.2 hs, fun v hv ↦ ⟨_, Submonoid.mem_powers _, ?_⟩⟩⟩
   exact Ideal.IsPrime.prod_mem_iff.2 ⟨⟨v, hv⟩, Finset.mem_univ _, hmv ⟨v, hv⟩⟩
 
-/-- When the class group is torsion and `S` is finite, the ring of `S`-integers is obtained from
-`R` by inverting a single candidate denominator `s`. For instance, the product of one candidate
-denominator from each prime of `S` works as `s`. -/
+/-- When the class group is torsion and {lean}`S` is finite, the ring of {lean}`S`-integers is
+obtained from {lean}`R` by inverting a single candidate denominator $`s`. For instance, the product
+of one candidate denominator from each prime of {lean}`S` works as $`s`. -/
 theorem exists_integer_isLocalization_away [Fact (IsMulTorsion (ClassGroup R))] [Finite S] :
     ∃ s ∈ Localization.submonoid S, IsLocalization.Away s (S.integer K) :=
   (exists_integer_isLocalization_away_iff K S).2 fun _ hv ↦ exists_mem_submonoid_mem_asIdeal S hv
 
-/-- Inverting a nonzero element `r` of `R` gives the ring of `S`-integers for the set `S` of primes
-containing `r`: `R[1/r]` consists of the elements of `K` integral at every prime not containing
-`r`. -/
+/-- Inverting a nonzero element {lean}`r` of {lean}`R` gives the ring of $`S`-integers for the set
+$`S` of primes containing {lean}`r`: $`R[1/r]` consists of the elements of {lean}`K` integral at
+every prime not containing {lean}`r`. -/
 theorem integer_isLocalization_away_setOf_mem {r : R} (hr : r ≠ 0) :
     IsLocalization.Away r ({v : HeightOneSpectrum R | r ∈ v.asIdeal}.integer K) :=
   (integer_isLocalization_iff K _ _).2
@@ -232,9 +246,10 @@ theorem integer_isLocalization_away_setOf_mem {r : R} (hr : r ≠ 0) :
       ⟨fun _ hv ↦ hv, mem_nonZeroDivisors_of_ne_zero hr⟩),
     fun _ hv ↦ ⟨r, Submonoid.mem_powers r, hv⟩⟩
 
-/-- An element `x` of `K` becomes an element of `R` after multiplication by some power of `r`
-exactly when `x` is an `S`-integer for the set `S` of primes containing `r`, that is, `x` is
-integral at every prime not containing `r`. For `r = 0` both sides hold for every `x`. -/
+/-- An element {lean}`x` of {lean}`K` becomes an element of {lean}`R` after multiplication by some
+power of {lean}`r` exactly when {lean}`x` is an $`S`-integer for the set $`S` of primes containing
+{lean}`r`, that is, {lean}`x` is integral at every prime not containing {lean}`r`. For $`r = 0` both
+sides hold for every {lean}`x`. -/
 theorem exists_pow_mul_mem_range_iff_mem_integer (r : R) (x : K) :
     (∃ n : ℕ, algebraMap R K r ^ n * x ∈ (algebraMap R K).range) ↔
       x ∈ {v : HeightOneSpectrum R | r ∈ v.asIdeal}.integer K := by
@@ -248,9 +263,10 @@ theorem exists_pow_mul_mem_range_iff_mem_integer (r : R) (x : K) :
     {v : HeightOneSpectrum R | r ∈ v.asIdeal}.integer K)
   exact ⟨n, a, by simpa [mul_comm] using (congrArg Subtype.val ha).symm⟩
 
-/-- Let `R` be the integral closure of `A` in `K`, such as the ring of integers of a number field
-over `ℤ`. An element `x` of `K` becomes integral over `A` after multiplication by some power of
-`r` exactly when `x` is an `S`-integer for the set `S` of primes containing `r`. -/
+/-- Let {lean}`R` be the integral closure of {lean}`A` in {lean}`K`, such as the ring of integers of
+a number field over $`\mathbb{Z}`. An element {lean}`x` of {lean}`K` becomes integral over {lean}`A`
+after multiplication by some power of {lean}`r` exactly when {lean}`x` is an $`S`-integer for the
+set $`S` of primes containing {lean}`r`. -/
 theorem exists_isIntegral_pow_mul_iff_mem_integer {A : Type*} [CommRing A] [Algebra A K]
     [IsIntegralClosure R A K] (r : R) (x : K) :
     (∃ n : ℕ, IsIntegral A (algebraMap R K r ^ n * x)) ↔

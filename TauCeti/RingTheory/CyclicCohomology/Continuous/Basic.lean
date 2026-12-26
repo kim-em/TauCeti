@@ -8,32 +8,39 @@ module
 public import TauCeti.RingTheory.CyclicCohomology.ConnesOperator
 public import Mathlib.Topology.Algebra.Module.Multilinear.Basic
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cyclic and mixed cochain operators
 
 The Hochschild and cyclic operators preserve jointly continuous multilinear cochains on a
 topological algebra. This file lifts the algebraic operators to native
-`ContinuousMultilinearMap`s and proves the mixed-complex identities there. The comparison
-with algebraic cochains is given by the forgetful map `toMultilinearMap`, and on cyclic
-cochains by `continuousCyclicCochains.toCyclicCochains`. Preservation of cyclic cochains does
-not require associativity; the Hochschild and bar square-zero identities do. Continuous cyclic
-cochains pull back along continuous linear maps (`continuousCyclicCochainsMap`), functorially,
-and compatibly with the Hochschild coboundary along continuous homomorphisms of nonunital algebras.
+{name}`ContinuousMultilinearMap`s and proves the mixed-complex identities there. The comparison with
+algebraic cochains is given by the forgetful map
+{name (full := ContinuousMultilinearMap.toMultilinearMap)}`toMultilinearMap`, and on cyclic cochains
+by
+{forward (full := TauCeti.continuousCyclicCochains.toCyclicCochains)}`continuousCyclicCochains.toCyclicCochains`.
+Preservation of cyclic cochains does not require associativity; the Hochschild and bar square-zero
+identities do. Continuous cyclic cochains pull back along continuous linear maps
+({forward (full := TauCeti.continuousCyclicCochainsMap)}`continuousCyclicCochainsMap`),
+functorially, and compatibly with the Hochschild coboundary along continuous homomorphisms of
+nonunital algebras.
 
 No norm, local convexity, completeness or separation is needed for preservation of continuity.
 The scalar action on the target is continuous for each fixed scalar. For a unital algebra,
-insertion of the unit gives the continuous bar contraction and hence Connes' operator `B`.
+insertion of the unit gives the continuous bar contraction and hence Connes' operator $`B`.
 These operations supply the differentials for continuous cyclic cohomology, including on
 Fréchet algebras. No topology on the space of cochains or quotient cohomology is imposed here.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §§1.1, 2.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§1.1, 2.1.
 
 The algebraic formulas and identities are those of
-`TauCeti.RingTheory.CyclicCohomology.ConnesOperator`.
+{module}`TauCeti.RingTheory.CyclicCohomology.ConnesOperator`.
 -/
 
 public section
@@ -537,8 +544,8 @@ variable {R A B C : Type*} (M : Type*) [Semiring R] [AddCommMonoid A] [Module R 
   [Module R C] [TopologicalSpace C] [AddCommGroup M] [Module R M] [SMulCommClass R R M]
   [TopologicalSpace M] [ContinuousAdd M] [ContinuousConstSMul R M]
 
-/-- The pullback `φ ↦ φ ∘ (f × ⋯ × f)` of continuous cyclic cochains along a continuous linear
-map. -/
+/-- The pullback $`\varphi \mapsto \varphi \circ (f \times \cdots \times f)` of continuous cyclic
+cochains along a continuous linear map. -/
 def continuousCyclicCochainsMap (f : A →L[R] B) (n : ℕ) :
     continuousCyclicCochains R B M n →ₗ[R] continuousCyclicCochains R A M n where
   toFun φ := ⟨(φ : ContinuousMultilinearMap R (fun _ : Fin (n + 1) ↦ B) M).compContinuousLinearMap

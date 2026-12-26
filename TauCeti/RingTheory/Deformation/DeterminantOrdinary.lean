@@ -18,64 +18,73 @@ import TauCeti.LinearAlgebra.Basis.Triangular
 import TauCeti.LinearAlgebra.ExtensionBasis
 import TauCeti.LinearAlgebra.Matrix.Triangular.OrderedProduct
 import TauCeti.RepresentationTheory.WeightSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant-ordinary equations and ordered flags
 
-Let `ρ : G →* GL (Fin n) A` be a representation and `χ₀, …, χ_{n-1} : G →* Aˣ` characters. The
-*determinant-ordinary equations* say that for every `g` the characteristic polynomial of `ρ g` is
-`∏ i, (X - χᵢ g)`, and that for every tuple `(g₀, …, g_{n-1})` the ordered product
-`(ρ g₀ - χ₀ g₀) * ⋯ * (ρ g_{n-1} - χ_{n-1} g_{n-1})` vanishes. They cut out the
-determinant-ordinary quotients of lifting rings of Galois representations.
+Let $`\rho`, a monoid homomorphism from $`G` to $`\operatorname{GL}(\operatorname{Fin} n, A)`, be a
+representation and $`\chi_0, \ldots, \chi_{n-1}`, monoid homomorphisms from $`G` to $`A^\times`, as
+characters. The _determinant-ordinary equations_ say that for every $`g` the characteristic
+polynomial of $`\rho g` is $`\prod_i (X - \chi_i(g))`, and that for every tuple
+$`(g_0, \ldots, g_{n-1})` the ordered product
+$`(\rho(g_0) - \chi_0(g_0)) \cdot \cdots \cdot (\rho(g_{n-1}) - \chi_{n-1}(g_{n-1}))` vanishes. They
+cut out the determinant-ordinary quotients of lifting rings of Galois representations.
 
-The equations hold whenever a single change of basis `B` makes every `ρ g` upper triangular with
-diagonal `χ₀ g, …, χ_{n-1} g` in this order, over any commutative ring. Over a field the converse
-holds when the characters are pairwise distinct: the equations recover a stable full flag with the
-prescribed graded characters in the prescribed order. Over the nonreduced ring `ℤ/9` this fails:
-the trivial rank-2 representation of the free group on one generator (sending the generator to
-`1 ∈ GL₂(ℤ/9)`) satisfies the equations for the two characters sending the generator to `4` and
-to `7`.
+The equations hold whenever a single change of basis $`B` makes every $`\rho g` upper triangular
+with diagonal $`\chi_0 g, \ldots, \chi_{n-1} g` in this order, over any commutative ring. Over a
+field the converse holds when the characters are pairwise distinct: the equations recover a stable
+full flag with the prescribed graded characters in the prescribed order. Over the nonreduced ring
+$`\mathbb{Z}/9` this fails: the trivial rank-2 representation of the free group on one generator
+(sending the generator to $`1 \in \operatorname{GL}_2(\mathbb{Z}/9)`) satisfies the equations for
+the two characters sending the generator to $`4` and to $`7`.
 
-Both conditions are invariant under conjugating `ρ` by an element of `GL (Fin n) A`, and both
-are preserved by a change of coefficients along a ring homomorphism `A →+* A'`; the equations
-also descend along an injective one.
+Both conditions are invariant under conjugating $`\rho` by an element of
+$`\operatorname{GL}(\operatorname{Fin} n, A)`, and both are preserved by a change of coefficients
+along a ring homomorphism from $`A` to $`A'`; the equations also descend along an injective one.
 
-The proof of the converse over a field `F` runs on an abstract finite-dimensional representation
-`V`. The vectors on which `G` acts by `χ₀` form an invariant subspace `U` containing the images
-of all ordered products for `χ₁, …, χ_{n-1}`, so these products vanish on `V ⧸ U`. By induction
-the trace of `ρ g` is `∑ i, cᵢ * χᵢ g` for natural numbers `cᵢ` with `∑ i, cᵢ = dim V`. Comparing
-with the characteristic polynomial, linear independence of distinct characters forces every `cᵢ`
-to be `1` in `F`, hence nonzero, hence equal to `1`. Then `U` is a line, and a basis of `V ⧸ U`
-adapted to the flag lifts to one of `V`.
+The proof of the converse over a field $`F` runs on an abstract finite-dimensional representation
+$`V`. The vectors on which $`G` acts by $`\chi_0` form an invariant subspace $`U` containing the
+images of all ordered products for $`\chi_1, \ldots, \chi_{n-1}`, so these products vanish on
+$`V / U`. By induction the trace of $`\rho g` is $`\sum_i c_i \cdot \chi_i(g)` for natural numbers
+$`c_i` with $`\sum_i c_i = \dim V`. Comparing with the characteristic polynomial, linear
+independence of distinct characters forces every $`c_i` to be $`1` in $`F`, hence nonzero, hence
+equal to $`1`. Then $`U` is a line, and a basis of $`V / U` adapted to the flag lifts to one of
+$`V`.
 
 ## Main definitions
 
-* `TauCeti.Deformation.IsDetOrdinary ρ χ`: the characteristic-polynomial and ordered-product
-  equations.
-* `TauCeti.Deformation.HasOrderedTriangularization ρ χ`: some `B : GL (Fin n) A` conjugates every
-  `ρ g` to an upper-triangular matrix with diagonal `χ₀ g, …, χ_{n-1} g`.
+* {forward}`TauCeti.Deformation.IsDetOrdinary` $`\rho` $`\chi` (written ρ χ): the
+  characteristic-polynomial and ordered-product equations.
+* {forward}`TauCeti.Deformation.HasOrderedTriangularization` $`\rho` $`\chi` (written ρ χ): some
+  $`B \in \operatorname{GL}(\operatorname{Fin} n, A)` conjugates every $`\rho g` to an
+  upper-triangular matrix with diagonal $`\chi_0 g, \ldots, \chi_{n-1} g`.
 
 ## Main results
 
-* `TauCeti.Deformation.isDetOrdinary_conj_iff` and
-  `TauCeti.Deformation.hasOrderedTriangularization_conj_iff`: invariance under conjugation.
-* `TauCeti.Deformation.IsDetOrdinary.map` and `TauCeti.Deformation.HasOrderedTriangularization.map`:
-  preservation under change of coefficients; `TauCeti.Deformation.isDetOrdinary_map_iff`: the
-  equations also descend along an injective ring homomorphism.
-* `TauCeti.Deformation.isDetOrdinary_of_isUpperTriangular`: a representation by upper-triangular
-  matrices with diagonal `χ₀ g, …, χ_{n-1} g` satisfies the determinant-ordinary equations.
-* `TauCeti.Deformation.HasOrderedTriangularization.isDetOrdinary`: an ordered triangularization
-  satisfies the determinant-ordinary equations, over any commutative ring.
-* `TauCeti.Deformation.IsDetOrdinary.hasOrderedTriangularization`: over a field, the
+* {forward}`TauCeti.Deformation.isDetOrdinary_conj_iff` and
+  {forward}`TauCeti.Deformation.hasOrderedTriangularization_conj_iff`: invariance under conjugation.
+* {forward}`TauCeti.Deformation.IsDetOrdinary.map` and
+  {forward}`TauCeti.Deformation.HasOrderedTriangularization.map`: preservation under change of
+  coefficients; {forward}`TauCeti.Deformation.isDetOrdinary_map_iff`: the equations also descend
+  along an injective ring homomorphism.
+* {forward}`TauCeti.Deformation.isDetOrdinary_of_isUpperTriangular`: a representation by
+  upper-triangular matrices with diagonal $`\chi_0 g, \ldots, \chi_{n-1} g` satisfies the
+  determinant-ordinary equations.
+* {forward}`TauCeti.Deformation.HasOrderedTriangularization.isDetOrdinary`: an ordered
+  triangularization satisfies the determinant-ordinary equations, over any commutative ring.
+* {forward}`TauCeti.Deformation.IsDetOrdinary.hasOrderedTriangularization`: over a field, the
   determinant-ordinary equations for pairwise distinct characters give an ordered
   triangularization.
-* `TauCeti.Deformation.isDetOrdinary_iff_hasOrderedTriangularization`: the two conditions agree
-  over a field for pairwise distinct characters.
+* {forward}`TauCeti.Deformation.isDetOrdinary_iff_hasOrderedTriangularization`: the two conditions
+  agree over a field for pairwise distinct characters.
 
 ## References
 
 * P. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. Le Hung, J. Newton, P. Scholze,
-  R. Taylor, J. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023),
+  R. Taylor, J. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023),
   §6.2.6, Lemma 6.2.11.
 -/
 
@@ -89,24 +98,29 @@ section CommRing
 
 variable {A G : Type*} [CommRing A] [Monoid G] {n : ℕ}
 
-/-- The *determinant-ordinary equations* for a representation `ρ : G →* GL (Fin n) A` and
-characters `χ₀, …, χ_{n-1}`: every characteristic polynomial of `ρ` is `∏ i, (X - χᵢ g)`, and
-every ordered product `(ρ g₀ - χ₀ g₀) * ⋯ * (ρ g_{n-1} - χ_{n-1} g_{n-1})` vanishes. Neither
-family implies the other, even over a field: for distinct `χ₀, χ₁`, the representation
-`χ₀ ⊕ χ₀` has all ordered products zero but the wrong characteristic polynomial. -/
+/-- The _determinant-ordinary equations_ for a representation {lean}`ρ : G →* GL (Fin n) A` and
+characters $`\chi_0, \ldots, \chi_{n-1}`: every characteristic polynomial of {lean}`ρ` is
+$`\prod_i (X - \chi_i(g))`, and every ordered product
+$`(\rho(g_0) - \chi_0(g_0)) \cdot \cdots \cdot (\rho(g_{n-1}) - \chi_{n-1}(g_{n-1}))` vanishes.
+Neither family implies the other, even over a field: for distinct $`\chi_0, \chi_1`, the
+representation $`\chi_0 \oplus \chi_0` has all ordered products zero but the wrong characteristic
+polynomial. -/
 structure IsDetOrdinary (ρ : G →* GL (Fin n) A) (χ : Fin n → G →* Aˣ) : Prop where
-  /-- The characteristic polynomial of `ρ g` is `∏ i, (X - χᵢ g)`. -/
+  /-- The characteristic polynomial of {lean}`ρ g` is $`\prod_i (X - \chi_i(g))`. -/
   charpoly_eq (g : G) :
     (ρ g : Matrix (Fin n) (Fin n) A).charpoly = ∏ i, (X - C ((χ i g : Aˣ) : A))
-  /-- The ordered product `(ρ g₀ - χ₀ g₀) * ⋯ * (ρ g_{n-1} - χ_{n-1} g_{n-1})` vanishes. -/
+  /-- The ordered product
+  $`(\rho(g_0) - \chi_0(g_0)) \cdot \cdots \cdot (\rho(g_{n-1}) - \chi_{n-1}(g_{n-1}))` vanishes. -/
   list_prod_eq_zero (g : Fin n → G) :
     (List.ofFn fun i ↦ (ρ (g i) : Matrix (Fin n) (Fin n) A) -
       ((χ i (g i) : Aˣ) : A) • (1 : Matrix (Fin n) (Fin n) A)).prod = 0
 
-/-- An *ordered triangularization* of `ρ : G →* GL (Fin n) A` by the characters
-`χ₀, …, χ_{n-1}`: a single `B : GL (Fin n) A` such that every `B⁻¹ * ρ g * B` is upper triangular
-with diagonal `χ₀ g, …, χ_{n-1} g`. Equivalently, the columns of `B` span a `G`-stable full flag
-of direct summands on whose graded pieces `G` acts by `χ₀, …, χ_{n-1}` in this order. -/
+/-- An _ordered triangularization_ of {lean}`ρ : G →* GL (Fin n) A` by the characters
+$`\chi_0, \ldots, \chi_{n-1}`: a single $`B \in \operatorname{GL}(\operatorname{Fin} n, A)` such
+that every $`B^{-1} \cdot \rho(g) \cdot B` is upper triangular with diagonal
+$`\chi_0 g, \ldots, \chi_{n-1} g`. Equivalently, the columns of $`B` span a {lean}`G`-stable full
+flag of direct summands on whose graded pieces {lean}`G` acts by $`\chi_0, \ldots, \chi_{n-1}` in
+this order. -/
 def HasOrderedTriangularization (ρ : G →* GL (Fin n) A) (χ : Fin n → G →* Aˣ) : Prop :=
   ∃ B : GL (Fin n) A, ∀ g,
     ((B⁻¹ * ρ g * B : GL (Fin n) A) : Matrix (Fin n) (Fin n) A).IsUpperTriangular ∧
@@ -118,7 +132,7 @@ theorem hasOrderedTriangularization_iff {ρ : G →* GL (Fin n) A} {χ : Fin n �
         ∀ i, ((B⁻¹ * ρ g * B : GL (Fin n) A) : Matrix (Fin n) (Fin n) A) i i = (χ i g : A) :=
   Iff.rfl
 
-/-- The determinant-ordinary equations are invariant under conjugating `ρ` by `B`. -/
+/-- The determinant-ordinary equations are invariant under conjugating {lean}`ρ` by {lean}`B`. -/
 theorem IsDetOrdinary.conj {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ}
     (h : IsDetOrdinary ρ χ) (B : GL (Fin n) A) :
     IsDetOrdinary ((MulAut.conj B : GL (Fin n) A →* GL (Fin n) A).comp ρ) χ := by
@@ -131,7 +145,8 @@ theorem IsDetOrdinary.conj {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ
     simpa [List.map_ofFn, Function.comp_def, ConjAct.units_smul_def, mul_sub, sub_mul,
       h.list_prod_eq_zero g] using hmap.symm
 
-/-- `ρ` satisfies the determinant-ordinary equations exactly when its conjugate by `B` does. -/
+/-- {lean}`ρ` satisfies the determinant-ordinary equations exactly when its conjugate by {lean}`B`
+does. -/
 @[simp]
 theorem isDetOrdinary_conj_iff {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ}
     (B : GL (Fin n) A) :
@@ -139,14 +154,14 @@ theorem isDetOrdinary_conj_iff {ρ : G →* GL (Fin n) A} {χ : Fin n → G →*
   ⟨fun h ↦ by convert h.conj B⁻¹; exact MonoidHom.ext fun g ↦ by simp [mul_assoc],
     fun h ↦ h.conj B⟩
 
-/-- Ordered triangularizations are carried along conjugation of `ρ` by `B`. -/
+/-- Ordered triangularizations are carried along conjugation of {lean}`ρ` by {lean}`B`. -/
 theorem HasOrderedTriangularization.conj {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ}
     (h : HasOrderedTriangularization ρ χ) (B : GL (Fin n) A) :
     HasOrderedTriangularization ((MulAut.conj B : GL (Fin n) A →* GL (Fin n) A).comp ρ) χ := by
   obtain ⟨C, hC⟩ := h
   exact ⟨B * C, fun g ↦ by simpa [mul_assoc] using hC g⟩
 
-/-- `ρ` has an ordered triangularization exactly when its conjugate by `B` does. -/
+/-- {lean}`ρ` has an ordered triangularization exactly when its conjugate by {lean}`B` does. -/
 @[simp]
 theorem hasOrderedTriangularization_conj_iff {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ}
     (B : GL (Fin n) A) :
@@ -160,7 +175,7 @@ section Map
 variable {A' : Type*} [CommRing A']
 
 /-- The determinant-ordinary equations are preserved by a change of coefficients along
-`f : A →+* A'`. -/
+{lean}`f : A →+* A'`. -/
 theorem IsDetOrdinary.map {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ}
     (h : IsDetOrdinary ρ χ) (f : A →+* A') :
     IsDetOrdinary ((GeneralLinearGroup.map f).comp ρ)
@@ -172,8 +187,8 @@ theorem IsDetOrdinary.map {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ}
       map_zero] at this
     simpa using this
 
-/-- Along an injective `f : A →+* A'`, the determinant-ordinary equations hold over `A` exactly
-when they hold after the change of coefficients. -/
+/-- Along an injective {lean}`f : A →+* A'`, the determinant-ordinary equations hold over {lean}`A`
+exactly when they hold after the change of coefficients. -/
 theorem isDetOrdinary_map_iff {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ} {f : A →+* A'}
     (hf : Function.Injective f) :
     IsDetOrdinary ((GeneralLinearGroup.map f).comp ρ)
@@ -187,7 +202,8 @@ theorem isDetOrdinary_map_iff {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* 
       map_list_prod_ofFn_sub_smul_one (f.mapMatrix (m := Fin n)) _ fun i ↦ f.mapMatrix_smul_one _]
     simpa using h.list_prod_eq_zero g
 
-/-- Ordered triangularizations are preserved by a change of coefficients along `f : A →+* A'`. -/
+/-- Ordered triangularizations are preserved by a change of coefficients along {lean}`f : A →+* A'`.
+-/
 theorem HasOrderedTriangularization.map {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ}
     (h : HasOrderedTriangularization ρ χ) (f : A →+* A') :
     HasOrderedTriangularization ((GeneralLinearGroup.map f).comp ρ)
@@ -204,7 +220,7 @@ theorem HasOrderedTriangularization.map {ρ : G →* GL (Fin n) A} {χ : Fin n �
 end Map
 
 /-- A representation by upper-triangular matrices whose diagonal entries are
-`χ₀ g, …, χ_{n-1} g` satisfies the determinant-ordinary equations. -/
+$`\chi_0 g, \ldots, \chi_{n-1} g` satisfies the determinant-ordinary equations. -/
 theorem isDetOrdinary_of_isUpperTriangular {ρ : G →* GL (Fin n) A} {χ : Fin n → G →* Aˣ}
     (h : ∀ g, (ρ g : Matrix (Fin n) (Fin n) A).IsUpperTriangular ∧
       ∀ i, (ρ g : Matrix (Fin n) (Fin n) A) i i = (χ i g : A)) :
@@ -215,7 +231,7 @@ theorem isDetOrdinary_of_isUpperTriangular {ρ : G →* GL (Fin n) A} {χ : Fin 
     exact (h (g t)).1.sub (blockTriangular_diagonal _)
   · simpa [sub_eq_zero] using (h (g t)).2 t
 
-/-- **Ordered triangularizations satisfy the determinant-ordinary equations**, over any
+/-- *Ordered triangularizations satisfy the determinant-ordinary equations*, over any
 commutative ring. -/
 theorem HasOrderedTriangularization.isDetOrdinary {ρ : G →* GL (Fin n) A}
     {χ : Fin n → G →* Aˣ} (h : HasOrderedTriangularization ρ χ) : IsDetOrdinary ρ χ := by
@@ -234,7 +250,8 @@ section Representation
 
 variable {V : Type*} [AddCommGroup V] [Module F V]
 
-/-- The ordered product `(ρ g₀ - χ₀ g₀) ∘ ⋯ ∘ (ρ g_{m-1} - χ_{m-1} g_{m-1})`. -/
+/-- The ordered product
+$`(\rho g_0 - \chi_0 g_0) \circ \cdots \circ (\rho g_{m-1} - \chi_{m-1} g_{m-1})`. -/
 private noncomputable def orderedProd {m : ℕ} (ρ : Representation F G V) (χ : Fin m → G →* F)
     (g : Fin m → G) : V →ₗ[F] V :=
   (List.ofFn fun i ↦ ρ (g i) - χ i (g i) • 1).prod
@@ -254,8 +271,9 @@ private theorem orderedProd_quotient_mkQ {m : ℕ} (ρ : Representation F G V) (
       rw [orderedProd_succ, orderedProd_succ, mul_apply_eq_comp, ih, mul_apply_eq_comp]
       simp
 
-/-- Ordered products for `χ₁, …, χₘ` vanish on the quotient by the vectors on which `G` acts
-through `χ₀`, when all ordered products for `χ₀, …, χₘ` vanish on `V`. -/
+/-- Ordered products for $`\chi_1, \ldots, \chi_m` vanish on the quotient by the vectors on which
+{lean}`G` acts through $`\chi_0`, when all ordered products for $`\chi_0, \ldots, \chi_m` vanish on
+{lean}`V`. -/
 private theorem orderedProd_quotient_weightSpace_eq_zero {m : ℕ} (ρ : Representation F G V)
     (χ : Fin (m + 1) → G →* F) (h : ∀ g, orderedProd ρ χ g = 0) (g : Fin m → G) :
     orderedProd (ρ.quotient _ (ρ.weightSpace_le_comap (χ 0))) (Fin.tail χ) g = 0 := by
@@ -268,8 +286,8 @@ private theorem orderedProd_quotient_weightSpace_eq_zero {m : ℕ} (ρ : Represe
   rw [orderedProd_succ, mul_apply_eq_comp] at this
   simpa [sub_eq_zero] using this
 
-/-- If `G` acts through `χ₀` on an invariant line `U`, a basis of `V ⧸ U` adapted to
-`χ₁, …, χₘ` lifts to a basis of `V` adapted to `χ₀, …, χₘ`. -/
+/-- If {lean}`G` acts through $`\chi_0` on an invariant line {lean}`U`, a basis of $`V / U` adapted
+to $`\chi_1, \ldots, \chi_m` lifts to a basis of {lean}`V` adapted to $`\chi_0, \ldots, \chi_m`. -/
 private theorem exists_basis_of_quotient [FiniteDimensional F V] {m : ℕ}
     (ρ : Representation F G V) (χ : Fin (m + 1) → G →* F) {U : Submodule F V}
     (hU : ∀ g, U ≤ U.comap (ρ g)) (hχU : U ≤ ρ.weightSpace (χ 0)) (hU1 : finrank F U = 1)
@@ -313,10 +331,12 @@ private theorem exists_basis_of_quotient [FiniteDimensional F V] {m : ℕ}
       convert hb' g j using 1
       rw [hq, map_sub, map_smul, hbs, Fin.tail]
 
-/-- **The trace formula for vanishing ordered products.** If all ordered products for the
-characters `χ₀, …, χ_{m-1}` vanish on `V`, then `trace (ρ g) = ∑ i, cᵢ * χᵢ g` for natural numbers
-`cᵢ` with `∑ i, cᵢ = dim V`. When every `cᵢ` is `1`, `V` has a basis `b` in which
-`ρ g (b j) - χⱼ g • b j` lies in the span `b.flag j.castSucc` of the earlier basis vectors. -/
+/-- *The trace formula for vanishing ordered products.* If all ordered products for the characters
+$`\chi_0, \ldots, \chi_{m-1}` vanish on {lean}`V`, then {tactic}`trace (ρ g) = ∑ i, cᵢ * χᵢ g` for
+natural numbers $`c_i` with $`\sum_i c_i = \dim V`. When every $`c_i` is $`1`, {lean}`V` has a basis
+$`b` in which $`\rho(g)(b_j) - \chi_j(g) \cdot b_j` lies in the span
+$`\operatorname{flag}_b(\operatorname{castSucc}(j))` of the earlier basis vectors.
+-/
 private theorem exists_trace_eq_of_orderedProd_eq_zero (m : ℕ) :
     ∀ (V : Type*) [AddCommGroup V] [Module F V] [FiniteDimensional F V]
       (ρ : Representation F G V) (χ : Fin m → G →* F), (∀ g, orderedProd ρ χ g = 0) →
@@ -351,8 +371,8 @@ end Representation
 
 variable {n : ℕ}
 
-/-- A basis of `Fin n → F` adapted to `ρ` and `χ₀, …, χ_{n-1}` gives an ordered
-triangularization. -/
+/-- A basis of {lean}`Fin n → F` adapted to {lean}`ρ` and $`\chi_0, \ldots, \chi_{n-1}` gives an
+ordered triangularization. -/
 private theorem hasOrderedTriangularization_of_basis {ρ : G →* GL (Fin n) F}
     {χ : Fin n → G →* Fˣ} (b : Basis (Fin n) F (Fin n → F))
     (hb : ∀ g j, Matrix.toLin' (ρ g : Matrix (Fin n) (Fin n) F) (b j) - (χ j g : F) • b j ∈
@@ -374,9 +394,10 @@ private theorem hasOrderedTriangularization_of_basis {ρ : G →* GL (Fin n) F}
   exact ⟨b.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag (hb g),
     b.linearMap_toMatrix_apply_self_of_sub_smul_mem_flag (hb g)⟩
 
-/-- **Determinant-ordinary equations give an ordered flag.** Over a field, if `ρ` satisfies the
-determinant-ordinary equations for pairwise distinct characters `χ₀, …, χ_{n-1}`, then a single
-change of basis makes every `ρ g` upper triangular with diagonal `χ₀ g, …, χ_{n-1} g`. -/
+/-- *Determinant-ordinary equations give an ordered flag.* Over a field, if {lean}`ρ` satisfies the
+determinant-ordinary equations for pairwise distinct characters $`\chi_0, \ldots, \chi_{n-1}`, then
+a single change of basis makes every $`\rho g` upper triangular with diagonal
+$`\chi_0 g, \ldots, \chi_{n-1} g`. -/
 theorem IsDetOrdinary.hasOrderedTriangularization {ρ : G →* GL (Fin n) F}
     {χ : Fin n → G →* Fˣ} (h : IsDetOrdinary ρ χ) (hχ : Function.Injective χ) :
     HasOrderedTriangularization ρ χ := by
@@ -417,10 +438,10 @@ theorem IsDetOrdinary.hasOrderedTriangularization {ρ : G →* GL (Fin n) F}
   obtain ⟨b, hb⟩ := hcb hc1
   exact hasOrderedTriangularization_of_basis b fun g j ↦ by simpa [hρV, χV] using hb g j
 
-/-- **Determinant-ordinary equations and ordered flags agree over a field.** For pairwise distinct
-characters `χ₀, …, χ_{n-1}`, the representation `ρ` satisfies the determinant-ordinary equations
-exactly when a single change of basis makes every `ρ g` upper triangular with diagonal
-`χ₀ g, …, χ_{n-1} g`. -/
+/-- *Determinant-ordinary equations and ordered flags agree over a field.* For pairwise distinct
+characters $`\chi_0, \ldots, \chi_{n-1}`, the representation {lean}`ρ` satisfies the
+determinant-ordinary equations exactly when a single change of basis makes every $`\rho g` upper
+triangular with diagonal $`\chi_0 g, \ldots, \chi_{n-1} g`. -/
 theorem isDetOrdinary_iff_hasOrderedTriangularization {ρ : G →* GL (Fin n) F}
     {χ : Fin n → G →* Fˣ} (hχ : Function.Injective χ) :
     IsDetOrdinary ρ χ ↔ HasOrderedTriangularization ρ χ :=

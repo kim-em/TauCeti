@@ -7,19 +7,23 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.PiIntegralAdeles
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projecting the integral vectors onto a set of places
 
-Let `R` be a Dedekind domain with fraction field `K`, and let `Ôⁱ = piIntegralAdeles R K ι` be the
-integral vectors of `𝔸_fⁱ`. For a set `T` of finite places, the projection `projectPlaces T` keeps
-the components of a vector at the places of `T` and replaces the others by `0`, so it maps `Ôⁱ`
-into itself.
+Let $`R` be a Dedekind domain with fraction field $`K`, and let $`\hat{O}^i =`
+{forward_lean (ns := IsDedekindDomain)}`piIntegralAdeles R K ι` be the integral vectors of
+$`\mathbb{A}_f^i`. For a set $`T` of finite places, the projection
+$`\operatorname{projectPlaces}(T)` keeps the components of a vector at the places of $`T` and
+replaces the others by $`0`, so it maps $`\hat{O}^i` into itself.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.projectPlaces_mem_piIntegralAdeles`: projecting onto a set of
-  places keeps the integral vectors integral.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.projectPlaces_mem_piIntegralAdeles`: projecting onto a
+  set of places keeps the integral vectors integral.
 -/
 
 public section

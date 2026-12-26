@@ -11,52 +11,61 @@ public import TauCeti.RingTheory.CyclicCohomology.Matrix
 public import TauCeti.LinearAlgebra.Matrix.ToLin
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.LinearAlgebra.End.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of curvature and the cyclic two-cocycle of two derivations
 
-Let `τ : A →+ M` be a trace on a ring `A`, so `τ (x * y) = τ (y * x)`. On the free right
-module `ι → A`, with `ι` finite, a right-module endomorphism `T` is left multiplication by the
-matrix with entries `T (Pi.single j 1) i`, and `τ` composed with the matrix trace gives the
-additive map `TauCeti.piEndTrace τ`. On a direct summand, the range of an idempotent
-endomorphism `p`, the trace `TauCeti.rangeEndTrace τ p` of an endomorphism `S` is the trace of
-`S` extended by zero on the kernel of `p`. Both vanish on commutators.
+Let $`\tau`, an additive map from $`A` to $`M`, be a trace on a ring $`A`, so
+$`\tau(x \cdot y) = \tau(y \cdot x)`. On the free right module $`\iota \to A`, with $`\iota` finite,
+a right-module endomorphism $`T` is left multiplication by the matrix with entries
+$`T(\operatorname{Pi.single}(j, 1))(i)`, and $`\tau` composed with the matrix trace gives the
+additive map {forward}`TauCeti.piEndTrace` of $`\tau`. On a direct summand, the range of an
+idempotent endomorphism $`p`, the trace {forward}`TauCeti.rangeEndTrace` of $`\tau` and $`p` of an
+endomorphism $`S` is the trace of $`S` extended by zero on the
+kernel of $`p`. Both vanish on commutators.
 
-Let `δ₁, δ₂` be commuting derivations of a `k`-algebra `A` with `τ ∘ δⱼ = 0`. Integration by
-parts says that the trace of the derivative `[∇, S]` of an endomorphism along any connection `∇`
-on the range of `p` vanishes. With the change-of-connection formula
-`TauCeti.RightConnection.curvature_eq_curvature_add` this shows that the trace of the curvature
-`[∇₁, ∇₂]` of connections along `δ₁` and `δ₂` on the range of `p` does not depend on the
-connections. For the Grassmann connection of an idempotent matrix `e`, the curvature acts on the
-range of `e` as `e (δ₁e δ₂e - δ₂e δ₁e)`, so the curvature trace is the value at `(e, e, e)` of
-the matrix extension `φ#Tr` of the cyclic two-cocycle
-`φ (a₀, a₁, a₂) = τ (a₀ (δ₁a₁ δ₂a₂ - δ₂a₁ δ₁a₂))` of `TauCeti.traceDerivationPairCochain`, for
-`k`-linear `τ`. This is Connes' expression of the Chern number `⟨[e], [φ]⟩ = (φ#Tr)(e, e, e)` of
-a finite projective module through the curvature of any connection on it.
+Let $`\delta_1, \delta_2` be commuting derivations of a $`k`-algebra $`A` with
+$`\tau \circ \delta_j = 0`. Integration by parts says that the trace of the derivative
+$`[\nabla, S]` of an endomorphism along any connection $`\nabla` on the range of $`p` vanishes. With
+the change-of-connection formula {name}`TauCeti.RightConnection.curvature_eq_curvature_add` this
+shows that the trace of the curvature $`[\nabla_1, \nabla_2]` of connections along $`\delta_1` and
+$`\delta_2` on the range of $`p` does not depend on the connections. For the Grassmann connection of
+an idempotent matrix $`e`, the curvature acts on the range of $`e` as
+$`e(\delta_1 e \, \delta_2 e - \delta_2 e \, \delta_1 e)`, so the curvature trace is the value at
+$`(e, e, e)` of the matrix extension $`\varphi \# \operatorname{Tr}` of the cyclic two-cocycle
+$`\varphi(a_0, a_1, a_2) = \tau(a_0(\delta_1 a_1 \, \delta_2 a_2 - \delta_2 a_1 \, \delta_1 a_2))`
+of {name}`TauCeti.traceDerivationPairCochain`, for $`k`-linear $`\tau`. This is Connes' expression
+of the Chern number $`\langle [e], [\varphi] \rangle = (\varphi \# \operatorname{Tr})(e, e, e)` of a
+finite projective module through the curvature of any connection on it.
 
 ## Main definitions
 
-* `TauCeti.piEndTrace τ`: the `τ`-trace `∑ᵢ τ (T (Pi.single i 1) i)` of a right-module
-  endomorphism `T` of `ι → A`.
-* `TauCeti.rangeEndTrace τ p`: the `τ`-trace of a right-module endomorphism of the range of
-  `p`.
+* {forward}`TauCeti.piEndTrace` of $`\tau`: the $`\tau`-trace
+  $`\sum_i \tau(T(\operatorname{Pi.single}(i, 1))(i))` of a right-module endomorphism $`T`
+  of $`\iota \to A`.
+* {forward}`TauCeti.rangeEndTrace` of $`\tau` and $`p`: the $`\tau`-trace of a right-module
+  endomorphism of the range of $`p`.
 
 ## Main results
 
-* `TauCeti.piEndTrace_mul_comm`, `TauCeti.rangeEndTrace_mul_comm`: both traces vanish on
-  commutators.
-* `TauCeti.rangeEndTrace_derivativeEnd_eq_zero`: the trace of the derivative of an endomorphism
-  along a connection vanishes.
-* `TauCeti.rangeEndTrace_curvature_eq`: the trace of the curvature does not depend on the
+* {forward}`TauCeti.piEndTrace_mul_comm`, {forward}`TauCeti.rangeEndTrace_mul_comm`: both traces
+  vanish on commutators.
+* {forward}`TauCeti.rangeEndTrace_derivativeEnd_eq_zero`: the trace of the derivative of an
+  endomorphism along a connection vanishes.
+* {forward}`TauCeti.rangeEndTrace_curvature_eq`: the trace of the curvature does not depend on the
   connections.
-* `TauCeti.rangeEndTrace_curvature_eq_matrixCochainExtension`: the trace of the curvature of
-  any connections on the range of an idempotent matrix `e` is `(φ#Tr)(e, e, e)`.
+* {forward}`TauCeti.rangeEndTrace_curvature_eq_matrixCochainExtension`: the trace of the curvature
+  of any connections on the range of an idempotent matrix $`e` is
+  $`(\varphi \# \operatorname{Tr})(e, e, e)`.
 
 ## References
 
 * A. Connes, *C\*-algèbres et géométrie différentielle*, C. R. Acad. Sci. Paris Sér. A-B 290
   (1980), A599–A604.
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter III, §3, and Chapter IV,
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter III, §3, and Chapter IV,
   §6.
 -/
 
@@ -74,8 +83,9 @@ section Pi
 
 variable [Fintype ι] [DecidableEq ι] (τ : A →+ M)
 
-/-- The `τ`-trace `∑ᵢ τ (T (Pi.single i 1) i)` of a right-module endomorphism `T` of the free
-right module `ι → A`: `τ` applied to the trace of the matrix of `T`. -/
+/-- The {lean}`τ`-trace $`\sum_i \tau(T(\operatorname{Pi.single}(i, 1))(i))` of a right-module
+endomorphism $`T` of the free right module $`\iota \to A`: {lean}`τ` applied to the trace of the
+matrix of $`T`. -/
 def piEndTrace : ((ι → A) →ₗ[Aᵐᵒᵖ] (ι → A)) →+ M where
   toFun T := ∑ i, τ (T (Pi.single i 1) i)
   map_zero' := by simp
@@ -87,7 +97,7 @@ theorem piEndTrace_apply (T : (ι → A) →ₗ[Aᵐᵒᵖ] (ι → A)) :
 
 variable {τ}
 
-/-- The `τ`-trace vanishes on commutators of endomorphisms of `ι → A`. -/
+/-- The {lean}`τ`-trace vanishes on commutators of endomorphisms of $`\iota \to A`. -/
 theorem piEndTrace_mul_comm (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (T S : (ι → A) →ₗ[Aᵐᵒᵖ] (ι → A)) :
     piEndTrace τ (T * S) = piEndTrace τ (S * T) := by
@@ -96,14 +106,14 @@ theorem piEndTrace_mul_comm (hτ : ∀ x y, τ (x * y) = τ (y * x))
   rw [Finset.sum_comm]
   exact Fintype.sum_congr _ _ fun i ↦ Fintype.sum_congr _ _ fun j ↦ hτ _ _
 
-/-- On left multiplication by a matrix, the `τ`-trace is `τ` of the matrix trace. -/
+/-- On left multiplication by a matrix, the {lean}`τ`-trace is {lean}`τ` of the matrix trace. -/
 @[simp]
 theorem piEndTrace_mulVecBilin (N : Matrix ι ι A) :
     piEndTrace τ (Matrix.mulVecBilin A Aᵐᵒᵖ N) = τ N.trace := by
   simp [piEndTrace_apply, Matrix.trace, map_sum]
 
-/-- Integration by parts on `ι → A`: if `τ ∘ D = 0`, the trace of the derivative of an
-endomorphism along the coordinate connection vanishes. -/
+/-- Integration by parts on $`\iota \to A`: if $`\tau \circ D = 0`, the trace of the derivative of
+an endomorphism along the coordinate connection vanishes. -/
 theorem piEndTrace_derivativeEnd_coordinate_eq_zero {D : derivationLieAlgebra k A}
     (hD : ∀ x, τ ((D : Module.End k A) x) = 0) (T : (ι → A) →ₗ[Aᵐᵒᵖ] (ι → A)) :
     piEndTrace τ (derivativeEnd (coordinate D ι) T) = 0 := by
@@ -132,8 +142,8 @@ section Range
 
 variable (τ : A →+ M) (p : (ι → A) →ₗ[Aᵐᵒᵖ] (ι → A))
 
-/-- An endomorphism of the range of `p`, extended by zero on the kernel of `p` when `p` is
-idempotent: `x ↦ S (p x)`. -/
+/-- An endomorphism of the range of {lean}`p`, extended by zero on the kernel of {lean}`p` when
+{lean}`p` is idempotent: $`x \mapsto S(p(x))`. -/
 def rangeEndExtend :
     (LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.range p) →+ ((ι → A) →ₗ[Aᵐᵒᵖ] (ι → A)) where
   toFun S := (LinearMap.range p).subtype ∘ₗ S ∘ₗ p.rangeRestrict
@@ -147,38 +157,38 @@ theorem rangeEndExtend_apply (S : LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap
 
 variable {p}
 
-/-- For an idempotent `p`, extension by zero is multiplicative. -/
+/-- For an idempotent {lean}`p`, extension by zero is multiplicative. -/
 theorem rangeEndExtend_mul (hp : IsIdempotentElem p)
     (S S' : LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.range p) :
     rangeEndExtend p (S * S') = rangeEndExtend p S * rangeEndExtend p S' := by
   refine LinearMap.ext fun x ↦ ?_
   simp [LinearMap.IsIdempotentElem.rangeRestrict_coe hp]
 
-/-- For an idempotent `p`, the extension by zero of an endomorphism of the range of `p` vanishes
-on the kernel of `p`. -/
+/-- For an idempotent {lean}`p`, the extension by zero of an endomorphism of the range of {lean}`p`
+vanishes on the kernel of {lean}`p`. -/
 theorem rangeEndExtend_mul_proj (hp : IsIdempotentElem p)
     (S : LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.range p) :
     rangeEndExtend p S * p = rangeEndExtend p S := by
   refine LinearMap.ext fun x ↦ ?_
   simp [LinearMap.IsIdempotentElem.rangeRestrict_apply_self hp]
 
-/-- For an idempotent `p`, the extension by zero of an endomorphism of the range of `p` takes
-values in the range of `p`, so `p` fixes its values. -/
+/-- For an idempotent {lean}`p`, the extension by zero of an endomorphism of the range of {lean}`p`
+takes values in the range of {lean}`p`, so {lean}`p` fixes its values. -/
 theorem apply_rangeEndExtend (hp : IsIdempotentElem p)
     (S : LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.range p) (x : ι → A) :
     p (rangeEndExtend p S x) = rangeEndExtend p S x := by
   rw [rangeEndExtend_apply]
   exact (LinearMap.IsIdempotentElem.mem_range_iff hp).mp (S _).property
 
-/-- For an idempotent `p`, the extension by zero of an endomorphism of the range of `p` takes
-values in the range of `p`. -/
+/-- For an idempotent {lean}`p`, the extension by zero of an endomorphism of the range of {lean}`p`
+takes values in the range of {lean}`p`. -/
 theorem proj_mul_rangeEndExtend (hp : IsIdempotentElem p)
     (S : LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.range p) :
     p * rangeEndExtend p S = rangeEndExtend p S :=
   LinearMap.ext fun x ↦ by rw [mul_apply_eq_comp, apply_rangeEndExtend hp]
 
-/-- The extension by zero of the derivative of `S` along the projection of the coordinate
-connection is `p [D, T] p`, with `T` the extension by zero of `S`. -/
+/-- The extension by zero of the derivative of {lean}`S` along the projection of the coordinate
+connection is $`p [D, T] p`, with $`T` the extension by zero of {lean}`S`. -/
 theorem rangeEndExtend_derivativeEnd_project_coordinate (hp : IsIdempotentElem p)
     (D : derivationLieAlgebra k A) (S : LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.range p) :
     rangeEndExtend p (derivativeEnd (project (coordinate D ι) p hp) S) =
@@ -193,9 +203,9 @@ theorem rangeEndExtend_derivativeEnd_project_coordinate (hp : IsIdempotentElem p
 
 variable [Fintype ι] [DecidableEq ι] (p)
 
-/-- The `τ`-trace of a right-module endomorphism of the range of `p`: the trace on `ι → A` of
-its extension `x ↦ S (p x)`. For an idempotent `p` this is the extension by zero on the kernel
-of `p`. -/
+/-- The {lean}`τ`-trace of a right-module endomorphism of the range of {lean}`p`: the trace on
+$`\iota \to A` of its extension $`x \mapsto S(p(x))`. For an idempotent {lean}`p` this is the
+extension by zero on the kernel of {lean}`p`. -/
 def rangeEndTrace : (LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.range p) →+ M :=
   (piEndTrace τ).comp (rangeEndExtend p)
 
@@ -205,14 +215,14 @@ theorem rangeEndTrace_apply (S : LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.
 
 variable {τ p}
 
-/-- The `τ`-trace on the range of an idempotent vanishes on commutators. -/
+/-- The {lean}`τ`-trace on the range of an idempotent vanishes on commutators. -/
 theorem rangeEndTrace_mul_comm (hτ : ∀ x y, τ (x * y) = τ (y * x)) (hp : IsIdempotentElem p)
     (S S' : LinearMap.range p →ₗ[Aᵐᵒᵖ] LinearMap.range p) :
     rangeEndTrace τ p (S * S') = rangeEndTrace τ p (S' * S) := by
   simp only [rangeEndTrace_apply, rangeEndExtend_mul hp, piEndTrace_mul_comm hτ]
 
-/-- Integration by parts on the range of an idempotent: if `τ ∘ D = 0`, the trace of the
-derivative `[c, S]` of an endomorphism along any connection `c` along `D` vanishes. -/
+/-- Integration by parts on the range of an idempotent: if $`\tau \circ D = 0`, the trace of the
+derivative $`[c, S]` of an endomorphism along any connection {lean}`c` along {lean}`D` vanishes. -/
 theorem rangeEndTrace_derivativeEnd_eq_zero (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hp : IsIdempotentElem p) {D : derivationLieAlgebra k A}
     (hD : ∀ x, τ ((D : Module.End k A) x) = 0)
@@ -251,9 +261,9 @@ theorem rangeEndTrace_derivativeEnd_eq_zero (hτ : ∀ x y, τ (x * y) = τ (y *
 
 variable {D₁ D₂ : derivationLieAlgebra k A}
 
-/-- **Independence of the connection.** If `τ ∘ D₁ = 0` and `τ ∘ D₂ = 0`, the trace of the
-curvature of connections along `D₁` and `D₂` on the range of an idempotent does not depend on
-the connections. -/
+/-- *Independence of the connection.* If $`\tau \circ D_1 = 0` and $`\tau \circ D_2 = 0`, the trace
+of the curvature of connections along {lean}`D₁` and {lean}`D₂` on the range of an idempotent does
+not depend on the connections. -/
 theorem rangeEndTrace_curvature_eq (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hp : IsIdempotentElem p)
     (hD₁ : ∀ x, τ ((D₁ : Module.End k A) x) = 0) (hD₂ : ∀ x, τ ((D₂ : Module.End k A) x) = 0)
@@ -269,7 +279,7 @@ theorem rangeEndTrace_curvature_eq (hτ : ∀ x y, τ (x * y) = τ (y * x))
   abel
 
 /-- The trace of the curvature of the projected coordinate connections on the range of an
-idempotent `p` is the trace of `p ([D₁, p] [D₂, p] - [D₂, p] [D₁, p])`. -/
+idempotent {lean}`p` is the trace of $`p ([D_1, p] [D_2, p] - [D_2, p] [D_1, p])`. -/
 theorem rangeEndTrace_curvature_project_coordinate (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hp : IsIdempotentElem p) (hD : Commute (D₁ : Module.End k A) (D₂ : Module.End k A)) :
     rangeEndTrace τ p
@@ -296,11 +306,12 @@ section CurvatureTrace
 variable [Module k M] [Fintype ι] [DecidableEq ι] {τ : A →ₗ[k] M}
   {D₁ D₂ : derivationLieAlgebra k A}
 
-/-- **The curvature-trace formula.** Let `τ` be a trace and `D₁, D₂` commuting derivations with
-`τ ∘ Dⱼ = 0`. For any connections `c₁, c₂` along `D₁, D₂` on the range of an idempotent matrix
-`e` acting on `ι → A` by left multiplication, the `τ`-trace of the curvature `[c₁, c₂]` is the
-matrix extension `φ#Tr` of `φ (a₀, a₁, a₂) = τ (a₀ (D₁a₁ D₂a₂ - D₂a₁ D₁a₂))` evaluated at
-`(e, e, e)`. -/
+/-- *The curvature-trace formula.* Let {lean}`τ` be a trace and $`D_1, D_2` commuting derivations
+with $`\tau \circ D_j = 0`. For any connections $`c_1, c_2` along $`D_1, D_2` on the range of an
+idempotent matrix {lean}`e` acting on $`\iota \to A` by left multiplication, the {lean}`τ`-trace of
+the curvature $`[c_1, c_2]` is the matrix extension $`\varphi \# \operatorname{Tr}` of
+$`\varphi(a_0, a_1, a_2) = \tau(a_0(D_1 a_1 \, D_2 a_2 - D_2 a_1 \, D_1 a_2))` evaluated at
+$`(e, e, e)`. -/
 theorem rangeEndTrace_curvature_eq_matrixCochainExtension
     (hτ : ∀ x y, τ (x * y) = τ (y * x))
     (hD₁ : ∀ x, τ ((D₁ : Module.End k A) x) = 0) (hD₂ : ∀ x, τ ((D₂ : Module.End k A) x) = 0)

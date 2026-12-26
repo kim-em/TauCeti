@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.CyclicCohomology.Continuous.Basic
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
 
+set_option doc.verso true
+
 /-!
 # Bounded-convergence topology of continuous cyclic cochain operators
 
 The cyclic, Hochschild and mixed-complex operators on jointly continuous multilinear
 cochains are continuous for uniform convergence on bounded sets of tuples. We use the
-native topology on `ContinuousMultilinearMap` from Mathlib. By
-`Bornology.isVonNBounded_pi_iff`, bounded sets of tuples are contained in products of
+native topology on {name}`ContinuousMultilinearMap` from Mathlib. By
+{name}`Bornology.isVonNBounded_pi_iff`, bounded sets of tuples are contained in products of
 bounded coordinate sets, so this is also uniform convergence on products of bounded sets.
 
 In particular the cyclic Hochschild differential is continuous on the cyclic subspaces
@@ -27,12 +29,12 @@ complex of its forced unitization is asserted here.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §§1.1, 2.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§1.1, 2.1.
 
 The topology is Mathlib's native topology on continuous multilinear maps. Operator
-continuity reuses `UniformOnFun.precomp_uniformContinuous`, and the bounded-image
-argument reuses `Bornology.IsVonNBounded.image_multilinear'`.
+continuity reuses {name}`UniformOnFun.precomp_uniformContinuous`, and the bounded-image
+argument reuses {name}`Bornology.IsVonNBounded.image_multilinear'`.
 -/
 
 public section

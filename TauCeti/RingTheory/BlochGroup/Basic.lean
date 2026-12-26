@@ -16,12 +16,13 @@ set_option doc.verso true
 /-!
 # The Bloch boundary and the Bloch group of a commutative ring
 
-Let $`A` be a commutative ring and write `U(A) = Additive Aˣ` for its group of units, written
-additively. The _Bloch boundary_ is the homomorphism `∂ : P(A) → antisymSquare ℤ U(A)` from the
-pre-Bloch group to the antisymmetric tensor cokernel of $`U(A)`, sending the symbol $`[x]` of an
-exceptional unit $`x` to $`x \land (1 - x)`. The _Bloch group_ $`B(A)` is its kernel, a subgroup of
-$`P(A)`. Over a field $`F` these are Suslin's boundary $`[x] \mapsto x \land (1 - x)` and Bloch
-group $`B(F)`, the target of the map from indecomposable $`K_3(F)`.
+Let $`A` be a commutative ring and write $`U(A) = \operatorname{Additive}(A^\times)` for its group
+of units, written additively. The _Bloch boundary_ is the homomorphism
+$`\partial : P(A) \to \operatorname{antisymSquare}(\mathbb{Z}, U(A))` from the pre-Bloch group to
+the antisymmetric tensor cokernel of $`U(A)`, sending the symbol $`[x]` of an exceptional unit $`x`
+to $`x \land (1 - x)`. The _Bloch group_ $`B(A)` is its kernel, a subgroup of $`P(A)`. Over a field
+$`F` these are Suslin's boundary $`[x] \mapsto x \land (1 - x)` and Bloch group $`B(F)`, the target
+of the map from indecomposable $`K_3(F)`.
 
 The boundary is well defined because the boundary of the five-term element of an admissible pair
 $`(x, y)` is $`a \land c + c \land a = 0`, where $`a = x` and $`c = (1 - x)/(1 - y)`: every argument
@@ -33,13 +34,15 @@ multiplicative relations are used, so the argument works over every commutative 
 The target is the antisymmetric tensor cokernel, in which $`a \land a` need not vanish, and not the
 exterior square. This matters: over $`\mathbb{F}_5` the boundary of $`[3]` is the diagonal class
 $`3 \land 3`, which is nonzero because $`3` is not a square, so $`[3] \notin B(\mathbb{F}_5)`
-(`TauCeti.preBlochSymbol_three_notMem_blochGroup_zmod_five`); the exterior square of the cyclic
-group $`\mathbb{F}_5^x` is zero, so the boundary into it vanishes on all of $`P(\mathbb{F}_5)`.
+({name (scope := "TauCeti.RingTheory.BlochGroup.SmallField")}`TauCeti.preBlochSymbol_three_notMem_blochGroup_zmod_five`);
+the exterior square of the cyclic group $`\mathbb{F}_5^x` is zero, so the boundary into it vanishes
+on all of $`P(\mathbb{F}_5)`.
 
 ## Main definitions
 
-* `TauCeti.preBloch.boundary A`: the Bloch boundary `P(A) →+ antisymSquare ℤ (Additive Aˣ)`.
-* `TauCeti.blochGroup A`: the Bloch group, the kernel of the boundary.
+* {forward}`TauCeti.preBloch.boundary` of $`A`: the Bloch boundary an additive homomorphism from
+  $`P(A)` to $`\operatorname{antisymSquare}(\mathbb{Z}, \operatorname{Additive}(A^\times))`.
+* {forward}`TauCeti.blochGroup` of $`A`: the Bloch group, the kernel of the boundary.
 * {forward}`TauCeti.blochGroup.map`: the homomorphism of Bloch groups induced by a ring
   homomorphism.
 
@@ -56,7 +59,8 @@ group $`\mathbb{F}_5^x` is zero, so the boundary into it vanishes on all of $`P(
 * {forward}`TauCeti.preBloch.boundary_preBlochSymbol_add_preBlochSymbol_inv`: over a field,
   $`\partial([u] + [u^{-1}]) = u \land (-u)` for every unit $`u`.
 * {forward}`TauCeti.blochGroup.exact_subtype_boundary`:
-  `0 → B(A) → P(A) → antisymSquare ℤ (Additive Aˣ)` is exact.
+  $`0 \to B(A) \to P(A) \to \operatorname{antisymSquare}(\mathbb{Z}, \operatorname{Additive}(A^\times))`
+  is exact.
 * {forward}`TauCeti.preBlochSymbol_add_preBlochSymbol_one_sub_mem_blochGroup`:
   $`[x] + [1 - x] \in B(A)` for every $`x`.
 * {forward}`TauCeti.blochGroup_eq_zmultiples_nsmul`: if $`g` generates $`P(A)` and its boundary has
@@ -124,11 +128,11 @@ private theorem boundaryAux_fiveTerm {x y : A} (h : IsFiveTermAdmissible x y) :
   abel
 
 variable (A) in
-/-- The _Bloch boundary_ `∂ : P(A) → antisymSquare ℤ (Additive Aˣ)` of a commutative ring {lean}`A`,
-sending the symbol $`[x]` of an exceptional unit $`x` to $`x \land (1 - x)`
-({forward}`TauCeti.preBloch.boundary_preBlochSymbol`). Its kernel is the Bloch group
-{lean}`TauCeti.blochGroup A`. Over a field it is Suslin's boundary $`[x] \mapsto x \land (1 - x)`,
-with $`\partial[1] = 0`. -/
+/-- The _Bloch boundary_ $`\partial : P(A) \to` {lean}`antisymSquare ℤ (Additive Aˣ)` of a
+commutative ring {lean}`A`, sending the symbol $`[x]` of an exceptional unit $`x` to
+$`x \land (1 - x)` ({forward}`TauCeti.preBloch.boundary_preBlochSymbol`). Its kernel is the Bloch
+group {lean}`TauCeti.blochGroup A`. Over a field it is Suslin's boundary
+$`[x] \mapsto x \land (1 - x)`, with $`\partial[1] = 0`. -/
 noncomputable def boundary : preBloch A →+ antisymSquare ℤ (Additive Aˣ) :=
   lift boundaryAux (fun _ => boundaryAux_of_notMem) fun _ _ => boundaryAux_fiveTerm
 
@@ -164,7 +168,7 @@ theorem boundary_preBlochSymbol {x : A} (hx : IsUnit x) (hx1 : IsUnit (1 - x)) :
   rw [← boundary_preBlochSymbol_coe (by rw [IsUnit.unit_spec, IsUnit.unit_spec, add_sub_cancel]),
     IsUnit.unit_spec]
 
-/-- Over a field, the boundary of the symbol of `x ∉ {0, 1}` is $`x \land (1 - x)`. -/
+/-- Over a field, the boundary of the symbol of $`x \notin \{0, 1\}` is $`x \land (1 - x)`. -/
 theorem boundary_preBlochSymbol_mk0 {F : Type*} [Field F] {x : F} (hx : x ≠ 0)
     (hx1 : 1 - x ≠ 0) :
     boundary F (preBlochSymbol x) =
@@ -272,8 +276,9 @@ theorem blochGroup_eq_zmultiples_nsmul {g : preBloch A} {n : ℕ}
 namespace blochGroup
 
 variable (A) in
-/-- The sequence `0 → B(A) → P(A) → antisymSquare ℤ (Additive Aˣ)` is exact at $`P(A)`: the
-Bloch group is the kernel of the Bloch boundary. -/
+/-- The sequence
+$`0 \to B(A) \to P(A) \to \operatorname{antisymSquare}(\mathbb{Z}, \operatorname{Additive}(A^\times))`
+is exact at $`P(A)`: the Bloch group is the kernel of the Bloch boundary. -/
 theorem exact_subtype_boundary :
     Function.Exact (blochGroup A).subtype (preBloch.boundary A) := fun z =>
   ⟨fun hz => ⟨⟨z, mem_blochGroup.2 hz⟩, rfl⟩, by rintro ⟨w, rfl⟩; exact mem_blochGroup.1 w.property⟩

@@ -10,6 +10,8 @@ import TauCeti.RingTheory.Localization.LocalizationLocalization
 import TauCeti.RingTheory.Localization.Module
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
 
+set_option doc.verso true
+
 /-!
 # Cohen–Macaulay rings
 
@@ -19,7 +21,7 @@ ring this agrees with the module-theoretic definition. These criteria use locali
 Cohen–Macaulay modules, rather than imposing a common dimension on the components.
 
 The predicate is invariant under ring isomorphisms and passes to arbitrary localizations.
-It is also equivalent, for Noetherian rings, to satisfying all of Serre's conditions `(S_n)`.
+It is also equivalent, for Noetherian rings, to satisfying all of Serre's conditions $`(S_n)`.
 This gives the ring-theoretic interface for the affine-local definition on schemes.
 
 ## References
@@ -34,7 +36,7 @@ universe u v
 
 namespace TauCeti.Ring
 
-/-- A commutative ring is *Cohen–Macaulay* if it is Noetherian and its localization at every
+/-- A commutative ring is _Cohen–Macaulay_ if it is Noetherian and its localization at every
 prime is Cohen–Macaulay over itself. Stacks, Definition 10.103.12 (0AAH). -/
 @[stacks 0AAH]
 class IsCohenMacaulay (R : Type u) [CommRing R] : Prop extends IsNoetherianRing R where
@@ -55,7 +57,7 @@ theorem isCohenMacaulay_iff_forall_localization [IsNoetherianRing R] :
       Module.IsCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p) := by
   rw [isCohenMacaulay_iff, and_iff_right (inferInstance : IsNoetherianRing R)]
 
-/-- A Noetherian ring is Cohen–Macaulay exactly when it satisfies `(S_n)` for every `n`. -/
+/-- A Noetherian ring is Cohen–Macaulay exactly when it satisfies $`(S_n)` for every $`n`. -/
 theorem isCohenMacaulay_iff_forall_satisfiesSerreS [IsNoetherianRing R] :
     IsCohenMacaulay R ↔ ∀ n, Module.SatisfiesSerreS n R R := by
   rw [isCohenMacaulay_iff_forall_localization]

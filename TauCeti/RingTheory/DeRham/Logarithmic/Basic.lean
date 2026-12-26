@@ -12,48 +12,61 @@ import TauCeti.Algebra.Homology.DG.Algebra.Cohomology
 import TauCeti.LinearAlgebra.ExteriorPower.RestrictScalars
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.DeRham.FormallyEtale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic differential forms along a normal crossings divisor
 
-Let `R` be a commutative `A`-algebra, `f : R`, and `T = R[1/f]` the localization away from `f`.
-A form `η ∈ Ωᵖ_(T/A)` has *at most a simple pole along `f = 0`* when `f • η` extends to a regular
-`p`-form on `R` (`simplePoleForms`), and is *logarithmic along `f = 0`* when both `f • η` and
-`f • dη` extend to regular forms on `R` (`logForms`, Deligne, Prop. (3.1.3)(i)). These form a
-cochain subcomplex `TauCeti.DeRham.logComplex A R T f`. Every unit `u : Tˣ` has a closed ordinary
-`1`-form `TauCeti.DeRham.dlogForm A T u = u⁻¹ du`, which lies in `logForms A R T f 1` when
-`(u : T) = algebraMap R T g` for a divisor `g ∣ f` (`TauCeti.DeRham.dlogForm_mem_logForms`).
+Let $`R` be a commutative $`A`-algebra, $`f : R`, and $`T = R[1/f]` the localization away from $`f`.
+A form $`\eta \in \Omega^p_{T/A}` has _at most a simple pole along $`f = 0`_ when $`f \cdot \eta`
+extends to a regular $`p`-form on $`R`
+({forward (full := TauCeti.DeRham.simplePoleForms)}`simplePoleForms`), and is _logarithmic along
+$`f = 0`_ when both $`f \cdot \eta` and $`f \cdot d\eta` extend to regular forms on $`R`
+({forward (full := TauCeti.DeRham.logForms)}`logForms`, Deligne, Prop. (3.1.3)(i)). These form a
+cochain subcomplex {forward}`TauCeti.DeRham.logComplex` of $`A`, $`R`, $`T`, $`f`. Every unit
+$`u : T^x` has a closed ordinary $`1`-form $`\operatorname{dlogForm}(A, T, u) = u^{-1}\,du`, which
+lies in {name}`TauCeti.DeRham.logForms` of $`A`, $`R`, $`T`, $`f` in degree $`1` when
+$`u = \operatorname{algebraMap}(R, T)(g)` in $`T` for a divisor $`g \mid f`
+({forward}`TauCeti.DeRham.dlogForm_mem_logForms`).
 
-For normal crossings coordinates `x : ι → R` and a finite subset `s : Finset ι` with
-`f = ∏ i ∈ s, x i`, assume:
-1. the differentials `D A R (x i)` form an `R`-basis `b : Module.Basis ι R Ω[R⁄A]`,
-2. each `x i` for `i ∈ s` is a non-zero-divisor in `R` (`∀ i ∈ s, x i ∈ nonZeroDivisors R`), and
-3. each `x i` for `i ∈ s` cancels products of the other divisor factors:
-   `∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y`.
+For normal crossings coordinates $`x : \iota \to R` and a finite subset $`s \subseteq \iota` with
+$`f = \prod_{i \in s} x(i)`, assume:
+1. the differentials $`D(A, R, x(i))` form an $`R`-basis $`b`, a {name}`Module.Basis` indexed by
+   $`\iota` of $`\Omega[R/A]`,
+2. each $`x(i)` for $`i \in s` is a non-zero-divisor in $`R`
+   ($`\forall i \in s,\ x(i) \in \operatorname{nonZeroDivisors}(R)`), and
+3. each $`x(i)` for $`i \in s` cancels products of the other divisor factors:
+   $`\forall i \in s,\ \forall t \subseteq s,\ i \notin t \to \forall y,\ x(i) \mid \left(\prod_{j \in t} x(j)\right) y \to x(i) \mid y`.
 
-Under these hypotheses, logarithmic `n`-forms admit an explicit `R`-basis
-`TauCeti.DeRham.logFormsBasis` indexed by `Set.powersetCard ι n`, are free over `R`
-(`TauCeti.DeRham.free_logForms`), and—when `ι` is finite and `R` satisfies
-`StrongRankCondition R`—have `R`-rank `(Fintype.card ι).choose n`
-(`TauCeti.DeRham.finrank_logForms`). In degree one they have basis `dx i / x i` (`i ∈ s`) and
-`dx j` (`j ∉ s`) (`TauCeti.DeRham.logFormsBasisOne`), and exterior multiplication gives
-`⋀[R]^n Ω¹(log D) ≃ₗ[R] Ωⁿ(log D)` (`TauCeti.DeRham.exteriorPowerLogFormsEquiv`) as well as
-wedge closure across degrees (`TauCeti.DeRham.wedge_mem_logForms`,
-`TauCeti.DeRham.logFormsWedge`).
+Under these hypotheses, logarithmic $`n`-forms admit an explicit $`R`-basis
+{forward}`TauCeti.DeRham.logFormsBasis` indexed by {forward_lean}`Set.powersetCard ι n`, are free
+over $`R` ({forward}`TauCeti.DeRham.free_logForms`), and—when $`\iota` is finite and $`R` satisfies
+{name}`StrongRankCondition` $`R`—have $`R`-rank $`\binom{\operatorname{card}(\iota)}{n}`
+({forward}`TauCeti.DeRham.finrank_logForms`). In degree one they have basis
+$`\operatorname{dx}(i) / x(i)` ($`i \in s`) and $`\operatorname{dx}(j)` ($`j \notin s`)
+({forward}`TauCeti.DeRham.logFormsBasisOne`), and exterior multiplication gives an $`R`-linear
+isomorphism $`\bigwedge_R^n \Omega^1(\log D) \simeq \Omega^n(\log D)`
+({forward}`TauCeti.DeRham.exteriorPowerLogFormsEquiv`) as well as wedge closure across degrees
+({forward}`TauCeti.DeRham.wedge_mem_logForms`, {forward}`TauCeti.DeRham.logFormsWedge`).
 
 ## Main definitions
 
-* `TauCeti.DeRham.simplePoleForms`, `TauCeti.DeRham.logForms`: simple-pole and logarithmic forms.
-* `TauCeti.DeRham.logD`, `TauCeti.DeRham.logComplex`, `TauCeti.DeRham.logComplexInclusion`:
-  logarithmic de Rham differential, complex, and inclusion into `complex A T`.
-* `TauCeti.DeRham.logFormsBasis`, `TauCeti.DeRham.logFormsBasisOne`,
-  `TauCeti.DeRham.exteriorPowerLogFormsEquiv`, `TauCeti.DeRham.logFormsWedge`:
-  bases, `⋀ⁿ Ω¹(log D) ≃ₗ Ωⁿ(log D)`, and wedge multiplication in normal crossings coordinates.
+* {forward}`TauCeti.DeRham.simplePoleForms`, {forward}`TauCeti.DeRham.logForms`: simple-pole and
+  logarithmic forms.
+* {forward}`TauCeti.DeRham.logD`, {forward}`TauCeti.DeRham.logComplex`,
+  {forward}`TauCeti.DeRham.logComplexInclusion`: logarithmic de Rham differential, complex, and
+  inclusion into $`\operatorname{complex}(A, T)`.
+* {forward}`TauCeti.DeRham.logFormsBasis`, {forward}`TauCeti.DeRham.logFormsBasisOne`,
+  {forward}`TauCeti.DeRham.exteriorPowerLogFormsEquiv`, {forward}`TauCeti.DeRham.logFormsWedge`:
+  bases, a linear isomorphism $`\bigwedge^n \Omega^1(\log D) \simeq \Omega^n(\log D)`, and wedge
+  multiplication in normal crossings coordinates.
 
 ## References
 
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), (3.1.2) and Prop. (3.1.3)(i).
-* K. Saito, *Theory of logarithmic differential forms and logarithmic vector fields*,
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), (3.1.2) and Prop. (3.1.3)(i).
+* K. Saito, _Theory of logarithmic differential forms and logarithmic vector fields_,
   J. Fac. Sci. Univ. Tokyo Sect. IA Math. 27 (1980), §1.
 -/
 
@@ -72,8 +85,8 @@ variable {A R T : Type*} [CommRing A] [CommRing R] [CommRing T] [Algebra A R] [A
 
 variable (A R T)
 
-/-- `n`-forms on `T` over `A` with at most a simple pole along `f : R`: those `η` for which
-`f • η` lies in the image of `Ωⁿ_(R/A) → Ωⁿ_(T/A)`. -/
+/-- {lean}`n`-forms on {lean}`T` over {lean}`A` with at most a simple pole along $`f : R`: those
+$`\eta` for which $`f \cdot \eta` lies in the image of $`\Omega^n_{R/A} \to \Omega^n_{T/A}`. -/
 noncomputable def simplePoleForms (f : R) (n : ℕ) : Submodule R (Forms A T n) :=
   ((LinearMap.range (pullbackTowerLinear A R T n)).comap (LinearMap.lsmul R (Forms A T n) f)).copy
     {η | f • η ∈ Set.range (pullback (IsScalarTower.toAlgHom A R T) n)} (by
@@ -83,18 +96,20 @@ noncomputable def simplePoleForms (f : R) (n : ℕ) : Submodule R (Forms A T n) 
 
 variable {A R T}
 
-/-- Membership in `simplePoleForms A R T f n`. -/
+/-- Membership in {lean}`simplePoleForms A R T f n`. -/
 theorem mem_simplePoleForms_iff (f : R) (n : ℕ) (η : Forms A T n) :
     η ∈ simplePoleForms A R T f n ↔ f • η ∈ Set.range (pullback (IsScalarTower.toAlgHom A R T) n) :=
   Iff.rfl
 
-/-- Every regular form on `R` pulls back to a form with at most a simple pole along `f`. -/
+/-- Every regular form on {lean}`R` pulls back to a form with at most a simple pole along {lean}`f`.
+-/
 theorem pullback_mem_simplePoleForms (f : R) (n : ℕ) (ω : Forms A R n) :
     pullback (IsScalarTower.toAlgHom A R T) n ω ∈ simplePoleForms A R T f n := by
   rw [mem_simplePoleForms_iff]
   exact ⟨f • ω, pullback_toAlgHom_smul f ω⟩
 
-/-- On the localization `T = R[1/f]`, `(1 / f) • f* ω` has at most a simple pole along `f`. -/
+/-- On the localization $`T = R[1/f]`, $`(1 / f) \cdot f^* \omega` has at most a simple pole along
+{lean}`f`. -/
 theorem invSelf_smul_pullback_mem_simplePoleForms (f : R) [IsLocalization.Away f T]
     (n : ℕ) (ω : Forms A R n) :
     IsLocalization.Away.invSelf (S := T) f • pullback (IsScalarTower.toAlgHom A R T) n ω ∈
@@ -104,7 +119,8 @@ theorem invSelf_smul_pullback_mem_simplePoleForms (f : R) [IsLocalization.Away f
     rw [← IsScalarTower.algebraMap_smul (R := R) (A := T), smul_smul,
       IsLocalization.Away.mul_invSelf, one_smul]⟩
 
-/-- Multiplying `f` on the left by a unit of `R` does not change `simplePoleForms`. -/
+/-- Multiplying {lean}`f` on the left by a unit of {lean}`R` does not change
+{name}`simplePoleForms`. -/
 theorem simplePoleForms_unit_mul (u : Rˣ) (f : R) (n : ℕ) :
     simplePoleForms A R T ((u : R) * f) n = simplePoleForms A R T f n := by
   ext η
@@ -112,12 +128,13 @@ theorem simplePoleForms_unit_mul (u : Rˣ) (f : R) (n : ℕ) :
     LinearMap.lsmul_apply, mul_smul]
   exact Submodule.smul_mem_iff_of_isUnit _ u.isUnit
 
-/-- Multiplying `f` on the right by a unit of `R` does not change `simplePoleForms`. -/
+/-- Multiplying {lean}`f` on the right by a unit of {lean}`R` does not change
+{name}`simplePoleForms`. -/
 theorem simplePoleForms_mul_unit (f : R) (u : Rˣ) (n : ℕ) :
     simplePoleForms A R T (f * (u : R)) n = simplePoleForms A R T f n := by
   rw [mul_comm, simplePoleForms_unit_mul]
 
-/-- Along `1`, a form has at most a simple pole iff it is regular. -/
+/-- Along $`1`, a form has at most a simple pole iff it is regular. -/
 @[simp]
 theorem mem_simplePoleForms_one_iff (n : ℕ) (η : Forms A T n) :
     η ∈ simplePoleForms A R T 1 n ↔
@@ -140,8 +157,9 @@ private theorem smul_d_smul_mem_range {f : R} {n : ℕ} {η : Forms A T n} (r : 
 
 variable (A R T)
 
-/-- **Logarithmic differential forms** along `f : R`: the `R`-submodule of `Forms A T n`
-consisting of forms `η` such that both `f • η` and `f • d η` come from regular forms on `R`. -/
+/-- *Logarithmic differential forms* along $`f : R`: the {lean}`R`-submodule of {lean}`Forms A T n`
+consisting of forms $`\eta` such that both $`f \cdot \eta` and $`f \cdot d \eta` come from regular
+forms on {lean}`R`. -/
 noncomputable def logForms (f : R) (n : ℕ) : Submodule R (Forms A T n) where
   carrier := {η | f • η ∈ Set.range (pullback (IsScalarTower.toAlgHom A R T) n) ∧
     f • d A T n η ∈ Set.range (pullback (IsScalarTower.toAlgHom A R T) (n + 1))}
@@ -154,44 +172,44 @@ noncomputable def logForms (f : R) (n : ℕ) : Submodule R (Forms A T n) where
 
 variable {A R T}
 
-/-- Membership in `logForms A R T f n`. -/
+/-- Membership in {lean}`logForms A R T f n`. -/
 theorem mem_logForms_iff (f : R) (n : ℕ) (η : Forms A T n) :
     η ∈ logForms A R T f n ↔ f • η ∈ Set.range (pullback (IsScalarTower.toAlgHom A R T) n) ∧
       f • d A T n η ∈ Set.range (pullback (IsScalarTower.toAlgHom A R T) (n + 1)) := Iff.rfl
 
-/-- Every logarithmic form has at most a simple pole along `f`. -/
+/-- Every logarithmic form has at most a simple pole along {lean}`f`. -/
 theorem logForms_le_simplePoleForms (f : R) (n : ℕ) :
     logForms A R T f n ≤ simplePoleForms A R T f n := fun _ h ↦ h.1
 
-/-- Every regular form on `R` pulls back to a logarithmic form along `f`. -/
+/-- Every regular form on {lean}`R` pulls back to a logarithmic form along {lean}`f`. -/
 theorem pullback_mem_logForms (f : R) (n : ℕ) (ω : Forms A R n) :
     pullback (IsScalarTower.toAlgHom A R T) n ω ∈ logForms A R T f n :=
   ⟨pullback_mem_simplePoleForms f n ω,
     by rw [← pullback_d]; exact pullback_mem_simplePoleForms f (n + 1) (d A R n ω)⟩
 
-/-- The de Rham differential maps logarithmic `n`-forms to logarithmic `(n + 1)`-forms. -/
+/-- The de Rham differential maps logarithmic {lean}`n`-forms to logarithmic $`(n + 1)`-forms. -/
 theorem d_mem_logForms {f : R} {n : ℕ} {η : Forms A T n} (hη : η ∈ logForms A R T f n) :
     d A T n η ∈ logForms A R T f (n + 1) := ⟨hη.2, ⟨0, by simp⟩⟩
 
-/-- Multiplying `f` on the left by a unit of `R` does not change `logForms`. -/
+/-- Multiplying {lean}`f` on the left by a unit of {lean}`R` does not change {name}`logForms`. -/
 theorem logForms_unit_mul (u : Rˣ) (f : R) (n : ℕ) :
     logForms A R T ((u : R) * f) n = logForms A R T f n := by
   ext η
   exact and_congr (SetLike.ext_iff.mp (simplePoleForms_unit_mul (A := A) (T := T) u f n) η)
     (SetLike.ext_iff.mp (simplePoleForms_unit_mul (A := A) (T := T) u f (n + 1)) (d A T n η))
 
-/-- Multiplying `f` on the right by a unit of `R` does not change `logForms`. -/
+/-- Multiplying {lean}`f` on the right by a unit of {lean}`R` does not change {name}`logForms`. -/
 theorem logForms_mul_unit (f : R) (u : Rˣ) (n : ℕ) :
     logForms A R T (f * (u : R)) n = logForms A R T f n := by rw [mul_comm, logForms_unit_mul]
 
-/-- Along `1` (empty divisor), a form is logarithmic iff it is regular. -/
+/-- Along $`1` (empty divisor), a form is logarithmic iff it is regular. -/
 @[simp]
 theorem mem_logForms_one_iff (n : ℕ) (η : Forms A T n) :
     η ∈ logForms A R T 1 n ↔ η ∈ Set.range (pullback (IsScalarTower.toAlgHom A R T) n) :=
   ⟨fun h ↦ (mem_simplePoleForms_one_iff n η).mp h.1,
     fun ⟨ω, hω⟩ ↦ hω ▸ pullback_mem_logForms 1 n ω⟩
 
-/-- In top degree (where `(n + 1)`-forms vanish), every form with at most a simple pole is
+/-- In top degree (where $`(n + 1)`-forms vanish), every form with at most a simple pole is
 logarithmic. -/
 theorem logForms_eq_simplePoleForms_of_subsingleton (f : R) (n : ℕ)
     [Subsingleton (Forms A T (n + 1))] :
@@ -199,8 +217,8 @@ theorem logForms_eq_simplePoleForms_of_subsingleton (f : R) (n : ℕ)
   refine le_antisymm (logForms_le_simplePoleForms f n) fun η hη ↦ ⟨hη, ⟨0, ?_⟩⟩
   rw [Subsingleton.elim (d A T n η) 0, smul_zero, map_zero]
 
-/-- If `u : Tˣ` has underlying element `algebraMap R T g` with `g ∣ f`, then `du / u` is
-logarithmic along `f`. -/
+/-- If $`u : T^x` has underlying element {lean}`algebraMap R T g` with $`g \mid f`, then $`du / u`
+is logarithmic along {lean}`f`. -/
 theorem dlogForm_mem_logForms {f g : R} (hdvd : g ∣ f) (u : Tˣ)
     (hu : (u : T) = algebraMap R T g) : dlogForm A T u ∈ logForms A R T f 1 := by
   obtain ⟨c, rfl⟩ := hdvd
@@ -220,7 +238,7 @@ section Differential
 
 variable (A R T)
 
-/-- The de Rham differential restricted to logarithmic forms `logForms A R T f`. -/
+/-- The de Rham differential restricted to logarithmic forms {lean}`logForms A R T f`. -/
 noncomputable def logD (f : R) (n : ℕ) :
     logForms A R T f n →ₗ[A] logForms A R T f (n + 1) :=
   (d A T n).restrict (p := (logForms A R T f n).restrictScalars A)
@@ -228,7 +246,7 @@ noncomputable def logD (f : R) (n : ℕ) :
 
 variable {A R T}
 
-/-- The underlying form of `logD f n η` is `d A T n η`. -/
+/-- The underlying form of {lean}`logD A R T f n η` is {lean}`d A T n η`. -/
 @[simp]
 theorem coe_logD (f : R) (n : ℕ) (η : logForms A R T f n) :
     (logD A R T f n η : Forms A T (n + 1)) = d A T n η.val :=
@@ -236,7 +254,7 @@ theorem coe_logD (f : R) (n : ℕ) (η : logForms A R T f n) :
     (LinearMap.restrict_apply (f := d A T n) (p := (logForms A R T f n).restrictScalars A)
       (q := (logForms A R T f (n + 1)).restrictScalars A) (fun _ h ↦ d_mem_logForms h) η)
 
-/-- `logD f (n + 1) (logD f n η) = 0`. -/
+/-- {lean}`logD A R T f (n + 1) (logD A R T f n η) = 0`. -/
 @[simp]
 theorem logD_logD (f : R) (n : ℕ) (η : logForms A R T f n) :
     logD A R T f (n + 1) (logD A R T f n η) = 0 :=
@@ -254,25 +272,27 @@ section Complex
 variable (A : Type u) (R : Type*) (T : Type u) [CommRing A] [CommRing R] [CommRing T]
   [Algebra A R] [Algebra A T] [Algebra R T] [IsScalarTower A R T]
 
-/-- **The logarithmic de Rham complex** of `R` along `f`, a cochain complex of `A`-modules. -/
+/-- *The logarithmic de Rham complex* of {lean}`R` along {lean}`f`, a cochain complex of
+{lean}`A`-modules. -/
 @[expose]
 noncomputable def logComplex (f : R) : CochainComplex (ModuleCat.{u} A) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of A (logForms A R T f n))
     (fun n ↦ ModuleCat.ofHom (logD A R T f n)) fun n ↦ by ext η; simp
 
-/-- The degree-`n` object of `logComplex A R T f` is `logForms A R T f n`. -/
+/-- The degree-{lean}`n` object of {lean}`logComplex A R T f` is {lean}`logForms A R T f n`. -/
 theorem logComplex_X (f : R) (n : ℕ) :
     (logComplex A R T f).X n = ModuleCat.of A (logForms A R T f n) := by
   simp only [logComplex, CochainComplex.of_X]
 
-/-- The differential of `logComplex A R T f` from degree `n` to degree `n + 1`
-is `logD A R T f n`. -/
+/-- The differential of {lean}`logComplex A R T f` from degree {lean}`n` to degree $`n + 1`
+is {lean}`logD A R T f n`. -/
 @[simp]
 theorem logComplex_d (f : R) (n : ℕ) :
     (logComplex A R T f).d n (n + 1) = ModuleCat.ofHom (logD A R T f n) := by
   simp only [logComplex, CochainComplex.of_d]
 
-/-- The canonical inclusion of the logarithmic de Rham complex into the de Rham complex of `T`. -/
+/-- The canonical inclusion of the logarithmic de Rham complex into the de Rham complex of
+{lean}`T`. -/
 noncomputable def logComplexInclusion (f : R) : logComplex A R T f ⟶ complex A T :=
   CochainComplex.ofHom (fun n ↦ ModuleCat.ofHom ((logForms A R T f n).subtype.restrictScalars A))
     fun n ↦ by
@@ -280,14 +300,16 @@ noncomputable def logComplexInclusion (f : R) : logComplex A R T f ⟶ complex A
       ext η
       exact coe_logD f n η
 
-/-- In degree `n`, `logComplexInclusion` is the subtype inclusion into `Forms A T n`. -/
+/-- In degree {lean}`n`, {name}`logComplexInclusion` is the subtype inclusion into
+{lean}`Forms A T n`. -/
 theorem logComplexInclusion_f (f : R) (n : ℕ) :
     (logComplexInclusion A R T f).f n =
       ModuleCat.ofHom ((logForms A R T f n).subtype.restrictScalars A) := by
   -- `CochainComplex.ofHom` stores the supplied morphisms as its components.
   rfl
 
-/-- Pointwise evaluation of `logComplexInclusion` in degree `n` is the subtype coercion. -/
+/-- Pointwise evaluation of {name}`logComplexInclusion` in degree {lean}`n` is the subtype coercion.
+-/
 @[simp]
 theorem logComplexInclusion_f_apply (f : R) (n : ℕ) (η : (logComplex A R T f).X n) :
     ((logComplexInclusion A R T f).f n).hom η = (η : logForms A R T f n).val := by
@@ -296,8 +318,9 @@ theorem logComplexInclusion_f_apply (f : R) (n : ℕ) (η : (logComplex A R T f)
 
 end Complex
 
-/-- **Pullback of logarithmic forms.** A commutative square of `A`-algebras carrying `f` to a
-divisor of `f'` pulls back logarithmic forms along `f` to logarithmic forms along `f'`. -/
+/-- *Pullback of logarithmic forms.* A commutative square of {lean}`A`-algebras carrying {lean}`f`
+to a divisor of {lean}`f'` pulls back logarithmic forms along {lean}`f` to logarithmic forms along
+{lean}`f'`. -/
 theorem pullback_mem_logForms_of_dvd {R' T' : Type*} [CommRing R'] [CommRing T'] [Algebra A R']
     [Algebra A T'] [Algebra R' T'] [IsScalarTower A R' T'] (g : R →ₐ[A] R') (gT : T →ₐ[A] T')
     (hcomm : gT.comp (IsScalarTower.toAlgHom A R T) = (IsScalarTower.toAlgHom A R' T').comp g)
@@ -566,8 +589,8 @@ private theorem top_le_span_logBasisVec (hs : ∀ i, D A R (x i) = b i)
   exact Submodule.sum_mem _ fun I _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨I, rfl⟩)
 
 variable (T) in
-/-- **Logarithmic differential forms in normal crossings coordinates** admit an explicit `R`-basis
-indexed by `n`-subsets of `ι`. -/
+/-- *Logarithmic differential forms in normal crossings coordinates* admit an explicit
+{lean}`R`-basis indexed by {lean}`n`-subsets of {lean}`ι`. -/
 noncomputable def logFormsBasis (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
     (hx : ∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y) (n : ℕ) :
@@ -575,8 +598,9 @@ noncomputable def logFormsBasis (hs : ∀ i, D A R (x i) = b i)
   Module.Basis.mk (linearIndependent_logBasisVec b x s hs hreg n)
     (top_le_span_logBasisVec b x s hs hreg hx n)
 
-/-- Multiplying the `I`-th basis vector of `logFormsBasis` by `∏ i ∈ s, x i` clears the poles
-along `s ∩ I` and equals the pullback of `(∏ i ∈ s \ I, x i) • b.exteriorPower n I`. -/
+/-- Multiplying the {lean}`I`-th basis vector of {name}`logFormsBasis` by {lean}`∏ i ∈ s, x i`
+clears the poles along $`s \cap I` and equals the pullback of
+{lean}`(∏ i ∈ s \ I, x i) • b.exteriorPower n I`. -/
 theorem prod_smul_coe_logFormsBasis (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
     (hx : ∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y)
@@ -627,8 +651,8 @@ private noncomputable def logFormsBasisUnordered (hs : ∀ i, D A R (x i) = b i)
   logFormsBasis T b x s hs hreg hx n
 
 variable (T) in
-/-- **Basis of logarithmic `1`-forms** in normal crossings coordinates, indexed by `ι`, given by
-`d(x i) / x i` for `i ∈ s` and `d(x i)` for `i ∉ s`. -/
+/-- *Basis of logarithmic $`1`-forms* in normal crossings coordinates, indexed by {lean}`ι`, given
+by $`d(x(i)) / x(i)` for $`i \in s` and $`d(x(i))` for $`i \notin s`. -/
 noncomputable def logFormsBasisOne (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
     (hx : ∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y) :
@@ -644,7 +668,8 @@ private theorem coe_logFormsBasisOne_eq (hs : ∀ i, D A R (x i) = b i)
   simp only [logFormsBasisOne, Module.Basis.reindex_apply, Equiv.symm_symm,
     logFormsBasisUnordered, coe_logFormsBasis_singleton]
 
-/-- For `i ∈ s`, the `i`-th basis vector of `logFormsBasisOne` is `dlogForm (x i)`. -/
+/-- For $`i \in s`, the {lean}`i`-th basis vector of {name}`logFormsBasisOne` is
+$`\operatorname{dlogForm}(x(i))`. -/
 theorem coe_logFormsBasisOne_of_mem (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
     (hx : ∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y) {i : ι} (hi : i ∈ s) :
@@ -655,7 +680,8 @@ theorem coe_logFormsBasisOne_of_mem (hs : ∀ i, D A R (x i) = b i)
     localizedKaehlerBasis_apply b x s hs]
   simp only [IsUnit.unit_spec]
 
-/-- For `i ∉ s`, the `i`-th basis vector of `logFormsBasisOne` is the pullback of `dx_i`. -/
+/-- For $`i \notin s`, the {lean}`i`-th basis vector of {name}`logFormsBasisOne` is the pullback of
+$`dx_i`. -/
 theorem coe_logFormsBasisOne_of_notMem (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
     (hx : ∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y) {i : ι} (hi : i ∉ s) :
@@ -668,8 +694,9 @@ theorem coe_logFormsBasisOne_of_notMem (hs : ∀ i, D A R (x i) = b i)
     mapSemilinear_toAlgHom_apply, localizedKaehlerBasis, kaehlerBasisOfFormallyEtale_apply]
 
 variable (T) in
-/-- **Exterior power isomorphism for logarithmic differential forms** (Deligne (3.1.2)):
-`⋀[R]^n Ω¹(log D) ≃ₗ[R] Ωⁿ(log D)` in normal crossings coordinates. -/
+/-- *Exterior power isomorphism for logarithmic differential forms* (Deligne (3.1.2)): an
+$`R`-linear isomorphism $`\bigwedge_R^n \Omega^1(\log D) \simeq \Omega^n(\log D)` in normal
+crossings coordinates. -/
 noncomputable def exteriorPowerLogFormsEquiv (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
     (hx : ∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y) (n : ℕ) :
@@ -700,8 +727,8 @@ private theorem coe_logFormsBasis_eq_prod (hs : ∀ i, D A R (x i) = b i)
 
 end OrderedComparison
 
-/-- `exteriorPowerLogFormsEquiv` sends a decomposable wedge `ιMulti R n v` to the product of the
-underlying `1`-forms `v k` inside `ExteriorAlgebra T Ω[T⁄A]`. -/
+/-- {name}`exteriorPowerLogFormsEquiv` sends a decomposable wedge {lean}`ιMulti R n v` to the
+product of the underlying $`1`-forms $`v(k)` inside {lean}`ExteriorAlgebra T Ω[T⁄A]`. -/
 @[simp]
 theorem coe_exteriorPowerLogFormsEquiv_ιMulti (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
@@ -736,8 +763,8 @@ theorem coe_exteriorPowerLogFormsEquiv_ιMulti (hs : ∀ i, D A R (x i) = b i)
     _root_.ExteriorAlgebra.ιMulti_apply, Function.comp_apply, exteriorPower.ι_oneEquiv] using
     LinearMap.congr_fun hL (exteriorPower.ιMulti R n v)
 
-/-- `exteriorPowerLogFormsEquiv` sends wedge products in `⋀[R]^* Ω¹(log D)` to products inside
-`ExteriorAlgebra T Ω[T⁄A]`. -/
+/-- {name}`exteriorPowerLogFormsEquiv` sends wedge products in $`\bigwedge_R^* \Omega^1(\log D)` to
+products inside {lean}`ExteriorAlgebra T Ω[T⁄A]`. -/
 theorem coe_exteriorPowerLogFormsEquiv_wedge (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
     (hx : ∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y) {p q : ℕ}
@@ -773,7 +800,7 @@ theorem coe_exteriorPowerLogFormsEquiv_wedge (hs : ∀ i, D A R (x i) = b i)
       ← IsScalarTower.algebraMap_smul (R := R) (A := T), h, mul_smul_comm]
 
 /-- The exterior-power isomorphism sends the exterior basis of the logarithmic one-forms to
-the logarithmic basis in degree `n`. -/
+the logarithmic basis in degree {lean}`n`. -/
 @[simp]
 theorem exteriorPowerLogFormsEquiv_ιMulti_family [LinearOrder ι]
     (hs : ∀ i, D A R (x i) = b i) (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
@@ -788,8 +815,8 @@ theorem exteriorPowerLogFormsEquiv_ιMulti_family [LinearOrder ι]
     coe_exteriorPowerLogFormsEquiv_ιMulti, coe_logFormsBasis_eq_prod]
   simp only [Function.comp_apply]
 
-/-- In degree `0`, every logarithmic form on `T` along a normal crossings divisor `∏ i ∈ s, x i`
-is already regular on `R`. -/
+/-- In degree $`0`, every logarithmic form on {lean}`T` along a normal crossings divisor
+{lean}`∏ i ∈ s, x i` is already regular on {lean}`R`. -/
 theorem mem_logForms_zero_iff (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
     (hx : ∀ i ∈ s, ∀ t ⊆ s, i ∉ t → ∀ y, x i ∣ (∏ j ∈ t, x j) * y → x i ∣ y) (η : Forms A T 0) :
@@ -816,8 +843,8 @@ section RankAndTop
 
 variable {ι : Type*}
 
-/-- In top degree `Fintype.card ι`, every form with at most a simple pole is logarithmic along any
-principal divisor `f : R`. -/
+/-- In top degree {lean}`Fintype.card ι`, every form with at most a simple pole is logarithmic along
+any principal divisor $`f : R`. -/
 theorem logForms_top_eq_simplePoleForms [Fintype ι] (b : Module.Basis ι R Ω[R⁄A])
     (f : R) [IsLocalization.Away f T] :
     logForms A R T f (Fintype.card ι) = simplePoleForms A R T f (Fintype.card ι) := by
@@ -849,8 +876,9 @@ theorem wedge_mem_logForms (b : Module.Basis ι R Ω[R⁄A]) (x : ι → R)
   exact (e (p + q) (exteriorPower.wedge R _ p q α β)).property
 
 variable (T) in
-/-- **Wedge product of logarithmic differential forms** in normal crossings coordinates, an
-`R`-bilinear map `logForms ... p →ₗ[R] logForms ... q →ₗ[R] logForms ... (p + q)`. -/
+/-- *Wedge product of logarithmic differential forms* in normal crossings coordinates, an
+{lean}`R`-bilinear map from {name}`logForms` of degree $`p` to $`R`-linear maps from
+{name}`logForms` of degree $`q` to {name}`logForms` of degree $`p + q`. -/
 noncomputable def logFormsWedge (b : Module.Basis ι R Ω[R⁄A]) (x : ι → R)
     (s : Finset ι) [IsLocalization.Away (∏ i ∈ s, x i) T] (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
@@ -866,7 +894,8 @@ noncomputable def logFormsWedge (b : Module.Basis ι R Ω[R⁄A]) (x : ι → R)
         rw [Submodule.range_subtype]
         exact wedge_mem_logForms b x s hs hreg hx η.property ξ.property)
 
-/-- Inside `ExteriorAlgebra T Ω[T⁄A]`, `logFormsWedge` is the exterior algebra product. -/
+/-- Inside {lean}`ExteriorAlgebra T Ω[T⁄A]`, {name}`logFormsWedge` is the exterior algebra product.
+-/
 @[simp]
 theorem coe_logFormsWedge (b : Module.Basis ι R Ω[R⁄A]) (x : ι → R)
     (s : Finset ι) [IsLocalization.Away (∏ i ∈ s, x i) T] (hs : ∀ i, D A R (x i) = b i)
@@ -883,7 +912,8 @@ theorem coe_logFormsWedge (b : Module.Basis ι R Ω[R⁄A]) (x : ι → R)
   rw [logFormsWedge, LinearMap.codRestrict₂_apply, LinearMap.domRestrict₁₂_apply,
     LinearMap.restrictScalars₁₂_apply_apply, exteriorPower.coe_wedge]
 
-/-- In normal crossings coordinates, `logForms A R T (∏ i ∈ s, x i) n` is a free `R`-module. -/
+/-- In normal crossings coordinates, {lean}`logForms A R T (∏ i ∈ s, x i) n` is a free
+{lean}`R`-module. -/
 theorem free_logForms (b : Module.Basis ι R Ω[R⁄A]) (x : ι → R) (s : Finset ι)
     [IsLocalization.Away (∏ i ∈ s, x i) T] (hs : ∀ i, D A R (x i) = b i)
     (hreg : ∀ i ∈ s, x i ∈ nonZeroDivisors R)
@@ -891,8 +921,8 @@ theorem free_logForms (b : Module.Basis ι R Ω[R⁄A]) (x : ι → R) (s : Fins
     Module.Free R (logForms A R T (∏ i ∈ s, x i) n) :=
   Module.Free.of_basis (logFormsBasisUnordered b x s hs hreg hx n)
 
-/-- In normal crossings coordinates over a finite index type `ι`, the `R`-rank of
-`logForms A R T (∏ i ∈ s, x i) n` is `(Fintype.card ι).choose n`. -/
+/-- In normal crossings coordinates over a finite index type {lean}`ι`, the {lean}`R`-rank of
+{lean}`logForms A R T (∏ i ∈ s, x i) n` is {lean}`(Fintype.card ι).choose n`. -/
 theorem finrank_logForms [Fintype ι] [StrongRankCondition R]
     (b : Module.Basis ι R Ω[R⁄A]) (x : ι → R) (s : Finset ι)
     [IsLocalization.Away (∏ i ∈ s, x i) T] (hs : ∀ i, D A R (x i) = b i)

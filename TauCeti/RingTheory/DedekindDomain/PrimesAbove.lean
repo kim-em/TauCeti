@@ -7,60 +7,71 @@ module
 
 import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primes above a set of primes, and the Selmer group relative to them
 
-For an injective algebra map of commutative rings `R → B` with `B` Dedekind, only finitely
-many nonzero prime ideals of `B` lie over a given nonzero prime `v` of `R`. This does not
-require integrality or a Dedekind hypothesis on `R`.
+For an injective algebra map of commutative rings $`R \to B` with $`B` Dedekind, only finitely
+many nonzero prime ideals of $`B` lie over a given nonzero prime $`v` of $`R`. This does not
+require integrality or a Dedekind hypothesis on $`R`.
 
-For domains `R` and `B` with `B` integral over `R`, contraction defines
-`HeightOneSpectrum.under R`. For a set `S` of primes of `R`,
-`IsDedekindDomain.HeightOneSpectrum.primesAbove R B S` is its preimage under contraction.
-When `B` is Dedekind and the algebra map is injective, this preimage is finite whenever `S` is.
-The Selmer group of the fraction field of `B` relative to these primes is
-`IsDedekindDomain.selmerGroupAbove R B L S n`, Mathlib's `L⟮primesAbove R B S, n⟯`.
+For domains $`R` and $`B` with $`B` integral over $`R`, contraction defines
+{name (full := IsDedekindDomain.HeightOneSpectrum.under)}`HeightOneSpectrum.under` $`R`. For a set
+$`S` of primes of $`R`, $`\operatorname{primesAbove}(R, B, S)` is its preimage under contraction.
+When $`B` is Dedekind and the algebra map is injective, this preimage is finite whenever $`S` is.
+The Selmer group of the fraction field of $`B` relative to these primes is
+{forward}`IsDedekindDomain.selmerGroupAbove` of $`R`, $`B`, $`L`, $`S`, $`n`, Mathlib's
+$`L\langle \operatorname{primesAbove}(R, B, S), n \rangle`.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.primesAbove`: the primes of `B` above a set of primes
-  of `R`, as a preimage under `HeightOneSpectrum.under`.
-* `IsDedekindDomain.selmerGroupAbove`: the `n`-Selmer group of `L` relative to the primes of `B`
-  above `S`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.primesAbove`: the primes of $`B` above a set of
+  primes of $`R`, as a preimage under
+  {name (full := IsDedekindDomain.HeightOneSpectrum.under)}`HeightOneSpectrum.under`.
+* {forward}`IsDedekindDomain.selmerGroupAbove`: the $`n`-Selmer group of $`L` relative to the primes
+  of $`B` above $`S`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.liesOver_under`: the `LiesOver` instance relating a prime
-  to its contraction, which the `under`-indexed results downstream need.
-* `IsDedekindDomain.HeightOneSpectrum.under_eq_iff_liesOver`: a prime contracts to `v` exactly
-  when it lies over `v`.
-* `IsDedekindDomain.HeightOneSpectrum.under_surjective`: every height one prime of `R` lies
-  under one of `B`.
-* `IsDedekindDomain.HeightOneSpectrum.under_under`: contraction through a tower agrees with
+* {forward}`IsDedekindDomain.HeightOneSpectrum.liesOver_under`: the {name}`Ideal.LiesOver` instance
+  relating a prime to its contraction, which the
+  {forward_lean (ns := IsDedekindDomain.HeightOneSpectrum)}`under`-indexed results downstream need.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.under_eq_iff_liesOver`: a prime contracts to $`v`
+  exactly when it lies over $`v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.under_surjective`: every height one prime of $`R`
+  lies under one of $`B`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.under_under`: contraction through a tower agrees with
   direct contraction.
-* `IsDedekindDomain.HeightOneSpectrum.liesOverTowerEquiv`: primes over a fixed prime correspond
-  to pairs of successive primes through an intermediate integral domain.
-* `IsDedekindDomain.HeightOneSpectrum.mem_primesAbove_iff`: `w` lies above `S` iff
-  `HeightOneSpectrum.under R w ∈ S`.
-* `IsDedekindDomain.HeightOneSpectrum.primesAbove_finite`: finitely many primes lie above a
+* {forward}`IsDedekindDomain.HeightOneSpectrum.liesOverTowerEquiv`: primes over a fixed prime
+  correspond to pairs of successive primes through an intermediate integral domain.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.mem_primesAbove_iff`: $`w` lies above $`S` iff
+  its contraction {name}`IsDedekindDomain.HeightOneSpectrum.under` to $`R` lies in $`S`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.primesAbove_finite`: finitely many primes lie above a
   finite set.
-* `IsDedekindDomain.HeightOneSpectrum.tendsto_under_cofinite`: consequently, contraction tends to
-  the cofinite filter along the cofinite filter;
-  `IsDedekindDomain.HeightOneSpectrum.tendsto_under_cofinite_of_isFractionRing` is the variant
-  for rings mapping compatibly to a common nontrivial algebra over a fraction field.
-* `IsDedekindDomain.HeightOneSpectrum.finite_liesOver`: finitely many height one primes lie over
-  a given one.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.tendsto_under_cofinite`: consequently, contraction
+  tends to the cofinite filter along the cofinite filter;
+  {forward}`IsDedekindDomain.HeightOneSpectrum.tendsto_under_cofinite_of_isFractionRing` is the
+  variant for rings mapping compatibly to a common nontrivial algebra over a fraction field.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finite_liesOver`: finitely many height one primes lie
+  over a given one.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at commit `66889eada51a`),
-`EllipticCurves/Mathlib/Basic.lean`, section `DedekindDomain`. The source carries its own
-`HeightOneSpectrum.below`; at our Mathlib pin that map is `HeightOneSpectrum.under`, which is
-used here instead.
+Adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at commit
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/Mathlib/Basic.lean][Basic], section
+DedekindDomain. The source carries its own contraction map HeightOneSpectrum.below; at our Mathlib
+pin that map is {name (full := IsDedekindDomain.HeightOneSpectrum.under)}`HeightOneSpectrum.under`,
+which is used here instead.
 
-The source is written against Lean `v4.32.0`; this is a forward port.
+The source is written against Lean v4.32.0; this is a forward port.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Basic]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Basic.lean
 -/
 
 public section
@@ -75,25 +86,27 @@ section IsDomain
 
 variable [IsDomain R] [IsDomain B] [Algebra.IsIntegral R B]
 
-/-- A height one prime of `B` lies over its own contraction to `R`.
+/-- A height one prime of {lean}`B` lies over its own contraction to {lean}`R`.
 
-Mathlib's `Ideal.over_under` is this statement for `Ideal.under`, but instance search does not see
-through the `HeightOneSpectrum.asIdeal` projection to reach it, so it is registered here. Results
-stated at `under R w` and consuming a `LiesOver` hypothesis, such as
-`HeightOneSpectrum.valuation_liesOver`, do not fire without it. -/
+Mathlib's {name}`Ideal.over_under` is this statement for {name}`Ideal.under`, but instance search
+does not see through the {name}`HeightOneSpectrum.asIdeal` projection to reach it, so it is
+registered here. Results stated at {lean}`under R w` and consuming a {name}`Ideal.LiesOver`
+hypothesis, such as
+{name (scope := "Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification")}`IsDedekindDomain.HeightOneSpectrum.valuation_liesOver`,
+do not fire without it. -/
 instance liesOver_under (w : HeightOneSpectrum B) :
     w.asIdeal.LiesOver (under R w).asIdeal :=
   ⟨under_asIdeal R w⟩
 
 variable {R B} in
-/-- A height one prime of `B` contracts to the height one prime `v` of `R` exactly when it lies
-over `v`. -/
+/-- A height one prime of {lean}`B` contracts to the height one prime {lean}`v` of {lean}`R` exactly
+when it lies over {lean}`v`. -/
 theorem under_eq_iff_liesOver {v : HeightOneSpectrum R} {w : HeightOneSpectrum B} :
     under R w = v ↔ w.asIdeal.LiesOver v.asIdeal := by
   rw [HeightOneSpectrum.ext_iff, under_asIdeal, Ideal.liesOver_iff, eq_comm]
 
-/-- **Every height one prime of `R` lies under one of `B`**, for an integral extension of domains
-with injective algebra map: contraction `HeightOneSpectrum B → HeightOneSpectrum R` is
+/-- *Every height one prime of {lean}`R` lies under one of {lean}`B`*, for an integral extension of
+domains with injective algebra map: contraction {lean}`HeightOneSpectrum B → HeightOneSpectrum R` is
 surjective. -/
 theorem under_surjective [FaithfulSMul R B] :
     Function.Surjective (under R : HeightOneSpectrum B → HeightOneSpectrum R) := by
@@ -117,7 +130,7 @@ theorem under_under [IsDomain A] [Algebra.IsIntegral A R] (w : HeightOneSpectrum
   apply asIdeal_injective
   simp only [under_asIdeal, Ideal.under_under]
 
-/-- Height-one primes over `v` correspond to pairs of successive height-one primes through an
+/-- Height-one primes over {lean}`v` correspond to pairs of successive height-one primes through an
 intermediate integral domain. -/
 def liesOverTowerEquiv (v : HeightOneSpectrum A) :
     (Σ w : {w : HeightOneSpectrum R // w.asIdeal.LiesOver v.asIdeal},
@@ -136,7 +149,7 @@ def liesOverTowerEquiv (v : HeightOneSpectrum A) :
     rfl
   right_inv _ := rfl
 
-/-- `liesOverTowerEquiv` keeps the top prime of the pair. -/
+/-- {name}`liesOverTowerEquiv` keeps the top prime of the pair. -/
 @[simp]
 theorem liesOverTowerEquiv_apply (v : HeightOneSpectrum A)
     (p : Σ w : {w : HeightOneSpectrum R // w.asIdeal.LiesOver v.asIdeal},
@@ -144,14 +157,15 @@ theorem liesOverTowerEquiv_apply (v : HeightOneSpectrum A)
     (liesOverTowerEquiv (R := R) (C := C) v p).val = p.2.val :=
   by simp [liesOverTowerEquiv]
 
-/-- The inverse of `liesOverTowerEquiv` passes through the contraction of `u` to `R`. -/
+/-- The inverse of {name}`liesOverTowerEquiv` passes through the contraction of {lean}`u` to
+{lean}`R`. -/
 @[simp]
 theorem liesOverTowerEquiv_symm_apply_fst (v : HeightOneSpectrum A)
     (u : {u : HeightOneSpectrum C // u.asIdeal.LiesOver v.asIdeal}) :
     ((liesOverTowerEquiv (R := R) v).symm u).1.val = u.val.under R :=
   by simp [liesOverTowerEquiv]
 
-/-- The inverse of `liesOverTowerEquiv` keeps `u` as the top prime. -/
+/-- The inverse of {name}`liesOverTowerEquiv` keeps {lean}`u` as the top prime. -/
 @[simp]
 theorem liesOverTowerEquiv_symm_apply_snd (v : HeightOneSpectrum A)
     (u : {u : HeightOneSpectrum C // u.asIdeal.LiesOver v.asIdeal}) :
@@ -160,22 +174,24 @@ theorem liesOverTowerEquiv_symm_apply_snd (v : HeightOneSpectrum A)
 
 end UnderTower
 
-/-- The primes of `B` lying above a set `S` of primes of `R`: the preimage of `S` under the
-contraction `HeightOneSpectrum.under R`. -/
+/-- The primes of {lean}`B` lying above a set {lean}`S` of primes of {lean}`R`: the preimage of
+{lean}`S` under the contraction
+{name (full := IsDedekindDomain.HeightOneSpectrum.under)}`HeightOneSpectrum.under` $`R`. -/
 def primesAbove (S : Set (HeightOneSpectrum R)) : Set (HeightOneSpectrum B) :=
   under R ⁻¹' S
 
-/-- A prime of `B` lies above `S` exactly when its contraction to `R` lies in `S`. -/
+/-- A prime of {lean}`B` lies above {lean}`S` exactly when its contraction to {lean}`R` lies in
+{lean}`S`. -/
 @[simp]
 lemma mem_primesAbove_iff (S : Set (HeightOneSpectrum R)) (w : HeightOneSpectrum B) :
     w ∈ primesAbove R B S ↔ under R w ∈ S := Iff.rfl
 
-/-- Taking the primes above a set of primes of `R` is monotone. -/
+/-- Taking the primes above a set of primes of {lean}`R` is monotone. -/
 lemma primesAbove_mono {S T : Set (HeightOneSpectrum R)} (hST : S ⊆ T) :
     primesAbove R B S ⊆ primesAbove R B T :=
   Set.preimage_mono hST
 
-/-- No prime of `B` lies above the empty set of primes. -/
+/-- No prime of {lean}`B` lies above the empty set of primes. -/
 @[simp]
 lemma primesAbove_empty : primesAbove R B (∅ : Set (HeightOneSpectrum R)) = ∅ :=
   Set.preimage_empty
@@ -188,8 +204,8 @@ variable {R B}
 
 variable (B) [FaithfulSMul R B]
 
-/-- Only finitely many nonzero primes of a Dedekind domain `B` lie over a given nonzero
-prime of `R`. The extension need not be integral, and `R` need not be Dedekind. -/
+/-- Only finitely many nonzero primes of a Dedekind domain {lean}`B` lie over a given nonzero
+prime of {lean}`R`. The extension need not be integral, and {lean}`R` need not be Dedekind. -/
 instance finite_liesOver [IsDedekindDomain B] (v : HeightOneSpectrum R) :
     Finite {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal} := by
   have h := Ideal.finite_factors (Ideal.map_ne_bot_of_ne_bot (S := B) v.ne_bot)
@@ -198,7 +214,7 @@ instance finite_liesOver [IsDedekindDomain B] (v : HeightOneSpectrum R) :
 
 end
 
-/-- Only finitely many primes of `B` lie above a finite set of primes of `R`. -/
+/-- Only finitely many primes of {lean}`B` lie above a finite set of primes of {lean}`R`. -/
 lemma primesAbove_finite [IsDomain R] [IsDedekindDomain B] [Algebra.IsIntegral R B]
     [FaithfulSMul R B] {S : Set (HeightOneSpectrum R)} (hS : S.Finite) :
     (primesAbove R B S).Finite := by
@@ -206,17 +222,17 @@ lemma primesAbove_finite [IsDomain R] [IsDedekindDomain B] [Algebra.IsIntegral R
   simp only [Set.preimage, Set.mem_singleton_iff, under_eq_iff_liesOver]
   exact Set.finite_coe_iff.mp (finite_liesOver B v)
 
-/-- Only finitely many primes of `B` contract to each prime of `R`, so contraction tends to the
-cofinite filter along the cofinite filter. -/
+/-- Only finitely many primes of {lean}`B` contract to each prime of {lean}`R`, so contraction tends
+to the cofinite filter along the cofinite filter. -/
 lemma tendsto_under_cofinite [IsDomain R] [IsDedekindDomain B] [Algebra.IsIntegral R B]
     [FaithfulSMul R B] :
     Filter.Tendsto (under R (B := B)) Filter.cofinite Filter.cofinite :=
   Filter.Tendsto.cofinite_of_finite_preimage_singleton fun v ↦
     (primesAbove_finite R B (Set.finite_singleton v)).to_subtype
 
-/-- `tendsto_under_cofinite` when `R` and `B` map compatibly to a nontrivial algebra `L`
-over the fraction field `K` of `R`: the tower `R → K → L` makes the algebra map `R → B`
-injective. -/
+/-- {name}`tendsto_under_cofinite` when {lean}`R` and {lean}`B` map compatibly to a nontrivial
+algebra {lean}`L` over the fraction field {lean}`K` of {lean}`R`: the tower $`R \to K \to L` makes
+the algebra map $`R \to B` injective. -/
 lemma tendsto_under_cofinite_of_isFractionRing [IsDomain R] [IsDedekindDomain B]
     [Algebra.IsIntegral R B] (K L : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
     [Semiring L] [Nontrivial L]
@@ -229,25 +245,29 @@ end HeightOneSpectrum
 
 variable [IsDomain R] [IsDedekindDomain B] [Algebra.IsIntegral R B]
 
-/-- The `S`-Selmer group of `L`, where `B` is a Dedekind domain with fraction field `L` and `S`
-is a set of primes of `R`: the classes of `Lˣ` modulo `n`-th powers whose valuation is divisible
-by `n` at every prime of `B` not lying above `S`. -/
+/-- The {lean}`S`-Selmer group of {lean}`L`, where {lean}`B` is a Dedekind domain with fraction
+field {lean}`L` and {lean}`S` is a set of primes of {lean}`R`: the classes of $`L^x` modulo
+{lean}`n`-th powers whose valuation is divisible by {lean}`n` at every prime of {lean}`B` not lying
+above {lean}`S`. -/
 def selmerGroupAbove (L : Type*) [Field L] [Algebra B L] [IsFractionRing B L]
     (S : Set (HeightOneSpectrum R)) (n : ℕ) : Subgroup (Lˣ ⧸ (powMonoidHom n : Lˣ →* Lˣ).range) :=
   selmerGroup (R := B) (K := L) (S := HeightOneSpectrum.primesAbove R B S) (n := n)
 
-/-- `selmerGroupAbove` is the ordinary Selmer group taken over the primes above `S`. This is the
-form in which `IsDedekindDomain.selmerGroupPi` and `selmerGroupOfEquiv`, stated in terms of
-`selmerGroup`, apply to it. -/
+/-- {name}`selmerGroupAbove` is the ordinary Selmer group taken over the primes above {lean}`S`.
+This is the form in which
+{name (scope := "TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Etale")}`IsDedekindDomain.selmerGroupPi`
+and
+{name (scope := "TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Etale")}`IsDedekindDomain.selmerGroupOfEquiv`,
+stated in terms of {name}`selmerGroup`, apply to it. -/
 lemma selmerGroupAbove_def (L : Type*) [Field L] [Algebra B L] [IsFractionRing B L]
     (S : Set (HeightOneSpectrum R)) (n : ℕ) :
     selmerGroupAbove R B L S n =
       selmerGroup (R := B) (K := L) (S := HeightOneSpectrum.primesAbove R B S) (n := n) :=
   (rfl)
 
-/-- A class of units lies in the Selmer group relative to `S` exactly when its
-`valuationOfNeZeroMod n` is trivial at every prime of `B` not lying above `S`, i.e. `n` divides
-the `w`-adic valuation there. -/
+/-- A class of units lies in the Selmer group relative to {lean}`S` exactly when its
+$`\operatorname{valuationOfNeZeroMod}(n)` is trivial at every prime of {lean}`B` not lying above
+{lean}`S`, i.e. {lean}`n` divides the $`w`-adic valuation there. -/
 @[simp]
 lemma mem_selmerGroupAbove_iff (L : Type*) [Field L] [Algebra B L] [IsFractionRing B L]
     (S : Set (HeightOneSpectrum R)) (n : ℕ) (x : Lˣ ⧸ (powMonoidHom n : Lˣ →* Lˣ).range) :

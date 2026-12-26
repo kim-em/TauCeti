@@ -8,32 +8,35 @@ module
 public import Mathlib.RingTheory.IsGaloisGroup.Basic
 public import TauCeti.RingTheory.ClassGroup.RelNorm
 import TauCeti.RingTheory.Ideal.Norm.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative norms of ideal classes in a Galois extension
 
-Let `R → S` be a finite torsion-free extension of Dedekind domains with Galois group `G`, such as
-the rings of integers of a Galois extension of number fields. Extending the relative norm of an
-ideal class of `S` back to `S` gives the product of its Galois conjugates:
+Let $`R \to S` be a finite torsion-free extension of Dedekind domains with Galois group $`G`, such
+as the rings of integers of a Galois extension of number fields. Extending the relative norm of an
+ideal class of $`S` back to $`S` gives the product of its Galois conjugates:
 
-  `extendedHom R S (relNorm R c) = ∏ g : G, g • c`,
+  $`\operatorname{extendedHom}_{R,S}(\operatorname{relNorm}_R(c)) = \prod_{g \in G} g \cdot c`,
 
-where `g` acts on `ClassGroup S` through the ring automorphism of `S` it induces. Together with
-`ClassGroup.relNorm_extendedHom` (norming an extended class raises it to the power `[S : R]`), this
-is the pair of identities between the norm and extension maps on class groups which Iwasawa theory
-uses along a tower of number fields; there the product of the conjugates is the action of the
-norm element of the group ring.
+where $`g` acts on {name}`ClassGroup` of $`S` through the ring automorphism of $`S` it induces.
+Together with {name}`ClassGroup.relNorm_extendedHom` (norming an extended class raises it to the
+power $`[S : R]`), this is the pair of identities between the norm and extension maps on class
+groups which Iwasawa theory uses along a tower of number fields; there the product of the conjugates
+is the action of the norm element of the group ring.
 
-This is the class-group form of `Ideal.prod_smul_eq_map_relNorm`.
+This is the class-group form of {name}`Ideal.prod_smul_eq_map_relNorm`.
 
 ## Main results
 
-* `ClassGroup.extendedHom_relNorm`: extending the relative norm of a class is the product of its
-  Galois conjugates.
+* {forward}`ClassGroup.extendedHom_relNorm`: extending the relative norm of a class is the product
+  of its Galois conjugates.
 
 ## References
 
-* L. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., GTM 83, §13.1.
+* L. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., GTM 83, §13.1.
 -/
 
 public section
@@ -45,10 +48,10 @@ namespace ClassGroup
 variable (R : Type*) {S : Type*} [CommRing R] [CommRing S] [IsDedekindDomain R]
   [IsDedekindDomain S] [Algebra R S] [Module.Finite R S] [Module.IsTorsionFree R S]
 
-/-- **Extending the norm of an ideal class gives the product of its conjugates.** In a finite
-torsion-free Galois extension `R → S` of Dedekind domains with Galois group `G`, extending
-`ClassGroup.relNorm R c` back to `S` gives the product of the images of `c` under the ring
-automorphisms of `S` induced by the elements of `G`. -/
+/-- *Extending the norm of an ideal class gives the product of its conjugates.* In a finite
+torsion-free Galois extension $`R \to S` of Dedekind domains with Galois group {lean}`G`, extending
+{lean}`ClassGroup.relNorm R c` back to {lean}`S` gives the product of the images of {lean}`c` under
+the ring automorphisms of {lean}`S` induced by the elements of {lean}`G`. -/
 theorem extendedHom_relNorm (G : Type*) [Group G] [Fintype G] [MulSemiringAction G S]
     [IsGaloisGroup G R S] (c : ClassGroup S) :
     extendedHom R S (relNorm R c) =

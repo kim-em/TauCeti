@@ -11,47 +11,57 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.RingTheory.Ideal.Maps
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence modules of augmented algebras
 
-Let `O` be a commutative ring, `A` a commutative `O`-algebra and `φ : A →ₐ[O] O` an augmentation
-with kernel `𝔭`. For an `A`-module `M` (compatibly an `O`-module) the *congruence module* is the
-cokernel
-`Ψ_φ(M) = coker (M[𝔭] → (M ⧸ 𝔭 M)_tf)`
-of the map from the `𝔭`-torsion submodule `M[𝔭]` to the quotient of `M ⧸ 𝔭 M` by its
-`O`-torsion. The *congruence ideal* is `η_φ = φ (Ann_A 𝔭)`. These are the congruence module and
-congruence ideal of Iyengar–Khare–Manning in codimension zero. In the intended application `O` is
-a discrete valuation ring, `A` a local Hecke algebra, `M` a Hecke module and `φ` the
-eigencharacter of an eigenform; Ribet's level-changing arguments compare such modules at two
-levels.
+Let $`O` be a commutative ring, $`A` a commutative $`O`-algebra and
+$`\varphi \colon A \to O` an $`O`-algebra augmentation
+with kernel $`\mathfrak{p}`. For an $`A`-module $`M` (compatibly an $`O`-module) the _congruence
+module_ is the cokernel
+$`\Psi_{\varphi}(M) = \operatorname{coker}(M[\mathfrak{p}] \to (M / \mathfrak{p} M)_{\mathrm{tf}})`
+of the map from the $`\mathfrak{p}`-torsion submodule $`M[\mathfrak{p}]` to the quotient of
+$`M / \mathfrak{p} M` by its $`O`-torsion. The _congruence ideal_ is
+$`\eta_{\varphi} = \varphi(\operatorname{Ann}_A \mathfrak{p})`. These are the congruence module and
+congruence ideal of Iyengar–Khare–Manning in codimension zero. In the intended application $`O` is a
+discrete valuation ring, $`A` a local Hecke algebra, $`M` a Hecke module and $`\varphi` the
+eigencharacter of an eigenform; Ribet's level-changing arguments compare such modules at two levels.
 
 ## Main definitions
 
-* `AlgHom.congruenceIdeal φ`: the congruence ideal `η_φ = φ (Ann_A (ker φ))` of `O`.
-* `AlgHom.congruenceMap φ M`: the canonical map `M[ker φ] → (M ⧸ (ker φ) M)_tf`.
-* `AlgHom.congruenceModule φ M`: its cokernel `Ψ_φ(M)`.
-* `AlgHom.congruenceModuleMk φ M`: the surjection `M → Ψ_φ(M)`.
-* `AlgHom.congruenceModuleMap φ f`: the map `Ψ_φ(M) → Ψ_φ(N)` induced by an `A`-linear map.
+* {forward}`AlgHom.congruenceIdeal` φ: the congruence ideal
+  $`\eta_{\varphi} = \varphi(\operatorname{Ann}_A(\ker \varphi))` of $`O`.
+* {forward}`AlgHom.congruenceMap` φ M: the canonical map
+  $`M[\ker \varphi] \to (M / (\ker \varphi) M)_{\mathrm{tf}}`.
+* {forward}`AlgHom.congruenceModule` φ M: its cokernel $`\Psi_{\varphi}(M)`.
+* {forward}`AlgHom.congruenceModuleMk` φ M: the surjection $`M \to \Psi_{\varphi}(M)`.
+* {forward}`AlgHom.congruenceModuleMap` φ f: the map $`\Psi_{\varphi}(M) \to \Psi_{\varphi}(N)`
+  induced by an $`A`-linear map.
 
 ## Main results
 
-* `AlgHom.congruenceModuleMk_eq_zero_iff`: `m` vanishes in `Ψ_φ(M)` exactly when
-  `s • (m - n) ∈ (ker φ) M` for some `n ∈ M[ker φ]` and some nonzerodivisor `s` of `O`.
-* `AlgHom.isTorsion_congruenceModule_iff_surjective`: `Ψ_φ(M)` is torsion exactly when the map
-  `M[ker φ] → M ⧸ (ker φ) M` becomes surjective after inverting the nonzerodivisors of `O`.
-* `AlgHom.congruenceModuleCongr`, `AlgHom.congruenceModulePiEquiv`: invariance under
-  isomorphisms of `A`-modules and compatibility with finite products.
-* `AlgHom.congruenceModuleSelfEquiv`: `Ψ_φ(A) ≃ O ⧸ η_φ`.
-* `AlgHom.congruenceModuleEquivOfBasis`: `Ψ_φ(M) ≃ (O ⧸ η_φ)ⁿ` for `M` free of rank `n` over `A`.
+* {forward}`AlgHom.congruenceModuleMk_eq_zero_iff`: $`m` vanishes in $`\Psi_{\varphi}(M)` exactly
+  when $`s \cdot (m - n) \in (\ker \varphi) M` for some $`n \in M[\ker \varphi]` and some
+  nonzerodivisor $`s` of $`O`.
+* {forward}`AlgHom.isTorsion_congruenceModule_iff_surjective`: $`\Psi_{\varphi}(M)` is torsion
+  exactly when the map $`M[\ker \varphi] \to M / (\ker \varphi) M` becomes surjective after
+  inverting the nonzerodivisors of $`O`.
+* {forward}`AlgHom.congruenceModuleCongr`, {forward}`AlgHom.congruenceModulePiEquiv`: invariance
+  under isomorphisms of $`A`-modules and compatibility with finite products.
+* {forward}`AlgHom.congruenceModuleSelfEquiv`: $`\Psi_{\varphi}(A) \simeq O / \eta_{\varphi}`.
+* {forward}`AlgHom.congruenceModuleEquivOfBasis`: $`\Psi_{\varphi}(M) \simeq (O / \eta_{\varphi})^n`
+  for $`M` free of rank $`n` over $`A`.
 
 ## References
 
 * S. B. Iyengar, C. B. Khare, J. Manning, *Congruence modules and the Wiles–Lenstra–Diamond
   numerical criterion in higher codimensions*, Invent. Math. (2024),
-  <https://doi.org/10.1007/s00222-024-01292-y>, §2.2, Proposition 2.10 and Example 2.11,
-  <https://par.nsf.gov/servlets/purl/10585269>.
-* K. A. Ribet, *Report on mod ℓ representations of Gal(Q-bar/Q)*, §7, for the level-change
+  {url}`https://doi.org/10.1007/s00222-024-01292-y`, §2.2, Proposition 2.10 and Example 2.11,
+  {url}`https://par.nsf.gov/servlets/purl/10585269`.
+* K. A. Ribet, _Report on mod ℓ representations of Gal(Q-bar/Q)_, §7, for the level-change
   application.
 -/
 
@@ -65,17 +75,18 @@ namespace AlgHom
 
 variable {O A : Type*} [CommRing O] [CommRing A] [Algebra O A] (φ : A →ₐ[O] O)
 
-/-- The *congruence ideal* `η_φ = φ (Ann_A (ker φ))` of an augmentation `φ : A →ₐ[O] O`. -/
+/-- The _congruence ideal_ $`\eta_{\varphi} = \varphi(\operatorname{Ann}_A(\ker \varphi))` of an
+augmentation {lean}`φ : A →ₐ[O] O`. -/
 def congruenceIdeal : Ideal O :=
   (RingHom.ker (φ : A →+* O)).annihilator.map (φ : A →+* O)
 
-/-- The congruence ideal is the image under `φ` of the annihilator of `ker φ`. -/
+/-- The congruence ideal is the image under {lean}`φ` of the annihilator of $`\ker \varphi`. -/
 theorem congruenceIdeal_def :
     φ.congruenceIdeal = (RingHom.ker (φ : A →+* O)).annihilator.map (φ : A →+* O) :=
   (rfl)
 
-/-- An element of `O` lies in the congruence ideal exactly when it is the value of an element of
-`A` killed by `ker φ`. -/
+/-- An element of {lean}`O` lies in the congruence ideal exactly when it is the value of an element
+of {lean}`A` killed by $`\ker \varphi`. -/
 theorem mem_congruenceIdeal {x : O} :
     x ∈ φ.congruenceIdeal ↔ ∃ a : A, (∀ b ∈ RingHom.ker (φ : A →+* O), b * a = 0) ∧ φ a = x := by
   rw [congruenceIdeal, Ideal.mem_map_iff_of_surjective (φ : A →+* O) φ.augmentation_surjective]
@@ -83,8 +94,9 @@ theorem mem_congruenceIdeal {x : O} :
 
 variable (M : Type*) [AddCommGroup M] [Module A M] [Module O M] [IsScalarTower O A M]
 
-/-- The canonical map `M[ker φ] → (M ⧸ (ker φ) M)_tf` from the `ker φ`-torsion of `M` to the
-quotient of `M ⧸ (ker φ) M` by its `O`-torsion. -/
+/-- The canonical map $`M[\ker \varphi] \to (M / (\ker \varphi) M)_{\mathrm{tf}}` from the
+$`\ker \varphi`-torsion of {lean}`M` to the quotient of $`M / (\ker \varphi) M` by its
+{lean}`O`-torsion. -/
 noncomputable def congruenceMap :
     torsionBySet A M (RingHom.ker (φ : A →+* O)) →ₗ[O]
       (M ⧸ (RingHom.ker (φ : A →+* O) • ⊤ : Submodule A M)) ⧸
@@ -92,34 +104,36 @@ noncomputable def congruenceMap :
   (torsion O _).mkQ ∘ₗ (RingHom.ker (φ : A →+* O) • ⊤ : Submodule A M).mkQ.restrictScalars O ∘ₗ
     (torsionBySet A M (RingHom.ker (φ : A →+* O))).subtype.restrictScalars O
 
-/-- The canonical map sends `n` to the class of `n` modulo `(ker φ) M` and torsion. -/
+/-- The canonical map sends {lean}`n` to the class of {lean}`n` modulo $`(\ker \varphi) M` and
+torsion. -/
 @[simp]
 theorem congruenceMap_apply (n : torsionBySet A M (RingHom.ker (φ : A →+* O))) :
     φ.congruenceMap M n = Submodule.Quotient.mk (Submodule.Quotient.mk (n : M)) :=
   (rfl)
 
-/-- The *congruence module* `Ψ_φ(M) = coker (M[ker φ] → (M ⧸ (ker φ) M)_tf)`, the existing
-quotient by the range of `AlgHom.congruenceMap`. -/
+/-- The _congruence module_
+$`\Psi_{\varphi}(M) = \operatorname{coker}(M[\ker \varphi] \to (M / (\ker \varphi) M)_{\mathrm{tf}})`,
+the existing quotient by the range of {name}`AlgHom.congruenceMap`. -/
 abbrev congruenceModule : Type _ :=
   _ ⧸ LinearMap.range (φ.congruenceMap M)
 
-/-- The projection `M → Ψ_φ(M)`. -/
+/-- The projection $`M \to \Psi_{\varphi}(M)`. -/
 noncomputable def congruenceModuleMk : M →ₗ[O] φ.congruenceModule M :=
   (LinearMap.range (φ.congruenceMap M)).mkQ ∘ₗ (torsion O _).mkQ ∘ₗ
     (RingHom.ker (φ : A →+* O) • ⊤ : Submodule A M).mkQ.restrictScalars O
 
-/-- The class of `m` in `Ψ_φ(M)` is its image in the iterated quotient. This is not a simp
-lemma, so that simp keeps working with `AlgHom.congruenceModuleMk`. -/
+/-- The class of {lean}`m` in $`\Psi_{\varphi}(M)` is its image in the iterated quotient. This is
+not a simp lemma, so that simp keeps working with {name}`AlgHom.congruenceModuleMk`. -/
 theorem congruenceModuleMk_apply (m : M) :
     φ.congruenceModuleMk M m =
       Submodule.Quotient.mk (Submodule.Quotient.mk (Submodule.Quotient.mk m)) :=
   (rfl)
 
-/-- Every element of `Ψ_φ(M)` is the class of an element of `M`. -/
+/-- Every element of $`\Psi_{\varphi}(M)` is the class of an element of {lean}`M`. -/
 theorem congruenceModuleMk_surjective : Function.Surjective (φ.congruenceModuleMk M) :=
   (mkQ_surjective _).comp ((mkQ_surjective _).comp (mkQ_surjective _))
 
-/-- Linear maps out of `Ψ_φ(M)` agree when they agree on the image of `M`. -/
+/-- Linear maps out of $`\Psi_{\varphi}(M)` agree when they agree on the image of {lean}`M`. -/
 @[ext high]
 theorem congruenceModule_hom_ext {X : Type*} [AddCommGroup X] [Module O X]
     {f g : φ.congruenceModule M →ₗ[O] X}
@@ -127,8 +141,9 @@ theorem congruenceModule_hom_ext {X : Type*} [AddCommGroup X] [Module O X]
   (LinearMap.cancel_right (φ.congruenceModuleMk_surjective M)).1 h
 
 variable {M} in
-/-- An element `m` vanishes in `Ψ_φ(M)` exactly when, for some `n ∈ M[ker φ]` and some
-nonzerodivisor `s` of `O`, `s • (m - n)` lies in `(ker φ) M`. -/
+/-- An element {lean}`m` vanishes in $`\Psi_{\varphi}(M)` exactly when, for some
+$`n \in M[\ker \varphi]` and some nonzerodivisor $`s` of {lean}`O`, $`s \cdot (m - n)` lies in
+$`(\ker \varphi) M`. -/
 theorem congruenceModuleMk_eq_zero_iff (m : M) :
     φ.congruenceModuleMk M m = 0 ↔ ∃ n ∈ torsionBySet A M (RingHom.ker (φ : A →+* O)), ∃ s ∈ O⁰,
       s • (m - n) ∈ (RingHom.ker (φ : A →+* O) • ⊤ : Submodule A M) := by
@@ -143,12 +158,12 @@ theorem congruenceModuleMk_eq_zero_iff (m : M) :
       ← neg_mem_iff, ← smul_neg, neg_sub]
   simp only [key]
 
-/-- `Ψ_φ(M)` is finitely generated over `O` when `M` is. -/
+/-- $`\Psi_{\varphi}(M)` is finitely generated over {lean}`O` when {lean}`M` is. -/
 instance [Module.Finite O M] : Module.Finite O (φ.congruenceModule M) :=
   Module.Finite.of_surjective _ (φ.congruenceModuleMk_surjective M)
 
-/-- `Ψ_φ(M)` is torsion exactly when every `m : M` has a nonzerodivisor multiple congruent modulo
-`(ker φ) M` to an element of `M[ker φ]`. -/
+/-- $`\Psi_{\varphi}(M)` is torsion exactly when every $`m : M` has a nonzerodivisor multiple
+congruent modulo $`(\ker \varphi) M` to an element of $`M[\ker \varphi]`. -/
 theorem isTorsion_congruenceModule_iff :
     Module.IsTorsion O (φ.congruenceModule M) ↔ ∀ m : M, ∃ s ∈ O⁰,
       ∃ n ∈ torsionBySet A M (RingHom.ker (φ : A →+* O)),
@@ -165,9 +180,10 @@ theorem isTorsion_congruenceModule_iff :
     rw [Submonoid.smul_def, ← map_smul, congruenceModuleMk_eq_zero_iff]
     exact ⟨n, hn, 1, one_mem _, by rwa [one_smul]⟩
 
-/-- `Ψ_φ(M)` is torsion exactly when the map `M[ker φ] → M ⧸ (ker φ) M` becomes surjective after
-inverting the nonzerodivisors of `O`. In particular `Ψ_φ(M)` is torsion when this map is an
-isomorphism after extending scalars to the total ring of fractions of `O`. -/
+/-- $`\Psi_{\varphi}(M)` is torsion exactly when the map $`M[\ker \varphi] \to M / (\ker \varphi) M`
+becomes surjective after inverting the nonzerodivisors of {lean}`O`. In particular
+$`\Psi_{\varphi}(M)` is torsion when this map is an isomorphism after extending scalars to the total
+ring of fractions of {lean}`O`. -/
 theorem isTorsion_congruenceModule_iff_surjective :
     Module.IsTorsion O (φ.congruenceModule M) ↔ Function.Surjective (LocalizedModule.map O⁰
       ((RingHom.ker (φ : A →+* O) • ⊤ : Submodule A M).mkQ.restrictScalars O ∘ₗ
@@ -196,7 +212,8 @@ section Functoriality
 variable {M} {N P : Type*} [AddCommGroup N] [Module A N] [Module O N] [IsScalarTower O A N]
   [AddCommGroup P] [Module A P] [Module O P] [IsScalarTower O A P]
 
-/-- An `A`-linear map sends the kernel of `M → Ψ_φ(M)` into the kernel of `N → Ψ_φ(N)`. -/
+/-- An {lean}`A`-linear map sends the kernel of $`M \to \Psi_{\varphi}(M)` into the kernel of
+$`N \to \Psi_{\varphi}(N)`. -/
 theorem ker_congruenceModuleMk_le_comap (f : M →ₗ[A] N) :
     LinearMap.ker (φ.congruenceModuleMk M) ≤
       (LinearMap.ker (φ.congruenceModuleMk N)).comap (f.restrictScalars O) := by
@@ -214,7 +231,8 @@ theorem ker_congruenceModuleMk_le_comap (f : M →ₗ[A] N) :
     rw [← map_sub, ← f.map_smul_of_tower]
     exact (smul_mono_right _ le_top : _ • map f ⊤ ≤ _) h
 
-/-- The map `Ψ_φ(M) → Ψ_φ(N)` induced by an `A`-linear map `M → N`. -/
+/-- The map $`\Psi_{\varphi}(M) \to \Psi_{\varphi}(N)` induced by an {lean}`A`-linear map
+$`M \to N`. -/
 noncomputable def congruenceModuleMap (f : M →ₗ[A] N) :
     φ.congruenceModule M →ₗ[O] φ.congruenceModule N :=
   (LinearMap.ker (φ.congruenceModuleMk M)).liftQ (φ.congruenceModuleMk N ∘ₗ f.restrictScalars O)
@@ -263,7 +281,7 @@ theorem congruenceModuleMap_add (f g : M →ₗ[A] N) :
     φ.congruenceModuleMap (f + g) = φ.congruenceModuleMap f + φ.congruenceModuleMap g := by
   ext; simp
 
-/-- `Ψ_φ` sends isomorphic `A`-modules to isomorphic `O`-modules. -/
+/-- $`\Psi_{\varphi}` sends isomorphic {lean}`A`-modules to isomorphic {lean}`O`-modules. -/
 noncomputable def congruenceModuleCongr (e : M ≃ₗ[A] N) :
     φ.congruenceModule M ≃ₗ[O] φ.congruenceModule N :=
   LinearEquiv.ofLinearMap (φ.congruenceModuleMap e.toLinearMap)
@@ -301,7 +319,7 @@ section Pi
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (M : ι → Type*) [∀ i, AddCommGroup (M i)]
   [∀ i, Module A (M i)] [∀ i, Module O (M i)] [∀ i, IsScalarTower O A (M i)]
 
-/-- `Ψ_φ` commutes with finite products. -/
+/-- $`\Psi_{\varphi}` commutes with finite products. -/
 noncomputable def congruenceModulePiEquiv :
     φ.congruenceModule (∀ i, M i) ≃ₗ[O] ∀ i, φ.congruenceModule (M i) :=
   LinearEquiv.ofLinearMap (LinearMap.pi fun i => φ.congruenceModuleMap (LinearMap.proj i))
@@ -324,8 +342,8 @@ theorem congruenceModulePiEquiv_congruenceModuleMk (m : ∀ i, M i) (i : ι) :
     φ.congruenceModulePiEquiv M (φ.congruenceModuleMk _ m) i = φ.congruenceModuleMk _ (m i) :=
   φ.congruenceModuleMap_congruenceModuleMk _ m
 
-/-- The inverse of `AlgHom.congruenceModulePiEquiv` sends the family of classes of `m i` to the
-class of `m`. -/
+/-- The inverse of {name}`AlgHom.congruenceModulePiEquiv` sends the family of classes of $`m(i)` to
+the class of {lean}`m`. -/
 @[simp]
 theorem congruenceModulePiEquiv_symm_congruenceModuleMk (m : ∀ i, M i) :
     (φ.congruenceModulePiEquiv M).symm (fun i => φ.congruenceModuleMk _ (m i)) =
@@ -338,7 +356,8 @@ end Pi
 
 section Self
 
-/-- An element `a` of `A` vanishes in `Ψ_φ(A)` exactly when `φ a` lies in `η_φ`. -/
+/-- An element {lean}`a` of {lean}`A` vanishes in $`\Psi_{\varphi}(A)` exactly when {lean}`φ a` lies
+in $`\eta_{\varphi}`. -/
 theorem congruenceModuleMk_self_eq_zero_iff (a : A) :
     φ.congruenceModuleMk A a = 0 ↔ φ a ∈ φ.congruenceIdeal := by
   rw [congruenceModuleMk_eq_zero_iff, mem_congruenceIdeal]
@@ -352,8 +371,8 @@ theorem congruenceModuleMk_self_eq_zero_iff (a : A) :
   · rintro ⟨n, hn, h⟩
     exact ⟨n, hn, 1, one_mem _, by rw [one_smul, map_sub, h, sub_self]⟩
 
-/-- The congruence module of `A` itself is `O ⧸ η_φ`: the class of `a` corresponds to the class
-of `φ a`. -/
+/-- The congruence module of {lean}`A` itself is $`O / \eta_{\varphi}`: the class of $`a`
+corresponds to the class of $`\varphi a`. -/
 noncomputable def congruenceModuleSelfEquiv : φ.congruenceModule A ≃ₗ[O] O ⧸ φ.congruenceIdeal :=
   ((φ.congruenceModuleMk A).quotKerEquivOfSurjective (φ.congruenceModuleMk_surjective A)).symm ≪≫ₗ
     Submodule.quotEquivOfEq _ _ (by
@@ -379,7 +398,8 @@ section Basis
 
 variable {M} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- If `M` is free over `A` with a finite basis indexed by `ι`, then `Ψ_φ(M) ≃ (O ⧸ η_φ)^ι`. -/
+/-- If {lean}`M` is free over {lean}`A` with a finite basis indexed by {lean}`ι`, then
+$`\Psi_{\varphi}(M) \simeq (O / \eta_{\varphi})^{\iota}`. -/
 noncomputable def congruenceModuleEquivOfBasis (b : Module.Basis ι A M) :
     φ.congruenceModule M ≃ₗ[O] ι → O ⧸ φ.congruenceIdeal :=
   φ.congruenceModuleCongr b.equivFun ≪≫ₗ φ.congruenceModulePiEquiv (fun _ => A) ≪≫ₗ
@@ -391,8 +411,8 @@ theorem congruenceModuleEquivOfBasis_congruenceModuleMk (b : Module.Basis ι A M
       Submodule.Quotient.mk (φ (b.repr m i)) := by
   simp [congruenceModuleEquivOfBasis]
 
-/-- The inverse of `AlgHom.congruenceModuleEquivOfBasis` sends the family of classes of `x i` to
-the class of `∑ i, x i • b i`. -/
+/-- The inverse of {name}`AlgHom.congruenceModuleEquivOfBasis` sends the family of classes of
+$`x(i)` to the class of {lean}`∑ i, x i • b i`. -/
 @[simp]
 theorem congruenceModuleEquivOfBasis_symm_mk (b : Module.Basis ι A M) (x : ι → O) :
     (φ.congruenceModuleEquivOfBasis b).symm

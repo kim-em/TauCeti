@@ -11,64 +11,72 @@ public import TauCeti.RingTheory.Dagger.DaggerAlgebra.IntSubring
 public import TauCeti.RingTheory.Dagger.IntegralWashnitzer.IntSubring
 import TauCeti.RingTheory.Dagger.Regular
 import TauCeti.RingTheory.RegularLocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dagger algebras of Monsky–Washnitzer type
 
-Let `K` be a complete nontrivially normed ultrametric field with unit ball `K°`, maximal ideal
-`𝔪 ⊆ K°` and residue field `k = K° ⧸ 𝔪`, and let `A` be a `K`-dagger algebra with integral subring
-`A^int = {a | |a|sup ≤ 1}`, a `K°`-algebra. The *special fibre* (or reduction) of `A` is the
-`k`-algebra
+Let $`K` be a complete nontrivially normed ultrametric field with unit ball $`K^\circ`, maximal
+ideal $`\mathfrak{m} \subseteq K^\circ` and residue field $`k = K^\circ / \mathfrak{m}`, and let
+$`A` be a $`K`-dagger algebra with integral subring
+$`A^{\mathrm{int}} = \{a \mid |a|_{\sup} \le 1\}`, a $`K^\circ`-algebra. The _special fibre_ (or
+reduction) of $`A` is the $`k`-algebra
 
-```text
+```
 A^int ⧸ 𝔪 A^int  =  k ⊗[K°] A^int;
 ```
 
-for a discretely valued `K` with uniformiser `π` it is `A^int ⧸ π A^int`. The dagger algebra `A` is
-*of Monsky–Washnitzer type* (MW-type) if `A` is a regular ring and its special fibre is a smooth
-`k`-algebra. For such `A` the de Rham cohomology of `A` is the Monsky–Washnitzer cohomology of the
-smooth affine `k`-variety given by the special fibre. Regularity is part of the definition,
-following the errata to Kedlaya's definition: it does not follow from smoothness of the special
-fibre. In `K⟨X⟩† ⧸ (X ^ 2)` the nilpotent `X` is divisible in the integral subring by every scalar
-of norm less than one, so it vanishes in the special fibre, which is therefore `k`; but
-`K⟨X⟩† ⧸ (X ^ 2)` is not reduced, hence not regular.
+for a discretely valued $`K` with uniformiser $`\pi` it is
+$`A^{\mathrm{int}} / \pi A^{\mathrm{int}}`. The dagger algebra $`A` is _of Monsky–Washnitzer type_
+(MW-type) if $`A` is a regular ring and its special fibre is a smooth $`k`-algebra. For such $`A`
+the de Rham cohomology of $`A` is the Monsky–Washnitzer cohomology of the smooth affine $`k`-variety
+given by the special fibre. Regularity is part of the definition, following the errata to Kedlaya's
+definition: it does not follow from smoothness of the special fibre. In
+$`K\langle X\rangle^\dagger / (X^2)` the nilpotent $`X` is divisible in the integral subring by
+every scalar of norm less than one, so it vanishes in the special fibre, which is therefore $`k`;
+but $`K\langle X\rangle^\dagger / (X^2)` is not reduced, hence not regular.
 
-The basic example is the Monsky–Washnitzer algebra `W = K⟨X₁, …, Xₙ⟩†` itself. Its integral
-subring is the integral Monsky–Washnitzer algebra `K°⟨X⟩†`, and reducing modulo `𝔪` sends an
-overconvergent series with integral coefficients to a polynomial, since all but finitely many of
-its coefficients lie in `𝔪`. So the special fibre of `W` is the polynomial ring `k[X₁, …, Xₙ]`.
+The basic example is the Monsky–Washnitzer algebra $`W = K\langle X_1, \ldots, X_n\rangle^\dagger`
+itself. Its integral subring is the integral Monsky–Washnitzer algebra
+$`K^\circ\langle X\rangle^\dagger`, and reducing modulo $`\mathfrak{m}` sends an overconvergent
+series with integral coefficients to a polynomial, since all but finitely many of its coefficients
+lie in $`\mathfrak{m}`. So the special fibre of $`W` is the polynomial ring $`k[X_1, \ldots, X_n]`.
 
 ## Main definitions
 
-* `TauCeti.Dagger.specialFiber K A`: the special fibre `A^int ⧸ 𝔪 A^int` of a dagger algebra.
-* `TauCeti.Dagger.IsMWType K A`: `A` is regular and its special fibre is smooth over `k`.
-* `AlgEquiv.mapSpecialFiber`: the isomorphism of special fibres induced by an isomorphism of
-  dagger algebras.
-* `TauCeti.Dagger.washnitzerAlgebra.specialFiberAlgEquiv`: the special fibre of `K⟨X⟩†` is
-  `k[X]`.
+* {forward}`TauCeti.Dagger.specialFiber` $`K` $`A`: the special fibre
+  $`A^{\mathrm{int}} / \mathfrak{m} A^{\mathrm{int}}` of a dagger algebra.
+* {forward}`TauCeti.Dagger.IsMWType` $`K` $`A`: $`A` is regular and its special fibre is smooth over
+  $`k`.
+* {forward}`AlgEquiv.mapSpecialFiber`: the isomorphism of special fibres induced by an isomorphism
+  of dagger algebras.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.specialFiberAlgEquiv`: the special fibre of
+  $`K\langle X\rangle^\dagger` is $`k[X]`.
 
 ## Main results
 
-* `TauCeti.Dagger.supSeminorm_lt_one_of_mem_map_maximalIdeal`: elements of `𝔪 A^int` have
-  supremum seminorm less than one.
-* `TauCeti.Dagger.algebraMap_specialFiber_bijective`: if every element of a nonzero dagger algebra
-  is a scalar plus a nilpotent, its special fibre is `k`.
-* `TauCeti.Dagger.IsMWType.isReduced`: dagger algebras of MW-type are reduced.
-* `TauCeti.Dagger.IsMWType.of_algEquiv`, `AlgEquiv.isMWType_iff`: being of MW-type is invariant
-  under isomorphisms of dagger algebras.
-* `TauCeti.Dagger.washnitzerAlgebra.isMWType`: `K⟨X₁, …, Xₙ⟩†` is of MW-type, and
-  `TauCeti.Dagger.isMWType_self`: so is `K`.
-* `TauCeti.Dagger.smooth_specialFiber_of_algEquiv_quotient_X_sq` and
-  `TauCeti.Dagger.not_isMWType_of_algEquiv_quotient_X_sq`: `K⟨X⟩† ⧸ (X ^ 2)` has smooth special
-  fibre but is not of MW-type.
+* {forward}`TauCeti.Dagger.supSeminorm_lt_one_of_mem_map_maximalIdeal`: elements of
+  $`\mathfrak{m} A^{\mathrm{int}}` have supremum seminorm less than one.
+* {forward}`TauCeti.Dagger.algebraMap_specialFiber_bijective`: if every element of a nonzero dagger
+  algebra is a scalar plus a nilpotent, its special fibre is $`k`.
+* {forward}`TauCeti.Dagger.IsMWType.isReduced`: dagger algebras of MW-type are reduced.
+* {forward}`TauCeti.Dagger.IsMWType.of_algEquiv`, {forward}`AlgEquiv.isMWType_iff`: being of MW-type
+  is invariant under isomorphisms of dagger algebras.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.isMWType`: $`K\langle X_1, \ldots, X_n\rangle^\dagger`
+  is of MW-type, and {forward}`TauCeti.Dagger.isMWType_self`: so is $`K`.
+* {forward}`TauCeti.Dagger.smooth_specialFiber_of_algEquiv_quotient_X_sq` and
+  {forward}`TauCeti.Dagger.not_isMWType_of_algEquiv_quotient_X_sq`:
+  $`K\langle X\rangle^\dagger / (X^2)` has smooth special fibre but is not of MW-type.
 
 ## References
 
-* K. Kedlaya, *Finiteness of rigid cohomology with coefficients*, Duke Math. J. 134 (2006),
+* K. Kedlaya, _Finiteness of rigid cohomology with coefficients_, Duke Math. J. 134 (2006),
   §3.2, Definition 3.2.1, with the regularity condition of its errata.
-* E. Grosse-Klönne, *Finiteness of de Rham cohomology in rigid analysis*, Duke Math. J. 113
+* E. Grosse-Klönne, _Finiteness of de Rham cohomology in rigid analysis_, Duke Math. J. 113
   (2002), Introduction.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23 (1986),
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23 (1986),
   §2.
 -/
 
@@ -83,18 +91,21 @@ section Defs
 variable (K : Type*) [NormedField K] [IsUltrametricDist K]
   (A : Type*) [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
 
-/-- The **special fibre** `A^int ⧸ 𝔪 A^int` of a dagger algebra `A`, the reduction of its integral
-subalgebra `A^int` modulo the maximal ideal `𝔪` of the unit ball `K°` of `K`. It is an algebra over
-the residue field `K° ⧸ 𝔪` of `K°`, the base change of `A^int` to the residue field. For a
-uniformiser `π` of a discretely valued `K` it is `A^int ⧸ π A^int`. -/
+/-- The *special fibre* $`A^{\mathrm{int}} / \mathfrak{m} A^{\mathrm{int}}` of a dagger algebra
+{lean}`A`, the reduction of its integral subalgebra $`A^{\mathrm{int}}` modulo the maximal ideal
+$`\mathfrak{m}` of the unit ball $`K^\circ` of {lean}`K`. It is an algebra over the residue field
+$`K^\circ / \mathfrak{m}` of $`K^\circ`, the base change of $`A^{\mathrm{int}}` to the residue
+field. For a uniformiser $`\pi` of a discretely valued {lean}`K` it is
+$`A^{\mathrm{int}} / \pi A^{\mathrm{int}}`. -/
 abbrev specialFiber : Type _ :=
   intSubalgebra K A ⧸ (maximalIdeal (Subring.unitClosedBall K)).map
     (algebraMap (Subring.unitClosedBall K) (intSubalgebra K A))
 
-/-- A dagger algebra `A` is **of Monsky–Washnitzer type** if it is a regular ring and its special
-fibre `A^int ⧸ 𝔪 A^int` is a smooth algebra over the residue field `K° ⧸ 𝔪` of the unit ball `K°`.
-Regularity is not implied by smoothness of the special fibre
-(`smooth_specialFiber_of_algEquiv_quotient_X_sq`, `not_isMWType_of_algEquiv_quotient_X_sq`). -/
+/-- A dagger algebra {lean}`A` is *of Monsky–Washnitzer type* if it is a regular ring and its
+special fibre $`A^{\mathrm{int}} / \mathfrak{m} A^{\mathrm{int}}` is a smooth algebra over the
+residue field $`K^\circ / \mathfrak{m}` of the unit ball $`K^\circ`. Regularity is not implied by
+smoothness of the special fibre ({forward}`smooth_specialFiber_of_algEquiv_quotient_X_sq`,
+{forward}`not_isMWType_of_algEquiv_quotient_X_sq`). -/
 structure IsMWType : Prop where
   /-- A dagger algebra of MW-type is a regular ring. -/
   isRegularRing : IsRegularRing A
@@ -114,8 +125,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A B : Type*} [CommRing A] [Algebra K A] [IsDaggerAlgebra K A]
   [CommRing B] [Algebra K B] [IsDaggerAlgebra K B]
 
-/-- The isomorphism of special fibres `A^int ⧸ 𝔪 A^int ≃ B^int ⧸ 𝔪 B^int` induced by an isomorphism
-of dagger algebras `A ≃ B`. -/
+/-- The isomorphism of special fibres
+$`A^{\mathrm{int}} / \mathfrak{m} A^{\mathrm{int}} \simeq B^{\mathrm{int}} / \mathfrak{m} B^{\mathrm{int}}`
+induced by an isomorphism of dagger algebras $`A \simeq B`. -/
 noncomputable def mapSpecialFiber (e : A ≃ₐ[K] B) :
     specialFiber K A ≃ₐ[Subring.unitClosedBall K ⧸ maximalIdeal (Subring.unitClosedBall K)]
       specialFiber K B :=
@@ -124,8 +136,8 @@ noncomputable def mapSpecialFiber (e : A ≃ₐ[K] B) :
       rw [Ideal.map_map]
       exact congrArg (Ideal.map · _) (RingHom.ext fun c ↦ (AlgEquiv.commutes _ c).symm)
 
-/-- The isomorphism of special fibres induced by `e : A ≃ B` sends the class of `a ∈ A^int` to the
-class of `e a`. -/
+/-- The isomorphism of special fibres induced by $`e : A \simeq B` sends the class of
+$`a \in A^{\mathrm{int}}` to the class of {lean}`e a`. -/
 @[simp]
 theorem mapSpecialFiber_mk (e : A ≃ₐ[K] B) (a : intSubalgebra K A) :
     e.mapSpecialFiber (Ideal.Quotient.mk _ a) = Ideal.Quotient.mk _ (e.mapIntSubalgebra a) :=
@@ -144,7 +156,7 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 namespace IsMWType
 
 omit [CompleteSpace K] in
-/-- **Dagger algebras of MW-type are reduced**, being regular rings. -/
+/-- *Dagger algebras of MW-type are reduced*, being regular rings. -/
 theorem isReduced (h : IsMWType K A) : IsReduced A :=
   have := h.isRegularRing
   inferInstance
@@ -164,9 +176,9 @@ end IsMWType
 theorem _root_.AlgEquiv.isMWType_iff (e : A ≃ₐ[K] B) : IsMWType K A ↔ IsMWType K B :=
   ⟨fun h ↦ h.of_algEquiv e, fun h ↦ h.of_algEquiv e.symm⟩
 
-/-- **Elements of `𝔪 A^int` have supremum seminorm less than one**, for the maximal ideal `𝔪` of
-the unit ball `K°`: a scalar of norm `< 1` times an element of `A^int` has supremum seminorm `< 1`,
-and the supremum seminorm is nonarchimedean. -/
+/-- *Elements of $`\mathfrak{m} A^{\mathrm{int}}` have supremum seminorm less than one*, for the
+maximal ideal $`\mathfrak{m}` of the unit ball $`K^\circ`: a scalar of norm $`< 1` times an element
+of $`A^{\mathrm{int}}` has supremum seminorm $`< 1`, and the supremum seminorm is nonarchimedean. -/
 theorem supSeminorm_lt_one_of_mem_map_maximalIdeal {a : intSubalgebra K A}
     (ha : a ∈ (maximalIdeal (Subring.unitClosedBall K)).map
       (algebraMap (Subring.unitClosedBall K) (intSubalgebra K A))) :
@@ -183,10 +195,11 @@ theorem supSeminorm_lt_one_of_mem_map_maximalIdeal {a : intSubalgebra K A}
   · rw [Subalgebra.coe_add]
     exact (IsDaggerAlgebra.supSeminorm_add_le _ _).trans_lt (max_lt ha hb)
 
-/-- **A dagger algebra whose elements are scalars up to nilpotents has the residue field as special
-fibre.** If `A` is nonzero and every element of `A` is a scalar plus a nilpotent, then the
-structure map `K° ⧸ 𝔪 → A^int ⧸ 𝔪 A^int` is bijective: an element of `A^int` is an integral scalar
-plus a nilpotent, and nilpotents are divisible in `A^int` by every nonzero scalar. -/
+/-- *A dagger algebra whose elements are scalars up to nilpotents has the residue field as special
+fibre.* If {lean}`A` is nonzero and every element of {lean}`A` is a scalar plus a nilpotent, then
+the structure map $`K^\circ / \mathfrak{m} \to A^{\mathrm{int}} / \mathfrak{m} A^{\mathrm{int}}` is
+bijective: an element of $`A^{\mathrm{int}}` is an integral scalar plus a nilpotent, and nilpotents
+are divisible in $`A^{\mathrm{int}}` by every nonzero scalar. -/
 theorem algebraMap_specialFiber_bijective [Nontrivial A]
     (h : ∀ a : A, ∃ c : K, IsNilpotent (a - algebraMap K A c)) :
     Function.Bijective (algebraMap (Subring.unitClosedBall K ⧸
@@ -231,11 +244,13 @@ namespace washnitzerAlgebra
 variable (σ : Type*) [Finite σ]
 
 variable (K) in
-/-- **The special fibre of the Monsky–Washnitzer algebra is a polynomial ring**:
-`K⟨X⟩†^int ⧸ 𝔪 ≃ k[X]` for the residue field `k = K° ⧸ 𝔪`. The integral subring of `K⟨X⟩†` is
-`K°⟨X⟩†` (`TauCeti.Dagger.intWashnitzerAlgebra.algEquivIntSubalgebra`), and `K°⟨X⟩†` reduces
-modulo `𝔪` to the polynomial ring over `k`
-(`TauCeti.Dagger.intWashnitzerAlgebra.quotientMapEquivMvPolynomial`). -/
+/-- *The special fibre of the Monsky–Washnitzer algebra is a polynomial ring*:
+$`K\langle X\rangle^{\dagger,\mathrm{int}} / \mathfrak{m} \simeq k[X]` for the residue field
+$`k = K^\circ / \mathfrak{m}`. The integral subring of $`K\langle X\rangle^\dagger` is
+$`K^\circ\langle X\rangle^\dagger`
+({name}`TauCeti.Dagger.intWashnitzerAlgebra.algEquivIntSubalgebra`), and
+$`K^\circ\langle X\rangle^\dagger` reduces modulo $`\mathfrak{m}` to the polynomial ring over $`k`
+({name}`TauCeti.Dagger.intWashnitzerAlgebra.quotientMapEquivMvPolynomial`). -/
 noncomputable def specialFiberAlgEquiv :
     specialFiber K (washnitzerAlgebra σ K) ≃ₐ[Subring.unitClosedBall K ⧸
       maximalIdeal (Subring.unitClosedBall K)]
@@ -255,8 +270,8 @@ noncomputable def specialFiberAlgEquiv :
         exact hx1
       · exact fun h ↦ hx0.ne' (by simpa using congrArg Subtype.val h)
 
-/-- On the special fibre of `K⟨X⟩†`, the class of an integral polynomial is its reduction modulo
-the maximal ideal of `K°`. -/
+/-- On the special fibre of $`K\langle X\rangle^\dagger`, the class of an integral polynomial is its
+reduction modulo the maximal ideal of $`K^\circ`. -/
 @[simp]
 theorem specialFiberAlgEquiv_mk (p : MvPolynomial σ (Subring.unitClosedBall K)) :
     specialFiberAlgEquiv K σ (Ideal.Quotient.mk _
@@ -264,8 +279,8 @@ theorem specialFiberAlgEquiv_mk (p : MvPolynomial σ (Subring.unitClosedBall K))
         p.map (Ideal.Quotient.mk _) := by
   simp [specialFiberAlgEquiv, Ideal.quotientEquivAlg_mk]
 
-/-- **The Monsky–Washnitzer algebra `K⟨X₁, …, Xₙ⟩†` is of MW-type**, with special fibre
-`k[X₁, …, Xₙ]`. -/
+/-- *The Monsky–Washnitzer algebra $`K\langle X_1, \ldots, X_n\rangle^\dagger` is of MW-type*, with
+special fibre $`k[X_1, \ldots, X_n]`. -/
 theorem isMWType : IsMWType K (washnitzerAlgebra σ K) where
   isRegularRing := inferInstance
   smooth :=
@@ -278,13 +293,14 @@ theorem isMWType : IsMWType K (washnitzerAlgebra σ K) where
 end washnitzerAlgebra
 
 variable (K) in
-/-- **The field `K` is of MW-type**, as the Monsky–Washnitzer algebra in no variables. -/
+/-- *The field {lean}`K` is of MW-type*, as the Monsky–Washnitzer algebra in no variables. -/
 theorem isMWType_self : IsMWType K K :=
   (washnitzerAlgebra.isMWType (Fin 0)).of_algEquiv (washnitzerAlgebra.isEmptyAlgEquiv (Fin 0) K)
 
 omit [CompleteSpace K] in
-/-- Every element of `K⟨X⟩† ⧸ (X ^ 2)` is a scalar plus a nilpotent: `f - f(0)` is divisible by
-`X` in `K⟨X⟩†`, since dividing a restricted series by a variable keeps it restricted. -/
+/-- Every element of $`K\langle X\rangle^\dagger / (X^2)` is a scalar plus a nilpotent: $`f - f(0)`
+is divisible by $`X` in $`K\langle X\rangle^\dagger`, since dividing a restricted series by a
+variable keeps it restricted. -/
 private theorem exists_isNilpotent_sub_algebraMap_quotient_X_sq
     (a : washnitzerAlgebra (Fin 1) K ⧸ Ideal.span {washnitzerAlgebra.X (Fin 1) K 0 ^ 2}) :
     ∃ c : K, IsNilpotent (a - algebraMap K _ c) := by
@@ -308,8 +324,8 @@ private theorem exists_isNilpotent_sub_algebraMap_quotient_X_sq
   simp [MvPowerSeries.algebraMap_apply, hg, mul_pow]
 
 omit [CompleteSpace K] in
-/-- The class of `X` in `K⟨X⟩† ⧸ (X ^ 2)` is nonzero: `X ^ 2` does not divide `X` even among power
-series. -/
+/-- The class of $`X` in $`K\langle X\rangle^\dagger / (X^2)` is nonzero: $`X^2` does not divide
+$`X` even among power series. -/
 private theorem mk_X_ne_zero_quotient_X_sq :
     Ideal.Quotient.mk (Ideal.span {washnitzerAlgebra.X (Fin 1) K 0 ^ 2})
       (washnitzerAlgebra.X (Fin 1) K 0) ≠ 0 := by
@@ -319,12 +335,12 @@ private theorem mk_X_ne_zero_quotient_X_sq :
     ⟨f, by simpa using congrArg Subtype.val hf⟩
   simpa using MvPowerSeries.X_pow_dvd_iff.1 hdvd (Finsupp.single 0 1) (by simp)
 
-/-- **The special fibre of `K⟨X⟩† ⧸ (X ^ 2)` is smooth**: it is the residue field, since the
-nilpotent `X` is divisible in the integral subring by every scalar of norm less than one and so
-vanishes in the special fibre. Nevertheless `K⟨X⟩† ⧸ (X ^ 2)` is not of MW-type
-(`not_isMWType_of_algEquiv_quotient_X_sq`), so the regularity condition in `IsMWType` is not
-implied by smoothness of the special fibre. Stated for any dagger algebra `A` isomorphic to
-`K⟨X⟩† ⧸ (X ^ 2)`. -/
+/-- *The special fibre of $`K\langle X\rangle^\dagger / (X^2)` is smooth*: it is the residue field,
+since the nilpotent $`X` is divisible in the integral subring by every scalar of norm less than one
+and so vanishes in the special fibre. Nevertheless $`K\langle X\rangle^\dagger / (X^2)` is not of
+MW-type ({forward}`not_isMWType_of_algEquiv_quotient_X_sq`), so the regularity condition in
+{name}`IsMWType` is not implied by smoothness of the special fibre. Stated for any dagger algebra
+{lean}`A` isomorphic to $`K\langle X\rangle^\dagger / (X^2)`. -/
 theorem smooth_specialFiber_of_algEquiv_quotient_X_sq
     (e : A ≃ₐ[K] washnitzerAlgebra (Fin 1) K ⧸ Ideal.span {washnitzerAlgebra.X (Fin 1) K 0 ^ 2}) :
     Algebra.Smooth (Subring.unitClosedBall K ⧸ maximalIdeal (Subring.unitClosedBall K))
@@ -338,9 +354,10 @@ theorem smooth_specialFiber_of_algEquiv_quotient_X_sq
   exact ⟨c, by simpa using hc.map e.symm⟩
 
 omit [CompleteSpace K] in
-/-- **`K⟨X⟩† ⧸ (X ^ 2)` is not of MW-type**: it is not reduced, since the class of `X` is a nonzero
-nilpotent. Its special fibre is smooth (`smooth_specialFiber_of_algEquiv_quotient_X_sq`). Stated
-for any dagger algebra `A` isomorphic to `K⟨X⟩† ⧸ (X ^ 2)`. -/
+/-- *$`K\langle X\rangle^\dagger / (X^2)` is not of MW-type*: it is not reduced, since the class of
+$`X` is a nonzero nilpotent. Its special fibre is smooth
+({name}`smooth_specialFiber_of_algEquiv_quotient_X_sq`). Stated for any dagger algebra {lean}`A`
+isomorphic to $`K\langle X\rangle^\dagger / (X^2)`. -/
 theorem not_isMWType_of_algEquiv_quotient_X_sq
     (e : A ≃ₐ[K] washnitzerAlgebra (Fin 1) K ⧸ Ideal.span {washnitzerAlgebra.X (Fin 1) K 0 ^ 2}) :
     ¬ IsMWType K A := by

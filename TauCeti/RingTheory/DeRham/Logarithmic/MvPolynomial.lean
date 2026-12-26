@@ -8,22 +8,27 @@ module
 public import Mathlib.RingTheory.Kaehler.Polynomial
 public import TauCeti.RingTheory.DeRham.Logarithmic.Basic
 import TauCeti.Algebra.MvPolynomial.Division
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic differential forms on affine spaces
 
 This file specializes the normal crossings logarithmic forms theory of
-`TauCeti.RingTheory.DeRham.Logarithmic.Basic` to the multivariate polynomial ring
-`MvPolynomial ι A` along a product of coordinate hyperplanes `∏ i ∈ s, MvPolynomial.X i`.
+{module}`TauCeti.RingTheory.DeRham.Logarithmic.Basic` to the multivariate polynomial ring
+$`\operatorname{MvPolynomial}(\iota, A)` along a product of coordinate hyperplanes
+$`\prod_{i \in s} X_i`.
 
 ## Main definitions and results
 
-* `TauCeti.DeRham.mvPolynomialLogFormsBasis`: the canonical `MvPolynomial ι A`-basis of
-  `logForms A (MvPolynomial ι A) T (∏ i ∈ s, MvPolynomial.X i) n`.
-* `TauCeti.DeRham.invSelf_X_mem_simplePoleForms_zero`: on `𝔸¹`, `1 / X` has at most a simple
-  pole at `0`.
-* `TauCeti.DeRham.invSelf_X_notMem_logForms_zero`: on `𝔸¹` over a nontrivial base ring `A`, `1 / X`
-  is not a logarithmic `0`-form along `X`.
+* {forward}`TauCeti.DeRham.mvPolynomialLogFormsBasis`: the canonical
+  $`\operatorname{MvPolynomial}(\iota, A)`-basis of
+  $`\operatorname{logForms}(A, \operatorname{MvPolynomial}(\iota, A), T, \prod_{i \in s} X_i, n)`.
+* {forward}`TauCeti.DeRham.invSelf_X_mem_simplePoleForms_zero`: on $`\mathbb{A}^1`, $`1 / X` has at
+  most a simple pole at $`0`.
+* {forward}`TauCeti.DeRham.invSelf_X_notMem_logForms_zero`: on $`\mathbb{A}^1` over a nontrivial
+  base ring $`A`, $`1 / X` is not a logarithmic $`0`-form along $`X`.
 -/
 
 public section
@@ -32,8 +37,8 @@ namespace TauCeti.DeRham
 
 open _root_.KaehlerDifferential _root_.exteriorPower
 
-/-- The canonical `MvPolynomial ι A`-basis of logarithmic `n`-forms along a monomial divisor
-`∏ i ∈ s, X i`. -/
+/-- The canonical {lean}`MvPolynomial ι A`-basis of logarithmic {lean}`n`-forms along a monomial
+divisor {lean}`∏ i ∈ s, (MvPolynomial.X i : MvPolynomial ι A)`. -/
 noncomputable def mvPolynomialLogFormsBasis {A T ι : Type*} [CommRing A] [CommRing T] [Algebra A T]
     [Algebra (MvPolynomial ι A) T] [IsScalarTower A (MvPolynomial ι A) T]
     (s : Finset ι) [LinearOrder ι]
@@ -60,7 +65,7 @@ theorem prod_smul_coe_mvPolynomialLogFormsBasis {A T ι : Type*} [CommRing A] [C
   unfold mvPolynomialLogFormsBasis
   exact prod_smul_coe_logFormsBasis _ _ _ _ _ _ I
 
-/-- On `𝔸¹`, the rational function `1 / X` has at most a simple pole at `0`. -/
+/-- On $`\mathbb{A}^1`, the rational function $`1 / X` has at most a simple pole at $`0`. -/
 theorem invSelf_X_mem_simplePoleForms_zero {A T : Type*} [CommRing A] [CommRing T] [Algebra A T]
     [Algebra (MvPolynomial Unit A) T] [IsScalarTower A (MvPolynomial Unit A) T]
     [IsLocalization.Away (MvPolynomial.X () : MvPolynomial Unit A) T] :
@@ -75,7 +80,8 @@ theorem invSelf_X_mem_simplePoleForms_zero {A T : Type*} [CommRing A] [CommRing 
     (MvPolynomial.X () : MvPolynomial Unit A) 0
     (exteriorPower.ιMulti (MvPolynomial Unit A) 0 Fin.elim0)
 
-/-- On `𝔸¹` over a nontrivial base ring `A`, `1 / X` is not a logarithmic `0`-form along `X`. -/
+/-- On $`\mathbb{A}^1` over a nontrivial base ring {lean}`A`, $`1 / X` is not a logarithmic
+$`0`-form along $`X`. -/
 theorem invSelf_X_notMem_logForms_zero {A T : Type*} [CommRing A] [Nontrivial A] [CommRing T]
     [Algebra A T] [Algebra (MvPolynomial Unit A) T] [IsScalarTower A (MvPolynomial Unit A) T]
     [hloc : IsLocalization.Away (MvPolynomial.X () : MvPolynomial Unit A) T] :

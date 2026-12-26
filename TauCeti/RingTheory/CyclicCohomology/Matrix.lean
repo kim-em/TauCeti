@@ -12,6 +12,9 @@ public import TauCeti.RingTheory.CyclicCohomology.ConnesOperator
 import TauCeti.Data.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Data.Fin.SuccAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix extensions of multilinear cochains
@@ -19,7 +22,7 @@ import TauCeti.Data.Fin.SuccAbove
 The generalized matrix trace extends a scalar cochain to matrices by summing over closed
 paths of matrix indices. This construction is multilinear, preserves signed cyclicity,
 and recovers the original cochain on a single diagonal corner. Matrix extension commutes
-with cyclic rotation, the cyclic norm, insertion of the unit, and Connes' operator `B`.
+with cyclic rotation, the cyclic norm, insertion of the unit, and Connes' operator $`B`.
 It is the cochain-level input to matrix Morita invariance and pairings with idempotents and
 invertibles.
 
@@ -27,36 +30,40 @@ No multiplication on the coefficient module is needed. The cochain constructions
 any semiring whose action on the coefficient module commutes with itself. In degree zero the
 construction is ordinary matrix trace followed by the original linear functional.
 
-Matrix extension commutes with every Hochschild coface, hence with the Hochschild
-coboundary: `(bφ)#Tr = b(φ#Tr)`. For the faces multiplying adjacent entries this is the
-expansion of a matrix product over the intermediate index, which lengthens a closed index
-path by one; the last face is reduced to the zeroth by cyclic rotation. Consequently matrix
-extension maps cyclic cocycles and coboundaries to cyclic cocycles and coboundaries, and
-induces a map `HCⁿ(A; M) → HCⁿ(Matrix ι ι A; M)` on cyclic cohomology.
+Matrix extension commutes with every Hochschild coface, hence with the Hochschild coboundary:
+$`(b\varphi)\#\operatorname{Tr} = b(\varphi\#\operatorname{Tr})`. For the faces multiplying adjacent
+entries this is the expansion of a matrix product over the intermediate index, which lengthens a
+closed index path by one; the last face is reduced to the zeroth by cyclic rotation. Consequently
+matrix extension maps cyclic cocycles and coboundaries to cyclic cocycles and coboundaries, and
+induces a map
+$`\operatorname{HC}^n(A; M) \to \operatorname{HC}^n(\operatorname{Matrix}(\iota, \iota, A); M)` on
+cyclic cohomology.
 
-The convention follows Connes, *Noncommutative Geometry*, Chapter III, §1.
-The construction uses `MultilinearMap.compLinearMap` and `Matrix.entryLinearMap`.
+The convention follows Connes, _Noncommutative Geometry_, Chapter III, §1.
+The construction uses {name}`MultilinearMap.compLinearMap` and {name}`Matrix.entryLinearMap`.
 
 ## Main definitions
 
-* `TauCeti.matrixCochainExtension`: the matrix extension `φ ↦ φ#Tr`.
-* `TauCeti.matrixCyclicCochainExtension`: its restriction to cyclic cochains.
-* `TauCeti.cyclicCohomology.matrixExtension`, `TauCeti.cyclicCohomology.matrixRestriction`: matrix
-  extension and `(r, r)` corner restriction on cyclic cohomology.
+* {forward}`TauCeti.matrixCochainExtension`: the matrix extension
+  $`\varphi \mapsto \varphi\#\operatorname{Tr}`.
+* {forward}`TauCeti.matrixCyclicCochainExtension`: its restriction to cyclic cochains.
+* {forward}`TauCeti.cyclicCohomology.matrixExtension`,
+  {forward}`TauCeti.cyclicCohomology.matrixRestriction`: matrix extension and $`(r, r)` corner
+  restriction on cyclic cohomology.
 
 ## Main results
 
-* `TauCeti.matrixCochainExtension_cyclic`: matrix extension preserves signed cyclicity.
-* `TauCeti.matrixCochainExtension_fromBlocks_zero₁₂_zero₂₁`: matrix extension is additive on
-  block-diagonal matrices, the cochain-level input to additivity of the pairings on direct sums.
-* `TauCeti.matrixCochainExtension_diagonal`: on diagonal matrices, matrix extension is the sum of
-  the original cochain over the diagonal positions.
-* `TauCeti.matrixCochainExtension_hochschildCoface`,
-  `TauCeti.matrixCochainExtension_hochschildCoboundary`,
-  `TauCeti.matrixCochainExtension_barCoboundary`: compatibility with the cofaces, the Hochschild
-  coboundary, and the bar coboundary.
-* `TauCeti.cyclicCohomology.matrixExtension_map`: on cyclic cohomology, matrix extension is natural
-  for algebra homomorphisms.
+* {forward}`TauCeti.matrixCochainExtension_cyclic`: matrix extension preserves signed cyclicity.
+* {forward}`TauCeti.matrixCochainExtension_fromBlocks_zero₁₂_zero₂₁`: matrix extension is additive
+  on block-diagonal matrices, the cochain-level input to additivity of the pairings on direct sums.
+* {forward}`TauCeti.matrixCochainExtension_diagonal`: on diagonal matrices, matrix extension is the
+  sum of the original cochain over the diagonal positions.
+* {forward}`TauCeti.matrixCochainExtension_hochschildCoface`,
+  {forward}`TauCeti.matrixCochainExtension_hochschildCoboundary`,
+  {forward}`TauCeti.matrixCochainExtension_barCoboundary`: compatibility with the cofaces, the
+  Hochschild coboundary, and the bar coboundary.
+* {forward}`TauCeti.cyclicCohomology.matrixExtension_map`: on cyclic cohomology, matrix extension is
+  natural for algebra homomorphisms.
 -/
 
 public section
@@ -68,8 +75,8 @@ open scoped BigOperators
 variable {R A M : Type*} [Semiring R] [AddCommMonoid A] [Module R A]
   [AddCommMonoid M] [Module R M] [SMulCommClass R R M]
 
-/-- Extend a degree-`n` cochain to square matrices by the generalized matrix trace:
-sum `φ(a₀(i₀,i₁), …, aₙ(iₙ,i₀))` over all closed index paths. -/
+/-- Extend a degree-{lean}`n` cochain to square matrices by the generalized matrix trace:
+sum $`\varphi(a_0(i_0,i_1), \ldots, a_n(i_n,i_0))` over all closed index paths. -/
 noncomputable def matrixCochainExtension (ι : Type*) [Fintype ι] (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) => A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) => Matrix ι ι A) M where
@@ -94,7 +101,8 @@ noncomputable def matrixCochainExtension (ι : Type*) [Fintype ι] (n : ℕ) :
   classical
   simp [matrixCochainExtension, MultilinearMap.compLinearMap_apply]
 
-/-- The entries `(a₀(p₀, p₁), …, aₙ(pₙ, p₀))` of matrices along a closed index path `p`. -/
+/-- The entries $`(a_0(p_0, p_1), \ldots, a_n(p_n, p_0))` of matrices along a closed index path
+{lean}`p`. -/
 private def pathEntries {A ι : Type*} {n : ℕ} (a : Fin (n + 1) → Matrix ι ι A)
     (p : Fin (n + 1) → ι) : Fin (n + 1) → A :=
   fun j => a j (p j) (p (finRotate (n + 1) j))
@@ -134,7 +142,7 @@ private theorem matrixCochainExtension_rotate (ι : Type*) [Fintype ι] (n : ℕ
   simp only [pathEntries_comp_finRotate_symm]
 
 /-- Any signed cyclicity relation of a cochain is inherited by its matrix extension.
-Over a ring, degree-`n` cyclic cochains have `c = (-1 : R) ^ n`. -/
+Over a ring, degree-{lean}`n` cyclic cochains have $`c = (-1 : R)^n`. -/
 theorem matrixCochainExtension_cyclic (ι : Type*) [Fintype ι] (n : ℕ)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) => A) M) (c : R)
     (hφ : ∀ x, φ (x ∘ (finRotate (n + 1)).symm) = c • φ x)
@@ -350,9 +358,9 @@ section Hochschild
 
 variable {R A M : Type*} [NonUnitalNonAssocSemiring A] [AddCommMonoid M]
 
-/-- Inserting an intermediate index `k` at position `i + 1` of a closed path `p`: the entries of
-the contracted matrices along `p`, with the product entry at `i` replaced by its `k`-th summand,
-are the contracted entries along the lengthened path. -/
+/-- Inserting an intermediate index {lean}`k` at position $`i + 1` of a closed path {lean}`p`: the
+entries of the contracted matrices along {lean}`p`, with the product entry at {lean}`i` replaced by
+its {lean}`k`-th summand, are the contracted entries along the lengthened path. -/
 private theorem update_pathEntries_hochschildFace_castSucc {ι : Type*} [Fintype ι] {n : ℕ}
     (a : Fin (n + 2) → Matrix ι ι A) (i : Fin (n + 1)) (p : Fin (n + 1) → ι) (k : ι) :
     Function.update (pathEntries (hochschildFace i.castSucc a) p) i
@@ -380,9 +388,9 @@ section Semiring
 
 variable [Semiring R] [Module R A] [Module R M]
 
-/-- Matrix extension commutes with a face multiplying adjacent entries. Expanding the matrix
-product `(aᵢaᵢ₊₁)(pᵢ, pᵢ₊₁)` over the intermediate index `k` turns a closed path `p` of length
-`n + 1` into the closed path of length `n + 2` obtained by inserting `k` at position `i + 1`. -/
+/-- Matrix extension commutes with a face multiplying adjacent entries. Expanding the matrix product
+$`(a_ia_{i+1})(p_i, p_{i+1})` over the intermediate index $`k` turns a closed path $`p` of length
+$`n + 1` into the closed path of length $`n + 2` obtained by inserting $`k` at position $`i + 1`. -/
 private theorem sum_pathEntries_hochschildFace_castSucc {ι : Type*} [Fintype ι] {n : ℕ}
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) => A) M) (i : Fin (n + 1))
     (a : Fin (n + 2) → Matrix ι ι A) :
@@ -437,7 +445,8 @@ variable {R A M : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M]
 
-/-- Matrix extension commutes with the Hochschild coboundary: `(bφ)#Tr = b(φ#Tr)`. -/
+/-- Matrix extension commutes with the Hochschild coboundary:
+$`(b\varphi)\#\operatorname{Tr} = b(\varphi\#\operatorname{Tr})`. -/
 theorem matrixCochainExtension_hochschildCoboundary (ι : Type*) [Fintype ι] (n : ℕ)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) => A) M) :
     matrixCochainExtension ι (n + 1) (hochschildCoboundary R A M n φ) =
@@ -453,7 +462,8 @@ theorem matrixCochainExtension_hochschildCoboundary (ι : Type*) [Fintype ι] (n
   simp only [hochschildCoboundary_apply, hface, Finset.smul_sum]
   exact Finset.sum_comm
 
-/-- Matrix extension commutes with the bar coboundary `b'`: `(b'φ)#Tr = b'(φ#Tr)`. -/
+/-- Matrix extension commutes with the bar coboundary $`b'`:
+$`(b'\varphi)\#\operatorname{Tr} = b'(\varphi\#\operatorname{Tr})`. -/
 theorem matrixCochainExtension_barCoboundary (ι : Type*) [Fintype ι] (n : ℕ)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) => A) M) :
     matrixCochainExtension ι (n + 1) (barCoboundary R A M n φ) =
@@ -507,8 +517,9 @@ namespace cyclicCohomology
 variable [CommRing R] [Module R M] [Ring A] [Algebra R A] [DecidableEq ι]
 
 variable (M ι n) in
-/-- The map `HCⁿ(A; M) → HCⁿ(Matrix ι ι A; M)` on cyclic cohomology induced by matrix extension of
-cyclic cocycles. -/
+/-- The map
+$`\operatorname{HC}^n(A; M) \to \operatorname{HC}^n(\operatorname{Matrix}(\iota, \iota, A); M)` on
+cyclic cohomology induced by matrix extension of cyclic cocycles. -/
 noncomputable def matrixExtension :
     cyclicCohomology R A M n →ₗ[R] cyclicCohomology R (Matrix ι ι A) M n :=
   desc n (mk R (Matrix ι ι A) M n ∘ₗ (matrixCyclicCochainExtension ι n).restrict
@@ -524,7 +535,9 @@ theorem matrixExtension_mk (φ : cyclicCocycles R A M n) :
   desc_mk _ _ _ φ
 
 variable (M) in
-/-- Corner restriction `HCⁿ(Matrix ι ι A; M) →ₗ[R] HCⁿ(A; M)` along `x ↦ Matrix.single r r x`. -/
+/-- Corner restriction
+$`\operatorname{HC}^n(\operatorname{Matrix}(\iota, \iota, A); M) \to \operatorname{HC}^n(A; M)`, an
+$`R`-linear map, along {lean}`fun x : A ↦ Matrix.single r r x`. -/
 noncomputable def matrixRestriction (r : ι) (n : ℕ) :
     cyclicCohomology R (Matrix ι ι A) M n →ₗ[R] cyclicCohomology R A M n :=
   desc n (mk R A M n ∘ₗ (cyclicCochainsMap M (Matrix.singleLinearMap R r r) n).restrict
@@ -534,7 +547,8 @@ noncomputable def matrixRestriction (r : ι) (n : ℕ) :
       simpa only [LinearMap.restrict_apply, ← Matrix.singleNonUnitalAlgHom_toLinearMap] using
         cyclicCochainsMap_mem_cyclicCoboundaries (Matrix.singleNonUnitalAlgHom R (A := A) r) hφ
 
-/-- `matrixRestriction` sends `[φ]` to the class of its `(r, r)` corner restriction. -/
+/-- {name}`matrixRestriction` sends $`[\varphi]` to the class of its $`(r, r)` corner restriction.
+-/
 @[simp] theorem matrixRestriction_mk (r : ι) (φ : cyclicCocycles R (Matrix ι ι A) M n) :
     matrixRestriction M r n (mk R (Matrix ι ι A) M n φ) =
       mk R A M n ⟨cyclicCochainsMap M (Matrix.singleLinearMap R r r) n φ.val,
@@ -549,7 +563,7 @@ noncomputable def matrixRestriction (r : ι) (n : ℕ) :
   congr 1; exact Subtype.ext (Subtype.ext (by ext x; simp))
 
 /-- Matrix extension is natural: it commutes with pullback along an algebra homomorphism
-`f : A →ₐ[R] B` and along its entrywise extension `Matrix ι ι A →ₐ[R] Matrix ι ι B`. -/
+{lean}`f : A →ₐ[R] B` and along its entrywise extension {lean}`Matrix ι ι A →ₐ[R] Matrix ι ι B`. -/
 theorem matrixExtension_map {B : Type _} [Ring B] [Algebra R B] (f : A →ₐ[R] B)
     (c : cyclicCohomology R B M n) :
     matrixExtension M ι n (map M (f : A →ₙₐ[R] B) n c) =
@@ -642,7 +656,7 @@ theorem matrixCochainExtension_barContraction (ι : Type*) [Fintype ι] [Decidab
   · intro h
     exact (h (Finset.mem_univ _)).elim
 
-/-- Matrix extension commutes with Connes' operator `B`. -/
+/-- Matrix extension commutes with Connes' operator $`B`. -/
 theorem matrixCochainExtension_connesB (ι : Type*) [Fintype ι] [DecidableEq ι]
     (n : ℕ) (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) => A) M) :
     matrixCochainExtension (R := R) ι n (connesB R A M n φ) =

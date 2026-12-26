@@ -12,59 +12,73 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.LineCongruen
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IntegralGL
 -- Non-public: `Matrix.GeneralLinearGroup.map_injective`, used only in the proofs.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Taylor–Wiles levels `K₀(Q) ⊇ K_H(Q) ⊇ K₁(Q)` of `GL_n(𝔸_f)`
+# Taylor–Wiles levels $`K_0(Q) \supseteq K_H(Q) \supseteq K_1(Q)` of
+$`\operatorname{GL}_n(\mathbb{A}_f)`
 
-Let `R` be a Dedekind domain with fraction field `K` (for instance the ring of integers of a number
-field), `𝔸_f` its finite adeles, `ι` a finite index type of size `n` and `i ∈ ι`. At a finite place
-`v`, with valuation ring `𝒪_v` and residue field `k_v = 𝒪_v ⧸ 𝔪_v`, the **local line congruence
-subgroup** `K₀(v) ⊆ GL_n(K_v)` is the image of the matrices of `GL_n(𝒪_v)` whose reduction modulo
-`𝔪_v` stabilizes the line spanned by `eᵢ` (`TauCeti.lineCongruenceSubgroup`). It carries the
-normalized determinant `det(g) · gᵢᵢ⁻ⁿ mod 𝔪_v` with values in `k_vˣ`, whose kernel is the local
-level `K₁(v)`.
+Let $`R` be a Dedekind domain with fraction field $`K` (for instance the ring of integers of a
+number field), $`\mathbb{A}_f` its finite adeles, $`\iota` a finite index type of size $`n` and
+$`i \in \iota`. At a finite place $`v`, with valuation ring $`\mathcal{O}_v` and residue field
+$`k_v = \mathcal{O}_v / \mathfrak{m}_v`, the *local line congruence subgroup*
+$`K_0(v) \subseteq \operatorname{GL}_n(K_v)` is the image of the matrices of
+$`\operatorname{GL}_n(\mathcal{O}_v)` whose reduction modulo $`\mathfrak{m}_v` stabilizes the line
+spanned by $`e_i` ({name}`TauCeti.lineCongruenceSubgroup`). It carries the normalized determinant
+$`\det(g) \cdot g_{ii}^{-n} \bmod \mathfrak{m}_v` with values in $`k_v^x`, whose kernel is the local
+level $`K_1(v)`.
 
-For a subgroup `U` of `GL_n(𝔸_f)` (a level) and a set `Q` of finite places, the **Taylor–Wiles
-level** `K₀(Q)` consists of the elements of `U` whose component at every `v ∈ Q` lies in `K₀(v)`.
-The normalized determinants at the places of `Q` assemble into a homomorphism
-`K₀(Q) →* Δ_Q = ∏_{v ∈ Q} k_vˣ`, and for a subgroup `H ≤ Δ_Q` the level `K_H(Q)` is the preimage
-of `H`. Thus `K₁(Q) = K_⊥(Q)` consists of the elements of `U` whose component at every `v ∈ Q`
-lies in `K₁(v)`, and for a quotient `Δ` of `Δ_Q` the level `K_Δ(Q)` of Calegari–Geraghty is
-`K_H(Q)` for `H` the kernel of `Δ_Q → Δ`.
+For a subgroup $`U` of $`\operatorname{GL}_n(\mathbb{A}_f)` (a level) and a set $`Q` of finite
+places, the *Taylor–Wiles level* $`K_0(Q)` consists of the elements of $`U` whose component at every
+$`v \in Q` lies in $`K_0(v)`. The normalized determinants at the places of $`Q` assemble into a
+homomorphism from $`K_0(Q)` to $`\Delta_Q = \prod_{v \in Q} k_v^x`, and for a subgroup
+$`H \le \Delta_Q` the level $`K_H(Q)` is the preimage of $`H`. Thus $`K_1(Q) = K_{\bot}(Q)` consists
+of the elements of $`U` whose component at every $`v \in Q` lies in $`K_1(v)`, and for a quotient
+$`\Delta` of $`\Delta_Q` the level $`K_{\Delta}(Q)` of Calegari–Geraghty is $`K_H(Q)` for $`H` the
+kernel of $`\Delta_Q \to \Delta`.
 
-When `U` contains `∏_{v ∈ Q} GL_n(𝒪_v)`, that is, the elements of `GL_n(𝔸_f)` that are integral at
-the places of `Q` and trivial elsewhere (as when `U = U^Q × ∏_{v ∈ Q} GL_n(𝒪_v)` is maximal at
-`Q`), and `n ≥ 2`, the map `K₀(Q) →* Δ_Q` is surjective. Hence `K₁(Q)` is normal in `K₀(Q)` with
-quotient `Δ_Q = ∏_{v ∈ Q} k_vˣ`, and `[K_H(Q) : K₁(Q)] = #H`. In the Taylor–Wiles method `Q` is
-finite and these are the levels of the covers `Y_1(Q) → Y_0(Q)` with group `Δ_Q`.
+When $`U` contains $`\prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)`, that is, the elements of
+$`\operatorname{GL}_n(\mathbb{A}_f)` that are integral at the places of $`Q` and trivial elsewhere
+(as when $`U = U^Q \times \prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)` is maximal at $`Q`),
+and $`n \ge 2`, the map from $`K_0(Q)` to $`\Delta_Q` is surjective. Hence $`K_1(Q)` is normal in
+$`K_0(Q)` with quotient $`\Delta_Q = \prod_{v \in Q} k_v^x`, and $`[K_H(Q) : K_1(Q)] = \#H`. In the
+Taylor–Wiles method $`Q` is finite and these are the levels of the covers $`Y_1(Q) \to Y_0(Q)` with
+group $`\Delta_Q`.
 
 ## Main declarations
 
-* `IsDedekindDomain.FiniteAdeleRing.localLineCongruenceSubgroup`: the local level `K₀(v)` of
-  `GL_n(K_v)`, with its normalized determinant
-  `IsDedekindDomain.FiniteAdeleRing.LocalLineCongruenceSubgroup.normalizedDet` to `k_vˣ`.
-* `IsDedekindDomain.FiniteAdeleRing.localLineCongruenceSubgroupOf`: the local level `K_H(v)` for
-  a subgroup `H ≤ k_vˣ`; the kernel of the local normalized determinant is `K₁(v) = K_⊥(v)`.
-* `IsDedekindDomain.FiniteAdeleRing.taylorWilesLevel U i Q`: the level `K₀(Q)`, with membership
-  criterion `IsDedekindDomain.FiniteAdeleRing.mem_taylorWilesLevel_iff`.
-* `IsDedekindDomain.FiniteAdeleRing.TaylorWilesGroup K Q`: the group `Δ_Q = ∏_{v ∈ Q} k_vˣ`.
-* `IsDedekindDomain.FiniteAdeleRing.TaylorWilesLevel.normalizedDet`: the homomorphism
-  `K₀(Q) →* Δ_Q`.
-* `IsDedekindDomain.FiniteAdeleRing.taylorWilesLevelOf U i H`: the level `K_H(Q)`; the level
-  `K₁(Q)` is the case `H = ⊥`, with placewise membership criterion
-  `IsDedekindDomain.FiniteAdeleRing.mem_taylorWilesLevelOf_bot_iff`.
-* `IsDedekindDomain.FiniteAdeleRing.TaylorWilesLevel.normalizedDet_surjective`: surjectivity
-  when `U` contains `∏_{v ∈ Q} GL_n(𝒪_v)` and `n ≥ 2`.
-* `IsDedekindDomain.FiniteAdeleRing.TaylorWilesLevel.quotientEquiv`:
-  `K₀(Q) ⧸ K₁(Q) ≃* ∏_{v ∈ Q} k_vˣ`.
-* `IsDedekindDomain.FiniteAdeleRing.relIndex_taylorWilesLevelOf_bot`: `[K_H(Q) : K₁(Q)] = #H`.
-* `IsDedekindDomain.FiniteAdeleRing.taylorWilesLevel_empty`,
-  `IsDedekindDomain.FiniteAdeleRing.taylorWilesLevelOf_empty`: for `Q = ∅` all of these levels
-  are `U`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.localLineCongruenceSubgroup`: the local level $`K_0(v)`
+  of $`\operatorname{GL}_n(K_v)`, with its normalized determinant
+  {forward}`IsDedekindDomain.FiniteAdeleRing.LocalLineCongruenceSubgroup.normalizedDet` to $`k_v^x`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.localLineCongruenceSubgroupOf`: the local level
+  $`K_H(v)` for a subgroup $`H \le k_v^x`; the kernel of the local normalized determinant is
+  $`K_1(v) = K_{\bot}(v)`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.taylorWilesLevel` applied to $`U`, $`i` and $`Q`: the
+  level $`K_0(Q)`, with membership criterion
+  {forward}`IsDedekindDomain.FiniteAdeleRing.mem_taylorWilesLevel_iff`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.TaylorWilesGroup` applied to $`K` and $`Q`: the group
+  $`\Delta_Q = \prod_{v \in Q} k_v^x`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.TaylorWilesLevel.normalizedDet`: the homomorphism
+  from $`K_0(Q)` to $`\Delta_Q`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.taylorWilesLevelOf` applied to $`U`, $`i` and $`H`: the
+  level $`K_H(Q)`; the level $`K_1(Q)` is the case $`H = \bot`, with placewise membership criterion
+  {forward}`IsDedekindDomain.FiniteAdeleRing.mem_taylorWilesLevelOf_bot_iff`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.TaylorWilesLevel.normalizedDet_surjective`:
+  surjectivity when $`U` contains $`\prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)` and
+  $`n \ge 2`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.TaylorWilesLevel.quotientEquiv`:
+  the multiplicative isomorphism $`K_0(Q) / K_1(Q) \simeq_{*} \prod_{v \in Q} k_v^x`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.relIndex_taylorWilesLevelOf_bot`:
+  $`[K_H(Q) : K_1(Q)] = \#H`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.taylorWilesLevel_empty`,
+  {forward}`IsDedekindDomain.FiniteAdeleRing.taylorWilesLevelOf_empty`: for $`Q = \emptyset` all of
+  these levels are $`U`.
 
 ## References
 
-* F. Calegari and D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari and D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), §5.2.1 and §9.0.1.
 * F. Calegari, D. Geraghty and M. Harris, *Bianchi modular forms and the integral Jacquet–Langlands
   correspondence*, Math. Ann. 379 (2021), §3.1.
@@ -81,11 +95,12 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-! ### The local levels `K₀(v) ⊇ K₁(v)` -/
+/-! ### The local levels $`K_0(v) \supseteq K_1(v)` -/
 
-/-- The **local line congruence subgroup** `K₀(v) ⊆ GL_n(K_v)` at a finite place `v` for the
-index `i`: the image of the matrices of `GL_n(𝒪_v)` whose reduction modulo the maximal ideal
-stabilizes the line spanned by `eᵢ`. -/
+/-- The *local line congruence subgroup* $`K_0(v) \subseteq \operatorname{GL}_n(K_v)` at a finite
+place {lean}`v` for the index {lean}`i`: the image of the matrices of
+$`\operatorname{GL}_n(\mathcal{O}_v)` whose reduction modulo the maximal ideal stabilizes the line
+spanned by $`e_i`. -/
 def localLineCongruenceSubgroup (i : ι) (v : HeightOneSpectrum R) :
     Subgroup (GL ι (v.adicCompletion K)) :=
   (lineCongruenceSubgroup i (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))).map
@@ -94,15 +109,16 @@ def localLineCongruenceSubgroup (i : ι) (v : HeightOneSpectrum R) :
 variable {K}
 
 /-- The local line congruence subgroup is the image of the line congruence subgroup of
-`GL_n(𝒪_v)` modulo the maximal ideal. -/
+$`\operatorname{GL}_n(\mathcal{O}_v)` modulo the maximal ideal. -/
 theorem localLineCongruenceSubgroup_def (i : ι) (v : HeightOneSpectrum R) :
     localLineCongruenceSubgroup K i v =
       (lineCongruenceSubgroup i (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))).map
         (GeneralLinearGroup.map (v.adicCompletionIntegers K).subtype) :=
   (rfl)
 
-/-- The image in `GL_n(K_v)` of a matrix of `GL_n(𝒪_v)` lies in the local line congruence
-subgroup exactly when the matrix lies in the line congruence subgroup modulo the maximal ideal. -/
+/-- The image in $`\operatorname{GL}_n(K_v)` of a matrix of $`\operatorname{GL}_n(\mathcal{O}_v)`
+lies in the local line congruence subgroup exactly when the matrix lies in the line congruence
+subgroup modulo the maximal ideal. -/
 @[simp]
 theorem map_mem_localLineCongruenceSubgroup_iff {i : ι} {v : HeightOneSpectrum R}
     {g : GL ι (v.adicCompletionIntegers K)} :
@@ -112,9 +128,9 @@ theorem map_mem_localLineCongruenceSubgroup_iff {i : ι} {v : HeightOneSpectrum 
   (Subgroup.mem_map_iff_mem
     (GeneralLinearGroup.map_injective (ValuationSubring.subtype_injective _))).trans Iff.rfl
 
-/-- An element of `GL_n(K_v)` lies in the local line congruence subgroup `K₀(v)` exactly when it is
-the image of a matrix of `GL_n(𝒪_v)` whose off-diagonal entries in column `i` lie in the maximal
-ideal. -/
+/-- An element of $`\operatorname{GL}_n(K_v)` lies in the local line congruence subgroup $`K_0(v)`
+exactly when it is the image of a matrix of $`\operatorname{GL}_n(\mathcal{O}_v)` whose off-diagonal
+entries in column {lean}`i` lie in the maximal ideal. -/
 theorem mem_localLineCongruenceSubgroup_iff {i : ι} {v : HeightOneSpectrum R}
     {x : GL ι (v.adicCompletion K)} :
     x ∈ localLineCongruenceSubgroup K i v ↔
@@ -126,16 +142,19 @@ theorem mem_localLineCongruenceSubgroup_iff {i : ι} {v : HeightOneSpectrum R}
   exact exists_congr fun _ ↦ and_comm
 
 variable (K) in
-/-- For a subgroup `H` of `k_vˣ`, the **local level** `K_H(v) ⊆ GL_n(K_v)` at a finite place `v`
-for the index `i`: the image of the matrices of the line congruence subgroup of `GL_n(𝒪_v)` modulo
-the maximal ideal whose normalized determinant lies in `H`. For `H = ⊥` this is `K₁(v)`. -/
+/-- For a subgroup {lean}`H` of $`k_v^x`, the *local level*
+$`K_H(v) \subseteq \operatorname{GL}_n(K_v)` at a finite place {lean}`v` for the index {lean}`i`:
+the image of the matrices of the line congruence subgroup of $`\operatorname{GL}_n(\mathcal{O}_v)`
+modulo the maximal ideal whose normalized determinant lies in {lean}`H`. For $`H = \bot` this is
+$`K_1(v)`. -/
 def localLineCongruenceSubgroupOf (i : ι) (v : HeightOneSpectrum R)
     (H : Subgroup (v.adicCompletionIntegers K ⧸
       IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))ˣ) :
     Subgroup (GL ι (v.adicCompletion K)) :=
   (lineCongruenceSubgroupOf i H).map (GeneralLinearGroup.map (v.adicCompletionIntegers K).subtype)
 
-/-- The local level `K_H(v)` is the image of the level `K_H(𝔪_v)` of `GL_n(𝒪_v)`. -/
+/-- The local level $`K_H(v)` is the image of the level $`K_H(\mathfrak{m}_v)` of
+$`\operatorname{GL}_n(\mathcal{O}_v)`. -/
 theorem localLineCongruenceSubgroupOf_def (i : ι) (v : HeightOneSpectrum R)
     (H : Subgroup (v.adicCompletionIntegers K ⧸
       IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))ˣ) :
@@ -144,8 +163,9 @@ theorem localLineCongruenceSubgroupOf_def (i : ι) (v : HeightOneSpectrum R)
         (GeneralLinearGroup.map (v.adicCompletionIntegers K).subtype) :=
   (rfl)
 
-/-- The image in `GL_n(K_v)` of a matrix of `GL_n(𝒪_v)` lies in the local level `K_H(v)` exactly
-when the matrix lies in the level `K_H(𝔪_v)` of `GL_n(𝒪_v)`. -/
+/-- The image in $`\operatorname{GL}_n(K_v)` of a matrix of $`\operatorname{GL}_n(\mathcal{O}_v)`
+lies in the local level $`K_H(v)` exactly when the matrix lies in the level $`K_H(\mathfrak{m}_v)`
+of $`\operatorname{GL}_n(\mathcal{O}_v)`. -/
 @[simp]
 theorem map_mem_localLineCongruenceSubgroupOf_iff {i : ι} {v : HeightOneSpectrum R}
     {H : Subgroup (v.adicCompletionIntegers K ⧸
@@ -158,7 +178,7 @@ theorem map_mem_localLineCongruenceSubgroupOf_iff {i : ι} {v : HeightOneSpectru
     (GeneralLinearGroup.map_injective (ValuationSubring.subtype_injective _))
 
 variable (K) in
-/-- The local level `K_H(v)` lies in the local line congruence subgroup `K₀(v)`. -/
+/-- The local level $`K_H(v)` lies in the local line congruence subgroup $`K_0(v)`. -/
 theorem localLineCongruenceSubgroupOf_le (i : ι) (v : HeightOneSpectrum R)
     (H : Subgroup (v.adicCompletionIntegers K ⧸
       IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))ˣ) :
@@ -166,7 +186,7 @@ theorem localLineCongruenceSubgroupOf_le (i : ι) (v : HeightOneSpectrum R)
   Subgroup.map_mono (lineCongruenceSubgroupOf_le i H)
 
 variable (K) in
-/-- The local level `K_H(v)` grows with `H`. -/
+/-- The local level $`K_H(v)` grows with {lean}`H`. -/
 theorem localLineCongruenceSubgroupOf_mono (i : ι) (v : HeightOneSpectrum R)
     {H H' : Subgroup (v.adicCompletionIntegers K ⧸
       IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))ˣ} (h : H ≤ H') :
@@ -174,7 +194,7 @@ theorem localLineCongruenceSubgroupOf_mono (i : ι) (v : HeightOneSpectrum R)
   Subgroup.map_mono (lineCongruenceSubgroupOf_mono i h)
 
 variable (K) in
-/-- For `H = ⊤`, the local level `K_H(v)` is the local line congruence subgroup `K₀(v)`. -/
+/-- For $`H = \top`, the local level $`K_H(v)` is the local line congruence subgroup $`K_0(v)`. -/
 @[simp]
 theorem localLineCongruenceSubgroupOf_top (i : ι) (v : HeightOneSpectrum R) :
     localLineCongruenceSubgroupOf K i v ⊤ = localLineCongruenceSubgroup K i v := by
@@ -183,9 +203,9 @@ theorem localLineCongruenceSubgroupOf_top (i : ι) (v : HeightOneSpectrum R) :
 namespace LocalLineCongruenceSubgroup
 
 variable (K) in
-/-- The **normalized determinant** on the local line congruence subgroup: the image in `GL_n(K_v)`
-of `g ∈ GL_n(𝒪_v)` goes to `det(g) · gᵢᵢ⁻ⁿ` modulo the maximal ideal, a unit of the residue
-field `k_v`. -/
+/-- The *normalized determinant* on the local line congruence subgroup: the image in
+$`\operatorname{GL}_n(K_v)` of $`g \in \operatorname{GL}_n(\mathcal{O}_v)` goes to
+$`\det(g) \cdot g_{ii}^{-n}` modulo the maximal ideal, a unit of the residue field $`k_v`. -/
 def normalizedDet (i : ι) (v : HeightOneSpectrum R) :
     localLineCongruenceSubgroup K i v →*
       (v.adicCompletionIntegers K ⧸ IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))ˣ :=
@@ -193,8 +213,8 @@ def normalizedDet (i : ι) (v : HeightOneSpectrum R) :
     ((Subgroup.equivMapOfInjective _ _
       (GeneralLinearGroup.map_injective (ValuationSubring.subtype_injective _))).symm.toMonoidHom)
 
-/-- The normalized determinant of the image of `g ∈ GL_n(𝒪_v)` is the normalized determinant of
-`g`. -/
+/-- The normalized determinant of the image of $`g \in \operatorname{GL}_n(\mathcal{O}_v)` is the
+normalized determinant of {lean}`g`. -/
 @[simp]
 theorem normalizedDet_map {i : ι} {v : HeightOneSpectrum R}
     (g : lineCongruenceSubgroup i (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))) :
@@ -204,8 +224,8 @@ theorem normalizedDet_map {i : ι} {v : HeightOneSpectrum R}
   congrArg (LineCongruenceSubgroup.normalizedDet i _) ((MulEquiv.symm_apply_eq _).mpr
     (Subtype.ext (Subgroup.coe_equivMapOfInjective_apply _ _ _ g).symm))
 
-/-- The normalized determinant of an element of `K₀(v)` is the normalized determinant of the matrix
-of `GL_n(𝒪_v)` it comes from. -/
+/-- The normalized determinant of an element of $`K_0(v)` is the normalized determinant of the
+matrix of $`\operatorname{GL}_n(\mathcal{O}_v)` it comes from. -/
 theorem normalizedDet_eq {i : ι} {v : HeightOneSpectrum R} {x : GL ι (v.adicCompletion K)}
     (hx : x ∈ localLineCongruenceSubgroup K i v)
     (g : lineCongruenceSubgroup i (IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)))
@@ -219,8 +239,8 @@ end LocalLineCongruenceSubgroup
 open LocalLineCongruenceSubgroup
 
 variable (K) in
-/-- Inside `K₀(v)`, the local level `K_H(v)` is the preimage of `H` under the local normalized
-determinant. -/
+/-- Inside $`K_0(v)`, the local level $`K_H(v)` is the preimage of {lean}`H` under the local
+normalized determinant. -/
 theorem subgroupOf_localLineCongruenceSubgroupOf (i : ι) (v : HeightOneSpectrum R)
     (H : Subgroup (v.adicCompletionIntegers K ⧸
       IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))ˣ) :
@@ -232,8 +252,8 @@ theorem subgroupOf_localLineCongruenceSubgroupOf (i : ι) (v : HeightOneSpectrum
     mem_lineCongruenceSubgroupOf_iff, normalizedDet_map (g := ⟨g, hg⟩)]
   simp [hg]
 
-/-- Membership in the local level `K_H(v)`: lying in `K₀(v)`, with local normalized determinant
-in `H`. -/
+/-- Membership in the local level $`K_H(v)`: lying in $`K_0(v)`, with local normalized determinant
+in {lean}`H`. -/
 theorem mem_localLineCongruenceSubgroupOf_iff {i : ι} {v : HeightOneSpectrum R}
     {H : Subgroup (v.adicCompletionIntegers K ⧸
       IsLocalRing.maximalIdeal (v.adicCompletionIntegers K))ˣ}
@@ -248,20 +268,20 @@ theorem mem_localLineCongruenceSubgroupOf_iff {i : ι} {v : HeightOneSpectrum R}
 
 namespace LocalLineCongruenceSubgroup
 
-/-- The kernel of the local normalized determinant is the local level `K₁(v)`. -/
+/-- The kernel of the local normalized determinant is the local level $`K_1(v)`. -/
 theorem ker_normalizedDet (i : ι) (v : HeightOneSpectrum R) :
     (normalizedDet K i v).ker =
       (localLineCongruenceSubgroupOf K i v ⊥).subgroupOf (localLineCongruenceSubgroup K i v) := by
   rw [subgroupOf_localLineCongruenceSubgroupOf, MonoidHom.comap_bot]
 
-/-- An element of `K₀(v)` has trivial normalized determinant exactly when it lies in the local
-level `K₁(v)`. -/
+/-- An element of $`K_0(v)` has trivial normalized determinant exactly when it lies in the local
+level $`K_1(v)`. -/
 theorem normalizedDet_eq_one_iff {i : ι} {v : HeightOneSpectrum R} {x : GL ι (v.adicCompletion K)}
     (hx : x ∈ localLineCongruenceSubgroup K i v) :
     normalizedDet K i v ⟨x, hx⟩ = 1 ↔ x ∈ localLineCongruenceSubgroupOf K i v ⊥ := by
   rw [← MonoidHom.mem_ker, ker_normalizedDet, Subgroup.mem_subgroupOf]
 
-/-- If `ι` has at least two indices, the local normalized determinant is surjective. -/
+/-- If {lean}`ι` has at least two indices, the local normalized determinant is surjective. -/
 theorem normalizedDet_surjective [Nontrivial ι] (i : ι) (v : HeightOneSpectrum R) :
     Function.Surjective (normalizedDet K i v) := fun u ↦ by
   obtain ⟨g, hg⟩ := LineCongruenceSubgroup.normalizedDet_surjective i
@@ -270,25 +290,27 @@ theorem normalizedDet_surjective [Nontrivial ι] (i : ι) (v : HeightOneSpectrum
 
 end LocalLineCongruenceSubgroup
 
-/-! ### The global levels `K₀(Q) ⊇ K_H(Q) ⊇ K₁(Q)` -/
+/-! ### The global levels $`K_0(Q) \supseteq K_H(Q) \supseteq K_1(Q)` -/
 
-/-- The **Taylor–Wiles level** `K₀(Q)`: the elements of the subgroup `U` of `GL_n(𝔸_f)` whose
-component at every place `v` of the set `Q` lies in the local line congruence subgroup `K₀(v)`.
-When `U = U^Q × ∏_{v ∈ Q} GL_n(𝒪_v)` this replaces the factor `GL_n(𝒪_v)` by `K₀(v)` at the
-places of `Q`. -/
+/-- The *Taylor–Wiles level* $`K_0(Q)`: the elements of the subgroup {lean}`U` of
+$`\operatorname{GL}_n(\mathbb{A}_f)` whose component at every place $`v` of the set {lean}`Q` lies
+in the local line congruence subgroup $`K_0(v)`. When
+$`U = U^Q \times \prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)` this replaces the factor
+$`\operatorname{GL}_n(\mathcal{O}_v)` by $`K_0(v)` at the places of {lean}`Q`. -/
 def taylorWilesLevel (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι) (Q : Set (HeightOneSpectrum R)) :
     Subgroup (GL ι 𝔸ᶠ[R, K]) :=
   U ⊓ ⨅ v ∈ Q, (localLineCongruenceSubgroup K i v).comap (GeneralLinearGroup.map (proj K v))
 
-/-- The Taylor–Wiles level `K₀(Q)` is `U` cut by the local line congruence subgroups at the places
-of `Q`. -/
+/-- The Taylor–Wiles level $`K_0(Q)` is {lean}`U` cut by the local line congruence subgroups at the
+places of {lean}`Q`. -/
 theorem taylorWilesLevel_def (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι)
     (Q : Set (HeightOneSpectrum R)) :
     taylorWilesLevel U i Q =
       U ⊓ ⨅ v ∈ Q, (localLineCongruenceSubgroup K i v).comap (GeneralLinearGroup.map (proj K v)) :=
   (rfl)
 
-/-- Membership in the Taylor–Wiles level `K₀(Q)` is checked in `U` and place by place on `Q`. -/
+/-- Membership in the Taylor–Wiles level $`K_0(Q)` is checked in {lean}`U` and place by place on
+{lean}`Q`. -/
 @[simp]
 theorem mem_taylorWilesLevel_iff {U : Subgroup (GL ι 𝔸ᶠ[R, K])} {i : ι}
     {Q : Set (HeightOneSpectrum R)} {g : GL ι 𝔸ᶠ[R, K]} :
@@ -296,48 +318,49 @@ theorem mem_taylorWilesLevel_iff {U : Subgroup (GL ι 𝔸ᶠ[R, K])} {i : ι}
       g ∈ U ∧ ∀ v ∈ Q, GeneralLinearGroup.map (proj K v) g ∈ localLineCongruenceSubgroup K i v := by
   simp [taylorWilesLevel]
 
-/-- The Taylor–Wiles level `K₀(Q)` lies in `U`. -/
+/-- The Taylor–Wiles level $`K_0(Q)` lies in {lean}`U`. -/
 theorem taylorWilesLevel_le (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι)
     (Q : Set (HeightOneSpectrum R)) : taylorWilesLevel U i Q ≤ U :=
   inf_le_left
 
-/-- For the empty set of places, the Taylor–Wiles level `K₀(∅)` is `U`. -/
+/-- For the empty set of places, the Taylor–Wiles level $`K_0(\emptyset)` is {lean}`U`. -/
 @[simp]
 theorem taylorWilesLevel_empty (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι) :
     taylorWilesLevel U i ∅ = U := by
   simp [taylorWilesLevel]
 
-/-- The Taylor–Wiles level `K₀(Q)` shrinks as `Q` grows. -/
+/-- The Taylor–Wiles level $`K_0(Q)` shrinks as {lean}`Q` grows. -/
 theorem taylorWilesLevel_anti (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι)
     {Q Q' : Set (HeightOneSpectrum R)} (h : Q ⊆ Q') :
     taylorWilesLevel U i Q' ≤ taylorWilesLevel U i Q := fun _ hg ↦
   mem_taylorWilesLevel_iff.mpr
     ⟨(mem_taylorWilesLevel_iff.mp hg).1, fun v hv ↦ (mem_taylorWilesLevel_iff.mp hg).2 v (h hv)⟩
 
-/-- The Taylor–Wiles level `K₀(Q)` grows with `U`. -/
+/-- The Taylor–Wiles level $`K_0(Q)` grows with {lean}`U`. -/
 theorem taylorWilesLevel_mono {U U' : Subgroup (GL ι 𝔸ᶠ[R, K])} (h : U ≤ U') (i : ι)
     (Q : Set (HeightOneSpectrum R)) : taylorWilesLevel U i Q ≤ taylorWilesLevel U' i Q :=
   inf_le_inf_right _ h
 
 variable (K) in
-/-- The group `Δ_Q = ∏_{v ∈ Q} k_vˣ`, the product of the unit groups of the residue fields
-`k_v = 𝒪_v ⧸ 𝔪_v` at the places of `Q`. When `U` contains `∏_{v ∈ Q} GL_n(𝒪_v)` and `n ≥ 2` it is
-the quotient of the Taylor–Wiles level `K₀(Q)` by `K₁(Q)`
-(`IsDedekindDomain.FiniteAdeleRing.TaylorWilesLevel.quotientEquiv`). -/
+/-- The group $`\Delta_Q = \prod_{v \in Q} k_v^x`, the product of the unit groups of the residue
+fields $`k_v = \mathcal{O}_v / \mathfrak{m}_v` at the places of {lean}`Q`. When $`U` contains
+$`\prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)` and $`n \ge 2` it is the quotient of the
+Taylor–Wiles level $`K_0(Q)` by $`K_1(Q)`
+({forward}`IsDedekindDomain.FiniteAdeleRing.TaylorWilesLevel.quotientEquiv`). -/
 abbrev TaylorWilesGroup (Q : Set (HeightOneSpectrum R)) : Type _ :=
   ∀ v : Q, ((v : HeightOneSpectrum R).adicCompletionIntegers K ⧸
     IsLocalRing.maximalIdeal ((v : HeightOneSpectrum R).adicCompletionIntegers K))ˣ
 
 namespace TaylorWilesLevel
 
-/-- The component at a place `v ∈ Q` of an element of `K₀(Q)` lies in `K₀(v)`. -/
+/-- The component at a place $`v \in Q` of an element of $`K_0(Q)` lies in $`K_0(v)`. -/
 theorem map_proj_mem_localLineCongruenceSubgroup {U : Subgroup (GL ι 𝔸ᶠ[R, K])} {i : ι}
     {Q : Set (HeightOneSpectrum R)} (g : taylorWilesLevel U i Q) {v : HeightOneSpectrum R}
     (hv : v ∈ Q) :
     GeneralLinearGroup.map (proj K v) (g : GL ι 𝔸ᶠ[R, K]) ∈ localLineCongruenceSubgroup K i v :=
   (mem_taylorWilesLevel_iff.mp g.property).2 v hv
 
-/-- The component at a place `v ∈ Q` of an element of `K₀(Q)`, as an element of `K₀(v)`. -/
+/-- The component at a place $`v \in Q` of an element of $`K_0(Q)`, as an element of $`K_0(v)`. -/
 private def component (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι)
     {Q : Set (HeightOneSpectrum R)} (v : Q) :
     taylorWilesLevel U i Q →* localLineCongruenceSubgroup K i (v : HeightOneSpectrum R) :=
@@ -346,16 +369,18 @@ private def component (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι)
       map_proj_mem_localLineCongruenceSubgroup g v.property
 
 variable (K) in
-/-- The **normalized determinant** on the Taylor–Wiles level `K₀(Q)`: the family over the places
-`v ∈ Q` of the normalized determinants `det(g_v) · (g_v)ᵢᵢ⁻ⁿ mod 𝔪_v ∈ k_vˣ` of the components. -/
+/-- The *normalized determinant* on the Taylor–Wiles level $`K_0(Q)`: the family over the places
+$`v \in Q` of the normalized determinants
+$`\det(g_v) \cdot (g_v)_{ii}^{-n} \bmod \mathfrak{m}_v \in k_v^x` of the components.
+-/
 def normalizedDet (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι)
     (Q : Set (HeightOneSpectrum R)) :
     taylorWilesLevel U i Q →* TaylorWilesGroup K Q :=
   MonoidHom.pi fun v ↦
     (LocalLineCongruenceSubgroup.normalizedDet K i (v : HeightOneSpectrum R)).comp (component U i v)
 
-/-- The component at `v ∈ Q` of the normalized determinant of `g ∈ K₀(Q)` is the local normalized
-determinant of the component of `g` at `v`. -/
+/-- The component at $`v \in Q` of the normalized determinant of $`g \in K_0(Q)` is the local
+normalized determinant of the component of {lean}`g` at {lean}`v`. -/
 @[simp]
 theorem normalizedDet_apply {U : Subgroup (GL ι 𝔸ᶠ[R, K])} {i : ι}
     {Q : Set (HeightOneSpectrum R)} (g : taylorWilesLevel U i Q) (v : Q) :
@@ -371,9 +396,10 @@ end TaylorWilesLevel
 
 open TaylorWilesLevel
 
-/-- For a subgroup `H` of `∏_{v ∈ Q} k_vˣ`, the **Taylor–Wiles level** `K_H(Q)`: the elements of
-`K₀(Q)` whose normalized determinant lies in `H`. For `H = ⊥` this is `K₁(Q)`, and for a quotient
-`Δ` of `∏_{v ∈ Q} k_vˣ` the level `K_Δ(Q)` is the case of the kernel of the quotient map. -/
+/-- For a subgroup {lean}`H` of $`\prod_{v \in Q} k_v^x`, the *Taylor–Wiles level* $`K_H(Q)`: the
+elements of $`K_0(Q)` whose normalized determinant lies in {lean}`H`. For $`H = \bot` this is
+$`K_1(Q)`, and for a quotient $`\Delta` of $`\prod_{v \in Q} k_v^x` the level $`K_{\Delta}(Q)` is
+the case of the kernel of the quotient map. -/
 def taylorWilesLevelOf (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι) {Q : Set (HeightOneSpectrum R)}
     (H : Subgroup (TaylorWilesGroup K Q)) :
     Subgroup (GL ι 𝔸ᶠ[R, K]) :=
@@ -385,14 +411,14 @@ variable {U : Subgroup (GL ι 𝔸ᶠ[R, K])} {i : ι} {Q : Set (HeightOneSpectr
   {H H' : Subgroup (TaylorWilesGroup K Q)}
 
 variable (U i H) in
-/-- `K_H(Q)` is the image in `GL_n(𝔸_f)` of the preimage of `H` under the normalized determinant
-on `K₀(Q)`. -/
+/-- $`K_H(Q)` is the image in $`\operatorname{GL}_n(\mathbb{A}_f)` of the preimage of {lean}`H`
+under the normalized determinant on $`K_0(Q)`. -/
 theorem taylorWilesLevelOf_def :
     taylorWilesLevelOf U i H =
       (H.comap (normalizedDet K U i Q)).map (taylorWilesLevel U i Q).subtype :=
   (rfl)
 
-/-- Membership in `K_H(Q)`: lying in `K₀(Q)`, with normalized determinant in `H`. -/
+/-- Membership in $`K_H(Q)`: lying in $`K_0(Q)`, with normalized determinant in {lean}`H`. -/
 @[simp]
 theorem mem_taylorWilesLevelOf_iff {g : GL ι 𝔸ᶠ[R, K]} :
     g ∈ taylorWilesLevelOf U i H ↔
@@ -400,18 +426,18 @@ theorem mem_taylorWilesLevelOf_iff {g : GL ι 𝔸ᶠ[R, K]} :
   simp [taylorWilesLevelOf]
 
 variable (U i H) in
-/-- `K_H(Q)` lies in `K₀(Q)`. -/
+/-- $`K_H(Q)` lies in $`K_0(Q)`. -/
 theorem taylorWilesLevelOf_le : taylorWilesLevelOf U i H ≤ taylorWilesLevel U i Q := fun _ hg ↦
   (mem_taylorWilesLevelOf_iff.mp hg).1
 
 variable (U i) in
-/-- `K_H(Q)` grows with `H`. -/
+/-- $`K_H(Q)` grows with {lean}`H`. -/
 theorem taylorWilesLevelOf_mono (h : H ≤ H') :
     taylorWilesLevelOf U i H ≤ taylorWilesLevelOf U i H' :=
   Subgroup.map_mono (Subgroup.comap_mono h)
 
 variable (U i Q) in
-/-- For `H = ⊤`, `K_H(Q)` is the Taylor–Wiles level `K₀(Q)`. -/
+/-- For $`H = \top`, $`K_H(Q)` is the Taylor–Wiles level $`K_0(Q)`. -/
 @[simp]
 theorem taylorWilesLevelOf_top :
     taylorWilesLevelOf U i (⊤ : Subgroup (TaylorWilesGroup K Q)) =
@@ -419,13 +445,13 @@ theorem taylorWilesLevelOf_top :
   rw [taylorWilesLevelOf, Subgroup.comap_top, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
 
 variable (U i H) in
-/-- Inside `K₀(Q)`, `K_H(Q)` is the preimage of `H` under the normalized determinant. -/
+/-- Inside $`K_0(Q)`, $`K_H(Q)` is the preimage of {lean}`H` under the normalized determinant. -/
 theorem subgroupOf_taylorWilesLevelOf :
     (taylorWilesLevelOf U i H).subgroupOf (taylorWilesLevel U i Q) =
       H.comap (normalizedDet K U i Q) :=
   Subgroup.comap_map_eq_self_of_injective (taylorWilesLevel U i Q).subtype_injective _
 
-/-- `K_H(Q)` is normal in `K₀(Q)`. -/
+/-- $`K_H(Q)` is normal in $`K_0(Q)`. -/
 instance normal_taylorWilesLevelOf_subgroupOf :
     ((taylorWilesLevelOf U i H).subgroupOf (taylorWilesLevel U i Q)).Normal :=
   -- Instance search does not find `IsMulCommutative` for these residue field units, so the
@@ -434,15 +460,16 @@ instance normal_taylorWilesLevelOf_subgroupOf :
   subgroupOf_taylorWilesLevelOf U i H ▸ (Subgroup.normal_of_isMulCommutative H).comap _
 
 variable (U i Q) in
-/-- The kernel of the normalized determinant on `K₀(Q)` is `K₁(Q) = K_⊥(Q)`. -/
+/-- The kernel of the normalized determinant on $`K_0(Q)` is $`K_1(Q) = K_{\bot}(Q)`. -/
 theorem TaylorWilesLevel.ker_normalizedDet :
     (normalizedDet K U i Q).ker =
       (taylorWilesLevelOf U i (⊥ : Subgroup (TaylorWilesGroup K Q))).subgroupOf
         (taylorWilesLevel U i Q) := by
   rw [subgroupOf_taylorWilesLevelOf, MonoidHom.comap_bot]
 
-/-- **The level `K₁(Q)`, place by place.** An element of `GL_n(𝔸_f)` lies in `K₁(Q) = K_⊥(Q)`
-exactly when it lies in `U` and its component at every `v ∈ Q` lies in the local level `K₁(v)`. -/
+/-- *The level $`K_1(Q)`, place by place.* An element of $`\operatorname{GL}_n(\mathbb{A}_f)` lies
+in $`K_1(Q) = K_{\bot}(Q)` exactly when it lies in {lean}`U` and its component at every $`v \in Q`
+lies in the local level $`K_1(v)`. -/
 theorem mem_taylorWilesLevelOf_bot_iff {g : GL ι 𝔸ᶠ[R, K]} :
     g ∈ taylorWilesLevelOf U i (⊥ : Subgroup (TaylorWilesGroup K Q)) ↔
       g ∈ U ∧ ∀ v ∈ Q,
@@ -463,8 +490,8 @@ theorem mem_taylorWilesLevelOf_bot_iff {g : GL ι 𝔸ᶠ[R, K]} :
 
 end Of
 
-/-- For the empty set of places, every level `K_H(∅)` is `U`: the group `∏_{v ∈ ∅} k_vˣ` is
-trivial. -/
+/-- For the empty set of places, every level $`K_H(\emptyset)` is {lean}`U`: the group
+$`\prod_{v \in \emptyset} k_v^x` is trivial. -/
 @[simp]
 theorem taylorWilesLevelOf_empty (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι)
     (H : Subgroup (TaylorWilesGroup K (∅ : Set (HeightOneSpectrum R)))) :
@@ -474,10 +501,11 @@ theorem taylorWilesLevelOf_empty (U : Subgroup (GL ι 𝔸ᶠ[R, K])) (i : ι)
 
 namespace TaylorWilesLevel
 
-/-- **Surjectivity of the normalized determinant.** If `U` contains `∏_{v ∈ Q} GL_n(𝒪_v)`, that
-is, every element of `GL_n(𝔸_f)` assembled from local integral matrices that are `1` away from
-`Q`, and `ι` has at least two indices, then the normalized determinant `K₀(Q) →* ∏_{v ∈ Q} k_vˣ`
-is surjective. -/
+/-- *Surjectivity of the normalized determinant.* If {lean}`U` contains
+$`\prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)`, that is, every element of
+$`\operatorname{GL}_n(\mathbb{A}_f)` assembled from local integral matrices that are $`1` away from
+{lean}`Q`, and {lean}`ι` has at least two indices, then the normalized determinant
+from $`K_0(Q)` to $`\prod_{v \in Q} k_v^x` is surjective. -/
 theorem normalizedDet_surjective [Nontrivial ι] {U : Subgroup (GL ι 𝔸ᶠ[R, K])} (i : ι)
     {Q : Set (HeightOneSpectrum R)}
     (hU : ∀ k : ∀ v : HeightOneSpectrum R, GL ι (v.adicCompletionIntegers K),
@@ -505,9 +533,10 @@ theorem normalizedDet_surjective [Nontrivial ι] {U : Subgroup (GL ι 𝔸ᶠ[R,
   refine ⟨⟨_, hmem⟩, funext fun v ↦ ?_⟩
   rw [normalizedDet_apply, LocalLineCongruenceSubgroup.normalizedDet_eq _ (h v) (hk v).symm, hh]
 
-/-- **The Taylor–Wiles quotient.** If `U` contains `∏_{v ∈ Q} GL_n(𝒪_v)` and `ι` has at least two
-indices, the normalized determinant identifies the quotient of `K₀(Q)` by its normal subgroup
-`K₁(Q)` with `Δ_Q = ∏_{v ∈ Q} k_vˣ`. -/
+/-- *The Taylor–Wiles quotient.* If {lean}`U` contains
+$`\prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)` and {lean}`ι` has at least two indices, the
+normalized determinant identifies the quotient of $`K_0(Q)` by its normal subgroup $`K_1(Q)` with
+$`\Delta_Q = \prod_{v \in Q} k_v^x`. -/
 def quotientEquiv [Nontrivial ι] {U : Subgroup (GL ι 𝔸ᶠ[R, K])} (i : ι)
     {Q : Set (HeightOneSpectrum R)}
     (hU : ∀ k : ∀ v : HeightOneSpectrum R, GL ι (v.adicCompletionIntegers K),
@@ -533,9 +562,10 @@ theorem quotientEquiv_mk [Nontrivial ι] {U : Subgroup (GL ι 𝔸ᶠ[R, K])} (i
 
 end TaylorWilesLevel
 
-/-- If `U` contains `∏_{v ∈ Q} GL_n(𝒪_v)` and `ι` has at least two indices, the index of `K₁(Q)`
-in `K_H(Q)` is the order of `H`. For a quotient `Δ` of `∏_{v ∈ Q} k_vˣ` and `H` the kernel of the
-quotient map, this is the index of `K₁(Q)` in `K_Δ(Q)`. -/
+/-- If {lean}`U` contains $`\prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)` and {lean}`ι` has at
+least two indices, the index of $`K_1(Q)` in $`K_H(Q)` is the order of {lean}`H`. For a quotient
+$`\Delta` of $`\prod_{v \in Q} k_v^x` and {lean}`H` the kernel of the quotient map, this is the
+index of $`K_1(Q)` in $`K_{\Delta}(Q)`. -/
 theorem relIndex_taylorWilesLevelOf_bot [Nontrivial ι] {U : Subgroup (GL ι 𝔸ᶠ[R, K])} (i : ι)
     {Q : Set (HeightOneSpectrum R)}
     (hU : ∀ k : ∀ v : HeightOneSpectrum R, GL ι (v.adicCompletionIntegers K),
@@ -548,8 +578,9 @@ theorem relIndex_taylorWilesLevelOf_bot [Nontrivial ι] {U : Subgroup (GL ι �
     Subgroup.relIndex_comap, Subgroup.map_comap_eq_self_of_surjective
       (TaylorWilesLevel.normalizedDet_surjective i hU), Subgroup.relIndex_bot_left]
 
-/-- If `U` contains `∏_{v ∈ Q} GL_n(𝒪_v)` and `ι` has at least two indices, the index of `K₁(Q)`
-in `K₀(Q)` is the order of `Δ_Q = ∏_{v ∈ Q} k_vˣ`. -/
+/-- If {lean}`U` contains $`\prod_{v \in Q} \operatorname{GL}_n(\mathcal{O}_v)` and {lean}`ι` has at
+least two indices, the index of $`K_1(Q)` in $`K_0(Q)` is the order of
+$`\Delta_Q = \prod_{v \in Q} k_v^x`. -/
 theorem relIndex_taylorWilesLevelOf_bot_taylorWilesLevel [Nontrivial ι]
     {U : Subgroup (GL ι 𝔸ᶠ[R, K])} (i : ι) {Q : Set (HeightOneSpectrum R)}
     (hU : ∀ k : ∀ v : HeightOneSpectrum R, GL ι (v.adicCompletionIntegers K),

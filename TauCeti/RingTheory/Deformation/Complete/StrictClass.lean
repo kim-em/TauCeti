@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Deformation.Problem.Complete
 
+set_option doc.verso true
+
 /-!
 # Strict classes over complete coefficient rings
 
@@ -17,13 +19,14 @@ a class satisfies the problem when its representative satisfies it at every Arti
 Strict conjugation preserves this condition.
 
 The conjugation and restriction constructions follow the Artinian API in
-`TauCeti.RingTheory.Deformation.Lift` and `TauCeti.RingTheory.Deformation.Restriction`.
-Continuity is checked at each truncation, using the existing `ContinuousLift` interface.
+{module}`TauCeti.RingTheory.Deformation.Lift` and
+{module}`TauCeti.RingTheory.Deformation.Restriction`. Continuity is checked at each truncation,
+using the existing {name (full := TauCeti.Deformation.ContinuousLift)}`ContinuousLift` interface.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §3.
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (II)*,
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §3.
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (II)_,
   Invent. Math. 178 (2009), §4.1.
 -/
 
@@ -194,7 +197,8 @@ theorem restrict_id (ρ : ContinuousLift ρbar A) :
     ρ.restrict (ContinuousMonoidHom.id G) = ρ :=
   ext fun _ ↦ rfl
 
-/-- Restricting along `ι` and then along `ι'` is restricting along `ι ∘ ι'`. -/
+/-- Restricting along {lean}`ι` and then along {lean}`ι'` is restricting along
+$`\iota \circ \iota'`. -/
 @[simp]
 theorem restrict_restrict {H' : Type*} [Monoid H'] [TopologicalSpace H']
     (ι : H →ₜ* G) (ι' : H' →ₜ* H) (ρ : ContinuousLift ρbar A) :
@@ -362,7 +366,7 @@ theorem mem_fixedDet_continuousLiftSubfunctor_obj_iff (χ : G →* Λˣ)
     apply Units.ext
     exact (Ideal.Quotient.mkₐ Λ _).commutes (χ g : Λ)
 
-/-- Strict classes satisfying `D` over complete coefficient algebras. -/
+/-- Strict classes satisfying {lean}`D` over complete coefficient algebras. -/
 def continuousStrictClassSubfunctor : Subfunctor (continuousStrictClassFunctor Λ ρbar) :=
   D.continuousLiftSubfunctor.image (toContinuousStrictClass Λ ρbar)
 

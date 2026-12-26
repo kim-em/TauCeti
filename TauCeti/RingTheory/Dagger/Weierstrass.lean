@@ -17,79 +17,93 @@ import TauCeti.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.RingTheory.Ideal.KrullIntersection
 import TauCeti.RingTheory.Ideal.Quotient.Integral
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariable overconvergent Weierstrass division
 
-Let `K` be a complete ultrametric normed field, except where noted below. A series in `K⟨X, Y⟩†`,
-with `Y = X none`, which is distinguished of degree `s` in `Y` at unit radius and has a unit
-coefficient in degree `s`, can be divided into every overconvergent series with remainder. The
-quotient is overconvergent in all variables and the remainder is a polynomial in `Y` of
-degree less than `s`, with coefficients in `K⟨X⟩†`. The decomposition is unique, and the quotient
-`q` and the coefficients of the remainder `r` are bounded by the dividend `f`: `‖q‖ ‖g‖ ≤ ‖f‖`
-and `‖r.coeff i‖ ≤ ‖f‖`.
-Uniqueness, and the statements deduced from it alone (the comparison of divisibility, descent of
-irreducibility, and the implication from primality in `K⟨X, Y⟩†` to primality in `K⟨X⟩†[Y]`), need
-only that `K` is an ultrametric normed commutative ring with multiplicative norm. All other results,
+Let $`K` be a complete ultrametric normed field, except where noted below. A series in
+$`K\langle X, Y\rangle^\dagger`, with $`Y = X_{\operatorname{none}}`, which is distinguished of
+degree $`s` in $`Y` at unit radius and has a unit coefficient in degree $`s`, can be divided into
+every overconvergent series with remainder. The quotient is overconvergent in all variables and the
+remainder is a polynomial in $`Y` of degree less than $`s`, with coefficients in
+$`K\langle X\rangle^\dagger`. The decomposition is unique, and the quotient $`q` and the
+coefficients of the remainder $`r` are bounded by the dividend $`f`: $`\|q\| \|g\| \le \|f\|` and
+$`\|\operatorname{coeff}(r, i)\| \le \|f\|`. Uniqueness, and the statements deduced from it alone
+(the comparison of divisibility, descent of irreducibility, and the implication from primality in
+$`K\langle X, Y\rangle^\dagger` to primality in $`K\langle X\rangle^\dagger[Y]`), need only that
+$`K` is an ultrametric normed commutative ring with multiplicative norm. All other results,
 including existence, the norm bounds, the quotient identification, the converse direction of
-primality and the integral-quotient results, assume that `K` is a complete ultrametric normed
+primality and the integral-quotient results, assume that $`K` is a complete ultrametric normed
 field.
 
-Existence uses unequal radii: first select `1 < ρ ≤ r` preserving distinguishedness, then
-apply fixed-radius division over the Banach ring `K{X/ρ}` at radius `r` in `Y`. The quotient
+Existence uses unequal radii: first select $`1 < \rho \le r` preserving distinguishedness, then
+apply fixed-radius division over the Banach ring $`K\{X/\rho\}` at radius $`r` in $`Y`. The quotient
 is restricted at these polyradii, hence overconvergent. Uniqueness is checked in the
 unit-radius Tate algebra. These are the division statements used in the ideal theory of
 Monsky–Washnitzer algebras.
 
-For a distinguished monic polynomial `ω ∈ K⟨X⟩†[Y]`, evaluated at `Y` by
-`washnitzerAlgebra.polynomialToOption`, uniqueness of division shows that divisibility by `ω` is
-the same in `K⟨X⟩†[Y]` and in `K⟨X, Y⟩†`, and existence shows that every series is congruent to
-a polynomial modulo `ω`. Together these identify `K⟨X⟩†[Y] ⧸ (ω)` with `K⟨X, Y⟩† ⧸ (ω)`
-(`washnitzerAlgebra.polynomialQuotientEquiv`), so that adjoining a root of a monic polynomial
-to `K⟨X⟩†` is presented by one more overconvergent variable. Hence also irreducibility of `ω`
-descends from `K⟨X, Y⟩†` to `K⟨X⟩†[Y]`, and `ω` is prime in one ring iff it is prime in the other.
+For a distinguished monic polynomial $`\omega \in K\langle X\rangle^\dagger[Y]`, evaluated at $`Y`
+by
+{name (full := TauCeti.Dagger.washnitzerAlgebra.polynomialToOption)}`washnitzerAlgebra.polynomialToOption`,
+uniqueness of division shows that divisibility by $`\omega` is the same in
+$`K\langle X\rangle^\dagger[Y]` and in $`K\langle X, Y\rangle^\dagger`, and existence shows that
+every series is congruent to a polynomial modulo $`\omega`. Together these identify
+$`K\langle X\rangle^\dagger[Y] / (\omega)` with $`K\langle X, Y\rangle^\dagger / (\omega)`
+({forward (full := TauCeti.Dagger.washnitzerAlgebra.polynomialQuotientEquiv)}`washnitzerAlgebra.polynomialQuotientEquiv`),
+so that adjoining a root of a monic polynomial to $`K\langle X\rangle^\dagger` is presented by one
+more overconvergent variable. Hence also irreducibility of $`\omega` descends from
+$`K\langle X, Y\rangle^\dagger` to $`K\langle X\rangle^\dagger[Y]`, and $`\omega` is prime in one
+ring iff it is prime in the other.
 
-Dividing one variable at a time by its minimal polynomial over `K`, a polynomial with constant
-coefficients and hence distinguished at unit radius, shows that every quotient of `K⟨X⟩†` in
-finitely many variables which is integral over `K` is spanned by the images of polynomials
-(`TauCeti.Dagger.washnitzerAlgebra.surjective_mkₐ_comp_ofMvPolynomial`). Consequently two
-algebra homomorphisms from `K⟨X⟩†` into an algebra integral over `K` that agree on the variables
-are equal (`TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_isIntegral`). By Krull intersection,
-the same holds for any noetherian `K`-algebra whose residue fields at maximal ideals are integral
-over `K` (`TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_forall_isMaximal_isIntegral`).
+Dividing one variable at a time by its minimal polynomial over $`K`, a polynomial with constant
+coefficients and hence distinguished at unit radius, shows that every quotient of
+$`K\langle X\rangle^\dagger` in finitely many variables which is integral over $`K` is spanned by
+the images of polynomials
+({forward}`TauCeti.Dagger.washnitzerAlgebra.surjective_mkₐ_comp_ofMvPolynomial`). Consequently two
+algebra homomorphisms from $`K\langle X\rangle^\dagger` into an algebra integral over $`K` that
+agree on the variables are equal
+({forward}`TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_isIntegral`). By Krull intersection, the
+same holds for any noetherian $`K`-algebra whose residue fields at maximal ideals are integral over
+$`K` ({forward}`TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_forall_isMaximal_isIntegral`).
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.existsUnique_mul_add_eq_of_isDistinguished`: unique division
-  with remainder, `q * g + r(Y) = f`, with the quotient and remainder bundled as a unique pair.
-* `TauCeti.Dagger.washnitzerAlgebra.exists_mul_add_eq_of_isDistinguished`: existence of the
-  division, as `q * g + r(Y) = f` in `K⟨X, Y⟩†`.
-* `TauCeti.Dagger.washnitzerAlgebra.exists_mul_add_eq_and_norm_le_of_isDistinguished`: existence
-  with the norm bounds on the quotient and the remainder.
-* `TauCeti.Dagger.washnitzerAlgebra.eq_and_eq_of_mul_add_eq_mul_add_of_isDistinguished`:
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.existsUnique_mul_add_eq_of_isDistinguished`: unique
+  division with remainder, $`q \cdot g + r(Y) = f`, with the quotient and remainder bundled as a
+  unique pair.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.exists_mul_add_eq_of_isDistinguished`: existence of the
+  division, as $`q \cdot g + r(Y) = f` in $`K\langle X, Y\rangle^\dagger`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.exists_mul_add_eq_and_norm_le_of_isDistinguished`:
+  existence with the norm bounds on the quotient and the remainder.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.eq_and_eq_of_mul_add_eq_mul_add_of_isDistinguished`:
   uniqueness, which needs neither completeness nor a unit distinguished coefficient.
-* `TauCeti.Dagger.washnitzerAlgebra.exists_mul_add_polynomialToOption_eq`: division by an
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.exists_mul_add_polynomialToOption_eq`: division by an
   evaluated monic distinguished polynomial.
-* `TauCeti.Dagger.washnitzerAlgebra.polynomialQuotientEquiv`: the identification of
-  `K⟨X⟩†[Y] ⧸ (ω)` with `K⟨X, Y⟩† ⧸ (ω)`.
-* `TauCeti.Dagger.washnitzerAlgebra.polynomialToOption_dvd_iff`,
-  `TauCeti.Dagger.washnitzerAlgebra.irreducible_of_irreducible_polynomialToOption` and
-  `TauCeti.Dagger.washnitzerAlgebra.prime_polynomialToOption_iff`: comparison of divisibility,
-  irreducibility and primality.
-* `TauCeti.Dagger.washnitzerAlgebra.surjective_mkₐ_comp_ofMvPolynomial` and
-  `TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_isIntegral`: the integral-quotient results.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.polynomialQuotientEquiv`: the identification of
+  $`K\langle X\rangle^\dagger[Y] / (\omega)` with $`K\langle X, Y\rangle^\dagger / (\omega)`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.polynomialToOption_dvd_iff`,
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.irreducible_of_irreducible_polynomialToOption` and
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.prime_polynomialToOption_iff`: comparison of
+  divisibility, irreducibility and primality.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.surjective_mkₐ_comp_ofMvPolynomial` and
+  {forward}`TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_isIntegral`: the integral-quotient
+  results.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.3(i).
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.1, Theorem 2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.1, Theorem 2.
 
-The fixed-radius division is `TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq`;
-the radius selection is `TauCeti.Dagger.exists_isDistinguished_isUnit_of_isDistinguished_one`.
-The polynomial comparisons follow their Tate-algebra counterparts
-`TauCeti.PowerSeries.IsDistinguished.polynomialToRestricted_dvd_iff` and
-`TauCeti.PowerSeries.IsDistinguished.polynomialQuotientEquiv`.
+The fixed-radius division is {name}`TauCeti.PowerSeries.IsMulDistinguished.exists_mul_add_eq`; the
+radius selection is {name}`TauCeti.Dagger.exists_isDistinguished_isUnit_of_isDistinguished_one`. The
+polynomial comparisons follow their Tate-algebra counterparts
+{name (scope := "TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient")}`TauCeti.PowerSeries.IsDistinguished.polynomialToRestricted_dvd_iff`
+and
+{name (scope := "TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient")}`TauCeti.PowerSeries.IsDistinguished.polynomialQuotientEquiv`.
 -/
 
 public section
@@ -110,10 +124,11 @@ local notation "Tate" => IsRestricted.subring (R := K) (fun _ : σ ↦ (1 : ℝ)
 
 namespace washnitzerAlgebra
 
-/-- **Uniqueness in overconvergent Weierstrass division.** If `g` is distinguished of degree `s`
-in the separated variable at unit radius and `q * g + r(Y) = q' * g + r'(Y)` in `K⟨X, Y⟩†`, with
-polynomial remainders `r, r' ∈ K⟨X⟩†[Y]` of degree less than `s`, then `q = q'` and `r = r'`.
-Neither completeness nor a unit distinguished coefficient is needed. -/
+/-- *Uniqueness in overconvergent Weierstrass division.* If {lean}`g` is distinguished of degree
+{lean}`s` in the separated variable at unit radius and $`q \cdot g + r(Y) = q' \cdot g + r'(Y)` in
+$`K\langle X, Y\rangle^\dagger`, with polynomial remainders
+$`r, r' \in K\langle X\rangle^\dagger[Y]` of degree less than {lean}`s`, then $`q = q'` and
+$`r = r'`. Neither completeness nor a unit distinguished coefficient is needed. -/
 theorem eq_and_eq_of_mul_add_eq_mul_add_of_isDistinguished {g q q' : W'} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -134,8 +149,8 @@ theorem eq_and_eq_of_mul_add_eq_mul_add_of_isDistinguished {g q q' : W'} {s : �
 
 variable {s : ℕ} {ω : Polynomial (washnitzerAlgebra σ K)}
 
-/-- Divisibility of polynomials by a distinguished monic polynomial `ω` is unchanged on passing
-to `K⟨X, Y⟩†`. This holds without assuming `K` complete. -/
+/-- Divisibility of polynomials by a distinguished monic polynomial {lean}`ω` is unchanged on
+passing to $`K\langle X, Y\rangle^\dagger`. This holds without assuming {lean}`K` complete. -/
 theorem polynomialToOption_dvd_iff
     (hω : PowerSeries.IsDistinguished 1 s (ω.map (toTate σ K).toRingHom : PowerSeries Tate))
     (hm : ω.IsMonicOfDegree s) (p : Polynomial W) :
@@ -156,8 +171,8 @@ theorem polynomialToOption_dvd_iff
     (by simp [Polynomial.degree_zero]) hdeg heq).2
   exact (Polynomial.modByMonic_eq_zero_iff_dvd hm.monic).mp hzero.symm
 
-/-- A distinguished monic polynomial which is irreducible in `K⟨X, Y⟩†` is irreducible in
-`K⟨X⟩†[Y]`. -/
+/-- A distinguished monic polynomial which is irreducible in $`K\langle X, Y\rangle^\dagger` is
+irreducible in $`K\langle X\rangle^\dagger[Y]`. -/
 theorem irreducible_of_irreducible_polynomialToOption
     (hω : PowerSeries.IsDistinguished 1 s (ω.map (toTate σ K).toRingHom : PowerSeries Tate))
     (hm : ω.IsMonicOfDegree s) (h : Irreducible (polynomialToOption ω)) : Irreducible ω := by
@@ -165,8 +180,8 @@ theorem irreducible_of_irreducible_polynomialToOption
   have : Nontrivial W := (toTate σ K).domain_nontrivial
   exact h.of_map_of_dvd fun p ↦ (polynomialToOption_dvd_iff hω hm p).mp
 
-/-- If a distinguished monic polynomial is prime in `K⟨X, Y⟩†`, it is prime in `K⟨X⟩†[Y]`. This
-holds without assuming `K` complete. -/
+/-- If a distinguished monic polynomial is prime in $`K\langle X, Y\rangle^\dagger`, it is prime in
+$`K\langle X\rangle^\dagger[Y]`. This holds without assuming {lean}`K` complete. -/
 theorem prime_of_prime_polynomialToOption
     (hω : PowerSeries.IsDistinguished 1 s (ω.map (toTate σ K).toRingHom : PowerSeries Tate))
     (hm : ω.IsMonicOfDegree s) (h : Prime (polynomialToOption ω)) : Prime ω := by
@@ -185,9 +200,9 @@ local notation "W" => washnitzerAlgebra σ K
 local notation "W'" => washnitzerAlgebra (Option σ) K
 local notation "Tate" => IsRestricted.subring (R := K) (fun _ : σ ↦ (1 : ℝ))
 
-/-- Transport fixed-radius division to the overconvergent algebra: `g` is restricted at radius
-`r`, and its iterated series `G`, with coefficients restricted at radius `ρ`, is distinguished at
-radius `r` with unit distinguished coefficient. -/
+/-- Transport fixed-radius division to the overconvergent algebra: {lean}`g` is restricted at radius
+{lean}`r`, and its iterated series {lean}`G`, with coefficients restricted at radius {lean}`ρ`, is
+distinguished at radius {lean}`r` with unit distinguished coefficient. -/
 private theorem exists_mul_add_eq_series_of_isRestricted {ρ r : ℝ} [Fact (0 < ρ)] (hρ : 1 < ρ)
     (hρr : ρ ≤ r) {g : W'} {s : ℕ}
     (hgr : IsRestricted (fun _ ↦ r) (g : MvPowerSeries (Option σ) K))
@@ -245,11 +260,11 @@ private theorem exists_mul_add_eq_series {g : W'} {s : ℕ}
 
 namespace washnitzerAlgebra
 
-/-- **Overconvergent Weierstrass division.** If `g` is distinguished of degree `s` at unit
-radius with unit distinguished coefficient, then every overconvergent dividend `f` has an
-overconvergent quotient `q` and a polynomial remainder `r` over the smaller overconvergent
-algebra, of degree less than `s` in the separated variable, with `q * g + r(Y) = f` in
-`K⟨X, Y⟩†`. -/
+/-- *Overconvergent Weierstrass division.* If {lean}`g` is distinguished of degree {lean}`s` at unit
+radius with unit distinguished coefficient, then every overconvergent dividend {lean}`f` has an
+overconvergent quotient $`q` and a polynomial remainder $`r` over the smaller overconvergent
+algebra, of degree less than {lean}`s` in the separated variable, with $`q \cdot g + r(Y) = f` in
+$`K\langle X, Y\rangle^\dagger`. -/
 theorem exists_mul_add_eq_of_isDistinguished {g : W'} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -262,9 +277,10 @@ theorem exists_mul_add_eq_of_isDistinguished {g : W'} {s : ℕ}
   rwa [map_add, map_mul, optionSeries_polynomialToOption,
     PowerSeries.coe_trunc_eq_self_of_coeff_eq_zero hr]
 
-/-- **Norm bounds in overconvergent Weierstrass division.** Under the hypotheses of
-`exists_mul_add_eq_of_isDistinguished`, the division `q * g + r(Y) = f` satisfies
-`‖q‖ ‖g‖ ≤ ‖f‖`, and every coefficient of the remainder `r` has Gauss norm at most `‖f‖`. -/
+/-- *Norm bounds in overconvergent Weierstrass division.* Under the hypotheses of
+{name}`exists_mul_add_eq_of_isDistinguished`, the division $`q \cdot g + r(Y) = f` satisfies
+$`\|q\| \|g\| \le \|f\|`, and every coefficient of the remainder $`r` has Gauss norm at most
+$`\|f\|`. -/
 theorem exists_mul_add_eq_and_norm_le_of_isDistinguished {g : W'} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -297,12 +313,12 @@ theorem exists_mul_add_eq_and_norm_le_of_isDistinguished {g : W'} {s : ℕ}
   exact (norm_toTate (r.coeff i)).symm.trans_le
     (hle.trans ((le_max_right _ _).trans hnorm.ge))
 
-/-- **Unique overconvergent Weierstrass division.** Under the hypotheses of
-`exists_mul_add_eq_of_isDistinguished`, the overconvergent quotient `q` and the polynomial
-remainder `r ∈ K⟨X⟩†[Y]` of degree less than `s` with `q * g + r(Y) = f` are unique, bundled as a
-unique pair. No characteristic or nontrivial-norm assumption is required. Existence is
-`exists_mul_add_eq_of_isDistinguished` and uniqueness is
-`eq_and_eq_of_mul_add_eq_mul_add_of_isDistinguished`. -/
+/-- *Unique overconvergent Weierstrass division.* Under the hypotheses of
+{name}`exists_mul_add_eq_of_isDistinguished`, the overconvergent quotient $`q` and the polynomial
+remainder $`r \in K\langle X\rangle^\dagger[Y]` of degree less than {lean}`s` with
+$`q \cdot g + r(Y) = f` are unique, bundled as a unique pair. No characteristic or nontrivial-norm
+assumption is required. Existence is {name}`exists_mul_add_eq_of_isDistinguished` and uniqueness is
+{name}`eq_and_eq_of_mul_add_eq_mul_add_of_isDistinguished`. -/
 theorem existsUnique_mul_add_eq_of_isDistinguished {g : W'} {s : ℕ}
     (hg : PowerSeries.IsDistinguished 1 s
       (restrictedOptionEquiv (toTate _ K g) : PowerSeries Tate))
@@ -320,8 +336,9 @@ section Polynomial
 
 variable {s : ℕ} {ω : Polynomial (washnitzerAlgebra σ K)}
 
-/-- Every overconvergent series is congruent modulo a distinguished monic polynomial `ω` to a
-polynomial in `Y` of degree less than that of `ω`, with coefficients in `K⟨X⟩†`. -/
+/-- Every overconvergent series is congruent modulo a distinguished monic polynomial {lean}`ω` to a
+polynomial in $`Y` of degree less than that of {lean}`ω`, with coefficients in
+$`K\langle X\rangle^\dagger`. -/
 theorem exists_mul_add_polynomialToOption_eq
     (hω : PowerSeries.IsDistinguished 1 s (ω.map (toTate σ K).toRingHom : PowerSeries Tate))
     (hm : ω.IsMonicOfDegree s) (f : W') :
@@ -337,8 +354,9 @@ theorem exists_mul_add_polynomialToOption_eq
   exact exists_mul_add_eq_of_isDistinguished hg hu f
 
 omit [CompleteSpace K] in
-/-- Evaluating a polynomial at `Y` and passing to a quotient of `K⟨X, Y⟩†` is evaluation at the
-class of `Y`, with coefficients mapped through `washnitzerAlgebra.optionC`. -/
+/-- Evaluating a polynomial at $`Y` and passing to a quotient of $`K\langle X, Y\rangle^\dagger` is
+evaluation at the class of $`Y`, with coefficients mapped through {name}`washnitzerAlgebra.optionC`.
+-/
 private theorem mk_polynomialToOption (I : Ideal W') (p : Polynomial W) :
     Ideal.Quotient.mk I (polynomialToOption p) =
       p.eval₂ ((Ideal.Quotient.mkₐ K I).comp optionC : W →ₐ[K] W' ⧸ I)
@@ -351,7 +369,8 @@ private theorem mk_polynomialToOption (I : Ideal W') (p : Polynomial W) :
 
 omit [CompleteSpace K] in
 variable (ω) in
-/-- Evaluation at the class of `Y`, from `K⟨X⟩†[Y] ⧸ (ω)` to `K⟨X, Y⟩† ⧸ (ω)`. -/
+/-- Evaluation at the class of $`Y`, from $`K\langle X\rangle^\dagger[Y] / (\omega)` to
+$`K\langle X, Y\rangle^\dagger / (\omega)`. -/
 private noncomputable def polynomialQuotientHom :
     AdjoinRoot ω →ₐ[K] W' ⧸ Ideal.span {polynomialToOption ω} :=
   AdjoinRoot.liftAlgHom ω ((Ideal.Quotient.mkₐ K _).comp optionC)
@@ -365,9 +384,10 @@ private theorem polynomialQuotientHom_mk (p : Polynomial W) :
       Ideal.Quotient.mk _ (polynomialToOption p) := by
   rw [polynomialQuotientHom, AdjoinRoot.liftAlgHom_mk, mk_polynomialToOption]
 
-/-- **Quotients by a distinguished monic polynomial.** Evaluation at `Y` identifies
-`K⟨X⟩†[Y] ⧸ (ω)` with `K⟨X, Y⟩† ⧸ (ω)` for a distinguished monic polynomial `ω`. Its inverse
-sends the class of a series to the class of its Weierstrass remainder. -/
+/-- *Quotients by a distinguished monic polynomial.* Evaluation at $`Y` identifies
+$`K\langle X\rangle^\dagger[Y] / (\omega)` with $`K\langle X, Y\rangle^\dagger / (\omega)` for a
+distinguished monic polynomial {lean}`ω`. Its inverse sends the class of a series to the class of
+its Weierstrass remainder. -/
 noncomputable def polynomialQuotientEquiv
     (hω : PowerSeries.IsDistinguished 1 s (ω.map (toTate σ K).toRingHom : PowerSeries Tate))
     (hm : ω.IsMonicOfDegree s) :
@@ -386,7 +406,7 @@ noncomputable def polynomialQuotientEquiv
     exact Ideal.mem_span_singleton.mpr ⟨-q, by ring⟩
 
 /-- The quotient comparison sends the class of a polynomial to the class of its evaluation
-at `Y`. -/
+at $`Y`. -/
 @[simp]
 theorem polynomialQuotientEquiv_mk
     (hω : PowerSeries.IsDistinguished 1 s (ω.map (toTate σ K).toRingHom : PowerSeries Tate))
@@ -398,7 +418,8 @@ theorem polynomialQuotientEquiv_mk
   rw [polynomialQuotientEquiv]
   exact (AlgEquiv.ofBijective_apply _ _ _).trans (polynomialQuotientHom_mk p)
 
-/-- A distinguished monic polynomial is prime in `K⟨X⟩†[Y]` iff it is prime in `K⟨X, Y⟩†`. -/
+/-- A distinguished monic polynomial is prime in $`K\langle X\rangle^\dagger[Y]` iff it is prime in
+$`K\langle X, Y\rangle^\dagger`. -/
 theorem prime_polynomialToOption_iff
     (hω : PowerSeries.IsDistinguished 1 s (ω.map (toTate σ K).toRingHom : PowerSeries Tate))
     (hm : ω.IsMonicOfDegree s) : Prime (polynomialToOption ω) ↔ Prime ω := by
@@ -427,15 +448,18 @@ end Polynomial
 
 section IntegralQuotient
 
-/-- The statement of `surjective_mkₐ_comp_ofMvPolynomial` for the variables `σ`. -/
+/-- The statement of {forward}`surjective_mkₐ_comp_ofMvPolynomial` for the variables {lean}`σ`. -/
 private abbrev PolynomialsSurject (σ : Type*) : Prop :=
   ∀ (I : Ideal (washnitzerAlgebra σ K)) [Algebra.IsIntegral K (washnitzerAlgebra σ K ⧸ I)],
     Function.Surjective ((Ideal.Quotient.mkₐ K I).comp (ofMvPolynomial σ K))
 
 omit [CompleteSpace K] in
-/-- If polynomials surject onto integral quotients in the variables `σ`, and the `K`-algebra map
-`φ : K⟨X_σ⟩† → K⟨X_τ⟩†` renames polynomials along `g : σ → τ`, then the image under `φ` of every
-`a ∈ K⟨X_σ⟩†` in an integral quotient of `K⟨X_τ⟩†` is the class of a polynomial. -/
+/-- If polynomials surject onto integral quotients in the variables {lean}`σ`, and the
+{lean}`K`-algebra map
+$`\varphi : K\langle X_\sigma\rangle^\dagger \to K\langle X_\tau\rangle^\dagger` renames polynomials
+along $`g : \sigma \to \tau`, then the image under {lean}`φ` of every
+$`a \in K\langle X_\sigma\rangle^\dagger` in an integral quotient of
+$`K\langle X_\tau\rangle^\dagger` is the class of a polynomial. -/
 private theorem mk_apply_mem_range_of_polynomialsSurject {σ τ : Type*}
     (h : PolynomialsSurject (K := K) σ)
     (φ : washnitzerAlgebra σ K →ₐ[K] washnitzerAlgebra τ K) (g : σ → τ)
@@ -473,7 +497,7 @@ private theorem polynomialsSurject_of_isEmpty {σ : Type*} [IsEmpty σ] :
   exact ⟨algebraMap K _ r, by simp⟩
 
 omit [CompleteSpace K] in
-/-- A nonzero polynomial with coefficients in `K`, viewed in the separated variable `Y`, is
+/-- A nonzero polynomial with coefficients in {lean}`K`, viewed in the separated variable $`Y`, is
 distinguished at the unit radius, with a unit coefficient in its distinguished degree. -/
 private theorem exists_isDistinguished_polynomialToOption_map {Q : Polynomial K}
     (hQ : Q ≠ 0) : ∃ s : ℕ,
@@ -497,14 +521,15 @@ private theorem exists_isDistinguished_polynomialToOption_map {Q : Polynomial K}
   exact (isUnit_iff_ne_zero.mpr hs.coeff_ne_zero).map _
 
 omit [CompleteSpace K] in
-/-- The minimal polynomial of `Y` modulo `I`, evaluated at `Y`, lies in `I`. -/
+/-- The minimal polynomial of $`Y` modulo {lean}`I`, evaluated at $`Y`, lies in {lean}`I`. -/
 private theorem polynomialToOption_map_minpoly_mem (I : Ideal W') :
     polynomialToOption
       ((minpoly K (Ideal.Quotient.mk I (X (Option σ) K none))).map (algebraMap K W)) ∈ I := by
   rw [← Ideal.Quotient.eq_zero_iff_mem, mk_polynomialToOption, Polynomial.eval₂_map,
     AlgHom.comp_algebraMap, ← Polynomial.aeval_def, minpoly.aeval]
 
-/-- The inductive step: Weierstrass division by the minimal polynomial of `Y = X none`. -/
+/-- The inductive step: Weierstrass division by the minimal polynomial of
+$`Y = X_{\operatorname{none}}`. -/
 private theorem polynomialsSurject_option (ih : PolynomialsSurject (K := K) σ) :
     PolynomialsSurject (K := K) (Option σ) := by
   intro I _
@@ -537,8 +562,8 @@ private theorem polynomialsSurject_option (ih : PolynomialsSurject (K := K) σ) 
     rfl
   exact hfr ▸ (AlgHom.mem_range _).mp (hr r)
 
-/-- **Polynomials surject onto integral quotients.** If a quotient of the Monsky–Washnitzer
-algebra in finitely many variables is integral over `K`, for instance finite-dimensional, then
+/-- *Polynomials surject onto integral quotients.* If a quotient of the Monsky–Washnitzer
+algebra in finitely many variables is integral over {lean}`K`, for instance finite-dimensional, then
 every class has a polynomial representative. -/
 theorem surjective_mkₐ_comp_ofMvPolynomial {σ : Type*} [Finite σ]
     (I : Ideal (washnitzerAlgebra σ K)) [Algebra.IsIntegral K (washnitzerAlgebra σ K ⧸ I)] :
@@ -546,9 +571,9 @@ theorem surjective_mkₐ_comp_ofMvPolynomial {σ : Type*} [Finite σ]
   Finite.induction_empty_option (P := PolynomialsSurject (K := K))
     polynomialsSurject_of_equiv polynomialsSurject_of_isEmpty polynomialsSurject_option σ I
 
-/-- **Homomorphisms into integral algebras are determined by the variables.** Two `K`-algebra
-homomorphisms from the Monsky–Washnitzer algebra in finitely many variables into a `K`-algebra
-integral over `K`, for instance a finite-dimensional one, agree as soon as they agree on every
+/-- *Homomorphisms into integral algebras are determined by the variables.* Two {lean}`K`-algebra
+homomorphisms from the Monsky–Washnitzer algebra in finitely many variables into a {lean}`K`-algebra
+integral over {lean}`K`, for instance a finite-dimensional one, agree as soon as they agree on every
 variable. No continuity is assumed. -/
 theorem algHom_ext_of_isIntegral {σ : Type*} [Finite σ] {B : Type*} [CommRing B] [Algebra K B]
     [Algebra.IsIntegral K B] {φ ψ : washnitzerAlgebra σ K →ₐ[K] B}
@@ -568,11 +593,11 @@ theorem algHom_ext_of_isIntegral {σ : Type*} [Finite σ] {B : Type*} [CommRing 
   rw [hfp.1, hfp.2]
   exact AlgHom.congr_fun hpoly p
 
-/-- **Homomorphisms separated by integral maximal quotients are determined by the variables.** If
-`R` is a noetherian `K`-algebra whose residue fields `R ⧸ m` at maximal ideals are integral over
-`K`, then two `K`-algebra homomorphisms from the Monsky–Washnitzer algebra in finitely many
-variables into `R` agreeing on every coordinate variable are equal. No continuity or norm on `R` is
-assumed. -/
+/-- *Homomorphisms separated by integral maximal quotients are determined by the variables.* If
+{lean}`R` is a noetherian {lean}`K`-algebra whose residue fields $`R / m` at maximal ideals are
+integral over {lean}`K`, then two {lean}`K`-algebra homomorphisms from the Monsky–Washnitzer algebra
+in finitely many variables into {lean}`R` agreeing on every coordinate variable are equal. No
+continuity or norm on {lean}`R` is assumed. -/
 theorem algHom_ext_of_forall_isMaximal_isIntegral {σ : Type*} [Finite σ]
     {R : Type*} [CommRing R] [Algebra K R] [IsNoetherianRing R]
     (hint : ∀ (m : Ideal R) [m.IsMaximal], Algebra.IsIntegral K (R ⧸ m))

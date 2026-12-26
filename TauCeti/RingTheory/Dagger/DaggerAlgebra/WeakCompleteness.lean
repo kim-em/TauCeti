@@ -15,64 +15,71 @@ import TauCeti.RingTheory.Dagger.NoetherNormalization
 import TauCeti.RingTheory.Dagger.Noetherian
 import TauCeti.RingTheory.Dagger.Weierstrass
 import TauCeti.RingTheory.RingHom.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak completeness of dagger algebras
 
-Let `K` be a complete nontrivially normed ultrametric field and `C` a `K`-dagger algebra. This
-file shows that `C` is *weakly complete*: for elements `x₁, …, xₙ ∈ C` with supremum seminorm
-`|xᵢ|sup ≤ 1` there is exactly one `K`-algebra homomorphism `K⟨X₁, …, Xₙ⟩† → C` sending each
-`Xᵢ` to `xᵢ`. Conversely every `K`-algebra homomorphism from the Monsky–Washnitzer algebra into
-`C` sends the variables to elements of supremum seminorm at most `1`. So homomorphisms
-`K⟨X⟩† → C` are the same as families of elements of the unit ball of `|·|sup`, and no continuity
-needs to be imposed on them.
+Let $`K` be a complete nontrivially normed ultrametric field and $`C` a $`K`-dagger algebra. This
+file shows that $`C` is _weakly complete_: for elements $`x_1, \ldots, x_n \in C` with supremum
+seminorm $`|x_i|\sup \le 1` there is exactly one $`K`-algebra homomorphism
+$`K\langle X_1, \ldots, X_n\rangle^\dagger \to C` sending each $`X_i` to $`x_i`. Conversely every
+$`K`-algebra homomorphism from the Monsky–Washnitzer algebra into $`C` sends the variables to
+elements of supremum seminorm at most $`1`. So homomorphisms $`K\langle X\rangle^\dagger \to C` are
+the same as families of elements of the unit ball of $`|\cdot|\sup`, and no continuity needs to be
+imposed on them.
 
-*Uniqueness.* Two homomorphisms agreeing on the variables are equal
-(`TauCeti.Dagger.washnitzerAlgebra.algHom_ext` in
-`TauCeti.RingTheory.Dagger.NoetherNormalization`), proved from the general noetherian case
-(`TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_forall_isMaximal_isIntegral`) and the
+_Uniqueness._ Two homomorphisms agreeing on the variables are equal
+({name}`TauCeti.Dagger.washnitzerAlgebra.algHom_ext` in
+{module}`TauCeti.RingTheory.Dagger.NoetherNormalization`), proved from the general noetherian case
+({name}`TauCeti.Dagger.washnitzerAlgebra.algHom_ext_of_forall_isMaximal_isIntegral`) and the
 finiteness of residue fields of dagger algebras.
 
-*Existence.* Choose a presentation `π : W_m ↠ C` with kernel `I`, and let `f ∈ C` with
-`|f|sup ≤ 1`.
+_Existence._ Choose a presentation $`\pi : W_m \twoheadrightarrow C` with kernel $`I`, and let
+$`f \in C` with $`|f|\sup \le 1`.
 
-* The image of `f` in the affinoid algebra `T_m ⧸ I T_m` has supremum seminorm at most `1`, so
-  it is a root of a monic polynomial over the Tate algebra `T_m` whose coefficients have Gauss
-  norm at most `1` (`TauCeti.IsAffinoidAlgebra.exists_monic_aeval_eq_zero_supSeminorm_coeff_le`).
-* This equation descends to `W_m`. The difference between it and the monic equation
-  `(Y - g) ^ d` of a preimage `g` of `f` is a solution over `T_m` of a linear equation with
-  coefficients in `W_m`. Since `T_m` is flat over `W_m`, it is a `T_m`-combination of solutions
-  over `W_m` (`RingHom.Flat.exists_eq_sum_mul_of_sum_mul_eq_zero`), and approximating the
-  coefficients of this combination by elements of the dense subring `W_m` gives a monic
-  equation over `W_m` with coefficients of Gauss norm at most `1`.
-* Such a polynomial `Q` is distinguished, so overconvergent Weierstrass division identifies
-  `W_m[Y] ⧸ (Q)` with `K⟨X, Y⟩† ⧸ (Q)` (`TauCeti.Dagger.washnitzerAlgebra.polynomialQuotientEquiv`).
-  Sending `Y` to `f` therefore extends `π` to `K⟨X, Y⟩† → C`.
+* The image of $`f` in the affinoid algebra $`T_m / I T_m` has supremum seminorm at most $`1`, so it
+  is a root of a monic polynomial over the Tate algebra $`T_m` whose coefficients have Gauss norm at
+  most $`1` ({name}`TauCeti.IsAffinoidAlgebra.exists_monic_aeval_eq_zero_supSeminorm_coeff_le`).
+* This equation descends to $`W_m`. The difference between it and the monic equation
+  $`(Y - g)^d` of a preimage $`g` of $`f` is a solution over $`T_m` of a linear equation with
+  coefficients in $`W_m`. Since $`T_m` is flat over $`W_m`, it is a $`T_m`-combination of solutions
+  over $`W_m` ({name}`RingHom.Flat.exists_eq_sum_mul_of_sum_mul_eq_zero`), and approximating the
+  coefficients of this combination by elements of the dense subring $`W_m` gives a monic
+  equation over $`W_m` with coefficients of Gauss norm at most $`1`.
+* Such a polynomial $`Q` is distinguished, so overconvergent Weierstrass division identifies
+  $`W_m[Y] / (Q)` with $`K\langle X, Y\rangle^\dagger / (Q)`
+  ({name}`TauCeti.Dagger.washnitzerAlgebra.polynomialQuotientEquiv`). Sending $`Y` to $`f` therefore
+  extends $`\pi` to $`K\langle X, Y\rangle^\dagger \to C`.
 
 Adjoining the elements one at a time and substituting variables
-(`TauCeti.Dagger.washnitzerAlgebra.analyticSubst`) gives the homomorphism.
+({name}`TauCeti.Dagger.washnitzerAlgebra.analyticSubst`) gives the homomorphism.
 
 ## Main definitions
 
-* `TauCeti.Dagger.washnitzerAlgebra.lift`: the equivalence between families `xᵢ` in a dagger
-  algebra `C` with `|xᵢ|sup ≤ 1` and `K`-algebra homomorphisms `K⟨X⟩† → C` sending `Xᵢ` to `xᵢ`.
-* `TauCeti.Dagger.washnitzerAlgebra.rename`: the homomorphism `K⟨X⟩† → K⟨Y⟩†` renaming the
-  variables along an arbitrary map of finite index types.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.lift`: the equivalence between families $`x_i` in a
+  dagger algebra $`C` with $`|x_i|\sup \le 1` and $`K`-algebra homomorphisms
+  $`K\langle X\rangle^\dagger \to C` sending $`X_i` to $`x_i`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.rename`: the homomorphism
+  $`K\langle X\rangle^\dagger \to K\langle Y\rangle^\dagger` renaming the variables along an
+  arbitrary map of finite index types.
 
 ## Main results
 
-* `TauCeti.Dagger.washnitzerAlgebra.supSeminorm_apply_X_le_one`: homomorphisms into a dagger
-  algebra send the variables into the unit ball of `|·|sup`.
-* `TauCeti.Dagger.washnitzerAlgebra.exists_monic_eval₂_eq_zero_of_supSeminorm_le_one`: for a
-  presentation `π : W_n ↠ C`, an element of supremum seminorm at most `1` is a root of a monic
-  polynomial over `W_n` whose coefficients have Gauss norm at most `1`.
-* `TauCeti.Dagger.washnitzerAlgebra.lift_X`: the lift sends `Xᵢ` to `xᵢ`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.supSeminorm_apply_X_le_one`: homomorphisms into a
+  dagger algebra send the variables into the unit ball of $`|\cdot|\sup`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.exists_monic_eval₂_eq_zero_of_supSeminorm_le_one`: for
+  a presentation $`\pi : W_n \twoheadrightarrow C`, an element of supremum seminorm at most $`1` is
+  a root of a monic polynomial over $`W_n` whose coefficients have Gauss norm at most $`1`.
+* {forward}`TauCeti.Dagger.washnitzerAlgebra.lift_X`: the lift sends $`X_i` to $`x_i`.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1, 1.9.
-* P. Monsky, G. Washnitzer, *Formal cohomology I*, Ann. of Math. 88 (1968), for weakly
+* P. Monsky, G. Washnitzer, _Formal cohomology I_, Ann. of Math. 88 (1968), for weakly
   complete algebras.
 -/
 
@@ -90,9 +97,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 local notation "W " σ:max => washnitzerAlgebra σ K
 local notation "T " σ:max => IsRestricted.subring (R := K) (fun _ : σ ↦ (1 : ℝ))
 
-/-- **The variables map into the unit ball.** Every `K`-algebra homomorphism from the
+/-- *The variables map into the unit ball.* Every {lean}`K`-algebra homomorphism from the
 Monsky–Washnitzer algebra into a dagger algebra sends each variable to an element of supremum
-seminorm at most `1`. -/
+seminorm at most $`1`. -/
 theorem supSeminorm_apply_X_le_one [IsDaggerAlgebra K C] {σ : Type*} [Finite σ]
     (φ : W σ →ₐ[K] C) (i : σ) : supSeminorm K (φ (X σ K i)) ≤ 1 := by
   refine supSeminorm_le zero_le_one fun y ↦ ?_
@@ -109,9 +116,9 @@ theorem supSeminorm_apply_X_le_one [IsDaggerAlgebra K C] {σ : Type*} [Finite σ
   rw [← pointNorm_comap φ y hy]
   exact (pointNorm_le_norm _ _).trans (norm_X i).le
 
-/-- The image of an element of supremum seminorm at most `1` in the completion `T_n ⧸ I T_n` of a
-presentation `π : W_n ↠ C` with kernel `I` is a root of a monic polynomial over `T_n` with
-coefficients of Gauss norm at most `1`. -/
+/-- The image of an element of supremum seminorm at most $`1` in the completion $`T_n / I T_n` of a
+presentation $`\pi : W_n \twoheadrightarrow C` with kernel $`I` is a root of a monic polynomial over
+$`T_n` with coefficients of Gauss norm at most $`1`. -/
 private theorem exists_monic_eval_mem_map_toTate {n : ℕ} {π : W (Fin n) →ₐ[K] C}
     (hπ : Function.Surjective π) {g : W (Fin n)} (hg : supSeminorm K (π g) ≤ 1) :
     ∃ p : (T (Fin n))[X], p.Monic ∧
@@ -140,9 +147,9 @@ private theorem exists_monic_eval_mem_map_toTate {n : ℕ} {π : W (Fin n) →�
   · rw [← TauCeti.MvPowerSeries.supSeminorm_eq_norm]
     exact (hpc i).trans (pow_le_one₀ (supSeminorm_nonneg _) hsup)
 
-/-- Solutions over `T` of a linear equation with coefficients in `W` are limits of solutions
-over `W`: as `T` is flat over `W`, a solution over `T` is a `T`-combination of solutions over `W`,
-and the coefficients of the combination can be approximated in the dense subring `W`. -/
+/-- Solutions over $`T` of a linear equation with coefficients in $`W` are limits of solutions over
+$`W`: as $`T` is flat over $`W`, a solution over $`T` is a $`T`-combination of solutions over $`W`,
+and the coefficients of the combination can be approximated in the dense subring $`W`. -/
 private theorem exists_sum_mul_eq_zero_norm_sub_lt {σ : Type*} [Finite σ] {ι : Type*}
     [Fintype ι] (f : ι → W σ) (x : ι → T σ) (hx : ∑ i, toTate σ K (f i) * x i = 0) {ε : ℝ}
     (hε : 0 < ε) :
@@ -178,8 +185,8 @@ private theorem exists_sum_mul_eq_zero_norm_sub_lt {σ : Type*} [Finite σ] {ι 
         exact mul_le_mul (haS i j) (hy' j).le dist_nonneg hS
 
 omit [CompleteSpace K] in
-/-- A monic polynomial `Y ^ d + ∑_{i < d} cᵢ Y ^ i` over `W` with `‖cᵢ‖ ≤ 1` has all coefficients
-of Gauss norm at most `1`. -/
+/-- A monic polynomial $`Y^d + \sum_{i < d} c_i Y^i` over $`W` with $`\|c_i\| \le 1` has all
+coefficients of Gauss norm at most $`1`. -/
 private theorem norm_coeff_X_pow_add_sum_le_one {σ : Type*} {d : ℕ} {c : Fin d → W σ}
     (hc : ∀ i, ‖c i‖ ≤ 1) (m : ℕ) : ‖(Polynomial.X ^ d +
       ∑ i : Fin d, Polynomial.C (c i) * Polynomial.X ^ (i : ℕ)).coeff m‖ ≤ 1 := by
@@ -192,9 +199,9 @@ private theorem norm_coeff_X_pow_add_sum_le_one {σ : Type*} {d : ℕ} {c : Fin 
     · exact hc i
     · simp
 
-/-- If `g ∈ W` is a root modulo `I T` of a monic polynomial `p` over `T` of positive degree `d`,
-then there are `cᵢ ∈ W`, each at distance less than `1` from the coefficient `pᵢ`, with
-`g ^ d + ∑_{i < d} cᵢ g ^ i ∈ I`. -/
+/-- If $`g \in W` is a root modulo $`I T` of a monic polynomial {lean}`p` over $`T` of positive
+degree $`d`, then there are $`c_i \in W`, each at distance less than $`1` from the coefficient
+$`p_i`, with $`g^d + \sum_{i < d} c_i g^i \in I`. -/
 private theorem exists_pow_add_sum_mem_of_toTate {σ : Type*} [Finite σ] {I : Ideal (W σ)}
     {g : W σ} {p : (T σ)[X]} (hp : p.Monic) (hd0 : 0 < p.natDegree)
     (hpI : p.eval (toTate σ K g) ∈ I.map (toTate σ K)) :
@@ -243,9 +250,9 @@ private theorem exists_pow_add_sum_mem_of_toTate {σ : Type*} [Finite σ] {I : I
     rw [hev]
     exact neg_mem (Ideal.sum_mem _ fun l _ ↦ Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨l, rfl⟩))
 
-/-- **Descent of small integral equations.** If `g ∈ W` is a root modulo `I T` of a monic
-polynomial over `T` with coefficients of Gauss norm at most `1`, then it is a root modulo `I` of a
-monic polynomial over `W` with coefficients of Gauss norm at most `1`. -/
+/-- *Descent of small integral equations.* If $`g \in W` is a root modulo $`I T` of a monic
+polynomial over $`T` with coefficients of Gauss norm at most $`1`, then it is a root modulo
+{lean}`I` of a monic polynomial over $`W` with coefficients of Gauss norm at most $`1`. -/
 private theorem exists_monic_eval_mem_of_toTate {σ : Type*} [Finite σ] {I : Ideal (W σ)}
     {g : W σ} {p : (T σ)[X]} (hp : p.Monic) (hpI : p.eval (toTate σ K g) ∈ I.map (toTate σ K))
     (hpc : ∀ i, ‖p.coeff i‖ ≤ 1) :
@@ -266,9 +273,9 @@ private theorem exists_monic_eval_mem_of_toTate {σ : Type*} [Finite σ] {I : Id
     monic_X_pow_add (degree_sum_fin_lt c), ?_, norm_coeff_X_pow_add_sum_le_one hc⟩
   simpa [eval_finsetSum, mul_comm (c _)] using hcI
 
-/-- **Small integral equations.** Let `π : W_n ↠ C` be a presentation. An element `f ∈ C` with
-`|f|sup ≤ 1` is a root of a monic polynomial over `W_n`, acting on `C` through `π`, whose
-coefficients have Gauss norm at most `1`. -/
+/-- *Small integral equations.* Let $`\pi : W_n \twoheadrightarrow C` be a presentation. An element
+$`f \in C` with $`|f|\sup \le 1` is a root of a monic polynomial over $`W_n`, acting on {lean}`C`
+through {lean}`π`, whose coefficients have Gauss norm at most $`1`. -/
 theorem exists_monic_eval₂_eq_zero_of_supSeminorm_le_one {n : ℕ} {π : W (Fin n) →ₐ[K] C}
     (hπ : Function.Surjective π) {f : C} (hf : supSeminorm K f ≤ 1) :
     ∃ Q : (W (Fin n))[X], Q.Monic ∧ Q.eval₂ (π : W (Fin n) →+* C) f = 0 ∧
@@ -282,9 +289,10 @@ theorem exists_monic_eval₂_eq_zero_of_supSeminorm_le_one {n : ℕ} {π : W (Fi
   rw [h]
   exact RingHom.mem_ker.mp hQI
 
-/-- **Adjoining a root of a small monic equation.** If `f ∈ C` is a root of a monic polynomial
-over `W`, acting through `ψ : W → C`, whose coefficients have Gauss norm at most `1`, then `ψ`
-extends to `K⟨X, Y⟩† → C` sending the new variable `Y` to `f`. -/
+/-- *Adjoining a root of a small monic equation.* If $`f \in C` is a root of a monic polynomial over
+$`W`, acting through $`\psi : W \to C`, whose coefficients have Gauss norm at most $`1`, then
+{lean}`ψ` extends to $`K\langle X, Y\rangle^\dagger \to C` sending the new variable $`Y` to
+{lean}`f`. -/
 private theorem exists_algHom_comp_optionC_eq {τ : Type*} (ψ : W τ →ₐ[K] C) {f : C}
     {Q : (W τ)[X]} (hQ : Q.Monic) (hQc : ∀ i, ‖Q.coeff i‖ ≤ 1)
     (hQf : Q.eval₂ (ψ : W τ →+* C) f = 0) :
@@ -308,8 +316,8 @@ private theorem exists_algHom_comp_optionC_eq {τ : Type*} (ψ : W τ →ₐ[K] 
         polynomialToOption_X]
     simp [this, g]
 
-/-- Elements of supremum seminorm at most `1` are, after adjoining finitely many variables to a
-presentation `π : W_n ↠ C`, images of variables. -/
+/-- Elements of supremum seminorm at most $`1` are, after adjoining finitely many variables to a
+presentation $`\pi : W_n \twoheadrightarrow C`, images of variables. -/
 private theorem exists_algHom_forall_mem {n : ℕ} {π : W (Fin n) →ₐ[K] C}
     (hπ : Function.Surjective π) (s : Finset C) (hs : ∀ c ∈ s, supSeminorm K c ≤ 1) :
     ∃ (τ : Type) (_ : Finite τ) (ι : W (Fin n) →ₐ[K] W τ) (φ : W τ →ₐ[K] C),
@@ -349,9 +357,10 @@ private theorem exists_algHom_apply_X [IsDaggerAlgebra K C] {σ : Type*} [Finite
   refine ⟨(φ.comp s).comp (renameAlgEquiv e).toAlgHom, fun i ↦ ?_⟩
   simp [s, analyticSubst_X, hj]
 
-/-- **Weak completeness of dagger algebras.** For a dagger algebra `C`, `K`-algebra homomorphisms
-`K⟨X⟩† → C` correspond to families `xᵢ` of elements of `C` with `|xᵢ|sup ≤ 1`: the homomorphism
-sends each variable `Xᵢ` to `xᵢ`, and the inverse evaluates a homomorphism at the variables. -/
+/-- *Weak completeness of dagger algebras.* For a dagger algebra {lean}`C`, {lean}`K`-algebra
+homomorphisms $`K\langle X\rangle^\dagger \to C` correspond to families $`x_i` of elements of
+{lean}`C` with $`|x_i|\sup \le 1`: the homomorphism sends each variable $`X_i` to $`x_i`, and the
+inverse evaluates a homomorphism at the variables. -/
 noncomputable def lift [IsDaggerAlgebra K C] {σ : Type*} [Finite σ] :
     {x : σ → C // ∀ i, supSeminorm K (x i) ≤ 1} ≃ (W σ →ₐ[K] C) where
   toFun x := (exists_algHom_apply_X x.val x.property).choose
@@ -360,7 +369,7 @@ noncomputable def lift [IsDaggerAlgebra K C] {σ : Type*} [Finite σ] :
   right_inv φ := algHom_ext fun i ↦
     (exists_algHom_apply_X (fun i ↦ φ (X σ K i)) (supSeminorm_apply_X_le_one φ)).choose_spec i
 
-/-- The lift sends the variable `Xᵢ` to `xᵢ`. -/
+/-- The lift sends the variable $`X_i` to $`x_i`. -/
 @[simp]
 theorem lift_X [IsDaggerAlgebra K C] {σ : Type*} [Finite σ]
     (x : {x : σ → C // ∀ i, supSeminorm K (x i) ≤ 1}) (i : σ) : lift x (X σ K i) = x.val i :=
@@ -373,8 +382,9 @@ theorem coe_lift_symm_apply [IsDaggerAlgebra K C] {σ : Type*} [Finite σ] (φ :
       fun i ↦ φ (X σ K i) := by
   simp only [lift, Equiv.coe_fn_symm_mk]
 
-/-- **Renaming the variables.** The homomorphism `K⟨X⟩† → K⟨Y⟩†` sending each variable `Xᵢ` to
-`Y_{f i}`, for an arbitrary map `f` of finite index types. -/
+/-- *Renaming the variables.* The homomorphism
+$`K\langle X\rangle^\dagger \to K\langle Y\rangle^\dagger` sending each variable $`X_i` to
+$`Y_{f i}`, for an arbitrary map {lean}`f` of finite index types. -/
 noncomputable def rename {σ τ : Type*} [Finite σ] [Finite τ] (f : σ → τ) : W σ →ₐ[K] W τ :=
   lift ⟨fun i ↦ X τ K (f i), fun i ↦ supSeminorm_apply_X_le_one (AlgHom.id K (W τ)) (f i)⟩
 
@@ -391,7 +401,7 @@ theorem rename_comp {σ τ υ : Type*} [Finite σ] [Finite τ] [Finite υ] (g : 
     (rename (K := K) g).comp (rename f) = rename (g ∘ f) :=
   algHom_ext fun i ↦ by simp
 
-/-- Renaming along an equivalence is `TauCeti.Dagger.washnitzerAlgebra.renameAlgEquiv`. -/
+/-- Renaming along an equivalence is {name}`TauCeti.Dagger.washnitzerAlgebra.renameAlgEquiv`. -/
 theorem rename_equiv {σ τ : Type*} [Finite σ] [Finite τ] (e : σ ≃ τ) :
     rename (K := K) e = (renameAlgEquiv e).toAlgHom :=
   algHom_ext fun i ↦ by simp

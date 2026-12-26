@@ -11,64 +11,73 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 import TauCeti.RingTheory.Valuation.AdicSeparated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal-adic completions of a Dedekind domain
 
-Let `R` be a Dedekind domain with fraction field `K`. This file identifies the ideal-adic
-completions `lim R ⧸ Iⁿ` of the ring `R` with products of the valuation rings `𝒪_v` of the
-completions `K_v`.
+Let $`R` be a Dedekind domain with fraction field $`K`. This file identifies the ideal-adic
+completions $`\lim R / I^n` of the ring $`R` with products of the valuation rings $`\mathcal{O}_v`
+of the completions $`K_v`.
 
-For a height-one prime `v`, the `v`-adic completion of `R` is `𝒪_v`
-(`IsDedekindDomain.HeightOneSpectrum.adicCompletionAsIdealAlgEquivIntegers`). Indeed
-`R ⧸ vⁿ → 𝒪_v ⧸ 𝔪ⁿ` is bijective for every `n`
-(`IsDedekindDomain.HeightOneSpectrum.quotientMap_maximalIdeal_pow_bijective`): both ideal
-filtrations are cut out by the valuation, and `R` is dense in `𝒪_v`. Since `𝒪_v` is `𝔪`-adically
-complete, the completions agree.
+For a height-one prime $`v`, the $`v`-adic completion of $`R` is $`\mathcal{O}_v`
+({forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionAsIdealAlgEquivIntegers`). Indeed
+$`R / v^n \to \mathcal{O}_v / \mathfrak{m}^n` is bijective for every $`n`
+({name}`IsDedekindDomain.HeightOneSpectrum.quotientMap_maximalIdeal_pow_bijective`): both ideal
+filtrations are cut out by the valuation, and $`R` is dense in $`\mathcal{O}_v`. Since
+$`\mathcal{O}_v` is $`\mathfrak{m}`-adically complete, the completions agree.
 
-For a nonzero ideal `I`, only finitely many height-one primes contain `I`. They are pairwise
-comaximal, and their intersection, the radical of `I`, has a power inside `I`. So the Chinese
-remainder theorem decomposes the `I`-adic completion as an `R`-algebra
-(`Ideal.adicCompletionAlgEquivPi`):
+For a nonzero ideal $`I`, only finitely many height-one primes contain $`I`. They are pairwise
+comaximal, and their intersection, the radical of $`I`, has a power inside $`I`. So the Chinese
+remainder theorem decomposes the $`I`-adic completion as an $`R`-algebra
+({forward}`Ideal.adicCompletionAlgEquivPi`):
 
-`lim R ⧸ Iⁿ ≃ ∏_{v ⊇ I} 𝒪_v`.
+$`\lim R / I^n \simeq \prod_{v \supseteq I} \mathcal{O}_v`.
 
-The exponents of the primes in `I` play no role, since only cofinality of powers matters; for
-instance the `2`-adic completion of `ℤ[i]` is the single complete discrete valuation ring at
-`1 + i`. For `I = (2)` in a Dedekind domain whose fraction field has characteristic different from
-two, this is the decomposition of the dyadic completion of `R` into the complete discrete
-valuation rings at its dyadic primes, with residue fields `R ⧸ v`
-(`IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletionIntegers`). For the unit
-ideal, as for `(2)` in `ℤ[1/2]` or in a field, the product is empty and both sides are zero rings.
-Inverting a nonzero element `r ∈ v` in `𝒪_v` gives the completed field `K_v`
-(`IsDedekindDomain.HeightOneSpectrum.isLocalization_away_adicCompletion`), so inverting `2` in a
-dyadic factor gives its fraction field.
+The exponents of the primes in $`I` play no role, since only cofinality of powers matters; for
+instance the $`2`-adic completion of $`\mathbb{Z}[i]` is the single complete discrete valuation ring
+at $`1 + i`. For $`I = (2)` in a Dedekind domain whose fraction field has characteristic different
+from two, this is the decomposition of the dyadic completion of $`R` into the complete discrete
+valuation rings at its dyadic primes, with residue fields $`R / v`
+({name}`IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletionIntegers`). For the unit
+ideal, as for $`(2)` in $`\mathbb{Z}[1/2]` or in a field, the product is empty and both sides are
+zero rings. Inverting a nonzero element $`r \in v` in $`\mathcal{O}_v` gives the completed field
+$`K_v` ({forward}`IsDedekindDomain.HeightOneSpectrum.isLocalization_away_adicCompletion`), so
+inverting $`2` in a dyadic factor gives its fraction field.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.adicCompletionAsIdealAlgEquivIntegers`: the `R`-algebra
-  isomorphism `AdicCompletion v.asIdeal R ≃ₐ[R] 𝒪_v`.
-* `Ideal.adicCompletionAlgEquivPi`: for `I ≠ ⊥`, the `R`-algebra isomorphism
-  `AdicCompletion I R ≃ₐ[R] ∏_{v ⊇ I} 𝒪_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionAsIdealAlgEquivIntegers`: the
+  $`R`-algebra isomorphism
+  $`\operatorname{AdicCompletion}(v, R) \simeq_{R\text{-alg}} \mathcal{O}_v` (completing $`R` at the
+  ideal of $`v`).
+* {forward}`Ideal.adicCompletionAlgEquivPi`: for $`I \ne \bot`, the $`R`-algebra isomorphism
+  $`\operatorname{AdicCompletion}(I, R) \simeq_{R\text{-alg}} \prod_{v \supseteq I} \mathcal{O}_v`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.mk_adicCompletionAsIdealAlgEquivIntegers`: modulo `𝔪ⁿ`,
-  the isomorphism `adicCompletionAsIdealAlgEquivIntegers` is the projection of the completion to
-  `R ⧸ vⁿ`.
-* `Ideal.adicCompletionAlgEquivPi_apply`: each coordinate of `adicCompletionAlgEquivPi` is the
-  canonical map `lim R ⧸ Iⁿ → lim R ⧸ vⁿ` followed by `adicCompletionAsIdealAlgEquivIntegers`.
-  With `AdicCompletion.ofPowLe_of` and `adicCompletionAsIdealAlgEquivIntegers_of`, `simp` reduces
-  each coordinate on `R` to the canonical map `R → 𝒪_v`.
-* `IsDedekindDomain.HeightOneSpectrum.isLocalization_away_adicCompletion`: `𝒪_v[1/r] = K_v` for
-  a nonzero `r ∈ v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.mk_adicCompletionAsIdealAlgEquivIntegers`: modulo
+  $`\mathfrak{m}^n`, the isomorphism
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionAsIdealAlgEquivIntegers)}`adicCompletionAsIdealAlgEquivIntegers`
+  is the projection of the completion to $`R / v^n`.
+* {forward}`Ideal.adicCompletionAlgEquivPi_apply`: each coordinate of
+  {forward (full := Ideal.adicCompletionAlgEquivPi)}`adicCompletionAlgEquivPi` is the canonical map
+  $`\lim R / I^n \to \lim R / v^n` followed by
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionAsIdealAlgEquivIntegers)}`adicCompletionAsIdealAlgEquivIntegers`.
+  With {name}`AdicCompletion.ofPowLe_of` and
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionAsIdealAlgEquivIntegers_of)}`adicCompletionAsIdealAlgEquivIntegers_of`,
+  {tactic}`simp` reduces each coordinate on $`R` to the canonical map $`R \to \mathcal{O}_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isLocalization_away_adicCompletion`:
+  $`\mathcal{O}_v[1/r] = K_v` for a nonzero $`r \in v`.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §2, no. 13, Proposition 18.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §4.
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §2, no. 13, Proposition 18.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §4.
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus and
-  W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of rings*,
+  W. Steimle, _Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of rings_,
   arXiv:2009.07225v4, proofs of Proposition 2.3.9 and Corollary 2.3.10, where the dyadic
   completion of a Dedekind domain is decomposed in this way.
 -/
@@ -82,8 +91,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K]
   [IsFractionRing R K] (v : HeightOneSpectrum R)
 
-/-- The `v`-adic completion `lim R ⧸ vⁿ` of a Dedekind domain is the ring of integers `𝒪_v` of
-the completion of its fraction field at `v`. -/
+/-- The {lean}`v`-adic completion $`\lim R / v^n` of a Dedekind domain is the ring of integers
+$`\mathcal{O}_v` of the completion of its fraction field at {lean}`v`. -/
 noncomputable def adicCompletionAsIdealAlgEquivIntegers :
     AdicCompletion v.asIdeal R ≃ₐ[R] v.adicCompletionIntegers K :=
   -- The `show` keeps the hypothesis in the `comap` form that `evalₐ_mapₐ` rewrites against.
@@ -94,9 +103,10 @@ noncomputable def adicCompletionAsIdealAlgEquivIntegers :
     (mapₐ_bijective _ _ fun n ↦ v.quotientMap_maximalIdeal_pow_bijective (K := K) n)).trans
     ((ofAlgEquiv (maximalIdeal (v.adicCompletionIntegers K))).symm.restrictScalars R)
 
-/-- Modulo the `n`-th power of the maximal ideal of `𝒪_v`, `adicCompletionAsIdealAlgEquivIntegers`
-is the projection of the completion to `R ⧸ v ^ n`. This characterizes
-`adicCompletionAsIdealAlgEquivIntegers`, as `𝒪_v` is `𝔪`-adically separated. -/
+/-- Modulo the {lean}`n`-th power of the maximal ideal of $`\mathcal{O}_v`,
+{name}`adicCompletionAsIdealAlgEquivIntegers` is the projection of the completion to $`R / v^n`.
+This characterizes {name}`adicCompletionAsIdealAlgEquivIntegers`, as $`\mathcal{O}_v` is
+$`\mathfrak{m}`-adically separated. -/
 @[simp]
 theorem mk_adicCompletionAsIdealAlgEquivIntegers (n : ℕ) (x : AdicCompletion v.asIdeal R) :
     Ideal.Quotient.mk (maximalIdeal (v.adicCompletionIntegers K) ^ n)
@@ -109,16 +119,18 @@ theorem mk_adicCompletionAsIdealAlgEquivIntegers (n : ℕ) (x : AdicCompletion v
   -- `(Algebra.ofId R _).toRingHom` is `algebraMap R _` by definition.
   rfl
 
-/-- `adicCompletionAsIdealAlgEquivIntegers` extends the canonical map `R → 𝒪_v`. -/
+/-- {name}`adicCompletionAsIdealAlgEquivIntegers` extends the canonical map $`R \to \mathcal{O}_v`.
+-/
 @[simp]
 theorem adicCompletionAsIdealAlgEquivIntegers_of (r : R) :
     v.adicCompletionAsIdealAlgEquivIntegers K (of v.asIdeal R r) =
       algebraMap R (v.adicCompletionIntegers K) r :=
   (v.adicCompletionAsIdealAlgEquivIntegers K).commutes r
 
-/-- Inverting a nonzero element `r ∈ v` of `R` in `𝒪_v` gives the completion `K_v`. For instance
-`𝒪_v[1/2] = K_v` at a prime `v` containing `2`. The hypothesis `r ∈ v` is needed: an element
-outside `v` is already a unit of `𝒪_v`. -/
+/-- Inverting a nonzero element $`r \in v` of {lean}`R` in $`\mathcal{O}_v` gives the completion
+$`K_v`. For instance $`\mathcal{O}_v[1/2] = K_v` at a prime {lean}`v` containing $`2`. The
+hypothesis $`r \in v` is needed: an element outside {lean}`v` is already a unit of $`\mathcal{O}_v`.
+-/
 theorem isLocalization_away_adicCompletion {r : R} (hr0 : r ≠ 0) (hr : r ∈ v.asIdeal) :
     IsLocalization.Away (algebraMap R (v.adicCompletionIntegers K) r) (v.adicCompletion K) := by
   have : IsHausdorff (Ideal.span {algebraMap R (v.adicCompletionIntegers K) r})
@@ -137,13 +149,13 @@ namespace Ideal
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K]
   [IsFractionRing R K] {I : Ideal R}
 
-/-- **Decomposition of an ideal-adic completion of a Dedekind domain.** For a nonzero ideal `I`
-of a Dedekind domain `R` with fraction field `K`, the `I`-adic completion `lim R ⧸ Iⁿ` is the
-product of the rings of integers `𝒪_v` of the completions of `K` at the finitely many height-one
-primes `v ⊇ I`.
+/-- *Decomposition of an ideal-adic completion of a Dedekind domain.* For a nonzero ideal {lean}`I`
+of a Dedekind domain {lean}`R` with fraction field {lean}`K`, the {lean}`I`-adic completion
+$`\lim R / I^n` is the product of the rings of integers $`\mathcal{O}_v` of the completions of
+{lean}`K` at the finitely many height-one primes $`v \supseteq I`.
 
-For `I = (2)` and `K` of characteristic different from two, this is the decomposition of the
-dyadic completion of `R` over its dyadic primes. -/
+For $`I = (2)` and {lean}`K` of characteristic different from two, this is the decomposition of the
+dyadic completion of {lean}`R` over its dyadic primes. -/
 noncomputable def adicCompletionAlgEquivPi (hI : I ≠ ⊥) :
     AdicCompletion I R ≃ₐ[R]
       ∀ v : {v : HeightOneSpectrum R // I ≤ v.asIdeal}, v.val.adicCompletionIntegers K :=
@@ -156,8 +168,8 @@ noncomputable def adicCompletionAlgEquivPi (hI : I ≠ ⊥) :
         v.val.isCoprime_of_ne w.val (Subtype.coe_injective.ne h))).trans <|
       AlgEquiv.piCongrRight fun v ↦ v.val.adicCompletionAsIdealAlgEquivIntegers K
 
-/-- The coordinate of `adicCompletionAlgEquivPi` at `v ⊇ I` is the canonical map
-`lim R ⧸ Iⁿ → lim R ⧸ vⁿ` followed by `adicCompletionAsIdealAlgEquivIntegers`. -/
+/-- The coordinate of {name}`adicCompletionAlgEquivPi` at $`v \supseteq I` is the canonical map
+$`\lim R / I^n \to \lim R / v^n` followed by {name}`adicCompletionAsIdealAlgEquivIntegers`. -/
 @[simp]
 theorem adicCompletionAlgEquivPi_apply (hI : I ≠ ⊥) (x : AdicCompletion I R)
     (v : {v : HeightOneSpectrum R // I ≤ v.asIdeal}) :

@@ -7,60 +7,66 @@ module
 
 public import TauCeti.RingTheory.CyclicCohomology.Reduced
 public import TauCeti.Algebra.Algebra.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cyclic cohomology of a nonunital algebra
 
-For a nonunital algebra `A`, its cyclic cohomology is not the cohomology of the cyclic cochains
-on `A` itself. It is the relative theory of the forced unitization `Unitization R A` with respect
-to its scalar subalgebra, that is, the reduced cyclic cohomology of `Unitization R A`
-(`TauCeti.reducedCyclicCohomology`). In degree `n`, the relative cyclic cochains are the kernel
-of restriction along the scalar inclusion
+For a nonunital algebra $`A`, its cyclic cohomology is not the cohomology of the cyclic cochains on
+$`A` itself. It is the relative theory of the forced unitization {forward_lean}`Unitization R A`
+with respect to its scalar subalgebra, that is, the reduced cyclic cohomology of
+{forward_lean}`Unitization R A` ({name}`TauCeti.reducedCyclicCohomology`). In degree $`n`, the
+relative cyclic cochains are the kernel of restriction along the scalar inclusion
 
-`R → Unitization R A`,
+{forward_lean}`R → Unitization R A`,
 
 which is the module of reduced cyclic cochains of the forced unitization, and the relative cyclic
 cochain complex is its reduced cyclic cochain complex. Consequently the reduced API (Hochschild
 coboundary, functoriality, inclusion into the full cyclic complex, identification as the kernel of
 scalar restriction) applies verbatim to the relative theory.
 
-What is specific to the forced unitization is the augmentation `Unitization R A → R`, which
-splits scalar restriction; this records explicitly the contravariant splitting used by the
+What is specific to the forced unitization is the augmentation {forward_lean}`Unitization R A → R`,
+which splits scalar restriction; this records explicitly the contravariant splitting used by the
 relative theory. The cocycles, coboundaries, classes and the map to the cyclic cohomology of the
-forced unitization are the reduced ones (`TauCeti.reducedCyclicCocycles`,
-`TauCeti.reducedCyclicCohomology.mk`, `TauCeti.reducedCyclicCohomology.toCyclic`) at
-`Unitization R A`, and pullback along a homomorphism of nonunital algebras is reduced pullback
-along the induced map of forced unitizations.
+forced unitization are the reduced ones ({name}`TauCeti.reducedCyclicCocycles`,
+{name}`TauCeti.reducedCyclicCohomology.mk`, {name}`TauCeti.reducedCyclicCohomology.toCyclic`) at
+{forward_lean}`Unitization R A`, and pullback along a homomorphism of nonunital algebras is reduced
+pullback along the induced map of forced unitizations.
 
 ## Main definitions
 
-* `TauCeti.relativeCyclicCochains`: the reduced cyclic cochains of the forced unitization.
-* `TauCeti.unitizationAugmentationPullback`: pullback along the augmentation, a splitting of
-  scalar restriction on the forced unitization.
-* `TauCeti.relativeCyclicCochainComplex`: the relative cyclic cochain complex.
-* `TauCeti.relativeCyclicCohomology`: the relative cyclic cohomology of a nonunital algebra.
-* `TauCeti.relativeCyclicCohomology.map`: pullback along a homomorphism of nonunital algebras.
-* `TauCeti.unitizationAugmentationPullbackComplexMap`: pullback of cyclic cochain complexes along
-  the augmentation.
+* {forward}`TauCeti.relativeCyclicCochains`: the reduced cyclic cochains of the forced unitization.
+* {forward}`TauCeti.unitizationAugmentationPullback`: pullback along the augmentation, a splitting
+  of scalar restriction on the forced unitization.
+* {forward}`TauCeti.relativeCyclicCochainComplex`: the relative cyclic cochain complex.
+* {forward}`TauCeti.relativeCyclicCohomology`: the relative cyclic cohomology of a nonunital
+  algebra.
+* {forward}`TauCeti.relativeCyclicCohomology.map`: pullback along a homomorphism of nonunital
+  algebras.
+* {forward}`TauCeti.unitizationAugmentationPullbackComplexMap`: pullback of cyclic cochain complexes
+  along the augmentation.
 
 ## Main results
 
-* `TauCeti.scalarCyclicRestriction_comp_unitizationAugmentationPullback`: pullback along the
-  augmentation is a right inverse of scalar restriction on the forced unitization.
-* `TauCeti.scalarCyclicRestriction_unitization_surjective`: scalar restriction on the forced
-  unitization is surjective.
-* `TauCeti.unitizationAugmentationPullbackComplexMap_comp_scalarCyclicRestrictionComplexMap`: the
-  same splitting as a morphism of cochain complexes.
-* `TauCeti.relativeCyclicCohomology.map_mk`, `TauCeti.relativeCyclicCohomology.map_id` and
-  `TauCeti.relativeCyclicCohomology.map_comp`: the effect of pullback on classes, and its
+* {forward}`TauCeti.scalarCyclicRestriction_comp_unitizationAugmentationPullback`: pullback along
+  the augmentation is a right inverse of scalar restriction on the forced unitization.
+* {forward}`TauCeti.scalarCyclicRestriction_unitization_surjective`: scalar restriction on the
+  forced unitization is surjective.
+* {forward}`TauCeti.unitizationAugmentationPullbackComplexMap_comp_scalarCyclicRestrictionComplexMap`:
+  the same splitting as a morphism of cochain complexes.
+* {forward}`TauCeti.relativeCyclicCohomology.map_mk`,
+  {forward}`TauCeti.relativeCyclicCohomology.map_id` and
+  {forward}`TauCeti.relativeCyclicCohomology.map_comp`: the effect of pullback on classes, and its
   functoriality.
-* `TauCeti.relativeCyclicCohomology.toCyclic_map_unitization`: naturality of the map to the cyclic
-  cohomology of the forced unitization.
+* {forward}`TauCeti.relativeCyclicCohomology.toCyclic_map_unitization`: naturality of the map to the
+  cyclic cohomology of the forced unitization.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §1.4.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §1.4.
 -/
 
 public section
@@ -116,8 +122,8 @@ theorem scalarCyclicRestriction_unitization_surjective (n : ℕ) :
   Function.RightInverse.surjective (LinearMap.congr_fun
     (scalarCyclicRestriction_comp_unitizationAugmentationPullback R A M n))
 
-/-- The relative cyclic `n`-cochains of a nonunital algebra: the reduced cyclic cochains of its
-forced unitization, that is, cyclic cochains on the forced unitization which vanish when all
+/-- The relative cyclic {lean}`n`-cochains of a nonunital algebra: the reduced cyclic cochains of
+its forced unitization, that is, cyclic cochains on the forced unitization which vanish when all
 arguments are scalar. -/
 abbrev relativeCyclicCochains (n : ℕ) :
     Submodule R (cyclicCochains R (Unitization R A) M n) :=
@@ -131,7 +137,7 @@ variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [NonUnitalSemiring A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
 
 /-- The relative cyclic cochain complex of a nonunital algebra: the reduced cyclic cochain complex
-of its forced unitization, whose degree-`n` term is the kernel of scalar restriction on cyclic
+of its forced unitization, whose degree-$`n` term is the kernel of scalar restriction on cyclic
 cochains of the forced unitization. -/
 abbrev relativeCyclicCochainComplex : CochainComplex (ModuleCat R) ℕ :=
   reducedCyclicCochainComplex R (Unitization R A) M
@@ -218,7 +224,7 @@ def unitizationAugmentationPullbackComplexMap :
     cyclicCochainComplex R R M ⟶ cyclicCochainComplex R (Unitization R A) M :=
   cyclicCochainComplexMap M (Unitization.fstHom R A).toNonUnitalAlgHom
 
-/-- Under the identifications `cyclicCochainComplexXIso`, the components of pullback along the
+/-- Under the identifications {name}`cyclicCochainComplexXIso`, the components of pullback along the
 augmentation are pullback of cyclic cochains along the augmentation. -/
 @[reassoc, elementwise]
 theorem unitizationAugmentationPullbackComplexMap_f (n : ℕ) :

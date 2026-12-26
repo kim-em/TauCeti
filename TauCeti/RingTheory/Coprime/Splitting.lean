@@ -7,28 +7,35 @@ module
 
 public import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coprime splittings of non-primary elements in principal ideal domains
 
-In a principal ideal domain `R`, every nonzero non-unit `a : R` is either associated to a positive
-power of an irreducible element, or factors as a product `a = b * c` of two coprime non-units
-(`PrincipalIdealRing.exists_associated_pow_or_exists_isCoprime_mul`). Conversely, an element
-associated to a positive prime power admits no nontrivial coprime factorization, giving the
-equivalence `PrincipalIdealRing.not_exists_isCoprime_mul_iff_exists_associated_pow`. In particular,
-a nonzero non-unit that is neither irreducible nor associated to a proper power of an irreducible
-splits into two coprime non-units
-(`PrincipalIdealRing.exists_isCoprime_mul_of_not_irreducible_of_not_associated_pow`).
+In a principal ideal domain $`R`, every nonzero non-unit $`a : R` is either associated to a positive
+power of an irreducible element, or factors as a product $`a = b \cdot c` of two coprime non-units
+({forward}`PrincipalIdealRing.exists_associated_pow_or_exists_isCoprime_mul`). Conversely, an
+element associated to a positive prime power admits no nontrivial coprime factorization, giving the
+equivalence {forward}`PrincipalIdealRing.not_exists_isCoprime_mul_iff_exists_associated_pow`. In
+particular, a nonzero non-unit that is neither irreducible nor associated to a proper power of an
+irreducible splits into two coprime non-units
+({forward}`PrincipalIdealRing.exists_isCoprime_mul_of_not_irreducible_of_not_associated_pow`).
 
 This is the algebraic reduction used to split reducible non-power characteristic polynomials over
 a field (and more generally non-primary elements of any PID) into coprime factors.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `grh/src/Lib/Adelic/TraceFormula/ReduciblePolynomials.lean`:
-`New.exists_isCoprime_mul_of_not_irreducible`, generalized from `F[X]` to arbitrary principal
-ideal domains and extended to the full prime-power characterization.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[grh/src/Lib/Adelic/TraceFormula/ReduciblePolynomials.lean][ReduciblePolynomials]: the source's
+lemma that a non-irreducible element is a product of coprime factors, generalized from $`F[X]` to
+arbitrary principal ideal domains and extended to the full prime-power characterization.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ReduciblePolynomials]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/ReduciblePolynomials.lean
 -/
 
 public section

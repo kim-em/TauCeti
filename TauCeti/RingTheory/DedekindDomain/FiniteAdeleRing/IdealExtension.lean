@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ClassGroup
 public import TauCeti.RingTheory.FractionalIdeal.Extended
 public import TauCeti.RingTheory.ClassGroup.Extension
 
+set_option doc.verso true
+
 /-!
 # Extension of finite ideles and fractional ideals
 
@@ -19,7 +21,7 @@ comparison connects the idelic and ideal-theoretic descriptions of extension of 
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -47,7 +49,7 @@ theorem adicOrd_unitsMap_finiteAdeleExtension (x : (FiniteAdeleRing R K)ˣ)
 
 variable [Module.IsTorsionFree R B]
 
-/-- **The fractional ideal of an extended finite idele is the extended fractional ideal.** -/
+/-- *The fractional ideal of an extended finite idele is the extended fractional ideal.* -/
 @[simp]
 theorem toFractionalIdeal_unitsMap_finiteAdeleExtension (x : (FiniteAdeleRing R K)ˣ) :
     toFractionalIdeal (Units.map (finiteAdeleExtension R K B L :
@@ -68,7 +70,7 @@ theorem toFractionalIdeal_unitsMap_finiteAdeleExtension (x : (FiniteAdeleRing R 
   exact FractionalIdeal.units_ext_count h
 
 /-- Extension of finite ideles induces the usual extension map on ideal classes.
-The simplifier uses `toClassGroup_apply`; this is the folded class-group comparison. -/
+The simplifier uses {name}`toClassGroup_apply`; this is the folded class-group comparison. -/
 theorem toClassGroup_unitsMap_finiteAdeleExtension (x : (FiniteAdeleRing R K)ˣ) :
     toClassGroup B L (Units.map (finiteAdeleExtension R K B L :
       FiniteAdeleRing R K →* FiniteAdeleRing B L) x) =

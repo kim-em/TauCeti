@@ -10,42 +10,47 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented modules over a dagger algebra descend to a fringe stage
 
-Let `A` be a `K`-algebra with a fringe presentation, so that `A` is the colimit of the stages
-`A_ρ = T_n(ρ) ⧸ (f₁, …, f_r)` as `ρ → 1⁺`. Each stage map `A_ρ → A` makes `A` an
-`A_ρ`-algebra. This file shows that every finitely presented `A`-module `M` is defined over
-every stage close enough to `1`: for all such `ρ` there is a finitely presented `A_ρ`-module
-`M_ρ = A_ρⁿ ⧸ N`, with `N` finitely generated, such that
+Let $`A` be a $`K`-algebra with a fringe presentation, so that $`A` is the colimit of the stages
+$`A_{\rho} = T_n(\rho) / (f_1, \ldots, f_r)` as $`\rho \to 1^+`. Each stage map $`A_{\rho} \to A`
+makes $`A` an $`A_{\rho}`-algebra. This file shows that every finitely presented $`A`-module $`M` is
+defined over every stage close enough to $`1`: for all such $`\rho` there is a finitely presented
+$`A_{\rho}`-module $`M_{\rho} = A_{\rho}^n / N`, with $`N` finitely generated, such that
 
-```text
+```
 A ⊗[A_ρ] M_ρ ≃ₗ[A] M.
 ```
 
-The algebra `A ≅ W_n ⧸ (f₁, …, f_r)` is a dagger algebra, and over a complete field dagger
-algebras are noetherian (`TauCeti.Dagger.IsDaggerAlgebra.isNoetherianRing`), so there the result
-applies to every finite `A`-module (`Module.finitePresentation_of_finite`). It lets finite modules
-over a dagger algebra, such as the modules of sections of coherent sheaves on affinoid dagger
-spaces, be studied through finite modules over the stages `A_ρ`, which are affinoid algebras when
-`ρ` lies in the divisible hull of the value group.
+The algebra $`A \cong W_n / (f_1, \ldots, f_r)` is a dagger algebra, and over a complete field
+dagger algebras are noetherian ({name}`TauCeti.Dagger.IsDaggerAlgebra.isNoetherianRing`), so there
+the result applies to every finite $`A`-module ({name}`Module.finitePresentation_of_finite`). It
+lets finite modules over a dagger algebra, such as the modules of sections of coherent sheaves on
+affinoid dagger spaces, be studied through finite modules over the stages $`A_{\rho}`, which are
+affinoid algebras when $`\rho` lies in the divisible hull of the value group.
 
-The proof spreads out a presentation. Write `M` as the cokernel of a matrix `C` with entries in
-`A`. Its finitely many entries lie in the fringe algebra of every radius close enough to `1`, so
-`C` is the image of a matrix `C_ρ` over `A_ρ`. Base change along `A_ρ → A` is right exact and
-identifies `A ⊗[A_ρ] A_ρᵐ` with `Aᵐ`, so it carries the cokernel of `C_ρ` to the cokernel of
-`C`.
+The proof spreads out a presentation. Write $`M` as the cokernel of a matrix $`C` with entries in
+$`A`. Its finitely many entries lie in the fringe algebra of every radius close enough to $`1`, so
+$`C` is the image of a matrix $`C_{\rho}` over $`A_{\rho}`. Base change along $`A_{\rho} \to A` is
+right exact and identifies $`A \otimes_{A_{\rho}} A_{\rho}^m` with $`A^m`, so it carries the
+cokernel of $`C_{\rho}` to the cokernel of $`C`.
 
 ## Main results
 
-* `TauCeti.Dagger.FringePresentation.eventually_exists_linearEquiv_tensorProduct`: a finitely
-  presented `A`-module is the base change of a finitely presented module over every stage of
-  radius close enough to `1`, and `exists_linearEquiv_tensorProduct` gives one such stage.
+* {forward}`TauCeti.Dagger.FringePresentation.eventually_exists_linearEquiv_tensorProduct`: a
+  finitely presented $`A`-module is the base change of a finitely presented module over every stage
+  of radius close enough to $`1`, and
+  {forward (full := TauCeti.Dagger.FringePresentation.exists_linearEquiv_tensorProduct)}`exists_linearEquiv_tensorProduct`
+  gives one such stage.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §2, Lemma 2.15 (1).
 -/
 
@@ -58,9 +63,10 @@ open Filter TensorProduct
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {A : Type*} [CommRing A] [Algebra K A]
   (P : FringePresentation K A)
 
-/-- **Finitely presented modules descend to a fringe stage.** A finitely presented `A`-module `M`
-is, for every radius `ρ` close enough to `1`, the base change `A ⊗[A_ρ] (A_ρⁿ ⧸ N)` of a
-finitely presented module over the stage `A_ρ`. -/
+/-- *Finitely presented modules descend to a fringe stage.* A finitely presented {lean}`A`-module
+{lean}`M` is, for every radius $`\rho` close enough to $`1`, the base change
+$`A \otimes_{A_{\rho}} (A_{\rho}^n / N)` of a finitely presented module over the stage $`A_{\rho}`.
+-/
 theorem eventually_exists_linearEquiv_tensorProduct (M : Type*) [AddCommGroup M] [Module A M]
     [Module.FinitePresentation A M] :
     ∀ᶠ ρ in atBot, ∃ (n : ℕ) (N : Submodule (P.stage ρ) (Fin n → P.stage ρ)),
@@ -89,8 +95,9 @@ theorem eventually_exists_linearEquiv_tensorProduct (M : Type*) [AddCommGroup M]
     (LinearMap.lTensor_surjective A (Submodule.mkQ_surjective _))).symm.trans
     (Submodule.Quotient.equiv _ _ e hrange.symm)).trans (hfg.linearEquivOfSurjective hf)
 
-/-- A finitely presented `A`-module is the base change `A ⊗[A_ρ] (A_ρⁿ ⧸ N)` of a finitely
-presented module over some stage `A_ρ`. -/
+/-- A finitely presented {lean}`A`-module is the base change
+$`A \otimes_{A_{\rho}} (A_{\rho}^n / N)` of a finitely presented module over some stage $`A_{\rho}`.
+-/
 theorem exists_linearEquiv_tensorProduct (M : Type*) [AddCommGroup M] [Module A M]
     [Module.FinitePresentation A M] :
     ∃ (ρ : Set.Ioc (1 : ℝ) P.radius) (n : ℕ) (N : Submodule (P.stage ρ) (Fin n → P.stage ρ)),

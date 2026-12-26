@@ -8,52 +8,66 @@ module
 public import TauCeti.LinearAlgebra.FiniteDimensional.ScalarTower
 public import TauCeti.RingTheory.Semisimple.Multiplicity
 public import TauCeti.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semisimplification of a module of finite length
 
-Let `M` be a module of finite length over a ring `R`. For a composition series
-`0 = M₀ < M₁ < ⋯ < Mₙ = M`, the product `∏ᵢ Mᵢ₊₁/Mᵢ` of its factors is semisimple, and by the
-Jordan-Hölder theorem it contains every simple module as often as `M` does. Semisimple modules of
-finite length are determined by these multiplicities
-(`IsSemisimpleModule.nonempty_linearEquiv_of_jordanHolderMultiplicity_eq`), so the product does not
-depend on the series up to isomorphism. This is the **semisimplification** `M^ss` of `M`.
+Let $`M` be a module of finite length over a ring $`R`. For a composition series
+$`0 = M_0 < M_1 < \cdots < M_n = M`, the product $`\prod_i M_{i+1}/M_i` of its factors is
+semisimple, and by the Jordan-Hölder theorem it contains every simple module as often as $`M` does.
+Semisimple modules of finite length are determined by these multiplicities
+({name}`IsSemisimpleModule.nonempty_linearEquiv_of_jordanHolderMultiplicity_eq`), so the product
+does not depend on the series up to isomorphism. This is the *semisimplification* $`M^{\mathrm{ss}}`
+of $`M`.
 
-Applied to `R = k[Γ]` it is the semisimplification `V^ss` of a finite-dimensional representation
-`V` of a monoid `Γ` over a field `k`: the direct sum of the Jordan-Hölder factors of `V`.
+Applied to $`R = k[\Gamma]` it is the semisimplification $`V^{\mathrm{ss}}` of a finite-dimensional
+representation $`V` of a monoid $`\Gamma` over a field $`k`: the direct sum of the Jordan-Hölder
+factors of $`V`.
 
 The semisimplification is computed by every composition series
-(`nonempty_linearEquiv_seriesSemisimplification`), `M^ss ≅ M` exactly when `M` is semisimple
-(`nonempty_linearEquiv_semisimplification_iff`), so `(M^ss)^ss ≅ M^ss`, and for a short exact
-sequence `0 → A → M → B → 0`, `M^ss ≅ A^ss × B^ss`
-(`nonempty_linearEquiv_semisimplification_prod_of_exact`). A one-step
-construction such as `soc(M) × M/soc(M)` is not semisimple in general (for a unipotent Jordan
-block of size three), which is why the full composition series is used.
+({forward (full := TauCeti.nonempty_linearEquiv_seriesSemisimplification)}`nonempty_linearEquiv_seriesSemisimplification`),
+$`M^{\mathrm{ss}} \cong M` exactly when $`M` is semisimple
+({forward (full := TauCeti.nonempty_linearEquiv_semisimplification_iff)}`nonempty_linearEquiv_semisimplification_iff`),
+so $`(M^{\mathrm{ss}})^{\mathrm{ss}} \cong M^{\mathrm{ss}}`, and for a short exact sequence
+$`0 \to A \to M \to B \to 0`, $`M^{\mathrm{ss}} \cong A^{\mathrm{ss}} \times B^{\mathrm{ss}}`
+({forward (full := TauCeti.nonempty_linearEquiv_semisimplification_prod_of_exact)}`nonempty_linearEquiv_semisimplification_prod_of_exact`).
+A one-step construction such as $`\operatorname{soc}(M) \times M/\operatorname{soc}(M)` is not
+semisimple in general (for a unipotent Jordan block of size three), which is why the full
+composition series is used.
 
 ## Main definitions
 
-* `TauCeti.seriesSemisimplification s`: the product of the factors `s i.succ / s i.castSucc` of a
-  composition series `s`.
-* `TauCeti.semisimplification R M`: the semisimplification of a module of finite length, the
-  product of the factors of a chosen composition series from `⊥` to `⊤`. It is a `k`-module for
-  every `k`-module structure on `M` compatible with the `R`-action, such as that of a `k`-algebra
-  `R` (`TauCeti.semisimplification.instModule`), and for a field `k` it is finite-dimensional when
-  `M` is (`TauCeti.semisimplification.instFiniteDimensional`).
+* {forward}`TauCeti.seriesSemisimplification` of $`s`: the product of the factors $`s_{i+1}/s_i` of
+  a composition series $`s`.
+* {forward}`TauCeti.semisimplification` of $`R` and $`M`: the semisimplification of a module of
+  finite length, the product of the factors of a chosen composition series from $`\bot` to $`\top`.
+  It is a $`k`-module for every $`k`-module structure on $`M` compatible with the $`R`-action, such
+  as that of a $`k`-algebra $`R` ({forward}`TauCeti.semisimplification.instModule`), and for a field
+  $`k` it is finite-dimensional when $`M` is
+  ({forward}`TauCeti.semisimplification.instFiniteDimensional`).
 
 ## Main results
 
-* `TauCeti.jordanHolderMultiplicity_seriesSemisimplification`: the product of the factors of a
-  composition series of `M` has the multiplicities of `M`.
-* `TauCeti.nonempty_linearEquiv_seriesSemisimplification`: any composition series computes
-  `M^ss`.
-* `TauCeti.nonempty_linearEquiv_semisimplification_iff`: `M^ss ≅ M` iff `M` is semisimple.
-* `TauCeti.nonempty_linearEquiv_semisimplification_semisimplification`: `(M^ss)^ss ≅ M^ss`.
-* `TauCeti.nonempty_linearEquiv_semisimplification_prod_of_exact`: `M^ss ≅ A^ss × B^ss` for a
-  short exact sequence `0 → A → M → B → 0`, and
-  `TauCeti.nonempty_linearEquiv_semisimplification_prod_quotient`: `M^ss ≅ N^ss × (M/N)^ss`.
-* `TauCeti.nonempty_linearEquiv_semisimplification_iff_jordanHolderMultiplicity_eq`:
-  `M^ss ≅ N^ss` iff `M` and `N` have the same Jordan-Hölder multiplicities; in particular
-  `TauCeti.nonempty_linearEquiv_semisimplification_of_linearEquiv`: isomorphic modules have
+* {forward}`TauCeti.jordanHolderMultiplicity_seriesSemisimplification`: the product of the factors
+  of a composition series of $`M` has the multiplicities of $`M`.
+* {forward}`TauCeti.nonempty_linearEquiv_seriesSemisimplification`: any composition series computes
+  $`M^{\mathrm{ss}}`.
+* {forward}`TauCeti.nonempty_linearEquiv_semisimplification_iff`: $`M^{\mathrm{ss}} \cong M` iff
+  $`M` is semisimple.
+* {forward}`TauCeti.nonempty_linearEquiv_semisimplification_semisimplification`:
+  $`(M^{\mathrm{ss}})^{\mathrm{ss}} \cong M^{\mathrm{ss}}`.
+* {forward}`TauCeti.nonempty_linearEquiv_semisimplification_prod_of_exact`:
+  $`M^{\mathrm{ss}} \cong A^{\mathrm{ss}} \times B^{\mathrm{ss}}` for a short exact sequence
+  $`0 \to A \to M \to B \to 0`, and
+  {forward}`TauCeti.nonempty_linearEquiv_semisimplification_prod_quotient`:
+  $`M^{\mathrm{ss}} \cong N^{\mathrm{ss}} \times (M/N)^{\mathrm{ss}}`.
+* {forward}`TauCeti.nonempty_linearEquiv_semisimplification_iff_jordanHolderMultiplicity_eq`:
+  $`M^{\mathrm{ss}} \cong N^{\mathrm{ss}}` iff $`M` and $`N` have the same Jordan-Hölder
+  multiplicities; in particular
+  {forward}`TauCeti.nonempty_linearEquiv_semisimplification_of_linearEquiv`: isomorphic modules have
   isomorphic semisimplifications.
 -/
 
@@ -67,16 +81,16 @@ variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
 
 /-! ### The factors of a composition series -/
 
-/-- The product of the factors `s i.succ / s i.castSucc` of a composition series. It is
-semisimple, each factor being simple by `TauCeti.isSimpleModule_subquotient`. -/
+/-- The product of the factors $`s_{i+1}/s_i` of a composition series. It is
+semisimple, each factor being simple by {name}`TauCeti.isSimpleModule_subquotient`. -/
 abbrev seriesSemisimplification (s : CompositionSeries (Submodule R M)) : Type v :=
   (i : Fin s.length) → ↥(s i.succ) ⧸ Submodule.comap (s i.succ).subtype (s i.castSucc)
 
 variable [IsNoetherian R M] [IsArtinian R M]
 
-/-- **The factors of a composition series carry the multiplicities of the module**: the product
-of the factors of a composition series of `M` from `⊥` to `⊤` contains every module as often
-as `M` does. -/
+/-- *The factors of a composition series carry the multiplicities of the module*: the product of the
+factors of a composition series of {lean}`M` from $`\bot` to $`\top` contains every module as often
+as {lean}`M` does. -/
 theorem jordanHolderMultiplicity_seriesSemisimplification
     (s : CompositionSeries (Submodule R M)) (hbot : s.head = ⊥) (htop : s.last = ⊤)
     (S : Type w) [AddCommGroup S] [Module R S] :
@@ -88,17 +102,18 @@ theorem jordanHolderMultiplicity_seriesSemisimplification
     (Nonempty.congr LinearEquiv.symm LinearEquiv.symm).trans isCompositionFactorAt_iff.symm
 
 variable (R M) in
-/-- **The semisimplification `M^ss`** of a module of finite length: the product of the factors of a
-composition series from `⊥` to `⊤`. By `TauCeti.nonempty_linearEquiv_seriesSemisimplification`
-every such series gives an isomorphic module, so the choice below is immaterial. It is a `def`
-rather than an `abbrev`, so that it is used through the multiplicity lemma
-`TauCeti.jordanHolderMultiplicity_semisimplification` instead of through the chosen series. Its
-body is exposed only because the instances below, which Lean requires to be exposed, are
+/-- *The semisimplification $`M^{\mathrm{ss}}`* of a module of finite length: the product of the
+factors of a composition series from $`\bot` to $`\top`. By
+{forward}`TauCeti.nonempty_linearEquiv_seriesSemisimplification` every such series gives an
+isomorphic module, so the choice below is immaterial. It is a
+{lit}`def` rather than an {lit}`abbrev`, so that it is used through the multiplicity lemma
+{forward}`TauCeti.jordanHolderMultiplicity_semisimplification` instead of through the chosen series.
+Its body is exposed only because the instances below, which Lean requires to be exposed, are
 transferred from the chosen series. -/
 @[expose] noncomputable def semisimplification : Type v :=
   seriesSemisimplification (exists_compositionSeries_of_isNoetherian_isArtinian R M).choose
 
-/-- The additive group structure of `M^ss`, that of the product of the factors. -/
+/-- The additive group structure of $`M^{\mathrm{ss}}`, that of the product of the factors. -/
 noncomputable instance : AddCommGroup (semisimplification R M) :=
   inferInstanceAs (AddCommGroup (seriesSemisimplification _))
 
@@ -106,14 +121,14 @@ section ScalarTower
 
 variable {k : Type*} [Semiring k] [SMul k R] [Module k M] [IsScalarTower k R M]
 
-/-- The module structure of `M^ss`, that of the product of the factors, for every `k`-module
-structure on `M` compatible with the `R`-action (such as that of a `k`-algebra `R`). Taking
-`k = R` gives the `R`-module structure, so `M^ss` has one module instance for each ring of
-scalars. -/
+/-- The module structure of $`M^{\mathrm{ss}}`, that of the product of the factors, for every
+{lean}`k`-module structure on {lean}`M` compatible with the {lean}`R`-action (such as that of a
+{lean}`k`-algebra {lean}`R`). Taking $`k = R` gives the {lean}`R`-module structure, so
+$`M^{\mathrm{ss}}` has one module instance for each ring of scalars. -/
 noncomputable instance semisimplification.instModule : Module k (semisimplification R M) :=
   inferInstanceAs (Module k (seriesSemisimplification _))
 
-/-- The `k`- and `R`-actions on the semisimplification are compatible. -/
+/-- The {lean}`k`- and {lean}`R`-actions on the semisimplification are compatible. -/
 instance semisimplification.instIsScalarTower : IsScalarTower k R (semisimplification R M) :=
   inferInstanceAs (IsScalarTower k R (seriesSemisimplification _))
 
@@ -149,8 +164,9 @@ theorem jordanHolderMultiplicity_semisimplification (S : Type w) [AddCommGroup S
   have h := (exists_compositionSeries_of_isNoetherian_isArtinian R M).choose_spec
   jordanHolderMultiplicity_seriesSemisimplification _ h.1 h.2 S
 
-/-- **The semisimplification does not depend on the composition series**: the product of the
-factors of any composition series of `M` from `⊥` to `⊤` is isomorphic to `M^ss`. -/
+/-- *The semisimplification does not depend on the composition series*: the product of the factors
+of any composition series of {lean}`M` from $`\bot` to $`\top` is isomorphic to $`M^{\mathrm{ss}}`.
+-/
 theorem nonempty_linearEquiv_seriesSemisimplification (s : CompositionSeries (Submodule R M))
     (hbot : s.head = ⊥) (htop : s.last = ⊤) :
     Nonempty (seriesSemisimplification s ≃ₗ[R] semisimplification R M) :=
@@ -164,20 +180,21 @@ theorem nonempty_linearEquiv_semisimplification_of_isSemisimpleModule [IsSemisim
   IsSemisimpleModule.nonempty_linearEquiv_of_jordanHolderMultiplicity_eq _ _ fun S _ _ _ ↦
     jordanHolderMultiplicity_semisimplification S
 
-/-- **`M^ss ≅ M` exactly when `M` is semisimple.** -/
+/-- *$`M^{\mathrm{ss}} \cong M` exactly when {lean}`M` is semisimple.* -/
 theorem nonempty_linearEquiv_semisimplification_iff :
     Nonempty (semisimplification R M ≃ₗ[R] M) ↔ IsSemisimpleModule R M :=
   ⟨fun ⟨e⟩ ↦ IsSemisimpleModule.congr e.symm,
     fun _ ↦ nonempty_linearEquiv_semisimplification_of_isSemisimpleModule⟩
 
-/-- The semisimplification is idempotent: `(M^ss)^ss ≅ M^ss`. -/
+/-- The semisimplification is idempotent: $`(M^{\mathrm{ss}})^{\mathrm{ss}} \cong M^{\mathrm{ss}}`.
+-/
 theorem nonempty_linearEquiv_semisimplification_semisimplification :
     Nonempty (semisimplification R (semisimplification R M) ≃ₗ[R] semisimplification R M) :=
   nonempty_linearEquiv_semisimplification_of_isSemisimpleModule
 
-/-- **Two modules of finite length have isomorphic semisimplifications exactly when they have the
-same Jordan-Hölder multiplicities.** It suffices to test the simple modules in the universe of
-`R`. -/
+/-- *Two modules of finite length have isomorphic semisimplifications exactly when they have the
+same Jordan-Hölder multiplicities.* It suffices to test the simple modules in the universe of
+{lean}`R`. -/
 theorem nonempty_linearEquiv_semisimplification_iff_jordanHolderMultiplicity_eq {N : Type w}
     [AddCommGroup N] [Module R N] [IsNoetherian R N] [IsArtinian R N] :
     Nonempty (semisimplification R M ≃ₗ[R] semisimplification R N) ↔
@@ -197,8 +214,9 @@ theorem nonempty_linearEquiv_semisimplification_of_linearEquiv {N : Type w} [Add
   nonempty_linearEquiv_semisimplification_iff_jordanHolderMultiplicity_eq.mpr fun S _ _ _ ↦
     jordanHolderMultiplicity_eq_of_linearEquiv e S
 
-/-- **Semisimplification is additive in short exact sequences**: for a short exact sequence
-`0 → A → M → B → 0` of modules of finite length, `M^ss ≅ A^ss × B^ss`. -/
+/-- *Semisimplification is additive in short exact sequences*: for a short exact sequence
+$`0 \to A \to M \to B \to 0` of modules of finite length,
+$`M^{\mathrm{ss}} \cong A^{\mathrm{ss}} \times B^{\mathrm{ss}}`. -/
 theorem nonempty_linearEquiv_semisimplification_prod_of_exact
     {A : Type w} [AddCommGroup A] [Module R A] [IsNoetherian R A] [IsArtinian R A]
     {B : Type w'} [AddCommGroup B] [Module R B] [IsNoetherian R B] [IsArtinian R B]
@@ -210,7 +228,8 @@ theorem nonempty_linearEquiv_semisimplification_prod_of_exact
       jordanHolderMultiplicity_semisimplification, jordanHolderMultiplicity_semisimplification,
       jordanHolderMultiplicity_eq_add_of_exact f g hf hg hfg]
 
-/-- For a submodule `N` of `M`, `M^ss ≅ N^ss × (M/N)^ss`. -/
+/-- For a submodule {lean}`N` of {lean}`M`,
+$`M^{\mathrm{ss}} \cong N^{\mathrm{ss}} \times (M/N)^{\mathrm{ss}}`. -/
 theorem nonempty_linearEquiv_semisimplification_prod_quotient (N : Submodule R M) :
     Nonempty (semisimplification R M ≃ₗ[R]
       semisimplification R N × semisimplification R (M ⧸ N)) :=

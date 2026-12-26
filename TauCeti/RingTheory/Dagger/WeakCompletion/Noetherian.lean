@@ -9,19 +9,21 @@ public import TauCeti.RingTheory.Dagger.WeakCompletion.Polynomial
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Surjective
 public import TauCeti.RingTheory.Dagger.IntegralWashnitzer.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Noetherianity of weak completions
 
-A finite family in an algebra over the valuation unit ball `K°` of a complete ultrametric
-field defines evaluation of integral overconvergent series into its weak completion.
-For a generating family this evaluation is surjective. Consequently the weak completion
-of a finitely generated `K°`-algebra is noetherian whenever `K°` is noetherian, in particular
-for a complete discretely valued field. Neither flatness nor parameter-adic separatedness
-of the original algebra is required.
+A finite family in an algebra over the valuation unit ball $`K^{\circ}` of a complete ultrametric
+field defines evaluation of integral overconvergent series into its weak completion. For a
+generating family this evaluation is surjective. Consequently the weak completion of a finitely
+generated $`K^{\circ}`-algebra is noetherian whenever $`K^{\circ}` is noetherian, in particular for
+a complete discretely valued field. Neither flatness nor parameter-adic separatedness of the
+original algebra is required.
 
 ## References
 
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, §2, (2.1)–(2.2).
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, §2, (2.1)–(2.2).
 -/
 
 public section
@@ -41,14 +43,14 @@ noncomputable def evalIntWashnitzerAlgebra {π : O} (hπ : π ≠ 0) (hπ1 : ‖
   (map π (MvPolynomial.aeval x)).comp (polynomialEquiv hπ hπ1).symm.toAlgHom
 
 /-- Integral overconvergent evaluation is the weak-completion evaluation map transported along
-`polynomialEquiv`. -/
+{name}`polynomialEquiv`. -/
 theorem evalIntWashnitzerAlgebra_def {π : O} (hπ : π ≠ 0) (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) :
     evalIntWashnitzerAlgebra hπ hπ1 x =
       (map π (MvPolynomial.aeval x)).comp (polynomialEquiv hπ hπ1).symm.toAlgHom :=
   (rfl)
 
-/-- Evaluating at the image of a weakly completed polynomial under `polynomialEquiv` agrees with
-the functorial map induced by `MvPolynomial.aeval`. -/
+/-- Evaluating at the image of a weakly completed polynomial under {name}`polynomialEquiv` agrees
+with the functorial map induced by {name}`MvPolynomial.aeval`. -/
 @[simp]
 theorem evalIntWashnitzerAlgebra_polynomialEquiv {π : O} (hπ : π ≠ 0)
     (hπ1 : ‖(π : K)‖ < 1) (x : σ → S) (z : weakCompletion π (MvPolynomial σ O)) :

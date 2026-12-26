@@ -8,19 +8,25 @@ module
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.Residue
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Residue.Level
 
+set_option doc.verso true
+
 /-!
 # Refining the modulus of a residue function on a finite adelic box
 
-Suppose `M ≤ N` are ideals in a Dedekind domain. Pull a function of residues modulo `N`
-back along reduction modulo `N` from residues modulo `M`. When lifting the result to the
-finite adeles, one may enlarge the set of places `S` to `S ∪ T` provided no new place
-divides `N`. The lift gains just the indicator of integrality at `T`.
+Suppose $`M \le N` are ideals in a Dedekind domain. Pull a function of residues modulo $`N`
+back along reduction modulo $`N` from residues modulo $`M`. When lifting the result to the
+finite adeles, one may enlarge the set of places $`S` to $`S \cup T` provided no new place
+divides $`N`. The lift gains just the indicator of integrality at $`T`.
 
 ## Attribution
 
-This generalizes the box identity in `New.modDatum_factor` in
-`grh/src/Lib/Weil/DualPair/KernelLaws.lean` of https://github.com/lsernau/grh-lean at
-commit `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+This generalizes the box identity in the source's lemma on the modular datum factorization in
+[grh/src/Lib/Weil/DualPair/KernelLaws.lean][KernelLaws] of https://github.com/lsernau/grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[KernelLaws]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/KernelLaws.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -32,9 +38,9 @@ namespace TauCeti
 variable {R K ι : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K] [Finite ι] {M N : Ideal R} {S T : Set (HeightOneSpectrum R)}
 
-/-- Suppose `T` and `S` agree at every prime dividing `N`. For a point in both boxes,
-reducing its residue modulo `M` at `T` to a residue modulo `N` gives its residue at `S`
-modulo `N`. -/
+/-- Suppose {lean}`T` and {lean}`S` agree at every prime dividing {lean}`N`. For a point in both
+boxes, reducing its residue modulo {lean}`M` at {lean}`T` to a residue modulo {lean}`N` gives its
+residue at {lean}`S` modulo {lean}`N`. -/
 theorem integralBoxResidue_factor (h : M ≤ N)
     (hST : ∀ v : HeightOneSpectrum R, N ≤ v.asIdeal → (v ∈ T ↔ v ∈ S))
     {x : ι → FiniteAdeleRing R K} (hx : x ∈ integralBox T) (hxS : x ∈ integralBox S) :
@@ -49,8 +55,8 @@ theorem integralBoxResidue_factor (h : M ≤ N)
   apply Subtype.ext
   simp only [coe_integralProj_apply, projectPlaces_apply, hST v hv]
 
-/-- The lift of the pullback along reduction from `M` to `N`, with the box enlarged by
-places away from `N`, is the original lift times the indicator of the additional box. -/
+/-- The lift of the pullback along reduction from {lean}`M` to {lean}`N`, with the box enlarged by
+places away from {lean}`N`, is the original lift times the indicator of the additional box. -/
 theorem integralBoxResidueLift_factor (h : M ≤ N)
     (hST : ∀ v : HeightOneSpectrum R, N ≤ v.asIdeal → v ∈ T → v ∈ S)
     (Ψ : (ι → integralAdeles R K ⧸ completedIdeal K N) → ℂ) :

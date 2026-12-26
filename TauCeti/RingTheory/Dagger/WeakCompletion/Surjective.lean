@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Map
 
+set_option doc.verso true
+
 /-!
 # Weak completion preserves surjections
 
@@ -22,8 +24,8 @@ units, and nilpotent parameters. Neither flatness nor adic separatedness is requ
 
 ## References
 
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968), §2.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968), §2.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23
   (1986), §2, (2.1)–(2.2).
 -/
 

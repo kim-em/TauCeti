@@ -7,24 +7,27 @@ module
 
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Basic
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter-power quotients of weak completions
 
-The map from a finitely generated algebra to its Monsky–Washnitzer weak completion
-induces an isomorphism modulo every power of the parameter. The key point is that
-removing a finite head of a degree-growth expansion leaves another degree-growth
-expansion. Thus the remainder is divisible by the parameter power in the weak
-completion itself, not only in the ambient adic completion. Consequently, algebra
-homomorphisms from `S†` into any `π`-adically separated `O`-algebra are determined by
-their restriction along `S → S†` (`algHom_ext`).
+The map from a finitely generated algebra to its Monsky–Washnitzer weak completion induces an
+isomorphism modulo every power of the parameter. The key point is that removing a finite head of a
+degree-growth expansion leaves another degree-growth expansion. Thus the remainder is divisible by
+the parameter power in the weak completion itself, not only in the ambient adic completion.
+Consequently, algebra homomorphisms from $`S^\dagger` into any $`\pi`-adically separated
+$`O`-algebra are determined by their restriction along $`S \to S^\dagger`
+({forward (full := TauCeti.Dagger.weakCompletion.algHom_ext)}`algHom_ext`).
 
 No noetherianity, completeness or regularity of the parameter is needed.
 
 ## References
 
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, §2, (2.1)–(2.2).
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, §2.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, §2, (2.1)–(2.2).
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, §2.
 -/
 
 public section
@@ -190,8 +193,8 @@ instance isHausdorff :
     rw [Subalgebra.coe_zero, map_zero, ← eval_eq]
     exact RingHom.mem_ker.mp h
 
-/-- Two `O`-algebra homomorphisms from `S†` into a `π`-adically separated `O`-algebra agree as soon
-as they agree on the image of `S`. -/
+/-- Two {lean}`O`-algebra homomorphisms from $`S^\dagger` into a {lean}`π`-adically separated
+{lean}`O`-algebra agree as soon as they agree on the image of {lean}`S`. -/
 theorem algHom_ext {B : Type*} [CommRing B] [Algebra O B]
     [IsHausdorff (Ideal.span {algebraMap O B π}) B]
     {φ ψ : weakCompletion π S →ₐ[O] B} (h : ∀ s, φ (of π S s) = ψ (of π S s)) :

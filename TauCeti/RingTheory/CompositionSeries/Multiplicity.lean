@@ -8,74 +8,78 @@ module
 public import Mathlib.RingTheory.Length
 public import TauCeti.Algebra.Module.Submodule.Quotient.Basic
 public import TauCeti.RingTheory.CompositionSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan-Hölder multiplicities of a simple module
 
-A composition series of a module `M` cuts `M` into simple subquotients, its *factors*, and the
+A composition series of a module $`M` cuts $`M` into simple subquotients, its _factors_, and the
 Jordan-Hölder theorem says that two composition series with the same endpoints have the same
-factors up to a permutation.  Counting how often a fixed simple module `S` occurs among them is
-therefore an invariant of `M` alone: the **multiplicity** `[M : S]` of `S` in `M`.  This file
+factors up to a permutation.  Counting how often a fixed simple module $`S` occurs among them is
+therefore an invariant of $`M` alone: the *multiplicity* $`[M : S]` of $`S` in $`M`.  This file
 builds that count.
 
-Mathlib has everything the construction rests on and nothing built on it: the Jordan-Hölder
-theorem `CompositionSeries.jordan_holder` in the abstract lattice form, the recognition
-`isFiniteLength_iff_exists_compositionSeries` of the modules that admit a composition series from
-`⊥` to `⊤`, the identification `JordanHolderLattice.Iso.linearEquiv` of the abstract interval
-isomorphism with a linear equivalence of subquotients, and `Module.length`, which records only the
-*number* of factors — and, with it, `Module.length_compositionSeries`, which is what pins down the
-length of a composition series of a subsingleton or a simple module below.  The multiplicity of an
-individual simple module is not there.
+Mathlib has everything the construction rests on and nothing built on it: the Jordan-Hölder theorem
+{name}`CompositionSeries.jordan_holder` in the abstract lattice form, the recognition
+{name}`isFiniteLength_iff_exists_compositionSeries` of the modules that admit a composition series
+from $`\bot` to $`\top`, the identification {name}`JordanHolderLattice.Iso.linearEquiv` of the
+abstract interval isomorphism with a linear equivalence of subquotients, and {name}`Module.length`,
+which records only the _number_ of factors — and, with it, {name}`Module.length_compositionSeries`,
+which is what pins down the length of a composition series of a subsingleton or a simple module
+below. The multiplicity of an individual simple module is not there.
 
-The count is taken with `Nat.card`, over the subtype of indices whose factor is a copy of `S`, so
-no decidability of "is a copy of `S`" is needed.  The factor at an index `i` is spelled out as the
-subquotient `↥(s i.succ) ⧸ Submodule.comap (s i.succ).subtype (s i.castSucc)`, in the exact form
-that `JordanHolderLattice.Iso.linearEquiv` produces, rather than being wrapped in a definition of
-its own; that keeps the interface between this file and Mathlib's Jordan-Hölder machinery a
-definitional identity.
+The count is taken with {name}`Nat.card`, over the subtype of indices whose factor is a copy of
+$`S`, so no decidability of "is a copy of $`S`" is needed. The factor at an index $`i` is spelled
+out as the subquotient
+{lean}`fun {R M : Type} [Ring R] [AddCommGroup M] [Module R M] (s : CompositionSeries (Submodule R M)) (i : Fin s.length) => ↥(s i.succ) ⧸ Submodule.comap (s i.succ).subtype (s i.castSucc)`,
+in the exact form that {name}`JordanHolderLattice.Iso.linearEquiv` produces, rather than being
+wrapped in a definition of its own; that keeps the interface between this file and Mathlib's
+Jordan-Hölder machinery a definitional identity.
 
 ## Main definitions
 
-* `TauCeti.IsCompositionFactorAt`: the factor of a composition series at an index is a copy of a
-  given module.
-* `TauCeti.compositionMultiplicity`: the number of indices of a composition series whose factor is
-  a copy of a given module.
-* `TauCeti.jordanHolderMultiplicity`: the multiplicity `[M : S]`, the same count for a composition
-  series of `M` running from `⊥` to `⊤`.
+* {forward}`TauCeti.IsCompositionFactorAt`: the factor of a composition series at an index is a copy
+  of a given module.
+* {forward}`TauCeti.compositionMultiplicity`: the number of indices of a composition series whose
+  factor is a copy of a given module.
+* {forward}`TauCeti.jordanHolderMultiplicity`: the multiplicity $`[M : S]`, the same count for a
+  composition series of $`M` running from $`\bot` to $`\top`.
 
 ## Main results
 
-* `TauCeti.compositionMultiplicity_eq_of_head_eq_of_last_eq`: **the multiplicity is a
-  Jordan-Hölder invariant** — two composition series with the same endpoints count every module
-  the same number of times.  This is what makes `TauCeti.jordanHolderMultiplicity` well defined,
-  and `TauCeti.compositionMultiplicity_eq_jordanHolderMultiplicity` says that *every* composition
-  series from `⊥` to `⊤` computes it.
-* `TauCeti.IsCompositionFactorAt.isSimpleModule`: the factors are simple, so the multiplicity of a
-  module that is not simple vanishes
-  (`TauCeti.jordanHolderMultiplicity_eq_zero_of_not_isSimpleModule`), and every composition
+* {forward}`TauCeti.compositionMultiplicity_eq_of_head_eq_of_last_eq`: *the multiplicity is a
+  Jordan-Hölder invariant* — two composition series with the same endpoints count every module the
+  same number of times. This is what makes {forward}`TauCeti.jordanHolderMultiplicity` well defined,
+  and {forward}`TauCeti.compositionMultiplicity_eq_jordanHolderMultiplicity` says that _every_
+  composition series from $`\bot` to $`\top` computes it.
+* {forward}`TauCeti.IsCompositionFactorAt.isSimpleModule`: the factors are simple, so the
+  multiplicity of a module that is not simple vanishes
+  ({forward}`TauCeti.jordanHolderMultiplicity_eq_zero_of_not_isSimpleModule`), and every composition
   factor is a copy of a simple subquotient
-  (`TauCeti.exists_linearEquiv_subquotient_of_jordanHolderMultiplicity_ne_zero`).
-* `TauCeti.jordanHolderMultiplicity_eq_of_linearEquiv`: **the multiplicity is an invariant of the
-  isomorphism class of the ambient module**, which is what makes `[Pᵢ : Sⱼ]` well posed for a
-  projective cover, an object defined only up to isomorphism.  The transport of a composition
+  ({forward}`TauCeti.exists_linearEquiv_subquotient_of_jordanHolderMultiplicity_ne_zero`).
+* {forward}`TauCeti.jordanHolderMultiplicity_eq_of_linearEquiv`: *the multiplicity is an invariant
+  of the isomorphism class of the ambient module*, which is what makes $`[P_i : S_j]` well posed for
+  a projective cover, an object defined only up to isomorphism. The transport of a composition
   series along an injective or a surjective linear map that this rests on is
-  `TauCeti.RingTheory.CompositionSeries.Basic`.
-* `TauCeti.jordanHolderMultiplicity_eq_one_of_isSimpleModule_of_linearEquiv` and
-  `TauCeti.jordanHolderMultiplicity_eq_zero_of_isEmpty_linearEquiv_of_isSimpleModule`: a simple
-  module contains itself once and nothing else, the anti-vacuity check on the count.
-* `TauCeti.jordanHolderMultiplicity_congr`: the multiplicity depends on `S` only through its
-  isomorphism class.
-* `TauCeti.prod_pow_jordanHolderMultiplicity_eq_of_isSimpleModule_of_linearEquiv`: the
-  product of values `c i` raised to the multiplicities of a simple module over a pairwise
+  {module}`TauCeti.RingTheory.CompositionSeries.Basic`.
+* {forward}`TauCeti.jordanHolderMultiplicity_eq_one_of_isSimpleModule_of_linearEquiv` and
+  {forward}`TauCeti.jordanHolderMultiplicity_eq_zero_of_isEmpty_linearEquiv_of_isSimpleModule`: a
+  simple module contains itself once and nothing else, the anti-vacuity check on the count.
+* {forward}`TauCeti.jordanHolderMultiplicity_congr`: the multiplicity depends on $`S` only through
+  its isomorphism class.
+* {forward}`TauCeti.prod_pow_jordanHolderMultiplicity_eq_of_isSimpleModule_of_linearEquiv`: the
+  product of values $`c(i)` raised to the multiplicities of a simple module over a pairwise
   nonisomorphic family collapses to the single value at the isomorphic member.
 
 ## References
 
 The Cartan matrix of a finite-dimensional algebra is defined by the Jordan-Hölder multiplicities
-`Cᵢⱼ = [Pᵢ : Sⱼ]` of the simple modules `Sⱼ` in the projective covers `Pᵢ`, well defined by the
-Jordan-Hölder theorem; this file supplies that multiplicity and its well-definedness.
+$`C_{ij} = [P_i : S_j]` of the simple modules $`S_j` in the projective covers $`P_i`, well defined
+by the Jordan-Hölder theorem; this file supplies that multiplicity and its well-definedness.
 
-* Assem, Simson and Skowroński, *Elements of the Representation Theory of Associative Algebras* I,
+* Assem, Simson and Skowroński, _Elements of the Representation Theory of Associative Algebras_ I,
   §I.4 and §III.3.
 -/
 
@@ -91,8 +95,8 @@ variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
 
 /-! ### The factors of a composition series -/
 
-/-- The factor of the composition series `s` at the index `i` is a copy of `S`: the subquotient
-`s i.succ / s i.castSucc` is linearly equivalent to `S`. -/
+/-- The factor of the composition series {lean}`s` at the index {lean}`i` is a copy of {lean}`S`:
+the subquotient {lean}`s i.succ` / {lean}`s i.castSucc` is linearly equivalent to {lean}`S`. -/
 def IsCompositionFactorAt (s : CompositionSeries (Submodule R M)) (i : Fin s.length)
     (S : Type w) [AddCommGroup S] [Module R S] : Prop :=
   Nonempty ((↥(s i.succ) ⧸ Submodule.comap (s i.succ).subtype (s i.castSucc)) ≃ₗ[R] S)
@@ -100,7 +104,7 @@ def IsCompositionFactorAt (s : CompositionSeries (Submodule R M)) (i : Fin s.len
 variable {s : CompositionSeries (Submodule R M)} {i : Fin s.length}
 variable {S : Type w} [AddCommGroup S] [Module R S] {T : Type w'} [AddCommGroup T] [Module R T]
 
-/-- The defining property of `TauCeti.IsCompositionFactorAt`: it is the existence of a linear
+/-- The defining property of {name}`TauCeti.IsCompositionFactorAt`: it is the existence of a linear
 equivalence between the subquotient at the index and the given module.  This is what introduces and
 eliminates the predicate. -/
 theorem isCompositionFactorAt_iff :
@@ -126,7 +130,7 @@ theorem isCompositionFactorAt_congr_of_eq {s t : CompositionSeries (Submodule R 
     IsCompositionFactorAt s i S ↔ IsCompositionFactorAt t j S := by
   rw [isCompositionFactorAt_iff, isCompositionFactorAt_iff, hcast, hsucc]
 
-/-- **The factors of a composition series are simple**: each step of a composition series is a
+/-- *The factors of a composition series are simple*: each step of a composition series is a
 covering, and a covering pair of submodules has simple quotient. -/
 instance isSimpleModule_subquotient (s : CompositionSeries (Submodule R M)) (i : Fin s.length) :
     IsSimpleModule R (↥(s i.succ) ⧸ Submodule.comap (s i.succ).subtype (s i.castSucc)) :=
@@ -142,13 +146,14 @@ theorem IsCompositionFactorAt.isSimpleModule (h : IsCompositionFactorAt s i S) :
 
 /-! ### The multiplicity along a fixed composition series -/
 
-/-- The number of indices at which the composition series `s` has a factor isomorphic to `S`. -/
+/-- The number of indices at which the composition series {lean}`s` has a factor isomorphic to
+{lean}`S`. -/
 noncomputable def compositionMultiplicity (s : CompositionSeries (Submodule R M))
     (S : Type w) [AddCommGroup S] [Module R S] : ℕ :=
   Nat.card {i : Fin s.length // IsCompositionFactorAt s i S}
 
-/-- The defining formula for `TauCeti.compositionMultiplicity`, so that it can be evaluated on a
-concrete composition series. -/
+/-- The defining formula for {name}`TauCeti.compositionMultiplicity`, so that it can be evaluated on
+a concrete composition series. -/
 theorem compositionMultiplicity_def (s : CompositionSeries (Submodule R M))
     (S : Type w) [AddCommGroup S] [Module R S] :
     compositionMultiplicity s S = Nat.card {i : Fin s.length // IsCompositionFactorAt s i S} :=
@@ -163,8 +168,8 @@ theorem compositionMultiplicity_eq_sum_ite (s : CompositionSeries (Submodule R M
   rw [compositionMultiplicity_def, Nat.card_eq_fintype_card, Fintype.card_subtype,
     Finset.card_filter]
 
-/-- `S` occurs in `s` — the multiplicity is nonzero — exactly when some index carries a copy of
-`S`. -/
+/-- {lean}`S` occurs in {lean}`s` — the multiplicity is nonzero — exactly when some index carries a
+copy of {lean}`S`. -/
 theorem compositionMultiplicity_ne_zero_iff (s : CompositionSeries (Submodule R M))
     (S : Type w) [AddCommGroup S] [Module R S] :
     compositionMultiplicity s S ≠ 0 ↔ ∃ i, IsCompositionFactorAt s i S := by
@@ -184,15 +189,15 @@ theorem compositionMultiplicity_eq_zero_of_not_isSimpleModule
     ⟨fun i => hS i.property.isSimpleModule⟩
   simp [compositionMultiplicity_def]
 
-/-- The multiplicity along a fixed composition series depends on `S` only through its isomorphism
-class. -/
+/-- The multiplicity along a fixed composition series depends on {lean}`S` only through its
+isomorphism class. -/
 theorem compositionMultiplicity_congr (s : CompositionSeries (Submodule R M)) (e : S ≃ₗ[R] T) :
     compositionMultiplicity s S = compositionMultiplicity s T :=
   Nat.card_congr (Equiv.subtypeEquivRight fun _ => isCompositionFactorAt_congr e)
 
-/-- **Equivalent composition series have the same multiplicities.** The bijection of indices
+/-- *Equivalent composition series have the same multiplicities.* The bijection of indices
 underlying the equivalence matches the factors up to isomorphism, so it restricts to a bijection
-between the indices carrying a copy of `S`. -/
+between the indices carrying a copy of {lean}`S`. -/
 theorem compositionMultiplicity_eq_of_equivalent {s₁ s₂ : CompositionSeries (Submodule R M)}
     (h : s₁.Equivalent s₂) (S : Type w) [AddCommGroup S] [Module R S] :
     compositionMultiplicity s₁ S = compositionMultiplicity s₂ S := by
@@ -201,7 +206,7 @@ theorem compositionMultiplicity_eq_of_equivalent {s₁ s₂ : CompositionSeries 
   have e := (hf i).linearEquiv
   exact ⟨fun ⟨g⟩ => ⟨e.symm.trans g⟩, fun ⟨g⟩ => ⟨e.trans g⟩⟩
 
-/-- **The multiplicity is a Jordan-Hölder invariant.** Two composition series with the same first
+/-- *The multiplicity is a Jordan-Hölder invariant.* Two composition series with the same first
 and last term count every module the same number of times. -/
 theorem compositionMultiplicity_eq_of_head_eq_of_last_eq {s₁ s₂ : CompositionSeries (Submodule R M)}
     (hhead : s₁.head = s₂.head) (hlast : s₁.last = s₂.last)
@@ -212,15 +217,15 @@ theorem compositionMultiplicity_eq_of_head_eq_of_last_eq {s₁ s₂ : Compositio
 /-! ### The multiplicity of a simple module in a module of finite length -/
 
 variable (R M) in
-/-- **The Jordan-Hölder multiplicity `[M : S]`**: the number of factors isomorphic to `S` in a
-composition series of `M` running from `⊥` to `⊤`.  By
-`TauCeti.compositionMultiplicity_eq_jordanHolderMultiplicity` any such series computes it, so the
-choice of series below is immaterial. -/
+/-- *The Jordan-Hölder multiplicity $`[M : S]`*: the number of factors isomorphic to {lean}`S` in a
+composition series of {lean}`M` running from $`\bot` to $`\top`. By
+{forward}`TauCeti.compositionMultiplicity_eq_jordanHolderMultiplicity` any such series computes it,
+so the choice of series below is immaterial. -/
 noncomputable def jordanHolderMultiplicity [IsNoetherian R M] [IsArtinian R M]
     (S : Type w) [AddCommGroup S] [Module R S] : ℕ :=
   compositionMultiplicity (exists_compositionSeries_of_isNoetherian_isArtinian R M).choose S
 
-/-- **Every composition series from `⊥` to `⊤` computes the multiplicity.** -/
+/-- *Every composition series from $`\bot` to $`\top` computes the multiplicity.* -/
 theorem compositionMultiplicity_eq_jordanHolderMultiplicity [IsNoetherian R M] [IsArtinian R M]
     (s : CompositionSeries (Submodule R M)) (hbot : s.head = ⊥) (htop : s.last = ⊤)
     (S : Type w) [AddCommGroup S] [Module R S] :
@@ -228,8 +233,9 @@ theorem compositionMultiplicity_eq_jordanHolderMultiplicity [IsNoetherian R M] [
   have h := (exists_compositionSeries_of_isNoetherian_isArtinian R M).choose_spec
   compositionMultiplicity_eq_of_head_eq_of_last_eq (hbot.trans h.1.symm) (htop.trans h.2.symm) S
 
-/-- `S` is a composition factor of `M` — the multiplicity `[M : S]` is nonzero — exactly when some
-index of a composition series from `⊥` to `⊤` carries a copy of `S`. -/
+/-- {lean}`S` is a composition factor of {lean}`M` — the multiplicity $`[M : S]` is nonzero —
+exactly when some index of a composition series from $`\bot` to $`\top` carries a copy of {lean}`S`.
+-/
 theorem jordanHolderMultiplicity_ne_zero_iff [IsNoetherian R M] [IsArtinian R M]
     (s : CompositionSeries (Submodule R M)) (hbot : s.head = ⊥) (htop : s.last = ⊤)
     (S : Type w) [AddCommGroup S] [Module R S] :
@@ -237,7 +243,7 @@ theorem jordanHolderMultiplicity_ne_zero_iff [IsNoetherian R M] [IsArtinian R M]
   rw [← compositionMultiplicity_eq_jordanHolderMultiplicity s hbot htop,
     compositionMultiplicity_ne_zero_iff]
 
-/-- The multiplicity `[M : S]` depends on `S` only through its isomorphism class. -/
+/-- The multiplicity $`[M : S]` depends on {lean}`S` only through its isomorphism class. -/
 theorem jordanHolderMultiplicity_congr [IsNoetherian R M] [IsArtinian R M] (e : S ≃ₗ[R] T) :
     jordanHolderMultiplicity R M S = jordanHolderMultiplicity R M T :=
   compositionMultiplicity_congr _ e
@@ -248,8 +254,9 @@ theorem jordanHolderMultiplicity_eq_zero_of_not_isSimpleModule [IsNoetherian R M
     jordanHolderMultiplicity R M S = 0 :=
   compositionMultiplicity_eq_zero_of_not_isSimpleModule _ S hS
 
-/-- **A composition factor of `M` is a simple subquotient of `M`**: if `[M : S] ≠ 0`, then `S` is
-linearly equivalent to a simple quotient `N ⧸ P` of a submodule `N` of `M`. -/
+/-- *A composition factor of {lean}`M` is a simple subquotient of {lean}`M`*: if $`[M : S] \ne 0`,
+then {lean}`S` is linearly equivalent to a simple quotient $`N / P` of a submodule $`N` of
+{lean}`M`. -/
 theorem exists_linearEquiv_subquotient_of_jordanHolderMultiplicity_ne_zero [IsNoetherian R M]
     [IsArtinian R M] (h : jordanHolderMultiplicity R M S ≠ 0) :
     ∃ (N : Submodule R M) (P : Submodule R N),
@@ -266,7 +273,7 @@ variable {N : Type v'} [AddCommGroup N] [Module R N]
 
 /-- Transporting a composition series along an injective linear map does not change which module
 sits at an index; the index is transported along
-`TauCeti.mapCompositionSeriesOfInjective_length`. -/
+{name}`TauCeti.mapCompositionSeriesOfInjective_length`. -/
 @[simp]
 theorem isCompositionFactorAt_mapCompositionSeriesOfInjective_iff (f : M →ₗ[R] N)
     (hf : Function.Injective f) (s : CompositionSeries (Submodule R M))
@@ -281,7 +288,7 @@ theorem isCompositionFactorAt_mapCompositionSeriesOfInjective_iff (f : M →ₗ[
 
 /-- Transporting a composition series along a surjective linear map does not change which module
 sits at an index; the index is transported along
-`TauCeti.comapCompositionSeriesOfSurjective_length`. -/
+{name}`TauCeti.comapCompositionSeriesOfSurjective_length`. -/
 @[simp]
 theorem isCompositionFactorAt_comapCompositionSeriesOfSurjective_iff (f : M →ₗ[R] N)
     (hf : Function.Surjective f) (s : CompositionSeries (Submodule R N))
@@ -294,7 +301,7 @@ theorem isCompositionFactorAt_comapCompositionSeriesOfSurjective_iff (f : M →�
   exact ⟨fun ⟨g⟩ => ⟨(f.comapSubquotientEquivOfSurjective hf _ _).symm.trans g⟩,
     fun ⟨g⟩ => ⟨(f.comapSubquotientEquivOfSurjective hf _ _).trans g⟩⟩
 
-/-- **An injective map preserves multiplicities**: the image of a composition series counts every
+/-- *An injective map preserves multiplicities*: the image of a composition series counts every
 module the same number of times as the series itself. -/
 @[simp]
 theorem compositionMultiplicity_mapCompositionSeriesOfInjective (f : M →ₗ[R] N)
@@ -305,7 +312,7 @@ theorem compositionMultiplicity_mapCompositionSeriesOfInjective (f : M →ₗ[R]
   Nat.card_congr (Equiv.subtypeEquiv (finCongr (mapCompositionSeriesOfInjective_length f hf s))
     fun i => isCompositionFactorAt_mapCompositionSeriesOfInjective_iff f hf s i S)
 
-/-- **A surjective map preserves multiplicities**: the preimage of a composition series counts
+/-- *A surjective map preserves multiplicities*: the preimage of a composition series counts
 every module the same number of times as the series itself. -/
 @[simp]
 theorem compositionMultiplicity_comapCompositionSeriesOfSurjective (f : M →ₗ[R] N)
@@ -317,7 +324,7 @@ theorem compositionMultiplicity_comapCompositionSeriesOfSurjective (f : M →ₗ
     (Equiv.subtypeEquiv (finCongr (comapCompositionSeriesOfSurjective_length f hf s))
       fun i => isCompositionFactorAt_comapCompositionSeriesOfSurjective_iff f hf s i S)
 
-/-- **The multiplicity only depends on the isomorphism class of the ambient module.** -/
+/-- *The multiplicity only depends on the isomorphism class of the ambient module.* -/
 theorem jordanHolderMultiplicity_eq_of_linearEquiv [IsNoetherian R M] [IsArtinian R M]
     [IsNoetherian R N] [IsArtinian R N] (e : M ≃ₗ[R] N)
     (S : Type w) [AddCommGroup S] [Module R S] :
@@ -345,7 +352,7 @@ theorem compositionMultiplicity_eq_zero_of_subsingleton [Subsingleton M]
   Nat.le_zero.mp ((compositionMultiplicity_le_length s S).trans_eq
     (compositionSeries_length_eq_zero_of_subsingleton s))
 
-/-- Every multiplicity `[M : S]` in a subsingleton module `M` vanishes. -/
+/-- Every multiplicity $`[M : S]` in a subsingleton module {lean}`M` vanishes. -/
 theorem jordanHolderMultiplicity_eq_zero_of_subsingleton [Subsingleton M]
     (S : Type w) [AddCommGroup S] [Module R S] :
     jordanHolderMultiplicity R M S = 0 :=
@@ -358,14 +365,14 @@ theorem nonempty_linearEquiv_subquotient_of_eq_bot_of_eq_top {A B : Submodule R 
   refine ⟨(Submodule.quotEquivOfEqBot _ ?_).trans Submodule.topEquiv⟩
   rw [Submodule.comap_bot, Submodule.ker_subtype]
 
-/-- A composition series of a simple module from `⊥` to `⊤` has a single step. -/
+/-- A composition series of a simple module from $`\bot` to $`\top` has a single step. -/
 theorem compositionSeries_length_eq_one_of_isSimpleModule [IsSimpleModule R M]
     {s : CompositionSeries (Submodule R M)} (hbot : s.head = ⊥) (htop : s.last = ⊤) :
     s.length = 1 := by
   simpa using Module.length_compositionSeries s hbot htop
 
-/-- **The single factor of a simple module is that module.** Every index of a composition series
-of a simple module running from `⊥` to `⊤` carries the module itself. -/
+/-- *The single factor of a simple module is that module.* Every index of a composition series
+of a simple module running from $`\bot` to $`\top` carries the module itself. -/
 theorem isCompositionFactorAt_iff_of_isSimpleModule [IsSimpleModule R M]
     {s : CompositionSeries (Submodule R M)} (hbot : s.head = ⊥) (htop : s.last = ⊤)
     (i : Fin s.length) (S : Type w) [AddCommGroup S] [Module R S] :
@@ -383,8 +390,8 @@ theorem isCompositionFactorAt_iff_of_isSimpleModule [IsSimpleModule R M]
   obtain ⟨g⟩ := nonempty_linearEquiv_subquotient_of_eq_bot_of_eq_top h0 h1
   exact ⟨fun ⟨f⟩ => ⟨g.symm.trans f⟩, fun ⟨f⟩ => ⟨g.trans f⟩⟩
 
-/-- **A simple module contains exactly one copy of itself**, counted along a fixed composition
-series of it running from `⊥` to `⊤`. -/
+/-- *A simple module contains exactly one copy of itself*, counted along a fixed composition
+series of it running from $`\bot` to $`\top`. -/
 theorem compositionMultiplicity_eq_one_of_isSimpleModule_of_linearEquiv [IsSimpleModule R M]
     {s : CompositionSeries (Submodule R M)} (hbot : s.head = ⊥) (htop : s.last = ⊤)
     (S : Type w) [AddCommGroup S] [Module R S] (e : M ≃ₗ[R] S) :
@@ -395,8 +402,8 @@ theorem compositionMultiplicity_eq_one_of_isSimpleModule_of_linearEquiv [IsSimpl
     Nat.card_eq_fintype_card, Fintype.card_fin,
     compositionSeries_length_eq_one_of_isSimpleModule hbot htop]
 
-/-- **A simple module contains no copy of a module it is not isomorphic to**, counted along a fixed
-composition series of it running from `⊥` to `⊤`. -/
+/-- *A simple module contains no copy of a module it is not isomorphic to*, counted along a fixed
+composition series of it running from $`\bot` to $`\top`. -/
 theorem compositionMultiplicity_eq_zero_of_isEmpty_linearEquiv_of_isSimpleModule
     [IsSimpleModule R M]
     {s : CompositionSeries (Submodule R M)} (hbot : s.head = ⊥) (htop : s.last = ⊤)
@@ -407,16 +414,16 @@ theorem compositionMultiplicity_eq_zero_of_isEmpty_linearEquiv_of_isSimpleModule
       ((isCompositionFactorAt_iff_of_isSimpleModule hbot htop i.val S).mp i.property).some⟩
   simp [compositionMultiplicity_def]
 
-/-- **A simple module contains exactly one copy of itself**: the multiplicity `[M : S]` of a simple
-module `M` in itself is `1`. -/
+/-- *A simple module contains exactly one copy of itself*: the multiplicity $`[M : S]` of a simple
+module {lean}`M` in itself is $`1`. -/
 theorem jordanHolderMultiplicity_eq_one_of_isSimpleModule_of_linearEquiv [IsSimpleModule R M]
     (S : Type w) [AddCommGroup S] [Module R S] (e : M ≃ₗ[R] S) :
     jordanHolderMultiplicity R M S = 1 :=
   have h := (exists_compositionSeries_of_isNoetherian_isArtinian R M).choose_spec
   compositionMultiplicity_eq_one_of_isSimpleModule_of_linearEquiv h.1 h.2 S e
 
-/-- **A simple module contains no copy of a module it is not isomorphic to**: the multiplicity
-`[M : S]` vanishes for a simple `M` admitting no linear equivalence with `S`. -/
+/-- *A simple module contains no copy of a module it is not isomorphic to*: the multiplicity
+$`[M : S]` vanishes for a simple {lean}`M` admitting no linear equivalence with {lean}`S`. -/
 theorem jordanHolderMultiplicity_eq_zero_of_isEmpty_linearEquiv_of_isSimpleModule
     [IsSimpleModule R M] (S : Type w) [AddCommGroup S] [Module R S] (he : IsEmpty (M ≃ₗ[R] S)) :
     jordanHolderMultiplicity R M S = 0 :=
@@ -425,11 +432,11 @@ theorem jordanHolderMultiplicity_eq_zero_of_isEmpty_linearEquiv_of_isSimpleModul
 
 universe uI uβ
 
-/-- **The product of powers of the multiplicities of a simple module collapses to one
-factor.** Let `Q` be a simple module, `S` a family of pairwise nonisomorphic modules, and
-`c : I → β` values in a commutative monoid. If `Q` is linearly equivalent to the member
-`S i₀`, then the multiplicity of `S i` in `Q` is `1` at `i₀` and `0` at every other index,
-so the product `∏ i, c i ^ [Q : S i]` is the single value `c i₀`. -/
+/-- *The product of powers of the multiplicities of a simple module collapses to one factor.* Let
+{lean}`Q` be a simple module, {lean}`S` a family of pairwise nonisomorphic modules, and
+$`c : I \to \beta` values in a commutative monoid. If {lean}`Q` is linearly equivalent to the member
+{lean}`S i₀`, then the multiplicity of $`S(i)` in {lean}`Q` is $`1` at {lean}`i₀` and $`0` at every
+other index, so the product $`\prod_i c(i)^{[Q : S(i)]}` is the single value {lean}`c i₀`. -/
 theorem prod_pow_jordanHolderMultiplicity_eq_of_isSimpleModule_of_linearEquiv
     {I : Type uI} [Fintype I] {β : Type uβ} [CommMonoid β] (c : I → β)
     (S : I → Type w) [∀ i, AddCommGroup (S i)] [∀ i, Module R (S i)]

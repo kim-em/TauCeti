@@ -12,43 +12,47 @@ import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.KrullDimension.Regular
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.RingTheory.Depth.AuslanderBuchsbaum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal Cohen–Macaulay modules over a hypersurface
 
-Let `S` be a Cohen–Macaulay Noetherian local ring, let `w` be a non-zero-divisor of `S` with
-`S/(w)` local (equivalently, `w` lies in the maximal ideal), and put `R = S/(w)`. A finitely
-generated `R`-module `M` is *maximal Cohen–Macaulay* when `dim R ≤ depth M`; with this
-formulation the zero module, whose depth is infinite, is included.
+Let $`S` be a Cohen–Macaulay Noetherian local ring, let $`w` be a non-zero-divisor of $`S` with
+$`S/(w)` local (equivalently, $`w` lies in the maximal ideal), and put $`R = S/(w)`. A finitely
+generated $`R`-module $`M` is _maximal Cohen–Macaulay_ when $`\dim R \le \operatorname{depth}(M)`;
+with this formulation the zero module, whose depth is infinite, is included.
 
-By the Auslander–Buchsbaum formula over `S`, together with `depth_S M = depth_R M` and
-`dim R + 1 = dim S`, the depth of `M` measures its projective dimension over `S`:
+By the Auslander–Buchsbaum formula over $`S`, together with
+$`\operatorname{depth}_S M = \operatorname{depth}_R M` and $`\dim R + 1 = \dim S`, the depth of $`M`
+measures its projective dimension over $`S`:
 
-* if `M` has projective dimension at most one over `S`, then `M` is maximal Cohen–Macaulay over
-  `R`
-  (`TauCeti.ringKrullDim_le_depth_of_hasProjectiveDimensionLE_restrictScalars_quotient`);
-* conversely, a maximal Cohen–Macaulay `R`-module of finite projective dimension over `S` has
-  projective dimension at most one over `S`
-  (`TauCeti.hasProjectiveDimensionLE_restrictScalars_quotient_of_ringKrullDim_le_depth`).
+* if $`M` has projective dimension at most one over $`S`, then $`M` is maximal Cohen–Macaulay over
+  $`R`
+  ({forward}`TauCeti.ringKrullDim_le_depth_of_hasProjectiveDimensionLE_restrictScalars_quotient`);
+* conversely, a maximal Cohen–Macaulay $`R`-module of finite projective dimension over $`S` has
+  projective dimension at most one over $`S`
+  ({forward}`TauCeti.hasProjectiveDimensionLE_restrictScalars_quotient_of_ringKrullDim_le_depth`).
 
-Over a regular local ring every module has finite projective dimension, so the two conditions
-agree (`TauCeti.hasProjectiveDimensionLE_restrictScalars_quotient_iff_ringKrullDim_le_depth` in
-`TauCeti.RingTheory.RegularLocalRing.AuslanderBuchsbaum.Hypersurface`).
-The comparison `depth_S M = depth_R M`
-is `ModuleCat.depth_restrictScalars_of_surjective` from `TauCeti.RingTheory.Depth.Basic`.
+Over a regular local ring every module has finite projective dimension, so the two conditions agree
+({name (scope := "TauCeti.RingTheory.RegularLocalRing.AuslanderBuchsbaum.Hypersurface")}`TauCeti.hasProjectiveDimensionLE_restrictScalars_quotient_iff_ringKrullDim_le_depth`
+in {module -checked}`TauCeti.RingTheory.RegularLocalRing.AuslanderBuchsbaum.Hypersurface`). The
+comparison $`\operatorname{depth}_S M = \operatorname{depth}_R M` is
+{name}`ModuleCat.depth_restrictScalars_of_surjective` from {module}`TauCeti.RingTheory.Depth.Basic`.
 
 ## Main results
 
-* `TauCeti.ringKrullDim_le_depth_of_hasProjectiveDimensionLE_restrictScalars_quotient`
+* {forward}`TauCeti.ringKrullDim_le_depth_of_hasProjectiveDimensionLE_restrictScalars_quotient`
   and
-  `TauCeti.hasProjectiveDimensionLE_restrictScalars_quotient_of_ringKrullDim_le_depth`:
-  the two implications above, over a Cohen–Macaulay local ring `S`.
+  {forward}`TauCeti.hasProjectiveDimensionLE_restrictScalars_quotient_of_ringKrullDim_le_depth`:
+  the two implications above, over a Cohen–Macaulay local ring $`S`.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 6.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Theorem 1.3.3 (the Auslander–Buchsbaum formula).
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 6.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Theorem 1.3.3 (the Auslander–Buchsbaum formula).
 -/
 
 public section
@@ -67,8 +71,9 @@ section CohenMacaulay
 
 variable [_root_.IsLocalRing S] [IsNoetherianRing S]
 
-/-- The Auslander–Buchsbaum formula over `S` for a nonzero finitely generated `S/(w)`-module of
-finite projective dimension over `S`, written as `pd_S M + depth_R M = dim R + 1`. -/
+/-- The Auslander–Buchsbaum formula over {lean}`S` for a nonzero finitely generated $`S/(w)`-module
+of finite projective dimension over {lean}`S`, written as
+$`\operatorname{pd}_S M + \operatorname{depth}_R M = \dim R + 1`. -/
 private theorem projectiveDimension_add_depth_eq (hS : Module.IsCohenMacaulay S S)
     (hw : w ∈ nonZeroDivisors S) (M : ModuleCat.{v} (S ⧸ Ideal.span {w}))
     [Module.Finite (S ⧸ Ideal.span {w}) M] [Nontrivial M]
@@ -91,10 +96,10 @@ private theorem projectiveDimension_add_depth_eq (hS : Module.IsCohenMacaulay S 
     ← ModuleCat.depth_restrictScalars_of_surjective _ Ideal.Quotient.mk_surjective]
   exact ModuleCat.projectiveDimension_add_depth_eq_depth _ hpd
 
-/-- **Modules of projective dimension at most one over `S` are maximal Cohen–Macaulay over
-`S/(w)`.** Let `S` be a Cohen–Macaulay Noetherian local ring and `w` a non-zero-divisor with
-`S/(w)` local. A finitely generated `S/(w)`-module of projective dimension at most one over `S`
-has depth at least `dim S/(w)`. -/
+/-- *Modules of projective dimension at most one over {lean}`S` are maximal Cohen–Macaulay over
+$`S/(w)`.* Let {lean}`S` be a Cohen–Macaulay Noetherian local ring and {lean}`w` a non-zero-divisor
+with $`S/(w)` local. A finitely generated $`S/(w)`-module of projective dimension at most one over
+{lean}`S` has depth at least $`\dim S/(w)`. -/
 theorem ringKrullDim_le_depth_of_hasProjectiveDimensionLE_restrictScalars_quotient
     (hS : Module.IsCohenMacaulay S S) (hw : w ∈ nonZeroDivisors S)
     (M : ModuleCat.{v} (S ⧸ Ideal.span {w})) [Module.Finite (S ⧸ Ideal.span {w}) M]
@@ -111,11 +116,11 @@ theorem ringKrullDim_le_depth_of_hasProjectiveDimensionLE_restrictScalars_quotie
   rw [← h, add_comm]
   exact add_le_add_right hpd _
 
-/-- **Maximal Cohen–Macaulay modules of finite projective dimension over `S` have projective
-dimension at most one.** Let `S` be a Cohen–Macaulay Noetherian local ring and `w` a
-non-zero-divisor with `S/(w)` local. A finitely generated `S/(w)`-module of depth at least
-`dim S/(w)` whose projective dimension over `S` is finite has projective dimension at most one
-over `S`. -/
+/-- *Maximal Cohen–Macaulay modules of finite projective dimension over {lean}`S` have projective
+dimension at most one.* Let {lean}`S` be a Cohen–Macaulay Noetherian local ring and {lean}`w` a
+non-zero-divisor with $`S/(w)` local. A finitely generated $`S/(w)`-module of depth at least
+$`\dim S/(w)` whose projective dimension over {lean}`S` is finite has projective dimension at most
+one over {lean}`S`. -/
 theorem hasProjectiveDimensionLE_restrictScalars_quotient_of_ringKrullDim_le_depth
     (hS : Module.IsCohenMacaulay S S) (hw : w ∈ nonZeroDivisors S)
     (M : ModuleCat.{v} (S ⧸ Ideal.span {w})) [Module.Finite (S ⧸ Ideal.span {w}) M]

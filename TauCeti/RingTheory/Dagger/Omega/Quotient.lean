@@ -12,21 +12,25 @@ public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.TensorProduct.Finite
 
 import TauCeti.RingTheory.Derivation.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentations of universally finite differentials
 
-For a quotient `B = A ⧸ I`, the universally finite differentials of `B` are the quotient of
-`B ⊗[A] Omega R A` by the relations `1 ⊗ d f`, for `f ∈ I`, provided `A` is noetherian and
-`Omega R A` is finite. In particular, the differentials of every dagger algebra are finite.
-This gives presentations by the partial derivatives of the defining equations, without imposing
-smoothness, reducedness or a characteristic-zero hypothesis.
+For a quotient $`B = A / I`, the universally finite differentials of $`B` are the quotient of
+$`B \otimes_A \operatorname{Omega}(R, A)` by the relations $`1 \otimes d f`, for $`f \in I`,
+provided $`A` is noetherian and $`\operatorname{Omega}(R, A)` is finite. In particular, the
+differentials of every dagger algebra are finite. This gives presentations by the partial
+derivatives of the defining equations, without imposing smoothness, reducedness or a
+characteristic-zero hypothesis.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §4.1.
-* E. Grosse-Klönne, *Finiteness of de Rham cohomology in rigid analysis*, Duke Math. J. 113
+* E. Grosse-Klönne, _Finiteness of de Rham cohomology in rigid analysis_, Duke Math. J. 113
   (2002), §1.2.
 -/
 
@@ -101,7 +105,8 @@ local notation "T" => B ⊗[A] Omega R A
 instance : Module.Finite B (Omega R B) :=
   finite_of_surjective (R := R) (Ideal.Quotient.mk_surjective (I := I))
 
-/-- The relations on differentials imposed by the quotient: the span of `1 ⊗ d f`, `f ∈ I`. -/
+/-- The relations on differentials imposed by the quotient: the span of $`1 \otimes d f`,
+$`f \in I`. -/
 noncomputable def quotientRelations : Submodule B T :=
   Submodule.span B (Set.range fun f : I ↦ (1 : B) ⊗ₜ[A] d R A f)
 
@@ -126,7 +131,8 @@ theorem quotientRelations_eq_span (S : Set A) (hS : Ideal.span S = I) :
     rintro _ ⟨f, hf, rfl⟩
     exact Submodule.subset_span ⟨⟨f, hS ▸ Ideal.subset_span hf⟩, rfl⟩
 
-/-- Base change of differentials along the quotient map, sending `b ⊗ d a` to `b • d [a]`. -/
+/-- Base change of differentials along the quotient map, sending $`b \otimes d a` to
+$`b \cdot d [a]`. -/
 noncomputable def quotientMap : T →ₗ[B] Omega R B := by
   letI : Module.Finite A (Omega R B) := Module.Finite.trans B _
   exact (lift ((d R B).compAlgebraMap A)).liftBaseChange B
@@ -166,7 +172,8 @@ private theorem quotientDerivation_mk (a : A) :
   rw [quotientDerivation, Derivation.liftQuotient_mk]
   rfl
 
-/-- The relations `d f`, for `f ∈ I`, are exactly the kernel of base change to `A ⧸ I`. -/
+/-- The relations {forward_lean}`d f`, for $`f \in I`, are exactly the kernel of base change to
+$`A / I`. -/
 theorem ker_quotientMap :
     LinearMap.ker (quotientMap R A I) = quotientRelations R A I := by
   refine le_antisymm ?_ (quotientRelations_le_ker R A I)
@@ -182,7 +189,8 @@ theorem ker_quotientMap :
     Submodule.mkQ_apply] using (LinearMap.congr_fun hid x).symm
 
 /-- The presentation formula for universally finite differentials:
-`Ω¹_{(A/I)/R} ≃ ((A/I) ⊗[A] Ω¹_{A/R}) / ⟨1 ⊗ d f : f ∈ I⟩`. -/
+$`\Omega^1_{(A/I)/R} \simeq ((A/I) \otimes_{A} \Omega^1_{A/R}) / \langle1 \otimes d f : f \in I\rangle`.
+-/
 noncomputable def quotientEquiv :
     (T ⧸ quotientRelations R A I) ≃ₗ[B] Omega R B :=
   (Submodule.quotEquivOfEq _ _ (ker_quotientMap R A I).symm) ≪≫ₗ
@@ -194,7 +202,7 @@ theorem quotientEquiv_mk (x : T) :
     quotientEquiv R A I (Submodule.Quotient.mk x) = quotientMap R A I x := by
   simp [quotientEquiv]
 
-/-- The inverse presentation isomorphism takes the differential of `[a]` to `[1 ⊗ d a]`. -/
+/-- The inverse presentation isomorphism takes the differential of $`[a]` to $`[1 \otimes d a]`. -/
 @[simp]
 theorem quotientEquiv_symm_d_mk (a : A) :
     (quotientEquiv R A I).symm (d R B (Ideal.Quotient.mk I a)) =

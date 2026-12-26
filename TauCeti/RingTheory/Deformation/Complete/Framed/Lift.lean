@@ -9,23 +9,26 @@ public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 public import TauCeti.RingTheory.Deformation.Complete.StrictClass
 public import TauCeti.RingTheory.Deformation.Framed.Lift
 
+set_option doc.verso true
+
 /-!
 # Framed deformations over complete coefficient algebras
 
-A continuous `T`-framed lift is a continuous lift together with a strict frame at every index.
-The simultaneous action `(ρ, α) ↦ (βρβ⁻¹, βα)` defines its strict class over the complete ring.
-The invariant local representative at `t` along `ι` is `α(t)⁻¹ρ(ι(-))α(t)`; it is a continuous
-lift, natural in the coefficient algebra. Forgetting frames gives an unframed strict class,
-and is a bijection when the frame set is empty.
+A continuous $`T`-framed lift is a continuous lift together with a strict frame at every index. The
+simultaneous action $`(\rho, \alpha) \mapsto (\beta\rho\beta^{-1}, \beta\alpha)` defines its strict
+class over the complete ring. The invariant local representative at $`t` along $`\iota` is
+$`\alpha(t)^{-1}\rho(\iota(-))\alpha(t)`; it is a continuous lift, natural in the coefficient
+algebra. Forgetting frames gives an unframed strict class, and is a bijection when the frame set is
+empty.
 
 These constructions extend the Artinian framed API of
-`TauCeti.RingTheory.Deformation.Framed.Lift` and the local-lift construction of
-`TauCeti.RingTheory.Deformation.LocalLift` to complete coefficient algebras.
+{module}`TauCeti.RingTheory.Deformation.Framed.Lift` and the local-lift construction of
+{module -checked}`TauCeti.RingTheory.Deformation.LocalLift` to complete coefficient algebras.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essent. Number Theory 1 (2022), §§3.20–3.23.
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (II)*,
+* T. Gee, _Modularity lifting theorems_, Essent. Number Theory 1 (2022), §§3.20–3.23.
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (II)_,
   Invent. Math. 178 (2009), §4.1.
 -/
 
@@ -332,7 +335,7 @@ theorem localLift_comapFrame (ι : H →ₜ* G) (e : T' → T) (t : T')
 
 end ContinuousFramedStrictClass
 
-/-- The continuous `T`-framed deformation functor on complete coefficient algebras. -/
+/-- The continuous {lean}`T`-framed deformation functor on complete coefficient algebras. -/
 -- Exposed so its object types are continuous framed classes in downstream statements.
 @[expose] def continuousFramedStrictClassFunctor (Λ : Type u) [CommRing Λ] [Algebra Λ k]
     (ρbar : G →* GL n k) (T : Type y) : CompleteLocalAlg Λ k ⥤ Type (max w v x y) where

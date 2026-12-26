@@ -8,40 +8,47 @@ module
 public import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite adele ring along an integral extension of Dedekind domains
 
-Let `B / R` be an integral extension of Dedekind domains with fraction fields `L / K`. Every
-height-one prime `w` of `B` lies over the height-one prime `w.under R` of `R`, and the completion
-maps `K_{w.under R} → L_w` (`HeightOneSpectrum.adicCompletionExtension`) carry integers to
-integers. Placewise, they assemble into a ring homomorphism of finite adele rings
-`𝔸_K^∞ → 𝔸_L^∞`, sending `(a_v)_v` to `(a_{w.under R})_w`. The restricted-product condition is
-preserved because only finitely many primes of `B` lie over each prime of `R`.
+Let $`B / R` be an integral extension of Dedekind domains with fraction fields $`L / K`. Every
+height-one prime $`w` of $`B` lies over the height-one prime $`\operatorname{under}_R(w)` of $`R`,
+and the completion maps $`K_{\operatorname{under}_R(w)} \to L_w`
+({name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension)}`HeightOneSpectrum.adicCompletionExtension`)
+carry integers to integers. Placewise, they assemble into a ring homomorphism of finite adele rings
+$`\mathbb{A}_K^{\infty} \to \mathbb{A}_L^{\infty}`, sending $`(a_v)_v` to
+$`(a_{\operatorname{under}_R(w)})_w`. The restricted-product condition is preserved because only
+finitely many primes of $`B` lie over each prime of $`R`.
 
-This is the map along which the finite adeles and finite ideles of `K` and `L` are compared, for
+This is the map along which the finite adeles and finite ideles of $`K` and $`L` are compared, for
 instance under base change and norm.
 
 ## Main results
 
-* `IsDedekindDomain.finiteAdeleExtension`: the extension map `𝔸_K^∞ →+* 𝔸_L^∞`.
-* `IsDedekindDomain.continuous_finiteAdeleExtension`: it is continuous.
-* `IsDedekindDomain.finiteAdeleExtension_mem_integralAdeles_iff`: it preserves and reflects
+* {forward}`IsDedekindDomain.finiteAdeleExtension`: the extension map a ring homomorphism
+  $`\mathbb{A}_K^{\infty} \to \mathbb{A}_L^{\infty}`.
+* {forward}`IsDedekindDomain.continuous_finiteAdeleExtension`: it is continuous.
+* {forward}`IsDedekindDomain.finiteAdeleExtension_mem_integralAdeles_iff`: it preserves and reflects
   integrality.
-* `IsDedekindDomain.finiteAdeleExtension_algebraMap`: it extends `K → L` along the diagonal
-  embeddings.
-* `IsDedekindDomain.eq_finiteAdeleExtension_of_continuous`: it is the only continuous ring
-  homomorphism with that property, because `K` is dense in its finite adeles.
-* `IsDedekindDomain.finiteAdeleExtension_comp`,
-  `IsDedekindDomain.finiteAdeleExtension_self`: the tower composition and identity laws.
-* `IsDedekindDomain.finiteAdeleExtensionAlgebra`: the induced algebra structure, available in the
-  `FiniteAdeleExtension` scope.
+* {forward}`IsDedekindDomain.finiteAdeleExtension_algebraMap`: it extends $`K \to L` along the
+  diagonal embeddings.
+* {forward}`IsDedekindDomain.eq_finiteAdeleExtension_of_continuous`: it is the only continuous ring
+  homomorphism with that property, because $`K` is dense in its finite adeles.
+* {forward}`IsDedekindDomain.finiteAdeleExtension_comp`,
+  {forward}`IsDedekindDomain.finiteAdeleExtension_self`: the tower composition and identity laws.
+* {forward}`IsDedekindDomain.finiteAdeleExtensionAlgebra`: the induced algebra structure, available
+  in the FiniteAdeleExtension scope.
 
 ## Provenance
 
 The placewise construction follows the FLT project's finite-adele base change
-(`FLT/DedekindDomain/FiniteAdeleRing/BaseChange.lean`, `FiniteAdeleRing.mapRingHom` and its
-continuity lemma; Kevin Buzzard et al., Apache-2.0).
+([FLT/DedekindDomain/FiniteAdeleRing/BaseChange.lean](https://github.com/ImperialCollegeLondon/FLT/blob/main/FLT/DedekindDomain/FiniteAdeleRing/BaseChange.lean),
+the FLT definition FiniteAdeleRing.mapRingHom and its continuity lemma; Kevin Buzzard et al.,
+Apache-2.0).
 -/
 
 public section
@@ -65,9 +72,10 @@ private theorem eventually_mapsTo_adicCompletionExtension :
     HeightOneSpectrum.adicCompletionExtension_mem_adicCompletionIntegers K L (w.under R) w
       ⟨x, hx⟩
 
-/-- The extension map of finite adele rings along an integral extension `B / R` of Dedekind
-domains: the component at a height-one prime `w` of `B` is the image of the component at
-`w.under R` under the completion map `K_{w.under R} → L_w`. -/
+/-- The extension map of finite adele rings along an integral extension $`B / R` of Dedekind
+domains: the component at a height-one prime $`w` of {lean}`B` is the image of the component at
+{name (full := IsDedekindDomain.HeightOneSpectrum.under)}`HeightOneSpectrum.under` of $`w` over $`R`
+under the completion map $`K_{\operatorname{under}_R(w)} \to L_w`. -/
 noncomputable def finiteAdeleExtension : FiniteAdeleRing R K →+* FiniteAdeleRing B L :=
   RestrictedProduct.mapAlongRingHom _ _ (HeightOneSpectrum.under R)
     (HeightOneSpectrum.tendsto_under_cofinite_of_isFractionRing R B K L)
@@ -75,8 +83,8 @@ noncomputable def finiteAdeleExtension : FiniteAdeleRing R K →+* FiniteAdeleRi
     (eventually_mapsTo_adicCompletionExtension R K B L)
 
 variable {R K B L} in
-/-- The component of `finiteAdeleExtension R K B L a` at `w` is the image of the component of `a`
-at `w.under R`. -/
+/-- The component of {lean}`finiteAdeleExtension R K B L a` at {lean}`w` is the image of the
+component of {lean}`a` at {lean}`w.under R`. -/
 @[simp]
 theorem finiteAdeleExtension_apply (a : FiniteAdeleRing R K) (w : HeightOneSpectrum B) :
     finiteAdeleExtension R K B L a w =
@@ -107,7 +115,7 @@ theorem finiteAdeleExtension_mem_integralAdeles_iff {a : FiniteAdeleRing R K} :
   · simpa [HeightOneSpectrum.adicCompletionExtension_mem_adicCompletionIntegers_iff] using
       h (w.under R)
 
-/-- The extension map of finite adele rings extends `K → L` along the diagonal embeddings. -/
+/-- The extension map of finite adele rings extends $`K \to L` along the diagonal embeddings. -/
 @[simp]
 theorem finiteAdeleExtension_algebraMap (x : K) :
     finiteAdeleExtension R K B L (algebraMap K (FiniteAdeleRing R K) x) =
@@ -116,9 +124,9 @@ theorem finiteAdeleExtension_algebraMap (x : K) :
   rw [finiteAdeleExtension_apply, FiniteAdeleRing.algebraMap_apply,
     FiniteAdeleRing.algebraMap_apply, HeightOneSpectrum.adicCompletionExtension_coe]
 
-/-- `finiteAdeleExtension` is the only continuous ring homomorphism of finite adele rings extending
-`K → L` along the diagonal embeddings: by strong approximation `K` is dense in its finite adeles,
-and the finite adeles of `L` are Hausdorff. -/
+/-- {name}`finiteAdeleExtension` is the only continuous ring homomorphism of finite adele rings
+extending $`K \to L` along the diagonal embeddings: by strong approximation {lean}`K` is dense in
+its finite adeles, and the finite adeles of {lean}`L` are Hausdorff. -/
 theorem eq_finiteAdeleExtension_of_continuous {f : FiniteAdeleRing R K →+* FiniteAdeleRing B L}
     (hf : Continuous f)
     (hfK : ∀ x : K, f (algebraMap K _ x) = algebraMap L _ (algebraMap K L x)) :
@@ -126,7 +134,7 @@ theorem eq_finiteAdeleExtension_of_continuous {f : FiniteAdeleRing R K →+* Fin
   DFunLike.coe_injective <| (FiniteAdeleRing.denseRange_algebraMap R K).equalizer hf
     (continuous_finiteAdeleExtension R K B L) (funext fun x ↦ by simp [hfK])
 
-/-- The extension maps of finite adele rings compose in a tower `K ⊆ L ⊆ M`. -/
+/-- The extension maps of finite adele rings compose in a tower $`K \subseteq L \subseteq M`. -/
 @[simp]
 theorem finiteAdeleExtension_comp (C M : Type*) [CommRing C] [IsDedekindDomain C] [Algebra B C]
     [Algebra.IsIntegral B C] [Field M] [Algebra L M] [Algebra B M] [IsScalarTower B L M]
@@ -148,8 +156,8 @@ theorem finiteAdeleExtension_self :
   intro x
   simp
 
-/-- The algebra structure on finite adeles induced by `finiteAdeleExtension`, available in the
-`FiniteAdeleExtension` scope. -/
+/-- The algebra structure on finite adeles induced by {name}`finiteAdeleExtension`, available in the
+FiniteAdeleExtension scope. -/
 @[reducible]
 noncomputable def finiteAdeleExtensionAlgebra :
     Algebra (FiniteAdeleRing R K) (FiniteAdeleRing B L) :=
@@ -160,7 +168,7 @@ scoped[FiniteAdeleExtension] attribute [instance]
 
 open scoped FiniteAdeleExtension
 
-/-- The algebra map of `finiteAdeleExtensionAlgebra` is the finite extension map. -/
+/-- The algebra map of {name}`finiteAdeleExtensionAlgebra` is the finite extension map. -/
 @[simp]
 theorem algebraMap_finiteAdeleExtensionAlgebra :
     algebraMap (FiniteAdeleRing R K) (FiniteAdeleRing B L) =

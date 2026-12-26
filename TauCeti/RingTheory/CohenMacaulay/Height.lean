@@ -9,38 +9,41 @@ public import TauCeti.RingTheory.CohenMacaulay.Basic
 public import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.Depth.WeaklyRegular
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height and coheight of primes in a Cohen–Macaulay local ring
 
-In a Noetherian local ring `R` that is Cohen–Macaulay over itself, every prime `p` satisfies
-`ht p + dim (R ⧸ p) = dim R` (Stacks, Lemma 10.103.10 (0AAF)). The inequality `≤` holds in every
-ring (`Ideal.height_add_ringKrullDim_quotient_le`); the Cohen–Macaulay hypothesis gives the
-reverse one. Without it the equation fails: in a local ring whose spectrum is a plane meeting a
-line at a point, a minimal prime `p` cutting out the line has `ht p + dim (R ⧸ p) = 1 < 2`.
+In a Noetherian local ring $`R` that is Cohen–Macaulay over itself, every prime $`p` satisfies
+$`ht p + \dim (R / p) = \dim R` (Stacks, Lemma 10.103.10 (0AAF)). The inequality $`\le` holds in
+every ring ({name}`Ideal.height_add_ringKrullDim_quotient_le`); the Cohen–Macaulay hypothesis gives
+the reverse one. Without it the equation fails: in a local ring whose spectrum is a plane meeting a
+line at a point, a minimal prime $`p` cutting out the line has $`ht p + \dim (R / p) = 1 < 2`.
 
-The proof chooses an `R`-regular sequence `r₁, …, rₖ` in `p` of maximal length. Its length is at
-most `ht p`, and by maximality every element of `p` is a zero divisor on `N = R ⧸ (r₁, …, rₖ)`.
-By prime avoidance `p` lies in an associated prime of `N`. Now `N` is again Cohen–Macaulay, of
-dimension `dim R - k`, so it has no embedded primes, and `p` is itself associated to `N`. By
-unmixedness `dim (R ⧸ p) = dim N = dim R - k ≥ dim R - ht p`.
+The proof chooses an $`R`-regular sequence $`r_1, \ldots, r_k` in $`p` of maximal length. Its length
+is at most $`\operatorname{ht}(p)`, and by maximality every element of $`p` is a zero divisor on
+$`N = R / (r_1, \ldots, r_k)`. By prime avoidance $`p` lies in an associated prime of $`N`. Now $`N`
+is again Cohen–Macaulay, of dimension $`\dim R - k`, so it has no embedded primes, and $`p` is
+itself associated to $`N`. By unmixedness $`\dim (R / p) = \dim N = \dim R - k \ge \dim R - ht p`.
 
 This is the dimension formula that makes Cohen–Macaulay rings catenary: applied in the
 localizations of a Cohen–Macaulay ring, it says that heights add along chains of primes.
 
 ## Main results
 
-* `Module.IsCohenMacaulay.exists_isRegular_isAssociatedPrime`: every prime `p` is associated to
-  `R ⧸ (r₁, …, rₖ)` for an `R`-regular sequence `r₁, …, rₖ` in `p` of length at most `ht p`, so
-  `R ⧸ p` embeds into this quotient.
-* `Module.IsCohenMacaulay.height_add_ringKrullDim_quotient`: for a Noetherian local ring `R`
-  that is Cohen–Macaulay over itself and a prime `p`, `ht p + dim (R ⧸ p) = dim R`
-  (Stacks, Lemma 10.103.10 (0AAF)).
+* {forward}`Module.IsCohenMacaulay.exists_isRegular_isAssociatedPrime`: every prime $`p` is
+  associated to $`R / (r_1, \ldots, r_k)` for an $`R`-regular sequence $`r_1, \ldots, r_k` in $`p`
+  of length at most $`\operatorname{ht}(p)`, so $`R / p` embeds into this quotient.
+* {forward}`Module.IsCohenMacaulay.height_add_ringKrullDim_quotient`: for a Noetherian local ring
+  $`R` that is Cohen–Macaulay over itself and a prime $`p`, $`ht p + \dim (R / p) = \dim R` (Stacks,
+  Lemma 10.103.10 (0AAF)).
 
 ## References
 
 * [Stacks Project, Lemma 10.103.10](https://stacks.math.columbia.edu/tag/0AAF).
-* H. Matsumura, *Commutative Ring Theory*, Theorem 17.4 (i).
+* H. Matsumura, _Commutative Ring Theory_, Theorem 17.4 (i).
 -/
 
 public section
@@ -53,9 +56,10 @@ namespace Module.IsCohenMacaulay
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- In a Noetherian local ring `R` that is Cohen–Macaulay over itself, every prime `p` is an
-associated prime of `N = R ⧸ (r₁, …, rₖ)` for some `R`-regular sequence `r₁, …, rₖ` in `p` of
-length at most `ht p`. In particular `R ⧸ p` embeds into `N`. -/
+/-- In a Noetherian local ring {lean}`R` that is Cohen–Macaulay over itself, every prime {lean}`p`
+is an associated prime of $`N = R / (r_1, \ldots, r_k)` for some {lean}`R`-regular sequence
+$`r_1, \ldots, r_k` in {lean}`p` of length at most $`\operatorname{ht}(p)`. In particular $`R / p`
+embeds into $`N`. -/
 theorem exists_isRegular_isAssociatedPrime (h : IsCohenMacaulay R R) (p : Ideal R) [p.IsPrime] :
     ∃ rs : List R, IsRegular R rs ∧ (∀ r ∈ rs, r ∈ p) ∧ (rs.length : ℕ∞) ≤ p.height ∧
       IsAssociatedPrime p (R ⧸ ofList rs • (⊤ : Submodule R R)) := by
@@ -93,9 +97,10 @@ theorem exists_isRegular_isAssociatedPrime (h : IsCohenMacaulay R R) (p : Ideal 
     le_antisymm ((hN.associatedPrimes_eq_minimalPrimes ▸ hq).2 ⟨inferInstance, hann⟩ hpq) hpq
   exact ⟨rs, regR, mem, hlen ▸ hbound, AssociatedPrimes.mem_iff.1 (hqp ▸ hq)⟩
 
-/-- **The dimension formula in a Cohen–Macaulay local ring.** For a Noetherian local ring `R`
-that is Cohen–Macaulay over itself and a prime `p` of `R`, `ht p + dim (R ⧸ p) = dim R`.
-Stacks, Lemma 10.103.10 (0AAF); H. Matsumura, *Commutative Ring Theory*, Theorem 17.4 (i). -/
+/-- *The dimension formula in a Cohen–Macaulay local ring.* For a Noetherian local ring {lean}`R`
+that is Cohen–Macaulay over itself and a prime {lean}`p` of {lean}`R`,
+$`ht p + \dim (R / p) = \dim R`. Stacks, Lemma 10.103.10 (0AAF); H. Matsumura, _Commutative Ring
+Theory_, Theorem 17.4 (i). -/
 @[stacks 0AAF]
 theorem height_add_ringKrullDim_quotient (h : IsCohenMacaulay R R) (p : Ideal R) [p.IsPrime] :
     p.height + ringKrullDim (R ⧸ p) = ringKrullDim R := by

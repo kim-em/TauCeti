@@ -7,21 +7,24 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 
+set_option doc.verso true
+
 /-!
 # Power residues and powers in an adic completion
 
-For a height-one prime `v` of a Dedekind domain `R` with fraction field `K`, an element
-`a ∈ R` outside `v` is an `n`-th power in `K_v` exactly when its residue is an `n`-th power,
-provided `n` is outside `v`. No finiteness assumption on the residue field is needed.
+For a height-one prime $`v` of a Dedekind domain $`R` with fraction field $`K`, an element
+$`a \in R` outside $`v` is an $`n`-th power in $`K_v` exactly when its residue is an $`n`-th power,
+provided $`n` is outside $`v`. No finiteness assumption on the residue field is needed.
 
-This compares the power residue conditions in Kummer theory with local power conditions.
-The residue-field identification is `residueFieldEquivAdicCompletionIntegers`, and lifting
-uses `TauCeti.HenselianLocalRing.exists_pow_eq_of_residue_pow_eq`.
+This compares the power residue conditions in Kummer theory with local power conditions. The
+residue-field identification is
+{name (full := IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletionIntegers)}`residueFieldEquivAdicCompletionIntegers`,
+and lifting uses {name}`TauCeti.HenselianLocalRing.exists_pow_eq_of_residue_pow_eq`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Lemma 6.3.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §4 (Hensel's lemma).
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Lemma 6.3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §4 (Hensel's lemma).
 -/
 
 public section
@@ -33,8 +36,8 @@ open IsLocalRing
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-/-- An element outside `v` is an `n`-th power in the adic completion exactly when its residue
-is an `n`-th power, for `n` outside `v`. -/
+/-- An element outside {lean}`v` is an {lean}`n`-th power in the adic completion exactly when its
+residue is an {lean}`n`-th power, for {lean}`n` outside {lean}`v`. -/
 theorem exists_pow_eq_adicCompletion_iff (v : HeightOneSpectrum R) {n : ℕ} {a : R}
     (hn : (n : R) ∉ v.asIdeal) (ha : a ∉ v.asIdeal) :
     (∃ x : v.adicCompletion K, x ^ n = algebraMap R (v.adicCompletion K) a) ↔

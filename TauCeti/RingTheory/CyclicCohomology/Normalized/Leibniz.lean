@@ -9,39 +9,45 @@ public import TauCeti.RingTheory.CyclicCohomology.Normalized.Antisymmetrization
 public import TauCeti.RingTheory.CyclicCohomology.Normalized.TailInsertion
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz relation for antisymmetrized Hochschild classes
 
-For a commutative algebra `A` over `R`, the antisymmetrized Hochschild classes
-`ε(a₀; a₁, …, aₙ)`, the classes of `∑_σ sgn(σ) a₀ ⊗ a_σ(1) ⊗ ⋯ ⊗ a_σ(n)`, satisfy the Leibniz rule
-in every noninitial slot:
+For a commutative algebra $`A` over $`R`, the antisymmetrized Hochschild classes
+$`\varepsilon(a_0; a_1, \ldots, a_n)`, the classes of
+$`\sum_{\sigma} \operatorname{sgn}(\sigma) a_0 \otimes a_{\sigma}(1) \otimes \cdots \otimes a_{\sigma}(n)`,
+satisfy the Leibniz rule in every noninitial slot:
 
-`ε(a₀; …, x y, …) = ε(a₀ x; …, y, …) + ε(a₀ y; …, x, …)`.
+$`\varepsilon(a_0; \ldots, x y, \ldots) = \varepsilon(a_0 x; \ldots, y, \ldots) + \varepsilon(a_0 y; \ldots, x, \ldots)`.
 
-This is the relation `a₀ d(xy) = a₀ x dy + a₀ y dx` of Kähler forms, needed for the
+This is the relation $`a_0 d(xy) = a_0 x dy + a_0 y dx` of Kähler forms, needed for the
 antisymmetrization map to descend to exterior powers of Kähler differentials.
 
-The antisymmetrized chain with first noninitial entry `x` is the signed tail insertion of `x`
-into the antisymmetrized chain of the remaining entries
-(`antisymmetrizedChain_cons`). Signed tail insertion anticommutes with the Hochschild boundary
-(`b_comp_signedTailInsertion`), so the degree-one relation, in which the defect is the boundary
-of `a₀ ⊗ x ⊗ y`, propagates to the last slot in every degree, and alternation moves it to any
-slot.
+The antisymmetrized chain with first noninitial entry $`x` is the signed tail insertion of $`x` into
+the antisymmetrized chain of the remaining entries
+({forward (full := TauCeti.normalizedHochschildChains.antisymmetrizedChain_cons)}`antisymmetrizedChain_cons`).
+Signed tail insertion anticommutes with the Hochschild boundary
+({name (full := TauCeti.normalizedHochschildChains.b_comp_signedTailInsertion)}`b_comp_signedTailInsertion`),
+so the degree-one relation, in which the defect is the boundary of $`a_0 \otimes x \otimes y`,
+propagates to the last slot in every degree, and alternation moves it to any slot.
 
 ## Main results
 
-* `TauCeti.normalizedHochschildChains.antisymmetrizedChain_cons`: antisymmetrization by insertion.
-* `TauCeti.normalizedHochschildChains.exists_antisymmetrizedChain_snoc_mul_sub_eq_b`: the Leibniz
-  defect in the last slot is a boundary.
-* `TauCeti.normalizedHochschildChains.antisymmetrizedClass_snoc_mul`,
-  `TauCeti.normalizedHochschildChains.antisymmetrizedClass_update_mul`: the Leibniz rule for the
-  homology classes, in the last slot and in any slot.
-* `TauCeti.normalizedHochschildChains.antisymmetrizedClass_one_mul`: the degree-one case.
+* {forward}`TauCeti.normalizedHochschildChains.antisymmetrizedChain_cons`: antisymmetrization by
+  insertion.
+* {forward}`TauCeti.normalizedHochschildChains.exists_antisymmetrizedChain_snoc_mul_sub_eq_b`: the
+  Leibniz defect in the last slot is a boundary.
+* {forward}`TauCeti.normalizedHochschildChains.antisymmetrizedClass_snoc_mul`,
+  {forward}`TauCeti.normalizedHochschildChains.antisymmetrizedClass_update_mul`: the Leibniz rule
+  for the homology classes, in the last slot and in any slot.
+* {forward}`TauCeti.normalizedHochschildChains.antisymmetrizedClass_one_mul`: the degree-one case.
 
 ## References
 
-* V. Ginzburg, *Lectures on noncommutative geometry*, arXiv:math/0506603, §9.2.
+* V. Ginzburg, _Lectures on noncommutative geometry_, arXiv:math/0506603, §9.2.
 -/
 
 public section
@@ -56,8 +62,8 @@ section Chain
 
 variable (R A : Type*) [CommRing R] [AddCommGroup A] [Module R A] [One A]
 
-/-- The antisymmetrized chain with first noninitial entry `x` is the signed tail insertion of `x`
-into the antisymmetrized chain of the remaining entries. -/
+/-- The antisymmetrized chain with first noninitial entry {lean}`x` is the signed tail insertion of
+{lean}`x` into the antisymmetrized chain of the remaining entries. -/
 theorem antisymmetrizedChain_cons (n : ℕ) (a₀ x : A) (a : Fin n → A) :
     antisymmetrizedChain R A (n + 1) a₀ (Fin.cons x a) =
       signedTailInsertion R A n x (antisymmetrizedChain R A n a₀ a) := by
@@ -72,8 +78,9 @@ end Chain
 
 variable (R A : Type*) [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **The Leibniz defect is a boundary.** In the last noninitial slot,
-`ε(a₀; a, x y) - ε(a₀ x; a, y) - ε(a₀ y; a, x)` is the Hochschild boundary of a chain. -/
+/-- *The Leibniz defect is a boundary.* In the last noninitial slot,
+$`\varepsilon(a_0; a, x y) - \varepsilon(a_0 x; a, y) - \varepsilon(a_0 y; a, x)` is the Hochschild
+boundary of a chain. -/
 theorem exists_antisymmetrizedChain_snoc_mul_sub_eq_b (n : ℕ) (a₀ x y : A) (a : Fin n → A) :
     ∃ h, antisymmetrizedChain R A (n + 1) a₀ (Fin.snoc a (x * y)) -
         antisymmetrizedChain R A (n + 1) (a₀ * x) (Fin.snoc a y) -
@@ -95,8 +102,9 @@ theorem exists_antisymmetrizedChain_snoc_mul_sub_eq_b (n : ℕ) (a₀ x y : A) (
 
 open CategoryTheory
 
-/-- **The Leibniz rule in the last slot**:
-`ε(a₀; a, x y) = ε(a₀ x; a, y) + ε(a₀ y; a, x)` in Hochschild homology. -/
+/-- *The Leibniz rule in the last slot*:
+$`\varepsilon(a_0; a, x y) = \varepsilon(a_0 x; a, y) + \varepsilon(a_0 y; a, x)` in Hochschild
+homology. -/
 theorem antisymmetrizedClass_snoc_mul (n : ℕ) (a₀ x y : A) (a : Fin n → A) :
     antisymmetrizedClass R A (n + 1) a₀ (Fin.snoc a (x * y)) =
       antisymmetrizedClass R A (n + 1) (a₀ * x) (Fin.snoc a y) +
@@ -122,8 +130,9 @@ theorem antisymmetrizedClass_one_mul (a₀ x y : A) :
         antisymmetrizedClass R A 1 (a₀ * y) (fun _ ↦ x) := by
   simpa only [Fin.snoc_zero] using antisymmetrizedClass_snoc_mul R A 0 a₀ x y Fin.elim0
 
-/-- **The Leibniz rule in every slot**: with the `i`-th noninitial entry replaced,
-`ε(a₀; …, x y, …) = ε(a₀ x; …, y, …) + ε(a₀ y; …, x, …)` in Hochschild homology. -/
+/-- *The Leibniz rule in every slot*: with the {lean}`i`-th noninitial entry replaced,
+$`\varepsilon(a_0; \ldots, x y, \ldots) = \varepsilon(a_0 x; \ldots, y, \ldots) + \varepsilon(a_0 y; \ldots, x, \ldots)`
+in Hochschild homology. -/
 theorem antisymmetrizedClass_update_mul (n : ℕ) (a₀ x y : A) (a : Fin (n + 1) → A)
     (i : Fin (n + 1)) :
     antisymmetrizedClass R A (n + 1) a₀ (update a i (x * y)) =

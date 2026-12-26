@@ -11,41 +11,45 @@ import TauCeti.RingTheory.Depth.WeaklyRegular
 import TauCeti.RingTheory.KrullDimension.Module
 import TauCeti.RingTheory.Localization.Module
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing a Cohen–Macaulay module
 
-Let `M` be a finite Cohen–Macaulay module over a Noetherian local ring `R`. Then for every prime
-`p` of `R`, the localization `M_p` is a Cohen–Macaulay module over `R_p` (Stacks, Lemma 10.103.11
-(0AAG)). This is what makes the two usual definitions of a Cohen–Macaulay ring agree: asking
-that `R_m` be Cohen–Macaulay at every maximal ideal `m`, or that `R_p` be Cohen–Macaulay at every
-prime `p`. Over a Noetherian local ring it also shows that a finite Cohen–Macaulay module satisfies
-every Serre condition `(S_n)` (`Module.IsCohenMacaulay.satisfiesSerreS`).
+Let $`M` be a finite Cohen–Macaulay module over a Noetherian local ring $`R`. Then for every prime
+$`p` of $`R`, the localization $`M_p` is a Cohen–Macaulay module over $`R_p` (Stacks, Lemma
+10.103.11 (0AAG)). This is what makes the two usual definitions of a Cohen–Macaulay ring agree:
+asking that $`R_m` be Cohen–Macaulay at every maximal ideal $`m`, or that $`R_p` be Cohen–Macaulay
+at every prime $`p`. Over a Noetherian local ring it also shows that a finite Cohen–Macaulay module
+satisfies every Serre condition $`(S_n)`
+({name (scope := "TauCeti.RingTheory.SerreCondition.Basic")}`Module.IsCohenMacaulay.satisfiesSerreS`).
 
 ## Proof
 
-We follow Matsumura's argument, by induction on `n = depth M_p`. If `n = 0`, then `p` is an
-associated prime of `M`. A Cohen–Macaulay module has no embedded primes, so `p` is minimal in the
-support of `M`, and the support of `M_p` is the closed point alone; a module with
-zero-dimensional support is Cohen–Macaulay. If `n > 0`, then `p` is not an associated prime of
-`M`. No associated prime of `M` contains `p` either: being minimal in the support, it would equal
-`p`. Prime avoidance gives an `M`-regular `x ∈ p`. Then `M ⧸ x M` is Cohen–Macaulay over `R`, and
-its localization `M_p ⧸ x M_p` has depth `n - 1`, so it is Cohen–Macaulay over `R_p` by induction.
-Since `x` stays regular on `M_p`, the module `M_p` is Cohen–Macaulay.
+We follow Matsumura's argument, by induction on $`n = \operatorname{depth}(M_p)`. If $`n = 0`, then
+$`p` is an associated prime of $`M`. A Cohen–Macaulay module has no embedded primes, so $`p` is
+minimal in the support of $`M`, and the support of $`M_p` is the closed point alone; a module with
+zero-dimensional support is Cohen–Macaulay. If $`n > 0`, then $`p` is not an associated prime of
+$`M`. No associated prime of $`M` contains $`p` either: being minimal in the support, it would equal
+$`p`. Prime avoidance gives an $`M`-regular $`x \in p`. Then $`M / x M` is Cohen–Macaulay over $`R`,
+and its localization $`M_p / x M_p` has depth $`n - 1`, so it is Cohen–Macaulay over $`R_p` by
+induction. Since $`x` stays regular on $`M_p`, the module $`M_p` is Cohen–Macaulay.
 
 ## Main results
 
-* `Module.IsCohenMacaulay.localizedModule`: the localization of a finite Cohen–Macaulay module
-  over a Noetherian local ring at a prime is Cohen–Macaulay.
-* `Module.isCohenMacaulay_localizedModule_of_mem_minimalPrimes`: the localization of a finite
-  module at a minimal prime of its support is Cohen–Macaulay.
-* `Module.isCohenMacaulay_iff_of_isLocalizedModule`: whether `M_p` is Cohen–Macaulay can be
-  tested on any localization map `M → N` at `p`, over any localization of the ring at `p`.
+* {forward}`Module.IsCohenMacaulay.localizedModule`: the localization of a finite Cohen–Macaulay
+  module over a Noetherian local ring at a prime is Cohen–Macaulay.
+* {forward}`Module.isCohenMacaulay_localizedModule_of_mem_minimalPrimes`: the localization of a
+  finite module at a minimal prime of its support is Cohen–Macaulay.
+* {forward}`Module.isCohenMacaulay_iff_of_isLocalizedModule`: whether $`M_p` is Cohen–Macaulay can
+  be tested on any localization map $`M \to N` at $`p`, over any localization of the ring at $`p`.
 
 ## References
 
 * [Stacks Project, Lemma 10.103.11](https://stacks.math.columbia.edu/tag/0AAG)
-* H. Matsumura, *Commutative Ring Theory*, Theorem 17.3 (iii).
+* H. Matsumura, _Commutative Ring Theory_, Theorem 17.3 (iii).
 -/
 
 public section
@@ -60,8 +64,9 @@ section NoetherianRing
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 
-/-- Let `M` be a finite module over a Noetherian ring and `p` a minimal prime of the support of `M`.
-Then `M_p` is a Cohen–Macaulay module over `R_p`: its support is the closed point alone. -/
+/-- Let {lean}`M` be a finite module over a Noetherian ring and {lean}`p` a minimal prime of the
+support of {lean}`M`. Then $`M_p` is a Cohen–Macaulay module over $`R_p`: its support is the closed
+point alone. -/
 theorem isCohenMacaulay_localizedModule_of_mem_minimalPrimes {M : Type v} [AddCommGroup M]
     [Module R M] [Module.Finite R M] {p : Ideal R} [p.IsPrime]
     (hp : p ∈ (annihilator R M).minimalPrimes) :
@@ -80,10 +85,11 @@ variable {R : Type u} [CommRing R] (p : Ideal R) [p.IsPrime] {B : Type v} [CommR
   [Module R M] {N : Type w} [AddCommGroup N] [Module R N] [Module B N] [IsScalarTower R B N]
   [Small.{w} B]
 
-/-- Being Cohen–Macaulay at a prime `p` does not depend on how the localization is presented. Let
-`B` be a localization of a commutative ring `R` at `p`, and let `f : M → N` exhibit the `B`-module
-`N` as the localization of an `R`-module `M` at `p`. Then `N` is Cohen–Macaulay over `B`
-exactly when `LocalizedModule p.primeCompl M` is Cohen–Macaulay over `Localization.AtPrime p`. For
+/-- Being Cohen–Macaulay at a prime {lean}`p` does not depend on how the localization is presented.
+Let {lean}`B` be a localization of a commutative ring {lean}`R` at {lean}`p`, and let $`f : M \to N`
+exhibit the {lean}`B`-module {lean}`N` as the localization of an {lean}`R`-module {lean}`M` at
+{lean}`p`. Then {lean}`N` is Cohen–Macaulay over {lean}`B` exactly when
+{lean}`LocalizedModule p.primeCompl M` is Cohen–Macaulay over {lean}`Localization.AtPrime p`. For
 instance, this applies to the stalks of a quasi-coherent module on a scheme. -/
 theorem isCohenMacaulay_iff_of_isLocalizedModule (f : M →ₗ[R] N)
     [IsLocalizedModule p.primeCompl f] :
@@ -102,7 +108,8 @@ section LocalizedModule
 
 variable [Small.{v} R]
 
-/-- The induction behind `Module.IsCohenMacaulay.localizedModule`, on the depth `n` of `M_p`. -/
+/-- The induction behind {forward}`Module.IsCohenMacaulay.localizedModule`, on the depth {lean}`n`
+of $`M_p`. -/
 private theorem IsCohenMacaulay.localizedModule_of_depth_eq {p : Ideal R} [p.IsPrime] (n : ℕ)
     {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M] (h : IsCohenMacaulay R M)
     (hn : depth (ModuleCat.of (Localization.AtPrime p) (LocalizedModule p.primeCompl M)) = n) :
@@ -145,8 +152,8 @@ private theorem IsCohenMacaulay.localizedModule_of_depth_eq {p : Ideal R} [p.IsP
         exact WithTop.add_right_cancel ENat.one_ne_top hsucc)
     exact (isCohenMacaulay_quotSMulTop_iff regₚ hx).1 ((LinearEquiv.isCohenMacaulay_iff e).1 hquot)
 
-/-- The localization of a finite Cohen–Macaulay module over a Noetherian local ring at a prime `p`
-is a Cohen–Macaulay module over `R_p`. Stacks, Lemma 10.103.11 (0AAG). -/
+/-- The localization of a finite Cohen–Macaulay module over a Noetherian local ring at a prime
+{lean}`p` is a Cohen–Macaulay module over $`R_p`. Stacks, Lemma 10.103.11 (0AAG). -/
 @[stacks 0AAG]
 theorem IsCohenMacaulay.localizedModule {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (h : IsCohenMacaulay R M) (p : Ideal R) [p.IsPrime] :

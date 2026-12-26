@@ -7,26 +7,30 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IntegralIdeal
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite adelic fractional ideals
 
-For a nonzero fractional ideal `I`, its finite adelic extension `finiteAdelicIdeal I` is the
-module `I Ô` over the integral finite adeles. It is defined independently of a generator.
-Any finite idele `t` representing `I` gives its usual local divisibility criterion, and exhibits
-`I Ô` as the image `t Ô` of the integral finite adeles under multiplication by `t`, and as the
-preimage of `Ô` under multiplication by `t⁻¹`; so `I Ô` is open and closed, and compact when the
-local integer rings are. A finite adele supported at one place `v` lies in `I Ô` exactly when its
-`v`-component has valuation at most `exp (-ord_v I)`
-(`IsDedekindDomain.FiniteAdeleRing.single_mem_finiteAdelicIdeal_iff`). Since `I Ô` is open and
-`K` is dense in `𝔸_f`, every finite adele differs from some `x ∈ K` by an element of `I Ô`, that
-is, `K + I Ô = 𝔸_f`
-(`IsDedekindDomain.FiniteAdeleRing.exists_sub_algebraMap_mem_finiteAdelicIdeal`).
+For a nonzero fractional ideal $`I`, its finite adelic extension
+{forward}`IsDedekindDomain.FiniteAdeleRing.finiteAdelicIdeal` of $`I` is the module $`I \hat{O}`
+over the integral finite adeles. It is defined independently of a generator. Any finite idele $`t`
+representing $`I` gives its usual local divisibility criterion, and exhibits $`I \hat{O}` as the
+image $`t \hat{O}` of the integral finite adeles under multiplication by $`t`, and as the preimage
+of {forward_lean}`Ô` under multiplication by $`t^{-1}`; so $`I \hat{O}` is open and closed, and
+compact when the local integer rings are. A finite adele supported at one place $`v` lies in
+$`I \hat{O}` exactly when its $`v`-component has valuation at most $`\exp(-\operatorname{ord}_v I)`
+({forward}`IsDedekindDomain.FiniteAdeleRing.single_mem_finiteAdelicIdeal_iff`). Since $`I \hat{O}`
+is open and $`K` is dense in $`\mathbb{A}_f`, every finite adele differs from some $`x \in K` by an
+element of $`I \hat{O}`, that is, $`K + I \hat{O} = \mathbb{A}_f`
+({forward}`IsDedekindDomain.FiniteAdeleRing.exists_sub_algebraMap_mem_finiteAdelicIdeal`).
 
 ## References
 
-* `exists_sub_algebraMap_mem_finiteAdelicIdeal` is based on
-  https://github.com/TauCetiProject/TauCeti/pull/47174 by Dharmavati213.
+* {forward (full := IsDedekindDomain.FiniteAdeleRing.exists_sub_algebraMap_mem_finiteAdelicIdeal)}`exists_sub_algebraMap_mem_finiteAdelicIdeal`
+  is based on https://github.com/TauCetiProject/TauCeti/pull/47174 by Dharmavati213.
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- The finite adelic extension `I Ô` of a nonzero fractional ideal. Divisibility by every
-finite idele representing `I` makes this definition independent of any choice of generator. -/
+/-- The finite adelic extension $`I \hat{O}` of a nonzero fractional ideal. Divisibility by every
+finite idele representing {lean}`I` makes this definition independent of any choice of generator. -/
 def finiteAdelicIdeal (I : (FractionalIdeal R⁰ K)ˣ) :
     Submodule (integralAdeles R K) 𝔸ᶠ[R, K] where
   carrier := {x | ∀ t : 𝔸ᶠ[R, K]ˣ, toFractionalIdeal t = I →
@@ -85,7 +89,9 @@ theorem algebraMap_mem_finiteAdelicIdeal_iff (I : (FractionalIdeal R⁰ K)ˣ) (a
   simpa [mul_apply, algebraMap_apply, algebraMap_adicCompletion, ht] using
     (mem_toFractionalIdeal_iff t (a := a)).symm
 
-/-- At a point of `K`, the indicator of an adelic ideal `I Ô` is the indicator of `I`. -/
+/-- At a point of {lean}`K`, the indicator of an adelic ideal $`I \hat{O}` is the indicator of
+{lean}`I`.
+-/
 theorem indicator_finiteAdelicIdeal_algebraMap {M : Type*} [Zero M]
     (I : (FractionalIdeal R⁰ K)ˣ) (g : 𝔸ᶠ[R, K] → M) (γ : K) :
     (finiteAdelicIdeal I : Set 𝔸ᶠ[R, K]).indicator g (algebraMap K 𝔸ᶠ[R, K] γ) =
@@ -93,7 +99,7 @@ theorem indicator_finiteAdelicIdeal_algebraMap {M : Type*} [Zero M]
   classical
   simp only [Set.indicator_apply, SetLike.mem_coe, algebraMap_mem_finiteAdelicIdeal_iff]
 
-/-- The indicator of a coset `y + I Ô` depends only on the coset. -/
+/-- The indicator of a coset $`y + I \hat{O}` depends only on the coset. -/
 theorem indicator_finiteAdelicIdeal_sub_congr {M : Type*} [Zero M] [One M]
     (I : (FractionalIdeal R⁰ K)ˣ) {y y' : 𝔸ᶠ[R, K]} (h : y - y' ∈ finiteAdelicIdeal I)
     (x : 𝔸ᶠ[R, K]) :
@@ -168,9 +174,9 @@ theorem closure_image_algebraMap_fractionalIdeal (I : (FractionalIdeal R⁰ K)ˣ
   exact le_antisymm (closure_minimal Set.inter_subset_left (isClosed_finiteAdelicIdeal I))
     ((denseRange_algebraMap R K).open_subset_closure_inter (isOpen_finiteAdelicIdeal I))
 
-/-- **Approximation modulo an adelic ideal**: `K + I Ô` is the whole finite adele ring, that is,
-every finite adele differs from the diagonal image of some `x ∈ K` by an element of `I Ô`. For
-`I = R` this is `exists_sub_algebraMap_mem_integralAdeles`. -/
+/-- *Approximation modulo an adelic ideal*: $`K + I \hat{O}` is the whole finite adele ring, that
+is, every finite adele differs from the diagonal image of some $`x \in K` by an element of
+$`I \hat{O}`. For $`I = R` this is {name}`exists_sub_algebraMap_mem_integralAdeles`. -/
 theorem exists_sub_algebraMap_mem_finiteAdelicIdeal (I : (FractionalIdeal R⁰ K)ˣ)
     (a : 𝔸ᶠ[R, K]) : ∃ x : K, a - algebraMap K 𝔸ᶠ[R, K] x ∈ finiteAdelicIdeal I := by
   have hopen : IsOpen ((fun y : 𝔸ᶠ[R, K] ↦ a - y) ⁻¹' (finiteAdelicIdeal I : Set 𝔸ᶠ[R, K])) :=
@@ -180,9 +186,9 @@ theorem exists_sub_algebraMap_mem_finiteAdelicIdeal (I : (FractionalIdeal R⁰ K
     exact zero_mem _
   exact (denseRange_algebraMap R K).exists_mem_open hopen ⟨a, ha⟩
 
-/-- **Local membership in an adelic ideal.** The finite adele supported at the single place `v`
-with `v`-component `x` lies in `I Ô` exactly when `x` lies in the `v`-adic completion of `I`, that
-is, when `Valued.v x ≤ exp (-ord_v I)`. -/
+/-- *Local membership in an adelic ideal.* The finite adele supported at the single place {lean}`v`
+with {lean}`v`-component {lean}`x` lies in $`I \hat{O}` exactly when {lean}`x` lies in the
+{lean}`v`-adic completion of {lean}`I`, that is, when $`v(x) \le \exp(-\operatorname{ord}_v I)`. -/
 @[simp]
 theorem single_mem_finiteAdelicIdeal_iff (I : (FractionalIdeal R⁰ K)ˣ) (v : HeightOneSpectrum R)
     (x : v.adicCompletion K) :

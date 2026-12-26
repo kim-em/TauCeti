@@ -7,24 +7,27 @@ module
 
 public import TauCeti.RingTheory.Dagger.WeakCompletion.Quotient
 import TauCeti.RingTheory.AdicCompletion.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parameter-adic completion of a weak completion
 
-The parameter-adic completion of the Monsky–Washnitzer weak completion `S†`
-is canonically the parameter-adic completion of `S` as an `S†`-algebra
-(`adicCompletionEquiv`), and on each quotient is the parameter-power quotient
-comparison.
+The parameter-adic completion of the Monsky–Washnitzer weak completion $`S^\dagger` is canonically
+the parameter-adic completion of $`S` as an $`S^\dagger`-algebra
+({forward (full := TauCeti.Dagger.weakCompletion.adicCompletionEquiv)}`adicCompletionEquiv`), and on
+each quotient is the parameter-power quotient comparison.
 
 This is an algebraic comparison of completions. No noetherianity,
 completeness of the coefficient ring, or regularity of the parameter is needed.
 It follows from the parameter-power quotient isomorphisms through
-`AdicCompletion.mapₐ_bijective`.
+{name}`AdicCompletion.mapₐ_bijective`.
 
 ## References
 
-* P. Monsky and G. Washnitzer, *Formal cohomology. I*, Ann. of Math. 88 (1968), §2.
-* M. van der Put, *The cohomology of Monsky and Washnitzer*, Mém. Soc. Math. France 23
+* P. Monsky and G. Washnitzer, _Formal cohomology. I_, Ann. of Math. 88 (1968), §2.
+* M. van der Put, _The cohomology of Monsky and Washnitzer_, Mém. Soc. Math. France 23
   (1986), §2, (2.1)–(2.2), for weak completions and their quotient presentations.
 -/
 
@@ -81,8 +84,8 @@ private theorem adicCompletionEquivAux_algebraMap (z : weakCompletion π S) :
   exact adicCompletionEquivAux_of π z
 
 variable (S) in
-/-- The parameter-adic completion of the weak completion `S†` is canonically the original
-parameter-adic completion `S^∧` as an `S†`-algebra. -/
+/-- The parameter-adic completion of the weak completion $`S^\dagger` is canonically the original
+parameter-adic completion $`S^\wedge` as an $`S^\dagger`-algebra. -/
 noncomputable def adicCompletionEquiv :
     piAdicCompletion π (weakCompletion π S) ≃ₐ[weakCompletion π S] piAdicCompletion π S :=
   .ofCommutes (adicCompletionEquivAux π S) (adicCompletionEquivAux_algebraMap π)
@@ -118,8 +121,8 @@ theorem adicCompletionEquiv_symm_coe (z : weakCompletion π S) :
       algebraMap (weakCompletion π S) (piAdicCompletion π (weakCompletion π S)) z :=
   (adicCompletionEquiv π S).symm.commutes z
 
-/-- The inverse comparison sends the canonical image of `s : S` in `S^∧` to the canonical
-image of `of π S s` in `(S†)^∧`. -/
+/-- The inverse comparison sends the canonical image of $`s : S` in $`S^\wedge` to the canonical
+image of {lean}`of π S s` in $`(S^\dagger)^\wedge`. -/
 @[simp]
 theorem adicCompletionEquiv_symm_of (s : S) :
     (adicCompletionEquiv π S).symm (AdicCompletion.of _ S s) =

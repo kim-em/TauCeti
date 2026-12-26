@@ -10,45 +10,51 @@ public import Mathlib.RingTheory.Regular.LinearMap
 public import TauCeti.RingTheory.CohenMacaulay.Basic
 public import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
 import TauCeti.RingTheory.Ideal.Quotient.Colon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth of normal local domains
 
-A Noetherian local domain `R` which is integrally closed and has dimension at least two has depth
-at least two. This is the local form of the `(S₂)` half of Serre's normality criterion (Stacks,
-Lemma 10.157.4 (031S)): a normal Noetherian ring satisfies `(S₂)`. Consequently a Noetherian
+A Noetherian local domain $`R` which is integrally closed and has dimension at least two has depth
+at least two. This is the local form of the $`(S_2)` half of Serre's normality criterion (Stacks,
+Lemma 10.157.4 (031S)): a normal Noetherian ring satisfies $`(S_2)`. Consequently a Noetherian
 integrally closed local domain of dimension at most two is Cohen–Macaulay, which is the
 hypothesis miracle flatness asks of a two-dimensional normal local domain finite over a regular
 local ring.
 
 ## Proof
 
-The depth statement rests on the following property of the maximal ideal `𝔪`: it is
-not an associated prime of `R ⧸ (b)`, unless `𝔪` is principal. For `b = 0` this holds because `R`
-is a domain and `𝔪 ≠ 0`. For `b ≠ 0`, let `𝔪 c ⊆ (b)` and put
-`t = c / b` in the fraction field, so that `t 𝔪 ⊆ R`. If `t 𝔪 ⊆ 𝔪`, then `t` is integral over `R`
-(Mathlib's `isIntegral_of_smul_mem_submodule`), hence lies in `R`, and `c ∈ (b)`. Otherwise
-`t u` is a unit for some `u ∈ 𝔪`, and then `𝔪 = (u)`. A principal maximal ideal forces dimension
-at most one, so in dimension at least two, any nonzero `x ∈ 𝔪` is followed by an element of `𝔪`
-regular on `R ⧸ (x)` (Mathlib's `IsSMulRegular.subsingleton_linearMap_iff`).
+The depth statement rests on the following property of the maximal ideal $`\mathfrak{m}`: it is not
+an associated prime of $`R / (b)`, unless $`\mathfrak{m}` is principal. For $`b = 0` this holds
+because $`R` is a domain and $`\mathfrak{m} \ne 0`. For $`b \ne 0`, let
+$`\mathfrak{m} c \subseteq (b)` and put $`t = c / b` in the fraction field, so that
+$`t \mathfrak{m} \subseteq R`. If $`t \mathfrak{m} \subseteq \mathfrak{m}`, then $`t` is integral
+over $`R` (Mathlib's {name}`isIntegral_of_smul_mem_submodule`), hence lies in $`R`, and
+$`c \in (b)`. Otherwise $`t u` is a unit for some $`u \in \mathfrak{m}`, and then
+$`\mathfrak{m} = (u)`. A principal maximal ideal forces dimension at most one, so in dimension at
+least two, any nonzero $`x \in \mathfrak{m}` is followed by an element of $`\mathfrak{m}` regular on
+$`R / (x)` (Mathlib's {name}`IsSMulRegular.subsingleton_linearMap_iff`).
 
 ## Main results
 
-* `TauCeti.IsIntegrallyClosed.mem_span_singleton_of_forall_mul_mem`: in a Noetherian integrally
-  closed local domain whose maximal ideal is not principal, `𝔪 c ⊆ (b)` forces `c ∈ (b)`.
-* `TauCeti.IsIntegrallyClosed.isSMulRegular_quotient_span_singleton_of_radical_span_pair`:
-  if `(x, y)` has maximal radical and the maximal ideal is nonprincipal, then `y` is
-  regular on `R ⧸ (x)`.
-* `IsLocalRing.two_le_depth_of_isIntegrallyClosed`: a Noetherian integrally closed local domain of
-  dimension at least two has depth at least two.
-* `Module.isCohenMacaulay_self_of_isIntegrallyClosed_of_krullDimLE_two`: a Noetherian integrally
-  closed local domain of dimension at most two is Cohen–Macaulay over itself.
+* {forward}`TauCeti.IsIntegrallyClosed.mem_span_singleton_of_forall_mul_mem`: in a Noetherian
+  integrally closed local domain whose maximal ideal is not principal,
+  $`\mathfrak{m} c \subseteq (b)` forces $`c \in (b)`.
+* {forward}`TauCeti.IsIntegrallyClosed.isSMulRegular_quotient_span_singleton_of_radical_span_pair`:
+  if $`(x, y)` has maximal radical and the maximal ideal is nonprincipal, then $`y` is
+  regular on $`R / (x)`.
+* {forward}`IsLocalRing.two_le_depth_of_isIntegrallyClosed`: a Noetherian integrally closed local
+  domain of dimension at least two has depth at least two.
+* {forward}`Module.isCohenMacaulay_self_of_isIntegrallyClosed_of_krullDimLE_two`: a Noetherian
+  integrally closed local domain of dimension at most two is Cohen–Macaulay over itself.
 
 ## References
 
 * [Stacks Project, Lemma 10.157.4](https://stacks.math.columbia.edu/tag/031S), Serre's criterion
   for normality.
-* H. Matsumura, *Commutative Ring Theory*, Theorem 23.8.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 23.8.
 -/
 
 public section
@@ -61,8 +67,8 @@ variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsDomain
   [IsIntegrallyClosed R]
 
 /-- In a Noetherian integrally closed local domain whose maximal ideal is not principal, the
-maximal ideal is not an associated prime of `R ⧸ (b)`: if `z c ∈ (b)` for every `z` in
-the maximal ideal, then `c ∈ (b)`. -/
+maximal ideal is not an associated prime of $`R / (b)`: if $`z c \in (b)` for every $`z` in
+the maximal ideal, then $`c \in (b)`. -/
 theorem mem_span_singleton_of_forall_mul_mem (hm : ¬ (maximalIdeal R).IsPrincipal) {b c : R}
     (hc : ∀ z ∈ maximalIdeal R, z * c ∈ span {b}) : c ∈ span {b} := by
   by_cases hb : b = 0
@@ -109,8 +115,8 @@ theorem mem_span_singleton_of_forall_mul_mem (hm : ¬ (maximalIdeal R).IsPrincip
       rw [smul_eq_mul]
       linear_combination -(↑hv.unit⁻¹ : R) * this + z * hv.val_inv_mul⟩
 
-/-- In a Noetherian normal local domain with nonprincipal maximal ideal, if `(x, y)` has maximal
-radical, then `y` is a nonzerodivisor on `R ⧸ (x)`. -/
+/-- In a Noetherian normal local domain with nonprincipal maximal ideal, if $`(x, y)` has maximal
+radical, then {lean}`y` is a nonzerodivisor on $`R / (x)`. -/
 theorem isSMulRegular_quotient_span_singleton_of_radical_span_pair
     (hm : ¬ (maximalIdeal R).IsPrincipal) {x y : R}
     (hxy : (span {x, y}).radical = maximalIdeal R) :
@@ -143,8 +149,8 @@ namespace IsLocalRing
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- **The `(S₂)` property of normal local domains.** A Noetherian integrally closed local domain of
-dimension at least two has depth at least two. The local form of the `(S₂)` half of Serre's
+/-- *The $`(S_2)` property of normal local domains.* A Noetherian integrally closed local domain of
+dimension at least two has depth at least two. The local form of the $`(S_2)` half of Serre's
 criterion, Stacks, Lemma 10.157.4 (031S). -/
 @[stacks 031S "the local form of normal implies (S₂)"]
 theorem two_le_depth_of_isIntegrallyClosed [IsDomain R] [IsIntegrallyClosed R]

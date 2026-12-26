@@ -10,39 +10,45 @@ import TauCeti.RingTheory.IntegralClosure.NormalizationFinite
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.Localization.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closures of one-dimensional Noetherian domains
 
-Let `A` be a Noetherian domain of dimension at most one with fraction field `K`, and let `L` be a
-finite extension of `K`. Any integral closure of `A` in `L` is a Dedekind domain. Neither integral
-closedness of `A` nor separability of `L / K` is required. In particular, this applies to the
-normalization of a singular affine curve and to inseparable function-field extensions.
+Let $`A` be a Noetherian domain of dimension at most one with fraction field $`K`, and let $`L` be a
+finite extension of $`K`. Any integral closure of $`A` in $`L` is a Dedekind domain. Neither
+integral closedness of $`A` nor separability of $`L / K` is required. In particular, this applies to
+the normalization of a singular affine curve and to inseparable function-field extensions.
 
 ## Main results
 
-* `TauCeti.IsIntegralClosure.isDedekindDomain`: the result for any ring `C` known to be an integral
-  closure of `A` in `L`.
-* `TauCeti.integralClosure.isDedekindDomain`: the result for Mathlib's `integralClosure A L`, with
-  a fraction field chosen by the caller.
-* `TauCeti.integralClosure.isDedekindDomain_fractionRing`: the instance with `K := FractionRing A`.
-* `TauCeti.IsIntegralClosure.flat`: over a Dedekind base `A`, an integral closure of `A` in a
-  torsion-free `A`-algebra is a flat `A`-module.
+* {forward}`TauCeti.IsIntegralClosure.isDedekindDomain`: the result for any ring $`C` known to be an
+  integral closure of $`A` in $`L`.
+* {forward}`TauCeti.integralClosure.isDedekindDomain`: the result for Mathlib's
+  $`\operatorname{integralClosure}(A, L)`, with a fraction field chosen by the caller.
+* {forward}`TauCeti.integralClosure.isDedekindDomain_fractionRing`: the instance with
+  $`K` set to {name}`FractionRing` of $`A`.
+* {forward}`TauCeti.IsIntegralClosure.flat`: over a Dedekind base $`A`, an integral closure of $`A`
+  in a torsion-free $`A`-algebra is a flat $`A`-module.
 
 The abstract form applies, for example, to a subring of a function field known to be an integral
-closure. The ring `C` need not be assumed to be a domain: its map into the field `L` is injective.
+closure. The ring $`C` need not be assumed to be a domain: its map into the field $`L` is injective.
 
 Krull–Akizuki gives Noetherianity without separability, but does not assert that the integral
-closure is a finite `A`-module. That stronger conclusion requires additional hypotheses on the
-base ring or extension. For example, Mathlib proves module finiteness for separable extensions
-when `A` is integrally closed, and `TauCeti.IsIntegralClosure.finite_adjoin`
+closure is a finite $`A`-module. That stronger conclusion requires additional hypotheses on the base
+ring or extension. For example, Mathlib proves module finiteness for separable extensions when $`A`
+is integrally closed, and
+{name (scope := "TauCeti.RingTheory.IntegralClosure.MvPolynomial")}`TauCeti.IsIntegralClosure.finite_adjoin`
 proves it over a polynomial subalgebra of a function field without separability.
 
 ## References
 
-The proof follows Mathlib's `IsIntegralClosure.isDedekindDomain`
-(`Mathlib/RingTheory/DedekindDomain/IntegralClosure.lean`), replacing its separable Noetherianity
-argument with Krull–Akizuki, `TauCeti.IsIntegralClosure.isNoetherianRing`.
+The proof follows Mathlib's
+{forward (full := TauCeti.IsIntegralClosure.isDedekindDomain)}`IsIntegralClosure.isDedekindDomain`
+({module -checked}`Mathlib.RingTheory.DedekindDomain.IntegralClosure`), replacing its separable
+Noetherianity argument with Krull–Akizuki, {name}`TauCeti.IsIntegralClosure.isNoetherianRing`.
 -/
 
 public section
@@ -75,8 +81,9 @@ theorem IsIntegralClosure.isDedekindDomain (A : Type*) [CommRing A]
 /-- The integral closure of a Noetherian domain of dimension at most one in a finite extension
 of its fraction field is a Dedekind domain, with no separability hypothesis.
 
-This cannot be an instance since `K` cannot be inferred; see
-`integralClosure.isDedekindDomain_fractionRing` for the instance with `K := FractionRing A`. -/
+This cannot be an instance since {lean}`K` cannot be inferred; see
+{forward}`integralClosure.isDedekindDomain_fractionRing` for the instance with
+$`K` set to {name}`FractionRing` of $`A`. -/
 theorem integralClosure.isDedekindDomain (A : Type*) [CommRing A] [IsNoetherianRing A]
     [Ring.DimensionLEOne A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K] (L : Type*) [Field L] [Algebra A L]
@@ -84,9 +91,10 @@ theorem integralClosure.isDedekindDomain (A : Type*) [CommRing A] [IsNoetherianR
     IsDedekindDomain (integralClosure A L) :=
   IsIntegralClosure.isDedekindDomain A K L (integralClosure A L)
 
-/-- For a Noetherian domain `A` of dimension at most one and a finite extension `L` of
-`FractionRing A`, the integral closure of `A` in `L` is a Dedekind domain. No separability is
-required. See `integralClosure.isDedekindDomain` to choose the fraction field. -/
+/-- For a Noetherian domain {lean}`A` of dimension at most one and a finite extension {lean}`L` of
+{lean}`FractionRing A`, the integral closure of {lean}`A` in {lean}`L` is a Dedekind domain. No
+separability is required. See {name}`integralClosure.isDedekindDomain` to choose the fraction field.
+-/
 instance integralClosure.isDedekindDomain_fractionRing {A : Type*} [CommRing A] [IsDomain A]
     [IsNoetherianRing A] [Ring.DimensionLEOne A] {L : Type*} [Field L] [Algebra A L]
     [Algebra (FractionRing A) L] [IsScalarTower A (FractionRing A) L]
@@ -94,8 +102,9 @@ instance integralClosure.isDedekindDomain_fractionRing {A : Type*} [CommRing A] 
     IsDedekindDomain (integralClosure A L) :=
   integralClosure.isDedekindDomain A (FractionRing A) L
 
-/-- Over a Dedekind domain `A`, an integral closure of `A` in a torsion-free `A`-algebra `L` is a
-flat `A`-module. This cannot be an instance since `L` cannot be inferred. -/
+/-- Over a Dedekind domain {lean}`A`, an integral closure of {lean}`A` in a torsion-free
+{lean}`A`-algebra {lean}`L` is a flat {lean}`A`-module. This cannot be an instance since {lean}`L`
+cannot be inferred. -/
 theorem IsIntegralClosure.flat (A : Type*) [CommRing A] [IsDedekindDomain A] (L : Type*)
     [CommRing L] [Algebra A L] [Module.IsTorsionFree A L] (C : Type*) [CommRing C] [Module A C]
     [Algebra C L] [IsScalarTower A C L] [IsIntegralClosure C A L] : Module.Flat A C :=

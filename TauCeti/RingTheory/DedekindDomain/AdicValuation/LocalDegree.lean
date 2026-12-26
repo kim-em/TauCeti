@@ -8,30 +8,35 @@ module
 public import TauCeti.NumberTheory.LocalField.InertiaDegree
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.InertiaDegree
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The local degree of a completion is `e · f`
+# The local degree of a completion is $`e \cdot f`
 
-Let `R ⊆ B` be Dedekind domains with fraction fields `K ⊆ L`, and let `w` be a height-one prime of
-`B` lying over the height-one prime `v` of `R`, with `w` of finite residue field. The completions
-`K_v` and `L_w` are then nonarchimedean local fields for the canonical algebra structure of the
-`AdicCompletionExtension` scope, and the degree of the second over the first is
+Let $`R \subseteq B` be Dedekind domains with fraction fields $`K \subseteq L`, and let $`w` be a
+height-one prime of $`B` lying over the height-one prime $`v` of $`R`, with $`w` of finite residue
+field. The completions $`K_v` and $`L_w` are then nonarchimedean local fields for the canonical
+algebra structure of the AdicCompletionExtension scope, and the degree of the second over the
+first is
 
-`[L_w : K_v] = e(w ∣ v) · f(w ∣ v)`,
+$`[L_w : K_v] = e(w \mid v) \cdot f(w \mid v)`,
 
-the product of the ramification index and the inertia degree of `w` over `R`. Both factors on the
-right are global invariants of the extension `R ⊆ B`, so this formula turns a sum of local degrees
-over the primes `w` above `v` into `∑_{w ∣ v} e(w ∣ v) · f(w ∣ v)`, which the fundamental identity
-of Dedekind domains evaluates as the global degree `[L : K]`.
+the product of the ramification index and the inertia degree of $`w` over $`R`. Both factors on the
+right are global invariants of the extension $`R \subseteq B`, so this formula turns a sum of local
+degrees over the primes $`w` above $`v` into $`\sum_{w \mid v} e(w \mid v) \cdot f(w \mid v)`, which
+the fundamental identity of Dedekind domains evaluates as the global degree $`[L : K]`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion`: the degree of `L_w` over `K_v` is
-  `w.asIdeal.ramificationIdx R * w.asIdeal.inertiaDeg R`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion`: the degree of $`L_w` over
+  $`K_v` is the product of {name}`Ideal.ramificationIdx` and {name}`Ideal.inertiaDeg` over $`R` of
+  the ideal {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`w`.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, §6.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, §6.
 -/
 
 public section
@@ -50,10 +55,10 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   (v : HeightOneSpectrum R) (w : HeightOneSpectrum B) [w.asIdeal.LiesOver v.asIdeal]
   [Finite (B ⧸ w.asIdeal)]
 
-/-- **The local degree of a completion.** For `w` a height-one prime of `B` over the height-one
-prime `v` of `R`, with finite residue field, the degree of `L_w` over `K_v` for the canonical
-algebra structure of `adicCompletionExtension` is the product of the ramification index and the
-inertia degree of `w` over `R`. -/
+/-- *The local degree of a completion.* For {lean}`w` a height-one prime of {lean}`B` over the
+height-one prime {lean}`v` of {lean}`R`, with finite residue field, the degree of $`L_w` over $`K_v`
+for the canonical algebra structure of {name}`adicCompletionExtension` is the product of the
+ramification index and the inertia degree of {lean}`w` over {lean}`R`. -/
 @[simp]
 theorem finrank_adicCompletion :
     Module.finrank (v.adicCompletion K) (w.adicCompletion L) =

@@ -8,25 +8,27 @@ module
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Away
 import TauCeti.RingTheory.Valuation.Approximation
 
+set_option doc.verso true
+
 /-!
 # Moving fractional ideals while preserving finite congruences
 
-Let `R` be a Dedekind domain with fraction field `K`. A fractional ideal whose multiplicities
-vanish on a finite set `S` can be moved to one whose multiplicities vanish on any other finite
-set `T`, by multiplying by a principal ideal with generator congruent to one to prescribed
-orders at the primes in `S`.
+Let $`R` be a Dedekind domain with fraction field $`K`. A fractional ideal whose multiplicities
+vanish on a finite set $`S` can be moved to one whose multiplicities vanish on any other finite
+set $`T`, by multiplying by a principal ideal with generator congruent to one to prescribed
+orders at the primes in $`S`.
 
 This is the moving argument for surjectivity of transitions between finite ray class groups:
 the multiplier preserves the smaller ray class and removes the additional prime divisors.
-The multiplier lies in `Kˣ`; neither it nor the resulting fractional ideal is required to be
+The multiplier lies in $`K^x`; neither it nor the resulting fractional ideal is required to be
 integral. This differs from choosing an integral representative of one fixed ray class.
 
 No finiteness of residue fields or of the class group is needed.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -39,10 +41,10 @@ namespace TauCeti.NumberFieldArithmetic
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- A fractional ideal away from `S` has a principal multiple away from `T` whose generator
-is congruent to one to any prescribed orders at `S`. The generator is a field unit, and the
-congruence is expressed by the normalized adic valuations. No inclusion between `S` and `T`
-is required. -/
+/-- A fractional ideal away from {lean}`S` has a principal multiple away from {lean}`T` whose
+generator is congruent to one to any prescribed orders at {lean}`S`. The generator is a field unit,
+and the congruence is expressed by the normalized adic valuations. No inclusion between {lean}`S`
+and {lean}`T` is required. -/
 theorem exists_mul_toPrincipalIdeal_mem_idealsAway {S : Finset (HeightOneSpectrum R)}
     (I : idealsAway K S) (T : Finset (HeightOneSpectrum R)) (n : HeightOneSpectrum R → ℕ) :
     ∃ x : Kˣ,

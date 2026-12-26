@@ -7,66 +7,81 @@ module
 
 public import Mathlib.RingTheory.WittVector.Teichmuller
 public import TauCeti.RingTheory.DeltaRing.WittSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `δ_log`-rings
+# $`\delta_{\log}`-rings
 
-Fix a prime `p`, a `δ`-ring `A` and a prelog structure on `A`, that is a monoid `M` with a
-monoid homomorphism `α : M →* A` into the multiplicative monoid of `A` (elements of `M` may map
-to zero). A `δ_log`-structure on `(A, δ, α)` (Koshikawa, Definition 2.2) is a map
-`δ_log : M → A` with
+Fix a prime $`p`, a $`\delta`-ring $`A` and a prelog structure on $`A`, that is a monoid $`M` with a
+monoid homomorphism $`\alpha` from $`M` to $`A` into the multiplicative monoid of $`A` (elements of
+$`M` may map to zero). A $`\delta_{\log}`-structure on $`(A, \delta, \alpha)` (Koshikawa, Definition
+2.2) is a map $`\delta_{\log} \colon M \to A` with
 
-* `δ_log 1 = 0`;
-* `α m ^ p * δ_log m = δ (α m)`;
-* `δ_log (m * m') = δ_log m + δ_log m' + p * δ_log m * δ_log m'`.
+* $`\delta_{\log}(1) = 0`;
+* $`\alpha(m)^p \cdot \delta_{\log}(m) = \delta(\alpha(m))`;
+* $`\delta_{\log}(m \cdot m') = \delta_{\log}(m) + \delta_{\log}(m') + p \cdot \delta_{\log}(m) \cdot \delta_{\log}(m')`.
 
-These are the logarithmic analogues of the `δ`-ring axioms: the Frobenius lift
-`φ x = x ^ p + p * δ x` satisfies `φ (α m) = α m ^ p * (1 + p * δ_log m)`, and the correction
-factor `m ↦ 1 + p * δ_log m` is a monoid homomorphism `M →* A`. They are the input for log prisms
-and for the monoid Frobenius of a `δ_log` log ring.
+These are the logarithmic analogues of the $`\delta`-ring axioms: the Frobenius lift
+$`\varphi(x) = x^p + p \cdot \delta(x)` satisfies
+$`\varphi(\alpha(m)) = \alpha(m)^p \cdot (1 + p \cdot \delta_{\log}(m))`, and the correction factor
+$`m \mapsto 1 + p \cdot \delta_{\log}(m)` is a monoid homomorphism from $`M` to $`A`. They are the
+input for log prisms and for the monoid Frobenius of a $`\delta_{\log}` log ring.
 
-When `α` takes values in the nonzerodivisors of `A`, a `δ_log`-structure is unique, and it exists
-if and only if `α m ^ p` divides `δ (α m)` for every `m`. In particular the units of any `δ`-ring
-carry a unique `δ_log`-structure, `δ_log u = δ u * u⁻¹ ^ p`. If `δ` vanishes on the image of `α`
-then `δ_log = 0` is a `δ_log`-structure, and the structures with `δ_log = 0` are those of
-rank one.
+When $`\alpha` takes values in the nonzerodivisors of $`A`, a $`\delta_{\log}`-structure is unique,
+and it exists if and only if $`\alpha m^p` divides $`\delta(\alpha(m))` for every $`m`. In
+particular the units of any $`\delta`-ring carry a unique $`\delta_{\log}`-structure,
+$`\delta_{\log}(u) = \delta(u) \cdot (u^{-1})^p`. If $`\delta` vanishes on the image of $`\alpha`
+then $`\delta_{\log} = 0` is a $`\delta_{\log}`-structure, and the structures with
+$`\delta_{\log} = 0` are those of rank one.
 
-Equivalently (Koshikawa, Remark 2.5), a `δ_log`-structure is a monoid homomorphism
-`w_log : M →* W₂(A)` to the length-two Witt vectors, of the form `m ↦ (1, δ_log m)`, such that
-`w (α m) = [α m] * w_log m`, where `w x = (x, δ x)` is the Witt section of the `δ`-structure and
-`[a] = (a, 0)` is the Teichmüller representative. The ghost component of index one of `w_log` is
-the correction factor `m ↦ 1 + p * δ_log m`.
+Equivalently (Koshikawa, Remark 2.5), a $`\delta_{\log}`-structure is a monoid homomorphism
+$`w_{\log} \colon M \to W_2(A)` to the length-two Witt vectors, of the form
+$`m \mapsto (1, \delta_{\log}(m))`, such that $`w(\alpha(m)) = [\alpha(m)] \cdot w_{\log}(m)`,
+where $`w x = (x, \delta x)` is the Witt section of the $`\delta`-structure and $`[a] = (a, 0)` is
+the Teichmüller representative. The ghost component of index one of $`w_{\log}` is the correction
+factor $`m \mapsto 1 + p \cdot \delta_{\log}(m)`.
 
 ## Main definitions
 
-* `TauCeti.DeltaLogStructure p α`: a `δ_log`-structure on the prelog `δ`-ring `α : M →* A`.
-* `TauCeti.DeltaLogStructure.correction`: the monoid homomorphism `m ↦ 1 + p * δ_log m`.
-* `TauCeti.DeltaLogStructure.IsRankOne`: the predicate `δ_log = 0`.
-* `TauCeti.DeltaLogStructure.ofDeltaEqZero`: the rank-one structure when `δ ∘ α = 0`.
-* `TauCeti.DeltaLogStructure.ofPowDvd`: the structure of a prelog structure by nonzerodivisors
-  with `α m ^ p ∣ δ (α m)`.
-* `TauCeti.DeltaLogStructure.units`: the `δ_log`-structure on the units of a `δ`-ring.
-* `TauCeti.DeltaLogStructure.map`: base change of a `δ_log`-structure along a map of `δ`-rings.
-* `TauCeti.DeltaLogStructure.Hom`: morphisms of `δ_log`-rings, with identities and composition.
-* `TauCeti.DeltaLogStructure.wittLog`: the monoid homomorphism `m ↦ (1, δ_log m)` to length-two
-  Witt vectors.
-* `TauCeti.DeltaLogStructure.equivWittLog`: `δ_log`-structures are equivalent to monoid
-  homomorphisms `w_log : M →* W₂(A)` with zeroth coordinate `1` and `w (α m) = [α m] * w_log m`.
+* {forward}`TauCeti.DeltaLogStructure` of $`p` and $`\alpha`: a $`\delta_{\log}`-structure on the
+  prelog $`\delta`-ring $`\alpha` from $`M` to $`A`.
+* {forward}`TauCeti.DeltaLogStructure.correction`: the monoid homomorphism
+  $`m \mapsto 1 + p \cdot \delta_{\log}(m)`.
+* {forward}`TauCeti.DeltaLogStructure.IsRankOne`: the predicate $`\delta_{\log} = 0`.
+* {forward}`TauCeti.DeltaLogStructure.ofDeltaEqZero`: the rank-one structure when
+  $`\delta \circ \alpha = 0`.
+* {forward}`TauCeti.DeltaLogStructure.ofPowDvd`: the structure of a prelog structure by
+  nonzerodivisors with $`\alpha(m)^p \mid \delta(\alpha(m))`.
+* {forward}`TauCeti.DeltaLogStructure.units`: the $`\delta_{\log}`-structure on the units of a
+  $`\delta`-ring.
+* {forward}`TauCeti.DeltaLogStructure.map`: base change of a $`\delta_{\log}`-structure along a map
+  of $`\delta`-rings.
+* {forward}`TauCeti.DeltaLogStructure.Hom`: morphisms of $`\delta_{\log}`-rings, with identities and
+  composition.
+* {forward}`TauCeti.DeltaLogStructure.wittLog`: the monoid homomorphism
+  $`m \mapsto (1, \delta_{\log}(m))` to length-two Witt vectors.
+* {forward}`TauCeti.DeltaLogStructure.equivWittLog`: $`\delta_{\log}`-structures are equivalent to
+  monoid homomorphisms $`w_{\log}` from $`M` to $`W_2(A)` with zeroth coordinate $`1` and
+  $`w(\alpha(m)) = [\alpha(m)] \cdot w_{\log}(m)`.
 
 ## Main statements
 
-* `TauCeti.DeltaLogStructure.frobenius_apply`: `φ (α m) = α m ^ p * (1 + p * δ_log m)`.
-* `TauCeti.DeltaLogStructure.exists_frobenius_iterate_eq`:
-  `φ^[n] (α m) ∈ α m ^ p ^ n * (1 + p * A)`.
-* `TauCeti.DeltaLogStructure.subsingleton_of_mem_nonZeroDivisors` and
-  `TauCeti.DeltaLogStructure.nonempty_iff_forall_pow_dvd`: uniqueness and the existence
+* {forward}`TauCeti.DeltaLogStructure.frobenius_apply`:
+  $`\varphi(\alpha(m)) = \alpha(m)^p \cdot (1 + p \cdot \delta_{\log}(m))`.
+* {forward}`TauCeti.DeltaLogStructure.exists_frobenius_iterate_eq`:
+  $`\varphi^{\circ n}(\alpha(m)) \in \alpha(m)^{p^n} \cdot (1 + p A)`.
+* {forward}`TauCeti.DeltaLogStructure.subsingleton_of_mem_nonZeroDivisors` and
+  {forward}`TauCeti.DeltaLogStructure.nonempty_iff_forall_pow_dvd`: uniqueness and the existence
   criterion for prelog structures by nonzerodivisors.
-* `TauCeti.DeltaLogStructure.wittSection_eq_teichmuller_mul_wittLog`: the Witt section
-  `w x = (x, δ x)` of the `δ`-structure satisfies `w (α m) = [α m] * w_log m`.
+* {forward}`TauCeti.DeltaLogStructure.wittSection_eq_teichmuller_mul_wittLog`: the Witt section
+  $`w x = (x, \delta x)` of the $`\delta`-structure satisfies
+  $`w(\alpha(m)) = [\alpha(m)] \cdot w_{\log}(m)`.
 
 ## References
 
-* T. Koshikawa, *Logarithmic prismatic cohomology I*, §2, Definition 2.2, Remark 2.3,
+* T. Koshikawa, _Logarithmic prismatic cohomology I_, §2, Definition 2.2, Remark 2.3,
   Example 2.4 and Remark 2.5.
 -/
 
@@ -76,17 +91,19 @@ namespace TauCeti
 
 open DeltaRing
 
-/-- A `δ_log`-structure on the prelog `δ`-ring `(A, δ, α)` for the prime `p` (Koshikawa,
-*Logarithmic prismatic cohomology I*, Definition 2.2): a map `deltaLog : M → A` with
-`deltaLog 1 = 0`, `α m ^ p * deltaLog m = δ (α m)` and
-`deltaLog (m * m') = deltaLog m + deltaLog m' + p * deltaLog m * deltaLog m'`.
+/-- A $`\delta_{\log}`-structure on the prelog $`\delta`-ring $`(A, \delta, \alpha)` for the prime
+{lean}`p` (Koshikawa, _Logarithmic prismatic cohomology I_, Definition 2.2): a map
+{forward}`TauCeti.DeltaLogStructure.deltaLog` from $`M` to $`A` with
+$`\operatorname{deltaLog}(1) = 0`,
+$`\alpha(m)^p \cdot \operatorname{deltaLog}(m) = \delta(\alpha(m))` and
+$`\operatorname{deltaLog}(m \cdot m') = \operatorname{deltaLog}(m) + \operatorname{deltaLog}(m') + p \cdot \operatorname{deltaLog}(m) \cdot \operatorname{deltaLog}(m')`.
 
-The prelog structure is the monoid homomorphism `α : M →* A` to the multiplicative monoid of `A`;
-no integrality or unit condition is imposed on it. -/
+The prelog structure is the monoid homomorphism {lean}`α : M →* A` to the multiplicative monoid of
+{lean}`A`; no integrality or unit condition is imposed on it. -/
 @[ext]
 structure DeltaLogStructure (p : ℕ) {A M : Type*} [CommRing A] [DeltaRing p A] [Monoid M]
     (α : M →* A) where
-  /-- The logarithmic `δ`-operation `δ_log : M → A`. -/
+  /-- The logarithmic $`\delta`-operation $`\delta_{\log} \colon M \to A`. -/
   deltaLog : M → A
   deltaLog_one : deltaLog 1 = 0
   pow_mul_deltaLog (m : M) : α m ^ p * deltaLog m = delta p (α m)
@@ -99,15 +116,15 @@ attribute [simp] deltaLog_one
 
 variable {p : ℕ} {A M : Type*} [CommRing A] [DeltaRing p A] [Monoid M] {α : M →* A}
 
-/-- The image of each element of the monoid has `p`-th power dividing its `δ`. -/
+/-- The image of each element of the monoid has {lean}`p`-th power dividing its $`\delta`. -/
 theorem pow_dvd_delta (D : DeltaLogStructure p α) (m : M) : α m ^ p ∣ delta p (α m) :=
   ⟨D.deltaLog m, (D.pow_mul_deltaLog m).symm⟩
 
 section Correction
 
-/-- The correction factor `m ↦ 1 + p * δ_log m` of a `δ_log`-structure, a monoid homomorphism
-`M →* A`. It measures the failure of the Frobenius to be the `p`-th power on the image of `α`
-(`frobenius_apply`). -/
+/-- The correction factor $`m \mapsto 1 + p \cdot \delta_{\log}(m)` of a $`\delta_{\log}`-structure,
+a monoid homomorphism {lean}`M →* A`. It measures the failure of the Frobenius to be the
+{lean}`p`-th power on the image of {lean}`α` ({forward}`frobenius_apply`). -/
 def correction (D : DeltaLogStructure p α) : M →* A where
   toFun m := 1 + p * D.deltaLog m
   map_one' := by simp
@@ -126,19 +143,21 @@ section Frobenius
 
 variable [Fact p.Prime]
 
-/-- `φ (α m) - α m ^ p = p * α m ^ p * δ_log m`. -/
+/-- $`\varphi(\alpha(m)) - \alpha(m)^p = p \cdot \alpha(m)^p \cdot \delta_{\log}(m)`. -/
 theorem frobenius_sub_pow (D : DeltaLogStructure p α) (m : M) :
     frobenius p A (α m) - α m ^ p = p * α m ^ p * D.deltaLog m := by
   rw [DeltaRing.frobenius_sub_pow, ← D.pow_mul_deltaLog, mul_assoc]
 
-/-- The Frobenius on the image of a prelog structure with a `δ_log`-structure:
-`φ (α m) = α m ^ p * (1 + p * δ_log m)` (Koshikawa, after Definition 2.2). -/
+/-- The Frobenius on the image of a prelog structure with a $`\delta_{\log}`-structure:
+$`\varphi(\alpha(m)) = \alpha(m)^p \cdot (1 + p \cdot \delta_{\log}(m))` (Koshikawa, after
+Definition 2.2). -/
 theorem frobenius_apply (D : DeltaLogStructure p α) (m : M) :
     frobenius p A (α m) = α m ^ p * D.correction m := by
   rw [correction_apply, DeltaRing.frobenius_apply, ← D.pow_mul_deltaLog]
   ring
 
-/-- Iterates of the Frobenius on the image of `α` lie in `α m ^ p ^ n * (1 + p * A)`. -/
+/-- Iterates of the Frobenius on the image of {lean}`α` lie in
+$`\alpha(m)^{p^n} \cdot (1 + p \cdot A)`. -/
 theorem exists_frobenius_iterate_eq (D : DeltaLogStructure p α) (m : M) (n : ℕ) :
     ∃ a : A, (frobenius p A)^[n] (α m) = α m ^ p ^ n * (1 + p * a) := by
   induction n with
@@ -160,16 +179,16 @@ end Frobenius
 
 section Uniqueness
 
-/-- If `α` takes values in the nonzerodivisors of `A`, two `δ_log`-structures on `α`
-coincide. -/
+/-- If {lean}`α` takes values in the nonzerodivisors of {lean}`A`, two $`\delta_{\log}`-structures
+on {lean}`α` coincide. -/
 theorem eq_of_mem_nonZeroDivisors (hα : ∀ m, α m ∈ nonZeroDivisors A)
     (D D' : DeltaLogStructure p α) : D = D' := by
   ext m
   rw [← mul_cancel_left_mem_nonZeroDivisors (pow_mem (hα m) p), D.pow_mul_deltaLog,
     D'.pow_mul_deltaLog]
 
-/-- If `α` takes values in the nonzerodivisors of `A`, there is at most one `δ_log`-structure
-on `α`. -/
+/-- If {lean}`α` takes values in the nonzerodivisors of {lean}`A`, there is at most one
+$`\delta_{\log}`-structure on {lean}`α`. -/
 theorem subsingleton_of_mem_nonZeroDivisors (hα : ∀ m, α m ∈ nonZeroDivisors A) :
     Subsingleton (DeltaLogStructure p α) :=
   ⟨eq_of_mem_nonZeroDivisors hα⟩
@@ -178,9 +197,9 @@ end Uniqueness
 
 section OfPowDvd
 
-/-- The `δ_log`-structure of a prelog structure `α` by nonzerodivisors such that `α m ^ p`
-divides `δ (α m)` for every `m`: `δ_log m` is the quotient `δ (α m) / α m ^ p`. No
-`p`-torsion-freeness of `A` is needed. -/
+/-- The $`\delta_{\log}`-structure of a prelog structure {lean}`α` by nonzerodivisors such that
+$`\alpha m^p` divides $`\delta(\alpha(m))` for every $`m`: $`\delta_{\log}(m)` is the quotient
+$`\delta(\alpha(m)) / \alpha(m)^p`. No {lean}`p`-torsion-freeness of {lean}`A` is needed. -/
 noncomputable def ofPowDvd (hα : ∀ m, α m ∈ nonZeroDivisors A)
     (hdvd : ∀ m, α m ^ p ∣ delta p (α m)) : DeltaLogStructure p α where
   deltaLog m := (hdvd m).choose
@@ -203,8 +222,8 @@ noncomputable def ofPowDvd (hα : ∀ m, α m ∈ nonZeroDivisors A)
     refine (mul_cancel_left_mem_nonZeroDivisors hreg).mp ?_
     linear_combination -h
 
-/-- For a prelog structure by nonzerodivisors, a `δ_log`-structure exists if and only if
-`α m ^ p` divides `δ (α m)` for every `m`. -/
+/-- For a prelog structure by nonzerodivisors, a $`\delta_{\log}`-structure exists if and only if
+$`\alpha m^p` divides $`\delta(\alpha(m))` for every $`m`. -/
 theorem nonempty_iff_forall_pow_dvd (hα : ∀ m, α m ∈ nonZeroDivisors A) :
     Nonempty (DeltaLogStructure p α) ↔ ∀ m, α m ^ p ∣ delta p (α m) :=
   ⟨fun ⟨D⟩ => D.pow_dvd_delta, fun hdvd => ⟨ofPowDvd hα hdvd⟩⟩
@@ -213,25 +232,26 @@ end OfPowDvd
 
 section RankOne
 
-/-- A `δ_log`-structure is of rank one if `δ_log = 0`. -/
+/-- A $`\delta_{\log}`-structure is of rank one if $`\delta_{\log} = 0`. -/
 def IsRankOne (D : DeltaLogStructure p α) : Prop :=
   D.deltaLog = 0
 
 theorem isRankOne_iff (D : DeltaLogStructure p α) : D.IsRankOne ↔ ∀ m, D.deltaLog m = 0 :=
   funext_iff
 
-/-- A rank-one `δ_log`-structure forces `δ` to vanish on the image of `α`. -/
+/-- A rank-one $`\delta_{\log}`-structure forces $`\delta` to vanish on the image of {lean}`α`. -/
 theorem IsRankOne.delta_eq_zero {D : DeltaLogStructure p α} (hD : D.IsRankOne) (m : M) :
     delta p (α m) = 0 := by
   rw [← D.pow_mul_deltaLog, (D.isRankOne_iff.mp hD m), mul_zero]
 
-/-- For a rank-one `δ_log`-structure the Frobenius is the `p`-th power on the image of `α`. -/
+/-- For a rank-one $`\delta_{\log}`-structure the Frobenius is the {lean}`p`-th power on the image
+of {lean}`α`. -/
 theorem IsRankOne.frobenius_apply [Fact p.Prime] {D : DeltaLogStructure p α} (hD : D.IsRankOne)
     (m : M) : frobenius p A (α m) = α m ^ p := by
   rw [DeltaRing.frobenius_apply, hD.delta_eq_zero, mul_zero, add_zero]
 
-/-- The rank-one `δ_log`-structure `δ_log = 0`, when `δ` vanishes on the image of `α`
-(Koshikawa, Example 2.4). -/
+/-- The rank-one $`\delta_{\log}`-structure $`\delta_{\log} = 0`, when $`\delta` vanishes on the
+image of {lean}`α` (Koshikawa, Example 2.4). -/
 def ofDeltaEqZero (h : ∀ m, delta p (α m) = 0) : DeltaLogStructure p α where
   deltaLog := 0
   deltaLog_one := rfl
@@ -246,14 +266,14 @@ theorem deltaLog_ofDeltaEqZero (h : ∀ m, delta p (α m) = 0) (m : M) :
 theorem isRankOne_ofDeltaEqZero (h : ∀ m, delta p (α m) = 0) : (ofDeltaEqZero h).IsRankOne :=
   (isRankOne_iff _).mpr (deltaLog_ofDeltaEqZero h)
 
-/-- A `δ_log`-structure is of rank one if and only if it is `ofDeltaEqZero`. -/
+/-- A $`\delta_{\log}`-structure is of rank one if and only if it is {name}`ofDeltaEqZero`. -/
 theorem isRankOne_iff_eq_ofDeltaEqZero (D : DeltaLogStructure p α) :
     D.IsRankOne ↔ ∃ h, D = ofDeltaEqZero h :=
   ⟨fun hD => ⟨hD.delta_eq_zero, DeltaLogStructure.ext (funext fun m => by
     rw [D.isRankOne_iff.mp hD m, deltaLog_ofDeltaEqZero])⟩,
     fun ⟨_, hD⟩ => hD ▸ isRankOne_ofDeltaEqZero _⟩
 
-/-- On a subsingleton monoid there is exactly one `δ_log`-structure, the rank-one one. -/
+/-- On a subsingleton monoid there is exactly one $`\delta_{\log}`-structure, the rank-one one. -/
 instance instUniqueOfSubsingleton [Subsingleton M] : Unique (DeltaLogStructure p α) where
   default := ofDeltaEqZero fun m => by rw [Subsingleton.elim m 1, map_one, delta_one]
   uniq D := by
@@ -265,8 +285,9 @@ end RankOne
 section Units
 
 variable (p A) in
-/-- The `δ_log`-structure on the units of a `δ`-ring, `δ_log u = δ u * u⁻¹ ^ p`. It is the
-only one (`instUniqueUnits`). -/
+/-- The $`\delta_{\log}`-structure on the units of a $`\delta`-ring,
+$`\delta_{\log}(u) = \delta(u) \cdot (u^{-1})^p`. It is the only one ({forward}`instUniqueUnits`).
+-/
 def units : DeltaLogStructure p (Units.coeHom A) where
   deltaLog u := delta p (u : A) * ((u⁻¹ : Aˣ) : A) ^ p
   deltaLog_one := by simp
@@ -283,7 +304,7 @@ theorem deltaLog_units (u : Aˣ) :
     (units p A).deltaLog u = delta p (u : A) * ((u⁻¹ : Aˣ) : A) ^ p :=
   (rfl)
 
-/-- The units of a `δ`-ring carry exactly one `δ_log`-structure. -/
+/-- The units of a $`\delta`-ring carry exactly one $`\delta_{\log}`-structure. -/
 instance instUniqueUnits : Unique (DeltaLogStructure p (Units.coeHom A)) where
   default := units p A
   uniq D := eq_of_mem_nonZeroDivisors (fun u => u.isUnit.mem_nonZeroDivisors) D _
@@ -294,8 +315,9 @@ section Map
 
 variable {B : Type*} [CommRing B] [DeltaRing p B]
 
-/-- Base change of a `δ_log`-structure along a map of `δ`-rings `f : A →+* B`: the prelog
-structure `f ∘ α` on `B` with `δ_log = f ∘ δ_log` (Koshikawa, Example 2.4(4)). -/
+/-- Base change of a $`\delta_{\log}`-structure along a map of $`\delta`-rings {lean}`f : A →+* B`:
+the prelog structure $`f \circ \alpha` on {lean}`B` with $`\delta_{\log} = f \circ \delta_{\log}`
+(Koshikawa, Example 2.4(4)). -/
 def map (D : DeltaLogStructure p α) (f : A →+* B)
     (hf : ∀ x, f (delta p x) = delta p (f x)) :
     DeltaLogStructure p ((f : A →* B).comp α) where
@@ -317,15 +339,15 @@ section Hom
 variable {B N : Type*} [CommRing B] [DeltaRing p B] [Monoid N] {β : N →* B}
   {C L : Type*} [CommRing C] [DeltaRing p C] [Monoid L] {γ : L →* C}
 
-/-- A morphism of `δ_log`-rings `(A, M, D) → (B, N, E)` (Koshikawa, Definition 2.2): a ring
-homomorphism commuting with `δ` and a monoid homomorphism forming a map of prelog rings, which
-together intertwine the two `δ_log`-operations. Two morphisms are equal when their ring and monoid
-homomorphisms are (`Hom.ext`). -/
+/-- A morphism of $`\delta_{\log}`-rings $`(A, M, D) \to (B, N, E)` (Koshikawa, Definition 2.2): a
+ring homomorphism commuting with $`\delta` and a monoid homomorphism forming a map of prelog rings,
+which together intertwine the two $`\delta_{\log}`-operations. Two morphisms are equal when their
+ring and monoid homomorphisms are ({forward}`Hom.ext`). -/
 @[ext]
 structure Hom (D : DeltaLogStructure p α) (E : DeltaLogStructure p β) where
-  /-- The ring homomorphism of a morphism of `δ_log`-rings. -/
+  /-- The ring homomorphism of a morphism of $`\delta_{\log}`-rings. -/
   ringHom : A →+* B
-  /-- The monoid homomorphism of a morphism of `δ_log`-rings. -/
+  /-- The monoid homomorphism of a morphism of $`\delta_{\log}`-rings. -/
   monoidHom : M →* N
   map_delta (x : A) : ringHom (delta p x) = delta p (ringHom x)
   apply_monoidHom (m : M) : β (monoidHom m) = ringHom (α m)
@@ -335,7 +357,7 @@ namespace Hom
 
 attribute [simp] map_delta apply_monoidHom deltaLog_monoidHom
 
-/-- The identity morphism of a `δ_log`-ring. -/
+/-- The identity morphism of a $`\delta_{\log}`-ring. -/
 def id (D : DeltaLogStructure p α) : Hom D D where
   ringHom := RingHom.id A
   monoidHom := MonoidHom.id M
@@ -353,7 +375,7 @@ theorem id_monoidHom (D : DeltaLogStructure p α) : (id D).monoidHom = MonoidHom
 
 variable {D : DeltaLogStructure p α} {E : DeltaLogStructure p β} {F : DeltaLogStructure p γ}
 
-/-- The composition of morphisms of `δ_log`-rings. -/
+/-- The composition of morphisms of $`\delta_{\log}`-rings. -/
 def comp (g : Hom E F) (f : Hom D E) : Hom D F where
   ringHom := g.ringHom.comp f.ringHom
   monoidHom := g.monoidHom.comp f.monoidHom
@@ -384,12 +406,12 @@ theorem comp_assoc {K R : Type*} [CommRing R] [DeltaRing p R] [Monoid K] {ρ : K
     (h.comp g).comp f = h.comp (g.comp f) := by
   ext <;> rfl
 
-/-- A morphism of `δ_log`-rings commutes with the Frobenius lifts. -/
+/-- A morphism of $`\delta_{\log}`-rings commutes with the Frobenius lifts. -/
 theorem map_frobenius [Fact p.Prime] (f : Hom D E) (x : A) :
     f.ringHom (frobenius p A x) = frobenius p B (f.ringHom x) :=
   DeltaRing.map_frobenius f.ringHom f.map_delta x
 
-/-- A morphism of `δ_log`-rings intertwines the correction factors. -/
+/-- A morphism of $`\delta_{\log}`-rings intertwines the correction factors. -/
 theorem correction_monoidHom (f : Hom D E) (m : M) :
     E.correction (f.monoidHom m) = f.ringHom (D.correction m) := by
   simp [f.deltaLog_monoidHom]
@@ -398,8 +420,8 @@ end Hom
 
 variable {B : Type*} [CommRing B] [DeltaRing p B]
 
-/-- The canonical morphism of `δ_log`-rings from a `δ_log`-ring to its base change along a map
-of `δ`-rings, the identity on the monoid. -/
+/-- The canonical morphism of $`\delta_{\log}`-rings from a $`\delta_{\log}`-ring to its base change
+along a map of $`\delta`-rings, the identity on the monoid. -/
 def toMap (D : DeltaLogStructure p α) (f : A →+* B)
     (hf : ∀ x, f (delta p x) = delta p (f x)) : Hom D (D.map f hf) where
   ringHom := f
@@ -422,16 +444,17 @@ end Hom
 
 section WittLog
 
-/-! ### `δ_log`-structures as monoid maps to length-two Witt vectors -/
+/-! ### $`\delta_{\log}`-structures as monoid maps to length-two Witt vectors -/
 
 open TruncatedWittVector
 
 variable [Fact p.Prime]
 
-/-- The monoid homomorphism `w_log : M →* W₂(A)`, `m ↦ (1, δ_log m)`, of a `δ_log`-structure
-(Koshikawa, Remark 2.5). It satisfies `w (α m) = [α m] * w_log m` for the Witt section
-`w x = (x, δ x)` of the `δ`-structure (`wittSection_eq_teichmuller_mul_wittLog`), and it
-determines the `δ_log`-structure (`equivWittLog`). -/
+/-- The monoid homomorphism $`w_{\log}` from $`M` to $`W_2(A)`, $`m \mapsto (1, \delta_{\log}(m))`,
+of a $`\delta_{\log}`-structure (Koshikawa, Remark 2.5). It satisfies
+$`w(\alpha(m)) = [\alpha(m)] \cdot w_{\log}(m)` for the Witt section $`w x = (x, \delta x)` of the
+$`\delta`-structure ({forward}`wittSection_eq_teichmuller_mul_wittLog`), and it determines the
+$`\delta_{\log}`-structure ({forward}`equivWittLog`). -/
 noncomputable def wittLog (D : DeltaLogStructure p α) : M →* TruncatedWittVector p 2 A where
   toFun m := TruncatedWittVector.mk p ![1, D.deltaLog m]
   map_one' := by
@@ -453,8 +476,9 @@ theorem wittLog_coeff_one (D : DeltaLogStructure p α) (m : M) :
     (D.wittLog m).coeff 1 = D.deltaLog m :=
   (rfl)
 
-/-- The Witt section of the `δ`-structure on the image of `α` is the Teichmüller representative
-times `w_log`: `w (α m) = [α m] * w_log m` in `W₂(A)` (Koshikawa, Remark 2.5). -/
+/-- The Witt section of the $`\delta`-structure on the image of {lean}`α` is the Teichmüller
+representative times $`w_{\log}`: $`w(\alpha(m)) = [\alpha(m)] \cdot w_{\log}(m)` in $`W_2(A)`
+(Koshikawa, Remark 2.5). -/
 theorem wittSection_eq_teichmuller_mul_wittLog (D : DeltaLogStructure p α) (m : M) :
     DeltaRing.wittSection p A (α m) =
       WittVector.truncate 2 (WittVector.teichmuller p (α m)) * D.wittLog m := by
@@ -463,15 +487,17 @@ theorem wittSection_eq_teichmuller_mul_wittLog (D : DeltaLogStructure p α) (m :
   · simp
   · simp [mul_coeff_one, WittVector.teichmuller_coeff_pos p _ 1 one_pos, D.pow_mul_deltaLog]
 
-/-- The ghost component of index one of `w_log` is the correction factor `1 + p * δ_log`. -/
+/-- The ghost component of index one of $`w_{\log}` is the correction factor
+$`1 + p \cdot \delta_{\log}`. -/
 @[simp]
 theorem ghostComponent_one_wittLog (D : DeltaLogStructure p α) (m : M) :
     ghostComponent 1 (D.wittLog m) = D.correction m := by
   simp [ghostComponent_one]
 
-/-- `δ_log`-structures on `α` are equivalent to monoid homomorphisms `w_log : M →* W₂(A)` with
-zeroth coordinate `1` and `w (α m) = [α m] * w_log m` for the Witt section `w` of the
-`δ`-structure (Koshikawa, Remark 2.5). The equivalence sends `D` to `D.wittLog`. -/
+/-- $`\delta_{\log}`-structures on {lean}`α` are equivalent to monoid homomorphisms $`w_{\log}` from
+$`M` to $`W_2(A)` with zeroth coordinate $`1` and $`w(\alpha(m)) = [\alpha(m)] \cdot w_{\log}(m)`
+for the Witt section $`w` of the $`\delta`-structure (Koshikawa, Remark 2.5). The equivalence sends
+$`D` to {name}`TauCeti.DeltaLogStructure.wittLog` of $`D`. -/
 noncomputable def equivWittLog :
     DeltaLogStructure p α ≃
       {w : M →* TruncatedWittVector p 2 A // (∀ m, (w m).coeff 0 = 1) ∧
@@ -508,7 +534,7 @@ theorem deltaLog_equivWittLog_symm_apply
     (equivWittLog.symm w).deltaLog m = (w.val m).coeff 1 :=
   (rfl)
 
-/-- `w_log` of a base change is the coefficient change of `w_log`. -/
+/-- $`w_{\log}` of a base change is the coefficient change of $`w_{\log}`. -/
 @[simp]
 theorem wittLog_map {B : Type*} [CommRing B] [DeltaRing p B] (D : DeltaLogStructure p α)
     (f : A →+* B) (hf : ∀ x, f (delta p x) = delta p (f x)) (m : M) :
@@ -516,7 +542,7 @@ theorem wittLog_map {B : Type*} [CommRing B] [DeltaRing p B] (D : DeltaLogStruct
   ext i
   fin_cases i <;> simp
 
-/-- A morphism of `δ_log`-rings intertwines the maps `w_log`. -/
+/-- A morphism of $`\delta_{\log}`-rings intertwines the maps $`w_{\log}`. -/
 @[simp]
 theorem Hom.wittLog_monoidHom {B N : Type*} [CommRing B] [DeltaRing p B] [Monoid N]
     {β : N →* B} {D : DeltaLogStructure p α} {E : DeltaLogStructure p β} (f : Hom D E) (m : M) :

@@ -7,20 +7,24 @@ module
 
 public import TauCeti.NumberTheory.DedekindDomain.RelNorm
 public import TauCeti.RingTheory.DedekindDomain.Discriminant.Separable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification and the relative discriminant
 
-For a separable extension of fraction fields of Dedekind domains, a prime divides the
-relative discriminant exactly when some prime above it is ramified. Here ramification is expressed
-intrinsically by failure of `Algebra.IsUnramifiedAt`; no residue-field separability is required.
+For a separable extension of fraction fields of Dedekind domains, a prime divides the relative
+discriminant exactly when some prime above it is ramified. Here ramification is expressed
+intrinsically by failure of {name}`Algebra.IsUnramifiedAt`; no residue-field separability is
+required.
 
 ## Main results
 
-* `TauCeti.dvd_relDiscr_iff_exists_not_isUnramifiedAt`: a prime divides the relative discriminant
-  exactly when the extension ramifies at a prime above it.
+* {forward}`TauCeti.dvd_relDiscr_iff_exists_not_isUnramifiedAt`: a prime divides the relative
+  discriminant exactly when the extension ramifies at a prime above it.
 
-This is the relative-discriminant ramification criterion of Neukirch, *Algebraic Number Theory*,
+This is the relative-discriminant ramification criterion of Neukirch, _Algebraic Number Theory_,
 Chapter III, §2, Proposition 12.
 -/
 
@@ -36,9 +40,9 @@ variable {A B : Type*} [CommRing A] [IsDedekindDomain A]
   [CommRing B] [IsDedekindDomain B] [Algebra A B] [Module.Finite A B]
   [Module.IsTorsionFree A B] [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
 
-/-- **A prime divides the relative discriminant exactly when a prime above it is ramified.**
-Ramification means failure of `Algebra.IsUnramifiedAt`, so this statement does not need the residue
-extensions to be separable. -/
+/-- *A prime divides the relative discriminant exactly when a prime above it is ramified.*
+Ramification means failure of {name}`Algebra.IsUnramifiedAt`, so this statement does not need the
+residue extensions to be separable. -/
 theorem dvd_relDiscr_iff_exists_not_isUnramifiedAt {p : Ideal A} [p.IsPrime] :
     p ∣ relDiscr A B ↔
       ∃ P : p.primesOver B, ¬ Algebra.IsUnramifiedAt A (P : Ideal B) := by

@@ -10,67 +10,74 @@ public import TauCeti.RingTheory.CyclicCohomology.RowExactness
 import Mathlib.Algebra.Module.BigOperators
 import TauCeti.Algebra.Algebra.NatCast
 import TauCeti.Algebra.BigOperators.AlternatingSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connes' periodicity operator on cyclic cochains and cyclic cohomology
 
-Connes' periodicity operator `S : HCⁿ(A; M) → HCⁿ⁺²(A; M)` is defined at the cochain level from the
-double-face operator `S₀ : Cⁿ → Cⁿ⁺²`,
+Connes' periodicity operator $`S : HC^n(A; M) \to HC^{n+2}(A; M)` is defined at the cochain level
+from the double-face operator $`S_0 : C^n \to C^{n+2}`,
 
-`(S₀ φ)(a₀, …, aₙ₊₂) = ∑_{j = 0}^n ∑_{r ≤ j} (-1)^(j - r) φ(dᵣ(d_{j+1}(a₀, …, aₙ₊₂)))`,
+$`(S_0 \varphi)(a_0, \ldots, a_{n+2}) = \sum_{j = 0}^n \sum_{r \le j} (-1)^{j - r} \varphi(d_r(d_{j+1}(a_0, \ldots, a_{n+2})))`,
 
-which evaluates the character of the exterior product with the scalar `2`-cocycle
-`(a₀, a₁, a₂) ↦ a₀ a₁ a₂` on a cyclic cocycle `φ`
-(`TauCeti.exteriorProductCocycle_scalarCocycle_one_apply_tmul_one`).
+which evaluates the character of the exterior product with the scalar $`2`-cocycle
+$`(a_0, a_1, a_2) \mapsto a_0 a_1 a_2` on a cyclic cocycle $`\varphi`
+({name (scope := "TauCeti.NoncommutativeGeometry.UniversalDifferential.Periodicity")}`TauCeti.exteriorProductCocycle_scalarCocycle_one_apply_tmul_one`).
 
-This file develops `S₀`, Connes' averaged operator `S = (n + 3)⁻¹ N S₀` on cyclic cochains, and the
-induced periodicity map on cyclic cohomology:
+This file develops $`S_0`, Connes' averaged operator $`S = (n + 3)^{-1} N S_0` on cyclic cochains,
+and the induced periodicity map on cyclic cohomology:
 
-* **Simplicial and row-homotopy decomposition.** Write
-  `H' = ∑_{j ≤ n+1} ∑_{k < j} λᵏ` (`TauCeti.cyclicRowHomotopySum`) for the unscaled numerator of
-  `TauCeti.cyclicRowHomotopy` in degree `n + 1`, satisfying
-  `(1 - λ) H' = H' (1 - λ) = (n + 2) - N`. On a cyclic `n`-cochain `φ`, `b (H' (b' φ))` differs
-  from `S₀ φ` by `-∑_{r ≤ n} (n + 1 - r) (-1)ʳ dᵣ*(b φ)`. In particular, for every cyclic cocycle
-  `φ`, `S₀ φ = b (H' (b' φ))` identically over any commutative ring.
-* **Cocycle preservation and Connes' Proposition 12.** From `S₀ φ = b (H' (b' φ))` and the cyclic
-  bicomplex relations `(1 - λ) b = b' (1 - λ)` and `b N = N b'`, `S₀` maps cyclic `n`-cocycles into
-  cyclic `(n + 2)`-cocycles over every commutative ring, and on every cyclic `n`-cochain `ψ`,
-  `b (N (S₀ ψ)) = (n + 1) • S₀ (b ψ)`. When `n + 3` is invertible in `R`, Connes' operator
-  `S = (n + 3)⁻¹ N S₀` restricts to `S₀` on cyclic cocycles and satisfies
-  `(n + 3) • b (S ψ) = (n + 1) • S (b ψ)`.
-* **Descent to cyclic cohomology.** When `n = 0` or `n` is invertible in `R` (in particular in
-  degree zero over any commutative ring, and in all degrees when `R` is a `ℚ`-algebra), `S₀` maps
-  cyclic coboundaries into cyclic coboundaries. For a `ℚ`-algebra this yields
-  `TauCeti.cyclicCohomology.periodicity : HCⁿ(A; M) ⟶ HCⁿ⁺²(A; M)`.
+* *Simplicial and row-homotopy decomposition.* Write $`H' = \sum_{j \le n+1} \sum_{k < j} \lambda^k`
+  ({name}`TauCeti.cyclicRowHomotopySum`) for the unscaled numerator of
+  {name}`TauCeti.cyclicRowHomotopy` in degree $`n + 1`, satisfying
+  $`(1 - \lambda) H' = H' (1 - \lambda) = (n + 2) - N`. On a cyclic $`n`-cochain $`\varphi`,
+  $`b (H' (b' \varphi))` differs from $`S_0 \varphi` by
+  $`-\sum_{r \le n} (n + 1 - r) (-1)^r d_r^*(b \varphi)`. In particular, for every cyclic cocycle
+  $`\varphi`, $`S_0 \varphi = b (H' (b' \varphi))` identically over any commutative ring.
+* *Cocycle preservation and Connes' Proposition 12.* From $`S_0 \varphi = b (H' (b' \varphi))` and
+  the cyclic bicomplex relations $`(1 - \lambda) b = b' (1 - \lambda)` and $`b N = N b'`, $`S_0`
+  maps cyclic $`n`-cocycles into cyclic $`(n + 2)`-cocycles over every commutative ring, and on
+  every cyclic $`n`-cochain $`\psi`, $`b(N(S_0 \psi)) = (n + 1) \cdot S_0(b \psi)`. When $`n + 3` is
+  invertible in $`R`, Connes' operator $`S = (n + 3)^{-1} N S_0` restricts to $`S_0` on cyclic
+  cocycles and satisfies $`(n + 3) \cdot b(S \psi) = (n + 1) \cdot S(b \psi)`.
+* *Descent to cyclic cohomology.* When $`n = 0` or $`n` is invertible in $`R` (in particular in
+  degree zero over any commutative ring, and in all degrees when $`R` is a $`\mathbb{Q}`-algebra),
+  $`S_0` maps cyclic coboundaries into cyclic coboundaries. For a $`\mathbb{Q}`-algebra this yields
+  {forward}`TauCeti.cyclicCohomology.periodicity`, of type
+  $`HC^n(A; M) \longrightarrow HC^{n+2}(A; M)`.
 
 ## Main definitions
 
-* `TauCeti.cochainPeriodicity`: the double-face operator `S₀ : Cⁿ → Cⁿ⁺²`.
-* `TauCeti.cyclicCocyclesPeriodicity`: `S₀` restricted to cyclic cocycles, over any commutative
-  ring.
-* `TauCeti.connesS`: Connes' averaged operator `(n + 3)⁻¹ N S₀` on cyclic cochains when `n + 3` is
-  invertible.
-* `TauCeti.cyclicCohomology.periodicity`: Connes' periodicity map `S : HCⁿ(A; M) ⟶ HCⁿ⁺²(A; M)`
-  over a `ℚ`-algebra.
+* {forward}`TauCeti.cochainPeriodicity`: the double-face operator $`S_0 : C^n \to C^{n+2}`.
+* {forward}`TauCeti.cyclicCocyclesPeriodicity`: $`S_0` restricted to cyclic cocycles, over any
+  commutative ring.
+* {forward}`TauCeti.connesS`: Connes' averaged operator $`(n + 3)^{-1} N S_0` on cyclic cochains
+  when $`n + 3` is invertible.
+* {forward}`TauCeti.cyclicCohomology.periodicity`: Connes' periodicity map
+  $`S : HC^n(A; M) \longrightarrow HC^{n+2}(A; M)` over a $`\mathbb{Q}`-algebra.
 
 ## Main results
 
-* `TauCeti.cochainPeriodicity_apply_const_of_isIdempotentElem`: `(S₀ φ)(e, …, e) = (n / 2 + 1) •
-  φ(e, …, e)` for an idempotent `e`.
-* `TauCeti.hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_of_mem_cyclicCocycles`:
-  `b (H' (b' φ)) = S₀ φ` for every cyclic cocycle `φ`.
-* `TauCeti.one_sub_cyclicOperator_hochschildCoboundary_cyclicRowHomotopySum_barCoboundary`:
-  `(1 - λ) (b (H' (b' ψ))) = -(n + 1) • b' (b ψ)` for every cyclic `n`-cochain `ψ`.
-* `TauCeti.hochschildCoboundary_cyclicNorm_cochainPeriodicity`: `b (N (S₀ ψ)) = (n + 1) • S₀ (b ψ)`
-  for every cyclic `n`-cochain `ψ`.
-* `TauCeti.smul_cyclicHochschildCoboundary_connesS`: `(n + 3) • b (S ψ) = (n + 1) • S (b ψ)`.
-* `TauCeti.cyclicCohomology.map_comp_periodicity`: naturality of `S` with respect to algebra
-  homomorphisms.
+* {forward}`TauCeti.cochainPeriodicity_apply_const_of_isIdempotentElem`:
+  $`(S_0 \varphi)(e, \ldots, e) = (n / 2 + 1) \cdot \varphi(e, \ldots, e)` for an idempotent $`e`.
+* {forward}`TauCeti.hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_of_mem_cyclicCocycles`:
+  $`b (H' (b' \varphi)) = S_0 \varphi` for every cyclic cocycle $`\varphi`.
+* {forward}`TauCeti.one_sub_cyclicOperator_hochschildCoboundary_cyclicRowHomotopySum_barCoboundary`:
+  $`(1 - \lambda)(b(H'(b' \psi))) = -(n + 1) \cdot b'(b \psi)` for every cyclic $`n`-cochain
+  $`\psi`.
+* {forward}`TauCeti.hochschildCoboundary_cyclicNorm_cochainPeriodicity`:
+  $`b(N(S_0 \psi)) = (n + 1) \cdot S_0(b \psi)` for every cyclic $`n`-cochain $`\psi`.
+* {forward}`TauCeti.smul_cyclicHochschildCoboundary_connesS`:
+  $`(n + 3) \cdot b(S \psi) = (n + 1) \cdot S(b \psi)`.
+* {forward}`TauCeti.cyclicCohomology.map_comp_periodicity`: naturality of $`S` with respect to
+  algebra homomorphisms.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1, Proposition 12 and Corollary 13.
-* J.-L. Loday, *Cyclic Homology*, §2.2.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1, Proposition 12 and Corollary 13.
+* J.-L. Loday, _Cyclic Homology_, §2.2.
 -/
 
 public section
@@ -83,7 +90,7 @@ namespace TauCeti
 
 universe u
 
-/-! ### The double-face operator `S₀` on multilinear cochains -/
+/-! ### The double-face operator $`S_0` on multilinear cochains -/
 
 section CochainPeriodicity
 
@@ -91,8 +98,10 @@ variable (R : Type*) (A : Type u) (M : Type*) [Semiring R] [NonUnitalNonAssocSem
   [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M]
 
-/-- Connes' unaveraged cochain periodicity operator `S₀ : Cⁿ → Cⁿ⁺²`, sending an `n`-cochain `φ` to
-`(a₀, …, aₙ₊₂) ↦ ∑_{j = 0}^n ∑_{r ≤ j} (-1)^(j - r) φ(dᵣ(d_{j+1}(a₀, …, aₙ₊₂)))`. -/
+/-- Connes' unaveraged cochain periodicity operator $`S_0 : C^n \to C^{n+2}`, sending an
+{lean}`n`-cochain $`\varphi` to
+$`(a_0, \ldots, a_{n+2}) \mapsto \sum_{j = 0}^n \sum_{r \le j} (-1)^{j - r} \varphi(d_r(d_{j+1}(a_0, \ldots, a_{n+2})))`.
+-/
 def cochainPeriodicity (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 3) ↦ A) M :=
@@ -100,7 +109,7 @@ def cochainPeriodicity (n : ℕ) :
     (-1 : ℤ) ^ ((j : ℕ) - r) •
       (hochschildCoface R A M j.succ.castSucc ∘ₗ hochschildCoface R A M r.castSucc)
 
-/-- Defining formula for `cochainPeriodicity` in terms of `hochschildCoface`. -/
+/-- Defining formula for {name}`cochainPeriodicity` in terms of {name}`hochschildCoface`. -/
 theorem cochainPeriodicity_def (n : ℕ) :
     cochainPeriodicity R A M n =
       ∑ j : Fin (n + 1), ∑ r ∈ Finset.Iic j,
@@ -110,7 +119,7 @@ theorem cochainPeriodicity_def (n : ℕ) :
 
 variable {R A M} {n : ℕ}
 
-/-- Pointwise formula for `cochainPeriodicity`. -/
+/-- Pointwise formula for {name}`cochainPeriodicity`. -/
 @[simp]
 theorem cochainPeriodicity_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M)
     (a : Fin (n + 3) → A) :
@@ -121,7 +130,7 @@ theorem cochainPeriodicity_apply (φ : MultilinearMap (RingHom.id R) (fun _ : Fi
   simp [cochainPeriodicity, LinearMap.sum_apply]
 
 /-- Pulling cochains back along a homomorphism of nonunital algebras commutes with
-`cochainPeriodicity`. -/
+{name}`cochainPeriodicity`. -/
 theorem cochainPeriodicity_compLinearMap {B : Type u} [NonUnitalNonAssocSemiring B] [Module R B]
     [IsScalarTower R B B] [SMulCommClass R B B] (f : A →ₙₐ[R] B)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ B) M) :
@@ -134,7 +143,7 @@ theorem cochainPeriodicity_compLinearMap {B : Type u} [NonUnitalNonAssocSemiring
   exact (comp_hochschildFace f r.castSucc _).trans
     (congrArg (hochschildFace r.castSucc) (comp_hochschildFace f j.succ.castSucc a))
 
-/-- Applying a linear map to the values of a cochain commutes with `cochainPeriodicity`. -/
+/-- Applying a linear map to the values of a cochain commutes with {name}`cochainPeriodicity`. -/
 theorem compMultilinearMap_cochainPeriodicity {N : Type*} [AddCommGroup N] [Module R N]
     [SMulCommClass R R N] (n : ℕ) (g : M →ₗ[R] N)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) :
@@ -143,8 +152,8 @@ theorem compMultilinearMap_cochainPeriodicity {N : Type*} [AddCommGroup N] [Modu
   ext a
   simp [LinearMap.compMultilinearMap_apply, map_sum, map_zsmul]
 
-/-- Evaluating `cochainPeriodicity` on a constant tuple with idempotent entry multiplies the value
-by `n / 2 + 1`. -/
+/-- Evaluating {name}`cochainPeriodicity` on a constant tuple with idempotent entry multiplies the
+value by $`n / 2 + 1`. -/
 theorem cochainPeriodicity_apply_const_of_isIdempotentElem
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M)
     {e : A} (he : IsIdempotentElem e) :
@@ -155,7 +164,8 @@ theorem cochainPeriodicity_apply_const_of_isIdempotentElem
 
 end CochainPeriodicity
 
-/-- On a commutative semiring, `cochainPeriodicity` multiplies a product cochain by `n / 2 + 1`. -/
+/-- On a commutative semiring, {name}`cochainPeriodicity` multiplies a product cochain by
+$`n / 2 + 1`. -/
 theorem cochainPeriodicity_mkPiRing {S : Type u} {M : Type*} [CommSemiring S] [AddCommGroup M]
     [Module S M] (n : ℕ) (m : M) :
     cochainPeriodicity S S M n (MultilinearMap.mkPiRing S (Fin (n + 1)) m) =
@@ -169,7 +179,7 @@ theorem cochainPeriodicity_mkPiRing {S : Type u} {M : Type*} [CommSemiring S] [A
 
 section Simplicial
 
-/-- Coefficient of `δᵢ` in `cupOneLeft`, extended by zero on the top two indices. -/
+/-- Coefficient of $`\delta_i` in {name}`cupOneLeft`, extended by zero on the top two indices. -/
 private def cupOneWeight (n : ℕ) (i : Fin (n + 3)) : ℤ :=
   if (i : ℕ) ≤ n + 1 then (n + 1 : ℤ) - i else 0
 
@@ -177,9 +187,11 @@ section CupOneSum
 
 variable {M : Type*} [AddCommGroup M] {n : ℕ}
 
-/-- Reindexing `{is | ¬ (is.1 : ℕ) ≤ is.2}` onto `{is | (is.1 : ℕ) ≤ is.2}` via
-`(i, s) ↦ (s.succ, i.castLT _)` folds the complementary double-face terms under the simplicial
-identity `F s.succ i = F i.castSucc s`. -/
+/-- Reindexing {lean}`({is : Fin (n + 3) × Fin (n + 2) | ¬ (is.1 : ℕ) ≤ is.2} : Set _)` onto
+{lean}`({is : Fin (n + 3) × Fin (n + 2) | (is.1 : ℕ) ≤ is.2} : Set _)` via
+$`(i, s) \mapsto (\operatorname{succ}(s), \operatorname{castLT}(i))` folds the complementary
+double-face terms under the simplicial identity
+{lean}`∀ i s : Fin (n + 2), F s.succ i = F i.castSucc s`. -/
 private theorem sum_compl_le_cupOneWeight_smul_eq {F : Fin (n + 3) → Fin (n + 2) → M}
     (hF : ∀ i s : Fin (n + 2), i ≤ s → F s.succ i = F i.castSucc s) :
     (∑ x ∈ ({is : Fin (n + 3) × Fin (n + 2) | (is.1 : ℕ) ≤ is.2} : Finset _)ᶜ,
@@ -217,9 +229,10 @@ private theorem sum_compl_le_cupOneWeight_smul_eq {F : Fin (n + 3) → Fin (n + 
     rw [hpow]
     ring
 
-/-- Evaluating the combined weight on `{is | (is.1 : ℕ) ≤ is.2}` cancels all coefficients except
-weight `1` for `(s : ℕ) < n + 1` and weight `0` at `s = Fin.last (n + 1)`, matching the double sum
-in `cochainPeriodicity`. -/
+/-- Evaluating the combined weight on
+{lean}`({is : Fin (n + 3) × Fin (n + 2) | (is.1 : ℕ) ≤ is.2} : Set _)` cancels all coefficients
+except weight $`1` for $`(s : \mathbb{N}) < n + 1` and weight $`0` at $`s` =
+{lean}`Fin.last (n + 1)`, matching the double sum in {name}`cochainPeriodicity`. -/
 private theorem sum_le_cupOneWeight_smul_eq {F : Fin (n + 3) → Fin (n + 2) → M}
     (hF : ∀ i s : Fin (n + 2), i ≤ s → F s.succ i = F i.castSucc s) :
     (∑ x ∈ ({is : Fin (n + 3) × Fin (n + 2) | (is.1 : ℕ) ≤ is.2} : Finset _),
@@ -285,23 +298,23 @@ variable {R : Type*} {A : Type u} {M : Type*} [Semiring R] [NonUnitalSemiring A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M] {n : ℕ}
 
-/-- Auxiliary cochain operator `-∑_{s = 0}^{n+1} s (-1)ˢ δₛ` whose Hochschild coboundary gives
-`cochainPeriodicity` on Hochschild cocycles. -/
+/-- Auxiliary cochain operator $`-\sum_{s = 0}^{n+1} s (-1)^s \delta_s` whose Hochschild coboundary
+gives {name}`cochainPeriodicity` on Hochschild cocycles. -/
 private def cupOneSelf (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M :=
   -∑ s : Fin (n + 2), (s : ℤ) • (-1 : ℤ) ^ (s : ℕ) • hochschildCoface R A M s
 
-/-- Auxiliary cochain operator `∑_{r = 0}^n (n + 1 - r) (-1)ʳ δᵣ` measuring the coboundary defect
-in `hochschildCoboundary_cupOneSelf_add`. -/
+/-- Auxiliary cochain operator $`\sum_{r = 0}^n (n + 1 - r) (-1)^r \delta_r` measuring the
+coboundary defect in {forward}`TauCeti.hochschildCoboundary_cupOneSelf_add`. -/
 private def cupOneLeft (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 3) ↦ A) M :=
   ∑ r : Fin (n + 1), ((n + 1 : ℤ) - r) • (-1 : ℤ) ^ (r : ℕ) •
     hochschildCoface R A M r.castSucc.castSucc
 
-/-- Pure simplicial decomposition of `cochainPeriodicity`: for any cochain `φ`,
-`b (cupOneSelf φ) + cupOneLeft (b φ) = S₀ φ`. -/
+/-- Pure simplicial decomposition of {name}`cochainPeriodicity`: for any cochain {lean}`φ`,
+$`b(\operatorname{cupOneSelf}(\varphi)) + \operatorname{cupOneLeft}(b(\varphi)) = S_0(\varphi)`. -/
 private theorem hochschildCoboundary_cupOneSelf_add
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) :
     hochschildCoboundary R A M (n + 1) (cupOneSelf n φ) +
@@ -360,8 +373,9 @@ section RowHomotopy
 variable {R : Type*} {A : Type u} {M : Type*} [CommRing R] [NonUnitalSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M] {n : ℕ}
 
-/-- Iterating `λ` on the bar coboundary of a cyclic cochain `φ` shifts the missing coface down:
-`λᵏ (b' φ) = b φ - (-1)^(n + 1 - k) δ_{n + 1 - k} φ` for `k ≤ n + 1`. -/
+/-- Iterating $`\lambda` on the bar coboundary of a cyclic cochain {lean}`φ` shifts the missing
+coface down: $`\lambda^k (b' \varphi) = b \varphi - (-1)^{n + 1 - k} \delta_{n + 1 - k} \varphi` for
+$`k \le n + 1`. -/
 private theorem cyclicOperator_pow_barCoboundary_of_mem_cyclicCochains
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M}
     (hφ : φ ∈ cyclicCochains R A M n)
@@ -392,7 +406,8 @@ private theorem cyclicOperator_pow_barCoboundary_of_mem_cyclicCochains
       ring
     rw [hpow, neg_smul, ← sub_eq_add_neg]
 
-/-- On a cyclic `n`-cochain `φ`, `H' (b' φ) = ((n + 1)(n + 2) / 2) • b φ + cupOneSelf φ`. -/
+/-- On a cyclic {lean}`n`-cochain {lean}`φ`,
+$`H'(b'(\varphi)) = ((n + 1)(n + 2) / 2) \cdot b(\varphi) + \operatorname{cupOneSelf}(\varphi)`. -/
 private theorem cyclicRowHomotopySum_barCoboundary_of_mem_cyclicCochains
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M}
     (hφ : φ ∈ cyclicCochains R A M n) :
@@ -439,7 +454,8 @@ private theorem cyclicRowHomotopySum_barCoboundary_of_mem_cyclicCochains
   simp only [T, hs, ↓reduceDIte, show n + 1 - (n + 2 - 1 - (s : ℕ)) = s by omega, Fin.eta,
     natCast_zsmul]
 
-/-- On any cyclic `n`-cochain `φ`, `b (H' (b' φ)) + cupOneLeft (b φ) = S₀ φ`. -/
+/-- On any cyclic {lean}`n`-cochain {lean}`φ`,
+$`b(H'(b'(\varphi))) + \operatorname{cupOneLeft}(b(\varphi)) = S_0(\varphi)`. -/
 private theorem hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_add
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M}
     (hφ : φ ∈ cyclicCochains R A M n) :
@@ -451,8 +467,8 @@ private theorem hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_add
     hochschildCoboundary_hochschildCoboundary, smul_zero, zero_add,
     hochschildCoboundary_cupOneSelf_add]
 
-/-- **Bicomplex homotopy formula for `S₀`.** For a cyclic cocycle `φ`, `b (H' (b' φ)) = S₀ φ` over
-every commutative ring `R`. -/
+/-- *Bicomplex homotopy formula for $`S_0`.* For a cyclic cocycle {lean}`φ`,
+$`b (H' (b' \varphi)) = S_0 \varphi` over every commutative ring {lean}`R`. -/
 theorem hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_of_mem_cyclicCocycles
     {φ : cyclicCochains R A M n} (hφ : φ ∈ cyclicCocycles R A M n) :
     hochschildCoboundary R A M (n + 1)
@@ -461,7 +477,9 @@ theorem hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_of_mem_cyclicCoc
   have hb : hochschildCoboundary R A M n φ = 0 := (mem_cyclicCocycles_iff R A M).1 hφ
   simpa [hb] using hochschildCoboundary_cyclicRowHomotopySum_barCoboundary_add φ.property
 
-/-- For every cyclic `n`-cochain `ψ`, `(1 - λ) (b (H' (b' ψ))) = -(n + 1) • b' (b ψ)`. -/
+/-- For every cyclic {lean}`n`-cochain {lean}`ψ`,
+$`(1 - \lambda)(b(H'(b' \psi))) = -(n + 1) \cdot b'(b \psi)`.
+-/
 theorem one_sub_cyclicOperator_hochschildCoboundary_cyclicRowHomotopySum_barCoboundary
     (ψ : cyclicCochains R A M n) :
     (1 - cyclicOperator R A M (n + 2))
@@ -474,7 +492,7 @@ theorem one_sub_cyclicOperator_hochschildCoboundary_cyclicRowHomotopySum_barCobo
     ← LinearMap.comp_apply (cyclicNorm R A M (n + 1)), ← hochschildCoboundary_comp_cyclicNorm,
     LinearMap.comp_apply, cyclicNorm_apply_of_mem_cyclicCochains ψ.property, map_smul, map_smul]
 
-/-- For every cyclic cocycle `φ`, `S₀ φ` is a cyclic cochain. -/
+/-- For every cyclic cocycle {lean}`φ`, $`S_0 \varphi` is a cyclic cochain. -/
 theorem cochainPeriodicity_mem_cyclicCochains_of_mem_cyclicCocycles
     {φ : cyclicCochains R A M n} (hφ : φ ∈ cyclicCocycles R A M n) :
     cochainPeriodicity R A M n φ ∈ cyclicCochains R A M (n + 2) := by
@@ -483,7 +501,7 @@ theorem cochainPeriodicity_mem_cyclicCochains_of_mem_cyclicCocycles
     one_sub_cyclicOperator_hochschildCoboundary_cyclicRowHomotopySum_barCoboundary φ,
     (mem_cyclicCocycles_iff R A M).1 hφ, map_zero, smul_zero, neg_zero]
 
-/-- For every cyclic cocycle `φ`, `S₀ φ` is a Hochschild cocycle. -/
+/-- For every cyclic cocycle {lean}`φ`, $`S_0 \varphi` is a Hochschild cocycle. -/
 theorem hochschildCoboundary_cochainPeriodicity_of_mem_cyclicCocycles
     {φ : cyclicCochains R A M n} (hφ : φ ∈ cyclicCocycles R A M n) :
     hochschildCoboundary R A M (n + 2) (cochainPeriodicity R A M n φ) = 0 := by
@@ -491,8 +509,8 @@ theorem hochschildCoboundary_cochainPeriodicity_of_mem_cyclicCocycles
     hochschildCoboundary_hochschildCoboundary]
 
 variable (R A M) in
-/-- Connes' periodicity operator on cyclic cocycles, sending a cyclic `n`-cocycle `φ` to the cyclic
-`(n + 2)`-cocycle `S₀ φ`. -/
+/-- Connes' periodicity operator on cyclic cocycles, sending a cyclic {lean}`n`-cocycle $`\varphi`
+to the cyclic $`(n + 2)`-cocycle $`S_0 \varphi`. -/
 def cyclicCocyclesPeriodicity (n : ℕ) :
     cyclicCocycles R A M n →ₗ[R] cyclicCocycles R A M (n + 2) where
   toFun φ := ⟨⟨cochainPeriodicity R A M n φ.val.val,
@@ -502,7 +520,8 @@ def cyclicCocyclesPeriodicity (n : ℕ) :
   map_add' φ ψ := by ext a; simp [map_add]
   map_smul' c φ := by ext a; simp [map_smul]
 
-/-- The underlying cochain of `cyclicCocyclesPeriodicity φ` is `cochainPeriodicity φ`. -/
+/-- The underlying cochain of {forward_lean}`cyclicCocyclesPeriodicity φ` is
+{forward_lean}`cochainPeriodicity φ`. -/
 @[simp]
 theorem coe_cyclicCocyclesPeriodicity_apply (φ : cyclicCocycles R A M n) :
     ((cyclicCocyclesPeriodicity R A M n φ : cyclicCochains R A M (n + 2)) :
@@ -512,8 +531,8 @@ theorem coe_cyclicCocyclesPeriodicity_apply (φ : cyclicCocycles R A M n) :
 
 /-! ### Connes' Proposition 12 and coboundary preservation -/
 
-/-- **Connes' Proposition 12 (unscaled form).** For every cyclic `n`-cochain `ψ`,
-`b (N (S₀ ψ)) = (n + 1) • S₀ (b ψ)`. -/
+/-- *Connes' Proposition 12 (unscaled form).* For every cyclic {lean}`n`-cochain {lean}`ψ`,
+$`b(N(S_0 \psi)) = (n + 1) \cdot S_0(b \psi)`. -/
 theorem hochschildCoboundary_cyclicNorm_cochainPeriodicity (ψ : cyclicCochains R A M n) :
     hochschildCoboundary R A M (n + 2)
         (cyclicNorm R A M (n + 2) (cochainPeriodicity R A M n ψ)) =
@@ -547,8 +566,8 @@ theorem hochschildCoboundary_cyclicNorm_cochainPeriodicity (ψ : cyclicCochains 
 section ConnesS
 
 variable (R A M n) in
-/-- **Connes' periodicity operator `S = (n + 3)⁻¹ N S₀` on cyclic `n`-cochains**, defined whenever
-`n + 3` is invertible in `R`. -/
+/-- *Connes' periodicity operator $`S = (n + 3)^{-1} N S_0` on cyclic {lean}`n`-cochains*, defined
+whenever $`n + 3` is invertible in {lean}`R`. -/
 def connesS [Invertible (n + 3 : R)] :
     cyclicCochains R A M n →ₗ[R] cyclicCochains R A M (n + 2) where
   toFun ψ := ⟨⅟(n + 3 : R) • cyclicNorm R A M (n + 2) (cochainPeriodicity R A M n ψ),
@@ -556,14 +575,15 @@ def connesS [Invertible (n + 3 : R)] :
   map_add' ψ₁ ψ₂ := by ext a; simp [map_add, smul_add]
   map_smul' c ψ := by ext a; simp [map_smul, smul_comm c]
 
-/-- Underlying cochain of `connesS`. -/
+/-- Underlying cochain of {name}`connesS`. -/
 @[simp]
 theorem coe_connesS_apply [Invertible (n + 3 : R)] (ψ : cyclicCochains R A M n) :
     (connesS R A M n ψ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 3) ↦ A) M) =
       ⅟(n + 3 : R) • cyclicNorm R A M (n + 2) (cochainPeriodicity R A M n ψ) :=
   (rfl)
 
-/-- On a cyclic cocycle `φ`, `connesS` agrees with the unaveraged operator `cochainPeriodicity`. -/
+/-- On a cyclic cocycle {lean}`φ`, {name}`connesS` agrees with the unaveraged operator
+{name}`cochainPeriodicity`. -/
 theorem connesS_eq_cyclicCocyclesPeriodicity [Invertible (n + 3 : R)]
     (φ : cyclicCocycles R A M n) :
     connesS R A M n φ.val = (cyclicCocyclesPeriodicity R A M n φ).val := by
@@ -573,7 +593,9 @@ theorem connesS_eq_cyclicCocyclesPeriodicity [Invertible (n + 3 : R)]
     show ((n + 2 : ℕ) + 1 : R) = (n + 3 : R) by push_cast; ring, invOf_smul_smul,
     coe_cyclicCocyclesPeriodicity_apply]
 
-/-- **Connes' Proposition 12**: `(n + 3) • b (S ψ) = (n + 1) • S (b ψ)` on cyclic `n`-cochains. -/
+/-- *Connes' Proposition 12*: $`(n + 3) \cdot b(S \psi) = (n + 1) \cdot S(b \psi)` on cyclic
+{lean}`n`-cochains.
+-/
 theorem smul_cyclicHochschildCoboundary_connesS [Invertible (n + 3 : R)]
     [Invertible (↑(n + 1) + 3 : R)] (ψ : cyclicCochains R A M n) :
     (n + 3 : R) • cyclicHochschildCoboundary R A M (n + 2) (connesS R A M n ψ) =
@@ -590,8 +612,8 @@ theorem smul_cyclicHochschildCoboundary_connesS [Invertible (n + 3 : R)]
 
 end ConnesS
 
-/-- When `n = 0` or `(n : R)` is a unit in `R`, `cyclicCocyclesPeriodicity` preserves cyclic
-coboundaries. -/
+/-- When $`n = 0` or $`(n : R)` is a unit in {lean}`R`, {name}`cyclicCocyclesPeriodicity` preserves
+cyclic coboundaries. -/
 theorem cyclicCocyclesPeriodicity_mem_cyclicCoboundaries
     (hR : n = 0 ∨ IsUnit (n : R)) (φ : cyclicCocycles R A M n)
     (hφ : (φ : cyclicCochains R A M n) ∈ cyclicCoboundaries R A M n) :
@@ -629,8 +651,9 @@ section Cohomology
 variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [Algebra ℚ R] [Ring A] [Algebra R A]
   [AddCommGroup M] [Module R M]
 
-/-- **Connes' periodicity operator `S : HCⁿ(A; M) ⟶ HCⁿ⁺²(A; M)`** on cyclic cohomology over a
-`ℚ`-algebra, sending the class of a cyclic cocycle `φ` to `[S₀ φ]`. -/
+/-- *Connes' periodicity operator $`S : HC^n(A; M) \longrightarrow HC^{n+2}(A; M)`* on cyclic
+cohomology over a $`\mathbb{Q}`-algebra, sending the class of a cyclic cocycle $`\varphi` to
+$`[S_0 \varphi]`. -/
 def periodicity (n : ℕ) :
     cyclicCohomology R A M n ⟶ cyclicCohomology R A M (n + 2) :=
   ModuleCat.ofHom (X := cyclicCohomology R A M n) (Y := cyclicCohomology R A M (n + 2)) <|
@@ -641,8 +664,8 @@ def periodicity (n : ℕ) :
 
 variable {R A M} {n : ℕ}
 
-/-- On the class of a cyclic cocycle `φ`, `periodicity` is the class of
-`cyclicCocyclesPeriodicity φ`. -/
+/-- On the class of a cyclic cocycle {lean}`φ`, {name}`periodicity` is the class of
+{forward_lean}`cyclicCocyclesPeriodicity φ`. -/
 @[simp]
 theorem periodicity_mk (φ : cyclicCocycles R A M n) :
     periodicity R A M n (mk R A M n φ) =

@@ -8,29 +8,41 @@ module
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
 
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rings of `S`-integers transport along an isomorphism of Dedekind domains
+# Rings of $`S`-integers transport along an isomorphism of Dedekind domains
 
-An isomorphism `e : R ≃+* R'` of Dedekind domains induces the isomorphism
-`σ = IsFractionRing.ringEquivOfRingEquiv e : K ≃+* K'` of fraction fields and the bijection
-`HeightOneSpectrum.equivOfRingEquiv e` of height one primes, and `σ` carries the `v`-adic valuation
-to the valuation at the transported prime (`HeightOneSpectrum.valuation_equivOfRingEquiv`). So
-when `equivOfRingEquiv e` carries a set `S` of primes onto `S'`, the isomorphism `σ` restricts to a
-ring isomorphism between the rings of `S`-integers and of `S'`-integers.
+An isomorphism $`e : R \simeq_{+*} R'` of Dedekind domains induces the isomorphism
+$`\sigma : K \simeq_{+*} K'`, given by {name}`IsFractionRing.ringEquivOfRingEquiv` applied to $`e`,
+of fraction fields and the bijection
+{name (full := IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv)}`HeightOneSpectrum.equivOfRingEquiv`
+applied to $`e` of height one primes, and $`\sigma` carries the $`v`-adic valuation to the valuation
+at the transported prime
+({name (full := IsDedekindDomain.HeightOneSpectrum.valuation_equivOfRingEquiv)}`HeightOneSpectrum.valuation_equivOfRingEquiv`).
+So when $`\operatorname{equivOfRingEquiv}(e)` carries a set $`S` of primes onto $`S'`, the
+isomorphism $`\sigma` restricts to a ring isomorphism between the rings of $`S`-integers and of
+$`S'`-integers.
 
 ## Main results
 
-* `IsDedekindDomain.ringEquivOfRingEquiv_mem_integer_iff`: `σ x` is an `S'`-integer exactly when
-  `x` is an `S`-integer.
-* `IsDedekindDomain.integerRingEquiv`: the induced ring isomorphism `S.integer K ≃+* S'.integer K'`,
-  computed by `coe_integerRingEquiv`, with `integerRingEquiv_refl`, `integerRingEquiv_symm` and
-  `integerRingEquiv_trans`.
-* `IsDedekindDomain.ringEquivOfRingEquiv_integerRingEquiv`: the isomorphism of fraction fields
-  induced by `integerRingEquiv` is `σ` again.
-* `IsDedekindDomain.integerEmptyEquiv_trans_ringEquiv`: for `S = ∅`, `integerRingEquiv` is `e`
-  under the identifications `IsDedekindDomain.integerEmptyEquiv` of the `∅`-integers with the base
-  rings.
+* {forward}`IsDedekindDomain.ringEquivOfRingEquiv_mem_integer_iff`: $`\sigma x` is an $`S'`-integer
+  exactly when $`x` is an $`S`-integer.
+* {forward}`IsDedekindDomain.integerRingEquiv`: the induced ring isomorphism
+  from the $`S`-integers of $`K` to the $`S'`-integers of $`K'` ({name}`Set.integer`), computed by
+  {forward (full := IsDedekindDomain.coe_integerRingEquiv)}`coe_integerRingEquiv`, with
+  {forward (full := IsDedekindDomain.integerRingEquiv_refl)}`integerRingEquiv_refl`,
+  {forward (full := IsDedekindDomain.integerRingEquiv_symm)}`integerRingEquiv_symm` and
+  {forward (full := IsDedekindDomain.integerRingEquiv_trans)}`integerRingEquiv_trans`.
+* {forward}`IsDedekindDomain.ringEquivOfRingEquiv_integerRingEquiv`: the isomorphism of fraction
+  fields induced by {forward (full := IsDedekindDomain.integerRingEquiv)}`integerRingEquiv` is
+  $`\sigma` again.
+* {forward}`IsDedekindDomain.integerEmptyEquiv_trans_ringEquiv`: for $`S = \emptyset`,
+  {forward (full := IsDedekindDomain.integerRingEquiv)}`integerRingEquiv` is $`e` under the
+  identifications {name}`IsDedekindDomain.integerEmptyEquiv` of the $`\emptyset`-integers with the
+  base rings.
 -/
 
 public section
@@ -41,8 +53,10 @@ variable {R R' : Type*} [CommRing R] [IsDedekindDomain R] [CommRing R'] [IsDedek
   {K K' : Type*} [Field K] [Field K'] [Algebra R K] [IsFractionRing R K] [Algebra R' K']
   [IsFractionRing R' K']
 
-/-- An element `σ x` is an `S'`-integer of `K'` precisely when `x` is an `S`-integer of `K`, where
-`σ = IsFractionRing.ringEquivOfRingEquiv e` and `equivOfRingEquiv e '' S = S'`. -/
+/-- An element $`\sigma x` is an {lean}`S'`-integer of {lean}`K'` precisely when {lean}`x` is an
+{lean}`S`-integer of {lean}`K`, where $`\sigma =`
+{lean}`IsFractionRing.ringEquivOfRingEquiv (K := K) (L := K') e` and
+$`\operatorname{equivOfRingEquiv}(e) '' S = S'`. -/
 theorem ringEquivOfRingEquiv_mem_integer_iff (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
     (hS : HeightOneSpectrum.equivOfRingEquiv e '' S = S') (x : K) :
@@ -54,8 +68,8 @@ theorem ringEquivOfRingEquiv_mem_integer_iff (e : R ≃+* R')
     HeightOneSpectrum.valuation_equivOfRingEquiv]
 
 variable (K K') in
-/-- A ring isomorphism `e : R ≃+* R'` matching `S` with `S'` restricts to a ring isomorphism
-between the rings of `S`-integers `S.integer K ≃+* S'.integer K'`. -/
+/-- A ring isomorphism {lean}`e : R ≃+* R'` matching {lean}`S` with {lean}`S'` restricts to a ring
+isomorphism between the rings of {lean}`S`-integers {lean}`S.integer K ≃+* S'.integer K'`. -/
 noncomputable def integerRingEquiv (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
     (hS : HeightOneSpectrum.equivOfRingEquiv e '' S = S') :
@@ -63,8 +77,8 @@ noncomputable def integerRingEquiv (e : R ≃+* R')
   (IsFractionRing.ringEquivOfRingEquiv (L := K') e).restrict (S.integer K) (S'.integer K')
     fun x ↦ (ringEquivOfRingEquiv_mem_integer_iff e hS x).symm
 
-/-- The underlying element in `K'` of `integerRingEquiv K K' e hS x` is the image of `(x : K)`
-under `IsFractionRing.ringEquivOfRingEquiv e`. -/
+/-- The underlying element in {lean}`K'` of {lean}`integerRingEquiv K K' e hS x` is the image of
+$`(x : K)` under {lean}`IsFractionRing.ringEquivOfRingEquiv (K := K) (L := K') e`. -/
 @[simp]
 theorem coe_integerRingEquiv (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
@@ -73,7 +87,7 @@ theorem coe_integerRingEquiv (e : R ≃+* R')
       IsFractionRing.ringEquivOfRingEquiv (L := K') e (x : K) :=
   (rfl)
 
-/-- The identity isomorphism induces the identity on the ring of `S`-integers. -/
+/-- The identity isomorphism induces the identity on the ring of {lean}`S`-integers. -/
 @[simp]
 theorem integerRingEquiv_refl (S : Set (HeightOneSpectrum R)) :
     integerRingEquiv K K (RingEquiv.refl R) (S := S) (S' := S)
@@ -83,7 +97,7 @@ theorem integerRingEquiv_refl (S : Set (HeightOneSpectrum R)) :
   rw [coe_integerRingEquiv, IsFractionRing.ringEquivOfRingEquiv_refl, RingEquiv.refl_apply,
     RingEquiv.refl_apply]
 
-/-- The inverse of `integerRingEquiv K K' e hS` is `integerRingEquiv K' K e.symm`. -/
+/-- The inverse of {lean}`integerRingEquiv K K' e hS` is {lean}`integerRingEquiv K' K e.symm`. -/
 @[simp]
 theorem integerRingEquiv_symm (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
@@ -94,7 +108,7 @@ theorem integerRingEquiv_symm (e : R ≃+* R')
   rw [coe_integerRingEquiv, ← IsFractionRing.ringEquivOfRingEquiv_symm, RingEquiv.eq_symm_apply,
     ← coe_integerRingEquiv e hS, RingEquiv.apply_symm_apply]
 
-/-- `integerRingEquiv` along a composite of isomorphisms is the composite of the induced
+/-- {name}`integerRingEquiv` along a composite of isomorphisms is the composite of the induced
 isomorphisms. -/
 theorem integerRingEquiv_trans {R'' K'' : Type*} [CommRing R''] [IsDedekindDomain R'']
     [Field K''] [Algebra R'' K''] [IsFractionRing R'' K'']
@@ -111,8 +125,8 @@ theorem integerRingEquiv_trans {R'' K'' : Type*} [CommRing R''] [IsDedekindDomai
   rw [RingEquiv.trans_apply, coe_integerRingEquiv, coe_integerRingEquiv, coe_integerRingEquiv,
     IsFractionRing.ringEquivOfRingEquiv_comp K K' K'' e e', RingEquiv.trans_apply]
 
-/-- The isomorphism of fraction fields induced by `integerRingEquiv K K' e hS` coincides with the
-one induced directly by `e`. -/
+/-- The isomorphism of fraction fields induced by {lean}`integerRingEquiv K K' e hS` coincides with
+the one induced directly by {lean}`e`. -/
 theorem ringEquivOfRingEquiv_integerRingEquiv (e : R ≃+* R')
     {S : Set (HeightOneSpectrum R)} {S' : Set (HeightOneSpectrum R')}
     (hS : HeightOneSpectrum.equivOfRingEquiv e '' S = S') :
@@ -123,8 +137,8 @@ theorem ringEquivOfRingEquiv_integerRingEquiv (e : R ≃+* R')
       IsFractionRing.ringEquivOfRingEquiv_algebraMap,
       Subalgebra.algebraMap_apply, Subalgebra.algebraMap_apply, coe_integerRingEquiv]
 
-/-- The identification `integerEmptyEquiv` of the `∅`-integers with the base ring commutes with
-`e : R ≃+* R'` and `integerRingEquiv`. -/
+/-- The identification {name}`integerEmptyEquiv` of the $`\emptyset`-integers with the base ring
+commutes with {lean}`e : R ≃+* R'` and {name}`integerRingEquiv`. -/
 theorem integerEmptyEquiv_trans_ringEquiv (e : R ≃+* R') :
     (integerEmptyEquiv R K).trans e =
       (integerRingEquiv K K' e (Set.image_empty _)).trans (integerEmptyEquiv R' K') := by

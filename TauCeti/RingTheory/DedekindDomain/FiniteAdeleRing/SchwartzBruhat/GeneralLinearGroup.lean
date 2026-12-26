@@ -9,29 +9,40 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Idempotent
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.Basic
 import Mathlib.Data.Set.Pointwise.Support
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Schwartz–Bruhat functions and boxes under `GL_n(𝔸_f)`
+# Schwartz–Bruhat functions and boxes under $`\operatorname{GL}_n(\mathbb{A}_f)`
 
-Let `R` be a Dedekind domain with fraction field `K`, `𝔸_f` its finite adeles, `S` a set of
-finite places and `B_S ⊆ 𝔸_fⁿ` the box of the vectors integral at every place of `S`. For
-`g ∈ GL_n(𝔸_f)` let `g_S` be the matrix equal to `g` at the places of `S` and to `1` elsewhere.
+Let $`R` be a Dedekind domain with fraction field $`K`, $`\mathbb{A}_f` its finite adeles, $`S` a
+set of finite places and $`B_S \subseteq \mathbb{A}_f^n` the box of the vectors integral at every
+place of $`S`. For $`g \in \operatorname{GL}_n(\mathbb{A}_f)` let $`g_S` be the matrix equal to $`g`
+at the places of $`S` and to $`1` elsewhere.
 
 ## Main results
 
-* `IsDedekindDomain.FiniteAdeleRing.IsSchwartzBruhatAbove.comp_smul`: `x ↦ Ψ(g x)` is
-  Schwartz–Bruhat above `S` when `Ψ` is.
-* `Matrix.GeneralLinearGroup.smul_mem_integralBox_iff_cutGL_smul_mem`: for `x` integral outside
-  `S`, `g x ∈ B_S` exactly when `g_S x` is integral.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.IsSchwartzBruhatAbove.comp_smul`:
+  $`x \mapsto \Psi(g x)` is Schwartz–Bruhat above $`S` when $`\Psi` is.
+* {forward}`Matrix.GeneralLinearGroup.smul_mem_integralBox_iff_cutGL_smul_mem`: for $`x` integral
+  outside $`S`, $`g x \in B_S` exactly when $`g_S x` is integral.
 
 ## Attribution
 
-`IsDedekindDomain.FiniteAdeleRing.IsSchwartzBruhatAbove.comp_smul` is ported from
-`New.IsSchwartzBruhat.comp_mulVec` in `src/Lib/Weil/MixedModel/SchwartzBruhat.lean`, and the
-integrality criterion is a step of the proof of `New.Space.localInner_boxIndicator_mulVec` in
-`src/Lib/Weil/MixedModel/NamedData.lean`, of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+{forward}`IsDedekindDomain.FiniteAdeleRing.IsSchwartzBruhatAbove.comp_smul` is ported from the
+source's lemma on composing a Schwartz–Bruhat function with matrix–vector multiplication in
+[src/Lib/Weil/MixedModel/SchwartzBruhat.lean][SchwartzBruhat], and the integrality criterion is a
+step of the proof of [New.Space.localInner\_boxIndicator\_mulVec][localInnerBox] in
+[src/Lib/Weil/MixedModel/NamedData.lean][NamedData], of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[SchwartzBruhat]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/SchwartzBruhat.lean
+[NamedData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean
+[localInnerBox]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean#L149
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -45,8 +56,8 @@ variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K] {ι : Type*} [Fintype ι] [DecidableEq ι] {S : Set (HeightOneSpectrum R)}
   {f : (ι → FiniteAdeleRing R K) → ℂ}
 
-/-- The composite `x ↦ f(g x)` of a Schwartz–Bruhat function above `S` with an invertible matrix
-`g` over the finite adeles is Schwartz–Bruhat above `S`. -/
+/-- The composite $`x \mapsto f(g x)` of a Schwartz–Bruhat function above {lean}`S` with an
+invertible matrix {lean}`g` over the finite adeles is Schwartz–Bruhat above {lean}`S`. -/
 theorem IsSchwartzBruhatAbove.comp_smul (hf : IsSchwartzBruhatAbove S f)
     (g : GL ι (FiniteAdeleRing R K)) :
     IsSchwartzBruhatAbove S fun x ↦ f (g • x) := by
@@ -62,9 +73,10 @@ theorem IsSchwartzBruhatAbove.comp_smul (hf : IsSchwartzBruhatAbove S f)
   rw [hsupp, Set.image_smul_comm _ _ _ (hproj g⁻¹)]
   exact hf.isCompact_image_support.smul g⁻¹
 
-/-- **Integrality of a transformed vector at `S`.** For a vector `x` integral at every place
-outside `S` and `g ∈ GL_n(𝔸_f)`, `g x` is integral at every place of `S` exactly when `g_S x` is
-integral, where `g_S` is `g` at the places of `S` and `1` elsewhere. -/
+/-- *Integrality of a transformed vector at {lean}`S`.* For a vector {lean}`x` integral at every
+place outside {lean}`S` and $`g \in \operatorname{GL}_n(\mathbb{A}_f)`, {lean}`g • x` is integral at
+every place of {lean}`S` exactly when $`g_S x` is integral, where $`g_S` is {lean}`g` at the places
+of {lean}`S` and $`1` elsewhere. -/
 theorem _root_.Matrix.GeneralLinearGroup.smul_mem_integralBox_iff_cutGL_smul_mem
     (g : GL ι (FiniteAdeleRing R K)) {x : ι → FiniteAdeleRing R K}
     (hx : x ∈ integralBox (K := K) Sᶜ) :
