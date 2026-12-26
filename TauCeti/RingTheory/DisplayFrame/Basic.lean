@@ -10,56 +10,69 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Jacobson.Ideal
 public import TauCeti.RingTheory.DeltaRing.Basic
 public import TauCeti.RingTheory.Ideal.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frames
 
-Fix a natural number `p` (in applications a prime). A *frame* is a quadruple `(S, I, φ, φ₁)`
-consisting of a commutative ring `S`, an ideal `I` of `S` with `I + p S` contained in the
-Jacobson radical of `S`, a ring endomorphism `φ` of `S` lifting the `p`-th power map modulo `p`,
-and a `φ`-semilinear map `φ₁ : I → S` whose image generates the unit ideal of `S`. Frames are the
-coefficient rings of windows and displays: the Witt vectors of a perfect ring with the inverse of
-the Verschiebung, the Breuil–Kisin ring `W(k)⟦u⟧` with `φ₁ (p a) = φ a`, and Zink's subring of
-the Witt vectors of a complete local ring are frames, and a display over a frame is a module with
-a Frobenius-semilinear structure modelled on `(φ, φ₁)`.
+Fix a natural number $`p` (in applications a prime). A _frame_ is a quadruple
+$`(S, I, \varphi, \varphi_1)` consisting of a commutative ring $`S`, an ideal $`I` of $`S` with
+$`I + pS` contained in the Jacobson radical of $`S`, a ring endomorphism $`\varphi` of $`S` lifting
+the $`p`-th power map modulo $`p`, and a $`\varphi`-semilinear map $`\varphi_1 : I \to S` whose
+image generates the unit ideal of $`S`. Frames are the coefficient rings of windows and displays:
+the Witt vectors of a perfect ring with the inverse of the Verschiebung, the Breuil–Kisin ring
+$`W(k)[\![u]\!]` with $`\varphi_1(p a) = \varphi(a)`, and Zink's subring of the Witt vectors of a
+complete local ring are frames, and a display over a frame is a module with a Frobenius-semilinear
+structure modelled on $`(\varphi, \varphi_1)`.
 
-Because the image of `φ₁` generates `S`, there is a unique *frame constant* `θ ∈ S` with
-`φ a = θ * φ₁ a` for every `a ∈ I` (`TauCeti.DisplayFrame.constant`,
-`TauCeti.DisplayFrame.frobenius_eq_constant_mul`): writing `1 = ∑ sᵢ φ₁ aᵢ`, it is
-`θ = ∑ sᵢ φ aᵢ`. A *`p`-frame* is a frame with `θ = p`. For `p = 2` the Zink frame of `ℤ₂` has
-`θ = 2 - [4] ≠ 2`, which is why the frame constant is not fixed in the definition.
+Because the image of $`\varphi_1` generates $`S`, there is a unique _frame constant_ $`\theta \in S`
+with $`\varphi(a) = \theta \cdot \varphi_1(a)` for every $`a \in I`
+({forward}`TauCeti.DisplayFrame.constant`,
+{forward}`TauCeti.DisplayFrame.frobenius_eq_constant_mul`): writing
+$`1 = \sum_i s_i \varphi_1(a_i)`, it is $`\theta = \sum_i s_i \varphi(a_i)`. A _$`p`-frame_ is a
+frame with $`\theta = p`. For $`p = 2` the Zink frame of $`\mathbb{Z}_2` has
+$`\theta = 2 - [4] \ne 2`, which is why the frame constant is not fixed in the definition.
 
-A *strict homomorphism* of frames is a ring homomorphism carrying the ideal into the ideal and
-commuting with `φ` and with `φ₁` (`TauCeti.DisplayFrame.Hom`). It carries the frame constant to the
-frame constant (`TauCeti.DisplayFrame.Hom.map_constant`) and induces a ring homomorphism of
-residue rings `S ⧸ I → S' ⧸ I'` (`TauCeti.DisplayFrame.Hom.residueMap`). Frames and strict
-homomorphisms form a category (`TauCeti.DisplayFrameCat`), with a residue-ring functor to
-commutative rings (`TauCeti.DisplayFrameCat.residueFunctor`). Homomorphisms multiplying the
-divided Frobenius by a unit are not included.
+A _strict homomorphism_ of frames is a ring homomorphism carrying the ideal into the ideal and
+commuting with $`\varphi` and with $`\varphi_1` ({forward}`TauCeti.DisplayFrame.Hom`). It carries
+the frame constant to the frame constant ({forward}`TauCeti.DisplayFrame.Hom.map_constant`) and
+induces a ring homomorphism of residue rings $`S / I \to S' / I'`
+({forward}`TauCeti.DisplayFrame.Hom.residueMap`). Frames and strict homomorphisms form a category
+({forward}`TauCeti.DisplayFrameCat`), with a residue-ring functor to commutative rings
+({forward}`TauCeti.DisplayFrameCat.residueFunctor`). Homomorphisms multiplying the divided Frobenius
+by a unit are not included.
 
 ## Main definitions
 
-* `TauCeti.DisplayFrame p I`: the frame structures `(φ, φ₁)` on a fixed ring `S` and ideal `I`.
-* `TauCeti.DisplayFrame.constant`: the frame constant `θ`.
-* `TauCeti.DisplayFrame.IsPFrame`: the frame constant is `p`.
-* `TauCeti.DisplayFrame.Hom`: strict homomorphisms of frames, with `id` and `comp`.
-* `TauCeti.DisplayFrame.Hom.residueMap`: the induced map `S ⧸ I →+* S' ⧸ I'`.
-* `TauCeti.DisplayFrameCat p`: the category of frames and strict homomorphisms.
-* `TauCeti.DisplayFrameCat.residueFunctor`: the functor `(S, I, φ, φ₁) ↦ S ⧸ I`.
+* {forward}`TauCeti.DisplayFrame` for $`p` and $`I`: the frame structures $`(\varphi, \varphi_1)` on
+  a fixed ring $`S` and ideal $`I`.
+* {forward}`TauCeti.DisplayFrame.constant`: the frame constant $`\theta`.
+* {forward}`TauCeti.DisplayFrame.IsPFrame`: the frame constant is $`p`.
+* {forward}`TauCeti.DisplayFrame.Hom`: strict homomorphisms of frames, with {name}`id` and
+  {forward (full := TauCeti.DisplayFrame.Hom.comp)}`comp`.
+* {forward}`TauCeti.DisplayFrame.Hom.residueMap`: the induced ring homomorphism
+  $`S / I \to S' / I'`.
+* {forward_lean}`TauCeti.DisplayFrameCat p`: the category of frames and strict homomorphisms.
+* {forward}`TauCeti.DisplayFrameCat.residueFunctor`: the functor
+  $`(S, I, \varphi, \varphi_1) \mapsto S / I`.
 
 ## Main results
 
-* `TauCeti.DisplayFrame.ext`: two frame structures on `(S, I)` with the same `φ` and `φ₁` are
-  equal.
-* `TauCeti.DisplayFrame.eq_of_forall_divFrobenius_smul_eq`: an element of an `S`-module is
-  determined by its multiples by the values of `φ₁`.
-* `TauCeti.DisplayFrame.frobenius_eq_constant_mul`, `TauCeti.DisplayFrame.eq_constant_iff`: the
-  frame constant is the unique `θ` with `φ a = θ * φ₁ a` on `I`.
-* `TauCeti.DisplayFrame.Hom.map_constant`: strict homomorphisms preserve the frame constant.
+* {forward}`TauCeti.DisplayFrame.ext`: two frame structures on $`(S, I)` with the same $`\varphi`
+  and $`\varphi_1` are equal.
+* {forward}`TauCeti.DisplayFrame.eq_of_forall_divFrobenius_smul_eq`: an element of an $`S`-module is
+  determined by its multiples by the values of $`\varphi_1`.
+* {forward}`TauCeti.DisplayFrame.frobenius_eq_constant_mul`,
+  {forward}`TauCeti.DisplayFrame.eq_constant_iff`: the frame constant is the unique $`\theta` with
+  $`\varphi(a) = \theta \cdot \varphi_1(a)` on $`I`.
+* {forward}`TauCeti.DisplayFrame.Hom.map_constant`: strict homomorphisms preserve the frame
+  constant.
 
 ## References
 
-* E. Lau, *Relations between Dieudonné displays and crystalline Dieudonné theory*, Algebra Number
+* E. Lau, _Relations between Dieudonné displays and crystalline Dieudonné theory_, Algebra Number
   Theory 8 (2014), §2A, p. 2214, and Lemma 2.5, p. 2217.
 * M. Kisin, G. Pappas and R. Zhou, *Integral models of Shimura varieties with parahoric level
   structure, II*, §5.1.1–5.1.2.
@@ -73,28 +86,29 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- A *frame* structure on a commutative ring `S` and an ideal `I`: a ring endomorphism `φ` of `S`
-lifting the `p`-th power map modulo `p`, and a `φ`-semilinear map `φ₁ : I → S` (the *divided
-Frobenius*) whose image generates the unit ideal, such that `I + p S` lies in the Jacobson radical
-of `S` (Lau, §2A). Fixing `S` and `I` as parameters makes a frame structure determined by `φ` and
-`φ₁` (`TauCeti.DisplayFrame.ext`). -/
+/-- A _frame_ structure on a commutative ring {lean}`S` and an ideal {lean}`I`: a ring endomorphism
+$`\varphi` of {lean}`S` lifting the {lean}`p`-th power map modulo {lean}`p`, and a
+$`\varphi`-semilinear map $`\varphi_1 : I \to S` (the *divided Frobenius*) whose image generates the
+unit ideal, such that $`I + pS` lies in the Jacobson radical of {lean}`S` (Lau, §2A). Fixing
+{lean}`S` and {lean}`I` as parameters makes a frame structure determined by $`\varphi` and
+$`\varphi_1` ({forward}`TauCeti.DisplayFrame.ext`). -/
 structure DisplayFrame (p : ℕ) {S : Type u} [CommRing S] (I : Ideal S) where
-  /-- The Frobenius lift `φ : S → S`. -/
+  /-- The Frobenius lift $`\varphi : S \to S`. -/
   frobenius : S →+* S
-  /-- The divided Frobenius `φ₁ : I → S`, semilinear over `φ`. -/
+  /-- The divided Frobenius $`\varphi_1 : I \to S`, semilinear over $`\varphi`. -/
   divFrobenius : I →ₛₗ[frobenius] S
-  /-- `φ` lifts the `p`-th power map modulo `p`. -/
+  /-- $`\varphi` lifts the {lean}`p`-th power map modulo {lean}`p`. -/
   isFrobeniusLift : DeltaRing.IsFrobeniusLift p frobenius
-  /-- `I + p S` lies in the Jacobson radical of `S`. -/
+  /-- $`I + pS` lies in the Jacobson radical of {lean}`S`. -/
   sup_span_le_jacobson : I ⊔ Ideal.span {(p : S)} ≤ Ring.jacobson S
-  /-- The image of `φ₁` generates the unit ideal of `S`. -/
+  /-- The image of $`\varphi_1` generates the unit ideal of {lean}`S`. -/
   span_range_divFrobenius : Ideal.span (Set.range divFrobenius) = ⊤
 
 namespace DisplayFrame
 
 variable {p : ℕ} {S : Type u} [CommRing S] {I : Ideal S} (F : DisplayFrame p I)
 
-/-- Two frame structures on `(S, I)` with the same Frobenius and divided Frobenius are equal. -/
+/-- Two frame structures on $`(S, I)` with the same Frobenius and divided Frobenius are equal. -/
 @[ext]
 theorem ext {G : DisplayFrame p I} (h : F.frobenius = G.frobenius)
     (h₁ : ∀ a, F.divFrobenius a = G.divFrobenius a) : F = G := by
@@ -104,7 +118,7 @@ theorem ext {G : DisplayFrame p I} (h : F.frobenius = G.frobenius)
   obtain rfl : φ₁ = ψ₁ := LinearMap.ext h₁
   rfl
 
-/-- `φ₁ (s • a) = φ s * φ₁ a`. -/
+/-- $`\varphi_1(s \cdot a) = \varphi(s) \cdot \varphi_1(a)`. -/
 theorem divFrobenius_smul (s : S) (a : I) :
     F.divFrobenius (s • a) = F.frobenius s * F.divFrobenius a :=
   F.divFrobenius.map_smulₛₗ s a
@@ -113,58 +127,63 @@ theorem divFrobenius_smul (s : S) (a : I) :
 theorem ideal_le_jacobson (F : DisplayFrame p I) : I ≤ Ring.jacobson S :=
   le_sup_left.trans F.sup_span_le_jacobson
 
-/-- `p` lies in the Jacobson radical of the ring of a frame. -/
+/-- {lean}`p` lies in the Jacobson radical of the ring of a frame. -/
 theorem natCast_mem_jacobson (F : DisplayFrame p I) : (p : S) ∈ Ring.jacobson S :=
   F.sup_span_le_jacobson (Ideal.mem_sup_right (Ideal.subset_span rfl))
 
-/-- An element of an `S`-module is determined by its multiples by the values of `φ₁`, because
-these values generate the unit ideal. -/
+/-- An element of an {lean}`S`-module is determined by its multiples by the values of $`\varphi_1`,
+because these values generate the unit ideal. -/
 theorem eq_of_forall_divFrobenius_smul_eq {M : Type*} [AddCommMonoid M] [Module S M] {m m' : M}
     (h : ∀ a : I, F.divFrobenius a • m = F.divFrobenius a • m') : m = m' :=
   Submodule.eq_of_forall_smul_eq_of_span_eq_top F.span_range_divFrobenius
     (Set.forall_mem_range.mpr h)
 
-/-- There is a unique `θ` with `φ a = θ * φ₁ a` for every `a ∈ I`: writing `1 = ∑ sᵢ φ₁ aᵢ`, it is
-`θ = ∑ sᵢ φ aᵢ`. -/
+/-- There is a unique $`\theta` with $`\varphi(a) = \theta \cdot \varphi_1(a)` for every $`a \in I`:
+writing $`1 = \sum_i s_i \varphi_1(a_i)`, it is $`\theta = \sum_i s_i \varphi(a_i)`. -/
 theorem existsUnique_constant : ∃! θ : S, ∀ a : I, F.frobenius a = θ * F.divFrobenius a :=
   F.divFrobenius.existsUnique_eq_mul_of_span_range_eq_top F.span_range_divFrobenius
 
-/-- The *frame constant* `θ ∈ S`, the unique element with `φ a = θ * φ₁ a` for every `a ∈ I`
-(`TauCeti.DisplayFrame.frobenius_eq_constant_mul`, `TauCeti.DisplayFrame.eq_constant_iff`). -/
+/-- The _frame constant_ $`\theta \in S`, the unique element with
+$`\varphi(a) = \theta \cdot \varphi_1(a)` for every $`a \in I`
+({forward}`TauCeti.DisplayFrame.frobenius_eq_constant_mul`,
+{forward}`TauCeti.DisplayFrame.eq_constant_iff`). -/
 noncomputable def constant : S :=
   F.existsUnique_constant.exists.choose
 
-/-- The frame constant satisfies `φ a = θ * φ₁ a` for every `a ∈ I`. -/
+/-- The frame constant satisfies $`\varphi(a) = \theta \cdot \varphi_1(a)` for every $`a \in I`. -/
 theorem frobenius_eq_constant_mul (a : I) : F.frobenius a = F.constant * F.divFrobenius a :=
   F.existsUnique_constant.exists.choose_spec a
 
-/-- The frame constant is the unique `θ` with `φ a = θ * φ₁ a` for every `a ∈ I`. -/
+/-- The frame constant is the unique {lean}`θ` with $`\varphi(a) = \theta \cdot \varphi_1(a)` for
+every $`a \in I`. -/
 theorem eq_constant_iff {θ : S} :
     θ = F.constant ↔ ∀ a : I, F.frobenius a = θ * F.divFrobenius a :=
   ⟨fun h ↦ h ▸ F.frobenius_eq_constant_mul, fun h ↦
     F.existsUnique_constant.unique h F.frobenius_eq_constant_mul⟩
 
-/-- A frame is a *`p`-frame* if its frame constant is `p`. -/
+/-- A frame is a _{lean}`p`-frame_ if its frame constant is {lean}`p`. -/
 def IsPFrame : Prop :=
   F.constant = p
 
-/-- A frame is a `p`-frame iff its frame constant is `p`. -/
+/-- A frame is a {lean}`p`-frame iff its frame constant is {lean}`p`. -/
 theorem isPFrame_iff_constant_eq : F.IsPFrame ↔ F.constant = p :=
   Iff.rfl
 
-/-- A frame is a `p`-frame iff `φ a = p * φ₁ a` for every `a ∈ I`. -/
+/-- A frame is a {lean}`p`-frame iff $`\varphi(a) = p \cdot \varphi_1(a)` for every $`a \in I`. -/
 theorem isPFrame_iff : F.IsPFrame ↔ ∀ a : I, F.frobenius a = p * F.divFrobenius a := by
   rw [IsPFrame, eq_comm, eq_constant_iff]
 
-/-- A *strict homomorphism* of frames `(S, I, φ, φ₁) → (S', I', φ', φ₁')`: a ring homomorphism
-`f : S → S'` with `f I ⊆ I'`, `f ∘ φ = φ' ∘ f` and `f ∘ φ₁ = φ₁' ∘ f` on `I`. -/
+/-- A _strict homomorphism_ of frames
+$`(S, I, \varphi, \varphi_1) \to (S', I', \varphi', \varphi_1')`: a ring homomorphism
+$`f : S \to S'` with $`f I \subseteq I'`, $`f \circ \varphi = \varphi' \circ f` and
+$`f \circ \varphi_1 = \varphi_1' \circ f` on {lean}`I`. -/
 structure Hom {S' : Type v} [CommRing S'] {I' : Ideal S'} (F : DisplayFrame p I)
     (F' : DisplayFrame p I') extends S →+* S' where
-  /-- `f` carries `I` into `I'`. -/
+  /-- $`f` carries {lean}`I` into {lean}`I'`. -/
   map_mem' : ∀ a ∈ I, toRingHom a ∈ I'
-  /-- `f ∘ φ = φ' ∘ f`. -/
+  /-- $`f \circ \varphi = \varphi' \circ f`. -/
   map_frobenius' (s : S) : toRingHom (F.frobenius s) = F'.frobenius (toRingHom s)
-  /-- `f ∘ φ₁ = φ₁' ∘ f` on `I`. -/
+  /-- $`f \circ \varphi_1 = \varphi_1' \circ f` on {lean}`I`. -/
   map_divFrobenius' (a : I) :
     F'.divFrobenius ⟨toRingHom a, map_mem' a a.property⟩ = toRingHom (F.divFrobenius a)
 
@@ -263,7 +282,7 @@ theorem comp_assoc {S''' : Type*} [CommRing S'''] {I''' : Ideal S'''} {F''' : Di
     (h : Hom F'' F''') (g : Hom F' F'') (f : Hom F F') : (h.comp g).comp f = h.comp (g.comp f) :=
   (rfl)
 
-/-- The ring homomorphism `S ⧸ I →+* S' ⧸ I'` induced by a strict homomorphism. -/
+/-- The ring homomorphism {lean}`S ⧸ I →+* S' ⧸ I'` induced by a strict homomorphism. -/
 noncomputable def residueMap (f : Hom F F') : S ⧸ I →+* S' ⧸ I' :=
   Ideal.quotientMap I' f.toRingHom f.le_comap
 
@@ -286,15 +305,15 @@ end Hom
 
 end DisplayFrame
 
-/-- The category of frames: a commutative ring `S` with an ideal `I` and a frame structure on
-`(S, I)`. Its morphisms are the strict homomorphisms `TauCeti.DisplayFrame.Hom`. -/
+/-- The category of frames: a commutative ring $`S` with an ideal $`I` and a frame structure on
+$`(S, I)`. Its morphisms are the strict homomorphisms {name}`TauCeti.DisplayFrame.Hom`. -/
 structure DisplayFrameCat (p : ℕ) where
-  /-- The underlying ring `S`. -/
+  /-- The underlying ring $`S`. -/
   carrier : Type u
   [commRing : CommRing carrier]
-  /-- The ideal `I`. -/
+  /-- The ideal $`I`. -/
   ideal : Ideal carrier
-  /-- The frame structure on `(S, I)`. -/
+  /-- The frame structure on $`(S, I)`. -/
   frame : DisplayFrame p ideal
 
 attribute [instance] DisplayFrameCat.commRing
@@ -306,11 +325,11 @@ variable {p : ℕ}
 instance : CoeSort (DisplayFrameCat.{u} p) (Type u) :=
   ⟨carrier⟩
 
-/-- The object of `DisplayFrameCat p` given by a frame structure on `(S, I)`. -/
+/-- The object of {lean}`DisplayFrameCat p` given by a frame structure on $`(S, I)`. -/
 abbrev of {S : Type u} [CommRing S] {I : Ideal S} (F : DisplayFrame p I) : DisplayFrameCat.{u} p :=
   ⟨S, I, F⟩
 
-/-- A morphism in `DisplayFrameCat p`: a strict homomorphism of the underlying frames. -/
+/-- A morphism in {lean}`DisplayFrameCat p`: a strict homomorphism of the underlying frames. -/
 @[ext]
 structure Hom (X Y : DisplayFrameCat.{u} p) where
   /-- The underlying strict homomorphism of frames. -/
@@ -334,7 +353,7 @@ theorem hom_comp {X Y Z : DisplayFrameCat.{u} p} (f : X ⟶ Y) (g : Y ⟶ Z) :
 theorem hom_ext {X Y : DisplayFrameCat.{u} p} {f g : X ⟶ Y} (h : f.hom = g.hom) : f = g :=
   Hom.ext h
 
-/-- The morphism of `DisplayFrameCat p` given by a strict homomorphism of frames. -/
+/-- The morphism of {lean}`DisplayFrameCat p` given by a strict homomorphism of frames. -/
 abbrev ofHom {S S' : Type u} [CommRing S] [CommRing S'] {I : Ideal S} {I' : Ideal S'}
     {F : DisplayFrame p I} {F' : DisplayFrame p I'} (f : DisplayFrame.Hom F F') : of F ⟶ of F' :=
   ⟨f⟩
@@ -361,7 +380,7 @@ theorem ofHom_comp {S S' S'' : Type u} [CommRing S] [CommRing S'] [CommRing S'']
     ofHom (g.comp f) = ofHom f ≫ ofHom g :=
   (rfl)
 
-/-- The residue-ring functor `(S, I, φ, φ₁) ↦ S ⧸ I`. -/
+/-- The residue-ring functor $`(S, I, \varphi, \varphi_1) \mapsto S / I`. -/
 @[expose, simps]
 noncomputable def residueFunctor : DisplayFrameCat.{u} p ⥤ CommRingCat.{u} where
   obj X := CommRingCat.of (X ⧸ X.ideal)

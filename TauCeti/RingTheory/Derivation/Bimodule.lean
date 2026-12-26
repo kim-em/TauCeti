@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Algebra.Module.Bimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations into bimodules
@@ -15,13 +18,15 @@ This file defines derivations from a possibly noncommutative algebra into a bimo
 action is expressed, as usual in Mathlib, as a left action of the opposite algebra.  These
 derivations are the maps represented by noncommutative universal one-forms.
 
-Unlike `Derivation`, which currently treats commutative algebras and symmetric modules,
-`BimoduleDerivation` uses the associative Leibniz rule
-`D (a * b) = a • D b + op b • D a`.
+Unlike
+{name (scope := "Mathlib.RingTheory.Derivation.Basic")}`Derivation`,
+which currently treats commutative algebras and symmetric modules,
+{forward (full := TauCeti.BimoduleDerivation)}`BimoduleDerivation` uses the associative Leibniz rule
+$`D(a \cdot b) = a \cdot D(b) + op b \cdot D(a)`.
 
-A derivation of a possibly nonunital algebra `A` into a bimodule over its forced unitization
-extends by zero on the scalar summand to a derivation of `Unitization k A`; see
-`BimoduleDerivation.ofUnitization`.
+A derivation of a possibly nonunital algebra $`A` into a bimodule over its forced unitization
+extends by zero on the scalar summand to a derivation of {forward_lean}`Unitization k A`; see
+{forward (full := TauCeti.BimoduleDerivation.ofUnitization)}`BimoduleDerivation.ofUnitization`.
 -/
 
 public section
@@ -34,11 +39,12 @@ universe u v w
 
 /-- A derivation from an associative unital algebra into a bimodule.
 
-The left action is the `A`-action and the right action is the `Aᵐᵒᵖ`-action.  As for
-`Derivation`, the compatibility conditions making `M` a `k`-linear bimodule (the two actions
-commute and are compatible with the ground-semiring action) are not needed to state the
-definition, so they are not assumed here.  We include `D 1 = 0` in the data so that the
-definition works over semirings and non-cancellative additive targets as well as over rings. -/
+The left action is the {lean}`A`-action and the right action is the $`A^{mop}`-action. As for
+{name (scope := "Mathlib.RingTheory.Derivation.Basic")}`Derivation`,
+the compatibility conditions making {lean}`M` a {lean}`k`-linear bimodule (the two
+actions commute and are compatible with the ground-semiring action) are not needed to state the
+definition, so they are not assumed here. We include $`D(1) = 0` in the data so that the definition
+works over semirings and non-cancellative additive targets as well as over rings. -/
 structure BimoduleDerivation (k : Type u) (A : Type v) (M : Type w)
     [CommSemiring k] [Semiring A] [AddCommMonoid M] [Algebra k A]
     [Module k M] [Module A M] [Module Aᵐᵒᵖ M] extends A →ₗ[k] M where

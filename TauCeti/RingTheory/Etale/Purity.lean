@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.Ideal.Height
 public import TauCeti.RingTheory.Unramified.Fiber
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Smooth.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Purity for finite flat algebras
@@ -26,11 +29,11 @@ punctured spectrum extend.
 
 ## Main results
 
-* `TauCeti.Algebra.etale_iff_etale_fiber_of_height_le_one`: the fibre criterion for a finite
-  free algebra over a Noetherian ring.
-* `TauCeti.Algebra.etale_of_isUnramifiedAt_of_two_le_ringKrullDim`: a finite flat algebra over a
-  Noetherian local ring of dimension at least two is étale if it is unramified at all primes not
-  lying over the closed point.
+* {forward}`TauCeti.Algebra.etale_iff_etale_fiber_of_height_le_one`: the fibre criterion for a
+  finite free algebra over a Noetherian ring.
+* {forward}`TauCeti.Algebra.etale_of_isUnramifiedAt_of_two_le_ringKrullDim`: a finite flat algebra
+  over a Noetherian local ring of dimension at least two is étale if it is unramified at all primes
+  not lying over the closed point.
 
 ## References
 

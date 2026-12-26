@@ -8,42 +8,52 @@ module
 public import TauCeti.RingTheory.DividedPowerAlgebra.Exp
 public import TauCeti.RingTheory.DividedPowerAlgebra.Grading
 public import TauCeti.Algebra.DirectSum.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of divided power algebras
 
-For a commutative `R`-algebra `S` and an `R`-module `M`, the canonical map
-`S ⊗[R] Γ_R(M) → Γ_S(S ⊗[R] M)`, `s ⊗ dp R n m ↦ s • dp S n (1 ⊗ m)`, is an isomorphism of
-`S`-algebras. It preserves the grading, so it restricts to `S`-linear equivalences
-`S ⊗[R] Γ^d_R(M) ≃ Γ^d_S(S ⊗[R] M)` of homogeneous pieces, taking `1 ⊗ dp R d m` to
-`dp S d (1 ⊗ m)`. No flatness of `S` and no freeness or finiteness of `M` is assumed.
+For a commutative $`R`-algebra $`S` and an $`R`-module $`M`, the canonical map
+$`S \otimes_{R} \Gamma_R(M) \to \Gamma_S(S \otimes_{R} M)`,
+$`s \otimes \operatorname{dp}(R, n, m) \mapsto s \cdot \operatorname{dp}(S, n, 1 \otimes m)`, is an
+isomorphism of $`S`-algebras. It preserves the grading, so it restricts to $`S`-linear equivalences
+$`S \otimes_{R} \Gamma^d_R(M) \simeq \Gamma^d_S(S \otimes_{R} M)` of homogeneous pieces, taking
+$`1 \otimes \operatorname{dp}(R, d, m)` to $`\operatorname{dp}(S, d, 1 \otimes m)`. No flatness of
+$`S` and no freeness or finiteness of $`M` is assumed.
 
 ## Main declarations
 
-* `DividedPowerAlgebra.baseChangeEquiv`: the `S`-algebra isomorphism
-  `S ⊗[R] Γ_R(M) ≃ₐ[S] Γ_S(S ⊗[R] M)`.
-* `DividedPowerAlgebra.baseChangeEquiv_tmul`, `DividedPowerAlgebra.baseChangeEquiv_pow_tmul_dp`
-  and `DividedPowerAlgebra.baseChangeEquiv_symm_dp`: its values in both directions.
-* `DividedPowerAlgebra.baseChangeHomogeneousEquiv`: the `S`-linear isomorphism
-  `S ⊗[R] Γ^d_R(M) ≃ₗ[S] Γ^d_S(S ⊗[R] M)` on homogeneous pieces.
-* `TauCeti.DividedPowerAlgebra.mapHomogeneousSubmodule_baseChange_comp_baseChangeHomogeneousEquiv`
-  and `TauCeti.DividedPowerAlgebra.baseChangeHomogeneousEquiv_tmul_lift_gMulLHom`: the isomorphism
-  on homogeneous pieces is natural in `M` and carries the product of the pieces over `R` to their
-  product over `S`.
+* {forward}`DividedPowerAlgebra.baseChangeEquiv`: the $`S`-algebra isomorphism
+  $`S \otimes_{R} \Gamma_R(M) \simeq_{S} \Gamma_S(S \otimes_{R} M)`.
+* {forward}`DividedPowerAlgebra.baseChangeEquiv_tmul`,
+  {forward}`DividedPowerAlgebra.baseChangeEquiv_pow_tmul_dp`
+  and {forward}`DividedPowerAlgebra.baseChangeEquiv_symm_dp`: its values in both directions.
+* {forward}`DividedPowerAlgebra.baseChangeHomogeneousEquiv`: the $`S`-linear isomorphism
+  $`S \otimes_{R} \Gamma^d_R(M) \simeq_{S} \Gamma^d_S(S \otimes_{R} M)` on homogeneous pieces.
+* {forward}`TauCeti.DividedPowerAlgebra.mapHomogeneousSubmodule_baseChange_comp_baseChangeHomogeneousEquiv`
+  and
+  {forward}`TauCeti.DividedPowerAlgebra.baseChangeHomogeneousEquiv_tmul_lift_gMulLHom`
+  state that the isomorphism on homogeneous pieces is natural in $`M` and carries the product of
+  the pieces over $`R` to their product over $`S`.
 
 ## Implementation notes
 
-The inverse sends `dp S n x`, for any `x : S ⊗[R] M`, to the `X ^ n`-coefficient of the
-divided-power exponential `DividedPowerAlgebra.exp x`, which takes values in `S ⊗[R] Γ_R(M)`.
-This is well defined because the coefficients of the exponential satisfy the defining relations
-of `Γ_S(S ⊗[R] M)`, and the universal property `DividedPowerAlgebra.lift'` applies. The layout
-follows Mathlib's base change of exterior algebras, `ExteriorAlgebra.baseChangeEquiv`.
+The inverse sends $`\operatorname{dp}(S, n, x)`, for any $`x \in S \otimes_{R} M`, to the
+$`X^n`-coefficient of the divided-power exponential {name}`DividedPowerAlgebra.exp` of $`x`, which
+takes values in $`S \otimes_{R} \Gamma_R(M)`. This is well defined because the coefficients of the
+exponential satisfy the defining relations of $`\Gamma_S(S \otimes_{R} M)`, and the universal
+property {name}`DividedPowerAlgebra.lift'` applies. The layout follows Mathlib's base change of
+exterior algebras,
+{name (scope := "Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange")}`ExteriorAlgebra.baseChangeEquiv`
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963),
-  Théorème III.3][Roby-1963]
-* The ambient `DividedPowerAlgebra`, its functorial map and `lift'` are the Mathlib formalization
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963),
+  Théorème III.3 \[Roby-1963\]
+* The ambient {name}`DividedPowerAlgebra`, its functorial map and
+  {name}`DividedPowerAlgebra.lift'` are the Mathlib formalization
   by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
 -/
 
@@ -58,14 +68,15 @@ namespace DividedPowerAlgebra
 variable (R : Type*) [CommSemiring R] (M : Type*) [AddCommMonoid M] [Module R M]
 variable (S : Type*) [CommSemiring S] [Algebra R S]
 
-/-- The forward map of `baseChangeEquiv`: `s ⊗ z ↦ s • map S (1 ⊗ ·) z`. -/
+/-- The forward map of {forward}`baseChangeEquiv`:
+$`s \otimes z \mapsto s \cdot \operatorname{map}(S, (1 \otimes \cdot), z)`. -/
 private def baseChangeForward :
     S ⊗[R] DividedPowerAlgebra R M →ₐ[S] DividedPowerAlgebra S (S ⊗[R] M) :=
   Algebra.TensorProduct.lift (Algebra.ofId S _) (map S (TensorProduct.mk R S M 1))
     fun _ _ ↦ Commute.all _ _
 
-/-- The inverse map of `baseChangeEquiv`: `dp S n x` goes to the `X ^ n`-coefficient of the
-divided-power exponential of `x`. -/
+/-- The inverse map of {forward}`baseChangeEquiv`: $`\operatorname{dp}(S, n, x)` goes to the
+$`X^n`-coefficient of the divided-power exponential of $`x`. -/
 private def baseChangeInverse :
     DividedPowerAlgebra S (S ⊗[R] M) →ₐ[S] S ⊗[R] DividedPowerAlgebra R M :=
   lift' (f := fun nx ↦ coeff nx.1 (exp nx.2))
@@ -88,8 +99,8 @@ private theorem baseChangeInverse_dp (n : ℕ) (x : S ⊗[R] M) :
     baseChangeInverse R M S (dp S n x) = coeff n (exp x) := by
   rw [baseChangeInverse, lift'_apply_dp]
 
-/-- The forward map sends the coefficients of the exponential of `x` to the divided powers
-of `x`. -/
+/-- The forward map sends the coefficients of the exponential of {lean}`x` to the divided powers
+of {lean}`x`. -/
 private theorem baseChangeForward_coeff_exp (x : S ⊗[R] M) (n : ℕ) :
     baseChangeForward R M S (coeff n (exp x)) = dp S n x := by
   induction x using TensorProduct.inductionOn generalizing n with
@@ -99,9 +110,9 @@ private theorem baseChangeForward_coeff_exp (x : S ⊗[R] M) (n : ℕ) :
       rw [exp_add, coeff_mul, map_sum, dp_add]
       exact Finset.sum_congr rfl fun k _ ↦ by rw [map_mul, hx, hy]
 
-/-- **Base change of divided power algebras**: for a commutative `R`-algebra `S`, the canonical
-map `S ⊗[R] Γ_R(M) → Γ_S(S ⊗[R] M)` is an isomorphism of `S`-algebras. No flatness is
-assumed. -/
+/-- *Base change of divided power algebras*: for a commutative {lean}`R`-algebra {lean}`S`, the
+canonical map $`S \otimes_{R} \Gamma_R(M) \to \Gamma_S(S \otimes_{R} M)` is an isomorphism of
+{lean}`S`-algebras. No flatness is assumed. -/
 def baseChangeEquiv :
     S ⊗[R] DividedPowerAlgebra R M ≃ₐ[S] DividedPowerAlgebra S (S ⊗[R] M) :=
   AlgEquiv.ofAlgHom (baseChangeForward R M S) (baseChangeInverse R M S)
@@ -121,30 +132,31 @@ private theorem baseChangeEquiv_symm_apply (y : DividedPowerAlgebra S (S ⊗[R] 
   rw [baseChangeEquiv, AlgEquiv.ofAlgHom_symm]
   exact congr($(AlgEquiv.toAlgHom_ofAlgHom _ _ _ _) y)
 
-/-- The base change isomorphism sends `s ⊗ z` to `s` times the image of `z` under the
-functorial map `M → S ⊗[R] M`, `m ↦ 1 ⊗ m`. -/
+/-- The base change isomorphism sends $`s \otimes z` to {lean}`s` times the image of {lean}`z` under
+the functorial map $`M \to S \otimes_{R} M`, $`m \mapsto 1 \otimes m`. -/
 @[simp]
 theorem baseChangeEquiv_tmul (s : S) (z : DividedPowerAlgebra R M) :
     baseChangeEquiv R M S (s ⊗ₜ[R] z) = s • map S (TensorProduct.mk R S M 1) z :=
   (baseChangeEquiv_apply R M S _).trans (baseChangeForward_tmul R M S s z)
 
-/-- The base change isomorphism sends `s ^ n ⊗ dp R n m` to `dp S n (s ⊗ m)`. -/
+/-- The base change isomorphism sends $`s^n \otimes dp R n m` to $`dp S n (s \otimes m)`. -/
 theorem baseChangeEquiv_pow_tmul_dp (s : S) (n : ℕ) (m : M) :
     baseChangeEquiv R M S ((s ^ n) ⊗ₜ[R] dp R n m) = dp S n (s ⊗ₜ[R] m) :=
   (baseChangeEquiv_apply R M S _).trans (baseChangeForward_pow_tmul_dp R M S s n m)
 
-/-- The base change isomorphism sends `1 ⊗ dp R n m` to `dp S n (1 ⊗ m)`. -/
+/-- The base change isomorphism sends $`1 \otimes dp R n m` to $`dp S n (1 \otimes m)`. -/
 theorem baseChangeEquiv_one_tmul_dp (n : ℕ) (m : M) :
     baseChangeEquiv R M S (1 ⊗ₜ[R] dp R n m) = dp S n (1 ⊗ₜ[R] m) := by
   rw [← baseChangeEquiv_pow_tmul_dp, one_pow]
 
-/-- The inverse of the base change isomorphism sends `dp S n x` to the `X ^ n`-coefficient of
-the divided-power exponential of `x`. -/
+/-- The inverse of the base change isomorphism sends {lean}`dp S n x` to the $`X^n`-coefficient of
+the divided-power exponential of {lean}`x`. -/
 theorem baseChangeEquiv_symm_dp (n : ℕ) (x : S ⊗[R] M) :
     (baseChangeEquiv R M S).symm (dp S n x) = coeff n (exp x) :=
   (baseChangeEquiv_symm_apply R M S _).trans (baseChangeInverse_dp R M S n x)
 
-/-- The inverse of the base change isomorphism sends `dp S n (s ⊗ m)` to `s ^ n ⊗ dp R n m`. -/
+/-- The inverse of the base change isomorphism sends $`dp S n (s \otimes m)` to
+$`s^n \otimes dp R n m`. -/
 @[simp]
 theorem baseChangeEquiv_symm_dp_tmul (n : ℕ) (s : S) (m : M) :
     (baseChangeEquiv R M S).symm (dp S n (s ⊗ₜ[R] m)) = (s ^ n) ⊗ₜ[R] dp R n m := by
@@ -154,7 +166,8 @@ section Homogeneous
 
 variable (d : ℕ)
 
-/-- The base change isomorphism takes the base change of `Γ^d_R(M)` into `Γ^d_S(S ⊗[R] M)`. -/
+/-- The base change isomorphism takes the base change of $`\Gamma^d_R(M)` into
+$`\Gamma^d_S(S \otimes_{R} M)`. -/
 private theorem baseChangeEquiv_baseChange_subtype_mem
     (z : S ⊗[R] homogeneousSubmodule (R := R) (M := M) d) :
     baseChangeEquiv R M S ((homogeneousSubmodule (R := R) (M := M) d).subtype.baseChange S z) ∈
@@ -165,7 +178,7 @@ private theorem baseChangeEquiv_baseChange_subtype_mem
       exact Submodule.smul_mem _ s (map_mem_homogeneousSubmodule _ w.property)
   | add x y hx hy => simpa only [map_add] using Submodule.add_mem _ hx hy
 
-/-- The base change isomorphism commutes with taking degree-`d` components. -/
+/-- The base change isomorphism commutes with taking degree-{lean}`d` components. -/
 private theorem coe_decompose_baseChangeEquiv (z : S ⊗[R] DividedPowerAlgebra R M) :
     (DirectSum.decompose (homogeneousSubmodule (R := S) (M := S ⊗[R] M))
         (baseChangeEquiv R M S z) d : DividedPowerAlgebra S (S ⊗[R] M)) =
@@ -180,7 +193,7 @@ private theorem coe_decompose_baseChangeEquiv (z : S ⊗[R] DividedPowerAlgebra 
   | add x y hx hy => simp only [map_add, DirectSum.decompose_add, DirectSum.add_apply,
       Submodule.coe_add, hx, hy]
 
-/-- The forward map of `baseChangeHomogeneousEquiv`. -/
+/-- The forward map of {forward}`baseChangeHomogeneousEquiv`. -/
 private def baseChangeHomogeneousForward :
     S ⊗[R] homogeneousSubmodule (R := R) (M := M) d →ₗ[S]
       homogeneousSubmodule (R := S) (M := S ⊗[R] M) d :=
@@ -191,7 +204,7 @@ private def baseChangeHomogeneousForward :
       simpa only [LinearMap.comp_apply, AlgEquiv.toLinearMap_apply] using
         baseChangeEquiv_baseChange_subtype_mem R M S d z
 
-/-- The inverse map of `baseChangeHomogeneousEquiv`. -/
+/-- The inverse map of {forward}`baseChangeHomogeneousEquiv`. -/
 private def baseChangeHomogeneousInverse :
     homogeneousSubmodule (R := S) (M := S ⊗[R] M) d →ₗ[S]
       S ⊗[R] homogeneousSubmodule (R := R) (M := M) d :=
@@ -199,10 +212,11 @@ private def baseChangeHomogeneousInverse :
     (baseChangeEquiv R M S).symm.toLinearMap ∘ₗ
     (homogeneousSubmodule (R := S) (M := S ⊗[R] M) d).subtype
 
-/-- **Base change of homogeneous divided powers**: for a commutative `R`-algebra `S`, the base
-change isomorphism restricts to an `S`-linear isomorphism
-`S ⊗[R] Γ^d_R(M) ≃ₗ[S] Γ^d_S(S ⊗[R] M)` taking `1 ⊗ dp R d m` to `dp S d (1 ⊗ m)`
-(`baseChangeHomogeneousEquiv_one_tmul_dp`). No flatness is assumed. -/
+/-- *Base change of homogeneous divided powers*: for a commutative {lean}`R`-algebra {lean}`S`, the
+base change isomorphism restricts to an {lean}`S`-linear isomorphism
+$`S \otimes_R \Gamma^d_R(M) \simeq_{S} \Gamma^d_S(S \otimes_R M)` taking $`1 \otimes dp R d m` to
+$`dp S d (1 \otimes m)` ({forward}`baseChangeHomogeneousEquiv_one_tmul_dp`). No flatness is assumed.
+-/
 def baseChangeHomogeneousEquiv :
     S ⊗[R] homogeneousSubmodule (R := R) (M := M) d ≃ₗ[S]
       homogeneousSubmodule (R := S) (M := S ⊗[R] M) d :=
@@ -222,15 +236,16 @@ def baseChangeHomogeneousEquiv :
       rw [← LinearMap.comp_apply (LinearMap.baseChange S _), ← LinearMap.baseChange_comp,
         TauCeti.homogeneousProj_comp_subtype, LinearMap.baseChange_id, LinearMap.id_apply])
 
-/-- The base change isomorphism of homogeneous pieces is the restriction of `baseChangeEquiv`. -/
+/-- The base change isomorphism of homogeneous pieces is the restriction of {name}`baseChangeEquiv`.
+-/
 theorem coe_baseChangeHomogeneousEquiv_apply
     (z : S ⊗[R] homogeneousSubmodule (R := R) (M := M) d) :
     (baseChangeHomogeneousEquiv R M S d z : DividedPowerAlgebra S (S ⊗[R] M)) =
       baseChangeEquiv R M S ((homogeneousSubmodule (R := R) (M := M) d).subtype.baseChange S z) :=
   (rfl)
 
-/-- The base change isomorphism of homogeneous pieces sends `1 ⊗ dp R d m` to
-`dp S d (1 ⊗ m)`. -/
+/-- The base change isomorphism of homogeneous pieces sends $`1 \otimes dp R d m` to
+$`dp S d (1 \otimes m)`. -/
 @[simp]
 theorem baseChangeHomogeneousEquiv_one_tmul_dp (m : M) :
     baseChangeHomogeneousEquiv R M S d (1 ⊗ₜ[R] ⟨dp R d m, dp_mem_homogeneousSubmodule d m⟩) =
@@ -239,8 +254,8 @@ theorem baseChangeHomogeneousEquiv_one_tmul_dp (m : M) :
   rw [coe_baseChangeHomogeneousEquiv_apply, LinearMap.baseChange_tmul, Submodule.subtype_apply,
     baseChangeEquiv_one_tmul_dp]
 
-/-- The inverse of the base change isomorphism of homogeneous pieces sends `dp S d (s ⊗ m)` to
-`s ^ d ⊗ dp R d m`. -/
+/-- The inverse of the base change isomorphism of homogeneous pieces sends $`dp S d (s \otimes m)`
+to $`s^d \otimes dp R d m`. -/
 @[simp]
 theorem baseChangeHomogeneousEquiv_symm_dp_tmul (s : S) (m : M) :
     (baseChangeHomogeneousEquiv R M S d).symm
@@ -275,8 +290,8 @@ theorem baseChangeHomogeneousEquiv_comp_baseChange_homogeneousProj :
     coe_baseChangeHomogeneousEquiv_apply, TauCeti.homogeneousProj_apply]
   rw [coe_decompose_baseChangeEquiv, LinearMap.baseChange_comp, LinearMap.comp_apply]
 
-/-- Scalar extension carries the degree-`d` component of a divided-power monomial
-to the degree-`d` component of the monomial with scalar-extended coefficients. -/
+/-- Scalar extension carries the degree-{lean}`d` component of a divided-power monomial
+to the degree-{lean}`d` component of the monomial with scalar-extended coefficients. -/
 theorem baseChangeHomogeneousEquiv_one_tmul_decompose_prod_dp
     {ι : Type*} [Fintype ι] (m : ι → M) (k : ι → ℕ) :
     baseChangeHomogeneousEquiv R M S d
@@ -305,8 +320,8 @@ theorem baseChangeHomogeneousEquiv_one_tmul_prod_dp
     baseChangeHomogeneousEquiv_one_tmul_decompose_prod_dp R M S d m k
 
 /-- Scalar extension of homogeneous divided powers is natural in the module: it intertwines the
-scalar extension of the map induced by `f : M →ₗ[R] N` with the map induced by
-`f.baseChange S`. -/
+scalar extension of the map induced by {lean}`f : M →ₗ[R] N` with the map induced by
+{lean}`f.baseChange S`. -/
 theorem mapHomogeneousSubmodule_baseChange_comp_baseChangeHomogeneousEquiv {N : Type*}
     [AddCommMonoid N] [Module R N] (f : M →ₗ[R] N) :
     mapHomogeneousSubmodule (f.baseChange S) d ∘ₗ
@@ -324,8 +339,8 @@ theorem mapHomogeneousSubmodule_baseChange_comp_baseChangeHomogeneousEquiv {N : 
 
 open TensorProduct in
 /-- Scalar extension of homogeneous divided powers is multiplicative: it carries the product
-`Γ^a_R(M) ⊗[R] Γ^c_R(M) → Γ^{a + c}_R(M)` of the pieces to the product of the pieces over
-`S`. -/
+$`\Gamma^a_R(M) \otimes_{R} \Gamma^c_R(M) \to \Gamma^{a + c}_R(M)` of the pieces to the product of
+the pieces over {lean}`S`. -/
 theorem baseChangeHomogeneousEquiv_tmul_lift_gMulLHom {a c : ℕ} (s t : S)
     (x : homogeneousSubmodule (R := R) (M := M) a) (y : homogeneousSubmodule (R := R) (M := M) c) :
     baseChangeHomogeneousEquiv R M S (a + c) ((s * t) ⊗ₜ[R]

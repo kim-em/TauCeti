@@ -20,59 +20,64 @@ import TauCeti.RingTheory.Idempotents.Connected.Components
 import TauCeti.RingTheory.RamificationInertia.Unramified
 import TauCeti.RingTheory.Smooth.IntegralClosure
 import TauCeti.Topology.NoetherianSpace.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale algebras over Laurent polynomial rings
 
-Let `K` be a field. The Laurent polynomial ring `K[T;T⁻¹]` is a principal ideal domain
-(`LaurentPolynomial.instIsPrincipalIdealRing`) with fraction field `RatFunc K`
-(`TauCeti.isFractionRing_ratFunc_of_laurent`). For every `n ≠ 0`, the polynomial `Y ^ n - T` is
-irreducible over `RatFunc K` (`TauCeti.irreducible_X_pow_sub_C_X`), so the Kummer coordinate ring
-`standardTameCover K[T;T⁻¹] (T 1) n = K[T;T⁻¹][Y] / (Y ^ n - T)` embeds into the field
-`RatFunc K[Y] / (Y ^ n - X)` and is an integral domain; in particular its prime spectrum is
-connected.
+Let $`K` be a field. The Laurent polynomial ring $`K[T;T^{-1}]` is a principal ideal domain
+({name}`LaurentPolynomial.instIsPrincipalIdealRing`) with fraction field
+$`\operatorname{RatFunc}(K)` ({name}`TauCeti.isFractionRing_ratFunc_of_laurent`). For every
+$`n \ne 0`, the polynomial $`Y^n - T` is irreducible over $`\operatorname{RatFunc}(K)`
+({name}`TauCeti.irreducible_X_pow_sub_C_X`), so the Kummer coordinate ring
+$`\operatorname{standardTameCover}(K[T;T^{-1}], T(1), n) = K[T;T^{-1}][Y] / (Y^n - T)` embeds into
+the field $`\operatorname{RatFunc}(K)[Y] / (Y^n - X)` and is an integral domain; in particular its
+prime spectrum is connected.
 
-When `K` is algebraically closed of characteristic zero, these Kummer algebras exhaust the
-connected finite étale `K[T;T⁻¹]`-algebras (`TauCeti.exists_algEquiv_standardTameCover_of_etale`),
-and decomposing by connected components shows that every finite étale `K[T;T⁻¹]`-algebra is a
-finite product of Kummer algebras (`TauCeti.isFiniteProductOfStandardTameCovers_of_etale`). This is
-the algebraic classification of finite étale covers of the multiplicative group `𝔾_{m, K}` (SGA 1,
+When $`K` is algebraically closed of characteristic zero, these Kummer algebras exhaust the
+connected finite étale $`K[T;T^{-1}]`-algebras
+({forward}`TauCeti.exists_algEquiv_standardTameCover_of_etale`), and decomposing by connected
+components shows that every finite étale $`K[T;T^{-1}]`-algebra is a finite product of Kummer
+algebras ({forward}`TauCeti.isFiniteProductOfStandardTameCovers_of_etale`). This is the algebraic
+classification of finite étale covers of the multiplicative group $`\mathbb{G}_{m, K}` (SGA 1,
 Exposé XIII, §2).
 
 ## Proof of the classification
 
-Let `A` be a connected finite étale `K[T;T⁻¹]`-algebra with `K` algebraically closed of
-characteristic zero. By `TauCeti.Algebra.Etale.isDomain_of_connectedSpace`,
-`TauCeti.Algebra.Etale.isIntegrallyClosed_of_connectedSpace`, and
-`TauCeti.Algebra.Etale.isFractionRing_tensorProduct_of_connectedSpace`, `A` is an integrally closed
-domain whose generic fibre `L = RatFunc K ⊗[K[T;T⁻¹]] A` is a finite extension field of
-`F = RatFunc K` of degree `n ≥ 1`, with `A` integrally closed in `L` (hence a Dedekind domain with
-fraction field `L`).
+Let $`A` be a connected finite étale $`K[T;T^{-1}]`-algebra with $`K` algebraically closed of
+characteristic zero. By {name}`TauCeti.Algebra.Etale.isDomain_of_connectedSpace`,
+{name}`TauCeti.Algebra.Etale.isIntegrallyClosed_of_connectedSpace`, and
+{name}`TauCeti.Algebra.Etale.isFractionRing_tensorProduct_of_connectedSpace`, $`A` is an integrally
+closed domain whose generic fibre $`L = \operatorname{RatFunc}(K) \otimes_{K[T;T^{-1}]} A` is a
+finite extension field of $`F = \operatorname{RatFunc}(K)` of degree $`n \ge 1`, with $`A`
+integrally closed in $`L` (hence a Dedekind domain with fraction field $`L`).
 
-Every place of `F / K` other than `0` (`X = 0`) and `∞` is finite on `K[T;T⁻¹]`, since `X` and
-`X⁻¹` have order zero there; a place `P'` of `L / K` above it is therefore finite on `A`, and
-étaleness of `A` over `K[T;T⁻¹]` gives `e(P' ∣ P) = 1`. In characteristic zero every place is tame,
-so `TauCeti.exists_pow_eq_X_of_unramified_outside_zero_infty` (which combines Hurwitz's genus
-formula and Riemann–Roch for tame extensions unramified outside two rational places; see
-`TauCeti/FieldTheory/FunctionField/Radical/TwoPlaces.lean`) produces `y ∈ L` with `y ^ n = T`.
-Integrality places `y` in `A`, giving a `K[T;T⁻¹]`-algebra map `K[T;T⁻¹][Y] / (Y ^ n - T) → A`
-that induces an isomorphism on generic fibres and, by smooth base-change descent
-(`AlgHom.bijective_of_bijective_tensorProduct`), is bijective on `A`.
+Every place of $`F / K` other than $`0` ($`X = 0`) and $`\infty` is finite on $`K[T;T^{-1}]`, since
+$`X` and $`X^{-1}` have order zero there; a place $`P'` of $`L / K` above it is therefore finite on
+$`A`, and étaleness of $`A` over $`K[T;T^{-1}]` gives $`e(P' \mid P) = 1`. In characteristic zero
+every place is tame, so {name}`TauCeti.exists_pow_eq_X_of_unramified_outside_zero_infty` (which
+combines Hurwitz's genus formula and Riemann–Roch for tame extensions unramified outside two
+rational places; see {module}`TauCeti.FieldTheory.FunctionField.Radical.TwoPlaces`) produces
+$`y \in L` with $`y^n = T`. Integrality places $`y` in $`A`, giving a $`K[T;T^{-1}]`-algebra map
+$`K[T;T^{-1}][Y] / (Y^n - T) \to A` that induces an isomorphism on generic fibres and, by smooth
+base-change descent ({name}`AlgHom.bijective_of_bijective_tensorProduct`), is bijective on $`A`.
 
 ## Main declarations
 
-* `TauCeti.isDomain_standardTameCover_laurentPolynomial_T`: for `n ≠ 0`,
-  `K[T;T⁻¹][Y] / (Y ^ n - T)` is an integral domain.
-* `TauCeti.exists_algEquiv_standardTameCover_of_etale`: over an algebraically closed field `K` of
-  characteristic zero, every connected finite étale `K[T;T⁻¹]`-algebra is isomorphic to
-  `K[T;T⁻¹][Y] / (Y ^ n - T)` for some `n ≠ 0`.
-* `TauCeti.isFiniteProductOfStandardTameCovers_of_etale`: every finite étale `K[T;T⁻¹]`-algebra is
-  a finite product of such Kummer algebras.
+* {forward}`TauCeti.isDomain_standardTameCover_laurentPolynomial_T`: for $`n \ne 0`,
+  $`K[T;T^{-1}][Y] / (Y^n - T)` is an integral domain.
+* {forward}`TauCeti.exists_algEquiv_standardTameCover_of_etale`: over an algebraically closed field
+  $`K` of characteristic zero, every connected finite étale $`K[T;T^{-1}]`-algebra is isomorphic to
+  $`K[T;T^{-1}][Y] / (Y^n - T)` for some $`n \ne 0`.
+* {forward}`TauCeti.isFiniteProductOfStandardTameCovers_of_etale`: every finite étale
+  $`K[T;T^{-1}]`-algebra is a finite product of such Kummer algebras.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental (SGA 1)*, Exposé XIII, §2.
-* T. Szamuely, *Galois Groups and Fundamental Groups*, Example 4.6.12 (2).
+* A. Grothendieck, _Revêtements étales et groupe fondamental (SGA 1)_, Exposé XIII, §2.
+* T. Szamuely, _Galois Groups and Fundamental Groups_, Example 4.6.12 (2).
 -/
 
 public section
@@ -86,9 +91,10 @@ section RatFuncModel
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-/-- **Kummer algebras over `K[T;T⁻¹]` are integral domains.** For any field `K` and `n ≠ 0`,
-`K[T;T⁻¹][Y] / (Y ^ n - T)` is free over `K[T;T⁻¹]` and its generic fibre over `RatFunc K` is the
-field `RatFunc K[Y] / (Y ^ n - X)` (`TauCeti.irreducible_X_pow_sub_C_X`). -/
+/-- *Kummer algebras over {lean}`K[T;T⁻¹]` are integral domains.* For any field {lean}`K` and
+$`n \ne 0`, $`K[T;T^{-1}][Y] / (Y^n - T)` is free over {lean}`K[T;T⁻¹]` and its generic fibre over
+{lean}`RatFunc K` is the field $`\operatorname{RatFunc}(K)[Y] / (Y^n - X)`
+({name}`TauCeti.irreducible_X_pow_sub_C_X`). -/
 theorem isDomain_standardTameCover_laurentPolynomial_T (K : Type*) [Field K] {n : ℕ}
     (hn : n ≠ 0) :
     IsDomain (standardTameCover K[T;T⁻¹] (LaurentPolynomial.T 1) n) := by
@@ -114,7 +120,8 @@ theorem isDomain_standardTameCover_laurentPolynomial_T (K : Type*) [Field K] {n 
 
 section Classification
 
-/-- Every place of `RatFunc K` other than `X = 0` and `∞` is finite on `K[T;T⁻¹]`. -/
+/-- Every place of {lean}`RatFunc K` other than $`X = 0` and $`\infty` is finite on
+{lean}`K[T;T⁻¹]`. -/
 private theorem laurentToRatFunc_mem_integers_of_ne {K : Type*} [Field K]
     {P : Place K (RatFunc K)}
     (hP0 : P ≠ Place.adicOfIrreducible (irreducible_X (R := K))) (hPinf : P ≠ Place.infty K)
@@ -131,9 +138,10 @@ private theorem laurentToRatFunc_mem_integers_of_ne {K : Type*} [Field K]
     rw [map_mul, AlgHom.apply_laurentPolynomial_C, laurentToRatFunc_T]
     exact mul_mem (P.algebraMap_mem_integers c) (hXpow m)
 
-/-- Over an algebraically closed field `K` of characteristic zero, the function field
-`L = RatFunc K ⊗[K[T;T⁻¹]] A` of a connected finite étale `K[T;T⁻¹]`-algebra `A` contains an `n`-th
-root of `RatFunc.X`, where `n = [L : RatFunc K]`. -/
+/-- Over an algebraically closed field {lean}`K` of characteristic zero, the function field
+$`L = \operatorname{RatFunc}(K) \otimes_{K[T;T^{-1}]} A` of a connected finite étale
+{lean}`K[T;T⁻¹]`-algebra {lean}`A` contains an $`n`-th root of {name}`RatFunc.X`, where
+$`n = [L : \operatorname{RatFunc}(K)]`. -/
 private theorem exists_pow_eq_X_of_etale_laurentPolynomial (K A : Type*) [Field K] [IsAlgClosed K]
     [CharZero K] [CommRing A] [Algebra K[T;T⁻¹] A] [Module.Finite K[T;T⁻¹] A]
     [Algebra.Etale K[T;T⁻¹] A] [ConnectedSpace (PrimeSpectrum A)] :
@@ -179,9 +187,9 @@ private theorem exists_pow_eq_X_of_etale_laurentPolynomial (K A : Type*) [Field 
   exact exists_pow_eq_X_of_unramified_outside_zero_infty
     (fun P' ↦ Place.isTame_of_charZero K F P') hunram
 
-/-- **Classification of connected finite étale algebras over `K[T;T⁻¹]`.** Over an algebraically
-closed field `K` of characteristic zero, every connected finite étale `K[T;T⁻¹]`-algebra `A` is
-isomorphic to a Kummer algebra `K[T;T⁻¹][Y] / (Y ^ n - T)` for some `n ≠ 0`. -/
+/-- *Classification of connected finite étale algebras over {lean}`K[T;T⁻¹]`.* Over an algebraically
+closed field {lean}`K` of characteristic zero, every connected finite étale {lean}`K[T;T⁻¹]`-algebra
+{lean}`A` is isomorphic to a Kummer algebra $`K[T;T^{-1}][Y] / (Y^n - T)` for some $`n \ne 0`. -/
 theorem exists_algEquiv_standardTameCover_of_etale (K A : Type*) [Field K] [IsAlgClosed K]
     [CharZero K] [CommRing A] [Algebra K[T;T⁻¹] A] [Module.Finite K[T;T⁻¹] A]
     [Algebra.Etale K[T;T⁻¹] A] [ConnectedSpace (PrimeSpectrum A)] :
@@ -242,9 +250,10 @@ theorem exists_algEquiv_standardTameCover_of_etale (K A : Type*) [Field K] [IsAl
     standardTameCover_etale (LaurentPolynomial.isUnit_T 1) hn_unit
   exact ⟨n, hn, ⟨AlgEquiv.ofBijective ψ (ψ.bijective_of_bijective_tensorProduct hinjAL hψF_bij)⟩⟩
 
-/-- **Classification of finite étale algebras over `K[T;T⁻¹]`.** Over an algebraically closed field
-`K` of characteristic zero, every finite étale `K[T;T⁻¹]`-algebra is a finite product of Kummer
-algebras `K[T;T⁻¹][Y] / (Y ^ (e i) - T)` with `e i ≥ 1` invertible in `K[T;T⁻¹]`. -/
+/-- *Classification of finite étale algebras over {lean}`K[T;T⁻¹]`.* Over an algebraically closed
+field {lean}`K` of characteristic zero, every finite étale {lean}`K[T;T⁻¹]`-algebra is a finite
+product of Kummer algebras $`K[T;T^{-1}][Y] / (Y^{e(i)} - T)` with $`e i \ge 1` invertible in
+{lean}`K[T;T⁻¹]`. -/
 theorem isFiniteProductOfStandardTameCovers_of_etale (K A : Type*) [Field K] [IsAlgClosed K]
     [CharZero K] [CommRing A] [Algebra K[T;T⁻¹] A] [Module.Finite K[T;T⁻¹] A]
     [Algebra.Etale K[T;T⁻¹] A] :

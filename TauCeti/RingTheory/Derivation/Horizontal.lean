@@ -7,63 +7,68 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.RingTheory.Derivation.CyclicVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal sections of differential modules
 
-Let `(V, D)` be a differential module over a commutative differential ring `(F, f ↦ f′)`
-(`TauCeti.IsDifferentialModuleMap F D`). A vector `v` is *horizontal* when `D v = 0`. If a ring
-`K` acts on `V` through constants of `F`, that is through elements with `c′ = 0`, then the
-horizontal vectors form a `K`-submodule `TauCeti.IsDifferentialModuleMap.horizontal`, the
-kernel of `D`. For a connection `∂ + A` on `V = ℂ((t))ⁿ` over `F = ℂ((t))` with `K = ℂ` these
-are the horizontal sections, or the solutions of the system `y′ = -A y`.
+Let $`(V, D)` be a differential module over a commutative differential ring $`(F, f \mapsto f')`
+({forward}`TauCeti.IsDifferentialModuleMap` for $`F` and $`D`). A vector $`v` is _horizontal_ when
+$`D(v) = 0`. If a ring $`K` acts on $`V` through constants of $`F`, that is through elements with
+$`c' = 0`, then the horizontal vectors form a $`K`-submodule
+{forward}`TauCeti.IsDifferentialModuleMap.horizontal`, the kernel of $`D`. For a connection
+$`\partial + A` on $`V = \mathbb{C}((t))^n` over $`F = \mathbb{C}((t))` with $`K = \mathbb{C}` these
+are the horizontal sections, or the solutions of the system $`y' = -A y`.
 
-The main result, for a differential field `F`, is that the horizontal kernel is
-finite-dimensional: when every constant of `F` comes from `K` (Mathlib's
-`Differential.ContainConstants K F`), a family of horizontal vectors that is linearly
-independent over `K` is linearly independent over `F`
-(`TauCeti.IsDifferentialModuleMap.linearIndependent_of_map_eq_zero`). Hence the `K`-rank of the
-horizontal kernel is at most the `F`-rank of `V`
-(`TauCeti.IsDifferentialModuleMap.rank_horizontal_le`), and if `V` is finite-dimensional over
-`F` then so is the horizontal kernel over a field `K`, of dimension at most `dim_F V`.
+The main result, for a differential field $`F`, is that the horizontal kernel is finite-dimensional:
+when every constant of $`F` comes from $`K` (Mathlib's {name}`Differential.ContainConstants` for
+$`K` and $`F`), a family of horizontal vectors that is linearly independent over $`K` is linearly
+independent over $`F` ({forward}`TauCeti.IsDifferentialModuleMap.linearIndependent_of_map_eq_zero`).
+Hence the $`K`-rank of the horizontal kernel is at most the $`F`-rank of $`V`
+({forward}`TauCeti.IsDifferentialModuleMap.rank_horizontal_le`), and if $`V` is finite-dimensional
+over $`F` then so is the horizontal kernel over a field $`K`, of dimension at most $`\dim_F V`.
 
-The proof is the classical minimal-relation argument. Take an `F`-linear relation
-`∑ fᵢ vᵢ = 0` among horizontal vectors, normalized so that one coefficient is `1`. Applying `D`
-kills every `vᵢ`, so `∑ fᵢ′ vᵢ = 0` is a shorter relation, which vanishes by induction. So all
-`fᵢ` are constants, hence come from `K`, and the relation is a `K`-linear relation.
+The proof is the classical minimal-relation argument. Take an $`F`-linear relation
+$`\sum f_i v_i = 0` among horizontal vectors, normalized so that one coefficient is $`1`. Applying
+$`D` kills every $`v_i`, so $`\sum f_i' v_i = 0` is a shorter relation, which vanishes by induction.
+So all $`f_i` are constants, hence come from $`K`, and the relation is a $`K`-linear relation.
 
-Neither hypothesis on `K` can be dropped. If `F` has constants outside `K`, for instance
-`K = ℚ` and `F = ℚ(√2)(t)` with `∂ = d/dt`, then `1` and `√2` in `V = F` are horizontal for
-`D = ∂`, independent over `ℚ`, but not over `F`. If some `c ∈ K` acts through an element with
-`c′ ≠ 0`, then `D (c • v) = c′ • v ≠ 0` for every nonzero horizontal `v`, so a nonzero kernel of
-`D` is not a `K`-submodule.
+Neither hypothesis on $`K` can be dropped. If $`F` has constants outside $`K`, for instance
+$`K = \mathbb{Q}` and $`F = \mathbb{Q}(\sqrt{2})(t)` with $`\partial = d/dt`, then $`1` and
+$`\sqrt{2}` in $`V = F` are horizontal for $`D = \partial`, independent over $`\mathbb{Q}`, but not
+over $`F`. If some $`c \in K` acts through an element with $`c' \ne 0`, then
+$`D (c \cdot v) = c' \cdot v \ne 0` for every nonzero horizontal $`v`, so a nonzero kernel of $`D`
+is not a $`K`-submodule.
 
-In rank one, `V = F` and `D f = f′ + a f`: a nonzero horizontal vector exists exactly when `a`
-is the logarithmic derivative `u′ / u` of a unit, and `u⁻¹` is one
-(`TauCeti.exists_ne_zero_deriv_add_mul_eq_zero_iff` in `LogDeriv.lean`). Since this `D` makes
-`F` a differential module of dimension one, the dimension bound leaves room for at most a line
-of solutions over `K`.
+In rank one, $`V = F` and $`D f = f' + a f`: a nonzero horizontal vector exists exactly when $`a` is
+the logarithmic derivative $`u' / u` of a unit, and $`u^{-1}` is one
+({name (scope := "TauCeti.RingTheory.Derivation.LogDeriv")}`TauCeti.exists_ne_zero_deriv_add_mul_eq_zero_iff`
+in {module -checked}`TauCeti.RingTheory.Derivation.LogDeriv`). Since this $`D` makes $`F` a
+differential module of dimension one, the dimension bound leaves room for at most a line of
+solutions over $`K`.
 
 ## Main definitions
 
-* `TauCeti.IsDifferentialModuleMap.horizontal hD K hK`: the kernel of `D`, as a `K`-submodule
-  of `V`.
+* {forward}`TauCeti.IsDifferentialModuleMap.horizontal` applied to $`hD`, $`K` and $`hK`: the kernel
+  of $`D`, as a $`K`-submodule of $`V`.
 
 ## Main results
 
-* `TauCeti.IsDifferentialModuleMap.linearIndependent_of_map_eq_zero`: horizontal vectors that
-  are independent over `K` are independent over `F`.
-* `TauCeti.IsDifferentialModuleMap.linearIndependent_iff_of_map_eq_zero`: for horizontal
-  vectors, independence over `F` and over `K` agree.
-* `TauCeti.IsDifferentialModuleMap.rank_horizontal_le`,
-  `TauCeti.IsDifferentialModuleMap.finrank_horizontal_le`: the horizontal kernel has rank at
-  most `dim_F V`.
-* `TauCeti.IsDifferentialModuleMap.finiteDimensional_horizontal`: the horizontal kernel of a
-  finite-dimensional differential module is finite-dimensional over `K`.
+* {forward}`TauCeti.IsDifferentialModuleMap.linearIndependent_of_map_eq_zero`: horizontal vectors
+  that are independent over $`K` are independent over $`F`.
+* {forward}`TauCeti.IsDifferentialModuleMap.linearIndependent_iff_of_map_eq_zero`: for horizontal
+  vectors, independence over $`F` and over $`K` agree.
+* {forward}`TauCeti.IsDifferentialModuleMap.rank_horizontal_le`,
+  {forward}`TauCeti.IsDifferentialModuleMap.finrank_horizontal_le`: the horizontal kernel has rank
+  at most $`\dim_F V`.
+* {forward}`TauCeti.IsDifferentialModuleMap.finiteDimensional_horizontal`: the horizontal kernel of
+  a finite-dimensional differential module is finite-dimensional over $`K`.
 
 ## References
 
-* M. van der Put, M. F. Singer, *Galois Theory of Linear Differential Equations*, Grundlehren
+* M. van der Put, M. F. Singer, _Galois Theory of Linear Differential Equations_, Grundlehren
   der mathematischen Wissenschaften 328, Springer, 2003, Lemma 1.7.
 -/
 
@@ -82,8 +87,8 @@ variable {F V : Type*} [CommRing F] [Differential F] [AddCommGroup V] [Module F 
   (hD : IsDifferentialModuleMap F D) (K : Type*) [CommRing K] [Algebra K F] [Module K V]
   [IsScalarTower K F V]
 
-/-- The horizontal vectors of a differential module, the kernel of `D`, as a module over a ring
-`K` acting through constants of `F`. -/
+/-- The horizontal vectors of a differential module, the kernel of {lean}`D`, as a module over a
+ring {lean}`K` acting through constants of {lean}`F`. -/
 def horizontal (hK : ∀ c : K, (algebraMap K F c)′ = 0) : Submodule K V where
   carrier := {v | D v = 0}
   add_mem' {v w} hv hw := by
@@ -96,12 +101,12 @@ def horizontal (hK : ∀ c : K, (algebraMap K F c)′ = 0) : Submodule K V where
 
 variable {K} (hK : ∀ c : K, (algebraMap K F c)′ = 0)
 
-/-- A vector is horizontal exactly when `D` kills it. -/
+/-- A vector is horizontal exactly when {lean}`D` kills it. -/
 @[simp]
 theorem mem_horizontal {v : V} : v ∈ hD.horizontal K hK ↔ D v = 0 :=
   Iff.rfl
 
-/-- The horizontal kernel has the kernel of `D` as underlying additive subgroup. -/
+/-- The horizontal kernel has the kernel of {lean}`D` as underlying additive subgroup. -/
 @[simp]
 theorem toAddSubgroup_horizontal : (hD.horizontal K hK).toAddSubgroup = D.ker := by
   ext v
@@ -117,9 +122,9 @@ variable {F V : Type*} [Field F] [Differential F] [AddCommGroup V] [Module F V] 
 
 include hD
 
-/-- **Horizontal vectors independent over `K` are independent over `F`.** If every
-constant of `F` comes from `K`, then a family of vectors killed by `D` that is linearly
-independent over `K` is linearly independent over `F`. -/
+/-- *Horizontal vectors independent over {lean}`K` are independent over {lean}`F`.* If every
+constant of {lean}`F` comes from {lean}`K`, then a family of vectors killed by {lean}`D` that is
+linearly independent over {lean}`K` is linearly independent over {lean}`F`. -/
 theorem linearIndependent_of_map_eq_zero [Differential.ContainConstants K F] {ι : Type*}
     {v : ι → V} (hv : ∀ i, D (v i) = 0) (hli : LinearIndependent K v) :
     LinearIndependent F v := by
@@ -162,8 +167,8 @@ theorem linearIndependent_of_map_eq_zero [Differential.ContainConstants K F] {ι
   rw [← hc i hi, hci, map_zero] at hhi
   exact zero_ne_one hhi
 
-/-- For a family of horizontal vectors, linear independence over `F` and over `K` agree, when
-`K` maps injectively to `F` and every constant of `F` lies in its image. -/
+/-- For a family of horizontal vectors, linear independence over {lean}`F` and over {lean}`K` agree,
+when {lean}`K` maps injectively to {lean}`F` and every constant of {lean}`F` lies in its image. -/
 theorem linearIndependent_iff_of_map_eq_zero [Differential.ContainConstants K F]
     [FaithfulSMul K F] {ι : Type*} {v : ι → V} (hv : ∀ i, D (v i) = 0) :
     LinearIndependent F v ↔ LinearIndependent K v :=
@@ -171,8 +176,8 @@ theorem linearIndependent_iff_of_map_eq_zero [Differential.ContainConstants K F]
 
 variable {K} (hK : ∀ c : K, (algebraMap K F c)′ = 0)
 
-/-- **The horizontal kernel is small**: its rank over `K` is at most the rank of `V` over
-`F`. -/
+/-- *The horizontal kernel is small*: its rank over {lean}`K` is at most the rank of {lean}`V` over
+{lean}`F`. -/
 theorem rank_horizontal_le [Differential.ContainConstants K F] :
     Module.rank K (hD.horizontal K hK) ≤ Module.rank F V := by
   rw [Module.rank_def]
@@ -184,15 +189,16 @@ theorem rank_horizontal_le [Differential.ContainConstants K F] :
       (hs.map' _ (Submodule.ker_subtype _))
   exact hF.cardinal_le_rank
 
-/-- **Dimension bound for the horizontal kernel**: the dimension of the horizontal kernel over
-`K` is at most the dimension of `V` over `F`. See `finiteDimensional_horizontal` for finiteness. -/
+/-- *Dimension bound for the horizontal kernel*: the dimension of the horizontal kernel over
+{lean}`K` is at most the dimension of {lean}`V` over {lean}`F`. See
+{forward}`finiteDimensional_horizontal` for finiteness. -/
 theorem finrank_horizontal_le [Differential.ContainConstants K F] [FiniteDimensional F V] :
     finrank K (hD.horizontal K hK) ≤ finrank F V :=
   finrank_le_of_rank_le ((hD.rank_horizontal_le hK).trans_eq (finrank_eq_rank F V).symm)
 
-/-- **Finiteness of the horizontal kernel**: the horizontal kernel of a finite-dimensional
-differential module is finite-dimensional over a field `K` whose image contains every constant
-of `F`. -/
+/-- *Finiteness of the horizontal kernel*: the horizontal kernel of a finite-dimensional
+differential module is finite-dimensional over a field {lean}`K` whose image contains every constant
+of {lean}`F`. -/
 theorem finiteDimensional_horizontal {K : Type*} [Field K] [Algebra K F] [Module K V]
     [IsScalarTower K F V] [Differential.ContainConstants K F] [FiniteDimensional F V]
     (hK : ∀ c : K, (algebraMap K F c)′ = 0) : FiniteDimensional K (hD.horizontal K hK) :=

@@ -12,6 +12,9 @@ import Mathlib.RingTheory.LocalProperties.FinitePresentation
 import Mathlib.RingTheory.Localization.Finiteness
 import TauCeti.RingTheory.Localization.Pi
 import TauCeti.Algebra.Module.PseudoCoherent.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfully flat descent of module finiteness
@@ -21,23 +24,23 @@ finitely presented. This is degree-one pseudocoherence descent, and supplies the
 to descent of finite locally free sheaves.
 
 Both finite generation and finite presentation also descend along a finite family of algebras
-`A → Bᵢ` whose product `A → ∏ Bᵢ` is faithfully flat, the algebraic form of an fpqc covering
-family. This reduces to the case of
-a single faithfully flat map because a module over a finite product `∏ Bᵢ` is finite (finitely
-presented) once each of its base changes to the factors is: the factor `Bᵢ` is the localization
-of `∏ Bⱼ` away from the idempotent `Pi.single i 1` (`Pi.isLocalization_away_single`), and these
-idempotents generate the unit ideal.
+$`A \to B_i` whose product $`A \to \prod_i B_i` is faithfully flat, the algebraic form of an fpqc
+covering family. This reduces to the case of a single faithfully flat map because a module over a
+finite product $`\prod_i B_i` is finite (finitely presented) once each of its base changes to the
+factors is: the factor $`B_i` is the localization of $`\prod_j B_j` away from the idempotent
+$`e_i`, the value of {name}`Pi.single` at $`i` and $`1`
+({name}`Pi.isLocalization_away_single`), and these idempotents generate the unit ideal.
 
 ## Main declarations
 
-* `Module.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat`: descent of
-  finite presentation along one faithfully flat algebra.
-* `Module.Finite.of_finite_tensorProduct_pi`,
-  `Module.FinitePresentation.of_finitePresentation_tensorProduct_pi`: a module over a finite
-  product of rings is finite (finitely presented) if its base changes to the factors are.
-* `Module.Finite.of_finite_tensorProduct_of_faithfullyFlat_pi`,
-  `Module.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat_pi`: descent
-  along a finite family of algebras with faithfully flat product.
+* {forward}`Module.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat`:
+  descent of finite presentation along one faithfully flat algebra.
+* {forward}`Module.Finite.of_finite_tensorProduct_pi`,
+  {forward}`Module.FinitePresentation.of_finitePresentation_tensorProduct_pi`: a module over a
+  finite product of rings is finite (finitely presented) if its base changes to the factors are.
+* {forward}`Module.Finite.of_finite_tensorProduct_of_faithfullyFlat_pi`,
+  {forward}`Module.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat_pi`:
+  descent along a finite family of algebras with faithfully flat product.
 -/
 
 public section
@@ -57,8 +60,9 @@ section Pi
 
 variable {ι : Type*} [Finite ι] {B : ι → Type*} [∀ i, CommRing (B i)] {X : Type*}
 
-/-- **Finite generation over a finite product of rings is checked on the factors.** A module
-over `∏ Bᵢ` is finitely generated if each of its base changes `Bᵢ ⊗ X` to the factors is. -/
+/-- *Finite generation over a finite product of rings is checked on the factors.* A module over
+$`\prod_i B_i` is finitely generated if each of its base changes $`B_i \otimes X` to the factors is.
+-/
 theorem Module.Finite.of_finite_tensorProduct_pi [AddCommMonoid X] [Module (∀ i, B i) X]
     (h : letI (i : ι) : Algebra (∀ j, B j) (B i) := (Pi.evalRingHom B i).toAlgebra
       ∀ i, Module.Finite (B i) (B i ⊗[∀ j, B j] X)) :
@@ -70,8 +74,9 @@ theorem Module.Finite.of_finite_tensorProduct_pi [AddCommMonoid X] [Module (∀ 
     (Rₚ := fun g ↦ B (Pi.singleIndex g)) (fun g ↦ TensorProduct.mk _ (B (Pi.singleIndex g)) X 1)
     fun g ↦ h (Pi.singleIndex g)
 
-/-- **Finite presentation over a finite product of rings is checked on the factors.** A module
-over `∏ Bᵢ` is finitely presented if each of its base changes `Bᵢ ⊗ X` to the factors is. -/
+/-- *Finite presentation over a finite product of rings is checked on the factors.* A module over
+$`\prod_i B_i` is finitely presented if each of its base changes $`B_i \otimes X` to the factors is.
+-/
 theorem Module.FinitePresentation.of_finitePresentation_tensorProduct_pi [AddCommGroup X]
     [Module (∀ i, B i) X]
     (h : letI (i : ι) : Algebra (∀ j, B j) (B i) := (Pi.evalRingHom B i).toAlgebra
@@ -92,9 +97,10 @@ variable {A : Type*} [CommRing A] {ι : Type*} [Finite ι] {B : ι → Type*} [�
   [∀ i, Algebra A (B i)] [Module.FaithfullyFlat A (∀ i, B i)]
   {M : Type*} [AddCommGroup M] [Module A M]
 
-/-- **Finite generation descends along an fpqc covering family.** If `A → ∏ Bᵢ` is faithfully
-flat for a finite family of `A`-algebras `Bᵢ`, and each base change `Bᵢ ⊗ M` is a finitely
-generated `Bᵢ`-module, then `M` is a finitely generated `A`-module. -/
+/-- *Finite generation descends along an fpqc covering family.* If $`A \to \prod_i B_i` is
+faithfully flat for a finite family of {lean}`A`-algebras $`B_i`, and each base change
+$`B_i \otimes M` is a finitely generated $`B_i`-module, then {lean}`M` is a finitely generated
+{lean}`A`-module. -/
 theorem Module.Finite.of_finite_tensorProduct_of_faithfullyFlat_pi
     (h : ∀ i, Module.Finite (B i) (B i ⊗[A] M)) : Module.Finite A M := by
   let (i : ι) : Algebra (∀ j, B j) (B i) := (Pi.evalRingHom B i).toAlgebra
@@ -104,9 +110,10 @@ theorem Module.Finite.of_finite_tensorProduct_of_faithfullyFlat_pi
     .equiv (AlgebraTensorModule.cancelBaseChange A (∀ j, B j) (B i) (B i) M).symm
   exact .of_finite_tensorProduct_of_faithfullyFlat (∀ i, B i)
 
-/-- **Finite presentation descends along an fpqc covering family.** If `A → ∏ Bᵢ` is faithfully
-flat for a finite family of `A`-algebras `Bᵢ`, and each base change `Bᵢ ⊗ M` is a finitely
-presented `Bᵢ`-module, then `M` is a finitely presented `A`-module. -/
+/-- *Finite presentation descends along an fpqc covering family.* If $`A \to \prod_i B_i` is
+faithfully flat for a finite family of {lean}`A`-algebras $`B_i`, and each base change
+$`B_i \otimes M` is a finitely presented $`B_i`-module, then {lean}`M` is a finitely presented
+{lean}`A`-module. -/
 theorem Module.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat_pi
     (h : ∀ i, Module.FinitePresentation (B i) (B i ⊗[A] M)) : Module.FinitePresentation A M := by
   let (i : ι) : Algebra (∀ j, B j) (B i) := (Pi.evalRingHom B i).toAlgebra

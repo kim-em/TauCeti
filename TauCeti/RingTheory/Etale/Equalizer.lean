@@ -22,56 +22,62 @@ import TauCeti.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Idempotents.Refinement
 import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 import TauCeti.RingTheory.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equalizers of finite étale algebras
 
-The equalizer of two algebra maps `f g : A →ₐ[R] B` between finite étale `R`-algebras is a finite
-étale `R`-algebra (`AlgHom.etale_equalizer`, `AlgHom.finite_equalizer`). In particular, the
-invariants of a finite étale algebra under a monoid acting through a finitely generated (for
-example, finite) monoid of algebra endomorphisms form a finite étale algebra
-(`TauCeti.FixedPoints.etale_subalgebra`, `TauCeti.FixedPoints.finite_subalgebra`).
-Geometrically, the affine coequalizer of two morphisms of finite étale `Spec R`-schemes, and the
-invariant quotient of a finite étale `Spec R`-scheme by a finite group, are again finite étale.
-The invariant quotients supply the quotients by finite groups that the axioms of a Galois category
-require of finite étale covers.
+The equalizer of two $`R`-algebra maps $`f, g \colon A \to B` between finite étale $`R`-algebras is
+a finite étale $`R`-algebra ({forward}`AlgHom.etale_equalizer`, {forward}`AlgHom.finite_equalizer`).
+In particular, the invariants of a finite étale algebra under a monoid acting through a finitely
+generated (for example, finite) monoid of algebra endomorphisms form a finite étale algebra
+({forward}`TauCeti.FixedPoints.etale_subalgebra`, {forward}`TauCeti.FixedPoints.finite_subalgebra`).
+Geometrically, the affine coequalizer of two morphisms of finite étale
+$`\operatorname{Spec} R`-schemes, and the invariant quotient of a finite étale
+$`\operatorname{Spec} R`-scheme by a finite group, are again finite étale. The invariant quotients
+supply the quotients by finite groups that the axioms of a Galois category require of finite étale
+covers.
 
 ## Main results
 
-* `AlgHom.etale_equalizer`, `AlgHom.finite_equalizer`: equalizers of finite étale algebras are
-  finite étale.
-* `TauCeti.FixedPoints.etale_subalgebra`, `TauCeti.FixedPoints.finite_subalgebra`: invariants of
-  a finite étale algebra under a monoid acting through a finitely generated monoid of
+* {forward}`AlgHom.etale_equalizer`, {forward}`AlgHom.finite_equalizer`: equalizers of finite étale
+  algebras are finite étale.
+* {forward}`TauCeti.FixedPoints.etale_subalgebra`, {forward}`TauCeti.FixedPoints.finite_subalgebra`:
+  invariants of a finite étale algebra under a monoid acting through a finitely generated monoid of
   endomorphisms are finite étale.
 
 ## Implementation notes
 
 The proof reduces to split algebras in three steps.
 
-* Over a split base, an algebra map `φ : (ι → T) →ₐ[T] (κ → T)` with `ι` and `κ` finite has
-  idempotent matrix entries `φ (Pi.single i 1) j`. Over the component of each of their choice
-  products (`TauCeti.completeOrthogonalIdempotents_prod_ite`), every entry is `0` or `1`. If the
-  component is nonzero, `φ` is induced by a map `κ → ι`, and the equalizer of two such maps is the
-  algebra of functions on a quotient of `ι`. Over a zero component, the equalizer is the zero
-  algebra.
-* If `A` and `B` have constant ranks, they both split after a faithfully flat finite étale base
-  change (`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`). Flat base change commutes with
-  equalizers (`AlgHom.tensorEqualizerEquiv`), and finite étaleness descends along faithfully flat
-  maps.
+* Over a split base, an algebra map $`\varphi` of $`T`-algebras from $`\iota \to T` to
+  $`\kappa \to T` with $`\iota` and $`\kappa` finite has idempotent matrix entries
+  $`\varphi(e_i)(j)`, where $`e_i` is {name}`Pi.single` $`i` $`1`. Over the component of each of
+  their choice products
+  ({name}`TauCeti.completeOrthogonalIdempotents_prod_ite`), every entry is $`0` or $`1`. If the
+  component is nonzero, $`\varphi` is induced by a map $`\kappa \to \iota`, and the equalizer of two
+  such maps is the algebra of functions on a quotient of $`\iota`. Over a zero component, the
+  equalizer is the zero algebra.
+* If $`A` and $`B` have constant ranks, they both split after a faithfully flat finite étale base
+  change ({name}`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`). Flat base change commutes
+  with equalizers ({name}`AlgHom.tensorEqualizerEquiv`), and finite étaleness descends along
+  faithfully flat maps.
 * In general the ranks are locally constant, and the choice products of the idempotents cutting
   out their fibres decompose the base into components of constant ranks. Finite étaleness is
-  local for such a decomposition (`TauCeti.Algebra.Etale.of_completeOrthogonalIdempotents`,
-  `CompleteOrthogonalIdempotents.module_finite_iff`).
+  local for such a decomposition ({name}`TauCeti.Algebra.Etale.of_completeOrthogonalIdempotents`,
+  {name}`CompleteOrthogonalIdempotents.module_finite_iff`).
 
-`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale` takes `R`, `A` and `B` in one universe. A
-finite algebra is small over its base (`Module.Finite.small`), so in general `A` and `B` are
-replaced by isomorphic copies in the universe of `R`, and the equalizer is transported back
-(`AlgEquiv.equalizerCongr`).
+{name}`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale` takes $`R`, $`A` and $`B` in one
+universe. A finite algebra is small over its base ({name}`Module.Finite.small`), so in general $`A`
+and $`B` are replaced by isomorphic copies in the universe of $`R`, and the equalizer is transported
+back ({name}`AlgEquiv.equalizerCongr`).
 
 ## References
 
-* H. W. Lenstra, *Galois theory for schemes*, Section 5.
-* The Stacks Project, Section 58.5 (tag 0BL8), *Finite étale covers of schemes*.
+* H. W. Lenstra, _Galois theory for schemes_, Section 5.
+* The Stacks Project, Section 58.5 (tag 0BL8), _Finite étale covers of schemes_.
 -/
 
 public section
@@ -85,9 +91,10 @@ namespace AlgHom
 variable {A B : Type*} [CommRing A] [CommRing B]
 
 /-- Finite étaleness of an equalizer is local for the decomposition of the base by the choice
-products of finitely many idempotents `a x`: it suffices that over the component of every choice
-product, the equalizer of the base changes of `f` and `g` is finite étale. The components are flat
-localizations, and flat base change commutes with equalizers (`AlgHom.tensorEqualizerEquiv`). -/
+products of finitely many idempotents $`a(x)`: it suffices that over the component of every choice
+product, the equalizer of the base changes of {lean}`f` and {lean}`g` is finite étale. The
+components are flat localizations, and flat base change commutes with equalizers
+({name}`AlgHom.tensorEqualizerEquiv`). -/
 private theorem etale_and_finite_equalizer_of_prod_ite {T ι : Type*} [CommRing T] [Algebra T A]
     [Algebra T B] [Fintype ι] {a : ι → T} (ha : ∀ x, IsIdempotentElem (a x)) (f g : A →ₐ[T] B)
     (H : ∀ σ : ι → Bool,
@@ -117,11 +124,11 @@ section Split
 
 variable {T : Type*} [CommRing T]
 
-/-- The equalizer of two algebra maps `(ι → T) →ₐ[T] (κ → T)` between split algebras, with `ι`
-finite, whose matrix entries are all `0` or `1` is finite étale. If `T` is nontrivial, the maps
-are induced by maps `u v : κ → ι`, and the equalizer is the algebra of functions on the quotient
-of `ι` by the relation identifying `u j` with `v j`. If `T` is the zero ring, so is the
-equalizer. -/
+/-- The equalizer of two algebra maps {lean}`(ι → T) →ₐ[T] (κ → T)` between split algebras, with
+{lean}`ι` finite, whose matrix entries are all $`0` or $`1` is finite étale. If {lean}`T` is
+nontrivial, the maps are induced by maps $`u v : \kappa \to \iota`, and the equalizer is the algebra
+of functions on the quotient of {lean}`ι` by the relation identifying $`u(j)` with $`v(j)`. If
+{lean}`T` is the zero ring, so is the equalizer. -/
 private theorem etale_and_finite_equalizer_of_entries {ι κ : Type*} [_root_.Finite ι]
     [DecidableEq ι] (φ ψ : (ι → T) →ₐ[T] (κ → T))
     (hφ : ∀ i j, φ (Pi.single i 1) j = 0 ∨ φ (Pi.single i 1) j = 1)
@@ -147,10 +154,10 @@ private theorem etale_and_finite_equalizer_of_entries {ι κ : Type*} [_root_.Fi
       simpa [hu, hv] using congrFun hs j
   exact ⟨.of_equiv e, .equiv e.toLinearEquiv⟩
 
-/-- The equalizer of two algebra maps `(ι → T) →ₐ[T] (κ → T)` between split algebras, with `ι` and
-`κ` finite, is finite étale. Over the component of each choice product of the matrix entries, all
-entries become `0` or `1`, and the equalizer is computed by
-`etale_and_finite_equalizer_of_entries`. -/
+/-- The equalizer of two algebra maps {lean}`(ι → T) →ₐ[T] (κ → T)` between split algebras, with
+{lean}`ι` and {lean}`κ` finite, is finite étale. Over the component of each choice product of the
+matrix entries, all entries become $`0` or $`1`, and the equalizer is computed by
+{name}`etale_and_finite_equalizer_of_entries`. -/
 private theorem etale_and_finite_equalizer_pi {ι κ : Type*} [_root_.Finite ι] [_root_.Finite κ]
     (φ ψ : (ι → T) →ₐ[T] (κ → T)) :
     Algebra.Etale T (equalizer φ ψ) ∧ Module.Finite T (equalizer φ ψ) := by
@@ -204,8 +211,8 @@ end Split
 
 /-- The equalizer of two algebra maps between finite étale algebras of constant ranks is finite
 étale. Both algebras split after a faithfully flat finite étale base change
-(`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`), flat base change commutes with
-equalizers (`AlgHom.tensorEqualizerEquiv`), and finite étaleness descends. -/
+({name}`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`), flat base change commutes with
+equalizers ({name}`AlgHom.tensorEqualizerEquiv`), and finite étaleness descends. -/
 private theorem etale_and_finite_equalizer_of_rankAtStalk_eq {R A B : Type u} [CommRing R]
     [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] [Algebra.Etale R A] [Module.Finite R A]
     [Algebra.Etale R B] [Module.Finite R B] {m n : ℕ} (hA : Module.rankAtStalk (R := R) A = m)
@@ -288,8 +295,8 @@ private theorem etale_and_finite_equalizer_aux {R A B : Type u} [CommRing R] [Co
   exact etale_and_finite_equalizer_of_rankAtStalk_eq hm hn _ _
 
 /-- The equalizer of two algebra maps between finite étale algebras is finite étale. The finite
-algebras `A` and `B` have isomorphic copies in the universe of `R` (`Module.Finite.small`), where
-`etale_and_finite_equalizer_aux` applies. -/
+algebras {lean}`A` and {lean}`B` have isomorphic copies in the universe of {lean}`R`
+({name}`Module.Finite.small`), where {name}`etale_and_finite_equalizer_aux` applies. -/
 private theorem etale_and_finite_equalizer {R : Type u} {A : Type v} {B : Type w} [CommRing R]
     [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] [Algebra.Etale R A] [Module.Finite R A]
     [Algebra.Etale R B] [Module.Finite R B] (f g : A →ₐ[R] B) :
@@ -310,7 +317,7 @@ variable {R : Type u} {A : Type v} {B : Type w} [CommRing R] [CommRing A] [CommR
   [Algebra R A] [Algebra R B] [Algebra.Etale R A] [Module.Finite R A] [Algebra.Etale R B]
   [Module.Finite R B]
 
-/-- **The equalizer of two algebra maps between finite étale algebras is étale.** -/
+/-- *The equalizer of two algebra maps between finite étale algebras is étale.* -/
 instance etale_equalizer (f g : A →ₐ[R] B) : Algebra.Etale R (equalizer f g) :=
   (etale_and_finite_equalizer f g).1
 
@@ -345,8 +352,8 @@ private theorem etale_and_finite_subalgebra :
   rw [subalgebra_eq_equalizer G (σ := σ) (by rw [← hσ, Subtype.range_coe_subtype]; exact ht)]
   exact ⟨inferInstance, inferInstance⟩
 
-/-- **The invariants of a finite étale algebra under a monoid acting through a finitely generated
-monoid of algebra endomorphisms form an étale algebra.** -/
+/-- *The invariants of a finite étale algebra under a monoid acting through a finitely generated
+monoid of algebra endomorphisms form an étale algebra.* -/
 instance etale_subalgebra : Algebra.Etale R (FixedPoints.subalgebra R S G) :=
   (etale_and_finite_subalgebra G).1
 

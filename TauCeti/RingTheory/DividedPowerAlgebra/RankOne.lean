@@ -9,53 +9,66 @@ public import TauCeti.RingTheory.DividedPowers.IntegralForm
 public import Mathlib.RingTheory.DividedPowerAlgebra.Init
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-one divided power algebra
 
-For a commutative ring `R`, the divided power algebra `R⟨t⟩ = Γ_R(R)` of the free module of rank
-one is the divided-power polynomial algebra in one variable `t = γ₁`. Its elements are finite
-sums `∑ aₙ γₙ` of the divided powers `γₙ = dp R n 1`, multiplied by
-`γₘ γₙ = (m + n).choose m • γₘ₊ₙ`. Over `ℤ` it is the lattice of rational polynomials
-`∑ aₙ tⁿ / n!` with integer coefficients, and in general it is the scalar extension of this lattice.
-This file establishes these descriptions:
+For a commutative ring $`R`, the divided power algebra $`R\langle t\rangle = \Gamma_R(R)` of the
+free module of rank one is the divided-power polynomial algebra in one variable $`t = \gamma_1`. Its
+elements are finite sums $`\sum a_n \gamma_n` of the divided powers $`\gamma_n = dp R n 1`,
+multiplied by $`\gamma_m \gamma_n = \binom{m+n}{m} \cdot \gamma_{m+n}`. Over $`\mathbb{Z}` it is the
+lattice of rational polynomials $`\sum a_n t^n / n!` with integer coefficients, and in general it is
+the scalar extension of this lattice. This file establishes these descriptions:
 
-* the elements `γₙ` form an `R`-basis of `Γ_R(R)`, for every commutative ring `R`, including the
-  zero ring and rings of positive characteristic;
-* algebra maps out of `Γ_R(R)` are given by sequences `(sₙ)` with `s₀ = 1` and
-  `sₘ sₙ = (m + n).choose m • sₘ₊ₙ`, and two of them agree as soon as they agree on every `γₙ`;
-* `Γ_ℤ(ℤ)` is isomorphic to the subring `L` of `ℚ[X]` spanned by the `Xⁿ / n!`, taking `γₙ` to
-  `Xⁿ / n!`, and `Γ_R(R)` is isomorphic to the scalar extension `R ⊗[ℤ] L` of this lattice,
-  compatibly with the bases;
-* over a `ℚ`-algebra `R`, `Γ_R(R)` is the polynomial ring `R[X]`, with `γₙ` going to `Xⁿ / n!`.
+* the elements $`\gamma_n` form an $`R`-basis of $`\Gamma_R(R)`, for every commutative ring $`R`,
+  including the zero ring and rings of positive characteristic;
+* algebra maps out of $`\Gamma_R(R)` are given by sequences $`(s_n)` with $`s_0 = 1` and
+  $`s_m s_n = \binom{m+n}{m} \cdot s_{m+n}`, and two of them agree as soon as they agree on every
+  $`\gamma_n`;
+* $`\Gamma_{\mathbb{Z}}(\mathbb{Z})` is isomorphic to the subring $`L` of $`\mathbb{Q}[X]` spanned
+  by the $`X^n / n!`, taking $`\gamma_n` to $`X^n / n!`, and $`\Gamma_R(R)` is isomorphic to the
+  scalar extension $`R \otimes_{\mathbb{Z}} L` of this lattice, compatibly with the bases;
+* over a $`\mathbb{Q}`-algebra $`R`, $`\Gamma_R(R)` is the polynomial ring $`R[X]`, with $`\gamma_n`
+  going to $`X^n / n!`.
 
-Integrally the divided powers are not powers of `t`: over `ZMod 2` one has
-`γ₁ ^ 2 = 2 • γ₂ = 0` although `γ₂` is a basis vector. This is the coefficient ring of the
-relative divided-power forms on simplices used in Deligne's construction of `ℓ`-adic homotopy
-types.
+Integrally the divided powers are not powers of $`t`: over {lean}`ZMod 2` one has
+$`\gamma_1^2 = 2 \cdot \gamma_2 = 0` although $`\gamma_2` is a basis vector. This is the coefficient
+ring of the relative divided-power forms on simplices used in Deligne's construction of
+$`\mathcal{l}`-adic homotopy types.
 
 ## Main declarations
 
-* `DividedPowerAlgebra.liftRankOne`: the algebra map `Γ_R(R) → A` with `γₙ ↦ sₙ`, and
-  `DividedPowerAlgebra.algHom_ext_dp_at_one`: algebra maps agreeing on every `γₙ` are equal.
-* `DividedPowerAlgebra.span_range_dp_at_one` and `DividedPowerAlgebra.linearIndependent_dp_at_one`:
-  the `γₙ` span `Γ_R(R)` and are linearly independent.
-* `DividedPowerAlgebra.basisDpAtOne`: the resulting basis `n ↦ dp R n 1` of `Γ_R(R)`.
-* `DividedPowerAlgebra.dp_one_mul_dp`: `γ₁ γₙ = (n + 1) • γₙ₊₁`, in any divided power algebra.
-* `DividedPowerAlgebra.integralFormEquiv`: the isomorphism
-  `Γ_R(R) ≃ₐ[R] R ⊗[ℤ] TauCeti.Associative.dividedPowerIntegralForm X`, taking `γₙ` to the
-  specialization of `Xⁿ / n!`.
-* `DividedPowerAlgebra.intEquivIntegralForm`: the isomorphism of `Γ_ℤ(ℤ)` with the subring of
-  `ℚ[X]` spanned by the `Xⁿ / n!`.
-* `DividedPowerAlgebra.polynomialEquiv`: over a `ℚ`-algebra, `Γ_R(R) ≃ₐ[R] R[X]`, with
-  `γₙ ↦ Xⁿ / n!`.
+* {forward}`DividedPowerAlgebra.liftRankOne`: the algebra map $`\Gamma_R(R) \to A` with
+  $`\gamma_n \mapsto s_n`, and {forward}`DividedPowerAlgebra.algHom_ext_dp_at_one`: algebra maps
+  agreeing on every $`\gamma_n` are equal.
+* {forward}`DividedPowerAlgebra.span_range_dp_at_one` and
+  {forward}`DividedPowerAlgebra.linearIndependent_dp_at_one`: the $`\gamma_n` span $`\Gamma_R(R)`
+  and are linearly independent.
+* {forward}`DividedPowerAlgebra.basisDpAtOne`: the resulting basis $`n \mapsto dp R n 1` of
+  $`\Gamma_R(R)`.
+* {forward}`DividedPowerAlgebra.dp_one_mul_dp`: $`\gamma_1 \gamma_n = (n + 1) \cdot \gamma_{n+1}`,
+  in any divided power algebra.
+* {forward}`DividedPowerAlgebra.integralFormEquiv`: the $`R`-algebra isomorphism
+  $`\Gamma_R(R) \simeq_{R} R \otimes_{\mathbb{Z}} L`, where $`L` is
+  {name}`TauCeti.Associative.dividedPowerIntegralForm` of $`X`, taking $`\gamma_n` to the
+  specialization of $`X^n / n!`.
+* {forward}`DividedPowerAlgebra.intEquivIntegralForm`: the isomorphism of
+  $`\Gamma_{\mathbb{Z}}(\mathbb{Z})` with the subring of $`\mathbb{Q}[X]` spanned by the
+  $`X^n / n!`.
+* {forward}`DividedPowerAlgebra.polynomialEquiv`: over a $`\mathbb{Q}`-algebra, the $`R`-algebra
+  isomorphism $`\Gamma_R(R) \simeq_{R} R[X]`, with $`\gamma_n \mapsto X^n / n!`.
 
 ## References
 
-* [P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), (5.1.1)]
-* [P. Berthelot, A. Ogus, *Notes on crystalline cohomology* (1978), §3]
-* The ambient `DividedPowerAlgebra`, its generators `dp` and the universal property `lift'` are
-  the Mathlib formalization by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
+* \[P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), (5.1.1)\]
+* \[P. Berthelot, A. Ogus, _Notes on crystalline cohomology_ (1978), §3\]
+* The ambient {name}`DividedPowerAlgebra`, its generators
+  {forward_lean (ns := DividedPowerAlgebra)}`dp` and the universal property
+  {name}`DividedPowerAlgebra.lift'` are the Mathlib formalization by Antoine Chambert-Loir and María
+  Inés de Frutos-Fernández.
 -/
 
 public section
@@ -70,26 +83,27 @@ section Semiring
 
 variable {R : Type*} [CommSemiring R] {A : Type*} [CommSemiring A] [Algebra R A]
 
-/-- In any divided power algebra, `γ₁(m) γₙ(m) = (n + 1) • γₙ₊₁(m)`. In the rank-one algebra this
-is `t γₙ = (n + 1) • γₙ₊₁` for the coordinate `t = γ₁`. -/
+/-- In any divided power algebra, $`\gamma_1(m) \gamma_n(m) = (n + 1) \cdot \gamma_{n+1}(m)`. In the
+rank-one algebra this is $`t \gamma_n = (n + 1) \cdot \gamma_{n+1}` for the coordinate
+$`t = \gamma_1`. -/
 theorem dp_one_mul_dp {M : Type*} [AddCommMonoid M] [Module R M] (n : ℕ) (m : M) :
     dp R 1 m * dp R n m = (n + 1) • dp R (n + 1) m := by
   rw [dp_mul, add_comm 1 n, Nat.choose_one_right]
 
-/-- Every divided power in the rank-one algebra is a multiple of a divided power of `1`. -/
+/-- Every divided power in the rank-one algebra is a multiple of a divided power of $`1`. -/
 theorem dp_eq_smul_dp_at_one (n : ℕ) (r : R) : dp R n r = r ^ n • dp R n (1 : R) := by
   rw [← dp_smul, smul_eq_mul, mul_one]
 
 /-- Algebra maps out of the rank-one divided power algebra are determined by their values on the
-divided powers `γₙ = dp R n 1`. -/
+divided powers $`\gamma_n = dp R n 1`. -/
 @[ext high]
 theorem algHom_ext_dp_at_one {f g : DividedPowerAlgebra R R →ₐ[R] A}
     (h : ∀ n, f (dp R n 1) = g (dp R n 1)) : f = g :=
   algHom_ext fun n r ↦ by rw [dp_eq_smul_dp_at_one, map_smul, map_smul, h]
 
-/-- The algebra map out of the rank-one divided power algebra sending `γₙ` to `s n`, for a
-sequence `s` satisfying the divided-power relations `s 0 = 1` and
-`s m * s n = (m + n).choose m • s (m + n)`. -/
+/-- The algebra map out of the rank-one divided power algebra sending $`\gamma_n` to $`s(n)`, for a
+sequence {lean}`s` satisfying the divided-power relations {lean}`s 0 = 1` and
+{lean}`∀ m n, s m * s n = (m + n).choose m • s (m + n)`. -/
 def liftRankOne (s : ℕ → A) (hs₀ : s 0 = 1)
     (hs : ∀ m n, s m * s n = (m + n).choose m • s (m + n)) :
     DividedPowerAlgebra R R →ₐ[R] A :=
@@ -105,20 +119,20 @@ def liftRankOne (s : ℕ → A) (hs₀ : s 0 = 1)
       simp only [smul_mul_smul_comm, hs, mem_antidiagonal.mp hkl]
       rw [smul_comm (u ^ kl.1 * v ^ kl.2), smul_assoc])
 
-/-- The value of `liftRankOne` on a divided power `γₙ(r) = rⁿ • γₙ`. -/
+/-- The value of {name}`liftRankOne` on a divided power $`\gamma_n(r) = r^n \cdot \gamma_n`. -/
 @[simp]
 theorem liftRankOne_dp (s : ℕ → A) (hs₀ : s 0 = 1)
     (hs : ∀ m n, s m * s n = (m + n).choose m • s (m + n)) (n : ℕ) (r : R) :
     liftRankOne s hs₀ hs (dp R n r) = r ^ n • s n :=
   lift'_apply_dp _ _ _ _ n r
 
-/-- `liftRankOne` sends `γₙ` to `s n`. -/
+/-- {name}`liftRankOne` sends $`\gamma_n` to {lean}`s n`. -/
 theorem liftRankOne_dp_at_one (s : ℕ → A) (hs₀ : s 0 = 1)
     (hs : ∀ m n, s m * s n = (m + n).choose m • s (m + n)) (n : ℕ) :
     liftRankOne s hs₀ hs (dp R n (1 : R)) = s n := by
   simp
 
-/-- The divided powers `γₙ = dp R n 1` span the rank-one divided power algebra. -/
+/-- The divided powers $`\gamma_n = dp R n 1` span the rank-one divided power algebra. -/
 theorem span_range_dp_at_one (R : Type*) [CommSemiring R] :
     span R (Set.range fun n ↦ dp R n (1 : R)) = ⊤ := by
   rw [eq_top_iff]
@@ -146,8 +160,9 @@ section Ring
 
 variable (R : Type*) [CommRing R]
 
-/-- The algebra map `Γ_R(R) → R ⊗[ℤ] Γ_ℤ(ℤ)` sending `γₙ` to the specialization of `Xⁿ / n!`.
-It is the forward map of `integralFormEquiv`. -/
+/-- The algebra map $`\Gamma_R(R) \to R \otimes_{\mathbb{Z}} \Gamma_{\mathbb{Z}}(\mathbb{Z})`
+sending $`\gamma_n` to the specialization of $`X^n / n!`. It is the forward map of
+{forward}`integralFormEquiv`. -/
 private def toIntegralForm :
     DividedPowerAlgebra R R →ₐ[R] R ⊗[ℤ] dividedPowerIntegralForm (X : ℚ[X]) :=
   liftRankOne (dividedPowerSpecialization R X) (dividedPowerSpecialization_zero R X)
@@ -161,8 +176,8 @@ private theorem toIntegralForm_dp_at_one (n : ℕ) :
     toIntegralForm R (dp R n (1 : R)) = dividedPowerSpecialization R X n :=
   liftRankOne_dp_at_one _ _ _ n
 
-/-- The divided powers `γₙ = dp R n 1` are linearly independent over every commutative ring `R`,
-including rings in which the factorials `n!` vanish. -/
+/-- The divided powers $`\gamma_n = dp R n 1` are linearly independent over every commutative ring
+{lean}`R`, including rings in which the factorials $`n!` vanish. -/
 theorem linearIndependent_dp_at_one : LinearIndependent R fun n ↦ dp R n (1 : R) := by
   refine LinearIndependent.of_comp (toIntegralForm R).toLinearMap ?_
   convert (dividedPowerSpecializationBasis R _
@@ -170,7 +185,7 @@ theorem linearIndependent_dp_at_one : LinearIndependent R fun n ↦ dp R n (1 : 
   ext n
   simp [toIntegralForm_dp_at_one]
 
-/-- The basis `n ↦ γₙ = dp R n 1` of the rank-one divided power algebra. -/
+/-- The basis $`n \mapsto \gamma_n = dp R n 1` of the rank-one divided power algebra. -/
 def basisDpAtOne : Module.Basis ℕ R (DividedPowerAlgebra R R) :=
   .mk (linearIndependent_dp_at_one R) (span_range_dp_at_one R).ge
 
@@ -178,13 +193,13 @@ def basisDpAtOne : Module.Basis ℕ R (DividedPowerAlgebra R R) :=
 theorem basisDpAtOne_apply (n : ℕ) : basisDpAtOne R n = dp R n (1 : R) :=
   Module.Basis.mk_apply _ _ n
 
-/-- Over a nonzero ring no divided power `γₙ` vanishes, even when `n!` does. -/
+/-- Over a nonzero ring no divided power $`\gamma_n` vanishes, even when $`n!` does. -/
 theorem dp_at_one_ne_zero [Nontrivial R] (n : ℕ) : dp R n (1 : R) ≠ 0 := by
   simpa using (basisDpAtOne R).ne_zero n
 
-/-- The rank-one divided power algebra `Γ_R(R)` is the scalar extension of the integral lattice
-spanned by the `Xⁿ / n!` in `ℚ[X]`: the isomorphism takes `γₙ` to the specialization
-`1 ⊗ Xⁿ / n!`. -/
+/-- The rank-one divided power algebra $`\Gamma_R(R)` is the scalar extension of the integral
+lattice spanned by the $`X^n / n!` in $`\mathbb{Q}[X]`: the isomorphism takes $`\gamma_n` to the
+specialization $`1 \otimes X^n / n!`. -/
 def integralFormEquiv :
     DividedPowerAlgebra R R ≃ₐ[R] R ⊗[ℤ] dividedPowerIntegralForm (X : ℚ[X]) :=
   .ofBijective (toIntegralForm R) <| by
@@ -213,8 +228,8 @@ theorem integralFormEquiv_symm_dividedPowerSpecialization (n : ℕ) :
 
 end Ring
 
-/-- The rank-one divided power algebra over `ℤ` is the subring of `ℚ[X]` spanned by the
-polynomials `Xⁿ / n!`, with `γₙ` going to `Xⁿ / n!`. -/
+/-- The rank-one divided power algebra over $`\mathbb{Z}` is the subring of $`\mathbb{Q}[X]` spanned
+by the polynomials $`X^n / n!`, with $`\gamma_n` going to $`X^n / n!`. -/
 def intEquivIntegralForm :
     DividedPowerAlgebra ℤ ℤ ≃ₐ[ℤ] dividedPowerIntegralForm (X : ℚ[X]) :=
   (integralFormEquiv ℤ).trans (Algebra.TensorProduct.lid ℤ _)
@@ -239,7 +254,8 @@ section RatAlgebra
 
 variable (R : Type*) [CommRing R] [Algebra ℚ R]
 
-/-- The algebra map `Γ_R(R) → R[X]` with `γₙ ↦ Xⁿ / n!`, the forward map of `polynomialEquiv`. -/
+/-- The algebra map $`\Gamma_R(R) \to R[X]` with $`\gamma_n \mapsto X^n / n!`, the forward map of
+{forward}`polynomialEquiv`. -/
 private def toPolynomial : DividedPowerAlgebra R R →ₐ[R] R[X] :=
   liftRankOne (fun n ↦ dividedPower n (X : R[X])) (dividedPower_zero _)
     fun m n ↦ mul_dividedPower m n _
@@ -248,8 +264,8 @@ private theorem toPolynomial_dp (n : ℕ) (r : R) :
     toPolynomial R (dp R n r) = r ^ n • dividedPower n (X : R[X]) :=
   liftRankOne_dp _ _ _ n r
 
-/-- Evaluation at `γ₁` sends `Xⁿ / n!` to `γₙ`: it sends `Xⁿ` to `γ₁ⁿ = n! • γₙ`, and `n!` is
-invertible in `ℚ`. -/
+/-- Evaluation at $`\gamma_1` sends $`X^n / n!` to $`\gamma_n`: it sends $`X^n` to
+$`\gamma_1^n = n! \cdot \gamma_n`, and $`n!` is invertible in $`\mathbb{Q}`. -/
 @[simp]
 theorem aeval_dp_one_at_one_dividedPower_X (n : ℕ) :
     aeval (dp R 1 (1 : R)) (dividedPower n (X : R[X])) = dp R n 1 := by
@@ -258,8 +274,8 @@ theorem aeval_dp_one_at_one_dividedPower_X (n : ℕ) :
   simp [dividedPower_def, map_rat_smul, h, ← Nat.cast_smul_eq_nsmul ℚ, smul_smul,
     Nat.factorial_ne_zero]
 
-/-- Over a `ℚ`-algebra the rank-one divided power algebra is the polynomial ring, with `γₙ`
-going to `Xⁿ / n!`. The inverse is evaluation at `γ₁`. -/
+/-- Over a $`\mathbb{Q}`-algebra the rank-one divided power algebra is the polynomial ring, with
+$`\gamma_n` going to $`X^n / n!`. The inverse is evaluation at $`\gamma_1`. -/
 def polynomialEquiv : DividedPowerAlgebra R R ≃ₐ[R] R[X] :=
   .ofAlgHom (toPolynomial R) (aeval (dp R 1 (1 : R)))
     (Polynomial.algHom_ext (by simp [toPolynomial_dp]))

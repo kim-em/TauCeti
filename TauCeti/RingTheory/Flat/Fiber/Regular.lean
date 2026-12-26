@@ -20,50 +20,56 @@ import TauCeti.RingTheory.Localization.Ideal
 import TauCeti.RingTheory.Localization.Module.TensorProduct
 import TauCeti.RingTheory.Localization.Away.Basic
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise regularity and flat principal quotients
 
-Let `B` be a noetherian flat algebra over a noetherian ring `A`, let `R` be any `A`-algebra and
-let `b ∈ B`. If `1 ⊗ (1 ⊗ b)` is a nonzerodivisor on the fibre ring `κ(p) ⊗[R] (R ⊗[A] B)` for
-every prime `p` of `R`, then `1 ⊗ b` is a nonzerodivisor on `R ⊗[A] B`
-(`Module.Flat.isSMulRegular_one_tmul_of_forall_isSMulRegular_fiber`). Neither `R` nor `R ⊗[A] B`
-need be noetherian. This is the local algebra behind the fibre criterion for relative effective
-Cartier divisors. `TauCeti.RingTheory.Flat.Fiber.FinitePresentation` applies these results to
+Let $`B` be a noetherian flat algebra over a noetherian ring $`A`, let $`R` be any $`A`-algebra and
+let $`b \in B`. If $`1 \otimes (1 \otimes b)` is a nonzerodivisor on the fibre ring
+$`\kappa(p) \otimes_{R} (R \otimes_{A} B)` for every prime $`p` of $`R`, then $`1 \otimes b` is a
+nonzerodivisor on $`R \otimes_{A} B`
+({forward}`Module.Flat.isSMulRegular_one_tmul_of_forall_isSMulRegular_fiber`). Neither $`R` nor
+$`R \otimes_{A} B` need be noetherian. This is the local algebra behind the fibre criterion for
+relative effective Cartier divisors.
+{module -checked}`TauCeti.RingTheory.Flat.Fiber.FinitePresentation` applies these results to
 noetherian models of flat finitely presented algebras.
 
-1. Let `q` be a prime of `R ⊗[A] B`, lying over the prime `p` of `R`, the prime `r` of `B` and
-   the prime `p₀` of `A`. The fibre ring `κ(p₀) ⊗[A] B` embeds into `κ(p) ⊗[R] (R ⊗[A] B)`,
-   by extension of residue fields (`Ideal.isSMulRegular_fiber_baseChange_iff`). So `b` is a
-   nonzerodivisor on it.
-2. By the local criterion over the noetherian local ring `A_{p₀}`, `b` is a nonzerodivisor on
-   `B_r` and `B_r ⧸ (b)` is flat over `A`
-   (`Module.Flat.isSMulRegular_localization_of_isSMulRegular_fiber`).
-3. Hence `1 ⊗ b` stays a nonzerodivisor on `R ⊗[A] B_r`, the localization of `R ⊗[A] B` at the
-   image of `B ∖ r`. An element killed by `1 ⊗ b` is therefore killed by some `1 ⊗ s` with
-   `s ∉ r`, which lies outside `q`. Its annihilator lies in no prime, so the element is zero.
+1. Let $`q` be a prime of $`R \otimes_{A} B`, lying over the prime $`p` of $`R`, the prime $`r` of
+   $`B` and the prime $`p_0` of $`A`. The fibre ring $`\kappa(p_0) \otimes_{A} B` embeds into
+   $`\kappa(p) \otimes_{R} (R \otimes_{A} B)`, by extension of residue fields
+   ({name}`Ideal.isSMulRegular_fiber_baseChange_iff`). So $`b` is a nonzerodivisor on it.
+2. By the local criterion over the noetherian local ring $`A_{p_0}`, $`b` is a nonzerodivisor on
+   $`B_r` and $`B_r / (b)` is flat over $`A`
+   ({forward}`Module.Flat.isSMulRegular_localization_of_isSMulRegular_fiber`).
+3. Hence $`1 \otimes b` stays a nonzerodivisor on $`R \otimes_{A} B_r`, the localization of
+   $`R \otimes_{A} B` at the image of $`B \setminus r`. An element killed by $`1 \otimes b` is
+   therefore killed by some $`1 \otimes s` with $`s \notin r`, which lies outside $`q`. Its
+   annihilator lies in no prime, so the element is zero.
 
 ## Main results
 
-* `Module.Flat.isSMulRegular_localization_of_isSMulRegular_fiber`: for a noetherian flat algebra
-  `B` over a noetherian ring `A`, an element which is a nonzerodivisor on the fibre ring over a
-  prime `p` of `A` is a nonzerodivisor on `B_r` for every prime `r` over `p`, with `B_r ⧸ (b)`
-  flat over `A`.
-* `Module.Flat.isSMulRegular_one_tmul_of_forall_isSMulRegular_fiber`: the statement above.
-* `Ideal.isSMulRegular_and_flat_quotient_localization`: regularity on the closed fibre gives
-  regularity and a flat quotient at a flat localization.
-* `Ideal.exists_notMem_flat_localizedModule_quotient`: a single denominator gives both a
+* {forward}`Module.Flat.isSMulRegular_localization_of_isSMulRegular_fiber`: for a noetherian flat
+  algebra $`B` over a noetherian ring $`A`, an element which is a nonzerodivisor on the fibre ring
+  over a prime $`p` of $`A` is a nonzerodivisor on $`B_r` for every prime $`r` over $`p`, with
+  $`B_r / (b)` flat over $`A`.
+* {forward}`Module.Flat.isSMulRegular_one_tmul_of_forall_isSMulRegular_fiber`: the statement above.
+* {forward}`Ideal.isSMulRegular_and_flat_quotient_localization`: regularity on the closed fibre
+  gives regularity and a flat quotient at a flat localization.
+* {forward}`Ideal.exists_notMem_flat_localizedModule_quotient`: a single denominator gives both a
   kernel bound and a flat localized quotient.
-* `Ideal.mem_map_of_mul_mem_map_of_tensor`: a tensor-kernel bound gives regularity modulo
+* {forward}`Ideal.mem_map_of_mul_mem_map_of_tensor`: a tensor-kernel bound gives regularity modulo
   the extension of the contracted ideal.
-* `Ideal.exists_notMem_forall_pow_smul_eq_zero`: for a finite-type algebra over a noetherian
-  base, suppose the localization at the prime is flat and the equation is regular on its
-  closed fibre. Powers of one denominator annihilate the multiplication kernels after
-  tensoring. The exponent may depend on the kernel element.
+* {forward}`Ideal.exists_notMem_forall_pow_smul_eq_zero`: for a finite-type algebra over a
+  noetherian base, suppose the localization at the prime is flat and the equation is regular on its
+  closed fibre. Powers of one denominator annihilate the multiplication kernels after tensoring. The
+  exponent may depend on the kernel element.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 22.5 and its Corollary.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 22.5 and its Corollary.
 -/
 
 public section
@@ -109,10 +115,11 @@ theorem _root_.Ideal.isSMulRegular_and_flat_quotient_localization [IsNoetherianR
   let e := QuotSMulTop.equivQuotSpanSingleton (algebraMap B Bq b)
   exact .of_linearEquiv (e.symm.restrictScalars A)
 
-/-- **A nonzerodivisor on a fibre ring is a nonzerodivisor nearby.** Let `A` and `B` be noetherian
-with `B` flat over `A`, and let `r` be a prime of `B` over the prime `p` of `A`. If `1 ⊗ b` is a
-nonzerodivisor on the fibre ring `κ(p) ⊗[A] B`, then `b` is a nonzerodivisor on `B_r` and
-`B_r ⧸ (b)` is flat over `A`. -/
+/-- *A nonzerodivisor on a fibre ring is a nonzerodivisor nearby.* Let {lean}`A` and {lean}`B` be
+noetherian with {lean}`B` flat over {lean}`A`, and let {lean}`r` be a prime of {lean}`B` over the
+prime {lean}`p` of {lean}`A`. If $`1 \otimes b` is a nonzerodivisor on the fibre ring
+$`\kappa(p) \otimes_{A} B`, then {lean}`b` is a nonzerodivisor on $`B_r` and $`B_r / (b)` is flat
+over {lean}`A`. -/
 theorem isSMulRegular_localization_of_isSMulRegular_fiber [IsNoetherianRing A]
     [IsNoetherianRing B] [Flat A B] (p : Ideal A) [p.IsPrime] {b : B}
     (hb : IsSMulRegular (p.Fiber B) ((1 : p.ResidueField) ⊗ₜ[A] b)) (r : Ideal B) [r.IsPrime]
@@ -143,11 +150,12 @@ theorem isSMulRegular_localization_of_isSMulRegular_fiber [IsNoetherianRing A]
     Ideal.Quotient.algebraMap_eq, ← he]
   exact (TauCeti.isSMulRegular_map_iff e _).mpr hloc
 
-/-- **Nonzerodivisors on the fibres of a base change of a noetherian flat algebra.** Let `B` be a
-noetherian flat algebra over a noetherian ring `A`, let `R` be any `A`-algebra, and let `b ∈ B`.
-If `1 ⊗ (1 ⊗ b)` is a nonzerodivisor on the fibre ring `κ(p) ⊗[R] (R ⊗[A] B)` for every prime `p`
-of `R`, then `1 ⊗ b` is a nonzerodivisor on `R ⊗[A] B`. Neither `R` nor `R ⊗[A] B` need be
-noetherian. -/
+/-- *Nonzerodivisors on the fibres of a base change of a noetherian flat algebra.* Let {lean}`B` be
+a noetherian flat algebra over a noetherian ring {lean}`A`, let {lean}`R` be any {lean}`A`-algebra,
+and let $`b \in B`. If $`1 \otimes (1 \otimes b)` is a nonzerodivisor on the fibre ring
+$`\kappa(p) \otimes_{R} (R \otimes_{A} B)` for every prime $`p` of {lean}`R`, then $`1 \otimes b` is
+a nonzerodivisor on $`R \otimes_{A} B`. Neither {lean}`R` nor $`R \otimes_{A} B` need be noetherian.
+-/
 theorem isSMulRegular_one_tmul_of_forall_isSMulRegular_fiber [IsNoetherianRing A]
     [IsNoetherianRing B] [Flat A B] {b : B}
     (h : ∀ (p : Ideal R) [p.IsPrime],
@@ -286,8 +294,8 @@ open TensorProduct LinearMap
 
 namespace Ideal
 
-/-- If a denominator annihilates the tensor kernel of multiplication by `f`,
-then `f` is regular modulo the extended contracted ideal after localization. -/
+/-- If a denominator annihilates the tensor kernel of multiplication by {lean}`f`,
+then {lean}`f` is regular modulo the extended contracted ideal after localization. -/
 theorem mem_map_of_mul_mem_map_of_tensor {R B K : Type*} [CommRing R] [CommRing B]
     [CommRing K] [Algebra R B] [Algebra R K] (prime : Ideal B) [prime.IsPrime]
     (hflat : Module.Flat R (Localization.AtPrime prime))

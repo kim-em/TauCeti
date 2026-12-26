@@ -9,11 +9,13 @@ public import TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Rees
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 import TauCeti.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Maps on associated graded algebras
 
 A filtration-preserving algebra homomorphism acts coefficientwise on the Rees algebra
-(`AlgHom.mapRees`) and therefore induces a homomorphism of associated graded algebras. It
+({name}`AlgHom.mapRees`) and therefore induces a homomorphism of associated graded algebras. It
 sends symbols to symbols of the same degree, so it is a graded algebra homomorphism for the
 symbol gradings. If every target filtration piece is the image of the corresponding source
 piece modulo the previous target piece, the induced map is surjective. This applies in particular
@@ -21,7 +23,7 @@ to the image filtration on a quotient algebra.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §2.3.
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §2.3.
 -/
 
 public section

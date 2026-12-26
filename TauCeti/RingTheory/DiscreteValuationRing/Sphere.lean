@@ -8,16 +8,18 @@ module
 public import TauCeti.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.Basic.ENNReal.Inv
 
+set_option doc.verso true
+
 /-!
 # Counting the balls in a valuation sphere
 
-In a discrete valuation ring with finite residue field of cardinality `q`, the sphere of order
-`s` contains exactly `q ^ (r - s) - q ^ (r - (s + 1))` congruence classes modulo the `r`-th power
-of the maximal ideal, for `s < r`. Consequently every disjoint partition of this sphere into
-balls of order `r` has that many members. For the uniformizers (`s = 1`) these are the finite
+In a discrete valuation ring with finite residue field of cardinality $`q`, the sphere of order
+$`s` contains exactly $`q^{r - s} - q^{r - (s + 1)}` congruence classes modulo the $`r`-th power
+of the maximal ideal, for $`s < r`. Consequently every disjoint partition of this sphere into
+balls of order $`r` has that many members. For the uniformizers ($`s = 1`) these are the finite
 partitions used to integrate polynomial root counts: the number of balls, multiplied by the
-common measure of a local fibre, gives the integral. Equivalently, if each ball of order `r` is
-given mass `q ^ (-r)`, the partition has total mass `q ^ (-s) (1 - q⁻¹)`, independently of `r`.
+common measure of a local fibre, gives the integral. Equivalently, if each ball of order $`r` is
+given mass $`q^{-r}`, the partition has total mass $`q^{-s} (1 - q^{-1})`, independently of $`r`.
 
 The count is purely algebraic and requires neither completeness nor a topology. It follows by
 subtracting the numbers of classes in two successive ideal powers, computed using the third
@@ -26,7 +28,7 @@ isomorphism theorem and the cardinality of the quotient by an ideal power.
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3.
 -/
 
 public section
@@ -39,7 +41,7 @@ namespace TauCeti
 variable {A : Type*} [CommRing A] [IsDomain A] [_root_.IsDiscreteValuationRing A]
   [Finite (ResidueField A)]
 
-/-- The image of an ideal power modulo a deeper ideal power has `q ^ (r - s)` elements. -/
+/-- The image of an ideal power modulo a deeper ideal power has $`q^{r - s}` elements. -/
 theorem ncard_image_quotient_mk_maximalIdeal_pow {s r : ℕ} (hsr : s ≤ r) :
     (Ideal.Quotient.mk (maximalIdeal A ^ r) '' ↑(maximalIdeal A ^ s)).ncard =
       Nat.card (ResidueField A) ^ (r - s) := by
@@ -60,8 +62,9 @@ theorem ncard_image_quotient_mk_maximalIdeal_pow {s r : ℕ} (hsr : s ≤ r) :
   apply Nat.eq_of_mul_eq_mul_right (pow_pos (Nat.card_pos (α := ResidueField A)) s)
   rw [h, ← pow_add, Nat.sub_add_cancel hsr]
 
-/-- There are `q ^ (r - s) - q ^ (r - (s + 1))` classes of valuation exactly `s` modulo
-`𝓂 ^ r`. The assumption `s < r` makes valuation `s` independent of the representative. -/
+/-- There are $`q^{r - s} - q^{r - (s + 1)}` classes of valuation exactly {lean}`s` modulo
+$`\mathcal{m}^r`. The assumption $`s < r` makes valuation {lean}`s` independent of the
+representative. -/
 theorem ncard_image_quotient_mk_addVal_eq {s r : ℕ} (hsr : s < r) :
     (Ideal.Quotient.mk (maximalIdeal A ^ r) '' {x : A | addVal A x = s}).ncard =
       Nat.card (ResidueField A) ^ (r - s) -
@@ -91,7 +94,7 @@ theorem ncard_image_quotient_mk_addVal_eq {s r : ℕ} (hsr : s < r) :
     ncard_image_quotient_mk_maximalIdeal_pow hsr.le,
     ncard_image_quotient_mk_maximalIdeal_pow hsr]
 
-/-- Every disjoint partition of the sphere of order `s` into balls of order `r > s` has the
+/-- Every disjoint partition of the sphere of order {lean}`s` into balls of order $`r > s` has the
 same cardinality, computed from the residue cardinality. -/
 theorem card_finset_of_addVal_eq_biUnion {s r : ℕ} (hsr : s < r) (C : Finset A)
     (hcover : {x : A | addVal A x = s} =
@@ -122,8 +125,8 @@ theorem card_finset_of_addVal_eq_biUnion {s r : ℕ} (hsr : s < r) (C : Finset A
   rw [← Set.ncard_coe_finset, ← hinj.ncard_image, himage]
   exact ncard_image_quotient_mk_addVal_eq hsr
 
-/-- Every disjoint partition of the sphere of order `s` into balls of order `r > s` has total
-mass `q ^ (-s) (1 - q⁻¹)` when each ball has mass `q ^ (-r)`, where `q` is the residue
+/-- Every disjoint partition of the sphere of order {lean}`s` into balls of order $`r > s` has total
+mass $`q^{-s} (1 - q^{-1})` when each ball has mass $`q^{-r}`, where $`q` is the residue
 cardinality. -/
 theorem card_finset_div_pow_of_addVal_eq_biUnion {s r : ℕ} (hsr : s < r) (C : Finset A)
     (hcover : {x : A | addVal A x = s} =

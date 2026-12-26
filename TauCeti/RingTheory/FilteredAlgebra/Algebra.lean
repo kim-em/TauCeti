@@ -9,21 +9,27 @@ public import TauCeti.RingTheory.FilteredAlgebra.Completion
 public import Mathlib.Algebra.Category.AlgCat.Limits
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 
+set_option doc.verso true
+
 /-!
 # Algebra structures on filtered ring completions
 
 The compatible-family ring completion of an algebra is itself an algebra, with
 scalar multiplication computed at each finite order. Its projections and canonical
 map are algebra homomorphisms, and compatible families of algebra homomorphisms
-lift uniquely. This gives an inverse limit in `AlgCat` on the same carrier as the
+lift uniquely. This gives an inverse limit in {name}`AlgCat` on the same carrier as the
 ring completion, for use in complete coefficient algebras.
 
-The construction refines the existing ring completion using Mathlib's `AlgCat.sectionsSubalgebra`
-and quotient-algebra interfaces, in particular `Ideal.Quotient.factorₐ`.
+The construction refines the existing ring completion using Mathlib's
+{name}`AlgCat.sectionsSubalgebra` and quotient-algebra interfaces, in particular
+{name}`Ideal.Quotient.factorₐ`.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/Algebra.lean` in
+Adapted from [Mei/RingTheory/FilteredAlgebra/Algebra.lean][Algebra] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Algebra]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/RingTheory/FilteredAlgebra/Algebra.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -169,7 +175,7 @@ theorem quotientAlgebraDiagram_forget :
     F.quotientAlgebraDiagram (R := R) ⋙ forget₂ (AlgCat R) RingCat =
       F.quotientDiagram := (rfl)
 
-/-- The order-`k` algebra is the quotient by filtration order `k + 1`. -/
+/-- The order-{lean}`k` algebra is the quotient by filtration order $`k + 1`. -/
 @[simp]
 theorem quotientAlgebraDiagram_obj (k : ℕᵒᵖ) :
     (F.quotientAlgebraDiagram (R := R)).obj k =

@@ -8,13 +8,15 @@ module
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.RingTheory.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Finite type ring homomorphisms and universe lifts
 
-The universe lift `f.ulift : ULift R →+* ULift S` of a ring homomorphism of finite type is of
-finite type: it is `f` composed on both sides with the ring isomorphisms `ULift.ringEquiv`. For
-instance, the spectrum of a finitely generated algebra, lifted to a higher universe, stays locally
-of finite type over the lifted base.
+The universe lift {name}`RingHom.ulift` of a ring homomorphism $`f : R \to S` of finite type, from
+$`\mathrm{ULift}\ R` to $`\mathrm{ULift}\ S`, is of finite type: it is $`f` composed on both
+sides with the ring isomorphisms {name}`ULift.ringEquiv`. For instance, the spectrum of a finitely
+generated algebra, lifted to a higher universe, stays locally of finite type over the lifted base.
 -/
 
 public section

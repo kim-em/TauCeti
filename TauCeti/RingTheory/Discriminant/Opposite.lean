@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.Discriminant.Regular
 import TauCeti.RingTheory.Trace.Regular.Opposite
 
+set_option doc.verso true
+
 /-!
 # Regular discriminants of opposite algebras
 
 Passing to an opposite algebra preserves regular-trace discriminants when the ambient regular
 trace form is nondegenerate. This comparison underlies the right class-index bound in Masser
-and Wüstholz, *Factorization estimates for abelian varieties*, §3, last paragraph.
+and Wüstholz, _Factorization estimates for abelian varieties_, §3, last paragraph.
 -/
 
 public section

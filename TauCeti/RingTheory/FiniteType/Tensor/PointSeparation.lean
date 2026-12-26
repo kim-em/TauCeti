@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.FiniteType.PointSeparation
 public import TauCeti.LinearAlgebra.TensorProduct.Separation
 
+set_option doc.verso true
+
 /-!
 # Point separation after tensoring
 

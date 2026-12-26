@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.FilteredAlgebra.Action.Basic
 public import TauCeti.RingTheory.FilteredAlgebra.Algebra
 public import Mathlib.Algebra.Ring.Action.End
 
+set_option doc.verso true
+
 /-!
 # Compatible actions on filtered algebra completions
 
@@ -17,13 +19,17 @@ of its completed group on the completed algebra. The action is a homomorphism to
 automorphisms, characterized by its projections. Every induced filtration ideal is invariant,
 and a group element vanishing at an order acts trivially at that order.
 
-The construction upgrades `AlgFiltration.completedAction` using `AlgEquiv.ofCommutes`. It needs no
-surjectivity of the group transitions, separatedness of the original algebra, or assumption
-that the actions arise from exponentials.
+The construction upgrades
+{name (full := TauCeti.AlgFiltration.completedAction)}`AlgFiltration.completedAction` using
+{name}`AlgEquiv.ofCommutes`. It needs no surjectivity of the group transitions, separatedness of the
+original algebra, or assumption that the actions arise from exponentials.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/Action.lean` in
+Adapted from [Mei/RingTheory/FilteredAlgebra/Action.lean][Action] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+commit [a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Action]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/RingTheory/FilteredAlgebra/Action.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -73,7 +79,8 @@ def completedAlgebraAction : completedGroup G →* (F.completion ≃ₐ[R] F.com
     exact (F.completedAction (fun k => (MulSemiringAction.toRingAut _ _).comp (ρ k))
       (F.ringRepresentation_compatible ρ hρ)).map_mul g g'
 
-/-- The action at order `k` depends only on the order-`k` group and algebra components. -/
+/-- The action at order {lean}`k` depends only on the order-{lean}`k` group and algebra components.
+-/
 @[simp]
 theorem projection_completedAlgebraAction (g : completedGroup G) (x : F.completion) (k : ℕ) :
     F.projection k (F.completedAlgebraAction ρ hρ g x) =
@@ -117,7 +124,7 @@ theorem projection_completedAlgebraAction_of_mem_degreeFiltration {g : completed
     simpa only [CompletedGroup.degreeFiltration_succ, MonoidHom.mem_ker] using hg
   simp [hg']
 
-/-- Elements vanishing through order `k` move every coefficient only in order `k + 1`. -/
+/-- Elements vanishing through order {lean}`k` move every coefficient only in order $`k + 1`. -/
 theorem completedAlgebraAction_sub_mem_completionIdeal {g : completedGroup G} {k : ℕ}
     (hg : g ∈ CompletedGroup.degreeFiltration G (k + 1)) (x : F.completion) :
     F.completedAlgebraAction ρ hρ g x - x ∈ F.completionIdeal (k + 1) := by

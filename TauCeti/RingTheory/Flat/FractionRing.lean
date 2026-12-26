@@ -9,19 +9,22 @@ public import Mathlib.RingTheory.Flat.Localization
 public import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import TauCeti.Algebra.Module.LocalizedModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of localizations at nonzerodivisors
 
-An `IsFractionRing R K` algebra is a localization of the commutative semiring `R` at its
-nonzerodivisors. Mathlib's `IsLocalization.flat` proves that every localization is flat over
-its base, but its submonoid parameter prevents using it as a general instance. For
-`IsFractionRing R K`, the inverted submonoid is determined by `R`, so this specialization
-makes the flatness of `K` over `R` available to instance search.
+An {name}`IsFractionRing` $`R` $`K` algebra is a localization of the commutative semiring $`R` at
+its nonzerodivisors. Mathlib's {name}`IsLocalization.flat` proves that every localization is flat
+over its base, but its submonoid parameter prevents using it as a general instance. For
+{name}`IsFractionRing` $`R` $`K`, the inverted submonoid is determined by $`R`, so this
+specialization makes the flatness of $`K` over $`R` available to instance search.
 
-This applies to `ℚ≥0` over `ℕ`, fraction fields, and total quotient rings of rings with zero
-divisors. In particular, `ℚ_p` is flat over `ℤ_p`, which makes base change to `ℚ_p` preserve
-injectivity.
+This applies to $`\mathbb{Q}\ge0` over $`\mathbb{N}`, fraction fields, and total quotient rings of
+rings with zero divisors. In particular, $`\mathbb{Q}_p` is flat over $`\mathbb{Z}_p`, which makes
+base change to $`\mathbb{Q}_p` preserve injectivity.
 
 If every nonzero scalar acts bijectively on a module, the module is flat. For a nontrivial
 module the scalar action forces the base ring to be a domain; the action extends to its fraction
@@ -29,8 +32,10 @@ field, where flatness follows from freeness of vector spaces.
 
 ## Main results
 
-* `Module.Flat.of_bijective_smul`: a module on which every nonzero scalar acts bijectively is flat.
-* `IsFractionRing.flat`: a localization of `R` at its nonzerodivisors is a flat `R`-module.
+* {forward}`Module.Flat.of_bijective_smul`: a module on which every nonzero scalar acts bijectively
+  is flat.
+* {forward}`IsFractionRing.flat`: a localization of $`R` at its nonzerodivisors is a flat
+  $`R`-module.
 -/
 
 public section

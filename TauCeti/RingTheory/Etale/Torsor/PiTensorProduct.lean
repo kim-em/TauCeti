@@ -12,39 +12,43 @@ public import TauCeti.RingTheory.PiTensorProduct.Equiv
 public import TauCeti.RingTheory.PiTensorProduct.MulSemiringAction
 
 import TauCeti.Algebra.Group.Pi.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tensor products of finite étale torsors
 
-If `B i` is a finite étale `G i`-torsor over `A` for each `i` in a finite type `ι`, then the
-tensor product `⨂[A] i, B i` is a finite étale torsor under the product group `∀ i, G i`, acting
-factorwise (`PiTensorProduct.piMulSemiringAction`). Geometrically, the fibre product over
-`Spec A` of finitely many torsors is a torsor under the product of their groups. The empty tensor
-product is `A`, a torsor under the trivial group.
+If $`B(i)` is a finite étale $`G(i)`-torsor over $`A` for each $`i` in a finite type $`\iota`, then
+the tensor product $`\bigotimes[A] i, B i` is a finite étale torsor under the product group
+$`\prod_i G(i)`, acting factorwise ({name}`PiTensorProduct.piMulSemiringAction`). Geometrically, the
+fibre product over $`\operatorname{Spec} A` of finitely many torsors is a torsor under the product
+of their groups. The empty tensor product is $`A`, a torsor under the trivial group.
 
-For a map `f : σ → τ` of finite index types, multiplication along the fibres of `f`,
-`PiTensorProduct.fiberwiseMul f : ⨂[A] i, B (f i) → ⨂[A] j, B j`, is equivariant along the
-restriction `g ↦ g ∘ f`, which is surjective when `f` is injective. In that case the inclusion of
-tensor factors makes `⨂[A] j, B j` a finite étale torsor over `⨂[A] i, B (f i)` under the
-elements of `∀ j, G j` that are trivial on the range of `f`. In particular it is injective and
-faithfully flat.
+For a map $`f : \sigma \to \tau` of finite index types, multiplication along the fibres of $`f`,
+the map {name}`PiTensorProduct.fiberwiseMul` of $`f`, from
+$`\bigotimes[A] i, B(f(i))` to $`\bigotimes[A] j, B j`, is equivariant along the
+restriction $`g \mapsto g \circ f`, which is surjective when $`f` is injective. In that case the
+inclusion of tensor factors makes $`\bigotimes[A] j, B j` a finite étale torsor over
+$`\bigotimes[A] i, B(f(i))` under the elements of $`\prod_j G(j)` that are trivial on the range of
+$`f`. In particular it is injective and faithfully flat.
 
 These are the levels and transition maps of the tower of finite étale torsors indexed by the
-finite sets of finite étale `A`-algebras, whose colimit has no nonsplit finite étale covers.
+finite sets of finite étale $`A`-algebras, whose colimit has no nonsplit finite étale covers.
 
 ## Main results
 
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.piTensorProduct`: `⨂[A] i, B i` is a finite étale
-  `(∀ i, G i)`-torsor over `A`.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.fiberwiseMul`: for injective `f : σ → τ`,
-  `⨂[A] j, B j` is a finite étale torsor over `⨂[A] i, B (f i)` under the kernel of the
-  restriction `(∀ j, G j) →* ∀ i, G (f i)`.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.piTensorProduct`: $`\bigotimes[A] i, B i` is a
+  finite étale $`(\prod_i G(i))`-torsor over $`A`.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.fiberwiseMul`: for injective $`f : \sigma \to \tau`,
+  $`\bigotimes[A] j, B j` is a finite étale torsor over $`\bigotimes[A] i, B(f(i))` under the kernel
+  of the restriction monoid homomorphism from $`\prod_j G(j)` to $`\prod_i G(f(i))`.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, Theorem 1.3.
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 15.3.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, Theorem 1.3.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 15.3.
 -/
 
 public section
@@ -62,9 +66,9 @@ universe u v w
 
 variable {A : Type*} [CommRing A]
 
-/-- `IsFiniteEtaleTorsor.piTensorProduct`, with the finiteness of the product group as a
-separate instance so that the statement does not depend on the instance `Finite ι`, which lets
-the proof induct on `ι`. -/
+/-- {forward}`IsFiniteEtaleTorsor.piTensorProduct`, with the finiteness of the product group as a
+separate instance so that the statement does not depend on the instance {lean}`Finite ι`, which lets
+the proof induct on {lean}`ι`. -/
 private theorem piTensorProduct_aux (ι : Type u) [Finite ι] {G : ι → Type v} {B : ι → Type w}
     [∀ i, Group (G i)] [∀ i, Finite (G i)] [Finite (∀ i, G i)] [∀ i, CommRing (B i)]
     [∀ i, Algebra A (B i)] [∀ i, MulSemiringAction (G i) (B i)] [∀ i, SMulCommClass (G i) A (B i)]
@@ -101,10 +105,11 @@ private theorem piTensorProduct_aux (ι : Type u) [Finite ι] {G : ι → Type v
       -- naming the tensor product lets instance synthesis find it.
       exact (smul_add (A := (⨂[A] i, B (some i)) ⊗[A] B none) (φ g) _ _).symm
 
-/-- **Finite tensor products of torsors.** If `B i` is a finite étale `G i`-torsor over `A` for
-each `i` in a finite type `ι`, then `⨂[A] i, B i` is a finite étale `(∀ i, G i)`-torsor over `A`,
-with `∀ i, G i` acting factorwise (`PiTensorProduct.piMulSemiringAction`). The empty tensor
-product is `A`, a torsor under the trivial group. -/
+/-- *Finite tensor products of torsors.* If $`B(i)` is a finite étale $`G(i)`-torsor over {lean}`A`
+for each $`i` in a finite type {lean}`ι`, then {lean}`⨂[A] i, B i` is a finite étale
+{lean}`(∀ i, G i)`-torsor over {lean}`A`, with {lean}`∀ i, G i` acting factorwise
+({name}`PiTensorProduct.piMulSemiringAction`). The empty tensor product is {lean}`A`, a torsor under
+the trivial group. -/
 instance piTensorProduct {ι : Type u} [Finite ι] {G : ι → Type v} {B : ι → Type w}
     [∀ i, Group (G i)] [∀ i, Finite (G i)] [∀ i, CommRing (B i)] [∀ i, Algebra A (B i)]
     [∀ i, MulSemiringAction (G i) (B i)] [∀ i, SMulCommClass (G i) A (B i)]
@@ -119,11 +124,12 @@ variable {σ τ : Type*} [Fintype σ] [Finite τ] [DecidableEq τ] {G : τ → T
   [∀ j, MulSemiringAction (G j) (B j)] [∀ j, SMulCommClass (G j) A (B j)]
   [∀ j, IsFiniteEtaleTorsor (G j) A (B j)]
 
-/-- **Transitions between finite tensor products of torsors.** For an injective map `f : σ → τ`
-of finite index types, the inclusion of tensor factors `fiberwiseMul f` makes `⨂[A] j, B j` a
-finite étale torsor over `⨂[A] i, B (f i)` under the kernel of the restriction
-`(∀ j, G j) →* ∀ i, G (f i)`, `g ↦ g ∘ f`: the elements of `∀ j, G j` that are trivial on the
-range of `f`. In particular `fiberwiseMul f` is injective and faithfully flat. -/
+/-- *Transitions between finite tensor products of torsors.* For an injective map
+$`f : \sigma \to \tau` of finite index types, the inclusion of tensor factors
+{name}`PiTensorProduct.fiberwiseMul` of $`f` makes {lean}`⨂[A] j, B j` a finite étale torsor over
+{lean}`⨂[A] i, B (f i)` under the kernel of the restriction {lean}`(∀ j, G j) →* ∀ i, G (f i)`,
+$`g \mapsto g \circ f`: the elements of {lean}`∀ j, G j` that are trivial on the range of {lean}`f`.
+In particular {name}`PiTensorProduct.fiberwiseMul` of $`f` is injective and faithfully flat. -/
 theorem fiberwiseMul {f : σ → τ} (hf : Function.Injective f) :
     letI := (PiTensorProduct.fiberwiseMul (R := A) (A := B) f).toAlgebra
     haveI := smulCommClass_ker (B := ⨂[A] i, B (f i)) (B' := ⨂[A] j, B j)
@@ -139,9 +145,9 @@ theorem fiberwiseMul {f : σ → τ} (hf : Function.Injective f) :
 
 variable (G) in
 include G in
-/-- For an injective map `f : σ → τ` of finite index types, the inclusion of tensor factors
-`fiberwiseMul f : ⨂[A] i, B (f i) → ⨂[A] j, B j` between finite tensor products of torsors is
-injective. -/
+/-- For an injective map $`f : \sigma \to \tau` of finite index types, the inclusion of tensor
+factors {name}`PiTensorProduct.fiberwiseMul` of $`f`, from {lean}`⨂[A] i, B (f i)` to
+{lean}`⨂[A] j, B j` between finite tensor products of torsors is injective. -/
 theorem injective_fiberwiseMul {f : σ → τ} (hf : Function.Injective f) :
     Function.Injective (PiTensorProduct.fiberwiseMul (R := A) (A := B) f) :=
   letI := (PiTensorProduct.fiberwiseMul (R := A) (A := B) f).toAlgebra

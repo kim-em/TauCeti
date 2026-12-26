@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Derivation.TaylorExp
 import Mathlib.RingTheory.Nilpotent.Exp
 import Mathlib.Algebra.Module.LinearMap.Rat
 
+set_option doc.verso true
+
 /-!
 # Polynomial flows of locally nilpotent derivations
 
@@ -23,10 +25,10 @@ construct algebraic one-parameter subgroups.
 
 ## References
 
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Chapter 1.
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Chapter 1.
 
-The polynomial expansion is `Derivation.taylorExpPolynomial`; the parameter law uses
-Mathlib's `IsNilpotent.exp_add_of_commute` on the kernel of a sufficiently high iterate.
+The polynomial expansion is {name}`Derivation.taylorExpPolynomial`; the parameter law uses
+Mathlib's {name}`IsNilpotent.exp_add_of_commute` on the kernel of a sufficiently high iterate.
 -/
 
 public section
@@ -42,7 +44,7 @@ section CommSemiring
 variable [CommSemiring R] [Algebra R A]
 variable (D : Derivation R A A) (hD : ∀ a, ∃ n, D^[n] a = 0)
 
-/-- The polynomial flow at parameter `r` of a locally nilpotent derivation. -/
+/-- The polynomial flow at parameter {lean}`r` of a locally nilpotent derivation. -/
 noncomputable def taylorExpAt (r : R) : A →ₐ[R] A :=
   ((aeval (algebraMap R A r)).restrictScalars R).comp (D.taylorExpPolynomial hD)
 
@@ -69,7 +71,7 @@ theorem taylorExpAt_one : D.taylorExpAt hD 1 = D.taylorExp hD := by
   ext a
   simp [taylorExpAt_apply]
 
-/-- Evaluating the polynomial flow at `r` is the Taylor exponential of `r • D`. -/
+/-- Evaluating the polynomial flow at {lean}`r` is the Taylor exponential of $`r \cdot D`. -/
 theorem taylorExpAt_eq_taylorExp_smul (r : R) :
     D.taylorExpAt hD r = (r • D).taylorExp (D.exists_iterate_smul_eq_zero hD r) := by
   ext a
@@ -78,7 +80,7 @@ theorem taylorExpAt_eq_taylorExp_smul (r : R) :
     taylorExp_apply_eq_sum _ _ (n := n) (by rw [iterate_smul_apply, hn, smul_zero])]
   simp only [iterate_smul_apply]
 
-/-- Flowing for `s` and then for `r` is flowing for `r + s`. -/
+/-- Flowing for {lean}`s` and then for {lean}`r` is flowing for $`r + s`. -/
 theorem taylorExpAt_add (r s : R) :
     D.taylorExpAt hD (r + s) = (D.taylorExpAt hD r).comp (D.taylorExpAt hD s) := by
   -- Rational linearity follows from additivity. Restrict to the rational kernel of an

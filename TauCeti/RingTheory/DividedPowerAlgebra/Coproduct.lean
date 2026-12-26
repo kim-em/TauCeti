@@ -10,17 +10,19 @@ public import TauCeti.RingTheory.DividedPowerAlgebra.SymmetricTensor
 public import TauCeti.RingTheory.PolynomialLaw.TensorProduct
 import Mathlib.LinearAlgebra.TensorProduct.Lift
 
+set_option doc.verso true
+
 /-!
 # The homogeneous divided-power coproduct
 
-The degree-`(a,b)` part of the diagonal coproduct is represented by the polynomial law
-`x ↦ γ_a(x) ⊗ γ_b(x)`. This characterizes the map over every scalar algebra, including
-when the degree-`(a+b)` divided powers of individual vectors fail to span. For a projective
-module, Roby's comparison transports the coproduct to symmetric tensors. Inside the ordinary
-tensor powers the transported map cuts a tensor after the first `a` slots.
+The degree-$`(a,b)` part of the diagonal coproduct is represented by the polynomial law
+$`x \mapsto \gamma_a(x) \otimes \gamma_b(x)`. This characterizes the map over every scalar algebra,
+including when the degree-$`(a+b)` divided powers of individual vectors fail to span. For a
+projective module, Roby's comparison transports the coproduct to symmetric tensors. Inside the
+ordinary tensor powers the transported map cuts a tensor after the first $`a` slots.
 
 The construction uses Roby's representability theorem for homogeneous polynomial laws
-(*Lois polynômes et lois formelles en théorie des modules*, Chapter IV) and Mathlib's
+(_Lois polynômes et lois formelles en théorie des modules_, Chapter IV) and Mathlib's
 divided-power algebra. These components provide the splitting used in the Clebsch–Gordan
 construction of [Kings–Loeffler–Zerbes, §5.1](https://arxiv.org/abs/1501.03289v2).
 -/
@@ -50,8 +52,8 @@ private def coproductLaw (a b : ℕ) :
   ⟨(gamma R M a).tmul (gamma R M b), tmul_gamma_mem_homogeneousSubmodule a b⟩
 
 variable (R M) in
-/-- The bidegree-`(a,b)` coproduct in the divided-power algebra, representing the law
-`x ↦ γ_a(x) ⊗ γ_b(x)`. -/
+/-- The bidegree-$`(a,b)` coproduct in the divided-power algebra, representing the law
+$`x \mapsto \gamma_a(x) \otimes \gamma_b(x)`. -/
 def homogeneousCoproduct (a b : ℕ) :
     Γₙ (a + b) →ₗ[R] Γₙ a ⊗[R] Γₙ b :=
   (homogeneousLawEquiv R M _ (a + b)).symm (coproductLaw a b)
@@ -88,9 +90,9 @@ theorem homogeneousCoproduct_dp (a b : ℕ) (x : M) :
     PolynomialLaw.ground_tmul, ground_gamma_apply]
 
 open MvPolynomial in
-/-- The coproduct of a divided-power monomial is the sum over splittings of its exponent
-vector into vectors of total degrees `a` and `b`. Each factor is the divided-power product
-with the corresponding exponents, taken in its homogeneous component. -/
+/-- The coproduct of a divided-power monomial is the sum over splittings of its exponent vector into
+vectors of total degrees {lean}`a` and {lean}`b`. Each factor is the divided-power product with the
+corresponding exponents, taken in its homogeneous component. -/
 theorem homogeneousCoproduct_prod_dp (a b : ℕ) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (m : ι → M) (k : ι →₀ ℕ) (hk : ∑ j, k j = a + b) :
     homogeneousCoproduct R M a b
@@ -177,7 +179,7 @@ variable {R : Type u} [CommSemiring R] {M N : Type*}
   [AddCommMonoid N] [Module R N] [Module.Projective R N]
 
 variable (R M) in
-/-- The bidegree-`(a,b)` coproduct on invariant tensors of a projective module. -/
+/-- The bidegree-$`(a,b)` coproduct on invariant tensors of a projective module. -/
 def symmetricTensorsCoproduct (a b : ℕ) :
     symmetricTensors R M (a + b) →ₗ[R] symmetricTensors R M a ⊗[R] symmetricTensors R M b :=
   (symmetricTensorEquiv R M (a + b)).arrowCongr

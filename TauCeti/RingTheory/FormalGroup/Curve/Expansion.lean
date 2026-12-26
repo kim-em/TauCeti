@@ -6,47 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.FormalGroup.Curve.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal-group expansions of curves
 
-Let `F` be a commutative formal group law over a commutative ring `R`. Every curve `γ` on `F` has a
-unique expansion `γ(T) = ∑^F_{n ≥ 1} cₙ Tⁿ` as an infinite formal-group sum of monomial curves
-(Ravenel, proof of Lemma A2.1.26): the coefficient `cₙ` (`FormalGroup.Curve.expansionCoeff`) is the
-degree-`n` coefficient of the residual `γ - ∑^F_{0 < j < n} cⱼ Tʲ`, which vanishes below degree `n`.
-Since the `N`-th partial sum agrees with `γ` up to degree `N`, the infinite formal-group sum is
-stated coefficientwise through its finite partial sums
-(`FormalGroup.Curve.coeff_sum_expansionCoeff`), and any family of coefficients with this property
-is the expansion of `γ` (`FormalGroup.Curve.forall_coeff_sum_monomialCurve_eq_iff`). The expansion
-determines the curve and commutes with base change.
+Let $`F` be a commutative formal group law over a commutative ring $`R`. Every curve $`\gamma` on
+$`F` has a unique expansion $`\gamma(T) = \sum^F_{n \ge 1} c_n T^n` as an infinite formal-group sum
+of monomial curves (Ravenel, proof of Lemma A2.1.26): the coefficient $`c_n`
+({forward}`FormalGroup.Curve.expansionCoeff`) is the degree-$`n` coefficient of the residual
+$`\gamma - \sum^F_{0 < j < n} c_j T^j`, which vanishes below degree $`n`. Since the $`N`-th partial
+sum agrees with $`\gamma` up to degree $`N`, the infinite formal-group sum is stated coefficientwise
+through its finite partial sums ({forward}`FormalGroup.Curve.coeff_sum_expansionCoeff`), and any
+family of coefficients with this property is the expansion of $`\gamma`
+({forward}`FormalGroup.Curve.forall_coeff_sum_monomialCurve_eq_iff`). The expansion determines the
+curve and commutes with base change.
 
-The construction is carried out once along an arbitrary sequence of nonzero degrees `d`
-(`FormalGroup.Curve.expansionCoeffAlong`): the `n`-th coefficient is the degree-`d n` coefficient
-of the residual after subtracting the terms of degrees `d j`, `j < n`. The expansion `cₙ` uses the
-degrees `n + 1`, and the `p`-typical expansion coefficients `FormalGroup.Curve.pTypicalCoeff` use
-the degrees `p ^ n`.
+The construction is carried out once along an arbitrary sequence of nonzero degrees $`d`
+({forward}`FormalGroup.Curve.expansionCoeffAlong`): the $`n`-th coefficient is the degree-$`d(n)`
+coefficient of the residual after subtracting the terms of degrees $`d(j)`, $`j < n`. The expansion
+$`c_n` uses the degrees $`n + 1`, and the $`p`-typical expansion coefficients
+{name (scope := "TauCeti.RingTheory.FormalGroup.Typical.Expansion")}`FormalGroup.Curve.pTypicalCoeff`
+use the degrees $`p^n`.
 
-The linear expansion coefficient is the linear coefficient of `γ`, but from degree `2` on the
-expansion coefficients depend on `F` and not only on the power series `γ(T)`. On a `p`-typical law,
-`p`-typicality of a curve is read off its expansion (see
-`TauCeti.RingTheory.FormalGroup.Typical.Expansion`).
+The linear expansion coefficient is the linear coefficient of $`\gamma`, but from degree $`2` on the
+expansion coefficients depend on $`F` and not only on the power series $`\gamma(T)`. On a
+$`p`-typical law, $`p`-typicality of a curve is read off its expansion (see
+{module -checked}`TauCeti.RingTheory.FormalGroup.Typical.Expansion`).
 
 ## Main definitions and results
 
-* `FormalGroup.Curve.expansionCoeffAlong`: the coefficients of the expansion along a sequence of
-  degrees `d`, with the recursion `FormalGroup.Curve.expansionCoeffAlong_eq_coeff_sub_sum`,
-  uniqueness `FormalGroup.Curve.eq_expansionCoeffAlong_of_coeff_eq_coeff_sum` and base change
-  `FormalGroup.Curve.map_expansionCoeffAlong`.
-* `FormalGroup.Curve.expansionCoeff`: the coefficients `cₙ` of `γ = ∑^F cₙ Tⁿ`.
-* `FormalGroup.Curve.coeff_sum_expansionCoeff`: `γ` agrees with `∑^F_{n ≤ N} cₙ Tⁿ` up to
-  degree `N`.
-* `FormalGroup.Curve.forall_coeff_sum_monomialCurve_eq_iff`: uniqueness of the expansion.
-* `FormalGroup.Curve.expansionCoeff_injective`, `FormalGroup.Curve.map_expansionCoeff`.
-* `FormalGroup.Curve.expansionCoeff_monomialCurve`: the expansion of a monomial curve.
+* {forward}`FormalGroup.Curve.expansionCoeffAlong`: the coefficients of the expansion along a
+  sequence of degrees $`d`, with the recursion
+  {forward}`FormalGroup.Curve.expansionCoeffAlong_eq_coeff_sub_sum`, uniqueness
+  {forward}`FormalGroup.Curve.eq_expansionCoeffAlong_of_coeff_eq_coeff_sum` and base change
+  {forward}`FormalGroup.Curve.map_expansionCoeffAlong`.
+* {forward}`FormalGroup.Curve.expansionCoeff`: the coefficients $`c_n` of
+  $`\gamma = \sum^F c_n T^n`.
+* {forward}`FormalGroup.Curve.coeff_sum_expansionCoeff`: $`\gamma` agrees with
+  $`\sum^F_{n \le N} c_n T^n` up to degree $`N`.
+* {forward}`FormalGroup.Curve.forall_coeff_sum_monomialCurve_eq_iff`: uniqueness of the expansion.
+* {forward}`FormalGroup.Curve.expansionCoeff_injective`,
+  {forward}`FormalGroup.Curve.map_expansionCoeff`.
+* {forward}`FormalGroup.Curve.expansionCoeff_monomialCurve`: the expansion of a monomial curve.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Academic Press (1986),
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Academic Press (1986),
   Appendix A2, Lemma A2.1.26 and its proof.
 -/
 
@@ -67,40 +75,45 @@ section Along
 
 variable (γ : F.Curve) (d : ℕ → ℕ) (hd : ∀ n, d n ≠ 0)
 
-/-- The partial sums `∑^F_{j < n} aⱼ T^(d j)` of the expansion of `γ` along the degrees `d`,
-defined together with the coefficients `aⱼ = γ.expansionCoeffAlong d hd j`: the term of degree
-`d n` is the degree-`d n` term of the residual `γ - ∑^F_{j < n} aⱼ T^(d j)`. -/
+/-- The partial sums $`\sum^F_{j < n} a_j T^{d j}` of the expansion of {lean}`γ` along the degrees
+{lean}`d`, defined together with the coefficients $`a_j` =
+{forward_lean}`γ.expansionCoeffAlong d hd j`: the term of degree $`d(n)` is the degree-$`d(n)` term
+of the residual $`\gamma - \sum^F_{j < n} a_j T^{d j}`. -/
 noncomputable def expansionPartialSumAlong : ℕ → F.Curve
   | 0 => 0
   | n + 1 =>
       let s := expansionPartialSumAlong n
       s + F.monomialCurve (d n) (hd n) (coeff (d n) (γ - s).toPowerSeries)
 
-/-- The **expansion coefficients of a curve along a sequence of degrees** `d`: `aₙ` is the
-degree-`d n` coefficient of the residual `γ - ∑^F_{j < n} aⱼ T^(d j)`. For `d n = n + 1` these are
-the expansion coefficients `FormalGroup.Curve.expansionCoeff`; for `d n = p ^ n` they are the
-`p`-typical expansion coefficients `FormalGroup.Curve.pTypicalCoeff`. -/
+/-- The *expansion coefficients of a curve along a sequence of degrees* {lean}`d`: $`a_n` is the
+degree-{lean}`d n` coefficient of the residual $`\gamma - \sum^F_{j < n} a_j T^{d j}`. For
+{lean}`d n = n + 1` these are the expansion coefficients
+{forward}`FormalGroup.Curve.expansionCoeff`; for $`d n = p^n` they are the $`p`-typical expansion
+coefficients
+{name (scope := "TauCeti.RingTheory.FormalGroup.Typical.Expansion")}`FormalGroup.Curve.pTypicalCoeff`.
+-/
 noncomputable def expansionCoeffAlong (n : ℕ) : R :=
   coeff (d n) (γ - γ.expansionPartialSumAlong d hd n).toPowerSeries
 
-/-- The empty partial sum along `d` is the zero curve. -/
+/-- The empty partial sum along {lean}`d` is the zero curve. -/
 @[simp]
 theorem expansionPartialSumAlong_zero : γ.expansionPartialSumAlong d hd 0 = 0 := by
   rw [expansionPartialSumAlong]
 
-/-- The first expansion coefficient along `d` is the degree-`d 0` coefficient of `γ`. -/
+/-- The first expansion coefficient along {lean}`d` is the degree-{lean}`d 0` coefficient of
+{lean}`γ`. -/
 @[simp]
 theorem expansionCoeffAlong_zero :
     γ.expansionCoeffAlong d hd 0 = coeff (d 0) γ.toPowerSeries := by
   simp [expansionCoeffAlong]
 
-/-- The partial sum along `d` with `n + 1` terms adds the term `aₙ T^(d n)`. -/
+/-- The partial sum along {lean}`d` with $`n + 1` terms adds the term $`a_n T^{d n}`. -/
 theorem expansionPartialSumAlong_succ (n : ℕ) :
     γ.expansionPartialSumAlong d hd (n + 1) = γ.expansionPartialSumAlong d hd n +
       F.monomialCurve (d n) (hd n) (γ.expansionCoeffAlong d hd n) := by
   rw [expansionPartialSumAlong, expansionCoeffAlong]
 
-/-- The partial sums along `d` commute with base change. -/
+/-- The partial sums along {lean}`d` commute with base change. -/
 theorem map_expansionPartialSumAlong (φ : R →+* S) (n : ℕ) :
     Curve.map φ (γ.expansionPartialSumAlong d hd n) =
       (Curve.map φ γ).expansionPartialSumAlong d hd n := by
@@ -110,7 +123,7 @@ theorem map_expansionPartialSumAlong (φ : R →+* S) (n : ℕ) :
     simp only [expansionPartialSumAlong_succ, map_add, ih, map_monomialCurve, expansionCoeffAlong,
       ← PowerSeries.coeff_map, ← Curve.toPowerSeries_map, map_sub]
 
-/-- The expansion coefficients along `d` commute with base change. -/
+/-- The expansion coefficients along {lean}`d` commute with base change. -/
 @[simp]
 theorem map_expansionCoeffAlong (φ : R →+* S) (n : ℕ) :
     φ (γ.expansionCoeffAlong d hd n) = (Curve.map φ γ).expansionCoeffAlong d hd n := by
@@ -119,8 +132,8 @@ theorem map_expansionCoeffAlong (φ : R →+* S) (n : ℕ) :
 
 variable {γ d hd}
 
-/-- One peeling step: if the residual `γ - ∑^F_{j < n} aⱼ T^(d j)` vanishes below degree `d n`,
-then the next residual vanishes up to degree `d n`. -/
+/-- One peeling step: if the residual $`\gamma - \sum^F_{j < n} a_j T^{d j}` vanishes below degree
+{lean}`d n`, then the next residual vanishes up to degree {lean}`d n`. -/
 theorem coeff_sub_expansionPartialSumAlong_succ_eq_zero [F.IsComm] {n : ℕ}
     (h : ∀ k < d n, coeff k (γ - γ.expansionPartialSumAlong d hd n).toPowerSeries = 0) {k : ℕ}
     (hk : k ≤ d n) : coeff k (γ - γ.expansionPartialSumAlong d hd (n + 1)).toPowerSeries = 0 :=
@@ -129,7 +142,8 @@ theorem coeff_sub_expansionPartialSumAlong_succ_eq_zero [F.IsComm] {n : ℕ}
 variable [F.IsComm]
 
 variable (γ d hd) in
-/-- The partial sum along `d` with `n` terms is the formal-group sum `∑^F_{j < n} aⱼ T^(d j)`. -/
+/-- The partial sum along {lean}`d` with {lean}`n` terms is the formal-group sum
+$`\sum^F_{j < n} a_j T^{d j}`. -/
 theorem expansionPartialSumAlong_eq_sum (n : ℕ) :
     γ.expansionPartialSumAlong d hd n =
       ∑ j ∈ range n, F.monomialCurve (d j) (hd j) (γ.expansionCoeffAlong d hd j) := by
@@ -138,16 +152,16 @@ theorem expansionPartialSumAlong_eq_sum (n : ℕ) :
   | succ n ih => rw [expansionPartialSumAlong_succ, sum_range_succ, ih]
 
 variable (γ d hd) in
-/-- The defining recursion of the expansion coefficients along `d`: `aₙ` is the degree-`d n`
-coefficient of `γ - ∑^F_{j < n} aⱼ T^(d j)`. -/
+/-- The defining recursion of the expansion coefficients along {lean}`d`: $`a_n` is the
+degree-{lean}`d n` coefficient of $`\gamma - \sum^F_{j < n} a_j T^{d j}`. -/
 theorem expansionCoeffAlong_eq_coeff_sub_sum (n : ℕ) :
     γ.expansionCoeffAlong d hd n = coeff (d n)
       (γ - ∑ j ∈ range n, F.monomialCurve (d j) (hd j)
         (γ.expansionCoeffAlong d hd j)).toPowerSeries := by
   rw [expansionCoeffAlong, expansionPartialSumAlong_eq_sum]
 
-/-- If the residual `γ - ∑^F_{j < n} aⱼ T^(d j)` vanishes below degree `d n`, then `γ` agrees with
-`∑^F_{j < n} aⱼ T^(d j)` below degree `d n`. -/
+/-- If the residual $`\gamma - \sum^F_{j < n} a_j T^{d j}` vanishes below degree {lean}`d n`, then
+{lean}`γ` agrees with $`\sum^F_{j < n} a_j T^{d j}` below degree {lean}`d n`. -/
 theorem coeff_eq_coeff_sum_expansionCoeffAlong {n : ℕ}
     (h : ∀ k < d n, coeff k (γ - γ.expansionPartialSumAlong d hd n).toPowerSeries = 0) {k : ℕ}
     (hk : k < d n) :
@@ -159,9 +173,9 @@ theorem coeff_eq_coeff_sum_expansionCoeffAlong {n : ℕ}
     (γ - γ.expansionPartialSumAlong d hd n) hk h
   rwa [add_sub_cancel] at h'
 
-/-- **Uniqueness of expansions along `d`.** For a strictly increasing sequence of degrees `d`, if
-`γ` agrees with `∑^F_{j < n} tⱼ T^(d j)` below degree `d n` for every `n`, then `t` is the family
-of expansion coefficients of `γ` along `d`. -/
+/-- *Uniqueness of expansions along {lean}`d`.* For a strictly increasing sequence of degrees
+{lean}`d`, if {lean}`γ` agrees with $`\sum^F_{j < n} t_j T^{d j}` below degree $`d(n)` for every
+$`n`, then {lean}`t` is the family of expansion coefficients of {lean}`γ` along {lean}`d`. -/
 theorem eq_expansionCoeffAlong_of_coeff_eq_coeff_sum (hmono : StrictMono d) {t : ℕ → R}
     (h : ∀ n k, k < d n → coeff k γ.toPowerSeries = coeff k
       (∑ j ∈ range n, F.monomialCurve (d j) (hd j) (t j)).toPowerSeries) :
@@ -183,11 +197,12 @@ end Along
 
 /-! ### The expansion in all positive degrees -/
 
-/-- The **expansion coefficients** of a curve `γ` on a formal group law `F`: the coefficient `cₙ`
-is the degree-`n` coefficient of the residual `γ - ∑^F_{0 < j < n} cⱼ Tʲ`, and by convention
-`c₀ = 0`. These are the expansion coefficients along the degrees `n + 1`, shifted by one. When `F`
-is commutative they are the unique `cₙ ∈ R`, `n ≥ 1`, with `γ(T) = ∑^F_{n ≥ 1} cₙ Tⁿ`
-(`FormalGroup.Curve.forall_coeff_sum_monomialCurve_eq_iff`). -/
+/-- The *expansion coefficients* of a curve {lean}`γ` on a formal group law {lean}`F`: the
+coefficient $`c_n` is the degree-$`n` coefficient of the residual
+$`\gamma - \sum^F_{0 < j < n} c_j T^j`, and by convention $`c_0 = 0`. These are the expansion
+coefficients along the degrees $`n + 1`, shifted by one. When {lean}`F` is commutative they are the
+unique $`c_n \in R`, $`n \ge 1`, with $`\gamma(T) = \sum^F_{n \ge 1} c_n T^n`
+({forward}`FormalGroup.Curve.forall_coeff_sum_monomialCurve_eq_iff`). -/
 noncomputable def expansionCoeff (γ : F.Curve) : ℕ → R
   | 0 => 0
   | n + 1 => γ.expansionCoeffAlong (· + 1) (fun j ↦ j.succ_ne_zero) n
@@ -197,8 +212,8 @@ noncomputable def expansionCoeff (γ : F.Curve) : ℕ → R
 theorem expansionCoeff_zero (γ : F.Curve) : γ.expansionCoeff 0 = 0 := by
   rw [expansionCoeff]
 
-/-- The expansion coefficient in positive degree `n + 1` is the `n`-th expansion coefficient along
-the degrees `j + 1`. -/
+/-- The expansion coefficient in positive degree $`n + 1` is the {lean}`n`-th expansion coefficient
+along the degrees $`j + 1`. -/
 theorem expansionCoeff_add_one (γ : F.Curve) (n : ℕ) :
     γ.expansionCoeff (n + 1) = γ.expansionCoeffAlong (· + 1) (fun j ↦ j.succ_ne_zero) n := by
   rw [expansionCoeff]
@@ -208,7 +223,7 @@ theorem expansionCoeff_add_one (γ : F.Curve) (n : ℕ) :
 theorem expansionCoeff_one (γ : F.Curve) : γ.expansionCoeff 1 = coeff 1 γ.toPowerSeries := by
   simp [expansionCoeff_add_one]
 
-/-- The residual `γ - ∑^F_{0 < j ≤ n} cⱼ Tʲ` vanishes up to degree `n`. -/
+/-- The residual $`\gamma - \sum^F_{0 < j \le n} c_j T^j` vanishes up to degree {lean}`n`. -/
 private theorem coeff_sub_expansionPartialSumAlong_add_one [F.IsComm] (γ : F.Curve) (n : ℕ) :
     ∀ k < n + 1, coeff k (γ - γ.expansionPartialSumAlong (· + 1)
       (fun j ↦ j.succ_ne_zero) n).toPowerSeries = 0 := by
@@ -223,7 +238,7 @@ private theorem coeff_sub_expansionPartialSumAlong_add_one [F.IsComm] (γ : F.Cu
 
 variable [F.IsComm]
 
-/-- The expansion coefficient in degree `n + 1` is the degree-`n + 1` coefficient of the residual
+/-- The expansion coefficient in degree $`n + 1` is the degree-$`n + 1` coefficient of the residual
 after subtracting the formal-group sum of the expansion terms of lower degree. -/
 theorem expansionCoeff_add_one_eq_coeff_sub_sum (γ : F.Curve) (n : ℕ) :
     γ.expansionCoeff (n + 1) = coeff (n + 1)
@@ -232,8 +247,8 @@ theorem expansionCoeff_add_one_eq_coeff_sub_sum (γ : F.Curve) (n : ℕ) :
   simp only [expansionCoeff_add_one]
   exact γ.expansionCoeffAlong_eq_coeff_sub_sum _ _ n
 
-/-- **Existence of the expansion.** The formal-group sum `∑^F_{0 < n ≤ N} cₙ Tⁿ` of the expansion
-terms of `γ` agrees with `γ` up to degree `N`. -/
+/-- *Existence of the expansion.* The formal-group sum $`\sum^F_{0 < n \le N} c_n T^n` of the
+expansion terms of {lean}`γ` agrees with {lean}`γ` up to degree {lean}`N`. -/
 theorem coeff_sum_expansionCoeff (γ : F.Curve) {N k : ℕ} (hk : k ≤ N) :
     coeff k (∑ j ∈ range N,
       F.monomialCurve (j + 1) j.succ_ne_zero (γ.expansionCoeff (j + 1))).toPowerSeries =
@@ -243,10 +258,10 @@ theorem coeff_sum_expansionCoeff (γ : F.Curve) {N k : ℕ} (hk : k ≤ N) :
     (coeff_sub_expansionPartialSumAlong_add_one γ N)
     (Nat.lt_succ_of_le hk)).symm
 
-/-- **Uniqueness of the expansion.** A family `c` describes `γ` as the formal-group sum
-`∑^F_{n ≥ 1} cₙ Tⁿ`, in the sense that each partial sum `∑^F_{0 < n ≤ N} cₙ Tⁿ` agrees with `γ` up
-to degree `N`, if and only if `c` agrees with the expansion coefficients of `γ` in positive
-degrees. -/
+/-- *Uniqueness of the expansion.* A family {lean}`c` describes {lean}`γ` as the formal-group sum
+$`\sum^F_{n \ge 1} c_n T^n`, in the sense that each partial sum $`\sum^F_{0 < n \le N} c_n T^n`
+agrees with {lean}`γ` up to degree $`N`, if and only if {lean}`c` agrees with the expansion
+coefficients of {lean}`γ` in positive degrees. -/
 theorem forall_coeff_sum_monomialCurve_eq_iff (γ : F.Curve) (c : ℕ → R) :
     (∀ N, ∀ k ≤ N, coeff k (∑ j ∈ range N,
       F.monomialCurve (j + 1) j.succ_ne_zero (c (j + 1))).toPowerSeries =
@@ -272,7 +287,7 @@ theorem expansionCoeff_injective :
 theorem expansionCoeff_inj {γ δ : F.Curve} : γ.expansionCoeff = δ.expansionCoeff ↔ γ = δ :=
   expansionCoeff_injective.eq_iff
 
-/-- The expansion of a monomial curve `c Tᵐ` is the single term `c Tᵐ`. -/
+/-- The expansion of a monomial curve $`c T^m` is the single term $`c T^m`. -/
 @[simp]
 theorem expansionCoeff_monomialCurve {m : ℕ} (hm : m ≠ 0) (c : R) (n : ℕ) :
     (F.monomialCurve m hm c).expansionCoeff n = if n = m then c else 0 := by
@@ -293,7 +308,7 @@ theorem expansionCoeff_zero_curve : (0 : F.Curve).expansionCoeff = 0 := by
   funext n
   simpa using expansionCoeff_monomialCurve (F := F) one_ne_zero 0 n
 
-/-- The expansion of the tautological curve `T` is the single term `T`. -/
+/-- The expansion of the tautological curve $`T` is the single term $`T`. -/
 @[simp]
 theorem expansionCoeff_tautologicalCurve (n : ℕ) :
     F.tautologicalCurve.expansionCoeff n = if n = 1 then 1 else 0 := by

@@ -11,42 +11,58 @@ import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.RingTheory.TensorProduct.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-variable basis of the rational divided power pre-envelope
 
-Let `B` be a `ℤ`-torsion-free commutative ring and `T` a `B`-algebra with a `B`-basis of the form
-`u_a * v ^ n` (`a ∈ I`, `n ∈ ℕ`). For `t ∈ B` and `z = algebraMap B T t - v`, this file constructs
-a `B`-basis of `TauCeti.rationalPDPreEnvelope T {z}` consisting of the elements
-`algebraMap T _ (u a) * dpowGen (Set.mem_singleton z) n`.
+Let $`B` be a $`\mathbb{Z}`-torsion-free commutative ring and $`T` a $`B`-algebra with a $`B`-basis
+of the form $`u_a \cdot v^n` ($`a \in I`, $`n \in \mathbb{N}`). For $`t \in B` and
+$`z = \operatorname{algebraMap}(B, T, t) - v`, this file constructs a $`B`-basis of
+{name}`TauCeti.rationalPDPreEnvelope` of $`T` at $`\{z\}` consisting of the elements
+$`\operatorname{algebraMap}(T, -, u_a) \cdot`
+{forward_lean (ns := TauCeti.rationalPDPreEnvelope)}`dpowGen (Set.mem_singleton z) n`.
 
-More generally, `span_mul_dpowGen_eq_top` shows that spanning of `T` by `u_a * z ^ n` implies
-spanning of `rationalPDPreEnvelope T {z}` by `u_a * dpowGen (Set.mem_singleton z) n` (with no
-torsion-freeness assumption on `B`), `basisOfMulPow` builds the `B`-basis when `T` already has a
-`B`-basis `u_a * z ^ n`, and `basisOfShift` deduces the shifted case `z = algebraMap B T t - v`
-via the `B`-linear involution `v ↦ t - v` on `T`.
+More generally,
+{forward (full := TauCeti.rationalPDPreEnvelope.span_mul_dpowGen_eq_top)}`span_mul_dpowGen_eq_top`
+shows that spanning of $`T` by $`u_a \cdot z^n` implies spanning of
+{name}`TauCeti.rationalPDPreEnvelope` of $`T` at $`\{z\}` by
+$`u_a \cdot` {forward_lean (ns := TauCeti.rationalPDPreEnvelope)}`dpowGen (Set.mem_singleton z) n`
+(with no torsion-freeness assumption on $`B`),
+{forward (full := TauCeti.rationalPDPreEnvelope.basisOfMulPow)}`basisOfMulPow` builds the $`B`-basis
+when $`T` already has a $`B`-basis $`u_a \cdot z^n`, and
+{forward (full := TauCeti.rationalPDPreEnvelope.basisOfShift)}`basisOfShift` deduces the shifted
+case $`z = \operatorname{algebraMap}(B, T, t) - v` via the $`B`-linear involution $`v \mapsto t - v`
+on $`T`.
 
 ## Main definitions
 
-* `TauCeti.rationalPDPreEnvelope.basisOfMulPow`: the `B`-basis `u_a * z ^ n / n!` of
-  `rationalPDPreEnvelope T {z}` from a `B`-basis `u_a * z ^ n` of `T`.
-* `TauCeti.rationalPDPreEnvelope.basisOfShift`: the `B`-basis `u_a * z ^ n / n!` of
-  `rationalPDPreEnvelope T {z}` from a `B`-basis `u_a * v ^ n` of `T` and `z = t - v`.
+* {forward}`TauCeti.rationalPDPreEnvelope.basisOfMulPow`: the $`B`-basis $`u_a \cdot z^n / n!` of
+  {name}`TauCeti.rationalPDPreEnvelope` of $`T` at $`\{z\}` from a $`B`-basis $`u_a \cdot z^n` of
+  $`T`.
+* {forward}`TauCeti.rationalPDPreEnvelope.basisOfShift`: the $`B`-basis $`u_a \cdot z^n / n!` of
+  {name}`TauCeti.rationalPDPreEnvelope` of $`T` at $`\{z\}` from a $`B`-basis $`u_a \cdot v^n` of
+  $`T` and $`z = t - v`.
 
 ## Main results
 
-* `TauCeti.rationalPDPreEnvelope.span_mul_dpowGen_eq_top`: `B`-spanning of
-  `u_a * dpowGen (Set.mem_singleton z) n` from a spanning family `u_a * z ^ n` of `T`.
-* `TauCeti.rationalPDPreEnvelope.linearIndependent_mul_dpowGen`: `B`-linear independence of
-  `u_a * dpowGen (Set.mem_singleton z) n` when `B` is `ℤ`-torsion-free.
-* `TauCeti.rationalPDPreEnvelope.basisOfMulPow_apply`,
-  `TauCeti.rationalPDPreEnvelope.basisOfShift_apply`: evaluation of the constructed bases.
+* {forward}`TauCeti.rationalPDPreEnvelope.span_mul_dpowGen_eq_top`: $`B`-spanning of $`u_a \cdot`
+  {forward_lean (ns := TauCeti.rationalPDPreEnvelope)}`dpowGen (Set.mem_singleton z) n` from a
+  spanning family $`u_a \cdot z^n` of $`T`.
+* {forward}`TauCeti.rationalPDPreEnvelope.linearIndependent_mul_dpowGen`: $`B`-linear independence
+  of $`u_a \cdot`
+  {forward_lean (ns := TauCeti.rationalPDPreEnvelope)}`dpowGen (Set.mem_singleton z) n` when $`B` is
+  $`\mathbb{Z}`-torsion-free.
+* {forward}`TauCeti.rationalPDPreEnvelope.basisOfMulPow_apply`,
+  {forward}`TauCeti.rationalPDPreEnvelope.basisOfShift_apply`: evaluation of the constructed bases.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean`
-(`New.Variety.exists_preEnvelope_basis`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC), file src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean
+(the source's lemma on the existence of a pre-envelope basis).
 -/
 
 public section
@@ -94,9 +110,10 @@ private lemma algebraMap_mem_span_mulDpowGen (u : I → T) (z : T)
     exact nsmul_mem (Submodule.subset_span (Set.mem_range_self (a, n))) _
   exact hle (Submodule.mem_map_of_mem (hspan.symm ▸ Submodule.mem_top))
 
-/-- If `u_a * z ^ n` spans `T` over `B`, then
-`algebraMap T _ (u a) * dpowGen (Set.mem_singleton z) n` spans `rationalPDPreEnvelope T {z}` over
-`B`. -/
+/-- If $`u_a \cdot z^n` spans {lean}`T` over {lean}`B`, then the family
+{lean}`fun (a : I) (n : ℕ) => algebraMap T _ (u a) * dpowGen (Set.mem_singleton z) n`
+spans {lean}`rationalPDPreEnvelope T {z}`
+over {lean}`B`. -/
 theorem span_mul_dpowGen_eq_top (u : I → T) (z : T)
     (hspan : Submodule.span B (Set.range fun j : I × ℕ => u j.fst * z ^ j.snd) = ⊤) :
     Submodule.span B (Set.range fun j : I × ℕ =>
@@ -135,9 +152,11 @@ theorem span_mul_dpowGen_eq_top (u : I → T) (z : T)
       exact ihb _ (iha s hs)
   simpa only [one_mul] using hmem 1 h1
 
-/-- If `B` is `ℤ`-torsion-free and `T` has a `B`-basis `b (a, n) = u a * z ^ n`, then the
-elements `algebraMap T _ (u a) * dpowGen (Set.mem_singleton z) n` are `B`-linearly independent in
-`rationalPDPreEnvelope T {z}`. -/
+/-- If {lean}`B` is $`\mathbb{Z}`-torsion-free and {lean}`T` has a {lean}`B`-basis
+$`b(a, n) = u(a) \cdot z^n`, then the family
+{lean}`fun (a : I) (n : ℕ) => algebraMap T _ (u a) * dpowGen (Set.mem_singleton z) n`
+is {lean}`B`-linearly independent in
+{lean}`rationalPDPreEnvelope T {z}`. -/
 theorem linearIndependent_mul_dpowGen [Module.IsTorsionFree ℤ B]
     (b : Module.Basis (I × ℕ) B T) (u : I → T) (z : T)
     (hb : ∀ (a : I) (n : ℕ), b (a, n) = u a * z ^ n) :
@@ -161,8 +180,10 @@ private lemma span_mul_pow_eq_top (b : Module.Basis (I × ℕ) B T) (u : I → T
   rw [hfun]
   exact b.span_eq
 
-/-- The `B`-basis `u_a * dpowGen (Set.mem_singleton z) n` of `rationalPDPreEnvelope T {z}`
-constructed from a `B`-basis `b (a, n) = u a * z ^ n` of `T`. -/
+/-- The {lean}`B`-basis $`u_a \cdot`
+{forward_lean (ns := TauCeti.rationalPDPreEnvelope)}`dpowGen (Set.mem_singleton z) n` of
+{lean}`rationalPDPreEnvelope T {z}` constructed from a {lean}`B`-basis $`b(a, n) = u(a) \cdot z^n`
+of {lean}`T`. -/
 noncomputable def basisOfMulPow [Module.IsTorsionFree ℤ B]
     (b : Module.Basis (I × ℕ) B T) (u : I → T) (z : T)
     (hb : ∀ (a : I) (n : ℕ), b (a, n) = u a * z ^ n) :
@@ -170,7 +191,7 @@ noncomputable def basisOfMulPow [Module.IsTorsionFree ℤ B]
   Module.Basis.mk (linearIndependent_mul_dpowGen b u z hb)
     (span_mul_dpowGen_eq_top u z (span_mul_pow_eq_top b u z hb)).ge
 
-/-- Evaluation of `basisOfMulPow` at `(a, n)`. -/
+/-- Evaluation of {name}`basisOfMulPow` at $`(a, n)`. -/
 @[simp]
 theorem basisOfMulPow_apply [Module.IsTorsionFree ℤ B]
     (b : Module.Basis (I × ℕ) B T) (u : I → T) (z : T)
@@ -212,8 +233,10 @@ private lemma basis_map_shiftConstr_apply (b : Module.Basis (I × ℕ) B T) (u :
   rw [Module.Basis.map_apply, LinearEquiv.coe_ofInvolutive]
   exact b.constr_basis B (fun j => u j.fst * z ^ j.snd) (a, n)
 
-/-- The `B`-basis `u_a * dpowGen (Set.mem_singleton z) n` of `rationalPDPreEnvelope T {z}`
-constructed from a `B`-basis `b (a, n) = u a * v ^ n` of `T` and `z = algebraMap B T t - v`. -/
+/-- The {lean}`B`-basis $`u_a \cdot`
+{forward_lean (ns := TauCeti.rationalPDPreEnvelope)}`dpowGen (Set.mem_singleton z) n` of
+{lean}`rationalPDPreEnvelope T {z}` constructed from a {lean}`B`-basis $`b(a, n) = u(a) \cdot v^n`
+of {lean}`T` and {lean}`z = algebraMap B T t - v`. -/
 noncomputable def basisOfShift [Module.IsTorsionFree ℤ B]
     (b : Module.Basis (I × ℕ) B T) (u : I → T) {v : T} {t : B} (z : T)
     (hb : ∀ (a : I) (n : ℕ), b (a, n) = u a * v ^ n) (hz : algebraMap B T t - v = z) :
@@ -222,7 +245,7 @@ noncomputable def basisOfShift [Module.IsTorsionFree ℤ B]
     (b.map (LinearEquiv.ofInvolutive (shiftConstr b u z) (involutive_shiftConstr b u z hb hz)))
     u z (basis_map_shiftConstr_apply b u z hb hz)
 
-/-- Evaluation of `basisOfShift` at `(a, n)`. -/
+/-- Evaluation of {name}`basisOfShift` at $`(a, n)`. -/
 @[simp]
 theorem basisOfShift_apply [Module.IsTorsionFree ℤ B]
     (b : Module.Basis (I × ℕ) B T) (u : I → T) {v : T} {t : B} (z : T)

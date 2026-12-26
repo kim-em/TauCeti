@@ -7,36 +7,45 @@ module
 
 public import TauCeti.RingTheory.FormalGroup.Curve.Arithmetic
 import TauCeti.RingTheory.PowerSeries.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier's homothety operator on curves
 
-For a formal group law `F` over a commutative ring `R` and `r : R`, **Cartier's homothety
-operator** `[r]` (`FormalGroup.homothetyCurve F r`) sends `γ(T)` to `γ(r T)`
-(`PowerSeries.rescale r`). It is an additive endomorphism of `F.Curve` satisfying `[1] = id`,
-`[0] = 0`, `[r] ∘ [s] = [r * s]`, commutes with base change and formal-group homomorphisms, and
-satisfies `[r] ∘ V_n = V_n ∘ [r^n]` and `f_n ∘ [r] = [r^n] ∘ f_n`.
+For a formal group law $`F` over a commutative ring $`R` and $`r : R`, *Cartier's homothety
+operator* $`[r]` ({forward}`FormalGroup.homothetyCurve` applied to $`F` and $`r`) sends $`\gamma(T)`
+to $`\gamma(r T)` ({name}`PowerSeries.rescale` applied to $`r`). It is an additive endomorphism
+of {name}`FormalGroup.Curve` of $`F` satisfying
+$`[1] = \operatorname{id}`, $`[0] = 0`, $`[r] \circ [s] = [r \cdot s]`, commutes with base change
+and formal-group homomorphisms, and satisfies $`[r] \circ V_n = V_n \circ [r^n]` and
+$`f_n \circ [r] = [r^n] \circ f_n`.
 
 ## Main definitions and results
 
-* `FormalGroup.homothetyCurve`: Cartier's homothety operator `[r] : γ(T) ↦ γ(r T)` on `F.Curve`.
-* `FormalGroup.homothetyCurve_homothetyCurve`, `FormalGroup.map_homothetyCurve`,
-  `TauCeti.FormalGroupHom.mapCurve_homothetyCurve`: multiplicativity and naturality of `[r]`.
-* `FormalGroup.monomialCurve_eq_verschiebungCurve_homothetyCurve`,
-  `FormalGroup.homothetyCurve_monomialCurve`: a monomial curve is a Verschiebung of a homothety of
-  the tautological curve, and homotheties act on monomial curves through their coefficients.
-* `FormalGroup.homothetyCurve_verschiebungCurve`, `FormalGroup.frobeniusCurve_homothetyCurve`:
-  Cartier's commutation relations `[r] ∘ V_n = V_n ∘ [r^n]` and `f_n ∘ [r] = [r^n] ∘ f_n`.
-* `FormalGroup.coeff_verschiebungCurve_homothetyCurve_eq_coeff_sum` and
-  `FormalGroup.coeff_sum_verschiebungCurve_homothetyCurve_eq_coeff_sum`: substituting monomials
-  `c X ^ d` into curves known through finite formal-group expansions `∑^F s_i X ^ (e_i)`.
+* {forward}`FormalGroup.homothetyCurve`: Cartier's homothety operator
+  $`[r] : \gamma(T) \mapsto \gamma(r T)` on {name}`FormalGroup.Curve` of $`F`.
+* {forward}`FormalGroup.homothetyCurve_homothetyCurve`, {forward}`FormalGroup.map_homothetyCurve`,
+  {forward}`TauCeti.FormalGroupHom.mapCurve_homothetyCurve`: multiplicativity and naturality of
+  $`[r]`.
+* {forward}`FormalGroup.monomialCurve_eq_verschiebungCurve_homothetyCurve`,
+  {forward}`FormalGroup.homothetyCurve_monomialCurve`: a monomial curve is a Verschiebung of a
+  homothety of the tautological curve, and homotheties act on monomial curves through their
+  coefficients.
+* {forward}`FormalGroup.homothetyCurve_verschiebungCurve`,
+  {forward}`FormalGroup.frobeniusCurve_homothetyCurve`: Cartier's commutation relations
+  $`[r] \circ V_n = V_n \circ [r^n]` and $`f_n \circ [r] = [r^n] \circ f_n`.
+* {forward}`FormalGroup.coeff_verschiebungCurve_homothetyCurve_eq_coeff_sum` and
+  {forward}`FormalGroup.coeff_sum_verschiebungCurve_homothetyCurve_eq_coeff_sum`: substituting
+  monomials $`c X^d` into curves known through finite formal-group expansions $`\sum^F s_i X^{e_i}`.
 
 ## References
 
-* P. Cartier, *Modules associés à un groupe formel commutatif. Courbes typiques*, C. R. Acad. Sci.
+* P. Cartier, _Modules associés à un groupe formel commutatif. Courbes typiques_, C. R. Acad. Sci.
   Paris Sér. A-B 265 (1967), A129–A132.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter III, §16.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres* (1986), Appendix A2.1.19.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter III, §16.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_ (1986), Appendix A2.1.19.
 -/
 
 public section
@@ -47,7 +56,8 @@ open TauCeti (FormalGroupHom FormalGroupIso)
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- **Cartier's homothety operator** `[r]` on curves of `F`, sending `γ(T)` to `γ(r T)`. -/
+/-- *Cartier's homothety operator* $`[r]` on curves of {lean}`F`, sending $`\gamma(T)` to
+$`\gamma(r T)`. -/
 noncomputable def homothetyCurve (F : FormalGroup R) (r : R) : F.Curve →+ F.Curve where
   toFun γ := ⟨PowerSeries.rescale r γ.toPowerSeries, by
     rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_rescale]; simp⟩
@@ -59,8 +69,8 @@ noncomputable def homothetyCurve (F : FormalGroup R) (r : R) : F.Curve →+ F.Cu
       MvPowerSeries.subst_comp_subst_apply ha (PowerSeries.HasSubst.smul_X' r).const]
     congr 1; exact funext <| Fin.forall_fin_two.mpr ⟨by simp, by simp⟩
 
-/-- The underlying power series of `F.homothetyCurve r γ` is
-`PowerSeries.rescale r γ.toPowerSeries`. -/
+/-- The underlying power series of {lean}`F.homothetyCurve r γ` is
+{lean}`PowerSeries.rescale r γ.toPowerSeries`. -/
 @[simp]
 theorem toPowerSeries_homothetyCurve (F : FormalGroup R) (r : R) (γ : F.Curve) :
     (F.homothetyCurve r γ).toPowerSeries = PowerSeries.rescale r γ.toPowerSeries := (rfl)
@@ -73,24 +83,24 @@ theorem monomialCurve_eq_verschiebungCurve_homothetyCurve (F : FormalGroup R)
   apply Curve.ext
   simp [PowerSeries.rescale_X, PowerSeries.expand_C, PowerSeries.smul_eq_C_mul]
 
-/-- Homothety by `r` sends a monomial curve `c Tⁿ` to `(c rⁿ) Tⁿ`. -/
+/-- Homothety by {lean}`r` sends a monomial curve $`c T^n` to $`(c r^n) T^n`. -/
 @[simp]
 theorem homothetyCurve_monomialCurve (F : FormalGroup R) (r : R) (n : ℕ) (hn : n ≠ 0) (c : R) :
     F.homothetyCurve r (F.monomialCurve n hn c) = F.monomialCurve n hn (c * r ^ n) :=
   Curve.ext <| PowerSeries.ext fun k ↦ by
     by_cases hk : k = n <;> simp [PowerSeries.coeff_rescale, PowerSeries.coeff_X_pow, hk, mul_comm]
 
-/-- Homothety by `1` is the identity on curves. -/
+/-- Homothety by $`1` is the identity on curves. -/
 @[simp]
 theorem homothetyCurve_one (F : FormalGroup R) (γ : F.Curve) : F.homothetyCurve 1 γ = γ :=
   Curve.ext (by simp)
 
-/-- Homothety by `0` sends every curve to `0`. -/
+/-- Homothety by $`0` sends every curve to $`0`. -/
 @[simp]
 theorem homothetyCurve_zero (F : FormalGroup R) (γ : F.Curve) : F.homothetyCurve 0 γ = 0 :=
   Curve.ext (by simp [Curve.toPowerSeries_zero])
 
-/-- Composing curve homotheties multiplies the scalars: `[r] ([s] γ) = [r * s] γ`. -/
+/-- Composing curve homotheties multiplies the scalars: $`[r]([s]\gamma) = [r \cdot s]\gamma`. -/
 @[simp]
 theorem homothetyCurve_homothetyCurve (F : FormalGroup R) (r s : R) (γ : F.Curve) :
     F.homothetyCurve r (F.homothetyCurve s γ) = F.homothetyCurve (r * s) γ :=
@@ -112,7 +122,7 @@ theorem _root_.TauCeti.FormalGroupHom.mapCurve_homothetyCurve {F G : FormalGroup
       PowerSeries.rescale_eq_subst, PowerSeries.rescale_eq_subst,
       PowerSeries.subst_comp_subst_apply γ.hasSubst (PowerSeries.HasSubst.smul_X' r)]
 
-/-- Cartier's commutation relation `[r] ∘ V_n = V_n ∘ [r^n]`. -/
+/-- Cartier's commutation relation $`[r] \circ V_n = V_n \circ [r^n]`. -/
 theorem homothetyCurve_verschiebungCurve (F : FormalGroup R) (r : R) {n : ℕ} (hn : n ≠ 0)
     (γ : F.Curve) :
     F.homothetyCurve r (F.verschiebungCurve n hn γ) =
@@ -121,7 +131,7 @@ theorem homothetyCurve_verschiebungCurve (F : FormalGroup R) (r : R) {n : ℕ} (
     simp only [toPowerSeries_homothetyCurve, toPowerSeries_verschiebungCurve,
       PowerSeries.rescale_expand]
 
-/-- Cartier's commutation relation `f_n ∘ [r] = [r^n] ∘ f_n`. -/
+/-- Cartier's commutation relation $`f_n \circ [r] = [r^n] \circ f_n`. -/
 theorem frobeniusCurve_homothetyCurve (F : FormalGroup R) [F.IsComm] (r : R) {n : ℕ} (hn : n ≠ 0)
     (γ : F.Curve) :
     F.frobeniusCurve n hn (F.homothetyCurve r γ) =
@@ -168,9 +178,9 @@ section Substitution
 
 variable {F : FormalGroup R} [F.IsComm]
 
-/-- Substituting `c X ^ d` into a curve which agrees below degree `N` with
-`∑^F_{i ∈ I} s_i X ^ (e_i)` gives a curve which agrees below degree `N * d` with
-`∑^F_{i ∈ I} s_i c ^ (e_i) X ^ (e_i * d)`. -/
+/-- Substituting $`c X^d` into a curve which agrees below degree {lean}`N` with
+$`\sum^F_{i \in I} s_i X^{e_i}` gives a curve which agrees below degree $`N \cdot d` with
+$`\sum^F_{i \in I} s_i c^{e_i} X^{e_i \cdot d}`. -/
 theorem coeff_verschiebungCurve_homothetyCurve_eq_coeff_sum {ι : Type*} (I : Finset ι)
     (e : ι → ℕ) (he : ∀ i, e i ≠ 0) (s : ι → R) {γ : F.Curve} {N : ℕ}
     (hγ : ∀ k < N, PowerSeries.coeff k γ.toPowerSeries = PowerSeries.coeff k
@@ -188,9 +198,10 @@ theorem coeff_verschiebungCurve_homothetyCurve_eq_coeff_sum {ι : Type*} (I : Fi
   refine F.coeff_verschiebungCurve_congr _ _ fun i hi ↦ ?_
   simp only [toPowerSeries_homothetyCurve, PowerSeries.coeff_rescale, hγ i (hi.trans_lt hkd)]
 
-/-- If each curve `δ_j` agrees below degree `N_j` with `∑^F_{i ∈ I_j} s_(j, i) X ^ (e_i)`, then
-`∑^F_{j ∈ J} δ_j(c_j X ^ (d_j))` agrees in every degree `k < N_j * d_j` (for all `j ∈ J`) with
-`∑^F_{j ∈ J} ∑^F_{i ∈ I_j} s_(j, i) c_j ^ (e_i) X ^ (e_i * d_j)`. -/
+/-- If each curve $`\delta_j` agrees below degree $`N_j` with
+$`\sum^F_{i \in I_j} s_{j, i} X^{e_i}`, then $`\sum^F_{j \in J} \delta_j(c_j X^{d_j})` agrees in
+every degree $`k < N_j \cdot d_j` (for all $`j \in J`) with
+$`\sum^F_{j \in J} \sum^F_{i \in I_j} s_{j, i} c_j^{e_i} X^{e_i \cdot d_j}`. -/
 theorem coeff_sum_verschiebungCurve_homothetyCurve_eq_coeff_sum {ι κ : Type*} (J : Finset κ)
     (I : κ → Finset ι) (e : ι → ℕ) (he : ∀ i, e i ≠ 0) (d : κ → ℕ) (hd : ∀ j, d j ≠ 0)
     (δ : κ → F.Curve) (s : κ → ι → R) (N : κ → ℕ)

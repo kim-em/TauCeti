@@ -11,48 +11,53 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Basic
 import TauCeti.RingTheory.MvPowerSeries.Basic
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive power series
 
-A power series `h(X)` over a commutative ring `R` is *additive* if `h(X + Y) = h(X) + h(Y)` in
-`R⟦X, Y⟧`, that is, if it is an endomorphism of the additive formal group law `X + Y`. Writing
-`h = ∑ cₙ Xⁿ`, the coefficient of `XⁱYʲ` in `h(X + Y)` is `(i + j).choose i * c_{i+j}`, so `h` is
-additive exactly when `c₀ = 0` and `n.choose i * cₙ = 0` for all `0 < i < n`.
+A power series $`h(X)` over a commutative ring $`R` is _additive_ if $`h(X + Y) = h(X) + h(Y)` in
+$`R[[X, Y]]`, that is, if it is an endomorphism of the additive formal group law $`X + Y`. Writing
+$`h = \sum c_n X^n`, the coefficient of $`X^iY^j` in $`h(X + Y)` is $`\binom{i+j}{i} c_{i+j}`, so
+$`h` is additive exactly when $`c_0 = 0` and $`\binom{n}{i} c_n = 0` for all $`0 < i < n`.
 
-For instance, over a `ℚ`-algebra the additive series are the multiples `c₁ X`. If `p = 0` in `R`
-for a prime `p`, the binomial coefficients `n.choose i`, `0 < i < n`, of `n ≥ 1` are all
-divisible by `p` exactly when `n` is a power of `p`, and an integer prime to `p` is a unit in `R`.
-So in that case `h` is additive exactly when its coefficients vanish away from the powers of `p`:
+For instance, over a $`\mathbb{Q}`-algebra the additive series are the multiples $`c_1 X`. If
+$`p = 0` in $`R` for a prime $`p`, the binomial coefficients $`\binom{n}{i}`, $`0 < i < n`, of
+$`n \ge 1` are all divisible by $`p` exactly when $`n` is a power of $`p`, and an integer prime to
+$`p` is a unit in $`R`. So in that case $`h` is additive exactly when its coefficients vanish away
+from the powers of $`p`:
 
-  `h = ∑_{k ≥ 0} b_k X^(p ^ k)`, `b_k = c_{p ^ k}`.
+  $`h = \sum_{k \ge 0} b_k X^{p^k}`, $`b_k = c_{p^k}`.
 
-This coefficient description needs no other hypothesis on `R`: it may be the zero ring or have
-nilpotents. If `R` is moreover Hausdorff, the displayed sum is a convergent sum for the
+This coefficient description needs no other hypothesis on $`R`: it may be the zero ring or have
+nilpotents. If $`R` is moreover Hausdorff, the displayed sum is a convergent sum for the
 coefficientwise topology, and the additive series are exactly the sums of this form.
 
-For `p = 2` this describes the freedom in the strict logarithm `g(X) = X + ⋯` of a commutative
-formal group law `F` with `[2]_F = 0`, which satisfies `g(F(X, Y)) = g(X) + g(Y)`: composing `g`
-with an additive series `h` with `c₁ = 1` gives another one, `h(g(F(X, Y))) = h(g(X)) + h(g(Y))`
-by `PowerSeries.subst_add_of_subst_X_add_X_eq_add`.
+For $`p = 2` this describes the freedom in the strict logarithm $`g(X) = X + \cdots` of a
+commutative formal group law $`F` with $`[2]_F = 0`, which satisfies $`g(F(X, Y)) = g(X) + g(Y)`:
+composing $`g` with an additive series $`h` with $`c_1 = 1` gives another one,
+$`h(g(F(X, Y))) = h(g(X)) + h(g(Y))` by {forward}`PowerSeries.subst_add_of_subst_X_add_X_eq_add`.
 
 ## Main results
 
-* `PowerSeries.coeff_subst_X_add_X`: the coefficient of `XⁱYʲ` in `h(X + Y)` is
-  `(i + j).choose i * c_{i+j}`.
-* `PowerSeries.subst_X_add_X_eq_add_iff`: `h(X + Y) = h(X) + h(Y)` exactly when `c₀ = 0` and
-  `n.choose i * cₙ = 0` for `0 < i < n`.
-* `PowerSeries.subst_add_of_subst_X_add_X_eq_add`: an additive series satisfies
-  `h(a + b) = h(a) + h(b)` for all power series `a, b` that can be substituted.
-* `PowerSeries.subst_X_add_X_eq_add_iff_of_natCast_eq_zero`: if `p = 0` in `R` for a prime `p`,
-  `h` is additive exactly when `cₙ = 0` unless `n` is a power of `p`.
-* `PowerSeries.WithPiTopology.subst_X_add_X_eq_add_iff_exists_hasSum`: if `p = 0` in `R` and `R` is
-  Hausdorff, `h` is additive exactly when `h = ∑_k b_k X^(p ^ k)` for some `b : ℕ → R`.
+* {forward}`PowerSeries.coeff_subst_X_add_X`: the coefficient of $`X^iY^j` in $`h(X + Y)` is
+  $`\binom{i+j}{i} c_{i+j}`.
+* {forward}`PowerSeries.subst_X_add_X_eq_add_iff`: $`h(X + Y) = h(X) + h(Y)` exactly when $`c_0 = 0`
+  and $`\binom{n}{i} c_n = 0` for $`0 < i < n`.
+* {forward}`PowerSeries.subst_add_of_subst_X_add_X_eq_add`: an additive series satisfies
+  $`h(a + b) = h(a) + h(b)` for all power series $`a, b` that can be substituted.
+* {forward}`PowerSeries.subst_X_add_X_eq_add_iff_of_natCast_eq_zero`: if $`p = 0` in $`R` for a
+  prime $`p`, $`h` is additive exactly when $`c_n = 0` unless $`n` is a power of $`p`.
+* {forward}`PowerSeries.WithPiTopology.subst_X_add_X_eq_add_iff_exists_hasSum`: if $`p = 0` in $`R`
+  and $`R` is Hausdorff, $`h` is additive exactly when $`h = \sum_k b_k X^{p^k}` for some
+  $`b : \mathbb{N} \to R`.
 
 ## References
 
-* M. Hazewinkel, *Formal Groups and Applications*, I §1.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* M. Hazewinkel, _Formal Groups and Applications_, I §1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -63,8 +68,8 @@ namespace PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- The coefficient of `XⁱYʲ` in `h(X + Y)` is `(i + j).choose i` times the coefficient of
-`X^(i + j)` in `h`. -/
+/-- The coefficient of $`X^iY^j` in $`h(X + Y)` is {lean}`(i + j).choose i` times the coefficient of
+$`X^{i + j}` in {lean}`h`. -/
 theorem coeff_subst_X_add_X (h : R⟦X⟧) (i j : ℕ) :
     MvPowerSeries.coeff (single 0 i + single 1 j)
         (h.subst (MvPowerSeries.X 0 + MvPowerSeries.X 1 : MvPowerSeries (Fin 2) R)) =
@@ -74,9 +79,9 @@ theorem coeff_subst_X_add_X (h : R⟦X⟧) (i j : ℕ) :
   · intro n hn
     simp [MvPowerSeries.coeff_X_add_X_pow, Ne.symm hn]
 
-/-- **The additive power series.** A power series `h` satisfies `h(X + Y) = h(X) + h(Y)` exactly
-when its constant coefficient vanishes and `n.choose i` kills its coefficient of `Xⁿ` for every
-`0 < i < n`. -/
+/-- *The additive power series.* A power series {lean}`h` satisfies $`h(X + Y) = h(X) + h(Y)`
+exactly when its constant coefficient vanishes and $`\binom{n}{i}` kills its coefficient of $`X^n`
+for every $`0 < i < n`. -/
 theorem subst_X_add_X_eq_add_iff (h : R⟦X⟧) :
     h.subst (MvPowerSeries.X 0 + MvPowerSeries.X 1 : MvPowerSeries (Fin 2) R) =
         h.subst (MvPowerSeries.X 0) + h.subst (MvPowerSeries.X 1) ↔
@@ -109,8 +114,8 @@ theorem subst_X_add_X_eq_add_iff (h : R⟦X⟧) :
       · simp [hi.ne']
       · simpa [hi.ne', hj.ne'] using hn _ i hi (by omega)
 
-/-- An additive power series `h` satisfies `h(a + b) = h(a) + h(b)` for all power series `a, b`
-in any number of variables that can be substituted into `h`. -/
+/-- An additive power series {lean}`h` satisfies $`h(a + b) = h(a) + h(b)` for all power series
+$`a, b` in any number of variables that can be substituted into {lean}`h`. -/
 theorem subst_add_of_subst_X_add_X_eq_add {h : R⟦X⟧}
     (hh : h.subst (MvPowerSeries.X 0 + MvPowerSeries.X 1 : MvPowerSeries (Fin 2) R) =
       h.subst (MvPowerSeries.X 0) + h.subst (MvPowerSeries.X 1))
@@ -121,9 +126,9 @@ theorem subst_add_of_subst_X_add_X_eq_add {h : R⟦X⟧}
     (HasSubst.of_constantCoeff_zero (by simp)) hh ha hb
   rwa [MvPowerSeries.subst_add hab, MvPowerSeries.subst_X hab, MvPowerSeries.subst_X hab] at this
 
-/-- **The additive power series when `p = 0`.** If `p = 0` in `R` for a prime `p`, a power series
-`h` satisfies `h(X + Y) = h(X) + h(Y)` exactly when its coefficient of `Xⁿ` vanishes for every `n`
-that is not a power of `p`; that is, `h = ∑_k b_k X^(p ^ k)`. -/
+/-- *The additive power series when $`p = 0`.* If $`p = 0` in {lean}`R` for a prime {lean}`p`, a
+power series {lean}`h` satisfies $`h(X + Y) = h(X) + h(Y)` exactly when its coefficient of $`X^n`
+vanishes for every $`n` that is not a power of {lean}`p`; that is, $`h = \sum_k b_k X^{p^k}`. -/
 theorem subst_X_add_X_eq_add_iff_of_natCast_eq_zero {p : ℕ} (hp : p.Prime) (hpR : (p : R) = 0)
     (h : R⟦X⟧) :
     h.subst (MvPowerSeries.X 0 + MvPowerSeries.X 1 : MvPowerSeries (Fin 2) R) =
@@ -157,8 +162,8 @@ open scoped PowerSeries.WithPiTopology
 
 variable [TopologicalSpace R]
 
-/-- If `p = 0` in `R` for a prime `p`, an additive power series `h` is the sum
-`∑_k c_{p ^ k} X^(p ^ k)` of its monomials in the degrees `p ^ k`. -/
+/-- If $`p = 0` in {lean}`R` for a prime {lean}`p`, an additive power series {lean}`h` is the sum
+$`\sum_k c_{p^k} X^{p^k}` of its monomials in the degrees $`p^k`. -/
 theorem hasSum_monomial_prime_pow {p : ℕ} (hp : p.Prime) (hpR : (p : R) = 0) {h : R⟦X⟧}
     (hh : h.subst (MvPowerSeries.X 0 + MvPowerSeries.X 1 : MvPowerSeries (Fin 2) R) =
       h.subst (MvPowerSeries.X 0) + h.subst (MvPowerSeries.X 1)) :
@@ -168,9 +173,10 @@ theorem hasSum_monomial_prime_pow {p : ℕ} (hp : p.Prime) (hpR : (p : R) = 0) {
     (Nat.pow_right_injective hp.two_le) fun n hn => ?_).2 (hasSum_of_monomials_self h)
   rw [hh' n fun k hk => hn ⟨k, hk.symm⟩, map_zero]
 
-/-- **The additive power series when `p = 0`, as sums.** If `p = 0` in `R` for a prime `p` and
-`R` is Hausdorff, a power series `h` satisfies `h(X + Y) = h(X) + h(Y)` exactly when
-`h = ∑_k b_k X^(p ^ k)` for some coefficients `b : ℕ → R`, the sum converging coefficientwise. -/
+/-- *The additive power series when $`p = 0`, as sums.* If $`p = 0` in {lean}`R` for a prime
+{lean}`p` and {lean}`R` is Hausdorff, a power series {lean}`h` satisfies $`h(X + Y) = h(X) + h(Y)`
+exactly when $`h = \sum_k b_k X^{p^k}` for some coefficients $`b : \mathbb{N} \to R`, the sum
+converging coefficientwise. -/
 theorem subst_X_add_X_eq_add_iff_exists_hasSum [T2Space R] {p : ℕ} (hp : p.Prime)
     (hpR : (p : R) = 0) (h : R⟦X⟧) :
     h.subst (MvPowerSeries.X 0 + MvPowerSeries.X 1 : MvPowerSeries (Fin 2) R) =

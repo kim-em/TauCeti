@@ -16,52 +16,59 @@ import TauCeti.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.RingTheory.Flat.Extensions
 import TauCeti.RingTheory.Flat.Pi
 import TauCeti.RingTheory.Spectrum.Prime.Semicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective models of two-term complexes of flat modules
 
-Let `R` be a Noetherian ring and `d : C₀ → C₁` a map of flat `R`-modules whose kernel and
-cokernel are finite. The modules `C₀` and `C₁` themselves need not be finite: for a scheme `X`
-over `R` covered by two affine opens `U` and `V` with affine intersection, and a quasi-coherent
-sheaf `M` with flat sections, `d` is the difference map `Γ(M, U) × Γ(M, V) → Γ(M, U ∩ V)` of the
-Mayer–Vietoris sequence, whose kernel and cokernel are `H⁰(X, M)` and `H¹(X, M)`, and whose
-scalar extension along `R → B` computes the cohomology of the base change `X_B`.
+Let $`R` be a Noetherian ring and $`d : C_0 \to C_1` a map of flat $`R`-modules whose kernel and
+cokernel are finite. The modules $`C_0` and $`C_1` themselves need not be finite: for a scheme $`X`
+over $`R` covered by two affine opens $`U` and $`V` with affine intersection, and a quasi-coherent
+sheaf $`M` with flat sections, $`d` is the difference map
+$`\Gamma(M, U) \times \Gamma(M, V) \to \Gamma(M, U \cap V)` of the Mayer–Vietoris sequence, whose
+kernel and cokernel are $`H^0(X, M)` and $`H^1(X, M)`, and whose scalar extension along $`R \to B`
+computes the cohomology of the base change $`X_B`.
 
-This file shows that `d` can be replaced by a two-term complex `δ : K₀ → K₁` of finite projective
-modules, compatibly with every scalar extension: there is a map of complexes from `δ` to `d`
-inducing isomorphisms `ker (B ⊗ δ) ≅ ker (B ⊗ d)` and `coker (B ⊗ δ) ≅ coker (B ⊗ d)` for every
-`R`-algebra `B`. Here `K₁ = Rⁿ` maps onto the cokernel of `d`, and `K₀` is the fibre product
-`C₀ ×_{C₁} K₁`; the sequence `0 → K₀ → C₀ × K₁ → C₁ → 0` is exact with flat last term, so it
-stays exact after any scalar extension, and its exactness says that the map of complexes is an
-isomorphism on kernels and cokernels
-(`Function.Exact.bijective_restrict_ker_of_prod_coprod`,
-`Function.Exact.bijective_mapQ_range_of_prod_coprod`). The module `K₀` is flat, as the kernel of
-a surjection of flat modules, and finite over the Noetherian ring `R`, hence projective.
+This file shows that $`d` can be replaced by a two-term complex $`\delta : K_0 \to K_1` of finite
+projective modules, compatibly with every scalar extension: there is a map of complexes from
+$`\delta` to $`d` inducing isomorphisms $`\ker (B \otimes \delta) \cong \ker (B \otimes d)` and
+$`\operatorname{coker}(B \otimes \delta) \cong \operatorname{coker}(B \otimes d)` for every
+$`R`-algebra $`B`. Here $`K_1 = R^n` maps onto the cokernel of $`d`, and $`K_0` is the fibre product
+$`C_0 \times_{C_1} K_1`; the sequence $`0 \to K_0 \to C_0 \times K_1 \to C_1 \to 0` is exact with
+flat last term, so it stays exact after any scalar extension, and its exactness says that the map of
+complexes is an isomorphism on kernels and cokernels
+({name}`Function.Exact.bijective_restrict_ker_of_prod_coprod`,
+{name}`Function.Exact.bijective_mapQ_range_of_prod_coprod`). The module $`K_0` is flat, as the
+kernel of a surjection of flat modules, and finite over the Noetherian ring $`R`, hence projective.
 
 Consequently the fibrewise Euler characteristic
-`p ↦ dim ker (κ(p) ⊗ d) - dim coker (κ(p) ⊗ d)` equals `rank K₀ - rank K₁` near every prime, so
-it is locally constant on `Spec R`, and the fibrewise kernel dimension `p ↦ dim ker (κ(p) ⊗ d)`
-is upper semicontinuous. For the two-affine cover above these are the local constancy of
-`χ(X_p, M_p)` and the semicontinuity of `dim H⁰(X_p, M_p)`.
+$`p \mapsto \dim \ker (\kappa(p) \otimes d) - \dim \operatorname{coker} (\kappa(p) \otimes d)`
+equals $`\operatorname{rank} K_0 - \operatorname{rank} K_1` near every prime, so it is locally
+constant on $`\operatorname{Spec} R`, and the fibrewise kernel dimension
+$`p \mapsto \dim \ker (\kappa(p) \otimes d)` is upper semicontinuous. For the two-affine cover above
+these are the local constancy of $`\chi(X_p, M_p)` and the semicontinuity of $`\dim H^0(X_p, M_p)`.
 
 ## Main results
 
-* `Function.Exact.baseChange_prod_coprod`: scalar extension preserves the short exact sequence
-  `0 → K₀ → C₀ × K₁ → C₁ → 0` of a map of two-term complexes when `C₁` is flat.
-* `LinearMap.exists_finite_projective_prod_coprod`: a two-term complex of flat modules with
+* {forward}`Function.Exact.baseChange_prod_coprod`: scalar extension preserves the short exact
+  sequence $`0 \to K_0 \to C_0 \times K_1 \to C_1 \to 0` of a map of two-term complexes when $`C_1`
+  is flat.
+* {forward}`LinearMap.exists_finite_projective_prod_coprod`: a two-term complex of flat modules with
   finite kernel and cokernel over a Noetherian ring receives a map from a two-term complex of
   finite projective modules whose cone is short exact.
-* `LinearMap.isLocallyConstant_finrank_ker_baseChange_sub_finrank`: the fibrewise Euler
-  characteristic of such a complex is locally constant on `Spec R`.
-* `LinearMap.upperSemicontinuous_finrank_ker_baseChange`: the fibrewise kernel dimension of such
-  a complex is upper semicontinuous on `Spec R`.
+* {forward}`LinearMap.isLocallyConstant_finrank_ker_baseChange_sub_finrank`: the fibrewise Euler
+  characteristic of such a complex is locally constant on $`\operatorname{Spec} R`.
+* {forward}`LinearMap.upperSemicontinuous_finrank_ker_baseChange`: the fibrewise kernel dimension of
+  such a complex is upper semicontinuous on $`\operatorname{Spec} R`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, the lemma on complexes of flat modules with finitely
+* D. Mumford, _Abelian Varieties_, §5, the lemma on complexes of flat modules with finitely
   generated cohomology and its Corollary (a).
 * [Stacks, Lemma 0B91](https://stacks.math.columbia.edu/tag/0B91)
-* R. Hartshorne, *Algebraic Geometry*, Lemma III.12.3 and Theorem III.12.8.
+* R. Hartshorne, _Algebraic Geometry_, Lemma III.12.3 and Theorem III.12.8.
 -/
 
 public section
@@ -77,10 +84,11 @@ variable {R : Type*} [CommRing R] (B : Type*) [Ring B] [Algebra R B]
   [AddCommGroup C₀] [Module R C₀] [AddCommGroup C₁] [Module R C₁]
   {α₀ : K₀ →ₗ[R] C₀} {δ : K₀ →ₗ[R] K₁} {d : C₀ →ₗ[R] C₁} {α₁ : K₁ →ₗ[R] C₁}
 
-/-- **Scalar extension preserves a short exact cone with flat last term.** If
-`0 → K₀ → C₀ × K₁ → C₁ → 0`, given by `(α₀, δ)` and by `d - α₁`, is short exact and `C₁` is flat,
-then so is its scalar extension along any `R`-algebra `B`. Hence the map of two-term complexes
-from `B ⊗ δ` to `B ⊗ d` is an isomorphism on kernels and on cokernels. -/
+/-- *Scalar extension preserves a short exact cone with flat last term.* If
+$`0 \to K_0 \to C_0 \times K_1 \to C_1 \to 0`, given by $`(\alpha_0, \delta)` and by
+$`d - \alpha_1`, is short exact and {lean}`C₁` is flat, then so is its scalar extension along any
+{lean}`R`-algebra {lean}`B`. Hence the map of two-term complexes from $`B \otimes \delta` to
+$`B \otimes d` is an isomorphism on kernels and on cokernels. -/
 theorem _root_.Function.Exact.baseChange_prod_coprod [Module.Flat R C₁]
     (hinj : Function.Injective (α₀.prod δ)) (h : Function.Exact (α₀.prod δ) (d.coprod (-α₁)))
     (hsurj : Function.Surjective (d.coprod (-α₁))) :
@@ -117,14 +125,15 @@ section Model
 variable {R : Type*} [CommRing R] {C₀ C₁ : Type*} [AddCommGroup C₀] [Module R C₀]
   [AddCommGroup C₁] [Module R C₁] (d : C₀ →ₗ[R] C₁)
 
-/-- **Finite projective models of two-term flat complexes.** Let `d : C₀ → C₁` be a map of flat
-modules over a Noetherian ring `R` whose kernel and cokernel are finite. Then there are a finite
-projective module `K₀`, a finite free module `K₁ = Rⁿ` and a map of two-term complexes
-`(α₀, α₁)` from `δ : K₀ → K₁` to `d` such that `0 → K₀ → C₀ × K₁ → C₁ → 0`, given by `(α₀, δ)`
-and by `d - α₁`, is short exact. By `Function.Exact.baseChange_prod_coprod`, the scalar extension
-of this map of complexes along every `R`-algebra is an isomorphism on kernels and cokernels.
-The module `K₀` is the fibre product `C₀ ×_{C₁} Rⁿ` along a map `Rⁿ → C₁` hitting the cokernel
-of `d`. -/
+/-- *Finite projective models of two-term flat complexes.* Let $`d : C_0 \to C_1` be a map of flat
+modules over a Noetherian ring {lean}`R` whose kernel and cokernel are finite. Then there are a
+finite projective module $`K_0`, a finite free module $`K_1 = R^n` and a map of two-term complexes
+$`(\alpha_0, \alpha_1)` from $`\delta : K_0 \to K_1` to {lean}`d` such that
+$`0 \to K_0 \to C_0 \times K_1 \to C_1 \to 0`, given by $`(\alpha_0, \delta)` and by
+$`d - \alpha_1`, is short exact. By {name}`Function.Exact.baseChange_prod_coprod`, the scalar
+extension of this map of complexes along every {lean}`R`-algebra is an isomorphism on kernels and
+cokernels. The module $`K_0` is the fibre product $`C_0 \times_{C_1} R^n` along a map $`R^n \to C_1`
+hitting the cokernel of {lean}`d`. -/
 theorem exists_finite_projective_prod_coprod [IsNoetherianRing R] [Module.Flat R C₀]
     [Module.Flat R C₁] [Module.Finite R (ker d)] [Module.Finite R (C₁ ⧸ range d)] :
     ∃ (n : ℕ) (K₀ : Submodule R (C₀ × (Fin n → R))) (α₀ : K₀ →ₗ[R] C₀) (δ : K₀ →ₗ[R] Fin n → R)
@@ -165,10 +174,11 @@ theorem exists_finite_projective_prod_coprod [IsNoetherianRing R] [Module.Flat R
   exact ⟨n, K₀, _, _, φ, inferInstance, Module.Flat.projective_of_finitePresentation,
     hprod ▸ K₀.injective_subtype, hprod ▸ exact_subtype_ker_map _, hg⟩
 
-/-- **The fibrewise Euler characteristic of a two-term flat complex is locally constant.** Let
-`d : C₀ → C₁` be a map of flat modules over a Noetherian ring `R` whose kernel and cokernel are
-finite. Then `p ↦ dim ker (κ(p) ⊗ d) - dim coker (κ(p) ⊗ d)` is a locally constant function on
-`Spec R`. -/
+/-- *The fibrewise Euler characteristic of a two-term flat complex is locally constant.* Let
+$`d : C_0 \to C_1` be a map of flat modules over a Noetherian ring {lean}`R` whose kernel and
+cokernel are finite. Then
+$`p \mapsto \dim \ker (\kappa(p) \otimes d) - \dim \operatorname{coker} (\kappa(p) \otimes d)` is a
+locally constant function on $`\operatorname{Spec} R`. -/
 theorem isLocallyConstant_finrank_ker_baseChange_sub_finrank [IsNoetherianRing R]
     [Module.Flat R C₀] [Module.Flat R C₁] [Module.Finite R (ker d)]
     [Module.Finite R (C₁ ⧸ range d)] :
@@ -195,9 +205,10 @@ theorem isLocallyConstant_finrank_ker_baseChange_sub_finrank [IsNoetherianRing R
   dsimp only [κ, Ideal.Fiber] at *
   omega
 
-/-- **Semicontinuity of the fibrewise kernel of a two-term flat complex.** Let `d : C₀ → C₁` be a
-map of flat modules over a Noetherian ring `R` whose kernel and cokernel are finite. Then
-`p ↦ dim ker (κ(p) ⊗ d)` is an upper semicontinuous function on `Spec R`. -/
+/-- *Semicontinuity of the fibrewise kernel of a two-term flat complex.* Let $`d : C_0 \to C_1` be a
+map of flat modules over a Noetherian ring {lean}`R` whose kernel and cokernel are finite. Then
+$`p \mapsto \dim \ker (\kappa(p) \otimes d)` is an upper semicontinuous function on
+$`\operatorname{Spec} R`. -/
 theorem upperSemicontinuous_finrank_ker_baseChange [IsNoetherianRing R] [Module.Flat R C₀]
     [Module.Flat R C₁] [Module.Finite R (ker d)] [Module.Finite R (C₁ ⧸ range d)] :
     UpperSemicontinuous fun p : PrimeSpectrum R ↦

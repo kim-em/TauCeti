@@ -7,33 +7,39 @@ module
 
 public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat modules over noncommutative rings
 
-A left module `M` over a ring `A` is flat (`TauCeti.Module.BalancedFlat A M`) if, for every
-finitely generated right ideal `I` of `A`, the map `I ⊗_A M → A ⊗_A M` induced by the inclusion
-is injective. Right ideals are `Aᵐᵒᵖ`-submodules of `A`, and `⊗_A` is the balanced tensor product
-`TauCeti.BalancedTensorProduct ℤ A`. Mathlib's `Module.Flat` requires a commutative ring.
+A left module $`M` over a ring $`A` is flat ({forward}`TauCeti.Module.BalancedFlat` of $`A` and
+$`M`) if, for every finitely generated right ideal $`I` of $`A`, the map
+$`I \otimes_A M \to A \otimes_A M` induced by the inclusion is injective. Right ideals are
+$`A^{mop}`-submodules of $`A`, and $`\otimes_A` is the balanced tensor product
+{forward_lean}`TauCeti.BalancedTensorProduct ℤ A`. Mathlib's {name}`Module.Flat` requires a
+commutative ring.
 
-The equational criterion `TauCeti.Module.balancedFlat_iff_equational_criterion` characterizes
-flatness elementwise: every relation `∑ j, a j • x j = 0` in `M` is trivial, so that
-`x j = ∑ i, b j i • z i` for some `z i ∈ M` and coefficients `b j i` with `∑ j, a j * b j i = 0`
-([Chase 1960, Prop. 2.3]; [Lam-LMR, (4.24)]). For a commutative ring, this is Mathlib's
-equational criterion for `Module.Flat`, so the two notions agree
-(`TauCeti.Module.balancedFlat_iff_flat`).
+The equational criterion {forward}`TauCeti.Module.balancedFlat_iff_equational_criterion`
+characterizes flatness elementwise: every relation $`\sum_j a(j) \cdot x(j) = 0` in $`M` is trivial,
+so that $`x(j) = \sum_i b(j, i) \cdot z(i)` for some $`z i \in M` and coefficients $`b(j, i)` with
+$`\sum_j a(j) b(j, i) = 0` (\[Chase 1960, Prop. 2.3\]; \[Lam-LMR, (4.24)\]). For a commutative ring,
+this is Mathlib's equational criterion for {name}`Module.Flat`, so the two notions agree
+({forward}`TauCeti.Module.balancedFlat_iff_flat`).
 
 ## Implementation notes
 
-The criterion is proved without right exactness of `⊗_A`. For `I` spanned by `a 1, …, a n`,
-every element of `I ⊗_A M` is `∑ j, a j ⊗ x j`. Sending `y ⊗ m` to the class of `(c j • m)_j`,
-for any coefficients `c` with `y = ∑ j, a j * c j`, is well defined modulo the trivial relation
-vectors, and sends `∑ j, a j ⊗ x j` to the class of `x`.
+The criterion is proved without right exactness of $`\otimes_A`. For $`I` spanned by
+$`a 1, \ldots, a n`, every element of $`I \otimes_A M` is $`\sum_j a(j) \otimes x(j)`. Sending
+$`y \otimes m` to the class of $`(c j \cdot m)_j`, for any coefficients $`c` with
+$`y = \sum_j a(j) c(j)`, is well defined modulo the trivial relation vectors, and sends
+$`\sum_j a(j) \otimes x(j)` to the class of $`x`.
 
 ## References
 
-* S. U. Chase, *Direct products of modules*, Trans. Amer. Math. Soc. 97 (1960), 457–473.
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999.
+* S. U. Chase, _Direct products of modules_, Trans. Amer. Math. Soc. 97 (1960), 457–473.
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999.
 -/
 
 public section
@@ -44,8 +50,9 @@ open MulOpposite BalancedTensorProduct
 
 variable (A M : Type*) [Ring A] [AddCommGroup M] [Module A M]
 
-/-- A left `A`-module `M` is flat if, for every finitely generated right ideal `I` of `A`, the map
-`I ⊗_A M → A ⊗_A M` induced by the inclusion `I → A` is injective. -/
+/-- A left {lean}`A`-module {lean}`M` is flat if, for every finitely generated right ideal $`I` of
+{lean}`A`, the map $`I \otimes_A M \to A \otimes_A M` induced by the inclusion $`I \to A` is
+injective. -/
 class BalancedFlat : Prop where
   injective_rTensor_subtype ⦃I : Submodule Aᵐᵒᵖ A⦄ (hI : I.FG) :
     Function.Injective (rTensor ℤ M I.subtype)
@@ -56,13 +63,13 @@ namespace BalancedFlat
 
 variable {n : ℕ} (a : Fin n → A)
 
-/-- The vectors `(b j • z)_j` with `∑ j, a j * b j = 0` span the trivial relations for the row
-`a`. -/
+/-- The vectors $`(b j \cdot z)_j` with $`\sum_j a(j) b(j) = 0` span the trivial relations for the
+row {lean}`a`. -/
 private def trivialRelations : Submodule ℤ (Fin n → M) :=
   Submodule.span ℤ {v | ∃ (b : Fin n → A) (z : M), ∑ j, a j * b j = 0 ∧ v = fun j ↦ b j • z}
 
 /-- Every vector in the span of the trivial relations is a combination of trivial relations
-with coefficients annihilating the row `a`. -/
+with coefficients annihilating the row {lean}`a`. -/
 private theorem exists_of_mem_trivialRelations {x : Fin n → M}
     (hx : x ∈ trivialRelations (M := M) a) :
     ∃ (m : ℕ) (b : Fin n → Fin m → A) (z : Fin m → M),
@@ -83,13 +90,15 @@ private theorem mkQ_eq_of_sum_smul_eq {c c' : Fin n → Aᵐᵒᵖ}
   · ext j
     simp only [Pi.sub_apply, sub_smul]
 
-/-- The right ideal spanned by the row `a`, viewed as an `Aᵐᵒᵖ`-submodule. -/
+/-- The right ideal spanned by the row {lean}`a`, viewed as an $`A^{mop}`-submodule. -/
 private abbrev rowIdeal : Submodule Aᵐᵒᵖ A := Submodule.span Aᵐᵒᵖ (Set.range a)
 
-/-- The generators `a j` of the right ideal spanned by `a`. -/
+/-- The generators {lean}`a j` of the right ideal spanned by {lean}`a`. -/
 private def gen (j : Fin n) : rowIdeal a := ⟨a j, Submodule.subset_span ⟨j, rfl⟩⟩
 
-/-- Every element of `I ⊗_A M`, for the right ideal `I` spanned by `a`, is `∑ j, a j ⊗ x j`. -/
+/-- Every element of $`I \otimes_A M`, for the right ideal $`I` spanned by {lean}`a`, is
+$`\sum_j a(j) \otimes x(j)`.
+-/
 private theorem exists_eq_sum_tmul_gen (z : BalancedTensorProduct ℤ A (rowIdeal a) M) :
     ∃ x : Fin n → M, z = ∑ j, tmul ℤ A (gen a j) (x j) := by
   induction z using induction_on with
@@ -103,7 +112,7 @@ private theorem exists_eq_sum_tmul_gen (z : BalancedTensorProduct ℤ A (rowIdea
     obtain ⟨x', rfl⟩ := hz'
     exact ⟨x + x', by simp only [Pi.add_apply, tmul_add, Finset.sum_add_distrib]⟩
 
-/-- Chosen coefficients expressing an element of the right ideal spanned by `a`. -/
+/-- Chosen coefficients expressing an element of the right ideal spanned by {lean}`a`. -/
 private noncomputable def coeffs (x : rowIdeal a) : Fin n → Aᵐᵒᵖ :=
   ((Submodule.mem_span_range_iff_exists_fun Aᵐᵒᵖ).mp x.property).choose
 
@@ -112,20 +121,20 @@ private theorem sum_coeffs_smul (x : rowIdeal a) : ∑ i, coeffs a x i • a i =
   ((Submodule.mem_span_range_iff_exists_fun Aᵐᵒᵖ).mp x.property).choose_spec
 
 variable (M) in
-/-- For `x = ∑ i, a i * c i`, the class of `(c j • y)_j` modulo the trivial relations. -/
+/-- For $`x = \sum_i a(i) c(i)`, the class of $`(c j \cdot y)_j` modulo the trivial relations. -/
 private noncomputable def relationClass (x : rowIdeal a) :
     M →ₗ[ℤ] (Fin n → M) ⧸ trivialRelations (M := M) a :=
   (trivialRelations a).mkQ ∘ₗ
     LinearMap.pi fun j ↦ (DistribSMul.toAddMonoidHom M (unop (coeffs a x j))).toIntLinearMap
 
-/-- The class `relationClass a x y` may be computed from any coefficients of `x`. -/
+/-- The class {lean}`relationClass M a x y` may be computed from any coefficients of {lean}`x`. -/
 private theorem relationClass_apply {x : rowIdeal a} (c : Fin n → Aᵐᵒᵖ)
     (hc : ∑ i, c i • a i = x) (y : M) :
     relationClass M a x y = (trivialRelations a).mkQ (fun j ↦ unop (c j) • y) :=
   mkQ_eq_of_sum_smul_eq a ((sum_coeffs_smul a x).trans hc.symm) y
 
 variable (M) in
-/-- `relationClass` is additive in the element of the right ideal. -/
+/-- {name}`relationClass` is additive in the element of the right ideal. -/
 private noncomputable def relationClassHom :
     rowIdeal a →+ M →ₗ[ℤ] (Fin n → M) ⧸ trivialRelations (M := M) a where
   toFun := relationClass M a
@@ -143,13 +152,13 @@ private noncomputable def relationClassHom :
     ext j
     simp only [Pi.add_apply, unop_add, add_smul]
 
-/-- `relationClassHom` evaluates to `relationClass`. -/
+/-- {name}`relationClassHom` evaluates to {name}`relationClass`. -/
 private theorem relationClassHom_apply (x : rowIdeal a) :
     relationClassHom M a x = relationClass M a x := (rfl)
 
 variable (M) in
-/-- The map `I ⊗_A M → Mⁿ ⧸ (trivial relations)`, `x ⊗ y ↦ [(c j • y)_j]` for any coefficients
-`c` with `x = ∑ j, a j * c j`. -/
+/-- The map $`I \otimes_A M \to M^n / (\text{trivial relations})`,
+$`x \otimes y \mapsto [(c j \cdot y)_j]` for any coefficients $`c` with $`x = \sum_j a(j) c(j)`. -/
 private noncomputable def relationTensorMap :=
   lift (relationClassHom M a).toIntLinearMap fun (b : A) x y ↦ by
     rw [AddMonoidHom.coe_toIntLinearMap, relationClassHom_apply, relationClassHom_apply,
@@ -158,7 +167,8 @@ private noncomputable def relationTensorMap :=
       relationClass_apply a _ (sum_coeffs_smul a x)]
     simp only [unop_mul, unop_op, mul_smul]
 
-/-- `relationTensorMap` sends the pure tensor `a k ⊗ y` to the class of `y` in coordinate `k`. -/
+/-- {name}`relationTensorMap` sends the pure tensor $`a k \otimes y` to the class of {lean}`y` in
+coordinate {lean}`k`. -/
 private theorem relationTensorMap_tmul_gen (k : Fin n) (y : M) :
     relationTensorMap M a (tmul ℤ A (gen a k) y) = (trivialRelations a).mkQ (Pi.single k y) := by
   rw [relationTensorMap, lift_tmul, AddMonoidHom.coe_toIntLinearMap, relationClassHom_apply]
@@ -167,7 +177,8 @@ private theorem relationTensorMap_tmul_gen (k : Fin n) (y : M) :
   · ext j
     rcases eq_or_ne j k with rfl | hj <;> simp [*]
 
-/-- The inclusion `I → A` sends `∑ j, a j ⊗ x j` to `1 ⊗ ∑ j, a j • x j`. -/
+/-- The inclusion $`I \to A` sends $`\sum_j a(j) \otimes x(j)` to
+$`1 \otimes \sum_j a(j) \cdot x(j)`. -/
 private theorem rTensor_sum_tmul_gen (x : Fin n → M) :
     rTensor ℤ M (rowIdeal a).subtype (∑ j, tmul ℤ A (gen a j) (x j)) =
       tmul ℤ A (1 : A) (∑ j, a j • x j) := by
@@ -179,9 +190,10 @@ private theorem rTensor_sum_tmul_gen (x : Fin n → M) :
 end BalancedFlat
 
 variable (A M) in
-/-- **Equational criterion for flatness** over a noncommutative ring: `M` is flat if and only if
-every relation `∑ j, a j • x j = 0` in `M` is trivial, that is, `x j = ∑ i, b j i • z i` for some
-`z i ∈ M` and coefficients with `∑ j, a j * b j i = 0`. -/
+/-- *Equational criterion for flatness* over a noncommutative ring: {lean}`M` is flat if and only if
+every relation $`\sum_j a(j) \cdot x(j) = 0` in {lean}`M` is trivial, that is,
+$`x(j) = \sum_i b(j, i) \cdot z(i)` for some $`z i \in M` and coefficients with
+$`\sum_j a(j) b(j, i) = 0`. -/
 theorem balancedFlat_iff_equational_criterion :
     BalancedFlat A M ↔ ∀ {n : ℕ} {a : Fin n → A} {x : Fin n → M}, ∑ j, a j • x j = 0 →
       ∃ (m : ℕ) (b : Fin n → Fin m → A) (z : Fin m → M),
@@ -214,8 +226,8 @@ theorem balancedFlat_iff_equational_criterion :
 namespace BalancedFlat
 
 variable (A) in
-/-- The regular left module is flat: a relation `∑ j, a j * x j = 0` in `A` is trivialized by
-the single element `1`. -/
+/-- The regular left module is flat: a relation $`\sum_j a(j) x(j) = 0` in {lean}`A` is trivialized
+by the single element $`1`. -/
 instance self : BalancedFlat A A :=
   (balancedFlat_iff_equational_criterion A A).mpr fun {_ _ x} hx ↦
     ⟨1, fun j _ ↦ x j, fun _ ↦ 1, fun j ↦ by simp, fun _ ↦ by simpa using hx⟩
@@ -223,13 +235,13 @@ instance self : BalancedFlat A A :=
 end BalancedFlat
 
 /-- Over a commutative ring, flatness in the sense of balanced tensor products with right ideals
-is Mathlib's `Module.Flat`: both are characterized by the equational criterion. -/
+is Mathlib's {name}`Module.Flat`: both are characterized by the equational criterion. -/
 theorem balancedFlat_iff_flat {R N : Type*} [CommRing R] [AddCommGroup N] [Module R N] :
     BalancedFlat R N ↔ _root_.Module.Flat R N := by
   rw [balancedFlat_iff_equational_criterion, _root_.Module.Flat.iff_forall_isTrivialRelation]
 
-/-- Over a commutative ring, a flat module in the sense of Mathlib's `Module.Flat` is flat in the
-sense of balanced tensor products with right ideals. -/
+/-- Over a commutative ring, a flat module in the sense of Mathlib's {name}`Module.Flat` is flat in
+the sense of balanced tensor products with right ideals. -/
 instance BalancedFlat.of_flat {R N : Type*} [CommRing R] [AddCommGroup N] [Module R N]
     [_root_.Module.Flat R N] : BalancedFlat R N :=
   balancedFlat_iff_flat.mpr ‹_›

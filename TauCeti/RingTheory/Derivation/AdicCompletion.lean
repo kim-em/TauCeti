@@ -12,45 +12,52 @@ import TauCeti.RingTheory.AdicCompletion.Algebra
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.Derivation.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of adic completions
 
-Let `I` be an ideal of a commutative `R`-algebra `A` and `M` an `A`-module. Every `R`-derivation
-`D : A → M` extends to an `R`-derivation `D̂ : Â → M̂` from the `I`-adic completion of `A` to the
-`I`-adic completion of `M`. By the Leibniz rule `D` maps `I ^ (n + 1)` into `I ^ n • M`
-(`Derivation.apply_mem_pow_smul_top_of_mem_pow_succ`), so it induces maps
-`A ⧸ I ^ (n + 1) → M ⧸ I ^ n • M`, and `D̂` is the limit of these maps: if `x ∈ Â` is represented
-by `a` modulo `I ^ (n + 1)`, then `D̂ x` is represented by `D a` modulo `I ^ n`.
+Let $`I` be an ideal of a commutative $`R`-algebra $`A` and $`M` an $`A`-module. Every
+$`R`-derivation $`D : A \to M` extends to an $`R`-derivation $`\hat{D} : \hat{A} \to \hat{M}` from
+the $`I`-adic completion of $`A` to the $`I`-adic completion of $`M`. By the Leibniz rule $`D` maps
+$`I^{n + 1}` into $`I^n \cdot M` ({name}`Derivation.apply_mem_pow_smul_top_of_mem_pow_succ`), so it
+induces maps $`A / I^{n + 1} \to M / I^n \cdot M`, and $`\hat{D}` is the limit of these maps: if
+$`x \in \hat{A}` is represented by $`a` modulo $`I^{n + 1}`, then $`\hat{D}(x)` is represented by
+$`D(a)` modulo $`I^n`.
 
-When `I` is finitely generated, `D̂` is the only `R`-derivation `Â → M̂` agreeing with `D` on `A`:
-a derivation vanishing on `A` is `A`-linear, every element of `Â` is congruent to an element of
-`A` modulo `I ^ n • Â`, and `M̂` is `I`-adically separated. No continuity has to be assumed, and
-the same argument applies to derivations into any `I`-adically separated `Â`-module.
+When $`I` is finitely generated, $`\hat{D}` is the only $`R`-derivation $`\hat{A} \to \hat{M}`
+agreeing with $`D` on $`A`: a derivation vanishing on $`A` is $`A`-linear, every element of
+{forward_lean}`Â` is congruent to an element of $`A` modulo $`I^n \cdot \hat{A}`, and $`\hat{M}` is
+$`I`-adically separated. No continuity has to be assumed, and the same argument applies to
+derivations into any $`I`-adically separated {forward_lean}`Â`-module.
 
-This is how a derivation of a ring extends to its completion, for instance a derivation of the
-local ring of an affine lift at the generic point of its special fibre to the completed generic
-field. Unlike the topological extension `TauCeti.derivationLieAlgebra.extend` along a dense
-uniform embedding, the construction uses no topology on `A` or `M`, applies to derivations with
-values in a module, and its uniqueness needs no continuity hypothesis.
+This is how a derivation of a ring extends to its completion, for instance a derivation of the local
+ring of an affine lift at the generic point of its special fibre to the completed generic field.
+Unlike the topological extension
+{name (scope := "TauCeti.Algebra.Lie.Derivation.Completion")}`TauCeti.derivationLieAlgebra.extend`
+along a dense uniform embedding, the construction uses no topology on $`A` or $`M`, applies to
+derivations with values in a module, and its uniqueness needs no continuity hypothesis.
 
 ## Main definitions
 
-* `Derivation.adicCompletion`: the extension of `D : A → M` to `Â → M̂`.
-* `Derivation.liftAdicCompletion`: the extension of `D : A → N` to `Â → N` when `N` is an
-  `I`-adically complete `Â`-module, such as `Â` itself.
+* {forward}`Derivation.adicCompletion`: the extension of $`D : A \to M` to $`\hat{A} \to \hat{M}`.
+* {forward}`Derivation.liftAdicCompletion`: the extension of $`D : A \to N` to {forward_lean}`Â → N`
+  when $`N` is an $`I`-adically complete {forward_lean}`Â`-module, such as {forward_lean}`Â` itself.
 
 ## Main results
 
-* `Derivation.val_adicCompletion_apply`: `D̂ x` is represented by `D a` modulo `I ^ n` when `x` is
-  represented by `a` modulo `I ^ (n + 1)`.
-* `Derivation.adicCompletion_of`: `D̂` extends `D`.
-* `Derivation.adicCompletion_ext`: for finitely generated `I`, a derivation from `Â` into an
-  `I`-adically separated module, such as `M̂`, is determined by its values on `A`;
-  `Derivation.eq_adicCompletion` characterises `D̂` accordingly.
-* `Derivation.liftAdicCompletion_of` and `Derivation.eq_liftAdicCompletion`: for finitely
-  generated `I` and an `I`-adically complete `Â`-module `N`, the extension of `D : A → N` to `Â`
-  agrees with `D` on `A` and is the only derivation `Â → N` that does.
+* {forward}`Derivation.val_adicCompletion_apply`: $`\hat{D}(x)` is represented by $`D(a)` modulo
+  $`I^n` when $`x` is represented by $`a` modulo $`I^{n + 1}`.
+* {forward}`Derivation.adicCompletion_of`: $`\hat{D}` extends $`D`.
+* {forward}`Derivation.adicCompletion_ext`: for finitely generated $`I`, a derivation from
+  {forward_lean}`Â` into an $`I`-adically separated module, such as $`\hat{M}`, is determined by its
+  values on $`A`; {forward}`Derivation.eq_adicCompletion` characterises $`\hat{D}` accordingly.
+* {forward}`Derivation.liftAdicCompletion_of` and {forward}`Derivation.eq_liftAdicCompletion`: for
+  finitely generated $`I` and an $`I`-adically complete {forward_lean}`Â`-module $`N`, the extension
+  of $`D : A \to N` to {forward_lean}`Â` agrees with $`D` on $`A` and is the only derivation
+  {forward_lean}`Â → N` that does.
 -/
 
 public section
@@ -62,14 +69,14 @@ namespace Derivation
 variable {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup M] [Module A M]
   [Module R M] (I : Ideal A)
 
-/-- Applying `D` to the terms of an `I`-adic Cauchy sequence, shifted by one, gives an `I`-adic
-Cauchy sequence. -/
+/-- Applying {lean}`D` to the terms of an {lean}`I`-adic Cauchy sequence, shifted by one, gives an
+{lean}`I`-adic Cauchy sequence. -/
 private noncomputable def adicCauchySequenceMap (D : Derivation R A M)
     (f : AdicCauchySequence I A) : AdicCauchySequence I M :=
   AdicCauchySequence.mk I M (fun n ↦ D (f (n + 1)))
     fun n ↦ D.apply_smodEq_of_smodEq (f.property (Nat.le_succ (n + 1)))
 
-/-- The underlying function of `Derivation.adicCompletion`, through a choice of Cauchy
+/-- The underlying function of {forward}`Derivation.adicCompletion`, through a choice of Cauchy
 representative. -/
 private noncomputable def adicCompletionFun (D : Derivation R A M) (x : AdicCompletion I A) :
     AdicCompletion I M :=
@@ -90,9 +97,9 @@ private theorem exists_val_eq (x : AdicCompletion I A) (n : ℕ) :
 
 variable [IsScalarTower R A M]
 
-/-- The extension of an `R`-derivation `D : A → M` to the `I`-adic completions. If `x` is
-represented by `a` modulo `I ^ (n + 1)`, then its image is represented by `D a` modulo `I ^ n`
-(`Derivation.val_adicCompletion_apply`). -/
+/-- The extension of an {lean}`R`-derivation $`D : A \to M` to the {lean}`I`-adic completions. If
+$`x` is represented by $`a` modulo $`I^{n + 1}`, then its image is represented by $`D(a)` modulo
+$`I^n` ({forward}`Derivation.val_adicCompletion_apply`). -/
 noncomputable def adicCompletion (D : Derivation R A M) :
     Derivation R (AdicCompletion I A) (AdicCompletion I M) where
   toFun := adicCompletionFun I D
@@ -122,23 +129,23 @@ noncomputable def adicCompletion (D : Derivation R A M) :
       val_eq_mk_of_le I n.le_succ ha, val_eq_mk_of_le I n.le_succ hb, Ideal.Quotient.mk_eq_mk,
       mk_smul_mk, leibniz, Quotient.mk_add, Quotient.mk_smul]
 
-/-- If `x` is represented by `a` modulo `I ^ (n + 1)`, then `D̂ x` is represented by `D a`
-modulo `I ^ n`. -/
+/-- If {lean}`x` is represented by {lean}`a` modulo $`I^{n + 1}`, then $`\hat{D}(x)` is represented
+by {lean}`D a` modulo $`I^n`. -/
 theorem val_adicCompletion_apply (D : Derivation R A M) {x : AdicCompletion I A} {n : ℕ} {a : A}
     (ha : x.val (n + 1) = Submodule.Quotient.mk a) :
     (D.adicCompletion I x).val n = Submodule.Quotient.mk (D a) :=
   adicCompletionFun_val I D ha
 
-/-- The extension of `D` to the completions agrees with `D` on `A`. -/
+/-- The extension of {lean}`D` to the completions agrees with {lean}`D` on {lean}`A`. -/
 @[simp]
 theorem adicCompletion_of (D : Derivation R A M) (a : A) :
     D.adicCompletion I (of I A a) = of I M (D a) := by
   ext n
   exact D.val_adicCompletion_apply I (of_apply I A a (n + 1))
 
-/-- For a finitely generated ideal `I`, an `R`-derivation of the `I`-adic completion of `A` into
-an `I`-adically separated module, such as the completion of an `A`-module, is determined by its
-values on `A`. -/
+/-- For a finitely generated ideal {lean}`I`, an {lean}`R`-derivation of the {lean}`I`-adic
+completion of {lean}`A` into an {lean}`I`-adically separated module, such as the completion of an
+{lean}`A`-module, is determined by its values on {lean}`A`. -/
 theorem adicCompletion_ext (hI : I.FG) {N : Type*} [AddCommGroup N]
     [Module (AdicCompletion I A) N] [Module R N] [Module A N]
     [IsScalarTower A (AdicCompletion I A) N] [IsHausdorff I N]
@@ -167,8 +174,8 @@ theorem adicCompletion_ext (hI : I.FG) {N : Type*} [AddCommGroup N]
   · rw [map_add]
     exact add_mem hy hz
 
-/-- For a finitely generated ideal `I`, the extension `D̂` is the only derivation of the
-completions agreeing with `D` on `A`. -/
+/-- For a finitely generated ideal {lean}`I`, the extension $`\hat{D}` is the only derivation of the
+completions agreeing with {lean}`D` on {lean}`A`. -/
 theorem eq_adicCompletion (hI : I.FG) (D : Derivation R A M)
     {D' : Derivation R (AdicCompletion I A) (AdicCompletion I M)}
     (h : ∀ a : A, D' (of I A a) = of I M (D a)) : D' = D.adicCompletion I :=
@@ -179,11 +186,13 @@ section IsAdicComplete
 variable {N : Type*} [AddCommGroup N] [Module (AdicCompletion I A) N] [Module A N] [Module R N]
   [IsScalarTower A (AdicCompletion I A) N] [IsScalarTower R A N] [IsAdicComplete I N]
 
-/-- For a finitely generated ideal `I` and an `I`-adically complete module `N` over the
-completion `Â`, an `R`-derivation `D : A → N` extends to an `R`-derivation `Â → N`: the extension
-`Â → N̂` of `D` followed by the inverse of the canonical isomorphism `N ≃ N̂`, which is `Â`-linear
-by `AdicCompletion.of_smul`. By `Derivation.eq_liftAdicCompletion` it is the only derivation
-`Â → N` agreeing with `D` on `A`. -/
+/-- For a finitely generated ideal {lean}`I` and an {lean}`I`-adically complete module {lean}`N`
+over the completion {forward_lean}`Â`, an {lean}`R`-derivation $`D : A \to N` extends to an
+{lean}`R`-derivation {forward_lean}`Â → N`: the extension $`\hat{A} \to \hat{N}` of {lean}`D`
+followed by the inverse of the canonical isomorphism $`N \simeq \hat{N}`, which is
+{forward_lean}`Â`-linear by {name}`AdicCompletion.of_smul`. By
+{forward}`Derivation.eq_liftAdicCompletion` it is the only derivation {forward_lean}`Â → N` agreeing
+with {lean}`D` on {lean}`A`. -/
 noncomputable def liftAdicCompletion (hI : I.FG) (D : Derivation R A N) :
     Derivation R (AdicCompletion I A) N :=
   haveI := IsScalarTower.to₁₃₄ R A (AdicCompletion I A) N
@@ -195,20 +204,22 @@ noncomputable def liftAdicCompletion (hI : I.FG) (D : Derivation R A N) :
         simp [AdicCompletion.of_smul hI] }
   e.compDer (D.adicCompletion I)
 
-/-- The image of `D.liftAdicCompletion I hI x` in the completion `N̂` is `D̂ x`. -/
+/-- The image of {lean}`D.liftAdicCompletion I hI x` in the completion $`\hat{N}` is $`\hat{D}(x)`.
+-/
 @[simp]
 theorem of_liftAdicCompletion (hI : I.FG) (D : Derivation R A N) (x : AdicCompletion I A) :
     of I N (D.liftAdicCompletion I hI x) = D.adicCompletion I x :=
   of_ofLinearEquiv_symm I (D.adicCompletion I x)
 
-/-- The extension of `D : A → N` to the completion agrees with `D` on `A`. -/
+/-- The extension of $`D : A \to N` to the completion agrees with {lean}`D` on {lean}`A`. -/
 @[simp]
 theorem liftAdicCompletion_of (hI : I.FG) (D : Derivation R A N) (a : A) :
     D.liftAdicCompletion I hI (of I A a) = D a :=
   (ofLinearEquiv I N).injective <| by simp
 
-/-- For a finitely generated ideal `I` and an `I`-adically complete `Â`-module `N`, the extension
-`D.liftAdicCompletion I hI` is the only derivation `Â → N` agreeing with `D` on `A`. -/
+/-- For a finitely generated ideal {lean}`I` and an {lean}`I`-adically complete
+{forward_lean}`Â`-module {lean}`N`, the extension {lean}`D.liftAdicCompletion I hI` is the only
+derivation {forward_lean}`Â → N` agreeing with {lean}`D` on {lean}`A`. -/
 theorem eq_liftAdicCompletion (hI : I.FG) (D : Derivation R A N)
     {D' : Derivation R (AdicCompletion I A) N} (h : ∀ a : A, D' (of I A a) = D a) :
     D' = D.liftAdicCompletion I hI :=

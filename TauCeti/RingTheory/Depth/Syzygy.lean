@@ -21,7 +21,7 @@ lemma for {name}`ModuleCat.depth` of short exact sequences. In particular,
 bounds {name}`Ideal.depth` of each syzygy in a finite segment of a finitely generated projective
 resolution. Both bounds also apply beyond the length, where the syzygy stays at its final value and
 the term at the length is that final syzygy. No minimality condition is needed, and the depth
-convention for the zero module is `⊤`.
+convention for the zero module is {lean}`(⊤ : ℕ∞)`.
 -/
 
 public section
@@ -70,8 +70,9 @@ theorem inf_depth_add_le_depth_syzygy [Small.{v} R]
         _ ≤ N.depth K + j := add_le_add_left hstep _
 
 /-- If the first {lean}`j` resolving terms are finitely generated projectives, the {lean}`j`-th
-syzygy has depth along {lean}`I` at least `min (I.depth R) (I.depth M + j)`. For
-{lean}`j ≤ r.length` the final syzygy need not be projective. -/
+syzygy has depth along {lean}`I` at least
+{lean}`min (Ideal.depth.{u, u} I (ModuleCat.of R R)) (I.depth M + j)`. For {lean}`j ≤ r.length` the
+final syzygy need not be projective. -/
 theorem inf_depth_add_le_depth_syzygy_of_projective [Small.{v} R]
     (r : (ExactStructure.abelian (ModuleCat.{v} R)).FiniteResolution P M) (I : Ideal R) {j : ℕ}
     (hterm : ∀ i < j, Module.Finite R (r.term i) ∧ Module.Projective R (r.term i)) :

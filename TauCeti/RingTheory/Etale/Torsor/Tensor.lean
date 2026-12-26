@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Algebra.TensorProduct.MulSemiringAction
 public import TauCeti.RingTheory.Etale.Torsor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of finite étale torsors
 
-If `B` is a finite étale `G`-torsor and `C` a finite étale `H`-torsor over `A`, then `B ⊗[A] C`
-is a finite étale `(G × H)`-torsor over `A`, with `G × H` acting factorwise
-(`Algebra.TensorProduct.prodMulSemiringAction`). Geometrically, the fibre product over `Spec A`
-of a `G`-torsor and an `H`-torsor is a `(G × H)`-torsor.
+If $`B` is a finite étale $`G`-torsor and $`C` a finite étale $`H`-torsor over $`A`, then
+$`B \otimes_{A} C` is a finite étale $`(G \times H)`-torsor over $`A`, with $`G \times H` acting
+factorwise ({name}`Algebra.TensorProduct.prodMulSemiringAction`). Geometrically, the fibre product
+over $`\operatorname{Spec} A` of a $`G`-torsor and an $`H`-torsor is a $`(G \times H)`-torsor.
 
-Iterating this gives the torsors `B₁ ⊗[A] ⋯ ⊗[A] Bₙ` under `G₁ × ⋯ × Gₙ`, as used for the levels of
-the tower of finite étale torsors splitting every finite étale `A`-algebra.
+Iterating this gives the torsors $`B_1 \otimes_{A} \cdots \otimes_{A} B_n` under
+$`G_1 \times \cdots \times G_n`, as used for the levels of the tower of finite étale torsors
+splitting every finite étale $`A`-algebra.
 
 ## Main results
 
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.tensor`: `B ⊗[A] C` is a `(G × H)`-torsor over `A`.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.tensor`: $`B \otimes_{A} C` is a
+  $`(G \times H)`-torsor over $`A`.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, Theorem 1.3.
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 15.3.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, Theorem 1.3.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 15.3.
 -/
 
 public section
@@ -43,10 +48,12 @@ variable {G H A B C : Type*} [Group G] [Group H] [Finite G] [Finite H] [CommRing
   [MulSemiringAction H C] [SMulCommClass H A C]
 
 attribute [local instance] Algebra.TensorProduct.prodMulSemiringAction in
-/-- **Tensor product of torsors.** If `B` is a finite étale `G`-torsor and `C` a finite étale
-`H`-torsor over `A`, then `B ⊗[A] C` is a finite étale `(G × H)`-torsor over `A`, with `G × H`
-acting factorwise (`Algebra.TensorProduct.prodMulSemiringAction`). Geometrically, the fibre
-product of a `G`-torsor and an `H`-torsor over `Spec A` is a `(G × H)`-torsor. -/
+/-- *Tensor product of torsors.* If {lean}`B` is a finite étale {lean}`G`-torsor and {lean}`C` a
+finite étale {lean}`H`-torsor over {lean}`A`, then $`B \otimes_{A} C` is a finite étale
+$`(G \times H)`-torsor over {lean}`A`, with $`G \times H` acting factorwise
+({name}`Algebra.TensorProduct.prodMulSemiringAction`). Geometrically, the fibre product of a
+{lean}`G`-torsor and an {lean}`H`-torsor over $`\operatorname{Spec} A` is a $`(G \times H)`-torsor.
+-/
 instance tensor [hB : IsFiniteEtaleTorsor G A B] [hC : IsFiniteEtaleTorsor H A C] :
     IsFiniteEtaleTorsor (G × H) A (B ⊗[A] C) := by
   obtain ⟨_, _, hGB⟩ := isFiniteEtaleTorsor_iff.mp hB

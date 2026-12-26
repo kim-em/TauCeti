@@ -13,16 +13,18 @@ import Mathlib.RingTheory.Spectrum.Prime.Chevalley
 import TauCeti.Algebra.Colimit.Ring.Ideal
 public import TauCeti.RingTheory.RingHom.FaithfullyFlat
 
+set_option doc.verso true
+
 /-!
 # Faithful flatness at a finite stage
 
-Let `S` be a flat finitely presented algebra over `A`, and let `B` be a directed system of
-`A`-algebras. If the base change of `S` to the colimit is faithfully flat, then its base change
+Let $`S` be a flat finitely presented algebra over $`A`, and let $`B` be a directed system of
+$`A`-algebras. If the base change of $`S` to the colimit is faithfully flat, then its base change
 to some stage above any prescribed stage is faithfully flat.
 
 The proof follows the paragraph establishing eventual faithful flatness in the proof of
-Stacks, Lemma 35.14.1 (02KK). The spectral image of `S` is open. Its closed complement is cut
-out by an ideal whose extension to the colimit is the unit ideal. Membership of `1` in that
+Stacks, Lemma 35.14.1 (02KK). The spectral image of $`S` is open. Its closed complement is cut
+out by an ideal whose extension to the colimit is the unit ideal. Membership of $`1` in that
 ideal descends to a finite stage.
 
 ## References

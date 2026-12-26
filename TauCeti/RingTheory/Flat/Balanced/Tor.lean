@@ -14,40 +14,45 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Tor
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.LongExact
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.SingleObj
 import TauCeti.RingTheory.Flat.Balanced.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensor and `Tor` tests for flat modules over a ring
+# Tensor and $`\operatorname{Tor}` tests for flat modules over a ring
 
-For a left module `M` over a ring `A`, the following are equivalent
-(`TauCeti.Module.balancedFlat_tfae`):
+For a left module $`M` over a ring $`A`, the following are equivalent
+({forward}`TauCeti.Module.balancedFlat_tfae`):
 
-1. `M` is flat (`TauCeti.Module.BalancedFlat A M`): `I ⊗_A M → A ⊗_A M` is injective for every
-   finitely generated right ideal `I`;
-2. `I ⊗_A M → A ⊗_A M` is injective for every right ideal `I`;
-3. `- ⊗_A M` preserves injectivity of maps of right modules;
-4. `Tor_1^A(N, M) = 0` for every right module `N`;
-5. `Tor_1^A(A ⧸ I, M) = 0` for every finitely generated right ideal `I`;
-6. (Lambek) the character module `Hom_ℤ(M, ℚ ⧸ ℤ)` is an injective right module.
+1. $`M` is flat ({name}`TauCeti.Module.BalancedFlat` of $`A` and $`M`):
+   $`I \otimes_A M \to A \otimes_A M` is injective for every finitely generated right ideal $`I`;
+2. $`I \otimes_A M \to A \otimes_A M` is injective for every right ideal $`I`;
+3. $`- \otimes_A M` preserves injectivity of maps of right modules;
+4. $`\operatorname{Tor}_1^A(N, M) = 0` for every right module $`N`;
+5. $`\operatorname{Tor}_1^A(A / I, M) = 0` for every finitely generated right ideal $`I`;
+6. (Lambek) the character module $`\operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q} / \mathbb{Z})` is
+   an injective right module.
 
-A flat module also has `Tor_{n+1}^A(N, M) = 0` for all `n`
-(`TauCeti.Module.BalancedFlat.isZero_balancedTor_succ`). The cyclic test (5) ⇒ (1) holds in
-every module universe `v` with `A` small in `v`, testing against `Shrink.{v} (A ⧸ I)`
-(`TauCeti.Module.balancedFlat_of_isZero_balancedTor_one_shrink_quotient`). The `Tor` statements
-hold for `BalancedTor R A` over any commutative ring `R` with `A` an `R`-algebra, since the
-vanishing of `BalancedTor R A` does not depend on `R`.
+A flat module also has $`\operatorname{Tor}_{n+1}^A(N, M) = 0` for all $`n`
+({forward}`TauCeti.Module.BalancedFlat.isZero_balancedTor_succ`). The cyclic test (5) ⇒ (1) holds in
+every module universe $`v` with $`A` small in $`v`, testing against {name}`Shrink` of $`A / I` in
+universe $`v` ({forward}`TauCeti.Module.balancedFlat_of_isZero_balancedTor_one_shrink_quotient`).
+The $`\operatorname{Tor}` statements hold for $`\operatorname{BalancedTor}(R, A)` over any
+commutative ring $`R` with $`A` an $`R`-algebra, since the vanishing of {name}`TauCeti.BalancedTor`
+for $`R` and $`A` does not depend on $`R`.
 
 Everything is deduced from the corresponding statements for modules over the one-object category
-`SingleObj Aᵐᵒᵖ` (`TauCeti.ModCat.flat_tfae`), through the identification of flatness
-(`TauCeti.Module.balancedFlat_iff_flat_singleObj`), of tensor products
-(`ModuleCat.mono_tensor_map_app_iff_injective_rTensor`), of `Tor`
-(`TauCeti.isZero_balancedTor_obj_obj_iff`), and of character modules
-(`TauCeti.Module.balancedFlat_iff_injective_characterModule`).
+$`\operatorname{SingleObj}(A^{\mathrm{op}})` ({name}`TauCeti.ModCat.flat_tfae`), through the
+identification of flatness ({name}`TauCeti.Module.balancedFlat_iff_flat_singleObj`), of tensor
+products ({name}`ModuleCat.mono_tensor_map_app_iff_injective_rTensor`), of $`\operatorname{Tor}`
+({name}`TauCeti.isZero_balancedTor_obj_obj_iff`), and of character modules
+({name}`TauCeti.Module.balancedFlat_iff_injective_characterModule`).
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   (4.9) and (4.12), pp. 125–126.
-* J. Lambek, *A module is flat if and only if its character module is injective*, Canad. Math. Bull.
+* J. Lambek, _A module is flat if and only if its character module is injective_, Canad. Math. Bull.
   7 (1964), 237–243, Theorem, p. 239.
 -/
 
@@ -74,15 +79,15 @@ theorem BalancedFlat.injective_rTensor [BalancedFlat A M] {P Q : Type u} [AddCom
 
 variable (R : Type*) [CommRing R] [Algebra R A]
 
-/-- The higher `Tor` groups against a flat left module vanish. -/
+/-- The higher $`\operatorname{Tor}` groups against a flat left module vanish. -/
 theorem BalancedFlat.isZero_balancedTor_succ [BalancedFlat A M] (n : ℕ)
     (N : ModuleCat.{u} Aᵐᵒᵖ) : IsZero (((BalancedTor R A (n + 1)).obj N).obj (.of A M)) := by
   have := balancedFlat_iff_flat_singleObj.mp ‹BalancedFlat A M›
   exact (isZero_balancedTor_obj_obj_iff R A (n + 1) N _).mpr (ModCat.Flat.isZero_tor_succ n _)
 
-/-- A left module `N` in any universe `v` in which `A` is small is flat as soon as
-`Tor_1(A ⧸ I, N)` vanishes for every finitely generated right ideal `I`, the quotient being
-shrunk to `v`. -/
+/-- A left module {lean}`N` in any universe $`v` in which {lean}`A` is small is flat as soon as
+$`\operatorname{Tor}_1(A / I, N)` vanishes for every finitely generated right ideal $`I`, the
+quotient being shrunk to $`v`. -/
 theorem balancedFlat_of_isZero_balancedTor_one_shrink_quotient [Small.{v} A] {N : Type v}
     [AddCommGroup N] [Module A N]
     (h : ∀ I : Submodule Aᵐᵒᵖ A, I.FG →
@@ -112,8 +117,8 @@ theorem balancedFlat_of_isZero_balancedTor_one_shrink_quotient [Small.{v} A] {N 
   rw [hcomp]
   exact (rTensor_injective eA).comp (hf.comp (rTensor_injective eI.symm))
 
-/-- A left module `M` is flat as soon as `Tor_1(A ⧸ I, M)` vanishes for every finitely generated
-right ideal `I`. -/
+/-- A left module {lean}`M` is flat as soon as $`\operatorname{Tor}_1(A / I, M)` vanishes for every
+finitely generated right ideal $`I`. -/
 theorem balancedFlat_of_isZero_balancedTor_one_quotient
     (h : ∀ I : Submodule Aᵐᵒᵖ A, I.FG →
       IsZero (((BalancedTor R A 1).obj (.of Aᵐᵒᵖ (A ⧸ I))).obj (.of A M))) :
@@ -121,7 +126,7 @@ theorem balancedFlat_of_isZero_balancedTor_one_quotient
   balancedFlat_of_isZero_balancedTor_one_shrink_quotient R fun I hI ↦ (h I hI).of_iso
     (((BalancedTor R A 1).mapIso (Shrink.linearEquiv.{u} Aᵐᵒᵖ (A ⧸ I)).toModuleIso).app _)
 
-/-- A left module is flat if and only if `Tor_1` against it vanishes. -/
+/-- A left module is flat if and only if $`\operatorname{Tor}_1` against it vanishes. -/
 theorem balancedFlat_iff_forall_isZero_balancedTor_one :
     BalancedFlat A M ↔
       ∀ N : ModuleCat.{u} Aᵐᵒᵖ, IsZero (((BalancedTor R A 1).obj N).obj (.of A M)) :=
@@ -129,10 +134,12 @@ theorem balancedFlat_iff_forall_isZero_balancedTor_one :
     fun h ↦ balancedFlat_of_isZero_balancedTor_one_quotient R fun _ _ ↦ h _⟩
 
 variable (M) in
-/-- **Flatness tests over a ring.** A left `A`-module `M` is flat if and only if `- ⊗_A M` is
-injective on all right ideals, if and only if it preserves injective maps, if and only if
-`Tor_1(-, M)` vanishes, if and only if `Tor_1(A ⧸ I, M)` vanishes for finitely generated right
-ideals `I`, if and only if (Lambek) its character module is injective. -/
+/-- *Flatness tests over a ring.* A left {lean}`A`-module {lean}`M` is flat if and only if
+$`- \otimes_A M` is injective on all right ideals, if and only if it preserves injective maps, if
+and only if $`\operatorname{Tor}_1(-, M)` vanishes, if and only if $`\operatorname{Tor}_1(A / I, M)`
+vanishes for finitely generated right ideals $`I`, if and only if (Lambek) its character module is
+injective.
+-/
 theorem balancedFlat_tfae : List.TFAE
     [BalancedFlat A M,
       ∀ I : Submodule Aᵐᵒᵖ A, Function.Injective (rTensor ℤ M I.subtype),

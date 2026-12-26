@@ -14,73 +14,81 @@ import Mathlib.RingTheory.Flat.Equalizer
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of base-change maps along flat ring maps
 
-Let `S` be a flat `R`-algebra. Mathlib's `IsBaseChange.of_left_exact` says that kernels commute
-with base change from `R` to `S`: in a commutative diagram with left exact rows
+Let $`S` be a flat $`R`-algebra. Mathlib's {name}`IsBaseChange.of_left_exact` says that kernels
+commute with base change from $`R` to $`S`: in a commutative diagram with left exact rows
 
-```text
+```
 0 → M₁ --f--> M₂ --g--> M₃
     |h₁       |h₂       |h₃
     v         v         v
 0 → N₁ --f'-> N₂ --g'-> N₃
 ```
 
-of `R`-modules `Mᵢ` and `S`-modules `Nᵢ`, if `h₂` and `h₃` are base changes, so is `h₁`. This file
-records the weaker hypotheses that suffice, in the form used to compare sections of sheaves over
-covers whose overlaps are only partially controlled:
+of $`R`-modules $`M_i` and $`S`-modules $`N_i`, if $`h_2` and $`h_3` are base changes, so is $`h_1`.
+This file records the weaker hypotheses that suffice, in the form used to compare sections of
+sheaves over covers whose overlaps are only partially controlled:
 
-* if `f` is injective and `h₂` is a base change, the induced map `S ⊗[R] M₁ → N₁` is injective;
-* if `h₂` is a base change and the induced map `S ⊗[R] M₃ → N₃` is only injective, then `h₁` is
-  still a base change.
+* if $`f` is injective and $`h_2` is a base change, the induced map $`S \otimes_{R} M_1 \to N_1` is
+  injective;
+* if $`h_2` is a base change and the induced map $`S \otimes_{R} M_3 \to N_3` is only injective,
+  then $`h_1` is still a base change.
 
-Flatness of `S` can also be traded for flatness of `M₃`: if the top row is a short exact sequence
-`0 → M₁ → M₂ → M₃ → 0` with `M₃` flat, then it stays exact after tensoring with any `S`, so `h₁`
-is a base change for every `R`-algebra `S`. This is the form in which the kernel of a surjective
-Čech differential onto flat modules commutes with arbitrary base change.
+Flatness of $`S` can also be traded for flatness of $`M_3`: if the top row is a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0` with $`M_3` flat, then it stays exact after tensoring with any
+$`S`, so $`h_1` is a base change for every $`R`-algebra $`S`. This is the form in which the kernel
+of a surjective Čech differential onto flat modules commutes with arbitrary base change.
 
-For compatible pairs `ker (f.coprod (-g))`, projection to the second factor also has an
-injective scalar-extension comparison if the comparisons for `f` and for multiplication on
-`ker g` are injective. Dually, that comparison is surjective if the comparison for `f` is
-surjective and multiplication on the cokernel of `g` is injective. These are the linear-algebra
-steps in formal gluing
-([Stacks, Proposition 15.91.16](https://stacks.math.columbia.edu/tag/05ER)).
+For compatible pairs $`\ker(\operatorname{coprod}(f, -g))`, projection to the second factor also has
+an injective scalar-extension comparison if the comparisons for $`f` and for multiplication on
+$`\ker g` are injective. Dually, that comparison is surjective if the comparison for $`f` is
+surjective and multiplication on the cokernel of $`g` is injective. These are the linear-algebra
+steps in formal gluing ([Stacks, Proposition 15.91.16](https://stacks.math.columbia.edu/tag/05ER)).
 
-For a finitely generated `R`-module `M`, the first criterion compares `Hom_R(M, N)` with
-`Hom_R(Rⁿ, N)` along a surjection `Rⁿ → M`, and shows that the comparison map
-`S ⊗[R] Hom_R(M, N) → Hom_S(S ⊗[R] M, S ⊗[R] N)` is injective. Mathlib's
-`Module.FinitePresentation.isBaseChange_map` shows that it is bijective when `M` is finitely
-presented; injectivity needs only finite generation
-([Stacks, Lemma 10.10.2](https://stacks.math.columbia.edu/tag/087R)). Applied to endomorphisms,
-it shows that an algebra acting faithfully on a finitely generated module still acts faithfully
-after flat base change.
+For a finitely generated $`R`-module $`M`, the first criterion compares
+$`\operatorname{Hom}_R(M, N)` with $`\operatorname{Hom}_R(R^n, N)` along a surjection $`R^n \to M`,
+and shows that the comparison map
+$`S \otimes_{R} \operatorname{Hom}_R(M, N) \to \operatorname{Hom}_S(S \otimes_{R} M, S \otimes_{R} N)`
+is injective. Mathlib's {name}`Module.FinitePresentation.isBaseChange_map` shows that it is
+bijective when $`M` is finitely presented; injectivity needs only finite generation ([Stacks, Lemma
+10.10.2](https://stacks.math.columbia.edu/tag/087R)). Applied to endomorphisms, it shows that an
+algebra acting faithfully on a finitely generated module still acts faithfully after flat base
+change.
 
-Mathlib's `Module.Flat.eqLocus_lTensor_eq` says that equalizers commute with flat base change.
-In the language of base change maps: if `i : M → M'` and `j : N → N'` are base changes along a flat
-`R → S` and the `S`-linear maps `f' g' : M' → N'` restrict along `i` to `j ∘ f` and `j ∘ g`, then
-the equalizer of `f'` and `g'` is the `S`-span of the image under `i` of the equalizer of `f` and
-`g`. This is the form in which faithfully flat descent produces invariant elements.
+Mathlib's {name}`Module.Flat.eqLocus_lTensor_eq` says that equalizers commute with flat base change.
+In the language of base change maps: if $`i : M \to M'` and $`j : N \to N'` are base changes along a
+flat $`R \to S` and the $`S`-linear maps $`f' g' : M' \to N'` restrict along $`i` to $`j \circ f`
+and $`j \circ g`, then the equalizer of $`f'` and $`g'` is the $`S`-span of the image under $`i` of
+the equalizer of $`f` and $`g`. This is the form in which faithfully flat descent produces invariant
+elements.
 
 ## Main results
 
-* `LinearMap.liftBaseChange_injective_of_isBaseChange`: injectivity of `S ⊗[R] M₁ → N₁`.
-* `LinearMap.injective_liftBaseChange_snd_ker_coprod`: injectivity of the comparison from
+* {forward}`LinearMap.liftBaseChange_injective_of_isBaseChange`: injectivity of
+  $`S \otimes_{R} M_1 \to N_1`.
+* {forward}`LinearMap.injective_liftBaseChange_snd_ker_coprod`: injectivity of the comparison from
   compatible pairs to the second factor.
-* `LinearMap.surjective_liftBaseChange_snd_ker_coprod`: surjectivity of that comparison.
-* `LinearMap.tensorProduct_injective`: for flat `S` and finitely generated `M`, the comparison
-  map `S ⊗[R] Hom_R(M, N) → Hom_S(S ⊗[R] M, S ⊗[R] N)` is injective.
-* `IsBaseChange.of_left_exact_of_lTensor`: the five-lemma criterion for an arbitrary `R`-algebra
-  `S`, assuming that tensoring the top row with `S` keeps it left exact.
-* `IsBaseChange.of_left_exact_of_injective`: the variant of `IsBaseChange.of_left_exact` with an
-  injective right base-change map.
-* `IsBaseChange.of_left_exact_of_surjective`: the variant for an arbitrary `R`-algebra `S`, when
-  the top row is short exact with flat right term.
-* `IsBaseChange.span_image_inf_of_flat`: along a flat ring map, spans of images under a base change
-  map commute with intersections.
-* `IsBaseChange.eqLocus_eq_span_image_of_flat`: along a flat ring map, the equalizer of two maps
-  between base changes is spanned by the image of the equalizer of the maps they extend.
+* {forward}`LinearMap.surjective_liftBaseChange_snd_ker_coprod`: surjectivity of that comparison.
+* {forward}`LinearMap.tensorProduct_injective`: for flat $`S` and finitely generated $`M`, the
+  comparison map
+  $`S \otimes_{R} \operatorname{Hom}_R(M, N) \to \operatorname{Hom}_S(S \otimes_{R} M, S \otimes_{R} N)`
+  is injective.
+* {forward}`IsBaseChange.of_left_exact_of_lTensor`: the five-lemma criterion for an arbitrary
+  $`R`-algebra $`S`, assuming that tensoring the top row with $`S` keeps it left exact.
+* {forward}`IsBaseChange.of_left_exact_of_injective`: the variant of
+  {name}`IsBaseChange.of_left_exact` with an injective right base-change map.
+* {forward}`IsBaseChange.of_left_exact_of_surjective`: the variant for an arbitrary $`R`-algebra
+  $`S`, when the top row is short exact with flat right term.
+* {forward}`IsBaseChange.span_image_inf_of_flat`: along a flat ring map, spans of images under a
+  base change map commute with intersections.
+* {forward}`IsBaseChange.eqLocus_eq_span_image_of_flat`: along a flat ring map, the equalizer of two
+  maps between base changes is spanned by the image of the equalizer of the maps they extend.
 -/
 
 public section
@@ -98,8 +106,9 @@ variable {M₁ M₂ M₃ N₁ N₂ N₃ : Type*} [AddCommGroup M₁] [AddCommGro
   {h₁ : M₁ →ₗ[R] N₁} {h₂ : M₂ →ₗ[R] N₂} {h₃ : M₃ →ₗ[R] N₃}
   {f : M₁ →ₗ[R] M₂} {g : M₂ →ₗ[R] M₃} {f' : N₁ →ₗ[S] N₂} {g' : N₂ →ₗ[S] N₃}
 
-/-- Let `S` be flat over `R` and let `f : M₁ → M₂` be injective. If `h₂ : M₂ → N₂` is a base change
-and `h₂ ∘ f = f' ∘ h₁`, then the map `S ⊗[R] M₁ → N₁` induced by `h₁` is injective. -/
+/-- Let {lean}`S` be flat over {lean}`R` and let $`f : M_1 \to M_2` be injective. If
+$`h_2 : M_2 \to N_2` is a base change and $`h_2 \circ f = f' \circ h_1`, then the map
+$`S \otimes_{R} M_1 \to N_1` induced by {lean}`h₁` is injective. -/
 theorem LinearMap.liftBaseChange_injective_of_isBaseChange [Module.Flat R S]
     (comm : h₂.comp f = (f'.restrictScalars R).comp h₁) (isb₂ : IsBaseChange S h₂)
     (inj : Function.Injective f) : Function.Injective (h₁.liftBaseChange S) := by
@@ -108,13 +117,15 @@ theorem LinearMap.liftBaseChange_injective_of_isBaseChange [Module.Flat R S]
     LinearMap.coe_comp, LinearMap.baseChange_eq_lTensor]
   exact isb₂.liftBaseChange_injective.comp (Module.Flat.lTensor_preserves_injective_linearMap f inj)
 
-/-- **Kernels commute with base change when tensoring keeps the top row left exact.** Let `S` be
-any `R`-algebra, and consider a commutative diagram with rows `M₁ → M₂ → M₃` of `R`-modules and a
-left exact row `0 → N₁ → N₂ → N₃` of `S`-modules. If the tensored row
-`0 → S ⊗[R] M₁ → S ⊗[R] M₂ → S ⊗[R] M₃` is left exact, `h₂ : M₂ → N₂` is a base change and the map
-`S ⊗[R] M₃ → N₃` induced by `h₃` is injective, then `h₁ : M₁ → N₁` is a base change. The variants
-`IsBaseChange.of_left_exact_of_injective` and `IsBaseChange.of_left_exact_of_surjective` supply
-the exactness of the tensored row from flatness of `S` or of `M₃`. -/
+/-- *Kernels commute with base change when tensoring keeps the top row left exact.* Let {lean}`S` be
+any {lean}`R`-algebra, and consider a commutative diagram with rows $`M_1 \to M_2 \to M_3` of
+{lean}`R`-modules and a left exact row $`0 \to N_1 \to N_2 \to N_3` of {lean}`S`-modules. If the
+tensored row $`0 \to S \otimes_{R} M_1 \to S \otimes_{R} M_2 \to S \otimes_{R} M_3` is left exact,
+$`h_2 : M_2 \to N_2` is a base change and the map $`S \otimes_{R} M_3 \to N_3` induced by {lean}`h₃`
+is injective, then $`h_1 : M_1 \to N_1` is a base change. The variants
+{forward}`IsBaseChange.of_left_exact_of_injective` and
+{forward}`IsBaseChange.of_left_exact_of_surjective` supply the exactness of the tensored row from
+flatness of {lean}`S` or of {lean}`M₃`. -/
 theorem IsBaseChange.of_left_exact_of_lTensor
     (comm₁ : h₂.comp f = (f'.restrictScalars R).comp h₁)
     (comm₂ : h₃.comp g = (g'.restrictScalars R).comp h₂)
@@ -135,11 +146,12 @@ theorem IsBaseChange.of_left_exact_of_lTensor
     · exact isb₂.liftBaseChange_bijective
   exact IsBaseChange.iff_liftBaseChange_bijective.2 hb
 
-/-- **Kernels commute with flat base change**, with an injective comparison on the right. Let `S`
-be flat over `R`, and consider a commutative diagram with left exact rows
-`0 → M₁ → M₂ → M₃` of `R`-modules and `0 → N₁ → N₂ → N₃` of `S`-modules. If `h₂ : M₂ → N₂` is a
-base change and the map `S ⊗[R] M₃ → N₃` induced by `h₃` is injective, then `h₁ : M₁ → N₁` is a
-base change. Compare `IsBaseChange.of_left_exact`, which assumes that `h₃` is a base change. -/
+/-- *Kernels commute with flat base change*, with an injective comparison on the right. Let
+{lean}`S` be flat over {lean}`R`, and consider a commutative diagram with left exact rows
+$`0 \to M_1 \to M_2 \to M_3` of {lean}`R`-modules and $`0 \to N_1 \to N_2 \to N_3` of
+{lean}`S`-modules. If $`h_2 : M_2 \to N_2` is a base change and the map $`S \otimes_{R} M_3 \to N_3`
+induced by {lean}`h₃` is injective, then $`h_1 : M_1 \to N_1` is a base change. Compare
+{name}`IsBaseChange.of_left_exact`, which assumes that {lean}`h₃` is a base change. -/
 theorem IsBaseChange.of_left_exact_of_injective [Module.Flat R S]
     (comm₁ : h₂.comp f = (f'.restrictScalars R).comp h₁)
     (comm₂ : h₃.comp g = (g'.restrictScalars R).comp h₂)
@@ -150,12 +162,13 @@ theorem IsBaseChange.of_left_exact_of_injective [Module.Flat R S]
     (Module.Flat.lTensor_exact S exact₁)
     (Module.Flat.lTensor_preserves_injective_linearMap f inj₁) exact₂ inj₂
 
-/-- **Kernels of surjections onto flat modules commute with base change.** Let `S` be any
-`R`-algebra, and consider a commutative diagram whose top row `0 → M₁ → M₂ → M₃ → 0` is a short
-exact sequence of `R`-modules with `M₃` flat, and whose bottom row `0 → N₁ → N₂ → N₃` is a left
-exact sequence of `S`-modules. If `h₂ : M₂ → N₂` is a base change and the map `S ⊗[R] M₃ → N₃`
-induced by `h₃` is injective, then `h₁ : M₁ → N₁` is a base change. Compare
-`IsBaseChange.of_left_exact_of_injective`, which assumes `S` flat instead. -/
+/-- *Kernels of surjections onto flat modules commute with base change.* Let {lean}`S` be any
+{lean}`R`-algebra, and consider a commutative diagram whose top row
+$`0 \to M_1 \to M_2 \to M_3 \to 0` is a short exact sequence of {lean}`R`-modules with {lean}`M₃`
+flat, and whose bottom row $`0 \to N_1 \to N_2 \to N_3` is a left exact sequence of
+{lean}`S`-modules. If $`h_2 : M_2 \to N_2` is a base change and the map $`S \otimes_{R} M_3 \to N_3`
+induced by {lean}`h₃` is injective, then $`h_1 : M_1 \to N_1` is a base change. Compare
+{name}`IsBaseChange.of_left_exact_of_injective`, which assumes {lean}`S` flat instead. -/
 theorem IsBaseChange.of_left_exact_of_surjective [Module.Flat R M₃]
     (comm₁ : h₂.comp f = (f'.restrictScalars R).comp h₁)
     (comm₂ : h₃.comp g = (g'.restrictScalars R).comp h₂)
@@ -287,10 +300,12 @@ section Hom
 
 variable (R) (M N : Type*) [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **Flat base change of `Hom` out of a finitely generated module.** For a flat `R`-algebra `S`
-and a finitely generated `R`-module `M`, the comparison map
-`S ⊗[R] Hom_R(M, N) → Hom_S(S ⊗[R] M, S ⊗[R] N)`, `s ⊗ φ ↦ s • φ.baseChange S`, is injective.
-When `M` is finitely presented it is bijective (`Module.FinitePresentation.isBaseChange_map`). -/
+/-- *Flat base change of $`\operatorname{Hom}` out of a finitely generated module.* For a flat
+{lean}`R`-algebra {lean}`S` and a finitely generated {lean}`R`-module {lean}`M`, the comparison map
+$`S \otimes_{R} \operatorname{Hom}_R(M, N) \to \operatorname{Hom}_S(S \otimes_{R} M, S \otimes_{R} N)`,
+$`s \otimes \varphi \mapsto s \cdot \operatorname{baseChange}_S(\varphi)`, is injective. When
+{lean}`M` is finitely presented it is bijective
+({name}`Module.FinitePresentation.isBaseChange_map`). -/
 theorem LinearMap.tensorProduct_injective [Module.Flat R S] [Module.Finite R M] :
     Function.Injective (LinearMap.tensorProduct R S M N) := by
   obtain ⟨n, g, hg⟩ := Module.Finite.exists_fin' R M
@@ -318,8 +333,10 @@ section Inf
 variable {S} {M N : Type*} [Module.Flat R S] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] [Module S N] [IsScalarTower R S N] {ρ : M →ₗ[R] N}
 
-/-- Along a flat ring map `R → S`, spans of images under a base change map `ρ : M → N` commute with
-intersections: `span S (ρ(P₁ ⊓ P₂)) = span S (ρ(P₁)) ⊓ span S (ρ(P₂))`. -/
+/-- Along a flat ring map $`R \to S`, spans of images under a base change map $`\rho : M \to N`
+commute with intersections:
+$`\operatorname{span}(S, \rho(P_1 \sqcap P_2)) = \operatorname{span}(S, \rho(P_1)) \sqcap \operatorname{span}(S, \rho(P_2))`.
+-/
 theorem IsBaseChange.span_image_inf_of_flat (hρ : IsBaseChange S ρ) (P₁ P₂ : Submodule R M) :
     Submodule.span S (ρ '' ↑(P₁ ⊓ P₂)) =
       Submodule.span S (ρ '' P₁) ⊓ Submodule.span S (ρ '' P₂) := by
@@ -336,11 +353,12 @@ variable {S} {M N M' N' : Type*} [Module.Flat R S] [AddCommGroup M] [Module R M]
   [AddCommGroup N'] [Module R N'] [Module S N'] [IsScalarTower R S N']
   {i : M →ₗ[R] M'} {j : N →ₗ[R] N'}
 
-/-- **Equalizers commute with flat base change.** Let `S` be a flat `R`-algebra, `i : M → M'` and
-`j : N → N'` base changes along `R → S`, and `f g : M → N` and `f' g' : M' → N'` linear maps with
-`f' ∘ i = j ∘ f` and `g' ∘ i = j ∘ g`. Then the equalizer of `f'` and `g'` is the `S`-span of the
-image under `i` of the equalizer of `f` and `g`. This is the form of Mathlib's
-`Module.Flat.eqLocus_lTensor_eq` for maps that are only known to be base changes. -/
+/-- *Equalizers commute with flat base change.* Let {lean}`S` be a flat {lean}`R`-algebra,
+$`i : M \to M'` and $`j : N \to N'` base changes along $`R \to S`, and $`f g : M \to N` and
+$`f' g' : M' \to N'` linear maps with $`f' \circ i = j \circ f` and $`g' \circ i = j \circ g`. Then
+the equalizer of {lean}`f'` and {lean}`g'` is the {lean}`S`-span of the image under {lean}`i` of the
+equalizer of {lean}`f` and {lean}`g`. This is the form of Mathlib's
+{name}`Module.Flat.eqLocus_lTensor_eq` for maps that are only known to be base changes. -/
 theorem IsBaseChange.eqLocus_eq_span_image_of_flat (hi : IsBaseChange S i)
     (hj : IsBaseChange S j) {f g : M →ₗ[R] N} {f' g' : M' →ₗ[S] N'}
     (hf : ∀ m, f' (i m) = j (f m)) (hg : ∀ m, g' (i m) = j (g m)) :

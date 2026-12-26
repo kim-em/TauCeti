@@ -14,38 +14,44 @@ import Mathlib.RingTheory.Finiteness.Small
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Factorization
 import TauCeti.RingTheory.Flat.Balanced.Closure
 import TauCeti.RingTheory.Flat.Balanced.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective and flat modules over a ring
 
-Over an arbitrary ring `A`, every projective left module is flat
-(`TauCeti.Module.BalancedFlat.of_projective`), and a finitely presented left module is flat
-exactly when it is projective (`TauCeti.Module.BalancedFlat.projective_of_finitePresentation`,
-`TauCeti.Module.balancedFlat_iff_projective_of_finitePresentation`).
+Over an arbitrary ring $`A`, every projective left module is flat
+({forward}`TauCeti.Module.BalancedFlat.of_projective`), and a finitely presented left module is flat
+exactly when it is projective
+({forward}`TauCeti.Module.BalancedFlat.projective_of_finitePresentation`,
+{forward}`TauCeti.Module.balancedFlat_iff_projective_of_finitePresentation`).
 
 The second statement is deduced from the corresponding statement for modules over the one-object
-category `SingleObj Aᵐᵒᵖ`, `TauCeti.ModCat.Flat.projective_of_isFinitelyPresentedFunctor`, through
-the equivalence `TauCeti.moduleCatEquivModCat A`. It identifies flatness
-(`TauCeti.Module.balancedFlat_iff_flat_singleObj`), projectivity
-(`TauCeti.Module.projective_iff_projective_singleObj`) and finite presentation
-(`ModuleCat.isFinitelyPresentedFunctor_moduleCatEquivModCat_iff`). That comparison concerns modules
-in the universe of `A`, so a finitely presented module, being small, is first replaced by its
-`Shrink`. A projective module in an arbitrary universe is a retract of a free module, and is flat
-by the closure of flat modules under direct sums and retracts
-(`TauCeti.Module.BalancedFlat.directSum`, `TauCeti.Module.BalancedFlat.of_retract`), themselves
-deduced from the same closure properties over `SingleObj Aᵐᵒᵖ`.
+category $`\operatorname{SingleObj}(A^{\mathrm{mop}})`,
+{name}`TauCeti.ModCat.Flat.projective_of_isFinitelyPresentedFunctor`, through the equivalence
+{name}`TauCeti.moduleCatEquivModCat` for $`A`. It identifies flatness
+({name}`TauCeti.Module.balancedFlat_iff_flat_singleObj`), projectivity
+({name}`TauCeti.Module.projective_iff_projective_singleObj`) and finite presentation
+({name}`ModuleCat.isFinitelyPresentedFunctor_moduleCatEquivModCat_iff`). That comparison concerns
+modules in the universe of $`A`, so a finitely presented module, being small, is first replaced by
+its {name}`Shrink`. A projective module in an arbitrary universe is a retract of a free module, and
+is flat by the closure of flat modules under direct sums and retracts
+({name}`TauCeti.Module.BalancedFlat.directSum`, {name}`TauCeti.Module.BalancedFlat.of_retract`),
+themselves deduced from the same closure properties over
+$`\operatorname{SingleObj}(A^{\mathrm{mop}})`.
 
 ## Main results
 
-* `TauCeti.Module.BalancedFlat.of_projective`: a projective module is flat.
-* `TauCeti.Module.BalancedFlat.projective_of_finitePresentation`: a finitely presented flat module
-  is projective.
-* `TauCeti.Module.balancedFlat_iff_projective_of_finitePresentation`: a finitely presented
+* {forward}`TauCeti.Module.BalancedFlat.of_projective`: a projective module is flat.
+* {forward}`TauCeti.Module.BalancedFlat.projective_of_finitePresentation`: a finitely presented flat
+  module is projective.
+* {forward}`TauCeti.Module.balancedFlat_iff_projective_of_finitePresentation`: a finitely presented
   module is flat if and only if it is projective.
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   Proposition (4.3), p. 123, and Theorem (4.30), p. 133, for right modules over any ring.
 -/
 

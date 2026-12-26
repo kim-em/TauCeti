@@ -19,67 +19,80 @@ import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.LocalRing.Roots
 import TauCeti.RingTheory.Polynomial.Eisenstein.DiscreteValuationRing
 import TauCeti.RingTheory.Polynomial.Eisenstein.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining a root of a uniformizer to a discrete valuation ring
 
-Let `A` be a discrete valuation ring with fraction field `K` and uniformizer `π`, let `n ≠ 0`, and
-let `L = K(α)` be a field generated over `K` by an `n`-th root `α` of `π`. Then
+Let $`A` be a discrete valuation ring with fraction field $`K` and uniformizer $`\pi`, let
+$`n \ne 0`, and let $`L = K(\alpha)` be a field generated over $`K` by an $`n`-th root $`\alpha` of
+$`\pi`. Then
 
-1. `[L : K] = n`, and the minimal polynomial of `α` over `A` is `X ^ n - π`;
-2. the integral closure `A₁` of `A` in `L` is `A[α]`, so that `A₁` has `A`-power basis `α` of
-   dimension `n` and `A₁ ≅ A[X] ⧸ (X ^ n - π)` by Mathlib's `minpoly.equivAdjoin`;
-3. `A₁` is a discrete valuation ring with uniformizer `α`;
-4. the maximal ideal of `A₁` has ramification index `n` over `A`;
-5. `L` is totally ramified with respect to `A`;
-6. if `n` is invertible in the residue field `κ_A`, then `L` is tamely ramified with respect to
-   `A`, and every intermediate field of `L / K` is `K(α ^ (n / d))` for a divisor `d` of `n`.
+1. $`[L : K] = n`, and the minimal polynomial of $`\alpha` over $`A` is $`X^n - \pi`;
+2. the integral closure $`A_1` of $`A` in $`L` is $`A[\alpha]`, so that $`A_1` has $`A`-power basis
+   $`\alpha` of dimension $`n` and $`A_1 \cong A[X] / (X^n - \pi)` by Mathlib's
+   {name}`minpoly.equivAdjoin`;
+3. $`A_1` is a discrete valuation ring with uniformizer $`\alpha`;
+4. the maximal ideal of $`A_1` has ramification index $`n` over $`A`;
+5. $`L` is totally ramified with respect to $`A`;
+6. if $`n` is invertible in the residue field $`\kappa_A`, then $`L` is tamely ramified with respect
+   to $`A`, and every intermediate field of $`L / K` is $`K(\alpha^{n / d})` for a divisor $`d` of
+   $`n`.
 
-These are parts (1)–(6) of Stacks, Lemma 15.116.2. Parts (1)–(5) hold for every `n ≠ 0`, also
-when the residue characteristic divides `n` and `L / K` is inseparable. The ring-theoretic input
-is that `X ^ n - π` is Eisenstein, so that `A[α]` is a discrete valuation ring with uniformizer
-`α` (`Polynomial.IsEisensteinAt.isDiscreteValuationRing_of_adjoin_eq_top`). Being integrally
-closed and having fraction field `L`, it is then the integral closure of `A` in `L`.
+These are parts (1)–(6) of Stacks, Lemma 15.116.2. Parts (1)–(5) hold for every $`n \ne 0`, also
+when the residue characteristic divides $`n` and $`L / K` is inseparable. The ring-theoretic input
+is that $`X^n - \pi` is Eisenstein, so that $`A[\alpha]` is a discrete valuation ring with
+uniformizer $`\alpha` ({name}`Polynomial.IsEisensteinAt.isDiscreteValuationRing_of_adjoin_eq_top`).
+Being integrally closed and having fraction field $`L`, it is then the integral closure of $`A` in
+$`L`.
 
 Kummer extensions are the building blocks of tame ramification (Stacks, Lemma 15.116.7): a finite
-separable extension `L / K` is tamely ramified with respect to `A` iff it embeds into an extension
-of some `K(π ^ (1 / e))`, with `e` invertible in the residue field of `A`, that is unramified with
-respect to the integral closure `A[π ^ (1 / e)]`. This file proves that such an embedding forces
-tame ramification.
+separable extension $`L / K` is tamely ramified with respect to $`A` iff it embeds into an extension
+of some $`K(\pi^{1 / e})`, with $`e` invertible in the residue field of $`A`, that is unramified
+with respect to the integral closure $`A[\pi^{1 / e}]`. This file proves that such an embedding
+forces tame ramification.
 
 ## Main results
 
-* `TauCeti.IsDiscreteValuationRing.finrank_eq_of_pow_eq_of_irreducible`: `[L : K] = n`, and
-  `TauCeti.IsDiscreteValuationRing.finrank_adjoin_of_pow_eq_of_irreducible`: `[K(α) : K] = n`.
-* `TauCeti.IsDiscreteValuationRing.minpoly_eq_of_pow_eq_of_irreducible`: the minimal polynomial of
-  `α` over `A` is `X ^ n - π`.
-* `TauCeti.IsDiscreteValuationRing.integralClosure_eq_adjoin_of_pow_eq_of_irreducible`: the
-  integral closure of `A` in `L` is `A[α]`.
-* `TauCeti.IsDiscreteValuationRing.powerBasisIntegralClosureOfPowEq` and
-  `TauCeti.IsDiscreteValuationRing.liftIntegralClosureOfPowEq`: the `A`-power basis of
-  `integralClosure A L` with generator `α` of dimension `n`, and the universal-property `A`-algebra
-  homomorphism out of `integralClosure A L` induced by any `n`-th root of `π`.
-* `TauCeti.IsDiscreteValuationRing.isDiscreteValuationRing_integralClosure_of_pow_eq_of_irreducible`
-  and `isDiscreteValuationRing_integralClosure_adjoin_of_pow_eq_of_irreducible`, together with
-  `irreducible_mk_of_pow_eq_of_irreducible`: it is a discrete valuation ring with uniformizer `α`.
-* `TauCeti.IsDiscreteValuationRing.ramificationIdx_eq_of_pow_eq_of_irreducible`: its maximal ideal
-  has ramification index `n` over `A`.
-* `TauCeti.IsDiscreteValuationRing.isTotallyRamifiedWRT_of_pow_eq_of_irreducible`: `L` is totally
-  ramified with respect to `A`.
-* `TauCeti.IsDiscreteValuationRing.isTamelyRamifiedWRT_iff_of_pow_eq_of_irreducible` and
-  `TauCeti.IsDiscreteValuationRing.isTamelyRamifiedWRT_adjoin_iff_of_pow_eq_of_irreducible`: `L`
-  (or `K(α)`) is tamely ramified with respect to `A` iff `n` is invertible in `κ_A`.
-* `TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_iff_of_pow_eq_of_irreducible` and
-  `TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_adjoin_iff_of_pow_eq_of_irreducible`: `L` (or
-  `K(α)`) is unramified with respect to `A` iff `n = 1`.
-* `TauCeti.IsDiscreteValuationRing.mem_range_algebraMap_of_pow_eq_one_of_pow_eq_of_irreducible`:
-  the roots of unity in `L` of order invertible in `κ_A` lie in `K`.
-* `TauCeti.IsDiscreteValuationRing.eq_adjoin_pow_finrank_of_pow_eq_of_irreducible`: if `n` is
-  invertible in `κ_A`, every intermediate field `M` of `L / K` is `K(α ^ [L : M])`.
-* `TauCeti.IsDiscreteValuationRing.isTamelyRamifiedWRT_of_isUnramifiedWRT_of_pow_eq_of_irreducible`:
-  a finite extension of `K` contained in an extension of `K(π ^ (1 / e))` unramified with respect to
-  `A[π ^ (1 / e)]`, with `e` invertible in the residue field of `A`, is tamely ramified with respect
-  to `A`.
+* {forward}`TauCeti.IsDiscreteValuationRing.finrank_eq_of_pow_eq_of_irreducible`: $`[L : K] = n`,
+  and {forward}`TauCeti.IsDiscreteValuationRing.finrank_adjoin_of_pow_eq_of_irreducible`:
+  $`[K(\alpha) : K] = n`.
+* {forward}`TauCeti.IsDiscreteValuationRing.minpoly_eq_of_pow_eq_of_irreducible`: the minimal
+  polynomial of $`\alpha` over $`A` is $`X^n - \pi`.
+* {forward}`TauCeti.IsDiscreteValuationRing.integralClosure_eq_adjoin_of_pow_eq_of_irreducible`: the
+  integral closure of $`A` in $`L` is $`A[\alpha]`.
+* {forward}`TauCeti.IsDiscreteValuationRing.powerBasisIntegralClosureOfPowEq` and
+  {forward}`TauCeti.IsDiscreteValuationRing.liftIntegralClosureOfPowEq`: the $`A`-power basis of
+  $`\operatorname{integralClosure}(A, L)` with generator $`\alpha` of dimension $`n`, and the
+  universal-property $`A`-algebra homomorphism out of $`\operatorname{integralClosure}(A, L)`
+  induced by any $`n`-th root of $`\pi`.
+* {forward}`TauCeti.IsDiscreteValuationRing.isDiscreteValuationRing_integralClosure_of_pow_eq_of_irreducible`
+  and
+  {forward (full := TauCeti.IsDiscreteValuationRing.isDiscreteValuationRing_integralClosure_adjoin_of_pow_eq_of_irreducible)}`isDiscreteValuationRing_integralClosure_adjoin_of_pow_eq_of_irreducible`,
+  together with
+  {forward (full := TauCeti.IsDiscreteValuationRing.irreducible_mk_of_pow_eq_of_irreducible)}`irreducible_mk_of_pow_eq_of_irreducible`:
+  it is a discrete valuation ring with uniformizer $`\alpha`.
+* {forward}`TauCeti.IsDiscreteValuationRing.ramificationIdx_eq_of_pow_eq_of_irreducible`: its
+  maximal ideal has ramification index $`n` over $`A`.
+* {forward}`TauCeti.IsDiscreteValuationRing.isTotallyRamifiedWRT_of_pow_eq_of_irreducible`: $`L` is
+  totally ramified with respect to $`A`.
+* {forward}`TauCeti.IsDiscreteValuationRing.isTamelyRamifiedWRT_iff_of_pow_eq_of_irreducible` and
+  {forward}`TauCeti.IsDiscreteValuationRing.isTamelyRamifiedWRT_adjoin_iff_of_pow_eq_of_irreducible`:
+  $`L` (or $`K(\alpha)`) is tamely ramified with respect to $`A` iff $`n` is invertible in
+  $`\kappa_A`.
+* {forward}`TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_iff_of_pow_eq_of_irreducible` and
+  {forward}`TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_adjoin_iff_of_pow_eq_of_irreducible`:
+  $`L` (or $`K(\alpha)`) is unramified with respect to $`A` iff $`n = 1`.
+* {forward}`TauCeti.IsDiscreteValuationRing.mem_range_algebraMap_of_pow_eq_one_of_pow_eq_of_irreducible`:
+  the roots of unity in $`L` of order invertible in $`\kappa_A` lie in $`K`.
+* {forward}`TauCeti.IsDiscreteValuationRing.eq_adjoin_pow_finrank_of_pow_eq_of_irreducible`: if $`n`
+  is invertible in $`\kappa_A`, every intermediate field $`M` of $`L / K` is $`K(\alpha^{[L : M]})`.
+* {forward}`TauCeti.IsDiscreteValuationRing.isTamelyRamifiedWRT_of_isUnramifiedWRT_of_pow_eq_of_irreducible`:
+  a finite extension of $`K` contained in an extension of $`K(\pi^{1 / e})` unramified with respect
+  to $`A[\pi^{1 / e}]`, with $`e` invertible in the residue field of $`A`, is tamely ramified with
+  respect to $`A`.
 
 ## References
 
@@ -93,8 +106,8 @@ open IntermediateField IsLocalRing Polynomial
 
 namespace TauCeti.IsDiscreteValuationRing
 
-/-- An `n`-th root of an irreducible element of `A` in an extension `L` of a fraction field `K` of
-`A` exists only for `n ≠ 0`. -/
+/-- An {lean}`n`-th root of an irreducible element of {lean}`A` in an extension {lean}`L` of a
+fraction field {lean}`K` of {lean}`A` exists only for $`n \ne 0`. -/
 private theorem ne_zero_of_pow_eq_of_irreducible {A : Type*} [CommRing A] {π : A} {n : ℕ}
     (K : Type*) {L : Type*} [Field K] [Algebra A K] [IsFractionRing A K] [Field L] [Algebra K L]
     [Algebra A L] [IsScalarTower A K L] {α : L} (hπ : Irreducible π)
@@ -105,8 +118,8 @@ private theorem ne_zero_of_pow_eq_of_irreducible {A : Type*} [CommRing A] {π : 
 
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] {π : A} {n : ℕ}
 
-/-- The minimal polynomial over a discrete valuation ring `A` of an `n`-th root of a uniformizer
-`π` of `A`, in a torsion-free domain `A`-algebra, is `X ^ n - π`. -/
+/-- The minimal polynomial over a discrete valuation ring {lean}`A` of an {lean}`n`-th root of a
+uniformizer {lean}`π` of {lean}`A`, in a torsion-free domain {lean}`A`-algebra, is $`X^n - \pi`. -/
 theorem minpoly_eq_of_pow_eq_of_irreducible {L : Type*} [CommRing L] [IsDomain L] [Algebra A L]
     [Module.IsTorsionFree A L] {α : L} (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) : minpoly A α = X ^ n - C π := by
@@ -120,9 +133,10 @@ theorem minpoly_eq_of_pow_eq_of_irreducible {L : Type*} [CommRing L] [IsDomain L
     (hmonic.leadingCoeff ▸ isUnit_one) ?_
   simp [hα]
 
-/-- If `S = A[α]` for an `n`-th root `α` of a uniformizer `π` in an extension `L` of a fraction
-field `K` of `A`, then `α` is a root in `S` of the Eisenstein polynomial `X ^ n - π` generating `S`,
-so the results of `TauCeti.RingTheory.DiscreteValuationRing.Eisenstein` apply to it. -/
+/-- If $`S = A[\alpha]` for an {lean}`n`-th root {lean}`α` of a uniformizer {lean}`π` in an
+extension {lean}`L` of a fraction field {lean}`K` of {lean}`A`, then {lean}`α` is a root in
+{lean}`S` of the Eisenstein polynomial $`X^n - \pi` generating {lean}`S`, so the results of
+{module}`TauCeti.RingTheory.DiscreteValuationRing.Eisenstein` apply to it. -/
 private theorem isEisensteinAt_and_aeval_eq_zero_and_adjoin_eq_top (K : Type*) {L : Type*}
     [Field K] [Algebra A K] [IsFractionRing A K] [Field L] [Algebra K L] [Algebra A L]
     [IsScalarTower A K L] {α : L} (hπ : Irreducible π) (hα : α ^ n = algebraMap A L π)
@@ -141,8 +155,9 @@ private theorem isEisensteinAt_and_aeval_eq_zero_and_adjoin_eq_top (K : Type*) {
 variable {K L : Type*} [Field K] [Algebra A K] [IsFractionRing A K] [Field L] [Algebra K L]
   [Algebra A L] [IsScalarTower A K L] {α : L}
 
-/-- If `α` is an `n`-th root of a uniformizer of a discrete valuation ring `A`, then the field
-`K(α)` it generates over the fraction field `K` of `A` has degree `n` over `K`. -/
+/-- If {lean}`α` is an {lean}`n`-th root of a uniformizer of a discrete valuation ring {lean}`A`,
+then the field $`K(\alpha)` it generates over the fraction field {lean}`K` of {lean}`A` has degree
+{lean}`n` over {lean}`K`. -/
 theorem finrank_adjoin_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) : Module.finrank K K⟮α⟯ = n := by
   have hn := ne_zero_of_pow_eq_of_irreducible K hπ hα
@@ -155,19 +170,20 @@ theorem finrank_adjoin_of_pow_eq_of_irreducible (hπ : Irreducible π)
     IsIntegral.of_pow (Nat.pos_of_ne_zero hn) (hα ▸ isIntegral_algebraMap)
   rw [IntermediateField.adjoin.finrank hint.tower_top, ← hmin, natDegree_X_pow_sub_C]
 
-/-- **The degree of a Kummer extension of a discrete valuation ring.** If `L` is generated over
-the fraction field `K` of a discrete valuation ring `A` by an `n`-th root of a uniformizer of `A`,
-then `[L : K] = n`. -/
+/-- *The degree of a Kummer extension of a discrete valuation ring.* If {lean}`L` is generated over
+the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an {lean}`n`-th root of a
+uniformizer of {lean}`A`, then $`[L : K] = n`. -/
 @[stacks 09EV "(1)"]
 theorem finrank_eq_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) : Module.finrank K L = n := by
   rw [← IntermediateField.finrank_top', ← hgen, finrank_adjoin_of_pow_eq_of_irreducible hπ hα]
 
-/-- **The integral closure in a Kummer extension of a discrete valuation ring.** If `L` is
-generated over the fraction field `K` of a discrete valuation ring `A` by an `n`-th root `α` of a
-uniformizer `π` of `A`, then the integral closure of `A` in `L` is `A[α]`. Together with
-`TauCeti.IsDiscreteValuationRing.minpoly_eq_of_pow_eq_of_irreducible` and
-`minpoly.equivAdjoin`, it is `A[X] ⧸ (X ^ n - π)`. -/
+/-- *The integral closure in a Kummer extension of a discrete valuation ring.* If {lean}`L` is
+generated over the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an
+{lean}`n`-th root {lean}`α` of a uniformizer {lean}`π` of {lean}`A`, then the integral closure of
+{lean}`A` in {lean}`L` is $`A[\alpha]`. Together with
+{name}`TauCeti.IsDiscreteValuationRing.minpoly_eq_of_pow_eq_of_irreducible` and
+{name}`minpoly.equivAdjoin`, it is $`A[X] / (X^n - \pi)`. -/
 @[stacks 09EV "(2)"]
 theorem integralClosure_eq_adjoin_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) :
@@ -191,9 +207,10 @@ theorem integralClosure_eq_adjoin_of_pow_eq_of_irreducible (hπ : Irreducible π
   obtain ⟨y, rfl⟩ := (IsIntegralClosure.isIntegral_iff (A := B)).mp hz
   exact y.property
 
-/-- **Power basis of the integral closure in a Kummer extension of a discrete valuation ring.**
-If `L` is generated over the fraction field `K` of a discrete valuation ring `A` by an `n`-th root
-`α` of a uniformizer `π` of `A`, then `α` defines an `A`-power basis of `integralClosure A L`. -/
+/-- *Power basis of the integral closure in a Kummer extension of a discrete valuation ring.* If
+{lean}`L` is generated over the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by
+an {lean}`n`-th root {lean}`α` of a uniformizer {lean}`π` of {lean}`A`, then {lean}`α` defines an
+{lean}`A`-power basis of {lean}`integralClosure A L`. -/
 noncomputable def powerBasisIntegralClosureOfPowEq (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) :
     PowerBasis A (integralClosure A L) :=
@@ -204,14 +221,14 @@ noncomputable def powerBasisIntegralClosureOfPowEq (hπ : Irreducible π)
   (Algebra.adjoin.powerBasis' hint).map
     (Subalgebra.equivOfEq _ _ (integralClosure_eq_adjoin_of_pow_eq_of_irreducible hπ hα hgen).symm)
 
-/-- The generator of `powerBasisIntegralClosureOfPowEq` coerces to `α` in `L`. -/
+/-- The generator of {name}`powerBasisIntegralClosureOfPowEq` coerces to {lean}`α` in {lean}`L`. -/
 @[simp]
 theorem coe_powerBasisIntegralClosureOfPowEq_gen (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) :
     ((powerBasisIntegralClosureOfPowEq hπ hα hgen).gen : L) = α := by
   simp [powerBasisIntegralClosureOfPowEq]
 
-/-- The dimension of `powerBasisIntegralClosureOfPowEq` is the root exponent `n`. -/
+/-- The dimension of {name}`powerBasisIntegralClosureOfPowEq` is the root exponent {lean}`n`. -/
 @[simp]
 theorem powerBasisIntegralClosureOfPowEq_dim (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) :
@@ -220,10 +237,12 @@ theorem powerBasisIntegralClosureOfPowEq_dim (hπ : Irreducible π)
   rw [powerBasisIntegralClosureOfPowEq, PowerBasis.map_dim, Algebra.adjoin.powerBasis'_dim,
     minpoly_eq_of_pow_eq_of_irreducible hπ hα, natDegree_X_pow_sub_C]
 
-/-- **Universal property of the integral closure in a Kummer extension of a discrete valuation
-ring.** If `L = K(α)` is generated over the fraction field `K` of a discrete valuation ring `A` by
-an `n`-th root `α` of a uniformizer `π` of `A`, then any `n`-th root `s` of `π` in an `A`-algebra
-`R` induces an `A`-algebra homomorphism `integralClosure A L →ₐ[A] R` sending `α` to `s`. -/
+/-- *Universal property of the integral closure in a Kummer extension of a discrete valuation ring.*
+If $`L = K(\alpha)` is generated over the fraction field {lean}`K` of a discrete valuation ring
+{lean}`A` by an {lean}`n`-th root {lean}`α` of a uniformizer {lean}`π` of {lean}`A`, then any
+{lean}`n`-th root {lean}`s` of {lean}`π` in an {lean}`A`-algebra {lean}`R` induces an
+{lean}`A`-algebra homomorphism {lean}`integralClosure A L →ₐ[A] R` sending {lean}`α` to {lean}`s`.
+-/
 noncomputable def liftIntegralClosureOfPowEq {R : Type*} [Ring R] [Algebra A R]
     (hπ : Irreducible π) (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤)
     (s : R) (hs : s ^ n = algebraMap A R π) : integralClosure A L →ₐ[A] R :=
@@ -237,7 +256,8 @@ noncomputable def liftIntegralClosureOfPowEq {R : Type*} [Ring R] [Algebra A R]
     rw [minpoly_eq_of_pow_eq_of_irreducible hπ hgen_pow, map_sub, map_pow, aeval_X, aeval_C,
       hs, sub_self]
 
-/-- `liftIntegralClosureOfPowEq` sends the generator of `powerBasisIntegralClosureOfPowEq` to `s`.
+/-- {name}`liftIntegralClosureOfPowEq` sends the generator of
+{name}`powerBasisIntegralClosureOfPowEq` to {lean}`s`.
 -/
 @[simp]
 theorem liftIntegralClosureOfPowEq_gen {R : Type*} [Ring R] [Algebra A R]
@@ -247,7 +267,8 @@ theorem liftIntegralClosureOfPowEq_gen {R : Type*} [Ring R] [Algebra A R]
       (powerBasisIntegralClosureOfPowEq hπ hα hgen).gen = s := by
   rw [liftIntegralClosureOfPowEq, PowerBasis.lift_gen]
 
-/-- `liftIntegralClosureOfPowEq` sends the Kummer generator `α` to the chosen root `s`. -/
+/-- {name}`liftIntegralClosureOfPowEq` sends the Kummer generator {lean}`α` to the chosen root
+{lean}`s`. -/
 @[simp]
 theorem liftIntegralClosureOfPowEq_mk {R : Type*} [Ring R] [Algebra A R]
     (hπ : Irreducible π) (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤)
@@ -257,9 +278,10 @@ theorem liftIntegralClosureOfPowEq_mk {R : Type*} [Ring R] [Algebra A R]
     Subtype.ext (by simp)
   rw [hmk, liftIntegralClosureOfPowEq_gen]
 
-/-- If `L` is generated over the fraction field of a discrete valuation ring `A` by an `n`-th root
-`α` of a uniformizer of `A`, the results of `TauCeti.RingTheory.DiscreteValuationRing.Eisenstein`
-apply to `α` in the integral closure of `A` in `L`. -/
+/-- If {lean}`L` is generated over the fraction field of a discrete valuation ring {lean}`A` by an
+{lean}`n`-th root {lean}`α` of a uniformizer of {lean}`A`, the results of
+{module}`TauCeti.RingTheory.DiscreteValuationRing.Eisenstein` apply to {lean}`α` in the integral
+closure of {lean}`A` in {lean}`L`. -/
 private theorem isEisensteinAt_and_aeval_eq_zero_and_adjoin_eq_top_integralClosure
     (hπ : Irreducible π) (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤)
     (h : α ∈ integralClosure A L) :
@@ -269,9 +291,10 @@ private theorem isEisensteinAt_and_aeval_eq_zero_and_adjoin_eq_top_integralClosu
   isEisensteinAt_and_aeval_eq_zero_and_adjoin_eq_top K hπ hα
     (integralClosure_eq_adjoin_of_pow_eq_of_irreducible hπ hα hgen).symm h
 
-/-- **The integral closure in a Kummer extension is a discrete valuation ring.** If `L` is
-generated over the fraction field `K` of a discrete valuation ring `A` by an `n`-th root of a
-uniformizer of `A`, then the integral closure of `A` in `L` is a discrete valuation ring. -/
+/-- *The integral closure in a Kummer extension is a discrete valuation ring.* If {lean}`L` is
+generated over the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an
+{lean}`n`-th root of a uniformizer of {lean}`A`, then the integral closure of {lean}`A` in {lean}`L`
+is a discrete valuation ring. -/
 @[stacks 09EV "(3)"]
 theorem isDiscreteValuationRing_integralClosure_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) :
@@ -284,9 +307,10 @@ theorem isDiscreteValuationRing_integralClosure_of_pow_eq_of_irreducible (hπ : 
   hf.isDiscreteValuationRing_of_adjoin_eq_top hx hadj
 
 variable (K) in
-/-- **The integral closure in an adjoined Kummer subfield is a discrete valuation ring.** If `α` is
-an `n`-th root of a uniformizer `π` of `A` in an extension `L` of the fraction field `K` of `A`,
-then the integral closure of `A` in `K(α)` is a discrete valuation ring. -/
+/-- *The integral closure in an adjoined Kummer subfield is a discrete valuation ring.* If {lean}`α`
+is an {lean}`n`-th root of a uniformizer {lean}`π` of {lean}`A` in an extension {lean}`L` of the
+fraction field {lean}`K` of {lean}`A`, then the integral closure of {lean}`A` in $`K(\alpha)` is a
+discrete valuation ring. -/
 @[stacks 09EV "(3), adjoined subfield"]
 theorem isDiscreteValuationRing_integralClosure_adjoin_of_pow_eq_of_irreducible
     (hπ : Irreducible π) (hα : α ^ n = algebraMap A L π) :
@@ -295,9 +319,10 @@ theorem isDiscreteValuationRing_integralClosure_adjoin_of_pow_eq_of_irreducible
     ((AdjoinSimple.gen_pow_eq_algebraMap_iff (F := K)).mpr hα)
     (adjoin_adjoinSimple_gen_eq_top α)
 
-/-- **A root of a uniformizer is a uniformizer of the integral closure.** If `L` is generated over
-the fraction field `K` of a discrete valuation ring `A` by an `n`-th root `α` of a uniformizer of
-`A`, then `α` is a uniformizer of the integral closure of `A` in `L`. -/
+/-- *A root of a uniformizer is a uniformizer of the integral closure.* If {lean}`L` is generated
+over the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an {lean}`n`-th root
+{lean}`α` of a uniformizer of {lean}`A`, then {lean}`α` is a uniformizer of the integral closure of
+{lean}`A` in {lean}`L`. -/
 @[stacks 09EV "(3)"]
 theorem irreducible_mk_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) (h : α ∈ integralClosure A L) :
@@ -306,10 +331,10 @@ theorem irreducible_mk_of_pow_eq_of_irreducible (hπ : Irreducible π)
     isEisensteinAt_and_aeval_eq_zero_and_adjoin_eq_top_integralClosure hπ hα hgen h
   hf.irreducible_of_adjoin_eq_top hx hadj
 
-/-- **The ramification index of a Kummer extension of a discrete valuation ring.** If `L` is
-generated over the fraction field `K` of a discrete valuation ring `A` by an `n`-th root of a
-uniformizer of `A`, then the maximal ideal of the integral closure of `A` in `L` has ramification
-index `n` over `A`. -/
+/-- *The ramification index of a Kummer extension of a discrete valuation ring.* If {lean}`L` is
+generated over the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an
+{lean}`n`-th root of a uniformizer of {lean}`A`, then the maximal ideal of the integral closure of
+{lean}`A` in {lean}`L` has ramification index {lean}`n` over {lean}`A`. -/
 @[stacks 09EV "(4)"]
 theorem ramificationIdx_eq_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) (P : Ideal (integralClosure A L))
@@ -321,9 +346,9 @@ theorem ramificationIdx_eq_of_pow_eq_of_irreducible (hπ : Irreducible π)
     isEisensteinAt_and_aeval_eq_zero_and_adjoin_eq_top_integralClosure hπ hα hgen h
   rw [hf.ramificationIdx_eq_natDegree hx hadj P, natDegree_X_pow_sub_C]
 
-/-- **A Kummer extension of a discrete valuation ring is totally ramified.** If `L` is generated
-over the fraction field `K` of a discrete valuation ring `A` by an `n`-th root of a uniformizer of
-`A`, then `L` is totally ramified with respect to `A`. -/
+/-- *A Kummer extension of a discrete valuation ring is totally ramified.* If {lean}`L` is generated
+over the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an {lean}`n`-th root of
+a uniformizer of {lean}`A`, then {lean}`L` is totally ramified with respect to {lean}`A`. -/
 @[stacks 09EV "(5)"]
 theorem isTotallyRamifiedWRT_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) : Algebra.IsTotallyRamifiedWRT A L := by
@@ -336,8 +361,8 @@ theorem isTotallyRamifiedWRT_of_pow_eq_of_irreducible (hπ : Irreducible π)
       fun P _ ↦ hf.eq_span_singleton_of_isMaximal hx hadj P⟩,
     fun P _ ↦ hf.inertiaDeg_eq_one hx hadj P⟩
 
-/-- In a Kummer extension `L = K(α)` of a discrete valuation ring `A`, the residue field extension
-at every maximal ideal of the integral closure of `A` in `L` is trivial. -/
+/-- In a Kummer extension $`L = K(\alpha)` of a discrete valuation ring {lean}`A`, the residue field
+extension at every maximal ideal of the integral closure of {lean}`A` in {lean}`L` is trivial. -/
 private theorem surjective_algebraMap_quotient_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤)
     (P : Ideal (integralClosure A L)) [P.IsMaximal] [P.LiesOver (maximalIdeal A)] :
@@ -349,10 +374,11 @@ private theorem surjective_algebraMap_quotient_of_pow_eq_of_irreducible (hπ : I
   rw [Ideal.inertiaDeg_eq_of_isMaximal (maximalIdeal A) P] at h
   exact (Algebra.finrank_eq_one_iff_bijective_algebraMap.mp h).2
 
-/-- **A Kummer extension of a discrete valuation ring has no new roots of unity of order prime to
-the residue characteristic.** If `L` is generated over the fraction field `K` of a discrete
-valuation ring `A` by an `n`-th root of a uniformizer of `A`, and `m` is invertible in the residue
-field of `A`, then every `m`-th root of unity in `L` lies in `K`. -/
+/-- *A Kummer extension of a discrete valuation ring has no new roots of unity of order prime to the
+residue characteristic.* If {lean}`L` is generated over the fraction field {lean}`K` of a discrete
+valuation ring {lean}`A` by an {lean}`n`-th root of a uniformizer of {lean}`A`, and {lean}`m` is
+invertible in the residue field of {lean}`A`, then every {lean}`m`-th root of unity in {lean}`L`
+lies in {lean}`K`. -/
 theorem mem_range_algebraMap_of_pow_eq_one_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) {m : ℕ}
     (hm : IsUnit (m : A ⧸ maximalIdeal A)) {ξ : L} (hξ : ξ ^ m = 1) :
@@ -382,10 +408,10 @@ theorem mem_range_algebraMap_of_pow_eq_one_of_pow_eq_of_irreducible (hπ : Irred
   rw [← IsScalarTower.algebraMap_apply A K L]
   simpa using congrArg Subtype.val ha
 
-/-- **When a Kummer extension of a discrete valuation ring is tamely ramified.** If `L` is
-generated over the fraction field `K` of a discrete valuation ring `A` by an `n`-th root of a
-uniformizer of `A`, then `L` is tamely ramified with respect to `A` iff `n` is invertible in the
-residue field of `A`. -/
+/-- *When a Kummer extension of a discrete valuation ring is tamely ramified.* If {lean}`L` is
+generated over the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an
+{lean}`n`-th root of a uniformizer of {lean}`A`, then {lean}`L` is tamely ramified with respect to
+{lean}`A` iff {lean}`n` is invertible in the residue field of {lean}`A`. -/
 @[stacks 09EV "(6), tame ramification"]
 theorem isTamelyRamifiedWRT_iff_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) :
@@ -398,9 +424,9 @@ theorem isTamelyRamifiedWRT_iff_of_pow_eq_of_irreducible (hπ : Irreducible π)
     isEisensteinAt_and_aeval_eq_zero_and_adjoin_eq_top_integralClosure hπ hα hgen h
   rw [hf.isTamelyRamifiedWRT_iff (by simp [hα]) hgen, natDegree_X_pow_sub_C]
 
-/-- **When a Kummer extension of a discrete valuation ring is unramified.** If `L` is generated
-over the fraction field `K` of a discrete valuation ring `A` by an `n`-th root of a uniformizer of
-`A`, then `L` is unramified with respect to `A` iff `n = 1`. -/
+/-- *When a Kummer extension of a discrete valuation ring is unramified.* If {lean}`L` is generated
+over the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an {lean}`n`-th root of
+a uniformizer of {lean}`A`, then {lean}`L` is unramified with respect to {lean}`A` iff $`n = 1`. -/
 theorem isUnramifiedWRT_iff_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤) :
     Algebra.IsUnramifiedWRT A L ↔ n = 1 := by
@@ -412,9 +438,10 @@ theorem isUnramifiedWRT_iff_of_pow_eq_of_irreducible (hπ : Irreducible π)
       ((isTamelyRamifiedWRT_iff_of_pow_eq_of_irreducible hπ hα hgen).mpr (by simp [hn])) P).1⟩⟩
   simpa [he] using (h (maximalIdeal _)).1
 
-/-- **When an adjoined Kummer subfield is tamely ramified.** For an `n`-th root `α` of a
-uniformizer `π` of `A` in an extension `L` of `K`, the subfield `K(α)` is tamely ramified with
-respect to `A` iff `n` is invertible in the residue field of `A`. -/
+/-- *When an adjoined Kummer subfield is tamely ramified.* For an {lean}`n`-th root {lean}`α` of a
+uniformizer {lean}`π` of {lean}`A` in an extension {lean}`L` of {lean}`K`, the subfield $`K(\alpha)`
+is tamely ramified with respect to {lean}`A` iff {lean}`n` is invertible in the residue field of
+{lean}`A`. -/
 @[stacks 09EV "(6), tame ramification of adjoined subfield"]
 theorem isTamelyRamifiedWRT_adjoin_iff_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) :
@@ -423,20 +450,21 @@ theorem isTamelyRamifiedWRT_adjoin_iff_of_pow_eq_of_irreducible (hπ : Irreducib
     ((AdjoinSimple.gen_pow_eq_algebraMap_iff (F := K)).mpr hα)
     (adjoin_adjoinSimple_gen_eq_top α)
 
-/-- **When an adjoined Kummer subfield is unramified.** For an `n`-th root `α` of a uniformizer
-`π` of `A` in an extension `L` of `K`, the subfield `K(α)` is unramified with respect to `A` iff
-`n = 1`. -/
+/-- *When an adjoined Kummer subfield is unramified.* For an {lean}`n`-th root {lean}`α` of a
+uniformizer {lean}`π` of {lean}`A` in an extension {lean}`L` of {lean}`K`, the subfield $`K(\alpha)`
+is unramified with respect to {lean}`A` iff $`n = 1`. -/
 theorem isUnramifiedWRT_adjoin_iff_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hα : α ^ n = algebraMap A L π) : Algebra.IsUnramifiedWRT A K⟮α⟯ ↔ n = 1 :=
   isUnramifiedWRT_iff_of_pow_eq_of_irreducible hπ
     ((AdjoinSimple.gen_pow_eq_algebraMap_iff (F := K)).mpr hα)
     (adjoin_adjoinSimple_gen_eq_top α)
 
-/-- **The intermediate fields of a tamely ramified Kummer extension.** Let `L` be generated over
-the fraction field `K` of a discrete valuation ring `A` by an `n`-th root `α` of a uniformizer of
-`A`, with `n` invertible in the residue field of `A`. Then every intermediate field `M` of `L / K`
-is generated by `α ^ [L : M]`, an `[M : K]`-th root of the uniformizer, where
-`[L : M] · [M : K] = n`. -/
+/-- *The intermediate fields of a tamely ramified Kummer extension.* Let {lean}`L` be generated over
+the fraction field {lean}`K` of a discrete valuation ring {lean}`A` by an {lean}`n`-th root
+{lean}`α` of a uniformizer of {lean}`A`, with {lean}`n` invertible in the residue field of
+{lean}`A`. Then every intermediate field {lean}`M` of $`L / K` is generated by
+{lean}`α ^ Module.finrank M L`, that is $`\alpha^{[L : M]}`, an $`[M : K]`-th root of the
+uniformizer, where $`[L : M] \cdot [M : K] = n`. -/
 @[stacks 09EV "(6), intermediate fields"]
 theorem eq_adjoin_pow_finrank_of_pow_eq_of_irreducible (hπ : Irreducible π)
     (hn : IsUnit (n : A ⧸ maximalIdeal A)) (hα : α ^ n = algebraMap A L π) (hgen : K⟮α⟯ = ⊤)
@@ -484,16 +512,17 @@ theorem eq_adjoin_pow_finrank_of_pow_eq_of_irreducible (hπ : Irreducible π)
   exact (IntermediateField.eq_of_le_of_finrank_eq
     (IntermediateField.adjoin_simple_le_iff.mpr hmem) hd).symm
 
-/-- **Tame ramification from an unramified extension of a Kummer extension.** Let `L` be a finite
-extension of the fraction field `K` of a discrete valuation ring `A`, and let `E` be an extension of
-`L` containing an `n`-th root `β` of a uniformizer `π` of `A`, with `n` invertible in the residue
-field of `A`. If `E` is unramified with respect to the integral closure `A[β]` of `A` in `K(β)`,
-then `L` is tamely ramified with respect to `A`.
+/-- *Tame ramification from an unramified extension of a Kummer extension.* Let {lean}`L` be a
+finite extension of the fraction field {lean}`K` of a discrete valuation ring {lean}`A`, and let
+{lean}`E` be an extension of {lean}`L` containing an {lean}`n`-th root {lean}`β` of a uniformizer
+{lean}`π` of {lean}`A`, with {lean}`n` invertible in the residue field of {lean}`A`. If {lean}`E` is
+unramified with respect to the integral closure $`A[\beta]` of {lean}`A` in $`K(\beta)`, then
+{lean}`L` is tamely ramified with respect to {lean}`A`.
 
-This is the implication (2) ⇒ (1) of Stacks, Lemma 15.116.7. The integral closure of `A` in `K(β)`
-is a discrete valuation ring by
-`isDiscreteValuationRing_integralClosure_adjoin_of_pow_eq_of_irreducible`,
-so the local ring hypothesis, needed to state unramifiedness with respect to it, always holds. -/
+This is the implication (2) ⇒ (1) of Stacks, Lemma 15.116.7. The integral closure of {lean}`A` in
+$`K(\beta)` is a discrete valuation ring by
+{name}`isDiscreteValuationRing_integralClosure_adjoin_of_pow_eq_of_irreducible`, so the local ring
+hypothesis, needed to state unramifiedness with respect to it, always holds. -/
 @[stacks 0EXW "(2) ⇒ (1)"]
 theorem isTamelyRamifiedWRT_of_isUnramifiedWRT_of_pow_eq_of_irreducible [FiniteDimensional K L]
     {E : Type*} [Field E] [Algebra K E] [Algebra A E]

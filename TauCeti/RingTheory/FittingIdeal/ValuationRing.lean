@@ -11,41 +11,44 @@ public import TauCeti.RingTheory.FittingIdeal.Extension
 public import TauCeti.RingTheory.FittingIdeal.Matrix
 
 import TauCeti.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting ideals over a valuation ring
 
-Let `V` be a valuation ring, that is a domain whose ideals are totally ordered, and `M` a finitely
-presented `V`-module. No noetherian, discreteness or completeness hypothesis is made: the ring of
-integers `O_C` of a complete algebraically closed nonarchimedean field is the motivating example.
+Let $`V` be a valuation ring, that is a domain whose ideals are totally ordered, and $`M` a finitely
+presented $`V`-module. No noetherian, discreteness or completeness hypothesis is made: the ring of
+integers $`O_C` of a complete algebraically closed nonarchimedean field is the motivating example.
 This file shows that the zeroth Fitting ideal behaves on such modules like the determinant of a
 square matrix.
 
-* `Fitt₀(M)` is principal, since it is finitely generated and `V` is a Bézout ring. This part
-  holds over every Bézout ring.
-* `Fitt₀` is multiplicative on short exact sequences `0 → A → B → C → 0` with `C` finitely
-  presented. For `C` torsion, `C` is quadratically presented
-  (`TauCeti.IsQuadraticallyPresented.of_isTorsion`), and this is the Dasgupta–Kakde formula for
-  quadratically presented quotients; otherwise neither `B` nor `C` is torsion and both sides
+* $`\operatorname{Fitt}_0(M)` is principal, since it is finitely generated and $`V` is a Bézout
+  ring. This part holds over every Bézout ring.
+* $`\operatorname{Fitt}_0` is multiplicative on short exact sequences $`0 \to A \to B \to C \to 0`
+  with $`C` finitely presented. For $`C` torsion, $`C` is quadratically presented
+  ({name}`TauCeti.IsQuadraticallyPresented.of_isTorsion`), and this is the Dasgupta–Kakde formula
+  for quadratically presented quotients; otherwise neither $`B` nor $`C` is torsion and both sides
   vanish.
 
-These are the facts behind Fargues's degree of a finitely presented torsion module over a
-rank-one valuation ring, the valuation of a generator of `Fitt₀(M)`, which is additive in exact
-sequences although such modules have no finite composition series in general.
+These are the facts behind Fargues's degree of a finitely presented torsion module over a rank-one
+valuation ring, the valuation of a generator of $`\operatorname{Fitt}_0(M)`, which is additive in
+exact sequences although such modules have no finite composition series in general.
 
 ## Main results
 
-* `TauCeti.isPrincipal_fittingIdeal`: over a Bézout ring, such as a valuation ring, the Fitting
-  ideals of a finitely presented module are principal.
-* `TauCeti.fittingIdeal_eq_mul_of_exact_of_finitePresentation`: over a valuation ring,
-  `Fitt₀(B) = Fitt₀(A) Fitt₀(C)` for a short exact sequence `0 → A → B → C → 0` of finite modules
-  with `C` finitely presented.
+* {forward}`TauCeti.isPrincipal_fittingIdeal`: over a Bézout ring, such as a valuation ring, the
+  Fitting ideals of a finitely presented module are principal.
+* {forward}`TauCeti.fittingIdeal_eq_mul_of_exact_of_finitePresentation`: over a valuation ring,
+  $`\operatorname{Fitt}_0(B) = \operatorname{Fitt}_0(A) \operatorname{Fitt}_0(C)` for a short exact
+  sequence $`0 \to A \to B \to C \to 0` of finite modules with $`C` finitely presented.
 
 ## References
 
-* L. Fargues, *La filtration de Harder–Narasimhan en théorie de Dieudonné et applications*,
+* L. Fargues, _La filtration de Harder–Narasimhan en théorie de Dieudonné et applications_,
   J. reine angew. Math. 645 (2010), §2, after Définition 3.
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023),
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023),
   Lemma 2.6.
 -/
 
@@ -68,9 +71,9 @@ variable [IsDomain V] [ValuationRing V]
 variable {A B C : Type*} [AddCommGroup A] [Module V A] [AddCommGroup B] [Module V B]
   [AddCommGroup C] [Module V C] {i : A →ₗ[V] B} {q : B →ₗ[V] C}
 
-/-- **The zeroth Fitting ideal is multiplicative over a valuation ring.** For a short exact
-sequence `0 → A → B → C → 0` of finite modules over a valuation ring with `C` finitely presented,
-`Fitt₀(B) = Fitt₀(A) Fitt₀(C)`. -/
+/-- *The zeroth Fitting ideal is multiplicative over a valuation ring.* For a short exact sequence
+$`0 \to A \to B \to C \to 0` of finite modules over a valuation ring with {lean}`C` finitely
+presented, $`\operatorname{Fitt}_0(B) = \operatorname{Fitt}_0(A) \operatorname{Fitt}_0(C)`. -/
 theorem fittingIdeal_eq_mul_of_exact_of_finitePresentation [Module.Finite V A] [Module.Finite V B]
     [Module.FinitePresentation V C] (hi : Function.Injective i) (hq : Function.Surjective q)
     (hiq : Function.Exact i q) :

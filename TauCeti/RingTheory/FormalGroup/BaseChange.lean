@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.FormalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of formal group laws
 
-Mathlib constructs the base change `F.map f` of a formal group law by applying `f` to every
+Mathlib constructs the base change $`F.map f` of a formal group law by applying $`f` to every
 coefficient. This file supplies its basic functorial API: identity and composition laws,
 preservation and reflection of commutativity, descent along injective coefficient maps, and
 compatibility with the additive and multiplicative formal group laws.
 
 ## Main definitions and results
 
-* `FormalGroup.map_id` and `FormalGroup.map_comp`: base change is functorial.
-* `FormalGroup.map_injective`: base change along an injective homomorphism is injective.
-* `FormalGroup.isComm_map` and `FormalGroup.isComm_of_map`: preservation and reflection of
-  commutativity.
-* `FormalGroup.ofMap`: descend a law whose coefficients lift along an injective map.
-* `FormalGroup.map_𝔾ₐ` and `FormalGroup.map_𝔾ₘ`: the standard laws are stable under base change.
-* `FormalGroup.subst_map_toPowerSeries_map`: a power series additive along `F` stays additive along
-  `F` after base change.
-* `FormalGroup.mapPointHom`: base change of power-series points as an additive monoid homomorphism
-  `F.Point σ →+ (F.map f).Point σ`.
+* {forward}`FormalGroup.map_id` and {forward}`FormalGroup.map_comp`: base change is functorial.
+* {forward}`FormalGroup.map_injective`: base change along an injective homomorphism is injective.
+* {forward}`FormalGroup.isComm_map` and {forward}`FormalGroup.isComm_of_map`: preservation and
+  reflection of commutativity.
+* {forward}`FormalGroup.ofMap`: descend a law whose coefficients lift along an injective map.
+* {forward}`FormalGroup.map_𝔾ₐ` and {forward}`FormalGroup.map_𝔾ₘ`: the standard laws are stable
+  under base change.
+* {forward}`FormalGroup.subst_map_toPowerSeries_map`: a power series additive along $`F` stays
+  additive along $`F` after base change.
+* {forward}`FormalGroup.mapPointHom`: base change of power-series points as an additive monoid
+  homomorphism from the points {name}`FormalGroup.Point` of $`F` over $`\sigma` to the points of
+  {name}`FormalGroup.map` of $`F` along $`f` over $`\sigma`.
 -/
 
 public section
@@ -136,7 +141,7 @@ theorem map_𝔾ₘ (f : R →+* S) : (𝔾ₘ (R := R)).map f = 𝔾ₘ := by
   ext
   simp [FormalGroup.𝔾ₘ]
 
-/-- A power series additive along `F` stays additive along `F` after base change. -/
+/-- A power series additive along {lean}`F` stays additive along {lean}`F` after base change. -/
 theorem subst_map_toPowerSeries_map (F : FormalGroup R) (f : R →+* S) {g : PowerSeries R}
     (hg : PowerSeries.subst F.toPowerSeries g =
       PowerSeries.subst (X 0) g + PowerSeries.subst (X 1) g) :
@@ -147,7 +152,7 @@ theorem subst_map_toPowerSeries_map (F : FormalGroup R) (f : R →+* S) {g : Pow
     PowerSeries.map_subst (.X 0), PowerSeries.map_subst (.X 1), map_X, map_X,
     ← map_toPowerSeries] at this
 
-/-- Base change of power-series points along a ring homomorphism `f : R →+* S`. -/
+/-- Base change of power-series points along a ring homomorphism {lean}`f : R →+* S`. -/
 noncomputable def mapPointHom (F : FormalGroup R) (f : R →+* S) (σ : Type*) :
     F.Point σ →+ (F.map f).Point σ where
   toFun x := ⟨MvPowerSeries.map f x.val, by

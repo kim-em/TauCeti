@@ -11,62 +11,69 @@ public import TauCeti.RingTheory.Derivation.DifferentialOperator
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.LinearAlgebra.LinearIndependent.Perturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic-vector theorem for differential modules
 
-Let `R` be a commutative ring with a derivation `f ↦ f′` (Mathlib's `Differential R`). A
-differential module over `R` is an `R`-module `V` with an additive map `D : V → V` satisfying the
-Leibniz rule `D (f • v) = f′ • v + f • D v`; this is the predicate
-`TauCeti.IsDifferentialModuleMap R D`. When `R` is a field `F` and `V` has dimension `n`, a cyclic
-vector is a `v : V` whose iterates `v, D v, …, Dⁿ⁻¹ v` are linearly independent, hence a basis of
-`V`. In that basis `D` is the companion matrix of a single monic scalar differential equation of
-order `n`, which is how a differential module, or a connection on a punctured formal disc, is
-turned into a scalar linear differential operator.
+Let $`R` be a commutative ring with a derivation $`f \mapsto f'` (Mathlib's {name}`Differential`
+$`R`). A differential module over $`R` is an $`R`-module $`V` with an additive map $`D : V \to V`
+satisfying the Leibniz rule $`D (f \cdot v) = f' \cdot v + f \cdot D v`; this is the predicate
+{forward}`TauCeti.IsDifferentialModuleMap` $`R` $`D`. When $`R` is a field $`F` and $`V` has
+dimension $`n`, a cyclic vector is a $`v : V` whose iterates $`v, D v, \ldots, D^{n-1} v` are
+linearly independent, hence a basis of $`V`. In that basis $`D` is the companion matrix of a single
+monic scalar differential equation of order $`n`, which is how a differential module, or a
+connection on a punctured formal disc, is turned into a scalar linear differential operator.
 
-The main result is the **cyclic-vector theorem** `TauCeti.exists_cyclicVector`: if `F` has
-characteristic zero and its derivation is not zero, every differential module over `F` has a
-cyclic vector. Neither hypothesis can be dropped. If the derivation is zero, then `D = 0` is a
-differential module structure on `F²`, and no vector has two independent iterates. Over
-`𝔽_p(t)` with `∂ = d/dt`, the derivation `∂ᵖ` vanishes on `𝔽_p[t]` and hence on `𝔽_p(t)`, so
-`D = ∂` coordinatewise on `𝔽_p(t)ᵖ⁺¹` satisfies `Dᵖ = 0` and has no cyclic vector.
+The main result is the *cyclic-vector theorem* {forward}`TauCeti.exists_cyclicVector`: if $`F` has
+characteristic zero and its derivation is not zero, every differential module over $`F` has a cyclic
+vector. Neither hypothesis can be dropped. If the derivation is zero, then $`D = 0` is a
+differential module structure on $`F^2`, and no vector has two independent iterates. Over
+$`\mathbb{F}_p(t)` with $`\partial = d/dt`, the derivation $`\partial^p` vanishes on
+$`\mathbb{F}_p[t]` and hence on $`\mathbb{F}_p(t)`, so $`D = \partial` coordinatewise on
+$`\mathbb{F}_p(t)^{p+1}` satisfies $`D^p = 0` and has no cyclic vector.
 
-As an additive map, `D` is a differential operator of order at most one on `V` in Grothendieck's
-sense (`TauCeti.differentialOperators`), whose commutator with multiplication by `a` is
-multiplication by `a′`. Hence the `k`-fold iterated commutator of `Dᵏ` with multiplication by `t`
-is multiplication by `k! (t′)ᵏ`, and the operators `Dⁱ` with `i < k` have vanishing `k`-fold
-commutators. In characteristic zero, with `t′ ≠ 0`, it follows that for every operator
-`L = Dᵏ - ∑_{i < k} aᵢ Dⁱ` and every `v` outside a subspace `W`, some multiple `c • v` has
-`L (c • v) ∉ W` (`TauCeti.IsDifferentialModuleMap.exists_iterate_smul_sub_sum_notMem`).
+As an additive map, $`D` is a differential operator of order at most one on $`V` in Grothendieck's
+sense ({name}`TauCeti.differentialOperators`), whose commutator with multiplication by $`a` is
+multiplication by $`a'`. Hence the $`k`-fold iterated commutator of $`D^k` with multiplication by
+$`t` is multiplication by $`k! (t')^k`, and the operators $`D^i` with $`i < k` have vanishing
+$`k`-fold commutators. In characteristic zero, with $`t' \ne 0`, it follows that for every operator
+$`L = D^k - \sum_{i < k} a_i D^i` and every $`v` outside a subspace $`W`, some multiple $`c \cdot v`
+has $`L (c \cdot v) \notin W`
+({forward}`TauCeti.IsDifferentialModuleMap.exists_iterate_smul_sub_sum_notMem`).
 
-The theorem follows Deligne's argument. Let `e` have the largest number `k` of independent
-iterates, and suppose `k < n`. The iterates span a `D`-stable subspace `W`, so
-`Dᵏ e = ∑_{i < k} aᵢ Dⁱ e` and `L e = 0`. Choose `f ∉ W` and `c` with `y = L (c • f) ∉ W`. For a
-natural number `λ`, the iterates of `e + λ c f` are `Dⁱ e + λ Dⁱ (c • f)`, and
-`L (e + λ c f) = λ y`. Since the iterates of `e` together with `y` are independent, a generic
-perturbation (`LinearIndependent.eventually_cofinite_add_smul`) shows that for all but finitely
-many `λ` the first `k` iterates of `e + λ c f` together with `y` are independent, so
-`e + λ c f` has `k + 1` independent iterates, contradicting the maximality of `k`.
+The theorem follows Deligne's argument. Let $`e` have the largest number $`k` of independent
+iterates, and suppose $`k < n`. The iterates span a $`D`-stable subspace $`W`, so
+$`D^k e = \sum_{i < k} a_i D^i e` and $`L e = 0`. Choose $`f \notin W` and $`c` with
+$`y = L (c \cdot f) \notin W`. For a natural number $`\lambda`, the iterates of $`e + \lambda c f`
+are $`D^i e + \lambda D^i (c \cdot f)`, and $`L (e + \lambda c f) = \lambda y`. Since the iterates
+of $`e` together with $`y` are independent, a generic perturbation
+({name}`LinearIndependent.eventually_cofinite_add_smul`) shows that for all but finitely many
+$`\lambda` the first $`k` iterates of $`e + \lambda c f` together with $`y` are independent, so
+$`e + \lambda c f` has $`k + 1` independent iterates, contradicting the maximality of $`k`.
 
 ## Main definitions
 
-* `TauCeti.IsDifferentialModuleMap R D`: `D` satisfies the Leibniz rule over `(R, f ↦ f′)`.
+* {forward}`TauCeti.IsDifferentialModuleMap` $`R` $`D`: $`D` satisfies the Leibniz rule over
+  $`(R, f \mapsto f')`.
 
 ## Main results
 
-* `TauCeti.IsDifferentialModuleMap.toIntLinearMap_mem_differentialOperators`: `D` is a
+* {forward}`TauCeti.IsDifferentialModuleMap.toIntLinearMap_mem_differentialOperators`: $`D` is a
   differential operator of order at most one.
-* `TauCeti.IsDifferentialModuleMap.smulCommutator_pow_toIntLinearMap_pow_apply`: the `k`-fold
-  commutator of `Dᵏ` with multiplication by `a` is multiplication by `k! (a′)ᵏ`.
-* `TauCeti.IsDifferentialModuleMap.exists_iterate_smul_sub_sum_notMem`: a monic operator
-  `Dᵏ - ∑_{i < k} aᵢ Dⁱ` does not map the line through a vector `v ∉ W` into `W`.
-* `TauCeti.exists_cyclicVector`: the cyclic-vector theorem.
+* {forward}`TauCeti.IsDifferentialModuleMap.smulCommutator_pow_toIntLinearMap_pow_apply`: the
+  $`k`-fold commutator of $`D^k` with multiplication by $`a` is multiplication by $`k! (a')^k`.
+* {forward}`TauCeti.IsDifferentialModuleMap.exists_iterate_smul_sub_sum_notMem`: a monic operator
+  $`D^k - \sum_{i < k} a_i D^i` does not map the line through a vector $`v \notin W` into $`W`.
+* {forward}`TauCeti.exists_cyclicVector`: the cyclic-vector theorem.
 
 ## References
 
-* P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in
+* P. Deligne, _Équations différentielles à points singuliers réguliers_, Lecture Notes in
   Mathematics 163, Springer, 1970, Ch. II, Lemme 1.3.
-* N. M. Katz, *A simple algorithm for cyclic vectors*, Amer. J. Math. 109 (1987), 65–70.
+* N. M. Katz, _A simple algorithm for cyclic vectors_, Amer. J. Math. 109 (1987), 65–70.
 -/
 
 public section
@@ -80,8 +87,9 @@ section CommRing
 
 variable (R : Type*) {V : Type*} [CommRing R] [Differential R] [AddCommGroup V] [Module R V]
 
-/-- An additive map `D : V → V` on a module over a differential ring `(R, f ↦ f′)` makes `V` a
-differential module when it satisfies the Leibniz rule `D (f • v) = f′ • v + f • D v`. -/
+/-- An additive map $`D : V \to V` on a module over a differential ring $`(R, f \mapsto f')` makes
+{lean}`V` a differential module when it satisfies the Leibniz rule
+$`D (f \cdot v) = f' \cdot v + f \cdot D v`. -/
 structure IsDifferentialModuleMap (D : V →+ V) : Prop where
   /-- The Leibniz rule. -/
   leibniz (f : R) (v : V) : D (f • v) = f′ • v + f • D v
@@ -93,25 +101,25 @@ namespace IsDifferentialModuleMap
 variable {D : V →+ V} (hD : IsDifferentialModuleMap R D)
 include hD
 
-/-- The commutator of `D` with multiplication by `a` is multiplication by `a′`. -/
+/-- The commutator of {lean}`D` with multiplication by {lean}`a` is multiplication by $`a'`. -/
 theorem smulCommutator_toIntLinearMap_apply (a : R) (v : V) :
     smulCommutator ℤ a D.toIntLinearMap v = a′ • v := by
   simp [hD.leibniz]
 
-/-- `D` is a differential operator of order at most one. -/
+/-- {lean}`D` is a differential operator of order at most one. -/
 theorem toIntLinearMap_mem_differentialOperators :
     D.toIntLinearMap ∈ differentialOperators ℤ R V V 1 := by
   refine mem_differentialOperators_succ_iff.2 fun a ↦ mem_differentialOperators_zero_iff.2 ?_
   intro b v
   rw [hD.smulCommutator_toIntLinearMap_apply, hD.smulCommutator_toIntLinearMap_apply, smul_comm]
 
-/-- The `k`-th iterate of `D` is a differential operator of order at most `k`. -/
+/-- The {lean}`k`-th iterate of {lean}`D` is a differential operator of order at most {lean}`k`. -/
 theorem toIntLinearMap_pow_mem_differentialOperators (k : ℕ) :
     D.toIntLinearMap ^ k ∈ differentialOperators ℤ R V V k := by
   simpa using SetLike.pow_mem_graded k hD.toIntLinearMap_mem_differentialOperators
 
-/-- The `k`-fold commutator of `Dᵏ` with multiplication by `a` is multiplication by
-`k! (a′)ᵏ`. -/
+/-- The {lean}`k`-fold commutator of $`D^k` with multiplication by {lean}`a` is multiplication by
+$`k! (a')^k`. -/
 theorem smulCommutator_pow_toIntLinearMap_pow_apply (a : R) (k : ℕ) (v : V) :
     (smulCommutator ℤ a ^ k) (D.toIntLinearMap ^ k) v = ((k ! : R) * a′ ^ k) • v := by
   induction k generalizing v with
@@ -137,9 +145,9 @@ section Field
 variable {F V : Type*} [Field F] [Differential F] [CharZero F] [AddCommGroup V] [Module F V]
   {D : V →+ V}
 
-/-- In characteristic zero, with a nonzero derivation, a monic operator `Dᵏ - ∑_{i < k} aᵢ Dⁱ`
-does not map the line through a vector `v ∉ W` into the subspace `W`: some multiple `c • v` is
-sent outside `W`. -/
+/-- In characteristic zero, with a nonzero derivation, a monic operator
+$`D^k - \sum_{i < k} a_i D^i` does not map the line through a vector $`v \notin W` into the subspace
+{lean}`W`: some multiple $`c \cdot v` is sent outside {lean}`W`. -/
 theorem IsDifferentialModuleMap.exists_iterate_smul_sub_sum_notMem
     (hD : IsDifferentialModuleMap F D) (hd : (Differential.deriv : Derivation ℤ F F) ≠ 0)
     {k : ℕ} (a : Fin k → F) {W : Submodule F V} {v : V} (hv : v ∉ W) :
@@ -170,8 +178,8 @@ theorem IsDifferentialModuleMap.exists_iterate_smul_sub_sum_notMem
   exact hv ((W.smul_mem_iff (mul_ne_zero (Nat.cast_ne_zero.2 k.factorial_ne_zero)
     (pow_ne_zero k ht))).1 hk)
 
-/-- The inductive step of the cyclic-vector theorem: a vector with `k < dim V` independent
-iterates can be perturbed to one with `k + 1` independent iterates. -/
+/-- The inductive step of the cyclic-vector theorem: a vector with $`k < \dim V` independent
+iterates can be perturbed to one with $`k + 1` independent iterates. -/
 private theorem IsDifferentialModuleMap.exists_linearIndependent_iterate_succ
     (hD : IsDifferentialModuleMap F D) (hd : (Differential.deriv : Derivation ℤ F F) ≠ 0)
     {k : ℕ} (hk : k < finrank F V) {e : V}
@@ -225,11 +233,12 @@ private theorem IsDifferentialModuleMap.exists_linearIndependent_iterate_succ
   simpa using Submodule.sub_mem _ hmem hsum
 
 variable (F) in
-/-- **The cyclic-vector theorem.** Over a field of characteristic zero whose derivation is not
-zero, every differential module `(V, D)` has a cyclic vector: a vector `v` whose iterates
-`v, D v, …, Dⁿ⁻¹ v`, `n = finrank F V`, are linearly independent. When `V` is
-finite-dimensional they therefore span `V` (`LinearIndependent.span_eq_top_of_card_eq_finrank'`);
-when it is not, `finrank F V = 0` and the statement is empty. -/
+/-- *The cyclic-vector theorem.* Over a field of characteristic zero whose derivation is not zero,
+every differential module $`(V, D)` has a cyclic vector: a vector $`v` whose iterates
+$`v, D v, \ldots, D^{n-1} v`, $`n = \operatorname{finrank}(F, V)`, are linearly independent. When
+{lean}`V` is finite-dimensional they therefore span {lean}`V`
+({name (scope := "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas")}`LinearIndependent.span_eq_top_of_card_eq_finrank'`);
+when it is not, {lean}`finrank F V = 0` and the statement is empty. -/
 theorem exists_cyclicVector (hd : (Differential.deriv : Derivation ℤ F F) ≠ 0) (D : V →+ V)
     (hD : IsDifferentialModuleMap F D) :
     ∃ v : V, LinearIndependent F fun i : Fin (finrank F V) ↦ (⇑D)^[i] v := by

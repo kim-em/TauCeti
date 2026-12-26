@@ -11,45 +11,50 @@ public import Mathlib.RingTheory.Jacobson.Ideal
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Quotient
 import Mathlib.RingTheory.Nakayama
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful flatness criteria via the Jacobson radical
 
-A flat `A`-algebra `B`, not necessarily commutative, is faithfully flat as soon as, for some
-ideal `J` contained in the Jacobson radical of `A`, the quotient map `A → A ⧸ J` factors through
-`B`. Every maximal ideal `𝔪` of `A` contains `J`, so its image in `A ⧸ J` is proper; hence `𝔪 B`
-is proper as well.
+A flat $`A`-algebra $`B`, not necessarily commutative, is faithfully flat as soon as, for some ideal
+$`J` contained in the Jacobson radical of $`A`, the quotient map $`A \to A / J` factors through
+$`B`. Every maximal ideal $`\mathfrak{m}` of $`A` contains $`J`, so its image in $`A / J` is proper;
+hence $`\mathfrak{m} B` is proper as well.
 
 The criterion needs no finiteness or locality hypothesis. It applies, for instance, to the
-henselization of a pair `(A, J)` with `J` in the Jacobson radical, and to an adic completion of
-`A` along such an ideal once that completion is known to be flat. In both cases the factorization
-through `A ⧸ J` comes from the identification of the closed fibre.
+henselization of a pair $`(A, J)` with $`J` in the Jacobson radical, and to an adic completion of
+$`A` along such an ideal once that completion is known to be flat. In both cases the factorization
+through $`A / J` comes from the identification of the closed fibre.
 
 The same argument works for modules with the factorization replaced by faithful flatness of the
-reduction: a flat `A`-module `M` is faithfully flat as soon as `M ⧸ J M` is faithfully flat over
-`A ⧸ J`. If `𝔪 M = M` for a maximal ideal `𝔪 ⊇ J`, then the maximal ideal `𝔪 ⧸ J` of `A ⧸ J`
-would satisfy the same equation on `M ⧸ J M`. Together with the infinitesimal local flatness
-criterion (`Module.Flat.of_forall_flat_quotient_pow_of_isHausdorff`), this gives faithful flatness
-of a module from faithful flatness of its reduction, as in the proof of Bosch–Lütkebohmert's
-flatness criterion for formal schemes. Conversely, every reduction `M ⧸ J M` of a faithfully flat
-`A`-module is faithfully flat over `A ⧸ J` (`Module.FaithfullyFlat.quotient_smul_top`).
+reduction: a flat $`A`-module $`M` is faithfully flat as soon as $`M / J M` is faithfully flat over
+$`A / J`. If $`\mathfrak{m} M = M` for a maximal ideal $`\mathfrak{m} \supseteq J`, then the maximal
+ideal $`\mathfrak{m} / J` of $`A / J` would satisfy the same equation on $`M / J M`. Together with
+the infinitesimal local flatness criterion
+({name (scope := "TauCeti.RingTheory.Flat.LocalCriterion")}`Module.Flat.of_forall_flat_quotient_pow_of_isHausdorff`),
+this gives faithful flatness of a module from faithful flatness of its reduction, as in the proof of
+Bosch–Lütkebohmert's flatness criterion for formal schemes. Conversely, every reduction $`M / J M`
+of a faithfully flat $`A`-module is faithfully flat over $`A / J`
+({forward}`Module.FaithfullyFlat.quotient_smul_top`).
 
-For a local ring `A` and a commutative `A`-algebra `C`, a nonzero finite `C`-module that
-is flat over `A` is faithfully flat over `A` if the maximal ideal of `A` maps into the
-Jacobson radical of `C`.
+For a local ring $`A` and a commutative $`A`-algebra $`C`, a nonzero finite $`C`-module that
+is flat over $`A` is faithfully flat over $`A` if the maximal ideal of $`A` maps into the
+Jacobson radical of $`C`.
 
 ## Main results
 
-* `Module.FaithfullyFlat.of_le_jacobson_of_algHom`: the criterion for algebras above.
-* `Module.FaithfullyFlat.of_faithfullyFlat_quotient_smul_top`: the criterion for modules.
-* `Module.FaithfullyFlat.quotient_smul_top`: reductions of faithfully flat modules are faithfully
-  flat.
-* `Module.FaithfullyFlat.of_flat_of_map_maximalIdeal_le_jacobson`: the criterion for finite
+* {forward}`Module.FaithfullyFlat.of_le_jacobson_of_algHom`: the criterion for algebras above.
+* {forward}`Module.FaithfullyFlat.of_faithfullyFlat_quotient_smul_top`: the criterion for modules.
+* {forward}`Module.FaithfullyFlat.quotient_smul_top`: reductions of faithfully flat modules are
+  faithfully flat.
+* {forward}`Module.FaithfullyFlat.of_flat_of_map_maximalIdeal_le_jacobson`: the criterion for finite
   modules over an algebra of a local ring.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, *Formal and rigid geometry I. Rigid spaces*, Math. Ann. 295 (1993),
+* S. Bosch, W. Lütkebohmert, _Formal and rigid geometry I. Rigid spaces_, Math. Ann. 295 (1993),
   §1, Lemma 1.6.
 -/
 
@@ -59,8 +64,9 @@ namespace Module.FaithfullyFlat
 
 variable {A B : Type*} [CommRing A] [Ring B] [Algebra A B]
 
-/-- A flat `A`-algebra `B` is faithfully flat if, for an ideal `J` in the Jacobson radical of
-`A`, the quotient map `A → A ⧸ J` factors through an `A`-algebra map `B → A ⧸ J`. -/
+/-- A flat {lean}`A`-algebra {lean}`B` is faithfully flat if, for an ideal {lean}`J` in the Jacobson
+radical of {lean}`A`, the quotient map $`A \to A / J` factors through an {lean}`A`-algebra map
+$`B \to A / J`. -/
 theorem of_le_jacobson_of_algHom [Module.Flat A B] {J : Ideal A}
     (hJ : J ≤ Ring.jacobson A) (f : B →ₐ[A] A ⧸ J) : Module.FaithfullyFlat A B := by
   refine ⟨fun m hm h ↦ hm.ne_top ?_⟩
@@ -79,8 +85,8 @@ theorem of_le_jacobson_of_algHom [Module.Flat A B] {J : Ideal A}
 
 variable {M : Type*} [AddCommGroup M] [Module A M]
 
-/-- A flat `A`-module `M` is faithfully flat if, for an ideal `J` in the Jacobson radical of `A`,
-the reduction `M ⧸ J M` is faithfully flat over `A ⧸ J`. -/
+/-- A flat {lean}`A`-module {lean}`M` is faithfully flat if, for an ideal {lean}`J` in the Jacobson
+radical of {lean}`A`, the reduction $`M / J M` is faithfully flat over $`A / J`. -/
 theorem of_faithfullyFlat_quotient_smul_top [Module.Flat A M] {J : Ideal A}
     (hJ : J ≤ (⊥ : Ideal A).jacobson)
     [Module.FaithfullyFlat (A ⧸ J) (M ⧸ J • (⊤ : Submodule A M))] :
@@ -99,15 +105,16 @@ theorem of_faithfullyFlat_quotient_smul_top [Module.Flat A M] {J : Ideal A}
     Ideal.smul_restrictScalars, Submodule.restrictScalars_top]
   exact Submodule.smul_top_le_comap_smul_top m (J • ⊤ : Submodule A M).mkQ hx
 
-/-- If `M` is faithfully flat over `A`, then `M ⧸ J M` is faithfully flat over `A ⧸ J`: it is the
-base change `(A ⧸ J) ⊗[A] M`. -/
+/-- If {lean}`M` is faithfully flat over {lean}`A`, then $`M / J M` is faithfully flat over
+$`A / J`: it is the base change $`(A / J) \otimes_{A} M`. -/
 instance quotient_smul_top [Module.FaithfullyFlat A M] (J : Ideal A) :
     Module.FaithfullyFlat (A ⧸ J) (M ⧸ J • (⊤ : Submodule A M)) :=
   .of_linearEquiv _ _ ((TensorProduct.quotTensorEquivQuotSMul M J).symm.extendScalarsOfSurjective
     Ideal.Quotient.mk_surjective)
 
-/-- A nonzero finite `C`-module that is flat over a local ring `A` is faithfully flat over
-`A` if the maximal ideal of `A` maps into the Jacobson radical of the `A`-algebra `C`. -/
+/-- A nonzero finite {lean}`C`-module that is flat over a local ring {lean}`A` is faithfully flat
+over {lean}`A` if the maximal ideal of {lean}`A` maps into the Jacobson radical of the
+{lean}`A`-algebra {lean}`C`. -/
 theorem of_flat_of_map_maximalIdeal_le_jacobson
     {C : Type*} [CommRing C] [Algebra A C]
     [Module C M] [IsScalarTower A C M] [Module.Finite C M] [Nontrivial M] [IsLocalRing A]

@@ -9,44 +9,56 @@ public import TauCeti.RingTheory.DividedPowers.Basic
 public import TauCeti.RingTheory.DividedPowers.Generators
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 import TauCeti.RingTheory.DividedPowers.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing divided powers on a sum of ideals
 
-Let `γ` be a divided power structure on an ideal `I` and `ε` one on an ideal `J` of a commutative
-ring `A`. If `γ` and `ε` agree on `I ⊓ J`, there is a unique divided power structure
-`DividedPowers.glue γ ε h` on `I ⊔ J` restricting to `γ` on `I` and to `ε` on `J`; at `x + y`,
-with `x ∈ I` and `y ∈ J`, it is the convolution `∑_{i + j = n} γᵢ(x) εⱼ(y)`.
+Let $`\gamma` be a divided power structure on an ideal $`I` and $`\varepsilon` one on an ideal $`J`
+of a commutative ring $`A`. If $`\gamma` and $`\varepsilon` agree on $`I \sqcap J`, there is a
+unique divided power structure {forward}`DividedPowers.glue` γ ε h (applied to $`\gamma`,
+$`\varepsilon` and the agreement hypothesis $`h`) on $`I \sqcup J` restricting to $`\gamma` on $`I`
+and to $`\varepsilon` on $`J`; at $`x + y`, with $`x \in I` and $`y \in J`, it is the convolution
+$`\sum_{i + j = n} \gamma_i(x) \varepsilon_j(y)`.
 
-Agreement on `I ⊓ J` is also necessary for such a common extension to exist, and it holds
-automatically when `I ⊓ J = I * J`. This is the gluing used, for instance, to put divided powers
-on `I · A⟨x⟩ + A⟨x⟩₊` in a divided power polynomial algebra.
+Agreement on $`I \sqcap J` is also necessary for such a common extension to exist, and it holds
+automatically when $`I \sqcap J = I \cdot J`. This is the gluing used, for instance, to put divided
+powers on $`I \cdot A\langle x\rangle + A\langle x\rangle_+` in a divided power polynomial algebra.
 
 ## Main definitions
 
-* `DividedPowers.convolution γ ε n x y`: the antidiagonal sum `∑_{i + j = n} γᵢ(x) εⱼ(y)`.
-* `DividedPowers.supPowers h`: the additive divided-power candidate on `I ⊔ J` defined by
-  convolution.
-* `DividedPowers.glue γ ε h`: the glued divided power structure on `I ⊔ J`.
+* {forward}`DividedPowers.convolution` γ ε n x y (applied to $`\gamma`, $`\varepsilon`, $`n`, $`x`
+  and $`y`): the antidiagonal sum $`\sum_{i + j = n} \gamma_i(x) \varepsilon_j(y)`.
+* {forward}`DividedPowers.supPowers` h (applied to the agreement hypothesis $`h`): the additive
+  divided-power candidate on $`I \sqcup J` defined by convolution.
+* {forward}`DividedPowers.glue` γ ε h (applied to $`\gamma`, $`\varepsilon` and $`h`): the glued
+  divided power structure on $`I \sqcup J`.
 
 ## Main results
 
-* `DividedPowers.convolution_eq_of_add_eq`: the convolution only depends on `x + y`.
-* `DividedPowers.eq_supPowers_iff`, `DividedPowers.supPowers_bot`, `DividedPowers.bot_supPowers`:
-  uniqueness and unit laws for `supPowers`.
-* `DividedPowers.eq_glue_iff`: `glue γ ε h` is the only divided power structure on `I ⊔ J`
-  restricting to `γ` and to `ε`.
-* `DividedPowers.glue_exp_add`: `(glue γ ε h).exp (x + y) = γ.exp x * ε.exp y` for `x ∈ I` and
-  `y ∈ J`.
-* `DividedPowers.glue_comm`, `DividedPowers.glue_of_le_left`, `DividedPowers.glue_of_le_right`,
-  `DividedPowers.glue_self`, `DividedPowers.glue_bot`, `DividedPowers.bot_glue`: symmetry,
-  dominance, idempotence, and unit laws for gluing.
-* `DividedPowers.existsUnique_dividedPowers_sup_iff`: a common extension exists and is unique
-  if and only if `γ` and `ε` agree on `I ⊓ J`.
-* `DividedPowers.isDPMorphism_glue_iff`: a ring map is a divided power morphism out of the glued
-  structure if and only if it is one out of `γ` and out of `ε`.
-* `DividedPowers.existsUnique_dividedPowers_sup_of_inf_eq_mul`:
-  if `I ⊓ J = I * J`, any `γ` and `ε` agree on `I ⊓ J` and glue uniquely.
+* {forward}`DividedPowers.convolution_eq_of_add_eq`: the convolution only depends on $`x + y`.
+* {forward}`DividedPowers.eq_supPowers_iff`, {forward}`DividedPowers.supPowers_bot`,
+  {forward}`DividedPowers.bot_supPowers`: uniqueness and unit laws for
+  {forward (full := DividedPowers.supPowers)}`supPowers`.
+* {forward}`DividedPowers.eq_glue_iff`: {forward (full := DividedPowers.glue)}`glue` γ ε h (applied
+  to $`\gamma`, $`\varepsilon` and $`h`) is the only divided power structure on $`I \sqcup J`
+  restricting to $`\gamma` and to $`\varepsilon`.
+* {forward}`DividedPowers.glue_exp_add`:
+  $`\operatorname{exp}_{\operatorname{glue}(\gamma, \varepsilon, h)}(x + y) = \operatorname{exp}_\gamma(x) \cdot \operatorname{exp}_\varepsilon(y)`
+  for $`x \in I` and $`y \in J`.
+* {forward}`DividedPowers.glue_comm`, {forward}`DividedPowers.glue_of_le_left`,
+  {forward}`DividedPowers.glue_of_le_right`, {forward}`DividedPowers.glue_self`,
+  {forward}`DividedPowers.glue_bot`, {forward}`DividedPowers.bot_glue`: symmetry, dominance,
+  idempotence, and unit laws for gluing.
+* {forward}`DividedPowers.existsUnique_dividedPowers_sup_iff`: a common extension exists and is
+  unique if and only if $`\gamma` and $`\varepsilon` agree on $`I \sqcap J`.
+* {forward}`DividedPowers.isDPMorphism_glue_iff`: a ring map is a divided power morphism out of the
+  glued structure if and only if it is one out of $`\gamma` and out of $`\varepsilon`.
+* {forward}`DividedPowers.existsUnique_dividedPowers_sup_of_inf_eq_mul`: if
+  $`I \sqcap J = I \cdot J`, any $`\gamma` and $`\varepsilon` agree on $`I \sqcap J` and glue
+  uniquely.
 
 ## References
 
@@ -63,7 +75,8 @@ section Convolution
 
 variable {A : Type*} [CommSemiring A] {I J : Ideal A} (γ : DividedPowers I) (ε : DividedPowers J)
 
-/-- The convolution `Cₙ(x, y) = ∑_{i + j = n} γᵢ(x) εⱼ(y)` of two divided power structures. -/
+/-- The convolution $`C_n(x, y) = \sum_{i + j = n} \gamma_i(x) \varepsilon_j(y)` of two divided
+power structures. -/
 def convolution (n : ℕ) (x y : A) : A :=
   ∑ k ∈ antidiagonal n, γ.dpow k.1 x * ε.dpow k.2 y
 
@@ -71,7 +84,7 @@ theorem convolution_def (n : ℕ) (x y : A) :
     convolution γ ε n x y = ∑ k ∈ antidiagonal n, γ.dpow k.1 x * ε.dpow k.2 y :=
   (rfl)
 
-/-- `convolution γ ε n x y` is the `n`-th coefficient of `γ.exp x * ε.exp y`. -/
+/-- {lean}`convolution γ ε n x y` is the {lean}`n`-th coefficient of {lean}`γ.exp x * ε.exp y`. -/
 @[simp]
 theorem coeff_exp_mul_exp (n : ℕ) (x y : A) :
     PowerSeries.coeff n (γ.exp x * ε.exp y) = convolution γ ε n x y := by
@@ -82,21 +95,21 @@ theorem convolution_comm (n : ℕ) (x y : A) : convolution γ ε n x y = convolu
   rw [convolution_def, convolution_def, ← Nat.sum_antidiagonal_swap]
   exact sum_congr rfl fun k _ ↦ mul_comm _ _
 
-/-- In degree `0`, `convolution γ ε 0 x y = 1` for `x ∈ I` and `y ∈ J`. -/
+/-- In degree $`0`, {lean}`convolution γ ε 0 x y = 1` for $`x \in I` and $`y \in J`. -/
 @[simp high]
 theorem convolution_zero {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     convolution γ ε 0 x y = 1 := by
   simp [convolution_def, γ.dpow_zero hx, ε.dpow_zero hy]
 
-/-- In degree `1`, `convolution γ ε 1 x y = x + y` for `x ∈ I` and `y ∈ J`. -/
+/-- In degree $`1`, {lean}`convolution γ ε 1 x y = x + y` for $`x \in I` and $`y \in J`. -/
 @[simp high]
 theorem convolution_one {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     convolution γ ε 1 x y = x + y := by
   rw [← coeff_exp_mul_exp, PowerSeries.coeff_one_mul]
   simp [hx, hy]
 
-/-- In degree `2`, `convolution γ ε 2 x y = γ.dpow 2 x + x * y + ε.dpow 2 y` for `x ∈ I` and
-`y ∈ J`. -/
+/-- In degree $`2`, {lean}`convolution γ ε 2 x y = γ.dpow 2 x + x * y + ε.dpow 2 y` for $`x \in I`
+and $`y \in J`. -/
 theorem convolution_two {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     convolution γ ε 2 x y = γ.dpow 2 x + x * y + ε.dpow 2 y := by
   rw [convolution_def, Nat.sum_antidiagonal_eq_sum_range_succ_mk, sum_range_succ, sum_range_succ,
@@ -105,13 +118,13 @@ theorem convolution_two {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     ε.dpow_zero hy, ε.dpow_one hy]
   ring
 
-/-- If `x ∉ I`, then `convolution γ ε n x y = 0`. -/
+/-- If $`x \notin I`, then {lean}`convolution γ ε n x y = 0`. -/
 @[simp high]
 theorem convolution_null_left {n : ℕ} {x y : A} (hx : x ∉ I) :
     convolution γ ε n x y = 0 := by
   simp [convolution_def, γ.dpow_null hx]
 
-/-- If `y ∉ J`, then `convolution γ ε n x y = 0`. -/
+/-- If $`y \notin J`, then {lean}`convolution γ ε n x y = 0`. -/
 @[simp high]
 theorem convolution_null_right {n : ℕ} {x y : A} (hy : y ∉ J) :
     convolution γ ε n x y = 0 := by
@@ -125,13 +138,13 @@ theorem convolution_zero_right (n : ℕ) (x : A) : convolution γ ε n x 0 = γ.
 theorem convolution_zero_left (n : ℕ) (y : A) : convolution γ ε n 0 y = ε.dpow n y := by
   rw [convolution_comm, convolution_zero_right]
 
-/-- The convolution of `γ` with itself is `γ.dpow` of the sum. -/
+/-- The convolution of {lean}`γ` with itself is {lean}`γ.dpow` of the sum. -/
 @[simp low]
 theorem convolution_self (n : ℕ) {x y : A} (hx : x ∈ I) (hy : y ∈ I) :
     convolution γ γ n x y = γ.dpow n (x + y) := by
   rw [convolution_def, γ.dpow_add hx hy]
 
-/-- In positive degree the convolution of `x ∈ I` and `y ∈ J` lies in `I ⊔ J`. -/
+/-- In positive degree the convolution of $`x \in I` and $`y \in J` lies in $`I \sqcup J`. -/
 theorem convolution_mem {n : ℕ} (hn : n ≠ 0) {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     convolution γ ε n x y ∈ I ⊔ J := by
   refine sum_mem fun k hk ↦ ?_
@@ -140,7 +153,7 @@ theorem convolution_mem {n : ℕ} (hn : n ≠ 0) {x y : A} (hx : x ∈ I) (hy : 
     exact Ideal.mem_sup_right (J.mul_mem_left _ (ε.dpow_mem hk2 hy))
   · exact Ideal.mem_sup_left (I.mul_mem_right _ (γ.dpow_mem hk1 hx))
 
-/-- The convolution is homogeneous of degree `n` in the pair `(x, y)`. -/
+/-- The convolution is homogeneous of degree {lean}`n` in the pair $`(x, y)`. -/
 theorem convolution_mul (n : ℕ) (a : A) {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     convolution γ ε n (a * x) (a * y) = a ^ n * convolution γ ε n x y := by
   rw [convolution_def, convolution_def, mul_sum]
@@ -148,7 +161,7 @@ theorem convolution_mul (n : ℕ) (a : A) {x y : A} (hx : x ∈ I) (hy : y ∈ J
   rw [γ.dpow_mul hx, ε.dpow_mul hy, ← (mem_antidiagonal.mp hk), pow_add]
   ring
 
-/-- The addition law of the convolution in the pair `(x, y)`. -/
+/-- The addition law of the convolution in the pair $`(x, y)`. -/
 theorem convolution_add (n : ℕ) {x x' y y' : A} (hx : x ∈ I) (hx' : x' ∈ I) (hy : y ∈ J)
     (hy' : y' ∈ J) :
     convolution γ ε n (x + x') (y + y') =
@@ -162,7 +175,8 @@ section Glue
 
 variable {A : Type*} [CommRing A] {I J : Ideal A} (γ : DividedPowers I) (ε : DividedPowers J)
 
-/-- If `γ` and `ε` agree on `I ⊓ J`, the convolution `Cₙ(x, y)` only depends on `x + y`. -/
+/-- If {lean}`γ` and {lean}`ε` agree on $`I \sqcap J`, the convolution $`C_n(x, y)` only depends on
+$`x + y`. -/
 theorem convolution_eq_of_add_eq (h : ∀ n, ∀ w ∈ I ⊓ J, γ.dpow n w = ε.dpow n w) (n : ℕ)
     {x x' y y' : A} (hx : x ∈ I) (hx' : x' ∈ I) (hy : y ∈ J) (hy' : y' ∈ J)
     (hxy : x + y = x' + y') :
@@ -187,7 +201,8 @@ private theorem exists_decomposition {z : A} (hz : z ∈ I ⊔ J) :
   obtain ⟨x, hx, y, hy, rfl⟩ := Submodule.mem_sup.mp hz
   exact ⟨(x, y), hx, hy, rfl⟩
 
-/-- The operations of the glued structure: `δₙ(x + y) = Cₙ(x, y)` for `x ∈ I` and `y ∈ J`. -/
+/-- The operations of the glued structure: $`\delta_n(x + y) = C_n(x, y)` for $`x \in I` and
+$`y \in J`. -/
 private noncomputable def supDpow (n : ℕ) (z : A) : A :=
   open scoped Classical in
   if hz : z ∈ I ⊔ J then
@@ -202,7 +217,7 @@ private theorem supDpow_add (n : ℕ) {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
   rw [supDpow, dite_eq_left hz]
   exact convolution_eq_of_add_eq γ ε h n h1 hx h2 hy h3
 
-/-- The additive divided-power candidate on `I ⊔ J` defined by convolution. -/
+/-- The additive divided-power candidate on $`I \sqcup J` defined by convolution. -/
 noncomputable def supPowers : TauCeti.PD.AdditivePowers (I ⊔ J) where
   dpow := supDpow (γ := γ) (ε := ε)
   dpow_null hz := by rw [supDpow, dite_eq_right hz]
@@ -227,18 +242,18 @@ noncomputable def supPowers : TauCeti.PD.AdditivePowers (I ⊔ J) where
     rw [mul_add, supDpow_add h _ (I.mul_mem_left a hx) (J.mul_mem_left a hy),
       supDpow_add h _ hx hy, convolution_mul γ ε n a hx hy]
 
-/-- At `x + y` with `x ∈ I` and `y ∈ J`, the candidate `supPowers h` evaluates to the convolution
-`Cₙ(x, y)`. -/
+/-- At $`x + y` with $`x \in I` and $`y \in J`, the candidate {lean}`supPowers h` evaluates to the
+convolution $`C_n(x, y)`. -/
 theorem supPowers_dpow_add (n : ℕ) {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     (supPowers h).dpow n (x + y) = convolution γ ε n x y :=
   supDpow_add h n hx hy
 
-/-- On `I`, the candidate `supPowers h` agrees with `γ`. -/
+/-- On {lean}`I`, the candidate {lean}`supPowers h` agrees with {lean}`γ`. -/
 theorem supPowers_dpow_of_mem_left (n : ℕ) {x : A} (hx : x ∈ I) :
     (supPowers h).dpow n x = γ.dpow n x := by
   simpa using supPowers_dpow_add h n hx J.zero_mem
 
-/-- On `J`, the candidate `supPowers h` agrees with `ε`. -/
+/-- On {lean}`J`, the candidate {lean}`supPowers h` agrees with {lean}`ε`. -/
 theorem supPowers_dpow_of_mem_right (n : ℕ) {y : A} (hy : y ∈ J) :
     (supPowers h).dpow n y = ε.dpow n y := by
   simpa using supPowers_dpow_add h n I.zero_mem hy
@@ -247,8 +262,8 @@ private theorem sup_eq_span_union (I J : Ideal A) :
     I ⊔ J = Ideal.span ((I : Set A) ∪ (J : Set A)) := by
   rw [Ideal.span_union, Ideal.span_eq, Ideal.span_eq]
 
-/-- The candidate `supPowers h` is the only additive divided-power candidate on `I ⊔ J`
-restricting to `γ` on `I` and to `ε` on `J`. -/
+/-- The candidate {lean}`supPowers h` is the only additive divided-power candidate on $`I \sqcup J`
+restricting to {lean}`γ` on {lean}`I` and to {lean}`ε` on {lean}`J`. -/
 theorem eq_supPowers_iff (δ : TauCeti.PD.AdditivePowers (I ⊔ J)) :
     δ = supPowers h ↔
       (∀ n, ∀ x ∈ I, δ.dpow n x = γ.dpow n x) ∧ ∀ n, ∀ y ∈ J, δ.dpow n y = ε.dpow n y := by
@@ -261,7 +276,8 @@ theorem eq_supPowers_iff (δ : TauCeti.PD.AdditivePowers (I ⊔ J)) :
     · rw [supPowers_dpow_of_mem_left h n hs, hδI n s hs]
     · rw [supPowers_dpow_of_mem_right h n hs, hδJ n s hs]
 
-/-- Transporting `supPowers` along `sup_bot_eq` recovers the additive candidate underlying `γ`. -/
+/-- Transporting {name}`supPowers` along {name}`sup_bot_eq` recovers the additive candidate
+underlying {lean}`γ`. -/
 @[simp]
 theorem supPowers_bot (γ : DividedPowers I) :
     (sup_bot_eq I ▸ supPowers (coincide_on_inf_bot_right γ)) =
@@ -269,7 +285,8 @@ theorem supPowers_bot (γ : DividedPowers I) :
   ext n x hx
   simp [supPowers_dpow_of_mem_left _ _ hx]
 
-/-- Transporting `supPowers` along `bot_sup_eq` recovers the additive candidate underlying `ε`. -/
+/-- Transporting {name}`supPowers` along {name}`bot_sup_eq` recovers the additive candidate
+underlying {lean}`ε`. -/
 @[simp]
 theorem bot_supPowers (ε : DividedPowers J) :
     (bot_sup_eq J ▸ supPowers (coincide_on_inf_bot_left ε)) =
@@ -277,8 +294,8 @@ theorem bot_supPowers (ε : DividedPowers J) :
   ext n y hy
   simp [supPowers_dpow_of_mem_right _ _ hy]
 
-/-- The divided power structure on `I ⊔ J` glued from divided power structures `γ` on `I` and `ε`
-on `J` that agree on `I ⊓ J`. -/
+/-- The divided power structure on $`I \sqcup J` glued from divided power structures {lean}`γ` on
+{lean}`I` and {lean}`ε` on {lean}`J` that agree on $`I \sqcap J`. -/
 noncomputable def glue (γ : DividedPowers I) (ε : DividedPowers J)
     (h : ∀ n, ∀ w ∈ I ⊓ J, γ.dpow n w = ε.dpow n w) : DividedPowers (I ⊔ J) :=
   (supPowers h).toDividedPowers (sup_eq_span_union I J)
@@ -297,20 +314,21 @@ noncomputable def glue (γ : DividedPowers I) (ε : DividedPowers J)
           supPowers_dpow_of_mem_right h _ (ε.dpow_mem hn hs), supPowers_dpow_of_mem_right h _ hs]
         exact ε.dpow_comp hn hs)
 
-/-- The additive candidate underlying `glue γ ε h` is `supPowers h`. -/
+/-- The additive candidate underlying {lean}`glue γ ε h` is {lean}`supPowers h`. -/
 @[simp]
 theorem ofDividedPowers_glue :
     TauCeti.PD.AdditivePowers.ofDividedPowers (glue γ ε h) = supPowers h :=
   TauCeti.PD.AdditivePowers.ofDividedPowers_toDividedPowers _ _ _ _
 
-/-- At `x + y` with `x ∈ I` and `y ∈ J`, the glued operation is the convolution `Cₙ(x, y)`. -/
+/-- At $`x + y` with $`x \in I` and $`y \in J`, the glued operation is the convolution $`C_n(x, y)`.
+-/
 theorem glue_dpow_add (n : ℕ) {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     (glue γ ε h).dpow n (x + y) = convolution γ ε n x y := by
   rw [← TauCeti.PD.AdditivePowers.ofDividedPowers_dpow (glue γ ε h), ofDividedPowers_glue,
     supPowers_dpow_add h n hx hy]
 
-/-- At `x + y` with `x ∈ I` and `y ∈ J`, the exponential series of the glued structure factors as
-`γ.exp x * ε.exp y`. -/
+/-- At $`x + y` with $`x \in I` and $`y \in J`, the exponential series of the glued structure
+factors as {lean}`γ.exp x * ε.exp y`. -/
 theorem glue_exp_add {x y : A} (hx : x ∈ I) (hy : y ∈ J) :
     (glue γ ε h).exp (x + y) = γ.exp x * ε.exp y := by
   ext n
@@ -326,16 +344,16 @@ theorem glue_dpow_of_mem_right (n : ℕ) {y : A} (hy : y ∈ J) :
   rw [← TauCeti.PD.AdditivePowers.ofDividedPowers_dpow (glue γ ε h), ofDividedPowers_glue,
     supPowers_dpow_of_mem_right h n hy]
 
-/-- The glued structure is the only divided power structure on `I ⊔ J` restricting to `γ` on `I`
-and to `ε` on `J`. -/
+/-- The glued structure is the only divided power structure on $`I \sqcup J` restricting to
+{lean}`γ` on {lean}`I` and to {lean}`ε` on {lean}`J`. -/
 theorem eq_glue_iff (θ : DividedPowers (I ⊔ J)) :
     θ = glue γ ε h ↔
       (∀ n, ∀ x ∈ I, θ.dpow n x = γ.dpow n x) ∧ ∀ n, ∀ y ∈ J, θ.dpow n y = ε.dpow n y := by
   rw [← TauCeti.PD.AdditivePowers.ofDividedPowers_inj, ofDividedPowers_glue, eq_supPowers_iff]
   simp only [TauCeti.PD.AdditivePowers.ofDividedPowers_dpow]
 
-/-- Gluing divided power structures is symmetric as a bundled `DividedPowers` structure up to
-transport along `sup_comm`. -/
+/-- Gluing divided power structures is symmetric as a bundled {name}`DividedPowers` structure up to
+transport along {name}`sup_comm`. -/
 protected theorem glue_comm :
     (sup_comm I J ▸ glue γ ε h) =
       glue ε γ fun m w hw ↦ (h m w ⟨hw.2, hw.1⟩).symm :=
@@ -349,7 +367,8 @@ theorem glue_dpow_comm (n : ℕ) (z : A) :
       (glue ε γ fun m w hw ↦ (h m w ⟨hw.2, hw.1⟩).symm).dpow n z := by
   rw [← eqRec_dpow (sup_comm I J) (glue γ ε h), DividedPowers.glue_comm h]
 
-/-- When `J ≤ I`, gluing `γ` and `ε` recovers the operations of `γ` on all of `A`. -/
+/-- When $`J \le I`, gluing {lean}`γ` and {lean}`ε` recovers the operations of {lean}`γ` on all of
+{lean}`A`. -/
 theorem glue_dpow_of_le_left (hJI : J ≤ I) (n : ℕ) (z : A) :
     (glue γ ε h).dpow n z = γ.dpow n z := by
   by_cases hz : z ∈ I
@@ -357,77 +376,81 @@ theorem glue_dpow_of_le_left (hJI : J ≤ I) (n : ℕ) (z : A) :
   · have hz' : z ∉ I ⊔ J := by rwa [sup_of_le_left hJI]
     rw [(glue γ ε h).dpow_null hz', γ.dpow_null hz]
 
-/-- When `I ≤ J`, gluing `γ` and `ε` recovers the operations of `ε` on all of `A`. -/
+/-- When $`I \le J`, gluing {lean}`γ` and {lean}`ε` recovers the operations of {lean}`ε` on all of
+{lean}`A`. -/
 theorem glue_dpow_of_le_right (hIJ : I ≤ J) (n : ℕ) (z : A) :
     (glue γ ε h).dpow n z = ε.dpow n z := by
   rw [glue_dpow_comm, glue_dpow_of_le_left _ hIJ]
 
-/-- Gluing a divided power structure with itself recovers the original operations on all of `A`. -/
+/-- Gluing a divided power structure with itself recovers the original operations on all of
+{lean}`A`. -/
 @[simp]
 theorem glue_dpow_self (γ : DividedPowers I) (n : ℕ) (z : A) :
     (glue γ γ fun _ _ _ ↦ rfl).dpow n z = γ.dpow n z :=
   glue_dpow_of_le_left (fun _ _ _ ↦ rfl) le_rfl n z
 
-/-- Gluing `γ` with `dividedPowersBot A` recovers the original operations of `γ` on all of `A`. -/
+/-- Gluing {lean}`γ` with {lean}`dividedPowersBot A` recovers the original operations of {lean}`γ`
+on all of {lean}`A`. -/
 @[simp]
 theorem glue_dpow_bot (γ : DividedPowers I) (n : ℕ) (z : A) :
     (glue γ (dividedPowersBot A) (coincide_on_inf_bot_right γ)).dpow n z = γ.dpow n z :=
   glue_dpow_of_le_left _ bot_le n z
 
-/-- Gluing `dividedPowersBot A` with `ε` recovers the original operations of `ε` on all of `A`. -/
+/-- Gluing {lean}`dividedPowersBot A` with {lean}`ε` recovers the original operations of {lean}`ε`
+on all of {lean}`A`. -/
 @[simp]
 theorem bot_glue_dpow (ε : DividedPowers J) (n : ℕ) (z : A) :
     (glue (dividedPowersBot A) ε (coincide_on_inf_bot_left ε)).dpow n z = ε.dpow n z :=
   glue_dpow_of_le_right _ bot_le n z
 
-/-- When `J ≤ I`, gluing `γ` and `ε` recovers `γ` as a bundled `DividedPowers` structure up to
-transport along `sup_of_le_left`. -/
+/-- When $`J \le I`, gluing {lean}`γ` and {lean}`ε` recovers {lean}`γ` as a bundled
+{name}`DividedPowers` structure up to transport along {name}`sup_of_le_left`. -/
 protected theorem glue_of_le_left (hJI : J ≤ I) :
     (sup_of_le_left hJI ▸ glue γ ε h) = γ := by
   ext n z _
   rw [eqRec_dpow, glue_dpow_of_le_left h hJI n z]
 
-/-- When `I ≤ J`, gluing `γ` and `ε` recovers `ε` as a bundled `DividedPowers` structure up to
-transport along `sup_of_le_right`. -/
+/-- When $`I \le J`, gluing {lean}`γ` and {lean}`ε` recovers {lean}`ε` as a bundled
+{name}`DividedPowers` structure up to transport along {name}`sup_of_le_right`. -/
 protected theorem glue_of_le_right (hIJ : I ≤ J) :
     (sup_of_le_right hIJ ▸ glue γ ε h) = ε := by
   ext n z _
   rw [eqRec_dpow, glue_dpow_of_le_right h hIJ n z]
 
-/-- Gluing a divided power structure with itself recovers `γ` as a bundled `DividedPowers`
-structure up to transport along `sup_idem`. -/
+/-- Gluing a divided power structure with itself recovers {lean}`γ` as a bundled
+{name}`DividedPowers` structure up to transport along {name}`sup_idem`. -/
 @[simp]
 theorem glue_self (γ : DividedPowers I) :
     (sup_idem I ▸ glue γ γ fun _ _ _ ↦ rfl) = γ := by
   rw [Subsingleton.elim (sup_idem I) (sup_of_le_left (le_refl I)),
     DividedPowers.glue_of_le_left (fun _ _ _ ↦ rfl) le_rfl]
 
-/-- Gluing `γ` with `dividedPowersBot A` recovers `γ` as a bundled `DividedPowers` structure up
-to transport along `sup_bot_eq`. -/
+/-- Gluing {lean}`γ` with {lean}`dividedPowersBot A` recovers {lean}`γ` as a bundled
+{name}`DividedPowers` structure up to transport along {name}`sup_bot_eq`. -/
 @[simp]
 theorem glue_bot (γ : DividedPowers I) :
     (sup_bot_eq I ▸ glue γ (dividedPowersBot A) (coincide_on_inf_bot_right γ)) = γ := by
   rw [Subsingleton.elim (sup_bot_eq I) (sup_of_le_left (bot_le : (⊥ : Ideal A) ≤ I)),
     DividedPowers.glue_of_le_left _ bot_le]
 
-/-- Gluing `dividedPowersBot A` with `ε` recovers `ε` as a bundled `DividedPowers` structure up
-to transport along `bot_sup_eq`. -/
+/-- Gluing {lean}`dividedPowersBot A` with {lean}`ε` recovers {lean}`ε` as a bundled
+{name}`DividedPowers` structure up to transport along {name}`bot_sup_eq`. -/
 @[simp]
 theorem bot_glue (ε : DividedPowers J) :
     (bot_sup_eq J ▸ glue (dividedPowersBot A) ε (coincide_on_inf_bot_left ε)) = ε := by
   rw [Subsingleton.elim (bot_sup_eq J) (sup_of_le_right (bot_le : (⊥ : Ideal A) ≤ J)),
     DividedPowers.glue_of_le_right _ bot_le]
 
-/-- The identity of `A` is a divided power morphism from `γ` to the glued structure. -/
+/-- The identity of {lean}`A` is a divided power morphism from {lean}`γ` to the glued structure. -/
 theorem isDPMorphism_glue_left : IsDPMorphism γ (glue γ ε h) (RingHom.id A) :=
   ⟨by rw [Ideal.map_id]; exact le_sup_left, fun a ha ↦ by simp [glue_dpow_of_mem_left h _ ha]⟩
 
-/-- The identity of `A` is a divided power morphism from `ε` to the glued structure. -/
+/-- The identity of {lean}`A` is a divided power morphism from {lean}`ε` to the glued structure. -/
 theorem isDPMorphism_glue_right : IsDPMorphism ε (glue γ ε h) (RingHom.id A) :=
   ⟨by rw [Ideal.map_id]; exact le_sup_right, fun a ha ↦ by simp [glue_dpow_of_mem_right h _ ha]⟩
 
 /-- A ring map is a divided power morphism out of the glued structure if and only if it is one
-out of `γ` and out of `ε`. -/
+out of {lean}`γ` and out of {lean}`ε`. -/
 theorem isDPMorphism_glue_iff {C : Type*} [CommSemiring C] {K : Ideal C} (κ : DividedPowers K)
     (g : A →+* C) : IsDPMorphism (glue γ ε h) κ g ↔ IsDPMorphism γ κ g ∧ IsDPMorphism ε κ g := by
   refine ⟨fun hg ↦ ⟨?_, ?_⟩, fun ⟨hγ, hε⟩ ↦ ?_⟩
@@ -441,9 +464,9 @@ theorem isDPMorphism_glue_iff {C : Type*} [CommSemiring C] {K : Ideal C} (κ : D
       · rw [glue_dpow_of_mem_left h n hs, hγ.dpow_comp s hs]
       · rw [glue_dpow_of_mem_right h n hs, hε.dpow_comp s hs]
 
-/-- Stacks Project, Lemma 23.2.5 (tag `07GQ`): there exists a unique divided power structure on
-`I ⊔ J` restricting to `γ` on `I` and to `ε` on `J` if and only if `γ` and `ε` agree on `I ⊓ J`
-in every degree. -/
+/-- Stacks Project, Lemma 23.2.5 (tag [07GQ](https://stacks.math.columbia.edu/tag/07GQ)): there exists a unique divided power structure on
+$`I \sqcup J` restricting to {lean}`γ` on {lean}`I` and to {lean}`ε` on {lean}`J` if and only if
+{lean}`γ` and {lean}`ε` agree on $`I \sqcap J` in every degree. -/
 theorem existsUnique_dividedPowers_sup_iff (γ : DividedPowers I) (ε : DividedPowers J) :
     (∃! θ : DividedPowers (I ⊔ J),
         (∀ n, ∀ x ∈ I, θ.dpow n x = γ.dpow n x) ∧ ∀ n, ∀ y ∈ J, θ.dpow n y = ε.dpow n y) ↔
@@ -452,8 +475,8 @@ theorem existsUnique_dividedPowers_sup_iff (γ : DividedPowers I) (ε : DividedP
     fun h ↦ ⟨glue γ ε h, (eq_glue_iff h _).mp rfl, fun θ hθ ↦ (eq_glue_iff h θ).mpr hθ⟩⟩
   rw [← hθI n w hw.1, hθJ n w hw.2]
 
-/-- When `I ⊓ J = I * J`, there is a unique divided power structure on `I ⊔ J` restricting to `γ`
-on `I` and to `ε` on `J`. -/
+/-- When $`I \sqcap J = I \cdot J`, there is a unique divided power structure on $`I \sqcup J`
+restricting to {lean}`γ` on {lean}`I` and to {lean}`ε` on {lean}`J`. -/
 theorem existsUnique_dividedPowers_sup_of_inf_eq_mul (γ : DividedPowers I) (ε : DividedPowers J)
     (hIJ : I ⊓ J = I * J) :
     ∃! θ : DividedPowers (I ⊔ J),

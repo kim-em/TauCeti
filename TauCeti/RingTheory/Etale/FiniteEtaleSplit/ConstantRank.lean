@@ -10,36 +10,41 @@ import Mathlib.Algebra.Algebra.Shrink
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.RingTheory.Finiteness.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale algebras of constant rank, and splitting after a faithfully flat extension
 
-The rank of a finite étale `R`-algebra `S` is a locally constant function on `Spec R`, so it may
-take different values on different clopen pieces. Many constructions with finite étale covers,
-such as Lenstra's splitting cover (Mathlib's `Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`)
-or the Galois closure by ordered tuples of distinct points, are stated for algebras of constant
-rank `n`. This file reduces the general case to that one: `S` is a direct factor of the finite
-étale algebra `S × ∏_{j < n} R ⧸ (1 - e j)` of constant rank `n`, where `n` bounds the rank of `S`
-and the idempotent `e j` cuts out the locus where `j + rank S < n`.
+The rank of a finite étale $`R`-algebra $`S` is a locally constant function on
+$`\operatorname{Spec} R`, so it may take different values on different clopen pieces. Many
+constructions with finite étale covers, such as Lenstra's splitting cover (Mathlib's
+{name}`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`) or the Galois closure by ordered tuples
+of distinct points, are stated for algebras of constant rank $`n`. This file reduces the general
+case to that one: $`S` is a direct factor of the finite étale algebra
+$`S \times \prod_{j < n} R / (1 - e j)` of constant rank $`n`, where $`n` bounds the rank of $`S`
+and the idempotent $`e(j)` cuts out the locus where $`j + \operatorname{rank} S < n`.
 
-As a consequence, every finite étale `R`-algebra becomes totally split, in the sense of
-`TauCeti.Algebra.IsTotallySplit` (a finite product of quotients by idempotents, so with ranks that
-may vary), after base change to some faithfully flat finite étale `R`-algebra.
+As a consequence, every finite étale $`R`-algebra becomes totally split, in the sense of
+{name}`TauCeti.Algebra.IsTotallySplit` (a finite product of quotients by idempotents, so with ranks
+that may vary), after base change to some faithfully flat finite étale $`R`-algebra.
 
 ## Main results
 
-* `TauCeti.Algebra.exists_etale_rankAtStalk_prod_pi_quotient_eq`: a finite étale algebra is a
-  direct factor of a finite étale algebra of constant rank.
-* `TauCeti.Algebra.exists_faithfullyFlat_etale_algEquiv_pi`: a finite étale algebra of constant
-  rank `Nat.card ι` (in any universe) splits as `T ⊗[R] S ≃ₐ[T] (ι → T)` after a faithfully flat
-  finite étale extension `R → T`.
-* `TauCeti.Algebra.exists_faithfullyFlat_etale_isTotallySplit_tensorProduct`: a finite étale
-  algebra is totally split after base change to a faithfully flat finite étale algebra.
+* {forward}`TauCeti.Algebra.exists_etale_rankAtStalk_prod_pi_quotient_eq`: a finite étale algebra is
+  a direct factor of a finite étale algebra of constant rank.
+* {forward}`TauCeti.Algebra.exists_faithfullyFlat_etale_algEquiv_pi`: a finite étale algebra of
+  constant rank {forward_lean}`Nat.card ι` (in any universe) splits as
+  $`T \otimes_R S \simeq_{T\text{-alg}} (\iota \to T)` after a faithfully flat finite étale
+  extension $`R \to T`.
+* {forward}`TauCeti.Algebra.exists_faithfullyFlat_etale_isTotallySplit_tensorProduct`: a finite
+  étale algebra is totally split after base change to a faithfully flat finite étale algebra.
 
 ## References
 
-* H. W. Lenstra, *Galois theory for schemes*, Proposition 5.10.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Remark 1.4.7.
+* H. W. Lenstra, _Galois theory for schemes_, Proposition 5.10.
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Remark 1.4.7.
 -/
 
 public section
@@ -53,9 +58,9 @@ namespace TauCeti.Algebra
 variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] [Algebra.Etale R S]
   [Module.Finite R S]
 
-/-- **Padding a finite étale algebra to constant rank.** A finite étale `R`-algebra `S` is a direct
-factor of the finite étale `R`-algebra `S × ∏_{j < n} R ⧸ (1 - e j)` of constant rank `n`, for some
-`n` and some idempotents `e j` of `R`. -/
+/-- *Padding a finite étale algebra to constant rank.* A finite étale {lean}`R`-algebra {lean}`S` is
+a direct factor of the finite étale {lean}`R`-algebra $`S \times \prod_{j < n} R / (1 - e j)` of
+constant rank $`n`, for some $`n` and some idempotents $`e(j)` of {lean}`R`. -/
 theorem exists_etale_rankAtStalk_prod_pi_quotient_eq :
     ∃ (n : ℕ) (e : Fin n → R), (∀ j, IsIdempotentElem (e j)) ∧
       Algebra.Etale R (S × Π j, R ⧸ Ideal.span {1 - e j}) ∧
@@ -69,10 +74,11 @@ theorem exists_etale_rankAtStalk_prod_pi_quotient_eq :
     Etale.quotient_span_singleton (he j).one_sub
   exact ⟨n, e, he, inferInstance, hrank⟩
 
-/-- **Constant-rank finite étale algebras split with matching index type after a faithfully flat
-finite étale extension.** If `S` is a finite étale `R`-algebra (in any universe) of constant stalk
-rank `Nat.card ι`, there is a faithfully flat finite étale `R`-algebra `T` in the universe of `R`
-such that `T ⊗[R] S ≃ₐ[T] (ι → T)`. -/
+/-- *Constant-rank finite étale algebras split with matching index type after a faithfully flat
+finite étale extension.* If {lean}`S` is a finite étale {lean}`R`-algebra (in any universe) of
+constant stalk rank {lean}`Nat.card ι`, there is a faithfully flat finite étale {lean}`R`-algebra
+$`T` in the universe of {lean}`R` such that $`T \otimes_R S \simeq (\iota \to T)` as $`T`-algebras.
+-/
 theorem exists_faithfullyFlat_etale_algEquiv_pi {R : Type u} {S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.Etale R S] [Module.Finite R S] {ι : Type*} [Finite ι]
     (h : Module.rankAtStalk (R := R) S = Nat.card ι) :
@@ -101,11 +107,11 @@ theorem exists_faithfullyFlat_etale_algEquiv_pi {R : Type u} {S : Type*} [CommRi
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.Etale R S]
   [Module.Finite R S]
 
-/-- **Finite étale algebras split after a faithfully flat finite étale extension.** For every
-finite étale `R`-algebra `S` there is a faithfully flat finite étale `R`-algebra `T` such that
-`T ⊗[R] S` is totally split over `T`. Unlike in Mathlib's
-`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`, the rank of `S` need not be constant, and
-the split algebra `T ⊗[R] S` then has varying rank too. -/
+/-- *Finite étale algebras split after a faithfully flat finite étale extension.* For every finite
+étale {lean}`R`-algebra {lean}`S` there is a faithfully flat finite étale {lean}`R`-algebra $`T`
+such that $`T \otimes_{R} S` is totally split over $`T`. Unlike in Mathlib's
+{name}`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`, the rank of {lean}`S` need not be
+constant, and the split algebra $`T \otimes_{R} S` then has varying rank too. -/
 theorem exists_faithfullyFlat_etale_isTotallySplit_tensorProduct :
     ∃ (T : Type u) (_ : CommRing T) (_ : Algebra R T) (_ : Module.FaithfullyFlat R T)
       (_ : Module.Finite R T) (_ : Algebra.Etale R T), IsTotallySplit T (T ⊗[R] S) := by

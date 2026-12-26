@@ -13,83 +13,95 @@ import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic
 import TauCeti.RingTheory.Localization.Defs
 import TauCeti.RingTheory.MvPowerSeries.Equiv
 import TauCeti.RingTheory.PowerSeries.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves on formal group laws and Cartier's operators
 
-Let `F(X, Y)` be a one-dimensional formal group law over a commutative ring `R`. A **curve** on `F`
-is a one-variable formal power series `γ(T) ∈ R⟦T⟧` with zero constant term. Curves form a group
-under formal-group addition `(γ₁ + γ₂)(T) = F(γ₁(T), γ₂(T))`, abelian when `F` is commutative; the
-tautological curve `γ(T) = T` is `FormalGroup.tautologicalCurve`.
+Let $`F(X, Y)` be a one-dimensional formal group law over a commutative ring $`R`. A *curve* on $`F`
+is a one-variable formal power series $`\gamma(T) \in R[\![T]\!]` with zero constant term. Curves
+form a group under formal-group addition $`(\gamma_1 + \gamma_2)(T) = F(\gamma_1(T), \gamma_2(T))`,
+abelian when $`F` is commutative; the tautological curve $`\gamma(T) = T` is
+{forward}`FormalGroup.tautologicalCurve`.
 
 Cartier introduced two families of additive endomorphisms on the group of curves, indexed by
-nonzero natural numbers `n`:
+nonzero natural numbers $`n`:
 
-* **Verschiebung** `V_n` (`FormalGroup.verschiebungCurve`), defined for any formal group law by
-  `(V_n γ)(T) = γ(Tⁿ)` (`PowerSeries.expand n`).
-* **Frobenius** `f_n` (`FormalGroup.frobeniusCurve`), defined for any commutative formal group law
-  without adjoining `n`-th roots of unity: the formal-group sum
-  `γ(T₁) +_F ⋯ +_F γ(Tₙ) ∈ R⟦T₁, …, Tₙ⟧` is symmetric in `T₁, …, Tₙ`, and evaluating its
-  elementary symmetric expansion at `e₁ = ⋯ = e_{n-1} = 0` and `eₙ = (-1)^(n-1) T`
-  (`MvPowerSeries.symmetricSubalgebra.evalTopEsymm`) produces `(f_n γ)(T)`.
+* *Verschiebung* $`V_n` ({forward}`FormalGroup.verschiebungCurve`), defined for any formal group law
+  by $`(V_n \gamma)(T) = \gamma(T^n)` ({name}`PowerSeries.expand` with $`n`).
+* *Frobenius* $`f_n` ({forward}`FormalGroup.frobeniusCurve`), defined for any commutative formal
+  group law without adjoining $`n`-th roots of unity: the formal-group sum
+  $`\gamma(T_1) +_F \cdots +_F \gamma(T_n) \in R[\![T_1, \ldots, T_n]\!]` is symmetric in
+  $`T_1, \ldots, T_n`, and evaluating its elementary symmetric expansion at
+  $`e_1 = \cdots = e_{n-1} = 0` and $`e_n = (-1)^{n-1} T`
+  ({name}`MvPowerSeries.symmetricSubalgebra.evalTopEsymm`) produces $`(f_n \gamma)(T)`.
 
 Both operators are natural with respect to homomorphisms of formal group laws and base change of
-the coefficient ring. Over a `ℚ`-algebra, the formal logarithm linearises them into
-`PowerSeries.expand` and `n • PowerSeries.cartier R n 0`:
+the coefficient ring. Over a $`\mathbb{Q}`-algebra, the formal logarithm linearises them into
+{name}`PowerSeries.expand` and $`n \cdot \operatorname{cartier}(R, n, 0)`:
 
-  `log_F((V_n γ)(T)) = log_F(γ(Tⁿ))`,
-  `log_F((f_n γ)(T)) = ∑_{k ≥ 1} n c_{nk} Tᵏ`  where `log_F(γ(T)) = ∑_{m ≥ 1} c_m Tᵐ`.
+  $`\log_F((V_n \gamma)(T)) = \log_F(\gamma(T^n))`,
+  $`\log_F((f_n \gamma)(T)) = \sum_{k \ge 1} n c_{nk} T^k` where
+  $`\log_F(\gamma(T)) = \sum_{m \ge 1} c_m T^m`.
 
-By Lazard's theorem, every pair `(F, γ)` over an arbitrary commutative ring lifts from a pair over
-a localization of a polynomial algebra over the Lazard ring, which embeds into a `ℚ`-algebra. This
-yields Cartier's relations over every commutative ring:
+By Lazard's theorem, every pair $`(F, \gamma)` over an arbitrary commutative ring lifts from a pair
+over a localization of a polynomial algebra over the Lazard ring, which embeds into a
+$`\mathbb{Q}`-algebra. This yields Cartier's relations over every commutative ring:
 
-* `f_1 = id` and `V_1 = id`,
-* `f_m ∘ f_n = f_{mn}` and `V_m ∘ V_n = V_{mn}`,
-* `f_n ∘ V_n = [n]_F`,
-* `f_m ∘ V_n = V_n ∘ f_m` whenever `gcd(m, n) = 1`.
+* $`f_1 = id` and $`V_1 = id`,
+* $`f_m \circ f_n = f_{mn}` and $`V_m \circ V_n = V_{mn}`,
+* $`f_n \circ V_n = [n]_F`,
+* $`f_m \circ V_n = V_n \circ f_m` whenever $`\gcd(m, n) = 1`.
 
 ## Main definitions
 
-* `FormalGroup.Curve`: curves `γ(T) ∈ R⟦T⟧` with `γ(0) = 0` on a formal group law `F`, carrying
-  `AddGroup` (and `AddCommGroup` when `F` is commutative) instances.
-* `FormalGroup.Curve.toPointHom`, `FormalGroup.Curve.coordPointHom`, and
-  `FormalGroup.Curve.symmSum`: additive homomorphisms embedding curves into `F.Point Unit` and into
-  the `i`-th coordinate of `F.Point σ`, together with the symmetric formal-group coordinate sum in
-  `MvPowerSeries.symmetricSubalgebra σ R`.
-* `FormalGroup.tautologicalCurve`: the identity curve `T` on `F`.
-* `FormalGroup.Curve.map`: base change of curves along a ring homomorphism `R →+* S`.
-* `TauCeti.FormalGroupHom.mapCurve` and `TauCeti.FormalGroupIso.curveEquiv`: pushforward of curves
-  along homomorphisms and isomorphisms of formal group laws.
-* `TauCeti.FormalCoordinate.toCurve`: a formal coordinate viewed as a curve on `F`, compatible
-  with coordinate-change pushforwards under `FormalGroup.smulIso`.
-* `FormalGroup.verschiebungCurve`: Cartier's Verschiebung operator `V_n : F.Curve →+ F.Curve`.
-* `FormalGroup.frobeniusCurve`: Cartier's Frobenius operator `f_n : F.Curve →+ F.Curve`.
+* {forward}`FormalGroup.Curve`: curves $`\gamma(T) \in R[\![T]\!]` with $`\gamma(0) = 0` on a formal
+  group law $`F`, carrying {name}`AddGroup` (and {name}`AddCommGroup` when $`F` is commutative)
+  instances.
+* {forward}`FormalGroup.Curve.toPointHom`, {forward}`FormalGroup.Curve.coordPointHom`, and
+  {forward}`FormalGroup.Curve.symmSum`: additive homomorphisms embedding curves into
+  {name}`FormalGroup.Point` of $`F` indexed by {name}`Unit` and into the $`i`-th coordinate of
+  $`\operatorname{Point}_F(\sigma)`, together with the symmetric formal-group coordinate sum in
+  {name}`MvPowerSeries.symmetricSubalgebra` of $`\sigma` and $`R`.
+* {forward}`FormalGroup.tautologicalCurve`: the identity curve $`T` on $`F`.
+* {forward}`FormalGroup.Curve.map`: base change of curves along a ring homomorphism from $`R` to
+  $`S`.
+* {forward}`TauCeti.FormalGroupHom.mapCurve` and {forward}`TauCeti.FormalGroupIso.curveEquiv`:
+  pushforward of curves along homomorphisms and isomorphisms of formal group laws.
+* {forward}`TauCeti.FormalCoordinate.toCurve`: a formal coordinate viewed as a curve on $`F`,
+  compatible with coordinate-change pushforwards under {name}`FormalGroup.smulIso`.
+* {forward}`FormalGroup.verschiebungCurve`: Cartier's Verschiebung operator
+  $`V_n`, an additive endomorphism of {forward}`FormalGroup.Curve` of $`F`.
+* {forward}`FormalGroup.frobeniusCurve`: Cartier's Frobenius operator $`f_n`, an additive
+  endomorphism of {forward}`FormalGroup.Curve` of $`F`.
 
 ## Main results
 
-* `FormalGroup.Curve.coe_symmSum_add`, `FormalGroup.toPowerSeries_frobeniusCurve`, and
-  `FormalGroup.coeff_frobeniusCurve_congr`: formal-group addition formula for
-  `FormalGroup.Curve.symmSum`, explicit power-series formula for `(f_n γ)(T)` via
-  `MvPowerSeries.symmetricSubalgebra.evalTopEsymm`, and finite-degree dependence of its
+* {forward}`FormalGroup.Curve.coe_symmSum_add`, {forward}`FormalGroup.toPowerSeries_frobeniusCurve`,
+  and {forward}`FormalGroup.coeff_frobeniusCurve_congr`: formal-group addition formula for
+  {forward}`FormalGroup.Curve.symmSum`, explicit power-series formula for $`(f_n \gamma)(T)` via
+  {name}`MvPowerSeries.symmetricSubalgebra.evalTopEsymm`, and finite-degree dependence of its
   coefficients.
-* `FormalGroup.subst_verschiebungCurve_log` and `FormalGroup.subst_frobeniusCurve_log`: action of
-  `V_n` and `f_n` on the formal logarithm over a `ℚ`-algebra.
-* `FormalGroup.frobeniusCurve_one`, `FormalGroup.frobeniusCurve_frobeniusCurve`,
-  `FormalGroup.frobeniusCurve_verschiebungCurve_self`, and
-  `FormalGroup.frobeniusCurve_verschiebungCurve_of_coprime`: Cartier's operator identities over an
-  arbitrary commutative ring.
-* `FormalGroup.Curve.exists_lift_of_isUnit_natCast` and
-  `FormalGroup.Curve.eq_of_forall_ratAlgebra`: lifting of `(F, γ)` to a ring that inverts a
-  specified set of nonzero natural numbers and embeds into a `ℚ`-algebra, and the resulting transfer
-  principle for natural curve operators.
+* {forward}`FormalGroup.subst_verschiebungCurve_log` and
+  {forward}`FormalGroup.subst_frobeniusCurve_log`: action of $`V_n` and $`f_n` on the formal
+  logarithm over a $`\mathbb{Q}`-algebra.
+* {forward}`FormalGroup.frobeniusCurve_one`, {forward}`FormalGroup.frobeniusCurve_frobeniusCurve`,
+  {forward}`FormalGroup.frobeniusCurve_verschiebungCurve_self`, and
+  {forward}`FormalGroup.frobeniusCurve_verschiebungCurve_of_coprime`: Cartier's operator identities
+  over an arbitrary commutative ring.
+* {forward}`FormalGroup.Curve.exists_lift_of_isUnit_natCast` and
+  {forward}`FormalGroup.Curve.eq_of_forall_ratAlgebra`: lifting of $`(F, \gamma)` to a ring that
+  inverts a specified set of nonzero natural numbers and embeds into a $`\mathbb{Q}`-algebra, and
+  the resulting transfer principle for natural curve operators.
 
 ## References
 
-* P. Cartier, *Modules associés à un groupe formel commutatif. Courbes typiques*, C. R. Acad. Sci.
+* P. Cartier, _Modules associés à un groupe formel commutatif. Courbes typiques_, C. R. Acad. Sci.
   Paris Sér. A-B 265 (1967), A129–A132.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter III, §16.1–16.2.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Academic Press (1986),
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter III, §16.1–16.2.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Academic Press (1986),
   Appendix A2.1.19.
 -/
 
@@ -103,13 +115,13 @@ variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
 
 /-! ### Curves and their group structure -/
 
-/-- A **curve** on a formal group law `F` over `R` is a one-variable power series `γ(T) ∈ R⟦T⟧`
-with zero constant coefficient. -/
+/-- A *curve* on a formal group law {lean}`F` over {lean}`R` is a one-variable power series
+$`\gamma(T) \in R[\![T]\!]` with zero constant coefficient. -/
 @[ext]
 structure Curve (F : FormalGroup R) where
-  /-- The underlying power series `γ(T) ∈ R⟦T⟧`. -/
+  /-- The underlying power series $`\gamma(T) \in R[\![T]\!]`. -/
   toPowerSeries : PowerSeries R
-  /-- A curve sends the origin to the origin: `γ(0) = 0`. -/
+  /-- A curve sends the origin to the origin: $`\gamma(0) = 0`. -/
   constantCoeff_toPowerSeries : PowerSeries.constantCoeff toPowerSeries = 0
 
 namespace Curve
@@ -126,7 +138,7 @@ theorem coeff_zero_toPowerSeries (γ : F.Curve) : PowerSeries.coeff 0 γ.toPower
 theorem hasSubst (γ : F.Curve) : PowerSeries.HasSubst γ.toPowerSeries :=
   .of_constantCoeff_zero' γ.constantCoeff_toPowerSeries
 
-/-- View a curve on `F` as a one-variable power-series point in `F.Point Unit`. -/
+/-- View a curve on {lean}`F` as a one-variable power-series point in {lean}`F.Point Unit`. -/
 noncomputable def toPoint (γ : F.Curve) : F.Point Unit :=
   ⟨γ.toPowerSeries, γ.hasSubst⟩
 
@@ -218,8 +230,8 @@ noncomputable instance [F.IsComm] : AddCommGroup F.Curve :=
   { (inferInstance : AddGroup F.Curve) with
     add_comm := fun γ₁ γ₂ ↦ toPoint_injective (by rw [toPoint_add, toPoint_add, add_comm]) }
 
-/-- Viewing a curve on `F` as a one-variable power-series point in `F.Point Unit` is an additive
-homomorphism. -/
+/-- Viewing a curve on {lean}`F` as a one-variable power-series point in {lean}`F.Point Unit` is an
+additive homomorphism. -/
 noncomputable def toPointHom (F : FormalGroup R) : F.Curve →+ F.Point Unit where
   toFun := toPoint
   map_zero' := toPoint_zero
@@ -228,8 +240,8 @@ noncomputable def toPointHom (F : FormalGroup R) : F.Curve →+ F.Point Unit whe
 @[simp]
 theorem toPointHom_apply (γ : F.Curve) : toPointHom F γ = γ.toPoint := (rfl)
 
-/-- Embedding a curve in the `i`-th variable `Tᵢ` gives an additive homomorphism
-`F.Curve →+ F.Point σ`. -/
+/-- Embedding a curve in the {lean}`i`-th variable $`T_i` gives an additive homomorphism
+{lean}`F.Curve →+ F.Point σ`. -/
 noncomputable def coordPointHom (F : FormalGroup R) {σ : Type*} (i : σ) :
     F.Curve →+ F.Point σ :=
   (F.substPointHom (PowerSeries.HasSubst.X (S := R) i).const).comp (toPointHom F)
@@ -240,8 +252,8 @@ theorem val_coordPointHom (F : FormalGroup R) {σ : Type*} (i : σ) (γ : F.Curv
   rw [coordPointHom, AddMonoidHom.comp_apply, val_substPointHom, toPointHom_apply, val_toPoint,
     PowerSeries.toMvPowerSeries_eq_subst, PowerSeries.subst_def]
 
-/-- The formal-group sum `∑ i : σ, γ(Tᵢ)` of copies of a curve `γ` in each variable of a finite
-index type `σ` is a symmetric power series. -/
+/-- The formal-group sum $`\sum_{i : \sigma} \gamma(T_i)` of copies of a curve {lean}`γ` in each
+variable of a finite index type {lean}`σ` is a symmetric power series. -/
 theorem isSymmetric_val_sum_coordPointHom [F.IsComm] {σ : Type*} [Fintype σ] (γ : F.Curve) :
     (∑ i : σ, coordPointHom F i γ).val.IsSymmetric :=
   isSymmetric_iff.mpr fun e ↦ by
@@ -265,7 +277,7 @@ theorem constantCoeff_val_coordPointHom {σ : Type*} (i : σ) (γ : F.Curve) :
   rw [val_coordPointHom, PowerSeries.toMvPowerSeries_apply, constantCoeff_rename]
   exact γ.constantCoeff_toPowerSeries
 
-/-- Any formal-group sum of coordinate embeddings of a curve over a `Finset` has zero constant
+/-- Any formal-group sum of coordinate embeddings of a curve over a {name}`Finset` has zero constant
 coefficient. -/
 @[simp]
 theorem constantCoeff_val_sum_coordPointHom [F.IsComm] {σ : Type*} (s : Finset σ) (γ : F.Curve) :
@@ -276,8 +288,9 @@ theorem constantCoeff_val_sum_coordPointHom [F.IsComm] {σ : Type*} (s : Finset 
     (hasSubst_of_constantCoeff_zero (Fin.forall_fin_two.mpr ⟨hx, hy⟩))
     (Fin.forall_fin_two.mpr ⟨hx, hy⟩) F.zero_constantCoeff
 
-/-- The formal-group sum `∑ i : σ, γ(Tᵢ)` of copies of a curve `γ` in each variable of a finite
-index type `σ`, viewed in `MvPowerSeries.symmetricSubalgebra σ R`. -/
+/-- The formal-group sum $`\sum_{i : \sigma} \gamma(T_i)` of copies of a curve {lean}`γ` in each
+variable of a finite index type {lean}`σ`, viewed in {lean}`MvPowerSeries.symmetricSubalgebra σ R`.
+-/
 noncomputable def symmSum (F : FormalGroup R) [F.IsComm] (σ : Type*) [Fintype σ] (γ : F.Curve) :
     symmetricSubalgebra σ R :=
   ⟨(∑ i : σ, coordPointHom F i γ).val,
@@ -293,7 +306,8 @@ theorem symmSum_zero (F : FormalGroup R) [F.IsComm] (σ : Type*) [Fintype σ] :
     symmSum F σ (0 : F.Curve) = 0 :=
   Subtype.ext (by simp [zero_apply])
 
-/-- On a sum of curves, `symmSum` substitutes the individual `symmSum` series into `F`. -/
+/-- On a sum of curves, {name}`symmSum` substitutes the individual {name}`symmSum` series into
+{lean}`F`. -/
 theorem coe_symmSum_add (F : FormalGroup R) [F.IsComm] (σ : Type*) [Fintype σ]
     (γ₁ γ₂ : F.Curve) :
     (symmSum F σ (γ₁ + γ₂) : MvPowerSeries σ R) =
@@ -305,8 +319,8 @@ theorem constantCoeff_symmSum (F : FormalGroup R) [F.IsComm] (σ : Type*) [Finty
     constantCoeff (symmSum F σ γ : MvPowerSeries σ R) = 0 :=
   constantCoeff_val_sum_coordPointHom Finset.univ γ
 
-/-- Adding a curve `δ` whose coefficients vanish below degree `m` leaves degrees `< m` unchanged
-and adds `coeff m δ` in degree `m`. -/
+/-- Adding a curve {lean}`δ` whose coefficients vanish below degree {lean}`m` leaves degrees $`< m`
+unchanged and adds {lean}`PowerSeries.coeff m δ.toPowerSeries` in degree {lean}`m`. -/
 theorem coeff_add_of_forall_lt_coeff_eq_zero (γ δ : F.Curve) {m k : ℕ} (hm : m ≠ 0) (hk : k ≤ m)
     (hδ : ∀ i < m, PowerSeries.coeff i δ.toPowerSeries = 0) :
     PowerSeries.coeff k (γ + δ).toPowerSeries =
@@ -335,7 +349,8 @@ theorem coeff_add_eq_left_of_forall_lt_coeff_eq_zero (γ δ : F.Curve) {m k : �
   rw [coeff_add_of_forall_lt_coeff_eq_zero γ δ (by omega) hk.le hδ, ite_eq_right hk.ne,
     _root_.add_zero]
 
-/-- Degree-`k` coefficients of formal-group sums depend only on coefficients up to degree `k`. -/
+/-- Degree-{lean}`k` coefficients of formal-group sums depend only on coefficients up to degree
+{lean}`k`. -/
 theorem coeff_add_congr {γ₁ γ₁' γ₂ γ₂' : F.Curve} {k : ℕ}
     (h₁ : ∀ i ≤ k, PowerSeries.coeff i γ₁.toPowerSeries = PowerSeries.coeff i γ₁'.toPowerSeries)
     (h₂ : ∀ i ≤ k, PowerSeries.coeff i γ₂.toPowerSeries = PowerSeries.coeff i γ₂'.toPowerSeries) :
@@ -368,8 +383,8 @@ theorem coeff_add_congr {γ₁ γ₁' γ₂ γ₂' : F.Curve} {k : ℕ}
     ite_eq_right (Nat.ne_of_lt (Nat.lt_succ_self k)), _root_.add_zero, ← hu₂, hstep₂,
     ite_eq_right (Nat.ne_of_lt (Nat.lt_succ_self k)), _root_.add_zero]
 
-/-- Degree-`k` coefficients of finite formal-group sums depend only on the coefficients of the
-summands up to degree `k`. -/
+/-- Degree-{lean}`k` coefficients of finite formal-group sums depend only on the coefficients of the
+summands up to degree {lean}`k`. -/
 theorem coeff_sum_congr [F.IsComm] {ι : Type*} (I : Finset ι) {γ δ : ι → F.Curve} {k : ℕ}
     (h : ∀ j ∈ I, ∀ i ≤ k,
       PowerSeries.coeff i (γ j).toPowerSeries = PowerSeries.coeff i (δ j).toPowerSeries) :
@@ -383,8 +398,8 @@ theorem coeff_sum_congr [F.IsComm] {ι : Type*} (I : Finset ι) {γ δ : ι → 
     exact coeff_add_congr (h a (Finset.mem_insert_self a J)) fun i hi ↦
       ih fun j hj l hl ↦ h j (Finset.mem_insert_of_mem hj) l (hl.trans hi)
 
-/-- Degree-`k` coefficients of formal-group negatives depend only on coefficients up to degree
-`k`. -/
+/-- Degree-{lean}`k` coefficients of formal-group negatives depend only on coefficients up to degree
+{lean}`k`. -/
 theorem coeff_neg_congr {γ₁ γ₂ : F.Curve} {k : ℕ}
     (h : ∀ i ≤ k, PowerSeries.coeff i γ₁.toPowerSeries = PowerSeries.coeff i γ₂.toPowerSeries) :
     PowerSeries.coeff k (-γ₁).toPowerSeries = PowerSeries.coeff k (-γ₂).toPowerSeries := by
@@ -397,8 +412,8 @@ theorem coeff_neg_congr {γ₁ γ₂ : F.Curve} {k : ℕ}
   rw [toPowerSeries_neg, toPowerSeries_neg]
   rwa [map_sub, sub_eq_zero] at hcoeff
 
-/-- Degree-`k` coefficients of formal-group differences depend only on coefficients up to degree
-`k`. -/
+/-- Degree-{lean}`k` coefficients of formal-group differences depend only on coefficients up to
+degree {lean}`k`. -/
 theorem coeff_sub_congr {γ₁ γ₁' γ₂ γ₂' : F.Curve} {k : ℕ}
     (h₁ : ∀ i ≤ k, PowerSeries.coeff i γ₁.toPowerSeries = PowerSeries.coeff i γ₁'.toPowerSeries)
     (h₂ : ∀ i ≤ k, PowerSeries.coeff i γ₂.toPowerSeries = PowerSeries.coeff i γ₂'.toPowerSeries) :
@@ -407,7 +422,8 @@ theorem coeff_sub_congr {γ₁ γ₁' γ₂ γ₂' : F.Curve} {k : ℕ}
   rw [sub_eq_add_neg, sub_eq_add_neg]
   exact coeff_add_congr h₁ fun i hi ↦ coeff_neg_congr fun j hj ↦ h₂ j (hj.trans hi)
 
-/-- Extracting the linear coefficient `coeff 1` is an additive homomorphism `F.Curve →+ R`. -/
+/-- Extracting the linear coefficient {lean}`(PowerSeries.coeff 1 : PowerSeries R → R)` is an
+additive homomorphism {lean}`F.Curve →+ R`. -/
 noncomputable def coeffOneHom (F : FormalGroup R) : F.Curve →+ R where
   toFun γ := PowerSeries.coeff 1 γ.toPowerSeries
   map_zero' := by rw [toPowerSeries_zero, map_zero]
@@ -428,7 +444,7 @@ theorem toPowerSeries_add_𝔾ₐ (γ₁ γ₂ : (𝔾ₐ (R := R)).Curve) :
     γ₂.constantCoeff_toPowerSeries
   simp [toPowerSeries_add, 𝔾ₐ_toPowerSeries, subst_add ha, subst_X ha]
 
-/-- Base change of curves along a ring homomorphism `φ : R →+* S`. -/
+/-- Base change of curves along a ring homomorphism {lean}`φ : R →+* S`. -/
 noncomputable def map (φ : R →+* S) : F.Curve →+ (F.map φ).Curve where
   toFun γ :=
     ⟨γ.toPowerSeries.map φ, by
@@ -461,7 +477,7 @@ theorem map_map (φ : R →+* S) (ψ : S →+* T) (γ : F.Curve) :
 
 end Curve
 
-/-- The **tautological curve** `γ(T) = T` on a formal group law `F`. -/
+/-- The *tautological curve* $`\gamma(T) = T` on a formal group law {lean}`F`. -/
 noncomputable def tautologicalCurve (F : FormalGroup R) : F.Curve :=
   ⟨PowerSeries.X, PowerSeries.constantCoeff_X⟩
 
@@ -485,7 +501,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] {F G H : FormalGroup R}
 namespace FormalGroupHom
 
 /-- Push a curve forward along a homomorphism of formal group laws by formal substitution:
-`(f_* γ)(T) = f(γ(T))`. -/
+$`(f_* \gamma)(T) = f(\gamma(T))`. -/
 noncomputable def mapCurve (f : FormalGroupHom F G) : F.Curve →+ G.Curve where
   toFun γ :=
     ⟨PowerSeries.subst γ.toPowerSeries f.toPowerSeries,
@@ -522,8 +538,8 @@ theorem map_mapCurve (f : FormalGroupHom F G) (φ : R →+* S) (γ : F.Curve) :
     FormalGroup.Curve.toPowerSeries_map, toPowerSeries_mapCurve, map_toPowerSeries]
   exact (PowerSeries.map_subst γ.hasSubst f.toPowerSeries).symm
 
-/-- The degree-`k` coefficient of `f.mapCurve γ` depends only on the coefficients of `γ` in
-degrees `≤ k`. -/
+/-- The degree-{lean}`k` coefficient of $`(f_* \gamma)` depends only on the coefficients of
+$`\gamma` in degrees $`\le k`. -/
 theorem coeff_mapCurve_congr (f : FormalGroupHom F G) {γ₁ γ₂ : F.Curve} {k : ℕ}
     (h : ∀ i ≤ k, PowerSeries.coeff i γ₁.toPowerSeries = PowerSeries.coeff i γ₂.toPowerSeries) :
     PowerSeries.coeff k (f.mapCurve γ₁).toPowerSeries =
@@ -592,7 +608,8 @@ namespace FormalCoordinate
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- View a formal coordinate `φ(T) = u T + ⋯` as a curve on a formal group law `F`. -/
+/-- View a formal coordinate $`\varphi(T) = u T + \cdots` as a curve on a formal group law
+{lean}`F`. -/
 def toCurve (φ : FormalCoordinate R) (F : FormalGroup R) : F.Curve where
   toPowerSeries := φ.toPowerSeries
   constantCoeff_toPowerSeries := φ.constantCoeff_toPowerSeries
@@ -603,18 +620,19 @@ theorem toPowerSeries_toCurve (φ : FormalCoordinate R) (F : FormalGroup R) :
     (φ.toCurve F).toPowerSeries = φ.toPowerSeries :=
   (rfl)
 
-/-- The identity coordinate `X` viewed as a curve on `F` is the tautological curve of `F`. -/
+/-- The identity coordinate {name}`X` viewed as a curve on {lean}`F` is the tautological curve of
+{lean}`F`. -/
 @[simp]
 theorem toCurve_one (F : FormalGroup R) :
     (1 : FormalCoordinate R).toCurve F = F.tautologicalCurve :=
   FormalGroup.Curve.ext (by simp)
 
-/-- Two formal coordinates are equal if they give the same curve on `F`. -/
+/-- Two formal coordinates are equal if they give the same curve on {lean}`F`. -/
 theorem toCurve_injective (F : FormalGroup R) :
     Function.Injective (fun φ : FormalCoordinate R ↦ φ.toCurve F) :=
   fun _ _ h ↦ FormalCoordinate.ext (congrArg FormalGroup.Curve.toPowerSeries h)
 
-/-- Two formal coordinates give the same curve on `F` if and only if they are equal. -/
+/-- Two formal coordinates give the same curve on {lean}`F` if and only if they are equal. -/
 @[simp]
 theorem toCurve_inj {φ ψ : FormalCoordinate R} (F : FormalGroup R) :
     φ.toCurve F = ψ.toCurve F ↔ φ = ψ :=
@@ -634,29 +652,29 @@ namespace FormalGroup
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The forward homomorphism of `smulIso ψ F` pushes `φ.toCurve F` forward to
-`(ψ * φ).toCurve (ψ • F)`. -/
+/-- The forward homomorphism of {lean}`smulIso ψ F` pushes {lean}`φ.toCurve F` forward to
+{lean}`(ψ * φ).toCurve (ψ • F)`. -/
 @[simp]
 theorem smulIso_toHom_mapCurve_toCurve (ψ φ : TauCeti.FormalCoordinate R) (F : FormalGroup R) :
     (smulIso ψ F).toHom.mapCurve (φ.toCurve F) = (ψ * φ).toCurve (ψ • F) :=
   Curve.ext (by simp)
 
-/-- The inverse homomorphism of `smulIso ψ F` pushes `φ.toCurve (ψ • F)` forward to
-`(ψ⁻¹ * φ).toCurve F`. -/
+/-- The inverse homomorphism of {lean}`smulIso ψ F` pushes {lean}`φ.toCurve (ψ • F)` forward to
+{lean}`(ψ⁻¹ * φ).toCurve F`. -/
 @[simp]
 theorem smulIso_invHom_mapCurve_toCurve (ψ φ : TauCeti.FormalCoordinate R) (F : FormalGroup R) :
     (smulIso ψ F).invHom.mapCurve (φ.toCurve (ψ • F)) = (ψ⁻¹ * φ).toCurve F :=
   Curve.ext (by simp)
 
-/-- The forward homomorphism of `smulIso φ F` sends the tautological curve of `F` to `φ` viewed as
-a curve on `φ • F`. -/
+/-- The forward homomorphism of {lean}`smulIso φ F` sends the tautological curve of {lean}`F` to
+{lean}`φ` viewed as a curve on $`\varphi \cdot F`. -/
 theorem smulIso_toHom_mapCurve_tautologicalCurve (φ : TauCeti.FormalCoordinate R)
     (F : FormalGroup R) :
     (smulIso φ F).toHom.mapCurve F.tautologicalCurve = φ.toCurve (φ • F) := by
   rw [← TauCeti.FormalCoordinate.toCurve_one, smulIso_toHom_mapCurve_toCurve, mul_one]
 
-/-- The inverse homomorphism of `smulIso φ F` sends the tautological curve of `φ • F` to `φ⁻¹`
-viewed as a curve on `F`. -/
+/-- The inverse homomorphism of {lean}`smulIso φ F` sends the tautological curve of
+$`\varphi \cdot F` to $`\varphi^{-1}` viewed as a curve on {lean}`F`. -/
 theorem smulIso_invHom_mapCurve_tautologicalCurve (φ : TauCeti.FormalCoordinate R)
     (F : FormalGroup R) :
     (smulIso φ F).invHom.mapCurve (φ • F).tautologicalCurve = φ⁻¹.toCurve F := by
@@ -664,8 +682,8 @@ theorem smulIso_invHom_mapCurve_tautologicalCurve (φ : TauCeti.FormalCoordinate
 
 /-! ### Cartier's Verschiebung operator -/
 
-/-- **Cartier's Verschiebung operator** `V_n` on curves of a formal group law `F`, sending
-`γ(T)` to `(V_n γ)(T) = γ(Tⁿ)` (`PowerSeries.expand n`). -/
+/-- *Cartier's Verschiebung operator* $`V_n` on curves of a formal group law {lean}`F`, sending
+$`\gamma(T)` to $`(V_n \gamma)(T) = \gamma(T^n)` ({name}`PowerSeries.expand` with $`n`). -/
 noncomputable def verschiebungCurve (F : FormalGroup R) (n : ℕ) (hn : n ≠ 0) :
     F.Curve →+ F.Curve where
   toFun γ := ⟨PowerSeries.expand n hn γ.toPowerSeries, by simp⟩
@@ -695,7 +713,7 @@ theorem verschiebungCurve_verschiebungCurve (F : FormalGroup R) {m n : ℕ} (hm 
       F.verschiebungCurve (m * n) (mul_ne_zero hm hn) γ :=
   Curve.ext (PowerSeries.expand_mul m hm n hn γ.toPowerSeries).symm
 
-/-- `V_n γ` has no terms of degree strictly below `n`. -/
+/-- $`V_n \gamma` has no terms of degree strictly below {lean}`n`. -/
 theorem coeff_verschiebungCurve_eq_zero_of_lt (F : FormalGroup R) {n k : ℕ} (hn : n ≠ 0)
     (hk : k < n) (γ : F.Curve) :
     PowerSeries.coeff k (F.verschiebungCurve n hn γ).toPowerSeries = 0 := by
@@ -725,8 +743,8 @@ theorem _root_.TauCeti.FormalGroupHom.mapCurve_verschiebungCurve {F G : FormalGr
   exact (PowerSeries.subst_comp_subst_apply γ.hasSubst (PowerSeries.HasSubst.X_pow hn)
     f.toPowerSeries).symm
 
-/-- Over a `ℚ`-algebra, Verschiebung acts on the formal logarithm of a curve by expanding `T ↦ Tⁿ`:
-`log_F((V_n γ)(T)) = (log_F(γ(T)))(Tⁿ)`. -/
+/-- Over a $`\mathbb{Q}`-algebra, Verschiebung acts on the formal logarithm of a curve by expanding
+$`T \mapsto T^n`: $`\log_F((V_n \gamma)(T)) = (\log_F(\gamma(T)))(T^n)`. -/
 theorem subst_verschiebungCurve_log [Algebra ℚ R] (F : FormalGroup R) (n : ℕ) (hn : n ≠ 0)
     (γ : F.Curve) :
     PowerSeries.subst (F.verschiebungCurve n hn γ).toPowerSeries F.log =
@@ -739,9 +757,10 @@ theorem subst_verschiebungCurve_log [Algebra ℚ R] (F : FormalGroup R) (n : ℕ
 
 section FrobeniusSetup
 
-/-- **Cartier's Frobenius operator** `f_n` on curves of a commutative formal group law `F`: the
-formal-group sum `γ(T₁) +_F ⋯ +_F γ(Tₙ)` is symmetric in `T₁, …, Tₙ`, and evaluating its elementary
-symmetric expansion at `e₁ = ⋯ = e_{n-1} = 0` and `eₙ = (-1)^(n-1) T` produces `(f_n γ)(T)`. -/
+/-- *Cartier's Frobenius operator* $`f_n` on curves of a commutative formal group law {lean}`F`: the
+formal-group sum $`\gamma(T_1) +_F \cdots +_F \gamma(T_n)` is symmetric in $`T_1, \ldots, T_n`, and
+evaluating its elementary symmetric expansion at $`e_1 = \cdots = e_{n-1} = 0` and
+$`e_n = (-1)^{n-1} T` produces $`(f_n \gamma)(T)`. -/
 noncomputable def frobeniusCurve (F : FormalGroup R) [F.IsComm] (n : ℕ) (hn : n ≠ 0) :
     F.Curve →+ F.Curve where
   toFun γ :=
@@ -816,8 +835,8 @@ private theorem truncTotal_val_symmSum_congr (F : FormalGroup R) [F.IsComm] {n N
          by simp only [Matrix.cons_val_one, Matrix.cons_val_zero, ih]⟩
   exact htrunc Finset.univ
 
-/-- The degree-`k` coefficient of `(f_n γ)(T)` depends only on the coefficients of `γ(T)` in
-degrees `≤ k * n`. -/
+/-- The degree-{lean}`k` coefficient of $`(f_n \gamma)(T)` depends only on the coefficients of
+$`\gamma(T)` in degrees $`\le k \cdot n`. -/
 theorem coeff_frobeniusCurve_congr (F : FormalGroup R) [F.IsComm] {n k : ℕ} (hn : n ≠ 0)
     {γ₁ γ₂ : F.Curve}
     (h : ∀ i ≤ k * n,
@@ -887,8 +906,9 @@ theorem _root_.TauCeti.FormalGroupHom.mapCurve_frobeniusCurve {F G : FormalGroup
   rw [hsub, symmetricSubalgebra.evalTopEsymm_subst f.toPowerSeries (fun _ : Unit ↦ s)
     (fun _ ↦ Curve.constantCoeff_symmSum F (Fin n) γ)]
 
-/-- On the additive formal group law `𝔾ₐ`, Cartier's Frobenius operator `f_n` multiplies the
-residue-zero Cartier component by `n`: `(f_n γ)(T) = ∑_{k ≥ 1} n γ_{nk} Tᵏ`. -/
+/-- On the additive formal group law {name}`𝔾ₐ`, Cartier's Frobenius operator $`f_n` multiplies the
+residue-zero Cartier component by {lean}`n`: $`(f_n \gamma)(T) = \sum_{k \ge 1} n \gamma_{nk} T^k`.
+-/
 @[simp high]
 theorem toPowerSeries_frobeniusCurve_𝔾ₐ (n : ℕ) (hn : n ≠ 0) (γ : (𝔾ₐ (R := R)).Curve) :
     ((𝔾ₐ (R := R)).frobeniusCurve n hn γ).toPowerSeries =
@@ -915,9 +935,9 @@ theorem toPowerSeries_frobeniusCurve_𝔾ₐ (n : ℕ) (hn : n ≠ 0) (γ : (�
   rw [toPowerSeries_frobeniusCurve, hsub, symmetricSubalgebra.evalTopEsymm_sum_toMvPowerSeries,
     Fintype.card_fin]
 
-/-- Over a `ℚ`-algebra, Frobenius acts on the formal logarithm of a curve by selecting degrees
-divisible by `n` and multiplying by `n`:
-`log_F((f_n γ)(T)) = n • cartier R n 0 (log_F(γ(T)))`. -/
+/-- Over a $`\mathbb{Q}`-algebra, Frobenius acts on the formal logarithm of a curve by selecting
+degrees divisible by {lean}`n` and multiplying by {lean}`n`:
+$`\log_F((f_n(\gamma))(T)) = n \cdot \operatorname{cartier}(R, n, 0, \log_F(\gamma(T)))`. -/
 theorem subst_frobeniusCurve_log [Algebra ℚ R] (F : FormalGroup R) [F.IsComm] (n : ℕ) (hn : n ≠ 0)
     (γ : F.Curve) :
     PowerSeries.subst (F.frobeniusCurve n hn γ).toPowerSeries F.log =
@@ -926,8 +946,8 @@ theorem subst_frobeniusCurve_log [Algebra ℚ R] (F : FormalGroup R) [F.IsComm] 
     toPowerSeries_frobeniusCurve_𝔾ₐ] using
     congrArg Curve.toPowerSeries (F.logHom.mapCurve_frobeniusCurve n hn γ)
 
-/-- Over a `ℚ`-algebra, the degree-`k` coefficient of the logarithm of `f_n γ` is `n` times the
-degree-`n * k` coefficient of the logarithm of `γ`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the degree-{lean}`k` coefficient of the logarithm of $`f_n \gamma`
+is {lean}`n` times the degree-$`n \cdot k` coefficient of the logarithm of {lean}`γ`. -/
 theorem coeff_subst_frobeniusCurve_log [Algebra ℚ R] (F : FormalGroup R) [F.IsComm] (n : ℕ)
     (hn : n ≠ 0) (γ : F.Curve) (k : ℕ) :
     PowerSeries.coeff k (PowerSeries.subst (F.frobeniusCurve n hn γ).toPowerSeries F.log) =
@@ -937,8 +957,8 @@ theorem coeff_subst_frobeniusCurve_log [Algebra ℚ R] (F : FormalGroup R) [F.Is
 
 end FrobeniusSetup
 
-/-- Over a `ℚ`-algebra, two curves on `F` coincide if the positive-degree coefficients of their
-compositions with `F.log` agree. -/
+/-- Over a $`\mathbb{Q}`-algebra, two curves on {lean}`F` coincide if the positive-degree
+coefficients of their compositions with {lean}`F.log` agree. -/
 theorem Curve.eq_of_coeff_subst_log_eq [Algebra ℚ R] {F : FormalGroup R} {γ δ : F.Curve}
     (h : ∀ {k : ℕ}, k ≠ 0 →
       PowerSeries.coeff k (PowerSeries.subst γ.toPowerSeries F.log) =
@@ -950,8 +970,8 @@ theorem Curve.eq_of_coeff_subst_log_eq [Algebra ℚ R] {F : FormalGroup R} {γ �
   · simpa only [TauCeti.FormalGroupIso.curveEquiv_apply, logIso_toHom,
       TauCeti.FormalGroupHom.toPowerSeries_mapCurve, logHom_toPowerSeries] using h hk0
 
-/-- Over a `ℚ`-algebra, a curve on `F` vanishes if all positive-degree coefficients of its
-composition with `F.log` vanish. -/
+/-- Over a $`\mathbb{Q}`-algebra, a curve on {lean}`F` vanishes if all positive-degree coefficients
+of its composition with {lean}`F.log` vanish. -/
 theorem Curve.eq_zero_of_coeff_subst_log_eq_zero [Algebra ℚ R] {F : FormalGroup R} {γ : F.Curve}
     (h : ∀ {k : ℕ}, k ≠ 0 →
       PowerSeries.coeff k (PowerSeries.subst γ.toPowerSeries F.log) = 0) : γ = 0 :=
@@ -962,10 +982,11 @@ theorem Curve.eq_zero_of_coeff_subst_log_eq_zero [Algebra ℚ R] {F : FormalGrou
 
 /-! ### Lifting of curves and Cartier's operator identities -/
 
-/-- **Lifting of curves**: for any commutative formal group law `F` over `R`, any curve `γ` on `F`,
-and any set `S` of nonzero natural numbers whose images in `R` are units, `(F, γ)` arises by base
-change along `π : A →+* R` from a pair `(F₀, γ₀)` over a commutative ring `A` in which every `n ∈ S`
-is a unit and which admits an injective ring homomorphism into a `ℚ`-algebra `Q`. -/
+/-- *Lifting of curves*: for any commutative formal group law {lean}`F` over {lean}`R`, any curve
+{lean}`γ` on {lean}`F`, and any set {lean}`S` of nonzero natural numbers whose images in {lean}`R`
+are units, $`(F, \gamma)` arises by base change along a ring homomorphism $`\pi : A \to R` from a
+pair $`(F_0, \gamma_0)` over a commutative ring $`A` in which every $`n \in S` is a unit and which
+admits an injective ring homomorphism into a $`\mathbb{Q}`-algebra $`Q`. -/
 theorem Curve.exists_lift_of_isUnit_natCast (F : FormalGroup R) [F.IsComm] (γ : F.Curve)
     (S : Set ℕ) (hS0 : ∀ n ∈ S, n ≠ 0) (hSR : ∀ n ∈ S, IsUnit (n : R)) :
     ∃ (A Q : Type) (_ : CommRing A) (_ : CommRing Q) (_ : Algebra ℚ Q)
@@ -1037,10 +1058,10 @@ theorem Curve.exists_lift_of_isUnit_natCast (F : FormalGroup R) [F.IsComm] (γ :
 
 section CartierIdentities
 
-/-- **Transfer principle for natural curve operators**: two operations on curves of commutative
-formal group laws, defined on rings in which every `n ∈ S` is a unit, that commute with ring base
-change and formal-group homomorphisms and agree over every `ℚ`-algebra in which every `n ∈ S` is a
-unit agree on `(F, γ)` whenever every `n ∈ S` is a unit in the base ring. -/
+/-- *Transfer principle for natural curve operators*: two operations on curves of commutative formal
+group laws, defined on rings in which every $`n \in S` is a unit, that commute with ring base change
+and formal-group homomorphisms and agree over every $`\mathbb{Q}`-algebra in which every $`n \in S`
+is a unit agree on $`(F, \gamma)` whenever every $`n \in S` is a unit in the base ring. -/
 theorem Curve.eq_of_forall_ratAlgebra.{u} {R₀ : Type u} [CommRing R₀]
     (F : FormalGroup R₀) [F.IsComm] (γ : F.Curve)
     (S : Set ℕ) (hSR : ∀ n ∈ S, IsUnit (n : R₀))
@@ -1159,7 +1180,7 @@ private theorem frobeniusCurve_verschiebungCurve_of_coprime_of_ratAlgebra [Algeb
   · have hmn : ¬ n ∣ m * k := fun hdvd ↦ hnk (hcop.symm.dvd_of_dvd_mul_left hdvd)
     rw [ite_eq_right hmn, ite_eq_right hnk, mul_zero]
 
-/-- **Cartier's identity `f_1 = id`**: the first Frobenius operator is the identity on curves. -/
+/-- *Cartier's identity $`f_1 = id`*: the first Frobenius operator is the identity on curves. -/
 @[simp]
 theorem frobeniusCurve_one (F : FormalGroup R) [F.IsComm] (γ : F.Curve) :
     F.frobeniusCurve 1 one_ne_zero γ = γ :=
@@ -1169,7 +1190,7 @@ theorem frobeniusCurve_one (F : FormalGroup R) [F.IsComm] (γ : F.Curve) :
     (fun G _ _ _ φ δ ↦ G.map_frobeniusCurve φ 1 one_ne_zero δ) (fun _ _ _ _ _ _ ↦ rfl)
     (fun _ f δ ↦ f.mapCurve_frobeniusCurve 1 one_ne_zero δ) (fun _ _ _ ↦ rfl)
 
-/-- **Cartier's composition law `f_m ∘ f_n = f_{m n}`** on curves of a commutative formal group
+/-- *Cartier's composition law $`f_m \circ f_n = f_{m n}`* on curves of a commutative formal group
 law over any commutative ring. -/
 @[simp]
 theorem frobeniusCurve_frobeniusCurve (F : FormalGroup R) [F.IsComm] {m n : ℕ} (hm : m ≠ 0)
@@ -1185,8 +1206,8 @@ theorem frobeniusCurve_frobeniusCurve (F : FormalGroup R) [F.IsComm] {m n : ℕ}
     (fun _ f δ ↦ by rw [f.mapCurve_frobeniusCurve, f.mapCurve_frobeniusCurve])
     (fun _ f δ ↦ f.mapCurve_frobeniusCurve (m * n) (mul_ne_zero hm hn) δ)
 
-/-- **Cartier's identity `f_n ∘ V_n = [n]_F`**: Frobenius after Verschiebung of the same index `n`
-multiplies curves by `n` in the formal group law, over any commutative ring. -/
+/-- *Cartier's identity $`f_n \circ V_n = [n]_F`*: Frobenius after Verschiebung of the same index
+{lean}`n` multiplies curves by {lean}`n` in the formal group law, over any commutative ring. -/
 @[simp]
 theorem frobeniusCurve_verschiebungCurve_self (F : FormalGroup R) [F.IsComm] (n : ℕ) (hn : n ≠ 0)
     (γ : F.Curve) :
@@ -1199,8 +1220,8 @@ theorem frobeniusCurve_verschiebungCurve_self (F : FormalGroup R) [F.IsComm] (n 
     (fun _ f δ ↦ by rw [f.mapCurve_frobeniusCurve, f.mapCurve_verschiebungCurve])
     (fun _ f δ ↦ map_nsmul f.mapCurve n δ)
 
-/-- **Cartier's coprime commutation law `f_m ∘ V_n = V_n ∘ f_m`** whenever `gcd(m, n) = 1`, over
-any commutative ring. -/
+/-- *Cartier's coprime commutation law $`f_m \circ V_n = V_n \circ f_m`* whenever $`\gcd(m, n) = 1`,
+over any commutative ring. -/
 theorem frobeniusCurve_verschiebungCurve_of_coprime (F : FormalGroup R) [F.IsComm] {m n : ℕ}
     (hm : m ≠ 0) (hn : n ≠ 0) (hcop : m.Coprime n) (γ : F.Curve) :
     F.frobeniusCurve m hm (F.verschiebungCurve n hn γ) =

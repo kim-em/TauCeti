@@ -8,20 +8,24 @@ module
 public import TauCeti.RingTheory.Derivation.DifferentialOperator
 public import TauCeti.RingTheory.Derivation.Localization
 import TauCeti.RingTheory.Localization.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators on localized modules
 
-Let `A` be a commutative `R`-algebra, `S` a submonoid of `A`, `B` a localization of `A` at `S`,
-and `fM : M →ₗ[A] M_S` a localization at `S` of an `A`-module `M`. For a `B`-module `N`, every
-differential operator `D : M → N` of order at most `m` over `A` extends in exactly one way along
-`fM` to a differential operator `M_S → N` of order at most `m` over `B`. There is no hypothesis on
-the characteristic or on finiteness.
+Let $`A` be a commutative $`R`-algebra, $`S` a submonoid of $`A`, $`B` a localization of $`A` at
+$`S`, and an $`A`-linear map $`\operatorname{fM} \colon M \to M_S`, which is a localization at $`S`
+of an $`A`-module $`M`. For a $`B`-module $`N`, every differential operator $`D : M \to N` of order
+at most $`m` over $`A` extends in exactly one way along $`\operatorname{fM}` to a differential
+operator $`M_S \to N` of order at most $`m` over $`B`. There is no hypothesis on the characteristic
+or on finiteness.
 
-Uniqueness is proved by induction on the order: the commutator of an operator on `M_S` with
-`s ∈ S` has lower order, and `s` acts invertibly on `N`. For the existence, the commutators
-`[D, a]` have extensions `C a` by induction, and the extension `E` of `D` is forced by
-`s • E y = E (s • y) - C s y = D x - C s y` whenever `s • y = fM x`.
+Uniqueness is proved by induction on the order: the commutator of an operator on $`M_S` with
+$`s \in S` has lower order, and $`s` acts invertibly on $`N`. For the existence, the commutators
+$`[D, a]` have extensions $`C(a)` by induction, and the extension $`E` of $`D` is forced by
+$`s \cdot E y = E (s \cdot y) - C s y = D x - C s y` whenever $`s \cdot y = \operatorname{fM}(x)`.
 
 This is the algebraic input to the comparison of the sheaf of differential operators of a scheme
 with the operators of the rings of sections over affine opens, and to the localization of the
@@ -29,27 +33,28 @@ modules of principal parts.
 
 ## Main definitions
 
-* `TauCeti.differentialOperators.extendOfIsLocalization`: the extension along `fM` of an operator
-  of order at most `m` over `A` to an operator of order at most `m` over `B`.
-* `TauCeti.differentialOperators.extendOfIsLocalizationEquiv`: extension is an `R`-linear
-  equivalence; its inverse is precomposition with `fM`,
-  `TauCeti.differentialOperators.restrictOfAlgebra`.
+* {forward}`TauCeti.differentialOperators.extendOfIsLocalization`: the extension along
+  $`\operatorname{fM}` of an operator of order at most $`m` over $`A` to an operator of order at
+  most $`m` over $`B`.
+* {forward}`TauCeti.differentialOperators.extendOfIsLocalizationEquiv`: extension is an $`R`-linear
+  equivalence; its inverse is precomposition with $`\operatorname{fM}`,
+  {name}`TauCeti.differentialOperators.restrictOfAlgebra`.
 
 ## Main results
 
-* `TauCeti.differentialOperators.eq_of_isLocalizedModule`: two differential operators of finite
-  order over `B` on `M_S` are equal once they agree on the image of `M`.
-* `TauCeti.differentialOperators.extendOfIsLocalization_apply` and
-  `TauCeti.differentialOperators.eq_extendOfIsLocalization`: the extension restricts to `D`, and
-  it is the only operator of order at most `m` that does.
-* `TauCeti.differentialOperators.extendOfIsLocalization_apply_eq_lift`: in order `0` the extension
-  is `IsLocalizedModule.lift`.
-* `TauCeti.differentialOperators.coe_extendOfIsLocalization_derivation`: for a derivation the
-  extension is `Derivation.extendOfIsLocalization`.
-* `TauCeti.differentialOperators.extendOfIsLocalization_id`: when `B = A`, the extension along the
-  identity is the identity.
-* `TauCeti.differentialOperators.extendOfIsLocalization_derivative_invSelf`: on `R[X]` localized
-  at the powers of `X`, the extension of the derivative sends `X⁻¹` to `-X⁻²`.
+* {forward}`TauCeti.differentialOperators.eq_of_isLocalizedModule`: two differential operators of
+  finite order over $`B` on $`M_S` are equal once they agree on the image of $`M`.
+* {forward}`TauCeti.differentialOperators.extendOfIsLocalization_apply` and
+  {forward}`TauCeti.differentialOperators.eq_extendOfIsLocalization`: the extension restricts to
+  $`D`, and it is the only operator of order at most $`m` that does.
+* {forward}`TauCeti.differentialOperators.extendOfIsLocalization_apply_eq_lift`: in order $`0` the
+  extension is {name}`IsLocalizedModule.lift`.
+* {forward}`TauCeti.differentialOperators.coe_extendOfIsLocalization_derivation`: for a derivation
+  the extension is {name}`Derivation.extendOfIsLocalization`.
+* {forward}`TauCeti.differentialOperators.extendOfIsLocalization_id`: when $`B = A`, the extension
+  along the identity is the identity.
+* {forward}`TauCeti.differentialOperators.extendOfIsLocalization_derivative_invSelf`: on $`R[X]`
+  localized at the powers of $`X`, the extension of the derivative sends $`X^{-1}` to $`-X^{-2}`.
 
 ## Implementation notes
 
@@ -58,7 +63,7 @@ being merged), by another contributor.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -80,8 +85,9 @@ variable {R A B M M_S N : Type*} [CommSemiring R] [CommSemiring A] [CommSemiring
   [IsScalarTower A B M_S] [IsScalarTower R B M_S]
   [AddCommGroup N] [Module R N] [Module B N] [IsScalarTower R B N]
 
-/-- Two differential operators of finite order over a localization `B` of `A`, from a localized
-module `M_S` of `M` to a `B`-module `N`, are equal once they agree on the image of `M`. -/
+/-- Two differential operators of finite order over a localization {lean}`B` of {lean}`A`, from a
+localized module {lean}`M_S` of {lean}`M` to a {lean}`B`-module {lean}`N`, are equal once they agree
+on the image of {lean}`M`. -/
 theorem eq_of_isLocalizedModule (S : Submonoid A) [IsLocalization S B]
     (fM : M →ₗ[A] M_S) [IsLocalizedModule S fM] {m : ℕ} {E₁ E₂ : M_S →ₗ[R] N}
     (hE₁ : E₁ ∈ TauCeti.differentialOperators R B M_S N m)
@@ -124,10 +130,10 @@ variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
   [Module B N] [IsScalarTower A B N] [IsScalarTower R B N]
   (fM : M →ₗ[A] M_S) [IsLocalizedModule S fM]
 
-/-! The extension of an operator `D` of order at most `m + 1` is built from extensions `C a` of
-its commutators `smulCommutator R a D`. The hypotheses `hC_mem` and `hC_f` of the following
-private lemmas say that `C a` has order at most `m` over `B` and restricts to
-`smulCommutator R a D` on the image of `M`. -/
+/-! The extension of an operator $`D` of order at most $`m + 1` is built from extensions $`C(a)` of
+its commutators $`\operatorname{smulCommutator}(R, a, D)`. The hypotheses on the order and on the
+restriction of the following private lemmas say that $`C(a)` has order at most $`m` over $`B` and
+restricts to $`\operatorname{smulCommutator}(R, a, D)` on the image of $`M`. -/
 
 variable {m : ℕ} {D : M →ₗ[R] N} {C : A → M_S →ₗ[R] N}
 
@@ -136,7 +142,7 @@ variable {B fM}
 include S
 
 /-- The extended commutators satisfy the cocycle rule of commutators,
-`C (a₁ * a₂) y = a₁ • C a₂ y + C a₁ (a₂ • y)`. -/
+{lean}`C (a₁ * a₂) y = a₁ • C a₂ y + C a₁ (a₂ • y)`. -/
 private theorem commutator_mul_eq
     (hC_mem : ∀ a : A, C a ∈ differentialOperators R B M_S N m)
     (hC_f : ∀ (a : A) (x : M), C a (fM x) = smulCommutator R a D x) (a₁ a₂ : A) (y : M_S) :
@@ -153,7 +159,8 @@ private theorem commutator_mul_eq
     smulCommutator_apply_apply, smul_sub, smul_smul]
   abel
 
-/-- If `s • y = fM x`, then multiplying `D x - C s y` by `a : A` gives `D (a • x) - C (a * s) y`. -/
+/-- If {lean}`s • y = fM x`, then multiplying {lean}`D x - C s y` by $`a : A` gives
+{lean}`D (a • x) - C (a * s) y`. -/
 private theorem algebraMap_smul_sub_commutator
     (hC_mem : ∀ a : A, C a ∈ differentialOperators R B M_S N m)
     (hC_f : ∀ (a : A) (x : M), C a (fM x) = smulCommutator R a D x)
@@ -165,8 +172,8 @@ private theorem algebraMap_smul_sub_commutator
   rw [h, commutator_mul_eq S hC_mem hC_f a s y, smul_sub]
   abel
 
-/-- The element `s⁻¹ • (D x - C s y)` of `N` does not depend on the presentation
-`s • y = fM x`. -/
+/-- The element $`s^{-1} \cdot (D x - C s y)` of {lean}`N` does not depend on the presentation
+$`s \cdot y = \operatorname{fM}(x)`. -/
 private theorem mk'_one_smul_sub_commutator_eq
     (hC_mem : ∀ a : A, C a ∈ differentialOperators R B M_S N m)
     (hC_f : ∀ (a : A) (x : M), C a (fM x) = smulCommutator R a D x)
@@ -197,8 +204,8 @@ private theorem mk'_one_smul_sub_commutator_eq
   exact hcross
 
 variable (B fM) in
-/-- The value at `y` of the extension of `D`: `s⁻¹ • (D x - C s y)` for a chosen presentation
-`s • y = fM x`. -/
+/-- The value at {lean}`y` of the extension of {lean}`D`: $`s^{-1} \cdot (D x - C s y)` for a chosen
+presentation $`s \cdot y = \operatorname{fM}(x)`. -/
 private def extendSuccFun (D : M →ₗ[R] N) (C : A → M_S →ₗ[R] N) (y : M_S) : N :=
   let p := (IsLocalizedModule.surj S fM y).choose
   IsLocalization.mk' B (1 : A) p.2 • (D p.1 - C p.2 y)
@@ -212,8 +219,8 @@ private theorem algebraMap_smul_extendSuccFun
     (IsLocalizedModule.surj S fM y).choose_spec hs, IsLocalization.algebraMap_smul_mk'_one_smul B]
 
 variable (B fM) in
-/-- The extension of an operator of order at most `0`: the `B`-linear map induced by
-`IsLocalizedModule.lift`. -/
+/-- The extension of an operator of order at most $`0`: the {lean}`B`-linear map induced by
+{name}`IsLocalizedModule.lift`. -/
 private def extendZero (D : differentialOperators R A M N 0) :
     differentialOperators R B M_S N 0 :=
   letI := isLocalizedModule_id S N B
@@ -228,7 +235,7 @@ private theorem extendZero_apply (D : differentialOperators R A M N 0) (x : M) :
 variable [IsScalarTower R A B]
 
 variable (D C) in
-/-- The extension of `D`, as an `R`-linear map. -/
+/-- The extension of {lean}`D`, as an {lean}`R`-linear map. -/
 private def extendSucc (hC_mem : ∀ a : A, C a ∈ differentialOperators R B M_S N m)
     (hC_f : ∀ (a : A) (x : M), C a (fM x) = smulCommutator R a D x) : M_S →ₗ[R] N where
   toFun := extendSuccFun S B fM D C
@@ -269,7 +276,7 @@ private theorem extendSucc_apply_apply
   rw [OneMemClass.coe_one, map_one, one_smul, hC_f] at h
   simpa [extendSucc_apply] using h
 
-/-- The commutator of the extension with `a : A` is the extension `C a` of `[D, a]`. -/
+/-- The commutator of the extension with $`a : A` is the extension {lean}`C a` of $`[D, a]`. -/
 private theorem smulCommutator_algebraMap_extendSucc
     (hC_mem : ∀ a : A, C a ∈ differentialOperators R B M_S N m)
     (hC_f : ∀ (a : A) (x : M), C a (fM x) = smulCommutator R a D x) (a : A) :
@@ -313,9 +320,9 @@ private theorem extendSucc_mem_differentialOperators
   rwa [IsLocalization.mk'_one_smul_algebraMap_smul B] at h
 
 variable (B fM) in
-/-- The extension of an operator of order at most `m`, together with its restriction property.
-In order `0` it is `IsLocalizedModule.lift`; in order `m + 1` it is `extendSucc`, built from the
-extensions of the commutators. -/
+/-- The extension of an operator of order at most {lean}`m`, together with its restriction property.
+In order $`0` it is {name}`IsLocalizedModule.lift`; in order $`m + 1` it is {name}`extendSucc`,
+built from the extensions of the commutators. -/
 private def extendAux :
     ∀ {m : ℕ} (D : differentialOperators R A M N m),
       { E : differentialOperators R B M_S N m //
@@ -330,23 +337,24 @@ private def extendAux :
       extendSucc_mem_differentialOperators S hc_mem hc_f⟩, extendSucc_apply_apply S hc_mem hc_f⟩
 
 variable (B fM) in
-/-- **Extension of a differential operator to a localization.** For a localization `B` of `A` at
-`S`, a localization `fM : M →ₗ[A] M_S` of `M` at `S` and a `B`-module `N`, an operator
-`D : M → N` of order at most `m` over `A` extends along `fM` to an operator `M_S → N` of order at
-most `m` over `B` (`extendOfIsLocalization_apply`), and this extension is unique
-(`eq_extendOfIsLocalization`). -/
+/-- *Extension of a differential operator to a localization.* For a localization {lean}`B` of
+{lean}`A` at {lean}`S`, a localization {lean}`fM : M →ₗ[A] M_S` of {lean}`M` at {lean}`S` and a
+{lean}`B`-module {lean}`N`, an operator $`D : M \to N` of order at most {lean}`m` over {lean}`A`
+extends along {lean}`fM` to an operator $`M_S \to N` of order at most {lean}`m` over {lean}`B`
+({forward}`extendOfIsLocalization_apply`), and this extension is unique
+({forward}`eq_extendOfIsLocalization`). -/
 def extendOfIsLocalization (D : differentialOperators R A M N m) :
     differentialOperators R B M_S N m :=
   (extendAux S B fM D).val
 
-/-- The extension of `D` restricts to `D` along `fM`. -/
+/-- The extension of {lean}`D` restricts to {lean}`D` along {lean}`fM`. -/
 @[simp]
 theorem extendOfIsLocalization_apply (D : differentialOperators R A M N m) (x : M) :
     (extendOfIsLocalization S B fM D : M_S →ₗ[R] N) (fM x) = (D : M →ₗ[R] N) x :=
   (extendAux S B fM D).property x
 
-/-- An operator of order at most `m` over `B` that restricts to `D` along `fM` is the extension
-of `D`. -/
+/-- An operator of order at most {lean}`m` over {lean}`B` that restricts to {lean}`D` along
+{lean}`fM` is the extension of {lean}`D`. -/
 theorem eq_extendOfIsLocalization {D : differentialOperators R A M N m}
     {E : differentialOperators R B M_S N m}
     (hE : ∀ x : M, (E : M_S →ₗ[R] N) (fM x) = (D : M →ₗ[R] N) x) :
@@ -354,14 +362,14 @@ theorem eq_extendOfIsLocalization {D : differentialOperators R A M N m}
   Subtype.ext <| eq_of_isLocalizedModule S fM E.property
     (extendOfIsLocalization S B fM D).property fun x ↦ by simp [hE]
 
-/-- Extension along `fM` turns multiplication by `a : A` into multiplication by its image in
-`B`. -/
+/-- Extension along {lean}`fM` turns multiplication by $`a : A` into multiplication by its image in
+{lean}`B`. -/
 @[simp]
 theorem extendOfIsLocalization_smul (a : A) (D : differentialOperators R A M N m) :
     extendOfIsLocalization S B fM (a • D) = algebraMap A B a • extendOfIsLocalization S B fM D :=
   (eq_extendOfIsLocalization S fun x ↦ by simp [algebraMap_smul]).symm
 
-/-- Extension along `fM` commutes with multiplication by scalars in `R`. -/
+/-- Extension along {lean}`fM` commutes with multiplication by scalars in {lean}`R`. -/
 @[simp]
 theorem extendOfIsLocalization_smul_of_tower (r : R) (D : differentialOperators R A M N m) :
     extendOfIsLocalization S B fM (r • D) = r • extendOfIsLocalization S B fM D :=
@@ -373,22 +381,22 @@ theorem extendOfIsLocalization_zero :
     extendOfIsLocalization S B fM (0 : differentialOperators R A M N m) = 0 :=
   (eq_extendOfIsLocalization S fun _ ↦ by simp).symm
 
-/-- Extension along `fM` is additive. -/
+/-- Extension along {lean}`fM` is additive. -/
 @[simp]
 theorem extendOfIsLocalization_add (D₁ D₂ : differentialOperators R A M N m) :
     extendOfIsLocalization S B fM (D₁ + D₂) =
       extendOfIsLocalization S B fM D₁ + extendOfIsLocalization S B fM D₂ :=
   (eq_extendOfIsLocalization S fun x ↦ by simp).symm
 
-/-- Extension commutes with the inclusions of the operators of order at most `n` into those of
-order at most `m`, for `n ≤ m`. -/
+/-- Extension commutes with the inclusions of the operators of order at most {lean}`n` into those of
+order at most {lean}`m`, for $`n \le m`. -/
 theorem inclusion_extendOfIsLocalization {n : ℕ} (h : n ≤ m)
     (D : differentialOperators R A M N n) :
     Submodule.inclusion (differentialOperators_mono h) (extendOfIsLocalization S B fM D) =
       extendOfIsLocalization S B fM (Submodule.inclusion (differentialOperators_mono h) D) :=
   eq_extendOfIsLocalization S fun x ↦ extendOfIsLocalization_apply S D x
 
-/-- In order `0`, the extension of an `A`-linear map is `IsLocalizedModule.lift`. -/
+/-- In order $`0`, the extension of an {lean}`A`-linear map is {name}`IsLocalizedModule.lift`. -/
 theorem extendOfIsLocalization_apply_eq_lift (D : differentialOperators R A M N 0)
     (h : ∀ s : S, IsUnit (algebraMap A (Module.End A N) s)) (y : M_S) :
     (extendOfIsLocalization S B fM D : M_S →ₗ[R] N) y =
@@ -397,8 +405,9 @@ theorem extendOfIsLocalization_apply_eq_lift (D : differentialOperators R A M N 
   simp [extendZero]
 
 variable (B fM m) in
-/-- Extension along `fM` is an `R`-linear equivalence from the operators of order at most `m` on
-`M` over `A` to those on `M_S` over `B`, with inverse the precomposition with `fM`. -/
+/-- Extension along {lean}`fM` is an {lean}`R`-linear equivalence from the operators of order at
+most {lean}`m` on {lean}`M` over {lean}`A` to those on {lean}`M_S` over {lean}`B`, with inverse the
+precomposition with {lean}`fM`. -/
 def extendOfIsLocalizationEquiv :
     differentialOperators R A M N m ≃ₗ[R] differentialOperators R B M_S N m :=
   LinearEquiv.ofLinearMap
@@ -419,13 +428,13 @@ theorem extendOfIsLocalizationEquiv_symm_apply (E : differentialOperators R B M_
     (extendOfIsLocalizationEquiv S B fM m).symm E = restrictOfAlgebra B fM m E :=
   (rfl)
 
-/-- Restricting the extension of `D` along `fM` gives back `D`. -/
+/-- Restricting the extension of {lean}`D` along {lean}`fM` gives back {lean}`D`. -/
 @[simp]
 theorem restrictOfAlgebra_extendOfIsLocalization (D : differentialOperators R A M N m) :
     restrictOfAlgebra B fM m (extendOfIsLocalization S B fM D) = D :=
   (extendOfIsLocalizationEquiv S B fM m).symm_apply_apply D
 
-/-- Extending the restriction of `E` along `fM` gives back `E`. -/
+/-- Extending the restriction of {lean}`E` along {lean}`fM` gives back {lean}`E`. -/
 @[simp]
 theorem extendOfIsLocalization_restrictOfAlgebra (E : differentialOperators R B M_S N m) :
     extendOfIsLocalization S B fM (restrictOfAlgebra B fM m E) = E :=
@@ -435,7 +444,7 @@ end Extend
 
 section ExtendRing
 
-/-! Over a commutative ring `R`, the operators form an additive group, and extension commutes
+/-! Over a commutative ring $`R`, the operators form an additive group, and extension commutes
 with negation and subtraction. -/
 
 variable {R A : Type*} [CommRing R] [CommSemiring A] [Algebra R A]
@@ -448,13 +457,13 @@ variable {R A : Type*} [CommRing R] [CommSemiring A] [Algebra R A]
   [Module B N] [IsScalarTower A B N] [IsScalarTower R B N]
   {fM : M →ₗ[A] M_S} [IsLocalizedModule S fM] {m : ℕ}
 
-/-- Extension along `fM` commutes with negation. -/
+/-- Extension along {lean}`fM` commutes with negation. -/
 @[simp]
 theorem extendOfIsLocalization_neg (D : differentialOperators R A M N m) :
     extendOfIsLocalization S B fM (-D) = -extendOfIsLocalization S B fM D :=
   (eq_extendOfIsLocalization S fun _ ↦ by simp).symm
 
-/-- Extension along `fM` commutes with subtraction. -/
+/-- Extension along {lean}`fM` commutes with subtraction. -/
 @[simp]
 theorem extendOfIsLocalization_sub (D₁ D₂ : differentialOperators R A M N m) :
     extendOfIsLocalization S B fM (D₁ - D₂) =
@@ -463,7 +472,7 @@ theorem extendOfIsLocalization_sub (D₁ D₂ : differentialOperators R A M N m)
 
 end ExtendRing
 
-/-- For `B = A`, when the elements of `S` are units, the extension along the identity is the
+/-- For $`B = A`, when the elements of {lean}`S` are units, the extension along the identity is the
 identity. -/
 theorem extendOfIsLocalization_id {R A M N : Type*} [CommSemiring R] [CommSemiring A]
     [Algebra R A] [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
@@ -483,8 +492,8 @@ variable {R A B N : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N] [Module B N]
   [IsScalarTower A B N] [IsScalarTower R B N]
 
-/-- For a derivation, the extension as an operator of order at most `1` is the extension
-`Derivation.extendOfIsLocalization` as a derivation. -/
+/-- For a derivation, the extension as an operator of order at most $`1` is the extension
+{name}`Derivation.extendOfIsLocalization` as a derivation. -/
 theorem coe_extendOfIsLocalization_derivation (D : Derivation R A N) :
     (extendOfIsLocalization S B (Algebra.linearMap A B)
         ⟨D.toLinearMap, D.mem_differentialOperators_one⟩ : B →ₗ[R] N) =
@@ -499,8 +508,8 @@ theorem coe_extendOfIsLocalization_derivation (D : Derivation R A N) :
 end Derivation
 
 open Polynomial in
-/-- On a localization `T` of `R[X]` away from `X`, the extension of the derivative sends `X⁻¹` to
-`-X⁻²`. -/
+/-- On a localization {lean}`T` of $`R[X]` away from {name}`X`, the extension of the derivative
+sends $`X^{-1}` to $`-X^{-2}`. -/
 theorem extendOfIsLocalization_derivative_invSelf {R T : Type*} [CommRing R] [CommRing T]
     [Algebra R[X] T] [Algebra R T] [IsScalarTower R R[X] T] [IsLocalization.Away (X : R[X]) T] :
     (extendOfIsLocalization (.powers X) T (Algebra.linearMap R[X] T)

@@ -11,35 +11,41 @@ public import TauCeti.RingTheory.RingHom.PreIndSpreads
 
 import TauCeti.RingTheory.Extension.Presentation.Models
 import TauCeti.RingTheory.Flat.CoefficientDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated models of flat finitely presented algebras
 
-Let `A` be an `R`-algebra. A flat `A`-algebra `B` of finite presentation is the base change
-`A ⊗[A₀] B₀` of a flat `A₀`-algebra `B₀` of finite presentation, for a finitely generated
-`R`-subalgebra `A₀` of `A` (`Module.Flat.exists_subalgebra_fg_of_finitePresentation`). The
-finitely presented algebra `B` first descends to some `B₁` over a finitely generated, hence
-Noetherian, subring `A₁ ⊆ A`
-(`Algebra.FinitePresentation.exists_subalgebra_fg_isPushout_and_subset_range`). Flatness of
-`A ⊗[A₁] B₁` over `A` then descends to `A₂ ⊗[A₁] B₁` over a finitely generated `A₁`-subalgebra
-`A₂ ⊆ A` (`Module.Flat.exists_fg_forall_flat_baseChange`), and `A₂` is a finitely generated
-ring. Base change along `A₂ ⊆ R[A₂]` gives the model over an `R`-subalgebra. The statement is
-the analogue for flat algebras of finite presentation of Mathlib's
-`Algebra.Smooth.exists_subalgebra_fg` (Judith Ludwig and Christian Merten).
+Let $`A` be an $`R`-algebra. A flat $`A`-algebra $`B` of finite presentation is the base change
+$`A \otimes_{A_0} B_0` of a flat $`A_0`-algebra $`B_0` of finite presentation, for a finitely
+generated $`R`-subalgebra $`A_0` of $`A`
+({forward}`Module.Flat.exists_subalgebra_fg_of_finitePresentation`). The finitely presented algebra
+$`B` first descends to some $`B_1` over a finitely generated, hence Noetherian, subring
+$`A_1 \subseteq A`
+({name}`Algebra.FinitePresentation.exists_subalgebra_fg_isPushout_and_subset_range`). Flatness of
+$`A \otimes_{A_1} B_1` over $`A` then descends to $`A_2 \otimes_{A_1} B_1` over a finitely generated
+$`A_1`-subalgebra $`A_2 \subseteq A` ({name}`Module.Flat.exists_fg_forall_flat_baseChange`), and
+$`A_2` is a finitely generated ring. Base change along $`A_2 \subseteq R[A_2]` gives the model over
+an $`R`-subalgebra. The statement is the analogue for flat algebras of finite presentation of
+Mathlib's
+{name (scope := "Mathlib.RingTheory.Smooth.NoetherianDescent")}`Algebra.Smooth.exists_subalgebra_fg`
+(Judith Ludwig and Christian Merten).
 
-For `R = ℤ` this is the input that
-`RingHom.IsStableUnderBaseChange.preIndSpreads_of_exists_finiteType` needs: flat
-ring maps of finite presentation out of a small filtered colimit of commutative rings are pushouts
-of such maps out of some stage (`RingHom.preIndSpreads_flat_and_finitePresentation`). This is the
+For $`R = \mathbb{Z}` this is the input that
+{name}`RingHom.IsStableUnderBaseChange.preIndSpreads_of_exists_finiteType` needs: flat ring maps of
+finite presentation out of a small filtered colimit of commutative rings are pushouts of such maps
+out of some stage ({forward}`RingHom.preIndSpreads_flat_and_finitePresentation`). This is the
 ring-level step of the inheritance of flatness by a finite stage of a cofiltered limit of schemes
 (Stacks, Lemma 32.8.7 (04AI)).
 
 ## Main results
 
-* `Module.Flat.exists_subalgebra_fg_of_finitePresentation`: models of flat finitely presented
-  algebras over finitely generated subalgebras.
-* `RingHom.preIndSpreads_flat_and_finitePresentation`: flat ring maps of finite presentation
-  spread out of filtered colimits.
+* {forward}`Module.Flat.exists_subalgebra_fg_of_finitePresentation`: models of flat finitely
+  presented algebras over finitely generated subalgebras.
+* {forward}`RingHom.preIndSpreads_flat_and_finitePresentation`: flat ring maps of finite
+  presentation spread out of filtered colimits.
 
 ## References
 
@@ -56,7 +62,8 @@ namespace Module.Flat
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-/-- The case `R = ℤ` of `Module.Flat.exists_subalgebra_fg_of_finitePresentation`. -/
+/-- The case $`R = \mathbb{Z}` of {forward}`Module.Flat.exists_subalgebra_fg_of_finitePresentation`.
+-/
 private theorem exists_subalgebra_fg_of_finitePresentation_int (A : Type u) (B : Type*)
     [CommRing A] [CommRing B] [Algebra A B] [Module.Flat A B] [Algebra.FinitePresentation A B] :
     ∃ (A₀ : Subalgebra ℤ A) (B₀ : Type u) (_ : CommRing B₀) (_ : Algebra A₀ B₀),
@@ -84,9 +91,9 @@ private theorem exists_subalgebra_fg_of_finitePresentation_int (A : Type u) (B :
     inferInstanceAs (Algebra.FinitePresentation A₂ _),
     ⟨e.symm.trans (Algebra.TensorProduct.cancelBaseChange A₁ A₂ A A B₁).symm⟩⟩
 
-/-- Let `A` be an `R`-algebra. A flat `A`-algebra `B` of finite presentation is, up to
-`A`-isomorphism, the base change `A ⊗[A₀] B₀` of a flat `A₀`-algebra `B₀` of finite presentation
-over a finitely generated `R`-subalgebra `A₀` of `A`. -/
+/-- Let {lean}`A` be an {lean}`R`-algebra. A flat {lean}`A`-algebra {lean}`B` of finite presentation
+is, up to {lean}`A`-isomorphism, the base change $`A \otimes_{A_0} B_0` of a flat $`A_0`-algebra
+$`B_0` of finite presentation over a finitely generated {lean}`R`-subalgebra $`A_0` of {lean}`A`. -/
 theorem exists_subalgebra_fg_of_finitePresentation (R : Type*) [CommRing R] (A : Type u)
     (B : Type*) [CommRing A] [CommRing B] [Algebra R A] [Algebra A B] [Module.Flat A B]
     [Algebra.FinitePresentation A B] :

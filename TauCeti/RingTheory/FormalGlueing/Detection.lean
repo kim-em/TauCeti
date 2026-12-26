@@ -10,18 +10,20 @@ public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 public import TauCeti.LinearAlgebra.TensorProduct.Quotient
 
+set_option doc.verso true
+
 /-!
 # Joint detection in formal glueing
 
-Let `R → S` be flat, let `G` be a finite set of elements of `R`, and suppose the induced map
-`R/I → S/IS` is bijective, where `I = (G)`. An element of any `R`-module is zero if it is zero
-both after base change to `S` and after localization at every element of `G`. Consequently,
+Let $`R \to S` be flat, let $`G` be a finite set of elements of $`R`, and suppose the induced map
+$`R/I \to S/IS` is bijective, where $`I = (G)`. An element of any $`R`-module is zero if it is zero
+both after base change to $`S` and after localization at every element of $`G`. Consequently,
 injectivity, surjectivity and bijectivity of module maps can be tested on these pieces.
 
 The element criterion proves injectivity of the first map in the formal-glueing complex
-`0 → M → (S ⊗ M) × ∏ M_g → ⋯`. It does not assert exactness at the next term, which additionally
-requires existence of a lift of compatible local elements. The map-detection criteria allow
-one to check a proposed reconstruction isomorphism on the same pieces.
+$`0 \to M \to (S \otimes M) \times \prod M_g \to \cdots`. It does not assert exactness at the next
+term, which additionally requires existence of a lift of compatible local elements. The
+map-detection criteria allow one to check a proposed reconstruction isomorphism on the same pieces.
 
 ## References
 
@@ -69,7 +71,7 @@ theorem subsingleton_of_baseChange_and_localized [Subsingleton (S ⊗[R] M)]
   have := hloc g hg
   exact Subsingleton.elim _ _
 
-/-- **Injectivity of the formal-glueing augmentation.** A module embeds into the product of
+/-- *Injectivity of the formal-glueing augmentation.* A module embeds into the product of
 its base change and its principal localizations. This is the first exactness assertion in
 Stacks 05EK, not the assertion that all compatible local elements have a global lift. -/
 @[stacks 05EK "injectivity of the first map"]
@@ -88,8 +90,8 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
   {G : Finset R}
   {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- Injectivity can be tested after a flat base change that preserves `R/(G)`, together with
-localization at the generators of `(G)`. -/
+/-- Injectivity can be tested after a flat base change that preserves $`R/(G)`, together with
+localization at the generators of $`(G)`. -/
 theorem injective_iff_baseChange_and_localized (f : M →ₗ[R] N)
     (hG : Bijective (Ideal.quotientMap ((Ideal.span (G : Set R)).map (algebraMap R S))
       (algebraMap R S) Ideal.le_comap_map)) :

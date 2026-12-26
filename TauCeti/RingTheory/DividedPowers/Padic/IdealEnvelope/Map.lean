@@ -9,22 +9,26 @@ public import TauCeti.RingTheory.DividedPowers.Padic.IdealEnvelope
 public import TauCeti.RingTheory.DividedPowers.Padic.PrincipalEnvelope.Map
 import TauCeti.NumberTheory.Padics.FractionField
 import TauCeti.RingTheory.DividedPowers.DPMorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the Fontaine envelope of an ideal
 
-A ring homomorphism carrying `I` into `J` induces a map `D(I) → D(J)` preserving the
+A ring homomorphism carrying $`I` into $`J` induces a map $`D(I) \to D(J)` preserving the
 augmentation ideal and the base-compatible divided powers. In particular, automorphisms
 preserving the kernel of Fontaine's map act on its envelope without a choice of generator.
 
-More generally, `RingHom.mapPeriodPDEnvelopeOfIdealOfMem` only requires the image of
-`I` to land in the base-compatible divided-power ideal of `D(J)`. This allows Frobenius
-lifts that need not preserve the augmentation ideal. We restrict the localization map
-by testing it on the fractions `x ^ n / n!` using `periodPDEnvelopeOfIdeal_le_iff`.
-For maps carrying `I` into `J`, the restriction commutes with every principal presentation.
-No regularity of the ideals is needed.
+More generally, {forward}`RingHom.mapPeriodPDEnvelopeOfIdealOfMem` only requires the image of $`I`
+to land in the base-compatible divided-power ideal of $`D(J)`. This allows Frobenius lifts that need
+not preserve the augmentation ideal. We restrict the localization map by testing it on the fractions
+$`x^n / n!` using
+{name (full := TauCeti.periodPDEnvelopeOfIdeal_le_iff)}`periodPDEnvelopeOfIdeal_le_iff`. For maps
+carrying $`I` into $`J`, the restriction commutes with every principal presentation. No regularity
+of the ideals is needed.
 
-See J.-M. Fontaine, *Le corps des périodes p-adiques*, §§2.2–2.3.
+See J.-M. Fontaine, _Le corps des périodes p-adiques_, §§2.2–2.3.
 -/
 
 public noncomputable section
@@ -50,7 +54,8 @@ private theorem awayNatCastMap_eq_dpow (f : A →+* B)
   rw [map_inverse_factorial_mul_pow, Localization.awayNatCastMap_algebraMap,
     coe_dividedPowers_dpow p J n hx, Subalgebra.coe_algebraMap]
 
-/-- A base map carrying `I` into the divided-power ideal of `D(J)` induces a map of envelopes. -/
+/-- A base map carrying {lean}`I` into the divided-power ideal of $`D(J)` induces a map of
+envelopes. -/
 def mapPeriodPDEnvelopeOfIdealOfMem (f : A →+* B)
     (h : ∀ x ∈ I, algebraMap B E (f x) ∈ pdIdeal p J) : D →+* E := by
   let S : Subalgebra A (Localization.Away (p : A)) :=
@@ -67,7 +72,7 @@ def mapPeriodPDEnvelopeOfIdealOfMem (f : A →+* B)
     exact Subtype.property _
   exact (Localization.awayNatCastMap p f).restrict D E fun y hy ↦ (mem_S y).mp (hle hy)
 
-/-- The generalized map acts by localization at `p`. -/
+/-- The generalized map acts by localization at {lean}`p`. -/
 @[simp]
 theorem coe_mapPeriodPDEnvelopeOfIdealOfMem (f : A →+* B)
     (h : ∀ x ∈ I, algebraMap B E (f x) ∈ pdIdeal p J) (x : D) :
@@ -106,11 +111,11 @@ theorem isDPMorphism_mapPeriodPDEnvelopeOfIdealOfMem (f : A →+* B)
   rw [mem_comap, mapPeriodPDEnvelopeOfIdealOfMem_inclusion_dp]
   exact (dividedPowers p J).dpow_mem hn (h x x.property)
 
-/-- The map of Fontaine envelopes induced by a ring map carrying `I` into `J`. -/
+/-- The map of Fontaine envelopes induced by a ring map carrying {lean}`I` into {lean}`J`. -/
 def mapPeriodPDEnvelopeOfIdeal (f : A →+* B) (hf : I ≤ J.comap f) : D →+* E :=
   f.mapPeriodPDEnvelopeOfIdealOfMem fun _ hx ↦ algebraMap_mem_pdIdeal p J (hf hx)
 
-/-- The induced map is the restriction of the localization map at `p`. -/
+/-- The induced map is the restriction of the localization map at {lean}`p`. -/
 @[simp]
 theorem coe_mapPeriodPDEnvelopeOfIdeal (f : A →+* B) (hf : I ≤ J.comap f) (x : D) :
     (f.mapPeriodPDEnvelopeOfIdeal hf x : Localization.Away (p : B)) =
@@ -122,8 +127,8 @@ theorem mapPeriodPDEnvelopeOfIdeal_algebraMap (f : A →+* B) (hf : I ≤ J.coma
   f.mapPeriodPDEnvelopeOfIdealOfMem_algebraMap
     (I := I) (fun _ hx ↦ algebraMap_mem_pdIdeal p J (hf hx)) a
 
-/-- Restriction to the principal piece indexed by `x` gives the principal map to the
-piece indexed by `f x`. -/
+/-- Restriction to the principal piece indexed by {lean}`x` gives the principal map to the
+piece indexed by {lean}`f x`. -/
 @[simp]
 theorem mapPeriodPDEnvelopeOfIdeal_inclusion (f : A →+* B) (hf : I ≤ J.comap f)
     (x : I) (y : periodPDEnvelope p A x) :

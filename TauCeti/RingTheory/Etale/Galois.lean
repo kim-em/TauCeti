@@ -18,90 +18,102 @@ import TauCeti.FieldTheory.Normal.Embeddings
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.FieldTheory.KrullTopology
 import TauCeti.RingTheory.Etale.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale algebras over a field as finite continuous Galois sets
 
-Let `K` be a field and `Ω` a separable closure of `K`, with absolute Galois group
-`Gal(Ω/K)` carrying the Krull topology. To a finite étale `K`-algebra `A` attach the finite set
-`A →ₐ[K] Ω` of its `Ω`-valued points, on which `Gal(Ω/K)` acts by postcomposition. This file
-shows that the resulting functor
+Let $`K` be a field and $`\Omega` a separable closure of $`K`, with absolute Galois group
+$`\operatorname{Gal}(\Omega/K)` carrying the Krull topology. To a finite étale $`K`-algebra $`A`
+attach the finite set ($`K`-algebra maps $`A \to \Omega`) of its $`\Omega`-valued points, on which
+$`\operatorname{Gal}(\Omega/K)` acts by postcomposition. This file shows that the resulting functor
 
-`TauCeti.galoisFiber K Ω : (FiniteEtale K)ᵒᵖ ⥤ ContAction FintypeCat Gal(Ω/K)`
+$`\operatorname{galoisFiber}(K, \Omega) : \operatorname{FiniteEtale}(K)^{\mathrm{op}} \to \operatorname{ContAction}(\operatorname{FintypeCat}, \operatorname{Gal}(\Omega/K))`
 
-to finite sets with a continuous action of `Gal(Ω/K)` is an equivalence of categories
-(Grothendieck's Galois theory for a field). It lifts Mathlib's fibre functor
-`CommAlgCat.FiniteEtale.fiber K Ω` to the category of Galois sets
-(`TauCeti.galoisFiber_comp_forget₂`). Finite étale schemes over `K` and their morphisms can thus be
-described by finite sets with a continuous Galois action; this is the dictionary through which a
-finite étale group scheme over `K` is attached to a continuous Galois action on a finite group.
+to finite sets with a continuous action of $`\operatorname{Gal}(\Omega/K)` is an equivalence of
+categories (Grothendieck's Galois theory for a field). It lifts Mathlib's fibre functor
+{name}`CommAlgCat.FiniteEtale.fiber` (at $`K` and $`\Omega`) to the category of Galois sets
+({forward}`TauCeti.galoisFiber_comp_forget₂`). Finite étale schemes over $`K` and their morphisms
+can thus be described by finite sets with a continuous Galois action; this is the dictionary through
+which a finite étale group scheme over $`K` is attached to a continuous Galois action on a finite
+group.
 
-Full faithfulness is Galois descent. Over the separably closed field `Ω`, an étale `K`-algebra
-splits: evaluation at the points of `A` is an isomorphism of `Ω`-algebras
+Full faithfulness is Galois descent. Over the separably closed field $`\Omega`, an étale
+$`K`-algebra splits: evaluation at the points of $`A` is an isomorphism of $`\Omega`-algebras
 
-`Ω ⊗[K] A ≃ₐ[Ω] ((A →ₐ[K] Ω) → Ω)`
+an $`\Omega`-algebra isomorphism from $`\Omega \otimes_{K} A` to the $`\Omega`-valued functions on
+the $`K`-algebra maps $`A \to \Omega`
 
-(`TauCeti.Algebra.IsFiniteSplit.tensorProductEquivPi`), because `Ω ⊗[K] A` is a finite product of
-copies of `Ω` (Mathlib's `Algebra.IsFiniteSplit` instance) and a totally split algebra is the
-algebra of functions on its characters. Under this isomorphism the action of `Gal(Ω/K)` on
-the scalar factor becomes the conjugation action on functions, whose fixed points are the
-equivariant functions.
-The fixed tensors are those of `A` itself (`TauCeti.GaloisDescent`), so evaluation identifies `A`
-with the `Gal(Ω/K)`-equivariant functions `(A →ₐ[K] Ω) → Ω`
-(`Algebra.Etale.pi_id_injective`, `Algebra.Etale.mem_range_pi_id_iff`). An equivariant map of
-point sets `(B →ₐ[K] Ω) → (A →ₐ[K] Ω)` therefore pulls functions on `A`'s points back to
-equivariant functions on `B`'s points, which come from `B`; this is the algebra map `A →ₐ[K] B`
-inducing it.
+({name}`TauCeti.Algebra.IsFiniteSplit.tensorProductEquivPi`), because $`\Omega \otimes_{K} A` is a
+finite product of copies of $`\Omega` (Mathlib's {name}`Algebra.IsFiniteSplit` instance) and a
+totally split algebra is the algebra of functions on its characters. Under this isomorphism the
+action of $`\operatorname{Gal}(\Omega/K)` on the scalar factor becomes the conjugation action on
+functions, whose fixed points are the equivariant functions. The fixed tensors are those of $`A`
+itself (Tau Ceti's Galois descent development), so evaluation identifies $`A` with the
+$`\operatorname{Gal}(\Omega/K)`-equivariant functions (on the $`K`-algebra maps $`A \to \Omega`,
+with values in $`\Omega`) ({forward}`Algebra.Etale.pi_id_injective`,
+{forward}`Algebra.Etale.mem_range_pi_id_iff`). An equivariant map of point sets (from the
+$`K`-algebra maps $`B \to \Omega` to those $`A \to \Omega`) therefore pulls functions on $`A`'s
+points back to equivariant functions on $`B`'s points, which come from $`B`; this is the algebra map
+$`A \to B` over $`K` inducing it.
 
-The action is continuous because the stabilizer of a point `φ : A →ₐ[K] Ω` contains the
-subgroup fixing the finite extension of `K` generated by `φ` applied to a spanning set of `A`
-(`AlgHom.stabilizer_isOpen`).
+The action is continuous because the stabilizer of a point $`\varphi`, a $`K`-algebra map
+$`A \to \Omega`, contains the subgroup fixing the finite extension of $`K` generated by $`\varphi`
+applied to a spanning set of $`A` ({name}`AlgHom.stabilizer_isOpen`).
 
-Essential surjectivity only needs `Ω/K` to be Galois. A finite `Gal(Ω/K)`-set `X` with open
-stabilizers is realised by the product, over the orbits of `X`, of the fields fixed by the
-stabilizers of orbit representatives: these fields are finite separable over `K` by infinite Galois
-theory, the `Ω`-valued points of a finite product of fields are the points of its factors
-(`AlgHom.exists_eq_comp_piEvalAlgHom`), and the embeddings of the field fixed by the stabilizer of
-`x` are the translates of the inclusion, by normality of `Ω/K`, one for each point of the orbit of
-`x`.
+Essential surjectivity only needs $`\Omega/K` to be Galois. A finite
+$`\operatorname{Gal}(\Omega/K)`-set $`X` with open stabilizers is realised by the product, over the
+orbits of $`X`, of the fields fixed by the stabilizers of orbit representatives: these fields are
+finite separable over $`K` by infinite Galois theory, the $`\Omega`-valued points of a finite
+product of fields are the points of its factors ({name}`AlgHom.exists_eq_comp_piEvalAlgHom`), and
+the embeddings of the field fixed by the stabilizer of $`x` are the translates of the inclusion, by
+normality of $`\Omega/K`, one for each point of the orbit of $`x`.
 
 ## Main definitions
 
-* `Algebra.Etale.algHomEquivMulActionHom Ω`: for a separable closure `Ω` of `K` and an étale
-  `K`-algebra `B`, the identification of `A →ₐ[K] B` with the `Gal(Ω/K)`-equivariant maps
-  `(B →ₐ[K] Ω) → (A →ₐ[K] Ω)`.
-* `Algebra.Etale.algEquivEquivEquivariant Ω`: for a separable closure `Ω` of `K` and étale
-  `K`-algebras `A` and `B`, the identification of `A ≃ₐ[K] B` with the `Gal(Ω/K)`-equivariant
-  bijections `(A →ₐ[K] Ω) ≃ (B →ₐ[K] Ω)`.
-* `TauCeti.galoisFiberAction K Ω`: the functor sending a finite étale `K`-algebra to the finite
-  `Gal(Ω/K)`-set of its `Ω`-valued points.
-* `TauCeti.galoisFiber K Ω`: the functor sending a finite étale `K`-algebra to the finite
-  continuous `Gal(Ω/K)`-set of its `Ω`-valued points.
+* {forward}`Algebra.Etale.algHomEquivMulActionHom` (at $`\Omega`): for a separable closure
+  $`\Omega` of $`K` and an étale $`K`-algebra $`B`, the identification of $`A \to B` over $`K`
+  with the $`\operatorname{Gal}(\Omega/K)`-equivariant maps
+  $`\operatorname{Hom}_{K\text{-alg}}(B, \Omega) \to \operatorname{Hom}_{K\text{-alg}}(A, \Omega)`.
+* {forward}`Algebra.Etale.algEquivEquivEquivariant` (at $`\Omega`): for a separable closure
+  $`\Omega` of $`K` and étale $`K`-algebras $`A` and $`B`, the identification of the $`K`-algebra
+  isomorphisms from $`A` to $`B` with the $`\operatorname{Gal}(\Omega/K)`-equivariant bijections
+  $`\operatorname{Hom}_{K\text{-alg}}(A, \Omega) \simeq \operatorname{Hom}_{K\text{-alg}}(B, \Omega)`.
+* {forward}`TauCeti.galoisFiberAction` (at $`K` and $`\Omega`): the functor sending a finite
+  étale $`K`-algebra to the finite $`\operatorname{Gal}(\Omega/K)`-set of its
+  $`\Omega`-valued points.
+* {forward}`TauCeti.galoisFiber` (at $`K` and $`\Omega`): the functor sending a finite étale
+  $`K`-algebra to the finite continuous $`\operatorname{Gal}(\Omega/K)`-set of its
+  $`\Omega`-valued points.
 
 ## Main results
 
-* `Algebra.Etale.pi_id_injective`: the `Ω`-valued points of an étale `K`-algebra separate its
-  elements.
-* `Algebra.Etale.mem_range_pi_id_iff`: a function on the `Ω`-valued points of an étale
-  `K`-algebra is evaluation at an element exactly when it is `Gal(Ω/K)`-equivariant.
-* `TauCeti.isContinuous_galoisFiberAction_obj`: the Galois action on the points of a finite étale
-  `K`-algebra is continuous.
-* `TauCeti.galoisFiber_comp_forget₂`: forgetting the action recovers Mathlib's fibre functor.
-* `TauCeti.faithful_fiber`: the fibre functor at a separably closed field is faithful.
-* `TauCeti.galoisFiberFullyFaithful`: for a separable closure `Ω` of `K`, `galoisFiber K Ω` is
-  fully faithful.
-* `TauCeti.exists_mulActionHom_algHom_bijective`: for a Galois extension `Ω/K`, every finite
-  `Gal(Ω/K)`-set with open stabilizers is equivariantly the set of `Ω`-valued points of a finite
-  étale `K`-algebra.
-* `TauCeti.essSurj_galoisFiber`: for a Galois extension `Ω/K`, `galoisFiber K Ω` is essentially
-  surjective.
-* `TauCeti.isEquivalence_galoisFiber`: for a separable closure `Ω` of `K`, `galoisFiber K Ω` is an
-  equivalence of categories.
+* {forward}`Algebra.Etale.pi_id_injective`: the $`\Omega`-valued points of an étale $`K`-algebra
+  separate its elements.
+* {forward}`Algebra.Etale.mem_range_pi_id_iff`: a function on the $`\Omega`-valued points of an
+  étale $`K`-algebra is evaluation at an element exactly when it is
+  $`\operatorname{Gal}(\Omega/K)`-equivariant.
+* {forward}`TauCeti.isContinuous_galoisFiberAction_obj`: the Galois action on the points of a finite
+  étale $`K`-algebra is continuous.
+* {forward}`TauCeti.galoisFiber_comp_forget₂`: forgetting the action recovers Mathlib's fibre
+  functor.
+* {forward}`TauCeti.faithful_fiber`: the fibre functor at a separably closed field is faithful.
+* {forward}`TauCeti.galoisFiberFullyFaithful`: for a separable closure $`\Omega` of $`K`,
+  {forward}`TauCeti.galoisFiber` (at $`K` and $`\Omega`) is fully faithful.
+* {forward}`TauCeti.exists_mulActionHom_algHom_bijective`: for a Galois extension $`\Omega/K`, every
+  finite $`\operatorname{Gal}(\Omega/K)`-set with open stabilizers is equivariantly the set of
+  $`\Omega`-valued points of a finite étale $`K`-algebra.
+* {forward}`TauCeti.essSurj_galoisFiber`: for a Galois extension $`\Omega/K`,
+  {forward}`TauCeti.galoisFiber` (at $`K` and $`\Omega`) is essentially surjective.
+* {forward}`TauCeti.isEquivalence_galoisFiber`: for a separable closure $`\Omega` of $`K`,
+  {forward}`TauCeti.galoisFiber` (at $`K` and $`\Omega`) is an equivalence of categories.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental (SGA 1)*, Exposé V, §8.
-* H. W. Lenstra, *Galois theory for schemes*, §2.
+* A. Grothendieck, _Revêtements étales et groupe fondamental (SGA 1)_, Exposé V, §8.
+* H. W. Lenstra, _Galois theory for schemes_, §2.
 * The Stacks Project, Tag 03QR.
 -/
 
@@ -121,8 +133,8 @@ open TauCeti.Algebra.IsFiniteSplit
 variable {K Ω A : Type*} [Field K] [Field Ω] [Algebra K Ω] [CommRing A] [Algebra K A]
 
 variable (K Ω A) in
-/-- **The `Ω`-valued points of an étale algebra separate its elements**, for a separably closed
-field `Ω`. -/
+/-- *The {lean}`Ω`-valued points of an étale algebra separate its elements*, for a separably closed
+field {lean}`Ω`. -/
 theorem pi_id_injective [IsSepClosed Ω] [Algebra.Etale K A] :
     Function.Injective (AlgHom.pi fun φ : A →ₐ[K] Ω ↦ φ) := by
   have h : (AlgHom.pi fun φ : A →ₐ[K] Ω ↦ φ : A → _) =
@@ -133,9 +145,11 @@ theorem pi_id_injective [IsSepClosed Ω] [Algebra.Etale K A] :
   exact (tensorProductEquivPi K Ω A).injective.comp
     (TensorProduct.includeRight_injective (algebraMap K Ω).injective)
 
-/-- **Galois descent for an étale algebra.** For an étale algebra `A` over a field `K` and a
-separable closure `Ω` of `K`, a function `h` on the `Ω`-valued points of `A` is evaluation at an
-element of `A` if and only if it is `Gal(Ω/K)`-equivariant: `h (σ • φ) = σ (h φ)`. -/
+/-- *Galois descent for an étale algebra.* For an étale algebra {lean}`A` over a field {lean}`K` and
+a separable closure {lean}`Ω` of {lean}`K`, a function {lean}`h` on the {lean}`Ω`-valued points of
+{lean}`A` is evaluation at an element of {lean}`A` if and only if it is
+$`\operatorname{Gal}(\Omega/K)`-equivariant:
+{lean}`∀ (σ : Ω ≃ₐ[K] Ω) (φ : A →ₐ[K] Ω), h (σ • φ) = σ (h φ)`. -/
 theorem mem_range_pi_id_iff [IsSepClosed Ω] [IsGalois K Ω] [Algebra.Etale K A]
     (h : (A →ₐ[K] Ω) → Ω) :
     h ∈ (AlgHom.pi fun φ : A →ₐ[K] Ω ↦ φ).range ↔
@@ -158,10 +172,12 @@ section Semiring
 variable {K Ω A : Type*} [Field K] [Field Ω] [Algebra K Ω] [Semiring A] [Algebra K A]
 
 variable (Ω) in
-/-- **Algebra maps into an étale algebra are equivariant maps of points.** For a separable
-closure `Ω` of `K` and an étale `K`-algebra `B`, precomposition identifies the `K`-algebra maps
-`A →ₐ[K] B` with the `Gal(Ω/K)`-equivariant maps `(B →ₐ[K] Ω) → (A →ₐ[K] Ω)` of `Ω`-valued
-points (`algHomEquivMulActionHom_apply_apply`, `apply_algHomEquivMulActionHom_symm_apply`). -/
+/-- *Algebra maps into an étale algebra are equivariant maps of points.* For a separable closure
+{lean}`Ω` of {lean}`K` and an étale {lean}`K`-algebra {lean}`B`, precomposition identifies the
+{lean}`K`-algebra maps {lean}`A →ₐ[K] B` with the $`\operatorname{Gal}(\Omega/K)`-equivariant maps
+{lean}`(B →ₐ[K] Ω) → (A →ₐ[K] Ω)` of {lean}`Ω`-valued points
+({forward}`algHomEquivMulActionHom_apply_apply`,
+{forward}`apply_algHomEquivMulActionHom_symm_apply`). -/
 noncomputable def algHomEquivMulActionHom [IsSepClosed Ω] [IsGalois K Ω] {B : Type*}
     [CommRing B] [Algebra K B] [Algebra.Etale K B] :
     (A →ₐ[K] B) ≃ ((B →ₐ[K] Ω) →[Gal(Ω/K)] (A →ₐ[K] Ω)) :=
@@ -177,15 +193,16 @@ noncomputable def algHomEquivMulActionHom [IsSepClosed Ω] [IsGalois K Ω] {B : 
     ext ψ a
     exact congrFun (congrArg Subtype.val ((AlgEquiv.ofInjective _ hinj).apply_symm_apply _)) ψ
 
-/-- The equivariant map of points induced by `f : A →ₐ[K] B` is precomposition with `f`. -/
+/-- The equivariant map of points induced by {lean}`f : A →ₐ[K] B` is precomposition with {lean}`f`.
+-/
 @[simp]
 theorem algHomEquivMulActionHom_apply_apply [IsSepClosed Ω] [IsGalois K Ω] {B : Type*}
     [CommRing B] [Algebra K B] [Algebra.Etale K B] (f : A →ₐ[K] B) (ψ : B →ₐ[K] Ω) :
     algHomEquivMulActionHom Ω f ψ = ψ.comp f :=
   (rfl)
 
-/-- The algebra map inducing an equivariant map `u` of points sends `a` to the element of `B` at
-which evaluation is `ψ ↦ u ψ a`. -/
+/-- The algebra map inducing an equivariant map {lean}`u` of points sends {lean}`a` to the element
+of {lean}`B` at which evaluation is $`\psi \mapsto u \psi a`. -/
 @[simp]
 theorem apply_algHomEquivMulActionHom_symm_apply [IsSepClosed Ω] [IsGalois K Ω] {B : Type*}
     [CommRing B] [Algebra K B] [Algebra.Etale K B]
@@ -201,11 +218,11 @@ variable {K Ω A B : Type*} [Field K] [Field Ω] [Algebra K Ω] [IsSepClosed Ω]
   [CommRing A] [Algebra K A] [Algebra.Etale K A] [CommRing B] [Algebra K B] [Algebra.Etale K B]
 
 variable (Ω) in
-/-- **Isomorphisms of étale algebras are equivariant bijections of points.** For a separable
-closure `Ω` of `K` and étale `K`-algebras `A` and `B`, transporting points along an isomorphism,
-`φ ↦ φ ∘ f⁻¹`, identifies the `K`-algebra isomorphisms `A ≃ₐ[K] B` with the
-`Gal(Ω/K)`-equivariant bijections `(A →ₐ[K] Ω) ≃ (B →ₐ[K] Ω)`
-(`algEquivEquivEquivariant_apply_coe_apply`). -/
+/-- *Isomorphisms of étale algebras are equivariant bijections of points.* For a separable closure
+{lean}`Ω` of {lean}`K` and étale {lean}`K`-algebras {lean}`A` and {lean}`B`, transporting points
+along an isomorphism, $`\varphi \mapsto \varphi \circ f^{-1}`, identifies the {lean}`K`-algebra
+isomorphisms {lean}`A ≃ₐ[K] B` with the $`\operatorname{Gal}(\Omega/K)`-equivariant bijections
+{lean}`(A →ₐ[K] Ω) ≃ (B →ₐ[K] Ω)` ({forward}`algEquivEquivEquivariant_apply_coe_apply`). -/
 noncomputable def algEquivEquivEquivariant :
     (A ≃ₐ[K] B) ≃ {e : (A →ₐ[K] Ω) ≃ (B →ₐ[K] Ω) //
       ∀ (σ : Gal(Ω/K)) (φ : A →ₐ[K] Ω), e (σ • φ) = σ • e φ} where
@@ -235,7 +252,8 @@ noncomputable def algEquivEquivEquivariant :
     exact apply_algHomEquivMulActionHom_symm_apply (⟨e.val, e.property⟩ :
       (A →ₐ[K] Ω) →[Gal(Ω/K)] (B →ₐ[K] Ω)) φ a
 
-/-- The equivariant bijection of points induced by `f : A ≃ₐ[K] B` sends `φ` to `φ ∘ f⁻¹`. -/
+/-- The equivariant bijection of points induced by {lean}`f : A ≃ₐ[K] B` sends {lean}`φ` to
+$`\varphi \circ f^{-1}`. -/
 @[simp]
 theorem algEquivEquivEquivariant_apply_coe_apply (f : A ≃ₐ[K] B) (φ : A →ₐ[K] Ω) :
     (algEquivEquivEquivariant Ω f).val φ = φ.comp f.symm.toAlgHom :=
@@ -251,9 +269,11 @@ open FintypeCatDiscrete
 
 variable (K Ω : Type u) [Field K] [Field Ω] [Algebra K Ω]
 
-/-- The functor sending a finite étale `K`-algebra `A` to the finite `Gal(Ω/K)`-set
-`A →ₐ[K] Ω` of its `Ω`-valued points, with `Gal(Ω/K)` acting by postcomposition. It lands in the
-continuous actions (`isContinuous_galoisFiberAction_obj`), which is recorded by `galoisFiber`. -/
+/-- The functor sending a finite étale {lean}`K`-algebra $`A` to the finite
+$`\operatorname{Gal}(\Omega/K)`-set ($`K`-algebra maps $`A \to \Omega`) of its {lean}`Ω`-valued
+points, with $`\operatorname{Gal}(\Omega/K)` acting by postcomposition. It lands in the continuous
+actions ({forward}`isContinuous_galoisFiberAction_obj`), which is recorded by
+{forward}`galoisFiber`. -/
 @[expose]
 noncomputable def galoisFiberAction :
     (FiniteEtale.{u} K)ᵒᵖ ⥤ Action FintypeCat.{u} Gal(Ω/K) where
@@ -262,23 +282,24 @@ noncomputable def galoisFiberAction :
     Action.FintypeCat.ofMulAction _ ((FiniteEtale.fiber K Ω).obj A)
   map f := ⟨(FiniteEtale.fiber K Ω).map f, fun _ ↦ rfl⟩
 
-/-- `Gal(Ω/K)` acts on the points of a finite étale `K`-algebra by postcomposition. -/
+/-- $`\operatorname{Gal}(\Omega/K)` acts on the points of a finite étale {lean}`K`-algebra by
+postcomposition. -/
 @[simp]
 theorem galoisFiberAction_obj_ρ_apply (A : (FiniteEtale.{u} K)ᵒᵖ) (σ : Gal(Ω/K))
     (φ : A.unop →ₐ[K] Ω) :
     ConcreteCategory.hom (((galoisFiberAction K Ω).obj A).ρ σ).asHom φ = σ • φ :=
   (rfl)
 
-/-- The map of points induced by a morphism of finite étale `K`-algebras is precomposition. -/
+/-- The map of points induced by a morphism of finite étale {lean}`K`-algebras is precomposition. -/
 @[simp]
 theorem galoisFiberAction_map_hom_apply {A B : (FiniteEtale.{u} K)ᵒᵖ} (f : A ⟶ B)
     (φ : A.unop →ₐ[K] Ω) :
     ConcreteCategory.hom ((galoisFiberAction K Ω).map f).hom φ = φ.comp f.unop.hom.hom :=
   (rfl)
 
-/-- **The Galois action on the points of a finite étale algebra is continuous**: it is trivial on
+/-- *The Galois action on the points of a finite étale algebra is continuous*: it is trivial on
 the intersection of the finitely many point stabilizers, which is an open subgroup
-(`AlgHom.stabilizer_isOpen`). -/
+({name}`AlgHom.stabilizer_isOpen`). -/
 theorem isContinuous_galoisFiberAction_obj (A : (FiniteEtale.{u} K)ᵒᵖ) :
     Action.isContinuous FintypeCat Gal(Ω/K) ((galoisFiberAction K Ω).obj A) := by
   have : _root_.Finite (A.unop →ₐ[K] Ω) := ((FiniteEtale.fiber K Ω).obj A).property
@@ -289,37 +310,40 @@ theorem isContinuous_galoisFiberAction_obj (A : (FiniteEtale.{u} K)ᵒᵖ) :
   refine ConcreteCategory.hom_ext _ _ fun φ ↦ ?_
   exact OpenSubgroup.iInfOfFinite_le _ φ hσ
 
-/-- **Finite étale algebras as finite continuous Galois sets.** For a field `K` and a field `Ω`
-over `K`, the functor sending a finite étale `K`-algebra `A` to the finite set `A →ₐ[K] Ω` of
-its `Ω`-valued points, with the continuous action of `Gal(Ω/K)` by postcomposition. When `Ω` is
-a separable closure of `K` it is fully faithful (`galoisFiberFullyFaithful`). -/
+/-- *Finite étale algebras as finite continuous Galois sets.* For a field {lean}`K` and a field
+{lean}`Ω` over {lean}`K`, the functor sending a finite étale {lean}`K`-algebra $`A` to the finite
+set ($`K`-algebra maps $`A \to \Omega`) of its {lean}`Ω`-valued points, with the continuous action
+of $`\operatorname{Gal}(\Omega/K)` by postcomposition. When {lean}`Ω` is a separable closure of
+{lean}`K` it is fully faithful ({forward}`galoisFiberFullyFaithful`). -/
 @[expose]
 noncomputable def galoisFiber : (FiniteEtale.{u} K)ᵒᵖ ⥤ ContAction FintypeCat.{u} Gal(Ω/K) :=
   (Action.isContinuous FintypeCat Gal(Ω/K)).lift (galoisFiberAction K Ω)
     (isContinuous_galoisFiberAction_obj K Ω)
 
-/-- Forgetting the Galois action, `galoisFiber K Ω` is Mathlib's fibre functor at `Ω`. -/
+/-- Forgetting the Galois action, {lean}`galoisFiber K Ω` is Mathlib's fibre functor at {lean}`Ω`.
+-/
 theorem galoisFiber_comp_forget₂ :
     galoisFiber K Ω ⋙ forget₂ (ContAction FintypeCat.{u} Gal(Ω/K)) FintypeCat.{u} =
       FiniteEtale.fiber K Ω :=
   (rfl)
 
-/-- `Gal(Ω/K)` acts on the points of a finite étale `K`-algebra by postcomposition. -/
+/-- $`\operatorname{Gal}(\Omega/K)` acts on the points of a finite étale {lean}`K`-algebra by
+postcomposition. -/
 @[simp]
 theorem galoisFiber_obj_ρ_apply (A : (FiniteEtale.{u} K)ᵒᵖ) (σ : Gal(Ω/K))
     (φ : A.unop →ₐ[K] Ω) :
     ConcreteCategory.hom (((galoisFiber K Ω).obj A).obj.ρ σ).asHom φ = σ • φ :=
   (rfl)
 
-/-- The map of points induced by a morphism of finite étale `K`-algebras is precomposition. -/
+/-- The map of points induced by a morphism of finite étale {lean}`K`-algebras is precomposition. -/
 @[simp]
 theorem galoisFiber_map_hom_apply {A B : (FiniteEtale.{u} K)ᵒᵖ} (f : A ⟶ B)
     (φ : A.unop →ₐ[K] Ω) :
     ConcreteCategory.hom ((galoisFiber K Ω).map f).hom.hom φ = φ.comp f.unop.hom.hom :=
   (rfl)
 
-/-- **The fibre functor at a separably closed field is faithful**: the `Ω`-valued points of a
-finite étale `K`-algebra separate its elements (`Algebra.Etale.pi_id_injective`). -/
+/-- *The fibre functor at a separably closed field is faithful*: the {lean}`Ω`-valued points of a
+finite étale {lean}`K`-algebra separate its elements ({name}`Algebra.Etale.pi_id_injective`). -/
 instance faithful_fiber [IsSepClosed Ω] : (FiniteEtale.fiber.{u} K Ω).Faithful where
   map_injective {A B} f g h := by
     refine Quiver.Hom.unop_inj ?_
@@ -341,21 +365,23 @@ instance [IsSepClosed Ω] [IsGalois K Ω] : (galoisFiber K Ω).Full :=
     exact AlgHom.ext fun b ↦ Algebra.Etale.apply_algHomEquivMulActionHom_symm_apply v ψ b⟩
   inferInstanceAs ((Action.isContinuous FintypeCat Gal(Ω/K)).lift _ _).Full
 
-/-- **Finite étale algebras over a field embed into finite continuous Galois sets.** For a
-separable closure `Ω` of `K`, sending a finite étale `K`-algebra to the finite continuous
-`Gal(Ω/K)`-set of its `Ω`-valued points is fully faithful: algebra maps `A →ₐ[K] B` are the
-same as `Gal(Ω/K)`-equivariant maps `(B →ₐ[K] Ω) → (A →ₐ[K] Ω)`. -/
+/-- *Finite étale algebras over a field embed into finite continuous Galois sets.* For a separable
+closure {lean}`Ω` of {lean}`K`, sending a finite étale {lean}`K`-algebra to the finite continuous
+$`\operatorname{Gal}(\Omega/K)`-set of its {lean}`Ω`-valued points is fully faithful: algebra maps
+$`A \to B` over $`K` are the same as $`\operatorname{Gal}(\Omega/K)`-equivariant maps
+$`\operatorname{Hom}_{K\text{-alg}}(B, \Omega) \to \operatorname{Hom}_{K\text{-alg}}(A, \Omega)`. -/
 noncomputable def galoisFiberFullyFaithful [IsSepClosed Ω] [IsGalois K Ω] :
     (galoisFiber K Ω).FullyFaithful :=
   .ofFullyFaithful _
 
 /-! ### Every finite continuous Galois set comes from a finite étale algebra
 
-Let `X` be a finite set with an action of `Gal(Ω/K)` whose stabilizers are open. The finite étale
-algebra realising `X` is the product, over the orbits of `X`, of the fields
-`Ω ^ stabilizer x` fixed by the stabilizer of a chosen point `x` of the orbit. The point
-`σ • x` of `X` is the embedding `σ ∘ (projection to the factor of x)`; it does not depend on the
-choice of `σ` because the stabilizer of `x` fixes its factor. -/
+Let $`X` be a finite set with an action of $`\operatorname{Gal}(\Omega/K)` whose stabilizers are
+open. The finite étale algebra realising $`X` is the product, over the orbits of $`X`, of the fields
+$`\Omega^{\operatorname{stabilizer}(x)}` fixed by the stabilizer of a chosen point $`x` of the
+orbit. The point $`\sigma \cdot x` of $`X` is the embedding
+$`\sigma \circ (\text{projection to the factor of } x)`; it does not depend on the choice of
+$`\sigma` because the stabilizer of $`x` fixes its factor. -/
 
 section EssSurj
 
@@ -365,21 +391,23 @@ variable {K : Type*} {Ω : Type v} {X : Type w} [Field K] [Field Ω] [Algebra K 
   [MulAction Gal(Ω/K) X]
 
 variable (K Ω X) in
-/-- The finite étale algebra of the Galois set `X`: the product, over the orbits `ω` of `X`, of
-the fields fixed by the stabilizer of the representative `ω.out`. -/
+/-- The finite étale algebra of the Galois set {lean}`X`: the product, over the orbits $`\omega` of
+{lean}`X`, of the fields fixed by the stabilizer of the representative
+{name}`Quotient.out` of $`\omega`. -/
 private abbrev GaloisSetAlgebra :=
   Π ω : orbitRel.Quotient Gal(Ω/K) X, IntermediateField.fixedField (stabilizer Gal(Ω/K) ω.out)
 
 variable (K Ω X) in
-/-- The point of `GaloisSetAlgebra K Ω X` attached to `y : X`: projection to the factor of the
-orbit `ω` of `y`, followed by an automorphism carrying `ω.out` to `y`. -/
+/-- The point of {lean}`GaloisSetAlgebra K Ω X` attached to $`y : X`: projection to the factor of
+the orbit $`\omega` of {lean}`y`, followed by an automorphism carrying the chosen representative of
+$`\omega` to {lean}`y`. -/
 private noncomputable def galoisSetPoint (y : X) : GaloisSetAlgebra K Ω X →ₐ[K] Ω :=
   ((MulAction.exists_smul_out_eq
       (rfl : (Quotient.mk'' y : orbitRel.Quotient Gal(Ω/K) X) = _)).choose : Ω →ₐ[K] Ω).comp
     ((IntermediateField.val _).comp (Pi.evalAlgHom K _ (Quotient.mk'' y)))
 
-/-- The point attached to `y` may be computed with any automorphism carrying the representative
-of the orbit of `y` to `y`. -/
+/-- The point attached to {lean}`y` may be computed with any automorphism carrying the
+representative of the orbit of {lean}`y` to {lean}`y`. -/
 private theorem galoisSetPoint_apply {y : X} {ω : orbitRel.Quotient Gal(Ω/K) X}
     (h : (Quotient.mk'' y : orbitRel.Quotient Gal(Ω/K) X) = ω) {σ : Gal(Ω/K)}
     (hσ : σ • ω.out = y) (a : GaloisSetAlgebra K Ω X) : galoisSetPoint K Ω X y a = σ (a ω) := by
@@ -435,11 +463,12 @@ private theorem galoisSetPoint_surjective [Normal K Ω] [Finite X] :
   rw [galoisSetPoint_apply (orbitRel.Quotient.quotient_smul_eq.trans ω.out_eq') rfl, ← hσ,
     AlgHom.comp_apply, AlgEquiv.smul_algHom_apply, Pi.evalAlgHom_apply, IntermediateField.val_mk]
 
-/-- **Every finite Galois set with open stabilizers is the set of points of a finite étale
-algebra.** For a Galois extension `Ω/K` and a finite set `X` on which `Gal(Ω/K)` acts with open
-stabilizers, there are a finite étale `K`-algebra `A` and a `Gal(Ω/K)`-equivariant bijection
-from `X` to the `Ω`-valued points `A →ₐ[K] Ω`. The algebra `A` is the product, over the orbits of
-`X`, of the fields fixed by the stabilizers of orbit representatives. -/
+/-- *Every finite Galois set with open stabilizers is the set of points of a finite étale algebra.*
+For a Galois extension $`\Omega/K` and a finite set {lean}`X` on which
+$`\operatorname{Gal}(\Omega/K)` acts with open stabilizers, there are a finite étale
+{lean}`K`-algebra $`A` and a $`\operatorname{Gal}(\Omega/K)`-equivariant bijection from {lean}`X` to
+the {lean}`Ω`-valued points ($`K`-algebra maps $`A \to \Omega`). The algebra $`A` is the product,
+over the orbits of {lean}`X`, of the fields fixed by the stabilizers of orbit representatives. -/
 theorem exists_mulActionHom_algHom_bijective [IsGalois K Ω] [Finite X]
     (hX : ∀ x : X, IsOpen (stabilizer Gal(Ω/K) x : Set Gal(Ω/K))) :
     ∃ (A : Type (max v w)) (_ : CommRing A) (_ : Algebra K A) (_ : Algebra.Etale K A)
@@ -464,8 +493,8 @@ theorem exists_mulActionHom_algHom_bijective [IsGalois K Ω] [Finite X]
 
 end EssSurj
 
-/-- **Every finite continuous Galois set is the set of points of a finite étale algebra**: for a
-Galois extension `Ω/K`, the functor `galoisFiber K Ω` is essentially surjective. -/
+/-- *Every finite continuous Galois set is the set of points of a finite étale algebra*: for a
+Galois extension $`\Omega/K`, the functor {lean}`galoisFiber K Ω` is essentially surjective. -/
 instance essSurj_galoisFiber [IsGalois K Ω] : (galoisFiber K Ω).EssSurj where
   mem_essImage X := by
     obtain ⟨H, hH⟩ := Action.exists_openSubgroup_of_isContinuous_of_finite (J := Unit)
@@ -480,10 +509,10 @@ instance essSurj_galoisFiber [IsGalois K Ω] : (galoisFiber K Ω).EssSurj where
     ext (x : X.obj.V)
     exact map_smul f g x
 
-/-- **Finite étale algebras over a field are finite continuous Galois sets.** For a separable
-closure `Ω` of `K`, the functor sending a finite étale `K`-algebra to the finite continuous
-`Gal(Ω/K)`-set of its `Ω`-valued points is an equivalence of categories
-`(FiniteEtale K)ᵒᵖ ≌ ContAction FintypeCat Gal(Ω/K)`. -/
+/-- *Finite étale algebras over a field are finite continuous Galois sets.* For a separable closure
+{lean}`Ω` of {lean}`K`, the functor sending a finite étale {lean}`K`-algebra to the finite
+continuous $`\operatorname{Gal}(\Omega/K)`-set of its {lean}`Ω`-valued points is an equivalence of
+categories {lean}`(FiniteEtale K)ᵒᵖ ≌ ContAction FintypeCat Gal(Ω/K)`. -/
 instance isEquivalence_galoisFiber [IsSepClosed Ω] [IsGalois K Ω] :
     (galoisFiber K Ω).IsEquivalence where
 

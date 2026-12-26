@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Etale.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of finite étale algebras
 
-Functoriality of `CommAlgCat.FiniteEtale.baseChange`: in a scalar tower `R → S → T`, composing base
-change from `R` to `S` with base change from `S` to `T` is naturally isomorphic to base change from
-`R` to `T` (`CommAlgCat.FiniteEtale.baseChangeCompIso`). As a consequence, base change along a
-bijective ring homomorphism is an equivalence of categories
-(`CommAlgCat.FiniteEtale.isEquivalence_baseChange_of_bijective`).
+Functoriality of {name}`CommAlgCat.FiniteEtale.baseChange`: in a scalar tower $`R \to S \to T`,
+composing base change from $`R` to $`S` with base change from $`S` to $`T` is naturally isomorphic
+to base change from $`R` to $`T` ({forward}`CommAlgCat.FiniteEtale.baseChangeCompIso`). As a
+consequence, base change along a bijective ring homomorphism is an equivalence of categories
+({forward}`CommAlgCat.FiniteEtale.isEquivalence_baseChange_of_bijective`).
 -/
 
 public section
@@ -40,14 +43,14 @@ noncomputable def baseChangeCompIso :
       ext
       simp
 
-/-- Component of `(baseChangeCompIso R S T).hom` at `A`. -/
+/-- Component of {lean}`(baseChangeCompIso R S T).hom` at {lean}`A`. -/
 @[simp]
 theorem baseChangeCompIso_hom_app (A : FiniteEtale.{u} R) :
     (baseChangeCompIso R S T).hom.app A =
       (isoMk (Algebra.TensorProduct.cancelBaseChange R S T T A)).hom :=
   (rfl)
 
-/-- Component of `(baseChangeCompIso R S T).inv` at `A`. -/
+/-- Component of {lean}`(baseChangeCompIso R S T).inv` at {lean}`A`. -/
 @[simp]
 theorem baseChangeCompIso_inv_app (A : FiniteEtale.{u} R) :
     (baseChangeCompIso R S T).inv.app A =

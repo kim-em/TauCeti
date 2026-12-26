@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.FormalGroup.CoordinateChange.Basic
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Lifting
 
+set_option doc.verso true
+
 /-!
 # Lifting changes of special-fibre coordinates
 
-Suppose a commutative formal group law over `R` reduces to a law which a specified coordinate `ψ`
-identifies with `G` over `S`. If `R → S` is surjective on coefficients and units, changing
-coordinates over `R` produces an isomorphic law reducing exactly to `G`. The isomorphism
-reduces to the prescribed `ψ`, not just to some isomorphism with the same target.
+Suppose a commutative formal group law over $`R` reduces to a law which a specified coordinate
+$`\psi` identifies with $`G` over $`S`. If $`R \to S` is surjective on coefficients and units,
+changing coordinates over $`R` produces an isomorphic law reducing exactly to $`G`. The isomorphism
+reduces to the prescribed $`\psi`, not just to some isomorphism with the same target.
 
 This lets one replace a coordinate-marked deformation by a representative whose special
 fibre is fixed by equality. It does not assert that an isomorphism between reductions lifts
@@ -23,7 +25,7 @@ For local coefficient maps, no completeness or height hypothesis is needed.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups* (1966).
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_ (1966).
 -/
 
 public section

@@ -7,18 +7,22 @@ module
 
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 public import Mathlib.RingTheory.Kaehler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of the cotangent module of an extension
 
-For an extension `P` of `S` over `R`, the cotangent module `P.Cotangent` is `I / I²` for the kernel
-`I` of `P.Ring → S`.
+For an extension $`P` of $`S` over $`R`, the cotangent module
+{name (scope := "Mathlib.RingTheory.Extension.Basic")}`Algebra.Extension.Cotangent` of $`P` is
+$`I / I^2` for the kernel $`I` of $`P.\mathrm{Ring} \to S`.
 
-* `Algebra.Extension.lTensor_cotangentComplex_eq_zero`: the base change to `κ` of the cotangent
-  complex of `P` vanishes when the kernel of `P` lies in the square of the kernel of
-  `P.Ring → κ`.
-* `Algebra.Extension.isIdempotentElem_ker_of_subsingleton_cotangent`: the kernel of `P` is
-  idempotent when the cotangent module of `P` vanishes.
+* {forward}`Algebra.Extension.lTensor_cotangentComplex_eq_zero`: the base change to $`\kappa` of the
+  cotangent complex of $`P` vanishes when the kernel of $`P` lies in the square of the kernel of
+  $`P.\mathrm{Ring} \to \kappa`.
+* {forward}`Algebra.Extension.isIdempotentElem_ker_of_subsingleton_cotangent`: the kernel of $`P` is
+  idempotent when the cotangent module of $`P` vanishes.
 -/
 
 public section
@@ -27,8 +31,8 @@ open TensorProduct
 
 namespace Algebra.Extension
 
-/-- The base change to `κ` of the cotangent complex of an extension vanishes when the kernel of the
-extension lies in the square of the kernel of `P.Ring → κ`. -/
+/-- The base change to {lean}`κ` of the cotangent complex of an extension vanishes when the kernel
+of the extension lies in the square of the kernel of {lean}`P.Ring → κ`. -/
 theorem lTensor_cotangentComplex_eq_zero {R S κ : Type*} [CommRing R] [CommRing S]
     [CommRing κ] [Algebra R S] [Algebra S κ]
     (P : Algebra.Extension R S) [Algebra P.Ring κ] [IsScalarTower P.Ring S κ]

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.FiniteType
 public import TauCeti.RingTheory.TensorProduct.Maps
 public import TauCeti.RingTheory.TensorProduct.IsIntegral
 
+set_option doc.verso true
+
 /-!
 # Finiteness at a finite stage
 

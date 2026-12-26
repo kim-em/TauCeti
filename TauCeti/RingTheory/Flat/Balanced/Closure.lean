@@ -14,37 +14,44 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Colimits
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.ShortExact
 import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.SingleObj
 import TauCeti.CategoryTheory.Preadditive.ModCat.ULift.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure properties of flat modules over a ring
 
-Flatness of left modules over a ring `A` (`TauCeti.Module.BalancedFlat`) is stable under
+Flatness of left modules over a ring $`A` ({name}`TauCeti.Module.BalancedFlat`) is stable under
 retracts and linear equivalences, direct sums, and extensions. In a short exact sequence
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` with `M₃` flat, `M₂` is flat exactly when `M₁` is ([Lam-LMR, (4.13)]).
-If `g : M ⟶ N` is surjective with `N` flat, then `ker g ∩ I • M = I • ker g` for every left
-ideal `I`, the formula of [Lam-LMR, (4.14)] (stated there for right modules and a flat `M`).
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` with $`M_3` flat,
+$`M_2` is flat exactly when $`M_1` is (\[Lam-LMR, (4.13)\]). If $`g : M \longrightarrow N` is
+surjective with $`N` flat, then $`\ker g \cap I \cdot M = I \cdot \ker g` for every left ideal $`I`,
+the formula of \[Lam-LMR, (4.14)\] (stated there for right modules and a flat $`M`).
 
-Each statement is deduced from the corresponding statement for modules over the one-object
-category `SingleObj Aᵐᵒᵖ`, through the equivalence `TauCeti.moduleCatEquivModCat A` and the
-comparison `TauCeti.Module.balancedFlat_iff_flat_singleObj` of the two notions of flatness.
-Modules in different universes are first lifted to a common one: flatness is invariant under
-`ULift` (`TauCeti.Module.BalancedFlat.ulift_iff`), by the corresponding statement
-`TauCeti.ModCat.flat_uliftFunctor_obj_iff` for modules over a preadditive category.
+Each statement is deduced from the corresponding statement for modules over the one-object category
+$`\operatorname{SingleObj}(A^{\operatorname{op}})`, through the equivalence
+{name}`TauCeti.moduleCatEquivModCat` for $`A` and the comparison
+{name}`TauCeti.Module.balancedFlat_iff_flat_singleObj` of the two notions of flatness. Modules in
+different universes are first lifted to a common one: flatness is invariant under {name}`ULift`
+({forward}`TauCeti.Module.BalancedFlat.ulift_iff`), by the corresponding statement
+{name}`TauCeti.ModCat.flat_uliftFunctor_obj_iff` for modules over a preadditive category.
 
 ## Main results
 
-* `TauCeti.Module.BalancedFlat.ulift_iff`: a module is flat exactly when its universe lift is.
-* `TauCeti.Module.BalancedFlat.of_retract`, `TauCeti.Module.BalancedFlat.of_linearEquiv`: a
-  retract of a flat module is flat.
-* `TauCeti.Module.BalancedFlat.directSum_iff`: a direct sum is flat exactly when every summand is.
-* `TauCeti.Module.balancedFlat_iff_of_exact`: two out of three in an exact sequence with flat
-  last term.
-* `LinearMap.ker_inf_smul_top_eq_smul_of_balancedFlat`: `ker g ⊓ I • ⊤ = I • ker g` for a
-  surjection `g` onto a flat module.
+* {forward}`TauCeti.Module.BalancedFlat.ulift_iff`: a module is flat exactly when its universe lift
+  is.
+* {forward}`TauCeti.Module.BalancedFlat.of_retract`,
+  {forward}`TauCeti.Module.BalancedFlat.of_linearEquiv`: a retract of a flat module is flat.
+* {forward}`TauCeti.Module.BalancedFlat.directSum_iff`: a direct sum is flat exactly when every
+  summand is.
+* {forward}`TauCeti.Module.balancedFlat_iff_of_exact`: two out of three in an exact sequence with
+  flat last term.
+* {forward}`LinearMap.ker_inf_smul_top_eq_smul_of_balancedFlat`:
+  $`\ker g \sqcap I \cdot \top = I \cdot \ker g` for a surjection $`g` onto a flat module.
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer,
   1999, Corollary (4.13) and Proposition (4.14), p. 126, for right modules over a ring.
 -/
 
@@ -141,7 +148,7 @@ end DirectSum
 
 end BalancedFlat
 
-/-- Two out of three for a submodule `K` of `M` with flat quotient, in one universe. -/
+/-- Two out of three for a submodule {lean}`K` of {lean}`M` with flat quotient, in one universe. -/
 private theorem balancedFlat_iff_of_flat_quotient (K : Submodule A M) [BalancedFlat A (M ⧸ K)] :
     BalancedFlat A M ↔ BalancedFlat A K := by
   let S := ModuleCat.shortComplexOfCompEqZero K.subtype K.mkQ
@@ -153,8 +160,9 @@ private theorem balancedFlat_iff_of_flat_quotient (K : Submodule A M) [BalancedF
   rw [balancedFlat_iff_flat_singleObj, balancedFlat_iff_flat_singleObj]
   exact (hS.map_of_exact (moduleCatEquivModCat.{v} A).functor).modCat_flat_iff
 
-/-- **Flatness in exact sequences.** In a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of left
-`A`-modules with `M₃` flat, `M₂` is flat exactly when `M₁` is flat. -/
+/-- *Flatness in exact sequences.* In a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of left
+{lean}`A`-modules with {lean}`M₃` flat, {lean}`M₂` is flat exactly when {lean}`M₁` is flat. -/
 theorem balancedFlat_iff_of_exact {M₁ : Type w} {M₂ : Type v} {M₃ : Type v'}
     [AddCommGroup M₁] [Module A M₁] [AddCommGroup M₂] [Module A M₂] [AddCommGroup M₃]
     [Module A M₃] [BalancedFlat A M₃] {f : M₁ →ₗ[A] M₂} {g : M₂ →ₗ[A] M₃}
@@ -209,9 +217,9 @@ private theorem Submodule.inf_smul_top_eq_smul_of_balancedFlat {A : Type u} [Rin
   -- `hc` says that the additive map underlying `K.subtype` sends `c.val` to `x`.
   exact ⟨c.val, hcI, hc⟩
 
-/-- **Ideal multiples and flat quotients.** If `g : M →ₗ[A] N` is surjective and `N` is flat, then
-for every left ideal `I` of `A`, the elements of `ker g` lying in `I • M` are exactly those of
-`I • ker g`. -/
+/-- *Ideal multiples and flat quotients.* If {lean}`g : M →ₗ[A] N` is surjective and {lean}`N` is
+flat, then for every left ideal {lean}`I` of {lean}`A`, the elements of $`\ker g` lying in
+$`I \cdot M` are exactly those of $`I \cdot \ker g`. -/
 theorem LinearMap.ker_inf_smul_top_eq_smul_of_balancedFlat {A : Type u} [Ring A]
     {M : Type v} {N : Type w} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
     [BalancedFlat A N] (I : Ideal A) (g : M →ₗ[A] N) (hg : Function.Surjective g) :

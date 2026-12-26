@@ -10,6 +10,8 @@ import Mathlib.RingTheory.KrullDimension.Zero
 import TauCeti.Algebra.Algebra.Hom
 import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Maps from connected reduced affine schemes to finite schemes
 
@@ -18,10 +20,11 @@ is constant whenever the latter algebra has a rational point. Evaluation at that
 the constant. Geometrically, a map from a connected reduced affine scheme to a finite scheme
 factors through the image of any rational point of its source.
 
-The image algebra is finite-dimensional, reduced, and connected, hence a field. The rational
-point embeds that field in the base field, so every element of the image is a scalar. This is
-the same finite-connected-ring argument used for
-`TauCeti.HopfIdeal.augmentation_eq_bot_of_moduleFinite`, without any Hopf structure.
+The image algebra is finite-dimensional, reduced, and connected, hence a field. The rational point
+embeds that field in the base field, so every element of the image is a scalar. This is the same
+finite-connected-ring argument used for
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Connected.Finite")}`TauCeti.HopfIdeal.augmentation_eq_bot_of_moduleFinite`,
+without any Hopf structure.
 
 The result applies to regular maps into finite group-scheme kernels, including nonreduced ones.
 -/

@@ -8,47 +8,54 @@ module
 public import TauCeti.RingTheory.MatlisDuality.Basic
 public import TauCeti.RingTheory.MatlisDuality.PrincipalIdealRing
 import Mathlib.RingTheory.Ideal.Quotient.PowTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficient rings `O ⧸ (a)` are Matlis self-dual
+# The coefficient rings $`O / (a)` are Matlis self-dual
 
-Let `O` be a domain with fraction field `K`, let `a ≠ 0` and `A = O ⧸ (a)`. Division by `a`
-(`TauCeti.divQuotient`) identifies `A` with the elements of `K/O` killed by `a`.
-This file upgrades that identification to an isomorphism of `A`-modules between `A` and its Matlis
-dual `Hom_O(A, K/O)`, sending `x` to `y ↦ yx/a mod O`. Consequently, for every `A`-module `N`, the
-`A`-linear dual `Hom_A(N, A)` is the Matlis dual `Hom_O(N, K/O)`, through `f ↦ (x ↦ f(x)/a mod O)`,
-naturally in `N` and compatibly with the two actions of `A`.
+Let $`O` be a domain with fraction field $`K`, let $`a \ne 0` and $`A = O / (a)`. Division by $`a`
+({name}`TauCeti.divQuotient`) identifies $`A` with the elements of $`K/O` killed by $`a`. This file
+upgrades that identification to an isomorphism of $`A`-modules between $`A` and its Matlis dual
+$`\operatorname{Hom}_O(A, K/O)`, sending $`x` to $`y \mapsto yx/a \bmod O`. Consequently, for every
+$`A`-module $`N`, the $`A`-linear dual $`\operatorname{Hom}_A(N, A)` is the Matlis dual
+$`\operatorname{Hom}_O(N, K/O)`, through $`f \mapsto (x \mapsto f(x)/a \bmod O)`, naturally in $`N`
+and compatibly with the two actions of $`A`.
 
-For a discrete valuation ring `O` with uniformizer `ϖ` these are the coefficient rings
-`Aₙ = O ⧸ (ϖⁿ)` of finite-coefficient coherent duality. A duality statement phrased with the
-`Aₙ`-linear dual of a cohomology module is thereby a statement about its `O`-linear Matlis dual
-into `K/O`, which is how coherent homology with `Aₙ` coefficients is defined. The identification
-depends on the chosen generator `a`: replacing `a` by `ua` for a unit `u` multiplies it by `u⁻¹`.
-Over a ramified `O` it differs from Pontryagin duality into `ℚₚ/ℤₚ`, which needs a trace character
-and the inverse different.
+For a discrete valuation ring $`O` with uniformizer $`\varpi` these are the coefficient rings
+$`A_n = O / (\varpi^n)` of finite-coefficient coherent duality. A duality statement phrased with the
+$`A_n`-linear dual of a cohomology module is thereby a statement about its $`O`-linear Matlis dual
+into $`K/O`, which is how coherent homology with $`A_n` coefficients is defined. The identification
+depends on the chosen generator $`a`: replacing $`a` by $`ua` for a unit $`u` multiplies it by
+$`u^{-1}`. Over a ramified $`O` it differs from Pontryagin duality into
+$`\mathbb{Q}_p/\mathbb{Z}_p`, which needs a trace character and the inverse different.
 
 ## Main definitions
 
-* `TauCeti.IsDiscreteValuationRing.quotientEquivMatlisDual`: the `A`-linear isomorphism
-  `A ≅ Hom_O(A, K/O)`, `x ↦ (y ↦ yx/a mod O)`.
-* `TauCeti.IsDiscreteValuationRing.dualEquivMatlisDual`: the `O`-linear isomorphism
-  `Hom_A(N, A) ≅ Hom_O(N, K/O)`, `f ↦ (x ↦ f(x)/a mod O)`, for an `A`-module `N`.
+* {forward}`TauCeti.IsDiscreteValuationRing.quotientEquivMatlisDual`: the $`A`-linear isomorphism
+  $`A \cong \operatorname{Hom}_O(A, K/O)`, $`x \mapsto (y \mapsto yx/a \bmod O)`.
+* {forward}`TauCeti.IsDiscreteValuationRing.dualEquivMatlisDual`: the $`O`-linear isomorphism
+  $`\operatorname{Hom}_A(N, A) \cong \operatorname{Hom}_O(N, K/O)`,
+  $`f \mapsto (x \mapsto f(x)/a \bmod O)`, for an $`A`-module $`N`.
 
 ## Main results
 
-* `TauCeti.IsDiscreteValuationRing.map_factor_quotientEquivMatlisDual`: compatibility with
-  change of level; the Matlis dual of the reduction `O ⧸ (ab) → O ⧸ (a)` is multiplication by `b`.
-* `TauCeti.IsDiscreteValuationRing.dualEquivMatlisDual_comp`: naturality in `N`; precomposition
-  with an `A`-linear map `g` corresponds to the Matlis dual `MatlisDual.map g`.
-* `TauCeti.IsDiscreteValuationRing.dualEquivMatlisDual_smul`: the action of `A` on values of
-  `A`-linear functionals corresponds to its action on arguments of Matlis functionals.
+* {forward}`TauCeti.IsDiscreteValuationRing.map_factor_quotientEquivMatlisDual`: compatibility with
+  change of level; the Matlis dual of the reduction $`O / (ab) \to O / (a)` is multiplication by
+  $`b`.
+* {forward}`TauCeti.IsDiscreteValuationRing.dualEquivMatlisDual_comp`: naturality in $`N`;
+  precomposition with an $`A`-linear map $`g` corresponds to the Matlis dual
+  {name}`TauCeti.MatlisDual.map` applied to $`g`.
+* {forward}`TauCeti.IsDiscreteValuationRing.dualEquivMatlisDual_smul`: the action of $`A` on values
+  of $`A`-linear functionals corresponds to its action on arguments of Matlis functionals.
 
 ## References
 
-* [C. Calegari and D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*,
-  Invent. Math. 211 (2018)], Section 7.2, for coherent homology with coefficients in `O ⧸ ϖⁿ`
-  defined by Matlis duality into `K/O`.
-* E. Matlis, *Injective modules over Noetherian rings*, Pacific J. Math. 8 (1958).
+* \[C. Calegari and D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
+  211 (2018)\], Section 7.2, for coherent homology with coefficients in $`O / \varpi^n` defined by
+  Matlis duality into $`K/O`.
+* E. Matlis, _Injective modules over Noetherian rings_, Pacific J. Math. 8 (1958).
 -/
 
 public section
@@ -62,9 +69,10 @@ universe u v w
 variable {O : Type u} {K : Type v} [CommRing O] [Field K] [Algebra O K]
   [IsFractionRing O K] {a : O}
 
-/-- **Matlis self-duality of `O ⧸ (a)`.** For `a ≠ 0`, the quotient `A = O ⧸ (a)` is isomorphic,
-as an `A`-module, to its Matlis dual `Hom_O(A, K/O)`: the class `x` goes to the functional
-`y ↦ yx/a mod O`, that is, to `x` acting on the functional `divQuotient a`. -/
+/-- *Matlis self-duality of $`O / (a)`.* For $`a \ne 0`, the quotient $`A = O / (a)` is isomorphic,
+as an $`A`-module, to its Matlis dual $`\operatorname{Hom}_O(A, K/O)`: the class $`x` goes to the
+functional $`y \mapsto yx/a \bmod O`, that is, to $`x` acting on the functional
+$`\operatorname{divQuotient}(a)`. -/
 noncomputable def quotientEquivMatlisDual (ha : a ≠ 0) :
     (O ⧸ Ideal.span {a}) ≃ₗ[O ⧸ Ideal.span {a}]
       MatlisDual O (K ⧸ range (Algebra.linearMap O K)) (O ⧸ Ideal.span {a}) :=
@@ -86,7 +94,7 @@ theorem quotientEquivMatlisDual_apply_apply (ha : a ≠ 0) (x y : O ⧸ Ideal.sp
       divQuotient a (y * x) := by
   simp [quotientEquivMatlisDual, MatlisDual.smul_apply]
 
-/-- The inverse of `quotientEquivMatlisDual` is characterized by evaluation at `1`. -/
+/-- The inverse of {name}`quotientEquivMatlisDual` is characterized by evaluation at $`1`. -/
 @[simp]
 theorem divQuotient_quotientEquivMatlisDual_symm_apply (ha : a ≠ 0)
     (φ : MatlisDual O (K ⧸ range (Algebra.linearMap O K)) (O ⧸ Ideal.span {a})) :
@@ -94,10 +102,10 @@ theorem divQuotient_quotientEquivMatlisDual_symm_apply (ha : a ≠ 0)
   conv_rhs => rw [← (quotientEquivMatlisDual ha).apply_symm_apply φ]
   rw [quotientEquivMatlisDual_apply_apply, one_mul]
 
-/-- **Self-duality and reduction.** For `ab ≠ 0`, the Matlis dual of the reduction
-`O ⧸ (ab) → O ⧸ (a)` corresponds, under `quotientEquivMatlisDual` at `a` and at `ab`, to
-multiplication by `b`. For `a = ϖᵐ` and `b = ϖⁿ⁻ᵐ` the transpose of the reduction `Aₙ → Aₘ` is
-multiplication by `ϖⁿ⁻ᵐ` from `Aₘ` to `Aₙ`. -/
+/-- *Self-duality and reduction.* For $`ab \ne 0`, the Matlis dual of the reduction
+$`O / (ab) \to O / (a)` corresponds, under {name}`quotientEquivMatlisDual` at {lean}`a` and at
+$`ab`, to multiplication by {lean}`b`. For $`a = \varpi^m` and $`b = \varpi^{n-m}` the transpose of
+the reduction $`A_n \to A_m` is multiplication by $`\varpi^{n-m}` from $`A_m` to $`A_n`. -/
 theorem map_factor_quotientEquivMatlisDual {b : O} (hab : a * b ≠ 0) (t : O) :
     MatlisDual.map
         (Submodule.factor (Ideal.span_singleton_le_span_singleton.2 (dvd_mul_right a b)))
@@ -112,10 +120,11 @@ theorem map_factor_quotientEquivMatlisDual {b : O} (hab : a * b ≠ 0) (t : O) :
 variable (N : Type w) [AddCommGroup N] [Module O N] [Module (O ⧸ Ideal.span {a}) N]
   [IsScalarTower O (O ⧸ Ideal.span {a}) N]
 
-/-- **The `O ⧸ (a)`-linear dual is the Matlis dual into `K/O`.** For `a ≠ 0` and a module `N` over
-`A = O ⧸ (a)`, a functional `f : N → A` goes to the `O`-linear functional `x ↦ f(x)/a mod O` with
-values in `K/O`. It is the composite of `quotientEquivMatlisDual` with the Hom-tensor adjunction
-`MatlisDual.equivLinearMapDualRegular`. -/
+/-- *The $`O / (a)`-linear dual is the Matlis dual into $`K/O`.* For $`a \ne 0` and a module
+{lean}`N` over $`A = O / (a)`, a functional $`f : N \to A` goes to the {lean}`O`-linear functional
+$`x \mapsto f(x)/a \bmod O` with values in $`K/O`. It is the composite of
+{name}`quotientEquivMatlisDual` with the Hom-tensor adjunction
+{name}`MatlisDual.equivLinearMapDualRegular`. -/
 noncomputable def dualEquivMatlisDual (ha : a ≠ 0) :
     Module.Dual (O ⧸ Ideal.span {a}) N ≃ₗ[O] MatlisDual O (K ⧸ range (Algebra.linearMap O K)) N :=
   ((quotientEquivMatlisDual ha).congrRight.restrictScalars O).trans
@@ -128,7 +137,8 @@ theorem dualEquivMatlisDual_apply_apply (ha : a ≠ 0) (f : Module.Dual (O ⧸ I
       divQuotient a (f x) := by
   simp [dualEquivMatlisDual]
 
-/-- The inverse of `dualEquivMatlisDual` is characterized by dividing its values by `a`. -/
+/-- The inverse of {name}`dualEquivMatlisDual` is characterized by dividing its values by {lean}`a`.
+-/
 @[simp]
 theorem divQuotient_dualEquivMatlisDual_symm_apply (ha : a ≠ 0)
     (φ : MatlisDual O (K ⧸ range (Algebra.linearMap O K)) N) (x : N) :
@@ -136,8 +146,9 @@ theorem divQuotient_dualEquivMatlisDual_symm_apply (ha : a ≠ 0)
   conv_rhs => rw [← (dualEquivMatlisDual N ha).apply_symm_apply φ]
   rw [dualEquivMatlisDual_apply_apply]
 
-/-- **Naturality of `dualEquivMatlisDual`.** Precomposing an `O ⧸ (a)`-linear functional with an
-`O ⧸ (a)`-linear map `g` corresponds to applying the Matlis dual `MatlisDual.map g`. -/
+/-- *Naturality of {name}`dualEquivMatlisDual`.* Precomposing an $`O / (a)`-linear functional with
+an $`O / (a)`-linear map {lean}`g` corresponds to applying the Matlis dual {name}`MatlisDual.map`
+applied to $`g`. -/
 @[simp]
 theorem dualEquivMatlisDual_comp (ha : a ≠ 0) {N' : Type*} [AddCommGroup N'] [Module O N']
     [Module (O ⧸ Ideal.span {a}) N'] [IsScalarTower O (O ⧸ Ideal.span {a}) N']
@@ -147,8 +158,9 @@ theorem dualEquivMatlisDual_comp (ha : a ≠ 0) {N' : Type*} [AddCommGroup N'] [
   ext x
   simp [MatlisDual.map_apply]
 
-/-- **`dualEquivMatlisDual` is `O ⧸ (a)`-linear.** Multiplying the values of a functional by `c`
-corresponds to the right action of `c` on Matlis functionals, precomposition with `c • ·`. -/
+/-- *{name}`dualEquivMatlisDual` is $`O / (a)`-linear.* Multiplying the values of a functional by
+{lean}`c` corresponds to the right action of {lean}`c` on Matlis functionals, precomposition with
+$`c \cdot \cdot`. -/
 @[simp]
 theorem dualEquivMatlisDual_smul (ha : a ≠ 0) (c : O ⧸ Ideal.span {a})
     (f : Module.Dual (O ⧸ Ideal.span {a}) N) :

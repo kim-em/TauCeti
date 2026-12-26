@@ -9,26 +9,31 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 
 public import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-one exactness of the Amitsur complex
 
-For an `R`-algebra `S` and an `R`-module `M`, let `C₀ = S ⊗[R] M` and
-`Cᵢ₊₁ = S ⊗[R] Cᵢ`. This file defines the first two differentials
-`TauCeti.Amitsur.d₀ : C₀ →ₗ[R] C₁` and `TauCeti.Amitsur.d₁ : C₁ →ₗ[R] C₂`.
-The sign of `d₀` agrees with `Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one`:
-the insertion on the right has positive sign. The three insertions in `d₁` have signs
-`+ - +`, starting on the left.
+For an $`R`-algebra $`S` and an $`R`-module $`M`, let $`C_0 = S \otimes_{R} M` and
+$`C_{i+1} = S \otimes_{R} C_i`. This file defines the first two differentials, the
+$`R`-linear maps {forward}`TauCeti.Amitsur.d₀` from $`C_0` to $`C_1` and
+{forward}`TauCeti.Amitsur.d₁` from $`C_1` to $`C_2`. The sign of
+{forward (full := TauCeti.Amitsur.d₀)}`d₀` agrees with
+{forward}`Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one`: the insertion on the right has
+positive sign. The three insertions in {forward (full := TauCeti.Amitsur.d₁)}`d₁` have signs
+$`+\,-\,+`, starting on the left.
 
-For a faithfully flat algebra, `TauCeti.Amitsur.exact_d₀_d₁` says that every additive
+For a faithfully flat algebra, {forward}`TauCeti.Amitsur.exact_d₀_d₁` says that every additive
 descent cocycle is a coboundary. This is the module-theoretic input for trivializing
 vector-group torsors over affine schemes. The ambiguity of a primitive is exactly an
-element `1 ⊗ m`, by `TauCeti.Amitsur.d₀_eq_d₀_iff` and degree-zero exactness.
-The scalar version `TauCeti.Amitsur.exists_includeLeftSubRight_eq` removes the trailing
+element $`1 \otimes m`, by {forward}`TauCeti.Amitsur.d₀_eq_d₀_iff` and degree-zero exactness.
+The scalar version {forward}`TauCeti.Amitsur.exists_includeLeftSubRight_eq` removes the trailing
 tensor unit and writes the cocycle equation directly in the tensor cube.
 
-The contracting homotopy after tensoring with `S` multiplies the first two factors,
-as in the degree-zero proof originally in `TauCeti.RingTheory.Flat.EffectiveDescent`.
+The contracting homotopy after tensoring with $`S` multiplies the first two factors, as in the
+degree-zero proof originally in {module -checked}`TauCeti.RingTheory.Flat.EffectiveDescent`.
 
 ## References
 
@@ -49,7 +54,7 @@ noncomputable def d₀ : S ⊗[R] M →ₗ[R] S ⊗[R] (S ⊗[R] M) :=
   (TensorProduct.assoc R S S M).toLinearMap ∘ₗ
     (Algebra.TensorProduct.includeLeftSubRight R S).rTensor M
 
-/-- The degree-one Amitsur differential: unit insertions with signs `+ - +`
+/-- The degree-one Amitsur differential: unit insertions with signs $`+\,-\,+`
 from the left. -/
 noncomputable def d₁ : S ⊗[R] (S ⊗[R] M) →ₗ[R] S ⊗[R] (S ⊗[R] (S ⊗[R] M)) :=
   TensorProduct.mk R S (S ⊗[R] (S ⊗[R] M)) 1 + (d₀ S M).lTensor S
@@ -59,7 +64,7 @@ theorem d₀_def : d₀ (R := R) S M =
   ext s m
   simp [d₀, sub_tmul]
 
-/-- Express the degree-one differential as left unit insertion plus the tensored `d₀`. -/
+/-- Express the degree-one differential as left unit insertion plus the tensored {name}`d₀`. -/
 theorem d₁_def : d₁ (R := R) S M =
     TensorProduct.mk R S (S ⊗[R] (S ⊗[R] M)) 1 + (d₀ S M).lTensor S :=
   (rfl)
@@ -107,9 +112,10 @@ section
 variable {R : Type*} [CommRing R] (S M : Type*) [Ring S] [Algebra R S]
   [AddCommGroup M] [Module R M]
 
-/-- **Amitsur exactness.** If `S` is a faithfully flat `R`-algebra, then for every `R`-module
-`M` the sequence `M → S ⊗[R] M → S ⊗[R] (S ⊗[R] M)`, with maps `m ↦ 1 ⊗ m` and
-`s ⊗ m ↦ s ⊗ (1 ⊗ m) - 1 ⊗ (s ⊗ m)`, is exact. -/
+/-- *Amitsur exactness.* If {lean}`S` is a faithfully flat {lean}`R`-algebra, then for every
+{lean}`R`-module {lean}`M` the sequence
+$`M \to S \otimes_{R} M \to S \otimes_{R} (S \otimes_{R} M)`, with maps $`m \mapsto 1 \otimes m` and
+$`s \otimes m \mapsto s \otimes (1 \otimes m) - 1 \otimes (s \otimes m)`, is exact. -/
 theorem Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one [Module.FaithfullyFlat R S] :
     Function.Exact (TensorProduct.mk R S M 1) (TauCeti.Amitsur.d₀ S M) := by
   -- Multiplication of the first two factors contracts the complex after base change.
@@ -149,7 +155,7 @@ theorem exact_d₀_d₁ [Module.FaithfullyFlat R S] :
       LinearMap.id_apply] at hk
     simpa only [map_neg] using (eq_neg_of_add_eq_zero_left hk.symm).symm
 
-/-- Two primitives have the same coboundary precisely when their difference comes from `M`. -/
+/-- Two primitives have the same coboundary precisely when their difference comes from {lean}`M`. -/
 theorem d₀_eq_d₀_iff [Module.FaithfullyFlat R S] (x y : S ⊗[R] M) :
     d₀ S M x = d₀ S M y ↔ ∃ m : M, x - y = 1 ⊗ₜ[R] m := by
   rw [← sub_eq_zero, ← map_sub]

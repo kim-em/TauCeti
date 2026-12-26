@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DividedPowers.RootString.G2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral structure constants in G₂ straightening
 
-The coefficient-one G₂ rule normalizes the four nonsimple root vectors. To use a specified
-Chevalley basis instead, `dividedPower_mul_dividedPower_of_g2_zsmul` keeps the integer constants
-in the four brackets visible. Its coefficients are products of integer powers, with no
-inversion of a structure constant. In particular it tracks the sign of the highest-root term,
-which comes from the bracket between the middle two root vectors, not just the simple-root
-string.
+The coefficient-one G₂ rule normalizes the four nonsimple root vectors. To use a specified Chevalley
+basis instead,
+{forward (full := TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_zsmul)}`dividedPower_mul_dividedPower_of_g2_zsmul`
+keeps the integer constants in the four brackets visible. Its coefficients are products of integer
+powers, with no inversion of a structure constant. In particular it tracks the sign of the
+highest-root term, which comes from the bracket between the middle two root vectors, not just the
+simple-root string.
 
 The identity is in an associative rational algebra; specialization to other characteristics
 requires an integral form containing the displayed divided powers.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -33,14 +37,14 @@ namespace TauCeti.Associative
 
 variable {A : Type*} [Ring A] [Algebra ℚ A] {x y z w v s : A}
 
-/-- G₂ divided-power straightening with the four integer structure constants retained.
-If the brackets of `(x,y)`, `(x,z)`, `(x,w)`, and `(w,z)` are respectively
-`a • z`, `2 • (b • w)`, `3 • (c • v)`, and `3 • (d • s)`, and if `x` commutes with
-`v` and `y` commutes with `z`, then
-`dividedPower m x * dividedPower n y` expands over `chainG2Index m n`. The coefficient
-of the term with nonsimple-root exponents `(i,j,k,l)` is
-`a^i (a*b)^j (a*b*c)^k (a^2*b*d)^l`.
-The constants may be negative or zero; no independence or nilpotence is required. -/
+/-- G₂ divided-power straightening with the four integer structure constants retained. If the
+brackets of $`(x,y)`, $`(x,z)`, $`(x,w)`, and $`(w,z)` are respectively $`a \cdot z`,
+$`2 \cdot (b \cdot w)`, $`3 \cdot (c \cdot v)`, and $`3 \cdot (d \cdot s)`, and if {lean}`x`
+commutes with {lean}`v` and {lean}`y` commutes with {lean}`z`, then
+{lean}`dividedPower m x * dividedPower n y` expands over {lean}`chainG2Index m n`. The coefficient
+of the term with nonsimple-root exponents $`(i,j,k,l)` is
+$`a^i (a \cdot b)^j (a \cdot b \cdot c)^k (a^2 \cdot b \cdot d)^l`. The constants may be negative or
+zero; no independence or nilpotence is required. -/
 theorem dividedPower_mul_dividedPower_of_g2_zsmul (a b c d : ℤ)
     (hxy : x * y = y * x + a • z) (hxz : x * z = z * x + 2 • (b • w))
     (hxw : x * w = w * x + 3 • (c • v)) (hwz : w * z = z * w + 3 • (d • s))

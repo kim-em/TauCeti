@@ -11,23 +11,27 @@ public import Mathlib.Algebra.Module.FinitePresentation
 import TauCeti.Algebra.Module.LocalizedModule.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness on the pieces of formal glueing
 
-Let `R → S` be flat and induce an isomorphism `R/I → S/IS`, where `I` has a finite
-generating set `G`. A module is finitely generated (respectively finitely presented) if and only
-if its scalar extensions to `S` and to every `R[1/g]`, for `g ∈ G`, have that property.
+Let $`R \to S` be flat and induce an isomorphism $`R/I \to S/IS`, where $`I` has a finite
+generating set $`G`. A module is finitely generated (respectively finitely presented) if and only
+if its scalar extensions to $`S` and to every $`R[1/g]`, for $`g \in G`, have that property.
 No Noetherian hypothesis is needed.
 
-This detects finiteness of a reconstructed module in formal glueing, in particular when passing
-from an algebra over a completion and an algebra on the complementary open set to a finite
-algebra over the original ring. It does not assert the existence of that reconstruction.
-`IsBaseChange.finite_of_formalGlueing` and `IsBaseChange.finitePresentation_of_formalGlueing`
-(together with their `LocalizedModule` variants
-`IsBaseChange.finite_of_formalGlueing_localizedModule` and
-`IsBaseChange.finitePresentation_of_formalGlueing_localizedModule`) package this criterion for
-an abstract base-change map `φ : E →ₗ[R] N` and principal-localization equivalences to `M`.
+This detects finiteness of a reconstructed module in formal glueing, in particular when passing from
+an algebra over a completion and an algebra on the complementary open set to a finite algebra over
+the original ring. It does not assert the existence of that reconstruction.
+{forward}`IsBaseChange.finite_of_formalGlueing` and
+{forward}`IsBaseChange.finitePresentation_of_formalGlueing` (together with their
+{name}`LocalizedModule` variants {forward}`IsBaseChange.finite_of_formalGlueing_localizedModule` and
+{forward}`IsBaseChange.finitePresentation_of_formalGlueing_localizedModule`) package this criterion
+for an abstract base-change map $`\varphi \colon E \to_{R} N`
+(an $`R`-linear map) and principal-localization equivalences to $`M`.
 
 ## References
 
@@ -45,7 +49,7 @@ variable {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R 
   [AddCommGroup M] [Module R M] {G : Finset R}
 
 /-- Finite generation is detected on the formal-glueing pieces. The tensor products with
-`Localization.Away g` are the principal localizations of the module. -/
+{name}`Localization.Away` $`g` are the principal localizations of the module. -/
 theorem finite_iff_baseChange_and_localized
     (hG : Bijective (Ideal.quotientMap ((Ideal.span (G : Set R)).map (algebraMap R S))
       (algebraMap R S) Ideal.le_comap_map)) :
@@ -99,9 +103,9 @@ variable {R S E M N : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Fla
   [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
 
-/-- Any module `E` glued from a finitely generated `S`-module `N` and locally finitely generated
-`R`-module `M` across `G` via `Localization.Away r ⊗[R] _` equivalences is finitely generated over
-`R`. -/
+/-- Any module {lean}`E` glued from a finitely generated {lean}`S`-module {lean}`N` and locally
+finitely generated {lean}`R`-module {lean}`M` across {lean}`G` via $`R[1/r] \otimes_R -`
+equivalences is finitely generated over {lean}`R`. -/
 @[stacks 05EU "finiteness of a glued module"]
 theorem finite_of_formalGlueing
     {φ : E →ₗ[R] N} (hφ : IsBaseChange S φ) (G : Finset R)
@@ -117,9 +121,9 @@ theorem finite_of_formalGlueing
       have := hM r hr
       exact Module.Finite.equiv (e_loc r hr).symm⟩
 
-/-- Any module `E` glued from a finitely presented `S`-module `N` and locally finitely presented
-`R`-module `M` across `G` via `Localization.Away r ⊗[R] _` equivalences is finitely presented over
-`R`. -/
+/-- Any module {lean}`E` glued from a finitely presented {lean}`S`-module {lean}`N` and locally
+finitely presented {lean}`R`-module {lean}`M` across {lean}`G` via $`R[1/r] \otimes_R -`
+equivalences is finitely presented over {lean}`R`. -/
 @[stacks 05EU "finite presentation of a glued module"]
 theorem finitePresentation_of_formalGlueing
     {φ : E →ₗ[R] N} (hφ : IsBaseChange S φ) (G : Finset R)
@@ -135,9 +139,9 @@ theorem finitePresentation_of_formalGlueing
       have := hM r hr
       exact .of_equiv (e_loc r hr).symm⟩
 
-/-- Any module `E` glued from a finitely generated `S`-module `N` and locally finitely generated
-`R`-module `M` across `G` via `LocalizedModule (.powers r) _` equivalences is finitely generated
-over `R`. -/
+/-- Any module {lean}`E` glued from a finitely generated {lean}`S`-module {lean}`N` and locally
+finitely generated {lean}`R`-module {lean}`M` across {lean}`G` via localized-module ($`r`-power
+localization) equivalences is finitely generated over {lean}`R`. -/
 @[stacks 05EU "finiteness of a glued module"]
 theorem finite_of_formalGlueing_localizedModule
     {φ : E →ₗ[R] N} (hφ : IsBaseChange S φ) (G : Finset R)
@@ -154,9 +158,9 @@ theorem finite_of_formalGlueing_localizedModule
       have := hM r hr
       exact Module.Finite.equiv (LocalizedModule.equivTensorProduct (.powers r) M))
 
-/-- Any module `E` glued from a finitely presented `S`-module `N` and locally finitely presented
-`R`-module `M` across `G` via `LocalizedModule (.powers r) _` equivalences is finitely presented
-over `R`. -/
+/-- Any module {lean}`E` glued from a finitely presented {lean}`S`-module {lean}`N` and locally
+finitely presented {lean}`R`-module {lean}`M` across {lean}`G` via localized-module ($`r`-power
+localization) equivalences is finitely presented over {lean}`R`. -/
 @[stacks 05EU "finite presentation of a glued module"]
 theorem finitePresentation_of_formalGlueing_localizedModule
     {φ : E →ₗ[R] N} (hφ : IsBaseChange S φ) (G : Finset R)

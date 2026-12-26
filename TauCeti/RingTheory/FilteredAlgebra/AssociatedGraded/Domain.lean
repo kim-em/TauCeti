@@ -7,36 +7,40 @@ module
 
 public import Mathlib.Algebra.Ring.Basic
 public import TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separated filtrations with a domain as associated graded ring
 
-Let `F` be a decreasing ideal filtration of a ring `A` which is separated, `⋂ₙ Fⁿ = 0`. Every
-nonzero `x ∈ A` then has an exact order (`TauCeti.AlgFiltration.exists_mem_notMem_succ`): there is
-`n` with `x ∈ Fⁿ` and `x ∉ Fⁿ⁺¹`, so that its class in `Fⁿ / Fⁿ⁺¹`, the principal symbol of `x`,
-is nonzero. The product of the principal symbols of `x` and `y` is the class of `x * y` in the
+Let $`F` be a decreasing ideal filtration of a ring $`A` which is separated, $`\bigcap_n F^n = 0`.
+Every nonzero $`x \in A` then has an exact order
+({name}`TauCeti.AlgFiltration.exists_mem_notMem_succ`): there is $`n` with $`x \in F^n` and
+$`x \notin F^{n+1}`, so that its class in $`F^n / F^{n+1}`, the principal symbol of $`x`, is
+nonzero. The product of the principal symbols of $`x` and $`y` is the class of $`x \cdot y` in the
 degree given by the sum of the orders. If the associated graded ring has no zero divisors, this
-class is nonzero, hence so is `x * y`. Thus a separated filtered ring whose associated graded ring
-is a domain is itself a domain; no completeness and no commutativity are needed.
+class is nonzero, hence so is $`x \cdot y`. Thus a separated filtered ring whose associated graded
+ring is a domain is itself a domain; no completeness and no commutativity are needed.
 
-This applies to the Iwasawa algebra of a uniform pro-`p` group and to power series rings, whose
+This applies to the Iwasawa algebra of a uniform pro-$`p` group and to power series rings, whose
 associated graded rings for their natural filtrations are polynomial rings.
 
 ## Main results
 
-* `TauCeti.AlgFiltration.nontrivial_of_nontrivial_associatedGraded`: a ring with a nontrivial
-  associated graded ring is nontrivial.
-* `TauCeti.AlgFiltration.mul_notMem_succ`: when `gr A` has no zero divisors, orders add under
-  multiplication.
-* `TauCeti.AlgFiltration.noZeroDivisors_of_noZeroDivisors_associatedGraded` and
-  `TauCeti.AlgFiltration.isDomain_of_isDomain_associatedGraded`: the domain property descends
-  from the associated graded ring to a separated filtered ring.
+* {forward}`TauCeti.AlgFiltration.nontrivial_of_nontrivial_associatedGraded`: a ring with a
+  nontrivial associated graded ring is nontrivial.
+* {forward}`TauCeti.AlgFiltration.mul_notMem_succ`: when $`\operatorname{gr}(A)` has no zero
+  divisors, orders add under multiplication.
+* {forward}`TauCeti.AlgFiltration.noZeroDivisors_of_noZeroDivisors_associatedGraded` and
+  {forward}`TauCeti.AlgFiltration.isDomain_of_isDomain_associatedGraded`: the domain property
+  descends from the associated graded ring to a separated filtered ring.
 
 ## References
 
-* P. Schneider and J. Teitelbaum, *Algebras of `p`-adic distributions and admissible
+* P. Schneider and J. Teitelbaum, *Algebras of $`p`-adic distributions and admissible
   representations*, Invent. Math. 153 (2003), §1.
-* J.-E. Björk, *Filtered Noetherian rings*, in *Noetherian rings and their applications*, Math.
+* J.-E. Björk, _Filtered Noetherian rings_, in _Noetherian rings and their applications_, Math.
   Surveys Monogr. 24 (1987).
 -/
 
@@ -53,7 +57,7 @@ theorem nontrivial_of_nontrivial_associatedGraded [Nontrivial F.AssociatedGraded
     rw [one_eq_of_gradedZeroMk, h, map_zero, map_zero]⟩⟩
 
 /-- If the associated graded ring has no zero divisors, the product of elements of exact orders
-`r` and `s` has exact order `r + s`. -/
+{lean}`r` and {lean}`s` has exact order $`r + s`. -/
 theorem mul_notMem_succ [NoZeroDivisors F.AssociatedGraded] {x y : A} {r s : ℕ}
     (hx : x ∈ F.ideal r) (hx' : x ∉ F.ideal (r + 1)) (hy : y ∈ F.ideal s)
     (hy' : y ∉ F.ideal (s + 1)) : x * y ∉ F.ideal (r + s + 1) := by

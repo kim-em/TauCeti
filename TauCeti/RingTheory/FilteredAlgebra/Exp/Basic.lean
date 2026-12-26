@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.FilteredAlgebra.Algebra
 public import TauCeti.RingTheory.Nilpotent.Log
 
+set_option doc.verso true
+
 /-!
 # Exponential and logarithm in filtered completions
 
@@ -18,12 +20,16 @@ a completed logarithm on elements congruent to one. These maps are inverse,
 without a norm, an adic presentation, or separatedness of the original algebra.
 They provide the exponential coordinates used for complete pronilpotent groups.
 
-The construction uses Mathlib's `IsNilpotent.exp` and its naturality theorem,
-and Tau Ceti's `IsNilpotent.log`, `map_log`, `log_exp`, and `exp_log`.
+The construction uses Mathlib's {name}`IsNilpotent.exp` and its naturality theorem, and Tau Ceti's
+{name}`IsNilpotent.log`, {name (full := IsNilpotent.map_log)}`map_log`,
+{name (full := IsNilpotent.log_exp)}`log_exp`, and {name (full := IsNilpotent.exp_log)}`exp_log`.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/Exp/Basic.lean` in
+Adapted from [Mei/RingTheory/FilteredAlgebra/Exp/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/RingTheory/FilteredAlgebra/Exp/Basic.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

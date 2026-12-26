@@ -11,38 +11,45 @@ public import TauCeti.RingTheory.Depth.Basic
 import Mathlib.RingTheory.Smooth.Flat
 import TauCeti.RingTheory.Etale.Discriminant
 import TauCeti.RingTheory.NormTrace.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of algebras étale away from the closed point
 
-Let `A` be a Noetherian local domain of depth at least two and `C` a torsion-free `A`-algebra such
-that `A_𝔭 ⊗[A] C` is finite étale over `A_𝔭` for every prime `𝔭` other than the maximal ideal.
-Then `C` is a finite `A`-module. No normality of `A` is needed.
+Let $`A` be a Noetherian local domain of depth at least two and $`C` a torsion-free $`A`-algebra
+such that $`A_{\mathfrak{p}} \otimes_{A} C` is finite étale over $`A_{\mathfrak{p}}` for every prime
+$`\mathfrak{p}` other than the maximal ideal. Then $`C` is a finite $`A`-module. No normality of
+$`A` is needed.
 
-The proof uses the trace form of the generic fibre `L = K ⊗[A] C`, where `K` is the fraction
-field of `A`. This fibre is finite étale over `K`, so its trace form is nondegenerate
-(`TauCeti.Algebra.etale_iff_traceForm_nondegenerate`). Choose a `K`-basis `t₁, …, tₙ` of `L` made
-of elements of `C`. For `c ∈ C`, the trace of `c tᵢ` lies in `A_𝔭` for every prime `𝔭 ≠ 𝔪`,
-because `A_𝔭 ⊗[A] C` is finite free over the local ring `A_𝔭`. As `A` has depth at least two, it
-therefore lies in `A` (`IsLocalRing.mem_range_algebraMap_of_two_le_depth`). So
-`c ↦ (Tr(c tᵢ))ᵢ` embeds `C` into `Aⁿ`, and `C` is finite because `A` is Noetherian.
+The proof uses the trace form of the generic fibre $`L = K \otimes_{A} C`, where $`K` is the
+fraction field of $`A`. This fibre is finite étale over $`K`, so its trace form is nondegenerate
+({name}`TauCeti.Algebra.etale_iff_traceForm_nondegenerate`). Choose a $`K`-basis $`t_1, \ldots, t_n`
+of $`L` made of elements of $`C`. For $`c \in C`, the trace of $`c t_i` lies in $`A_{\mathfrak{p}}`
+for every prime $`\mathfrak{p} \ne \mathfrak{m}`, because $`A_{\mathfrak{p}} \otimes_{A} C` is
+finite free over the local ring $`A_{\mathfrak{p}}`. As $`A` has depth at least two, it therefore
+lies in $`A` ({name}`IsLocalRing.mem_range_algebraMap_of_two_le_depth`). So
+$`c \mapsto (\operatorname{Tr}(c t_i))_i` embeds $`C` into $`A^n`, and $`C` is finite because $`A`
+is Noetherian.
 
-The typical `C` is the ring of sections of a finite étale cover of the punctured spectrum of `A`,
-which is finite étale over `A_𝔭` at every prime `𝔭 ≠ 𝔪` but not a priori finite over `A`.
+The typical $`C` is the ring of sections of a finite étale cover of the punctured spectrum of $`A`,
+which is finite étale over $`A_{\mathfrak{p}}` at every prime $`\mathfrak{p} \ne \mathfrak{m}` but
+not a priori finite over $`A`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.finite_of_finiteEtale_localization`: a torsion-free algebra over a
+* {forward}`TauCeti.IsLocalRing.finite_of_finiteEtale_localization`: a torsion-free algebra over a
   Noetherian local domain of depth at least two that is finite étale after localizing at every
   prime other than the maximal ideal is finite.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Proposition 5.17: the
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Proposition 5.17: the
   trace-form argument bounding an integral closure in a separable extension by a dual basis,
   which this file adapts with depth two in place of integral closedness.
 * [The Stacks Project, Lemma 58.20.3](https://stacks.math.columbia.edu/tag/0BM9), whose proof
-  needs the sections of a finite étale cover of the punctured spectrum to be finite over `A`.
+  needs the sections of a finite étale cover of the punctured spectrum to be finite over $`A`.
 -/
 
 public section
@@ -55,8 +62,9 @@ namespace TauCeti.IsLocalRing
 
 variable {A : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsDomain A]
 
-/-- The trace of `1 ⊗ x` in the generic fibre `K ⊗[A] C` lies in `A`, when `A` has depth at least
-two and `A_𝔭 ⊗[A] C` is finite étale over `A_𝔭` for every prime `𝔭` other than the maximal ideal. -/
+/-- The trace of $`1 \otimes x` in the generic fibre $`K \otimes_{A} C` lies in {lean}`A`, when
+{lean}`A` has depth at least two and $`A_{\mathfrak{p}} \otimes_{A} C` is finite étale over
+$`A_{\mathfrak{p}}` for every prime $`\mathfrak{p}` other than the maximal ideal. -/
 private lemma exists_algebraMap_trace_tmul_eq (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (C : Type*) [CommRing C] [Algebra A C]
     (h : ∀ (p : Ideal A) [p.IsPrime], p ≠ maximalIdeal A →
@@ -77,9 +85,10 @@ private lemma exists_algebraMap_trace_tmul_eq (hdepth : 2 ≤ depth (ModuleCat.o
     IsScalarTower.algebraMap_apply A (Localization.AtPrime p) (FractionRing A), ← map_mul,
     mul_comm, hs]
 
-/-- Let `A` be a Noetherian local domain of depth at least two and `C` a torsion-free `A`-algebra.
-If `A_𝔭 ⊗[A] C` is finite étale over `A_𝔭` for every prime `𝔭` other than the maximal ideal, then
-`C` is a finite `A`-module. -/
+/-- Let {lean}`A` be a Noetherian local domain of depth at least two and {lean}`C` a torsion-free
+{lean}`A`-algebra. If $`A_{\mathfrak{p}} \otimes_{A} C` is finite étale over $`A_{\mathfrak{p}}` for
+every prime $`\mathfrak{p}` other than the maximal ideal, then {lean}`C` is a finite
+{lean}`A`-module. -/
 theorem finite_of_finiteEtale_localization (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (C : Type*) [CommRing C] [Algebra A C] [Module.IsTorsionFree A C]
     (h : ∀ (p : Ideal A) [p.IsPrime], p ≠ maximalIdeal A →

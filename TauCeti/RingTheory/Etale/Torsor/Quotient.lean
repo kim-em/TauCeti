@@ -7,18 +7,20 @@ module
 
 public import TauCeti.RingTheory.Etale.Torsor.Basic
 
+set_option doc.verso true
+
 /-!
 # Fixed subalgebras of finite étale torsors
 
-If `B` is a finite étale `G`-torsor over `A` and `N ≤ G`, then `B` is an `N`-torsor over the
-fixed subalgebra `Bᴺ`. For normal `N`, the quotient group `G ⧸ N` acts on `Bᴺ` and makes it a
-finite étale torsor over `A`. Over a field this gives the normal-subgroup quotient of a Galois
+If $`B` is a finite étale $`G`-torsor over $`A` and $`N \le G`, then $`B` is an $`N`-torsor over the
+fixed subalgebra $`B^N`. For normal $`N`, the quotient group $`G / N` acts on $`B^N` and makes it a
+finite étale torsor over $`A`. Over a field this gives the normal-subgroup quotient of a Galois
 algebra, including disconnected algebras and positive characteristic.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), Theorem 2.3.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), Theorem 2.3.
 -/
 
 public section

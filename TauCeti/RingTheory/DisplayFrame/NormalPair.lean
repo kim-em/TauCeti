@@ -16,80 +16,105 @@ public import TauCeti.LinearAlgebra.Dual.Annihilator
 import TauCeti.LinearAlgebra.Dual.FiniteProjective
 import TauCeti.LinearAlgebra.Projection
 import TauCeti.LinearAlgebra.Submodule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal decompositions and normal pairs
 
-Let `S` be a commutative ring with an ideal `I`; for the ideal of a frame
-(`TauCeti.DisplayFrame`), `I` lies in the Jacobson radical of `S`. A *normal decomposition* of a
-submodule `M₁` of an `S`-module `M` is a pair of complementary submodules `M = L ⊕ T` with
-`M₁ = L ⊕ I T` (`Submodule.NormalDecomposition`). A module `M` with a submodule `M₁` admitting a
-normal decomposition with finite free summands is a *normal pair* (`TauCeti.NormalPair`). Normal
-pairs are the modules underlying windows and displays over a frame: the tilde module and the
-display structure are built on them, with `M₁` in the role of the Hodge filtration. Existence of
-a normal decomposition is a property of `(M, M₁)`, and a chosen decomposition is a coordinate
-witness rather than data: the morphisms of normal pairs are all linear maps carrying `M₁` into
-`M₁'`, and two of them are equal when their linear maps are.
+Let $`S` be a commutative ring with an ideal $`I`; for the ideal of a frame
+({name (scope := "TauCeti.RingTheory.DisplayFrame.Basic")}`TauCeti.DisplayFrame`), $`I` lies in the
+Jacobson radical of $`S`. A _normal decomposition_ of a submodule $`M_1` of an $`S`-module $`M` is a
+pair of complementary submodules $`M = L \oplus T` with $`M_1 = L \oplus I T`
+({forward}`Submodule.NormalDecomposition`). A module $`M` with a submodule $`M_1` admitting a normal
+decomposition with finite free summands is a _normal pair_ ({forward}`TauCeti.NormalPair`). Normal
+pairs are the modules underlying windows and displays over a frame: the tilde module and the display
+structure are built on them, with $`M_1` in the role of the Hodge filtration. Existence of a normal
+decomposition is a property of $`(M, M_1)`, and a chosen decomposition is a coordinate witness
+rather than data: the morphisms of normal pairs are all linear maps carrying $`M_1` into $`M_1'`,
+and two of them are equal when their linear maps are.
 
-Every normal decomposition has `I M ⊆ M₁` and `M₁ = L ⊔ I M`, so `M₁` is the preimage of the image
-of `L` in `M ⧸ I M`. Moreover `M ⧸ M₁` is the base change `(S ⧸ I) ⊗[S] T`, hence, when `T` is
-free, free over `S ⧸ I`, and, when `S ⧸ I` is moreover nontrivial, of the rank of `T`. If `S ⧸ I`
-is nontrivial and the summands are finite free, the ranks of `L` and `T` do not depend on the
-decomposition. Conversely, when `I` lies in the Jacobson radical and `M` is finite free, every
-splitting of `M ⧸ I M` into two free summands lifts to a normal decomposition of the preimage of
-the first summand.
+Every normal decomposition has $`I M \subseteq M_1` and $`M_1 = L \sqcup I M`, so $`M_1` is the
+preimage of the image of {forward (full := Submodule.NormalDecomposition.L)}`L` in $`M / I M`.
+Moreover $`M / M_1` is the base change $`(S / I) \otimes_{S} T`, hence, when
+{forward (full := Submodule.NormalDecomposition.T)}`T` is free, free over $`S / I`, and, when
+$`S / I` is moreover nontrivial, of the rank of
+{forward (full := Submodule.NormalDecomposition.T)}`T`. If $`S / I` is nontrivial and the summands
+are finite free, the ranks of {forward (full := Submodule.NormalDecomposition.L)}`L` and
+{forward (full := Submodule.NormalDecomposition.T)}`T` do not depend on the decomposition.
+Conversely, when $`I` lies in the Jacobson radical and $`M` is finite free, every splitting of
+$`M / I M` into two free summands lifts to a normal decomposition of the preimage of the first
+summand.
 
-With respect to normal decompositions `M = L ⊕ T` and `M' = L' ⊕ T'`, write a linear map
-`f : M → M'` in block form `[[A, B], [C, D]]`, with `C : L → T'` the `T'`-component along `L'` of
-the restriction of `f` to `L`. Then `f` carries `M₁` into `M₁'` exactly when `C` has values in
-`I T'`, that is, when the matrix of `C` in any bases has all its entries in `I`.
+With respect to normal decompositions $`M = L \oplus T` and $`M' = L' \oplus T'`, write a linear map
+$`f : M \to M'` in block form $`[[A, B], [C, D]]`, with $`C : L \to T'` the $`T'`-component along
+$`L'` of the restriction of $`f` to {forward (full := Submodule.NormalDecomposition.L)}`L`. Then
+$`f` carries $`M_1` into $`M_1'` exactly when $`C` has values in $`I T'`, that is, when the matrix
+of $`C` in any bases has all its entries in $`I`.
 
-The *dual filtration* of `M₁` is `M₁^∨ = {φ ∈ M^* | φ M₁ ⊆ I}` (`Submodule.dualFiltration`). For
-`M` finite projective, a normal decomposition `M = L ⊕ T` gives the normal decomposition
-`M^* = L^⊥ ⊕ T^⊥`, `M₁^∨ = L^⊥ ⊕ I T^⊥`, which exchanges the roles of the two summands, and `M₁`
-is recovered as the set of `x` with `φ x ∈ I` for every `φ ∈ M₁^∨`. These are the filtrations of
-dual windows.
+The _dual filtration_ of $`M_1` is $`M_1^\vee = \{\varphi \in M^* \mid \varphi(M_1) \subseteq I\}`
+({forward}`Submodule.dualFiltration`). For $`M` finite projective, a normal decomposition
+$`M = L \oplus T` gives the normal decomposition $`M^* = L^\perp \oplus T^\perp`,
+$`M_1^\vee = L^\perp \oplus I T^\perp`, which exchanges the roles of the two summands, and $`M_1` is
+recovered as the set of $`x` with $`\varphi x \in I` for every $`\varphi \in M_1^\vee`. These are
+the filtrations of dual windows.
 
 ## Main definitions
 
-* `Submodule.NormalDecomposition M₁ I`: normal decompositions `M = L ⊕ T`, `M₁ = L ⊕ I T`.
-* `Submodule.NormalDecomposition.ofIsCompl`: the normal decomposition of `L ⊔ I M` given by a
-  complement `T` of `L`; `Submodule.NormalDecomposition.top` (`M₁ = M`, `T = 0`) and
-  `Submodule.NormalDecomposition.smulTop` (`M₁ = I M`, `L = 0`) are the two extreme cases.
-* `Submodule.NormalDecomposition.quotientEquivBaseChange`: `M ⧸ M₁ ≃ (S ⧸ I) ⊗[S] T` over `S ⧸ I`.
-* `Submodule.dualFiltration`: the dual filtration `M₁^∨ = {φ | φ M₁ ⊆ I}` of `M^*`.
-* `Submodule.NormalDecomposition.dual`: the dual normal decomposition `M^* = L^⊥ ⊕ T^⊥` of `M₁^∨`.
-* `TauCeti.NormalPair I`: the category of normal pairs over `(S, I)` with finite free summands, and
-  linear maps preserving the distinguished submodules.
-* `TauCeti.NormalPair.forget I`: the forgetful functor `(M, M₁) ↦ M` to `S`-modules.
+* {forward}`Submodule.NormalDecomposition` of $`M_1` and $`I`: normal decompositions
+  $`M = L \oplus T`, $`M_1 = L \oplus I T`.
+* {forward}`Submodule.NormalDecomposition.ofIsCompl`: the normal decomposition of $`L \sqcup I M`
+  given by a complement {forward (full := Submodule.NormalDecomposition.T)}`T` of
+  {forward (full := Submodule.NormalDecomposition.L)}`L`;
+  {forward}`Submodule.NormalDecomposition.top` ($`M_1 = M`, $`T = 0`) and
+  {forward}`Submodule.NormalDecomposition.smulTop` ($`M_1 = I M`, $`L = 0`) are the two extreme
+  cases.
+* {forward}`Submodule.NormalDecomposition.quotientEquivBaseChange`:
+  $`M / M_1 \simeq (S / I) \otimes_{S} T` over $`S / I`.
+* {forward}`Submodule.dualFiltration`: the dual filtration
+  $`M_1^\vee = \{\varphi \mid \varphi(M_1) \subseteq I\}` of $`M^*`.
+* {forward}`Submodule.NormalDecomposition.dual`: the dual normal decomposition
+  $`M^* = L^\perp \oplus T^\perp` of $`M_1^\vee`.
+* {forward}`TauCeti.NormalPair` of $`I`: the category of normal pairs over $`(S, I)` with finite
+  free summands, and linear maps preserving the distinguished submodules.
+* {forward}`TauCeti.NormalPair.forget` of $`I`: the forgetful functor
+  $`(M, M_1) \mapsto M` to $`S`-modules.
 
 ## Main results
 
-* `Submodule.NormalDecomposition.smul_top_le`, `Submodule.NormalDecomposition.eq_sup_smul_top`:
-  `I M ⊆ M₁` and `M₁ = L ⊔ I M`.
-* `Submodule.NormalDecomposition.mem_iff`: `x ∈ M₁` exactly when the `T`-component of `x` lies in
-  `I T`; in a basis of `T`, its coordinates then lie in `I`
-  (`Submodule.NormalDecomposition.repr_projectionOnto_T_mem`).
-* `Submodule.NormalDecomposition.sum_repr_L_add_sum_repr_T`: every element is the sum of its
-  coordinates in finite bases of `L` and `T`.
-* `Submodule.NormalDecomposition.linearMap_ext`: a semilinear map out of `M₁` is determined by its
-  values on `L` and on the products `a t` with `a ∈ I` and `t ∈ T`.
-* `Submodule.NormalDecomposition.mem_iff_forall_mem_dualFiltration`: for `M` finite projective,
-  `M₁` is the set of `x` with `φ x ∈ I` for every `φ ∈ M₁^∨`.
-* `Submodule.NormalDecomposition.free_quotient`, `Submodule.NormalDecomposition.finrank_quotient`:
-  for `T` free, `M ⧸ M₁` is free over `S ⧸ I`, and, when `S ⧸ I` is nontrivial, of the rank of `T`.
-* `Submodule.NormalDecomposition.finrank_T_eq`, `Submodule.NormalDecomposition.finrank_L_eq`: for
-  `S ⧸ I` nontrivial and finite free summands, the ranks of the summands do not depend on the
-  normal decomposition.
-* `Submodule.NormalDecomposition.le_comap_iff`,
-  `Submodule.NormalDecomposition.le_comap_iff_toMatrix_mem`: the block criterion for a linear map
-  to preserve the distinguished submodules.
-* `Submodule.exists_normalDecomposition_comap_mkQ`: lifting a free splitting of `M ⧸ I M` to a
-  normal decomposition, for `I` in the Jacobson radical.
+* {forward}`Submodule.NormalDecomposition.smul_top_le`,
+  {forward}`Submodule.NormalDecomposition.eq_sup_smul_top`: $`I M \subseteq M_1` and
+  $`M_1 = L \sqcup I M`.
+* {forward}`Submodule.NormalDecomposition.mem_iff`: $`x \in M_1` exactly when the
+  {forward (full := Submodule.NormalDecomposition.T)}`T`-component of $`x` lies in $`I T`; in a
+  basis of {forward (full := Submodule.NormalDecomposition.T)}`T`, its coordinates then lie in $`I`
+  ({forward}`Submodule.NormalDecomposition.repr_projectionOnto_T_mem`).
+* {forward}`Submodule.NormalDecomposition.sum_repr_L_add_sum_repr_T`: every element is the sum of
+  its coordinates in finite bases of {forward (full := Submodule.NormalDecomposition.L)}`L` and
+  {forward (full := Submodule.NormalDecomposition.T)}`T`.
+* {forward}`Submodule.NormalDecomposition.linearMap_ext`: a semilinear map out of $`M_1` is
+  determined by its values on {forward (full := Submodule.NormalDecomposition.L)}`L` and on the
+  products $`a t` with $`a \in I` and $`t \in T`.
+* {forward}`Submodule.NormalDecomposition.mem_iff_forall_mem_dualFiltration`: for $`M` finite
+  projective, $`M_1` is the set of $`x` with $`\varphi x \in I` for every $`\varphi \in M_1^\vee`.
+* {forward}`Submodule.NormalDecomposition.free_quotient`,
+  {forward}`Submodule.NormalDecomposition.finrank_quotient`: for
+  {forward (full := Submodule.NormalDecomposition.T)}`T` free, $`M / M_1` is free over $`S / I`,
+  and, when $`S / I` is nontrivial, of the rank of
+  {forward (full := Submodule.NormalDecomposition.T)}`T`.
+* {forward}`Submodule.NormalDecomposition.finrank_T_eq`,
+  {forward}`Submodule.NormalDecomposition.finrank_L_eq`: for $`S / I` nontrivial and finite free
+  summands, the ranks of the summands do not depend on the normal decomposition.
+* {forward}`Submodule.NormalDecomposition.le_comap_iff`,
+  {forward}`Submodule.NormalDecomposition.le_comap_iff_toMatrix_mem`: the block criterion for a
+  linear map to preserve the distinguished submodules.
+* {forward}`Submodule.exists_normalDecomposition_comap_mkQ`: lifting a free splitting of $`M / I M`
+  to a normal decomposition, for $`I` in the Jacobson radical.
 
 ## References
 
-* E. Lau, *Relations between Dieudonné displays and crystalline Dieudonné theory*, Algebra Number
+* E. Lau, _Relations between Dieudonné displays and crystalline Dieudonné theory_, Algebra Number
   Theory 8 (2014), §2A, p. 2214.
 * M. Kisin, G. Pappas and R. Zhou, *Integral models of Shimura varieties with parahoric level
   structure, II*, §5.1.2.
@@ -107,11 +132,11 @@ namespace Submodule
 
 variable {S : Type u} [CommRing S] {M : Type v} [AddCommGroup M] [Module S M]
 
-/-- The *dual filtration* of a submodule `M₁` of `M` relative to an ideal `I`: the functionals `φ`
-on `M` with `φ M₁ ⊆ I`. For `I = ⊥` it is the dual annihilator of `M₁`
-(`Submodule.dualFiltration_bot`). When `M₁` has a normal
-decomposition and `M` is finite projective, it has the dual normal decomposition
-(`Submodule.NormalDecomposition.dual`). -/
+/-- The _dual filtration_ of a submodule {lean}`M₁` of {lean}`M` relative to an ideal {lean}`I`: the
+functionals $`\varphi` on {lean}`M` with $`\varphi M_1 \subseteq I`. For $`I = \bot` it is the dual
+annihilator of {lean}`M₁` ({forward}`Submodule.dualFiltration_bot`). When {lean}`M₁` has a normal
+decomposition and {lean}`M` is finite projective, it has the dual normal decomposition
+({forward}`Submodule.NormalDecomposition.dual`). -/
 def dualFiltration (M₁ : Submodule S M) (I : Ideal S) : Submodule S (Dual S M) where
   carrier := {φ | ∀ x ∈ M₁, φ x ∈ I}
   add_mem' hφ hψ x hx := by simpa using I.add_mem (hφ x hx) (hψ x hx)
@@ -129,63 +154,69 @@ theorem dualFiltration_bot (M₁ : Submodule S M) : M₁.dualFiltration ⊥ = M�
   ext φ
   simp [mem_dualAnnihilator]
 
-/-- The scalar multiples `I M^*` of functionals lie in every dual filtration relative to `I`. -/
+/-- The scalar multiples $`I M^*` of functionals lie in every dual filtration relative to {lean}`I`.
+-/
 theorem smul_top_le_dualFiltration (M₁ : Submodule S M) (I : Ideal S) :
     I • (⊤ : Submodule S (Dual S M)) ≤ M₁.dualFiltration I :=
   smul_le.2 fun a ha φ _ x _ ↦ by simpa using I.mul_mem_right (φ x) ha
 
-/-- The dual filtration of a submodule contained in `I M` is all of `M^*`, since every functional
-sends `I M` into `I`. For instance the dual filtration of `I ⊆ S` relative to `I` is all of `S^*`,
-since a functional `φ` on `S` sends `a ∈ I` to `a φ 1 ∈ I`. -/
+/-- The dual filtration of a submodule contained in $`I M` is all of $`M^*`, since every functional
+sends $`I M` into {lean}`I`. For instance the dual filtration of $`I \subseteq S` relative to
+{lean}`I` is all of $`S^*`, since a functional $`\varphi` on {lean}`S` sends $`a \in I` to
+$`a \varphi 1 \in I`. -/
 @[simp]
 theorem dualFiltration_eq_top {M₁ : Submodule S M} {I : Ideal S} (h : M₁ ≤ I • ⊤) :
     M₁.dualFiltration I = ⊤ :=
   eq_top_iff.2 fun φ _ x hx ↦ by
     simpa using smul_top_le_comap_smul_top I φ (h hx)
 
-/-- A *normal decomposition* of a submodule `M₁` of `M` relative to an ideal `I`. -/
+/-- A _normal decomposition_ of a submodule {lean}`M₁` of {lean}`M` relative to an ideal {lean}`I`.
+-/
 @[ext]
 structure NormalDecomposition (M₁ : Submodule S M) (I : Ideal S) where
-  /-- The summand `L`, contained in `M₁`. -/
+  /-- The summand {forward (full := Submodule.NormalDecomposition.L)}`L`, contained in {lean}`M₁`.
+-/
   L : Submodule S M
-  /-- The summand `T`, with `M₁ ∩ T = I T`. -/
+  /-- The summand {forward (full := Submodule.NormalDecomposition.T)}`T`, with $`M_1 \cap T = I T`.
+-/
   T : Submodule S M
-  /-- `M = L ⊕ T`. -/
+  /-- $`M = L \oplus T`. -/
   isCompl : IsCompl L T
-  /-- `M₁ = L ⊕ I T`. -/
+  /-- $`M_1 = L \oplus I T`. -/
   eq_sup : M₁ = L ⊔ I • T
 
 namespace NormalDecomposition
 
 variable {M₁ : Submodule S M} {I : Ideal S} (D : M₁.NormalDecomposition I)
 
-/-- The summand `L` lies in `M₁`. -/
+/-- The summand {name}`L` lies in {lean}`M₁`. -/
 theorem L_le : D.L ≤ M₁ := le_sup_left.trans D.eq_sup.ge
 
-/-- The submodule `I T` lies in `M₁`. -/
+/-- The submodule $`I T` lies in {lean}`M₁`. -/
 theorem smul_T_le : I • D.T ≤ M₁ := le_sup_right.trans D.eq_sup.ge
 
-/-- The submodule `I M` lies in `M₁`. -/
+/-- The submodule $`I M` lies in {lean}`M₁`. -/
 theorem smul_top_le (D : M₁.NormalDecomposition I) : I • (⊤ : Submodule S M) ≤ M₁ := by
   rw [← D.isCompl.sup_eq_top, smul_sup]
   exact sup_le (smul_le_right.trans D.L_le) D.smul_T_le
 
-/-- `M₁ = L ⊔ I M`. -/
+/-- $`M_1 = L \sqcup I M`. -/
 theorem eq_sup_smul_top : M₁ = D.L ⊔ I • ⊤ :=
   le_antisymm (D.eq_sup.le.trans (sup_le_sup_left (smul_mono_right _ le_top) _))
     (sup_le D.L_le D.smul_top_le)
 
-/-- `M₁ ∩ T = I T`. -/
+/-- $`M_1 \cap T = I T`. -/
 theorem inf_T_eq : M₁ ⊓ D.T = I • D.T := by
   refine (congrArg (· ⊓ D.T) D.eq_sup).trans ?_
   rw [sup_comm, sup_inf_assoc_of_le _ smul_le_right, D.isCompl.inf_eq_bot, sup_bot_eq]
 
-/-- `M₁` is the preimage in `M` of the image of `L` in `M ⧸ I M`. -/
+/-- {lean}`M₁` is the preimage in {lean}`M` of the image of {name}`L` in $`M / I M`. -/
 theorem eq_comap_map_mkQ :
     M₁ = (D.L.map (I • (⊤ : Submodule S M)).mkQ).comap (I • (⊤ : Submodule S M)).mkQ := by
   rw [comap_map_mkQ, sup_comm, ← D.eq_sup_smul_top]
 
-/-- An element lies in `M₁` exactly when its `T`-component along `L` lies in `I T`. -/
+/-- An element lies in {lean}`M₁` exactly when its {name}`T`-component along {name}`L` lies in
+$`I T`. -/
 theorem mem_iff {x : M} : x ∈ M₁ ↔ D.T.projection D.L D.isCompl.symm x ∈ I • D.T := by
   constructor
   · intro hx
@@ -198,8 +229,8 @@ theorem mem_iff {x : M} : x ∈ M₁ ↔ D.T.projection D.L D.isCompl.symm x ∈
     rw [← projection_add_projection_eq_self D.isCompl.symm x]
     exact add_mem (D.smul_T_le hx) (D.L_le (projection_apply_mem _ _))
 
-/-- The normal decomposition of `L ⊔ I M` given by a complement `T` of `L`: the preimage in `M`
-of the image of `L` in `M ⧸ I M` is `L ⊕ I T`. -/
+/-- The normal decomposition of $`L \sqcup I M` given by a complement {name}`T` of {name}`L`: the
+preimage in {lean}`M` of the image of {name}`L` in $`M / I M` is $`L \oplus I T`. -/
 def ofIsCompl {L T : Submodule S M} (h : IsCompl L T) (hM₁ : M₁ = L ⊔ I • ⊤) :
     M₁.NormalDecomposition I where
   L := L
@@ -221,7 +252,7 @@ theorem ofIsCompl_T {L T : Submodule S M} (h : IsCompl L T) (hM₁ : M₁ = L �
     (ofIsCompl h hM₁).T = T :=
   (rfl)
 
-/-- The normal decomposition `M = M ⊕ 0` of `M₁ = M`. -/
+/-- The normal decomposition $`M = M \oplus 0` of $`M_1 = M`. -/
 def top : (⊤ : Submodule S M).NormalDecomposition I where
   L := ⊤
   T := ⊥
@@ -236,7 +267,7 @@ theorem top_L : (top : (⊤ : Submodule S M).NormalDecomposition I).L = ⊤ :=
 theorem top_T : (top : (⊤ : Submodule S M).NormalDecomposition I).T = ⊥ :=
   (rfl)
 
-/-- The normal decomposition `M = 0 ⊕ M` of `M₁ = I M`. -/
+/-- The normal decomposition $`M = 0 \oplus M` of $`M_1 = I M`. -/
 def smulTop : (I • ⊤ : Submodule S M).NormalDecomposition I where
   L := ⊥
   T := ⊤
@@ -251,27 +282,27 @@ theorem smulTop_L : (smulTop : (I • ⊤ : Submodule S M).NormalDecomposition I
 theorem smulTop_T : (smulTop : (I • ⊤ : Submodule S M).NormalDecomposition I).T = ⊤ :=
   (rfl)
 
-/-! ### The quotient `M ⧸ M₁` -/
+/-! ### The quotient $`M / M_1` -/
 
-/-- `M₁ ∩ T = I T`, as a submodule of `T`. -/
+/-- $`M_1 \cap T = I T`, as a submodule of {name}`T`. -/
 theorem comap_subtype_T_eq : M₁.comap D.T.subtype = I • ⊤ := by
   ext x
   rw [mem_comap, subtype_apply, mem_smul_top_iff, ← D.inf_T_eq, mem_inf]
   exact (and_iff_left x.property).symm
 
-/-- In `M ⧸ M₁`, an element has the same class as its `T`-component along `L`. -/
+/-- In $`M / M_1`, an element has the same class as its {name}`T`-component along {name}`L`. -/
 theorem mk_projection_T (x : M) :
     (Quotient.mk (D.T.projection D.L D.isCompl.symm x) : M ⧸ M₁) = Quotient.mk x := by
   conv_rhs => rw [← projection_add_projection_eq_self D.isCompl.symm x]
   simp [(Quotient.mk_eq_zero M₁).2 (D.L_le (projection_apply_mem _ _))]
 
-/-- Every class in `M ⧸ M₁` is represented by an element of `T`. -/
+/-- Every class in $`M / M_1` is represented by an element of {name}`T`. -/
 theorem mkQ_comp_subtype_T_surjective : Function.Surjective (M₁.mkQ ∘ₗ D.T.subtype) := by
   intro y
   obtain ⟨x, rfl⟩ := M₁.mkQ_surjective y
   exact ⟨D.T.projectionOnto D.L D.isCompl.symm x, by simp [D.mk_projection_T]⟩
 
-/-- The quotient `M ⧸ M₁` is identified with `T ⧸ I T`. -/
+/-- The quotient $`M / M_1` is identified with $`T / I T`. -/
 noncomputable def quotientEquiv : (M ⧸ M₁) ≃ₗ[S] D.T ⧸ (I • ⊤ : Submodule S D.T) :=
   ((M₁.mkQ ∘ₗ D.T.subtype).quotKerEquivOfSurjective D.mkQ_comp_subtype_T_surjective).symm.trans
     (quotEquivOfEq _ _ (by rw [LinearMap.ker_comp, ker_mkQ, D.comap_subtype_T_eq]))
@@ -289,7 +320,7 @@ theorem quotientEquiv_symm_mk (x : D.T) :
     D.quotientEquiv.symm (Quotient.mk x) = Quotient.mk (x : M) := by
   simp [LinearEquiv.symm_apply_eq]
 
-/-- The quotient `M ⧸ M₁` is killed by `I`. -/
+/-- The quotient $`M / M_1` is killed by {lean}`I`. -/
 theorem isTorsionBySet_quotient (D : M₁.NormalDecomposition I) :
     Module.IsTorsionBySet S (M ⧸ M₁) I :=
   (isTorsionBySet_quotient_iff _ _).mpr fun _ _ hr ↦ D.smul_top_le (smul_mem_smul hr mem_top)
@@ -298,7 +329,7 @@ section QuotientModule
 
 variable [Module (S ⧸ I) (M ⧸ M₁)] [IsScalarTower S (S ⧸ I) (M ⧸ M₁)]
 
-/-- The quotient `M ⧸ M₁` is the base change `(S ⧸ I) ⊗[S] T`, as an `S ⧸ I`-module. -/
+/-- The quotient $`M / M_1` is the base change $`(S / I) \otimes_{S} T`, as an $`S / I`-module. -/
 noncomputable def quotientEquivBaseChange : (M ⧸ M₁) ≃ₗ[S ⧸ I] (S ⧸ I) ⊗[S] D.T :=
   (D.quotientEquiv.trans
     (TensorProduct.quotTensorEquivQuotSMul D.T I).symm).extendScalarsOfSurjective
@@ -314,16 +345,16 @@ theorem quotientEquivBaseChange_mk (x : D.T) :
     D.quotientEquivBaseChange (Quotient.mk (x : M)) = 1 ⊗ₜ x := by
   rw [← quotientEquivBaseChange_symm_tmul, LinearEquiv.apply_symm_apply]
 
-/-- If `T` is free, then `M ⧸ M₁` is a free `S ⧸ I`-module. -/
+/-- If {name}`T` is free, then $`M / M_1` is a free $`S / I`-module. -/
 theorem free_quotient [Module.Free S D.T] : Module.Free (S ⧸ I) (M ⧸ M₁) :=
   .of_equiv D.quotientEquivBaseChange.symm
 
-/-- If `T` is finite, then `M ⧸ M₁` is a finite `S ⧸ I`-module. -/
+/-- If {name}`T` is finite, then $`M / M_1` is a finite $`S / I`-module. -/
 theorem finite_quotient [Module.Finite S D.T] : Module.Finite (S ⧸ I) (M ⧸ M₁) :=
   .equiv D.quotientEquivBaseChange.symm
 
-/-- If `S ⧸ I` is nontrivial and `T` is free, the rank of `M ⧸ M₁` over `S ⧸ I` is the rank of
-`T` over `S`. -/
+/-- If $`S / I` is nontrivial and {name}`T` is free, the rank of $`M / M_1` over $`S / I` is the
+rank of {name}`T` over {lean}`S`. -/
 theorem finrank_quotient [Nontrivial (S ⧸ I)] [Module.Free S D.T] :
     finrank (S ⧸ I) (M ⧸ M₁) = finrank S D.T := by
   have : Nontrivial S := (Ideal.Quotient.mk I).domain_nontrivial
@@ -333,7 +364,7 @@ end QuotientModule
 
 /-! ### Invariance of the ranks -/
 
-/-- If `S ⧸ I` is nontrivial, the rank of a free summand `T` does not depend on the normal
+/-- If $`S / I` is nontrivial, the rank of a free summand {name}`T` does not depend on the normal
 decomposition. -/
 theorem finrank_T_eq [Nontrivial (S ⧸ I)] (D D' : M₁.NormalDecomposition I)
     [Module.Free S D.T] [Module.Free S D'.T] :
@@ -341,14 +372,14 @@ theorem finrank_T_eq [Nontrivial (S ⧸ I)] (D D' : M₁.NormalDecomposition I)
   let := D.isTorsionBySet_quotient.module
   rw [← D.finrank_quotient, D'.finrank_quotient]
 
-/-- The ranks of `L` and `T` add up to the rank of `M`. -/
+/-- The ranks of {name}`L` and {name}`T` add up to the rank of {lean}`M`. -/
 theorem finrank_L_add_finrank_T [StrongRankCondition S] [Module.Free S D.L] [Module.Finite S D.L]
     [Module.Free S D.T] [Module.Finite S D.T] :
     finrank S D.L + finrank S D.T = finrank S M := by
   rw [← (prodEquivOfIsCompl _ _ D.isCompl).finrank_eq, Module.finrank_prod]
 
-/-- If `S ⧸ I` is nontrivial and the summands are finite free, the rank of the summand `L` does
-not depend on the normal decomposition. -/
+/-- If $`S / I` is nontrivial and the summands are finite free, the rank of the summand {name}`L`
+does not depend on the normal decomposition. -/
 theorem finrank_L_eq [Nontrivial (S ⧸ I)] (D D' : M₁.NormalDecomposition I)
     [Module.Free S D.L] [Module.Finite S D.L] [Module.Free S D.T] [Module.Finite S D.T]
     [Module.Free S D'.L] [Module.Finite S D'.L] [Module.Free S D'.T] [Module.Finite S D'.T] :
@@ -359,15 +390,15 @@ theorem finrank_L_eq [Nontrivial (S ⧸ I)] (D D' : M₁.NormalDecomposition I)
   have hT := finrank_T_eq D D'
   omega
 
-/-- For `x ∈ M₁` and a basis of `T`, the coordinates of the `T`-component of `x` along `L` lie
-in `I`. -/
+/-- For $`x \in M_1` and a basis of {name}`T`, the coordinates of the {name}`T`-component of
+{lean}`x` along {name}`L` lie in {lean}`I`. -/
 theorem repr_projectionOnto_T_mem {κ : Type*} (bT : Basis κ S D.T) {x : M} (hx : x ∈ M₁)
     (k : κ) : bT.repr (D.T.projectionOnto D.L D.isCompl.symm x) k ∈ I := by
   refine bT.mem_smul_top_iff.mp ?_ k
   rw [← D.comap_subtype_T_eq, mem_comap, subtype_apply, coe_projectionOnto_apply]
   exact D.smul_T_le (D.mem_iff.mp hx)
 
-/-- Every `y ∈ M` is the sum of its coordinates in finite bases of `L` and `T`. -/
+/-- Every $`y \in M` is the sum of its coordinates in finite bases of {name}`L` and {name}`T`. -/
 theorem sum_repr_L_add_sum_repr_T {ι κ : Type*} [Fintype ι] [Fintype κ] (bL : Basis ι S D.L)
     (bT : Basis κ S D.T) (y : M) :
     ∑ i, bL.repr (D.L.projectionOnto D.T D.isCompl y) i • (bL i : M) +
@@ -378,8 +409,8 @@ theorem sum_repr_L_add_sum_repr_T {ι κ : Type*} [Fintype ι] [Fintype κ] (bL 
   rw [hL, hT, coe_projectionOnto_apply, coe_projectionOnto_apply,
     projection_add_projection_eq_self]
 
-/-- Two semilinear maps out of `M₁` are equal as soon as they agree on `L` and on the products
-`a t` with `a ∈ I` and `t ∈ T`, which generate `M₁ = L ⊕ I T`. -/
+/-- Two semilinear maps out of {lean}`M₁` are equal as soon as they agree on {name}`L` and on the
+products $`a t` with $`a \in I` and $`t \in T`, which generate $`M_1 = L \oplus I T`. -/
 theorem linearMap_ext {R N : Type*} [Semiring R] {τ : S →+* R} [AddCommMonoid N] [Module R N]
     {f g : M₁ →ₛₗ[τ] N} (hL : ∀ x (hx : x ∈ D.L), f ⟨x, D.L_le hx⟩ = g ⟨x, D.L_le hx⟩)
     (hT : ∀ a ∈ I, ∀ t ∈ D.T, ∀ h : a • t ∈ M₁, f ⟨a • t, h⟩ = g ⟨a • t, h⟩) : f = g := by
@@ -394,8 +425,9 @@ theorem linearMap_ext {R N : Type*} [Semiring R] {τ : S →+* R} [AddCommMonoid
 
 /-! ### The dual normal decomposition -/
 
-/-- A functional vanishing on `T` with values in `I` lies in `I T^⊥`, for `M` finite projective:
-with a dual basis `x = ∑ⱼ φⱼ(x) bⱼ`, it is `∑ⱼ χ(bⱼ) (φⱼ ∘ π_L)`. -/
+/-- A functional vanishing on {name}`T` with values in {lean}`I` lies in $`I T^\perp`, for {lean}`M`
+finite projective: with a dual basis $`x = \sum_j \varphi_j(x) b_j`, it is
+$`\sum_j \chi(b_j) (\varphi_j \circ \pi_L)`. -/
 private theorem mem_smul_dualAnnihilator_T [Module.Finite S M] [Module.Projective S M]
     {χ : Dual S M} (hχ : χ ∈ D.T.dualAnnihilator) (hI : ∀ x, χ x ∈ I) :
     χ ∈ I • D.T.dualAnnihilator := by
@@ -411,11 +443,12 @@ private theorem mem_smul_dualAnnihilator_T [Module.Finite S M] [Module.Projectiv
   exact sum_mem fun j _ ↦
     smul_mem_smul (hI _) (comp_projection_mem_dualAnnihilator _ _ D.isCompl _)
 
-/-- **The dual normal decomposition.** For `M` finite projective, a normal decomposition
-`M = L ⊕ T`, `M₁ = L ⊕ I T` gives the normal decomposition `M^* = L^⊥ ⊕ T^⊥`,
-`M₁^∨ = L^⊥ ⊕ I T^⊥` of the dual filtration `M₁^∨ = {φ | φ M₁ ⊆ I}`. The roles of the summands
-are exchanged: `L^⊥` is the dual of `T` and `T^⊥` the dual of `L`
-(`Submodule.dualAnnihilatorEquivOfIsCompl`). -/
+/-- *The dual normal decomposition.* For {lean}`M` finite projective, a normal decomposition
+$`M = L \oplus T`, $`M_1 = L \oplus I T` gives the normal decomposition
+$`M^* = L^\perp \oplus T^\perp`, $`M_1^\vee = L^\perp \oplus I T^\perp` of the dual filtration
+$`M_1^\vee = \{\varphi \mid \varphi(M_1) \subseteq I\}`. The roles of the summands are exchanged:
+$`L^\perp` is the dual of {name}`T` and $`T^\perp` the dual of {name}`L`
+({name}`Submodule.dualAnnihilatorEquivOfIsCompl`). -/
 def dual [Module.Finite S M] [Module.Projective S M] :
     (M₁.dualFiltration I).NormalDecomposition I where
   L := D.L.dualAnnihilator
@@ -442,8 +475,9 @@ theorem dual_T [Module.Finite S M] [Module.Projective S M] : D.dual.T = D.T.dual
   (rfl)
 
 include D in
-/-- **Biduality of the dual filtration.** For `M` finite projective, an element `x` lies in `M₁`
-exactly when `φ x ∈ I` for every `φ` in the dual filtration `M₁^∨`. -/
+/-- *Biduality of the dual filtration.* For {lean}`M` finite projective, an element {lean}`x` lies
+in {lean}`M₁` exactly when $`\varphi x \in I` for every $`\varphi` in the dual filtration
+$`M_1^\vee`. -/
 theorem mem_iff_forall_mem_dualFiltration [Module.Finite S M] [Module.Projective S M] {x : M} :
     x ∈ M₁ ↔ ∀ φ ∈ M₁.dualFiltration I, φ x ∈ I := by
   refine ⟨fun hx φ hφ ↦ hφ x hx, fun h ↦ D.mem_iff.2 ?_⟩
@@ -461,7 +495,8 @@ theorem mem_iff_forall_mem_dualFiltration [Module.Finite S M] [Module.Projective
 
 variable {M' : Type w} [AddCommGroup M'] [Module S M'] {M₁' : Submodule S M'}
 
-/-- A linear map carries `M₁` into a submodule `N ⊇ I M'` exactly when it carries `L` into `N`. -/
+/-- A linear map carries {lean}`M₁` into a submodule $`N \supseteq I M'` exactly when it carries
+{name}`L` into {lean}`N`. -/
 theorem le_comap_iff_L_le {N : Submodule S M'} (hN : I • ⊤ ≤ N) (f : M →ₗ[S] M') :
     M₁ ≤ N.comap f ↔ D.L ≤ N.comap f := by
   refine ⟨D.L_le.trans, fun h ↦ ?_⟩
@@ -470,17 +505,17 @@ theorem le_comap_iff_L_le {N : Submodule S M'} (hN : I • ⊤ ≤ N) (f : M →
   rw [mem_comap, map_smul]
   exact hN (smul_mem_smul hr mem_top)
 
-/-- **Block criterion.** For normal decompositions `M = L ⊕ T` and `M' = L' ⊕ T'`, a linear map
-`f : M → M'` carries `M₁` into `M₁'` exactly when its block `L → T'` (the `T'`-component along
-`L'` of `f` restricted to `L`) takes values in `I T'`. -/
+/-- *Block criterion.* For normal decompositions $`M = L \oplus T` and $`M' = L' \oplus T'`, a
+linear map $`f : M \to M'` carries {lean}`M₁` into {lean}`M₁'` exactly when its block $`L \to T'`
+(the $`T'`-component along $`L'` of {lean}`f` restricted to {name}`L`) takes values in $`I T'`. -/
 theorem le_comap_iff (D' : M₁'.NormalDecomposition I) (f : M →ₗ[S] M') :
     M₁ ≤ M₁'.comap f ↔ ∀ x ∈ D.L, D'.T.projection D'.L D'.isCompl.symm (f x) ∈ I • D'.T := by
   rw [D.le_comap_iff_L_le D'.smul_top_le]
   exact forall₂_congr fun _ _ ↦ D'.mem_iff
 
-/-- **Block criterion in coordinates.** For bases of `L` and of `T'`, a linear map `f : M → M'`
-carries `M₁` into `M₁'` exactly when every entry of the matrix of its block `L → T'` lies in
-`I`. -/
+/-- *Block criterion in coordinates.* For bases of {name}`L` and of $`T'`, a linear map
+$`f : M \to M'` carries {lean}`M₁` into {lean}`M₁'` exactly when every entry of the matrix of its
+block $`L \to T'` lies in {lean}`I`. -/
 theorem le_comap_iff_toMatrix_mem (D' : M₁'.NormalDecomposition I) {ι κ : Type*} [Fintype ι]
     [Finite κ] [DecidableEq ι] (bL : Basis ι S D.L) (bT' : Basis κ S D'.T) (f : M →ₗ[S] M') :
     M₁ ≤ M₁'.comap f ↔ ∀ k i, LinearMap.toMatrix bL bT'
@@ -504,10 +539,13 @@ end NormalDecomposition
 
 /-! ### Existence of normal decompositions -/
 
-/-- **Existence of normal decompositions.** Let `I` lie in the Jacobson radical of `S` (as for the
-ideal of a frame) and let `M` be finite free. If `M ⧸ I M = N ⊕ Q` with `N` and `Q` free over
-`S ⧸ I` on bases indexed by `ι` and `κ`, then the preimage of `N` in `M` has a normal decomposition
-`M = L ⊕ T` with `L` and `T` free over `S` on bases indexed by `ι` and `κ`. -/
+/-- *Existence of normal decompositions.* Let {lean}`I` lie in the Jacobson radical of {lean}`S` (as
+for the ideal of a frame) and let {lean}`M` be finite free. If $`M / I M = N \oplus Q` with
+{lean}`N` and {lean}`Q` free over $`S / I` on bases indexed by {lean}`ι` and {lean}`κ`, then the
+preimage of {lean}`N` in {lean}`M` has a normal decomposition $`M = L \oplus T` with
+{name (full := Submodule.NormalDecomposition.L)}`L` and
+{name (full := Submodule.NormalDecomposition.T)}`T` free over {lean}`S` on bases indexed by
+{lean}`ι` and {lean}`κ`. -/
 theorem exists_normalDecomposition_comap_mkQ [Module.Free S M] [Module.Finite S M] {I : Ideal S}
     (hI : I ≤ Ring.jacobson S) {N Q : Submodule (S ⧸ I) (M ⧸ I • (⊤ : Submodule S M))}
     (hNQ : IsCompl N Q) {ι κ : Type*} (bN : Basis ι (S ⧸ I) N)
@@ -544,17 +582,19 @@ open CategoryTheory Submodule
 
 variable {S : Type u} [CommRing S]
 
-/-- A *normal pair* over `(S, I)`: a module `M` with a submodule `M₁` that has a normal
-decomposition `M = L ⊕ T`, `M₁ = L ⊕ I T`, whose summands `L` and `T` are finite free. The
-decomposition is not part of the data. -/
+/-- A _normal pair_ over $`(S, I)`: a module $`M` with a submodule $`M_1` that has a normal
+decomposition $`M = L \oplus T`, $`M_1 = L \oplus I T`, whose summands
+{name (full := Submodule.NormalDecomposition.L)}`L` and
+{name (full := Submodule.NormalDecomposition.T)}`T` are finite free. The decomposition is not part
+of the data. -/
 structure NormalPair (I : Ideal S) where
-  /-- The underlying module `M`. -/
+  /-- The underlying module $`M`. -/
   carrier : Type v
   [addCommGroup : AddCommGroup carrier]
   [module : Module S carrier]
-  /-- The distinguished submodule `M₁`. -/
+  /-- The distinguished submodule $`M_1`. -/
   submodule : Submodule S carrier
-  /-- `M₁` has a normal decomposition with finite free summands. -/
+  /-- $`M_1` has a normal decomposition with finite free summands. -/
   exists_normalDecomposition : ∃ D : submodule.NormalDecomposition I,
     Module.Free S D.L ∧ Module.Finite S D.L ∧ Module.Free S D.T ∧ Module.Finite S D.T
 
@@ -575,16 +615,16 @@ instance (X : NormalPair.{u, v} I) : Module.Finite S X := by
   obtain ⟨D, _, _, _, _⟩ := X.exists_normalDecomposition
   exact .equiv (prodEquivOfIsCompl _ _ D.isCompl)
 
-/-- The distinguished submodule of a normal pair contains `I M`. -/
+/-- The distinguished submodule of a normal pair contains $`I M`. -/
 theorem smul_top_le (X : NormalPair.{u, v} I) : I • (⊤ : Submodule S X) ≤ X.submodule :=
   X.exists_normalDecomposition.choose.smul_top_le
 
-/-- A morphism of normal pairs: a linear map carrying `M₁` into `M₁'`. -/
+/-- A morphism of normal pairs: a linear map carrying $`M_1` into $`M_1'`. -/
 @[ext]
 structure Hom (X Y : NormalPair.{u, v} I) where
-  /-- The underlying linear map `M → M'`. -/
+  /-- The underlying linear map $`M \to M'`. -/
   toLinearMap : X →ₗ[S] Y
-  /-- The linear map carries `M₁` into `M₁'`. -/
+  /-- The linear map carries $`M_1` into $`M_1'`. -/
   le_comap : X.submodule ≤ Y.submodule.comap toLinearMap
 
 instance : Category (NormalPair.{u, v} I) where
@@ -608,7 +648,7 @@ theorem comp_toLinearMap {X Y Z : NormalPair.{u, v} I} (f : X ⟶ Y) (g : Y ⟶ 
   (rfl)
 
 variable (I) in
-/-- The forgetful functor `(M, M₁) ↦ M` from normal pairs to modules. -/
+/-- The forgetful functor $`(M, M_1) \mapsto M` from normal pairs to modules. -/
 @[expose, simps]
 def forget : NormalPair.{u, v} I ⥤ ModuleCat.{v} S where
   obj X := ModuleCat.of S X

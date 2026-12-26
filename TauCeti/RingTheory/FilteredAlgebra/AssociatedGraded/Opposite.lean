@@ -9,31 +9,35 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.RingTheory.Noetherian.Basic
 public import TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Noetherian
 public import TauCeti.RingTheory.FilteredAlgebra.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The associated graded ring of the opposite filtration
 
-A decreasing filtration `F` of a ring `A` by two-sided ideals is also a filtration of the
-opposite ring `Aᵐᵒᵖ`, the opposite filtration `TauCeti.AlgFiltration.op F` of
-`TauCeti.RingTheory.FilteredAlgebra.Opposite`. Its graded pieces are those of `F`, and reversing
-the order of multiplication identifies its associated graded ring with the opposite of the
-associated graded ring of `F`.
+A decreasing filtration $`F` of a ring $`A` by two-sided ideals is also a filtration of the opposite
+ring $`A^{mop}`, the opposite filtration $`\operatorname{op}(F)` of
+{module}`TauCeti.RingTheory.FilteredAlgebra.Opposite`. Its graded pieces are those of $`F`, and
+reversing the order of multiplication identifies its associated graded ring with the opposite of the
+associated graded ring of $`F`.
 
-Right ideals of `A` are left ideals of `Aᵐᵒᵖ`, so right-sided statements about associated graded
-rings follow from left-sided ones through this file. In particular, a complete separated filtered
-ring whose associated graded ring is right noetherian is right noetherian.
+Right ideals of $`A` are left ideals of $`A^{mop}`, so right-sided statements about associated
+graded rings follow from left-sided ones through this file. In particular, a complete separated
+filtered ring whose associated graded ring is right noetherian is right noetherian.
 
 ## Main definitions
 
-* `TauCeti.AlgFiltration.gradedPieceOpEquiv F n`: the identification of the graded pieces.
-* `TauCeti.AlgFiltration.associatedGradedOpEquiv F`: the ring isomorphism
-  `gr (Aᵐᵒᵖ) ≃+* (gr A)ᵐᵒᵖ`.
+* {forward}`TauCeti.AlgFiltration.gradedPieceOpEquiv` of $`F` and $`n`: the identification of the
+  graded pieces.
+* {forward}`TauCeti.AlgFiltration.associatedGradedOpEquiv` of $`F`: the ring isomorphism
+  $`\operatorname{gr}(A^{mop}) \simeq_{+*} (\operatorname{gr} A)^{mop}`.
 
 ## Main results
 
-* `isNoetherianRing_mulOpposite_of_isNoetherianRing_mulOpposite_associatedGraded`, in the
-  namespace `TauCeti.AlgFiltration`: a complete separated filtered ring with right noetherian
-  associated graded ring is right noetherian.
+* {forward (full := TauCeti.AlgFiltration.isNoetherianRing_mulOpposite_of_isNoetherianRing_mulOpposite_associatedGraded)}`isNoetherianRing_mulOpposite_of_isNoetherianRing_mulOpposite_associatedGraded`,
+  in the namespace {name}`TauCeti.AlgFiltration`: a complete separated filtered ring with right
+  noetherian associated graded ring is right noetherian.
 -/
 
 public section
@@ -45,7 +49,7 @@ namespace TauCeti.AlgFiltration
 variable {A : Type*} [Ring A] {F : AlgFiltration A}
 
 variable (F) in
-/-- The `n`-th term of the opposite filtration is additively the `n`-th term of the
+/-- The {lean}`n`-th term of the opposite filtration is additively the {lean}`n`-th term of the
 filtration. -/
 private def opIdealEquiv (n : ℕ) : F.op.ideal n ≃+ F.ideal n where
   toFun x := ⟨x.val.unop, mem_op_ideal.1 x.property⟩
@@ -71,8 +75,8 @@ theorem gradedPieceOpEquiv_mk {n : ℕ} (x : F.op.ideal n) :
       ((⟨x.val.unop, mem_op_ideal.1 x.property⟩ : F.ideal n) : F.GradedPiece n) :=
   (rfl)
 
-/-- The ring homomorphism `gr (Aᵐᵒᵖ) → (gr A)ᵐᵒᵖ` sending the class of `x` to the class of
-`x.unop`. -/
+/-- The ring homomorphism $`gr (A^{mop}) \to (gr A)^{mop}` sending the class of $`x` to the class of
+$`\operatorname{unop}(x)`. -/
 private def associatedGradedOpHom : F.op.AssociatedGraded →+* F.AssociatedGradedᵐᵒᵖ :=
   DirectSum.toSemiring
     (fun i => (opAddEquiv : F.AssociatedGraded ≃+ _).toAddMonoidHom.comp
@@ -90,7 +94,8 @@ private def associatedGradedOpHom : F.op.AssociatedGraded →+* F.AssociatedGrad
         of_mk_mul_of_mk, op_inj, unop_mul]
       exact of_mk_eq_of_mk (Nat.add_comm i j) _ _ _
 
-/-- Additively, `associatedGradedOpHom` is the identification of graded pieces in each degree. -/
+/-- Additively, {name}`associatedGradedOpHom` is the identification of graded pieces in each degree.
+-/
 private theorem associatedGradedOpHom_eq :
     ⇑(associatedGradedOpHom (F := F)) =
       ⇑((opAddEquiv : F.AssociatedGraded ≃+ F.AssociatedGradedᵐᵒᵖ).toAddMonoidHom.comp
@@ -100,14 +105,16 @@ private theorem associatedGradedOpHom_eq :
 
 variable (F) in
 /-- The associated graded ring of the opposite filtration is the opposite of the associated graded
-ring: the class of `x ∈ (Aᵐᵒᵖ)ⁿ` corresponds to the class of `x.unop ∈ Aⁿ`. -/
+ring: the class of $`x \in (A^{mop})^n` corresponds to the class of
+$`\operatorname{unop}(x) \in A^n`. -/
 noncomputable def associatedGradedOpEquiv : F.op.AssociatedGraded ≃+* F.AssociatedGradedᵐᵒᵖ :=
   RingEquiv.ofBijective associatedGradedOpHom <| associatedGradedOpHom_eq (F := F) ▸
     opAddEquiv.bijective.comp
       ⟨(DirectSum.map_injective _).2 fun i => (F.gradedPieceOpEquiv i).injective,
         (DirectSum.map_surjective _).2 fun i => (F.gradedPieceOpEquiv i).surjective⟩
 
-/-- The ring isomorphism `gr (Aᵐᵒᵖ) ≃+* (gr A)ᵐᵒᵖ` on homogeneous classes. -/
+/-- The ring isomorphism $`\operatorname{gr}(A^{mop}) \simeq_{+*} (\operatorname{gr} A)^{mop}` on
+homogeneous classes. -/
 @[simp]
 theorem associatedGradedOpEquiv_of_mk {n : ℕ} (x : F.op.ideal n) :
     F.associatedGradedOpEquiv (DirectSum.of F.op.GradedPiece n (x : F.op.GradedPiece n)) =

@@ -9,13 +9,16 @@ public import TauCeti.Algebra.DirectSum.Component
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.RingTheory.Filtration.ReesModule
 
+set_option doc.verso true
+
 /-!
 # The internal grading of the Rees module quotient
 
-The ranges of the homogeneous inclusions grade the quotient of the Rees module by the
-degree-zero action of the ideal. This lets graded module arguments use the quotient itself.
-Under `Ideal.ReesModuleQuotient.equivAssociatedGraded`, the projection to degree `n` selects
-the summand `Iⁿ N / Iⁿ⁺¹ N`. We use `TauCeti.homogeneousComponent` for the resulting endomorphism.
+The ranges of the homogeneous inclusions grade the quotient of the Rees module by the degree-zero
+action of the ideal. This lets graded module arguments use the quotient itself. Under
+{name}`Ideal.ReesModuleQuotient.equivAssociatedGraded`, the projection to degree $`n` selects the
+summand $`I^n N / I^{n+1} N`. We use {name}`TauCeti.homogeneousComponent` for the resulting
+endomorphism.
 -/
 
 public section
@@ -25,7 +28,7 @@ namespace Ideal.ReesModuleQuotient
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 variable (I : Ideal R) (N : Submodule R M)
 
-/-- The degree-`n` submodule of the Rees module quotient consists of classes of monomials. -/
+/-- The degree-{lean}`n` submodule of the Rees module quotient consists of classes of monomials. -/
 noncomputable def grade (n : ℕ) : Submodule R (I.ReesModuleQuotient N) :=
   LinearMap.range (of I N n)
 
@@ -37,14 +40,14 @@ theorem range_mk (n : ℕ) : LinearMap.range (mk I N n) = grade I N n := by
   have h : of I N n ∘ₗ Submodule.mkQ _ = mk I N n := LinearMap.ext (of_mk n)
   rw [← h, LinearMap.range_comp_of_range_eq_top _ (Submodule.range_mkQ _), range_of]
 
-/-- The degree-`n` inclusion lands in the degree-`n` submodule. -/
+/-- The degree-{lean}`n` inclusion lands in the degree-{lean}`n` submodule. -/
 @[simp]
 theorem of_mem_grade (n : ℕ) (x : (I.stableFiltration N).GradedPiece n) :
     of I N n x ∈ grade I N n := by
   rw [← range_of]
   exact LinearMap.mem_range_self _ _
 
-/-- The class of a degree-`n` monomial lies in the degree-`n` submodule. -/
+/-- The class of a degree-{lean}`n` monomial lies in the degree-{lean}`n` submodule. -/
 @[simp]
 theorem mk_mem_grade (n : ℕ) (x : ↥((I.stableFiltration N).N n)) :
     mk I N n x ∈ grade I N n := by
@@ -77,12 +80,13 @@ instance instGradedSMul :
 
 variable {I N}
 
-/-- Every element of the degree-`n` submodule comes from the degree-`n` quotient piece. -/
+/-- Every element of the degree-{lean}`n` submodule comes from the degree-{lean}`n` quotient piece.
+-/
 theorem mem_grade_iff_exists_of {n : ℕ} {x : I.ReesModuleQuotient N} :
     x ∈ grade I N n ↔ ∃ y, of I N n y = x := by
   rw [← range_of, LinearMap.mem_range]
 
-/-- The internal projection includes the actual quotient coefficient back in degree `n`. -/
+/-- The internal projection includes the actual quotient coefficient back in degree {lean}`n`. -/
 @[simp]
 theorem coe_decompose_grade (n : ℕ) (x : I.ReesModuleQuotient N) :
     (DirectSum.decompose (grade I N) x n : I.ReesModuleQuotient N) =
@@ -96,7 +100,7 @@ theorem coe_decompose_grade (n : ℕ) (x : I.ReesModuleQuotient N) :
   rw [equivAssociatedGraded_of]
   exact DirectSum.of_mem_summand _ _
 
-/-- Homogeneity in degree `n` is the fixed-point condition for the coefficient projection. -/
+/-- Homogeneity in degree {lean}`n` is the fixed-point condition for the coefficient projection. -/
 theorem mem_grade_iff {n : ℕ} {x : I.ReesModuleQuotient N} :
     x ∈ grade I N n ↔ of I N n (coeff I N n x) = x := by
   rw [TauCeti.mem_iff_homogeneousComponent_apply_eq, TauCeti.homogeneousComponent_apply,

@@ -24,105 +24,125 @@ import TauCeti.Algebra.CharP.Lemmas
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.RingTheory.Derivation.FirstOrder
 import TauCeti.RingTheory.Derivation.MapCoeffs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-th power of a derivation
+# The $`p`-th power of a derivation
 
-Let `A` be a commutative `R`-algebra of exponential characteristic `p`. The `p`-th iterate
-`D^[p]` of an `R`-derivation `D` of `A` is again a derivation: by the general Leibniz rule,
-`D^[p] (a * b)` is the sum of `(p choose i) • D^[i] a * D^[p - i] b`, and every binomial
-coefficient with `0 < i < p` vanishes in `A`. This file packages `D^[p]` as the derivation
-`D.pPow p`. It is not a power in `Derivation R A A`, which carries no multiplication, but its
-underlying endomorphism is the power `(D : Module.End R A) ^ p`.
+Let $`A` be a commutative $`R`-algebra of exponential characteristic $`p`. The $`p`-th iterate
+$`D^p` of an $`R`-derivation $`D` of $`A` is again a derivation: by the general Leibniz rule,
+$`D^p(a \cdot b)` is the sum of $`\binom{p}{i} \cdot D^i(a) \cdot D^{p-i}(b)`, and every binomial
+coefficient with $`0 < i < p` vanishes in $`A`. This file packages $`D^p` as the derivation
+{forward}`Derivation.pPow` applied to $`D` and $`p`. It is not a power in {name}`Derivation` $`R`
+$`A` $`A`, which carries no multiplication, but its underlying endomorphism is the power $`D^p`,
+with $`D` viewed in {name}`Module.End` $`R` $`A`.
 
-In characteristic `0` the iterate is not a derivation: on `ℚ[x]`, `(d/dx)^[2] (x * x) = 2`, while
-the Leibniz rule would give `0`. (Exponential characteristic `1` is characteristic `0`, where
-`D.pPow 1 = D`.) On `𝔽_p[x]` the operation is not `A`-linear in `D`: it kills
-`d/dx` but fixes `x • d/dx` (`pPow_derivative'` and `pPow_X_smul_derivative'`). More generally, in
-prime characteristic `p` over any commutative semiring `A` (no additive inverses are needed),
-multiplication by `a : A` satisfies **Hochschild's formula** (`Derivation.pPow_smul`):
-`(a • D).pPow p = a ^ p • D.pPow p + ((a • D)^[p - 1] a) • D`, which follows from the vanishing
-of the middle coefficients `smulIterCoeff D a p k`, `2 ≤ k < p`, of the expansion
-`(a • D)^[p] = ∑ smulIterCoeff D a p k * D^[k]` (`smulIterCoeff_eq_zero_of_mem_Ico`). The
-same expansion holds for every operator `X` on an `A`-module with the Leibniz rule along `D`, and
-gives Deligne's identity `(a • X) ^ p = a ^ p • X ^ p + ((a • D)^[p - 1] a) • X`
-(`Derivation.smul_pow_char_of_leibniz`); Hochschild's formula is its case `X = D`, and for the
-covariant derivatives of a connection it makes the `p`-curvature `p`-linear in `D`. For
-`p = 1`, the scaling identity `(a • D).pPow 1 = a ^ 1 • D.pPow 1` holds directly from
-`pPow 1 = D`; for any exponential characteristic `p`, `Derivation.pPow_smul_of_apply_eq_zero` gives
-`(a • D).pPow p = a ^ p • D.pPow p` whenever `D a = 0`.
+In characteristic $`0` the iterate is not a derivation: on $`\mathbb{Q}[x]`,
+$`\left(\frac{d}{dx}\right)^{2}(x \cdot x) = 2`, while the Leibniz rule would give $`0`.
+(Exponential characteristic $`1` is characteristic $`0`, where $`\operatorname{pPow}(D, 1) = D`.) On
+$`\mathbb{F}_p[x]` the operation is not $`A`-linear in $`D`: it kills $`d/dx` but fixes
+$`x \cdot d/dx` ({forward (full := Derivation.pPow_derivative')}`pPow_derivative'` and
+{forward (full := Derivation.pPow_X_smul_derivative')}`pPow_X_smul_derivative'`). More generally, in
+prime characteristic $`p` over any commutative semiring $`A` (no additive inverses are needed),
+multiplication by $`a : A` satisfies *Hochschild's formula* ({forward}`Derivation.pPow_smul`):
+$`(a \cdot D)^p = a^p \cdot D^p + (a \cdot D)^{p-1}(a) \cdot D`, which follows from the vanishing of
+the middle coefficients $`\operatorname{smulIterCoeff}(D, a, p, k)`, $`2 \le k < p`, of the
+expansion $`(a \cdot D)^p = \sum_k \operatorname{smulIterCoeff}(D, a, p, k) \cdot D^k`
+({forward (full := Derivation.smulIterCoeff_eq_zero_of_mem_Ico)}`smulIterCoeff_eq_zero_of_mem_Ico`).
+The same expansion holds for every operator $`X` on an $`A`-module with the Leibniz rule along $`D`,
+and gives Deligne's identity $`(a \cdot X)^p = a^p \cdot X^p + (a \cdot D)^{p-1}(a) \cdot X`
+({forward}`Derivation.smul_pow_char_of_leibniz`); Hochschild's formula is its case $`X = D`, and for
+the covariant derivatives of a connection it makes the $`p`-curvature $`p`-linear in $`D`. For
+$`p = 1`, the scaling identity
+$`\operatorname{pPow}(a \cdot D, 1) = a^1 \cdot \operatorname{pPow}(D, 1)` holds directly from
+$`\operatorname{pPow}(D, 1) = D`; for any exponential characteristic $`p`,
+{forward}`Derivation.pPow_smul_of_apply_eq_zero` gives $`(a \cdot D)^p = a^p \cdot D^p` whenever
+$`D(a) = 0`.
 
-Over any commutative semiring `R` and commutative `R`-semiring `A` of exponential characteristic
-`p`, this file proves homogeneity for scalars of `R` (`Derivation.pPow_const_smul`), compatibility
-with scalar extension (`Derivation.pPow_baseChange`), Hochschild's formula for scalars of `A` in
-prime characteristic `p` (`Derivation.pPow_smul`), and the `D a = 0` scaling identity
-(`Derivation.pPow_smul_of_apply_eq_zero`).
+Over any commutative semiring $`R` and commutative $`R`-semiring $`A` of exponential characteristic
+$`p`, this file proves homogeneity for scalars of $`R` ({forward}`Derivation.pPow_const_smul`),
+compatibility with scalar extension ({forward}`Derivation.pPow_baseChange`), Hochschild's formula
+for scalars of $`A` in prime characteristic $`p` ({forward}`Derivation.pPow_smul`), and the
+$`D(a) = 0` scaling identity ({forward}`Derivation.pPow_smul_of_apply_eq_zero`).
 
-Over commutative rings `R` and `A`, the `p`-th power is the `p`-map making `Derivation R A A` a
-restricted Lie algebra in the sense of Jacobson (`Derivation.instRestrictedLieAlgebra`), and it is
-the correction term in the `p`-curvature `(∇_D)^p - ∇_{D^[p]}` of a connection (Katz). This
-file proves `ad (D^[p]) = (ad D)^p` (`Derivation.ad_pPow`) and Jacobson's formula
-`(D + E)^[p] = D^[p] + E^[p] + Λ_p(D, E)` (`Derivation.pPow_add`), shows that the inclusion into
-`Module.End R A` is a restricted morphism (`Derivation.toLinearMapRestrictedLieHom`), and proves
-compatibility with localization (`Derivation.pPow_extendOfIsLocalization`). For a commutative
-semiring `R` and commutative ring `A` of exponential characteristic `p`, it proves compatibility
-with conjugation by a unit `u` (`Derivation.sub_mulLeft_inv_mul_pow_expChar`): the `p`-th power of
-`D - u⁻¹ D(u)` is `D^[p] - u⁻¹ D^[p](u)` (so the rank-one connection `d - du/u` with horizontal
-section `u` has vanishing `p`-curvature). Finally, over commutative rings in prime characteristic
-`p` (`[Fact p.Prime] [CharP A p]`), the `p`-th power vanishes on the derivations dual to a basis
-`b` of `Ω[A⁄R]` consisting of exact Kähler differentials `KaehlerDifferential.D R A (s i) = b i`
-(`Derivation.pPow_dualDerivation_eq_zero`).
+Over commutative rings $`R` and $`A`, the $`p`-th power is the $`p`-map making {name}`Derivation`
+$`R` $`A` $`A` a restricted Lie algebra in the sense of Jacobson
+({forward}`Derivation.instRestrictedLieAlgebra`), and it is the correction term in the
+$`p`-curvature $`(\nabla_D)^p - \nabla_{D^p}` of a connection (Katz). This file proves
+$`ad (D^p) = (ad D)^p` ({forward}`Derivation.ad_pPow`) and Jacobson's formula
+$`(D + E)^p = D^p + E^p + \Lambda_p(D, E)` ({forward}`Derivation.pPow_add`), shows that the
+inclusion into {name}`Module.End` $`R` $`A` is a restricted morphism
+({forward}`Derivation.toLinearMapRestrictedLieHom`), and proves compatibility with localization
+({forward}`Derivation.pPow_extendOfIsLocalization`). For a commutative semiring $`R` and commutative
+ring $`A` of exponential characteristic $`p`, it proves compatibility with conjugation by a unit
+$`u` ({forward}`Derivation.sub_mulLeft_inv_mul_pow_expChar`): the $`p`-th power of
+$`D - u^{-1} D(u)` is $`D^p - u^{-1} D^p(u)` (so the rank-one connection $`d - du/u` with horizontal
+section $`u` has vanishing $`p`-curvature). Finally, over commutative rings in prime characteristic
+$`p` ({name}`Fact` ({name}`Nat.Prime` $`p`) and {name}`CharP` $`A` $`p`), the $`p`-th power vanishes
+on the derivations dual to a basis $`b` of $`\Omega_{A/R}` consisting of exact Kähler differentials
+{name}`KaehlerDifferential.D` $`R` $`A` applied to $`s(i)` equal to $`b(i)`
+({forward}`Derivation.pPow_dualDerivation_eq_zero`).
 
 ## Main declarations
 
-* `Derivation.iterate_leibniz`: in exponential characteristic `p`, the `p`-th iterate of a
-  derivation satisfies the Leibniz rule.
-* `Derivation.iterate_leibniz_of_natCast_eq_zero`: the same when a prime `p` vanishes in `A`,
-  which need not have characteristic `p` (it may be the zero ring).
-* `Derivation.pPow`: the `p`-th power of a derivation, as a derivation.
-* `Derivation.pPow_one`: in exponential characteristic `1`, `D.pPow 1 = D`.
-* `Derivation.pPow_const_smul`: `(c • D)^[p] = c ^ p • D^[p]` for `c : R`.
-* `Derivation.smulIterCoeff_eq_zero_of_mem_Ico`: the middle coefficients of the expansion of
-  `(a • D)^[p]` vanish in prime characteristic `p` over any commutative semiring `A`.
-* `Derivation.smul_pow_char_of_leibniz`: Deligne's identity
-  `(a • X) ^ p = a ^ p • X ^ p + ((a • D)^[p - 1] a) • X` for an operator `X` on an `A`-module with
-  the Leibniz rule along `D`, such as a covariant derivative.
-* `Derivation.pPow_smul`: Hochschild's formula for `(a • D)^[p]`, `a : A`.
-* `Derivation.pPow_smul_of_apply_eq_zero`: `(a • D).pPow p = a ^ p • D.pPow p` when `D a = 0`.
-* `Derivation.ad_pPow`: `ad (D^[p]) = (ad D) ^ p` in the Lie algebra `Derivation R A A` (for
-  commutative rings `R` and `A`).
-* `Derivation.pPow_add`: Jacobson's formula `(D + E)^[p] = D^[p] + E^[p] + Λ_p(D, E)` (for
-  commutative rings `R` and `A`).
-* `Derivation.instRestrictedLieAlgebra`: `Derivation R A A` is a restricted Lie algebra under
-  `pPow` (for commutative rings `R` and `A`).
-* `Derivation.toLinearMapRestrictedLieHom`: the inclusion into `Module.End R A`, with its
-  restricted structure `f ↦ f ^ p`, is a restricted morphism (for commutative rings `R` and `A`).
-* `Derivation.pPow_baseChange`: `pPow` commutes with scalar extension `S ⊗[R] -`.
-* `Derivation.pPow_extendOfIsLocalization`: `pPow` commutes with extension to a localization (for
-  commutative rings).
-* `Derivation.pPow_dualDerivation_eq_zero`: over commutative rings in prime characteristic `p`, the
-  `p`-th powers of the derivations dual to a basis `b` of `Ω[A⁄R]` of exact differentials
-  `KaehlerDifferential.D R A (s i) = b i` vanish.
-* `Derivation.sub_mulLeft_inv_mul_pow_expChar`: `(D - u⁻¹ D(u)) ^ p = D^[p] - u⁻¹ D^[p](u)` in
-  `Module.End R A`, for a unit `u` (for a commutative ring `A`).
+* {forward}`Derivation.iterate_leibniz`: in exponential characteristic $`p`, the $`p`-th iterate of
+  a derivation satisfies the Leibniz rule.
+* {forward}`Derivation.iterate_leibniz_of_natCast_eq_zero`: the same when a prime $`p` vanishes in
+  $`A`, which need not have characteristic $`p` (it may be the zero ring).
+* {forward}`Derivation.pPow`: the $`p`-th power of a derivation, as a derivation.
+* {forward}`Derivation.pPow_one`: in exponential characteristic $`1`,
+  $`\operatorname{pPow}(D, 1) = D`.
+* {forward}`Derivation.pPow_const_smul`: $`(c \cdot D)^p = c^p \cdot D^p` for $`c : R`.
+* {forward}`Derivation.smulIterCoeff_eq_zero_of_mem_Ico`: the middle coefficients of the expansion
+  of $`(a \cdot D)^p` vanish in prime characteristic $`p` over any commutative semiring $`A`.
+* {forward}`Derivation.smul_pow_char_of_leibniz`: Deligne's identity
+  $`(a \cdot X)^p = a^p \cdot X^p + (a \cdot D)^{p-1}(a) \cdot X` for an operator $`X` on an
+  $`A`-module with the Leibniz rule along $`D`, such as a covariant derivative.
+* {forward}`Derivation.pPow_smul`: Hochschild's formula for $`(a \cdot D)^p`, $`a : A`.
+* {forward}`Derivation.pPow_smul_of_apply_eq_zero`: $`(a \cdot D)^p = a^p \cdot D^p` when
+  $`D(a) = 0`.
+* {forward}`Derivation.ad_pPow`: $`ad (D^p) = (ad D)^p` in the Lie algebra of
+  {name}`Derivation`s $`A \to A` over $`R` (for commutative rings $`R` and $`A`).
+* {forward}`Derivation.pPow_add`: Jacobson's formula $`(D + E)^p = D^p + E^p + \Lambda_p(D, E)` (for
+  commutative rings $`R` and $`A`).
+* {forward}`Derivation.instRestrictedLieAlgebra`: the {name}`Derivation`s $`A \to A` over $`R`
+  form a restricted Lie algebra under {forward (full := Derivation.pPow)}`pPow` (for commutative
+  rings $`R` and $`A`).
+* {forward}`Derivation.toLinearMapRestrictedLieHom`: the inclusion into {name}`Module.End` of
+  $`A` over $`R`, with its restricted structure $`f \mapsto f^p`, is a restricted morphism (for
+  commutative rings $`R` and $`A`).
+* {forward}`Derivation.pPow_baseChange`: {forward (full := Derivation.pPow)}`pPow` commutes with
+  scalar extension $`S \otimes_{R} -`.
+* {forward}`Derivation.pPow_extendOfIsLocalization`: {forward (full := Derivation.pPow)}`pPow`
+  commutes with extension to a localization (for commutative rings).
+* {forward}`Derivation.pPow_dualDerivation_eq_zero`: over commutative rings in prime characteristic
+  $`p`, the $`p`-th powers of the derivations dual to a basis $`b` of $`\Omega_{A/R}` of exact
+  differentials {name}`KaehlerDifferential.D` $`R` $`A` applied to $`s(i)` equal to $`b(i)` vanish.
+* {forward}`Derivation.sub_mulLeft_inv_mul_pow_expChar`:
+  $`(D - u^{-1} D(u))^p = D^p - u^{-1} D^p(u)` in {name}`Module.End` of $`A` over $`R`, for a unit
+  $`u` (for a commutative ring $`A`).
 
 ## Implementation notes
 
-Expanding `(a • D)^[p] = ∑ k ≤ p, smulIterCoeff D a p k • D^[k]`, Hochschild's formula says that
-the coefficients for `2 ≤ k < p` vanish. These coefficients are natural along ring homomorphisms
-intertwining the derivations (`map_smulIterCoeff`), so it suffices to prove their vanishing after
-lifting `D` to `D.mapCoeffsToPolynomial + d/dX` on `A[X]`. There `(C a • D')^[p]` is a derivation,
-so its constant term at `X ^ k` (`2 ≤ k < p`) vanishes by the Leibniz rule, while the expansion
-gives `smulIterCoeff D a p k * k !`, and `k !` is a unit in `A` for `k < p`.
+Expanding $`(a \cdot D)^p = \sum_{k \le p} \operatorname{smulIterCoeff}(D, a, p, k) \cdot D^k`,
+Hochschild's formula says that the coefficients for $`2 \le k < p` vanish. These coefficients are
+natural along ring homomorphisms intertwining the derivations
+({name (full := Derivation.map_smulIterCoeff)}`map_smulIterCoeff`), so it suffices to prove their
+vanishing after lifting $`D` to {name}`Derivation.mapCoeffsToPolynomial` of $`D` plus $`d/dX` on
+$`A[X]`. There $`(C a \cdot D')^p` is a derivation, so its constant term at $`X^k` ($`2 \le k < p`)
+vanishes by the Leibniz rule, while the expansion gives
+$`\operatorname{smulIterCoeff}(D, a, p, k) \cdot k!`, and $`k!` is a unit in $`A` for $`k < p`.
 
 ## References
 
-* G. Hochschild, *Simple algebras with purely inseparable splitting fields of exponent 1*,
-  Trans. Amer. Math. Soc. **79** (1955), 477--489.
-* N. Jacobson, *Abstract derivation and Lie algebras*, Trans. Amer. Math. Soc. **42** (1937),
+* G. Hochschild, _Simple algebras with purely inseparable splitting fields of exponent 1_,
+  Trans. Amer. Math. Soc. *79* (1955), 477--489.
+* N. Jacobson, _Abstract derivation and Lie algebras_, Trans. Amer. Math. Soc. *42* (1937),
   206--224.
 * N. M. Katz, *Nilpotent connections and the monodromy theorem: applications of a result of
-  Turrittin*, Publ. Math. IHÉS **39** (1970), 175--232, §5.0 and Proposition 5.3.
+  Turrittin*, Publ. Math. IHÉS *39* (1970), 175--232, §5.0 and Proposition 5.3.
 -/
 
 public section
@@ -135,8 +155,9 @@ section CommSemiring
 
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
-/-- **The Leibniz rule for the `p`-th iterate.** In exponential characteristic `p`, the `p`-th
-iterate of a derivation `D` satisfies `D^[p] (a * b) = a * D^[p] b + b * D^[p] a`. -/
+/-- *The Leibniz rule for the {lean}`p`-th iterate.* In exponential characteristic {lean}`p`, the
+{lean}`p`-th iterate of a derivation {lean}`D` satisfies
+{lean}`D^[p] (a * b) = a * D^[p] b + b * D^[p] a`. -/
 theorem iterate_leibniz (p : ℕ) [hp : ExpChar A p] (D : Derivation R A A) (a b : A) :
     D^[p] (a * b) = a * D^[p] b + b * D^[p] a := by
   obtain _ | ⟨hp⟩ := hp
@@ -155,10 +176,10 @@ theorem iterate_leibniz (p : ℕ) [hp : ExpChar A p] (D : Derivation R A A) (a b
   · simp
   · simp
 
-/-- **The Leibniz rule for the `p`-th iterate when a prime `p` vanishes.** If `p` is prime and
-`(p : A) = 0`, the `p`-th iterate of a derivation `D` of `A` satisfies
-`D^[p] (a * b) = a * D^[p] b + b * D^[p] a`. Unlike in `iterate_leibniz`, `A` need not have
-characteristic `p`: it may be the zero ring. -/
+/-- *The Leibniz rule for the {lean}`p`-th iterate when a prime {lean}`p` vanishes.* If {lean}`p` is
+prime and $`(p : A) = 0`, the {lean}`p`-th iterate of a derivation {lean}`D` of {lean}`A` satisfies
+{lean}`D^[p] (a * b) = a * D^[p] b + b * D^[p] a`. Unlike in {name}`iterate_leibniz`, {lean}`A` need
+not have characteristic {lean}`p`: it may be the zero ring. -/
 theorem iterate_leibniz_of_natCast_eq_zero (p : ℕ) [hp : Fact p.Prime] (hA : (p : A) = 0)
     (D : Derivation R A A) (a b : A) : D^[p] (a * b) = a * D^[p] b + b * D^[p] a := by
   rcases subsingleton_or_nontrivial A with _ | _
@@ -168,9 +189,9 @@ theorem iterate_leibniz_of_natCast_eq_zero (p : ℕ) [hp : Fact p.Prime] (hA : (
 
 variable (p : ℕ) [ExpChar A p]
 
-/-- **The `p`-th power of a derivation.** In exponential characteristic `p`, the `p`-th iterate
-`D^[p]` of a derivation `D` is a derivation (`iterate_leibniz`). Its underlying endomorphism is
-`(D : Module.End R A) ^ p` (`toLinearMap_pPow`). -/
+/-- *The {lean}`p`-th power of a derivation.* In exponential characteristic {lean}`p`, the
+{lean}`p`-th iterate $`D^p` of a derivation {lean}`D` is a derivation ({name}`iterate_leibniz`). Its
+underlying endomorphism is {lean}`(D : Module.End R A) ^ p` ({forward}`toLinearMap_pPow`). -/
 def pPow (D : Derivation R A A) : Derivation R A A where
   toLinearMap := (D : Module.End R A) ^ p
   map_one_eq_zero' :=
@@ -178,50 +199,51 @@ def pPow (D : Derivation R A A) : Derivation R A A where
   leibniz' a b := by
     simpa [pow_apply_eq_iterate, smul_eq_mul] using iterate_leibniz p D a b
 
-/-- The `p`-th power of `D` evaluates as the `p`-th iterate of `D`. -/
+/-- The {lean}`p`-th power of {lean}`D` evaluates as the {lean}`p`-th iterate of {lean}`D`. -/
 @[simp]
 theorem pPow_apply (D : Derivation R A A) (a : A) : D.pPow p a = D^[p] a := by
   simp [pPow, pow_apply_eq_iterate]
 
-/-- In exponential characteristic `1`, the `1`-st power of `D` is `D`. -/
+/-- In exponential characteristic $`1`, the $`1`-st power of {lean}`D` is {lean}`D`. -/
 @[simp]
 theorem pPow_one [ExpChar A 1] (D : Derivation R A A) : D.pPow 1 = D := by
   ext a
   simp [pPow_apply]
 
-/-- The underlying endomorphism of the `p`-th power of `D` is the `p`-th power of that of `D`. -/
+/-- The underlying endomorphism of the {lean}`p`-th power of {lean}`D` is the {lean}`p`-th power of
+that of {lean}`D`. -/
 @[simp]
 theorem toLinearMap_pPow (D : Derivation R A A) :
     (D.pPow p : Module.End R A) = (D : Module.End R A) ^ p :=
   LinearMap.ext fun a ↦ by simp [pow_apply_eq_iterate]
 
-/-- An element killed by `D` is killed by the `p`-th power of `D`. -/
+/-- An element killed by {lean}`D` is killed by the {lean}`p`-th power of {lean}`D`. -/
 theorem pPow_apply_eq_zero_of_apply_eq_zero (D : Derivation R A A) {a : A} (h : D a = 0) :
     D.pPow p a = 0 :=
   Module.End.pow_map_zero_of_le (Nat.one_le_iff_ne_zero.mpr (expChar_ne_zero A p)) (by simpa)
 
-/-- If `p ≠ 1`, so that `p` is a prime, an element killed by `D ∘ D` is killed by the `p`-th
-power of `D`. -/
+/-- If $`p \ne 1`, so that {lean}`p` is a prime, an element killed by $`D \circ D` is killed by the
+{lean}`p`-th power of {lean}`D`. -/
 theorem pPow_apply_eq_zero_of_apply_apply_eq_zero (hp : p ≠ 1) (D : Derivation R A A) {a : A}
     (h : D (D a) = 0) : D.pPow p a = 0 :=
   Module.End.pow_map_zero_of_le (k := 2) (by have := expChar_ne_zero A p; omega)
     (by simpa [sq] using h)
 
-/-- The `p`-th power of the zero derivation is zero. -/
+/-- The {lean}`p`-th power of the zero derivation is zero. -/
 @[simp]
 theorem pPow_zero : (0 : Derivation R A A).pPow p = 0 := by
   ext a
   exact pPow_apply_eq_zero_of_apply_eq_zero p 0 (zero_apply a)
 
-/-- **Homogeneity of the `p`-th power for constant scalars.** For `c : R`,
-`(c • D)^[p] = c ^ p • D^[p]`. -/
+/-- *Homogeneity of the {lean}`p`-th power for constant scalars.* For $`c : R`,
+$`(c \cdot D)^p = c^p \cdot D^p`. -/
 theorem pPow_const_smul (c : R) (D : Derivation R A A) :
     (c • D).pPow p = c ^ p • D.pPow p := by
   ext a
   rw [pPow_apply, iterate_smul_apply, smul_apply, pPow_apply]
 
-/-- **The `p`-th power commutes with scalar extension.** Extending `D^[p]` from `A` to
-`S ⊗[R] A` gives the `p`-th power of the extension of `D`. -/
+/-- *The {lean}`p`-th power commutes with scalar extension.* Extending $`D^p` from {lean}`A` to
+$`S \otimes_{R} A` gives the {lean}`p`-th power of the extension of {lean}`D`. -/
 theorem pPow_baseChange (S : Type*) [CommSemiring S] [Algebra R S] [ExpChar (S ⊗[R] A) p]
     (D : Derivation R A A) : (D.baseChange S).pPow p = (D.pPow p).baseChange S := by
   ext a
@@ -234,9 +256,10 @@ section Hochschild
 open Polynomial
 open scoped Nat
 
-/-- In prime characteristic `p`, the middle coefficients `smulIterCoeff D b p k` (`2 ≤ k < p`)
-of the expansion `(b • D)^[p] = ∑ k ≤ p, smulIterCoeff D b p k * D^[k]` vanish, over any
-commutative semiring `A`. -/
+/-- In prime characteristic {lean}`p`, the middle coefficients {lean}`smulIterCoeff D b p k`
+($`2 \le k < p`) of the expansion
+$`(b \cdot D)^p = \sum_{k \le p} \operatorname{smulIterCoeff}(D, b, p, k) \cdot D^k` vanish, over
+any commutative semiring {lean}`A`. -/
 theorem smulIterCoeff_eq_zero_of_mem_Ico (p : ℕ) [Fact p.Prime] [CharP A p]
     (D : Derivation R A A) (b : A) {k : ℕ} (hk : k ∈ Finset.Ico 2 p) :
     smulIterCoeff D b p k = 0 := by
@@ -273,10 +296,12 @@ theorem smulIterCoeff_eq_zero_of_mem_Ico (p : ℕ) [Fact p.Prime] [CharP A p]
   exact (TauCeti.isUnit_natCast_factorial_of_lt p hkp).mul_left_inj.mp
     (by rw [hrhs.symm.trans hlhs, zero_mul])
 
-/-- **Deligne's identity** (Katz, Proposition 5.3): in prime characteristic `p`, if an
-operator `X` on an `A`-module satisfies the Leibniz rule `X (c • m) = c • X m + D c • m` along a
-derivation `D`, then `(a • X) ^ p = a ^ p • X ^ p + ((a • D)^[p - 1] a) • X`. The middle
-coefficients `smulIterCoeff D a p k`, `2 ≤ k < p`, of the expansion of `(a • X) ^ p` vanish. -/
+/-- *Deligne's identity* (Katz, Proposition 5.3): in prime characteristic {lean}`p`, if an operator
+{name}`X` on an {lean}`A`-module satisfies the Leibniz rule
+$`X (c \cdot m) = c \cdot X m + D c \cdot m` along a derivation {lean}`D`, then
+{lean}`(a • X) ^ p = a ^ p • X ^ p + ((a • D)^[p - 1] a) • X`. The middle coefficients
+$`\operatorname{smulIterCoeff}(D, a, p, k)`, $`2 \le k < p`, of the expansion of $`(a \cdot X)^p`
+vanish. -/
 theorem smul_pow_char_of_leibniz {M : Type*} [AddCommMonoid M] [Module A M] [Module R M]
     [SMulCommClass R A M] (D : Derivation R A A) (p : ℕ) [Fact p.Prime] [CharP A p]
     {X : Module.End R M} (hX : ∀ (c : A) (m : M), X (c • m) = c • X m + D c • m) (a : A) :
@@ -293,19 +318,20 @@ theorem smul_pow_char_of_leibniz {M : Type*} [AddCommMonoid M] [Module A M] [Mod
   · rw [smulIterCoeff_eq_zero_of_mem_Ico (q + 1) D a
       (Finset.mem_Ico.mpr ⟨h, by simp at hk; omega⟩), zero_smul]
 
-/-- **Hochschild's formula** (Hochschild 1955; Katz, Proposition 5.3, due to Deligne): for an
-algebra element `a : A` and a derivation `D : Derivation R A A` in prime characteristic `p` over any
-commutative semiring `A`, `(a • D).pPow p = a ^ p • D.pPow p + ((a • D)^[p - 1] a) • D`. This is
-`Derivation.smul_pow_char_of_leibniz` for the operator `D` on `A`. -/
+/-- *Hochschild's formula* (Hochschild 1955; Katz, Proposition 5.3, due to Deligne): for an algebra
+element $`a : A` and a derivation {lean}`D : Derivation R A A` in prime characteristic {lean}`p`
+over any commutative semiring {lean}`A`,
+{lean}`(a • D).pPow p = a ^ p • D.pPow p + ((a • D)^[p - 1] a) • D`. This is
+{name}`Derivation.smul_pow_char_of_leibniz` for the operator {lean}`D` on {lean}`A`. -/
 theorem pPow_smul (p : ℕ) [Fact p.Prime] [CharP A p] (a : A) (D : Derivation R A A) :
     (a • D).pPow p = a ^ p • D.pPow p + ((a • D)^[p - 1] a) • D := by
   ext y
   simpa [_root_.pow_apply_eq_iterate, coe_smul_linearMap, pPow_apply] using LinearMap.congr_fun
     (D.smul_pow_char_of_leibniz p (X := D.toLinearMap) (fun c m ↦ by simp [mul_comm]) a) y
 
-/-- In exponential characteristic `p`, if `D a = 0`, then `(a • D).pPow p = a ^ p • D.pPow p`:
-in prime characteristic `p`, Hochschild's correction term vanishes; at `p = 1`, this follows from
-`pPow 1 = D`. -/
+/-- In exponential characteristic {lean}`p`, if {lean}`D a = 0`, then
+{lean}`(a • D).pPow p = a ^ p • D.pPow p`: in prime characteristic {lean}`p`, Hochschild's
+correction term vanishes; at $`p = 1`, this follows from $`\operatorname{pPow}(D, 1) = D`. -/
 theorem pPow_smul_of_apply_eq_zero (D : Derivation R A A) (p : ℕ) [hp : ExpChar A p]
     {a : A} (ha : D a = 0) :
     (a • D).pPow p = a ^ p • D.pPow p := by
@@ -331,9 +357,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (p : ℕ) [ExpChar A p]
 
-/-- **The `p`-th power and the adjoint action.** In the Lie algebra of derivations,
-`ad (D^[p]) = (ad D) ^ p`, that is, `⁅D^[p], E⁆` is the `p`-fold iterated bracket of `D`
-with `E`. -/
+/-- *The {lean}`p`-th power and the adjoint action.* In the Lie algebra of derivations,
+$`ad (D^p) = (ad D)^p`, that is, $`[D^p, E]` is the {lean}`p`-fold iterated bracket of {lean}`D`
+with $`E`. -/
 theorem ad_pPow (D : Derivation R A A) :
     LieAlgebra.ad R (Derivation R A A) (D.pPow p) = LieAlgebra.ad R (Derivation R A A) D ^ p := by
   ext E : 1
@@ -342,8 +368,8 @@ theorem ad_pPow (D : Derivation R A A) :
     congr($(TauCeti.LieAlgebra.ad_pow_expChar_pow (R := R) p (toLinearMapLieHom R A D) 1)
       (toLinearMapLieHom R A E))
 
-/-- **Jacobson's formula for derivations.** `(D + E)^[p] = D^[p] + E^[p] + Λ_p(D, E)`, where
-`Λ_p` is Jacobson's Lie polynomial evaluated in the Lie algebra of derivations. -/
+/-- *Jacobson's formula for derivations.* $`(D + E)^p = D^p + E^p + \Lambda_p(D, E)`, where
+$`\Lambda_p` is Jacobson's Lie polynomial evaluated in the Lie algebra of derivations. -/
 theorem pPow_add (D E : Derivation R A A) :
     (D + E).pPow p = D.pPow p + E.pPow p + TauCeti.LieAlgebra.jacobson p D E := by
   let := TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra R (Module.End R A) p
@@ -351,23 +377,24 @@ theorem pPow_add (D E : Derivation R A A) :
   rw [map_add, map_add, LieHom.map_jacobson]
   simpa using TauCeti.RestrictedLieAlgebra.pMap_add (R := R) (p := p) (D : Module.End R A) E
 
-/-- **Derivations form a restricted Lie algebra** (Jacobson; Katz 1970, (5.0)): the `p`-map is the
-`p`-th power `D ↦ D^[p]`. -/
+/-- *Derivations form a restricted Lie algebra* (Jacobson; Katz 1970, (5.0)): the {lean}`p`-map is
+the {lean}`p`-th power $`D \mapsto D^p`. -/
 instance instRestrictedLieAlgebra : TauCeti.RestrictedLieAlgebra R (Derivation R A A) p where
   pMap D := D.pPow p
   pMap_smul := pPow_const_smul p
   ad_pMap := ad_pPow p
   pMap_add := pPow_add p
 
-/-- The `p`-map of `Derivation R A A` is `pPow`. -/
+/-- The {lean}`p`-map of {lean}`Derivation R A A` is {name}`pPow`. -/
 @[simp]
 theorem pMap_eq_pPow (D : Derivation R A A) :
     TauCeti.RestrictedLieAlgebra.pMap R p D = D.pPow p :=
   (rfl)
 
 variable (R A) in
-/-- The inclusion of derivations into `Module.End R A` is a morphism of restricted Lie algebras,
-for the restricted structure `f ↦ f ^ p` of the associative algebra `Module.End R A`. -/
+/-- The inclusion of derivations into {lean}`Module.End R A` is a morphism of restricted Lie
+algebras, for the restricted structure $`f \mapsto f^p` of the associative algebra
+{lean}`Module.End R A`. -/
 def toLinearMapRestrictedLieHom :
     letI := TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra R (Module.End R A) p
     TauCeti.RestrictedLieHom R (Derivation R A A) (Module.End R A) p :=
@@ -391,8 +418,9 @@ theorem toLinearMapRestrictedLieHom_injective :
     Function.Injective (toLinearMapRestrictedLieHom R A p) :=
   toLinearMapLieHom_injective
 
-/-- **The `p`-th power commutes with localization.** If `T` is a localization of `A`, extending
-`D^[p]` from `A` to `T` gives the `p`-th power of the extension of `D`. -/
+/-- *The {lean}`p`-th power commutes with localization.* If {lean}`T` is a localization of
+{lean}`A`, extending $`D^p` from {lean}`A` to {lean}`T` gives the {lean}`p`-th power of the
+extension of {lean}`D`. -/
 theorem pPow_extendOfIsLocalization {T : Type*} [CommRing T] [Algebra R T] [Algebra A T]
     [IsScalarTower R A T] [ExpChar T p] (S : Submonoid A) [IsLocalization S T]
     (D : Derivation R A A) :
@@ -407,16 +435,17 @@ theorem pPow_extendOfIsLocalization {T : Type*} [CommRing T] [Algebra R T] [Alge
 
 end CommRing
 
-/-! ### Conjugation by a unit -/
+/-! # Conjugation by a unit -/
 
 section Conjugation
 
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A] (p : ℕ) [ExpChar A p]
 
-/-- **The `p`-th power of `D - u⁻¹ D(u)`.** For a unit `u`, the `p`-th power of the operator
-`D - u⁻¹ D(u)` on `A` is the operator `D^[p] - u⁻¹ D^[p](u)` built in the same way from the
-derivation `D^[p]`. Equivalently, the rank-one connection `d - du/u`, whose horizontal section is
-`u`, has vanishing `p`-curvature `(∇_D)^p - ∇_{D^[p]}`. -/
+/-- *The {lean}`p`-th power of $`D - u^{-1} D(u)`.* For a unit {lean}`u`, the {lean}`p`-th power of
+the operator $`D - u^{-1} D(u)` on {lean}`A` is the operator $`D^p - u^{-1} D^p(u)` built in the
+same way from the derivation $`D^p`. Equivalently, the rank-one connection $`d - du/u`, whose
+horizontal section is {lean}`u`, has vanishing {lean}`p`-curvature $`(\nabla_D)^p - \nabla_{D^p}`.
+-/
 theorem sub_mulLeft_inv_mul_pow_expChar (D : Derivation R A A) (u : Aˣ) :
     (D.toLinearMap - LinearMap.mulLeft R (↑u⁻¹ * D u)) ^ p =
       (D.pPow p).toLinearMap - LinearMap.mulLeft R (↑u⁻¹ * D.pPow p u) := by
@@ -424,15 +453,15 @@ theorem sub_mulLeft_inv_mul_pow_expChar (D : Derivation R A A) (u : Aˣ) :
 
 end Conjugation
 
-/-! ### Derivations dual to a basis of exact differentials -/
+/-! # Derivations dual to a basis of exact differentials -/
 
 section Basis
 
 variable {R A ι : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **Coordinate derivations have vanishing `p`-th power.** If `b` is the basis `ds_i` of exact
-differentials of `Ω[A⁄R]` and `A` has prime characteristic `p`, the derivation `∂_i` dual to
-`ds_i` satisfies `∂_i^[p] = 0`. -/
+/-- *Coordinate derivations have vanishing {lean}`p`-th power.* If {lean}`b` is the basis $`ds_i` of
+exact differentials of {lean}`Ω[A⁄R]` and {lean}`A` has prime characteristic {lean}`p`, the
+derivation $`\partial_i` dual to $`ds_i` satisfies $`\partial_i^p = 0`. -/
 theorem pPow_dualDerivation_eq_zero {b : Module.Basis ι A Ω[A⁄R]} {s : ι → A}
     (hs : ∀ i, KaehlerDifferential.D R A (s i) = b i) (p : ℕ) [Fact p.Prime] [CharP A p] (i : ι) :
     (b.dualDerivation i).pPow p = 0 :=
@@ -442,7 +471,7 @@ theorem pPow_dualDerivation_eq_zero {b : Module.Basis ι A Ω[A⁄R]} {s : ι �
 
 end Basis
 
-/-! ### The derivative of polynomials -/
+/-! # The derivative of polynomials -/
 
 section Polynomial
 
@@ -450,16 +479,16 @@ open Polynomial
 
 variable {R : Type*} [CommSemiring R] (p : ℕ)
 
-/-- In characteristic `p`, the `p`-th power of `d/dx` on `R[X]` vanishes. -/
+/-- In characteristic {lean}`p`, the {lean}`p`-th power of $`d/dx` on $`R[X]` vanishes. -/
 @[simp]
 theorem pPow_derivative' [Fact p.Prime] [CharP R p] :
     (derivative' : Derivation R R[X] R[X]).pPow p = 0 := by
   ext : 1
   exact pPow_apply_eq_zero_of_apply_apply_eq_zero p (Fact.out : p.Prime).ne_one _ (by simp)
 
-/-- In exponential characteristic `p`, the derivation `x • d/dx` of `R[X]` is its own `p`-th
-power, since it fixes `X`. With `pPow_derivative'`, this shows that in prime characteristic `pPow`
-is not linear for the scalars of `R[X]`. -/
+/-- In exponential characteristic {lean}`p`, the derivation $`x \cdot d/dx` of $`R[X]` is its own
+{lean}`p`-th power, since it fixes {name}`X`. With {name}`pPow_derivative'`, this shows that in
+prime characteristic {name}`pPow` is not linear for the scalars of $`R[X]`. -/
 @[simp]
 theorem pPow_X_smul_derivative' [ExpChar R p] :
     ((X : R[X]) • (derivative' : Derivation R R[X] R[X])).pPow p =

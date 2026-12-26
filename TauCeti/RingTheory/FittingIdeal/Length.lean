@@ -13,51 +13,57 @@ import TauCeti.Algebra.Group.Action.Pow
 import TauCeti.RingTheory.FittingIdeal.ExteriorPower
 import TauCeti.RingTheory.FittingIdeal.Span
 import TauCeti.RingTheory.FittingIdeal.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting ideals and module lengths
 
 For a square finite free presentation over a Noetherian domain of dimension at most one,
 the cokernel length is the colength of its nonzero zeroth Fitting ideal
-(`LinearMap.length_quotient_range_eq_length_quotient_fittingIdeal_zero`). This follows from
+({forward}`LinearMap.length_quotient_range_eq_length_quotient_fittingIdeal_zero`). This follows from
 the determinant formula for cokernel length, and applies also over singular domains. Thus
 equal zeroth Fitting ideals of such presentations give equal cokernel lengths, even when
 the presentations have different sizes. In particular, passing to the top exterior power
 preserves the cokernel length of an injective map between free modules of equal rank
-(`LinearMap.length_quotient_range_exteriorPower_top`).
+({forward}`LinearMap.length_quotient_range_exteriorPower_top`).
 
-Let `O` be a discrete valuation ring with valuation `v` and uniformizer `ϖ`, and `R` an
-`O`-algebra. This file compares the minors ideals (`Submodule.minorsIdeal`) of `R`-submodules with
-`O`-lengths.
+Let $`O` be a discrete valuation ring with valuation $`v` and uniformizer $`\varpi`, and $`R` an
+$`O`-algebra. This file compares the minors ideals ({name}`Submodule.minorsIdeal`) of
+$`R`-submodules with $`O`-lengths.
 
-* Adjoining to an `R`-submodule `N ⊆ F` the `R`-span of an `O`-submodule `P` whose image in
-  `F ⧸ N` has length at most `n` costs at most `ϖ ^ n`: `ϖ ^ n` multiplies the minors of
-  `N ⊔ span R P` into those of `N`. Indeed, a nonzero image of finite length contains a nonzero
-  element killed by `ϖ`, and adjoining it costs the colon ideal of `N` at it
-  (`Submodule.colon_mul_minorsIdeal_sup_span_singleton_le`), which contains `ϖ`.
-* For an `O`-algebra map `π : R → O` and an `R`-submodule `N ⊆ R^ι`, some maximal minor `F` of
-  `N` has `v(π F)` equal to the colength of the image `π(N) ⊆ O^ι`: the image is spanned by the rows
-  of a square matrix whose determinant has that valuation
-  (`Matrix.length_quotient_span_range_eq_addVal_det`), and the rows lift to `N`.
+* Adjoining to an $`R`-submodule $`N \subseteq F` the $`R`-span of an $`O`-submodule $`P` whose
+  image in $`F / N` has length at most $`n` costs at most $`\varpi^n`: $`\varpi^n` multiplies the
+  minors of $`N \sqcup \operatorname{span}(R, P)` into those of $`N`. Indeed, a nonzero image of
+  finite length contains a nonzero element killed by $`\varpi`, and adjoining it costs the colon
+  ideal of $`N` at it ({name}`Submodule.colon_mul_minorsIdeal_sup_span_singleton_le`), which
+  contains $`\varpi`.
+* For an $`O`-algebra map $`\pi : R \to O` and an $`R`-submodule $`N \subseteq R^{\iota}`, some
+  maximal minor $`F` of $`N` has $`v(\pi F)` equal to the colength of the image
+  $`\pi(N) \subseteq O^{\iota}`: the image is spanned by the rows of a square matrix whose
+  determinant has that valuation ({name}`Matrix.length_quotient_span_range_eq_addVal_det`), and the
+  rows lift to $`N`.
 
 ## Main results
 
-* `LinearMap.length_quotient_range_eq_length_quotient_fittingIdeal_zero`: the colength formula
-  for square finite free presentations over a Noetherian domain of dimension at most one.
-* `LinearMap.length_quotient_range_exteriorPower_top`: the top exterior power of an injective
-  map between free modules of equal rank has a cokernel of the same length.
-* `Submodule.pow_mul_mem_minorsIdeal_of_length_map_mkQ_le`: if the image of `P` in `F ⧸ N` has
-  length at most `n`, then `ϖ ^ n` multiplies the minors of `N ⊔ span R P` into those of `N`.
-* `Submodule.exists_mem_minorsIdeal_addVal_eq_length`: some maximal minor `F` of `N ⊆ R^ι` has
-  `v(π F)` equal to the colength of `π(N)`.
-* `TauCeti.fittingIdeal_zero_eq_maximalIdeal_pow_of_length_eq`: a finite `O`-module of length `n`
-  has `Fitt₀ = 𝔪 ^ n`.
-* `TauCeti.length_quotient_le_length_of_fittingIdeal_zero_le`: an ideal containing `Fitt₀(Y)` has
-  colength at most the length of `Y`.
+* {forward}`LinearMap.length_quotient_range_eq_length_quotient_fittingIdeal_zero`: the colength
+  formula for square finite free presentations over a Noetherian domain of dimension at most one.
+* {forward}`LinearMap.length_quotient_range_exteriorPower_top`: the top exterior power of an
+  injective map between free modules of equal rank has a cokernel of the same length.
+* {forward}`Submodule.pow_mul_mem_minorsIdeal_of_length_map_mkQ_le`: if the image of $`P` in
+  $`F / N` has length at most $`n`, then $`\varpi^n` multiplies the minors of
+  $`N \sqcup \operatorname{span}(R, P)` into those of $`N`.
+* {forward}`Submodule.exists_mem_minorsIdeal_addVal_eq_length`: some maximal minor $`F` of
+  $`N \subseteq R^{\iota}` has $`v(\pi F)` equal to the colength of $`\pi(N)`.
+* {forward}`TauCeti.fittingIdeal_zero_eq_maximalIdeal_pow_of_length_eq`: a finite $`O`-module of
+  length $`n` has $`\operatorname{Fitt}_0 = \mathfrak{m}^n`.
+* {forward}`TauCeti.length_quotient_le_length_of_fittingIdeal_zero_le`: an ideal containing
+  $`\operatorname{Fitt}_0(Y)` has colength at most the length of $`Y`.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, Appendix A.2 (cokernel length and determinant).
+* W. Fulton, _Intersection Theory_, Appendix A.2 (cokernel length and determinant).
 * [Stacks Project, Tag 07Z6](https://stacks.math.columbia.edu/tag/07Z6), for Fitting ideals.
 -/
 
@@ -116,10 +122,11 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {R F : Type*} [CommRing R] [Algebra O R] [AddCommGroup F] [Module R F] [Module O F]
   [IsScalarTower O R F]
 
-/-- **Adjoining relations of finite length.** Let `O` be a discrete valuation ring with uniformizer
-`ϖ`, `R` an `O`-algebra and `N` an `R`-submodule of `F`. If the image of an `O`-submodule `P` of
-`F` in `F ⧸ N` has length at most `n`, then `ϖ ^ n` multiplies the minors of `N ⊔ span R P` into
-those of `N`. -/
+/-- *Adjoining relations of finite length.* Let {lean}`O` be a discrete valuation ring with
+uniformizer {lean}`ϖ`, {lean}`R` an {lean}`O`-algebra and {lean}`N` an {lean}`R`-submodule of
+{lean}`F`. If the image of an {lean}`O`-submodule {lean}`P` of {lean}`F` in $`F / N` has length at
+most {lean}`n`, then $`\varpi^n` multiplies the minors of {lean}`N ⊔ span R P` into those of
+{lean}`N`. -/
 theorem pow_mul_mem_minorsIdeal_of_length_map_mkQ_le {ϖ : O} (hϖ : Irreducible ϖ)
     {N : Submodule R F} {P : Submodule O F} {n : ℕ}
     (hP : length O (P.map (N.restrictScalars O).mkQ) ≤ n) {k : ℕ} {d : R}
@@ -172,9 +179,10 @@ theorem pow_mul_mem_minorsIdeal_of_length_map_mkQ_le {ϖ : O} (hϖ : Irreducible
     have h₂ := colon_mul_minorsIdeal_sup_span_singleton_le N u k (Ideal.mul_mem_mul hcolon h₁)
     rwa [← mul_assoc, ← map_mul, ← pow_succ'] at h₂
 
-/-- **A minors ideal read along an `O`-algebra map.** Let `π : R → O` be an `O`-algebra map to a
-discrete valuation ring and `N` an `R`-submodule of `R^ι`. Some `F` in the ideal of `#ι × #ι`
-minors of `N` has `v(π F)` equal to the colength of the image of `N` in `O^ι`. -/
+/-- *A minors ideal read along an {lean}`O`-algebra map.* Let $`\pi : R \to O` be an
+{lean}`O`-algebra map to a discrete valuation ring and {lean}`N` an {lean}`R`-submodule of
+$`R^{\iota}`. Some $`F` in the ideal of $`\#\iota \times \#\iota` minors of {lean}`N` has
+$`v(\pi F)` equal to the colength of the image of {lean}`N` in $`O^{\iota}`. -/
 theorem exists_mem_minorsIdeal_addVal_eq_length {ι : Type*} [Fintype ι] (π : R →ₐ[O] O)
     (N : Submodule R (ι → R)) :
     ∃ F ∈ N.minorsIdeal (Fintype.card ι), addVal O (π F) =
@@ -206,8 +214,10 @@ namespace TauCeti
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
-/-- **The zeroth Fitting ideal of a module of finite length.** Over a discrete valuation ring with
-maximal ideal `𝔪`, a finite module `Y` of length `n` has `Fitt₀(Y) = 𝔪 ^ n`. -/
+/-- *The zeroth Fitting ideal of a module of finite length.* Over a discrete valuation ring with
+maximal ideal $`\mathfrak{m}`, a finite module {lean}`Y` of length {lean}`n` has
+$`\operatorname{Fitt}_0(Y) = \mathfrak{m}^n`.
+-/
 theorem fittingIdeal_zero_eq_maximalIdeal_pow_of_length_eq {Y : Type*} [AddCommGroup Y]
     [Module O Y] [Module.Finite O Y] {n : ℕ} (h : length O Y = n) :
     fittingIdeal O Y 0 = IsLocalRing.maximalIdeal O ^ n := by
@@ -235,9 +245,9 @@ theorem fittingIdeal_zero_eq_maximalIdeal_pow_of_length_eq {Y : Type*} [AddCommG
     rw [fittingIdeal_eq_mul_of_exact_of_finitePresentation N.injective_subtype N.mkQ_surjective
       hexact, ih hlen, fittingIdeal_congr e, fittingIdeal_quotient_zero, pow_succ]
 
-/-- **An ideal containing the zeroth Fitting ideal has colength at most the length.** Over a
-discrete valuation ring, if an ideal `J` contains the zeroth Fitting ideal of a finite module `Y`,
-then `O ⧸ J` has length at most that of `Y`. -/
+/-- *An ideal containing the zeroth Fitting ideal has colength at most the length.* Over a discrete
+valuation ring, if an ideal {lean}`J` contains the zeroth Fitting ideal of a finite module
+{lean}`Y`, then $`O / J` has length at most that of {lean}`Y`. -/
 theorem length_quotient_le_length_of_fittingIdeal_zero_le {Y : Type*} [AddCommGroup Y]
     [Module O Y] [Module.Finite O Y] {J : Ideal O} (h : fittingIdeal O Y 0 ≤ J) :
     length O (O ⧸ J) ≤ length O Y := by

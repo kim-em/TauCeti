@@ -8,51 +8,63 @@ module
 public import TauCeti.RingTheory.FilteredAlgebra.TensorProduct.Exp
 public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import Mathlib.RingTheory.Bialgebra.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed comultiplication of a filtered bialgebra
 
-Let `A` be a bialgebra over a commutative ring `R` with an algebra filtration `F`. When the
-comultiplication `Δ` sends the order-`k` ideal of `F` into the order-`k` term of the total-degree
-filtration of `A ⊗[R] A`, it extends to the *completed comultiplication*
-`AlgFiltration.completedComul` from the completion `Â` to the completed tensor square `A ⊗̂ A`.
-When the counit `ε` vanishes on the first ideal, it induces the *completed counit*
-`AlgFiltration.completedCounit : Â → R`.
+Let $`A` be a bialgebra over a commutative ring $`R` with an algebra filtration $`F`. When the
+comultiplication $`\Delta` sends the order-$`k` ideal of $`F` into the order-$`k` term of the
+total-degree filtration of $`A \otimes_{R} A`, it extends to the _completed comultiplication_
+{forward (full := TauCeti.AlgFiltration.completedComul)}`AlgFiltration.completedComul` from the
+completion {forward_lean}`Â` to the completed tensor square $`A \hat{\otimes} A`. When the counit
+$`\varepsilon` vanishes on the first ideal, it induces the _completed counit_
+{forward (full := TauCeti.AlgFiltration.completedCounit)}`AlgFiltration.completedCounit` from
+{forward_lean}`Â` to $`R`.
 
-The finite-order quotients `A ⧸ F (k + 1)` are in general not quotient coalgebras, so group-like
+The finite-order quotients $`A / F (k + 1)` are in general not quotient coalgebras, so group-like
 and primitive elements are defined in the completion itself, as the completed forms of Mathlib's
-`IsGroupLikeElem` and `Bialgebra.IsPrimitiveElem`:
+{name}`IsGroupLikeElem` and {name}`Bialgebra.IsPrimitiveElem`:
 
-* `AlgFiltration.IsCompletedPrimitive`: `Δ̂ x = 1 ⊗̂ x + x ⊗̂ 1`;
-* `AlgFiltration.IsCompletedGroupLike`: `ε̂ x = 1` and `Δ̂ x = x ⊗̂ x`.
+* {forward (full := TauCeti.AlgFiltration.IsCompletedPrimitive)}`AlgFiltration.IsCompletedPrimitive`:
+  $`\hat{\Delta} x = 1 \hat{\otimes} x + x \hat{\otimes} 1`;
+* {forward (full := TauCeti.AlgFiltration.IsCompletedGroupLike)}`AlgFiltration.IsCompletedGroupLike`:
+  $`\hat{\varepsilon} x = 1` and $`\hat{\Delta} x = x \hat{\otimes} x`.
 
-Here `x ⊗̂ y` is the completed pure tensor `AlgFiltration.completedTensor`. Completed primitive
-elements are closed under linear combinations and commutators, and completed group-like units
-form the subgroup `AlgFiltration.completedGroupLikeSubgroup` of the units of `Â`.
+Here $`x \hat{\otimes} y` is the completed pure tensor
+{name (full := TauCeti.AlgFiltration.completedTensor)}`AlgFiltration.completedTensor`. Completed
+primitive elements are closed under linear combinations and commutators, and completed group-like
+units form the subgroup
+{forward (full := TauCeti.AlgFiltration.completedGroupLikeSubgroup)}`AlgFiltration.completedGroupLikeSubgroup`
+of the units of {forward_lean}`Â`.
 
-Completed primitivity can be checked levelwise: `x` is completed primitive exactly when
-`Δ a - (1 ⊗ a + a ⊗ 1)` has filtration order `k + 1` for every representative `a` of every
-order-`k` component of `x` (`AlgFiltration.isCompletedPrimitive_iff_forall_comul_sub_mem`).
+Completed primitivity can be checked levelwise: $`x` is completed primitive exactly when
+$`\Delta a - (1 \otimes a + a \otimes 1)` has filtration order $`k + 1` for every representative
+$`a` of every order-$`k` component of $`x`
+({forward (full := TauCeti.AlgFiltration.isCompletedPrimitive_iff_forall_comul_sub_mem)}`AlgFiltration.isCompletedPrimitive_iff_forall_comul_sub_mem`).
 
-Over a rational algebra, the completed comultiplication commutes with the completed exponential,
-and `exp x ⊗̂ exp y = exp (x ⊗̂ 1 + 1 ⊗̂ y)` by
-`TauCeti.RingTheory.FilteredAlgebra.TensorProduct.Exp`. Consequently the completed exponential and
-logarithm exchange the two notions: for `x` in the first completed ideal, `exp x` is completed
-group-like exactly when `x` is completed primitive
-(`AlgFiltration.isCompletedGroupLike_completedExp_iff`), and dually for the logarithm. When the
-first ideal is the kernel of the counit, every completed group-like element is congruent to one,
-and exponentiation is a bijection `AlgFiltration.completedExpPrimitiveEquiv` from the completed
-primitive elements of the first completed ideal onto the completed group-like elements. No norm,
-flatness or separatedness is assumed.
+Over a rational algebra, the completed comultiplication commutes with the completed exponential, and
+$`\exp x \hat{\otimes} \exp y = \exp(x \hat{\otimes} 1 + 1 \hat{\otimes} y)` by
+{module}`TauCeti.RingTheory.FilteredAlgebra.TensorProduct.Exp`. Consequently the completed
+exponential and logarithm exchange the two notions: for $`x` in the first completed ideal, $`\exp x`
+is completed group-like exactly when $`x` is completed primitive
+({forward (full := TauCeti.AlgFiltration.isCompletedGroupLike_completedExp_iff)}`AlgFiltration.isCompletedGroupLike_completedExp_iff`),
+and dually for the logarithm. When the first ideal is the kernel of the counit, every completed
+group-like element is congruent to one, and exponentiation is a bijection
+{forward (full := TauCeti.AlgFiltration.completedExpPrimitiveEquiv)}`AlgFiltration.completedExpPrimitiveEquiv`
+from the completed primitive elements of the first completed ideal onto the completed group-like
+elements. No norm, flatness or separatedness is assumed.
 
 This is the completed form of the classical correspondence between primitive and group-like
 elements of a complete Hopf algebra.
 
 ## References
 
-* D. Quillen, *Rational homotopy theory*, Ann. of Math. 90 (1969), Appendix A, for complete
+* D. Quillen, _Rational homotopy theory_, Ann. of Math. 90 (1969), Appendix A, for complete
   Hopf algebras and the exponential correspondence between primitive and group-like elements.
-* C. Reutenauer, *Free Lie Algebras*, Oxford University Press (1993), §3.1.
+* C. Reutenauer, _Free Lie Algebras_, Oxford University Press (1993), §3.1.
 -/
 
 public section
@@ -70,14 +82,15 @@ section Comul
 variable (hΔ : ∀ k, F.ideal k ≤
   ((F.tensorProduct R F).ideal k).comap (Bialgebra.comulAlgHom R A))
 
-/-- The completed comultiplication `Â → A ⊗̂ A` of a bialgebra whose comultiplication preserves
-filtration orders, valued in the completion of the total-degree filtration of `A ⊗[R] A`. -/
+/-- The completed comultiplication $`\hat{A} \to A \hat{\otimes} A` of a bialgebra whose
+comultiplication preserves filtration orders, valued in the completion of the total-degree
+filtration of $`A \otimes_{R} A`. -/
 noncomputable def completedComul : F.completion →ₐ[R] (F.tensorProduct R F).completion :=
   F.mapCompletionₐ (F.tensorProduct R F) (Bialgebra.comulAlgHom R A) id monotone_id
     fun k => hΔ (k + 1)
 
-/-- The order-`k` component of the completed comultiplication is induced by the
-comultiplication on the order-`k` quotients. -/
+/-- The order-{lean}`k` component of the completed comultiplication is induced by the
+comultiplication on the order-{lean}`k` quotients. -/
 @[simp]
 theorem projection_completedComul (k : ℕ) (x : F.completion) :
     (F.tensorProduct R F).projection k (F.completedComul R hΔ x) =
@@ -100,20 +113,21 @@ theorem completedComul_mem_completionIdeal {k : ℕ} {x : F.completion}
   | zero => simp
   | succ k => exact F.mapCompletionₐ_mem_completionIdeal _ _ id monotone_id _ k hx
 
-/-- An element of the completion is *completed primitive* when its completed comultiplication is
-`1 ⊗̂ x + x ⊗̂ 1`. This is the completed form of `Bialgebra.IsPrimitiveElem`. -/
+/-- An element of the completion is _completed primitive_ when its completed comultiplication is
+$`1 \hat{\otimes} x + x \hat{\otimes} 1`. This is the completed form of
+{name}`Bialgebra.IsPrimitiveElem`. -/
 def IsCompletedPrimitive (x : F.completion) : Prop :=
   F.completedComul R hΔ x = F.completedTensor R F 1 x + F.completedTensor R F x 1
 
-/-- Unfolding of `AlgFiltration.IsCompletedPrimitive`. -/
+/-- Unfolding of {name}`AlgFiltration.IsCompletedPrimitive`. -/
 theorem isCompletedPrimitive_iff {x : F.completion} :
     F.IsCompletedPrimitive R hΔ x ↔
       F.completedComul R hΔ x = F.completedTensor R F 1 x + F.completedTensor R F x 1 :=
   Iff.rfl
 
-/-- The order-`k` components of `Δ̂ x` and `1 ⊗̂ x + x ⊗̂ 1` agree exactly when
-`Δ a - (1 ⊗ a + a ⊗ 1)` has filtration order `k + 1`, for any representative `a` of the order-`k`
-component of `x`. -/
+/-- The order-{lean}`k` components of $`\hat{\Delta} x` and $`1 \hat{\otimes} x + x \hat{\otimes} 1`
+agree exactly when $`\Delta a - (1 \otimes a + a \otimes 1)` has filtration order $`k + 1`, for any
+representative {lean}`a` of the order-{lean}`k` component of {lean}`x`. -/
 theorem projection_completedComul_eq_iff {k : ℕ} {x : F.completion} {a : A}
     (ha : Ideal.Quotient.mk (F.ideal (k + 1)) a = F.projection k x) :
     (F.tensorProduct R F).projection k (F.completedComul R hΔ x) =
@@ -128,9 +142,9 @@ theorem projection_completedComul_eq_iff {k : ℕ} {x : F.completion} {a : A}
     ← map_add]
   exact Ideal.Quotient.eq
 
-/-- **Levelwise criterion for completed primitivity.** An element of the completion is completed
-primitive exactly when, for every representative `a` of every order-`k` component, the defect
-`Δ a - (1 ⊗ a + a ⊗ 1)` has filtration order `k + 1`. -/
+/-- *Levelwise criterion for completed primitivity.* An element of the completion is completed
+primitive exactly when, for every representative $`a` of every order-$`k` component, the defect
+$`\Delta a - (1 \otimes a + a \otimes 1)` has filtration order $`k + 1`. -/
 theorem isCompletedPrimitive_iff_forall_comul_sub_mem {x : F.completion} :
     F.IsCompletedPrimitive R hΔ x ↔
       ∀ (k : ℕ) (a : A), Ideal.Quotient.mk (F.ideal (k + 1)) a = F.projection k x →
@@ -195,8 +209,8 @@ section Counit
 
 variable (hε : ∀ a ∈ F.ideal 1, Coalgebra.counit (R := R) a = 0)
 
-/-- The completed counit `Â → R`, induced by the counit on the order-zero quotient
-`A ⧸ F 1`, for a counit vanishing on the first ideal. -/
+/-- The completed counit {forward_lean}`Â → R`, induced by the counit on the order-zero quotient
+$`A / F 1`, for a counit vanishing on the first ideal. -/
 noncomputable def completedCounit : F.completion →ₐ[R] R :=
   (Ideal.Quotient.liftₐ (F.ideal 1) (Bialgebra.counitAlgHom R A)
     fun a ha => by simpa using hε a ha).comp (F.projectionₐ 0)
@@ -235,12 +249,13 @@ theorem sub_algebraMap_completedCounit_mem
   rw [completionIdeal_succ, RingHom.mem_ker, F.completedCounit_eq_counit R hε ha]
   simpa [← ha, ← Ideal.Quotient.mk_algebraMap, sub_eq_zero, Ideal.Quotient.eq] using hmem
 
-/-- An element of the completion is *completed group-like* when its completed counit is `1` and
-its completed comultiplication is `x ⊗̂ x`. This is the completed form of `IsGroupLikeElem`. -/
+/-- An element of the completion is _completed group-like_ when its completed counit is $`1` and its
+completed comultiplication is $`x \hat{\otimes} x`. This is the completed form of
+{name}`IsGroupLikeElem`. -/
 structure IsCompletedGroupLike (x : F.completion) : Prop where
   /-- A completed group-like element has completed counit one. -/
   completedCounit_eq_one : F.completedCounit R hε x = 1
-  /-- A completed group-like element satisfies `Δ̂ x = x ⊗̂ x`. -/
+  /-- A completed group-like element satisfies $`\hat{\Delta} x = x \hat{\otimes} x`. -/
   completedComul_eq_completedTensor_self : F.completedComul R hΔ x = F.completedTensor R F x x
 
 /-- A group-like element of the bialgebra is completed group-like in its completion. -/
@@ -321,8 +336,8 @@ theorem completedComul_completedExp (x : F.completionIdeal 1) :
   simp only [completedComul, ← AlgHom.coe_toRingHom, coe_mapCompletionₐ]
   exact F.mapCompletion_completedExp (F.tensorProduct R F) _ id monotone_id _ (hΔ 1) x
 
-/-- An element `x` of the first completed ideal is completed primitive exactly when
-`Δ̂ (exp x) = exp x ⊗̂ exp x`. -/
+/-- An element {lean}`x` of the first completed ideal is completed primitive exactly when
+$`\hat{\Delta}(\exp x) = \exp x \hat{\otimes} \exp x`. -/
 theorem isCompletedPrimitive_iff_completedComul_completedExp (x : F.completionIdeal 1) :
     F.IsCompletedPrimitive R hΔ x ↔
       F.completedComul R hΔ (F.completedExp x) =
@@ -340,8 +355,8 @@ theorem completedCounit_completedExp (x : F.completionIdeal 1) :
   have h := F.completedCounit_eq_zero R hε (F.completedExp_sub_one_mem x)
   rwa [map_sub, map_one, sub_eq_zero] at h
 
-/-- For `x` in the first completed ideal, `exp x` is completed group-like exactly when `x` is
-completed primitive. -/
+/-- For {lean}`x` in the first completed ideal, $`\exp x` is completed group-like exactly when
+{lean}`x` is completed primitive. -/
 theorem isCompletedGroupLike_completedExp_iff (x : F.completionIdeal 1) :
     F.IsCompletedGroupLike R hΔ hε (F.completedExp x) ↔ F.IsCompletedPrimitive R hΔ x :=
   ⟨fun h => (F.isCompletedPrimitive_iff_completedComul_completedExp R hΔ x).mpr
@@ -349,8 +364,8 @@ theorem isCompletedGroupLike_completedExp_iff (x : F.completionIdeal 1) :
     fun h => ⟨F.completedCounit_completedExp R hε x,
       (F.isCompletedPrimitive_iff_completedComul_completedExp R hΔ x).mp h⟩⟩
 
-/-- For `u` congruent to one, `log u` is completed primitive exactly when `u` is completed
-group-like. -/
+/-- For {lean}`u` congruent to one, $`\log u` is completed primitive exactly when {lean}`u` is
+completed group-like. -/
 theorem isCompletedPrimitive_completedLog_iff
     (u : {u : F.completion // u - 1 ∈ F.completionIdeal 1}) :
     F.IsCompletedPrimitive R hΔ (F.completedLog u) ↔ F.IsCompletedGroupLike R hΔ hε u := by
@@ -370,7 +385,7 @@ noncomputable def completedExpPrimitiveEquiv
   left_inv x := by ext; simp
   right_inv u := by ext; simp
 
-/-- The bijection `AlgFiltration.completedExpPrimitiveEquiv` is the completed exponential. -/
+/-- The bijection {name}`AlgFiltration.completedExpPrimitiveEquiv` is the completed exponential. -/
 @[simp]
 theorem coe_completedExpPrimitiveEquiv
     (hker : ∀ a, Coalgebra.counit (R := R) a = 0 → a ∈ F.ideal 1)
@@ -378,7 +393,7 @@ theorem coe_completedExpPrimitiveEquiv
     (F.completedExpPrimitiveEquiv R hΔ hε hker x : F.completion) = F.completedExp x.val :=
   (rfl)
 
-/-- The inverse of `AlgFiltration.completedExpPrimitiveEquiv` is the completed logarithm. -/
+/-- The inverse of {name}`AlgFiltration.completedExpPrimitiveEquiv` is the completed logarithm. -/
 @[simp]
 theorem coe_completedExpPrimitiveEquiv_symm
     (hker : ∀ a, Coalgebra.counit (R := R) a = 0 → a ∈ F.ideal 1)

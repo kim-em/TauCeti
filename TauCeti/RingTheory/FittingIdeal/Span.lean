@@ -11,56 +11,64 @@ public import TauCeti.RingTheory.FittingIdeal.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minors ideals and generating families
 
-Let `F` be a module over a commutative ring `R`. This file relates the ideals of minors
-`Submodule.minorsIdeal` to explicit generating families:
+Let $`F` be a module over a commutative ring $`R`. This file relates the ideals of minors
+{name}`Submodule.minorsIdeal` to explicit generating families:
 
-* Adjoining a finite family of `m` generators to a submodule `N` shifts its minors ideals by at
-  most `m`: `(N ⊔ span R (range v)).minorsIdeal (p + Nat.card ι) ≤ N.minorsIdeal p`
-  (`Submodule.minorsIdeal_sup_span_range_add_le`), proved directly from
-  `Submodule.minorsIdeal_prod_top` and `Submodule.minorsIdeal_map_le` via the surjection
-  `N × (ι → R) → N ⊔ span R (range v)`. Specializing to a single generator gives
-  `(N ⊔ R ∙ x).minorsIdeal (p + 1) ≤ N.minorsIdeal p`
-  (`Submodule.minorsIdeal_sup_span_singleton_succ_le`).
-* Taking `N = ⊥` shows that if a submodule is contained in the span of fewer than `p` vectors, its
-  `p × p` minors ideal vanishes (`Submodule.minorsIdeal_span_range_eq_bot_of_lt`,
-  `Submodule.minorsIdeal_eq_bot_of_le_span_range`).
-* The `p × p` minors of `N ⊔ I • F` lie in `∑_{j ≤ p} I ^ j · (minors of N of size p - j)`: a
-  determinant whose `j` rows outside `N` are multiples `a • x` with `a ∈ I` is the product of
-  those `j` elements of `I` and a determinant with `p - j` rows in `N`
-  (`Submodule.minorsIdeal_sup_smul_top_le_iSup`).
-* Adjoining a generator `x` costs a factor from the colon ideal `N : x`, without shift:
-  `N.colon {x} * (N ⊔ R ∙ x).minorsIdeal p ≤ N.minorsIdeal p`
-  (`Submodule.colon_mul_minorsIdeal_sup_span_singleton_le`), and generators adjoined one at a
-  time cost the product of the successive colon ideals
-  (`Submodule.prod_colon_mul_minorsIdeal_sup_span_image_le`).
+* Adjoining a finite family of $`m` generators to a submodule $`N` shifts its minors ideals by at
+  most $`m`:
+  $`\operatorname{minorsIdeal}(N \sqcup \operatorname{span}_R(\operatorname{range}(v)), p + \operatorname{card}(\iota)) \le \operatorname{minorsIdeal}(N, p)`
+  ({forward}`Submodule.minorsIdeal_sup_span_range_add_le`), proved directly from
+  {name}`Submodule.minorsIdeal_prod_top` and {name}`Submodule.minorsIdeal_map_le` via the surjection
+  $`N \times (\iota \to R) \to N \sqcup \operatorname{span}_R(\operatorname{range}(v))`.
+  Specializing to a single generator gives
+  $`\operatorname{minorsIdeal}(N \sqcup R \cdot x, p + 1) \le \operatorname{minorsIdeal}(N, p)`
+  ({forward}`Submodule.minorsIdeal_sup_span_singleton_succ_le`).
+* Taking $`N = \bot` shows that if a submodule is contained in the span of fewer than $`p` vectors,
+  its $`p \times p` minors ideal vanishes ({forward}`Submodule.minorsIdeal_span_range_eq_bot_of_lt`,
+  {forward}`Submodule.minorsIdeal_eq_bot_of_le_span_range`).
+* The $`p \times p` minors of $`N \sqcup I \cdot F` lie in
+  $`\sum_{j \le p} I^j \cdot (\text{minors of } N \text{ of size } p - j)`: a determinant whose $`j`
+  rows outside $`N` are multiples $`a \cdot x` with $`a \in I` is the product of those $`j` elements
+  of $`I` and a determinant with $`p - j` rows in $`N`
+  ({forward}`Submodule.minorsIdeal_sup_smul_top_le_iSup`).
+* Adjoining a generator $`x` costs a factor from the colon ideal $`N : x`, without shift:
+  $`\operatorname{colon}(N, \{x\}) \cdot \operatorname{minorsIdeal}(N \sqcup R \cdot x, p) \le \operatorname{minorsIdeal}(N, p)`
+  ({forward}`Submodule.colon_mul_minorsIdeal_sup_span_singleton_le`), and generators adjoined one at
+  a time cost the product of the successive colon ideals
+  ({forward}`Submodule.prod_colon_mul_minorsIdeal_sup_span_image_le`).
 
-These span-cardinality and single-generator shift bounds control `Module.Grassmannian.rankLocus` on
+These span-cardinality and single-generator shift bounds control
+{name (scope := "TauCeti.RingTheory.Grassmannian.RankLocus")}`Module.Grassmannian.rankLocus` on
 bounded-rank quotients and across flag steps, enabling the full-flag reduction of Schubert rank
-ideals to their jump conditions (`Module.Grassmannian.iSup_rankLocus_flag_succ_eq`).
+ideals to their jump conditions
+({name (scope := "TauCeti.RingTheory.Grassmannian.Schubert.Basic")}`Module.Grassmannian.iSup_rankLocus_flag_succ_eq`).
 
 ## Main results
 
-* `Submodule.minorsIdeal_sup_span_range_add_le`: adjoining a finite family of `m` generators shifts
-  the minors ideals by at most `m`.
-* `Submodule.minorsIdeal_sup_span_singleton_succ_le`: adjoining one generator shifts the minors
-  ideals by at most one.
-* `Submodule.colon_mul_minorsIdeal_sup_span_singleton_le`: the colon ideal `N : x` multiplies the
-  minors of `N ⊔ R ∙ x` into those of `N`.
-* `Submodule.prod_colon_mul_minorsIdeal_sup_span_image_le`: adjoining generators `w j` one at a
-  time along a linear order, the product of the successive colon ideals multiplies the minors of
-  the result into those of `N`.
-* `Submodule.minorsIdeal_span_range_eq_bot_of_lt`: the `p × p` minors ideal of the span of fewer
-  than `p` vectors vanishes.
-* `Submodule.minorsIdeal_eq_bot_of_le_span_range`: the `p × p` minors ideal of a submodule
-  contained in the span of fewer than `p` vectors vanishes.
-* `Submodule.minorsIdeal_sup_smul_top_le`: adjoining `I • F` to `N` adds at most `I` to its
-  minors ideals.
-* `Submodule.minorsIdeal_sup_smul_top_le_iSup`: the `p × p` minors of `N ⊔ I • F` lie in
-  `⨆ j ≤ p, I ^ j * N.minorsIdeal (p - j)`.
+* {forward}`Submodule.minorsIdeal_sup_span_range_add_le`: adjoining a finite family of $`m`
+  generators shifts the minors ideals by at most $`m`.
+* {forward}`Submodule.minorsIdeal_sup_span_singleton_succ_le`: adjoining one generator shifts the
+  minors ideals by at most one.
+* {forward}`Submodule.colon_mul_minorsIdeal_sup_span_singleton_le`: the colon ideal $`N : x`
+  multiplies the minors of $`N \sqcup R \cdot x` into those of $`N`.
+* {forward}`Submodule.prod_colon_mul_minorsIdeal_sup_span_image_le`: adjoining generators $`w(j)`
+  one at a time along a linear order, the product of the successive colon ideals multiplies the
+  minors of the result into those of $`N`.
+* {forward}`Submodule.minorsIdeal_span_range_eq_bot_of_lt`: the $`p \times p` minors ideal of the
+  span of fewer than $`p` vectors vanishes.
+* {forward}`Submodule.minorsIdeal_eq_bot_of_le_span_range`: the $`p \times p` minors ideal of a
+  submodule contained in the span of fewer than $`p` vectors vanishes.
+* {forward}`Submodule.minorsIdeal_sup_smul_top_le`: adjoining $`I \cdot F` to $`N` adds at most $`I`
+  to its minors ideals.
+* {forward}`Submodule.minorsIdeal_sup_smul_top_le_iSup`: the $`p \times p` minors of
+  $`N \sqcup I \cdot F` lie in $`\sup_{j \le p} I^j \cdot \operatorname{minorsIdeal}(N, p - j)`.
 
 ## References
 
@@ -68,11 +76,15 @@ ideals to their jump conditions (`Module.Grassmannian.iSup_rankLocus_flag_succ_e
 
 ## Provenance
 
-`Submodule.minorsIdeal_sup_smul_top_le` follows `New.Selmer.fittingIdeal.sup_smul_top_le` in
-grh-lean (https://github.com/lsernau/grh-lean, at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/General/Algebra/FittingIdealsAndLengths.lean`, stated here for the minors ideals of any
-size of a submodule of an arbitrary module instead of the zeroth Fitting ideal of `R^ι ⧸ N`.
+{forward}`Submodule.minorsIdeal_sup_smul_top_le` follows the source's lemma on the zeroth Fitting
+ideal of $`N \sqcup I \cdot \top` in grh-lean (https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/General/Algebra/FittingIdealsAndLengths.lean][FittingIdealsAndLengths], stated
+here for the minors ideals of any size of a submodule of an arbitrary module instead of the zeroth
+Fitting ideal of $`R^{\iota} / N`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FittingIdealsAndLengths]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/FittingIdealsAndLengths.lean
 -/
 
 public section
@@ -83,8 +95,8 @@ namespace Submodule
 
 variable {R F : Type*} [CommRing R] [AddCommGroup F] [Module R F]
 
-/-- Adjoining a finite family `v : ι → F` of generators to a submodule `N` shifts its minors ideals
-by at most `Nat.card ι`. -/
+/-- Adjoining a finite family $`v : \iota \to F` of generators to a submodule {lean}`N` shifts its
+minors ideals by at most {lean}`Nat.card ι`. -/
 theorem minorsIdeal_sup_span_range_add_le {ι : Type*} [Finite ι] (N : Submodule R F) (v : ι → F)
     (p : ℕ) :
     (N ⊔ Submodule.span R (Set.range v)).minorsIdeal (p + Nat.card ι) ≤ N.minorsIdeal p := by
@@ -98,13 +110,14 @@ theorem minorsIdeal_sup_span_range_add_le {ι : Type*} [Finite ι] (N : Submodul
   rw [← hmap, Nat.card_eq_fintype_card, ← Module.finrank_fintype_fun_eq_card R]
   exact (Submodule.minorsIdeal_map_le _ _ _).trans_eq (Submodule.minorsIdeal_prod_top N p)
 
-/-- Adjoining a single generator `x` to a submodule `N` shifts its minors ideals by at most one:
-every `(p + 1) × (p + 1)` minor of `N ⊔ R ∙ x` lies in `N.minorsIdeal p`. -/
+/-- Adjoining a single generator {lean}`x` to a submodule {lean}`N` shifts its minors ideals by at
+most one: every $`(p + 1) \times (p + 1)` minor of $`N \sqcup R \cdot x` lies in
+{lean}`N.minorsIdeal p`. -/
 theorem minorsIdeal_sup_span_singleton_succ_le (N : Submodule R F) (x : F) (p : ℕ) :
     (N ⊔ R ∙ x).minorsIdeal (p + 1) ≤ N.minorsIdeal p := by
   simpa [Set.range_const] using minorsIdeal_sup_span_range_add_le N (fun _ : Unit ↦ x) p
 
-/-- The `p × p` minors ideal of the span of fewer than `p` vectors vanishes. -/
+/-- The $`p \times p` minors ideal of the span of fewer than {lean}`p` vectors vanishes. -/
 theorem minorsIdeal_span_range_eq_bot_of_lt {ι : Type*} [Finite ι] {p : ℕ}
     (h : Nat.card ι < p) (v : ι → F) :
     (Submodule.span R (Set.range v)).minorsIdeal p = ⊥ := by
@@ -117,8 +130,9 @@ theorem minorsIdeal_span_range_eq_bot_of_lt {ι : Type*} [Finite ι] {p : ℕ}
     _ ≤ (⊥ : Submodule R F).minorsIdeal (q + 1) := minorsIdeal_sup_span_range_add_le ⊥ v (q + 1)
     _ = ⊥ := minorsIdeal_bot q
 
-/-- **Adjoining a multiple of the unit submodule.** Adding `I • F` to a submodule `N` adds at most
-`I` to its minors ideals: each minor of `N ⊔ I • F` agrees modulo `I` with a minor of `N`. -/
+/-- *Adjoining a multiple of the unit submodule.* Adding $`I \cdot F` to a submodule {lean}`N` adds
+at most {lean}`I` to its minors ideals: each minor of $`N \sqcup I \cdot F` agrees modulo {lean}`I`
+with a minor of {lean}`N`. -/
 theorem minorsIdeal_sup_smul_top_le (N : Submodule R F) (I : Ideal R) (p : ℕ) :
     (N ⊔ I • (⊤ : Submodule R F)).minorsIdeal p ≤ N.minorsIdeal p ⊔ I := by
   refine minorsIdeal_le_iff.2 fun f v hv ↦ ?_
@@ -135,8 +149,9 @@ theorem minorsIdeal_sup_smul_top_le (N : Submodule R F) (I : Ideal R) (p : ℕ) 
     simp [← hnm, Ideal.Quotient.eq_zero_iff_mem.2 (hfm i j)]
   simpa using add_mem_sup (det_mem_minorsIdeal f hn) hdet
 
-/-- **Minors of `N ⊔ I • F`.** Every `p × p` minor of `N ⊔ I • F` lies in
-`⨆ j ≤ p, I ^ j * N.minorsIdeal (p - j)`. This refines `Submodule.minorsIdeal_sup_smul_top_le`. -/
+/-- *Minors of $`N \sqcup I \cdot F`.* Every $`p \times p` minor of $`N \sqcup I \cdot F` lies in
+{lean}`⨆ j ≤ p, I ^ j * N.minorsIdeal (p - j)`. This refines
+{name}`Submodule.minorsIdeal_sup_smul_top_le`. -/
 theorem minorsIdeal_sup_smul_top_le_iSup (N : Submodule R F) (I : Ideal R) (p : ℕ) :
     (N ⊔ I • (⊤ : Submodule R F)).minorsIdeal p ≤ ⨆ j ≤ p, I ^ j * N.minorsIdeal (p - j) := by
   classical
@@ -175,15 +190,15 @@ theorem minorsIdeal_sup_smul_top_le_iSup (N : Submodule R F) (I : Ideal R) (p : 
   exact (le_iSup₂ (f := fun j (_ : j ≤ p) ↦ I ^ j * N.minorsIdeal (p - j)) S.card
     (S.card_le_univ.trans_eq (Fintype.card_fin p))) (Ideal.mul_mem_mul hc hu)
 
-/-- If a submodule `N` is contained in the span of fewer than `p` vectors, its `p × p` minors ideal
-vanishes. -/
+/-- If a submodule {lean}`N` is contained in the span of fewer than {lean}`p` vectors, its
+$`p \times p` minors ideal vanishes. -/
 theorem minorsIdeal_eq_bot_of_le_span_range {ι : Type*} [Finite ι] {N : Submodule R F} {p : ℕ}
     {v : ι → F} (hN : N ≤ Submodule.span R (Set.range v)) (hp : Nat.card ι < p) :
     N.minorsIdeal p = ⊥ :=
   le_bot_iff.mp <| (minorsIdeal_mono hN p).trans_eq (minorsIdeal_span_range_eq_bot_of_lt hp v)
 
-/-- A determinant `det (f j (w i))` whose rows lie in `N` except for rows equal to `x` lies in the
-colon ideal `N.minorsIdeal p : a` as soon as `a • x ∈ N`. -/
+/-- A determinant $`\det(f(j, w(i)))` whose rows lie in {lean}`N` except for rows equal to {lean}`x`
+lies in the colon ideal {lean}`(N.minorsIdeal p).colon {a}` as soon as $`a \cdot x \in N`. -/
 private theorem det_mem_colon_of_mem_insert {N : Submodule R F} {x : F} {a : R} (hax : a • x ∈ N)
     {p : ℕ} (f : Fin p → Module.Dual R F) {w : Fin p → F} (hw : ∀ i, w i ∈ insert x (N : Set F)) :
     (Matrix.of fun i j ↦ f j (w i)).det ∈ (N.minorsIdeal p).colon {a} := by
@@ -213,8 +228,8 @@ private theorem det_mem_colon_of_mem_insert {N : Submodule R F} {x : F} {a : R} 
     push Not at hx
     exact Ideal.mul_mem_left _ _ (det_mem_minorsIdeal f fun i ↦ (hw i).resolve_left (hx i))
 
-/-- **Adjoining one generator.** The colon ideal `N : x` multiplies the minors of `N ⊔ R ∙ x` into
-those of `N`. -/
+/-- *Adjoining one generator.* The colon ideal $`N : x` multiplies the minors of
+$`N \sqcup R \cdot x` into those of {lean}`N`. -/
 theorem colon_mul_minorsIdeal_sup_span_singleton_le (N : Submodule R F) (x : F) (p : ℕ) :
     N.colon {x} * (N ⊔ R ∙ x).minorsIdeal p ≤ N.minorsIdeal p := by
   -- By multilinearity, a minor of `N ⊔ R ∙ x` is a combination of minors whose rows lie in `N` or
@@ -228,10 +243,12 @@ theorem colon_mul_minorsIdeal_sup_span_singleton_le (N : Submodule R F) (x : F) 
   exact minorsIdeal_le_iff.2 fun f v hv ↦ TauCeti.det_mem_of_mem_span f (fun i ↦ hspan ▸ hv i)
     fun _ hw ↦ det_mem_colon_of_mem_insert (mem_colon_singleton.1 ha) f hw
 
-/-- **Adjoining generators in a triangle.** Let `I` be a finite subset of a linear order and `w` a
-family of vectors. Adjoin the `w j`, `j ∈ I`, to `N` one at a time in increasing order of `j`: the
-product over `j ∈ I` of the colon ideals at `w j` of the submodules reached before `w j` multiplies
-the minors of `N ⊔ span R (w '' I)` into those of `N`. -/
+/-- *Adjoining generators in a triangle.* Let {lean}`I` be a finite subset of a linear order and
+{lean}`w` a family of vectors. Adjoin the $`w(j)`, $`j \in I`, to {lean}`N` one at a time in
+increasing order of $`j`: the product over $`j \in I` of the colon ideals at $`w(j)` of the
+submodules reached before $`w(j)` multiplies the minors of {lean}`N ⊔ span R (w '' I)` into those of
+{lean}`N`.
+-/
 theorem prod_colon_mul_minorsIdeal_sup_span_image_le {J : Type*} [LinearOrder J]
     (N : Submodule R F) (w : J → F) (I : Finset J) (p : ℕ) :
     (∏ j ∈ I, (N ⊔ span R (w '' {i | i ∈ I ∧ i < j})).colon {w j}) *

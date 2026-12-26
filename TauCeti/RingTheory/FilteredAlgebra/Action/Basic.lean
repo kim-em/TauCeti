@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.CompletedGroup.Basic
 public import TauCeti.RingTheory.FilteredAlgebra.Completion
 
+set_option doc.verso true
+
 /-!
 # Compatible actions on filtered ring completions
 
@@ -17,13 +19,15 @@ to ring automorphisms, characterized by its projections. Every completion ideal 
 and reflected, an element of the group filtration moves each element only in the next order,
 and the action is faithful as soon as every finite-order action is.
 
-The construction uses `AlgFiltration.lift` for the compatible endomorphisms and the group
-structure of Mathlib's `RingAut`. It needs no surjectivity of the group transitions,
-separatedness of the filtered ring, or assumption that the actions arise from exponentials.
+The construction uses {name (full := TauCeti.AlgFiltration.lift)}`AlgFiltration.lift` for the
+compatible endomorphisms and the group structure of Mathlib's {name}`RingAut`. It needs no
+surjectivity of the group transitions, separatedness of the filtered ring, or assumption that the
+actions arise from exponentials.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`,
-`Mei/RingTheory/FilteredAlgebra/Action.lean` (Apache 2.0), at the level of rings.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca,
+[Mei/RingTheory/FilteredAlgebra/Action.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/RingTheory/FilteredAlgebra/Action.lean)
+(Apache 2.0), at the level of rings.
 -/
 
 public section
@@ -43,7 +47,7 @@ variable {A : Type*} [Ring A] (F : TauCeti.AlgFiltration A) {G : ℕᵒᵖ ⥤ G
 
 include hρ
 
-/-- The endomorphism of the completion acting at order `k` by `ρ k` of the order-`k`
+/-- The endomorphism of the completion acting at order $`k` by $`\rho k` of the order-$`k`
 component of a completed group element. -/
 private def actionHom (g : TauCeti.completedGroup G) : F.completion →+* F.completion :=
   F.lift (fun k => (ρ k (CompletedGroup.projection k g)).toRingHom.comp (F.projection k))
@@ -76,7 +80,7 @@ def completedAction : TauCeti.completedGroup G →* RingAut F.completion where
   map_one' := RingEquiv.ext fun x => by simp [actionHom_one]
   map_mul' g g' := RingEquiv.ext fun x => by simp [actionHom_mul]
 
-/-- The action at order `k` depends only on the order-`k` group and ring components. -/
+/-- The action at order {lean}`k` depends only on the order-{lean}`k` group and ring components. -/
 @[simp]
 theorem projection_completedAction (g : TauCeti.completedGroup G) (x : F.completion)
     (k : ℕ) :

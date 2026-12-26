@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sub-dp-ideals
 
-This file supplements `Mathlib.RingTheory.DividedPowers.SubDPIdeal` with stability of positive
-ordinary powers of a divided power ideal and a span-induction criterion for divided powers in
-multiplicative ideal families. It also shows how to factor divided power morphisms through
+This file supplements {module}`Mathlib.RingTheory.DividedPowers.SubDPIdeal` with stability of
+positive ordinary powers of a divided power ideal and a span-induction criterion for divided powers
+in multiplicative ideal families. It also shows how to factor divided power morphisms through
 sub-dp-ideals.
 
 ## Main results
 
-* `DividedPowers.IsDPMorphism.codRestrict`: a divided power morphism factors through any
+* {forward}`DividedPowers.IsDPMorphism.codRestrict`: a divided power morphism factors through any
   sub-dp-ideal of the target containing the image of the source ideal.
-* `DividedPowers.isSubDPIdeal_pow`: every positive power `I ^ e` (`e ≠ 0`) of a divided power
-  ideal `(I, hI)` is a sub-dp-ideal of `(I, hI)`.
-* `DividedPowers.dpow_mem_of_mem_span_of_mul_le`: if `A : ℕ → Ideal R` satisfies `A 0 = ⊤` and
-  `A i * A j ≤ A (i + j)`, and `hI.dpow k s ∈ A k` on a generating set `S ⊆ I`, then
-  `hI.dpow k x ∈ A k` for all `x ∈ Ideal.span S`.
+* {forward}`DividedPowers.isSubDPIdeal_pow`: every positive power $`I^e` ($`e \ne 0`) of a divided
+  power ideal $`(I, hI)` is a sub-dp-ideal of $`(I, hI)`.
+* {forward}`DividedPowers.dpow_mem_of_mem_span_of_mul_le`: if
+  $`A : \mathbb{N} \to \operatorname{Ideal}(R)` satisfies $`A 0 = \top` and
+  $`A(i) \cdot A(j) \le A(i + j)`, and $`\operatorname{dpow}_{hI}(k, s) \in A(k)` on a generating
+  set $`S \subseteq I`, then $`\operatorname{dpow}_{hI}(k, x) \in A(k)`
+  for all $`x \in \operatorname{span}(S)`.
 -/
 
 public section
@@ -39,8 +44,8 @@ theorem IsDPMorphism.codRestrict {A B : Type*} [CommSemiring A] [CommSemiring B]
   refine ⟨hle, fun a ha ↦ ?_⟩
   rw [IsSubDPIdeal.dpow_eq_of_mem ε hJ (hle (Ideal.mem_map_of_mem f ha)), hf.dpow_comp a ha]
 
-/-- Every positive power `I ^ e` (`e ≠ 0`) of a divided power ideal `(I, hI)` is a sub-dp-ideal
-of `(I, hI)`. -/
+/-- Every positive power $`I^e` ($`e \ne 0`) of a divided power ideal {lean}`(I, hI)` is a
+sub-dp-ideal of {lean}`(I, hI)`. -/
 theorem isSubDPIdeal_pow {A : Type*} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I)
     {e : ℕ} (he : e ≠ 0) : hI.IsSubDPIdeal (I ^ e) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero he
@@ -70,9 +75,9 @@ theorem IsSubDPIdeal.dpow_sub_mem_pow {A : Type*} [CommRing A] {I J : Ideal A}
       rwa [inf_of_le_left h.isSubideal]
     exact (isSubDPIdeal_inf_iff hI).mp h' hx hy hxy
 
-/-- If `A : ℕ → Ideal R` satisfies `A 0 = ⊤` and `A i * A j ≤ A (i + j)`, and
-`hI.dpow k s ∈ A k` for all `k` and all generators `s ∈ S ⊆ I`, then `hI.dpow k x ∈ A k`
-for all `x ∈ Ideal.span S`. -/
+/-- If {lean}`A : ℕ → Ideal R` satisfies {lean}`A 0 = ⊤` and $`A(i) \cdot A(j) \le A(i + j)`, and
+$`\operatorname{dpow}_{hI}(k, s) \in A(k)` for all {lean}`k` and all generators
+$`s \in S \subseteq I`, then {lean}`hI.dpow k x ∈ A k` for all {lean}`x ∈ Ideal.span S`. -/
 theorem dpow_mem_of_mem_span_of_mul_le {R : Type*} [CommSemiring R] {I : Ideal R}
     (hI : DividedPowers I) {A : ℕ → Ideal R} (hA0 : A 0 = ⊤)
     (hAmul : ∀ i j, A i * A j ≤ A (i + j)) {S : Set R} (hSI : S ⊆ (I : Set R))

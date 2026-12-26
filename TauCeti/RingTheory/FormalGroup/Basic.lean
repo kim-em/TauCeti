@@ -10,30 +10,36 @@ public import Mathlib.RingTheory.FormalGroup.Basic
 import TauCeti.RingTheory.MvPowerSeries.Order
 -- Proof-only: the coefficients of `f(Y, X)`.
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of formal group laws
 
-Mathlib states commutativity of a formal group law `F(X, Y)` as the identity `F(X, Y) = F(Y, X)`
-of power series. This file records its coefficientwise form: the coefficient of `XⁱYʲ` in `F`
-equals that of `XʲYⁱ`. It also records the lowest-order effect of perturbing an argument of a
-formal group law: since `F(X, Y) = X + Y + ⋯`, perturbing `x` or `y` by a series `e` of order at
-least `n ≥ 1` adds `e` to `F(x, y)`, up to terms of degree greater than `n`. Finally, since
-`F(0, Y) = Y`, a formal group law is `Y + X G(X, Y)` with `G(0, 0) = 1`; this is what makes the
-difference `F(x, y) - y` of two points a unit multiple of `x`.
+Mathlib states commutativity of a formal group law $`F(X, Y)` as the identity $`F(X, Y) = F(Y, X)`
+of power series. This file records its coefficientwise form: the coefficient of $`X^iY^j` in $`F`
+equals that of $`X^jY^i`. It also records the lowest-order effect of perturbing an argument of a
+formal group law: since $`F(X, Y) = X + Y + \cdots`, perturbing $`x` or $`y` by a series $`e` of
+order at least $`n \ge 1` adds $`e` to $`F(x, y)`, up to terms of degree greater than $`n`. Finally,
+since $`F(0, Y) = Y`, a formal group law is $`Y + X G(X, Y)` with $`G(0, 0) = 1`; this is what makes
+the difference $`F(x, y) - y` of two points a unit multiple of $`x`.
 
 ## Main results
 
-* `FormalGroup.coeff_single_zero`, `FormalGroup.coeff_single_one`: the coefficients of `Xⁿ` and
-  `Yⁿ` in a formal group law are `1` for `n = 1` and `0` otherwise.
-* `FormalGroup.coeff_comm`: the coefficients of a commutative formal group law are symmetric.
-* `FormalGroup.le_order_subst_add_left_sub`, `FormalGroup.le_order_subst_add_right_sub`:
-  `F(x + e, y) ≡ F(x, y) + e` and `F(x, y + e) ≡ F(x, y) + e` modulo terms of degree greater than
-  `n`, for `e` of order at least `n ≥ 1`.
-* `FormalGroup.exists_eq_X_one_add_X_zero_mul`, `FormalGroup.exists_subst_sub_eq_mul`:
-  `F(X, Y) = Y + X G(X, Y)` with `G(0, 0) = 1`, so `F(x, y) - y` is `x` times a unit.
-* `FormalGroup.le_order_subst_pair_sub`: if `F, G` and `(a₁, a₂), (b₁, b₂)` agree below degree `M`,
-  then `F(a₁, a₂)` and `G(b₁, b₂)` agree below degree `M`.
+* {forward}`FormalGroup.coeff_single_zero`, {forward}`FormalGroup.coeff_single_one`: the
+  coefficients of $`X^n` and $`Y^n` in a formal group law are $`1` for $`n = 1` and $`0` otherwise.
+* {forward}`FormalGroup.coeff_comm`: the coefficients of a commutative formal group law are
+  symmetric.
+* {forward}`FormalGroup.le_order_subst_add_left_sub`,
+  {forward}`FormalGroup.le_order_subst_add_right_sub`: $`F(x + e, y) \equiv F(x, y) + e` and
+  $`F(x, y + e) \equiv F(x, y) + e` modulo terms of degree greater than $`n`, for $`e` of order at
+  least $`n \ge 1`.
+* {forward}`FormalGroup.exists_eq_X_one_add_X_zero_mul`,
+  {forward}`FormalGroup.exists_subst_sub_eq_mul`: $`F(X, Y) = Y + X G(X, Y)` with $`G(0, 0) = 1`, so
+  $`F(x, y) - y` is $`x` times a unit.
+* {forward}`FormalGroup.le_order_subst_pair_sub`: if $`F, G` and $`(a_1, a_2), (b_1, b_2)` agree
+  below degree $`M`, then $`F(a_1, a_2)` and $`G(b_1, b_2)` agree below degree $`M`.
 -/
 
 public section
@@ -44,20 +50,20 @@ variable {A : Type*} [CommRing A]
 
 namespace FormalGroup
 
-/-- The coefficient of `Xⁿ` in a formal group law `F(X, Y)`: since `F(X, 0) = X`, it is `1` for
-`n = 1` and `0` otherwise. -/
+/-- The coefficient of $`X^n` in a formal group law $`F(X, Y)`: since $`F(X, 0) = X`, it is $`1` for
+$`n = 1` and $`0` otherwise. -/
 theorem coeff_single_zero (F : FormalGroup A) (n : ℕ) :
     coeff (single 0 n) F.toPowerSeries = if n = 1 then 1 else 0 := by
   rw [← coeff_subst_X_zero, ← Xzero, Xzero_eq_X, PowerSeries.coeff_X]
 
-/-- The coefficient of `Yⁿ` in a formal group law `F(X, Y)`: since `F(0, Y) = Y`, it is `1` for
-`n = 1` and `0` otherwise. -/
+/-- The coefficient of $`Y^n` in a formal group law $`F(X, Y)`: since $`F(0, Y) = Y`, it is $`1` for
+$`n = 1` and $`0` otherwise. -/
 theorem coeff_single_one (F : FormalGroup A) (n : ℕ) :
     coeff (single 1 n) F.toPowerSeries = if n = 1 then 1 else 0 := by
   rw [← coeff_subst_zero_X, ← zeroX, zeroX_eq_X, PowerSeries.coeff_X]
 
-/-- The coefficients of a commutative formal group law are symmetric: the coefficient of `XⁱYʲ`
-equals that of `XʲYⁱ`. -/
+/-- The coefficients of a commutative formal group law are symmetric: the coefficient of $`X^iY^j`
+equals that of $`X^jY^i`. -/
 theorem coeff_comm (F : FormalGroup A) [F.IsComm] (i j : ℕ) :
     coeff (single 0 i + single 1 j) F.toPowerSeries =
       coeff (single 0 j + single 1 i) F.toPowerSeries := by
@@ -68,8 +74,8 @@ section Perturbation
 
 variable (F : FormalGroup A) {σ : Type*} {x y e : MvPowerSeries σ A}
 
-/-- Perturbing the `i`-th argument of `F` by a series `e` of order at least `n ≥ 1` adds `e` to
-`F(x, y)`, up to terms of degree greater than `n`. -/
+/-- Perturbing the {lean}`i`-th argument of {lean}`F` by a series {lean}`e` of order at least
+$`n \ge 1` adds {lean}`e` to $`F(x, y)`, up to terms of degree greater than {lean}`n`. -/
 private theorem le_order_subst_update_add_sub (hx : constantCoeff x = 0)
     (hy : constantCoeff y = 0) (i : Fin 2) {n : ℕ} (hn : n ≠ 0) (he : n ≤ e.order) :
     ((n + 1 : ℕ) : ℕ∞) ≤ (F.toPowerSeries.subst (Function.update ![x, y] i (![x, y] i + e)) -
@@ -82,8 +88,8 @@ private theorem le_order_subst_update_add_sub (hx : constantCoeff x = 0)
     exacts [F.lin_coeff_X, F.lin_coeff_Y]
   rwa [hi, map_one, one_smul] at h
 
-/-- Perturbing the first argument of `F` by a series `e` of order at least `n ≥ 1` adds `e` to
-`F(x, y)`, up to terms of degree greater than `n`. -/
+/-- Perturbing the first argument of {lean}`F` by a series {lean}`e` of order at least $`n \ge 1`
+adds {lean}`e` to $`F(x, y)`, up to terms of degree greater than {lean}`n`. -/
 theorem le_order_subst_add_left_sub (hx : constantCoeff x = 0) (hy : constantCoeff y = 0)
     {n : ℕ} (hn : n ≠ 0) (he : n ≤ e.order) :
     ((n + 1 : ℕ) : ℕ∞) ≤
@@ -92,8 +98,8 @@ theorem le_order_subst_add_left_sub (hx : constantCoeff x = 0) (hy : constantCoe
   funext j
   fin_cases j <;> simp
 
-/-- Perturbing the second argument of `F` by a series `e` of order at least `n ≥ 1` adds `e` to
-`F(x, y)`, up to terms of degree greater than `n`. -/
+/-- Perturbing the second argument of {lean}`F` by a series {lean}`e` of order at least $`n \ge 1`
+adds {lean}`e` to $`F(x, y)`, up to terms of degree greater than {lean}`n`. -/
 theorem le_order_subst_add_right_sub (hx : constantCoeff x = 0) (hy : constantCoeff y = 0)
     {n : ℕ} (hn : n ≠ 0) (he : n ≤ e.order) :
     ((n + 1 : ℕ) : ℕ∞) ≤
@@ -104,9 +110,9 @@ theorem le_order_subst_add_right_sub (hx : constantCoeff x = 0) (hy : constantCo
 
 end Perturbation
 
-/-- If two formal group laws `F` and `G` agree below degree `M`, and pairs of series `(a₁, a₂)` and
-`(b₁, b₂)` with zero constant coefficient agree below degree `M`, then `F(a₁, a₂)` and `G(b₁, b₂)`
-agree below degree `M`. -/
+/-- If two formal group laws {lean}`F` and {lean}`G` agree below degree {lean}`M`, and pairs of
+series $`(a_1, a_2)` and $`(b_1, b_2)` with zero constant coefficient agree below degree {lean}`M`,
+then $`F(a_1, a_2)` and $`G(b_1, b_2)` agree below degree {lean}`M`. -/
 theorem le_order_subst_pair_sub {F G : FormalGroup A} {M : ℕ}
     (hFG : (M : ℕ∞) ≤ (F.toPowerSeries - G.toPowerSeries).order)
     {σ : Type*} {a₁ a₂ b₁ b₂ : MvPowerSeries σ A}
@@ -137,8 +143,8 @@ theorem le_order_subst_pair_sub {F G : FormalGroup A} {M : ℕ}
       (H := G.toPowerSeries) (k := 1) (one_le_order_iff_constCoeff_eq_zero.mpr G.zero_constantCoeff)
       ha hb ha' hb' (Fin.forall_fin_two.mpr ⟨h₁, h₂⟩)
 
-/-- A formal group law has the form `F(X, Y) = Y + X G(X, Y)` with `G(0, 0) = 1`, since
-`F(0, Y) = Y` and the coefficient of `X` is `1`. -/
+/-- A formal group law has the form $`F(X, Y) = Y + X G(X, Y)` with $`G(0, 0) = 1`, since
+$`F(0, Y) = Y` and the coefficient of {name}`X` is $`1`. -/
 theorem exists_eq_X_one_add_X_zero_mul (F : FormalGroup A) :
     ∃ G : MvPowerSeries (Fin 2) A, constantCoeff G = 1 ∧ F.toPowerSeries = X 1 + X 0 * G := by
   classical
@@ -155,8 +161,8 @@ theorem exists_eq_X_one_add_X_zero_mul (F : FormalGroup A) :
   simp [FormalGroup.coeff_single_zero, coeff_X, Finsupp.single_eq_single_iff] at h
   exact h.symm
 
-/-- Substituting series `x, y` without constant term into a formal group law, `F(x, y) - y` is the
-product of `x` with a series of constant coefficient `1`. -/
+/-- Substituting series $`x, y` without constant term into a formal group law, $`F(x, y) - y` is the
+product of {lean}`x` with a series of constant coefficient $`1`. -/
 theorem exists_subst_sub_eq_mul (F : FormalGroup A) {σ : Type*} {x y : MvPowerSeries σ A}
     (hx : constantCoeff x = 0) (hy : constantCoeff y = 0) :
     ∃ u : MvPowerSeries σ A, constantCoeff u = 1 ∧ F.toPowerSeries.subst ![x, y] - y = x * u := by

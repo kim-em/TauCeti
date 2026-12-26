@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import Mathlib.RingTheory.Support
 public import Mathlib.RingTheory.Flat.LocallyFree
 
+set_option doc.verso true
+
 /-!
 # Local generators of finite flat modules
 
@@ -40,8 +42,9 @@ theorem linearIndependent_of_span_eq_top_of_rankAtStalk {A M ι : Type*} [CommRi
   simp [hM]
 
 attribute [local instance] Module.free_of_flat_of_isLocalRing in
-/-- From a spanning family of a finite flat module of rank `d` at `p`, one can select `d`
-elements whose cokernel has annihilator not contained in `p`. Thus they generate near `p`. -/
+/-- From a spanning family of a finite flat module of rank {lean}`d` at {lean}`p`, one can select
+{lean}`d` elements whose cokernel has annihilator not contained in {lean}`p`. Thus they generate
+near {lean}`p`. -/
 theorem exists_generators_annihilator_not_le {A M ι : Type*} [CommRing A] [AddCommGroup M]
     [Module A M] [Module.Finite A M] [Module.Flat A M] (u : ι → M)
     (hu : Submodule.span A (Set.range u) = ⊤) (p : PrimeSpectrum A) {d : ℕ}

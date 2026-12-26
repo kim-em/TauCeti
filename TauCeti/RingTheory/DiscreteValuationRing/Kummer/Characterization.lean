@@ -23,49 +23,53 @@ import TauCeti.RingTheory.Localization.AtPrime.FractionRing
 import TauCeti.RingTheory.Localization.Defs
 import TauCeti.RingTheory.Localization.Integral
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer elimination and characterization of tamely ramified extensions
 
-Let `A` be a discrete valuation ring with fraction field `K` and uniformizer `π`, and let `L / K`
-be a finite separable extension. This file proves that adjoining an `n`-th root of `π`, where `n`
-is a multiple of every ramification index of `L` over `A`, eliminates tame ramification (Stacks,
-Lemma 15.116.4 (0BRM), finite separable case) and deduces the Kummer characterization of tame
-ramification (Stacks, Lemma 15.116.7 (0EXW)).
+Let $`A` be a discrete valuation ring with fraction field $`K` and uniformizer $`\pi`, and let
+$`L / K` be a finite separable extension. This file proves that adjoining an $`n`-th root of $`\pi`,
+where $`n` is a multiple of every ramification index of $`L` over $`A`, eliminates tame ramification
+(Stacks, Lemma 15.116.4 (0BRM), finite separable case) and deduces the Kummer characterization of
+tame ramification (Stacks, Lemma 15.116.7 (0EXW)).
 
 The elimination step follows SGA 1, Exposé X, Lemme 3.6 via the local structure of the Abhyankar
-model (`TauCeti.exists_algEquiv_localization_abhyankarModel`). If `L / K` is tamely ramified with
-respect to `A` and `n` is a multiple of every ramification index over `A`, passing to any factor
-field `E` of `K₁ ⊗[K] L` for a Kummer extension `K₁ = K(α₀)` (`α₀ ^ n = π`) produces a finite
-separable extension `E / K₁` that is unramified with respect to the discrete valuation ring
-`integralClosure A K₁`
-(`TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_of_surjective_of_pow_eq_of_irreducible`):
-each localization of the integral closure of `A[α₀]` in `E` at a maximal ideal is isomorphic to a
-localization of the Abhyankar model over the corresponding discrete valuation ring of `L`, so `α₀`
-remains a uniformizer there and the residue extension remains separable. Taking `e₀` to be the
-common tame exponent
-(`TauCeti.Algebra.IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd`) gives an
-exponent invertible in `κ_A`, and any further tame multiple `d * e₀` works the same way inside a
-separable closure. Together with the converse
-`TauCeti.IsDiscreteValuationRing.isTamelyRamifiedWRT_of_isUnramifiedWRT_of_pow_eq_of_irreducible`,
-this gives the three-way equivalence of Lemma 15.116.7 (`TauCeti.Algebra.isTamelyRamifiedWRT_tfae`).
+model ({name}`TauCeti.exists_algEquiv_localization_abhyankarModel`). If $`L / K` is tamely ramified
+with respect to $`A` and $`n` is a multiple of every ramification index over $`A`, passing to any
+factor field $`E` of $`K_1 \otimes_{K} L` for a Kummer extension $`K_1 = K(\alpha_0)`
+($`\alpha_0^n = \pi`) produces a finite separable extension $`E / K_1` that is unramified with
+respect to the discrete valuation ring $`\operatorname{integralClosure}(A, K_1)`
+({forward}`TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_of_surjective_of_pow_eq_of_irreducible`):
+each localization of the integral closure of $`A[\alpha_0]` in $`E` at a maximal ideal is isomorphic
+to a localization of the Abhyankar model over the corresponding discrete valuation ring of $`L`, so
+$`\alpha_0` remains a uniformizer there and the residue extension remains separable. Taking $`e_0`
+to be the common tame exponent
+({name}`TauCeti.Algebra.IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd`) gives an
+exponent invertible in $`\kappa_A`, and any further tame multiple $`d \cdot e_0` works the same way
+inside a separable closure. Together with the converse
+{name}`TauCeti.IsDiscreteValuationRing.isTamelyRamifiedWRT_of_isUnramifiedWRT_of_pow_eq_of_irreducible`,
+this gives the three-way equivalence of Lemma 15.116.7
+({forward}`TauCeti.Algebra.isTamelyRamifiedWRT_tfae`).
 
 ## Main results
 
-* `TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_of_surjective_of_pow_eq_of_irreducible`,
-  `TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_of_pow_eq_of_irreducible`, and
-  `TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_adjoin_of_pow_eq_of_irreducible`: adjoining
-  an `n`-th root of a uniformizer, where every ramification index of `L` over `A` divides `n`,
-  eliminates tame ramification on every factor field of the base change.
-* `TauCeti.Algebra.isTamelyRamifiedWRT_tfae`,
-  `TauCeti.Algebra.isTamelyRamifiedWRT_iff_exists_kummer`,
-  `TauCeti.Algebra.isTamelyRamifiedWRT_iff_exists_forall_kummer`, and
-  `TauCeti.Algebra.isTamelyRamifiedWRT_iff_exists_adjoin_root`: the Kummer characterizations of
-  tame ramification (Stacks, Lemma 15.116.7).
+* {forward}`TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_of_surjective_of_pow_eq_of_irreducible`,
+  {forward}`TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_of_pow_eq_of_irreducible`, and
+  {forward}`TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_adjoin_of_pow_eq_of_irreducible`:
+  adjoining an $`n`-th root of a uniformizer, where every ramification index of $`L` over $`A`
+  divides $`n`, eliminates tame ramification on every factor field of the base change.
+* {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_tfae`,
+  {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_iff_exists_kummer`,
+  {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_iff_exists_forall_kummer`, and
+  {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_iff_exists_adjoin_root`: the Kummer
+  characterizations of tame ramification (Stacks, Lemma 15.116.7).
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé X, Lemme 3.6.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé X, Lemme 3.6.
 * [Stacks Project, Lemma 15.116.4](https://stacks.math.columbia.edu/tag/0BRM).
 * [Stacks Project, Lemma 15.116.7](https://stacks.math.columbia.edu/tag/0EXW).
 -/
@@ -83,10 +87,10 @@ section EliminateRamification
 
 attribute [local instance] Localization.AtPrime.algebraOfLiesOver
 
-/-- Local Abhyankar elimination step at a single maximal ideal `M'` of `C'` lying over the closed
-point of `A₁`: localizing `C` at `M' ∩ C` and `C'` at `M'` puts `M'` in the setting of
-`TauCeti.exists_algEquiv_localization_abhyankarModel`, yielding ramification index one and
-separable residue extension over `A₁`. -/
+/-- Local Abhyankar elimination step at a single maximal ideal {lean}`M'` of {lean}`C'` lying over
+the closed point of {lean}`A₁`: localizing {lean}`C` at $`M' \cap C` and {lean}`C'` at {lean}`M'`
+puts {lean}`M'` in the setting of {name}`TauCeti.exists_algEquiv_localization_abhyankarModel`,
+yielding ramification index one and separable residue extension over {lean}`A₁`. -/
 private theorem ramificationIdx_eq_one_and_isSeparable_at_maximal
     {A K L A₁ C C' E : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [Field K] [Algebra A K] [IsFractionRing A K]
@@ -179,17 +183,18 @@ variable {A K L : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
   [FiniteDimensional K L] [Algebra.IsSeparable K L]
 
-/-- **Eliminating tame ramification on a factor of a Kummer base change.** Let `L / K` be a finite
-separable extension tamely ramified with respect to a discrete valuation ring `A` with fraction
-field `K` and uniformizer `π`, and let `n` be a multiple of every ramification index of `L` over
-`A`. If `K₁ = K(α₀)` is generated over `K` by an `n`-th root `α₀` of `π` and `E` is any field
-receiving a surjective `K₁`-algebra homomorphism from `K₁ ⊗[K] L`, then `integralClosure A K₁` is a
-discrete valuation ring and `E` is a finite separable extension of `K₁` that is unramified with
-respect to `integralClosure A K₁`.
+/-- *Eliminating tame ramification on a factor of a Kummer base change.* Let $`L / K` be a finite
+separable extension tamely ramified with respect to a discrete valuation ring {lean}`A` with
+fraction field {lean}`K` and uniformizer {lean}`π`, and let {lean}`n` be a multiple of every
+ramification index of {lean}`L` over {lean}`A`. If $`K_1 = K(\alpha_0)` is generated over {lean}`K`
+by an {lean}`n`-th root {lean}`α₀` of {lean}`π` and {lean}`E` is any field receiving a surjective
+{lean}`K₁`-algebra homomorphism from $`K_1 \otimes_{K} L`, then {lean}`integralClosure A K₁` is a
+discrete valuation ring and {lean}`E` is a finite separable extension of {lean}`K₁` that is
+unramified with respect to {lean}`integralClosure A K₁`.
 
-No invertibility assumption on `n` itself is needed: `n` may be a wild multiple of the tame
-ramification indices. This is the finite separable case of Abhyankar's lemma for discrete valuation
-rings (SGA 1, Exposé X, Lemme 3.6; Stacks, Lemma 15.116.4 (0BRM)). -/
+No invertibility assumption on {lean}`n` itself is needed: {lean}`n` may be a wild multiple of the
+tame ramification indices. This is the finite separable case of Abhyankar's lemma for discrete
+valuation rings (SGA 1, Exposé X, Lemme 3.6; Stacks, Lemma 15.116.4 (0BRM)). -/
 @[stacks 0BRM "finite separable case, factor field of Kummer base change"]
 theorem IsTamelyRamifiedWRT.isUnramifiedWRT_of_surjective_of_pow_eq_of_irreducible
     (h : IsTamelyRamifiedWRT A L) {π : A} (hπ : Irreducible π) {n : ℕ}
@@ -262,12 +267,13 @@ theorem IsTamelyRamifiedWRT.isUnramifiedWRT_of_surjective_of_pow_eq_of_irreducib
     hfinE, hsepE⟩
 
 variable (K) in
-/-- **Eliminating tame ramification over an adjoined Kummer subfield.** Let `L` be a finite
-separable extension of the fraction field `K` of a discrete valuation ring `A` that is tamely
-ramified with respect to `A`. Let `π` be a uniformizer of `A`, and let `n` be a multiple of every
-ramification index of `L` over `A`. If `E` is generated over `L` by an `n`-th root `β` of `π`, then
-`integralClosure A K(β)` is a discrete valuation ring and `E` is a finite separable extension of
-`K(β)` that is unramified with respect to `integralClosure A K(β)`. -/
+/-- *Eliminating tame ramification over an adjoined Kummer subfield.* Let {lean}`L` be a finite
+separable extension of the fraction field {lean}`K` of a discrete valuation ring {lean}`A` that is
+tamely ramified with respect to {lean}`A`. Let {lean}`π` be a uniformizer of {lean}`A`, and let
+{lean}`n` be a multiple of every ramification index of {lean}`L` over {lean}`A`. If {lean}`E` is
+generated over {lean}`L` by an {lean}`n`-th root {lean}`β` of {lean}`π`, then
+{lean}`integralClosure A K⟮β⟯` is a discrete valuation ring and {lean}`E` is a finite separable
+extension of $`K(\beta)` that is unramified with respect to {lean}`integralClosure A K⟮β⟯`. -/
 @[stacks 0BRM "finite separable case over a Kummer subfield"]
 theorem IsTamelyRamifiedWRT.isUnramifiedWRT_of_pow_eq_of_irreducible
     (h : IsTamelyRamifiedWRT A L) {π : A} (hπ : Irreducible π) {n : ℕ}
@@ -294,11 +300,12 @@ theorem IsTamelyRamifiedWRT.isUnramifiedWRT_of_pow_eq_of_irreducible
     (adjoin_adjoinSimple_gen_eq_top β) _ hψ
 
 variable (K) in
-/-- **Adjoining a root of a uniformizer to eliminate tame ramification.** In an ambient extension
-field `Ω` of `L`, adjoining an `n`-th root `α` of a uniformizer `π` of `A` to both `K` and `L`,
-where every ramification index of `L` over `A` divides `n`, makes `integralClosure A K(α)` a
-discrete valuation ring and `L(α)` a finite separable extension of `K(α)` that is unramified with
-respect to `integralClosure A K(α)`. -/
+/-- *Adjoining a root of a uniformizer to eliminate tame ramification.* In an ambient extension
+field {lean}`Ω` of {lean}`L`, adjoining an {lean}`n`-th root {lean}`α` of a uniformizer {lean}`π` of
+{lean}`A` to both {lean}`K` and {lean}`L`, where every ramification index of {lean}`L` over
+{lean}`A` divides {lean}`n`, makes {lean}`integralClosure A K⟮α⟯` a discrete valuation ring and
+$`L(\alpha)` a finite separable extension of $`K(\alpha)` that is unramified with respect to
+{lean}`integralClosure A K⟮α⟯`. -/
 theorem IsTamelyRamifiedWRT.isUnramifiedWRT_adjoin_of_pow_eq_of_irreducible
     {Ω : Type*} [Field Ω] [Algebra K Ω] [Algebra L Ω]
     [Algebra A Ω] [IsScalarTower K L Ω] [IsScalarTower A K Ω]
@@ -333,8 +340,8 @@ variable {A K : Type*} {L : Type u} [CommRing A] [IsDomain A] [IsDiscreteValuati
   [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
   [FiniteDimensional K L] [Algebra.IsSeparable K L]
 
-/-- Helper packaging `L(α)` inside an abstract separably closed overfield `Ω : Type u` as an
-existential witness for `isTamelyRamifiedWRT_tfae`. -/
+/-- Helper packaging $`L(\alpha)` inside an abstract separably closed overfield {lean}`Ω : Type u`
+as an existential witness for {forward}`isTamelyRamifiedWRT_tfae`. -/
 private theorem exists_kummer_witness_of_dvd {Ω : Type u} [Field Ω] [IsSepClosed Ω] [Algebra L Ω]
     (h : IsTamelyRamifiedWRT A L) {π : A} (hπ : Irreducible π) {n : ℕ}
     (hn_unit : IsUnit (n : A ⧸ maximalIdeal A))
@@ -365,16 +372,17 @@ private theorem exists_kummer_witness_of_dvd {Ω : Type u} [Field Ω] [IsSepClos
     h.isUnramifiedWRT_of_pow_eq_of_irreducible K hπ hdvd hβ (adjoin_adjoinSimple_gen_eq_top α)⟩
 
 variable (K L) in
-/-- **Kummer characterization of tame ramification** (Stacks, Lemma 15.116.7). Let `A` be a
-discrete valuation ring with fraction field `K` and uniformizer `π`, and let `L / K` be a finite
-separable extension. The following are equivalent:
+/-- *Kummer characterization of tame ramification* (Stacks, Lemma 15.116.7). Let {lean}`A` be a
+discrete valuation ring with fraction field {lean}`K` and uniformizer {lean}`π`, and let $`L / K` be
+a finite separable extension. The following are equivalent:
 
-1. `L` is tamely ramified with respect to `A`;
-2. there exist `e ≥ 1` invertible in `κ_A` and an extension `E` of `L` containing an `e`-th root
-   `β` of `π` such that `integralClosure A K(β)` is a discrete valuation ring and `E / K(β)` is
-   finite separable and unramified with respect to `integralClosure A K(β)`;
-3. there exists `e₀ ≥ 1` invertible in `κ_A` such that for every `d` invertible in `κ_A`, clause
-   (2) holds at exponent `d * e₀`. -/
+1. {lean}`L` is tamely ramified with respect to {lean}`A`;
+2. there exist $`e \ge 1` invertible in $`\kappa_A` and an extension $`E` of {lean}`L` containing an
+   $`e`-th root $`\beta` of {lean}`π` such that the integral closure {name}`integralClosure` of $`A`
+   in $`K(\beta)` is a discrete valuation ring and $`E / K(\beta)` is finite separable and
+   unramified with respect to the integral closure {name}`integralClosure` of $`A` in $`K(\beta)`;
+3. there exists $`e_0 \ge 1` invertible in $`\kappa_A` such that for every $`d` invertible in
+   $`\kappa_A`, clause (2) holds at exponent $`d \cdot e_0`. -/
 @[stacks 0EXW]
 theorem isTamelyRamifiedWRT_tfae {π : A} (hπ : Irreducible π) :
     List.TFAE
@@ -415,10 +423,10 @@ theorem isTamelyRamifiedWRT_tfae {π : A} (hπ : Irreducible π) :
   tfae_finish
 
 variable (K) in
-/-- **Kummer characterization of tame ramification, existential form** (Stacks, Lemma 15.116.7,
-(1) ⇔ (2)): `L` is tamely ramified with respect to `A` iff it embeds over `K` into a finite
-separable extension of some tame Kummer extension `K(π ^ (1 / e))` that is unramified with respect
-to the discrete valuation ring `A[π ^ (1 / e)]`. -/
+/-- *Kummer characterization of tame ramification, existential form* (Stacks, Lemma 15.116.7, (1) ⇔
+(2)): {lean}`L` is tamely ramified with respect to {lean}`A` iff it embeds over {lean}`K` into a
+finite separable extension of some tame Kummer extension $`K(\pi^{1 / e})` that is unramified with
+respect to the discrete valuation ring $`A[\pi^{1 / e}]`. -/
 @[stacks 0EXW "(1) ⇔ (2)"]
 theorem isTamelyRamifiedWRT_iff_exists_kummer {π : A} (hπ : Irreducible π) :
     IsTamelyRamifiedWRT A L ↔
@@ -433,9 +441,10 @@ theorem isTamelyRamifiedWRT_iff_exists_kummer {π : A} (hπ : Irreducible π) :
   (isTamelyRamifiedWRT_tfae K L hπ).out 1 2
 
 variable (K) in
-/-- **Kummer characterization of tame ramification, universal-multiple form** (Stacks, Lemma
-15.116.7, (1) ⇔ (3)): `L` is tamely ramified with respect to `A` iff there exists `e₀ ≥ 1`
-invertible in `κ_A` admitting an unramified Kummer witness at every tame multiple `d * e₀`. -/
+/-- *Kummer characterization of tame ramification, universal-multiple form* (Stacks, Lemma 15.116.7,
+(1) ⇔ (3)): {lean}`L` is tamely ramified with respect to {lean}`A` iff there exists $`e_0 \ge 1`
+invertible in $`\kappa_A` admitting an unramified Kummer witness at every tame multiple
+$`d \cdot e_0`. -/
 @[stacks 0EXW "(1) ⇔ (3)"]
 theorem isTamelyRamifiedWRT_iff_exists_forall_kummer {π : A} (hπ : Irreducible π) :
     IsTamelyRamifiedWRT A L ↔
@@ -451,10 +460,12 @@ theorem isTamelyRamifiedWRT_iff_exists_forall_kummer {π : A} (hπ : Irreducible
   (isTamelyRamifiedWRT_tfae K L hπ).out 1 3
 
 variable (K) in
-/-- Inside a separably closed ambient extension `Ω` of `L`, `L` is tamely ramified with respect to
-`A` iff there exist `e ≥ 1` invertible in `κ_A` and an `e`-th root `α ∈ Ω` of `π` such that
-`integralClosure A K(α)` is a discrete valuation ring and `L(α)` is finite, separable, and
-unramified over `K(α)` with respect to `integralClosure A K(α)`. -/
+/-- Inside a separably closed ambient extension {lean}`Ω` of {lean}`L`, {lean}`L` is tamely ramified
+with respect to {lean}`A` iff there exist $`e \ge 1` invertible in $`\kappa_A` and an $`e`-th root
+$`\alpha \in \Omega` of {lean}`π` such that the integral closure {name}`integralClosure` of $`A` in
+$`K(\alpha)` is a discrete valuation ring and $`L(\alpha)` is finite, separable, and unramified over
+$`K(\alpha)` with respect to the integral closure {name}`integralClosure` of $`A` in $`K(\alpha)`.
+-/
 theorem isTamelyRamifiedWRT_iff_exists_adjoin_root (Ω : Type*) [Field Ω] [IsSepClosed Ω]
     [Algebra K Ω] [Algebra L Ω] [Algebra A Ω] [IsScalarTower K L Ω] [IsScalarTower A K Ω]
     {π : A} (hπ : Irreducible π) :

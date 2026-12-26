@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.FilteredAlgebra.Completion
 
+set_option doc.verso true
+
 /-!
 # Maps between filtered ring completions
 
@@ -16,15 +18,15 @@ The induced map computes by the corresponding quotient map at each order and is
 independent of the modulus. Identity and composition therefore give functorial maps
 even when the original homomorphisms preserve different filtration orders.
 
-The construction uses Mathlib's `Ideal.quotientMap` and the compatible-family
-universal property `TauCeti.AlgFiltration.lift`. Rings may be noncommutative, and the
+The construction uses Mathlib's {name}`Ideal.quotientMap` and the compatible-family
+universal property {name}`TauCeti.AlgFiltration.lift`. Rings may be noncommutative, and the
 filtrations need not be separated or adic.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`,
-`Mei/RingTheory/FilteredAlgebra/Map.lean` (Apache 2.0). The first-ideal preservation
-lemma is adapted from the same file at commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+7f1e4c7714fb020473694755ad8748c8f15d0e7f,
+[Mei/RingTheory/FilteredAlgebra/Map.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/RingTheory/FilteredAlgebra/Map.lean)
+(Apache 2.0). The first-ideal preservation lemma is adapted from the same file at commit
+a79c57178cc83666fc244ca6e6eeaa722e9b8bc7.
 -/
 
 public section
@@ -49,7 +51,7 @@ def mapCompletion : F.completion →+* G.completion :=
       rw [← ha]
       simp)
 
-/-- The target order-`k` component uses only the source order-`l k` component. -/
+/-- The target order-{lean}`k` component uses only the source order-{lean}`l k` component. -/
 @[simp]
 theorem projection_mapCompletion (k : ℕ) (x : F.completion) :
     G.projection k (F.mapCompletion G f l hl hf x) =
@@ -128,7 +130,7 @@ theorem mapCompletion_id :
 variable (H : TauCeti.AlgFiltration C) (g : B →+* C) (m : ℕ → ℕ) (hm : Monotone m)
   (hg : ∀ k, G.ideal (m k + 1) ≤ (H.ideal (k + 1)).comap g)
 
-/-- Successive completion maps compose with cutoff modulus `l ∘ m`. -/
+/-- Successive completion maps compose with cutoff modulus $`l \circ m`. -/
 theorem mapCompletion_comp :
     F.mapCompletion H (g.comp f) (l ∘ m) (hl.comp hm)
       (fun k => by

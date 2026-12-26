@@ -11,42 +11,47 @@ public import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
 public import TauCeti.RingTheory.Valuation.AddValuation
 import TauCeti.Algebra.Algebra.Subalgebra.Adjoin
 import TauCeti.RingTheory.LocalRing.FixedPoints.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower-index coset formulas on discrete valuation rings
 
-Let a finite group `G` act faithfully on a discrete valuation ring `B` by `A`-algebra
-automorphisms over a local ring `A` with separable residue extension, and let `H` be a normal
-subgroup. Serre's quotient formula compares Serre's lower index `i_G(σ) = min_x v_B(σ x - x)`
-(`TauCeti.IsLocalRing.lowerIndex`) on `B` and on `B^H`:
+Let a finite group $`G` act faithfully on a discrete valuation ring $`B` by $`A`-algebra
+automorphisms over a local ring $`A` with separable residue extension, and let $`H` be a normal
+subgroup. Serre's quotient formula compares Serre's lower index
+$`i_G(\sigma) = \min_x v_B(\sigma x - x)` ({name}`TauCeti.IsLocalRing.lowerIndex`) on $`B` and on
+$`B^H`:
 
-`e · i_{G/H}(σ H) = ∑_{τ ∈ H} i_G(σ τ)`,
+$`e \cdot i_{G/H}(\sigma H) = \sum_{\tau \in H} i_G(\sigma \tau)`,
 
-where `e` is the ramification index of `B` over `B^H`. Neither completeness of `A` nor finiteness
-of its residue field is assumed. Adapts the coset formula and its counting form from
-`TauCeti/NumberTheory/LocalField/LowerIndex.lean` and
-`TauCeti/NumberTheory/LocalField/Herbrand/Quotient.lean`.
+where $`e` is the ramification index of $`B` over $`B^H`. Neither completeness of $`A` nor
+finiteness of its residue field is assumed. Adapts the coset formula and its counting form from
+{module -checked}`TauCeti.NumberTheory.LocalField.LowerIndex` and
+{module -checked}`TauCeti.NumberTheory.LocalField.Herbrand.Quotient`.
 
 For invariant generators, the displacement formula also applies to nonnormal subgroups and
 to automorphisms that do not preserve the invariant ring.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.addVal_smul_sub_eq_finsum_lowerIndex_of_adjoin_eq_top`: the valuation
-  of the displacement of a generator of the invariants is the sum over the induced automorphism
-  coset, expressed using representatives in the ambient action.
-* `TauCeti.IsLocalRing.addVal_smul_sub_eq_finsum_of_invariant`: the same formula for an invariant
-  element whose displacement divides every invariant displacement.
-* `TauCeti.IsLocalRing.ramificationIdx_mul_lowerIndex_eq_finsum_of_adjoin_eq_top`: the quotient
-  formula `e · i(σ|_C) = ∑_{τ ∈ H} i(σ τ)` for a tower of monogenic discrete valuation rings.
-* `TauCeti.IsLocalRing.ramificationIdx_mul_lowerIndex_mk_eq_finsum` and
-  `TauCeti.IsLocalRing.ramificationIdx_mul_lowerIndex_mk_eq_sum_card`: **Serre's
-  quotient formula** `e · i_{G/H}(σ H) = ∑_{τ ∈ H} i_G(σ τ)` and its counting form
-  `e · i_{G/H}(σ H) = ∑_{k < j} #H_k` over a general local ring `A`.
+* {forward}`TauCeti.IsLocalRing.addVal_smul_sub_eq_finsum_lowerIndex_of_adjoin_eq_top`: the
+  valuation of the displacement of a generator of the invariants is the sum over the induced
+  automorphism coset, expressed using representatives in the ambient action.
+* {forward}`TauCeti.IsLocalRing.addVal_smul_sub_eq_finsum_of_invariant`: the same formula for an
+  invariant element whose displacement divides every invariant displacement.
+* {forward}`TauCeti.IsLocalRing.ramificationIdx_mul_lowerIndex_eq_finsum_of_adjoin_eq_top`: the
+  quotient formula $`e \cdot i(\sigma|_C) = \sum_{\tau \in H} i(\sigma \tau)` for a tower of
+  monogenic discrete valuation rings.
+* {forward}`TauCeti.IsLocalRing.ramificationIdx_mul_lowerIndex_mk_eq_finsum` and
+  {forward}`TauCeti.IsLocalRing.ramificationIdx_mul_lowerIndex_mk_eq_sum_card`: *Serre's quotient
+  formula* $`e \cdot i_{G/H}(\sigma H) = \sum_{\tau \in H} i_G(\sigma \tau)` and its counting form
+  $`e \cdot i_{G/H}(\sigma H) = \sum_{k < j} \#H_k` over a general local ring $`A`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1, Proposition 3, and §3, Lemma 5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1, Proposition 3, and §3, Lemma 5.
 -/
 
 public section
@@ -66,9 +71,10 @@ variable {A C B : Type*} [CommSemiring A] [CommRing C] [IsDomain C] [IsDiscreteV
   [Group H] [Finite H] [MulSemiringAction H B] [SMulCommClass H C B]
   [FaithfulSMul H B] [Algebra.IsInvariant C B H]
 
-/-- If `x` generates `B` over `A` and the displacement `σ • y - y` of an `H`-invariant element
-divides every invariant displacement, its valuation is `∑ᶠ τ : H, lowerIndex B (σ * ι τ)`.
-Here `ι τ` induces the same automorphism of `B` as `τ`. -/
+/-- If {lean}`x` generates {lean}`B` over {lean}`A` and the displacement $`\sigma \cdot y - y` of an
+{lean}`H`-invariant element divides every invariant displacement, its valuation is
+{lean}`∑ᶠ τ : H, lowerIndex B (σ * ι τ)`. Here $`\iota \tau` induces the same automorphism of
+{lean}`B` as $`\tau`. -/
 theorem addVal_smul_sub_eq_finsum_of_invariant {x y : B}
     (hx : Algebra.adjoin A {x} = ⊤) (hy : ∀ τ : H, τ • y = y) (σ : G) {ι : H → G}
     (hι : ∀ (τ : H) (b : B), ι τ • b = τ • b)
@@ -89,10 +95,11 @@ theorem addVal_smul_sub_eq_finsum_of_invariant {x y : B}
     hι]
 
 omit [IsDomain C] [IsDiscreteValuationRing C] in
-/-- If `x` and `y` generate `B` and `C` over `A`, respectively, the valuation of the displacement
-of `y` in `B` is `∑ᶠ τ : H, lowerIndex B (σ * ι τ)`. This sum ranges over a coset in the group
-of induced automorphisms of `B`, where `ι τ` induces the same automorphism as `τ`. The formula
-also applies when `σ` does not preserve the invariants. -/
+/-- If {lean}`x` and {lean}`y` generate {lean}`B` and {lean}`C` over {lean}`A`, respectively, the
+valuation of the displacement of {lean}`y` in {lean}`B` is {lean}`∑ᶠ τ : H, lowerIndex B (σ * ι τ)`.
+This sum ranges over a coset in the group of induced automorphisms of {lean}`B`, where $`\iota \tau`
+induces the same automorphism as $`\tau`. The formula also applies when {lean}`σ` does not preserve
+the invariants. -/
 theorem addVal_smul_sub_eq_finsum_lowerIndex_of_adjoin_eq_top [IsScalarTower A C B]
     {x : B} (hx : Algebra.adjoin A {x} = ⊤) {y : C} (hy : Algebra.adjoin A {y} = ⊤) (σ : G)
     {ι : H → G} (hι : ∀ (τ : H) (b : B), ι τ • b = τ • b) :
@@ -106,11 +113,13 @@ theorem addVal_smul_sub_eq_finsum_lowerIndex_of_adjoin_eq_top [IsScalarTower A C
     IsScalarTower.coe_toAlgHom'] using
     ((MulSemiringAction.toAlgHom A B σ).comp incl).sub_dvd_sub_of_adjoin_singleton_eq_top incl hy w
 
-/-- **Serre's quotient formula for the lower index, monogenic form.** Let `C → B` be an extension
-of discrete valuation rings, generated over a common base `A` by single elements `y` and `x`, with
-`C` the invariants of a finite group `H` acting faithfully on `B` over `C` and `A`. Let `σ` act on
-`B` and `σ'` on `C`, compatibly with `C → B`, and let `ι τ` act on `B` as `τ` does. Then
-`e · i(σ') = ∑_{τ ∈ H} i(σ ι(τ))`, where `e` is the ramification index of `B` over `C`. -/
+/-- *Serre's quotient formula for the lower index, monogenic form.* Let $`C \to B` be an extension
+of discrete valuation rings, generated over a common base {lean}`A` by single elements {lean}`y` and
+{lean}`x`, with {lean}`C` the invariants of a finite group {lean}`H` acting faithfully on {lean}`B`
+over {lean}`C` and {lean}`A`. Let {lean}`σ` act on {lean}`B` and {lean}`σ'` on {lean}`C`, compatibly
+with $`C \to B`, and let $`\iota \tau` act on {lean}`B` as $`\tau` does. Then
+$`e \cdot i(\sigma') = \sum_{\tau \in H} i(\sigma \iota(\tau))`, where $`e` is the ramification
+index of {lean}`B` over {lean}`C`. -/
 theorem ramificationIdx_mul_lowerIndex_eq_finsum_of_adjoin_eq_top {x : B}
     (hx : Algebra.adjoin A {x} = ⊤) {y : C} (hy : Algebra.adjoin A {y} = ⊤) {σ : G} {σ' : G'}
     (hσ : ∀ c : C, σ • algebraMap C B c = algebraMap C B (σ' • c)) {ι : H → G}
@@ -143,8 +152,8 @@ variable (A B G : Type*) [CommRing A] [IsLocalRing A] [CommRing B] [IsDomain B]
   [Finite G] [MulSemiringAction G B] [SMulCommClass G A B] [FaithfulSMul G B]
   [Algebra.IsSeparable (ResidueField A) (ResidueField B)]
 
-/-- **Serre's quotient formula for the lower index**: for normal `H ≤ G`,
-`e(B / B^H) · i_{G ⧸ H}(σ H) = ∑ᶠ τ : H, i_G(σ τ)`. -/
+/-- *Serre's quotient formula for the lower index*: for normal $`H \le G`,
+$`e(B / B^H) \cdot i_{G / H}(\sigma H) = \sum_{\tau \in H} i_G(\sigma \tau)`. -/
 theorem ramificationIdx_mul_lowerIndex_mk_eq_finsum (H : Subgroup G) [H.Normal] (σ : G) :
     ((maximalIdeal B).ramificationIdx (FixedPoints.subalgebra A B H) : ℕ∞) *
         lowerIndex (FixedPoints.subalgebra A B H) (σ : G ⧸ H) =
@@ -158,9 +167,9 @@ theorem ramificationIdx_mul_lowerIndex_mk_eq_finsum (H : Subgroup G) [H.Normal] 
     (C := FixedPoints.subalgebra A B H) (B := B) hx hy
     (fun c ↦ (H.coe_mk_smul σ c).symm) fun τ b ↦ (Subgroup.smul_def τ b).symm
 
-/-- **Serre's lemma on the lower index of a quotient**, in counting form. If `σ` maximizes
-`lowerIndex` in `σ H` with `i_G(σ) = j`, then
-`e(B / B^H) · i_{G ⧸ H}(σ H) = ∑ k ∈ range j, #H_k`. -/
+/-- *Serre's lemma on the lower index of a quotient*, in counting form. If {lean}`σ` maximizes
+{name}`lowerIndex` in $`\sigma H` with $`i_G(\sigma) = j`, then
+$`e(B / B^H) \cdot i_{G / H}(\sigma H) = \sum_{k \in \operatorname{range}(j)} \#H_k`. -/
 theorem ramificationIdx_mul_lowerIndex_mk_eq_sum_card (H : Subgroup G) [H.Normal]
     {σ : G} {j : ℕ} (hj : lowerIndex B σ = j)
     (hσ : ∀ τ ∈ H, lowerIndex B (σ * τ) ≤ lowerIndex B σ) :

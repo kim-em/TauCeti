@@ -11,66 +11,75 @@ public import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Order
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal inverse of a formal group law
 
-Let `F(X, Y)` be a one-dimensional formal group law over a commutative ring `R`. Its **formal
-inverse** is the power series `i(X)` with zero constant coefficient such that
+Let $`F(X, Y)` be a one-dimensional formal group law over a commutative ring $`R`. Its *formal
+inverse* is the power series $`i(X)` with zero constant coefficient such that
 
-  `F(i(X), X) = 0 = F(X, i(X))`.
+  $`F(i(X), X) = 0 = F(X, i(X))`.
 
-It exists over every commutative ring and is unique. Writing `F(X, Y) = X + Y + ⋯`, the
-coefficient of `Xⁿ` in `F(f(X), X)` for a series `f` without constant term depends only on the
-coefficients of `f` up to degree `n`, and the coefficient of `Xⁿ` in `f` enters it with the
-linear coefficient `1` of `F` in its first variable
-(`PowerSeries.coeff_subst_update_add_X_pow_mul`). So the coefficients of `i` are determined one
-degree at a time, each killing the next coefficient of `F(i(X), X)`.
+It exists over every commutative ring and is unique. Writing $`F(X, Y) = X + Y + \cdots`, the
+coefficient of $`X^n` in $`F(f(X), X)` for a series $`f` without constant term depends only on the
+coefficients of $`f` up to degree $`n`, and the coefficient of $`X^n` in $`f` enters it with the
+linear coefficient $`1` of $`F` in its first variable
+({name}`PowerSeries.coeff_subst_update_add_X_pow_mul`). So the coefficients of $`i` are determined
+one degree at a time, each killing the next coefficient of $`F(i(X), X)`.
 
-Substituting into the formal inverse negates the power-series points of `F`: for `x` in Mathlib's
-monoid `F.Point σ` of series with nilpotent constant coefficient, `-x = i(x)`. This makes
-`F.Point σ` a group, commutative when `F` is, and from the group laws the formal inverse is also
-a right inverse, is unique on either side, and is an involution, `i(i(X)) = X`.
+Substituting into the formal inverse negates the power-series points of $`F`: for $`x` in Mathlib's
+monoid $`\operatorname{Point}_F(\sigma)` of series with nilpotent constant coefficient,
+$`-x = i(x)`. This makes {name}`FormalGroup.Point` of $`F` over $`\sigma` (written F.Point σ) a
+group, commutative when $`F` is, and from the group laws the formal inverse is also a right inverse,
+is unique on either side, and is an involution, $`i(i(X)) = X`.
 
 ## Main definitions
 
-* `FormalGroup.tautologicalPoint`: the tautological point `X` of `F` in `F.Point Unit`.
-* `FormalGroup.addInvX`: the formal inverse `i(X)` of `F`.
-* `FormalGroup.Point` carries `Neg`, `AddGroup` and, for commutative `F`, `AddCommGroup`
-  instances, with `-x = i(x)`.
+* {forward}`FormalGroup.tautologicalPoint`: the tautological point $`X` of $`F` in
+  {name}`FormalGroup.Point` of $`F` over {name}`Unit` (written F.Point Unit).
+* {forward}`FormalGroup.addInvX`: the formal inverse $`i(X)` of $`F`.
+* {name}`FormalGroup.Point` carries {name}`Neg`, {name}`AddGroup` and, for commutative $`F`,
+  {name}`AddCommGroup` instances, with $`-x = i(x)`.
 
 ## Main results
 
-* `FormalGroup.coeff_subst_add_X_pow_mul_X`: perturbing the first entry of `F(f(X), X)`
-  by `X ^ m * r` changes its coefficient in degree `m` by `r(0)`.
-* `FormalGroup.hasSubst_subst_pair`: `F(x, y)` is substitutable for substitutable `x, y`.
-* `FormalGroup.subst_addInvX_X_eq_zero`: `F(i(X), X) = 0`.
-* `FormalGroup.val_neg_tautologicalPoint`: `-X = i(X)` in `F.Point Unit`.
-* `FormalGroup.subst_X_addInvX_eq_zero`: `F(X, i(X)) = 0`.
-* `FormalGroup.eq_addInvX_iff_subst_left_eq_zero`, `FormalGroup.eq_addInvX_iff_subst_right_eq_zero`:
-  uniqueness of the inverse on either side.
-* `FormalGroup.coeff_one_addInvX`, `FormalGroup.order_addInvX`: `i(X) = -X + ⋯`, of order `1` over
-  a nontrivial ring.
-* `FormalGroup.subst_addInvX_addInvX`: `i(i(X)) = X`.
-* `FormalGroup.coeff_succ_addInvX`: the recurrence in terms of preceding inverse coefficients.
-* `FormalGroup.eq_subst_addInvX_iff_subst_left_eq_zero`,
-  `FormalGroup.eq_subst_addInvX_iff_subst_right_eq_zero`: inverse uniqueness
+* {forward}`FormalGroup.coeff_subst_add_X_pow_mul_X`: perturbing the first entry of $`F(f(X), X)`
+  by $`X^m \cdot r` changes its coefficient in degree $`m` by $`r(0)`.
+* {forward}`FormalGroup.hasSubst_subst_pair`: $`F(x, y)` is substitutable for substitutable $`x, y`.
+* {forward}`FormalGroup.subst_addInvX_X_eq_zero`: $`F(i(X), X) = 0`.
+* {forward}`FormalGroup.val_neg_tautologicalPoint`: $`-X = i(X)` in {name}`FormalGroup.Point` of
+  $`F` over {name}`Unit` (written F.Point Unit).
+* {forward}`FormalGroup.subst_X_addInvX_eq_zero`: $`F(X, i(X)) = 0`.
+* {forward}`FormalGroup.eq_addInvX_iff_subst_left_eq_zero`,
+  {forward}`FormalGroup.eq_addInvX_iff_subst_right_eq_zero`: uniqueness of the inverse on either
+  side.
+* {forward}`FormalGroup.coeff_one_addInvX`, {forward}`FormalGroup.order_addInvX`:
+  $`i(X) = -X + \cdots`, of order $`1` over a nontrivial ring.
+* {forward}`FormalGroup.subst_addInvX_addInvX`: $`i(i(X)) = X`.
+* {forward}`FormalGroup.coeff_succ_addInvX`: the recurrence in terms of preceding inverse
+  coefficients.
+* {forward}`FormalGroup.eq_subst_addInvX_iff_subst_left_eq_zero`,
+  {forward}`FormalGroup.eq_subst_addInvX_iff_subst_right_eq_zero`: inverse uniqueness
   for multivariate points with nilpotent constant coefficients.
-* `FormalGroup.map_addInvX`: the formal inverse commutes with base change.
-* `FormalGroup.addInvX_𝔾ₐ`, `FormalGroup.addInvX_𝔾ₘ`: the inverses `-X` of the additive and
-  `-X / (1 + X)` of the multiplicative formal group law.
+* {forward}`FormalGroup.map_addInvX`: the formal inverse commutes with base change.
+* {forward}`FormalGroup.addInvX_𝔾ₐ`, {forward}`FormalGroup.addInvX_𝔾ₘ`: the inverses $`-X` of the
+  additive and $`-X / (1 + X)` of the multiplicative formal group law.
 
 ## Implementation notes
 
-The name `addInvX` and the group structure on `F.Point σ` follow the design proposed by Wenrong
-Zou in Mathlib PR [#36167](https://github.com/leanprover-community/mathlib4/pull/36167), which
-defines the inverse there through a recursion on its coefficients. Here `i` is instead the limit
-of the polynomial approximations of each degree, and the degree-by-degree step is the general
-perturbation lemma `PowerSeries.coeff_subst_update_add_X_pow_mul`.
+The name {forward (full := FormalGroup.addInvX)}`addInvX` and the group structure on
+{name}`FormalGroup.Point` of $`F` over $`\sigma` (written F.Point σ) follow the design proposed by
+Wenrong Zou in Mathlib PR [#36167](https://github.com/leanprover-community/mathlib4/pull/36167),
+which defines the inverse there through a recursion on its coefficients. Here $`i` is instead the
+limit of the polynomial approximations of each degree, and the degree-by-degree step is the general
+perturbation lemma {name}`PowerSeries.coeff_subst_update_add_X_pow_mul`.
 
 ## References
 
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978].
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_].
 -/
 
 public section
@@ -81,15 +90,16 @@ namespace FormalGroup
 
 variable {R S : Type*} [CommRing R] [CommRing S] (F : FormalGroup R)
 
-/-- The tautological point `X` of `F`, with values in the power series ring `R⟦X⟧`. -/
+/-- The tautological point {name}`X` of {lean}`F`, with values in the power series ring
+$`R[\![X]\!]`. -/
 noncomputable def tautologicalPoint : F.Point Unit :=
   ⟨PowerSeries.X, PowerSeries.HasSubst.X'⟩
 
 @[simp]
 theorem val_tautologicalPoint : F.tautologicalPoint.val = PowerSeries.X := (rfl)
 
-/-- Perturbing `f` by `X ^ m * r` in `F(f(X), X)` changes the coefficient of degree `m` by `r(0)`,
-and no coefficient of lower degree. -/
+/-- Perturbing {lean}`f` by $`X^m \cdot r` in $`F(f(X), X)` changes the coefficient of degree
+{lean}`m` by $`r(0)`, and no coefficient of lower degree. -/
 theorem coeff_subst_add_X_pow_mul_X {f : PowerSeries R}
     (hf : PowerSeries.constantCoeff f = 0) (r : PowerSeries R) {m n : ℕ} (hm : m ≠ 0)
     (hn : n ≤ m) :
@@ -105,8 +115,8 @@ theorem coeff_subst_add_X_pow_mul_X {f : PowerSeries R}
     fin_cases i <;> rfl
   rwa [Matrix.cons_val_zero, hu, F.lin_coeff_X, map_one, one_mul] at h
 
-/-- The approximation of degree `n` to the formal inverse: each step adds the multiple of
-`X ^ (n + 1)` that kills the coefficient of degree `n + 1` of `F(i(X), X)`. -/
+/-- The approximation of degree $`n` to the formal inverse: each step adds the multiple of
+$`X^{n + 1}` that kills the coefficient of degree $`n + 1` of $`F(i(X), X)`. -/
 private noncomputable def addInvApprox : ℕ → PowerSeries R
   | 0 => 0
   | n + 1 => addInvApprox n + PowerSeries.X ^ (n + 1) * PowerSeries.C
@@ -134,9 +144,10 @@ private theorem coeff_subst_addInvApprox (n : ℕ) :
       n.succ_ne_zero le_rfl]
     simp
 
-/-- The **formal inverse** of a formal group law `F`: the power series `i(X)` with
-`F(i(X), X) = 0` (`FormalGroup.subst_addInvX_X_eq_zero`). It is the negation of the tautological
-point `X` in the group `F.Point Unit` of power-series points of `F`. -/
+/-- The *formal inverse* of a formal group law {lean}`F`: the power series $`i(X)` with
+$`F(i(X), X) = 0` ({forward}`FormalGroup.subst_addInvX_X_eq_zero`). It is the negation of the
+tautological point {name}`X` in the group {lean}`F.Point Unit` of power-series points of {lean}`F`.
+-/
 noncomputable def addInvX : PowerSeries R :=
   PowerSeries.mk fun n ↦ PowerSeries.coeff n (F.addInvApprox n)
 
@@ -151,12 +162,12 @@ theorem constantCoeff_addInvX : PowerSeries.constantCoeff F.addInvX = 0 := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, addInvX, PowerSeries.coeff_mk,
     PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_addInvApprox]
 
-/-- The formal inverse has linear coefficient `-1`: `i(X) = -X + ⋯`. -/
+/-- The formal inverse has linear coefficient $`-1`: $`i(X) = -X + \cdots`. -/
 @[simp]
 theorem coeff_one_addInvX : PowerSeries.coeff 1 F.addInvX = -1 := by
   simp [addInvX, addInvApprox, F.zero_add PowerSeries.HasSubst.X']
 
-/-- Over a nontrivial ring, the formal inverse has order `1`. -/
+/-- Over a nontrivial ring, the formal inverse has order $`1`. -/
 @[simp]
 theorem order_addInvX [Nontrivial R] : F.addInvX.order = 1 :=
   PowerSeries.order_eq_one_iff.mpr ⟨by simp, F.constantCoeff_addInvX⟩
@@ -168,7 +179,7 @@ theorem hasSubst_addInvX : PowerSeries.HasSubst F.addInvX :=
 private theorem hasSubst_addInvX_X : MvPowerSeries.HasSubst ![F.addInvX, PowerSeries.X] :=
   PowerSeries.hasSubst_pair F.constantCoeff_addInvX PowerSeries.constantCoeff_X
 
-/-- **The formal inverse is a left inverse**: `F(i(X), X) = 0`. -/
+/-- *The formal inverse is a left inverse*: $`F(i(X), X) = 0`. -/
 @[simp]
 theorem subst_addInvX_X_eq_zero :
     F.toPowerSeries.subst ![F.addInvX, PowerSeries.X] = 0 := by
@@ -206,13 +217,13 @@ theorem coeff_succ_addInvX (n : ℕ) :
 
 variable {σ : Type*}
 
-/-- The value `F(x, y)` of a formal group law at substitutable `x, y` is substitutable: it is the
-sum of the power-series points `x` and `y` of `F`. -/
+/-- The value $`F(x, y)` of a formal group law at substitutable $`x, y` is substitutable: it is the
+sum of the power-series points {lean}`x` and {lean}`y` of {lean}`F`. -/
 theorem hasSubst_subst_pair {x y : MvPowerSeries σ R} (hx : PowerSeries.HasSubst x)
     (hy : PowerSeries.HasSubst y) : PowerSeries.HasSubst (F.toPowerSeries.subst ![x, y]) :=
   IsNilpotent_subst (hasSubst_finTwo hx hy) (F.zero_constantCoeff ▸ IsNilpotent.zero)
 
-/-- Negation of power-series points of `F`: `-x = i(x)`, substituting `x` into the formal
+/-- Negation of power-series points of {lean}`F`: $`-x = i(x)`, substituting $`x` into the formal
 inverse. -/
 noncomputable instance instNegPoint : Neg (F.Point σ) where
   neg x := ⟨PowerSeries.subst x.val F.addInvX,
@@ -221,7 +232,7 @@ noncomputable instance instNegPoint : Neg (F.Point σ) where
 @[simp]
 lemma neg_apply {x : F.Point σ} : (-x).val = PowerSeries.subst x.val F.addInvX := rfl
 
-/-- The power-series points of a formal group law form a group under `x + y = F(x, y)`. -/
+/-- The power-series points of a formal group law form a group under $`x + y = F(x, y)`. -/
 noncomputable instance instAddGroupPoint : AddGroup (F.Point σ) where
   zsmul := zsmulRec
   neg_add_cancel x := Subtype.ext <| by
@@ -235,7 +246,7 @@ noncomputable instance instAddGroupPoint : AddGroup (F.Point σ) where
 noncomputable instance instAddCommGroupPoint [F.IsComm] : AddCommGroup (F.Point σ) :=
   { (inferInstance : AddGroup (F.Point σ)) with add_comm := add_comm }
 
-/-- The formal inverse is the negation of the tautological point: `-X = i(X)`. -/
+/-- The formal inverse is the negation of the tautological point: $`-X = i(X)`. -/
 theorem val_neg_tautologicalPoint : (-F.tautologicalPoint).val = F.addInvX := by
   rw [neg_apply, val_tautologicalPoint, PowerSeries.X_subst]
 
@@ -248,7 +259,7 @@ theorem subst_addInvX_self_eq_zero {f : MvPowerSeries σ R} (hf : PowerSeries.Ha
   rw [FormalGroup.add_apply, FormalGroup.neg_apply, FormalGroup.zero_apply] at h
   exact h
 
-/-- A left inverse of a native point is obtained by substituting it into `addInvX`. -/
+/-- A left inverse of a native point is obtained by substituting it into {name}`addInvX`. -/
 theorem eq_subst_addInvX_iff_subst_left_eq_zero {f g : MvPowerSeries σ R}
     (hf : PowerSeries.HasSubst f) (hg : PowerSeries.HasSubst g) :
     g = PowerSeries.subst f F.addInvX ↔ F.toPowerSeries.subst ![g, f] = 0 := by
@@ -259,7 +270,7 @@ theorem eq_subst_addInvX_iff_subst_left_eq_zero {f g : MvPowerSeries σ R}
       (Subtype.ext_iff (a1 := y + x) (a2 := (0 : F.Point σ))))
   simpa only [FormalGroup.neg_apply, FormalGroup.add_apply, FormalGroup.zero_apply] using h
 
-/-- The inverse coordinate gives right inverses too, without assuming commutativity of `F`. -/
+/-- The inverse coordinate gives right inverses too, without assuming commutativity of {lean}`F`. -/
 @[simp]
 theorem subst_self_addInvX_eq_zero {f : MvPowerSeries σ R} (hf : PowerSeries.HasSubst f) :
     F.toPowerSeries.subst ![f, PowerSeries.subst f F.addInvX] = 0 := by
@@ -268,7 +279,7 @@ theorem subst_self_addInvX_eq_zero {f : MvPowerSeries σ R} (hf : PowerSeries.Ha
   rw [FormalGroup.add_apply, FormalGroup.neg_apply, FormalGroup.zero_apply] at h
   exact h
 
-/-- A right inverse of a native point is obtained by substituting it into `addInvX`. -/
+/-- A right inverse of a native point is obtained by substituting it into {name}`addInvX`. -/
 theorem eq_subst_addInvX_iff_subst_right_eq_zero {f g : MvPowerSeries σ R}
     (hf : PowerSeries.HasSubst f) (hg : PowerSeries.HasSubst g) :
     g = PowerSeries.subst f F.addInvX ↔ F.toPowerSeries.subst ![f, g] = 0 := by
@@ -279,28 +290,28 @@ theorem eq_subst_addInvX_iff_subst_right_eq_zero {f g : MvPowerSeries σ R}
       (Subtype.ext_iff (a1 := x + y) (a2 := (0 : F.Point σ))))
   simpa only [FormalGroup.neg_apply, FormalGroup.add_apply, FormalGroup.zero_apply] using h
 
-/-- **The formal inverse is a right inverse**: `F(X, i(X)) = 0`. -/
+/-- *The formal inverse is a right inverse*: $`F(X, i(X)) = 0`. -/
 @[simp]
 theorem subst_X_addInvX_eq_zero :
     F.toPowerSeries.subst ![PowerSeries.X, F.addInvX] = 0 := by
   simpa only [PowerSeries.X_subst] using
     F.subst_self_addInvX_eq_zero (σ := Unit) PowerSeries.HasSubst.X'
 
-/-- The formal inverse is the only left inverse of `X`: a substitutable `f` satisfies
-`F(f(X), X) = 0` exactly when `f = i`. -/
+/-- The formal inverse is the only left inverse of {name}`X`: a substitutable {lean}`f` satisfies
+$`F(f(X), X) = 0` exactly when $`f = i`. -/
 theorem eq_addInvX_iff_subst_left_eq_zero {f : PowerSeries R} (hf : PowerSeries.HasSubst f) :
     f = F.addInvX ↔ F.toPowerSeries.subst ![f, PowerSeries.X] = 0 := by
   simpa only [PowerSeries.X_subst] using
     F.eq_subst_addInvX_iff_subst_left_eq_zero PowerSeries.HasSubst.X' hf
 
-/-- The formal inverse is the only right inverse of `X`: a substitutable `f` satisfies
-`F(X, f(X)) = 0` exactly when `f = i`. -/
+/-- The formal inverse is the only right inverse of {name}`X`: a substitutable {lean}`f` satisfies
+$`F(X, f(X)) = 0` exactly when $`f = i`. -/
 theorem eq_addInvX_iff_subst_right_eq_zero {f : PowerSeries R} (hf : PowerSeries.HasSubst f) :
     f = F.addInvX ↔ F.toPowerSeries.subst ![PowerSeries.X, f] = 0 := by
   simpa only [PowerSeries.X_subst] using
     F.eq_subst_addInvX_iff_subst_right_eq_zero PowerSeries.HasSubst.X' hf
 
-/-- The formal inverse is an involution: `i(i(X)) = X`. -/
+/-- The formal inverse is an involution: $`i(i(X)) = X`. -/
 @[simp]
 theorem subst_addInvX_addInvX : PowerSeries.subst F.addInvX F.addInvX = PowerSeries.X := by
   have h := congrArg Subtype.val (neg_neg F.tautologicalPoint)
@@ -323,7 +334,7 @@ theorem map_addInvX (φ : R →+* S) : PowerSeries.map φ F.addInvX = (F.map φ)
     rfl
   · exact (PowerSeries.map_X φ).symm
 
-/-- The formal inverse of the additive formal group law `X + Y` is `-X`. -/
+/-- The formal inverse of the additive formal group law $`X + Y` is $`-X`. -/
 @[simp]
 theorem addInvX_𝔾ₐ : (𝔾ₐ (R := R)).addInvX = -PowerSeries.X := by
   refine (((𝔾ₐ (R := R)).eq_addInvX_iff_subst_left_eq_zero
@@ -332,8 +343,8 @@ theorem addInvX_𝔾ₐ : (𝔾ₐ (R := R)).addInvX = -PowerSeries.X := by
     PowerSeries.hasSubst_pair (by simp) PowerSeries.constantCoeff_X
   simp [subst_add ha, subst_X ha]
 
-/-- The formal inverse of the multiplicative formal group law `X + Y + XY` is
-`-X / (1 + X) = X * (-1 - X)⁻¹`. -/
+/-- The formal inverse of the multiplicative formal group law $`X + Y + XY` is
+$`-X / (1 + X) = X \cdot (-1 - X)^{-1}`. -/
 @[simp]
 theorem addInvX_𝔾ₘ : (𝔾ₘ (R := R)).addInvX = PowerSeries.X * PowerSeries.invUnitsSub (-1) := by
   refine (((𝔾ₘ (R := R)).eq_addInvX_iff_subst_left_eq_zero

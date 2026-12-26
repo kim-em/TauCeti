@@ -9,17 +9,20 @@ public import Mathlib.RingTheory.DividedPowers.RatAlgebra
 public import TauCeti.Algebra.Ring.Commutator
 import TauCeti.Data.Nat.Choose.Cast
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided powers in associative algebras
 
-For an element `x` of an associative algebra over `ℚ`, its `n`-th divided power is
+For an element $`x` of an associative algebra over $`\mathbb{Q}`, its $`n`-th divided power is
 
-```text
+```
 x⁽ⁿ⁾ = xⁿ / n!.
 ```
 
-Unlike Mathlib's `DividedPowers.RatAlgebra.dpow`, this definition does not require the ambient
+Unlike Mathlib's {name}`DividedPowers.RatAlgebra.dpow`, this definition does not require the ambient
 algebra to be commutative. This is the form used by the Kostant integral form of a universal
 enveloping algebra. The multiplication and commuting-sum formulas below show why these rational
 elements can generate an integral algebra and a coalgebra: their structure constants are integers.
@@ -29,32 +32,34 @@ the generally noncommutative universal enveloping algebra.
 
 ## Main definitions and results
 
-* `TauCeti.Associative.dividedPower`: the normalized power `x ^ n / n!`.
-* `TauCeti.Associative.mul_dividedPower_eq_dividedPower_mul_add_zsmul`: moving an element past a
-  divided power of an integer-eigenvector for its commutator.
-* `TauCeti.Associative.mul_dividedPower`: products of divided powers of one element have a
+* {forward}`TauCeti.Associative.dividedPower`: the normalized power $`x^n / n!`.
+* {forward}`TauCeti.Associative.mul_dividedPower_eq_dividedPower_mul_add_zsmul`: moving an element
+  past a divided power of an integer-eigenvector for its commutator.
+* {forward}`TauCeti.Associative.mul_dividedPower`: products of divided powers of one element have a
   binomial coefficient as structure constant.
-* `TauCeti.Associative.dividedPower_add`: divided powers turn a sum of commuting elements into an
-  antidiagonal sum.
-* `TauCeti.Associative.dividedPower_sub`: the corresponding signed expansion for a difference.
-* `TauCeti.Associative.map_dividedPower`: divided powers are natural under algebra homomorphisms.
-* `TauCeti.Associative.dividedPower_apply_mem_of_pow_two_eq_zero`: a square-zero endomorphism
-  preserving a set has all divided powers preserving it, on the vectors of the set.
-* `TauCeti.Associative.dividedPower_units_conj`: divided powers are equivariant for conjugation by
-  a unit.
-* `TauCeti.Associative.dividedPower_conj_smul_mem`: conjugation by a set-preserving unit transports
-  divided-power stability for any semigroup action.
-* `TauCeti.Associative.dividedPower_neg_smul_mem`: negation preserves divided-power stability of a
-  subgroup.
-* `LinearMap.map_dividedPower_smul_of_intertwines`: a rational linear intertwiner transports
-  divided-power actions between modules.
-* `LinearEquiv.dividedPower_smul_mem_of_intertwines`: an equivalence transports divided-power
-  stability between sets.
+* {forward}`TauCeti.Associative.dividedPower_add`: divided powers turn a sum of commuting elements
+  into an antidiagonal sum.
+* {forward}`TauCeti.Associative.dividedPower_sub`: the corresponding signed expansion for a
+  difference.
+* {forward}`TauCeti.Associative.map_dividedPower`: divided powers are natural under algebra
+  homomorphisms.
+* {forward}`TauCeti.Associative.dividedPower_apply_mem_of_pow_two_eq_zero`: a square-zero
+  endomorphism preserving a set has all divided powers preserving it, on the vectors of the set.
+* {forward}`TauCeti.Associative.dividedPower_units_conj`: divided powers are equivariant for
+  conjugation by a unit.
+* {forward}`TauCeti.Associative.dividedPower_conj_smul_mem`: conjugation by a set-preserving unit
+  transports divided-power stability for any semigroup action.
+* {forward}`TauCeti.Associative.dividedPower_neg_smul_mem`: negation preserves divided-power
+  stability of a subgroup.
+* {forward}`LinearMap.map_dividedPower_smul_of_intertwines`: a rational linear intertwiner
+  transports divided-power actions between modules.
+* {forward}`LinearEquiv.dividedPower_smul_mem_of_intertwines`: an equivalence transports
+  divided-power stability between sets.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -67,14 +72,15 @@ section Semiring
 
 variable {A : Type*} [Semiring A] [Algebra ℚ A]
 
-/-- The `n`-th divided power `xⁿ / n!` of an element of an associative `ℚ`-algebra.
+/-- The {lean}`n`-th divided power $`x^n / n!` of an element of an associative
+$`\mathbb{Q}`-algebra.
 
-The scalar is placed through the `ℚ`-algebra structure, so this definition applies to
+The scalar is placed through the $`\mathbb{Q}`-algebra structure, so this definition applies to
 noncommutative algebras such as universal enveloping algebras. -/
 noncomputable def dividedPower (n : ℕ) (x : A) : A :=
   (n.factorial : ℚ)⁻¹ • x ^ n
 
-/-- The defining equation of `dividedPower`, for consumers that need to normalize it. -/
+/-- The defining equation of {name}`dividedPower`, for consumers that need to normalize it. -/
 theorem dividedPower_def (n : ℕ) (x : A) :
     dividedPower n x = (n.factorial : ℚ)⁻¹ • x ^ n := (rfl)
 
@@ -97,8 +103,8 @@ variable [AddCommMonoid V] [Module ℚ V] [MulAction A V] [IsScalarTower ℚ A V
 variable [AddCommMonoid W] [Module ℚ W] [MulAction A W] [IsScalarTower ℚ A W]
 variable {x y : A}
 
-/-- A rational linear map intertwining the actions of `x` and `y` intertwines their divided
-powers. The rational linearity transports the factorial denominators. -/
+/-- A rational linear map intertwining the actions of {lean}`x` and {lean}`y` intertwines their
+divided powers. The rational linearity transports the factorial denominators. -/
 theorem _root_.LinearMap.map_dividedPower_smul_of_intertwines (θ : V →ₗ[ℚ] W)
     (hxy : ∀ v, θ (x • v) = y • θ v) (n : ℕ) (v : V) :
     θ (dividedPower n x • v) = dividedPower n y • θ v := by
@@ -106,8 +112,9 @@ theorem _root_.LinearMap.map_dividedPower_smul_of_intertwines (θ : V →ₗ[ℚ
     simpa only [smul_iterate] using Function.Semiconj.iterate_right hxy n v
   simp only [dividedPower_def, smul_assoc, map_smul, hpow]
 
-/-- An equivalence carrying `M` onto `N` transports divided-power stability from `M` to `N`
-when it intertwines the actions of `x` and `y`. The sets need no additive structure. -/
+/-- An equivalence carrying {lean}`M` onto {lean}`N` transports divided-power stability from
+{lean}`M` to {lean}`N` when it intertwines the actions of {lean}`x` and {lean}`y`. The sets need no
+additive structure. -/
 theorem _root_.LinearEquiv.dividedPower_smul_mem_of_intertwines
     (θ : V ≃ₗ[ℚ] W) (M : Set V) (N : Set W)
     (hθ : ∀ v, θ v ∈ N ↔ v ∈ M) (hxy : ∀ v, θ (x • v) = y • θ v)
@@ -158,7 +165,8 @@ theorem dividedPower_apply_mem_of_pow_eq_zero
     exact hzero
 
 /-- Every divided power of a square-zero endomorphism preserves a set once the endomorphism itself
-does. The set contains zero, being closed under `f` and `f ^ 2 = 0`, as soon as it has a vector. -/
+does. The set contains zero, being closed under {lean}`f` and $`f^2 = 0`, as soon as it has a
+vector. -/
 theorem dividedPower_apply_mem_of_pow_two_eq_zero
     (f : Module.End ℚ V) (N : Set V) (hf : f ^ 2 = 0)
     (hN : ∀ {v : V}, v ∈ N → f v ∈ N) (n : ℕ) {v : V} (hv : v ∈ N) :
@@ -185,7 +193,7 @@ theorem factorial_smul_dividedPower_eq_pow (n : ℕ) (x : A) :
   · exact one_smul ℚ (x ^ n)
   · exact_mod_cast n.factorial_ne_zero
 
-/-- Divided powers are preserved by homomorphisms of associative `ℚ`-algebras. -/
+/-- Divided powers are preserved by homomorphisms of associative $`\mathbb{Q}`-algebras. -/
 @[simp]
 theorem map_dividedPower {B : Type*} [Semiring B] [Algebra ℚ B]
     {F : Type*} [FunLike F A B] [AlgHomClass F ℚ A B] (f : F) (n : ℕ) (x : A) :
@@ -198,25 +206,27 @@ theorem _root_.MulOpposite.unop_dividedPower (n : ℕ) (x : Aᵐᵒᵖ) :
     MulOpposite.unop (dividedPower n x) = dividedPower n (MulOpposite.unop x) := by
   simp only [dividedPower_def, MulOpposite.unop_smul, MulOpposite.unop_pow]
 
-/-- Multiplying an element on the left by a commuting element multiplies its `n`-th divided
-power by the `n`-th power of that element. -/
+/-- Multiplying an element on the left by a commuting element multiplies its {lean}`n`-th divided
+power by the {lean}`n`-th power of that element. -/
 theorem dividedPower_mul_left {a x : A} (hax : Commute a x) (n : ℕ) :
     dividedPower n (a * x) = a ^ n * dividedPower n x := by
   simp only [dividedPower_def, hax.mul_pow]
   rw [mul_smul_comm]
 
-/-- Scaling an element scales its `n`-th divided power by the `n`-th power of the scalar. -/
+/-- Scaling an element scales its {lean}`n`-th divided power by the {lean}`n`-th power of the
+scalar. -/
 @[simp]
 theorem dividedPower_smul (q : ℚ) (n : ℕ) (x : A) :
     dividedPower n (q • x) = q ^ n • dividedPower n x := by
   simpa only [Algebra.smul_def, map_pow] using
     dividedPower_mul_left (Algebra.commutes q x) n
 
-/-- Scaling an element by a natural number scales its `n`-th divided power by the `n`-th power
-of that number.
+/-- Scaling an element by a natural number scales its {lean}`n`-th divided power by the {lean}`n`-th
+power of that number.
 
-This is deliberately not a `simp` lemma: `nsmul_eq_mul` rewrites the argument `m • x` of the
-left-hand side to `↑m * x`, so the statement is not in simp-normal form. -/
+This is deliberately not a {tactic}`simp` lemma: {name}`nsmul_eq_mul` rewrites the argument
+$`m \cdot x` of the left-hand side to {lean}`↑m * x`, so the statement is not in simp-normal form.
+-/
 theorem dividedPower_nsmul (m n : ℕ) (x : A) :
     dividedPower n (m • x) = (m ^ n : ℕ) • dividedPower n x := by
   simpa only [← Nat.cast_smul_eq_nsmul ℚ, Nat.cast_pow] using
@@ -232,7 +242,7 @@ theorem dividedPower_units_conj (u : Aˣ) (n : ℕ) (x : A) :
   rw [dividedPower_def, dividedPower_def, Units.conj_pow, mul_smul_comm, smul_mul_assoc]
 
 /-- A unit preserving a set together with its inverse transports stability under a divided power
-of `x` to stability under the same divided power of the conjugate `u x u⁻¹`.
+of {lean}`x` to stability under the same divided power of the conjugate $`u x u^{-1}`.
 
 Only the multiplicative action is needed; the set need not carry an additive structure. -/
 theorem dividedPower_conj_smul_mem {V : Type*} [SemigroupAction A V]
@@ -250,15 +260,15 @@ theorem commute_dividedPower_dividedPower {x y : A} (hxy : Commute x y) (m n : �
   simpa only [dividedPower_def] using
     ((hxy.pow_pow m n).smul_left (m.factorial : ℚ)⁻¹).smul_right (n.factorial : ℚ)⁻¹
 
-/-- An element commuting with `y` commutes with every divided power of `y`. This is the case
-`m = 1` of `commute_dividedPower_dividedPower`. -/
+/-- An element commuting with {lean}`y` commutes with every divided power of {lean}`y`. This is the
+case $`m = 1` of {name}`commute_dividedPower_dividedPower`. -/
 @[simp]
 theorem _root_.Commute.dividedPower_right {x y : A} (hxy : Commute x y) (n : ℕ) :
     Commute x (dividedPower n y) :=
   (hxy.pow_right n).smul_right _
 
 /-- Products of divided powers of the same element have integral structure constants:
-`x⁽ᵐ⁾ x⁽ⁿ⁾ = choose (m + n) m • x⁽ᵐ⁺ⁿ⁾`. -/
+$`x^{(m)} x^{(n)} = \binom{m+n}{m} \cdot x^{(m+n)}`. -/
 theorem mul_dividedPower (m n : ℕ) (x : A) :
     dividedPower m x * dividedPower n x =
       Nat.choose (m + n) m • dividedPower (m + n) x := by
@@ -276,8 +286,8 @@ theorem self_mul_dividedPower (n : ℕ) (x : A) :
     x * dividedPower n x = (n + 1) • dividedPower (n + 1) x := by
   simpa [add_comm 1 n] using mul_dividedPower 1 n x
 
-/-- **Raising the left divided power, scaled.** Multiplying by `x` on the left turns `x^[m] · z`
-into `m + 1` copies of `x^[m+1] · z`, for any `z`. -/
+/-- *Raising the left divided power, scaled.* Multiplying by {lean}`x` on the left turns
+$`x^m \cdot z` into $`m + 1` copies of {lean}`dividedPower (m + 1) x * z`, for any {lean}`z`. -/
 theorem succ_nsmul_dividedPower_succ_mul (m : ℕ) (x z : A) :
     (m + 1) • (dividedPower (m + 1) x * z) = x * (dividedPower m x * z) := by
   rw [← smul_mul_assoc, ← self_mul_dividedPower, mul_assoc]
@@ -303,10 +313,10 @@ theorem dividedPower_comp (m n : ℕ) (hn : n ≠ 0) (x : A) :
   · rw [mul_comm]
 
 /-- The divided-power binomial formula for commuting elements of an associative algebra:
-`(x + y)⁽ⁿ⁾ = ∑ i+j=n x⁽ⁱ⁾ y⁽ʲ⁾`.
+$`(x + y)^{(n)} = \sum_{i+j=n} x^{(i)} y^{(j)}`.
 
 This is the coalgebra formula used for primitive elements: after applying a comultiplication with
-`Δ(x) = x ⊗ 1 + 1 ⊗ x`, the two summands commute. -/
+$`\Delta(x) = x \otimes 1 + 1 \otimes x`, the two summands commute. -/
 theorem dividedPower_add {x y : A} (hxy : Commute x y) (n : ℕ) :
     dividedPower n (x + y) =
       ∑ ij ∈ antidiagonal n, dividedPower ij.1 x * dividedPower ij.2 y := by
@@ -318,7 +328,7 @@ theorem dividedPower_add {x y : A} (hxy : Commute x y) (n : ℕ) :
     smul_mul_smul]
   rw [Nat.inv_factorial_mul_choose n ij.1 ij.2 (mem_antidiagonal.mp hij)]
 
-/-- If three rational algebra maps satisfy `D z = L z + R z + e`, the image of a
+/-- If three rational algebra maps satisfy {lean}`D z = L z + R z + e`, the image of a
 divided power expands as the antidiagonal convolution of the three divided-power sequences. -/
 theorem _root_.AlgHom.dividedPower_eq_sum {B : Type*} [CommSemiring B] [Algebra ℚ B]
     (D L R : A →ₐ[ℚ] B) (z : A) (e : B)
@@ -351,7 +361,7 @@ theorem mul_dividedPower_eq_dividedPower_mul_add_zsmul
     mul_pow_eq_pow_mul_add_zsmul hxy, smul_add]
   rw [smul_comm]
 
-/-- The shifted-factor form of `mul_dividedPower_eq_dividedPower_mul_add_zsmul`. -/
+/-- The shifted-factor form of {name}`mul_dividedPower_eq_dividedPower_mul_add_zsmul`. -/
 theorem mul_dividedPower_eq_dividedPower_mul_add_intCast
     (hxy : x * y - y * x = c • y) (n : ℕ) :
     x * dividedPower n y =
@@ -359,12 +369,13 @@ theorem mul_dividedPower_eq_dividedPower_mul_add_intCast
   rw [mul_dividedPower_eq_dividedPower_mul_add_zsmul hxy, zsmul_eq_mul', mul_add,
     Int.cast_mul, Int.cast_natCast, (Nat.cast_commute n (c : A)).eq]
 
-/-- Scaling an element by an integer scales its `n`-th divided power by the `n`-th power of that
-integer. This is the integral companion of `dividedPower_smul`, and is what lets a Chevalley
-structure constant be moved from a root vector to the parameter of its exponential.
+/-- Scaling an element by an integer scales its {lean}`n`-th divided power by the {lean}`n`-th power
+of that integer. This is the integral companion of {name}`dividedPower_smul`, and is what lets a
+Chevalley structure constant be moved from a root vector to the parameter of its exponential.
 
-This is deliberately not a `simp` lemma: `zsmul_eq_mul` rewrites the argument `d • x` of the
-left-hand side to `↑d * x`, so the statement is not in simp-normal form. -/
+This is deliberately not a {tactic}`simp` lemma: {name}`zsmul_eq_mul` rewrites the argument
+$`d \cdot x` of the left-hand side to {lean}`↑d * x`, so the statement is not in simp-normal form.
+-/
 theorem dividedPower_zsmul (d : ℤ) (n : ℕ) (x : A) :
     dividedPower n (d • x) = d ^ n • dividedPower n x := by
   rw [← Int.cast_smul_eq_zsmul ℚ d x, dividedPower_smul,
@@ -386,8 +397,8 @@ theorem dividedPower_neg (n : ℕ) (x : A) :
     dividedPower n (-x) = (-1 : ℚ) ^ n • dividedPower n x := by
   simpa only [neg_one_smul] using dividedPower_smul (-1) n x
 
-/-- A divided power of `-x` preserves a subgroup whenever the same divided power of `x` does: the
-two differ by the sign `(-1) ^ n`. -/
+/-- A divided power of $`-x` preserves a subgroup whenever the same divided power of {lean}`x` does:
+the two differ by the sign $`(-1)^n`. -/
 theorem dividedPower_neg_smul_mem {V : Type*} [AddCommGroup V] [Module A V] {S : Type*}
     [SetLike S V] [NegMemClass S V] (x : A) (M : S) {n : ℕ}
     (hM : ∀ v ∈ M, dividedPower n x • v ∈ M) :
@@ -411,8 +422,8 @@ theorem dividedPower_sub {x y : A} (hxy : Commute x y) (n : ℕ) :
 
 end Ring
 
-/-- In a commutative `ℚ`-algebra, `dividedPower` agrees with every Mathlib divided-power
-structure on each element of its ideal. -/
+/-- In a commutative $`\mathbb{Q}`-algebra, {name}`dividedPower` agrees with every Mathlib
+divided-power structure on each element of its ideal. -/
 theorem dividedPower_eq_dpow {R : Type*} [CommSemiring R] [Algebra ℚ R]
     {I : Ideal R} (hI : DividedPowers I) (n : ℕ) {x : R} (hx : x ∈ I) :
     dividedPower n x = hI.dpow n x := by

@@ -9,26 +9,29 @@ public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.RingHom.Flat
 import Mathlib.RingTheory.Flat.Localization
 import TauCeti.RingTheory.Localization.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of flatness and faithful flatness
 
-Faithful flatness of a module descends along a faithfully flat extension of the base,
-complementing Mathlib's descent of flatness (`Module.Flat.of_flat_tensorProduct`). Thus both
-can be established after extending scalars to a faithfully flat algebra. The
-ring-homomorphism formulations supply the descent properties used to descend flat morphisms of
-schemes along fpqc covers, and finite faithfully flat morphisms such as isogenies of affine
-group schemes. For an algebra homomorphism, `RingHom.FaithfullyFlat.of_lTensor` descends faithful
-flatness along a faithfully flat extension of the common scalar ring, with no restriction on the
-universes of the rings involved.
+Faithful flatness of a module descends along a faithfully flat extension of the base, complementing
+Mathlib's descent of flatness ({name}`Module.Flat.of_flat_tensorProduct`). Thus both can be
+established after extending scalars to a faithfully flat algebra. The ring-homomorphism formulations
+supply the descent properties used to descend flat morphisms of schemes along fpqc covers, and
+finite faithfully flat morphisms such as isogenies of affine group schemes. For an algebra
+homomorphism, {forward}`RingHom.FaithfullyFlat.of_lTensor` descends faithful flatness along a
+faithfully flat extension of the common scalar ring, with no restriction on the universes of the
+rings involved.
 
-Flatness also descends along a finite family of algebras `A → Bᵢ` whose product `A → ∏ Bᵢ` is
-faithfully flat, the algebraic form of an fpqc covering family
-(`Module.Flat.of_flat_tensorProduct_of_faithfullyFlat_pi`). This reduces to a single faithfully
-flat map because a module over a finite product `∏ Bᵢ` is flat once each of its base changes to
-the factors is (`Module.Flat.of_flat_tensorProduct_pi`): the factor `Bᵢ` is the localization of
-`∏ Bⱼ` away from the idempotent `Pi.single i 1` (`Pi.isLocalization_away_single`), and these
-idempotents generate the unit ideal.
+Flatness also descends along a finite family of algebras $`A \to B_i` whose product
+$`A \to \prod_i B_i` is faithfully flat, the algebraic form of an fpqc covering family
+({forward}`Module.Flat.of_flat_tensorProduct_of_faithfullyFlat_pi`). This reduces to a single
+faithfully flat map because a module over a finite product $`\prod_i B_i` is flat once each of its
+base changes to the factors is ({forward}`Module.Flat.of_flat_tensorProduct_pi`): the factor $`B_i`
+is the localization of $`\prod_j B_j` away from the idempotent $`e_i` = {name}`Pi.single` $`i` $`1`
+({name}`Pi.isLocalization_away_single`), and these idempotents generate the unit ideal.
 -/
 
 public section
@@ -52,9 +55,11 @@ theorem RingHom.FaithfullyFlat.codescendsAlong_faithfullyFlat :
   exact Module.FaithfullyFlat.of_faithfullyFlat_tensorProduct R T S
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-/-- Faithful flatness of an algebra homomorphism descends along a faithfully flat extension of
-the common scalar ring: the converse of `RingHom.FaithfullyFlat.lTensor`. The rings may lie in
-different universes, unlike in `RingHom.FaithfullyFlat.codescendsAlong_faithfullyFlat`. -/
+/-- Faithful flatness of an algebra homomorphism descends along a faithfully flat extension of the
+common scalar ring: the converse of
+{name (scope := "TauCeti.RingTheory.RingHom.FaithfullyFlat")}`RingHom.FaithfullyFlat.lTensor`. The
+rings may lie in different universes, unlike in
+{name}`RingHom.FaithfullyFlat.codescendsAlong_faithfullyFlat`. -/
 theorem RingHom.FaithfullyFlat.of_lTensor {R S : Type*} (A : Type*) {B D : Type*} [CommRing R]
     [CommSemiring S] [Algebra R S] [CommRing A] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
     [CommRing B] [Algebra R B] [CommRing D] [Algebra R D] [Module.FaithfullyFlat R A]
@@ -83,8 +88,8 @@ section Pi
 
 variable {ι : Type*} [Finite ι] {B : ι → Type*} [∀ i, CommRing (B i)]
 
-/-- **Flatness over a finite product of rings is checked on the factors.** A module over `∏ Bᵢ`
-is flat if each of its base changes `Bᵢ ⊗ X` to the factors is. -/
+/-- *Flatness over a finite product of rings is checked on the factors.* A module over
+$`\prod_i B_i` is flat if each of its base changes $`B_i \otimes X` to the factors is. -/
 theorem Module.Flat.of_flat_tensorProduct_pi {X : Type*} [AddCommMonoid X] [Module (∀ i, B i) X]
     (h : letI (i : ι) : Algebra (∀ j, B j) (B i) := (Pi.evalRingHom B i).toAlgebra
       ∀ i, Module.Flat (B i) (B i ⊗[∀ j, B j] X)) :
@@ -108,9 +113,9 @@ variable {A : Type*} [CommRing A] {ι : Type*} [Finite ι] {B : ι → Type*} [�
   [∀ i, Algebra A (B i)] [Module.FaithfullyFlat A (∀ i, B i)]
   {M : Type*} [AddCommGroup M] [Module A M]
 
-/-- **Flatness descends along an fpqc covering family.** If `A → ∏ Bᵢ` is faithfully flat for a
-finite family of `A`-algebras `Bᵢ`, and each base change `Bᵢ ⊗ M` is a flat `Bᵢ`-module, then `M`
-is a flat `A`-module. -/
+/-- *Flatness descends along an fpqc covering family.* If $`A \to \prod_i B_i` is faithfully flat
+for a finite family of {lean}`A`-algebras $`B_i`, and each base change $`B_i \otimes M` is a flat
+$`B_i`-module, then {lean}`M` is a flat {lean}`A`-module. -/
 theorem Module.Flat.of_flat_tensorProduct_of_faithfullyFlat_pi
     (h : ∀ i, Module.Flat (B i) (B i ⊗[A] M)) : Module.Flat A M := by
   let (i : ι) : Algebra (∀ j, B j) (B i) := (Pi.evalRingHom B i).toAlgebra

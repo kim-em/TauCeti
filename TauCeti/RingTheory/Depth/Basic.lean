@@ -31,16 +31,16 @@ set_option doc.verso true
 /-!
 # Basic depth of modules
 
-Mathlib defines the depth `IsLocalRing.depth M` of a module over a local ring $`R` through the
+Mathlib defines the depth $`\operatorname{depth}(M)` of a module over a local ring $`R` through the
 vanishing of $`\operatorname{Ext} (R / \mathfrak{m}) M`, and identifies it, for a finite nonzero
 module over a Noetherian local ring, with the supremum of the lengths of $`M`-regular sequences in
 $`\mathfrak{m}`. This file relates depth to dimension, quotients by regular sequences, short exact
 sequences and modules of linear maps, and, after localization, to associated primes. The short exact
-sequence bounds hold for `Ideal.depth I` over any commutative ring. Invariance under ring
-isomorphisms and localization presentations needs no finiteness hypotheses. The depth formulas for
-quotients by regular elements and regular sequences need neither finiteness nor Noetherian
-hypotheses. The dimension bounds still use a finite module over a Noetherian local ring. The
-regular-sequence transfer lemmas for linear maps live in
+sequence bounds hold for {name}`Ideal.depth` along an ideal $`I` over any commutative ring.
+Invariance under ring isomorphisms and localization presentations needs no finiteness hypotheses.
+The depth formulas for quotients by regular elements and regular sequences need neither finiteness
+nor Noetherian hypotheses. The dimension bounds still use a finite module over a Noetherian local
+ring. The regular-sequence transfer lemmas for linear maps live in
 {module}`TauCeti.RingTheory.Regular.LinearMap`.
 
 ## Main results
@@ -57,9 +57,10 @@ regular-sequence transfer lemmas for linear maps live in
   is not a field.
 * {forward}`Ideal.depth_min_snd_trd_add_one_le_fst_of_exact`,
   {forward}`Ideal.depth_min_snd_fst_sub_one_le_trd_of_exact`, and
-  {forward}`Ideal.depth_min_fst_trd_le_snd_of_exact` (with `IsLocalRing.` specializations): the
-  depth inequalities for short exact sequences of linear maps, across module universes. They are the
-  linear-map forms of Mathlib's {name}`ModuleCat.depth_min_snd_trd_add_one_le_fst_right`,
+  {forward}`Ideal.depth_min_fst_trd_le_snd_of_exact` (with {name}`IsLocalRing` namespace
+  specializations): the depth inequalities for short exact sequences of linear maps, across module
+  universes. They are the linear-map forms of Mathlib's
+  {name}`ModuleCat.depth_min_snd_trd_add_one_le_fst_right`,
   {name}`ModuleCat.depth_min_snd_fst_sub_one_le_trd_right` and
   {name}`ModuleCat.depth_min_fst_trd_le_snd_right`, transported through
   {name}`ModuleCat.shortComplexOfConj_shortExact`.
@@ -68,7 +69,8 @@ regular-sequence transfer lemmas for linear maps live in
   every $`n`, the depth of $`X_1` is at least one more than that of $`X_3`. This sharpens Mathlib's
   {name}`ModuleCat.depth_min_snd_trd_add_one_le_fst_right`.
 * {forward}`ModuleCat.depth_le_depth_of_support_subset`: for finite modules $`N` and $`M` over a
-  Noetherian ring with $`\operatorname{Supp} N \subseteq V(I)`, `I.depth M ≤ N.depth M`.
+  Noetherian ring with $`\operatorname{Supp} N \subseteq V(I)`,
+  $`\operatorname{depth}_I(M) \le \operatorname{depth}_N(M)`.
 * {forward}`IsLocalRing.depth_prod` and {forward}`IsLocalRing.depth_eq_depth_self_of_free`: the
   depth of a product is the minimum of the depths, so a nonzero finite free module has the depth of
   the ring.
@@ -79,7 +81,7 @@ regular-sequence transfer lemmas for linear maps live in
   element of the maximal ideal lowers the depth by exactly one.
 * {forward}`IsLocalRing.depth_quotSMulTop_eq_of_surjective` and
   {forward}`IsLocalRing.depth_eq_add_one_of_surjective`: the same statements for a module $`Q`
-  presented as the target of a surjection with kernel `x M`.
+  presented as the target of a surjection with kernel $`x M`.
 * {forward}`IsLocalRing.depth_add_length_eq_depth_of_isRegular`: dividing a module by an
   $`M`-regular sequence $`r_1, \ldots, r_n` lowers the depth by exactly $`n`.
 * {forward}`IsLocalRing.depth_eq_depth_of_surjective`: along a surjective homomorphism of local
@@ -107,8 +109,8 @@ regular-sequence transfer lemmas for linear maps live in
   an associated prime (for the latter, the maximal ideal is assumed finitely generated).
 * {forward}`IsLocalRing.exists_isSMulRegular_of_depth_ne_zero`: over a Noetherian local ring, a
   finite module of nonzero depth has a regular element in the maximal ideal.
-* {forward}`Ideal.depth_localizedModule_self`: the module localization
-  `LocalizedModule p.primeCompl R` has the depth of the local ring $`R_p`.
+* {forward}`Ideal.depth_localizedModule_self`: the module localization {name}`LocalizedModule` of
+  $`R` at {name}`Ideal.primeCompl` of $`p` has the depth of the local ring $`R_p`.
 * {forward}`Ideal.FG.depth_localizedModule_eq_zero_iff` and
   {forward}`Ideal.FG.one_le_depth_localizedModule_iff`: for a finitely generated prime $`p`, $`M_p`
   has depth zero exactly when $`p` is an associated prime of $`M`, and $`M_p` has depth at least one
@@ -174,7 +176,7 @@ theorem depth_trd_add_one_le_fst_of_comp_mk₀_eq_zero (N : ModuleCat.{v} R)
 
 /-- For finite modules {lean}`N` and {lean}`M` over a Noetherian ring with {lean}`N` supported in
 $`V(I)`, the depth of {lean}`M` with respect to {lean}`I` is at most the depth {lean}`N.depth M`:
-$`\operatorname{Ext}(N, M, i)` vanishes for every `i < I.depth M`. Unlike
+$`\operatorname{Ext}(N, M, i)` vanishes for every $`i` less than {lean}`I.depth M`. Unlike
 {name}`ModuleCat.depth_eq_depth_of_support_eq`, this needs neither $`N \ne 0` nor $`I M \ne M`. The
 proof uses the Rees theorem {name}`ModuleCat.exists_isRegular_tfae` (Matsumura, _Commutative
 Algebra_, Theorem 28). -/
@@ -506,7 +508,7 @@ theorem depth_quotSMulTop_succ_eq_depth {x : R} (reg : IsSMulRegular M x)
   exact ModuleCat.depth_trd_add_one_le_fst_of_comp_mk₀_eq_zero _
     (IsSMulRegular.smulShortComplex_shortExact (M := ModuleCat.of R M) reg) key
 
-/-- If $`g : M \to Q` is a surjective linear map with kernel `x M`, then $`M / x M` and {lean}`Q`
+/-- If $`g : M \to Q` is a surjective linear map with kernel $`x M`, then $`M / x M` and {lean}`Q`
 have the same depth. -/
 theorem depth_quotSMulTop_eq_of_surjective {Q : Type v} [AddCommGroup Q] [Module R Q] {x : R}
     (g : M →ₗ[R] Q) (hg : Function.Surjective g) (hker : LinearMap.ker g = x • ⊤) :
@@ -515,7 +517,7 @@ theorem depth_quotSMulTop_eq_of_surjective {Q : Type v} [AddCommGroup Q] [Module
     (g.quotKerEquivOfSurjective hg)
 
 /-- Let {lean}`x` in the maximal ideal be regular on {lean}`M` and let $`g : M \to Q` be a
-surjective linear map with kernel `x M`. Then the depth of {lean}`M` is one more than the depth of
+surjective linear map with kernel $`x M`. Then the depth of {lean}`M` is one more than the depth of
 {lean}`Q`. This is {name}`IsLocalRing.depth_quotSMulTop_succ_eq_depth` with the quotient replaced by
 an isomorphic module. -/
 theorem depth_eq_add_one_of_surjective {Q : Type v}
@@ -902,7 +904,8 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
 open _root_.Module
 
 /-- Let {lean}`a` be an {lean}`M`-regular element of a prime {lean}`p`. Dividing by {lean}`a` lowers
-the depth of the localization at {lean}`p` by exactly one: `depth (M ⧸ a M)_p + 1 = depth M_p`. -/
+the depth of the localization at {lean}`p` by exactly one:
+$`\operatorname{depth}((M / a M)_p) + 1 = \operatorname{depth}(M_p)`. -/
 theorem depth_localizedModule_quotSMulTop_add_one {a : R}
     (reg : IsSMulRegular M a) (p : Ideal R) [p.IsPrime] (ha : a ∈ p) :
     depth (ModuleCat.of (Localization.AtPrime p) (LocalizedModule p.primeCompl (QuotSMulTop a M))) +
@@ -922,12 +925,11 @@ namespace Ideal
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
   {M : Type v} [AddCommGroup M] [Module R M] [Small.{v} R] [Module.Finite R M]
 
-/-- Over a Noetherian local ring, localization of a finite module at a prime `p` lowers depth by at
-most the Krull dimension of `R ⧸ p`. A zero localized module has infinite depth, so the bound also
-applies when `p` is outside the support of `M`. See [Stacks Project, Tag
-0FCC](https://stacks.math.columbia.edu/tag/0FCC) and the corresponding [AxiomMath/Stacks
-formalization](
-https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/StacksFrontier/RingTheory/Depth/Localization.lean#L540-L603).
+/-- Over a Noetherian local ring, localization of a finite module at a prime {lean}`p` lowers
+depth by at most the Krull dimension of {lean}`R ⧸ p`. A zero localized module has infinite depth,
+so the bound also applies when {lean}`p` is outside the support of {lean}`M`. See [Stacks Project,
+Tag 0FCC](https://stacks.math.columbia.edu/tag/0FCC) and the corresponding [AxiomMath/Stacks
+formalization](https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/StacksFrontier/RingTheory/Depth/Localization.lean#L540-L603).
 -/
 theorem depth_le_depth_localizedModule_add_ringKrullDim_quotient (p : Ideal R) [p.IsPrime] :
     (IsLocalRing.depth (ModuleCat.of R M) : WithBot ℕ∞) ≤

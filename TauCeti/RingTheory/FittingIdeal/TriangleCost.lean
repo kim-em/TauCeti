@@ -13,51 +13,57 @@ import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.RingTheory.FittingIdeal.Span
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.MatlisDuality.PrincipalIdealRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting ideals of modules with a triangle cost
 
-Let `O` be a discrete valuation ring with valuation `v`, `R = O[X_j : j ∈ J]` for a linear order
-`J`, and `N ⊆ R^ι` a module of relations, `ι` finite. Fix an `O`-linear map `Φ : V → R^ι`, a map
-`z : G → V` from a set `G`, and `p ∈ O`. The *module of functions* of `N`
-(`Submodule.functionModule`) is the `O`-module of the functions `g ↦ Ψ (z g)` on `G`, for the
-`O`-linear `Ψ : V → O ⧸ (p)` vanishing on `Φ⁻¹(N)`; it stands in for a module of cocycles with
-values in `O ⧸ (p)`.
+Let $`O` be a discrete valuation ring with valuation $`v`, $`R = O[X_j : j \in J]` for a linear
+order $`J`, and $`N \subseteq R^{\iota}` a module of relations, $`\iota` finite. Fix an $`O`-linear
+map $`\Phi : V \to R^{\iota}`, a map $`z : G \to V` from a set $`G`, and $`p \in O`. The _module of
+functions_ of $`N` ({name}`Submodule.functionModule`) is the $`O`-module of the functions
+$`g \mapsto \Psi(z(g))` on $`G`, for the $`O`-linear $`\Psi : V \to O / (p)` vanishing on
+$`\Phi^{-1}(N)`; it stands in for a module of cocycles with values in $`O / (p)`.
 
-The relations `Φ (z (τ j)) ≡ X_j Φ (z (φ j))` and `Φ (z (τ' j)) ≡ X_j Φ (z (φ' j))` tie the
-variable `X_j` to elements of `G`. A module `Z` of functions has *triangle cost* `(I, C, b)`, for a
-finite `I ⊆ J`, if for some `A ⊆ G`, with `Z₀` the members of `Z` vanishing on `A`, the equality
-in `Z₀` of the values at `τ j` and `τ' j` is forced, up to `C` and for each `j ∈ I` in turn, by the
-equalities at the earlier variables, and the length of `Z ⧸ Z₀` plus the length modulo `C`-torsion
-of any submodule of `Z₀` whose members vanish at all `τ j`, `τ' j` and agree at `φ j`, `φ' j` for
-`j ∈ I` is at most `b`. The main theorem
-(`Submodule.exists_mul_prod_X_mem_minorsIdeal_of_hasTriangleCost`) produces from a triangle cost an
-element of the Fitting ideal of `R^ι ⧸ N` divisible by `∏_{j ∈ I} X_j`: some `F ∈ R` with
-`F ∏_{j ∈ I} X_j` in the Fitting ideal has `v(F(0)) ≤ b + (#I + #ι) v(C)`. In Ribet's method to
-first order, this bounds the contribution of the characters without counting their cocycles.
+The relations $`\Phi(z(\tau(j))) \equiv X_j \Phi(z(\varphi(j)))` and
+$`\Phi (z (\tau' j)) \equiv X_j \Phi (z (\varphi' j))` tie the variable $`X_j` to elements of $`G`.
+A module $`Z` of functions has _triangle cost_ $`(I, C, b)`, for a finite $`I \subseteq J`, if for
+some $`A \subseteq G`, with $`Z_0` the members of $`Z` vanishing on $`A`, the equality in $`Z_0` of
+the values at $`\tau j` and $`\tau' j` is forced, up to $`C` and for each $`j \in I` in turn, by the
+equalities at the earlier variables, and the length of $`Z / Z_0` plus the length modulo
+$`C`-torsion of any submodule of $`Z_0` whose members vanish at all $`\tau j`, $`\tau' j` and agree
+at $`\varphi j`, $`\varphi' j` for $`j \in I` is at most $`b`. The main theorem
+({forward}`Submodule.exists_mul_prod_X_mem_minorsIdeal_of_hasTriangleCost`) produces from a triangle
+cost an element of the Fitting ideal of $`R^{\iota} / N` divisible by $`\prod_{j \in I} X_j`: some
+$`F \in R` with $`F \prod_{j \in I} X_j` in the Fitting ideal has
+$`v(F(0)) \le b + (\#I + \#\iota) v(C)`. In Ribet's method to first order, this bounds the
+contribution of the characters without counting their cocycles.
 
-The proof enlarges `N` in three stages. First by the relations `Φ (z a)`, `a ∈ A`, which costs
-the length of their image in `R^ι ⧸ N` (`Submodule.pow_mul_mem_minorsIdeal_of_length_map_mkQ_le`),
-at most the length of `Z ⧸ Z₀` by duality with values in `O ⧸ (p)`
-(`Submodule.length_map_mkQ_span_image_le`). Then by the relations
-`Φ (z (φ j)) - Φ (z (φ' j))`, `j ∈ I`, in increasing order of `j`: the triangle condition makes
-`C X_j` multiply each into the module reached before it
-(`Submodule.prod_colon_mul_minorsIdeal_sup_span_image_le`). Finally the Fitting ideal is read at
-`X = 0` (`Submodule.exists_mem_minorsIdeal_addVal_eq_length`), where the colength of the relations
-is the length of their module of functions (`Submodule.length_functionModule`), bounded by a
-length modulo `C`-torsion because that module is detected by finitely many points
-(`Submodule.functionModule_isDetectedBy_range`, `Submodule.IsDetectedBy.length_le`).
+The proof enlarges $`N` in three stages. First by the relations $`\Phi(z(a))`, $`a \in A`, which
+costs the length of their image in $`R^{\iota} / N`
+({name}`Submodule.pow_mul_mem_minorsIdeal_of_length_map_mkQ_le`), at most the length of $`Z / Z_0`
+by duality with values in $`O / (p)` ({name}`Submodule.length_map_mkQ_span_image_le`). Then by the
+relations $`\Phi(z(\varphi(j))) - \Phi(z(\varphi'(j)))`, $`j \in I`, in increasing order of $`j`:
+the triangle condition makes $`C X_j` multiply each into the module reached before it
+({name}`Submodule.prod_colon_mul_minorsIdeal_sup_span_image_le`). Finally the Fitting ideal is read
+at $`X = 0` ({name}`Submodule.exists_mem_minorsIdeal_addVal_eq_length`), where the colength of the
+relations is the length of their module of functions ({name}`Submodule.length_functionModule`),
+bounded by a length modulo $`C`-torsion because that module is detected by finitely many points
+({name}`Submodule.functionModule_isDetectedBy_range`, {name}`Submodule.IsDetectedBy.length_le`).
 
 ## Main definitions
 
-* `Submodule.HasTriangleCost Z τ τ' φ φ' I C b`: `Z` has triangle cost `(I, C, b)`.
+* {forward}`Submodule.HasTriangleCost`: $`Z` has triangle cost $`(I, C, b)` along
+  $`\tau, \tau', \varphi, \varphi'`.
 
 ## Main results
 
-* `Submodule.hasTriangleCost_iff`, `Submodule.HasTriangleCost.mono`: unfolding a triangle cost, and
-  raising its bound.
-* `Submodule.exists_mul_prod_X_mem_minorsIdeal_of_hasTriangleCost`: the Fitting ideal of a module
-  of relations whose module of functions has a triangle cost.
+* {forward}`Submodule.hasTriangleCost_iff`, {forward}`Submodule.HasTriangleCost.mono`: unfolding a
+  triangle cost, and raising its bound.
+* {forward}`Submodule.exists_mul_prod_X_mem_minorsIdeal_of_hasTriangleCost`: the Fitting ideal of a
+  module of relations whose module of functions has a triangle cost.
 
 ## References
 
@@ -65,10 +71,12 @@ length modulo `C`-torsion because that module is detected by finitely many point
 
 ## Provenance
 
-The three-stage proof follows the method of `New.Selmer.exists_mul_prod_X_mem_fittingIdeal` in
+The three-stage proof follows the method of
+[New.Selmer.exists\_mul\_prod\_X\_mem\_fittingIdeal](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean#L137)
+in
 grh-lean (https://github.com/lsernau/grh-lean, file
-`src/New/Congruences/FirstOrder/FittingBlock.lean`, Apache 2.0, Copyright 2026 Anthropic, PBC); no
-grh-lean code was read or copied.
+[src/New/Congruences/FirstOrder/FittingBlock.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Congruences/FirstOrder/FittingBlock.lean),
+Apache 2.0, Copyright 2026 Anthropic, PBC); no grh-lean code was read or copied.
 -/
 
 public section
@@ -83,14 +91,16 @@ section TriangleCost
 
 variable {O G B J : Type*} [CommRing O] [AddCommGroup B] [Module O B] [LinearOrder J]
 
-/-- A module `Z` of functions `G → B` has *triangle cost* `(I, C, b)`, for `τ, τ', φ, φ' : J → G`
-with `J` linearly ordered, `I ⊆ J`, `C ∈ O` and `b ∈ ℕ∞`, if for some `A ⊆ G`, with `Z₀` the
-members of `Z` vanishing on `A`:
-* for `j ∈ I` and `c ∈ Z₀` with `c (τ i) = c (τ' i)` for all `i < j` and `c (φ i) = c (φ' i)`
-  for the `i < j` in `I`, `C • c (τ j) = C • c (τ' j)`;
-* for every submodule `Z₁ ⊆ Z₀` whose members vanish at all `τ j`, `τ' j` and have
-  `c (φ j) = c (φ' j)` for `j ∈ I`, the length of `Z ⧸ Z₀` plus the length of `Z₁` modulo its
-  `C`-torsion is at most `b`. -/
+/-- A module {lean}`Z` of functions $`G \to B` has _triangle cost_ $`(I, C, b)`, for
+$`\tau, \tau', \varphi, \varphi' : J \to G` with {lean}`J` linearly ordered, $`I \subseteq J`,
+$`C \in O` and {lean}`(b : ℕ∞)`, if for some $`A \subseteq G`, with $`Z_0` the members of {lean}`Z`
+vanishing on $`A`:
+* for $`j \in I` and $`c \in Z_0` with $`c(\tau(i)) = c(\tau'(i))` for all $`i < j` and
+  $`c(\varphi(i)) = c(\varphi'(i))` for the $`i < j` in {lean}`I`,
+  $`C \cdot c(\tau(j)) = C \cdot c(\tau'(j))`;
+* for every submodule $`Z_1 \subseteq Z_0` whose members vanish at all $`\tau j`, $`\tau' j` and
+  have $`c(\varphi(j)) = c(\varphi'(j))` for $`j \in I`, the length of $`Z / Z_0` plus the length of
+  $`Z_1` modulo its {name}`C`-torsion is at most {lean}`b`. -/
 def HasTriangleCost (Z : Submodule O (G → B)) (τ τ' φ φ' : J → G) (I : Finset J) (C : O)
     (b : ℕ∞) : Prop :=
   ∃ A : Set G,
@@ -102,7 +112,7 @@ def HasTriangleCost (Z : Submodule O (G → B)) (τ τ' φ φ' : J → G) (I : F
 
 variable {Z : Submodule O (G → B)} {τ τ' φ φ' : J → G} {I : Finset J} {C : O} {b : ℕ∞}
 
-/-- Unfolding `Submodule.HasTriangleCost`. -/
+/-- Unfolding {name}`Submodule.HasTriangleCost`. -/
 theorem hasTriangleCost_iff : Z.HasTriangleCost τ τ' φ φ' I C b ↔ ∃ A : Set G,
     (∀ j ∈ I, ∀ c ∈ Z ⊓ pi A (fun _ ↦ ⊥), (∀ i < j, c (τ i) = c (τ' i)) →
       (∀ i ∈ I, i < j → c (φ i) = c (φ' i)) → C • c (τ j) = C • c (τ' j)) ∧
@@ -111,7 +121,7 @@ theorem hasTriangleCost_iff : Z.HasTriangleCost τ τ' φ φ' I C b ↔ ∃ A : 
       length O (Z ⧸ (pi A fun _ ↦ ⊥).comap Z.subtype) + length O (Z₁ ⧸ torsionBy O Z₁ C) ≤ b :=
   Iff.rfl
 
-/-- A triangle cost `(I, C, b)` is a triangle cost `(I, C, b')` for every `b' ≥ b`. -/
+/-- A triangle cost $`(I, C, b)` is a triangle cost $`(I, C, b')` for every $`b' \ge b`. -/
 theorem HasTriangleCost.mono (h : Z.HasTriangleCost τ τ' φ φ' I C b) {b' : ℕ∞} (hb : b ≤ b') :
     Z.HasTriangleCost τ τ' φ φ' I C b' :=
   let ⟨A, ha, hb'⟩ := h
@@ -126,10 +136,10 @@ variable {O J G V ι : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing
   {N : Submodule (MvPolynomial J O) (ι → MvPolynomial J O)} {Φ : V →ₗ[O] ι → MvPolynomial J O}
   {z : G → V} {p : O} {τ τ' φ φ' : J → G} {I : Finset J} {C : O}
 
-/-- **One step of the triangle.** Let `N_j` be `N` enlarged by the relations `Φ (z a)`, `a ∈ A`,
-and `Φ (z (φ i)) - Φ (z (φ' i))`, `i ∈ I`, `i < j`. If the members of the module of functions of
-`N` vanishing on `A` satisfy the triangle condition at `j ∈ I`, then `C X_j` multiplies
-`Φ (z (φ j)) - Φ (z (φ' j))` into `N_j`. -/
+/-- *One step of the triangle.* Let $`N_j` be {lean}`N` enlarged by the relations $`\Phi(z(a))`,
+$`a \in A`, and $`\Phi(z(\varphi(i))) - \Phi(z(\varphi'(i)))`, $`i \in I`, $`i < j`. If the members
+of the module of functions of {lean}`N` vanishing on {lean}`A` satisfy the triangle condition at
+$`j \in I`, then $`C X_j` multiplies {lean}`Φ (z (φ j)) - Φ (z (φ' j))` into $`N_j`. -/
 private theorem C_mul_X_mem_colon (hp : p ≠ 0) {A : Set G}
     (hA : ∀ j ∈ I, ∀ c ∈ N.functionModule Φ z p ⊓ pi A (fun _ ↦ ⊥),
       (∀ i < j, c (τ i) = c (τ' i)) → (∀ i ∈ I, i < j → c (φ i) = c (φ' i)) →
@@ -181,10 +191,11 @@ private theorem C_mul_X_mem_colon (hp : p ≠ 0) {A : Set G}
   have h := sub_mem (by simpa [map_smul, map_sub] using key) (smul_of_tower_mem _ C (hN (hτw j)))
   rwa [← smul_sub, sub_sub_cancel] at h
 
-/-- **The first two stages.** If the relations `Φ (z a)`, `a ∈ A`, have image of length at most
-`n` in `R^ι ⧸ N` and the triangle condition holds for `A`, then `ϖ ^ n C^#I ∏_{j ∈ I} X_j`
-multiplies the minors of `N` enlarged by these relations and by the `Φ (z (φ j)) - Φ (z (φ' j))`,
-`j ∈ I`, into those of `N`. -/
+/-- *The first two stages.* If the relations $`\Phi(z(a))`, $`a \in A`, have image of length at most
+{lean}`n` in $`R^{\iota} / N` and the triangle condition holds for {lean}`A`, then
+$`\varpi^n C^{\#I} \prod_{j \in I} X_j` multiplies the minors of {lean}`N` enlarged by these
+relations and by the $`\Phi(z(\varphi(j))) - \Phi(z(\varphi'(j)))`, $`j \in I`, into those of
+{lean}`N`. -/
 private theorem C_mul_prod_X_mem_minorsIdeal (hp : p ≠ 0) {A : Set G}
     (hA : ∀ j ∈ I, ∀ c ∈ N.functionModule Φ z p ⊓ pi A (fun _ ↦ ⊥),
       (∀ i < j, c (τ i) = c (τ' i)) → (∀ i ∈ I, i < j → c (φ i) = c (φ' i)) →
@@ -212,10 +223,11 @@ private theorem C_mul_prod_X_mem_minorsIdeal (hp : p ≠ 0) {A : Set G}
   ring
 
 omit [LinearOrder J] in
-/-- **Reading at `X = 0`.** Let `N''` contain `N`, the relations `Φ (z a)` for `a ∈ A` and the
-relations `Φ (z (φ j)) - Φ (z (φ' j))` for `j ∈ I`, and let `U ⊆ O^ι` be its image at `X = 0`. The
-module of functions of `U` is a submodule `Z₁` of the second triangle cost condition for `A`, so
-the colength of `U` plus the length of `Z ⧸ Z₀` is at most `b + #ι v(C)`. -/
+/-- *Reading at $`X = 0`.* Let {lean}`N''` contain {lean}`N`, the relations $`\Phi(z(a))` for
+$`a \in A` and the relations $`\Phi(z(\varphi(j))) - \Phi(z(\varphi'(j)))` for $`j \in I`, and let
+$`U \subseteq O^{\iota}` be its image at $`X = 0`. The module of functions of $`U` is a submodule
+$`Z_1` of the second triangle cost condition for {lean}`A`, so the colength of $`U` plus the length
+of $`Z / Z_0` is at most $`b + \#\iota \, v(C)`. -/
 private theorem length_quotient_map_add_le [Fintype ι] [DecidableEq ι] {gen : ι → G} {A : Set G}
     {b : ℕ∞} (hp : p ≠ 0) (hpN : ∀ v, Φ (p • v) ∈ N)
     (hgen : ∀ i, Φ (z (gen i)) - Pi.single i 1 ∈ N)
@@ -273,15 +285,18 @@ private theorem length_quotient_map_add_le [Fintype ι] [DecidableEq ι] {gen : 
       gcongr
 
 variable (N) in
-/-- **Fitting ideals of modules with a triangle cost.** Let `O` be a discrete valuation ring, `J` a
-linear order, `R = O[X_j : j ∈ J]`, `N ⊆ R^ι` a submodule for a finite `ι`, and `Φ : V → R^ι`,
-`z : G → V`, `p ≠ 0`, `gen : ι → G`, `τ, τ', φ, φ' : J → G`, `I ⊆ J` finite and `C ∈ O`. Suppose
-that the module of functions of `N` has triangle cost `(I, C, b)`, that `Φ (p • v) ∈ N` for all
-`v`, that `Φ (z (gen i)) - e_i ∈ N` for all `i`, that `Φ (z (τ j)) - X_j Φ (z (φ j))` and
-`Φ (z (τ' j)) - X_j Φ (z (φ' j))` lie in `N`, and that for `j ∈ I` and `i < j` either `i ∈ I` or
-`X_i R^ι ⊆ N`. Then some `F ∈ R` has `v(F(0)) ≤ b + (#I + #ι) v(C)` and `F ∏_{j ∈ I} X_j` in the
-Fitting ideal `N.minorsIdeal #ι` of `R^ι ⧸ N`. For a finite `s ⊆ G`, the case `ι = s`,
-`gen = (↑)` reads `R^s`, `e_g` and `#s`. -/
+/-- *Fitting ideals of modules with a triangle cost.* Let {lean}`O` be a discrete valuation ring,
+{lean}`J` a linear order, $`R = O[X_j : j \in J]`, $`N \subseteq R^{\iota}` a submodule for a finite
+{lean}`ι`, and $`\Phi : V \to R^{\iota}`, $`z : G \to V`, $`p \ne 0`, {lean}`gen : ι → G`,
+$`\tau, \tau', \varphi, \varphi' : J \to G`, $`I \subseteq J` finite and $`C \in O`. Suppose that
+the module of functions of {lean}`N` has triangle cost $`(I, C, b)`, that $`\Phi (p \cdot v) \in N`
+for all $`v`, that $`\Phi(z(\operatorname{gen}(i))) - e_i \in N` for all $`i`, that
+$`\Phi(z(\tau(j))) - X_j \Phi(z(\varphi(j)))` and $`\Phi (z (\tau' j)) - X_j \Phi (z (\varphi' j))`
+lie in {lean}`N`, and that for $`j \in I` and $`i < j` either $`i \in I` or
+$`X_i R^{\iota} \subseteq N`. Then some $`F \in R` has $`v(F(0)) \le b + (\#I + \#\iota) v(C)` and
+$`F \prod_{j \in I} X_j` in the Fitting ideal {lean}`N.minorsIdeal (Fintype.card ι)` of
+$`R^{\iota} / N`. For a finite $`s \subseteq G`, the case $`\iota = s`,
+$`\operatorname{gen} = (\uparrow)` reads $`R^s`, $`e_g` and $`\#s`. -/
 theorem exists_mul_prod_X_mem_minorsIdeal_of_hasTriangleCost [Fintype ι] [DecidableEq ι]
     {gen : ι → G} {b : ℕ∞} (hp : p ≠ 0)
     (hZ : (N.functionModule Φ z p).HasTriangleCost τ τ' φ φ' I C b)

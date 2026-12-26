@@ -8,24 +8,29 @@ module
 public import TauCeti.RingTheory.Extension.SquareZero.Basic
 public import TauCeti.RingTheory.Pullback
 public import Mathlib.Algebra.Algebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of square-zero extensions and lifting obstructions
 
-For an extension `E → B` with kernel `M` and an algebra map `T → B`, the fibre product
-`E ×_B T → T` is a square-zero extension by `M`, with action restricted to `T`.
-Its class is the obstruction to lifting `T → B` to `E`: it vanishes exactly when a lift exists.
+For an extension $`E \to B` with kernel $`M` and an algebra map $`T \to B`, the fibre product
+$`E \times_B T \to T` is a square-zero extension by $`M`, with action restricted to $`T`.
+Its class is the obstruction to lifting $`T \to B` to $`E`: it vanishes exactly when a lift exists.
 
-The map `T → B` is represented by an algebra tower `A → T → B`; an arbitrary
-`f : T →ₐ[A] B` supplies this structure via `f.toAlgebra`. The module action on `M` must
-be the restricted action, expressed by `IsScalarTower T B M`.
+The map $`T \to B` is represented by an algebra tower $`A \to T \to B`; an arbitrary $`A`-algebra
+homomorphism $`f` from $`T` to $`B` supplies this structure via {name}`RingHom.toAlgebra` applied to
+$`f`. The module action on $`M` must be the restricted action, expressed by {name}`IsScalarTower`
+for $`T`, $`B`, $`M`.
 
-`AlgHom.pullbackLift` and `AlgHom.pullback_hom_ext` give the fibre-product universal property.
-`splittingPullbackEquiv` identifies splittings of the pullback with lifts of `T → B`.
-Pullback respects morphisms of extensions, so its class depends only on the original class.
-The fibre-product ring is built on `AlgHom.pullback` and its universal property in
-`TauCeti.RingTheory.Pullback`.
-No flatness or surjectivity hypothesis on `T → B` is required.
+{name}`AlgHom.pullbackLift` and {name}`AlgHom.pullback_hom_ext` give the fibre-product universal
+property.
+{forward (full := TauCeti.SquareZeroExtension.splittingPullbackEquiv)}`splittingPullbackEquiv`
+identifies splittings of the pullback with lifts of $`T \to B`. Pullback respects morphisms of
+extensions, so its class depends only on the original class. The fibre-product ring is built on
+{name}`AlgHom.pullback` and its universal property in {module}`TauCeti.RingTheory.Pullback`. No
+flatness or surjectivity hypothesis on $`T \to B` is required.
 
 ## References
 
@@ -48,7 +53,7 @@ variable {A : Type u} {B : Type v} {M : Type t} [CommRing A] [CommRing B] [Algeb
   (T : Type v') [CommRing T] [Algebra A T] [Algebra T B] [IsScalarTower A T B]
   [Module T M] [IsScalarTower T B M]
 
-/-- The pullback of `E → B` along `T → B`, with its restricted kernel action. -/
+/-- The pullback of $`E \to B` along $`T \to B`, with its restricted kernel action. -/
 abbrev pullback : SquareZeroExtension.{max w v'} A T M where
   Ring := AlgHom.pullback E.π (IsScalarTower.toAlgHom A T B)
   π := AlgHom.pullbackSnd E.π (IsScalarTower.toAlgHom A T B)
@@ -87,7 +92,7 @@ theorem pullbackFst_ι (m : M) :
     AlgHom.pullbackFst E.π (IsScalarTower.toAlgHom A T B) ((E.pullback T).ι m) = E.ι m :=
   (rfl)
 
-/-- Splittings of the pullback are precisely lifts of `T → B` to the original extension ring. -/
+/-- Splittings of the pullback are precisely lifts of $`T \to B` to the original extension ring. -/
 def splittingPullbackEquiv :
     (E.pullback T).Splitting ≃
       {g : T →ₐ[A] E.Ring // E.π.comp g = IsScalarTower.toAlgHom A T B} where
@@ -181,9 +186,9 @@ variable {A : Type u} {B T : Type v} {M : Type t} [CommRing A] [CommRing B] [Alg
 
 namespace SquareZeroExtension
 
-/-- The obstruction to lifting `T → B` through `E → B`: the class of the pullback extension.
+/-- The obstruction to lifting $`T \to B` through $`E \to B`: the class of the pullback extension.
 The source and quotient rings lie in the same universe so that the pullback has a class in
-`Exal A T M`. -/
+{lean}`Exal A T M`. -/
 def morphismObstruction (E : SquareZeroExtension.{max v t} A B M) (T : Type v)
     [CommRing T] [Algebra A T] [Algebra T B] [IsScalarTower A T B]
     [Module T M] [IsScalarTower T B M] : Exal A T M :=
@@ -204,7 +209,7 @@ theorem morphismObstruction_eq_of_hom {E F : SquareZeroExtension.{max v t} A B M
 variable [Module Tᵐᵒᵖ M] [IsCentralScalar T M] [Module A M] [IsScalarTower A T M]
   [IsScalarTower A Tᵐᵒᵖ M]
 
-/-- The obstruction vanishes exactly when the algebra map `T → B` lifts through `E → B`. -/
+/-- The obstruction vanishes exactly when the algebra map $`T \to B` lifts through $`E \to B`. -/
 theorem morphismObstruction_eq_zero_iff (E : SquareZeroExtension.{max v t} A B M) :
     E.morphismObstruction T = 0 ↔
       ∃ g : T →ₐ[A] E.Ring, E.π.comp g = IsScalarTower.toAlgHom A T B := by
@@ -217,7 +222,7 @@ namespace Exal
 
 variable (T)
 
-/-- Pullback of extension classes along `T → B`. -/
+/-- Pullback of extension classes along $`T \to B`. -/
 def pullback : Exal A B M → Exal A T M :=
   lift (fun E ↦ E.morphismObstruction T) fun _ _ ⟨g⟩ ↦
     SquareZeroExtension.morphismObstruction_eq_of_hom T g

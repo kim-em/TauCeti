@@ -10,29 +10,33 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat modules tensored with modules of finite length
 
-Let `N` be a flat `R`-module and `f : N → N` a linear map. Injectivity of `f ⊗ 𝟙 M` passes from
-a submodule `P ≤ M` and the quotient `M ⧸ P` to `M`, by exactness of
-`0 → N ⊗ P → N ⊗ M → N ⊗ (M ⧸ P) → 0`. Over a local ring, a module of finite length is built
-from copies of the residue field `κ(R)` by such extensions, so injectivity of `f ⊗ 𝟙 κ(R)` gives
-injectivity of `f ⊗ 𝟙 M` for every `R`-module `M` of finite length.
+Let $`N` be a flat $`R`-module and $`f : N \to N` a linear map. Injectivity of $`f \otimes 𝟙 M`
+passes from a submodule $`P \le M` and the quotient $`M / P` to $`M`, by exactness of
+$`0 \to N \otimes P \to N \otimes M \to N \otimes (M / P) \to 0`. Over a local ring, a module of
+finite length is built from copies of the residue field $`\kappa(R)` by such extensions, so
+injectivity of $`f \otimes 𝟙 \kappa(R)` gives injectivity of $`f \otimes 𝟙 M` for every $`R`-module
+$`M` of finite length.
 
 This is the first step of the proof that a nonzerodivisor on the closed fibre of a flat module
 stays a nonzerodivisor after tensoring with any finite module.
 
 ## Main results
 
-* `Module.Flat.injective_rTensor_of_injective_rTensor_submodule_quotient`: injectivity of
-  `f ⊗ 𝟙` passes from `P` and `M ⧸ P` to `M`.
-* `Module.Flat.injective_rTensor_of_isFiniteLength`: over a local ring, injectivity of
-  `f ⊗ 𝟙 κ(R)` gives injectivity of `f ⊗ 𝟙 M` for every `M` of finite length.
+* {forward}`Module.Flat.injective_rTensor_of_injective_rTensor_submodule_quotient`: injectivity of
+  $`f \otimes 𝟙` passes from $`P` and $`M / P` to $`M`.
+* {forward}`Module.Flat.injective_rTensor_of_isFiniteLength`: over a local ring, injectivity of
+  $`f \otimes 𝟙 \kappa(R)` gives injectivity of $`f \otimes 𝟙 M` for every $`M` of finite length.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, proof of Theorem 22.5.
+* H. Matsumura, _Commutative Ring Theory_, proof of Theorem 22.5.
 -/
 
 public section
@@ -43,8 +47,9 @@ namespace Module.Flat
 
 variable {R N : Type*} [CommRing R] [AddCommGroup N] [Module R N]
 
-/-- Over a flat `N`, injectivity of `f ⊗ 𝟙` passes from a submodule `P` of `M` and the quotient
-`M ⧸ P` to `M`, by exactness of `0 → N ⊗ P → N ⊗ M → N ⊗ (M ⧸ P) → 0`. -/
+/-- Over a flat {lean}`N`, injectivity of $`f \otimes 𝟙` passes from a submodule {lean}`P` of
+{lean}`M` and the quotient $`M / P` to {lean}`M`, by exactness of
+$`0 \to N \otimes P \to N \otimes M \to N \otimes (M / P) \to 0`. -/
 theorem injective_rTensor_of_injective_rTensor_submodule_quotient [Flat R N]
     {M : Type*} [AddCommGroup M] [Module R M] {f : N →ₗ[R] N} (P : Submodule R M)
     (hP : Function.Injective (f.rTensor P)) (hQ : Function.Injective (f.rTensor (M ⧸ P))) :
@@ -60,8 +65,9 @@ theorem injective_rTensor_of_injective_rTensor_submodule_quotient [Flat R N]
   rw [hP w ((injective_iff_map_eq_zero _).mp
     (lTensor_preserves_injective_linearMap _ P.injective_subtype) _ hw), map_zero]
 
-/-- Over a local ring `R` and a flat `N`, if `f ⊗ 𝟙` is injective on `N ⊗[R] κ(R)`, it is
-injective on `N ⊗[R] M` for every `R`-module `M` of finite length. -/
+/-- Over a local ring {lean}`R` and a flat {lean}`N`, if $`f \otimes 𝟙` is injective on
+$`N \otimes_{R} \kappa(R)`, it is injective on $`N \otimes_{R} M` for every {lean}`R`-module
+{lean}`M` of finite length. -/
 theorem injective_rTensor_of_isFiniteLength [IsLocalRing R] [Flat R N] {f : N →ₗ[R] N}
     (hκ : Function.Injective (f.rTensor (R ⧸ maximalIdeal R))) {M : Type*} [AddCommGroup M]
     [Module R M] (hM : IsFiniteLength R M) : Function.Injective (f.rTensor M) := by

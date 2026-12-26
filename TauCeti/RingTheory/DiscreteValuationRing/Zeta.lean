@@ -11,31 +11,36 @@ public import TauCeti.LinearAlgebra.Submodule.Zeta
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.SubmoduleCount
 import TauCeti.RingTheory.LocalRing.SubmoduleZeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The submodule zeta function over a discrete valuation ring
 
-Let `O` be a discrete valuation ring whose residue field is finite with `q` elements. Sorted by
-colength (`Module.submoduleZeta_eq_tsum_length`), the submodule zeta function
-`ζ_M(s) = ∑_L [M : L]^(-s)` of an `O`-module `M` is `∑_e s_M(e) q^(-e s)`, where `s_M(e)` is the
-number of submodules of colength `e`. For `M = O` there is exactly one ideal of each colength,
-so `ζ_O(s) = ∑_e q^(-e s) = (1 - q^(-s))⁻¹`. For `M` free of rank `r`, the bound
-`s_M(e) ≤ q^(e r)` (`TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_le_pow`)
-compares the series termwise and gives `ζ_M(r + μ) ≤ ζ_O(μ)`.
+Let $`O` be a discrete valuation ring whose residue field is finite with $`q` elements. Sorted by
+colength ({name}`Module.submoduleZeta_eq_tsum_length`), the submodule zeta function
+$`\zeta_M(s) = \sum_L [M : L]^{-s}` of an $`O`-module $`M` is $`\sum_e s_M(e) q^{-e s}`, where
+$`s_M(e)` is the number of submodules of colength $`e`. For $`M = O` there is exactly one ideal of
+each colength, so $`\zeta_O(s) = \sum_e q^{-e s} = (1 - q^{-s})^{-1}`. For $`M` free of rank $`r`,
+the bound $`s_M(e) \le q^{e r}`
+({name}`TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_le_pow`) compares the series
+termwise and gives $`\zeta_M(r + \mu) \le \zeta_O(\mu)`.
 
 ## Main results
 
-* `Module.submoduleZeta_self_eq_tsum`: `ζ_O(s) = ∑_e q^(-e s)`.
-* `Module.submoduleZeta_self_eq_inv`: `ζ_O(s) = (1 - q^(-s))⁻¹`.
-* `Module.submoduleZeta_finrank_add_le`: for a free `O`-module `M` of finite rank `r` and every
-  `μ`, `ζ_M(r + μ) ≤ ζ_O(μ)`, over any discrete valuation ring (if the residue field is
-  infinite, both sides are `1`).
+* {forward}`Module.submoduleZeta_self_eq_tsum`: $`\zeta_O(s) = \sum_e q^{-e s}`.
+* {forward}`Module.submoduleZeta_self_eq_inv`: $`\zeta_O(s) = (1 - q^{-s})^{-1}`.
+* {forward}`Module.submoduleZeta_finrank_add_le`: for a free $`O`-module $`M` of finite rank $`r`
+  and every $`\mu`, $`\zeta_M(r + \mu) \le \zeta_O(\mu)`, over any discrete valuation ring (if the
+  residue field is infinite, both sides are $`1`).
 
 ## References
 
-* Compare `Module.submoduleZeta_pi_le` (`TauCeti.LinearAlgebra.Submodule.Zeta`), which bounds
-  `ζ_{R^r}(r + μ) ≤ ζ_R(μ)^r` by induction on the rank when every left ideal of finite index of
-  `R` is principal; the bound `ζ_M(r + μ) ≤ ζ_O(μ)` here is the local one, by colength.
+* Compare {name}`Module.submoduleZeta_pi_le` ({module}`TauCeti.LinearAlgebra.Submodule.Zeta`), which
+  bounds $`\zeta_{R^r}(r + \mu) \le \zeta_R(\mu)^r` by induction on the rank when every left ideal
+  of finite index of $`R` is principal; the bound $`\zeta_M(r + \mu) \le \zeta_O(\mu)` here is the
+  local one, by colength.
 -/
 
 public section
@@ -51,9 +56,9 @@ section Finite
 
 variable [Finite (ResidueField O)]
 
-/-- **The submodule zeta function of a discrete valuation ring.** If the residue field of the
-discrete valuation ring `O` is finite with `q` elements, then `ζ_O(s) = ∑_e q^(-e s)`: there is
-exactly one ideal of each colength `e`. -/
+/-- *The submodule zeta function of a discrete valuation ring.* If the residue field of the discrete
+valuation ring {lean}`O` is finite with $`q` elements, then $`\zeta_O(s) = \sum_e q^{-e s}`: there
+is exactly one ideal of each colength $`e`. -/
 theorem submoduleZeta_self_eq_tsum (s : ℕ) :
     submoduleZeta O O s = ∑' e : ℕ, (Nat.card (ResidueField O) : ℝ≥0∞)⁻¹ ^ (e * s) := by
   rw [submoduleZeta_eq_tsum_length]
@@ -65,8 +70,8 @@ theorem submoduleZeta_self_eq_tsum (s : ℕ) :
   have := Nat.finite_of_card_ne_zero (h_card ▸ one_ne_zero)
   simp [ENat.card_eq_coe_natCard, h_card]
 
-/-- If the residue field of the discrete valuation ring `O` is finite with `q` elements, then
-`ζ_O(s) = (1 - q^(-s))⁻¹`; for `s = 0` both sides are `∞`. -/
+/-- If the residue field of the discrete valuation ring {lean}`O` is finite with $`q` elements, then
+$`\zeta_O(s) = (1 - q^{-s})^{-1}`; for $`s = 0` both sides are $`\infty`. -/
 theorem submoduleZeta_self_eq_inv (s : ℕ) :
     submoduleZeta O O s = (1 - (Nat.card (ResidueField O) : ℝ≥0∞)⁻¹ ^ s)⁻¹ := by
   simp_rw [submoduleZeta_self_eq_tsum, mul_comm _ s, pow_mul, ENNReal.tsum_geometric]
@@ -75,9 +80,10 @@ end Finite
 
 variable {O} {M : Type*} [AddCommGroup M] [Module O M] [Module.Free O M] [Module.Finite O M]
 
-/-- **The zeta function of a free module over a discrete valuation ring.** Let `O` be a discrete
-valuation ring and `M` a free `O`-module of finite rank `r`. Then `ζ_M(r + μ) ≤ ζ_O(μ)` for every
-`μ`. If the residue field is infinite, both sides are `1`. -/
+/-- *The zeta function of a free module over a discrete valuation ring.* Let {lean}`O` be a discrete
+valuation ring and {lean}`M` a free {lean}`O`-module of finite rank $`r`. Then
+$`\zeta_M(r + \mu) \le \zeta_O(\mu)` for every {lean}`μ`. If the residue field is infinite, both
+sides are $`1`. -/
 theorem submoduleZeta_finrank_add_le (μ : ℕ) :
     submoduleZeta O M (finrank O M + μ) ≤ submoduleZeta O O μ := by
   cases finite_or_infinite (ResidueField O) with

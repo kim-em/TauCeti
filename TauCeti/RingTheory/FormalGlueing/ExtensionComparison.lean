@@ -9,21 +9,23 @@ public import TauCeti.RingTheory.FormalGlueing.Ext
 import TauCeti.RingTheory.FormalGlueing.CyclicExt
 import TauCeti.RingTheory.FormalGlueing.Koszul
 
+set_option doc.verso true
+
 /-!
 # Descent of extensions with ideal-power torsion quotient
 
-Let `R → S` be flat and induce an isomorphism `R/I ≅ S/IS`, with `I` finitely generated.
-Scalar extension induces a bijection on `Ext¹_R(M, N)` whenever `M` is `I`-power torsion.
-The coefficient module `N` is arbitrary, and no Noetherianity or faithful flatness is needed.
-Thus extensions with quotient supported on the formal neighbourhood descend uniquely at the
-level of extension classes. This is the extension comparison used to reconstruct modules by
-formal gluing.
+Let $`R \to S` be flat and induce an isomorphism $`R/I \cong S/IS`, with $`I` finitely generated.
+Scalar extension induces a bijection on $`\operatorname{Ext}^1_R(M, N)` whenever $`M` is $`I`-power
+torsion. The coefficient module $`N` is arbitrary, and no Noetherianity or faithful flatness is
+needed. Thus extensions with quotient supported on the formal neighbourhood descend uniquely at the
+level of extension classes. This is the extension comparison used to reconstruct modules by formal
+gluing.
 
 For a cyclic quotient, use the Koszul complex on a finite set of ideal generators. Its first
-cohomology is unchanged by the coefficient map `N → S ⊗ N`; the Ext-to-Koszul comparison gives
-the same assertion for `Ext¹`. The extension--restriction adjunction converts this coefficient
-comparison into scalar extension of extensions. A presentation by cyclic quotients then handles
-arbitrary ideal-power torsion sources.
+cohomology is unchanged by the coefficient map $`N \to S \otimes N`; the Ext-to-Koszul comparison
+gives the same assertion for $`\operatorname{Ext}^1`. The extension--restriction adjunction converts
+this coefficient comparison into scalar extension of extensions. A presentation by cyclic quotients
+then handles arbitrary ideal-power torsion sources.
 
 ## References
 
@@ -71,9 +73,9 @@ theorem mapExt_one_bijective_of_quotient (f : R →+* S) (hf : f.Flat)
   simp only [TauCeti.coe_postcompOfLinear] at hcoeff
   exact hcoeff
 
-/-- **Descent of degree-one extension classes with ideal-power torsion source.** For a flat
-ring map inducing `R/I ≅ S/IS` and finitely generated `I`, scalar extension preserves first Ext
-bijectively when the source is `I`-power torsion. The coefficient module is unrestricted. -/
+/-- *Descent of degree-one extension classes with ideal-power torsion source.* For a flat ring map
+inducing $`R/I \cong S/IS` and finitely generated {lean}`I`, scalar extension preserves first Ext
+bijectively when the source is {lean}`I`-power torsion. The coefficient module is unrestricted. -/
 @[stacks 05EG "the degree-one extension comparison for ideal-power torsion sources"]
 theorem mapExt_one_bijective_of_primaryComponent_eq_top (f : R →+* S) (hf : f.Flat)
     (I : Ideal R) (hIfg : I.FG)

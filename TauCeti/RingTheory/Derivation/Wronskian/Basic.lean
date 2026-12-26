@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import TauCeti.RingTheory.Derivation.Basic
 
+set_option doc.verso true
+
 /-!
 # Wronskians and linear independence
 
@@ -26,7 +28,7 @@ requires an ambient differential field.
 
 This criterion supplies the nonvanishing required to define ramification divisors of linear
 series by Wronskians. The differential-field argument follows the Wronskian method in
-D. M. Goldschmidt, *Algebraic Functions and Projective Curves*, GTM 215, Springer, 2003.
+D. M. Goldschmidt, _Algebraic Functions and Projective Curves_, GTM 215, Springer, 2003.
 -/
 
 public section
@@ -43,8 +45,8 @@ section
 
 variable [CommSemiring k] [CommRing F] [Algebra k F]
 
-/-- The Wronskian of `f`: row `i` consists of its `i`-th derivatives. The empty
-family has Wronskian `1`. -/
+/-- The Wronskian of {lean}`f`: row $`i` consists of its $`i`-th derivatives. The empty
+family has Wronskian $`1`. -/
 def wronskian (D : Derivation k F F) {n : ℕ} (f : Fin n → F) : F :=
   Matrix.det (Matrix.of fun i j : Fin n ↦ (D : F → F)^[i.val] (f j))
 
@@ -71,7 +73,7 @@ section
 variable [CommRing k] [CommRing F] [Algebra k F]
 
 /-- A scalar change of generators multiplies the Wronskian by the determinant of its
-coefficient matrix. The columns of `A` give the coefficients of the new family. -/
+coefficient matrix. The columns of {lean}`A` give the coefficients of the new family. -/
 theorem wronskian_sum_smul (D : Derivation k F F) {n : ℕ} (f : Fin n → F)
     (A : Matrix (Fin n) (Fin n) k) :
     D.wronskian (fun j ↦ ∑ i, A i j • f i) =
@@ -126,9 +128,9 @@ theorem linearIndependent_of_wronskian_ne_zero [CommSemiring k] [CommRing F]
     {n : ℕ} {f : Fin n → F} (hw : D.wronskian f ≠ 0) : LinearIndependent k f :=
   D.linearIndependent_of_wronskian_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero hw)
 
-/-- If the Wronskian matrix of `f` is singular while that of its first `n` members is not, and
-every constant of the derivation comes from the scalars, then there is a `k`-linear relation
-among the `f j` whose last coefficient maps to `1`. -/
+/-- If the Wronskian matrix of {lean}`f` is singular while that of its first {lean}`n` members is
+not, and every constant of the derivation comes from the scalars, then there is a {lean}`k`-linear
+relation among the $`f(j)` whose last coefficient maps to $`1`. -/
 private theorem exists_smul_eq_zero_of_wronskian_eq_zero [CommSemiring k] [Field F] [Algebra k F]
     (D : Derivation k F F) (hconst : ∀ y : F, D y = 0 → ∃ a : k, algebraMap k F a = y) {n : ℕ}
     {f : Fin (n + 1) → F}

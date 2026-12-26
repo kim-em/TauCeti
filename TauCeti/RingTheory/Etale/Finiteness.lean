@@ -12,37 +12,42 @@ import TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice
 import TauCeti.RingTheory.Etale.Discriminant
 import TauCeti.RingTheory.Localization.Integral
 import TauCeti.RingTheory.Trace.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of algebras with étale generic fibre
 
-Let `A` be a Noetherian integrally closed domain with fraction field `K`, and let `R` be a
-torsion-free `A`-algebra whose generic fibre `K ⊗[A] R` is étale over `K`. This file shows that
-`R` is a finite `A`-module as soon as, for a weakly regular sequence `x, y` of `A`, every element of
-`R` becomes integral over `A` after multiplication by a power of `x`, and also after
-multiplication by a power of `y`.
+Let $`A` be a Noetherian integrally closed domain with fraction field $`K`, and let $`R` be a
+torsion-free $`A`-algebra whose generic fibre $`K \otimes_{A} R` is étale over $`K`. This file shows
+that $`R` is a finite $`A`-module as soon as, for a weakly regular sequence $`x, y` of $`A`, every
+element of $`R` becomes integral over $`A` after multiplication by a power of $`x`, and also after
+multiplication by a power of $`y`.
 
-The proof bounds `R` inside a trace-dual lattice. The trace of an element of `R` is integral
-over `A` after multiplication by a power of `x`, and also by a power of `y`, so it lies in `A`:
-`A` is integrally closed, and an element of `K` which lies in `A` after multiplication by a power
-of `x`, and also by a power of `y`, lies in `A` by weak regularity. Hence the image of `R` in the
+The proof bounds $`R` inside a trace-dual lattice. The trace of an element of $`R` is integral over
+$`A` after multiplication by a power of $`x`, and also by a power of $`y`, so it lies in $`A`: $`A`
+is integrally closed, and an element of $`K` which lies in $`A` after multiplication by a power of
+$`x`, and also by a power of $`y`, lies in $`A` by weak regularity. Hence the image of $`R` in the
 generic fibre lies in its own dual for the trace form, which is nondegenerate because the generic
-fibre is étale. Choosing a basis of the generic fibre inside `R`, the image of `R` lies in the
-span of the dual basis, a finite `A`-module.
+fibre is étale. Choosing a basis of the generic fibre inside $`R`, the image of $`R` lies in the
+span of the dual basis, a finite $`A`-module.
 
-The situation arises for the ring of sections of a finite étale cover `V` of the punctured
-spectrum `U` of a Noetherian normal local domain of depth at least two (Stacks, Lemma 58.20.3
-(0BM9)): for `z` in the maximal ideal, the localization of `Γ(V, 𝒪_V)` at `z` is the ring of
-sections over the preimage of the affine open `D(z) ⊆ U`, which is finite étale over `A_z`.
+The situation arises for the ring of sections of a finite étale cover $`V` of the punctured spectrum
+$`U` of a Noetherian normal local domain of depth at least two (Stacks, Lemma 58.20.3 (0BM9)): for
+$`z` in the maximal ideal, the localization of $`\Gamma(V, \mathcal{O}_V)` at $`z` is the ring of
+sections over the preimage of the affine open $`D(z) \subseteq U`, which is finite étale over
+$`A_z`.
 
 ## Main results
 
-* `TauCeti.Algebra.finite_of_isWeaklyRegular_of_isIntegral_pow_smul`: the finiteness criterion
-  above.
-* `TauCeti.Algebra.finite_of_isWeaklyRegular_of_isLocalization`: its form for localizations: if
-  `R_x` is finite étale over `A_x` and `R_y` is finite over `A_y`, then `R` is finite over `A`.
-  The hypotheses are supplied by `TauCeti.exists_isIntegral_smul_of_isLocalization`
-  and `TauCeti.Algebra.etale_tensorProduct_of_isLocalization`.
+* {forward}`TauCeti.Algebra.finite_of_isWeaklyRegular_of_isIntegral_pow_smul`: the finiteness
+  criterion above.
+* {forward}`TauCeti.Algebra.finite_of_isWeaklyRegular_of_isLocalization`: its form for
+  localizations: if $`R_x` is finite étale over $`A_x` and $`R_y` is finite over $`A_y`, then $`R`
+  is finite over $`A`. The hypotheses are supplied by
+  {name}`TauCeti.exists_isIntegral_smul_of_isLocalization` and
+  {forward}`TauCeti.Algebra.etale_tensorProduct_of_isLocalization`.
 
 ## References
 
@@ -60,11 +65,12 @@ namespace TauCeti.Algebra
 variable {A R : Type*} [CommRing A] [CommRing R] [Algebra A R]
   (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
 
-/-- **Finiteness from integrality away from a weakly regular pair.** Let `A` be a Noetherian
-integrally closed domain with fraction field `K`, and `R` a torsion-free `A`-algebra whose
-generic fibre `K ⊗[A] R` is étale over `K`. Let `x, y` be a weakly regular sequence of `A`. If
-every element of `R` becomes integral over `A` after multiplication by a power of `x`, and also
-after multiplication by a power of `y`, then `R` is a finite `A`-module. -/
+/-- *Finiteness from integrality away from a weakly regular pair.* Let {lean}`A` be a Noetherian
+integrally closed domain with fraction field {lean}`K`, and {lean}`R` a torsion-free
+{lean}`A`-algebra whose generic fibre $`K \otimes_{A} R` is étale over {lean}`K`. Let $`x, y` be a
+weakly regular sequence of {lean}`A`. If every element of {lean}`R` becomes integral over {lean}`A`
+after multiplication by a power of {lean}`x`, and also after multiplication by a power of {lean}`y`,
+then {lean}`R` is a finite {lean}`A`-module. -/
 theorem finite_of_isWeaklyRegular_of_isIntegral_pow_smul [IsNoetherianRing A]
     [IsIntegrallyClosed A] [Module.IsTorsionFree A R] [Algebra.Etale K (K ⊗[A] R)] {x y : A}
     (hxy : RingTheory.Sequence.IsWeaklyRegular A [x, y])
@@ -114,8 +120,8 @@ variable {x : A} (Ax Rx : Type*) [CommRing Ax] [CommRing Rx] [Algebra A Ax] [Alg
   [Algebra A Rx] [Algebra R Rx] [IsScalarTower A Ax Rx] [IsScalarTower A R Rx]
   [IsLocalization.Away x Ax] [IsLocalization.Away (algebraMap A R x) Rx]
 
-/-- If `x` is nonzero and `R_x` is étale over `A_x`, the generic fibre of `R` is étale over the
-fraction field `K` of `A`, being the generic fibre of `R_x`. -/
+/-- If {lean}`x` is nonzero and $`R_x` is étale over $`A_x`, the generic fibre of {lean}`R` is étale
+over the fraction field {lean}`K` of {lean}`A`, being the generic fibre of $`R_x`. -/
 theorem etale_tensorProduct_of_isLocalization [Algebra.Etale Ax Rx] (hx : x ≠ 0) :
     Algebra.Etale K (K ⊗[A] R) := by
   have hxK : IsUnit (algebraMap A K x) :=
@@ -134,9 +140,10 @@ variable [IsDomain A] {y : A} (Ay Ry : Type*) [CommRing Ay] [CommRing Ry] [Algeb
   [Algebra Ay Ry] [Algebra A Ry] [Algebra R Ry] [IsScalarTower A Ay Ry] [IsScalarTower A R Ry]
   [IsLocalization.Away y Ay] [IsLocalization.Away (algebraMap A R y) Ry]
 
-/-- **Finiteness from finite étale localizations.** Let `A` be a Noetherian integrally closed
-domain, `x, y` a weakly regular sequence of `A`, and `R` a torsion-free `A`-algebra. If `R_x` is
-finite étale over `A_x` and `R_y` is finite over `A_y`, then `R` is a finite `A`-module. -/
+/-- *Finiteness from finite étale localizations.* Let {lean}`A` be a Noetherian integrally closed
+domain, $`x, y` a weakly regular sequence of {lean}`A`, and {lean}`R` a torsion-free
+{lean}`A`-algebra. If $`R_x` is finite étale over $`A_x` and $`R_y` is finite over $`A_y`, then
+{lean}`R` is a finite {lean}`A`-module. -/
 theorem finite_of_isWeaklyRegular_of_isLocalization [IsNoetherianRing A] [IsIntegrallyClosed A]
     [Module.IsTorsionFree A R] (hxy : RingTheory.Sequence.IsWeaklyRegular A [x, y])
     [Module.Finite Ax Rx] [Algebra.Etale Ax Rx] [Module.Finite Ay Ry] :

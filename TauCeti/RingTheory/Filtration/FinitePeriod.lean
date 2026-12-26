@@ -11,18 +11,20 @@ public import Mathlib.RingTheory.Filtration
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.LinearAlgebra.End.ReduceModIdeal
 
+set_option doc.verso true
+
 /-!
 # Endomorphisms of invertible finite period and the ideal-adic filtration
 
-If `T ^ n = 1`, the geometric sum of `T` annihilates the image of `T - 1`. When `T` is the
-identity modulo an ideal `I`, `n - (1 + T + ⋯ + T ^ (n - 1))` raises the `I`-adic filtration.
-On the image of `T - 1` this endomorphism is multiplication by `n`, so if `n` is invertible,
+If $`T^n = 1`, the geometric sum of $`T` annihilates the image of $`T - 1`. When $`T` is the
+identity modulo an ideal $`I`, $`n - (1 + T + \cdots + T^{n - 1})` raises the $`I`-adic filtration.
+On the image of $`T - 1` this endomorphism is multiplication by $`n`, so if $`n` is invertible,
 the image belongs to every step of the filtration. Consequently a linear map to an adically
-separated module is invariant under `T`.
+separated module is invariant under $`T`.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, proof of Theorem IV.3.5,
+* J. S. Milne, _Abelian Varieties_, proof of Theorem IV.3.5,
   for the related torsion reduction result.
 -/
 
@@ -68,8 +70,8 @@ theorem sub_mem_pow_smul_top_of_pow_eq_one (I : Ideal R) (T : Module.End R M) {n
     rw [hDy] at hmem
     exact (Submodule.smul_mem_iff_of_isUnit _ hn).mp hmem
 
-/-- A linear map to an `I`-adically separated module is invariant under an endomorphism of
-invertible period that is the identity modulo `I`. -/
+/-- A linear map to an {lean}`I`-adically separated module is invariant under an endomorphism of
+invertible period that is the identity modulo {lean}`I`. -/
 theorem comp_eq_of_pow_eq_one_of_sub_mem_smul_top (I : Ideal R)
     {N : Type*} [AddCommGroup N] [Module R N] [IsHausdorff I N]
     (T : Module.End R M) {n : ℕ} (hn : IsUnit (n : R)) (hper : T ^ n = 1)

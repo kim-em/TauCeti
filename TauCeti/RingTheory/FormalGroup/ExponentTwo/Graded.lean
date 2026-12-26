@@ -12,40 +12,45 @@ public import TauCeti.RingTheory.FormalGroup.ExponentTwo.Basic
 import TauCeti.RingTheory.FormalGroup.Logarithm.InfiniteHeight
 import TauCeti.RingTheory.FormalGroup.NSMul.BaseChange
 import TauCeti.RingTheory.FormalGroup.Rescale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded normalised logarithm of a formal group law of exponent two
 
-Let `A` be a commutative ring graded by `𝒜 : ℕ → σ`, and let `F` be a commutative formal group law
-over `A` with `[2]_F = 0`. Suppose that `F` is graded with its formal parameter in degree one, so
-that the coefficient `aᵢⱼ` of `Xⁱ Yʲ` in `F` has degree `i + j - 1`. This is the grading of the
-formal group law of a real orientation, as for unoriented bordism, with homological degrees. Then
-the normalised logarithm `g(X) = X + ∑_{i ≥ 1} bᵢ X^(i + 1)` of `F`
-(`FormalGroup.exponentTwoLog`) is graded in the same way: `bᵢ` has degree `i`. Conversely, `F` is
-graded when its normalised logarithm is, since `F(X, Y) = g⁻¹(g(X) + g(Y))`.
+Let $`A` be a commutative ring graded by $`\mathcal{A} : \mathbb{N} \to \sigma`, and let $`F` be a
+commutative formal group law over $`A` with $`[2]_F = 0`. Suppose that $`F` is graded with its
+formal parameter in degree one, so that the coefficient $`a_{ij}` of $`X^i Y^j` in $`F` has degree
+$`i + j - 1`. This is the grading of the formal group law of a real orientation, as for unoriented
+bordism, with homological degrees. Then the normalised logarithm
+$`g(X) = X + \sum_{i \ge 1} b_i X^{i + 1}` of $`F` ({name}`FormalGroup.exponentTwoLog`) is graded in
+the same way: $`b_i` has degree $`i`. Conversely, $`F` is graded when its normalised logarithm is,
+since $`F(X, Y) = g^{-1}(g(X) + g(Y))`.
 
-The proof turns homogeneity into an equation. The homomorphism `ψ : A →+* A[T]` sending `a` to the
-polynomial `∑ₙ aₙ Tⁿ` of its homogeneous components (`TauCeti.GradedAlgebra.toPolynomial`) sends
-an element `a` of degree `n` to `a Tⁿ`. Hence `F` is graded exactly when its base change along `ψ`
-is the rescaling `F^T(X, Y) = X + Y + ∑ Tⁱ⁺ʲ⁻¹ aᵢⱼ Xⁱ Yʲ` of `F` (`FormalGroup.rescale`), and `g`
-is graded exactly when its base change along `ψ` is the rescaled series `∑ Tⁿ⁻¹ bₙ₋₁ Xⁿ`. Both
-series are normalised and additive along the corresponding formal group laws, because `T` is a
-nonzerodivisor, so the uniqueness of the normalised logarithm
-(`FormalGroup.logarithm_unique_of_natCast_eq_zero`) compares them.
+The proof turns homogeneity into an equation. The homomorphism $`\psi` from $`A` to $`A[T]` sending
+$`a` to the polynomial $`\sum_n a_n T^n` of its homogeneous components
+({name}`TauCeti.GradedAlgebra.toPolynomial`) sends an element $`a` of degree $`n` to $`a T^n`. Hence
+$`F` is graded exactly when its base change along $`\psi` is the rescaling
+$`F^T(X, Y) = X + Y + \sum T^{i+j-1} a_{ij} X^i Y^j` of $`F` ({name}`FormalGroup.rescale`), and $`g`
+is graded exactly when its base change along $`\psi` is the rescaled series
+$`\sum T^{n-1} b_{n-1} X^n`. Both series are normalised and additive along the corresponding formal
+group laws, because $`T` is a nonzerodivisor, so the uniqueness of the normalised logarithm
+({name}`FormalGroup.logarithm_unique_of_natCast_eq_zero`) compares them.
 
 ## Main results
 
-* `FormalGroup.forall_coeff_exponentTwoLog_mem_iff`: the normalised logarithm of `F` has its
-  coefficient of `Xⁿ` in degree `n - 1` for every `n` exactly when `F` has its coefficient of
-  `X^(d 0) Y^(d 1)` in degree `d 0 + d 1 - 1` for every `d`.
-* `FormalGroup.coeff_exponentTwoLog_mem`: the coefficient of `Xⁿ` in the normalised logarithm of a
-  graded `F` has degree `n - 1`.
+* {forward}`FormalGroup.forall_coeff_exponentTwoLog_mem_iff`: the normalised logarithm of $`F` has
+  its coefficient of $`X^n` in degree $`n - 1` for every $`n` exactly when $`F` has its coefficient
+  of $`X^{d 0} Y^{d 1}` in degree $`d(0) + d(1) - 1` for every $`d`.
+* {forward}`FormalGroup.coeff_exponentTwoLog_mem`: the coefficient of $`X^n` in the normalised
+  logarithm of a graded $`F` has degree $`n - 1`.
 
 ## References
 
-* D. Quillen, *On the formal group laws of unoriented and complex cobordism theory*, Bull. Amer.
+* D. Quillen, _On the formal group laws of unoriented and complex cobordism theory_, Bull. Amer.
   Math. Soc. 75 (1969).
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -63,13 +68,14 @@ open TauCeti.GradedAlgebra
 variable {A σ : Type*} [CommRing A] [SetLike σ A] [AddSubmonoidClass σ A] {𝒜 : ℕ → σ}
   [GradedRing 𝒜]
 
-/-- **The normalised logarithm of a graded formal group law of exponent two is graded.** Let `A`
-be graded by `𝒜 : ℕ → σ` and let `F` be a commutative formal group law over `A` with
-`[2]_F = 0`. The coefficient of `Xⁿ` in the normalised logarithm of `F` lies in `𝒜 (n - 1)` for
-every `n` exactly when the coefficient of `X^(d 0) Y^(d 1)` in `F` lies in `𝒜 (d 0 + d 1 - 1)`
-for every `d`. Thus a formal group law with its formal parameter in degree one, such as that of a
-real orientation in homological degrees, has a normalised logarithm `X + ∑_{i ≥ 1} bᵢ X^(i + 1)`
-with `bᵢ` of degree `i`. -/
+/-- *The normalised logarithm of a graded formal group law of exponent two is graded.* Let {lean}`A`
+be graded by $`\mathcal{A} : \mathbb{N} \to \sigma` and let {lean}`F` be a commutative formal group
+law over {lean}`A` with $`[2]_F = 0`. The coefficient of $`X^n` in the normalised logarithm of
+{lean}`F` lies in $`\mathcal{A} (n - 1)` for every $`n` exactly when the coefficient of
+$`X^{d 0} Y^{d 1}` in {lean}`F` lies in $`\mathcal{A} (d 0 + d 1 - 1)` for every $`d`. Thus a formal
+group law with its formal parameter in degree one, such as that of a real orientation in homological
+degrees, has a normalised logarithm $`X + \sum_{i \ge 1} b_i X^{i + 1}` with $`b_i` of degree $`i`.
+-/
 theorem forall_coeff_exponentTwoLog_mem_iff (F : FormalGroup A) [F.IsComm]
     (hF : F.nsmulSeries 2 = 0) :
     (∀ n, PowerSeries.coeff n (F.exponentTwoLog hF) ∈ 𝒜 (n - 1)) ↔
@@ -119,10 +125,10 @@ theorem forall_coeff_exponentTwoLog_mem_iff (F : FormalGroup A) [F.IsComm]
     · intro k hk
       simp [g, coeff_two_pow_exponentTwoLog _ _ hk]
 
-/-- **The normalised logarithm of a graded formal group law of exponent two is graded.** If the
-coefficient of `X^(d 0) Y^(d 1)` in a commutative formal group law `F` with `[2]_F = 0` lies in
-`𝒜 (d 0 + d 1 - 1)` for every `d`, then the coefficient of `Xⁿ` in its normalised logarithm lies in
-`𝒜 (n - 1)`. -/
+/-- *The normalised logarithm of a graded formal group law of exponent two is graded.* If the
+coefficient of $`X^{d 0} Y^{d 1}` in a commutative formal group law {lean}`F` with $`[2]_F = 0` lies
+in $`\mathcal{A} (d 0 + d 1 - 1)` for every $`d`, then the coefficient of $`X^n` in its normalised
+logarithm lies in {lean}`𝒜 (n - 1)`. -/
 theorem coeff_exponentTwoLog_mem (F : FormalGroup A) [F.IsComm] (hF : F.nsmulSeries 2 = 0)
     (h : ∀ d : Fin 2 →₀ ℕ, coeff d F.toPowerSeries ∈ 𝒜 (d.degree - 1)) (n : ℕ) :
     PowerSeries.coeff n (F.exponentTwoLog hF) ∈ 𝒜 (n - 1) :=

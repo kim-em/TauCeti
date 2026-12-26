@@ -8,21 +8,25 @@ module
 public import TauCeti.RingTheory.FittingIdeal.Content
 
 import Mathlib.LinearAlgebra.TensorProduct.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed conditions on a projective base change
 
-Let `B` be a projective `A`-algebra and `T` an `A`-algebra. For an ideal `I` of `B ⊗[A] T`, the
-content of `I` over `T` (the ideal of `1 × 1` minors of its image in `T ⊗[A] B`) is an ideal `J`
-of `T` such that a map `φ : T → T'` of `A`-algebras kills
-`J` exactly when `B ⊗ φ` kills `I` (`Ideal.exists_forall_tensorProduct_map_eq_zero_iff`). This
-is the algebraic input to the Weil restriction of closed conditions along `A → B`. It follows
-from `IsBaseChange.minorsIdeal_one_le_ker_iff`, after writing `B ⊗[A] T'` as the base change of
-`T ⊗[A] B` along `T → T'`.
+Let $`B` be a projective $`A`-algebra and $`T` an $`A`-algebra. For an ideal $`I` of
+$`B \otimes_{A} T`, the content of $`I` over $`T` (the ideal of $`1 \times 1` minors of its image in
+$`T \otimes_{A} B`) is an ideal $`J` of $`T` such that a map $`\varphi : T \to T'` of $`A`-algebras
+kills $`J` exactly when $`B \otimes \varphi` kills $`I`
+({forward}`Ideal.exists_forall_tensorProduct_map_eq_zero_iff`). This is the algebraic input to the
+Weil restriction of closed conditions along $`A \to B`. It follows from
+{name}`IsBaseChange.minorsIdeal_one_le_ker_iff`, after writing $`B \otimes_{A} T'` as the base
+change of $`T \otimes_{A} B` along $`T \to T'`.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert and M. Raynaud, *Néron Models*, §7.6, for Weil restriction.
+* S. Bosch, W. Lütkebohmert and M. Raynaud, _Néron Models_, §7.6, for Weil restriction.
 -/
 
 public section
@@ -33,10 +37,10 @@ namespace Ideal
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- **Closed conditions descend along a projective algebra.** For `B` projective over `A` and an
-ideal `I` of `B ⊗[A] T`, there is an ideal `J` of `T` such that a map `φ : T → T'` of
-`A`-algebras kills `J` exactly when `B ⊗ φ` kills `I`; `J` can be taken to be the content of
-`I`. -/
+/-- *Closed conditions descend along a projective algebra.* For {lean}`B` projective over {lean}`A`
+and an ideal {lean}`I` of $`B \otimes_{A} T`, there is an ideal $`J` of {lean}`T` such that a map
+$`\varphi : T \to T'` of {lean}`A`-algebras kills $`J` exactly when $`B \otimes \varphi` kills
+{lean}`I`; $`J` can be taken to be the content of {lean}`I`. -/
 theorem exists_forall_tensorProduct_map_eq_zero_iff [Module.Projective A B] {T : Type*}
     [CommRing T] [Algebra A T] (I : Ideal (B ⊗[A] T)) :
     ∃ J : Ideal T, ∀ {T' : Type*} [CommRing T'] [Algebra A T'] (φ : T →ₐ[A] T'),

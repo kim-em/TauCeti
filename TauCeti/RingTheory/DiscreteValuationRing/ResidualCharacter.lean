@@ -13,37 +13,40 @@ import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 import Mathlib.RingTheory.DedekindDomain.Dvr
 import TauCeti.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.RingTheory.Ideal.GoingUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting residual characters of finite algebras over a DVR
 
-Let `O` be a discrete valuation ring with fraction field `K` and residue field `κ`, and let `H`
-be a finite commutative `O`-algebra with going down, for instance a finite free one. An
-`O`-algebra map `χ : H → κ` is a residual character of `H`, such as the system of eigenvalues
-of a commuting family of operators on a residual eigenvector. This file lifts `χ` to
-characteristic zero: after a finite extension `L` of `K` and the choice of a DVR `V` of `L`
-dominating `O`, there is an `O`-algebra map `ψ : H → V` whose reduction is `χ` followed by an
-embedding of residue fields `κ → κ_V`.
+Let $`O` be a discrete valuation ring with fraction field $`K` and residue field $`\kappa`, and let
+$`H` be a finite commutative $`O`-algebra with going down, for instance a finite free one. An
+$`O`-algebra map $`\chi : H \to \kappa` is a residual character of $`H`, such as the system of
+eigenvalues of a commuting family of operators on a residual eigenvector. This file lifts $`\chi` to
+characteristic zero: after a finite extension $`L` of $`K` and the choice of a DVR $`V` of $`L`
+dominating $`O`, there is an $`O`-algebra map $`\psi : H \to V` whose reduction is $`\chi` followed
+by an embedding of residue fields $`\kappa \to \kappa_V`.
 
-The proof follows Deligne–Serre. The kernel of `χ` lies over the maximal ideal of `O`, and
-going down gives a prime of `H` below it meeting `O` only in zero. The quotient by that prime
-embeds in an algebraic closure of `K`, inside a finite extension `L`. The integral closure of `O`
-in `L` is a Dedekind domain, with no separability hypothesis on `L / K`; lying over gives a
-nonzero prime of it pulling back to the kernel of `χ`, and the localization there is the DVR
-`V`. The extension `L / K` may be inseparable, and `V` need not be finite over `O`.
+The proof follows Deligne–Serre. The kernel of $`\chi` lies over the maximal ideal of $`O`, and
+going down gives a prime of $`H` below it meeting $`O` only in zero. The quotient by that prime
+embeds in an algebraic closure of $`K`, inside a finite extension $`L`. The integral closure of $`O`
+in $`L` is a Dedekind domain, with no separability hypothesis on $`L / K`; lying over gives a
+nonzero prime of it pulling back to the kernel of $`\chi`, and the localization there is the DVR
+$`V`. The extension $`L / K` may be inseparable, and $`V` need not be finite over $`O`.
 
 The steps over a general local ring, up to the embedding in an algebraic closure, are in
-`TauCeti/RingTheory/LocalRing/ResidueField/Character.lean`.
+{module}`TauCeti.RingTheory.LocalRing.ResidueField.Character`.
 
 ## Main results
 
-* `AlgHom.exists_valuationSubring_lift`: a residual character of a finite algebra with going
-  down over a DVR lifts to a character valued in a DVR dominating `O` in a finite extension of
-  `K`.
+* {forward}`AlgHom.exists_valuationSubring_lift`: a residual character of a finite algebra with
+  going down over a DVR lifts to a character valued in a DVR dominating $`O` in a finite extension
+  of $`K`.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, Lemme 6.11 and its proof.
 -/
 
@@ -59,9 +62,9 @@ variable {O H : Type*} [CommRing O] [IsLocalRing O] [CommRing H] [Algebra O H]
   {L B : Type*} [Field L] [CommRing B] [IsDedekindDomain B] [Algebra O B] [Algebra B L]
   [Algebra O L] [IsScalarTower O B L]
 
-/-- Lifting a residual character through the localization `V` of a Dedekind domain `B` at a
-nonzero prime `𝔓`, given an `O`-algebra map `H → B` along which `𝔓` pulls back to the kernel of
-the character. -/
+/-- Lifting a residual character through the localization {lean}`V` of a Dedekind domain {lean}`B`
+at a nonzero prime {lean}`𝔓`, given an {lean}`O`-algebra map $`H \to B` along which {lean}`𝔓` pulls
+back to the kernel of the character. -/
 private theorem exists_lift_of_isLocalization (χ : H →ₐ[O] ResidueField O) (ψB : H →ₐ[O] B)
     {𝔓 : Ideal B} [𝔓.IsPrime] (hne : 𝔓 ≠ ⊥)
     (h𝔓 : 𝔓.comap (ψB : H →+* B) = RingHom.ker (χ : H →+* ResidueField O))
@@ -106,8 +109,9 @@ variable {O H : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Co
   [Algebra K L] [IsScalarTower O K L] [Module.Finite K L] [IsIntegralClosure B O L]
 
 include K in
-/-- Lifting a residual character through an integral closure `B` of `O` in a finite extension `L`
-of `K`, given an `O`-algebra map `H → B` whose kernel lies in the kernel of the character. -/
+/-- Lifting a residual character through an integral closure {lean}`B` of {lean}`O` in a finite
+extension {lean}`L` of {lean}`K`, given an {lean}`O`-algebra map $`H \to B` whose kernel lies in the
+kernel of the character. -/
 private theorem exists_lift_of_isIntegralClosure (χ : H →ₐ[O] ResidueField O) (ψB : H →ₐ[O] B)
     (hker : RingHom.ker (ψB : H →+* B) ≤ RingHom.ker (χ : H →+* ResidueField O)) :
     ∃ (V : ValuationSubring L) (_ : Algebra O V) (j : ResidueField O →+* ResidueField V)
@@ -144,13 +148,14 @@ section Lift
 variable {O H : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CommRing H]
   [Algebra O H] [Module.Finite O H]
 
-/-- **Lifting a residual character to a dominating DVR** (Deligne–Serre). Let `O` be a DVR with
-fraction field `K`, and `H` a finite `O`-algebra with going down, for instance a finite free one.
-Every `O`-algebra map `χ : H → κ` to the residue field of `O` lifts: there are a finite extension
-`L` of `K` inside an algebraic closure, a DVR `V` of `L` dominating `O` (its `O`-algebra
-structure being the inclusion `O → K → L`), an embedding `j` of the residue field of `O` into
-that of `V`, compatible with the residue maps, and an `O`-algebra map `ψ : H → V` whose
-reduction is `j ∘ χ`. The extension `L / K` need not be separable. -/
+/-- *Lifting a residual character to a dominating DVR* (Deligne–Serre). Let {lean}`O` be a DVR with
+fraction field {lean}`K`, and {lean}`H` a finite {lean}`O`-algebra with going down, for instance a
+finite free one. Every {lean}`O`-algebra map $`\chi : H \to \kappa` to the residue field of
+{lean}`O` lifts: there are a finite extension $`L` of {lean}`K` inside an algebraic closure, a DVR
+$`V` of $`L` dominating {lean}`O` (its {lean}`O`-algebra structure being the inclusion
+$`O \to K \to L`), an embedding $`j` of the residue field of {lean}`O` into that of $`V`, compatible
+with the residue maps, and an {lean}`O`-algebra map $`\psi : H \to V` whose reduction is
+$`j \circ \chi`. The extension $`L / K` need not be separable. -/
 theorem exists_valuationSubring_lift [Algebra.HasGoingDown O H] (χ : H →ₐ[O] ResidueField O)
     (K : Type*) [Field K] [Algebra O K] [IsFractionRing O K] :
     ∃ (L : IntermediateField K (AlgebraicClosure K)) (V : ValuationSubring L)

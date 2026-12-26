@@ -11,6 +11,9 @@ import TauCeti.RingTheory.Etale.FiniteEtaleSplit.Basic
 import TauCeti.RingTheory.Etale.Torsor.Descent
 import TauCeti.RingTheory.Etale.Torsor.GaloisMap
 import TauCeti.RingTheory.TotallySplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric fiber criterion for finite étale torsors
@@ -19,16 +22,16 @@ A finite étale algebra over a field is a torsor under a finite group precisely 
 over a separably closed extension is nonempty and the right action on the fibre is simply
 transitive. The action on points is precomposition with the action on the algebra.
 
-* `AlgHom.comp_toAlgHom_bijective_of_isFiniteEtaleTorsor` identifies the fibre of a torsor with
-  the group using any point with values in a domain. It uses the Galois isomorphism,
-  `AlgHom.sigmaEquivPi`, and `AlgHom.exists_eq_comp_piEvalAlgHom`.
-* `TauCeti.Algebra.isFiniteEtaleTorsor_iff_exists_bijective_comp_toAlgHom` recognizes a torsor
-  from this orbit map. It uses `TauCeti.IsFiniteEtaleSplit.nonempty_algHom` to obtain a point,
-  `TauCeti.Algebra.IsFiniteSplit.tensorProductEquivPi` to split the algebra, and
-  `TauCeti.Algebra.IsFiniteEtaleTorsor.of_baseChange_algEquiv_pi` to descend the torsor.
+* {forward}`AlgHom.comp_toAlgHom_bijective_of_isFiniteEtaleTorsor` identifies the fibre of a torsor
+  with the group using any point with values in a domain. It uses the Galois isomorphism,
+  {name}`AlgHom.sigmaEquivPi`, and {name}`AlgHom.exists_eq_comp_piEvalAlgHom`.
+* {forward}`TauCeti.Algebra.isFiniteEtaleTorsor_iff_exists_bijective_comp_toAlgHom` recognizes a
+  torsor from this orbit map. It uses {name}`TauCeti.IsFiniteEtaleSplit.nonempty_algHom` to obtain a
+  point, {name}`TauCeti.Algebra.IsFiniteSplit.tensorProductEquivPi` to split the algebra, and
+  {name}`TauCeti.Algebra.IsFiniteEtaleTorsor.of_baseChange_algEquiv_pi` to descend the torsor.
 
 The fibre criterion is the geometric description of Galois algebras in Merkurjev–Scavia,
-*Galois representations modulo p that do not lift modulo p²*, §1.2.
+_Galois representations modulo p that do not lift modulo p²_, §1.2.
 -/
 
 public section
@@ -45,8 +48,8 @@ variable [Group G] [_root_.Finite G] [CommRing R] [CommRing A] [Algebra R A]
   [MulSemiringAction G A] [SMulCommClass G R A] [CommSemiring D] [Algebra R D]
   [Nontrivial D] [NoZeroDivisors D]
 
-/-- Given a point `x : A →ₐ[R] D` of a finite étale torsor with values in a domain, every
-`D`-valued point is obtained by precomposing `x` with a unique group element. -/
+/-- Given a point {lean}`x : A →ₐ[R] D` of a finite étale torsor with values in a domain, every
+{lean}`D`-valued point is obtained by precomposing {lean}`x` with a unique group element. -/
 theorem comp_toAlgHom_bijective_of_isFiniteEtaleTorsor (x : A →ₐ[R] D)
     [IsFiniteEtaleTorsor G R A] :
     Function.Bijective (fun g : G ↦ x.comp (MulSemiringAction.toAlgHom R A g)) := by

@@ -7,42 +7,53 @@ module
 
 public import TauCeti.RingTheory.Extension.SquareZero.Prod
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Baer sum of square-zero extensions
 
-Let `E` and `F` be square-zero extensions of the `A`-algebra `B` by the `B`-module `M`. Their
-Baer sum is the quotient of the fibre product `E ×_B F` by the antidiagonal kernel
-`{(ι_E m, -ι_F m)}`, again a square-zero extension of `B` by `M`; the class of `(ι_E m, ι_F n)`
-is the kernel element `m + n`. This operation makes `Exal_A(B, M)` an abelian group, with the
-class of the trivial extension as zero and the extension with negated kernel inclusion as
-negative.
+Let $`E` and $`F` be square-zero extensions of the $`A`-algebra $`B` by the $`B`-module $`M`. Their
+Baer sum is the quotient of the fibre product $`E \times_B F` by the antidiagonal kernel
+$`\{(\iota_E m, -\iota_F m)\}`, again a square-zero extension of $`B` by $`M`; the class of
+$`(\iota_E m, \iota_F n)` is the kernel element $`m + n`. This operation makes
+$`\operatorname{Exal}_A(B, M)` an abelian group, with the class of the trivial extension as zero and
+the extension with negated kernel inclusion as negative.
 
 ## Main definitions
 
-* `TauCeti.SquareZeroExtension.antidiagonal`: the ideal `{(ι_E m, -ι_F m)}` of `E ×_B F`.
-* `TauCeti.SquareZeroExtension.baerSum`: the Baer sum `E + F` of two extensions, with the
-  projection `TauCeti.SquareZeroExtension.baerSumMk : E ×_B F → E + F` and the morphisms out of it
-  `TauCeti.SquareZeroExtension.baerSumLift`.
-* `TauCeti.SquareZeroExtension.baerSumMap`, `baerSumComm`, `baerSumAssoc`: functoriality,
+* {forward}`TauCeti.SquareZeroExtension.antidiagonal`: the ideal $`\{(\iota_E m, -\iota_F m)\}` of
+  $`E \times_B F`.
+* {forward}`TauCeti.SquareZeroExtension.baerSum`: the Baer sum $`E + F` of two extensions, with the
+  projection {forward}`TauCeti.SquareZeroExtension.baerSumMk`, from $`E \times_B F` to $`E + F`,
+  and the morphisms out of it
+  {forward}`TauCeti.SquareZeroExtension.baerSumLift`.
+* {forward}`TauCeti.SquareZeroExtension.baerSumMap`,
+  {forward (full := TauCeti.SquareZeroExtension.baerSumComm)}`baerSumComm`,
+  {forward (full := TauCeti.SquareZeroExtension.baerSumAssoc)}`baerSumAssoc`: functoriality,
   commutativity and associativity of the Baer sum, as morphisms of extensions.
-* `TauCeti.SquareZeroExtension.toBaerSumOfSplitting`: a split extension is a unit for the Baer sum.
-* `TauCeti.SquareZeroExtension.neg`: the extension with negated kernel inclusion, and
-  `TauCeti.SquareZeroExtension.baerSumNegSplitting`, the diagonal splitting of `E + neg E`.
-* The `AddCommGroup` structure on `TauCeti.Exal A B M`.
+* {forward}`TauCeti.SquareZeroExtension.toBaerSumOfSplitting`: a split extension is a unit for the
+  Baer sum.
+* {forward}`TauCeti.SquareZeroExtension.neg`: the extension with negated kernel inclusion, and
+  {forward}`TauCeti.SquareZeroExtension.baerSumNegSplitting`, the diagonal splitting of
+  $`E + \operatorname{neg}(E)`.
+* The {name}`AddCommGroup` structure on {name}`TauCeti.Exal` of $`A`, $`B` and $`M`.
 
 ## Main results
 
-* `TauCeti.SquareZeroExtension.baerSumMk_ι_ι`: the class of `(ι_E m, ι_F n)` is `ι (m + n)`.
-* `TauCeti.SquareZeroExtension.extensionClass_baerSum`: the class of the Baer sum is the sum of
-  the classes.
-* `TauCeti.SquareZeroExtension.extensionClass_neg`: the class of the negated extension is the
-  negative of the class.
+* {forward}`TauCeti.SquareZeroExtension.baerSumMk_ι_ι`: the class of $`(\iota_E m, \iota_F n)` is
+  $`\iota (m + n)`.
+* {forward}`TauCeti.SquareZeroExtension.extensionClass_baerSum`: the class of the Baer sum is the
+  sum of the classes.
+* {forward}`TauCeti.SquareZeroExtension.extensionClass_neg`: the class of the negated extension is
+  the negative of the class.
 
 ## References
 
-* [Stacks Project, Deformation Theory, Remark 2.4, Tag 08S3](https://stacks.math.columbia.edu/tag/08S3).
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §§2.5.4–2.5.7.
+* [Stacks Project, Deformation Theory, Remark 2.4, Tag
+  08S3](https://stacks.math.columbia.edu/tag/08S3).
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §§2.5.4–2.5.7.
 -/
 
 public section
@@ -62,7 +73,7 @@ section FiberProduct
 
 variable (E F : SquareZeroExtension.{w} A B M)
 
-/-- The antidiagonal kernel `{(ι_E m, -ι_F m)}` of the fibre product `E ×_B F`. -/
+/-- The antidiagonal kernel $`\{(\iota_E m, -\iota_F m)\}` of the fibre product $`E \times_B F`. -/
 def antidiagonal : Ideal (AlgHom.pullback E.π F.π) where
   carrier := {p | ∃ m, (p : E.Ring × F.Ring) = (E.ι m, -F.ι m)}
   add_mem' := by
@@ -92,7 +103,7 @@ private theorem mk'_eq_mk'_iff {p q : AlgHom.pullback E.π F.π} :
   rw [mk', Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq]
   rfl
 
-/-- The projection `(x, y) ↦ π_E x` on the quotient of the fibre product. -/
+/-- The projection $`(x, y) \mapsto \pi_E x` on the quotient of the fibre product. -/
 private noncomputable def π' : AlgHom.pullback E.π F.π ⧸ antidiagonal E F →ₐ[A] B :=
   Ideal.Quotient.liftₐ _ (E.π.comp (AlgHom.pullbackFst E.π F.π))
     (by rintro _ ⟨m, hm⟩; simp [hm])
@@ -101,7 +112,7 @@ variable {E F} in
 private theorem π'_mk' (p : AlgHom.pullback E.π F.π) : π' E F (mk' E F p) = E.π p.val.1 :=
   Ideal.Quotient.liftₐ_apply _ _ _ _
 
-/-- The kernel inclusion `m ↦ (ι_E m, 0)` on the quotient of the fibre product. -/
+/-- The kernel inclusion $`m \mapsto (\iota_E m, 0)` on the quotient of the fibre product. -/
 private noncomputable def ι' : M →+ AlgHom.pullback E.π F.π ⧸ antidiagonal E F where
   toFun m := mk' E F ((E.prod F).ι (m, 0))
   map_zero' := by rw [← map_zero (mk' E F)]; congr 1; ext <;> simp
@@ -115,9 +126,9 @@ variable {E F} in
 private theorem mk'_prod_ι (m n : M) : mk' E F ((E.prod F).ι (m, n)) = ι' E F (m + n) :=
   mk'_eq_mk'_iff.2 ⟨-n, by simp⟩
 
-/-- The Baer sum of two square-zero extensions of `B` by `M`: the fibre product `E ×_B F` modulo
-the antidiagonal kernel `{(ι_E m, -ι_F m)}`, with projection `(x, y) ↦ π_E x` and kernel
-inclusion `m ↦ (ι_E m, 0)`. -/
+/-- The Baer sum of two square-zero extensions of {lean}`B` by {lean}`M`: the fibre product
+$`E \times_B F` modulo the antidiagonal kernel $`\{(\iota_E m, -\iota_F m)\}`, with projection
+$`(x, y) \mapsto \pi_E x` and kernel inclusion $`m \mapsto (\iota_E m, 0)`. -/
 noncomputable def baerSum : SquareZeroExtension.{w} A B M where
   Ring := AlgHom.pullback E.π F.π ⧸ antidiagonal E F
   π := π' E F
@@ -153,7 +164,7 @@ noncomputable def baerSum : SquareZeroExtension.{w} A B M where
     congr 1
     ext <;> simp
 
-/-- The projection from the fibre product `E ×_B F` onto the Baer sum. -/
+/-- The projection from the fibre product $`E \times_B F` onto the Baer sum. -/
 noncomputable def baerSumMk : AlgHom.pullback E.π F.π →ₐ[A] (baerSum E F).Ring :=
   mk' E F
 
@@ -177,7 +188,8 @@ theorem π_baerSumMk (p : AlgHom.pullback E.π F.π) :
     (baerSum E F).π (baerSumMk E F p) = E.π p.val.1 :=
   π'_mk' p
 
-/-- The class of a pair `(ι_E m, ι_F n)` of kernel elements is the kernel element `m + n`. -/
+/-- The class of a pair $`(\iota_E m, \iota_F n)` of kernel elements is the kernel element $`m + n`.
+-/
 @[simp]
 theorem baerSumMk_ι_ι (m n : M) :
     baerSumMk E F ⟨(E.ι m, F.ι n), by simp⟩ = (baerSum E F).ι (m + n) :=
@@ -187,7 +199,8 @@ theorem ι_baerSum (m : M) : (baerSum E F).ι m = baerSumMk E F ⟨(E.ι m, 0), 
   simpa using (baerSumMk_ι_ι E F m 0).symm
 
 variable {E F} in
-/-- A version of `baerSumMk_ι_ι` for an element of the fibre product given by its coordinates. -/
+/-- A version of {name}`baerSumMk_ι_ι` for an element of the fibre product given by its coordinates.
+-/
 private theorem baerSumMk_eq_ι {p : AlgHom.pullback E.π F.π} {m n : M} (hm : p.val.1 = E.ι m)
     (hn : p.val.2 = F.ι n) : baerSumMk E F p = (baerSum E F).ι (m + n) := by
   rw [← baerSumMk_ι_ι]
@@ -196,7 +209,7 @@ private theorem baerSumMk_eq_ι {p : AlgHom.pullback E.π F.π} {m n : M} (hm : 
 variable {E F} {G : SquareZeroExtension.{w} A B M}
 
 /-- The algebra map on the quotient of the fibre product induced by an algebra map on the fibre
-product that sends `(ι_E m, ι_F n)` to `ι_G (m + n)`. -/
+product that sends $`(\iota_E m, \iota_F n)` to $`\iota_G (m + n)`. -/
 private noncomputable def liftAux (φ : AlgHom.pullback E.π F.π →ₐ[A] G.Ring)
     (hι : ∀ m n, φ ⟨(E.ι m, F.ι n), by simp⟩ = G.ι (m + n)) :
     AlgHom.pullback E.π F.π ⧸ antidiagonal E F →ₐ[A] G.Ring :=
@@ -210,8 +223,9 @@ private theorem liftAux_mk' (φ : AlgHom.pullback E.π F.π →ₐ[A] G.Ring)
     liftAux φ hι (mk' E F p) = φ p :=
   Ideal.Quotient.liftₐ_apply _ _ _ _
 
-/-- A morphism out of the Baer sum, from an algebra map on the fibre product `E ×_B F` that is
-compatible with the projections to `B` and sends `(ι_E m, ι_F n)` to `ι_G (m + n)`. -/
+/-- A morphism out of the Baer sum, from an algebra map on the fibre product $`E \times_B F` that is
+compatible with the projections to {lean}`B` and sends $`(\iota_E m, \iota_F n)` to
+$`\iota_G (m + n)`. -/
 noncomputable def baerSumLift (φ : AlgHom.pullback E.π F.π →ₐ[A] G.Ring)
     (hπ : ∀ p, G.π (φ p) = E.π p.val.1)
     (hι : ∀ m n, φ ⟨(E.ι m, F.ι n), by simp⟩ = G.ι (m + n)) : baerSum E F ⟶ G where
@@ -252,7 +266,8 @@ theorem baerSumMap_toAlgHom_baerSumMk (e : E ⟶ E') (f : F ⟶ F') (p : AlgHom.
   rw [baerSumMap, baerSumLift_toAlgHom_baerSumMk, AlgHom.comp_apply]
   congr 1; apply Subtype.ext; rw [coe_prodMap, coe_prodMk]
 
-/-- The Baer sum is commutative: `(x, y) ↦ (y, x)` induces a morphism `E + F ⟶ F + E`. -/
+/-- The Baer sum is commutative: $`(x, y) \mapsto (y, x)` induces a morphism
+$`E + F \longrightarrow F + E`. -/
 noncomputable def baerSumComm (E F : SquareZeroExtension.{w} A B M) : baerSum E F ⟶ baerSum F E :=
   baerSumLift ((baerSumMk F E).comp (AlgHom.pullbackLift F.π E.π
     (AlgHom.pullbackSnd E.π F.π) (AlgHom.pullbackFst E.π F.π)
@@ -270,7 +285,7 @@ theorem baerSumComm_toAlgHom_baerSumMk (p : AlgHom.pullback E.π F.π) :
   simp [baerSumComm, AlgHom.pullbackLift_apply, AlgHom.pullbackFst_apply, AlgHom.pullbackSnd_apply]
 
 /-- The negative of a square-zero extension: the same ring and projection, with the kernel
-inclusion `m ↦ -ι m`. -/
+inclusion $`m \mapsto -\iota m`. -/
 -- This is reducible so that the ring of `neg E`, with its instances, is that of `E`.
 abbrev neg (E : SquareZeroExtension.{w} A B M) : SquareZeroExtension.{w} A B M where
   Ring := E.Ring
@@ -300,7 +315,7 @@ def negMap (e : E ⟶ F) : neg E ⟶ neg F where
 theorem negMap_toAlgHom (e : E ⟶ F) : (negMap e).toAlgHom = e.toAlgHom :=
   (rfl)
 
-/-- The Baer sum of an extension with its negative is split by the diagonal `x ↦ (x, x)`. -/
+/-- The Baer sum of an extension with its negative is split by the diagonal $`x \mapsto (x, x)`. -/
 noncomputable def baerSumNegSplitting (E : SquareZeroExtension.{w} A B M) :
     (baerSum E (neg E)).Splitting where
   toAlgHom := E.π.liftOfSurjective E.π_surjective
@@ -322,8 +337,8 @@ theorem baerSumNegSplitting_toAlgHom_π (E : SquareZeroExtension.{w} A B M) (x :
   simp only [baerSumNegSplitting, AlgHom.liftOfSurjective_apply, AlgHom.comp_apply]
   congr 1; ext <;> simp
 
-/-- The morphism `x ↦ (x, s (π x))` from an extension to its Baer sum with an extension split
-by `s`. -/
+/-- The morphism $`x \mapsto (x, s(\pi(x)))` from an extension to its Baer sum with an extension
+split by {lean}`s`. -/
 noncomputable def toBaerSumOfSplitting (E : SquareZeroExtension.{w} A B M) (s : F.Splitting) :
     E ⟶ baerSum E F where
   toAlgHom := (baerSumMk E F).comp
@@ -343,22 +358,22 @@ section Assoc
 
 variable (E F G)
 
-/-- The triples `(x, y, z)` in `E × F × G` over a common point of `B`. -/
+/-- The triples $`(x, y, z)` in $`E \times F \times G` over a common point of {lean}`B`. -/
 private def triple : Subalgebra A (E.Ring × F.Ring × G.Ring) :=
   AlgHom.equalizer (E.π.comp (AlgHom.fst A _ _)) (F.π.comp ((AlgHom.fst A _ _).comp
     (AlgHom.snd A _ _))) ⊓
   AlgHom.equalizer (E.π.comp (AlgHom.fst A _ _)) (G.π.comp ((AlgHom.snd A _ _).comp
     (AlgHom.snd A _ _)))
 
-/-- The projection `(x, y, z) ↦ x` on triples. -/
+/-- The projection $`(x, y, z) \mapsto x` on triples. -/
 private def t₁ : triple E F G →ₐ[A] E.Ring :=
   (AlgHom.fst A _ _).comp (triple E F G).val
 
-/-- The projection `(x, y, z) ↦ y` on triples. -/
+/-- The projection $`(x, y, z) \mapsto y` on triples. -/
 private def t₂ : triple E F G →ₐ[A] F.Ring :=
   (AlgHom.fst A _ _).comp ((AlgHom.snd A _ _).comp (triple E F G).val)
 
-/-- The projection `(x, y, z) ↦ z` on triples. -/
+/-- The projection $`(x, y, z) \mapsto z` on triples. -/
 private def t₃ : triple E F G →ₐ[A] G.Ring :=
   (AlgHom.snd A _ _).comp ((AlgHom.snd A _ _).comp (triple E F G).val)
 
@@ -379,13 +394,13 @@ private theorem mem_triple {q : E.Ring × F.Ring × G.Ring} :
 
 variable (E F G)
 
-/-- The map `(x, y, z) ↦ (x, y)` from triples to `E ×_B F`. -/
+/-- The map $`(x, y, z) \mapsto (x, y)` from triples to $`E \times_B F`. -/
 private noncomputable def tripleXY : triple E F G →ₐ[A] AlgHom.pullback E.π F.π :=
   AlgHom.pullbackLift E.π F.π (t₁ E F G) (t₂ E F G) <| AlgHom.ext fun q ↦ by
     simp only [AlgHom.comp_apply, t₁_apply, t₂_apply]
     exact (mem_triple.1 q.property).1
 
-/-- The map `(x, y, z) ↦ (y, z)` from triples to `F ×_B G`. -/
+/-- The map $`(x, y, z) \mapsto (y, z)` from triples to $`F \times_B G`. -/
 private noncomputable def tripleYZ : triple E F G →ₐ[A] AlgHom.pullback F.π G.π :=
   AlgHom.pullbackLift F.π G.π (t₂ E F G) (t₃ E F G) <| AlgHom.ext fun q ↦ by
     simp only [AlgHom.comp_apply, t₂_apply, t₃_apply, ← (mem_triple.1 q.property).1]
@@ -399,7 +414,7 @@ private theorem coe_tripleYZ_apply (q : triple E F G) :
     (tripleYZ E F G q : F.Ring × G.Ring) = (q.val.2.1, q.val.2.2) :=
   AlgHom.coe_pullbackLift_apply ..
 
-/-- The surjection `(x, y, z) ↦ ([x, y], z)` from triples onto `(E + F) ×_B G`. -/
+/-- The surjection $`(x, y, z) \mapsto ([x, y], z)` from triples onto $`(E + F) \times_B G`. -/
 private noncomputable def tripleToLeft :
     triple E F G →ₐ[A] AlgHom.pullback (baerSum E F).π G.π :=
   AlgHom.pullbackLift (baerSum E F).π G.π ((baerSumMk E F).comp (tripleXY E F G)) (t₃ E F G) <|
@@ -407,7 +422,7 @@ private noncomputable def tripleToLeft :
       simp only [AlgHom.comp_apply, π_baerSumMk, coe_tripleXY_apply, t₃_apply]
       exact (mem_triple.1 q.property).2
 
-/-- The map `(x, y, z) ↦ [x, [y, z]]` from triples to `E + (F + G)`. -/
+/-- The map $`(x, y, z) \mapsto [x, [y, z]]` from triples to $`E + (F + G)`. -/
 private noncomputable def tripleToRight : triple E F G →ₐ[A] (baerSum E (baerSum F G)).Ring :=
   (baerSumMk E (baerSum F G)).comp <| AlgHom.pullbackLift E.π (baerSum F G).π (t₁ E F G)
     ((baerSumMk F G).comp (tripleYZ E F G)) <| AlgHom.ext fun q ↦ by
@@ -456,7 +471,7 @@ private theorem tripleToRight_eq_zero {q : triple E F G} (h : tripleToLeft E F G
     map_zero]
 
 variable (E F G) in
-/-- The map `([x, y], z) ↦ [x, [y, z]]` from `(E + F) ×_B G` to `E + (F + G)`. -/
+/-- The map $`([x, y], z) \mapsto [x, [y, z]]` from $`(E + F) \times_B G` to $`E + (F + G)`. -/
 private noncomputable def assocAux :
     AlgHom.pullback (baerSum E F).π G.π →ₐ[A] (baerSum E (baerSum F G)).Ring :=
   (tripleToLeft E F G).liftOfSurjective tripleToLeft_surjective (tripleToRight E F G) <| by
@@ -468,8 +483,8 @@ private theorem assocAux_tripleToLeft (q : triple E F G) :
   AlgHom.liftOfSurjective_apply _ _ _ _ _
 
 variable (E F G) in
-/-- The Baer sum is associative: `([x, y], z) ↦ [x, [y, z]]` induces a morphism
-`(E + F) + G ⟶ E + (F + G)`. -/
+/-- The Baer sum is associative: $`([x, y], z) \mapsto [x, [y, z]]` induces a morphism
+$`(E + F) + G \longrightarrow E + (F + G)`. -/
 noncomputable def baerSumAssoc : baerSum (baerSum E F) G ⟶ baerSum E (baerSum F G) :=
   baerSumLift (assocAux E F G)
     (fun r ↦ by
@@ -530,8 +545,8 @@ namespace Exal
 
 open SquareZeroExtension
 
-/-- The sum of two classes in `Exal_A(B, M)` is the class of the Baer sum of representatives
-(`TauCeti.SquareZeroExtension.extensionClass_baerSum`). -/
+/-- The sum of two classes in $`\operatorname{Exal}_A(B, M)` is the class of the Baer sum of
+representatives ({forward}`TauCeti.SquareZeroExtension.extensionClass_baerSum`). -/
 noncomputable instance : Add (Exal A B M) where
   add := lift (fun E ↦ lift (fun F ↦ (baerSum E F).extensionClass) fun _ _ ⟨f⟩ ↦
       extensionClass_eq_extensionClass_iff.2 ⟨baerSumMap (𝟙 E) f⟩)
@@ -539,8 +554,8 @@ noncomputable instance : Add (Exal A B M) where
       simp only [lift_extensionClass]
       exact extensionClass_eq_extensionClass_iff.2 ⟨baerSumMap e (𝟙 F)⟩
 
-/-- The negative of a class in `Exal_A(B, M)` is the class of a representative with negated
-kernel inclusion (`TauCeti.SquareZeroExtension.extensionClass_neg`). -/
+/-- The negative of a class in $`\operatorname{Exal}_A(B, M)` is the class of a representative with
+negated kernel inclusion ({forward}`TauCeti.SquareZeroExtension.extensionClass_neg`). -/
 noncomputable instance : Neg (Exal A B M) where
   neg := lift (fun E ↦ (neg E).extensionClass) fun _ _ ⟨e⟩ ↦
     extensionClass_eq_extensionClass_iff.2 ⟨negMap e⟩
@@ -574,8 +589,8 @@ open SquareZeroExtension
 variable [Module Bᵐᵒᵖ M] [IsCentralScalar B M] [Module A M] [IsScalarTower A B M]
   [IsScalarTower A Bᵐᵒᵖ M]
 
-/-- Baer sum makes `Exal_A(B, M)` an abelian group, with the class of the trivial extension as
-zero and negation of the kernel inclusion as negative. -/
+/-- Baer sum makes $`\operatorname{Exal}_A(B, M)` an abelian group, with the class of the trivial
+extension as zero and negation of the kernel inclusion as negative. -/
 noncomputable instance : AddCommGroup (Exal A B M) where
   add_assoc x y z := by
     obtain ⟨E, rfl⟩ := extensionClass_surjective x

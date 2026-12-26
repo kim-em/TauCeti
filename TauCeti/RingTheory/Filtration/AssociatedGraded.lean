@@ -8,59 +8,64 @@ module
 public import Mathlib.Algebra.Module.GradedModule
 public import Mathlib.RingTheory.Filtration
 public import TauCeti.RingTheory.Ideal.AssociatedGraded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The associated graded module of an `I`-filtration
+# The associated graded module of an $`I`-filtration
 
-Let `I` be an ideal of a commutative ring `R` and `F` an `I`-filtration of an `R`-module `M`: a
-decreasing sequence of submodules `F.N n` with `I • F.N n ≤ F.N (n + 1)` (Mathlib's
-`Ideal.Filtration`). This file constructs its associated graded module
-`gr_F M = ⨁ n, F.N n ⧸ F.N (n + 1)` on its native direct-sum carrier, as a graded module over
-the associated graded ring `gr_I R = ⨁ n, I ^ n ⧸ I ^ (n + 1)` (`Ideal.AssociatedGraded`).
-The scalar product of the class of `a ∈ I ^ i` in degree `i` and the class of `m ∈ F.N j` in
-degree `j` is the class of `a • m` in degree `i + j`. The main example is the `I`-adic filtration
-`I.stableFiltration ⊤`, with pieces `I ^ n M ⧸ I ^ (n + 1) M`; for `M = R` its associated graded
-module is the regular module `gr_I R`.
+Let $`I` be an ideal of a commutative ring $`R` and $`F` an $`I`-filtration of an $`R`-module $`M`:
+a decreasing sequence of submodules $`F_n` with $`I \cdot F_n \le F_{n + 1}` (Mathlib's
+{name}`Ideal.Filtration`). This file constructs its associated graded module
+$`gr_F M = \bigoplus_n F_n / F_{n + 1}` on its native direct-sum carrier, as a graded module over
+the associated graded ring $`gr_I R = \bigoplus n, I^n / I^{n + 1}`
+({name}`Ideal.AssociatedGraded`). The scalar product of the class of $`a \in I^i` in degree $`i` and
+the class of $`m \in F_j` in degree $`j` is the class of $`a \cdot m` in degree $`i + j`. The main
+example is the $`I`-adic filtration {name}`Ideal.stableFiltration` of $`I` and $`\top`, with pieces
+$`I^n M / I^{n + 1} M`; for $`M = R` its associated graded module is the regular module $`gr_I R`.
 
-If `F.N (n₀ + k) = I ^ k • F.N n₀` for all `k`, for instance when `F` is stable, then `gr_F M` is
-generated over `gr_I R` by its pieces in degrees at most `n₀`; generating sets of the `F.N i`
-for `i ≤ n₀` give generating sets of `gr_F M`. In particular `gr_F M` is a finite `gr_I R`-module
-when `F` is stable and every `F.N i` is finitely generated, and the associated graded module of
-a finite module for the `I`-adic filtration is finite over `gr_I R`, generated in degree zero;
-for this it suffices that `M ⧸ I M` be finitely generated.
-This is the finiteness behind the Hilbert polynomial of a finite module.
+If $`F_{n_0 + k} = I^k \cdot F_{n_0}` for all $`k`, for instance when $`F` is stable, then $`gr_F M`
+is generated over $`gr_I R` by its pieces in degrees at most $`n_0`; generating sets of the $`F_i`
+for $`i \le n_0` give generating sets of $`gr_F M`. In particular $`gr_F M` is a finite
+$`gr_I R`-module when $`F` is stable and every $`F_i` is finitely generated, and the associated
+graded module of a finite module for the $`I`-adic filtration is finite over $`gr_I R`, generated in
+degree zero; for this it suffices that $`M / I M` be finitely generated. This is the finiteness
+behind the Hilbert polynomial of a finite module.
 
 ## Main definitions
 
-* `Ideal.Filtration.GradedPiece F n`: the degree-`n` piece `F.N n ⧸ F.N (n + 1)`.
-* `Ideal.Filtration.AssociatedGraded F`: the direct sum `⨁ n, F.N n ⧸ F.N (n + 1)`, a module
-  over `gr_I R` (`Ideal.Filtration.instModuleAssociatedGraded`).
-* `Ideal.Filtration.AssociatedGraded.mk F n`: the `R`-linear map sending `m ∈ F.N n` to its class
-  in degree `n`.
-* `Ideal.Filtration.AssociatedGraded.stableFiltrationTopEquiv I`: for `M = R`, the associated
-  graded module of the `I`-adic filtration is `gr_I R`, as a `gr_I R`-module.
+* {forward}`Ideal.Filtration.GradedPiece` $`F` $`n`: the degree-$`n` piece $`F_n / F_{n + 1}`.
+* {forward}`Ideal.Filtration.AssociatedGraded` $`F`: the direct sum $`\bigoplus_n F_n / F_{n + 1}`,
+  a module over $`gr_I R` ({forward}`Ideal.Filtration.instModuleAssociatedGraded`).
+* {forward}`Ideal.Filtration.AssociatedGraded.mk` $`F` $`n`: the $`R`-linear map sending
+  $`m \in F_n` to its class in degree $`n`.
+* {forward}`Ideal.Filtration.AssociatedGraded.stableFiltrationTopEquiv` $`I`: for $`M = R`, the
+  associated graded module of the $`I`-adic filtration is $`gr_I R`, as a $`gr_I R`-module.
 
 ## Main results
 
-* `Ideal.Filtration.AssociatedGraded.mk_eq_zero_iff`: the class of `m ∈ F.N n` in degree `n`
-  vanishes exactly when `m ∈ F.N (n + 1)`.
-* `Ideal.Filtration.AssociatedGraded.mk_smul_mk`: the product rule `[a]_i • [m]_j = [a • m]_(i+j)`.
-* `Ideal.Filtration.AssociatedGraded.span_biUnion_image_mk_eq_top`: if
-  `F.N (n₀ + k) = I ^ k • F.N n₀` for all `k`, generating sets of `F.N i` for `i ≤ n₀` give a
-  generating set of `gr_F M` over `gr_I R`.
-* `Ideal.Filtration.Stable.finite_associatedGraded`: `gr_F M` is a finite `gr_I R`-module when `F`
-  is stable and every `F.N i` is finitely generated.
-* `Ideal.Filtration.AssociatedGraded.finite_stableFiltration`: the same for `I.stableFiltration N`
-  with `N` finitely generated, with no assumption on `I`.
-* `Ideal.Filtration.AssociatedGraded.finite_stableFiltration_top_of_finite_quotient`: the
-  associated graded module of the `I`-adic filtration of `M` is finite over `gr_I R` as soon as
-  `M ⧸ I M` is finitely generated.
+* {forward}`Ideal.Filtration.AssociatedGraded.mk_eq_zero_iff`: the class of $`m \in F_n` in degree
+  $`n` vanishes exactly when $`m \in F_{n + 1}`.
+* {forward}`Ideal.Filtration.AssociatedGraded.mk_smul_mk`: the product rule
+  $`[a]_i \cdot [m]_j = [a \cdot m]_{i+j}`.
+* {forward}`Ideal.Filtration.AssociatedGraded.span_biUnion_image_mk_eq_top`: if
+  $`F_{n_0 + k} = I^k \cdot F_{n_0}` for all $`k`, generating sets of $`F_i` for $`i \le n_0` give a
+  generating set of $`gr_F M` over $`gr_I R`.
+* {forward}`Ideal.Filtration.Stable.finite_associatedGraded`: $`gr_F M` is a finite $`gr_I R`-module
+  when $`F` is stable and every $`F_i` is finitely generated.
+* {forward}`Ideal.Filtration.AssociatedGraded.finite_stableFiltration`: the same for
+  {name}`Ideal.stableFiltration` of $`I` and $`N` with $`N` finitely generated, with no assumption
+  on $`I`.
+* {forward}`Ideal.Filtration.AssociatedGraded.finite_stableFiltration_top_of_finite_quotient`: the
+  associated graded module of the $`I`-adic filtration of $`M` is finite over $`gr_I R` as soon as
+  $`M / I M` is finitely generated.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Chapter 10, the
-  graded module `G_a(M)` and Proposition 10.22.
-* H. Matsumura, *Commutative Ring Theory*, §13.
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Chapter 10, the
+  graded module $`G_a(M)` and Proposition 10.22.
+* H. Matsumura, _Commutative Ring Theory_, §13.
 * The Stacks project, Algebra, Sections 10.58 and 10.59.
 -/
 
@@ -75,24 +80,26 @@ namespace Ideal.Filtration
 variable {R : Type u} [CommRing R] {I : Ideal R} {M : Type v} [AddCommGroup M] [Module R M]
   (F : I.Filtration M)
 
-/-- The degree-`n` piece `F.N n ⧸ F.N (n + 1)` of the associated graded module of an
-`I`-filtration `F`. -/
+/-- The degree-{lean}`n` piece $`F_n / F_{n + 1}` of the associated graded module of an
+{lean}`I`-filtration {lean}`F`. -/
 abbrev GradedPiece (n : ℕ) : Type v :=
   ↥(F.N n) ⧸ Submodule.comap (F.N n).subtype (F.N (n + 1))
 
-/-- The associated graded module `⨁ n, F.N n ⧸ F.N (n + 1)` of an `I`-filtration `F`, a module
-over the associated graded ring `gr_I R`. -/
+/-- The associated graded module $`\bigoplus_n F_n / F_{n + 1}` of an {lean}`I`-filtration
+{lean}`F`, a module over the associated graded ring $`gr_I R`. -/
 abbrev AssociatedGraded : Type v :=
   ⨁ n : ℕ, F.GradedPiece n
 
 variable {F}
 
-/-- The class of `m ∈ F.N n` in the degree-`n` piece vanishes exactly when `m ∈ F.N (n + 1)`. -/
+/-- The class of $`m \in F_n` in the degree-{lean}`n` piece vanishes exactly when
+$`m \in F_{n + 1}`.
+-/
 theorem gradedPiece_mk_eq_zero_iff {n : ℕ} (m : ↥(F.N n)) :
     (Submodule.Quotient.mk m : F.GradedPiece n) = 0 ↔ (m : M) ∈ F.N (n + 1) := by
   rw [Submodule.Quotient.mk_eq_zero, Submodule.mem_comap, Submodule.subtype_apply]
 
-/-- An element of `I ^ i` moves `F.N j` into `F.N (i + j)`. -/
+/-- An element of $`I^i` moves {lean}`F.N j` into {lean}`F.N (i + j)`. -/
 theorem smul_mem_add {i j : ℕ} {a : R} (ha : a ∈ I ^ i) {m : M} (hm : m ∈ F.N j) :
     a • m ∈ F.N (i + j) :=
   F.pow_smul_le i j (Submodule.smul_mem_smul ha hm)
@@ -137,13 +144,15 @@ private theorem gradedPreSMul_ker_right (i j : ℕ) :
 
 variable (F) in
 /-- The scalar multiplication
-`I ^ i ⧸ I ^ (i + 1) × F.N j ⧸ F.N (j + 1) → F.N (i + j) ⧸ F.N (i + j + 1)` of a homogeneous
-piece of `gr_I R` on a homogeneous piece of `gr_F M`, induced by the action of `R` on `M`. -/
+$`I^i / I^{i + 1} \times F_j / F_{j + 1} \to F_{i + j} / F_{i + j + 1}` of a homogeneous piece
+of $`gr_I R` on a homogeneous piece of $`gr_F M`, induced by the action of {lean}`R` on {lean}`M`.
+-/
 noncomputable def gradedSMul (i j : ℕ) :
     I.GradedPiece i →ₗ[R] F.GradedPiece j →ₗ[R] F.GradedPiece (i + j) :=
   (gradedPreSMul F i j).liftQ₂ _ _ (gradedPreSMul_ker_left i j) (gradedPreSMul_ker_right i j)
 
-/-- On representatives, the homogeneous scalar multiplication is induced by the action of `R`. -/
+/-- On representatives, the homogeneous scalar multiplication is induced by the action of {lean}`R`.
+-/
 @[simp]
 theorem gradedSMul_mk (i j : ℕ) (a : ↥(I ^ i)) (m : ↥(F.N j)) :
     gradedSMul F i j (Submodule.Quotient.mk a) (Submodule.Quotient.mk m) =
@@ -183,17 +192,18 @@ private theorem gradedMul_smul (i j k : ℕ) (a : I.GradedPiece i) (b : I.Graded
   conv_rhs => rw [gradedSMul_mk]
   exact gradedSMul_mk_eq_cast (Nat.add_assoc i j k) _ m _ (mul_smul (a : R) b (m : M))
 
-/-- Homogeneous scalar multiplication supplies the `GSMul` structure on the pieces. -/
+/-- Homogeneous scalar multiplication supplies the {name}`GradedMonoid.GSMul` structure on the
+pieces. -/
 noncomputable instance gradedGSMul : GradedMonoid.GSMul I.GradedPiece F.GradedPiece where
   smul {i j} a m := gradedSMul F i j a m
 
-/-- The graded scalar multiplication is `gradedSMul`. -/
+/-- The graded scalar multiplication is {name}`gradedSMul`. -/
 @[simp]
 theorem gradedGSMul_smul {i j : ℕ} (a : I.GradedPiece i) (m : F.GradedPiece j) :
     GradedMonoid.GSMul.smul a m = gradedSMul F i j a m :=
   rfl
 
-/-- The homogeneous scalar multiplication is a graded action of the graded ring `gr_I R`. -/
+/-- The homogeneous scalar multiplication is a graded action of the graded ring $`gr_I R`. -/
 noncomputable instance gradedGMulAction : GradedMonoid.GMulAction I.GradedPiece F.GradedPiece :=
   { gradedGSMul with
     one_smul := fun ⟨k, m⟩ => by
@@ -207,8 +217,8 @@ noncomputable instance gradedGMulAction : GradedMonoid.GMulAction I.GradedPiece 
       apply heq_of_cast_eq (congrArg F.GradedPiece (Nat.add_assoc i j k))
       exact gradedMul_smul i j k a b m }
 
-/-- Bilinearity of the homogeneous scalar multiplication makes the pieces of `gr_F M` a graded
-module over the pieces of `gr_I R`. -/
+/-- Bilinearity of the homogeneous scalar multiplication makes the pieces of $`gr_F M` a graded
+module over the pieces of $`gr_I R`. -/
 noncomputable instance gradedGmodule : DirectSum.Gmodule I.GradedPiece F.GradedPiece :=
   { gradedGMulAction with
     smul_add := fun a m n => (gradedSMul F _ _ a).map_add m n
@@ -216,7 +226,7 @@ noncomputable instance gradedGmodule : DirectSum.Gmodule I.GradedPiece F.GradedP
     add_smul := fun a b m => LinearMap.map_add₂ (gradedSMul F _ _) a b m
     zero_smul := fun m => LinearMap.map_zero₂ (gradedSMul F _ _) m }
 
-/-- The associated graded module `gr_F M` is a module over the associated graded ring `gr_I R`. -/
+/-- The associated graded module $`gr_F M` is a module over the associated graded ring $`gr_I R`. -/
 noncomputable instance instModuleAssociatedGraded :
     Module I.AssociatedGraded F.AssociatedGraded :=
   DirectSum.Gmodule.module I.GradedPiece F.GradedPiece
@@ -224,22 +234,22 @@ noncomputable instance instModuleAssociatedGraded :
 namespace AssociatedGraded
 
 variable (F) in
-/-- The class in degree `n` of an element of `F.N n`. -/
+/-- The class in degree {lean}`n` of an element of {lean}`F.N n`. -/
 noncomputable def mk (n : ℕ) : ↥(F.N n) →ₗ[R] F.AssociatedGraded :=
   DirectSum.lof R ℕ F.GradedPiece n ∘ₗ Submodule.mkQ _
 
-/-- The class in degree `n` is the summand inclusion of the quotient class. -/
+/-- The class in degree {lean}`n` is the summand inclusion of the quotient class. -/
 theorem mk_apply (n : ℕ) (m : ↥(F.N n)) :
     mk F n m = DirectSum.of F.GradedPiece n (Submodule.Quotient.mk m) :=
   (rfl)
 
-/-- The class of `m ∈ F.N n` in degree `n` vanishes exactly when `m ∈ F.N (n + 1)`. -/
+/-- The class of $`m \in F_n` in degree {lean}`n` vanishes exactly when $`m \in F_{n + 1}`. -/
 @[simp]
 theorem mk_eq_zero_iff {n : ℕ} (m : ↥(F.N n)) : mk F n m = 0 ↔ (m : M) ∈ F.N (n + 1) := by
   rw [mk_apply, map_eq_zero_iff _ (DirectSum.of_injective n), gradedPiece_mk_eq_zero_iff]
 
-/-- Two elements of `F.N n` have the same class in degree `n` exactly when they agree modulo
-`F.N (n + 1)`. -/
+/-- Two elements of {lean}`F.N n` have the same class in degree {lean}`n` exactly when they agree
+modulo {lean}`F.N (n + 1)`. -/
 theorem mk_eq_mk_iff {n : ℕ} (m m' : ↥(F.N n)) :
     mk F n m = mk F n m' ↔ (m : M) - m' ∈ F.N (n + 1) := by
   rw [← Submodule.coe_sub, ← mk_eq_zero_iff, map_sub, sub_eq_zero]
@@ -250,7 +260,7 @@ theorem mk_congr {m n : ℕ} (h : m = n) (x : ↥(F.N m)) :
   subst n
   rfl
 
-/-- Induction on `gr_F M`: a property holding for `0` and for every homogeneous class, and
+/-- Induction on $`gr_F M`: a property holding for $`0` and for every homogeneous class, and
 closed under addition, holds everywhere. -/
 @[elab_as_elim]
 theorem induction_on {motive : F.AssociatedGraded → Prop} (x : F.AssociatedGraded)
@@ -263,8 +273,8 @@ theorem induction_on {motive : F.AssociatedGraded → Prop} (x : F.AssociatedGra
     exact mk n m
   | add x y hx hy => exact add x y hx hy
 
-/-- Two linear maps out of `gr_F M` agree once they agree on every homogeneous class. This applies
-both to `R`-linear and to `gr_I R`-linear maps. -/
+/-- Two linear maps out of $`gr_F M` agree once they agree on every homogeneous class. This applies
+both to {lean}`R`-linear and to $`gr_I R`-linear maps. -/
 @[ext]
 theorem linearMap_ext {S : Type*} [Semiring S] [Module S F.AssociatedGraded] {N : Type*}
     [AddCommMonoid N] [Module S N] {f g : F.AssociatedGraded →ₗ[S] N}
@@ -275,8 +285,8 @@ theorem linearMap_ext {S : Type*} [Semiring S] [Module S F.AssociatedGraded] {N 
     | mk n m => exact h n m
     | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-/-- **Product rule.** The class of `a ∈ I ^ i` in `gr_I R` times the class of `m ∈ F.N j` is the
-class of `a • m` in degree `i + j`. -/
+/-- *Product rule.* The class of $`a \in I^i` in $`gr_I R` times the class of $`m \in F_j` is the
+class of $`a \cdot m` in degree $`i + j`. -/
 -- Not `@[simp]`: Mathlib's simp lemma `DirectSum.Gmodule.smul_def` unfolds the left side first.
 theorem mk_smul_mk {i j : ℕ} (a : ↥(I ^ i)) (m : ↥(F.N j)) :
     Ideal.AssociatedGraded.mk I i a • mk F j m =
@@ -297,12 +307,12 @@ private theorem algebraMap_smul (r : R) (x : F.AssociatedGraded) :
     rfl
   | add x y hx hy => rw [smul_add, smul_add, hx, hy]
 
-/-- The scalar actions of `R` and of `gr_I R` on `gr_F M` are compatible. -/
+/-- The scalar actions of {lean}`R` and of $`gr_I R` on $`gr_F M` are compatible. -/
 instance : IsScalarTower R I.AssociatedGraded F.AssociatedGraded :=
   IsScalarTower.of_algebraMap_smul algebraMap_smul
 
-/-- If `F.N (n₀ + k) = I ^ k • F.N n₀`, every class in degree `n₀ + k` is a `gr_I R`-combination
-of classes in degree `n₀`. -/
+/-- If {lean}`F.N (n₀ + k) = I ^ k • F.N n₀`, every class in degree $`n_0 + k` is a
+$`gr_I R`-combination of classes in degree {lean}`n₀`. -/
 private theorem mk_add_mem_span_range_mk {n₀ : ℕ} (h : ∀ k, F.N (n₀ + k) = I ^ k • F.N n₀)
     (k : ℕ) (m : ↥(F.N (n₀ + k))) :
     mk F (n₀ + k) m ∈ Submodule.span I.AssociatedGraded (Set.range (mk F n₀)) := by
@@ -327,8 +337,8 @@ private theorem mk_add_mem_span_range_mk {n₀ : ℕ} (h : ∀ k, F.N (n₀ + k)
     rw [e]
     exact add_mem ihx ihy
 
-/-- If `F.N (n₀ + k) = I ^ k • F.N n₀` for all `k`, a `gr_I R`-submodule of `gr_F M` containing
-every class of degree at most `n₀` is everything. -/
+/-- If $`F_{n_0 + k} = I^k \cdot F_{n_0}` for all $`k`, a $`gr_I R`-submodule of $`gr_F M`
+containing every class of degree at most {lean}`n₀` is everything. -/
 private theorem eq_top_of_mk_mem {n₀ : ℕ} (h : ∀ k, F.N (n₀ + k) = I ^ k • F.N n₀)
     {S : Submodule I.AssociatedGraded F.AssociatedGraded}
     (hS : ∀ i ≤ n₀, ∀ m : ↥(F.N i), mk F i m ∈ S) : S = ⊤ := by
@@ -344,16 +354,16 @@ private theorem eq_top_of_mk_mem {n₀ : ℕ} (h : ∀ k, F.N (n₀ + k) = I ^ k
       rintro _ ⟨m', rfl⟩
       exact hS n₀ le_rfl m'
 
-/-- Classes of an `R`-generating set of `F.N i` generate every class in degree `i` over
-`gr_I R`. -/
+/-- Classes of an {lean}`R`-generating set of {lean}`F.N i` generate every class in degree {lean}`i`
+over $`gr_I R`. -/
 private theorem mk_mem_span_image {i : ℕ} {s : Set ↥(F.N i)} (hs : Submodule.span R s = ⊤)
     (m : ↥(F.N i)) : mk F i m ∈ Submodule.span I.AssociatedGraded (mk F i '' s) := by
   refine Submodule.span_le_restrictScalars R I.AssociatedGraded _ ?_
   rw [← Submodule.map_span, hs]
   exact Submodule.mem_map_of_mem Submodule.mem_top
 
-/-- If `F.N (n₀ + k) = I ^ k • F.N n₀` for all `k`, for instance for a stable filtration, the
-classes of generating sets of `F.N i` for `i ≤ n₀` generate `gr_F M` over `gr_I R`. -/
+/-- If $`F_{n_0 + k} = I^k \cdot F_{n_0}` for all $`k`, for instance for a stable filtration, the
+classes of generating sets of $`F_i` for $`i \le n_0` generate $`gr_F M` over $`gr_I R`. -/
 theorem span_biUnion_image_mk_eq_top {n₀ : ℕ} (h : ∀ k, F.N (n₀ + k) = I ^ k • F.N n₀)
     {s : ∀ i, Set ↥(F.N i)} (hs : ∀ i ≤ n₀, Submodule.span R (s i) = ⊤) :
     Submodule.span I.AssociatedGraded (⋃ i ≤ n₀, mk F i '' s i) = ⊤ := by
@@ -361,16 +371,17 @@ theorem span_biUnion_image_mk_eq_top {n₀ : ℕ} (h : ∀ k, F.N (n₀ + k) = I
   exact Submodule.span_mono (Set.subset_iUnion₂ (s := fun i (_ : i ≤ n₀) => mk F i '' s i) i hi)
     (mk_mem_span_image (hs i hi) m)
 
-/-- If `F.N k = I ^ k • F.N 0` for all `k`, as for `I.stableFiltration N`, the classes in degree
-zero of a generating set of `F.N 0` generate `gr_F M` over `gr_I R`. -/
+/-- If $`F_k = I^k \cdot F_0` for all $`k`, as for {name}`Ideal.stableFiltration` of $`I` and $`N`,
+the classes in degree zero of a generating set of {lean}`F.N 0` generate $`gr_F M` over $`gr_I R`.
+-/
 theorem span_image_mk_zero_eq_top (h : ∀ k, F.N k = I ^ k • F.N 0) {s : Set ↥(F.N 0)}
     (hs : Submodule.span R s = ⊤) : Submodule.span I.AssociatedGraded (mk F 0 '' s) = ⊤ := by
   refine eq_top_of_mk_mem (n₀ := 0) (fun k => by rw [Nat.zero_add, h k]) fun i hi m => ?_
   obtain rfl := Nat.le_zero.1 hi
   exact mk_mem_span_image hs m
 
-/-- If `F.N (n₀ + k) = I ^ k • F.N n₀` for all `k` and the `F.N i` with `i ≤ n₀` are finitely
-generated, then `gr_F M` is a finite `gr_I R`-module. -/
+/-- If $`F_{n_0 + k} = I^k \cdot F_{n_0}` for all $`k` and the $`F_i` with $`i \le n_0` are finitely
+generated, then $`gr_F M` is a finite $`gr_I R`-module. -/
 theorem finite_of_pow_smul_eq {n₀ : ℕ} (h : ∀ k, F.N (n₀ + k) = I ^ k • F.N n₀)
     (hfg : ∀ i ≤ n₀, (F.N i).FG) : Module.Finite I.AssociatedGraded F.AssociatedGraded := by
   have (i : ℕ) : ∃ s : Set ↥(F.N i), s.Finite ∧ (i ≤ n₀ → Submodule.span R s = ⊤) := by
@@ -383,17 +394,17 @@ theorem finite_of_pow_smul_eq {n₀ : ℕ} (h : ∀ k, F.N (n₀ + k) = I ^ k �
   exact ⟨Submodule.fg_def.2 ⟨_, (Set.finite_le_nat n₀).biUnion fun i _ => (hsfin i).image _,
     span_biUnion_image_mk_eq_top h hs⟩⟩
 
-/-- For a finitely generated submodule `N`, the associated graded module of the stable
-filtration `Iⁿ N` is a finite `gr_I R`-module. No finiteness of `I` is needed: it is generated by
-the classes of generators of `N` in degree zero. -/
+/-- For a finitely generated submodule {name}`N`, the associated graded module of the stable
+filtration $`I^n N` is a finite $`gr_I R`-module. No finiteness of {lean}`I` is needed: it is
+generated by the classes of generators of {name}`N` in degree zero. -/
 theorem finite_stableFiltration {N : Submodule R M} (hN : N.FG) :
     Module.Finite I.AssociatedGraded (I.stableFiltration N).AssociatedGraded :=
   finite_of_pow_smul_eq (n₀ := 0) (fun k => by simp) fun i hi => by
     simpa [Nat.le_zero.1 hi] using hN
 
-/-- The associated graded module `⨁ n, Iⁿ M ⧸ Iⁿ⁺¹ M` is a finite `gr_I R`-module as soon as
-`M ⧸ I M` is a finitely generated `R`-module (for instance when `M` is), even if `M` is not: it is
-generated by its degree-zero piece `M ⧸ I M`. -/
+/-- The associated graded module $`\bigoplus n, I^n M / I^{n+1} M` is a finite $`gr_I R`-module as
+soon as $`M / I M` is a finitely generated {lean}`R`-module (for instance when {lean}`M` is), even
+if {lean}`M` is not: it is generated by its degree-zero piece $`M / I M`. -/
 instance finite_stableFiltration_top_of_finite_quotient
     [Module.Finite R (M ⧸ (I • ⊤ : Submodule R M))] :
     Module.Finite I.AssociatedGraded (I.stableFiltration (⊤ : Submodule R M)).AssociatedGraded := by
@@ -420,7 +431,7 @@ section Regular
 
 variable (I)
 
-/-- For the regular module, the `n`-th step of the `I`-adic filtration is `I ^ n`. -/
+/-- For the regular module, the {lean}`n`-th step of the {lean}`I`-adic filtration is $`I^n`. -/
 theorem _root_.Ideal.stableFiltration_top_N (n : ℕ) :
     (I.stableFiltration (⊤ : Ideal R)).N n = I ^ n := by
   rw [stableFiltration_N, smul_eq_mul, Ideal.mul_top]
@@ -472,16 +483,16 @@ private theorem gradedTopLinearEquiv_smul (g : I.AssociatedGraded)
       exact congrArg (DirectSum.of I.GradedPiece (i + j))
         (gradedPieceTopEquiv_gradedSMul I i j a b)
 
-/-- For `M = R`, the associated graded module of the `I`-adic filtration `Iⁿ` is the associated
-graded ring `gr_I R`, as a module over itself. -/
+/-- For $`M = R`, the associated graded module of the {lean}`I`-adic filtration $`I^n` is the
+associated graded ring $`gr_I R`, as a module over itself. -/
 noncomputable def stableFiltrationTopEquiv :
     (I.stableFiltration (⊤ : Ideal R)).AssociatedGraded ≃ₗ[I.AssociatedGraded]
       I.AssociatedGraded :=
   { gradedTopLinearEquiv I with
     map_smul' := gradedTopLinearEquiv_smul I }
 
-/-- The comparison `stableFiltrationTopEquiv` sends the class of `x ∈ Iⁿ` in degree `n` of the
-associated graded module to its class in degree `n` of `gr_I R`. -/
+/-- The comparison {name}`stableFiltrationTopEquiv` sends the class of $`x \in I^n` in degree
+{lean}`n` of the associated graded module to its class in degree {lean}`n` of $`gr_I R`. -/
 @[simp]
 theorem stableFiltrationTopEquiv_mk (n : ℕ) (x : ↥((I.stableFiltration (⊤ : Ideal R)).N n)) :
     stableFiltrationTopEquiv I (mk _ n x) =
@@ -489,8 +500,8 @@ theorem stableFiltrationTopEquiv_mk (n : ℕ) (x : ↥((I.stableFiltration (⊤ 
   rw [mk_apply, Ideal.AssociatedGraded.mk_apply]
   exact gradedTopLinearEquiv_of I n _
 
-/-- The inverse of `stableFiltrationTopEquiv` sends the class of `x ∈ I ^ n` in degree `n` of
-`gr_I R` to its class in degree `n` of the associated graded module. -/
+/-- The inverse of {name}`stableFiltrationTopEquiv` sends the class of $`x \in I^n` in degree
+{lean}`n` of $`gr_I R` to its class in degree {lean}`n` of the associated graded module. -/
 @[simp]
 theorem stableFiltrationTopEquiv_symm_mk (n : ℕ) (x : ↥(I ^ n)) :
     (stableFiltrationTopEquiv I).symm (Ideal.AssociatedGraded.mk I n x) =
@@ -501,8 +512,8 @@ end Regular
 
 end AssociatedGraded
 
-/-- The associated graded module of a stable `I`-filtration by finitely generated submodules is a
-finite module over `gr_I R`. -/
+/-- The associated graded module of a stable {lean}`I`-filtration by finitely generated submodules
+is a finite module over $`gr_I R`. -/
 theorem Stable.finite_associatedGraded {F : I.Filtration M} (hF : F.Stable)
     (hfg : ∀ i, (F.N i).FG) : Module.Finite I.AssociatedGraded F.AssociatedGraded := by
   obtain ⟨n₀, h⟩ := hF.exists_pow_smul_eq

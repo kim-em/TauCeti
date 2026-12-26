@@ -8,42 +8,53 @@ module
 public import Mathlib.Algebra.MvPolynomial.Derivation
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.DividedPowerAlgebra.Init
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided-power derivations of the divided power algebra
 
-Let `M` be a module over a commutative semiring `R` and let `P` be a module over the divided power
-algebra `Γ_R(M) = DividedPowerAlgebra R M`. A derivation `D : Γ_R(M) → P` is compatible with the
-divided powers when `D (γₙ₊₁(m)) = γₙ(m) • D (γ₁(m))` for all `n` and `m`, the rule obtained by
-differentiating `mⁿ⁺¹ / (n + 1)!`. Such a derivation is determined by the linear map
-`f = D ∘ γ₁ : M → P`, and this file shows that every linear map arises:
+Let $`M` be a module over a commutative semiring $`R` and let $`P` be a module over the divided
+power algebra $`\Gamma_R(M) =` {forward_lean}`DividedPowerAlgebra R M`. A derivation
+$`D : \Gamma_R(M) \to P` is compatible with the divided powers when
+$`D (\gamma_{n+1}(m)) = \gamma_n(m) \cdot D (\gamma_1(m))` for all $`n` and $`m`, the rule obtained
+by differentiating $`m^{n+1} / (n + 1)!`. Such a derivation is determined by the linear map
+$`f = D \circ \gamma_1 : M \to P`, and this file shows that every linear map arises:
 
-* `DividedPowerAlgebra.dpDerivation f` is the derivation with `γₙ₊₁(m) ↦ γₙ(m) • f m`, and
-  `DividedPowerAlgebra.eq_dpDerivation_iff` characterizes it by these values;
-* `DividedPowerAlgebra.derivation_ext`: any derivation out of `Γ_R(M)` is determined by its values
-  on all the `γₙ(m)`;
-* `DividedPowerAlgebra.dpDifferential R M : Γ_R(M) → Γ_R(M) ⊗[R] M`, with
-  `γₙ₊₁(m) ↦ γₙ(m) ⊗ₜ m`, is the universal one: `LinearMap.liftBaseChange_compDer_dpDifferential`
-  writes `dpDerivation f` as its composite with the `Γ_R(M)`-linear extension of `f`, and
-  `LinearMap.compDer_dpDifferential_injective` says this extension is unique;
-* `DividedPowerAlgebra.dpDerivation_map_mul`: if `f` kills the image of a linear map
-  `g : K → M`, then `dpDerivation f` is linear over the image of `Γ_R(K)`.
+* {forward}`DividedPowerAlgebra.dpDerivation` $`f` is the derivation with
+  $`\gamma_{n+1}(m) \mapsto \gamma_n(m) \cdot f m`, and
+  {forward}`DividedPowerAlgebra.eq_dpDerivation_iff` characterizes it by these values;
+* {forward}`DividedPowerAlgebra.derivation_ext`: any derivation out of $`\Gamma_R(M)` is determined
+  by its values on all the $`\gamma_n(m)`;
+* {forward}`DividedPowerAlgebra.dpDifferential` of $`R` and $`M`,
+  $`\Gamma_R(M) \to \Gamma_R(M) \otimes_R M`, with
+  $`\gamma_{n+1}(m) \mapsto \gamma_n(m) \otimes m`, is the universal one:
+  {forward}`LinearMap.liftBaseChange_compDer_dpDifferential` writes
+  {forward (full := DividedPowerAlgebra.dpDerivation)}`dpDerivation` $`f` as its composite with the
+  $`\Gamma_R(M)`-linear extension of $`f`, and {forward}`LinearMap.compDer_dpDifferential_injective`
+  says this extension is unique;
+* {forward}`DividedPowerAlgebra.dpDerivation_map_mul`: if $`f` kills the image of a linear map
+  $`g : K \to M`, then {forward (full := DividedPowerAlgebra.dpDerivation)}`dpDerivation` $`f` is
+  linear over the image of $`\Gamma_R(K)`.
 
-Composing `dpDifferential` with the quotient map `L → L ⧸ R ∙ (1, …, 1)` for `L = R^σ` gives the
-differential `d γᵣ(xᵢ) = γᵣ₋₁(xᵢ) dxᵢ` of Deligne's relative divided-power forms on a simplex,
-from degree zero to degree one; by `LinearMap.compDer_dpDifferential` and
-`dpDerivation_map_mul` it is linear over the divided powers of
-the coordinate sum `t = ∑ xᵢ`.
+Composing {forward (full := DividedPowerAlgebra.dpDifferential)}`dpDifferential` with the quotient
+map $`L \to L / R \cdot (1, \ldots, 1)` for $`L = R^{\sigma}` gives the differential
+$`d \gamma_r(x_i) = \gamma_{r-1}(x_i) dx_i` of Deligne's relative divided-power forms on a simplex,
+from degree zero to degree one; by {forward}`LinearMap.compDer_dpDifferential` and
+{forward (full := DividedPowerAlgebra.dpDerivation_map_mul)}`dpDerivation_map_mul` it is linear over
+the divided powers of the coordinate sum $`t = \sum x_i`.
 
-The construction differentiates the polynomial presentation of `Γ_R(M)` with
-`MvPolynomial.mkDerivation` and checks that the result respects the defining relations
-`DividedPowerAlgebra.Rel`.
+The construction differentiates the polynomial presentation of $`\Gamma_R(M)` with
+{name}`MvPolynomial.mkDerivation` and checks that the result respects the defining relations
+{name}`DividedPowerAlgebra.Rel`.
 
 ## References
 
-* [P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), (5.1.6.1)–(5.1.6.3)]
-* The ambient `DividedPowerAlgebra`, its presentation and generators `dp` are the Mathlib
-  formalization by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
+* \[P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), (5.1.6.1)–(5.1.6.3)\]
+* The ambient {name}`DividedPowerAlgebra`, its presentation and generators
+  {forward_lean (ns := DividedPowerAlgebra)}`dp` are the Mathlib formalization by Antoine
+  Chambert-Loir and María Inés de Frutos-Fernández.
 -/
 
 public section
@@ -57,18 +68,18 @@ namespace DividedPowerAlgebra
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   {P : Type*} [AddCommMonoid P] [Module (DividedPowerAlgebra R M) P] [Module R P]
 
-/-- The values of the divided-power derivation on the generators `X (n, m)` of the polynomial
-presentation: `0` on `X (0, m)` and `dp R n m • f m` on `X (n + 1, m)`. -/
+/-- The values of the divided-power derivation on the generators $`X(n, m)` of the polynomial
+presentation: $`0` on $`X(0, m)` and $`dp R n m \cdot f m` on $`X(n + 1, m)`. -/
 private def dpDerivationGen (f : M →ₗ[R] P) : ℕ × M → P
   | (0, _) => 0
   | (n + 1, m) => dp R n m • f m
 
-/-- The polynomial ring of the presentation acts on a `DividedPowerAlgebra R M`-module through
+/-- The polynomial ring of the presentation acts on a {lean}`DividedPowerAlgebra R M`-module through
 the quotient map. -/
 private abbrev polyModule : Module (MvPolynomial (ℕ × M) R) P :=
   Module.compHom P (RingCon.mk' (ringCon R M))
 
-/-- The derivation of the polynomial presentation with the values `dpDerivationGen f` on the
+/-- The derivation of the polynomial presentation with the values {lean}`dpDerivationGen f` on the
 generators, as a linear map. -/
 private def dpDerivationPoly (f : M →ₗ[R] P) : MvPolynomial (ℕ × M) R →ₗ[R] P :=
   letI := polyModule (R := R) (M := M) (P := P)
@@ -93,7 +104,7 @@ private theorem dpDerivationPoly_X_succ (f : M →ₗ[R] P) (n : ℕ) (m : M) :
   dpDerivationPoly_X f (n + 1) m
 
 /-- Derivations out of the divided power algebra are determined by their values on the divided
-powers `dp R n m`. -/
+powers $`\operatorname{dp}(R, n, m)`. -/
 @[ext]
 theorem derivation_ext {D₁ D₂ : Derivation R (DividedPowerAlgebra R M) P}
     (h : ∀ n m, D₁ (dp R n m) = D₂ (dp R n m)) : D₁ = D₂ := by
@@ -204,10 +215,10 @@ private theorem dpDerivationFun_coe (f : M →ₗ[R] P) (p : MvPolynomial (ℕ �
     dpDerivationFun f (p : DividedPowerAlgebra R M) = dpDerivationPoly f p :=
   Quotient.liftOn'_mk'' _ _ p
 
-/-- The *divided-power derivation* of `DividedPowerAlgebra R M` with values in a module `P`
-along a linear map `f : M →ₗ[R] P`: the `R`-derivation `D` with
-`D (dp R (n + 1) m) = dp R n m • f m` for all `n` and `m`, hence `D (dp R 0 m) = 0` and
-`D (dp R 1 m) = f m`. -/
+/-- The _divided-power derivation_ of {lean}`DividedPowerAlgebra R M` with values in a module
+{lean}`P` along a linear map {lean}`f : M →ₗ[R] P`: the {lean}`R`-derivation $`D` with
+$`D (dp R (n + 1) m) = dp R n m \cdot f m` for all $`n` and $`m`, hence
+$`D(\operatorname{dp}(R, 0, m)) = 0` and $`D(\operatorname{dp}(R, 1, m)) = f(m)`. -/
 def dpDerivation (f : M →ₗ[R] P) : Derivation R (DividedPowerAlgebra R M) P where
   toFun := dpDerivationFun f
   map_add' x y := by
@@ -242,8 +253,8 @@ theorem dpDerivation_dp_zero (f : M →ₗ[R] P) (m : M) : dpDerivation f (dp R 
 theorem dpDerivation_embed (f : M →ₗ[R] P) (m : M) : dpDerivation f (embed R M m) = f m := by
   rw [embed_def, dpDerivation_dp_succ, dp_zero, one_smul]
 
-/-- A derivation is the divided-power derivation along `f` exactly when it sends every
-`dp R (n + 1) m` to `dp R n m • f m`. -/
+/-- A derivation is the divided-power derivation along {lean}`f` exactly when it sends every
+$`\operatorname{dp}(R, n + 1, m)` to $`dp R n m \cdot f m`. -/
 theorem eq_dpDerivation_iff {D : Derivation R (DividedPowerAlgebra R M) P} {f : M →ₗ[R] P} :
     D = dpDerivation f ↔ ∀ n m, D (dp R (n + 1) m) = dp R n m • f m := by
   refine ⟨fun h n m ↦ by rw [h, dpDerivation_dp_succ], fun h ↦ derivation_ext fun n m ↦ ?_⟩
@@ -274,8 +285,8 @@ theorem dpDerivation_smul (c : R) (f : M →ₗ[R] P) :
     dpDerivation (c • f) = c • dpDerivation f :=
   (eq_dpDerivation_iff.mpr fun _ _ ↦ by simp [smul_comm c]).symm
 
-/-- The divided-power derivation along `f` vanishes on the image of `Γ_R(K)` under a linear map
-`g : K →ₗ[R] M` killed by `f`. -/
+/-- The divided-power derivation along {lean}`f` vanishes on the image of $`\Gamma_R(K)` under a
+linear map {lean}`g : K →ₗ[R] M` killed by {lean}`f`. -/
 theorem dpDerivation_map_eq_zero {K : Type*} [AddCommMonoid K] [Module R K] {f : M →ₗ[R] P}
     {g : K →ₗ[R] M} (hfg : f ∘ₗ g = 0) (a : DividedPowerAlgebra R K) :
     dpDerivation f (map R g a) = 0 := by
@@ -289,8 +300,8 @@ theorem dpDerivation_map_eq_zero {K : Type*} [AddCommMonoid K] [Module R K] {f :
     | succ n => rw [dpDerivation_dp_succ, ← LinearMap.comp_apply, hfg, LinearMap.zero_apply,
         smul_zero, smul_zero]
 
-/-- The divided-power derivation along `f` is linear over the image of `Γ_R(K)` under a linear map
-`g : K →ₗ[R] M` killed by `f`. -/
+/-- The divided-power derivation along {lean}`f` is linear over the image of $`\Gamma_R(K)` under a
+linear map {lean}`g : K →ₗ[R] M` killed by {lean}`f`. -/
 theorem dpDerivation_map_mul {K : Type*} [AddCommMonoid K] [Module R K] {f : M →ₗ[R] P}
     {g : K →ₗ[R] M} (hfg : f ∘ₗ g = 0) (a : DividedPowerAlgebra R K)
     (x : DividedPowerAlgebra R M) :
@@ -298,8 +309,8 @@ theorem dpDerivation_map_mul {K : Type*} [AddCommMonoid K] [Module R K] {f : M �
   rw [Derivation.leibniz, dpDerivation_map_eq_zero hfg, smul_zero, add_zero]
 
 variable (R M) in
-/-- The universal divided-power derivation `d : Γ_R(M) → Γ_R(M) ⊗[R] M`, with
-`d (dp R (n + 1) m) = dp R n m ⊗ₜ m`. -/
+/-- The universal divided-power derivation $`d : \Gamma_R(M) \to \Gamma_R(M) \otimes_{R} M`, with
+$`d(\operatorname{dp}(R, n + 1, m)) = \operatorname{dp}(R, n, m) \otimes m`. -/
 def dpDifferential : Derivation R (DividedPowerAlgebra R M) (DividedPowerAlgebra R M ⊗[R] M) :=
   dpDerivation (TensorProduct.mk R (DividedPowerAlgebra R M) M 1)
 
@@ -318,7 +329,7 @@ theorem dpDifferential_embed (m : M) : dpDifferential R M (embed R M m) = 1 ⊗�
   dpDerivation_embed _ m
 
 /-- A derivation is the universal divided-power derivation exactly when it sends every
-`dp R (n + 1) m` to `dp R n m ⊗ₜ m`. -/
+$`\operatorname{dp}(R, n + 1, m)` to $`\operatorname{dp}(R, n, m) \otimes m`. -/
 theorem eq_dpDifferential_iff
     {D : Derivation R (DividedPowerAlgebra R M) (DividedPowerAlgebra R M ⊗[R] M)} :
     D = dpDifferential R M ↔ ∀ n m, D (dp R (n + 1) m) = dp R n m ⊗ₜ m := by
@@ -337,8 +348,8 @@ variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   {P : Type*} [AddCommMonoid P] [Module (DividedPowerAlgebra R M) P] [Module R P]
   [IsScalarTower R (DividedPowerAlgebra R M) P]
 
-/-- Post-composing a divided-power derivation with a `Γ_R(M)`-linear map `φ` gives the
-divided-power derivation along the composite of `φ` with `f`. -/
+/-- Post-composing a divided-power derivation with a $`\Gamma_R(M)`-linear map {lean}`φ` gives the
+divided-power derivation along the composite of {lean}`φ` with {lean}`f`. -/
 @[simp]
 theorem compDer_dpDerivation {Q : Type*} [AddCommMonoid Q] [Module (DividedPowerAlgebra R M) Q]
     [Module R Q] [IsScalarTower R (DividedPowerAlgebra R M) Q]
@@ -347,14 +358,15 @@ theorem compDer_dpDerivation {Q : Type*} [AddCommMonoid Q] [Module (DividedPower
   eq_dpDerivation_iff.mpr fun n m ↦ by simp
 
 /-- Composing the universal divided-power derivation with a linear map
-`l : Γ_R(M) ⊗[R] M → P` gives the divided-power derivation along `m ↦ l (1 ⊗ₜ m)`. -/
+$`l : \Gamma_R(M) \otimes_{R} M \to P` gives the divided-power derivation along
+{lean}`fun m : M => l (1 ⊗ₜ[R] m)`. -/
 theorem compDer_dpDifferential (l : DividedPowerAlgebra R M ⊗[R] M →ₗ[DividedPowerAlgebra R M] P) :
     l.compDer (dpDifferential R M) =
       dpDerivation (l.restrictScalars R ∘ₗ TensorProduct.mk R (DividedPowerAlgebra R M) M 1) :=
   compDer_dpDerivation l _
 
-/-- Every divided-power derivation factors through the universal one: `dpDerivation f` is the
-composite of `dpDifferential R M` with the `Γ_R(M)`-linear extension of `f`. -/
+/-- Every divided-power derivation factors through the universal one: {lean}`dpDerivation f` is the
+composite of {lean}`dpDifferential R M` with the $`\Gamma_R(M)`-linear extension of {lean}`f`. -/
 theorem liftBaseChange_compDer_dpDifferential (f : M →ₗ[R] P) :
     (f.liftBaseChange (DividedPowerAlgebra R M)).compDer (dpDifferential R M) = dpDerivation f := by
   rw [compDer_dpDifferential]
@@ -362,8 +374,8 @@ theorem liftBaseChange_compDer_dpDifferential (f : M →ₗ[R] P) :
   ext m
   simp
 
-/-- Linear maps out of `Γ_R(M) ⊗[R] M` are determined by their composite with the universal
-divided-power derivation. -/
+/-- Linear maps out of $`\Gamma_R(M) \otimes_{R} M` are determined by their composite with the
+universal divided-power derivation. -/
 theorem compDer_dpDifferential_injective :
     Function.Injective fun l : DividedPowerAlgebra R M ⊗[R] M →ₗ[DividedPowerAlgebra R M] P ↦
       l.compDer (dpDifferential R M) := by

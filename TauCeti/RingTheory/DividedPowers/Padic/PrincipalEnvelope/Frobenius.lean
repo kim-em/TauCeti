@@ -9,25 +9,27 @@ public import TauCeti.RingTheory.DividedPowers.Padic.PrincipalEnvelope.Map
 public import TauCeti.RingTheory.WittVector.Frobenius.Basic
 import TauCeti.NumberTheory.Padics.FractionField
 
+set_option doc.verso true
+
 /-!
 # Frobenius on the principal Fontaine envelope
 
-A Frobenius lift on a `ℤ_[p]`-algebra extends to its principal envelope. In particular,
-for a perfect ring `S` of characteristic `p` and `ξ ∈ W(S)`, Witt Frobenius extends to
+A Frobenius lift on a $`\mathbb{Z}_p`-algebra extends to its principal envelope. In particular,
+for a perfect ring $`S` of characteristic $`p` and $`\xi \in W(S)`, Witt Frobenius extends to
 an endomorphism of the explicit principal envelope and continuously to its ordinary
-`p`-adic completion. For Fontaine data this supplies Frobenius on `A_cris`.
+$`p`-adic completion. For Fontaine data this supplies Frobenius on $`A_{\mathrm{cris}}`.
 
-The key estimate is `φ(ξ) ∈ pD`: Witt Frobenius satisfies `φ(ξ) ≡ ξ^p mod p`, and
-`ξ^p = p! γ_p(ξ)` in the envelope. Consequently Frobenius sends the entire
-base-compatible divided-power ideal `J₀ + pD` into `pD`, and preserves its divided
-powers. The completed endomorphism is uniquely determined by its values on the
-uncompleted envelope.
-No regularity of `ξ` or primitivity hypothesis is needed for these constructions.
+The key estimate is $`\varphi(\xi) \in pD`: Witt Frobenius satisfies
+$`\varphi(\xi) \equiv \xi^p \bmod p`, and $`\xi^p = p! \gamma_p(\xi)` in the envelope. Consequently
+Frobenius sends the entire base-compatible divided-power ideal $`J_0 + pD` into $`pD`, and preserves
+its divided powers. The completed endomorphism is uniquely determined by its values on the
+uncompleted envelope. No regularity of $`\xi` or primitivity hypothesis is needed for these
+constructions.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), §§2.2–2.3.
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory*, §9.1.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), §§2.2–2.3.
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_, §9.1.
 -/
 
 public noncomputable section
@@ -44,8 +46,8 @@ variable (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A] [Algebra ℤ_[p] A]
 local notation "D" => periodPDEnvelope p A ξ
 
 include hφ in
-/-- The image under a Frobenius lift of the principal generator is divisible by `p`
-in its divided-power envelope, including when `p = 2`. -/
+/-- The image under a Frobenius lift of the principal generator is divisible by {lean}`p`
+in its divided-power envelope, including when $`p = 2`. -/
 theorem algebraMap_frobeniusLift_mem_span_natCast :
     algebraMap A D (φ ξ) ∈ Ideal.span {(p : D)} := by
   have hdiff : (p : D) ∣ algebraMap A D (φ ξ) - algebraMap A D ξ ^ p := by
@@ -70,14 +72,14 @@ theorem frobeniusLift_algebraMap (a : A) :
     frobeniusLift p A ξ φ hφ (algebraMap A D a) = algebraMap A D (φ a) :=
   (φ).mapPeriodPDEnvelopeOfMem_algebraMap _ a
 
-/-- Frobenius sends the explicit generators to the divided powers of `φ(ξ)`. -/
+/-- Frobenius sends the explicit generators to the divided powers of $`\varphi(\xi)`. -/
 @[simp]
 theorem frobeniusLift_dp (n : ℕ) :
     frobeniusLift p A ξ φ hφ (dp p A ξ n) =
       (dividedPowers p A ξ).dpow n (algebraMap A D (φ ξ)) :=
   (φ).mapPeriodPDEnvelopeOfMem_dp _ n
 
-/-- Frobenius sends the base-compatible divided-power ideal into `pD`. -/
+/-- Frobenius sends the base-compatible divided-power ideal into $`pD`. -/
 theorem map_frobeniusLift_pdIdeal_le_span_natCast :
     (pdIdeal p A ξ).map (frobeniusLift p A ξ φ hφ) ≤ Ideal.span {(p : D)} :=
   (φ).map_mapPeriodPDEnvelopeOfMem_pdIdeal_le
@@ -137,7 +139,7 @@ end TauCeti.periodPDEnvelope
 namespace TauCeti.periodPDEnvelopeCompletion
 
 /-- The completed extension of a Frobenius lift sends the base-compatible divided-power
-ideal into `p` times the completed envelope. -/
+ideal into {lean}`p` times the completed envelope. -/
 theorem map_frobeniusLift_pdIdeal_le_span_natCast (p : ℕ) [Fact p.Prime]
     (A : Type*) [CommRing A] [Algebra ℤ_[p] A] (ξ : A) (φ : A →+* A)
     (hφ : DeltaRing.IsFrobeniusLift p φ) :
@@ -174,11 +176,11 @@ theorem wittFrobenius_algebraMap (a : W) :
   rw [IsScalarTower.algebraMap_apply W D Dhat, wittFrobenius_of,
     periodPDEnvelope.frobeniusLift_algebraMap, ← IsScalarTower.algebraMap_apply W D Dhat]
 
-/-- Frobenius on the completed envelope is continuous for its `p`-adic topology. -/
+/-- Frobenius on the completed envelope is continuous for its {lean}`p`-adic topology. -/
 theorem continuous_wittFrobenius : Continuous (wittFrobenius p S ξ) :=
   (F).continuous_mapPeriodPDEnvelopeCompletion
 
-/-- Reduction of the completed Frobenius is the map induced by Frobenius on `D/p^n`. -/
+/-- Reduction of the completed Frobenius is the map induced by Frobenius on $`D/p^n`. -/
 @[simp]
 theorem evalₐ_wittFrobenius (n : ℕ) (x : Dhat) :
     AdicCompletion.evalₐ I n (wittFrobenius p S ξ x) =
@@ -188,7 +190,7 @@ theorem evalₐ_wittFrobenius (n : ℕ) (x : Dhat) :
   (F).evalₐ_mapPeriodPDEnvelopeCompletion n x
 
 /-- Completed Frobenius sends the completed base-compatible divided-power ideal into
-`p` times the completed envelope. -/
+{lean}`p` times the completed envelope. -/
 theorem map_wittFrobenius_pdIdeal_le_span_natCast :
     (pdIdeal p W ξ).map (wittFrobenius p S ξ) ≤ Ideal.span {(p : Dhat)} :=
   map_frobeniusLift_pdIdeal_le_span_natCast p W ξ _

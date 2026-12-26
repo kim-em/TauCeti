@@ -11,63 +11,79 @@ import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.Algebra.MvPolynomial.Monomial
 import TauCeti.RingTheory.TensorProduct.Maps
 import TauCeti.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Roby algebra of multiplicative polynomial laws
 
-For an `R`-algebra `A`, associative and unital but not necessarily commutative, and `d : ℕ`, the
-homogeneous piece `Γ^d_R(A)` of the divided power algebra carries an internal multiplication: the
-tensor map `Γ^d_R(A) ⊗ Γ^d_R(A) → Γ^d_R(A ⊗ A)` followed by `Γ^d` of the multiplication of `A`.
-It satisfies `γ_d(x) γ_d(y) = γ_d(x y)` and has unit `γ_d(1)`, and it makes `Γ^d_R(A)` an
-associative `R`-algebra, the Roby algebra `RobyAlgebra R A d`. This product is not the graded
-product of `Γ_R(A)`: over `ℤ`, `γ_2(1) γ_2(1) = 6 γ_4(1)` in `Γ_ℤ(ℤ)`, while the internal product
-of `γ_2(1)` with itself is `γ_2(1)`.
+For an $`R`-algebra $`A`, associative and unital but not necessarily commutative, and
+$`d \in \mathbb{N}`, the homogeneous piece $`\Gamma^d_R(A)` of the divided power algebra carries an
+internal multiplication: the tensor map
+$`\Gamma^d_R(A) \otimes \Gamma^d_R(A) \to \Gamma^d_R(A \otimes A)` followed by $`\Gamma^d` of the
+multiplication of $`A`.
+It satisfies $`\gamma_d(x) \gamma_d(y) = \gamma_d(x y)` and has unit $`\gamma_d(1)`, and it makes
+$`\Gamma^d_R(A)` an associative $`R`-algebra, the Roby algebra
+{forward}`DividedPowerAlgebra.RobyAlgebra` of $`R`, $`A` and $`d`. This product is not the graded
+product of $`\Gamma_R(A)`: over $`\mathbb{Z}`, $`\gamma_2(1) \gamma_2(1) = 6 \gamma_4(1)` in
+$`\Gamma_{\mathbb{Z}}(\mathbb{Z})`, while the internal product of $`\gamma_2(1)` with itself is
+$`\gamma_2(1)`.
 
-The algebra maps `Γ^d_R(A) → B` to any `R`-algebra `B` are identified with the multiplicative
-polynomial laws `A → B` homogeneous of degree `d`, by composition with the universal
-multiplicative law `x ↦ γ_d(x)`. In degree one, multiplicative laws are the algebra maps
-`A →ₐ[R] B` (`PolynomialLaw.algHomEquiv`).
+The algebra maps $`\Gamma^d_R(A) \to B` to any $`R`-algebra $`B` are identified with the
+multiplicative polynomial laws $`A \to B` homogeneous of degree $`d`, by composition with the
+universal multiplicative law $`x \mapsto \gamma_d(x)`. In degree one, multiplicative laws are the
+$`R`-algebra maps $`A \to B` ({name}`PolynomialLaw.algHomEquiv`).
 
 ## Main declarations
 
-* `DividedPowerAlgebra.homogeneousMul`: the internal product of `Γ^d_R(A)`, as a bilinear map.
-* `DividedPowerAlgebra.homogeneousMul_baseChange_gamma`: after every scalar extension,
-  `γ_d(u) γ_d(v) = γ_d(u v)`.
-* `DividedPowerAlgebra.homogeneousMul_assoc`, `DividedPowerAlgebra.homogeneousMul_one_left` and
-  `DividedPowerAlgebra.homogeneousMul_one_right`: the internal product is associative with unit
-  `γ_d(1)`.
-* `DividedPowerAlgebra.RobyAlgebra R A d`: the Roby algebra, with its `Semiring` and `Algebra R`
-  instances; `DividedPowerAlgebra.RobyAlgebra.linearEquiv` identifies it with `Γ^d_R(A)` as an
-  `R`-module, and `DividedPowerAlgebra.RobyAlgebra.linearEquiv_mul` computes its product.
-* `DividedPowerAlgebra.RobyAlgebra.gamma`: the universal multiplicative law `A → Γ^d_R(A)`, with
-  `DividedPowerAlgebra.RobyAlgebra.gamma_toFun`,
-  `DividedPowerAlgebra.RobyAlgebra.isHomogeneousOfDegree_gamma` and
-  `DividedPowerAlgebra.RobyAlgebra.isMultiplicative_gamma`.
-* `DividedPowerAlgebra.RobyAlgebra.algHomEquiv`: algebra maps `Γ^d_R(A) →ₐ[R] B` are equivalent
-  to multiplicative polynomial laws `A → B` homogeneous of degree `d`.
+* {forward}`DividedPowerAlgebra.homogeneousMul`: the internal product of $`\Gamma^d_R(A)`, as a
+  bilinear map.
+* {forward}`DividedPowerAlgebra.homogeneousMul_baseChange_gamma`: after every scalar extension,
+  $`\gamma_d(u) \gamma_d(v) = \gamma_d(u v)`.
+* {forward}`DividedPowerAlgebra.homogeneousMul_assoc`,
+  {forward}`DividedPowerAlgebra.homogeneousMul_one_left` and
+  {forward}`DividedPowerAlgebra.homogeneousMul_one_right`: the internal product is associative
+  with unit $`\gamma_d(1)`.
+* {forward}`DividedPowerAlgebra.RobyAlgebra` of $`R`, $`A` and $`d`: the Roby algebra, with its
+  {name}`Semiring` instance and its {name}`Algebra` instance over $`R`;
+  {forward}`DividedPowerAlgebra.RobyAlgebra.linearEquiv` identifies it with $`\Gamma^d_R(A)` as
+  an $`R`-module, and {forward}`DividedPowerAlgebra.RobyAlgebra.linearEquiv_mul` computes its
+  product.
+* {forward}`DividedPowerAlgebra.RobyAlgebra.gamma`: the universal multiplicative law
+  $`A \to \Gamma^d_R(A)`, with
+  {forward}`DividedPowerAlgebra.RobyAlgebra.gamma_toFun`,
+  {forward}`DividedPowerAlgebra.RobyAlgebra.isHomogeneousOfDegree_gamma` and
+  {forward}`DividedPowerAlgebra.RobyAlgebra.isMultiplicative_gamma`.
+* {forward}`DividedPowerAlgebra.RobyAlgebra.algHomEquiv`: $`R`-algebra maps
+  $`\Gamma^d_R(A) \to B` are equivalent to multiplicative polynomial laws $`A \to B` homogeneous
+  of degree $`d`.
 
 ## Implementation notes
 
-The homogeneous piece `Γ^d_R(A)` is spanned by products `∏ⱼ γ_{kⱼ}(mⱼ)` with `∑ⱼ kⱼ = d`, but
-in general not by the elements `γ_d(x)`, so identities of the internal product cannot be checked
-on the elements `γ_d(x)` alone. They are checked after scalar extension instead: the product
-`∏ⱼ γ_{kⱼ}(mⱼ)` is the coefficient of `∏ⱼ Tⱼ ^ kⱼ` in `γ_d(∑ⱼ Tⱼ ⊗ mⱼ)` over the polynomial ring
-`R[Tⱼ]`. Associativity compares coefficients of `γ_d(u) γ_d(v) γ_d(w) = γ_d(u v w)` for generic
-`u`, `v` and `w` in three disjoint groups of variables, and the multiplicativity of the linear map
-representing a multiplicative law compares coefficients in two groups. The identity
-`γ_d(u) γ_d(v) = γ_d(u v)` itself follows from the mixed coefficient formula for the tensor map,
-together with the vanishing of the coefficients of `γ_d(∑ᵢ ∑ⱼ XᵢYⱼ ⊗ (mᵢ ⊗ nⱼ))` outside
-bidegree `(d, d)`.
+The homogeneous piece $`\Gamma^d_R(A)` is spanned by products $`\prod_j \gamma_{k_j}(m_j)` with
+$`\sum_j k_j = d`, but in general not by the elements $`\gamma_d(x)`, so identities of the internal
+product cannot be checked on the elements $`\gamma_d(x)` alone. They are checked after scalar
+extension instead: the product $`\prod_j \gamma_{k_j}(m_j)` is the coefficient of
+$`\prod_j T_j^{k_j}` in $`\gamma_d\left(\sum_j T_j \otimes m_j\right)` over the polynomial ring
+$`R[T_j]`. Associativity compares coefficients of
+$`\gamma_d(u) \gamma_d(v) \gamma_d(w) = \gamma_d(u v w)` for generic $`u`, $`v` and $`w` in three
+disjoint groups of variables, and the multiplicativity of the linear map representing a
+multiplicative law compares coefficients in two groups. The identity
+$`\gamma_d(u) \gamma_d(v) = \gamma_d(u v)` itself follows from the mixed coefficient formula for
+the tensor map, together with the vanishing of the coefficients of
+$`\gamma_d\left(\sum_i \sum_j X_i Y_j \otimes (m_i \otimes n_j)\right)` outside bidegree $`(d, d)`.
 
 ## References
 
-* [N. Roby, *Lois polynômes multiplicatives universelles*, C. R. Acad. Sci. Paris 290 (1980)]
-* [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
-  pseudorepresentations over arbitrary rings*](https://arxiv.org/abs/0809.0415), §1.1 and
+* \[N. Roby, _Lois polynômes multiplicatives universelles_, C. R. Acad. Sci. Paris 290 (1980)\]
+* [G. Chenevier, _The p-adic analytic space of pseudocharacters of a profinite group and
+  pseudorepresentations over arbitrary rings_](https://arxiv.org/abs/0809.0415), §1.1 and
   footnote 13
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963), IV §11][Roby-1963]
-* The ambient `DividedPowerAlgebra` and the `PolynomialLaw`s are the Mathlib formalizations by
-  Antoine Chambert-Loir and María Inés de Frutos-Fernández.
+* {cite "Roby-1963"}[N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963), IV
+  §11]
+* The ambient {name}`DividedPowerAlgebra` and the {name}`PolynomialLaw`s are the Mathlib
+  formalizations by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
 -/
 
 public section
@@ -84,23 +100,26 @@ namespace DividedPowerAlgebra
 variable {R : Type u} [CommSemiring R] {A : Type*} [Semiring A] [Algebra R A]
 
 variable (R A) in
-/-- The internal product of the homogeneous piece `Γ^d_R(A)` of the divided power algebra of an
-`R`-algebra `A`: the tensor map `Γ^d_R(A) ⊗ Γ^d_R(A) → Γ^d_R(A ⊗ A)` followed by `Γ^d` of the
-multiplication `A ⊗ A → A` (`homogeneousMul_apply`). It sends `γ_d(x), γ_d(y)` to `γ_d(x * y)`
-(`homogeneousMul_dp_dp`), and it is the multiplication of `RobyAlgebra R A d`. -/
+/-- The internal product of the homogeneous piece $`\Gamma^d_R(A)` of the divided power algebra of
+an {lean}`R`-algebra {lean}`A`: the tensor map
+$`\Gamma^d_R(A) \otimes \Gamma^d_R(A) \to \Gamma^d_R(A \otimes A)` followed by $`\Gamma^d` of the
+multiplication $`A \otimes A \to A` ({forward}`homogeneousMul_apply`). It sends
+$`\gamma_d(x), \gamma_d(y)` to $`\gamma_d(x \cdot y)` ({forward}`homogeneousMul_dp_dp`), and it is
+the multiplication of {lean}`RobyAlgebra R A d`. -/
 def homogeneousMul (d : ℕ) :
     BilinMap R (homogeneousSubmodule (R := R) (M := A) d)
       (homogeneousSubmodule (R := R) (M := A) d) :=
   (TensorProduct.mk R _ _).compr₂
     (mapHomogeneousSubmodule (LinearMap.mul' R A) d ∘ₗ homogeneousTensorMap R A A d)
 
-/-- The internal product is the tensor map followed by `Γ^d` of the multiplication of `A`. -/
+/-- The internal product is the tensor map followed by $`\Gamma^d` of the multiplication of
+{lean}`A`. -/
 theorem homogeneousMul_apply (d : ℕ) (x y : homogeneousSubmodule (R := R) (M := A) d) :
     homogeneousMul R A d x y =
       mapHomogeneousSubmodule (LinearMap.mul' R A) d (homogeneousTensorMap R A A d (x ⊗ₜ y)) :=
   (rfl)
 
-/-- The internal product sends `γ_d(x), γ_d(y)` to `γ_d(x * y)`. -/
+/-- The internal product sends $`\gamma_d(x), \gamma_d(y)` to $`\gamma_d(x \cdot y)`. -/
 @[simp]
 theorem homogeneousMul_dp_dp (d : ℕ) (x y : A) :
     homogeneousMul R A d ⟨dp R d x, dp_mem_homogeneousSubmodule d x⟩
@@ -109,8 +128,9 @@ theorem homogeneousMul_dp_dp (d : ℕ) (x y : A) :
   rw [homogeneousMul_apply, homogeneousTensorMap_dp_tmul_dp, mapHomogeneousSubmodule_dp,
     LinearMap.mul'_apply]
 
-/-- In bidegree `(d, d)`, the `e`-coefficient of `γ_d(W)`, for `W = ∑ᵢ ∑ⱼ XᵢYⱼ ⊗ (mᵢ ⊗ nⱼ)`,
-is the tensor map applied to the degree-`d` parts of the matching product of divided powers. -/
+/-- In bidegree $`(d, d)`, the {lean}`e`-coefficient of $`\gamma_d(W)`, for
+$`W = \sum_i \sum_j X_i Y_j \otimes (m_i \otimes n_j)`, is the tensor map applied to the
+degree-{lean}`d` parts of the matching product of divided powers. -/
 private theorem lid_rTensor_lcoeff_gamma_toFun_of_sum_eq (d : ℕ) {ι κ : Type*} [Fintype ι]
     [DecidableEq ι] [Fintype κ] [DecidableEq κ] (m : ι → A) (n : κ → A) {e : ι ⊕ κ →₀ ℕ}
     (h : (∑ i, e (Sum.inl i) = d) ∧ ∑ j, e (Sum.inr j) = d) :
@@ -140,8 +160,8 @@ private theorem lid_rTensor_lcoeff_gamma_toFun_of_sum_eq (d : ℕ) {ι κ : Type
     Finset.subset_univ, and_self, ite_true]
   rw [decompose_prod_dp m a₀ ha₀, decompose_prod_dp n b₀ hb₀, hmix]
 
-/-- The generic case of `homogeneousMul_baseChange_gamma`: two generic combinations in disjoint
-groups of variables. -/
+/-- The generic case of {forward}`homogeneousMul_baseChange_gamma`: two generic combinations in
+disjoint groups of variables. -/
 private theorem homogeneousMul_baseChange_gamma_generic (d : ℕ) {ι κ : Type*} [Fintype ι]
     [Fintype κ] (m : ι → A) (n : κ → A) :
     BilinMap.baseChange (MvPolynomial (ι ⊕ κ) R) (homogeneousMul R A d)
@@ -195,8 +215,9 @@ private theorem homogeneousMul_baseChange_gamma_generic (d : ℕ) {ι κ : Type*
     LinearMap.baseChange_tmul, homogeneousMul_apply]
   exact Finset.sum_comm
 
-/-- After scalar extension to any commutative `R`-algebra `S`, the internal product of
-`Γ^d_R(A)` satisfies `γ_d(u) γ_d(v) = γ_d(u * v)` for all `u v : S ⊗[R] A`. -/
+/-- After scalar extension to any commutative {lean}`R`-algebra {lean}`S`, the internal product of
+$`\Gamma^d_R(A)` satisfies $`\gamma_d(u) \gamma_d(v) = \gamma_d(u * v)` for all
+$`u v : S \otimes_{R} A`. -/
 theorem homogeneousMul_baseChange_gamma (d : ℕ) {S : Type*} [CommSemiring S] [Algebra R S]
     (u v : S ⊗[R] A) :
     BilinMap.baseChange S (homogeneousMul R A d) ((gamma R A d).toFun S u)
@@ -216,8 +237,8 @@ theorem homogeneousMul_baseChange_gamma (d : ℕ) {S : Type*} [CommSemiring S] [
   simp only [AlgHom.rTensor_toLinearMap_apply, map_mul]
 
 /-- Associativity of the internal product on products of divided powers, obtained by comparing
-coefficients in `γ_d(u) γ_d(v) γ_d(w) = γ_d(u v w)` for generic `u`, `v` and `w` in three
-disjoint groups of variables. -/
+coefficients in $`\gamma_d(u) \gamma_d(v) \gamma_d(w) = \gamma_d(u v w)` for generic $`u`, $`v` and
+$`w` in three disjoint groups of variables. -/
 private theorem homogeneousMul_assoc_prod_dp (d : ℕ) {p q r : ℕ} (m : Fin p → A)
     (n : Fin q → A) (o : Fin r → A) (a : Fin p →₀ ℕ) (b : Fin q →₀ ℕ) (c : Fin r →₀ ℕ)
     (ha : ∑ i, a i = d) (hb : ∑ j, b j = d) (hc : ∑ k, c k = d) :
@@ -289,7 +310,7 @@ theorem homogeneousMul_assoc (d : ℕ)
   exact homogeneousMul_assoc_prod_dp d m n o (Finsupp.equivFunOnFinite.symm a)
     (Finsupp.equivFunOnFinite.symm b) (Finsupp.equivFunOnFinite.symm c) ha hb hc
 
-/-- `γ_d(1)` is a left unit for the internal product. -/
+/-- $`\gamma_d(1)` is a left unit for the internal product. -/
 @[simp]
 theorem homogeneousMul_one_left (d : ℕ) (y : homogeneousSubmodule (R := R) (M := A) d) :
     homogeneousMul R A d ⟨dp R d 1, dp_mem_homogeneousSubmodule d 1⟩ y = y := by
@@ -302,7 +323,7 @@ theorem homogeneousMul_one_left (d : ℕ) (y : homogeneousSubmodule (R := R) (M 
   rw [← LinearMap.BilinMap.baseChange_one_tmul, ← gamma_toFun_one,
     homogeneousMul_baseChange_gamma, one_mul]
 
-/-- `γ_d(1)` is a right unit for the internal product. -/
+/-- $`\gamma_d(1)` is a right unit for the internal product. -/
 @[simp]
 theorem homogeneousMul_one_right (d : ℕ) (x : homogeneousSubmodule (R := R) (M := A) d) :
     homogeneousMul R A d x ⟨dp R d 1, dp_mem_homogeneousSubmodule d 1⟩ = x := by
@@ -316,8 +337,8 @@ theorem homogeneousMul_one_right (d : ℕ) (x : homogeneousSubmodule (R := R) (M
   rw [← LinearMap.BilinMap.baseChange_tmul_one, ← gamma_toFun_one,
     homogeneousMul_baseChange_gamma, mul_one]
 
-/-- The linear map representing a multiplicative homogeneous law of degree `d` is multiplicative
-for the internal product. -/
+/-- The linear map representing a multiplicative homogeneous law of degree {lean}`d` is
+multiplicative for the internal product. -/
 private theorem homogeneousLawEquiv_symm_homogeneousMul {B : Type*} [Semiring B] [Algebra R B]
     (d : ℕ)
     (f : PolynomialLaw.homogeneousSubmodule R A B d) (hf : (f : A →ₚₗ[R] B).IsMultiplicative)
@@ -336,14 +357,17 @@ private theorem homogeneousLawEquiv_symm_homogeneousMul {B : Type*} [Semiring B]
     LinearMap.BilinMap.baseChange_mul, hf.toFun_mul]
 
 variable (R A) in
-/-- The **Roby algebra** `Γ^d_R(A)` of an `R`-algebra `A`, for `d : ℕ`. As an `R`-module it is
-the degree-`d` homogeneous piece of the divided power algebra `Γ_R(A)`
-(`DividedPowerAlgebra.RobyAlgebra.linearEquiv`). Its multiplication is the internal product
-`Γ^d_R(A) ⊗ Γ^d_R(A) → Γ^d_R(A ⊗ A) → Γ^d_R(A)`, the tensor map followed by `Γ^d` of the
-multiplication of `A`, so that `γ_d(x) * γ_d(y) = γ_d(x * y)`, with unit `γ_d(1)`. This product
-is not the graded product of `Γ_R(A)`, and it is not necessarily commutative. The algebra maps
-from `Γ^d_R(A)` to an `R`-algebra `B` classify the multiplicative polynomial laws `A → B`
-homogeneous of degree `d` (`DividedPowerAlgebra.RobyAlgebra.algHomEquiv`). -/
+/-- The *Roby algebra* $`\Gamma^d_R(A)` of an {lean}`R`-algebra {lean}`A`, for $`d : \mathbb{N}`. As
+an {lean}`R`-module it is the degree-{lean}`d` homogeneous piece of the divided power algebra
+$`\Gamma_R(A)` ({forward}`DividedPowerAlgebra.RobyAlgebra.linearEquiv`). Its multiplication is the
+internal product
+$`\Gamma^d_R(A) \otimes \Gamma^d_R(A) \to \Gamma^d_R(A \otimes A) \to \Gamma^d_R(A)`, the tensor map
+followed by $`\Gamma^d` of the multiplication of {lean}`A`, so that
+$`\gamma_d(x) \cdot \gamma_d(y) = \gamma_d(x \cdot y)`, with unit $`\gamma_d(1)`. This product is
+not the graded product of $`\Gamma_R(A)`, and it is not necessarily commutative. The algebra maps
+from $`\Gamma^d_R(A)` to an {lean}`R`-algebra $`B` classify the multiplicative polynomial laws
+$`A \to B` homogeneous of degree {lean}`d` ({forward}`DividedPowerAlgebra.RobyAlgebra.algHomEquiv`).
+-/
 def RobyAlgebra (d : ℕ) : Type _ := homogeneousSubmodule (R := R) (M := A) d
 
 namespace RobyAlgebra
@@ -357,17 +381,17 @@ instance : Module R (RobyAlgebra R A d) :=
   inferInstanceAs (Module R (homogeneousSubmodule (R := R) (M := A) d))
 
 variable (R A d) in
-/-- The Roby algebra `Γ^d_R(A)` is the homogeneous piece `Γ^d_R(A)` of the divided power
-algebra, as an `R`-module. -/
+/-- The Roby algebra $`\Gamma^d_R(A)` is the homogeneous piece $`\Gamma^d_R(A)` of the divided power
+algebra, as an {lean}`R`-module. -/
 def linearEquiv : RobyAlgebra R A d ≃ₗ[R] homogeneousSubmodule (R := R) (M := A) d :=
   LinearEquiv.refl R _
 
-/-- The product of the Roby algebra is the internal product `homogeneousMul`. -/
+/-- The product of the Roby algebra is the internal product {name}`homogeneousMul`. -/
 instance : Mul (RobyAlgebra R A d) where
   mul x y :=
     (linearEquiv R A d).symm (homogeneousMul R A d (linearEquiv R A d x) (linearEquiv R A d y))
 
-/-- The unit of the Roby algebra is `γ_d(1)`. -/
+/-- The unit of the Roby algebra is $`\gamma_d(1)`. -/
 instance : One (RobyAlgebra R A d) where
   one := (linearEquiv R A d).symm ⟨dp R d 1, dp_mem_homogeneousSubmodule d 1⟩
 
@@ -377,13 +401,14 @@ private theorem mul_def (x y : RobyAlgebra R A d) :
   (rfl)
 
 /-- The product of the Roby algebra is the tensor map
-`Γ^d_R(A) ⊗ Γ^d_R(A) → Γ^d_R(A ⊗ A)` followed by `Γ^d` of the multiplication of `A`. -/
+$`\Gamma^d_R(A) \otimes \Gamma^d_R(A) \to \Gamma^d_R(A \otimes A)` followed by $`\Gamma^d` of the
+multiplication of {lean}`A`. -/
 theorem linearEquiv_mul (x y : RobyAlgebra R A d) :
     linearEquiv R A d (x * y) = mapHomogeneousSubmodule (LinearMap.mul' R A) d
       (homogeneousTensorMap R A A d (linearEquiv R A d x ⊗ₜ linearEquiv R A d y)) := by
   rw [mul_def, LinearEquiv.apply_symm_apply, homogeneousMul_apply]
 
-/-- The unit of the Roby algebra is `γ_d(1)`. -/
+/-- The unit of the Roby algebra is $`\gamma_d(1)`. -/
 @[simp]
 theorem linearEquiv_one :
     linearEquiv R A d 1 = ⟨dp R d 1, dp_mem_homogeneousSubmodule d 1⟩ :=
@@ -406,34 +431,34 @@ instance : Algebra R (RobyAlgebra R A d) :=
     (fun r x y ↦ by simp only [mul_def, map_smul])
 
 variable (R A d) in
-/-- The universal multiplicative polynomial law `A → Γ^d_R(A)` of degree `d`, whose ground value
-is `x ↦ γ_d(x)` (`ground_gamma_apply`): the universal homogeneous law
-`DividedPowerAlgebra.gamma R A d`, with values in the Roby algebra. -/
+/-- The universal multiplicative polynomial law $`A \to \Gamma^d_R(A)` of degree {lean}`d`, whose
+ground value is $`x \mapsto \gamma_d(x)` ({forward}`ground_gamma_apply`): the universal homogeneous
+law {lean}`DividedPowerAlgebra.gamma R A d`, with values in the Roby algebra. -/
 def gamma : A →ₚₗ[R] RobyAlgebra R A d :=
   (linearEquiv R A d).symm.toLinearMap.toPolynomialLaw.comp (DividedPowerAlgebra.gamma R A d)
 
-/-- The ground value of the universal multiplicative law at `x` is `γ_d(x)`. -/
+/-- The ground value of the universal multiplicative law at {lean}`x` is $`\gamma_d(x)`. -/
 theorem ground_gamma_apply (x : A) :
     (gamma R A d).ground x =
       (linearEquiv R A d).symm ⟨dp R d x, dp_mem_homogeneousSubmodule d x⟩ := by
   rw [gamma, ground_toPolynomialLaw_comp_gamma_apply, LinearEquiv.coe_toLinearMap]
 
-/-- After scalar extension to `S`, the universal multiplicative law is the base change of the
-identification with `Γ^d_R(A)` applied to the universal homogeneous law. -/
+/-- After scalar extension to {lean}`S`, the universal multiplicative law is the base change of the
+identification with $`\Gamma^d_R(A)` applied to the universal homogeneous law. -/
 theorem gamma_toFun {S : Type*} [CommSemiring S] [Algebra R S] (u : S ⊗[R] A) :
     (gamma R A d).toFun S u =
       (linearEquiv R A d).symm.toLinearMap.baseChange S
         ((DividedPowerAlgebra.gamma R A d).toFun S u) := by
   rw [gamma, PolynomialLaw.toFun_comp_apply, LinearMap.toPolynomialLaw_toFun]
 
-/-- The universal multiplicative law is homogeneous of degree `d`. -/
+/-- The universal multiplicative law is homogeneous of degree {lean}`d`. -/
 theorem isHomogeneousOfDegree_gamma : (gamma R A d).IsHomogeneousOfDegree d := by
   rw [gamma]
   simpa using (linearEquiv R A d).symm.toLinearMap.isHomogeneousOfDegree_toPolynomialLaw.comp
     (DividedPowerAlgebra.isHomogeneousOfDegree_gamma (R := R) (M := A) d)
 
-/-- **The universal multiplicative law**: `x ↦ γ_d(x)` is multiplicative for the product of the
-Roby algebra, after every scalar extension. -/
+/-- *The universal multiplicative law*: $`x \mapsto \gamma_d(x)` is multiplicative for the product
+of the Roby algebra, after every scalar extension. -/
 theorem isMultiplicative_gamma : (gamma R A d).IsMultiplicative where
   toFun'_one S _ _ := by
     rw [PolynomialLaw.toFun'_eq_toFun, gamma_toFun, gamma_toFun_one, LinearMap.baseChange_tmul,
@@ -452,13 +477,13 @@ theorem isMultiplicative_gamma : (gamma R A d).IsMultiplicative where
       ← LinearMap.BilinMap.baseChange_compr₂, h, LinearMap.BilinMap.baseChange_compl₁₂,
       LinearMap.compl₁₂_apply, LinearMap.BilinMap.baseChange_mul]
 
-/-- `γ_d(x * y) = γ_d(x) * γ_d(y)` in the Roby algebra. -/
+/-- $`\gamma_d(x \cdot y) = \gamma_d(x) \cdot \gamma_d(y)` in the Roby algebra. -/
 @[simp]
 theorem ground_gamma_mul (x y : A) :
     (gamma R A d).ground (x * y) = (gamma R A d).ground x * (gamma R A d).ground y :=
   isMultiplicative_gamma.ground_mul x y
 
-/-- The unit of the Roby algebra is `γ_d(1)`. -/
+/-- The unit of the Roby algebra is $`\gamma_d(1)`. -/
 @[simp]
 theorem ground_gamma_one : (gamma R A d).ground 1 = 1 :=
   isMultiplicative_gamma.ground_one
@@ -466,7 +491,7 @@ theorem ground_gamma_one : (gamma R A d).ground 1 = 1 :=
 variable {B : Type*} [Semiring B] [Algebra R B]
 
 /-- The algebra map out of the Roby algebra representing a multiplicative law homogeneous of
-degree `d`. -/
+degree {lean}`d`. -/
 private def liftAlgHom (f : {f : A →ₚₗ[R] B // f.IsHomogeneousOfDegree d ∧ f.IsMultiplicative}) :
     RobyAlgebra R A d →ₐ[R] B :=
   AlgHom.ofLinearMap
@@ -482,7 +507,7 @@ private def liftAlgHom (f : {f : A →ₚₗ[R] B // f.IsHomogeneousOfDegree d �
       exact homogeneousLawEquiv_symm_homogeneousMul d
         ⟨f.val, PolynomialLaw.mem_homogeneousSubmodule.mpr f.property.1⟩ f.property.2 _ _)
 
-/-- The linear map underlying `liftAlgHom f` is the linear map representing `f`. -/
+/-- The linear map underlying {lean}`liftAlgHom f` is the linear map representing {lean}`f`. -/
 private theorem toLinearMap_liftAlgHom
     (f : {f : A →ₚₗ[R] B // f.IsHomogeneousOfDegree d ∧ f.IsMultiplicative}) :
     (liftAlgHom f).toLinearMap =
@@ -492,15 +517,15 @@ private theorem toLinearMap_liftAlgHom
   (rfl)
 
 /-- Composing a linear map out of the Roby algebra with the universal multiplicative law gives
-the law of the corresponding linear map on `Γ^d_R(A)`. -/
+the law of the corresponding linear map on $`\Gamma^d_R(A)`. -/
 private theorem toPolynomialLaw_comp_gamma (φ : RobyAlgebra R A d →ₗ[R] B) :
     φ.toPolynomialLaw.comp (gamma R A d) =
       (homogeneousLawMap R A B d (φ ∘ₗ (linearEquiv R A d).symm.toLinearMap) : A →ₚₗ[R] B) := by
   rw [coe_homogeneousLawMap_apply, LinearMap.toPolynomialLaw_comp, gamma,
     PolynomialLaw.comp_assoc]
 
-/-- The algebra map representing a multiplicative law `f` recovers `f` by composition with the
-universal multiplicative law. -/
+/-- The algebra map representing a multiplicative law {lean}`f` recovers {lean}`f` by composition
+with the universal multiplicative law. -/
 private theorem liftAlgHom_comp_gamma
     (f : {f : A →ₚₗ[R] B // f.IsHomogeneousOfDegree d ∧ f.IsMultiplicative}) :
     (liftAlgHom f).toLinearMap.toPolynomialLaw.comp (gamma R A d) = f := by
@@ -523,10 +548,10 @@ theorem algHom_ext {φ ψ : RobyAlgebra R A d →ₐ[R] B}
     congrArg (· ∘ₗ (linearEquiv R A d).toLinearMap) hrep
 
 variable (R A d B) in
-/-- **Roby algebras classify multiplicative laws**: algebra maps `Γ^d_R(A) →ₐ[R] B` are identified
-with the multiplicative polynomial laws `A → B` homogeneous of degree `d`, by composition with the
-universal multiplicative law `RobyAlgebra.gamma R A d`. In degree one, multiplicative laws are
-also classified by `PolynomialLaw.algHomEquiv`. -/
+/-- *Roby algebras classify multiplicative laws*: algebra maps from $`\Gamma^d_R(A)` to $`B` over
+$`R` are identified with the multiplicative polynomial laws $`A \to B` homogeneous of degree
+{lean}`d`, by composition with the universal multiplicative law {lean}`RobyAlgebra.gamma R A d`. In
+degree one, multiplicative laws are also classified by {name}`PolynomialLaw.algHomEquiv`. -/
 def algHomEquiv :
     (RobyAlgebra R A d →ₐ[R] B) ≃
       {f : A →ₚₗ[R] B // f.IsHomogeneousOfDegree d ∧ f.IsMultiplicative} where
@@ -545,7 +570,8 @@ theorem coe_algHomEquiv_apply (φ : RobyAlgebra R A d →ₐ[R] B) :
     (algHomEquiv R A d B φ : A →ₚₗ[R] B) = φ.toLinearMap.toPolynomialLaw.comp (gamma R A d) :=
   (rfl)
 
-/-- The algebra map classifying a multiplicative law `f` sends `γ_d(x)` to `f x`. -/
+/-- The algebra map classifying a multiplicative law {lean}`f` sends $`\gamma_d(x)` to
+{lean}`(f : A →ₚₗ[R] B).ground x`. -/
 @[simp]
 theorem algHomEquiv_symm_apply_ground_gamma
     (f : {f : A →ₚₗ[R] B // f.IsHomogeneousOfDegree d ∧ f.IsMultiplicative}) (x : A) :
@@ -558,7 +584,7 @@ theorem algHomEquiv_symm_apply_ground_gamma
     LinearEquiv.coe_toLinearMap, ground_gamma_apply] using h
 
 /-- The classification is natural in the target algebra: postcomposing an algebra map with
-`ψ : B →ₐ[R] C` postcomposes its law with the law of `ψ`. -/
+{lean}`ψ : B →ₐ[R] C` postcomposes its law with the law of {lean}`ψ`. -/
 theorem algHomEquiv_comp {C : Type*} [Semiring C] [Algebra R C] (ψ : B →ₐ[R] C)
     (φ : RobyAlgebra R A d →ₐ[R] B) :
     (algHomEquiv R A d C (ψ.comp φ) : A →ₚₗ[R] C) =

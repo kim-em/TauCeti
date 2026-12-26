@@ -9,15 +9,19 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The content of a multivariate polynomial over a discrete valuation ring
 
-Let `O` be a discrete valuation ring with uniformizer `ϖ`. Every nonzero `F ∈ O[X_σ]` is
-`ϖ^c G` with `G` of unit content, that is, with some coefficient a unit
-(`IsDiscreteValuationRing.exists_eq_C_pow_mul_isUnit_coeff`). Products of polynomials of unit
-content have unit content over any local ring (`IsLocalRing.exists_isUnit_coeff_prod`, in
-`TauCeti.RingTheory.LocalRing.MvPolynomial`).
+Let $`O` be a discrete valuation ring with uniformizer $`\varpi`. Every nonzero
+$`F \in O[X_{\sigma}]` is $`\varpi^c G` with $`G` of unit content, that is, with some coefficient a
+unit ({forward}`IsDiscreteValuationRing.exists_eq_C_pow_mul_isUnit_coeff`). Products of polynomials
+of unit content have unit content over any local ring
+({name (scope := "TauCeti.RingTheory.LocalRing.MvPolynomial")}`IsLocalRing.exists_isUnit_coeff_prod`,
+in {module -checked}`TauCeti.RingTheory.LocalRing.MvPolynomial`).
 -/
 
 public section
@@ -28,9 +32,9 @@ namespace IsDiscreteValuationRing
 
 variable {O σ : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
-/-- **Content of a multivariate polynomial over a discrete valuation ring.** A nonzero
-`F ∈ O[X_σ]` is `ϖ^c G` with some coefficient of `G` a unit: `c` is the least valuation of a
-coefficient of `F`. -/
+/-- *Content of a multivariate polynomial over a discrete valuation ring.* A nonzero
+$`F \in O[X_{\sigma}]` is $`\varpi^c G` with some coefficient of $`G` a unit: $`c` is the least
+valuation of a coefficient of {lean}`F`. -/
 theorem exists_eq_C_pow_mul_isUnit_coeff {ϖ : O} (hϖ : Irreducible ϖ) {F : MvPolynomial σ O}
     (hF : F ≠ 0) :
     ∃ (c : ℕ) (G : MvPolynomial σ O), F = C (ϖ ^ c) * G ∧ ∃ s, IsUnit (G.coeff s) := by

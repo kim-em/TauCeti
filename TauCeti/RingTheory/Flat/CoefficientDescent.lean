@@ -17,31 +17,37 @@ import TauCeti.RingTheory.TensorProduct.Maps
 import TauCeti.RingTheory.Flat.TensorProduct
 import TauCeti.RingTheory.Ideal.TensorProduct
 import TauCeti.RingTheory.Localization.Module.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness over finitely generated coefficient subalgebras
 
-When `A ⊗[R₀] S₀` is flat over `A`, an element killed by tensoring the inclusion of an
+When $`A \otimes_{R_0} S_0` is flat over $`A`, an element killed by tensoring the inclusion of an
 ideal can be killed over a model obtained by adjoining finitely many coefficients.
 For a finite-type algebra over a Noetherian ring, one can choose a finitely generated
 model whose localization at the contracted prime is flat over the model.
 
-If the scalar extension of a finite `S`-module to `B ⊗[R] S` is flat over `B`,
-the inverse image of the flat locus at a finitely generated coefficient stage covers
-`Spec(B ⊗[R] S)`. The complement of the flat locus then disappears at a larger stage by
-descending a unit relation.
+If the scalar extension of a finite $`S`-module to $`B \otimes_{R} S` is flat over $`B`, the inverse
+image of the flat locus at a finitely generated coefficient stage covers
+$`\operatorname{Spec}(B \otimes_{R} S)`. The complement of the flat locus then disappears at a
+larger stage by descending a unit relation.
 
 The coefficient descent for finite modules is adapted from the Jacobian formalization
 by Axel Delaval, Jie Xu, and Shitan Xu.
 
 ## Main results
 
-* `Ideal.map_comap_le_jacobson_bot_localization_tensor`: the Jacobson bound for the extended ideal.
-* `Ideal.flat_localizedModule_tensor_of_ker_le`: local flatness criterion for finite modules.
-* `Ideal.exists_fg_flat_localizedModule_tensor`: flatness at a contracted prime.
-* `Module.Flat.exists_fg_forall_flat_baseChange`: flatness at every larger coefficient stage.
-* `Ideal.exists_fg_flat_localization_tensor`: flat localization after coefficient descent.
-* `Ideal.exists_notMem_forall_pow_mul_mem_map_of_tensor`: uniform denominator for a fibre
+* {forward}`Ideal.map_comap_le_jacobson_bot_localization_tensor`: the Jacobson bound for the
+  extended ideal.
+* {forward}`Ideal.flat_localizedModule_tensor_of_ker_le`: local flatness criterion for finite
+  modules.
+* {forward}`Ideal.exists_fg_flat_localizedModule_tensor`: flatness at a contracted prime.
+* {forward}`Module.Flat.exists_fg_forall_flat_baseChange`: flatness at every larger coefficient
+  stage.
+* {forward}`Ideal.exists_fg_flat_localization_tensor`: flat localization after coefficient descent.
+* {forward}`Ideal.exists_notMem_forall_pow_mul_mem_map_of_tensor`: uniform denominator for a fibre
   kernel bound from a Noetherian coefficient model.
 
 ## References
@@ -285,7 +291,7 @@ private theorem flat_of_map_nonflat_eq_top {A C : Subalgebra R B} (hAC : A ≤ C
 
 /-- For a finite module over a finite-type algebra over a Noetherian base, flatness of a
 scalar extension descends to every intermediate subalgebra containing a suitable finitely
-generated coefficient subalgebra. Taking `M = S` gives the Noetherian affine base case of
+generated coefficient subalgebra. Taking $`M = S` gives the Noetherian affine base case of
 [Stacks Project, Tag 04AI](https://stacks.math.columbia.edu/tag/04AI). -/
 theorem exists_fg_forall_flat_baseChange [IsNoetherianRing R] [Algebra.FiniteType R S]
     [Module.Finite S M] [Flat B ((B ⊗[R] S) ⊗[S] M)] :
@@ -317,8 +323,8 @@ section Algebra
 
 variable {R₀ S₀ : Type u} [CommRing R₀] [CommRing S₀] [Algebra R₀ S₀]
 
-/-- Over a Noetherian ring `R₀`, let `S₀` be an algebra of finite type and assume
-`A ⊗[R₀] S₀` is flat over `A`. There is a finitely generated coefficient model whose
+/-- Over a Noetherian ring {lean}`R₀`, let {lean}`S₀` be an algebra of finite type and assume
+$`A \otimes_{R_0} S_0` is flat over {lean}`A`. There is a finitely generated coefficient model whose
 localization at the contraction of the given prime is flat over that model. -/
 theorem _root_.Ideal.exists_fg_flat_localization_tensor {A : Type u} [CommRing
     A] [Algebra R₀ A]

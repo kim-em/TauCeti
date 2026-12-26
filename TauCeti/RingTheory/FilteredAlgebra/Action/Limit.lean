@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.FilteredAlgebra.Action.Algebra
 
+set_option doc.verso true
+
 /-!
 # Algebra completion actions as limit actions
 
@@ -17,12 +19,17 @@ concrete compatible-family completion. This identifies categorical coefficient
 transport with an action on actual completed algebra elements, retaining products
 and the scalar algebra structure.
 
-The construction uses Mathlib's `AlgEquiv.toAlgebraIso`, `NatIso.ofComponents` and
-`HasLimit.isoOfNatIso`. The concrete action is `TauCeti.AlgFiltration.completedAlgebraAction`.
+The construction uses Mathlib's {name}`AlgEquiv.toAlgebraIso`,
+{name (full := CategoryTheory.NatIso.ofComponents)}`NatIso.ofComponents` and
+{name (full := CategoryTheory.Limits.HasLimit.isoOfNatIso)}`HasLimit.isoOfNatIso`. The concrete
+action is {name}`TauCeti.AlgFiltration.completedAlgebraAction`.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/LimitAction.lean` in
+Adapted from [Mei/RingTheory/FilteredAlgebra/LimitAction.lean][LimitAction] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+commit [a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[LimitAction]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/RingTheory/FilteredAlgebra/LimitAction.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

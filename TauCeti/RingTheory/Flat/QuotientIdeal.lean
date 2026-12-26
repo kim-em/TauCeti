@@ -11,40 +11,48 @@ public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.LinearAlgebra.DirectSum.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products against projective modules over a quotient ring
 
-Let `A` be a commutative ring, `I` an ideal of `A` and `N` an `A`-module for which the map
-`N ⊗[A] I → N ⊗[A] A` is injective, that is, `Tor₁^A(N, A ⧸ I) = 0`. Then `Tor₁^A(N, P)`
-vanishes for every projective `A ⧸ I`-module `P`, in the following form: for every short exact
-sequence `0 → K → M → P → 0` of `A`-modules whose cokernel `P` is a projective `A ⧸ I`-module, the
-map `N ⊗[A] K → N ⊗[A] M` is injective
-(`LinearMap.lTensor_injective_of_exact_of_projective_quotient`).
+Let $`A` be a commutative ring, $`I` an ideal of $`A` and $`N` an $`A`-module for which the map
+$`N \otimes_{A} I \to N \otimes_{A} A` is injective, that is,
+$`\operatorname{Tor}_1^A(N, A / I) = 0`. Then $`\operatorname{Tor}_1^A(N, P)` vanishes for every
+projective $`A / I`-module $`P`, in the following form: for every short exact sequence
+$`0 \to K \to M \to P \to 0` of $`A`-modules whose cokernel $`P` is a projective $`A / I`-module,
+the map $`N \otimes_{A} K \to N \otimes_{A} M` is injective
+({forward}`LinearMap.lTensor_injective_of_exact_of_projective_quotient`).
 
-This is the injectivity that Mathlib's `LinearMap.lTensor_injective_of_exact_of_flat` gives for a
-flat cokernel, now for a cokernel that is only projective over `A ⧸ I`, at the price of the single
-hypothesis on `N` and `I`. Every flat `N` satisfies that hypothesis, and so does every `N` on
-which `π` is a nonzerodivisor when `I = (π)` is principal
-(`IsSMulRegular.span_singleton_subtype_rTensor_injective`, transported to `lTensor` by
-`LinearMap.lTensor_inj_iff_rTensor_inj`). The motivating case is `A = W(R)` and
-`N = W(R')` for perfect rings `R → R'` of characteristic `p`, with `π = p`: `W(R')` is not flat
-over `W(R)` in general, but it has no `p`-torsion. Filtrations of `W(R)`-modules whose graded
-pieces are projective over `R = W(R) ⧸ p` therefore base change along `W(R) → W(R')` piece by
-piece. The statements are phrased through injectivity rather than through `Tor`, so the modules
-may live in any universe.
+This is the injectivity that Mathlib's
+{name (scope := "Mathlib.RingTheory.Flat.Equalizer")}`LinearMap.lTensor_injective_of_exact_of_flat`
+gives for a flat cokernel, now for a cokernel that is only projective over $`A / I`, at the price of
+the single hypothesis on $`N` and $`I`. Every flat $`N` satisfies that hypothesis, and so does every
+$`N` on which $`\pi` is a nonzerodivisor when $`I = (\pi)` is principal
+({name (scope := "TauCeti.RingTheory.Ideal.TensorProduct")}`IsSMulRegular.span_singleton_subtype_rTensor_injective`,
+transported to {name (full := LinearMap.lTensor)}`lTensor` by
+{name}`LinearMap.lTensor_inj_iff_rTensor_inj`). The motivating case is $`A = W(R)` and $`N = W(R')`
+for perfect rings $`R \to R'` of characteristic $`p`, with $`\pi = p`: $`W(R')` is not flat over
+$`W(R)` in general, but it has no $`p`-torsion. Filtrations of $`W(R)`-modules whose graded pieces
+are projective over $`R = W(R) / p` therefore base change along $`W(R) \to W(R')` piece by piece.
+The statements are phrased through injectivity rather than through $`\operatorname{Tor}`, so the
+modules may live in any universe.
 
-The proof reduces to a free `A ⧸ I`-module, by adding a complement of `P` in a free module to
-`M`. For `P = ι →₀ A ⧸ I`, choose lifts `e i ∈ M` of the basis vectors; then `M` is the cokernel
-of the map `(ι →₀ I) → K × (ι →₀ A)` sending `b` to `(∑ bᵢ eᵢ, -b)`, and tensoring this
-presentation with `N` exhibits the kernel of `N ⊗ K → N ⊗ M` inside the image of
-`N ⊗ (ι →₀ I) → N ⊗ (ι →₀ A)`, which is injective (`LinearMap.lTensor_mapRange_injective`).
+The proof reduces to a free $`A / I`-module, by adding a complement of $`P` in a free module to
+$`M`. For $`P = \iota \to_0 A / I`, choose lifts $`e i \in M` of the basis vectors; then $`M` is the
+cokernel of the map $`(\iota \to_0 I) \to K \times (\iota \to_0 A)` sending $`b` to
+$`(\sum_i b_i e_i, -b)`, and tensoring this presentation with $`N` exhibits the kernel of
+$`N \otimes K \to N \otimes M` inside the image of
+$`N \otimes (\iota \to_0 I) \to N \otimes (\iota \to_0 A)`, which is injective
+({name}`LinearMap.lTensor_mapRange_injective`).
 
 ## Main results
 
-* `LinearMap.lTensor_injective_of_exact_of_projective_quotient`: if `N ⊗ I → N ⊗ A` is injective
-  and `0 → K → M → P → 0` is exact with `P` projective over `A ⧸ I`, then `N ⊗ K → N ⊗ M` is
-  injective.
+* {forward}`LinearMap.lTensor_injective_of_exact_of_projective_quotient`: if
+  $`N \otimes I \to N \otimes A` is injective and $`0 \to K \to M \to P \to 0` is exact with $`P`
+  projective over $`A / I`, then $`N \otimes K \to N \otimes M` is injective.
 -/
 
 public section
@@ -58,9 +66,10 @@ variable {A : Type*} [CommRing A] {N : Type*} [AddCommGroup N] [Module A N]
 variable (I : Ideal A)
 
 omit [AddCommGroup N] [Module A N] in
-/-- A presentation of `M` from `0 → K → M → ι →₀ A ⧸ I → 0`: with `c` the map sending the basis
-of `ι →₀ A` to lifts of the basis of `ι →₀ A ⧸ I`, the sequence
-`ι →₀ I → K × (ι →₀ A) → M → 0`, `b ↦ (∑ bᵢ eᵢ, -b)` and `(k, a) ↦ g k + c a`, is exact. -/
+/-- A presentation of {lean}`M` from $`0 \to K \to M \to (\iota \to_0 A / I) \to 0`: with $`c` the
+map sending the basis of {lean}`ι →₀ A` to lifts of the basis of {lean}`ι →₀ A ⧸ I`, the sequence
+$`(\iota \to_0 I) \to K \times (\iota \to_0 A) \to M \to 0`, $`b \mapsto (\sum_i b_i e_i, -b)` and
+$`(k, a) \mapsto g k + c a`, is exact. -/
 private theorem exists_presentation {ι K M : Type*} [AddCommGroup K] [Module A K] [AddCommGroup M]
     [Module A M] (f : M →ₗ[A] ι →₀ A ⧸ I) (hf : Surjective f) (g : K →ₗ[A] M) (hg : Injective g)
     (H : Exact g f) : ∃ (c : (ι →₀ A) →ₗ[A] M) (φ : (ι →₀ I) →ₗ[A] K × (ι →₀ A)),
@@ -109,8 +118,8 @@ private theorem exists_presentation {ι K M : Type*} [AddCommGroup K] [Module A 
   · ext b
     simp [hgφ₁]
 
-/-- The case of a free `A ⧸ I`-module `ι →₀ A ⧸ I` of
-`LinearMap.lTensor_injective_of_exact_of_projective_quotient`. -/
+/-- The case of a free $`A / I`-module {lean}`ι →₀ A ⧸ I` of
+{forward}`LinearMap.lTensor_injective_of_exact_of_projective_quotient`. -/
 private theorem lTensor_injective_of_exact_finsupp (hI : Injective (I.subtype.lTensor N))
     {ι K M : Type*} [AddCommGroup K] [Module A K] [AddCommGroup M] [Module A M]
     (f : M →ₗ[A] ι →₀ A ⧸ I) (hf : Surjective f) (g : K →ₗ[A] M) (hg : Injective g)
@@ -128,9 +137,11 @@ private theorem lTensor_injective_of_exact_finsupp (hI : Injective (I.subtype.lT
     simpa [← lTensor_comp_apply, hsnd] using congr((snd A K (ι →₀ A)).lTensor N $hs).symm
   simpa [hs0, ← lTensor_comp_apply, eq_comm] using congr((fst A K (ι →₀ A)).lTensor N $hs)
 
-/-- **Tensor products against projective modules over `A ⧸ I`.** If `N ⊗[A] I → N ⊗[A] A` is
-injective, then for every short exact sequence `0 → K → M → P → 0` of `A`-modules in which `P` is
-a projective `A ⧸ I`-module, the map `N ⊗[A] K → N ⊗[A] M` is injective: `Tor₁^A(N, P) = 0`. -/
+/-- *Tensor products against projective modules over $`A / I`.* If
+$`N \otimes_{A} I \to N \otimes_{A} A` is injective, then for every short exact sequence
+$`0 \to K \to M \to P \to 0` of {lean}`A`-modules in which {lean}`P` is a projective
+$`A / I`-module, the map $`N \otimes_{A} K \to N \otimes_{A} M` is injective:
+$`\operatorname{Tor}_1^A(N, P) = 0`. -/
 theorem lTensor_injective_of_exact_of_projective_quotient (hI : Injective (I.subtype.lTensor N))
     {K M P : Type*} [AddCommGroup K] [Module A K] [AddCommGroup M] [Module A M] [AddCommGroup P]
     [Module A P] [Module (A ⧸ I) P] [IsScalarTower A (A ⧸ I) P] [Module.Projective (A ⧸ I) P]

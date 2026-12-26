@@ -13,24 +13,27 @@ public import TauCeti.RingTheory.LocalRing.Basic
 import TauCeti.Algebra.CharP.Two
 import TauCeti.FieldTheory.Finite.ArtinSchreier
 
-/-!
-# The Artin–Schreier map `t ↦ t² + t` on a finite ring
+set_option doc.verso true
 
-On a finite nontrivial ring, the map `t ↦ t² + t` is not surjective: it sends both `0` and
-`-1` to zero. This supplies residue-field witnesses for local square and norm arguments.
+/-!
+# The Artin–Schreier map $`t \mapsto t^2 + t` on a finite ring
+
+On a finite nontrivial ring, the map $`t \mapsto t^2 + t` is not surjective: it sends both $`0` and
+$`-1` to zero. This supplies residue-field witnesses for local square and norm arguments.
 
 On a finite commutative local ring of characteristic two the map is additive with kernel
-`{0, 1}`, so its range has index two: the sum of two elements outside the range lies in the range.
-Over the residue field, this makes the unramified quadratic class of a dyadic local field unique.
+$`\{0, 1\}`, so its range has index two: the sum of two elements outside the range lies in the
+range. Over the residue field, this makes the unramified quadratic class of a dyadic local field
+unique.
 
-On a finite field `k` of characteristic two the range is exactly the kernel of the absolute trace
-`Algebra.trace (ZMod 2) k`. This is the case of the relative Artin–Schreier equation over
-`ZMod 2`, since subtraction and addition agree in `k`. The criterion decides when a binary
-quadratic form `a x² + x y + b y²` over `k` is isotropic.
+On a finite field $`k` of characteristic two the range is exactly the kernel of the absolute trace
+{name}`Algebra.trace` of $`k` over {lean}`ZMod 2`. This is the case of the relative Artin–Schreier
+equation over {lean}`ZMod 2`, since subtraction and addition agree in $`k`. The criterion decides
+when a binary quadratic form $`a x^2 + x y + b y^2` over $`k` is isotropic.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Encyclopedia of Mathematics and its
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Encyclopedia of Mathematics and its
   Applications 20, Cambridge University Press (1997), Theorem 2.25.
 -/
 
@@ -38,7 +41,7 @@ public section
 
 namespace TauCeti
 
-/-- The map `t ↦ t² + t` has a value outside its range on every finite nontrivial ring. -/
+/-- The map $`t \mapsto t^2 + t` has a value outside its range on every finite nontrivial ring. -/
 theorem exists_not_mem_range_sq_add_self (R : Type*) [Ring R] [Finite R] [Nontrivial R] :
     ∃ a : R, a ∉ Set.range (fun t : R => t ^ 2 + t) := by
   by_contra! h
@@ -47,7 +50,7 @@ theorem exists_not_mem_range_sq_add_self (R : Type*) [Ring R] [Finite R] [Nontri
   exact one_ne_zero (neg_eq_zero.mp (hinj (a₁ := (-1 : R)) (a₂ := 0) (by simp [pow_two])))
 
 /-- On a finite commutative local ring of characteristic two, the Artin–Schreier map
-`frobenius R 2 + id` has range of index two. -/
+$`\operatorname{frobenius}(R, 2) + \operatorname{id}` has range of index two. -/
 theorem index_range_frobenius_two_add_id (R : Type*) [CommRing R] [IsLocalRing R] [Finite R]
     [CharP R 2] :
     ((frobenius R 2).toAddMonoidHom + AddMonoidHom.id R).range.index = 2 := by
@@ -59,7 +62,7 @@ theorem index_range_frobenius_two_add_id (R : Type*) [CommRing R] [IsLocalRing R
   rw [← SetLike.coe_sort_coe, hker, Nat.card_coe_set_eq, Set.ncard_pair zero_ne_one]
 
 /-- On a finite commutative local ring of characteristic two, the sum of two elements outside
-the range of `t ↦ t² + t` lies in the range. -/
+the range of $`t \mapsto t^2 + t` lies in the range. -/
 theorem add_mem_range_sq_add_self {R : Type*} [CommRing R] [IsLocalRing R] [Finite R]
     [CharP R 2] {a b : R} (ha : a ∉ Set.range (fun t : R => t ^ 2 + t))
     (hb : b ∉ Set.range (fun t : R => t ^ 2 + t)) :
@@ -73,9 +76,9 @@ theorem add_mem_range_sq_add_self {R : Type*} [CommRing R] [IsLocalRing R] [Fini
   simp only [← SetLike.mem_coe, AddMonoidHom.coe_range, hfun] at h
   tauto
 
-/-- **Artin–Schreier over a finite field of characteristic two.** For `s` in a finite field `k`
-of characteristic two, the equation `t ^ 2 + t = s` has a solution in `k` if and only if the
-absolute trace of `s` to `ZMod 2` vanishes. -/
+/-- *Artin–Schreier over a finite field of characteristic two.* For {lean}`s` in a finite field
+{lean}`k` of characteristic two, the equation $`t^2 + t = s` has a solution in {lean}`k` if and only
+if the absolute trace of {lean}`s` to {lean}`ZMod 2` vanishes. -/
 theorem exists_sq_add_self_eq_iff_trace_eq_zero {k : Type*} [Field k] [Finite k]
     [Algebra (ZMod 2) k] {s : k} :
     (∃ t : k, t ^ 2 + t = s) ↔ Algebra.trace (ZMod 2) k s = 0 := by

@@ -9,31 +9,37 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import TauCeti.RingTheory.Derivation.Order.Basic
 public import TauCeti.RingTheory.Smooth.Regular
 import TauCeti.RingTheory.RegularLocalRing.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski closedness of order-threshold loci
 
-Over a characteristic-zero field `k`, on a regular ring `R` (`[IsRegularRing R]`, so every
-localization `R_p` is regular local) with finitely generated projective Kähler differentials
-`Ω[R⁄k]` — in particular on any smooth `k`-algebra or any regular `k`-algebra of finite type —
-every order-threshold locus `{p | c ≤ I.orderAt p}` is Zariski closed in `PrimeSpectrum R`:
-for `c = n + 1` it is the zero locus of `(Ideal.derivativeIdeal k)^[n] I`, and for `c = ⊤` it is
-the intersection of those zero loci over all `n`.
+Over a characteristic-zero field $`k`, on a regular ring $`R` ($`R` regular, so every localization
+$`R_p` is regular local) with finitely generated projective Kähler differentials $`\Omega_{R/k}` —
+in particular on any smooth $`k`-algebra or any regular $`k`-algebra of finite type — every
+order-threshold locus $`\{p \mid c \le \operatorname{orderAt}(I, p)\}` is Zariski closed in
+{name}`PrimeSpectrum` $`R`: for $`c = n + 1` it is the zero locus of
+$`(\operatorname{derivativeIdeal}_k)^{[n]}(I)`, and for $`c = \top` it is the intersection of those
+zero loci over all $`n`.
 
 ## Main results
 
-Common hypotheses: `k` is a characteristic-zero field and `R` is a regular `k`-algebra
-(`[IsRegularRing R]`, derived via `TauCeti.IsRegularRing.of_smooth` in
-`Ideal.isClosed_setOf_le_orderAt_of_smooth`).
+Common hypotheses: $`k` is a characteristic-zero field and $`R` is a regular $`k`-algebra
+($`R` regular, derived via {name}`TauCeti.IsRegularRing.of_smooth` in
+{forward}`Ideal.isClosed_setOf_le_orderAt_of_smooth`).
 
-* `Ideal.setOf_natCast_add_one_le_orderAt_eq_zeroLocus`: assuming `Ω[R⁄k]` is finitely generated
-  and projective over `R`, `{p | ((n + 1 : ℕ) : ℕ∞) ≤ I.orderAt p}` equals
-  `PrimeSpectrum.zeroLocus ((Ideal.derivativeIdeal k)^[n] I)`.
-* `Ideal.isClosed_setOf_le_orderAt`: assuming `Ω[R⁄k]` is finitely generated and projective over
-  `R`, `{p | c ≤ I.orderAt p}` is Zariski closed for every `c : ℕ∞`.
-* `Ideal.isClosed_setOf_le_orderAt_of_smooth`: Zariski closedness for smooth `k`-algebras.
-* `Ideal.isClosed_setOf_le_orderAt_of_finiteType`: Zariski closedness for regular `k`-algebras
-  of finite type.
+* {forward}`Ideal.setOf_natCast_add_one_le_orderAt_eq_zeroLocus`: assuming $`\Omega_{R/k}` is
+  finitely generated and projective over $`R`,
+  $`\{p \mid ((n + 1 : \mathbb{N}) : \mathbb{N}_\infty) \le \operatorname{orderAt}(I, p)\}` equals
+  $`\operatorname{zeroLocus}((\operatorname{derivativeIdeal}_k)^{[n]}(I))`.
+* {forward}`Ideal.isClosed_setOf_le_orderAt`: assuming $`\Omega_{R/k}` is finitely generated and
+  projective over $`R`, $`\{p \mid c \le \operatorname{orderAt}(I, p)\}` is Zariski closed for every
+  {forward_lean}`(c : ℕ∞)`.
+* {forward}`Ideal.isClosed_setOf_le_orderAt_of_smooth`: Zariski closedness for smooth $`k`-algebras.
+* {forward}`Ideal.isClosed_setOf_le_orderAt_of_finiteType`: Zariski closedness for regular
+  $`k`-algebras of finite type.
 
 ## References
 
@@ -51,8 +57,8 @@ section Topology
 variable (k : Type*) [Field k] [CharZero k] {R : Type*} [CommRing R] [Algebra k R]
 
 /-- Over a characteristic-zero field, on a regular ring with finitely generated projective
-differentials, the order-threshold locus `{p | n + 1 ≤ I.orderAt p}` is the zero locus of the
-`n`-th iterated derivative ideal. -/
+differentials, the order-threshold locus {lean}`{p | n + 1 ≤ I.orderAt p}` is the zero locus of the
+{lean}`n`-th iterated derivative ideal. -/
 theorem setOf_natCast_add_one_le_orderAt_eq_zeroLocus [Module.Projective R Ω[R⁄k]]
     [Module.Finite R Ω[R⁄k]] [IsRegularRing R] (I : Ideal R) (n : ℕ) :
     {p : PrimeSpectrum R | ((n + 1 : ℕ) : ℕ∞) ≤ I.orderAt p} =
@@ -61,9 +67,9 @@ theorem setOf_natCast_add_one_le_orderAt_eq_zeroLocus [Module.Projective R Ω[R�
   simp only [Set.mem_ofPred_eq, PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe]
   exact natCast_add_one_le_orderAt_iff_iterate_derivativeIdeal_le k I p n
 
-/-- **Order-threshold loci are Zariski closed.** Over a characteristic-zero field, on a regular
-ring with finitely generated projective differentials, `{p | c ≤ I.orderAt p}` is closed in
-`PrimeSpectrum R` for every `c : ℕ∞` (including `c = ⊤`). -/
+/-- *Order-threshold loci are Zariski closed.* Over a characteristic-zero field, on a regular
+ring with finitely generated projective differentials, {lean}`{p | c ≤ I.orderAt p}` is closed in
+{lean}`PrimeSpectrum R` for every {lean}`c : ℕ∞` (including $`c = \top`). -/
 theorem isClosed_setOf_le_orderAt [Module.Projective R Ω[R⁄k]] [Module.Finite R Ω[R⁄k]]
     [IsRegularRing R] (I : Ideal R) (c : ℕ∞) :
     IsClosed {p : PrimeSpectrum R | c ≤ I.orderAt p} := by
@@ -87,14 +93,14 @@ theorem isClosed_setOf_le_orderAt [Module.Projective R Ω[R⁄k]] [Module.Finite
       exact PrimeSpectrum.isClosed_zeroLocus _
 
 /-- On a smooth algebra over a characteristic-zero field, every order-threshold locus
-`{p | c ≤ I.orderAt p}` is Zariski closed. -/
+{lean}`{p | c ≤ I.orderAt p}` is Zariski closed. -/
 theorem isClosed_setOf_le_orderAt_of_smooth [Algebra.Smooth k R] (I : Ideal R) (c : ℕ∞) :
     IsClosed {p : PrimeSpectrum R | c ≤ I.orderAt p} := by
   have : IsRegularRing R := TauCeti.IsRegularRing.of_smooth (R := k)
   exact isClosed_setOf_le_orderAt k I c
 
 /-- On a regular algebra of finite type over a characteristic-zero field, every order-threshold
-locus `{p | c ≤ I.orderAt p}` is Zariski closed. -/
+locus {lean}`{p | c ≤ I.orderAt p}` is Zariski closed. -/
 theorem isClosed_setOf_le_orderAt_of_finiteType [Algebra.FiniteType k R] [IsRegularRing R]
     (I : Ideal R) (c : ℕ∞) :
     IsClosed {p : PrimeSpectrum R | c ≤ I.orderAt p} := by

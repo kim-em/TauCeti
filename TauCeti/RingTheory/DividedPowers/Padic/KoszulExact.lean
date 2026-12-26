@@ -17,56 +17,70 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.AdicCompletion.Bijective
 import TauCeti.RingTheory.DividedPowers.RegularFactorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszul exactness on the divided power line
 
-Let `B → E` be `p`-adically complete commutative algebras over a commutative ring `A`, with `p`
-regular on `E`. Suppose `E` carries a topological `B`-basis `u a * y n` (`a : I`, `n : ℕ`) with
-`u i₀ = 1` and divided-power elements `y n` satisfying `(algebraMap B E t - v) ^ n = n ! * y n`
-for some `t : B` and unit `v : E`. Given a `B`-algebra endomorphism `γ` of `E` scaling `v` by
-`q + 1` (with `p ^ 3 ∣ q`) and each `u a` (`a ≠ i₀`) by `η + 1` (with `p * η ∣ q`), this file
-proves that after base change to any `A`-algebra `K` in which `q` is a unit, the Koszul sequence
-`0 → K ⊗[A] B → K ⊗[A] E →^{γ - 1} K ⊗[A] E → 0` is exact.
+Let $`B \to E` be $`p`-adically complete commutative algebras over a commutative ring $`A`, with
+$`p` regular on $`E`. Suppose $`E` carries a topological $`B`-basis $`u(a) \cdot y(n)` ($`a : I`,
+$`n : \mathbb{N}`) with $`u i_0 = 1` and divided-power elements $`y(n)` satisfying
+$`(\operatorname{algebraMap}(t) - v)^n = n! \cdot y(n)` for some $`t : B` and unit $`v : E`. Given a
+$`B`-algebra endomorphism $`\gamma` of $`E` scaling $`v` by $`q + 1` (with $`p^3 \mid q`) and each
+$`u(a)` ($`a \ne i_0`) by $`\eta + 1` (with $`p \cdot \eta \mid q`), this file proves that after
+base change to any $`A`-algebra $`K` in which $`q` is a unit, the Koszul sequence
+$`0 \to K \otimes_{A} B \to K \otimes_{A} E \xrightarrow{\gamma - 1} K \otimes_{A} E \to 0` is
+exact.
 
 The argument has three parts:
 
-1. **Taylor expansion for divided powers** (`IsSMulRegular.exists_dividedPower_taylor`): since `p`
-   and `t - v` lie in `TauCeti.factorialDvdPowIdeal`, the polynomial `((t - v) + p X) ^ (n + 1)` is
-   divisible by `(n + 1)!` in `E[X]`. Evaluating the quotient polynomial at `0` and at `-q v / p`
-   via `Polynomial.binom_expansion` yields `γ (y (n + 1)) = y (n + 1) - q v (y n + p w)`.
-2. **Shift and homotopy operators** (`IsSMulRegular.exists_dividedPowerLine_operators`): extending
-   linear maps from the free `B`-module `T` along the completion bijection `j : T →ₗ[B] E`
-   constructs a retraction `κ : E →ₗ[B] B` and endomorphisms `S, W, G : Module.End B E` satisfying
-   `κ ∘ m = 1`, `γ ∘ S - S = q v (1 - p W)`, and `m ∘ (q t κ) - q v = S ∘ G`.
-3. **Koszul exactness after inverting `q`** (`IsSMulRegular.exact_baseChange_dividedPowerLine`):
-   derived completeness makes `1 - r W` bijective on `E`
-   (`IsDerivedComplete.bijective_one_sub_smul`); since `v` is a unit in `E` and `q` is a unit in
-   `K`, the base-changed operators `q v (1 - r W)` and `q v` are bijective on `K ⊗[A] E`, yielding
-   exactness of `0 → K ⊗[A] B → K ⊗[A] E →^{γ - 1} K ⊗[A] E → 0`.
+1. *Taylor expansion for divided powers* ({forward}`IsSMulRegular.exists_dividedPower_taylor`):
+   since $`p` and $`t - v` lie in {name}`TauCeti.factorialDvdPowIdeal`, the polynomial
+   $`((t - v) + p X)^{n + 1}` is divisible by $`(n + 1)!` in $`E[X]`. Evaluating the quotient
+   polynomial at $`0` and at $`-q v / p` via {name}`Polynomial.binom_expansion` yields
+   $`\gamma(y(n + 1)) = y(n + 1) - q v (y(n) + p w)`.
+2. *Shift and homotopy operators* ({forward}`IsSMulRegular.exists_dividedPowerLine_operators`):
+   extending linear maps from the free $`B`-module $`T` along the completion bijection $`j`, a
+   $`B`-linear map from $`T` to $`E` constructs a retraction $`\kappa`, a $`B`-linear map from $`E`
+   to $`B` and endomorphisms $`S, W, G \in \operatorname{End}_B(E)` satisfying
+   $`\kappa \circ m = 1`, $`\gamma \circ S - S = q v (1 - p W)`, and
+   $`m \circ (q t \kappa) - q v = S \circ G`.
+3. *Koszul exactness after inverting $`q`*
+   ({forward}`IsSMulRegular.exact_baseChange_dividedPowerLine`): derived completeness makes
+   $`1 - r W` bijective on $`E`
+   ({name (full := TauCeti.IsDerivedComplete.bijective_one_sub_smul)}`IsDerivedComplete.bijective_one_sub_smul`);
+   since $`v` is a unit in $`E` and $`q` is a unit in $`K`, the base-changed operators
+   $`q v (1 - r W)` and $`q v` are bijective on $`K \otimes_{A} E`, yielding exactness of
+   $`0 \to K \otimes_{A} B \to K \otimes_{A} E \xrightarrow{\gamma - 1} K \otimes_{A} E \to 0`.
 
 ## Main results
 
-* `IsSMulRegular.exists_dividedPower_taylor`: first-order Taylor expansion of divided powers under a
-  ring endomorphism fixing `t` and scaling `v` by `1 + q` with `p ^ 3 ∣ q`.
-* `IsSMulRegular.exists_dividedPowerLine_operators`: constructs the retraction `κ` and
-  shift/homotopy endomorphisms `S, W, G` on a `p`-adically complete divided power line.
-* `TauCeti.exact_baseChange_of_dividedPowerLine_operators`: deduces Koszul exactness of the
+* {forward}`IsSMulRegular.exists_dividedPower_taylor`: first-order Taylor expansion of divided
+  powers under a ring endomorphism fixing $`t` and scaling $`v` by $`1 + q` with $`p^3 \mid q`.
+* {forward}`IsSMulRegular.exists_dividedPowerLine_operators`: constructs the retraction $`\kappa`
+  and shift/homotopy endomorphisms $`S, W, G` on a $`p`-adically complete divided power line.
+* {forward}`TauCeti.exact_baseChange_of_dividedPowerLine_operators`: deduces Koszul exactness of the
   base-changed sequence from the retraction and shift/homotopy operator identities on a derived
-  `r`-complete `B`-algebra `E`.
-* `IsSMulRegular.exact_baseChange_dividedPowerLine`: exactness of the Koszul sequence
-  `0 → K ⊗[A] B → K ⊗[A] E →^{γ - 1} K ⊗[A] E → 0` after inverting `q`.
+  $`r`-complete $`B`-algebra $`E`.
+* {forward}`IsSMulRegular.exact_baseChange_dividedPowerLine`: exactness of the Koszul sequence
+  $`0 \to K \otimes_{A} B \to K \otimes_{A} E \xrightarrow{\gamma - 1} K \otimes_{A} E \to 0` after
+  inverting $`q`.
 
 ## References
 
-* ShortProof, `grh/src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean` in
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207>,
-  Apache 2.0, Copyright 2026 Anthropic, PBC. The Taylor step, operator construction, and Koszul
-  exactness theorem follow `New.Variety.koszulExact_pd_line`.
-* P. Scholze, *p-adic Hodge theory for rigid-analytic varieties*, Forum Math. Pi 1 (2013),
+* ShortProof,
+  [grh/src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean][DividedPowerEnvelope] in
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207`, Apache
+  2.0, Copyright 2026 Anthropic, PBC. The Taylor step, operator construction, and Koszul exactness
+  theorem follow the source's Koszul exactness lemma for the divided power line.
+* P. Scholze, _p-adic Hodge theory for rigid-analytic varieties_, Forum Math. Pi 1 (2013),
   Lemmas 4.5 and 5.5.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   Lemma 7.3.
+
+[DividedPowerEnvelope]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean
 -/
 
 public section
@@ -75,10 +89,11 @@ open scoped Nat Polynomial TensorProduct
 
 namespace TauCeti
 
-/-- **First-order Taylor expansion for divided powers.** Let `y : ℕ → E` satisfy
-`(t - v) ^ n = n ! * y n`, where `(p : E)` is regular on `E` and lies in `factorialDvdPowIdeal E`.
-If a ring endomorphism `γ` of `E` fixes `t` and satisfies `γ v = (q + 1) * v` with `p ^ 3 ∣ q`,
-then `γ (y (n + 1)) = y (n + 1) - q * v * (y n + p * w)` for some `w : E`. -/
+/-- *First-order Taylor expansion for divided powers.* Let $`y : \mathbb{N} \to E` satisfy
+{lean}`(t - v) ^ n = n ! * y n`, where $`(p : E)` is regular on {lean}`E` and lies in
+{lean}`factorialDvdPowIdeal E`. If a ring endomorphism {lean}`γ` of {lean}`E` fixes {lean}`t` and
+satisfies {lean}`γ v = (q + 1) * v` with $`p^3 \mid q`, then
+$`\gamma(y(n + 1)) = y(n + 1) - q \cdot v \cdot (y(n) + p \cdot w)` for some $`w : E`. -/
 theorem _root_.IsSMulRegular.exists_dividedPower_taylor {E : Type*} [CommRing E] {p : ℕ}
     (hp_reg : IsSMulRegular E (p : E)) (hp_dp : (p : E) ∈ factorialDvdPowIdeal E)
     (γ : E →+* E) {t v q : E} {y : ℕ → E}
@@ -209,12 +224,14 @@ private theorem _root_.IsSMulRegular.homotopy_apply_basis {A B E T I : Type*} [D
     simp only [Algebra.smul_def, mul_zero, map_zero, map_natCast, map_neg]
     linear_combination -v * j (b (a, n)) * hq_fac
 
-/-- **Shift and homotopy operators on a divided power line.** On `p`-adically complete commutative
-`A`-algebras `B → E` with `(p : E)` regular on `E`, topological `B`-basis `u a * y n`
-(`u i₀ = 1`, `(t - v) ^ n = n ! * y n`), and a `B`-algebra endomorphism `γ` of `E` scaling `v` by
-`q + 1` (`p ^ 3 ∣ q`) and `u a` (`a ≠ i₀`) by `η + 1` (`p * η ∣ q`), there exist a `B`-linear
-retraction `κ : E →ₗ[B] B` and `S, W, G : Module.End B E` satisfying `κ ∘ m = 1`,
-`γ ∘ S - S = q • v • (1 - p • W)`, and `m ∘ (q • t • κ) - q • v • 1 = S ∘ G`. -/
+/-- *Shift and homotopy operators on a divided power line.* On {lean}`p`-adically complete
+commutative {lean}`A`-algebras $`B \to E` with $`(p : E)` regular on {lean}`E`, topological
+{lean}`B`-basis $`u(a) \cdot y(n)` ({lean}`u i₀ = 1`, $`(t - v)^n = n! \cdot y(n)`), and a
+{lean}`B`-algebra endomorphism {lean}`γ` of {lean}`E` scaling {lean}`v` by $`q + 1` ($`p^3 \mid q`)
+and $`u(a)` ($`a \ne i_0`) by $`\eta + 1` ($`p \cdot \eta \mid q`), there exist a {lean}`B`-linear
+retraction $`\kappa`, a $`B`-linear map from $`E` to $`B` and $`S, W, G \in \operatorname{End}_B(E)`
+satisfying $`\kappa \circ m = 1`, $`\gamma \circ S - S = q \cdot v \cdot (1 - p \cdot W)`, and
+$`m \circ (q \cdot t \cdot \kappa) - q \cdot v \cdot 1 = S \circ G`. -/
 theorem _root_.IsSMulRegular.exists_dividedPowerLine_operators {A B E T I : Type*}
     [CommRing A] [CommRing B] [CommRing E] [Algebra A B] [Algebra A E] [Algebra B E]
     [IsScalarTower A B E] [AddCommGroup T] [Module B T] {p : ℕ}
@@ -262,11 +279,14 @@ theorem _root_.IsSMulRegular.exists_dividedPowerLine_operators {A B E T I : Type
     h_ext_E.injective (b.ext fun (a, n) ↦
       hp_reg.homotopy_apply_basis hp_dp hb hy hu₀ hη hκ hS hG a n)⟩
 
-/-- **Koszul exactness from shift and homotopy operators.** Given a `B`-linear retraction
-`κ : E →ₗ[B] B` and endomorphisms `S, W, G : Module.End B E` on a derived `r`-complete
-`B`-algebra `E` satisfying `κ ∘ m = 1`, `γ ∘ S - S = q • v • (1 - r • W)`, and
-`m ∘ (q • t • κ) - q • v • 1 = S ∘ G`, if `v` is a unit of `E` and `q` is a unit in an
-`A`-algebra `K`, then `0 → K ⊗[A] B → K ⊗[A] E →^{γ - 1} K ⊗[A] E → 0` is exact. -/
+/-- *Koszul exactness from shift and homotopy operators.* Given a {lean}`B`-linear retraction
+{lean}`κ : E →ₗ[B] B` and endomorphisms $`S, W, G \in \operatorname{End}_B(E)` on a derived
+{lean}`r`-complete {lean}`B`-algebra {lean}`E` satisfying $`\kappa \circ m = 1`,
+$`\gamma \circ S - S = q \cdot v \cdot (1 - r \cdot W)`, and
+$`m \circ (q \cdot t \cdot \kappa) - q \cdot v \cdot 1 = S \circ G`, if {lean}`v` is a unit of
+{lean}`E` and {lean}`q` is a unit in an {lean}`A`-algebra {lean}`K`, then
+$`0 \to K \otimes_{A} B \to K \otimes_{A} E \xrightarrow{\gamma - 1} K \otimes_{A} E \to 0` is
+exact. -/
 theorem exact_baseChange_of_dividedPowerLine_operators {A B E K : Type*}
     [CommRing A] [CommRing B] [CommRing E] [CommRing K]
     [Algebra A B] [Algebra A E] [Algebra B E] [IsScalarTower A B E] [Algebra A K]
@@ -316,11 +336,12 @@ theorem exact_baseChange_of_dividedPowerLine_operators {A B E K : Type*}
       map_sub, bcE, hm] at hz ⊢; linear_combination -hz)
   exact ⟨_, sub_eq_zero.mp (by rw [← hx, hG_zero, map_zero])⟩
 
-/-- **Koszul exactness on the divided power line.** Under the hypotheses of
-`IsSMulRegular.exists_dividedPowerLine_operators`, if `v` is a unit of `E` and `K` is an
-`A`-algebra in which `q` is a unit, then the base-changed sequence
-`0 → K ⊗[A] B → K ⊗[A] E →^{γ - 1} K ⊗[A] E → 0` is exact: the map `K ⊗[A] B → K ⊗[A] E` is
-injective, its range equals the kernel of `K ⊗[A] γ - 1`, and `K ⊗[A] γ - 1` is surjective. -/
+/-- *Koszul exactness on the divided power line.* Under the hypotheses of
+{name}`IsSMulRegular.exists_dividedPowerLine_operators`, if {lean}`v` is a unit of {lean}`E` and
+{lean}`K` is an {lean}`A`-algebra in which {lean}`q` is a unit, then the base-changed sequence
+$`0 \to K \otimes_{A} B \to K \otimes_{A} E \xrightarrow{\gamma - 1} K \otimes_{A} E \to 0` is
+exact: the map $`K \otimes_{A} B \to K \otimes_{A} E` is injective, its range equals the kernel of
+$`K \otimes_{A} \gamma - 1`, and $`K \otimes_{A} \gamma - 1` is surjective. -/
 theorem _root_.IsSMulRegular.exact_baseChange_dividedPowerLine {A B E K T I : Type*}
     [CommRing A] [CommRing B] [CommRing E] [CommRing K]
     [Algebra A B] [Algebra A E] [Algebra B E] [IsScalarTower A B E] [Algebra A K]

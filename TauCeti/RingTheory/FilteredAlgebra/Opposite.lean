@@ -8,22 +8,26 @@ module
 public import Mathlib.Algebra.Ring.Opposite
 public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
 public import TauCeti.RingTheory.FilteredAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The opposite filtration
 
-A decreasing filtration `F` of a semiring `A` by two-sided ideals is also a filtration of the
-opposite semiring `Aᵐᵒᵖ`, the opposite filtration `TauCeti.AlgFiltration.op F`, given by the same
-ideals. Right ideals of `A` are left ideals of `Aᵐᵒᵖ`, so right-sided statements about filtered
-rings follow from left-sided ones through the opposite filtration.
+A decreasing filtration $`F` of a semiring $`A` by two-sided ideals is also a filtration of the
+opposite semiring $`A^{mop}`, the opposite filtration {forward}`TauCeti.AlgFiltration.op` applied to
+$`F`, given by the same ideals. Right ideals of $`A` are left ideals of $`A^{mop}`, so right-sided
+statements about filtered rings follow from left-sided ones through the opposite filtration.
 
 ## Main definitions
 
-* `TauCeti.AlgFiltration.op F`: the filtration of `Aᵐᵒᵖ` given by the same ideals.
+* {forward}`TauCeti.AlgFiltration.op` applied to $`F`: the filtration of $`A^{mop}` given by the
+  same ideals.
 
 ## Main results
 
-* `TauCeti.AlgFiltration.isCompleteFiltration_op`: the opposite of a complete separated
+* {forward}`TauCeti.AlgFiltration.isCompleteFiltration_op`: the opposite of a complete separated
   filtration is complete and separated.
 -/
 
@@ -37,7 +41,7 @@ section Semiring
 
 variable {A : Type*} [Semiring A] (F : AlgFiltration A)
 
-/-- The filtration of the opposite semiring `Aᵐᵒᵖ` by the same two-sided ideals. -/
+/-- The filtration of the opposite semiring $`A^{mop}` by the same two-sided ideals. -/
 def op : AlgFiltration Aᵐᵒᵖ where
   ideal k :=
     { carrier := {x | x.unop ∈ F.ideal k}
@@ -57,8 +61,8 @@ def op : AlgFiltration Aᵐᵒᵖ where
 
 variable {F}
 
-/-- An element of `Aᵐᵒᵖ` lies in the opposite filtration exactly when its image in `A` lies in
-the filtration. -/
+/-- An element of $`A^{mop}` lies in the opposite filtration exactly when its image in {lean}`A`
+lies in the filtration. -/
 @[simp]
 theorem mem_op_ideal {k : ℕ} {x : Aᵐᵒᵖ} : x ∈ F.op.ideal k ↔ x.unop ∈ F.ideal k :=
   (Iff.rfl)

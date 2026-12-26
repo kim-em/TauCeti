@@ -15,41 +15,46 @@ import TauCeti.RingTheory.Finiteness.Nakayama.Basic
 import TauCeti.RingTheory.KrullDimension.Regular
 import TauCeti.RingTheory.QuotSMulTop
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth as the supremum of lengths of weakly regular sequences
 
-Mathlib defines the depth `I.depth M` of a module `M` with respect to an ideal `I` through the
-vanishing of `Ext (R ⧸ I) M`, and identifies it, for a finite module over a Noetherian ring with
-`I M ≠ M`, with the supremum of the lengths of `M`-regular sequences in `I`. Stacks defines the
-`I`-depth of a module through regular sequences, and the convenient form with no hypothesis on
-`I M` uses *weakly* regular sequences, which do not ask that `M ⧸ (f₁, …, fᵣ) M` be nonzero.
+Mathlib defines the depth $`\operatorname{depth}_I(M)` of a module $`M` with respect to an ideal
+$`I` through the vanishing of $`\operatorname{Ext} (R / I) M`, and identifies it, for a finite
+module over a Noetherian ring with $`I M \ne M`, with the supremum of the lengths of $`M`-regular
+sequences in $`I`. Stacks defines the $`I`-depth of a module through regular sequences, and the
+convenient form with no hypothesis on $`I M` uses _weakly_ regular sequences, which do not ask that
+$`M / (f_1, \ldots, f_r) M` be nonzero.
 
-This file proves that, for every finite module `M` over a Noetherian ring and every ideal `I`,
-`I.depth M` is the supremum in `ℕ∞` of the lengths of weakly `M`-regular sequences in `I`, and
-that the depth is infinite exactly when `I M = M`. Over a Noetherian local ring this says that
-`IsLocalRing.depth M` is the supremum of the lengths of weakly `M`-regular sequences in the
-maximal ideal, and that it is infinite exactly when `M = 0`.
+This file proves that, for every finite module $`M` over a Noetherian ring and every ideal $`I`,
+$`\operatorname{depth}_I(M)` is the supremum in {lean}`ℕ∞` of the lengths of weakly $`M`-regular
+sequences in $`I`, and that the depth is infinite exactly when $`I M = M`. Over a Noetherian local
+ring this says that {name}`IsLocalRing.depth` of $`M` is the supremum of the lengths of weakly
+$`M`-regular sequences in the maximal ideal, and that it is infinite exactly when $`M = 0`.
 
 ## Main results
 
-* `Ideal.depth_le_height`: `I.depth M` is at most the height of every prime of the support of `M`
-  containing `I`.
-* `Ideal.depth_lt_top`: if `I M ≠ M` then `I.depth M` is finite.
-* `Ideal.depth_eq_top_iff`: `I.depth M = ⊤` if and only if `I M = M`.
-* `Ideal.depth_eq_sSup_length_isWeaklyRegular`: `I.depth M` is the supremum of the lengths of
-  weakly `M`-regular sequences in `I`.
-* `Ideal.exists_isWeaklyRegular_of_le_depth`: a module of depth at least `n` with respect to `I`
-  has a weakly regular sequence of length `n` in `I`.
-* `IsLocalRing.depth_eq_top_iff`: over a Noetherian local ring, `depth M = ⊤` if and only if
-  `M = 0`.
-* `IsLocalRing.depth_eq_sSup_length_isWeaklyRegular`: over a Noetherian local ring, `depth M` is
-  the supremum of the lengths of weakly `M`-regular sequences in the maximal ideal.
-* `IsLocalRing.exists_isWeaklyRegular_of_le_depth`: over a Noetherian local ring, a module of
-  depth at least `n` has a weakly regular sequence of length `n` in the maximal ideal.
-* `IsLocalRing.exists_isWeaklyRegular_cons_of_le_depth`: over a Noetherian local ring, a regular
-  element of the maximal ideal on a module of depth at least `n + 1` extends to a weakly regular
-  sequence of length `n + 1` in the maximal ideal.
+* {forward}`Ideal.depth_le_height`: $`\operatorname{depth}_I(M)` is at most the height of every
+  prime of the support of $`M` containing $`I`.
+* {forward}`Ideal.depth_lt_top`: if $`I M \ne M` then $`\operatorname{depth}_I(M)` is finite.
+* {forward}`Ideal.depth_eq_top_iff`: $`\operatorname{depth}_I(M) = \top` if and only if $`I M = M`.
+* {forward}`Ideal.depth_eq_sSup_length_isWeaklyRegular`: $`\operatorname{depth}_I(M)` is the
+  supremum of the lengths of weakly $`M`-regular sequences in $`I`.
+* {forward}`Ideal.exists_isWeaklyRegular_of_le_depth`: a module of depth at least $`n` with respect
+  to $`I` has a weakly regular sequence of length $`n` in $`I`.
+* {forward}`IsLocalRing.depth_eq_top_iff`: over a Noetherian local ring,
+  $`\operatorname{depth}(M) = \top` if and only if $`M = 0`.
+* {forward}`IsLocalRing.depth_eq_sSup_length_isWeaklyRegular`: over a Noetherian local ring,
+  $`\operatorname{depth}(M)` is the supremum of the lengths of weakly $`M`-regular sequences in the
+  maximal ideal.
+* {forward}`IsLocalRing.exists_isWeaklyRegular_of_le_depth`: over a Noetherian local ring, a module
+  of depth at least $`n` has a weakly regular sequence of length $`n` in the maximal ideal.
+* {forward}`IsLocalRing.exists_isWeaklyRegular_cons_of_le_depth`: over a Noetherian local ring, a
+  regular element of the maximal ideal on a module of depth at least $`n + 1` extends to a weakly
+  regular sequence of length $`n + 1` in the maximal ideal.
 
 ## References
 
@@ -68,8 +73,8 @@ namespace Ideal
 
 variable [Small.{v} R]
 
-/-- If `I M = M` for a finite module `M`, then `Ext (R ⧸ I) M` vanishes in every degree, so the
-depth of `M` with respect to `I` is infinite. -/
+/-- If $`I M = M` for a finite module {lean}`M`, then $`\operatorname{Ext} (R / I) M` vanishes in
+every degree, so the depth of {lean}`M` with respect to {lean}`I` is infinite. -/
 theorem depth_eq_top_of_smul_top_eq_top (I : Ideal R) (M : ModuleCat.{v} R) [Module.Finite R M]
     (hI : I • (⊤ : Submodule R M) = ⊤) : I.depth M = ⊤ := by
   refine (ModuleCat.depth_eq_top_iff _ M).2 fun n ↦ Ext.subsingleton_of_annihilator_sup_eq_top ?_ n
@@ -78,8 +83,9 @@ theorem depth_eq_top_of_smul_top_eq_top (I : Ideal R) (M : ModuleCat.{v} R) [Mod
 
 variable [IsNoetherianRing R]
 
-/-- Let `M` be a finite module over a Noetherian ring and `p` a prime ideal in the support of `M`
-containing `I`. Then the depth of `M` with respect to `I` is at most the height of `p`. -/
+/-- Let {lean}`M` be a finite module over a Noetherian ring and {lean}`p` a prime ideal in the
+support of {lean}`M` containing {lean}`I`. Then the depth of {lean}`M` with respect to {lean}`I` is
+at most the height of {lean}`p`. -/
 theorem depth_le_height (I : Ideal R) (M : ModuleCat.{v} R) [Module.Finite R M] (p : Ideal R)
     [p.IsPrime] (hIp : I ≤ p) (hMp : Module.annihilator R M ≤ p) : I.depth M ≤ p.height := by
   have hI : I • (⊤ : Submodule R M) ≠ ⊤ := fun h ↦ IsPrime.ne_top' <| top_le_iff.1 <|
@@ -101,8 +107,8 @@ theorem depth_le_height (I : Ideal R) (M : ModuleCat.{v} R) [Module.Finite R M] 
     _ ≤ ringKrullDim Rₚ := Module.supportDim_le_ringKrullDim Rₚ Mₚ
     _ = p.height := IsLocalization.AtPrime.ringKrullDim_eq_height p Rₚ
 
-/-- Let `M` be a finite module over a Noetherian ring and `I` an ideal with `I M ≠ M`. Then the
-depth of `M` with respect to `I` is finite. -/
+/-- Let {lean}`M` be a finite module over a Noetherian ring and {lean}`I` an ideal with
+$`I M \ne M`. Then the depth of {lean}`M` with respect to {lean}`I` is finite. -/
 theorem depth_lt_top (I : Ideal R) (M : ModuleCat.{v} R) [Module.Finite R M]
     (hI : I • (⊤ : Submodule R M) ≠ ⊤) : I.depth M < ⊤ := by
   obtain ⟨m, hm, hle⟩ :=
@@ -110,16 +116,16 @@ theorem depth_lt_top (I : Ideal R) (M : ModuleCat.{v} R) [Module.Finite R M]
   exact (depth_le_height I M m (le_sup_left.trans hle) (le_sup_right.trans hle)).trans_lt
     (height_lt_top hm.ne_top)
 
-/-- For a finite module `M` over a Noetherian ring, the depth of `M` with respect to `I` is
-infinite exactly when `I M = M`. -/
+/-- For a finite module {lean}`M` over a Noetherian ring, the depth of {lean}`M` with respect to
+{lean}`I` is infinite exactly when $`I M = M`. -/
 theorem depth_eq_top_iff (I : Ideal R) (M : ModuleCat.{v} R) [Module.Finite R M] :
     I.depth M = ⊤ ↔ I • (⊤ : Submodule R M) = ⊤ :=
   ⟨fun h ↦ by_contra fun hI ↦ (depth_lt_top I M hI).ne h, depth_eq_top_of_smul_top_eq_top I M⟩
 
-/-- For a finite module `M` over a Noetherian ring and an ideal `I`, the depth of `M` with respect
-to `I` is the supremum of the lengths of weakly `M`-regular sequences in `I`. Unlike
-`Ideal.depth_eq_sSup_length_isRegular`, this needs no hypothesis `I M ≠ M`: when `I M = M` both
-sides are `⊤`. -/
+/-- For a finite module {lean}`M` over a Noetherian ring and an ideal {lean}`I`, the depth of
+{lean}`M` with respect to {lean}`I` is the supremum of the lengths of weakly {lean}`M`-regular
+sequences in {lean}`I`. Unlike {name}`Ideal.depth_eq_sSup_length_isRegular`, this needs no
+hypothesis $`I M \ne M`: when $`I M = M` both sides are {lean}`(⊤ : ℕ∞)`. -/
 @[stacks 00LI "Stacks defines the `I`-depth of `M` by regular sequences when `I M ≠ M` and sets it
 to `∞` when `I M = M`; weakly regular sequences give both cases at once."]
 theorem depth_eq_sSup_length_isWeaklyRegular (I : Ideal R) (M : ModuleCat.{v} R)
@@ -148,8 +154,9 @@ theorem depth_eq_sSup_length_isWeaklyRegular (I : Ideal R) (M : ModuleCat.{v} R)
       fun ⟨rs, reg, mem, h⟩ ↦ ⟨rs, ⟨reg, fun htop ↦ hI ?_⟩, mem, h⟩⟩
     exact top_le_iff.1 <| htop.le.trans <| Submodule.smul_mono_left <| span_le.2 mem
 
-/-- Let `M` be a finite module over a Noetherian ring and `I` an ideal. If the depth of `M` with
-respect to `I` is at least `n`, then `M` has a weakly regular sequence of length `n` in `I`. -/
+/-- Let {lean}`M` be a finite module over a Noetherian ring and {lean}`I` an ideal. If the depth of
+{lean}`M` with respect to {lean}`I` is at least {lean}`n`, then {lean}`M` has a weakly regular
+sequence of length {lean}`n` in {lean}`I`. -/
 theorem exists_isWeaklyRegular_of_le_depth (I : Ideal R) (M : ModuleCat.{v} R) [Module.Finite R M]
     {n : ℕ} (h : (n : ℕ∞) ≤ I.depth M) :
     ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ I) ∧ IsWeaklyRegular M rs := by
@@ -185,22 +192,22 @@ theorem depth_eq_top_iff (M : ModuleCat.{v} R) [Module.Finite R M] :
   exact Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator (maximalIdeal_le_jacobson _) h.symm
 
 /-- The depth of a finite module over a Noetherian local ring is the supremum of the lengths of
-weakly `M`-regular sequences in the maximal ideal. -/
+weakly {lean}`M`-regular sequences in the maximal ideal. -/
 theorem depth_eq_sSup_length_isWeaklyRegular (M : ModuleCat.{v} R) [Module.Finite R M] :
     depth M = sSup {(List.length rs : ℕ∞) | (rs : List R)
       (_ : IsWeaklyRegular M rs) (_ : ∀ r ∈ rs, r ∈ maximalIdeal R)} :=
   (maximalIdeal R).depth_eq_sSup_length_isWeaklyRegular M
 
-/-- A finite module of depth at least `n` over a Noetherian local ring has a weakly regular
-sequence of length `n` in the maximal ideal. -/
+/-- A finite module of depth at least {lean}`n` over a Noetherian local ring has a weakly regular
+sequence of length {lean}`n` in the maximal ideal. -/
 theorem exists_isWeaklyRegular_of_le_depth (M : ModuleCat.{v} R) [Module.Finite R M] {n : ℕ}
     (h : (n : ℕ∞) ≤ depth M) :
     ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ IsWeaklyRegular M rs :=
   (maximalIdeal R).exists_isWeaklyRegular_of_le_depth M h
 
-/-- Over a Noetherian local ring, an `M`-regular element `f` of the maximal ideal of a finite
-module `M` of depth at least `n + 1` extends to a weakly `M`-regular sequence `f :: rs` with `rs`
-of length `n` in the maximal ideal. -/
+/-- Over a Noetherian local ring, an {lean}`M`-regular element {lean}`f` of the maximal ideal of a
+finite module {lean}`M` of depth at least $`n + 1` extends to a weakly {lean}`M`-regular sequence
+$`f :: \mathit{rs}` with $`\mathit{rs}` of length {lean}`n` in the maximal ideal. -/
 theorem exists_isWeaklyRegular_cons_of_le_depth {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Finite R M] {f : R} (hf : IsSMulRegular M f) (hfm : f ∈ maximalIdeal R) {n : ℕ}
     (h : ((n + 1 : ℕ) : ℕ∞) ≤ depth (ModuleCat.of R M)) :

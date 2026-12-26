@@ -9,11 +9,13 @@ public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import TauCeti.RingTheory.SplitAlgebra.Projective
 import Mathlib.RingTheory.Adjoin.Tower
 
+set_option doc.verso true
+
 /-!
 # Finite presentation along finite split algebras
 
-Finite presentation over `R` descends from a finite split `A`-algebra.
-In particular, this applies to a finite, projective, faithfully flat `A`-algebra.
+Finite presentation over $`R` descends from a finite split $`A`-algebra.
+In particular, this applies to a finite, projective, faithfully flat $`A`-algebra.
 The latter is the finite locally free case of the Stacks Project, Tag 02KK.
 -/
 
@@ -24,8 +26,8 @@ namespace Algebra.FinitePresentation
 variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra A B]
   [Algebra R A] [Algebra R B] [IsScalarTower R A B]
 
-/-- If `B` is finite and split over `A` and finitely presented over `R`, then `A` is
-finitely presented over `R`. -/
+/-- If {lean}`B` is finite and split over {lean}`A` and finitely presented over {lean}`R`, then
+{lean}`A` is finitely presented over {lean}`R`. -/
 theorem of_finite_of_splitAlgebra [FinitePresentation R B] [Module.Finite A B]
     (h : TauCeti.SplitAlgebra A B) : FinitePresentation R A := by
   -- Present B as a finite module over a polynomial ring over R, then descend to its retract A.
@@ -62,8 +64,8 @@ theorem of_finite_of_splitAlgebra [FinitePresentation R B] [Module.Finite A B]
   have : FinitePresentation P A := .of_finitePresentation P A
   exact .trans R P A
 
-/-- If `B` is a finite, projective, faithfully flat `A`-algebra that is finitely presented over
-`R`, then `A` is finitely presented over `R`. -/
+/-- If {lean}`B` is a finite, projective, faithfully flat {lean}`A`-algebra that is finitely
+presented over {lean}`R`, then {lean}`A` is finitely presented over {lean}`R`. -/
 theorem of_finite_projective_of_faithfullyFlat [FinitePresentation R B] [Module.Finite A B]
     [Module.Projective A B] [Module.FaithfullyFlat A B] : FinitePresentation R A :=
   of_finite_of_splitAlgebra (B := B) TauCeti.splitAlgebra_of_projective_of_faithfullyFlat

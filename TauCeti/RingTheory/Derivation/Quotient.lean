@@ -7,12 +7,15 @@ module
 
 public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations on quotient algebras
 
-A derivation into a module over `A ⧸ I` descends to `A ⧸ I` precisely when it kills `I`.
-`Derivation.liftQuotient` constructs this descent, retaining its value on representatives.
+A derivation into a module over $`A / I` descends to $`A / I` precisely when it kills $`I`.
+{forward}`Derivation.liftQuotient` constructs this descent, retaining its value on representatives.
 This is useful for presenting modules of differentials by equations.
 -/
 
@@ -24,7 +27,7 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   (I : Ideal A) {M : Type*} [AddCommGroup M] [Module R M] [Module A M]
   [Module (A ⧸ I) M] [IsScalarTower A (A ⧸ I) M]
 
-/-- Descend a derivation killing `I` to the quotient algebra `A ⧸ I`. -/
+/-- Descend a derivation killing {lean}`I` to the quotient algebra $`A / I`. -/
 def liftQuotient (D : Derivation R A M) (hD : ∀ a ∈ I, D a = 0) :
     Derivation R (A ⧸ I) M where
   __ := ((I.restrictScalars R).liftQ D.toLinearMap (fun x hx ↦

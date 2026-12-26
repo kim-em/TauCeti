@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.FilteredAlgebra.Exp.Basic
 public import TauCeti.RingTheory.FilteredAlgebra.Map
 
+set_option doc.verso true
+
 /-!
 # Naturality of completed exponentials and logarithms
 
@@ -19,9 +21,12 @@ We use the existing completion map and naturality of finite nilpotent
 exponentials and logarithms. All statements allow noncommutative rational
 algebras and noninjective maps.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/Exp/Map.lean` in
+Adapted from [Mei/RingTheory/FilteredAlgebra/Exp/Map.lean][Map] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/RingTheory/FilteredAlgebra/Exp/Map.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

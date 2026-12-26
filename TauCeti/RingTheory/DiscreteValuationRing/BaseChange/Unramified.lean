@@ -10,32 +10,35 @@ import Mathlib.RingTheory.Localization.Integral
 import TauCeti.RingTheory.Etale.IntegralClosure
 import TauCeti.RingTheory.IntegralClosure.TensorProduct
 import TauCeti.RingTheory.Unramified.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of unramified extensions of a discrete valuation ring
 
-Let `A → A'` be an extension of discrete valuation rings with fraction fields `K ⊆ K'`, and let
-`L / K` be a finite separable extension. The algebra `K' ⊗[K] L` is a finite product of fields, and
-its factors are the fields `L'` receiving a surjective `K'`-algebra map from it. If `L` is
-unramified with respect to `A`, then every such factor `L'` is unramified with respect to `A'`
-(Stacks, Lemma 15.116.9 (0EXY), the unramified half).
+Let $`A \to A'` be an extension of discrete valuation rings with fraction fields $`K \subseteq K'`,
+and let $`L / K` be a finite separable extension. The algebra $`K' \otimes_{K} L` is a finite
+product of fields, and its factors are the fields $`L'` receiving a surjective $`K'`-algebra map
+from it. If $`L` is unramified with respect to $`A`, then every such factor $`L'` is unramified with
+respect to $`A'` (Stacks, Lemma 15.116.9 (0EXY), the unramified half).
 
-The proof follows Stacks. The integral closure `B` of `A` in `L` is finite étale over `A`
-(`TauCeti.Algebra.isUnramifiedWRT_iff_etale`), so `B' = A' ⊗[A] B` is finite étale over `A'`, and
-`K' ⊗[A'] B'` maps onto `L'` because every element of `L` is an element of `B` divided by an
-element of `A`. The integral closure of `A'` in a field quotient of the generic fibre of a finite
-étale `A'`-algebra is étale over `A'` (`AlgHom.etale_integralClosure_of_surjective`), so
-`L'` is unramified with respect to `A'`.
+The proof follows Stacks. The integral closure $`B` of $`A` in $`L` is finite étale over $`A`
+({name}`TauCeti.Algebra.isUnramifiedWRT_iff_etale`), so $`B' = A' \otimes_{A} B` is finite étale
+over $`A'`, and $`K' \otimes_{A'} B'` maps onto $`L'` because every element of $`L` is an element of
+$`B` divided by an element of $`A`. The integral closure of $`A'` in a field quotient of the generic
+fibre of a finite étale $`A'`-algebra is étale over $`A'`
+({name}`AlgHom.etale_integralClosure_of_surjective`), so $`L'` is unramified with respect to $`A'`.
 
-The extension `A → A'` need not be local here: only the compatibility of the fraction fields is
+The extension $`A \to A'` need not be local here: only the compatibility of the fraction fields is
 used.
 
 ## Main results
 
-* `AlgHom.isUnramifiedWRT_of_surjective`: over a discrete valuation ring `R`, every field
-  quotient of the generic fibre of a finite étale `R`-algebra is unramified with respect to `R`.
-* `TauCeti.Algebra.IsUnramifiedWRT.baseChange`: every factor of `K' ⊗[K] L` is unramified with
-  respect to `A'` when `L` is unramified with respect to `A`.
+* {forward}`AlgHom.isUnramifiedWRT_of_surjective`: over a discrete valuation ring $`R`, every field
+  quotient of the generic fibre of a finite étale $`R`-algebra is unramified with respect to $`R`.
+* {forward}`TauCeti.Algebra.IsUnramifiedWRT.baseChange`: every factor of $`K' \otimes_{K} L` is
+  unramified with respect to $`A'` when $`L` is unramified with respect to $`A`.
 
 ## References
 
@@ -54,8 +57,9 @@ variable {R K S L : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [Algebra R K] [IsFractionRing R K] [CommRing S] [Algebra R S] [Algebra.Etale R S]
   [Module.Finite R S] [Field L] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
 
-/-- Let `S` be a finite étale algebra over a discrete valuation ring `R` with fraction field `K`.
-Every field quotient `L` of the generic fibre `K ⊗[R] S` is unramified with respect to `R`. -/
+/-- Let {lean}`S` be a finite étale algebra over a discrete valuation ring {lean}`R` with fraction
+field {lean}`K`. Every field quotient {lean}`L` of the generic fibre $`K \otimes_{R} S` is
+unramified with respect to {lean}`R`. -/
 theorem isUnramifiedWRT_of_surjective (χ : K ⊗[R] S →ₐ[K] L) (hχ : Function.Surjective χ) :
     IsUnramifiedWRT R L := by
   have : IsIntegrallyClosedIn R K :=
@@ -79,9 +83,10 @@ variable {A K L A' K' L' : Type*}
   [IsFractionRing A' K'] [Algebra A A'] [Algebra A K'] [Algebra K K'] [IsScalarTower A A' K']
   [IsScalarTower A K K'] [Field L'] [Algebra K' L'] [Algebra A' L'] [IsScalarTower A' K' L']
 
-/-- Unramified extensions of a discrete valuation ring are stable under base change: if `L` is
-unramified with respect to `A`, then every factor `L'` of `K' ⊗[K] L`, given by a surjective
-`K'`-algebra map `φ : K' ⊗[K] L → L'`, is unramified with respect to `A'`. -/
+/-- Unramified extensions of a discrete valuation ring are stable under base change: if {lean}`L` is
+unramified with respect to {lean}`A`, then every factor {lean}`L'` of $`K' \otimes_{K} L`, given by
+a surjective {lean}`K'`-algebra map $`\varphi : K' \otimes_{K} L \to L'`, is unramified with respect
+to {lean}`A'`. -/
 @[stacks 0EXY "unramified case"]
 theorem IsUnramifiedWRT.baseChange (h : IsUnramifiedWRT A L) (φ : K' ⊗[K] L →ₐ[K'] L')
     (hφ : Function.Surjective φ) : IsUnramifiedWRT A' L' := by

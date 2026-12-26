@@ -8,42 +8,52 @@ module
 public import TauCeti.Algebra.Module.Presentation.Quadratic
 
 import TauCeti.Algebra.Module.Projective.Schanuel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting ideals of extensions
 
-Let `R` be a commutative ring and `0 → A → B → C → 0` a short exact sequence of finite
-`R`-modules. The zeroth Fitting ideal is not multiplicative in general: for `R = k[x, y]` with
-maximal ideal `𝔪 = (x, y)`, the sequence `0 → 𝔪/𝔪² → R/𝔪² → R/𝔪 → 0` has `Fitt₀ = 𝔪²` in the
-middle and `𝔪² · 𝔪 = 𝔪³` on the outside. When `C` is quadratically presented, it is
-multiplicative:
+Let $`R` be a commutative ring and $`0 \to A \to B \to C \to 0` a short exact sequence of finite
+$`R`-modules. The zeroth Fitting ideal is not multiplicative in general: for $`R = k[x, y]` with
+maximal ideal $`\mathfrak{m} = (x, y)`, the sequence
+$`0 \to \mathfrak{m}/\mathfrak{m}^2 \to R/\mathfrak{m}^2 \to R/\mathfrak{m} \to 0` has
+$`\operatorname{Fitt}_0 = \mathfrak{m}^2` in the middle and
+$`\mathfrak{m}^2 \cdot \mathfrak{m} = \mathfrak{m}^3` on the outside. When $`C` is quadratically
+presented, it is multiplicative:
 
-  `Fitt₀(B) = Fitt₀(A) Fitt₀(C)`.
+  $`\operatorname{Fitt}_0(B) = \operatorname{Fitt}_0(A) \operatorname{Fitt}_0(C)`.
 
-More generally, if `C` is the cokernel of an endomorphism `φ` of a finite free module `G`, then
-`Fitt₀(B) = Fitt₀(A) (det φ)`, with no hypothesis on `A` beyond finiteness. Indeed, for a
-surjection `F → A` from a finite free module and a lift `G → B` of the generators of `C`, the
-relations of `B` are the image of `ker (F → A) × G` under an endomorphism
-`(x, z) ↦ (x - X z, φ z)` of `F × G` (`TauCeti.ker_coprod_eq_map_prod_top`), of determinant
-`det φ`, so their maximal minors are those of `ker (F → A) × G` scaled by `det φ`.
+More generally, if $`C` is the cokernel of an endomorphism $`\varphi` of a finite free module $`G`,
+then $`\operatorname{Fitt}_0(B) = \operatorname{Fitt}_0(A) (\det \varphi)`, with no hypothesis on
+$`A` beyond finiteness. Indeed, for a surjection $`F \to A` from a finite free module and a lift
+$`G \to B` of the generators of $`C`, the relations of $`B` are the image of
+$`\ker (F \to A) \times G` under an endomorphism $`(x, z) \mapsto (x - X z, \varphi z)` of
+$`F \times G` ({name}`TauCeti.ker_coprod_eq_map_prod_top`), of determinant $`\det \varphi`, so their
+maximal minors are those of $`\ker (F \to A) \times G` scaled by $`\det \varphi`.
 
-Comparing the two extensions of `B` and `B'` by `A'` and `A` that make up the fibre product
-`B ×_C B'` gives the second identity of Dasgupta and Kakde: for two extensions
-`0 → A → B → C → 0` and `0 → A' → B' → C → 0` of a common quotient by finite modules, with `B`
-and `B'` quadratically presented, `Fitt₀(A) Fitt₀(B') = Fitt₀(A') Fitt₀(B)`.
+Comparing the two extensions of $`B` and $`B'` by $`A'` and $`A` that make up the fibre product
+$`B \times_C B'` gives the second identity of Dasgupta and Kakde: for two extensions
+$`0 \to A \to B \to C \to 0` and $`0 \to A' \to B' \to C \to 0` of a common quotient by finite
+modules, with $`B` and $`B'` quadratically presented,
+$`\operatorname{Fitt}_0(A) \operatorname{Fitt}_0(B') = \operatorname{Fitt}_0(A') \operatorname{Fitt}_0(B)`.
 
 ## Main results
 
-* `TauCeti.fittingIdeal_zero_eq_mul_span_det_of_exact`: `Fitt₀(B) = Fitt₀(A) (det φ)` when `C` is
-  the cokernel of `φ`.
-* `TauCeti.fittingIdeal_eq_mul_of_exact`: `Fitt₀(B) = Fitt₀(A) Fitt₀(C)` when `C` is
+* {forward}`TauCeti.fittingIdeal_zero_eq_mul_span_det_of_exact`:
+  $`\operatorname{Fitt}_0(B) = \operatorname{Fitt}_0(A) (\det \varphi)` when $`C` is the cokernel of
+  $`\varphi`.
+* {forward}`TauCeti.fittingIdeal_eq_mul_of_exact`:
+  $`\operatorname{Fitt}_0(B) = \operatorname{Fitt}_0(A) \operatorname{Fitt}_0(C)` when $`C` is
   quadratically presented.
-* `TauCeti.fittingIdeal_mul_comm_of_exact`: `Fitt₀(A) Fitt₀(B') = Fitt₀(A') Fitt₀(B)` for two
-  extensions of a common quotient with quadratically presented middle terms.
+* {forward}`TauCeti.fittingIdeal_mul_comm_of_exact`:
+  $`\operatorname{Fitt}_0(A) \operatorname{Fitt}_0(B') = \operatorname{Fitt}_0(A') \operatorname{Fitt}_0(B)`
+  for two extensions of a common quotient with quadratically presented middle terms.
 
 ## References
 
-* S. Dasgupta, M. Kakde, *On the Brumer–Stark conjecture*, Ann. of Math. (2) 197 (2023),
+* S. Dasgupta, M. Kakde, _On the Brumer–Stark conjecture_, Ann. of Math. (2) 197 (2023),
   Lemmas 2.6 and 2.7.
 -/
 
@@ -56,9 +66,10 @@ namespace TauCeti
 variable {R A B C : Type*} [CommRing R] [AddCommGroup A] [Module R A] [AddCommGroup B]
   [Module R B] [AddCommGroup C] [Module R C] {i : A →ₗ[R] B} {q : B →ₗ[R] C}
 
-/-- **The Fitting ideal of an extension of the cokernel of an endomorphism.** Let
-`0 → A → B → C → 0` be a short exact sequence of finite modules, and let `C` be presented as the
-cokernel of an endomorphism `φ` of a finite free module. Then `Fitt₀(B) = Fitt₀(A) (det φ)`. -/
+/-- *The Fitting ideal of an extension of the cokernel of an endomorphism.* Let
+$`0 \to A \to B \to C \to 0` be a short exact sequence of finite modules, and let {lean}`C` be
+presented as the cokernel of an endomorphism {lean}`φ` of a finite free module. Then
+$`\operatorname{Fitt}_0(B) = \operatorname{Fitt}_0(A) (\det \varphi)`. -/
 theorem fittingIdeal_zero_eq_mul_span_det_of_exact [Module.Finite R A] [Module.Finite R B]
     {G : Type*} [AddCommGroup G] [Module R G] [Module.Free R G] [Module.Finite R G]
     (hi : Function.Injective i) (hq : Function.Surjective q) (hiq : Function.Exact i q)
@@ -86,9 +97,10 @@ theorem fittingIdeal_zero_eq_mul_span_det_of_exact [Module.Finite R A] [Module.F
     minorsIdeal_map_finrank, hdet, finrank_prod, Submodule.minorsIdeal_prod_top,
     fittingIdeal_eq_minorsIdeal_ker hπA, Nat.sub_zero, mul_comm]
 
-/-- **The Fitting ideal of an extension with a quadratically presented quotient**
-(Dasgupta–Kakde, Lemma 2.6). For a short exact sequence `0 → A → B → C → 0` of finite modules
-with `C` quadratically presented, `Fitt₀(B) = Fitt₀(A) Fitt₀(C)`. -/
+/-- *The Fitting ideal of an extension with a quadratically presented quotient* (Dasgupta–Kakde,
+Lemma 2.6). For a short exact sequence $`0 \to A \to B \to C \to 0` of finite modules with {lean}`C`
+quadratically presented,
+$`\operatorname{Fitt}_0(B) = \operatorname{Fitt}_0(A) \operatorname{Fitt}_0(C)`. -/
 theorem fittingIdeal_eq_mul_of_exact [Module.Finite R A] [Module.Finite R B] [Module.Finite R C]
     (hi : Function.Injective i) (hq : Function.Surjective q) (hiq : Function.Exact i q)
     (hC : IsQuadraticallyPresented R C) :
@@ -98,10 +110,11 @@ theorem fittingIdeal_eq_mul_of_exact [Module.Finite R A] [Module.Finite R B] [Mo
   rw [P.fittingIdeal_eq, fittingIdeal_zero_eq_mul_span_det_of_exact hi hq hiq (Matrix.toLin' P.rel)
     P.gen_surjective P.range_rel_eq_ker.symm, Matrix.toLin'_apply', Matrix.det_mulVecLin]
 
-/-- **Fitting ideals of two extensions of a common quotient** (Dasgupta–Kakde, Lemma 2.7). For
-short exact sequences `0 → A → B → C → 0` and `0 → A' → B' → C → 0` of finite modules with `B`
-and `B'` quadratically presented, `Fitt₀(A) Fitt₀(B') = Fitt₀(A') Fitt₀(B)`. Both sides are the
-zeroth Fitting ideal of the fibre product `B ×_C B'`. -/
+/-- *Fitting ideals of two extensions of a common quotient* (Dasgupta–Kakde, Lemma 2.7). For short
+exact sequences $`0 \to A \to B \to C \to 0` and $`0 \to A' \to B' \to C \to 0` of finite modules
+with {lean}`B` and {lean}`B'` quadratically presented,
+$`\operatorname{Fitt}_0(A) \operatorname{Fitt}_0(B') = \operatorname{Fitt}_0(A') \operatorname{Fitt}_0(B)`.
+Both sides are the zeroth Fitting ideal of the fibre product $`B \times_C B'`. -/
 theorem fittingIdeal_mul_comm_of_exact {A' B' : Type*} [AddCommGroup A'] [Module R A']
     [AddCommGroup B'] [Module R B'] [Module.Finite R A] [Module.Finite R B] [Module.Finite R A']
     [Module.Finite R B'] {i' : A' →ₗ[R] B'} {q' : B' →ₗ[R] C} (hi : Function.Injective i)

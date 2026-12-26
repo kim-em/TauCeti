@@ -8,30 +8,33 @@ module
 public import Mathlib.RingTheory.Etale.Basic
 public import TauCeti.RingTheory.Smooth.AdicCompletion
 public import TauCeti.RingTheory.Unramified.AdicCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from the adic completion of a formally étale algebra
 
-Let `I` be a finitely generated ideal of `R`, let `A` be a formally étale `R`-algebra and `Â` its
-completion at `I A`. For an `R`-algebra `S` complete and separated for `I S`, reduction modulo
-`I S` identifies `R`-algebra maps `Â → S` with `R`-algebra maps `A → S ⧸ I S`
-(`Algebra.FormallyEtale.adicCompletionHomEquiv`). Such maps exist by formal smoothness
-(`Algebra.FormallySmooth.exists_adicCompletion_lift`) and are unique by formal unramifiedness
-(`Algebra.FormallyUnramified.adicCompletion_algHom_ext`).
+Let $`I` be a finitely generated ideal of $`R`, let $`A` be a formally étale $`R`-algebra and
+{forward_lean}`Â` its completion at $`I A`. For an $`R`-algebra $`S` complete and separated for
+$`I S`, reduction modulo $`I S` identifies $`R`-algebra maps {forward_lean}`Â → S` with $`R`-algebra
+maps $`A \to S / I S` ({forward}`Algebra.FormallyEtale.adicCompletionHomEquiv`). Such maps exist by
+formal smoothness ({name}`Algebra.FormallySmooth.exists_adicCompletion_lift`) and are unique by
+formal unramifiedness ({name}`Algebra.FormallyUnramified.adicCompletion_algHom_ext`).
 
-Unlike `A`, the completion `Â` is therefore determined by the reduction of `A` modulo `I`. For
-instance, the étale `ℤ[t]`-algebras `ℤ[t]` and `ℤ[t, 1 / (1 - t)]` have isomorphic reductions
-modulo `t` but are not isomorphic as `ℤ[t]`-algebras, while both of their `t`-adic completions are
-`ℤ⟦t⟧`.
+Unlike $`A`, the completion {forward_lean}`Â` is therefore determined by the reduction of $`A`
+modulo $`I`. For instance, the étale $`\mathbb{Z}[t]`-algebras $`\mathbb{Z}[t]` and
+$`\mathbb{Z}[t, 1 / (1 - t)]` have isomorphic reductions modulo $`t` but are not isomorphic as
+$`\mathbb{Z}[t]`-algebras, while both of their $`t`-adic completions are $`\mathbb{Z}[[t]]`.
 
 ## Main definitions
 
-* `Algebra.FormallyEtale.adicCompletionHomEquiv`: maps from the completion of a formally étale
-  algebra into a complete algebra are its maps into the reduction of that algebra.
+* {forward}`Algebra.FormallyEtale.adicCompletionHomEquiv`: maps from the completion of a formally
+  étale algebra into a complete algebra are its maps into the reduction of that algebra.
 
 ## References
 
-* F. Wagner, *q-Hodge complexes over the Habiro ring*, arXiv:2510.04782, Theorem 2.9 and its
+* F. Wagner, _q-Hodge complexes over the Habiro ring_, arXiv:2510.04782, Theorem 2.9 and its
   proof, for completed étale lifts along a principal ideal.
 -/
 
@@ -42,9 +45,10 @@ namespace Algebra.FormallyEtale
 variable {R A S : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing S] [Algebra R S]
   [FormallyEtale R A] (I : Ideal R)
 
-/-- For a finitely generated ideal `I` of `R`, a formally étale `R`-algebra `A` and an
-`R`-algebra `S` complete and separated for `I S`, reduction modulo `I S` identifies `R`-algebra
-maps from the `I`-adic completion of `A` to `S` with `R`-algebra maps `A → S ⧸ I S`. -/
+/-- For a finitely generated ideal {lean}`I` of {lean}`R`, a formally étale {lean}`R`-algebra
+{lean}`A` and an {lean}`R`-algebra {lean}`S` complete and separated for $`I S`, reduction modulo
+$`I S` identifies {lean}`R`-algebra maps from the {lean}`I`-adic completion of {lean}`A` to
+{lean}`S` with {lean}`R`-algebra maps $`A \to S / I S`. -/
 noncomputable def adicCompletionHomEquiv (hI : I.FG) [IsAdicComplete (I.map (algebraMap R S)) S] :
     (AdicCompletion (I.map (algebraMap R A)) A →ₐ[R] S) ≃
       (A →ₐ[R] S ⧸ I.map (algebraMap R S)) :=
@@ -52,7 +56,8 @@ noncomputable def adicCompletionHomEquiv (hI : I.FG) [IsAdicComplete (I.map (alg
     ⟨fun _ _ h ↦ FormallyUnramified.adicCompletion_algHom_ext I hI fun x ↦ congr($h x),
       FormallySmooth.exists_adicCompletion_lift I⟩
 
-/-- The bijection `adicCompletionHomEquiv` restricts a map to `A` and reduces it modulo `I S`. -/
+/-- The bijection {name}`adicCompletionHomEquiv` restricts a map to {lean}`A` and reduces it modulo
+$`I S`. -/
 @[simp]
 theorem adicCompletionHomEquiv_apply (hI : I.FG) [IsAdicComplete (I.map (algebraMap R S)) S]
     (h : AdicCompletion (I.map (algebraMap R A)) A →ₐ[R] S) :
@@ -60,7 +65,8 @@ theorem adicCompletionHomEquiv_apply (hI : I.FG) [IsAdicComplete (I.map (algebra
       (Ideal.Quotient.mkₐ R _).comp (h.comp (IsScalarTower.toAlgHom R A _)) :=
   (rfl)
 
-/-- The map out of the completion corresponding to `g : A →ₐ[R] S ⧸ I S` reduces to `g` on `A`. -/
+/-- The map out of the completion corresponding to {lean}`(g : A →ₐ[R] S ⧸ I.map (algebraMap R S))`
+reduces to {lean}`g` on {lean}`A`. -/
 @[simp]
 theorem mk_adicCompletionHomEquiv_symm_apply (hI : I.FG)
     [IsAdicComplete (I.map (algebraMap R S)) S] (g : A →ₐ[R] S ⧸ I.map (algebraMap R S)) (x : A) :

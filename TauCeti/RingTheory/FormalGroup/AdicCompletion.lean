@@ -7,18 +7,22 @@ module
 
 public import TauCeti.RingTheory.FormalGroup.LazardRing.Basic
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal group laws over adic inverse limits
 
-A compatible system of commutative formal group laws over `R ⧸ I ^ n` determines a
-unique commutative law over `AdicCompletion I R`. If `R` is `I`-adically complete,
-this gives a law over `R` itself, with exactly the prescribed reductions.
+A compatible system of commutative formal group laws over $`R / I^n` determines a unique commutative
+law over {lean}`∀ {R : Type} [CommRing R] (I : Ideal R), AdicCompletion I R = AdicCompletion I R`.
+If $`R` is $`I`-adically complete, this gives a law over $`R` itself, with exactly the prescribed
+reductions.
 
-`TauCeti.FormalGroupAdicSystem.completionEquiv` and
-`TauCeti.FormalGroupAdicSystem.completeEquiv` express these assertions as equivalences.
+{forward}`TauCeti.FormalGroupAdicSystem.completionEquiv` and
+{forward}`TauCeti.FormalGroupAdicSystem.completeEquiv` express these assertions as equivalences.
 The construction uses the classifying maps from the Lazard ring and Mathlib's
-`AdicCompletion.liftRingHom`, so compatibility of the full formal group laws, not
+{name}`AdicCompletion.liftRingHom`, so compatibility of the full formal group laws, not
 just their truncations in the coordinate variables, is retained. No finite-generation,
 Noetherian, local-ring, or torsion-freeness hypothesis is required.
 
@@ -28,7 +32,7 @@ coordinate changes with inverse limits of orbit sets.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups*,
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_,
   Bull. Soc. Math. France 94 (1966).
 -/
 
@@ -73,7 +77,7 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- Commutative formal group laws over all the quotients `R ⧸ I ^ n`, compatible
+/-- Commutative formal group laws over all the quotients $`R / I^n`, compatible
 with coefficient reduction. -/
 structure FormalGroupAdicSystem (I : Ideal R) where
   /-- The law at the indicated power of the ideal. -/
@@ -110,7 +114,7 @@ def ofCompletion (I : Ideal R) (F : FormalGroup (AdicCompletion I R)) [F.IsComm]
     ext x
     exact AdicCompletion.factor_evalₐ h x
 
-/-- The law at level `n` is coefficient reduction from the completion. -/
+/-- The law at level {lean}`n` is coefficient reduction from the completion. -/
 @[simp]
 theorem formalGroup_ofCompletion (I : Ideal R)
     (F : FormalGroup (AdicCompletion I R)) [F.IsComm] (n : ℕ) :
@@ -183,7 +187,7 @@ section BaseChange
 
 variable {S T : Type*} [CommRing S] [CommRing T] {J : Ideal S} {K : Ideal T}
 
-/-- Extend coefficients in a system along a ring homomorphism carrying `I` into `J`. -/
+/-- Extend coefficients in a system along a ring homomorphism carrying {lean}`I` into {lean}`J`. -/
 def map (F : FormalGroupAdicSystem I) (f : R →+* S) (hf : I ≤ J.comap f) :
     FormalGroupAdicSystem J where
   formalGroup n := (F.formalGroup n).map (Ideal.quotientMap (J ^ n) f

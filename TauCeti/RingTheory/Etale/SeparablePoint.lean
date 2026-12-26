@@ -14,28 +14,31 @@ import Mathlib.RingTheory.Smooth.Flat
 import Mathlib.RingTheory.Spectrum.Prime.Chevalley
 import Mathlib.RingTheory.Unramified.Field
 import TauCeti.RingTheory.MvPolynomial.SeparablePoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale algebras over affine space have dense separable closed points
 
-Let `B` be an étale algebra over a polynomial ring `k[Xᵢ]` over an arbitrary field `k`. Then the
-maximal ideals of `B` whose residue field is a finite separable extension of `k` are dense in
-`Spec B`; in particular, if `B` is nonzero, such a maximal ideal exists.
+Let $`B` be an étale algebra over a polynomial ring $`k[X_i]` over an arbitrary field $`k`. Then the
+maximal ideals of $`B` whose residue field is a finite separable extension of $`k` are dense in
+$`\operatorname{Spec} B`; in particular, if $`B` is nonzero, such a maximal ideal exists.
 
-For any nonempty open subset `U` of `Spec B`, the image of `U` in affine space is a nonempty open
-subset, so it contains a nonempty basic open `D(h)`. By
-`MvPolynomial.exists_isMaximal_notMem_isSeparable`, `h` avoids some maximal ideal `m` of `k[Xᵢ]`
-whose residue field is a finite separable extension of `k`. Any prime `q ∈ U` lying over `m` is
-maximal with residue field finite and separable over `k[Xᵢ] ⧸ m`, hence over `k`.
+For any nonempty open subset $`U` of $`\operatorname{Spec} B`, the image of $`U` in affine space is
+a nonempty open subset, so it contains a nonempty basic open $`D(h)`. By
+{name}`MvPolynomial.exists_isMaximal_notMem_isSeparable`, $`h` avoids some maximal ideal $`m` of
+$`k[X_i]` whose residue field is a finite separable extension of $`k`. Any prime $`q \in U` lying
+over $`m` is maximal with residue field finite and separable over $`k[X_i] / m`, hence over $`k`.
 
 ## Main results
 
-* `TauCeti.Algebra.Etale.dense_isMaximal_isSeparable`: the maximal ideals of an étale algebra over
-  a polynomial ring over a field `k` whose residue field is a finite separable extension of `k` are
-  dense in its prime spectrum.
-* `TauCeti.Algebra.Etale.exists_isMaximal_isSeparable`: a nonzero étale algebra over a polynomial
-  ring over a field `k` has a maximal ideal whose residue field is a finite separable extension of
-  `k`.
+* {forward}`TauCeti.Algebra.Etale.dense_isMaximal_isSeparable`: the maximal ideals of an étale
+  algebra over a polynomial ring over a field $`k` whose residue field is a finite separable
+  extension of $`k` are dense in its prime spectrum.
+* {forward}`TauCeti.Algebra.Etale.exists_isMaximal_isSeparable`: a nonzero étale algebra over a
+  polynomial ring over a field $`k` has a maximal ideal whose residue field is a finite separable
+  extension of $`k`.
 
 ## References
 
@@ -49,8 +52,8 @@ open MvPolynomial
 
 namespace TauCeti.Algebra
 
-/-- The maximal ideals of an étale algebra over a polynomial ring over a field `k` whose residue
-field is a finite separable extension of `k` are dense in its prime spectrum. -/
+/-- The maximal ideals of an étale algebra over a polynomial ring over a field {lean}`k` whose
+residue field is a finite separable extension of {lean}`k` are dense in its prime spectrum. -/
 theorem Etale.dense_isMaximal_isSeparable (k σ B : Type*) [Field k] [CommRing B] [Algebra k B]
     [Algebra (MvPolynomial σ k) B] [IsScalarTower k (MvPolynomial σ k) B]
     [Algebra.Etale (MvPolynomial σ k) B] :
@@ -80,8 +83,8 @@ theorem Etale.dense_isMaximal_isSeparable (k σ B : Type*) [Field k] [CommRing B
   have := Algebra.FormallyUnramified.isSeparable (R ⧸ m) (B ⧸ q.asIdeal)
   exact ⟨q, hqU, hmax_q, .trans (R ⧸ m) _, .trans k (R ⧸ m) _⟩
 
-/-- A nonzero étale algebra over a polynomial ring over a field `k` has a maximal ideal whose
-residue field is a finite separable extension of `k`. -/
+/-- A nonzero étale algebra over a polynomial ring over a field {lean}`k` has a maximal ideal whose
+residue field is a finite separable extension of {lean}`k`. -/
 theorem Etale.exists_isMaximal_isSeparable (k σ B : Type*) [Field k] [CommRing B] [Nontrivial B]
     [Algebra k B] [Algebra (MvPolynomial σ k) B] [IsScalarTower k (MvPolynomial σ k) B]
     [Algebra.Etale (MvPolynomial σ k) B] :

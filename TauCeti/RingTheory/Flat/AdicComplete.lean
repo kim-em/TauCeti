@@ -13,53 +13,58 @@ import Mathlib.RingTheory.Flat.EquationalCriterion
 import TauCeti.RingTheory.AdicCompletion.Principal
 import TauCeti.RingTheory.Flat.LocalCriterion
 import TauCeti.RingTheory.Ideal.ArtinRees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of adically complete modules from flatness modulo one element
 
-Let `R` be a noetherian ring, `x ∈ R`, and `M` an `R`-module that is `x`-adically complete and on
-which `x` is a nonzerodivisor. If `M ⧸ x M` is flat over `R ⧸ (x)`, then `M` is flat over `R`
-(`Module.Flat.of_flat_quotSMulTop_of_isAdicComplete`), and conversely
-(`Module.flat_quotSMulTop_iff_flat_of_isAdicComplete`).
+Let $`R` be a noetherian ring, $`x \in R`, and $`M` an $`R`-module that is $`x`-adically complete
+and on which $`x` is a nonzerodivisor. If $`M / x M` is flat over $`R / (x)`, then $`M` is flat over
+$`R` ({forward}`Module.Flat.of_flat_quotSMulTop_of_isAdicComplete`), and conversely
+({forward}`Module.flat_quotSMulTop_iff_flat_of_isAdicComplete`).
 
-Nothing is assumed of `M` beyond completeness and `x`-torsion-freeness: it need not be finite
-over `R`, nor a module over any noetherian ring. This is the difference from the local criterion
-`Module.Flat.of_flat_quotSMulTop`, which asks `M` to be a finite module over a noetherian
-`R`-algebra in whose Jacobson radical `x` lies. For `x = p` the criterion reduces flatness of maps
-such as `ℤ_p⟦T⟧ → A_inf` of integral `p`-adic Hodge theory to flatness modulo `p`; there
-`A_inf = W(O_C♭)` is `p`-adically complete and `p`-torsion-free but far from noetherian. Nor is
-`R` assumed complete or `x`-torsion-free.
+Nothing is assumed of $`M` beyond completeness and $`x`-torsion-freeness: it need not be finite over
+$`R`, nor a module over any noetherian ring. This is the difference from the local criterion
+{name}`Module.Flat.of_flat_quotSMulTop`, which asks $`M` to be a finite module over a noetherian
+$`R`-algebra in whose Jacobson radical $`x` lies. For $`x = p` the criterion reduces flatness of
+maps such as $`\mathbb{Z}_p[\![T]\!] \to A_{\inf}` of integral $`p`-adic Hodge theory to flatness
+modulo $`p`; there $`A_{\inf} = W(O_{C^\flat})` is $`p`-adically complete and $`p`-torsion-free but
+far from noetherian. Nor is $`R` assumed complete or $`x`-torsion-free.
 
-Completeness cannot be dropped: for primes `p ≠ q`, the `ℤ`-module `ℤ ⧸ q` is `p`-torsion-free
-and `(ℤ ⧸ q) ⧸ p = 0` is flat over `ℤ ⧸ p`, but `ℤ ⧸ q` is not flat over `ℤ`; it is not
-`p`-adically separated. Regularity cannot be dropped either: `ℤ ⧸ p` is `p`-adically complete and
-`(ℤ ⧸ p) ⧸ p` is flat over the field `ℤ ⧸ p`, but `ℤ ⧸ p` is not flat over `ℤ`.
+Completeness cannot be dropped: for primes $`p \ne q`, the $`\mathbb{Z}`-module $`\mathbb{Z} / q` is
+$`p`-torsion-free and $`(\mathbb{Z} / q) / p = 0` is flat over $`\mathbb{Z} / p`, but
+$`\mathbb{Z} / q` is not flat over $`\mathbb{Z}`; it is not $`p`-adically separated. Regularity
+cannot be dropped either: $`\mathbb{Z} / p` is $`p`-adically complete and $`(\mathbb{Z} / p) / p` is
+flat over the field $`\mathbb{Z} / p`, but $`\mathbb{Z} / p` is not flat over $`\mathbb{Z}`.
 
 ## Implementation notes
 
 The proof is elementary, through the equational criterion for flatness
-(`Module.Flat.of_forall_isTrivialRelation`): a relation `∑ i, f i • v i = 0` in `M` must be shown
-to come from relations `∑ i, f i * a i = 0` in `R`. Call `v : ι → M` *`d`-related to `f`* if it is
-a sum of vectors `fun i ↦ a i • m` with `d ∣ ∑ i, f i * a i`.
+({name}`Module.Flat.of_forall_isTrivialRelation`): a relation $`\sum_i f(i) \cdot v(i) = 0` in $`M`
+must be shown to come from relations $`\sum_i f(i) a(i) = 0` in $`R`. Call $`v : \iota \to M`
+_$`d`-related to $`f`_ if it is a sum of vectors $`i \mapsto a(i) \cdot m` with
+$`d \mid \sum_i f(i) a(i)`.
 
-* Flatness of `M ⧸ x M` writes any `v` with `∑ i, f i • v i ∈ x M` as an `x`-related vector plus
-  `x` times another vector.
-* By induction on `N`, using that `x` is a nonzerodivisor on `M`, any `v` with
-  `∑ i, f i • v i ∈ x ^ N M` is an `x ^ N`-related vector plus `x ^ N` times another vector. The
-  induction step applies the first point to a relation enlarged by the coefficients produced at
+* Flatness of $`M / x M` writes any $`v` with $`\sum_i f(i) \cdot v(i) \in x M` as an $`x`-related
+  vector plus $`x` times another vector.
+* By induction on $`N`, using that $`x` is a nonzerodivisor on $`M`, any $`v` with
+  $`\sum_i f(i) \cdot v(i) \in x^N M` is an $`x^N`-related vector plus $`x^N` times another vector.
+  The induction step applies the first point to a relation enlarged by the coefficients produced at
   the previous step.
-* The Artin–Rees lemma for the ideals `(x)` and `(f i)` of `R` turns `x ^ (c + 1)`-related
-  vectors into `0`-related vectors up to multiples of `x`, for a suitable `c`. So a solution `v`
-  of `∑ i, f i • v i = 0` is a `0`-related vector plus `x` times another solution.
-* The `0`-related vectors are combinations of finitely many generators of the module of relations
-  `{a | ∑ i, f i * a i = 0}`, which is finitely generated because `R` is noetherian. Iterating
-  the previous point writes `v` as such a combination with coefficients given by `x`-adically
-  convergent series in `M`, and completeness of `M` sums them.
+* The Artin–Rees lemma for the ideals $`(x)` and $`(f(i))` of $`R` turns $`x^{c + 1}`-related
+  vectors into $`0`-related vectors up to multiples of $`x`, for a suitable $`c`. So a solution $`v`
+  of $`\sum_i f(i) \cdot v(i) = 0` is a $`0`-related vector plus $`x` times another solution.
+* The $`0`-related vectors are combinations of finitely many generators of the module of relations
+  $`\{a \mid \sum_i f(i) a(i) = 0\}`, which is finitely generated because $`R` is noetherian.
+  Iterating the previous point writes $`v` as such a combination with coefficients given by
+  $`x`-adically convergent series in $`M`, and completeness of $`M` sums them.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128
-  (2018), Remark 4.31 (stated there for `x = p`, with `R` and `M` rings, and proved with
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128
+  (2018), Remark 4.31 (stated there for $`x = p`, with $`R` and $`M` rings, and proved with
   pseudo-coherent complexes).
 -/
 
@@ -73,8 +78,8 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 namespace Flat
 
-/-- The vectors `v : ι → M` which are sums of vectors `fun i ↦ a i • m` with
-`d ∣ ∑ i, f i * a i`. -/
+/-- The vectors $`v : \iota \to M` which are sums of vectors $`i \mapsto a(i) \cdot m` with
+$`d \mid \sum_i f(i) a(i)`. -/
 private def relSpan (d : R) {ι : Type*} [Fintype ι] (f : ι → R) : Submodule R (ι → M) :=
   Submodule.span R {v | ∃ a : ι → R, d ∣ ∑ i, f i * a i ∧ ∃ m : M, v = fun i ↦ a i • m}
 
@@ -82,7 +87,7 @@ private theorem smul_mem_relSpan {d : R} {ι : Type*} [Fintype ι] {f : ι → R
     (ha : d ∣ ∑ i, f i * a i) (m : M) : (fun i ↦ a i • m) ∈ relSpan d f :=
   Submodule.subset_span ⟨a, ha, m, rfl⟩
 
-/-- A vector in `relSpan d f` is a finite sum of generators. -/
+/-- A vector in {lean}`(relSpan d f : Submodule R (ι → M))` is a finite sum of generators. -/
 private theorem exists_eq_sum_of_mem_relSpan {d : R} {ι : Type*} [Fintype ι] {f : ι → R}
     {u : ι → M} (hu : u ∈ relSpan d f) :
     ∃ (n : ℕ) (a : Fin n → ι → R) (m : Fin n → M),
@@ -95,7 +100,7 @@ private theorem exists_eq_sum_of_mem_relSpan {d : R} {ι : Type*} [Fintype ι] {
   ext i
   simp [smul_comm (c t) (a t i)]
 
-/-- The relation `∑ i, f i • u i = 0` holds on `relSpan 0 f`. -/
+/-- The relation {lean}`∑ i, f i • u i = 0` holds on {lean}`(relSpan 0 f : Submodule R (ι → M))`. -/
 private theorem sum_smul_eq_zero_of_mem_relSpan_zero {ι : Type*} [Fintype ι] {f : ι → R}
     {u : ι → M} (hu : u ∈ relSpan 0 f) : ∑ i, f i • u i = 0 := by
   let φ : (ι → M) →ₗ[R] M := ∑ i, f i • LinearMap.proj i
@@ -108,8 +113,10 @@ private theorem sum_smul_eq_zero_of_mem_relSpan_zero {ι : Type*} [Fintype ι] {
 
 variable {x : R}
 
-/-- **Flatness modulo `x`** in terms of relations: if `M ⧸ x M` is flat over `R ⧸ (x)` and
-`∑ i, f i • v i ∈ x M`, then `v` is an `x`-related vector plus `x` times a vector. -/
+/-- *Flatness modulo {lean}`x`* in terms of relations: if $`M / x M` is flat over $`R / (x)` and
+$`\sum_i f(i) \cdot v(i) \in x M`, then {lean}`v` is an {lean}`x`-related vector plus {lean}`x`
+times a vector.
+-/
 private theorem exists_mem_relSpan_of_sum_smul_eq [Flat (R ⧸ Ideal.span {x}) (QuotSMulTop x M)]
     {ι : Type*} [Fintype ι] (f : ι → R) (v : ι → M) {m₀ : M} (hv : ∑ i, f i • v i = x • m₀) :
     ∃ u ∈ relSpan x f, ∃ z : ι → M, v = u + x • z := by
@@ -136,9 +143,9 @@ private theorem exists_mem_relSpan_of_sum_smul_eq [Flat (R ⧸ Ideal.span {x}) (
   · ext i
     simp [(hz i).2]
 
-/-- Substituting an `x`-related solution of the relation enlarged by `b` back into vectors
-`fun i ↦ a t i • m t` with `∑ i, f i * a t i = x ^ N * b t` gives an `x ^ (N + 1)`-related
-vector. -/
+/-- Substituting an {lean}`x`-related solution of the relation enlarged by {lean}`b` back into
+vectors $`i \mapsto a(t, i) \cdot m(t)` with $`\sum_i f(i) a(t, i) = x^N b(t)` gives an
+$`x^{N + 1}`-related vector. -/
 private theorem subst_mem_relSpan {ι : Type*} [Fintype ι] {n N : ℕ} {f : ι → R}
     {a : Fin n → ι → R} {b : Fin n → R} (hb : ∀ t, ∑ i, f i * a t i = x ^ N * b t)
     {U : ι ⊕ Fin n → M} (hU : U ∈ relSpan x (Sum.elim f b)) :
@@ -170,8 +177,10 @@ private theorem subst_mem_relSpan {ι : Type*} [Fintype ι] {n N : ℕ} {f : ι 
     rw [hfa, he, pow_succ, mul_assoc]
   simpa [hΛ] using hle hU
 
-/-- **Flatness modulo `x ^ N`** in terms of relations: under the hypotheses of the criterion, if
-`∑ i, f i • v i ∈ x ^ N M`, then `v` is an `x ^ N`-related vector plus `x ^ N` times a vector. -/
+/-- *Flatness modulo $`x^N`* in terms of relations: under the hypotheses of the criterion, if
+$`\sum_i f(i) \cdot v(i) \in x^N M`, then {lean}`v` is an $`x^N`-related vector plus $`x^N` times a
+vector.
+-/
 private theorem exists_mem_relSpan_pow_of_sum_smul_eq
     [Flat (R ⧸ Ideal.span {x}) (QuotSMulTop x M)] (reg : IsSMulRegular M x) {ι : Type*}
     [Fintype ι] (f : ι → R) (N : ℕ) (v : ι → M) {m₀ : M} (hv : ∑ i, f i • v i = x ^ N • m₀) :
@@ -214,9 +223,10 @@ private theorem exists_mem_relSpan_pow_of_sum_smul_eq
       Finset.sum_add_distrib, mul_smul, pow_succ', smul_comm x]
     abel
 
-/-- Under the hypotheses of the criterion, for fixed `f` there is a single power of `x` past which
-`x ^ N`-related vectors are `0`-related up to multiples of `x` (Artin–Rees); hence a solution `v`
-of `∑ i, f i • v i = 0` is a `0`-related vector plus `x` times another solution. -/
+/-- Under the hypotheses of the criterion, for fixed {lean}`f` there is a single power of {lean}`x`
+past which $`x^N`-related vectors are $`0`-related up to multiples of {lean}`x` (Artin–Rees); hence
+a solution {lean}`v` of {lean}`∑ i, f i • v i = 0` is a $`0`-related vector plus {lean}`x` times
+another solution. -/
 private theorem exists_mem_relSpan_zero [IsNoetherianRing R]
     [Flat (R ⧸ Ideal.span {x}) (QuotSMulTop x M)] (reg : IsSMulRegular M x) {ι : Type*}
     [Fintype ι] (f : ι → R) (v : ι → M) (hv : ∑ i, f i • v i = 0) :
@@ -262,9 +272,10 @@ private theorem exists_mem_relSpan_zero [IsNoetherianRing R]
     exact Finset.sum_congr rfl fun i _ ↦ smul_comm x (f i) (z' i)
   exact ⟨u₀, hu₀, z', reg hz', hsum.symm⟩
 
-/-- **Successive approximation** in an `x`-adically complete module: if every vector satisfying
-`P` is `fun i ↦ ∑ j, g j i • y j` plus `x` times another vector satisfying `P`, then every vector
-satisfying `P` is exactly of the form `fun i ↦ ∑ j, g j i • L j`. -/
+/-- *Successive approximation* in an {lean}`x`-adically complete module: if every vector satisfying
+{lean}`P` is $`i \mapsto \sum_j g(j, i) \cdot y(j)` plus {lean}`x` times another vector satisfying
+{lean}`P`, then every vector satisfying {lean}`P` is exactly of the form
+$`i \mapsto \sum_j g(j, i) \cdot L(j)`. -/
 private theorem exists_eq_sum_smul_of_forall [IsAdicComplete (Ideal.span {x}) M] {ι κ : Type*}
     [Fintype κ] (g : κ → ι → R) (P : (ι → M) → Prop)
     (h : ∀ w, P w → ∃ (y : κ → M) (z : ι → M), P z ∧ w = (fun i ↦ ∑ j, g j i • y j) + x • z)
@@ -300,10 +311,10 @@ private theorem exists_eq_sum_smul_of_forall [IsAdicComplete (Ideal.span {x}) M]
 
 end Flat
 
-/-- **Flatness from flatness modulo one element, for adically complete modules** (Bhatt–Morrow–
-Scholze, *Integral `p`-adic Hodge theory*, Remark 4.31). Let `R` be noetherian and `M` an
-`x`-adically complete `R`-module on which `x` is a nonzerodivisor. If `M ⧸ x M` is flat over
-`R ⧸ (x)`, then `M` is flat over `R`. -/
+/-- *Flatness from flatness modulo one element, for adically complete modules* (Bhatt–Morrow–
+Scholze, _Integral $`p`-adic Hodge theory_, Remark 4.31). Let {lean}`R` be noetherian and {lean}`M`
+an {lean}`x`-adically complete {lean}`R`-module on which {lean}`x` is a nonzerodivisor. If
+$`M / x M` is flat over $`R / (x)`, then {lean}`M` is flat over {lean}`R`. -/
 theorem Flat.of_flat_quotSMulTop_of_isAdicComplete [IsNoetherianRing R] {x : R}
     [IsAdicComplete (Ideal.span {x}) M] (reg : IsSMulRegular M x)
     [Flat (R ⧸ Ideal.span {x}) (QuotSMulTop x M)] : Flat R M := by
@@ -334,8 +345,9 @@ theorem Flat.of_flat_quotSMulTop_of_isAdicComplete [IsNoetherianRing R] {x : R}
       exact ⟨y, z, hz, by ext i; simp [hT]⟩) hv
   exact ⟨k, fun i j ↦ g j i, L, hL, hgK⟩
 
-/-- For a noetherian ring `R` and an `x`-adically complete `R`-module `M` on which `x` is a
-nonzerodivisor, `M ⧸ x M` is flat over `R ⧸ (x)` if and only if `M` is flat over `R`. -/
+/-- For a noetherian ring {lean}`R` and an {lean}`x`-adically complete {lean}`R`-module {lean}`M` on
+which {lean}`x` is a nonzerodivisor, $`M / x M` is flat over $`R / (x)` if and only if {lean}`M` is
+flat over {lean}`R`. -/
 theorem flat_quotSMulTop_iff_flat_of_isAdicComplete [IsNoetherianRing R] {x : R}
     [IsAdicComplete (Ideal.span {x}) M] (reg : IsSMulRegular M x) :
     Flat (R ⧸ Ideal.span {x}) (QuotSMulTop x M) ↔ Flat R M :=

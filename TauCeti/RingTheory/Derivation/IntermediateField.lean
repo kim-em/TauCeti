@@ -8,29 +8,34 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations on generated intermediate fields
 
-If an `R`-derivation `d : Derivation R F M` into an `F`-module vanishes on an intermediate base
-field `E` and maps every generator in `s : Set F` into an `F`-submodule `S`, then `d` maps the
-entire intermediate field `E(s)` into `S`.
+If an $`R`-derivation $`d`, a {name}`Derivation` over $`R` from $`F` to $`M`, into an $`F`-module
+vanishes on an intermediate base field $`E` and maps every generator in $`s`, a {name}`Set` of
+elements of $`F`, into an $`F`-submodule $`S`, then $`d` maps the entire intermediate field $`E(s)`
+into $`S`.
 
 ## Main results
 
-* `Derivation.map_mem_of_mem_adjoin`: derivatives on `IntermediateField.adjoin E s` stay in any
-  `F`-submodule containing the derivatives of `s`, provided `d` vanishes on `E`.
-* `Derivation.ext_of_intermediateField_adjoin_eq_top`: two `R`-derivations out of `F` agreeing
-  on `E` and on a generating set `s` over `E` are equal.
+* {forward}`Derivation.map_mem_of_mem_adjoin`: derivatives on {name}`IntermediateField.adjoin` of
+  $`E` and $`s` stay in any $`F`-submodule containing the derivatives of $`s`, provided $`d`
+  vanishes on $`E`.
+* {forward}`Derivation.ext_of_intermediateField_adjoin_eq_top`: two $`R`-derivations out of $`F`
+  agreeing on $`E` and on a generating set $`s` over $`E` are equal.
 -/
 
 public section
 
 namespace Derivation
 
-/-- If an `R`-derivation `d : Derivation R F M` into an `F`-module vanishes on an intermediate
-field `E` and maps every generator in `s` into an `F`-submodule `S`, then `d` maps the entire
-intermediate field `E(s)` into `S`. -/
+/-- If an {lean}`R`-derivation {lean}`d : Derivation R F M` into an {lean}`F`-module vanishes on an
+intermediate field {lean}`E` and maps every generator in {lean}`s` into an {lean}`F`-submodule
+{lean}`S`, then {lean}`d` maps the entire intermediate field $`E(s)` into {lean}`S`. -/
 theorem map_mem_of_mem_adjoin {R E F M : Type*} [CommRing R] [Field E] [Field F]
     [Algebra R F] [Algebra E F] [AddCommGroup M] [Module R M] [Module F M]
     (d : Derivation R F M) (S : Submodule F M) {s : Set F}
@@ -45,8 +50,9 @@ theorem map_mem_of_mem_adjoin {R E F M : Type*} [CommRing R] [Field E] [Field F]
     rw [d.leibniz_inv]
     exact S.smul_mem _ ha
 
-/-- Two `R`-derivations out of a field `F` into an `F`-module that agree on an intermediate field
-`E` and on a generating set `s` of `F` over `E` are equal. -/
+/-- Two {lean}`R`-derivations out of a field {lean}`F` into an {lean}`F`-module that agree on an
+intermediate field {lean}`E` and on a generating set {lean}`s` of {lean}`F` over {lean}`E` are
+equal. -/
 theorem ext_of_intermediateField_adjoin_eq_top {R E F M : Type*} [CommRing R] [Field E] [Field F]
     [Algebra R F] [Algebra E F] [AddCommGroup M] [Module R M] [Module F M]
     {s : Set F} (hs : IntermediateField.adjoin E s = ⊤) {d₁ d₂ : Derivation R F M}

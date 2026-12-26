@@ -12,56 +12,68 @@ public import TauCeti.RingTheory.DividedPowerAlgebra.Coproduct
 public import TauCeti.RingTheory.DividedPowerAlgebra.TensorMap
 public import TauCeti.LinearAlgebra.TensorPower.Symmetric.BaseChange
 import TauCeti.RingTheory.GradedAlgebra.DecomposeTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Clebsch–Gordan maps
 
-For a module `M` over a commutative ring `R` and `a b j : ℕ`, this file constructs the
-Clebsch–Gordan map of Kings–Loeffler–Zerbes,
-`Γ^{a+b}_R(M) ⊗[R] Γ^j_R(⋀²M) → Γ^{a+j}_R(M) ⊗[R] Γ^{b+j}_R(M)`,
-in the divided-power model of symmetric tensors. With `k = a + j` and `k' = b + j` it is the map
-`CG^{[k,k',j]} : TSym^{k+k'-2j} M ⊗ TSym^j(⋀²M) → TSym^k M ⊗ TSym^{k'} M`: split the first
-argument by the coproduct `Γ^{a+b} → Γ^a ⊗ Γ^b`, and multiply the result by the image of the
-second argument under the map `Γ^j(⋀²M) → Γ^j(M) ⊗ Γ^j(M)` induced by the antisymmetrization
-`x ∧ y ↦ x ⊗ y - y ⊗ x`.
+For a module $`M` over a commutative ring $`R` and $`a, b, j \in \mathbb{N}`, this file constructs
+the Clebsch–Gordan map of Kings–Loeffler–Zerbes,
+$`\Gamma^{a+b}_R(M) \otimes_R \Gamma^j_R(\bigwedge^2 M) \to \Gamma^{a+j}_R(M) \otimes_R \Gamma^{b+j}_R(M)`,
+in the divided-power model of symmetric tensors. With $`k = a + j` and $`k' = b + j` it is the map
+$`\mathrm{CG}^{[k,k',j]} \colon \mathrm{TSym}^{k+k'-2j} M \otimes \mathrm{TSym}^j(\bigwedge^2 M) \to \mathrm{TSym}^k M \otimes \mathrm{TSym}^{k'} M`:
+split the first argument by the coproduct $`\Gamma^{a+b} \to \Gamma^a \otimes \Gamma^b`, and
+multiply the result by the image of the second argument under the map
+$`\Gamma^j(\bigwedge^2 M) \to \Gamma^j(M) \otimes \Gamma^j(M)` induced by the antisymmetrization
+$`x \wedge y \mapsto x \otimes y - y \otimes x`.
 
-That second map sends `dp R j (x ∧ y)` to the `j`-th divided power of the antisymmetric tensor,
-`∑_{p+q=j} (-1)^q p! q! • (x^{[p]} y^{[q]} ⊗ y^{[p]} x^{[q]})`, which is `(x ⊗ y - y ⊗ x)^j / j!`
-whenever `j!` is invertible. This is the normalization of Kings–Loeffler–Zerbes, Definition 5.1.1:
+That second map sends $`\operatorname{dp}(R, j, x \wedge y)` to the $`j`-th divided power of the
+antisymmetric tensor,
+$`\sum_{p+q=j} (-1)^q\, p!\, q! \cdot (x^{[p]} y^{[q]} \otimes y^{[p]} x^{[q]})`, which is
+$`(x \otimes y - y \otimes x)^j / j!` whenever $`j!` is invertible. This is the normalization of
+Kings–Loeffler–Zerbes, Definition 5.1.1:
 the factorials of the explicit formula in the proof of their Proposition 5.1.2 are those of the
-divided power, while the plain power `(x ⊗ y - y ⊗ x)^j` would carry an extra factor `j!`. (Their
-displayed formula has the opposite sign `(-1)^j`, the orientation `y ⊗ x - x ⊗ y`; here the
-antisymmetrization is `x ∧ y ↦ x ⊗ y - y ⊗ x`, as in their construction.) No factorial is
+divided power, while the plain power $`(x \otimes y - y \otimes x)^j` would carry an extra factor
+$`j!`. (Their displayed formula has the opposite sign $`(-1)^j`, the orientation
+$`y \otimes x - x \otimes y`; here the antisymmetrization is
+$`x \wedge y \mapsto x \otimes y - y \otimes x`, as in their construction.) No factorial is
 inverted, so the map is defined over every commutative ring and for every module.
-It commutes with extension of scalars to any commutative `R`-algebra `S`, through the
-identifications of `S ⊗[R] Γ^n_R(M)` with `Γ^n_S(S ⊗[R] M)` and of `S ⊗[R] ⋀²M` with
-`⋀²(S ⊗[R] M)`. In particular it commutes with localization.
+It commutes with extension of scalars to any commutative $`R`-algebra $`S`, through the
+identifications of $`S \otimes_R \Gamma^n_R(M)` with $`\Gamma^n_S(S \otimes_R M)` and of
+$`S \otimes_R \bigwedge^2 M` with $`\bigwedge^2(S \otimes_R M)`. In particular it commutes with
+localization.
 
-For a free module of rank two, `⋀²M` is the determinant line and `Γ^j(⋀²M)` its `j`-th power,
-so currying the map in its second argument gives
-`CG^{[k,k',j]} : TSym^{k+k'-2j} M → TSym^k M ⊗ TSym^{k'} M ⊗ det(M)^{-j}`.
+For a free module of rank two, $`\bigwedge^2 M` is the determinant line and
+$`\Gamma^j(\bigwedge^2 M)` its $`j`-th power, so currying the map in its second argument gives
+$`\mathrm{CG}^{[k,k',j]} \colon \mathrm{TSym}^{k+k'-2j} M \to \mathrm{TSym}^k M \otimes \mathrm{TSym}^{k'} M \otimes \det(M)^{-j}`.
 
 ## Main declarations
 
-* `TauCeti.DividedPowerAlgebra.clebschGordan R M a b j`: the Clebsch–Gordan map.
-* `TauCeti.DividedPowerAlgebra.mapIncl_clebschGordan_tmul`: inside `Γ_R(M) ⊗[R] Γ_R(M)` it is the
-  coproduct multiplied by the divided powers of the antisymmetric tensor.
-* `TauCeti.DividedPowerAlgebra.mapIncl_clebschGordan_dp_tmul_dp`: its value on
-  `dp R (a + b) z ⊗ dp R j (x ∧ y)`.
-* `homogeneousToTensorProduct_comp_mapHomogeneousSubmodule_antisymmetrizeTwo_comp_map`:
+* {forward}`TauCeti.DividedPowerAlgebra.clebschGordan` (of $`R`, $`M`, $`a`, $`b`, $`j`): the
+  Clebsch–Gordan map.
+* {forward}`TauCeti.DividedPowerAlgebra.mapIncl_clebschGordan_tmul`: inside
+  $`\Gamma_R(M) \otimes_R \Gamma_R(M)` it is the coproduct multiplied by the divided powers of the
+  antisymmetric tensor.
+* {forward}`TauCeti.DividedPowerAlgebra.mapIncl_clebschGordan_dp_tmul_dp`: its value on
+  $`\operatorname{dp}(R, a + b, z) \otimes \operatorname{dp}(R, j, x \wedge y)`.
+* {forward}`homogeneousToTensorProduct_comp_mapHomogeneousSubmodule_antisymmetrizeTwo_comp_map`:
   naturality of the divided powers of the antisymmetric tensor.
-* `TauCeti.DividedPowerAlgebra.clebschGordan_comp_map`: equivariance under linear maps of `M`.
-* `TauCeti.TensorPower.symmetricTensorsClebschGordan R M a b j`: the same map on invariant tensors
-  `TSym = TensorPower.symmetricTensors` of a projective module, through Roby's comparison.
-* `TauCeti.TensorPower.symmetricTensorsClebschGordan_comp_map`: its equivariance under linear maps
-  of projective modules.
-* `TauCeti.DividedPowerAlgebra.clebschGordan_comp_baseChange` and
-  `TauCeti.TensorPower.symmetricTensorsClebschGordan_comp_baseChange`: compatibility of the two
-  maps with extension of scalars.
+* {forward}`TauCeti.DividedPowerAlgebra.clebschGordan_comp_map`: equivariance under linear maps
+  of $`M`.
+* {forward}`TauCeti.TensorPower.symmetricTensorsClebschGordan` (of $`R`, $`M`, $`a`, $`b`, $`j`):
+  the same map on invariant tensors $`\mathrm{TSym}` = {name}`TensorPower.symmetricTensors`
+  of a projective module, through Roby's comparison.
+* {forward}`TauCeti.TensorPower.symmetricTensorsClebschGordan_comp_map`: its equivariance under
+  linear maps of projective modules.
+* {forward}`TauCeti.DividedPowerAlgebra.clebschGordan_comp_baseChange` and
+  {forward}`TauCeti.TensorPower.symmetricTensorsClebschGordan_comp_baseChange`: compatibility of
+  the two maps with extension of scalars.
 
 ## References
 
-* [G. Kings, D. Loeffler, S. L. Zerbes, *Rankin–Eisenstein classes for modular forms*,
+* [G. Kings, D. Loeffler, S. L. Zerbes, _Rankin–Eisenstein classes for modular forms_,
   §5.1](https://arxiv.org/abs/1501.03289v2)
 -/
 
@@ -81,11 +93,12 @@ variable {R : Type u} [CommRing R] {M N : Type*} [AddCommGroup M] [Module R M]
 local notation "Γₙ" => homogeneousSubmodule (R := R) (M := M)
 
 variable (R M) in
-/-- The integral Clebsch–Gordan map `Γ^{a+b}_R(M) ⊗[R] Γ^j_R(⋀²M) → Γ^{a+j}_R(M) ⊗[R] Γ^{b+j}_R(M)`
+/-- The integral Clebsch–Gordan map
+$`\Gamma^{a+b}_R(M) \otimes_{R} \Gamma^j_R(\bigwedge^2 M) \to \Gamma^{a+j}_R(M) \otimes_{R} \Gamma^{b+j}_R(M)`
 of Kings–Loeffler–Zerbes. It splits its first argument by the coproduct
-`homogeneousCoproduct R M a b` and multiplies, in both factors, by the image of its second argument
-under the map induced by the antisymmetrization `x ∧ y ↦ x ⊗ y - y ⊗ x`
-(`mapIncl_clebschGordan_tmul`). -/
+{lean}`homogeneousCoproduct R M a b` and multiplies, in both factors, by the image of its second
+argument under the map induced by the antisymmetrization
+$`x \land y \mapsto x \otimes y - y \otimes x` ({forward}`mapIncl_clebschGordan_tmul`). -/
 def clebschGordan (a b j : ℕ) :
     Γₙ (a + b) ⊗[R] homogeneousSubmodule (R := R) (M := ⋀[R]^2 M) j →ₗ[R]
       Γₙ (a + j) ⊗[R] Γₙ (b + j) :=
@@ -96,9 +109,10 @@ def clebschGordan (a b j : ℕ) :
         (homogeneousToTensorProduct R M M j ∘ₗ
           mapHomogeneousSubmodule exteriorPower.antisymmetrizeTwo j)
 
-/-- Inside `Γ_R(M) ⊗[R] Γ_R(M)`, the Clebsch–Gordan map multiplies the coproduct of its first
-argument by the image of its second argument under `Γ(⋀²M) → Γ(M ⊗ M) → Γ(M) ⊗ Γ(M)`, the
-divided powers of the antisymmetric tensor. -/
+/-- Inside $`\Gamma_R(M) \otimes_{R} \Gamma_R(M)`, the Clebsch–Gordan map multiplies the coproduct
+of its first argument by the image of its second argument under
+$`\Gamma(\bigwedge^2 M) \to \Gamma(M \otimes M) \to \Gamma(M) \otimes \Gamma(M)`, the divided powers
+of the antisymmetric tensor. -/
 theorem mapIncl_clebschGordan_tmul (a b j : ℕ) (t : Γₙ (a + b))
     (s : homogeneousSubmodule (R := R) (M := ⋀[R]^2 M) j) :
     mapIncl _ _ (clebschGordan R M a b j (t ⊗ₜ s)) =
@@ -108,9 +122,10 @@ theorem mapIncl_clebschGordan_tmul (a b j : ℕ) (t : Γₙ (a + b))
     LinearEquiv.coe_toLinearMap, TauCeti.DirectSum.mapIncl_map_lift_gMulLHom, LinearMap.comp_apply,
     mapIncl_homogeneousToTensorProduct, coe_mapHomogeneousSubmodule_apply]
 
-/-- The value of the Clebsch–Gordan map on `dp R (a + b) z ⊗ dp R j (x ∧ y)`: the coproduct
-`dp R a z ⊗ dp R b z` multiplied by the `j`-th divided power of `x ⊗ y - y ⊗ x`,
-`∑_{p+q=j} (-1)^q p! q! • (x^{[p]} y^{[q]} ⊗ y^{[p]} x^{[q]})`. -/
+/-- The value of the Clebsch–Gordan map on $`dp R (a + b) z \otimes dp R j (x \land y)`: the
+coproduct $`dp R a z \otimes dp R b z` multiplied by the {lean}`j`-th divided power of
+$`x \otimes y - y \otimes x`,
+$`\sum_{p+q=j} (-1)^q p! q! \cdot (x^{[p]} y^{[q]} \otimes y^{[p]} x^{[q]})`. -/
 theorem mapIncl_clebschGordan_dp_tmul_dp (a b j : ℕ) (z x y : M) :
     mapIncl _ _ (clebschGordan R M a b j
         (⟨dp R (a + b) z, dp_mem_homogeneousSubmodule _ _⟩ ⊗ₜ
@@ -128,8 +143,9 @@ theorem mapIncl_clebschGordan_dp_tmul_dp (a b j : ℕ) (z x y : M) :
     mul_assoc, Nat.mul_comm p.2.factorial]
 
 /-- The divided powers of the antisymmetric tensor are natural: the map
-`Γ^j_R(⋀²M) → Γ^j_R(M) ⊗[R] Γ^j_R(M)` through which `clebschGordan` acts on its second argument
-commutes with the maps induced by a linear map `f : M → N`, acting on `⋀²M` through `⋀²f`. -/
+$`\Gamma^j_R(\bigwedge^2 M) \to \Gamma^j_R(M) \otimes_{R} \Gamma^j_R(M)` through which
+{name}`clebschGordan` acts on its second argument commutes with the maps induced by a linear map
+$`f : M \to N`, acting on $`\bigwedge^2 M` through $`\bigwedge^2 f`. -/
 theorem homogeneousToTensorProduct_comp_mapHomogeneousSubmodule_antisymmetrizeTwo_comp_map
     (j : ℕ) (f : M →ₗ[R] N) :
     homogeneousToTensorProduct R N N j ∘ₗ
@@ -143,7 +159,7 @@ theorem homogeneousToTensorProduct_comp_mapHomogeneousSubmodule_antisymmetrizeTw
     homogeneousToTensorProduct_comp_mapHomogeneousSubmodule, LinearMap.comp_assoc]
 
 /-- The Clebsch–Gordan map is equivariant: it commutes with the maps induced by a linear map
-`f : M → N`, acting on `⋀²M` through `⋀²f`. -/
+$`f : M \to N`, acting on $`\bigwedge^2 M` through $`\bigwedge^2 f`. -/
 theorem clebschGordan_comp_map (a b j : ℕ) (f : M →ₗ[R] N) :
     clebschGordan R N a b j ∘ₗ TensorProduct.map (mapHomogeneousSubmodule f (a + b))
         (mapHomogeneousSubmodule (exteriorPower.map 2 f) j) =
@@ -173,8 +189,9 @@ section BaseChange
 
 open TensorProduct.AlgebraTensorModule in
 /-- The divided powers of the antisymmetric tensor commute with extension of scalars to a
-commutative `R`-algebra `S`: `⋀²` and `Γ^j` are identified with their scalar extensions by
-Mathlib's `exteriorPower.baseChangeEquiv` and by `baseChangeHomogeneousEquiv`. -/
+commutative {lean}`R`-algebra {lean}`S`: $`\bigwedge^2` and $`\Gamma^j` are identified with their
+scalar extensions by Mathlib's {name}`exteriorPower.baseChangeEquiv` and by
+{name}`baseChangeHomogeneousEquiv`. -/
 theorem homogeneousToTensorProduct_comp_mapHomogeneousSubmodule_antisymmetrizeTwo_comp_baseChange
     (S : Type*) [CommRing S] [Algebra R S] (j : ℕ) :
     homogeneousToTensorProduct S (S ⊗[R] M) (S ⊗[R] M) j ∘ₗ
@@ -196,10 +213,11 @@ theorem homogeneousToTensorProduct_comp_mapHomogeneousSubmodule_antisymmetrizeTw
   simp only [LinearMap.comp_assoc]
 
 open TensorProduct.AlgebraTensorModule in
-/-- The Clebsch–Gordan map commutes with extension of scalars to a commutative `R`-algebra `S`:
-the homogeneous divided powers of `M` and of `⋀²M` are identified with their scalar extensions
-by `baseChangeHomogeneousEquiv` and Mathlib's `exteriorPower.baseChangeEquiv`, and scalar
-extension is distributed over the tensor factors of the source and of the target. -/
+/-- The Clebsch–Gordan map commutes with extension of scalars to a commutative {lean}`R`-algebra
+{lean}`S`: the homogeneous divided powers of {lean}`M` and of $`\bigwedge^2 M` are identified with
+their scalar extensions by {name}`baseChangeHomogeneousEquiv` and Mathlib's
+{name}`exteriorPower.baseChangeEquiv`, and scalar extension is distributed over the tensor factors
+of the source and of the target. -/
 theorem clebschGordan_comp_baseChange (S : Type*) [CommRing S] [Algebra R S] (a b j : ℕ) :
     clebschGordan S (S ⊗[R] M) a b j ∘ₗ
         TensorProduct.map (baseChangeHomogeneousEquiv R M S (a + b)).toLinearMap
@@ -248,8 +266,9 @@ variable {R : Type u} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
 variable (R M) in
 /-- The integral Clebsch–Gordan map
-`TSym^{a+b}(M) ⊗[R] TSym^j(⋀²M) → TSym^{a+j}(M) ⊗[R] TSym^{b+j}(M)` on invariant tensors of a
-projective module, transported from `clebschGordan` through Roby's comparison. -/
+$`\operatorname{TSym}^{a+b}(M) \otimes_{R} \operatorname{TSym}^j(\bigwedge^2 M) \to \operatorname{TSym}^{a+j}(M) \otimes_{R} \operatorname{TSym}^{b+j}(M)`
+on invariant tensors of a projective module, transported from {name}`clebschGordan` through Roby's
+comparison. -/
 def symmetricTensorsClebschGordan (a b j : ℕ) :
     symmetricTensors R M (a + b) ⊗[R] symmetricTensors R (⋀[R]^2 M) j →ₗ[R]
       symmetricTensors R M (a + j) ⊗[R] symmetricTensors R M (b + j) :=
@@ -280,8 +299,9 @@ theorem symmetricTensorsClebschGordan_comp_map_symmetricTensorMap (a b j : ℕ) 
         clebschGordan R M a b j :=
   TensorProduct.ext' (symmetricTensorsClebschGordan_symmetricTensorMap_tmul a b j)
 
-/-- The Clebsch–Gordan map on invariant tensors is equivariant: it commutes with the maps induced
-by a linear map `f : M → N` of projective modules, acting on `⋀²M` through `⋀²f`. -/
+/-- The Clebsch–Gordan map on invariant tensors is equivariant: it commutes with the maps induced by
+a linear map $`f : M \to N` of projective modules, acting on $`\bigwedge^2 M` through
+$`\bigwedge^2 f`. -/
 theorem symmetricTensorsClebschGordan_comp_map {N : Type*} [AddCommGroup N] [Module R N]
     [Module.Projective R N] (a b j : ℕ) (f : M →ₗ[R] N) :
     symmetricTensorsClebschGordan R N a b j ∘ₗ
@@ -300,10 +320,10 @@ theorem symmetricTensorsClebschGordan_comp_map {N : Type*} [AddCommGroup N] [Mod
 
 open TensorProduct.AlgebraTensorModule in
 /-- The Clebsch–Gordan map on invariant tensors of a projective module commutes with extension of
-scalars to a commutative `R`-algebra `S`: the invariant tensors of `M` and of `⋀²M` are
-identified with their scalar extensions by `symmetricTensorsBaseChangeEquiv` and Mathlib's
-`exteriorPower.baseChangeEquiv`, and scalar extension is distributed over the tensor factors of
-the source and of the target. -/
+scalars to a commutative {lean}`R`-algebra {lean}`S`: the invariant tensors of {lean}`M` and of
+$`\bigwedge^2 M` are identified with their scalar extensions by
+{name}`symmetricTensorsBaseChangeEquiv` and Mathlib's {name}`exteriorPower.baseChangeEquiv`, and
+scalar extension is distributed over the tensor factors of the source and of the target. -/
 theorem symmetricTensorsClebschGordan_comp_baseChange (S : Type*) [CommRing S] [Algebra R S]
     (a b j : ℕ) :
     symmetricTensorsClebschGordan S (S ⊗[R] M) a b j ∘ₗ

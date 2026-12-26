@@ -7,16 +7,24 @@ module
 
 public import TauCeti.RingTheory.FilteredAlgebra.Exp.Map
 public import TauCeti.RingTheory.FilteredAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed exponentials in completed tensor products
 
 Over rational algebras, the completed tensor inclusions
-`AlgFiltration.includeLeftCompletion` and `AlgFiltration.includeRightCompletion` commute with the
-completed exponential of `TauCeti.RingTheory.FilteredAlgebra.Exp.Basic`; both are instances of the
-naturality lemma `AlgFiltration.mapCompletion_completedExp`. Since the two inclusions have
-commuting images, the completed tensor `exp x ⊗̂ exp y` is the exponential of
-`x ⊗̂ 1 + 1 ⊗̂ y` (`AlgFiltration.completedTensor_completedExp`).
+{name (full := TauCeti.AlgFiltration.includeLeftCompletion)}`AlgFiltration.includeLeftCompletion`
+and
+{name (full := TauCeti.AlgFiltration.includeRightCompletion)}`AlgFiltration.includeRightCompletion`
+commute with the completed exponential of {module}`TauCeti.RingTheory.FilteredAlgebra.Exp.Basic`;
+both are instances of the naturality lemma
+{name (full := TauCeti.AlgFiltration.mapCompletion_completedExp)}`AlgFiltration.mapCompletion_completedExp`.
+Since the two inclusions have commuting images, the completed tensor
+$`\exp(x) \mathbin{\hat{\otimes}} \exp(y)` is the exponential of
+$`x \mathbin{\hat{\otimes}} 1 + 1 \mathbin{\hat{\otimes}} y`
+({forward (full := TauCeti.AlgFiltration.completedTensor_completedExp)}`AlgFiltration.completedTensor_completedExp`).
 -/
 
 public section
@@ -52,7 +60,8 @@ theorem includeRightCompletion_completedExp [Algebra ℚ B] (y : G.completionIde
   exact G.mapCompletion_completedExp (F.tensorProduct R G) _ id monotone_id _
     (F.ideal_le_comap_includeRight R G 1) y
 
-/-- The completed tensor `exp x ⊗̂ exp y` is the exponential of `x ⊗̂ 1 + 1 ⊗̂ y`. -/
+/-- The completed tensor $`\exp(x) \mathbin{\hat{\otimes}} \exp(y)` is the exponential of
+$`x \mathbin{\hat{\otimes}} 1 + 1 \mathbin{\hat{\otimes}} y`. -/
 theorem completedTensor_completedExp [Algebra ℚ B] (x : F.completionIdeal 1)
     (y : G.completionIdeal 1) :
     F.completedTensor R G (F.completedExp x) (G.completedExp y) =

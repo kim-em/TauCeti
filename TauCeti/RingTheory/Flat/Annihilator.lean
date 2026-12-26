@@ -9,17 +9,20 @@ public import TauCeti.RingTheory.Ideal.TensorProduct
 public import TauCeti.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 
+set_option doc.verso true
+
 /-!
 # Annihilators under flat scalar extension
 
 Flat extension of scalars preserves the annihilator of a finite module. The finite
 generation hypothesis permits testing annihilation on a finite family, whose tensor
 product commutes with its product of targets. The cyclic statement applies to the
-element `1 ⊗ₜ m`, without any finiteness hypothesis on the ambient module.
+element $`1 \otimes m`, without any finiteness hypothesis on the ambient module.
 
-Together with right exactness of scalar extension, the finite-module formula also shows that
-flat scalar extension preserves the annihilator of a finite cokernel, and of a finite quotient
-`M ⧸ Q`, whose scalar extension is the quotient of `S ⊗[R] M` by `Q.baseChange S`.
+Together with right exactness of scalar extension, the finite-module formula also shows that flat
+scalar extension preserves the annihilator of a finite cokernel, and of a finite quotient $`M / Q`,
+whose scalar extension is the quotient of $`S \otimes_{R} M` by {name}`Submodule.baseChange` of $`Q`
+to $`S`.
 
 These formulas identify the scheme theoretic support of a finite module after flat
 base change. The main result is Stacks Project, Lemma 10.40.4,
@@ -72,9 +75,9 @@ theorem annihilator_flat_baseChange [Module.Flat R S] [Module.Finite R M] :
   rw [← Submodule.annihilator_top, ← span_one_tmul_eq_top (A := S) hg,
     annihilator_flat_baseChange_generators, hg, Submodule.annihilator_top]
 
-/-- Flat scalar extension preserves the annihilator of the element `1 ⊗ₜ m`.
+/-- Flat scalar extension preserves the annihilator of the element $`1 \otimes m`.
 The ambient module need not be finite. The element annihilator is expressed in the
-canonical `Ideal.torsionOf` normal form. -/
+canonical {name}`Ideal.torsionOf` normal form. -/
 @[simp]
 theorem element_annihilator_flat_baseChange [Module.Flat R S] (m : M) :
     Ideal.torsionOf S (S ⊗[R] M) ((1 : S) ⊗ₜ[R] m) =
@@ -110,8 +113,8 @@ variable {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommGroup M] [Module R M]
 
 /-- Flat scalar extension preserves the annihilator of a finite quotient: the annihilator of
-`(S ⊗[R] M) ⧸ Q.baseChange S` is the extension of that of `M ⧸ Q`. Only the quotient need be
-finite, not `M` or `Q`. -/
+{lean}`(S ⊗[R] M) ⧸ Q.baseChange S` is the extension of that of $`M / Q`. Only the quotient need be
+finite, not {lean}`M` or {lean}`Q`. -/
 @[simp]
 theorem quotient_annihilator_flat_baseChange [Module.Flat R S] (Q : Submodule R M)
     [Module.Finite R (M ⧸ Q)] :

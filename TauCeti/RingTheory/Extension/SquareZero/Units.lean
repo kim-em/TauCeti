@@ -10,34 +10,51 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.RingTheory.Extension.SquareZero.Basic
 import Mathlib.Algebra.Homology.ShortComplex.Ab
 import TauCeti.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The units short exact sequence of a square-zero extension
 
-For a square-zero extension `0 → M → E → B → 0` of commutative `A`-algebras
-(`TauCeti.SquareZeroExtension`), the map `m ↦ 1 + ι m` embeds `M` into `Eˣ`, and an element of
-`E` is a unit iff its image in `B` is a unit. This yields the short exact sequence
-`0 → M → Eˣ → Bˣ → 1`, which splits as `Multiplicative M × Bˣ ≃* Eˣ` when `E` splits.
+For a square-zero extension $`0 \to M \to E \to B \to 0` of commutative $`A`-algebras
+({name}`TauCeti.SquareZeroExtension`), the map $`m \mapsto 1 + \iota m` embeds $`M` into $`E^x`, and
+an element of $`E` is a unit iff its image in $`B` is a unit. This yields the short exact sequence
+$`0 \to M \to E^x \to B^x \to 1`, which splits as
+$`\operatorname{Multiplicative}(M) \times B^x \simeq_{*} E^x` when $`E` splits.
 
 ## Main definitions and results
 
-* `TauCeti.SquareZeroExtension.oneAdd`, `val_oneAdd_neg`, `oneAdd_add`, `oneAddMulHom`,
-  `oneAddMulHom_ofAdd`, `oneAddHom`: the map `m ↦ 1 + E.ι m` into `E.Ringˣ` (with inverse
-  `1 - E.ι m`) and its group-law lemmas.
-* `TauCeti.SquareZeroExtension.isLocalHom_π`, `unitsMap_eq_one_iff`,
-  `exact_oneAddHom_unitsMap`, `oneAdd_injective`, `oneAddHom_injective`, `unitsMap_surjective`:
-  exactness of `0 → M → Eˣ → Bˣ → 1`.
-* `TauCeti.SquareZeroExtension.Splitting.unitsHom`, `Splitting.unitsHom_injective`,
-  `Splitting.unitsHom_surjective`, `Splitting.unitsEquiv`: `Multiplicative M × Bˣ ≃* E.Ringˣ`.
-* `TauCeti.SquareZeroExtension.unitsShortComplex`, `unitsShortComplex_shortExact`: the short exact
-  sequence in `AddCommGrpCat`.
+* {forward}`TauCeti.SquareZeroExtension.oneAdd`,
+  {forward (full := TauCeti.SquareZeroExtension.val_oneAdd_neg)}`val_oneAdd_neg`,
+  {forward (full := TauCeti.SquareZeroExtension.oneAdd_add)}`oneAdd_add`,
+  {forward (full := TauCeti.SquareZeroExtension.oneAddMulHom)}`oneAddMulHom`,
+  {forward (full := TauCeti.SquareZeroExtension.oneAddMulHom_ofAdd)}`oneAddMulHom_ofAdd`,
+  {forward (full := TauCeti.SquareZeroExtension.oneAddHom)}`oneAddHom`: the map
+  $`m \mapsto 1 + \iota(m)` into the units of {name}`TauCeti.SquareZeroExtension.Ring` of $`E` (with
+  inverse $`1 - \iota(m)`) and its group-law lemmas.
+* {forward}`TauCeti.SquareZeroExtension.isLocalHom_π`,
+  {forward (full := TauCeti.SquareZeroExtension.unitsMap_eq_one_iff)}`unitsMap_eq_one_iff`,
+  {forward (full := TauCeti.SquareZeroExtension.exact_oneAddHom_unitsMap)}`exact_oneAddHom_unitsMap`,
+  {forward (full := TauCeti.SquareZeroExtension.oneAdd_injective)}`oneAdd_injective`,
+  {forward (full := TauCeti.SquareZeroExtension.oneAddHom_injective)}`oneAddHom_injective`,
+  {forward (full := TauCeti.SquareZeroExtension.unitsMap_surjective)}`unitsMap_surjective`:
+  exactness of $`0 \to M \to E^x \to B^x \to 1`.
+* {forward}`TauCeti.SquareZeroExtension.Splitting.unitsHom`,
+  {forward (full := TauCeti.SquareZeroExtension.Splitting.unitsHom_injective)}`Splitting.unitsHom_injective`,
+  {forward (full := TauCeti.SquareZeroExtension.Splitting.unitsHom_surjective)}`Splitting.unitsHom_surjective`,
+  {forward (full := TauCeti.SquareZeroExtension.Splitting.unitsEquiv)}`Splitting.unitsEquiv`:
+  $`\operatorname{Multiplicative}(M) \times B^x \simeq_{*} E^x`.
+* {forward}`TauCeti.SquareZeroExtension.unitsShortComplex`,
+  {forward (full := TauCeti.SquareZeroExtension.unitsShortComplex_shortExact)}`unitsShortComplex_shortExact`:
+  the short exact sequence in {name}`AddCommGrpCat`.
 
 ## Attribution
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/PointClass/ProjectiveNonvanishing.lean` (`New.Variety.thickeningOver.oneSubMu`
-and `New.Variety.thickeningOver.shortExact_oneSubMu`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit 647eeedb4f,
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Cohomology/PointClass/ProjectiveNonvanishing.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f/src/Lib/Cohomology/PointClass/ProjectiveNonvanishing.lean)
+(the source's definition of the map oneSubMu and the source's short-exactness lemma for that map).
 -/
 
 public section
@@ -49,7 +66,8 @@ section General
 variable {A : Type u} {B : Type v} {M : Type t} [CommRing A] [CommRing B] [Algebra A B]
   [AddCommGroup M] [Module B M] (E : SquareZeroExtension.{w} A B M)
 
-/-- The unit `1 + E.ι m` of a square-zero extension, with explicit inverse `1 - E.ι m`. -/
+/-- The unit {lean}`1 + E.ι m` of a square-zero extension, with explicit inverse {lean}`1 - E.ι m`.
+-/
 def oneAdd (m : M) : E.Ringˣ where
   val := 1 + E.ι m
   inv := 1 - E.ι m
@@ -60,7 +78,7 @@ def oneAdd (m : M) : E.Ringˣ where
 @[simp] theorem val_inv_oneAdd (m : M) : ((E.oneAdd m)⁻¹ : E.Ringˣ).val = 1 - E.ι m := (rfl)
 theorem val_oneAdd_neg (m : M) : (E.oneAdd (-m) : E.Ring) = 1 - E.ι m := by simp [sub_eq_add_neg]
 
-/-- The group homomorphism `Multiplicative M →* E.Ringˣ` sending `m` to `1 + E.ι m`. -/
+/-- The group homomorphism {lean}`Multiplicative M →* E.Ringˣ` sending $`m` to $`1 + \iota(m)`. -/
 def oneAddMulHom : Multiplicative M →* E.Ringˣ where
   toFun m := E.oneAdd (Multiplicative.toAdd m)
   map_one' := Units.ext (by simp)
@@ -81,7 +99,8 @@ theorem oneAdd_add (m n : M) : E.oneAdd (m + n) = E.oneAdd m * E.oneAdd n := by
 @[simp] theorem oneAdd_neg (m : M) : E.oneAdd (-m) = (E.oneAdd m)⁻¹ := by
   simpa using E.oneAddMulHom.map_inv (Multiplicative.ofAdd m)
 
-/-- The additive group homomorphism `M →+ Additive E.Ringˣ` sending `m` to `1 + E.ι m`. -/
+/-- The additive group homomorphism {lean}`M →+ Additive E.Ringˣ` sending $`m` to $`1 + \iota(m)`.
+-/
 def oneAddHom : M →+ Additive E.Ringˣ := E.oneAddMulHom.toAdditiveRight
 
 @[simp] theorem oneAddHom_apply (m : M) : E.oneAddHom m = Additive.ofMul (E.oneAdd m) := (rfl)
@@ -103,7 +122,7 @@ theorem oneAddHom_injective : Function.Injective E.oneAddHom :=
     (Units.map (E.π : E.Ring →* B)).toAdditive.comp E.oneAddHom = 0 :=
   AddMonoidHom.ext fun m ↦ by simp
 
-/-- A unit of `E.Ring` maps to `1` in `Bˣ` iff it is of the form `1 + E.ι m`. -/
+/-- A unit of {lean}`E.Ring` maps to $`1` in $`B^x` iff it is of the form $`1 + \iota(m)`. -/
 theorem unitsMap_eq_one_iff (u : E.Ringˣ) :
     Units.map (E.π : E.Ring →* B) u = 1 ↔ ∃ m : M, E.oneAdd m = u := by
   refine ⟨fun hu ↦ ?_, fun ⟨m, hm⟩ ↦ hm ▸ E.unitsMap_oneAdd m⟩
@@ -113,7 +132,7 @@ theorem unitsMap_eq_one_iff (u : E.Ringˣ) :
   obtain ⟨m, hm⟩ := (E.exact (u.val - 1)).mp hπ
   exact ⟨m, Units.ext (by simp [hm])⟩
 
-/-- The projection `E.π` is a local homomorphism, since its kernel has square zero. -/
+/-- The projection {lean}`E.π` is a local homomorphism, since its kernel has square zero. -/
 instance isLocalHom_π : IsLocalHom E.π := by
   have h : IsLocalHom (E.π : E.Ring →+* B) :=
     RingHom.isLocalHom_of_surjective_of_isNilpotent_ker (E.π : E.Ring →+* B) E.π_surjective
@@ -122,13 +141,13 @@ instance isLocalHom_π : IsLocalHom E.π := by
         exact ⟨2, by rw [pow_two, E.ι_mul_ι]⟩
   exact ⟨fun x hx ↦ h.map_nonunit x (by simpa using hx)⟩
 
-/-- The projection `E.Ringˣ →* Bˣ` is surjective. -/
+/-- The projection {lean}`E.Ringˣ →* Bˣ` is surjective. -/
 theorem unitsMap_surjective :
     Function.Surjective (Units.map (E.π : E.Ring →* B)) := by
   simpa using IsLocalRing.surjective_units_map_of_local_ringHom (E.π : E.Ring →+* B)
     E.π_surjective (isLocalHom_toRingHom E.π)
 
-/-- Exactness of `M → Additive E.Ringˣ → Additive Bˣ`. -/
+/-- Exactness of {lean}`M → Additive E.Ringˣ → Additive Bˣ`. -/
 theorem exact_oneAddHom_unitsMap :
     Function.Exact E.oneAddHom (Units.map (E.π : E.Ring →* B)).toAdditive :=
   fun u ↦ (E.unitsMap_eq_one_iff (Additive.toMul u)).trans <|
@@ -137,12 +156,12 @@ theorem exact_oneAddHom_unitsMap :
 
 variable {E}
 
-/-- Morphisms of square-zero extensions intertwine `oneAdd`. -/
+/-- Morphisms of square-zero extensions intertwine {name}`oneAdd`. -/
 @[simp] theorem Hom.unitsMap_oneAdd {F : SquareZeroExtension.{w} A B M} (f : Hom E F) (m : M) :
     Units.map (f.toAlgHom : E.Ring →* F.Ring) (E.oneAdd m) = F.oneAdd m :=
   Units.ext (by simp)
 
-/-- The group homomorphism `Multiplicative M × Bˣ →* E.Ringˣ` induced by a splitting. -/
+/-- The group homomorphism {lean}`Multiplicative M × Bˣ →* E.Ringˣ` induced by a splitting. -/
 def Splitting.unitsHom (s : E.Splitting) : Multiplicative M × Bˣ →* E.Ringˣ :=
   E.oneAddMulHom.coprod (Units.map (s.toAlgHom : B →* E.Ring))
 
@@ -176,7 +195,7 @@ theorem Splitting.unitsHom_surjective (s : E.Splitting) : Function.Surjective s.
     obtain ⟨m, hm⟩ := (E.unitsMap_eq_one_iff _).mp hker
     exact ⟨(Multiplicative.ofAdd m, b), by simp [hm]⟩
 
-/-- A splitting decomposes `E.Ringˣ` as `Multiplicative M × Bˣ`. -/
+/-- A splitting decomposes {lean}`E.Ringˣ` as {lean}`Multiplicative M × Bˣ`. -/
 noncomputable def Splitting.unitsEquiv (s : E.Splitting) : Multiplicative M × Bˣ ≃* E.Ringˣ :=
   MulEquiv.ofBijective s.unitsHom ⟨s.unitsHom_injective, s.unitsHom_surjective⟩
 
@@ -204,7 +223,7 @@ section ShortComplex
 variable {A : Type u} {B M : Type w} [CommRing A] [CommRing B] [Algebra A B]
   [AddCommGroup M] [Module B M] (E : SquareZeroExtension.{w} A B M)
 
-/-- The short complex `M → Additive E.Ringˣ → Additive Bˣ` in `AddCommGrpCat`. -/
+/-- The short complex {lean}`M → Additive E.Ringˣ → Additive Bˣ` in {name}`AddCommGrpCat`. -/
 -- Exposed so that the objects and maps of the short complex are definitionally available.
 @[expose, simps]
 def unitsShortComplex : ShortComplex AddCommGrpCat.{w} where
@@ -215,7 +234,9 @@ def unitsShortComplex : ShortComplex AddCommGrpCat.{w} where
   g := AddCommGrpCat.ofHom (Units.map (E.π : E.Ring →* B)).toAdditive
   zero := AddCommGrpCat.hom_ext E.unitsMap_comp_oneAddHom
 
-/-- The short complex `0 → M → Additive E.Ringˣ → Additive Bˣ → 0` is short exact. -/
+/-- The short complex
+$`0 \to M \to \operatorname{Additive}(E^x) \to \operatorname{Additive}(B^x) \to 0` is short exact.
+-/
 theorem unitsShortComplex_shortExact : E.unitsShortComplex.ShortExact := by
   have : Mono E.unitsShortComplex.f :=
     (AddCommGrpCat.mono_iff_injective _).mpr E.oneAddHom_injective

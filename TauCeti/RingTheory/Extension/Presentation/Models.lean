@@ -6,25 +6,28 @@ Authors: Axel Delaval, Jie Xu, Shitan Xu
 module
 
 public import Mathlib.RingTheory.Extension.Presentation.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated models of finitely presented algebras
 
-A finitely presented algebra over `A` is obtained by base change from a finitely presented
-algebra over a finitely generated `R`-subalgebra of `A`. This is the affine approximation
-step for spreading out finitely presented algebras. For `R = ℤ`, finite generation makes
+A finitely presented algebra over $`A` is obtained by base change from a finitely presented
+algebra over a finitely generated $`R`-subalgebra of $`A`. This is the affine approximation
+step for spreading out finitely presented algebras. For $`R = \mathbb{Z}`, finite generation makes
 the coefficient subalgebra Noetherian by the Hilbert basis theorem.
 
-* `Algebra.FinitePresentation.exists_subalgebra_fg_isPushout_and_subset_range` also lifts a
+* {forward}`Algebra.FinitePresentation.exists_subalgebra_fg_isPushout_and_subset_range` also lifts a
   prescribed finite set of elements to the model.
-* `Algebra.FinitePresentation.exists_isNoetherianRing_and_map_one_tmul_eq` lifts a finite family
-  to a model over a Noetherian ring.
+* {forward}`Algebra.FinitePresentation.exists_isNoetherianRing_and_map_one_tmul_eq` lifts a finite
+  family to a model over a Noetherian ring.
 
 The coefficient-model argument adapts
-`Algebra.IsStandardSmoothOfRelativeDimension.exists_subalgebra_fg` from
-`Mathlib.RingTheory.Smooth.NoetherianDescent` (Judith Ludwig and Christian Merten) to
-finitely presented algebras. It uses `Algebra.Presentation.ModelOfHasCoeffs` and
-`Algebra.Presentation.tensorModelOfHasCoeffsEquiv`.
+{name (scope := "Mathlib.RingTheory.Smooth.NoetherianDescent")}`Algebra.IsStandardSmoothOfRelativeDimension.exists_subalgebra_fg`
+from {module -checked}`Mathlib.RingTheory.Smooth.NoetherianDescent` (Judith Ludwig and Christian
+Merten) to finitely presented algebras. It uses {name}`Algebra.Presentation.ModelOfHasCoeffs` and
+{name}`Algebra.Presentation.tensorModelOfHasCoeffsEquiv`.
 
 ## References
 

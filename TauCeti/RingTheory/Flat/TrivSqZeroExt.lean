@@ -12,20 +12,24 @@ import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import Mathlib.RingTheory.Filtration
 import Mathlib.RingTheory.Ideal.Pure
 import TauCeti.RingTheory.Ideal.Pure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonflatness of trivial square-zero extensions
 
-Over a Noetherian local ring `R` which is not a field, `TrivSqZeroExt R (R ⧸ 𝔪)` is not flat:
-its direct summand `R ⧸ 𝔪` would be flat, making `𝔪` idempotent and hence zero by Krull's
+Over a Noetherian local ring $`R` which is not a field,
+$`\operatorname{TrivSqZeroExt}(R, R / \mathfrak{m})` is not flat: its direct summand
+$`R / \mathfrak{m}` would be flat, making $`\mathfrak{m}` idempotent and hence zero by Krull's
 intersection theorem.
 
 ## Main results
 
-* `TrivSqZeroExt.not_flat`: over a Noetherian local ring that is not a field,
-  `TrivSqZeroExt R (R ⧸ 𝔪)` is not flat.
-* `TauCeti.not_flat_fstHom`: the projection from a trivial square-zero extension by a nonzero
-  module is not flat, by `RingHom.not_flat_of_surjective_of_ker_le_jacobson`.
+* {forward}`TrivSqZeroExt.not_flat`: over a Noetherian local ring that is not a field,
+  $`\operatorname{TrivSqZeroExt}(R, R / \mathfrak{m})` is not flat.
+* {forward}`TauCeti.not_flat_fstHom`: the projection from a trivial square-zero extension by a
+  nonzero module is not flat, by {name}`RingHom.not_flat_of_surjective_of_ker_le_jacobson`.
 -/
 
 public section
@@ -36,7 +40,8 @@ namespace TrivSqZeroExt
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- Over a Noetherian local ring which is not a field, `TrivSqZeroExt R (R ⧸ 𝔪)` is not flat. -/
+/-- Over a Noetherian local ring which is not a field,
+$`\operatorname{TrivSqZeroExt}(R, R / \mathfrak{m})` is not flat. -/
 theorem not_flat [IsNoetherianRing R] (h : ¬ IsField R) :
     ¬ Module.Flat R (TrivSqZeroExt R (R ⧸ maximalIdeal R)) := fun _ ↦ by
   -- The direct summand `R ⧸ 𝔪` would be flat, making `𝔪` idempotent and hence zero.

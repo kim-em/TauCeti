@@ -10,31 +10,36 @@ public import TauCeti.RingTheory.Etale.Normal
 import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
 import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
 import TauCeti.RingTheory.Polynomial.ScaleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normality of local rings that are ind-étale over a normal ring
 
-Let `A` be a local ring that is ind-étale over a ring `R`, and let `𝔭` be the prime of `R` under
-the maximal ideal of `A`. If the local ring `R_𝔭` is an integrally closed domain, then so is `A`.
-Henselizations and strict henselizations of a local ring are local and ind-étale over it, so they
-are integrally closed domains when the local ring is (Stacks, Lemma 10.156.6 (06DI)).
+Let $`A` be a local ring that is ind-étale over a ring $`R`, and let $`\mathfrak{p}` be the prime of
+$`R` under the maximal ideal of $`A`. If the local ring $`R_{\mathfrak{p}}` is an integrally closed
+domain, then so is $`A`. Henselizations and strict henselizations of a local ring are local and
+ind-étale over it, so they are integrally closed domains when the local ring is (Stacks, Lemma
+10.156.6 (06DI)).
 
-The argument is stagewise. Write `A` as a filtered colimit of étale `R`-algebras `D`, with maps
-`g : D → A`, and let `𝔮 = g⁻¹(𝔪_A)`. Since `g` is an `R`-algebra map, `𝔮` lies over `𝔭`, so the
-local ring `D_𝔮` is an integrally closed domain (Stacks, Lemma 10.163.9 (033C), in the form
-`TauCeti.Algebra.Etale.isDomain_localization_atPrime_of_localization_under`). Elements of `D`
-outside `𝔮` become units in `A`, so `g` factors through `D_𝔮`. A relation `a * b = 0`, or an
-equation of integral dependence of `a / b` over `A`, is a finite polynomial condition on finitely
-many elements, so it already holds at some stage `D`
-(`TauCeti.Algebra.IndEtale.exists_etale_aeval_eq_zero`); it is then resolved in `D_𝔮` and the
-resolution is carried to `A`.
+The argument is stagewise. Write $`A` as a filtered colimit of étale $`R`-algebras $`D`, with maps
+$`g : D \to A`, and let $`\mathfrak{q} = g^{-1}(\mathfrak{m}_A)`. Since $`g` is an $`R`-algebra map,
+$`\mathfrak{q}` lies over $`\mathfrak{p}`, so the local ring $`D_{\mathfrak{q}}` is an integrally
+closed domain (Stacks, Lemma 10.163.9 (033C), in the form
+{name}`TauCeti.Algebra.Etale.isDomain_localization_atPrime_of_localization_under`). Elements of $`D`
+outside $`\mathfrak{q}` become units in $`A`, so $`g` factors through $`D_{\mathfrak{q}}`. A
+relation $`a \cdot b = 0`, or an equation of integral dependence of $`a / b` over $`A`, is a finite
+polynomial condition on finitely many elements, so it already holds at some stage $`D`
+({name}`TauCeti.Algebra.IndEtale.exists_etale_aeval_eq_zero`); it is then resolved in
+$`D_{\mathfrak{q}}` and the resolution is carried to $`A`.
 
 ## Main results
 
-* `TauCeti.Algebra.IndEtale.isDomain_of_isLocalRing`: a local ring ind-étale over `R` is a domain
-  when `R_𝔭` is an integrally closed domain.
-* `TauCeti.Algebra.IndEtale.isIntegrallyClosed_of_isLocalRing`: under the same hypotheses, it is
-  integrally closed.
+* {forward}`TauCeti.Algebra.IndEtale.isDomain_of_isLocalRing`: a local ring ind-étale over $`R` is a
+  domain when $`R_{\mathfrak{p}}` is an integrally closed domain.
+* {forward}`TauCeti.Algebra.IndEtale.isIntegrallyClosed_of_isLocalRing`: under the same hypotheses,
+  it is integrally closed.
 
 ## References
 
@@ -56,12 +61,14 @@ section Stage
 
 variable {D : Type*} [CommRing D] [_root_.Algebra R D] (g : D →ₐ[R] A)
 
-/-- The map `g : D → A` into a local ring sends the complement of `g⁻¹(𝔪_A)` to units. -/
+/-- The map $`g : D \to A` into a local ring sends the complement of $`g^{-1}(\mathfrak{m}_A)` to
+units. -/
 private theorem isUnit_of_mem_primeCompl (s : ((maximalIdeal A).comap (g : D →+* A)).primeCompl) :
     IsUnit (g s) :=
   notMem_maximalIdeal.mp s.property
 
-/-- The map `D_𝔮 → A` through which `g : D → A` factors, for `𝔮 = g⁻¹(𝔪_A)`. -/
+/-- The map $`D_{\mathfrak{q}} \to A` through which $`g : D \to A` factors, for
+$`\mathfrak{q} = g^{-1}(\mathfrak{m}_A)`. -/
 private noncomputable def localizationLift :
     Localization.AtPrime ((maximalIdeal A).comap (g : D →+* A)) →+* A :=
   IsLocalization.lift (isUnit_of_mem_primeCompl g)
@@ -73,8 +80,9 @@ private theorem localizationLift_algebraMap (d : D) :
 variable [_root_.Algebra.Etale R D] [IsDomain (Localization.AtPrime ((maximalIdeal A).under R))]
   [IsIntegrallyClosed (Localization.AtPrime ((maximalIdeal A).under R))]
 
-/-- For an étale `R`-algebra `D` with an `R`-algebra map `g : D → A`, the localization of `D` at
-`g⁻¹(𝔪_A)` is an integrally closed domain when that of `R` at the prime under `𝔪_A` is. -/
+/-- For an étale {lean}`R`-algebra {lean}`D` with an {lean}`R`-algebra map $`g : D \to A`, the
+localization of {lean}`D` at $`g^{-1}(\mathfrak{m}_A)` is an integrally closed domain when that of
+{lean}`R` at the prime under $`\mathfrak{m}_A` is. -/
 private theorem isDomain_and_isIntegrallyClosed_localization :
     IsDomain (Localization.AtPrime ((maximalIdeal A).comap (g : D →+* A))) ∧
       IsIntegrallyClosed (Localization.AtPrime ((maximalIdeal A).comap (g : D →+* A))) := by
@@ -91,10 +99,11 @@ private theorem isDomain_and_isIntegrallyClosed_localization :
   exact ⟨Etale.isDomain_localization_atPrime_of_localization_under R _,
     Etale.isIntegrallyClosed_localization_atPrime_of_localization_under R _⟩
 
-/-- **Integral dependence is resolved at an étale stage.** Let `g : D → A` be an `R`-algebra map
-from an étale `R`-algebra. If `u / v` is a root of a monic polynomial `q` over `D`, in the
-denominator-free form `(q.scaleRoots v)(u) = 0`, then `g v` divides `g u` in `A`: `v` divides `u`
-in the normal domain `D_𝔮`, `𝔮 = g⁻¹(𝔪_A)`, through which `g` factors. -/
+/-- *Integral dependence is resolved at an étale stage.* Let $`g : D \to A` be an {lean}`R`-algebra
+map from an étale {lean}`R`-algebra. If $`u / v` is a root of a monic polynomial {lean}`q` over
+{lean}`D`, in the denominator-free form {lean}`(q.scaleRoots v).eval u = 0`, then {lean}`g v`
+divides {lean}`g u` in {lean}`A`: {lean}`v` divides {lean}`u` in the normal domain
+$`D_{\mathfrak{q}}`, $`\mathfrak{q} = g^{-1}(\mathfrak{m}_A)`, through which {lean}`g` factors. -/
 private theorem map_dvd_map_of_eval_scaleRoots_eq_zero {q : D[X]} (hq : q.Monic) {u v : D}
     (h : (q.scaleRoots v).eval u = 0) : g v ∣ g u := by
   obtain ⟨_, _⟩ := isDomain_and_isIntegrallyClosed_localization g
@@ -106,10 +115,11 @@ private theorem map_dvd_map_of_eval_scaleRoots_eq_zero {q : D[X]} (hq : q.Monic)
 
 end Stage
 
-/-- **Integral dependence descends to an étale stage.** If `a / b` is a root of a monic polynomial
-`p` over `A`, in the denominator-free form `(p.scaleRoots b)(a) = 0`, then so is `u / v` for a monic
-`q` over an étale `R`-algebra `D` with an `R`-algebra map `g : D → A` sending `u` to `a` and `v`
-to `b`. The equation is a polynomial condition on `a`, `b` and the lower coefficients of `p`. -/
+/-- *Integral dependence descends to an étale stage.* If $`a / b` is a root of a monic polynomial
+{lean}`p` over {lean}`A`, in the denominator-free form {lean}`(p.scaleRoots b).eval a = 0`, then so
+is $`u / v` for a monic $`q` over an étale {lean}`R`-algebra $`D` with an {lean}`R`-algebra map
+$`g : D \to A` sending $`u` to {lean}`a` and $`v` to {lean}`b`. The equation is a polynomial
+condition on {lean}`a`, {lean}`b` and the lower coefficients of {lean}`p`. -/
 private theorem exists_etale_eval_scaleRoots_eq_zero [IndEtale R A] {p : A[X]} (hp : p.Monic)
     {a b : A} (hab : (p.scaleRoots b).eval a = 0) :
     ∃ (D : Type u) (_ : CommRing D) (_ : _root_.Algebra R D) (_ : _root_.Algebra.Etale R D)
@@ -158,9 +168,9 @@ variable [IndEtale R A] [IsDomain (Localization.AtPrime ((maximalIdeal A).under 
 
 variable (R A) in
 include R in
-/-- **Local rings ind-étale over a normal ring are domains.** Let `A` be a local ring which is
-ind-étale over `R`. If the localization of `R` at the prime under the maximal ideal of `A` is an
-integrally closed domain, then `A` is a domain. -/
+/-- *Local rings ind-étale over a normal ring are domains.* Let {lean}`A` be a local ring which is
+ind-étale over {lean}`R`. If the localization of {lean}`R` at the prime under the maximal ideal of
+{lean}`A` is an integrally closed domain, then {lean}`A` is a domain. -/
 @[stacks 06DI "domain part, for local rings ind-étale over a normal ring"]
 theorem isDomain_of_isLocalRing : IsDomain A := by
   have : NoZeroDivisors A := ⟨fun {a b} hab ↦ by
@@ -181,9 +191,9 @@ theorem isDomain_of_isLocalRing : IsDomain A := by
 
 variable (R A) in
 include R in
-/-- **Local rings ind-étale over a normal ring are integrally closed.** Let `A` be a local ring
-which is ind-étale over `R`. If the localization of `R` at the prime under the maximal ideal of
-`A` is an integrally closed domain, then `A` is an integrally closed domain. -/
+/-- *Local rings ind-étale over a normal ring are integrally closed.* Let {lean}`A` be a local ring
+which is ind-étale over {lean}`R`. If the localization of {lean}`R` at the prime under the maximal
+ideal of {lean}`A` is an integrally closed domain, then {lean}`A` is an integrally closed domain. -/
 @[stacks 06DI "for local rings ind-étale over a normal ring"]
 theorem isIntegrallyClosed_of_isLocalRing : IsIntegrallyClosed A := by
   have := isDomain_of_isLocalRing R A

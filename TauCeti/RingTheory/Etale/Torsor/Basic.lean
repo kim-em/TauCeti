@@ -11,29 +11,33 @@ public import TauCeti.RingTheory.Invariant.Free
 public import Mathlib.RingTheory.IsTensorProduct
 import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
 public import TauCeti.RingTheory.Invariant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale torsors under a finite group
 
-Let a finite group `G` act on a commutative `A`-algebra `B` by `A`-algebra automorphisms. Then `B`
-is a *finite étale `G`-torsor over `A`* (`TauCeti.Algebra.IsFiniteEtaleTorsor G A B`) if `B` is a
-finite étale, faithfully flat `A`-algebra and the Galois map
+Let a finite group $`G` act on a commutative $`A`-algebra $`B` by $`A`-algebra automorphisms. Then
+$`B` is a _finite étale $`G`-torsor over $`A`_ ({forward}`TauCeti.Algebra.IsFiniteEtaleTorsor` $`G`
+$`A` $`B`) if $`B` is a finite étale, faithfully flat $`A`-algebra and the Galois map
 
-  `B ⊗[A] B → (G → B)`,  `b ⊗ b' ↦ (b * g • b')_g`
+  $`B \otimes_{A} B \to (G \to B)`,  $`b \otimes b' \mapsto (b \cdot g \cdot b')_g`
 
-(`TauCeti.MulSemiringAction.tensorToPi`) is bijective. Geometrically, `Spec B → Spec A` is a
-torsor under the constant finite group scheme `G`: it is finite étale and surjective, and
-`Spec B ×_{Spec A} Spec B` is the disjoint union of `|G|` copies of `Spec B`. Faithful flatness is
-part of the definition; it excludes the zero algebra over a nonzero ring, which has a bijective
-Galois map for every `G`. Over a field, the torsors are the nonzero finite étale algebras with
-bijective Galois map, and those that are fields are exactly the finite Galois extensions with
-Galois group `G`.
+({name}`TauCeti.MulSemiringAction.tensorToPi`) is bijective. Geometrically,
+$`\operatorname{Spec} B \to \operatorname{Spec} A` is a torsor under the constant finite group
+scheme $`G`: it is finite étale and surjective, and
+$`\operatorname{Spec} B \times_{\operatorname{Spec} A} \operatorname{Spec} B` is the disjoint union
+of $`|G|` copies of $`\operatorname{Spec} B`. Faithful flatness is part of the definition; it
+excludes the zero algebra over a nonzero ring, which has a bijective Galois map for every $`G`. Over
+a field, the torsors are the nonzero finite étale algebras with bijective Galois map, and those that
+are fields are exactly the finite Galois extensions with Galois group $`G`.
 
-Torsors are stable under base change, so a torsor over `A` gives a torsor over every
-`A`-algebra `A'`, for instance over a localization, a residue field or a completion of `A`. A
-torsor `B'` under `G'` mapping equivariantly from a torsor `B` under a quotient `G` of `G'` is a
-torsor over `B` under the kernel. This splits a torsor along a quotient of its group into two
-stages, `A → B` under `G` and `B → B'` under the kernel, as for a tower of Galois extensions.
+Torsors are stable under base change, so a torsor over $`A` gives a torsor over every $`A`-algebra
+$`A'`, for instance over a localization, a residue field or a completion of $`A`. A torsor $`B'`
+under $`G'` mapping equivariantly from a torsor $`B` under a quotient $`G` of $`G'` is a torsor over
+$`B` under the kernel. This splits a torsor along a quotient of its group into two stages,
+$`A \to B` under $`G` and $`B \to B'` under the kernel, as for a tower of Galois extensions.
 
 Finite étale torsors are the levels of the towers of finite étale covers used to split every
 finite étale algebra over a ring and to build its universal cover, as in Scholze's construction of
@@ -41,42 +45,47 @@ the perfectoid cover of an analytic adic space by a tower of finite étale torso
 
 ## Main definitions
 
-* `TauCeti.Algebra.IsFiniteEtaleTorsor G A B`: `B` is a finite étale `G`-torsor over `A`.
-* `TauCeti.Algebra.IsGaloisAlgebra`: a finite étale torsor over a field.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor` $`G` $`A` $`B`: $`B` is a finite étale $`G`-torsor
+  over $`A`.
+* {forward}`TauCeti.Algebra.IsGaloisAlgebra`: a finite étale torsor over a field.
 
 ## Main results
 
-* `TauCeti.Algebra.isFiniteEtaleTorsor_iff`: `B` is a finite étale `G`-torsor over `A` if and only
-  if `A → B` is injective, `A` is the ring of invariants, and the action is free, i.e. for each
-  `g ≠ 1` the elements `g • b - b` generate the unit ideal (Chase–Harrison–Rosenberg).
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.isInvariant`: the ring of invariants of a torsor is `A`.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.isGaloisGroup`: over a nonzero ring, `G` is a Galois group
-  of `B` over `A` in Mathlib's sense.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.rankAtStalk_eq_card`: a torsor has constant rank `|G|`.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.of_mulEquiv_algEquiv`,
-  `TauCeti.Algebra.IsFiniteEtaleTorsor.of_algEquiv`: torsors are invariant under equivariant
-  isomorphisms of algebras.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.baseChange`: for every ring map `A → A'`, `A' ⊗[A] B` is a
-  `G`-torsor over `A'`, with `G` acting on the right factor.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.of_isPushout`: the same for any base change `B'` of `B`
-  along `A → A'` (`Algebra.IsPushout A A' B B'`) with a compatible action of `G`.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.of_surjective`: if `B` is a `G`-torsor and `B'` a
-  `G'`-torsor over `A`, an `A`-algebra map `B → B'` equivariant along a surjection `π : G' → G`
-  makes `B'` a torsor over `B` under the kernel of `π`.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.iff_field`: over a field, a torsor is a nonzero finite
-  étale algebra with bijective Galois map.
-* `TauCeti.Algebra.isGaloisAlgebra_iff`: the field criterion using the Galois map as an
-  algebra homomorphism over the base field, via `AlgHom.restrictScalars`.
-* `TauCeti.Algebra.IsFiniteEtaleTorsor.iff_isGaloisGroup`,
-  `TauCeti.Algebra.IsFiniteEtaleTorsor.iff_isGalois`: for a field extension `L / K`, `L` is a
-  `G`-torsor over `K` if and only if `G` is a Galois group of `L / K`, if and only if `L / K` is
-  Galois and `G` maps isomorphically onto `Gal(L / K)`.
+* {forward}`TauCeti.Algebra.isFiniteEtaleTorsor_iff`: $`B` is a finite étale $`G`-torsor over $`A`
+  if and only if $`A \to B` is injective, $`A` is the ring of invariants, and the action is free,
+  i.e. for each $`g \ne 1` the elements $`g \cdot b - b` generate the unit ideal
+  (Chase–Harrison–Rosenberg).
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.isInvariant`: the ring of invariants of a torsor is
+  $`A`.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.isGaloisGroup`: over a nonzero ring, $`G` is a
+  Galois group of $`B` over $`A` in Mathlib's sense.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.rankAtStalk_eq_card`: a torsor has constant rank
+  $`|G|`.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.of_mulEquiv_algEquiv`,
+  {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.of_algEquiv`: torsors are invariant under
+  equivariant isomorphisms of algebras.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.baseChange`: for every ring map $`A \to A'`,
+  $`A' \otimes_{A} B` is a $`G`-torsor over $`A'`, with $`G` acting on the right factor.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.of_isPushout`: the same for any base change $`B'` of
+  $`B` along $`A \to A'` ({name}`Algebra.IsPushout` $`A` $`A'` $`B` $`B'`) with a compatible action
+  of $`G`.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.of_surjective`: if $`B` is a $`G`-torsor and $`B'` a
+  $`G'`-torsor over $`A`, an $`A`-algebra map $`B \to B'` equivariant along a surjection
+  $`\pi : G' \to G` makes $`B'` a torsor over $`B` under the kernel of $`\pi`.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.iff_field`: over a field, a torsor is a nonzero
+  finite étale algebra with bijective Galois map.
+* {forward}`TauCeti.Algebra.isGaloisAlgebra_iff`: the field criterion using the Galois map as an
+  algebra homomorphism over the base field, via {name}`AlgHom.restrictScalars`.
+* {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.iff_isGaloisGroup`,
+  {forward}`TauCeti.Algebra.IsFiniteEtaleTorsor.iff_isGalois`: for a field extension $`L / K`, $`L`
+  is a $`G`-torsor over $`K` if and only if $`G` is a Galois group of $`L / K`, if and only if
+  $`L / K` is Galois and $`G` maps isomorphically onto $`\operatorname{Gal}(L / K)`.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, Theorem 1.3.
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 15.3 and the proof of Proposition 15.4.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, Theorem 1.3.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 15.3 and the proof of Proposition 15.4.
 -/
 
 public section
@@ -88,9 +97,11 @@ namespace TauCeti.Algebra
 variable (G A B : Type*) [Group G] [CommRing A] [CommRing B] [Algebra A B]
   [MulSemiringAction G B] [SMulCommClass G A B]
 
-/-- `B` is a *finite étale `G`-torsor* over `A`: a finite étale, faithfully flat `A`-algebra whose
-Galois map `B ⊗[A] B → (G → B)`, `b ⊗ b' ↦ (b * g • b')_g`, is bijective. Geometrically,
-`Spec B → Spec A` is a torsor under the constant finite group scheme `G`. -/
+/-- {lean}`B` is a _finite étale {lean}`G`-torsor_ over {lean}`A`: a finite étale, faithfully flat
+{lean}`A`-algebra whose Galois map $`B \otimes_{A} B \to (G \to B)`,
+$`b \otimes b' \mapsto (b \cdot g \cdot b')_g`, is bijective. Geometrically,
+$`\operatorname{Spec} B \to \operatorname{Spec} A` is a torsor under the constant finite group
+scheme {lean}`G`. -/
 class IsFiniteEtaleTorsor [Finite G] : Prop where
   etale : Algebra.Etale A B
   finite : Module.Finite A B
@@ -115,9 +126,9 @@ instance isInvariant [h : IsFiniteEtaleTorsor G A B] : Algebra.IsInvariant A B G
 
 end IsFiniteEtaleTorsor
 
-/-- **Chase–Harrison–Rosenberg.** `B` is a finite étale `G`-torsor over `A` if and only if
-`A → B` is injective, `A` is the ring of invariants, and the action is free: for each `g ≠ 1` the
-elements `g • b - b` generate the unit ideal of `B`. -/
+/-- *Chase–Harrison–Rosenberg.* {lean}`B` is a finite étale {lean}`G`-torsor over {lean}`A` if and
+only if $`A \to B` is injective, {lean}`A` is the ring of invariants, and the action is free: for
+each $`g \ne 1` the elements $`g \cdot b - b` generate the unit ideal of {lean}`B`. -/
 theorem isFiniteEtaleTorsor_iff : IsFiniteEtaleTorsor G A B ↔
     FaithfulSMul A B ∧ Algebra.IsInvariant A B G ∧
       ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun b : B ↦ g • b - b) = ⊤ := by
@@ -136,8 +147,9 @@ instance (priority := 100) of_subsingleton [Subsingleton A] : IsFiniteEtaleTorso
   refine isFiniteEtaleTorsor_iff.mpr ⟨⟨fun {_ _} _ ↦ Subsingleton.elim _ _⟩,
     ⟨fun b _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩, fun _ _ ↦ Subsingleton.elim _ _⟩
 
-/-- Over a nonzero ring, a finite étale torsor under `G` makes `G` a Galois group of `B` over `A`.
-Over the zero ring this fails for every nontrivial `G`, whose action is then not faithful. -/
+/-- Over a nonzero ring, a finite étale torsor under {lean}`G` makes {lean}`G` a Galois group of
+{lean}`B` over {lean}`A`. Over the zero ring this fails for every nontrivial {lean}`G`, whose action
+is then not faithful. -/
 instance isGaloisGroup [Nontrivial A] [h : IsFiniteEtaleTorsor G A B] : IsGaloisGroup G A B := by
   -- The action is faithful: for a nonidentity element acting trivially, the differences
   -- `g • b - b` would generate the zero ideal rather than the unit ideal.
@@ -153,8 +165,8 @@ instance isGaloisGroup [Nontrivial A] [h : IsFiniteEtaleTorsor G A B] : IsGalois
   rw [h0, Ideal.span_singleton_eq_bot.mpr rfl] at hspan
   exact bot_ne_top hspan
 
-/-- A finite étale `G`-torsor has rank `|G|` at every prime of the base: its stalk rank
-`Module.rankAtStalk` is constantly `Nat.card G`. -/
+/-- A finite étale {lean}`G`-torsor has rank $`|G|` at every prime of the base: its stalk rank
+{name}`Module.rankAtStalk` is constantly {lean}`Nat.card G`. -/
 theorem rankAtStalk_eq_card [h : IsFiniteEtaleTorsor G A B] (p : PrimeSpectrum A) :
     Module.rankAtStalk (R := A) B p = Nat.card G := by
   have := h.finite
@@ -170,10 +182,11 @@ theorem rankAtStalk_eq_card [h : IsFiniteEtaleTorsor G A B] (p : PrimeSpectrum A
     Module.rankAtStalk_eq_finrank_of_free]
   simp [Nat.card_eq_fintype_card]
 
-/-- **Transport of a torsor along an equivariant isomorphism.** Let `B` be a finite étale
-`G`-torsor over `A`, and let a finite group `H` act on an `A`-algebra `C`. An isomorphism of
-algebras `e : C ≃ₐ[A] B` that is equivariant along a group isomorphism `φ : H ≃* G`, i.e.
-`e (h • c) = φ h • e c`, makes `C` a finite étale `H`-torsor over `A`. -/
+/-- *Transport of a torsor along an equivariant isomorphism.* Let {lean}`B` be a finite étale
+{lean}`G`-torsor over {lean}`A`, and let a finite group {lean}`H` act on an {lean}`A`-algebra
+{lean}`C`. An isomorphism of algebras {lean}`e : C ≃ₐ[A] B` that is equivariant along a group
+isomorphism {lean}`φ : H ≃* G`, i.e. $`e (h \cdot c) = \varphi h \cdot e c`, makes {lean}`C` a
+finite étale {lean}`H`-torsor over {lean}`A`. -/
 theorem of_mulEquiv_algEquiv {H C : Type*} [Group H] [Finite H] [CommRing C] [Algebra A C]
     [MulSemiringAction H C] [SMulCommClass H A C] [h : IsFiniteEtaleTorsor G A B] (φ : H ≃* G)
     (e : C ≃ₐ[A] B) (he : ∀ (k : H) (c : C), e (k • c) = φ k • e c) :
@@ -194,8 +207,8 @@ theorem of_mulEquiv_algEquiv {H C : Type*} [Group H] [Finite H] [CommRing C] [Al
   rw [← Function.Bijective.of_comp_iff' eG.bijective, ← hcomp]
   exact h.bijective_tensorToPi.comp (Algebra.TensorProduct.congr e e).bijective
 
-/-- A `G`-equivariant isomorphism of algebras carries finite étale `G`-torsors to finite étale
-`G`-torsors. -/
+/-- A {lean}`G`-equivariant isomorphism of algebras carries finite étale {lean}`G`-torsors to finite
+étale {lean}`G`-torsors. -/
 theorem of_algEquiv {C : Type*} [CommRing C] [Algebra A C] [MulSemiringAction G C]
     [SMulCommClass G A C] [h : IsFiniteEtaleTorsor G A B] (e : B ≃ₐ[A] C)
     (he : ∀ (g : G) (b : B), e (g • b) = g • e b) : IsFiniteEtaleTorsor G A C :=
@@ -208,10 +221,11 @@ variable {A' B' : Type*} [CommRing A'] [CommRing B'] [Algebra A A'] [Algebra A B
   [Algebra B B'] [IsScalarTower A A' B'] [IsScalarTower A B B'] [Algebra.IsPushout A A' B B']
   [MulSemiringAction G B'] [SMulCommClass G A' B']
 
-/-- **Base change of a finite étale torsor along a pushout.** Let `B` be a finite étale
-`G`-torsor over `A`, and let `B'` be a base change of `B` along `A → A'`
-(`Algebra.IsPushout A A' B B'`), on which `G` acts by `A'`-algebra automorphisms compatibly with
-its action on `B`. Then `B'` is a finite étale `G`-torsor over `A'`. -/
+/-- *Base change of a finite étale torsor along a pushout.* Let {lean}`B` be a finite étale
+{lean}`G`-torsor over {lean}`A`, and let {lean}`B'` be a base change of {lean}`B` along $`A \to A'`
+({lean}`Algebra.IsPushout A A' B B'`), on which {lean}`G` acts by {lean}`A'`-algebra automorphisms
+compatibly with its action on {lean}`B`. Then {lean}`B'` is a finite étale {lean}`G`-torsor over
+{lean}`A'`. -/
 theorem of_isPushout [h : IsFiniteEtaleTorsor G A B]
     (hG : ∀ (g : G) (b : B), g • algebraMap B B' b = algebraMap B B' (g • b)) :
     IsFiniteEtaleTorsor G A' B' := by
@@ -252,10 +266,11 @@ end BaseChange
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
   Algebra.TensorProduct.rightMulSemiringAction in
-/-- **Base change of a torsor.** For every ring map `A → A'`, the base change `A' ⊗[A] B` of a
-finite étale `G`-torsor is a finite étale `G`-torsor over `A'`, with `G` acting on the right
-factor (`Algebra.TensorProduct.rightMulSemiringAction`). Geometrically, the pullback of a
-`G`-torsor `Spec B → Spec A` along `Spec A' → Spec A` is a `G`-torsor. -/
+/-- *Base change of a torsor.* For every ring map $`A \to A'`, the base change $`A' \otimes_{A} B`
+of a finite étale {lean}`G`-torsor is a finite étale {lean}`G`-torsor over {lean}`A'`, with
+{lean}`G` acting on the right factor ({name}`Algebra.TensorProduct.rightMulSemiringAction`).
+Geometrically, the pullback of a {lean}`G`-torsor $`\operatorname{Spec} B \to \operatorname{Spec} A`
+along $`\operatorname{Spec} A' \to \operatorname{Spec} A` is a {lean}`G`-torsor. -/
 instance baseChange (A' : Type*) [CommRing A'] [Algebra A A'] [IsFiniteEtaleTorsor G A B] :
     IsFiniteEtaleTorsor G A' (A' ⊗[A] B) :=
   of_isPushout (A := A) (B := B) fun _ _ ↦ rfl
@@ -267,10 +282,11 @@ section Surjective
 variable {G' B' : Type*} [Group G'] [CommRing B'] [Algebra A B'] [Algebra B B']
   [IsScalarTower A B B'] [MulSemiringAction G' B'] [SMulCommClass G' A B']
 
-/-- **A torsor over a torsor along a surjection of groups.** Let `B` be a finite étale `G`-torsor
-and `B'` a finite étale `G'`-torsor over `A`, let `π : G' → G` be surjective, and let `B → B'` be an
-`A`-algebra map equivariant along `π`. Then `B'` is a finite étale torsor over `B` under the kernel
-of `π`. In particular `B → B'` is injective and faithfully flat. -/
+/-- *A torsor over a torsor along a surjection of groups.* Let {lean}`B` be a finite étale
+{lean}`G`-torsor and {lean}`B'` a finite étale {lean}`G'`-torsor over {lean}`A`, let
+$`\pi : G' \to G` be surjective, and let $`B \to B'` be an {lean}`A`-algebra map equivariant along
+{lean}`π`. Then {lean}`B'` is a finite étale torsor over {lean}`B` under the kernel of {lean}`π`. In
+particular $`B \to B'` is injective and faithfully flat. -/
 theorem IsFiniteEtaleTorsor.of_surjective [Finite G'] [hB : IsFiniteEtaleTorsor G A B]
     [hB' : IsFiniteEtaleTorsor G' A B'] {π : G' →* G} (hπs : Function.Surjective π)
     (hπ : ∀ (g : G') (b : B), g • algebraMap B B' b = algebraMap B B' (π g • b)) :
@@ -331,8 +347,8 @@ section Field
 
 namespace IsFiniteEtaleTorsor
 
-/-- Over a field, a finite étale `G`-torsor is a nonzero finite étale algebra with bijective Galois
-map. The algebra may be disconnected, and the characteristic may divide `|G|`. -/
+/-- Over a field, a finite étale {lean}`G`-torsor is a nonzero finite étale algebra with bijective
+Galois map. The algebra may be disconnected, and the characteristic may divide $`|G|`. -/
 theorem iff_field (K : Type*) [Field K] [Algebra K B] [SMulCommClass G K B] :
     IsFiniteEtaleTorsor G K B ↔ Nontrivial B ∧ Module.Finite K B ∧ Algebra.Etale K B ∧
       Function.Bijective (MulSemiringAction.tensorToPi K B G) := by
@@ -345,8 +361,8 @@ theorem iff_field (K : Type*) [Field K] [Algebra K B] [SMulCommClass G K B] :
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [MulSemiringAction G L]
   [SMulCommClass G K L]
 
-/-- For a field extension `L / K`, `L` is a finite étale `G`-torsor over `K` exactly when `G` is a
-Galois group of `L / K`. -/
+/-- For a field extension $`L / K`, {lean}`L` is a finite étale {lean}`G`-torsor over {lean}`K`
+exactly when {lean}`G` is a Galois group of $`L / K`. -/
 theorem iff_isGaloisGroup : IsFiniteEtaleTorsor G K L ↔ IsGaloisGroup G K L := by
   -- A nonidentity element moves some `b`, and `g • b - b` is then a unit.
   refine ⟨fun _ ↦ inferInstance, fun h ↦ isFiniteEtaleTorsor_iff.mpr
@@ -357,15 +373,16 @@ theorem iff_isGaloisGroup : IsFiniteEtaleTorsor G K L ↔ IsGaloisGroup G K L :=
     exact hg (eq_of_smul_eq_smul (α := L) fun b ↦ by rw [h', one_smul])
   exact Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span ⟨b, rfl⟩) (sub_ne_zero.mpr hb).isUnit
 
-/-- For a field extension `L / K`, `L` is a finite étale `G`-torsor over `K` exactly when `L / K`
-is Galois and the action identifies `G` with `Gal(L / K)`. -/
+/-- For a field extension $`L / K`, {lean}`L` is a finite étale {lean}`G`-torsor over {lean}`K`
+exactly when $`L / K` is Galois and the action identifies {lean}`G` with
+$`\operatorname{Gal}(L / K)`. -/
 theorem iff_isGalois : IsFiniteEtaleTorsor G K L ↔
     IsGalois K L ∧ Function.Bijective (MulSemiringAction.toAlgAut G K L) := by
   rw [iff_isGaloisGroup]
   exact ⟨fun _ ↦ ⟨IsGaloisGroup.isGalois G K L, (IsGaloisGroup.mulEquivAlgEquiv G K L).bijective⟩,
     fun ⟨_, h⟩ ↦ .of_mulEquiv_algEquiv (MulEquiv.ofBijective _ h) fun _ _ ↦ rfl⟩
 
-/-- A finite Galois extension `L / K` is a finite étale torsor under its Galois group. -/
+/-- A finite Galois extension $`L / K` is a finite étale torsor under its Galois group. -/
 instance of_isGalois (K L : Type*) [Field K] [Field L] [Algebra K L] [IsGalois K L]
     [FiniteDimensional K L] : IsFiniteEtaleTorsor Gal(L/K) K L :=
   iff_isGaloisGroup.mpr inferInstance
@@ -375,16 +392,17 @@ end IsFiniteEtaleTorsor
 variable (H K A : Type*) [Group H] [Finite H] [Field K] [CommRing A] [Algebra K A]
   [MulSemiringAction H A] [SMulCommClass H K A]
 
-/-- A commutative `K`-algebra `A` with an action of a finite group `H` by
-`K`-algebra automorphisms is an `H`-Galois algebra if it is a finite étale
-`H`-torsor over the field `K`. See Merkurjev–Scavia, arXiv:2410.12560, §1.2. -/
+/-- A commutative {lean}`K`-algebra {lean}`A` with an action of a finite group {lean}`H` by
+{lean}`K`-algebra automorphisms is an {lean}`H`-Galois algebra if it is a finite étale
+{lean}`H`-torsor over the field {lean}`K`. See Merkurjev–Scavia, arXiv:2410.12560, §1.2. -/
 abbrev IsGaloisAlgebra : Prop := IsFiniteEtaleTorsor H K A
 
-/-- An algebra with an action of a finite group `H` over a field `K` is `H`-Galois exactly
-when it is nonzero, finite and étale and its Galois map `a ⊗ b ↦ (h ↦ a * h • b)` is
-bijective. See `IsFiniteEtaleTorsor.iff_field` and Stacks Project, Tag 00HQ.
+/-- An algebra with an action of a finite group {lean}`H` over a field {lean}`K` is {lean}`H`-Galois
+exactly when it is nonzero, finite and étale and its Galois map
+$`a \otimes b \mapsto (h \mapsto a \cdot h \cdot b)` is bijective. See
+{name}`IsFiniteEtaleTorsor.iff_field` and Stacks Project, Tag 00HQ.
 
-This is not a `simp` lemma: automatic expansion into four conjuncts would hide the
+This is not a {tactic}`simp` lemma: automatic expansion into four conjuncts would hide the
 shared torsor predicate. -/
 theorem isGaloisAlgebra_iff :
     IsGaloisAlgebra H K A ↔ Nontrivial A ∧ Module.Finite K A ∧ Algebra.Etale K A ∧

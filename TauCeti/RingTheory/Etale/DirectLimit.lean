@@ -8,33 +8,37 @@ module
 public import Mathlib.RingTheory.Etale.Finite
 public import TauCeti.Algebra.Colimit.FinitePresentation
 public import TauCeti.RingTheory.Etale.NoetherianDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale algebras over directed colimits of rings
 
-Let `R = Ring.DirectLimit G f` be the colimit of a directed system of commutative rings `G i`,
-indexed by a nonempty directed preorder. No finiteness or noetherian hypothesis is imposed on the
-`G i`. This file shows that every finite étale `R`-algebra `S` comes from a finite stage: there
-are an index `i` and a finite étale `G i`-algebra `Sᵢ` with `S ≃ₐ[R] R ⊗[G i] Sᵢ`.
+Let $`R = \varinjlim G` (the direct limit {name}`Ring.DirectLimit` of $`G` along $`f`) be the
+colimit of a directed system of commutative rings $`G(i)`, indexed by a nonempty directed preorder.
+No finiteness or noetherian hypothesis is imposed on the $`G(i)`. This file shows that every finite
+étale $`R`-algebra $`S` comes from a finite stage: there are an index $`i` and a finite étale
+$`G(i)`-algebra $`S_i` with $`S \simeq R \otimes_{G(i)} S_i` as $`R`-algebras.
 
-By `Algebra.Etale.exists_subalgebra_fg_of_finite`, `S` is the base change of a finite étale
-algebra `S₀` over a subring `R₀` of `R` of finite type over `ℤ`. Such a subring is finitely
-presented over `ℤ`, so its inclusion into `R` factors through some `G i`
-(`RingHom.exists_of_comp_eq_of_finitePresentation`), and `Sᵢ = G i ⊗[R₀] S₀` works.
+By {name}`Algebra.Etale.exists_subalgebra_fg_of_finite`, $`S` is the base change of a finite étale
+algebra $`S_0` over a subring $`R_0` of $`R` of finite type over $`\mathbb{Z}`. Such a subring is
+finitely presented over $`\mathbb{Z}`, so its inclusion into $`R` factors through some $`G(i)`
+({name}`RingHom.exists_of_comp_eq_of_finitePresentation`), and $`S_i = G i \otimes_{R_0} S_0` works.
 
-The index set must be nonempty: the colimit of the empty system is `ℤ`, and the finite étale
-`ℤ`-algebra `ℤ × ℤ` comes from no stage.
+The index set must be nonempty: the colimit of the empty system is $`\mathbb{Z}`, and the finite
+étale $`\mathbb{Z}`-algebra $`\mathbb{Z} \times \mathbb{Z}` comes from no stage.
 
 ## Main results
 
-* `Ring.DirectLimit.exists_etale_finite_algEquiv_tensorProduct`: a finite étale algebra over the
-  colimit is the base change of a finite étale algebra over some stage.
-* `Ring.DirectLimit.finiteEtale_essSurj`: the same statement in the category
-  `CommAlgCat.FiniteEtale`, for the base change functors from the stages.
+* {forward}`Ring.DirectLimit.exists_etale_finite_algEquiv_tensorProduct`: a finite étale algebra
+  over the colimit is the base change of a finite étale algebra over some stage.
+* {forward}`Ring.DirectLimit.finiteEtale_essSurj`: the same statement in the category
+  {name}`CommAlgCat.FiniteEtale`, for the base change functors from the stages.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Remark 1.2.9.
 * [Stacks Project, Lemma 10.143.3 (8)](https://stacks.math.columbia.edu/tag/00U2) for the
   noetherian models of étale algebras.

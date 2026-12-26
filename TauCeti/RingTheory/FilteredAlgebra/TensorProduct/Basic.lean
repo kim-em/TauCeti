@@ -8,27 +8,32 @@ module
 public import TauCeti.RingTheory.FilteredAlgebra.AlgHom
 public import TauCeti.RingTheory.TensorProduct.Filtration
 public import Mathlib.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed tensor products of filtered algebras
 
-The tensor product `A ⊗[R] B` of two filtered `R`-algebras carries the total-degree
-filtration `AlgFiltration.tensorProduct`, whose order-`n` term is spanned by the pure
-tensors `x ⊗ y` with `x` of order `a`, `y` of order `b` and `n ≤ a + b`. Its completion
-is the completed tensor product.
+The tensor product $`A \otimes_{R} B` of two filtered $`R`-algebras carries the total-degree
+filtration {forward (full := TauCeti.AlgFiltration.tensorProduct)}`AlgFiltration.tensorProduct`,
+whose order-$`n` term is spanned by the pure tensors $`x \otimes y` with $`x` of order $`a`, $`y` of
+order $`b` and $`n \le a + b`. Its completion is the completed tensor product.
 
-Both algebra inclusions `A → A ⊗[R] B` and `B → A ⊗[R] B` preserve filtration orders, so
-they extend to the completions. The images of the two completed inclusions commute, and
-`AlgFiltration.completedTensor` sends a pair `(x, y)` to the product of the images of `x`
-and `y`. It is `R`-bilinear and multiplicative, and its order-`k` component is computed
-from the order-`k` classes of its arguments by `(a, b) ↦ a ⊗ b`. The algebras may be
-noncommutative, and no flatness or separatedness is assumed.
+Both algebra inclusions $`A \to A \otimes_{R} B` and $`B \to A \otimes_{R} B` preserve filtration
+orders, so they extend to the completions. The images of the two completed inclusions commute, and
+{forward (full := TauCeti.AlgFiltration.completedTensor)}`AlgFiltration.completedTensor` sends a
+pair $`(x, y)` to the product of the images of $`x` and $`y`. It is $`R`-bilinear and
+multiplicative, and its order-$`k` component is computed from the order-$`k` classes of its
+arguments by $`(a, b) \mapsto a \otimes b`. The algebras may be noncommutative, and no flatness or
+separatedness is assumed.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`,
-`Mei/RingTheory/FilteredAlgebra/TensorProduct/Basic.lean` and `Completion.lean`
-(Apache 2.0). Filtration bounds for the completed inclusions and pairing are adapted
-from the same files at commit `a79c57178cc83666fc244ca6e6eeaa722e9b8bc7`.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+7f1e4c7714fb020473694755ad8748c8f15d0e7f,
+[Mei/RingTheory/FilteredAlgebra/TensorProduct/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/RingTheory/FilteredAlgebra/TensorProduct/Basic.lean)
+and {module}`TauCeti.RingTheory.FilteredAlgebra.Completion` (Apache 2.0). Filtration bounds for the
+completed inclusions and pairing are adapted from the same files at commit
+a79c57178cc83666fc244ca6e6eeaa722e9b8bc7.
 -/
 
 public section
@@ -137,7 +142,7 @@ theorem includeRightCompletion_toCompletion (b : B) :
       (F.tensorProduct R G).toCompletion ((1 : A) ⊗ₜ[R] b) :=
   G.mapCompletionₐ_toCompletion _ _ _ monotone_id _ b
 
-/-- The order-`k` component of the completed left inclusion is the induced quotient map. -/
+/-- The order-{lean}`k` component of the completed left inclusion is the induced quotient map. -/
 @[simp]
 theorem projection_includeLeftCompletion (k : ℕ) (x : F.completion) :
     (F.tensorProduct R G).projection k (F.includeLeftCompletion R G x) =
@@ -146,7 +151,7 @@ theorem projection_includeLeftCompletion (k : ℕ) (x : F.completion) :
         (F.ideal_le_comap_includeLeft R G (k + 1)) (F.projection k x) :=
   F.projection_mapCompletionₐ _ _ _ monotone_id _ k x
 
-/-- The order-`k` component of the completed right inclusion is the induced quotient map. -/
+/-- The order-{lean}`k` component of the completed right inclusion is the induced quotient map. -/
 @[simp]
 theorem projection_includeRightCompletion (k : ℕ) (y : G.completion) :
     (F.tensorProduct R G).projection k (F.includeRightCompletion R G y) =
@@ -166,8 +171,8 @@ theorem commute_includeLeftCompletion_includeRightCompletion
     ← ha, ← hb]
   simp [← map_mul, Algebra.TensorProduct.tmul_mul_tmul]
 
-/-- The pure-tensor pairing of completions, sending `(x, y)` to the product of the images of
-`x` and `y` under the completed tensor inclusions. -/
+/-- The pure-tensor pairing of completions, sending $`(x, y)` to the product of the images of
+$`x` and $`y` under the completed tensor inclusions. -/
 noncomputable def completedTensor :
     F.completion →ₗ[R] G.completion →ₗ[R] (F.tensorProduct R G).completion :=
   (LinearMap.mul R (F.tensorProduct R G).completion).compl₁₂
@@ -178,8 +183,8 @@ theorem completedTensor_apply (x : F.completion) (y : G.completion) :
     F.completedTensor R G x y =
       F.includeLeftCompletion R G x * F.includeRightCompletion R G y := (rfl)
 
-/-- The order-`k` component of a completed tensor is computed by `(a, b) ↦ a ⊗ b` on any
-representatives of the order-`k` components of its arguments. -/
+/-- The order-{lean}`k` component of a completed tensor is computed by $`(a, b) \mapsto a \otimes b`
+on any representatives of the order-{lean}`k` components of its arguments. -/
 theorem projection_completedTensor_of_representatives (k : ℕ) (x : F.completion)
     (y : G.completion) (a : A) (b : B)
     (ha : Ideal.Quotient.mk (F.ideal (k + 1)) a = F.projection k x)

@@ -13,59 +13,63 @@ public import TauCeti.RingTheory.Derivation.Basic
 public import TauCeti.RingTheory.Derivation.LocallyNilpotent
 import Mathlib.Algebra.Module.Rat
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor exponentials of locally nilpotent derivations
 
-Let `D` be a derivation of a commutative algebra `A` over `ℚ` which is *locally nilpotent*:
-every element is killed by some iterate of `D`. Its **Taylor exponential**
+Let $`D` be a derivation of a commutative algebra $`A` over $`\mathbb{Q}` which is _locally
+nilpotent_: every element is killed by some iterate of $`D`. Its *Taylor exponential*
 
-```text
+```
 exp D a = ∑ Dⁿ a / n!
 ```
 
-is then a finite sum for each `a`, and it is an algebra endomorphism of `A`. No global
+is then a finite sum for each $`a`, and it is an algebra endomorphism of $`A`. No global
 nilpotence bound is needed, so the construction applies to the invariant vector fields of
 unipotent groups on their infinite-dimensional coordinate rings.
 
-Multiplicativity comes from the general Leibniz rule `Derivation.iterate_apply_mul`,
-`Dⁿ (a * b) = ∑ (n choose i) Dⁱ a Dⁿ⁻ⁱ b`. After division by factorials it says that the Taylor
-expansion `a ↦ ∑ (Dⁿ a / n!) Xⁿ` is an algebra homomorphism into the polynomial ring `A[X]`; the
-Taylor exponential is its evaluation at `X = 1`.
+Multiplicativity comes from the general Leibniz rule {name}`Derivation.iterate_apply_mul`,
+$`D^n(a b) = \sum \binom{n}{i} D^i(a) D^{n-i}(b)`. After division by factorials it says that the
+Taylor expansion $`a \mapsto \sum (D^n(a) / n!) X^n` is an algebra homomorphism into the polynomial
+ring $`A[X]`; the Taylor exponential is its evaluation at $`X = 1`.
 
 If a locally nilpotent derivation maps an ideal into itself, so does its Taylor exponential.
-For the derivative `d / dX` of a
-polynomial ring, scaled by `r`, the Taylor exponential is the Taylor shift `p ↦ p (X + r)`.
+For the derivative $`d / dX` of a
+polynomial ring, scaled by $`r`, the Taylor exponential is the Taylor shift $`p \mapsto p (X + r)`.
 
 ## Main declarations
 
-* `Derivation.taylorExpPolynomial`: the Taylor expansion `a ↦ ∑ (Dⁿ a / n!) Xⁿ` of a locally
-  nilpotent derivation, as an algebra homomorphism into `A[X]`.
-* `Derivation.taylorExp`: the Taylor exponential of a locally nilpotent derivation, as an algebra
-  homomorphism.
-* `Derivation.taylorExp_apply_eq_sum`: any iterate killing `a` gives a finite expansion of
-  `taylorExp D a`.
-* `Derivation.taylorExp_apply_eq_locallyNilpotentExp`: the Taylor exponential is the exponential
-  `Module.End.locallyNilpotentExp` of the underlying linear endomorphism.
-* `Derivation.toLinearMap_taylorExp`: the same identity between linear maps.
-* `Derivation.exists_pow_taylorExp_sub_one_apply_eq_zero`: the Taylor exponential of a locally
-  nilpotent derivation is locally unipotent.
-* `Derivation.taylorExp_congr`: the Taylor exponential does not depend on the proof of local
-  nilpotence.
-* `Derivation.taylorExp_apply_of_apply_eq_zero`: the Taylor exponential fixes the elements killed
-  by the derivation.
-* `Derivation.taylorExp_apply_mem`: the Taylor exponential preserves every ideal mapped into
-  itself by the derivation.
-* `Derivation.map_taylorExp`: Taylor exponentials are natural for additive maps intertwining
-  two derivations.
-* `Derivation.taylorExp_add_of_commute`: the Taylor exponential of a sum of two commuting locally
-  nilpotent derivations is the composite of their Taylor exponentials.
-* `Polynomial.taylorExp_smul_derivative'`: for the scaled derivative of a polynomial ring the
-  Taylor exponential is `Polynomial.taylorAlgHom`.
+* {forward}`Derivation.taylorExpPolynomial`: the Taylor expansion
+  $`a \mapsto \sum (D^n(a) / n!) X^n` of a locally nilpotent derivation, as an algebra homomorphism
+  into $`A[X]`.
+* {forward}`Derivation.taylorExp`: the Taylor exponential of a locally nilpotent derivation, as an
+  algebra homomorphism.
+* {forward}`Derivation.taylorExp_apply_eq_sum`: any iterate killing $`a` gives a finite expansion of
+  $`\operatorname{taylorExp}(D, a)`.
+* {forward}`Derivation.taylorExp_apply_eq_locallyNilpotentExp`: the Taylor exponential is the
+  exponential {name}`Module.End.locallyNilpotentExp` of the underlying linear endomorphism.
+* {forward}`Derivation.toLinearMap_taylorExp`: the same identity between linear maps.
+* {forward}`Derivation.exists_pow_taylorExp_sub_one_apply_eq_zero`: the Taylor exponential of a
+  locally nilpotent derivation is locally unipotent.
+* {forward}`Derivation.taylorExp_congr`: the Taylor exponential does not depend on the proof of
+  local nilpotence.
+* {forward}`Derivation.taylorExp_apply_of_apply_eq_zero`: the Taylor exponential fixes the elements
+  killed by the derivation.
+* {forward}`Derivation.taylorExp_apply_mem`: the Taylor exponential preserves every ideal mapped
+  into itself by the derivation.
+* {forward}`Derivation.map_taylorExp`: Taylor exponentials are natural for additive maps
+  intertwining two derivations.
+* {forward}`Derivation.taylorExp_add_of_commute`: the Taylor exponential of a sum of two commuting
+  locally nilpotent derivations is the composite of their Taylor exponentials.
+* {forward}`Polynomial.taylorExp_smul_derivative'`: for the scaled derivative of a polynomial ring
+  the Taylor exponential is {name}`Polynomial.taylorAlgHom`.
 
 ## References
 
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Encyclopaedia of
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Encyclopaedia of
   Mathematical Sciences 136, Springer (2006), Chapter 1.
 -/
 
@@ -83,7 +87,7 @@ section TaylorExp
 
 variable {A : Type*} [CommRing A] [Algebra R A] [Algebra ℚ A]
 
-/-- The **divided Leibniz rule**: dividing the general Leibniz rule by `n!` removes the
+/-- The *divided Leibniz rule*: dividing the general Leibniz rule by $`n!` removes the
 binomial coefficients. -/
 theorem inv_factorial_smul_iterate_apply_mul (D : Derivation R A A) (n : ℕ) (a b : A) :
     (n ! : ℚ)⁻¹ • D^[n] (a * b) =
@@ -106,7 +110,7 @@ theorem inv_factorial_smul_iterate_apply_mul (D : Derivation R A A) (n : ℕ) (a
 variable (D : Derivation R A A) (hD : ∀ a, ∃ n, D^[n] a = 0)
 
 open scoped Classical in
-/-- The Taylor coefficients `Dⁿ a / n!` of `a`, as a polynomial in an auxiliary variable. -/
+/-- The Taylor coefficients $`D^n a / n!` of {lean}`a`, as a polynomial in an auxiliary variable. -/
 private noncomputable def taylorPolynomial (a : A) : A[X] :=
   ∑ i ∈ range (Nat.find (hD a)), monomial i ((i ! : ℚ)⁻¹ • D^[i] a)
 
@@ -122,8 +126,9 @@ private theorem coeff_taylorPolynomial (a : A) (n : ℕ) :
       simpa [pow_apply_eq_iterate] using Nat.find_spec (hD a)
     rw [← coeFn_coe, ← pow_apply_eq_iterate, Module.End.pow_map_zero_of_le h hfind, smul_zero]
 
-/-- The **Taylor expansion** `a ↦ ∑ (Dⁿ a / n!) Xⁿ` of a locally nilpotent derivation `D`, an
-algebra homomorphism into `A[X]`. Its evaluation at `X = 1` is the Taylor exponential. -/
+/-- The *Taylor expansion* $`a \mapsto \sum (D^n(a) / n!) X^n` of a locally nilpotent derivation
+{lean}`D`, an algebra homomorphism into $`A[X]`. Its evaluation at $`X = 1` is the Taylor
+exponential. -/
 noncomputable def taylorExpPolynomial : A →ₐ[R] A[X] where
   toFun := taylorPolynomial D hD
   map_one' := by
@@ -150,7 +155,7 @@ noncomputable def taylorExpPolynomial : A →ₐ[R] A[X] where
     · rw [Function.iterate_succ_apply, map_algebraMap, iterate_map_zero, smul_zero]
       simp
 
-/-- The coefficients of the Taylor expansion are the Taylor terms `Dⁿ a / n!`. -/
+/-- The coefficients of the Taylor expansion are the Taylor terms $`D^n a / n!`. -/
 @[simp]
 theorem coeff_taylorExpPolynomial (a : A) (n : ℕ) :
     (taylorExpPolynomial D hD a).coeff n = (n ! : ℚ)⁻¹ • D^[n] a :=
@@ -177,27 +182,27 @@ theorem aeval_taylorExpPolynomial_eq_sum (c : A) {a : A} {n : ℕ} (hn : D^[n] a
       (D.support_taylorExpPolynomial_subset_range hD hn)]
   simp [mul_comm]
 
-/-- The **Taylor exponential** `a ↦ ∑ Dⁿ a / n!` of a locally nilpotent derivation `D` of a
-commutative `ℚ`-algebra. The sum is finite because some iterate of `D` kills `a`, and the map is
-an algebra endomorphism by the general Leibniz rule. -/
+/-- The *Taylor exponential* $`a \mapsto \sum D^n(a) / n!` of a locally nilpotent derivation
+{lean}`D` of a commutative $`\mathbb{Q}`-algebra. The sum is finite because some iterate of
+{lean}`D` kills $`a`, and the map is an algebra endomorphism by the general Leibniz rule. -/
 noncomputable def taylorExp : A →ₐ[R] A :=
   ((aeval (1 : A)).restrictScalars R).comp (taylorExpPolynomial D hD)
 
-/-- The Taylor exponential is the evaluation of the Taylor expansion at `X = 1`. -/
+/-- The Taylor exponential is the evaluation of the Taylor expansion at $`X = 1`. -/
 @[simp]
 theorem aeval_one_taylorExpPolynomial (a : A) :
     aeval (1 : A) (taylorExpPolynomial D hD a) = taylorExp D hD a :=
   (rfl)
 
-/-- **Finite expansion of the Taylor exponential.** If `D^[n]` kills `a`, then the Taylor
-exponential of `a` is the sum of its first `n` Taylor terms. -/
+/-- *Finite expansion of the Taylor exponential.* If $`D^n` kills {lean}`a`, then the Taylor
+exponential of {lean}`a` is the sum of its first {lean}`n` Taylor terms. -/
 theorem taylorExp_apply_eq_sum {a : A} {n : ℕ} (hn : D^[n] a = 0) :
     taylorExp D hD a = ∑ i ∈ range n, (i ! : ℚ)⁻¹ • D^[i] a := by
   simpa using D.aeval_taylorExpPolynomial_eq_sum hD 1 hn
 
-/-- **The Taylor exponential is the exponential of the underlying endomorphism.** As a linear map,
-the Taylor exponential of `D` is `Module.End.locallyNilpotentExp` of the linear map underlying
-`D`, which is locally nilpotent since its powers are the iterates of `D`. -/
+/-- *The Taylor exponential is the exponential of the underlying endomorphism.* As a linear map, the
+Taylor exponential of {lean}`D` is {name}`Module.End.locallyNilpotentExp` of the linear map
+underlying {lean}`D`, which is locally nilpotent since its powers are the iterates of {lean}`D`. -/
 theorem taylorExp_apply_eq_locallyNilpotentExp (a : A) :
     taylorExp D hD a = Module.End.locallyNilpotentExp D.toLinearMap
       (fun b ↦ D.exists_pow_toLinearMap_apply_eq_zero_iff.2 (hD b)) a := by
@@ -214,7 +219,7 @@ theorem toLinearMap_taylorExp :
         (fun a ↦ D.exists_pow_toLinearMap_apply_eq_zero_iff.2 (hD a)) :=
   LinearMap.ext fun a ↦ D.taylorExp_apply_eq_locallyNilpotentExp hD a
 
-/-- **The Taylor exponential of a locally nilpotent derivation is locally unipotent.** -/
+/-- *The Taylor exponential of a locally nilpotent derivation is locally unipotent.* -/
 theorem exists_pow_taylorExp_sub_one_apply_eq_zero (a : A) :
     ∃ n : ℕ, (((D.taylorExp hD).toLinearMap - 1) ^ n) a = 0 := by
   rw [D.toLinearMap_taylorExp hD]
@@ -227,8 +232,8 @@ theorem taylorExp_congr {D' : Derivation R A A} (hD' : ∀ a, ∃ n, D'^[n] a = 
   subst h
   rfl
 
-/-- **Constants of the derivation are fixed by its Taylor exponential**: if `D` kills `a`, then
-the Taylor exponential of `D` fixes `a`. -/
+/-- *Constants of the derivation are fixed by its Taylor exponential*: if {lean}`D` kills {lean}`a`,
+then the Taylor exponential of {lean}`D` fixes {lean}`a`. -/
 theorem taylorExp_apply_of_apply_eq_zero {a : A} (ha : D a = 0) : taylorExp D hD a = a := by
   rw [taylorExp_apply_eq_sum D hD (n := 1) (by simpa using ha)]
   simp
@@ -241,7 +246,7 @@ theorem taylorExp_zero (hD : ∀ a, ∃ n, (0 : Derivation R A A)^[n] a = 0) :
   rw [taylorExp_apply_eq_sum 0 hD (n := 1) (by simp)]
   simp
 
-/-- **The Taylor exponential preserves stable ideals.** If a locally nilpotent derivation maps an
+/-- *The Taylor exponential preserves stable ideals.* If a locally nilpotent derivation maps an
 ideal into itself, so does its Taylor exponential. -/
 theorem taylorExp_apply_mem {I : Ideal A} (hI : ∀ x ∈ I, D x ∈ I) {a : A} (ha : a ∈ I) :
     taylorExp D hD a ∈ I := by
@@ -253,7 +258,7 @@ theorem taylorExp_apply_mem {I : Ideal A} (hI : ∀ x ∈ I, D x ∈ I) {a : A} 
   rw [← algebraMap_smul A, smul_eq_mul]
   exact I.mul_mem_left _ hi
 
-/-- **Naturality of Taylor exponentials.** An additive map intertwining two locally nilpotent
+/-- *Naturality of Taylor exponentials.* An additive map intertwining two locally nilpotent
 derivations, possibly over different base rings, intertwines their Taylor exponentials. -/
 theorem map_taylorExp {R' B : Type*} [CommSemiring R'] [CommRing B] [Algebra R' B] [Algebra ℚ B]
     (D' : Derivation R' B B) (hD' : ∀ b, ∃ n, D'^[n] b = 0) {F : Type*} [FunLike F A B]
@@ -262,8 +267,8 @@ theorem map_taylorExp {R' B : Type*} [CommSemiring R'] [CommRing B] [Algebra R' 
   rw [taylorExp_apply_eq_locallyNilpotentExp, taylorExp_apply_eq_locallyNilpotentExp]
   exact Module.End.map_locallyNilpotentExp _ _ _ f hf a
 
-/-- **The Taylor exponential of a sum of commuting derivations.** If `D` and `E` are commuting
-locally nilpotent derivations, then `exp (D + E) = exp D ∘ exp E`. -/
+/-- *The Taylor exponential of a sum of commuting derivations.* If {lean}`D` and {lean}`E` are
+commuting locally nilpotent derivations, then $`\exp (D + E) = \exp D \circ \exp E`. -/
 theorem taylorExp_add_of_commute {E : Derivation R A A} (h : Commute (D : Module.End R A) E)
     (hE : ∀ a, ∃ n, E^[n] a = 0) :
     taylorExp (D + E) (exists_iterate_add_eq_zero_of_commute h hD hE) =
@@ -281,8 +286,8 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- **Taylor's formula for polynomials.** Over a `ℚ`-algebra, the Taylor exponential of the
-scaled derivative `r • d / dX` is the Taylor shift `p ↦ p (X + r)`. -/
+/-- *Taylor's formula for polynomials.* Over a $`\mathbb{Q}`-algebra, the Taylor exponential of the
+scaled derivative $`r \cdot d / dX` is the Taylor shift $`p \mapsto p (X + r)`. -/
 theorem taylorExp_smul_derivative' (r : R) :
     (r • derivative' : Derivation R R[X] R[X]).taylorExp
         (exists_iterate_smul_derivative'_apply_eq_zero r) = taylorAlgHom r := by

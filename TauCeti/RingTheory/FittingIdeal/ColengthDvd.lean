@@ -13,62 +13,75 @@ import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.RingTheory.FittingIdeal.Prod
 import TauCeti.RingTheory.Valuation.ColengthDvd
 import TauCeti.RingTheory.Valuation.Ideal.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colength bounds and Fitting ideals
 
-For submodules `M`, `N` of a module `V` over a commutative ring `O` and `z ∈ O`, the colength
-bound `M ⊸_z N` (`Submodule.ColengthDvd M N z`: every finite family in `M` is carried into `N` by
-a square matrix whose determinant divides `z`) is compared here with the zeroth Fitting ideal of
-`M / (M ∩ N)`, written `M ⧸ N.comap M.subtype`. Neither `N ≤ M` nor any finiteness of `N` is
-assumed.
+For submodules $`M`, $`N` of a module $`V` over a commutative ring $`O` and $`z \in O`, the colength
+bound $`M \multimap_z N` ({name}`Submodule.ColengthDvd` applied to $`M`, $`N` and $`z`: every finite
+family in $`M` is carried into $`N` by a square matrix whose determinant divides $`z`) is compared
+here with the zeroth Fitting ideal of $`M / (M \cap N)`, written the quotient of $`M` by the
+{name}`Submodule.comap` of $`N` along the {name}`Submodule.subtype` of $`M`. Neither $`N \le M` nor
+any finiteness of $`N` is assumed.
 
-For a finite family `Φ` spanning `M`, the zeroth Fitting ideal of `M / (M ∩ N)` is spanned by the
-determinants of the square matrices that carry `Φ` into `N`. So for `M` finitely generated a
-colength bound `M ⊸_z N` gives `z ∈ Fitt₀(M / (M ∩ N))`, over every commutative ring. Over a ring
-with total divisibility (`PreValuationRing`, for instance a valuation domain) the converse holds,
-since one of finitely many such determinants divides the others; for any `M`, finitely generated
-or not, `M ⊸_z N` then holds exactly when `z ∈ Fitt₀(M₀ / (M₀ ∩ N))` for every finitely
-generated `M₀ ≤ M`. Applied to `M = Q` and `N = 0`, this shows that over such a ring the zeroth
-Fitting ideal of a finite module is contained in that of each of its finite submodules.
+For a finite family $`\Phi` spanning $`M`, the zeroth Fitting ideal of $`M / (M \cap N)` is spanned
+by the determinants of the square matrices that carry $`\Phi` into $`N`. So for $`M` finitely
+generated a colength bound $`M \multimap_z N` gives $`z \in \operatorname{Fitt}_0(M / (M \cap N))`,
+over every commutative ring. Over a ring with total divisibility ({name}`PreValuationRing`, for
+instance a valuation domain) the converse holds, since one of finitely many such determinants
+divides the others; for any $`M`, finitely generated or not, $`M \multimap_z N` then holds exactly
+when $`z \in \operatorname{Fitt}_0(M_0 / (M_0 \cap N))` for every finitely generated $`M_0 \le M`.
+Applied to $`M = Q` and $`N = 0`, this shows that over such a ring the zeroth Fitting ideal of a
+finite module is contained in that of each of its finite submodules.
 
-Over a general ring the converse fails: over `O = k[x, y, t]` with `𝔪 = (x, y, t)`,
-`Fitt₀(O / 𝔪²) = 𝔪²` contains `x²`, but a matrix carrying `(x, y, t)` into `𝔪²` has its entries
-in `𝔪` and its determinant in `𝔪³`, and no element of `𝔪³` divides `x²`. The same example,
-`𝔪 / 𝔪² ≤ O / 𝔪²` with `Fitt₀(𝔪 / 𝔪²) = 𝔪³`, shows that the inclusion for submodules needs the
-hypothesis on `O`.
+Over a general ring the converse fails: over $`O = k[x, y, t]` with $`\mathfrak{m} = (x, y, t)`,
+$`\operatorname{Fitt}_0(O / \mathfrak{m}^2) = \mathfrak{m}^2` contains $`x^2`, but a matrix carrying
+$`(x, y, t)` into $`\mathfrak{m}^2` has its entries in $`\mathfrak{m}` and its determinant in
+$`\mathfrak{m}^3`, and no element of $`\mathfrak{m}^3` divides $`x^2`. The same example,
+$`\mathfrak{m} / \mathfrak{m}^2 \le O / \mathfrak{m}^2` with
+$`\operatorname{Fitt}_0(\mathfrak{m} / \mathfrak{m}^2) = \mathfrak{m}^3`, shows that the inclusion
+for submodules needs the hypothesis on $`O`.
 
-For ideals `I` and `J` in a ring with total divisibility, the colength bound for the product
-submodule `I × J` holds exactly when `z ∈ I * J`. In a ring of integers of a valued field,
-the bound for `(a) × 𝔪` with `a ≠ 0` is the strict comparison `v(z) < v(a)`.
+For ideals $`I` and $`J` in a ring with total divisibility, the colength bound for the product
+submodule $`I \times J` holds exactly when $`z \in I \cdot J`. In a ring of integers of a valued
+field, the bound for $`(a) \times \mathfrak{m}` with $`a \ne 0` is the strict comparison
+$`v(z) < v(a)`.
 
 ## Main results
 
-* `Submodule.fittingIdeal_quotient_comap_subtype_eq_span_det`: for a finite family `Φ` spanning
-  `M`, `Fitt₀(M / (M ∩ N))` is spanned by the determinants of the square matrices `A` with
-  `∑ k, A i k • Φ k ∈ N` for every `i`.
-* `Submodule.ColengthDvd.mem_fittingIdeal`: for `M` finitely generated, `M ⊸_z N` gives
-  `z ∈ Fitt₀(M / (M ∩ N))`.
-* `Submodule.colengthDvd_iff_mem_fittingIdeal`: over a ring with total divisibility, for `M`
-  finitely generated, `M ⊸_z N` holds exactly when `z ∈ Fitt₀(M / (M ∩ N))`.
-* `Submodule.colengthDvd_iff_forall_mem_fittingIdeal`: over a ring with total divisibility,
-  `M ⊸_z N` holds exactly when `z ∈ Fitt₀(M₀ / (M₀ ∩ N))` for every finitely generated
-  `M₀ ≤ M`.
-* `Submodule.exists_mem_fittingIdeal_iff_exists_colengthDvd`: over a ring with total divisibility,
-  a finite family lies in a finitely generated `M` with `z ∈ Fitt₀(M / (M ∩ N))` exactly when it
-  lies in some `M` with `M ⊸_z N`.
-* `TauCeti.fittingIdeal_zero_le_of_injective`: over a ring with total divisibility, an injective
-  linear map `Q₀ → Q` of finite modules gives `Fitt₀(Q) ≤ Fitt₀(Q₀)`.
-* `Ideal.colengthDvd_top_prod_iff_mem_mul`: the colength bounds for `I × J` form the ideal `I * J`.
-* `Valuation.Integers.colengthDvd_top_prod_span_maximalIdeal_iff`: the strict valuation comparison
-  holds in any presentation of the ring of integers.
-* `Valuation.colengthDvd_top_prod_span_maximalIdeal_iff`: the comparison in the valuation subring.
+* {forward}`Submodule.fittingIdeal_quotient_comap_subtype_eq_span_det`: for a finite family $`\Phi`
+  spanning $`M`, $`\operatorname{Fitt}_0(M / (M \cap N))` is spanned by the determinants of the
+  square matrices $`A` with $`\sum_k A_{ik} \cdot \Phi_k \in N` for every $`i`.
+* {forward}`Submodule.ColengthDvd.mem_fittingIdeal`: for $`M` finitely generated, $`M \multimap_z N`
+  gives $`z \in \operatorname{Fitt}_0(M / (M \cap N))`.
+* {forward}`Submodule.colengthDvd_iff_mem_fittingIdeal`: over a ring with total divisibility, for
+  $`M` finitely generated, $`M \multimap_z N` holds exactly when
+  $`z \in \operatorname{Fitt}_0(M / (M \cap N))`.
+* {forward}`Submodule.colengthDvd_iff_forall_mem_fittingIdeal`: over a ring with total divisibility,
+  $`M \multimap_z N` holds exactly when $`z \in \operatorname{Fitt}_0(M_0 / (M_0 \cap N))` for every
+  finitely generated $`M_0 \le M`.
+* {forward}`Submodule.exists_mem_fittingIdeal_iff_exists_colengthDvd`: over a ring with total
+  divisibility, a finite family lies in a finitely generated $`M` with
+  $`z \in \operatorname{Fitt}_0(M / (M \cap N))` exactly when it lies in some $`M` with
+  $`M \multimap_z N`.
+* {forward}`TauCeti.fittingIdeal_zero_le_of_injective`: over a ring with total divisibility, an
+  injective linear map $`Q_0 \to Q` of finite modules gives
+  $`\operatorname{Fitt}_0(Q) \le \operatorname{Fitt}_0(Q_0)`.
+* {forward}`Ideal.colengthDvd_top_prod_iff_mem_mul`: the colength bounds for $`I \times J` form the
+  ideal $`I \cdot J`.
+* {forward}`Valuation.Integers.colengthDvd_top_prod_span_maximalIdeal_iff`: the strict valuation
+  comparison holds in any presentation of the ring of integers.
+* {forward}`Valuation.colengthDvd_top_prod_span_maximalIdeal_iff`: the comparison in the valuation
+  subring.
 
 ## References
 
 * [Stacks Project, Tag 07Z6](https://stacks.math.columbia.edu/tag/07Z6), for Fitting ideals.
-* The colength bound is `New.ColengthDvd` of the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, which
+* The colength bound is the source's ColengthDvd definition in its namespace New of the folder grh
+  of https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, which
   states no comparison with Fitting ideals.
 -/
 
@@ -80,9 +93,9 @@ open TauCeti
 
 variable {O V : Type*} [CommRing O] [AddCommGroup V] [Module O V] {M N : Submodule O V} {z : O}
 
-/-- **The Fitting ideal of `M / (M ∩ N)` through generators.** Let the finite family `Φ` span
-`M`. Then the zeroth Fitting ideal of `M / (M ∩ N)` is spanned by the determinants of the square
-matrices `A` with `∑ k, A i k • Φ k ∈ N` for every `i`. -/
+/-- *The Fitting ideal of $`M / (M \cap N)` through generators.* Let the finite family {lean}`Φ`
+span {lean}`M`. Then the zeroth Fitting ideal of $`M / (M \cap N)` is spanned by the determinants of
+the square matrices $`A` with $`\sum_k A_{ik} \cdot \Phi_k \in N` for every $`i`. -/
 theorem fittingIdeal_quotient_comap_subtype_eq_span_det {ι : Type*} [Fintype ι] [DecidableEq ι]
     [Module.Finite O M] {Φ : ι → V} (hΦ : span O (Set.range Φ) = M) :
     fittingIdeal O (M ⧸ N.comap M.subtype) 0 =
@@ -105,8 +118,8 @@ theorem fittingIdeal_quotient_comap_subtype_eq_span_det {ι : Type*} [Fintype ι
     minorsIdeal_card_eq_span_det]
   simp only [hker]
 
-/-- **A colength bound lies in the Fitting ideal.** Over any commutative ring, for `M` finitely
-generated, `M ⊸_z N` gives `z ∈ Fitt₀(M / (M ∩ N))`. -/
+/-- *A colength bound lies in the Fitting ideal.* Over any commutative ring, for {lean}`M` finitely
+generated, $`M \multimap_z N` gives $`z \in \operatorname{Fitt}_0(M / (M \cap N))`. -/
 theorem ColengthDvd.mem_fittingIdeal [Module.Finite O M] (h : M.ColengthDvd N z) :
     z ∈ fittingIdeal O (M ⧸ N.comap M.subtype) 0 := by
   classical
@@ -115,12 +128,13 @@ theorem ColengthDvd.mem_fittingIdeal [Module.Finite O M] (h : M.ColengthDvd N z)
   rw [fittingIdeal_quotient_comap_subtype_eq_span_det hΦ]
   exact Ideal.mem_of_dvd _ hdet (Ideal.subset_span ⟨A, hA, rfl⟩)
 
-/-- **Colength bounds are Fitting ideal bounds.** Over a commutative ring with total divisibility,
-for instance a valuation domain, let `M` be finitely generated. Then the colength of `N` in `M`
-divides `z` exactly when `z ∈ Fitt₀(M / (M ∩ N))`. The forward direction holds over every
-commutative ring (`Submodule.ColengthDvd.mem_fittingIdeal`). For an endomorphism `y` with
-`y(M) ⊆ M` and `N = y(M) + p ^ n M`, so that `M ∩ N = N`, it says that
-`M ⊸_{p ^ l} (y(M) + p ^ n M)` holds exactly when `p ^ l ∈ Fitt₀(M / (y(M) + p ^ n M))`. -/
+/-- *Colength bounds are Fitting ideal bounds.* Over a commutative ring with total divisibility, for
+instance a valuation domain, let {lean}`M` be finitely generated. Then the colength of {lean}`N` in
+{lean}`M` divides {lean}`z` exactly when $`z \in \operatorname{Fitt}_0(M / (M \cap N))`. The forward
+direction holds over every commutative ring ({name}`Submodule.ColengthDvd.mem_fittingIdeal`). For an
+endomorphism $`y` with $`y(M) \subseteq M` and $`N = y(M) + p^n M`, so that $`M \cap N = N`, it says
+that $`M \multimap_{p^l} (y(M) + p^n M)` holds exactly when
+$`p^l \in \operatorname{Fitt}_0(M / (y(M) + p^n M))`. -/
 theorem colengthDvd_iff_mem_fittingIdeal [PreValuationRing O] [Module.Finite O M] :
     M.ColengthDvd N z ↔ z ∈ fittingIdeal O (M ⧸ N.comap M.subtype) 0 := by
   classical
@@ -134,9 +148,10 @@ theorem colengthDvd_iff_mem_fittingIdeal [PreValuationRing O] [Module.Finite O M
   obtain ⟨_, ⟨A, hA, rfl⟩, hdvd⟩ := Ideal.exists_mem_dvd_of_mem_span hne hz
   exact (colengthDvd_iff_exists_matrix hΦ).2 ⟨A, hdvd, hA⟩
 
-/-- **Modules that are not finitely generated.** Over a commutative ring with total divisibility,
-for instance a valuation domain, the colength of `N` in `M` divides `z` exactly when
-`z ∈ Fitt₀(M₀ / (M₀ ∩ N))` for every finitely generated submodule `M₀ ≤ M`. -/
+/-- *Modules that are not finitely generated.* Over a commutative ring with total divisibility, for
+instance a valuation domain, the colength of {lean}`N` in {lean}`M` divides {lean}`z` exactly when
+$`z \in \operatorname{Fitt}_0(M_0 / (M_0 \cap N))` for every finitely generated submodule
+$`M_0 \le M`. -/
 theorem colengthDvd_iff_forall_mem_fittingIdeal [PreValuationRing O] :
     M.ColengthDvd N z ↔
       ∀ M₀ ≤ M, ∀ [Module.Finite O M₀], z ∈ fittingIdeal O (M₀ ⧸ N.comap M₀.subtype) 0 := by
@@ -147,10 +162,11 @@ theorem colengthDvd_iff_forall_mem_fittingIdeal [PreValuationRing O] :
   have hM₀ := h _ (span_le.2 (Set.range_subset_iff.2 hΦ))
   exact (colengthDvd_iff_mem_fittingIdeal.2 hM₀).exists_matrix Φ fun k ↦ subset_span ⟨k, rfl⟩
 
-/-- **A finite family inside a bounded module.** Over a commutative ring with total divisibility,
-for instance a valuation domain, let `y` be a finite family in `V`. Some finitely generated
-submodule `M` containing `y` has `z ∈ Fitt₀(M / (M ∩ N))` exactly when some submodule `M`
-containing `y`, finitely generated or not, has colength of `N` in `M` dividing `z`. -/
+/-- *A finite family inside a bounded module.* Over a commutative ring with total divisibility, for
+instance a valuation domain, let {lean}`y` be a finite family in {lean}`V`. Some finitely generated
+submodule $`M` containing {lean}`y` has $`z \in \operatorname{Fitt}_0(M / (M \cap N))` exactly when
+some submodule $`M` containing {lean}`y`, finitely generated or not, has colength of {lean}`N` in
+$`M` dividing {lean}`z`. -/
 theorem exists_mem_fittingIdeal_iff_exists_colengthDvd [PreValuationRing O] {I : Type*}
     [Finite I] {y : I → V} :
     (∃ (M : Submodule O V) (_ : Module.Finite O M), (∀ i, y i ∈ M) ∧
@@ -170,10 +186,10 @@ namespace TauCeti
 variable {O Q₀ Q : Type*} [CommRing O] [PreValuationRing O] [AddCommGroup Q₀] [Module O Q₀]
   [Module.Finite O Q₀] [AddCommGroup Q] [Module O Q] [Module.Finite O Q]
 
-/-- **Fitting ideals of submodules.** Over a commutative ring with total divisibility, for
-instance a valuation domain, an injective linear map `f : Q₀ → Q` of finite modules gives
-`Fitt₀(Q) ≤ Fitt₀(Q₀)`: the zeroth Fitting ideal of a finite module is contained in that of each
-of its finite submodules. -/
+/-- *Fitting ideals of submodules.* Over a commutative ring with total divisibility, for instance a
+valuation domain, an injective linear map $`f : Q_0 \to Q` of finite modules gives
+$`\operatorname{Fitt}_0(Q) \le \operatorname{Fitt}_0(Q_0)`: the zeroth Fitting ideal of a finite
+module is contained in that of each of its finite submodules. -/
 theorem fittingIdeal_zero_le_of_injective {f : Q₀ →ₗ[O] Q} (hf : Function.Injective f) :
     fittingIdeal O Q 0 ≤ fittingIdeal O Q₀ 0 := by
   -- a submodule `P` of `Q` is `P / (P ∩ 0)`
@@ -194,7 +210,7 @@ open IsLocalRing Submodule TauCeti
 namespace Ideal
 
 /-- Over a ring with total divisibility, the colength bound for the product submodule
-`I × J` holds exactly for the elements of the ideal `I * J`. -/
+$`I \times J` holds exactly for the elements of the ideal $`I \cdot J`. -/
 @[simp 900] theorem colengthDvd_top_prod_iff_mem_mul {R : Type*} [CommRing R] [PreValuationRing R]
     (I J : Ideal R) (z : R) :
     (⊤ : Submodule R (R × R)).ColengthDvd (Submodule.prod I J) z ↔ z ∈ I * J := by
@@ -207,8 +223,8 @@ end Ideal
 
 namespace Valuation
 
-/-- The colength bound for the product of `(a)` and the maximal ideal in any ring of integers
-of `v` holds exactly below the multiplicative valuation of the nonzero generator. -/
+/-- The colength bound for the product of $`(a)` and the maximal ideal in any ring of integers
+of {lean}`v` holds exactly below the multiplicative valuation of the nonzero generator. -/
 theorem Integers.colengthDvd_top_prod_span_maximalIdeal_iff {K Γ₀ O : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ₀] [CommRing O] [Algebra O K]
     {v : Valuation K Γ₀} (hv : v.Integers O)
@@ -223,8 +239,8 @@ theorem Integers.colengthDvd_top_prod_span_maximalIdeal_iff {K Γ₀ O : Type*} 
   refine Iff.trans ?_ (hv.dvdNotUnit_iff_lt (x := a) (y := z))
   simp [DvdNotUnit, ha, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, eq_comm]
 
-/-- In the integer subring of a valued field, product colength at `(a) × 𝔪` is the strict
-multiplicative valuation comparison with the nonzero generator `a`. -/
+/-- In the integer subring of a valued field, product colength at $`(a) \times \mathfrak{m}` is the
+strict multiplicative valuation comparison with the nonzero generator {lean}`a`. -/
 @[simp 950] theorem colengthDvd_top_prod_span_maximalIdeal_iff {K Γ₀ : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀) {a z : v.integer} (ha : a ≠ 0) :
     (⊤ : Submodule v.integer (v.integer × v.integer)).ColengthDvd

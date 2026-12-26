@@ -8,19 +8,24 @@ module
 public import Mathlib.Algebra.TrivSqZeroExt.Ideal
 public import Mathlib.Data.ZMod.Basic
 public import TauCeti.RingTheory.DividedPowers.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictness of additive divided-power candidates
 
-This file constructs an explicit `TauCeti.PD.AdditivePowers` structure on the kernel ideal
-`TrivSqZeroExt.kerIdeal (ZMod 2) (ZMod 2)` of the dual numbers `𝔽₂[ε]/(ε²)` that does not
-satisfy `mul_dpow`, and therefore does not underlie any `DividedPowers` structure. This shows that
-the generator hypotheses in `TauCeti.PD.AdditivePowers.toDividedPowers` cannot be omitted.
+This file constructs an explicit {name}`TauCeti.PD.AdditivePowers` structure on the kernel ideal
+{lean}`TrivSqZeroExt.kerIdeal (ZMod 2) (ZMod 2)` of the dual numbers
+$`\mathbb{F}_2[\varepsilon]/(\varepsilon^2)` that does not satisfy {name}`DividedPowers.mul_dpow`,
+and therefore does not underlie any {name}`DividedPowers` structure. This shows that the generator
+hypotheses in {name}`TauCeti.PD.AdditivePowers.toDividedPowers` cannot be omitted.
 
 ## Main results
 
-* `TauCeti.PD.AdditivePowers.exists_not_dividedPowers`: existence of an `AdditivePowers` structure
-  that does not underlie any `DividedPowers` structure.
+* {forward}`TauCeti.PD.AdditivePowers.exists_not_dividedPowers`: existence of an
+  {name}`TauCeti.PD.AdditivePowers` structure that does not underlie any {name}`DividedPowers`
+  structure.
 -/
 
 public section
@@ -105,10 +110,13 @@ private noncomputable def counterexampleAdditivePowers :
       · simp [pow_succ, hcube]
     · simp [counterexampleDpow, h3, baseSquareZero.dpow_mul hx]
 
-/-- Not every `AdditivePowers` structure underlies a `DividedPowers` structure: on the dual
-numbers `𝔽₂[ε]/(ε²)` with `I = (ε)`, the family `δ₀ = 1`, `δ₁ = δ₃ = id`, and `δₙ = 0` for
-`n = 2` and `n ≥ 4` satisfies all additive divided power axioms, yet fails `mul_dpow` at
-`m = 1, n = 2` because `δ₁(ε) * δ₂(ε) = 0 ≠ ε = 3 * δ₃(ε)`. -/
+/-- Not every {name}`AdditivePowers` structure underlies a {name}`DividedPowers` structure: on the
+dual numbers $`\mathbb{F}_2[\varepsilon]/(\varepsilon^2)` with $`I = (\varepsilon)`, the family
+$`\delta_0 = 1`, $`\delta_1 = \delta_3 = id`, and $`\delta_n = 0` for $`n = 2` and $`n \ge 4`
+satisfies all additive divided power axioms, yet fails {name}`DividedPowers.mul_dpow` at
+$`m = 1, n = 2` because
+$`\delta_1(\varepsilon) \cdot \delta_2(\varepsilon) = 0 \ne \varepsilon = 3 \cdot \delta_3(\varepsilon)`.
+-/
 theorem exists_not_dividedPowers :
     ∃ δ : AdditivePowers (TrivSqZeroExt.kerIdeal (ZMod 2) (ZMod 2)),
       δ.dpow 1 (TrivSqZeroExt.inr 1) * δ.dpow 2 (TrivSqZeroExt.inr 1) ≠

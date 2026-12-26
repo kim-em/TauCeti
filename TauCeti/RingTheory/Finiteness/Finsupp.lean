@@ -10,22 +10,26 @@ public import Mathlib.RingTheory.Noetherian.Defs
 
 import Mathlib.RingTheory.Noetherian.Basic
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of kernels and cokernels of composites
 
-For linear maps `f : M → N` and `g : N → P`, the cokernels fit into an exact sequence
-`N ⧸ range f → P ⧸ range (g ∘ f) → P ⧸ range g → 0` (`LinearMap.exact_cokerToCokerComp_factor`),
-so the cokernel of `g ∘ f` is finitely generated when those of `f` and `g` are. Over a noetherian
-ring, the kernel of `g ∘ f` is likewise finitely generated when those of `f` and `g` are: it is an
-extension of a submodule of `ker g` by `ker f`.
+For linear maps $`f : M \to N` and $`g : N \to P`, the cokernels fit into an exact sequence
+$`N / \operatorname{range}(f) \to P / \operatorname{range}(g \circ f) \to P / \operatorname{range}(g) \to 0`
+({name}`LinearMap.exact_cokerToCokerComp_factor`), so the cokernel of $`g \circ f` is finitely
+generated when those of $`f` and $`g` are. Over a noetherian ring, the kernel of $`g \circ f` is
+likewise finitely generated when those of $`f` and $`g` are: it is an extension of a submodule of
+$`\ker g` by $`\ker f`.
 
 ## Main results
 
-* `Module.Finite.quotient_range_comp`: the cokernel of `g ∘ f` is finite if those of `f` and `g`
-  are.
-* `Module.Finite.ker_comp`: over a noetherian ring, the kernel of `g ∘ f` is finite if those of `f`
-  and `g` are.
+* {forward}`Module.Finite.quotient_range_comp`: the cokernel of $`g \circ f` is finite if those of
+  $`f` and $`g` are.
+* {forward}`Module.Finite.ker_comp`: over a noetherian ring, the kernel of $`g \circ f` is finite if
+  those of $`f` and $`g` are.
 -/
 
 public section
@@ -39,15 +43,15 @@ namespace Module.Finite
 
 open LinearMap (ker_le_ker_comp)
 
-/-- If the cokernels of `f : M → N` and `g : N → P` are finitely generated, then so is the
-cokernel of `g ∘ f`. -/
+/-- If the cokernels of $`f : M \to N` and $`g : N \to P` are finitely generated, then so is the
+cokernel of $`g \circ f`. -/
 theorem quotient_range_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P)
     [Module.Finite R (N ⧸ LinearMap.range f)] [Module.Finite R (P ⧸ LinearMap.range g)] :
     Module.Finite R (P ⧸ LinearMap.range (g ∘ₗ f)) :=
   .of_exact (f.exact_cokerToCokerComp_factor g) (factor_surjective _)
 
-/-- Over a noetherian ring, if the kernels of `f : M → N` and `g : N → P` are finitely generated,
-then so is the kernel of `g ∘ f`. -/
+/-- Over a noetherian ring, if the kernels of $`f : M \to N` and $`g : N \to P` are finitely
+generated, then so is the kernel of $`g \circ f`. -/
 theorem ker_comp [IsNoetherianRing R] (f : M →ₗ[R] N) (g : N →ₗ[R] P)
     [Module.Finite R (LinearMap.ker f)] [Module.Finite R (LinearMap.ker g)] :
     Module.Finite R (LinearMap.ker (g ∘ₗ f)) := by

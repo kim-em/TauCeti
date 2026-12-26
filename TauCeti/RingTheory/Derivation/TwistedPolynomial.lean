@@ -10,86 +10,99 @@ public import TauCeti.Algebra.OreExtension.Derivation
 public import TauCeti.Algebra.OreExtension.Opposite
 public import TauCeti.LinearAlgebra.CyclicVector
 public import TauCeti.RingTheory.Derivation.CyclicVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted polynomials and cyclic presentations of differential modules
 
-Let `(R, f ↦ f′)` be a commutative differential ring (Mathlib's `Differential R`). The ring
-`R{T}` of *twisted polynomials* (`TauCeti.TwistedPolynomial R`) consists of the polynomials
-`∑ aᵢ Tⁱ` with coefficients on the left, multiplied according to the rule
+Let $`(R, f \mapsto f')` be a commutative differential ring (Mathlib's {name}`Differential` $`R`).
+The ring $`R\{T\}` of _twisted polynomials_ ({forward}`TauCeti.TwistedPolynomial` $`R`) consists of
+the polynomials $`\sum a_i T^i` with coefficients on the left, multiplied according to the rule
 
-`T * a = a * T + a′`.
+$`T \cdot a = a \cdot T + a'`.
 
-It is the Ore extension `R[T; id, ∂]` (`TauCeti.OreExtension`) for the identity twist and the
-derivation of `R`, that is, the ring of linear differential operators with coefficients in `R`.
+It is the Ore extension $`R[T; \operatorname{id}, \partial]` ({name}`TauCeti.OreExtension`) for the
+identity twist and the derivation of $`R`, that is, the ring of linear differential operators with
+coefficients in $`R`.
 
-A differential module `(V, D)` over `R` (`TauCeti.IsDifferentialModuleMap R D`) is the same thing as
-a left `R{T}`-module extending the `R`-module structure: `T` acts by `D`, and the Leibniz rule
-`D (f • v) = f′ • v + f • D v` is the commutation rule `T * f = f * T + f′` acting on `v`. This file
-puts this module structure on the type synonym `TauCeti.IsDifferentialModuleMap.TwistedModule hD`,
-and conversely shows that `T` acts on any left `R{T}`-module by a differential module map
-(`TauCeti.TwistedPolynomial.isDifferentialModuleMap_X_smul`), whose induced `R{T}`-action is the
-original one (`TauCeti.TwistedPolynomial.twistedEndHom_isDifferentialModuleMap_X_smul`).
+A differential module $`(V, D)` over $`R` ({name}`TauCeti.IsDifferentialModuleMap` applied to $`R`
+and $`D`) is the same thing as a left $`R\{T\}`-module extending the $`R`-module structure: $`T`
+acts by $`D`, and the Leibniz rule $`D (f \cdot v) = f' \cdot v + f \cdot D v` is the commutation
+rule $`T \cdot f = f \cdot T + f'` acting on $`v`. This file puts this module structure on the type
+synonym {forward}`TauCeti.IsDifferentialModuleMap.TwistedModule` of hD, and conversely shows that
+$`T` acts on any left $`R\{T\}`-module by a differential module map
+({forward}`TauCeti.TwistedPolynomial.isDifferentialModuleMap_X_smul`), whose induced
+$`R\{T\}`-action is the original one
+({forward}`TauCeti.TwistedPolynomial.twistedEndHom_isDifferentialModuleMap_X_smul`).
 
-If `v` is a cyclic vector of rank `n` (`TauCeti.IsCyclicVector R D n v`), so that
-`v, D v, …, Dⁿ⁻¹ v` is a basis of `V`, write `Dⁿ v = ∑_{i < n} cᵢ Dⁱ v`. Then `V` is presented by
-the single scalar differential equation `P = Tⁿ - ∑_{i < n} cᵢ Tⁱ`:
+If $`v` is a cyclic vector of rank $`n` ({name}`TauCeti.IsCyclicVector` applied to $`R`, $`D`, $`n`
+and $`v`), so that $`v, D v, \ldots, D^{n-1} v` is a basis of $`V`, write
+$`D^n v = \sum_{i < n} c_i D^i v`. Then $`V` is presented by the single scalar differential equation
+$`P = T^n - \sum_{i < n} c_i T^i`:
 
-`R{T} ⧸ R{T} P ≃ V`, `Q ↦ Q • v`,
+$`R\{T\} / R\{T\} P \simeq V`, $`Q \mapsto Q \cdot v`,
 
-and `P` is the unique monic twisted polynomial of degree `n` killing `v`
-(`TauCeti.IsCyclicVector.twistedQuotientEquiv`,
-`TauCeti.IsCyclicVector.eq_twistedRelation_of_smul_eq_zero`).
-Over a differential field of characteristic zero with nonzero derivation, every
-finite-dimensional differential module has a cyclic vector
-(`TauCeti.exists_cyclicVector`), hence such a presentation
-(`TauCeti.IsDifferentialModuleMap.exists_twistedQuotientEquiv`). A rank-one module with
-`D e = f • e` is `R{T} ⧸ R{T} (T - f)` (`TauCeti.IsCyclicVector.twistedRelation_eq_X_sub_C`).
+and $`P` is the unique monic twisted polynomial of degree $`n` killing $`v`
+({forward}`TauCeti.IsCyclicVector.twistedQuotientEquiv`,
+{forward}`TauCeti.IsCyclicVector.eq_twistedRelation_of_smul_eq_zero`). Over a differential field of
+characteristic zero with nonzero derivation, every finite-dimensional differential module has a
+cyclic vector ({name}`TauCeti.exists_cyclicVector`), hence such a presentation
+({forward}`TauCeti.IsDifferentialModuleMap.exists_twistedQuotientEquiv`). A rank-one module with
+$`D e = f \cdot e` is $`R\{T\} / R\{T\} (T - f)`
+({forward}`TauCeti.IsCyclicVector.twistedRelation_eq_X_sub_C`).
 
-The opposite ring `R{T}ᵐᵒᵖ` is the twisted polynomial ring for the derivation `-∂`
-(`TauCeti.TwistedPolynomial.opRingEquiv`): the isomorphism fixes the coefficients and `T`, reverses
-products, and preserves degrees and leading coefficients. It is the formal adjoint of linear
-differential operators, and through it a left `R{T}ᵐᵒᵖ`-module, that is a right `R{T}`-module, is a
-left module over the twisted polynomials for `-∂`.
+The opposite ring $`R\{T\}^{\mathrm{mop}}` is the twisted polynomial ring for the derivation
+$`-\partial` ({forward}`TauCeti.TwistedPolynomial.opRingEquiv`): the isomorphism fixes the
+coefficients and $`T`, reverses products, and preserves degrees and leading coefficients. It is the
+formal adjoint of linear differential operators, and through it a left
+$`R\{T\}^{\mathrm{mop}}`-module, that is a right $`R\{T\}`-module, is a left module over the twisted
+polynomials for $`-\partial`.
 
 ## Main definitions
 
-* `TauCeti.twistedDerivation R`: the derivation of `R` as a skew derivation for the identity twist.
-* `TauCeti.TwistedPolynomial R`: the twisted polynomial ring `R{T}`.
-* `TauCeti.IsDifferentialModuleMap.TwistedModule hD`: a differential module `(V, D)`, regarded as a
-  left `R{T}`-module in which `T` acts by `D`.
-* `TauCeti.IsCyclicVector.twistedRelation hv hD`: the twisted polynomial `Tⁿ - ∑_{i < n} cᵢ Tⁱ` of a
-  cyclic vector `v`, where `Dⁿ v = ∑_{i < n} cᵢ Dⁱ v`.
-* `TauCeti.IsCyclicVector.twistedQuotientEquiv hv hD`: the cyclic presentation
-  `R{T} ⧸ R{T} P ≃ V`, `Q ↦ Q • v`, as an isomorphism of left `R{T}`-modules.
-* `TauCeti.TwistedPolynomial.opRingEquiv`: the isomorphism of `R{T}ᵐᵒᵖ` with the twisted
-  polynomials for `-∂`.
+* {forward}`TauCeti.twistedDerivation` $`R`: the derivation of $`R` as a skew derivation for the
+  identity twist.
+* {forward}`TauCeti.TwistedPolynomial` $`R`: the twisted polynomial ring $`R\{T\}`.
+* {forward}`TauCeti.IsDifferentialModuleMap.TwistedModule` of hD: a differential module $`(V, D)`,
+  regarded as a left $`R\{T\}`-module in which $`T` acts by $`D`.
+* {forward}`TauCeti.IsCyclicVector.twistedRelation` of hv and hD: the twisted polynomial
+  $`T^n - \sum_{i < n} c_i T^i` of a cyclic vector $`v`, where $`D^n v = \sum_{i < n} c_i D^i v`.
+* {forward}`TauCeti.IsCyclicVector.twistedQuotientEquiv` of hv and hD: the cyclic presentation
+  $`R\{T\} / R\{T\} P \simeq V`, $`Q \mapsto Q \cdot v`, as an isomorphism of left
+  $`R\{T\}`-modules.
+* {forward}`TauCeti.TwistedPolynomial.opRingEquiv`: the isomorphism of $`R\{T\}^{\mathrm{mop}}` with
+  the twisted polynomials for $`-\partial`.
 
 ## Main results
 
-* `TauCeti.TwistedPolynomial.X_mul_C`: `T * a = a * T + a′`.
-* `TauCeti.TwistedPolynomial.isDifferentialModuleMap_X_smul`: `T` acts on every left `R{T}`-module
-  by a differential module map.
-* `TauCeti.TwistedPolynomial.twistedEndHom_isDifferentialModuleMap_X_smul`: a left `R{T}`-module
-  structure extending the `R`-module structure is determined by the action of `T`.
-* `TauCeti.IsCyclicVector.smul_eq_zero_iff_mem_span_twistedRelation`: the twisted polynomials
-  killing a cyclic vector form the left ideal generated by its relation.
-* `TauCeti.IsCyclicVector.eq_twistedRelation_of_smul_eq_zero`: the relation is the unique monic
-  twisted polynomial of degree `n` killing `v`.
-* `TauCeti.IsDifferentialModuleMap.exists_twistedQuotientEquiv`: over a differential field of
-  characteristic zero with nonzero derivation, `V ≃ F{T} ⧸ F{T} P` with `P` monic of degree
-  `dim V`.
-* `TauCeti.TwistedPolynomial.natDegree_opRingEquiv`,
-  `TauCeti.TwistedPolynomial.leadingCoeff_opRingEquiv`: the isomorphism of `R{T}ᵐᵒᵖ` with the
-  twisted polynomials for `-∂` preserves degrees and leading coefficients.
-* `TauCeti.TwistedPolynomial.opRingEquiv_op`: the isomorphism of `R{T}ᵐᵒᵖ` with the twisted
-  polynomials for `-∂` turns the left coefficients of `P` into right coefficients.
+* {forward}`TauCeti.TwistedPolynomial.X_mul_C`: $`T \cdot a = a \cdot T + a'`.
+* {forward}`TauCeti.TwistedPolynomial.isDifferentialModuleMap_X_smul`: $`T` acts on every left
+  $`R\{T\}`-module by a differential module map.
+* {forward}`TauCeti.TwistedPolynomial.twistedEndHom_isDifferentialModuleMap_X_smul`: a left
+  $`R\{T\}`-module structure extending the $`R`-module structure is determined by the action of
+  $`T`.
+* {forward}`TauCeti.IsCyclicVector.smul_eq_zero_iff_mem_span_twistedRelation`: the twisted
+  polynomials killing a cyclic vector form the left ideal generated by its relation.
+* {forward}`TauCeti.IsCyclicVector.eq_twistedRelation_of_smul_eq_zero`: the relation is the unique
+  monic twisted polynomial of degree $`n` killing $`v`.
+* {forward}`TauCeti.IsDifferentialModuleMap.exists_twistedQuotientEquiv`: over a differential field
+  of characteristic zero with nonzero derivation, $`V \simeq F\{T\} / F\{T\} P` with $`P` monic of
+  degree $`\dim V`.
+* {forward}`TauCeti.TwistedPolynomial.natDegree_opRingEquiv`,
+  {forward}`TauCeti.TwistedPolynomial.leadingCoeff_opRingEquiv`: the isomorphism of
+  $`R\{T\}^{\mathrm{mop}}` with the twisted polynomials for $`-\partial` preserves degrees and
+  leading coefficients.
+* {forward}`TauCeti.TwistedPolynomial.opRingEquiv_op`: the isomorphism of $`R\{T\}^{\mathrm{mop}}`
+  with the twisted polynomials for $`-\partial` turns the left coefficients of $`P` into right
+  coefficients.
 
 ## References
 
-* K. S. Kedlaya, *Swan conductors for p-adic differential modules, I: A local construction*,
+* K. S. Kedlaya, _Swan conductors for p-adic differential modules, I: A local construction_,
   Algebra Number Theory 1 (2007), Definition 1.1.2 and Definition 1.1.4.
-* N. Jacobson, *Pseudo-linear transformations*, Ann. of Math. 38 (1937), 484–507.
+* N. Jacobson, _Pseudo-linear transformations_, Ann. of Math. 38 (1937), 484–507.
 -/
 
 public noncomputable section
@@ -105,7 +118,8 @@ section TwistedPolynomial
 
 variable (R : Type*) [CommRing R] [Differential R]
 
-/-- The derivation `f ↦ f′` of a differential ring, as a skew derivation for the identity twist. -/
+/-- The derivation $`f \mapsto f'` of a differential ring, as a skew derivation for the identity
+twist. -/
 def twistedDerivation : SigmaDerivation (AlgHom.id ℤ R) :=
   derivationLieAlgebra.toSigmaDerivation (derivationEquivDerivationLieAlgebra Differential.deriv)
 
@@ -114,10 +128,11 @@ variable {R} in
 theorem twistedDerivation_apply (a : R) : twistedDerivation R a = a′ := by
   simp [twistedDerivation]
 
-/-- The ring `R{T}` of twisted polynomials over a differential ring `(R, f ↦ f′)`: the polynomials
-`∑ aᵢ Tⁱ` with left coefficients and the multiplication rule `T * a = a * T + a′`
-(`TauCeti.TwistedPolynomial.X_mul_C`). It is the Ore extension of `R` by its derivation, the ring of
-linear differential operators with coefficients in `R`. -/
+/-- The ring $`R\{T\}` of twisted polynomials over a differential ring $`(R, f \mapsto f')`: the
+polynomials $`\sum a_i T^i` with left coefficients and the multiplication rule
+$`T \cdot a = a \cdot T + a'` ({forward}`TauCeti.TwistedPolynomial.X_mul_C`). It is the Ore
+extension of {lean}`R` by its derivation, the ring of linear differential operators with
+coefficients in {lean}`R`. -/
 abbrev TwistedPolynomial : Type _ :=
   OreExtension (AlgHom.id ℤ R) (twistedDerivation R)
 
@@ -125,7 +140,7 @@ namespace TwistedPolynomial
 
 variable {R}
 
-/-- **The commutation rule of twisted polynomials**: `T * a = a * T + a′`. -/
+/-- *The commutation rule of twisted polynomials*: $`T \cdot a = a \cdot T + a'`. -/
 theorem X_mul_C (a : R) :
     (X : TwistedPolynomial R) * C a = C a * X + C a′ := by
   rw [OreExtension.X_mul_C, AlgHom.id_apply, twistedDerivation_apply]
@@ -133,8 +148,8 @@ theorem X_mul_C (a : R) :
 variable {M : Type*} [AddCommGroup M] [Module (TwistedPolynomial R) M] [Module R M]
   [IsScalarTower R (TwistedPolynomial R) M]
 
-/-- On a left `R{T}`-module whose `R`-module structure is the restriction along `C`, the variable
-`T` acts by a differential module map. -/
+/-- On a left $`R\{T\}`-module whose {lean}`R`-module structure is the restriction along {name}`C`,
+the variable $`T` acts by a differential module map. -/
 theorem isDifferentialModuleMap_X_smul :
     IsDifferentialModuleMap R (DistribSMul.toAddMonoidHom M (X : TwistedPolynomial R)) where
   leibniz f v := by
@@ -143,10 +158,11 @@ theorem isDifferentialModuleMap_X_smul :
     rw [← C_smul (σ := AlgHom.id ℤ R) (δ := twistedDerivation R) f v, ← mul_smul, X_mul_C]
     simp [add_smul, mul_smul, add_comm]
 
-/-- **The opposite ring of the twisted polynomials**: `R{T}ᵐᵒᵖ` is the twisted polynomial ring for
-the derivation `-∂`, by the isomorphism fixing the coefficients and the variable. It reverses
-products, so `op (a Tⁿ)` goes to `Tⁿ * a`, computed with `T * a = a * T - a′`: this is the formal
-adjoint of a linear differential operator, written with `T` in place of `-T`. -/
+/-- *The opposite ring of the twisted polynomials*: $`R\{T\}^{\mathrm{mop}}` is the twisted
+polynomial ring for the derivation $`-\partial`, by the isomorphism fixing the coefficients and the
+variable. It reverses products, so $`op(a(T^n))` goes to $`T^n \cdot a`, computed with
+$`T \cdot a = a \cdot T - a'`: this is the formal adjoint of a linear differential operator, written
+with $`T` in place of $`-T`. -/
 def opRingEquiv :
     (TwistedPolynomial R)ᵐᵒᵖ ≃+* OreExtension (AlgHom.id ℤ R) (-twistedDerivation R) :=
   OreExtension.opRingEquiv (fun _ ↦ rfl) (fun _ ↦ rfl) fun _ ↦ by simp
@@ -169,26 +185,26 @@ theorem opRingEquiv_symm_C (a : R) : opRingEquiv.symm (C a) = op (C a : TwistedP
 theorem opRingEquiv_symm_X : opRingEquiv.symm X = op (X : TwistedPolynomial R) :=
   OreExtension.opRingEquiv_symm_X _ _ _
 
-/-- The isomorphism with the opposite ring reverses products: it sends `op (a Tⁿ)` to
-`Tⁿ * a`. -/
+/-- The isomorphism with the opposite ring reverses products: it sends $`op(a(T^n))` to
+$`T^n \cdot a`. -/
 @[simp]
 theorem opRingEquiv_op_monomial (n : ℕ) (a : R) :
     opRingEquiv (op (monomial n a : TwistedPolynomial R)) = X ^ n * C a :=
   OreExtension.opRingEquiv_op_monomial _ _ _ n a
 
-/-- The inverse isomorphism sends `a Tⁿ` to `op (Tⁿ * a)`. -/
+/-- The inverse isomorphism sends $`a T^n` to $`op (T^n \cdot a)`. -/
 @[simp]
 theorem opRingEquiv_symm_monomial (n : ℕ) (a : R) :
     opRingEquiv.symm (monomial n a) = op (X ^ n * C a : TwistedPolynomial R) :=
   OreExtension.opRingEquiv_symm_monomial _ _ _ n a
 
-/-- The isomorphism with the opposite ring sends `op (∑ aᵢ Tⁱ)` to `∑ Tⁱ * aᵢ`: the left
-coefficients of `P` become right coefficients. -/
+/-- The isomorphism with the opposite ring sends $`\operatorname{op}(\sum a_i T^i)` to
+$`\sum T^i \cdot a_i`: the left coefficients of {lean}`P` become right coefficients. -/
 theorem opRingEquiv_op (P : TwistedPolynomial R) :
     opRingEquiv (op P) = ofRightCoeff P.toFinsupp :=
   OreExtension.opRingEquiv_op _ _ _ P
 
-/-- The right coefficients of the image of `op P` are the coefficients of `P`. -/
+/-- The right coefficients of the image of {lean}`op P` are the coefficients of {lean}`P`. -/
 @[simp]
 theorem rightCoeffLinearEquiv_opRingEquiv (hb : Function.Bijective (AlgHom.id ℤ R))
     (P : TwistedPolynomial R) :
@@ -202,8 +218,8 @@ theorem natDegree_opRingEquiv (P : TwistedPolynomial R) :
   OreExtension.natDegree_opRingEquiv _ _ _ P
 
 /-- The isomorphism with the opposite ring preserves the leading coefficient of a twisted
-polynomial; in particular it sends monic operators of degree `n` to monic operators of degree
-`n`. -/
+polynomial; in particular it sends monic operators of degree $`n` to monic operators of degree
+$`n`. -/
 @[simp]
 theorem leadingCoeff_opRingEquiv (P : TwistedPolynomial R) :
     (opRingEquiv (op P)).leadingCoeff = P.leadingCoeff :=
@@ -219,18 +235,18 @@ variable {R V : Type*} [CommRing R] [Differential R] [AddCommGroup V] [Module R 
   {D : V →+ V} (hD : IsDifferentialModuleMap R D)
 
 include hD in
-/-- The action of the twisted polynomials `R{T}` on a differential module `(V, D)` in which `T` acts
-by `D`, as a ring homomorphism to the additive endomorphisms of `V`. -/
+/-- The action of the twisted polynomials $`R\{T\}` on a differential module $`(V, D)` in which $`T`
+acts by {lean}`D`, as a ring homomorphism to the additive endomorphisms of {lean}`V`. -/
 def twistedEndHom : TwistedPolynomial R →+* Module.End ℤ V :=
   lift (Module.toModuleEnd ℤ V) D.toIntLinearMap fun a ↦ LinearMap.ext fun v ↦ by
     simp [hD.leibniz, add_comm]
 
-/-- The constants act through the `R`-module structure. -/
+/-- The constants act through the {lean}`R`-module structure. -/
 @[simp]
 theorem twistedEndHom_C (a : R) (v : V) : hD.twistedEndHom (C a) v = a • v := by
   simp [twistedEndHom]
 
-/-- The variable acts by `D`. -/
+/-- The variable acts by {lean}`D`. -/
 @[simp]
 theorem twistedEndHom_X (v : V) : hD.twistedEndHom X v = D v := by
   simp [twistedEndHom]
@@ -242,9 +258,9 @@ namespace TwistedPolynomial
 variable {R M : Type*} [CommRing R] [Differential R] [AddCommGroup M]
   [Module (TwistedPolynomial R) M] [Module R M] [IsScalarTower R (TwistedPolynomial R) M]
 
-/-- A left `R{T}`-module structure extending the `R`-module structure is determined by the action
-of `T`: it is the action `TauCeti.IsDifferentialModuleMap.twistedEndHom` of the differential module
-map `m ↦ T • m`. -/
+/-- A left $`R\{T\}`-module structure extending the {lean}`R`-module structure is determined by the
+action of $`T`: it is the action {name}`TauCeti.IsDifferentialModuleMap.twistedEndHom` of the
+differential module map $`m \mapsto T \cdot m`. -/
 @[simp]
 theorem twistedEndHom_isDifferentialModuleMap_X_smul (p : TwistedPolynomial R) (m : M) :
     (isDifferentialModuleMap_X_smul (M := M)).twistedEndHom p m = p • m := by
@@ -260,8 +276,8 @@ namespace IsDifferentialModuleMap
 variable {R V : Type*} [CommRing R] [Differential R] [AddCommGroup V] [Module R V]
   {D : V →+ V} (hD : IsDifferentialModuleMap R D)
 
-/-- A type synonym for a differential module `(V, D)`, regarded as a left module over the twisted
-polynomials `R{T}` in which `T` acts by `D` and the constants act through `R`. -/
+/-- A type synonym for a differential module $`(V, D)`, regarded as a left module over the twisted
+polynomials $`R\{T\}` in which $`T` acts by {lean}`D` and the constants act through {lean}`R`. -/
 @[expose]
 def TwistedModule (_hD : IsDifferentialModuleMap R D) : Type _ :=
   V
@@ -277,11 +293,11 @@ instance : Module R hD.TwistedModule :=
 instance : Module (TwistedPolynomial R) hD.TwistedModule :=
   Module.compHom V hD.twistedEndHom
 
-/-- The identification of `V` with the twisted module `hD.TwistedModule`. -/
+/-- The identification of {lean}`V` with the twisted module {lean}`hD.TwistedModule`. -/
 def of : V ≃ₗ[R] hD.TwistedModule :=
   LinearEquiv.refl R V
 
-/-- `R{T}` acts on `hD.TwistedModule` through `hD.twistedEndHom`. -/
+/-- $`R\{T\}` acts on {lean}`hD.TwistedModule` through {lean}`hD.twistedEndHom`. -/
 theorem smul_of (p : TwistedPolynomial R) (v : V) : p • of hD v = of hD (hD.twistedEndHom p v) :=
   (rfl)
 
@@ -290,12 +306,12 @@ instance : IsScalarTower R (TwistedPolynomial R) hD.TwistedModule where
     obtain ⟨v, rfl⟩ := (of hD).surjective v
     simp [smul_of, smul_eq_C_mul]
 
-/-- The variable acts on `hD.TwistedModule` by `D`. -/
+/-- The variable acts on {lean}`hD.TwistedModule` by {lean}`D`. -/
 @[simp]
 theorem X_smul_of (v : V) : (X : TwistedPolynomial R) • of hD v = of hD (D v) :=
   congrArg (of hD) (hD.twistedEndHom_X v)
 
-/-- The powers of the variable act on `hD.TwistedModule` by the iterates of `D`. -/
+/-- The powers of the variable act on {lean}`hD.TwistedModule` by the iterates of {lean}`D`. -/
 @[simp]
 theorem X_pow_smul_of (i : ℕ) (v : V) :
     (X ^ i : TwistedPolynomial R) • of hD v = of hD ((⇑D)^[i] v) := by
@@ -315,35 +331,36 @@ variable {R V : Type*} [CommRing R] [Differential R] [AddCommGroup V] [Module R 
   {D : V →+ V} (hD : IsDifferentialModuleMap R D) {n : ℕ} {v : V}
   (hv : IsCyclicVector R D n v)
 
-/-- In the twisted module, the basis of iterates of a cyclic vector `v` consists of the vectors
-`Tⁱ • v`. -/
+/-- In the twisted module, the basis of iterates of a cyclic vector {lean}`v` consists of the
+vectors $`T^i \cdot v`. -/
 theorem basis_map_of_apply (i : Fin n) :
     hv.basis.map (TwistedModule.of hD) i = (X ^ (i : ℕ) : TwistedPolynomial R) • .of hD v := by
   rw [Basis.map_apply, hv.coe_basis_eq_iterate, TwistedModule.X_pow_smul_of]
   -- The coercions of `D` to a function as an element of `AddMonoid.End V` and of `V →+ V` agree.
   rfl
 
-/-- The twisted polynomial `Tⁿ - ∑_{i < n} cᵢ Tⁱ` of a cyclic vector `v` of rank `n`, where
-`Dⁿ v = ∑_{i < n} cᵢ Dⁱ v`. It presents the differential module as `R{T} ⧸ R{T} P`
-(`TauCeti.IsCyclicVector.twistedQuotientEquiv`). -/
+/-- The twisted polynomial $`T^n - \sum_{i < n} c_i T^i` of a cyclic vector {lean}`v` of rank
+{lean}`n`, where $`D^n v = \sum_{i < n} c_i D^i v`. It presents the differential module as
+$`R\{T\} / R\{T\} P` ({forward}`TauCeti.IsCyclicVector.twistedQuotientEquiv`). -/
 def twistedRelation : TwistedPolynomial R :=
   cyclicRelation (hv.basis.map (TwistedModule.of hD)) (TwistedModule.of hD v)
 
-/-- The coefficient of the relation in degree `n` is `1`. -/
+/-- The coefficient of the relation in degree {lean}`n` is $`1`. -/
 @[simp]
 theorem coeff_twistedRelation_self : coeff (hv.twistedRelation hD) n = 1 :=
   coeff_cyclicRelation_self _ _
 
-/-- The coefficient of the relation in degree `i < n` is `-cᵢ`, where `Dⁿ v = ∑_{i < n} cᵢ Dⁱ v`. -/
+/-- The coefficient of the relation in degree $`i < n` is $`-c_i`, where
+$`D^n v = \sum_{i < n} c_i D^i v`. -/
 theorem coeff_twistedRelation_fin (i : Fin n) :
     coeff (hv.twistedRelation hD) i = -hv.basis.repr ((⇑D)^[n] v) i := by
   simp [twistedRelation, coeff_cyclicRelation_fin]
 
-/-- The relation has degree at most `n`. -/
+/-- The relation has degree at most {lean}`n`. -/
 theorem natDegree_twistedRelation_le : (hv.twistedRelation hD).natDegree ≤ n :=
   natDegree_cyclicRelation_le _ _
 
-/-- Over a nontrivial ring, the relation has degree exactly `n`. -/
+/-- Over a nontrivial ring, the relation has degree exactly {lean}`n`. -/
 @[simp]
 theorem natDegree_twistedRelation [Nontrivial R] : (hv.twistedRelation hD).natDegree = n :=
   natDegree_cyclicRelation _ _
@@ -353,46 +370,46 @@ theorem natDegree_twistedRelation [Nontrivial R] : (hv.twistedRelation hD).natDe
 theorem leadingCoeff_twistedRelation [Nontrivial R] : (hv.twistedRelation hD).leadingCoeff = 1 :=
   leadingCoeff_cyclicRelation _ _
 
-/-- The relation kills `v`: `Dⁿ v = ∑_{i < n} cᵢ Dⁱ v`. -/
+/-- The relation kills {lean}`v`: $`D^n v = \sum_{i < n} c_i D^i v`. -/
 @[simp]
 theorem twistedRelation_smul : hv.twistedRelation hD • TwistedModule.of hD v = 0 :=
   cyclicRelation_smul (basis_map_of_apply hD hv)
 
-/-- A twisted polynomial kills `v` exactly when it lies in the left ideal generated by the
+/-- A twisted polynomial kills {lean}`v` exactly when it lies in the left ideal generated by the
 relation. -/
 theorem smul_eq_zero_iff_mem_span_twistedRelation (Q : TwistedPolynomial R) :
     Q • TwistedModule.of hD v = 0 ↔
       Q ∈ Submodule.span (TwistedPolynomial R) {hv.twistedRelation hD} :=
   smul_eq_zero_iff_mem_span_cyclicRelation (basis_map_of_apply hD hv) Q
 
-/-- **Uniqueness of the cyclic relation.** The relation is the only twisted polynomial of degree at
-most `n`, with coefficient `1` in degree `n`, that kills `v`. -/
+/-- *Uniqueness of the cyclic relation.* The relation is the only twisted polynomial of degree at
+most {lean}`n`, with coefficient $`1` in degree {lean}`n`, that kills {lean}`v`. -/
 theorem eq_twistedRelation_of_smul_eq_zero {P : TwistedPolynomial R} (hP : P.natDegree ≤ n)
     (hPn : coeff P n = 1) (h : P • TwistedModule.of hD v = 0) : P = hv.twistedRelation hD :=
   eq_cyclicRelation_of_smul_eq_zero (basis_map_of_apply hD hv) hP hPn h
 
-/-- **Cyclic presentation of a differential module.** If `v` is a cyclic vector of rank `n`, then
-`Q ↦ Q • v` identifies `R{T} ⧸ R{T} P` with the differential module, where
-`P = Tⁿ - ∑_{i < n} cᵢ Tⁱ` and `Dⁿ v = ∑_{i < n} cᵢ Dⁱ v`. -/
+/-- *Cyclic presentation of a differential module.* If {lean}`v` is a cyclic vector of rank
+{lean}`n`, then $`Q \mapsto Q \cdot v` identifies $`R\{T\} / R\{T\} P` with the differential module,
+where $`P = T^n - \sum_{i < n} c_i T^i` and $`D^n v = \sum_{i < n} c_i D^i v`. -/
 def twistedQuotientEquiv :
     (TwistedPolynomial R ⧸ Submodule.span (TwistedPolynomial R) {hv.twistedRelation hD})
       ≃ₗ[TwistedPolynomial R] hD.TwistedModule :=
   quotientSpanCyclicRelationEquiv _ _ (basis_map_of_apply hD hv)
 
-/-- The cyclic presentation sends the class of `Q` to `Q • v`. -/
+/-- The cyclic presentation sends the class of {lean}`Q` to $`Q \cdot v`. -/
 @[simp]
 theorem twistedQuotientEquiv_mk (Q : TwistedPolynomial R) :
     hv.twistedQuotientEquiv hD (Submodule.Quotient.mk Q) = Q • TwistedModule.of hD v :=
   quotientSpanCyclicRelationEquiv_mk _ Q
 
-/-- The inverse of the cyclic presentation sends `v` to the class of `1`. -/
+/-- The inverse of the cyclic presentation sends {lean}`v` to the class of $`1`. -/
 @[simp]
 theorem twistedQuotientEquiv_symm_apply_self :
     (hv.twistedQuotientEquiv hD).symm (TwistedModule.of hD v) = Submodule.Quotient.mk 1 :=
   quotientSpanCyclicRelationEquiv_symm_apply_self _
 
-/-- **A rank-one differential module is `R{T} ⧸ R{T} (T - f)`**: if `e` is a cyclic vector of
-rank one with `D e = f • e`, its relation is `T - f`. -/
+/-- *A rank-one differential module is $`R\{T\} / R\{T\} (T - f)`*: if {lean}`e` is a cyclic vector
+of rank one with {lean}`D e = f • e`, its relation is $`T - f`. -/
 theorem twistedRelation_eq_X_sub_C {e : V} (he : IsCyclicVector R D 1 e) {f : R}
     (hf : D e = f • e) : he.twistedRelation hD = X - C f := by
   refine (he.eq_twistedRelation_of_smul_eq_zero hD ?_ ?_ ?_).symm
@@ -408,9 +425,9 @@ namespace IsDifferentialModuleMap
 variable {F V : Type*} [Field F] [Differential F] [CharZero F] [AddCommGroup V] [Module F V]
   [FiniteDimensional F V] {D : V →+ V} (hD : IsDifferentialModuleMap F D)
 
-/-- **Cyclic presentation over a differential field.** Over a differential field of characteristic
-zero with nonzero derivation, every finite-dimensional differential module is `F{T} ⧸ F{T} P` for a
-monic twisted polynomial `P` of degree `dim V`. -/
+/-- *Cyclic presentation over a differential field.* Over a differential field of characteristic
+zero with nonzero derivation, every finite-dimensional differential module is $`F\{T\} / F\{T\} P`
+for a monic twisted polynomial $`P` of degree $`\dim V`. -/
 theorem exists_twistedQuotientEquiv (hd : (Differential.deriv : Derivation ℤ F F) ≠ 0) :
     ∃ P : TwistedPolynomial F, P.natDegree = finrank F V ∧ P.leadingCoeff = 1 ∧
       Nonempty ((TwistedPolynomial F ⧸ Submodule.span (TwistedPolynomial F) {P})

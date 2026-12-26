@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order endomorphisms of a commutative algebra
@@ -18,21 +21,22 @@ multiplication operators vanish. Such an endomorphism has a unique decomposition
 derivation and multiplication by its value at one. This is the algebraic step in recognizing
 first-order differential operators on scalar functions; no continuity assumption is needed.
 
-* `LinearMap.forall_lie_lie_mulLeft_eq_zero_iff` expresses the commutator condition as a
+* {forward}`LinearMap.forall_lie_lie_mulLeft_eq_zero_iff` expresses the commutator condition as a
   modified Leibniz rule.
-* `LinearMap.derivationOfDoubleCommutator` extracts the derivation by subtracting multiplication
-  by the value at one.
-* `TauCeti.firstOrderOperatorsEquivDerivationProd` identifies the module of these endomorphisms
-  with `Derivation R A A × A`.
+* {forward}`LinearMap.derivationOfDoubleCommutator` extracts the derivation by subtracting
+  multiplication by the value at one.
+* {forward}`TauCeti.firstOrderOperatorsEquivDerivationProd` identifies the module of these
+  endomorphisms with $`\operatorname{Derivation}(R, A, A) \times A`.
 
-The basic first-order endomorphisms are the derivations and the multiplication operators, and
-their commutator is again a multiplication: `⁅δ, a⁆ = δ(a)` (`Derivation.lie_mulLeft`).
-Conjugating a derivation `δ` by a unit `u` gives the first-order endomorphism
-`u ∘ δ ∘ u⁻¹ = δ - u⁻¹ δ(u)` (`Derivation.mulLeft_mul_mul_mulLeft_inv`), so the powers of
-`δ - u⁻¹ δ(u)` are the conjugates of those of `δ` (`Derivation.sub_mulLeft_inv_mul_pow`); the
-unit `u` is killed by `δ - a` exactly when `a = u⁻¹ δ(u)`
-(`Derivation.sub_mulLeft_apply_eq_zero_iff`). These are the gauge computations for rank-one
-connections `δ + a` on `A`.
+The basic first-order endomorphisms are the derivations and the multiplication operators, and their
+commutator is again a multiplication: $`[\delta, a] = \delta(a)`
+({forward}`Derivation.lie_mulLeft`). Conjugating a derivation $`\delta` by a unit $`u` gives the
+first-order endomorphism $`u \circ \delta \circ u^{-1} = \delta - u^{-1} \delta(u)`
+({forward}`Derivation.mulLeft_mul_mul_mulLeft_inv`), so the powers of $`\delta - u^{-1} \delta(u)`
+are the conjugates of those of $`\delta` ({forward}`Derivation.sub_mulLeft_inv_mul_pow`); the unit
+$`u` is killed by $`\delta - a` exactly when $`a = u^{-1} \delta(u)`
+({forward}`Derivation.sub_mulLeft_apply_eq_zero_iff`). These are the gauge computations for rank-one
+connections $`\delta + a` on $`A`.
 -/
 
 public section
@@ -65,7 +69,7 @@ theorem forall_lie_mulLeft_eq_zero_iff (D : Module.End R A) :
     simp [mul_left_comm]
 
 /-- Vanishing double commutators are equivalent to the Leibniz rule with the correction
-term `a * b * D 1`. -/
+term $`a \cdot b \cdot D(1)`. -/
 theorem forall_lie_lie_mulLeft_eq_zero_iff (D : Module.End R A) :
     (∀ a b : A, ⁅⁅D, mulLeft R a⁆, mulLeft R b⁆ = 0) ↔
       ∀ a b, D (a * b) = a * D b + b * D a - a * b * D 1 := by
@@ -80,7 +84,7 @@ theorem forall_lie_lie_mulLeft_eq_zero_iff (D : Module.End R A) :
     simp only [lie_mulLeft_apply, h, mul_sub, LinearMap.zero_apply]
     ring
 
-/-- Subtracting multiplication by `D 1` from an endomorphism with vanishing double commutators
+/-- Subtracting multiplication by {lean}`D 1` from an endomorphism with vanishing double commutators
 produces a derivation. -/
 def derivationOfDoubleCommutator (D : Module.End R A)
     (hD : ∀ a b : A, ⁅⁅D, mulLeft R a⁆, mulLeft R b⁆ = 0) : Derivation R A A :=
@@ -89,7 +93,7 @@ def derivationOfDoubleCommutator (D : Module.End R A)
     rw [(forall_lie_lie_mulLeft_eq_zero_iff D).mp hD a b]
     ring
 
-/-- The derivation part of `D` acts by subtracting the zeroth-order term. -/
+/-- The derivation part of {lean}`D` acts by subtracting the zeroth-order term. -/
 @[simp]
 theorem derivationOfDoubleCommutator_apply (D : Module.End R A)
     (hD : ∀ a b : A, ⁅⁅D, mulLeft R a⁆, mulLeft R b⁆ = 0) (a : A) :
@@ -125,8 +129,9 @@ theorem lie_mulLeft (δ : Derivation R A A) (a : A) :
   rw [LinearMap.lie_mulLeft_apply]
   simp [smul_eq_mul, mul_comm]
 
-/-- **Conjugating a derivation by a unit.** Conjugating `δ` by multiplication by a unit `u`
-subtracts multiplication by the logarithmic derivative `u⁻¹ * δ u`: `u ∘ δ ∘ u⁻¹ = δ - u⁻¹ δ(u)`.
+/-- *Conjugating a derivation by a unit.* Conjugating {lean}`δ` by multiplication by a unit
+{lean}`u` subtracts multiplication by the logarithmic derivative {lean}`u⁻¹ * δ u`:
+$`u \circ \delta \circ u^{-1} = \delta - u^{-1} \delta(u)`.
 -/
 theorem mulLeft_mul_mul_mulLeft_inv (δ : Derivation R A A) (u : Aˣ) :
     LinearMap.mulLeft R (u : A) * δ.toLinearMap * LinearMap.mulLeft R (↑u⁻¹ : A) =
@@ -138,8 +143,8 @@ theorem mulLeft_mul_mul_mulLeft_inv (δ : Derivation R A A) (u : Aˣ) :
     LinearMap.sub_apply]
   linear_combination δ b * u.mul_inv + b * h
 
-/-- The powers of `δ - u⁻¹ δ(u)` are the conjugates of the powers of `δ` by multiplication by `u`,
-in every characteristic. -/
+/-- The powers of $`\delta - u^{-1} \delta(u)` are the conjugates of the powers of {lean}`δ` by
+multiplication by {lean}`u`, in every characteristic. -/
 theorem sub_mulLeft_inv_mul_pow (δ : Derivation R A A) (u : Aˣ) (n : ℕ) :
     (δ.toLinearMap - LinearMap.mulLeft R (↑u⁻¹ * δ u)) ^ n =
       LinearMap.mulLeft R (u : A) * δ.toLinearMap ^ n * LinearMap.mulLeft R (↑u⁻¹ : A) := by
@@ -148,8 +153,8 @@ theorem sub_mulLeft_inv_mul_pow (δ : Derivation R A A) (u : Aˣ) (n : ℕ) :
     ⟨LinearMap.mulLeft R (u : A), LinearMap.mulLeft R (↑u⁻¹ : A), by ext; simp, by ext; simp⟩
   exact U.conj_pow δ.toLinearMap n
 
-/-- **Horizontal units.** A unit `u` is killed by `δ - a` exactly when `a` is the logarithmic
-derivative `u⁻¹ * δ u`. -/
+/-- *Horizontal units.* A unit {lean}`u` is killed by $`\delta - a` exactly when {lean}`a` is the
+logarithmic derivative {lean}`u⁻¹ * δ u`. -/
 theorem sub_mulLeft_apply_eq_zero_iff (δ : Derivation R A A) (a : A) (u : Aˣ) :
     (δ.toLinearMap - LinearMap.mulLeft R a) u = 0 ↔ a = ↑u⁻¹ * δ u := by
   simpa [sub_eq_zero, Units.eq_inv_mul_iff_mul_eq, mul_comm] using eq_comm

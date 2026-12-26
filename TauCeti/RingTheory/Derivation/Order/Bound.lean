@@ -7,33 +7,39 @@ module
 
 public import TauCeti.RingTheory.Derivation.Localization
 public import TauCeti.RingTheory.Ideal.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order bound for derivative ideals
 
-Over arbitrary commutative rings `k` and `R`, the Leibniz rule and the unconditional localization
-inclusion `Ideal.map_derivativeIdeal_le` show that every `k`-derivation lowers ideal order at a
-prime by at most one: `I.orderAt p ≤ (I.derivativeIdeal k).orderAt p + 1`, with no finiteness,
-regularity, or characteristic hypothesis.
+Over arbitrary commutative rings $`k` and $`R`, the Leibniz rule and the unconditional localization
+inclusion {name}`Ideal.map_derivativeIdeal_le` show that every $`k`-derivation lowers ideal order at
+a prime by at most one:
+$`\operatorname{orderAt}(I, p) \le \operatorname{orderAt}(\operatorname{derivativeIdeal}(I, k), p) + 1`,
+with no finiteness, regularity, or characteristic hypothesis.
 
 ## Main results
 
-* `Ideal.localOrder_le_localOrder_derivativeIdeal_add_one`: the derivative ideal lowers order
-  by at most one in a local ring, even over a commutative semiring base.
-* `Ideal.orderAt_le_orderAt_derivativeIdeal_add_one`: over commutative rings `k` and `R`,
-  `I.orderAt p ≤ (I.derivativeIdeal k).orderAt p + 1` at every prime `p`.
-* `Ideal.orderAt_derivativeIdeal_eq_sub_one_of_natCast_add_two_le`: deduces
-  `(I.derivativeIdeal k).orderAt p = I.orderAt p - 1` from the order-increase step
-  `n + 1 ≤ (I.derivativeIdeal k).orderAt p → n + 2 ≤ I.orderAt p`.
-* `Ideal.orderAt_derivativeIdeal_iterate_eq_sub_of_forall`: lifts the one-step order drop to
-  iterates.
+* {forward}`Ideal.localOrder_le_localOrder_derivativeIdeal_add_one`: the derivative ideal lowers
+  order by at most one in a local ring, even over a commutative semiring base.
+* {forward}`Ideal.orderAt_le_orderAt_derivativeIdeal_add_one`: over commutative rings $`k` and $`R`,
+  $`\operatorname{orderAt}(I, p) \le \operatorname{orderAt}(\operatorname{derivativeIdeal}(I, k), p) + 1`
+  at every prime $`p`.
+* {forward}`Ideal.orderAt_derivativeIdeal_eq_sub_one_of_natCast_add_two_le`: deduces
+  $`\operatorname{orderAt}(\operatorname{derivativeIdeal}(I, k), p) = \operatorname{orderAt}(I, p) - 1`
+  from the order-increase step
+  $`n + 1 \le \operatorname{orderAt}(\operatorname{derivativeIdeal}(I, k), p) \to n + 2 \le \operatorname{orderAt}(I, p)`.
+* {forward}`Ideal.orderAt_derivativeIdeal_iterate_eq_sub_of_forall`: lifts the one-step order drop
+  to iterates.
 -/
 
 public section
 
 namespace Ideal
 
-/-- In a commutative local ring over a commutative semiring `k`, the derivative ideal lowers
+/-- In a commutative local ring over a commutative semiring {lean}`k`, the derivative ideal lowers
 local order by at most one. -/
 theorem localOrder_le_localOrder_derivativeIdeal_add_one (k : Type*) [CommSemiring k]
     {R : Type*} [CommRing R] [IsLocalRing R] [Algebra k R] (I : Ideal R) :
@@ -48,8 +54,8 @@ theorem localOrder_le_localOrder_derivativeIdeal_add_one (k : Type*) [CommSemiri
     rw [Nat.cast_succ]
     exact add_le_add_left hn 1
 
-/-- At any prime of a commutative `k`-algebra `R` over a commutative ring `k`, the derivative
-ideal lowers ideal order by at most one. -/
+/-- At any prime of a commutative {lean}`k`-algebra {lean}`R` over a commutative ring {lean}`k`, the
+derivative ideal lowers ideal order by at most one. -/
 theorem orderAt_le_orderAt_derivativeIdeal_add_one (k : Type*) [CommRing k] {R : Type*}
     [CommRing R] [Algebra k R] (I : Ideal R) (p : PrimeSpectrum R) :
     I.orderAt p ≤ (I.derivativeIdeal k).orderAt p + 1 := by
@@ -57,8 +63,8 @@ theorem orderAt_le_orderAt_derivativeIdeal_add_one (k : Type*) [CommRing k] {R :
   exact (localOrder_le_localOrder_derivativeIdeal_add_one k _).trans
     (add_le_add_left (localOrder_anti (map_derivativeIdeal_le k p.asIdeal.primeCompl I)) 1)
 
-/-- If every positive lower bound `n + 1` on `(I.derivativeIdeal k).orderAt p` improves to `n + 2`
-on `I.orderAt p`, then `(I.derivativeIdeal k).orderAt p = I.orderAt p - 1`. -/
+/-- If every positive lower bound $`n + 1` on {lean}`(I.derivativeIdeal k).orderAt p` improves to
+$`n + 2` on {lean}`I.orderAt p`, then {lean}`(I.derivativeIdeal k).orderAt p = I.orderAt p - 1`. -/
 theorem orderAt_derivativeIdeal_eq_sub_one_of_natCast_add_two_le (k : Type*) [CommRing k]
     {R : Type*} [CommRing R] [Algebra k R] (I : Ideal R) (p : PrimeSpectrum R)
     (h : ∀ n : ℕ, ((n + 1 : ℕ) : ℕ∞) ≤ (I.derivativeIdeal k).orderAt p →
@@ -71,8 +77,8 @@ theorem orderAt_derivativeIdeal_eq_sub_one_of_natCast_add_two_le (k : Type*) [Co
   | zero => simp
   | succ n => exact ENat.le_sub_of_add_le_right ENat.one_ne_top (h n (by exact_mod_cast hm))
 
-/-- If `derivativeIdeal k` lowers the order at `p` of every ideal by `1`, then its `n`-th iterate
-lowers the order of `I` at `p` by `n`. -/
+/-- If $`\operatorname{derivativeIdeal}(k)` lowers the order at {lean}`p` of every ideal by $`1`,
+then its {lean}`n`-th iterate lowers the order of {lean}`I` at {lean}`p` by {lean}`n`. -/
 theorem orderAt_derivativeIdeal_iterate_eq_sub_of_forall (k : Type*) [CommSemiring k] {R : Type*}
     [CommRing R] [Algebra k R] (I : Ideal R) (p : PrimeSpectrum R) (n : ℕ)
     (h : ∀ J : Ideal R, (J.derivativeIdeal k).orderAt p = J.orderAt p - 1) :

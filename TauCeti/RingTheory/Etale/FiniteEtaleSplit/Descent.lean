@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Colimit.Ring.Basic
 public import TauCeti.RingTheory.Etale.FiniteEtaleSplit.Basic
 public import TauCeti.RingTheory.Idempotents.DirectLimit
 
+set_option doc.verso true
+
 /-!
 # Totally split models over a finite stage
 

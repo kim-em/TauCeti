@@ -13,60 +13,65 @@ import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.LinearAlgebra.PolynomialFamily
 import TauCeti.RingTheory.Jacobson.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Katz's explicit cyclic vectors
 
-Let `R` be a commutative ring with a derivation `r ↦ r′` and let `M` be a free `R`-module of rank
-`n` with an additive map `D : M → M` satisfying the Leibniz rule `D (r • m) = r′ • m + r • D m`,
-a differential module over `R`. A *cyclic vector* is a vector `v` such that
-`v, D v, …, D^(n-1) v` form a basis of `M` (`TauCeti.IsCyclicVector`).
+Let $`R` be a commutative ring with a derivation $`r \mapsto r'` and let $`M` be a free $`R`-module
+of rank $`n` with an additive map $`D : M \to M` satisfying the Leibniz rule
+$`D (r \cdot m) = r' \cdot m + r \cdot D m`, a differential module over $`R`. A _cyclic vector_ is a
+vector $`v` such that $`v, D v, \ldots, D^{n-1} v` form a basis of $`M`
+({name}`TauCeti.IsCyclicVector`).
 
-For a basis `e₀, …, eₙ₋₁` and an element `x : R`, Katz's candidate is
+For a basis $`e_0, \ldots, e_{n-1}` and an element $`x : R`, Katz's candidate is
 
-`c(e, x) = ∑_{j < n} (x ^ j / j!) ∑_{k ≤ j} (-1) ^ k (j choose k) D^k (e_{j-k})`
+$`c(e, x) = \sum_{j < n} (x^j / j!) \sum_{k \le j} (-1)^k \binom{j}{k} D^k(e_{j-k})`
 
-(`TauCeti.katzCandidate`). Katz proved that when `(n - 1)!` is invertible and `x′ = 1` (for
-instance `x = t - a` with `t′ = 1` and `a′ = 0`), this candidate is cyclic as soon as `x` is small,
-and that finitely many translates of it are cyclic locally everywhere.
+({forward}`TauCeti.katzCandidate`). Katz proved that when $`(n - 1)!` is invertible and $`x' = 1`
+(for instance $`x = t - a` with $`t' = 1` and $`a' = 0`), this candidate is cyclic as soon as $`x`
+is small, and that finitely many translates of it are cyclic locally everywhere.
 
-The proof writes the iterates of the candidate as `D^i c(e, x) = ∑_{j < n} (x ^ j / j!) c(i, j)`
-for vectors `c(i, j)` defined by `c(i + 1, j) = D c(i, j) + c(i, j + 1)`
-(`TauCeti.katzJetCoeff`, `TauCeti.pow_apply_katzCandidate`). For `i + j < n` the vectors `c(i, j)`
-are given by the same alternating binomial sums, shifted by `i`
-(`TauCeti.katzJetCoeff_eq_sum`), so `c(i, 0) = eᵢ`. Hence the determinant of the iterates in
-the basis `e` is `P(x)` for a polynomial `P` (`TauCeti.katzPolynomial`) with `P(0) = 1` and degree
-at most `n (n - 1)`, which depends only on `D` and `e`.
+The proof writes the iterates of the candidate as $`D^i c(e, x) = \sum_{j < n} (x^j / j!) c(i, j)`
+for vectors $`c(i, j)` defined by $`c(i + 1, j) = D(c(i, j)) + c(i, j + 1)`
+({forward}`TauCeti.katzJetCoeff`, {forward}`TauCeti.pow_apply_katzCandidate`). For $`i + j < n` the
+vectors $`c(i, j)` are given by the same alternating binomial sums, shifted by $`i`
+({forward}`TauCeti.katzJetCoeff_eq_sum`), so $`c(i, 0) = e_i`. Hence the determinant of the iterates
+in the basis $`e` is $`P(x)` for a polynomial $`P` ({forward}`TauCeti.katzPolynomial`) with
+$`P(0) = 1` and degree at most $`n(n - 1)`, which depends only on $`D` and $`e`.
 
 ## Main definitions
 
-* `TauCeti.katzJetCoeff D e i j`: the vectors `c(i, j)`.
-* `TauCeti.katzCandidate D e x`: Katz's candidate `c(e, x)`.
-* `TauCeti.katzPolynomial D b`: the polynomial `P` whose value at `x` is the determinant of the
-  iterates of `c(b, x)` in the basis `b`.
+* {forward}`TauCeti.katzJetCoeff` applied to $`D`, $`e`, $`i`, $`j`: the vectors $`c(i, j)`.
+* {forward}`TauCeti.katzCandidate` applied to $`D`, $`e`, $`x`: Katz's candidate $`c(e, x)`.
+* {forward}`TauCeti.katzPolynomial` applied to $`D`, $`b`: the polynomial $`P` whose value at $`x`
+  is the determinant of the iterates of $`c(b, x)` in the basis $`b`.
 
 ## Main results
 
-* `TauCeti.eval_katzPolynomial_eq_det`: for every `x`, `P(x)` is the determinant of the vectors
-  `∑_{j < n} (x ^ j / j!) c(i, j)` in the basis `b`.
-* `TauCeti.eval_katzPolynomial`: `P(x) = det (D^i c(b, x))_{i < n}` when `D` satisfies the
-  Leibniz rule, `(n - 1)!` is a unit and `x′ = 1`.
-* `TauCeti.coeff_katzPolynomial_zero`, `TauCeti.natDegree_katzPolynomial_le`: `P(0) = 1` and
-  `deg P ≤ n (n - 1)`.
-* `TauCeti.isCyclicVector_katzCandidate_iff`: `c(b, x)` is cyclic if and only if `P(x)` is a unit.
-* `TauCeti.isCyclicVector_katzCandidate_of_mem_jacobson`: if `x` lies in the Jacobson radical,
-  for instance in the maximal ideal of a local ring
-  (`TauCeti.isCyclicVector_katzCandidate_of_mem_maximalIdeal`), then `c(b, x)` is cyclic.
-* `TauCeti.span_eval_katzPolynomial_eq_top`: for `N > n (n - 1)` elements `xᵢ` whose pairwise
-  differences are units, the values `P(xᵢ)` generate the unit ideal.
-* `TauCeti.span_det_pow_apply_katzCandidate_eq_top`: if moreover `D` satisfies the Leibniz rule,
-  `(n - 1)!` is a unit and `xᵢ′ = 1`, the determinants of the iterates of the candidates
-  `c(b, xᵢ)` generate the unit ideal, so the loci where these candidates are cyclic cover
-  `Spec R`.
+* {forward}`TauCeti.eval_katzPolynomial_eq_det`: for every $`x`, $`P(x)` is the determinant of the
+  vectors $`\sum_{j < n} (x^j / j!) c(i, j)` in the basis $`b`.
+* {forward}`TauCeti.eval_katzPolynomial`: $`P(x) = \det (D^i c(b, x))_{i < n}` when $`D` satisfies
+  the Leibniz rule, $`(n - 1)!` is a unit and $`x' = 1`.
+* {forward}`TauCeti.coeff_katzPolynomial_zero`, {forward}`TauCeti.natDegree_katzPolynomial_le`:
+  $`P(0) = 1` and $`\deg P \le n (n - 1)`.
+* {forward}`TauCeti.isCyclicVector_katzCandidate_iff`: $`c(b, x)` is cyclic if and only if $`P(x)`
+  is a unit.
+* {forward}`TauCeti.isCyclicVector_katzCandidate_of_mem_jacobson`: if $`x` lies in the Jacobson
+  radical, for instance in the maximal ideal of a local ring
+  ({forward}`TauCeti.isCyclicVector_katzCandidate_of_mem_maximalIdeal`), then $`c(b, x)` is cyclic.
+* {forward}`TauCeti.span_eval_katzPolynomial_eq_top`: for $`N > n(n - 1)` elements $`x_i` whose
+  pairwise differences are units, the values $`P(x_i)` generate the unit ideal.
+* {forward}`TauCeti.span_det_pow_apply_katzCandidate_eq_top`: if moreover $`D` satisfies the Leibniz
+  rule, $`(n - 1)!` is a unit and $`x_i' = 1`, the determinants of the iterates of the candidates
+  $`c(b, x_i)` generate the unit ideal, so the loci where these candidates are cyclic cover
+  $`\operatorname{Spec} R`.
 
 ## References
 
-* N. M. Katz, *A simple algorithm for cyclic vectors*, Amer. J. Math. 109 (1987), 65–70,
+* N. M. Katz, _A simple algorithm for cyclic vectors_, Amer. J. Math. 109 (1987), 65–70,
   Theorems 1 and 2 and their proofs.
 -/
 
@@ -85,11 +90,11 @@ section Katz
 
 variable (D : AddMonoid.End M) {n : ℕ} (e : Fin n → M)
 
-/-- The vectors `c(i, j)` of Katz's construction, for a family `e₀, …, eₙ₋₁`: for `j < n`,
-`c(0, j) = ∑_{k ≤ j} (-1) ^ k (j choose k) D^k (e_{j-k})`, while `c(0, j) = 0` for `j ≥ n`, and
-`c(i + 1, j) = D c(i, j) + c(i, j + 1)`. If `D` satisfies the Leibniz rule, `(n - 1)!` is a unit
-and `x′ = 1`, the `i`-th iterate of Katz's candidate is `∑_{j < n} (x ^ j / j!) c(i, j)`
-(`TauCeti.pow_apply_katzCandidate`). -/
+/-- The vectors $`c(i, j)` of Katz's construction, for a family $`e_0, \ldots, e_{n-1}`: for
+$`j < n`, $`c(0, j) = \sum_{k \le j} (-1)^k \binom{j}{k} D^k(e_{j-k})`, while $`c(0, j) = 0` for
+$`j \ge n`, and $`c(i + 1, j) = D(c(i, j)) + c(i, j + 1)`. If {lean}`D` satisfies the Leibniz rule,
+$`(n - 1)!` is a unit and $`x' = 1`, the $`i`-th iterate of Katz's candidate is
+$`\sum_{j < n} (x^j / j!) c(i, j)` ({forward}`TauCeti.pow_apply_katzCandidate`). -/
 def katzJetCoeff : ℕ → ℕ → M
   | 0, j =>
     if j < n then
@@ -107,15 +112,15 @@ theorem katzJetCoeff_succ (i j : ℕ) :
     katzJetCoeff D e (i + 1) j = D (katzJetCoeff D e i j) + katzJetCoeff D e i (j + 1) := by
   rw [katzJetCoeff]
 
-/-- The vectors `c(i, j)` vanish for `j ≥ n`. -/
+/-- The vectors $`c(i, j)` vanish for $`j \ge n`. -/
 theorem katzJetCoeff_eq_zero_of_le {j : ℕ} (hj : n ≤ j) (i : ℕ) : katzJetCoeff D e i j = 0 := by
   induction i generalizing j with
   | zero => simp [katzJetCoeff_zero, hj.not_gt]
   | succ i ih => rw [katzJetCoeff_succ, ih hj, ih (hj.trans j.le_succ), map_zero, add_zero]
 
-/-- Pascal's rule for the alternating binomial sums `∑_{k ≤ j} (-1) ^ k (j choose k) D^k (h_{j-k})`
-of a sequence `h`: the sum for `j + 1` is the sum for the shifted sequence minus `D` of the sum
-for `j`. -/
+/-- Pascal's rule for the alternating binomial sums
+$`\sum_{k \le j} (-1)^k \binom{j}{k} D^k(h_{j-k})` of a sequence {lean}`h`: the sum for $`j + 1` is
+the sum for the shifted sequence minus {lean}`D` of the sum for {lean}`j`. -/
 private theorem sum_choose_succ (h : ℕ → M) (i j : ℕ) :
     ∑ k ∈ range (j + 1 + 1), (j + 1).choose k • (-1 : ℤ) ^ k • (D ^ k) (h (i + (j + 1 - k))) =
       ∑ k ∈ range (j + 1), j.choose k • (-1 : ℤ) ^ k • (D ^ k) (h (i + 1 + (j - k))) -
@@ -130,8 +135,8 @@ private theorem sum_choose_succ (h : ℕ → M) (i j : ℕ) :
   · refine sum_congr rfl fun k _ ↦ ?_
     simp [pow_succ, pow_succ' D, smul_neg]
 
-/-- For `i + j < n`, the vector `c(i, j)` is the alternating binomial sum
-`∑_{k ≤ j} (-1) ^ k (j choose k) D^k (e_{i+j-k})`. -/
+/-- For $`i + j < n`, the vector $`c(i, j)` is the alternating binomial sum
+$`\sum_{k \le j} (-1)^k \binom{j}{k} D^k(e_{i+j-k})`. -/
 theorem katzJetCoeff_eq_sum {i j : ℕ} (hij : i + j < n) :
     katzJetCoeff D e i j = ∑ k ∈ range (j + 1),
       j.choose k • (-1 : ℤ) ^ k • (D ^ k) (Function.extend Fin.val e 0 (i + (j - k))) := by
@@ -140,15 +145,15 @@ theorem katzJetCoeff_eq_sum {i j : ℕ} (hij : i + j < n) :
   | succ i ih =>
     rw [katzJetCoeff_succ, ih (by omega), ih (by omega), sum_choose_succ, add_sub_cancel]
 
-/-- The vector `c(i, 0)` is `eᵢ`. -/
+/-- The vector $`c(i, 0)` is $`e_i`. -/
 @[simp]
 theorem katzJetCoeff_zero_right (i : Fin n) : katzJetCoeff D e i 0 = e i := by
   rw [katzJetCoeff_eq_sum D e (by simp)]
   simp [Fin.val_injective.extend_apply]
 
 /-- Katz's candidate
-`c(e, x) = ∑_{j < n} (x ^ j / j!) ∑_{k ≤ j} (-1) ^ k (j choose k) D^k (e_{j-k})`
-for a family `e₀, …, eₙ₋₁` and `x : R`, where `1 / j!` is read as `Ring.inverse j!`. -/
+$`c(e, x) = \sum_{j < n} (x^j / j!) \sum_{k \le j} (-1)^k \binom{j}{k} D^k(e_{j-k})` for a family
+$`e_0, \ldots, e_{n-1}` and $`x : R`, where $`1 / j!` is read as {name}`Ring.inverse` of $`j!`. -/
 def katzCandidate (x : R) : M :=
   ∑ j ∈ range n, ((j ! : R)⁻¹ʳ * x ^ j) • katzJetCoeff D e 0 j
 
@@ -161,12 +166,12 @@ theorem katzCandidate_def (x : R) :
 theorem katzCandidate_fin_zero (e : Fin 0 → M) (x : R) : katzCandidate D e x = 0 := by
   simp [katzCandidate]
 
-/-- In rank one the candidate is `e₀`. -/
+/-- In rank one the candidate is $`e_0`. -/
 @[simp]
 theorem katzCandidate_fin_one (e : Fin 1 → M) (x : R) : katzCandidate D e x = e 0 := by
   simpa [katzCandidate] using katzJetCoeff_zero_right D e 0
 
-/-- An additive map intertwining two additive endomorphisms carries the vectors `c(i, j)` of a
+/-- An additive map intertwining two additive endomorphisms carries the vectors $`c(i, j)` of a
 family to those of its image. -/
 theorem map_katzJetCoeff {N F : Type*} [AddCommGroup N] [FunLike F M N] [AddMonoidHomClass F M N]
     (D' : AddMonoid.End N) (f : F) (hf : ∀ m, f (D m) = D' (f m)) (i j : ℕ) :
@@ -194,8 +199,8 @@ theorem map_katzCandidate {N : Type*} [AddCommGroup N] [Module R N] (D' : AddMon
   simp only [katzCandidate, map_sum, map_smul]
   exact sum_congr rfl fun j _ ↦ by rw [map_katzJetCoeff D e D' f hf]
 
-/-- The coordinates of Katz's candidate in a basis `b` are the sums
-`∑_{j < n} (x ^ j / j!) b.repr (c(0, j)) k`. -/
+/-- The coordinates of Katz's candidate in a basis {lean}`b` are the sums
+$`\sum_{j < n} (x^j / j!) \operatorname{repr}_b(c(0, j))(k)`. -/
 theorem repr_katzCandidate {ι : Type*} (b : Basis ι R M) (x : R) (k : ι) :
     b.repr (katzCandidate D e x) k =
       ∑ j ∈ range n, (j ! : R)⁻¹ʳ * x ^ j * b.repr (katzJetCoeff D e 0 j) k := by
@@ -209,8 +214,8 @@ variable [Differential R] {x : R}
 
 variable {D}
 
-/-- Applying `D` to `∑_{j < n} (x ^ j / j!) c(i, j)` gives
-`∑_{j < n} (x ^ j / j!) c(i + 1, j)`. -/
+/-- Applying {lean}`D` to $`\sum_{j < n} (x^j / j!) c(i, j)` gives
+$`\sum_{j < n} (x^j / j!) c(i + 1, j)`. -/
 private theorem apply_sum_katzJetCoeff (hD : ∀ (r : R) (m : M), D (r • m) = r′ • m + r • D m)
     (hn : IsUnit ((n - 1)! : R)) (hx : x′ = 1) (i : ℕ) :
     D (∑ j ∈ range n, ((j ! : R)⁻¹ʳ * x ^ j) • katzJetCoeff D e i j) =
@@ -228,8 +233,8 @@ private theorem apply_sum_katzJetCoeff (hD : ∀ (r : R) (m : M), D (r • m) = 
   rw [Differential.deriv.leibniz_ringInverse_factorial_mul_pow_succ hx (isUnit_of_dvd_unit
     (Nat.cast_dvd_cast (Nat.factorial_dvd_factorial (by simp at hj ⊢; omega))) hn)]
 
-/-- **The iterates of Katz's candidate.** If `D` satisfies the Leibniz rule, `(n - 1)!` is a unit
-and `x′ = 1`, then `D^i c(e, x) = ∑_{j < n} (x ^ j / j!) c(i, j)`. -/
+/-- *The iterates of Katz's candidate.* If {lean}`D` satisfies the Leibniz rule, $`(n - 1)!` is a
+unit and $`x' = 1`, then $`D^i c(e, x) = \sum_{j < n} (x^j / j!) c(i, j)`. -/
 theorem pow_apply_katzCandidate (hD : ∀ (r : R) (m : M), D (r • m) = r′ • m + r • D m)
     (hn : IsUnit ((n - 1)! : R)) (hx : x′ = 1) (i : ℕ) :
     (D ^ i) (katzCandidate D e x) =
@@ -248,10 +253,11 @@ section Polynomial
 
 variable (b : Basis (Fin n) R M)
 
-/-- The polynomial `P` of Katz's construction for a basis `b`: the determinant of the matrix
-whose `(k, i)` entry is `∑_{j < n} (X ^ j / j!) bₖ*(c(i, j))`, with `bₖ*` the `k`-th coordinate.
-If `D` satisfies the Leibniz rule, `(n - 1)!` is a unit and `x′ = 1`, its value at `x` is the
-determinant of the iterates of `c(b, x)` in the basis `b` (`TauCeti.eval_katzPolynomial`). -/
+/-- The polynomial $`P` of Katz's construction for a basis {lean}`b`: the determinant of the matrix
+whose $`(k, i)` entry is $`\sum_{j < n} (X^j / j!) b_k^*(c(i, j))`, with $`b_k^*` the $`k`-th
+coordinate. If {lean}`D` satisfies the Leibniz rule, $`(n - 1)!` is a unit and $`x' = 1`, its value
+at $`x` is the determinant of the iterates of $`c(b, x)` in the basis {lean}`b`
+({forward}`TauCeti.eval_katzPolynomial`). -/
 def katzPolynomial : R[X] :=
   (Matrix.of fun k i : Fin n ↦
     ∑ j ∈ range n, C ((j ! : R)⁻¹ʳ * b.repr (katzJetCoeff D b i j) k) * X ^ j).det
@@ -260,8 +266,8 @@ theorem katzPolynomial_def : katzPolynomial D b = (Matrix.of fun k i : Fin n ↦
     ∑ j ∈ range n, C ((j ! : R)⁻¹ʳ * b.repr (katzJetCoeff D b i j) k) * X ^ j).det :=
   (rfl)
 
-/-- The value at `x` of `katzPolynomial D b`, for any `x`, is the determinant of the vectors
-`∑_{j < n} (x ^ j / j!) c(i, j)` in the basis `b`. -/
+/-- The value at {lean}`x` of {lean}`katzPolynomial D b`, for any {lean}`x`, is the determinant of
+the vectors $`\sum_{j < n} (x^j / j!) c(i, j)` in the basis {lean}`b`. -/
 theorem eval_katzPolynomial_eq_det (x : R) : (katzPolynomial D b).eval x =
     b.det fun i : Fin n ↦ ∑ j ∈ range n, ((j ! : R)⁻¹ʳ * x ^ j) • katzJetCoeff D b i j := by
   rw [katzPolynomial, ← coe_evalRingHom, RingHom.map_det, Basis.det_apply]
@@ -272,17 +278,17 @@ theorem eval_katzPolynomial_eq_det (x : R) : (katzPolynomial D b).eval x =
     sum_apply, smul_apply, smul_eq_mul]
   exact sum_congr rfl fun j _ ↦ by ring
 
-/-- **Katz's determinant.** If `D` satisfies the Leibniz rule, `(n - 1)!` is a unit and `x′ = 1`,
-then the value of `katzPolynomial D b` at `x` is the determinant in the basis `b` of the iterates
-`c(b, x), D c(b, x), …, D^(n-1) c(b, x)` of Katz's candidate. -/
+/-- *Katz's determinant.* If {lean}`D` satisfies the Leibniz rule, $`(n - 1)!` is a unit and
+$`x' = 1`, then the value of {lean}`katzPolynomial D b` at {lean}`x` is the determinant in the basis
+{lean}`b` of the iterates $`c(b, x), D c(b, x), \ldots, D^{n-1} c(b, x)` of Katz's candidate. -/
 theorem eval_katzPolynomial [Differential R] {x : R}
     (hD : ∀ (r : R) (m : M), D (r • m) = r′ • m + r • D m) (hn : IsUnit ((n - 1)! : R))
     (hx : x′ = 1) :
     (katzPolynomial D b).eval x = b.det fun i : Fin n ↦ (D ^ (i : ℕ)) (katzCandidate D b x) := by
   simp only [pow_apply_katzCandidate _ hD hn hx, eval_katzPolynomial_eq_det]
 
-/-- The polynomial `katzPolynomial D b` has constant term `1`: at `x = 0` the vectors
-`∑_{j < n} (x ^ j / j!) c(i, j)` are `c(i, 0) = bᵢ`. -/
+/-- The polynomial {lean}`katzPolynomial D b` has constant term $`1`: at $`x = 0` the vectors
+$`\sum_{j < n} (x^j / j!) c(i, j)` are $`c(i, 0) = b_i`. -/
 @[simp]
 theorem coeff_katzPolynomial_zero : (katzPolynomial D b).coeff 0 = 1 := by
   rw [coeff_zero_eq_eval_zero, eval_katzPolynomial_eq_det, ← b.det_self]
@@ -293,7 +299,7 @@ theorem coeff_katzPolynomial_zero : (katzPolynomial D b).coeff 0 = 1 := by
   · intro j _ hj
     rw [zero_pow hj, mul_zero, zero_smul]
 
-/-- The polynomial `katzPolynomial D b` has degree at most `n (n - 1)`. -/
+/-- The polynomial {lean}`katzPolynomial D b` has degree at most $`n(n - 1)`. -/
 theorem natDegree_katzPolynomial_le : (katzPolynomial D b).natDegree ≤ n * (n - 1) := by
   rw [katzPolynomial]
   refine (Matrix.natDegree_det_le_of_natDegree_le _ (fun _ ↦ n - 1) fun k i ↦ ?_).trans_eq
@@ -312,23 +318,25 @@ section Cyclic
 
 variable [Differential R] {D} (b : Basis (Fin n) R M) {x : R}
 
-/-- **Katz's criterion.** If `D` satisfies the Leibniz rule, `(n - 1)!` is a unit and `x′ = 1`,
-then Katz's candidate `c(b, x)` is a cyclic vector if and only if `P(x)` is a unit, for the
-polynomial `P = katzPolynomial D b` with `P(0) = 1` and degree at most `n (n - 1)`. -/
+/-- *Katz's criterion.* If {lean}`D` satisfies the Leibniz rule, $`(n - 1)!` is a unit and
+$`x' = 1`, then Katz's candidate $`c(b, x)` is a cyclic vector if and only if $`P(x)` is a unit, for
+the polynomial $`P = \operatorname{katzPolynomial}(D, b)` with $`P(0) = 1` and degree at most
+$`n(n - 1)`. -/
 theorem isCyclicVector_katzCandidate_iff (hD : ∀ (r : R) (m : M), D (r • m) = r′ • m + r • D m)
     (hn : IsUnit ((n - 1)! : R)) (hx : x′ = 1) :
     IsCyclicVector R D n (katzCandidate D b x) ↔ IsUnit ((katzPolynomial D b).eval x) := by
   rw [isCyclicVector_iff_isUnit_det b, eval_katzPolynomial D b hD hn hx]
 
 omit [Differential R] in
-/-- The value at `x` of `katzPolynomial D b` is a unit when `x` lies in the Jacobson radical. -/
+/-- The value at {lean}`x` of {lean}`katzPolynomial D b` is a unit when {lean}`x` lies in the
+Jacobson radical. -/
 theorem isUnit_eval_katzPolynomial_of_mem_jacobson (hx : x ∈ Ring.jacobson R) :
     IsUnit ((katzPolynomial D b).eval x) :=
   isUnit_eval_of_isUnit_coeff_zero_of_mem_jacobson (by simp) hx
 
-/-- **Katz's cyclic-vector theorem, local form.** If `D` satisfies the Leibniz rule, `(n - 1)!` is
-a unit, `x′ = 1` and `x` lies in the Jacobson radical of `R`, then Katz's candidate `c(b, x)` is a
-cyclic vector. -/
+/-- *Katz's cyclic-vector theorem, local form.* If {lean}`D` satisfies the Leibniz rule, $`(n - 1)!`
+is a unit, $`x' = 1` and {lean}`x` lies in the Jacobson radical of {lean}`R`, then Katz's candidate
+$`c(b, x)` is a cyclic vector. -/
 theorem isCyclicVector_katzCandidate_of_mem_jacobson
     (hD : ∀ (r : R) (m : M), D (r • m) = r′ • m + r • D m) (hn : IsUnit ((n - 1)! : R))
     (hx : x′ = 1) (hxJ : x ∈ Ring.jacobson R) :
@@ -336,10 +344,10 @@ theorem isCyclicVector_katzCandidate_of_mem_jacobson
   (isCyclicVector_katzCandidate_iff b hD hn hx).mpr
     (isUnit_eval_katzPolynomial_of_mem_jacobson b hxJ)
 
-/-- **Katz's cyclic-vector theorem over a local ring.** If `R` is local, `D` satisfies the Leibniz
-rule, `(n - 1)!` is a unit, `x′ = 1` and `x` lies in the maximal ideal (for instance `x = t - a`
-with `t′ = 1`, `a′ = 0` and `t - a` in the maximal ideal), then Katz's candidate `c(b, x)` is a
-cyclic vector. -/
+/-- *Katz's cyclic-vector theorem over a local ring.* If {lean}`R` is local, {lean}`D` satisfies the
+Leibniz rule, $`(n - 1)!` is a unit, $`x' = 1` and {lean}`x` lies in the maximal ideal (for instance
+$`x = t - a` with $`t' = 1`, $`a' = 0` and $`t - a` in the maximal ideal), then Katz's candidate
+$`c(b, x)` is a cyclic vector. -/
 theorem isCyclicVector_katzCandidate_of_mem_maximalIdeal [IsLocalRing R]
     (hD : ∀ (r : R) (m : M), D (r • m) = r′ • m + r • D m) (hn : IsUnit ((n - 1)! : R))
     (hx : x′ = 1) (hxm : x ∈ IsLocalRing.maximalIdeal R) :
@@ -348,8 +356,8 @@ theorem isCyclicVector_katzCandidate_of_mem_maximalIdeal [IsLocalRing R]
     (IsLocalRing.ringJacobson_eq_maximalIdeal R ▸ hxm)
 
 omit [Differential R] in
-/-- If `N > n (n - 1)` elements `xᵢ` have pairwise differences that are units, the values of
-`katzPolynomial D b` at them generate the unit ideal. -/
+/-- If $`N > n(n - 1)` elements $`x_i` have pairwise differences that are units, the values of
+{lean}`katzPolynomial D b` at them generate the unit ideal. -/
 theorem span_eval_katzPolynomial_eq_top {N : ℕ} (hN : n * (n - 1) < N) {x : Fin N → R}
     (hx : Pairwise fun i j ↦ IsUnit (x i - x j)) :
     Ideal.span (Set.range fun i ↦ (katzPolynomial D b).eval (x i)) = ⊤ := by
@@ -357,12 +365,12 @@ theorem span_eval_katzPolynomial_eq_top {N : ℕ} (hN : n * (n - 1) < N) {x : Fi
     hx, Ideal.eq_top_iff_one, ← coeff_katzPolynomial_zero D b]
   exact coeff_mem_contentIdeal _ 0
 
-/-- **Katz's cyclic-vector theorem, global form.** Suppose `D` satisfies the Leibniz rule,
-`(n - 1)!` is a unit, and `x₀, …, x_{N-1}` are `N > n (n - 1)` elements with `xᵢ′ = 1` whose
-pairwise differences are units (for instance `xᵢ = t - aᵢ` with `t′ = 1` and distinct constants
-`aᵢ` in a subfield of the constants). Then the determinants of the iterates of the candidates
-`c(b, xᵢ)` generate the unit ideal: every prime ideal of `R` avoids one of them, so the loci where
-the candidates are cyclic cover `Spec R`. -/
+/-- *Katz's cyclic-vector theorem, global form.* Suppose {lean}`D` satisfies the Leibniz rule,
+$`(n - 1)!` is a unit, and $`x_0, \ldots, x_{N-1}` are $`N > n(n - 1)` elements with $`x_i' = 1`
+whose pairwise differences are units (for instance $`x_i = t - a_i` with $`t' = 1` and distinct
+constants $`a_i` in a subfield of the constants). Then the determinants of the iterates of the
+candidates $`c(b, x_i)` generate the unit ideal: every prime ideal of {lean}`R` avoids one of them,
+so the loci where the candidates are cyclic cover $`\operatorname{Spec} R`. -/
 theorem span_det_pow_apply_katzCandidate_eq_top
     (hD : ∀ (r : R) (m : M), D (r • m) = r′ • m + r • D m) (hn : IsUnit ((n - 1)! : R))
     {N : ℕ} (hN : n * (n - 1) < N) {x : Fin N → R} (hx : ∀ i, (x i)′ = 1)

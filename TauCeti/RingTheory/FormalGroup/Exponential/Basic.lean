@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.FormalGroup.Logarithm.Basic
 
 import TauCeti.RingTheory.PowerSeries.Derivative
 
+set_option doc.verso true
+
 /-!
 # Integral coefficients of the formal exponential
 
@@ -20,11 +22,11 @@ evaluate formal exponentials over p-adic fields.
 The iterated-derivation argument follows `PowerSeries.constantCoeff_iterate_mahlerDerivation`,
 with the invariant derivation in place of the multiplicative group's Mahler derivation. Both
 use the weighted chain rule and coefficient-extraction lemmas in
-`TauCeti.RingTheory.PowerSeries.Derivative`.
+{module}`TauCeti.RingTheory.PowerSeries.Derivative`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.4–6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.4–6.
 -/
 
 public section

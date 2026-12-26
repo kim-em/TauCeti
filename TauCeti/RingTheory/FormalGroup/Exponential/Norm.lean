@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.FormalGroup.Exponential.Basic
 public import Mathlib.Analysis.Normed.Field.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm bounds for integral formal exponentials
 

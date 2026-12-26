@@ -11,20 +11,23 @@ import TauCeti.FieldTheory.Galois.Basic
 import TauCeti.RingTheory.IntegralClosure.Action.Basic
 import TauCeti.RingTheory.IntegralClosure.Action.EmbeddingSubgroup
 
+set_option doc.verso true
+
 /-!
 # Herbrand functions and upper numbering in Galois field towers of DVRs
 
-For a finite Galois extension `L / K` whose integral closure of a local base ring `A` is a DVR
-with separable residue extension, and a normal intermediate field `E / K`, we transport the
-quotient Herbrand identities from `TauCeti.RingTheory.DiscreteValuationRing.Herbrand.Basic` along
-Galois fixed fields (`IsGalois.normalAutEquivQuotient`) and `K`-tower restriction
-(`AlgEquiv.restrictNormalHom E`, `AlgEquiv.restrictScalarsHom K`), adapting
-`NumberTheory/LocalField/Herbrand/{Tower,UpperQuotient}.lean`.
+For a finite Galois extension $`L / K` whose integral closure of a local base ring $`A` is a DVR
+with separable residue extension, and a normal intermediate field $`E / K`, we transport the
+quotient Herbrand identities from {module}`TauCeti.RingTheory.DiscreteValuationRing.Herbrand.Basic`
+along Galois fixed fields ({name}`IsGalois.normalAutEquivQuotient`) and $`K`-tower restriction
+({name}`AlgEquiv.restrictNormalHom` applied to $`E`, {name}`AlgEquiv.restrictScalarsHom` over $`K`),
+adapting the source files Tower.lean and UpperQuotient.lean in the NumberTheory/LocalField/Herbrand
+directory.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3, Propositions 14–15.
-* J.-P. Serre, *Sur les corps locaux à corps résiduel algébriquement clos*, Bull. Soc. Math.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3, Propositions 14–15.
+* J.-P. Serre, _Sur les corps locaux à corps résiduel algébriquement clos_, Bull. Soc. Math.
   France 89 (1961), n° 3.1, pp. 127–128.
 -/
 
@@ -44,8 +47,9 @@ variable (A : Type*) {K L : Type*} [CommRing A] [Field K] [Field L] [Algebra A K
   [IsLocalHom (algebraMap A (integralClosure A L))]
   [Algebra.IsSeparable (ResidueField A) (ResidueField (integralClosure A L))]
 
-/-- **Herbrand's theorem for Galois fixed fields**: `IsGalois.normalAutEquivQuotient H` maps
-`(Gal(L/K)^v).map (QuotientGroup.mk' H)` onto `Gal(fixedField H / K)^v`. -/
+/-- *Herbrand's theorem for Galois fixed fields*: {lean}`IsGalois.normalAutEquivQuotient H` maps the
+image of $`\operatorname{Gal}(L/K)^v` under {name}`QuotientGroup.mk'` for $`H` onto
+$`\operatorname{Gal}(\operatorname{fixedField}(H) / K)^v`. -/
 @[simp] theorem map_normalAutEquivQuotient_map_mk'_upperRamificationGroup_integralClosure
     (H : Subgroup (L ≃ₐ[K] L)) [H.Normal] (v : ℝ) :
     ((upperRamificationGroup (L ≃ₐ[K] L) (integralClosure A L) v).map
@@ -129,8 +133,9 @@ variable (A : Type*) {K L : Type*} [CommRing A] [Field K] [Field L] [Algebra A K
   (E : Type*) [Field E] [Algebra K E] [Algebra E L] [Algebra A E] [IsScalarTower A K E]
   [IsScalarTower K E L] [IsLocalRing (integralClosure A E)] [Normal K E]
 
-/-- **Herbrand's theorem for normal subextensions** in a field tower `L / E / K` (`L / K` finite
-Galois, `E / K` normal): `AlgEquiv.restrictNormalHom E` maps `Gal(L/K)^v` onto `Gal(E/K)^v`. -/
+/-- *Herbrand's theorem for normal subextensions* in a field tower $`L / E / K` ($`L / K` finite
+Galois, $`E / K` normal): {name}`AlgEquiv.restrictNormalHom` applied to $`E` maps
+$`\operatorname{Gal}(L/K)^v` onto $`\operatorname{Gal}(E/K)^v`. -/
 @[simp] theorem map_restrictNormalHom_upperRamificationGroup_integralClosure (v : ℝ) :
     (upperRamificationGroup (L ≃ₐ[K] L) (integralClosure A L) v).map
         (AlgEquiv.restrictNormalHom E) =
@@ -149,8 +154,8 @@ Galois, `E / K` normal): `AlgEquiv.restrictNormalHom E` maps `Gal(L/K)^v` onto `
 
 variable [IsScalarTower A E L]
 
-/-- **Transitivity of `herbrandFun` in a field tower `L / E / K`** (`L / K` finite Galois, `E / K`
-normal): `φ_{L/K}(u) = φ_{E/K}(φ_{L/E}(u))`. -/
+/-- *Transitivity of {name}`herbrandFun` in a field tower $`L / E / K`* ($`L / K` finite Galois,
+$`E / K` normal): $`\varphi_{L/K}(u) = \varphi_{E/K}(\varphi_{L/E}(u))`. -/
 theorem herbrandFun_integralClosure_tower (u : ℝ) :
     herbrandFun (L ≃ₐ[K] L) (integralClosure A L) u =
       herbrandFun (E ≃ₐ[K] E) (integralClosure A E)
@@ -159,8 +164,8 @@ theorem herbrandFun_integralClosure_tower (u : ℝ) :
     herbrandFun_embeddingSubgroup_integralClosure,
     herbrandFun_quotient_embeddingSubgroup_integralClosure]
 
-/-- **Transitivity of `inverseHerbrandFun` in a field tower `L / E / K`** (`L / K` finite Galois,
-`E / K` normal): `ψ_{L/K}(v) = ψ_{L/E}(ψ_{E/K}(v))`. -/
+/-- *Transitivity of {name}`inverseHerbrandFun` in a field tower $`L / E / K`* ($`L / K` finite
+Galois, $`E / K` normal): $`\psi_{L/K}(v) = \psi_{L/E}(\psi_{E/K}(v))`. -/
 theorem inverseHerbrandFun_integralClosure_tower (v : ℝ) :
     inverseHerbrandFun (L ≃ₐ[K] L) (integralClosure A L) v =
       inverseHerbrandFun (L ≃ₐ[E] L) (integralClosure A L)
@@ -171,8 +176,9 @@ theorem inverseHerbrandFun_integralClosure_tower (v : ℝ) :
     herbrandFun_integralClosure_tower A E, herbrandFun_inverseHerbrandFun,
     herbrandFun_inverseHerbrandFun]
 
-/-- **Upper filtration of `Gal(L/E)` in a field tower `L / E / K`**: pulling `Gal(L/K)^v` back along
-`AlgEquiv.restrictScalarsHom K` gives `Gal(L/E)^{ψ_{E/K}(v)}`. -/
+/-- *Upper filtration of $`\operatorname{Gal}(L/E)` in a field tower $`L / E / K`*: pulling
+$`\operatorname{Gal}(L/K)^v` back along {name}`AlgEquiv.restrictScalarsHom` over $`K` gives
+$`\operatorname{Gal}(L/E)^{\psi_{E/K}(v)}`. -/
 @[simp] theorem comap_restrictScalarsHom_upperRamificationGroup_integralClosure (v : ℝ) :
     (upperRamificationGroup (L ≃ₐ[K] L) (integralClosure A L) v).comap
         (AlgEquiv.restrictScalarsHom (S := E) K) =
@@ -184,7 +190,9 @@ theorem inverseHerbrandFun_integralClosure_tower (v : ℝ) :
   exact (ramificationGroup_eq_comap_of_smul_eq (e := AlgEquiv.restrictScalarsHom (S := E) K)
     (fun _ _ ↦ by simp) _).symm
 
-/-- **Image of `Gal(L/E)^{ψ_{E/K}(v)}` in `Gal(L/K)`** in a field tower `L / E / K`. -/
+/-- *Image of $`\operatorname{Gal}(L/E)^{\psi_{E/K}(v)}` in $`\operatorname{Gal}(L/K)`* in a field
+tower $`L / E / K`.
+-/
 theorem map_restrictScalarsHom_upperRamificationGroup_integralClosure (v : ℝ) :
     (upperRamificationGroup (L ≃ₐ[E] L) (integralClosure A L)
         (inverseHerbrandFun (E ≃ₐ[K] E) (integralClosure A E) v)).map
@@ -194,9 +202,9 @@ theorem map_restrictScalarsHom_upperRamificationGroup_integralClosure (v : ℝ) 
   rw [← comap_restrictScalarsHom_upperRamificationGroup_integralClosure A E v,
     Subgroup.map_comap_eq]
 
-/-- **Upper breaks in a field tower `L / E / K`** (`L / K` finite Galois, `E / K` normal):
-`v` is an upper break of `Gal(L/K)` iff it is one of `Gal(E/K)` or `ψ_{E/K}(v)` is one of
-`Gal(L/E)`. -/
+/-- *Upper breaks in a field tower $`L / E / K`* ($`L / K` finite Galois, $`E / K` normal):
+{lean}`v` is an upper break of $`\operatorname{Gal}(L/K)` iff it is one of
+$`\operatorname{Gal}(E/K)` or $`\psi_{E/K}(v)` is one of $`\operatorname{Gal}(L/E)`. -/
 theorem upperJump_integralClosure_tower_iff (v : ℝ) :
     UpperJump (L ≃ₐ[K] L) (integralClosure A L) v ↔
       UpperJump (E ≃ₐ[K] E) (integralClosure A E) v ∨

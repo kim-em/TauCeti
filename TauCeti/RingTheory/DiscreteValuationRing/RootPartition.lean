@@ -9,15 +9,17 @@ public import TauCeti.RingTheory.DiscreteValuationRing.Basic
 public import TauCeti.RingTheory.DiscreteValuationRing.Hensel
 public import TauCeti.RingTheory.Polynomial.Roots
 
+set_option doc.verso true
+
 /-!
 # Finite ball partitions and root counts
 
-Over a discrete valuation ring with finite residue field, every valuation sphere of order `s`
-is a finite disjoint union of balls of order `r > s`, with centres on that sphere. In particular,
-the uniformizers admit such a partition whenever `2 ≤ r`.
+Over a discrete valuation ring with finite residue field, every valuation sphere of order $`s`
+is a finite disjoint union of balls of order $`r > s`, with centres on that sphere. In particular,
+the uniformizers admit such a partition whenever $`2 \le r`.
 
 If the roots of a polynomial lie on a sphere and the derivative order at each root is less than
-`r`, every ball in a partition of order `r` contains at most one root, and all rational roots
+$`r`, every ball in a partition of order $`r` contains at most one root, and all rational roots
 are simple. Its root count is consequently the sum of the indicators of the balls containing
 a root. The partition can be chosen once for an entire family of polynomials; only
 the derivative bound and the location of the roots vary with the polynomial. This is the finite
@@ -28,7 +30,7 @@ No completeness or topology is needed for either assertion.
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3.
 -/
 
 public section
@@ -41,7 +43,7 @@ namespace TauCeti
 variable {A : Type*} [CommRing A] [IsDomain A] [_root_.IsDiscreteValuationRing A]
 
 /-- A valuation sphere is a finite disjoint union of smaller balls, with centres on the sphere.
-For `s = 1`, this partitions the uniformizers. The same partition is available independently of
+For $`s = 1`, this partitions the uniformizers. The same partition is available independently of
 any polynomial whose roots will subsequently be counted. -/
 theorem exists_finset_addVal_eq_biUnion [Finite (ResidueField A)] {s r : ℕ} (hsr : s < r) :
     ∃ C : Finset A, (∀ c ∈ C, addVal A c = s) ∧

@@ -11,45 +11,50 @@ public import Mathlib.RingTheory.FinitePresentation
 import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 import Mathlib.RingTheory.Spectrum.Prime.Chevalley
 import TauCeti.RingTheory.FiniteType.FaithfullyFlatPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic lifting of algebraically closed points
 
-Let `f : A →ₐ[k] B` be an algebra homomorphism of finite presentation into a domain `B`, and let
-`K` be an algebraically closed field over `k`. The kernel of `f` is a prime ideal, whose zero locus
-is the closure of the image of `Spec B` in `Spec A`. A *generic* `K`-point of this closure lifts to
-`B`: there is an element `a` outside the kernel of `f` such that every `K`-point of `A` that
-vanishes on the kernel of `f` and does not vanish at `a` is the restriction of a `K`-point of `B`.
-Moreover the lift can be chosen away from the zero locus of any prescribed nonzero element of `B`.
+Let $`f`, a $`k`-algebra homomorphism from $`A` to $`B`, be an algebra homomorphism of finite
+presentation into a domain $`B`, and let $`K` be an algebraically closed field over $`k`. The kernel
+of $`f` is a prime ideal, whose zero locus is the closure of the image of $`\operatorname{Spec} B`
+in $`\operatorname{Spec} A`. A _generic_ $`K`-point of this closure lifts to $`B`: there is an
+element $`a` outside the kernel of $`f` such that every $`K`-point of $`A` that vanishes on the
+kernel of $`f` and does not vanish at $`a` is the restriction of a $`K`-point of $`B`. Moreover the
+lift can be chosen away from the zero locus of any prescribed nonzero element of $`B`.
 
-By Chevalley's theorem the image of `Spec B` in `Spec A` is constructible, hence a finite union of
-sets `V(g₁, …, gₙ) \ V(a)`. One of them contains the image of the generic point of `Spec B`, which
-is the kernel of `f`, and therefore contains every prime in `V(ker f) \ V(a)`. A point whose kernel
-lies in the image lifts by the Nullstellensatz.
+By Chevalley's theorem the image of $`\operatorname{Spec} B` in $`\operatorname{Spec} A` is
+constructible, hence a finite union of sets $`V(g_1, \ldots, g_n) \setminus V(a)`. One of them
+contains the image of the generic point of $`\operatorname{Spec} B`, which is the kernel of $`f`,
+and therefore contains every prime in $`V(\ker f) \setminus V(a)`. A point whose kernel lies in the
+image lifts by the Nullstellensatz.
 
-For rational points over an algebraically closed field `k` this is recorded through the predicate
-`Set.ContainsBasicOpenPoints S J` on a set `S` of rational points of `A` and an ideal `J` of
-`A`: there is an element `g` outside `J` such that `S` contains every rational point which vanishes
-on `J` and not at `g`. A set containing the image of the rational points of `Spec B` satisfies it
-for the kernel of `f`.
+For rational points over an algebraically closed field $`k` this is recorded through the predicate
+{forward}`Set.ContainsBasicOpenPoints` $`S` $`J` on a set $`S` of rational points of $`A` and an
+ideal $`J` of $`A`: there is an element $`g` outside $`J` such that $`S` contains every rational
+point which vanishes on $`J` and not at $`g`. A set containing the image of the rational points of
+$`\operatorname{Spec} B` satisfies it for the kernel of $`f`.
 
 ## Main declarations
 
-* `AlgHom.exists_notMem_ker_forall_exists_comp_eq`: generic points of the closure of the image
-  lift.
-* `AlgHom.exists_notMem_ker_forall_exists_comp_eq_and_apply_ne_zero`: the lift can be chosen with
-  a nonzero value at a prescribed nonzero element.
-* `Set.ContainsBasicOpenPoints`: a set of rational points contains the rational points of a
+* {forward}`AlgHom.exists_notMem_ker_forall_exists_comp_eq`: generic points of the closure of the
+  image lift.
+* {forward}`AlgHom.exists_notMem_ker_forall_exists_comp_eq_and_apply_ne_zero`: the lift can be
+  chosen with a nonzero value at a prescribed nonzero element.
+* {forward}`Set.ContainsBasicOpenPoints`: a set of rational points contains the rational points of a
   basic open subset of the zero locus of an ideal, with its unfolding
-  `Set.containsBasicOpenPoints_iff`.
-* `AlgHom.containsBasicOpenPoints_ker`: over an algebraically closed field, a set of rational
-  points containing the image of `Spec B` contains the rational points of a basic open subset of
-  the closure of the image.
+  {forward}`Set.containsBasicOpenPoints_iff`.
+* {forward}`AlgHom.containsBasicOpenPoints_ker`: over an algebraically closed field, a set of
+  rational points containing the image of $`\operatorname{Spec} B` contains the rational points of a
+  basic open subset of the closure of the image.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, Section 4.3 and Theorem 4.4.
-* A. Borel, *Linear Algebraic Groups*, AG.10.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, Section 4.3 and Theorem 4.4.
+* A. Borel, _Linear Algebraic Groups_, AG.10.2.
 -/
 
 public section
@@ -62,17 +67,18 @@ namespace Set
 
 variable {k : Type u} {A : Type v} [CommSemiring k] [Semiring A] [Algebra k A]
 
-/-- A set `S` of rational points of a `k`-algebra `A` *contains basic open points* of an ideal `J`
-if there is an element `g` outside `J` such that every rational point which vanishes on `J` and
-not at `g` belongs to `S`. When `k` is a field and `A` is a commutative ring, this says that `S`
-contains the rational points of the basic open subset of the closed subscheme cut out by `J` on
-which `g` does not vanish. When moreover `J` is prime, this open subset is dense. -/
+/-- A set {lean}`S` of rational points of a {lean}`k`-algebra {lean}`A` _contains basic open points_
+of an ideal {lean}`J` if there is an element $`g` outside {lean}`J` such that every rational point
+which vanishes on {lean}`J` and not at $`g` belongs to {lean}`S`. When {lean}`k` is a field and
+{lean}`A` is a commutative ring, this says that {lean}`S` contains the rational points of the basic
+open subset of the closed subscheme cut out by {lean}`J` on which $`g` does not vanish. When
+moreover {lean}`J` is prime, this open subset is dense. -/
 def ContainsBasicOpenPoints (S : Set (WithConv (A →ₐ[k] k))) (J : Ideal A) : Prop :=
   ∃ g ∉ J, ∀ z : WithConv (A →ₐ[k] k),
     J ≤ RingHom.ker (z.ofConv : A →+* k) → z.ofConv g ≠ 0 → z ∈ S
 
-/-- A set of rational points contains basic open points of `J` exactly when it contains every
-rational point vanishing on `J` and not at `g`, for some `g` outside `J`. -/
+/-- A set of rational points contains basic open points of {lean}`J` exactly when it contains every
+rational point vanishing on {lean}`J` and not at $`g`, for some $`g` outside {lean}`J`. -/
 theorem containsBasicOpenPoints_iff {S : Set (WithConv (A →ₐ[k] k))} {J : Ideal A} :
     S.ContainsBasicOpenPoints J ↔ ∃ g ∉ J, ∀ z : WithConv (A →ₐ[k] k),
       J ≤ RingHom.ker (z.ofConv : A →+* k) → z.ofConv g ≠ 0 → z ∈ S :=
@@ -92,10 +98,10 @@ variable [CommRing k] [CommRing A] [Algebra k A] [CommRing B] [Algebra k B]
 
 variable [IsDomain B] [Field K] [Algebra k K] [IsAlgClosed K]
 
-/-- **Generic lifting of points.** Let `f : A →ₐ[k] B` be of finite presentation with `B` a
-domain. There is an element `a` outside the kernel of `f` such that every point of `A` with values
-in an algebraically closed field that vanishes on the kernel of `f` and not at `a` lifts to a
-point of `B`. -/
+/-- *Generic lifting of points.* Let {lean}`f : A →ₐ[k] B` be of finite presentation with {lean}`B`
+a domain. There is an element $`a` outside the kernel of {lean}`f` such that every point of
+{lean}`A` with values in an algebraically closed field that vanishes on the kernel of {lean}`f` and
+not at $`a` lifts to a point of {lean}`B`. -/
 theorem exists_notMem_ker_forall_exists_comp_eq (f : A →ₐ[k] B) (hf : f.FinitePresentation) :
     ∃ a ∉ RingHom.ker (f : A →+* B), ∀ p : A →ₐ[k] K,
       RingHom.ker (f : A →+* B) ≤ RingHom.ker (p : A →+* K) → p a ≠ 0 →
@@ -120,11 +126,11 @@ theorem exists_notMem_ker_forall_exists_comp_eq (f : A →ₐ[k] B) (hf : f.Fini
   obtain ⟨P, hP⟩ := hmem
   exact exists_comp_eq_of_comap_eq_ker f (RingHom.FiniteType.of_finitePresentation hf) p P hP
 
-/-- **Generic lifting of points away from a hypersurface.** Let `f : A →ₐ[k] B` be of finite
-presentation with `B` a domain, and let `t` be a nonzero element of `B`. There is an element `a`
-outside the kernel of `f` such that every point of `A` with values in an algebraically closed
-field that vanishes on the kernel of `f` and not at `a` lifts to a point of `B` that does not
-vanish at `t`. -/
+/-- *Generic lifting of points away from a hypersurface.* Let {lean}`f : A →ₐ[k] B` be of finite
+presentation with {lean}`B` a domain, and let {lean}`t` be a nonzero element of {lean}`B`. There is
+an element $`a` outside the kernel of {lean}`f` such that every point of {lean}`A` with values in an
+algebraically closed field that vanishes on the kernel of {lean}`f` and not at $`a` lifts to a point
+of {lean}`B` that does not vanish at {lean}`t`. -/
 theorem exists_notMem_ker_forall_exists_comp_eq_and_apply_ne_zero (f : A →ₐ[k] B)
     (hf : f.FinitePresentation) {t : B} (ht : t ≠ 0) :
     ∃ a ∉ RingHom.ker (f : A →+* B), ∀ p : A →ₐ[k] K,
@@ -151,9 +157,10 @@ theorem exists_notMem_ker_forall_exists_comp_eq_and_apply_ne_zero (f : A →ₐ[
     exact IsLocalization.Away.algebraMap_isUnit t
   exact ⟨q.comp ι, (comp_assoc q ι f).trans hq, (hunit.map q).ne_zero⟩
 
-/-- Let `φ : A →ₐ[k] B` be of finite presentation over an algebraically closed field `k`, with `B`
-a domain. If every rational point in the image of `Spec B ⟶ Spec A` lies in `S`, then `S` contains
-basic open points of the kernel of `φ`, which cuts out the closure of the image. -/
+/-- Let {lean}`φ : A →ₐ[k] B` be of finite presentation over an algebraically closed field
+{lean}`k`, with {lean}`B` a domain. If every rational point in the image of
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` lies in {lean}`S`, then {lean}`S`
+contains basic open points of the kernel of {lean}`φ`, which cuts out the closure of the image. -/
 theorem containsBasicOpenPoints_ker {k : Type u} {A : Type v} {B : Type w} [Field k]
     [IsAlgClosed k] [CommRing A] [Algebra k A] [CommRing B] [IsDomain B] [Algebra k B]
     (φ : A →ₐ[k] B) (hφ : φ.FinitePresentation) {S : Set (WithConv (A →ₐ[k] k))}

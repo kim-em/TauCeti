@@ -7,14 +7,16 @@ module
 
 public import Mathlib.RingTheory.Derivation.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugating derivations by multiplication
 
-Conjugating a derivation `D` by multiplication by a unit `u` subtracts multiplication by the
-logarithmic derivative `u⁻¹ D(u)`. This identifies the rank-one operators `D + a` admitting `u`
-as a horizontal generator with the conjugate of `D` by multiplication by `u`. Conjugation uses
-`LinearEquiv.conjAlgEquiv` with `Units.mulLeftLinearEquiv`, so the identification also determines
-the powers of the conjugated operator.
+Conjugating a derivation $`D` by multiplication by a unit $`u` subtracts multiplication by the
+logarithmic derivative $`u^{-1} D(u)`. This identifies the rank-one operators $`D + a` admitting
+$`u` as a horizontal generator with the conjugate of $`D` by multiplication by $`u`. Conjugation
+uses {name}`LinearEquiv.conjAlgEquiv` with {name}`Units.mulLeftLinearEquiv`, so the identification
+also determines the powers of the conjugated operator.
 -/
 
 public section
@@ -23,8 +25,8 @@ namespace Derivation
 
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A]
 
-/-- The conjugate `u ∘ D ∘ u⁻¹`, where `u` and `u⁻¹` act by multiplication, is `D` minus
-multiplication by the logarithmic derivative `u⁻¹ D(u)`. -/
+/-- The conjugate $`u \circ D \circ u^{-1}`, where {lean}`u` and $`u^{-1}` act by multiplication, is
+{lean}`D` minus multiplication by the logarithmic derivative $`u^{-1} D(u)`. -/
 @[simp]
 theorem conjAlgEquiv_mulLeftLinearEquiv_toLinearMap (D : Derivation R A A) (u : Aˣ) :
     (u.mulLeftLinearEquiv R A).conjAlgEquiv R D.toLinearMap =
@@ -36,8 +38,8 @@ theorem conjAlgEquiv_mulLeftLinearEquiv_toLinearMap (D : Derivation R A A) (u : 
   apply eq_sub_iff_add_eq.mpr
   simpa [smul_eq_mul, mul_right_comm] using (D.leibniz (↑u) ((↑u⁻¹ : A) * b)).symm
 
-/-- A rank-one operator `D + a` annihilates a unit `u` exactly when it is `D` conjugated by
-multiplication by `u`. -/
+/-- A rank-one operator $`D + a` annihilates a unit {lean}`u` exactly when it is {lean}`D`
+conjugated by multiplication by {lean}`u`. -/
 theorem add_mulLeft_apply_unit_eq_zero_iff (D : Derivation R A A) (a : A) (u : Aˣ) :
     (D.toLinearMap + LinearMap.mulLeft R a) (u : A) = 0 ↔
       D.toLinearMap + LinearMap.mulLeft R a =

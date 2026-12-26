@@ -14,39 +14,42 @@ public import TauCeti.LinearAlgebra.TensorProduct.Quotient
 public import TauCeti.RingTheory.Flat.Extensions
 public import TauCeti.RingTheory.Flat.FiniteLength
 public import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements on the closed fibre of a flat module
 
-Let `R → S` be a local homomorphism of Noetherian local rings and `N` a finite `S`-module which
-is flat over `R`. If `y` lies in `S` and is a nonzerodivisor on the closed fibre
-`N ⧸ 𝔪_R N`, then `y` is a nonzerodivisor on `N ⊗[R] M` for every finite `R`-module `M`, in
-particular on `N` itself, and `N ⧸ y N` is again flat over `R`.
+Let $`R \to S` be a local homomorphism of Noetherian local rings and $`N` a finite $`S`-module which
+is flat over $`R`. If $`y` lies in $`S` and is a nonzerodivisor on the closed fibre
+$`N / \mathfrak{m}_R N`, then $`y` is a nonzerodivisor on $`N \otimes_{R} M` for every finite
+$`R`-module $`M`, in particular on $`N` itself, and $`N / y N` is again flat over $`R`.
 
-This is the step that lets an induction on the depth of the closed fibre replace `N` by `N ⧸ y N`
-while keeping it flat over `R`, as in the proof that depth is additive along flat local
+This is the step that lets an induction on the depth of the closed fibre replace $`N` by $`N / y N`
+while keeping it flat over $`R`, as in the proof that depth is additive along flat local
 homomorphisms.
 
-The proof first treats `M` of finite length, by
-`Module.Flat.injective_rTensor_of_isFiniteLength`: the residue field case is the hypothesis,
-through the isomorphism `N ⊗[R] κ(R) ≃ N ⧸ 𝔪_R N` of
-`TensorProduct.AlgebraTensorModule.tensorQuotEquivQuotMapSMul`. A general finite `M` is then
-reached through its quotients `M ⧸ 𝔪_R ^ (k + 1) M`, which have finite length: an element of
-`N ⊗[R] M` killed by `y` lies in `𝔪_S ^ k (N ⊗[R] M)` for every `k`, and so vanishes by Krull's
-intersection theorem for the finite `S`-module `N ⊗[R] M`. Flatness of `N ⧸ y N` follows from
-Tor-vanishing against the quotients `R ⧸ I`, in the form
-`Module.Flat.of_exact_of_lTensor_quotient_injective`.
+The proof first treats $`M` of finite length, by
+{name}`Module.Flat.injective_rTensor_of_isFiniteLength`: the residue field case is the hypothesis,
+through the isomorphism $`N \otimes_{R} \kappa(R) \simeq N / \mathfrak{m}_R N` of
+{name}`TensorProduct.AlgebraTensorModule.tensorQuotEquivQuotMapSMul`. A general finite $`M` is then
+reached through its quotients $`M / \mathfrak{m}_R^{k + 1} M`, which have finite length: an element
+of $`N \otimes_{R} M` killed by $`y` lies in $`\mathfrak{m}_S^k (N \otimes_{R} M)` for every $`k`,
+and so vanishes by Krull's intersection theorem for the finite $`S`-module $`N \otimes_{R} M`.
+Flatness of $`N / y N` follows from Tor-vanishing against the quotients $`R / I`, in the form
+{name}`Module.Flat.of_exact_of_lTensor_quotient_injective`.
 
 ## Main results
 
-* `Module.Flat.isSMulRegular_tensorProduct_of_isSMulRegular_quotient`: `y` is a nonzerodivisor
-  on `N ⊗[R] M` for every finite `R`-module `M`.
-* `Module.Flat.isSMulRegular_of_isSMulRegular_quotient`: `y` is a nonzerodivisor on `N`.
-* `Module.Flat.quotSMulTop_of_isSMulRegular_quotient`: `N ⧸ y N` is flat over `R`.
+* {forward}`Module.Flat.isSMulRegular_tensorProduct_of_isSMulRegular_quotient`: $`y` is a
+  nonzerodivisor on $`N \otimes_{R} M` for every finite $`R`-module $`M`.
+* {forward}`Module.Flat.isSMulRegular_of_isSMulRegular_quotient`: $`y` is a nonzerodivisor on $`N`.
+* {forward}`Module.Flat.quotSMulTop_of_isSMulRegular_quotient`: $`N / y N` is flat over $`R`.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 22.5 and its Corollary.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 22.5 and its Corollary.
 -/
 
 public section
@@ -60,10 +63,10 @@ variable {R S N : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [IsLocalRing R] [IsNoetherianRing R] [IsLocalRing S] [IsNoetherianRing S]
   [IsLocalHom (algebraMap R S)]
 
-/-- **A nonzerodivisor on the closed fibre stays one after tensoring.** Let `R → S` be a local
-homomorphism of Noetherian local rings and `N` a finite `S`-module flat over `R`. If `y ∈ S` is a
-nonzerodivisor on `N ⧸ 𝔪_R N`, then `y` is a nonzerodivisor on `N ⊗[R] M` for every finite
-`R`-module `M`. -/
+/-- *A nonzerodivisor on the closed fibre stays one after tensoring.* Let $`R \to S` be a local
+homomorphism of Noetherian local rings and {lean}`N` a finite {lean}`S`-module flat over {lean}`R`.
+If $`y \in S` is a nonzerodivisor on $`N / \mathfrak{m}_R N`, then {lean}`y` is a nonzerodivisor on
+$`N \otimes_{R} M` for every finite {lean}`R`-module {lean}`M`. -/
 theorem isSMulRegular_tensorProduct_of_isSMulRegular_quotient [Module.Finite S N] [Flat R N]
     {y : S}
     (hy : IsSMulRegular (N ⧸ ((maximalIdeal R).map (algebraMap R S) • ⊤ : Submodule S N)) y)
@@ -102,18 +105,20 @@ theorem isSMulRegular_tensorProduct_of_isSMulRegular_quotient [Module.Finite S N
   rw [← Submodule.mem_bot S, ← hbot, Submodule.mem_iInf]
   exact hmem
 
-/-- **A nonzerodivisor on the closed fibre is a nonzerodivisor.** Let `R → S` be a local
-homomorphism of Noetherian local rings and `N` a finite `S`-module flat over `R`. If `y ∈ S` is a
-nonzerodivisor on `N ⧸ 𝔪_R N`, then it is a nonzerodivisor on `N`. -/
+/-- *A nonzerodivisor on the closed fibre is a nonzerodivisor.* Let $`R \to S` be a local
+homomorphism of Noetherian local rings and {lean}`N` a finite {lean}`S`-module flat over {lean}`R`.
+If $`y \in S` is a nonzerodivisor on $`N / \mathfrak{m}_R N`, then it is a nonzerodivisor on
+{lean}`N`. -/
 theorem isSMulRegular_of_isSMulRegular_quotient [Module.Finite S N] [Flat R N] {y : S}
     (hy : IsSMulRegular (N ⧸ ((maximalIdeal R).map (algebraMap R S) • ⊤ : Submodule S N)) y) :
     IsSMulRegular N y :=
   ((AlgebraTensorModule.rid R S N).isSMulRegular_congr y).mp
     (isSMulRegular_tensorProduct_of_isSMulRegular_quotient hy R)
 
-/-- **Dividing by a nonzerodivisor on the closed fibre preserves flatness.** Let `R → S` be a local
-homomorphism of Noetherian local rings and `N` a finite `S`-module flat over `R`. If `y ∈ S` is a
-nonzerodivisor on `N ⧸ 𝔪_R N`, then `N ⧸ y N` is flat over `R`. -/
+/-- *Dividing by a nonzerodivisor on the closed fibre preserves flatness.* Let $`R \to S` be a local
+homomorphism of Noetherian local rings and {lean}`N` a finite {lean}`S`-module flat over {lean}`R`.
+If $`y \in S` is a nonzerodivisor on $`N / \mathfrak{m}_R N`, then $`N / y N` is flat over
+{lean}`R`. -/
 theorem quotSMulTop_of_isSMulRegular_quotient [Module.Finite S N] [Flat R N] {y : S}
     (hy : IsSMulRegular (N ⧸ ((maximalIdeal R).map (algebraMap R S) • ⊤ : Submodule S N)) y) :
     Flat R (QuotSMulTop y N) := by

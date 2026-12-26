@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.FittingIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting ideals and semilinear equivalences
 
-Let `σ : R →+* S` be an isomorphism of commutative rings, and let `e : M ≃ₛₗ[σ] M'` be a
-`σ`-semilinear equivalence from an `R`-module to an `S`-module. Transport of structure along
-`(σ, e)` carries every invariant of `M` to the corresponding invariant of `M'`; for the Fitting
-ideals this reads `Fitt_k(M') = σ(Fitt_k(M))`.
+Let $`\sigma \colon R \to S` be an isomorphism of commutative rings, and let $`e \colon M \to M'` be
+a $`\sigma`-semilinear equivalence from an $`R`-module to an $`S`-module. Transport of structure
+along $`(\sigma, e)` carries every invariant of $`M` to the corresponding invariant of $`M'`; for
+the Fitting ideals this reads $`\operatorname{Fitt}_k(M') = \sigma(\operatorname{Fitt}_k(M))`.
 
-The case of interest is `S = R` with `σ` an automorphism of `R`, for instance the Frobenius of a
-perfect ring of characteristic `p`. A module carrying a `σ`-semilinear automorphism then has
-Fitting ideals stable under `σ`, which for Frobenius forces them to be idempotent
-(`TauCeti.projective_of_addEquiv_iterateFrobenius`).
+The case of interest is $`S = R` with $`\sigma` an automorphism of $`R`, for instance the Frobenius
+of a perfect ring of characteristic $`p`. A module carrying a $`\sigma`-semilinear automorphism then
+has Fitting ideals stable under $`\sigma`, which for Frobenius forces them to be idempotent
+({name (scope := "TauCeti.RingTheory.Perfect.Projective.Basic")}`TauCeti.projective_of_addEquiv_iterateFrobenius`).
 
-The minors of a submodule are transported by pulling back linear functionals: if `f` is an
-`S`-linear functional on `F'`, then `σ⁻¹ ∘ f ∘ e` is an `R`-linear functional on `F`, and the
-determinants built from these functionals differ by `σ`.
+The minors of a submodule are transported by pulling back linear functionals: if $`f` is an
+$`S`-linear functional on $`F'`, then $`\sigma^{-1} \circ f \circ e` is an $`R`-linear functional on
+$`F`, and the determinants built from these functionals differ by $`\sigma`.
 
 ## Main results
 
-* `Submodule.minorsIdeal_map_semilinear_le`: the minors of the image of a submodule under a
-  `σ`-semilinear map lie in the image under `σ` of its minors.
-* `Submodule.minorsIdeal_map_semilinearEquiv`: equality for a `σ`-semilinear equivalence.
-* `TauCeti.fittingIdeal_eq_map_of_semilinearEquiv`: `Fitt_k(M') = σ(Fitt_k(M))` for a
-  `σ`-semilinear equivalence `M ≃ₛₗ[σ] M'`.
+* {forward}`Submodule.minorsIdeal_map_semilinear_le`: the minors of the image of a submodule under a
+  $`\sigma`-semilinear map lie in the image under $`\sigma` of its minors.
+* {forward}`Submodule.minorsIdeal_map_semilinearEquiv`: equality for a $`\sigma`-semilinear
+  equivalence.
+* {forward}`TauCeti.fittingIdeal_eq_map_of_semilinearEquiv`:
+  $`\operatorname{Fitt}_k(M') = \sigma(\operatorname{Fitt}_k(M))` for a $`\sigma`-semilinear
+  equivalence from $`M` to $`M'`.
 -/
 
 public section
@@ -45,8 +50,8 @@ variable {R S F F' : Type*} [CommRing R] [CommRing S] [AddCommGroup F] [Module R
   [AddCommGroup F'] [Module S F'] {σ : R →+* S} {σ' : S →+* R}
   [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
 
-/-- The minors of the image of a submodule under a `σ`-semilinear map lie in the image under `σ`
-of its minors. -/
+/-- The minors of the image of a submodule under a {lean}`σ`-semilinear map lie in the image under
+{lean}`σ` of its minors. -/
 theorem minorsIdeal_map_semilinear_le (e : F →ₛₗ[σ] F') (N : Submodule R F) (p : ℕ) :
     (N.map e).minorsIdeal p ≤ (N.minorsIdeal p).map σ := by
   refine minorsIdeal_le_iff.2 fun f v hv ↦ ?_
@@ -63,9 +68,9 @@ theorem minorsIdeal_map_semilinear_le (e : F →ₛₗ[σ] F') (N : Submodule R 
   rw [← hdet]
   exact Ideal.mem_map_of_mem σ (det_mem_minorsIdeal g hw)
 
-/-- **Minors are transported along semilinear equivalences**: if `e : F ≃ₛₗ[σ] F'` is
-semilinear over a ring isomorphism `σ`, the minors of `e(N)` are the image under `σ` of the
-minors of `N`. -/
+/-- *Minors are transported along semilinear equivalences*: if {lean}`e : F ≃ₛₗ[σ] F'` is semilinear
+over a ring isomorphism {lean}`σ`, the minors of $`e(N)` are the image under {lean}`σ` of the minors
+of {lean}`N`. -/
 @[simp]
 theorem minorsIdeal_map_semilinearEquiv (e : F ≃ₛₗ[σ] F') (N : Submodule R F) (p : ℕ) :
     (N.map (e : F →ₛₗ[σ] F')).minorsIdeal p = (N.minorsIdeal p).map σ := by
@@ -90,8 +95,9 @@ variable {R S M M' : Type*} [CommRing R] [CommRing S] [AddCommGroup M] [Module R
   [Module.Finite R M] [AddCommGroup M'] [Module S M'] [Module.Finite S M']
   {σ : R →+* S} {σ' : S →+* R} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
 
-/-- **Fitting ideals are transported along semilinear equivalences**: if `e : M ≃ₛₗ[σ] M'` is
-semilinear over a ring isomorphism `σ`, then `Fitt_k(M') = σ(Fitt_k(M))`. -/
+/-- *Fitting ideals are transported along semilinear equivalences*: if {lean}`e : M ≃ₛₗ[σ] M'` is
+semilinear over a ring isomorphism {lean}`σ`, then
+$`\operatorname{Fitt}_k(M') = \sigma(\operatorname{Fitt}_k(M))`. -/
 theorem fittingIdeal_eq_map_of_semilinearEquiv (e : M ≃ₛₗ[σ] M') (k : ℕ) :
     fittingIdeal S M' k = (fittingIdeal R M k).map σ := by
   nontriviality S

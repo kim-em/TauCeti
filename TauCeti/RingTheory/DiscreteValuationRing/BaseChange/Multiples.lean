@@ -12,17 +12,19 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.RingTheory.DiscreteValuationRing.Kummer.Basic
 import TauCeti.RingTheory.Localization.Integral
 
+set_option doc.verso true
+
 /-!
 # Unramified Kummer witnesses at every multiple
 
-Suppose `K₁ = K(α)` with `α ^ e = π`, where `π` is a uniformizer of the discrete
-valuation ring `A` with fraction field `K`. If a finite separable extension `L₁/K₁`
-is unramified over the integral closure of `A` in `K₁`, then adjoining a `d`-th root
-`β` of `α` gives another such witness at exponent `e * d`:
+Suppose $`K_1 = K(\alpha)` with $`\alpha^e = \pi`, where $`\pi` is a uniformizer of the discrete
+valuation ring $`A` with fraction field $`K`. If a finite separable extension $`L_1/K_1`
+is unramified over the integral closure of $`A` in $`K_1`, then adjoining a $`d`-th root
+$`\beta` of $`\alpha` gives another such witness at exponent $`e \cdot d`:
 
-* `K₁(β) = K(β)` has degree `e * d` over `K`;
-* the integral closure of `A` in `K₁(β)` is a discrete valuation ring;
-* `L₁(β)/K₁(β)` is finite and unramified over that integral closure.
+* $`K_1(\beta) = K(\beta)` has degree $`e \cdot d` over $`K`;
+* the integral closure of $`A` in $`K_1(\beta)` is a discrete valuation ring;
+* $`L_1(\beta)/K_1(\beta)` is finite and unramified over that integral closure.
 
 Thus the existence of one unramified Kummer witness implies existence at every positive
 multiple of its exponent. This is implication (2) ⇒ (3) of Stacks, Lemma 15.116.7
@@ -31,9 +33,9 @@ the original and enlarged root extractions may be wild. The unramifiedness follo
 base change (Stacks, Lemma 15.116.9), and the integral closures are identified using the
 Kummer DVR theorem (Stacks, Lemma 15.116.2).
 
-The constructions use the canonical integral closure of `A` in the enlarged field, rather
-than an iterated integral closure. The inclusion `L₁ → L₁(β)` retains any original extension
-contained in the witness `L₁`.
+The constructions use the canonical integral closure of $`A` in the enlarged field, rather than an
+iterated integral closure. The inclusion $`L_1 \to L_1(\beta)` retains any original extension
+contained in the witness $`L_1`.
 -/
 
 public section
@@ -51,11 +53,11 @@ variable {A K K₁ L₁ Ω : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuati
   [IsScalarTower K K₁ Ω] [IsScalarTower K₁ L₁ Ω] [IsScalarTower A K₁ Ω]
   [IsLocalRing (integralClosure A K₁)]
 
-/-- Enlarge an unramified Kummer witness by a chosen root. The new base field has the
-multiplied degree, and the extension of the enlarged base is still finite and unramified.
-The base ring in the conclusion is the integral closure of the original `A`.
-The local-ring instance on the original integral closure is needed only to state `h`;
-it is supplied by the Kummer DVR theorem from `hπ`, `he`, `hα` and `hgen`. -/
+/-- Enlarge an unramified Kummer witness by a chosen root. The new base field has the multiplied
+degree, and the extension of the enlarged base is still finite and unramified. The base ring in the
+conclusion is the integral closure of the original {lean}`A`. The local-ring instance on the
+original integral closure is needed only to state {lean}`h`; it is supplied by the Kummer DVR
+theorem from {lean}`hπ`, {lean}`he`, {lean}`hα` and {lean}`hgen`. -/
 theorem IsUnramifiedWRT.kummer_multiple
     (h : IsUnramifiedWRT (integralClosure A K₁) L₁)
     {π : A} (hπ : Irreducible π) {e : ℕ} (he : e ≠ 0) {α : K₁}
@@ -117,7 +119,7 @@ theorem IsUnramifiedWRT.kummer_multiple
 
 /-- If one finite unramified Kummer witness exists, an algebraically closed overfield supplies
 such a witness at every positive multiple of the exponent. The enlarged witness contains
-`L₁` through its canonical inclusion into `L₁(β)`. -/
+{lean}`L₁` through its canonical inclusion into $`L_1(\beta)`. -/
 @[stacks 0EXW "(2) ⇒ (3), without requiring the multiple to be invertible"]
 theorem IsUnramifiedWRT.exists_kummer_multiple [IsAlgClosed Ω]
     (h : IsUnramifiedWRT (integralClosure A K₁) L₁)

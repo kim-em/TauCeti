@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
 public import Mathlib.Topology.Algebra.Ring.Ideal
 
+set_option doc.verso true
+
 /-!
 # Closures of sub-divided-power ideals
 

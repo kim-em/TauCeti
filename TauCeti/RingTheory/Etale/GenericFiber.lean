@@ -15,46 +15,52 @@ import TauCeti.RingTheory.Etale.FlatUnramified
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.LocalRing.ResidueField.Ideal
 import TauCeti.RingTheory.Unramified.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic fibres of algebras over a domain
 
-Let `P` be a domain with fraction field `FP`, and let `B` be a `P`-algebra whose generic fibre
-`FP ⊗[P] B` is reduced and essentially of finite type over `FP`. If at every minimal prime `p` of
-`B` lying over the zero ideal of `P` the residue field `κ(p)` is algebraic and formally unramified
-over `P`, then the generic fibre is étale over `FP`, that is, a finite product of finite separable
-extensions of `FP`.
+Let $`P` be a domain with fraction field $`FP`, and let $`B` be a $`P`-algebra whose generic fibre
+$`FP \otimes_P B` is reduced and essentially of finite type over $`FP`. If at every minimal prime
+$`p` of $`B` lying over the zero ideal of $`P` the residue field $`\kappa(p)` is algebraic and
+formally unramified over $`P`, then the generic fibre is étale over $`FP`, that is, a finite product
+of finite separable extensions of $`FP`.
 
-The primes of `FP ⊗[P] B` are the primes of `B` meeting no nonzero element of `P`, and
-`Algebra.isUnramifiedAt_localization_iff` reduces unramifiedness of `FP ⊗[P] B` over `FP` at such a
-prime `q` to unramifiedness of `B` over `P` at `q`. Algebraicity of the components makes every
-such prime minimal (`Ideal.mem_minimalPrimes_of_under_eq_bot_of_isAlgebraic_quotient`): a prime
-strictly above a minimal prime `p` contains a nonzero element of `B ⧸ p` algebraic over `P`, and
-hence a nonzero element of `P`. At a minimal prime the local ring of `B`, which is also a local ring
-of the reduced ring `FP ⊗[P] B`, is the residue field, so `FP ⊗[P] B` is unramified over `FP` at
-every prime, hence formally unramified over `FP` by `Algebra.formallyUnramified_iff_forall`. Over
-the field `FP` it is then formally étale (`Algebra.FormallyEtale.of_formallyUnramified_of_field`)
-and finite, so étale
-(`TauCeti.Algebra.Etale.of_formallyUnramified_of_flat_of_isNoetherianRing`).
+The primes of $`FP \otimes_P B` are the primes of $`B` meeting no nonzero element of $`P`, and
+{name}`Algebra.isUnramifiedAt_localization_iff` reduces unramifiedness of $`FP \otimes_P B` over
+$`FP` at such a prime $`q` to unramifiedness of $`B` over $`P` at $`q`. Algebraicity of the
+components makes every such prime minimal
+({name}`Ideal.mem_minimalPrimes_of_under_eq_bot_of_isAlgebraic_quotient`): a prime strictly above a
+minimal prime $`p` contains a nonzero element of $`B / p` algebraic over $`P`, and hence a nonzero
+element of $`P`. At a minimal prime the local ring of $`B`, which is also a local ring of the
+reduced ring $`FP \otimes_P B`, is the residue field, so $`FP \otimes_P B` is unramified over $`FP`
+at every prime, hence formally unramified over $`FP` by
+{name}`Algebra.formallyUnramified_iff_forall`. Over the field $`FP` it is then formally étale
+({name}`Algebra.FormallyEtale.of_formallyUnramified_of_field`) and finite, so étale
+({name}`TauCeti.Algebra.Etale.of_formallyUnramified_of_flat_of_isNoetherianRing`).
 
 Together with torsion-freeness
-(`TauCeti.isTorsionFree_of_algebraMap_quotient_minimalPrimes_ne_zero`) these are the two
-hypotheses on `B` in `TauCeti.Ring.finite_integralClosure_of_isTorsionFree_of_etale`. The étale
-criterion is specialized to `P = R[X]` for a domain `R` with fraction field `K`, where `B` is a
-`K`-algebra and, at every minimal prime `p` of `B` lying over the zero ideal of `R[X]`, the image
-`y` of `X` in `κ(p)` is a separating element: `y` is then transcendental over `K`, `K(y)` is a
-fraction field of `R[X]`, and `κ(p)` is separable over it. This is the affine finiteness step that
-`TauCeti.finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one`
+({name (scope := "TauCeti.RingTheory.Ideal.MinimalPrime.Basic")}`TauCeti.isTorsionFree_of_algebraMap_quotient_minimalPrimes_ne_zero`)
+these are the two hypotheses on $`B` in
+{name (scope := "TauCeti.RingTheory.Japanese")}`TauCeti.Ring.finite_integralClosure_of_isTorsionFree_of_etale`.
+The étale criterion is specialized to $`P = R[X]` for a domain $`R` with fraction field $`K`, where
+$`B` is a $`K`-algebra and, at every minimal prime $`p` of $`B` lying over the zero ideal of
+$`R[X]`, the image $`y` of $`X` in $`\kappa(p)` is a separating element: $`y` is then transcendental
+over $`K`, $`K(y)` is a fraction field of $`R[X]`, and $`\kappa(p)` is separable over it. This is
+the affine finiteness step that
+{name (scope := "TauCeti.RingTheory.IntegralClosure.SeparatingCoordinate")}`TauCeti.finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one`
 uses toward finite normalization of models of smooth curves over a possibly non-excellent discrete
 valuation ring.
 
 ## Main results
 
-* `TauCeti.etale_tensorProduct_of_isAlgebraic_and_formallyUnramified_at_minimalPrimes`: a reduced
-  generic fibre essentially of finite type, algebraic and unramified at the minimal primes over the
-  zero ideal, is étale.
-* `TauCeti.etale_tensorProduct_polynomial_of_forall_isSeparable`: the case of a coordinate that is
-  separating at every minimal prime lying over the zero ideal of `R[X]`.
+* {forward}`TauCeti.etale_tensorProduct_of_isAlgebraic_and_formallyUnramified_at_minimalPrimes`: a
+  reduced generic fibre essentially of finite type, algebraic and unramified at the minimal primes
+  over the zero ideal, is étale.
+* {forward}`TauCeti.etale_tensorProduct_polynomial_of_forall_isSeparable`: the case of a coordinate
+  that is separating at every minimal prime lying over the zero ideal of $`R[X]`.
 
 ## References
 
@@ -69,11 +75,12 @@ namespace TauCeti
 
 variable {P B : Type*} [CommRing P] [CommRing B] [Algebra P B]
 
-/-- **A reduced generic fibre of essentially finite type that is algebraic and unramified at its
-generic points is étale.** Let `P` be a domain with fraction field `FP`, and let `B` be a
-`P`-algebra such that `FP ⊗[P] B` is reduced and essentially of finite type over `FP`. If at every
-minimal prime `p` of `B` lying over the zero ideal of `P` the residue field `κ(p)` is algebraic and
-formally unramified over `P`, then `FP ⊗[P] B` is an étale `FP`-algebra. -/
+/-- *A reduced generic fibre of essentially finite type that is algebraic and unramified at its
+generic points is étale.* Let {lean}`P` be a domain with fraction field {lean}`FP`, and let
+{lean}`B` be a {lean}`P`-algebra such that {lean}`FP ⊗[P] B` is reduced and essentially of finite
+type over {lean}`FP`. If at every minimal prime $`p` of {lean}`B` lying over the zero ideal of
+{lean}`P` the residue field $`\kappa(p)` is algebraic and formally unramified over {lean}`P`, then
+{lean}`FP ⊗[P] B` is an étale {lean}`FP`-algebra. -/
 theorem etale_tensorProduct_of_isAlgebraic_and_formallyUnramified_at_minimalPrimes (FP : Type*)
     [Field FP] [Algebra P FP] [IsFractionRing P FP] [Algebra.EssFiniteType FP (FP ⊗[P] B)]
     [IsReduced (FP ⊗[P] B)]
@@ -119,12 +126,13 @@ open Polynomial IntermediateField
 variable {R K B : Type*} [CommRing R] [Field K] [Algebra R K] [CommRing B] [Algebra R B]
   [Algebra K B] [IsScalarTower R K B] [Algebra R[X] B] [IsScalarTower R R[X] B]
 
-/-- **A separating coordinate makes a reduced generic fibre of essentially finite type étale.** Let
-`R` be a domain with fraction field `K`, let `L` be a fraction field of `R[X]`, and let `B` be an
-`R[X]`-algebra which is also a `K`-algebra, whose generic fibre `L ⊗[R[X]] B` is reduced and
-essentially of finite type over `L`. Suppose that at every minimal prime `p` of `B` lying over the
-zero ideal of `R[X]` the residue field `κ(p)` is separable over the subfield `K(y)` generated by the
-image `y` of `X`. Then `L ⊗[R[X]] B` is a finite étale `L`-algebra. -/
+/-- *A separating coordinate makes a reduced generic fibre of essentially finite type étale.* Let
+{lean}`R` be a domain with fraction field {lean}`K`, let {lean}`L` be a fraction field of $`R[X]`,
+and let {lean}`B` be an $`R[X]`-algebra which is also a {lean}`K`-algebra, whose generic fibre
+$`L \otimes_{R[X}] B` is reduced and essentially of finite type over {lean}`L`. Suppose that at
+every minimal prime $`p` of {lean}`B` lying over the zero ideal of $`R[X]` the residue field
+$`\kappa(p)` is separable over the subfield $`K(y)` generated by the image $`y` of $`X`. Then
+$`L \otimes_{R[X}] B` is a finite étale {lean}`L`-algebra. -/
 theorem etale_tensorProduct_polynomial_of_forall_isSeparable [IsFractionRing R K] (L : Type*)
     [Field L] [Algebra R[X] L] [IsFractionRing R[X] L] [Algebra.EssFiniteType L (L ⊗[R[X]] B)]
     [IsReduced (L ⊗[R[X]] B)]

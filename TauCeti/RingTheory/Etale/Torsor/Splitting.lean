@@ -12,53 +12,62 @@ import Mathlib.Algebra.Algebra.Shrink
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.RingTheory.Finiteness.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a finite étale algebra by a finite étale torsor
 
-Every finite étale algebra `S` over a commutative ring `A` becomes totally split after base change
-to some finite étale torsor `P` over `A` under a finite group `G`
-(`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`). Geometrically, every finite étale
-cover `Spec S → Spec A` is dominated, in the sense that pullback trivializes it into a finite
-disjoint union of clopen pieces, by a finite étale Galois cover `Spec P → Spec A`.
+Every finite étale algebra $`S` over a commutative ring $`A` becomes totally split after base change
+to some finite étale torsor $`P` over $`A` under a finite group $`G`
+({forward}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`). Geometrically, every finite
+étale cover $`\operatorname{Spec} S \to \operatorname{Spec} A` is dominated, in the sense that
+pullback trivializes it into a finite disjoint union of clopen pieces, by a finite étale Galois
+cover $`\operatorname{Spec} P \to \operatorname{Spec} A`.
 
-When `S` has constant rank `n` on `Spec A`, the frame algebra of `n`-tuples of pairwise distinct
-points of `Spec S` (`TauCeti.Algebra.FrameAlgebra`) is a finite étale symmetric-group torsor over
-`A` whose universal frame gives `P ⊗[A] S ≃ₐ[P] (Fin n → P)`, so `P ⊗[A] S` is finite split in
-Mathlib's sense (`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit`). This applies in
-particular whenever `Spec A` is preconnected, for instance over a local ring, an integral domain,
-or a field (`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace`).
+When $`S` has constant rank $`n` on $`\operatorname{Spec} A`, the frame algebra of $`n`-tuples of
+pairwise distinct points of $`\operatorname{Spec} S` ({name}`TauCeti.Algebra.FrameAlgebra`) is a
+finite étale symmetric-group torsor over $`A` whose universal frame gives a $`P`-algebra isomorphism
+$`P \otimes_{A} S \simeq_{P\text{-alg}} (\operatorname{Fin}(n) \to P)`, so $`P \otimes_{A} S` is
+finite split in Mathlib's sense
+({forward}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit`). This applies in particular
+whenever $`\operatorname{Spec} A` is preconnected, for instance over a local ring, an integral
+domain, or a field
+({forward}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace`).
 
-Over a general commutative ring `A`, the stalk rank of `S` is locally constant on the compact space
-`Spec A`, hence bounded by some `n`, and padding `S` by idempotent quotients embeds `S` as a direct
-factor of a finite étale `A`-algebra `S' = S × ∏_{j < n} A ⧸ (1 - e_j)` of constant rank `n`
-(`TauCeti.Algebra.exists_etale_rankAtStalk_prod_pi_quotient_eq`). Taking `P` to be the frame
-algebra of `S'`, the base change `P ⊗[A] S'` is finite split, hence totally split
-(`TauCeti.Algebra.IsTotallySplit.of_isFiniteSplit`), and its direct factor `P ⊗[A] S` is therefore
-totally split over `P` (`TauCeti.Algebra.IsTotallySplit.of_prod_fst`).
+Over a general commutative ring $`A`, the stalk rank of $`S` is locally constant on the compact
+space $`\operatorname{Spec} A`, hence bounded by some $`n`, and padding $`S` by idempotent quotients
+embeds $`S` as a direct factor of a finite étale $`A`-algebra
+$`S' = S \times \prod_{j < n} A / (1 - e_j)` of constant rank $`n`
+({name}`TauCeti.Algebra.exists_etale_rankAtStalk_prod_pi_quotient_eq`). Taking $`P` to be the frame
+algebra of $`S'`, the base change $`P \otimes_{A} S'` is finite split, hence totally split
+({name}`TauCeti.Algebra.IsTotallySplit.of_isFiniteSplit`), and its direct factor $`P \otimes_{A} S`
+is therefore totally split over $`P` ({name}`TauCeti.Algebra.IsTotallySplit.of_prod_fst`).
 
-Shrinking `S` to the universe of `A` (`Shrink`) and indexing frames by `ULift (Fin n)` places both
-`G` and `P` in the universe of `A`, while allowing `S` to live in an arbitrary universe.
+Shrinking $`S` to the universe of $`A` ({name}`Shrink`) and indexing frames by
+{forward_lean}`ULift (Fin n)` places both $`G` and $`P` in the universe of $`A`, while allowing $`S`
+to live in an arbitrary universe.
 
 ## Main results
 
-* `TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit`: a finite étale `A`-algebra `S` of
-  constant rank becomes finite split after base change to a finite étale torsor over `A`.
-* `TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace`: over a ring with
-  preconnected prime spectrum, every finite étale algebra becomes finite split after base change to
-  a finite étale torsor.
-* `TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`: every finite étale `A`-algebra `S`
-  becomes totally split after base change to a finite étale torsor over `A`.
-* `TauCeti.Algebra.exists_perm_isFiniteEtaleTorsor_isFiniteSplit`,
-  `TauCeti.Algebra.exists_perm_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace`,
-  `TauCeti.Algebra.exists_perm_isFiniteEtaleTorsor_isTotallySplit`: the same statements with the
-  splitting group exhibited explicitly as `Equiv.Perm (Fin n)`.
+* {forward}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit`: a finite étale $`A`-algebra
+  $`S` of constant rank becomes finite split after base change to a finite étale torsor over $`A`.
+* {forward}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace`: over a
+  ring with preconnected prime spectrum, every finite étale algebra becomes finite split after base
+  change to a finite étale torsor.
+* {forward}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`: every finite étale
+  $`A`-algebra $`S` becomes totally split after base change to a finite étale torsor over $`A`.
+* {forward}`TauCeti.Algebra.exists_perm_isFiniteEtaleTorsor_isFiniteSplit`,
+  {forward}`TauCeti.Algebra.exists_perm_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace`,
+  {forward}`TauCeti.Algebra.exists_perm_isFiniteEtaleTorsor_isTotallySplit`: the same statements
+  with the splitting group exhibited explicitly as {forward_lean}`Equiv.Perm (Fin n)`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §15, proof of Lemma 15.3.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Remark 1.4.7(c).
-* H. W. Lenstra, *Galois theory for schemes*, Proposition 5.10.
+* P. Scholze, _Étale cohomology of diamonds_, §15, proof of Lemma 15.3.
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Remark 1.4.7(c).
+* H. W. Lenstra, _Galois theory for schemes_, Proposition 5.10.
 * [Stacks Project, Tag 0BN2](https://stacks.math.columbia.edu/tag/0BN2).
 -/
 
@@ -70,10 +79,10 @@ universe u
 
 namespace TauCeti.Algebra
 
-/-- **A finite étale algebra of constant rank is finite split by a finite étale torsor.** If `S` is
-a finite étale `A`-algebra of constant stalk rank `n`, there exist a finite group `G` and a finite
-étale `G`-torsor `P` over `A`, both in the universe of `A`, such that `P ⊗[A] S` is finite split
-over `P`. -/
+/-- *A finite étale algebra of constant rank is finite split by a finite étale torsor.* If {lean}`S`
+is a finite étale {lean}`A`-algebra of constant stalk rank {lean}`n`, there exist a finite group
+$`G` and a finite étale $`G`-torsor $`P` over {lean}`A`, both in the universe of {lean}`A`, such
+that $`P \otimes_{A} S` is finite split over $`P`. -/
 theorem exists_isFiniteEtaleTorsor_isFiniteSplit (A : Type u) (S : Type*) [CommRing A] [CommRing S]
     [Algebra A S] [Algebra.Etale A S] [Module.Finite A S] {n : ℕ}
     (h : Module.rankAtStalk (R := A) S = n) :
@@ -98,10 +107,11 @@ theorem exists_isFiniteEtaleTorsor_isFiniteSplit (A : Type u) (S : Type*) [CommR
   exact ⟨Equiv.Perm ι, inferInstance, inferInstance, P, inferInstance, inferInstance,
     inferInstance, inferInstance, FrameAlgebra.isFiniteEtaleTorsor hι, ⟨n, ⟨f⟩⟩⟩
 
-/-- **Over a ring with preconnected spectrum, every finite étale algebra is finite split by a
-finite étale torsor.** Over a ring `A` whose prime spectrum is preconnected (for instance a local
-ring, an integral domain, or a field), the stalk rank of a finite étale `A`-algebra `S` is constant,
-so `S` becomes finite split after base change to a finite étale torsor over `A`. -/
+/-- *Over a ring with preconnected spectrum, every finite étale algebra is finite split by a finite
+étale torsor.* Over a ring {lean}`A` whose prime spectrum is preconnected (for instance a local
+ring, an integral domain, or a field), the stalk rank of a finite étale {lean}`A`-algebra {lean}`S`
+is constant, so {lean}`S` becomes finite split after base change to a finite étale torsor over
+{lean}`A`. -/
 theorem exists_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace (A : Type u) (S : Type*)
     [CommRing A] [PreconnectedSpace (PrimeSpectrum A)] [CommRing S] [Algebra A S]
     [Algebra.Etale A S] [Module.Finite A S] :
@@ -117,11 +127,11 @@ theorem exists_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace (A : Type 
       (Module.isLocallyConstant_rankAtStalk (R := A) (M := S)) q p₀
   · exact exists_isFiniteEtaleTorsor_isFiniteSplit A S (n := 0) (funext fun q ↦ (hA ⟨q⟩).elim)
 
-/-- **Every finite étale algebra is totally split by a finite étale torsor.** For every finite
-étale `A`-algebra `S`, there exist a finite group `G` and a finite étale `G`-torsor `P` over `A`,
-both in the universe of `A`, such that `P ⊗[A] S` is totally split over `P`. Unlike in
-`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit`, the stalk rank of `S` may vary across
-clopen pieces of `Spec A`. -/
+/-- *Every finite étale algebra is totally split by a finite étale torsor.* For every finite étale
+{lean}`A`-algebra {lean}`S`, there exist a finite group $`G` and a finite étale $`G`-torsor $`P`
+over {lean}`A`, both in the universe of {lean}`A`, such that $`P \otimes_{A} S` is totally split
+over $`P`. Unlike in {name}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isFiniteSplit`, the stalk
+rank of {lean}`S` may vary across clopen pieces of $`\operatorname{Spec} A`. -/
 theorem exists_isFiniteEtaleTorsor_isTotallySplit (A : Type u) (S : Type*) [CommRing A]
     [CommRing S] [Algebra A S] [Algebra.Etale A S] [Module.Finite A S] :
     ∃ (G : Type u) (_ : Group G) (_ : Finite G) (P : Type u) (_ : CommRing P)
@@ -137,10 +147,10 @@ theorem exists_isFiniteEtaleTorsor_isTotallySplit (A : Type u) (S : Type*) [Comm
 
 section Perm
 
-/-- **A finite étale algebra of constant rank `n` is finite split by a `Perm (Fin n)`-torsor.** If
-`S` is a finite étale `A`-algebra of constant stalk rank `n`, there is a finite étale
-`Equiv.Perm (Fin n)`-torsor `P` over `A`, in the universe of `A`, such that `P ⊗[A] S` is finite
-split over `P`. -/
+/-- *A finite étale algebra of constant rank {lean}`n` is finite split by a
+{lean}`Equiv.Perm (Fin n)`-torsor.* If {lean}`S` is a finite étale {lean}`A`-algebra of constant
+stalk rank {lean}`n`, there is a finite étale {lean}`Equiv.Perm (Fin n)`-torsor $`P` over {lean}`A`,
+in the universe of {lean}`A`, such that $`P \otimes_{A} S` is finite split over $`P`. -/
 theorem exists_perm_isFiniteEtaleTorsor_isFiniteSplit (A : Type u) (S : Type*) [CommRing A]
     [CommRing S] [Algebra A S] [Algebra.Etale A S] [Module.Finite A S] {n : ℕ}
     (h : Module.rankAtStalk (R := A) S = n) :
@@ -162,9 +172,9 @@ theorem exists_perm_isFiniteEtaleTorsor_isFiniteSplit (A : Type u) (S : Type*) [
   exact ⟨P, inferInstance, inferInstance, inferInstance, inferInstance,
     FrameAlgebra.isFiniteEtaleTorsor hι, ⟨n, ⟨f⟩⟩⟩
 
-/-- Over a ring `A` with preconnected prime spectrum, every finite étale `A`-algebra `S` becomes
-finite split after base change to a finite étale `Equiv.Perm (Fin n)`-torsor `P` over `A`, in the
-universe of `A`. -/
+/-- Over a ring {lean}`A` with preconnected prime spectrum, every finite étale {lean}`A`-algebra
+{lean}`S` becomes finite split after base change to a finite étale
+{forward_lean}`Equiv.Perm (Fin n)`-torsor $`P` over {lean}`A`, in the universe of {lean}`A`. -/
 theorem exists_perm_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace (A : Type u)
     (S : Type*) [CommRing A] [PreconnectedSpace (PrimeSpectrum A)] [CommRing S] [Algebra A S]
     [Algebra.Etale A S] [Module.Finite A S] :
@@ -177,9 +187,10 @@ theorem exists_perm_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace (A : 
     (Module.isLocallyConstant_rankAtStalk (R := A) (M := S)).exists_eq_const
   exact ⟨n, exists_perm_isFiniteEtaleTorsor_isFiniteSplit A S hn⟩
 
-/-- **Every finite étale algebra is totally split by a symmetric-group torsor.** For every finite
-étale `A`-algebra `S`, there is a finite étale `Equiv.Perm (Fin n)`-torsor `P` over `A`, in the
-universe of `A`, such that `P ⊗[A] S` is totally split over `P`. -/
+/-- *Every finite étale algebra is totally split by a symmetric-group torsor.* For every finite
+étale {lean}`A`-algebra {lean}`S`, there is a finite étale {forward_lean}`Equiv.Perm (Fin n)`-torsor
+$`P` over {lean}`A`, in the universe of {lean}`A`, such that $`P \otimes_{A} S` is totally split
+over $`P`. -/
 theorem exists_perm_isFiniteEtaleTorsor_isTotallySplit (A : Type u) (S : Type*) [CommRing A]
     [CommRing S] [Algebra A S] [Algebra.Etale A S] [Module.Finite A S] :
     ∃ (n : ℕ) (P : Type u) (_ : CommRing P) (_ : Algebra A P)

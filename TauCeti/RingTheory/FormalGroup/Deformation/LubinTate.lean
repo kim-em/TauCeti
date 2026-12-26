@@ -6,61 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.FormalGroup.LazardRing.LeadingTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generic Lubin–Tate law
 
-Let `F` be a commutative formal group law over a commutative ring `R` and `h` a natural number.
-This file builds a generic deformation of `F`, in the sense of Lubin and Tate, over the power
-series ring `R⟦t₁, …, t_{h-1}⟧` (`FormalGroup.lubinTateLaw`). It is built through Lazard
-coordinates: the coordinates `x_{pⁱ - 1}`, `0 < i < h`, of `F` are moved by the independent
-parameters `tᵢ`. This is not the construction of Lubin and Tate, who start from a law `F₀` in a
-normal form. Setting every `tᵢ` to zero gives back `F`, so when `F` lifts a law `F₀` over a field
-`k` along `ρ : R →+* k`, the generic law reduces to `F₀` along `ρ` composed with the constant
-coefficient. Every commutative law over `k` has such a lift when `ρ` is surjective
-(`FormalGroup.exists_map_eq_of_surjective`). Lubin and Tate show that, for `F₀` of height `h`, a
-deformation whose derivatives in the parameters have suitable leading terms is universal. Their
-criterion applies to this law through its leading terms `C_{pⁱ}` described below; the universality
-of this law is not proved here.
+Let $`F` be a commutative formal group law over a commutative ring $`R` and $`h` a natural number.
+This file builds a generic deformation of $`F`, in the sense of Lubin and Tate, over the power
+series ring $`R[[t_1, \ldots, t_{h-1}]]` ({forward}`FormalGroup.lubinTateLaw`). It is built through
+Lazard coordinates: the coordinates $`x_{p^i - 1}`, $`0 < i < h`, of $`F` are moved by the
+independent parameters $`t_i`. This is not the construction of Lubin and Tate, who start from a law
+$`F_0` in a normal form. Setting every $`t_i` to zero gives back $`F`, so when $`F` lifts a law
+$`F_0` over a field $`k` along a ring homomorphism $`\rho` from $`R` to $`k`, the generic law
+reduces to $`F_0` along $`\rho` composed with the constant coefficient. Every commutative law over
+$`k` has such a lift when $`\rho` is surjective ({name}`FormalGroup.exists_map_eq_of_surjective`).
+Lubin and Tate show that, for $`F_0` of height $`h`, a deformation whose derivatives in the
+parameters have suitable leading terms is universal. Their criterion applies to this law through its
+leading terms $`C_{p^i}` described below; the universality of this law is not proved here.
 
-The parameter `tᵢ` enters the law in degree `pⁱ` and not before, through the Lazard cocycle
-`C_{pⁱ}`, since the Lazard coordinate `x_{pⁱ - 1}` does
-(`TauCeti.LazardRing.homogeneousComponent_map_sub_map_eq_smul_lazardCocycle`). Precisely, if two
-specializations `g` and `g'` of the parameters agree on the coefficients and on `t_j`, `j < i`,
-then the two specialized laws agree below degree `pⁱ` and differ by `(g tᵢ - g' tᵢ) C_{pⁱ}` in
-degree `pⁱ`. Over the dual
-numbers `k[ε]`, with `g tᵢ = g' tᵢ + ε`, this says that the derivative of the law in the
-direction `tᵢ` has leading term `C_{pⁱ}`. In the proof of the Lubin–Tate theorem these leading
-terms show that the derivatives of the generic law in the directions `tᵢ` give a basis of the
-symmetric 2-cocycles of `F₀` modulo coboundaries.
+The parameter $`t_i` enters the law in degree $`p^i` and not before, through the Lazard cocycle
+$`C_{p^i}`, since the Lazard coordinate $`x_{p^i - 1}` does
+({name}`TauCeti.LazardRing.homogeneousComponent_map_sub_map_eq_smul_lazardCocycle`). Precisely, if
+two specializations $`g` and $`g'` of the parameters agree on the coefficients and on $`t_j`,
+$`j < i`, then the two specialized laws agree below degree $`p^i` and differ by
+$`(g t_i - g' t_i) C_{p^i}` in degree $`p^i`. Over the dual numbers $`k[\varepsilon]`, with
+$`g t_i = g' t_i + \varepsilon`, this says that the derivative of the law in the direction $`t_i`
+has leading term $`C_{p^i}`. In the proof of the Lubin–Tate theorem these leading terms show that
+the derivatives of the generic law in the directions $`t_i` give a basis of the symmetric 2-cocycles
+of $`F_0` modulo coboundaries.
 
-The variable `i : Fin (h - 1)` of `R⟦t₁, …, t_{h-1}⟧` stands for `t_{i+1}`, and moves the Lazard
-generator of index `TauCeti.lubinTateIndex hp i = p ^ (i + 1) - 1`. Only `1 < p` is needed for
-the construction.
+The variable $`i \in \operatorname{Fin}(h - 1)` of $`R[[t_1, \ldots, t_{h-1}]]` stands for
+$`t_{i+1}`, and moves the Lazard generator of index {forward}`TauCeti.lubinTateIndex` of hp and
+$`i`, which is $`p^{i+1} - 1`. Only $`1 < p` is needed for the construction.
 
 ## Main definitions
 
-* `TauCeti.lubinTateIndex hp i`: the index `p ^ (i + 1) - 1` of the Lazard generator moved by
-  `t_{i+1}`.
-* `FormalGroup.lubinTateLaw F hp h`: the generic Lubin–Tate deformation of `F` over
-  `R⟦t₁, …, t_{h-1}⟧`.
+* {forward}`TauCeti.lubinTateIndex` of hp and $`i`: the index $`p^{i + 1} - 1` of the Lazard
+  generator moved by $`t_{i+1}`.
+* {forward}`FormalGroup.lubinTateLaw` of $`F`, hp and $`h`: the generic Lubin–Tate deformation of
+  $`F` over $`R[[t_1, \ldots, t_{h-1}]]`.
 
 ## Main results
 
-* `FormalGroup.lift_lubinTateLaw_generator_lubinTateIndex` and
-  `FormalGroup.lift_lubinTateLaw_generator_of_forall_ne`: the Lazard coordinates of the generic
-  law.
-* `FormalGroup.map_constantCoeff_lubinTateLaw`: setting the parameters to zero gives back `F`.
-* `FormalGroup.map_lubinTateLaw`: the generic law is natural in the coefficient ring.
-* `FormalGroup.lubinTateLaw_of_le_one`: in height at most one there are no parameters.
-* `FormalGroup.le_order_map_lubinTateLaw_sub_map` and
-  `FormalGroup.homogeneousComponent_map_lubinTateLaw_sub_map_eq_smul_lazardCocycle`:
-  specializations differing first in `tᵢ` agree below degree `pⁱ` and differ by a multiple of
-  `C_{pⁱ}` in degree `pⁱ`.
+* {forward}`FormalGroup.lift_lubinTateLaw_generator_lubinTateIndex` and
+  {forward}`FormalGroup.lift_lubinTateLaw_generator_of_forall_ne`: the Lazard coordinates of the
+  generic law.
+* {forward}`FormalGroup.map_constantCoeff_lubinTateLaw`: setting the parameters to zero gives back
+  $`F`.
+* {forward}`FormalGroup.map_lubinTateLaw`: the generic law is natural in the coefficient ring.
+* {forward}`FormalGroup.lubinTateLaw_of_le_one`: in height at most one there are no parameters.
+* {forward}`FormalGroup.le_order_map_lubinTateLaw_sub_map` and
+  {forward}`FormalGroup.homogeneousComponent_map_lubinTateLaw_sub_map_eq_smul_lazardCocycle`:
+  specializations differing first in $`t_i` agree below degree $`p^i` and differ by a multiple of
+  $`C_{p^i}` in degree $`p^i`.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups*, Bull. Soc. Math.
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_, Bull. Soc. Math.
   France 94 (1966), §1 and §3.
 -/
 
@@ -74,8 +78,8 @@ namespace TauCeti
 
 variable {p : ℕ}
 
-/-- The index `p ^ (i + 1) - 1` of the Lazard generator moved by the Lubin–Tate parameter
-`t_{i+1}`. The generator of this index governs the part of degree `p ^ (i + 1)` of a formal group
+/-- The index $`p^{i + 1} - 1` of the Lazard generator moved by the Lubin–Tate parameter
+$`t_{i+1}`. The generator of this index governs the part of degree $`p^{i + 1}` of a formal group
 law. -/
 def lubinTateIndex (hp : 1 < p) (i : ℕ) : ℕ+ :=
   ⟨p ^ (i + 1) - 1, Nat.sub_pos_of_lt (Nat.one_lt_pow (Nat.succ_ne_zero i) hp)⟩
@@ -83,7 +87,7 @@ def lubinTateIndex (hp : 1 < p) (i : ℕ) : ℕ+ :=
 theorem coe_lubinTateIndex (hp : 1 < p) (i : ℕ) : (lubinTateIndex hp i : ℕ) = p ^ (i + 1) - 1 :=
   (rfl)
 
-/-- The degree governed by the generator `lubinTateIndex hp i` is `p ^ (i + 1)`. -/
+/-- The degree governed by the generator {lean}`lubinTateIndex hp i` is $`p^{i + 1}`. -/
 theorem coe_lubinTateIndex_add_one (hp : 1 < p) (i : ℕ) :
     (lubinTateIndex hp i : ℕ) + 1 = p ^ (i + 1) := by
   rw [coe_lubinTateIndex, Nat.sub_add_cancel (Nat.one_le_pow _ _ (by omega))]
@@ -107,8 +111,8 @@ namespace FormalGroup
 
 variable {R S A : Type*} [CommRing R] [CommRing S] [CommRing A] {p : ℕ} {h : ℕ}
 
-/-- The movement of the Lazard coordinates in the generic Lubin–Tate law: `t_{i+1}` on the
-generator of index `lubinTateIndex hp i`, and `0` on the others. -/
+/-- The movement of the Lazard coordinates in the generic Lubin–Tate law: $`t_{i+1}` on the
+generator of index {lean}`lubinTateIndex hp` applied to $`i`, and $`0` on the others. -/
 private def lubinTateShift (hp : 1 < p) (h : ℕ) : ℕ+ → MvPowerSeries (Fin (h - 1)) R :=
   Function.extend (fun i : Fin (h - 1) ↦ lubinTateIndex hp i) X 0
 
@@ -139,7 +143,7 @@ private theorem map_lubinTateShift (hp : 1 < p) (g : R →+* S) (n : ℕ+) :
 variable (F : FormalGroup R) [F.IsComm] (hp : 1 < p)
 
 /-- The homomorphism out of the Lazard ring classifying the generic Lubin–Tate law: the Lazard
-coordinates of `F` moved by `lubinTateShift`. -/
+coordinates of {lean}`F` moved by {name}`lubinTateShift`. -/
 private def lubinTateHom (h : ℕ) : LazardRing →+* MvPowerSeries (Fin (h - 1)) R :=
   homEquiv.symm fun n ↦ C (LazardRing.lift ⟨F, inferInstance⟩ (generator n)) + lubinTateShift hp h n
 
@@ -149,9 +153,9 @@ private theorem lubinTateHom_apply_generator (n : ℕ+) :
       C (LazardRing.lift ⟨F, inferInstance⟩ (generator n)) + lubinTateShift hp h n :=
   homEquiv_symm_apply_generator _ n
 
-/-- **The generic Lubin–Tate law.** The commutative formal group law over `R⟦t₁, …, t_{h-1}⟧` whose
-Lazard coordinates are those of `F`, except that the coordinate `x_{pⁱ - 1}` is moved by `tᵢ`
-for `0 < i < h`; the variable `i : Fin (h - 1)` stands for `t_{i+1}`. -/
+/-- *The generic Lubin–Tate law.* The commutative formal group law over $`R[[t_1, \ldots, t_{h-1}]]`
+whose Lazard coordinates are those of {lean}`F`, except that the coordinate $`x_{p^i - 1}` is moved
+by $`t_i` for $`0 < i < h`; the variable $`i` in {lean}`Fin (h - 1)` stands for $`t_{i+1}`. -/
 def lubinTateLaw (h : ℕ) : FormalGroup (MvPowerSeries (Fin (h - 1)) R) :=
   LazardRing.formalGroup.map (lubinTateHom F hp h)
 
@@ -164,8 +168,8 @@ private theorem lift_lubinTateLaw :
   rw [← Equiv.eq_symm_apply]
   exact Subtype.ext (LazardRing.coe_lift_symm _).symm
 
-/-- The Lazard coordinate `x_{p^(i+1) - 1}` of the generic Lubin–Tate law is that of `F` plus the
-parameter `t_{i+1}`. -/
+/-- The Lazard coordinate $`x_{p^{i+1} - 1}` of the generic Lubin–Tate law is that of {lean}`F` plus
+the parameter $`t_{i+1}`. -/
 @[simp]
 theorem lift_lubinTateLaw_generator_lubinTateIndex (i : Fin (h - 1)) :
     LazardRing.lift ⟨F.lubinTateLaw hp h, inferInstance⟩ (generator (lubinTateIndex hp i)) =
@@ -173,7 +177,7 @@ theorem lift_lubinTateLaw_generator_lubinTateIndex (i : Fin (h - 1)) :
   rw [lift_lubinTateLaw, lubinTateHom_apply_generator, lubinTateShift_lubinTateIndex]
 
 /-- The Lazard coordinates of the generic Lubin–Tate law at generators other than the
-`x_{pⁱ - 1}`, `0 < i < h`, are those of `F`. -/
+$`x_{p^i - 1}`, $`0 < i < h`, are those of {lean}`F`. -/
 theorem lift_lubinTateLaw_generator_of_forall_ne {n : ℕ+}
     (hn : ∀ i : Fin (h - 1), lubinTateIndex hp i ≠ n) :
     LazardRing.lift ⟨F.lubinTateLaw hp h, inferInstance⟩ (generator n) =
@@ -181,7 +185,7 @@ theorem lift_lubinTateLaw_generator_of_forall_ne {n : ℕ+}
   rw [lift_lubinTateLaw, lubinTateHom_apply_generator, lubinTateShift_of_forall_ne hp hn,
     _root_.add_zero]
 
-/-- Setting the Lubin–Tate parameters to zero gives back `F`. -/
+/-- Setting the Lubin–Tate parameters to zero gives back {lean}`F`. -/
 @[simp]
 theorem map_constantCoeff_lubinTateLaw : (F.lubinTateLaw hp h).map constantCoeff = F := by
   have h₁ : constantCoeff.comp (lubinTateHom F hp h) = LazardRing.lift ⟨F, inferInstance⟩ :=
@@ -189,7 +193,8 @@ theorem map_constantCoeff_lubinTateLaw : (F.lubinTateLaw hp h).map constantCoeff
   rw [lubinTateLaw, map_comp, h₁, map_lift]
 
 /-- The generic Lubin–Tate law is natural in the coefficient ring: its base change along the
-coefficientwise map of `g` is the generic law of the base change of `F` along `g`. -/
+coefficientwise map of {lean}`g` is the generic law of the base change of {lean}`F` along {lean}`g`.
+-/
 theorem map_lubinTateLaw (g : R →+* S) :
     (F.lubinTateLaw hp h).map (MvPowerSeries.map g) = (F.map g).lubinTateLaw hp h := by
   rw [lubinTateLaw, lubinTateLaw, map_comp]
@@ -197,8 +202,8 @@ theorem map_lubinTateLaw (g : R →+* S) :
   ext n
   simp [map_lubinTateShift, LazardRing.lift_map]
 
-/-- In height at most one the generic Lubin–Tate law has no parameters: it is `F` over the power
-series ring in no variables. -/
+/-- In height at most one the generic Lubin–Tate law has no parameters: it is {lean}`F` over the
+power series ring in no variables. -/
 theorem lubinTateLaw_of_le_one (hh : h ≤ 1) : F.lubinTateLaw hp h = F.map C := by
   have h₁ : lubinTateHom F hp h = C.comp (LazardRing.lift ⟨F, inferInstance⟩) :=
     ringHom_ext fun n ↦ by
@@ -214,8 +219,8 @@ private theorem apply_C_eq {g g' : MvPowerSeries (Fin (h - 1)) R →+* A}
     (hC : g.comp C = g'.comp C) (a : R) : g (C a) = g' (C a) :=
   RingHom.congr_fun hC a
 
-/-- Specializations agreeing on the coefficients and on `t_j`, `j < i`, agree on the Lazard
-coordinates of the generic law below the index `lubinTateIndex hp i`. -/
+/-- Specializations agreeing on the coefficients and on $`t_j`, $`j < i`, agree on the Lazard
+coordinates of the generic law below the index {lean}`lubinTateIndex hp i`. -/
 private theorem apply_lubinTateLaw_coordinate_eq {g g' : MvPowerSeries (Fin (h - 1)) R →+* A}
     (hC : g.comp C = g'.comp C) {i : Fin (h - 1)} (hX : ∀ j < i, g (X j) = g' (X j)) {m : ℕ+}
     (hm : m < lubinTateIndex hp i) :
@@ -230,9 +235,10 @@ private theorem apply_lubinTateLaw_coordinate_eq {g g' : MvPowerSeries (Fin (h -
     exact hX j (Fin.lt_def.2 ((lubinTateIndex_lt_lubinTateIndex_iff hp).1 hm))
   · rw [lubinTateShift_of_forall_ne hp (not_exists.1 hn), map_zero, map_zero]
 
-/-- **The parameter `X i` does not enter below degree `p ^ (i + 1)`.** If two specializations `g`
-and `g'` of the generic Lubin–Tate law agree on the coefficients and on `X j` for `j < i`, the
-specialized laws agree below degree `p ^ (i + 1)`. -/
+/-- *The parameter {lean}`(X i : MvPowerSeries (Fin (h - 1)) R)` does not enter below degree
+$`p^{i + 1}`.* If two specializations {lean}`g` and {lean}`g'` of the generic Lubin–Tate law agree
+on the coefficients and on $`X(j)` for $`j < i`, the specialized laws agree below degree
+$`p^{i + 1}`. -/
 theorem le_order_map_lubinTateLaw_sub_map {g g' : MvPowerSeries (Fin (h - 1)) R →+* A}
     (hC : g.comp C = g'.comp C) {i : Fin (h - 1)} (hX : ∀ j < i, g (X j) = g' (X j)) :
     ((p ^ (i + 1 : ℕ) : ℕ) : ℕ∞) ≤
@@ -241,9 +247,10 @@ theorem le_order_map_lubinTateLaw_sub_map {g g' : MvPowerSeries (Fin (h - 1)) R 
   rw [lubinTateLaw, map_comp, map_comp, ← coe_lubinTateIndex_add_one hp]
   exact succ_le_order_map_sub_map fun _ hm ↦ apply_lubinTateLaw_coordinate_eq hC hX hm
 
-/-- **The parameter `X i` enters through `C_{p^(i+1)}`.** If two specializations `g` and `g'` of
-the generic Lubin–Tate law agree on the coefficients and on `X j` for `j < i`, the specialized
-laws differ by `(g (X i) - g' (X i)) • C_{p^(i+1)}` in degree `p ^ (i + 1)`. -/
+/-- *The parameter {lean}`(X i : MvPowerSeries (Fin (h - 1)) R)` enters through $`C_{p^{i+1}}`.* If
+two specializations {lean}`g` and {lean}`g'` of the generic Lubin–Tate law agree on the coefficients
+and on $`X(j)` for $`j < i`, the specialized laws differ by {lean}`g (X i) - g' (X i)` times
+$`C_{p^{i+1}}` in degree $`p^{i + 1}`. -/
 theorem homogeneousComponent_map_lubinTateLaw_sub_map_eq_smul_lazardCocycle
     {g g' : MvPowerSeries (Fin (h - 1)) R →+* A}
     (hC : g.comp C = g'.comp C) {i : Fin (h - 1)} (hX : ∀ j < i, g (X j) = g' (X j)) :

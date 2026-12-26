@@ -19,58 +19,66 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.DimensionShift
 import TauCeti.CategoryTheory.Subobject.Equivalence
 import TauCeti.RingTheory.Flat.Balanced.SingleObj
 import TauCeti.RingTheory.Flat.Balanced.Tor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat dimension of modules over a ring
 
-Let `A` be a ring and `M` a left `A`-module in a universe `v` in which `A` is small. The module
-`M` has flat dimension `< n` (`TauCeti.HasFlatDimensionLT M n`) if `Tor_i^A(A ⧸ I, M)` vanishes
-for every `i ≥ n` and every finitely generated right ideal `I`, the quotient `A ⧸ I` being shrunk
-to the universe `v`. Its flat dimension `TauCeti.flatDimension M : WithBot ℕ∞` is the infimum of
-the `d` such that `M` has flat dimension `< i` for all `i > d`, following Mathlib's
-`CategoryTheory.projectiveDimension`. The flat dimension is `⊥` exactly on zero modules
-(`TauCeti.flatDimension_eq_bot_iff`) and `≤ 0` exactly on flat modules
-(`TauCeti.flatDimension_le_zero_iff`).
+Let $`A` be a ring and $`M` a left $`A`-module in a universe $`v` in which $`A` is small. The module
+$`M` has flat dimension $`< n` ({forward}`TauCeti.HasFlatDimensionLT` of $`M` and $`n`) if
+$`\operatorname{Tor}_i^A(A / I, M)` vanishes for every $`i \ge n` and every finitely generated right
+ideal $`I`, the quotient $`A / I` being shrunk to the universe $`v`. Its flat dimension
+{forward}`TauCeti.flatDimension` of $`M`, valued in {lean}`WithBot ℕ∞`, is the infimum of the
+$`d` such that $`M` has flat dimension $`< i` for all $`i > d`, following Mathlib's
+{name}`CategoryTheory.projectiveDimension`. The flat dimension is {lean}`(⊥ : WithBot ℕ∞)`
+exactly on zero modules ({forward}`TauCeti.flatDimension_eq_bot_iff`) and $`\le 0` exactly on
+flat modules ({forward}`TauCeti.flatDimension_le_zero_iff`).
 
-Left and right `A`-modules in `v` are modules over the small model in `v` of the one-object
-category `SingleObj Aᵐᵒᵖ` (`TauCeti.moduleCatEquivModCatSmallModel` and
-`TauCeti.moduleCatMulOppositeEquivModCatSmallModelOp`), and `Tor` over `A` vanishes exactly when
-`Tor` over the small model does (`TauCeti.isZero_balancedTor_obj_obj_iff_smallModel`). Under these
-equivalences both notions agree with the flat dimension of modules over a preadditive category
-(`TauCeti.hasFlatDimensionLT_iff_smallModel` and `TauCeti.flatDimension_eq_smallModel`), and the
-rest is deduced from that theory:
+Left and right $`A`-modules in $`v` are modules over the small model in $`v` of the one-object
+category {forward_lean (ns := CategoryTheory)}`SingleObj Aᵐᵒᵖ`
+({name}`TauCeti.moduleCatEquivModCatSmallModel` and
+{name}`TauCeti.moduleCatMulOppositeEquivModCatSmallModelOp`), and $`\operatorname{Tor}` over $`A`
+vanishes exactly when $`\operatorname{Tor}` over the small model does
+({name}`TauCeti.isZero_balancedTor_obj_obj_iff_smallModel`). Under these equivalences both notions
+agree with the flat dimension of modules over a preadditive category
+({forward}`TauCeti.hasFlatDimensionLT_iff_smallModel` and
+{forward}`TauCeti.flatDimension_eq_smallModel`), and the rest is deduced from that theory:
 
-* `TauCeti.hasFlatDimensionLE_tfae`: for `n : ℕ`, `M` has flat dimension `≤ n` iff
-  `Tor_i^A(N, M) = 0` for every right module `N` and every `i > n`, iff `Tor_{n+1}^A(N, M) = 0` for
-  every right module `N`, iff `M` has a flat resolution of length `≤ n`, iff the `n`-th syzygy of
-  every, equivalently some, projective resolution of `M` is flat;
-* `TauCeti.flatDimension_le_projectiveDimension`: the flat dimension is at most the projective
-  dimension;
-* `TauCeti.flatDimension_eq_projectiveDimension_of_projectiveResolution`: **the `FP_∞` lemma**,
-  a module with a projective resolution by finitely generated modules has equal flat and
-  projective dimensions; this needs no Noetherian hypothesis. In particular, over a left
-  Noetherian ring a finitely generated module has equal flat and projective dimensions
-  (`TauCeti.flatDimension_eq_projectiveDimension_of_finite`);
-* `TauCeti.hasFlatDimensionLE_iff_forall_isZero_balancedTor_obj`: a right module `N` has flat
-  dimension `≤ n` iff `Tor_{n+1}^A(N, M) = 0` for every left module `M`, since the flat dimension
-  of `N` is that of the corresponding covariant module over the small model
-  (`TauCeti.flatDimension_mulOpposite_eq_smallModelOp`).
+* {forward}`TauCeti.hasFlatDimensionLE_tfae`: for $`n : \mathbb{N}`, $`M` has flat dimension
+  $`\le n` iff $`\operatorname{Tor}_i^A(N, M) = 0` for every right module $`N` and every $`i > n`,
+  iff $`\operatorname{Tor}_{n+1}^A(N, M) = 0` for every right module $`N`, iff $`M` has a flat
+  resolution of length $`\le n`, iff the $`n`-th syzygy of every, equivalently some, projective
+  resolution of $`M` is flat;
+* {forward}`TauCeti.flatDimension_le_projectiveDimension`: the flat dimension is at most the
+  projective dimension;
+* {forward}`TauCeti.flatDimension_eq_projectiveDimension_of_projectiveResolution`: *the $`FP_\infty`
+  lemma*, a module with a projective resolution by finitely generated modules has equal flat and
+  projective dimensions; this needs no Noetherian hypothesis. In particular, over a left Noetherian
+  ring a finitely generated module has equal flat and projective dimensions
+  ({forward}`TauCeti.flatDimension_eq_projectiveDimension_of_finite`);
+* {forward}`TauCeti.hasFlatDimensionLE_iff_forall_isZero_balancedTor_obj`: a right module $`N` has
+  flat dimension $`\le n` iff $`\operatorname{Tor}_{n+1}^A(N, M) = 0` for every left module $`M`,
+  since the flat dimension of $`N` is that of the corresponding covariant module over the small
+  model ({forward}`TauCeti.flatDimension_mulOpposite_eq_smallModelOp`).
 
-The vanishing of `BalancedTor R A` does not depend on the ground ring `R`, so the `Tor`
-characterizations hold for every commutative ring `R` over which `A` is an algebra. The
-character-module formula `fd(M) = id(M⁺)` is in `TauCeti.RingTheory.Flat.Balanced.Dual`.
+The vanishing of {name}`TauCeti.BalancedTor` for $`R` and $`A` does not depend on the ground ring
+$`R`, so the $`\operatorname{Tor}` characterizations hold for every commutative ring $`R` over which
+$`A` is an algebra. The character-module formula $`fd(M) = id(M^+)` is in
+{module -checked}`TauCeti.RingTheory.Flat.Balanced.Dual`.
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   §5D: Definition (5.55), p. 183, for the flat dimension, and Theorem (5.59), p. 184, for
-  `fd(M) = pd(M)` for a finitely generated right module `M` over a right Noetherian ring, proved
-  through a resolution by finitely generated projectives.
-* H. Cartan and S. Eilenberg, *Homological algebra*, Princeton University Press, 1956, Chapter VI,
-  Exercise 3, p. 122, for the weak (flat) dimension of a module through `Tor`, its bound by the
-  projective dimension, and its equality with the projective dimension for a finitely generated
-  module over a left Noetherian ring (Exercise 3 (b), from Proposition 5.3 and the Remark following
-  it, pp. 120–121, which only use a projective resolution by finitely generated modules).
+  $`\operatorname{fd}(M) = \operatorname{pd}(M)` for a finitely generated right module $`M` over a
+  right Noetherian ring, proved through a resolution by finitely generated projectives.
+* H. Cartan and S. Eilenberg, _Homological algebra_, Princeton University Press, 1956, Chapter VI,
+  Exercise 3, p. 122, for the weak (flat) dimension of a module through $`\operatorname{Tor}`, its
+  bound by the projective dimension, and its equality with the projective dimension for a finitely
+  generated module over a left Noetherian ring (Exercise 3 (b), from Proposition 5.3 and the Remark
+  following it, pp. 120–121, which only use a projective resolution by finitely generated modules).
 -/
 
 public section
@@ -87,17 +95,17 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A] [Small.{v} A]
 
-/-- A left module `M` has flat dimension `< n` if `Tor_i^A(A ⧸ I, M)` vanishes for every `i ≥ n`
-and every finitely generated right ideal `I`. -/
+/-- A left module {lean}`M` has flat dimension $`< n` if $`\operatorname{Tor}_i^A(A / I, M)`
+vanishes for every $`i \ge n` and every finitely generated right ideal $`I`. -/
 class HasFlatDimensionLT (M : ModuleCat.{v} A) (n : ℕ) : Prop where
   isZero_balancedTor_quotient ⦃i : ℕ⦄ (hi : n ≤ i) ⦃I : Submodule Aᵐᵒᵖ A⦄ (hI : I.FG) :
     IsZero (((BalancedTor ℤ A i).obj (ModuleCat.of Aᵐᵒᵖ (Shrink.{v} (A ⧸ I)))).obj M)
 
-/-- A left module `M` has flat dimension `≤ n` if it has flat dimension `< n + 1`. -/
+/-- A left module {lean}`M` has flat dimension $`\le n` if it has flat dimension $`< n + 1`. -/
 abbrev HasFlatDimensionLE (M : ModuleCat.{v} A) (n : ℕ) : Prop :=
   HasFlatDimensionLT M (n + 1)
 
-/-- Having flat dimension `< n` is preserved when `n` increases. -/
+/-- Having flat dimension $`< n` is preserved when {lean}`n` increases. -/
 theorem hasFlatDimensionLT_of_ge (M : ModuleCat.{v} A) (n m : ℕ) (h : n ≤ m)
     [HasFlatDimensionLT M n] : HasFlatDimensionLT M m where
   isZero_balancedTor_quotient _ hi _ hI :=
@@ -114,15 +122,15 @@ instance (M : ModuleCat.{v} A) (n k : ℕ) [HasFlatDimensionLT M n] :
 instance (M : ModuleCat.{v} A) (n : ℕ) [HasFlatDimensionLT M n] : HasFlatDimensionLT M n.succ :=
   hasFlatDimensionLT_of_ge M n _ (Nat.le_succ n)
 
-/-- Having flat dimension `< n` is invariant under isomorphism. -/
+/-- Having flat dimension $`< n` is invariant under isomorphism. -/
 theorem hasFlatDimensionLT_of_iso {M M' : ModuleCat.{v} A} (e : M ≅ M') (n : ℕ)
     [HasFlatDimensionLT M n] : HasFlatDimensionLT M' n where
   isZero_balancedTor_quotient _ hi _ hI :=
     (HasFlatDimensionLT.isZero_balancedTor_quotient hi hI).of_iso
       (((BalancedTor ℤ A _).obj _).mapIso e).symm
 
-/-- A left module has flat dimension `< n` exactly when the corresponding module over the small
-model of `SingleObj Aᵐᵒᵖ` does. -/
+/-- A left module has flat dimension $`< n` exactly when the corresponding module over the small
+model of {lean}`SingleObj Aᵐᵒᵖ` does. -/
 theorem hasFlatDimensionLT_iff_smallModel (M : ModuleCat.{v} A) (n : ℕ) :
     HasFlatDimensionLT M n ↔
       ((moduleCatEquivModCatSmallModel A).functor.obj M).HasFlatDimensionLT n := by
@@ -153,7 +161,7 @@ theorem hasFlatDimensionLT_iff_smallModel (M : ModuleCat.{v} A) (n : ℕ) :
     have : K.Flat := ModCat.Flat.of_iso (E.counitIso.app K)
     exact (P.isZero_tor_succ_iff_isZero_tor_one_opcycles G n).mpr (ModCat.Flat.isZero_tor_one G)
 
-/-- A module has flat dimension `< 0` exactly when it is zero. -/
+/-- A module has flat dimension $`< 0` exactly when it is zero. -/
 @[simp]
 theorem hasFlatDimensionLT_zero_iff_isZero (M : ModuleCat.{v} A) :
     HasFlatDimensionLT M 0 ↔ IsZero M := by
@@ -161,7 +169,7 @@ theorem hasFlatDimensionLT_zero_iff_isZero (M : ModuleCat.{v} A) :
   exact ⟨IsZero.of_full_of_faithful_of_isZero _ M,
     (moduleCatEquivModCatSmallModel A).functor.map_isZero⟩
 
-/-- A zero module has flat dimension `< 0`. -/
+/-- A zero module has flat dimension $`< 0`. -/
 theorem hasFlatDimensionLT_zero_of_isZero {M : ModuleCat.{v} A} (hM : IsZero M) :
     HasFlatDimensionLT M 0 :=
   (hasFlatDimensionLT_zero_iff_isZero M).mpr hM
@@ -171,8 +179,9 @@ instance : HasFlatDimensionLT (0 : ModuleCat.{v} A) 0 :=
 
 variable (R : Type t) [CommRing R] [Algebra R A]
 
-/-- `Tor_i^A(-, M)` vanishes on every right module exactly when `Tor_i(-, M)` vanishes on every
-right module over the small model of `SingleObj Aᵐᵒᵖ`. -/
+/-- $`\operatorname{Tor}_i^A(-, M)` vanishes on every right module exactly when
+$`\operatorname{Tor}_i(-, M)` vanishes on every right module over the small model of
+{lean}`SingleObj Aᵐᵒᵖ`. -/
 private theorem forall_isZero_balancedTor_iff (i : ℕ) (M : ModuleCat.{v} A) :
     (∀ N : ModuleCat.{v} Aᵐᵒᵖ, IsZero (((BalancedTor R A i).obj N).obj M)) ↔
       ∀ G, IsZero (((ModCat.tor i).obj G).obj ((moduleCatEquivModCatSmallModel A).functor.obj M)) :=
@@ -181,23 +190,23 @@ private theorem forall_isZero_balancedTor_iff (i : ℕ) (M : ModuleCat.{v} A) :
     (((ModCat.tor i).mapIso (E.counitIso.app G)).app _).symm,
     fun h N ↦ (isZero_balancedTor_obj_obj_iff_smallModel R A i N M).mpr (h _)⟩
 
-/-- A left module `M` has flat dimension `< n` exactly when `Tor_i^A(N, M)` vanishes for every
-right module `N` and every `i ≥ n`. -/
+/-- A left module {lean}`M` has flat dimension $`< n` exactly when $`\operatorname{Tor}_i^A(N, M)`
+vanishes for every right module $`N` and every $`i \ge n`. -/
 theorem hasFlatDimensionLT_iff (M : ModuleCat.{v} A) (n : ℕ) :
     HasFlatDimensionLT M n ↔
       ∀ i, n ≤ i → ∀ N : ModuleCat.{v} Aᵐᵒᵖ, IsZero (((BalancedTor R A i).obj N).obj M) := by
   rw [hasFlatDimensionLT_iff_smallModel, ModCat.hasFlatDimensionLT_iff]
   exact forall₂_congr fun i _ ↦ (forall_isZero_balancedTor_iff R i M).symm
 
-/-- If `M` has flat dimension `< n`, then `Tor_i^A(N, M)` vanishes for every right module `N` and
-every `i ≥ n`. -/
+/-- If {lean}`M` has flat dimension $`< n`, then $`\operatorname{Tor}_i^A(N, M)` vanishes for every
+right module {lean}`N` and every $`i \ge n`. -/
 theorem HasFlatDimensionLT.isZero_balancedTor {M : ModuleCat.{v} A} {n : ℕ}
     [HasFlatDimensionLT M n] {i : ℕ} (hi : n ≤ i) (N : ModuleCat.{v} Aᵐᵒᵖ) :
     IsZero (((BalancedTor R A i).obj N).obj M) :=
   (hasFlatDimensionLT_iff R M n).mp ‹_› i hi N
 
-/-- A left module `M` has flat dimension `≤ n` exactly when `Tor_{n+1}^A(N, M)` vanishes for every
-right module `N`. -/
+/-- A left module {lean}`M` has flat dimension $`\le n` exactly when
+$`\operatorname{Tor}_{n+1}^A(N, M)` vanishes for every right module $`N`. -/
 theorem hasFlatDimensionLE_iff (M : ModuleCat.{v} A) (n : ℕ) :
     HasFlatDimensionLE M n ↔
       ∀ N : ModuleCat.{v} Aᵐᵒᵖ, IsZero (((BalancedTor R A (n + 1)).obj N).obj M) :=
@@ -205,41 +214,44 @@ theorem hasFlatDimensionLE_iff (M : ModuleCat.{v} A) (n : ℕ) :
     ((ModCat.hasFlatDimensionLE_iff_forall_isZero_tor _ n).trans
       (forall_isZero_balancedTor_iff R (n + 1) M).symm)
 
-/-- The flat dimension of a left `A`-module `M`, the infimum of the `d : WithBot ℕ∞` such that `M`
-has flat dimension `< i` for every natural number `i > d`. -/
+/-- The flat dimension of a left {lean}`A`-module {lean}`M`, the infimum of the $`d` in
+{lean}`WithBot ℕ∞` such that {lean}`M` has flat dimension $`< i` for every natural number $`i > d`.
+-/
 def flatDimension (M : ModuleCat.{v} A) : WithBot ℕ∞ :=
   sInf {d : WithBot ℕ∞ | ∀ i : ℕ, d < i → HasFlatDimensionLT M i}
 
-/-- The flat dimension of `M` unfolded: the infimum of the `d` such that `M` has flat dimension
-`< i` for every natural number `i > d`. -/
+/-- The flat dimension of {lean}`M` unfolded: the infimum of the $`d` such that {lean}`M` has flat
+dimension $`< i` for every natural number $`i > d`. -/
 theorem flatDimension_def (M : ModuleCat.{v} A) :
     flatDimension M = sInf {d : WithBot ℕ∞ | ∀ i : ℕ, d < i → HasFlatDimensionLT M i} :=
   (rfl)
 
 /-- The flat dimension of a left module equals that of the corresponding module over the small
-model of `SingleObj Aᵐᵒᵖ`. -/
+model of {lean}`SingleObj Aᵐᵒᵖ`. -/
 theorem flatDimension_eq_smallModel (M : ModuleCat.{v} A) :
     flatDimension M = ((moduleCatEquivModCatSmallModel A).functor.obj M).flatDimension := by
   simp only [flatDimension_def, ModCat.flatDimension_def, hasFlatDimensionLT_iff_smallModel]
 
-/-- The flat dimension of `M` is `< n` exactly when `M` has flat dimension `< n`. -/
+/-- The flat dimension of {lean}`M` is $`< n` exactly when {lean}`M` has flat dimension $`< n`. -/
 theorem flatDimension_lt_iff {M : ModuleCat.{v} A} {n : ℕ} :
     flatDimension M < n ↔ HasFlatDimensionLT M n := by
   rw [flatDimension_eq_smallModel, ModCat.flatDimension_lt_iff, hasFlatDimensionLT_iff_smallModel]
 
-/-- The flat dimension of `M` is `≤ n` exactly when `M` has flat dimension `≤ n`. -/
+/-- The flat dimension of {lean}`M` is $`\le n` exactly when {lean}`M` has flat dimension $`\le n`.
+-/
 theorem flatDimension_le_iff (M : ModuleCat.{v} A) (n : ℕ) :
     flatDimension M ≤ n ↔ HasFlatDimensionLE M n := by
   rw [flatDimension_eq_smallModel, ModCat.flatDimension_le_iff]
   exact (hasFlatDimensionLT_iff_smallModel M (n + 1)).symm
 
-/-- The flat dimension of `M` is `≥ n` exactly when `M` does not have flat dimension `< n`. -/
+/-- The flat dimension of {lean}`M` is $`\ge n` exactly when {lean}`M` does not have flat dimension
+$`< n`. -/
 theorem flatDimension_ge_iff (M : ModuleCat.{v} A) (n : ℕ) :
     n ≤ flatDimension M ↔ ¬ HasFlatDimensionLT M n := by
   rw [flatDimension_eq_smallModel, ModCat.flatDimension_ge_iff, hasFlatDimensionLT_iff_smallModel]
 
-/-- The flat dimension of a module is finite exactly when the module has flat dimension `≤ n` for
-some natural number `n`. -/
+/-- The flat dimension of a module is finite exactly when the module has flat dimension $`\le n` for
+some natural number $`n`. -/
 theorem flatDimension_ne_top_iff (M : ModuleCat.{v} A) :
     flatDimension M ≠ ⊤ ↔ ∃ n, HasFlatDimensionLE M n := by
   rw [flatDimension_eq_smallModel, ModCat.flatDimension_ne_top_iff]
@@ -251,14 +263,14 @@ theorem flatDimension_eq_of_iso {M M' : ModuleCat.{v} A} (e : M ≅ M') :
   rw [flatDimension_eq_smallModel, flatDimension_eq_smallModel,
     ModCat.flatDimension_eq_of_iso ((moduleCatEquivModCatSmallModel A).functor.mapIso e)]
 
-/-- The flat dimension of a module is `⊥` exactly when the module is zero. -/
+/-- The flat dimension of a module is {lean}`(⊥ : WithBot ℕ∞)` exactly when the module is zero. -/
 @[simp]
 theorem flatDimension_eq_bot_iff (M : ModuleCat.{v} A) : flatDimension M = ⊥ ↔ IsZero M := by
   rw [flatDimension_eq_smallModel, ModCat.flatDimension_eq_bot_iff]
   exact ⟨IsZero.of_full_of_faithful_of_isZero _ M,
     (moduleCatEquivModCatSmallModel A).functor.map_isZero⟩
 
-/-- A module has flat dimension `≤ 0` exactly when it is flat. -/
+/-- A module has flat dimension $`\le 0` exactly when it is flat. -/
 @[simp]
 theorem hasFlatDimensionLE_zero_iff (M : ModuleCat.{v} A) :
     HasFlatDimensionLE M 0 ↔ Module.BalancedFlat A M :=
@@ -266,16 +278,16 @@ theorem hasFlatDimensionLE_zero_iff (M : ModuleCat.{v} A) :
     (ModCat.flat_iff_hasFlatDimensionLE_zero _).symm).trans
       (balancedFlat_iff_flat_smallModel M).symm
 
-/-- A flat module has flat dimension `≤ 0`. -/
+/-- A flat module has flat dimension $`\le 0`. -/
 instance (M : ModuleCat.{v} A) [Module.BalancedFlat A M] : HasFlatDimensionLT M 1 :=
   (hasFlatDimensionLE_zero_iff M).mpr ‹_›
 
-/-- A module of flat dimension `≤ 0` is flat. -/
+/-- A module of flat dimension $`\le 0` is flat. -/
 instance (priority := low) (M : ModuleCat.{v} A) [HasFlatDimensionLT M 1] :
     Module.BalancedFlat A M :=
   (hasFlatDimensionLE_zero_iff M).mp ‹_›
 
-/-- A module has flat dimension `≤ 0` exactly when it is flat. -/
+/-- A module has flat dimension $`\le 0` exactly when it is flat. -/
 @[simp]
 theorem flatDimension_le_zero_iff (M : ModuleCat.{v} A) :
     flatDimension M ≤ 0 ↔ Module.BalancedFlat A M := by
@@ -290,7 +302,7 @@ theorem flatDimension_eq_zero_iff (M : ModuleCat.{v} A) :
   exact and_congr_right' ⟨mt (moduleCatEquivModCatSmallModel A).functor.map_isZero,
     mt (IsZero.of_full_of_faithful_of_isZero _ M)⟩
 
-/-- A module of projective dimension `< n` has flat dimension `< n`. -/
+/-- A module of projective dimension $`< n` has flat dimension $`< n`. -/
 theorem hasFlatDimensionLT_of_hasProjectiveDimensionLT (M : ModuleCat.{v} A) (n : ℕ)
     [HasProjectiveDimensionLT M n] : HasFlatDimensionLT M n := by
   have := ((moduleCatEquivModCatSmallModel A).hasProjectiveDimensionLT_functor_obj_iff M n).mpr ‹_›
@@ -304,13 +316,13 @@ theorem flatDimension_le_projectiveDimension (M : ModuleCat.{v} A) :
   exact (ModCat.flatDimension_le_projectiveDimension _).trans_eq
     ((moduleCatEquivModCatSmallModel A).projectiveDimension_functor_obj M)
 
-/-- `Tor`, flat resolution and syzygy characterizations of flat dimension `≤ n`:
-1. `M` has flat dimension `≤ n`;
-2. `Tor_i^A(N, M) = 0` for every right module `N` and every `i > n`;
-3. `Tor_{n+1}^A(N, M) = 0` for every right module `N`;
-4. `M` has a flat resolution of length `≤ n`;
-5. the `n`-th syzygy of every projective resolution of `M` is flat;
-6. the `n`-th syzygy of some projective resolution of `M` is flat. -/
+/-- $`\operatorname{Tor}`, flat resolution and syzygy characterizations of flat dimension $`\le n`:
+1. {lean}`M` has flat dimension $`\le n`;
+2. $`\operatorname{Tor}_i^A(N, M) = 0` for every right module $`N` and every $`i > n`;
+3. $`\operatorname{Tor}_{n+1}^A(N, M) = 0` for every right module $`N`;
+4. {lean}`M` has a flat resolution of length $`\le n`;
+5. the {lean}`n`-th syzygy of every projective resolution of {lean}`M` is flat;
+6. the {lean}`n`-th syzygy of some projective resolution of {lean}`M` is flat. -/
 theorem hasFlatDimensionLE_tfae (M : ModuleCat.{v} A) (n : ℕ) :
     List.TFAE
       [HasFlatDimensionLE M n,
@@ -357,7 +369,7 @@ theorem hasFlatDimensionLE_tfae (M : ModuleCat.{v} A) (n : ℕ) :
   tfae_finish
 
 /-- The terms of a projective resolution by finitely generated left modules correspond to finitely
-generated projective modules over the small model of `SingleObj Aᵐᵒᵖ`. -/
+generated projective modules over the small model of {lean}`SingleObj Aᵐᵒᵖ`. -/
 private theorem proj_mapProjectiveResolution_complex_X {M : ModuleCat.{v} A}
     (P : ProjectiveResolution M) (hP : ∀ i, Module.Finite A (P.complex.X i)) (i : ℕ) :
     ModCat.proj _
@@ -365,9 +377,9 @@ private theorem proj_mapProjectiveResolution_complex_X {M : ModuleCat.{v} A}
   (ModuleCat.proj_moduleCatEquivModCatSmallModel_functor_obj_iff _).2
     ⟨(P.complex.X i).projective_of_module_projective, hP i⟩
 
-/-- **The `FP_∞` lemma**, degreewise: if every term of a projective resolution `P` of `M` is a
-finitely generated module, then `M` has flat dimension `< n` exactly when it has projective
-dimension `< n`. -/
+/-- *The $`FP_\infty` lemma*, degreewise: if every term of a projective resolution {lean}`P` of
+{lean}`M` is a finitely generated module, then {lean}`M` has flat dimension $`< n` exactly when it
+has projective dimension $`< n`. -/
 theorem hasFlatDimensionLT_iff_hasProjectiveDimensionLT_of_projectiveResolution
     {M : ModuleCat.{v} A} (P : ProjectiveResolution M) (hP : ∀ i, Module.Finite A (P.complex.X i))
     (n : ℕ) : HasFlatDimensionLT M n ↔ HasProjectiveDimensionLT M n := by
@@ -376,8 +388,8 @@ theorem hasFlatDimensionLT_iff_hasProjectiveDimensionLT_of_projectiveResolution
   exact ModCat.hasFlatDimensionLT_iff_hasProjectiveDimensionLT_of_projectiveResolution
     (E.functor.mapProjectiveResolution P) (proj_mapProjectiveResolution_complex_X P hP) n
 
-/-- **The `FP_∞` lemma**: a module admitting a projective resolution by finitely generated modules
-has equal flat and projective dimensions. -/
+/-- *The $`FP_\infty` lemma*: a module admitting a projective resolution by finitely generated
+modules has equal flat and projective dimensions. -/
 theorem flatDimension_eq_projectiveDimension_of_projectiveResolution (M : ModuleCat.{v} A)
     (P : ProjectiveResolution M) (hP : ∀ i, Module.Finite A (P.complex.X i)) :
     flatDimension M = projectiveDimension M := by
@@ -399,7 +411,7 @@ theorem flatDimension_eq_projectiveDimension_of_finite [IsNoetherianRing A] (M :
     (ModCat.isFinitelyGeneratedFunctor_of_isNoetherianObject _)
 
 /-- The flat dimension of a right module equals that of the corresponding right module over the
-small model of `SingleObj Aᵐᵒᵖ`. -/
+small model of {lean}`SingleObj Aᵐᵒᵖ`. -/
 theorem flatDimension_mulOpposite_eq_smallModelOp (N : ModuleCat.{v} Aᵐᵒᵖ) :
     flatDimension N =
       ((moduleCatMulOppositeEquivModCatSmallModelOp A).functor.obj N).flatDimension := by
@@ -414,8 +426,8 @@ theorem flatDimension_mulOpposite_eq_smallModelOp (N : ModuleCat.{v} Aᵐᵒᵖ)
   rw [flatDimension_eq_smallModel, ← E.flatDimension_functor_obj hE]
   exact ModCat.flatDimension_eq_of_iso (E₂.functor.mapIso (E₁.unitIso.app N).symm)
 
-/-- A right module `N` has flat dimension `≤ n` exactly when `Tor_{n+1}^A(N, M)` vanishes for
-every left module `M`. -/
+/-- A right module {lean}`N` has flat dimension $`\le n` exactly when
+$`\operatorname{Tor}_{n+1}^A(N, M)` vanishes for every left module $`M`. -/
 theorem hasFlatDimensionLE_iff_forall_isZero_balancedTor_obj (N : ModuleCat.{v} Aᵐᵒᵖ) (n : ℕ) :
     HasFlatDimensionLE N n ↔
       ∀ M : ModuleCat.{v} A, IsZero (((BalancedTor R A (n + 1)).obj N).obj M) := by

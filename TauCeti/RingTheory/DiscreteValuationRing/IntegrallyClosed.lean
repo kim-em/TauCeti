@@ -11,26 +11,29 @@ public import Mathlib.RingTheory.KrullDimension.Field
 
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.RingTheory.Localization.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrally closed local domains of dimension one
 
 A Noetherian integrally closed local domain of Krull dimension one is a discrete valuation ring
 (Stacks, Lemma 10.119.7 (00PD)). Mathlib proves the equivalence of the conditions in
-`tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain`, one of which asks for integral closedness
-together with "every nonzero prime is the maximal ideal"; this file supplies that condition from
-the dimension.
+{name}`tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain`, one of which asks for integral
+closedness together with "every nonzero prime is the maximal ideal"; this file supplies that
+condition from the dimension.
 
 ## Main results
 
-* `IsPrincipalIdealRing.of_krullDimLE_one`: a Noetherian integrally closed local domain of Krull
-  dimension at most one is a principal ideal ring.
-* `IsDiscreteValuationRing.of_krullDimLE_one`: a Noetherian integrally closed local domain of
-  Krull dimension at most one that is not a field is a discrete valuation ring.
-* `IsDiscreteValuationRing.of_ringKrullDim_eq_one`: the dimension-one specialization.
-* `IsLocalization.AtPrime.isDiscreteValuationRing_of_height_eq_one`: the localization of a
+* {forward}`IsPrincipalIdealRing.of_krullDimLE_one`: a Noetherian integrally closed local domain of
+  Krull dimension at most one is a principal ideal ring.
+* {forward}`IsDiscreteValuationRing.of_krullDimLE_one`: a Noetherian integrally closed local domain
+  of Krull dimension at most one that is not a field is a discrete valuation ring.
+* {forward}`IsDiscreteValuationRing.of_ringKrullDim_eq_one`: the dimension-one specialization.
+* {forward}`IsLocalization.AtPrime.isDiscreteValuationRing_of_height_eq_one`: the localization of a
   Noetherian integrally closed domain at a prime of height one is a discrete valuation ring.
-* `IsLocalization.AtPrime.isPrincipalIdealRing_of_height_le_one`: the localization of a
+* {forward}`IsLocalization.AtPrime.isPrincipalIdealRing_of_height_le_one`: the localization of a
   Noetherian integrally closed domain at a prime of height at most one is a principal ideal ring.
 
 ## References
@@ -38,10 +41,13 @@ the dimension.
 * [Stacks Project, Lemma 10.119.7](https://stacks.math.columbia.edu/tag/00PD).
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0): the ring-level step of
-  `Pcf.isDiscreteValuationRing_localizationAtPrime_of_heightOne` in
-  `lean/Pcf/Bounding/Divisors.lean`, stated there for the localization of a Noetherian
-  integrally closed domain at a prime of height one.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0): the
+  ring-level step of the source's lemma that the localization at a height-one prime is a discrete
+  valuation ring in [lean/Pcf/Bounding/Divisors.lean][Divisors], stated there for the localization
+  of a Noetherian integrally closed domain at a prime of height one.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[Divisors]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean
 -/
 
 public section

@@ -12,47 +12,52 @@ public import TauCeti.RingTheory.FormalGroup.AddCocycle.Basic
 import Mathlib.Order.Filter.Cofinite
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded denominators for additive analytic 2-cocycles
 
-Let `E` be a normed space over `ℚ_[p]`, for instance `ℂ_p`, a Tate algebra over it, or any
-`p`-adic Banach space. An additive 2-cocycle `f(Y, Z)` with coefficients `b_{i,j}` in `E` is a
-coboundary `u(Y + Z) - u(Y) - u(Z)` (`TauCeti.IsAddCocycleCoeff.exists_addCoboundaryCoeff_eq`).
-This file shows that the primitive `u` loses at most one power of `p`: if every coefficient of `f`
-has norm at most `M`, then every coefficient of `u`, normalized by `u₁ = 0`, has norm at most
-`p * M`; and if the coefficients of `f` tend to zero, so do those of `u`. Thus a cocycle in
-`O_C{Y, Z}` is the coboundary of some `u ∈ p⁻¹ O_C{X}` with `u(0) = -f(0, 0)` and no linear term,
-and the same denominator bound holds for vector-valued coefficients.
+Let $`E` be a normed space over $`\mathbb{Q}_p`, for instance $`\mathbb{C}_p`, a Tate algebra
+over it, or any $`p`-adic Banach space. An additive 2-cocycle $`f(Y, Z)` with coefficients
+$`b_{i,j}` in $`E` is a coboundary $`u(Y + Z) - u(Y) - u(Z)`
+({name}`TauCeti.IsAddCocycleCoeff.exists_addCoboundaryCoeff_eq`).
+This file shows that the primitive $`u` loses at most one power of $`p`: if every coefficient of
+$`f` has norm at most $`M`, then every coefficient of $`u`, normalized by $`u_1 = 0`, has norm at
+most $`p M`; and if the coefficients of $`f` tend to zero, so do those of $`u`. Thus a cocycle in
+$`\mathcal{O}_C\{Y, Z\}` is the coboundary of some $`u \in p^{-1} \mathcal{O}_C\{X\}` with
+$`u(0) = -f(0, 0)` and no linear term, and the same denominator bound holds for vector-valued
+coefficients.
 
-The reason is that the coefficient of `YⁱZᵏ⁻ⁱ` in `u(Y + Z) - u(Y) - u(Z)` is
-`k.choose i • a_k` for `0 < i < k`, and for every `k ≥ 2` some such binomial coefficient is not
-divisible by `p ^ 2` (`Nat.Prime.exists_not_sq_dvd_choose`), for instance `i = 1` when `p ∤ k`,
-and `i = p ^ (r - 1)` when `p ^ r` exactly divides `k`. Its `p`-adic norm is then at least
-`p⁻¹`. The
-constant `p` cannot be improved: for `f = YZ` the primitive `X² / 2` needs it at `p = 2`, and in
-general `u = Xᵖ / p` gives a cocycle with integral coefficients `p.choose i / p`.
+The reason is that the coefficient of $`Y^i Z^{k-i}` in $`u(Y + Z) - u(Y) - u(Z)` is
+$`\binom{k}{i} a_k` for $`0 < i < k`, and for every $`k \ge 2` some such binomial coefficient is
+not divisible by $`p^2` ({name}`Nat.Prime.exists_not_sq_dvd_choose`), for instance $`i = 1` when
+$`p \nmid k`, and $`i = p^{r-1}` when $`p^r` exactly divides $`k`. Its $`p`-adic norm is then at
+least $`p^{-1}`. The
+constant $`p` cannot be improved: for $`f = YZ` the primitive $`X^2 / 2` needs it at $`p = 2`, and
+in general $`u = X^p / p` gives a cocycle with integral coefficients $`\binom{p}{i} / p`.
 
-Conversely, in an ultrametric space the coboundary of `u` has coefficients no larger than those
-of `u` (`TauCeti.norm_addCoboundaryCoeff_le`), so it preserves bounded and convergent coefficient
-families.
+Conversely, in an ultrametric space the coboundary of $`u` has coefficients no larger than those
+of $`u` ({forward}`TauCeti.norm_addCoboundaryCoeff_le`), so it preserves bounded and convergent
+coefficient families.
 
 ## Main results
 
-* `TauCeti.exists_norm_le_mul_norm_addCoboundaryCoeff`: for `k ≥ 2` there is `0 < i < k` with
-  `‖a_k‖ ≤ p * ‖b_{i,k-i}‖`, where `b = addCoboundaryCoeff a`.
-* `TauCeti.norm_le_mul_of_forall_norm_addCoboundaryCoeff_le`: if `‖b_{i,j}‖ ≤ M` for all `i, j`,
-  then `‖a_k‖ ≤ p * M` for all `k ≠ 1`.
-* `TauCeti.tendsto_of_tendsto_addCoboundaryCoeff`: if the coefficients of `b` tend to zero, so do
-  those of `a`.
-* `TauCeti.IsAddCocycleCoeff.exists_addCoboundaryCoeff_eq_of_norm_le`: **bounded denominators**:
-  a cocycle with coefficients of norm at most `M` tending to zero is the coboundary of a series
-  with coefficients of norm at most `p * M` tending to zero, constant coefficient `-b_{0,0}` and
-  linear coefficient `0`.
+* {forward}`TauCeti.exists_norm_le_mul_norm_addCoboundaryCoeff`: for $`k \ge 2` there is
+  $`0 < i < k` with $`\|a_k\| \le p \|b_{i,k-i}\|`, where
+  $`b` = {name}`TauCeti.addCoboundaryCoeff` $`a`.
+* {forward}`TauCeti.norm_le_mul_of_forall_norm_addCoboundaryCoeff_le`: if $`\|b_{i,j}\| \le M`
+  for all $`i, j`, then $`\|a_k\| \le p M` for all $`k \ne 1`.
+* {forward}`TauCeti.tendsto_of_tendsto_addCoboundaryCoeff`: if the coefficients of $`b` tend to
+  zero, so do those of $`a`.
+* {forward}`TauCeti.IsAddCocycleCoeff.exists_addCoboundaryCoeff_eq_of_norm_le`:
+  *bounded denominators*: a cocycle with coefficients of norm at most $`M` tending to zero is the
+  coboundary of a series with coefficients of norm at most $`p M` tending to zero, constant
+  coefficient $`-b_{0,0}` and linear coefficient $`0`.
 
 ## References
 
-* P. Colmez and W. Nizioł, *On the cohomology of p-adic analytic spaces, II: The
-  C_st-conjecture* (2025), Lemma 4.13 and its proof.
+* P. Colmez and W. Nizioł, _On the cohomology of p-adic analytic spaces, II: The
+  C\_st-conjecture_ (2025), Lemma 4.13 and its proof.
 -/
 
 public section
@@ -65,8 +70,8 @@ section Ultrametric
 
 variable {E : Type*} [SeminormedAddCommGroup E] [IsUltrametricDist E]
 
-/-- In an ultrametric group, each coefficient of `u(Y + Z) - u(Y) - u(Z)` is no larger than the
-coefficient of `u` in the same total degree. -/
+/-- In an ultrametric group, each coefficient of $`u(Y + Z) - u(Y) - u(Z)` is no larger than the
+coefficient of $`u` in the same total degree. -/
 theorem norm_addCoboundaryCoeff_le (a : ℕ → E) (i j : ℕ) :
     ‖addCoboundaryCoeff a (i, j)‖ ≤ ‖a (i + j)‖ := by
   rcases eq_or_ne i 0 with rfl | hi
@@ -96,9 +101,9 @@ section Padic
 
 variable {p : ℕ} [Fact p.Prime] {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℚ_[p] E]
 
-/-- **The denominator bound for a single coefficient.** For `k ≥ 2` some mixed coefficient
-`b_{i,k-i} = k.choose i • a_k`, `0 < i < k`, of `u(Y + Z) - u(Y) - u(Z)` controls `a_k` up to the
-factor `p`: `‖a_k‖ ≤ p * ‖b_{i,k-i}‖`. -/
+/-- *The denominator bound for a single coefficient.* For $`k \ge 2` some mixed coefficient
+$`b_{i,k-i} = \binom{k}{i} \cdot a_k`, $`0 < i < k`, of $`u(Y + Z) - u(Y) - u(Z)` controls $`a_k` up
+to the factor {lean}`p`: $`\|a_k\| \le p \cdot \|b_{i,k-i}\|`. -/
 theorem exists_norm_le_mul_norm_addCoboundaryCoeff (a : ℕ → E) {k : ℕ} (hk : 2 ≤ k) :
     ∃ i, 0 < i ∧ i < k ∧ ‖a k‖ ≤ p * ‖addCoboundaryCoeff a (i, k - i)‖ := by
   obtain ⟨i, hi, hik, hdvd⟩ := (Fact.out : p.Prime).exists_not_sq_dvd_choose hk
@@ -112,8 +117,9 @@ theorem exists_norm_le_mul_norm_addCoboundaryCoeff (a : ℕ → E) {k : ℕ} (hk
   calc (1 : ℝ) = p * (p : ℝ)⁻¹ := (mul_inv_cancel₀ hp.ne').symm
     _ ≤ p * ‖(k.choose i : ℚ_[p])‖ := by gcongr
 
-/-- **Bounded denominators.** If every coefficient of `u(Y + Z) - u(Y) - u(Z)` has norm at most
-`M`, then every coefficient of `u` other than the linear one has norm at most `p * M`. -/
+/-- *Bounded denominators.* If every coefficient of $`u(Y + Z) - u(Y) - u(Z)` has norm at most
+{lean}`M`, then every coefficient of $`u` other than the linear one has norm at most $`p \cdot M`.
+-/
 theorem norm_le_mul_of_forall_norm_addCoboundaryCoeff_le {a : ℕ → E} {M : ℝ}
     (hM : ∀ ij, ‖addCoboundaryCoeff a ij‖ ≤ M) {k : ℕ} (hk : k ≠ 1) : ‖a k‖ ≤ p * M := by
   have hp : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_le
@@ -126,8 +132,8 @@ theorem norm_le_mul_of_forall_norm_addCoboundaryCoeff_le {a : ℕ → E} {M : �
 
 variable (p) in
 include p in
-/-- If the coefficients of `u(Y + Z) - u(Y) - u(Z)` tend to zero, so do those of `u`, for `u` with
-coefficients in a normed `ℚ_[p]`-space. -/
+/-- If the coefficients of $`u(Y + Z) - u(Y) - u(Z)` tend to zero, so do those of $`u`, for $`u`
+with coefficients in a normed $`\mathbb{Q}_p`-space. -/
 theorem tendsto_of_tendsto_addCoboundaryCoeff {a : ℕ → E}
     (h : Tendsto (addCoboundaryCoeff a) cofinite (𝓝 0)) : Tendsto a atTop (𝓝 0) := by
   -- For `k ≥ 2`, pick `0 < i_k < k` as in `exists_norm_le_mul_norm_addCoboundaryCoeff`; the
@@ -148,11 +154,12 @@ theorem tendsto_of_tendsto_addCoboundaryCoeff {a : ℕ → E}
   refine squeeze_zero_norm (fun n => (hi (n + 2) (by omega)).2.2) ?_
   simpa using (tendsto_norm_zero.comp hb).const_mul (p : ℝ)
 
-/-- **Bounded denominators for additive analytic 2-cocycles.** Let `b` be the coefficient family
-of an additive 2-cocycle `f(Y, Z)` with coefficients in a normed `ℚ_[p]`-space, of norm at most `M`
-and tending to zero. Then `f(Y, Z) = u(Y + Z) - u(Y) - u(Z)` for a series `u` whose coefficients
-have norm at most `p * M` and tend to zero, with `u(0) = -f(0, 0)` and no linear term. For `M = 1`
-and coefficients in `ℂ_p`: a cocycle in `O_C{Y, Z}` is the coboundary of some `u ∈ p⁻¹ O_C{X}`. -/
+/-- *Bounded denominators for additive analytic 2-cocycles.* Let {lean}`b` be the coefficient family
+of an additive 2-cocycle $`f(Y, Z)` with coefficients in a normed $`\mathbb{Q}_p`-space, of norm at
+most {lean}`M` and tending to zero. Then $`f(Y, Z) = u(Y + Z) - u(Y) - u(Z)` for a series $`u` whose
+coefficients have norm at most $`p \cdot M` and tend to zero, with $`u(0) = -f(0, 0)` and no linear
+term. For $`M = 1` and coefficients in $`\mathbb{C}_p`: a cocycle in $`O_C\{Y, Z\}` is the
+coboundary of some $`u \in p^{-1} O_C\{X\}`. -/
 theorem IsAddCocycleCoeff.exists_addCoboundaryCoeff_eq_of_norm_le {b : ℕ × ℕ → E}
     (hb : IsAddCocycleCoeff b) {M : ℝ} (hM : ∀ ij, ‖b ij‖ ≤ M)
     (hb0 : Tendsto b cofinite (𝓝 0)) :

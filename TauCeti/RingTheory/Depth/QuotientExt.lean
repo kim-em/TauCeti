@@ -18,9 +18,10 @@ set_option doc.verso true
 
 The quotient map $`R/J \to R/K` for $`J \le K` induces an injection
 $`\operatorname{Ext}^d(R/K, M) \to \operatorname{Ext}^d(R/J, M)` when $`V(J) \subseteq V(I)` and
-$`d` is at most {name}`Ideal.depth` of $`I` on $`M` ($`d \le \operatorname{depth}_I(M)`). The kernel of the quotient is finite and supported in $`V(I)`, so its Ext group in
-the preceding degree vanishes. This gives injectivity in the power tower used to compute local
-cohomology and is the transition step in the nonvanishing argument of [Stacks Project, Lemma
+$`d` is at most {name}`Ideal.depth` of $`I` on $`M` ($`d \le \operatorname{depth}_I(M)`). The kernel
+of the quotient is finite and supported in $`V(I)`, so its Ext group in the preceding degree
+vanishes. This gives injectivity in the power tower used to compute local cohomology and is the
+transition step in the nonvanishing argument of [Stacks Project, Lemma
 47.11.1](https://stacks.math.columbia.edu/tag/0AVZ).
 
 Both statements use derived-category Ext. The power-tower statement uses the quotient maps

@@ -10,36 +10,46 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.Identities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local factorization and separation of roots for standard étale pairs
 
-Let `P = (f, g)` be a `StandardEtalePair` over a commutative ring `R`, and let `S` be an
-`R`-algebra with a prime ideal `m`. Suppose `y ∈ S` is a root of `f`, `x ∈ S` is congruent to `y`
-modulo `m`, and `g` does not vanish modulo `m` at `y` or at `x`. By the binomial expansion of `f`
-at `x`, `f(x) = r * (x - y)` with `r ≡ f'(x) (mod m)`, and the standard étale relation
-`f' * p₁ + f * p₂ = g ^ n` forces `r ∉ m` (`StandardEtalePair.exists_notMem_aeval_f_eq_mul_sub`).
+Let $`P = (f, g)` be a {name}`StandardEtalePair` over a commutative ring $`R`, and let $`S` be an
+$`R`-algebra with a prime ideal $`m`. Suppose $`y \in S` is a root of $`f`, $`x \in S` is congruent
+to $`y` modulo $`m`, and $`g` does not vanish modulo $`m` at $`y` or at $`x`. By the binomial
+expansion of $`f` at $`x`, $`f(x) = r \cdot (x - y)` with $`r \equiv f'(x) \pmod{m}`, and the
+standard étale relation $`f' \cdot p_1 + f \cdot p_2 = g^n` forces $`r \notin m`
+({forward}`StandardEtalePair.exists_notMem_aeval_f_eq_mul_sub`).
 
-Consequently, on a principal open neighbourhood `D(a)` of `m` (`a ∉ m`), `g(y)` and `g(x)` are
-units and `f(x)` is associated to `x - y` (`StandardEtalePair.exists_notMem_associated_aeval_f`,
-`StandardEtalePair.exists_notMem_hasMap_and_associated`). If `x` is also a root of `f`, then `x`
-and `y` agree on a principal open neighbourhood of `m`
-(`StandardEtalePair.exists_notMem_mul_sub_eq_zero`) and in `Localization.AtPrime m`
-(`StandardEtalePair.algebraMap_localization_eq_of_aeval_f_eq_zero`). Over a local ring `S`,
-`P.f(x)` is associated to `x - y` in `S` whenever `x - y ∈ IsLocalRing.maximalIdeal S`
-(`StandardEtalePair.associated_aeval_f_of_sub_mem_maximalIdeal`).
+Consequently, on a principal open neighbourhood $`D(a)` of $`m` ($`a \notin m`), $`g(y)` and $`g(x)`
+are units and $`f(x)` is associated to $`x - y`
+({forward}`StandardEtalePair.exists_notMem_associated_aeval_f`,
+{forward}`StandardEtalePair.exists_notMem_hasMap_and_associated`). If $`x` is also a root of $`f`,
+then $`x` and $`y` agree on a principal open neighbourhood of $`m`
+({forward}`StandardEtalePair.exists_notMem_mul_sub_eq_zero`) and in {name}`Localization.AtPrime`
+$`m` ({forward}`StandardEtalePair.algebraMap_localization_eq_of_aeval_f_eq_zero`). Over a local ring
+$`S`, $`f(x)` is associated to $`x - y` in $`S` whenever $`x - y` lies in
+{name}`IsLocalRing.maximalIdeal` $`S`
+({forward}`StandardEtalePair.associated_aeval_f_of_sub_mem_maximalIdeal`).
 
 ## References
 
 * [Stacks Project, Tag 00UE](https://stacks.math.columbia.edu/tag/00UE) (standard étale algebras).
-* Mathlib's `Mathlib.RingTheory.Etale.StandardEtale`, for `StandardEtalePair` and `HasMap`.
+* Mathlib's {module}`Mathlib.RingTheory.Etale.StandardEtale`, for {name}`StandardEtalePair` and
+  {name}`StandardEtalePair.HasMap`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Duality/GoodPairs.lean` (`exists_eq_add_mul_and_sub_derivative_mem`,
-`exists_notMem_of_rootPairs`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/Duality/GoodPairs.lean][GoodPairs]
+(the source's binomial-expansion lemma, the source's lemma on root pairs).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[GoodPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean
 -/
 
 public section
@@ -48,9 +58,9 @@ namespace StandardEtalePair
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Near a prime ideal `m` of an `R`-algebra `S`, if `y` is a root of `P.f`, `x - y ∈ m`, and
-`P.g` lies outside `m` at `y` or at `x`, then `P.f(x) = r * (x - y)` for some `r ∉ m` with
-`r - P.f'(x) ∈ m`. -/
+/-- Near a prime ideal {lean}`m` of an {lean}`R`-algebra {lean}`S`, if {lean}`y` is a root of
+{lean}`P.f`, $`x - y \in m`, and {lean}`P.g` lies outside {lean}`m` at {lean}`y` or at {lean}`x`,
+then $`f(x) = r \cdot (x - y)` for some $`r \notin m` with $`r - f'(x) \in m`. -/
 theorem exists_notMem_aeval_f_eq_mul_sub (P : StandardEtalePair R) {m : Ideal S} [m.IsPrime]
     {x y : S} (hy : Polynomial.aeval y P.f = 0) (hxy : x - y ∈ m)
     (hg : Polynomial.aeval y P.g ∉ m ∨ Polynomial.aeval x P.g ∉ m) :
@@ -77,10 +87,12 @@ theorem exists_notMem_aeval_f_eq_mul_sub (P : StandardEtalePair R) {m : Ideal S}
   rw [← map_pow, ← hcond, map_add, map_mul, map_mul]
   exact m.add_mem (m.mul_mem_right _ hderiv) (m.mul_mem_right _ hf)
 
-/-- Near a prime ideal `m` of an `R`-algebra `S`, if `y` is a root of `P.f`, `x - y ∈ m`, and
-`P.g` lies outside `m` at `y` or at `x`, then there is `a ∉ m` such that along every ring
-homomorphism `φ` inverting `a`, `φ (P.g(y))` and `φ (P.g(x))` are units and `φ (P.f(x))` is
-associated to `φ x - φ y`. -/
+/-- Near a prime ideal {lean}`m` of an {lean}`R`-algebra {lean}`S`, if {lean}`y` is a root of
+{lean}`P.f`, $`x - y \in m`, and {lean}`P.g` lies outside {lean}`m` at {lean}`y` or at {lean}`x`,
+then there is $`a \notin m` such that along every ring homomorphism $`\varphi` inverting $`a`,
+$`\varphi(g(y))` and $`\varphi(g(x))` are units and $`\varphi(f(x))` is associated to
+$`\varphi x - \varphi y`.
+-/
 theorem exists_notMem_associated_aeval_f (P : StandardEtalePair R) {m : Ideal S} [m.IsPrime]
     {x y : S} (hy : Polynomial.aeval y P.f = 0) (hxy : x - y ∈ m)
     (hg : Polynomial.aeval y P.g ∉ m ∨ Polynomial.aeval x P.g ∉ m) :
@@ -104,9 +116,10 @@ theorem exists_notMem_associated_aeval_f (P : StandardEtalePair R) {m : Ideal S}
   rw [hr_eq, map_mul, map_sub]
   exact associated_unit_mul_left (φ x - φ y) (φ r) hur
 
-/-- `R`-algebra version of `StandardEtalePair.exists_notMem_associated_aeval_f`: along every
-`R`-algebra homomorphism `φ` inverting `a`, `φ y` gives a map out of `P.Ring`, `P.g(φ x)` is a
-unit, and `P.f(φ x)` is associated to `φ x - φ y`. -/
+/-- {lean}`R`-algebra version of {name}`StandardEtalePair.exists_notMem_associated_aeval_f`: along
+every {lean}`R`-algebra homomorphism $`\varphi` inverting $`a`, $`\varphi y` gives a map out of
+{lean}`P.Ring`, $`g(\varphi(x))` is a unit, and $`f(\varphi(x))` is associated to
+$`\varphi x - \varphi y`. -/
 theorem exists_notMem_hasMap_and_associated (P : StandardEtalePair R) {m : Ideal S} [m.IsPrime]
     {x y : S} (hy : Polynomial.aeval y P.f = 0) (hxy : x - y ∈ m)
     (hg : Polynomial.aeval y P.g ∉ m ∨ Polynomial.aeval x P.g ∉ m) :
@@ -122,8 +135,8 @@ theorem exists_notMem_hasMap_and_associated (P : StandardEtalePair R) {m : Ideal
   · simpa [Polynomial.aeval_algHom_apply] using hux
   · simpa [Polynomial.aeval_algHom_apply] using hassoc
 
-/-- The difference of two roots of `P.f` congruent modulo a prime ideal `m`, with `P.g ∉ m` at one
-of them, is annihilated by an element outside `m`. -/
+/-- The difference of two roots of {lean}`P.f` congruent modulo a prime ideal {lean}`m`, with
+{lean}`P.g` outside {lean}`m` at one of them, is annihilated by an element outside {lean}`m`. -/
 theorem exists_notMem_mul_sub_eq_zero (P : StandardEtalePair R) {m : Ideal S} [m.IsPrime]
     {x y : S} (hy : Polynomial.aeval y P.f = 0) (hx : Polynomial.aeval x P.f = 0)
     (hxy : x - y ∈ m) (hg : Polynomial.aeval y P.g ∉ m ∨ Polynomial.aeval x P.g ∉ m) :
@@ -131,8 +144,8 @@ theorem exists_notMem_mul_sub_eq_zero (P : StandardEtalePair R) {m : Ideal S} [m
   obtain ⟨r, hr, heq, -⟩ := P.exists_notMem_aeval_f_eq_mul_sub hy hxy hg
   exact ⟨r, hr, heq.symm.trans hx⟩
 
-/-- Two roots of `P.f` congruent modulo a prime ideal `m`, with `P.g ∉ m` at one of them, become
-equal in the localization `Localization.AtPrime m`. -/
+/-- Two roots of {lean}`P.f` congruent modulo a prime ideal {lean}`m`, with {lean}`P.g` outside
+{lean}`m` at one of them, become equal in the localization {lean}`Localization.AtPrime m`. -/
 theorem algebraMap_localization_eq_of_aeval_f_eq_zero (P : StandardEtalePair R)
     {m : Ideal S} [m.IsPrime] {x y : S} (hy : Polynomial.aeval y P.f = 0)
     (hx : Polynomial.aeval x P.f = 0) (hxy : x - y ∈ m)
@@ -142,8 +155,9 @@ theorem algebraMap_localization_eq_of_aeval_f_eq_zero (P : StandardEtalePair R)
   exact (IsLocalization.eq_iff_exists m.primeCompl _).mpr
     ⟨⟨r, hr⟩, by simpa [mul_sub, sub_eq_zero] using hmul⟩
 
-/-- Over a local ring `S`, if `y` is a root of `P.f`, `x - y` lies in the maximal ideal, and
-`P.g` is a unit at `y` or at `x`, then `P.f(x)` is associated to `x - y`. -/
+/-- Over a local ring {lean}`S`, if {lean}`y` is a root of {lean}`P.f`, $`x - y` lies in the maximal
+ideal, and {lean}`P.g` is a unit at {lean}`y` or at {lean}`x`, then $`f(x)` is associated to
+$`x - y`. -/
 theorem associated_aeval_f_of_sub_mem_maximalIdeal (P : StandardEtalePair R) [IsLocalRing S]
     {x y : S} (hy : Polynomial.aeval y P.f = 0) (hxy : x - y ∈ IsLocalRing.maximalIdeal S)
     (hg : IsUnit (Polynomial.aeval y P.g) ∨ IsUnit (Polynomial.aeval x P.g)) :

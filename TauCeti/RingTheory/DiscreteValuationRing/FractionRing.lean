@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Fraction fields of discrete valuation rings
 
@@ -19,8 +21,8 @@ any uniformizer. This is what makes the induced map of spectra a principal open 
 
 public section
 
-/-- The fraction field of a discrete valuation ring is the localization away from any
-uniformizer. Here uniformizers are expressed using Mathlib's equivalent `Irreducible` predicate.
+/-- The fraction field of a discrete valuation ring is the localization away from any uniformizer.
+Here uniformizers are expressed using Mathlib's equivalent {name}`Irreducible` predicate.
 -/
 lemma Irreducible.isLocalizationAway_fractionRing {R K : Type*} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [CommSemiring K] [Algebra R K] [IsFractionRing R K]

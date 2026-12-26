@@ -20,46 +20,52 @@ import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.RingTheory.Artinian.Ring
 import Mathlib.RingTheory.Smooth.Quotient
 import TauCeti.LinearAlgebra.Basis.ExtendedIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting residue bases of flat modules across a nilpotent ideal
 
-Let `I` be an ideal of a commutative ring `R`, let `S` be a commutative `R`-algebra such that `I S`
-is left T-nilpotent (for instance `I` nilpotent), and let `M` be an `S`-module which is flat over
-`R`. This file proves that any lifts to `M` of a basis of `M ⧸ I M` over `S ⧸ I S`, or more
-generally of `M ⧸ J M` over `S ⧸ J` for an ideal `J ≤ I S`, form a basis of `M` over `S`. Nothing is
-assumed finite: neither the module, nor the basis, nor the algebra.
+Let $`I` be an ideal of a commutative ring $`R`, let $`S` be a commutative $`R`-algebra such that
+$`I S` is left T-nilpotent (for instance $`I` nilpotent), and let $`M` be an $`S`-module which is
+flat over $`R`. This file proves that any lifts to $`M` of a basis of $`M / I M` over $`S / I S`, or
+more generally of $`M / J M` over $`S / J` for an ideal $`J \le I S`, form a basis of $`M` over
+$`S`. Nothing is assumed finite: neither the module, nor the basis, nor the algebra.
 
 The lifts span by Nakayama's lemma for all modules over a left T-nilpotent ideal
-(`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`). For independence, let `K` be the kernel of the
-map `S ^ (ι) → M` given by the lifts. Reducing modulo `J` shows that `K` lies in `I S ^ (ι)`.
-Flatness of `M` over `R`, through the vanishing of `Tor₁^R(R ⧸ I, M)` in the form `K ∩ I F = I K`
-(Mathlib's `LinearMap.ker_inf_smul_top_eq_smul_of_flat`), then gives `K = I K`, hence `K = 0` by
-the same Nakayama lemma (`TauCeti.IsLeftTNilpotent.subsingleton_of_smul_top_eq_top`).
+({name}`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`). For independence, let $`K` be the kernel
+of the map $`S^{\iota} \to M` given by the lifts. Reducing modulo $`J` shows that $`K` lies in
+$`I S^{\iota}`. Flatness of $`M` over $`R`, through the vanishing of
+$`\operatorname{Tor}_1^R(R / I, M)` in the form $`K \cap I F = I K` (Mathlib's
+{name}`LinearMap.ker_inf_smul_top_eq_smul_of_flat`), then gives $`K = I K`, hence $`K = 0` by the
+same Nakayama lemma ({name}`TauCeti.IsLeftTNilpotent.subsingleton_of_smul_top_eq_top`).
 
-Taking `S = R` local with left T-nilpotent maximal ideal, for instance Artinian local, every flat
-module is free, of arbitrary rank. Taking `R = O ⧸ ϖⁿ` for a discrete valuation ring `O` with
-uniformizer `ϖ` and `S = R[Δ]` the group ring of a finite abelian group, a module over `S` that is
-flat over `R` is free over `S` as soon as its reduction modulo `ϖ` is free over `k[Δ]`, whatever its
-rank. This is the lifting step in Calegari–Geraghty's proof that the integral Čech modules of a
-finite étale Galois cover with group `Δ` are free over `(O ⧸ ϖⁿ)[Δ]`.
+Taking $`S = R` local with left T-nilpotent maximal ideal, for instance Artinian local, every flat
+module is free, of arbitrary rank. Taking $`R = O / \varpi^n` for a discrete valuation ring $`O`
+with uniformizer $`\varpi` and $`S = R[\Delta]` the group ring of a finite abelian group, a module
+over $`S` that is flat over $`R` is free over $`S` as soon as its reduction modulo $`\varpi` is free
+over $`k[\Delta]`, whatever its rank. This is the lifting step in Calegari–Geraghty's proof that the
+integral Čech modules of a finite étale Galois cover with group $`\Delta` are free over
+$`(O / \varpi^n)[\Delta]`.
 
 ## Main results
 
-* `Module.Flat.linearIndependent_of_isLeftTNilpotent`: a family spanning modulo `J ≤ I S` and
-  linearly independent modulo `J` is linearly independent.
-* `Module.Basis.liftOfIsLeftTNilpotent`: lifts of a basis of `M ⧸ J M` over `S ⧸ J` form a basis of
-  `M`.
-* `Module.free_of_flat_of_isLeftTNilpotent_maximalIdeal`: a flat module over a local ring with left
-  T-nilpotent maximal ideal is free; `Module.free_of_flat_of_isNilpotent_maximalIdeal` and
-  `Module.free_of_flat_of_isArtinianRing` are the nilpotent and Artinian cases.
-* `Module.Flat.rank_baseChange_residueField_le`: over any local ring, the residue dimension
-  `dim_k (k ⊗ M)` of a flat module is at most its rank, since lifts of linearly independent residues
-  are linearly independent.
+* {forward}`Module.Flat.linearIndependent_of_isLeftTNilpotent`: a family spanning modulo
+  $`J \le I S` and linearly independent modulo $`J` is linearly independent.
+* {forward}`Module.Basis.liftOfIsLeftTNilpotent`: lifts of a basis of $`M / J M` over $`S / J` form
+  a basis of $`M`.
+* {forward}`Module.free_of_flat_of_isLeftTNilpotent_maximalIdeal`: a flat module over a local ring
+  with left T-nilpotent maximal ideal is free;
+  {forward}`Module.free_of_flat_of_isNilpotent_maximalIdeal` and
+  {forward}`Module.free_of_flat_of_isArtinianRing` are the nilpotent and Artinian cases.
+* {forward}`Module.Flat.rank_baseChange_residueField_le`: over any local ring, the residue dimension
+  $`\dim_k (k \otimes M)` of a flat module is at most its rank, since lifts of linearly independent
+  residues are linearly independent.
 
 ## References
 
-* C. Calegari and D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*,
+* C. Calegari and D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_,
   Invent. Math. 211 (2018), Section 7.2, Lemmas 7.5 to 7.7.
 -/
 
@@ -75,17 +81,18 @@ variable {R S M ι : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGrou
   [Module R M] [IsScalarTower R S M] [Flat R M] {I : Ideal R} {J : Ideal S}
 
 omit [Module R M] [IsScalarTower R S M] [Flat R M] in
-/-- A family spanning `M` modulo `J M`, for `J ≤ I S` with `I S` left T-nilpotent, spans `M`, by
-Nakayama's lemma for all modules. -/
+/-- A family spanning {lean}`M` modulo $`J M`, for $`J \le I S` with $`I S` left T-nilpotent, spans
+{lean}`M`, by Nakayama's lemma for all modules. -/
 private theorem span_eq_top_of_isLeftTNilpotent
     (hI : IsLeftTNilpotent (I.map (algebraMap R S) : Set S)) (hJ : J ≤ I.map (algebraMap R S))
     {v : ι → M} (hspan : span S (Set.range v) ⊔ J • ⊤ = ⊤) : span S (Set.range v) = ⊤ :=
   (hI.mono hJ).isSuperfluous_smul_top.eq_top_of_sup_eq_top (by rwa [sup_comm] at hspan)
 
-/-- **Independence of lifted residue bases.** Let `I` be an ideal of `R` whose extension `I S` is
-left T-nilpotent, for instance a nilpotent ideal, and `M` an `S`-module flat over `R`. If `J ≤ I S`,
-a family `v` spans `M` modulo `J M`, and every combination of `v` lying in `J M` has all its
-coefficients in `J`, then `v` is linearly independent over `S`. -/
+/-- *Independence of lifted residue bases.* Let {lean}`I` be an ideal of {lean}`R` whose extension
+$`I S` is left T-nilpotent, for instance a nilpotent ideal, and {lean}`M` an {lean}`S`-module flat
+over {lean}`R`. If $`J \le I S`, a family {lean}`v` spans {lean}`M` modulo $`J M`, and every
+combination of {lean}`v` lying in $`J M` has all its coefficients in {lean}`J`, then {lean}`v` is
+linearly independent over {lean}`S`. -/
 theorem linearIndependent_of_isLeftTNilpotent
     (hI : IsLeftTNilpotent (I.map (algebraMap R S) : Set S)) (hJ : J ≤ I.map (algebraMap R S))
     {v : ι → M} (hspan : span S (Set.range v) ⊔ J • ⊤ = ⊤)
@@ -132,10 +139,10 @@ namespace Module.Basis
 variable {R S M ι : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M] [Module S M]
   [Module R M] [IsScalarTower R S M] [Module.Flat R M] {I : Ideal R} {J : Ideal S}
 
-/-- **Lifting a residue basis across a left T-nilpotent ideal.** Let `I` be an ideal of `R` whose
-extension `I S` is left T-nilpotent, for instance a nilpotent ideal, `M` an `S`-module flat over
-`R` and `J ≤ I S`. Any lifts `v` of a basis `b` of `M ⧸ J M` over `S ⧸ J` form a basis of `M` over
-`S`. -/
+/-- *Lifting a residue basis across a left T-nilpotent ideal.* Let {lean}`I` be an ideal of
+{lean}`R` whose extension $`I S` is left T-nilpotent, for instance a nilpotent ideal, {lean}`M` an
+{lean}`S`-module flat over {lean}`R` and $`J \le I S`. Any lifts {lean}`v` of a basis {lean}`b` of
+$`M / J M` over $`S / J` form a basis of {lean}`M` over {lean}`S`. -/
 noncomputable def liftOfIsLeftTNilpotent (hI : IsLeftTNilpotent (I.map (algebraMap R S) : Set S))
     (hJ : J ≤ I.map (algebraMap R S)) (b : Basis ι (S ⧸ J) (M ⧸ J • (⊤ : Submodule S M)))
     (v : ι → M) (hv : ∀ i, Submodule.Quotient.mk (v i) = b i) : Basis ι S M :=
@@ -166,11 +173,12 @@ namespace Module
 
 variable {R M : Type*} [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M] [Flat R M]
 
-/-- **Flat modules over a local ring with left T-nilpotent maximal ideal are free**, of arbitrary
-rank. Unlike `Module.free_of_flat_of_isLocalRing`, `M` need not be finitely generated. For an
-explicit basis of `M` lifting a basis of `M ⧸ 𝔪 M` over the residue field, see
-`Module.Basis.liftOfIsLeftTNilpotent` with `S = R` and `I = J = 𝔪`. Independence of such lifts holds
-over any local ring by Mathlib's `IsLocalRing.linearIndependent_of_flat`. -/
+/-- *Flat modules over a local ring with left T-nilpotent maximal ideal are free*, of arbitrary
+rank. Unlike {name}`Module.free_of_flat_of_isLocalRing`, {lean}`M` need not be finitely generated.
+For an explicit basis of {lean}`M` lifting a basis of $`M / \mathfrak{m} M` over the residue field,
+see {name}`Module.Basis.liftOfIsLeftTNilpotent` with $`S = R` and $`I = J = \mathfrak{m}`.
+Independence of such lifts holds over any local ring by Mathlib's
+{name}`IsLocalRing.linearIndependent_of_flat`. -/
 theorem free_of_flat_of_isLeftTNilpotent_maximalIdeal
     (h : IsLeftTNilpotent (maximalIdeal R : Set R)) : Free R M := by
   let := Ideal.Quotient.field (maximalIdeal R)
@@ -180,11 +188,11 @@ theorem free_of_flat_of_isLeftTNilpotent_maximalIdeal
     rw [Algebra.algebraMap_self, Ideal.map_id]
   exact .of_basis (b.liftOfIsLeftTNilpotent (by rwa [hmap]) hmap.ge v hv)
 
-/-- **Flat modules over a local ring with nilpotent maximal ideal are free**, of arbitrary rank. -/
+/-- *Flat modules over a local ring with nilpotent maximal ideal are free*, of arbitrary rank. -/
 theorem free_of_flat_of_isNilpotent_maximalIdeal (h : IsNilpotent (maximalIdeal R)) : Free R M :=
   free_of_flat_of_isLeftTNilpotent_maximalIdeal (.of_isNilpotent h)
 
-/-- **Flat modules over an Artinian local ring are free**, of arbitrary rank. -/
+/-- *Flat modules over an Artinian local ring are free*, of arbitrary rank. -/
 theorem free_of_flat_of_isArtinianRing [IsArtinianRing R] : Free R M :=
   free_of_flat_of_isNilpotent_maximalIdeal <|
     ringJacobson_eq_maximalIdeal R ▸ IsArtinianRing.isNilpotent_jacobson R
@@ -200,9 +208,10 @@ open IsLocalRing TensorProduct
 variable {R : Type u} {M : Type v} [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M]
   [Module.Flat R M]
 
-/-- **The residue dimension of a flat module over a local ring is at most its rank.** Lifts to `M`
-of linearly independent vectors of `k ⊗ M` are linearly independent
-(`IsLocalRing.linearIndependent_of_flat`). Nothing is assumed finite. -/
+/-- *The residue dimension of a flat module over a local ring is at most its rank.* Lifts to
+{lean}`M` of linearly independent vectors of $`k \otimes M` are linearly independent
+({name (full := Module.IsLocalRing.linearIndependent_of_flat)}`IsLocalRing.linearIndependent_of_flat`).
+Nothing is assumed finite. -/
 theorem Module.Flat.rank_baseChange_residueField_le :
     Module.rank (ResidueField R) (ResidueField R ⊗[R] M) ≤ Cardinal.lift.{u} (Module.rank R M) := by
   let b := Module.Free.chooseBasis (ResidueField R) (ResidueField R ⊗[R] M)

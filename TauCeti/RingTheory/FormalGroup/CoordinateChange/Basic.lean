@@ -17,20 +17,25 @@ import TauCeti.RingTheory.FormalGroup.ZSMul
 import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the coordinate of a formal group law
 
-A formal group law `F(X, Y)` over a commutative ring `R` is the group law of the formal group
+A formal group law $`F(X, Y)` over a commutative ring $`R` is the group law of the formal group
 written in one particular formal parameter. Changing the parameter by a formal coordinate
-`φ = u X + ⋯` (`u` a unit, `TauCeti.FormalCoordinate R`) transports `F` to the formal group law
+$`\varphi = u X + \cdots` ($`u` a unit, {name}`TauCeti.FormalCoordinate` $`R`) transports $`F` to
+the formal group law
 
-  `(φ • F)(X, Y) = φ(F(φ⁻¹(X), φ⁻¹(Y)))`,
+  $`(\varphi \cdot F)(X, Y) = \varphi(F(\varphi^{-1}(X), \varphi^{-1}(Y)))`,
 
-for which `φ` is a homomorphism from `F`: `(φ • F)(φ(X), φ(Y)) = φ(F(X, Y))`. As `φ` has the
-compositional inverse `φ⁻¹`, it is an isomorphism of formal group laws from `F` to `φ • F`, strict
-when `u = 1`. The construction is a left action of the group of formal coordinates on formal group
-laws, compatible with commutativity and with base change of the coefficient ring.
+for which $`\varphi` is a homomorphism from $`F`:
+$`(\varphi \cdot F)(\varphi(X), \varphi(Y)) = \varphi(F(X, Y))`. As $`\varphi` has the compositional
+inverse $`\varphi^{-1}`, it is an isomorphism of formal group laws from $`F` to $`\varphi \cdot F`,
+strict when $`u = 1`. The construction is a left action of the group of formal coordinates on formal
+group laws, compatible with commutativity and with base change of the coefficient ring.
 
 The universal instance of this action, a strict coordinate with indeterminate coefficients acting
 on the universal formal group law, is what makes strict isomorphisms of formal group laws
@@ -38,44 +43,53 @@ representable by a polynomial ring over the Lazard ring.
 
 ## Main definitions
 
-* `FormalGroup.changeCoordinate`: the formal group law `φ(F(φ⁻¹(X), φ⁻¹(Y)))`, written `φ • F`.
-* `FormalGroup.instMulActionFormalCoordinate`: the action `φ • F` of formal coordinates on formal
-  group laws.
-* `FormalGroup.smulIso`: the isomorphism `φ` of formal group laws from `F` to `φ • F`.
+* {forward}`FormalGroup.changeCoordinate`: the formal group law
+  $`\varphi(F(\varphi^{-1}(X), \varphi^{-1}(Y)))`, written $`\varphi \cdot F`.
+* {forward}`FormalGroup.instMulActionFormalCoordinate`: the action $`\varphi \cdot F` of formal
+  coordinates on formal group laws.
+* {forward}`FormalGroup.smulIso`: the isomorphism $`\varphi` of formal group laws from $`F` to
+  $`\varphi \cdot F`.
 
 ## Main results
 
-* `FormalGroup.subst_smul_toPowerSeries`: `(φ • F)(x, y) = φ(F(φ⁻¹(x), φ⁻¹(y)))` for all
-  substitutable `x, y`.
-* `FormalGroup.subst_toPowerSeries_eq_subst_smul_toPowerSeries`: `φ` is a homomorphism from `F`
-  to `φ • F`, that is `φ(F(X, Y)) = (φ • F)(φ(X), φ(Y))`.
-* `FormalGroup.subst_inv_smul_toPowerSeries` and `FormalGroup.subst_inv_smul_𝔾ₐ_toPowerSeries`:
-  `φ((φ⁻¹ • F)(X, Y)) = F(φ(X), φ(Y))`, and in particular `φ((φ⁻¹ • 𝔾ₐ)(X, Y)) = φ(X) + φ(Y)`.
-* `FormalGroup.le_order_inv_smul_sub`: if `f, g` and `F, G` agree below degree `M`, then `f⁻¹ • F`
-  and `g⁻¹ • G` agree below degree `M`.
-* `FormalGroup.isStrict_smulIso_iff`: the isomorphism `φ` is strict exactly when its linear
-  coefficient is `1`.
-* `TauCeti.FormalGroupHom.smul_eq`: if `φ` is a homomorphism from `F` to `G`, then `φ • F = G`.
-* `TauCeti.FormalGroupIso.toFormalCoordinate_smul`: the coordinate `e.toFormalCoordinate` of an
-  isomorphism `e : F ≅ G` satisfies `e.toFormalCoordinate • F = G`.
-* `TauCeti.FormalGroupIso.linearCoeff_toFormalCoordinate`: the coordinate of a strict isomorphism
-  has linear coefficient `1`.
-* `FormalGroup.instIsCommSMul`: changing coordinates preserves commutativity.
-* `FormalGroup.map_smul`: changing coordinates commutes with base change.
-* `FormalGroup.map_ofStrictCoeffs_smul_𝔾ₐ`: the base change of the additive law transported along
-  `X + ∑ bᵢ X^(i + 1)` is transported along `X + ∑ f(bᵢ) X^(i + 1)`.
-* `FormalGroup.nsmulSeries_smul_eq_zero_iff`: changing coordinates preserves `[n](X) = 0`.
-* `FormalGroup.nsmulSeries_smul_𝔾ₐ_eq_zero`: if `n = 0` in `R`, then `[n](X) = 0` for every
-  transport `φ • 𝔾ₐ` of the additive formal group law.
-* `FormalGroup.ofStrictCoeffs_single_smul_𝔾ₐ_toPowerSeries`: if `e² = 0`, transporting the
-  additive law along `X + e X^(n + 1)` gives `X + Y + e ((X + Y)^(n + 1) - X^(n + 1) - Y^(n + 1))`.
-* `FormalGroup.nsmulSeries_ofStrictCoeffs_single_smul_𝔾ₐ`: if `e² = 0`, multiplication by `k` on
-  that law is `k X + e (k^(n + 1) - k) X^(n + 1)`.
+* {forward}`FormalGroup.subst_smul_toPowerSeries`:
+  $`(\varphi \cdot F)(x, y) = \varphi(F(\varphi^{-1}(x), \varphi^{-1}(y)))` for all substitutable
+  $`x, y`.
+* {forward}`FormalGroup.subst_toPowerSeries_eq_subst_smul_toPowerSeries`: $`\varphi` is a
+  homomorphism from $`F` to $`\varphi \cdot F`, that is
+  $`\varphi(F(X, Y)) = (\varphi \cdot F)(\varphi(X), \varphi(Y))`.
+* {forward}`FormalGroup.subst_inv_smul_toPowerSeries` and
+  {forward}`FormalGroup.subst_inv_smul_𝔾ₐ_toPowerSeries`:
+  $`\varphi((\varphi^{-1} \cdot F)(X, Y)) = F(\varphi(X), \varphi(Y))`, and in particular
+  $`\varphi((\varphi^{-1} \cdot \mathbb{G}_a)(X, Y)) = \varphi(X) + \varphi(Y)`.
+* {forward}`FormalGroup.le_order_inv_smul_sub`: if $`f, g` and $`F, G` agree below degree $`M`, then
+  $`f^{-1} \cdot F` and $`g^{-1} \cdot G` agree below degree $`M`.
+* {forward}`FormalGroup.isStrict_smulIso_iff`: the isomorphism $`\varphi` is strict exactly when its
+  linear coefficient is $`1`.
+* {forward}`TauCeti.FormalGroupHom.smul_eq`: if $`\varphi` is a homomorphism from $`F` to $`G`, then
+  $`\varphi \cdot F = G`.
+* {forward}`TauCeti.FormalGroupIso.toFormalCoordinate_smul`: the coordinate
+  {forward}`TauCeti.FormalGroupIso.toFormalCoordinate` of an isomorphism $`e : F \cong G` satisfies
+  {forward_lean (ns := TauCeti)}`∀ {R : Type} [CommRing R] {F G : FormalGroup R} (e : FormalGroupIso F G), e.toFormalCoordinate • F = G`.
+* {forward}`TauCeti.FormalGroupIso.linearCoeff_toFormalCoordinate`: the coordinate of a strict
+  isomorphism has linear coefficient $`1`.
+* {forward}`FormalGroup.instIsCommSMul`: changing coordinates preserves commutativity.
+* {forward}`FormalGroup.map_smul`: changing coordinates commutes with base change.
+* {forward}`FormalGroup.map_ofStrictCoeffs_smul_𝔾ₐ`: the base change of the additive law transported
+  along $`X + \sum_i b_i X^{i + 1}` is transported along $`X + \sum_i f(b_i) X^{i + 1}`.
+* {forward}`FormalGroup.nsmulSeries_smul_eq_zero_iff`: changing coordinates preserves $`[n](X) = 0`.
+* {forward}`FormalGroup.nsmulSeries_smul_𝔾ₐ_eq_zero`: if $`n = 0` in $`R`, then $`[n](X) = 0` for
+  every transport $`\varphi \cdot \mathbb{G}_a` of the additive formal group law.
+* {forward}`FormalGroup.ofStrictCoeffs_single_smul_𝔾ₐ_toPowerSeries`: if $`e^2 = 0`, transporting
+  the additive law along $`X + e X^{n + 1}` gives
+  $`X + Y + e ((X + Y)^{n + 1} - X^{n + 1} - Y^{n + 1})`.
+* {forward}`FormalGroup.nsmulSeries_ofStrictCoeffs_single_smul_𝔾ₐ`: if $`e^2 = 0`, multiplication by
+  $`k` on that law is $`k X + e (k^{n + 1} - k) X^{n + 1}`.
 
 ## References
 
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], I §1.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], I §1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -90,7 +104,7 @@ section Series
 
 variable (φ : FormalCoordinate R) (F : FormalGroup R)
 
-/-- The series `φ(F(φ⁻¹(X), φ⁻¹(Y)))` underlying `φ • F`. -/
+/-- The series $`\varphi(F(\varphi^{-1}(X), \varphi^{-1}(Y)))` underlying $`\varphi \cdot F`. -/
 private noncomputable def coordinateChangeSeries : MvPowerSeries (Fin 2) R :=
   PowerSeries.subst
     (F.toPowerSeries.subst
@@ -117,9 +131,11 @@ private theorem subst_coordinateChangeSeries {x y : MvPowerSeries σ R}
 
 end Series
 
-/-- The **change of coordinate** of a formal group law: the formal group law
-`φ(F(φ⁻¹(X), φ⁻¹(Y)))` obtained by transporting `F` along the formal coordinate `φ`. It is
-written `φ • F` (`FormalGroup.instMulActionFormalCoordinate`), and its API is stated for `φ • F`. -/
+/-- The *change of coordinate* of a formal group law: the formal group law
+$`\varphi(F(\varphi^{-1}(X), \varphi^{-1}(Y)))` obtained by transporting {lean}`F` along the formal
+coordinate {lean}`φ`. It is written $`\varphi \cdot F`
+({forward}`FormalGroup.instMulActionFormalCoordinate`), and its API is stated for
+$`\varphi \cdot F`. -/
 noncomputable def changeCoordinate (F : FormalGroup R) (φ : FormalCoordinate R) :
     FormalGroup R where
   toPowerSeries := coordinateChangeSeries φ F
@@ -160,17 +176,17 @@ noncomputable def changeCoordinate (F : FormalGroup R) (φ : FormalCoordinate R)
       φ.subst_inv_subst (F.hasSubst_subst_pair (hψ 1) (hψ 2)), F.assoc' (hψ 0) (hψ 1) (hψ 2)]
 
 /-- Formal coordinates act on formal group laws by change of coordinate,
-`φ • F = φ(F(φ⁻¹(X), φ⁻¹(Y)))`. -/
+$`\varphi \cdot F = \varphi(F(\varphi^{-1}(X), \varphi^{-1}(Y)))`. -/
 noncomputable instance instSMulFormalCoordinate : SMul (FormalCoordinate R) (FormalGroup R) :=
   ⟨fun φ F ↦ F.changeCoordinate φ⟩
 
-/-- `F.changeCoordinate φ` is the action `φ • F`. -/
+/-- {lean}`F.changeCoordinate φ` is the action $`\varphi \cdot F`. -/
 @[simp]
 theorem changeCoordinate_eq_smul (F : FormalGroup R) (φ : FormalCoordinate R) :
     F.changeCoordinate φ = φ • F :=
   (rfl)
 
-/-- The series of `φ • F` is `φ(F(φ⁻¹(X), φ⁻¹(Y)))`. -/
+/-- The series of $`\varphi \cdot F` is $`\varphi(F(\varphi^{-1}(X), \varphi^{-1}(Y)))`. -/
 theorem smul_toPowerSeries (φ : FormalCoordinate R) (F : FormalGroup R) :
     (φ • F).toPowerSeries =
       PowerSeries.subst
@@ -180,7 +196,8 @@ theorem smul_toPowerSeries (φ : FormalCoordinate R) (F : FormalGroup R) :
         φ.toPowerSeries :=
   (rfl)
 
-/-- The formal group law `φ • F` at substitutable `x, y` is `φ(F(φ⁻¹(x), φ⁻¹(y)))`. -/
+/-- The formal group law $`\varphi \cdot F` at substitutable $`x, y` is
+$`\varphi(F(\varphi^{-1}(x), \varphi^{-1}(y)))`. -/
 theorem subst_smul_toPowerSeries (φ : FormalCoordinate R) (F : FormalGroup R)
     {x y : MvPowerSeries σ R} (hx : PowerSeries.HasSubst x) (hy : PowerSeries.HasSubst y) :
     (φ • F).toPowerSeries.subst ![x, y] =
@@ -190,8 +207,8 @@ theorem subst_smul_toPowerSeries (φ : FormalCoordinate R) (F : FormalGroup R)
         φ.toPowerSeries :=
   subst_coordinateChangeSeries φ F hx hy
 
-/-- A change of coordinate `φ` is additive from `F` to `φ • F` on substitutable series:
-`(φ • F)(φ(x), φ(y)) = φ(F(x, y))`. -/
+/-- A change of coordinate {lean}`φ` is additive from {lean}`F` to $`\varphi \cdot F` on
+substitutable series: $`(\varphi \cdot F)(\varphi(x), \varphi(y)) = \varphi(F(x, y))`. -/
 theorem subst_smul_toPowerSeries_subst (φ : FormalCoordinate R) (F : FormalGroup R)
     {x y : MvPowerSeries σ R} (hx : PowerSeries.HasSubst x) (hy : PowerSeries.HasSubst y) :
     (φ • F).toPowerSeries.subst
@@ -200,8 +217,8 @@ theorem subst_smul_toPowerSeries_subst (φ : FormalCoordinate R) (F : FormalGrou
   rw [subst_smul_toPowerSeries φ F (φ.hasSubst_subst hx) (φ.hasSubst_subst hy),
     φ.subst_inv_subst hx, φ.subst_inv_subst hy]
 
-/-- **A change of coordinate `φ` is a homomorphism from `F` to `φ • F`**:
-`φ(F(X, Y)) = (φ • F)(φ(X), φ(Y))`. -/
+/-- *A change of coordinate {lean}`φ` is a homomorphism from {lean}`F` to $`\varphi \cdot F`*:
+$`\varphi(F(X, Y)) = (\varphi \cdot F)(\varphi(X), \varphi(Y))`. -/
 theorem subst_toPowerSeries_eq_subst_smul_toPowerSeries (φ : FormalCoordinate R)
     (F : FormalGroup R) :
     PowerSeries.subst F.toPowerSeries φ.toPowerSeries =
@@ -211,7 +228,8 @@ theorem subst_toPowerSeries_eq_subst_smul_toPowerSeries (φ : FormalCoordinate R
   rw [subst_smul_toPowerSeries_subst φ F (PowerSeries.HasSubst.X 0) (PowerSeries.HasSubst.X 1),
     finTwo_X_eq_X, subst_self, id]
 
-/-- Formal coordinates act on formal group laws: `1 • F = F` and `(φ * ψ) • F = φ • (ψ • F)`. -/
+/-- Formal coordinates act on formal group laws: $`1 \cdot F = F` and
+$`(\varphi \cdot \psi) \cdot F = \varphi \cdot (\psi \cdot F)`. -/
 noncomputable instance instMulActionFormalCoordinate :
     MulAction (FormalCoordinate R) (FormalGroup R) where
   one_smul F := FormalGroup.ext <| by
@@ -229,7 +247,8 @@ noncomputable instance instMulActionFormalCoordinate :
       FormalCoordinate.subst_toPowerSeries_mul _ _
         (F.hasSubst_subst_pair (ψ⁻¹.hasSubst_subst (hφ 0)) (ψ⁻¹.hasSubst_subst (hφ 1)))]
 
-/-- Applying `φ` to the transported formal group law `φ⁻¹ • F` recovers `F(φ(X), φ(Y))`. -/
+/-- Applying {lean}`φ` to the transported formal group law $`\varphi^{-1} \cdot F` recovers
+$`F(\varphi(X), \varphi(Y))`. -/
 theorem subst_inv_smul_toPowerSeries (φ : FormalCoordinate R) (F : FormalGroup R) :
     PowerSeries.subst (φ⁻¹ • F).toPowerSeries φ.toPowerSeries =
       F.toPowerSeries.subst
@@ -237,7 +256,8 @@ theorem subst_inv_smul_toPowerSeries (φ : FormalCoordinate R) (F : FormalGroup 
           PowerSeries.subst (X 1 : MvPowerSeries (Fin 2) R) φ.toPowerSeries] := by
   rw [subst_toPowerSeries_eq_subst_smul_toPowerSeries, smul_inv_smul]
 
-/-- Applying `φ` to the transported additive law `φ⁻¹ • 𝔾ₐ` recovers `φ(X) + φ(Y)`. -/
+/-- Applying {lean}`φ` to the transported additive law $`\varphi^{-1} \cdot \mathbb{G}_a` recovers
+$`\varphi(X) + \varphi(Y)`. -/
 theorem subst_inv_smul_𝔾ₐ_toPowerSeries (φ : FormalCoordinate R) :
     PowerSeries.subst (φ⁻¹ • (𝔾ₐ : FormalGroup R)).toPowerSeries φ.toPowerSeries =
       PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) R) φ.toPowerSeries +
@@ -251,9 +271,9 @@ theorem subst_inv_smul_𝔾ₐ_toPowerSeries (φ : FormalCoordinate R) :
   rw [subst_inv_smul_toPowerSeries, 𝔾ₐ_toPowerSeries, subst_add hX, subst_X hX, subst_X hX]
   simp
 
-/-- If formal coordinates `f` and `g` agree below degree `M`, and formal group laws `F` and `G`
-agree below degree `M`, then the transported laws `f⁻¹ • F` and `g⁻¹ • G` agree below degree
-`M`. -/
+/-- If formal coordinates {lean}`f` and {lean}`g` agree below degree {lean}`M`, and formal group
+laws {lean}`F` and {lean}`G` agree below degree {lean}`M`, then the transported laws
+$`f^{-1} \cdot F` and $`g^{-1} \cdot G` agree below degree {lean}`M`. -/
 theorem le_order_inv_smul_sub {f g : FormalCoordinate R} {F G : FormalGroup R} {M : ℕ}
     (hfg : (M : ℕ∞) ≤ (f.toPowerSeries - g.toPowerSeries).order)
     (hFG : (M : ℕ∞) ≤ (F.toPowerSeries - G.toPowerSeries).order) :
@@ -299,7 +319,7 @@ theorem le_order_inv_smul_sub {f g : FormalCoordinate R} {F G : FormalGroup R} {
     f.subst_inv_subst (.of_constantCoeff_zero F'.zero_constantCoeff),
     f.subst_inv_subst (.of_constantCoeff_zero G'.zero_constantCoeff)] at hinv
 
-/-- **Changing coordinates preserves commutativity.** -/
+/-- *Changing coordinates preserves commutativity.* -/
 instance instIsCommSMul (φ : FormalCoordinate R) (F : FormalGroup R) [F.IsComm] :
     (φ • F).IsComm where
   comm := by
@@ -308,8 +328,8 @@ instance instIsCommSMul (φ : FormalCoordinate R) (F : FormalGroup R) [F.IsComm]
     rw [subst_smul_toPowerSeries φ F (hX 1) (hX 0),
       F.comm' (hφ 1) (hφ 0), smul_toPowerSeries]
 
-/-- **Changing coordinates commutes with base change**: for `f : R →+* S`, the base change of
-`φ • F` is the base change of `φ` acting on the base change of `F`. -/
+/-- *Changing coordinates commutes with base change*: for {lean}`f : R →+* S`, the base change of
+$`\varphi \cdot F` is the base change of {lean}`φ` acting on the base change of {lean}`F`. -/
 theorem map_smul (f : R →+* S) (φ : FormalCoordinate R) (F : FormalGroup R) :
     (φ • F).map f = FormalCoordinate.map f φ • F.map f := FormalGroup.ext <| by
   have hX (i : Fin 2) := PowerSeries.HasSubst.X (S := R) i
@@ -322,16 +342,17 @@ theorem map_smul (f : R →+* S) (φ : FormalCoordinate R) (F : FormalGroup R) :
   funext s
   fin_cases s <;> simp [PowerSeries.map_subst (hX _)]
 
-/-- The base change along `f : R →+* S` of the additive formal group law transported along the
-strict coordinate `X + ∑ bᵢ X^(i + 1)` is the additive law transported along
-`X + ∑ f(bᵢ) X^(i + 1)`. -/
+/-- The base change along {lean}`f : R →+* S` of the additive formal group law transported along the
+strict coordinate $`X + \sum_i b_i X^{i + 1}` is the additive law transported along
+$`X + \sum_i f(b_i) X^{i + 1}`. -/
 theorem map_ofStrictCoeffs_smul_𝔾ₐ (f : R →+* S) (b : ℕ+ → R) :
     (FormalCoordinate.ofStrictCoeffs b • 𝔾ₐ).map f =
       FormalCoordinate.ofStrictCoeffs (f ∘ b) • 𝔾ₐ := by
   rw [map_smul, map_𝔾ₐ, FormalCoordinate.map_ofStrictCoeffs]
 
-/-- **Changing coordinates gives an isomorphic formal group law**: the formal coordinate `φ` is
-an isomorphism of formal group laws from `F` to `φ • F`, with inverse `φ⁻¹`. -/
+/-- *Changing coordinates gives an isomorphic formal group law*: the formal coordinate {lean}`φ` is
+an isomorphism of formal group laws from {lean}`F` to $`\varphi \cdot F`, with inverse
+$`\varphi^{-1}`. -/
 noncomputable def smulIso (φ : FormalCoordinate R) (F : FormalGroup R) :
     FormalGroupIso F (φ • F) :=
   let f : FormalGroupHom F (φ • F) :=
@@ -354,10 +375,10 @@ theorem smulIso_invHom_toPowerSeries (φ : FormalCoordinate R) (F : FormalGroup 
     (smulIso φ F).invHom.toPowerSeries = φ⁻¹.toPowerSeries := by
   simp [smulIso, FormalCoordinate.toPowerSeries_inv]
 
-/-- **A coordinate that is a homomorphism changes the source into the target**: if the series of
-the formal coordinate `φ` underlies a homomorphism of formal group laws from `F` to `G`, then
-`φ • F = G`. Thus every isomorphism of formal group laws is, up to equality of the target, one of
-the isomorphisms `FormalGroup.smulIso`. -/
+/-- *A coordinate that is a homomorphism changes the source into the target*: if the series of the
+formal coordinate {lean}`φ` underlies a homomorphism of formal group laws from {lean}`F` to
+{lean}`G`, then $`\varphi \cdot F = G`. Thus every isomorphism of formal group laws is, up to
+equality of the target, one of the isomorphisms {name}`FormalGroup.smulIso`. -/
 theorem _root_.TauCeti.FormalGroupHom.smul_eq {F G : FormalGroup R} (f : FormalGroupHom F G)
     {φ : FormalCoordinate R} (h : f.toPowerSeries = φ.toPowerSeries) : φ • F = G := by
   have hφ (i : Fin 2) := φ⁻¹.hasSubst_subst (PowerSeries.HasSubst.X (S := R) i)
@@ -384,13 +405,13 @@ theorem _root_.TauCeti.FormalGroupIso.toFormalCoordinate_toPowerSeries {F G : Fo
     (e : FormalGroupIso F G) : e.toFormalCoordinate.toPowerSeries = e.toHom.toPowerSeries :=
   (rfl)
 
-/-- The coordinate of an isomorphism `e : F ≅ G` changes `F` into `G`. -/
+/-- The coordinate of an isomorphism $`e : F \cong G` changes {lean}`F` into {lean}`G`. -/
 @[simp]
 theorem _root_.TauCeti.FormalGroupIso.toFormalCoordinate_smul {F G : FormalGroup R}
     (e : FormalGroupIso F G) : e.toFormalCoordinate • F = G :=
   e.toHom.smul_eq rfl
 
-/-- The coordinate of a strict isomorphism has linear coefficient `1`. -/
+/-- The coordinate of a strict isomorphism has linear coefficient $`1`. -/
 @[simp]
 theorem _root_.TauCeti.FormalGroupIso.linearCoeff_toFormalCoordinate {F G : FormalGroup R}
     (e : FormalGroupIso F G) [e.IsStrict] : FormalCoordinate.linearCoeff e.toFormalCoordinate = 1 :=
@@ -398,29 +419,31 @@ theorem _root_.TauCeti.FormalGroupIso.linearCoeff_toFormalCoordinate {F G : Form
     rw [FormalCoordinate.val_linearCoeff, e.toFormalCoordinate_toPowerSeries, Units.val_one]
     exact FormalGroupIso.IsStrict.coeff_one
 
-/-- The isomorphism `φ` from `F` to `φ • F` is strict exactly when `φ` has linear coefficient
-`1`. -/
+/-- The isomorphism {lean}`φ` from {lean}`F` to $`\varphi \cdot F` is strict exactly when {lean}`φ`
+has linear coefficient $`1`. -/
 theorem isStrict_smulIso_iff (φ : FormalCoordinate R) (F : FormalGroup R) :
     (smulIso φ F).IsStrict ↔ FormalCoordinate.linearCoeff φ = 1 := by
   rw [← Units.val_eq_one, FormalCoordinate.val_linearCoeff, ← smulIso_toHom_toPowerSeries φ F]
   exact ⟨fun h ↦ h.coeff_one, fun h ↦ ⟨h⟩⟩
 
-/-- **Changing coordinates preserves exponents**: `φ • F` is killed by `n` exactly when `F` is. -/
+/-- *Changing coordinates preserves exponents*: $`\varphi \cdot F` is killed by {lean}`n` exactly
+when {lean}`F` is. -/
 @[simp]
 theorem nsmulSeries_smul_eq_zero_iff (φ : FormalCoordinate R) (F : FormalGroup R) {n : ℕ} :
     (φ • F).nsmulSeries n = 0 ↔ F.nsmulSeries n = 0 :=
   ((smulIso φ F).nsmulSeries_eq_zero_iff n).symm
 
-/-- **Transporting the additive formal group law kills `n` when `n = 0`**: if `n = 0` in `R`, then
-`[n](X) = 0` for the formal group law `φ • 𝔾ₐ = φ(φ⁻¹(X) + φ⁻¹(Y))`. This is a converse of
-`FormalGroup.natCast_eq_zero_of_nsmulSeries_eq_zero`. -/
+/-- *Transporting the additive formal group law kills {lean}`n` when $`n = 0`*: if $`n = 0` in
+{lean}`R`, then $`[n](X) = 0` for the formal group law
+$`\varphi \cdot \mathbb{G}_a = \varphi(\varphi^{-1}(X) + \varphi^{-1}(Y))`. This is a converse of
+{name}`FormalGroup.natCast_eq_zero_of_nsmulSeries_eq_zero`. -/
 theorem nsmulSeries_smul_𝔾ₐ_eq_zero (φ : FormalCoordinate R) {n : ℕ} (hn : (n : R) = 0) :
     (φ • (𝔾ₐ : FormalGroup R)).nsmulSeries n = 0 :=
   (nsmulSeries_smul_eq_zero_iff φ _).mpr (nsmulSeries_𝔾ₐ_eq_zero hn)
 
-/-- If `e² = 0`, transporting the additive formal group law along `X + e X^(n + 1)` gives
-`X + Y + e ((X + Y)^(n + 1) - X^(n + 1) - Y^(n + 1))`. For instance, over the dual numbers this is
-the first-order deformation of `X + Y` in the direction of the coordinate coefficient `bₙ`. -/
+/-- If $`e^2 = 0`, transporting the additive formal group law along $`X + e X^{n + 1}` gives
+$`X + Y + e ((X + Y)^{n + 1} - X^{n + 1} - Y^{n + 1})`. For instance, over the dual numbers this is
+the first-order deformation of $`X + Y` in the direction of the coordinate coefficient $`b_n`. -/
 theorem ofStrictCoeffs_single_smul_𝔾ₐ_toPowerSeries (n : ℕ+) {e : R} (he : e * e = 0) :
     (FormalCoordinate.ofStrictCoeffs (Pi.single n e) • 𝔾ₐ).toPowerSeries =
       (X 0 + X 1 : MvPowerSeries (Fin 2) R) + C e *
@@ -451,8 +474,8 @@ theorem ofStrictCoeffs_single_smul_𝔾ₐ_toPowerSeries (n : ℕ+) {e : R} (he 
   rw [hsum, mul_add_mul_pow_of_mul_eq_zero hC, map_neg]
   ring
 
-/-- If `e² = 0`, multiplication by `k` on the additive formal group law transported along
-`X + e X^(n + 1)` is `[k](X) = k X + e (k^(n + 1) - k) X^(n + 1)`. -/
+/-- If $`e^2 = 0`, multiplication by {lean}`k` on the additive formal group law transported along
+$`X + e X^{n + 1}` is $`[k](X) = k X + e (k^{n + 1} - k) X^{n + 1}`. -/
 theorem nsmulSeries_ofStrictCoeffs_single_smul_𝔾ₐ (n : ℕ+) {e : R} (he : e * e = 0) (k : ℕ) :
     (FormalCoordinate.ofStrictCoeffs (Pi.single n e) • 𝔾ₐ).nsmulSeries k =
       PowerSeries.C (k : R) * PowerSeries.X +

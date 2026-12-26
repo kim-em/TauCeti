@@ -12,6 +12,9 @@ import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Ideal.Nonunits
 import Mathlib.RingTheory.Smooth.Fiber
 import TauCeti.RingTheory.Unramified.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant criterion for étaleness
@@ -22,35 +25,44 @@ algebra over any commutative ring is étale iff the discriminant of a basis is a
 
 ## Main results
 
-* `TauCeti.Algebra.etale_iff_traceForm_nondegenerate`: an algebra over a field is étale iff its
-  trace form is nondegenerate.
-* `TauCeti.Algebra.algebraMap_discr_ne_zero_iff_etale_baseChange`: the discriminant of a basis has
-  nonzero image in a field `K` iff the fibre `K ⊗[A] B` is étale over `K`.
-* `TauCeti.Algebra.etale_of_isUnit_discr`: a finite free algebra over any ring whose basis has unit
-  discriminant is étale.
-* `TauCeti.Algebra.etale_iff_isUnit_discr`: a finite free algebra is étale iff the discriminant of
-  a basis is a unit.
-* `TauCeti.Algebra.isUnit_algebraMap_discr_iff_etale_baseChange`: the discriminant of a basis maps
-  to a unit in an `A`-algebra `A'` iff the base change to `A'` is étale.
-* `TauCeti.Algebra.isUnit_discr_localization_iff`: the discriminant of a basis
-  is a unit at a prime `𝔭` iff the base change to `A_𝔭` is étale over `A_𝔭`.
+* {forward}`TauCeti.Algebra.etale_iff_traceForm_nondegenerate`: an algebra over a field is étale iff
+  its trace form is nondegenerate.
+* {forward}`TauCeti.Algebra.algebraMap_discr_ne_zero_iff_etale_baseChange`: the discriminant of a
+  basis has nonzero image in a field $`K` iff the fibre $`K \otimes_{A} B` is étale over $`K`.
+* {forward}`TauCeti.Algebra.etale_of_isUnit_discr`: a finite free algebra over any ring whose basis
+  has unit discriminant is étale.
+* {forward}`TauCeti.Algebra.etale_iff_isUnit_discr`: a finite free algebra is étale iff the
+  discriminant of a basis is a unit.
+* {forward}`TauCeti.Algebra.isUnit_algebraMap_discr_iff_etale_baseChange`: the discriminant of a
+  basis maps to a unit in an $`A`-algebra $`A'` iff the base change to $`A'` is étale.
+* {forward}`TauCeti.Algebra.isUnit_discr_localization_iff`: the discriminant of a basis is a unit at
+  a prime $`\mathfrak{p}` iff the base change to $`A_{\mathfrak{p}}` is étale over
+  $`A_{\mathfrak{p}}`.
 
 ## References
 
 * [Stacks Project, Lemma 49.3.1](https://stacks.math.columbia.edu/tag/0BJF).
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Purity/DiscriminantFiber.lean` and
-  `lean/Pcf/Stacks/Purity/DiscriminantGlobal.lean`, namespace `Pcf.Stacks`:
-  `etale_iff_traceForm_nondegenerate` combines its
-  `Algebra.traceForm_nondegenerate_of_formallyEtale` and
-  `Algebra.formallyEtale_of_discr_ne_zero_of_basis_global`; `etale_of_isUnit_discr` generalizes its
-  `Algebra.etale_of_isUnit_discr_of_basis_global` from a local base to any base;
-  `etale_iff_isUnit_discr` adds the converse, its
-  `Algebra.isUnit_discr_of_etale_of_basis`, likewise generalized from a local base to any base;
-  and `isUnit_discr_localization_iff` extends its
-  `Algebra.isUnit_map_discr_of_etale_baseChange` to an equivalence.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Purity/DiscriminantFiber.lean][DiscriminantFiber] and
+  [lean/Pcf/Stacks/Purity/DiscriminantGlobal.lean][DiscriminantGlobal], namespace Pcf.Stacks:
+  {forward (full := TauCeti.Algebra.etale_iff_traceForm_nondegenerate)}`etale_iff_traceForm_nondegenerate`
+  combines its lemma that the trace form of a formally étale algebra is nondegenerate and lemma that
+  a nonzero discriminant of a basis makes the algebra formally étale (global version);
+  {forward (full := TauCeti.Algebra.etale_of_isUnit_discr)}`etale_of_isUnit_discr` generalizes its
+  lemma that a unit discriminant of a basis makes the algebra étale (global version) from a local
+  base to any base;
+  {forward (full := TauCeti.Algebra.etale_iff_isUnit_discr)}`etale_iff_isUnit_discr` adds the
+  converse, its lemma that an étale algebra with a basis has unit discriminant, likewise generalized
+  from a local base to any base; and
+  {forward (full := TauCeti.Algebra.isUnit_discr_localization_iff)}`isUnit_discr_localization_iff`
+  extends its lemma that the image of the discriminant is a unit when the base change is étale to an
+  equivalence.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[DiscriminantFiber]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/DiscriminantFiber.lean
+[DiscriminantGlobal]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/DiscriminantGlobal.lean
 -/
 
 public section
@@ -88,8 +100,8 @@ theorem Algebra.etale_iff_traceForm_nondegenerate (K B : Type*) [Field K] [CommR
       ⟨MaximalSpectrum B, inferInstance, F, inferInstance, inferInstance, e, fun m ↦ ?_⟩
     exact ⟨hfin m, ((traceForm_nondegenerate_tfae K (F m)).out 3 1).mp (hF m)⟩
 
-/-- The discriminant of a basis of a finite free `A`-algebra `B` has nonzero image in a field `K`
-over `A` iff the fibre `K ⊗[A] B` is étale over `K`. -/
+/-- The discriminant of a basis of a finite free {lean}`A`-algebra {lean}`B` has nonzero image in a
+field {lean}`K` over {lean}`A` iff the fibre $`K \otimes_{A} B` is étale over {lean}`K`. -/
 theorem Algebra.algebraMap_discr_ne_zero_iff_etale_baseChange {A B ι : Type*} [CommRing A]
     [CommRing B] [Algebra A B] [Fintype ι] [DecidableEq ι] (b : Module.Basis ι A B)
     (K : Type*) [Field K] [Algebra A K] :
@@ -114,7 +126,7 @@ theorem Algebra.etale_of_isUnit_discr {A B ι : Type*} [CommRing A] [CommRing B]
       infer_instance
   exact Algebra.Etale.of_formallyUnramified_of_flat
 
-/-- **The discriminant criterion.** A finite free algebra is étale iff the discriminant of a basis
+/-- *The discriminant criterion.* A finite free algebra is étale iff the discriminant of a basis
 is a unit. Stacks, Lemma 49.3.1 (0BJF), affine form. -/
 @[stacks 0BJF "affine form"]
 theorem Algebra.etale_iff_isUnit_discr {A B ι : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -128,8 +140,8 @@ theorem Algebra.etale_iff_isUnit_discr {A B ι : Type*} [CommRing A] [CommRing B
   rw [Ideal.Quotient.algebraMap_eq]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hdm
 
-/-- The discriminant of a basis of a finite free `A`-algebra `B` maps to a unit in an `A`-algebra
-`A'` iff the base change `A' ⊗[A] B` is étale over `A'`. -/
+/-- The discriminant of a basis of a finite free {lean}`A`-algebra {lean}`B` maps to a unit in an
+{lean}`A`-algebra {lean}`A'` iff the base change $`A' \otimes_{A} B` is étale over {lean}`A'`. -/
 theorem Algebra.isUnit_algebraMap_discr_iff_etale_baseChange {A B ι : Type*} [CommRing A]
     [CommRing B] [Algebra A B] [Fintype ι] [DecidableEq ι] (b : Module.Basis ι A B)
     (A' : Type*) [CommRing A'] [Algebra A A'] :
@@ -137,8 +149,8 @@ theorem Algebra.isUnit_algebraMap_discr_iff_etale_baseChange {A B ι : Type*} [C
   rw [Algebra.etale_iff_isUnit_discr (Algebra.TensorProduct.basis A' b),
     Algebra.discr_basis_baseChange]
 
-/-- The discriminant of a basis of a finite free algebra is a unit at a prime `𝔭` iff the base
-change to the localization `A_𝔭` is étale over `A_𝔭`. -/
+/-- The discriminant of a basis of a finite free algebra is a unit at a prime $`\mathfrak{p}` iff
+the base change to the localization $`A_{\mathfrak{p}}` is étale over $`A_{\mathfrak{p}}`. -/
 theorem Algebra.isUnit_discr_localization_iff {A B ι : Type*} [CommRing A]
     [CommRing B] [Algebra A B] [Fintype ι] [DecidableEq ι] (b : Module.Basis ι A B) (p : Ideal A)
     [p.IsPrime] :

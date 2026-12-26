@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps that commute with coactions after an injective change of coefficients
 
-Let `ρM : M → M ⊗ B` and `ρN : N → N ⊗ B` be linear maps, and let `g : B → B'` be an injective
-linear map. If `N` is flat, then a linear map `u : M → N` commutes with `ρM` and `ρN` exactly when
-it commutes with their composites with `g`. For comodules, this says that corestriction along an
-injective morphism of coalgebras is full; see `CoalgHom.full_corestrict_of_injective`.
+Let $`\rho_M : M \to M \otimes B` and $`\rho_N : N \to N \otimes B` be linear maps, and let
+$`g : B \to B'` be an injective linear map. If $`N` is flat, then a linear map $`u : M \to N`
+commutes with $`\rho_M` and $`\rho_N` exactly when it commutes with their composites with $`g`. For
+comodules, this says that corestriction along an injective morphism of coalgebras is full; see
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic")}`CoalgHom.full_corestrict_of_injective`.
 
 ## Main results
 
-* `LinearMap.lTensor_comp_comp_eq_rTensor_comp_iff`: the equivalence of the two conditions.
+* {forward}`LinearMap.lTensor_comp_comp_eq_rTensor_comp_iff`: the equivalence of the two conditions.
 -/
 
 public section
 
 open scoped TensorProduct
 
-/-- Let `g : B → B'` be an injective linear map and let `N` be flat. A linear map `u : M → N`
-commutes with `ρM : M → M ⊗ B` and `ρN : N → N ⊗ B` exactly when it commutes with their composites
-with `g`. -/
+/-- Let $`g : B \to B'` be an injective linear map and let {lean}`N` be flat. A linear map
+$`u : M \to N` commutes with {lean}`ρM : M → M ⊗ B` and {lean}`ρN : N → N ⊗ B` exactly when it
+commutes with their composites with {lean}`g`. -/
 theorem LinearMap.lTensor_comp_comp_eq_rTensor_comp_iff {k B B' M N : Type*} [CommSemiring k]
     [AddCommMonoid B] [Module k B] [AddCommMonoid B'] [Module k B'] [AddCommMonoid M] [Module k M]
     [AddCommMonoid N] [Module k N] [Module.Flat k N] {g : B →ₗ[k] B'} (hg : Function.Injective g)

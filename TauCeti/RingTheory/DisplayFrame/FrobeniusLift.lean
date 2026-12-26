@@ -13,57 +13,63 @@ public import TauCeti.RingTheory.WittVector.Frobenius.Basic
 public import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
 public import TauCeti.RingTheory.WittVector.Units
 import TauCeti.RingTheory.PowerSeries.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-frame of a `p`-torsion-free ring with a Frobenius lift
+# The $`p`-frame of a $`p`-torsion-free ring with a Frobenius lift
 
-Let `S` be a commutative ring in which `p` is a non-zero-divisor and lies in the Jacobson radical,
-and let `φ` be a ring endomorphism of `S` lifting the `p`-th power map modulo `p`. Then
-`(S, p S, φ, φ₁)` with `φ₁ (p a) = φ a` is a `p`-frame (`TauCeti.DisplayFrame.ofFrobeniusLift`):
-`φ₁` is well defined because `p` is a non-zero-divisor, so that `a ↦ p a` identifies `S` with
-`p S` (`LinearEquiv.toSpanSingletonOfInjective`, giving `φ₁ = RingHom.divSpanSingleton`), and
-`φ₁ p = 1` generates `S`.
+Let $`S` be a commutative ring in which $`p` is a non-zero-divisor and lies in the Jacobson radical,
+and let $`\varphi` be a ring endomorphism of $`S` lifting the $`p`-th power map modulo $`p`. Then
+$`(S, p S, \varphi, \varphi_1)` with $`\varphi_1(p a) = \varphi(a)` is a $`p`-frame
+({forward}`TauCeti.DisplayFrame.ofFrobeniusLift`): $`\varphi_1` is well defined because $`p` is a
+non-zero-divisor, so that $`a \mapsto p a` identifies $`S` with $`p S`
+({name}`LinearEquiv.toSpanSingletonOfInjective`, giving $`\varphi_1` =
+{name}`RingHom.divSpanSingleton`), and $`\varphi_1 p = 1` generates $`S`.
 
 A ring homomorphism intertwining two such Frobenius lifts is a strict homomorphism of the frames
-(`TauCeti.DisplayFrame.Hom.ofFrobeniusLift`). Two instances are the coefficient frames of
+({forward}`TauCeti.DisplayFrame.Hom.ofFrobeniusLift`). Two instances are the coefficient frames of
 Dieudonné theory over a perfect ring and of Breuil–Kisin theory:
 
-* For a perfect ring `R` of characteristic `p`, the Witt frame `(W(R), V W(R), F, V⁻¹)`
-  (`TauCeti.DisplayFrame.wittVector`). Its ideal `p W(R)` is the image of the Verschiebung
-  (`WittVector.mem_span_p_iff_exists_verschiebung`) and its divided Frobenius is
-  the inverse of the Verschiebung (`TauCeti.DisplayFrame.wittVector_divFrobenius_verschiebung`).
-  Over a perfect field `k` this is the frame `D_k` whose displays are Dieudonné modules.
-* For the same `R`, the Breuil–Kisin frame `(W(R)⟦u⟧, p W(R)⟦u⟧, φ, φ / p)` with `φ` the
-  Witt-vector Frobenius on coefficients and `φ(u) = u ^ p`
-  (`TauCeti.DisplayFrame.wittVectorPowerSeries`), obtained from the general power-series frame
-  `TauCeti.DisplayFrame.powerSeries`. Its divided Frobenius sends `p u` to `u ^ p`, not to
-  `p u ^ p`.
+* For a perfect ring $`R` of characteristic $`p`, the Witt frame $`(W(R), V W(R), F, V^{-1})`
+  ({forward}`TauCeti.DisplayFrame.wittVector`). Its ideal $`p W(R)` is the image of the Verschiebung
+  ({name}`WittVector.mem_span_p_iff_exists_verschiebung`) and its divided Frobenius is the inverse
+  of the Verschiebung ({forward}`TauCeti.DisplayFrame.wittVector_divFrobenius_verschiebung`). Over a
+  perfect field $`k` this is the frame $`D_k` whose displays are Dieudonné modules.
+* For the same $`R`, the Breuil–Kisin frame $`(W(R)[[u]], p W(R)[[u]], \varphi, \varphi / p)` with
+  $`\varphi` the Witt-vector Frobenius on coefficients and $`\varphi(u) = u^p`
+  ({forward}`TauCeti.DisplayFrame.wittVectorPowerSeries`), obtained from the general power-series
+  frame {forward}`TauCeti.DisplayFrame.powerSeries`. Its divided Frobenius sends $`p u` to $`u^p`,
+  not to $`p u^p`.
 
 ## Main definitions
 
-* `TauCeti.DisplayFrame.ofFrobeniusLift`: the `p`-frame `(S, p S, φ, φ / p)`.
-* `TauCeti.DisplayFrame.wittVector`: the Witt frame of a perfect ring.
-* `TauCeti.DisplayFrame.powerSeries`: the `p`-frame of `A⟦u⟧` with `φ(u) = u ^ p`, for a
-  `p`-torsion-free ring `A` with a Frobenius lift and `p` in its Jacobson radical.
-* `TauCeti.DisplayFrame.wittVectorPowerSeries`: the Breuil–Kisin frame `W(R)⟦u⟧`.
-* `TauCeti.DisplayFrame.Hom.ofFrobeniusLift`: the strict homomorphism given by a ring homomorphism
-  intertwining Frobenius lifts; for instance the reduction `u ↦ 0`
-  (`TauCeti.DisplayFrame.powerSeriesConstantCoeff`).
+* {forward}`TauCeti.DisplayFrame.ofFrobeniusLift`: the $`p`-frame $`(S, p S, \varphi, \varphi / p)`.
+* {forward}`TauCeti.DisplayFrame.wittVector`: the Witt frame of a perfect ring.
+* {forward}`TauCeti.DisplayFrame.powerSeries`: the $`p`-frame of $`A[[u]]` with $`\varphi(u) = u^p`,
+  for a $`p`-torsion-free ring $`A` with a Frobenius lift and $`p` in its Jacobson radical.
+* {forward}`TauCeti.DisplayFrame.wittVectorPowerSeries`: the Breuil–Kisin frame $`W(R)[[u]]`.
+* {forward}`TauCeti.DisplayFrame.Hom.ofFrobeniusLift`: the strict homomorphism given by a ring
+  homomorphism intertwining Frobenius lifts; for instance the reduction $`u \mapsto 0`
+  ({forward}`TauCeti.DisplayFrame.powerSeriesConstantCoeff`).
 
 ## Main results
 
-* `TauCeti.DisplayFrame.ofFrobeniusLift_divFrobenius_natCast_mul`: `φ₁ (p a) = φ a`, and its
-  instances `TauCeti.DisplayFrame.wittVector_divFrobenius_natCast_mul`,
-  `TauCeti.DisplayFrame.powerSeries_divFrobenius_natCast_mul` and
-  `TauCeti.DisplayFrame.wittVectorPowerSeries_divFrobenius_natCast_mul`.
-* `TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`: these frames are `p`-frames, with frame
-  constant `p` (`TauCeti.DisplayFrame.constant_ofFrobeniusLift`, and its instances
-  `TauCeti.DisplayFrame.constant_wittVector`, `TauCeti.DisplayFrame.constant_powerSeries` and
-  `TauCeti.DisplayFrame.constant_wittVectorPowerSeries`).
+* {forward}`TauCeti.DisplayFrame.ofFrobeniusLift_divFrobenius_natCast_mul`:
+  $`\varphi_1(p a) = \varphi(a)`, and its instances
+  {forward}`TauCeti.DisplayFrame.wittVector_divFrobenius_natCast_mul`,
+  {forward}`TauCeti.DisplayFrame.powerSeries_divFrobenius_natCast_mul` and
+  {forward}`TauCeti.DisplayFrame.wittVectorPowerSeries_divFrobenius_natCast_mul`.
+* {forward}`TauCeti.DisplayFrame.isPFrame_ofFrobeniusLift`: these frames are $`p`-frames, with frame
+  constant $`p` ({forward}`TauCeti.DisplayFrame.constant_ofFrobeniusLift`, and its instances
+  {forward}`TauCeti.DisplayFrame.constant_wittVector`,
+  {forward}`TauCeti.DisplayFrame.constant_powerSeries` and
+  {forward}`TauCeti.DisplayFrame.constant_wittVectorPowerSeries`).
 
 ## References
 
-* E. Lau, *Relations between Dieudonné displays and crystalline Dieudonné theory*, Algebra Number
+* E. Lau, _Relations between Dieudonné displays and crystalline Dieudonné theory_, Algebra Number
   Theory 8 (2014), §2A, p. 2214, and Lemma 2.4, p. 2216.
 * M. Kisin, G. Pappas and R. Zhou, *Integral models of Shimura varieties with parahoric level
   structure, II*, §5.1.2.
@@ -81,8 +87,9 @@ section FrobeniusLift
 
 variable {p : ℕ} {S : Type u} [CommRing S]
 
-/-- The `p`-frame `(S, p S, φ, φ₁)` with `φ₁ (p a) = φ a`, for a ring `S` in which `p` is a
-non-zero-divisor lying in the Jacobson radical and a Frobenius lift `φ` of `S`. -/
+/-- The {lean}`p`-frame $`(S, p S, \varphi, \varphi_1)` with $`\varphi_1(p a) = \varphi(a)`, for a
+ring {lean}`S` in which {lean}`p` is a non-zero-divisor lying in the Jacobson radical and a
+Frobenius lift {lean}`φ` of {lean}`S`. -/
 noncomputable def ofFrobeniusLift (hp : IsRegular (p : S)) (hjac : (p : S) ∈ Ring.jacobson S)
     (φ : S →+* S) (hφ : DeltaRing.IsFrobeniusLift p φ) : DisplayFrame p (Ideal.span {(p : S)}) where
   frobenius := φ
@@ -99,31 +106,33 @@ variable (hp : IsRegular (p : S)) (hjac : (p : S) ∈ Ring.jacobson S) (φ : S �
 theorem ofFrobeniusLift_frobenius : (ofFrobeniusLift hp hjac φ hφ).frobenius = φ :=
   (rfl)
 
-/-- The divided Frobenius of `ofFrobeniusLift` divides by `p` and then applies `φ`. -/
+/-- The divided Frobenius of {name}`ofFrobeniusLift` divides by {lean}`p` and then applies
+{lean}`φ`. -/
 theorem ofFrobeniusLift_divFrobenius_apply (x : Ideal.span {(p : S)}) :
     (ofFrobeniusLift hp hjac φ hφ).divFrobenius x =
       φ ((LinearEquiv.toSpanSingletonOfInjective (p : S) hp.right).symm x) :=
   φ.divSpanSingleton_apply hp.right x
 
-/-- The divided Frobenius of `ofFrobeniusLift` sends `p a` to `φ a`. -/
+/-- The divided Frobenius of {name}`ofFrobeniusLift` sends $`p a` to {lean}`φ a`. -/
 @[simp]
 theorem ofFrobeniusLift_divFrobenius_natCast_mul (a : S) :
     (ofFrobeniusLift hp hjac φ hφ).divFrobenius
       ⟨p * a, Ideal.mul_mem_right a _ (Ideal.mem_span_singleton_self _)⟩ = φ a :=
   φ.divSpanSingleton_mul hp.right a
 
-/-- The divided Frobenius of `ofFrobeniusLift` is determined by `p φ₁ x = φ x`. -/
+/-- The divided Frobenius of {name}`ofFrobeniusLift` is determined by $`p \varphi_1 x = \varphi x`.
+-/
 theorem natCast_mul_ofFrobeniusLift_divFrobenius (x : Ideal.span {(p : S)}) :
     p * (ofFrobeniusLift hp hjac φ hφ).divFrobenius x = φ x :=
   (congrArg (· * _) (map_natCast φ p).symm).trans (φ.mul_divSpanSingleton hp.right x)
 
-/-- `ofFrobeniusLift` is a `p`-frame. -/
+/-- {name}`ofFrobeniusLift` is a {lean}`p`-frame. -/
 theorem isPFrame_ofFrobeniusLift : (ofFrobeniusLift hp hjac φ hφ).IsPFrame := by
   rw [isPFrame_iff]
   intro x
   rw [natCast_mul_ofFrobeniusLift_divFrobenius, ofFrobeniusLift_frobenius]
 
-/-- The frame constant of `ofFrobeniusLift` is `p`. -/
+/-- The frame constant of {name}`ofFrobeniusLift` is {lean}`p`. -/
 @[simp]
 theorem constant_ofFrobeniusLift : (ofFrobeniusLift hp hjac φ hφ).constant = p :=
   (isPFrame_iff_constant_eq _).mp (isPFrame_ofFrobeniusLift hp hjac φ hφ)
@@ -133,7 +142,7 @@ variable {S' : Type*} [CommRing S'] {hp' : IsRegular (p : S')} {hjac' : (p : S')
 
 variable {hp hjac φ hφ} in
 /-- A ring homomorphism intertwining the Frobenius lifts is a strict homomorphism of the
-`p`-frames `ofFrobeniusLift`. -/
+{lean}`p`-frames {name}`ofFrobeniusLift`. -/
 noncomputable def Hom.ofFrobeniusLift (f : S →+* S') (hf : ∀ s, f (φ s) = φ' (f s)) :
     Hom (ofFrobeniusLift hp hjac φ hφ) (ofFrobeniusLift hp' hjac' φ' hφ') where
   toRingHom := f
@@ -161,14 +170,15 @@ section WittVector
 
 variable (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] [CharP R p] [PerfectRing R p]
 
-/-- The Witt frame `(W(R), p W(R), F, F / p)` of a perfect ring `R` of characteristic `p`. Its
-ideal is the image `V W(R)` of the Verschiebung, and its divided Frobenius is the inverse of the
-Verschiebung (`TauCeti.DisplayFrame.wittVector_divFrobenius_verschiebung`). -/
+/-- The Witt frame $`(W(R), p W(R), F, F / p)` of a perfect ring {lean}`R` of characteristic
+{lean}`p`. Its ideal is the image $`V W(R)` of the Verschiebung, and its divided Frobenius is the
+inverse of the Verschiebung ({forward}`TauCeti.DisplayFrame.wittVector_divFrobenius_verschiebung`).
+-/
 noncomputable def wittVector : DisplayFrame p (Ideal.span {(p : WittVector p R)}) :=
   ofFrobeniusLift (isRegular_iff_mem_nonZeroDivisors.mpr WittVector.p_mem_nonZeroDivisors)
     WittVector.p_mem_jacobson WittVector.frobenius (WittVector.isFrobeniusLift_frobenius p R)
 
-/-- The Witt frame is the `p`-frame `ofFrobeniusLift` of the Witt-vector Frobenius. -/
+/-- The Witt frame is the {lean}`p`-frame {name}`ofFrobeniusLift` of the Witt-vector Frobenius. -/
 theorem wittVector_eq_ofFrobeniusLift :
     wittVector p R =
       ofFrobeniusLift (isRegular_iff_mem_nonZeroDivisors.mpr WittVector.p_mem_nonZeroDivisors)
@@ -180,18 +190,18 @@ theorem wittVector_eq_ofFrobeniusLift :
 theorem wittVector_frobenius : (wittVector p R).frobenius = WittVector.frobenius :=
   (rfl)
 
-/-- The Witt frame is a `p`-frame. -/
+/-- The Witt frame is a {lean}`p`-frame. -/
 theorem isPFrame_wittVector : (wittVector p R).IsPFrame :=
   isPFrame_ofFrobeniusLift ..
 
-/-- The frame constant of the Witt frame is `p`. -/
+/-- The frame constant of the Witt frame is {lean}`p`. -/
 @[simp]
 theorem constant_wittVector : (wittVector p R).constant = p :=
   constant_ofFrobeniusLift ..
 
 variable {p R}
 
-/-- The divided Frobenius of the Witt frame sends `p a` to `F a`. -/
+/-- The divided Frobenius of the Witt frame sends $`p a` to $`F(a)`. -/
 @[simp]
 theorem wittVector_divFrobenius_natCast_mul (a : WittVector p R) :
     (wittVector p R).divFrobenius
@@ -199,12 +209,12 @@ theorem wittVector_divFrobenius_natCast_mul (a : WittVector p R) :
         WittVector.frobenius a :=
   ofFrobeniusLift_divFrobenius_natCast_mul ..
 
-/-- The divided Frobenius of the Witt frame is determined by `p φ₁ x = F x`. -/
+/-- The divided Frobenius of the Witt frame is determined by $`p \varphi_1 x = F x`. -/
 theorem natCast_mul_wittVector_divFrobenius (x : Ideal.span {(p : WittVector p R)}) :
     p * (wittVector p R).divFrobenius x = WittVector.frobenius (x : WittVector p R) :=
   natCast_mul_ofFrobeniusLift_divFrobenius ..
 
-/-- The divided Frobenius of the Witt frame inverts the Verschiebung: `φ₁ (V x) = x`. -/
+/-- The divided Frobenius of the Witt frame inverts the Verschiebung: $`\varphi_1(V(x)) = x`. -/
 @[simp]
 theorem wittVector_divFrobenius_verschiebung (x : WittVector p R) :
     (wittVector p R).divFrobenius
@@ -224,9 +234,9 @@ section PowerSeries
 
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type u} [CommRing A]
 
-/-- The `p`-frame `(A⟦u⟧, p A⟦u⟧, φ, φ / p)`, where `φ` applies a Frobenius lift `σ` of `A` to the
-coefficients and sends `u` to `u ^ p`, for a ring `A` in which `p` is a non-zero-divisor lying in
-the Jacobson radical. -/
+/-- The {lean}`p`-frame $`(A[[u]], p A[[u]], \varphi, \varphi / p)`, where $`\varphi` applies a
+Frobenius lift {lean}`σ` of {lean}`A` to the coefficients and sends $`u` to $`u^p`, for a ring
+{lean}`A` in which {lean}`p` is a non-zero-divisor lying in the Jacobson radical. -/
 noncomputable def powerSeries (hpA : IsRegular (p : A)) (hjac : (p : A) ∈ Ring.jacobson A)
     (σ : A →+* A) (hσ : DeltaRing.IsFrobeniusLift p σ) :
     DisplayFrame p (Ideal.span {(p : A⟦X⟧)}) :=
@@ -239,7 +249,7 @@ noncomputable def powerSeries (hpA : IsRegular (p : A)) (hjac : (p : A) ∈ Ring
 variable (hpA : IsRegular (p : A)) (hjac : (p : A) ∈ Ring.jacobson A) (σ : A →+* A)
   (hσ : DeltaRing.IsFrobeniusLift p σ)
 
-/-- The power-series frame is the `p`-frame `ofFrobeniusLift` of its Frobenius lift. -/
+/-- The power-series frame is the {lean}`p`-frame {name}`ofFrobeniusLift` of its Frobenius lift. -/
 theorem powerSeries_eq_ofFrobeniusLift (hp' : IsRegular (p : A⟦X⟧))
     (hjac' : (p : A⟦X⟧) ∈ Ring.jacobson A⟦X⟧) :
     powerSeries hpA hjac σ hσ =
@@ -248,8 +258,8 @@ theorem powerSeries_eq_ofFrobeniusLift (hp' : IsRegular (p : A⟦X⟧))
         hσ.powerSeries :=
   (rfl)
 
-/-- The Frobenius of `powerSeries` applies `σ` to the coefficients and substitutes `u ^ p` for
-`u`. -/
+/-- The Frobenius of {name}`powerSeries` applies {lean}`σ` to the coefficients and substitutes
+$`u^p` for $`u`. -/
 theorem powerSeries_frobenius_apply (f : A⟦X⟧) :
     (powerSeries hpA hjac σ hσ).frobenius f =
       PowerSeries.map σ (PowerSeries.expand p hp.out.ne_zero f) :=
@@ -265,16 +275,17 @@ theorem powerSeries_frobenius_X :
     (powerSeries hpA hjac σ hσ).frobenius PowerSeries.X = PowerSeries.X ^ p := by
   rw [powerSeries_frobenius_apply, PowerSeries.expand_X, map_pow, PowerSeries.map_X]
 
-/-- The power-series frame `A⟦u⟧` is a `p`-frame. -/
+/-- The power-series frame $`A[[u]]` is a {lean}`p`-frame. -/
 theorem isPFrame_powerSeries : (powerSeries hpA hjac σ hσ).IsPFrame :=
   isPFrame_ofFrobeniusLift ..
 
-/-- The frame constant of the power-series frame `A⟦u⟧` is `p`. -/
+/-- The frame constant of the power-series frame $`A[[u]]` is {lean}`p`. -/
 @[simp]
 theorem constant_powerSeries : (powerSeries hpA hjac σ hσ).constant = p :=
   constant_ofFrobeniusLift ..
 
-/-- The reduction `u ↦ 0`, a strict homomorphism from the frame `A⟦u⟧` to the frame `A`. -/
+/-- The reduction $`u \mapsto 0`, a strict homomorphism from the frame $`A[[u]]` to the frame
+{lean}`A`. -/
 noncomputable def powerSeriesConstantCoeff :
     Hom (powerSeries hpA hjac σ hσ) (ofFrobeniusLift hpA hjac σ hσ) :=
   Hom.ofFrobeniusLift PowerSeries.constantCoeff fun f ↦ by
@@ -285,7 +296,8 @@ theorem coe_powerSeriesConstantCoeff :
     ⇑(powerSeriesConstantCoeff hpA hjac σ hσ) = PowerSeries.constantCoeff :=
   (rfl)
 
-/-- The divided Frobenius of `powerSeries` sends `p f` to `φ f`; in particular `p u ↦ u ^ p`. -/
+/-- The divided Frobenius of {name}`powerSeries` sends $`p f` to $`\varphi f`; in particular
+$`p u \mapsto u^p`. -/
 @[simp]
 theorem powerSeries_divFrobenius_natCast_mul (f : A⟦X⟧) :
     (powerSeries hpA hjac σ hσ).divFrobenius
@@ -293,7 +305,7 @@ theorem powerSeries_divFrobenius_natCast_mul (f : A⟦X⟧) :
         (powerSeries hpA hjac σ hσ).frobenius f :=
   ofFrobeniusLift_divFrobenius_natCast_mul ..
 
-/-- The divided Frobenius of `powerSeries` is determined by `p φ₁ x = φ x`. -/
+/-- The divided Frobenius of {name}`powerSeries` is determined by $`p \varphi_1 x = \varphi x`. -/
 theorem natCast_mul_powerSeries_divFrobenius (x : Ideal.span {(p : A⟦X⟧)}) :
     p * (powerSeries hpA hjac σ hσ).divFrobenius x = (powerSeries hpA hjac σ hσ).frobenius x :=
   natCast_mul_ofFrobeniusLift_divFrobenius ..
@@ -304,8 +316,9 @@ section WittVectorPowerSeries
 
 variable (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] [CharP R p] [PerfectRing R p]
 
-/-- The Breuil–Kisin frame `(W(R)⟦u⟧, p W(R)⟦u⟧, φ, φ / p)` of a perfect ring `R` of
-characteristic `p`, with `φ` the Witt-vector Frobenius on coefficients and `φ(u) = u ^ p`. -/
+/-- The Breuil–Kisin frame $`(W(R)[[u]], p W(R)[[u]], \varphi, \varphi / p)` of a perfect ring
+{lean}`R` of characteristic {lean}`p`, with $`\varphi` the Witt-vector Frobenius on coefficients and
+$`\varphi(u) = u^p`. -/
 noncomputable def wittVectorPowerSeries : DisplayFrame p (Ideal.span {(p : (WittVector p R)⟦X⟧)}) :=
   powerSeries (isRegular_iff_mem_nonZeroDivisors.mpr WittVector.p_mem_nonZeroDivisors)
     WittVector.p_mem_jacobson WittVector.frobenius (WittVector.isFrobeniusLift_frobenius p R)
@@ -318,17 +331,17 @@ theorem wittVectorPowerSeries_eq_powerSeries :
         (WittVector.isFrobeniusLift_frobenius p R) :=
   (rfl)
 
-/-- The Breuil–Kisin frame `W(R)⟦u⟧` is a `p`-frame. -/
+/-- The Breuil–Kisin frame $`W(R)[[u]]` is a {lean}`p`-frame. -/
 theorem isPFrame_wittVectorPowerSeries : (wittVectorPowerSeries p R).IsPFrame :=
   isPFrame_powerSeries ..
 
-/-- The frame constant of the Breuil–Kisin frame `W(R)⟦u⟧` is `p`. -/
+/-- The frame constant of the Breuil–Kisin frame $`W(R)[[u]]` is {lean}`p`. -/
 @[simp]
 theorem constant_wittVectorPowerSeries : (wittVectorPowerSeries p R).constant = p :=
   constant_powerSeries ..
 
 /-- The Frobenius of the Breuil–Kisin frame applies the Witt-vector Frobenius to the coefficients
-and substitutes `u ^ p` for `u`. -/
+and substitutes $`u^p` for $`u`. -/
 theorem wittVectorPowerSeries_frobenius_apply (f : (WittVector p R)⟦X⟧) :
     (wittVectorPowerSeries p R).frobenius f =
       PowerSeries.map WittVector.frobenius (PowerSeries.expand p (Fact.out : p.Prime).ne_zero f) :=
@@ -345,8 +358,8 @@ theorem wittVectorPowerSeries_frobenius_X :
     (wittVectorPowerSeries p R).frobenius PowerSeries.X = PowerSeries.X ^ p :=
   powerSeries_frobenius_X ..
 
-/-- The reduction `u ↦ 0`, a strict homomorphism from the Breuil–Kisin frame `W(R)⟦u⟧` to the
-Witt frame `W(R)`. -/
+/-- The reduction $`u \mapsto 0`, a strict homomorphism from the Breuil–Kisin frame $`W(R)[[u]]` to
+the Witt frame $`W(R)`. -/
 noncomputable def wittVectorPowerSeriesConstantCoeff :
     Hom (wittVectorPowerSeries p R) (wittVector p R) :=
   powerSeriesConstantCoeff ..
@@ -356,7 +369,7 @@ theorem coe_wittVectorPowerSeriesConstantCoeff :
     ⇑(wittVectorPowerSeriesConstantCoeff p R) = PowerSeries.constantCoeff :=
   (rfl)
 
-/-- The divided Frobenius of the Breuil–Kisin frame sends `p f` to `φ f`. -/
+/-- The divided Frobenius of the Breuil–Kisin frame sends $`p f` to $`\varphi f`. -/
 @[simp]
 theorem wittVectorPowerSeries_divFrobenius_natCast_mul (f : (WittVector p R)⟦X⟧) :
     (wittVectorPowerSeries p R).divFrobenius
@@ -364,13 +377,14 @@ theorem wittVectorPowerSeries_divFrobenius_natCast_mul (f : (WittVector p R)⟦X
         (wittVectorPowerSeries p R).frobenius f :=
   powerSeries_divFrobenius_natCast_mul ..
 
-/-- The divided Frobenius of the Breuil–Kisin frame is determined by `p φ₁ x = φ x`. -/
+/-- The divided Frobenius of the Breuil–Kisin frame is determined by $`p \varphi_1 x = \varphi x`.
+-/
 theorem natCast_mul_wittVectorPowerSeries_divFrobenius
     (x : Ideal.span {(p : (WittVector p R)⟦X⟧)}) :
     p * (wittVectorPowerSeries p R).divFrobenius x = (wittVectorPowerSeries p R).frobenius x :=
   natCast_mul_powerSeries_divFrobenius ..
 
-/-- The divided Frobenius of the Breuil–Kisin frame sends `p u` to `u ^ p`. -/
+/-- The divided Frobenius of the Breuil–Kisin frame sends $`p u` to $`u^p`. -/
 theorem wittVectorPowerSeries_divFrobenius_natCast_mul_X :
     (wittVectorPowerSeries p R).divFrobenius
       ⟨(p : (WittVector p R)⟦X⟧) * PowerSeries.X,

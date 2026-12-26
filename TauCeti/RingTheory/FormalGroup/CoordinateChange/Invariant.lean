@@ -13,53 +13,61 @@ import TauCeti.Algebra.Algebra.Rat
 import TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial
 import TauCeti.RingTheory.FormalGroup.Logarithm.InfiniteHeight
 import TauCeti.RingTheory.Localization.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant ideals of the Lazard ring
 
-An ideal `I` of the Lazard ring `L` is **invariant** under the Hopf algebroid
-`(L, Γ) = (L, L[b₁, b₂, …])` of strict coordinate changes when its extensions to `Γ` along the
-right unit `η_R` and the left unit `η_L = C` agree: `η_R(I) Γ = η_L(I) Γ`. The height ideals
-`I_(p, n)` and their union `I_(p, ∞)` are invariant
-(`TauCeti.LazardRing.map_rightUnit_heightIdeal`,
-`TauCeti.LazardRing.map_rightUnit_iSup_heightIdeal`). Landweber's classification says that, for
-each prime `p`, the ideals `I_(p, n)` for `1 ≤ n ≤ ∞` are the homogeneous invariant prime ideals
-meeting `ℤ` in `(p)`, and that `0` is the only homogeneous invariant prime ideal meeting `ℤ` in `0`.
-This file proves the two extreme cases of that classification, for all ideals, homogeneous and
-prime or not:
+An ideal $`I` of the Lazard ring $`L` is *invariant* under the Hopf algebroid
+$`(L, \Gamma) = (L, L[b_1, b_2, \ldots])` of strict coordinate changes when its extensions to
+$`\Gamma` along the right unit $`\eta_R` and the left unit $`\eta_L = C` agree:
+$`\eta_R(I) \Gamma = \eta_L(I) \Gamma`. The height ideals $`I_{p, n}` and their union
+$`I_{p, \infty}` are invariant ({name}`TauCeti.LazardRing.map_rightUnit_heightIdeal`,
+{name}`TauCeti.LazardRing.map_rightUnit_iSup_heightIdeal`). Landweber's classification says that,
+for each prime $`p`, the ideals $`I_{p, n}` for $`1 \le n \le \infty` are the homogeneous invariant
+prime ideals meeting $`\mathbb{Z}` in $`(p)`, and that $`0` is the only homogeneous invariant prime
+ideal meeting $`\mathbb{Z}` in $`0`. This file proves the two extreme cases of that classification,
+for all ideals, homogeneous and prime or not:
 
-* an invariant ideal meeting `ℤ` in `0` is `0`
-  (`TauCeti.LazardRing.eq_bot_of_map_rightUnit_eq_map_C`);
-* for a prime `p`, a proper invariant ideal containing `I_(p, ∞)` is `I_(p, ∞)`
-  (`TauCeti.LazardRing.eq_iSup_heightIdeal_of_map_rightUnit_eq_map_C`).
+* an invariant ideal meeting $`\mathbb{Z}` in $`0` is $`0`
+  ({forward}`TauCeti.LazardRing.eq_bot_of_map_rightUnit_eq_map_C`);
+* for a prime $`p`, a proper invariant ideal containing $`I_{p, \infty}` is $`I_{p, \infty}`
+  ({forward}`TauCeti.LazardRing.eq_iSup_heightIdeal_of_map_rightUnit_eq_map_C`).
 
-The intermediate heights, which rest on the invariants of `L / I_(p, n)`, are not treated here.
+The intermediate heights, which rest on the invariants of $`L / I_{p, n}`, are not treated here.
 
-Since `Γ` corepresents strict isomorphisms of commutative formal group laws, an invariant ideal has
-the same extension along the classifying maps `f, g : L →+* R` of any two strictly isomorphic
-laws over `R` (`TauCeti.LazardRing.map_eq_map_of_isStrict`). When the law classified by `f` is
-strictly isomorphic to the additive law, classified by the augmentation `ε : L →+* ℤ`, the
-extension of `I` along `f` is the extension of the ideal `ε(I)` of `ℤ`
-(`TauCeti.LazardRing.map_eq_map_augmentation_of_isStrict`). Two kinds of law are strictly
-isomorphic to the additive law: every commutative law over a `ℚ`-algebra, by its logarithm, and
-every commutative law with `[p]_F = 0` for a prime `p`, by its normalised logarithm. The two cases
-above apply this to the base changes of the universal law to `L ⊗ ℚ` and to `L / I_(p, ∞)`.
+Since $`\Gamma` corepresents strict isomorphisms of commutative formal group laws, an invariant
+ideal has the same extension along the classifying maps $`f, g` (ring homomorphisms from $`L` to
+$`R`) of any two strictly isomorphic laws over $`R`
+({forward}`TauCeti.LazardRing.map_eq_map_of_isStrict`). When the law classified by $`f` is strictly
+isomorphic to the additive law, classified by the augmentation $`\varepsilon`
+({name}`TauCeti.LazardRing.augmentation`, a ring homomorphism from $`L` to $`\mathbb{Z}`), the
+extension of $`I` along $`f` is the extension of the ideal $`\varepsilon(I)` of $`\mathbb{Z}`
+({forward}`TauCeti.LazardRing.map_eq_map_augmentation_of_isStrict`). Two kinds of law are strictly
+isomorphic to the additive law: every commutative law over a $`\mathbb{Q}`-algebra, by its
+logarithm, and every commutative law with $`[p]_F = 0` for a prime $`p`, by its normalised
+logarithm. The two cases above apply this to the base changes of the universal law to
+$`L \otimes \mathbb{Q}` and to $`L / I_{p, \infty}`.
 
 ## Main results
 
-* `TauCeti.LazardRing.map_eq_map_of_smul_eq`, `TauCeti.LazardRing.map_eq_map_of_isStrict`: an
-  invariant ideal has the same extension along the classifying maps of strictly isomorphic laws.
-* `TauCeti.LazardRing.map_eq_map_augmentation_of_isStrict`: comparison with the additive law.
-* `TauCeti.LazardRing.eq_bot_of_map_rightUnit_eq_map_C`: an invariant ideal meeting `ℤ` in `0`
-  is `0`.
-* `TauCeti.LazardRing.eq_iSup_heightIdeal_of_map_rightUnit_eq_map_C`: a proper invariant ideal
-  containing `I_(p, ∞)` is `I_(p, ∞)`.
+* {forward}`TauCeti.LazardRing.map_eq_map_of_smul_eq`,
+  {forward}`TauCeti.LazardRing.map_eq_map_of_isStrict`: an invariant ideal has the same extension
+  along the classifying maps of strictly isomorphic laws.
+* {forward}`TauCeti.LazardRing.map_eq_map_augmentation_of_isStrict`: comparison with the additive
+  law.
+* {forward}`TauCeti.LazardRing.eq_bot_of_map_rightUnit_eq_map_C`: an invariant ideal meeting
+  $`\mathbb{Z}` in $`0` is $`0`.
+* {forward}`TauCeti.LazardRing.eq_iSup_heightIdeal_of_map_rightUnit_eq_map_C`: a proper invariant
+  ideal containing $`I_{p, \infty}` is $`I_{p, \infty}`.
 
 ## References
 
-* P. S. Landweber, *Annihilator ideals and primitive elements in complex bordism*, Illinois J.
+* P. S. Landweber, _Annihilator ideals and primitive elements in complex bordism_, Illinois J.
   Math. 17 (1973), 273–284.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Theorem 1.3.16 and
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Theorem 1.3.16 and
   Theorem 4.3.2.
 -/
 
@@ -71,10 +79,12 @@ open MvPolynomial (C)
 
 variable {R : Type*} [CommRing R]
 
-/-- **Invariant ideals do not see strict coordinate changes.** Let `I` be an ideal of the Lazard
-ring whose extensions along the two units of `(L, L[b₁, b₂, …])` agree. If a strict coordinate `φ`
-over `R` changes the law classified by `f : L →+* R` into the law classified by `g`, then `I` has
-the same extension along `f` and along `g`. -/
+/-- *Invariant ideals do not see strict coordinate changes.* Let {lean}`I` be an ideal of the Lazard
+ring whose extensions along the two units of $`(L, L[b_1, b_2, \ldots])` agree. If a strict
+coordinate {lean}`φ` over {lean}`R` changes the law classified by $`f` (a ring homomorphism from
+$`L` to $`R`) into the law classified by {lean}`g`, then {lean}`I` has the same extension along
+{lean}`f` and along {lean}`g`.
+-/
 theorem map_eq_map_of_smul_eq {I : Ideal LazardRing} (hI : I.map rightUnit = I.map C)
     {f g : LazardRing →+* R} (φ : FormalCoordinate R) (hφ : FormalCoordinate.linearCoeff φ = 1)
     (h : φ • formalGroup.map f = formalGroup.map g) : I.map f = I.map g := by
@@ -89,20 +99,21 @@ theorem map_eq_map_of_smul_eq {I : Ideal LazardRing} (hI : I.map rightUnit = I.m
     exact hom_ext ((map_lift _).trans h)
   rw [← hC, ← hR, ← Ideal.map_map, ← Ideal.map_map, hI]
 
-/-- **Invariant ideals have the same extension along strictly isomorphic laws.** If `I` is an ideal
-of the Lazard ring whose extensions along the two units of `(L, L[b₁, b₂, …])` agree, and the laws
-classified by `f, g : L →+* R` are strictly isomorphic, then `I` has the same extension along `f`
-and along `g`. -/
+/-- *Invariant ideals have the same extension along strictly isomorphic laws.* If {lean}`I` is an
+ideal of the Lazard ring whose extensions along the two units of $`(L, L[b_1, b_2, \ldots])` agree,
+and the laws classified by $`f, g` (ring homomorphisms from $`L` to $`R`) are strictly isomorphic,
+then {lean}`I` has the same extension along {lean}`f` and along {lean}`g`. -/
 theorem map_eq_map_of_isStrict {I : Ideal LazardRing} (hI : I.map rightUnit = I.map C)
     {f g : LazardRing →+* R} (e : FormalGroupIso (formalGroup.map f) (formalGroup.map g))
     [e.IsStrict] : I.map f = I.map g :=
   map_eq_map_of_smul_eq hI e.toFormalCoordinate e.linearCoeff_toFormalCoordinate
     e.toFormalCoordinate_smul
 
-/-- **Comparison with the additive law.** If `I` is an ideal of the Lazard ring whose extensions
-along the two units of `(L, L[b₁, b₂, …])` agree, and the law classified by `f : L →+* R` is
-strictly isomorphic to the additive law, then the extension of `I` along `f` is the extension to
-`R` of the ideal `ε(I)` of `ℤ`, where `ε` is the augmentation. -/
+/-- *Comparison with the additive law.* If {lean}`I` is an ideal of the Lazard ring whose extensions
+along the two units of $`(L, L[b_1, b_2, \ldots])` agree, and the law classified by $`f` (a ring
+homomorphism from $`L` to $`R`) is strictly isomorphic to the additive law, then the extension of
+{lean}`I` along {lean}`f` is the extension to {lean}`R` of the ideal $`\varepsilon(I)` of
+$`\mathbb{Z}`, where $`\varepsilon` is the augmentation. -/
 theorem map_eq_map_augmentation_of_isStrict {I : Ideal LazardRing}
     (hI : I.map rightUnit = I.map C) {f : LazardRing →+* R}
     (e : FormalGroupIso (formalGroup.map f) FormalGroup.𝔾ₐ) [e.IsStrict] :
@@ -111,9 +122,9 @@ theorem map_eq_map_augmentation_of_isStrict {I : Ideal LazardRing}
   refine map_eq_map_of_smul_eq hI e.toFormalCoordinate e.linearCoeff_toFormalCoordinate ?_
   rw [e.toFormalCoordinate_smul, ← FormalGroup.map_comp, map_augmentation, FormalGroup.map_𝔾ₐ]
 
-/-- **An invariant ideal of the Lazard ring meeting `ℤ` in `0` is `0`.** If the extensions of an
-ideal `I` of `L` along the two units of `(L, L[b₁, b₂, …])` agree and `I` contains no nonzero
-integer, then `I = 0`. -/
+/-- *An invariant ideal of the Lazard ring meeting $`\mathbb{Z}` in $`0` is $`0`.* If the extensions
+of an ideal {lean}`I` of $`L` along the two units of $`(L, L[b_1, b_2, \ldots])` agree and {lean}`I`
+contains no nonzero integer, then $`I = 0`. -/
 theorem eq_bot_of_map_rightUnit_eq_map_C {I : Ideal LazardRing} (hI : I.map rightUnit = I.map C)
     (hZ : I.comap (algebraMap ℤ LazardRing) = ⊥) : I = ⊥ := by
   -- `S = L ⊗ ℚ`, the localization of `L` at the nonzero integers. Over `S` the logarithm is a
@@ -146,10 +157,10 @@ theorem eq_bot_of_map_rightUnit_eq_map_C {I : Ideal LazardRing} (hI : I.map righ
       (by simpa using hunit ⟨n, mem_nonZeroDivisors_of_ne_zero hn0⟩)
   rwa [hJ, Ideal.map_bot, Ideal.map_eq_bot_iff_of_injective (IsLocalization.injective S hM)] at heq
 
-/-- **A proper invariant ideal of the Lazard ring containing `I_(p, ∞)` is `I_(p, ∞)`.** Let `p`
-be a prime and `I` a proper ideal of `L` containing the union `I_(p, ∞)` of the height ideals of
-the universal law, whose extensions along the two units of `(L, L[b₁, b₂, …])` agree. Then
-`I = I_(p, ∞)`. -/
+/-- *A proper invariant ideal of the Lazard ring containing $`I_{p, \infty}` is $`I_{p, \infty}`.*
+Let {lean}`p` be a prime and {lean}`I` a proper ideal of $`L` containing the union $`I_{p, \infty}`
+of the height ideals of the universal law, whose extensions along the two units of
+$`(L, L[b_1, b_2, \ldots])` agree. Then $`I = I_{p, \infty}`. -/
 theorem eq_iSup_heightIdeal_of_map_rightUnit_eq_map_C {p : ℕ} (hp : p.Prime)
     {I : Ideal LazardRing} (hI : I.map rightUnit = I.map C)
     (hle : ⨆ n, formalGroup.heightIdeal p n ≤ I) (hne : I ≠ ⊤) :

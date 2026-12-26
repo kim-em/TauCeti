@@ -7,68 +7,76 @@ module
 
 public import TauCeti.RingTheory.DisplayFrame.Relative.Window
 public import TauCeti.RingTheory.DisplayFrame.Tilde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Displays over a frame
 
-Let `(S, I, φ, φ₁)` be a frame (`TauCeti.DisplayFrame`) with frame constant `θ`. A *display* over
-it (`TauCeti.DisplayFrame.Display`) is a normal pair `(M, M₁)` (`TauCeti.NormalPair`) together with
-an isomorphism `Ψ : τ M₁ ≅ M` from its tilde module (`TauCeti.DisplayFrame.Tilde`). Over the
-Dieudonné frame of a complete Noetherian local ring with perfect residue field of characteristic
-`p` they are the Dieudonné displays, which classify `p`-divisible groups over that ring (Lau,
-Theorem A).
+Let $`(S, I, \varphi, \varphi_1)` be a frame ({name}`TauCeti.DisplayFrame`) with frame constant
+$`\theta`. A _display_ over it ({forward}`TauCeti.DisplayFrame.Display`) is a normal pair
+$`(M, M_1)` ({name}`TauCeti.NormalPair`) together with an isomorphism $`\Psi : \tau M_1 \cong M`
+from its tilde module ({name}`TauCeti.DisplayFrame.Tilde`). Over the Dieudonné frame of a complete
+Noetherian local ring with perfect residue field of characteristic $`p` they are the Dieudonné
+displays, which classify $`p`-divisible groups over that ring (Lau, Theorem A).
 
-Composing `Ψ` with the generators `[y]` and `[x]₁` of `τ M₁` gives `φ`-semilinear maps
-`Φ : M → M` and `Φ₁ : M₁ → M` (`TauCeti.DisplayFrame.Display.frobenius`,
-`TauCeti.DisplayFrame.Display.divFrobenius`), with `Φ₁ (a • y) = φ₁ a • Φ y` for `a ∈ I`,
-`Φ x = θ • Φ₁ x` on `M₁`, and the image of `Φ₁` generating `M`. Conversely such a pair of maps
-comes from a unique display (`TauCeti.DisplayFrame.Display.ofDivFrobenius`): by the universal
-property of `τ M₁` it induces a map `τ M₁ → M`, which is onto because the image of `Φ₁` generates
-`M`, hence an isomorphism because `τ M₁` and `M` are isomorphic finite modules over a commutative
-ring (`TauCeti.NormalPair.bijective_tildeLift_iff`). In other words, displays are the windows
-(`TauCeti.RelativeDisplayFrame.Window`) over the frame on normal pairs
-(`TauCeti.DisplayFrame.Display.toWindow`, `TauCeti.DisplayFrame.Display.ofWindow`).
+Composing $`\Psi` with the generators $`[y]` and $`[x]_1` of $`\tau M_1` gives $`\varphi`-semilinear
+maps $`\Phi : M \to M` and $`\Phi_1 : M_1 \to M` ({forward}`TauCeti.DisplayFrame.Display.frobenius`,
+{forward}`TauCeti.DisplayFrame.Display.divFrobenius`), with
+$`\Phi_1 (a \cdot y) = \varphi_1 a \cdot \Phi y` for $`a \in I`, $`\Phi x = \theta \cdot \Phi_1 x`
+on $`M_1`, and the image of $`\Phi_1` generating $`M`. Conversely such a pair of maps comes from a
+unique display ({forward}`TauCeti.DisplayFrame.Display.ofDivFrobenius`): by the universal property
+of $`\tau M_1` it induces a map $`\tau M_1 \to M`, which is onto because the image of $`\Phi_1`
+generates $`M`, hence an isomorphism because $`\tau M_1` and $`M` are isomorphic finite modules over
+a commutative ring ({name}`TauCeti.NormalPair.bijective_tildeLift_iff`). In other words, displays
+are the windows ({name}`TauCeti.RelativeDisplayFrame.Window`) over the frame on normal pairs
+({forward}`TauCeti.DisplayFrame.Display.toWindow`,
+{forward}`TauCeti.DisplayFrame.Display.ofWindow`).
 
-A morphism of displays (`TauCeti.DisplayFrame.Display.Hom`) is a morphism `f` of normal pairs with
-`f ∘ Ψ = Ψ' ∘ τ(f)`. Equivalently `f` commutes with the divided Frobenius
-(`TauCeti.DisplayFrame.Display.comp_tildeEquiv_eq_iff`), and then also with the Frobenius
-(`TauCeti.DisplayFrame.Display.Hom.map_frobenius`), so
-morphisms of displays are the homomorphisms of the associated windows
-(`TauCeti.DisplayFrame.Display.homEquiv`). Displays form a category with a faithful functor to
-normal pairs that reflects isomorphisms (`TauCeti.DisplayFrame.Display.forget`): a morphism of
-displays that is invertible as a map of normal pairs is an isomorphism of displays.
+A morphism of displays ({forward}`TauCeti.DisplayFrame.Display.Hom`) is a morphism $`f` of normal
+pairs with $`f \circ \Psi = \Psi' \circ \tau(f)`. Equivalently $`f` commutes with the divided
+Frobenius ({forward}`TauCeti.DisplayFrame.Display.comp_tildeEquiv_eq_iff`), and then also with the
+Frobenius ({forward}`TauCeti.DisplayFrame.Display.Hom.map_frobenius`), so morphisms of displays are
+the homomorphisms of the associated windows ({forward}`TauCeti.DisplayFrame.Display.homEquiv`).
+Displays form a category with a faithful functor to normal pairs that reflects isomorphisms
+({forward}`TauCeti.DisplayFrame.Display.forget`): a morphism of displays that is invertible as a map
+of normal pairs is an isomorphism of displays.
 
-Every frame carries two rank-one displays on `S`: `(S, I, φ, φ₁)` itself
-(`TauCeti.DisplayFrame.etaleDisplay`) and `M₁ = S` with `Φ₁ = φ` and `Φ = θ φ`
-(`TauCeti.DisplayFrame.multiplicativeDisplay`). In the contravariant normalization over the
-Dieudonné frame they are the displays of `ℚ_p/ℤ_p` and of `μ_{p^∞}`.
+Every frame carries two rank-one displays on $`S`: $`(S, I, \varphi, \varphi_1)` itself
+({forward}`TauCeti.DisplayFrame.etaleDisplay`) and $`M_1 = S` with $`\Phi_1 = \varphi` and
+$`\Phi = \theta \varphi` ({forward}`TauCeti.DisplayFrame.multiplicativeDisplay`). In the
+contravariant normalization over the Dieudonné frame they are the displays of
+$`\mathbb{Q}_p/\mathbb{Z}_p` and of $`\mu_{p^{\infty}}`.
 
 ## Main definitions
 
-* `TauCeti.DisplayFrame.Display F`: displays over a frame `F`.
-* `TauCeti.DisplayFrame.Display.frobenius`, `TauCeti.DisplayFrame.Display.divFrobenius`: the
-  maps `Φ` and `Φ₁`.
-* `TauCeti.DisplayFrame.Display.ofDivFrobenius`: the display with given `Φ₁` and `Φ`.
-* `TauCeti.DisplayFrame.Display.toWindow`, `TauCeti.DisplayFrame.Display.ofWindow`: displays as
-  windows over the frame.
-* `TauCeti.DisplayFrame.Display.Hom`: morphisms of displays, and the category of displays.
-* `TauCeti.DisplayFrame.Display.forget`: the forgetful functor to normal pairs.
-* `TauCeti.DisplayFrame.Display.isoMk`: an isomorphism of displays from an isomorphism of normal
-  pairs commuting with `Ψ`.
+* {forward}`TauCeti.DisplayFrame.Display` of $`F`: displays over a frame $`F`.
+* {forward}`TauCeti.DisplayFrame.Display.frobenius`,
+  {forward}`TauCeti.DisplayFrame.Display.divFrobenius`: the maps $`\Phi` and $`\Phi_1`.
+* {forward}`TauCeti.DisplayFrame.Display.ofDivFrobenius`: the display with given $`\Phi_1` and
+  $`\Phi`.
+* {forward}`TauCeti.DisplayFrame.Display.toWindow`,
+  {forward}`TauCeti.DisplayFrame.Display.ofWindow`: displays as windows over the frame.
+* {forward}`TauCeti.DisplayFrame.Display.Hom`: morphisms of displays, and the category of displays.
+* {forward}`TauCeti.DisplayFrame.Display.forget`: the forgetful functor to normal pairs.
+* {forward}`TauCeti.DisplayFrame.Display.isoMk`: an isomorphism of displays from an isomorphism of
+  normal pairs commuting with $`\Psi`.
 
 ## Main results
 
-* `TauCeti.DisplayFrame.Display.divFrobenius_smul`,
-  `TauCeti.DisplayFrame.Display.frobenius_eq_constant_smul`,
-  `TauCeti.DisplayFrame.Display.span_range_divFrobenius`: the relations satisfied by `Φ` and `Φ₁`.
-* `TauCeti.DisplayFrame.Display.ofWindow_toWindow`,
-  `TauCeti.DisplayFrame.Display.toWindow_ofWindow`: the two descriptions are inverse.
-* `TauCeti.DisplayFrame.Display.comp_tildeEquiv_eq_iff`: a map of normal pairs is a morphism of
-  displays exactly when it commutes with `Φ₁`.
+* {forward}`TauCeti.DisplayFrame.Display.divFrobenius_smul`,
+  {forward}`TauCeti.DisplayFrame.Display.frobenius_eq_constant_smul`,
+  {forward}`TauCeti.DisplayFrame.Display.span_range_divFrobenius`: the relations satisfied by
+  $`\Phi` and $`\Phi_1`.
+* {forward}`TauCeti.DisplayFrame.Display.ofWindow_toWindow`,
+  {forward}`TauCeti.DisplayFrame.Display.toWindow_ofWindow`: the two descriptions are inverse.
+* {forward}`TauCeti.DisplayFrame.Display.comp_tildeEquiv_eq_iff`: a map of normal pairs is a
+  morphism of displays exactly when it commutes with $`\Phi_1`.
 
 ## References
 
-* E. Lau, *Relations between Dieudonné displays and crystalline Dieudonné theory*, Algebra Number
+* E. Lau, _Relations between Dieudonné displays and crystalline Dieudonné theory_, Algebra Number
   Theory 8 (2014), §2A, p. 2214, and Definition 2.6, p. 2217.
 * M. Kisin, G. Pappas and R. Zhou, *Integral models of Shimura varieties with parahoric level
   structure, II*, §5.1.
@@ -86,10 +94,10 @@ namespace DisplayFrame
 
 variable {p : ℕ} {S : Type u} [CommRing S] {I : Ideal S} (F : DisplayFrame p I)
 
-/-- A *display* over a frame `(S, I, φ, φ₁)`: a normal pair `(M, M₁)` together with an
-isomorphism `Ψ : τ M₁ ≅ M` from its tilde module (Lau, §2A and Definition 2.6). -/
+/-- A _display_ over a frame $`(S, I, \varphi, \varphi_1)`: a normal pair $`(M, M_1)` together with
+an isomorphism $`\Psi : \tau M_1 \cong M` from its tilde module (Lau, §2A and Definition 2.6). -/
 structure Display extends NormalPair.{u, u} I where
-  /-- The isomorphism `Ψ : τ M₁ ≅ M`. -/
+  /-- The isomorphism $`\Psi : \tau M_1 \cong M`. -/
   tildeEquiv : F.Tilde submodule ≃ₗ[S] carrier
 
 namespace Display
@@ -101,11 +109,13 @@ instance : CoeSort F.Display (Type u) :=
 
 variable (D : F.Display)
 
-/-- The Frobenius `Φ : M → M` of a display, `y ↦ Ψ [y]`; it is `φ`-semilinear. -/
+/-- The Frobenius $`\Phi : M \to M` of a display, $`y \mapsto \Psi [y]`; it is
+$`\varphi`-semilinear. -/
 def frobenius : D →ₛₗ[F.frobenius] D :=
   D.tildeEquiv.toLinearMap ∘ₛₗ Tilde.mk F D.submodule
 
-/-- The divided Frobenius `Φ₁ : M₁ → M` of a display, `x ↦ Ψ [x]₁`; it is `φ`-semilinear. -/
+/-- The divided Frobenius $`\Phi_1 : M_1 \to M` of a display, $`x \mapsto \Psi [x]_1`; it is
+$`\varphi`-semilinear. -/
 def divFrobenius : D.submodule →ₛₗ[F.frobenius] D :=
   D.tildeEquiv.toLinearMap ∘ₛₗ Tilde.mk₁ F D.submodule
 
@@ -118,23 +128,24 @@ theorem tildeEquiv_mk₁ (x : D.submodule) :
     D.tildeEquiv (Tilde.mk₁ F D.submodule x) = D.divFrobenius x :=
   (rfl)
 
-/-- `Φ₁ (a • y) = φ₁ a • Φ y` for `a ∈ I`. -/
+/-- $`\Phi_1 (a \cdot y) = \varphi_1 a \cdot \Phi y` for $`a \in I`. -/
 theorem divFrobenius_smul (a : I) (y : D) (h : (a : S) • y ∈ D.submodule) :
     D.divFrobenius ⟨(a : S) • y, h⟩ = F.divFrobenius a • D.frobenius y := by
   rw [← tildeEquiv_mk₁, Tilde.mk₁_smul, map_smul, tildeEquiv_mk]
 
-/-- On `M₁` the Frobenius is the frame constant times the divided Frobenius: `Φ x = θ • Φ₁ x`. -/
+/-- On $`M_1` the Frobenius is the frame constant times the divided Frobenius:
+$`\Phi x = \theta \cdot \Phi_1 x`. -/
 theorem frobenius_eq_constant_smul (x : D.submodule) :
     D.frobenius x = F.constant • D.divFrobenius x := by
   rw [← tildeEquiv_mk, Tilde.mk_coe, map_smul, tildeEquiv_mk₁]
 
-/-- `Ψ` is the map `τ M₁ → M` induced by `Φ₁` and `Φ`. -/
+/-- $`\Psi` is the map $`\tau M_1 \to M` induced by $`\Phi_1` and $`\Phi`. -/
 theorem tildeEquiv_eq_lift :
     D.tildeEquiv.toLinearMap =
       Tilde.lift F D.submodule D.divFrobenius D.frobenius D.divFrobenius_smul :=
   Tilde.hom_ext F _ (fun x ↦ by simp) (fun y ↦ by simp)
 
-/-- The image of the divided Frobenius generates `M`. -/
+/-- The image of the divided Frobenius generates $`M`. -/
 theorem span_range_divFrobenius : Submodule.span S (Set.range D.divFrobenius) = ⊤ :=
   (D.bijective_tildeLift_iff F D.divFrobenius D.frobenius D.divFrobenius_smul).mp <| by
     rw [← D.tildeEquiv_eq_lift]
@@ -142,10 +153,11 @@ theorem span_range_divFrobenius : Submodule.span S (Set.range D.divFrobenius) = 
 
 /-! ### Displays from the divided Frobenius -/
 
-/-- The display on a normal pair `(M, M₁)` with given `φ`-semilinear maps `Φ₁ : M₁ → M` and
-`Φ : M → M` satisfying `Φ₁ (a • y) = φ₁ a • Φ y` for `a ∈ I`, when the image of `Φ₁` generates
-`M`: `Ψ` is the induced map `[x]₁ ↦ Φ₁ x`, `[y] ↦ Φ y`. Its body is exposed so that the
-display's underlying module is `M` by definition. -/
+/-- The display on a normal pair $`(M, M_1)` with given $`\varphi`-semilinear maps
+$`\Phi_1 : M_1 \to M` and $`\Phi : M \to M` satisfying
+$`\Phi_1 (a \cdot y) = \varphi_1 a \cdot \Phi y` for $`a \in I`, when the image of {lean}`Φ₁`
+generates $`M`: $`\Psi` is the induced map $`[x]_1 \mapsto \Phi_1 x`, $`[y] \mapsto \Phi y`. Its
+body is exposed so that the display's underlying module is $`M` by definition. -/
 @[expose]
 def ofDivFrobenius (X : NormalPair.{u, u} I) (Φ₁ : X.submodule →ₛₗ[F.frobenius] X)
     (Φ : X →ₛₗ[F.frobenius] X)
@@ -188,8 +200,8 @@ theorem ofDivFrobenius_divFrobenius_frobenius :
 
 /-! ### Displays as windows -/
 
-/-- A `φ`-semilinear map is semilinear over the Frobenius of the `ℤ`-frame
-`TauCeti.DisplayFrame.toRelativeDisplayFrame`, which is the same ring endomorphism. -/
+/-- A $`\varphi`-semilinear map is semilinear over the Frobenius of the $`\mathbb{Z}`-frame
+{name}`TauCeti.DisplayFrame.toRelativeDisplayFrame`, which is the same ring endomorphism. -/
 private def toRelativeSemilinearMap {M N : Type*} [AddCommGroup M] [Module S M] [AddCommGroup N]
     [Module S N] (g : M →ₛₗ[F.frobenius] N) :
     M →ₛₗ[(F.toRelativeDisplayFrame.frobenius : S →+* S)] N where
@@ -197,7 +209,7 @@ private def toRelativeSemilinearMap {M N : Type*} [AddCommGroup M] [Module S M] 
   map_add' := map_add g
   map_smul' s y := by simp
 
-/-- The window `(M, M₁, Φ, Φ₁)` over the frame attached to a display. -/
+/-- The window $`(M, M_1, \Phi, \Phi_1)` over the frame attached to a display. -/
 def toWindow : F.toRelativeDisplayFrame.Window D where
   submodule := D.submodule
   nonempty_normalDecomposition := ⟨D.exists_normalDecomposition.choose⟩
@@ -222,7 +234,7 @@ theorem toWindow_divFrobenius (x : D) (hx : x ∈ D.toWindow.submodule) :
   (rfl)
 
 /-- The display attached to a window over the frame whose submodule is that of a normal pair. Its
-body is exposed so that the display's underlying module is `M` by definition. -/
+body is exposed so that the display's underlying module is $`M` by definition. -/
 @[expose]
 def ofWindow (X : NormalPair.{u, u} I) (W : F.toRelativeDisplayFrame.Window X)
     (hW : W.submodule = X.submodule) : F.Display :=
@@ -276,10 +288,10 @@ theorem ofWindow_toWindow : ofWindow D.toNormalPair D.toWindow D.toWindow_submod
 
 /-! ### Morphisms of displays -/
 
-/-- A *morphism of displays* `(M, M₁, Ψ) → (M', M₁', Ψ')`: a morphism `f` of normal pairs with
-`f ∘ Ψ = Ψ' ∘ τ(f)`. -/
+/-- A _morphism of displays_ $`(M, M_1, \Psi) \to (M', M_1', \Psi')`: a morphism $`f` of normal
+pairs with $`f \circ \Psi = \Psi' \circ \tau(f)`. -/
 structure Hom (D D' : F.Display) extends NormalPair.Hom D.toNormalPair D'.toNormalPair where
-  /-- `f ∘ Ψ = Ψ' ∘ τ(f)`. -/
+  /-- $`f \circ \Psi = \Psi' \circ \tau(f)`. -/
   comp_tildeEquiv : toLinearMap ∘ₗ D.tildeEquiv.toLinearMap =
     D'.tildeEquiv.toLinearMap ∘ₗ Tilde.map F toLinearMap le_comap
 
@@ -293,9 +305,9 @@ theorem Hom.ext {f g : Hom D D'} (h : f.toLinearMap = g.toLinearMap) : f = g := 
   obtain rfl : f = g := h
   rfl
 
-/-- A linear map `f : M → M'` carrying `M₁` into `M₁'` commutes with `Ψ` exactly when it commutes
-with the divided Frobenius: `Φ₁' (f x) = f (Φ₁ x)` for `x ∈ M₁`. Such a map then also commutes
-with `Φ` (`TauCeti.DisplayFrame.Display.Hom.map_frobenius`). -/
+/-- A linear map $`f : M \to M'` carrying $`M_1` into $`M_1'` commutes with $`\Psi` exactly when it
+commutes with the divided Frobenius: $`\Phi_1'(f(x)) = f(\Phi_1(x))` for $`x \in M_1`. Such a map
+then also commutes with $`\Phi` ({forward}`TauCeti.DisplayFrame.Display.Hom.map_frobenius`). -/
 theorem comp_tildeEquiv_eq_iff (f : D →ₗ[S] D') (hf : D.submodule ≤ D'.submodule.comap f) :
     f ∘ₗ D.tildeEquiv.toLinearMap = D'.tildeEquiv.toLinearMap ∘ₗ Tilde.map F f hf ↔
       ∀ x : D.submodule, D'.divFrobenius ⟨f x, hf x.property⟩ = f (D.divFrobenius x) := by
@@ -340,9 +352,9 @@ def comp (g : Hom D' D'') (f : Hom D D') : Hom D D'' where
     intro x
     simp only [LinearMap.comp_apply, map_divFrobenius]
 
-/-- A morphism of displays whose underlying linear map has a two-sided inverse `g` that is a
-morphism of normal pairs has `g` as an inverse morphism of displays: `g` commutes with the divided
-Frobenius. -/
+/-- A morphism of displays whose underlying linear map has a two-sided inverse {lean}`g` that is a
+morphism of normal pairs has {lean}`g` as an inverse morphism of displays: {lean}`g` commutes with
+the divided Frobenius. -/
 def inv (f : Hom D D') (g : NormalPair.Hom D'.toNormalPair D.toNormalPair)
     (hgf : g.toLinearMap ∘ₗ f.toLinearMap = LinearMap.id)
     (hfg : f.toLinearMap ∘ₗ g.toLinearMap = LinearMap.id) : Hom D' D where
@@ -415,21 +427,21 @@ theorem homEquiv_symm_apply_toLinearMap
   (rfl)
 
 variable (D) in
-/-- `TauCeti.DisplayFrame.Display.homEquiv` sends the identity of a display to the identity of its
-window. -/
+/-- {name}`TauCeti.DisplayFrame.Display.homEquiv` sends the identity of a display to the identity of
+its window. -/
 @[simp]
 theorem homEquiv_id : homEquiv D D (𝟙 D) = RelativeDisplayFrame.Window.Hom.id D.toWindow :=
   RelativeDisplayFrame.Window.Hom.ext fun _ ↦ by simp
 
-/-- `TauCeti.DisplayFrame.Display.homEquiv` sends a composite of displays to the composite of the
-window homomorphisms. -/
+/-- {name}`TauCeti.DisplayFrame.Display.homEquiv` sends a composite of displays to the composite of
+the window homomorphisms. -/
 @[simp]
 theorem homEquiv_comp (f : D ⟶ D') (g : D' ⟶ D'') :
     homEquiv D D'' (f ≫ g) = (homEquiv D' D'' g).comp (homEquiv D D' f) :=
   RelativeDisplayFrame.Window.Hom.ext fun _ ↦ by simp
 
 variable (F) in
-/-- The forgetful functor `(M, M₁, Ψ) ↦ (M, M₁)` from displays to normal pairs. -/
+/-- The forgetful functor $`(M, M_1, \Psi) \mapsto (M, M_1)` from displays to normal pairs. -/
 @[expose, simps]
 def forget : F.Display ⥤ NormalPair.{u, u} I where
   obj D := D.toNormalPair
@@ -439,7 +451,7 @@ instance : (forget F).Faithful where
   map_injective h := hom_ext (congrArg NormalPair.Hom.toLinearMap h)
 
 /-- A morphism of displays that is an isomorphism of normal pairs is an isomorphism of displays,
-with inverse `TauCeti.DisplayFrame.Display.Hom.inv`. -/
+with inverse {name}`TauCeti.DisplayFrame.Display.Hom.inv`. -/
 instance : (forget F).ReflectsIsomorphisms where
   reflects {D D'} f hf := by
     obtain ⟨g, hgf, hfg⟩ := hf.out
@@ -448,8 +460,8 @@ instance : (forget F).ReflectsIsomorphisms where
     simp only [NormalPair.id_toLinearMap, forget_map] at hgf' hfg'
     exact ⟨f.inv g hgf' hfg', hom_ext hgf', hom_ext hfg'⟩
 
-/-- The isomorphism of displays given by an isomorphism `e` of the underlying normal pairs with
-`e ∘ Ψ = Ψ' ∘ τ(e)`. -/
+/-- The isomorphism of displays given by an isomorphism {lean}`e` of the underlying normal pairs
+with $`e \circ \Psi = \Psi' \circ \tau(e)`. -/
 def isoMk (e : D.toNormalPair ≅ D'.toNormalPair)
     (he : e.hom.toLinearMap ∘ₗ D.tildeEquiv.toLinearMap =
       D'.tildeEquiv.toLinearMap ∘ₗ Tilde.map F e.hom.toLinearMap e.hom.le_comap) :
@@ -474,11 +486,12 @@ end Display
 
 /-! ### The rank-one displays -/
 
-/-- The *étale display* of a frame: the frame `(S, I, φ, φ₁)` itself, with `M = S`, `M₁ = I`,
-`Φ = φ` and `Φ₁ = φ₁`, on the normal pair `(S, I)` with normal decomposition `S = 0 ⊕ S`. In the
-contravariant normalization over the Dieudonné frame of a complete Noetherian local ring with
-perfect residue field of characteristic `p` it is the display of `ℚ_p/ℤ_p`. Its body is exposed so
-that the underlying module is `S` by definition. -/
+/-- The _étale display_ of a frame: the frame $`(S, I, \varphi, \varphi_1)` itself, with $`M = S`,
+$`M_1 = I`, $`\Phi = \varphi` and $`\Phi_1 = \varphi_1`, on the normal pair $`(S, I)` with normal
+decomposition $`S = 0 \oplus S`. In the contravariant normalization over the Dieudonné frame of a
+complete Noetherian local ring with perfect residue field of characteristic {lean}`p` it is the
+display of $`\mathbb{Q}_p/\mathbb{Z}_p`. Its body is exposed so that the underlying module is
+{lean}`S` by definition. -/
 @[expose]
 def etaleDisplay : F.Display :=
   .ofWindow
@@ -507,12 +520,13 @@ theorem etaleDisplay_divFrobenius (a : I) : F.etaleDisplay.divFrobenius a = F.di
   exact (F.toRelativeDisplayFrame.toWindow_divFrobenius a _).trans
     (F.toRelativeDisplayFrame_divFrobenius a)
 
-/-- The *multiplicative display* of a frame: `M = M₁ = S` with `Φ₁ = φ` and `Φ = θ φ`, for `θ`
-the frame constant, on the normal pair `(S, S)` with normal decomposition `S = S ⊕ 0`. The relation
-`Φ₁ (a • y) = φ₁ a • Φ y` is the frame relation `φ a = θ φ₁ a`. In the contravariant normalization
-over the Dieudonné frame of a complete Noetherian local ring with perfect residue field of
-characteristic `p` it is the display of `μ_{p^∞}`. Its body is exposed so that the underlying module
-is `S` by definition. -/
+/-- The _multiplicative display_ of a frame: $`M = M_1 = S` with $`\Phi_1 = \varphi` and
+$`\Phi = \theta \varphi`, for $`\theta` the frame constant, on the normal pair $`(S, S)` with normal
+decomposition $`S = S \oplus 0`. The relation $`\Phi_1 (a \cdot y) = \varphi_1 a \cdot \Phi y` is
+the frame relation $`\varphi a = \theta \varphi_1 a`. In the contravariant normalization over the
+Dieudonné frame of a complete Noetherian local ring with perfect residue field of characteristic
+{lean}`p` it is the display of $`\mu_{p^{\infty}}`. Its body is exposed so that the underlying
+module is {lean}`S` by definition. -/
 @[expose]
 def multiplicativeDisplay : F.Display :=
   .ofDivFrobenius

@@ -6,30 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.DividedPowers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas on divided powers
 
-This file supplements `Mathlib.RingTheory.DividedPowers.Basic` with `simp` registration for
-basic `DividedPowers.dpow` evaluation rules, transport of `.dpow` along an ideal equality,
-divisibility of positive-degree divided powers on a principal ideal, and agreement criteria on ideal
-intersections.
+This file supplements {module}`Mathlib.RingTheory.DividedPowers.Basic` with {tactic}`simp`
+registration for basic {name}`DividedPowers.dpow` evaluation rules, transport of
+{name}`DividedPowers.dpow` along an ideal equality, divisibility of positive-degree divided powers
+on a principal ideal, and agreement criteria on ideal intersections.
 
 ## Main results
 
-* `DividedPowers.dpow_null`, `DividedPowers.dpow_zero`, `DividedPowers.dpow_one`,
-  `DividedPowers.dpow_eval_zero`: registered as `@[simp high]` lemmas.
-* `DividedPowers.dpow_eval_zero_eq_ite`: `hI.dpow n 0 = if n = 0 then 1 else 0` for arbitrary `n`.
-* `DividedPowers.eqRec_dpow`: transporting a `DividedPowers` structure along an ideal equality does
-  not change `.dpow`.
-* `DividedPowers.mul_dpow_eq_succ_mul`: `x * hI.dpow n x = (n + 1) * hI.dpow (n + 1) x` for
-  `x ∈ I`.
-* `DividedPowers.exists_dpow_eq_mul`: on a principal ideal `I = Ideal.span {x}`, every
-  positive-degree divided power `hI.dpow n x` (`n ≠ 0`) is a multiple of `x`.
-* `DividedPowers.coincide_on_inf`: if `I ⊓ J = I * J`, any divided power structures on `I` and on
-  `J` agree on `I ⊓ J`.
-* `DividedPowers.coincide_on_inf_bot_right`, `DividedPowers.coincide_on_inf_bot_left`: agreement of
-  any divided power structure with `dividedPowersBot A` on `I ⊓ ⊥` and `⊥ ⊓ J`.
+* {name}`DividedPowers.dpow_null`, {name}`DividedPowers.dpow_zero`, {name}`DividedPowers.dpow_one`,
+  {name}`DividedPowers.dpow_eval_zero`: registered as {attr}`@[simp high]` lemmas.
+* {forward}`DividedPowers.dpow_eval_zero_eq_ite`:
+  {lean}`∀ {A : Type _} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I) (n : ℕ), hI.dpow n 0 = if n = 0 then 1 else 0`
+  for arbitrary $`n`.
+* {forward}`DividedPowers.eqRec_dpow`: transporting a {name}`DividedPowers` structure along an ideal
+  equality does not change {name}`DividedPowers.dpow`.
+* {forward}`DividedPowers.mul_dpow_eq_succ_mul`:
+  {lean}`∀ {A : Type _} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I) (n : ℕ) (x : A), x * hI.dpow n x = (n + 1) * hI.dpow (n + 1) x`
+  for $`x \in I`.
+* {forward}`DividedPowers.exists_dpow_eq_mul`: on a principal ideal
+  {lean}`∀ {A : Type _} [CommSemiring A] (I : Ideal A) (x : A), I = Ideal.span {x} → I = Ideal.span {x}`,
+  every positive-degree divided power
+  {lean}`fun {A : Type _} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I) (n : ℕ) (x : A) => hI.dpow n x`
+  ($`n \ne 0`) is a multiple of $`x`.
+* {forward}`DividedPowers.coincide_on_inf`: if $`I \sqcap J = I \cdot J`, any divided power
+  structures on $`I` and on $`J` agree on $`I \sqcap J`.
+* {forward}`DividedPowers.coincide_on_inf_bot_right`,
+  {forward}`DividedPowers.coincide_on_inf_bot_left`: agreement of any divided power structure with
+  $`\operatorname{dividedPowersBot}(A)` on $`I \sqcap \bot` and $`\bot \sqcap J`.
 -/
 
 public section
@@ -38,7 +48,7 @@ namespace DividedPowers
 
 attribute [simp high] dpow_null dpow_zero dpow_one dpow_eval_zero
 
-/-- Evaluating `hI.dpow n` at `0` gives `1` in degree `0` and `0` in positive degree. -/
+/-- Evaluating {lean}`hI.dpow n` at $`0` gives $`1` in degree $`0` and $`0` in positive degree. -/
 @[simp]
 theorem dpow_eval_zero_eq_ite {A : Type*} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I)
     (n : ℕ) : hI.dpow n 0 = if n = 0 then 1 else 0 := by
@@ -46,21 +56,23 @@ theorem dpow_eval_zero_eq_ite {A : Type*} [CommSemiring A] {I : Ideal A} (hI : D
   · simp [I.zero_mem]
   · simp [hn]
 
-/-- Transporting a `DividedPowers` structure along an equality of ideals preserves `.dpow`. -/
+/-- Transporting a {name}`DividedPowers` structure along an equality of ideals preserves
+{name}`DividedPowers.dpow`. -/
 @[simp]
 theorem eqRec_dpow {A : Type*} [CommSemiring A] {I J : Ideal A} (h : I = J)
     (hI : DividedPowers I) : (h ▸ hI).dpow = hI.dpow := by
   subst h
   rfl
 
-/-- For `x ∈ I`, the product of `x` and `hI.dpow n x` is `n + 1` times `hI.dpow (n + 1) x`. -/
+/-- For $`x \in I`, the product of {lean}`x` and {lean}`hI.dpow n x` is $`n + 1` times
+{lean}`hI.dpow (n + 1) x`. -/
 theorem mul_dpow_eq_succ_mul {A : Type*} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I)
     {x : A} (hx : x ∈ I) (n : ℕ) : x * hI.dpow n x = (n + 1) * hI.dpow (n + 1) x := by
   have h := hI.mul_dpow (m := 1) (n := n) hx
   rwa [hI.dpow_one hx, add_comm 1 n, Nat.choose_one_right, Nat.cast_succ] at h
 
-/-- On a principal ideal `I = Ideal.span {x}`, every positive-degree divided power `hI.dpow n x`
-(`n ≠ 0`) is a multiple of the generator `x`. -/
+/-- On a principal ideal {lean}`I = Ideal.span {x}`, every positive-degree divided power
+{lean}`hI.dpow n x` ($`n \ne 0`) is a multiple of the generator {lean}`x`. -/
 theorem exists_dpow_eq_mul {A : Type*} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I)
     {x : A} (hIx : I = Ideal.span {x}) {n : ℕ} (hn : n ≠ 0) :
     ∃ a : A, hI.dpow n x = x * a :=
@@ -70,17 +82,20 @@ section
 
 variable {A : Type*} [CommSemiring A] {I J : Ideal A} (γ : DividedPowers I) (ε : DividedPowers J)
 
-/-- If `I ⊓ J = I * J`, any divided power structures on `I` and on `J` agree on `I ⊓ J`. -/
+/-- If $`I \sqcap J = I \cdot J`, any divided power structures on {lean}`I` and on {lean}`J` agree
+on $`I \sqcap J`. -/
 theorem coincide_on_inf (hIJ : I ⊓ J = I * J) {n : ℕ} {w : A} (hw : w ∈ I ⊓ J) :
     γ.dpow n w = ε.dpow n w :=
   γ.coincide_on_smul ε (by rwa [Ideal.smul_eq_mul, ← hIJ])
 
-/-- Any divided power structure on `I` agrees with `dividedPowersBot A` on `I ⊓ ⊥`. -/
+/-- Any divided power structure on {lean}`I` agrees with {lean}`dividedPowersBot A` on
+$`I \sqcap \bot`. -/
 theorem coincide_on_inf_bot_right :
     ∀ n, ∀ w ∈ I ⊓ ⊥, γ.dpow n w = (dividedPowersBot A).dpow n w :=
   fun _ _ ↦ coincide_on_inf γ (dividedPowersBot A) ((inf_bot_eq I).trans (Ideal.mul_bot I).symm)
 
-/-- `dividedPowersBot A` agrees with any divided power structure on `J` on `⊥ ⊓ J`. -/
+/-- {lean}`dividedPowersBot A` agrees with any divided power structure on {lean}`J` on
+$`\bot \sqcap J`. -/
 theorem coincide_on_inf_bot_left :
     ∀ n, ∀ w ∈ ⊥ ⊓ J, (dividedPowersBot A).dpow n w = ε.dpow n w :=
   fun n w hw ↦ (coincide_on_inf_bot_right ε n w ⟨hw.2, hw.1⟩).symm

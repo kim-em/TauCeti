@@ -11,28 +11,34 @@ import TauCeti.Algebra.Algebra.Hom
 import TauCeti.RingTheory.FittingIdeal.BaseChange
 import TauCeti.RingTheory.Ideal.Cotangent.ExtendScalars
 import TauCeti.RingTheory.FittingIdeal.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting ideals of cotangent modules
 
-For an ideal `I` of a commutative ring `T`, the cotangent module `I ⧸ I²` is the base change
-`(T ⧸ I) ⊗[T] I` of `I` along the quotient map (`Ideal.isBaseChange_toCotangent`). Since Fitting
-ideals commute with base change, when `I` is finitely generated the Fitting ideals of `I ⧸ I²` over
-`T ⧸ I` are the images of the Fitting ideals of `I` over `T` (`Ideal.fittingIdeal_cotangent`).
+For an ideal $`I` of a commutative ring $`T`, the cotangent module $`I / I^2` is the base change
+$`(T / I) \otimes_{T} I` of $`I` along the quotient map ({name}`Ideal.isBaseChange_toCotangent`).
+Since Fitting ideals commute with base change, when $`I` is finitely generated the Fitting ideals of
+$`I / I^2` over $`T / I` are the images of the Fitting ideals of $`I` over $`T`
+({forward}`Ideal.fittingIdeal_cotangent`).
 
-For the kernel of a section `s : A →ₐ[R] R` of an `R`-algebra, the quotient `A ⧸ ker s` is `R`,
-and the Fitting ideals of `ker s ⧸ (ker s)²` over `R` are the images under `s` of those of `ker s`
-over `A` (`AlgHom.fittingIdeal_cotangent_ker_eq_map_fittingIdeal_ker`). Since the zeroth Fitting
-ideal of `ker s` annihilates `ker s`, the zeroth Fitting ideal of `ker s ⧸ (ker s)²` therefore
-lies in `s (Ann_A (ker s))`, the congruence ideal of `s`. This bounds the length of a congruence
-module by that of a cotangent space
-(`AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker`).
+For the kernel of a section $`s`, an $`R`-algebra homomorphism from $`A` to $`R`, of an
+$`R`-algebra, the quotient $`A / \ker s` is $`R`, and the Fitting ideals of $`\ker s / (\ker s)^2`
+over $`R` are the images under $`s` of those of $`\ker s` over $`A`
+({forward}`AlgHom.fittingIdeal_cotangent_ker_eq_map_fittingIdeal_ker`). Since the zeroth Fitting
+ideal of $`\ker s` annihilates $`\ker s`, the zeroth Fitting ideal of $`\ker s / (\ker s)^2`
+therefore lies in $`s(\operatorname{Ann}_A(\ker s))`, the congruence ideal of $`s`. This bounds the
+length of a congruence module by that of a cotangent space
+({name (scope := "TauCeti.RingTheory.CongruenceModule.Cotangent")}`AlgHom.length_quotient_congruenceIdeal_le_length_cotangent_ker`).
 
 ## Main results
 
-* `Ideal.fittingIdeal_cotangent`: `Fitt_k^{T ⧸ I}(I ⧸ I²)` is the image of `Fitt_k^T(I)`.
-* `AlgHom.fittingIdeal_cotangent_ker_eq_map_fittingIdeal_ker`: for a section `s`,
-  `Fitt_k^R(ker s ⧸ (ker s)²)` is `s (Fitt_k^A(ker s))`.
+* {forward}`Ideal.fittingIdeal_cotangent`: $`\operatorname{Fitt}_k^{T / I}(I / I^2)` is the image of
+  $`\operatorname{Fitt}_k^T(I)`.
+* {forward}`AlgHom.fittingIdeal_cotangent_ker_eq_map_fittingIdeal_ker`: for a section $`s`,
+  $`\operatorname{Fitt}_k^R(\ker s / (\ker s)^2)` is $`s(\operatorname{Fitt}_k^A(\ker s))`.
 
 ## References
 
@@ -48,8 +54,9 @@ namespace Ideal
 
 variable {T : Type*} [CommRing T] (I : Ideal T)
 
-/-- **Fitting ideals of the cotangent module.** For a finitely generated ideal `I`, the Fitting
-ideals of `I ⧸ I²` over `T ⧸ I` are the images of the Fitting ideals of `I` over `T`. -/
+/-- *Fitting ideals of the cotangent module.* For a finitely generated ideal {lean}`I`, the Fitting
+ideals of $`I / I^2` over $`T / I` are the images of the Fitting ideals of {lean}`I` over {lean}`T`.
+-/
 @[simp]
 theorem fittingIdeal_cotangent [Module.Finite T I] (k : ℕ) :
     fittingIdeal (T ⧸ I) I.Cotangent k = (fittingIdeal T I k).map (Ideal.Quotient.mk I) :=
@@ -61,7 +68,7 @@ namespace AlgHom
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (s : A →ₐ[R] R)
 
-/-- The isomorphism `A ⧸ ker s ≃ R` induced by a section `s`, as a ring isomorphism. -/
+/-- The isomorphism $`A / \ker s \simeq R` induced by a section {lean}`s`, as a ring isomorphism. -/
 private noncomputable abbrev quotientKerRingEquiv : (A ⧸ RingHom.ker (s : A →+* R)) ≃+* R :=
   (Ideal.quotientKerAlgEquivOfSurjective s.augmentation_surjective).toRingEquiv
 
@@ -69,8 +76,8 @@ private theorem quotientKerRingEquiv_mk (a : A) :
     s.quotientKerRingEquiv (Ideal.Quotient.mk _ a) = s a :=
   Ideal.quotientKerAlgEquivOfSurjective_mk s.augmentation_surjective a
 
-/-- The cotangent module of the kernel of a section `s`, viewed first over `A ⧸ ker s` and then
-over `R`, related by the identity map, semilinear over `A ⧸ ker s ≃ R`. -/
+/-- The cotangent module of the kernel of a section {lean}`s`, viewed first over $`A / \ker s` and
+then over {lean}`R`, related by the identity map, semilinear over $`A / \ker s \simeq R`. -/
 private noncomputable def cotangentKerSemilinearEquiv :
     letI := RingHomInvPair.of_ringEquiv s.quotientKerRingEquiv
     letI := RingHomInvPair.of_ringEquiv_symm s.quotientKerRingEquiv
@@ -86,9 +93,9 @@ private noncomputable def cotangentKerSemilinearEquiv :
         ← Ideal.Quotient.algebraMap_eq]
       exact algebraMap_smul (A ⧸ RingHom.ker (s : A →+* R)) a x }
 
-/-- **Fitting ideals of the cotangent module at a section.** For a section `s : A →ₐ[R] R` with
-finitely generated kernel, the Fitting ideals of `ker s ⧸ (ker s)²` over `R` are the images under
-`s` of the Fitting ideals of `ker s` over `A`. -/
+/-- *Fitting ideals of the cotangent module at a section.* For a section {lean}`s : A →ₐ[R] R` with
+finitely generated kernel, the Fitting ideals of $`\ker s / (\ker s)^2` over {lean}`R` are the
+images under {lean}`s` of the Fitting ideals of $`\ker s` over {lean}`A`. -/
 theorem fittingIdeal_cotangent_ker_eq_map_fittingIdeal_ker
     [Module.Finite A (RingHom.ker (s : A →+* R))] (k : ℕ) :
     fittingIdeal R (RingHom.ker (s : A →+* R)).Cotangent k =

@@ -8,43 +8,51 @@ module
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Tor.Basic
 import TauCeti.Algebra.Category.ModuleCat.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete flatness of modules
 
-Let `A` be a commutative ring and `I` an ideal of `A`. A module `M` is `I`-*completely flat* when
-its derived reduction `M ⊗^L_A A/I` is a flat `A/I`-module in degree zero: the higher groups
-`Tor_n^A(M, A/I)` vanish and `A/I ⊗_A M = M/IM` is flat over `A/I`. It is `I`-*completely
-faithfully flat* when moreover `M/IM` is faithfully flat over `A/I`. Neither predicate asks `M` to
-be `I`-adically or derived `I`-complete, and no finiteness is asked of `I`.
+Let $`A` be a commutative ring and $`I` an ideal of $`A`. A module $`M` is $`I`-_completely flat_
+when its derived reduction $`M \otimes^{L}_A A/I` is a flat $`A/I`-module in degree zero: the higher
+groups $`\operatorname{Tor}_n^A(M, A/I)` vanish and $`A/I \otimes_A M = M/IM` is flat over $`A/I`.
+It is $`I`-*completely faithfully flat* when moreover $`M/IM` is faithfully flat over $`A/I`.
+Neither predicate asks $`M` to be $`I`-adically or derived $`I`-complete, and no finiteness is asked
+of $`I`.
 
-Every flat module is `I`-completely flat for every ideal `I`, as its higher `Tor` vanishes and flat
-modules base change to flat modules; likewise every faithfully flat module is `I`-completely
-faithfully flat. The converse fails: `F_p` is not `p`-completely flat over `ℤ`, since
-`Tor_1^ℤ(F_p, F_p) ≠ 0` (`TauCeti.DerivedDeRham.not_isCompletelyFlatModule_quotient_self`), while
-`ℤ` is `p`-completely flat without being derived `p`-complete.
+Every flat module is $`I`-completely flat for every ideal $`I`, as its higher $`\operatorname{Tor}`
+vanishes and flat modules base change to flat modules; likewise every faithfully flat module is
+$`I`-completely faithfully flat. The converse fails: $`F_p` is not $`p`-completely flat over
+$`\mathbb{Z}`, since $`\operatorname{Tor}_1^{\mathbb{Z}}(F_p, F_p) \ne 0`
+({forward}`TauCeti.DerivedDeRham.not_isCompletelyFlatModule_quotient_self`), while $`\mathbb{Z}` is
+$`p`-completely flat without being derived $`p`-complete.
 
 ## Main definitions
 
-* `TauCeti.DerivedDeRham.IsCompletelyFlatModule A I M`: `M` is `I`-completely flat.
-* `TauCeti.DerivedDeRham.IsCompletelyFaithfullyFlatModule A I M`: `M` is `I`-completely faithfully
-  flat.
+* {forward}`TauCeti.DerivedDeRham.IsCompletelyFlatModule` applied to $`A`, $`I` and $`M`: $`M` is
+  $`I`-completely flat.
+* {forward}`TauCeti.DerivedDeRham.IsCompletelyFaithfullyFlatModule` applied to $`A`, $`I` and $`M`:
+  $`M` is $`I`-completely faithfully flat.
 
 ## Main results
 
-* `TauCeti.DerivedDeRham.isCompletelyFlatModule_of_flat`: flat modules are `I`-completely flat.
-* `TauCeti.DerivedDeRham.isCompletelyFaithfullyFlatModule_of_faithfullyFlat`: faithfully flat
-  modules are `I`-completely faithfully flat.
-* `TauCeti.DerivedDeRham.IsCompletelyFlatModule.of_iso`: complete flatness is invariant under
-  isomorphism of modules.
-* `TauCeti.DerivedDeRham.not_isCompletelyFlatModule_quotient_self`: for a nonzerodivisor `a` that
-  is not a unit, `A/(a)` is not `(a)`-completely flat, as `Tor_1^A(A/(a), A/(a)) ≠ 0`.
+* {forward}`TauCeti.DerivedDeRham.isCompletelyFlatModule_of_flat`: flat modules are $`I`-completely
+  flat.
+* {forward}`TauCeti.DerivedDeRham.isCompletelyFaithfullyFlatModule_of_faithfullyFlat`: faithfully
+  flat modules are $`I`-completely faithfully flat.
+* {forward}`TauCeti.DerivedDeRham.IsCompletelyFlatModule.of_iso`: complete flatness is invariant
+  under isomorphism of modules.
+* {forward}`TauCeti.DerivedDeRham.not_isCompletelyFlatModule_quotient_self`: for a nonzerodivisor
+  $`a` that is not a unit, $`A/(a)` is not $`(a)`-completely flat, as
+  $`\operatorname{Tor}_1^A(A/(a), A/(a)) \ne 0`.
 
 ## References
 
-* B. Bhatt, M. Morrow and P. Scholze, *Topological Hochschild homology and integral `p`-adic
+* B. Bhatt, M. Morrow and P. Scholze, *Topological Hochschild homology and integral $`p`-adic
   Hodge theory*, Publ. Math. IHÉS 129 (2019), Definition 4.1.
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022), §1.2.
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022), §1.2.
 -/
 
 public section
@@ -57,24 +65,25 @@ namespace TauCeti.DerivedDeRham
 
 variable (A : Type u) [CommRing A] (I : Ideal A)
 
-/-- **Complete flatness of a module.** A module `M` is `I`-completely flat when its derived
-reduction `M ⊗^L_A A/I` is a flat `A/I`-module in degree zero: the higher `Tor_n^A(M, A/I)` vanish
-and `A/I ⊗_A M` is flat over `A/I`. The predicate does not require `M` to be complete (Bhatt,
-Morrow and Scholze, *Topological Hochschild homology and integral `p`-adic Hodge theory*,
-Definition 4.1, for `I = (p)`; the same definition applies to any ideal). -/
+/-- *Complete flatness of a module.* A module {lean}`M` is {lean}`I`-completely flat when its
+derived reduction $`M \otimes^{L}_A A/I` is a flat $`A/I`-module in degree zero: the higher
+$`\operatorname{Tor}_n^A(M, A/I)` vanish and $`A/I \otimes_A M` is flat over $`A/I`. The predicate
+does not require {lean}`M` to be complete (Bhatt, Morrow and Scholze, _Topological Hochschild
+homology and integral $`p`-adic Hodge theory_, Definition 4.1, for $`I = (p)`; the same definition
+applies to any ideal). -/
 def IsCompletelyFlatModule (M : ModuleCat.{u} A) : Prop :=
   (∀ n : ℕ, 0 < n →
       IsZero (((Tor (ModuleCat.{u} A) n).obj M).obj (ModuleCat.of A (A ⧸ I)))) ∧
     Module.Flat (A ⧸ I) ((A ⧸ I) ⊗[A] M)
 
-/-- **Complete faithful flatness of a module.** A module `M` is `I`-completely faithfully flat when
-it is `I`-completely flat and `A/I ⊗_A M` is faithfully flat over `A/I`. -/
+/-- *Complete faithful flatness of a module.* A module {lean}`M` is {lean}`I`-completely faithfully
+flat when it is {lean}`I`-completely flat and $`A/I \otimes_A M` is faithfully flat over $`A/I`. -/
 def IsCompletelyFaithfullyFlatModule (M : ModuleCat.{u} A) : Prop :=
   IsCompletelyFlatModule A I M ∧ Module.FaithfullyFlat (A ⧸ I) ((A ⧸ I) ⊗[A] M)
 
 variable {A I}
 
-/-- Unfolding lemma for `IsCompletelyFlatModule`. -/
+/-- Unfolding lemma for {name}`IsCompletelyFlatModule`. -/
 theorem isCompletelyFlatModule_iff {M : ModuleCat.{u} A} :
     IsCompletelyFlatModule A I M ↔
       (∀ n : ℕ, 0 < n →
@@ -82,7 +91,7 @@ theorem isCompletelyFlatModule_iff {M : ModuleCat.{u} A} :
       Module.Flat (A ⧸ I) ((A ⧸ I) ⊗[A] M) :=
   Iff.rfl
 
-/-- Unfolding lemma for `IsCompletelyFaithfullyFlatModule`. -/
+/-- Unfolding lemma for {name}`IsCompletelyFaithfullyFlatModule`. -/
 theorem isCompletelyFaithfullyFlatModule_iff {M : ModuleCat.{u} A} :
     IsCompletelyFaithfullyFlatModule A I M ↔
       IsCompletelyFlatModule A I M ∧ Module.FaithfullyFlat (A ⧸ I) ((A ⧸ I) ⊗[A] M) :=
@@ -93,15 +102,15 @@ theorem IsCompletelyFaithfullyFlatModule.isCompletelyFlatModule {M : ModuleCat.{
     (h : IsCompletelyFaithfullyFlatModule A I M) : IsCompletelyFlatModule A I M :=
   h.1
 
-/-- **Flat modules are completely flat**, for every ideal: their higher `Tor` vanishes
-(`ModuleCat.isZero_Tor_succ_of_flat`), and their base change to `A/I` is flat. -/
+/-- *Flat modules are completely flat*, for every ideal: their higher {name}`Tor` vanishes
+({name}`ModuleCat.isZero_Tor_succ_of_flat`), and their base change to $`A/I` is flat. -/
 theorem isCompletelyFlatModule_of_flat (M : ModuleCat.{u} A) [Module.Flat A M] :
     IsCompletelyFlatModule A I M := by
   refine ⟨fun n hn => ?_, inferInstance⟩
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hn
   simpa using ModuleCat.isZero_Tor_succ_of_flat M (ModuleCat.of A (A ⧸ I)) k
 
-/-- **Faithfully flat modules are completely faithfully flat**, for every ideal. -/
+/-- *Faithfully flat modules are completely faithfully flat*, for every ideal. -/
 theorem isCompletelyFaithfullyFlatModule_of_faithfullyFlat (M : ModuleCat.{u} A)
     [Module.FaithfullyFlat A M] : IsCompletelyFaithfullyFlatModule A I M :=
   ⟨isCompletelyFlatModule_of_flat M, inferInstance⟩
@@ -123,11 +132,12 @@ theorem IsCompletelyFaithfullyFlatModule.of_iso {M N : ModuleCat.{u} A}
   exact Module.FaithfullyFlat.of_linearEquiv _ _
     (AlgebraTensorModule.congr (LinearEquiv.refl (A ⧸ I) (A ⧸ I)) e.toLinearEquiv).symm
 
-/-- **A quotient by a nonzerodivisor is not completely flat for its own ideal.** If `a` is a
-nonzerodivisor and not a unit, then `A/(a)` is not `(a)`-completely flat: the short exact sequence
-`0 → A → A → A/(a) → 0` of multiplication by `a` shows that `Tor_1^A(A/(a), A/(a)) = 0` would make
-multiplication by `a` injective on `A ⊗_A A/(a) = A/(a)`, where it is zero. For instance `F_p` is
-not `p`-completely flat over `ℤ`. -/
+/-- *A quotient by a nonzerodivisor is not completely flat for its own ideal.* If {lean}`a` is a
+nonzerodivisor and not a unit, then $`A/(a)` is not $`(a)`-completely flat: the short exact sequence
+$`0 \to A \to A \to A/(a) \to 0` of multiplication by {lean}`a` shows that
+$`\operatorname{Tor}_1^A(A/(a), A/(a)) = 0` would make multiplication by {lean}`a` injective on
+$`A \otimes_A A/(a) = A/(a)`, where it is zero. For instance $`F_p` is not $`p`-completely flat over
+$`\mathbb{Z}`. -/
 theorem not_isCompletelyFlatModule_quotient_self {a : A} (ha : IsRegular a) (hu : ¬ IsUnit a) :
     ¬ IsCompletelyFlatModule A (Ideal.span {a}) (ModuleCat.of A (A ⧸ Ideal.span {a})) := by
   intro h

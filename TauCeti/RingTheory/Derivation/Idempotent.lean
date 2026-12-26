@@ -7,12 +7,14 @@ module
 
 public import Mathlib.RingTheory.Derivation.Basic
 
+set_option doc.verso true
+
 /-!
 # Derivations vanish on idempotents
 
 Every derivation of a commutative semiring into a cancellative additive commutative monoid
-kills its idempotents: differentiating `e = e²` gives `D e = e • D e + e • D e`, and
-multiplying by `e` then shows `e • D e = 0`.
+kills its idempotents: differentiating $`e = e^2` gives $`D e = e \cdot D e + e \cdot D e`, and
+multiplying by $`e` then shows $`e \cdot D e = 0`.
 
 For a commutative ring, an idempotent is locally constant on the spectrum, so its differential
 vanishes. For an affine group, this says that a tangent vector at the identity does not see the

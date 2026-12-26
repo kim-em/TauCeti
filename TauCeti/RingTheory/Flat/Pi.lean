@@ -13,44 +13,50 @@ import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.RingTheory.Flat.Tensor
 import TauCeti.LinearAlgebra.TensorProduct.Pi.Basic
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of flat modules, and when they are faithfully flat
 
-Mathlib knows that an arbitrary direct sum of flat modules is flat (`Module.Flat.directSum`), but
-`∀ i, M i` is not definitionally a direct sum, so nothing fires for a product. Over a finite index
-the two agree. Over a coherent ring, in particular over a noetherian ring, an *arbitrary* product
-of flat modules is flat (Chase): flatness is tested on the inclusions `I → R` of finitely generated
-ideals, these are finitely presented, and tensoring with a finitely presented module commutes with
-arbitrary products (`TensorProduct.piRightHom_bijective_of_finitePresentation`), so `I ⊗ ∏ M i`
-embeds in `∏ (I ⊗ M i)`, which embeds in `∏ M i`.
+Mathlib knows that an arbitrary direct sum of flat modules is flat ({name}`Module.Flat.directSum`),
+but $`\prod_{i} M(i)` is not definitionally a direct sum, so nothing fires for a product. Over a
+finite index the two agree. Over a coherent ring, in particular over a noetherian ring, an
+_arbitrary_ product of flat modules is flat (Chase): flatness is tested on the inclusions $`I \to R`
+of finitely generated ideals, these are finitely presented, and tensoring with a finitely presented
+module commutes with arbitrary products
+({name}`TensorProduct.piRightHom_bijective_of_finitePresentation`), so $`I \otimes \prod_{i} M(i)`
+embeds in $`\prod_{i} (I \otimes M(i))`, which embeds in $`\prod_{i} M(i)`.
 
-Mathlib defines `Module.FaithfullyFlat` as flatness plus `m • ⊤ ≠ ⊤` for every maximal ideal `m`,
-so the criterion is about locating a single component that keeps `m` proper — the factorwise half
-of that is `Ideal.smul_top_eq_top_of_surjective`, a general ideal-action fact with no flatness or
-finiteness in it, which lives in `TauCeti/RingTheory/Ideal/Operations.lean`: a flat product is
-faithfully flat as soon as **no maximal ideal expands in every factor at once**. Individually the
-factors may all fail to be faithfully flat.
+Mathlib defines {name}`Module.FaithfullyFlat` as flatness plus $`m \cdot \top \ne \top` for every
+maximal ideal $`m`, so the criterion is about locating a single component that keeps $`m` proper —
+the factorwise half of that is {name}`Ideal.smul_top_eq_top_of_surjective`, a general ideal-action
+fact with no flatness or finiteness in it, which lives in
+{module}`TauCeti.RingTheory.Ideal.Operations`: a flat product is faithfully flat as soon as *no
+maximal ideal expands in every factor at once*. Individually the factors may all fail to be
+faithfully flat.
 
 ## Main results
 
-* `Module.Flat.pi`: a finite product of flat modules is flat.
-* `Module.Flat.prod`: the product `N × P` of two flat modules is flat.
-* `Module.Flat.pi_of_isCoherentRing`: over a coherent ring, an arbitrary product of flat modules is
-  flat.
-* `Module.FaithfullyFlat.pi_of_exists_submodule_ne_top`: a flat product is faithfully flat as soon
-  as every maximal ideal stays proper in *some* factor.
-* `Module.FaithfullyFlat.pi_of_faithfullyFlat`: the special case of one distinguished faithfully
-  flat factor.
-* `Module.FaithfullyFlat.pi`: a flat *nonempty* product of faithfully flat modules is faithfully
-  flat; the product is flat if the index is finite or the ring is coherent.
+* {forward}`Module.Flat.pi`: a finite product of flat modules is flat.
+* {forward}`Module.Flat.prod`: the product $`N \times P` of two flat modules is flat.
+* {forward}`Module.Flat.pi_of_isCoherentRing`: over a coherent ring, an arbitrary product of flat
+  modules is flat.
+* {forward}`Module.FaithfullyFlat.pi_of_exists_submodule_ne_top`: a flat product is faithfully flat
+  as soon as every maximal ideal stays proper in _some_ factor.
+* {forward}`Module.FaithfullyFlat.pi_of_faithfullyFlat`: the special case of one distinguished
+  faithfully flat factor.
+* {forward}`Module.FaithfullyFlat.pi`: a flat _nonempty_ product of faithfully flat modules is
+  faithfully flat; the product is flat if the index is finite or the ring is coherent.
 
 ## Implementation notes
 
-`Module.FaithfullyFlat.pi` asks `[Nonempty ι]`, and that is not slack: for `ι` empty the product
-is the trivial module, in which `m • ⊤ = ⊤ = ⊥` for every `m`, so it is faithfully flat over no
-nonzero ring at all — while `∀ i, FaithfullyFlat R (M i)` holds vacuously. Dropping the hypothesis
-would make the instance false. Flatness has no such caveat: the trivial module is flat.
+{forward}`Module.FaithfullyFlat.pi` asks {forward_lean}`[Nonempty ι]`, and that is not slack: for
+$`\iota` empty the product is the trivial module, in which $`m \cdot \top = \top = \bot` for every
+$`m`, so it is faithfully flat over no nonzero ring at all — while
+$`\forall i,\ \operatorname{FaithfullyFlat}(R, M(i))` holds vacuously. Dropping the hypothesis would
+make the instance false. Flatness has no such caveat: the trivial module is flat.
 
 Either finiteness of the index or coherence of the ring is needed: by Chase's theorem a ring is
 coherent exactly when every product of flat modules is flat, so over a non-coherent ring the
@@ -58,7 +64,7 @@ statement fails outright for a large enough index.
 
 ## References
 
-* S. U. Chase, *Direct products of modules*, Trans. Amer. Math. Soc. 97 (1960), Theorem 2.1.
+* S. U. Chase, _Direct products of modules_, Trans. Amer. Math. Soc. 97 (1960), Theorem 2.1.
 -/
 
 public section
@@ -71,8 +77,8 @@ section Flat
 
 variable [CommSemiring R] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- **A finite product of flat modules is flat.** Over a non-coherent ring the finiteness cannot be
-dropped; over a coherent ring see `Module.Flat.pi_of_isCoherentRing`. -/
+/-- *A finite product of flat modules is flat.* Over a non-coherent ring the finiteness cannot be
+dropped; over a coherent ring see {forward}`Module.Flat.pi_of_isCoherentRing`. -/
 instance Flat.pi [Finite ι] [∀ i, Flat R (M i)] : Flat R (∀ i, M i) := by
   have := Fintype.ofFinite ι
   exact Flat.of_linearEquiv (DirectSum.linearEquivFunOnFintype R ι M).symm
@@ -98,8 +104,8 @@ section Coherent
 
 variable [CommRing R] [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
 
-/-- **Chase's theorem: over a coherent ring, an arbitrary product of flat modules is flat.** This
-covers every noetherian ring (`IsNoetherianRing.isCoherentRing`). -/
+/-- *Chase's theorem: over a coherent ring, an arbitrary product of flat modules is flat.* This
+covers every noetherian ring ({name}`IsNoetherianRing.isCoherentRing`). -/
 instance Flat.pi_of_isCoherentRing [TauCeti.IsCoherentRing R] [∀ i, Flat R (M i)] :
     Flat R (∀ i, M i) := by
   refine Flat.iff_rTensor_injective.mpr fun I hI ↦ ?_
@@ -118,27 +124,27 @@ section FaithfullyFlat
 
 variable [CommRing R] [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
 
-/-- **A flat product is faithfully flat as soon as no maximal ideal expands every factor at
-once.** Each individual factor may fail to be faithfully flat; what is needed is that the failures
-are not simultaneous. The product is flat when the index is finite (`Module.Flat.pi`) or the ring
-is coherent (`Module.Flat.pi_of_isCoherentRing`). -/
+/-- *A flat product is faithfully flat as soon as no maximal ideal expands every factor at once.*
+Each individual factor may fail to be faithfully flat; what is needed is that the failures are not
+simultaneous. The product is flat when the index is finite ({name}`Module.Flat.pi`) or the ring is
+coherent ({name}`Module.Flat.pi_of_isCoherentRing`). -/
 theorem FaithfullyFlat.pi_of_exists_submodule_ne_top [Flat R (∀ i, M i)]
     (h : ∀ m : Ideal R, m.IsMaximal → ∃ i, m • (⊤ : Submodule R (M i)) ≠ ⊤) :
     FaithfullyFlat R (∀ i, M i) where
   submodule_ne_top m hm htop := (h m hm).elim fun i hi ↦
     hi (m.smul_top_eq_top_of_surjective (LinearMap.proj i) (Function.surjective_eval i) htop)
 
-/-- **One faithfully flat factor carries a flat product.** This is the special case of
-`FaithfullyFlat.pi_of_exists_submodule_ne_top` where one fixed index works for every maximal
+/-- *One faithfully flat factor carries a flat product.* This is the special case of
+{name}`FaithfullyFlat.pi_of_exists_submodule_ne_top` where one fixed index works for every maximal
 ideal; when no single factor does, that criterion is the one to use. -/
 theorem FaithfullyFlat.pi_of_faithfullyFlat [Flat R (∀ i, M i)] (j : ι)
     [FaithfullyFlat R (M j)] : FaithfullyFlat R (∀ i, M i) :=
   FaithfullyFlat.pi_of_exists_submodule_ne_top fun _ hm ↦
     ⟨j, FaithfullyFlat.submodule_ne_top hm⟩
 
-/-- A flat **nonempty** product of faithfully flat modules is faithfully flat. The product is flat
-when the index is finite (`Module.Flat.pi`) or the ring is coherent
-(`Module.Flat.pi_of_isCoherentRing`). The nonemptiness hypothesis is essential; see the module
+/-- A flat *nonempty* product of faithfully flat modules is faithfully flat. The product is flat
+when the index is finite ({name}`Module.Flat.pi`) or the ring is coherent
+({name}`Module.Flat.pi_of_isCoherentRing`). The nonemptiness hypothesis is essential; see the module
 docstring. -/
 instance FaithfullyFlat.pi [Nonempty ι] [∀ i, FaithfullyFlat R (M i)] [Flat R (∀ i, M i)] :
     FaithfullyFlat R (∀ i, M i) :=

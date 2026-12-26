@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.Fin
 public import TauCeti.RingTheory.PiTensorProduct.FiberwiseMul
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Indexed tensor coordinates for the Amitsur complex
 

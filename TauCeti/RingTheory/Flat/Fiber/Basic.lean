@@ -14,50 +14,56 @@ import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
 import TauCeti.RingTheory.Flat.Jacobson
 import TauCeti.RingTheory.Flat.LocalCriterion
 import TauCeti.RingTheory.Flat.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise and closed-fibre criteria for flatness
 
-Let `R → B` be a ring homomorphism and `M` a finitely presented `B`-module which is flat over
-`R`. If for every prime `p` of `R` the base change of `M` to the fibre ring `B ⊗[R] κ(p)` is flat
-over `B ⊗[R] κ(p)`, then `M` is flat over `B` (`Module.Flat.of_flat_fiber`). Geometrically: a
-finite and finitely presented morphism `X ⟶ Y` of schemes over `S`, with `X` flat over `S`, is
-flat as soon as its restriction to every fibre over `S` is flat. This deduces flatness of a finite
-morphism between two families over `S` from flatness over fields, as is needed for
-multiplication by an integer on an elliptic curve over an arbitrary base.
+Let $`R \to B` be a ring homomorphism and $`M` a finitely presented $`B`-module which is flat over
+$`R`. If for every prime $`p` of $`R` the base change of $`M` to the fibre ring
+$`B \otimes_{R} \kappa(p)` is flat over $`B \otimes_{R} \kappa(p)`, then $`M` is flat over $`B`
+({forward}`Module.Flat.of_flat_fiber`). Geometrically: a finite and finitely presented morphism
+$`X \longrightarrow Y` of schemes over $`S`, with $`X` flat over $`S`, is flat as soon as its
+restriction to every fibre over $`S` is flat. This deduces flatness of a finite morphism between two
+families over $`S` from flatness over fields, as is needed for multiplication by an integer on an
+elliptic curve over an arbitrary base.
 
-The local statement is `Module.Free.of_flat_fiber`: if `B` is local and `p` is the inverse image
-of its maximal ideal in `R`, flatness of `M` over `R` and of its fibre `(B ⊗[R] κ(p)) ⊗[B] M` over
-`B ⊗[R] κ(p)` make `M` free over `B`. Choose a presentation `0 → K → Bⁿ → M → 0`. As `M` is flat
-over `R`, the sequence stays exact after `κ(p) ⊗[R] -`, which is base change along
-`B → B ⊗[R] κ(p)`; as the fibre of `M` is flat, it stays exact after a further base change to
-the residue field of `B`. So `κ(B) ⊗[B] K → κ(B)ⁿ` is injective, and Mathlib's
-`Module.free_of_lTensor_residueField_injective` shows that `M` is free. No Noetherian hypothesis
-is needed: finite presentation makes `K` finitely generated, which is what Nakayama's lemma
-uses.
+The local statement is {forward}`Module.Free.of_flat_fiber`: if $`B` is local and $`p` is the
+inverse image of its maximal ideal in $`R`, flatness of $`M` over $`R` and of its fibre
+$`(B \otimes_{R} \kappa(p)) \otimes_{B} M` over $`B \otimes_{R} \kappa(p)` make $`M` free over $`B`.
+Choose a presentation $`0 \to K \to B^n \to M \to 0`. As $`M` is flat over $`R`, the sequence stays
+exact after $`\kappa(p) \otimes_{R} -`, which is base change along $`B \to B \otimes_{R} \kappa(p)`;
+as the fibre of $`M` is flat, it stays exact after a further base change to the residue field of
+$`B`. So $`\kappa(B) \otimes_{B} K \to \kappa(B)^n` is injective, and Mathlib's
+{name}`Module.free_of_lTensor_residueField_injective` shows that $`M` is free. No Noetherian
+hypothesis is needed: finite presentation makes $`K` finitely generated, which is what Nakayama's
+lemma uses.
 
-The global statement localizes at the maximal ideals `q` of `B`. The localization `B_q ⊗[B] M`
-is still flat over `R` (`Module.Flat.tensorProduct_of_flat`), and its fibre over the prime of `R`
-below `q` is a base change of the fibre of `M`.
+The global statement localizes at the maximal ideals $`q` of $`B`. The localization
+$`B_q \otimes_{B} M` is still flat over $`R` ({name}`Module.Flat.tensorProduct_of_flat`), and its
+fibre over the prime of $`R` below $`q` is a base change of the fibre of $`M`.
 
-For a local map `R → B`, there is also a criterion that tests only the closed fibre. It
-applies to nonzero finite modules over a `B`-algebra `C` when `B` and `C` are Noetherian
-and the maximal ideal of `B` maps into the Jacobson radical of `C`.
+For a local map $`R \to B`, there is also a criterion that tests only the closed fibre. It
+applies to nonzero finite modules over a $`B`-algebra $`C` when $`B` and $`C` are Noetherian
+and the maximal ideal of $`B` maps into the Jacobson radical of $`C`.
 
 ## Main results
 
-* `Module.Free.of_flat_fiber`: the criterion over a local ring, with freeness as conclusion.
-* `Module.Flat.of_flat_fiber`: the criterion over an arbitrary ring.
-* `Module.Flat.flat_and_flat_fiber_iff_flat_base_and_flat`: under the closed-fibre
-  hypotheses above, `M` is flat over `R` with flat closed fibre if and only if `B` is flat
-  over `R` and `M` is flat over `B`.
-* `TauCeti.isLocalHom_algebraMap_of_nontrivial_tensorProduct_residueField`: a nontrivial closed
-  fibre forces the algebra map from a local ring to be local.
+* {forward}`Module.Free.of_flat_fiber`: the criterion over a local ring, with freeness as
+  conclusion.
+* {forward}`Module.Flat.of_flat_fiber`: the criterion over an arbitrary ring.
+* {forward}`Module.Flat.flat_and_flat_fiber_iff_flat_base_and_flat`: under the closed-fibre
+  hypotheses above, $`M` is flat over $`R` with flat closed fibre if and only if $`B` is flat
+  over $`R` and $`M` is flat over $`B`.
+* {forward}`TauCeti.isLocalHom_algebraMap_of_nontrivial_tensorProduct_residueField`: a nontrivial
+  closed fibre forces the algebra map from a local ring to be local.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, troisième partie, Théorème 11.3.10,
-  the *critère de platitude par fibres*.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, troisième partie, Théorème 11.3.10,
+  the _critère de platitude par fibres_.
 * The Stacks Project, Lemma 10.99.15 (Tag 00MP), the Noetherian version.
 -/
 
@@ -86,10 +92,11 @@ namespace Module
 variable {R B M : Type*} [CommRing R] [CommRing B] [Algebra R B]
   [AddCommGroup M] [Module R M] [Module B M] [IsScalarTower R B M]
 
-/-- **The fibrewise criterion for flatness, local form.** Let `B` be a local `R`-algebra and `p`
-the inverse image in `R` of the maximal ideal of `B`. A finitely presented `B`-module `M` which
-is flat over `R`, and whose fibre `(B ⊗[R] κ(p)) ⊗[B] M` is flat over `B ⊗[R] κ(p)`, is free
-over `B`. -/
+/-- *The fibrewise criterion for flatness, local form.* Let {lean}`B` be a local {lean}`R`-algebra
+and $`p` the inverse image in {lean}`R` of the maximal ideal of {lean}`B`. A finitely presented
+{lean}`B`-module {lean}`M` which is flat over {lean}`R`, and whose fibre
+$`(B \otimes_{R} \kappa(p)) \otimes_{B} M` is flat over $`B \otimes_{R} \kappa(p)`, is free over
+{lean}`B`. -/
 theorem Free.of_flat_fiber [IsLocalRing B] [Module.FinitePresentation B M] [Flat R M]
     (h : Flat (B ⊗[R] ((maximalIdeal B).comap (algebraMap R B)).ResidueField)
       ((B ⊗[R] ((maximalIdeal B).comap (algebraMap R B)).ResidueField) ⊗[B] M)) :
@@ -135,9 +142,10 @@ theorem Free.of_flat_fiber [IsLocalRing B] [Module.FinitePresentation B M] [Flat
   rw [key, key] at hxy
   rw [h₂ ((e _).injective hxy)]
 
-/-- **The fibrewise criterion for flatness.** Let `M` be a finitely presented `B`-module which is
-flat over `R`. If for every prime `p` of `R` the fibre `(B ⊗[R] κ(p)) ⊗[B] M` is flat over the
-fibre ring `B ⊗[R] κ(p)`, then `M` is flat over `B`. -/
+/-- *The fibrewise criterion for flatness.* Let {lean}`M` be a finitely presented {lean}`B`-module
+which is flat over {lean}`R`. If for every prime $`p` of {lean}`R` the fibre
+$`(B \otimes_{R} \kappa(p)) \otimes_{B} M` is flat over the fibre ring $`B \otimes_{R} \kappa(p)`,
+then {lean}`M` is flat over {lean}`B`. -/
 theorem Flat.of_flat_fiber [Module.FinitePresentation B M] [Flat R M]
     (h : ∀ (p : Ideal R) [p.IsPrime],
       Flat (B ⊗[R] p.ResidueField) ((B ⊗[R] p.ResidueField) ⊗[B] M)) :
@@ -162,11 +170,11 @@ theorem Flat.of_flat_fiber [Module.FinitePresentation B M] [Flat R M]
       (AlgebraTensorModule.cancelBaseChange B F F' F' M).symm)
   exact Flat.trans B Bq _
 
-/-- For a local map `R → B`, let `M` be a nonzero finite module over a Noetherian
-`B`-algebra `C`, with `B` Noetherian. If the maximal ideal of `B` maps into the
-Jacobson radical of `C` (in particular if `B → C` is local between local rings),
-then `M` is flat over `R` with flat closed fibre if and only if `B` is flat over `R`
-and `M` is flat over `B` (cf. Stacks Project, Tag 00MP). -/
+/-- For a local map $`R \to B`, let {lean}`M` be a nonzero finite module over a Noetherian
+{lean}`B`-algebra {lean}`C`, with {lean}`B` Noetherian. If the maximal ideal of {lean}`B` maps into
+the Jacobson radical of {lean}`C` (in particular if $`B \to C` is local between local rings), then
+{lean}`M` is flat over {lean}`R` with flat closed fibre if and only if {lean}`B` is flat over
+{lean}`R` and {lean}`M` is flat over {lean}`B` (cf. Stacks Project, Tag 00MP). -/
 theorem Flat.flat_and_flat_fiber_iff_flat_base_and_flat {C : Type*} [CommRing C] [Algebra B C]
     [Module C M] [IsScalarTower B C M] [Module.Finite C M] [Nontrivial M]
     [IsLocalRing R] [IsLocalRing B] [IsLocalHom (algebraMap R B)]

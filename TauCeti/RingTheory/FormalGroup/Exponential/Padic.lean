@@ -12,21 +12,23 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.Padics.Factorial
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # Convergence of integral formal exponentials
 
-If a ring map to a normed field over `ℚ_p` takes values in the closed unit ball, the formal
-exponential of a formal group mapped along it converges absolutely for
-`‖t‖ < p ^ (-1 / (p - 1))`, including for `p = 2`. Summability of the series itself additionally
-requires completeness of the field. In particular, this applies to formal groups over `ℤ_p`.
-The factorial denominator estimate and the existing lower bound for factorial norms give a
-geometric majorant on this disc.
-This is the disc on which the exponential can be used to invert an evaluated formal logarithm; the
-exponential need not converge throughout the open unit disc.
+If a ring map to a normed field over $`\mathbb{Q}_p` takes values in the closed unit ball, the
+formal exponential of a formal group mapped along it converges absolutely for
+$`\|t\| < p^{-1 / (p - 1)}`, including for $`p = 2`. Summability of the series itself additionally
+requires completeness of the field. In particular, this applies to formal groups over
+$`\mathbb{Z}_p`. The factorial denominator estimate and the existing lower bound for factorial norms
+give a geometric majorant on this disc. This is the disc on which the exponential can be used to
+invert an evaluated formal logarithm; the exponential need not converge throughout the open unit
+disc.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.4–6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.4–6.
 -/
 
 public section
@@ -55,7 +57,7 @@ theorem norm_coeff_exp_le (n : ℕ) :
     ← Real.rpow_natCast, ← Real.rpow_mul (by positivity : (0 : ℝ) ≤ p), mul_comm] using h
 
 /-- The formal exponential of an integral formal group converges absolutely over any normed
-field over `ℚ_p` on the standard p-adic exponential disc, including for `p = 2`. -/
+field over $`\mathbb{Q}_p` on the standard p-adic exponential disc, including for $`p = 2`. -/
 theorem summable_norm_coeff_exp_mul_pow {t : K}
     (ht : ‖t‖ < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) :
     Summable fun n : ℕ ↦
@@ -72,7 +74,7 @@ theorem summable_norm_coeff_exp_mul_pow {t : K}
   exact mul_le_mul_of_nonneg_right (F.norm_coeff_exp_le (p := p) f hf n) (by positivity)
 
 /-- The exponential series of an integral formal group is summable in any complete normed field
-over `ℚ_p` on its p-adic convergence disc. -/
+over $`\mathbb{Q}_p` on its p-adic convergence disc. -/
 theorem summable_coeff_exp_mul_pow [CompleteSpace K] {t : K}
     (ht : ‖t‖ < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) :
     Summable fun n : ℕ ↦

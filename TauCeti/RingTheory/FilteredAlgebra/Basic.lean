@@ -8,20 +8,24 @@ module
 public import Mathlib.RingTheory.FilteredAlgebra.Basic
 public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decreasing filtrations by two-sided ideals
 
-An `AlgFiltration` is a multiplicative decreasing family of two-sided ideals,
-starting with the whole semiring. Multiplication may be noncommutative. For rings,
+An {forward (full := TauCeti.AlgFiltration)}`AlgFiltration` is a multiplicative decreasing family of
+two-sided ideals, starting with the whole semiring. Multiplication may be noncommutative. For rings,
 these are the filtrations used to form inverse limits of quotient rings.
 
-The same family carries Mathlib's `IsRingFiltration` on the order dual of the
-natural numbers; its strict part at `k` is the ideal at `k + 1`.
+The same family carries Mathlib's {name}`IsRingFiltration` on the order dual of the
+natural numbers; its strict part at $`k` is the ideal at $`k + 1`.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`,
-`Mei/RingTheory/FilteredAlgebra/Basic.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+7f1e4c7714fb020473694755ad8748c8f15d0e7f,
+[Mei/RingTheory/FilteredAlgebra/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/RingTheory/FilteredAlgebra/Basic.lean)
+(Apache 2.0).
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace TauCeti
 /-- A decreasing multiplicative filtration of an associative semiring by two-sided ideals. -/
 @[ext]
 structure AlgFiltration (A : Type*) [Semiring A] where
-  /-- Terms of filtration order at least `k`. -/
+  /-- Terms of filtration order at least $`k`. -/
   ideal : ℕ → Ideal A
   /-- Every term is two-sided, so ring quotients inherit multiplication. -/
   isTwoSided : ∀ k, (ideal k).IsTwoSided
@@ -70,7 +74,7 @@ theorem toSubmodule_zero (R : Type*) [Semiring R] [Module R A] [IsScalarTower R 
   simp
 
 /-- The terms of a filtration, regarded as submodules over the scalar ring, form a graded monoid:
-`1` lies in the term of order zero, and multiplication adds filtration orders. -/
+$`1` lies in the term of order zero, and multiplication adds filtration orders. -/
 instance (R : Type*) [Semiring R] [Module R A] [IsScalarTower R A A] :
     SetLike.GradedMonoid (F.toSubmodule R) where
   one_mem := by simp
@@ -88,8 +92,8 @@ theorem ideal_one_pow_le (k : ℕ) : F.ideal 1 ^ k ≤ F.ideal k := by
     simpa only [Nat.add_comm 1 k] using F.mul_mem hx (ih hy)
 
 variable {F} in
-/-- For a separated filtration, `⋂ₙ Fⁿ = 0`, every nonzero element has an exact order: it lies
-in `Fⁿ` but not in `Fⁿ⁺¹` for some `n`. -/
+/-- For a separated filtration, $`\bigcap_n F^n = 0`, every nonzero element has an exact order: it
+lies in $`F^n` but not in $`F^{n+1}` for some $`n`. -/
 theorem exists_mem_notMem_succ (hF : ∀ x, (∀ n, x ∈ F.ideal n) → x = 0) {x : A} (hx : x ≠ 0) :
     ∃ n, x ∈ F.ideal n ∧ x ∉ F.ideal (n + 1) := by
   classical
@@ -122,8 +126,8 @@ section Ring
 
 variable {A : Type*} [Ring A] (F : AlgFiltration A)
 
-/-- In the quotient by the order-`k` ideal, an element of filtration order at least one has
-vanishing `k`-th power. -/
+/-- In the quotient by the order-{lean}`k` ideal, an element of filtration order at least one has
+vanishing {lean}`k`-th power. -/
 theorem mk_pow_eq_zero_of_mem_ideal_one {x : A} (hx : x ∈ F.ideal 1) (k : ℕ) :
     Ideal.Quotient.mk (F.ideal k) x ^ k = 0 := by
   rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]

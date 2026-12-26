@@ -11,68 +11,79 @@ public import TauCeti.RingTheory.Etale.Torsor.Tower.Basic
 import Mathlib.Data.Fintype.Order
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Compactness.InverseSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The profinite group of a finite étale torsor tower and its action on the colimit
 
-Let `T` be a finite étale torsor tower over a commutative ring `A`
-(`TauCeti.FiniteEtaleTorsorTower`), with finite groups `G i`, surjections `π h : G j →* G i` and
-levels `A_i`. This file constructs the profinite group `G = lim_i G i` of the tower and its action
-on the colimit `A_∞ = colim_i A_i`, and shows that `G` is a Galois group of `A_∞` over `A`:
-`Spec A_∞ → Spec A` is a pro-finite étale Galois cover under `G`.
+Let $`T` be a finite étale torsor tower over a commutative ring $`A`
+({name}`TauCeti.FiniteEtaleTorsorTower`), with finite groups $`G i`, surjections $`\pi(h)`, monoid
+homomorphisms from $`G j` to $`G i` and levels $`A_i`. This file constructs the profinite group
+$`G = \lim_i G i` of the tower and its action on the colimit
+$`A_{\infty} = \operatorname{colim}_i A_i`, and shows that $`G` is a Galois group of $`A_{\infty}`
+over $`A`: $`\operatorname{Spec} A_{\infty} \to \operatorname{Spec} A` is a pro-finite étale Galois
+cover under $`G`.
 
-The finite groups `G i` carry the discrete topology. The limit group is realised as the closed
-subgroup of compatible families in `∏_i G i` (`TauCeti.FiniteEtaleTorsorTower.limitSubgroup`), a
-compact totally disconnected topological group, bundled as the profinite group
-`TauCeti.FiniteEtaleTorsorTower.group`. Its projections
-`TauCeti.FiniteEtaleTorsorTower.toLevelGroup i : G →ₜ* G i` are surjective, by Kőnig's lemma for
-the surjective inverse system of the finite groups.
+The finite groups $`G i` carry the discrete topology. The limit group is realised as the closed
+subgroup of compatible families in $`\prod_i G i`
+({forward}`TauCeti.FiniteEtaleTorsorTower.limitSubgroup`), a compact totally disconnected
+topological group, bundled as the profinite group {forward}`TauCeti.FiniteEtaleTorsorTower.group`.
+Its projections
+{forward}`TauCeti.FiniteEtaleTorsorTower.toLevelGroup` $`i`, continuous monoid homomorphisms from
+$`G` to $`G i`, are surjective, by Kőnig's lemma for the surjective inverse system of the finite
+groups.
 
-An element `g ∈ G` acts on the `A`-algebra `A_∞` through its components: on the image of `A_i`
-it acts by `toLevelGroup i g`, and these actions are compatible with the transition maps because
-the transition maps are equivariant. The action is by
-`A`-algebra automorphisms, every element of `A_∞` has an open stabiliser (it comes from some
-`A_i`, so it is fixed by the open kernel of `G → G i`), and the invariants are `A`: an invariant
-element comes from some `A_i`, where it is invariant under `G i` because `G → G i` is surjective
-and `A_i → A_∞` is injective, and the invariants of the torsor `A_i` are `A`. Over a nonzero base
-the action is moreover faithful, since each `G i` acts faithfully on the torsor `A_i`.
+An element $`g \in G` acts on the $`A`-algebra $`A_{\infty}` through its components: on the image of
+$`A_i` it acts by the image of $`g` under {forward}`TauCeti.FiniteEtaleTorsorTower.toLevelGroup`
+$`i`, and these actions are compatible with the transition maps because the transition maps are
+equivariant. The action is by $`A`-algebra automorphisms, every element of $`A_{\infty}` has an open
+stabiliser (it comes from some $`A_i`, so it is fixed by the open kernel of $`G \to G i`), and the
+invariants are $`A`: an invariant element comes from some $`A_i`, where it is invariant under $`G i`
+because $`G \to G i` is surjective and $`A_i \to A_{\infty}` is injective, and the invariants of the
+torsor $`A_i` are $`A`. Over a nonzero base the action is moreover faithful, since each $`G i` acts
+faithfully on the torsor $`A_i`.
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleTorsorTower.group`: the profinite group `G = lim_i G i` of a tower.
-* `TauCeti.FiniteEtaleTorsorTower.toLevelGroup`: the projections `G →ₜ* G i`.
-* `TauCeti.FiniteEtaleTorsorTower.ofCompatible`: the element of `G` with given compatible
+* {forward}`TauCeti.FiniteEtaleTorsorTower.group`: the profinite group $`G = \lim_i G i` of a tower.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.toLevelGroup`: the projections $`G \to G i` (continuous
+  group homomorphisms).
+* {forward}`TauCeti.FiniteEtaleTorsorTower.ofCompatible`: the element of $`G` with given compatible
   components.
-* `TauCeti.FiniteEtaleTorsorTower.colimRingHom`: the ring endomorphism of `A_∞` induced by an
-  element of `G`.
-* `TauCeti.FiniteEtaleTorsorTower.colimAction`: the action of `G` on `A_∞`, through
-  `colimRingHom`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.colimRingHom`: the ring endomorphism of $`A_{\infty}`
+  induced by an element of $`G`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.colimAction`: the action of $`G` on $`A_{\infty}`,
+  through {forward (full := TauCeti.FiniteEtaleTorsorTower.colimRingHom)}`colimRingHom`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleTorsorTower.toLevelGroup_surjective`: the projections are surjective.
-* `TauCeti.FiniteEtaleTorsorTower.isEmbedding_pi_toLevelGroup` and
-  `TauCeti.FiniteEtaleTorsorTower.range_pi_toLevelGroup`: the projections embed `G` onto the
-  compatible families in `∏_i G i`.
-* `TauCeti.FiniteEtaleTorsorTower.hasBasis_nhds_one`: the kernels of the projections form a basis
-  of neighbourhoods of `1`.
-* `TauCeti.FiniteEtaleTorsorTower.exists_eq_comp_toLevelGroup`: every locally constant function
-  on `G` factors through some projection `G → G i`.
-* `TauCeti.FiniteEtaleTorsorTower.exists_apply_eq_toColim_toLevelGroup`: every locally constant
-  function `G → A_∞` comes from a function `G i → A_i` at some level.
-* `TauCeti.FiniteEtaleTorsorTower.smul_toColim`: `A_i → A_∞` is equivariant along `G → G i`.
-* `TauCeti.FiniteEtaleTorsorTower.isOpen_stabilizer`: every element of `A_∞` has an open
-  stabiliser.
-* `TauCeti.FiniteEtaleTorsorTower.isInvariant`: the invariants of `A_∞` under `G` are `A`.
-* `TauCeti.FiniteEtaleTorsorTower.isGaloisGroup`: over a nonzero base, `G` is a Galois group of
-  `A_∞` over `A`.
-* `TauCeti.FiniteEtaleTorsorTower.exists_smul_toColim_ne`: over a nonzero base, an element of `G`
-  whose image in `G i` is nontrivial moves some element of the image of `A_i`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.toLevelGroup_surjective`: the projections are surjective.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.isEmbedding_pi_toLevelGroup` and
+  {forward}`TauCeti.FiniteEtaleTorsorTower.range_pi_toLevelGroup`: the projections embed $`G` onto
+  the compatible families in $`\prod_i G i`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.hasBasis_nhds_one`: the kernels of the projections form a
+  basis of neighbourhoods of $`1`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.exists_eq_comp_toLevelGroup`: every locally constant
+  function on $`G` factors through some projection $`G \to G i`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.exists_apply_eq_toColim_toLevelGroup`: every locally
+  constant function $`G \to A_{\infty}` comes from a function $`G i \to A_i` at some level.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.smul_toColim`: $`A_i \to A_{\infty}` is equivariant along
+  $`G \to G i`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.isOpen_stabilizer`: every element of $`A_{\infty}` has an
+  open stabiliser.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.isInvariant`: the invariants of $`A_{\infty}` under $`G`
+  are $`A`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.isGaloisGroup`: over a nonzero base, $`G` is a Galois
+  group of $`A_{\infty}` over $`A`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.exists_smul_toColim_ne`: over a nonzero base, an element
+  of $`G` whose image in $`G i` is nontrivial moves some element of the image of $`A_i`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §15, proof of Lemma 15.3.
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Lecture 10, proof of
+* P. Scholze, _Étale cohomology of diamonds_, §15, proof of Lemma 15.3.
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Lecture 10, proof of
   Lemma 10.1.6.
 -/
 
@@ -95,8 +106,8 @@ instance (i : T.ι) : TopologicalSpace (T.G i) := ⊥
 
 instance (i : T.ι) : DiscreteTopology (T.G i) := ⟨rfl⟩
 
-/-- The subgroup of compatible families `(g_i)` in `∏_i G i`, those with `π h (g j) = g i` for
-all `i ≤ j`: the inverse limit of the finite groups of the tower. -/
+/-- The subgroup of compatible families $`(g_i)` in $`\prod_i G i`, those with
+$`\pi(h)(g(j)) = g(i)` for all $`i \le j`: the inverse limit of the finite groups of the tower. -/
 def limitSubgroup : Subgroup (∀ i, T.G i) where
   carrier := {g | ∀ ⦃i j⦄ (h : i ≤ j), T.π h (g j) = g i}
   mul_mem' {g g'} hg hg' i j h := by simp [hg h, hg' h]
@@ -104,13 +115,13 @@ def limitSubgroup : Subgroup (∀ i, T.G i) where
   inv_mem' {g} hg i j h := by simp [hg h]
 
 /-- A family lies in the limit subgroup if and only if it is compatible with the surjections
-`π`. -/
+{name}`π`. -/
 @[simp]
 theorem mem_limitSubgroup {g : ∀ i, T.G i} :
     g ∈ T.limitSubgroup ↔ ∀ ⦃i j⦄ (h : i ≤ j), T.π h (g j) = g i :=
   (Iff.rfl)
 
-/-- The limit subgroup is closed in the product of the discrete groups `G i`. -/
+/-- The limit subgroup is closed in the product of the discrete groups $`G i`. -/
 theorem isClosed_limitSubgroup : IsClosed (T.limitSubgroup : Set (∀ i, T.G i)) := by
   have : (T.limitSubgroup : Set (∀ i, T.G i)) =
       ⋂ (i) (j) (h : i ≤ j), {g | T.π h (g j) = g i} := by
@@ -125,8 +136,8 @@ theorem isClosed_limitSubgroup : IsClosed (T.limitSubgroup : Set (∀ i, T.G i))
 instance : CompactSpace T.limitSubgroup :=
   isCompact_iff_compactSpace.mp T.isClosed_limitSubgroup.isCompact
 
-/-- The profinite group `G = lim_i G i` of a finite étale torsor tower: the compatible families
-in the product of the discrete finite groups `G i`. -/
+/-- The profinite group $`G = \lim_i G i` of a finite étale torsor tower: the compatible families
+in the product of the discrete finite groups $`G i`. -/
 -- `@[expose]` is mandated by the compiler under the module system: without it, the computable
 -- definitions `toLevelGroup` and `ofCompatible` below are rejected because their locally inferred
 -- compilation type differs from the type that would be inferred in other modules. Consumers
@@ -134,14 +145,15 @@ in the product of the discrete finite groups `G i`. -/
 @[expose] def group : ProfiniteGrp :=
   ProfiniteGrp.of T.limitSubgroup
 
-/-- The projection `G →ₜ* G i` from the limit group of a tower to its group at level `i`. -/
+/-- The projection $`G \to G i` (continuous group homomorphisms) from the limit group of a tower to
+its group at level {lean}`i`. -/
 def toLevelGroup (i : T.ι) : T.group →ₜ* T.G i where
   toFun g := Subtype.val (g : T.limitSubgroup) i
   map_one' := rfl
   map_mul' _ _ := rfl
   continuous_toFun := (continuous_apply i).comp continuous_subtypeVal
 
-/-- The element of the limit group with given compatible components `x i ∈ G i`. -/
+/-- The element of the limit group with given compatible components $`x i \in G i`. -/
 def ofCompatible (x : ∀ i, T.G i) (hx : ∀ ⦃i j⦄ (h : i ≤ j), T.π h (x j) = x i) : T.group :=
   (⟨x, T.mem_limitSubgroup.mpr hx⟩ : T.limitSubgroup)
 
@@ -153,7 +165,7 @@ theorem toLevelGroup_ofCompatible (x : ∀ i, T.G i)
     T.toLevelGroup i (T.ofCompatible x hx) = x i :=
   (rfl)
 
-/-- The projections from the limit group are compatible with the surjections `π`. -/
+/-- The projections from the limit group are compatible with the surjections {name}`π`. -/
 @[simp]
 theorem π_toLevelGroup (h : i ≤ j) (g : T.group) :
     T.π h (T.toLevelGroup j g) = T.toLevelGroup i g :=
@@ -165,29 +177,29 @@ theorem group_ext {g g' : T.group} (h : ∀ i, T.toLevelGroup i g = T.toLevelGro
   Subtype.ext (funext h)
 
 /-- The projections embed the limit group, as a topological space, into the product of the
-discrete groups `G i`. -/
+discrete groups $`G i`. -/
 theorem isEmbedding_pi_toLevelGroup : IsEmbedding fun (g : T.group) i ↦ T.toLevelGroup i g :=
   IsEmbedding.subtypeVal
 
-/-- The image of the limit group in `∏_i G i` consists of the compatible families. -/
+/-- The image of the limit group in $`\prod_i G i` consists of the compatible families. -/
 theorem range_pi_toLevelGroup : Set.range (fun (g : T.group) i ↦ T.toLevelGroup i g) =
     {x | ∀ ⦃i j⦄ (h : i ≤ j), T.π h (x j) = x i} :=
   Subtype.range_coe
 
-/-- **The projections from the limit group are surjective.** Since the surjections `π` between
-the finite groups are surjective, every element of `G i` extends to a compatible family. -/
+/-- *The projections from the limit group are surjective.* Since the surjections {name}`π` between
+the finite groups are surjective, every element of $`G i` extends to a compatible family. -/
 theorem toLevelGroup_surjective (i : T.ι) : Function.Surjective (T.toLevelGroup i) := fun y ↦ by
   obtain ⟨x, hx, rfl⟩ := exists_forall_map_eq_and_eq_of_surjective (fun _ _ h ↦ ⇑(T.π h))
     T.π_surjective y
   exact ⟨T.ofCompatible x hx, rfl⟩
 
-/-- The kernel of the projection to `G i` is an open subgroup of the limit group. -/
+/-- The kernel of the projection to $`G i` is an open subgroup of the limit group. -/
 theorem isOpen_ker_toLevelGroup (i : T.ι) :
     IsOpen ((T.toLevelGroup i).toMonoidHom.ker : Set T.group) := by
   rw [MonoidHom.coe_ker]
   exact (isOpen_discrete ({1} : Set (T.G i))).preimage (T.toLevelGroup i).continuous
 
-/-- The kernels of the projections `G → G i` form a basis of neighbourhoods of `1` in the limit
+/-- The kernels of the projections $`G \to G i` form a basis of neighbourhoods of $`1` in the limit
 group. -/
 theorem hasBasis_nhds_one :
     (𝓝 (1 : T.group)).HasBasis (fun _ : T.ι ↦ True)
@@ -208,8 +220,8 @@ theorem hasBasis_nhds_one :
   dsimp only
   rwa [← T.π_toLevelGroup (hj hi), hg, map_one]
 
-/-- **Locally constant functions on the limit group come from a level.** A locally constant
-function on the limit group `G = lim_i G i` factors through the projection to some `G i`. -/
+/-- *Locally constant functions on the limit group come from a level.* A locally constant
+function on the limit group $`G = \lim_i G i` factors through the projection to some $`G i`. -/
 theorem exists_eq_comp_toLevelGroup {X : Type*} {f : T.group → X} (hf : IsLocallyConstant f) :
     ∃ i, ∃ F : T.G i → X, f = F ∘ T.toLevelGroup i := by
   -- The function factors through the finite quotient by an open normal subgroup `U`, which
@@ -223,9 +235,10 @@ theorem exists_eq_comp_toLevelGroup {X : Type*} {f : T.group → X} (hf : IsLoca
   rw [SetLike.mem_coe, MonoidHom.mem_ker, map_mul, map_inv]
   simp [Function.surjInv_eq]
 
-/-- **Locally constant functions on the limit group with values in the colimit come from a
-level.** Every locally constant function `f : G → A_∞` is of the form
-`g ↦ toColim i (φ (toLevelGroup i g))` for some level `i` and some `φ : G i → A_i`. -/
+/-- *Locally constant functions on the limit group with values in the colimit come from a level.*
+Every locally constant function $`f : G \to A_{\infty}` is of the form
+$`g \mapsto \operatorname{toColim}(i, \varphi(\operatorname{toLevelGroup}(i, g)))` for some level
+$`i` and some $`\varphi : G i \to A_i`. -/
 theorem exists_apply_eq_toColim_toLevelGroup (f : LocallyConstant T.group T.colim) :
     ∃ i, ∃ φ : T.G i → T.level i, ∀ g, f g = T.toColim i (φ (T.toLevelGroup i g)) := by
   obtain ⟨i, F, hF⟩ := T.exists_eq_comp_toLevelGroup f.isLocallyConstant
@@ -241,9 +254,9 @@ end Group
 
 section Action
 
-/-- The ring endomorphism of the colimit `A_∞` of a tower induced by an element `g` of the limit
-group `G = lim_i G i`: on the image of level `i`, it acts through the image of `g` in `G i`
-(`colimRingHom_toColim`). -/
+/-- The ring endomorphism of the colimit $`A_{\infty}` of a tower induced by an element {lean}`g` of
+the limit group $`G = \lim_i G i`: on the image of level $`i`, it acts through the image of
+{lean}`g` in $`G i` ({forward}`colimRingHom_toColim`). -/
 noncomputable def colimRingHom (g : T.group) : T.colim →+* T.colim :=
   Ring.DirectLimit.map (fun i ↦ MulSemiringAction.toRingHom _ _ (T.toLevelGroup i g))
     fun i j h ↦ RingHom.ext fun x ↦ by
@@ -252,30 +265,31 @@ noncomputable def colimRingHom (g : T.group) : T.colim →+* T.colim :=
       exact (T.transition_smul h _ x).symm
 
 /-- The ring endomorphism of the colimit induced by an element of the limit group acts on the
-image of level `i` through the image of that element in `G i`. -/
+image of level {lean}`i` through the image of that element in $`G i`. -/
 @[simp]
 theorem colimRingHom_toColim (g : T.group) (a : T.level i) :
     T.colimRingHom g (T.toColim i a) = T.toColim i (T.toLevelGroup i g • a) := by
   rw [toColim_def]
   exact Ring.DirectLimit.map_apply_of ..
 
-/-- An element of the limit group `G = lim_i G i` of a tower acts on its colimit `A_∞` through
-its components (`colimRingHom`): on the image of level `i`, it acts through its image in `G i`
-(`smul_toColim`). -/
+/-- An element of the limit group $`G = \lim_i G i` of a tower acts on its colimit $`A_{\infty}`
+through its components ({name}`colimRingHom`): on the image of level $`i`, it acts through its image
+in $`G i` ({forward}`smul_toColim`). -/
 noncomputable instance smulColim : SMul T.group T.colim where
   smul g := T.colimRingHom g
 
-/-- The action of the limit group on the colimit is through `colimRingHom`. -/
+/-- The action of the limit group on the colimit is through {name}`colimRingHom`. -/
 theorem smul_def (g : T.group) (x : T.colim) : g • x = T.colimRingHom g x :=
   rfl
 
-/-- **Equivariance of the levels.** The map `A_i → A_∞` is equivariant along `G → G i`. -/
+/-- *Equivariance of the levels.* The map $`A_i \to A_{\infty}` is equivariant along $`G \to G i`.
+-/
 @[simp]
 theorem smul_toColim (g : T.group) (a : T.level i) :
     g • T.toColim i a = T.toColim i (T.toLevelGroup i g • a) := by
   rw [smul_def, colimRingHom_toColim]
 
-/-- The action of the limit group `G = lim_i G i` of a tower on its colimit `A_∞`, by ring
+/-- The action of the limit group $`G = \lim_i G i` of a tower on its colimit $`A_{\infty}`, by ring
 automorphisms. -/
 noncomputable instance colimAction : MulSemiringAction T.group T.colim where
   smul g x := g • x
@@ -290,7 +304,7 @@ noncomputable instance colimAction : MulSemiringAction T.group T.colim where
   smul_one g := map_one (T.colimRingHom g)
   smul_mul g := map_mul (T.colimRingHom g)
 
-/-- The limit group acts on the colimit by `A`-algebra automorphisms. -/
+/-- The limit group acts on the colimit by {lean}`A`-algebra automorphisms. -/
 instance : SMulCommClass T.group A T.colim where
   smul_comm g a x := by
     obtain ⟨i, b, rfl⟩ := T.exists_toColim x
@@ -298,8 +312,8 @@ instance : SMulCommClass T.group A T.colim where
       rw [← toColimAlgHom_apply, ← toColimAlgHom_apply, map_smul]
     rw [key, smul_toColim, smul_toColim, smul_comm (T.toLevelGroup i g) a b, key]
 
-/-- **Open stabilisers.** Every element of the colimit has an open stabiliser in the limit group:
-it comes from some level `i`, and is fixed by the kernel of `G → G i`. -/
+/-- *Open stabilisers.* Every element of the colimit has an open stabiliser in the limit group:
+it comes from some level $`i`, and is fixed by the kernel of $`G \to G i`. -/
 theorem isOpen_stabilizer (x : T.colim) :
     IsOpen (MulAction.stabilizer T.group x : Set T.group) := by
   obtain ⟨i, a, rfl⟩ := T.exists_toColim x
@@ -308,8 +322,8 @@ theorem isOpen_stabilizer (x : T.colim) :
   have hg : T.toLevelGroup i g = 1 := MonoidHom.mem_ker.mp hg
   rw [MulAction.mem_stabilizer_iff, smul_toColim, hg, one_smul]
 
-/-- **The invariants of the colimit are the base.** An element of `A_∞` fixed by the limit group
-lies in the image of `A`. -/
+/-- *The invariants of the colimit are the base.* An element of $`A_{\infty}` fixed by the limit
+group lies in the image of {lean}`A`. -/
 instance isInvariant : Algebra.IsInvariant A T.colim T.group where
   isInvariant x hx := by
     obtain ⟨i, a, rfl⟩ := T.exists_toColim x
@@ -320,8 +334,8 @@ instance isInvariant : Algebra.IsInvariant A T.colim T.group where
       exact T.toColim_injective i (by rw [← smul_toColim, hx g])
     exact ⟨b, by rw [algebraMap_colim_apply T i, hb]⟩
 
-/-- **Faithfulness on the levels.** Over a nonzero base, an element of the limit group whose image
-in `G i` is nontrivial moves some element of the image of level `i` in the colimit. -/
+/-- *Faithfulness on the levels.* Over a nonzero base, an element of the limit group whose image
+in $`G i` is nontrivial moves some element of the image of level {lean}`i` in the colimit. -/
 theorem exists_smul_toColim_ne [Nontrivial A] {g : T.group} (hg : T.toLevelGroup i g ≠ 1) :
     ∃ a : T.level i, g • T.toColim i a ≠ T.toColim i a := by
   -- The group `G i` acts faithfully on the torsor `A_i` over a nonzero base.
@@ -332,8 +346,9 @@ theorem exists_smul_toColim_ne [Nontrivial A] {g : T.group} (hg : T.toLevelGroup
     exact hg (FaithfulSMul.eq_of_smul_eq_smul fun a ↦ by rw [h, one_smul])
   exact ⟨a, by rw [smul_toColim]; exact (T.toColim_injective i).ne ha⟩
 
-/-- **The limit group is a Galois group of the colimit.** Over a nonzero base, the limit group
-of a tower acts faithfully on its colimit by `A`-algebra automorphisms, with invariants `A`. -/
+/-- *The limit group is a Galois group of the colimit.* Over a nonzero base, the limit group of a
+tower acts faithfully on its colimit by {lean}`A`-algebra automorphisms, with invariants {lean}`A`.
+-/
 instance isGaloisGroup [Nontrivial A] : IsGaloisGroup T.group A T.colim where
   faithful := ⟨fun {g g'} h ↦ by
     by_contra hne

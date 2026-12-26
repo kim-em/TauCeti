@@ -7,31 +7,34 @@ module
 
 public import Mathlib.RingTheory.Flat.EquationalCriterion
 import Mathlib.Data.Finset.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of locally cyclic modules
 
-A module `M` over a commutative ring `R` is *locally cyclic* if its cyclic submodules `R ∙ x` form
-a directed family, equivalently if every finitely generated submodule of `M` is contained in a
-cyclic submodule. For such a module the equational criterion for flatness reduces to relations in
-a single element: `M` is flat if and only if every relation `r • x = 0` is trivial in the sense
-that `x = d • y` for some `y` and some `d` with `r * d = 0`.
+A module $`M` over a commutative ring $`R` is _locally cyclic_ if its cyclic submodules $`R \cdot x`
+form a directed family, equivalently if every finitely generated submodule of $`M` is contained in a
+cyclic submodule. For such a module the equational criterion for flatness reduces to relations in a
+single element: $`M` is flat if and only if every relation $`r \cdot x = 0` is trivial in the sense
+that $`x = d \cdot y` for some $`y` and some $`d` with $`r \cdot d = 0`.
 
 This criterion computes the flatness of tensor squares of idempotent ideals which are directed
 unions of principal ideals, the input of the basic setups of almost mathematics.
 
 ## Main results
 
-* `Submodule.exists_eq_smul_of_directed`: in a locally cyclic module, every finite family is a
-  family of multiples of one element.
-* `Ideal.directed_span_singleton_of_exists_dvd`: an ideal in which any two elements have a common
-  divisor in the ideal is a locally cyclic module.
-* `Module.Flat.iff_forall_smul_eq_zero_of_directed`: a locally cyclic module is flat if and only
-  if every relation `r • x = 0` is trivial.
+* {forward}`Submodule.exists_eq_smul_of_directed`: in a locally cyclic module, every finite family
+  is a family of multiples of one element.
+* {forward}`Ideal.directed_span_singleton_of_exists_dvd`: an ideal in which any two elements have a
+  common divisor in the ideal is a locally cyclic module.
+* {forward}`Module.Flat.iff_forall_smul_eq_zero_of_directed`: a locally cyclic module is flat if and
+  only if every relation $`r \cdot x = 0` is trivial.
 
 ## References
 
-* O. Gabber and L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.1,
+* O. Gabber and L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.1,
   Proposition 2.1.7.
 -/
 
@@ -71,8 +74,8 @@ end Ideal
 
 namespace Module.Flat
 
-/-- A locally cyclic module is flat if and only if every relation `r • x = 0` is trivial: `x` is
-a multiple `d • y` with `r * d = 0` (equational criterion for flatness). -/
+/-- A locally cyclic module is flat if and only if every relation $`r \cdot x = 0` is trivial: $`x`
+is a multiple $`d \cdot y` with $`r \cdot d = 0` (equational criterion for flatness). -/
 theorem iff_forall_smul_eq_zero_of_directed (h : Directed (· ≤ ·) fun x : M ↦ R ∙ x) :
     Module.Flat R M ↔
       ∀ (r : R) (x : M), r • x = 0 → ∃ (d : R) (y : M), x = d • y ∧ r * d = 0 := by

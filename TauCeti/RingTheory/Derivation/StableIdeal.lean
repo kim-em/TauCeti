@@ -14,45 +14,51 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Ideal.Colon
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.RingTheory.MvPolynomial.Ideal.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals stable under derivations
 
-An ideal `I` of a commutative ring `R` is stable under a derivation `δ` of `R` when `δ I ⊆ I`.
-This file records a source of stable ideals and a consequence of stability under derivations dual
-to a family of elements.
+An ideal $`I` of a commutative ring $`R` is stable under a derivation $`\delta` of $`R` when
+$`\delta I \subseteq I`. This file records a source of stable ideals and a consequence of stability
+under derivations dual to a family of elements.
 
-*Annihilators.* Let `M` be an `R`-module with an operator `L : M → M` obeying the Leibniz rule
-`L (s • m) = δ s • m + s • L m` along `δ`, such as the Lie derivative on Kähler differentials, and
-let `N` be a submodule with `L N ⊆ N`. Then the annihilator of `M ⧸ N` is `δ`-stable: if
-`a • M ⊆ N`, then `δ a • m = L (a • m) - a • L m ∈ N` for every `m`.
+_Annihilators._ Let $`M` be an $`R`-module with an operator $`L : M \to M` obeying the Leibniz rule
+$`L (s \cdot m) = \delta s \cdot m + s \cdot L m` along $`\delta`, such as the Lie derivative on
+Kähler differentials, and let $`N` be a submodule with $`L N \subseteq N`. Then the annihilator of
+$`M / N` is $`\delta`-stable: if $`a \cdot M \subseteq N`, then
+$`\delta a \cdot m = L (a \cdot m) - a \cdot L m \in N` for every $`m`.
 
-*Dual coordinates.* Let `k` be a field, `R` a `k`-algebra, and `xⱼ ∈ R`, `δᵢ` `k`-derivations of
-`R` with `δᵢ xⱼ = δᵢⱼ` (Kronecker delta). Then `δᵢ (p(x)) = (∂p/∂Xᵢ)(x)` for every polynomial `p`
-over `k` (`Derivation.map_aeval_eq_aeval_pderiv`), so the preimage of a `δᵢ`-stable ideal `P`
-under `p ↦ p(x)` is stable under every partial derivative. In characteristic zero such an ideal
-of the polynomial ring is `⊥` or `⊤` (`Ideal.derivativeIdeal_le_self_iff`); so if `P` is proper,
-the images of the `xⱼ` in `R ⧸ P` are algebraically independent over `k`. Characteristic zero is
-needed: in `𝔽_p[x]` the ideal `(xᵖ)` is stable under `d/dx`, while `x` is algebraic modulo it.
+_Dual coordinates._ Let $`k` be a field, $`R` a $`k`-algebra, and $`x_j \in R`, $`\delta_i`
+$`k`-derivations of $`R` with $`\delta_i x_j = \delta_{ij}` (Kronecker delta). Then
+$`\delta_i (p(x)) = (\partial p/\partial X_i)(x)` for every polynomial $`p` over $`k`
+({name}`Derivation.map_aeval_eq_aeval_pderiv`), so the preimage of a $`\delta_i`-stable ideal $`P`
+under $`p \mapsto p(x)` is stable under every partial derivative. In characteristic zero such an
+ideal of the polynomial ring is {lean}`(⊥ : Ideal ℕ)` or $`\top`
+({name}`Ideal.derivativeIdeal_le_self_iff`); so if $`P` is proper, the images of the $`x_j` in
+$`R / P` are algebraically independent over $`k`. Characteristic zero is needed: in
+$`\mathbb{F}_p[x]` the ideal $`(x^p)` is stable under $`d/dx`, while $`x` is algebraic modulo it.
 
 Together with the stability of minimal primes over a stable ideal in characteristic zero
-(`Derivation.apply_mem_of_mem_minimalPrimes`), these give the transcendence-degree bound in the
-differential smoothness criterion: a prime minimal over the annihilator of the differentials
-modulo coordinate differentials has residue field of transcendence degree at least the number of
-coordinates.
+({name (scope := "TauCeti.RingTheory.Derivation.MinimalPrime")}`Derivation.apply_mem_of_mem_minimalPrimes`),
+these give the transcendence-degree bound in the differential smoothness criterion: a prime minimal
+over the annihilator of the differentials modulo coordinate differentials has residue field of
+transcendence degree at least the number of coordinates.
 
 ## Main results
 
-* `Derivation.apply_mem_annihilator_quotient`: the annihilator of `M ⧸ N` is stable under `δ`
-  when `N` is stable under an operator obeying the Leibniz rule along `δ`.
-* `TauCeti.algebraicIndependent_mk_of_forall_apply_mem`: in characteristic zero, elements with
-  dual derivations stay algebraically independent modulo every proper stable ideal.
+* {forward}`Derivation.apply_mem_annihilator_quotient`: the annihilator of $`M / N` is stable under
+  $`\delta` when $`N` is stable under an operator obeying the Leibniz rule along $`\delta`.
+* {forward}`TauCeti.algebraicIndependent_mk_of_forall_apply_mem`: in characteristic zero, elements
+  with dual derivations stay algebraically independent modulo every proper stable ideal.
 
 ## References
 
-* E. Hamann, *A question about differential ideals*, arXiv:math/0311006, proof of Lemma 0.1: the
+* E. Hamann, _A question about differential ideals_, arXiv:math/0311006, proof of Lemma 0.1: the
   computation showing that annihilators are stable.
-* A. Nobile, *Notes on Nash modification*, arXiv:2404.09102, Section 2, proof of Proposition 2.3:
+* A. Nobile, _Notes on Nash modification_, arXiv:2404.09102, Section 2, proof of Proposition 2.3:
   the use of coordinates and dual derivations to bound the dimension of a stable prime.
 -/
 
@@ -62,9 +68,10 @@ open MvPolynomial
 
 namespace Derivation
 
-/-- **Annihilators of quotients by stable submodules are stable.** Let `L : M → M` obey the
-Leibniz rule `L (s • m) = δ s • m + s • L m` along a derivation `δ` of `S`, and let `N` be a
-submodule with `L N ⊆ N`. Then `δ` maps the annihilator of `M ⧸ N` into itself. -/
+/-- *Annihilators of quotients by stable submodules are stable.* Let $`L : M \to M` obey the Leibniz
+rule $`L (s \cdot m) = \delta s \cdot m + s \cdot L m` along a derivation {lean}`δ` of {lean}`S`,
+and let {lean}`N` be a submodule with $`L N \subseteq N`. Then {lean}`δ` maps the annihilator of
+$`M / N` into itself. -/
 theorem apply_mem_annihilator_quotient {k S M : Type*} [CommSemiring k] [CommRing S] [Algebra k S]
     [AddCommGroup M] [Module S M] (δ : Derivation k S S) {L : M → M}
     (hL : ∀ (s : S) (m : M), L (s • m) = δ s • m + s • L m) {N : Submodule S M}
@@ -79,10 +86,11 @@ end Derivation
 
 namespace TauCeti
 
-/-- **Elements with dual derivations stay algebraically independent modulo a stable ideal**, in
-characteristic zero. Let `R` be an algebra over a field `k` of characteristic zero, and let
-`xⱼ ∈ R` and `k`-derivations `δᵢ` of `R` satisfy `δᵢ xⱼ = δᵢⱼ`. If a proper ideal `P` is stable
-under every `δᵢ`, then the images of the `xⱼ` in `R ⧸ P` are algebraically independent over `k`.
+/-- *Elements with dual derivations stay algebraically independent modulo a stable ideal*, in
+characteristic zero. Let {lean}`R` be an algebra over a field {lean}`k` of characteristic zero, and
+let $`x_j \in R` and {lean}`k`-derivations $`\delta_i` of {lean}`R` satisfy
+$`\delta_i x_j = \delta_{ij}`. If a proper ideal {lean}`P` is stable under every $`\delta_i`, then
+the images of the $`x_j` in $`R / P` are algebraically independent over {lean}`k`.
 -/
 theorem algebraicIndependent_mk_of_forall_apply_mem {k R ι : Type*} [Field k] [CharZero k]
     [CommRing R] [DecidableEq ι] [Algebra k R] {x : ι → R} {δ : ι → Derivation k R R}

@@ -11,12 +11,14 @@ public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.RingTheory.Nilpotent.Defs
 
+set_option doc.verso true
+
 /-!
 # Completion of a ring along an ideal filtration
 
 The completion of a decreasing ideal filtration is the subring of compatible
-families in the quotients by its positive-order terms. Order `k` retains the
-quotient by the ideal at `k + 1`. Projections, the canonical map, and lifts of
+families in the quotients by its positive-order terms. Order $`k` retains the
+quotient by the ideal at $`k + 1`. Projections, the canonical map, and lifts of
 compatible families of ring homomorphisms exhibit this ring as the inverse limit.
 
 Its induced filtration consists, in positive order, of the kernels of the
@@ -24,12 +26,13 @@ projections. It is multiplicative and separated, and the canonical map pulls it
 back to the original filtration. Elements of the first completion ideal have
 nilpotent projections at every finite order, with an explicit vanishing power.
 
-The carrier uses Mathlib's `RingCat.sectionsSubring`; the transition maps use
-`Ideal.Quotient.factor`. No commutativity or separatedness is assumed.
+The carrier uses Mathlib's {name}`RingCat.sectionsSubring`; the transition maps use
+{name}`Ideal.Quotient.factor`. No commutativity or separatedness is assumed.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`,
-`Mei/RingTheory/FilteredAlgebra/Completion.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+7f1e4c7714fb020473694755ad8748c8f15d0e7f,
+[Mei/RingTheory/FilteredAlgebra/Completion.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/RingTheory/FilteredAlgebra/Completion.lean)
+(Apache 2.0).
 -/
 
 public section
@@ -40,7 +43,7 @@ namespace TauCeti.AlgFiltration
 
 variable {A : Type*} [Ring A] (F : TauCeti.AlgFiltration A)
 
-/-- The tower retaining order `k`, hence quotienting by the ideal at `k + 1`. -/
+/-- The tower retaining order $`k`, hence quotienting by the ideal at $`k + 1`. -/
 -- The object formula must compute to give tower arrows their concrete quotient-ring types.
 @[expose]
 def quotientDiagram : ℕᵒᵖ ⥤ RingCat where
@@ -52,7 +55,7 @@ def quotientDiagram : ℕᵒᵖ ⥤ RingCat where
     (F.antitone (Nat.add_le_add_right (leOfHom f.unop) 1))
     (F.antitone (Nat.add_le_add_right (leOfHom g.unop) 1))).symm
 
-/-- The order-`k` object is the quotient by the ideal at `k + 1`. -/
+/-- The order-{lean}`k` object is the quotient by the ideal at $`k + 1`. -/
 @[simp]
 theorem quotientDiagram_obj (k : ℕᵒᵖ) :
     F.quotientDiagram.obj k = RingCat.of (A ⧸ F.ideal (k.unop + 1)) := (rfl)
@@ -79,7 +82,7 @@ theorem mem_completion_iff (x : ∀ k : ℕᵒᵖ, A ⧸ F.ideal (k.unop + 1)) :
   · intro hx k l f
     exact hx (leOfHom f.unop)
 
-/-- Projection of the completion to its order-`k` quotient. -/
+/-- Projection of the completion to its order-{lean}`k` quotient. -/
 def projection (k : ℕ) : F.completion →+* A ⧸ F.ideal (k + 1) :=
   (Pi.evalRingHom _ (op k)).comp F.completion.subtype
 
@@ -189,7 +192,7 @@ def completionConeIsLimit : IsLimit F.completionCone where
     intro k
     exact congrArg RingCat.Hom.hom (hm (op k))
 
-/-- The ideal of completion elements vanishing below order `n`; order zero is unrestricted. -/
+/-- The ideal of completion elements vanishing below order $`n`; order zero is unrestricted. -/
 def completionIdeal : ℕ → Ideal F.completion
   | 0 => ⊤
   | k + 1 => RingHom.ker (F.projection k)
@@ -284,8 +287,8 @@ theorem iInf_completionIdeal_eq_bot : ⨅ k, F.completionIdeal k = ⊥ := by
   simpa only [map_zero] using
     RingHom.mem_ker.mp ((Submodule.mem_iInf F.completionIdeal).mp hx (k + 1))
 
-/-- The order-`k` projection of an element of the first completion ideal has
-vanishing `(k + 1)`-st power. -/
+/-- The order-{lean}`k` projection of an element of the first completion ideal has
+vanishing $`(k + 1)`-st power. -/
 theorem projection_pow_eq_zero {x : F.completion}
     (hx : x ∈ F.completionIdeal 1) (k : ℕ) :
     F.projection k x ^ (k + 1) = 0 := by

@@ -13,18 +13,21 @@ import TauCeti.Algebra.Category.CommAlgCat.FilteredColimits
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import TauCeti.Algebra.Colimit.Ring.Ideal
 import TauCeti.RingTheory.Flat.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful flatness of filtered colimits of algebras
 
-`CategoryTheory.Limits.IsColimit.faithfullyFlat` shows that a small filtered colimit of
+{forward}`CategoryTheory.Limits.IsColimit.faithfullyFlat` shows that a small filtered colimit of
 faithfully flat commutative algebras is faithfully flat. Flatness follows from
-`RingHom.Flat.of_isColimit_codomain`.
-For each maximal ideal of the base, extension of scalars to the residue field preserves
-the colimit, and `CommRingCat.FilteredColimits.nontrivial` gives a nonzero fibre.
-`TauCeti.Module.FaithfullyFlat.directLimit` proves the same for the algebraic `DirectLimit`, with
-stages in an arbitrary universe: it is flat by `TauCeti.Module.Flat.directLimit`, and the relation
-`1 ∈ I · colim B i`, for an ideal `I` of the base, lifts to a stage.
+{name}`RingHom.Flat.of_isColimit_codomain`. For each maximal ideal of the base, extension of scalars
+to the residue field preserves the colimit, and {name}`CommRingCat.FilteredColimits.nontrivial`
+gives a nonzero fibre. {forward}`TauCeti.Module.FaithfullyFlat.directLimit` proves the same for the
+algebraic {name}`DirectLimit`, with stages in an arbitrary universe: it is flat by
+{name}`TauCeti.Module.Flat.directLimit`, and the relation
+$`1 \in I \cdot \operatorname{colim}(B, i)`, for an ideal $`I` of the base, lifts to a stage.
 -/
 
 public section
@@ -36,8 +39,8 @@ universe u v w
 
 namespace CategoryTheory.Limits.IsColimit
 
-/-- The colimit of a small filtered diagram of faithfully flat commutative `R`-algebras is
-faithfully flat over `R`. The empty diagram has colimit `R`. -/
+/-- The colimit of a small filtered diagram of faithfully flat commutative {lean}`R`-algebras is
+faithfully flat over {lean}`R`. The empty diagram has colimit {lean}`R`. -/
 theorem faithfullyFlat {R : Type u} [CommRing R] {J : Type v} [SmallCategory J]
     [IsFilteredOrEmpty J]
     {F : J ⥤ CommAlgCat.{max u v w} R} {c : Cocone F} (hc : IsColimit c)
@@ -102,8 +105,8 @@ variable {R ι : Type*} [CommRing R] [Preorder ι] [Nonempty ι] [IsDirectedOrde
   (B : ι → Type*) [∀ i, CommRing (B i)] [∀ i, Algebra R (B i)]
   (f : ∀ i j, i ≤ j → B i →ₐ[R] B j) [DirectedSystem B (f · · ·)]
 
-/-- The direct limit of a nonempty directed system of faithfully flat `R`-algebras is faithfully
-flat over `R`. The stages may live in any universe. -/
+/-- The direct limit of a nonempty directed system of faithfully flat {lean}`R`-algebras is
+faithfully flat over {lean}`R`. The stages may live in any universe. -/
 theorem FaithfullyFlat.directLimit [∀ i, _root_.Module.FaithfullyFlat R (B i)] :
     _root_.Module.FaithfullyFlat R (_root_.DirectLimit B f) := by
   -- It is flat by `Flat.directLimit`. If an ideal `I` of `R` generates the unit ideal of the

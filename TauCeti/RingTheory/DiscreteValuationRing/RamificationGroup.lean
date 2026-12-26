@@ -9,60 +9,67 @@ public import TauCeti.RingTheory.DiscreteValuationRing.UnitFiltration
 public import TauCeti.RingTheory.LocalRing.RamificationGroup.Graded
 import TauCeti.Algebra.Group.Action.MulDistribMulAction
 import TauCeti.RingTheory.LocalRing.RamificationGroup.UnitFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded embeddings of the ramification filtration into the unit filtration of a DVR
 
-Let a group `G` act by ring automorphisms on a discrete valuation ring `B` with maximal ideal `𝔪`
-and residue field `k`. Fixing a uniformizer `ϖ` of `B`, every automorphism `σ` carries `ϖ` to
-another uniformizer `σ • ϖ`, so there is a unique unit `u_σ : Bˣ` with `ϖ * u_σ = σ • ϖ`. When `σ`
-lies in the `i`-th lower ramification group `G_i = TauCeti.IsLocalRing.ramificationGroup G B i`,
-`u_σ` lies in the `i`-th step `U_i = TauCeti.IsLocalRing.unitFiltration B i` of the unit
-filtration, and its class modulo `U_{i+1}` is independent of `ϖ`, multiplicative in `σ`, and
-trivial on `G_{i+1}`. It therefore descends to a canonical homomorphism
+Let a group $`G` act by ring automorphisms on a discrete valuation ring $`B` with maximal ideal
+$`\mathfrak{m}` and residue field $`k`. Fixing a uniformizer $`\varpi` of $`B`, every automorphism
+$`\sigma` carries $`\varpi` to another uniformizer $`\sigma \cdot \varpi`, so there is a unique
+unit $`u_\sigma \in B^\times` with $`\varpi u_\sigma = \sigma \cdot \varpi`. When $`\sigma` lies in
+the $`i`-th lower ramification group $`G_i`
+({name}`TauCeti.IsLocalRing.ramificationGroup`), $`u_\sigma` lies in the $`i`-th step $`U_i`
+({name}`TauCeti.IsLocalRing.unitFiltration`) of the unit filtration, and its class modulo
+$`U_{i+1}` is independent of $`\varpi`, multiplicative in $`\sigma`, and trivial on $`G_{i+1}`.
+It therefore descends to a canonical homomorphism
 
-`θ_i : G_i / G_{i+1} →* U_i / U_{i+1}`.
+$$`\theta_i : G_i / G_{i+1} \to^* U_i / U_{i+1}.`
 
-At depth zero, composing with `U_0 / U_1 ≃* kˣ` recovers `TauCeti.IsLocalRing.tameCharacter` and
-`TauCeti.IsLocalRing.tameCharacterGraded`. At positive depth `i = n + 1`, composing with the
-uniformizer coordinate `Additive (U_{n+1} / U_{n+2}) ≃+ k` recovers
-`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField`.
+At depth zero, composing with $`U_0 / U_1 \simeq^* k^\times` recovers
+{name}`TauCeti.IsLocalRing.tameCharacter` and {name}`TauCeti.IsLocalRing.tameCharacterGraded`. At
+positive depth $`i = n + 1`, composing with the uniformizer coordinate
+$`\operatorname{Additive}(U_{n+1} / U_{n+2}) \simeq^+ k` recovers
+{name}`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField`.
 
-When `B` is a local algebra over a local ring `A` fixed by `G_0` with separable residue extension
-`ResidueField B / ResidueField A`,
-`TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem` implies that the kernel of
-`G_i →* U_i / U_{i+1}` is `G_{i+1}` and every `θ_i` is injective.
+When $`B` is a local algebra over a local ring $`A` fixed by $`G_0` with separable residue
+extension $`\operatorname{ResidueField}(B) / \operatorname{ResidueField}(A)`,
+{name}`TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem` implies that the
+kernel of $`G_i \to^* U_i / U_{i+1}` is $`G_{i+1}` and every $`\theta_i` is injective.
 
 ## Main definitions
 
-* `TauCeti.IsDiscreteValuationRing.uniformizerRatio`: the unit `u_σ ∈ U_i` with
-  `ϖ * u_σ = σ • ϖ`, for `σ ∈ G_i`.
-* `TauCeti.IsDiscreteValuationRing.ramificationGroupToUnitFiltrationGraded` and
-  `TauCeti.IsDiscreteValuationRing.ramificationGroupGradedToUnitFiltrationGraded`: the quotient
-  homomorphisms `G_i →* U_i / U_{i+1}` and `θ_i : G_i / G_{i+1} →* U_i / U_{i+1}`.
+* {forward}`TauCeti.IsDiscreteValuationRing.uniformizerRatio`: the unit $`u_\sigma \in U_i` with
+  $`\varpi u_\sigma = \sigma \cdot \varpi`, for $`\sigma \in G_i`.
+* {forward}`TauCeti.IsDiscreteValuationRing.ramificationGroupToUnitFiltrationGraded` and
+  {forward}`TauCeti.IsDiscreteValuationRing.ramificationGroupGradedToUnitFiltrationGraded`: the
+  quotient homomorphisms $`G_i \to^* U_i / U_{i+1}` and
+  $`\theta_i : G_i / G_{i+1} \to^* U_i / U_{i+1}`.
 
 ## Main results
 
-* `TauCeti.IsDiscreteValuationRing.ramificationGroupToUnitFiltrationGraded_eq_of_irreducible` and
-  `TauCeti.IsDiscreteValuationRing.ramificationGroupGradedToUnitFiltrationGraded_eq_of_irreducible`:
-  independence of the choice of uniformizer.
-* `unitFiltrationGradedZeroEquivResidueFieldUnits_ramificationGroupToUnitFiltrationGraded`,
-  `unitFiltrationGradedZeroEquivResidueFieldUnits_ramificationGroupGradedToUnitFiltrationGraded`,
+* {forward}`ramificationGroupToUnitFiltrationGraded_eq_of_irreducible` and
+  {forward}`ramificationGroupGradedToUnitFiltrationGraded_eq_of_irreducible`
+  (in {forward}`TauCeti.IsDiscreteValuationRing`): independence of the choice of uniformizer.
+* {forward}`unitFiltrationGradedZeroEquivResidueFieldUnits_ramificationGroupToUnitFiltrationGraded`,
+  {forward}`unitFiltrationGradedZeroEquivResidueFieldUnits_ramificationGroupGradedToUnitFiltrationGraded`,
   and
-unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ramificationGroupGradedToUnitFiltrationGraded
-  (in `TauCeti.IsDiscreteValuationRing`): compatibility of `θ_i` with
-  `TauCeti.IsLocalRing.tameCharacter`, `TauCeti.IsLocalRing.tameCharacterGraded`, and
-  `TauCeti.IsLocalRing.ramificationGroupGradedToResidueField`.
-* `TauCeti.IsDiscreteValuationRing.ker_ramificationGroupToUnitFiltrationGraded` and
-  `TauCeti.IsDiscreteValuationRing.ramificationGroupGradedToUnitFiltrationGraded_injective`:
-  exactness of the kernels and injectivity of `θ_i` under separable residue extension.
-* `TauCeti.IsDiscreteValuationRing.mem_ramificationGroup_one_of_pow_sub_one_mem_maximalIdeal`: in
-  prime residue characteristic `p`, an element of `G_0` lies in `G_1` once a `p`-power of its
-  uniformizer ratio is congruent to `1` modulo `𝔪`.
+  {forward}`unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ramificationGroupGradedToUnitFiltrationGraded`
+  (in {forward}`TauCeti.IsDiscreteValuationRing`): compatibility of $`\theta_i` with
+  {name}`TauCeti.IsLocalRing.tameCharacter`, {name}`TauCeti.IsLocalRing.tameCharacterGraded`, and
+  {name}`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField`.
+* {forward}`TauCeti.IsDiscreteValuationRing.ker_ramificationGroupToUnitFiltrationGraded` and
+  {forward}`TauCeti.IsDiscreteValuationRing.ramificationGroupGradedToUnitFiltrationGraded_injective`:
+  exactness of the kernels and injectivity of $`\theta_i` under separable residue extension.
+* {forward}`TauCeti.IsDiscreteValuationRing.mem_ramificationGroup_one_of_pow_sub_one_mem_maximalIdeal`:
+  in prime residue characteristic $`p`, an element of $`G_0` lies in $`G_1` once a $`p`-power of
+  its uniformizer ratio is congruent to $`1` modulo $`\mathfrak{m}`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2, Propositions 5–7 and Corollaries.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2, Propositions 5–7 and Corollaries.
 -/
 
 public section
@@ -71,7 +78,7 @@ open IsLocalRing TauCeti.IsLocalRing
 
 namespace TauCeti.IsDiscreteValuationRing
 
-/-! ### Uniformizer ratios and graded homomorphisms -/
+/-! # Uniformizer ratios and graded homomorphisms -/
 
 section Homomorphisms
 
@@ -86,15 +93,16 @@ private theorem uniformizerChangeUnit_smul_mem_unitFiltration {ϖ : B} (hϖ : Ir
     mul_uniformizerChangeUnit]
   exact mem_ramificationGroup_natCast_iff.mp hσ ϖ
 
-/-- The unit `u_σ ∈ U_i` carrying a uniformizer `ϖ` to `(σ : G) • ϖ`, for `σ` in the `i`-th
-ramification group `G_i`. -/
+/-- The unit $`u_{\sigma} \in U_i` carrying a uniformizer {lean}`ϖ` to $`(\sigma : G) \cdot \varpi`,
+for {lean}`σ` in the {lean}`i`-th ramification group $`G_i`. -/
 noncomputable def uniformizerRatio (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ)
     (σ : ramificationGroup G B (i : ℤ)) : unitFiltration B i :=
   have hσϖ : Irreducible ((σ : G) • ϖ) := hϖ.smul (σ : G)
   ⟨uniformizerChangeUnit ϖ ((σ : G) • ϖ) hϖ hσϖ,
     uniformizerChangeUnit_smul_mem_unitFiltration hϖ hσϖ σ.property⟩
 
-/-- Multiplying `ϖ` on the right by `uniformizerRatio i hϖ σ` gives `(σ : G) • ϖ`. -/
+/-- Multiplying {lean}`ϖ` on the right by {lean}`uniformizerRatio i hϖ σ` gives
+$`(\sigma : G) \cdot \varpi`. -/
 @[simp]
 theorem mul_coe_uniformizerRatio (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ)
     (σ : ramificationGroup G B (i : ℤ)) :
@@ -107,7 +115,8 @@ private theorem coe_uniformizerRatio (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ)
     (uniformizerRatio i hϖ σ : Bˣ) = uniformizerChangeUnit ϖ ((σ : G) • ϖ) hϖ hσϖ :=
   rfl
 
-/-- The 1-cocycle identity `u_{στ} = u_σ * σ(u_τ)` in `Bˣ` for the uniformizer ratio. -/
+/-- The 1-cocycle identity $`u_{\sigma\tau} = u_{\sigma} \cdot \sigma(u_{\tau})` in $`B^x` for the
+uniformizer ratio. -/
 theorem coe_uniformizerRatio_mul (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ)
     (σ τ : ramificationGroup G B (i : ℤ)) :
     (uniformizerRatio i hϖ (σ * τ) : Bˣ) =
@@ -124,9 +133,9 @@ theorem coe_uniformizerRatio_mul (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ)
   exact (uniformizerChangeUnit_mul ϖ ((σ : G) • ϖ) ((σ : G) • (τ : G) • ϖ) hϖ
     (hϖ.smul (σ : G)) _).symm
 
-/-- The **quotient homomorphism** `G_i →* U_i / U_{i+1}` sending `σ` to the class of its
-uniformizer ratio `u_σ`. It does not depend on `ϖ`
-(`ramificationGroupToUnitFiltrationGraded_eq_of_irreducible`) and kills `G_{i+1}`. -/
+/-- The *quotient homomorphism* from $`G_i` to $`U_i / U_{i+1}` sending $`\sigma` to the class of
+its uniformizer ratio $`u_{\sigma}`. It does not depend on {lean}`ϖ`
+({forward}`ramificationGroupToUnitFiltrationGraded_eq_of_irreducible`) and kills $`G_{i+1}`. -/
 noncomputable def ramificationGroupToUnitFiltrationGraded (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ) :
     ramificationGroup G B (i : ℤ) →* UnitFiltrationGraded B i :=
   MonoidHom.mk' (fun σ ↦ QuotientGroup.mk (uniformizerRatio i hϖ σ)) <| by
@@ -145,8 +154,8 @@ noncomputable def ramificationGroupToUnitFiltrationGraded (i : ℕ) {ϖ : B} (h�
     rw [hcocycle]
     exact unitsMap_div_mem_unitFiltration_succ σ.property _
 
-/-- Evaluates `ramificationGroupToUnitFiltrationGraded i hϖ` at `σ` as the quotient class of
-`uniformizerRatio i hϖ σ`. -/
+/-- Evaluates {lean}`ramificationGroupToUnitFiltrationGraded (G := G) i hϖ` at {lean}`σ` as the
+quotient class of {lean}`uniformizerRatio i hϖ σ`. -/
 @[simp]
 theorem ramificationGroupToUnitFiltrationGraded_apply (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ)
     (σ : ramificationGroup G B (i : ℤ)) :
@@ -168,7 +177,7 @@ private theorem coe_uniformizerRatio_change (i : ℕ) {ϖ ϖ' : B} (hϖ : Irredu
   exact (uniformizerChangeUnit_mul ϖ ((σ : G) • ϖ) ((σ : G) • ϖ') hϖ (hϖ.smul (σ : G))
     (hϖ'.smul (σ : G))).symm
 
-/-- The quotient homomorphism `G_i →* U_i / U_{i+1}` does not depend on the choice of
+/-- The quotient homomorphism from $`G_i` to $`U_i / U_{i+1}` does not depend on the choice of
 uniformizer. -/
 theorem ramificationGroupToUnitFiltrationGraded_eq_of_irreducible (i : ℕ) {ϖ ϖ' : B}
     (hϖ : Irreducible ϖ) (hϖ' : Irreducible ϖ') :
@@ -187,8 +196,9 @@ theorem ramificationGroupToUnitFiltrationGraded_eq_of_irreducible (i : ℕ) {ϖ 
   rw [hrel]
   exact unitsMap_div_mem_unitFiltration_succ σ.property a
 
-/-- An element `σ ∈ G_i` lies in the kernel of `ramificationGroupToUnitFiltrationGraded i hϖ`
-if and only if `(σ : G) • ϖ - ϖ ∈ 𝔪 ^ (i + 2)`. -/
+/-- An element $`\sigma \in G_i` lies in the kernel of
+{lean}`ramificationGroupToUnitFiltrationGraded (G := G) i hϖ` if and only if
+$`(\sigma : G) \cdot \varpi - \varpi \in \mathfrak{m}^{i + 2}`. -/
 theorem mem_ker_ramificationGroupToUnitFiltrationGraded_iff {i : ℕ} {ϖ : B} (hϖ : Irreducible ϖ)
     {σ : ramificationGroup G B (i : ℤ)} :
     σ ∈ (ramificationGroupToUnitFiltrationGraded i hϖ).ker ↔
@@ -197,7 +207,7 @@ theorem mem_ker_ramificationGroupToUnitFiltrationGraded_iff {i : ℕ} {ϖ : B} (
     Subgroup.mem_subgroupOf, mem_unitFiltration_iff_mul_irreducible_mem hϖ, sub_mul, one_mul,
     mul_comm, mul_coe_uniformizerRatio]
 
-/-- The next ramification group `G_{i+1}` lies in the kernel of the `i`-th quotient
+/-- The next ramification group $`G_{i+1}` lies in the kernel of the {lean}`i`-th quotient
 homomorphism. -/
 theorem ramificationGroup_succ_subgroupOf_le_ker (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ) :
     (ramificationGroup G B ((i : ℤ) + 1)).subgroupOf (ramificationGroup G B (i : ℤ)) ≤
@@ -208,15 +218,15 @@ theorem ramificationGroup_succ_subgroupOf_le_ker (i : ℕ) {ϖ : B} (hϖ : Irred
   rw [mem_ker_ramificationGroupToUnitFiltrationGraded_iff hϖ]
   exact mem_ramificationGroup_natCast_iff.mp hσ' ϖ
 
-/-- The **graded ramification homomorphism** `θ_i : G_i / G_{i+1} →* U_i / U_{i+1}`, induced by
-sending `σ ∈ G_i` to the class of its uniformizer ratio `u_σ`. -/
+/-- The *graded ramification homomorphism* $`\theta_i` from $`G_i / G_{i+1}` to $`U_i / U_{i+1}`,
+induced by sending $`\sigma \in G_i` to the class of its uniformizer ratio $`u_{\sigma}`. -/
 noncomputable def ramificationGroupGradedToUnitFiltrationGraded (i : ℕ) {ϖ : B}
     (hϖ : Irreducible ϖ) :
     RamificationGroupGraded G B (i : ℤ) →* UnitFiltrationGraded B i :=
   QuotientGroup.lift _ (ramificationGroupToUnitFiltrationGraded i hϖ)
     (ramificationGroup_succ_subgroupOf_le_ker i hϖ)
 
-/-- Evaluates `ramificationGroupGradedToUnitFiltrationGraded` on the class of `σ`. -/
+/-- Evaluates {name}`ramificationGroupGradedToUnitFiltrationGraded` on the class of {lean}`σ`. -/
 @[simp]
 theorem ramificationGroupGradedToUnitFiltrationGraded_mk (i : ℕ) {ϖ : B} (hϖ : Irreducible ϖ)
     (σ : ramificationGroup G B (i : ℤ)) :
@@ -224,7 +234,8 @@ theorem ramificationGroupGradedToUnitFiltrationGraded_mk (i : ℕ) {ϖ : B} (hϖ
       QuotientGroup.mk (uniformizerRatio i hϖ σ) :=
   (rfl)
 
-/-- The graded ramification homomorphism `θ_i` does not depend on the choice of uniformizer. -/
+/-- The graded ramification homomorphism $`\theta_i` does not depend on the choice of uniformizer.
+-/
 theorem ramificationGroupGradedToUnitFiltrationGraded_eq_of_irreducible (i : ℕ) {ϖ ϖ' : B}
     (hϖ : Irreducible ϖ) (hϖ' : Irreducible ϖ') :
     ramificationGroupGradedToUnitFiltrationGraded (G := G) i hϖ =
@@ -233,10 +244,11 @@ theorem ramificationGroupGradedToUnitFiltrationGraded_eq_of_irreducible (i : ℕ
   simp only [ramificationGroupGradedToUnitFiltrationGraded, QuotientGroup.lift_comp_mk']
   exact ramificationGroupToUnitFiltrationGraded_eq_of_irreducible i hϖ hϖ'
 
-/-! ### Compatibility with the local-ring tame character and residue coordinates -/
+/-! # Compatibility with the local-ring tame character and residue coordinates -/
 
-/-- Composing `ramificationGroupToUnitFiltrationGraded 0 hϖ` with
-`unitFiltrationGradedZeroEquivResidueFieldUnits` recovers `TauCeti.IsLocalRing.tameCharacter`. -/
+/-- Composing {lean}`ramificationGroupToUnitFiltrationGraded (G := G) 0 hϖ` with
+{name}`unitFiltrationGradedZeroEquivResidueFieldUnits` recovers
+{name}`TauCeti.IsLocalRing.tameCharacter`. -/
 theorem unitFiltrationGradedZeroEquivResidueFieldUnits_ramificationGroupToUnitFiltrationGraded
     {ϖ : B} (hϖ : Irreducible ϖ) (σ : ramificationGroup G B 0) :
     unitFiltrationGradedZeroEquivResidueFieldUnits B
@@ -248,9 +260,9 @@ theorem unitFiltrationGradedZeroEquivResidueFieldUnits_ramificationGroupToUnitFi
   exact (coe_tameCharacter_of_smul_eq_mul hϖ
     (mul_coe_uniformizerRatio 0 hϖ σ).symm).symm
 
-/-- Composing `ramificationGroupGradedToUnitFiltrationGraded 0 hϖ` with
-`unitFiltrationGradedZeroEquivResidueFieldUnits` recovers
-`TauCeti.IsLocalRing.tameCharacterGraded`. -/
+/-- Composing {lean}`ramificationGroupGradedToUnitFiltrationGraded (G := G) 0 hϖ` with
+{name}`unitFiltrationGradedZeroEquivResidueFieldUnits` recovers
+{name}`TauCeti.IsLocalRing.tameCharacterGraded`. -/
 theorem
     unitFiltrationGradedZeroEquivResidueFieldUnits_ramificationGroupGradedToUnitFiltrationGraded
     {ϖ : B} (hϖ : Irreducible ϖ) (τ : RamificationGroupGraded G B 0) :
@@ -264,9 +276,9 @@ theorem
       unitFiltrationGradedZeroEquivResidueFieldUnits_ramificationGroupToUnitFiltrationGraded,
       TauCeti.IsLocalRing.tameCharacterGraded_mk]
 
-/-- Composing `ramificationGroupGradedToUnitFiltrationGraded (n + 1) hπ` with the uniformizer
-coordinate `unitFiltrationGradedSuccEquivResidueFieldOfUniformizer n π hπ` recovers
-`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField hπ n`. -/
+/-- Composing {lean}`ramificationGroupGradedToUnitFiltrationGraded (G := G) (n + 1) hπ` with the
+uniformizer coordinate {lean}`unitFiltrationGradedSuccEquivResidueFieldOfUniformizer n π hπ`
+recovers {lean}`TauCeti.IsLocalRing.ramificationGroupGradedToResidueField (G := G) hπ n`. -/
 theorem
 unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ramificationGroupGradedToUnitFiltrationGraded
     (n : ℕ) {π : B} (hπ : Irreducible π)
@@ -293,7 +305,7 @@ unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ramificationGroupGradedTo
 
 end Homomorphisms
 
-/-! ### Separable residue extensions: kernel exactness and injectivity -/
+/-! # Separable residue extensions: kernel exactness and injectivity -/
 
 section Separable
 
@@ -303,8 +315,8 @@ variable [Algebra A B] [IsLocalHom (algebraMap A B)]
 variable [MulSemiringAction G B] [SMulCommClass (ramificationGroup G B 0) A B]
 
 include A in
-/-- For a separable residue extension, **the kernel of the `i`-th quotient homomorphism is
-`G_{i+1}`**. -/
+/-- For a separable residue extension, *the kernel of the {lean}`i`-th quotient homomorphism is
+$`G_{i+1}`*. -/
 theorem ker_ramificationGroupToUnitFiltrationGraded
     [Algebra.IsSeparable (ResidueField A) (ResidueField B)] (i : ℕ) {ϖ : B}
     (hϖ : Irreducible ϖ) :
@@ -319,8 +331,8 @@ theorem ker_ramificationGroupToUnitFiltrationGraded
   exact hσ
 
 include A in
-/-- **The graded ramification homomorphisms `θ_i : G_i / G_{i+1} →* U_i / U_{i+1}` are injective**
-when the residue extension is separable. -/
+/-- *The graded ramification homomorphisms $`\theta_i` from $`G_i / G_{i+1}` to $`U_i / U_{i+1}` are
+injective* when the residue extension is separable. -/
 theorem ramificationGroupGradedToUnitFiltrationGraded_injective
     [Algebra.IsSeparable (ResidueField A) (ResidueField B)] (i : ℕ) {ϖ : B}
     (hϖ : Irreducible ϖ) :
@@ -329,8 +341,8 @@ theorem ramificationGroupGradedToUnitFiltrationGraded_injective
     (ker_ramificationGroupToUnitFiltrationGraded A i hϖ).symm
 
 include A in
-/-- In prime residue characteristic `p`, an element `σ ∈ G_0` lies in `G_1` as soon as a `p`-power
-of its uniformizer ratio is congruent to `1` modulo `𝔪`. -/
+/-- In prime residue characteristic {lean}`p`, an element $`\sigma \in G_0` lies in $`G_1` as soon
+as a {lean}`p`-power of its uniformizer ratio is congruent to $`1` modulo $`\mathfrak{m}`. -/
 theorem mem_ramificationGroup_one_of_pow_sub_one_mem_maximalIdeal
     [Algebra.IsSeparable (ResidueField A) (ResidueField B)] {ϖ : B} (hϖ : Irreducible ϖ)
     {σ : G} (hσ : σ ∈ ramificationGroup G B 0) (p k : ℕ) [Fact p.Prime]

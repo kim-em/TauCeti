@@ -16,6 +16,9 @@ import Mathlib.RingTheory.LocalProperties.Basic
 import TauCeti.Algebra.Regular.SMul
 import TauCeti.RingTheory.LocalRing.ResidueField.Fiber.BaseChange
 import TauCeti.RingTheory.Flat.CoefficientDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Fibrewise regular equations in flat finitely presented algebras
 
@@ -27,9 +30,10 @@ base, which uses both regularity of a local equation and flatness of its quotien
 
 ## Main results
 
-* `Module.Flat.isSMulRegular_of_forall_isSMulRegular_fiber`: regularity of the equation.
-* `Module.Flat.quotient_span_singleton_of_forall_isSMulRegular_fiber`: flatness of its quotient.
-* `Ideal.exists_notMem_forall_pow_mul_mem_map`: for a flat finitely presented algebra,
+* {forward}`Module.Flat.isSMulRegular_of_forall_isSMulRegular_fiber`: regularity of the equation.
+* {forward}`Module.Flat.quotient_span_singleton_of_forall_isSMulRegular_fiber`: flatness of its
+  quotient.
+* {forward}`Ideal.exists_notMem_forall_pow_mul_mem_map`: for a flat finitely presented algebra,
   a fibre-kernel condition gives regularity modulo every extended ideal on one principal
   open neighbourhood of the given prime.
 
@@ -47,10 +51,11 @@ namespace Algebra
 
 universe u
 
-/-- Let `B` be a flat finitely presented `A`-algebra. Suppose the base map to `K` has kernel
-equal to the contraction of `prime` and `t ∉ prime` annihilates the multiplication kernel of
-`f` on `B ⊗[A] K`. One principal open neighbourhood of `prime` makes multiplication by `f`
-injective simultaneously in every quotient of `B` by an ideal extended from `A`. -/
+/-- Let {lean}`B` be a flat finitely presented {lean}`A`-algebra. Suppose the base map to {lean}`K`
+has kernel equal to the contraction of {lean}`prime` and {lean}`t ∉ prime` annihilates the
+multiplication kernel of {lean}`f` on $`B \otimes_{A} K`. One principal open neighbourhood of
+{lean}`prime` makes multiplication by {lean}`f` injective simultaneously in every quotient of
+{lean}`B` by an ideal extended from {lean}`A`. -/
 theorem _root_.Ideal.exists_notMem_forall_pow_mul_mem_map {A : Type u} {B : Type*}
     [CommRing A] [CommRing B] [Algebra A B] [Module.Flat A B] [Algebra.FinitePresentation A B]
     (prime : Ideal B) [prime.IsPrime] (f t : B) (ht : t ∉ prime) {K : Type*}

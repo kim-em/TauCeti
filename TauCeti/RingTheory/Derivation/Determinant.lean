@@ -12,38 +12,47 @@ public import TauCeti.RingTheory.Derivation.Basic
 public import TauCeti.RingTheory.Derivation.Matrix
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.RingTheory.Derivation.MapCoeffs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of determinants and norms
 
-A derivation `D` differentiates a finite product termwise (`Derivation.leibniz_prod`), and hence
-a determinant by **Jacobi's formula** `D (det M) = tr (adj M * D M)`, where `D M` applies `D` to
-every entry of the square matrix `M` (`Derivation.leibniz_det`). When `M` satisfies a linear
-Sylvester differential equation `M.map D = M * P - Q * M`, substituting into Jacobi's formula
-yields the **Abel–Jacobi–Liouville formula** `D (det M) = det M * (tr P - tr Q)`
-(`Derivation.leibniz_det_of_map_eq_mul_sub_mul`). Applied to the characteristic matrix, it shows
-that a derivation acting on `M` as a commutator kills every coefficient of the characteristic
-polynomial of `M` (`Derivation.map_charpoly_coeff_eq_zero_of_map_eq_mul_sub_mul`).
+A derivation $`D` differentiates a finite product termwise ({name}`Derivation.leibniz_prod`), and
+hence a determinant by *Jacobi's formula*
+$`D(\det M) = \operatorname{tr}(\operatorname{adj}(M) \cdot D(M))`, where $`D(M)` applies $`D` to
+every entry of the square matrix $`M` ({forward}`Derivation.leibniz_det`). When $`M` satisfies a
+linear Sylvester differential equation $`D(M) = M \cdot P - Q \cdot M`, substituting into Jacobi's
+formula yields the *Abel–Jacobi–Liouville formula*
+$`D(\det M) = \det M \cdot (\operatorname{tr} P - \operatorname{tr} Q)`
+({forward}`Derivation.leibniz_det_of_map_eq_mul_sub_mul`). Applied to the characteristic matrix, it
+shows that a derivation acting on $`M` as a commutator kills every coefficient of the characteristic
+polynomial of $`M` ({forward}`Derivation.map_charpoly_coeff_eq_zero_of_map_eq_mul_sub_mul`).
 
-Let `S` be an algebra over a commutative ring `A`, and let `D'` be a derivation of `S` extending a
-derivation `D` of `A`, in the sense that `D' (algebraMap A S a) = algebraMap A S (D a)`. Then `D`
-commutes with the algebraic trace (`Derivation.map_trace`), and the norm of a unit `u` of `S` has
-logarithmic derivative the trace of the logarithmic derivative of `u` (`Derivation.leibniz_norm`,
-vanishing on both sides when `S` has no finite `A`-basis):
+Let $`S` be an algebra over a commutative ring $`A`, and let $`D'` be a derivation of $`S` extending
+a derivation $`D` of $`A`, in the sense that
+$`D'(\operatorname{algebraMap}(A, S, a)) = \operatorname{algebraMap}(A, S, D(a))`. Then $`D`
+commutes with the algebraic trace ({forward}`Derivation.map_trace`), and the norm of a unit $`u` of
+$`S` has logarithmic derivative the trace of the logarithmic derivative of $`u`
+({forward}`Derivation.leibniz_norm`, vanishing on both sides when $`S` has no finite $`A`-basis):
 
-`D (Algebra.norm A u) = Algebra.norm A u * Algebra.trace A S (u⁻¹ * D' u)`.
+$$`D(\operatorname{N}_{S/A}(u)) = \operatorname{N}_{S/A}(u) \cdot \operatorname{Tr}_{S/A}(u^{-1} \cdot D'(u))`
 
-In a basis of `S` over `A`, the derivation `D'` acts on coordinates as `D` plus a connection
-matrix `Γ`, so `D` applied to the matrix of multiplication by `u` is the matrix of
-multiplication by `D' u` plus the commutator of that matrix with `Γ`
-(`Derivation.map_leftMulMatrix`). The commutator does not contribute to Jacobi's formula. This
+where $`\operatorname{N}_{S/A}` is {name}`Algebra.norm` and $`\operatorname{Tr}_{S/A}` is
+{name}`Algebra.trace`.
+
+In a basis of $`S` over $`A`, the derivation $`D'` acts on coordinates as $`D` plus a connection
+matrix $`\Gamma`, so $`D` applied to the matrix of multiplication by $`u` is the matrix of
+multiplication by $`D'(u)` plus the commutator of that matrix with $`\Gamma`
+({name}`Derivation.map_leftMulMatrix`). The commutator does not contribute to Jacobi's formula. This
 is the infinitesimal form of the identity
-`log (Algebra.norm A (1 + x)) = Algebra.trace A S (log (1 + x))` in complete filtered algebras
-where both logarithms converge, such as Novikov rings.
+$`\log(\operatorname{N}_{S/A}(1 + x)) = \operatorname{Tr}_{S/A}(\log(1 + x))` in complete filtered
+algebras where both logarithms converge, such as Novikov rings.
 
 ## References
 
-* N. Bourbaki, *Algebra I*, Chapter III, §8 and §9 (determinants, norms and traces).
+* N. Bourbaki, _Algebra I_, Chapter III, §8 and §9 (determinants, norms and traces).
 -/
 
 public section
@@ -55,8 +64,8 @@ namespace Derivation
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A]
   (D : Derivation R A A)
 
-/-- **Jacobi's formula**: a derivation `D` differentiates the determinant of `M` as the trace of
-the adjugate of `M` times the entrywise derivative of `M`. -/
+/-- *Jacobi's formula*: a derivation {lean}`D` differentiates the determinant of {lean}`M` as the
+trace of the adjugate of {lean}`M` times the entrywise derivative of {lean}`M`. -/
 theorem leibniz_det {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n A) :
     D M.det = (M.adjugate * M.map D).trace := by
   have hcol (σ : Equiv.Perm n) (j : n) :
@@ -74,8 +83,9 @@ theorem leibniz_det {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n A) :
     smul_sum]
   exact sum_comm
 
-/-- **The Abel–Jacobi–Liouville formula**: if a derivation `D` acts on a square matrix `M` through
-the Sylvester equation `M.map D = M * P - Q * M`, then `D (det M) = det M * (tr P - tr Q)`. -/
+/-- *The Abel–Jacobi–Liouville formula*: if a derivation {lean}`D` acts on a square matrix {lean}`M`
+through the Sylvester equation {lean}`M.map D = M * P - Q * M`, then
+$`D(\det M) = \det M \cdot (\operatorname{tr} P - \operatorname{tr} Q)`. -/
 theorem leibniz_det_of_map_eq_mul_sub_mul {n : Type*} [Fintype n] [DecidableEq n]
     {M P Q : Matrix n n A} (h : M.map D = M * P - Q * M) :
     D M.det = M.det * (P.trace - Q.trace) := by
@@ -86,9 +96,9 @@ theorem leibniz_det_of_map_eq_mul_sub_mul {n : Type*} [Fintype n] [DecidableEq n
   rw [leibniz_det, h, Matrix.mul_sub, trace_sub, hP, hQ, mul_sub]
 
 open Polynomial in
-/-- If a derivation `D` acts on a square matrix `M` as the commutator with a matrix `B`, then it
-kills every coefficient of the characteristic polynomial of `M`. This is the infinitesimal form of
-the invariance of the characteristic polynomial under conjugation. -/
+/-- If a derivation {lean}`D` acts on a square matrix {lean}`M` as the commutator with a matrix
+{lean}`B`, then it kills every coefficient of the characteristic polynomial of {lean}`M`. This is
+the infinitesimal form of the invariance of the characteristic polynomial under conjugation. -/
 theorem map_charpoly_coeff_eq_zero_of_map_eq_mul_sub_mul {n : Type*} [Fintype n] [DecidableEq n]
     {M B : Matrix n n A} (h : M.map D = B * M - M * B) (i : ℕ) : D (M.charpoly.coeff i) = 0 := by
   -- Applying `D` to every coefficient is the derivation `Differential.mapCoeffs` of `A[X]`.
@@ -113,8 +123,9 @@ variable {R' S : Type*} [CommSemiring R'] [CommRing S] [Algebra A S] [Algebra R'
 
 include hD
 
-/-- **Derivations commute with the algebraic trace**: if `D'` is a derivation of an `A`-algebra `S`
-extending the derivation `D` of `A`, then `D (Tr s) = Tr (D' s)`. -/
+/-- *Derivations commute with the algebraic trace*: if {lean}`D'` is a derivation of an
+{lean}`A`-algebra {lean}`S` extending the derivation {lean}`D` of {lean}`A`, then
+$`D(\operatorname{Tr} s) = \operatorname{Tr}(D'(s))`. -/
 theorem map_trace (s : S) :
     D (Algebra.trace A S s) = Algebra.trace A S (D' s) := by
   classical
@@ -125,9 +136,9 @@ theorem map_trace (s : S) :
       sub_self, add_zero]
   · simp [Algebra.trace_eq_zero_of_not_exists_basis A H]
 
-/-- **Logarithmic derivative of the norm**: if `D'` is a derivation of an `A`-algebra `S` extending
-the derivation `D` of `A`, then for every unit `u` of `S`,
-`D (N u) = N u * Tr (u⁻¹ * D' u)`. -/
+/-- *Logarithmic derivative of the norm*: if {lean}`D'` is a derivation of an {lean}`A`-algebra
+{lean}`S` extending the derivation {lean}`D` of {lean}`A`, then for every unit {lean}`u` of
+{lean}`S`, $`D(N(u)) = N(u) \cdot \operatorname{Tr}(u^{-1} \cdot D'(u))`. -/
 theorem leibniz_norm (u : Sˣ) :
     D (Algebra.norm A (u : S)) =
       Algebra.norm A (u : S) * Algebra.trace A S (↑u⁻¹ * D' u) := by

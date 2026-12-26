@@ -13,13 +13,20 @@ public import TauCeti.RingTheory.Invariant.Minpoly
 public import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
 public import TauCeti.RingTheory.Valuation.AddValuation
 
+set_option doc.verso true
+
 /-!
 # Hilbert's different formula for discrete valuation rings
 
-Let a finite group `G` act faithfully on a discrete valuation ring `B`, with invariant ring a
-DVR `A`. If the residue extension is separable, then
+Let a finite group $`G` act faithfully on a discrete valuation ring $`B`, with invariant ring a
+DVR $`A`. If the residue extension is separable, then
 
-`differentIdeal A B = maximalIdeal B ^ (∑ᶠ i : ℕ, (Nat.card (ramificationGroup G B i) - 1))`.
+$$`\mathfrak{D}_{B/A} = \mathfrak{m}_B^{\sum_{i \in \mathbb{N}} (|G_i| - 1)}`
+
+where $`\mathfrak{D}_{B/A}` is {name}`differentIdeal` of $`A` and $`B`, $`\mathfrak{m}_B` is
+{name}`IsLocalRing.maximalIdeal` of $`B`, and $`G_i` is
+{name}`TauCeti.IsLocalRing.ramificationGroup` of $`G` and $`B` at $`i`, the sum being a
+{name}`finsum`.
 
 No completeness or residue-field finiteness is required. The monogenic version also applies
 without residue separability, over any integrally closed base domain, whenever an algebra
@@ -27,9 +34,9 @@ generator is supplied. The different is
 computed from the derivative of its minimal polynomial, and the local-ring counting identity
 converts the sum of displacement valuations into the sum of ramification-group orders.
 
-This follows Serre, *Local Fields*, IV §1, Proposition 4. The proof adapts the argument in
-`TauCeti/NumberTheory/LocalField/Different/Hilbert.lean`, using the orbit polynomial directly on
-`B` in place of automorphisms of its fraction field.
+This follows Serre, _Local Fields_, IV §1, Proposition 4. The proof adapts the argument in
+{module -checked}`TauCeti.NumberTheory.LocalField.Different.Hilbert`, using the orbit polynomial
+directly on $`B` in place of automorphisms of its fraction field.
 -/
 
 public section
@@ -47,7 +54,7 @@ variable (A B : Type*) [CommRing A] [IsDomain A] [IsIntegrallyClosed A]
   (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [SMulCommClass G A B]
   [Algebra.IsInvariant A B G] [FaithfulSMul G B]
 
-/-- **Hilbert's different formula for a monogenic DVR over an integrally closed domain.**
+/-- *Hilbert's different formula for a monogenic DVR over an integrally closed domain.*
 An algebra generator suffices; no residue separability is required. -/
 theorem differentIdeal_eq_pow_maximalIdeal_of_adjoin_eq_top {x : B}
     (hx : Algebra.adjoin A {x} = ⊤) :
@@ -74,9 +81,10 @@ theorem differentIdeal_eq_pow_maximalIdeal_of_adjoin_eq_top {x : B}
     IsDiscreteValuationRing.mem_maximalIdeal_pow_iff_le_addVal]
 
 omit [IsIntegrallyClosed A] in
-/-- **Hilbert's different formula.** For a faithful finite group action on DVRs with invariants
-`A` and separable residue extension, the different ideal is the power of the maximal ideal with
-exponent `∑ᶠ i : ℕ, (#G_i - 1)`. Neither completeness nor a finite residue field is assumed. -/
+/-- *Hilbert's different formula.* For a faithful finite group action on DVRs with invariants
+{lean}`A` and separable residue extension, the different ideal is the power of the maximal ideal
+with exponent $`\sum^{f}_{i \in \mathbb{N}} (\#G_i - 1)`. Neither completeness nor a finite residue
+field is assumed. -/
 theorem differentIdeal_eq_pow_maximalIdeal_of_separable_residue
     [IsDiscreteValuationRing A] [IsLocalHom (algebraMap A B)]
     [Algebra.IsSeparable (ResidueField A) (ResidueField B)] :

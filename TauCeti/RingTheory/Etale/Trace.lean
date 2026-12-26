@@ -15,31 +15,38 @@ import TauCeti.RingTheory.Etale.Discriminant
 import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.RingTheory.NormTrace.Pi
 import TauCeti.RingTheory.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces on étale algebras over a field
 
-Let `A` be an étale algebra over a field `K`, that is, a finite product of finite separable field
-extensions of `K`, and let `Ω` be an algebraically closed field containing `K`. This file
-describes the trace `Tr_{A/K}` through the `K`-algebra maps `A → Ω`, the geometric points of `A`,
-extending Mathlib's `trace_eq_sum_embeddings` from fields to étale algebras.
+Let $`A` be an étale algebra over a field $`K`, that is, a finite product of finite separable field
+extensions of $`K`, and let $`\Omega` be an algebraically closed field containing $`K`. This file
+describes the trace $`\operatorname{Tr}_{A/K}` through the $`K`-algebra maps $`A \to \Omega`, the
+geometric points of $`A`, extending Mathlib's {name}`trace_eq_sum_embeddings` from fields to étale
+algebras.
 
-* The trace is the sum over the geometric points: `Tr_{A/K} x = ∑_{φ : A → Ω} φ x` in `Ω`.
-* If the partial trace `x ↦ ∑_{φ ∈ S} φ x` of a set `S` of geometric points takes values in `K`,
-  then `S` is cut out by an idempotent `c` of `A`: `φ c = 1` for `φ ∈ S` and `φ c = 0` otherwise.
-  The ideal `c A` is then a representation of `A` over `K` whose trace is that partial trace.
+* The trace is the sum over the geometric points:
+  $`\operatorname{Tr}_{A/K} x = \sum_{\varphi : A \to \Omega} \varphi x` in $`\Omega`.
+* If the partial trace $`x \mapsto \sum_{\varphi \in S} \varphi x` of a set $`S` of geometric points
+  takes values in $`K`, then $`S` is cut out by an idempotent $`c` of $`A`: $`\varphi c = 1` for
+  $`\varphi \in S` and $`\varphi c = 0` otherwise. The ideal $`c A` is then a representation of $`A`
+  over $`K` whose trace is that partial trace.
 
-The second statement descends a representation of `A` defined over `Ω` to `K` once its trace is
-`K`-valued. It constructs representations of a CM algebra with the type trace over every field
+The second statement descends a representation of $`A` defined over $`\Omega` to $`K` once its trace
+is $`K`-valued. It constructs representations of a CM algebra with the type trace over every field
 containing the reflex field.
 
 ## Main results
 
-* `TauCeti.Algebra.Etale.algebraMap_trace_eq_finsum`: `Tr_{A/K} x = ∑_{φ : A → Ω} φ x`.
-* `TauCeti.Algebra.Etale.exists_isIdempotentElem_algHom_apply_eq_indicator`: a set of geometric
-  points with `K`-valued partial trace is cut out by an idempotent.
-* `TauCeti.Algebra.Etale.exists_trace_eq_finsum`: a representation of `A` on some `Kⁿ` with a
-  prescribed `K`-valued partial trace.
+* {forward}`TauCeti.Algebra.Etale.algebraMap_trace_eq_finsum`:
+  $`\operatorname{Tr}_{A/K} x = \sum_{\varphi : A \to \Omega} \varphi x`.
+* {forward}`TauCeti.Algebra.Etale.exists_isIdempotentElem_algHom_apply_eq_indicator`: a set of
+  geometric points with $`K`-valued partial trace is cut out by an idempotent.
+* {forward}`TauCeti.Algebra.Etale.exists_trace_eq_finsum`: a representation of $`A` on some $`K^n`
+  with a prescribed $`K`-valued partial trace.
 -/
 
 public section
@@ -51,10 +58,12 @@ namespace Algebra.Etale
 variable {K A : Type*} [Field K] [CommRing A] [Algebra K A] [Algebra.Etale K A]
   (Ω : Type*) [Field Ω] [IsAlgClosed Ω] [Algebra K Ω]
 
-/-- **The trace of an étale algebra is the sum over its geometric points.** For an étale algebra
-`A` over a field `K` and an algebraically closed field `Ω` containing `K`,
-`Tr_{A/K} x = ∑_{φ : A →ₐ[K] Ω} φ x`. This extends Mathlib's `trace_eq_sum_embeddings` from finite
-separable field extensions to finite products of them. -/
+/-- *The trace of an étale algebra is the sum over its geometric points.* For an étale algebra
+{lean}`A` over a field {lean}`K` and an algebraically closed field {lean}`Ω` containing {lean}`K`,
+$`\operatorname{Tr}_{A/K} x = \sum_{\varphi : A \to \Omega} \varphi x`, the sum running over the
+$`K`-algebra maps $`\varphi` from $`A` to $`\Omega`. This extends Mathlib's
+{name}`trace_eq_sum_embeddings` from finite separable field extensions to finite products of them.
+-/
 theorem algebraMap_trace_eq_finsum (x : A) :
     algebraMap K Ω (Algebra.trace K A x) = ∑ᶠ φ : A →ₐ[K] Ω, φ x := by
   obtain ⟨I, _, L, _, _, e, hL⟩ := (Algebra.Etale.iff_exists_algEquiv_prod K A).mp ‹_›
@@ -68,10 +77,11 @@ theorem algebraMap_trace_eq_finsum (x : A) :
   simp [finsum_eq_sum_of_fintype]
 
 variable {Ω} in
-/-- **Sets of geometric points with rational trace are cut out by idempotents.** Let `A` be an
-étale algebra over a field `K` and `S` a set of `K`-algebra maps `A → Ω` to an algebraically closed
-field, whose partial trace `x ↦ ∑_{φ ∈ S} φ x` takes values in `K`. Then some idempotent `c` of `A`
-has `φ c = 1` for `φ ∈ S` and `φ c = 0` for `φ ∉ S`. -/
+/-- *Sets of geometric points with rational trace are cut out by idempotents.* Let {lean}`A` be an
+étale algebra over a field {lean}`K` and {lean}`S` a set of {lean}`K`-algebra maps $`A \to \Omega`
+to an algebraically closed field, whose partial trace $`x \mapsto \sum_{\varphi \in S} \varphi x`
+takes values in {lean}`K`. Then some idempotent $`c` of {lean}`A` has $`\varphi c = 1` for
+$`\varphi \in S` and $`\varphi c = 0` for $`\varphi \notin S`. -/
 theorem exists_isIdempotentElem_algHom_apply_eq_indicator (S : Set (A →ₐ[K] Ω))
     (hS : ∀ x, ∑ᶠ φ ∈ S, φ x ∈ Set.range (algebraMap K Ω)) :
     ∃ c : A, IsIdempotentElem c ∧ ∀ φ : A →ₐ[K] Ω, φ c = S.indicator 1 φ := by
@@ -118,11 +128,13 @@ theorem exists_isIdempotentElem_algHom_apply_eq_indicator (S : Set (A →ₐ[K] 
   by_cases hφ : φ ∈ S <;> simp [hφ]
 
 variable {Ω} in
-/-- **Representations of an étale algebra with a prescribed rational partial trace.** Let `A` be
-an étale algebra over a field `K` and `S` a set of `K`-algebra maps `A → Ω` to an algebraically
-closed field, whose partial trace `x ↦ ∑_{φ ∈ S} φ x` takes values in `K`. Then `A` has a
-representation on some `Kⁿ` with trace `∑_{φ ∈ S} φ x`: the ideal `c A` of the idempotent `c`
-cutting out `S`, whose trace is computed by `IsIdempotentElem.trace_lsmul_span_singleton`. -/
+/-- *Representations of an étale algebra with a prescribed rational partial trace.* Let {lean}`A` be
+an étale algebra over a field {lean}`K` and {lean}`S` a set of {lean}`K`-algebra maps
+$`A \to \Omega` to an algebraically closed field, whose partial trace
+$`x \mapsto \sum_{\varphi \in S} \varphi x` takes values in {lean}`K`. Then {lean}`A` has a
+representation on some $`K^n` with trace $`\sum_{\varphi \in S} \varphi x`: the ideal $`c A` of the
+idempotent $`c` cutting out {lean}`S`, whose trace is computed by
+{name}`IsIdempotentElem.trace_lsmul_span_singleton`. -/
 theorem exists_trace_eq_finsum (S : Set (A →ₐ[K] Ω))
     (hS : ∀ x, ∑ᶠ φ ∈ S, φ x ∈ Set.range (algebraMap K Ω)) :
     ∃ (n : ℕ) (ρ : A →ₐ[K] Module.End K (Fin n → K)),

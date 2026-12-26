@@ -13,56 +13,68 @@ import TauCeti.Data.Finsupp.Multiset
 import TauCeti.Data.Sym.Basic
 import TauCeti.LinearAlgebra.PiTensorProduct.Projective
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous divided powers and symmetric tensors
 
-For a module `M` over a commutative semiring `R` and `d : ℕ`, Roby's natural `R`-linear map
-`DividedPowerAlgebra.toTensorPower d : Γ^d_R(M) → ⨂[R]^d M` sends `dp R d m` to `m ⊗ ⋯ ⊗ m`.
-On a product of divided powers `∏ⱼ dp R lⱼ mⱼ` it takes the value
-`∑_w m_{w 0} ⊗ ⋯ ⊗ m_{w (d - 1)}`, the sum over all words `w` of length `d` in which each letter
-`j` occurs exactly `lⱼ` times (`DividedPowerAlgebra.toTensorPower_prod_dp_eq_sum_tprod`). Its
-values are symmetric tensors.
+For a module $`M` over a commutative semiring $`R` and $`d \in \mathbb{N}`, Roby's natural
+$`R`-linear map {name}`DividedPowerAlgebra.toTensorPower` of $`d`,
+$`\Gamma^d_R(M) \to \bigotimes_R^d M`, sends the divided power
+{name}`DividedPowerAlgebra.dp` $`\operatorname{dp}_d(m)` to $`m \otimes \cdots \otimes m`.
+On a product of divided powers $`\prod_j \operatorname{dp}_{l_j}(m_j)` it takes the value
+$`\sum_w m_{w(0)} \otimes \cdots \otimes m_{w(d - 1)}`, the sum over all words $`w` of length
+$`d` in which each letter $`j` occurs exactly $`l_j` times
+({name}`DividedPowerAlgebra.toTensorPower_prod_dp_eq_sum_tprod`). Its values are symmetric
+tensors.
 
-For a projective module `M` the map is an isomorphism onto the symmetric tensors. The free
+For a projective module $`M` the map is an isomorphism onto the symmetric tensors. The free
 case is Roby, Theorem IV.2 and Proposition IV.5, and the projective case follows by taking
-a direct summand. No factorial is inverted: over `𝔽_p` the divided power `dp R p e` of a basis
-vector goes to the nonzero symmetric tensor `e ⊗ ⋯ ⊗ e`, although `e ^ p = p! • dp R p e`
-vanishes in the full divided power algebra; for `M = ℤ e ⊕ ℤ f`, the product `dp 1 e * dp 1 f`
-goes to `e ⊗ f + f ⊗ e`, with no factor `1/2`.
+a direct summand. No factorial is inverted: over $`\mathbb{F}_p` the divided power
+$`\operatorname{dp}_p(e)` of a basis vector goes to the nonzero symmetric tensor
+$`e \otimes \cdots \otimes e`, although $`e ^ p = p! \cdot \operatorname{dp}_p(e)` vanishes in
+the full divided power algebra; for $`M = \mathbb{Z} e \oplus \mathbb{Z} f`, the product
+$`\operatorname{dp}_1(e) \cdot \operatorname{dp}_1(f)` goes to $`e \otimes f + f \otimes e`,
+with no factor $`1/2`.
 
 ## Main declarations
 
-* `DividedPowerAlgebra.toTensorPower_mem_symmetricTensors`: its values are symmetric tensors.
-* `DividedPowerAlgebra.symmetricTensorMap R M d`: the corestriction
-  `Γ^d_R(M) → TensorPower.symmetricTensors R M d`, natural in `M`
-  (`DividedPowerAlgebra.symmetricTensorMap_comp_mapHomogeneousSubmodule`).
-* `DividedPowerAlgebra.symmetricTensorMap_bijective`: for a projective module it is bijective, and
-  `DividedPowerAlgebra.symmetricTensorEquiv R M d` is the resulting linear equivalence.
-* `TensorPower.exists_leftInverse_symmetricTensors_subtype`: for a projective module, the
-  inclusion of symmetric tensors into the tensor power splits.
-* `TensorPower.projective_symmetricTensors`: symmetric tensors of a projective module are
-  projective.
+* {forward}`DividedPowerAlgebra.toTensorPower_mem_symmetricTensors`: its values are symmetric
+  tensors.
+* {forward}`DividedPowerAlgebra.symmetricTensorMap` of $`R`, $`M`, $`d`: the corestriction
+  $`\Gamma^d_R(M) \to` {name}`TensorPower.symmetricTensors` of $`R`, $`M`, $`d`, natural in $`M`
+  ({forward}`DividedPowerAlgebra.symmetricTensorMap_comp_mapHomogeneousSubmodule`).
+* {forward}`DividedPowerAlgebra.symmetricTensorMap_bijective`: for a projective module it is
+  bijective, and {forward}`DividedPowerAlgebra.symmetricTensorEquiv` of $`R`, $`M`, $`d` is the
+  resulting linear equivalence.
+* {forward}`TensorPower.exists_leftInverse_symmetricTensors_subtype`: for a projective module,
+  the inclusion of symmetric tensors into the tensor power splits.
+* {forward}`TensorPower.projective_symmetricTensors`: symmetric tensors of a projective module
+  are projective.
 
 ## Implementation notes
 
-For a basis `b` of `M`, words `w : Fin d → κ` index the product basis of `⨂[R]^d M`, and two words
-have the same letter counts exactly when they differ by a permutation of the positions
-(`Sym.ofFn_eq_ofFn_iff`). Choosing one word in each class, the coordinates of a symmetric
-tensor at the chosen words give a linear map back to `Γ^d_R(M)`, sending the chosen word with
-letter counts `l` to `∏ⱼ dp R lⱼ (b j)`. It is a left inverse of `toTensorPower`: by Roby
-representability this is an identity of polynomial laws, which is checked on
-`∑ⱼ sⱼ ⊗ b j` after every scalar extension by expanding the divided powers and the tensor power.
-It is a right inverse on symmetric tensors, since their coordinates are constant on each class.
+For a basis $`b` of $`M`, words $`w : \mathrm{Fin}\ d \to \kappa` index the product basis of
+$`\bigotimes_R^d M`, and two words have the same letter counts exactly when they differ by a
+permutation of the positions ({name}`Sym.ofFn_eq_ofFn_iff`). Choosing one word in each class,
+the coordinates of a symmetric tensor at the chosen words give a linear map back to
+$`\Gamma^d_R(M)`, sending the chosen word with letter counts $`l` to
+$`\prod_j \operatorname{dp}_{l_j}(b_j)`. It is a left inverse of
+{name}`DividedPowerAlgebra.toTensorPower`: by Roby representability this is an identity of
+polynomial laws, which is checked on $`\sum_j s_j \otimes b_j` after every scalar extension by
+expanding the divided powers and the tensor power. It is a right inverse on symmetric tensors,
+since their coordinates are constant on each class.
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963), IV §5,
-  Théorème IV.2 and Proposition IV.5][Roby-1963]
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963), IV §5,
+  Théorème IV.2 and Proposition IV.5 \[Roby-1963\]
 * [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations over arbitrary rings*, §1.1](https://arxiv.org/abs/0809.0415)
-* The ambient `DividedPowerAlgebra` and the `PolynomialLaw`s are the Mathlib formalizations by
-  Antoine Chambert-Loir and María Inés de Frutos-Fernández.
+* The ambient {name}`DividedPowerAlgebra` and the {name}`PolynomialLaw`s are the Mathlib
+  formalizations by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
 -/
 
 public section
@@ -78,7 +90,7 @@ namespace DividedPowerAlgebra
 
 variable {R : Type u} [CommSemiring R] {M : Type*} [AddCommMonoid M] [Module R M]
 
-/-- The values of `toTensorPower` are symmetric tensors. -/
+/-- The values of {name}`toTensorPower` are symmetric tensors. -/
 theorem toTensorPower_mem_symmetricTensors (d : ℕ)
     (x : homogeneousSubmodule (R := R) (M := M) d) :
     toTensorPower d x ∈ TensorPower.symmetricTensors R M d := by
@@ -103,8 +115,8 @@ theorem toTensorPower_mem_symmetricTensors (d : ℕ)
   rw [Equiv.prod_comp σ.symm fun t ↦ s (w t)]
 
 variable (R M) in
-/-- `toTensorPower` as a linear map to the symmetric tensors. For a projective module it is a linear
-equivalence (`symmetricTensorEquiv`). -/
+/-- {name}`toTensorPower` as a linear map to the symmetric tensors. For a projective module it is a
+linear equivalence ({forward}`symmetricTensorEquiv`). -/
 def symmetricTensorMap (d : ℕ) :
     homogeneousSubmodule (R := R) (M := M) d →ₗ[R] TensorPower.symmetricTensors R M d :=
   (toTensorPower (R := R) (M := M) d).codRestrict _ (toTensorPower_mem_symmetricTensors d)
@@ -131,7 +143,7 @@ theorem subtype_comp_symmetricTensorMap (d : ℕ) :
   exact coe_symmetricTensorMap_apply d x
 
 /-- The comparison with symmetric tensors is natural: it intertwines the map induced by a linear
-map `f` on homogeneous divided powers with the map `f` induces on symmetric tensors. -/
+map {lean}`f` on homogeneous divided powers with the map {lean}`f` induces on symmetric tensors. -/
 theorem symmetricTensorMap_comp_mapHomogeneousSubmodule {N : Type*} [AddCommMonoid N]
     [Module R N] (d : ℕ) (f : M →ₗ[R] N) :
     symmetricTensorMap R N d ∘ₗ mapHomogeneousSubmodule f d =
@@ -149,13 +161,13 @@ theorem mapSymmetricTensors_symmetricTensorMap {N : Type*} [AddCommMonoid N]
       symmetricTensorMap R N d (mapHomogeneousSubmodule f d v) :=
   (LinearMap.congr_fun (symmetricTensorMap_comp_mapHomogeneousSubmodule d f) v).symm
 
-/-! ### Free modules -/
+/-! # Free modules -/
 
 section Free
 
 variable {d : ℕ} {κ : Type*}
 
-/-- The chosen word with the same letters as `w`. -/
+/-- The chosen word with the same letters as {lean}`w`. -/
 private def canonWord (w : Fin d → κ) : Fin d → κ :=
   Function.surjInv Sym.ofFn_surjective (Sym.ofFn w)
 
@@ -171,7 +183,8 @@ private theorem canonWord_eq_canonWord_iff {v w : Fin d → κ} :
 private theorem canonWord_canonWord (w : Fin d → κ) : canonWord (canonWord w) = canonWord w :=
   canonWord_eq_canonWord_iff.mpr (ofFn_canonWord w)
 
-/-- A word is the chosen word of `w` exactly when it is a chosen word with the same letters. -/
+/-- A word is the chosen word of {lean}`w` exactly when it is a chosen word with the same letters.
+-/
 private theorem canonWord_eq_iff {v w : Fin d → κ} :
     canonWord w = v ↔ canonWord v = v ∧ Sym.ofFn w = Sym.ofFn v := by
   refine ⟨fun h ↦ ?_, fun ⟨hv, h⟩ ↦ ?_⟩
@@ -183,16 +196,16 @@ variable (b : Basis κ R M)
 
 variable [DecidableEq κ]
 
-/-- The product `∏ⱼ dp R lⱼ (b j)` of divided powers of basis vectors, where `lⱼ` is the number
-of occurrences of the letter `j` in the word `w`. -/
+/-- The product $`\prod_j \operatorname{dp}(R, l_j, b(j))` of divided powers of basis vectors, where
+$`l_j` is the number of occurrences of the letter $`j` in the word {lean}`w`. -/
 private def basisProd (w : Fin d → κ) : homogeneousSubmodule (R := R) (M := M) d :=
   ⟨∏ j ∈ Finset.univ.image w, dp R ((∑ t, Finsupp.single (w t) 1 : κ →₀ ℕ) j) (b j),
     prod_dp_mem_homogeneousSubmodule_of_sum_finset_eq _ _ _
       ((Finsupp.sum_sum_single_one_apply fun t _ ↦
         Finset.mem_image_of_mem w (Finset.mem_univ t)).trans (by simp))⟩
 
-/-- The value of `toTensorPower` on `basisProd b w` is the sum of the product basis vectors over
-all words with the same letters as `w`. -/
+/-- The value of {name}`toTensorPower` on {lean}`basisProd b w` is the sum of the product basis
+vectors over all words with the same letters as {lean}`w`. -/
 private theorem toTensorPower_basisProd (w : Fin d → κ) :
     toTensorPower d (basisProd b w) =
       ∑ v ∈ Fintype.piFinset (fun _ : Fin d ↦ Finset.univ.image w) with
@@ -207,7 +220,7 @@ private theorem toTensorPower_basisProd (w : Fin d → κ) :
   simp only [Sym.sum_single_eq_sum_single_iff, Basis.piTensorProduct_apply]
 
 /-- The map back from tensors to divided powers: the product basis vector of a chosen word goes to
-`basisProd b w`, and every other product basis vector goes to `0`. -/
+$`\operatorname{basisProd}(b, w)`, and every other product basis vector goes to $`0`. -/
 private def fromTensorPower : ⨂[R]^d M →ₗ[R] homogeneousSubmodule (R := R) (M := M) d :=
   (Basis.piTensorProduct fun _ : Fin d ↦ b).constr R fun w ↦
     if canonWord w = w then basisProd b w else 0
@@ -216,7 +229,7 @@ private theorem fromTensorPower_tprod (w : Fin d → κ) :
     fromTensorPower b (tprod R fun t ↦ b (w t)) = if canonWord w = w then basisProd b w else 0 := by
   rw [fromTensorPower, ← Basis.piTensorProduct_apply, Basis.constr_basis]
 
-/-- `fromTensorPower b` is a left inverse of `toTensorPower`. -/
+/-- {lean}`fromTensorPower b` is a left inverse of {name}`toTensorPower`. -/
 private theorem fromTensorPower_comp_toTensorPower :
     fromTensorPower b ∘ₗ toTensorPower (R := R) (M := M) d = LinearMap.id := by
   -- by representability, compare the laws `fromTensorPower b ∘ (m ↦ m ⊗ ⋯ ⊗ m)` and `γ_d`
@@ -267,8 +280,8 @@ private theorem fromTensorPower_comp_toTensorPower :
       rw [Finset.mem_sdiff, Finset.mem_image] at hj
       rw [not_ne_iff.mp (mt Finsupp.sum_single_one_apply_ne_zero_iff.mp hj.2), dp_zero]
 
-/-- On product basis vectors, `toTensorPower ∘ fromTensorPower b` followed by the coordinate at a
-word `w` is the coordinate at the chosen word of `w`. -/
+/-- On product basis vectors, {lean}`toTensorPower (R := R) (M := M) d ∘ₗ fromTensorPower b`
+followed by the coordinate at a word {lean}`w` is the coordinate at the chosen word of {lean}`w`. -/
 private theorem lapply_repr_toTensorPower_fromTensorPower (w : Fin d → κ) :
     FunLike.evalLinearMap _ _ w ∘ₗ (Basis.piTensorProduct fun _ : Fin d ↦ b).repr.toLinearMap ∘ₗ
         toTensorPower (R := R) (M := M) d ∘ₗ fromTensorPower b =
@@ -296,8 +309,8 @@ private theorem lapply_repr_toTensorPower_fromTensorPower (w : Fin d → κ) :
 
 omit [DecidableEq κ] in
 include b in
-/-- For a basis `b` of `M`, `toTensorPower` is injective and its range is the symmetric
-tensors. -/
+/-- For a basis {lean}`b` of {lean}`M`, {name}`toTensorPower` is injective and its range is the
+symmetric tensors. -/
 private theorem symmetricTensorMap_bijective_of_basis :
     Function.Bijective (symmetricTensorMap R M d) := by
   classical
@@ -372,8 +385,9 @@ theorem symmetricTensorMap_bijective [Module.Projective R M] (d : ℕ) :
     (fun x ↦ (mapSymmetricTensors_symmetricTensorMap d p x).symm) hΓ hT
 
 variable (R M) in
-/-- For a projective module `M`, Roby's linear equivalence between the homogeneous divided powers
-`Γ^d_R(M)` and the symmetric tensors of degree `d`, sending `dp R d m` to `m ⊗ ⋯ ⊗ m`. -/
+/-- For a projective module {lean}`M`, Roby's linear equivalence between the homogeneous divided
+powers $`\Gamma^d_R(M)` and the symmetric tensors of degree {lean}`d`, sending
+$`\operatorname{dp}(R, d, m)` to $`m \otimes \cdots \otimes m`. -/
 def symmetricTensorEquiv [Module.Projective R M] (d : ℕ) :
     homogeneousSubmodule (R := R) (M := M) d ≃ₗ[R] TensorPower.symmetricTensors R M d :=
   LinearEquiv.ofBijective (symmetricTensorMap R M d) (symmetricTensorMap_bijective d)

@@ -10,42 +10,46 @@ public import Mathlib.LinearAlgebra.Basis.Submodule
 public import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.LinearAlgebra.Basis.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of divided powers
 
 In an associative rational algebra, the divided powers of an element differ from its ordinary
-powers by the nonzero scalars `1 / n!`. Consequently the two families span the same rational
+powers by the nonzero scalars $`1 / n!`. Consequently the two families span the same rational
 submodule and one is linearly independent exactly when the other is. When they are independent,
-the divided powers also give a canonical integral basis of their `ℤ`-span.
+the divided powers also give a canonical integral basis of their $`\mathbb{Z}`-span.
 
 This isolates the root-vector factor in the integral PBW argument for the Kostant form. For a
 Chevalley root vector, rational PBW supplies independence of the ordinary powers; the results here
 then turn its divided powers into the integral basis used in the Chevalley--Demazure
-construction. The Cartan factor is instead built from the binomial polynomials `(X choose n)`.
+construction. The Cartan factor is instead built from the binomial polynomials $`\binom{X}{n}`.
 
 ## Main declarations
 
-* `TauCeti.Associative.dividedPowerSpan`: the rational submodule spanned by divided powers.
-* `TauCeti.Associative.dividedPowerSpan_eq_span_pow`: divided and ordinary powers have the same
-  rational span.
-* `TauCeti.Associative.linearIndependent_dividedPower_iff`: divided powers are rationally
+* {forward}`TauCeti.Associative.dividedPowerSpan`: the rational submodule spanned by divided powers.
+* {forward}`TauCeti.Associative.dividedPowerSpan_eq_span_pow`: divided and ordinary powers have the
+  same rational span.
+* {forward}`TauCeti.Associative.linearIndependent_dividedPower_iff`: divided powers are rationally
   independent exactly when ordinary powers are.
-* `TauCeti.Associative.dividedPowerSpanBasis`: the resulting basis of the rational span.
-* `TauCeti.Associative.dividedPowerLattice`: the integral span of the divided powers.
-* `TauCeti.Associative.dividedPowerLatticeBasis`: its canonical `ℤ`-basis.
-* `TauCeti.Associative.mem_dividedPowerLattice_iff`: membership as a finite integral linear
+* {forward}`TauCeti.Associative.dividedPowerSpanBasis`: the resulting basis of the rational span.
+* {forward}`TauCeti.Associative.dividedPowerLattice`: the integral span of the divided powers.
+* {forward}`TauCeti.Associative.dividedPowerLatticeBasis`: its canonical $`\mathbb{Z}`-basis.
+* {forward}`TauCeti.Associative.mem_dividedPowerLattice_iff`: membership as a finite integral linear
   combination.
-* `TauCeti.Associative.mem_dividedPowerLattice_iff_existsUnique_sum_dividedPower_eq`: unique finite
-  expansion in divided powers for elements of the integral lattice.
-* `TauCeti.dividedPowerPolynomialBasis`: the rational basis `X ^ n / n!` of `ℚ[X]`, used for
-  the outer factors of the rank-one Kostant PBW basis.
-* `TauCeti.linearIndependent_int_dividedPower_X`: the `X ^ n / n!` are integrally independent.
+* {forward}`TauCeti.Associative.mem_dividedPowerLattice_iff_existsUnique_sum_dividedPower_eq`:
+  unique finite expansion in divided powers for elements of the integral lattice.
+* {forward}`TauCeti.dividedPowerPolynomialBasis`: the rational basis $`X^n / n!` of
+  $`\mathbb{Q}[X]`, used for the outer factors of the rank-one Kostant PBW basis.
+* {forward}`TauCeti.linearIndependent_int_dividedPower_X`: the $`X^n / n!` are integrally
+  independent.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section 26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.1.
 -/
 
 public section
@@ -60,23 +64,23 @@ section Semiring
 
 variable {A : Type u} [Semiring A] [Algebra ℚ A]
 
-/-- The rational submodule spanned by the divided powers of `x`. -/
+/-- The rational submodule spanned by the divided powers of {lean}`x`. -/
 noncomputable def dividedPowerSpan (x : A) : Submodule ℚ A :=
   span ℚ (range fun n : ℕ => dividedPower n x)
 
-/-- The defining equation of `dividedPowerSpan`. -/
+/-- The defining equation of {name}`dividedPowerSpan`. -/
 theorem dividedPowerSpan_def (x : A) :
     dividedPowerSpan x = span ℚ (range fun n : ℕ => dividedPower n x) := by
   unfold dividedPowerSpan
   rfl
 
-/-- Every divided power of `x` belongs to `dividedPowerSpan x`. -/
+/-- Every divided power of {lean}`x` belongs to {lean}`dividedPowerSpan x`. -/
 @[simp]
 theorem dividedPower_mem_dividedPowerSpan (x : A) (n : ℕ) :
     dividedPower n x ∈ dividedPowerSpan x :=
   subset_span (mem_range_self n)
 
-/-- Containment characterization for `dividedPowerSpan x`. -/
+/-- Containment characterization for {lean}`dividedPowerSpan x`. -/
 @[simp]
 theorem dividedPowerSpan_le_iff {x : A} {p : Submodule ℚ A} :
     dividedPowerSpan x ≤ p ↔ ∀ n : ℕ, dividedPower n x ∈ p := by
@@ -96,7 +100,7 @@ theorem dividedPowerSpan_eq_span_pow (x : A) :
     rw [← factorial_smul_dividedPower_eq_pow]
     exact smul_mem _ _ (dividedPower_mem_dividedPowerSpan x n)
 
-/-- The rational unit `1 / n!` used to normalize ordinary powers to divided powers. -/
+/-- The rational unit $`1 / n!` used to normalize ordinary powers to divided powers. -/
 noncomputable def invFactorialUnit (n : ℕ) : ℚˣ :=
   Units.mk0 (n.factorial : ℚ)⁻¹ <| inv_ne_zero <| by exact_mod_cast n.factorial_ne_zero
 
@@ -111,7 +115,8 @@ theorem invFactorialUnit_smul_pow (x : A) (n : ℕ) :
     invFactorialUnit n • x ^ n = dividedPower n x := by
   rw [Units.smul_def, invFactorialUnit, Units.val_mk0, dividedPower_def]
 
-/-- Divided powers are linearly independent over `ℚ` exactly when the ordinary powers are. -/
+/-- Divided powers are linearly independent over $`\mathbb{Q}` exactly when the ordinary powers are.
+-/
 theorem linearIndependent_dividedPower_iff (x : A) :
     LinearIndependent ℚ (fun n : ℕ => dividedPower n x) ↔
       LinearIndependent ℚ (fun n : ℕ => x ^ n) := by
@@ -125,7 +130,7 @@ theorem linearIndependent_dividedPower {x : A}
     LinearIndependent ℚ (fun n : ℕ => dividedPower n x) :=
   (linearIndependent_dividedPower_iff x).2 h
 
-/-- When the powers of `x` are linearly independent, the divided powers form a basis of their
+/-- When the powers of {lean}`x` are linearly independent, the divided powers form a basis of their
 rational span. -/
 noncomputable def dividedPowerSpanBasis (x : A)
     (h : LinearIndependent ℚ (fun n : ℕ => x ^ n)) :
@@ -145,23 +150,23 @@ section Ring
 
 variable {A : Type u} [Ring A] [Algebra ℚ A]
 
-/-- The integral lattice spanned by the divided powers of `x`. -/
+/-- The integral lattice spanned by the divided powers of {lean}`x`. -/
 noncomputable def dividedPowerLattice (x : A) : Submodule ℤ A :=
   span ℤ (range fun n : ℕ => dividedPower n x)
 
-/-- The defining equation of `dividedPowerLattice`. -/
+/-- The defining equation of {name}`dividedPowerLattice`. -/
 theorem dividedPowerLattice_def (x : A) :
     dividedPowerLattice x = span ℤ (range fun n : ℕ => dividedPower n x) := by
   unfold dividedPowerLattice
   rfl
 
-/-- Every divided power of `x` belongs to `dividedPowerLattice x`. -/
+/-- Every divided power of {lean}`x` belongs to {lean}`dividedPowerLattice x`. -/
 @[simp]
 theorem dividedPower_mem_dividedPowerLattice (x : A) (n : ℕ) :
     dividedPower n x ∈ dividedPowerLattice x :=
   subset_span (mem_range_self n)
 
-/-- Containment characterization for `dividedPowerLattice x`. -/
+/-- Containment characterization for {lean}`dividedPowerLattice x`. -/
 @[simp]
 theorem dividedPowerLattice_le_iff {x : A} {p : Submodule ℤ A} :
     dividedPowerLattice x ≤ p ↔ ∀ n : ℕ, dividedPower n x ∈ p := by
@@ -181,8 +186,8 @@ theorem linearIndependent_dividedPower_int {x : A}
     LinearIndependent ℤ (fun n : ℕ => dividedPower n x) :=
   (linearIndependent_dividedPower h).restrict_scalars (smul_left_injective ℤ one_ne_zero)
 
-/-- When the divided powers of `x` are integrally independent, they form a `ℤ`-basis of their
-integral lattice. -/
+/-- When the divided powers of {lean}`x` are integrally independent, they form a $`\mathbb{Z}`-basis
+of their integral lattice. -/
 noncomputable def dividedPowerLatticeBasis (x : A)
     (h : LinearIndependent ℤ (fun n : ℕ => dividedPower n x)) :
     Module.Basis ℕ ℤ (dividedPowerLattice x) :=
@@ -205,7 +210,7 @@ theorem mem_dividedPowerLattice_iff_existsUnique_sum_dividedPower_eq {x y : A}
   rw [dividedPowerLattice_def]
   exact LinearIndependent.mem_span_range_iff_existsUnique h y
 
-/-- Rational independence of the powers gives the canonical `ℤ`-basis of the integral
+/-- Rational independence of the powers gives the canonical $`\mathbb{Z}`-basis of the integral
 divided-power lattice. -/
 noncomputable def dividedPowerLatticeBasisOfPow (x : A)
     (h : LinearIndependent ℚ (fun n : ℕ => x ^ n)) :
@@ -229,19 +234,19 @@ namespace TauCeti
 
 open Polynomial Associative
 
-/-- The rational polynomial basis consisting of the divided powers `X ^ n / n!`. -/
+/-- The rational polynomial basis consisting of the divided powers $`X^n / n!`. -/
 noncomputable def dividedPowerPolynomialBasis : Module.Basis ℕ ℚ ℚ[X] :=
   (basisMonomials ℚ).unitsSMul invFactorialUnit
 
-/-- The divided-power polynomial basis evaluates to the corresponding divided power of `X`. -/
+/-- The divided-power polynomial basis evaluates to the corresponding divided power of {name}`X`. -/
 @[simp]
 theorem dividedPowerPolynomialBasis_apply (n : ℕ) :
     dividedPowerPolynomialBasis n = dividedPower n (X : ℚ[X]) := by
   simpa [dividedPowerPolynomialBasis, Module.Basis.unitsSMul_apply, coe_basisMonomials,
     ← C_mul_X_pow_eq_monomial] using invFactorialUnit_smul_pow (X : ℚ[X]) n
 
-/-- The rational polynomials `X ^ n / n!` are linearly independent over `ℤ`, so they form a
-`ℤ`-basis of the integral lattice they span. -/
+/-- The rational polynomials $`X^n / n!` are linearly independent over $`\mathbb{Z}`, so they form a
+$`\mathbb{Z}`-basis of the integral lattice they span. -/
 theorem linearIndependent_int_dividedPower_X :
     LinearIndependent ℤ (fun n ↦ dividedPower n (X : ℚ[X])) :=
   linearIndependent_dividedPower_int <| by

@@ -12,42 +12,46 @@ import TauCeti.Algebra.Category.FGModuleCat.MatlisDuality.Ext
 import TauCeti.RingTheory.MatlisDuality.ArtinAlgebra
 import TauCeti.RingTheory.Morita.Tachikawa.Basic
 import TauCeti.RingTheory.Morita.Tachikawa.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left–right symmetry of dominant dimension
 
-An Artin algebra `Γ` has the same dominant dimension as its opposite `Γᵐᵒᵖ`
-(`TauCeti.dominantDimension_mulOpposite`, Tachikawa).
+An Artin algebra $`\Gamma` has the same dominant dimension as its opposite $`\Gamma^{mop}`
+({forward}`TauCeti.dominantDimension_mulOpposite`, Tachikawa).
 
-* Dominant dimension at least `1`: the regular left module embeds into a projective-injective
+* Dominant dimension at least $`1`: the regular left module embeds into a projective-injective
   module exactly when the regular right module does. An embedding on the left gives a faithful
   finitely generated projective-injective module; its Matlis dual is again faithful and
   projective-injective, and a finite power of this dual contains the regular right module.
-* Dominant dimension at least `n + 2`: by the Morita–Tachikawa correspondence `Γ` is the
-  endomorphism algebra of a generator-cogenerator `M` over an Artin algebra `B`, and
-  `Γᵐᵒᵖ` is the endomorphism algebra of its Matlis dual `D M` over `Bᵐᵒᵖ`. By Müller's theorem
-  `dom.dim End_B(M) ≥ n + 2` exactly when `Ext^{i+1}_B(M, M) = 0` for `i < n`, and Matlis duality
-  identifies `Ext^{i+1}_B(M, M)` with `Ext^{i+1}_{Bᵐᵒᵖ}(D M, D M)`.
+* Dominant dimension at least $`n + 2`: by the Morita–Tachikawa correspondence $`\Gamma` is the
+  endomorphism algebra of a generator-cogenerator $`M` over an Artin algebra $`B`, and
+  $`\Gamma^{mop}` is the endomorphism algebra of its Matlis dual $`D M` over $`B^{mop}`. By
+  Müller's theorem $`\operatorname{dom.dim} \operatorname{End}_B(M) \ge n + 2` exactly when
+  $`\operatorname{Ext}^{i+1}_B(M, M) = 0` for $`i < n`, and Matlis duality identifies
+  $`\operatorname{Ext}^{i+1}_B(M, M)` with $`\operatorname{Ext}^{i+1}_{B^{mop}}(D M, D M)`.
 
 ## Main results
 
-* `TauCeti.one_le_dominantDimension_mulOpposite_iff`: an Artin algebra has positive right dominant
-  dimension exactly when it has positive left dominant dimension.
-* `TauCeti.dominantDimension_mulOpposite`: an Artin algebra has the same left and right dominant
-  dimension.
+* {forward}`TauCeti.one_le_dominantDimension_mulOpposite_iff`: an Artin algebra has positive right
+  dominant dimension exactly when it has positive left dominant dimension.
+* {forward}`TauCeti.dominantDimension_mulOpposite`: an Artin algebra has the same left and right
+  dominant dimension.
 
 ## References
 
-* K. Morita, *Noetherian QF-3 rings and two-sided quasi-Frobenius maximal quotient rings*,
+* K. Morita, _Noetherian QF-3 rings and two-sided quasi-Frobenius maximal quotient rings_,
   Proc. Japan Acad. 46 (1970), 837–840, Theorem 1. The proof here uses the Matlis dual of a
   finitely generated projective-injective module in place of the character module.
-* M. Hoshino, *On dominant dimension of Noetherian rings*, Osaka J. Math. 26 (1989),
-  275–280, Theorem (the case `n = 1`).
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20
-  (1968), 398–409, §3, p. 400 (the faithful projective-injective module characterization) and
-  Lemma 3 and Theorem 4, pp. 401–402 (dominant dimension of endomorphism rings via `Ext`, and
+* M. Hoshino, _On dominant dimension of Noetherian rings_, Osaka J. Math. 26 (1989),
+  275–280, Theorem (the case $`n = 1`).
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20 (1968),
+  398–409, §3, p. 400 (the faithful projective-injective module characterization) and Lemma 3 and
+  Theorem 4, pp. 401–402 (dominant dimension of endomorphism rings via $`\operatorname{Ext}`, and
   left–right symmetry).
-* H. Tachikawa, *Quasi-Frobenius Rings and Generalizations*, Lecture Notes in Mathematics 351,
+* H. Tachikawa, _Quasi-Frobenius Rings and Generalizations_, Lecture Notes in Mathematics 351,
   Springer (1973).
 -/
 
@@ -95,7 +99,8 @@ theorem one_le_dominantDimension_mulOpposite_iff :
   exact one_le_dominantDimension_op R Aᵐᵒᵖ h
 
 include R in
-/-- If an Artin algebra `Γ` has dominant dimension at least `n + 2`, so does `Γᵐᵒᵖ`. -/
+/-- If an Artin algebra {lean}`Γ` has dominant dimension at least $`n + 2`, so does $`\Gamma^{mop}`.
+-/
 private theorem natCast_add_two_le_dominantDimension_op (Γ : Type u) [Ring Γ] [Algebra R Γ]
     [Module.Finite R Γ] (n : ℕ) (h : ((n + 2 : ℕ) : ℕ∞) ≤ dominantDimension Γ) :
     ((n + 2 : ℕ) : ℕ∞) ≤ dominantDimension Γᵐᵒᵖ := by
@@ -128,8 +133,8 @@ private theorem dominantDimension_le_dominantDimension_mulOpposite (Γ : Type u)
   | 1, hm => exact (one_le_dominantDimension_mulOpposite_iff R Γ).2 (by exact_mod_cast hm)
   | n + 2, hm => exact natCast_add_two_le_dominantDimension_op R Γ n hm
 
-/-- **Tachikawa**: an Artin algebra has the same left and right dominant dimension; the right
-dominant dimension of `Γ` is `dominantDimension Γᵐᵒᵖ`. -/
+/-- *Tachikawa*: an Artin algebra has the same left and right dominant dimension; the right
+dominant dimension of {lean}`Γ` is {lean}`dominantDimension Γᵐᵒᵖ`. -/
 theorem dominantDimension_mulOpposite (Γ : Type u) [Ring Γ] [Algebra R Γ] [Module.Finite R Γ] :
     dominantDimension Γᵐᵒᵖ = dominantDimension Γ := by
   refine le_antisymm ?_ (dominantDimension_le_dominantDimension_mulOpposite R Γ)

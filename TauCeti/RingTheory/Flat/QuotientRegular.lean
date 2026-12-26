@@ -12,73 +12,81 @@ import Mathlib.RingTheory.OrderOfVanishing.Basic
 import TauCeti.Algebra.TensorProduct.Mul
 import TauCeti.RingTheory.Ideal.Quotient.Colon
 import TauCeti.RingTheory.Flat.Extensions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat quotients by universally regular elements
 
-Let `B` be a flat algebra over a commutative ring `R` and `g ∈ B`. If multiplication by `g` on
-`(R ⧸ I) ⊗[R] B` is injective for every finitely generated ideal `I` of `R`, then `B ⧸ (g)` is a
-flat `R`-module.
+Let $`B` be a flat algebra over a commutative ring $`R` and $`g \in B`. If multiplication by $`g` on
+$`(R / I) \otimes_{R} B` is injective for every finitely generated ideal $`I` of $`R`, then
+$`B / (g)` is a flat $`R`-module.
 
-Conversely, if `g` is a nonzerodivisor on `B` and `B ⧸ (g)` is flat over `R`, then `g` stays a
-nonzerodivisor after every base change. Thus, when `B` itself is flat over `R` and `g` is a
-nonzerodivisor on `B`, flatness of the quotient is equivalent to universal regularity of `g`.
+Conversely, if $`g` is a nonzerodivisor on $`B` and $`B / (g)` is flat over $`R`, then $`g` stays a
+nonzerodivisor after every base change. Thus, when $`B` itself is flat over $`R` and $`g` is a
+nonzerodivisor on $`B`, flatness of the quotient is equivalent to universal regularity of $`g`.
 This is the algebraic criterion that makes a relative effective Cartier divisor remain an
 effective Cartier divisor after arbitrary base change.
 
-This is the claim inside Wedhorn's proof of Lemma 8.31(2): for `B = A⟨X⟩` over a complete
-noetherian Tate ring `A`, and `g = f - X` or `g = 1 - f X`, the quotient is flat because
-multiplication by `g` is injective on `M⟨X⟩ = M ⊗[A] A⟨X⟩` for every finitely generated `M` —
-in particular for every `M = A ⧸ I`, which is all the argument uses. Wedhorn proves the claim
-with the long exact `Tor` sequence. What the sequence encodes is a diagram chase, and that chase
-is what is carried out here, against Mathlib's ideal criterion for flatness: `B ⧸ (g)` is flat
-once `I ⊗[R] (B ⧸ (g)) → R ⊗[R] (B ⧸ (g))` is injective for every finitely generated ideal `I`.
+This is the claim inside Wedhorn's proof of Lemma 8.31(2): for $`B = A\langle X\rangle` over a
+complete noetherian Tate ring $`A`, and $`g = f - X` or $`g = 1 - f X`, the quotient is flat because
+multiplication by $`g` is injective on $`M\langle X\rangle = M \otimes_{A} A\langle X\rangle` for
+every finitely generated $`M` — in particular for every $`M = A / I`, which is all the argument
+uses. Wedhorn proves the claim with the long exact $`\operatorname{Tor}` sequence. What the sequence
+encodes is a diagram chase, and that chase is what is carried out here, against Mathlib's ideal
+criterion for flatness: $`B / (g)` is flat once
+$`I \otimes_{R} (B / (g)) \to R \otimes_{R} (B / (g))` is injective for every finitely generated
+ideal $`I`.
 
 ## Main results
 
-* `Module.Flat.quotient_span_singleton_of_lTensor_mulLeft_injective`: the statement above.
-* `Module.Flat.lTensor_mulLeft_injective_of_quotient_span_singleton`: flatness of `B ⧸ (g)`
-  makes multiplication by a regular `g` stay injective after tensoring with any module.
-* `Module.Flat.isSMulRegular_one_tmul_of_quotient_span_singleton`: after any algebra base change
-  `R → S`, assuming only a semiring structure on `S`, `1 ⊗ g` is a nonzerodivisor on `S ⊗[R] B`.
-* `Module.Flat.quotient_span_singleton_iff_forall_lTensor_mulLeft_injective`: for a flat
-  `R`-algebra `B` and a nonzerodivisor `g` on `B`, flatness of `B ⧸ (g)` is equivalent to
-  injectivity after tensoring with every `R`-module.
-* `Module.Flat.quotient_span_singleton_iff_forall_isSMulRegular_one_tmul`: for a flat
-  `R`-algebra `B` and a nonzerodivisor `g` on `B`, flatness of `B ⧸ (g)` is equivalent to this
+* {forward}`Module.Flat.quotient_span_singleton_of_lTensor_mulLeft_injective`: the statement above.
+* {forward}`Module.Flat.lTensor_mulLeft_injective_of_quotient_span_singleton`: flatness of
+  $`B / (g)` makes multiplication by a regular $`g` stay injective after tensoring with any module.
+* {forward}`Module.Flat.isSMulRegular_one_tmul_of_quotient_span_singleton`: after any algebra base
+  change $`R \to S`, assuming only a semiring structure on $`S`, $`1 \otimes g` is a nonzerodivisor
+  on $`S \otimes_{R} B`.
+* {forward}`Module.Flat.quotient_span_singleton_iff_forall_lTensor_mulLeft_injective`: for a flat
+  $`R`-algebra $`B` and a nonzerodivisor $`g` on $`B`, flatness of $`B / (g)` is equivalent to
+  injectivity after tensoring with every $`R`-module.
+* {forward}`Module.Flat.quotient_span_singleton_iff_forall_isSMulRegular_one_tmul`: for a flat
+  $`R`-algebra $`B` and a nonzerodivisor $`g` on $`B`, flatness of $`B / (g)` is equivalent to this
   universal regularity.
 
 ## Implementation notes
 
-The forward implication asks only about `(R ⧸ I) ⊗[R] B` for finitely generated ideals `I`,
+The forward implication asks only about $`(R / I) \otimes_{R} B` for finitely generated ideals $`I`,
 which is exactly what the chase consumes; a hypothesis on every finitely generated module, as
 Wedhorn states it, specialises to this. The converse applies the standard fact that tensoring a
 short exact sequence whose cokernel is flat preserves injectivity. Statements use the coefficient
 module on the left, matching the orientation of Mathlib's flatness API.
 
-The equivalences allow test modules and algebras in any universe at least that of `R`.
-Their reverse implications test universe lifts of the quotients `R ⧸ I`.
+The equivalences allow test modules and algebras in any universe at least that of $`R`.
+Their reverse implications test universe lifts of the quotients $`R / I`.
 
-The chase is carried out once, for an exact pair `N → P → Q → 0` with `P` flat, by
-`Module.Flat.of_exact_of_lTensor_quotient_injective` in `TauCeti.RingTheory.Flat.Extensions`. For
-`B ⧸ (g)` it reads, for a finitely generated ideal `I`: an element of `I ⊗ (B ⧸ (g))` killed in
-`R ⊗ (B ⧸ (g))` lifts to `I ⊗ B`, is there the image of `g` times some `w` in `R ⊗ B`, and
-injectivity of `g` on `(R ⧸ I) ⊗ B` shows that `w` comes from `I ⊗ B`, so the element is `g`
-times an element of `I ⊗ B` and dies in `I ⊗ (B ⧸ (g))`. Flatness of `B` enters twice: as
-exactness of `I ⊗ B → R ⊗ B → (R ⧸ I) ⊗ B`, and as injectivity of `I ⊗ B → R ⊗ B`.
+The chase is carried out once, for an exact pair $`N \to P \to Q \to 0` with $`P` flat, by
+{name}`Module.Flat.of_exact_of_lTensor_quotient_injective` in
+{module}`TauCeti.RingTheory.Flat.Extensions`. For $`B / (g)` it reads, for a finitely generated
+ideal $`I`: an element of $`I \otimes (B / (g))` killed in $`R \otimes (B / (g))` lifts to
+$`I \otimes B`, is there the image of $`g` times some $`w` in $`R \otimes B`, and injectivity of
+$`g` on $`(R / I) \otimes B` shows that $`w` comes from $`I \otimes B`, so the element is $`g` times
+an element of $`I \otimes B` and dies in $`I \otimes (B / (g))`. Flatness of $`B` enters twice: as
+exactness of $`I \otimes B \to R \otimes B \to (R / I) \otimes B`, and as injectivity of
+$`I \otimes B \to R \otimes B`.
 
-The product criterion `TauCeti.flat_quotient_span_singleton_mul` applies flatness of extensions to
-sums of relative effective Cartier divisors: if `B ⧸ (a)` and `B ⧸ (b)` are flat over `R` and `b`
-is a nonzerodivisor, then `B ⧸ (a * b)` is flat over `R`. Neither flatness of `B` nor regularity of
-`a` is required.
+The product criterion {forward}`TauCeti.flat_quotient_span_singleton_mul` applies flatness of
+extensions to sums of relative effective Cartier divisors: if $`B / (a)` and $`B / (b)` are flat
+over $`R` and $`b` is a nonzerodivisor, then $`B / (a \cdot b)` is flat over $`R`. Neither flatness
+of $`B` nor regularity of $`a` is required.
 
 The colon sequence gives two companion criteria without regularity: if the last quotient
-`B/(J + (b))` is flat, flatness of either `B/J` or `B/(J : b)` implies that of the other.
+$`B/(J + (b))` is flat, flatness of either $`B/J` or $`B/(J : b)` implies that of the other.
 These criteria supply flatness of residual closed subschemes.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Lemma 8.31.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Lemma 8.31.
 
 -/
 
@@ -94,9 +102,9 @@ variable {R : Type u} {B : Type v} [CommRing R] [CommRing B] [Algebra R B]
 
 /-! ### A flat quotient gives universal regularity -/
 
-/-- If `g` is a nonzerodivisor on `B` and `B ⧸ (g)` is flat over `R`, multiplication by `g`
-remains injective after tensoring `B` with any `R`-module. This is the short exact sequence
-`0 → B → B → B ⧸ (g) → 0` tensored with that module. -/
+/-- If {lean}`g` is a nonzerodivisor on {lean}`B` and $`B / (g)` is flat over {lean}`R`,
+multiplication by {lean}`g` remains injective after tensoring {lean}`B` with any {lean}`R`-module.
+This is the short exact sequence $`0 \to B \to B \to B / (g) \to 0` tensored with that module. -/
 theorem lTensor_mulLeft_injective_of_quotient_span_singleton {g : B}
     (hg : IsSMulRegular B g) [Flat R (B ⧸ Ideal.span {g})]
     (M : Type w) [AddCommGroup M] [Module R M] :
@@ -109,9 +117,10 @@ theorem lTensor_mulLeft_injective_of_quotient_span_singleton {g : B}
   exact LinearMap.lTensor_injective_of_exact_of_flat π hπ (LinearMap.mulLeft R g) hg
     hexact M
 
-/-- If `g` is a nonzerodivisor on `B` and `B ⧸ (g)` is flat over `R`, then `1 ⊗ g` is a
-nonzerodivisor after every algebra base change `R → S`. Only a semiring structure on `S` is
-required; no commutativity or flatness assumption on `S` is needed. -/
+/-- If {lean}`g` is a nonzerodivisor on {lean}`B` and $`B / (g)` is flat over {lean}`R`, then
+$`1 \otimes g` is a nonzerodivisor after every algebra base change $`R \to S`. Only a semiring
+structure on {lean}`S` is required; no commutativity or flatness assumption on {lean}`S` is needed.
+-/
 theorem isSMulRegular_one_tmul_of_quotient_span_singleton {g : B}
     (hg : IsSMulRegular B g) [Flat R (B ⧸ Ideal.span {g})]
     (S : Type w) [Semiring S] [Algebra R S] :
@@ -122,11 +131,12 @@ theorem isSMulRegular_one_tmul_of_quotient_span_singleton {g : B}
 
 /-! ### Universal regularity gives a flat quotient -/
 
-/-- **A flat algebra modulo an element acting injectively on each `(R ⧸ I) ⊗[R] B` is flat.**
-Let `B` be a flat `R`-algebra and `g ∈ B`. If `id ⊗ (g • ·) : (R ⧸ I) ⊗[R] B → (R ⧸ I) ⊗[R] B` is
-injective for every finitely generated ideal `I`, then `B ⧸ (g)` is a flat `R`-module. This is the
-`Tor`-sequence step of Wedhorn's Lemma 8.31(2); a consumer holding injectivity for every finitely
-generated module, as Wedhorn states it, passes it at `M = R ⧸ I`. -/
+/-- *A flat algebra modulo an element acting injectively on each $`(R / I) \otimes_{R} B` is flat.*
+Let {lean}`B` be a flat {lean}`R`-algebra and $`g \in B`. If
+$`id \otimes (g \cdot \cdot) : (R / I) \otimes_{R} B \to (R / I) \otimes_{R} B` is injective for
+every finitely generated ideal $`I`, then $`B / (g)` is a flat {lean}`R`-module. This is the
+$`\operatorname{Tor}`-sequence step of Wedhorn's Lemma 8.31(2); a consumer holding injectivity for
+every finitely generated module, as Wedhorn states it, passes it at $`M = R / I`. -/
 theorem quotient_span_singleton_of_lTensor_mulLeft_injective [Flat R B] (g : B)
     (hg : ∀ ⦃I : Ideal R⦄, I.FG →
       Function.Injective (LinearMap.lTensor (R ⧸ I) (LinearMap.mulLeft R g))) :
@@ -136,8 +146,9 @@ theorem quotient_span_singleton_of_lTensor_mulLeft_injective [Flat R B] (g : B)
     (fun y ↦ by simp [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton', mul_comm])
     Ideal.Quotient.mk_surjective hg
 
-/-- For a flat `R`-algebra `B` and a nonzerodivisor `g`, the quotient `B ⧸ (g)` is flat over `R`
-if and only if multiplication by `g` remains injective after tensoring with every `R`-module. -/
+/-- For a flat {lean}`R`-algebra {lean}`B` and a nonzerodivisor {lean}`g`, the quotient $`B / (g)`
+is flat over {lean}`R` if and only if multiplication by {lean}`g` remains injective after tensoring
+with every {lean}`R`-module. -/
 theorem quotient_span_singleton_iff_forall_lTensor_mulLeft_injective [Flat R B] (g : B)
     (hg : IsSMulRegular B g) :
     Flat R (B ⧸ Ideal.span {g}) ↔
@@ -156,10 +167,10 @@ theorem quotient_span_singleton_iff_forall_lTensor_mulLeft_injective [Flat R B] 
       LinearMap.lTensor_comp_rTensor, LinearMap.rTensor_comp_lTensor] using
       e.injective.comp (h (ULift.{w} (R ⧸ I)))
 
-/-- **Flatness of a quotient by a nonzerodivisor is equivalent to universal regularity.**
-If `B` is flat over `R` and `g` is a nonzerodivisor on `B`, then `B ⧸ (g)` is flat over `R`
-exactly when `1 ⊗ g` is a nonzerodivisor on `S ⊗[R] B` for every semiring `R`-algebra `S`,
-including noncommutative algebras. -/
+/-- *Flatness of a quotient by a nonzerodivisor is equivalent to universal regularity.* If {lean}`B`
+is flat over {lean}`R` and {lean}`g` is a nonzerodivisor on {lean}`B`, then $`B / (g)` is flat over
+{lean}`R` exactly when $`1 \otimes g` is a nonzerodivisor on $`S \otimes_{R} B` for every semiring
+{lean}`R`-algebra $`S`, including noncommutative algebras. -/
 theorem quotient_span_singleton_iff_forall_isSMulRegular_one_tmul [Flat R B] (g : B)
     (hg : IsSMulRegular B g) :
     Flat R (B ⧸ Ideal.span {g}) ↔
@@ -203,16 +214,16 @@ theorem flat_quotient_smul (J : Ideal B) {b : B} (hb : IsSMulRegular B b)
     Ideal.exact_mulQuot_quotOfMul J).flat_of_injective_of_surjective
       (Ideal.mulQuot_injective _ hb') (Ideal.quotOfMul_surjective _)
 
-/-- If `B/(J : b)` and `B/(J + (b))` are flat over `R`, then `B/J` is flat.
-Neither regularity of `b` nor flatness of `B` is required. -/
+/-- If $`B/(J : b)` and $`B/(J + (b))` are flat over {lean}`R`, then $`B/J` is flat.
+Neither regularity of {lean}`b` nor flatness of {lean}`B` is required. -/
 theorem flat_quotient_of_colon_span_singleton (J : Ideal B) (b : B)
     [Module.Flat R (B ⧸ J.colon {b})]
     [Module.Flat R (B ⧸ (J ⊔ Ideal.span {b}))] : Module.Flat R (B ⧸ J) :=
   (TauCeti.ColonQuotient.exact_mulColon_factorₐ R J b).flat_of_injective_of_surjective
     (TauCeti.ColonQuotient.mulColon_injective R J b) (Ideal.Quotient.factor_surjective le_sup_left)
 
-/-- If `B/J` and `B/(J + (b))` are flat over `R`, then `B/(J : b)` is flat.
-The ideal `J` is arbitrary and the multiplier `b` need not be regular. -/
+/-- If $`B/J` and $`B/(J + (b))` are flat over {lean}`R`, then $`B/(J : b)` is flat.
+The ideal {lean}`J` is arbitrary and the multiplier {lean}`b` need not be regular. -/
 theorem flat_quotient_colon_span_singleton (J : Ideal B) (b : B)
     [Module.Flat R (B ⧸ J)] [Module.Flat R (B ⧸ (J ⊔ Ideal.span {b}))] :
     Module.Flat R (B ⧸ J.colon {b}) :=
@@ -227,9 +238,10 @@ open scoped Pointwise
 
 variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
 
-/-- If `B ⧸ (a)` and `B ⧸ (b)` are flat over `R` and `b` is a nonzerodivisor on `B`, then
-`B ⧸ (a * b)` is flat over `R`. Geometrically, this gives closure of relative effective Cartier
-divisors under sums over an arbitrary base, without flatness of the ambient scheme. -/
+/-- If $`B / (a)` and $`B / (b)` are flat over {lean}`R` and {lean}`b` is a nonzerodivisor on
+{lean}`B`, then $`B / (a \cdot b)` is flat over {lean}`R`. Geometrically, this gives closure of
+relative effective Cartier divisors under sums over an arbitrary base, without flatness of the
+ambient scheme. -/
 theorem flat_quotient_span_singleton_mul {a b : B} (hb : IsSMulRegular B b)
     [Module.Flat R (B ⧸ Ideal.span {a})] [Module.Flat R (B ⧸ Ideal.span {b})] :
     Module.Flat R (B ⧸ Ideal.span {a * b}) := by

@@ -13,54 +13,58 @@ import TauCeti.Algebra.Lie.Restricted.Jacobson
 import TauCeti.Data.Nat.Factorial.NatCast
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.Derivation.FirstOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-curvature of a rank-one connection
+# The $`p`-curvature of a rank-one connection
 
-Let `A` be a commutative `R`-algebra of prime characteristic `p` and `D` an `R`-derivation of `A`.
-A rank-one connection on `A` acts on `A` through the operators `D + a`, with `a : A` the value of
-its connection form on `D`. Its `p`-curvature `(∇_D)^p - ∇_{D^[p]}` is a multiplication operator:
-in `Module.End R A`,
+Let $`A` be a commutative $`R`-algebra of prime characteristic $`p` and $`D` an $`R`-derivation of
+$`A`. A rank-one connection on $`A` acts on $`A` through the operators $`D + a`, with $`a : A` the
+value of its connection form on $`D`. Its $`p`-curvature $`(\nabla_D)^p - \nabla_{D^{[p]}}` is a
+multiplication operator: in {name}`Module.End` $`R` $`A`,
 
-`(D + a) ^ p = D^[p] + (a ^ p + D^[p - 1] a)`,
+$`(D + a)^p = D^{[p]} + (a^p + D^{[p - 1]}(a))`,
 
-which is Jacobson's formula for the pair `D`, `a`, whose iterated commutators are the
-multiplications by the derivatives `D^[k] a` (`Derivation.add_mulLeft_pow_char`). Hence the
-`p`-curvature of the connection with `∇_D = D + a` and `∇_{D^[p]} = D^[p] + b` is multiplication
-by `a ^ p + D^[p - 1] a - b` (`Derivation.rankOne_pCurvature_eq`), and it vanishes when the
-connection has a horizontal unit (`Derivation.pow_add_iterate_eq_of_unit`).
+which is Jacobson's formula for the pair $`D`, $`a`, whose iterated commutators are the
+multiplications by the derivatives $`D^k a` ({forward}`Derivation.add_mulLeft_pow_char`). Hence the
+$`p`-curvature of the connection with $`\nabla_D = D + a` and $`\nabla_{D^{[p]}} = D^{[p]} + b` is
+multiplication by $`a^p + D^{[p - 1]}(a) - b` ({forward}`Derivation.rankOne_pCurvature_eq`), and it
+vanishes when the connection has a horizontal unit
+({forward}`Derivation.pow_add_iterate_eq_of_unit`).
 
-In one variable the converse holds without any smoothness hypothesis. If `A` is a local ring,
-`D^[p] = 0` and `D x = 1` for some `x : A`, then `D + a` kills a unit of `A` if and only if
-`a ^ p + D^[p - 1] a = 0` (`Derivation.exists_unit_horizontal_iff`). This applies to `κ(x)`, to
-`κ⟦x⟧` and to the local rings of `κ[x]` with `D = d/dx`. For instance, on `𝔽_p[x]_(x)` the
-operator `d/dx + 1` kills no unit, since `1 ^ p + 0 = 1`.
+In one variable the converse holds without any smoothness hypothesis. If $`A` is a local ring,
+$`D^p = 0` and $`D(x) = 1` for some $`x : A`, then $`D + a` kills a unit of $`A` if and only if
+{forward_lean}`a ^ p + D^[p - 1] a = 0` ({forward}`Derivation.exists_unit_horizontal_iff`). This
+applies to $`\kappa(x)`, to $`\kappa[[x]]` and to the local rings of $`\kappa[x]` with $`D = d/dx`.
+For instance, on $`\mathbb{F}_p[x]_x` the operator $`d/dx + 1` kills no unit, since $`1^p + 0 = 1`.
 
 ## Main statements
 
-* `Derivation.add_mulLeft_pow_char`: `(D + a) ^ p = D^[p] + (a ^ p + D^[p - 1] a)`.
-* `Derivation.rankOne_pCurvature_eq`: the `p`-curvature of a rank-one connection.
-* `Derivation.pow_add_iterate_eq_of_unit`: a rank-one connection with a horizontal unit has
-  vanishing `p`-curvature.
-* `Derivation.exists_unit_horizontal_iff`: over a local ring with a coordinate `x`, `D x = 1`,
-  and `D^[p] = 0`, the operator `D + a` has a horizontal unit if and only if
-  `a ^ p + D^[p - 1] a = 0`.
+* {forward}`Derivation.add_mulLeft_pow_char`: $`(D + a)^p = D^{[p]} + (a^p + D^{[p - 1]}(a))`.
+* {forward}`Derivation.rankOne_pCurvature_eq`: the $`p`-curvature of a rank-one connection.
+* {forward}`Derivation.pow_add_iterate_eq_of_unit`: a rank-one connection with a horizontal unit has
+  vanishing $`p`-curvature.
+* {forward}`Derivation.exists_unit_horizontal_iff`: over a local ring with a coordinate $`x`,
+  $`D(x) = 1`, and $`D^p = 0`, the operator $`D + a` has a horizontal unit if and only if
+  {forward_lean}`a ^ p + D^[p - 1] a = 0`.
 
 ## Implementation notes
 
-The converse direction of `Derivation.exists_unit_horizontal_iff` uses Katz's projector in one
-variable. Write `∇ = D + a`, so that `∇ ^ p = 0`, and let
-`P m = ∑_{k < p} (-x) ^ k / k! * ∇ ^ k m`. Then `∇ (P m) = 0`, because `D (x ^ k / k!)` is
-`x ^ (k - 1) / (k - 1)!` and the sum telescopes, and Taylor's formula
-`∑_{j < p} x ^ j / j! * P (∇ ^ j m) = m` holds because `∑_{i + k = n} (-1) ^ k / (i! k!)` vanishes
-for `0 < n < p`. For `m = 1`, one of the summands is a unit since `A` is local, so one of the
-horizontal elements `P (∇ ^ j 1)` is a unit.
+The converse direction of {forward}`Derivation.exists_unit_horizontal_iff` uses Katz's projector in
+one variable. Write $`\nabla = D + a`, so that $`\nabla^p = 0`, and let
+$`P(m) = \sum_{k < p} \frac{(-x)^k}{k!} \nabla^k(m)`. Then $`\nabla (P m) = 0`, because
+$`D (x^k / k!)` is $`x^{k - 1} / (k - 1)!` and the sum telescopes, and Taylor's formula
+$`\sum_{j < p} \frac{x^j}{j!} P(\nabla^j(m)) = m` holds because $`\sum_{i + k = n} (-1)^k / (i! k!)`
+vanishes for $`0 < n < p`. For $`m = 1`, one of the summands is a unit since $`A` is local, so one
+of the horizontal elements $`P(\nabla^j(1))` is a unit.
 
 ## References
 
 * N. M. Katz, *Nilpotent connections and the monodromy theorem: applications of a result of
-  Turrittin*, Publ. Math. IHÉS **39** (1970), 175--232, §5 and (5.1.2)--(5.1.6).
-* N. Jacobson, *Abstract derivation and Lie algebras*, Trans. Amer. Math. Soc. **42** (1937),
+  Turrittin*, Publ. Math. IHÉS *39* (1970), 175--232, §5 and (5.1.2)--(5.1.6).
+* N. Jacobson, _Abstract derivation and Lie algebras_, Trans. Amer. Math. Soc. *42* (1937),
   206--224.
 -/
 
@@ -76,9 +80,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A]
 
-/-- The coefficients of Jacobson's polynomial at `D` and multiplication by `a`: the only nonzero
-iterated commutator of length `k + 1` is `⁅D, … ⁅D, ⁅a, D⁆⁆ …⁆`, with `k` copies of `D` outside
-`⁅a, D⁆`, namely `-D^[k + 1] a`. -/
+/-- The coefficients of Jacobson's polynomial at {lean}`D` and multiplication by {lean}`a`: the only
+nonzero iterated commutator of length $`k + 1` is $`[D, \dots [D, [a, D]] \dots]`, with {lean}`k`
+copies of {lean}`D` outside $`[a, D]`, namely {lean}`-D^[k + 1] a`. -/
 private theorem jacobsonCoeff_toLinearMap_mulLeft (D : Derivation R A A) (a : A) (k j : ℕ) :
     TauCeti.LieAlgebra.jacobsonCoeff D.toLinearMap (LinearMap.mulLeft R a) (k + 1) j =
       if j = k then -LinearMap.mulLeft R (D^[k + 1] a) else 0 := by
@@ -107,9 +111,9 @@ private theorem jacobsonCoeff_toLinearMap_mulLeft (D : Derivation R A A) (a : A)
 
 variable (p : ℕ) [Fact p.Prime] [CharP A p]
 
-/-- **Jacobson's formula in rank one.** In characteristic `p`, for a derivation `D` of `A` and
-`a : A`, `(D + a) ^ p = D^[p] + (a ^ p + D^[p - 1] a)` in `Module.End R A`, where `a` stands for
-multiplication by `a`. -/
+/-- *Jacobson's formula in rank one.* In characteristic {lean}`p`, for a derivation {lean}`D` of
+{lean}`A` and $`a : A`, $`(D + a)^p = D^{[p]} + (a^p + D^{[p - 1]}(a))` in {lean}`Module.End R A`,
+where {lean}`a` stands for multiplication by {lean}`a`. -/
 theorem add_mulLeft_pow_char (D : Derivation R A A) (a : A) :
     (D.toLinearMap + LinearMap.mulLeft R a) ^ p =
       (D.pPow p).toLinearMap + LinearMap.mulLeft R (a ^ p + D^[p - 1] a) := by
@@ -142,9 +146,9 @@ theorem add_mulLeft_pow_char (D : Derivation R A A) (a : A) :
   rw [nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
   linear_combination (-(D^[q + 1] a * b)) * hq
 
-/-- **The `p`-curvature of a rank-one connection.** If a connection on `A` acts as `D + a` along
-`D` and as `D^[p] + b` along `D^[p]`, its `p`-curvature `(D + a) ^ p - (D^[p] + b)` at `D` is
-multiplication by `a ^ p + D^[p - 1] a - b`. -/
+/-- *The {lean}`p`-curvature of a rank-one connection.* If a connection on {lean}`A` acts as
+$`D + a` along {lean}`D` and as $`D^p + b` along $`D^p`, its {lean}`p`-curvature
+$`(D + a)^p - (D^p + b)` at {lean}`D` is multiplication by {lean}`a ^ p + D^[p - 1] a - b`. -/
 theorem rankOne_pCurvature_eq (D : Derivation R A A) (a b : A) :
     (D.toLinearMap + LinearMap.mulLeft R a) ^ p -
         ((D.pPow p).toLinearMap + LinearMap.mulLeft R b) =
@@ -154,9 +158,9 @@ theorem rankOne_pCurvature_eq (D : Derivation R A A) (a b : A) :
   simp
   ring
 
-/-- **A horizontal unit forces zero `p`-curvature.** If a unit `u` is killed by both `D + a` and
-`D^[p] + b`, the rank-one connection acting by these operators has vanishing `p`-curvature:
-`a ^ p + D^[p - 1] a = b`. -/
+/-- *A horizontal unit forces zero {lean}`p`-curvature.* If a unit {lean}`u` is killed by both
+$`D + a` and $`D^p + b`, the rank-one connection acting by these operators has vanishing
+{lean}`p`-curvature: {lean}`a ^ p + D^[p - 1] a = b`. -/
 theorem pow_add_iterate_eq_of_unit (D : Derivation R A A) {a b : A} (u : Aˣ)
     (ha : D u + a * u = 0) (hb : D.pPow p u + b * u = 0) : a ^ p + D^[p - 1] a = b := by
   have key : (D.toLinearMap + LinearMap.mulLeft R a) ^ p =
@@ -179,16 +183,16 @@ open scoped Nat
 
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A]
 
-/-- Katz's projector truncated at `n`: with `∇ = D + a`, the element
-`∑_{k < n} (-x) ^ k / k! * ∇ ^ k m`. For `n = p` it is the projector `P` of the implementation
-notes. -/
+/-- Katz's projector truncated at {lean}`n`: with $`\nabla = D + a`, the element
+$`\sum_{k < n} \frac{(-x)^k}{k!} \nabla^k(m)`. For $`n = p` it is the projector $`P` of the
+implementation notes. -/
 private noncomputable def projector (D : Derivation R A A) (x a : A) (n : ℕ) (m : A) : A :=
   ∑ k ∈ range n, (-1) ^ k * (Ring.inverse (k ! : A) * x ^ k) *
     ((D.toLinearMap + LinearMap.mulLeft R a) ^ k) m
 
-/-- The partial sums of Katz's projector: with `∇ = D + a` and `D x = 1`, the element
-`∑_{k ≤ n} (-1) ^ k x ^ k / k! * ∇ ^ k m` is killed by `∇` up to the boundary term
-`(-1) ^ n x ^ n / n! * ∇ ^ (n + 1) m`. -/
+/-- The partial sums of Katz's projector: with $`\nabla = D + a` and {lean}`D x = 1`, the element
+$`\sum_{k \le n} \frac{(-1)^k x^k}{k!} \nabla^k(m)` is killed by $`\nabla` up to the boundary term
+$`\frac{(-1)^n x^n}{n!} \nabla^{n + 1}(m)`. -/
 private theorem add_mulLeft_apply_projector (D : Derivation R A A) {x : A} (hx : D x = 1)
     (a m : A) {n : ℕ} (hn : IsUnit (n ! : A)) :
     (D.toLinearMap + LinearMap.mulLeft R a) (projector D x a (n + 1) m) =
@@ -213,9 +217,10 @@ private theorem add_mulLeft_apply_projector (D : Derivation R A A) {x : A} (hx :
     rw [sum_range_succ, map_add, ih hn', hN, hd, ← hsucc]
     ring
 
-/-- **Taylor's formula.** If `D x = 1` and `∇ = D + a` satisfies `∇ ^ p = 0` with `(p - 1)!` a
-unit, every `m` is recovered from the values of Katz's projector
-`P m = ∑_{k < p} (-x) ^ k / k! * ∇ ^ k m` as `m = ∑_{j < p} x ^ j / j! * P (∇ ^ j m)`. -/
+/-- *Taylor's formula.* If {lean}`D x = 1` and $`\nabla = D + a` satisfies $`\nabla^p = 0` with
+$`(p - 1)!` a unit, every {lean}`m` is recovered from the values of Katz's projector
+$`P(m) = \sum_{k < p} \frac{(-x)^k}{k!} \nabla^k(m)` as
+$`m = \sum_{j < p} \frac{x^j}{j!} P(\nabla^j(m))`. -/
 private theorem sum_projector_eq (D : Derivation R A A) (x a m : A) {p : ℕ}
     (hp : IsUnit ((p - 1)! : A))
     (hN : (D.toLinearMap + LinearMap.mulLeft R a) ^ p = 0) :
@@ -266,10 +271,11 @@ private theorem sum_projector_eq (D : Derivation R A A) (x a m : A) {p : ℕ}
   rw [sum_congr rfl hdiag, sum_ite_eq']
   simp [hp0]
 
-/-- **Horizontal units in one variable.** Let `A` be a local ring of characteristic `p`, `D` a
-derivation of `A` with `D^[p] = 0`, and `x : A` with `D x = 1`. Then `D + a` kills a unit of `A`
-if and only if `a ^ p + D^[p - 1] a = 0`, that is, if and only if the rank-one connection acting
-as `D + a` along `D` and as `D^[p]` along `D^[p] = 0` has vanishing `p`-curvature. -/
+/-- *Horizontal units in one variable.* Let {lean}`A` be a local ring of characteristic {lean}`p`,
+{lean}`D` a derivation of {lean}`A` with $`D^p = 0`, and $`x : A` with {lean}`D x = 1`. Then
+$`D + a` kills a unit of {lean}`A` if and only if {lean}`a ^ p + D^[p - 1] a = 0`, that is, if and
+only if the rank-one connection acting as $`D + a` along {lean}`D` and as $`D^p` along $`D^p = 0`
+has vanishing {lean}`p`-curvature. -/
 theorem exists_unit_horizontal_iff (p : ℕ) [Fact p.Prime] [CharP A p] [IsLocalRing A]
     (D : Derivation R A A) (hD : D.pPow p = 0) {x : A} (hx : D x = 1) (a : A) :
     (∃ u : Aˣ, D u + a * u = 0) ↔ a ^ p + D^[p - 1] a = 0 := by

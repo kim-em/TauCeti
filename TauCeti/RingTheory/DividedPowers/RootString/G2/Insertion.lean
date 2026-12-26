@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DividedPowers.RootString.G2.ShortPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral short-root insertion in the positive G₂ algebra
 
-For positive Chevalley root vectors `x, y, z, w, v, s` corresponding to
-`α, β, α+β, 2α+β, 3α+β, 3α+2β`, with `α` short, this file computes the
-coefficients of `x⁽ⁿ⁾ y⁽ᵃ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ v⁽ᵈ⁾ s⁽ᵉ⁾ x⁽ᶠ⁾` in the same ordered
-monomials. The coefficients are natural numbers, including the powers of two and three
-coming from the short-root strings. No bad prime is inverted in the coefficients.
+For positive Chevalley root vectors $`x, y, z, w, v, s` corresponding to
+$`\alpha, \beta, \alpha+\beta, 2\alpha+\beta, 3\alpha+\beta, 3\alpha+2\beta`, with $`\alpha` short,
+this file computes the coefficients of $`x^{(n)} y^{(a)} z^{(b)} w^{(c)} v^{(d)} s^{(e)} x^{(f)}` in
+the same ordered monomials. The coefficients are natural numbers, including the powers of two and
+three coming from the short-root strings. No bad prime is inverted in the coefficients.
 
-`TauCeti.Associative.G2.dividedPower_mul_orderedMonomial` combines the two root-string
-straightening rules with the central-commutator rules for `[x,w] = 3v` and `[w,z] = 3s`.
-The last crossing is essential: the `w` factors released while crossing `y` need not
-commute with the remaining `z` factors. The four summation indices record these four
+{forward}`TauCeti.Associative.G2.dividedPower_mul_orderedMonomial` combines the two root-string
+straightening rules with the central-commutator rules for $`[x,w] = 3v` and $`[w,z] = 3s`.
+The last crossing is essential: the $`w` factors released while crossing $`y` need not
+commute with the remaining $`z` factors. The four summation indices record these four
 successive crossings. The formula is an identity in a rational algebra; interpreting
 it after integral specialization does not mean dividing by factorials in positive
 characteristic. No independence of the ordered monomials is asserted.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
 The two root-string formulas are those in
-`TauCeti.RingTheory.DividedPowers.RootString.G2.Basic` and
-`TauCeti.RingTheory.DividedPowers.RootString.G2.ShortPair`.
+{module}`TauCeti.RingTheory.DividedPowers.RootString.G2.Basic` and
+{module}`TauCeti.RingTheory.DividedPowers.RootString.G2.ShortPair`.
 -/
 
 public section
@@ -44,7 +47,7 @@ attribute [local instance] HasUniqueDiv.of_module_rat
 
 variable {A : Type*} [Semiring A] [Algebra ℚ A] {x y z w v s : A}
 
-/-- The positive type-G₂ ordered monomial `y⁽ᵃ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ v⁽ᵈ⁾ s⁽ᵉ⁾ x⁽ᶠ⁾`. -/
+/-- The positive type-G₂ ordered monomial $`y^{(a)} z^{(b)} w^{(c)} v^{(d)} s^{(e)} x^{(f)}`. -/
 noncomputable def orderedMonomial (x y z w v s : A) (a b c d e f : ℕ) : A :=
   dividedPower a y * dividedPower b z * dividedPower c w * dividedPower d v *
     dividedPower e s * dividedPower f x
@@ -123,12 +126,12 @@ private theorem insert_tail (hxv : Commute x v) (hxs : Commute x s)
   congr 1
   ac_rfl
 
-/-- **Integral insertion of a short simple-root divided power in type G₂.**
-The indices `p`, `q`, `r`, and `t` record, respectively, the crossings of `x` with `y`,
-of the residual `x` with `z`, of the residual `x` with `w`, and of the released `w`
-with the remaining `z`. The local letters `N, B, K, C, D, E, F` are residual exponents.
-Every coefficient is a natural number. The only explicit commutations are those of
-`x` with `v` and of `y` with `z`. -/
+/-- *Integral insertion of a short simple-root divided power in type G₂.* The indices $`p`, $`q`,
+$`r`, and $`t` record, respectively, the crossings of {lean}`x` with {lean}`y`, of the residual
+{lean}`x` with {lean}`z`, of the residual {lean}`x` with {lean}`w`, and of the released {lean}`w`
+with the remaining {lean}`z`. The local letters $`N, B, K, C, D, E, F` are residual exponents. Every
+coefficient is a natural number. The only explicit commutations are those of {lean}`x` with
+{lean}`v` and of {lean}`y` with {lean}`z`. -/
 theorem dividedPower_mul_orderedMonomial
     (hxy : x * y = y * x + z) (hxz : x * z = z * x + 2 • w)
     (hxw : x * w = w * x + 3 • v) (hwz : w * z = z * w + 3 • s)

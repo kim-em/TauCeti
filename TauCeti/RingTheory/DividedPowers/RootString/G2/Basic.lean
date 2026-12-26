@@ -7,66 +7,71 @@ module
 
 public import TauCeti.Algebra.Ring.Commutator.G2
 public import TauCeti.RingTheory.DividedPowers.RootString.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normal ordering divided powers along the type-`G₂` root string
+# Normal ordering divided powers along the type-$`G_2` root string
 
-Let `x`, `y`, `z`, `w`, `v`, and `s` belong to an associative algebra over `ℚ`, with
+Let $`x`, $`y`, $`z`, $`w`, $`v`, and $`s` belong to an associative algebra over $`\mathbb{Q}`, with
 
-```text
+```
 x * y = y * x + z,   x * z = z * x + 2 • w,   x * w = w * x + 3 • v,   w * z = z * w + 3 • s,
 ```
 
-`x` commuting with `v`, and `y` commuting with `z`.
-This is the situation of the two simple roots of a root system of type `G₂`,
-`α` short and `β` long: with `x` and `y` the Chevalley root vectors of `α` and `β`, the divided
-powers `(ad x)ᵏ y / k!` of the inner derivation are the root vectors of `α + β`, `2α + β`, and
-`3α + β` up to sign, and `s` is the root vector of `3α + 2β`. Every one of the four brackets above
-is integral.
+$`x` commuting with $`v`, and $`y` commuting with $`z`. This is the situation of the two simple
+roots of a root system of type $`G_2`, $`\alpha` short and $`\beta` long: with $`x` and $`y` the
+Chevalley root vectors of $`\alpha` and $`\beta`, the divided powers $`(ad x)^k y / k!` of the inner
+derivation are the root vectors of $`\alpha + \beta`, $`2\alpha + \beta`, and $`3\alpha + \beta` up
+to sign, and $`s` is the root vector of $`3\alpha + 2\beta`. Every one of the four brackets above is
+integral.
 
 The resulting straightening rule is again coefficient-one,
 
-```text
+```
 x⁽ᵐ⁾ y⁽ⁿ⁾ = ∑ b + c + d + 2e ≤ n, b + 2c + 3d + 3e ≤ m,
               y⁽ⁿ⁻ᵇ⁻ᶜ⁻ᵈ⁻²ᵉ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ v⁽ᵈ⁾ s⁽ᵉ⁾ x⁽ᵐ⁻ᵇ⁻²ᶜ⁻³ᵈ⁻³ᵉ⁾,
 ```
 
 so it holds in a Kostant integral form and, after base change, over a ring of any characteristic.
-The two exponents attached to a summand are the pair `(i, j)` of the root `i α + j β` it comes from:
-`z` contributes `(1, 1)`, `w` contributes `(2, 1)`, `v` contributes `(3, 1)`, and `s` contributes
-`(3, 2)`. That last root is what makes the type-`G₂` case genuinely longer than the chain treated in
-`TauCeti.RingTheory.DividedPowers.RootString.Basic`: `3α + 2β` is not on the `α`-string through `β`,
-and it enters through the bracket `w * z = z * w + 3 • s` rather than through `ad x`.
+The two exponents attached to a summand are the pair $`(i, j)` of the root $`i \alpha + j \beta` it
+comes from: $`z` contributes $`(1, 1)`, $`w` contributes $`(2, 1)`, $`v` contributes $`(3, 1)`, and
+$`s` contributes $`(3, 2)`. That last root is what makes the type-$`G_2` case genuinely longer than
+the chain treated in {module}`TauCeti.RingTheory.DividedPowers.RootString.Basic`:
+$`3\alpha + 2\beta` is not on the $`\alpha`-string through $`\beta`, and it enters through the
+bracket $`w \cdot z = z \cdot w + 3 \cdot s` rather than through $`\operatorname{ad}(x)`.
 
-For the other nontrivial pair `α`, `α + β`, the root `3α + 2β` arises instead from
-`⁅e_(2α + β), e_(α + β)⁆`. Its divided-power straightening rule is
-`TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_short_pair` in
-`TauCeti.RingTheory.DividedPowers.RootString.G2.ShortPair`.
+For the other nontrivial pair $`\alpha`, $`\alpha + \beta`, the root $`3\alpha + 2\beta` arises
+instead from $`[e_{2\alpha + \beta}, e_{\alpha + \beta}]`. Its divided-power straightening rule is
+{name (scope := "TauCeti.RingTheory.DividedPowers.RootString.G2.ShortPair")}`TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_short_pair`
+in {module -checked}`TauCeti.RingTheory.DividedPowers.RootString.G2.ShortPair`.
 
-The proof feeds `TauCeti.Associative.dividedPower_mul_of_ad_dividedPower_series` the sequence
+The proof feeds {name}`TauCeti.Associative.dividedPower_mul_of_ad_dividedPower_series` the sequence
 
-```text
+```
 d k = ∑ b + 2c + 3d + 3e = k,  y⁽ⁿ⁻ᵇ⁻ᶜ⁻ᵈ⁻²ᵉ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ v⁽ᵈ⁾ s⁽ᵉ⁾,
 ```
 
-which is the `k`-th divided power of the inner derivation `ad x` applied to `y⁽ⁿ⁾`. Verifying its
-defining recurrence is the whole content: moving `x` across one normal-ordered monomial lengthens
-the `z`-power with coefficient `b + 1`, the `w`-power with coefficient `2 (c + 1)`, the `v`-power
-with coefficient `3 (d + 1)`, or the `s`-power with coefficient `3 (e + 1)`, and the four
-contributions to a summand of `d (k + 1)` add up to `b + 2c + 3d + 3e = k + 1`.
+which is the $`k`-th divided power of the inner derivation $`\operatorname{ad}(x)` applied to
+$`y^{(n)}`. Verifying its defining recurrence is the whole content: moving $`x` across one
+normal-ordered monomial lengthens the $`z`-power with coefficient $`b + 1`, the $`w`-power with
+coefficient $`2(c + 1)`, the $`v`-power with coefficient $`3(d + 1)`, or the $`s`-power with
+coefficient $`3(e + 1)`, and the four contributions to a summand of $`d(k + 1)` add up to
+$`b + 2c + 3d + 3e = k + 1`.
 
 ## Main results
 
-* `TauCeti.Associative.mul_dividedPower_of_commutator_eq_two_nsmul`: moving one element across a
-  divided power when the commutator itself has a central second commutator.
-* `TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`: the
-  coefficient-one straightening rule for the type-`G₂` root string.
+* {forward}`TauCeti.Associative.mul_dividedPower_of_commutator_eq_two_nsmul`: moving one element
+  across a divided power when the commutator itself has a central second commutator.
+* {forward}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`: the
+  coefficient-one straightening rule for the type-$`G_2` root string.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -129,17 +134,18 @@ private theorem mul_pow_of_commutator_eq_two_nsmul {a d : A} (hxz : x * z = z * 
               smul_smul, mul_comm (b + 2) 2, ← mul_assoc, ← hp1]
         _ = _ := hfin _ _ _
 
-/-- **Moving one element across a divided power with a non-central commutator.** Suppose
-`x * z = z * x + a` and `a * z = z * a + 2 • d`, with `d` commuting with `z`. Then
+/-- *Moving one element across a divided power with a non-central commutator.* Suppose
+$`x \cdot z = z \cdot x + a` and $`a \cdot z = z \cdot a + 2 \cdot d`, with {lean}`d` commuting with
+{lean}`z`. Then
 
-```text
+```
 x z⁽ᵇ⁾ = z⁽ᵇ⁾ x + z⁽ᵇ⁻¹⁾ a + z⁽ᵇ⁻²⁾ d,
 ```
 
-both released terms being present exactly when their exponent is defined. Every coefficient is `1`:
-the factor `2` in the second hypothesis is exactly what the divided powers absorb, which is why
-`d` rather than `a * z - z * a` is the integral datum. Taking `d = 0` recovers
-`mul_dividedPower_of_commutator_eq'`. -/
+both released terms being present exactly when their exponent is defined. Every coefficient is $`1`:
+the factor $`2` in the second hypothesis is exactly what the divided powers absorb, which is why
+{lean}`d` rather than $`a \cdot z - z \cdot a` is the integral datum. Taking $`d = 0` recovers
+{name}`mul_dividedPower_of_commutator_eq'`. -/
 theorem mul_dividedPower_of_commutator_eq_two_nsmul {a d : A} (hxz : x * z = z * x + a)
     (haz : a * z = z * a + 2 • d) (hzd : Commute z d) (b : ℕ) :
     x * dividedPower b z =
@@ -174,7 +180,7 @@ theorem mul_dividedPower_of_commutator_eq_two_nsmul {a d : A} (hxz : x * z = z *
         rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, hfac1]
       · rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, hfac2]
 
-/-! ## The bracket at the root `3α + 2β` -/
+/-! ## The bracket at the root $`3\alpha + 2\beta` -/
 
 /-! ## Moving one element across a single normal-ordered monomial -/
 
@@ -217,8 +223,8 @@ private theorem mul_dividedPower_quintuple (hxy : x * y = y * x + z)
 
 /-! ## The divided-power series of the inner derivation -/
 
-/-- The exponents occurring in the `k`-th divided power of `ad x` applied to `y⁽ⁿ⁾`: quadruples
-`(b, c, d, e)` with `b + c + d + 2e ≤ n` and `b + 2c + 3d + 3e = k`. -/
+/-- The exponents occurring in the {lean}`k`-th divided power of $`\operatorname{ad}(x)` applied to
+$`y^{(n)}`: quadruples $`(b, c, d, e)` with $`b + c + d + 2e \le n` and $`b + 2c + 3d + 3e = k`. -/
 private def g2SeriesIndex (n k : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
   {p ∈ range (n + 1) ×ˢ range (n + 1) ×ˢ range (n + 1) ×ˢ range (n + 1) |
     p.1 + p.2.1 + p.2.2.1 + 2 * p.2.2.2 ≤ n ∧
@@ -231,14 +237,15 @@ private theorem mem_g2SeriesIndex {n k : ℕ} {p : ℕ × ℕ × ℕ × ℕ} :
   simp only [g2SeriesIndex, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
   omega
 
-/-- The normal-ordered monomial attached to a quadruple of exponents, the `y`-exponent being
-whatever is left of `n`. -/
+/-- The normal-ordered monomial attached to a quadruple of exponents, the {lean}`y`-exponent being
+whatever is left of {lean}`n`. -/
 private noncomputable def g2Monomial (y z w v s : A) (n : ℕ) (p : ℕ × ℕ × ℕ × ℕ) : A :=
   dividedPower (n - p.1 - p.2.1 - p.2.2.1 - 2 * p.2.2.2) y *
     (dividedPower p.1 z * (dividedPower p.2.1 w *
       (dividedPower p.2.2.1 v * dividedPower p.2.2.2 s)))
 
-/-- The `k`-th divided power of the inner derivation `ad x`, applied to `y⁽ⁿ⁾`. -/
+/-- The {lean}`k`-th divided power of the inner derivation $`\operatorname{ad}(x)`, applied to
+$`y^{(n)}`. -/
 private noncomputable def g2Series (y z w v s : A) (n k : ℕ) : A :=
   ∑ p ∈ g2SeriesIndex n k, g2Monomial y z w v s n p
 
@@ -252,8 +259,8 @@ private theorem g2Series_zero (n : ℕ) : g2Series y z w v s n 0 = dividedPower 
 
 /-! ### Reindexing the four exponent shifts
 
-Each of the four ways to advance the series moves the index `p` of weighted degree `k` to an
-index of weighted degree `k + 1` by a fixed shift of the exponents.  All four are instances of
+Each of the four ways to advance the series moves the index $`p` of weighted degree $`k` to an
+index of weighted degree $`k + 1` by a fixed shift of the exponents.  All four are instances of
 one reindexing lemma, which leaves each of them only the arithmetic of its own shift. -/
 
 private theorem mem_filter_g2SeriesIndex {n k : ℕ} {P : (ℕ × ℕ × ℕ × ℕ) → Prop} [DecidablePred P]
@@ -386,14 +393,15 @@ private theorem mul_g2Series (hxy : x * y = y * x + z) (hxz : x * z = z * x + 2 
 
 /-! ## The straightening rule -/
 
-/-- The quadruples of exponents in the straightening rule for the type-`G₂` root string, one
-coordinate for each of the roots `α + β`, `2α + β`, `3α + β`, and `3α + 2β`. -/
+/-- The quadruples of exponents in the straightening rule for the type-$`G_2` root string, one
+coordinate for each of the roots $`\alpha + \beta`, $`2\alpha + \beta`, $`3\alpha + \beta`, and
+$`3\alpha + 2\beta`. -/
 def chainG2Index (m n : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
   {p ∈ range (n + 1) ×ˢ range (n + 1) ×ˢ range (n + 1) ×ˢ range (n + 1) |
     p.1 + p.2.1 + p.2.2.1 + 2 * p.2.2.2 ≤ n ∧
       p.1 + 2 * p.2.1 + 3 * p.2.2.1 + 3 * p.2.2.2 ≤ m}
 
-/-- Membership in `chainG2Index` in terms of its two mathematical inequalities. -/
+/-- Membership in {name}`chainG2Index` in terms of its two mathematical inequalities. -/
 @[simp]
 theorem mem_chainG2Index {m n : ℕ} {p : ℕ × ℕ × ℕ × ℕ} :
     p ∈ chainG2Index m n ↔
@@ -402,7 +410,7 @@ theorem mem_chainG2Index {m n : ℕ} {p : ℕ × ℕ × ℕ × ℕ} :
   simp only [chainG2Index, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
   omega
 
-/-- Each nonleading term of the type-`G₂` collection formula has strictly smaller total degree.
+/-- Each nonleading term of the type-$`G_2` collection formula has strictly smaller total degree.
 Adapted from Tau Ceti pull request
 [#47453](https://github.com/TauCetiProject/TauCeti/pull/47453). -/
 theorem chainG2Index_degree_lt {m n : ℕ} {p : ℕ × ℕ × ℕ × ℕ}
@@ -414,23 +422,23 @@ theorem chainG2Index_degree_lt {m n : ℕ} {p : ℕ × ℕ × ℕ × ℕ}
   simp only [ne_eq, Prod.ext_iff, Prod.fst_zero, Prod.snd_zero] at hne
   omega
 
-/-- **Coefficient-one normal ordering along the type-`G₂` root string.** Suppose
+/-- *Coefficient-one normal ordering along the type-$`G_2` root string.* Suppose
 
-```text
+```
 x * y = y * x + z,   x * z = z * x + 2 • w,   x * w = w * x + 3 • v,   w * z = z * w + 3 • s,
 ```
 
-that `x` commutes with `v` and that `y` commutes with `z`. Then
+that {lean}`x` commutes with {lean}`v` and that {lean}`y` commutes with {lean}`z`. Then
 
-```text
+```
 x⁽ᵐ⁾ y⁽ⁿ⁾ = ∑ b + c + d + 2e ≤ n, b + 2c + 3d + 3e ≤ m,
               y⁽ⁿ⁻ᵇ⁻ᶜ⁻ᵈ⁻²ᵉ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ v⁽ᵈ⁾ s⁽ᵉ⁾ x⁽ᵐ⁻ᵇ⁻²ᶜ⁻³ᵈ⁻³ᵉ⁾.
 ```
 
-Every coefficient in the divided-power basis is `1`, so the identity survives restriction to a
-Kostant integral lattice and base change to a ring of arbitrary characteristic. Taking `v = 0` and
-`s = 0` and discarding the terms with `d ≠ 0` or `e ≠ 0` recovers the chain rule
-`dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul`. -/
+Every coefficient in the divided-power basis is $`1`, so the identity survives restriction to a
+Kostant integral lattice and base change to a ring of arbitrary characteristic. Taking $`v = 0` and
+$`s = 0` and discarding the terms with $`d \ne 0` or $`e \ne 0` recovers the chain rule
+{name}`dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul`. -/
 theorem dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul (hxy : x * y = y * x + z)
     (hxz : x * z = z * x + 2 • w) (hxw : x * w = w * x + 3 • v) (hwz : w * z = z * w + 3 • s)
     (hxv : Commute x v) (hyz : Commute y z) (m n : ℕ) :

@@ -7,20 +7,23 @@ module
 
 public import TauCeti.RingTheory.DividedPowers.RootString.B2.Basic
 
+set_option doc.verso true
+
 /-!
 # Multiplication coefficients for positive type-B₂ monomials
 
-For the positive Chevalley relations `[x,y] = z`, `[x,z] = 2w`, with the other
+For the positive Chevalley relations $`[x,y] = z`, $`[x,z] = 2w`, with the other
 brackets zero, this file computes the product of two ordered monomials
-`y⁽ᵃ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ x⁽ᵈ⁾`. The coefficients are explicit natural numbers, so the
+$`y^{(a)} z^{(b)} w^{(c)} x^{(d)}`. The coefficients are explicit natural numbers, so the
 formula gives integral multiplication without inverting the structure constant two.
 No linear independence of the root vectors or their ordered monomials is assumed.
 
-The formula reuses `B2.dividedPower_mul_orderedMonomial` to move the first
-monomial's last factor through the second monomial. The remaining three factors
-commute, and their divided powers combine by the same-root binomial rule.
-The two summation indices record the two nonsimple roots released while crossing
-`y`, and the additional `w` factors released while crossing `z`, respectively.
+The formula reuses
+{name (full := TauCeti.Associative.B2.dividedPower_mul_orderedMonomial)}`B2.dividedPower_mul_orderedMonomial`
+to move the first monomial's last factor through the second monomial. The remaining three factors
+commute, and their divided powers combine by the same-root binomial rule. The two summation indices
+record the two nonsimple roots released while crossing $`y`, and the additional $`w` factors
+released while crossing $`z`, respectively.
 
 This is an identity in an associative rational algebra. It does not interpret
 factorial division over a positive-characteristic coefficient ring or assert an
@@ -28,8 +31,8 @@ integral PBW basis.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -62,11 +65,10 @@ private theorem prefix_mul_orderedMonomial
   congr 1
   ac_rfl
 
-/-- **Explicit integral multiplication in the positive type-B₂ algebra.**
-The five coefficients from short-root insertion are multiplied by the three binomial
-coefficients that combine the commuting `y`, `z`, and `w` factors. The four displayed
-relations imply the other two commutation relations, so no additional hypotheses on
-`y,w` or `z,w` are needed. -/
+/-- *Explicit integral multiplication in the positive type-B₂ algebra.* The five coefficients from
+short-root insertion are multiplied by the three binomial coefficients that combine the commuting
+{lean}`y`, {lean}`z`, and {lean}`w` factors. The four displayed relations imply the other two
+commutation relations, so no additional hypotheses on $`y,w` or $`z,w` are needed. -/
 theorem orderedMonomial_mul_orderedMonomial
     (hxy : x * y = y * x + z) (hxz : x * z = z * x + 2 • w)
     (hxw : Commute x w) (hyz : Commute y z)

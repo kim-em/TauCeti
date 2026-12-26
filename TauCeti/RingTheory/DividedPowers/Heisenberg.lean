@@ -6,35 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DividedPowers.NormalOrdering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral multiplication in a five-dimensional Heisenberg algebra
 
-This file computes the product of two ordered divided-power monomials in two pairs of
-root vectors sharing a central commutator direction. The pairs commute with each other,
-while `v * y = y * v + k • s` and `w * z = z * w + l • s`, for integers `k, l`.
-The order is `y, v, z, w, s`. The multiplication coefficients are integers, including
-when either commutator constant is not a unit.
+This file computes the product of two ordered divided-power monomials in two pairs of root vectors
+sharing a central commutator direction. The pairs commute with each other, while
+$`v \cdot y = y \cdot v + k \cdot s` and $`w \cdot z = z \cdot w + l \cdot s`, for integers $`k, l`.
+The order is $`y, v, z, w, s`. The multiplication coefficients are integers, including when either
+commutator constant is not a unit.
 
-For the positive type-G₂ root vectors, take `y, v, z, w, s` at the roots
-`β, 3α + β, α + β, 2α + β, 3α + 2β`, with `α` short. Under the normalization
-of `TauCeti.RingTheory.DividedPowers.RootString.G2.Basic`, namely
-`y * v = v * y + s` and `w * z = z * w + 3 • s`, we have `k = -1` and `l = 3`.
-In general their values are `k = ±1` and `l = ±3`, depending on the root-vector signs.
-These five roots form a parabolic nilradical. Their multiplication table
-is the tail calculation needed when collecting the short simple-root factor in the
-six-root positive algebra. The result is an identity in a rational algebra with
-integral coefficients, not a definition by factorial division in positive characteristic.
+For the positive type-G₂ root vectors, take $`y, v, z, w, s` at the roots
+$`\beta, 3\alpha + \beta, \alpha + \beta, 2\alpha + \beta, 3\alpha + 2\beta`, with $`\alpha` short.
+Under the normalization of {module -checked}`TauCeti.RingTheory.DividedPowers.RootString.G2.Basic`,
+namely $`y \cdot v = v \cdot y + s` and $`w \cdot z = z \cdot w + 3 \cdot s`, we have $`k = -1` and
+$`l = 3`. In general their values are $`k = \pm1` and $`l = \pm3`, depending on the root-vector
+signs. These five roots form a parabolic nilradical. Their multiplication table is the tail
+calculation needed when collecting the short simple-root factor in the six-root positive algebra.
+The result is an identity in a rational algebra with integral coefficients, not a definition by
+factorial division in positive characteristic.
 
 ## Main result
 
-* `TauCeti.Associative.dividedPower_quintuple_mul_of_central_commutators`:
+* {forward}`TauCeti.Associative.dividedPower_quintuple_mul_of_central_commutators`:
   the explicit finite double sum for arbitrary ordered monomial products.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section

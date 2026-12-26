@@ -13,20 +13,25 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Content factorization and valuation avoidance for univariate polynomials over a DVR
 
-Let `O` be a discrete valuation ring with uniformizer `ϖ` and residue field
-`IsLocalRing.ResidueField O`. Every nonzero `P ∈ O[X]` factors as `C (ϖ ^ c) * Q` where `Q` has
-unit content, that is, some coefficient of `Q` is a unit
-(`Polynomial.exists_eq_C_pow_mul_isUnit_coeff`), mirroring the multivariate factorization
-`IsDiscreteValuationRing.exists_eq_C_pow_mul_isUnit_coeff` in
-`TauCeti.RingTheory.DiscreteValuationRing.MvPolynomial`.
+Let $`O` be a discrete valuation ring with uniformizer $`\varpi` and residue field
+{name}`IsLocalRing.ResidueField` of $`O`. Every nonzero $`P \in O[X]` factors as
+$`C(\varpi^c) \cdot Q` where $`Q` has unit content, that is, some coefficient of $`Q` is a unit
+({forward}`Polynomial.exists_eq_C_pow_mul_isUnit_coeff`), mirroring the multivariate factorization
+{name (scope := "TauCeti.RingTheory.DiscreteValuationRing.MvPolynomial")}`IsDiscreteValuationRing.exists_eq_C_pow_mul_isUnit_coeff`
+in {module -checked}`TauCeti.RingTheory.DiscreteValuationRing.MvPolynomial`.
 
-Reducing `Q` modulo the maximal ideal gives a nonzero polynomial over the residue field of degree
-at most `P.natDegree`, so at most `P.natDegree` residue classes fail
-`addVal O (P.eval a) ≤ addVal O (P.coeff k)` (`Polynomial.exists_finset_addVal_eval_le`).
+Reducing $`Q` modulo the maximal ideal gives a nonzero polynomial over the residue field of degree
+at most {name}`Polynomial.natDegree` of $`P`, so at most {name}`Polynomial.natDegree` of $`P`
+residue classes fail
+$`\operatorname{addVal}(O, \operatorname{eval}(a, P)) \le \operatorname{addVal}(O, \operatorname{coeff}(P, k))`
+({forward}`Polynomial.exists_finset_addVal_eval_le`).
 -/
 
 public section
@@ -38,9 +43,9 @@ namespace Polynomial
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
-/-- **Content of a univariate polynomial over a discrete valuation ring.** A nonzero `P ∈ O[X]`
-factors as `C (ϖ ^ c) * Q` with some coefficient of `Q` a unit, where `c` is the least valuation of
-a coefficient of `P`. -/
+/-- *Content of a univariate polynomial over a discrete valuation ring.* A nonzero $`P \in O[X]`
+factors as $`C(\varpi^c) \cdot Q` with some coefficient of $`Q` a unit, where $`c` is the least
+valuation of a coefficient of {lean}`P`. -/
 theorem exists_eq_C_pow_mul_isUnit_coeff {ϖ : O} (hϖ : Irreducible ϖ) {P : O[X]} (hP : P ≠ 0) :
     ∃ (c : ℕ) (Q : O[X]), P = C (ϖ ^ c) * Q ∧ ∃ i, IsUnit (Q.coeff i) := by
   have hsupp : P.support.Nonempty := support_nonempty.2 hP
@@ -59,9 +64,11 @@ theorem exists_eq_C_pow_mul_isUnit_coeff {ϖ : O} (hϖ : Irreducible ϖ) {P : O[
   rw [mul_left_cancel₀ (pow_ne_zero c hϖ.ne_zero) hc]
   exact u.isUnit
 
-/-- **Polynomial valuation avoidance over a discrete valuation ring.** For any polynomial
-`P ∈ O[X]` and any coefficient index `k`, at most `P.natDegree` residue classes `residue O a` in
-`IsLocalRing.ResidueField O` fail `addVal O (P.eval a) ≤ addVal O (P.coeff k)`. -/
+/-- *Polynomial valuation avoidance over a discrete valuation ring.* For any polynomial
+$`P \in O[X]` and any coefficient index {lean}`k`, at most {lean}`P.natDegree` residue classes
+$`\operatorname{residue}(O, a)` in {lean}`IsLocalRing.ResidueField O` fail
+$`\operatorname{addVal}(O, \operatorname{eval}(a, P)) \le \operatorname{addVal}(O, \operatorname{coeff}(P, k))`.
+-/
 theorem exists_finset_addVal_eval_le (P : O[X]) (k : ℕ) :
     ∃ B : Finset (ResidueField O), B.card ≤ P.natDegree ∧
       ∀ a : O, residue O a ∉ B → addVal O (P.eval a) ≤ addVal O (P.coeff k) := by

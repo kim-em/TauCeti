@@ -13,40 +13,47 @@ import TauCeti.RingTheory.Derivation.LocalLift
 import TauCeti.RingTheory.MvPolynomial.Evaluation.Derivation
 import TauCeti.RingTheory.RegularLocalRing.AssociatedGraded
 import TauCeti.RingTheory.Smooth.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order of derivative ideals in characteristic zero
 
-For an algebra `R` over a characteristic-zero field `k` with `Ω[R⁄k]` finitely generated and
-projective over `R`, the derivative ideal `I.derivativeIdeal k` lowers ideal order at every
-regular prime `p` (meaning `IsRegularLocalRing (Localization.AtPrime p.asIdeal)`) by exactly one:
-`(I.derivativeIdeal k).orderAt p = I.orderAt p - 1` (truncated subtraction in `ℕ∞`, so finite
-positive order drops by one while `0` and `⊤` remain fixed).
+For an algebra $`R` over a characteristic-zero field $`k` with $`\Omega_{R/k}` finitely generated
+and projective over $`R`, the derivative ideal {name}`Ideal.derivativeIdeal` of $`I` over $`k`
+lowers ideal order at every regular prime $`p` (meaning {name}`IsRegularLocalRing`
+({name}`Localization.AtPrime` at {name}`PrimeSpectrum.asIdeal` of $`p`)) by exactly one:
+$`\operatorname{orderAt}_p(\operatorname{derivativeIdeal}_k(I)) = \operatorname{orderAt}_p(I) - 1`
+(truncated subtraction in {lean}`ℕ∞`, so finite positive order drops by one while $`0` and $`\top`
+remain fixed).
 
-The proof uses formal smoothness of the residue field `κ(p)` over the characteristic-zero field `k`
-to inject `𝔪_p ⧸ 𝔪_p²` into `κ(p) ⊗[R_p] Ω[R_p⁄k]`, lifts dual `κ(p)`-linear functionals to global
-`k`-derivations of `R` up to a denominator outside `p` (`TauCeti.exists_dual_derivation`), and
-applies the associated-graded criterion
-`TauCeti.IsRegularLocalRing.map_residue_eq_zero_iff_eval_mem_pow_succ` together with
-`MvPolynomial.eq_C_constantCoeff_of_forall_pderiv_eq_zero` over `κ(p)`.
+The proof uses formal smoothness of the residue field $`\kappa(p)` over the characteristic-zero
+field $`k` to inject $`\mathfrak{m}_p / \mathfrak{m}_p^2` into
+$`\kappa(p) \otimes_{R_p} \Omega_{R_p/k}`, lifts dual $`\kappa(p)`-linear functionals to global
+$`k`-derivations of $`R` up to a denominator outside $`p` ({name}`TauCeti.exists_dual_derivation`),
+and applies the associated-graded criterion
+{name}`TauCeti.IsRegularLocalRing.map_residue_eq_zero_iff_eval_mem_pow_succ` together with
+{name}`MvPolynomial.eq_C_constantCoeff_of_forall_pderiv_eq_zero` over $`\kappa(p)`.
 
-Iterating `n` times gives
-`((n + 1 : ℕ) : ℕ∞) ≤ I.orderAt p ↔ (derivativeIdeal k)^[n] I ≤ p.asIdeal` at every regular prime
-`p`.
+Iterating $`n` times gives
+$`n + 1 \le \operatorname{orderAt}_p(I) \iff (\operatorname{derivativeIdeal}_k)^{n}(I) \le p`
+at every regular prime $`p`.
 
 ## Main results
 
-Common hypotheses: `k` is a characteristic-zero field and `Ω[R⁄k]` is finitely generated and
-projective over `R`.
+Common hypotheses: $`k` is a characteristic-zero field and $`\Omega_{R/k}` is finitely generated
+and projective over $`R`.
 
-* `TauCeti.IsRegularLocalRing.mem_maximalIdeal_pow_add_two_of_forall_derivation`: elementwise
-  order-increase test in any regular local localization `A` of `R`.
-* `Ideal.orderAt_derivativeIdeal`: at a prime `p` with `R_p` regular local,
-  `(I.derivativeIdeal k).orderAt p = I.orderAt p - 1`.
-* `Ideal.orderAt_derivativeIdeal_iterate`: at a prime `p` with `R_p` regular local,
-  `((derivativeIdeal k)^[n] I).orderAt p = I.orderAt p - n`.
-* `Ideal.natCast_add_one_le_orderAt_iff_iterate_derivativeIdeal_le`: at a prime `p` with `R_p`
-  regular local, `((n + 1 : ℕ) : ℕ∞) ≤ I.orderAt p ↔ (derivativeIdeal k)^[n] I ≤ p.asIdeal`.
+* {forward}`TauCeti.IsRegularLocalRing.mem_maximalIdeal_pow_add_two_of_forall_derivation`:
+  elementwise order-increase test in any regular local localization $`A` of $`R`.
+* {forward}`Ideal.orderAt_derivativeIdeal`: at a prime $`p` with $`R_p` regular local,
+  $`\operatorname{orderAt}_p(\operatorname{derivativeIdeal}_k(I)) = \operatorname{orderAt}_p(I) - 1`.
+* {forward}`Ideal.orderAt_derivativeIdeal_iterate`: at a prime $`p` with $`R_p` regular local,
+  $`\operatorname{orderAt}_p((\operatorname{derivativeIdeal}_k)^{n}(I)) = \operatorname{orderAt}_p(I) - n`.
+* {forward}`Ideal.natCast_add_one_le_orderAt_iff_iterate_derivativeIdeal_le`: at a prime $`p` with
+  $`R_p` regular local,
+  $`n + 1 \le \operatorname{orderAt}_p(I) \iff (\operatorname{derivativeIdeal}_k)^{n}(I) \le p`.
 
 ## References
 
@@ -63,9 +70,9 @@ namespace TauCeti.IsRegularLocalRing
 
 section SmoothCharZero
 
-/-- If a homogeneous form `F` of degree `n + 1` in a regular system of parameters `rs` of `A` has
-every global derivation sending `F(rs)` into `𝔪 ^ (n + 1)`, then every partial derivative of
-`F.map (residue A)` vanishes. -/
+/-- If a homogeneous form {lean}`F` of degree $`n + 1` in a regular system of parameters {lean}`rs`
+of {lean}`A` has every global derivation sending $`F(rs)` into $`\mathfrak{m}^{n + 1}`, then every
+partial derivative of {lean}`F.map (residue A)` vanishes. -/
 private theorem pderiv_map_residue_eq_zero {k R A : Type*} [Field k] [PerfectField k]
     [CommRing R] [CommRing A] [Algebra k R] [Algebra R A] [Algebra k A] [IsScalarTower k R A]
     [Module.Projective R Ω[R⁄k]] [Module.Finite R Ω[R⁄k]]
@@ -92,9 +99,10 @@ private theorem pderiv_map_residue_eq_zero {k R A : Type*} [Field k] [PerfectFie
   rw [pderiv_map]
   exact (map_residue_eq_zero_iff_eval_mem_pow_succ hofList hlen.le hF.pderiv).mpr hp_eval
 
-/-- In a regular local localization `A` of `R` with `Ω[R⁄k]` finite projective over a
-characteristic-zero field `k`, if `y ∈ 𝔪 ^ (n + 1)` has `D_loc y ∈ 𝔪 ^ (n + 1)` for every global
-`k`-derivation `δ : Derivation k R R`, then `y ∈ 𝔪 ^ (n + 2)`. -/
+/-- In a regular local localization {lean}`A` of {lean}`R` with {lean}`Ω[R⁄k]` finite projective
+over a characteristic-zero field {lean}`k`, if $`y \in \mathfrak{m}^{n + 1}` has
+$`D_{\mathrm{loc}}(y) \in \mathfrak{m}^{n + 1}` for every global {lean}`k`-derivation $`\delta` :
+{lean}`Derivation k R R`, then $`y \in \mathfrak{m}^{n + 2}`. -/
 theorem mem_maximalIdeal_pow_add_two_of_forall_derivation {k R A : Type*} [Field k]
     [CharZero k] [CommRing R] [CommRing A] [Algebra k R] [Algebra R A] [Algebra k A]
     [IsScalarTower k R A] [Module.Projective R Ω[R⁄k]] [Module.Finite R Ω[R⁄k]]
@@ -136,10 +144,10 @@ section SmoothCharZero
 
 variable (k : Type*) [Field k] [CharZero k] {R : Type*} [CommRing R] [Algebra k R]
 
-/-- **Over a characteristic-zero field, the derivative ideal satisfies
-`(I.derivativeIdeal k).orderAt p = I.orderAt p - 1` at a regular prime** (truncated subtraction
-in `ℕ∞`, so finite positive order drops by one while `0` and `⊤` remain fixed), assuming
-`Ω[R⁄k]` is finitely generated and projective over `R` and `R_p` is regular local. -/
+/-- *Over a characteristic-zero field, the derivative ideal satisfies
+{lean}`(I.derivativeIdeal k).orderAt p = I.orderAt p - 1` at a regular prime* (truncated subtraction
+in {lean}`ℕ∞`, so finite positive order drops by one while $`0` and $`\top` remain fixed), assuming
+{lean}`Ω[R⁄k]` is finitely generated and projective over {lean}`R` and $`R_p` is regular local. -/
 @[simp]
 theorem orderAt_derivativeIdeal [Module.Projective R Ω[R⁄k]] [Module.Finite R Ω[R⁄k]]
     (I : Ideal R) (p : PrimeSpectrum R) [IsRegularLocalRing (Localization.AtPrime p.asIdeal)] :
@@ -155,8 +163,8 @@ theorem orderAt_derivativeIdeal [Module.Projective R Ω[R⁄k]] [Module.Finite R
   exact hn (mem_map_of_mem _ (apply_mem_derivativeIdeal k δ hf))
 
 /-- Over a characteristic-zero field, at a regular prime of an algebra with finitely generated
-projective differentials, `((derivativeIdeal k)^[n] I).orderAt p = I.orderAt p - n`
-(truncated subtraction in `ℕ∞`). -/
+projective differentials, {lean}`((derivativeIdeal k)^[n] I).orderAt p = I.orderAt p - n`
+(truncated subtraction in {lean}`ℕ∞`). -/
 @[simp]
 theorem orderAt_derivativeIdeal_iterate [Module.Projective R Ω[R⁄k]] [Module.Finite R Ω[R⁄k]]
     (I : Ideal R) (p : PrimeSpectrum R) [IsRegularLocalRing (Localization.AtPrime p.asIdeal)]
@@ -166,8 +174,8 @@ theorem orderAt_derivativeIdeal_iterate [Module.Projective R Ω[R⁄k]] [Module.
     orderAt_derivativeIdeal k J p
 
 /-- Over a characteristic-zero field, at a regular prime of an algebra with finitely generated
-projective differentials, an ideal has order at least `n + 1` precisely when its `n`-th iterated
-derivative ideal lies in that prime. -/
+projective differentials, an ideal has order at least $`n + 1` precisely when its {lean}`n`-th
+iterated derivative ideal lies in that prime. -/
 theorem natCast_add_one_le_orderAt_iff_iterate_derivativeIdeal_le [Module.Projective R Ω[R⁄k]]
     [Module.Finite R Ω[R⁄k]] (I : Ideal R) (p : PrimeSpectrum R)
     [IsRegularLocalRing (Localization.AtPrime p.asIdeal)] (n : ℕ) :

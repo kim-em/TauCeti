@@ -12,41 +12,51 @@ import TauCeti.Algebra.Algebra.Hom
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Ratio
 import TauCeti.RingTheory.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modular approximation divisibility and ratio clearing over discrete valuation rings
 
 Discrete-valuation-ring toolkit for preserving divisibility and proportionality under
 submonoid-linear endomorphisms with modular approximations, and for clearing a nonzero DVR
-denominator from a ratio relation, used for Fontaine's fixed-ratio theorem over `B_max` and `B_dR⁺`.
+denominator from a ratio relation, used for Fontaine's fixed-ratio theorem over $`B_{\max}` and
+$`B_{\mathrm{dR}}^+`.
 
 ## Main results
 
-* `RingHom.sum_mul_dvd_sum_mul_of_forall_pow_dvd`, `RingHom.map_eq_mul_of_forall_pow_dvd`:
-  submonoid-linear endomorphisms preserving uniformizer-power divisibility preserve DVR
-  divisibility and proportionality under modular approximation.
-* `Irreducible.exists_pow_smul_eq_smul_of_mul_eq`: DVR ratio clearing producing
-  `ϖ ^ r • b = w • b'` along an injective `W`-algebra homomorphism `j : B →ₐ[W] L`.
-* `Irreducible.exists_pow_smul_eq_smul_of_localization_ratio`: ratio descent from a localization
-  `B` of `A` to a DVR `W` when `α` and `W` are integral over a field `F`, `z` is coprime to `ϖ`,
-  `A` is `z`-adically separated, and `A` has jointly separating, `α`-ratio-preserving coordinates
-  `coord i : A → S_B` into a `z`-saturated set `S_B` with eventual constant-term decompositions
-  `ϖ ^ m • x = w + z * u`.
+* {forward}`RingHom.sum_mul_dvd_sum_mul_of_forall_pow_dvd`,
+  {forward}`RingHom.map_eq_mul_of_forall_pow_dvd`: submonoid-linear endomorphisms preserving
+  uniformizer-power divisibility preserve DVR divisibility and proportionality under modular
+  approximation.
+* {forward}`Irreducible.exists_pow_smul_eq_smul_of_mul_eq`: DVR ratio clearing producing
+  $`\varpi^r \cdot b = w \cdot b'` along an injective $`W`-algebra homomorphism $`j` from $`B` to
+  $`L`.
+* {forward}`Irreducible.exists_pow_smul_eq_smul_of_localization_ratio`: ratio descent from a
+  localization $`B` of $`A` to a DVR $`W` when $`\alpha` and $`W` are integral over a field $`F`,
+  $`z` is coprime to $`\varpi`, $`A` is $`z`-adically separated, and $`A` has jointly separating,
+  $`\alpha`-ratio-preserving coordinates $`\operatorname{coord}(i) : A \to S_B` into a
+  $`z`-saturated set $`S_B` with eventual constant-term decompositions
+  $`\varpi^m \cdot x = w + z \cdot u`.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), 59–111.
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009).
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), 59–111.
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Crystalline/FixedRatios.lean` (`Lift.Chart.IsChartOf.dvd_extendToBPlus`,
-`Lift.Chart.IsChartOf.extendedCoord_eq_mul_of_eq_mul`,
-`Period.exists_pow_mul_eq_wittFq_mul_of_mul_eq`, and
-`New.Period.exists_pow_mul_eq_wittFq_mul_of_isChartOf`), generalized to arbitrary semirings, rings,
-and discrete valuation rings.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Crystalline/FixedRatios.lean][FixedRatios] (the source's lemma that
+chart extensions to $`B^+` preserve divisibility, the source's lemma that extended chart coordinates
+preserve proportionality, the source's period ratio-clearing lemma over the Witt vectors of
+$`\mathbb{F}_q`, and the source's period ratio-descent lemma for charts), generalized to arbitrary
+semirings, rings, and discrete valuation rings.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FixedRatios]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/FixedRatios.lean
 -/
 
 public section
@@ -57,10 +67,11 @@ section DVRAccess
 
 variable {D : Type*} [CommRing D] [IsDomain D] [IsDiscreteValuationRing D]
 
-/-- For a homomorphism `i : B →+* D` into a DVR `D` with uniformizer `ξ`, an additive map
-`f : B →+ B` linear over a submonoid `T` and preserving `ξ ^ m`-divisibility of `i`-images
-satisfies `∑ l ∈ s, a l * i (y l) ∣ ∑ l ∈ s, a l * i (f (y l))` whenever each `a l` is
-approximated by `i '' T` modulo every power of `ξ`. -/
+/-- For a homomorphism {lean}`i : B →+* D` into a DVR {lean}`D` with uniformizer {lean}`ξ`, an
+additive map {lean}`f : B →+ B` linear over a submonoid {lean}`T` and preserving
+$`\xi^m`-divisibility of {lean}`i`-images satisfies
+{lean}`∑ l ∈ s, a l * i (y l) ∣ ∑ l ∈ s, a l * i (f (y l))` whenever each $`a(l)` is approximated by
+$`i '' T` modulo every power of {lean}`ξ`. -/
 theorem sum_mul_dvd_sum_mul_of_forall_pow_dvd {B ι : Type*} [Semiring B] (i : B →+* D) {ξ : D}
     (hξ : Irreducible ξ) (T : Submonoid B) (f : B →+ B)
     (hf : ∀ t ∈ T, ∀ x : B, f (t * x) = t * f x)
@@ -88,8 +99,9 @@ theorem sum_mul_dvd_sum_mul_of_forall_pow_dvd {B ι : Type*} [Semiring B] (i : B
     exact Finset.sum_congr rfl fun l hl ↦ hf _ (ht l hl).left (y l)
   exact (h_iff fun l ↦ f (y l)).mp <| hf_sum ▸ hf_dvd m _ ((h_iff y).mpr hm)
 
-/-- Under the hypotheses of `sum_mul_dvd_sum_mul_of_forall_pow_dvd`, if `a : D` is approximated by
-`i '' T` modulo every power of `ξ` and `i x = a * i y`, then `i (f x) = a * i (f y)`. -/
+/-- Under the hypotheses of {name}`sum_mul_dvd_sum_mul_of_forall_pow_dvd`, if $`a : D` is
+approximated by $`i '' T` modulo every power of {lean}`ξ` and {lean}`i x = a * i y`, then
+{lean}`i (f x) = a * i (f y)`. -/
 theorem map_eq_mul_of_forall_pow_dvd {B : Type*} [Ring B] (i : B →+* D) {ξ : D}
     (hξ : Irreducible ξ) (T : Submonoid B) (f : B →+ B)
     (hf : ∀ t ∈ T, ∀ x : B, f (t * x) = t * f x)
@@ -117,9 +129,10 @@ end RingHom
 
 namespace Irreducible
 
-/-- Over a DVR `W` with uniformizer `ϖ`, if `j : B →ₐ[W] L` is an injective `W`-algebra
-homomorphism with `j b = α * j b'`, `α * algebraMap W L w₁ = algebraMap W L w₀`, and `w₁ ≠ 0`,
-then `ϖ ^ r • b = w • b'` for some `r : ℕ` and `w : W`. -/
+/-- Over a DVR {lean}`W` with uniformizer {lean}`ϖ`, if {lean}`j : B →ₐ[W] L` is an injective
+{lean}`W`-algebra homomorphism with {lean}`j b = α * j b'`,
+{lean}`α * algebraMap W L w₁ = algebraMap W L w₀`, and $`w_1 \ne 0`, then
+$`\varpi^r \cdot b = w \cdot b'` for some $`r : \mathbb{N}` and $`w : W`. -/
 theorem exists_pow_smul_eq_smul_of_mul_eq {W B L : Type*}
     [CommRing W] [IsDomain W] [IsDiscreteValuationRing W] [Semiring B] [Semiring L]
     [Algebra W B] [Algebra W L] {ϖ : W} (hϖ : Irreducible ϖ)
@@ -132,14 +145,16 @@ theorem exists_pow_smul_eq_smul_of_mul_eq {W B L : Type*}
   have h := congrArg ((↑u⁻¹ : W) • ·) (hj.smul_eq_smul_of_mul_eq hab h_mul)
   simpa [smul_smul, ← mul_assoc] using h
 
-/-- **Algebraic ratio descent from a localization to a discrete valuation ring.** Let `B` be a
-localization of `A` embedding into an integral domain `L` over a field `F`, with `W` a DVR whose
-uniformizer `ϖ` is coprime in `A` to `z` and whose image in `L` is integral over `F`. Suppose `A`
-is `z`-adically separated and admits separating coordinates `coord i : A → S_B` into a `z`-saturated
-subset `S_B` whose elements eventually decompose as `ϖ ^ m • x = algebraMap W A w + z * u`. If
-`α : L` is integral over `F`, `coord i` preserves `α`-ratios, `b' ≠ 0`, and
-`algebraMap B L b = α * algebraMap B L b'`, then `ϖ ^ r • b = w • b'` for some `r : ℕ` and
-`w : W`. -/
+/-- *Algebraic ratio descent from a localization to a discrete valuation ring.* Let {lean}`B` be a
+localization of {lean}`A` embedding into an integral domain {lean}`L` over a field {lean}`F`, with
+{lean}`W` a DVR whose uniformizer {lean}`ϖ` is coprime in {lean}`A` to {lean}`z` and whose image in
+{lean}`L` is integral over {lean}`F`. Suppose {lean}`A` is {lean}`z`-adically separated and admits
+separating coordinates $`\operatorname{coord}(i) : A \to S_B` into a {lean}`z`-saturated subset
+{lean}`S_B` whose elements eventually decompose as
+$`\varpi^m \cdot x = \operatorname{algebraMap}_{W,A}(w) + z \cdot u`. If $`\alpha : L` is integral
+over {lean}`F`, $`\operatorname{coord}(i)` preserves {lean}`α`-ratios, $`b' \ne 0`, and
+{lean}`algebraMap B L b = α * algebraMap B L b'`, then $`\varpi^r \cdot b = w \cdot b'` for some
+$`r : \mathbb{N}` and $`w : W`. -/
 theorem exists_pow_smul_eq_smul_of_localization_ratio {F W A B L ι : Type*}
     [Field F] [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
     [CommRing A] [Algebra F A] [Algebra W A]

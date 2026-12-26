@@ -10,22 +10,24 @@ public import TauCeti.RingTheory.DividedPowers.AdicCompletion
 public import TauCeti.RingTheory.DividedPowers.Topology
 import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso true
+
 /-!
 # Divided powers on the completed principal Fontaine envelope
 
-The ordinary `p`-adic completion of the principal envelope carries continuous divided powers
-on the extension of `J₀ + pD`. This ideal is open and closed. The operations extend the original
-divided powers and remain compatible with the canonical powers of `(p)` in `ℤ_[p]`.
+The ordinary $`p`-adic completion of the principal envelope carries continuous divided powers
+on the extension of $`J_0 + pD`. This ideal is open and closed. The operations extend the original
+divided powers and remain compatible with the canonical powers of $`(p)` in $`\mathbb{Z}_p`.
 
-The closure of the distinguished ideal `J₀` is a sub-divided-power ideal and therefore also
-carries divided powers. For Fontaine data, `J₀` in the uncompleted envelope `D` is the kernel
-of the Fontaine augmentation, as proved in
-`TauCeti.RingTheory.DividedPowers.Padic.PrincipalEnvelope.Quotient`. The larger ideal `J₀ + pD`
-also contains `p`.
+The closure of the distinguished ideal $`J_0` is a sub-divided-power ideal and therefore also
+carries divided powers. For Fontaine data, $`J_0` in the uncompleted envelope $`D` is the kernel of
+the Fontaine augmentation, as proved in
+{module -checked}`TauCeti.RingTheory.DividedPowers.Padic.PrincipalEnvelope.Quotient`. The larger
+ideal $`J_0 + pD` also contains $`p`.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), §2.2.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), §2.2.
 -/
 
 public section
@@ -41,19 +43,19 @@ local notation "Dhat" => periodPDEnvelopeCompletion p A ξ
 local notation "ι" => algebraMap D Dhat
 local notation "γ" => periodPDEnvelope.dividedPowers p A ξ
 
-/-- The completed divided-power ideal, the extension of `J₀ + pD`. -/
+/-- The completed divided-power ideal, the extension of $`J_0 + pD`. -/
 noncomputable def pdIdeal : Ideal Dhat := (periodPDEnvelope.pdIdeal p A ξ).map ι
 
 /-- Membership in the completed divided-power ideal means membership in the extended ideal. -/
 theorem pdIdeal_def : pdIdeal p A ξ = (periodPDEnvelope.pdIdeal p A ξ).map ι := (rfl)
 
-/-- The completed divided-power ideal contains `p`. -/
+/-- The completed divided-power ideal contains {lean}`p`. -/
 @[simp]
 theorem natCast_mem_pdIdeal : (p : Dhat) ∈ pdIdeal p A ξ := by
   simpa only [pdIdeal_def, map_natCast] using
     Ideal.mem_map_of_mem ι (periodPDEnvelope.natCast_mem_pdIdeal p A ξ)
 
-/-- The completed divided-power ideal is open in the `p`-adic topology. -/
+/-- The completed divided-power ideal is open in the {lean}`p`-adic topology. -/
 theorem isOpen_pdIdeal : IsOpen (pdIdeal p A ξ : Set Dhat) := by
   have hle : Ideal.span {(p : Dhat)} ≤ pdIdeal p A ξ :=
     (Ideal.span_singleton_le_iff_mem _).mpr (natCast_mem_pdIdeal p A ξ)
@@ -62,12 +64,12 @@ theorem isOpen_pdIdeal : IsOpen (pdIdeal p A ξ : Set Dhat) := by
   exact AddSubgroup.isOpen_mono (H₁ := (Ideal.span {(p : Dhat)}).toAddSubgroup)
     (H₂ := (pdIdeal p A ξ).toAddSubgroup) hle hopen
 
-/-- The completed divided-power ideal is closed in the `p`-adic topology. -/
+/-- The completed divided-power ideal is closed in the {lean}`p`-adic topology. -/
 theorem isClosed_pdIdeal : IsClosed (pdIdeal p A ξ : Set Dhat) :=
   (pdIdeal p A ξ).toAddSubgroup.isClosed_of_isOpen (isOpen_pdIdeal p A ξ)
 
 /-- Divided powers on the completed principal envelope, obtained by taking compatible
-divided powers modulo `p^e`. -/
+divided powers modulo $`p^e`. -/
 noncomputable def dividedPowers : DividedPowers (pdIdeal p A ξ) :=
   (γ).adicCompletion (periodPDEnvelope.isSubDPIdeal_span_singleton_natCast p A ξ)
     (Submodule.fg_span_singleton _)
@@ -83,7 +85,7 @@ theorem dividedPowers_dpow_algebraMap_of_mem {x : D} (hx : x ∈ periodPDEnvelop
     (n : ℕ) : (dividedPowers p A ξ).dpow n (ι x) = ι ((γ).dpow n x) :=
   (isDPMorphism_algebraMap_completion p A ξ).dpow_comp x hx
 
-/-- The divided powers of `ξ` in the completion are the images of `ξ^n/n!`. -/
+/-- The divided powers of {lean}`ξ` in the completion are the images of $`\xi^n/n!`. -/
 @[simp]
 theorem dividedPowers_dpow_algebraMap (n : ℕ) :
     (dividedPowers p A ξ).dpow n (algebraMap A Dhat ξ) =
@@ -98,18 +100,18 @@ theorem continuous_dividedPowers_dpow (n : ℕ) :
   apply (γ).continuous_adicCompletion_dpow
   simpa only [Ideal.map_span_natCast] using isAdic p A ξ
 
-/-- The algebra map from `ℤ_[p]` to the completed envelope preserves the canonical
-divided powers of `(p)`. -/
+/-- The algebra map from $`\mathbb{Z}_p` to the completed envelope preserves the canonical
+divided powers of $`(p)`. -/
 theorem isDPMorphism_algebraMap :
     (PadicInt.dividedPowers p).IsDPMorphism (dividedPowers p A ξ) (algebraMap ℤ_[p] Dhat) := by
   have h := (isDPMorphism_algebraMap_completion p A ξ).comp _
     (periodPDEnvelope.isDPMorphism_algebraMap p A ξ)
   simpa only [← IsScalarTower.algebraMap_eq ℤ_[p] D Dhat] using h
 
-/-- The closure of the extended positive divided powers of `ξ`. -/
+/-- The closure of the extended positive divided powers of {lean}`ξ`. -/
 noncomputable def closedXiIdeal : Ideal Dhat := ((periodPDEnvelope.xiIdeal p A ξ).map ι).closure
 
-/-- The distinguished closed ideal is the closure of the extended ideal `J₀`. -/
+/-- The distinguished closed ideal is the closure of the extended ideal $`J_0`. -/
 theorem closedXiIdeal_def :
     closedXiIdeal p A ξ = ((periodPDEnvelope.xiIdeal p A ξ).map ι).closure := (rfl)
 
@@ -125,7 +127,7 @@ theorem algebraMap_mem_closedXiIdeal_of_mem {x : D}
   rw [closedXiIdeal_def]
   exact subset_closure (Ideal.mem_map_of_mem ι hx)
 
-/-- The image of `ξ` belongs to the closed distinguished ideal. -/
+/-- The image of {lean}`ξ` belongs to the closed distinguished ideal. -/
 @[simp]
 theorem algebraMap_mem_closedXiIdeal : algebraMap A Dhat ξ ∈ closedXiIdeal p A ξ := by
   rw [IsScalarTower.algebraMap_apply A D Dhat]
@@ -165,7 +167,8 @@ theorem closedXiIdealDividedPowers_dpow_algebraMap_of_mem {x : D}
     dividedPowers_dpow_algebraMap_of_mem p A ξ (periodPDEnvelope.xiIdeal_le_pdIdeal p A ξ hx),
     periodPDEnvelope.xiIdealDividedPowers_dpow p A ξ n hx]
 
-/-- The divided powers of `ξ` in the closed distinguished ideal are the images of `ξ^n/n!`. -/
+/-- The divided powers of {lean}`ξ` in the closed distinguished ideal are the images of $`\xi^n/n!`.
+-/
 @[simp]
 theorem closedXiIdealDividedPowers_dpow_algebraMap (n : ℕ) :
     (closedXiIdealDividedPowers p A ξ).dpow n (algebraMap A Dhat ξ) =

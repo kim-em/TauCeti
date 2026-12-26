@@ -13,37 +13,41 @@ public import Mathlib.RingTheory.RingHom.Flat
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 import TauCeti.Algebra.Colimit.DirectLimit
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered colimits and flatness
 
 A small filtered colimit of flat modules is flat (Stacks, Lemma 10.39.3 (05UU)). The proof uses
-the equational criterion for flatness: a relation `∑ fᵢ xᵢ = 0` in the colimit comes from a
+the equational criterion for flatness: a relation $`\sum_i f_i x_i = 0` in the colimit comes from a
 relation at some stage, because finitely many elements and the vanishing of one element are
 witnessed at a common stage of a filtered diagram. Flatness of that stage makes the relation
 trivial there, and the trivialization maps to the colimit.
 
 The same criterion applies when the base ring, rather than the module, is a filtered colimit
-`B = colim Bⱼ` of commutative rings: a `B`-module `C` is flat as soon as it is flat over every
-`Bⱼ`. A relation `∑ bᵢ xᵢ = 0` in `C` has its finitely many coefficients `bᵢ` at a common stage
-`Bⱼ`, where it is trivial, and the trivialization maps to `B`.
+$`B = \operatorname{colim}(B_j)` of commutative rings: a $`B`-module $`C` is flat as soon as it is
+flat over every $`B_j`. A relation $`\sum_i b_i x_i = 0` in $`C` has its finitely many coefficients
+$`b_i` at a common stage $`B_j`, where it is trivial, and the trivialization maps to $`B`.
 
-Dually, a filtered colimit `colim Cⱼ` of commutative `R`-algebras is flat over `R` as soon as every
-`Cⱼ` is: a relation `∑ rᵢ xᵢ = 0` with coefficients in `R` holds at some stage `Cⱼ`, where it is
-trivial. The same argument shows that the algebraic `DirectLimit` of a directed system of flat
-`R`-algebras, whose stages may be noncommutative and live in any universe, is flat over `R`.
+Dually, a filtered colimit $`\operatorname{colim}(C_j)` of commutative $`R`-algebras is flat over
+$`R` as soon as every $`C_j` is: a relation $`\sum_i r_i x_i = 0` with coefficients in $`R` holds at
+some stage $`C_j`, where it is trivial. The same argument shows that the algebraic
+{name}`DirectLimit` of a directed system of flat $`R`-algebras, whose stages may be noncommutative
+and live in any universe, is flat over $`R`.
 
 ## Main results
 
-* `Module.Flat.of_isColimit`: the point of a colimit cocone of a small filtered diagram of flat
-  modules is flat.
-* `RingHom.Flat.of_isColimit`: a ring homomorphism out of the point of a colimit cocone of a small
-  filtered diagram of commutative rings is flat if its composite with every leg is flat.
-* `RingHom.Flat.of_isColimit_codomain`: a ring homomorphism into the point of a colimit cocone of a
-  small filtered diagram of commutative rings is flat if it is induced by compatible flat ring
-  homomorphisms into the stages.
-* `TauCeti.Module.Flat.directLimit`: the direct limit of a nonempty directed system of flat
-  `R`-algebras is flat over `R`.
+* {forward}`Module.Flat.of_isColimit`: the point of a colimit cocone of a small filtered diagram of
+  flat modules is flat.
+* {forward}`RingHom.Flat.of_isColimit`: a ring homomorphism out of the point of a colimit cocone of
+  a small filtered diagram of commutative rings is flat if its composite with every leg is flat.
+* {forward}`RingHom.Flat.of_isColimit_codomain`: a ring homomorphism into the point of a colimit
+  cocone of a small filtered diagram of commutative rings is flat if it is induced by compatible
+  flat ring homomorphisms into the stages.
+* {forward}`TauCeti.Module.Flat.directLimit`: the direct limit of a nonempty directed system of flat
+  $`R`-algebras is flat over $`R`.
 
 ## References
 
@@ -86,7 +90,7 @@ end Module.Flat
 
 namespace RingHom.Flat
 
-/-- Let `c` be a colimit cocone of a small filtered diagram of commutative rings. A ring
+/-- Let {lean}`c` be a colimit cocone of a small filtered diagram of commutative rings. A ring
 homomorphism out of its point is flat as soon as its composite with every leg is flat. -/
 theorem of_isColimit {J : Type u} [SmallCategory J] [IsFiltered J] {F : J ⥤ CommRingCat.{u}}
     {c : Cocone F} (hc : IsColimit c) {C : Type*} [CommRing C] (g : c.pt →+* C)
@@ -105,10 +109,10 @@ theorem of_isColimit {J : Type u} [SmallCategory J] [IsFiltered J] {F : J ⥤ Co
   · simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra] using hz i
   · simpa [hy'] using congrArg (c.ι.app k) (ha t)
 
-/-- Let `c` be a colimit cocone of a small filtered diagram `F` of commutative rings, and let
-`ψ j : R →+* F.obj j` be ring homomorphisms compatible with the transition maps of `F`. If every
-`ψ j` is flat, then so is the ring homomorphism `R →+* c.pt` they induce: a filtered colimit of
-flat `R`-algebras is flat over `R`. -/
+/-- Let {lean}`c` be a colimit cocone of a small filtered diagram {lean}`F` of commutative rings,
+and let {lean}`ψ : ∀ j, R →+* F.obj j` be ring homomorphisms compatible with the transition maps of
+{lean}`F`. If every $`\psi j` is flat, then so is the ring homomorphism {lean}`R →+* c.pt` they
+induce: a filtered colimit of flat {lean}`R`-algebras is flat over {lean}`R`. -/
 @[stacks 05UU]
 theorem of_isColimit_codomain {J : Type u} [SmallCategory J] [IsFiltered J]
     {F : J ⥤ CommRingCat.{u}} {c : Cocone F} (hc : IsColimit c) {R : Type*} [CommRing R]
@@ -147,8 +151,8 @@ variable {R ι : Type*} [CommRing R] [Preorder ι] [Nonempty ι] [IsDirectedOrde
   (f : ∀ i j, i ≤ j → B i →ₐ[R] B j) [DirectedSystem B (f · · ·)]
 
 open _root_.DirectLimit.Algebra TauCeti.DirectLimit.Algebra in
-/-- The direct limit of a nonempty directed system of flat `R`-algebras, whose stages may be
-noncommutative, is flat over `R`. -/
+/-- The direct limit of a nonempty directed system of flat {lean}`R`-algebras, whose stages may be
+noncommutative, is flat over {lean}`R`. -/
 theorem Flat.directLimit [∀ i, _root_.Module.Flat R (B i)] :
     _root_.Module.Flat R (_root_.DirectLimit B f) := by
   refine _root_.Module.Flat.of_forall_isTrivialRelation fun {l c x} hcx ↦ ?_

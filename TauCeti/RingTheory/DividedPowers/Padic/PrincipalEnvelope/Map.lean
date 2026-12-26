@@ -12,31 +12,34 @@ public import TauCeti.RingTheory.DividedPowers.Padic.PrincipalEnvelope.Completed
 import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 import TauCeti.NumberTheory.Padics.FractionField
 import TauCeti.RingTheory.DividedPowers.DPMorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the principal Fontaine divided power envelope
 
-A ring homomorphism `f : A →+* B` between `ℤ_[p]`-algebras, sending `ξ` into the principal
-ideal `(η)`, induces a ring homomorphism from the envelope of `ξ` to the envelope of `η`.
-It is the restriction of the localization map `A[1/p] → B[1/p]`. If `f ξ = η * a`, it sends
-`ξ ^ n / n!` to `a ^ n * (η ^ n / n!)`. In particular it preserves both the principal divided
-power ideal `J₀` and the base-compatible ideal `J = J₀ + p D`, and is a divided power morphism
-for each. These maps commute with identity and composition, allowing ring actions preserving
-the principal kernel to act on its envelope.
+A ring homomorphism {name}`RingHom` $`f` from $`A` to $`B` between $`\mathbb{Z}_p`-algebras, sending
+$`\xi` into the principal ideal $`(\eta)`, induces a ring homomorphism from the envelope of $`\xi`
+to the envelope of $`\eta`. It is the restriction of the localization map $`A[1/p] \to B[1/p]`. If
+$`f(\xi) = \eta \cdot a`, it sends $`\xi^n / n!` to $`a^n \cdot (\eta^n / n!)`. In particular it
+preserves both the principal divided power ideal $`J_0` and the base-compatible ideal
+$`J = J_0 + p D`, and is a divided power morphism for each. These maps commute with identity and
+composition, allowing ring actions preserving the principal kernel to act on its envelope.
 
-More generally, `RingHom.mapPeriodPDEnvelopeOfMem` only requires the image of `ξ` to
+More generally, {forward}`RingHom.mapPeriodPDEnvelopeOfMem` only requires the image of $`\xi` to
 belong to the target's base-compatible divided-power ideal. It preserves this ideal and its
-divided powers, but need not preserve `J₀`. This is the form used to extend Witt Frobenius.
-The maps preserving `(ξ)` above are instances of this construction.
-`RingHom.mapPeriodPDEnvelopeCompletion` extends any ring map between envelopes to their
-ordinary `p`-adic completions; it preserves divided powers whenever the algebraic map does.
+divided powers, but need not preserve $`J_0`. This is the form used to extend Witt Frobenius.
+The maps preserving $`(\xi)` above are instances of this construction.
+{forward}`RingHom.mapPeriodPDEnvelopeCompletion` extends any ring map between envelopes to their
+ordinary $`p`-adic completions; it preserves divided powers whenever the algebraic map does.
 
-The construction needs neither regularity of `(p, ξ)` nor injectivity of `f`. Regularity of
-`(p, ξ)` enters the universal property and the comparison with Fontaine's residue ring instead.
+The construction needs neither regularity of $`(p, \xi)` nor injectivity of $`f`. Regularity of
+$`(p, \xi)` enters the universal property and the comparison with Fontaine's residue ring instead.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), §2.2 and §2.3.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), §2.2 and §2.3.
 * [Stacks Project, Section 07H7](https://stacks.math.columbia.edu/tag/07H7).
 -/
 
@@ -50,7 +53,7 @@ variable (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A] [Algebra ℤ_[p] A] (
   {E : Type*} [Semiring E]
 
 /-- Ring maps from the principal envelope are determined by their restrictions to the base ring
-and their values on the divided powers `ξ ^ n / n!`. -/
+and their values on the divided powers $`\xi^n / n!`. -/
 theorem ringHom_ext' {f g : periodPDEnvelope p A ξ →+* E}
     (h : ∀ a : A, f (algebraMap A _ a) = g (algebraMap A _ a))
     (hdp : ∀ n : ℕ, f (dp p A ξ n) = g (dp p A ξ n)) : f = g := by
@@ -96,9 +99,9 @@ private theorem map_dp_aux (f : A →+* B)
     Localization.awayNatCastMap_algebraMap,
     periodPDEnvelope.coe_dividedPowers_dpow p B η n h, Subalgebra.coe_algebraMap]
 
-/-- A base-ring map whose image of `ξ` belongs to the base-compatible divided-power ideal
+/-- A base-ring map whose image of {lean}`ξ` belongs to the base-compatible divided-power ideal
 of the target envelope induces a map of envelopes. This includes Frobenius lifts, which need
-not preserve the distinguished ideal `(ξ)`. -/
+not preserve the distinguished ideal $`(\xi)`. -/
 def mapPeriodPDEnvelopeOfMem (f : A →+* B)
     (h : algebraMap B (periodPDEnvelope p B η) (f ξ) ∈ periodPDEnvelope.pdIdeal p B η) :
     periodPDEnvelope p A ξ →+* periodPDEnvelope p B η := by
@@ -120,7 +123,7 @@ def mapPeriodPDEnvelopeOfMem (f : A →+* B)
   | add x y _ _ hx hy => simpa only [map_add] using (periodPDEnvelope p B η).add_mem hx hy
   | mul x y _ _ hx hy => simpa only [map_mul] using (periodPDEnvelope p B η).mul_mem hx hy
 
-/-- The generalized envelope map is the restriction of the map on localizations at `p`. -/
+/-- The generalized envelope map is the restriction of the map on localizations at {lean}`p`. -/
 @[simp]
 theorem coe_mapPeriodPDEnvelopeOfMem (f : A →+* B)
     (h : algebraMap B (periodPDEnvelope p B η) (f ξ) ∈ periodPDEnvelope.pdIdeal p B η)
@@ -137,7 +140,7 @@ theorem mapPeriodPDEnvelopeOfMem_algebraMap (f : A →+* B)
   simp only [coe_mapPeriodPDEnvelopeOfMem, Subalgebra.coe_algebraMap,
     Localization.awayNatCastMap_algebraMap]
 
-/-- The image of `ξ^n/n!` is the divided power of the image of `ξ`. -/
+/-- The image of $`\xi^n/n!` is the divided power of the image of {lean}`ξ`. -/
 @[simp]
 theorem mapPeriodPDEnvelopeOfMem_dp (f : A →+* B)
     (h : algebraMap B (periodPDEnvelope p B η) (f ξ) ∈ periodPDEnvelope.pdIdeal p B η) (n : ℕ) :
@@ -147,7 +150,7 @@ theorem mapPeriodPDEnvelopeOfMem_dp (f : A →+* B)
   rw [coe_mapPeriodPDEnvelopeOfMem]
   exact map_dp_aux f h n
 
-/-- If a sub-divided-power ideal contains `p` and the image of `ξ`, the generalized
+/-- If a sub-divided-power ideal contains {lean}`p` and the image of {lean}`ξ`, the generalized
 map sends the base-compatible divided-power ideal into it. -/
 theorem map_mapPeriodPDEnvelopeOfMem_pdIdeal_le (f : A →+* B)
     {K : Ideal (periodPDEnvelope p B η)}
@@ -172,8 +175,8 @@ theorem isDPMorphism_mapPeriodPDEnvelopeOfMem (f : A →+* B)
       (IsSubDPIdeal.self _) (periodPDEnvelope.natCast_mem_pdIdeal p B η) h)
     (Subalgebra.isSMulRegular_factorial_localizationAway p _)
 
-/-- The map of principal Fontaine envelopes induced by a ring homomorphism sending `ξ` into
-`(η)`. It is the restriction of the map on localizations at `p`. -/
+/-- The map of principal Fontaine envelopes induced by a ring homomorphism sending {lean}`ξ` into
+$`(\eta)`. It is the restriction of the map on localizations at {lean}`p`. -/
 def mapPeriodPDEnvelope (f : A →+* B) (h : η ∣ f ξ) :
     periodPDEnvelope p A ξ →+* periodPDEnvelope p B η :=
   f.mapPeriodPDEnvelopeOfMem (by
@@ -182,7 +185,7 @@ def mapPeriodPDEnvelope (f : A →+* B) (h : η ∣ f ξ) :
     exact Ideal.mul_mem_right _ _ (periodPDEnvelope.xiIdeal_le_pdIdeal p B η
       (periodPDEnvelope.algebraMap_mem_xiIdeal p B η)))
 
-/-- The induced envelope map is the restriction of the map on localizations at `p`. -/
+/-- The induced envelope map is the restriction of the map on localizations at {lean}`p`. -/
 @[simp]
 theorem coe_mapPeriodPDEnvelope (f : A →+* B) (h : η ∣ f ξ)
     (x : periodPDEnvelope p A ξ) :
@@ -190,14 +193,14 @@ theorem coe_mapPeriodPDEnvelope (f : A →+* B) (h : η ∣ f ξ)
       Localization.awayNatCastMap p f (x : Localization.Away (p : A)) :=
   f.coe_mapPeriodPDEnvelopeOfMem _ x
 
-/-- The induced map agrees with `f` on the base ring. -/
+/-- The induced map agrees with {lean}`f` on the base ring. -/
 @[simp]
 theorem mapPeriodPDEnvelope_algebraMap (f : A →+* B) (h : η ∣ f ξ) (a : A) :
     f.mapPeriodPDEnvelope (p := p) h (algebraMap A _ a) = algebraMap B _ (f a) :=
   f.mapPeriodPDEnvelopeOfMem_algebraMap _ a
 
-/-- If `f ξ = η * a`, the induced map sends the `n`-th divided power of `ξ` to `a ^ n` times
-that of `η`. -/
+/-- If {lean}`f ξ = η * a`, the induced map sends the {lean}`n`-th divided power of {lean}`ξ` to
+$`a^n` times that of {lean}`η`. -/
 theorem mapPeriodPDEnvelope_dp_of_eq_mul (f : A →+* B) (h : η ∣ f ξ) {a : B}
     (ha : f ξ = η * a) (n : ℕ) :
     f.mapPeriodPDEnvelope (p := p) h (periodPDEnvelope.dp p A ξ n) =
@@ -233,13 +236,13 @@ theorem map_mapPeriodPDEnvelope_pdIdeal_le (f : A →+* B) (h : η ∣ f ξ) :
       periodPDEnvelope.pdIdeal p B η :=
   (f.isDPMorphism_mapPeriodPDEnvelopeOfMem _).ideal_comp
 
-/-- The envelope map preserves the base-compatible divided powers on `J₀ + p D`. -/
+/-- The envelope map preserves the base-compatible divided powers on $`J_0 + p D`. -/
 theorem isDPMorphism_mapPeriodPDEnvelope (f : A →+* B) (h : η ∣ f ξ) :
     IsDPMorphism (periodPDEnvelope.dividedPowers p A ξ)
       (periodPDEnvelope.dividedPowers p B η) (f.mapPeriodPDEnvelope h) :=
   f.isDPMorphism_mapPeriodPDEnvelopeOfMem _
 
-/-- The envelope map preserves the principal divided powers on `J₀`. -/
+/-- The envelope map preserves the principal divided powers on $`J_0`. -/
 theorem isDPMorphism_mapPeriodPDEnvelope_xiIdeal (f : A →+* B) (h : η ∣ f ξ) :
     IsDPMorphism (periodPDEnvelope.xiIdealDividedPowers p A ξ)
       (periodPDEnvelope.xiIdealDividedPowers p B η) (f.mapPeriodPDEnvelope h) :=
@@ -277,7 +280,7 @@ local notation "IE" => Ideal.span {(p : E)}
 local instance : Algebra ℤ D := Ring.toIntAlgebra _
 
 /-- The continuous extension of a ring map between principal envelopes to their
-ordinary `p`-adic completions. -/
+ordinary {lean}`p`-adic completions. -/
 def mapPeriodPDEnvelopeCompletion (f : D →+* E) : Dhat →+* Ehat :=
   (AdicCompletion.mapₐ f.toIntAlgHom Ideal.span_natCast_le_comap).toRingHom
 
@@ -288,14 +291,14 @@ theorem mapPeriodPDEnvelopeCompletion_of (f : D →+* E) (x : D) :
       algebraMap E Ehat (f x) :=
   AdicCompletion.mapₐ_of f.toIntAlgHom Ideal.span_natCast_le_comap x
 
-/-- A completed envelope map is continuous for the `p`-adic topologies. -/
+/-- A completed envelope map is continuous for the {lean}`p`-adic topologies. -/
 theorem continuous_mapPeriodPDEnvelopeCompletion (f : D →+* E) :
     Continuous f.mapPeriodPDEnvelopeCompletion := by
   apply ((periodPDEnvelopeCompletion.isAdic p A ξ).continuous_iff_exists_pos_pow_map_le
     (periodPDEnvelopeCompletion.isAdic p B η)).mpr
   exact ⟨1, Nat.one_pos, by simp⟩
 
-/-- Reduction of a completed envelope map is the induced map modulo `p^n`. -/
+/-- Reduction of a completed envelope map is the induced map modulo $`p^n`. -/
 @[simp]
 theorem evalₐ_mapPeriodPDEnvelopeCompletion (f : D →+* E) (n : ℕ) (x : Dhat) :
     AdicCompletion.evalₐ IE n (f.mapPeriodPDEnvelopeCompletion x) =
@@ -382,8 +385,8 @@ namespace RingEquiv
 variable {p : ℕ} [Fact p.Prime] {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   [Algebra ℤ_[p] A] [Algebra ℤ_[p] B] [Algebra ℤ_[p] C] {ξ : A} {η : B} {ζ : C}
 
-/-- A ring equivalence identifying the principal ideals of `ξ` and `η` induces an equivalence
-of their Fontaine envelopes. -/
+/-- A ring equivalence identifying the principal ideals of {lean}`ξ` and {lean}`η` induces an
+equivalence of their Fontaine envelopes. -/
 def mapPeriodPDEnvelope (e : A ≃+* B) (h : η ∣ e ξ) (h' : ξ ∣ e.symm η) :
     periodPDEnvelope p A ξ ≃+* periodPDEnvelope p B η :=
   RingEquiv.ofRingHom ((e : A →+* B).mapPeriodPDEnvelope h)

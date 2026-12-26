@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.FilteredAlgebra.TensorProduct.Basic
 public import TauCeti.RingTheory.FilteredAlgebra.Equiv
 
+set_option doc.verso true
+
 /-!
 # Functoriality of completed tensor products
 
@@ -19,9 +21,14 @@ These comparisons allow completed coproduct identities to be transported between
 filtered coefficient algebras. Multiplication may be noncommutative; no flatness
 or separatedness is required.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/TensorProduct/{Basic,Completion}.lean`
+Adapted from
+[Mei/RingTheory/FilteredAlgebra/TensorProduct/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/RingTheory/FilteredAlgebra/TensorProduct/Basic.lean)
+and
+[Mei/RingTheory/FilteredAlgebra/TensorProduct/Completion.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/RingTheory/FilteredAlgebra/TensorProduct/Completion.lean)
 in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

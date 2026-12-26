@@ -11,33 +11,37 @@ import TauCeti.RingTheory.FormalGroup.AdditiveSeries
 import TauCeti.RingTheory.FormalGroup.ExponentTwo.Iso
 import TauCeti.RingTheory.FormalGroup.Hom.Basic
 import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # All strict logarithms of a formal group law of exponent two
 
-For a commutative formal group law `F` with `[2]_F = 0`, the normalized logarithm
-`FormalGroup.exponentTwoLog` is one strict coordinate identifying `F` with the additive group.
-Every other strict logarithm is uniquely `a ∘ exponentTwoLog`, where `a` is a strict additive
-automorphism. Such an `a` has linear coefficient one and coefficients supported on the powers
-of two. Thus the classification is valid over arbitrary commutative rings, including rings with
+For a commutative formal group law $`F` with $`[2]_F = 0`, the normalized logarithm
+{name}`FormalGroup.exponentTwoLog` is one strict coordinate identifying $`F` with the additive
+group. Every other strict logarithm is uniquely $`a \circ {}`
+{name (full := FormalGroup.exponentTwoLog)}`exponentTwoLog`, where $`a` is a strict additive
+automorphism. Such an $`a` has linear coefficient one and coefficients supported on the powers of
+two. Thus the classification is valid over arbitrary commutative rings, including rings with
 nilpotents and the zero ring.
 
-`FormalGroup.subst_toPowerSeries_eq_add_iff_existsUnique_subst_exponentTwoLog` gives this
+{forward}`FormalGroup.subst_toPowerSeries_eq_add_iff_existsUnique_subst_exponentTwoLog` gives this
 classification entirely in terms of power series and their coefficients. A series occurring as
-the factor `a` has zero constant coefficient by its support condition, and hence has a
+the factor $`a` has zero constant coefficient by its support condition, and hence has a
 compositional inverse because its linear coefficient is one.
 
-In particular, a formal group law of exponent two is the transport `g⁻¹ • 𝔾ₐ` of the additive
-formal group law along the inverse of its normalized logarithm `g`
-(`FormalGroup.inv_smul_𝔾ₐ_eq`). Conversely, if `2 = 0`, the normalized logarithm of `g⁻¹ • 𝔾ₐ`
-is `g` when `g` is strict without terms of degree `2ᵏ`, `k ≥ 1`
-(`FormalGroup.exponentTwoLog_inv_smul_𝔾ₐ`).
+In particular, a formal group law of exponent two is the transport $`g^{-1} \cdot \mathbb{G}_a` of
+the additive formal group law along the inverse of its normalized logarithm $`g`
+({forward}`FormalGroup.inv_smul_𝔾ₐ_eq`). Conversely, if $`2 = 0`, the normalized logarithm of
+$`g^{-1} \cdot \mathbb{G}_a` is $`g` when $`g` is strict without terms of degree $`2^k`, $`k \ge 1`
+({forward}`FormalGroup.exponentTwoLog_inv_smul_𝔾ₐ`).
 
 ## References
 
-* D. Quillen, *On the formal group laws of unoriented and complex cobordism theory*, Bull. Amer.
+* D. Quillen, _On the formal group laws of unoriented and complex cobordism theory_, Bull. Amer.
   Math. Soc. 75 (1969).
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -71,7 +75,7 @@ private theorem subst_toPowerSeries_subst_exponentTwoLog_eq_add (hF : F.nsmulSer
     PowerSeries.subst_comp_subst_apply l.hasSubst (PowerSeries.HasSubst.X 0),
     PowerSeries.subst_comp_subst_apply l.hasSubst (PowerSeries.HasSubst.X 1)]
 
-/-- A strict series `g` is additive along an exponent-two formal group law exactly when it is
+/-- A strict series {lean}`g` is additive along an exponent-two formal group law exactly when it is
 the composite of its normalized logarithm with a unique strict additive automorphism. The
 automorphism is characterized by its coefficients: only powers of two can occur, and its linear
 coefficient is one. No reducedness or field hypothesis on the coefficient ring is needed. -/
@@ -137,10 +141,10 @@ theorem subst_toPowerSeries_eq_add_iff_existsUnique_subst_exponentTwoLog
     rw [hga]
     exact subst_toPowerSeries_subst_exponentTwoLog_eq_add F hF ha
 
-/-- **A formal group law of exponent two is determined by its normalized logarithm**: if the
-formal coordinate `φ` has series the normalized logarithm `g` of `F`, then
-`F(X, Y) = g⁻¹(g(X) + g(Y))`, that is, `F` is the transport `φ⁻¹ • 𝔾ₐ` of the additive formal
-group law. -/
+/-- *A formal group law of exponent two is determined by its normalized logarithm*: if the formal
+coordinate {lean}`φ` has series the normalized logarithm $`g` of {lean}`F`, then
+$`F(X, Y) = g^{-1}(g(X) + g(Y))`, that is, {lean}`F` is the transport
+$`\varphi^{-1} \cdot \mathbb{G}_a` of the additive formal group law. -/
 theorem inv_smul_𝔾ₐ_eq (hF : F.nsmulSeries 2 = 0) {φ : FormalCoordinate R}
     (hφ : φ.toPowerSeries = F.exponentTwoLog hF) :
     φ⁻¹ • 𝔾ₐ = F := by
@@ -149,9 +153,10 @@ theorem inv_smul_𝔾ₐ_eq (hF : F.nsmulSeries 2 = 0) {φ : FormalCoordinate R}
 
 variable (φ : FormalCoordinate R)
 
-/-- **The normalized logarithm of a transported additive formal group law**: if `2 = 0` in `R` and
-`φ = X + ⋯` has no term of degree `2ᵏ` for `k ≥ 1`, then `φ` is the normalized logarithm of
-`φ⁻¹ • 𝔾ₐ = φ⁻¹(φ(X) + φ(Y))`. -/
+/-- *The normalized logarithm of a transported additive formal group law*: if $`2 = 0` in {lean}`R`
+and $`\varphi = X + \cdots` has no term of degree $`2^k` for $`k \ge 1`, then {lean}`φ` is the
+normalized logarithm of $`\varphi^{-1} \cdot \mathbb{G}_a = \varphi^{-1}(\varphi(X) + \varphi(Y))`.
+-/
 theorem exponentTwoLog_inv_smul_𝔾ₐ (h2 : (2 : R) = 0) (h₁ : PowerSeries.coeff 1 φ.toPowerSeries = 1)
     (hp : ∀ k, 0 < k → PowerSeries.coeff (2 ^ k) φ.toPowerSeries = 0) :
     (φ⁻¹ • (𝔾ₐ : FormalGroup R)).exponentTwoLog

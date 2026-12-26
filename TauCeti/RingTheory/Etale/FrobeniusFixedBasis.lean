@@ -17,84 +17,98 @@ import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import Mathlib.RingTheory.Smooth.Flat
 import TauCeti.FieldTheory.IsAlgClosed.FrobeniusFixedPoints
 import TauCeti.RingTheory.Spectrum.Prime.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate algebras of Frobenius-fixed vectors and bases
 
-Let `R` be a commutative ring of characteristic `p`, let `q = p ^ a` with `a ≥ 1`, and let
-`A : Matrix ι ι R` be the matrix of a `φ^a`-semilinear Frobenius `F` on `R ^ ι` in the standard
-basis, `F (∑ j, x j • e j) = ∑ i, (∑ j, A i j * x j ^ q) • e i`. The linearization of `F` is
-invertible exactly when `A` is, and a vector is fixed by `F` exactly when its coordinates satisfy
-`x = A * x ^ q`. After base change to an `R`-algebra `S` the Frobenius of `S ^ ι` has the same
-matrix, so the fixed vectors over `S` are the solutions in `S` of the polynomial system
+Let $`R` be a commutative ring of characteristic $`p`, let $`q = p^a` with $`a \ge 1`, and let
+$`A : \operatorname{Matrix}(\iota, \iota, R)` be the matrix of a $`\varphi^a`-semilinear Frobenius
+$`F` on $`R^{\iota}` in the standard basis,
+$`F\left(\sum_j x(j) \cdot e(j)\right) = \sum_i \left(\sum_j A(i, j) \cdot x(j)^q\right) \cdot e(i)`.
+The linearization of $`F` is invertible exactly when $`A` is, and a vector is fixed by $`F` exactly
+when its coordinates satisfy $`x = A \cdot x^q`. After base change to an $`R`-algebra $`S` the
+Frobenius of $`S^{\iota}` has the same matrix, so the fixed vectors over $`S` are the solutions in
+$`S` of the polynomial system
 
-`X i = ∑ j, A i j * X j ^ q`.
+$`X(i) = \sum_j A(i, j) \cdot X(j)^q`.
 
 This file studies the algebras representing these solutions.
 
-* `Matrix.FrobeniusFixedTupleAlgebra A q κ` is the quotient of the polynomial ring in the entries
-  of a matrix `X : Matrix ι κ` by the equations `X = A * X ^ q`, taken entrywise. Its `R`-algebra
-  maps to `S` are the `κ`-tuples of fixed vectors over `S`
-  (`Matrix.FrobeniusFixedTupleAlgebra.homEquiv`).
-* `Matrix.FrobeniusFixedBasisAlgebra A q` localizes the algebra of `ι`-tuples away from the
-  determinant of the universal matrix. Its `R`-algebra maps to `S` are the bases of `S ^ ι`
-  made of fixed vectors (`Matrix.FrobeniusFixedBasisAlgebra.homEquiv`).
+* {forward}`Matrix.FrobeniusFixedTupleAlgebra` applied to $`A`, $`q` and $`\kappa` is the quotient
+  of the polynomial ring in the entries of a matrix $`X : \operatorname{Matrix}(\iota, \kappa)` by
+  the equations $`X = A \cdot X^q`, taken entrywise. Its $`R`-algebra maps to $`S` are the
+  $`\kappa`-tuples of fixed vectors over $`S`
+  ({forward}`Matrix.FrobeniusFixedTupleAlgebra.homEquiv`).
+* {forward}`Matrix.FrobeniusFixedBasisAlgebra` applied to $`A` and $`q` localizes the algebra of
+  $`\iota`-tuples away from the determinant of the universal matrix. Its $`R`-algebra maps to $`S`
+  are the bases of $`S^{\iota}` made of fixed vectors
+  ({forward}`Matrix.FrobeniusFixedBasisAlgebra.homEquiv`).
 
-When `q` vanishes in `R` the partial derivatives of the `q`-th powers vanish, so the Jacobian
-determinant of the system is `1` and both algebras are étale over `R`
-(`Matrix.FrobeniusFixedTupleAlgebra.etale`, `Matrix.FrobeniusFixedBasisAlgebra.etale`). When
-`A` is invertible the equations say `X ^ q = A⁻¹ * X`, so every monomial reduces to one whose
-exponents are all smaller than `q` and the algebra of tuples is a finite `R`-module
-(`Matrix.FrobeniusFixedTupleAlgebra.finite`). In characteristic `p` with `q = p ^ a`, the
-determinant `s` of the universal matrix then satisfies `s = det A * s ^ q`, so `det A * s ^ (q - 1)`
-is an idempotent and inverting `s` cuts out a clopen piece: the algebra of fixed bases is a
-quotient of the algebra of tuples (`Matrix.FrobeniusFixedBasisAlgebra.algebraMap_surjective`),
-hence finite étale over `R` (`Matrix.FrobeniusFixedBasisAlgebra.finite`).
+When $`q` vanishes in $`R` the partial derivatives of the $`q`-th powers vanish, so the Jacobian
+determinant of the system is $`1` and both algebras are étale over $`R`
+({forward}`Matrix.FrobeniusFixedTupleAlgebra.etale`,
+{forward}`Matrix.FrobeniusFixedBasisAlgebra.etale`). When $`A` is invertible the equations say
+$`X^q = A^{-1} \cdot X`, so every monomial reduces to one whose exponents are all smaller than $`q`
+and the algebra of tuples is a finite $`R`-module
+({forward}`Matrix.FrobeniusFixedTupleAlgebra.finite`). In characteristic $`p` with $`q = p^a`, the
+determinant $`s` of the universal matrix then satisfies $`s = \det A \cdot s^q`, so
+$`\det A \cdot s^{q - 1}` is an idempotent and inverting $`s` cuts out a clopen piece: the algebra
+of fixed bases is a quotient of the algebra of tuples
+({forward}`Matrix.FrobeniusFixedBasisAlgebra.algebraMap_surjective`), hence finite étale over $`R`
+({forward}`Matrix.FrobeniusFixedBasisAlgebra.finite`).
 
-The algebra of fixed bases represents the fixed bases of the free Frobenius module with matrix `A`,
+The algebra of fixed bases represents the fixed bases of the free Frobenius module with matrix $`A`,
 and over it the module acquires the tautological fixed basis, the columns of
-`Matrix.FrobeniusFixedBasisAlgebra.universalMatrix`. In characteristic `p` with `q = p ^ a`, `a ≥ 1`
-and `A` invertible, it is moreover faithfully flat over `R`
-(`Matrix.FrobeniusFixedBasisAlgebra.faithfullyFlat`). Being étale, it is flat, and every geometric
-fiber is nonempty: over an algebraically closed field the free Frobenius module with matrix `A` has
-a basis of fixed vectors, by Lang's theorem for the general linear group
-(`Matrix.exists_isUnit_mul_map_iterateFrobenius_eq`). So the free Frobenius module is trivialized
-by a faithfully flat finite étale `R`-algebra. The algebra of fixed bases is expected to be the
-coordinate algebra of the `GL_ι(𝔽_q)`-torsor of fixed bases; the torsor structure is not proved in
-this file. Here the scalar ring is `R` itself, the case `n = 1` of modules over the truncated Witt
-vectors `W_n(R)`.
+{forward}`Matrix.FrobeniusFixedBasisAlgebra.universalMatrix`. In characteristic $`p` with
+$`q = p^a`, $`a \ge 1` and $`A` invertible, it is moreover faithfully flat over $`R`
+({forward}`Matrix.FrobeniusFixedBasisAlgebra.faithfullyFlat`). Being étale, it is flat, and every
+geometric fiber is nonempty: over an algebraically closed field the free Frobenius module with
+matrix $`A` has a basis of fixed vectors, by Lang's theorem for the general linear group
+({name}`Matrix.exists_isUnit_mul_map_iterateFrobenius_eq`). So the free Frobenius module is
+trivialized by a faithfully flat finite étale $`R`-algebra. The algebra of fixed bases is expected
+to be the coordinate algebra of the $`\operatorname{GL}_{\iota}(\mathbb{F}_q)`-torsor of fixed
+bases; the torsor structure is not proved in this file. Here the scalar ring is $`R` itself, the
+case $`n = 1` of modules over the truncated Witt vectors $`W_n(R)`.
 
 ## Main definitions
 
-* `Matrix.frobeniusMul A q Y`: the Frobenius `Y ↦ A * Y ^ q` on the columns of a matrix over an
-  `R`-algebra.
-* `Matrix.frobeniusFixedRelation A q κ`: the polynomials `X x - ∑ j, A x.1 j * X (j, x.2) ^ q`.
-* `Matrix.FrobeniusFixedTupleAlgebra A q κ`: the algebra of `κ`-tuples of fixed vectors.
-* `Matrix.FrobeniusFixedBasisAlgebra A q`: the algebra of fixed bases.
+* {forward}`Matrix.frobeniusMul` applied to $`A`, $`q` and $`Y`: the Frobenius
+  $`Y \mapsto A \cdot Y^q` on the columns of a matrix over an $`R`-algebra.
+* {forward}`Matrix.frobeniusFixedRelation` applied to $`A`, $`q` and $`\kappa`: the polynomials
+  $`X(x) - \sum_j A(x_1, j) \cdot X(j, x_2)^q`.
+* {forward}`Matrix.FrobeniusFixedTupleAlgebra` applied to $`A`, $`q` and $`\kappa`: the algebra
+  of $`\kappa`-tuples of fixed vectors.
+* {forward}`Matrix.FrobeniusFixedBasisAlgebra` applied to $`A` and $`q`: the algebra of fixed bases.
 
 ## Main results
 
-* `Matrix.FrobeniusFixedTupleAlgebra.homEquiv`, `Matrix.FrobeniusFixedBasisAlgebra.homEquiv`:
-  the universal properties.
-* `Matrix.jacobian_frobeniusFixedRelation`: the Jacobian determinant of the system is `1` when
-  `q` vanishes in `R`.
-* `Matrix.FrobeniusFixedTupleAlgebra.etale`, `Matrix.FrobeniusFixedBasisAlgebra.etale`: both
-  algebras are étale when `q` vanishes in `R`.
-* `Matrix.FrobeniusFixedTupleAlgebra.finite`: the algebra of tuples is finite when `A` is
-  invertible and `2 ≤ q`.
-* `Matrix.FrobeniusFixedBasisAlgebra.algebraMap_surjective`,
-  `Matrix.FrobeniusFixedBasisAlgebra.finite`: in characteristic `p` with `q = p ^ a`, `a ≠ 0`, and
-  `A` invertible, the algebra of fixed bases is a quotient of the algebra of tuples, hence finite.
-* `Matrix.FrobeniusFixedBasisAlgebra.nonempty_algHom_of_isAlgClosed`: under the same hypotheses,
-  the algebra of fixed bases has a point with values in every algebraically closed field over `R`.
-* `Matrix.FrobeniusFixedBasisAlgebra.faithfullyFlat`: under the same hypotheses, the algebra of
-  fixed bases is faithfully flat over `R`.
+* {forward}`Matrix.FrobeniusFixedTupleAlgebra.homEquiv`,
+  {forward}`Matrix.FrobeniusFixedBasisAlgebra.homEquiv`: the universal properties.
+* {forward}`Matrix.jacobian_frobeniusFixedRelation`: the Jacobian determinant of the system is $`1`
+  when $`q` vanishes in $`R`.
+* {forward}`Matrix.FrobeniusFixedTupleAlgebra.etale`,
+  {forward}`Matrix.FrobeniusFixedBasisAlgebra.etale`: both algebras are étale when $`q` vanishes in
+  $`R`.
+* {forward}`Matrix.FrobeniusFixedTupleAlgebra.finite`: the algebra of tuples is finite when $`A` is
+  invertible and $`2 \le q`.
+* {forward}`Matrix.FrobeniusFixedBasisAlgebra.algebraMap_surjective`,
+  {forward}`Matrix.FrobeniusFixedBasisAlgebra.finite`: in characteristic $`p` with $`q = p^a`,
+  $`a \ne 0`, and $`A` invertible, the algebra of fixed bases is a quotient of the algebra of
+  tuples, hence finite.
+* {forward}`Matrix.FrobeniusFixedBasisAlgebra.nonempty_algHom_of_isAlgClosed`: under the same
+  hypotheses, the algebra of fixed bases has a point with values in every algebraically closed field
+  over $`R`.
+* {forward}`Matrix.FrobeniusFixedBasisAlgebra.faithfullyFlat`: under the same hypotheses, the
+  algebra of fixed bases is faithfully flat over $`R`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Lemma 3.2.6.
-* N. M. Katz, *p-adic properties of modular schemes and modular forms*, Modular functions of one
+* N. M. Katz, _p-adic properties of modular schemes and modular forms_, Modular functions of one
   variable III, Lecture Notes in Math. 350 (1973), §4.1.
 -/
 
@@ -107,10 +121,10 @@ namespace Matrix
 variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] (A : Matrix ι ι R) (q : ℕ)
   (κ : Type*)
 
-/-- The Frobenius `Y ↦ A * Y ^ q` on `κ`-tuples of vectors over an `R`-algebra `S`, written as the
-columns of a matrix: the power is taken entrywise and `A` acts through `algebraMap R S`. When `R`
-has characteristic `p` and `q = p ^ a`, this is the `φ^a`-semilinear map of `S ^ ι` with matrix `A`,
-applied to each column. -/
+/-- The Frobenius $`Y \mapsto A \cdot Y^q` on {lean}`κ`-tuples of vectors over an {lean}`R`-algebra
+{lean}`S`, written as the columns of a matrix: the power is taken entrywise and {lean}`A` acts
+through {lean}`algebraMap R S`. When {lean}`R` has characteristic $`p` and $`q = p^a`, this is the
+$`\varphi^a`-semilinear map of $`S^{\iota}` with matrix {lean}`A`, applied to each column. -/
 noncomputable def frobeniusMul {S : Type*} [CommRing S] [Algebra R S] {κ : Type*}
     (Y : Matrix ι κ S) : Matrix ι κ S :=
   A.map (algebraMap R S) * Y.map (· ^ q)
@@ -119,7 +133,8 @@ theorem frobeniusMul_def {S : Type*} [CommRing S] [Algebra R S] {κ : Type*} (Y 
     A.frobeniusMul q Y = A.map (algebraMap R S) * Y.map (· ^ q) :=
   (rfl)
 
-/-- The Frobenius `Y ↦ A * Y ^ q` commutes with base change along an `R`-algebra map. -/
+/-- The Frobenius $`Y \mapsto A \cdot Y^q` commutes with base change along an {lean}`R`-algebra map.
+-/
 @[simp]
 theorem frobeniusMul_map {S T : Type*} [CommRing S] [Algebra R S] [CommRing T] [Algebra R T]
     {κ : Type*} (f : S →ₐ[R] T) (Y : Matrix ι κ S) :
@@ -127,9 +142,10 @@ theorem frobeniusMul_map {S T : Type*} [CommRing S] [Algebra R S] [CommRing T] [
   ext i k
   simp [frobeniusMul_def, Matrix.mul_apply]
 
-/-- The equations `X x = ∑ j, A x.1 j * X (j, x.2) ^ q` on the entries `X (i, k)` of a matrix
-`X : Matrix ι κ`, written as polynomials that vanish. Their common zeros in an `R`-algebra `S` are
-the matrices whose columns are fixed by the Frobenius `x ↦ A * x ^ q` of `S ^ ι`. -/
+/-- The equations $`X(x) = \sum_j A(x_1, j) \cdot X(j, x_2)^q` on the entries $`X(i, k)` of a matrix
+$`X : \operatorname{Matrix}(\iota, \kappa)`, written as polynomials that vanish. Their common zeros
+in an {lean}`R`-algebra $`S` are the matrices whose columns are fixed by the Frobenius
+$`x \mapsto A \cdot x^q` of $`S^{\iota}`. -/
 noncomputable def frobeniusFixedRelation (x : ι × κ) : MvPolynomial (ι × κ) R :=
   X x - ∑ j, C (A x.1 j) * X (j, x.2) ^ q
 
@@ -137,15 +153,15 @@ theorem frobeniusFixedRelation_def (x : ι × κ) :
     A.frobeniusFixedRelation q κ x = X x - ∑ j, C (A x.1 j) * X (j, x.2) ^ q :=
   (rfl)
 
-/-- The algebra of `κ`-tuples of vectors fixed by the Frobenius `x ↦ A * x ^ q`: the polynomial
-ring in the entries of a matrix `X : Matrix ι κ` modulo the equations `X = A * X ^ q`. Its
-`R`-algebra maps to `S` are the matrices over `S` whose columns are fixed
-(`Matrix.FrobeniusFixedTupleAlgebra.homEquiv`). -/
+/-- The algebra of {lean}`κ`-tuples of vectors fixed by the Frobenius $`x \mapsto A \cdot x^q`: the
+polynomial ring in the entries of a matrix $`X : \operatorname{Matrix}(\iota, \kappa)` modulo the
+equations $`X = A \cdot X^q`. Its {lean}`R`-algebra maps to $`S` are the matrices over $`S` whose
+columns are fixed ({forward}`Matrix.FrobeniusFixedTupleAlgebra.homEquiv`). -/
 abbrev FrobeniusFixedTupleAlgebra : Type _ :=
   MvPolynomial (ι × κ) R ⧸ Ideal.span (Set.range (A.frobeniusFixedRelation q κ))
 
-/-- When `q` vanishes in `R`, the matrix of partial derivatives of the fixed-vector equations is
-the identity, so their Jacobian determinant is `1`. -/
+/-- When {lean}`q` vanishes in {lean}`R`, the matrix of partial derivatives of the fixed-vector
+equations is the identity, so their Jacobian determinant is $`1`. -/
 theorem jacobian_frobeniusFixedRelation [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     (hq : (q : R) = 0) : TauCeti.jacobian (A.frobeniusFixedRelation q κ) = 1 := by
   have hq' : (q : MvPolynomial (ι × κ) R) = 0 := by
@@ -160,7 +176,7 @@ namespace FrobeniusFixedTupleAlgebra
 variable {A q κ}
 
 /-- The universal matrix over the algebra of tuples of fixed vectors: the matrix of the classes of
-the variables. Its columns are fixed by the Frobenius (`frobeniusMul_universalMatrix`). -/
+the variables. Its columns are fixed by the Frobenius ({forward}`frobeniusMul_universalMatrix`). -/
 noncomputable def universalMatrix : Matrix ι κ (A.FrobeniusFixedTupleAlgebra q κ) :=
   of fun i k ↦ Ideal.Quotient.mk _ (X (i, k))
 
@@ -169,7 +185,7 @@ theorem universalMatrix_apply (i : ι) (k : κ) :
       Ideal.Quotient.mk _ (X (i, k)) :=
   (rfl)
 
-/-- The columns of the universal matrix are fixed by the Frobenius `x ↦ A * x ^ q`. -/
+/-- The columns of the universal matrix are fixed by the Frobenius $`x \mapsto A \cdot x^q`. -/
 @[simp]
 theorem frobeniusMul_universalMatrix :
     A.frobeniusMul q (universalMatrix : Matrix ι κ (A.FrobeniusFixedTupleAlgebra q κ)) =
@@ -198,8 +214,8 @@ theorem algHom_ext {f g : A.FrobeniusFixedTupleAlgebra q κ →ₐ[R] S}
     (h : universalMatrix.map f = universalMatrix.map g) : f = g :=
   Ideal.Quotient.algHom_ext R (MvPolynomial.algHom_ext fun x ↦ congrFun₂ h x.1 x.2)
 
-/-- The algebra map out of the algebra of tuples of fixed vectors attached to a matrix `Y` over
-`S` whose columns are fixed. It sends the class of a polynomial `f` to `f(Y)`. -/
+/-- The algebra map out of the algebra of tuples of fixed vectors attached to a matrix {lean}`Y`
+over {lean}`S` whose columns are fixed. It sends the class of a polynomial $`f` to $`f(Y)`. -/
 noncomputable def lift (Y : Matrix ι κ S) (hY : A.frobeniusMul q Y = Y) :
     A.FrobeniusFixedTupleAlgebra q κ →ₐ[R] S :=
   Ideal.Quotient.liftₐ _ (aeval fun x ↦ Y x.1 x.2) fun f hf ↦ by
@@ -229,8 +245,9 @@ theorem map_universalMatrix_lift (Y : Matrix ι κ S)
   simp
 
 variable (A q κ S) in
-/-- The `R`-algebra maps from the algebra of `κ`-tuples of fixed vectors to `S` are the matrices
-over `S` whose columns are fixed by the Frobenius `x ↦ A * x ^ q`. -/
+/-- The {lean}`R`-algebra maps from the algebra of {lean}`κ`-tuples of fixed vectors to {lean}`S`
+are the matrices over {lean}`S` whose columns are fixed by the Frobenius $`x \mapsto A \cdot x^q`.
+-/
 noncomputable def homEquiv :
     (A.FrobeniusFixedTupleAlgebra q κ →ₐ[R] S) ≃
       {Y : Matrix ι κ S // A.frobeniusMul q Y = Y} where
@@ -249,8 +266,9 @@ theorem homEquiv_symm_apply (Y : {Y : Matrix ι κ S // A.frobeniusMul q Y = Y})
     (homEquiv A q κ S).symm Y = lift Y.val Y.property :=
   (rfl)
 
-/-- When `q` vanishes in `R`, the algebra of tuples of fixed vectors is étale over `R`: it is
-isomorphic to the Jacobian-open algebra of its equations, whose Jacobian determinant is `1`. -/
+/-- When {lean}`q` vanishes in {lean}`R`, the algebra of tuples of fixed vectors is étale over
+{lean}`R`: it is isomorphic to the Jacobian-open algebra of its equations, whose Jacobian
+determinant is $`1`. -/
 theorem etale [Finite κ] (hq : (q : R) = 0) :
     Algebra.Etale R (A.FrobeniusFixedTupleAlgebra q κ) := by
   classical
@@ -269,8 +287,8 @@ section Finite
 
 variable [DecidableEq ι]
 
-/-- When `A` is invertible, the equations `X = A * X ^ q` of the universal matrix say
-`X ^ q = A⁻¹ * X`. -/
+/-- When {lean}`A` is invertible, the equations $`X = A \cdot X^q` of the universal matrix say
+$`X^q = A^{-1} \cdot X`. -/
 theorem map_pow_universalMatrix (hA : IsUnit A.det) :
     (universalMatrix : Matrix ι κ (A.FrobeniusFixedTupleAlgebra q κ)).map (· ^ q) =
       A⁻¹.map (algebraMap R _) * universalMatrix := by
@@ -278,8 +296,8 @@ theorem map_pow_universalMatrix (hA : IsUnit A.det) :
   simp [← Matrix.mul_assoc, ← Matrix.map_mul, nonsing_inv_mul A hA]
 
 /-- Every monomial in the entries of the universal matrix lies in the span of the monomials whose
-exponents are all smaller than `q`: a factor `X (i, k) ^ q` is rewritten as
-`∑ j, A⁻¹ i j * X (j, k)`, which lowers the total degree by `q - 1`. -/
+exponents are all smaller than {lean}`q`: a factor $`X (i, k)^q` is rewritten as
+$`\sum_j A^{-1}(i, j) \cdot X(j, k)`, which lowers the total degree by $`q - 1`. -/
 private theorem prod_pow_mem_span [Fintype κ] (hA : IsUnit A.det) (hq : 2 ≤ q) (m : ι × κ → ℕ) :
     ∏ x, (universalMatrix : Matrix ι κ (A.FrobeniusFixedTupleAlgebra q κ)) x.1 x.2 ^ m x ∈
       Submodule.span R (Set.range fun e : ι × κ → Fin q ↦
@@ -319,9 +337,9 @@ private theorem prod_pow_mem_span [Fintype κ] (hA : IsUnit A.det) (hq : 2 ≤ q
   exact Submodule.smul_mem _ _
     (ih _ (by simp [← h, hsum, Finset.sum_add_distrib]; omega) _ rfl)
 
-/-- When `A` is invertible and `2 ≤ q`, the algebra of tuples of fixed vectors is a finite
-`R`-module, spanned by the monomials in the entries of the universal matrix whose exponents are
-all smaller than `q`. -/
+/-- When {lean}`A` is invertible and $`2 \le q`, the algebra of tuples of fixed vectors is a finite
+{lean}`R`-module, spanned by the monomials in the entries of the universal matrix whose exponents
+are all smaller than {lean}`q`. -/
 theorem finite [Finite κ] (hA : IsUnit A.det) (hq : 2 ≤ q) :
     Module.Finite R (A.FrobeniusFixedTupleAlgebra q κ) := by
   classical
@@ -341,8 +359,8 @@ section ExpChar
 
 variable [DecidableEq ι] (p a : ℕ) [ExpChar R p]
 
-/-- In exponential characteristic `p`, with `q = p ^ a`, the determinant `s` of the universal
-square matrix satisfies `s = det A * s ^ q`, because `x ↦ x ^ q` is a ring endomorphism. -/
+/-- In exponential characteristic {lean}`p`, with $`q = p^a`, the determinant $`s` of the universal
+square matrix satisfies $`s = \det A \cdot s^q`, because $`x \mapsto x^q` is a ring endomorphism. -/
 theorem det_universalMatrix_eq :
     (universalMatrix : Matrix ι ι (A.FrobeniusFixedTupleAlgebra (p ^ a) ι)).det =
       algebraMap R _ A.det * universalMatrix.det ^ p ^ a := by
@@ -371,12 +389,13 @@ end FrobeniusFixedTupleAlgebra
 
 variable [DecidableEq ι]
 
-/-- The algebra of bases of `R ^ ι` fixed by the Frobenius `x ↦ A * x ^ q`: the algebra of
-`ι`-tuples of fixed vectors localized away from the determinant of the universal matrix. Its
-`R`-algebra maps to `S` are the invertible matrices over `S` whose columns are fixed
-(`Matrix.FrobeniusFixedBasisAlgebra.homEquiv`), that is, it represents the bases of `S ^ ι` made of
-fixed vectors. That it is the coordinate algebra of a `GL_ι(𝔽_q)`-torsor, in characteristic `p` with
-`q = p ^ a`, `a ≥ 1` and `A` invertible, is not proved here. -/
+/-- The algebra of bases of $`R^{\iota}` fixed by the Frobenius $`x \mapsto A \cdot x^q`: the
+algebra of {lean}`ι`-tuples of fixed vectors localized away from the determinant of the universal
+matrix. Its {lean}`R`-algebra maps to $`S` are the invertible matrices over $`S` whose columns are
+fixed ({forward}`Matrix.FrobeniusFixedBasisAlgebra.homEquiv`), that is, it represents the bases of
+$`S^{\iota}` made of fixed vectors. That it is the coordinate algebra of a
+$`\operatorname{GL}_{\iota}(\mathbb{F}_q)`-torsor, in characteristic $`p` with $`q = p^a`,
+$`a \ge 1` and {lean}`A` invertible, is not proved here. -/
 abbrev FrobeniusFixedBasisAlgebra : Type _ :=
   Localization.Away
     (FrobeniusFixedTupleAlgebra.universalMatrix : Matrix ι ι (A.FrobeniusFixedTupleAlgebra q ι)).det
@@ -386,7 +405,7 @@ namespace FrobeniusFixedBasisAlgebra
 variable {A q}
 
 /-- The tautological fixed basis over the algebra of fixed bases: the image of the universal
-matrix of the algebra of `ι`-tuples. -/
+matrix of the algebra of {lean}`ι`-tuples. -/
 noncomputable def universalMatrix : Matrix ι ι (A.FrobeniusFixedBasisAlgebra q) :=
   (FrobeniusFixedTupleAlgebra.universalMatrix : Matrix ι ι (A.FrobeniusFixedTupleAlgebra q ι)).map
     (algebraMap _ _)
@@ -406,7 +425,7 @@ theorem isUnit_det_universalMatrix :
 variable {S : Type*} [CommRing S] [Algebra R S]
 
 /-- An algebra map out of the algebra of fixed bases, read on the universal matrix of the algebra
-of `ι`-tuples. -/
+of {lean}`ι`-tuples. -/
 private theorem map_universalMatrix (f : A.FrobeniusFixedBasisAlgebra q →ₐ[R] S) :
     universalMatrix.map f =
       FrobeniusFixedTupleAlgebra.universalMatrix.map
@@ -420,7 +439,7 @@ theorem frobeniusMul_map_universalMatrix (f : A.FrobeniusFixedBasisAlgebra q →
   rw [map_universalMatrix]
   exact FrobeniusFixedTupleAlgebra.frobeniusMul_map_universalMatrix _
 
-/-- The columns of the tautological basis are fixed by the Frobenius `x ↦ A * x ^ q`. -/
+/-- The columns of the tautological basis are fixed by the Frobenius $`x \mapsto A \cdot x^q`. -/
 @[simp]
 theorem frobeniusMul_universalMatrix :
     A.frobeniusMul q (universalMatrix : Matrix ι ι (A.FrobeniusFixedBasisAlgebra q)) =
@@ -437,8 +456,8 @@ theorem algHom_ext {f g : A.FrobeniusFixedBasisAlgebra q →ₐ[R] S}
   rw [map_universalMatrix, map_universalMatrix] at h
   exact h
 
-/-- The algebra map out of the algebra of fixed bases attached to an invertible matrix `Y` over
-`S` whose columns are fixed. -/
+/-- The algebra map out of the algebra of fixed bases attached to an invertible matrix {lean}`Y`
+over {lean}`S` whose columns are fixed. -/
 noncomputable def lift (Y : Matrix ι ι S) (hY : A.frobeniusMul q Y = Y)
     (hdet : IsUnit Y.det) : A.FrobeniusFixedBasisAlgebra q →ₐ[R] S :=
   IsLocalization.Away.liftAlgHom (A := R)
@@ -467,9 +486,9 @@ theorem map_universalMatrix_lift (Y : Matrix ι ι S)
   simp
 
 variable (A q S) in
-/-- The `R`-algebra maps from the algebra of fixed bases to `S` are the invertible matrices over
-`S` whose columns are fixed by the Frobenius `x ↦ A * x ^ q`, that is, the bases of `S ^ ι` made of
-fixed vectors. -/
+/-- The {lean}`R`-algebra maps from the algebra of fixed bases to {lean}`S` are the invertible
+matrices over {lean}`S` whose columns are fixed by the Frobenius $`x \mapsto A \cdot x^q`, that is,
+the bases of $`S^{\iota}` made of fixed vectors. -/
 noncomputable def homEquiv :
     (A.FrobeniusFixedBasisAlgebra q →ₐ[R] S) ≃
       {Y : Matrix ι ι S // A.frobeniusMul q Y = Y ∧ IsUnit Y.det} where
@@ -491,8 +510,8 @@ theorem homEquiv_symm_apply
     (homEquiv A q S).symm Y = lift Y.val Y.property.1 Y.property.2 :=
   (rfl)
 
-/-- When `q` vanishes in `R`, the algebra of fixed bases is étale over `R`, as a localization of
-the étale algebra of `ι`-tuples of fixed vectors. -/
+/-- When {lean}`q` vanishes in {lean}`R`, the algebra of fixed bases is étale over {lean}`R`, as a
+localization of the étale algebra of {lean}`ι`-tuples of fixed vectors. -/
 theorem etale (hq : (q : R) = 0) : Algebra.Etale R (A.FrobeniusFixedBasisAlgebra q) := by
   have := FrobeniusFixedTupleAlgebra.etale (A := A) (κ := ι) hq
   infer_instance
@@ -501,10 +520,10 @@ section CharP
 
 variable (p a : ℕ) [Fact p.Prime] [CharP R p]
 
-/-- In characteristic `p`, with `q = p ^ a` and `a ≠ 0`, the algebra of fixed bases is a quotient of
-the algebra of `ι`-tuples of fixed vectors: the determinant `s` of the universal matrix satisfies
-`s = det A * s ^ q`, so it becomes invertible on the clopen piece cut out by the idempotent
-`det A * s ^ (q - 1)`, with inverse `det A * s ^ (q - 2)`. -/
+/-- In characteristic {lean}`p`, with $`q = p^a` and $`a \ne 0`, the algebra of fixed bases is a
+quotient of the algebra of {lean}`ι`-tuples of fixed vectors: the determinant $`s` of the universal
+matrix satisfies $`s = \det A \cdot s^q`, so it becomes invertible on the clopen piece cut out by
+the idempotent $`\det A \cdot s^{q - 1}`, with inverse $`\det A \cdot s^{q - 2}`. -/
 theorem algebraMap_surjective (ha : a ≠ 0) :
     Function.Surjective
       (algebraMap (A.FrobeniusFixedTupleAlgebra (p ^ a) ι)
@@ -529,9 +548,9 @@ theorem algebraMap_surjective (ha : a ≠ 0) :
   calc s * t * (s * t) = s * (s * t) * t := by ring
     _ = s * t := by rw [hst]
 
-/-- In characteristic `p`, with `q = p ^ a`, `a ≠ 0` and `A` invertible, the algebra of fixed bases
-is a finite `R`-module. Together with `Matrix.FrobeniusFixedBasisAlgebra.etale` it is a finite
-étale `R`-algebra. -/
+/-- In characteristic {lean}`p`, with $`q = p^a`, $`a \ne 0` and {lean}`A` invertible, the algebra
+of fixed bases is a finite {lean}`R`-module. Together with
+{name}`Matrix.FrobeniusFixedBasisAlgebra.etale` it is a finite étale {lean}`R`-algebra. -/
 theorem finite (ha : a ≠ 0) (hA : IsUnit A.det) :
     Module.Finite R (A.FrobeniusFixedBasisAlgebra (p ^ a)) := by
   have := FrobeniusFixedTupleAlgebra.finite (κ := ι) hA
@@ -540,9 +559,10 @@ theorem finite (ha : a ≠ 0) (hA : IsUnit A.det) :
     (IsScalarTower.toAlgHom R (A.FrobeniusFixedTupleAlgebra (p ^ a) ι) _).toLinearMap
     (algebraMap_surjective p a ha)
 
-/-- In characteristic `p`, with `q = p ^ a`, `a ≠ 0` and `A` invertible, the algebra of fixed bases
-has a point with values in every algebraically closed field `K` over `R`, that is, an invertible
-matrix over `K` whose columns are fixed vectors of the free Frobenius module with matrix `A`. -/
+/-- In characteristic {lean}`p`, with $`q = p^a`, $`a \ne 0` and {lean}`A` invertible, the algebra
+of fixed bases has a point with values in every algebraically closed field {lean}`K` over {lean}`R`,
+that is, an invertible matrix over {lean}`K` whose columns are fixed vectors of the free Frobenius
+module with matrix {lean}`A`. -/
 theorem nonempty_algHom_of_isAlgClosed (ha : a ≠ 0) (hA : IsUnit A.det) (K : Type*) [Field K]
     [IsAlgClosed K] [Algebra R K] :
     Nonempty (A.FrobeniusFixedBasisAlgebra (p ^ a) →ₐ[R] K) := by
@@ -557,11 +577,12 @@ theorem nonempty_algHom_of_isAlgClosed (ha : a ≠ 0) (hA : IsUnit A.det) (K : T
     simp [iterateFrobenius_def]
   exact ⟨lift Y (by rw [frobeniusMul_def, hmap, hAY]) ((isUnit_iff_isUnit_det Y).1 hY)⟩
 
-/-- In characteristic `p`, with `q = p ^ a`, `a ≠ 0` and `A` invertible, the algebra of fixed bases
-is faithfully flat over `R`. With `Matrix.FrobeniusFixedBasisAlgebra.etale` and
-`Matrix.FrobeniusFixedBasisAlgebra.finite`, it is a faithfully flat finite étale `R`-algebra over
-which the free Frobenius module with matrix `A` acquires a basis of fixed vectors, the columns of
-`Matrix.FrobeniusFixedBasisAlgebra.universalMatrix`. -/
+/-- In characteristic {lean}`p`, with $`q = p^a`, $`a \ne 0` and {lean}`A` invertible, the algebra
+of fixed bases is faithfully flat over {lean}`R`. With
+{name}`Matrix.FrobeniusFixedBasisAlgebra.etale` and
+{name}`Matrix.FrobeniusFixedBasisAlgebra.finite`, it is a faithfully flat finite étale
+{lean}`R`-algebra over which the free Frobenius module with matrix {lean}`A` acquires a basis of
+fixed vectors, the columns of {name}`Matrix.FrobeniusFixedBasisAlgebra.universalMatrix`. -/
 theorem faithfullyFlat (ha : a ≠ 0) (hA : IsUnit A.det) :
     Module.FaithfullyFlat R (A.FrobeniusFixedBasisAlgebra (p ^ a)) := by
   have := etale (A := A) (q := p ^ a) (by simp [ha])

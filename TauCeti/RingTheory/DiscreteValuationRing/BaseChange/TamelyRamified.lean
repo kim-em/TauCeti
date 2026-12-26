@@ -20,33 +20,38 @@ import TauCeti.RingTheory.DiscreteValuationRing.Kummer.Unit
 import TauCeti.RingTheory.IntegralClosure.TensorProduct
 import TauCeti.RingTheory.Localization.Integral
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of tamely ramified extensions of a discrete valuation ring
 
-Let `A → A'` be an extension of discrete valuation rings with fraction fields `K ⊆ K'`, and let
-`L / K` be a finite separable extension. If `L` is tamely ramified with respect to `A`, then every
-factor field `L'` of `K' ⊗[K] L` is tamely ramified with respect to `A'` (Stacks, Lemma 15.116.9
-(0EXY), the tame half).
+Let $`A \to A'` be an extension of discrete valuation rings with fraction fields $`K \subseteq K'`,
+and let $`L / K` be a finite separable extension. If $`L` is tamely ramified with respect to $`A`,
+then every factor field $`L'` of $`K' \otimes_{K} L` is tamely ramified with respect to $`A'`
+(Stacks, Lemma 15.116.9 (0EXY), the tame half).
 
-Write the image of a uniformizer `π` of `A` in `A'` as `u' ϖ' ^ m` for a unit `u'` and a uniformizer
-`ϖ'` of `A'`, and let `e₀` be the common tame exponent of `L` over `A`
-(`TauCeti.Algebra.IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd`). Over an
-algebraic closure of a factor field `L'` of `K' ⊗[K] L`, extracting `e₀`-th roots `β'` of `ϖ'`
-and `γ'` of `u'` gives an `e₀`-th root `α' = γ' β' ^ m` of `π`. Then `L(α') / K(α')` is
-unramified over `A[α']`
-(`TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_adjoin_of_pow_eq_of_irreducible`), while
-`K'(β')(γ') / K'(β')` is unramified over `A'[β']` because `u'` and `e₀` are units in `A'[β']`
-(`TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_adjoin_of_pow_eq_of_isUnit`). Tensoring the two
-finite étale integral closures exhibits `L'(β', γ')` as a field quotient of the generic fibre of a
-finite étale `A'[β']`-algebra, hence unramified over `A'[β']`, which forces `L'` to be tamely
-ramified with respect to `A'`. As in the unramified case, `A → A'` need not be a local
-homomorphism.
+Write the image of a uniformizer $`\pi` of $`A` in $`A'` as $`u' \varpi'^m` for a unit $`u'` and a
+uniformizer $`\varpi'` of $`A'`, and let $`e_0` be the common tame exponent of $`L` over $`A`
+({name}`TauCeti.Algebra.IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd`). Over an
+algebraic closure of a factor field $`L'` of $`K' \otimes_{K} L`, extracting $`e_0`-th roots
+$`\beta'` of $`\varpi'` and $`\gamma'` of $`u'` gives an $`e_0`-th root
+$`\alpha' = \gamma' \beta'^m` of $`\pi`. Then $`L(\alpha') / K(\alpha')` is unramified over
+$`A[\alpha']`
+({name}`TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_adjoin_of_pow_eq_of_irreducible`), while
+$`K'(\beta')(\gamma') / K'(\beta')` is unramified over $`A'[\beta']` because $`u'` and $`e_0` are
+units in $`A'[\beta']`
+({name}`TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_adjoin_of_pow_eq_of_isUnit`). Tensoring the
+two finite étale integral closures exhibits $`L'(\beta', \gamma')` as a field quotient of the
+generic fibre of a finite étale $`A'[\beta']`-algebra, hence unramified over $`A'[\beta']`, which
+forces $`L'` to be tamely ramified with respect to $`A'`. As in the unramified case, $`A \to A'`
+need not be a local homomorphism.
 
 ## Main results
 
-* `TauCeti.Algebra.IsTamelyRamifiedWRT.baseChange`: tamely ramified extensions of a discrete
-  valuation ring are stable under base change (Stacks, Lemma 15.116.9, tame case).
+* {forward}`TauCeti.Algebra.IsTamelyRamifiedWRT.baseChange`: tamely ramified extensions of a
+  discrete valuation ring are stable under base change (Stacks, Lemma 15.116.9, tame case).
 
 ## References
 
@@ -65,8 +70,9 @@ namespace TauCeti.Algebra
 
 section BaseChange
 
-/-- Surjectivity of the generic-fibre map onto the double root extension `L'(β', γ')` inside `Ω'`,
-factored out from `isUnramifiedWRT_adjoin_roots_in_overfield`. -/
+/-- Surjectivity of the generic-fibre map onto the double root extension $`L'(\beta', \gamma')`
+inside {lean}`Ω'`, factored out from
+{forward}`TauCeti.Algebra.isUnramifiedWRT_adjoin_roots_in_overfield`. -/
 private theorem surjective_compositum_lift
     {K L K' L' Ω' K₁ L₁ A₁ : Type*}
     [Field K] [Field L] [Algebra K L] [Field K'] [Algebra K K']
@@ -146,9 +152,10 @@ private theorem surjective_compositum_lift
           Subtype.ext (by dsimp only; rw [Set.mem_singleton_iff.mp h, hιK'₂, AdjoinSimple.coe_gen])
         exact hγ_eq ▸ hγ'_R) z
 
-/-- Over abstract fields `K'₁` and `E''` and finite étale algebras `A'₂ / A'₁` and `B₁ / A₁`, if
-the induced `K'₁`-algebra map `K'₁ ⊗[A'₁] (A'₂ ⊗[A₁] B₁) →ₐ[K'₁] E''` is surjective whenever its
-range contains `algebraMap K'₁ E''`, `fA'₂ γ'₀`, and `fB₁`, then `E''` is unramified over `A'₁`. -/
+/-- Over abstract fields {lean}`K'₁` and {lean}`E''` and finite étale algebras $`A'_2 / A'_1` and
+$`B_1 / A_1`, if the induced {lean}`K'₁`-algebra map {lean}`K'₁ ⊗[A'₁] (A'₂ ⊗[A₁] B₁) →ₐ[K'₁] E''`
+is surjective whenever its range contains {lean}`algebraMap K'₁ E''`, {lean}`fA'₂ γ'₀`, and
+{lean}`fB₁`, then {lean}`E''` is unramified over {lean}`A'₁`. -/
 private theorem isUnramifiedWRT_of_compositum_closures
     (A₁ B₁ A'₁ K'₁ A'₂ E'' : Type v)
     [CommRing A₁] [CommRing B₁] [Algebra A₁ B₁] [Algebra.Etale A₁ B₁] [Module.Finite A₁ B₁]
@@ -191,10 +198,12 @@ variable {A K L A' K' L' : Type*}
   [IsFractionRing A' K'] [Algebra A A'] [Algebra A K'] [Algebra K K'] [IsScalarTower A A' K']
   [IsScalarTower A K K'] [Field L'] [Algebra K' L'] [Algebra A' L'] [IsScalarTower A' K' L']
 
-/-- For a tamely ramified extension `L / K` over `A` and an `e₀`-th root `α'` of a uniformizer `π`
-of `A` in an extension `Ω'` of `L` (where `0 < e₀` is divisible by all ramification indices over
-`A`), `integralClosure A K(α')` is a discrete valuation ring with fraction field `K(α')` and
-`integralClosure A[α'] L(α')` is finite étale over `A[α'] := integralClosure A K(α')`. -/
+/-- For a tamely ramified extension $`L / K` over {lean}`A` and an {lean}`e₀`-th root {lean}`α'` of
+a uniformizer {lean}`π` of {lean}`A` in an extension {lean}`Ω'` of {lean}`L` (where $`0 < e_0` is
+divisible by all ramification indices over {lean}`A`), {lean}`integralClosure A K⟮α'⟯` is a discrete
+valuation ring with fraction field $`K(\alpha')` and
+$`\operatorname{integralClosure}(A[\alpha'], L(\alpha'))` is finite étale over
+$`A[\alpha'] := \operatorname{integralClosure}(A, K(\alpha'))`. -/
 private theorem etale_and_finite_over_adjoin_root_of_tame
     {Ω' : Type*} [Field Ω'] [Algebra K Ω'] [Algebra L Ω'] [Algebra A Ω']
     [IsScalarTower K L Ω'] [IsScalarTower A K Ω']
@@ -227,9 +236,11 @@ private theorem etale_and_finite_over_adjoin_root_of_tame
     IsIntegralClosure.finite (integralClosure A K⟮α'⟯) K⟮α'⟯ L⟮α'⟯
       (integralClosure (integralClosure A K⟮α'⟯) L⟮α'⟯)⟩
 
-/-- In an overfield `Ω'` of `K'` containing `e₀`-th roots `β'` of a uniformizer `ϖ'` of `A'` and
-`γ'` of a unit `u'` of `A'` (with `e₀` invertible in `A'`), `K'(β')` is tamely ramified over `A'`
-and `integralClosure A'₁ K'(β')(γ')` is finite étale over `A'₁ := integralClosure A' K'(β')`. -/
+/-- In an overfield {lean}`Ω'` of {lean}`K'` containing {lean}`e₀`-th roots {lean}`β'` of a
+uniformizer {lean}`ϖ'` of {lean}`A'` and {lean}`γ'` of a unit {lean}`u'` of {lean}`A'` (with
+{lean}`e₀` invertible in {lean}`A'`), $`K'(\beta')` is tamely ramified over {lean}`A'` and
+$`\operatorname{integralClosure}(A'_1, K'(\beta')(\gamma'))` is finite étale over
+$`A'_1 := \operatorname{integralClosure}(A', K'(\beta'))`. -/
 private theorem etale_and_finite_over_adjoin_uniformizer_root
     {Ω' : Type*} [Field Ω'] [Algebra K' Ω'] [Algebra A' Ω'] [IsScalarTower A' K' Ω']
     {ϖ' : A'} (hϖ' : Irreducible ϖ') {u' : A'ˣ} {e₀ : ℕ} (he₀_A' : IsUnit (e₀ : A'))
@@ -270,8 +281,10 @@ private theorem etale_and_finite_over_adjoin_uniformizer_root
 omit [IsDomain A'] [IsDiscreteValuationRing A'] [IsFractionRing A' K'] [Algebra A A']
   [Algebra A K'] [IsScalarTower A A' K'] [IsScalarTower A K K'] [Algebra A' L']
   [IsScalarTower A' K' L'] in
-/-- Under the hypotheses of `isTamelyRamifiedWRT_of_roots_in_overfield`, the double root extension
-`L'(β', γ')` inside `Ω'` is unramified with respect to `integralClosure A' K'(β')`. -/
+/-- Under the hypotheses of {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_of_roots_in_overfield`,
+the double root extension $`L'(\beta', \gamma')` inside {lean}`Ω'` is unramified with respect to
+{lean}`integralClosure A' K'⟮β'⟯`.
+-/
 private theorem isUnramifiedWRT_adjoin_roots_in_overfield
     [Algebra L L']
     {Ω' : Type v} [Field Ω'] [Algebra L' Ω'] [Algebra K' Ω'] [Algebra A' Ω']
@@ -381,9 +394,10 @@ private theorem isUnramifiedWRT_adjoin_roots_in_overfield
       ιK'₂ hιK'₂_coe χ h1 h2 h3)
 
 omit [Algebra A K'] [IsScalarTower A A' K'] [IsScalarTower A K K'] in
-/-- Given an ambient overfield `Ω'` of `L'` containing `e₀`-th roots `β'` of a uniformizer `ϖ'` of
-`A'` and `γ'` of a unit `u'` of `A'` with `(γ' * β' ^ m) ^ e₀ = π`, the compositum `L'(β', γ')` is
-unramified over `integralClosure A' K'(β')`, so `L'` is tamely ramified with respect to `A'`. -/
+/-- Given an ambient overfield {lean}`Ω'` of {lean}`L'` containing {lean}`e₀`-th roots {lean}`β'` of
+a uniformizer {lean}`ϖ'` of {lean}`A'` and {lean}`γ'` of a unit {lean}`u'` of {lean}`A'` with
+$`(\gamma' \cdot \beta'^m)^e_0 = \pi`, the compositum $`L'(\beta', \gamma')` is unramified over
+{lean}`integralClosure A' K'⟮β'⟯`, so {lean}`L'` is tamely ramified with respect to {lean}`A'`. -/
 private theorem isTamelyRamifiedWRT_of_roots_in_overfield
     [FiniteDimensional K' L']
     [Algebra L L']
@@ -442,9 +456,10 @@ private theorem isTamelyRamifiedWRT_of_roots_in_overfield
       (coe_algebraMap_integralClosureMapAlgebra A K⟮γ' * β' ^ m⟯ A'₁ (K'⟮β'⟯)⟮γ'⟯)
   exact (hK'₁_tame.trans hunr.isTamelyRamifiedWRT).tower_bot K'
 
-/-- Tamely ramified extensions of a discrete valuation ring are stable under base change: if `L` is
-tamely ramified with respect to `A`, then every factor `L'` of `K' ⊗[K] L`, given by a surjective
-`K'`-algebra map `φ : K' ⊗[K] L → L'`, is tamely ramified with respect to `A'`. -/
+/-- Tamely ramified extensions of a discrete valuation ring are stable under base change: if
+{lean}`L` is tamely ramified with respect to {lean}`A`, then every factor {lean}`L'` of
+$`K' \otimes_{K} L`, given by a surjective {lean}`K'`-algebra map
+$`\varphi : K' \otimes_{K} L \to L'`, is tamely ramified with respect to {lean}`A'`. -/
 @[stacks 0EXY "tame case"]
 theorem IsTamelyRamifiedWRT.baseChange (h : IsTamelyRamifiedWRT A L) (φ : K' ⊗[K] L →ₐ[K'] L')
     (hφ : Function.Surjective φ) : IsTamelyRamifiedWRT A' L' := by

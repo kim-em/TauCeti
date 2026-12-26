@@ -15,42 +15,44 @@ import Mathlib.RingTheory.Unramified.LocalStructure
 import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.RegularLocalRing.Flat
 import TauCeti.RingTheory.Spectrum.Prime.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale extensions of a discrete valuation ring with prescribed residue field
 
-Let `R` be a discrete valuation ring with uniformizer `π` and residue field `k`. A flat local
-homomorphism `R → S` to a Noetherian local domain under which `π` generates the maximal ideal of
-`S` makes `S` a discrete valuation ring with uniformizer `π`. This applies to finite étale local
-extensions of `R`, which therefore realise every finite separable extension `l / k` as the residue
-field extension of a finite étale extension of discrete valuation rings `R → R'` in which `π`
-remains a uniformizer.
+Let $`R` be a discrete valuation ring with uniformizer $`\pi` and residue field $`k`. A flat local
+homomorphism $`R \to S` to a Noetherian local domain under which $`\pi` generates the maximal ideal
+of $`S` makes $`S` a discrete valuation ring with uniformizer $`\pi`. This applies to finite étale
+local extensions of $`R`, which therefore realise every finite separable extension $`l / k` as the
+residue field extension of a finite étale extension of discrete valuation rings $`R \to R'` in which
+$`\pi` remains a uniformizer.
 
-Such extensions are the base changes in étale-local statements over a discrete valuation ring:
-they enlarge the residue field, for instance to make a closed point of the special fibre of a
-scheme over `R` rational, without ramifying `R`, so that orders of vanishing measured by `π` are
-unchanged.
+Such extensions are the base changes in étale-local statements over a discrete valuation ring: they
+enlarge the residue field, for instance to make a closed point of the special fibre of a scheme over
+$`R` rational, without ramifying $`R`, so that orders of vanishing measured by $`\pi` are unchanged.
 
 ## Main results
 
-* `TauCeti.IsDiscreteValuationRing.of_flat_of_map_maximalIdeal_eq`: a Noetherian local domain,
-  flat over a discrete valuation ring whose maximal ideal generates its own, is a discrete
+* {forward}`TauCeti.IsDiscreteValuationRing.of_flat_of_map_maximalIdeal_eq`: a Noetherian local
+  domain, flat over a discrete valuation ring whose maximal ideal generates its own, is a discrete
   valuation ring.
-* `TauCeti.IsDiscreteValuationRing.irreducible_algebraMap_of_map_maximalIdeal_eq`: a uniformizer
-  of `R` remains a uniformizer in such an extension.
-* `TauCeti.IsDiscreteValuationRing.exists_isDiscreteValuationRing_of_etale`: a local étale
+* {forward}`TauCeti.IsDiscreteValuationRing.irreducible_algebraMap_of_map_maximalIdeal_eq`: a
+  uniformizer of $`R` remains a uniformizer in such an extension.
+* {forward}`TauCeti.IsDiscreteValuationRing.exists_isDiscreteValuationRing_of_etale`: a local étale
   extension of a discrete valuation ring, with local structure map, is a discrete valuation ring
-  in which every uniformizer of `R` remains a uniformizer.
-* `TauCeti.IsDiscreteValuationRing.exists_notMem_isLocalization_atPrime_away_of_etale`: an étale
-  algebra over a discrete valuation ring is, after inverting one element, a discrete valuation ring
-  around any point of its special fibre.
-* `TauCeti.IsDiscreteValuationRing.exists_etale_residueField_algEquiv`: every finite separable
-  extension of the residue field is the residue field of a finite étale extension of discrete
-  valuation rings in which every uniformizer of `R` remains a uniformizer.
+  in which every uniformizer of $`R` remains a uniformizer.
+* {forward}`TauCeti.IsDiscreteValuationRing.exists_notMem_isLocalization_atPrime_away_of_etale`: an
+  étale algebra over a discrete valuation ring is, after inverting one element, a discrete valuation
+  ring around any point of its special fibre.
+* {forward}`TauCeti.IsDiscreteValuationRing.exists_etale_residueField_algEquiv`: every finite
+  separable extension of the residue field is the residue field of a finite étale extension of
+  discrete valuation rings in which every uniformizer of $`R` remains a uniformizer.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5: unramified extensions with a
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5: unramified extensions with a
   prescribed residue extension, obtained by lifting the minimal polynomial of a primitive element.
 -/
 
@@ -65,11 +67,12 @@ namespace TauCeti.IsDiscreteValuationRing
 variable {R S : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [CommRing S] [Algebra R S]
 
-/-- **A flat unramified local extension of a discrete valuation ring is a discrete valuation
-ring.** If `S` is a Noetherian local domain, flat over the discrete valuation ring `R`, and the
-maximal ideal of `R` generates the maximal ideal of `S`, then `S` is a discrete valuation ring.
-That `S` is a domain is automatic, by `TauCeti.IsRegularLocalRing.of_flat_of_map_maximalIdeal_eq`
-and `TauCeti.IsRegularLocalRing.isDomain`. -/
+/-- *A flat unramified local extension of a discrete valuation ring is a discrete valuation ring.*
+If {lean}`S` is a Noetherian local domain, flat over the discrete valuation ring {lean}`R`, and the
+maximal ideal of {lean}`R` generates the maximal ideal of {lean}`S`, then {lean}`S` is a discrete
+valuation ring. That {lean}`S` is a domain is automatic, by
+{name}`TauCeti.IsRegularLocalRing.of_flat_of_map_maximalIdeal_eq` and
+{name}`TauCeti.IsRegularLocalRing.isDomain`. -/
 theorem of_flat_of_map_maximalIdeal_eq [IsLocalRing S] [IsNoetherianRing S] [IsDomain S]
     [Module.Flat R S] (h : (maximalIdeal R).map (algebraMap R S) = maximalIdeal S) :
     IsDiscreteValuationRing S := by
@@ -88,18 +91,20 @@ theorem of_flat_of_map_maximalIdeal_eq [IsLocalRing S] [IsNoetherianRing S] [IsD
   have hprin : (maximalIdeal S).IsPrincipal := ⟨⟨_, hS⟩⟩
   exact ((IsDiscreteValuationRing.TFAE S hfield).out 1 5).mpr hprin
 
-/-- **A uniformizer remains a uniformizer in an unramified extension.** If `R → S` is a
-homomorphism of discrete valuation rings under which the maximal ideal of `R` generates the
-maximal ideal of `S`, then every uniformizer of `R` maps to a uniformizer of `S`. -/
+/-- *A uniformizer remains a uniformizer in an unramified extension.* If $`R \to S` is a
+homomorphism of discrete valuation rings under which the maximal ideal of {lean}`R` generates the
+maximal ideal of {lean}`S`, then every uniformizer of {lean}`R` maps to a uniformizer of {lean}`S`.
+-/
 theorem irreducible_algebraMap_of_map_maximalIdeal_eq [IsDomain S] [IsDiscreteValuationRing S]
     (h : (maximalIdeal R).map (algebraMap R S) = maximalIdeal S) {π : R} (hπ : Irreducible π) :
     Irreducible (algebraMap R S π) := by
   rw [IsDiscreteValuationRing.irreducible_iff_uniformizer, ← h, hπ.maximalIdeal_eq,
     Ideal.map_span, Set.image_singleton]
 
-/-- **A local étale extension of a discrete valuation ring is a discrete valuation ring.** If `S`
-is an étale `R`-algebra which is a local ring, and `R → S` is a local homomorphism, then `S` is a
-discrete valuation ring in which every uniformizer of `R` remains a uniformizer. -/
+/-- *A local étale extension of a discrete valuation ring is a discrete valuation ring.* If
+{lean}`S` is an étale {lean}`R`-algebra which is a local ring, and $`R \to S` is a local
+homomorphism, then {lean}`S` is a discrete valuation ring in which every uniformizer of {lean}`R`
+remains a uniformizer. -/
 theorem exists_isDiscreteValuationRing_of_etale [IsLocalRing S] [Algebra.Etale R S]
     [IsLocalHom (algebraMap R S)] :
     ∃ (_ : IsDomain S) (_ : IsDiscreteValuationRing S),
@@ -111,14 +116,16 @@ theorem exists_isDiscreteValuationRing_of_etale [IsLocalRing S] [Algebra.Etale R
   exact ⟨inferInstance, inferInstance,
     fun _ hπ ↦ irreducible_algebraMap_of_map_maximalIdeal_eq h hπ⟩
 
-/-- **An étale algebra over a discrete valuation ring is a discrete valuation ring around a point
-of its special fibre.** Let `S` be an étale algebra over the discrete valuation ring `R` and `p` a
-prime of `S` lying over the maximal ideal of `R`. Then for some `g ∉ p` the localization `S[1/g]`
-is the localization of `S` at `p`; it is a discrete valuation ring, étale over `R` with local
-structure map, in which every uniformizer of `R` remains a uniformizer.
+/-- *An étale algebra over a discrete valuation ring is a discrete valuation ring around a point of
+its special fibre.* Let {lean}`S` be an étale algebra over the discrete valuation ring {lean}`R` and
+{lean}`p` a prime of {lean}`S` lying over the maximal ideal of {lean}`R`. Then for some
+$`g \notin p` the localization $`S[1/g]` is the localization of {lean}`S` at {lean}`p`; it is a
+discrete valuation ring, étale over {lean}`R` with local structure map, in which every uniformizer
+of {lean}`R` remains a uniformizer.
 
-Geometrically, the point `p` of `Spec S` has a principal open neighbourhood which is the spectrum
-of a discrete valuation ring étale over `R`: an étale extension of discrete valuation rings. -/
+Geometrically, the point {lean}`p` of $`\operatorname{Spec} S` has a principal open neighbourhood
+which is the spectrum of a discrete valuation ring étale over {lean}`R`: an étale extension of
+discrete valuation rings. -/
 theorem exists_notMem_isLocalization_atPrime_away_of_etale [Algebra.Etale R S] (p : Ideal S)
     [p.IsPrime] (hp : p.comap (algebraMap R S) = maximalIdeal R) :
     ∃ g ∉ p, IsLocalization.AtPrime (Localization.Away g) p ∧
@@ -137,13 +144,13 @@ theorem exists_notMem_isLocalization_atPrime_away_of_etale [Algebra.Etale R S] (
   obtain ⟨_, _, hπ⟩ := exists_isDiscreteValuationRing_of_etale (R := R) (S := Localization.Away g)
   exact ⟨g, hg, ‹_›, ‹_›, ‹_›, ‹_›, hπ⟩
 
-/-- **Every finite separable extension of the residue field of a discrete valuation ring lifts to
-an étale extension of discrete valuation rings.** For a discrete valuation ring `R` with residue
-field `k` and a finite separable field extension `L / k`, there is a discrete valuation ring `R'`
-which is a finite étale `R`-algebra, with `R → R'` a local homomorphism, whose residue field is
-isomorphic to `L` as a `k`-algebra, and in which every uniformizer of `R` remains a uniformizer.
-One may take `R' = R[X] ⧸ (g)` for a monic lift `g` of the minimal polynomial of a primitive
-element of `L / k`. -/
+/-- *Every finite separable extension of the residue field of a discrete valuation ring lifts to an
+étale extension of discrete valuation rings.* For a discrete valuation ring {lean}`R` with residue
+field $`k` and a finite separable field extension $`L / k`, there is a discrete valuation ring $`R'`
+which is a finite étale {lean}`R`-algebra, with $`R \to R'` a local homomorphism, whose residue
+field is isomorphic to {lean}`L` as a $`k`-algebra, and in which every uniformizer of {lean}`R`
+remains a uniformizer. One may take $`R' = R[X] / (g)` for a monic lift $`g` of the minimal
+polynomial of a primitive element of $`L / k`. -/
 theorem exists_etale_residueField_algEquiv (R : Type u) [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] (L : Type*) [Field L] [Algebra (ResidueField R) L]
     [FiniteDimensional (ResidueField R) L] [Algebra.IsSeparable (ResidueField R) L] :

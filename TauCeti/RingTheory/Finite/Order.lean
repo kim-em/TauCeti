@@ -9,19 +9,21 @@ public import Mathlib.Algebra.Field.IsField
 public import Mathlib.GroupTheory.OrderOfElement
 import TauCeti.GroupTheory.OrderOfElement.Powers
 
+set_option doc.verso true
+
 /-!
 # A semifield criterion from multiplicative order
 
 A semiring with an element of order one less than its cardinality satisfies Mathlib's
-`IsField` predicate. All its nonzero elements are powers of that element.
+{name}`IsField` predicate. All its nonzero elements are powers of that element.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A semiring with an element of multiplicative order one less than its cardinality
-satisfies `IsField`, so it is a semifield. The cardinality equation excludes infinite semirings. -/
+/-- A semiring with an element of multiplicative order one less than its cardinality satisfies
+{name}`IsField`, so it is a semifield. The cardinality equation excludes infinite semirings. -/
 theorem isField_of_orderOf_add_one_eq_natCard {R : Type*} [Semiring R] {x : R}
     (h : orderOf x + 1 = Nat.card R) : IsField R := by
   have hS := Submonoid.powers_eq_compl_zero_of_orderOf_add_one_eq_natCard h

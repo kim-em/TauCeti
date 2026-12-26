@@ -15,74 +15,86 @@ import Mathlib.Data.Set.Card
 import Mathlib.FieldTheory.KummerPolynomial
 import TauCeti.Algebra.CharP.Two
 import TauCeti.RingTheory.LocalRing.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A fierce biquadratic extension of a discrete valuation ring
 
-Let `A` be a discrete valuation ring of characteristic two with uniformizer `t` and residue field
-`k`, and let `s, u ∈ A` have residues `s₀, u₀ ∈ k` that are `2`-independent over `k`: `s₀` is
-not a square in `k`, and `u₀` is not a square in `k(√s₀)`, that is `u₀ ≠ a ^ 2 + s₀ b ^ 2` for
-all `a, b ∈ k`. For instance `A = k[t]` localized at `t`, or `A = k[[t]]`, with `k = 𝔽₂(s, u)`.
-Put
+Let $`A` be a discrete valuation ring of characteristic two with uniformizer $`t` and residue field
+$`k`, and let $`s, u \in A` have residues $`s_0, u_0 \in k` that are $`2`-independent over $`k`:
+$`s_0` is not a square in $`k`, and $`u_0` is not a square in $`k(\sqrt{s}_0)`, that is
+$`u_0 \ne a^2 + s_0 b^2` for all $`a, b \in k`. For instance $`A = k[t]` localized at $`t`, or
+$`A = k[[t]]`, with $`k = \mathbb{F}_2(s, u)`. Put
 
-`B = A[y, z]`, with `y ^ 2 + t y = s` and `z ^ 2 + t z = u`.
+$`B = A[y, z]`, with $`y^2 + t y = s` and $`z^2 + t z = u`.
 
 Then:
 
-* `B` is a discrete valuation ring, finite free of rank `4` over `A`, and `t` is a uniformizer of
-  `B`, so the ramification index is `e = 1`;
-* the residue field of `B` is `k(√s₀, √u₀)`, purely inseparable of degree `4` over `k`;
-* the `A`-algebra automorphisms of `B` are the four translations `y ↦ y + ε t`, `z ↦ z + δ t`
-  with `ε, δ ∈ {0, 1}`, and form a Klein four-group;
-* every automorphism acts trivially on the residue field, so the inertia group `G_0` is the whole
-  group, while a nontrivial automorphism moves `y` or `z` by `t`, which does not lie in the square
-  of the maximal ideal, so `G_1` is trivial.
+* $`B` is a discrete valuation ring, finite free of rank $`4` over $`A`, and $`t` is a uniformizer
+  of $`B`, so the ramification index is $`e = 1`;
+* the residue field of $`B` is $`k(\sqrt{s}_0, \sqrt{u}_0)`, purely inseparable of degree $`4` over
+  $`k`;
+* the $`A`-algebra automorphisms of $`B` are the four translations $`y \mapsto y + \varepsilon t`,
+  $`z \mapsto z + \delta t` with $`\varepsilon, \delta \in \{0, 1\}`, and form a Klein four-group;
+* every automorphism acts trivially on the residue field, so the inertia group $`G_0` is the whole
+  group, while a nontrivial automorphism moves {forward (full := TauCeti.FierceBiquadratic.y)}`y` or
+  {forward (full := TauCeti.FierceBiquadratic.z)}`z` by $`t`, which does not lie in the square of
+  the maximal ideal, so $`G_1` is trivial.
 
-So the inertia group has order `4` although `e = 1`: the residue field extension is purely
-inseparable of degree `f_ins = 4`, and `|G_0| = e f_ins`. This is a **fierce** extension, one
-whose residue field extension is purely inseparable of degree equal to the degree `[B : A] = 4`,
-and the classical equality `|G_0| = e`, valid when the residue field extension is separable, fails
-for it. The different calculation in the companion module
-`TauCeti.RingTheory.DiscreteValuationRing.FierceBiquadratic.Different` also shows that Hilbert's
-formula `d = ∑ (|G_i| - 1)` needs a separable residue field extension.
+So the inertia group has order $`4` although $`e = 1`: the residue field extension is purely
+inseparable of degree $`f_{\mathrm{ins}} = 4`, and $`|G_0| = e f_{\mathrm{ins}}`. This is a *fierce*
+extension, one whose residue field extension is purely inseparable of degree equal to the degree
+$`[B : A] = 4`, and the classical equality $`|G_0| = e`, valid when the residue field extension is
+separable, fails for it. The different calculation in the companion module
+{module -checked}`TauCeti.RingTheory.DiscreteValuationRing.FierceBiquadratic.Different` also shows
+that Hilbert's formula $`d = \sum (|G_i| - 1)` needs a separable residue field extension.
 
-Each quadratic step is a ring `R[X] ⧸ (g)` with `g` monic with irreducible but inseparable
+Each quadratic step is a ring $`R[X] / (g)` with $`g` monic with irreducible but inseparable
 reduction, and is a discrete valuation ring by
-`Polynomial.Monic.isDiscreteValuationRing_adjoinRoot`.
+{name}`Polynomial.Monic.isDiscreteValuationRing_adjoinRoot`.
 
 ## Main definitions
 
-* `TauCeti.FierceBiquadratic.quadratic t s`: the polynomial `X ^ 2 + t X - s`.
-* `TauCeti.FierceBiquadratic.RingY t s`: the ring `A[y] = A[Y] ⧸ (Y ^ 2 + t Y - s)`.
-* `TauCeti.FierceBiquadratic.RingYZ t s u`: the ring `B = A[y][Z] ⧸ (Z ^ 2 + t Z - u)`.
-* `TauCeti.FierceBiquadratic.y`, `TauCeti.FierceBiquadratic.z`: its generators.
-* `TauCeti.FierceBiquadratic.lift`: the `A`-algebra homomorphism out of `B` determined by roots
-  of the two defining quadratics.
-* `TauCeti.FierceBiquadratic.translateEquiv`: the translation automorphism `y ↦ y + a`,
-  `z ↦ z + b` of `B`, for `a (a + t) = 0` and `b (b + t) = 0`.
+* {forward}`TauCeti.FierceBiquadratic.quadratic` applied to $`t` and $`s`: the polynomial
+  $`X^2 + t X - s`.
+* {forward}`TauCeti.FierceBiquadratic.RingY` applied to $`t` and $`s`: the ring
+  $`A[y] = A[Y] / (Y^2 + t Y - s)`.
+* {forward}`TauCeti.FierceBiquadratic.RingYZ` applied to $`t`, $`s` and $`u`: the ring
+  $`B = A[y][Z] / (Z^2 + t Z - u)`.
+* {forward}`TauCeti.FierceBiquadratic.y`, {forward}`TauCeti.FierceBiquadratic.z`: its generators.
+* {forward}`TauCeti.FierceBiquadratic.lift`: the $`A`-algebra homomorphism out of $`B` determined by
+  roots of the two defining quadratics.
+* {forward}`TauCeti.FierceBiquadratic.translateEquiv`: the translation automorphism
+  $`y \mapsto y + a`, $`z \mapsto z + b` of $`B`, for $`a(a + t) = 0` and $`b(b + t) = 0`.
 
 ## Main results
 
-* `TauCeti.FierceBiquadratic.isDiscreteValuationRing_ringYZ`: `B` is a discrete valuation ring.
-* `TauCeti.FierceBiquadratic.irreducible_algebraMap_ringYZ`: `t` is a uniformizer of `B`.
-* `Module.Free A B` and `Module.Finite A B` instances, and
-  `TauCeti.FierceBiquadratic.finrank_ringYZ`: `B` is finite free of rank `4` over `A`.
-* `TauCeti.FierceBiquadratic.finrank_residueField_ringYZ` and
-  `TauCeti.FierceBiquadratic.isPurelyInseparable_residueField_ringYZ`: the residue field extension
-  is purely inseparable of degree `4`.
-* `TauCeti.FierceBiquadratic.natCard_algEquiv` and
-  `TauCeti.FierceBiquadratic.algEquiv_sq_eq_one`: `Aut_A(B)` has four elements, all involutions.
-* `TauCeti.FierceBiquadratic.isKleinFour_algEquiv`: `Aut_A(B)` is a Klein four-group.
-* `TauCeti.FierceBiquadratic.ramificationGroup_zero_eq_top` and
-  `TauCeti.FierceBiquadratic.ramificationGroup_one_eq_bot`: `G_0 = Aut_A(B)` and `G_1 = 1`.
+* {forward}`TauCeti.FierceBiquadratic.isDiscreteValuationRing_ringYZ`: $`B` is a discrete valuation
+  ring.
+* {forward}`TauCeti.FierceBiquadratic.irreducible_algebraMap_ringYZ`: $`t` is a uniformizer of $`B`.
+* {name}`Module.Free` for $`B` over $`A` and {name}`Module.Finite` for $`B` over $`A` instances, and
+  {forward}`TauCeti.FierceBiquadratic.finrank_ringYZ`: $`B` is finite free of rank $`4` over $`A`.
+* {forward}`TauCeti.FierceBiquadratic.finrank_residueField_ringYZ` and
+  {forward}`TauCeti.FierceBiquadratic.isPurelyInseparable_residueField_ringYZ`: the residue field
+  extension is purely inseparable of degree $`4`.
+* {forward}`TauCeti.FierceBiquadratic.natCard_algEquiv` and
+  {forward}`TauCeti.FierceBiquadratic.algEquiv_sq_eq_one`: $`\operatorname{Aut}_A(B)` has four
+  elements, all involutions.
+* {forward}`TauCeti.FierceBiquadratic.isKleinFour_algEquiv`: $`\operatorname{Aut}_A(B)` is a Klein
+  four-group.
+* {forward}`TauCeti.FierceBiquadratic.ramificationGroup_zero_eq_top` and
+  {forward}`TauCeti.FierceBiquadratic.ramificationGroup_one_eq_bot`:
+  $`G_0 = \operatorname{Aut}_A(B)` and $`G_1 = 1`.
 
 ## References
 
-* I. B. Fesenko, S. V. Vostokov, *Local Fields and Their Extensions*, 2nd ed., AMS, 2002, for
+* I. B. Fesenko, S. V. Vostokov, _Local Fields and Their Extensions_, 2nd ed., AMS, 2002, for
   ferociously ramified extensions, those whose residue field extension is purely inseparable of
   degree equal to the degree of the extension.
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter IV, §1, for the lower ramification
-  groups `G_i = {σ | ∀ x ∈ B, v_B (σ x - x) ≥ i + 1}`.
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter IV, §1, for the lower ramification
+  groups $`G_i = \{\sigma \mid \forall x \in B,\ v_B(\sigma(x) - x) \ge i + 1\}`.
 -/
 
 public section
@@ -93,23 +105,23 @@ namespace TauCeti.FierceBiquadratic
 
 variable {R : Type*} [CommRing R]
 
-/-- The polynomial `X ^ 2 + t X - s`. In a ring of characteristic two without zero divisors, two
-distinct roots differ by `t`, by `TauCeti.sq_add_mul_eq_iff_of_charTwo`. -/
+/-- The polynomial $`X^2 + t X - s`. In a ring of characteristic two without zero divisors, two
+distinct roots differ by {lean}`t`, by {name}`TauCeti.sq_add_mul_eq_iff_of_charTwo`. -/
 noncomputable def quadratic (t s : R) : R[X] := X ^ 2 + C t * X - C s
 
-/-- `X ^ 2 + t X - s` is monic. -/
+/-- $`X^2 + t X - s` is monic. -/
 @[simp]
 theorem monic_quadratic (t s : R) : (quadratic t s).Monic := by
   unfold quadratic
   monicity!
 
-/-- `X ^ 2 + t X - s` has degree `2`. -/
+/-- $`X^2 + t X - s` has degree $`2`. -/
 @[simp]
 theorem natDegree_quadratic [Nontrivial R] (t s : R) : (quadratic t s).natDegree = 2 := by
   unfold quadratic
   compute_degree!
 
-/-- In characteristic two the derivative of `X² + tX - s` is the constant `t`. -/
+/-- In characteristic two the derivative of $`X^2 + tX - s` is the constant {lean}`t`. -/
 @[simp]
 theorem derivative_quadratic [CharP R 2] (t s : R) : derivative (quadratic t s) = C t := by
   simp [quadratic, TauCeti.add_self_eq_zero_of_charTwo R]
@@ -124,8 +136,8 @@ theorem eval₂_quadratic {S : Type*} [CommRing S] (f : R →+* S) (t s : R) (x 
     (quadratic t s).eval₂ f x = x ^ 2 + f t * x - f s := by
   simp [quadratic]
 
-/-- Over a local ring, if `t` lies in the maximal ideal and the residue of `s` is not a square,
-then the reduction of `X ^ 2 + t X - s` is irreducible. -/
+/-- Over a local ring, if {lean}`t` lies in the maximal ideal and the residue of {lean}`s` is not a
+square, then the reduction of $`X^2 + t X - s` is irreducible. -/
 theorem irreducible_map_residue_quadratic [IsLocalRing R] {t s : R} (ht : t ∈ maximalIdeal R)
     (hs : ∀ a : ResidueField R, a ^ 2 ≠ residue R s) :
     Irreducible ((quadratic t s).map (residue R)) := by
@@ -134,10 +146,10 @@ theorem irreducible_map_residue_quadratic [IsLocalRing R] {t s : R} (ht : t ∈ 
 
 variable {A : Type*} [CommRing A]
 
-/-- The ring `A[y] = A[Y] ⧸ (Y ^ 2 + t Y - s)`. -/
+/-- The ring $`A[y] = A[Y] / (Y^2 + t Y - s)`. -/
 abbrev RingY (t s : A) : Type _ := AdjoinRoot (quadratic t s)
 
-/-- The ring `B = A[y, z] = A[y][Z] ⧸ (Z ^ 2 + t Z - u)`, with `y ^ 2 + t y = s` in `A[y]`. -/
+/-- The ring $`B = A[y, z] = A[y][Z] / (Z^2 + t Z - u)`, with $`y^2 + t y = s` in $`A[y]`. -/
 abbrev RingYZ (t s u : A) : Type _ :=
   AdjoinRoot (quadratic (algebraMap A (RingY t s) t) (algebraMap A (RingY t s) u))
 
@@ -145,17 +157,17 @@ section Free
 
 variable {t s u : A}
 
-/-- `A[y]` is free over `A`, with basis `1, y`. -/
+/-- $`A[y]` is free over {lean}`A`, with basis $`1, y`. -/
 instance : Module.Free A (RingY t s) := (monic_quadratic t s).free_adjoinRoot
 
 instance : Module.Finite A (RingY t s) := (monic_quadratic t s).finite_adjoinRoot
 
-/-- `B` is free over `A[y]`, with basis `1, z`. -/
+/-- $`B` is free over $`A[y]`, with basis $`1, z`. -/
 instance : Module.Free (RingY t s) (RingYZ t s u) := (monic_quadratic _ _).free_adjoinRoot
 
 instance : Module.Finite (RingY t s) (RingYZ t s u) := (monic_quadratic _ _).finite_adjoinRoot
 
-/-- `B` is free over `A`, with basis `1, y, z, y z`. -/
+/-- $`B` is free over {lean}`A`, with basis $`1, y, z, y z`. -/
 instance : Module.Free A (RingYZ t s u) := .trans (S := RingY t s)
 
 instance : Module.Finite A (RingYZ t s u) := .trans (RingY t s) _
@@ -166,13 +178,13 @@ section Generators
 
 variable (t s u : A)
 
-/-- The generator `y` of `B = A[y, z]`, with `y ^ 2 + t y = s`. -/
+/-- The generator {name}`y` of $`B = A[y, z]`, with $`y^2 + t y = s`. -/
 noncomputable def y : RingYZ t s u := algebraMap (RingY t s) (RingYZ t s u) (AdjoinRoot.root _)
 
-/-- The generator `z` of `B = A[y, z]`, with `z ^ 2 + t z = u`. -/
+/-- The generator {name}`z` of $`B = A[y, z]`, with $`z^2 + t z = u`. -/
 noncomputable def z : RingYZ t s u := AdjoinRoot.root _
 
-/-- `y` is a root of `Y ^ 2 + t Y - s`. -/
+/-- {name}`y` is a root of $`Y^2 + t Y - s`. -/
 theorem y_sq_add_mul_y :
     y t s u ^ 2 + algebraMap A (RingYZ t s u) t * y t s u = algebraMap A (RingYZ t s u) s := by
   have h := AdjoinRoot.eval₂_root (quadratic t s)
@@ -180,7 +192,7 @@ theorem y_sq_add_mul_y :
   simpa [y, ← AdjoinRoot.algebraMap_eq, ← IsScalarTower.algebraMap_apply] using
     congr(algebraMap (RingY t s) (RingYZ t s u) $h)
 
-/-- `z` is a root of `Z ^ 2 + t Z - u`. -/
+/-- {name}`z` is a root of $`Z^2 + t Z - u`. -/
 theorem z_sq_add_mul_z :
     z t s u ^ 2 + algebraMap A (RingYZ t s u) t * z t s u = algebraMap A (RingYZ t s u) u := by
   have h := AdjoinRoot.eval₂_root
@@ -188,7 +200,7 @@ theorem z_sq_add_mul_z :
   rw [eval₂_quadratic, sub_eq_zero] at h
   simpa [z, ← AdjoinRoot.algebraMap_eq, ← IsScalarTower.algebraMap_apply] using h
 
-/-- `B = A[y, z]` is generated by `y` and `z` as an `A`-algebra. -/
+/-- $`B = A[y, z]` is generated by {name}`y` and {name}`z` as an {lean}`A`-algebra. -/
 theorem adjoin_y_z : Algebra.adjoin A {y t s u, z t s u} = ⊤ := by
   have := Algebra.adjoin_eq_adjoin_union (R := A) {AdjoinRoot.root (quadratic t s)}
     {z t s u} AdjoinRoot.adjoinRoot_eq_top
@@ -196,14 +208,15 @@ theorem adjoin_y_z : Algebra.adjoin A {y t s u, z t s u} = ⊤ := by
     Set.singleton_union] at this
   exact this.symm
 
-/-- Two `A`-algebra homomorphisms out of `B = A[y, z]` agreeing on `y` and `z` are equal. -/
+/-- Two {lean}`A`-algebra homomorphisms out of $`B = A[y, z]` agreeing on {name}`y` and {name}`z`
+are equal. -/
 theorem algHom_ext {C : Type*} [Semiring C] [Algebra A C] {f g : RingYZ t s u →ₐ[A] C}
     (hy : f (y t s u) = g (y t s u)) (hz : f (z t s u) = g (z t s u)) : f = g :=
   AlgHom.ext_of_adjoin_eq_top (adjoin_y_z t s u) (by rintro _ (rfl | rfl) <;> assumption)
 
-/-- The `A`-algebra homomorphism `B → C` with `y ↦ y'` and `z ↦ z'`, for a root `y'` of
-`Y ^ 2 + t Y - s` and a root `z'` of `Z ^ 2 + t Z - u` in a commutative `A`-algebra `C`. It is
-unique by `algHom_ext`. -/
+/-- The {lean}`A`-algebra homomorphism $`B \to C` with $`y \mapsto y'` and $`z \mapsto z'`, for a
+root {lean}`y'` of $`Y^2 + t Y - s` and a root {lean}`z'` of $`Z^2 + t Z - u` in a commutative
+{lean}`A`-algebra {name}`C`. It is unique by {name}`algHom_ext`. -/
 noncomputable def lift {C : Type*} [CommRing C] [Algebra A C] (y' z' : C)
     (hy : y' ^ 2 + algebraMap A C t * y' = algebraMap A C s)
     (hz : z' ^ 2 + algebraMap A C t * z' = algebraMap A C u) : RingYZ t s u →ₐ[A] C :=
@@ -222,7 +235,7 @@ theorem lift_z {C : Type*} [CommRing C] [Algebra A C] (y' z' : C) (hy hz) :
     lift t s u y' z' hy hz (z t s u) = z' :=
   AdjoinRoot.liftAlgHom_root _ _ _ _
 
-/-- `B` is free of rank `4` over `A`. -/
+/-- $`B` is free of rank $`4` over {lean}`A`. -/
 theorem finrank_ringYZ [Nontrivial A] : Module.finrank A (RingYZ t s u) = 4 := by
   have : Nontrivial (RingY t s) := (AdjoinRoot.nontrivial_iff_of_monic (monic_quadratic t s)).mpr
     (by rw [degree_eq_natDegree (monic_quadratic t s).ne_zero, natDegree_quadratic]; decide)
@@ -234,8 +247,8 @@ theorem finrank_ringYZ [Nontrivial A] : Module.finrank A (RingYZ t s u) = 4 := b
 
 variable [CharP A 2]
 
-/-- Every square in `B` is congruent to an element of `A` modulo `t`: in characteristic two,
-squaring is additive, and `y ^ 2 ≡ s`, `z ^ 2 ≡ u`. -/
+/-- Every square in $`B` is congruent to an element of {lean}`A` modulo {lean}`t`: in characteristic
+two, squaring is additive, and $`y^2 \equiv s`, $`z^2 \equiv u`. -/
 theorem exists_sq_sub_algebraMap_mem_span (x : RingYZ t s u) :
     ∃ a : A, x ^ 2 - algebraMap A _ a ∈ Ideal.span {algebraMap A (RingYZ t s u) t} := by
   set I := Ideal.span {algebraMap A (RingYZ t s u) t}
@@ -269,8 +282,8 @@ theorem exists_sq_sub_algebraMap_mem_span (x : RingYZ t s u) :
     Algebra.adjoin_le (Set.insert_subset_iff.mpr ⟨hy, Set.singleton_subset_iff.mpr hz⟩)
   exact this ((adjoin_y_z t s u).symm ▸ Algebra.mem_top)
 
-/-- In characteristic two, if `x` is a root of `X ^ 2 + t X - r` and `a (a + t) = 0`, then
-`x + a` is again a root. -/
+/-- In characteristic two, if {lean}`x` is a root of $`X^2 + t X - r` and $`a(a + t) = 0`, then
+$`x + a` is again a root. -/
 private theorem add_algebraMap_sq_add_mul {x : RingYZ t s u} {r a : A}
     (hx : x ^ 2 + algebraMap A _ t * x = algebraMap A _ r) (ha : a * (a + t) = 0) :
     (x + algebraMap A _ a) ^ 2 + algebraMap A _ t * (x + algebraMap A _ a) = algebraMap A _ r := by
@@ -278,8 +291,9 @@ private theorem add_algebraMap_sq_add_mul {x : RingYZ t s u} {r a : A}
     rw [← map_add, ← map_mul, ha, map_zero]
   linear_combination hx + ha' + TauCeti.add_self_eq_zero_of_charTwo A (x * algebraMap A _ a)
 
-/-- In characteristic two, `y ↦ y + a`, `z ↦ z + b` defines an `A`-algebra endomorphism of `B`
-when `a (a + t) = 0` and `b (b + t) = 0`, that is when `y + a` and `z + b` are again roots. -/
+/-- In characteristic two, $`y \mapsto y + a`, $`z \mapsto z + b` defines an {lean}`A`-algebra
+endomorphism of $`B` when $`a(a + t) = 0` and $`b(b + t) = 0`, that is when $`y + a` and $`z + b`
+are again roots. -/
 private noncomputable def translate (a b : A) (ha : a * (a + t) = 0) (hb : b * (b + t) = 0) :
     RingYZ t s u →ₐ[A] RingYZ t s u :=
   lift t s u (y t s u + algebraMap A _ a) (z t s u + algebraMap A _ b)
@@ -294,10 +308,11 @@ private theorem translate_z (a b : A) (ha hb) :
     translate t s u a b ha hb (z t s u) = z t s u + algebraMap A _ b :=
   lift_z ..
 
-/-- The `A`-algebra automorphism `y ↦ y + a`, `z ↦ z + b` of `B`, when `a (a + t) = 0` and
-`b (b + t) = 0`. In characteristic two it is an involution. Taking `a, b ∈ {0, t}` translates
-each generator by `0` or `t`; these four choices give distinct automorphisms when `t` is nonzero
-in `B`, as under the hypotheses of `natCard_algEquiv`. -/
+/-- The {lean}`A`-algebra automorphism $`y \mapsto y + a`, $`z \mapsto z + b` of $`B`, when
+$`a(a + t) = 0` and $`b(b + t) = 0`. In characteristic two it is an involution. Taking
+$`a, b \in \{0, t\}` translates each generator by $`0` or {lean}`t`; these four choices give
+distinct automorphisms when {lean}`t` is nonzero in $`B`, as under the hypotheses of
+{forward}`natCard_algEquiv`. -/
 noncomputable def translateEquiv (a b : A) (ha : a * (a + t) = 0)
     (hb : b * (b + t) = 0) : RingYZ t s u ≃ₐ[A] RingYZ t s u :=
   have h : (translate t s u a b ha hb).comp (translate t s u a b ha hb) = .id A _ :=
@@ -321,8 +336,8 @@ section PurelyInseparable
 
 variable [IsLocalRing A] [CharP A 2] {t s u : A}
 
-/-- **The residue field extension is purely inseparable**: the square of every element of `B` is
-congruent to an element of `A` modulo `t`. -/
+/-- *The residue field extension is purely inseparable*: the square of every element of $`B` is
+congruent to an element of {lean}`A` modulo {lean}`t`. -/
 theorem isPurelyInseparable_residueField_ringYZ (ht : t ∈ maximalIdeal A)
     [IsLocalRing (RingYZ t s u)] :
     IsPurelyInseparable (ResidueField A) (ResidueField (RingYZ t s u)) := by
@@ -338,7 +353,7 @@ theorem isPurelyInseparable_residueField_ringYZ (ht : t ∈ maximalIdeal A)
 
 end PurelyInseparable
 
-/-! ### `B` is a local ring with residue field of degree `4` -/
+/-! ### $`B` is a local ring with residue field of degree $`4` -/
 
 section LocalRing
 
@@ -352,11 +367,11 @@ private theorem isLocalRing_ringY : IsLocalRing (RingY t s) :=
 variable (hu : ∀ a b : ResidueField A, a ^ 2 + residue A s * b ^ 2 ≠ residue A u)
 include hu
 
-/-- The residue of `u` is not a square in the residue field of `A[y]`: a square there is the
-residue of `(a + b y) ^ 2 = a ^ 2 + s b ^ 2 + (2 a b - t b ^ 2) y`. Since the residue of `y` is not
-in the residue field of `A`, a square equal to the residue of `u` has `2 a b = 0` in the residue
-field, so `u` is the residue of `a ^ 2 + s b ^ 2`, contradicting `hu`.
-So the second quadratic has irreducible reduction. -/
+/-- The residue of {lean}`u` is not a square in the residue field of $`A[y]`: a square there is the
+residue of $`(a + b y)^2 = a^2 + s b^2 + (2 a b - t b^2) y`. Since the residue of {name}`y` is not
+in the residue field of {lean}`A`, a square equal to the residue of {lean}`u` has $`2 a b = 0` in
+the residue field, so {lean}`u` is the residue of $`a^2 + s b^2`, contradicting {lean}`hu`. So the
+second quadratic has irreducible reduction. -/
 private theorem irreducible_map_residue_quadratic_ringYZ [IsLocalRing (RingY t s)] :
     Irreducible ((quadratic (algebraMap A (RingY t s) t) (algebraMap A (RingY t s) u)).map
       (residue (RingY t s))) := by
@@ -403,13 +418,13 @@ private theorem irreducible_map_residue_quadratic_ringYZ [IsLocalRing (RingY t s
       linear_combination hc
     rw [map_pow, ← hρ', hρ]
 
-/-- `B` is a local ring. -/
+/-- $`B` is a local ring. -/
 theorem isLocalRing_ringYZ : IsLocalRing (RingYZ t s u) :=
   have := isLocalRing_ringY ht hs
   (monic_quadratic _ _).isLocalRing_adjoinRoot (irreducible_map_residue_quadratic_ringYZ ht hs hu)
 
-/-- The maximal ideal of `A` generates the maximal ideal of `B`, so `B / 𝔪_A B` is the residue
-field of `B`; when `t` is a uniformizer of `A`, this is `B / t B`. -/
+/-- The maximal ideal of {lean}`A` generates the maximal ideal of $`B`, so $`B / \mathfrak{m}_A B`
+is the residue field of $`B`; when {lean}`t` is a uniformizer of {lean}`A`, this is $`B / t B`. -/
 theorem maximalIdeal_ringYZ [IsLocalRing (RingYZ t s u)] :
     maximalIdeal (RingYZ t s u) = (maximalIdeal A).map (algebraMap A (RingYZ t s u)) := by
   have := isLocalRing_ringY ht hs
@@ -417,7 +432,7 @@ theorem maximalIdeal_ringYZ [IsLocalRing (RingYZ t s u)] :
     AdjoinRoot.maximalIdeal_eq_map (irreducible_map_residue_quadratic ht hs), Ideal.map_map,
     ← IsScalarTower.algebraMap_eq]
 
-/-- **The residue field of `B` has degree `4` over that of `A`.** -/
+/-- *The residue field of $`B` has degree $`4` over that of {lean}`A`.* -/
 theorem finrank_residueField_ringYZ [IsLocalRing (RingYZ t s u)] :
     Module.finrank (ResidueField A) (ResidueField (RingYZ t s u)) = 4 := by
   rw [IsLocalRing.finrank_residueField_eq_finrank (maximalIdeal_ringYZ ht hs hu).symm,
@@ -425,7 +440,7 @@ theorem finrank_residueField_ringYZ [IsLocalRing (RingYZ t s u)] :
 
 end LocalRing
 
-/-! ### `B` is a discrete valuation ring with uniformizer `t` -/
+/-! ### $`B` is a discrete valuation ring with uniformizer $`t` -/
 
 section DiscreteValuationRing
 
@@ -436,7 +451,7 @@ section Step
 variable (ht : t ∈ maximalIdeal A) (hs : ∀ a : ResidueField A, a ^ 2 ≠ residue A s)
 include ht hs
 
-/-- `A[y]` is a domain and a discrete valuation ring. -/
+/-- $`A[y]` is a domain and a discrete valuation ring. -/
 private theorem isDiscreteValuationRing_ringY :
     ∃ _ : IsDomain (RingY t s), IsDiscreteValuationRing (RingY t s) :=
   have := (monic_quadratic t s).isDomain_adjoinRoot (irreducible_map_residue_quadratic ht hs)
@@ -446,13 +461,13 @@ private theorem isDiscreteValuationRing_ringY :
 variable (hu : ∀ a b : ResidueField A, a ^ 2 + residue A s * b ^ 2 ≠ residue A u)
 include hu
 
-/-- `B` is a domain. -/
+/-- $`B` is a domain. -/
 theorem isDomain_ringYZ : IsDomain (RingYZ t s u) := by
   obtain ⟨_, _⟩ := isDiscreteValuationRing_ringY ht hs
   exact (monic_quadratic _ _).isDomain_adjoinRoot
     (irreducible_map_residue_quadratic_ringYZ ht hs hu)
 
-/-- `B` is a discrete valuation ring. -/
+/-- $`B` is a discrete valuation ring. -/
 theorem isDiscreteValuationRing_ringYZ [IsDomain (RingYZ t s u)] :
     IsDiscreteValuationRing (RingYZ t s u) := by
   obtain ⟨_, _⟩ := isDiscreteValuationRing_ringY ht hs
@@ -461,7 +476,7 @@ theorem isDiscreteValuationRing_ringYZ [IsDomain (RingYZ t s u)] :
 
 end Step
 
-/-- **`t` is a uniformizer of `B`**: the extension `A → B` has ramification index one. -/
+/-- *{lean}`t` is a uniformizer of $`B`*: the extension $`A \to B` has ramification index one. -/
 theorem irreducible_algebraMap_ringYZ (ht : Irreducible t)
     (hs : ∀ a : ResidueField A, a ^ 2 ≠ residue A s)
     (hu : ∀ a b : ResidueField A, a ^ 2 + residue A s * b ^ 2 ≠ residue A u) :
@@ -486,8 +501,8 @@ variable (ht : t ∈ maximalIdeal A) (hs : ∀ a : ResidueField A, a ^ 2 ≠ res
   (hu : ∀ a b : ResidueField A, a ^ 2 + residue A s * b ^ 2 ≠ residue A u)
 include ht hs hu
 
-/-- An `A`-algebra automorphism of `B` moves a root of `X ^ 2 + t X - r`, with `r ∈ A`, by `0`
-or by `t`, since these are the two roots in the domain `B`. -/
+/-- An {lean}`A`-algebra automorphism of $`B` moves a root of $`X^2 + t X - r`, with $`r \in A`, by
+$`0` or by {lean}`t`, since these are the two roots in the domain $`B`. -/
 private theorem algEquiv_apply_eq_or_eq_add (σ : RingYZ t s u ≃ₐ[A] RingYZ t s u)
     {x : RingYZ t s u} {r : A}
     (hx : x ^ 2 + algebraMap A (RingYZ t s u) t * x = algebraMap A (RingYZ t s u) r) :
@@ -496,19 +511,20 @@ private theorem algEquiv_apply_eq_or_eq_add (σ : RingYZ t s u ≃ₐ[A] RingYZ 
   have := CharP.of_ringHom_of_ne_zero (algebraMap A (RingYZ t s u)) 2 two_ne_zero
   exact (TauCeti.sq_add_mul_eq_iff_of_charTwo hx).mp (by simpa using congr(σ $hx))
 
-/-- Every `A`-algebra automorphism of `B` moves `y` by `0` or by `t`: these are the two roots of
-`Y ^ 2 + t Y - s` in the domain `B`. -/
+/-- Every {lean}`A`-algebra automorphism of $`B` moves {name}`y` by $`0` or by {lean}`t`: these are
+the two roots of $`Y^2 + t Y - s` in the domain $`B`. -/
 theorem algEquiv_apply_y (σ : RingYZ t s u ≃ₐ[A] RingYZ t s u) :
     σ (y t s u) = y t s u ∨ σ (y t s u) = y t s u + algebraMap A _ t :=
   algEquiv_apply_eq_or_eq_add ht hs hu σ (y_sq_add_mul_y t s u)
 
-/-- Every `A`-algebra automorphism of `B` moves `z` by `0` or by `t`. -/
+/-- Every {lean}`A`-algebra automorphism of $`B` moves {name}`z` by $`0` or by {lean}`t`. -/
 theorem algEquiv_apply_z (σ : RingYZ t s u ≃ₐ[A] RingYZ t s u) :
     σ (z t s u) = z t s u ∨ σ (z t s u) = z t s u + algebraMap A _ t :=
   algEquiv_apply_eq_or_eq_add ht hs hu σ (z_sq_add_mul_z t s u)
 
-/-- **Every `A`-algebra automorphism of `B` is an involution**: it moves `y` and `z` by `0` or by
-`t`, and in characteristic two moving by `t` twice is the identity. -/
+/-- *Every {lean}`A`-algebra automorphism of $`B` is an involution*: it moves {name}`y` and
+{name}`z` by $`0` or by {lean}`t`, and in characteristic two moving by {lean}`t` twice is the
+identity. -/
 theorem algEquiv_sq_eq_one (σ : RingYZ t s u ≃ₐ[A] RingYZ t s u) : σ ^ 2 = 1 := by
   have hinv {x : RingYZ t s u} (hx : σ x = x ∨ σ x = x + algebraMap A _ t) : σ (σ x) = x := by
     rcases hx with h | h
@@ -518,8 +534,8 @@ theorem algEquiv_sq_eq_one (σ : RingYZ t s u ≃ₐ[A] RingYZ t s u) : σ ^ 2 =
     (by simpa [sq] using hinv (algEquiv_apply_y ht hs hu σ))
     (by simpa [sq] using hinv (algEquiv_apply_z ht hs hu σ))
 
-/-- **The inertia group is everything**: every `A`-algebra automorphism of `B` acts trivially on
-the residue field, since it moves the generators by multiples of `t`. -/
+/-- *The inertia group is everything*: every {lean}`A`-algebra automorphism of $`B` acts trivially
+on the residue field, since it moves the generators by multiples of {lean}`t`. -/
 theorem ramificationGroup_zero_eq_top [IsLocalRing (RingYZ t s u)] :
     IsLocalRing.ramificationGroup (RingYZ t s u ≃ₐ[A] RingYZ t s u) (RingYZ t s u) 0 = ⊤ := by
   have hT : algebraMap A (RingYZ t s u) t ∈ maximalIdeal _ := map_nonunit _ _ ht
@@ -535,9 +551,10 @@ variable (ht : Irreducible t) (hs : ∀ a : ResidueField A, a ^ 2 ≠ residue A 
   (hu : ∀ a b : ResidueField A, a ^ 2 + residue A s * b ^ 2 ≠ residue A u)
 include ht hs hu
 
-/-- **`B` has exactly four `A`-algebra automorphisms**, the translations `y ↦ y + ε t`,
-`z ↦ z + δ t` with `ε, δ ∈ {0, 1}`: an automorphism is determined by the images of `y` and `z`,
-which are `y` or `y + t`, and `z` or `z + t`, and all four choices occur by `translateEquiv`. -/
+/-- *$`B` has exactly four {lean}`A`-algebra automorphisms*, the translations
+$`y \mapsto y + \varepsilon t`, $`z \mapsto z + \delta t` with $`\varepsilon, \delta \in \{0, 1\}`:
+an automorphism is determined by the images of {name}`y` and {name}`z`, which are {name}`y` or
+$`y + t`, and {name}`z` or $`z + t`, and all four choices occur by {name}`translateEquiv`. -/
 theorem natCard_algEquiv : Nat.card (RingYZ t s u ≃ₐ[A] RingYZ t s u) = 4 := by
   have hmem := (mem_maximalIdeal t).mpr ht.not_isUnit
   have hT0 := (irreducible_algebraMap_ringYZ ht hs hu).ne_zero
@@ -568,8 +585,9 @@ theorem natCard_algEquiv : Nat.card (RingYZ t s u ≃ₐ[A] RingYZ t s u) = 4 :=
   rw [← Set.ncard_range_of_injective hF, hrange, Set.ncard_prod, Set.ncard_pair (hne Y),
     Set.ncard_pair (hne Z)]
 
-/-- **The `A`-algebra automorphisms of `B` form a Klein four-group**, made of the translations
-`y ↦ y + ε t`, `z ↦ z + δ t` with `ε, δ ∈ {0, 1}`. -/
+/-- *The {lean}`A`-algebra automorphisms of $`B` form a Klein four-group*, made of the translations
+$`y \mapsto y + \varepsilon t`, $`z \mapsto z + \delta t` with $`\varepsilon, \delta \in \{0, 1\}`.
+-/
 theorem isKleinFour_algEquiv : IsKleinFour (RingYZ t s u ≃ₐ[A] RingYZ t s u) := by
   have hcard := natCard_algEquiv ht hs hu
   have : Finite (RingYZ t s u ≃ₐ[A] RingYZ t s u) := Nat.finite_of_card_ne_zero (by omega)
@@ -578,8 +596,9 @@ theorem isKleinFour_algEquiv : IsKleinFour (RingYZ t s u ≃ₐ[A] RingYZ t s u)
   exact ⟨hcard, (Monoid.exponent_eq_prime_iff Nat.prime_two).mpr fun σ hσ ↦
     orderOf_eq_prime (algEquiv_sq_eq_one ((mem_maximalIdeal t).mpr ht.not_isUnit) hs hu σ) hσ⟩
 
-/-- **The first ramification group is trivial**: a nontrivial automorphism moves `y` or `z` by
-the uniformizer `t`, which does not lie in the square of the maximal ideal of `B`. -/
+/-- *The first ramification group is trivial*: a nontrivial automorphism moves {name}`y` or
+{name}`z` by the uniformizer {lean}`t`, which does not lie in the square of the maximal ideal of
+$`B`. -/
 theorem ramificationGroup_one_eq_bot [IsLocalRing (RingYZ t s u)] :
     IsLocalRing.ramificationGroup (RingYZ t s u ≃ₐ[A] RingYZ t s u) (RingYZ t s u) 1 = ⊥ := by
   have hmem := (mem_maximalIdeal t).mpr ht.not_isUnit

@@ -7,35 +7,41 @@ module
 
 public import TauCeti.RingTheory.DiscreteValuationRing.Uniformizer
 public import TauCeti.RingTheory.LocalRing.UnitFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformizer coordinates on the unit filtration of a discrete valuation ring
 
-Let `S` be a discrete valuation ring with maximal ideal `𝔪` and residue field `k`. Fixing a
-uniformizer `π` identifies each positive graded piece `U_{n+1} / U_{n+2}` of
-`TauCeti.IsLocalRing.unitFiltration` with the additive group of `k`: the class of a principal unit
-`u` with `(u : S) - 1 = y * π ^ (n + 1)` is sent to `residue S y`. If `π' = π * a` for a unit `a`,
-the coordinate relative to `π` equals `(residue S a) ^ (n + 1)` times the coordinate relative to
-`π'` (equivalently, replacing `π` by `π'` divides the coordinate by `(residue S a) ^ (n + 1)`).
+Let $`S` be a discrete valuation ring with maximal ideal $`\mathfrak{m}` and residue field $`k`.
+Fixing a uniformizer $`\pi` identifies each positive graded piece $`U_{n+1} / U_{n+2}` of
+{name}`TauCeti.IsLocalRing.unitFiltration` with the additive group of $`k`: the class of a principal
+unit $`u` with $`(u : S) - 1 = y \cdot \pi^{n + 1}` is sent to $`\operatorname{residue}(S, y)`. If
+$`\pi' = \pi \cdot a` for a unit $`a`, the coordinate relative to $`\pi` equals
+$`\operatorname{residue}(S, a)^{n + 1}` times the coordinate relative to $`\pi'` (equivalently,
+replacing $`\pi` by $`\pi'` divides the coordinate by $`\operatorname{residue}(S, a)^{n + 1}`).
 
 ## Main definitions
 
-* `TauCeti.IsDiscreteValuationRing.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer`:
-  the additive isomorphism `Additive (UnitFiltrationGraded S (n + 1)) ≃+ ResidueField S`
-  determined by a uniformizer `π`.
+* {forward}`TauCeti.IsDiscreteValuationRing.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer`:
+  the additive isomorphism
+  $`\operatorname{Additive}(\operatorname{UnitFiltrationGraded}(S, n + 1)) \simeq_{+} \operatorname{ResidueField}(S)`
+  determined by a uniformizer $`\pi`.
 
 ## Main results
 
-* `TauCeti.IsDiscreteValuationRing.mem_unitFiltration_iff_mul_irreducible_mem`: membership in
-  `U_i` read after multiplying `(u : S) - 1` by a uniformizer.
-* `unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_eq_residue` and
-  `unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_change` (in
-  `TauCeti.IsDiscreteValuationRing`): explicit representative evaluation and
-  change-of-uniformizer scaling.
+* {forward}`TauCeti.IsDiscreteValuationRing.mem_unitFiltration_iff_mul_irreducible_mem`: membership
+  in $`U_i` read after multiplying $`(u : S) - 1` by a uniformizer.
+* {forward (full := TauCeti.IsDiscreteValuationRing.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_eq_residue)}`unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_eq_residue`
+  and
+  {forward (full := TauCeti.IsDiscreteValuationRing.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_change)}`unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_change`
+  (in TauCeti.IsDiscreteValuationRing): explicit representative evaluation and change-of-uniformizer
+  scaling.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
 -/
 
 public section
@@ -46,17 +52,17 @@ namespace TauCeti.IsDiscreteValuationRing
 
 variable {S : Type*} [CommRing S] [IsDomain S] [_root_.IsDiscreteValuationRing S]
 
-/-- A unit `u` lies in `unitFiltration S i` if and only if `((u : S) - 1) * ϖ ∈ 𝔪 ^ (i + 1)` for a
-uniformizer `ϖ`. -/
+/-- A unit {lean}`u` lies in {lean}`unitFiltration S i` if and only if
+$`((u : S) - 1) \cdot \varpi \in \mathfrak{m}^{i + 1}` for a uniformizer {lean}`ϖ`. -/
 theorem mem_unitFiltration_iff_mul_irreducible_mem {ϖ : S} (hϖ : Irreducible ϖ) {i : ℕ} {u : Sˣ} :
     u ∈ unitFiltration S i ↔ ((u : S) - 1) * ϖ ∈ maximalIdeal S ^ (i + 1) := by
   rw [mem_unitFiltration_iff, hϖ.maximalIdeal_eq, Ideal.span_singleton_pow,
     Ideal.span_singleton_pow, Ideal.mem_span_singleton, Ideal.mem_span_singleton, pow_succ,
     mul_dvd_mul_iff_right hϖ.ne_zero]
 
-/-- Fixing a uniformizer `π` identifies the `n`-th positive graded piece `U_{n+1} / U_{n+2}` of
-the unit filtration with the additive residue field, sending the class of `u` with
-`(u : S) - 1 = y * π ^ (n + 1)` to `residue S y`. -/
+/-- Fixing a uniformizer {lean}`π` identifies the {lean}`n`-th positive graded piece
+$`U_{n+1} / U_{n+2}` of the unit filtration with the additive residue field, sending the class of
+$`u` with $`(u : S) - 1 = y \cdot \pi^{n + 1}` to $`\operatorname{residue}(S, y)`. -/
 noncomputable def unitFiltrationGradedSuccEquivResidueFieldOfUniformizer (n : ℕ) (π : S)
     (hπ : Irreducible π) :
     Additive (UnitFiltrationGraded S (n + 1)) ≃+ ResidueField S :=
@@ -64,8 +70,8 @@ noncomputable def unitFiltrationGradedSuccEquivResidueFieldOfUniformizer (n : �
     (AddEquiv.additiveMultiplicative _).trans <|
       (residueFieldEquivMaximalIdealGradedOfUniformizer π hπ (n + 1)).symm.toAddEquiv
 
-/-- Multiplying the uniformizer coordinate of `u` by `π ^ (n + 1)` recovers the class of
-`(u : S) - 1` in `𝔪 ^ (n + 1) ⧸ (𝔪 • ⊤)`. -/
+/-- Multiplying the uniformizer coordinate of {lean}`u` by $`\pi^{n + 1}` recovers the class of
+$`(u : S) - 1` in $`\mathfrak{m}^{n + 1} / (\mathfrak{m} \cdot \top)`. -/
 @[simp]
 theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk (n : ℕ) (π : S)
     (hπ : Irreducible π) (u : unitFiltration S (n + 1)) :
@@ -78,8 +84,8 @@ theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk (n : ℕ
     unitFiltrationGradedSuccEquivMaximalIdealGraded_mk]
   exact LinearEquiv.apply_symm_apply _ _
 
-/-- If `(u : S) - 1 = y * π ^ (n + 1)`, then the uniformizer coordinate of the class of `u` in
-`U_{n+1} / U_{n+2}` is `residue S y`. -/
+/-- If $`(u : S) - 1 = y \cdot \pi^{n + 1}`, then the uniformizer coordinate of the class of
+{lean}`u` in $`U_{n+1} / U_{n+2}` is {lean}`residue S y`. -/
 theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_eq_residue (n : ℕ) (π : S)
     (hπ : Irreducible π) (u : unitFiltration S (n + 1)) (y : S)
     (hy : ((u : Sˣ) : S) - 1 = y * π ^ (n + 1)) :
@@ -91,9 +97,10 @@ theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_eq_residue (n : �
     residueFieldEquivMaximalIdealGradedOfUniformizer_mk]
   exact congrArg Submodule.Quotient.mk (Subtype.ext hy)
 
-/-- If `π' = π * a`, the positive-depth unit-filtration coordinate relative to `π` equals
-`(residue S a) ^ (n + 1)` times the coordinate relative to `π'` (equivalently, replacing `π` by
-`π'` divides the coordinate by `(residue S a) ^ (n + 1)`). -/
+/-- If $`\pi' = \pi \cdot a`, the positive-depth unit-filtration coordinate relative to {lean}`π`
+equals $`\operatorname{residue}(S, a)^{n + 1}` times the coordinate relative to {lean}`π'`
+(equivalently, replacing {lean}`π` by {lean}`π'` divides the coordinate by
+$`\operatorname{residue}(S, a)^{n + 1}`). -/
 theorem unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_change (n : ℕ) (π π' : S)
     (hπ : Irreducible π) (hπ' : Irreducible π')
     (x : Additive (UnitFiltrationGraded S (n + 1))) :

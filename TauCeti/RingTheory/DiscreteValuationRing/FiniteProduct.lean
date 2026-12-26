@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.DiscreteValuationRing.TamelyRamified
 public import TauCeti.RingTheory.IntegralClosure.Pi
 import Mathlib.RingTheory.Etale.Pi
 
+set_option doc.verso true
+
 /-!
 # Unramified finite products of field extensions
 

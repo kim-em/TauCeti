@@ -10,25 +10,30 @@ public import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.Algebra
 import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard étale algebras and quotients of the base
 
-Let `P` be a standard étale pair over a ring `A`, let `J` be an ideal of `A`, and suppose the
-generator of `P.Ring` is congruent to an element `a` of `A` modulo the extended ideal. Then
-`P.Ring` has the same closed fibre as `A`, that is, the canonical map
-`A ⧸ J → P.Ring ⧸ J P.Ring` is bijective, if and only if the defining equations of `P` hold
-modulo `J` at `a` (`StandardEtalePair.algebraMap_quotient_bijective_iff_hasMap`).
+Let $`P` be a standard étale pair over a ring $`A`, let $`J` be an ideal of $`A`, and suppose the
+generator of {name}`StandardEtalePair.Ring` of $`P` is congruent to an element $`a` of $`A`
+modulo the extended ideal. Then this algebra has the same closed fibre as $`A`, that is, the
+canonical map $`A / J \to \operatorname{Ring}(P) / J \operatorname{Ring}(P)` is bijective, if
+and only if the defining equations of $`P` hold modulo $`J` at $`a`
+({forward}`StandardEtalePair.algebraMap_quotient_bijective_iff_hasMap`).
 
-A standard étale algebra `B` over a quotient `A = S ⧸ I` lifts to a flat `S`-algebra `C` with
-`C ⧸ I C ≅ B` (`TauCeti.exists_flat_lift_of_isStandardEtale`): if `B = (A[X] ⧸ (f))[1/g]` with `f`
-monic, lift `f` to a monic polynomial `F` and `g` to a polynomial `G` over `S`, and take
-`C = (S[X] ⧸ (F))[1/G]`. The surjection `C → B` has kernel `I C`, and flatness of `C` over `S`
-identifies its conormal module as `I C/(I C)² ≃ B ⊗[A] I/I²`.
+A standard étale algebra $`B` over a quotient $`A = S / I` lifts to a flat $`S`-algebra $`C` with
+$`C / I C \cong B` ({forward}`TauCeti.exists_flat_lift_of_isStandardEtale`): if
+$`B = (A[X] / (f))[1/g]` with $`f` monic, lift $`f` to a monic polynomial $`F` and $`g` to a
+polynomial $`G` over $`S`, and take $`C = (S[X] / (F))[1/G]`. The surjection $`C \to B` has kernel
+$`I C`, and flatness of $`C` over $`S` identifies its conormal module as
+$`I C/(I C)^2 \simeq B \otimes_{A} I/I^2`.
 
 ## References
 
-* Mathlib's `Mathlib.RingTheory.Etale.StandardEtale`, for `StandardEtalePair` and its
+* Mathlib's {module}`Mathlib.RingTheory.Etale.StandardEtale`, for {name}`StandardEtalePair` and its
   universal mapping API.
 -/
 
@@ -38,9 +43,9 @@ namespace StandardEtalePair
 
 variable {A : Type*} [CommRing A]
 
-/-- If the generator of a standard étale algebra is congruent to an element `a` of the base
-modulo the extended ideal of `J`, then the algebra has the same closed fibre as its base along `J`
-if and only if its defining equations hold modulo `J` at `a`. -/
+/-- If the generator of a standard étale algebra is congruent to an element {lean}`a` of the base
+modulo the extended ideal of {lean}`J`, then the algebra has the same closed fibre as its base along
+{lean}`J` if and only if its defining equations hold modulo {lean}`J` at {lean}`a`. -/
 theorem algebraMap_quotient_bijective_iff_hasMap (P : StandardEtalePair A) (J : Ideal A) {a : A}
     (hX : P.X - algebraMap A P.Ring a ∈ J.map (algebraMap A P.Ring)) :
     Function.Bijective (algebraMap (A ⧸ J) (P.Ring ⧸ J.map (algebraMap A P.Ring))) ↔
@@ -79,9 +84,9 @@ open Algebra Polynomial
 
 universe u
 
-/-- A standard étale algebra `B` over a quotient `A` of `S` lifts to a flat `S`-algebra: there is a
-flat `S`-algebra `C` with a surjection `C → B`, compatible with `S → A → B`, whose kernel is the
-extension of the kernel of `S → A`. -/
+/-- A standard étale algebra {lean}`B` over a quotient {lean}`A` of {lean}`S` lifts to a flat
+{lean}`S`-algebra: there is a flat {lean}`S`-algebra {name}`C` with a surjection $`C \to B`,
+compatible with $`S \to A \to B`, whose kernel is the extension of the kernel of $`S \to A`. -/
 theorem exists_flat_lift_of_isStandardEtale {S : Type u} {A B : Type*} [CommRing S] [CommRing A]
     [CommRing B] [Algebra S A] [Algebra A B] (hS : Function.Surjective (algebraMap S A))
     [IsStandardEtale A B] :

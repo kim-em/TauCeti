@@ -8,32 +8,45 @@ module
 public import TauCeti.RingTheory.AdicCompletion.Bijective
 public import TauCeti.RingTheory.DividedPowers.FactorialDvdPowIdeal
 import TauCeti.RingTheory.AdicCompletion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction of algebra maps from Witt vectors modulo `factorialDvdPowIdeal`
+# Reduction of algebra maps from Witt vectors modulo
+{forward_lean (ns := TauCeti.WittVector)}`factorialDvdPowIdeal`
 
-Write `𝕎` for the `p`-typical Witt vectors and `𝔡(S)` for `TauCeti.factorialDvdPowIdeal S`,
-the ideal of elements `x` such that `n! ∣ x ^ n` for every `n`. Let `B →+* b` be a map of perfect
-rings of characteristic `p` and `S` a `p`-adically complete `𝕎 B`-algebra. The structure map
-`𝕎 B →+* 𝕎 b` comes from functoriality of Witt vectors (`hmap`), and `B →+* S ⧸ 𝔡(S)` comes
-from reducing `𝕎 B →+* S` (`hB`).
+Write $`\mathbb{W}` for the $`p`-typical Witt vectors and $`\mathfrak{d}(S)` for
+{name}`TauCeti.factorialDvdPowIdeal` applied to $`S`, the ideal of elements $`x` such that
+$`n! \mid x^n` for every $`n`. Let a ring homomorphism from $`B` to $`b` be a map of perfect rings
+of characteristic $`p` and $`S` a $`p`-adically complete $`\mathbb{W} B`-algebra. The structure map
+(a ring homomorphism from $`\mathbb{W} B` to $`\mathbb{W} b`) comes from functoriality of Witt
+vectors (the hypothesis hmap), and the ring homomorphism from $`B` to $`S / \mathfrak{d}(S)` comes
+from reducing the ring homomorphism from $`\mathbb{W} B` to $`S` (the hypothesis hB).
 
-* `TauCeti.WittVector.factorialDvdPowReductionAlgHomEquiv` restricts
-  `TauCeti.WittVector.factorialDvdPowReductionEquiv` to algebra maps. It sends
-  `g : 𝕎 b →ₐ[𝕎 B] S` to the map `b →ₐ[B] S ⧸ 𝔡(S)` given by `x ↦ g [x] mod 𝔡(S)`,
-  where `[x]` is the Teichmüller representative.
-* `TauCeti.WittVector.factorialDvdPowReductionAlgHomEquivOfCompletion` gives the same
-  correspondence with source `T₀` whenever `κ : T₀ →ₐ[𝕎 B] 𝕎 b` induces a bijection on
-  `p`-adic completions. The ring `T₀` need not be commutative.
+* {forward}`TauCeti.WittVector.factorialDvdPowReductionAlgHomEquiv` restricts
+  {name}`TauCeti.WittVector.factorialDvdPowReductionEquiv` to algebra maps. It sends a
+  $`\mathbb{W} B`-algebra map $`g` from $`\mathbb{W} b` to $`S` to the map from $`b` to
+  $`S / \mathfrak{d}(S)` as $`B`-algebras given by
+  $`x \mapsto g([x]) \bmod \mathfrak{d}(S)`, where $`[x]` is the Teichmüller representative.
+* {forward}`TauCeti.WittVector.factorialDvdPowReductionAlgHomEquivOfCompletion` gives the same
+  correspondence with source $`T_0` whenever a $`\mathbb{W} B`-algebra map $`\kappa` from $`T_0` to
+  $`\mathbb{W} b` induces a bijection on $`p`-adic completions. The ring $`T_0` need not be
+  commutative.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.pdReduction`,
-`New.Variety.bijective_comp_toPdReduction_app`, and `New.Variety.hasCrysComparison_of_witt` in
-`src/Lib/PadicComparison/Descent/TestCategory.lean` and
-`src/Lib/PadicComparison/Crystalline/ComparisonMap.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's PD-reduction construction, the source's bijectivity lemma
+for composition with the PD reduction, and the source's crystalline comparison lemma for Witt
+vectors in [src/Lib/PadicComparison/Descent/TestCategory.lean][TestCategory] and
+[src/Lib/PadicComparison/Crystalline/ComparisonMap.lean][ComparisonMap] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TestCategory]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean
+[ComparisonMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Crystalline/ComparisonMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,7 +71,7 @@ variable (hmap : algebraMap (WittVector p B) (WittVector p b) = WittVector.map (
 section AlgHom
 
 include hmap hB in
-/-- The Witt lift of a `B`-algebra map respects the `𝕎 B`-algebra structures. -/
+/-- The Witt lift of a {lean}`B`-algebra map respects the $`\mathbb{W} B`-algebra structures. -/
 theorem factorialDvdPowReductionEquiv_symm_comp_algebraMap
     (f : b →ₐ[B] S ⧸ factorialDvdPowIdeal S) :
     ((factorialDvdPowReductionEquiv p).symm f.toRingHom).comp
@@ -68,8 +81,8 @@ theorem factorialDvdPowReductionEquiv_symm_comp_algebraMap
   ext x
   simp [hmap, hB]
 
-/-- Reduction modulo `𝔡(S)` identifies `𝕎 B`-algebra maps out of `𝕎 b` with `B`-algebra maps
-from `b` to `S ⧸ 𝔡(S)`. -/
+/-- Reduction modulo $`\mathfrak{d}(S)` identifies $`\mathbb{W} B`-algebra maps out of
+$`\mathbb{W} b` with {lean}`B`-algebra maps from {lean}`b` to $`S / \mathfrak{d}(S)`. -/
 def factorialDvdPowReductionAlgHomEquiv :
     (WittVector p b →ₐ[WittVector p B] S) ≃ (b →ₐ[B] S ⧸ factorialDvdPowIdeal S) where
   toFun g :=
@@ -86,8 +99,8 @@ def factorialDvdPowReductionAlgHomEquiv :
   right_inv f := AlgHom.toRingHom_injective <|
     (factorialDvdPowReductionEquiv p).apply_symm_apply f.toRingHom
 
-/-- Reduction evaluates `g` on the Teichmüller representative of `x` and takes its class
-modulo `𝔡(S)`. -/
+/-- Reduction evaluates {lean}`g` on the Teichmüller representative of {lean}`x` and takes its class
+modulo $`\mathfrak{d}(S)`. -/
 @[simp]
 theorem factorialDvdPowReductionAlgHomEquiv_apply
     (g : WittVector p b →ₐ[WittVector p B] S) (x : b) :
@@ -123,9 +136,10 @@ variable {T₀ : Type*} [Ring T₀] [Algebra (WittVector p B) T₀]
   (hκ : Function.Bijective
     (AdicCompletion.map (Ideal.span {(p : WittVector p B)}) κ.toLinearMap))
 
-/-- If `κ : T₀ →ₐ[𝕎 B] 𝕎 b` is bijective on `p`-adic completions, reduction after extension
-along `κ` identifies `𝕎 B`-algebra maps from `T₀` to `S` with `B`-algebra maps from `b` to
-`S ⧸ 𝔡(S)`. -/
+/-- If a $`\mathbb{W} B`-algebra map $`\kappa` from $`T_0` to $`\mathbb{W} b` is bijective on
+{lean}`p`-adic completions, reduction after extension along {lean}`κ` identifies
+$`\mathbb{W} B`-algebra maps from {lean}`T₀` to {lean}`S` with {lean}`B`-algebra maps from {lean}`b`
+to $`S / \mathfrak{d}(S)`. -/
 def factorialDvdPowReductionAlgHomEquivOfCompletion :
     (T₀ →ₐ[WittVector p B] S) ≃ (b →ₐ[B] S ⧸ factorialDvdPowIdeal S) :=
   have : IsAdicComplete (Ideal.span {(p : WittVector p B)}) S :=
@@ -133,7 +147,8 @@ def factorialDvdPowReductionAlgHomEquivOfCompletion :
   (Equiv.ofBijective _ (AdicCompletion.bijective_algHom_comp_of_map_bijective hκ)).symm.trans
     (factorialDvdPowReductionAlgHomEquiv p hmap hB)
 
-/-- The inverse lifts `f` to a map `𝕎 b →ₐ[𝕎 B] S` and precomposes with `κ`. -/
+/-- The inverse lifts {lean}`f` to a map from $`\mathbb{W} b` to $`S` of $`\mathbb{W} B`-algebras
+and precomposes with {lean}`κ`. -/
 @[simp]
 theorem factorialDvdPowReductionAlgHomEquivOfCompletion_symm_apply
     (f : b →ₐ[B] S ⧸ factorialDvdPowIdeal S) :
@@ -142,7 +157,7 @@ theorem factorialDvdPowReductionAlgHomEquivOfCompletion_symm_apply
   -- The forward map of the precomposition equivalence is definitionally composition with κ.
   rfl
 
-/-- Reducing a map restricted along `κ` gives the reduction of the original map. -/
+/-- Reducing a map restricted along {lean}`κ` gives the reduction of the original map. -/
 @[simp]
 theorem factorialDvdPowReductionAlgHomEquivOfCompletion_comp
     (g : WittVector p b →ₐ[WittVector p B] S) :

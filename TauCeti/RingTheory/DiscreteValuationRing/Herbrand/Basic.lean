@@ -11,69 +11,77 @@ public import TauCeti.RingTheory.LocalRing.Herbrand.Jump
 import TauCeti.Algebra.Group.Subgroup.Finite
 import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.RingTheory.LocalRing.FixedPoints.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Herbrand's theorem and tower transitivity over discrete valuation rings
 
-Let a finite group `G` act faithfully on a discrete valuation ring `B` by `A`-algebra
-automorphisms over a local ring `A` with separable residue extension, and let `H` be a normal
-subgroup. `G ⧸ H` acts on the fixed ring `B^H = FixedPoints.subalgebra A B H`, again a discrete
-valuation ring; for a finite Galois extension `L/K` with group `G` and integer ring `B`, this is
-the action of `Gal(L^H/K)` on the integer ring of `L^H`. Write `φ_G`, `ψ_G` and `G^v` for the
-Herbrand function, its inverse and the upper numbering of `G` acting on `B`
-(`TauCeti.IsLocalRing.herbrandFun`), and likewise for `H` acting on `B` and for `G ⧸ H` acting on
-`B^H`.
+Let a finite group $`G` act faithfully on a discrete valuation ring $`B` by $`A`-algebra
+automorphisms over a local ring $`A` with separable residue extension, and let $`H` be a normal
+subgroup. $`G / H` acts on the fixed ring $`B^H` = {name}`FixedPoints.subalgebra` $`A` $`B` $`H`,
+again a discrete valuation ring; for a finite Galois extension $`L/K` with group $`G` and integer
+ring $`B`, this is the action of $`\operatorname{Gal}(L^H/K)` on the integer ring of $`L^H`. Write
+$`\varphi_G`, $`\psi_G` and $`G^v` for the Herbrand function, its inverse and the upper numbering of
+$`G` acting on $`B` ({name}`TauCeti.IsLocalRing.herbrandFun`), and likewise for $`H` acting on $`B`
+and for $`G / H` acting on $`B^H`.
 
-The lower numbering does not pass to the quotient, but **Herbrand's theorem** says how it fails:
+The lower numbering does not pass to the quotient, but *Herbrand's theorem* says how it fails:
 
-`(G/H)_{φ_H(u)} = G_u H / H`.
+$`(G/H)_{\varphi_H(u)} = G_u H / H`.
 
 It follows from Serre's quotient formula for the lower index
-(`TauCeti.IsLocalRing.ramificationIdx_mul_lowerIndex_mk_eq_sum_card`) and the equality
-`#H_0 = e(B/B^H)` of the order of the inertia group with the ramification index
-(`TauCeti.IsLocalRing.natCard_ramificationGroup_zero_fixedPoints`). Comparing orders, with
-`H_u = H ∩ G_u`, gives `#(G/H)_{φ_H(u)} · #H_u = #G_u`, so that the slopes of `φ_G` and of
-`φ_{G/H} ∘ φ_H` agree, which is the **transitivity of the Herbrand functions**
+({name}`TauCeti.IsLocalRing.ramificationIdx_mul_lowerIndex_mk_eq_sum_card`) and the equality
+$`\#H_0 = e(B/B^H)` of the order of the inertia group with the ramification index
+({name}`TauCeti.IsLocalRing.natCard_ramificationGroup_zero_fixedPoints`). Comparing orders, with
+$`H_u = H \cap G_u`, gives $`\#(G/H)_{\varphi_H(u)} \cdot \#H_u = \#G_u`, so that the slopes of
+$`\varphi_G` and of $`\varphi_{G/H} \circ \varphi_H` agree, which is the *transitivity of the
+Herbrand functions*
 
-`φ_G = φ_{G/H} ∘ φ_H`  and  `ψ_G = ψ_H ∘ ψ_{G/H}`.
+$`\varphi_G = \varphi_{G/H} \circ \varphi_H`  and  $`\psi_G = \psi_H \circ \psi_{G/H}`.
 
 Together these give the compatibility of the upper numbering with quotients,
 
-`(G/H)^v = G^v H / H`,
+$`(G/H)^v = G^v H / H`,
 
 which is what makes the upper numbering pass to infinite Galois extensions, the trace of the upper
-filtration on `H`, `H ∩ G^v = H^{ψ_{G/H}(v)}`, and the decomposition of upper breaks
-(`upperJump_iff_upperJump_quotient_or_upperJump_inverseHerbrandFun`). All statements hold for every
-real index; only indices in `[-1, ∞)` carry arithmetic meaning. Neither completeness of `A` nor
-finiteness of its residue field is assumed.
+filtration on $`H`, $`H \cap G^v = H^{\psi_{G/H}(v)}`, and the decomposition of upper breaks
+({forward (full := TauCeti.IsLocalRing.upperJump_iff_upperJump_quotient_or_upperJump_inverseHerbrandFun)}`upperJump_iff_upperJump_quotient_or_upperJump_inverseHerbrandFun`).
+All statements hold for every real index; only indices in $`[-1, \infty)` carry arithmetic meaning.
+Neither completeness of $`A` nor finiteness of its residue field is assumed.
 
 On nonarchimedean local fields these are
-`TauCeti.LocalFieldsRamification.map_restrictNormalHom_lowerRamificationGroupReal`,
-`TauCeti.LocalFieldsRamification.herbrand_tower`,
-`TauCeti.LocalFieldsRamification.map_restrictNormalHom_upperRamificationGroup`, and
-`TauCeti.LocalFieldsRamification.upperJump_iff_upperJump_or_upperJump_inverseHerbrand` (adapting
-`TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient` for the upper-break decomposition).
+{name (scope := "TauCeti.NumberTheory.LocalField.Herbrand.Quotient")}`TauCeti.LocalFieldsRamification.map_restrictNormalHom_lowerRamificationGroupReal`,
+{name (scope := "TauCeti.NumberTheory.LocalField.Herbrand.Tower")}`TauCeti.LocalFieldsRamification.herbrand_tower`,
+{name (scope := "TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient")}`TauCeti.LocalFieldsRamification.map_restrictNormalHom_upperRamificationGroup`,
+and
+{name (scope := "TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient")}`TauCeti.LocalFieldsRamification.upperJump_iff_upperJump_or_upperJump_inverseHerbrand`
+(adapting {module -checked}`TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient` for the
+upper-break decomposition).
 
 ## Main results
 
-* `TauCeti.IsLocalRing.map_mk'_ramificationGroupReal`: **Herbrand's theorem**
-  `(G/H)_{φ_H(u)} = G_u H / H`.
-* `TauCeti.IsLocalRing.natCard_ramificationGroupReal_herbrandFun_mul`: its counting form
-  `#(G/H)_{φ_H(u)} · #H_u = #G_u`.
-* `TauCeti.IsLocalRing.herbrandFun_tower`, `TauCeti.IsLocalRing.inverseHerbrandFun_tower`,
-  `TauCeti.IsLocalRing.herbrandOrderIso_tower`, `TauCeti.IsLocalRing.psiNat_tower`:
-  `φ_G = φ_{G/H} ∘ φ_H` and `ψ_G = ψ_H ∘ ψ_{G/H}`.
-* `TauCeti.IsLocalRing.map_mk'_upperRamificationGroup`: `(G/H)^v = G^v H / H`.
-* `TauCeti.IsLocalRing.subgroupOf_upperRamificationGroup_eq_inverseHerbrandFun`:
-  `H ∩ G^v = H^{ψ_{G/H}(v)}`.
-* `TauCeti.IsLocalRing.upperJump_iff_upperJump_quotient_or_upperJump_inverseHerbrandFun`: upper
-  breaks in a quotient.
+* {forward}`TauCeti.IsLocalRing.map_mk'_ramificationGroupReal`: *Herbrand's theorem*
+  $`(G/H)_{\varphi_H(u)} = G_u H / H`.
+* {forward}`TauCeti.IsLocalRing.natCard_ramificationGroupReal_herbrandFun_mul`: its counting form
+  $`\#(G/H)_{\varphi_H(u)} \cdot \#H_u = \#G_u`.
+* {forward}`TauCeti.IsLocalRing.herbrandFun_tower`,
+  {forward}`TauCeti.IsLocalRing.inverseHerbrandFun_tower`,
+  {forward}`TauCeti.IsLocalRing.herbrandOrderIso_tower`,
+  {forward}`TauCeti.IsLocalRing.psiNat_tower`: $`\varphi_G = \varphi_{G/H} \circ \varphi_H` and
+  $`\psi_G = \psi_H \circ \psi_{G/H}`.
+* {forward}`TauCeti.IsLocalRing.map_mk'_upperRamificationGroup`: $`(G/H)^v = G^v H / H`.
+* {forward}`TauCeti.IsLocalRing.subgroupOf_upperRamificationGroup_eq_inverseHerbrandFun`:
+  $`H \cap G^v = H^{\psi_{G/H}(v)}`.
+* {forward}`TauCeti.IsLocalRing.upperJump_iff_upperJump_quotient_or_upperJump_inverseHerbrandFun`:
+  upper breaks in a quotient.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1, Corollary to Proposition 4, and §3,
-  Lemma 5 and Propositions 14 and 15.
-* J.-P. Serre, *Sur les corps locaux à corps résiduel algébriquement clos*, Bull. Soc. Math.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1, Corollary to Proposition 4, and
+  §3, Lemma 5 and Propositions 14 and 15.
+* J.-P. Serre, _Sur les corps locaux à corps résiduel algébriquement clos_, Bull. Soc. Math.
   France 89 (1961), n° 3.1, pp. 127–128.
 -/
 
@@ -113,10 +121,10 @@ private theorem herbrandFun_lowerIndex_sub_one_mk' {σ : G} {j : ℕ}
       (hj ▸ ENat.natCast_ne_top j) hσ) hsum
 
 variable (A) in
-/-- If `σ` has the largest lower index in its coset `σ H`, then its class lies in the lower
-ramification group of `G ⧸ H` at `φ_H(u)` exactly when `σ` lies in `G_u`. By Serre's lemma
-`e · i_{G/H}(σ H) = ∑_{k < i_G(σ)} #H_k` with `e = #H_0`, the lower indices satisfy
-`i_{G/H}(σ H) - 1 = φ_H(i_G(σ) - 1)`. -/
+/-- If {lean}`σ` has the largest lower index in its coset $`\sigma H`, then its class lies in the
+lower ramification group of $`G / H` at $`\varphi_H(u)` exactly when {lean}`σ` lies in $`G_u`. By
+Serre's lemma $`e \cdot i_{G/H}(\sigma H) = \sum_{k < i_G(\sigma)} \#H_k` with $`e = \#H_0`, the
+lower indices satisfy $`i_{G/H}(\sigma H) - 1 = \varphi_H(i_G(\sigma) - 1)`. -/
 theorem mk_mem_ramificationGroupReal_herbrandFun_iff {σ : G}
     (hσ : ∀ τ ∈ H, lowerIndex B (σ * τ) ≤ lowerIndex B σ) (u : ℝ) :
     (σ : G ⧸ H) ∈
@@ -129,9 +137,9 @@ theorem mk_mem_ramificationGroupReal_herbrandFun_iff {σ : G}
     (fun hj ↦ herbrandFun_lowerIndex_sub_one_mk' (A := A) H hj hσ') u
 
 variable (A) in
-/-- **Herbrand's theorem.** The image of the lower ramification group `G_u` in `G ⧸ H` is the
-lower ramification group of `G ⧸ H` acting on `B^H` at `φ_H(u)`:
-`(G/H)_{φ_H(u)} = G_u H / H`. -/
+/-- *Herbrand's theorem.* The image of the lower ramification group $`G_u` in $`G / H` is the
+lower ramification group of $`G / H` acting on $`B^H` at $`\varphi_H(u)`:
+$`(G/H)_{\varphi_H(u)} = G_u H / H`. -/
 theorem map_mk'_ramificationGroupReal (u : ℝ) :
     (ramificationGroupReal G B u).map (QuotientGroup.mk' H) =
       ramificationGroupReal (G ⧸ H) (FixedPoints.subalgebra A B H) (herbrandFun H B u) :=
@@ -141,8 +149,8 @@ theorem map_mk'_ramificationGroupReal (u : ℝ) :
     (fun _ hσ _ hj ↦ herbrandFun_lowerIndex_sub_one_mk' (A := A) H hj hσ) u
 
 variable (A) in
-/-- **Herbrand's theorem in counting form**: `#(G/H)_{φ_H(u)} · #H_u = #G_u`. The kernel of
-`G_u → G ⧸ H` is `H ∩ G_u = H_u`. -/
+/-- *Herbrand's theorem in counting form*: $`\#(G/H)_{\varphi_H(u)} \cdot \#H_u = \#G_u`. The kernel
+of $`G_u \to G / H` is $`H \cap G_u = H_u`. -/
 theorem natCard_ramificationGroupReal_herbrandFun_mul (u : ℝ) :
     Nat.card (ramificationGroupReal (G ⧸ H) (FixedPoints.subalgebra A B H) (herbrandFun H B u)) *
         Nat.card (ramificationGroupReal H B u) =
@@ -157,9 +165,9 @@ theorem natCard_ramificationGroupReal_herbrandFun_mul (u : ℝ) :
 
 /-! ### Transitivity of the Herbrand functions -/
 
-/-- On an interval `[a, b]` over which the lower filtration of `G` is constant, the increments of
-`φ_G` and of `φ_{G/H} ∘ φ_H` agree: both are affine there, and Herbrand's theorem in counting form
-identifies their slopes. -/
+/-- On an interval $`[a, b]` over which the lower filtration of {lean}`G` is constant, the
+increments of $`\varphi_G` and of $`\varphi_{G/H} \circ \varphi_H` agree: both are affine there, and
+Herbrand's theorem in counting form identifies their slopes. -/
 private theorem herbrandFun_sub_eq_herbrandFun_herbrandFun_sub {a b : ℝ} (hab : a ≤ b)
     (h : ∀ t : ℝ, a < t → t ≤ b → ramificationGroupReal G B t = ramificationGroupReal G B b) :
     herbrandFun G B b - herbrandFun G B a =
@@ -192,8 +200,8 @@ private theorem herbrandFun_sub_eq_herbrandFun_herbrandFun_sub {a b : ℝ} (hab 
   ring
 
 variable (A) in
-/-- **Transitivity of the Herbrand function**: `φ_G = φ_{G/H} ∘ φ_H`, that is
-`φ_{M/K} = φ_{L/K} ∘ φ_{M/L}` for `L = M^H`. -/
+/-- *Transitivity of the Herbrand function*: $`\varphi_G = \varphi_{G/H} \circ \varphi_H`, that is
+$`\varphi_{M/K} = \varphi_{L/K} \circ \varphi_{M/L}` for $`L = M^H`. -/
 @[simp]
 theorem herbrandFun_tower (u : ℝ) :
     herbrandFun (G ⧸ H) (FixedPoints.subalgebra A B H) (herbrandFun H B u) = herbrandFun G B u := by
@@ -213,8 +221,8 @@ theorem herbrandFun_tower (u : ℝ) :
   linarith
 
 variable (A) in
-/-- **Transitivity of the inverse Herbrand function**: `ψ_G = ψ_H ∘ ψ_{G/H}`, that is
-`ψ_{M/K} = ψ_{M/L} ∘ ψ_{L/K}` for `L = M^H`. -/
+/-- *Transitivity of the inverse Herbrand function*: $`\psi_G = \psi_H \circ \psi_{G/H}`, that is
+$`\psi_{M/K} = \psi_{M/L} \circ \psi_{L/K}` for $`L = M^H`. -/
 @[simp]
 theorem inverseHerbrandFun_tower (v : ℝ) :
     inverseHerbrandFun H B (inverseHerbrandFun (G ⧸ H) (FixedPoints.subalgebra A B H) v) =
@@ -224,13 +232,14 @@ theorem inverseHerbrandFun_tower (v : ℝ) :
     herbrandFun_inverseHerbrandFun]
 
 variable (A) in
-/-- **Transitivity of the bundled Herbrand order isomorphisms** on `ℝ`. -/
+/-- *Transitivity of the bundled Herbrand order isomorphisms* on $`\mathbb{R}`. -/
 theorem herbrandOrderIso_tower : herbrandOrderIso G B =
     (herbrandOrderIso H B).trans (herbrandOrderIso (G ⧸ H) (FixedPoints.subalgebra A B H)) :=
   OrderIso.ext <| funext fun u ↦ by simp
 
 variable (A) in
-/-- **Transitivity of the integral inverse Herbrand function**: `ψℕ_G = ψℕ_H ∘ ψℕ_{G ⧸ H}`. -/
+/-- *Transitivity of the integral inverse Herbrand function*:
+$`\psi\mathbb{N}_G = \psi\mathbb{N}_H \circ \psi\mathbb{N}_{G/H}`. -/
 theorem psiNat_tower :
     psiNat G B = psiNat H B ∘ psiNat (G ⧸ H) (FixedPoints.subalgebra A B H) :=
   funext fun _ ↦ Nat.cast_injective (R := ℝ) <| by simp
@@ -238,9 +247,9 @@ theorem psiNat_tower :
 /-! ### The upper numbering and upper breaks -/
 
 variable (A) in
-/-- **Herbrand's theorem in the upper numbering.** The image of the upper ramification group
-`G^v` in `G ⧸ H` is the upper ramification group of `G ⧸ H` acting on `B^H` at the same index:
-`(G/H)^v = G^v H / H`. -/
+/-- *Herbrand's theorem in the upper numbering.* The image of the upper ramification group
+$`G^v` in $`G / H` is the upper ramification group of $`G / H` acting on $`B^H` at the same index:
+$`(G/H)^v = G^v H / H`. -/
 theorem map_mk'_upperRamificationGroup (v : ℝ) :
     (upperRamificationGroup G B v).map (QuotientGroup.mk' H) =
       upperRamificationGroup (G ⧸ H) (FixedPoints.subalgebra A B H) v := by
@@ -248,9 +257,12 @@ theorem map_mk'_upperRamificationGroup (v : ℝ) :
     ← inverseHerbrandFun_tower A H, herbrandFun_inverseHerbrandFun, upperRamificationGroup_def]
 
 variable (A) in
-/-- The trace of the upper filtration of `G` on the normal subgroup `H` is the upper filtration of
-`H`, reindexed by the inverse Herbrand function of the quotient: `H ∩ G^v = H^{ψ_{G/H}(v)}`, that
-is `Gal(M/L) ∩ Gal(M/K)^v = Gal(M/L)^{ψ_{L/K}(v)}` for `L = M^H`. -/
+/-- The trace of the upper filtration of {lean}`G` on the normal subgroup {lean}`H` is the upper
+filtration of {lean}`H`, reindexed by the inverse Herbrand function of the quotient:
+$`H \cap G^v = H^{\psi_{G/H}(v)}`, that is
+$`\operatorname{Gal}(M/L) \cap \operatorname{Gal}(M/K)^v = \operatorname{Gal}(M/L)^{\psi_{L/K}(v)}`
+for $`L = M^H`.
+-/
 theorem subgroupOf_upperRamificationGroup_eq_inverseHerbrandFun (v : ℝ) :
     (upperRamificationGroup G B v).subgroupOf H =
       upperRamificationGroup H B
@@ -259,7 +271,7 @@ theorem subgroupOf_upperRamificationGroup_eq_inverseHerbrandFun (v : ℝ) :
     herbrandFun_inverseHerbrandFun]
 
 variable {H} in
-/-- An upper break of `G ⧸ H` on `B^H` is an upper break of `G` on `B`. -/
+/-- An upper break of $`G / H` on $`B^H` is an upper break of {lean}`G` on {lean}`B`. -/
 theorem UpperJump.of_quotient {v : ℝ} (hv : UpperJump (G ⧸ H) (FixedPoints.subalgebra A B H) v) :
     UpperJump G B v := by
   rw [upperJump_iff] at hv ⊢
@@ -268,7 +280,8 @@ theorem UpperJump.of_quotient {v : ℝ} (hv : UpperJump (G ⧸ H) (FixedPoints.s
   rw [← map_mk'_upperRamificationGroup A H, heq, map_mk'_upperRamificationGroup A H]
 
 variable {H} in
-/-- If `ψ_{G ⧸ H}(v)` is an upper break of `H` on `B`, then `v` is an upper break of `G` on `B`. -/
+/-- If $`\psi_{G / H}(v)` is an upper break of {lean}`H` on {lean}`B`, then {lean}`v` is an upper
+break of {lean}`G` on {lean}`B`. -/
 theorem UpperJump.of_inverseHerbrandFun {v : ℝ}
     (hv : UpperJump H B (inverseHerbrandFun (G ⧸ H) (FixedPoints.subalgebra A B H) v)) :
     UpperJump G B v := by
@@ -279,8 +292,9 @@ theorem UpperJump.of_inverseHerbrandFun {v : ℝ}
   rw [← subgroupOf_upperRamificationGroup_eq_inverseHerbrandFun A H,
     ← subgroupOf_upperRamificationGroup_eq_inverseHerbrandFun A H, heq]
 
-/-- **Upper breaks in a quotient**: `UpperJump G B v` iff `UpperJump (G ⧸ H) B^H v` or
-`UpperJump H B (ψ_{G ⧸ H}(v))`. -/
+/-- *Upper breaks in a quotient*: {lean}`UpperJump G B v` iff
+{lean}`UpperJump (G ⧸ H) (FixedPoints.subalgebra A B H) v` or
+$`\operatorname{UpperJump}(H, B, \psi_{G/H}(v))`. -/
 theorem upperJump_iff_upperJump_quotient_or_upperJump_inverseHerbrandFun (v : ℝ) :
     UpperJump G B v ↔ UpperJump (G ⧸ H) (FixedPoints.subalgebra A B H) v ∨
       UpperJump H B (inverseHerbrandFun (G ⧸ H) (FixedPoints.subalgebra A B H) v) := by

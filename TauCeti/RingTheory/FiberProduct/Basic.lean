@@ -20,17 +20,19 @@ import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.Tactic.Algebraize
 import TauCeti.RingTheory.Localization.Away.Basic
 
+set_option doc.verso true
+
 /-!
 # Fiber products along a surjection
 
-For `B → C ← D`, if `B → C` is surjective, the fiber product square is also a
-pushout in commutative rings. The projection to `B` is finite when `B → C` is
-surjective and `D → C` is finite. For arbitrary maps, this projection is an
-isomorphism after inverting an element of the kernel of the projection to `D`.
+For $`B \to C \leftarrow D`, if $`B \to C` is surjective, the fiber product square is also a
+pushout in commutative rings. The projection to $`B` is finite when $`B \to C` is
+surjective and $`D \to C` is finite. For arbitrary maps, this projection is an
+isomorphism after inverting an element of the kernel of the projection to $`D`.
 
 ## References
 
-* [D. Ferrand, *Conducteur, descente et pincement*][ferrand], Lemma 1.3.
+* [D. Ferrand, _Conducteur, descente et pincement_][ferrand], Lemma 1.3.
 * Stacks Project, [Lemma 15.5.3][stacks-01Z8] and the proof of [Lemma 15.6.2][stacks-0B7J].
 
 [ferrand]: https://www.numdam.org/articles/10.24033/bsmf.2455/
@@ -51,9 +53,9 @@ theorem pullback_ext {B C D : Type*} [Ring B] [Semiring C] [Ring D]
     (hsnd : p.pullbackSnd q x = p.pullbackSnd q y) : x = y :=
   Subtype.ext (Prod.ext hfst hsnd)
 
-/-- The first projection identifies the second projection's kernel with `ker p`.
+/-- The first projection identifies the second projection's kernel with {lean}`ker p`.
 The latter carries scalars through the first projection. This is the elementwise
-counterpart of `RingHom.map_pullbackSnd_ker_pullbackFst_eq`, with the factors swapped. -/
+counterpart of {name}`RingHom.map_pullbackSnd_ker_pullbackFst_eq`, with the factors swapped. -/
 def pullbackSndKerEquiv {B C D : Type*} [CommRing B] [Semiring C] [CommRing D]
     (p : B →+* C) (q : D →+* C) :
     letI : Algebra (p.pullback q) B := (p.pullbackFst q).toAlgebra
@@ -90,8 +92,8 @@ theorem pullbackSndKerEquiv_symm_snd {B C D : Type*}
     (p : B →+* C) (q : D →+* C) (b : ker p) :
     p.pullbackSnd q ((pullbackSndKerEquiv p q).symm b) = 0 := by rfl
 
-/-- If `p` is surjective, the canonical map `B ⊗[B ×_C D] D → C` is an isomorphism.
-The algebra and tower data are determined by the four ring maps. -/
+/-- If {lean}`p` is surjective, the canonical map $`B \otimes_{B \times_C D} D \to C` is an
+isomorphism. The algebra and tower data are determined by the four ring maps. -/
 theorem isPushout_pullback_algebra {B C D : Type*} [CommRing B] [CommRing C] [CommRing D]
     (p : B →+* C) (q : D →+* C) (hp : Function.Surjective p) :
     letI : Algebra (p.pullback q) B := (p.pullbackFst q).toAlgebra
@@ -148,9 +150,9 @@ theorem isPushout_pullback {B C D : Type u} [CommRing B] [CommRing C] [CommRing 
     IsScalarTower.of_algebraMap_eq' (p.pullback_comm_sq q)
   exact CommRingCat.isPushout_iff_isPushout.mpr (isPushout_pullback_algebra p q hp)
 
-/-- For `t ∈ ker (p.pullbackSnd q)`, the first projection induces a bijection between
-arbitrary localizations of `B ×_C D` away from `t` and of `B` away from
-`p.pullbackFst q t`. No surjectivity hypothesis on `p` or `q` is needed. -/
+/-- For {lean}`t ∈ ker (p.pullbackSnd q)`, the first projection induces a bijection between
+arbitrary localizations of $`B \times_C D` away from {lean}`t` and of {lean}`B` away from
+{lean}`p.pullbackFst q t`. No surjectivity hypothesis on {lean}`p` or {lean}`q` is needed. -/
 theorem bijective_away_map_pullbackFst_of_mem_ker_pullbackSnd {B C D : Type*}
     [CommRing B] [Semiring C] [CommRing D]
     (p : B →+* C) (q : D →+* C) (Aₜ Bₜ : Type*) [CommRing Aₜ] [CommSemiring Bₜ]
@@ -174,8 +176,8 @@ theorem bijective_away_map_pullbackFst_of_mem_ker_pullbackSnd {B C D : Type*}
       rw [mem_ker, map_mul, hzero, zero_mul]
     exact ⟨(pullbackSndKerEquiv p q).symm ⟨_, hb⟩, 1, by simp⟩
 
-/-- On a numerator `b`, the inverse of the localized first projection is `a/t`,
-where `a` is the canonical kernel lift of `pullbackFst q t * b`. This is the representative
+/-- On a numerator {lean}`b`, the inverse of the localized first projection is $`a/t`, where $`a` is
+the canonical kernel lift of $`\operatorname{pullbackFst}(q, t) \cdot b`. This is the representative
 formula in Ferrand's localization comparison, on arbitrary away-localization carriers. -/
 theorem away_map_pullbackFst_symm_algebraMap {B C D : Type*}
     [CommRing B] [Semiring C] [CommRing D]

@@ -13,23 +13,27 @@ import TauCeti.RingTheory.KrullDimension.Basic
 import TauCeti.RingTheory.KrullDimension.Integral
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebras acting on a module finite over the base
 
-Let an `R`-algebra `S` act on an `R`-module `M` compatibly with scalars. The image of
-`Algebra.lsmul R R M` is the quotient of `S` by the annihilator of `M`. If `M` is Noetherian
-over `R`, this action image is Noetherian over `R`, and if `M` is torsion-free over `R`, so is
-the action image. Already for finitely generated `M`, the image is integral. Lying over then
-identifies the base support with the image of the support over `S`, and the two supports have the
-same dimension. If `M` is finite over `S`, its support over `S` is homeomorphic to the spectrum of
-the quotient of `S` by the annihilator (`Module.quotientAnnihilatorHomeomorphSupport`), compatibly
-with the maps to the spectra of `S` and of `R`.
+Let an $`R`-algebra $`S` act on an $`R`-module $`M` compatibly with scalars. The image of
+{name}`Algebra.lsmul` applied to $`R`, $`R` and $`M` is the quotient of $`S` by the annihilator of
+$`M`. If $`M` is Noetherian over $`R`, this action image is Noetherian over $`R`, and if $`M` is
+torsion-free over $`R`, so is the action image. Already for finitely generated $`M`, the image is
+integral. Lying over then identifies the base support with the image of the support over $`S`, and
+the two supports have the same dimension. If $`M` is finite over $`S`, its support over $`S` is
+homeomorphic to the spectrum of the quotient of $`S` by the annihilator
+({forward}`Module.quotientAnnihilatorHomeomorphSupport`), compatibly with the maps to the spectra of
+$`S` and of $`R`.
 
-For a finite base module, if `S` is a domain of finite Krull dimension and the base support
-has dimension at least `dim S`, the action is faithful. If the base module is Noetherian,
-then `S` itself is finite over `R`.
-This is the dimension argument in M. Kisin, *Moduli of finite flat group schemes, and modularity*,
+For a finite base module, if $`S` is a domain of finite Krull dimension and the base support
+has dimension at least $`\dim S`, the action is faithful. If the base module is Noetherian,
+then $`S` itself is finite over $`R`.
+This is the dimension argument in M. Kisin, _Moduli of finite flat group schemes, and modularity_,
 Lemma 3.3.4.
 -/
 

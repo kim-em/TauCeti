@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Discriminant
 import Mathlib.RingTheory.Norm.Transitivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants in algebra towers
@@ -16,8 +19,9 @@ from bases of the two steps in an algebra tower.
 
 ## Main result
 
-* `Module.Basis.discr_smulTower`: the discriminant of `b.smulTower c` is the appropriate power of
-  the discriminant of `b`, multiplied by the norm of the discriminant of `c`.
+* {forward}`Module.Basis.discr_smulTower`: the discriminant of the product basis
+  {name}`Module.Basis.smulTower` of $`b` and $`c` is the appropriate
+  power of the discriminant of $`b`, multiplied by the norm of the discriminant of $`c`.
 
 ## Mathematical context
 
@@ -27,7 +31,7 @@ matrix associated to the relative trace pairing, yielding the displayed power an
 
 ## References
 
-* Neukirch, *Algebraic Number Theory*, Chapter III, §2, gives the corresponding discriminant
+* Neukirch, _Algebraic Number Theory_, Chapter III, §2, gives the corresponding discriminant
   identity for towers of number fields.
 -/
 

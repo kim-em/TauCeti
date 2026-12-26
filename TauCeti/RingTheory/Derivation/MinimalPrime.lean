@@ -11,26 +11,31 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Algebra.NatCast
 import TauCeti.RingTheory.Ideal.MinimalPrime.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal primes over a differential ideal
 
-Let `D` be a derivation of a commutative ring `A` and `I` an ideal with `D I ⊆ I`. In
-characteristic zero the minimal primes over `I` and the radical of `I` are again stable under `D`:
-if a prime `P` is minimal over `I` and contains no positive integer, then `D P ⊆ P`; and if `A` is
-a `ℚ`-algebra, then `D` maps the radical of `I` into itself. No Noetherian hypothesis is needed.
+Let $`D` be a derivation of a commutative ring $`A` and $`I` an ideal with $`D I \subseteq I`. In
+characteristic zero the minimal primes over $`I` and the radical of $`I` are again stable under
+$`D`: if a prime $`P` is minimal over $`I` and contains no positive integer, then
+$`D P \subseteq P`; and if $`A` is a $`\mathbb{Q}`-algebra, then $`D` maps the radical of $`I` into
+itself. No Noetherian hypothesis is needed.
 
-The proof descends along powers. If `s * x ^ (n + 1) ∈ I` with `s ∉ P`, then differentiating and
-multiplying by `s` shows `(n + 1) * s ^ 2 * D x * x ^ n ∈ I`, so if `D x ∉ P` the multiplier stays
-outside `P` while the exponent drops; at exponent zero this contradicts `I ≤ P`. A prime minimal
-over `I` supplies such a multiplier for each of its elements
-(`Ideal.exists_mul_pow_mem_of_mem_minimalPrimes`). The case `I = 0`, `s = 1` is
-`Derivation.apply_mem_of_isNilpotent`, which holds over semirings; for a nonzero `I` the descent
-subtracts inside `I`, so `A` is a ring here.
+The proof descends along powers. If $`s \cdot x^{n + 1} \in I` with $`s \notin P`, then
+differentiating and multiplying by $`s` shows $`(n + 1) \cdot s^2 \cdot D(x) \cdot x^n \in I`, so if
+$`D x \notin P` the multiplier stays outside $`P` while the exponent drops; at exponent zero this
+contradicts $`I \le P`. A prime minimal over $`I` supplies such a multiplier for each of its
+elements ({name}`Ideal.exists_mul_pow_mem_of_mem_minimalPrimes`). The case $`I = 0`, $`s = 1` is
+{name (scope := "TauCeti.RingTheory.Derivation.Nilpotent")}`Derivation.apply_mem_of_isNilpotent`,
+which holds over semirings; for a nonzero $`I` the descent subtracts inside $`I`, so $`A` is a ring
+here.
 
-The characteristic hypothesis cannot be dropped. In `𝔽ₚ[x]` the ideal `(xᵖ)` is stable under
-`d/dx`, while its minimal prime `(x)` is not; in `ℤ[x]` the ideal `(2, x²)` is stable under
-`d/dx`, while its minimal prime `(2, x)` is not.
+The characteristic hypothesis cannot be dropped. In $`\mathbb{F}_p[x]` the ideal $`(x^p)` is stable
+under $`\frac{d}{dx}`, while its minimal prime $`(x)` is not; in $`\mathbb{Z}[x]` the ideal
+$`(2, x^2)` is stable under $`\frac{d}{dx}`, while its minimal prime $`(2, x)` is not.
 
 Stability of minimal primes over a stable ideal enters the differential smoothness criterion in
 characteristic zero: applied to the annihilator of a module of differentials stable under a family
@@ -38,20 +43,22 @@ of Lie derivatives, it produces a prime stable under coordinate derivations.
 
 ## Main results
 
-* `Derivation.apply_mem_of_mul_pow_mem`: if `I ≤ p` with `p` prime of residual characteristic
-  zero, `D I ⊆ I` and `s * x ^ n ∈ I` for some `s ∉ p`, then `D x ∈ p`.
-* `Derivation.apply_mem_of_mem_minimalPrimes`: a derivation maps every prime of residual
+* {forward}`Derivation.apply_mem_of_mul_pow_mem`: if $`I \le p` with $`p` prime of residual
+  characteristic zero, $`D I \subseteq I` and $`s \cdot x^n \in I` for some $`s \notin p`, then
+  $`D x \in p`.
+* {forward}`Derivation.apply_mem_of_mem_minimalPrimes`: a derivation maps every prime of residual
   characteristic zero that is minimal over a stable ideal into itself.
-* `Derivation.apply_mem_radical_of_mem_radical`: in a `ℚ`-algebra, the radical of a stable ideal
-  is stable.
+* {forward}`Derivation.apply_mem_radical_of_mem_radical`: in a $`\mathbb{Q}`-algebra, the radical of
+  a stable ideal is stable.
 
 ## References
 
-* I. Kaplansky, *An Introduction to Differential Algebra* (1957), Chapter I: in a ring containing
-  `ℚ`, the radical of a differential ideal is differential and its prime components are
+* I. Kaplansky, _An Introduction to Differential Algebra_ (1957), Chapter I: in a ring containing
+  $`\mathbb{Q}`, the radical of a differential ideal is differential and its prime components are
   differential.
-* A. Seidenberg, *Differential ideals in rings of finitely generated type*, Amer. J. Math. 89
-  (1967): the minimal primes of a differential ideal in a Noetherian `ℚ`-algebra are differential.
+* A. Seidenberg, _Differential ideals in rings of finitely generated type_, Amer. J. Math. 89
+  (1967): the minimal primes of a differential ideal in a Noetherian $`\mathbb{Q}`-algebra are
+  differential.
 -/
 
 public section
@@ -60,10 +67,10 @@ namespace Derivation
 
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A]
 
-/-- **A derivation maps `x` into a prime `p` of residual characteristic zero above a stable ideal
-whenever some `s ∉ p` carries a power of `x` into that ideal.** Let `D I ⊆ I`, let `p` be a prime
-containing `I` and no positive integer, and let `s * x ^ n ∈ I` for some `s ∉ p`. Then
-`D x ∈ p`. -/
+/-- *A derivation maps {lean}`x` into a prime {lean}`p` of residual characteristic zero above a
+stable ideal whenever some $`s \notin p` carries a power of {lean}`x` into that ideal.* Let
+$`D I \subseteq I`, let {lean}`p` be a prime containing {lean}`I` and no positive integer, and let
+$`s \cdot x^n \in I` for some $`s \notin p`. Then {lean}`D x ∈ p`. -/
 theorem apply_mem_of_mul_pow_mem (D : Derivation R A A) {I p : Ideal A} [hp : p.IsPrime]
     (hI : ∀ a ∈ I, D a ∈ I) (hIp : I ≤ p) (hchar : ∀ n : ℕ, (n : A) ∈ p → n = 0) {s x : A}
     (hs : s ∉ p) {n : ℕ} (hx : s * x ^ n ∈ I) : D x ∈ p := by
@@ -87,10 +94,11 @@ theorem apply_mem_of_mul_pow_mem (D : Derivation R A A) {I p : Ideal A} [hp : p.
     rw [key]
     exact I.sub_mem (I.mul_mem_left _ (hI _ hsx)) (I.mul_mem_left _ hsx)
 
-/-- **The minimal primes over a stable ideal are stable** (in residual characteristic zero). If
-`D I ⊆ I` and `P` is a prime minimal over `I` that contains no positive integer, then
-`D P ⊆ P`. In a `ℚ`-algebra every prime satisfies the characteristic hypothesis, since every
-positive integer is a unit (`TauCeti.isUnit_natCast_of_ne_zero`). -/
+/-- *The minimal primes over a stable ideal are stable* (in residual characteristic zero). If
+$`D I \subseteq I` and {lean}`P` is a prime minimal over {lean}`I` that contains no positive
+integer, then $`D P \subseteq P`. In a $`\mathbb{Q}`-algebra every prime satisfies the
+characteristic hypothesis, since every positive integer is a unit
+({name}`TauCeti.isUnit_natCast_of_ne_zero`). -/
 theorem apply_mem_of_mem_minimalPrimes (D : Derivation R A A) {I P : Ideal A}
     (hI : ∀ a ∈ I, D a ∈ I) (hP : P ∈ I.minimalPrimes) (hchar : ∀ n : ℕ, (n : A) ∈ P → n = 0)
     {x : A} (hx : x ∈ P) : D x ∈ P := by
@@ -98,8 +106,8 @@ theorem apply_mem_of_mem_minimalPrimes (D : Derivation R A A) {I P : Ideal A}
   obtain ⟨s, hs, n, hsx⟩ := Ideal.exists_mul_pow_mem_of_mem_minimalPrimes hP hx
   exact D.apply_mem_of_mul_pow_mem hI hP.le hchar hs hsx
 
-/-- **In a `ℚ`-algebra, the radical of a stable ideal is stable**: if `D I ⊆ I`, then `D` maps
-the radical of `I` into itself. -/
+/-- *In a $`\mathbb{Q}`-algebra, the radical of a stable ideal is stable*: if $`D I \subseteq I`,
+then {lean}`D` maps the radical of {lean}`I` into itself. -/
 theorem apply_mem_radical_of_mem_radical [Algebra ℚ A] (D : Derivation R A A) {I : Ideal A}
     (hI : ∀ a ∈ I, D a ∈ I) {x : A} (hx : x ∈ I.radical) : D x ∈ I.radical := by
   rw [← Ideal.sInf_minimalPrimes] at hx ⊢

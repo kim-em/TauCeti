@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Etale.Kaehler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations along formally étale extensions
 
-Let `R → S → T` be a tower of commutative rings and `N` a `T`-module. If `T` is formally
-unramified over `S`, an `R`-derivation `T → N` is determined by its values on the image of `S`:
-the difference of two such derivations agreeing on `S` is an `S`-derivation, hence factors through
-`Ω[T⁄S]`, which vanishes. If `T` is formally étale over `S`, every `R`-derivation `S → N` extends
-to an `R`-derivation `T → N`: the canonical isomorphism `T ⊗[S] Ω[S⁄R] ≃ Ω[T⁄R]`
-(`KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`) turns the `S`-linear map
-`Ω[S⁄R] → N` classifying the derivation into a `T`-linear map `Ω[T⁄R] → N`.
+Let $`R \to S \to T` be a tower of commutative rings and $`N` a $`T`-module. If $`T` is formally
+unramified over $`S`, an $`R`-derivation $`T \to N` is determined by its values on the image of
+$`S`: the difference of two such derivations agreeing on $`S` is an $`S`-derivation, hence factors
+through $`\Omega[T/S]`, which vanishes. If $`T` is formally étale over $`S`, every $`R`-derivation
+$`S \to N` extends to an $`R`-derivation $`T \to N`: the canonical isomorphism
+$`T \otimes_S \Omega[S/R] \simeq \Omega[T/R]`
+({name}`KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`) turns the $`S`-linear map
+$`\Omega[S/R] \to N` classifying the derivation into a $`T`-linear map $`\Omega[T/R] \to N`.
 
-The motivating case is a finite separable field extension `T/S`, which is formally étale by
-`Algebra.FormallyEtale.of_isSeparable`: every derivation of `S` extends uniquely to `T`, in every
-characteristic. Mathlib's `Differential.uniqueDifferentialAlgebraFiniteDimensional` gives this for
-finite extensions of differential fields of characteristic zero, by a primitive element; here the
-base and extension are arbitrary commutative rings and the derivations are module-valued.
+The motivating case is a finite separable field extension $`T/S`, which is formally étale by
+{name (scope := "Mathlib.RingTheory.Etale.Field")}`Algebra.FormallyEtale.of_isSeparable`: every
+derivation of $`S` extends uniquely to $`T`, in every characteristic. Mathlib's
+{name (scope := "Mathlib.FieldTheory.Differential.Basic")}`Differential.uniqueDifferentialAlgebraFiniteDimensional`
+gives this for finite extensions of differential fields of characteristic zero, by a primitive
+element; here the base and extension are arbitrary commutative rings and the derivations are
+module-valued.
 
 ## Main declarations
 
-* `Derivation.eq_of_formallyUnramified`: two derivations of a formally unramified extension
+* {forward}`Derivation.eq_of_formallyUnramified`: two derivations of a formally unramified extension
   agreeing on the base are equal;
-* `Derivation.apply_algHom_eq_of_formallyUnramified`: an `S`-algebra map out of a formally
-  unramified `S`-algebra intertwines compatible derivations;
-* `Derivation.extendOfFormallyEtale`: the extension of a derivation to a formally étale
-  extension, with `Derivation.extendOfFormallyEtale_algebraMap` stating that it extends and
-  `Derivation.extendOfFormallyEtale_algHom_apply` stating its naturality.
+* {forward}`Derivation.apply_algHom_eq_of_formallyUnramified`: an $`S`-algebra map out of a formally
+  unramified $`S`-algebra intertwines compatible derivations;
+* {forward}`Derivation.extendOfFormallyEtale`: the extension of a derivation to a formally étale
+  extension, with {forward}`Derivation.extendOfFormallyEtale_algebraMap` stating that it extends and
+  {forward}`Derivation.extendOfFormallyEtale_algHom_apply` stating its naturality.
 -/
 
 public section
@@ -44,9 +50,9 @@ section Unramified
 variable {R S T N : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R T] [Algebra S T]
   [AddCommGroup N] [Module T N] [Module R N]
 
-/-- **Derivations of a formally unramified extension are determined on the base.** If `T` is
-formally unramified over `S`, two `R`-derivations `T → N` that agree on the image of `S` are
-equal. -/
+/-- *Derivations of a formally unramified extension are determined on the base.* If {lean}`T` is
+formally unramified over {lean}`S`, two {lean}`R`-derivations $`T \to N` that agree on the image of
+{lean}`S` are equal. -/
 theorem eq_of_formallyUnramified [Algebra.FormallyUnramified S T] {δ₁ δ₂ : Derivation R T N}
     (h : ∀ s : S, δ₁ (algebraMap S T s) = δ₂ (algebraMap S T s)) : δ₁ = δ₂ := by
   let : Module S N := Module.compHom N (algebraMap S T)
@@ -69,9 +75,10 @@ theorem eq_of_formallyUnramified [Algebra.FormallyUnramified S T] {δ₁ δ₂ :
   -- `δ x` is `δ₁ x - δ₂ x` by construction of `δ`.
   exact sub_eq_zero.mp (hδ x)
 
-/-- **Algebra homomorphisms intertwine derivations of formally unramified extensions.** If `M` is
-formally unramified over `S`, any `S`-algebra homomorphism `φ : M →ₐ[S] L` intertwines
-`R`-derivations `δ₁ : M → M` and `δ₂ : L → L` that agree through `φ` on the image of `S`. -/
+/-- *Algebra homomorphisms intertwine derivations of formally unramified extensions.* If {lean}`M`
+is formally unramified over {lean}`S`, any {lean}`S`-algebra homomorphism {lean}`φ : M →ₐ[S] L`
+intertwines {lean}`R`-derivations $`\delta_1 : M \to M` and $`\delta_2 : L \to L` that agree through
+{lean}`φ` on the image of {lean}`S`. -/
 theorem algHom_apply_of_formallyUnramified
     {R S M L : Type*} [CommRing R] [CommRing S] [CommRing M] [CommRing L]
     [Algebra R S] [Algebra R M] [Algebra S M] [IsScalarTower R S M]
@@ -97,8 +104,8 @@ variable {R R' S T T' : Type*} [CommSemiring R] [CommSemiring R'] [CommRing S] [
   [CommRing T'] [Algebra R T] [Algebra R' T'] [Algebra S T]
   [Algebra S T'] [Algebra.FormallyUnramified S T]
 
-/-- An `S`-algebra homomorphism out of a formally unramified `S`-algebra intertwines derivations
-that are compatible on `S`. -/
+/-- An {lean}`S`-algebra homomorphism out of a formally unramified {lean}`S`-algebra intertwines
+derivations that are compatible on {lean}`S`. -/
 theorem apply_algHom_eq_of_formallyUnramified (φ : T →ₐ[S] T')
     {δ : Derivation R T T} {δ' : Derivation R' T' T'}
     (h : ∀ s : S, δ' (algebraMap S T' s) = φ (δ (algebraMap S T s))) (t : T) :
@@ -110,8 +117,8 @@ theorem apply_algHom_eq_of_formallyUnramified (φ : T →ₐ[S] T')
     simpa [d₁, d₂, RingHom.algebraMap_toAlgebra] using (congrArg δ' (φ.commutes s)).trans (h s)
   exact congr($hd t)
 
-/-- In a scalar tower `S → T → T'` with `T/S` formally unramified, derivations of `T` and `T'`
-that are compatible on `S` remain compatible along `T → T'`. -/
+/-- In a scalar tower $`S \to T \to T'` with $`T/S` formally unramified, derivations of {lean}`T`
+and {lean}`T'` that are compatible on {lean}`S` remain compatible along $`T \to T'`. -/
 theorem apply_algebraMap_eq_of_formallyUnramified [Algebra T T'] [IsScalarTower S T T']
     {δ : Derivation R T T} {δ' : Derivation R' T' T'}
     (h : ∀ s : S, δ' (algebraMap S T' s) = algebraMap T T' (δ (algebraMap S T s))) (t : T) :
@@ -127,31 +134,33 @@ variable {R S T N : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] 
   [IsScalarTower S T N] [IsScalarTower R S N] [Algebra.FormallyEtale S T]
 
 variable (T) in
-/-- The extension of an `R`-derivation `D : S → N` to an `R`-derivation of a formally étale
-`S`-algebra `T`, for `N` a `T`-module. It is the `T`-linear extension of the map
-`Ω[S⁄R] → N` classifying `D` along `T ⊗[S] Ω[S⁄R] ≃ Ω[T⁄R]`. By
-`Derivation.eq_of_formallyUnramified` it is the only derivation of `T` agreeing with `D` on `S`. -/
+/-- The extension of an {lean}`R`-derivation $`D : S \to N` to an {lean}`R`-derivation of a formally
+étale {lean}`S`-algebra {lean}`T`, for {lean}`N` a {lean}`T`-module. It is the {lean}`T`-linear
+extension of the map {lean}`Ω[S⁄R] → N` classifying {lean}`D` along
+$`T \otimes_S \Omega[S/R] \simeq \Omega[T/R]`. By {name}`Derivation.eq_of_formallyUnramified` it is
+the only derivation of {lean}`T` agreeing with {lean}`D` on {lean}`S`. -/
 noncomputable def extendOfFormallyEtale (D : Derivation R S N) : Derivation R T N :=
   haveI := IsScalarTower.to₁₃₄ R S T N
   (D.liftKaehlerDifferential.liftBaseChange T ∘ₗ
     (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R S T).symm.toLinearMap).compDer
     (KaehlerDifferential.D R T)
 
-/-- The extension of `D` to the formally étale extension `T` agrees with `D` on the image
-of `S`. -/
+/-- The extension of {lean}`D` to the formally étale extension {lean}`T` agrees with {lean}`D` on
+the image of {lean}`S`. -/
 @[simp]
 theorem extendOfFormallyEtale_algebraMap (D : Derivation R S N) (s : S) :
     D.extendOfFormallyEtale T (algebraMap S T s) = D s := by
   simp [extendOfFormallyEtale,
     KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale_symm_D_algebraMap]
 
-/-- The extension of `D` to `T` is the unique derivation of `T` agreeing with `D` on `S`. -/
+/-- The extension of {lean}`D` to {lean}`T` is the unique derivation of {lean}`T` agreeing with
+{lean}`D` on {lean}`S`. -/
 theorem eq_extendOfFormallyEtale (D : Derivation R S N) {δ : Derivation R T N}
     (h : ∀ s : S, δ (algebraMap S T s) = D s) : δ = D.extendOfFormallyEtale T :=
   eq_of_formallyUnramified fun s ↦ by rw [h, extendOfFormallyEtale_algebraMap]
 
-/-- Extending a self-derivation of `S` along formally étale `S`-algebras is natural with respect to
-`S`-algebra homomorphisms. -/
+/-- Extending a self-derivation of {lean}`S` along formally étale {lean}`S`-algebras is natural with
+respect to {lean}`S`-algebra homomorphisms. -/
 theorem extendOfFormallyEtale_algHom_apply
     {T' : Type*} [CommRing T'] [Algebra R T'] [Algebra S T'] [IsScalarTower R S T']
     [Algebra.FormallyEtale S T'] (D : Derivation R S S) (φ : T →ₐ[S] T') (t : T) :

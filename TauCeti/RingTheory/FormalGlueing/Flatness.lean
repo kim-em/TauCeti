@@ -11,32 +11,37 @@ public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import Mathlib.RingTheory.Flat.Stability
 import TauCeti.Algebra.Module.LocalizedModule.BaseChange
 import TauCeti.RingTheory.Flat.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness and projectivity on the pieces of formal glueing
 
-Let `R → S` be flat and induce an isomorphism `R/I → S/IS`, where `I` has a finite
-generating set `G`. A module is flat if and only if its scalar extensions to `S` and to every
-`R[1/g]`, for `g ∈ G`, are flat. A finitely generated module is projective if and only if these
+Let $`R \to S` be flat and induce an isomorphism $`R/I \to S/IS`, where $`I` has a finite
+generating set $`G`. A module is flat if and only if its scalar extensions to $`S` and to every
+$`R[1/g]`, for $`g \in G`, are flat. A finitely generated module is projective if and only if these
 scalar extensions are projective. No Noetherian hypothesis is needed.
 
 Together with the detection of finite generation and finite presentation in
-`TauCeti.RingTheory.FormalGlueing.Finiteness`, these are the property clauses of formal glueing
-of modules: a module glued from pieces that are finite, finitely presented, flat, or finite
-projective has the same property over `R`. The projectivity clause is stated for finitely
-generated modules; there, projective is the same as flat and finitely presented
-(`Module.Flat.projective_of_finitePresentation`), so it follows from the other clauses.
+{module}`TauCeti.RingTheory.FormalGlueing.Finiteness`, these are the property clauses of formal
+glueing of modules: a module glued from pieces that are finite, finitely presented, flat, or finite
+projective has the same property over $`R`. The projectivity clause is stated for finitely generated
+modules; there, projective is the same as flat and finitely presented
+({name}`Module.Flat.projective_of_finitePresentation`), so it follows from the other clauses.
 
-Flatness is tested on ideals (`Module.Flat.iff_lTensor_injective'`): for an ideal `J` of `R`, an
-element of the kernel of `M ⊗[R] J → M ⊗[R] R` becomes zero in `M' ⊗[R] J` along any map from
-`M` to a flat module `M'`. Taking for `M'` the base change `S ⊗[R] M` and the localizations
-`M[1/g]`, which are flat over `R` because `S` and `R[1/g]` are, the element vanishes on every
-formal-glueing piece, so it is zero (`TauCeti.eq_zero_of_one_tmul_eq_zero_of_localized`).
+Flatness is tested on ideals ({name}`Module.Flat.iff_lTensor_injective'`): for an ideal $`J` of
+$`R`, an element of the kernel of $`M \otimes_{R} J \to M \otimes_{R} R` becomes zero in
+$`M' \otimes_{R} J` along any map from $`M` to a flat module $`M'`. Taking for $`M'` the base change
+$`S \otimes_{R} M` and the localizations $`M[1/g]`, which are flat over $`R` because $`S` and
+$`R[1/g]` are, the element vanishes on every formal-glueing piece, so it is zero
+({name}`TauCeti.eq_zero_of_one_tmul_eq_zero_of_localized`).
 
-`IsBaseChange.flat_of_formalGlueing` and `IsBaseChange.projective_of_formalGlueing` (together with
-their `LocalizedModule` variants) package these criteria for an abstract base-change map
-`φ : E →ₗ[R] N` and principal-localization equivalences to `M`, in the form produced by
-`IsBaseChange.exists_formalGlueing_module`.
+{forward}`IsBaseChange.flat_of_formalGlueing` and
+{forward}`IsBaseChange.projective_of_formalGlueing` (together with their {name}`LocalizedModule`
+variants) package these criteria for an abstract base-change map $`\varphi \colon E \to N`
+($`R`-linear) and principal-localization equivalences to $`M`, in the form produced by
+{name (scope := "TauCeti.RingTheory.FormalGlueing.Modules")}`IsBaseChange.exists_formalGlueing_module`.
 
 ## References
 
@@ -55,7 +60,7 @@ variable {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R 
   [AddCommGroup M] [Module R M] {G : Finset R}
 
 /-- Flatness is detected on the formal-glueing pieces. The tensor products with
-`Localization.Away g` are the principal localizations of the module. -/
+{name}`Localization.Away` $`g` are the principal localizations of the module. -/
 theorem flat_iff_baseChange_and_localized
     (hG : Bijective (Ideal.quotientMap ((Ideal.span (G : Set R)).map (algebraMap R S))
       (algebraMap R S) Ideal.le_comap_map)) :
@@ -90,8 +95,8 @@ theorem flat_iff_baseChange_and_localized
     exact (IsLocalizedModule.eq_zero_iff (.powers g) _).mpr
       ((IsLocalizedModule.eq_zero_iff (.powers g) _).mp h0)
 
-/-- Projectivity of a finitely generated module is detected on the formal-glueing pieces. The
-tensor products with `Localization.Away g` are the principal localizations of the module. -/
+/-- Projectivity of a finitely generated module is detected on the formal-glueing pieces. The tensor
+products with {name}`Localization.Away` $`g` are the principal localizations of the module. -/
 theorem projective_iff_baseChange_and_localized [Module.Finite R M]
     (hG : Bijective (Ideal.quotientMap ((Ideal.span (G : Set R)).map (algebraMap R S))
       (algebraMap R S) Ideal.le_comap_map)) :
@@ -117,8 +122,9 @@ variable {R S E M N : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Fla
   [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
 
-/-- Any module `E` glued from a flat `S`-module `N` and a locally flat `R`-module `M` across `G`
-via `Localization.Away r ⊗[R] _` equivalences is flat over `R`. -/
+/-- Any module {lean}`E` glued from a flat {lean}`S`-module {lean}`N` and a locally flat
+{lean}`R`-module {lean}`M` across {lean}`G` via $`R[1/r] \otimes_{R} -` equivalences
+({name}`Localization.Away`) is flat over {lean}`R`. -/
 @[stacks 05EU "flatness of a glued module"]
 theorem flat_of_formalGlueing
     {φ : E →ₗ[R] N} (hφ : IsBaseChange S φ) (G : Finset R)
@@ -134,9 +140,10 @@ theorem flat_of_formalGlueing
       have := hM r hr
       exact .of_linearEquiv (e_loc r hr)⟩
 
-/-- Any module `E` glued from a finite projective `S`-module `N` and a locally finite projective
-`R`-module `M` across `G` via `Localization.Away r ⊗[R] _` equivalences is projective over `R`; it
-is finitely generated by `IsBaseChange.finite_of_formalGlueing`. -/
+/-- Any module {lean}`E` glued from a finite projective {lean}`S`-module {lean}`N` and a locally
+finite projective {lean}`R`-module {lean}`M` across {lean}`G` via $`R[1/r] \otimes_{R} -`
+equivalences ({name}`Localization.Away`) is projective over {lean}`R`; it is finitely generated by
+{name}`IsBaseChange.finite_of_formalGlueing`. -/
 @[stacks 05EU "finite projectivity of a glued module"]
 theorem projective_of_formalGlueing
     {φ : E →ₗ[R] N} (hφ : IsBaseChange S φ) (G : Finset R)
@@ -154,8 +161,9 @@ theorem projective_of_formalGlueing
       have := hMp r hr
       exact .of_equiv (e_loc r hr).symm⟩
 
-/-- Any module `E` glued from a flat `S`-module `N` and a locally flat `R`-module `M` across `G`
-via `LocalizedModule (.powers r) _` equivalences is flat over `R`. -/
+/-- Any module {lean}`E` glued from a flat {lean}`S`-module {lean}`N` and a locally flat
+{lean}`R`-module {lean}`M` across {lean}`G` via $`(-)[1/r]` equivalences ({name}`LocalizedModule` at
+the powers of $`r`) is flat over {lean}`R`. -/
 @[stacks 05EU "flatness of a glued module"]
 theorem flat_of_formalGlueing_localizedModule
     {φ : E →ₗ[R] N} (hφ : IsBaseChange S φ) (G : Finset R)
@@ -172,9 +180,10 @@ theorem flat_of_formalGlueing_localizedModule
       have := hM r hr
       exact .of_linearEquiv (LocalizedModule.equivTensorProduct (.powers r) M).symm)
 
-/-- Any module `E` glued from a finite projective `S`-module `N` and a locally finite projective
-`R`-module `M` across `G` via `LocalizedModule (.powers r) _` equivalences is projective over `R`;
-it is finitely generated by `IsBaseChange.finite_of_formalGlueing_localizedModule`. -/
+/-- Any module {lean}`E` glued from a finite projective {lean}`S`-module {lean}`N` and a locally
+finite projective {lean}`R`-module {lean}`M` across {lean}`G` via $`(-)[1/r]` equivalences
+({name}`LocalizedModule` at the powers of $`r`) is projective over {lean}`R`; it is finitely
+generated by {name}`IsBaseChange.finite_of_formalGlueing_localizedModule`. -/
 @[stacks 05EU "finite projectivity of a glued module"]
 theorem projective_of_formalGlueing_localizedModule
     {φ : E →ₗ[R] N} (hφ : IsBaseChange S φ) (G : Finset R)

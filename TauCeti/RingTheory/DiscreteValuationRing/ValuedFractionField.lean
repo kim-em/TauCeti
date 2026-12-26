@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 
 import TauCeti.RingTheory.Huber.CompleteRankOneBase.FractionRing
 
+set_option doc.verso true
+
 /-!
 # The valued fraction field of a complete discrete valuation ring
 

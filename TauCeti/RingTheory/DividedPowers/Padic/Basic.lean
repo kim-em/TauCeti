@@ -11,56 +11,71 @@ public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
 import TauCeti.Data.ZMod.Nilpotent
 public import TauCeti.RingTheory.DividedPowers.Compatibility
 import TauCeti.RingTheory.DividedPowers.SubDPIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Canonical divided powers on `ZMod (p ^ e)` and `p`-adic valuations
+# Canonical divided powers on {forward_lean}`ZMod (p ^ e)` and $`p`-adic valuations
 
-This file develops the `p`-adic valuation and evaluation API for the canonical divided power
-structure `PadicInt.dividedPowers p` on `(p) ⊂ ℤ_[p]` and constructs its quotient divided power
-structure `ZMod.dividedPowers p e` on `(p) ⊂ ZMod (p ^ e)`.
+This file develops the $`p`-adic valuation and evaluation API for the canonical divided power
+structure {name}`PadicInt.dividedPowers` for $`p` on $`(p) \subset \mathbb{Z}_p` and constructs its
+quotient divided power structure {forward}`ZMod.dividedPowers` for $`p` and $`e` on
+$`(p) \subset \operatorname{ZMod}(p^e)`.
 
-* For every prime `p` and every `n : ℕ`, the `p`-adic valuation of `γₙ(p) = p ^ n / n!` is
-  `n - multiplicity p n.factorial`, and by Legendre's formula
-  `(p - 1) * v_p(γₙ(p)) = (p - 2) * n + s_p(n)`.
-* For every prime `p` and every `e : ℕ`,
-  `RingHom.ker (PadicInt.toZModPow e) ⊓ Ideal.span {(p : ℤ_[p])}` is a sub-PD-ideal of `(p)`
-  with `PadicInt.dividedPowers p`, so `PadicInt.dividedPowers p` descends uniquely to a divided
-  power structure `ZMod.dividedPowers p e` on `(p) ⊂ ZMod (p ^ e)`.
-* For `p = 2`, `(PadicInt.dividedPowers 2).dpow (2 ^ a) 2` has `2`-adic valuation `1` (`2` times
-  a unit in `ℤ_[2]`), and `γ₂(2) = 2` in both `ℤ_[2]` and `ZMod (2 ^ e)`.
+* For every prime $`p` and every $`n : \mathbb{N}`, the $`p`-adic valuation of
+  $`\gamma_n(p) = p^n / n!` is {forward_lean}`n - multiplicity p n.factorial`, and by Legendre's
+  formula $`(p - 1) \cdot v_p(\gamma_n(p)) = (p - 2) \cdot n + s_p(n)`.
+* For every prime $`p` and every $`e : \mathbb{N}`,
+  $`\ker(\operatorname{toZModPow}(e)) \sqcap (p)`, the meet of the kernel of
+  {name}`PadicInt.toZModPow` at $`e` with $`(p) \subset \mathbb{Z}_p`, is a sub-PD-ideal of
+  $`(p)` with
+  {name}`PadicInt.dividedPowers` for $`p`, so {name}`PadicInt.dividedPowers` for $`p` descends
+  uniquely to a divided power structure {forward}`ZMod.dividedPowers` for $`p` and $`e` on
+  $`(p) \subset \operatorname{ZMod}(p^e)`.
+* For $`p = 2`, {forward_lean}`(PadicInt.dividedPowers 2).dpow (2 ^ a) 2` has $`2`-adic valuation
+  $`1` ($`2` times a unit in {lean}`ℤ_[2]`), and $`\gamma_2(2) = 2` in both {lean}`ℤ_[2]` and
+  {forward_lean}`ZMod (2 ^ e)`.
 
-See `TauCeti.RingTheory.DividedPowers.Padic.Filtration` for the divided power filtrations and
-PD-nilpotence classification of `PadicInt.dividedPowers p` and `ZMod.dividedPowers p e`.
+See {module -checked}`TauCeti.RingTheory.DividedPowers.Padic.Filtration` for the divided power
+filtrations and PD-nilpotence classification of {name}`PadicInt.dividedPowers` for $`p` and
+{forward}`ZMod.dividedPowers` for $`p` and $`e`.
 
 ## Main definitions
 
-* `ZMod.dividedPowers`: the canonical divided power structure on `Ideal.span {(p : ZMod (p ^ e))}`
-  induced from `PadicInt.dividedPowers p` along `PadicInt.toZModPow e`.
+* {forward}`ZMod.dividedPowers`: the canonical divided power structure on
+  {forward_lean}`Ideal.span {(p : ZMod (p ^ e))}` induced from {name}`PadicInt.dividedPowers` for
+  $`p` along {name}`PadicInt.toZModPow` with $`e`.
 
 ## Main results
 
-* `PadicInt.valuation_dpow_p`: `((dividedPowers p).dpow n p).valuation = n - multiplicity p n!`.
-* `PadicInt.sub_one_mul_valuation_dpow_p`: Legendre identity
-  `(p - 1) * ((dividedPowers p).dpow n p).valuation = (p - 2) * n + (p.digits n).sum`.
-* `PadicInt.isSubDPIdeal_ker_toZModPow_inf`:
-  `RingHom.ker (toZModPow e) ⊓ Ideal.span {(p : ℤ_[p])}` is a sub-dp-ideal.
-* `PadicInt.valuation_dpow_two`: for `p = 2`, the `2`-adic valuation of `γₙ(2)` is the binary
-  digit sum `(Nat.digits 2 n).sum`.
-* `ZMod.toZModPow_isDPMorphism`, `ZMod.dividedPowers_dpow_p`, and `ZMod.dividedPowers_unique`:
-  compatibility, evaluation on `(p)`, and uniqueness of `ZMod.dividedPowers p e`.
-* `ZMod.isCompatibleWith_iff_eq_dividedPowers`: `ZMod.dividedPowers p e` is the only divided power
-  structure on `(p) ⊂ ZMod (p ^ e)` compatible with `PadicInt.dividedPowers p`.
-* `ZMod.dividedPowers_two_two_ne_ofSquareZero`, `ZMod.not_isCompatibleWith_ofSquareZero`: on
-  `(2) ⊂ ZMod 4`, `ZMod.dividedPowers 2 2` differs from `DividedPowers.OfSquareZero.dividedPowers`,
-  and the latter is not compatible with `PadicInt.dividedPowers 2`.
+* {forward}`PadicInt.valuation_dpow_p`:
+  $`v_p(\gamma_n(p)) = n - \operatorname{multiplicity}(p, n!)`.
+* {forward}`PadicInt.sub_one_mul_valuation_dpow_p`: Legendre identity
+  $`(p - 1) \cdot v_p(\gamma_n(p)) = (p - 2) \cdot n + s_p(n)`.
+* {forward}`PadicInt.isSubDPIdeal_ker_toZModPow_inf`:
+  $`\ker(\operatorname{toZModPow}(e)) \sqcap (p)` is a sub-dp-ideal.
+* {forward}`PadicInt.valuation_dpow_two`: for $`p = 2`, the $`2`-adic valuation of $`\gamma_n(2)` is
+  the binary digit sum {forward_lean}`(Nat.digits 2 n).sum`.
+* {forward}`ZMod.toZModPow_isDPMorphism`, {forward}`ZMod.dividedPowers_dpow_p`, and
+  {forward}`ZMod.dividedPowers_unique`: compatibility, evaluation on $`(p)`, and uniqueness of
+  {forward}`ZMod.dividedPowers` for $`p` and $`e`.
+* {forward}`ZMod.isCompatibleWith_iff_eq_dividedPowers`: {forward}`ZMod.dividedPowers` for $`p` and
+  $`e` is the only divided power structure on $`(p) \subset \operatorname{ZMod}(p^e)` compatible
+  with {name}`PadicInt.dividedPowers` for $`p`.
+* {forward}`ZMod.dividedPowers_two_two_ne_ofSquareZero`,
+  {forward}`ZMod.not_isCompatibleWith_ofSquareZero`: on $`(2) \subset \operatorname{ZMod}(4)`,
+  {lean}`ZMod.dividedPowers 2 2` differs from {name}`DividedPowers.OfSquareZero.dividedPowers`, and
+  the latter is not compatible with {lean}`PadicInt.dividedPowers 2`.
 
 ## References
 
-* Mathlib's `PadicInt.dividedPowers` and `DividedPowers.Quotient.OfSurjective.dividedPowers` by
-  A. Chambert-Loir and M. I. de Frutos-Fernández.
+* Mathlib's {name}`PadicInt.dividedPowers` and
+  {name}`DividedPowers.Quotient.OfSurjective.dividedPowers` by A. Chambert-Loir and M. I. de
+  Frutos-Fernández.
 * [Stacks Project, Section 60.5 (Tag 07HL)](https://stacks.math.columbia.edu/tag/07HL),
   Definition 60.5.2 (Tag 07HM).
-* P. Berthelot and A. Ogus, *Notes on crystalline cohomology*, Princeton Univ. Press, 1978, §3.
+* P. Berthelot and A. Ogus, _Notes on crystalline cohomology_, Princeton Univ. Press, 1978, §3.
 -/
 
 public section
@@ -71,7 +86,7 @@ section GeneralPrime
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- Coercion of `(PadicInt.dividedPowers p).dpow n p` to `ℚ_[p]`. -/
+/-- Coercion of {lean}`(PadicInt.dividedPowers p).dpow n p` to $`\mathbb{Q}_p`. -/
 theorem coe_dpow_p (n : ℕ) :
     (((dividedPowers p).dpow n (p : ℤ_[p])) : ℚ_[p]) =
       (n.factorial : ℚ_[p])⁻¹ * (p : ℚ_[p]) ^ n := by
@@ -80,7 +95,8 @@ theorem coe_dpow_p (n : ℕ) :
   rw [coe_dpow_eq p n (p : ℤ_[p])]
   simp [hp_mem, Ring.inverse_eq_inv']
 
-/-- The divided power `(PadicInt.dividedPowers p).dpow n p` is nonzero for every `n : ℕ`. -/
+/-- The divided power {lean}`(PadicInt.dividedPowers p).dpow n p` is nonzero for every
+$`n : \mathbb{N}`. -/
 @[simp]
 theorem dpow_p_ne_zero (n : ℕ) : (dividedPowers p).dpow n (p : ℤ_[p]) ≠ 0 := by
   intro h
@@ -93,7 +109,8 @@ theorem dpow_p_ne_zero (n : ℕ) : (dividedPowers p).dpow n (p : ℤ_[p]) ≠ 0 
     pow_ne_zero n (Nat.cast_ne_zero.mpr hp.out.ne_zero)
   exact mul_ne_zero hfac hpow hcoe
 
-/-- The `p`-adic valuation of `γₙ(p) = p ^ n / n!` is `n - multiplicity p n.factorial`. -/
+/-- The {lean}`p`-adic valuation of $`\gamma_n(p) = p^n / n!` is
+{lean}`n - multiplicity p n.factorial`. -/
 theorem valuation_dpow_p (n : ℕ) :
     ((dividedPowers p).dpow n (p : ℤ_[p])).valuation = n - multiplicity p n.factorial := by
   have hle : multiplicity p n.factorial ≤ n := multiplicity_factorial_le p n
@@ -103,14 +120,15 @@ theorem valuation_dpow_p (n : ℕ) :
   simp [← valuation_coe, coe_dpow_p p n, hfac, hpow]
   ring
 
-/-- Membership of `γₙ(p)` in `(p ^ e) ⊂ ℤ_[p]` in terms of `multiplicity p n.factorial`. -/
+/-- Membership of $`\gamma_n(p)` in $`(p^e) \subset \mathbb{Z}_p` in terms of
+{lean}`multiplicity p n.factorial`. -/
 theorem dpow_p_mem_span_pow_iff {n e : ℕ} :
     (dividedPowers p).dpow n (p : ℤ_[p]) ∈ Ideal.span {(p : ℤ_[p]) ^ e} ↔
       e ≤ n - multiplicity p n.factorial := by
   rw [mem_span_pow_iff_le_valuation _ (dpow_p_ne_zero p n), valuation_dpow_p p n]
 
-/-- Legendre's formula for the `p`-adic valuation of `γₙ(p)`:
-`(p - 1) * v_p(γₙ(p)) = (p - 2) * n + s_p(n)`. -/
+/-- Legendre's formula for the {lean}`p`-adic valuation of $`\gamma_n(p)`:
+$`(p - 1) \cdot v_p(\gamma_n(p)) = (p - 2) \cdot n + s_p(n)`. -/
 theorem sub_one_mul_valuation_dpow_p (n : ℕ) :
     (p - 1) * ((dividedPowers p).dpow n (p : ℤ_[p])).valuation =
       (p - 2) * n + (p.digits n).sum := by
@@ -126,8 +144,8 @@ theorem sub_one_mul_valuation_dpow_p (n : ℕ) :
       _ = (p - 2) * n + n := by ring
   omega
 
-/-- The intersection `RingHom.ker (toZModPow e) ⊓ Ideal.span {(p : ℤ_[p])}` is a sub-dp-ideal of
-`PadicInt.dividedPowers p` for every `e : ℕ`. -/
+/-- The intersection {lean}`RingHom.ker (toZModPow e) ⊓ Ideal.span {(p : ℤ_[p])}` is a sub-dp-ideal
+of {lean}`PadicInt.dividedPowers p` for every $`e : \mathbb{N}`. -/
 theorem isSubDPIdeal_ker_toZModPow_inf (e : ℕ) :
     (dividedPowers p).IsSubDPIdeal
       (RingHom.ker (toZModPow (p := p) e) ⊓ Ideal.span {(p : ℤ_[p])}) := by
@@ -144,7 +162,7 @@ end GeneralPrime
 
 section PrimeTwo
 
-/-- In `ℤ_[2]`, `γ₂(2) = 2`. -/
+/-- In {lean}`ℤ_[2]`, $`\gamma_2(2) = 2`. -/
 @[simp]
 theorem dpow_two_two : (dividedPowers 2).dpow 2 (2 : ℤ_[2]) = 2 := by
   apply PadicInt.ext
@@ -152,20 +170,22 @@ theorem dpow_two_two : (dividedPowers 2).dpow 2 (2 : ℤ_[2]) = 2 := by
   norm_num at h
   exact h
 
-/-- For `p = 2` and every `n : ℕ`, the `2`-adic valuation of `γₙ(2)` equals the sum of the binary
-digits of `n`. -/
+/-- For $`p = 2` and every $`n : \mathbb{N}`, the $`2`-adic valuation of $`\gamma_n(2)` equals the
+sum of the binary digits of {lean}`n`. -/
 theorem valuation_dpow_two (n : ℕ) :
     ((dividedPowers 2).dpow n (2 : ℤ_[2])).valuation = (Nat.digits 2 n).sum := by
   simpa only [Nat.cast_ofNat, Nat.reduceSub, one_mul, zero_mul, zero_add] using
     sub_one_mul_valuation_dpow_p 2 n
 
-/-- For every `a : ℕ`, the `2`-adic valuation of `γ_(2^a)(2)` in `ℤ_[2]` is `1`. -/
+/-- For every $`a : \mathbb{N}`, the $`2`-adic valuation of $`\gamma_{2^a}(2)` in {lean}`ℤ_[2]` is
+$`1`. -/
 theorem valuation_dpow_two_pow (a : ℕ) :
     ((dividedPowers 2).dpow (2 ^ a) (2 : ℤ_[2])).valuation = 1 := by
   rw [valuation_dpow_two, ← mul_one (2 ^ a), Nat.digits_base_pow_mul (by decide) one_pos]
   simp
 
-/-- For every `a : ℕ`, `γ_(2^a)(2)` in `ℤ_[2]` is `2` times a unit of `ℤ_[2]`. -/
+/-- For every $`a : \mathbb{N}`, $`\gamma_{2^a}(2)` in {lean}`ℤ_[2]` is $`2` times a unit of
+{lean}`ℤ_[2]`. -/
 theorem exists_unit_mul_two_eq_dpow_two_pow (a : ℕ) :
     ∃ u : ℤ_[2]ˣ, (dividedPowers 2).dpow (2 ^ a) (2 : ℤ_[2]) = (u : ℤ_[2]) * 2 := by
   have hne : (dividedPowers 2).dpow (2 ^ a) (2 : ℤ_[2]) ≠ 0 := by
@@ -185,22 +205,24 @@ section Canonical
 
 variable (p : ℕ) [hp : Fact p.Prime] (e : ℕ)
 
-/-- The image of `(p) ⊂ ℤ_[p]` under `PadicInt.toZModPow e` is `(p) ⊂ ZMod (p ^ e)`. -/
+/-- The image of $`(p) \subset \mathbb{Z}_p` under {name}`PadicInt.toZModPow` with $`e` is
+$`(p) \subset \operatorname{ZMod}(p^e)`.
+-/
 theorem map_span_p_toZModPow :
     (Ideal.span {(p : ℤ_[p])}).map (PadicInt.toZModPow e) =
       Ideal.span {(p : ZMod (p ^ e))} := by
   rw [Ideal.map_span, Set.image_singleton, map_natCast]
 
-/-- The canonical divided power structure on `Ideal.span {(p : ZMod (p ^ e))}` induced from
-`PadicInt.dividedPowers p` along the quotient map `PadicInt.toZModPow e`. -/
+/-- The canonical divided power structure on {lean}`Ideal.span {(p : ZMod (p ^ e))}` induced from
+{lean}`PadicInt.dividedPowers p` along the quotient map {name}`PadicInt.toZModPow` with $`e`. -/
 noncomputable def dividedPowers : DividedPowers (Ideal.span {(p : ZMod (p ^ e))}) :=
   DividedPowers.Quotient.OfSurjective.dividedPowers (PadicInt.dividedPowers p)
     (ZMod.ringHom_surjective (PadicInt.toZModPow e))
     (map_span_p_toZModPow p e).symm
     (PadicInt.isSubDPIdeal_ker_toZModPow_inf p e)
 
-/-- The canonical quotient `PadicInt.toZModPow e : ℤ_[p] →+* ZMod (p ^ e)` is a divided power
-morphism from `PadicInt.dividedPowers p` to `ZMod.dividedPowers p e`. -/
+/-- The canonical quotient {lean}`PadicInt.toZModPow e : ℤ_[p] →+* ZMod (p ^ e)` is a divided power
+morphism from {lean}`PadicInt.dividedPowers p` to {lean}`ZMod.dividedPowers p e`. -/
 theorem toZModPow_isDPMorphism :
     (PadicInt.dividedPowers p).IsDPMorphism (ZMod.dividedPowers p e) (PadicInt.toZModPow e) :=
   DividedPowers.Quotient.OfSurjective.isDPMorphism (PadicInt.dividedPowers p)
@@ -208,15 +230,16 @@ theorem toZModPow_isDPMorphism :
     (map_span_p_toZModPow p e).symm
     (PadicInt.isSubDPIdeal_ker_toZModPow_inf p e)
 
-/-- Evaluation of `ZMod.dividedPowers p e` on the generator `(p : ZMod (p ^ e))`. -/
+/-- Evaluation of {lean}`ZMod.dividedPowers p e` on the generator {lean}`(p : ZMod (p ^ e))`. -/
 theorem dividedPowers_dpow_p (n : ℕ) :
     (ZMod.dividedPowers p e).dpow n (p : ZMod (p ^ e)) =
       PadicInt.toZModPow e ((PadicInt.dividedPowers p).dpow n (p : ℤ_[p])) := by
   have hx : (p : ℤ_[p]) ∈ Ideal.span {(p : ℤ_[p])} := Ideal.subset_span (Set.mem_singleton _)
   simpa only [map_natCast] using (toZModPow_isDPMorphism p e).dpow_comp _ hx
 
-/-- `ZMod.dividedPowers p e` is the unique divided power structure on `(p) ⊂ ZMod (p ^ e)` making
-`PadicInt.toZModPow e` a divided power morphism. -/
+/-- {lean}`ZMod.dividedPowers p e` is the unique divided power structure on
+$`(p) \subset \operatorname{ZMod}(p^e)` making {name}`PadicInt.toZModPow` with $`e` a divided power
+morphism. -/
 theorem dividedPowers_unique (hquot : DividedPowers (Ideal.span {(p : ZMod (p ^ e))}))
     (hm : (PadicInt.dividedPowers p).IsDPMorphism hquot (PadicInt.toZModPow e)) :
     hquot = ZMod.dividedPowers p e :=
@@ -225,8 +248,9 @@ theorem dividedPowers_unique (hquot : DividedPowers (Ideal.span {(p : ZMod (p ^ 
     (map_span_p_toZModPow p e).symm
     (PadicInt.isSubDPIdeal_ker_toZModPow_inf p e) hquot hm
 
-/-- A divided power structure on `(p) ⊂ ZMod (p ^ e)` is compatible with `PadicInt.dividedPowers p`
-along `PadicInt.toZModPow e` if and only if it is `ZMod.dividedPowers p e`. -/
+/-- A divided power structure on $`(p) \subset \operatorname{ZMod}(p^e)` is compatible with
+{lean}`PadicInt.dividedPowers p` along {name}`PadicInt.toZModPow` with $`e` if and only if it is
+{lean}`ZMod.dividedPowers p e`. -/
 theorem isCompatibleWith_iff_eq_dividedPowers
     (δ : DividedPowers (Ideal.span {(p : ZMod (p ^ e))})) :
     δ.IsCompatibleWith (PadicInt.dividedPowers p) (PadicInt.toZModPow e) ↔
@@ -234,8 +258,8 @@ theorem isCompatibleWith_iff_eq_dividedPowers
   DividedPowers.isCompatibleWith_iff_eq_of_map_eq (toZModPow_isDPMorphism p e)
     (map_span_p_toZModPow p e)
 
-/-- `ZMod.dividedPowers p e` is compatible with `PadicInt.dividedPowers p` along
-`PadicInt.toZModPow e`. -/
+/-- {lean}`ZMod.dividedPowers p e` is compatible with {lean}`PadicInt.dividedPowers p` along
+{name}`PadicInt.toZModPow` with $`e`. -/
 theorem dividedPowers_isCompatibleWith :
     (ZMod.dividedPowers p e).IsCompatibleWith (PadicInt.dividedPowers p) (PadicInt.toZModPow e) :=
   (isCompatibleWith_iff_eq_dividedPowers p e _).mpr rfl
@@ -244,15 +268,15 @@ end Canonical
 
 section PrimeTwo
 
-/-- In `ZMod (2 ^ e)`, `γ₂(2) = 2` for `ZMod.dividedPowers 2 e`. -/
+/-- In {lean}`ZMod (2 ^ e)`, $`\gamma_2(2) = 2` for {lean}`ZMod.dividedPowers 2 e`. -/
 @[simp]
 theorem dividedPowers_two_dpow_two (e : ℕ) :
     (ZMod.dividedPowers 2 e).dpow 2 (2 : ZMod (2 ^ e)) = 2 := by
   have h := dividedPowers_dpow_p 2 e 2
   simpa only [Nat.cast_ofNat, PadicInt.dpow_two_two, map_ofNat] using h
 
-/-- For every `e, a : ℕ`, `(ZMod.dividedPowers 2 e).dpow (2 ^ a) 2` is twice a unit in
-`ZMod (2 ^ e)`. -/
+/-- For every $`e, a : \mathbb{N}`, {lean}`(ZMod.dividedPowers 2 e).dpow (2 ^ a) 2` is twice a unit
+in {lean}`ZMod (2 ^ e)`. -/
 theorem exists_unit_mul_two_eq_dpow_two_pow (e a : ℕ) :
     ∃ u : (ZMod (2 ^ e))ˣ,
       (ZMod.dividedPowers 2 e).dpow (2 ^ a) (2 : ZMod (2 ^ e)) = (u : ZMod (2 ^ e)) * 2 := by
@@ -263,8 +287,9 @@ theorem exists_unit_mul_two_eq_dpow_two_pow (e a : ℕ) :
   rw [h, hu, map_mul, map_ofNat]
   simp [Units.coe_map]
 
-/-- On the square-zero ideal `(2) ⊂ ZMod (2 ^ 2)` (`ℤ/4ℤ`), `ZMod.dividedPowers 2 2` (with
-`γ₂(2) = 2`) differs from `DividedPowers.OfSquareZero.dividedPowers` (with `γ₂(2) = 0`). -/
+/-- On the square-zero ideal $`(2) \subset \operatorname{ZMod}(2^2)` ($`\mathbb{Z}/4\mathbb{Z}`),
+{lean}`ZMod.dividedPowers 2 2` (with $`\gamma_2(2) = 2`) differs from
+{name}`DividedPowers.OfSquareZero.dividedPowers` (with $`\gamma_2(2) = 0`). -/
 theorem dividedPowers_two_two_ne_ofSquareZero
     [DecidablePred fun x : ZMod (2 ^ 2) ↦ x ∈ Ideal.span {((2 : ℕ) : ZMod (2 ^ 2))}] :
     ZMod.dividedPowers 2 2 ≠ DividedPowers.OfSquareZero.dividedPowers
@@ -276,9 +301,10 @@ theorem dividedPowers_two_two_ne_ofSquareZero
   rw [dividedPowers_two_dpow_two] at h0
   exact absurd h0 (by decide)
 
-/-- On the square-zero ideal `(2) ⊂ ZMod (2 ^ 2)` (`ℤ/4ℤ`), the divided powers
-`DividedPowers.OfSquareZero.dividedPowers` (with `γ₂(2) = 0`) are not compatible with
-`PadicInt.dividedPowers 2` along `PadicInt.toZModPow 2`, although `ZMod.dividedPowers 2 2` is. -/
+/-- On the square-zero ideal $`(2) \subset \operatorname{ZMod}(2^2)` ($`\mathbb{Z}/4\mathbb{Z}`),
+the divided powers {name}`DividedPowers.OfSquareZero.dividedPowers` (with $`\gamma_2(2) = 0`) are
+not compatible with {lean}`PadicInt.dividedPowers 2` along {lean}`PadicInt.toZModPow (p := 2) 2`,
+although {lean}`ZMod.dividedPowers 2 2` is. -/
 theorem not_isCompatibleWith_ofSquareZero
     [DecidablePred fun x : ZMod (2 ^ 2) ↦ x ∈ Ideal.span {((2 : ℕ) : ZMod (2 ^ 2))}] :
     ¬ (DividedPowers.OfSquareZero.dividedPowers (I := Ideal.span {((2 : ℕ) : ZMod (2 ^ 2))})

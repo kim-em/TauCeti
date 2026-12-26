@@ -13,66 +13,75 @@ public import Mathlib.RingTheory.PowerSeries.Trunc
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Polynomial.Truncated.Basic
 public import TauCeti.RingTheory.PowerSeries.Jet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hasse–Schmidt derivations
 
-For `R`-algebras `A` and `B` and `n ∈ ℕ ∪ {∞}`, a *Hasse–Schmidt derivation of order `n`* from
-`A` to `B` is a family of `R`-linear maps `D k : A → B`, `k ∈ ℕ`, vanishing for `k > n`, with
-`D 0 1 = 1` and the higher Leibniz rule `D k (a * b) = ∑_{i + j = k} D i a * D j b` for `k ≤ n`.
-They are the coefficients of the `R`-algebra maps from `A` to the truncated polynomial ring
-`B[u]/(u^{m+1})` when `n = m` is finite, and to the power series ring `B⟦u⟧` when `n = ∞`:
-`a ↦ ∑ D k a • uᵏ`. So a Hasse–Schmidt derivation of order `m` is a `B[u]/(u^{m+1})`-point of
-`Spec A`, an `m`-jet, and one of infinite order is a `B⟦u⟧`-point, an arc. Over a `ℚ`-algebra
-the divided powers `δᵏ / k!` of a derivation `δ` form one, but in general `D k` is not determined
-by `D 1`: Hasse–Schmidt derivations are the characteristic-free replacement for the divided powers
-of a derivation.
+For $`R`-algebras $`A` and $`B` and $`n \in \mathbb{N} \cup \{\infty\}`, a _Hasse–Schmidt derivation
+of order $`n`_ from $`A` to $`B` is a family of $`R`-linear maps $`D k : A \to B`,
+$`k \in \mathbb{N}`, vanishing for $`k > n`, with $`D(0)(1) = 1` and the higher Leibniz rule
+$`D(k)(a b) = \sum_{i + j = k} D(i)(a) \, D(j)(b)` for $`k \le n`. They are the coefficients of the
+$`R`-algebra maps from $`A` to the truncated polynomial ring $`B[u]/(u^{m+1})` when $`n = m` is
+finite, and to the power series ring $`B[\![u]\!]` when $`n = \infty`:
+$`a \mapsto \sum_k D(k)(a) \, u^k`. So a Hasse–Schmidt derivation of order $`m` is a
+$`B[u]/(u^{m+1})`-point of $`\operatorname{Spec} A`, an $`m`-jet, and one of infinite order is a
+$`B[\![u]\!]`-point, an arc. Over a $`\mathbb{Q}`-algebra the divided powers $`\delta^k / k!` of a
+derivation $`\delta` form one, but in general $`D(k)` is not determined by $`D(1)`: Hasse–Schmidt
+derivations are the characteristic-free replacement for the divided powers of a derivation.
 
-The component `D 0` is an `R`-algebra map. When `D 0 = algebraMap A B`, the component `D 1` is an
-`R`-derivation `A → B`, and the Hasse–Schmidt derivations of order one with `D 0 = algebraMap A B`
-are exactly the `R`-derivations (`equivDerivation`); a general `D 0` reduces to this case by giving
-`B` the `A`-algebra structure through `D 0`. Order `n` restricts to any lower order, and
-Hasse–Schmidt derivations can be composed with algebra maps on either side; on points these are
-truncation of jets, and the functoriality of points in the source and in the target.
+The component $`D(0)` is an $`R`-algebra map. When $`D(0) = \operatorname{algebraMap}(A, B)`, the
+component $`D(1)` is an $`R`-derivation $`A \to B`, and the Hasse–Schmidt derivations of order one
+with $`D(0) = \operatorname{algebraMap}(A, B)` are exactly the $`R`-derivations
+({forward (full := TauCeti.HasseSchmidtDerivation.equivDerivation)}`equivDerivation`); a general
+$`D(0)` reduces to this case by giving $`B` the $`A`-algebra structure through $`D(0)`. Order $`n`
+restricts to any lower order, and Hasse–Schmidt derivations can be composed with algebra maps on
+either side; on points these are truncation of jets, and the functoriality of points in the source
+and in the target.
 
-The target `B` is a commutative ring: the Leibniz rule then forces `D k 1 = 0` for `k > 0`,
-which makes the components of index `k > 0` vanish on the image of `R`.
+The target $`B` is a commutative ring: the Leibniz rule then forces $`D(k)(1) = 0` for $`k > 0`,
+which makes the components of index $`k > 0` vanish on the image of $`R`.
 
 ## Main definitions
 
-* `TauCeti.HasseSchmidtDerivation R A B n`: the Hasse–Schmidt derivations of order `n : ℕ∞` from
-  `A` to `B` over `R`.
-* `TauCeti.HasseSchmidtDerivation.zerothAlgHom`: the component `D 0`, an `R`-algebra map.
-* `TauCeti.HasseSchmidtDerivation.equivAlgHom`: Hasse–Schmidt derivations of order zero are the
-  `R`-algebra maps `A → B`.
-* `TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries`: Hasse–Schmidt derivations of infinite
-  order are the `R`-algebra maps `A → B⟦u⟧`.
-* `TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot`: Hasse–Schmidt derivations of order `m`
-  are the `R`-algebra maps `A → B[u]/(u^{m+1})`.
-* `TauCeti.HasseSchmidtDerivation.equivDerivation`: Hasse–Schmidt derivations of order one with
-  `D 0 = algebraMap A B` are the `R`-derivations `A → B`.
-* `TauCeti.HasseSchmidtDerivation.restrict`: restriction to a lower order.
-* `TauCeti.HasseSchmidtDerivation.compAlgHom`, `AlgHom.compHasseSchmidtDerivation`: composition
-  with algebra maps on the source and on the target.
-* `TauCeti.HasseSchmidtDerivation.hasseDeriv`: the Hasse derivatives of `R[X]`, a Hasse–Schmidt
-  derivation of infinite order.
+* {forward}`TauCeti.HasseSchmidtDerivation` applied to $`R`, $`A`, $`B` and $`n`: the Hasse–Schmidt
+  derivations of order {forward_lean}`(n : ℕ∞)` from $`A` to $`B` over $`R`.
+* {forward}`TauCeti.HasseSchmidtDerivation.zerothAlgHom`: the component $`D(0)`, an $`R`-algebra
+  map.
+* {forward}`TauCeti.HasseSchmidtDerivation.equivAlgHom`: Hasse–Schmidt derivations of order zero are
+  the $`R`-algebra maps $`A \to B`.
+* {forward}`TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries`: Hasse–Schmidt derivations of
+  infinite order are the $`R`-algebra maps $`A \to B[\![u]\!]`.
+* {forward}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot`: Hasse–Schmidt derivations of
+  order $`m` are the $`R`-algebra maps $`A \to B[u]/(u^{m+1})`.
+* {forward}`TauCeti.HasseSchmidtDerivation.equivDerivation`: Hasse–Schmidt derivations of order one
+  with $`D(0) = \operatorname{algebraMap}(A, B)` are the $`R`-derivations $`A \to B`.
+* {forward}`TauCeti.HasseSchmidtDerivation.restrict`: restriction to a lower order.
+* {forward}`TauCeti.HasseSchmidtDerivation.compAlgHom`,
+  {forward}`AlgHom.compHasseSchmidtDerivation`: composition with algebra maps on the source and on
+  the target.
+* {forward}`TauCeti.HasseSchmidtDerivation.hasseDeriv`: the Hasse derivatives of $`R[X]`, a
+  Hasse–Schmidt derivation of infinite order.
 
 ## Main results
 
-* `TauCeti.HasseSchmidtDerivation.map_one_eq_zero_of_pos`,
-  `TauCeti.HasseSchmidtDerivation.map_algebraMap_eq_zero_of_pos`: the components of positive index
-  vanish on `1` and on the image of `R`.
-* `TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot_restrict_apply`: restriction of the order
-  corresponds to truncation `B[u]/(u^{m'+1}) → B[u]/(u^{m+1})`.
-* `TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot_restrict_top_apply`: restriction from
-  infinite order corresponds to the jet map `PowerSeries.jet : B⟦u⟧ → B[u]/(u^{m+1})`.
+* {forward}`TauCeti.HasseSchmidtDerivation.map_one_eq_zero_of_pos`,
+  {forward}`TauCeti.HasseSchmidtDerivation.map_algebraMap_eq_zero_of_pos`: the components of
+  positive index vanish on $`1` and on the image of $`R`.
+* {forward}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot_restrict_apply`: restriction of the
+  order corresponds to truncation $`B[u]/(u^{m'+1}) \to B[u]/(u^{m+1})`.
+* {forward}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot_restrict_top_apply`: restriction
+  from infinite order corresponds to the jet map {name}`PowerSeries.jet`
+  $`: B[\![u]\!] \to B[u]/(u^{m+1})`.
 
 ## References
 
 * H. Hasse and F. K. Schmidt, *Noch eine Begründung der Theorie der höheren Differentialquotienten
   in einem algebraischen Funktionenkörper einer Unbestimmten*, J. Reine Angew. Math. 177 (1937),
   215–237.
-* P. Vojta, *Jets via Hasse–Schmidt derivations*, in *Diophantine geometry*, CRM Series 4,
+* P. Vojta, _Jets via Hasse–Schmidt derivations_, in _Diophantine geometry_, CRM Series 4,
   Ed. Norm., Pisa (2007), 335–361, Definition 1.1 and Lemma 1.7.
 -/
 
@@ -82,17 +91,19 @@ open Polynomial
 
 namespace TauCeti
 
-/-- A **Hasse–Schmidt derivation of order `n`** from `A` to `B` over `R`, for `n : ℕ∞`: a family of
-`R`-linear maps `D k : A → B` indexed by `k : ℕ`, vanishing for `k > n`, with `D 0 1 = 1` and the
-Leibniz rule `D k (a * b) = ∑_{i + j = k} D i a * D j b` for `k ≤ n`. For `n = ⊤` there is no
+/-- A *Hasse–Schmidt derivation of order {lean}`n`* from {lean}`A` to {lean}`B` over {lean}`R`, for
+{lean}`n : ℕ∞`: a family of {lean}`R`-linear maps $`D k : A \to B` indexed by $`k : \mathbb{N}`,
+vanishing for $`k > n`, with $`D(0)(1) = 1` and the Leibniz rule
+$`D(k)(a b) = \sum_{i + j = k} D(i)(a) \, D(j)(b)` for $`k \le n`. For $`n = \top` there is no
 vanishing condition and the Leibniz rule holds in every degree.
 
-They correspond to the `R`-algebra maps `A → B[u]/(u^{m+1})` for `n = m`
-(`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot`) and `A → B⟦u⟧` for `n = ⊤`
-(`TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries`), through `a ↦ ∑ D k a • uᵏ`. -/
+They correspond to the {lean}`R`-algebra maps $`A \to B[u]/(u^{m+1})` for $`n = m`
+({forward}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot`) and $`A \to B[\![u]\!]` for
+$`n = \top` ({forward}`TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries`), through
+$`a \mapsto \sum_k D(k)(a) \, u^k`. -/
 structure HasseSchmidtDerivation (R A B : Type*) [CommSemiring R] [CommSemiring A] [CommRing B]
     [Algebra R A] [Algebra R B] (n : ℕ∞) where
-  /-- The components `D k : A → B` of the Hasse–Schmidt derivation. -/
+  /-- The components $`D k : A \to B` of the Hasse–Schmidt derivation. -/
   toFun : ℕ → A →ₗ[R] B
   zeroth_map_one' : toFun 0 1 = 1
   leibniz' : ∀ k : ℕ, (k : ℕ∞) ≤ n → ∀ a b : A,
@@ -126,7 +137,7 @@ variable (D : HasseSchmidtDerivation R A B n)
 theorem zeroth_map_one : D 0 1 = 1 :=
   D.zeroth_map_one'
 
-/-- The **higher Leibniz rule** in degrees `k ≤ n`. -/
+/-- The *higher Leibniz rule* in degrees $`k \le n`. -/
 theorem leibniz {k : ℕ} (hk : (k : ℕ∞) ≤ n) (a b : A) :
     D k (a * b) = ∑ p ∈ Finset.antidiagonal k, D p.1 a * D p.2 b :=
   D.leibniz' k hk a b
@@ -142,7 +153,7 @@ theorem apply_apply_eq_zero_of_lt {k : ℕ} (hk : n < k) (a : A) : D k a = 0 := 
 theorem zeroth_map_mul (a b : A) : D 0 (a * b) = D 0 a * D 0 b := by
   simp [D.leibniz (k := 0) (by simp)]
 
-/-- The components of positive index vanish on `1`. -/
+/-- The components of positive index vanish on $`1`. -/
 theorem map_one_eq_zero_of_pos {k : ℕ} (hk : 0 < k) : D k 1 = 0 := by
   -- In the Leibniz rule for `D k (1 * 1)`, the two end terms give `2 • D k 1` and the interior
   -- terms vanish by induction.
@@ -159,7 +170,7 @@ theorem map_one_eq_zero_of_pos {k : ℕ} (hk : 0 < k) : D k 1 = 0 := by
     have hj : j ≠ 0 := by rintro rfl; simp_all
     rw [ih i (by omega) (by omega), zero_mul]
 
-/-- The components of positive index vanish on the image of `R`. -/
+/-- The components of positive index vanish on the image of {lean}`R`. -/
 theorem map_algebraMap_eq_zero_of_pos {k : ℕ} (hk : 0 < k) (r : R) :
     D k (algebraMap R A r) = 0 := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, D.map_one_eq_zero_of_pos hk, smul_zero]
@@ -167,15 +178,15 @@ theorem map_algebraMap_eq_zero_of_pos {k : ℕ} (hk : 0 < k) (r : R) :
 theorem zeroth_map_algebraMap (r : R) : D 0 (algebraMap R A r) = algebraMap R B r := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, zeroth_map_one, Algebra.algebraMap_eq_smul_one]
 
-/-- The value of a component on `1`: `D 0 1 = 1`, and `D k 1 = 0` for `k > 0`. -/
+/-- The value of a component on $`1`: {lean}`D 0 1 = 1`, and {lean}`D k 1 = 0` for $`k > 0`. -/
 @[simp]
 theorem map_one_eq_ite (k : ℕ) : D k 1 = if k = 0 then 1 else 0 := by
   split_ifs with hk
   · rw [hk, zeroth_map_one]
   · exact D.map_one_eq_zero_of_pos (Nat.pos_of_ne_zero hk)
 
-/-- The value of a component on the image of `R`: `D 0` agrees with `algebraMap R B` there, and
-`D k` vanishes for `k > 0`. -/
+/-- The value of a component on the image of {lean}`R`: {lean}`D 0` agrees with
+{lean}`algebraMap R B` there, and {lean}`D k` vanishes for $`k > 0`. -/
 @[simp]
 theorem map_algebraMap (k : ℕ) (r : R) :
     D k (algebraMap R A r) = if k = 0 then algebraMap R B r else 0 := by
@@ -183,8 +194,8 @@ theorem map_algebraMap (k : ℕ) (r : R) :
   · rw [hk, zeroth_map_algebraMap]
   · exact D.map_algebraMap_eq_zero_of_pos (Nat.pos_of_ne_zero hk) r
 
-/-- The component `D 0` of a Hasse–Schmidt derivation, as an `R`-algebra map. On points, it is
-the evaluation of a jet or arc at `u = 0`. -/
+/-- The component {lean}`D 0` of a Hasse–Schmidt derivation, as an {lean}`R`-algebra map. On points,
+it is the evaluation of a jet or arc at $`u = 0`. -/
 def zerothAlgHom : A →ₐ[R] B where
   toFun := D 0
   map_one' := D.zeroth_map_one
@@ -198,8 +209,8 @@ theorem zerothAlgHom_apply (a : A) : D.zerothAlgHom a = D 0 a := (rfl)
 
 /-! ### Restriction of the order -/
 
-/-- The **restriction** of a Hasse–Schmidt derivation of order `n` to an order `n' ≤ n`: the
-components of index `k ≤ n'` are kept and the others are set to zero. On points, it is the
+/-- The *restriction* of a Hasse–Schmidt derivation of order {lean}`n` to an order $`n' \le n`: the
+components of index $`k \le n'` are kept and the others are set to zero. On points, it is the
 truncation of jets. -/
 def restrict {n' : ℕ∞} (h : n' ≤ n) : HasseSchmidtDerivation R A B n' where
   toFun k := if (k : ℕ∞) ≤ n' then D k else 0
@@ -241,8 +252,9 @@ theorem restrict_restrict {n' n'' : ℕ∞} (h : n' ≤ n) (h' : n'' ≤ n') :
 
 /-! ### Composition with algebra maps -/
 
-/-- The composite `D ∘ f` of a Hasse–Schmidt derivation with an `R`-algebra map `f : A' → A`. On
-points, it is the image of a jet or arc of `Spec A` in `Spec A'`. -/
+/-- The composite $`D \circ f` of a Hasse–Schmidt derivation with an {lean}`R`-algebra map
+$`f : A' \to A`. On points, it is the image of a jet or arc of $`\operatorname{Spec} A` in
+$`\operatorname{Spec} A'`. -/
 def compAlgHom {A' : Type*} [CommSemiring A'] [Algebra R A'] (f : A' →ₐ[R] A) :
     HasseSchmidtDerivation R A' B n where
   toFun k := D k ∘ₗ f.toLinearMap
@@ -254,8 +266,8 @@ def compAlgHom {A' : Type*} [CommSemiring A'] [Algebra R A'] (f : A' →ₐ[R] A
 theorem compAlgHom_apply {A' : Type*} [CommSemiring A'] [Algebra R A'] (f : A' →ₐ[R] A) (k : ℕ)
     (a : A') : D.compAlgHom f k a = D k (f a) := (rfl)
 
-/-- The composite `g ∘ D` of an `R`-algebra map `g : B → B'` with a Hasse–Schmidt derivation. On
-points, it is the image of a jet or arc under the change of test ring `B → B'`. -/
+/-- The composite $`g \circ D` of an {lean}`R`-algebra map $`g : B \to B'` with a Hasse–Schmidt
+derivation. On points, it is the image of a jet or arc under the change of test ring $`B \to B'`. -/
 def _root_.AlgHom.compHasseSchmidtDerivation {B' : Type*} [CommRing B'] [Algebra R B']
     (g : B →ₐ[R] B') (D : HasseSchmidtDerivation R A B n) : HasseSchmidtDerivation R A B' n where
   toFun k := g.toLinearMap ∘ₗ D k
@@ -272,8 +284,9 @@ end Basic
 
 /-! ### Order zero: algebra maps -/
 
-/-- **Hasse–Schmidt derivations of order zero are the `R`-algebra maps `A → B`**, through
-`D ↦ D 0`; the algebra map `f` gives the derivation with `D 0 = f` and `D k = 0` for `k > 0`. -/
+/-- *Hasse–Schmidt derivations of order zero are the {lean}`R`-algebra maps $`A \to B`*, through
+$`D \mapsto D 0`; the algebra map $`f` gives the derivation with $`D(0) = f` and $`D(k) = 0` for
+$`k > 0`. -/
 def equivAlgHom : HasseSchmidtDerivation R A B 0 ≃ (A →ₐ[R] B) where
   toFun := zerothAlgHom
   invFun f :=
@@ -303,8 +316,8 @@ theorem equivAlgHom_symm_apply_zero (f : A →ₐ[R] B) (a : A) : equivAlgHom.sy
 
 /-! ### Infinite order: arcs -/
 
-/-- **Hasse–Schmidt derivations of infinite order are the `R`-algebra maps `A → B⟦u⟧`**, the
-derivation `D` giving `a ↦ ∑ D k a • uᵏ`. -/
+/-- *Hasse–Schmidt derivations of infinite order are the {lean}`R`-algebra maps
+$`A \to B[\![u]\!]`*, the derivation $`D` giving $`a \mapsto \sum_k D(k)(a) \, u^k`. -/
 noncomputable def equivAlgHomPowerSeries :
     HasseSchmidtDerivation R A B ⊤ ≃ (A →ₐ[R] PowerSeries B) where
   toFun D :=
@@ -334,14 +347,14 @@ theorem coeff_equivAlgHomPowerSeries_apply (D : HasseSchmidtDerivation R A B ⊤
 theorem equivAlgHomPowerSeries_symm_apply (φ : A →ₐ[R] PowerSeries B) (k : ℕ) (a : A) :
     equivAlgHomPowerSeries.symm φ k a = PowerSeries.coeff k (φ a) := (rfl)
 
-/-- `TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries` is natural in the source. -/
+/-- {name}`TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries` is natural in the source. -/
 theorem equivAlgHomPowerSeries_compAlgHom {A' : Type*} [CommSemiring A'] [Algebra R A']
     (D : HasseSchmidtDerivation R A B ⊤) (f : A' →ₐ[R] A) :
     equivAlgHomPowerSeries (D.compAlgHom f) = (equivAlgHomPowerSeries D).comp f := by
   ext a k
   simp
 
-/-- `TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries` is natural in the target. -/
+/-- {name}`TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries` is natural in the target. -/
 theorem equivAlgHomPowerSeries_compHasseSchmidtDerivation {B' : Type*} [CommRing B']
     [Algebra R B'] (g : B →ₐ[R] B') (D : HasseSchmidtDerivation R A B ⊤) :
     equivAlgHomPowerSeries (g.compHasseSchmidtDerivation D) =
@@ -355,7 +368,8 @@ section Jet
 
 variable {m : ℕ}
 
-/-- The polynomial `∑_{k ≤ m} D k a • uᵏ` of a Hasse–Schmidt derivation of order `m`. -/
+/-- The polynomial $`\sum_{k \le m} D k a \cdot u^k` of a Hasse–Schmidt derivation of order
+{lean}`m`. -/
 private noncomputable def jetPolynomial (D : HasseSchmidtDerivation R A B m) (a : A) : B[X] :=
   ∑ k ∈ Finset.range (m + 1), monomial k (D k a)
 
@@ -368,8 +382,8 @@ private theorem coeff_jetPolynomial (D : HasseSchmidtDerivation R A B m) (a : A)
   · rfl
   · exact (D.apply_apply_eq_zero_of_lt (by exact_mod_cast (not_lt.1 hk : m + 1 ≤ k)) a).symm
 
-/-- The `R`-algebra map `A → B[u]/(u^{m+1})`, `a ↦ ∑_{k ≤ m} D k a • uᵏ`, of a Hasse–Schmidt
-derivation of order `m`. -/
+/-- The {lean}`R`-algebra map $`A \to B[u]/(u^{m+1})`, $`a \mapsto \sum_{k \le m} D k a \cdot u^k`,
+of a Hasse–Schmidt derivation of order {lean}`m`. -/
 private noncomputable def toAlgHomAdjoinRoot (D : HasseSchmidtDerivation R A B m) :
     A →ₐ[R] AdjoinRoot (X ^ (m + 1) : B[X]) where
   toFun a := AdjoinRoot.mk _ (jetPolynomial D a)
@@ -394,8 +408,8 @@ private noncomputable def toAlgHomAdjoinRoot (D : HasseSchmidtDerivation R A B m
 private theorem toAlgHomAdjoinRoot_apply (D : HasseSchmidtDerivation R A B m) (a : A) :
     toAlgHomAdjoinRoot D a = AdjoinRoot.mk _ (jetPolynomial D a) := rfl
 
-/-- The `k`-th coefficient `A → B` of an `R`-algebra map `A → B[u]/(u^{m+1})`, read off the
-reduced representative. -/
+/-- The {lean}`k`-th coefficient $`A \to B` of an {lean}`R`-algebra map $`A \to B[u]/(u^{m+1})`,
+read off the reduced representative. -/
 private noncomputable def coeffAlgHomAdjoinRoot (φ : A →ₐ[R] AdjoinRoot (X ^ (m + 1) : B[X]))
     (k : ℕ) : A →ₗ[R] B :=
   ((lcoeff B k ∘ₗ AdjoinRoot.modByMonicHom (monic_X_pow (m + 1))).restrictScalars R) ∘ₗ
@@ -408,8 +422,8 @@ private theorem coeffAlgHomAdjoinRoot_apply_of_eq_mk
   rw [← AdjoinRoot.coeff_modByMonicHom_mk_X_pow, ← h]
   rfl
 
-/-- The Hasse–Schmidt derivation of order `m` given by the coefficients of an `R`-algebra map
-`A → B[u]/(u^{m+1})`. -/
+/-- The Hasse–Schmidt derivation of order {lean}`m` given by the coefficients of an
+{lean}`R`-algebra map $`A \to B[u]/(u^{m+1})`. -/
 private noncomputable def ofAlgHomAdjoinRoot (φ : A →ₐ[R] AdjoinRoot (X ^ (m + 1) : B[X])) :
     HasseSchmidtDerivation R A B m where
   toFun := coeffAlgHomAdjoinRoot φ
@@ -436,8 +450,8 @@ private theorem ofAlgHomAdjoinRoot_apply (φ : A →ₐ[R] AdjoinRoot (X ^ (m + 
     (a : A) : ofAlgHomAdjoinRoot φ k a =
       (AdjoinRoot.modByMonicHom (monic_X_pow (m + 1)) (φ a)).coeff k := rfl
 
-/-- **Hasse–Schmidt derivations of order `m` are the `R`-algebra maps `A → B[u]/(u^{m+1})`**, the
-derivation `D` giving `a ↦ ∑_{k ≤ m} D k a • uᵏ`. -/
+/-- *Hasse–Schmidt derivations of order {lean}`m` are the {lean}`R`-algebra maps
+$`A \to B[u]/(u^{m+1})`*, the derivation $`D` giving $`a \mapsto \sum_{k \le m} D k a \cdot u^k`. -/
 noncomputable def equivAlgHomAdjoinRoot :
     HasseSchmidtDerivation R A B m ≃ (A →ₐ[R] AdjoinRoot (X ^ (m + 1) : B[X])) where
   toFun := toAlgHomAdjoinRoot
@@ -470,10 +484,10 @@ theorem equivAlgHomAdjoinRoot_symm_apply (φ : A →ₐ[R] AdjoinRoot (X ^ (m + 
     (a : A) : equivAlgHomAdjoinRoot.symm φ k a =
       (AdjoinRoot.modByMonicHom (monic_X_pow (m + 1)) (φ a)).coeff k := (rfl)
 
-/-- **Restriction of the order is truncation of jets**: under
-`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot`, restricting a Hasse–Schmidt derivation
-from order `m'` to order `m ≤ m'` corresponds to composing with the reduction
-`B[u]/(u^{m'+1}) → B[u]/(u^{m+1})`. -/
+/-- *Restriction of the order is truncation of jets*: under
+{name}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot`, restricting a Hasse–Schmidt derivation
+from order {lean}`m'` to order $`m \le m'` corresponds to composing with the reduction
+$`B[u]/(u^{m'+1}) \to B[u]/(u^{m+1})`. -/
 theorem equivAlgHomAdjoinRoot_restrict_apply {m' : ℕ} (D : HasseSchmidtDerivation R A B m')
     (h : m ≤ m') (a : A) :
     equivAlgHomAdjoinRoot (D.restrict (Nat.cast_le.2 h)) a =
@@ -485,11 +499,11 @@ theorem equivAlgHomAdjoinRoot_restrict_apply {m' : ℕ} (D : HasseSchmidtDerivat
   rw [coeff_jetPolynomial, coeff_jetPolynomial,
     restrict_apply_of_le _ _ (by exact_mod_cast (by omega : k ≤ m))]
 
-/-- **Restriction from infinite order is truncation of arcs**: restricting a Hasse–Schmidt
-derivation of infinite order to order `m` corresponds, under
-`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` and
-`TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries`, to taking the `(m + 1)`-jet
-`PowerSeries.jet` of power series, that is, truncating them modulo `u^{m+1}`. -/
+/-- *Restriction from infinite order is truncation of arcs*: restricting a Hasse–Schmidt
+derivation of infinite order to order {lean}`m` corresponds, under
+{name}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` and
+{name}`TauCeti.HasseSchmidtDerivation.equivAlgHomPowerSeries`, to taking the $`(m + 1)`-jet
+{name}`PowerSeries.jet` of power series, that is, truncating them modulo $`u^{m+1}`. -/
 theorem equivAlgHomAdjoinRoot_restrict_top_apply (D : HasseSchmidtDerivation R A B ⊤) (a : A) :
     equivAlgHomAdjoinRoot (D.restrict (le_top : (m : ℕ∞) ≤ ⊤)) a =
       PowerSeries.jet B (m + 1) (equivAlgHomPowerSeries D a) := by
@@ -498,15 +512,15 @@ theorem equivAlgHomAdjoinRoot_restrict_top_apply (D : HasseSchmidtDerivation R A
   ext k
   simp [coeff_jetPolynomial, PowerSeries.coeff_trunc]
 
-/-- `TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` is natural in the source. -/
+/-- {name}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` is natural in the source. -/
 theorem equivAlgHomAdjoinRoot_compAlgHom {A' : Type*} [CommSemiring A'] [Algebra R A']
     (D : HasseSchmidtDerivation R A B m) (f : A' →ₐ[R] A) :
     equivAlgHomAdjoinRoot (D.compAlgHom f) = (equivAlgHomAdjoinRoot D).comp f := by
   ext a
   simp
 
-/-- `TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` is natural in the target, as an
-equality of ring maps `A → B'[u]/(u^{m+1})`. -/
+/-- {name}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` is natural in the target, as an
+equality of ring maps $`A \to B'[u]/(u^{m+1})`. -/
 theorem equivAlgHomAdjoinRoot_compHasseSchmidtDerivation {B' : Type*} [CommRing B'] [Algebra R B']
     (g : B →ₐ[R] B') (D : HasseSchmidtDerivation R A B m) :
     (equivAlgHomAdjoinRoot (g.compHasseSchmidtDerivation D) :
@@ -516,7 +530,7 @@ theorem equivAlgHomAdjoinRoot_compHasseSchmidtDerivation {B' : Type*} [CommRing 
   ext a
   simp [AdjoinRoot.algebraMap_eq]
 
-/-- `TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` is natural in the target. -/
+/-- {name}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` is natural in the target. -/
 theorem equivAlgHomAdjoinRoot_compHasseSchmidtDerivation_apply {B' : Type*} [CommRing B']
     [Algebra R B'] (g : B →ₐ[R] B') (D : HasseSchmidtDerivation R A B m) (a : A) :
     equivAlgHomAdjoinRoot (g.compHasseSchmidtDerivation D) a =
@@ -532,9 +546,9 @@ section HasseDeriv
 
 variable (R : Type*) [CommRing R]
 
-/-- The **Hasse derivatives** `Polynomial.hasseDeriv k` of `R[X]`, as a Hasse–Schmidt derivation of
-infinite order from `R[X]` to itself. Its point `R[X] → R[X]⟦u⟧` sends `f` to
-`∑ₖ hasseDeriv k f • uᵏ`, the Taylor expansion of `f (X + u)`. -/
+/-- The *Hasse derivatives* {name}`Polynomial.hasseDeriv` $`k` of $`R[X]`, as a Hasse–Schmidt
+derivation of infinite order from $`R[X]` to itself. Its point $`R[X] \to R[X][\![u]\!]` sends $`f`
+to $`\sum_k \operatorname{hasseDeriv}(k)(f) \, u^k`, the Taylor expansion of $`f(X + u)`. -/
 noncomputable def hasseDeriv : HasseSchmidtDerivation R R[X] R[X] ⊤ where
   toFun k := Polynomial.hasseDeriv k
   zeroth_map_one' := by simp
@@ -554,8 +568,8 @@ section Derivation
 
 variable [Algebra A B]
 
-/-- The component `D 1` of a Hasse–Schmidt derivation `D` with `D 0 = algebraMap A B` is an
-`R`-derivation `A → B`. -/
+/-- The component {lean}`D 1` of a Hasse–Schmidt derivation {lean}`D` with
+$`D(0) = \operatorname{algebraMap}(A, B)` is an {lean}`R`-derivation $`A \to B`. -/
 def toDerivation (D : HasseSchmidtDerivation R A B n) (h₀ : ∀ a, D 0 a = algebraMap A B a) :
     Derivation R A B where
   toLinearMap := D 1
@@ -572,8 +586,8 @@ theorem toDerivation_apply (D : HasseSchmidtDerivation R A B n)
 
 variable [IsScalarTower R A B]
 
-/-- The Hasse–Schmidt derivation `(algebraMap A B, d)` of order one of an `R`-derivation
-`d : A → B`. -/
+/-- The Hasse–Schmidt derivation {lean}`(algebraMap A B, d)` of order one of an {lean}`R`-derivation
+$`d : A \to B`. -/
 def _root_.Derivation.toHasseSchmidtDerivation (d : Derivation R A B) :
     HasseSchmidtDerivation R A B 1 where
   toFun
@@ -601,8 +615,8 @@ theorem _root_.Derivation.toHasseSchmidtDerivation_apply_zero (d : Derivation R 
 theorem _root_.Derivation.toHasseSchmidtDerivation_apply_one (d : Derivation R A B) (a : A) :
     d.toHasseSchmidtDerivation 1 a = d a := (rfl)
 
-/-- **Hasse–Schmidt derivations of order one with `D 0 = algebraMap A B` are the `R`-derivations
-`A → B`**, through `D ↦ D 1`. -/
+/-- *Hasse–Schmidt derivations of order one with $`D(0) = \operatorname{algebraMap}(A, B)` are the
+{lean}`R`-derivations $`A \to B`*, through $`D \mapsto D 1`. -/
 def equivDerivation :
     {D : HasseSchmidtDerivation R A B 1 // ∀ a, D 0 a = algebraMap A B a} ≃ Derivation R A B where
   toFun D := D.val.toDerivation D.property

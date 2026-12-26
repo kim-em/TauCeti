@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.FormalGroup.Rescale.Basic
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Graded
 
+set_option doc.verso true
+
 /-!
 # Graded changes of formal group coordinates
 
-A formal group law with coefficient of `Xⁱ Yʲ` in homological degree `w * (i+j-1)`
-retains this grading under a coordinate change whose coefficient of `Xⁿ` has degree
-`w * (n-1)`. Conversely, a graded coordinate detects whether the original law was graded,
-since its inverse is graded as well. The case `w = 2` applies to complex orientations.
+A formal group law with coefficient of $`X^i Y^j` in homological degree $`w \cdot (i+j-1)`
+retains this grading under a coordinate change whose coefficient of $`X^n` has degree
+$`w \cdot (n-1)`. Conversely, a graded coordinate detects whether the original law was graded,
+since its inverse is graded as well. The case $`w = 2` applies to complex orientations.
 
 The proof expresses the grading through the map to Laurent polynomials and the action of
 homotheties. It applies to arbitrary graded coefficient rings, without commutativity of the
@@ -22,7 +24,7 @@ formal group law or strictness of the coordinate.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -37,7 +39,7 @@ variable {A σ : Type*} [CommRing A] [SetLike σ A] [AddSubmonoidClass σ A]
   {𝒜 : ℕ → σ} [GradedRing 𝒜]
 
 /-- A formal group law is graded precisely when its image under the grading homomorphism
-is obtained from its constant base change by the homothety `X ↦ T^(-w) X`. -/
+is obtained from its constant base change by the homothety $`X \mapsto T^{-w} X`. -/
 theorem map_toLaurent_eq_homothety_smul_iff (F : FormalGroup A) (w : ℕ) :
     F.map (Polynomial.toLaurent.comp (toPolynomial 𝒜)) =
         homothety (unitOfInvertible (LaurentPolynomial.T (w : ℤ) : LaurentPolynomial A))⁻¹ •
@@ -52,7 +54,7 @@ theorem map_toLaurent_eq_homothety_smul_iff (F : FormalGroup A) (w : ℕ) :
     val_unitOfInvertible, hC]
 
 /-- Changing by a graded coordinate preserves the homogeneous degrees of a formal group law.
-For homological degree two, take `w = 2`. -/
+For homological degree two, take $`w = 2`. -/
 theorem coeff_smul_mem (F : FormalGroup A) (w : ℕ) (φ : TauCeti.FormalCoordinate A)
     (hφ : φ ∈ gradedSubgroup 𝒜 w)
     (hF : ∀ d : Fin 2 →₀ ℕ, coeff d F.toPowerSeries ∈ 𝒜 (w * (d.degree - 1)))

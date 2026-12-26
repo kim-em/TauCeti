@@ -10,31 +10,35 @@ public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import Mathlib.RingTheory.Flat.Tensor
 import TauCeti.RingTheory.Localization.Module.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness and localization
 
-For an `R`-algebra `S` and primes `q` of `S` and `p = q ∩ R` of `R`, the local homomorphism
-`R_p → S_q` is flat iff `S_q` is flat over `R`: flatness over `R_p` and over `R` agree for an
-`R_p`-module, by Mathlib's `Module.flat_iff_of_isLocalization`. Stalk maps of morphisms of affine
-schemes are such local homomorphisms, so this is how flatness is read off from a stalk.
+For an $`R`-algebra $`S` and primes $`q` of $`S` and $`p = q \cap R` of $`R`, the local homomorphism
+$`R_p \to S_q` is flat iff $`S_q` is flat over $`R`: flatness over $`R_p` and over $`R` agree for an
+$`R_p`-module, by Mathlib's {name}`Module.flat_iff_of_isLocalization`. Stalk maps of morphisms of
+affine schemes are such local homomorphisms, so this is how flatness is read off from a stalk.
 
-When `S` is flat over `R`, the local homomorphism `R_p → S_q` is moreover faithfully flat, so
-extending an ideal of `R` to `S_q` and contracting it back to `R` gives the same ideal as doing so
-through `R_p`.
+When $`S` is flat over $`R`, the local homomorphism $`R_p \to S_q` is moreover faithfully flat, so
+extending an ideal of $`R` to $`S_q` and contracting it back to $`R` gives the same ideal as doing
+so through $`R_p`.
 
 Localization also commutes with a principal quotient, and hence preserves the flatness
 condition on that quotient.
 
 ## Main results
 
-* `Algebra.flat_localizedModule_quotient_span_singleton_iff`: the two presentations of a
+* {forward}`Algebra.flat_localizedModule_quotient_span_singleton_iff`: the two presentations of a
   localized principal quotient have equivalent flatness.
-* `Localization.flat_localRingHom_iff`: the local homomorphism `R_p → S_q` is flat iff `S_q` is
-  flat over `R`.
-* `Ideal.comap_map_localization_atPrime_of_flat`: for `S` flat over `R`, an ideal `I` of `R` and a
-  prime `q` of `S` over `p`, an element of `R` lies in `I S_q` iff it lies in `I R_p`.
-* `Module.Flat.baseChange_localizedModule_of_flat_comap`: flatness at the contracted prime
+* {forward}`Localization.flat_localRingHom_iff`: the local homomorphism $`R_p \to S_q` is flat iff
+  $`S_q` is flat over $`R`.
+* {forward}`Ideal.comap_map_localization_atPrime_of_flat`: for $`S` flat over $`R`, an ideal $`I` of
+  $`R` and a prime $`q` of $`S` over $`p`, an element of $`R` lies in $`I S_q` iff it lies in
+  $`I R_p`.
+* {forward}`Module.Flat.baseChange_localizedModule_of_flat_comap`: flatness at the contracted prime
   implies flatness of the localized base change.
 -/
 
@@ -44,8 +48,8 @@ namespace Localization
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The local homomorphism `R_p → S_q` at primes `q` over `p` is flat iff `S_q` is flat over
-`R`. -/
+/-- The local homomorphism $`R_p \to S_q` at primes {lean}`q` over {lean}`p` is flat iff $`S_q` is
+flat over {lean}`R`. -/
 theorem flat_localRingHom_iff (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime]
     (h : p = q.comap (algebraMap R S)) :
     (localRingHom p q (algebraMap R S) h).Flat ↔ Module.Flat R (Localization.AtPrime q) := by
@@ -60,9 +64,9 @@ namespace Ideal
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- For a flat `R`-algebra `S` and a prime `q` of `S` over `p`, an ideal `I` of `R` has the same
-saturation at `q` as at `p`: an element of `R` lies in `I S_q` iff it lies in `I R_p`, since
-`R_p → S_q` is faithfully flat. -/
+/-- For a flat {lean}`R`-algebra {lean}`S` and a prime {lean}`q` of {lean}`S` over $`p`, an ideal
+{lean}`I` of {lean}`R` has the same saturation at {lean}`q` as at $`p`: an element of {lean}`R` lies
+in $`I S_q` iff it lies in $`I R_p`, since $`R_p \to S_q` is faithfully flat. -/
 theorem comap_map_localization_atPrime_of_flat [Module.Flat R S] (I : Ideal R) (q : Ideal S)
     [q.IsPrime] :
     (I.map (algebraMap R (Localization.AtPrime q))).comap
@@ -81,8 +85,8 @@ namespace Algebra
 
 variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
 
-/-- The localized quotient by one equation is flat over `R` if and only if the quotient of
-the localized algebra by the image of the equation is flat over `R`. -/
+/-- The localized quotient by one equation is flat over {lean}`R` if and only if the quotient of
+the localized algebra by the image of the equation is flat over {lean}`R`. -/
 theorem flat_localizedModule_quotient_span_singleton_iff (b : B)
     (P : Submonoid B) (C : Type*) [CommRing C] [Algebra B C] [Algebra R C]
     [IsScalarTower R B C] [IsLocalization P C] :

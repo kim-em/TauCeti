@@ -28,67 +28,73 @@ import TauCeti.RingTheory.AdjoinRoot.Separable
 import TauCeti.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Ideal.Quotient.Pi
 import Mathlib.RingTheory.Ideal.Quotient.PowTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rings without nonsplit finite étale covers
 
-A finite étale `R`-algebra `T` is *totally split* (`TauCeti.Algebra.IsTotallySplit`) if
-`T ≃ₐ[R] ∏_{j < m} R ⧸ (1 - e_j)` for finitely many idempotents `e_j` of `R`. Geometrically,
-`Spec T → Spec R` is a disjoint union of finitely many clopen subsets of `Spec R`, so its rank may
-vary over the components of `Spec R`; Mathlib's `Algebra.IsFiniteSplit` is the constant-rank
-case `T ≃ₐ[R] (Fin n → R)` (`TauCeti.Algebra.IsTotallySplit.of_isFiniteSplit`). A ring `R` *has
-no nonsplit finite étale covers* (`TauCeti.IsFiniteEtaleSplit`) if every finite étale `R`-algebra
-is totally split. No topology is involved, and the zero ring is allowed.
+A finite étale $`R`-algebra $`T` is _totally split_ ({forward}`TauCeti.Algebra.IsTotallySplit`) if
+$`T \simeq_{R\text{-alg}} \prod_{j < m} R / (1 - e_j)` for finitely many idempotents $`e_j` of $`R`.
+Geometrically, $`\operatorname{Spec} T \to \operatorname{Spec} R` is a disjoint union of finitely
+many clopen subsets of $`\operatorname{Spec} R`, so its rank may vary over the components of
+$`\operatorname{Spec} R`; Mathlib's {name}`Algebra.IsFiniteSplit` is the constant-rank case
+$`T \simeq_{R\text{-alg}} (\operatorname{Fin} n \to R)`
+({forward}`TauCeti.Algebra.IsTotallySplit.of_isFiniteSplit`). A ring $`R` *has no nonsplit finite
+étale covers* ({forward}`TauCeti.IsFiniteEtaleSplit`) if every finite étale $`R`-algebra is totally
+split. No topology is involved, and the zero ring is allowed.
 
-This is the conclusion of Scholze's Lemma 15.3 for the perfectoid tower `A_∞`, and it is used
-there only through sections of faithfully flat covers and roots of separable polynomials.
+This is the conclusion of Scholze's Lemma 15.3 for the perfectoid tower $`A_{\infty}`, and it is
+used there only through sections of faithfully flat covers and roots of separable polynomials.
 
 ## Main results
 
-* `TauCeti.Algebra.IsTotallySplit.quotient_span_singleton`: a quotient of a totally split algebra
-  by an idempotent is totally split.
-* `TauCeti.Algebra.IsTotallySplit.nonempty_algHom_of_faithfulSMul`: a totally split algebra with
-  injective structure map, for example a faithfully flat one, has a section.
-* `TauCeti.isFiniteEtaleSplit_iff_exists_section`: `R` has no nonsplit finite étale covers if and
-  only if every faithfully flat finite étale `R`-algebra admits an `R`-algebra map to `R`.
-* `TauCeti.IsFiniteEtaleSplit.exists_root`: over such a ring, every monic polynomial of positive
-  degree whose derivative is a unit modulo it has a root.
-* `TauCeti.isFiniteEtaleSplit_iff_isSepClosed`: a field has no nonsplit finite étale covers if
-  and only if it is separably closed.
-* `TauCeti.IsFiniteEtaleSplit.of_isSepClosed`: the instance for separably closed fields.
-* `TauCeti.Algebra.IsTotallySplit.isFiniteSplit`,
-  `Algebra.IsFiniteSplit.of_isFiniteEtaleSplit`: over a ring with preconnected spectrum, a totally
-  split algebra, and so every finite étale algebra over a ring without nonsplit finite étale
-  covers, is `R`-isomorphic to `Fin n → R`.
-* `TauCeti.Algebra.IsTotallySplit.baseChange`: total splitting is stable under base change.
-* `TauCeti.Algebra.IsTotallySplit.tensorProduct_of_isScalarTower`: an algebra that becomes totally
-  split over `B` stays totally split over every `B`-algebra.
-* `TauCeti.Algebra.IsTotallySplit.of_surjective`: an étale quotient of a totally split algebra is
-  totally split.
-* `Algebra.IsFiniteSplit.of_surjective`: over a field, a quotient of a totally split algebra is
-  totally split.
-* `AlgHom.nonempty_algHom_of_surjective`: if `K' ⊗[K] B` is totally split over a field extension
-  `K' / K`, every nontrivial quotient of `B` admits a `K`-algebra map to `K'`.
-* `TauCeti.IsFiniteEtaleSplit.nonempty_algHom`: a faithfully flat finite étale `R`-algebra maps to
-  every `R`-algebra without nonsplit finite étale covers.
-* `TauCeti.IsFiniteEtaleSplit.pi`, `TauCeti.IsFiniteEtaleSplit.prod`: products of rings without
-  nonsplit finite étale covers have none.
-* `TauCeti.isFiniteEtaleSplit_iff_of_full_of_essSurj`: the condition is invariant under a ring
-  map along which base change `CommAlgCat.FiniteEtale.baseChange` is full and essentially
+* {forward}`TauCeti.Algebra.IsTotallySplit.quotient_span_singleton`: a quotient of a totally split
+  algebra by an idempotent is totally split.
+* {forward}`TauCeti.Algebra.IsTotallySplit.nonempty_algHom_of_faithfulSMul`: a totally split algebra
+  with injective structure map, for example a faithfully flat one, has a section.
+* {forward}`TauCeti.isFiniteEtaleSplit_iff_exists_section`: $`R` has no nonsplit finite étale covers
+  if and only if every faithfully flat finite étale $`R`-algebra admits an $`R`-algebra map to $`R`.
+* {forward}`TauCeti.IsFiniteEtaleSplit.exists_root`: over such a ring, every monic polynomial of
+  positive degree whose derivative is a unit modulo it has a root.
+* {forward}`TauCeti.isFiniteEtaleSplit_iff_isSepClosed`: a field has no nonsplit finite étale covers
+  if and only if it is separably closed.
+* {forward}`TauCeti.IsFiniteEtaleSplit.of_isSepClosed`: the instance for separably closed fields.
+* {forward}`TauCeti.Algebra.IsTotallySplit.isFiniteSplit`,
+  {forward}`Algebra.IsFiniteSplit.of_isFiniteEtaleSplit`: over a ring with preconnected spectrum, a
+  totally split algebra, and so every finite étale algebra over a ring without nonsplit finite étale
+  covers, is $`R`-isomorphic to {forward_lean}`Fin n → R`.
+* {forward}`TauCeti.Algebra.IsTotallySplit.baseChange`: total splitting is stable under base change.
+* {forward}`TauCeti.Algebra.IsTotallySplit.tensorProduct_of_isScalarTower`: an algebra that becomes
+  totally split over $`B` stays totally split over every $`B`-algebra.
+* {forward}`TauCeti.Algebra.IsTotallySplit.of_surjective`: an étale quotient of a totally split
+  algebra is totally split.
+* {forward}`Algebra.IsFiniteSplit.of_surjective`: over a field, a quotient of a totally split
+  algebra is totally split.
+* {forward}`AlgHom.nonempty_algHom_of_surjective`: if $`K' \otimes_{K} B` is totally split over a
+  field extension $`K' / K`, every nontrivial quotient of $`B` admits a $`K`-algebra map to $`K'`.
+* {forward}`TauCeti.IsFiniteEtaleSplit.nonempty_algHom`: a faithfully flat finite étale $`R`-algebra
+  maps to every $`R`-algebra without nonsplit finite étale covers.
+* {forward}`TauCeti.IsFiniteEtaleSplit.pi`, {forward}`TauCeti.IsFiniteEtaleSplit.prod`: products of
+  rings without nonsplit finite étale covers have none.
+* {forward}`TauCeti.isFiniteEtaleSplit_iff_of_full_of_essSurj`: the condition is invariant under a
+  ring map along which base change {name}`CommAlgCat.FiniteEtale.baseChange` is full and essentially
   surjective (e.g. an equivalence of categories).
-* `RingEquiv.isFiniteEtaleSplit`: the condition is invariant under ring isomorphisms.
+* {forward}`RingEquiv.isFiniteEtaleSplit`: the condition is invariant under ring isomorphisms.
 
 ## Implementation notes
 
-The section criterion is proved by induction on an upper bound of the rank of `T`, which is a
-locally constant function on `Spec R`. The support of `T` is cut out by an idempotent `e₀`, and
-`T × R ⧸ (e₀)` is faithfully flat. Its section splits off a copy of `R`, leaving a cover of smaller
-rank; `T` is recovered from the result as a quotient by an idempotent.
+The section criterion is proved by induction on an upper bound of the rank of $`T`, which is a
+locally constant function on $`\operatorname{Spec} R`. The support of $`T` is cut out by an
+idempotent $`e_0`, and $`T \times R / (e_0)` is faithfully flat. Its section splits off a copy of
+$`R`, leaving a cover of smaller rank; $`T` is recovered from the result as a quotient by an
+idempotent.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 15.3.
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Lemma 10.1.6.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 15.3.
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Lemma 10.1.6.
 -/
 
 public section
@@ -103,17 +109,18 @@ namespace Algebra
 
 variable (R T : Type*) [CommRing R] [CommRing T] [Algebra R T]
 
-/-- An `R`-algebra `T` is *totally split* if `T ≃ₐ[R] ∏_{j < m} R ⧸ (1 - e_j)` for finitely many
-idempotents `e_j` of `R` (repetitions and zeros allowed). Mathlib's `Algebra.IsFiniteSplit` is the
-case where every `e_j` is `1`; in general the number of sheets may vary over the clopen components
-of `Spec R`. -/
+/-- An {lean}`R`-algebra {lean}`T` is _totally split_ if
+$`T \simeq_{R\text{-alg}} \prod_{j < m} R / (1 - e_j)` for finitely many idempotents $`e_j` of
+{lean}`R` (repetitions and zeros allowed). Mathlib's {name}`Algebra.IsFiniteSplit` is the case where
+every $`e_j` is $`1`; in general the number of sheets may vary over the clopen components of
+$`\operatorname{Spec} R`. -/
 def IsTotallySplit : Prop :=
   ∃ (m : ℕ) (e : Fin m → R), (∀ j, IsIdempotentElem (e j)) ∧
     Nonempty (T ≃ₐ[R] ((j : Fin m) → R ⧸ Ideal.span {1 - e j}))
 
 variable {R T} in
-/-- Unfolding lemma for `IsTotallySplit`: it recovers the idempotents and the algebra isomorphism
-in modules where the body of the definition is not exposed. -/
+/-- Unfolding lemma for {name}`IsTotallySplit`: it recovers the idempotents and the algebra
+isomorphism in modules where the body of the definition is not exposed. -/
 theorem isTotallySplit_iff : IsTotallySplit R T ↔
     ∃ (m : ℕ) (e : Fin m → R), (∀ j, IsIdempotentElem (e j)) ∧
       Nonempty (T ≃ₐ[R] ((j : Fin m) → R ⧸ Ideal.span {1 - e j})) :=
@@ -137,7 +144,7 @@ theorem of_algEquiv {T' : Type*} [CommRing T'] [Algebra R T'] (h : IsTotallySpli
   obtain ⟨m, e, he, ⟨ψ⟩⟩ := h
   exact ⟨m, e, he, ⟨φ.symm.trans ψ⟩⟩
 
-/-- An algebra of constant split rank is totally split, with every idempotent equal to `1`. -/
+/-- An algebra of constant split rank is totally split, with every idempotent equal to $`1`. -/
 theorem of_isFiniteSplit [Algebra.IsFiniteSplit R T] : IsTotallySplit R T := by
   obtain ⟨n, ⟨φ⟩⟩ := Algebra.IsFiniteSplit.nonempty_algEquiv_fun R T
   let q : (R ⧸ Ideal.span {(1 : R) - 1}) ≃ₐ[R] R :=
@@ -206,8 +213,8 @@ theorem quotient_span_singleton (h : IsTotallySplit R T) {ε : T} (hε : IsIdemp
     (by simp [ε', Ideal.map_span])).trans ((Ideal.quotientEquivAlgOfEq R hker.symm).trans
       (Ideal.quotientKerAlgEquivOfSurjective (Ideal.Quotient.piFactorₐ_surjective R hle)))⟩⟩
 
-/-- A factor of a totally split product is totally split: `A` is the quotient of `A × B` by the
-idempotent `(0, 1)`. -/
+/-- A factor of a totally split product is totally split: {lean}`A` is the quotient of $`A \times B`
+by the idempotent $`(0, 1)`. -/
 theorem of_prod_fst {A B : Type*} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (h : IsTotallySplit R (A × B)) : IsTotallySplit R A := by
   have hfst : RingHom.ker (AlgHom.fst R A B : A × B →+* A) = Ideal.span {((0, 1) : A × B)} := by
@@ -220,14 +227,14 @@ theorem of_prod_fst {A B : Type*} [CommRing A] [CommRing B] [Algebra R A] [Algeb
       (Ideal.quotientKerAlgEquivOfSurjective (f := AlgHom.fst R A B) Prod.fst_surjective))
 
 /-- The second factor of a totally split product is totally split: swap the factors and apply
-`of_prod_fst`. -/
+{name}`of_prod_fst`. -/
 theorem of_prod_snd {A B : Type*} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (h : IsTotallySplit R (A × B)) : IsTotallySplit R B :=
   (h.of_algEquiv (AlgEquiv.ofCommutes (e := RingEquiv.prodComm) fun _ ↦ by simp)).of_prod_fst
 
-/-- A totally split algebra with injective structure map, for example a faithfully flat one, has
-a section: injectivity says that the components `D(e j)` cover `Spec R`, and a section is
-assembled from an orthogonal refinement of this cover. -/
+/-- A totally split algebra with injective structure map, for example a faithfully flat one, has a
+section: injectivity says that the components $`D(e(j))` cover $`\operatorname{Spec} R`, and a
+section is assembled from an orthogonal refinement of this cover. -/
 theorem nonempty_algHom_of_faithfulSMul (h : IsTotallySplit R T) [FaithfulSMul R T] :
     Nonempty (T →ₐ[R] R) := by
   obtain ⟨m, e, he, ⟨φ⟩⟩ := h
@@ -256,8 +263,8 @@ theorem finite (h : IsTotallySplit R T) : Module.Finite R T := by
   exact .equiv φ.symm.toLinearEquiv
 
 /-- Over a ring with preconnected prime spectrum, for example a local ring, a totally split
-algebra has constant split rank: every idempotent `e_j` is `0` or `1`, so each factor
-`R ⧸ (1 - e_j)` is a copy of `R` or the zero ring. -/
+algebra has constant split rank: every idempotent $`e_j` is $`0` or $`1`, so each factor
+$`R / (1 - e_j)` is a copy of {lean}`R` or the zero ring. -/
 theorem isFiniteSplit [PreconnectedSpace (PrimeSpectrum R)] (h : IsTotallySplit R T) :
     Algebra.IsFiniteSplit R T := by
   classical
@@ -278,8 +285,9 @@ theorem isFiniteSplit [PreconnectedSpace (PrimeSpectrum R)] (h : IsTotallySplit 
       fun _ ↦ rfl).trans <| AlgEquiv.prodUnique.trans (AlgEquiv.piCongrRight ψ)).symm
 
 open _root_.TensorProduct in
-/-- Total splitting is stable under base change: if `T ≃ₐ[R] ∏ R ⧸ (1 - e_j)`, then
-`S ⊗[R] T ≃ₐ[S] ∏ S ⧸ (1 - e_j)`, with the images of the same idempotents. -/
+/-- Total splitting is stable under base change: if $`T \simeq_{R\text{-alg}} \prod R / (1 - e_j)`,
+then $`S \otimes_R T \simeq_{S\text{-alg}} \prod S / (1 - e_j)`, with the images of the same
+idempotents. -/
 theorem baseChange (S : Type*) [CommRing S] [Algebra R S] (h : IsTotallySplit R T) :
     IsTotallySplit S (S ⊗[R] T) := by
   obtain ⟨m, e, he, ⟨φ⟩⟩ := h
@@ -289,19 +297,20 @@ theorem baseChange (S : Type*) [CommRing S] [Algebra R S] (h : IsTotallySplit R 
       AlgEquiv.piCongrRight fun k ↦ Ideal.quotientEquivAlgOfEq S (by simp [Ideal.map_span])
 
 open _root_.TensorProduct in
-/-- If an `R`-algebra `S` becomes totally split over an `R`-algebra `B`, then it stays totally
-split over every `B`-algebra `C` compatible with `R`: `C ⊗[R] S` is the base change of `B ⊗[R] S`
-from `B` to `C`. -/
+/-- If an {lean}`R`-algebra {lean}`S` becomes totally split over an {lean}`R`-algebra {lean}`B`,
+then it stays totally split over every {lean}`B`-algebra {name}`C` compatible with {lean}`R`:
+$`C \otimes_{R} S` is the base change of $`B \otimes_{R} S` from {lean}`B` to {name}`C`. -/
 theorem tensorProduct_of_isScalarTower {B C S : Type*} [CommRing B] [CommRing C] [CommRing S]
     [Algebra R B] [Algebra R C] [Algebra B C] [IsScalarTower R B C] [Algebra R S]
     (h : IsTotallySplit B (B ⊗[R] S)) : IsTotallySplit C (C ⊗[R] S) :=
   (h.baseChange C).of_algEquiv (Algebra.TensorProduct.cancelBaseChange R B C C S)
 
-/-- **An étale quotient of a totally split algebra is totally split.** If `T` is totally split
-over `R` and `g : T →ₐ[R] T'` is surjective with `T'` étale over `R`, then `T'` is totally split:
-`T'` is étale over `T`, so the kernel of `g` is generated by an idempotent and `T'` is a direct
-factor of `T`. Geometrically, a closed subscheme of a finite disjoint union of clopen pieces of
-`Spec R` that is étale over `Spec R` is open, hence again such a union. -/
+/-- *An étale quotient of a totally split algebra is totally split.* If {lean}`T` is totally split
+over {lean}`R` and {lean}`g : T →ₐ[R] T'` is surjective with {lean}`T'` étale over {lean}`R`, then
+{lean}`T'` is totally split: {lean}`T'` is étale over {lean}`T`, so the kernel of {lean}`g` is
+generated by an idempotent and {lean}`T'` is a direct factor of {lean}`T`. Geometrically, a closed
+subscheme of a finite disjoint union of clopen pieces of $`\operatorname{Spec} R` that is étale over
+$`\operatorname{Spec} R` is open, hence again such a union. -/
 theorem of_surjective {T' : Type*} [CommRing T'] [Algebra R T'] [Algebra.Etale R T']
     (h : IsTotallySplit R T) (g : T →ₐ[R] T') (hg : Function.Surjective g) :
     IsTotallySplit R T' := by
@@ -319,11 +328,12 @@ end IsTotallySplit
 
 end Algebra
 
-/-- **A quotient of a totally split algebra over a field is totally split.** If `B` is
-`K`-isomorphic to `Fin m → K` and `g : B →ₐ[K] C` is surjective, then `C` is `K`-isomorphic to
-`Fin n → K` for some `n`: every ideal of `Fin m → K` is generated by an idempotent, so `C` is a
-direct factor of `B`. Geometrically, a closed subscheme of a finite disjoint union of copies of
-`Spec K` is again one. -/
+/-- *A quotient of a totally split algebra over a field is totally split.* If {lean}`B` is
+{lean}`K`-isomorphic to {forward_lean}`Fin m → K` and {lean}`g : B →ₐ[K] C` is surjective, then
+{name}`C` is {lean}`K`-isomorphic to {forward_lean}`Fin n → K` for some $`n`: every ideal of
+{forward_lean}`Fin m → K` is generated by an idempotent, so {name}`C` is a direct factor of
+{lean}`B`. Geometrically, a closed subscheme of a finite disjoint union of copies of
+$`\operatorname{Spec} K` is again one. -/
 theorem _root_.Algebra.IsFiniteSplit.of_surjective {K B C : Type*} [Field K] [CommRing B]
     [CommRing C] [Algebra K B] [Algebra K C] [Algebra.IsFiniteSplit K B] (g : B →ₐ[K] C)
     (hg : Function.Surjective g) : Algebra.IsFiniteSplit K C := by
@@ -346,10 +356,11 @@ theorem _root_.Algebra.IsFiniteSplit.of_surjective {K B C : Type*} [Field K] [Co
     (Ideal.quotientKerAlgEquivOfSurjective hg))
 
 open _root_.TensorProduct in
-/-- **A nontrivial quotient of an algebra that splits over a field extension maps into that
-extension.** If `K' ⊗[K] B` is totally split over a field extension `K' / K` and `g : B →ₐ[K] C`
-is surjective with `C` nontrivial, then `C` admits a `K`-algebra map into `K'`: the base-changed
-quotient `K' ⊗[K] C` is nontrivial and totally split over `K'`, so it has a `K'`-point. -/
+/-- *A nontrivial quotient of an algebra that splits over a field extension maps into that
+extension.* If $`K' \otimes_{K} B` is totally split over a field extension $`K' / K` and
+{lean}`g : B →ₐ[K] C` is surjective with {name}`C` nontrivial, then {name}`C` admits a
+{lean}`K`-algebra map into {lean}`K'`: the base-changed quotient $`K' \otimes_{K} C` is nontrivial
+and totally split over {lean}`K'`, so it has a {lean}`K'`-point. -/
 theorem _root_.AlgHom.nonempty_algHom_of_surjective {K K' B C : Type*} [Field K]
     [Field K'] [Algebra K K'] [CommRing B] [CommRing C] [Nontrivial C] [Algebra K B] [Algebra K C]
     [Algebra.IsFiniteSplit K' (K' ⊗[K] B)] (g : B →ₐ[K] C) (hg : Function.Surjective g) :
@@ -364,10 +375,11 @@ theorem _root_.AlgHom.nonempty_algHom_of_surjective {K K' B C : Type*} [Field K]
   exact ⟨(((Algebra.IsFiniteSplit.algHomEquivPrimeSpectrum K' (K' ⊗[K] C)).symm p).restrictScalars
     K).comp Algebra.TensorProduct.includeRight⟩
 
-/-- A ring `R` *has no nonsplit finite étale covers* if every finite étale `R`-algebra is totally
-split. This is the conclusion of Scholze's Lemma 15.3 for the perfectoid tower `A_∞`. -/
+/-- A ring {lean}`R` _has no nonsplit finite étale covers_ if every finite étale {lean}`R`-algebra
+is totally split. This is the conclusion of Scholze's Lemma 15.3 for the perfectoid tower
+$`A_{\infty}`. -/
 class IsFiniteEtaleSplit (R : Type u) [CommRing R] : Prop where
-  /-- Every finite étale `R`-algebra is totally split. -/
+  /-- Every finite étale {lean}`R`-algebra is totally split. -/
   isTotallySplit (T : Type u) [CommRing T] [Algebra R T] [Algebra.Etale R T]
     [Module.Finite R T] : Algebra.IsTotallySplit R T
 
@@ -381,8 +393,8 @@ instance (priority := 100) IsFiniteEtaleSplit.of_subsingleton [Subsingleton R] :
     have : Subsingleton T := RingHom.codomain_trivial (algebraMap R T)
     .of_subsingleton R T
 
-/-- If every faithfully flat finite étale `R`-algebra has a section, then every finite étale
-`R`-algebra of rank at most `N` is totally split. -/
+/-- If every faithfully flat finite étale {lean}`R`-algebra has a section, then every finite étale
+{lean}`R`-algebra of rank at most {lean}`N` is totally split. -/
 private theorem isTotallySplit_of_rankAtStalk_le
     (H : ∀ (T : Type u) [CommRing T] [Algebra R T] [Algebra.Etale R T] [Module.Finite R T]
       [Module.FaithfullyFlat R T], Nonempty (T →ₐ[R] R)) (N : ℕ) :
@@ -433,8 +445,8 @@ theorem isFiniteEtaleSplit_iff_exists_section :
 
 /-- Over a ring without nonsplit finite étale covers, every monic polynomial of positive degree
 whose derivative is a unit modulo it, that is, every separable one
-(`Polynomial.separable_iff_isUnit_mk_derivative`), has a root: `R[X] ⧸ (P)` is finite étale and
-free of positive rank, so it has a section. -/
+({name}`Polynomial.separable_iff_isUnit_mk_derivative`), has a root: $`R[X] / (P)` is finite étale
+and free of positive rank, so it has a section. -/
 theorem IsFiniteEtaleSplit.exists_root [IsFiniteEtaleSplit R] {P : R[X]} (hP : P.Monic)
     (hd : 0 < P.natDegree) (hu : IsUnit (AdjoinRoot.mk P (derivative P))) :
     ∃ r : R, P.IsRoot r := by
@@ -464,8 +476,9 @@ theorem isFiniteEtaleSplit_iff_isSepClosed (K : Type u) [Field K] :
     (separable_iff_isUnit_mk_derivative.mp hsep)
 
 /-- Over a ring without nonsplit finite étale covers, a finite étale algebra in any universe is
-totally split. The defining property of `IsFiniteEtaleSplit R` only quantifies over algebras in
-the universe of `R`; a finite algebra is small over `R`, so it applies to an isomorphic copy. -/
+totally split. The defining property of {lean}`IsFiniteEtaleSplit R` only quantifies over algebras
+in the universe of {lean}`R`; a finite algebra is small over {lean}`R`, so it applies to an
+isomorphic copy. -/
 theorem Algebra.IsTotallySplit.of_isFiniteEtaleSplit [IsFiniteEtaleSplit R] (T : Type*)
     [CommRing T] [Algebra R T] [Algebra.Etale R T] [Module.Finite R T] :
     Algebra.IsTotallySplit R T := by
@@ -474,16 +487,17 @@ theorem Algebra.IsTotallySplit.of_isFiniteEtaleSplit [IsFiniteEtaleSplit R] (T :
   exact (IsFiniteEtaleSplit.isTotallySplit (Shrink.{u} T)).of_algEquiv (Shrink.algEquiv R T)
 
 /-- Over a ring with preconnected prime spectrum and without nonsplit finite étale covers, every
-finite étale algebra has constant split rank: it is `R`-isomorphic to `Fin n → R` for some `n`. -/
+finite étale algebra has constant split rank: it is {lean}`R`-isomorphic to
+{forward_lean}`Fin n → R` for some $`n`. -/
 theorem _root_.Algebra.IsFiniteSplit.of_isFiniteEtaleSplit [IsFiniteEtaleSplit R]
     [PreconnectedSpace (PrimeSpectrum R)] (T : Type*) [CommRing T] [Algebra R T]
     [Algebra.Etale R T] [Module.Finite R T] : Algebra.IsFiniteSplit R T :=
   (Algebra.IsTotallySplit.of_isFiniteEtaleSplit T).isFiniteSplit
 
 open _root_.TensorProduct in
-/-- A faithfully flat finite étale `R`-algebra `T` admits an `R`-algebra map to every
-`R`-algebra `S` without nonsplit finite étale covers: the base change `S ⊗[R] T` is faithfully
-flat and finite étale over `S`, hence has a section. -/
+/-- A faithfully flat finite étale {lean}`R`-algebra {lean}`T` admits an {lean}`R`-algebra map to
+every {lean}`R`-algebra {lean}`S` without nonsplit finite étale covers: the base change
+$`S \otimes_{R} T` is faithfully flat and finite étale over {lean}`S`, hence has a section. -/
 theorem IsFiniteEtaleSplit.nonempty_algHom (S : Type*) [CommRing S] [Algebra R S]
     [IsFiniteEtaleSplit S] (T : Type*) [CommRing T] [Algebra R T] [Algebra.Etale R T]
     [Module.Finite R T] [Module.FaithfullyFlat R T] : Nonempty (T →ₐ[R] S) := by
@@ -522,8 +536,8 @@ open CategoryTheory CommAlgCat _root_.TensorProduct
 
 variable (R' : Type*) [CommRing R'] [Algebra R R']
 
-/-- If every finite étale `R'`-algebra is a base change of a finite étale `R`-algebra, and `R` has
-no nonsplit finite étale covers, then neither does `R'`. -/
+/-- If every finite étale {lean}`R'`-algebra is a base change of a finite étale {lean}`R`-algebra,
+and {lean}`R` has no nonsplit finite étale covers, then neither does {lean}`R'`. -/
 theorem IsFiniteEtaleSplit.of_essSurj_baseChange [IsFiniteEtaleSplit R]
     [(FiniteEtale.baseChange.{u} R R').EssSurj] : IsFiniteEtaleSplit R' where
   isTotallySplit T _ _ _ _ := by
@@ -538,9 +552,9 @@ theorem IsFiniteEtaleSplit.of_essSurj_baseChange [IsFiniteEtaleSplit R]
       ((algEquivOfIso ((ObjectProperty.ι _).mapIso (F.objObjPreimageIso _))).trans
         ULift.algEquiv)
 
-/-- If base change along `R → R'` is full on finite étale algebras and `R'` has no nonsplit
-finite étale covers, then neither does `R`: the section of `R' ⊗[R] T` over `R'` descends to a
-section of `T` over `R`. -/
+/-- If base change along $`R \to R'` is full on finite étale algebras and {lean}`R'` has no nonsplit
+finite étale covers, then neither does {lean}`R`: the section of $`R' \otimes_{R} T` over {lean}`R'`
+descends to a section of $`T` over {lean}`R`. -/
 theorem IsFiniteEtaleSplit.of_full_baseChange [IsFiniteEtaleSplit R']
     [(FiniteEtale.baseChange.{u} R R').Full] : IsFiniteEtaleSplit R := by
   refine isFiniteEtaleSplit_iff_exists_section.mpr fun T _ _ _ _ _ ↦ ?_
@@ -567,8 +581,8 @@ end TauCeti
 namespace RingEquiv
 
 /-- Having no nonsplit finite étale covers is invariant under ring isomorphisms: a faithfully flat
-finite étale `R`-algebra is faithfully flat and finite étale over `A` through `e`, and its section
-over `A` composed with `e` is a section over `R`. -/
+finite étale {lean}`R`-algebra is faithfully flat and finite étale over {lean}`A` through {lean}`e`,
+and its section over {lean}`A` composed with {lean}`e` is a section over {lean}`R`. -/
 theorem isFiniteEtaleSplit {A R : Type*} [CommRing A] [CommRing R]
     [TauCeti.IsFiniteEtaleSplit A] (e : A ≃+* R) : TauCeti.IsFiniteEtaleSplit R := by
   refine TauCeti.isFiniteEtaleSplit_iff_exists_section.mpr fun T _ _ _ _ _ ↦ ?_

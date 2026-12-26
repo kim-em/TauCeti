@@ -8,29 +8,34 @@ module
 public import Mathlib.Algebra.Algebra.Shrink
 public import Mathlib.RingTheory.Smooth.NoetherianDescent
 import Mathlib.RingTheory.Smooth.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale algebras have models of finite type
 
-Mathlib's `Algebra.Etale.exists_subalgebra_fg` shows that an étale `A`-algebra `B` is the base
-change `A ⊗[A₀] B₀` of an étale algebra `B₀` over an `R`-subalgebra `A₀` of `A` of finite type.
-This file shows that when `B` is moreover finite over `A`, the model can be chosen finite étale.
+Mathlib's {name}`Algebra.Etale.exists_subalgebra_fg` shows that an étale $`A`-algebra $`B` is the
+base change $`A \otimes_{A_0} B_0` of an étale algebra $`B_0` over an $`R`-subalgebra $`A_0` of $`A`
+of finite type. This file shows that when $`B` is moreover finite over $`A`, the model can be chosen
+finite étale.
 
-Starting from an étale model `B₀` over `A₀`, the images `1 ⊗ y` of finitely many generators `y`
-of `B₀` are integral over `A`, so they satisfy monic equations over `A`. Adjoining the finitely
-many coefficients of these equations to `A₀` gives a larger subalgebra `A₁` of finite type, and
-the equations already hold in `A₁ ⊗[A₀] B₀`: since `B₀` is flat over `A₀`, the map
-`A₁ ⊗[A₀] B₀ → A ⊗[A₀] B₀` is injective. Hence `A₁ ⊗[A₀] B₀` is a finite étale model of `B`.
+Starting from an étale model $`B_0` over $`A_0`, the images $`1 \otimes y` of finitely many
+generators $`y` of $`B_0` are integral over $`A`, so they satisfy monic equations over $`A`.
+Adjoining the finitely many coefficients of these equations to $`A_0` gives a larger subalgebra
+$`A_1` of finite type, and the equations already hold in $`A_1 \otimes_{A_0} B_0`: since $`B_0` is
+flat over $`A_0`, the map $`A_1 \otimes_{A_0} B_0 \to A \otimes_{A_0} B_0` is injective. Hence
+$`A_1 \otimes_{A_0} B_0` is a finite étale model of $`B`.
 
 These models reduce statements about finite étale algebras over arbitrary rings to statements
-over rings of finite type over `R`, for example their descent along directed colimits of rings.
+over rings of finite type over $`R`, for example their descent along directed colimits of rings.
 
 ## Main results
 
-* `Algebra.Etale.exists_subalgebra_fg_of_finite`: a finite étale `A`-algebra is the base change of
-  a finite étale algebra over an `R`-subalgebra of `A` of finite type.
-* `TauCeti.Algebra.exists_etale_finite_algEquiv_tensorProduct_of_factorization`: descent through
-  any family of ring maps through which maps from finitely presented rings factor.
+* {forward}`Algebra.Etale.exists_subalgebra_fg_of_finite`: a finite étale $`A`-algebra is the base
+  change of a finite étale algebra over an $`R`-subalgebra of $`A` of finite type.
+* {forward}`TauCeti.Algebra.exists_etale_finite_algEquiv_tensorProduct_of_factorization`: descent
+  through any family of ring maps through which maps from finitely presented rings factor.
 
 ## References
 
@@ -49,9 +54,9 @@ namespace Algebra.Etale
 variable (R : Type*) [CommRing R] (A : Type u) (B : Type*) [CommRing A] [Algebra R A]
   [CommRing B] [Algebra A B]
 
-/-- Let `A` be an `R`-algebra. If `B` is a finite étale `A`-algebra, there exists an
-`R`-subalgebra of finite type `A₀` of `A` and a finite étale `A₀`-algebra `B₀` such that
-`B ≃ₐ A ⊗[A₀] B₀`. -/
+/-- Let {lean}`A` be an {lean}`R`-algebra. If {lean}`B` is a finite étale {lean}`A`-algebra, there
+exists an {lean}`R`-subalgebra of finite type $`A_0` of {lean}`A` and a finite étale $`A_0`-algebra
+$`B_0` such that $`B \simeq_{A\text{-alg}} A \otimes_{A_0} B_0`. -/
 theorem exists_subalgebra_fg_of_finite [Etale A B] [Module.Finite A B] :
     ∃ (A₀ : Subalgebra R A) (B₀ : Type u) (_ : CommRing B₀) (_ : Algebra A₀ B₀),
       A₀.FG ∧ Etale A₀ B₀ ∧ Module.Finite A₀ B₀ ∧ Nonempty (B ≃ₐ[A] A ⊗[A₀] B₀) := by
@@ -98,9 +103,10 @@ end Algebra.Etale
 
 namespace TauCeti.Algebra
 
-/-- If every map from a finitely presented `ℤ`-algebra into `S` factors through some
-`ψ i : A i →+* S`, every finite étale `S`-algebra is the base change of a finite étale
-`A i`-algebra. The model lies in the universe of the stage rings, even when `S` is larger. -/
+/-- If every map from a finitely presented $`\mathbb{Z}`-algebra into {lean}`S` factors through some
+$`\psi(i)`, a ring homomorphism from $`A(i)` to {lean}`S`, every finite étale {lean}`S`-algebra is
+the base change of a finite étale $`A(i)`-algebra. The model lies in the universe of the stage
+rings, even when {lean}`S` is larger. -/
 theorem exists_etale_finite_algEquiv_tensorProduct_of_factorization
     {S : Type u} [CommRing S] {ι : Type w} (A : ι → Type v) [∀ i, CommRing (A i)]
     (ψ : ∀ i, A i →+* S)

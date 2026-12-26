@@ -8,28 +8,35 @@ module
 public import TauCeti.FieldTheory.Frobenius.PBasis
 public import TauCeti.RingTheory.Derivation.Frobenius
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivations and `p`-bases
+# Derivations and $`p`-bases
 
-Given a `p`-basis `b : ι → k` of a field `k` of prime characteristic `p`, the `p`-monomials
-`∏ i, b i ^ (e i : ℕ)` (`e : ι →₀ Fin p`) form a basis of `k` over `k ^ p`. Differentiating
-each `p`-monomial in the `j`-th variable—returning `0` when `e j = 0`, and otherwise decrementing
-that exponent and multiplying by its original value to give
-`(e j : k) * ∏ i, b i ^ (e i - δ_{ij} : ℕ)`—defines a `k ^ p`-derivation `hb.coordDerivation j`
-satisfying `hb.coordDerivation j (b j) = 1` and `hb.coordDerivation j (b i) = 0` for `i ≠ j`.
+Given a $`p`-basis $`b : \iota \to k` of a field $`k` of prime characteristic $`p`, the
+$`p`-monomials $`\prod_i b(i)^{e(i)}` ($`e : \iota \to_0 \operatorname{Fin}(p)`) form a basis of
+$`k` over $`k^p`. Differentiating each $`p`-monomial in the $`j`-th variable—returning $`0` when
+$`e(j) = 0`, and otherwise decrementing that exponent and multiplying by its original value to give
+$`e(j) \cdot \prod_i b(i)^{e(i) - \delta_{ij}}`—defines a $`k^p`-derivation
+{forward}`TauCeti.IsPBasis.coordDerivation` of $`hb` at $`j` satisfying
+$`\operatorname{coordDerivation}(hb, j)(b(j)) = 1` and
+$`\operatorname{coordDerivation}(hb, j)(b(i)) = 0` for $`i \ne j`.
 
 ## Main definitions
 
-* `TauCeti.IsPBasis.coordDerivation`: the coordinate `k ^ p`-derivation associated to a member of a
-  `p`-basis.
+* {forward}`TauCeti.IsPBasis.coordDerivation`: the coordinate $`k^p`-derivation associated to a
+  member of a $`p`-basis.
 
 ## Main results
 
-* `TauCeti.IsPBasis.coordDerivation_apply_pMonomial`: evaluation of `coordDerivation` on a
-  `p`-monomial.
-* `TauCeti.IsPBasis.coordDerivation_apply_self`: `hb.coordDerivation j (b j) = 1`.
-* `TauCeti.IsPBasis.coordDerivation_apply_ne`: `hb.coordDerivation j (b i) = 0` for `i ≠ j`.
+* {forward}`TauCeti.IsPBasis.coordDerivation_apply_pMonomial`: evaluation of
+  {forward (full := TauCeti.IsPBasis.coordDerivation)}`coordDerivation` on a $`p`-monomial.
+* {forward}`TauCeti.IsPBasis.coordDerivation_apply_self`:
+  $`\operatorname{coordDerivation}(hb, j)(b(j)) = 1`.
+* {forward}`TauCeti.IsPBasis.coordDerivation_apply_ne`:
+  $`\operatorname{coordDerivation}(hb, j)(b(i)) = 0` for $`i \ne j`.
 -/
 
 public section
@@ -102,22 +109,24 @@ private theorem coordDerivationLinear_leibniz {b : ι → k} (hb : IsPBasis p b)
     exact coordDerivationLinear_leibniz_pMonomial hb j e e'
   exact LinearMap.congr_fun (LinearMap.congr_fun heq x) y
 
-/-- The `j`-th coordinate `k ^ p`-derivation associated to a `p`-basis `b : ι → k`, returning `0`
-on `∏ i, b i ^ (e i)` when `e j = 0`, and otherwise decrementing the `j`-th exponent and
-multiplying by its original value `(e j : k) * ∏ i, b i ^ (e i - δ_{ij})`. -/
+/-- The {lean}`j`-th coordinate $`k^p`-derivation associated to a {lean}`p`-basis
+$`b : \iota \to k`, returning $`0` on $`\prod_i b(i)^{e(i)}` when $`e(j) = 0`, and otherwise
+decrementing the {lean}`j`-th exponent and multiplying by its original value
+$`e(j) \cdot \prod_i b(i)^{e(i) - \delta_{ij}}`. -/
 def IsPBasis.coordDerivation {b : ι → k} (hb : IsPBasis p b) (j : ι) :
     Derivation (frobenius k p).fieldRange k k :=
   Derivation.mk' (coordDerivationLinear hb j) (coordDerivationLinear_leibniz hb j)
 
-/-- Evaluating `IsPBasis.coordDerivation` on a `p`-monomial returns `0` when `e j = 0`, and
-otherwise decrements the `j`-th exponent and multiplies by its original value. -/
+/-- Evaluating {name}`IsPBasis.coordDerivation` on a {lean}`p`-monomial returns $`0` when
+{lean}`e j = 0`, and otherwise decrements the {lean}`j`-th exponent and multiplies by its original
+value. -/
 theorem IsPBasis.coordDerivation_apply_pMonomial {b : ι → k} (hb : IsPBasis p b) (j : ι)
     (e : ι →₀ Fin p) :
     hb.coordDerivation j (pMonomial p b e) =
       ((e j : ℕ) : k) * pMonomial p b (e - Finsupp.single j 1) :=
   coordDerivationLinear_apply_pMonomial hb j e
 
-/-- The `j`-th coordinate derivation maps `b j` to `1`. -/
+/-- The {lean}`j`-th coordinate derivation maps {lean}`b j` to $`1`. -/
 @[simp]
 theorem IsPBasis.coordDerivation_apply_self {b : ι → k} (hb : IsPBasis p b) (j : ι) :
     hb.coordDerivation j (b j) = 1 := by
@@ -127,7 +136,7 @@ theorem IsPBasis.coordDerivation_apply_self {b : ι → k} (hb : IsPBasis p b) (
     mul_one] at h
   exact h
 
-/-- The `j`-th coordinate derivation vanishes on `b i` for `i ≠ j`. -/
+/-- The {lean}`j`-th coordinate derivation vanishes on {lean}`b i` for $`i \ne j`. -/
 @[simp]
 theorem IsPBasis.coordDerivation_apply_ne {b : ι → k} (hb : IsPBasis p b) {i j : ι}
     (hij : i ≠ j) : hb.coordDerivation j (b i) = 0 := by

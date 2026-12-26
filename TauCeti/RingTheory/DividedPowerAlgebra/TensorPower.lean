@@ -8,18 +8,22 @@ module
 public import TauCeti.RingTheory.DividedPowerAlgebra.Representability
 public import TauCeti.LinearAlgebra.TensorPower.PolynomialLaw
 import TauCeti.Data.Finsupp.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral comparison from divided powers to tensor powers
 
-`DividedPowerAlgebra.toTensorPower d` represents the diagonal tensor law. It takes `γ_d(m)`
-to `m ⊗ ⋯ ⊗ m`, with coefficient one, over any commutative semiring and for any module.
-Its defining property is an equality on every scalar extension, not just on ground points:
-ground values alone do not characterize a polynomial law in positive characteristic.
-Naturality and the mixed-coefficient formula are obtained from Roby representability. Reading off
-that coefficient, the image of `∏ⱼ dp R lⱼ mⱼ` is the sum of `m_{w 0} ⊗ ⋯ ⊗ m_{w (d - 1)}` over the
-words `w` in which each letter `j` occurs exactly `lⱼ` times
-(`DividedPowerAlgebra.toTensorPower_prod_dp_eq_sum_tprod`).
+{forward}`DividedPowerAlgebra.toTensorPower` in degree $`d` represents the diagonal tensor law. It
+takes $`\gamma_d(m)` to $`m \otimes \cdots \otimes m`, with coefficient one, over any commutative
+semiring and for any module. Its defining property is an equality on every scalar extension, not
+just on ground points: ground values alone do not characterize a polynomial law in positive
+characteristic. Naturality and the mixed-coefficient formula are obtained from Roby
+representability. Reading off that coefficient, the image of
+$`\prod_j \operatorname{dp}(R, l_j, m_j)` is the sum of
+$`m_{w 0} \otimes \cdots \otimes m_{w (d - 1)}` over the words $`w` in which each letter $`j` occurs
+exactly $`l_j` times ({forward}`DividedPowerAlgebra.toTensorPower_prod_dp_eq_sum_tprod`).
 
 This is the canonical map used in the comparison of divided powers of free modules with
 symmetric tensors. This file constructs the map; it does not assert injectivity, surjectivity,
@@ -27,10 +31,10 @@ or a description of its image.
 
 ## References
 
-* N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963), Chapter IV,
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963), Chapter IV,
   Theorems 1 and 2.
-* The construction uses `DividedPowerAlgebra.homogeneousLawEquiv` and
-  `TensorPower.diagonalLaw`. The underlying divided power algebra and polynomial laws are
+* The construction uses {name}`DividedPowerAlgebra.homogeneousLawEquiv` and
+  {name}`TensorPower.diagonalLaw`. The underlying divided power algebra and polynomial laws are
   Mathlib's formalizations by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
 -/
 
@@ -46,7 +50,7 @@ variable {R : Type u} [CommSemiring R] {M N : Type*}
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
 /-- The integral linear comparison taking a divided power to a pure tensor power. It is
-characterized by its scalar extensions on the universal degree-`d` law. -/
+characterized by its scalar extensions on the universal degree-{lean}`d` law. -/
 def toTensorPower (d : ℕ) :
     homogeneousSubmodule (R := R) (M := M) d →ₗ[R] TensorPower R d M :=
   (homogeneousLawEquiv R M (TensorPower R d M) d).symm
@@ -82,7 +86,7 @@ theorem toTensorPower_dp (d : ℕ) (m : M) :
       PiTensorProduct.tprod R (fun _ : Fin d ↦ m) := by
   simp only [toTensorPower, homogeneousLawEquiv_symm_apply_dp, TensorPower.ground_diagonalLaw]
 
-/-- The comparison is uniquely characterized by its scalar extensions on `γ_d`. -/
+/-- The comparison is uniquely characterized by its scalar extensions on $`\gamma_d`. -/
 theorem toTensorPower_unique (d : ℕ)
     (f : homogeneousSubmodule (R := R) (M := M) d →ₗ[R] TensorPower R d M)
     (h : ∀ (S : Type u) [CommSemiring S] [Algebra R S] (x : S ⊗[R] M),
@@ -111,9 +115,10 @@ theorem toTensorPower_prod_dp (d : ℕ) {ι : Type*} [Fintype ι] (m : ι → M)
   simp only [map_sum, LinearMap.baseChange_tmul]
 
 open MvPolynomial PiTensorProduct in
-/-- The product formula for `toTensorPower`: for exponents `l` supported in a finite set `F` of
-total degree `d`, the image of `∏_{j ∈ F} dp R lⱼ mⱼ` is the sum of `m_{w 0} ⊗ ⋯ ⊗ m_{w (d - 1)}`
-over all words `w : Fin d → ι` in which each letter `j` occurs exactly `lⱼ` times. -/
+/-- The product formula for {name}`toTensorPower`: for exponents {lean}`l` supported in a finite set
+{lean}`F` of total degree {lean}`d`, the image of $`\prod_{j \in F} dp R l_j m_j` is the sum of
+$`m_{w 0} \otimes \cdots \otimes m_{w (d - 1)}` over all words $`w` of type {lean}`Fin d → ι` in
+which each letter $`j` occurs exactly $`l_j` times. -/
 theorem toTensorPower_prod_dp_eq_sum_tprod (d : ℕ) {ι : Type*} [DecidableEq ι] (F : Finset ι)
     (m : ι → M) (l : ι →₀ ℕ) (hF : l.support ⊆ F) (hl : ∑ j ∈ F, l j = d) :
     toTensorPower d

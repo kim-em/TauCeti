@@ -12,48 +12,54 @@ import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 import Mathlib.RingTheory.GradedAlgebra.RingHom
 
+set_option doc.verso true
+
 /-!
 # The direct-sum grading of the divided power algebra
 
-For a module `M` over a commutative semiring `R`, the homogeneous pieces `Γ^d_R(M)` of
-`DividedPowerAlgebra R M` (see `DividedPowerAlgebra.homogeneousSubmodule`) form an internal
-direct sum: every element is uniquely a finite sum of homogeneous elements. Together with the
-multiplicativity of the pieces this makes `DividedPowerAlgebra R M` an `ℕ`-graded `R`-algebra, in
-which `dp R d m` has degree `d`. In particular `DirectSum.decomposeLinearEquiv` identifies
-`DividedPowerAlgebra R M` with `⨁ d, Γ^d_R(M)`, and its inverse is the sum map.
+For a module $`M` over a commutative semiring $`R`, the homogeneous pieces $`\Gamma^d_R(M)` of
+the divided power algebra {name}`DividedPowerAlgebra` (see
+{name}`DividedPowerAlgebra.homogeneousSubmodule`) form an internal direct sum: every element is
+uniquely a finite sum of homogeneous elements. Together with the multiplicativity of the pieces
+this makes $`\Gamma_R(M)` an $`\mathbb{N}`-graded $`R`-algebra, in which the generator
+$`\gamma_d(m)` ({name}`DividedPowerAlgebra.dp`) has degree $`d`. In particular
+{name}`DirectSum.decomposeLinearEquiv` identifies $`\Gamma_R(M)` with
+$`\bigoplus_d \Gamma^d_R(M)`, and its inverse is the sum map.
 
 No freeness, finiteness or characteristic hypothesis is imposed. The degree-zero projection of
-the grading is the augmentation followed by the structure map `R → Γ_R(M)`.
+the grading is the augmentation followed by the structure map $`R \to \Gamma_R(M)`.
 
 ## Main declarations
 
-* `DividedPowerAlgebra.isInternal_homogeneousSubmodule`: the homogeneous pieces form an internal
-  direct sum.
-* `DividedPowerAlgebra.instGradedAlgebra`: the resulting `ℕ`-graded algebra structure.
-* `DividedPowerAlgebra.decompose_dp`: `dp R d m` is homogeneous of degree `d`.
-* `DividedPowerAlgebra.decompose_prod_dp`: a product `∏ⱼ dp R aⱼ vⱼ` with `∑ⱼ aⱼ = d` is its own
-  degree-`d` component.
-* `DividedPowerAlgebra.coe_decompose_map`: the functorial map preserves the grading.
-* `DividedPowerAlgebra.homogeneousProj_map`: the projections onto the homogeneous pieces commute
-  with the maps induced by a linear map.
-* `DividedPowerAlgebra.coe_decompose_apply_zero`: the degree-zero component is
-  `algebraMap R _ ∘ augmentation R M`.
+* {name}`DividedPowerAlgebra.isInternal_homogeneousSubmodule`: the homogeneous pieces form an
+  internal direct sum.
+* {name}`DividedPowerAlgebra.instGradedAlgebra`: the resulting $`\mathbb{N}`-graded algebra
+  structure.
+* {name}`DividedPowerAlgebra.decompose_dp`: $`\gamma_d(m)` is homogeneous of degree $`d`.
+* {name}`DividedPowerAlgebra.decompose_prod_dp`: a product $`\prod_j \gamma_{a_j}(v_j)` with
+  $`\sum_j a_j = d` is its own degree-$`d` component.
+* {name}`DividedPowerAlgebra.coe_decompose_map`: the functorial map preserves the grading.
+* {name}`DividedPowerAlgebra.homogeneousProj_map`: the projections onto the homogeneous pieces
+  commute with the maps induced by a linear map.
+* {name}`DividedPowerAlgebra.coe_decompose_apply_zero`: the degree-zero component is the
+  augmentation {name}`DividedPowerAlgebra.augmentation` followed by {name}`algebraMap`.
 
 ## Implementation notes
 
-Directness cannot be obtained by dividing by factorials: over `ZMod 2`, `dp 1 1 ^ 2 = 0` while
-`dp 2 1 ≠ 0`. Instead, giving the generator `dp R n m` the weight `n` defines an algebra map
-`DividedPowerAlgebra R M → (DividedPowerAlgebra R M)[X]`, `dp R n m ↦ dp R n m • X ^ n`, through
-the universal property `DividedPowerAlgebra.lift'`. It is multiplication by `X ^ d` on the
-degree-`d` piece, so the `X ^ d`-coefficient of its value recovers the degree-`d` component of a
-sum of homogeneous elements.
+Directness cannot be obtained by dividing by factorials: over {lean}`ZMod 2`,
+$`\gamma_1(1)^2 = 0` while $`\gamma_2(1) \neq 0`. Instead, giving the generator $`\gamma_n(m)`
+the weight $`n` defines an algebra map $`\Gamma_R(M) \to \Gamma_R(M)[X]`,
+$`\gamma_n(m) \mapsto \gamma_n(m) X^n`, through the universal property
+{name}`DividedPowerAlgebra.lift'`. It is multiplication by $`X^d` on the degree-$`d` piece, so
+the $`X^d`-coefficient of its value recovers the degree-$`d` component of a sum of homogeneous
+elements.
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963),
-  III §§1–2][Roby-1963]
-* The ambient `DividedPowerAlgebra`, its generators and `lift'` are the Mathlib formalization by
-  Antoine Chambert-Loir and María Inés de Frutos-Fernández.
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963),
+  III §§1–2 \[Roby-1963\]
+* The ambient {name}`DividedPowerAlgebra`, its generators and {name}`DividedPowerAlgebra.lift'`
+  are the Mathlib formalization by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
 -/
 
 public section
@@ -66,8 +72,8 @@ open Polynomial
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The algebra map recording the grading: it sends `dp R n m` to the monomial
-`dp R n m • X ^ n`, so the `X ^ d`-coefficient of its value is the degree-`d` component. -/
+/-- The algebra map recording the grading: it sends $`\operatorname{dp}(R, n, m)` to the monomial
+$`dp R n m \cdot X^n`, so the $`X^d`-coefficient of its value is the degree-$`d` component. -/
 private def weightMap : DividedPowerAlgebra R M →ₐ[R] (DividedPowerAlgebra R M)[X] :=
   lift' (f := fun nm ↦ monomial nm.1 (dp R nm.1 nm.2))
     (fun m ↦ by simp [dp_zero])
@@ -83,7 +89,7 @@ private theorem weightMap_dp (n : ℕ) (m : M) :
     weightMap (dp R n m) = monomial n (dp R n m) :=
   lift'_apply_dp ..
 
-/-- On the degree-`d` piece, `weightMap` is multiplication by `X ^ d`. -/
+/-- On the degree-{lean}`d` piece, {name}`weightMap` is multiplication by $`X^d`. -/
 private theorem weightMap_of_mem {d : ℕ} {x : DividedPowerAlgebra R M}
     (hx : x ∈ homogeneousSubmodule (R := R) (M := M) d) :
     weightMap x = monomial d x := by
@@ -97,8 +103,8 @@ private theorem weightMap_of_mem {d : ℕ} {x : DividedPowerAlgebra R M}
   | add x y _ _ hx hy => simp [hx, hy]
   | smul r x _ hx => rw [map_smul, hx, smul_monomial]
 
-/-- The `X ^ e`-coefficient of `weightMap` applied to a sum of homogeneous elements is its
-degree-`e` term. -/
+/-- The $`X^e`-coefficient of {name}`weightMap` applied to a sum of homogeneous elements is its
+degree-{lean}`e` term. -/
 private theorem coeff_weightMap_coeLinearMap
     (y : DirectSum ℕ fun d ↦ homogeneousSubmodule (R := R) (M := M) d) (e : ℕ) :
     (weightMap (DirectSum.coeLinearMap _ y)).coeff e = y e := by
@@ -131,7 +137,7 @@ private theorem iSup_homogeneousSubmodule_eq_top :
         exact Submodule.add_mem _ hx hy
 
 /-- The homogeneous pieces of the divided power algebra form an internal direct sum: the sum
-map `⨁ d, Γ^d_R(M) → Γ_R(M)` is bijective. -/
+map $`\bigoplus d, \Gamma^d_R(M) \to \Gamma_R(M)` is bijective. -/
 theorem isInternal_homogeneousSubmodule :
     DirectSum.IsInternal (homogeneousSubmodule (R := R) (M := M)) := by
   refine ⟨fun y z h ↦ ?_, ?_⟩
@@ -142,21 +148,21 @@ theorem isInternal_homogeneousSubmodule :
       (f := DirectSum.coeLinearMap (homogeneousSubmodule (R := R) (M := M)))).mp
       (by rw [DirectSum.range_coeLinearMap, iSup_homogeneousSubmodule_eq_top])
 
-/-- The divided power algebra is an `ℕ`-graded algebra, with degree-`d` piece
-`homogeneousSubmodule R M d`. -/
+/-- The divided power algebra is an $`\mathbb{N}`-graded algebra, with degree-$`d` piece
+$`\operatorname{homogeneousSubmodule}(R, M, d)`. -/
 instance instGradedAlgebra : GradedAlgebra (homogeneousSubmodule (R := R) (M := M)) where
   __ := isInternal_homogeneousSubmodule.chooseDecomposition
   __ := instGradedMonoid
 
-/-- The divided-power generator `dp R d m` is homogeneous of degree `d`. -/
+/-- The divided-power generator {lean}`dp R d m` is homogeneous of degree {lean}`d`. -/
 @[simp]
 theorem decompose_dp (d : ℕ) (m : M) :
     DirectSum.decompose (homogeneousSubmodule (R := R) (M := M)) (dp R d m) =
       DirectSum.of _ d ⟨dp R d m, dp_mem_homogeneousSubmodule d m⟩ :=
   DirectSum.decompose_of_mem _ _
 
-/-- The degree-`d` component of a product of divided powers of total degree `d` is the product
-itself. -/
+/-- The degree-{lean}`d` component of a product of divided powers of total degree {lean}`d` is the
+product itself. -/
 theorem decompose_prod_dp {ι : Type*} [Fintype ι] {d : ℕ} (v : ι → M) (a : ι → ℕ)
     (ha : ∑ j, a j = d) :
     DirectSum.decompose (homogeneousSubmodule (R := R) (M := M)) (∏ j, dp R (a j) (v j)) d =
@@ -165,7 +171,7 @@ theorem decompose_prod_dp {ι : Type*} [Fintype ι] {d : ℕ} (v : ι → M) (a 
     DirectSum.decompose_of_mem_same _ (prod_dp_mem_homogeneousSubmodule_of_sum_eq v a ha)
 
 /-- The functorial map on divided power algebras, possibly changing the base ring to an
-`R`-algebra `S`, commutes with taking degree-`d` components. -/
+{lean}`R`-algebra {lean}`S`, commutes with taking degree-{lean}`d` components. -/
 theorem coe_decompose_map {S N : Type*} [CommSemiring S] [Algebra R S] [AddCommMonoid N]
     [Module R N] [Module S N] [IsScalarTower R S N] (f : M →ₗ[R] N) (x : DividedPowerAlgebra R M)
     (d : ℕ) :
@@ -177,9 +183,9 @@ theorem coe_decompose_map {S N : Type*} [CommSemiring S] [Algebra R S] [AddCommM
     (⟨(map S f).toRingHom, map_mem_homogeneousSubmodule f⟩ :
       homogeneousSubmodule (R := R) (M := M) →+*ᵍ homogeneousSubmodule (R := S) (M := N))).symm
 
-/-- The projection onto the degree-`d` piece commutes with the maps induced by a linear map: the
-degree-`d` part of `map R f x` is the image under `mapHomogeneousSubmodule f d` of the degree-`d`
-part of `x`. -/
+/-- The projection onto the degree-{lean}`d` piece commutes with the maps induced by a linear map:
+the degree-{lean}`d` part of {lean}`map R f x` is the image under
+{lean}`mapHomogeneousSubmodule f d` of the degree-{lean}`d` part of {lean}`x`. -/
 theorem homogeneousProj_map {N : Type*} [AddCommMonoid N] [Module R N] (d : ℕ) (f : M →ₗ[R] N)
     (x : DividedPowerAlgebra R M) :
     TauCeti.homogeneousProj (homogeneousSubmodule (R := R) (M := N)) d (map R f x) =
@@ -188,9 +194,9 @@ theorem homogeneousProj_map {N : Type*} [AddCommMonoid N] [Module R N] (d : ℕ)
   ext
   simp [coe_decompose_map]
 
-/-- The degree-zero component of an element is its augmentation, viewed in `Γ_R(M)` through the
-structure map. Thus the degree-zero projection `GradedRing.projZeroRingHom` is the identity on
-scalars and kills every positive homogeneous piece. -/
+/-- The degree-zero component of an element is its augmentation, viewed in $`\Gamma_R(M)` through
+the structure map. Thus the degree-zero projection {name}`GradedRing.projZeroRingHom` is the
+identity on scalars and kills every positive homogeneous piece. -/
 @[simp]
 theorem coe_decompose_apply_zero (x : DividedPowerAlgebra R M) :
     (DirectSum.decompose (homogeneousSubmodule (R := R) (M := M)) x 0 : DividedPowerAlgebra R M) =

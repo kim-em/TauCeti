@@ -11,54 +11,62 @@ public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
 import TauCeti.Algebra.MvPolynomial.Monomial
 import TauCeti.Data.Finsupp.Multiset
 import TauCeti.Data.Multiset.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roby representability
 
-Composition with the universal law `γ_d` sends a linear map `Γ^d_R(M) → N` to a homogeneous
-polynomial law of degree `d`. Roby's theorem says that this is a linear equivalence: every
-homogeneous law of degree `d` from `M` to `N` is represented by a unique linear map on the
-degree-`d` piece of the divided power algebra. No flatness or projectivity of `M` is assumed.
+Composition with the universal law $`\gamma_d` sends a linear map $`\Gamma^d_R(M) \to N` to a
+homogeneous polynomial law of degree $`d`. Roby's theorem says that this is a linear equivalence:
+every homogeneous law of degree $`d` from $`M` to $`N` is represented by a unique linear map on the
+degree-$`d` piece of the divided power algebra. No flatness or projectivity of $`M` is assumed.
 
 Uniqueness requires scalar-extended values, rather than just ground values. Evaluating at
-`∑ X_j ⊗ m_j` and extracting a mixed coefficient recovers the value of the linear map on
-`∏ dp R (k j) (m j)`. These products span the homogeneous piece, even for modules with torsion
-and without inverting factorials.
+$`\sum_j X_j \otimes m_j` and extracting a mixed coefficient recovers the value of the linear map
+on $`\prod_j \operatorname{dp}(R, k_j, m_j)`. These products span the homogeneous piece, even for
+modules with torsion and without inverting factorials.
 
-The construction uses `DividedPowerAlgebra.gamma` and its coefficient formula. The underlying
+The construction uses {name}`DividedPowerAlgebra.gamma` and its coefficient formula. The underlying
 divided power algebra and polynomial laws are the Mathlib formalizations by Antoine
 Chambert-Loir and María Inés de Frutos-Fernández.
 
 ## Main declarations
 
-* `DividedPowerAlgebra.homogeneousLawMap`: the linear comparison to homogeneous laws.
-* `DividedPowerAlgebra.coeff_homogeneousLawMap`: recovery by mixed coefficients.
-* `DividedPowerAlgebra.homogeneousLawMap_injective`: uniqueness of a representing linear map.
-* `DividedPowerAlgebra.bilinMap_ext_gamma`: bilinear maps on `Γ^d_R(M)` are determined by their
-  scalar extensions on generic values of `γ_d`.
-* `DividedPowerAlgebra.homogeneousLawMap_surjective`: existence of a representing linear map.
-* `DividedPowerAlgebra.homogeneousLawEquiv`: Roby's theorem, the linear equivalence between
-  linear maps `Γ^d_R(M) → N` and homogeneous laws `M → N` of degree `d`.
-* `DividedPowerAlgebra.homogeneousLawEquiv_symm_apply_prod_dp`: the linear map representing `f`
-  sends `∏ⱼ dp R kⱼ mⱼ` to the coefficient of `∏ⱼ Tⱼ ^ kⱼ` in `f (∑ⱼ Tⱼ ⊗ mⱼ)`.
-* `DividedPowerAlgebra.homogeneousLawMap_comp` and
-  `DividedPowerAlgebra.homogeneousLawMap_comp_mapHomogeneousSubmodule`: naturality in both modules.
-* `DividedPowerAlgebra.homogeneousLawEquiv_symm_comp_mapHomogeneousSubmodule_eq_iff`: the same
-  naturality for representing linear maps.
+* {forward}`DividedPowerAlgebra.homogeneousLawMap`: the linear comparison to homogeneous laws.
+* {forward}`DividedPowerAlgebra.coeff_homogeneousLawMap`: recovery by mixed coefficients.
+* {forward}`DividedPowerAlgebra.homogeneousLawMap_injective`: uniqueness of a representing linear
+  map.
+* {forward}`DividedPowerAlgebra.bilinMap_ext_gamma`: bilinear maps on $`\Gamma^d_R(M)` are
+  determined by their scalar extensions on generic values of $`\gamma_d`.
+* {forward}`DividedPowerAlgebra.homogeneousLawMap_surjective`: existence of a representing linear
+  map.
+* {forward}`DividedPowerAlgebra.homogeneousLawEquiv`: Roby's theorem, the linear equivalence
+  between linear maps $`\Gamma^d_R(M) \to N` and homogeneous laws $`M \to N` of degree $`d`.
+* {forward}`DividedPowerAlgebra.homogeneousLawEquiv_symm_apply_prod_dp`: the linear map
+  representing $`f` sends $`\prod_j \operatorname{dp}(R, k_j, m_j)` to the coefficient of
+  $`\prod_j T_j^{k_j}` in $`f\left(\sum_j T_j \otimes m_j\right)`.
+* {forward}`DividedPowerAlgebra.homogeneousLawMap_comp` and
+  {forward}`DividedPowerAlgebra.homogeneousLawMap_comp_mapHomogeneousSubmodule`: naturality in
+  both modules.
+* {forward}`DividedPowerAlgebra.homogeneousLawEquiv_symm_comp_mapHomogeneousSubmodule_eq_iff`:
+  the same naturality for representing linear maps.
 
 ## Implementation notes
 
-For existence, a law `f` determines a linear map on the polynomial ring in the variables
-`X (n, m)`, sending a monomial `∏ᵢ X (nᵢ, mᵢ)` to the coefficient of `∏ᵢ Tᵢ ^ nᵢ` in
-`f (∑ᵢ Tᵢ ⊗ mᵢ)`. Comparing coefficients along substitutions of the variables `Tᵢ` shows that this
-map respects the defining relations of `Γ_R(M)`, even after multiplication by any monomial, so it
-descends to `Γ_R(M)`. Its restriction to the degree-`d` piece represents `f` when `f` is
-homogeneous of degree `d`, since both laws then have the same coefficients.
+For existence, a law $`f` determines a linear map on the polynomial ring in the variables
+$`X(n, m)`, sending a monomial $`\prod_i X(n_i, m_i)` to the coefficient of $`\prod_i T_i^{n_i}`
+in $`f\left(\sum_i T_i \otimes m_i\right)`. Comparing coefficients along substitutions of the
+variables $`T_i` shows that this map respects the defining relations of $`\Gamma_R(M)`, even
+after multiplication by any monomial, so it descends to $`\Gamma_R(M)`. Its restriction to the
+degree-$`d` piece represents $`f` when $`f` is homogeneous of degree $`d`, since both laws then
+have the same coefficients.
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963),
-  Théorème IV.1][Roby-1963]
+* \[N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963),
+  Théorème IV.1\] \[Roby-1963\]
 -/
 
 public section
@@ -76,9 +84,9 @@ variable {M N P : Type*} [AddCommMonoid M] [Module R M]
 variable [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P]
 
 variable (R M N) in
-/-- Composition with the universal degree-`d` law, as a linear map into homogeneous laws.
-It is a linear equivalence: injectivity is `homogeneousLawMap_injective`, surjectivity is
-`homogeneousLawMap_surjective`, bundled as `homogeneousLawEquiv`. -/
+/-- Composition with the universal degree-{lean}`d` law, as a linear map into homogeneous laws.
+It is a linear equivalence: injectivity is {forward}`homogeneousLawMap_injective`, surjectivity is
+{forward}`homogeneousLawMap_surjective`, bundled as {forward}`homogeneousLawEquiv`. -/
 def homogeneousLawMap (d : ℕ) :
     (homogeneousSubmodule (R := R) (M := M) d →ₗ[R] N) →ₗ[R]
       PolynomialLaw.homogeneousSubmodule R M N d where
@@ -94,14 +102,14 @@ def homogeneousLawMap (d : ℕ) :
     ext S _ _ x
     simp
 
-/-- The law associated with `f` is its linear polynomial law composed with `γ_d`. -/
+/-- The law associated with {lean}`f` is its linear polynomial law composed with $`\gamma_d`. -/
 @[simp]
 theorem coe_homogeneousLawMap_apply (d : ℕ)
     (f : homogeneousSubmodule (R := R) (M := M) d →ₗ[R] N) :
     (homogeneousLawMap R M N d f : M →ₚₗ[R] N) = f.toPolynomialLaw.comp (gamma R M d) :=
   (rfl)
 
-/-- At any scalar algebra, the comparison is the base change of `f` applied to `γ_d`. -/
+/-- At any scalar algebra, the comparison is the base change of {lean}`f` applied to $`\gamma_d`. -/
 theorem homogeneousLawMap_toFun (d : ℕ)
     (f : homogeneousSubmodule (R := R) (M := M) d →ₗ[R] N)
     (S : Type*) [CommSemiring S] [Algebra R S] (x : S ⊗[R] M) :
@@ -109,7 +117,7 @@ theorem homogeneousLawMap_toFun (d : ℕ)
       f.baseChange S ((gamma R M d).toFun S x) := by
   simp
 
-/-- The ground value of the associated law is `f` evaluated on the divided-power generator. -/
+/-- The ground value of the associated law is {lean}`f` evaluated on the divided-power generator. -/
 theorem ground_toPolynomialLaw_comp_gamma_apply (d : ℕ)
     (f : homogeneousSubmodule (R := R) (M := M) d →ₗ[R] N) (m : M) :
     (f.toPolynomialLaw.comp (gamma R M d)).ground m =
@@ -117,7 +125,7 @@ theorem ground_toPolynomialLaw_comp_gamma_apply (d : ℕ)
   simp
 
 open MvPolynomial in
-/-- Mixed coefficients of the associated law recover `f` on products of divided powers.
+/-- Mixed coefficients of the associated law recover {lean}`f` on products of divided powers.
 The hypothesis fixes the total degree of the monomial, with no factorial factors. -/
 theorem coeff_homogeneousLawMap (d : ℕ)
     (f : homogeneousSubmodule (R := R) (M := M) d →ₗ[R] N)
@@ -137,7 +145,7 @@ theorem coeff_homogeneousLawMap (d : ℕ)
   | tmul s y => simp
   | add x y hx hy => simp_all
 
-/-- Composition with `γ_d` determines a linear map on the entire homogeneous piece.
+/-- Composition with $`\gamma_d` determines a linear map on the entire homogeneous piece.
 Ground values alone need not determine it; the proof uses mixed coefficients over polynomial
 scalar algebras. -/
 theorem homogeneousLawMap_injective (d : ℕ) :
@@ -150,8 +158,8 @@ theorem homogeneousLawMap_injective (d : ℕ) :
   simpa only [Finsupp.coe_equivFunOnFinite_symm] using hf.symm.trans hg
 
 open MvPolynomial in
-/-- Bilinear maps on `Γ^d_R(M)` are determined by their scalar extensions evaluated at
-`γ_d(u)` and `γ_d(v)`, for generic combinations `u` and `v` in two disjoint groups of
+/-- Bilinear maps on $`\Gamma^d_R(M)` are determined by their scalar extensions evaluated at
+$`\gamma_d(u)` and $`\gamma_d(v)`, for generic combinations $`u` and $`v` in two disjoint groups of
 variables. -/
 theorem bilinMap_ext_gamma (d : ℕ)
     {β β' : LinearMap.BilinMap R (homogeneousSubmodule (R := R) (M := M) d) P}
@@ -203,13 +211,13 @@ open MvPolynomial PolynomialLaw
 
 variable (f : M →ₚₗ[R] N)
 
-/-- The coefficient of `f` attached to a finite family `p` of pairs `(nᵢ, mᵢ)`: the coefficient
-of `∏ᵢ Xᵢ ^ nᵢ` in `f (∑ᵢ Xᵢ ⊗ mᵢ)`. -/
+/-- The coefficient of {lean}`f` attached to a finite family {lean}`p` of pairs $`(n_i, m_i)`: the
+coefficient of $`\prod_i X_i^{n_i}` in $`f\left(\sum_i X_i \otimes m_i\right)`. -/
 private def famCoeff {ι : Type*} [Fintype ι] (p : ι → ℕ × M) : N :=
   coeff R N (fun i ↦ (p i).2) f (Finsupp.equivFunOnFinite.symm fun i ↦ (p i).1)
 
-/-- The coefficient attached to a family with a distinguished first pair `q`, as a coefficient
-of `f` at the family of vectors with `q.2` prepended and exponent `q.1` on it. -/
+/-- The coefficient attached to a family with a distinguished first pair {lean}`q`, as a coefficient
+of {lean}`f` at the family of vectors with {lean}`q.2` prepended and exponent {lean}`q.1` on it. -/
 private theorem famCoeff_option_elim' {ι : Type*} [Fintype ι] (q : ℕ × M) (p : ι → ℕ × M) :
     famCoeff f (Option.elim' q p) =
       coeff R N (Option.elim' q.2 fun i ↦ (p i).2) f
@@ -221,7 +229,8 @@ private theorem famCoeff_option_elim' {ι : Type*} [Fintype ι] (q : ℕ × M) (
   · ext o
     cases o <;> simp
 
-/-- The coefficient attached to a family with two distinguished first pairs `q` and `q'`. -/
+/-- The coefficient attached to a family with two distinguished first pairs {lean}`q` and
+{lean}`q'`. -/
 private theorem famCoeff_option_elim'_option_elim' {ι : Type*} [Fintype ι] (q q' : ℕ × M)
     (p : ι → ℕ × M) :
     famCoeff f (Option.elim' q (Option.elim' q' p)) =
@@ -249,7 +258,7 @@ private theorem famCoeff_option_zero {ι : Type*} [Fintype ι] (a : M) (p : ι �
     famCoeff f (Option.elim' (0, a) p) = famCoeff f p := by
   rw [famCoeff_option_elim', coeff_optionElim_zero, famCoeff]
 
-/-- Scaling the vector of a pair by `r` scales the coefficient by `r ^ n`. -/
+/-- Scaling the vector of a pair by {lean}`r` scales the coefficient by $`r^n`. -/
 private theorem famCoeff_option_smul {ι : Type*} [Fintype ι] (n : ℕ) (r : R) (a : M)
     (p : ι → ℕ × M) :
     famCoeff f (Option.elim' (n, r • a) p) = r ^ n • famCoeff f (Option.elim' (n, a) p) := by
@@ -277,7 +286,7 @@ section Multiset
 
 variable [DecidableEq M]
 
-/-- The coefficient of `f` attached to a multiset of pairs `(n, m)`. -/
+/-- The coefficient of {lean}`f` attached to a multiset of pairs $`(n, m)`. -/
 private def famMultiset (s : Multiset (ℕ × M)) : N :=
   famCoeff f fun x : s ↦ (x : ℕ × M)
 
@@ -308,8 +317,8 @@ private theorem famMultiset_map_univ {ι : Type*} [Fintype ι] (p : ι → ℕ �
   funext x
   simp [U]
 
-/-- The linear map on polynomials in the variables `X (n, m)` sending the monomial
-`∏ X (nᵢ, mᵢ)` to the coefficient of `f` attached to the pairs `(nᵢ, mᵢ)`. -/
+/-- The linear map on polynomials in the variables $`X(n, m)` sending the monomial
+$`\prod X(n_i, m_i)` to the coefficient of {lean}`f` attached to the pairs $`(n_i, m_i)`. -/
 private def polyMap : MvPolynomial (ℕ × M) R →ₗ[R] N :=
   (basisMonomials (ℕ × M) R).constr R fun e ↦ famMultiset f (Finsupp.toMultiset e)
 
@@ -329,7 +338,7 @@ private theorem polyMap_monomial_mul_X_mul_X (e : ℕ × M →₀ ℕ) (q q' : �
   rw [mul_comm (X q), ← mul_assoc, ← pow_one (X q'), ← monomial_add_single,
     polyMap_monomial_mul_X, Finsupp.toMultiset_add_single_one]
 
-/-- The coefficient map respects each defining relation of `Γ_R(M)`, after multiplication by
+/-- The coefficient map respects each defining relation of $`\Gamma_R(M)`, after multiplication by
 any monomial. -/
 private theorem polyMap_monomial_mul_of_rel {a b : MvPolynomial (ℕ × M) R}
     (h : Rel R M a b) (e : ℕ × M →₀ ℕ) :
@@ -350,7 +359,7 @@ private theorem polyMap_monomial_mul_of_rel {a b : MvPolynomial (ℕ × M) R}
     refine Finset.sum_congr rfl fun q _ ↦ ?_
     rw [polyMap_monomial_mul_X_mul_X, famMultiset_cons_cons]
 
-/-- The ring congruence identifying polynomials which `polyMap f` cannot distinguish after
+/-- The ring congruence identifying polynomials which {lean}`polyMap f` cannot distinguish after
 multiplication by any polynomial. -/
 private def polyCon : RingCon (MvPolynomial (ℕ × M) R) where
   r a b := ∀ t, polyMap f (t * a) = polyMap f (t * b)
@@ -373,12 +382,12 @@ private theorem ringCon_le_polyCon : ringCon R M ≤ polyCon f := by
     rw [hc, smul_mul_assoc, smul_mul_assoc, map_smul, map_smul, polyMap_monomial_mul_of_rel f h]
   | add t t' ht ht' => rw [add_mul, add_mul, map_add, map_add, ht, ht']
 
-/-- The function `Γ_R(M) → N` through which `polyMap f` factors.
+/-- The function $`\Gamma_R(M) \to N` through which {lean}`polyMap f` factors.
 
-`DividedPowerAlgebra R M` is the abbreviation `RingCon.Quotient (ringCon R M)`, which is defined
-as `Quotient (ringCon R M).toSetoid`, and the coercion from polynomials is `Quotient.mk''`. So
-`Quotient.lift` applies directly, and computes on coerced polynomials by `rfl`
-(`coeffLiftFun_mk`). -/
+{lean}`DividedPowerAlgebra R M` is the abbreviation {lean}`RingCon.Quotient (ringCon R M)`, which is
+defined as {lean}`Quotient (ringCon R M).toSetoid`, and the coercion from polynomials is
+{name}`Quotient.mk''`. So {name}`Quotient.lift` applies directly, and computes on coerced
+polynomials by {name}`rfl` ({forward}`DividedPowerAlgebra.coeffLiftFun_mk`). -/
 private def coeffLiftFun : DividedPowerAlgebra R M → N :=
   Quotient.lift (s := (ringCon R M).toSetoid) (polyMap f) fun _ _ h ↦ by
     simpa using ringCon_le_polyCon f h 1
@@ -387,8 +396,9 @@ private theorem coeffLiftFun_mk (P : MvPolynomial (ℕ × M) R) :
     coeffLiftFun f (P : DividedPowerAlgebra R M) = polyMap f P :=
   rfl
 
-/-- The linear map `Γ_R(M) → N` induced by the coefficients of `f`: it sends
-`∏ᵢ dp R nᵢ mᵢ` to the coefficient of `∏ᵢ Xᵢ ^ nᵢ` in `f (∑ᵢ Xᵢ ⊗ mᵢ)`. -/
+/-- The linear map $`\Gamma_R(M) \to N` induced by the coefficients of {lean}`f`: it sends
+$`\prod_i \operatorname{dp}(R, n_i, m_i)` to the coefficient of $`\prod_i X_i^{n_i}` in
+$`f\left(\sum_i X_i \otimes m_i\right)`. -/
 private def coeffLift : DividedPowerAlgebra R M →ₗ[R] N where
   toFun := coeffLiftFun f
   map_add' x y := by
@@ -418,8 +428,8 @@ private theorem coeffLift_prod_dp {ι : Type*} [Fintype ι] (p : ι → ℕ × M
 
 end Multiset
 
-/-- Every homogeneous polynomial law of degree `d` is represented by a linear map on `Γ^d_R(M)`:
-the comparison `homogeneousLawMap` is surjective. -/
+/-- Every homogeneous polynomial law of degree {lean}`d` is represented by a linear map on
+$`\Gamma^d_R(M)`: the comparison {name}`homogeneousLawMap` is surjective. -/
 theorem homogeneousLawMap_surjective (d : ℕ) :
     Function.Surjective (homogeneousLawMap R M N d) := by
   classical
@@ -434,24 +444,27 @@ theorem homogeneousLawMap_surjective (d : ℕ) :
       (mem_homogeneousSubmodule.mp hf).coeff_eq_zero m hk]
 
 variable (R M N) in
-/-- **Roby representability**: composition with the universal law `γ_d` is a linear equivalence
-between linear maps `Γ^d_R(M) → N` and homogeneous polynomial laws `M → N` of degree `d`. -/
+/-- *Roby representability*: composition with the universal law $`\gamma_d` is a linear equivalence
+between linear maps $`\Gamma^d_R(M) \to N` and homogeneous polynomial laws $`M \to N` of degree
+{lean}`d`. -/
 def homogeneousLawEquiv (d : ℕ) :
     (homogeneousSubmodule (R := R) (M := M) d →ₗ[R] N) ≃ₗ[R]
       PolynomialLaw.homogeneousSubmodule R M N d :=
   LinearEquiv.ofBijective (homogeneousLawMap R M N d)
     ⟨homogeneousLawMap_injective d, homogeneousLawMap_surjective d⟩
 
-/-- The Roby equivalence `homogeneousLawEquiv` sends a linear map `g` on `Γ^d_R(M)` to the
-homogeneous polynomial law `homogeneousLawMap R M N d g` obtained by composing with `γ_d`. -/
+/-- The Roby equivalence {name}`homogeneousLawEquiv` sends a linear map {lean}`g` on
+$`\Gamma^d_R(M)` to the homogeneous polynomial law {lean}`homogeneousLawMap R M N d g` obtained by
+composing with $`\gamma_d`. -/
 @[simp]
 theorem homogeneousLawEquiv_apply (d : ℕ)
     (g : homogeneousSubmodule (R := R) (M := M) d →ₗ[R] N) :
     homogeneousLawEquiv R M N d g = homogeneousLawMap R M N d g :=
   (rfl)
 
-/-- The linear map representing a homogeneous law `f` of degree `d` sends `∏ⱼ dp R kⱼ mⱼ`, with
-`∑ⱼ kⱼ = d`, to the coefficient of `∏ⱼ Tⱼ ^ kⱼ` in `f (∑ⱼ Tⱼ ⊗ mⱼ)`. -/
+/-- The linear map representing a homogeneous law {lean}`f` of degree {lean}`d` sends
+$`\prod_j \operatorname{dp}(R, k_j, m_j)`, with $`\sum_j k_j = d`, to the coefficient of
+$`\prod_j T_j^{k_j}` in $`f\left(\sum_j T_j \otimes m_j\right)`. -/
 theorem homogeneousLawEquiv_symm_apply_prod_dp (d : ℕ)
     (f : PolynomialLaw.homogeneousSubmodule R M N d) {ι : Type*} [Fintype ι] (m : ι → M)
     (k : ι →₀ ℕ) (hk : ∑ j, k j = d) :
@@ -461,8 +474,8 @@ theorem homogeneousLawEquiv_symm_apply_prod_dp (d : ℕ)
   rw [← coeff_homogeneousLawMap d _ m k hk,
     ← homogeneousLawEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- The linear map representing a homogeneous law `f` of degree `d` sends `dp R d m` to the
-ground value `f m`. -/
+/-- The linear map representing a homogeneous law {lean}`f` of degree {lean}`d` sends
+{lean}`dp R d m` to the ground value {lean}`(f : M →ₚₗ[R] N).ground m`. -/
 @[simp]
 theorem homogeneousLawEquiv_symm_apply_dp (d : ℕ)
     (f : PolynomialLaw.homogeneousSubmodule R M N d) (m : M) :
@@ -472,8 +485,9 @@ theorem homogeneousLawEquiv_symm_apply_dp (d : ℕ)
   rw [homogeneousLawEquiv_apply, coe_homogeneousLawMap_apply,
     ground_toPolynomialLaw_comp_gamma_apply]
 
-/-- Representability is natural: the linear maps representing homogeneous laws `F` on `N` and
-`G` on `M` intertwine `Γ^d(f)` and `g` exactly when the laws intertwine `f` and `g`. -/
+/-- Representability is natural: the linear maps representing homogeneous laws {lean}`F` on
+{lean}`N` and {lean}`G` on {lean}`M` intertwine $`\Gamma^d(f)` and {lean}`g` exactly when the laws
+intertwine {lean}`f` and {lean}`g`. -/
 theorem homogeneousLawEquiv_symm_comp_mapHomogeneousSubmodule_eq_iff (d : ℕ) {Q : Type*}
     [AddCommMonoid Q] [Module R Q] (f : M →ₗ[R] N) (g : P →ₗ[R] Q)
     (F : PolynomialLaw.homogeneousSubmodule R N Q d)

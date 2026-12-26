@@ -8,58 +8,70 @@ module
 public import Mathlib.Algebra.DirectSum.Ring
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.RingTheory.FilteredAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The associated graded ring of a decreasing ideal filtration
 
-Let `F` be a decreasing multiplicative filtration `A = F⁰ ⊇ F¹ ⊇ ⋯` of a possibly noncommutative
-ring `A` by two-sided ideals (`TauCeti.AlgFiltration`). Its associated graded ring is
-`gr A = ⨁ n, Fⁿ / Fⁿ⁺¹`, with multiplication of homogeneous classes induced by multiplication in
-`A`: the product of the classes of `x ∈ Fᵐ` and `y ∈ Fⁿ` is the class of `x * y ∈ Fᵐ⁺ⁿ`. This is
-well defined because `Fᵐ⁺¹ * Fⁿ` and `Fᵐ * Fⁿ⁺¹` lie in `Fᵐ⁺ⁿ⁺¹`.
+Let $`F` be a decreasing multiplicative filtration $`A = F^0 \supseteq F^1 \supseteq \cdots` of a
+possibly noncommutative ring $`A` by two-sided ideals ({name}`TauCeti.AlgFiltration`). Its
+associated graded ring is $`gr A = \bigoplus n, F^n / F^{n+1}`, with multiplication of homogeneous
+classes induced by multiplication in $`A`: the product of the classes of $`x \in F^m` and
+$`y \in F^n` is the class of $`x \cdot y \in F^{m+n}`. This is well defined because
+$`F^{m+1} \cdot F^n` and $`F^m \cdot F^{n+1}` lie in $`F^{m+n+1}`.
 
 The associated graded ring is the tool for transferring ring-theoretic properties from a graded
 ring, where they are often computable, to a complete filtered ring: Iwasawa algebras of uniform
-pro-`p` groups and power series rings have polynomial associated graded rings. The transfer of
-the domain property is in `TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Domain`, and that of
-the noetherian property in `TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Noetherian`.
+pro-$`p` groups and power series rings have polynomial associated graded rings. The transfer of the
+domain property is in {module -checked}`TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Domain`,
+and that of the noetherian property in
+{module -checked}`TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Noetherian`.
 
 ## Main definitions
 
-* `TauCeti.AlgFiltration.GradedPiece F n`: the additive group `Fⁿ / Fⁿ⁺¹`.
-* `TauCeti.AlgFiltration.gradedMul F m n`: the biadditive product
-  `Fᵐ / Fᵐ⁺¹ → Fⁿ / Fⁿ⁺¹ → Fᵐ⁺ⁿ / Fᵐ⁺ⁿ⁺¹`.
-* `TauCeti.AlgFiltration.gradedZeroMk F`: the class map `A → F⁰ / F¹`, which supplies the unit
-  and the numeral casts.
-* `TauCeti.AlgFiltration.AssociatedGraded F`: the direct sum `⨁ n, Fⁿ / Fⁿ⁺¹`, with its ring
-  structure `TauCeti.AlgFiltration.instRingAssociatedGraded`.
+* {forward}`TauCeti.AlgFiltration.GradedPiece` of $`F` and $`n`: the additive group
+  $`F^n / F^{n+1}`.
+* {forward}`TauCeti.AlgFiltration.gradedMul` of $`F`, $`m` and $`n`: the biadditive product
+  $`F^m / F^{m+1} \to F^n / F^{n+1} \to F^{m+n} / F^{m+n+1}`.
+* {forward}`TauCeti.AlgFiltration.gradedZeroMk` of $`F`: the class map $`A \to F^0 / F^1`, which
+  supplies the unit and the numeral casts.
+* {forward}`TauCeti.AlgFiltration.AssociatedGraded` of $`F`: the direct sum
+  $`\bigoplus n, F^n / F^{n+1}`, with its ring structure
+  {forward}`TauCeti.AlgFiltration.instRingAssociatedGraded`.
 
 ## Main results
 
-* `TauCeti.AlgFiltration.gradedPiece_mk_eq_zero_iff`: the class of `x ∈ Fⁿ` vanishes exactly
-  when `x ∈ Fⁿ⁺¹`.
-* `TauCeti.AlgFiltration.gradedMul_mk_mk`: homogeneous products are computed on representatives.
-* `TauCeti.AlgFiltration.of_mk_mul_of_mk`, `TauCeti.AlgFiltration.of_mk_eq_zero_iff`: the same
-  statements for homogeneous elements of `gr A`.
+* {forward}`TauCeti.AlgFiltration.gradedPiece_mk_eq_zero_iff`: the class of $`x \in F^n` vanishes
+  exactly when $`x \in F^{n+1}`.
+* {forward}`TauCeti.AlgFiltration.gradedMul_mk_mk`: homogeneous products are computed on
+  representatives.
+* {forward}`TauCeti.AlgFiltration.of_mk_mul_of_mk`,
+  {forward}`TauCeti.AlgFiltration.of_mk_eq_zero_iff`: the same statements for homogeneous elements
+  of $`\operatorname{gr}(A)`.
 
 ## Implementation notes
 
 The graded-ring packaging (the transport lemmas along equalities of degrees and the
-`DirectSum.GRing` instance) follows the associated graded algebra of a word filtration in
-`TauCeti.Algebra.WordFiltration.AssociatedGraded`. Here the pieces are quotients of additive groups
-and the product is biadditive, so `gr A` is a ring and no coefficient algebra is fixed.
+{name}`DirectSum.GRing` instance) follows the associated graded algebra of a word filtration in
+{module -checked}`TauCeti.Algebra.WordFiltration.AssociatedGraded`. Here the pieces are quotients of
+additive groups and the product is biadditive, so $`\operatorname{gr}(A)` is a ring and no
+coefficient algebra is fixed.
 
-For the powers `n ↦ I ^ n` of an ideal of a commutative ring, `Ideal.AssociatedGraded` in
-`TauCeti.RingTheory.Ideal.AssociatedGraded` builds the commutative graded algebra
-`⨁ n, I ^ n / I ^ (n + 1)`, with `R`-linear pieces and a `DirectSum.GAlgebra` structure. Its pieces
-and their additive groups agree definitionally with those of the ideal-adic filtration
-`I.algFiltration` here; its product is the same product on representatives.
+For the powers $`n \mapsto I^n` of an ideal of a commutative ring,
+{name (scope := "TauCeti.RingTheory.Ideal.AssociatedGraded")}`Ideal.AssociatedGraded` in
+{module -checked}`TauCeti.RingTheory.Ideal.AssociatedGraded` builds the commutative graded algebra
+$`\bigoplus n, I^n / I^{n + 1}`, with $`R`-linear pieces and a
+{name (scope := "Mathlib.Algebra.DirectSum.Algebra")}`DirectSum.GAlgebra` structure. Its pieces and
+their additive groups agree definitionally with those of the ideal-adic filtration
+{name}`Ideal.algFiltration` of $`I` here; its product is the same product on representatives.
 
 ## References
 
-* P. Schneider and J. Teitelbaum, *Algebras of `p`-adic distributions and admissible
+* P. Schneider and J. Teitelbaum, *Algebras of $`p`-adic distributions and admissible
   representations*, Invent. Math. 153 (2003), §1.
-* J.-E. Björk, *Filtered Noetherian rings*, in *Noetherian rings and their applications*, Math.
+* J.-E. Björk, _Filtered Noetherian rings_, in _Noetherian rings and their applications_, Math.
   Surveys Monogr. 24 (1987).
 -/
 
@@ -71,26 +83,27 @@ namespace TauCeti.AlgFiltration
 
 variable {A : Type*} [Ring A] (F : AlgFiltration A)
 
-/-- The `n`-th graded piece `Fⁿ / Fⁿ⁺¹` of a decreasing ideal filtration, as an additive group. -/
+/-- The {lean}`n`-th graded piece $`F^n / F^{n+1}` of a decreasing ideal filtration, as an additive
+group. -/
 abbrev GradedPiece (n : ℕ) : Type _ :=
   F.ideal n ⧸ (F.ideal (n + 1)).toAddSubgroup.comap (F.ideal n).subtype.toAddMonoidHom
 
 variable {F}
 
-/-- Membership in the subgroup of `Fⁿ` defining `Fⁿ / Fⁿ⁺¹` is membership in `Fⁿ⁺¹`. -/
+/-- Membership in the subgroup of $`F^n` defining $`F^n / F^{n+1}` is membership in $`F^{n+1}`. -/
 private theorem mem_comap_iff {n : ℕ} (x : F.ideal n) :
     x ∈ (F.ideal (n + 1)).toAddSubgroup.comap (F.ideal n).subtype.toAddMonoidHom ↔
       (x : A) ∈ F.ideal (n + 1) := by
   simp only [AddSubgroup.mem_comap, Submodule.mem_toAddSubgroup, LinearMap.toAddMonoidHom_coe,
     Submodule.coe_subtype]
 
-/-- The class of `x ∈ Fⁿ` in `Fⁿ / Fⁿ⁺¹` vanishes exactly when `x ∈ Fⁿ⁺¹`. -/
+/-- The class of $`x \in F^n` in $`F^n / F^{n+1}` vanishes exactly when $`x \in F^{n+1}`. -/
 theorem gradedPiece_mk_eq_zero_iff {n : ℕ} (x : F.ideal n) :
     (x : F.GradedPiece n) = 0 ↔ (x : A) ∈ F.ideal (n + 1) := by
   rw [QuotientAddGroup.eq_zero_iff, mem_comap_iff]
 
-/-- Two elements of `Fⁿ` have the same class in `Fⁿ / Fⁿ⁺¹` exactly when their difference lies
-in `Fⁿ⁺¹`. -/
+/-- Two elements of $`F^n` have the same class in $`F^n / F^{n+1}` exactly when their difference
+lies in $`F^{n+1}`. -/
 theorem gradedPiece_mk_eq_mk_iff {n : ℕ} (x y : F.ideal n) :
     (x : F.GradedPiece n) = y ↔ (x : A) - y ∈ F.ideal (n + 1) := by
   rw [← sub_eq_zero, ← QuotientAddGroup.mk_sub, gradedPiece_mk_eq_zero_iff, Submodule.coe_sub]
@@ -103,7 +116,7 @@ theorem gradedPiece_cast_mk {i j : ℕ} (h : i = j) (x : A) (hi : x ∈ F.ideal 
   subst h
   rfl
 
-/-- The class in `Fᵐ⁺ⁿ / Fᵐ⁺ⁿ⁺¹` of the product of a fixed `x ∈ Fᵐ` with `y ∈ Fⁿ`. -/
+/-- The class in $`F^{m+n} / F^{m+n+1}` of the product of a fixed $`x \in F^m` with $`y \in F^n`. -/
 private def mulMk {m : ℕ} (n : ℕ) (x : F.ideal m) :
     F.ideal n →+ F.GradedPiece (m + n) :=
   (QuotientAddGroup.mk' _).comp
@@ -117,7 +130,7 @@ private theorem mulMk_apply {m n : ℕ} (x : F.ideal m)
       F.GradedPiece (m + n)) :=
   rfl
 
-/-- Left multiplication of classes by a fixed `x ∈ Fᵐ`, descended to `Fⁿ / Fⁿ⁺¹`. -/
+/-- Left multiplication of classes by a fixed $`x \in F^m`, descended to $`F^n / F^{n+1}`. -/
 private def mulLeft {m : ℕ} (n : ℕ) (x : F.ideal m) :
     F.GradedPiece n →+ F.GradedPiece (m + n) :=
   QuotientAddGroup.lift _ (mulMk n x) fun y hy => by
@@ -131,7 +144,7 @@ private theorem mulLeft_mk {m n : ℕ} (x : F.ideal m)
       F.GradedPiece (m + n)) :=
   rfl
 
-/-- `mulLeft` as an additive function of the left factor. -/
+/-- {name}`mulLeft` as an additive function of the left factor. -/
 private def mulLeftHom (m n : ℕ) :
     F.ideal m →+ F.GradedPiece n →+ F.GradedPiece (m + n) where
   toFun x := mulLeft n x
@@ -147,8 +160,8 @@ private def mulLeftHom (m n : ℕ) :
     exact congrArg _ (Subtype.ext (add_mul (x : A) x' y))
 
 variable (F) in
-/-- The product `Fᵐ / Fᵐ⁺¹ → Fⁿ / Fⁿ⁺¹ → Fᵐ⁺ⁿ / Fᵐ⁺ⁿ⁺¹` of homogeneous classes, induced by
-multiplication in `A`. -/
+/-- The product $`F^m / F^{m+1} \to F^n / F^{n+1} \to F^{m+n} / F^{m+n+1}` of homogeneous classes,
+induced by multiplication in {lean}`A`. -/
 def gradedMul (m n : ℕ) : F.GradedPiece m →+ F.GradedPiece n →+ F.GradedPiece (m + n) :=
   QuotientAddGroup.lift _ (mulLeftHom m n) fun x hx => by
     rw [mem_comap_iff] at hx
@@ -159,7 +172,8 @@ def gradedMul (m n : ℕ) : F.GradedPiece m →+ F.GradedPiece n →+ F.GradedPi
       gradedPiece_mk_eq_zero_iff]
     simpa only [Nat.add_right_comm m 1 n] using F.mul_mem hx y.property
 
-/-- The product of the classes of `x ∈ Fᵐ` and `y ∈ Fⁿ` is the class of `x * y ∈ Fᵐ⁺ⁿ`. -/
+/-- The product of the classes of $`x \in F^m` and $`y \in F^n` is the class of
+$`x \cdot y \in F^{m+n}`. -/
 @[simp]
 theorem gradedMul_mk_mk {m n : ℕ} (x : F.ideal m)
     (y : F.ideal n) :
@@ -179,27 +193,27 @@ private theorem cast_gradedMul_mk_mk {i j k : ℕ} (h : i + j = k) (x : A) (hx :
   exact congrArg _ (Subtype.ext hxyz)
 
 variable (F) in
-/-- The class in `F⁰ / F¹` of an element of `A = F⁰`. -/
+/-- The class in $`F^0 / F^1` of an element of $`A = F^0`. -/
 def gradedZeroMk : A →+ F.GradedPiece 0 :=
   (QuotientAddGroup.mk' _).comp
     { toFun x := ⟨x, by simp⟩
       map_zero' := rfl
       map_add' _ _ := rfl }
 
-/-- `gradedZeroMk` is the class of its argument. -/
+/-- {name}`gradedZeroMk` is the class of its argument. -/
 @[simp]
 theorem gradedZeroMk_apply (x : A) :
     F.gradedZeroMk x =
       ((⟨x, by simp⟩ : F.ideal 0) : F.GradedPiece 0) :=
   (rfl)
 
-/-- The class of `1` is a left unit for the homogeneous product. -/
+/-- The class of $`1` is a left unit for the homogeneous product. -/
 theorem gradedZeroMk_one_gradedMul {n : ℕ} (y : F.GradedPiece n) :
     cast (congrArg F.GradedPiece (Nat.zero_add n)) (F.gradedMul 0 n (F.gradedZeroMk 1) y) = y := by
   induction y using QuotientAddGroup.induction_on with
   | H y => exact cast_gradedMul_mk_mk (Nat.zero_add n) _ _ _ _ _ y.property (one_mul _)
 
-/-- The class of `1` is a right unit for the homogeneous product. -/
+/-- The class of $`1` is a right unit for the homogeneous product. -/
 theorem gradedMul_gradedZeroMk_one {n : ℕ} (x : F.GradedPiece n) :
     cast (congrArg F.GradedPiece (Nat.add_zero n)) (F.gradedMul n 0 x (F.gradedZeroMk 1)) = x := by
   induction x using QuotientAddGroup.induction_on with
@@ -223,11 +237,11 @@ instance : GradedMonoid.GOne F.GradedPiece where
 instance : GradedMonoid.GMul F.GradedPiece where
   mul x y := F.gradedMul _ _ x y
 
-/-- The graded unit is the class of `1`. -/
+/-- The graded unit is the class of $`1`. -/
 theorem gOne_def : (GradedMonoid.GOne.one : F.GradedPiece 0) = F.gradedZeroMk 1 :=
   (rfl)
 
-/-- The graded product is `gradedMul`. -/
+/-- The graded product is {name}`gradedMul`. -/
 theorem gMul_def {m n : ℕ} (x : F.GradedPiece m) (y : F.GradedPiece n) :
     GradedMonoid.GMul.mul x y = F.gradedMul m n x y :=
   (rfl)
@@ -259,7 +273,8 @@ instance : DirectSum.GRing F.GradedPiece where
   intCast_negSucc_ofNat n := by rw [Int.cast_negSucc, map_neg]
 
 variable (F) in
-/-- The associated graded ring `gr A = ⨁ n, Fⁿ / Fⁿ⁺¹` of a decreasing ideal filtration. -/
+/-- The associated graded ring $`gr A = \bigoplus n, F^n / F^{n+1}` of a decreasing ideal
+filtration. -/
 abbrev AssociatedGraded : Type _ :=
   ⨁ n, F.GradedPiece n
 
@@ -267,8 +282,8 @@ abbrev AssociatedGraded : Type _ :=
 instance instRingAssociatedGraded : Ring F.AssociatedGraded :=
   DirectSum.ring F.GradedPiece
 
-/-- In the associated graded ring, the product of the homogeneous classes of `x ∈ Fᵐ` and
-`y ∈ Fⁿ` is the homogeneous class of `x * y ∈ Fᵐ⁺ⁿ`. -/
+/-- In the associated graded ring, the product of the homogeneous classes of $`x \in F^m` and
+$`y \in F^n` is the homogeneous class of $`x \cdot y \in F^{m+n}`. -/
 @[simp]
 theorem of_mk_mul_of_mk {m n : ℕ} (x : F.ideal m)
     (y : F.ideal n) :
@@ -277,8 +292,8 @@ theorem of_mk_mul_of_mk {m n : ℕ} (x : F.ideal m)
         ((⟨x * y, F.mul_mem x.property y.property⟩ : F.ideal (m + n)) : F.GradedPiece (m + n)) :=
   DirectSum.of_mul_of _ _
 
-/-- The homogeneous class of `x ∈ Fⁿ` in the associated graded ring vanishes exactly when
-`x ∈ Fⁿ⁺¹`. -/
+/-- The homogeneous class of $`x \in F^n` in the associated graded ring vanishes exactly when
+$`x \in F^{n+1}`. -/
 @[simp]
 theorem of_mk_eq_zero_iff {n : ℕ} (x : F.ideal n) :
     DirectSum.of F.GradedPiece n (x : F.GradedPiece n) = 0 ↔ (x : A) ∈ F.ideal (n + 1) := by
@@ -292,7 +307,7 @@ theorem of_mk_eq_of_mk {i j : ℕ} (h : i = j) (x : A) (hi : x ∈ F.ideal i) (h
   subst h
   rfl
 
-/-- The unit of the associated graded ring is the degree-zero class of `1`. -/
+/-- The unit of the associated graded ring is the degree-zero class of $`1`. -/
 theorem one_eq_of_gradedZeroMk : (1 : F.AssociatedGraded) =
     DirectSum.of F.GradedPiece 0 (F.gradedZeroMk 1) :=
   (rfl)

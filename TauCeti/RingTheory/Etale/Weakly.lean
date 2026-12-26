@@ -13,15 +13,17 @@ import TauCeti.RingTheory.Flat.Colimit
 import TauCeti.RingTheory.Ideal.Pure
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Ind-étale algebras are weakly étale
 
 Filtered colimits of weakly étale algebras are weakly étale. In particular, an ind-étale
-algebra has flat multiplication map `S ⊗[R] S → S`, as well as being flat over `R`.
+algebra has flat multiplication map $`S \otimes_{R} S \to S`, as well as being flat over $`R`.
 This provides the diagonal-flatness condition used in the pro-étale topology.
 
-In an algebra tower `R → S → T` with `S` weakly étale over `R`, flatness of `T`
-over `R` implies flatness over `S`. This permits faithfully flat descent from a
+In an algebra tower $`R \to S \to T` with $`S` weakly étale over $`R`, flatness of $`T`
+over $`R` implies flatness over $`S`. This permits faithfully flat descent from a
 Noetherian complete algebra to a henselization.
 
 For the filtered-colimit statement, the proof tests flatness of the surjective multiplication
@@ -32,7 +34,7 @@ stage to the colimit. No finite generation, Noetherianity or reducedness is requ
 
 ## References
 
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Proposition 2.3.3.
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Proposition 2.3.3.
 * [Stacks Project, Tag 092N](https://stacks.math.columbia.edu/tag/092N).
 -/
 

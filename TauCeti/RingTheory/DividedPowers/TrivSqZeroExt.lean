@@ -11,46 +11,56 @@ public import TauCeti.RingTheory.DividedPowers.Compatibility
 public import TauCeti.RingTheory.Derivation.TrivSqZeroExt
 import TauCeti.Algebra.TrivSqZeroExt.Basic
 import TauCeti.RingTheory.DividedPowers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided powers on a trivial square-zero extension
 
-Let `γ` be a divided power structure on an ideal `I` of a commutative semiring `A`, and let `M`
-be an `A`-module. In the trivial square-zero extension `A ⊕ M` (`TrivSqZeroExt A M`, where
-`M · M = 0`) the ideal `I ⊕ M`, written `I.comap (TrivSqZeroExt.fstHom A A M)`, carries the
-divided power structure `DividedPowers.trivSqZeroExt γ M` given by `δ₀ = 1` and
-`δₙ₊₁(a + m) = γₙ₊₁(a) + γₙ(a) • m` for `a ∈ I` and `m ∈ M`.
+Let $`\gamma` be a divided power structure on an ideal $`I` of a commutative semiring $`A`, and let
+$`M` be an $`A`-module. In the trivial square-zero extension $`A \oplus M`
+({forward_lean}`TrivSqZeroExt A M`, where $`M \cdot M = 0`) the ideal $`I \oplus M`, written
+{name}`Ideal.comap` of $`I` along {name}`TrivSqZeroExt.fstHom` (for $`A`, $`A`, $`M`), carries the
+divided power structure $`\operatorname{trivSqZeroExt}(\gamma, M)` given by $`\delta_0 = 1` and
+$`\delta_{n+1}(a + m) = \gamma_{n+1}(a) + \gamma_n(a) \cdot m` for $`a \in I` and $`m \in M`.
 
-This is the basic example of a divided power thickening: the inclusion `A → A ⊕ M` and the
-projection `A ⊕ M → A` are divided power morphisms, every `A`-linear map `M → N` induces one, and
-a ring section `a ↦ a + θ(a)` of the projection is a divided power morphism exactly when the
-derivation `θ` satisfies `θ(γₙ₊₁(x)) = γₙ(x) • θ(x)` on `I`. This last condition is the notion
-of a derivation compatible with divided powers, which is used to define divided power
-differentials. On the summand `M` itself the structure is that of an ideal of square zero:
-`δₙ(m) = 0` for `n ≥ 2`.
+This is the basic example of a divided power thickening: the inclusion $`A \to A \oplus M` and the
+projection $`A \oplus M \to A` are divided power morphisms, every $`A`-linear map $`M \to N` induces
+one, and a ring section $`a \mapsto a + \theta(a)` of the projection is a divided power morphism
+exactly when the derivation $`\theta` satisfies
+$`\theta(\gamma_{n+1}(x)) = \gamma_n(x) \cdot \theta(x)` on $`I`. This last condition is the notion
+of a derivation compatible with divided powers, which is used to define divided power differentials.
+On the summand $`M` itself the structure is that of an ideal of square zero: $`\delta_n(m) = 0` for
+$`n \ge 2`.
 
 ## Main definitions
 
-* `DividedPowers.trivSqZeroExt γ M`: the divided power structure on `I ⊕ M`.
+* $`\operatorname{trivSqZeroExt}(\gamma, M)`: the divided power structure on $`I \oplus M`.
 
 ## Main results
 
-* `DividedPowers.fst_trivSqZeroExt_dpow`, `DividedPowers.snd_trivSqZeroExt_dpow_zero`,
-  `DividedPowers.snd_trivSqZeroExt_dpow_succ`: the components of `δₙ(x)`, for every `x`.
-* `DividedPowers.trivSqZeroExt_dpow_inl_add_inr`: `δₙ₊₁(a + m) = γₙ₊₁(a) + γₙ(a) • m`.
-* `DividedPowers.trivSqZeroExt_dpow_inl`, `DividedPowers.trivSqZeroExt_dpow_inr_of_two_le`:
-  the values on the two summands.
-* `DividedPowers.isDPMorphism_trivSqZeroExt_inlHom`,
-  `DividedPowers.isDPMorphism_trivSqZeroExt_fstHom`, `DividedPowers.isDPMorphism_trivSqZeroExt_map`:
-  the inclusion, the projection and the maps induced by linear maps are divided power morphisms.
-* `DividedPowers.isDPMorphism_trivSqZeroExt_iff`: a ring section of the projection is a divided
-  power morphism if and only if its `M`-component is compatible with the divided powers.
-* `DividedPowers.isDPMorphism_liftTrivSqZeroExt_iff`: the same criterion for the section
-  `a ↦ a + θ(a)` attached to a derivation `θ`.
-* `DividedPowers.isCompatibleWith_trivSqZeroExt`,
-  `DividedPowers.IsCompatibleWith.dividedPowers_dpow_trivSqZeroExt`: the square-zero divided
-  powers on the ideal `M` of `A ⊕ M` are compatible with `γ` along `A → A ⊕ M`, and the structure
-  on `M + I(A ⊕ M) = I ⊕ M` witnessing this is `DividedPowers.trivSqZeroExt γ M`.
+* {forward}`DividedPowers.fst_trivSqZeroExt_dpow`,
+  {forward}`DividedPowers.snd_trivSqZeroExt_dpow_zero`,
+  {forward}`DividedPowers.snd_trivSqZeroExt_dpow_succ`: the components of $`\delta_n(x)`, for every
+  $`x`.
+* {forward}`DividedPowers.trivSqZeroExt_dpow_inl_add_inr`:
+  $`\delta_{n+1}(a + m) = \gamma_{n+1}(a) + \gamma_n(a) \cdot m`.
+* {forward}`DividedPowers.trivSqZeroExt_dpow_inl`,
+  {forward}`DividedPowers.trivSqZeroExt_dpow_inr_of_two_le`: the values on the two summands.
+* {forward}`DividedPowers.isDPMorphism_trivSqZeroExt_inlHom`,
+  {forward}`DividedPowers.isDPMorphism_trivSqZeroExt_fstHom`,
+  {forward}`DividedPowers.isDPMorphism_trivSqZeroExt_map`: the inclusion, the projection and the
+  maps induced by linear maps are divided power morphisms.
+* {forward}`DividedPowers.isDPMorphism_trivSqZeroExt_iff`: a ring section of the projection is a
+  divided power morphism if and only if its $`M`-component is compatible with the divided powers.
+* {forward}`DividedPowers.isDPMorphism_liftTrivSqZeroExt_iff`: the same criterion for the section
+  $`a \mapsto a + \theta(a)` attached to a derivation $`\theta`.
+* {forward}`DividedPowers.isCompatibleWith_trivSqZeroExt`,
+  {forward}`DividedPowers.IsCompatibleWith.dividedPowers_dpow_trivSqZeroExt`: the square-zero
+  divided powers on the ideal $`M` of $`A \oplus M` are compatible with $`\gamma` along
+  $`A \to A \oplus M`, and the structure on $`M + I(A \oplus M) = I \oplus M` witnessing this is
+  $`\operatorname{trivSqZeroExt}(\gamma, M)`.
 
 ## References
 
@@ -67,8 +77,9 @@ namespace DividedPowers
 variable {A : Type*} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I)
   {M : Type*} [AddCommMonoid M] [Module A M]
 
-/-- The operations of `DividedPowers.trivSqZeroExt`: `inl (γₙ(a))` in degree `0`, and
-`inl (γₙ₊₁(a)) + inr (γₙ(a) • m)` in degree `n + 1`, at `x = (a, m)`. -/
+/-- The operations of {forward}`DividedPowers.trivSqZeroExt`: $`\operatorname{inl}(\gamma_n(a))` in
+degree $`0`, and $`\operatorname{inl}(\gamma_{n+1}(a)) + \operatorname{inr}(\gamma_n(a) \cdot m)` in
+degree $`n + 1`, at $`x = (a, m)`. -/
 private def trivSqZeroExtDpow : ℕ → TrivSqZeroExt A M → TrivSqZeroExt A M
   | 0, x => inl (hI.dpow 0 x.fst)
   | n + 1, x => inl (hI.dpow (n + 1) x.fst) + inr (hI.dpow n x.fst • x.snd)
@@ -91,7 +102,7 @@ private lemma mem_comap_fstHom {x : TrivSqZeroExt A M} :
     x ∈ I.comap (fstHom A A M : TrivSqZeroExt A M →+* A) ↔ x.fst ∈ I :=
   Iff.rfl
 
-/-- The addition rule for `trivSqZeroExtDpow`, in the `M`-component. -/
+/-- The addition rule for {name}`trivSqZeroExtDpow`, in the {lean}`M`-component. -/
 private lemma snd_trivSqZeroExtDpow_add {n : ℕ} {x y : TrivSqZeroExt A M} (hx : x.fst ∈ I)
     (hy : y.fst ∈ I) : (trivSqZeroExtDpow hI n (x + y)).snd =
       (∑ k ∈ antidiagonal n, trivSqZeroExtDpow hI k.1 x * trivSqZeroExtDpow hI k.2 y).snd := by
@@ -106,8 +117,8 @@ private lemma snd_trivSqZeroExtDpow_add {n : ℕ} {x y : TrivSqZeroExt A M} (hx 
     congr 1
     exact sum_congr rfl fun _ _ ↦ by rw [mul_comm]
 
-/-- The scalar rule for `trivSqZeroExtDpow`, in the `M`-component: it reduces to
-`x · γₙ(x) = (n + 1) γₙ₊₁(x)`. -/
+/-- The scalar rule for {name}`trivSqZeroExtDpow`, in the {lean}`M`-component: it reduces to
+$`x \cdot \gamma_n(x) = (n + 1) \gamma_{n+1}(x)`. -/
 private lemma snd_trivSqZeroExtDpow_mul {n : ℕ} (a : TrivSqZeroExt A M) {x : TrivSqZeroExt A M}
     (hx : x.fst ∈ I) :
     (trivSqZeroExtDpow hI n (a * x)).snd = (a ^ n * trivSqZeroExtDpow hI n x).snd := by
@@ -125,8 +136,8 @@ private lemma snd_trivSqZeroExtDpow_mul {n : ℕ} (a : TrivSqZeroExt A M) {x : T
       · rw [hI.mul_dpow_eq_succ_mul hx n]
         ring
 
-/-- The multiplication rule for `trivSqZeroExtDpow`, in the `M`-component: it reduces to Pascal's
-rule for binomial coefficients. -/
+/-- The multiplication rule for {name}`trivSqZeroExtDpow`, in the {lean}`M`-component: it reduces to
+Pascal's rule for binomial coefficients. -/
 private lemma snd_trivSqZeroExtDpow_mul_trivSqZeroExtDpow {m n : ℕ} {x : TrivSqZeroExt A M}
     (hx : x.fst ∈ I) : (trivSqZeroExtDpow hI m x * trivSqZeroExtDpow hI n x).snd =
       ((m + n).choose m * trivSqZeroExtDpow hI (m + n) x).snd := by
@@ -150,8 +161,10 @@ private lemma snd_trivSqZeroExtDpow_mul_trivSqZeroExtDpow {m n : ℕ} {x : TrivS
     push_cast
     ring
 
-/-- The composition rule for `trivSqZeroExtDpow`, in the `M`-component: it reduces to the
-recursion `uniformBell (m + 1) n = choose (m n + n - 1) (n - 1) * uniformBell m n`. -/
+/-- The composition rule for {name}`trivSqZeroExtDpow`, in the {lean}`M`-component: it reduces to
+the recursion
+$`\operatorname{uniformBell}(m + 1, n) = \binom{m n + n - 1}{n - 1} \cdot \operatorname{uniformBell}(m, n)`.
+-/
 private lemma snd_trivSqZeroExtDpow_trivSqZeroExtDpow {m n : ℕ} (hn : n ≠ 0)
     {x : TrivSqZeroExt A M} (hx : x.fst ∈ I) :
     (trivSqZeroExtDpow hI m (trivSqZeroExtDpow hI n x)).snd =
@@ -175,9 +188,9 @@ private lemma snd_trivSqZeroExtDpow_trivSqZeroExtDpow {m n : ℕ} (hn : n ≠ 0)
     ring
 
 variable (M) in
-/-- The divided power structure on the ideal `I ⊕ M` of the trivial square-zero extension
-`A ⊕ M`, extending the divided powers `hI` on `I` by `δₙ₊₁(a + m) = γₙ₊₁(a) + γₙ(a) • m`
-(Stacks, Tag 07HH). -/
+/-- The divided power structure on the ideal $`I \oplus M` of the trivial square-zero extension
+$`A \oplus M`, extending the divided powers {lean}`hI` on {lean}`I` by
+$`\delta_{n+1}(a + m) = \gamma_{n+1}(a) + \gamma_n(a) \cdot m` (Stacks, Tag 07HH). -/
 def trivSqZeroExt : DividedPowers (I.comap (fstHom A A M : TrivSqZeroExt A M →+* A)) where
   dpow := trivSqZeroExtDpow hI
   dpow_null {n x} hx := by
@@ -214,46 +227,49 @@ def trivSqZeroExt : DividedPowers (I.comap (fstHom A A M : TrivSqZeroExt A M →
     · simp [fst_trivSqZeroExtDpow, hI.dpow_comp hn hx]
     · exact snd_trivSqZeroExtDpow_trivSqZeroExtDpow hI hn hx
 
-/-- The `A`-component of `δₙ(x)` is `γₙ` of the `A`-component of `x`. -/
+/-- The {lean}`A`-component of $`\delta_n(x)` is $`\gamma_n` of the {lean}`A`-component of
+{lean}`x`. -/
 @[simp]
 theorem fst_trivSqZeroExt_dpow (n : ℕ) (x : TrivSqZeroExt A M) :
     ((hI.trivSqZeroExt M).dpow n x).fst = hI.dpow n x.fst :=
   fst_trivSqZeroExtDpow hI n x
 
-/-- The `M`-component of `δ₀(x)` is zero. -/
+/-- The {lean}`M`-component of $`\delta_0(x)` is zero. -/
 @[simp]
 theorem snd_trivSqZeroExt_dpow_zero (x : TrivSqZeroExt A M) :
     ((hI.trivSqZeroExt M).dpow 0 x).snd = 0 :=
   snd_trivSqZeroExtDpow_zero hI x
 
-/-- The `M`-component of `δₙ₊₁(x)` is `γₙ(x.fst) • x.snd`. -/
+/-- The {lean}`M`-component of $`\delta_{n+1}(x)` is $`\gamma_n(a) \cdot m` for $`x = (a, m)`. -/
 @[simp]
 theorem snd_trivSqZeroExt_dpow_succ (n : ℕ) (x : TrivSqZeroExt A M) :
     ((hI.trivSqZeroExt M).dpow (n + 1) x).snd = hI.dpow n x.fst • x.snd :=
   snd_trivSqZeroExtDpow_succ hI n x
 
-/-- The defining formula `δₙ₊₁(a + m) = γₙ₊₁(a) + γₙ(a) • m` of the divided powers on `I ⊕ M`. -/
+/-- The defining formula $`\delta_{n+1}(a + m) = \gamma_{n+1}(a) + \gamma_n(a) \cdot m` of the
+divided powers on $`I \oplus M`. -/
 theorem trivSqZeroExt_dpow_inl_add_inr (n : ℕ) (a : A) (m : M) :
     (hI.trivSqZeroExt M).dpow (n + 1) (inl a + inr m) =
       inl (hI.dpow (n + 1) a) + inr (hI.dpow n a • m) := by
   ext <;> simp
 
 variable (M) in
-/-- On the summand `A`, the divided powers of `I ⊕ M` are those of `I`. -/
+/-- On the summand {lean}`A`, the divided powers of $`I \oplus M` are those of {lean}`I`. -/
 @[simp]
 theorem trivSqZeroExt_dpow_inl (n : ℕ) (a : A) :
     (hI.trivSqZeroExt M).dpow n (inl a) = inl (hI.dpow n a) := by
   cases n <;> ext <;> simp
 
-/-- On the summand `M`, the divided powers of `I ⊕ M` are those of an ideal of square zero:
-they vanish in degrees at least `2`. -/
+/-- On the summand {lean}`M`, the divided powers of $`I \oplus M` are those of an ideal of square
+zero: they vanish in degrees at least $`2`. -/
 theorem trivSqZeroExt_dpow_inr_of_two_le {n : ℕ} (hn : 2 ≤ n) (m : M) :
     (hI.trivSqZeroExt M).dpow n (inr m) = 0 := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hn
   ext <;> simp
 
 variable (M) in
-/-- The inclusion `A → A ⊕ M` is a divided power morphism from `I` to `I ⊕ M`. -/
+/-- The inclusion $`A \to A \oplus M` is a divided power morphism from {lean}`I` to $`I \oplus M`.
+-/
 theorem isDPMorphism_trivSqZeroExt_inlHom :
     IsDPMorphism hI (hI.trivSqZeroExt M) (inlHom A M) where
   ideal_comp := Ideal.map_le_iff_le_comap.2 fun a ha ↦ by
@@ -261,14 +277,15 @@ theorem isDPMorphism_trivSqZeroExt_inlHom :
   dpow_comp a _ := by simp
 
 variable (M) in
-/-- The projection `A ⊕ M → A` is a divided power morphism from `I ⊕ M` to `I`. -/
+/-- The projection $`A \oplus M \to A` is a divided power morphism from $`I \oplus M` to {lean}`I`.
+-/
 theorem isDPMorphism_trivSqZeroExt_fstHom :
     IsDPMorphism (hI.trivSqZeroExt M) hI (fstHom A A M : TrivSqZeroExt A M →+* A) where
   ideal_comp := Ideal.map_comap_le
   dpow_comp _ _ := by simp
 
-/-- The map `A ⊕ M → A ⊕ N` induced by an `A`-linear map `M → N` is a divided power morphism from
-`I ⊕ M` to `I ⊕ N`. -/
+/-- The map $`A \oplus M \to A \oplus N` induced by an {lean}`A`-linear map $`M \to N` is a divided
+power morphism from $`I \oplus M` to $`I \oplus N`. -/
 theorem isDPMorphism_trivSqZeroExt_map {N : Type*} [AddCommMonoid N] [Module A N]
     [Module Aᵐᵒᵖ N] [IsCentralScalar A N] (f : M →ₗ[A] N) :
     IsDPMorphism (hI.trivSqZeroExt M) (hI.trivSqZeroExt N)
@@ -279,9 +296,9 @@ theorem isDPMorphism_trivSqZeroExt_map {N : Type*} [AddCommMonoid N] [Module A N
   dpow_comp {n} x _ := by
     cases n <;> ext <;> simp
 
-/-- A ring section `f` of the projection `A ⊕ M → A` is a divided power morphism from `I` to
-`I ⊕ M` if and only if its `M`-component `θ` satisfies `θ(γₙ₊₁(x)) = γₙ(x) • θ(x)` for every
-`x ∈ I` and every `n`. -/
+/-- A ring section {lean}`f` of the projection $`A \oplus M \to A` is a divided power morphism from
+{lean}`I` to $`I \oplus M` if and only if its {lean}`M`-component $`\theta` satisfies
+$`\theta(\gamma_{n+1}(x)) = \gamma_n(x) \cdot \theta(x)` for every $`x \in I` and every $`n`. -/
 theorem isDPMorphism_trivSqZeroExt_iff {f : A →+* TrivSqZeroExt A M} (hf : ∀ a, (f a).fst = a) :
     IsDPMorphism hI (hI.trivSqZeroExt M) f ↔
       ∀ n, ∀ x ∈ I, (f (hI.dpow (n + 1) x)).snd = hI.dpow n x • (f x).snd := by
@@ -297,9 +314,9 @@ theorem isDPMorphism_trivSqZeroExt_iff {f : A →+* TrivSqZeroExt A M} (hf : ∀
     · simp [hf]
     · rw [snd_trivSqZeroExt_dpow_succ, hf, h n x hx]
 
-/-- Let `θ : A → M` be an `A₀`-derivation. The ring section `a ↦ a + θ(a)` of `A ⊕ M → A` is a
-divided power morphism from `I` to `I ⊕ M` if and only if `θ(γₙ₊₁(x)) = γₙ(x) • θ(x)` for every
-`x ∈ I` and every `n`. -/
+/-- Let $`\theta : A \to M` be an {lean}`A₀`-derivation. The ring section $`a \mapsto a + \theta(a)`
+of $`A \oplus M \to A` is a divided power morphism from {lean}`I` to $`I \oplus M` if and only if
+$`\theta(\gamma_{n+1}(x)) = \gamma_n(x) \cdot \theta(x)` for every $`x \in I` and every $`n`. -/
 theorem isDPMorphism_liftTrivSqZeroExt_iff {A₀ : Type*} [CommSemiring A₀] [Algebra A₀ A]
     [Module A₀ M] [IsScalarTower A₀ A M] [IsScalarTower A₀ Aᵐᵒᵖ M] (θ : Derivation A₀ A M) :
     IsDPMorphism hI (hI.trivSqZeroExt M)
@@ -313,8 +330,9 @@ theorem isDPMorphism_liftTrivSqZeroExt_iff {A₀ : Type*} [CommSemiring A₀] [A
 section Compatible
 
 variable (M) in
-/-- The identity of `A ⊕ M` is a divided power morphism from the square-zero divided powers on the
-ideal `M` to the divided powers `DividedPowers.trivSqZeroExt γ M` on `I ⊕ M`. -/
+/-- The identity of $`A \oplus M` is a divided power morphism from the square-zero divided powers on
+the ideal {lean}`M` to the divided powers $`\operatorname{trivSqZeroExt}(\gamma, M)` on
+$`I \oplus M`. -/
 theorem isDPMorphism_ofSquareZero_trivSqZeroExt [DecidablePred (· ∈ kerIdeal A M)] :
     IsDPMorphism (OfSquareZero.dividedPowers ((kerIdeal_sq A M).trans Ideal.zero_eq_bot.symm))
       (hI.trivSqZeroExt M) (RingHom.id _) := by
@@ -332,8 +350,9 @@ theorem isDPMorphism_ofSquareZero_trivSqZeroExt [DecidablePred (· ∈ kerIdeal 
         OfSquareZero.dpow_of_two_le _ (by omega)]
 
 variable (M) in
-/-- The square-zero divided powers on the ideal `M` of `A ⊕ M` (`TrivSqZeroExt.kerIdeal A M`) are
-compatible with `γ` along the inclusion `A → A ⊕ M`. -/
+/-- The square-zero divided powers on the ideal {lean}`M` of $`A \oplus M`
+({lean}`TrivSqZeroExt.kerIdeal A M`) are compatible with $`\gamma` along the inclusion
+$`A \to A \oplus M`. -/
 theorem isCompatibleWith_trivSqZeroExt [DecidablePred (· ∈ kerIdeal A M)] :
     (OfSquareZero.dividedPowers ((kerIdeal_sq A M).trans Ideal.zero_eq_bot.symm)).IsCompatibleWith
       hI (inlHom A M) :=
@@ -341,8 +360,9 @@ theorem isCompatibleWith_trivSqZeroExt [DecidablePred (· ∈ kerIdeal A M)] :
     (isDPMorphism_ofSquareZero_trivSqZeroExt hI M)
 
 variable (M) in
-/-- The divided power structure on `M + I(A ⊕ M) = I ⊕ M` witnessing that the square-zero divided
-powers on `M` are compatible with `γ` has the operations of `DividedPowers.trivSqZeroExt γ M`. -/
+/-- The divided power structure on $`M + I(A \oplus M) = I \oplus M` witnessing that the square-zero
+divided powers on {lean}`M` are compatible with $`\gamma` has the operations of
+$`\operatorname{trivSqZeroExt}(\gamma, M)`. -/
 theorem IsCompatibleWith.dividedPowers_dpow_trivSqZeroExt [DecidablePred (· ∈ kerIdeal A M)] :
     (isCompatibleWith_trivSqZeroExt hI M).dividedPowers.dpow = (hI.trivSqZeroExt M).dpow := by
   funext n x

@@ -11,32 +11,39 @@ import Mathlib.RingTheory.Finiteness.Descent
 import Mathlib.RingTheory.Smooth.Flat
 import Mathlib.RingTheory.Spectrum.Prime.Chevalley
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite presentation descends along smooth faithfully flat extensions
 
-Let `R → A → B` be ring maps with `B` smooth and faithfully flat over `A`. If `B` is of finite
-presentation over `R`, then so is `A`. This is the algebraic core of the fact that being locally of
-finite presentation is local on the source for the smooth, hence the étale, topology.
+Let $`R \to A \to B` be ring maps with $`B` smooth and faithfully flat over $`A`. If $`B` is of
+finite presentation over $`R`, then so is $`A`. This is the algebraic core of the fact that being
+locally of finite presentation is local on the source for the smooth, hence the étale, topology.
 
-The proof needs no limit argument for flatness. By Mathlib's `Algebra.Smooth.exists_subalgebra_fg`,
-`B ≅ A ⊗[A₀] B₀` for a smooth algebra `B₀` over a finitely generated `ℤ`-subalgebra `A₀` of `A`.
-The image of `Spec B₀ → Spec A₀` is open, with closed complement `V(I)`, so a base change of `B₀`
-is faithfully flat exactly over the `A₀`-algebras in which `I` generates the unit ideal
-(`Ideal.faithfullyFlat_baseChange_iff_map_eq_top`). Since `B` is faithfully flat over `A`, there is
-an equation `∑ cᵢ kᵢ = 1` in `A` with `kᵢ ∈ I`. The `ℤ`-subalgebra `A₁ = A₀[cᵢ]` of `A` is finitely
-generated, hence of finite presentation over `ℤ`, and `B₁ = A₁ ⊗[A₀] B₀` is faithfully flat over
-`A₁` with `A ⊗[A₁] B₁ ≅ B`. Extending scalars to the finitely presented `R`-algebra
-`A' = R ⊗[ℤ] A₁`, which maps to `A`, gives a faithfully flat, finitely presented `A'`-algebra
-`T = A' ⊗[A₁] B₁` with `A ⊗[A'] T ≅ B`. As `B` is of finite presentation over `R`, it is so over
-`T`, and Mathlib's faithfully flat descent of finite presentation
-(`Algebra.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat`) shows that
-`A` is of finite presentation over `A'`, hence over `R`.
+The proof needs no limit argument for flatness. By Mathlib's
+{name}`Algebra.Smooth.exists_subalgebra_fg`, $`B \cong A \otimes_{A_0} B_0` for a smooth algebra
+$`B_0` over a finitely generated $`\mathbb{Z}`-subalgebra $`A_0` of $`A`. The image of
+$`\operatorname{Spec} B_0 \to \operatorname{Spec} A_0` is open, with closed complement $`V(I)`, so a
+base change of $`B_0` is faithfully flat exactly over the $`A_0`-algebras in which $`I` generates
+the unit ideal ({name}`Ideal.faithfullyFlat_baseChange_iff_map_eq_top`). Since $`B` is faithfully
+flat over $`A`, there is an equation $`\sum_i c_i k_i = 1` in $`A` with $`k_i \in I`. The
+$`\mathbb{Z}`-subalgebra $`A_1 = A_0[c_i]` of $`A` is finitely generated, hence of finite
+presentation over $`\mathbb{Z}`, and $`B_1 = A_1 \otimes_{A_0} B_0` is faithfully flat over $`A_1`
+with $`A \otimes_{A_1} B_1 \cong B`. Extending scalars to the finitely presented $`R`-algebra
+$`A' = R \otimes_{\mathbb{Z}} A_1`, which maps to $`A`, gives a faithfully flat, finitely presented
+$`A'`-algebra $`T = A' \otimes_{A_1} B_1` with $`A \otimes_{A'} T \cong B`. As $`B` is of finite
+presentation over $`R`, it is so over $`T`, and Mathlib's faithfully flat descent of finite
+presentation
+({name}`Algebra.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat`) shows
+that $`A` is of finite presentation over $`A'`, hence over $`R`.
 
 ## Main results
 
-* `Algebra.FinitePresentation.of_smooth_of_faithfullyFlat`: if `A → B` is smooth and faithfully
-  flat and `B` is of finite presentation over `R`, then `A` is of finite presentation over `R`.
+* {forward}`Algebra.FinitePresentation.of_smooth_of_faithfullyFlat`: if $`A \to B` is smooth and
+  faithfully flat and $`B` is of finite presentation over $`R`, then $`A` is of finite presentation
+  over $`R`.
 
 ## References
 
@@ -53,9 +60,9 @@ namespace Algebra.FinitePresentation
 variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra A B]
   [Algebra R B] [IsScalarTower R A B]
 
-/-- Let `B ≅ A ⊗[A₁] B₁` be the base change of a faithfully flat, finitely presented algebra `B₁`
-over a ring `A₁` of finite presentation over `ℤ`. If `B` is of finite presentation over `R`, then so
-is `A`. -/
+/-- Let $`B \cong A \otimes_{A_1} B_1` be the base change of a faithfully flat, finitely presented
+algebra {lean}`B₁` over a ring {lean}`A₁` of finite presentation over $`\mathbb{Z}`. If {lean}`B` is
+of finite presentation over {lean}`R`, then so is {lean}`A`. -/
 private theorem of_algEquiv_tensorProduct (A₁ B₁ : Type*) [CommRing A₁] [CommRing B₁]
     [Algebra A₁ A] [Algebra A₁ B₁] [FinitePresentation ℤ A₁] [FinitePresentation A₁ B₁]
     [Module.FaithfullyFlat A₁ B₁] [FinitePresentation R B] (e : B ≃ₐ[A] A ⊗[A₁] B₁) :
@@ -88,9 +95,9 @@ private theorem of_algEquiv_tensorProduct (A₁ B₁ : Type*) [CommRing A₁] [C
   have : FinitePresentation A' A := .of_finitePresentation_tensorProduct_of_faithfullyFlat T
   exact .trans R A' A
 
-/-- **Finite presentation descends along smooth faithfully flat extensions.** If `R → A → B` are
-ring maps with `B` smooth and faithfully flat over `A` and of finite presentation over `R`, then `A`
-is of finite presentation over `R`. -/
+/-- *Finite presentation descends along smooth faithfully flat extensions.* If $`R \to A \to B` are
+ring maps with {lean}`B` smooth and faithfully flat over {lean}`A` and of finite presentation over
+{lean}`R`, then {lean}`A` is of finite presentation over {lean}`R`. -/
 theorem of_smooth_of_faithfullyFlat [Smooth A B] [Module.FaithfullyFlat A B]
     [FinitePresentation R B] : FinitePresentation R A := by
   classical

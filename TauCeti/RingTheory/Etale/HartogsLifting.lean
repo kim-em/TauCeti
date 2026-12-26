@@ -13,56 +13,61 @@ import TauCeti.Algebra.Algebra.Hom
 import TauCeti.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Localization.Away.Basic
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting algebra maps from algebras étale over a punctured cover
 
-Let `C` be an `A`-algebra and `a, b ∈ A` such that the localizations `C_a` and `C_b` are formally
-étale over `A`. For instance, `C` may be the ring of sections of a finite étale cover of the
-punctured spectrum of a Noetherian local ring `A`, with `a, b` in the maximal ideal: as the
-punctured spectrum is quasi-compact, `C_a` and `C_b` are the rings of sections over `D(a)` and
-`D(b)`, so they are finite étale over `A_a` and `A_b`. Then `C` itself need not be étale over `A`,
-but `A`-algebra maps from `C` still lift uniquely along nilpotent thickenings `R → R ⧸ I` of any
-`A`-algebra `R` on which `a, b` is a weakly regular sequence, provided `a` is also regular on
-`R ⧸ I`:
+Let $`C` be an $`A`-algebra and $`a, b \in A` such that the localizations $`C_a` and $`C_b` are
+formally étale over $`A`. For instance, $`C` may be the ring of sections of a finite étale cover of
+the punctured spectrum of a Noetherian local ring $`A`, with $`a, b` in the maximal ideal: as the
+punctured spectrum is quasi-compact, $`C_a` and $`C_b` are the rings of sections over $`D(a)` and
+$`D(b)`, so they are finite étale over $`A_a` and $`A_b`. Then $`C` itself need not be étale over
+$`A`, but $`A`-algebra maps from $`C` still lift uniquely along nilpotent thickenings $`R \to R / I`
+of any $`A`-algebra $`R` on which $`a, b` is a weakly regular sequence, provided $`a` is also
+regular on $`R / I`:
 
-* over `D(a)` and over `D(b)` the map lifts uniquely, because `C_a` and `C_b` are formally étale;
-* the two lifts agree over `D(ab)` by uniqueness;
-* they glue to a map into `R` by the algebraic Hartogs principle: an element of `R_a` and an element
-  of `R_b` with the same image in `R_{ab}` come from a unique element of `R`
-  (`RingTheory.Sequence.IsWeaklyRegular.existsUnique_algebraMap_eq`);
-* as `a` is regular on `R ⧸ I`, the map `R ⧸ I → R_a ⧸ I R_a` is injective, so the glued map
-  reduces modulo `I` to the given map.
+* over $`D(a)` and over $`D(b)` the map lifts uniquely, because $`C_a` and $`C_b` are formally
+  étale;
+* the two lifts agree over $`D(ab)` by uniqueness;
+* they glue to a map into $`R` by the algebraic Hartogs principle: an element of $`R_a` and an
+  element of $`R_b` with the same image in $`R_{ab}` come from a unique element of $`R`
+  ({name}`RingTheory.Sequence.IsWeaklyRegular.existsUnique_algebraMap_eq`);
+* as $`a` is regular on $`R / I`, the map $`R / I \to R_a / I R_a` is injective, so the glued map
+  reduces modulo $`I` to the given map.
 
-Passing to the limit, if `R` is `J`-adically complete and `a, b` is weakly regular on every
-`R ⧸ J ^ (n + 1)`, then every `A`-algebra map `C → R ⧸ J` lifts uniquely to `C → R`.
+Passing to the limit, if $`R` is $`J`-adically complete and $`a, b` is weakly regular on every
+$`R / J^{n + 1}`, then every $`A`-algebra map $`C \to R / J` lifts uniquely to $`C \to R`.
 
-This gives an algebraic route to the case of the local Lefschetz extension theorem (Stacks,
-Lemma 58.20.7 (0BLM)) where `A` is complete along a nonzerodivisor `f` in its maximal ideal and
-`A ⧸ f A` has depth at least two. Stacks proves 0BLM in general through full faithfulness of
+This gives an algebraic route to the case of the local Lefschetz extension theorem (Stacks, Lemma
+58.20.7 (0BLM)) where $`A` is complete along a nonzerodivisor $`f` in its maximal ideal and
+$`A / f A` has depth at least two. Stacks proves 0BLM in general through full faithfulness of
 restriction to the hypersurface section, which uses local cohomology and the theorem on formal
-functions (Tags 0BM6 and 0EKS); in this case the elementary lifting above replaces that step.
-Then `C` is the ring of sections of a finite étale cover `V` of the punctured spectrum `U` of `A`,
-and `R` is a finite flat `A`-algebra with `J = f R`. A pair `a, b` in the maximal ideal which is
-weakly regular on every `A ⧸ f ^ (n + 1) A` is, by flatness, weakly regular on every
-`R ⧸ J ^ (n + 1)`. Morphisms over `U` into `V` from the part of `Spec (R ⧸ J ^ (n + 1))` over `U`
-are then the `A`-algebra maps `C → R ⧸ J ^ (n + 1)`, so the theorem extends a morphism into `V`
-from the part of the hypersurface section `f = 0` over `U` uniquely to the part of `Spec R` over
-`U`.
+functions (Tags 0BM6 and 0EKS); in this case the elementary lifting above replaces that step. Then
+$`C` is the ring of sections of a finite étale cover $`V` of the punctured spectrum $`U` of $`A`,
+and $`R` is a finite flat $`A`-algebra with $`J = f R`. A pair $`a, b` in the maximal ideal which is
+weakly regular on every $`A / f^{n + 1} A` is, by flatness, weakly regular on every
+$`R / J^{n + 1}`. Morphisms over $`U` into $`V` from the part of
+$`\operatorname{Spec} (R / J^{n + 1})` over $`U` are then the $`A`-algebra maps
+$`C \to R / J^{n + 1}`, so the theorem extends a morphism into $`V` from the part of the
+hypersurface section $`f = 0` over $`U` uniquely to the part of $`\operatorname{Spec} R` over $`U`.
 
 ## Main results
 
-* `TauCeti.Algebra.existsUnique_lift_of_isUnit`: if `C_c` is formally étale over `A` for some
-  `c : C`, then `A`-algebra maps `g : C → T ⧸ J` with `g c` a unit lift uniquely along nilpotent
-  ideals `J`.
-* `RingTheory.Sequence.IsWeaklyRegular.existsUnique_lift`: if `C_a` and `C_b` are formally étale
-  over `A` and `a, b` is weakly regular on `R`, then `A`-algebra maps `C → R ⧸ I` lift uniquely to
-  `C → R` for every nilpotent ideal `I` with `a` regular on `R ⧸ I`.
-* `Ideal.existsUnique_lift_of_isAdicComplete`: if `C_a` and `C_b` are formally étale
-  over `A`, `R` is `J`-adically complete and `a, b` is weakly regular on `R ⧸ J ^ (n + 1)` for
-  every `n`, then `A`-algebra maps `C → R ⧸ J` lift uniquely to `C → R`.
-* `AlgHom.existsUnique_lift_of_isAdicComplete`: the same for a surjection `R → R₀` of
-  `A`-algebras in place of `R → R ⧸ J`, with `J` its kernel.
+* {forward}`TauCeti.Algebra.existsUnique_lift_of_isUnit`: if $`C_c` is formally étale over $`A` for
+  some $`c : C`, then $`A`-algebra maps $`g : C \to T / J` with $`g(c)` a unit lift uniquely along
+  nilpotent ideals $`J`.
+* {forward}`RingTheory.Sequence.IsWeaklyRegular.existsUnique_lift`: if $`C_a` and $`C_b` are
+  formally étale over $`A` and $`a, b` is weakly regular on $`R`, then $`A`-algebra maps
+  $`C \to R / I` lift uniquely to $`C \to R` for every nilpotent ideal $`I` with $`a` regular on
+  $`R / I`.
+* {forward}`Ideal.existsUnique_lift_of_isAdicComplete`: if $`C_a` and $`C_b` are formally étale
+  over $`A`, $`R` is $`J`-adically complete and $`a, b` is weakly regular on $`R / J^{n + 1}` for
+  every $`n`, then $`A`-algebra maps $`C \to R / J` lift uniquely to $`C \to R`.
+* {forward}`AlgHom.existsUnique_lift_of_isAdicComplete`: the same for a surjection $`R \to R_0` of
+  $`A`-algebras in place of $`R \to R / J`, with $`J` its kernel.
 
 ## References
 
@@ -70,13 +75,18 @@ from the part of the hypersurface section `f = 0` over `U` uniquely to the part 
   extension theorem.
 * [Stacks Project, Lemma 31.5.11](https://stacks.math.columbia.edu/tag/0E9I), extension of sections
   across a closed subset of depth at least two.
-* The proof route (local lifts over `D(a)` and `D(b)` by formal étaleness, Hartogs gluing across
+* The proof route (local lifts over $`D(a)` and $`D(b)` by formal étaleness, Hartogs gluing across
   the regular pair, and passage to the adic limit) follows T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Purity/FormalEtaleLift.lean` (`exists_algHom_lift_of_regular_pair` and
-  `exists_algHom_lift_of_isAdicComplete`), used there for the complete case of 0BLM in
-  `lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean`.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Purity/FormalEtaleLift.lean][FormalEtaleLift] (the source's lemma on lifting
+  algebra maps across a regular pair and the source's lemma on lifting algebra maps to an adically
+  complete ring), used there for the complete case of 0BLM in
+  [lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean][HypersurfaceLiftingComplete].
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[FormalEtaleLift]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/FormalEtaleLift.lean
+[HypersurfaceLiftingComplete]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean
 -/
 
 public section
@@ -87,9 +97,9 @@ variable {A R C : Type*} [CommRing A] [CommRing R] [Algebra A R] [CommRing C] [A
 
 namespace TauCeti.Algebra
 
-/-- **Lifting where `c` is a unit.** If `C_c` is formally étale over `A` for some `c : C`, then
-every `A`-algebra map `g : C → T ⧸ J`, where `g c` is a unit and `J` is a nilpotent ideal, lifts
-uniquely to an `A`-algebra map `C → T`. -/
+/-- *Lifting where {lean}`c` is a unit.* If $`C_c` is formally étale over {lean}`A` for some
+$`c : C`, then every {lean}`A`-algebra map $`g : C \to T / J`, where {lean}`g c` is a unit and
+{lean}`J` is a nilpotent ideal, lifts uniquely to an {lean}`A`-algebra map $`C \to T`. -/
 theorem existsUnique_lift_of_isUnit (c : C) [Algebra.FormallyEtale A (Localization.Away c)]
     {T : Type*} [CommRing T] [Algebra A T] (J : Ideal T) (hJ : IsNilpotent J)
     (g : C →ₐ[A] T ⧸ J) (hc : IsUnit (g c)) :
@@ -117,9 +127,10 @@ theorem existsUnique_lift_of_isUnit (c : C) [Algebra.FormallyEtale A (Localizati
       rw [AlgHom.comp_assoc, hf', hf, hg']
     exact IsLocalization.algHom_ext (Submonoid.powers c) h
 
-/-- **Lifting over `D(x)`.** Let `ι : R → S` be an `A`-algebra map sending `x` to a unit. If
-`C_x` is formally étale over `A` and `I` is a nilpotent ideal of `R`, then the image in `S ⧸ I S`
-of an `A`-algebra map `g : C → R ⧸ I` lifts uniquely to an `A`-algebra map `C → S`. -/
+/-- *Lifting over $`D(x)`.* Let $`\iota : R \to S` be an {lean}`A`-algebra map sending {lean}`x` to
+a unit. If $`C_x` is formally étale over {lean}`A` and {lean}`I` is a nilpotent ideal of {lean}`R`,
+then the image in $`S / I S` of an {lean}`A`-algebra map $`g : C \to R / I` lifts uniquely to an
+{lean}`A`-algebra map $`C \to S`. -/
 private lemma existsUnique_lift_quotientMapₐ {x : A}
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C x))] {S : Type*} [CommRing S]
     [Algebra A S] (ι : R →ₐ[A] S) (hx : IsUnit (ι (algebraMap A R x))) {I : Ideal R}
@@ -131,9 +142,10 @@ private lemma existsUnique_lift_quotientMapₐ {x : A}
       rw [AlgHom.commutes, IsScalarTower.algebraMap_apply A S (S ⧸ _), ← ι.commutes]
       exact hx.map _)
 
-/-- The gluing step of `RingTheory.Sequence.IsWeaklyRegular.existsUnique_lift`: a lift `fa` of `g`
-over `D(a)` takes values in `R`. Indeed, `g` also lifts over `D(b)`, the two lifts agree over
-`D(ab)` by uniqueness, and their values glue across the weakly regular sequence `a, b`. -/
+/-- The gluing step of {forward}`RingTheory.Sequence.IsWeaklyRegular.existsUnique_lift`: a lift
+{lean}`fa` of {lean}`g` over $`D(a)` takes values in {lean}`R`. Indeed, {lean}`g` also lifts over
+$`D(b)`, the two lifts agree over $`D(ab)` by uniqueness, and their values glue across the weakly
+regular sequence $`a, b`. -/
 private lemma mem_range_of_lift_away {a b : A}
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C a))]
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C b))]
@@ -189,10 +201,11 @@ namespace RingTheory.Sequence.IsWeaklyRegular
 
 open TauCeti.Algebra
 
-/-- **Lifting across a weakly regular sequence.** Let `a, b ∈ A` be such that `C_a` and `C_b` are
-formally étale over `A`, and let `R` be an `A`-algebra on which `a, b` is a weakly regular
-sequence. If `I` is a nilpotent ideal of `R` with `a` regular on `R ⧸ I`, then every `A`-algebra
-map `C → R ⧸ I` lifts uniquely to an `A`-algebra map `C → R`. -/
+/-- *Lifting across a weakly regular sequence.* Let $`a, b \in A` be such that $`C_a` and $`C_b` are
+formally étale over {lean}`A`, and let {lean}`R` be an {lean}`A`-algebra on which $`a, b` is a
+weakly regular sequence. If {lean}`I` is a nilpotent ideal of {lean}`R` with {lean}`a` regular on
+$`R / I`, then every {lean}`A`-algebra map $`C \to R / I` lifts uniquely to an {lean}`A`-algebra map
+$`C \to R`. -/
 theorem existsUnique_lift {a b : A}
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C a))]
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C b))]
@@ -243,8 +256,8 @@ end RingTheory.Sequence.IsWeaklyRegular
 
 namespace TauCeti.Algebra
 
-/-- The finite levels of `Ideal.existsUnique_lift_of_isAdicComplete`: an `A`-algebra map
-`C → R ⧸ J` lifts uniquely to `C → R ⧸ J ^ (n + 1)`, as `J ⧸ J ^ (n + 1)` is nilpotent. -/
+/-- The finite levels of {forward}`Ideal.existsUnique_lift_of_isAdicComplete`: an {lean}`A`-algebra
+map $`C \to R / J` lifts uniquely to $`C \to R / J^{n + 1}`, as $`J / J^{n + 1}` is nilpotent. -/
 private lemma existsUnique_lift_pow {a b : A}
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C a))]
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C b))]
@@ -282,10 +295,10 @@ namespace Ideal
 
 open TauCeti.Algebra
 
-/-- **Lifting to a complete algebra.** Let `a, b ∈ A` be such that `C_a` and `C_b` are formally
-étale over `A`, and let `R` be an `A`-algebra which is complete along an ideal `J`, such that `a, b`
-is a weakly regular sequence on `R ⧸ J ^ (n + 1)` for every `n`. Then every `A`-algebra map
-`C → R ⧸ J` lifts uniquely to an `A`-algebra map `C → R`. -/
+/-- *Lifting to a complete algebra.* Let $`a, b \in A` be such that $`C_a` and $`C_b` are formally
+étale over {lean}`A`, and let {lean}`R` be an {lean}`A`-algebra which is complete along an ideal
+{lean}`J`, such that $`a, b` is a weakly regular sequence on $`R / J^{n + 1}` for every $`n`. Then
+every {lean}`A`-algebra map $`C \to R / J` lifts uniquely to an {lean}`A`-algebra map $`C \to R`. -/
 theorem existsUnique_lift_of_isAdicComplete {a b : A}
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C a))]
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C b))]
@@ -326,11 +339,11 @@ end Ideal
 
 namespace AlgHom
 
-/-- **Lifting along a surjection with complete kernel.** Let `a, b ∈ A` be such that `C_a` and
-`C_b` are formally étale over `A`, and let `q : R → R₀` be a surjective map of `A`-algebras such
-that `R` is complete along its kernel `J` and `a, b` is a weakly regular sequence on
-`R ⧸ J ^ (n + 1)` for every `n`. Then every `A`-algebra map `C → R₀` lifts uniquely through `q`
-to an `A`-algebra map `C → R`. -/
+/-- *Lifting along a surjection with complete kernel.* Let $`a, b \in A` be such that $`C_a` and
+$`C_b` are formally étale over {lean}`A`, and let $`q : R \to R_0` be a surjective map of
+{lean}`A`-algebras such that {lean}`R` is complete along its kernel $`J` and $`a, b` is a weakly
+regular sequence on $`R / J^{n + 1}` for every $`n`. Then every {lean}`A`-algebra map $`C \to R_0`
+lifts uniquely through {lean}`q` to an {lean}`A`-algebra map $`C \to R`. -/
 theorem existsUnique_lift_of_isAdicComplete {a b : A}
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C a))]
     [Algebra.FormallyEtale A (Localization.Away (algebraMap A C b))] {R₀ : Type*} [CommRing R₀]

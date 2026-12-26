@@ -14,28 +14,33 @@ import Mathlib.RingTheory.Unramified.LocalStructure
 import TauCeti.RingTheory.Etale.Normal
 import TauCeti.RingTheory.QuasiFinite.Basic
 import TauCeti.RingTheory.Valuation.ValuationRing.Criterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation rings along étale maps
 
-Let `R` be a valuation ring. For an étale `R`-algebra `S` and a prime `q` of `S`, the local ring
-`S_q` is again a valuation ring. The ind-étale counterpart, which covers the henselization of a
-valuation ring, is `TauCeti.Algebra.IndEtale.valuationRing_of_isLocalRing`.
+Let $`R` be a valuation ring. For an étale $`R`-algebra $`S` and a prime $`q` of $`S`, the local
+ring $`S_q` is again a valuation ring. The ind-étale counterpart, which covers the henselization of
+a valuation ring, is
+{name (scope := "TauCeti.RingTheory.Etale.IndEtale.ValuationRing")}`TauCeti.Algebra.IndEtale.valuationRing_of_isLocalRing`.
 
-The statement comes from a criterion (`ValuationRing.of_isAlgebraic`): an integrally closed local
-domain into which `R` maps injectively, and which is algebraic over `R`, is a valuation ring. The
-local ring `S_q` is integrally closed because a valuation ring is integrally closed and normality
-ascends along étale maps
-(`TauCeti.Algebra.Etale.isIntegrallyClosed_localization_atPrime_of_isIntegrallyClosed`). It is
-algebraic over `R` because étale algebras are quasi-finite (`Algebra.QuasiFinite.isAlgebraic`), and
-`R` maps into it injectively because it is flat over the domain `R` and nonzero.
+The statement comes from a criterion ({name}`ValuationRing.of_isAlgebraic`): an integrally closed
+local domain into which $`R` maps injectively, and which is algebraic over $`R`, is a valuation
+ring. The local ring $`S_q` is integrally closed because a valuation ring is integrally closed and
+normality ascends along étale maps
+({name}`TauCeti.Algebra.Etale.isIntegrallyClosed_localization_atPrime_of_isIntegrallyClosed`). It is
+algebraic over $`R` because étale algebras are quasi-finite
+({name}`Algebra.QuasiFinite.isAlgebraic`), and $`R` maps into it injectively because it is flat over
+the domain $`R` and nonzero.
 
-The value group of `S_q` is not compared with that of `R` here.
+The value group of $`S_q` is not compared with that of $`R` here.
 
 ## Main results
 
-* `TauCeti.Algebra.Etale.valuationRing_localization_atPrime`: the local rings of an étale algebra
-  over a valuation ring are valuation rings.
+* {forward}`TauCeti.Algebra.Etale.valuationRing_localization_atPrime`: the local rings of an étale
+  algebra over a valuation ring are valuation rings.
 
 ## References
 
@@ -51,10 +56,10 @@ variable (R : Type*) {S : Type*} [CommRing R] [IsDomain R] [ValuationRing R] [Co
   [Algebra R S] [_root_.Algebra.Etale R S]
 
 include R in
-/-- **The local rings of an étale algebra over a valuation ring are valuation rings.** Let `R` be
-a valuation ring and `S` an étale `R`-algebra. For every prime `q` of `S`, the local ring `S_q` is
-a valuation ring. It is a domain by
-`TauCeti.Algebra.Etale.isDomain_localization_atPrime_of_isIntegrallyClosed`. -/
+/-- *The local rings of an étale algebra over a valuation ring are valuation rings.* Let {lean}`R`
+be a valuation ring and {lean}`S` an étale {lean}`R`-algebra. For every prime {lean}`q` of
+{lean}`S`, the local ring $`S_q` is a valuation ring. It is a domain by
+{name}`TauCeti.Algebra.Etale.isDomain_localization_atPrime_of_isIntegrallyClosed`. -/
 @[stacks 0ASJ "valuation ring part, at every prime"]
 theorem valuationRing_localization_atPrime (q : Ideal S) [q.IsPrime]
     [IsDomain (Localization.AtPrime q)] : ValuationRing (Localization.AtPrime q) :=

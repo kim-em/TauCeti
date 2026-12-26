@@ -28,38 +28,39 @@ $`A`-modules, indexed by $`n : \mathbb{N}`, with two properties:
 
 Then $`H^n(M) = 0` as soon as $`I` contains a weakly $`M`-regular sequence of length greater than
 $`n`. The proof is an induction on $`n` that uses the elements of the sequence one after the other:
-if `rs = r :: rs'`, then `rs'` is weakly regular on $`M / r M`, so $`H^m(M / r M) = 0` for $`m < n`
-by induction, hence $`r` is regular on $`H^n(M)`; as every element of $`H^n(M)` is killed by a power
-of $`r`, $`H^n(M) = 0`.
+if $`\mathit{rs} = r :: \mathit{rs}'`, then $`\mathit{rs}'` is weakly regular on $`M / r M`, so
+$`H^m(M / r M) = 0` for $`m < n` by induction, hence $`r` is regular on $`H^n(M)`; as every element
+of $`H^n(M)` is killed by a power of $`r`, $`H^n(M) = 0`.
 
 No functoriality, exactness, finiteness or Noetherian hypothesis is needed. The families $`H` of
 interest are the groups $`\operatorname{Ext}^n(A / I, -)` and the local cohomology groups
 $`H^n_I(-)` (for the latter, over a Noetherian ring, Tau Ceti has
-`localCohomology.isZero_obj_of_lt_depth`), and relative cohomology groups of functors on rings,
-computed through modules over $`A`, for which no long exact sequence in the module variable is
-available a priori. Over a Noetherian ring and for a finite module, the existence of the regular
-sequence follows from a bound on the depth {name}`Ideal.depth`, through
-{name}`Ideal.exists_isWeaklyRegular_of_le_depth`; this gives the vanishing below the depth.
+{name (scope := "TauCeti.RingTheory.Depth.LocalCohomology")}`localCohomology.isZero_obj_of_lt_depth`),
+and relative cohomology groups of functors on rings, computed through modules over $`A`, for which
+no long exact sequence in the module variable is available a priori. Over a Noetherian ring and for
+a finite module, the existence of the regular sequence follows from a bound on the depth
+{name}`Ideal.depth`, through {name}`Ideal.exists_isWeaklyRegular_of_le_depth`; this gives the
+vanishing below the depth.
 
 ## Main results
 
-* {forward}`RingTheory.Sequence.IsWeaklyRegular.subsingleton_of_lt_length`: if `rs` is weakly
-  $`M`-regular and longer than $`n`, and the two properties hold for the elements of `rs`, then
-  $`H^n(M) = 0`.
+* {forward}`RingTheory.Sequence.IsWeaklyRegular.subsingleton_of_lt_length`: if $`\mathit{rs}` is
+  weakly $`M`-regular and longer than $`n`, and the two properties hold for the elements of
+  $`\mathit{rs}`, then $`H^n(M) = 0`.
 * {forward}`Ideal.subsingleton_of_isWeaklyRegular`: the same with the properties stated for the
   elements of an ideal $`I` containing the sequence.
 * {forward}`Ideal.subsingleton_of_lt_depth`: over a Noetherian ring, $`H^n(M) = 0` for a finite
-  module $`M` and every `n < I.depth M`.
+  module $`M` and every $`n < \operatorname{depth}_I(M)`.
 * {forward}`Ideal.subsingleton_of_sub_mem_of_flat_aeval`: under the torsion and regularity
   hypotheses of {forward}`Ideal.subsingleton_of_isWeaklyRegular`, if $`I` contains the coordinate
   differences $`x(\operatorname{castAdd}(d, i)) - x(\operatorname{natAdd}(d, i))` for a flat
-  evaluation `aeval x`, then $`H^n(A) = 0` for every $`n < d`.
+  evaluation {name}`MvPolynomial.aeval` $`x`, then $`H^n(A) = 0` for every $`n < d`.
 
 ## References
 
-* This result corresponds to `New.Variety.depth_vanishing` and
-  `New.Variety.DepthVanishing.subsingleton_of_isWeaklyRegular` in the file
-  `Lib/Cohomology/Hodge/DepthVanishing` of the folder `grh` of https://github.com/lsernau/grh-lean
+* This result corresponds to the source's depth-vanishing theorem and
+  the source's vanishing lemma for weakly regular sequences in the file
+  Lib/Cohomology/Hodge/DepthVanishing of the folder grh of https://github.com/lsernau/grh-lean
   at commit 72fead102f663d5c7a407964a13dc0cf9d977207, whose route (induction on $`n`, using the
   elements of the regular sequence one after the other) is followed here. In the statements
   here, the regularity hypothesis is required only for the elements of $`I` (resp. of the
@@ -68,10 +69,10 @@ sequence follows from a bound on the depth {name}`Ideal.depth`, through
 * For the classical case $`H = \operatorname{Ext}(A / I, -)`: H. Matsumura, _Commutative Ring
   Theory_, Theorem 16.6; for local cohomology: [Stacks Project, Lemma
   47.11.1](https://stacks.math.columbia.edu/tag/0AVZ).
-* {forward}`Ideal.subsingleton_of_sub_mem_of_flat_aeval` is adapted from
-  `New.Variety.hodge_vanishing_along_diagonal` in `src/Lib/Cohomology/Hodge/DepthVanishing.lean` of
-  https://github.com/lsernau/grh-lean at commit `cf8d57980d503952316f62ee86a46790e7d60e8c`
-  (Apache 2.0, Copyright 2026 Anthropic, PBC).
+* {forward}`Ideal.subsingleton_of_sub_mem_of_flat_aeval` is adapted from the source's theorem on
+  Hodge vanishing along the diagonal in src/Lib/Cohomology/Hodge/DepthVanishing.lean of
+  https://github.com/lsernau/grh-lean at commit cf8d57980d503952316f62ee86a46790e7d60e8c (Apache
+  2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -134,8 +135,8 @@ theorem subsingleton_of_isWeaklyRegular (I : Ideal A) (H : ℕ → ModuleCat.{v}
 an ideal, and {lean}`H : ℕ → ModuleCat A → ModuleCat A` a family of maps such that every element of
 every $`H^n(N)` is killed by a power of each element of {lean}`I`, and an element $`r \in I` regular
 on $`N` is regular on $`H^n(N)` whenever $`H^m(N / r N) = 0` for all $`m < n`. Then $`H^n(M) = 0`
-for every {lean}`n < I.depth M`; in particular $`H^n(M) = 0` for all {lean}`n` when `I M = M`. For a
-local ring and its maximal ideal, {lean}`I.depth M` is `IsLocalRing.depth M`. -/
+for every {lean}`n < I.depth M`; in particular $`H^n(M) = 0` for all {lean}`n` when $`I M = M`. For
+a local ring and its maximal ideal, {lean}`I.depth M` is {name}`IsLocalRing.depth` of $`M`. -/
 theorem subsingleton_of_lt_depth [IsNoetherianRing A] [Small.{v} A] (I : Ideal A)
     (H : ℕ → ModuleCat.{v} A → ModuleCat.{w} A)
     (htors : ∀ r ∈ I, ∀ n N (x : H n N), ∃ k : ℕ, r ^ k • x = 0)

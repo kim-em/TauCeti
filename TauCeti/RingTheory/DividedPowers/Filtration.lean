@@ -12,14 +12,16 @@ public import Mathlib.Algebra.Module.Torsion.Field
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.FiniteType
 
+set_option doc.verso true
+
 /-!
 # The integral degree filtration of one root factor
 
-For an element `x` of an associative rational algebra, the integral span of
-`1, x, x²/2!, …, xⁿ/n!` is its divided-power degree stage. These stages exhaust the integral
+For an element $`x` of an associative rational algebra, the integral span of
+$`1, x, x^2/2!, \ldots, x^n/n!` is its divided-power degree stage. These stages exhaust the integral
 divided-power lattice and multiply with additive degree bounds. Each stage is finite free.
-If the divided powers up to degree `n` are integrally independent, the stage has a displayed
-basis of rank `n + 1`.
+If the divided powers up to degree $`n` are integrally independent, the stage has a displayed
+basis of rank $`n + 1`.
 
 These are the finite root-factor stages used in a filtered integral triangular factorization
 of an enveloping algebra. No nilpotence or commutativity of the ambient algebra is required.
@@ -29,8 +31,8 @@ its integral stages contain the factorial denominators prescribed by divided pow
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -41,7 +43,7 @@ open Submodule
 
 variable {A : Type*} [Ring A] [Algebra ℚ A]
 
-/-- The integral span of the divided powers of `x` of degree at most `n`. -/
+/-- The integral span of the divided powers of {lean}`x` of degree at most {lean}`n`. -/
 noncomputable def dividedPowerFiltration (x : A) (n : ℕ) : Submodule ℤ A :=
   span ℤ (Set.range fun k : Fin (n + 1) => dividedPower k.val x)
 
@@ -134,7 +136,7 @@ section Independent
 
 variable (x : A)
 
-/-- Integrally independent divided powers up to degree `n` form a basis of that stage. -/
+/-- Integrally independent divided powers up to degree {lean}`n` form a basis of that stage. -/
 noncomputable def dividedPowerFiltrationBasis (n : ℕ)
     (h : LinearIndependent ℤ (fun k : Fin (n + 1) => dividedPower k.val x)) :
     Module.Basis (Fin (n + 1)) ℤ (dividedPowerFiltration x n) :=
@@ -147,7 +149,7 @@ noncomputable def dividedPowerFiltrationBasis (n : ℕ)
     (dividedPowerFiltrationBasis x n h k : A) = dividedPower k.val x :=
   Module.Basis.coe_span_apply _ _
 
-/-- Independence through degree `n` gives the integral stage rank `n + 1`. -/
+/-- Independence through degree {lean}`n` gives the integral stage rank $`n + 1`. -/
 @[simp] theorem finrank_dividedPowerFiltration (n : ℕ)
     (h : LinearIndependent ℤ (fun k : Fin (n + 1) => dividedPower k.val x)) :
     Module.finrank ℤ (dividedPowerFiltration x n) = n + 1 := by

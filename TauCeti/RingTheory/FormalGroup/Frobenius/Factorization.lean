@@ -10,23 +10,25 @@ public import TauCeti.RingTheory.FormalGroup.Height.Basic
 import TauCeti.RingTheory.FormalGroup.BaseChange
 import TauCeti.RingTheory.PowerSeries.Expand
 
+set_option doc.verso true
+
 /-!
 # Iterated Frobenius factorization
 
-A nonzero homomorphism of one-dimensional formal groups over a field of characteristic `p`
-factors as relative Frobenius iterated `h` times followed by an isomorphism. The integer `h` is
-characterized by the order `p ^ h` of its underlying series. For this fixed exponent the
+A nonzero homomorphism of one-dimensional formal groups over a field of characteristic $`p`
+factors as relative Frobenius iterated $`h` times followed by an isomorphism. The integer $`h` is
+characterized by the order $`p^h` of its underlying series. For this fixed exponent the
 isomorphism is unique, and its coefficients are those of the original homomorphism in degrees
-divisible by `p ^ h`.
+divisible by $`p^h`.
 
 This separates the inseparable part of a homomorphism from its invertible coordinate, as used
 in the classification of formal groups of finite height. No perfectness or commutativity
-hypothesis is needed for this factorization. Applied to multiplication by `p`, it identifies
+hypothesis is needed for this factorization. Applied to multiplication by $`p`, it identifies
 a finite-height commutative group with its height-fold coefficient Frobenius twist.
 
 ## References
 
-* J. Silverman, *The Arithmetic of Elliptic Curves*, IV.7, Proposition 7.2.
+* J. Silverman, _The Arithmetic of Elliptic Curves_, IV.7, Proposition 7.2.
 -/
 
 public section
@@ -38,7 +40,7 @@ section Ring
 variable {R : Type*} [CommRing R] {p : ℕ} [Fact p.Prime] [CharP R p]
     {F G : FormalGroup R}
 
-/-- The factor's coefficients are selected from the original series at multiples of `p ^ h`. -/
+/-- The factor's coefficients are selected from the original series at multiples of $`p^h`. -/
 theorem coeff_of_comp_iterateFrobeniusHom_eq (f : FormalGroupHom F G) (h : ℕ)
     (g : FormalGroupHom (F.map (iterateFrobenius R p h)) G)
     (hg : g.comp (F.iterateFrobeniusHom p h) = f) (n : ℕ) :
@@ -52,7 +54,7 @@ end Ring
 variable {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
     {F G : FormalGroup K}
 
-/-- A homomorphism of order `p ^ h` factors through the `h`-fold relative Frobenius,
+/-- A homomorphism of order $`p^h` factors through the {lean}`h`-fold relative Frobenius,
 with a nonzero linear coefficient in its remaining factor. -/
 private theorem exists_comp_iterateFrobeniusHom_of_order (f : FormalGroupHom F G) (h : ℕ)
     (hf : f.toPowerSeries.order = (p ^ h : ℕ)) :
@@ -96,8 +98,8 @@ private theorem exists_comp_iterateFrobeniusHom_of_order (f : FormalGroupHom F G
     simpa only [pow_succ', PowerSeries.expand_mul p hp.ne_zero (p ^ h)
       (pow_ne_zero h hp.ne_zero), he] using hexp
 
-/-- The invertible factor remaining after removing `h` relative Frobenius factors from a
-homomorphism of order `p ^ h`. -/
+/-- The invertible factor remaining after removing {lean}`h` relative Frobenius factors from a
+homomorphism of order $`p^h`. -/
 noncomputable def iterateFrobeniusIso (f : FormalGroupHom F G) (h : ℕ)
     (hf : f.toPowerSeries.order = (p ^ h : ℕ)) :
     FormalGroupIso (F.map (iterateFrobenius K p h)) G :=
@@ -112,7 +114,7 @@ theorem iterateFrobeniusIso_comp_iterateFrobeniusHom (f : FormalGroupHom F G) (h
   simpa only [iterateFrobeniusIso, toIso_toHom] using
     (f.exists_comp_iterateFrobeniusHom_of_order h hf).choose_spec.2
 
-/-- The invertible factor selects the coefficients in degrees divisible by `p ^ h`. -/
+/-- The invertible factor selects the coefficients in degrees divisible by $`p^h`. -/
 @[simp]
 theorem coeff_iterateFrobeniusIso (f : FormalGroupHom F G) (h : ℕ)
     (hf : f.toPowerSeries.order = (p ^ h : ℕ)) (n : ℕ) :
@@ -121,7 +123,7 @@ theorem coeff_iterateFrobeniusIso (f : FormalGroupHom F G) (h : ℕ)
   f.coeff_of_comp_iterateFrobeniusHom_eq h _
     (f.iterateFrobeniusIso_comp_iterateFrobeniusHom h hf) n
 
-/-- For a specified order `p ^ h`, the remaining factor is a unique isomorphism. -/
+/-- For a specified order $`p^h`, the remaining factor is a unique isomorphism. -/
 theorem existsUnique_iso_comp_iterateFrobeniusHom_of_order (f : FormalGroupHom F G) (h : ℕ)
     (hf : f.toPowerSeries.order = (p ^ h : ℕ)) :
     ∃! g : FormalGroupIso (F.map (iterateFrobenius K p h)) G,
@@ -134,7 +136,7 @@ theorem existsUnique_iso_comp_iterateFrobeniusHom_of_order (f : FormalGroupHom F
   rw [coeff_iterateFrobeniusIso]
   exact f.coeff_of_comp_iterateFrobeniusHom_eq h a.toHom ha n
 
-/-- Every nonzero formal group homomorphism over a characteristic-`p` field is an iterated
+/-- Every nonzero formal group homomorphism over a characteristic-{lean}`p` field is an iterated
 relative Frobenius followed by an isomorphism. -/
 theorem exists_iso_comp_iterateFrobeniusHom (f : FormalGroupHom F G)
     (hf : f.toPowerSeries ≠ 0) :
@@ -154,13 +156,14 @@ variable {K : Type*} [Field K] (F : FormalGroup K) [F.IsComm]
     {p : ℕ} [Fact p.Prime] [CharP K p]
 
 /-- The isomorphism from the height-fold coefficient Frobenius twist back to a finite-height
-formal group, obtained by factoring its `p`-series. -/
+formal group, obtained by factoring its {lean}`p`-series. -/
 noncomputable def heightFrobeniusIso {h : ℕ} (hh : F.height p = h) :
     TauCeti.FormalGroupIso (F.map (iterateFrobenius K p h)) F :=
   (F.nsmulHom p).iterateFrobeniusIso h
     (by simpa only [nsmulHom_toPowerSeries] using F.height_eq_natCast_iff.mp hh)
 
-/-- The height factor selects coefficients of the `p`-series in degrees divisible by `p ^ h`. -/
+/-- The height factor selects coefficients of the {lean}`p`-series in degrees divisible by $`p^h`.
+-/
 @[simp]
 theorem coeff_heightFrobeniusIso {h : ℕ} (hh : F.height p = h) (n : ℕ) :
     PowerSeries.coeff n (F.heightFrobeniusIso hh).toHom.toPowerSeries =
@@ -168,15 +171,16 @@ theorem coeff_heightFrobeniusIso {h : ℕ} (hh : F.height p = h) (n : ℕ) :
   simp only [heightFrobeniusIso, TauCeti.FormalGroupHom.coeff_iterateFrobeniusIso,
     nsmulHom_toPowerSeries]
 
-/-- The height factor composed with the height-fold relative Frobenius is the `p`-series. -/
+/-- The height factor composed with the height-fold relative Frobenius is the {lean}`p`-series. -/
 @[simp]
 theorem heightFrobeniusIso_comp_iterateFrobeniusHom {h : ℕ} (hh : F.height p = h) :
     (F.heightFrobeniusIso hh).toHom.comp (F.iterateFrobeniusHom p h) = F.nsmulHom p := by
   simp only [heightFrobeniusIso,
     TauCeti.FormalGroupHom.iterateFrobeniusIso_comp_iterateFrobeniusHom]
 
-/-- For a formal group of finite height `h`, `[p]_F(f) = ψ(f^(p^h))` for every series `f` with
-zero constant coefficient, where `ψ` is the height factor `FormalGroup.heightFrobeniusIso`. -/
+/-- For a formal group of finite height {lean}`h`, $`[p]_F(f) = \psi(f^{p^h})` for every series
+{lean}`f` with zero constant coefficient, where $`\psi` is the height factor
+{name}`FormalGroup.heightFrobeniusIso`. -/
 theorem subst_nsmulSeries_eq_subst_pow_heightFrobeniusIso {h : ℕ} (hh : F.height p = h)
     {f : PowerSeries K} (hf : PowerSeries.constantCoeff f = 0) :
     PowerSeries.subst f (F.nsmulSeries p) =
@@ -190,8 +194,8 @@ theorem subst_nsmulSeries_eq_subst_pow_heightFrobeniusIso {h : ℕ} (hh : F.heig
     (by simp [(Fact.out : p.Prime).ne_zero])) hf', PowerSeries.subst_pow hf',
     PowerSeries.subst_X hf']
 
-/-- For a formal group of finite height `h`, multiplication by `p` is the `h`-fold relative
-Frobenius followed by a unique isomorphism from the Frobenius twist back to the group. -/
+/-- For a formal group of finite height {lean}`h`, multiplication by {lean}`p` is the {lean}`h`-fold
+relative Frobenius followed by a unique isomorphism from the Frobenius twist back to the group. -/
 theorem existsUnique_iso_comp_iterateFrobeniusHom_eq_nsmulHom_of_height_eq {h : ℕ}
     (hh : F.height p = h) :
     ∃! g : TauCeti.FormalGroupIso (F.map (iterateFrobenius K p h)) F,

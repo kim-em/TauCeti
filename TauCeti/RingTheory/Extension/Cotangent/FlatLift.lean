@@ -7,36 +7,44 @@ module
 
 public import Mathlib.RingTheory.Etale.Kaehler
 import TauCeti.RingTheory.Ideal.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of conormal maps through flat lifts
 
-Let `P` present an `R`-algebra `A` as `R[X] ⧸ I`, and let `Q` present an `A`-algebra `B` as
-`A[Y] ⧸ K`. The composite presentation `R[X, Y] → B` has conormal module `J / J²`, and
-Jacobi–Zariski gives the exact sequence `B ⊗[A] I/I² → J/J² → K/K² → 0`
-(`Algebra.Generators.Cotangent.exact`). This file shows that the first map is injective whenever
-`B` lifts to a flat `R[X]`-algebra `C` with `C ⧸ I C ≅ B`
-(`Algebra.Generators.liftBaseChange_injective_of_flat_lift`).
+Let $`P` present an $`R`-algebra $`A` as $`R[X] / I`, and let $`Q` present an $`A`-algebra $`B` as
+$`A[Y] / K`. The composite presentation $`R[X, Y] \to B` has conormal module $`J / J^2`, and
+Jacobi–Zariski gives the exact sequence $`B \otimes_{A} I/I^2 \to J/J^2 \to K/K^2 \to 0`
+({name}`Algebra.Generators.Cotangent.exact`). This file shows that the first map is injective
+whenever $`B` lifts to a flat $`R[X]`-algebra $`C` with $`C / I C \cong B`
+({forward}`Algebra.Generators.liftBaseChange_injective_of_flat_lift`).
 
-The proof goes through Mathlib's `Algebra.Extension.tensorCotangent`. For a map of extensions
-`P → E`, with `E` an extension of `B` with kernel `J'`, it identifies `B ⊗[A] I/I²` with `J'/J'²`
-provided the canonical map `E.Ring ⊗[P.Ring] I → J'` is bijective. Equality `J' = I E.Ring` with
-the extended ideal only makes this map surjective; if moreover `E.Ring` is flat over `P.Ring`, it
-is bijective (`Algebra.Extension.Hom.liftBaseChange_mapKer_bijective_of_flat_of_ker_eq_map`). If
-the map of extensions into `E` factors through another extension `P'` of `B`, then
-`B ⊗[A] I/I² → P'.Cotangent` is injective
-(`Algebra.Extension.Hom.liftBaseChange_injective_of_bijective_liftBaseChange_mapKer_of_comp_eq`);
-for the flat lift `C → B`, take `P'` to be the composite presentation.
+The proof goes through Mathlib's {name}`Algebra.Extension.tensorCotangent`. For a map of extensions
+$`P \to E`, with $`E` an extension of $`B` with kernel $`J'`, it identifies $`B \otimes_{A} I/I^2`
+with $`J'/J'^2` provided the canonical map from the tensor product over
+{name}`Algebra.Extension.Ring` of $`P` of {name}`Algebra.Extension.Ring` of $`E` with $`I`, to
+$`J'`, is bijective. Equality of $`J'` and $`I` times {name}`Algebra.Extension.Ring` of $`E` with
+the extended ideal only makes this map surjective; if moreover {name}`Algebra.Extension.Ring` of
+$`E` is flat over {name}`Algebra.Extension.Ring` of $`P`, it is bijective
+({forward}`Algebra.Extension.Hom.liftBaseChange_mapKer_bijective_of_flat_of_ker_eq_map`). If the map
+of extensions into $`E` factors through another extension $`P'` of $`B`, then from
+$`B \otimes_{A} I/I^2` to {name}`Algebra.Extension.Cotangent` of $`P'` is injective
+({forward}`Algebra.Extension.Hom.liftBaseChange_injective_of_bijective_liftBaseChange_mapKer_of_comp_eq`);
+for the flat lift $`C \to B`, take $`P'` to be the composite presentation.
 
 ## Main results
 
-* `Algebra.Extension.tensorCotangent_apply`, `Algebra.Extension.tensorCotangent_tmul`: the forward
-  map of Mathlib's `tensorCotangent`.
-* `Algebra.Extension.Hom.liftBaseChange_mapKer_bijective_of_flat_of_ker_eq_map`: flat extension
-  morphisms with extended kernel identify `E.Ring ⊗ I` with the kernel of `E`.
-* `Algebra.Extension.Hom.liftBaseChange_injective_of_bijective_liftBaseChange_mapKer_of_comp_eq`:
+* {forward}`Algebra.Extension.tensorCotangent_apply`,
+  {forward}`Algebra.Extension.tensorCotangent_tmul`: the forward map of Mathlib's
+  {name (full := Algebra.Extension.tensorCotangent)}`tensorCotangent`.
+* {forward}`Algebra.Extension.Hom.liftBaseChange_mapKer_bijective_of_flat_of_ker_eq_map`: flat
+  extension morphisms with extended kernel identify the tensor product of
+  {name}`Algebra.Extension.Ring` of $`E` with $`I` with the kernel of $`E`.
+* {forward}`Algebra.Extension.Hom.liftBaseChange_injective_of_bijective_liftBaseChange_mapKer_of_comp_eq`:
   conormal maps through a factorization of such a morphism are injective after base change.
-* `Algebra.Generators.liftBaseChange_injective_of_flat_lift`: the case of a composite
+* {forward}`Algebra.Generators.liftBaseChange_injective_of_flat_lift`: the case of a composite
   presentation and a flat lift.
 
 ## References
@@ -58,15 +66,15 @@ variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [A
 
 attribute [local instance] SMulCommClass.of_commMonoid
 
-/-- The forward map of `Algebra.Extension.tensorCotangent` is the base change of the induced map
-of conormal modules. -/
+/-- The forward map of {name}`Algebra.Extension.tensorCotangent` is the base change of the induced
+map of conormal modules. -/
 theorem tensorCotangent_apply (f : P.Hom E) [Algebra P.Ring E.Ring]
     (halg : algebraMap P.Ring E.Ring = f.toRingHom)
     (H : Function.Bijective ((f.mapKer halg).liftBaseChange E.Ring)) (x : B ⊗[A] P.Cotangent) :
     tensorCotangent f halg H x = (Cotangent.map f).liftBaseChange B x :=
   rfl
 
-/-- The forward map of `Algebra.Extension.tensorCotangent` on a pure tensor. -/
+/-- The forward map of {name}`Algebra.Extension.tensorCotangent` on a pure tensor. -/
 @[simp]
 theorem tensorCotangent_tmul (f : P.Hom E) [Algebra P.Ring E.Ring]
     (halg : algebraMap P.Ring E.Ring = f.toRingHom)
@@ -75,8 +83,10 @@ theorem tensorCotangent_tmul (f : P.Hom E) [Algebra P.Ring E.Ring]
   LinearMap.liftBaseChange_tmul _ _ _ _
 
 omit [Algebra R B] in
-/-- For a map of extensions `f : P → E` whose ring map is flat and whose target kernel `J'` is the
-extension `I E.Ring` of the kernel `I` of `P`, the map `E.Ring ⊗[P.Ring] I → J'` is bijective. -/
+/-- For a map of extensions $`f : P \to E` whose ring map is flat and whose target kernel $`J'` is
+the extension to {name}`Algebra.Extension.Ring` of $`E` of the kernel $`I` of {lean}`P`, the
+map from the tensor product over {name}`Algebra.Extension.Ring` of $`P` of
+{name}`Algebra.Extension.Ring` of $`E` with $`I`, to $`J'`, is bijective. -/
 theorem Hom.liftBaseChange_mapKer_bijective_of_flat_of_ker_eq_map
     {R' : Type*} [CommRing R'] [Algebra R' B] [Algebra R R']
     {E : Extension.{w'} R' B} (f : P.Hom E)
@@ -92,9 +102,12 @@ theorem Hom.liftBaseChange_mapKer_bijective_of_flat_of_ker_eq_map
   rw [h, ← LinearMap.comp_liftBaseChange, LinearMap.coe_comp]
   exact (LinearEquiv.bijective _).comp (Ideal.liftBaseChange_idealMap_bijective E.Ring P.ker)
 
-/-- Let `f : P → E` be a map of extensions such that `E.Ring ⊗[P.Ring] I → J'` is bijective, so
-that `B ⊗[A] I/I² ≅ J'/J'²` (`Algebra.Extension.tensorCotangent`). If `f` factors through an
-extension `P'` of `B`, then the induced map `B ⊗[A] I/I² → P'.Cotangent` is injective. -/
+/-- Let $`f : P \to E` be a map of extensions such that from the tensor product over
+{name}`Algebra.Extension.Ring` of $`P` of {name}`Algebra.Extension.Ring` of $`E` with $`I`, to
+$`J'`, is bijective, so that $`B \otimes_{A} I/I^2 \cong J'/J'^2`
+({name}`Algebra.Extension.tensorCotangent`). If {lean}`f` factors through an extension {lean}`P'` of
+{lean}`B`, then the induced map from $`B \otimes_{A} I/I^2` to {name}`Algebra.Extension.Cotangent`
+of $`P'` is injective. -/
 theorem Hom.liftBaseChange_injective_of_bijective_liftBaseChange_mapKer_of_comp_eq
     (h : P.Hom P') (f : P.Hom E)
     [Algebra P.Ring E.Ring] (halg : algebraMap P.Ring E.Ring = f.toRingHom)
@@ -117,10 +130,10 @@ variable {R : Type u} {A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Alge
   [Algebra R B] [Algebra A B] [IsScalarTower R A B] {ι : Type v} {ι' : Type*}
   (Q : Generators A B ι') (P : Generators R A ι)
 
-/-- Suppose that `B` has a flat lift `C` over the polynomial ring `R[X]` of `P`: there is a
-surjection `C → B`, compatible with `R[X] → A → B`, whose kernel is `I C` for the kernel `I` of
-`R[X] → A`. Then `B ⊗[A] I/I² → J/J²` is injective, where `J` is the kernel of the composite
-presentation `R[X, Y] → B`. -/
+/-- Suppose that {lean}`B` has a flat lift {name}`C` over the polynomial ring $`R[X]` of {lean}`P`:
+there is a surjection $`C \to B`, compatible with $`R[X] \to A \to B`, whose kernel is $`I C` for
+the kernel $`I` of $`R[X] \to A`. Then $`B \otimes_{A} I/I^2 \to J/J^2` is injective, where $`J` is
+the kernel of the composite presentation $`R[X, Y] \to B`. -/
 theorem liftBaseChange_injective_of_flat_lift {C : Type (max u v)} [CommRing C]
     [Algebra P.Ring C] [Module.Flat P.Ring C] (φ : C →+* B) (hφ : Function.Surjective φ)
     (hφalg : ∀ x, φ (algebraMap P.Ring C x) = algebraMap A B (algebraMap P.Ring A x))

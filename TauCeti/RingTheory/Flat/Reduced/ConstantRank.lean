@@ -11,6 +11,9 @@ public import TauCeti.LinearAlgebra.TensorProduct.Kernel
 public import TauCeti.LinearAlgebra.TensorProduct.Quotient
 public import TauCeti.RingTheory.Flat.Reduced.Basic
 public import TauCeti.RingTheory.Spectrum.Prime.FiberDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps of constant rank and intersections of direct summands
@@ -20,46 +23,50 @@ kernel of a morphism of vector bundles of constant rank is a subbundle, and two 
 fibres meet in subspaces of constant dimension intersect in a subbundle whose fibres are the
 intersections of the fibres.
 
-Let `R` be a reduced commutative ring and `f : M → N` a linear map from a finite module to a finite
-projective module. If the fibre dimension `p ↦ dim κ(p) ⊗ (N ⧸ range f)` of its cokernel is
-locally constant on `Spec R`, then the cokernel is projective. Consequently the range of `f` is a
-direct summand of `N`, the kernel of `f` is a direct summand of `M`
-(`LinearMap.isComplemented_ker_of_projective_quotient`), and formation of the kernel
-commutes with every extension of scalars (`LinearMap.ker_baseChange_of_flat_quotient_range`).
+Let $`R` be a reduced commutative ring and $`f : M \to N` a linear map from a finite module to a
+finite projective module. If the fibre dimension
+$`p \mapsto \dim \kappa(p) \otimes (N / \operatorname{range} f)` of its cokernel is locally constant
+on $`\operatorname{Spec} R`, then the cokernel is projective. Consequently the range of $`f` is a
+direct summand of $`N`, the kernel of $`f` is a direct summand of $`M`
+({name}`LinearMap.isComplemented_ker_of_projective_quotient`), and formation of the kernel commutes
+with every extension of scalars ({name}`LinearMap.ker_baseChange_of_flat_quotient_range`).
 
-For two direct summands `E₁` and `E₂` of a finite projective module `E` this is applied to
-`E → E ⧸ E₁ × E ⧸ E₂`, whose kernel is `E₁ ⊓ E₂`. If the dimension of the intersection of the fibres
-`κ(p) ⊗ E₁` and `κ(p) ⊗ E₂` inside `κ(p) ⊗ E` is locally constant, then `E₁ ⊓ E₂` is a direct
-summand of `E`, its rank at `p` is that dimension, and for every coefficient algebra `A` the
-extension `A ⊗ (E₁ ⊓ E₂)` is the intersection of `A ⊗ E₁` and `A ⊗ E₂`. Over a Jacobson ring, for
-instance an algebra of finite type over a field, it suffices to know that this dimension agrees
-with a locally constant function at the maximal ideals.
+For two direct summands $`E_1` and $`E_2` of a finite projective module $`E` this is applied to
+$`E \to E / E_1 \times E / E_2`, whose kernel is $`E_1 \sqcap E_2`. If the dimension of the
+intersection of the fibres $`\kappa(p) \otimes E_1` and $`\kappa(p) \otimes E_2` inside
+$`\kappa(p) \otimes E` is locally constant, then $`E_1 \sqcap E_2` is a direct summand of $`E`, its
+rank at $`p` is that dimension, and for every coefficient algebra $`A` the extension
+$`A \otimes (E_1 \sqcap E_2)` is the intersection of $`A \otimes E_1` and $`A \otimes E_2`. Over a
+Jacobson ring, for instance an algebra of finite type over a field, it suffices to know that this
+dimension agrees with a locally constant function at the maximal ideals.
 
-The reduced hypothesis cannot be dropped. Over the dual numbers `k[ε]`, the lines spanned by
-`(1, 0)` and `(1, ε)` in `k[ε]²` are direct summands whose closed fibres meet in a line, but their
-intersection is the submodule spanned by `(ε, 0)`, isomorphic to `k`, which is not a direct
-summand.
+The reduced hypothesis cannot be dropped. Over the dual numbers $`k[\varepsilon]`, the lines spanned
+by $`(1, 0)` and $`(1, \varepsilon)` in $`k[\varepsilon]^2` are direct summands whose closed fibres
+meet in a line, but their intersection is the submodule spanned by $`(\varepsilon, 0)`, isomorphic
+to $`k`, which is not a direct summand.
 
 ## Main declarations
 
-* `LinearMap.finrank_fiber_quotient_range_add_finrank_fiber`: the fibre rank-nullity formula
-  `dim κ(p) ⊗ (N ⧸ range f) + dim κ(p) ⊗ M = dim κ(p) ⊗ N + dim ker (κ(p) ⊗ f)`.
-* `LinearMap.finrank_fiber_ker_add_finrank_fiber`: the fibre dimension of the kernel of a map with
-  projective cokernel into a projective module.
-* `LinearMap.projective_quotient_range_of_isLocallyConstant`: over a reduced ring, a map from a
-  finite module to a finite projective module whose cokernel has locally constant fibre dimension
-  has projective cokernel.
-* `Submodule.isComplemented_inf_of_isLocallyConstant`,
-  `Submodule.baseChange_inf_of_isLocallyConstant`, `Submodule.rankAtStalk_inf_of_isLocallyConstant`:
-  the intersection of two direct summands whose fibres meet in locally constant dimension is a
-  direct summand, commutes with extension of scalars, and has the expected rank.
-* `Submodule.finrank_baseChange_inf_eq_of_isJacobsonRing`: over a Jacobson ring, if the
+* {forward}`LinearMap.finrank_fiber_quotient_range_add_finrank_fiber`: the fibre rank-nullity
+  formula
+  $`\dim \kappa(p) \otimes (N / \operatorname{range} f) + \dim \kappa(p) \otimes M = \dim \kappa(p) \otimes N + \dim \ker (\kappa(p) \otimes f)`.
+* {forward}`LinearMap.finrank_fiber_ker_add_finrank_fiber`: the fibre dimension of the kernel of a
+  map with projective cokernel into a projective module.
+* {forward}`LinearMap.projective_quotient_range_of_isLocallyConstant`: over a reduced ring, a map
+  from a finite module to a finite projective module whose cokernel has locally constant fibre
+  dimension has projective cokernel.
+* {forward}`Submodule.isComplemented_inf_of_isLocallyConstant`,
+  {forward}`Submodule.baseChange_inf_of_isLocallyConstant`,
+  {forward}`Submodule.rankAtStalk_inf_of_isLocallyConstant`: the intersection of two direct summands
+  whose fibres meet in locally constant dimension is a direct summand, commutes with extension of
+  scalars, and has the expected rank.
+* {forward}`Submodule.finrank_baseChange_inf_eq_of_isJacobsonRing`: over a Jacobson ring, if the
   dimensions of the intersections of the fibres at maximal ideals agree with a locally constant
-  function `a`, then they agree with `a` at every prime.
+  function $`a`, then they agree with $`a` at every prime.
 
 ## References
 
-* C. Breuil, E. Hellmann, B. Schraen, *A local model for the trianguline variety and applications*,
+* C. Breuil, E. Hellmann, B. Schraen, _A local model for the trianguline variety and applications_,
   Publ. Math. IHÉS 130 (2019), Lemma 2.2.2.
 * The Stacks Project, Tag 00NX, finite locally free modules.
 -/
@@ -75,9 +82,9 @@ section Rank
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   [Module.Finite R M] [Module.Finite R N] (f : M →ₗ[R] N)
 
-/-- The fibre rank-nullity formula: at each prime `p`, the dimension of the fibre of the cokernel
-of `f` plus that of `M` is the dimension of the fibre of `N` plus the dimension of the kernel of
-`f` on fibres. -/
+/-- The fibre rank-nullity formula: at each prime {lean}`p`, the dimension of the fibre of the
+cokernel of {lean}`f` plus that of {lean}`M` is the dimension of the fibre of {lean}`N` plus the
+dimension of the kernel of {lean}`f` on fibres. -/
 theorem finrank_fiber_quotient_range_add_finrank_fiber (p : PrimeSpectrum R) :
     finrank p.asIdeal.ResidueField (p.asIdeal.Fiber (N ⧸ range f)) +
         finrank p.asIdeal.ResidueField (p.asIdeal.Fiber M) =
@@ -123,7 +130,7 @@ variable {R M N : Type*} [CommRing R] [IsReduced R] [AddCommGroup M] [Module R M
   (f : M →ₗ[R] N)
 
 /-- Over a reduced ring, a map from a finite module to a finite projective module whose cokernel
-has locally constant fibre dimension on `Spec R` has projective cokernel. -/
+has locally constant fibre dimension on $`\operatorname{Spec} R` has projective cokernel. -/
 theorem projective_quotient_range_of_isLocallyConstant
     (h : IsLocallyConstant fun p : PrimeSpectrum R ↦
       finrank p.asIdeal.ResidueField (p.asIdeal.Fiber (N ⧸ range f))) :
@@ -144,8 +151,8 @@ open LinearMap (ker range)
 variable {R E : Type*} [CommRing R] [AddCommGroup E] [Module R E] [Module.Finite R E]
   [Module.Projective R E] {E₁ E₂ : Submodule R E}
 
-/-- The fibre rank-nullity formula for `E → E ⧸ E₁ × E ⧸ E₂`, whose fibrewise kernel is the
-intersection of the fibres of `E₁` and `E₂`. -/
+/-- The fibre rank-nullity formula for $`E \to E / E_1 \times E / E_2`, whose fibrewise kernel is
+the intersection of the fibres of {lean}`E₁` and {lean}`E₂`. -/
 private theorem finrank_fiber_quotient_range_mkQ_prod_mkQ (h₁ : IsComplemented E₁)
     (h₂ : IsComplemented E₂) (p : PrimeSpectrum R) :
     finrank p.asIdeal.ResidueField
@@ -162,8 +169,9 @@ section Reduced
 
 variable [IsReduced R]
 
-/-- Over a reduced ring, `E → E ⧸ E₁ × E ⧸ E₂` has projective cokernel when the intersections of
-the fibres of the direct summands `E₁` and `E₂` have locally constant dimension. -/
+/-- Over a reduced ring, $`E \to E / E_1 \times E / E_2` has projective cokernel when the
+intersections of the fibres of the direct summands {lean}`E₁` and {lean}`E₂` have locally constant
+dimension. -/
 private theorem projective_quotient_range_mkQ_prod_mkQ (h₁ : IsComplemented E₁)
     (h₂ : IsComplemented E₂)
     (h : IsLocallyConstant fun p : PrimeSpectrum R ↦ finrank p.asIdeal.ResidueField
@@ -182,9 +190,9 @@ private theorem projective_quotient_range_mkQ_prod_mkQ (h₁ : IsComplemented E�
   have := finrank_fiber_quotient_range_mkQ_prod_mkQ h₁ h₂ p
   omega
 
-/-- **Intersection of direct summands.** Over a reduced ring, if the fibres of two direct
-summands `E₁` and `E₂` of a finite projective module `E` meet in subspaces of locally constant
-dimension, then `E₁ ⊓ E₂` is a direct summand of `E`. -/
+/-- *Intersection of direct summands.* Over a reduced ring, if the fibres of two direct summands
+{lean}`E₁` and {lean}`E₂` of a finite projective module {lean}`E` meet in subspaces of locally
+constant dimension, then $`E_1 \sqcap E_2` is a direct summand of {lean}`E`. -/
 theorem isComplemented_inf_of_isLocallyConstant (h₁ : IsComplemented E₁) (h₂ : IsComplemented E₂)
     (h : IsLocallyConstant fun p : PrimeSpectrum R ↦ finrank p.asIdeal.ResidueField
       ↥(E₁.baseChange p.asIdeal.ResidueField ⊓ E₂.baseChange p.asIdeal.ResidueField)) :
@@ -194,9 +202,10 @@ theorem isComplemented_inf_of_isLocallyConstant (h₁ : IsComplemented E₁) (h�
   have := projective_quotient_range_mkQ_prod_mkQ h₁ h₂ h
   simpa using (E₁.mkQ.prod E₂.mkQ).isComplemented_ker_of_projective_quotient
 
-/-- Over a reduced ring, if the fibres of two direct summands `E₁` and `E₂` of a finite projective
-module meet in subspaces of locally constant dimension, then the formation of `E₁ ⊓ E₂` commutes
-with every extension of scalars: `A ⊗ (E₁ ⊓ E₂)` is the intersection of `A ⊗ E₁` and `A ⊗ E₂`. -/
+/-- Over a reduced ring, if the fibres of two direct summands {lean}`E₁` and {lean}`E₂` of a finite
+projective module meet in subspaces of locally constant dimension, then the formation of
+$`E_1 \sqcap E_2` commutes with every extension of scalars: $`A \otimes (E_1 \sqcap E_2)` is the
+intersection of $`A \otimes E_1` and $`A \otimes E_2`. -/
 theorem baseChange_inf_of_isLocallyConstant (h₁ : IsComplemented E₁) (h₂ : IsComplemented E₂)
     (h : IsLocallyConstant fun p : PrimeSpectrum R ↦ finrank p.asIdeal.ResidueField
       ↥(E₁.baseChange p.asIdeal.ResidueField ⊓ E₂.baseChange p.asIdeal.ResidueField))
@@ -206,9 +215,10 @@ theorem baseChange_inf_of_isLocallyConstant (h₁ : IsComplemented E₁) (h₂ :
   rw [← ker_baseChange_mkQ_prod_mkQ, LinearMap.ker_baseChange_of_flat_quotient_range,
     LinearMap.ker_prod, ker_mkQ, ker_mkQ]
 
-/-- Over a reduced ring, if the fibres of two direct summands `E₁` and `E₂` of a finite projective
-module meet in subspaces of locally constant dimension, then the rank of the projective module
-`E₁ ⊓ E₂` at `p` is the dimension of the intersection of the fibres of `E₁` and `E₂` at `p`. -/
+/-- Over a reduced ring, if the fibres of two direct summands {lean}`E₁` and {lean}`E₂` of a finite
+projective module meet in subspaces of locally constant dimension, then the rank of the projective
+module $`E_1 \sqcap E_2` at {lean}`p` is the dimension of the intersection of the fibres of
+{lean}`E₁` and {lean}`E₂` at {lean}`p`. -/
 theorem rankAtStalk_inf_of_isLocallyConstant (h₁ : IsComplemented E₁) (h₂ : IsComplemented E₂)
     (h : IsLocallyConstant fun p : PrimeSpectrum R ↦ finrank p.asIdeal.ResidueField
       ↥(E₁.baseChange p.asIdeal.ResidueField ⊓ E₂.baseChange p.asIdeal.ResidueField))
@@ -230,9 +240,9 @@ theorem rankAtStalk_inf_of_isLocallyConstant (h₁ : IsComplemented E₁) (h₂ 
 end Reduced
 
 /-- Over a Jacobson ring, for instance an algebra of finite type over a field, if the dimensions of
-the intersections of the fibres of two direct summands `E₁` and `E₂` of a finite projective module
-agree at the maximal ideals with a locally constant function `a`, then they agree with `a` at every
-prime. -/
+the intersections of the fibres of two direct summands {lean}`E₁` and {lean}`E₂` of a finite
+projective module agree at the maximal ideals with a locally constant function {lean}`a`, then they
+agree with {lean}`a` at every prime. -/
 theorem finrank_baseChange_inf_eq_of_isJacobsonRing [IsJacobsonRing R] (h₁ : IsComplemented E₁)
     (h₂ : IsComplemented E₂) {a : PrimeSpectrum R → ℕ} (ha : IsLocallyConstant a)
     (h : ∀ m : PrimeSpectrum R, m.asIdeal.IsMaximal → finrank m.asIdeal.ResidueField

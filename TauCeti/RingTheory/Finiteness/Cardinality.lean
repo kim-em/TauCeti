@@ -9,23 +9,27 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Finiteness.Cardinality
 
 import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated modules with finitely many elements
 
-A module `M` over a ring `A` is a module over `A ⧸ ann_A M`, on which it is faithful.
-Hence the quotient `A ⧸ ann_A M` embeds into the additive endomorphisms of `M`, and is finite
-when `M` is. Conversely a finitely generated module over a finite ring is finite. So a finitely
-generated module is finite exactly when the quotient of the ring by its annihilator is.
+A module $`M` over a ring $`A` is a module over $`A / \operatorname{ann}_A M`, on which it is
+faithful. Hence the quotient $`A / \operatorname{ann}_A M` embeds into the additive endomorphisms of
+$`M`, and is finite when $`M` is. Conversely a finitely generated module over a finite ring is
+finite. So a finitely generated module is finite exactly when the quotient of the ring by its
+annihilator is.
 
 ## Main results
 
-* `Module.finite_quotient_annihilator`: the quotient of the ring by the annihilator of a finite
-  module is finite.
-* `Module.finite_iff_finite_quotient_annihilator`: a finitely generated module is finite iff the
-  quotient of the ring by its annihilator is finite.
-* `Submodule.finite_quotient_smul_top`: a finitely generated module `M` has finite quotient
-  `M ⧸ J • M` when `R ⧸ J` is finite.
+* {forward}`Module.finite_quotient_annihilator`: the quotient of the ring by the annihilator of a
+  finite module is finite.
+* {forward}`Module.finite_iff_finite_quotient_annihilator`: a finitely generated module is finite
+  iff the quotient of the ring by its annihilator is finite.
+* {forward}`Submodule.finite_quotient_smul_top`: a finitely generated module $`M` has finite
+  quotient $`M / J \cdot M` when $`R / J` is finite.
 -/
 
 public section
@@ -60,7 +64,7 @@ theorem finite_of_le_annihilator [Module.Finite A M] {I : Ideal A} [I.IsTwoSided
 
 end Module
 
-/-- A finite module over `R` has finite quotient by `J • M` when `R ⧸ J` is finite. -/
+/-- A finite module over {lean}`R` has finite quotient by $`J \cdot M` when $`R / J` is finite. -/
 instance Submodule.finite_quotient_smul_top {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Module.Finite R M] (J : Ideal R) [Finite (R ⧸ J)] :
     Finite (M ⧸ (J • ⊤ : Submodule R M)) :=

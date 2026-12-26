@@ -9,13 +9,15 @@ public import Mathlib.RingTheory.TotallySplit
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 
+set_option doc.verso true
+
 /-!
 # Étale neighbourhoods splitting finite étale algebras
 
 A finite étale algebra becomes a product of copies of the base on an étale neighbourhood of
 each prime of the base. No constant-rank assumption on the original algebra is needed: first
 restrict to a principal open on which the rank is constant, then use
-`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`.
+{name}`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`.
 
 This is the affine form of the local splitting of finite étale morphisms, Stacks, Lemma
 41.18.3 (04HN). The neighbourhood is affine, contains a point over the specified prime, and
@@ -24,8 +26,8 @@ is étale over the original base; it need not be finite over that base.
 ## References
 
 * [Stacks Project, Lemma 41.18.3](https://stacks.math.columbia.edu/tag/04HN).
-* H. W. Lenstra, *Galois theory for schemes*, Proposition 5.10, as formalized in Mathlib's
-  `Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`.
+* H. W. Lenstra, _Galois theory for schemes_, Proposition 5.10, as formalized in Mathlib's
+  {name}`Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`.
 -/
 
 public section
@@ -37,7 +39,7 @@ namespace TauCeti.Algebra.Etale
 universe u
 
 /-- Every finite étale algebra splits on an affine étale neighbourhood of any given base
-prime. The prime `q` ensures that this neighbourhood actually lies over `p`, including when
+prime. The prime $`q` ensures that this neighbourhood actually lies over {lean}`p`, including when
 the algebra has rank zero there. -/
 theorem exists_isFiniteSplit_etaleNeighborhood (R B : Type u) [CommRing R] [CommRing B]
     [Algebra R B] [Algebra.Etale R B] [Module.Finite R B] (p : PrimeSpectrum R) :

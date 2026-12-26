@@ -8,29 +8,33 @@ module
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 public import TauCeti.RingTheory.Extension.Presentation.Basic
 public import TauCeti.RingTheory.MvPolynomial.Jacobian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobian minor at points of a submersive presentation
 
-For a presubmersive presentation of an `R`-algebra `S` and a `k`-algebra point `x` of `S`, the
-Jacobian minor evaluated at the coefficient restriction and generator values of `x` is the value
-of the algebraic Jacobian of the presentation at `x`. For a submersive presentation the Jacobian
+For a presubmersive presentation of an $`R`-algebra $`S` and a $`k`-algebra point $`x` of $`S`, the
+Jacobian minor evaluated at the coefficient restriction and generator values of $`x` is the value
+of the algebraic Jacobian of the presentation at $`x`. For a submersive presentation the Jacobian
 is a unit, so the evaluated minor is invertible at every solution of the relations, with the
 coefficient point allowed to vary. These are the local equations to which the implicit function
 theorem applies.
 
-We use Mathlib's `Algebra.PreSubmersivePresentation` and `Algebra.SubmersivePresentation`,
-developed by Jung Tao Cheng, Christian Merten and Andrew Yang. The submersive case supplies the
-local equations of B. Conrad, *Weil and Grothendieck approaches to adelic points*, §4.
+We use Mathlib's {name}`Algebra.PreSubmersivePresentation` and
+{name}`Algebra.SubmersivePresentation`, developed by Jung Tao Cheng, Christian Merten and Andrew
+Yang. The submersive case supplies the local equations of B. Conrad, _Weil and Grothendieck
+approaches to adelic points_, §4.
 
 ## Main results
 
-* `Algebra.PreSubmersivePresentation.det_jacobiMatrix_points_coordinates`: the evaluated Jacobian
-  minor at a point is the value of the Jacobian.
-* `Algebra.SubmersivePresentation.isUnit_det_jacobiMatrix_solution`: the evaluated Jacobian minor
-  of a submersive presentation is invertible at every solution, and
-  `Algebra.SubmersivePresentation.isUnit_det_jacobiMatrixAt_submatrix`: over the base ring, the
-  minor of `TauCeti.jacobiMatrixAt` at the generator values of a point is.
+* {forward}`Algebra.PreSubmersivePresentation.det_jacobiMatrix_points_coordinates`: the evaluated
+  Jacobian minor at a point is the value of the Jacobian.
+* {forward}`Algebra.SubmersivePresentation.isUnit_det_jacobiMatrix_solution`: the evaluated Jacobian
+  minor of a submersive presentation is invertible at every solution, and
+  {forward}`Algebra.SubmersivePresentation.isUnit_det_jacobiMatrixAt_submatrix`: over the base ring,
+  the minor of {name}`TauCeti.jacobiMatrixAt` at the generator values of a point is.
 -/
 
 public section
@@ -79,9 +83,9 @@ section BaseRing
 variable {R S ι σ : Type*} [CommRing R] [CommRing S] [Algebra R S] [Fintype σ] [DecidableEq σ]
   (P : SubmersivePresentation R S ι σ)
 
-/-- At every point `x : S →ₐ[R] R` of a submersive presentation over the base ring, the minor on
-the columns `P.map` of the Jacobian matrix of the relations at the generator values of `x` is
-invertible. -/
+/-- At every point {lean}`x : S →ₐ[R] R` of a submersive presentation over the base ring, the minor
+on the columns {lean}`P.map` of the Jacobian matrix of the relations at the generator values of
+{lean}`x` is invertible. -/
 theorem isUnit_det_jacobiMatrixAt_submatrix (x : S →ₐ[R] R) :
     IsUnit ((TauCeti.jacobiMatrixAt P.relation fun i ↦ x (P.val i)).submatrix
       _root_.id P.map).det := by

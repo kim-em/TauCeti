@@ -8,53 +8,62 @@ module
 public import Mathlib.Algebra.Module.Projective
 public import TauCeti.RingTheory.DisplayFrame.NormalPair
 public import TauCeti.RingTheory.DisplayFrame.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Windows over `O`-frames
+# Windows over $`O`-frames
 
-Let `(S, I, σ, σ₁)` be an `O`-frame (`TauCeti.RelativeDisplayFrame`). A *window* over it is a
-quadruple `(P, Q, F, F₁)`: a finitely generated projective `S`-module `P`, a submodule `Q` of `P`
-with a normal decomposition `P = L ⊕ T`, `Q = L ⊕ I T` (`Submodule.NormalDecomposition`), and
-`σ`-semilinear maps `F : P → P` and `F₁ : Q → P` such that `F₁ (a x) = σ₁ a • F x` for `a ∈ I` and
-`x ∈ P`, and such that the image of `F₁` generates `P` (`TauCeti.RelativeDisplayFrame.Window`).
-Over the Witt `O`-frame of an `O`-algebra `R` in which `π` is nilpotent, windows are the
-`O`-displays over `R`, and nilpotent ones correspond to strict formal `O`-modules: the rank of `P`
-is the relative height and the rank of `P / Q` the dimension.
+Let $`(S, I, \sigma, \sigma_1)` be an $`O`-frame ({name}`TauCeti.RelativeDisplayFrame`). A _window_
+over it is a quadruple $`(P, Q, F, F_1)`: a finitely generated projective $`S`-module $`P`, a
+submodule $`Q` of $`P` with a normal decomposition $`P = L \oplus T`, $`Q = L \oplus I T`
+({name}`Submodule.NormalDecomposition`), and $`\sigma`-semilinear maps $`F : P \to P` and
+$`F_1 : Q \to P` such that $`F_1(a x) = \sigma_1(a) \cdot F(x)` for $`a \in I` and $`x \in P`, and
+such that the image of $`F_1` generates $`P` ({forward}`TauCeti.RelativeDisplayFrame.Window`). Over
+the Witt $`O`-frame of an $`O`-algebra $`R` in which $`\pi` is nilpotent, windows are the
+$`O`-displays over $`R`, and nilpotent ones correspond to strict formal $`O`-modules: the rank of
+$`P` is the relative height and the rank of $`P / Q` the dimension.
 
-A normal decomposition gives `I P ⊆ Q` (`TauCeti.RelativeDisplayFrame.Window.smul_top_le`), so
-`F₁ (a x)` is defined. On `Q` the Frobenius is the frame constant times the divided Frobenius,
-`F x = θ • F₁ x` (`TauCeti.RelativeDisplayFrame.Window.frobenius_eq_constant_smul`), and on all of
-`P` it is recovered from `F₁` through `σ₁ a • F x = F₁ (a x)`, since the values of `σ₁` generate
-`S`. So a window is determined by `Q` and `F₁` (`TauCeti.RelativeDisplayFrame.Window.ext`), and
-a linear map carrying `Q` into `Q'` and commuting with the divided Frobenius commutes with the
-Frobenius (`TauCeti.RelativeDisplayFrame.Window.Hom.map_frobenius`); these are the homomorphisms
-of windows (`TauCeti.RelativeDisplayFrame.Window.Hom`).
+A normal decomposition gives $`I P \subseteq Q`
+({forward}`TauCeti.RelativeDisplayFrame.Window.smul_top_le`), so $`F_1(a x)` is defined. On $`Q` the
+Frobenius is the frame constant times the divided Frobenius, $`F x = \theta \cdot F_1 x`
+({forward}`TauCeti.RelativeDisplayFrame.Window.frobenius_eq_constant_smul`), and on all of $`P` it
+is recovered from $`F_1` through $`\sigma_1(a) \cdot F(x) = F_1(a x)`, since the values of
+$`\sigma_1` generate $`S`. So a window is determined by $`Q` and $`F_1`
+({forward}`TauCeti.RelativeDisplayFrame.Window.ext`), and a linear map carrying $`Q` into $`Q'` and
+commuting with the divided Frobenius commutes with the Frobenius
+({forward}`TauCeti.RelativeDisplayFrame.Window.Hom.map_frobenius`); these are the homomorphisms of
+windows ({forward}`TauCeti.RelativeDisplayFrame.Window.Hom`).
 
-The frame itself is a window `(S, I, σ, σ₁)` of rank `1` with `P / Q = S / I`
-(`TauCeti.RelativeDisplayFrame.toWindow`); for `O = ℤ_p` and the Witt frame it is the display of
-the formal multiplicative group.
+The frame itself is a window $`(S, I, \sigma, \sigma_1)` of rank $`1` with $`P / Q = S / I`
+({forward}`TauCeti.RelativeDisplayFrame.toWindow`); for $`O = \mathbb{Z}_p` and the Witt frame it is
+the display of the formal multiplicative group.
 
 ## Main definitions
 
-* `TauCeti.RelativeDisplayFrame.Window F P`: the window structures on an `S`-module `P` over an
-  `O`-frame `F`.
-* `TauCeti.RelativeDisplayFrame.Window.Hom`: window homomorphisms with `O`-bilinear composition.
-* `TauCeti.RelativeDisplayFrame.toWindow`: the frame `(S, I, σ, σ₁)` as a window over itself.
+* {forward}`TauCeti.RelativeDisplayFrame.Window` applied to $`F` and $`P`: the window structures on
+  an $`S`-module $`P` over an $`O`-frame $`F`.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.Hom`: window homomorphisms with $`O`-bilinear
+  composition.
+* {forward}`TauCeti.RelativeDisplayFrame.toWindow`: the frame $`(S, I, \sigma, \sigma_1)` as a
+  window over itself.
 
 ## Main results
 
-* `TauCeti.RelativeDisplayFrame.Window.frobenius_eq_constant_smul`: `F x = θ • F₁ x` for `x ∈ Q`.
-* `TauCeti.RelativeDisplayFrame.Window.ext`: a window is determined by `Q` and `F₁`.
-* `TauCeti.RelativeDisplayFrame.Window.linearMap_ext_divFrobenius`: a linear map out of `P` is
-  determined by its values on the image of `F₁`.
-* `TauCeti.RelativeDisplayFrame.Window.Hom.map_frobenius`: homomorphisms of windows commute with
-  the Frobenius.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.frobenius_eq_constant_smul`:
+  $`F x = \theta \cdot F_1 x` for $`x \in Q`.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.ext`: a window is determined by $`Q` and $`F_1`.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.linearMap_ext_divFrobenius`: a linear map out of
+  $`P` is determined by its values on the image of $`F_1`.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.Hom.map_frobenius`: homomorphisms of windows commute
+  with the Frobenius.
 
 ## References
 
-* T. Ahsendorf, C. Cheng and T. Zink, *`O`-displays and `π`-divisible formal `O`-modules*,
+* T. Ahsendorf, C. Cheng and T. Zink, _$`O`-displays and $`\pi`-divisible formal $`O`-modules_,
   J. Algebra 457 (2016), §3.
-* A. Mihatsch, *Relative unitary RZ-spaces and the arithmetic fundamental lemma*,
+* A. Mihatsch, _Relative unitary RZ-spaces and the arithmetic fundamental lemma_,
   [arXiv:1611.06520v2](https://arxiv.org/pdf/1611.06520v2), Part III, §11.1,
   Definition 11.1, pp. 41–42.
 -/
@@ -70,43 +79,45 @@ namespace RelativeDisplayFrame
 variable {O : Type u} [CommRing O] {π : O} {q : ℕ} {S : Type v} [CommRing S] [Algebra O S]
   {I : Ideal S} (F : RelativeDisplayFrame π q I)
 
-/-- A *window* over an `O`-frame `(S, I, σ, σ₁)` on an `S`-module `P`: a submodule `Q` of `P` with a
-normal decomposition `P = L ⊕ T`, `Q = L ⊕ I T`, and `σ`-semilinear maps `F : P → P` and
-`F₁ : Q → P` with `F₁ (a x) = σ₁ a • F x` for `a ∈ I`, `x ∈ P`, whose image generates `P`; the
-module `P` is finitely generated and projective (Ahsendorf–Cheng–Zink, §3). The normal
-decomposition is a property of `Q`, not part of the data. -/
+/-- A _window_ over an {lean}`O`-frame $`(S, I, \sigma, \sigma_1)` on an {lean}`S`-module {lean}`P`:
+a submodule $`Q` of {lean}`P` with a normal decomposition $`P = L \oplus T`, $`Q = L \oplus I T`,
+and $`\sigma`-semilinear maps $`F : P \to P` and $`F_1 : Q \to P` with
+$`F_1(a x) = \sigma_1(a) \cdot F(x)` for $`a \in I`, $`x \in P`, whose image generates {lean}`P`;
+the module {lean}`P` is finitely generated and projective (Ahsendorf–Cheng–Zink, §3). The normal
+decomposition is a property of $`Q`, not part of the data. -/
 structure Window (P : Type w) [AddCommGroup P] [Module S P] where
-  /-- The submodule `Q`. -/
+  /-- The submodule $`Q`. -/
   submodule : Submodule S P
-  /-- `Q` has a normal decomposition. -/
+  /-- $`Q` has a normal decomposition. -/
   nonempty_normalDecomposition : Nonempty (submodule.NormalDecomposition I)
-  /-- `P` is finitely generated. -/
+  /-- {lean}`P` is finitely generated. -/
   finite : Module.Finite S P
-  /-- `P` is projective. -/
+  /-- {lean}`P` is projective. -/
   projective : Module.Projective S P
-  /-- The Frobenius `F : P → P`, semilinear over `σ`. -/
+  /-- The Frobenius $`F : P \to P`, semilinear over $`\sigma`. -/
   frobenius : P →ₛₗ[(F.frobenius : S →+* S)] P
-  /-- The divided Frobenius `F₁ : Q → P`, semilinear over `σ`. -/
+  /-- The divided Frobenius $`F_1 : Q \to P`, semilinear over $`\sigma`. -/
   divFrobenius : submodule →ₛₗ[(F.frobenius : S →+* S)] P
-  /-- `F₁ (a x) = σ₁ a • F x` for `a ∈ I` and `x ∈ P`. -/
+  /-- $`F_1(a x) = \sigma_1(a) \cdot F(x)` for $`a \in I` and $`x \in P`. -/
   divFrobenius_smul (a : I) (x : P) (h : (a : S) • x ∈ submodule) :
     divFrobenius ⟨(a : S) • x, h⟩ = F.divFrobenius a • frobenius x
-  /-- The image of `F₁` generates `P`. -/
+  /-- The image of $`F_1` generates {lean}`P`. -/
   span_range_divFrobenius : Submodule.span S (Set.range divFrobenius) = ⊤
 
 namespace Window
 
 variable {F} {P : Type w} [AddCommGroup P] [Module S P] (W : F.Window P)
 
-/-- The submodule `Q` of a window contains `I P`. -/
+/-- The submodule $`Q` of a window contains {lean}`I • (⊤ : Submodule S P)`. -/
 theorem smul_top_le : I • (⊤ : Submodule S P) ≤ W.submodule :=
   W.nonempty_normalDecomposition.some.smul_top_le
 
-/-- `a x ∈ Q` for `a ∈ I` and `x ∈ P`. -/
+/-- $`a x \in Q` for $`a \in I` and $`x \in P`. -/
 theorem smul_mem {a : S} (ha : a ∈ I) (x : P) : a • x ∈ W.submodule :=
   W.smul_top_le (Submodule.smul_mem_smul ha Submodule.mem_top)
 
-/-- On `Q` the Frobenius is the frame constant times the divided Frobenius: `F x = θ • F₁ x`. -/
+/-- On $`Q` the Frobenius is the frame constant times the divided Frobenius:
+$`F x = \theta \cdot F_1 x`. -/
 theorem frobenius_eq_constant_smul (x : W.submodule) :
     W.frobenius x = F.constant • W.divFrobenius x := by
   refine F.eq_of_forall_divFrobenius_smul_eq fun a ↦ ?_
@@ -117,8 +128,10 @@ theorem frobenius_eq_constant_smul (x : W.submodule) :
         simp [F.frobenius_eq_constant_mul, mul_smul]
     _ = F.divFrobenius a • F.constant • W.divFrobenius x := smul_comm _ _ _
 
-/-- Two windows on `P` with the same submodule `Q` and the same divided Frobenius are equal: the
-Frobenius is determined by the divided Frobenius through `σ₁ a • F x = F₁ (a x)` for `a ∈ I`. -/
+/-- Two windows on {lean}`P` with the same submodule $`Q` and the same divided Frobenius are equal:
+the Frobenius is determined by the divided Frobenius through $`\sigma_1(a) \cdot F(x) = F_1(a x)`
+for $`a \in I`.
+-/
 @[ext (iff := false)]
 theorem ext {W W' : F.Window P} (hQ : W.submodule = W'.submodule)
     (h : ∀ x (hx : x ∈ W.submodule), W.divFrobenius ⟨x, hx⟩ = W'.divFrobenius ⟨x, hQ ▸ hx⟩) :
@@ -133,20 +146,20 @@ theorem ext {W W' : F.Window P} (hQ : W.submodule = W'.submodule)
     rw [← hFr a x hx, ← hFr' a x hx]
   rfl
 
-/-- Linear maps out of `P` agreeing on the image of the divided Frobenius are equal, since this
-image generates `P`. -/
+/-- Linear maps out of {lean}`P` agreeing on the image of the divided Frobenius are equal, since
+this image generates {lean}`P`. -/
 theorem linearMap_ext_divFrobenius {M : Type*} [AddCommMonoid M] [Module S M] {g g' : P →ₗ[S] M}
     (h : ∀ x, g (W.divFrobenius x) = g' (W.divFrobenius x)) : g = g' :=
   LinearMap.ext_on_range W.span_range_divFrobenius h
 
-/-- A *homomorphism of windows* `(P, Q, F, F₁) → (P', Q', F', F₁')`: an `S`-linear map `g : P → P'`
-with `g Q ⊆ Q'` and `F₁' ∘ g = g ∘ F₁` on `Q`. It then commutes with the Frobenius
-(`TauCeti.RelativeDisplayFrame.Window.Hom.map_frobenius`). -/
+/-- A _homomorphism of windows_ $`(P, Q, F, F_1) \to (P', Q', F', F_1')`: an {lean}`S`-linear map
+$`g : P \to P'` with $`g Q \subseteq Q'` and $`F_1' \circ g = g \circ F_1` on $`Q`. It then commutes
+with the Frobenius ({forward}`TauCeti.RelativeDisplayFrame.Window.Hom.map_frobenius`). -/
 structure Hom {P' : Type w'} [AddCommGroup P'] [Module S P'] (W : F.Window P)
     (W' : F.Window P') extends P →ₗ[S] P' where
-  /-- `g` carries `Q` into `Q'`. -/
+  /-- $`g` carries $`Q` into $`Q'`. -/
   map_mem' : ∀ x ∈ W.submodule, toLinearMap x ∈ W'.submodule
-  /-- `F₁' ∘ g = g ∘ F₁` on `Q`. -/
+  /-- $`F_1' \circ g = g \circ F_1` on $`Q`. -/
   map_divFrobenius' (x : W.submodule) :
     W'.divFrobenius ⟨toLinearMap x, map_mem' x x.property⟩ = toLinearMap (W.divFrobenius x)
 
@@ -397,8 +410,8 @@ end Hom
 
 end Window
 
-/-- The frame `(S, I, σ, σ₁)` as a window over itself: `P = S`, `Q = I`, `F = σ` and `F₁ = σ₁`.
-Its normal decomposition is `S = 0 ⊕ S`, so `P / Q = S / I`. -/
+/-- The frame $`(S, I, \sigma, \sigma_1)` as a window over itself: $`P = S`, $`Q = I`, $`F = \sigma`
+and $`F_1 = \sigma_1`. Its normal decomposition is $`S = 0 \oplus S`, so $`P / Q = S / I`. -/
 def toWindow : F.Window S where
   submodule := I
   nonempty_normalDecomposition := ⟨.ofIsCompl isCompl_bot_top <| by

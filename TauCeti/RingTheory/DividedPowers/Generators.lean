@@ -9,44 +9,55 @@ public import Mathlib.RingTheory.DividedPowers.RatAlgebra
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Data.Finset.Sym
 import TauCeti.Data.Nat.Choose.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided powers from identities on generators
 
-An *additive divided-power candidate* on an ideal `I` of a commutative semiring `A` is a family of
-maps `δₙ : A → A`, vanishing outside `I` as for Mathlib's `DividedPowers`, that satisfies every
-axiom of a divided power structure except two: the multiplication identity
-`δₘ(x) δₙ(x) = (m + n).choose m * δₘ₊ₙ(x)` and the iteration identity
-`δₘ(δₙ(x)) = uniformBell m n * δₘₙ(x)` for `n ≠ 0`. Both identities are stable under sums, so they
-hold on all of `I` as soon as they hold on a generating set, and the candidate is then a divided
-power structure. This is how divided powers are usually constructed: by gluing them on a sum of
-ideals (`TauCeti.RingTheory.DividedPowers.Glue`), on divided power polynomial algebras and on
-divided power envelopes, where only the generators are under control.
+An _additive divided-power candidate_ on an ideal $`I` of a commutative semiring $`A` is a family of
+maps $`\delta_n : A \to A`, vanishing outside $`I` as for Mathlib's {name}`DividedPowers`, that
+satisfies every axiom of a divided power structure except two: the multiplication identity
+$`\delta_m(x) \delta_n(x) = \operatorname{choose}(m + n, m) \cdot \delta_{m+n}(x)` and the iteration
+identity $`\delta_m(\delta_n(x)) = \operatorname{uniformBell}(m, n) \cdot \delta_{mn}(x)` for
+$`n \ne 0`. Both identities are stable under sums, so they hold on all of $`I` as soon as they hold
+on a generating set, and the candidate is then a divided power structure. This is how divided powers
+are usually constructed: by gluing them on a sum of ideals
+({module -checked}`TauCeti.RingTheory.DividedPowers.Glue`), on divided power polynomial algebras and
+on divided power envelopes, where only the generators are under control.
 
 ## Main definitions
 
-* `TauCeti.PD.AdditivePowers I`: additive divided-power candidates on `I`.
-* `TauCeti.PD.AdditivePowers.ofDividedPowers`: the candidate underlying a divided power structure.
-* `TauCeti.PD.AdditivePowers.toDividedPowers`: the divided power structure on `I = span S` built
-  from a candidate satisfying both identities at every `s ∈ S`.
+* {forward}`TauCeti.PD.AdditivePowers` of $`I`: additive divided-power candidates on $`I`.
+* {forward}`TauCeti.PD.AdditivePowers.ofDividedPowers`: the candidate underlying a divided power
+  structure.
+* {forward}`TauCeti.PD.AdditivePowers.toDividedPowers`: the divided power structure on
+  $`I = \operatorname{span}(S)` built from a candidate satisfying both identities at every
+  $`s \in S`.
 
 ## Main results
 
-* `TauCeti.PD.AdditivePowers.dpow_eq_from_gens`: candidates agreeing on generators are equal.
-* `TauCeti.PD.AdditivePowers.mul_dpow_add`: the multiplication identity is stable under sums.
-* `TauCeti.PD.AdditivePowers.mul_dpow_of_span`: propagation of `mul_dpow` from a generating set.
-* `TauCeti.PD.AdditivePowers.dpow_comp_add`: the iteration identity is stable under sums.
-* `TauCeti.PD.AdditivePowers.dpow_comp_of_span`: propagation of `dpow_comp` from a generating set.
-* `TauCeti.PD.AdditivePowers.toDividedPowers_unique`: a divided power structure is determined by
-  its candidate.
+* {forward}`TauCeti.PD.AdditivePowers.dpow_eq_from_gens`: candidates agreeing on generators are
+  equal.
+* {forward}`TauCeti.PD.AdditivePowers.mul_dpow_add`: the multiplication identity is stable under
+  sums.
+* {forward}`TauCeti.PD.AdditivePowers.mul_dpow_of_span`: propagation of
+  {name}`DividedPowers.mul_dpow` from a generating set.
+* {forward}`TauCeti.PD.AdditivePowers.dpow_comp_add`: the iteration identity is stable under sums.
+* {forward}`TauCeti.PD.AdditivePowers.dpow_comp_of_span`: propagation of
+  {name}`DividedPowers.dpow_comp` from a generating set.
+* {forward}`TauCeti.PD.AdditivePowers.toDividedPowers_unique`: a divided power structure is
+  determined by its candidate.
 
 ## Implementation notes
 
-For the iteration identity at `x + y`, the expansion of `δₘ(δₙ(x + y))` by the axioms of a
-candidate and the identities at `x` and `y` is `∑_{a + b = m n} c_{a,b} δₐ(x) δ_b(y)`, with natural
-number coefficients `c_{a,b}` that do not depend on `A`. Carrying out the same expansion in `ℚ[X]`,
-with the divided powers `f ↦ fⁿ / n!`, `x = X` and `y = 1`, and comparing the coefficients of
-`Xᵃ` shows `c_{a,b} = uniformBell m n`.
+For the iteration identity at $`x + y`, the expansion of $`\delta_m(\delta_n(x + y))` by the axioms
+of a candidate and the identities at $`x` and $`y` is
+$`\sum_{a + b = m n} c_{a,b} \delta_a(x) \delta_b(y)`, with natural number coefficients $`c_{a,b}`
+that do not depend on $`A`. Carrying out the same expansion in $`\mathbb{Q}[X]`, with the divided
+powers $`f \mapsto f^n / n!`, $`x = X` and $`y = 1`, and comparing the coefficients of $`X^a` shows
+$`c_{a,b} = \operatorname{uniformBell}(m, n)`.
 
 ## References
 
@@ -61,11 +72,12 @@ namespace TauCeti.PD
 
 variable {A : Type*} [CommSemiring A] (I : Ideal A)
 
-/-- An additive divided-power candidate on an ideal `I`: maps `δₙ : A → A`, zero outside `I`, with
-`δ₀ = 1` and `δ₁ = id` on `I`, `δₙ(I) ⊆ I` for `n ≠ 0`, the addition law and homogeneity. Unlike a
-divided power structure, it need not satisfy the multiplication and iteration identities. -/
+/-- An additive divided-power candidate on an ideal {lean}`I`: maps $`\delta_n : A \to A`, zero
+outside {lean}`I`, with $`\delta_0 = 1` and $`\delta_1 = id` on {lean}`I`,
+$`\delta_n(I) \subseteq I` for $`n \ne 0`, the addition law and homogeneity. Unlike a divided power
+structure, it need not satisfy the multiplication and iteration identities. -/
 structure AdditivePowers where
-  /-- The operations `δₙ`, as total functions vanishing outside `I`. -/
+  /-- The operations $`\delta_n`, as total functions vanishing outside {lean}`I`. -/
   dpow : ℕ → A → A
   dpow_null : ∀ {n x}, x ∉ I → dpow n x = 0
   dpow_zero : ∀ {x}, x ∈ I → dpow 0 x = 1
@@ -81,7 +93,7 @@ attribute [simp high] dpow_null dpow_zero dpow_one
 
 variable {I}
 
-/-- Candidates with the same operations on `I` are equal. -/
+/-- Candidates with the same operations on {lean}`I` are equal. -/
 @[ext]
 theorem ext {δ δ' : AdditivePowers I} (h : ∀ n, ∀ x ∈ I, δ.dpow n x = δ'.dpow n x) :
     δ = δ' := by
@@ -108,14 +120,15 @@ theorem ofDividedPowers_dpow (γ : DividedPowers I) (n : ℕ) (x : A) :
     (ofDividedPowers γ).dpow n x = γ.dpow n x :=
   (rfl)
 
-/-- Two `DividedPowers` structures are equal if and only if their underlying additive candidates
-are equal. -/
+/-- Two {name}`DividedPowers` structures are equal if and only if their underlying additive
+candidates are equal. -/
 @[simp]
 theorem ofDividedPowers_inj {γ γ' : DividedPowers I} :
     ofDividedPowers γ = ofDividedPowers γ' ↔ γ = γ' :=
   ⟨fun h ↦ DividedPowers.coe_injective (I := I) (congrArg AdditivePowers.dpow h), fun h ↦ h ▸ rfl⟩
 
-/-- Transporting an `AdditivePowers` structure along an equality of ideals preserves `dpow`. -/
+/-- Transporting an {name}`AdditivePowers` structure along an equality of ideals preserves
+{name}`dpow`. -/
 @[simp]
 theorem dpow_eqRec {I₁ I₂ : Ideal A} (e : I₁ = I₂) (δ : AdditivePowers I₁) (n : ℕ) (x : A) :
     (e ▸ δ).dpow n x = δ.dpow n x := by
@@ -124,19 +137,19 @@ theorem dpow_eqRec {I₁ I₂ : Ideal A} (e : I₁ = I₂) (δ : AdditivePowers 
 
 variable (δ : AdditivePowers I)
 
-/-- In positive degree a candidate vanishes at `0`. -/
+/-- In positive degree a candidate vanishes at $`0`. -/
 @[simp high]
 theorem dpow_eval_zero {n : ℕ} (hn : n ≠ 0) : δ.dpow n 0 = 0 := by
   have h := δ.dpow_mul (n := n) (a := 0) I.zero_mem
   rwa [zero_mul, zero_pow hn, zero_mul] at h
 
-/-- `AdditivePowers.dpow_add` with a sum over `range (n + 1)`. -/
+/-- {name}`AdditivePowers.dpow_add` with a sum over {lean}`range (n + 1)`. -/
 theorem dpow_add' {n : ℕ} {x y : A} (hx : x ∈ I) (hy : y ∈ I) :
     δ.dpow n (x + y) = ∑ k ∈ range (n + 1), δ.dpow k x * δ.dpow (n - k) y := by
   rw [δ.dpow_add hx hy, sum_antidiagonal_eq_sum_range_succ_mk]
 
-/-- If two additive divided-power candidates on `I` agree on a generating set of `I`, then they
-are equal. -/
+/-- If two additive divided-power candidates on {lean}`I` agree on a generating set of {lean}`I`,
+then they are equal. -/
 theorem dpow_eq_from_gens (δ' : AdditivePowers I) {S : Set A} (hS : I = Ideal.span S)
     (hdp : ∀ {n : ℕ}, ∀ a ∈ S, δ.dpow n a = δ'.dpow n a) : δ' = δ := by
   suffices ∀ z ∈ Ideal.span S, ∀ n, δ.dpow n z = δ'.dpow n z by
@@ -172,16 +185,17 @@ theorem prod_dpow {x : A} (hx : x ∈ I)
     push_cast
     ring
 
-/-- At an element where the multiplication identity holds, `δⱼ(x) ^ c` is a multinomial coefficient
-times `δ_{c j}(x)`. -/
+/-- At an element where the multiplication identity holds, $`\delta_j(x)^c` is a multinomial
+coefficient times $`\delta_{c j}(x)`. -/
 theorem pow_dpow {x : A} (hx : x ∈ I)
     (hmul : ∀ m n, δ.dpow m x * δ.dpow n x = (m + n).choose m * δ.dpow (m + n) x) (c j : ℕ) :
     δ.dpow j x ^ c = multinomial (range c) (fun _ ↦ j) * δ.dpow (c * j) x := by
   have h := δ.prod_dpow hx hmul (s := range c) (n := fun _ ↦ j)
   rwa [prod_const, card_range, sum_const, card_range, smul_eq_mul] at h
 
-/-- The multiplication identity `δₘ(z) δₙ(z) = (m + n).choose m * δₘ₊ₙ(z)` for all `m, n`, if it
-holds at `x` and at `y`, also holds at `x + y`. -/
+/-- The multiplication identity
+$`\delta_m(z) \delta_n(z) = \operatorname{choose}(m + n, m) \cdot \delta_{m+n}(z)` for all $`m, n`,
+if it holds at {lean}`x` and at {lean}`y`, also holds at $`x + y`. -/
 theorem mul_dpow_add {x y : A} (hx : x ∈ I) (hy : y ∈ I)
     (hmx : ∀ m n, δ.dpow m x * δ.dpow n x = (m + n).choose m * δ.dpow (m + n) x)
     (hmy : ∀ m n, δ.dpow m y * δ.dpow n y = (m + n).choose m * δ.dpow (m + n) y) (m n : ℕ) :
@@ -213,22 +227,24 @@ theorem mul_dpow_add {x y : A} (hx : x ∈ I) (hy : y ∈ I)
 
 /-! ### The iteration identity at a sum -/
 
-/-- The coefficient of `δ_{c i}(x) δ_{c (n - i)}(y)` in `δ_c(δ_i(x) δ_{n - i}(y))`. -/
+/-- The coefficient of $`\delta_{c i}(x) \delta_{c (n - i)}(y)` in
+$`\delta_c(\delta_i(x) \delta_{n - i}(y))`. -/
 private def termCoeff (n c i : ℕ) : ℕ :=
   if i = 0 then uniformBell c n else uniformBell c i * multinomial (range c) (fun _ ↦ n - i)
 
-/-- The `x`-weight and the `y`-weight of a multiset of indices `i ≤ n`, each `i` standing for the
-term `δ_i(x) δ_{n - i}(y)` of `δ_n(x + y)`. -/
+/-- The $`x`-weight and the $`y`-weight of a multiset of indices $`i \le n`, each $`i` standing for
+the term $`\delta_i(x) \delta_{n - i}(y)` of $`\delta_n(x + y)`. -/
 private def symWeight (n : ℕ) {m : ℕ} (k : Sym ℕ m) : ℕ × ℕ :=
   (∑ i ∈ range (n + 1), Multiset.count i k * i, ∑ i ∈ range (n + 1), Multiset.count i k * (n - i))
 
-/-- The coefficient contributed by a multiset of indices to `δ_m(δ_n(x + y))`. -/
+/-- The coefficient contributed by a multiset of indices to $`\delta_m(\delta_n(x + y))`. -/
 private def symCoeff (n : ℕ) {m : ℕ} (k : Sym ℕ m) : ℕ :=
   (∏ i ∈ range (n + 1), termCoeff n (Multiset.count i k) i) *
     (multinomial (range (n + 1)) (fun i ↦ Multiset.count i k * i) *
       multinomial (range (n + 1)) (fun i ↦ Multiset.count i k * (n - i)))
 
-/-- The coefficient of `δ_a(x) δ_b(y)` in `δ_m(δ_n(x + y))`, for `(a, b) = p`. -/
+/-- The coefficient of $`\delta_a(x) \delta_b(y)` in $`\delta_m(\delta_n(x + y))`, for
+$`(a, b) = p`. -/
 private def compCoeff (m n : ℕ) (p : ℕ × ℕ) : ℕ :=
   ∑ k ∈ (range (n + 1)).sym m with symWeight n k = p, symCoeff n k
 
@@ -294,7 +310,7 @@ section Rational
 
 open Polynomial
 
-/-- The divided powers `f ↦ fⁿ / n!` on the unit ideal of `ℚ[X]`. -/
+/-- The divided powers $`f \mapsto f^n / n!` on the unit ideal of $`\mathbb{Q}[X]`. -/
 private noncomputable abbrev ratDP : DividedPowers (⊤ : Ideal ℚ[X]) :=
   open scoped Classical in DividedPowers.RatAlgebra.dividedPowers ⊤
 
@@ -316,8 +332,8 @@ private theorem coeff_sum_ratDP {N : ℕ} (e : ℕ × ℕ → ℕ) {p : ℕ × �
   rw [mem_antidiagonal] at hp hq
   exact fun h ↦ hqp (Prod.ext h.symm (by omega))
 
-/-- Two natural-number coefficient families agree on `antidiagonal N` once they give the same
-combination of the rational divided powers `Xᵃ / a! * 1 / b!`. -/
+/-- Two natural-number coefficient families agree on {lean}`antidiagonal N` once they give the same
+combination of the rational divided powers $`X^a / a! \cdot 1 / b!`. -/
 private theorem eq_of_sum_ratDP_eq {N : ℕ} {c d : ℕ × ℕ → ℕ}
     (h : ∑ q ∈ antidiagonal N, (c q : ℚ[X]) * (ratDP.dpow q.1 X * ratDP.dpow q.2 1) =
       ∑ q ∈ antidiagonal N, (d q : ℚ[X]) * (ratDP.dpow q.1 X * ratDP.dpow q.2 1))
@@ -340,8 +356,10 @@ private theorem compCoeff_eq_uniformBell (m : ℕ) {n : ℕ} (hn : n ≠ 0) {p :
 
 end Rational
 
-/-- The iteration identity `δₘ(δₙ(z)) = uniformBell m n * δₘₙ(z)` for all `m` and all `n ≠ 0`,
-if it holds at `x` and at `y` together with the multiplication identity, also holds at `x + y`. -/
+/-- The iteration identity
+$`\delta_m(\delta_n(z)) = \operatorname{uniformBell}(m, n) \cdot \delta_{mn}(z)` for all {lean}`m`
+and all $`n \ne 0`, if it holds at {lean}`x` and at {lean}`y` together with the multiplication
+identity, also holds at $`x + y`. -/
 theorem dpow_comp_add {x y : A} (hx : x ∈ I) (hy : y ∈ I)
     (hmx : ∀ m n, δ.dpow m x * δ.dpow n x = (m + n).choose m * δ.dpow (m + n) x)
     (hmy : ∀ m n, δ.dpow m y * δ.dpow n y = (m + n).choose m * δ.dpow (m + n) y)
@@ -352,14 +370,14 @@ theorem dpow_comp_add {x y : A} (hx : x ∈ I) (hy : y ∈ I)
   rw [dpow_dpow_add_eq_sum hx hy hmx hmy hcx hcy m hn, δ.dpow_add hx hy, mul_sum]
   exact sum_congr rfl fun p hp ↦ by rw [compCoeff_eq_uniformBell m hn hp]
 
-/-- The multiplication identity holds automatically at `0`. -/
+/-- The multiplication identity holds automatically at $`0`. -/
 theorem mul_dpow_zero (m n : ℕ) :
     δ.dpow m 0 * δ.dpow n 0 = ((m + n).choose m : A) * δ.dpow (m + n) 0 := by
   rcases eq_or_ne m 0 with rfl | hm
   · simp
   · rw [δ.dpow_eval_zero hm, zero_mul, δ.dpow_eval_zero (by omega), mul_zero]
 
-/-- The multiplication identity is preserved under multiplication by any scalar `a : A`. -/
+/-- The multiplication identity is preserved under multiplication by any scalar $`a : A`. -/
 theorem mul_dpow_mul {x : A} (hx : x ∈ I) (a : A) {m n : ℕ}
     (h : δ.dpow m x * δ.dpow n x = ((m + n).choose m : A) * δ.dpow (m + n) x) :
     δ.dpow m (a * x) * δ.dpow n (a * x) =
@@ -371,7 +389,7 @@ theorem mul_dpow_mul {x : A} (hx : x ∈ I) (a : A) {m n : ℕ}
     _ = a ^ (m + n) * (((m + n).choose m : A) * δ.dpow (m + n) x) := by rw [h]
     _ = ((m + n).choose m : A) * (a ^ (m + n) * δ.dpow (m + n) x) := by ring
 
-/-- The iteration identity holds automatically at `0`. -/
+/-- The iteration identity holds automatically at $`0`. -/
 theorem dpow_comp_zero (m : ℕ) {n : ℕ} (hn : n ≠ 0) :
     δ.dpow m (δ.dpow n 0) = (uniformBell m n : A) * δ.dpow (m * n) 0 := by
   rw [δ.dpow_eval_zero hn]
@@ -379,7 +397,7 @@ theorem dpow_comp_zero (m : ℕ) {n : ℕ} (hn : n ≠ 0) :
   · simp [uniformBell_zero_left]
   · rw [δ.dpow_eval_zero hm, δ.dpow_eval_zero (Nat.mul_ne_zero hm hn), mul_zero]
 
-/-- The iteration identity is preserved under multiplication by any scalar `a : A`. -/
+/-- The iteration identity is preserved under multiplication by any scalar $`a : A`. -/
 theorem dpow_comp_mul {x : A} (hx : x ∈ I) (a : A) {m n : ℕ} (hn : n ≠ 0)
     (h : δ.dpow m (δ.dpow n x) = (uniformBell m n : A) * δ.dpow (m * n) x) :
     δ.dpow m (δ.dpow n (a * x)) = (uniformBell m n : A) * δ.dpow (m * n) (a * x) := by
@@ -393,8 +411,8 @@ section Generators
 variable {S : Set A} (hS : I = Ideal.span S)
 include hS
 
-/-- If the multiplication identity holds on a generating set `S` of `I`, then it holds on all of
-`I`. -/
+/-- If the multiplication identity holds on a generating set {lean}`S` of {lean}`I`, then it holds
+on all of {lean}`I`. -/
 theorem mul_dpow_of_span
     (hmul : ∀ s ∈ S, ∀ m n, δ.dpow m s * δ.dpow n s = (m + n).choose m * δ.dpow (m + n) s)
     {x : A} (hx : x ∈ I) (m n : ℕ) :
@@ -407,8 +425,8 @@ theorem mul_dpow_of_span
   | add x y hx hy ihx ihy => exact δ.mul_dpow_add (hI hx) (hI hy) ihx ihy m n
   | smul a x hx ih => exact δ.mul_dpow_mul (hI hx) a (ih m n)
 
-/-- If the multiplication and iteration identities hold on a generating set `S` of `I`, then the
-iteration identity holds on all of `I`. -/
+/-- If the multiplication and iteration identities hold on a generating set {lean}`S` of {lean}`I`,
+then the iteration identity holds on all of {lean}`I`. -/
 theorem dpow_comp_of_span
     (hmul : ∀ s ∈ S, ∀ m n, δ.dpow m s * δ.dpow n s = (m + n).choose m * δ.dpow (m + n) s)
     (hcomp : ∀ s ∈ S, ∀ m n, n ≠ 0 →
@@ -427,8 +445,9 @@ theorem dpow_comp_of_span
       (fun m n hn ↦ ihx m hn) (fun m n hn ↦ ihy m hn) m hn
   | smul a x hx ih => exact δ.dpow_comp_mul (hI hx) a hn (ih m hn)
 
-/-- The divided power structure on `I = span S` with the operations of an additive candidate `δ`
-satisfying the multiplication and iteration identities at every generator `s ∈ S`.
+/-- The divided power structure on $`I = \operatorname{span}(S)` with the operations of an additive
+candidate {lean}`δ` satisfying the multiplication and iteration identities at every generator
+$`s \in S`.
 
 [Stacks Project, Tag 07GP](https://stacks.math.columbia.edu/tag/07GP) -/
 def toDividedPowers
@@ -460,15 +479,15 @@ theorem ofDividedPowers_toDividedPowers :
     ofDividedPowers (δ.toDividedPowers hS hmul hcomp) = δ :=
   ext fun _ _ _ ↦ by simp
 
-/-- A divided power structure whose operations are those of `δ` is the structure built from `δ`
-and any generating set. -/
+/-- A divided power structure whose operations are those of {lean}`δ` is the structure built from
+{lean}`δ` and any generating set. -/
 theorem toDividedPowers_unique {γ : DividedPowers I} (h : ofDividedPowers γ = δ) :
     γ = δ.toDividedPowers hS hmul hcomp := by
   subst h
   exact DividedPowers.ext _ _ fun _ _ ↦ by simp
 
 omit hS in
-/-- The structure built from `δ` does not depend on the generating set. -/
+/-- The structure built from {lean}`δ` does not depend on the generating set. -/
 theorem toDividedPowers_generators {S' : Set A} (hS : I = Ideal.span S) (hS' : I = Ideal.span S')
     (hmul : ∀ s ∈ S, ∀ m n, δ.dpow m s * δ.dpow n s = (m + n).choose m * δ.dpow (m + n) s)
     (hcomp : ∀ s ∈ S, ∀ m n, n ≠ 0 →
@@ -480,7 +499,7 @@ theorem toDividedPowers_generators {S' : Set A} (hS : I = Ideal.span S) (hS' : I
   DividedPowers.ext _ _ fun _ _ ↦ by simp
 
 omit hS in
-/-- Rebuilding a divided power structure from `ofDividedPowers γ` recovers `γ`. -/
+/-- Rebuilding a divided power structure from {lean}`ofDividedPowers γ` recovers {lean}`γ`. -/
 @[simp]
 theorem toDividedPowers_ofDividedPowers (γ : DividedPowers I) {S : Set A} (hS : I = Ideal.span S)
     (hmul : ∀ s ∈ S, ∀ m n,

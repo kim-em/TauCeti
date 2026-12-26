@@ -9,27 +9,32 @@ public import Mathlib.RingTheory.DividedPowerAlgebra.Init
 public import Mathlib.Algebra.DirectSum.Internal
 public import TauCeti.RingTheory.GradedAlgebra.Generators
 
+set_option doc.verso true
+
 /-!
 # Homogeneous pieces of the divided power algebra
 
-For a module `M` over a commutative semiring `R`, this file defines the degree-`d` homogeneous
-piece of `DividedPowerAlgebra R M`. It is the `R`-submodule spanned by products of divided-power
-generators whose indices sum to `d`. In particular, `dp R d m` belongs to the degree-`d` piece.
+For a module $`M` over a commutative semiring $`R`, this file defines the degree-$`d`
+homogeneous piece of the divided power algebra {name}`DividedPowerAlgebra` of $`M` over $`R`.
+It is the $`R`-submodule spanned by products of divided-power generators whose indices sum to
+$`d`. In particular, the generator $`\operatorname{dp}_R(d, m)` ({name}`DividedPowerAlgebra.dp`)
+belongs to the degree-$`d` piece.
 
-A linear map `M →ₗ[R] N` restricts the functorial map on divided power algebras to every
+An $`R`-linear map $`M \to N` restricts the functorial map on divided power algebras to every
 homogeneous piece. These restricted maps preserve divided-power generators and satisfy the
-identity and composition laws. For a second module `N`, the product
-`x ⊗ y ↦ Γ(inl)(x) Γ(inr)(y)` maps `Γ^d_R(M) ⊗[R] Γ^e_R(N)` to `Γ^{d + e}_R(M × N)`
-(`DividedPowerAlgebra.homogeneousProdMul`), naturally in both modules.
+identity and composition laws. For a second module $`N`, the product
+$`x \otimes y \mapsto \Gamma(\mathrm{inl})(x)\, \Gamma(\mathrm{inr})(y)` maps
+$`\Gamma^d_R(M) \otimes_R \Gamma^e_R(N)` to $`\Gamma^{d + e}_R(M \times N)`
+({forward}`DividedPowerAlgebra.homogeneousProdMul`), naturally in both modules.
 
 The construction follows Roby's grading of the divided power algebra.
-The ambient `DividedPowerAlgebra`, its generators and its functorial map are the Mathlib
+The ambient {name}`DividedPowerAlgebra`, its generators and its functorial map are the Mathlib
 formalization by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963),
-  III §§1–2][Roby-1963]
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963),
+  III §§1–2 \[Roby-1963\]
 -/
 
 public section
@@ -43,7 +48,7 @@ variable [AddCommMonoid M] [Module R M]
 variable [AddCommMonoid N] [Module R N]
 variable [AddCommMonoid P] [Module R P]
 
-/-- The degree-`d` homogeneous piece of the divided power algebra. -/
+/-- The degree-{lean}`d` homogeneous piece of the divided power algebra. -/
 def homogeneousSubmodule (d : ℕ) : Submodule R (DividedPowerAlgebra R M) :=
   TauCeti.GradedAlgebra.wordSpan R (fun nm : ℕ × M ↦ dp R nm.1 nm.2) Prod.fst d
 
@@ -54,17 +59,17 @@ theorem prod_dp_mem_homogeneousSubmodule (l : List (ℕ × M)) :
       homogeneousSubmodule (R := R) (M := M) (l.map Prod.fst).sum :=
   TauCeti.GradedAlgebra.prod_mem_wordSpan _ _ l
 
-/-- A submodule contains the degree-`d` piece if and only if it contains every product of
-divided-power generators whose indices sum to `d`. -/
+/-- A submodule contains the degree-{lean}`d` piece if and only if it contains every product of
+divided-power generators whose indices sum to {lean}`d`. -/
 theorem homogeneousSubmodule_le_iff {d : ℕ} {p : Submodule R (DividedPowerAlgebra R M)} :
     homogeneousSubmodule (R := R) (M := M) d ≤ p ↔
       ∀ l : List (ℕ × M), (l.map Prod.fst).sum = d →
         (l.map fun nm ↦ dp R nm.1 nm.2).prod ∈ p :=
   TauCeti.GradedAlgebra.wordSpan_le_iff d p
 
-/-- An induction principle for the degree-`d` piece: a property of its elements holds as soon as
-it holds for products of divided-power generators whose indices sum to `d` and is stable under
-zero, addition and scalar multiplication. -/
+/-- An induction principle for the degree-{lean}`d` piece: a property of its elements holds as soon
+as it holds for products of divided-power generators whose indices sum to {lean}`d` and is stable
+under zero, addition and scalar multiplication. -/
 @[elab_as_elim]
 theorem homogeneousSubmodule_induction {d : ℕ}
     {motive : (x : DividedPowerAlgebra R M) → x ∈ homogeneousSubmodule (R := R) (M := M) d → Prop}
@@ -92,7 +97,7 @@ theorem homogeneousSubmodule_ext {d : ℕ}
   rintro ⟨_, l, hl, rfl⟩
   exact h l hl
 
-/-- The generator `dp R d m` is homogeneous of degree `d`. -/
+/-- The generator {lean}`dp R d m` is homogeneous of degree {lean}`d`. -/
 theorem dp_mem_homogeneousSubmodule (d : ℕ) (m : M) :
     dp R d m ∈ homogeneousSubmodule (R := R) (M := M) d := by
   simpa using prod_dp_mem_homogeneousSubmodule (R := R) [(d, m)]
@@ -114,8 +119,8 @@ theorem mul_mem_homogeneousSubmodule {a b : ℕ} {x y : DividedPowerAlgebra R M}
     x * y ∈ homogeneousSubmodule (R := R) (M := M) (a + b) :=
   SetLike.mul_mem_graded hx hy
 
-/-- A product `∏_{j ∈ F} dp R kⱼ mⱼ` over a finite set belongs to the homogeneous piece of its
-total degree. -/
+/-- A product $`\prod_{j \in F} dp R k_j m_j` over a finite set belongs to the homogeneous piece of
+its total degree. -/
 theorem prod_dp_mem_homogeneousSubmodule_of_sum_finset_eq {ι : Type*} (F : Finset ι) {d : ℕ}
     (m : ι → M) (k : ι → ℕ) (hk : ∑ j ∈ F, k j = d) :
     ∏ j ∈ F, dp R (k j) (m j) ∈ homogeneousSubmodule (R := R) (M := M) d :=
@@ -129,7 +134,7 @@ theorem prod_dp_mem_homogeneousSubmodule_of_sum_eq {ι : Type*} [Fintype ι] {d 
   prod_dp_mem_homogeneousSubmodule_of_sum_finset_eq Finset.univ m k hk
 
 /-- Linear maps from a homogeneous piece agree if they agree on every product
-`∏ⱼ dp R kⱼ mⱼ` of a finite family whose indices sum to `d`. -/
+$`\prod_j \operatorname{dp}_R(k_j, m_j)` of a finite family whose indices sum to {lean}`d`. -/
 theorem homogeneousSubmodule_ext_prod_dp {d : ℕ}
     {f g : homogeneousSubmodule (R := R) (M := M) d →ₗ[R] N}
     (h : ∀ (n : ℕ) (m : Fin n → M) (k : Fin n → ℕ) (hk : ∑ j, k j = d),
@@ -143,7 +148,7 @@ theorem homogeneousSubmodule_ext_prod_dp {d : ℕ}
   simpa only [hp] using h l.length (fun j ↦ l[j.val].2) (fun j ↦ l[j.val].1) hk
 
 /-- The functorial map on divided power algebras preserves every homogeneous piece, including
-when it changes the base ring to an `R`-algebra `S`. -/
+when it changes the base ring to an {lean}`R`-algebra {lean}`S`. -/
 theorem map_mem_homogeneousSubmodule {S : Type*} [CommSemiring S] [Algebra R S] [Module S N]
     [IsScalarTower R S N] (f : M →ₗ[R] N) {d : ℕ} {x : DividedPowerAlgebra R M}
     (hx : x ∈ homogeneousSubmodule (R := R) (M := M) d) :
@@ -170,7 +175,7 @@ def mapHomogeneousSubmodule (f : M →ₗ[R] N) (d : ℕ) :
       (homogeneousSubmodule (R := R) (M := M) d).subtype)
     (fun x ↦ map_mem_homogeneousSubmodule f x.property)
 
-/-- The map on homogeneous pieces is the restriction of `DividedPowerAlgebra.map`. -/
+/-- The map on homogeneous pieces is the restriction of {name}`DividedPowerAlgebra.map`. -/
 @[simp]
 theorem coe_mapHomogeneousSubmodule_apply (f : M →ₗ[R] N) (d : ℕ)
     (x : homogeneousSubmodule (R := R) (M := M) d) :
@@ -205,7 +210,7 @@ theorem mapHomogeneousSubmodule_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P) (d 
 
 open scoped TensorProduct in
 /-- The maps on homogeneous pieces induced by a linear map commute with the multiplication
-`Γ^a_R(M) ⊗[R] Γ^c_R(M) → Γ^{a + c}_R(M)` of the pieces. -/
+$`\Gamma^a_R(M) \otimes_{R} \Gamma^c_R(M) \to \Gamma^{a + c}_R(M)` of the pieces. -/
 theorem mapHomogeneousSubmodule_lift_gMulLHom {a c : ℕ} (f : M →ₗ[R] N)
     (x : homogeneousSubmodule (R := R) (M := M) a) (y : homogeneousSubmodule (R := R) (M := M) c) :
     mapHomogeneousSubmodule f (a + c)
@@ -223,8 +228,9 @@ open TensorProduct
 variable {M' N' : Type*} [AddCommMonoid M'] [Module R M'] [AddCommMonoid N'] [Module R N']
 
 variable (R M N) in
-/-- The product `x ⊗ y ↦ Γ(inl)(x) Γ(inr)(y)` of homogeneous pieces, from
-`Γ^d_R(M) ⊗[R] Γ^e_R(N)` to `Γ^{d + e}_R(M × N)`. -/
+/-- The product
+$`x \otimes y \mapsto \Gamma(\operatorname{inl})(x) \, \Gamma(\operatorname{inr})(y)` of homogeneous
+pieces, from $`\Gamma^d_R(M) \otimes_{R} \Gamma^e_R(N)` to $`\Gamma^{d + e}_R(M \times N)`. -/
 def homogeneousProdMul (d e : ℕ) :
     homogeneousSubmodule (R := R) (M := M) d ⊗[R] homogeneousSubmodule (R := R) (M := N) e →ₗ[R]
       homogeneousSubmodule (R := R) (M := M × N) (d + e) :=
@@ -237,7 +243,8 @@ def homogeneousProdMul (d e : ℕ) :
     (fun _ _ _ ↦ Subtype.ext <| by simp [mul_add])
     (fun _ _ _ ↦ Subtype.ext <| by simp)
 
-/-- The product of homogeneous pieces sends `x ⊗ y` to `Γ(inl)(x) Γ(inr)(y)`. -/
+/-- The product of homogeneous pieces sends $`x \otimes y` to
+$`\Gamma(\operatorname{inl})(x) \, \Gamma(\operatorname{inr})(y)`. -/
 @[simp]
 theorem coe_homogeneousProdMul_tmul (d e : ℕ) (x : homogeneousSubmodule (R := R) (M := M) d)
     (y : homogeneousSubmodule (R := R) (M := N) e) :

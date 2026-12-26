@@ -6,34 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DividedPowers.RootString.G2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple divided powers generate the positive integral G₂ algebra
 
-For normalized positive Chevalley root vectors `x, y, z, w, v, s` of respective roots
-`α, β, α+β, 2α+β, 3α+β, 3α+2β`, the divided powers of `x` and `y` generate the
-same subring as the divided powers of all six vectors. This recovers the nonsimple
-root families integrally, without dividing by the structure constants two or three
-in that subring.
+For normalized positive Chevalley root vectors $`x, y, z, w, v, s` of respective roots
+$`\alpha, \beta, \alpha+\beta, 2\alpha+\beta, 3\alpha+\beta, 3\alpha+2\beta`, the divided powers of
+$`x` and $`y` generate the same subring as the divided powers of all six vectors. This recovers the
+nonsimple root families integrally, without dividing by the structure constants two or three in that
+subring.
 
 The coefficient-one formula
-`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`
-is triangular for total root height. In `x⁽ᵐ⁾ y⁽ⁿ⁾`, isolate the pure-root term at
-`(m,n) = (k,k), (2k,k), (3k,k), (3k,2k)` respectively. Every other factor has
+{name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`
+is triangular for total root height. In $`x^{(m)} y^{(n)}`, isolate the pure-root term at
+$`(m,n) = (k,k), (2k,k), (3k,k), (3k,2k)` respectively. Every other factor has
 strictly smaller height than the isolated term. A simultaneous induction therefore
 recovers the four families without presupposing any of them integral.
 
 ## Main results
 
-* `Subring.g2_dividedPower_mem_of_forall_dividedPower_mem`: a subring containing the two
+* {forward}`Subring.g2_dividedPower_mem_of_forall_dividedPower_mem`: a subring containing the two
   simple families contains all four nonsimple families.
-* `TauCeti.Associative.G2.closure_rootDividedPowers_eq_closure_simpleRootDividedPowers`:
+* {forward}`TauCeti.Associative.G2.closure_rootDividedPowers_eq_closure_simpleRootDividedPowers`:
   equality of the two generated subrings.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section

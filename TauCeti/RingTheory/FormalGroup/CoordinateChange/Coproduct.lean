@@ -9,12 +9,14 @@ public import TauCeti.RingTheory.FormalGroup.CoordinateChange.Grading
 public import TauCeti.RingTheory.FormalGroup.CoordinateChange.HopfAlgebroid
 import TauCeti.RingTheory.PowerSeries.Coordinate.Graded
 
+set_option doc.verso true
+
 /-!
 # The graded coproduct of strict coordinate changes
 
 The composition map for strict isomorphisms of formal group laws preserves homological
 degrees. Its target is the polynomial model of the tensor square, with the Lazard grading
-on coefficients and degree `2i` on both families `bᵢ` and `bᵢ'`. The coproduct also reflects
+on coefficients and degree $`2i` on both families $`b_i` and $`b_i'`. The coproduct also reflects
 homogeneity, by the left counit identity. These results retain the integral coefficient ring;
 no torsion-freeness or division is required.
 
@@ -23,7 +25,7 @@ Thus a graded map out of the tensor square composed with the coproduct is graded
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section

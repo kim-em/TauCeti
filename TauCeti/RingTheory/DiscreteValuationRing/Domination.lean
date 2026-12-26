@@ -12,20 +12,23 @@ import Mathlib.RingTheory.DedekindDomain.Dvr
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Localization.AsSubring
 import TauCeti.RingTheory.DedekindDomain.IntegralClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete valuation rings dominating one-dimensional local domains
 
-* `TauCeti.exists_isDiscreteValuationRing_isFractionRing_of_not_isField`: a Noetherian local
-  domain of dimension at most one that is not a field is dominated by a discrete valuation ring
-  inside its chosen fraction field.
+* {forward}`TauCeti.exists_isDiscreteValuationRing_isFractionRing_of_not_isField`: a Noetherian
+  local domain of dimension at most one that is not a field is dominated by a discrete valuation
+  ring inside its chosen fraction field.
 
 ## References
 
 * [Stacks Project, Lemma 10.119.13 (00PH)](https://stacks.math.columbia.edu/tag/00PH).
   This is the one-dimensional case with no extension of fraction fields. The normalization and
   localization argument follows the proof formalized in AxiomMath's Stacks development
-  (`StacksFrontier/RingTheory/DiscreteValuationRing/Existence.lean`).
+  (StacksFrontier/RingTheory/DiscreteValuationRing/Existence.lean).
 -/
 
 public section

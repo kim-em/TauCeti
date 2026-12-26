@@ -8,16 +8,19 @@ module
 public import TauCeti.RingTheory.FormalGroup.CoordinateChange.Grading
 public import TauCeti.RingTheory.FormalGroup.CoordinateChange.HopfAlgebroid
 import Mathlib.Algebra.Polynomial.Laurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneity of the right unit and conjugation
 
 The right unit of the strict coordinate-change Hopf algebroid preserves the Lazard grading
-when its target carries the combined grading on `L[b₁, b₂, …]`. Inversion of strict
+when its target carries the combined grading on $`L[b_1, b_2, \ldots]`. Inversion of strict
 isomorphisms also preserves this grading, and hence reflects homogeneity.
 
-The main results are `TauCeti.LazardRing.rightUnit_mem_coordinateGrading` and
-`TauCeti.LazardRing.conjugation_mem_coordinateGrading_iff`. These allow the source and
+The main results are {forward}`TauCeti.LazardRing.rightUnit_mem_coordinateGrading` and
+{forward}`TauCeti.LazardRing.conjugation_mem_coordinateGrading_iff`. These allow the source and
 target of a strict isomorphism, and its inverse, to retain their homological degrees.
 
 The grading is recorded by a Laurent indeterminate: its square rescales the formal group
@@ -27,7 +30,7 @@ grading statements, without inverting any integer or Lazard coefficient.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section

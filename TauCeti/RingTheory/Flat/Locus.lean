@@ -15,22 +15,24 @@ import TauCeti.RingTheory.Spectrum.Prime.GenericFreeness
 import TauCeti.RingTheory.Localization.Module.TensorProduct
 import TauCeti.RingTheory.Spectrum.Prime.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Openness of the flat locus
 
-Let `R` be Noetherian, `S` a finite-type `R`-algebra, and `M` a finite `S`-module. The set of primes
-`q` of `S` for which `M_q` is flat over `R` is open. In particular, flatness at one prime holds
-throughout some principal neighbourhood.
+Let $`R` be Noetherian, $`S` a finite-type $`R`-algebra, and $`M` a finite $`S`-module. The set of
+primes $`q` of $`S` for which $`M_q` is flat over $`R` is open. In particular, flatness at one prime
+holds throughout some principal neighbourhood.
 
 The proof combines generic freeness on each fibre with the local criterion for flatness.
 Generic freeness kills tensor kernels by powers of one base element; uniform annihilation
 of the finite remaining kernel gives a principal neighbourhood. Generalization stability then turns
-these relative neighbourhoods into open subsets of `Spec S`.
+these relative neighbourhoods into open subsets of $`\operatorname{Spec} S`.
 
 ## References
 
 * The Stacks Project, Tag 00RC, openness of flatness, in the Noetherian case.
-* Matsumura, *Commutative Ring Theory*, Theorems 24.2 and 24.3.
+* Matsumura, _Commutative Ring Theory_, Theorems 24.2 and 24.3.
 -/
 
 public section

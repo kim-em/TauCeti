@@ -13,28 +13,35 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a finite algebra over a rational point
 
-Let `f : A →ₐ[k] B` be the coordinate map of a morphism of affine `k`-schemes
-`Spec B → Spec A`, and let `y : A →ₐ[k] k` be a `k`-point of `Spec A`. A point
-`x : B →ₐ[k] Ω` lies over `y` when `x.comp f = (Algebra.ofId k Ω).comp y`. These points are
-exactly the points of the fiber algebra `B ⧸ (ker y) B`, the coordinate ring of the
-scheme-theoretic fiber `Spec B ×_{Spec A} Spec k` (`AlgHom.fiberPointsEquiv`).
+Let $`f` (a $`k`-algebra homomorphism from $`A` to $`B`) be the coordinate map of a morphism of
+affine $`k`-schemes $`\operatorname{Spec} B \to \operatorname{Spec} A`, and let $`y` (a $`k`-algebra
+homomorphism from $`A` to $`k`) be a $`k`-point of $`\operatorname{Spec} A`. A point $`x` (a
+$`k`-algebra homomorphism from $`B` to $`\Omega`) lies over $`y` when $`x \circ f` equals the
+composite of $`y` with the structure map {name}`Algebra.ofId` from $`k` to $`\Omega`. These points
+are exactly the points of the fiber algebra $`B / (\ker y) B`, the coordinate ring of the
+scheme-theoretic fiber $`\operatorname{Spec} B \times_{\operatorname{Spec} A} \operatorname{Spec} k`
+({forward}`AlgHom.fiberPointsEquiv`).
 
-When `f` is finite the fiber is a finite `k`-scheme, and points over `y` are algebraic:
+When $`f` is finite the fiber is a finite $`k`-scheme, and points over $`y` are algebraic:
 
-* every value of a point over `y` is integral over `k`, already when `f` is only integral;
-* the image of a point over `y` is a finite `k`-algebra, so for fields `k` and `Ω` it is a finite
-  field extension of `k` (a residue field of the fiber) embedded in `Ω`;
-* over a field `k` and for a domain `Ω`, there are finitely many points over `y`, at most the
-  `k`-dimension of the fiber algebra.
+* every value of a point over $`y` is integral over $`k`, already when $`f` is only integral;
+* the image of a point over $`y` is a finite $`k`-algebra, so for fields $`k` and $`\Omega` it is a
+  finite field extension of $`k` (a residue field of the fiber) embedded in $`\Omega`;
+* over a field $`k` and for a domain $`\Omega`, there are finitely many points over $`y`, at most
+  the $`k`-dimension of the fiber algebra.
 
-No algebraic closure of `k` is assumed to embed in `Ω`; for instance `Ω = k` is allowed.
-Finiteness of `f`, rather than finite type, is essential: for `f` the inclusion `k → k[t]` and the
-rational number field `k = ℚ`, evaluation of `t` at a transcendental element of `ℚ_ℓ` is a point
-over the unique point of `Spec ℚ` whose value is not algebraic.
+No algebraic closure of $`k` is assumed to embed in $`\Omega`; for instance $`\Omega = k` is
+allowed. Finiteness of $`f`, rather than finite type, is essential: for $`f` the inclusion
+$`k \to k[t]` and the rational number field $`k = \mathbb{Q}`, evaluation of $`t` at a
+transcendental element of $`\mathbb{Q}_{\mathcal{l}}` is a point over the unique point of
+$`\operatorname{Spec} \mathbb{Q}` whose value is not algebraic.
 
 Applied to a finite map of conjugacy quotients of affine groups, they show that a point of the
 source quotient whose image is rational is algebraic, as in Kisin–Zhou's comparison of Frobenius
@@ -42,18 +49,19 @@ conjugacy classes.
 
 ## Main declarations
 
-* `AlgHom.comp_eq_ofId_comp_iff_map_ker_le`: a point lies over `y` iff its kernel contains the
-  fiber ideal.
-* `AlgHom.fiberPointsEquiv`: points over `y` are the points of the fiber algebra.
-* `AlgHom.isIntegral_apply_of_comp_eq`: values of points over `y` are integral over `k` when
-  `f` is integral.
-* `AlgHom.Finite.finite_quotient_map_ker`: the fiber algebra of a finite map is a finite
-  `k`-module.
-* `AlgHom.Finite.finite_range_of_comp_eq`: the image of a point over `y` is a finite `k`-module.
-* `AlgHom.Finite.finite_setOf_comp_eq`, `AlgHom.Finite.ncard_setOf_comp_eq_le`: over a field,
-  a finite map has finitely many points with values in a domain over `y`, at most the dimension
-  of the fiber algebra.
-* `AlgHom.Finite.exists_finrank_quotient_map_ker_le`: a uniform dimension bound on the
+* {forward}`AlgHom.comp_eq_ofId_comp_iff_map_ker_le`: a point lies over $`y` iff its kernel contains
+  the fiber ideal.
+* {forward}`AlgHom.fiberPointsEquiv`: points over $`y` are the points of the fiber algebra.
+* {forward}`AlgHom.isIntegral_apply_of_comp_eq`: values of points over $`y` are integral over $`k`
+  when $`f` is integral.
+* {forward}`AlgHom.Finite.finite_quotient_map_ker`: the fiber algebra of a finite map is a finite
+  $`k`-module.
+* {forward}`AlgHom.Finite.finite_range_of_comp_eq`: the image of a point over $`y` is a finite
+  $`k`-module.
+* {forward}`AlgHom.Finite.finite_setOf_comp_eq`, {forward}`AlgHom.Finite.ncard_setOf_comp_eq_le`:
+  over a field, a finite map has finitely many points with values in a domain over $`y`, at most the
+  dimension of the fiber algebra.
+* {forward}`AlgHom.Finite.exists_finrank_quotient_map_ker_le`: a uniform dimension bound on the
   fiber algebras over rational points.
 
 ## References
@@ -73,8 +81,9 @@ section CommRing
 variable {k A B Ω : Type*} [CommRing k] [CommRing A] [Algebra k A] [CommRing B] [Algebra k B]
   [CommRing Ω] [Algebra k Ω]
 
-/-- A point `x` of `B` lies over the `k`-point `y` of `A` along `f` exactly when its kernel
-contains the fiber ideal `(ker y) B`. -/
+/-- A point {lean}`x` of {lean}`B` lies over the {lean}`k`-point {lean}`y` of {lean}`A` along
+{lean}`f` exactly when its kernel contains the fiber ideal
+{lean}`(RingHom.ker (y : A →+* k)).map (f : A →+* B)`. -/
 theorem comp_eq_ofId_comp_iff_map_ker_le {f : A →ₐ[k] B} {y : A →ₐ[k] k} {x : B →ₐ[k] Ω} :
     x.comp f = (Algebra.ofId k Ω).comp y ↔
       (RingHom.ker (y : A →+* k)).map (f : A →+* B) ≤ RingHom.ker (x : B →+* Ω) := by
@@ -86,9 +95,9 @@ theorem comp_eq_ofId_comp_iff_map_ker_le {f : A →ₐ[k] B} {y : A →ₐ[k] k}
       simp [RingHom.mem_ker]
     simpa [sub_eq_zero] using RingHom.mem_ker.mp (h hmem)
 
-/-- The points of `B` lying over the `k`-point `y` of `A` along `f` are the points of the fiber
-algebra `B ⧸ (ker y) B`, the coordinate ring of the scheme-theoretic fiber of `Spec B → Spec A`
-over `y`. -/
+/-- The points of {lean}`B` lying over the {lean}`k`-point {lean}`y` of {lean}`A` along {lean}`f`
+are the points of the fiber algebra $`B / (\ker y) B`, the coordinate ring of the scheme-theoretic
+fiber of $`\operatorname{Spec} B \to \operatorname{Spec} A` over {lean}`y`. -/
 noncomputable def fiberPointsEquiv (f : A →ₐ[k] B) (y : A →ₐ[k] k) :
     {x : B →ₐ[k] Ω // x.comp f = (Algebra.ofId k Ω).comp y} ≃
       (B ⧸ (RingHom.ker (y : A →+* k)).map (f : A →+* B) →ₐ[k] Ω) where
@@ -112,8 +121,8 @@ theorem coe_fiberPointsEquiv_symm_apply (f : A →ₐ[k] B) (y : A →ₐ[k] k)
     ((fiberPointsEquiv f y).symm g : B →ₐ[k] Ω) = g.comp (Ideal.Quotient.mkₐ k _) :=
   (rfl)
 
-/-- If `f` is integral, every value of a point lying over a `k`-point of `A` along `f` is
-integral over `k`: points over a rational point are algebraic. -/
+/-- If {lean}`f` is integral, every value of a point lying over a {lean}`k`-point of {lean}`A` along
+{lean}`f` is integral over {lean}`k`: points over a rational point are algebraic. -/
 theorem isIntegral_apply_of_comp_eq {f : A →ₐ[k] B} {y : A →ₐ[k] k} (x : B →ₐ[k] Ω)
     (hf : f.toRingHom.IsIntegral) (h : x.comp f = (Algebra.ofId k Ω).comp y) (b : B) :
     IsIntegral k (x b) := by
@@ -125,8 +134,8 @@ theorem isIntegral_apply_of_comp_eq {f : A →ₐ[k] B} {y : A →ₐ[k] k} (x :
 
 namespace Finite
 
-/-- If `f` is finite, a surjective point `x` of `B` lying over a `k`-point of `A` exhibits its
-target as a finite `k`-module. -/
+/-- If {lean}`f` is finite, a surjective point {lean}`x` of {lean}`B` lying over a {lean}`k`-point
+of {lean}`A` exhibits its target as a finite {lean}`k`-module. -/
 theorem finite_of_surjective_of_comp_eq {f : A →ₐ[k] B} {y : A →ₐ[k] k} {x : B →ₐ[k] Ω}
     (hf : f.Finite) (hx : Function.Surjective x) (h : x.comp f = (Algebra.ofId k Ω).comp y) :
     Module.Finite k Ω := by
@@ -136,16 +145,16 @@ theorem finite_of_surjective_of_comp_eq {f : A →ₐ[k] B} {y : A →ₐ[k] k} 
   rw [AlgHom.Finite, AlgHom.toRingHom_eq_coe, Algebra.toRingHom_ofId] at hofId
   exact RingHom.finite_algebraMap.mp hofId
 
-/-- The fiber algebra `B ⧸ (ker y) B` of a finite map `f` over a `k`-point `y` is a finite
-`k`-module: the fiber is a finite `k`-scheme. -/
+/-- The fiber algebra $`B / (\ker y) B` of a finite map {lean}`f` over a {lean}`k`-point {lean}`y`
+is a finite {lean}`k`-module: the fiber is a finite {lean}`k`-scheme. -/
 theorem finite_quotient_map_ker {f : A →ₐ[k] B} (hf : f.Finite) (y : A →ₐ[k] k) :
     Module.Finite k (B ⧸ (RingHom.ker (y : A →+* k)).map (f : A →+* B)) :=
   hf.finite_of_surjective_of_comp_eq (Ideal.Quotient.mkₐ_surjective k _)
     (comp_eq_ofId_comp_iff_map_ker_le.mpr (Ideal.Quotient.mkₐ_ker k _).ge)
 
-/-- If `f` is finite, the image of a point lying over a `k`-point of `A` along `f` is a finite
-`k`-module. For fields `k` and `Ω` it is a finite field extension of `k`, a residue field of the
-fiber, through which the point factors. -/
+/-- If {lean}`f` is finite, the image of a point lying over a {lean}`k`-point of {lean}`A` along
+{lean}`f` is a finite {lean}`k`-module. For fields {lean}`k` and {lean}`Ω` it is a finite field
+extension of {lean}`k`, a residue field of the fiber, through which the point factors. -/
 theorem finite_range_of_comp_eq {f : A →ₐ[k] B} {y : A →ₐ[k] k} {x : B →ₐ[k] Ω}
     (hf : f.Finite) (h : x.comp f = (Algebra.ofId k Ω).comp y) : Module.Finite k x.range :=
   hf.finite_of_surjective_of_comp_eq x.rangeRestrict_surjective <| AlgHom.ext fun a ↦
@@ -160,15 +169,16 @@ namespace Finite
 variable {k A B Ω : Type*} [Field k] [CommRing A] [Algebra k A] [CommRing B] [Algebra k B]
   [CommRing Ω] [IsDomain Ω] [Algebra k Ω]
 
-/-- Over a field `k`, a finite map `f` has only finitely many points with values in a domain
-lying over a given `k`-point of `A`. -/
+/-- Over a field {lean}`k`, a finite map {lean}`f` has only finitely many points with values in a
+domain lying over a given {lean}`k`-point of {lean}`A`. -/
 theorem finite_setOf_comp_eq {f : A →ₐ[k] B} (hf : f.Finite) (y : A →ₐ[k] k) :
     {x : B →ₐ[k] Ω | x.comp f = (Algebra.ofId k Ω).comp y}.Finite := by
   have := hf.finite_quotient_map_ker y
   exact Set.finite_coe_iff.mp (_root_.Finite.of_equiv _ (fiberPointsEquiv f y).symm)
 
-/-- Over a field `k`, the number of points with values in a domain lying over a `k`-point `y` of
-`A` along a finite map `f` is at most the `k`-dimension of the fiber algebra `B ⧸ (ker y) B`. -/
+/-- Over a field {lean}`k`, the number of points with values in a domain lying over a
+{lean}`k`-point {lean}`y` of {lean}`A` along a finite map {lean}`f` is at most the
+{lean}`k`-dimension of the fiber algebra $`B / (\ker y) B`. -/
 theorem ncard_setOf_comp_eq_le {f : A →ₐ[k] B} (hf : f.Finite) (y : A →ₐ[k] k) :
     {x : B →ₐ[k] Ω | x.comp f = (Algebra.ofId k Ω).comp y}.ncard ≤
       finrank k (B ⧸ (RingHom.ker (y : A →+* k)).map (f : A →+* B)) := by
@@ -176,7 +186,7 @@ theorem ncard_setOf_comp_eq_le {f : A →ₐ[k] B} (hf : f.Finite) (y : A →ₐ
   rw [← Nat.card_coe_set_eq]
   exact (Nat.card_congr (fiberPointsEquiv f y)).trans_le (card_algHom_le_finrank k _ Ω)
 
-/-- For a finite map of `k`-algebras, the fiber dimensions over `k`-rational points
+/-- For a finite map of {lean}`k`-algebras, the fiber dimensions over {lean}`k`-rational points
 have a uniform upper bound. -/
 theorem exists_finrank_quotient_map_ker_le {f : A →ₐ[k] B} (hf : f.Finite) :
     ∃ N : ℕ, ∀ y : A →ₐ[k] k,

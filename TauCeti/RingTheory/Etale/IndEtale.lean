@@ -24,12 +24,15 @@ import TauCeti.RingTheory.Flat.Colimit
 import TauCeti.RingTheory.QuasiFinite.Basic
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
 import TauCeti.RingTheory.RingHom.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ind-étale algebras
 
-An algebra `S` over a commutative ring `R` is *ind-étale* if it is a small filtered colimit of
-étale `R`-algebras, the colimit being taken in the category of commutative `R`-algebras. The
+An algebra $`S` over a commutative ring $`R` is _ind-étale_ if it is a small filtered colimit of
+étale $`R`-algebras, the colimit being taken in the category of commutative $`R`-algebras. The
 henselization of a pair, built as the filtered colimit of its étale neighbourhoods, is the
 motivating example, and ind-étale algebras are the local building blocks of the pro-étale
 topology of Bhatt and Scholze. Their first property is flatness, which comes from the general
@@ -37,38 +40,39 @@ fact that filtered colimits of flat modules are flat.
 
 ## Main definitions and results
 
-* `TauCeti.Algebra.IndEtale R S`: the `R`-algebra `S` is a small filtered colimit of étale
-  `R`-algebras.
-* `TauCeti.Algebra.IndEtale.of_isColimit`: the point of a colimit cocone of a small filtered
-  diagram of étale algebras is ind-étale.
-* `TauCeti.Algebra.IndEtale.of_etale`: an étale algebra is ind-étale.
-* `TauCeti.Algebra.IndEtale.of_equiv`: being ind-étale is invariant under isomorphism.
-* `TauCeti.Algebra.IndEtale.exists_etale_aeval_eq_zero`: a polynomial equation satisfied by
+* {forward}`TauCeti.Algebra.IndEtale` $`R` $`S`: the $`R`-algebra $`S` is a small filtered colimit
+  of étale $`R`-algebras.
+* {forward}`TauCeti.Algebra.IndEtale.of_isColimit`: the point of a colimit cocone of a small
+  filtered diagram of étale algebras is ind-étale.
+* {forward}`TauCeti.Algebra.IndEtale.of_etale`: an étale algebra is ind-étale.
+* {forward}`TauCeti.Algebra.IndEtale.of_equiv`: being ind-étale is invariant under isomorphism.
+* {forward}`TauCeti.Algebra.IndEtale.exists_etale_aeval_eq_zero`: a polynomial equation satisfied by
   finitely many elements of an ind-étale algebra is already satisfied at an étale stage.
-* `TauCeti.Algebra.IndEtale.flat`: an ind-étale algebra is flat (Stacks, Lemma 10.39.3 (05UU)).
-* `TauCeti.Algebra.IndEtale.isAlgebraic`: an ind-étale algebra over a domain is algebraic, as
-  étale algebras are quasi-finite.
-* `TauCeti.Algebra.IndEtale.baseChange`: ind-étale algebras remain ind-étale after arbitrary
-  extension of scalars.
-* `TauCeti.Algebra.IndEtale.of_isLocalization`: every localization is ind-étale, as the filtered
-  colimit of the étale principal localizations at finite products of denominators.
-* `TauCeti.Algebra.IndEtale.iff_ind_etale`: `S` is ind-étale over `R` if and only if its
+* {forward}`TauCeti.Algebra.IndEtale.flat`: an ind-étale algebra is flat (Stacks, Lemma 10.39.3
+  (05UU)).
+* {forward}`TauCeti.Algebra.IndEtale.isAlgebraic`: an ind-étale algebra over a domain is algebraic,
+  as étale algebras are quasi-finite.
+* {forward}`TauCeti.Algebra.IndEtale.baseChange`: ind-étale algebras remain ind-étale after
+  arbitrary extension of scalars.
+* {forward}`TauCeti.Algebra.IndEtale.of_isLocalization`: every localization is ind-étale, as the
+  filtered colimit of the étale principal localizations at finite products of denominators.
+* {forward}`TauCeti.Algebra.IndEtale.iff_ind_etale`: $`S` is ind-étale over $`R` if and only if its
   structure map is a filtered colimit of étale ring maps, in the sense of Mathlib's
-  `CategoryTheory.MorphismProperty.ind` on commutative rings.
-* `TauCeti.Algebra.IndEtale.comp`: ind-étale algebras are stable under composition
+  {name}`CategoryTheory.MorphismProperty.ind` on commutative rings.
+* {forward}`TauCeti.Algebra.IndEtale.comp`: ind-étale algebras are stable under composition
   (Stacks, Tag 0BSI).
 
 ## Implementation notes
 
-The base ring, the algebra and the indexing category live in a single universe `u`, so that the
-colimit is a small colimit in `CommAlgCat.{u} R`, whose forgetful functors to algebras, modules
-and types preserve small filtered colimits.
+The base ring, the algebra and the indexing category live in a single universe $`u`, so that the
+colimit is a small colimit in {name}`CommAlgCat` of $`R` (at universe $`u`), whose forgetful
+functors to algebras, modules and types preserve small filtered colimits.
 
 ## References
 
 * [Stacks Project, Tag 05UU](https://stacks.math.columbia.edu/tag/05UU)
 * [Stacks Project, Tag 0BSI](https://stacks.math.columbia.edu/tag/0BSI)
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Astérisque 369 (2015),
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Astérisque 369 (2015),
   Definition 2.2.1
 -/
 
@@ -81,10 +85,10 @@ universe u
 
 namespace TauCeti.Algebra
 
-/-- An `R`-algebra `S` is *ind-étale* if it is the colimit, in the category of commutative
-`R`-algebras, of a small filtered diagram of étale `R`-algebras. -/
+/-- An {lean}`R`-algebra {lean}`S` is _ind-étale_ if it is the colimit, in the category of
+commutative {lean}`R`-algebras, of a small filtered diagram of étale {lean}`R`-algebras. -/
 class IndEtale (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] : Prop where
-  /-- `S` is a small filtered colimit of étale algebras in `CommAlgCat R`. -/
+  /-- {lean}`S` is a small filtered colimit of étale algebras in {lean}`CommAlgCat R`. -/
   ind_etale : ObjectProperty.ind.{u} (fun A : CommAlgCat.{u} R => Algebra.Etale R A)
     (CommAlgCat.of R S)
 
@@ -92,8 +96,8 @@ namespace IndEtale
 
 variable {R S S' : Type u} [CommRing R] [CommRing S] [Algebra R S] [CommRing S'] [Algebra R S']
 
-/-- The point of a colimit cocone of a small filtered diagram of étale `R`-algebras is ind-étale,
-and so is every `R`-algebra isomorphic to it. -/
+/-- The point of a colimit cocone of a small filtered diagram of étale {lean}`R`-algebras is
+ind-étale, and so is every {lean}`R`-algebra isomorphic to it. -/
 theorem of_isColimit {J : Type u} [SmallCategory J] [IsFiltered J] {D : J ⥤ CommAlgCat.{u} R}
     (hD : ∀ j, Algebra.Etale R (D.obj j)) {c : Cocone D} (hc : IsColimit c) (e : c.pt ≃ₐ[R] S) :
     IndEtale R S :=
@@ -108,10 +112,10 @@ instance of_etale [Algebra.Etale R S] : IndEtale R S :=
 theorem of_equiv [IndEtale R S] (e : S ≃ₐ[R] S') : IndEtale R S' :=
   ⟨ObjectProperty.prop_of_iso _ (CommAlgCat.isoMk e) (IndEtale.ind_etale (R := R) (S := S))⟩
 
-/-- **Equations in an ind-étale algebra are solved at an étale stage.** If finitely many elements
-`x` of an ind-étale `R`-algebra `S` satisfy a polynomial equation `P(x) = 0` with coefficients in
-`R`, then there are an étale `R`-algebra `D`, an `R`-algebra map `g : D → S` and elements `y` of
-`D` with `g ∘ y = x` and `P(y) = 0`. -/
+/-- *Equations in an ind-étale algebra are solved at an étale stage.* If finitely many elements
+{lean}`x` of an ind-étale {lean}`R`-algebra {lean}`S` satisfy a polynomial equation $`P(x) = 0` with
+coefficients in {lean}`R`, then there are an étale {lean}`R`-algebra $`D`, an {lean}`R`-algebra map
+$`g : D \to S` and elements $`y` of $`D` with $`g \circ y = x` and $`P(y) = 0`. -/
 theorem exists_etale_aeval_eq_zero [IndEtale R S] {ι : Type*} [Finite ι] (x : ι → S)
     (P : MvPolynomial ι R) (hP : MvPolynomial.aeval x P = 0) :
     ∃ (D : Type u) (_ : CommRing D) (_ : Algebra R D) (_ : Algebra.Etale R D) (g : D →ₐ[R] S)
@@ -144,9 +148,9 @@ instance flat [IndEtale R S] : Module.Flat R S := by
   exact Module.Flat.of_isColimit (isColimitOfPreserves G pres.isColimit)
 
 variable (R S) in
-/-- **Ind-étale algebras over a domain are algebraic.** Every element of an ind-étale algebra over
-a domain `R` comes from an étale `R`-algebra, which is quasi-finite and hence algebraic over `R`
-(`Algebra.QuasiFinite.isAlgebraic`). -/
+/-- *Ind-étale algebras over a domain are algebraic.* Every element of an ind-étale algebra over a
+domain {lean}`R` comes from an étale {lean}`R`-algebra, which is quasi-finite and hence algebraic
+over {lean}`R` ({name}`Algebra.QuasiFinite.isAlgebraic`). -/
 instance isAlgebraic [IsDomain R] [IndEtale R S] : _root_.Algebra.IsAlgebraic R S where
   isAlgebraic x := by
     obtain ⟨D, _, _, _, g, y, hy, -⟩ := exists_etale_aeval_eq_zero (R := R) ![x] 0 (map_zero _)
@@ -183,9 +187,10 @@ theorem of_isLocalization (M : Submonoid R) [IsLocalization M S] : IndEtale R S 
 instance localization (M : Submonoid R) : IndEtale R (Localization M) :=
   of_isLocalization M
 
-/-- An `R`-algebra is ind-étale if and only if its structure map is a filtered colimit of étale
-ring maps, in the sense of `MorphismProperty.ind` on commutative rings. The two notions are
-related by the equivalence between commutative `R`-algebras and commutative rings under `R`. -/
+/-- An {lean}`R`-algebra is ind-étale if and only if its structure map is a filtered colimit of
+étale ring maps, in the sense of {name}`MorphismProperty.ind` on commutative rings. The two notions
+are related by the equivalence between commutative {lean}`R`-algebras and commutative rings under
+{lean}`R`. -/
 theorem iff_ind_etale : IndEtale R S ↔ MorphismProperty.ind.{u}
     (RingHom.toMorphismProperty RingHom.Etale) (CommRingCat.ofHom (algebraMap R S)) := by
   have : (RingHom.toMorphismProperty RingHom.Etale).RespectsIso :=
@@ -205,7 +210,7 @@ theorem iff_ind_etale : IndEtale R S ↔ MorphismProperty.ind.{u}
   exact ⟨fun h' ↦ key.mp h'.ind_etale, fun h' ↦ ⟨key.mpr h'⟩⟩
 
 /-- Ind-étale algebras are stable under composition: an ind-étale algebra over an ind-étale
-`R`-algebra is ind-étale over `R` (Stacks, Tag 0BSI). -/
+{lean}`R`-algebra is ind-étale over {lean}`R` (Stacks, Tag 0BSI). -/
 theorem comp (T : Type u) [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
     [IndEtale R S] [IndEtale S T] : IndEtale R T := by
   rw [iff_ind_etale, IsScalarTower.algebraMap_eq R S T, CommRingCat.ofHom_comp]

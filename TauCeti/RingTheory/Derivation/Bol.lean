@@ -9,40 +9,46 @@ public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bol's identity
 
-Let `D` be a derivation of a commutative ring `A`, and let `N, L ∈ A` be *linear* for `D`, in
-the sense that `D (D N) = 0` and `D (D L) = 0`; the model case is `N = a z + b` and `L = c z + d`
-with `D = d/dz`. If `L` has an inverse `M`, write `Δ = D N * L - N * D L`, which is `ad - bc` in
-the model case. **Bol's identity** says that for all `j, r : ℕ`,
+Let $`D` be a derivation of a commutative ring $`A`, and let $`N, L \in A` be _linear_ for $`D`, in
+the sense that $`D(D(N)) = 0` and $`D(D(L)) = 0`; the model case is $`N = a z + b` and
+$`L = c z + d` with $`D = \frac{d}{dz}`. If $`L` has an inverse $`M`, write
+$`\Delta = D(N) \cdot L - N \cdot D(L)`, which is $`ad - bc` in the model case. *Bol's identity*
+says that for all $`j, r : \mathbb{N}`,
 
-`D^r (N ^ (j + r) * M ^ (j + 1)) = (j + r) (j + r - 1) ⋯ (j + 1) • Δ ^ r * N ^ j * M ^ (j + r + 1)`.
+$`D^r(N^{j + r} \cdot M^{j + 1}) = (j + r)(j + r - 1) \cdots (j + 1) \bullet \Delta^r \cdot N^j \cdot M^{j + r + 1}`.
 
-Equivalently, for every polynomial `f` and every `n : ℕ`,
+Equivalently, for every polynomial $`f` and every $`n : \mathbb{N}`,
 
-`D^(n + 1) (L ^ n * f (N / L)) = Δ ^ (n + 1) * L ^ (-(n + 2)) * f^(n + 1) (N / L)`.
+$`D^{n + 1}(L^n \cdot f(N / L)) = \Delta^{n + 1} \cdot L^{-(n + 2)} \cdot f^{n + 1}(N / L)`.
 
-For `γ = !![a, b; c, d]` the left-hand side is the `(n + 1)`-st derivative of the weight `-n`
-slash `L ^ n * f (γ z)` of `f`, and the right-hand side is `det γ ^ (n + 1)` times the weight
-`n + 2` slash of `f^(n + 1)`. So `D^(n + 1)` intertwines these two slash actions of `GL₂`. This
-is the algebraic input to the theta operators on overconvergent modular forms, and hence to
-classicality of overconvergent forms of small slope.
+For $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` the left-hand side is the $`(n + 1)`-st
+derivative of the weight $`-n` slash $`L^n \cdot f(\gamma(z))` of $`f`, and the right-hand side is
+$`\det \gamma^{n + 1}` times the weight $`n + 2` slash of $`f^{n + 1}`. So $`D^{n + 1}` intertwines
+these two slash actions of $`\operatorname{GL}_2`. This is the algebraic input to the theta
+operators on overconvergent modular forms, and hence to classicality of overconvergent forms of
+small slope.
 
 ## Main results
 
-* `Derivation.iterate_apply_pow_add_mul_pow_add_one`: Bol's identity.
-* `Derivation.iterate_apply_pow_mul_aeval`: Bol's identity for polynomials composed with `N / L`.
+* {forward}`Derivation.iterate_apply_pow_add_mul_pow_add_one`: Bol's identity.
+* {forward}`Derivation.iterate_apply_pow_mul_aeval`: Bol's identity for polynomials composed with
+  $`N / L`.
 
-The specializations to formal power series over a field, with `N = a X + b` and `L = c X + d`,
-are in `TauCeti.RingTheory.PowerSeries.Bol`.
+The specializations to formal power series over a field, with $`N = a X + b` and $`L = c X + d`,
+are in {module -checked}`TauCeti.RingTheory.PowerSeries.Bol`.
 
 ## References
 
-* K. Buzzard, *On p-adic families of automorphic forms*, in *Modular curves and abelian
+* K. Buzzard, _On p-adic families of automorphic forms_, in *Modular curves and abelian
   varieties*, Progr. Math. 224, Birkhäuser, 2004, §7.
-* G. Bol, *Invarianten linearer Differentialgleichungen*, Abh. Math. Sem. Univ. Hamburg 16
+* G. Bol, _Invarianten linearer Differentialgleichungen_, Abh. Math. Sem. Univ. Hamburg 16
   (1949), 1–28.
 -/
 
@@ -56,10 +62,11 @@ open Polynomial
 
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A] (D : Derivation R A A)
 
-/-- **Bol's identity.** Let `N, L` satisfy `D (D N) = 0` and `D (D L) = 0`, and let `M` be an
-inverse of `L`. Then
-`D^r (N ^ (j + r) * M ^ (j + 1)) = (j + r) ⋯ (j + 1) • Δ ^ r * N ^ j * M ^ (j + r + 1)` with
-`Δ = D N * L - N * D L`. For `N = a z + b`, `L = c z + d` and `D = d/dz`, `Δ = ad - bc`. -/
+/-- *Bol's identity.* Let $`N, L` satisfy {lean}`D (D N) = 0` and {lean}`D (D L) = 0`, and let
+{lean}`M` be an inverse of {lean}`L`. Then
+$`D^r(N^{j + r} \cdot M^{j + 1}) = (j + r) \cdots (j + 1) \bullet \Delta^r \cdot N^j \cdot M^{j + r + 1}`
+with $`\Delta = D(N) \cdot L - N \cdot D(L)`. For $`N = a z + b`, $`L = c z + d` and
+$`D = \frac{d}{dz}`, $`\Delta = ad - bc`. -/
 theorem iterate_apply_pow_add_mul_pow_add_one {N L M : A} (hN : D (D N) = 0)
     (hL : D (D L) = 0) (hLM : L * M = 1) (j r : ℕ) :
     D^[r] (N ^ (j + r) * M ^ (j + 1)) =
@@ -96,12 +103,14 @@ theorem iterate_apply_pow_add_mul_pow_add_one {N L M : A} (hN : D (D N) = 0)
       (D N * L - N * D L) ^ r * N ^ j * M ^ (j + r + 1) * D N) * hLM +
       (D L * (D N * L - N * D L) ^ r * N ^ (j + 1) * M ^ (j + 1 + r + 1)) * h₂'
 
-/-- **Bol's identity for polynomials.** Let `N, L` satisfy `D (D N) = 0` and `D (D L) = 0`, and
-let `M` be an inverse of `L`. For every polynomial `f` and every `n : ℕ`,
-`D^(n + 1) (L ^ n * f (N M)) = Δ ^ (n + 1) * M ^ (n + 2) * f^(n + 1) (N M)` with
-`Δ = D N * L - N * D L`. For `N = a z + b` and `L = c z + d` this says that `D^(n + 1)` carries
-the weight `-n` slash of `f` by `!![a, b; c, d]` to `(ad - bc) ^ (n + 1)` times the weight
-`n + 2` slash of `f^(n + 1)`. -/
+/-- *Bol's identity for polynomials.* Let $`N, L` satisfy {lean}`D (D N) = 0` and
+{lean}`D (D L) = 0`, and let {lean}`M` be an inverse of {lean}`L`. For every polynomial {lean}`f`
+and every $`n : \mathbb{N}`,
+$`D^{n + 1}(L^n \cdot f(N M)) = \Delta^{n + 1} \cdot M^{n + 2} \cdot f^{n + 1}(N M)` with
+$`\Delta = D(N) \cdot L - N \cdot D(L)`. For $`N = a z + b` and $`L = c z + d` this says that
+$`D^{n + 1}` carries the weight $`-n` slash of {lean}`f` by
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` to $`(ad - bc)^{n + 1}` times the weight $`n + 2`
+slash of $`f^{n + 1}`. -/
 theorem iterate_apply_pow_mul_aeval {N L M : A} (hN : D (D N) = 0) (hL : D (D L) = 0)
     (hLM : L * M = 1) (n : ℕ) (f : R[X]) :
     D^[n + 1] (L ^ n * aeval (N * M) f) =

@@ -7,32 +7,42 @@ module
 
 public import TauCeti.RingTheory.Connection.Evaluation
 public import TauCeti.RingTheory.Derivation.PPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-curvature of a module connection
+# The $`p`-curvature of a module connection
 
-For a Kähler-valued connection, `TauCeti.ModuleConnection.pCurvature` measures the
-failure of `TauCeti.ModuleConnection.evalDerivation` to preserve `Derivation.pPow`.
-The difference is linear over the algebra by `evalDerivation_pow_leibniz`, which uses
-`TauCeti.LieAlgebra.ad_pow_expChar_pow_apply`, and annihilates horizontal sections.
-`pCurvature_restrictScalars` identifies this difference as an endomorphism over the base.
+For a Kähler-valued connection, {forward}`TauCeti.ModuleConnection.pCurvature` measures the failure
+of {name}`TauCeti.ModuleConnection.evalDerivation` to preserve {name}`Derivation.pPow`. The
+difference is linear over the algebra by
+{forward (full := TauCeti.ModuleConnection.evalDerivation_pow_leibniz)}`evalDerivation_pow_leibniz`,
+which uses {name}`TauCeti.LieAlgebra.ad_pow_expChar_pow_apply`, and annihilates horizontal sections.
+{forward (full := TauCeti.ModuleConnection.pCurvature_restrictScalars)}`pCurvature_restrictScalars`
+identifies this difference as an endomorphism over the base.
 
-The `p`-curvature is `p`-linear in the derivation, `ψ(a • D) = a ^ p • ψ(D)`, for every
-connection (`pCurvature_smul`): Hochschild's formula `Derivation.pPow_smul` for `(a • D).pPow p`
-and Deligne's identity `Derivation.smul_pow_char_of_leibniz` for the `p`-th power of the
-covariant derivative `a • ∇_D` contribute the same correction term, which cancels.
+The $`p`-curvature is $`p`-linear in the derivation, $`\psi(a \cdot D) = a^p \cdot \psi(D)`, for
+every connection ({forward (full := TauCeti.ModuleConnection.pCurvature_smul)}`pCurvature_smul`):
+Hochschild's formula {name}`Derivation.pPow_smul` for {name}`Derivation.pPow` of $`a \cdot D` with
+exponent $`p` and Deligne's identity {name}`Derivation.smul_pow_char_of_leibniz` for the $`p`-th
+power of the covariant derivative $`a \cdot \nabla_D` contribute the same correction term, which
+cancels.
 
-The `p`-curvature is functorial for horizontal maps: a horizontal linear map intertwines the
-`p`-curvatures along every derivation (`IsHorizontal.pCurvature`). Since the `p`-curvature is
-linear over the algebra and kills horizontal sections, it vanishes as soon as the horizontal
-sections span the module, for instance when the module has a basis of horizontal sections
-(`pCurvature_eq_zero_of_span_eq_top`). For a connection on the algebra itself, it vanishes as soon
-as it kills a non-zero-divisor, for instance a horizontal unit `u` as for `d - du/u`
-(`pCurvature_eq_zero_of_mem_nonZeroDivisors_of_apply_eq_zero`).
+The $`p`-curvature is functorial for horizontal maps: a horizontal linear map intertwines the
+$`p`-curvatures along every derivation
+({forward (full := TauCeti.ModuleConnection.IsHorizontal.pCurvature)}`IsHorizontal.pCurvature`).
+Since the $`p`-curvature is linear over the algebra and kills horizontal sections, it vanishes as
+soon as the horizontal sections span the module, for instance when the module has a basis of
+horizontal sections
+({forward (full := TauCeti.ModuleConnection.pCurvature_eq_zero_of_span_eq_top)}`pCurvature_eq_zero_of_span_eq_top`).
+For a connection on the algebra itself, it vanishes as soon as it kills a non-zero-divisor, for
+instance a horizontal unit $`u` as for $`d - du/u`
+({forward (full := TauCeti.ModuleConnection.pCurvature_eq_zero_of_mem_nonZeroDivisors_of_apply_eq_zero)}`pCurvature_eq_zero_of_mem_nonZeroDivisors_of_apply_eq_zero`).
 
-* N. M. Katz, *Nilpotent connections and the monodromy theorem*, (5.0.4)–(5.0.9) and
+* N. M. Katz, _Nilpotent connections and the monodromy theorem_, (5.0.4)–(5.0.9) and
   Proposition 5.2.
-  <https://www.numdam.org/item/PMIHES_1970__39__175_0/>
+  {url}`https://www.numdam.org/item/PMIHES_1970__39__175_0/`
 -/
 
 public section
@@ -45,7 +55,8 @@ variable (c : ModuleConnection (KaehlerDifferential.D R A) M) (p : ℕ) [ExpChar
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The `p`-fold covariant derivative along `D` satisfies the Leibniz rule along `D.pPow p`. -/
+/-- The {lean}`p`-fold covariant derivative along {lean}`D` satisfies the Leibniz rule along
+{lean}`D.pPow p`. -/
 theorem evalDerivation_pow_leibniz (D : Derivation R A A) (a : A) (m : M) :
     (c.evalDerivation D ^ p) (a • m) =
       a • (c.evalDerivation D ^ p) m + (D.pPow p) a • m := by
@@ -73,8 +84,9 @@ theorem evalDerivation_pow_leibniz (D : Derivation R A A) (a : A) (m : M) :
     exact (sub_eq_iff_eq_add.mp hm).trans (add_comm _ _)
   · simp
 
-/-- The `p`-curvature along `D` is the difference of the `p`-fold covariant derivative
-along `D` and the covariant derivative along `D.pPow p`, as an `A`-linear endomorphism. -/
+/-- The {lean}`p`-curvature along {lean}`D` is the difference of the {lean}`p`-fold covariant
+derivative along {lean}`D` and the covariant derivative along {lean}`D.pPow p`, as an
+{lean}`A`-linear endomorphism. -/
 noncomputable def pCurvature (D : Derivation R A A) : Module.End A M :=
   { toFun := fun m ↦ (c.evalDerivation D ^ p - c.evalDerivation (D.pPow p)) m
     map_add' := map_add _
@@ -83,29 +95,29 @@ noncomputable def pCurvature (D : Derivation R A A) : Module.End A M :=
       simp only [LinearMap.sub_apply, RingHom.id_apply, c.evalDerivation_pow_leibniz,
         c.evalDerivation_leibniz, smul_sub, add_sub_add_comm, sub_self, add_zero] }
 
-/-- Over the base ring, the `p`-curvature is the difference of the iterated covariant
-derivative and the covariant derivative along `D.pPow p`. -/
+/-- Over the base ring, the {lean}`p`-curvature is the difference of the iterated covariant
+derivative and the covariant derivative along {lean}`D.pPow p`. -/
 @[simp]
 theorem pCurvature_restrictScalars (D : Derivation R A A) :
     (c.pCurvature p D).restrictScalars R =
       c.evalDerivation D ^ p - c.evalDerivation (D.pPow p) := by
   rfl
 
-/-- Evaluating the `p`-curvature gives the difference of the two covariant derivatives,
-with the first one iterated `p` times. -/
+/-- Evaluating the {lean}`p`-curvature gives the difference of the two covariant derivatives,
+with the first one iterated {lean}`p` times. -/
 @[simp]
 theorem pCurvature_apply (D : Derivation R A A) (m : M) :
     c.pCurvature p D m = (c.evalDerivation D ^ p) m - c.evalDerivation (D.pPow p) m := by
   rw [← LinearMap.restrictScalars_apply R, pCurvature_restrictScalars, LinearMap.sub_apply]
 
-/-- In exponential characteristic `1`, the `p`-curvature vanishes: `D.pPow 1 = D`. -/
+/-- In exponential characteristic $`1`, the $`p`-curvature vanishes: {lean}`D.pPow 1 = D`. -/
 @[simp]
 theorem pCurvature_one [ExpChar A 1] (D : Derivation R A A) : c.pCurvature 1 D = 0 := by
   ext m
   simp
 
-/-- **Katz's `p`-linearity** (Katz, Proposition 5.2, (5.2.0)): the `p`-curvature along `a • D`
-is `a ^ p` times the `p`-curvature along `D`. No flatness is needed. -/
+/-- *Katz's {lean}`p`-linearity* (Katz, Proposition 5.2, (5.2.0)): the {lean}`p`-curvature along
+$`a \cdot D` is $`a^p` times the {lean}`p`-curvature along {lean}`D`. No flatness is needed. -/
 @[simp]
 theorem pCurvature_smul (a : A) (D : Derivation R A A) :
     c.pCurvature p (a • D) = a ^ p • c.pCurvature p D := by
@@ -120,7 +132,7 @@ theorem pCurvature_smul (a : A) (D : Derivation R A A) :
   · ext m
     simp
 
-/-- The `p`-curvature of a connection annihilates every horizontal section. -/
+/-- The {lean}`p`-curvature of a connection annihilates every horizontal section. -/
 theorem pCurvature_apply_eq_zero_of_apply_eq_zero (D : Derivation R A A) {m : M}
     (hm : c m = 0) : c.pCurvature p D m = 0 := by
   rw [pCurvature_apply, c.evalDerivation_apply_eq_zero_of_apply_eq_zero (D.pPow p) hm, sub_zero]
@@ -128,13 +140,13 @@ theorem pCurvature_apply_eq_zero_of_apply_eq_zero (D : Derivation R A A) {m : M}
     (c.evalDerivation_apply_eq_zero_of_apply_eq_zero D hm)
 
 /-- If the horizontal sections span the module over the algebra, for instance if they contain a
-basis, the `p`-curvature vanishes along every derivation. -/
+basis, the {lean}`p`-curvature vanishes along every derivation. -/
 theorem pCurvature_eq_zero_of_span_eq_top (D : Derivation R A A)
     (h : Submodule.span A {m : M | c m = 0} = ⊤) : c.pCurvature p D = 0 :=
   LinearMap.ext_on h fun _ hm ↦ c.pCurvature_apply_eq_zero_of_apply_eq_zero p D hm
 
-/-- A connection on `A` with a horizontal non-zero-divisor `u`, for instance a horizontal unit as
-for `d - du/u`, has vanishing `p`-curvature. -/
+/-- A connection on {lean}`A` with a horizontal non-zero-divisor {lean}`u`, for instance a
+horizontal unit as for $`d - du/u`, has vanishing {lean}`p`-curvature. -/
 theorem pCurvature_eq_zero_of_mem_nonZeroDivisors_of_apply_eq_zero
     (c : ModuleConnection (KaehlerDifferential.D R A) A) (p : ℕ) [ExpChar A p] {u : A}
     (hu : u ∈ nonZeroDivisors A) (hc : c u = 0) (D : Derivation R A A) :
@@ -149,7 +161,7 @@ theorem pCurvature_eq_zero_of_mem_nonZeroDivisors_of_apply_eq_zero
 variable {N : Type*} [AddCommGroup N] [Module A N] [Module R N] [IsScalarTower R A N]
 
 variable {c} in
-/-- A horizontal linear map intertwines the `p`-curvatures along each derivation. -/
+/-- A horizontal linear map intertwines the {lean}`p`-curvatures along each derivation. -/
 theorem IsHorizontal.pCurvature {c' : ModuleConnection (KaehlerDifferential.D R A) N}
     {f : M →ₗ[A] N} (hf : c.IsHorizontal c' f) (D : Derivation R A A) (m : M) :
     c'.pCurvature p D (f m) = f (c.pCurvature p D m) := by

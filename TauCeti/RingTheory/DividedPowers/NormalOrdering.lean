@@ -7,59 +7,63 @@ module
 
 public import TauCeti.RingTheory.DividedPowers.Associative
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal ordering divided powers with a central commutator
 
-Let `x`, `y`, and `z` belong to an associative algebra over `ℚ`, with
-`x * y = y * x + z`. When `z` commutes with both `x` and `y`, the divided powers admit the
-coefficient-one normal-ordering formula
+Let $`x`, $`y`, and $`z` belong to an associative algebra over $`\mathbb{Q}`, with
+$`x \cdot y = y \cdot x + z`. When $`z` commutes with both $`x` and $`y`, the divided powers admit
+the coefficient-one normal-ordering formula
 
-```text
+```
 x⁽ᵐ⁾ y⁽ⁿ⁾ = ∑ k ≤ min(m,n), y⁽ⁿ⁻ᵏ⁾ z⁽ᵏ⁾ x⁽ᵐ⁻ᵏ⁾.
 ```
 
 This is the class-two case of the straightening relations used in a Kostant integral form. For a
-Chevalley basis it applies whenever `[x, y]` is a root vector and both further brackets with `x`
-and `y` vanish; in particular it covers non-opposite roots `α` and `β` in a simply-laced root
-system when `α + β` is a root. The coefficient-one form is the integral content: reordering the
-rational divided powers introduces no rational structure constants.
+Chevalley basis it applies whenever $`[x, y]` is a root vector and both further brackets with $`x`
+and $`y` vanish; in particular it covers non-opposite roots $`\alpha` and $`\beta` in a simply-laced
+root system when $`\alpha + \beta` is a root. The coefficient-one form is the integral content:
+reordering the rational divided powers introduces no rational structure constants.
 
-The preliminary one-sided formula only needs `z` to commute with `y`. The full formula additionally
-needs `z` to commute with `x`, because its normal form places all powers of `z` between those of `y`
-and `x`.
+The preliminary one-sided formula only needs $`z` to commute with $`y`. The full formula
+additionally needs $`z` to commute with $`x`, because its normal form places all powers of $`z`
+between those of $`y` and $`x`.
 
-Both are instances of one rule without any class-two restriction. Whenever a sequence `d : ℕ → A`
-behaves like the divided powers `(ad x)ᵏ(d 0) / k!` of the inner derivation, in the sense that
-`x * d k = d k * x + (k + 1) • d (k + 1)`, one gets
+Both are instances of one rule without any class-two restriction. Whenever a sequence
+$`d : \mathbb{N} \to A` behaves like the divided powers $`(ad x)^k(d 0) / k!` of the inner
+derivation, in the sense that $`x \cdot d(k) = d(k) \cdot x + (k + 1) \cdot d(k + 1)`, one gets
 
-```text
+```
 x⁽ᵐ⁾ * d 0 = ∑ k ≤ m, d k * x⁽ᵐ⁻ᵏ⁾,
 ```
 
-again with every coefficient equal to `1`. All of the structure constants of a longer root string
-are carried by the sequence `d`, so integral terms give an integral normal-ordering rule. The
-class-two formula is the case `d k = y⁽ⁿ⁻ᵏ⁾ z⁽ᵏ⁾`, truncated to zero beyond `k = n`.
+again with every coefficient equal to $`1`. All of the structure constants of a longer root string
+are carried by the sequence $`d`, so integral terms give an integral normal-ordering rule. The
+class-two formula is the case $`d k = y^{(n-k)} z^{(k)}`, truncated to zero beyond $`k = n`.
 
 ## Main results
 
-* `TauCeti.Associative.mul_dividedPower_of_commutator_eq`: move one element across a divided power
-  when its commutator with the base commutes with that base.
-* `TauCeti.Associative.mul_dividedPower_of_commutator_eq'`: the same identity for an exponent that
-  is not syntactically a successor.
-* `TauCeti.Associative.mul_dividedPower_mul_dividedPower_mul_of_commutator_eq_nsmul`: move one
-  element across a monomial `z⁽ᵇ⁾ w⁽ᶜ⁾ t` when its commutator with `z` is a multiple of `w`.
-* `TauCeti.Associative.dividedPower_mul_of_ad_dividedPower_series`: coefficient-one normal ordering
-  against an arbitrary divided-power series for the inner derivation.
-* `TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq`: the coefficient-one
+* {forward}`TauCeti.Associative.mul_dividedPower_of_commutator_eq`: move one element across a
+  divided power when its commutator with the base commutes with that base.
+* {forward}`TauCeti.Associative.mul_dividedPower_of_commutator_eq'`: the same identity for an
+  exponent that is not syntactically a successor.
+* {forward}`TauCeti.Associative.mul_dividedPower_mul_dividedPower_mul_of_commutator_eq_nsmul`: move
+  one element across a monomial $`z^{(b)} w^{(c)} t` when its commutator with $`z` is a multiple of
+  $`w`.
+* {forward}`TauCeti.Associative.dividedPower_mul_of_ad_dividedPower_series`: coefficient-one normal
+  ordering against an arbitrary divided-power series for the inner derivation.
+* {forward}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq`: the coefficient-one
   normal-ordering formula for two divided powers with central commutator.
-* `TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_nsmul`: normal ordering
-  when the commutator is a natural-number multiple of a commuting element.
+* {forward}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_nsmul`: normal
+  ordering when the commutator is a natural-number multiple of a commuting element.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -72,15 +76,15 @@ variable {A : Type*} [Semiring A]
 
 variable [Algebra ℚ A]
 
-/-- **First-order divided-power normal ordering.** If `x * y = y * x + z` and `z` commutes
-with `y`, then
+/-- *First-order divided-power normal ordering.* If $`x \cdot y = y \cdot x + z` and {lean}`z`
+commutes with {lean}`y`, then
 
-```text
+```
 x y⁽ⁿ⁺¹⁾ = y⁽ⁿ⁺¹⁾ x + y⁽ⁿ⁾ z.
 ```
 
 Unlike the corresponding ordinary-power identity, the divided-power identity has coefficient one.
-No commutation hypothesis between `x` and `z` is needed for this one-sided formula. -/
+No commutation hypothesis between {lean}`x` and {lean}`z` is needed for this one-sided formula. -/
 theorem mul_dividedPower_of_commutator_eq {x y z : A} (hxy : x * y = y * x + z)
     (hyz : Commute y z) (n : ℕ) :
     x * dividedPower (n + 1) y =
@@ -95,8 +99,8 @@ theorem mul_dividedPower_of_commutator_eq {x y z : A} (hxy : x * y = y * x + z)
   rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
   field_simp
 
-/-- The form of `mul_dividedPower_of_commutator_eq` for an exponent that is not syntactically a
-successor: the commutator term is present exactly when the exponent is positive. This is the shape
+/-- The form of {name}`mul_dividedPower_of_commutator_eq` for an exponent that is not syntactically
+a successor: the commutator term is present exactly when the exponent is positive. This is the shape
 needed when the exponent is a summation variable. -/
 theorem mul_dividedPower_of_commutator_eq' {x y z : A} (hxy : x * y = y * x + z)
     (hyz : Commute y z) (n : ℕ) :
@@ -106,18 +110,19 @@ theorem mul_dividedPower_of_commutator_eq' {x y z : A} (hxy : x * y = y * x + z)
   | zero => simp
   | succ n => simpa using mul_dividedPower_of_commutator_eq hxy hyz n
 
-/-- **Moving one element across a divided-power monomial.** Suppose `x * z = z * x + k • w`, where
-`w` commutes with `x` and `z`, and `t` commutes with `x`. Then `x` passes through
-`z⁽ᵇ⁾ w⁽ᶜ⁾ t` at the cost of one term, which trades a `z` for a `w`:
+/-- *Moving one element across a divided-power monomial.* Suppose
+$`x \cdot z = z \cdot x + k \cdot w`, where {lean}`w` commutes with {lean}`x` and {lean}`z`, and
+{lean}`t` commutes with {lean}`x`. Then {lean}`x` passes through $`z^{(b)} w^{(c)} t` at the cost of
+one term, which trades a {lean}`z` for a {lean}`w`:
 
-```text
+```
 x z⁽ᵇ⁾ w⁽ᶜ⁾ t = z⁽ᵇ⁾ w⁽ᶜ⁾ t x + k (c + 1) z⁽ᵇ⁻¹⁾ w⁽ᶜ⁺¹⁾ t,
 ```
 
-the second term being present exactly when `b` is positive. Compared with
-`mul_dividedPower_of_commutator_eq'`, the released `w` is already absorbed into `w⁽ᶜ⁺¹⁾`. The factor
-`t` stands for the part of a normal-ordered monomial that `x` commutes with; `t = 1` covers a
-monomial ending in `w⁽ᶜ⁾`. -/
+the second term being present exactly when {lean}`b` is positive. Compared with
+{name}`mul_dividedPower_of_commutator_eq'`, the released {lean}`w` is already absorbed into
+$`w^{(c+1)}`. The factor {lean}`t` stands for the part of a normal-ordered monomial that {lean}`x`
+commutes with; $`t = 1` covers a monomial ending in $`w^{(c)}`. -/
 theorem mul_dividedPower_mul_dividedPower_mul_of_commutator_eq_nsmul {x z w t : A} {k : ℕ}
     (hxz : x * z = z * x + k • w) (hxw : Commute x w) (hxt : Commute x t) (hzw : Commute z w)
     (b c : ℕ) :
@@ -133,24 +138,23 @@ theorem mul_dividedPower_mul_dividedPower_mul_of_commutator_eq_nsmul {x z w t : 
 
 /-! ## Normal ordering against a divided-power series for the inner derivation -/
 
-/-- **Coefficient-one normal ordering against a divided-power series.** Let `d : ℕ → A` satisfy
+/-- *Coefficient-one normal ordering against a divided-power series.* Let $`d : \mathbb{N} \to A`
+satisfy
 
-```text
-x * d k = d k * x + (k + 1) • d (k + 1)
+$$`x \, d(k) = d(k) \, x + (k + 1) \, d(k + 1)`
+
+for $`k < m`, as does the sequence $`k \mapsto (ad x)^k (d 0) / k!`. Then
+
 ```
-
-for `k < m`, as does the sequence `k ↦ (ad x)ᵏ (d 0) / k!`. Then
-
-```text
 x⁽ᵐ⁾ * d 0 = ∑ k ≤ m, d k * x⁽ᵐ⁻ᵏ⁾.
 ```
 
-Only the terms through `d m` enter this identity; no recurrence is required beyond them. Every
-coefficient is `1`: the sequence `d` carries the structure constants, so integral terms give an
-integral normal-ordering rule. The class-two formula
-`dividedPower_mul_dividedPower_of_commutator_eq` below is derived from this one as the case
-`d k = y⁽ⁿ⁻ᵏ⁾ z⁽ᵏ⁾`, truncated to zero beyond `k = n`; the chain `β`, `α + β`, `2α + β` needs a
-longer sequence and nothing else. -/
+Only the terms through {lean}`d m` enter this identity; no recurrence is required beyond them. Every
+coefficient is $`1`: the sequence {lean}`d` carries the structure constants, so integral terms give
+an integral normal-ordering rule. The class-two formula
+{forward}`dividedPower_mul_dividedPower_of_commutator_eq` below is derived from this one as the case
+$`d k = y^{(n-k)} z^{(k)}`, truncated to zero beyond $`k = n`; the chain $`\beta`,
+$`\alpha + \beta`, $`2\alpha + \beta` needs a longer sequence and nothing else. -/
 theorem dividedPower_mul_of_ad_dividedPower_series {x : A} {d : ℕ → A} (m : ℕ)
     (hd : ∀ k < m, x * d k = d k * x + (k + 1) • d (k + 1)) :
     dividedPower m x * d 0 = ∑ k ∈ range (m + 1), d k * dividedPower (m - k) x := by
@@ -196,8 +200,8 @@ theorem dividedPower_mul_of_ad_dividedPower_series {x : A} {d : ℕ → A} (m : 
 
 /-! ## The class-two case -/
 
-/-- The `k`-th divided power of the inner derivation `ad x`, applied to `y⁽ⁿ⁾`, in the class-two
-case: it is `y⁽ⁿ⁻ᵏ⁾ z⁽ᵏ⁾` while `k ≤ n`, and `0` beyond. -/
+/-- The {lean}`k`-th divided power of the inner derivation $`\operatorname{ad}(x)`, applied to
+$`y^{(n)}`, in the class-two case: it is $`y^{(n-k)} z^{(k)}` while $`k \le n`, and $`0` beyond. -/
 private noncomputable def classTwoSeries (y z : A) (n k : ℕ) : A :=
   if k ≤ n then dividedPower (n - k) y * dividedPower k z else 0
 
@@ -233,18 +237,18 @@ private theorem mul_classTwoSeries {x y z : A} (hxy : x * y = y * x + z) (hxz : 
       dividedPower_zero, one_mul, smul_zero, add_zero, (hxz.dividedPower_right k).eq]
   · simp [classTwoSeries_eq_zero_of_lt, hkn, hkn.trans k.lt_succ_self]
 
-/-- **Coefficient-one normal ordering for divided powers with central commutator.** Suppose
-`x * y = y * x + z`, and `z` commutes with both `x` and `y`. Then
+/-- *Coefficient-one normal ordering for divided powers with central commutator.* Suppose
+$`x \cdot y = y \cdot x + z`, and {lean}`z` commutes with both {lean}`x` and {lean}`y`. Then
 
-```text
+```
 x⁽ᵐ⁾ y⁽ⁿ⁾ = ∑ k ≤ min(m,n), y⁽ⁿ⁻ᵏ⁾ z⁽ᵏ⁾ x⁽ᵐ⁻ᵏ⁾.
 ```
 
-The summation is written as `range (min m n + 1)`, so every displayed subtraction is exact. This is
-the integral normal-ordering rule: every coefficient in the divided-power basis is `1`.
+The summation is written as {lean}`range (min m n + 1)`, so every displayed subtraction is exact.
+This is the integral normal-ordering rule: every coefficient in the divided-power basis is $`1`.
 
-This is the case `d k = y⁽ⁿ⁻ᵏ⁾ z⁽ᵏ⁾` for `k ≤ n` (and zero otherwise) of
-`dividedPower_mul_of_ad_dividedPower_series`, truncated at `min m n`. -/
+This is the case $`d k = y^{(n-k)} z^{(k)}` for $`k \le n` (and zero otherwise) of
+{name}`dividedPower_mul_of_ad_dividedPower_series`, truncated at {lean}`min m n`. -/
 theorem dividedPower_mul_dividedPower_of_commutator_eq {x y z : A}
     (hxy : x * y = y * x + z) (hxz : Commute x z) (hyz : Commute y z) (m n : ℕ) :
     dividedPower m x * dividedPower n y =
@@ -273,9 +277,9 @@ theorem centralBracket_degree_lt {m n k : ℕ}
   simp only [mem_erase, mem_range] at hk
   omega
 
-/-- **Normal ordering with a natural-multiple central commutator.** If
-`x * y = y * x + c • z`, with `z` commuting with both `x` and `y`, then crossing the two
-divided powers releases `z⁽ᵏ⁾` with natural coefficient `c ^ k`. -/
+/-- *Normal ordering with a natural-multiple central commutator.* If
+$`x \cdot y = y \cdot x + c \cdot z`, with {lean}`z` commuting with both {lean}`x` and {lean}`y`,
+then crossing the two divided powers releases $`z^{(k)}` with natural coefficient $`c^k`. -/
 theorem dividedPower_mul_dividedPower_of_commutator_eq_nsmul {x y z : A} {c : ℕ}
     (hxy : x * y = y * x + c • z) (hxz : Commute x z) (hyz : Commute y z) (m n : ℕ) :
     dividedPower m x * dividedPower n y =

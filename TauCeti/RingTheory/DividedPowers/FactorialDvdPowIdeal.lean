@@ -12,72 +12,87 @@ import Mathlib.Combinatorics.Enumerative.Bell
 import Mathlib.Data.Nat.Choose.Factorization
 import TauCeti.RingTheory.AdicCompletion.Perfection
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal of elements with divided powers
 
-For a commutative semiring `R`, `TauCeti.factorialDvdPowIdeal R` is the ideal `𝔡(R)` of elements
-`x` such that `n!` divides `xⁿ` for every `n`. Ring maps send `𝔡` into `𝔡`, and every ideal
-carrying a divided power structure lies in `𝔡`, since `xⁿ = n! γₙ(x)`. When `R` has no
-`ℤ`-torsion, `𝔡(R)` is the set of `x` whose divided powers `xⁿ / n!`, computed in `ℚ ⊗ R`, lie in
-`R`. The name records the defining condition: `𝔡(R)` is not a divided power ideal in the sense of
-Mathlib's `DividedPowers`, as it comes with no chosen divided powers, and every ring has one.
+For a commutative semiring $`R`, {forward}`TauCeti.factorialDvdPowIdeal` of $`R` is the ideal
+$`\mathfrak{d}(R)` of elements $`x` such that $`n!` divides $`x^n` for every $`n`. Ring maps send
+$`\mathfrak{d}` into $`\mathfrak{d}`, and every ideal carrying a divided power structure lies in
+$`\mathfrak{d}`, since $`x^n = n! \gamma_n(x)`. When $`R` has no $`\mathbb{Z}`-torsion,
+$`\mathfrak{d}(R)` is the set of $`x` whose divided powers $`x^n / n!`, computed in
+$`\mathbb{Q} \otimes R`, lie in $`R`. The name records the defining condition: $`\mathfrak{d}(R)` is
+not a divided power ideal in the sense of Mathlib's {name}`DividedPowers`, as it comes with no
+chosen divided powers, and every ring has one.
 
-Let `p` be a prime and `S` a commutative ring. Every `x ∈ 𝔡(S)` has `x ^ p ∈ p S`, so
-`x ↦ x ^ p` induces a ring map `S ⧸ 𝔡(S) → S ⧸ p`, Tau Ceti's `Ideal.frobeniusQuot`. If a natural
-number `n` lies in the Jacobson radical of `S`, for instance if `S` is `n`-adically complete, then
-`n ∈ 𝔡(S)`: for every `k`, `k! = g m` with `g ∣ nᵏ` and `m` prime to `n`, hence a unit of `S`,
-since by Legendre's formula a prime divides `k!` at most `k` times. If moreover `n ≠ 0`, then
-`𝔡(S)` lies in the Jacobson radical, and the reduction `S → S ⧸ 𝔡(S)` reflects units.
+Let $`p` be a prime and $`S` a commutative ring. Every $`x \in \mathfrak{d}(S)` has $`x^p \in p S`,
+so $`x \mapsto x^p` induces a ring map $`S / \mathfrak{d}(S) \to S / p`, Tau Ceti's
+{name (scope := "TauCeti.RingTheory.Ideal.Quotient.Frobenius")}`Ideal.frobeniusQuot`. If a natural
+number $`n` lies in the Jacobson radical of $`S`, for instance if $`S` is $`n`-adically complete,
+then $`n \in \mathfrak{d}(S)`: for every $`k`, $`k! = g m` with $`g \mid n^k` and $`m` prime to
+$`n`, hence a unit of $`S`, since by Legendre's formula a prime divides $`k!` at most $`k` times. If
+moreover $`n \ne 0`, then $`\mathfrak{d}(S)` lies in the Jacobson radical, and the reduction
+$`S \to S / \mathfrak{d}(S)` reflects units.
 
-If `S` is `p`-adically complete, maps out of perfect objects into `S ⧸ 𝔡(S)` lift uniquely to
-`S`, as maps into `S ⧸ p` do: monoid maps from a commutative monoid on which
-`x ↦ x ^ p` is bijective, and, through the Witt vectors, ring maps from a perfect ring of
-characteristic `p`. These are the Teichmüller construction and the universal property of the Witt
-vectors carried out modulo `𝔡(S)` instead of modulo `p`. Rings of the form `S ⧸ 𝔡(S)`, for
-`p`-complete and `p`-torsion-free `S`, play the role of divided power thickenings in comparisons
-with crystalline period rings.
+If $`S` is $`p`-adically complete, maps out of perfect objects into $`S / \mathfrak{d}(S)` lift
+uniquely to $`S`, as maps into $`S / p` do: monoid maps from a commutative monoid on which
+$`x \mapsto x^p` is bijective, and, through the Witt vectors, ring maps from a perfect ring of
+characteristic $`p`. These are the Teichmüller construction and the universal property of the Witt
+vectors carried out modulo $`\mathfrak{d}(S)` instead of modulo $`p`. Rings of the form
+$`S / \mathfrak{d}(S)`, for $`p`-complete and $`p`-torsion-free $`S`, play the role of divided power
+thickenings in comparisons with crystalline period rings.
 
 ## Main definitions
 
-* `TauCeti.factorialDvdPowIdeal R`: the ideal of `x : R` with `n! ∣ xⁿ` for every `n`.
+* {forward}`TauCeti.factorialDvdPowIdeal` of $`R`: the ideal of $`x : R` with $`n! \mid x^n` for
+  every $`n`.
 
 ## Main results
 
-* `TauCeti.mem_factorialDvdPowIdeal`: the defining property.
-* `TauCeti.mem_factorialDvdPowIdeal_of_factorial_mul_eq_pow`: closure of `𝔡(R)` under dividing
-  `x ^ n` by `n !` for `n ≠ 0` when `n !` is regular.
-* `TauCeti.map_mem_factorialDvdPowIdeal`, `TauCeti.factorialDvdPowIdeal_le_comap`: ring maps send
-  `𝔡` into `𝔡`.
-* `DividedPowers.le_factorialDvdPowIdeal`: an ideal with divided powers lies in `𝔡`.
-* `TauCeti.pow_mem_span_natCast_of_mem_factorialDvdPowIdeal`: `xⁿ ∈ n R` for `x ∈ 𝔡(R)` and
-  `n ≠ 0`. For a prime `p`, this is the hypothesis of `Ideal.frobeniusQuot` for the map
-  `R ⧸ 𝔡(R) → R ⧸ p`, `x ↦ x ^ p`.
-* `IsSMulRegular.factorial_of_mem_factorialDvdPowIdeal`: if `x : R` is regular on `R` and
-  lies in `𝔡(R)`, then every factorial `n!` is regular on `R`.
-* `TauCeti.natCast_mem_factorialDvdPowIdeal`: `n ∈ 𝔡(S)` when `n` lies in the Jacobson radical.
-* `TauCeti.factorialDvdPowIdeal_le_jacobson`, `TauCeti.isLocalHom_mk_factorialDvdPowIdeal`: then,
-  for `n ≠ 0`, `𝔡(S)` lies in the Jacobson radical, and `S → S ⧸ 𝔡(S)` is a local homomorphism.
-* `TauCeti.span_natCast_le_factorialDvdPowIdeal`: `n S ≤ 𝔡(S)` for `n`-adically complete `S`.
-* `TauCeti.bijective_mk_factorialDvdPowIdeal_comp_monoidHom`: for `p`-adically complete `S`,
-  monoid maps `M →* S` from a monoid on which `x ↦ x ^ p` is bijective correspond to monoid maps
-  `M →* S ⧸ 𝔡(S)`.
-* `TauCeti.WittVector.existsUnique_mk_factorialDvdPowIdeal_comp_eq_comp_constantCoeff`,
-  `TauCeti.WittVector.factorialDvdPowReduction`,
-  `TauCeti.WittVector.factorialDvdPowReductionEquiv`: for `p`-adically complete `S` and a perfect
-  ring `k` of characteristic `p`, reduction modulo `𝔡(S)` gives a natural bijection
-  `(𝕎 k →+* S) ≃ (k →+* S ⧸ 𝔡(S))`.
-* `TauCeti.isTorsionFree_int_of_isSMulRegular`: a ring in which `p` lies in the Jacobson radical
-  and is a non-zero-divisor (for instance a `p`-adically complete `p`-torsion-free ring) is
-  `ℤ`-torsion-free.
+* {forward}`TauCeti.mem_factorialDvdPowIdeal`: the defining property.
+* {forward}`TauCeti.mem_factorialDvdPowIdeal_of_factorial_mul_eq_pow`: closure of $`\mathfrak{d}(R)`
+  under dividing $`x^n` by $`n!` for $`n \ne 0` when $`n!` is regular.
+* {forward}`TauCeti.map_mem_factorialDvdPowIdeal`, {forward}`TauCeti.factorialDvdPowIdeal_le_comap`:
+  ring maps send $`\mathfrak{d}` into $`\mathfrak{d}`.
+* {forward}`DividedPowers.le_factorialDvdPowIdeal`: an ideal with divided powers lies in
+  $`\mathfrak{d}`.
+* {forward}`TauCeti.pow_mem_span_natCast_of_mem_factorialDvdPowIdeal`: $`x^n \in n R` for
+  $`x \in \mathfrak{d}(R)` and $`n \ne 0`. For a prime $`p`, this is the hypothesis of
+  {name (scope := "TauCeti.RingTheory.Ideal.Quotient.Frobenius")}`Ideal.frobeniusQuot` for the map
+  $`R / \mathfrak{d}(R) \to R / p`, $`x \mapsto x^p`.
+* {forward}`IsSMulRegular.factorial_of_mem_factorialDvdPowIdeal`: if $`x : R` is regular on $`R` and
+  lies in $`\mathfrak{d}(R)`, then every factorial $`n!` is regular on $`R`.
+* {forward}`TauCeti.natCast_mem_factorialDvdPowIdeal`: $`n \in \mathfrak{d}(S)` when $`n` lies in
+  the Jacobson radical.
+* {forward}`TauCeti.factorialDvdPowIdeal_le_jacobson`,
+  {forward}`TauCeti.isLocalHom_mk_factorialDvdPowIdeal`: then, for $`n \ne 0`, $`\mathfrak{d}(S)`
+  lies in the Jacobson radical, and $`S \to S / \mathfrak{d}(S)` is a local homomorphism.
+* {forward}`TauCeti.span_natCast_le_factorialDvdPowIdeal`: $`n S \le \mathfrak{d}(S)` for
+  $`n`-adically complete $`S`.
+* {forward}`TauCeti.bijective_mk_factorialDvdPowIdeal_comp_monoidHom`: for $`p`-adically complete
+  $`S`, monoid maps $`M \to S` from a monoid on which $`x \mapsto x^p` is bijective correspond to
+  monoid maps $`M \to S / \mathfrak{d}(S)`.
+* {forward}`TauCeti.WittVector.existsUnique_mk_factorialDvdPowIdeal_comp_eq_comp_constantCoeff`,
+  {forward}`TauCeti.WittVector.factorialDvdPowReduction`,
+  {forward}`TauCeti.WittVector.factorialDvdPowReductionEquiv`: for $`p`-adically complete $`S` and a
+  perfect ring $`k` of characteristic $`p`, reduction modulo $`\mathfrak{d}(S)` gives a natural
+  bijection between ring homomorphisms $`\mathbb{W}(k) \to S` and ring homomorphisms
+  $`k \to S / \mathfrak{d}(S)`.
+* {forward}`TauCeti.isTorsionFree_int_of_isSMulRegular`: a ring in which $`p` lies in the Jacobson
+  radical and is a non-zero-divisor (for instance a $`p`-adically complete $`p`-torsion-free ring)
+  is $`\mathbb{Z}`-torsion-free.
 
 ## References
 
-* P. Berthelot, A. Ogus, *Notes on crystalline cohomology*, Princeton Univ. Press (1978), §3
+* P. Berthelot, A. Ogus, _Notes on crystalline cohomology_, Princeton Univ. Press (1978), §3
   (divided powers).
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter II
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter II
   (multiplicative representatives and Witt vectors).
-* The formal proof whose route this file follows: the folder `grh` of
+* The formal proof whose route this file follows: the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
   https://github.com/lsernau/grh-lean (Apache 2.0) at commit
   72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
@@ -92,9 +107,9 @@ section Semiring
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The ideal `𝔡(R)` of elements `x` such that `n!` divides `xⁿ` for every `n`. When `R` has no
-`ℤ`-torsion, these are the elements whose divided powers `xⁿ / n!` lie in `R`; no divided power
-structure is chosen. -/
+/-- The ideal $`\mathfrak{d}(R)` of elements $`x` such that $`n!` divides $`x^n` for every $`n`.
+When {lean}`R` has no $`\mathbb{Z}`-torsion, these are the elements whose divided powers $`x^n / n!`
+lie in {lean}`R`; no divided power structure is chosen. -/
 def factorialDvdPowIdeal : Ideal R where
   carrier := {x | ∀ n, (n ! : R) ∣ x ^ n}
   zero_mem' n := by cases n <;> simp
@@ -114,7 +129,7 @@ def factorialDvdPowIdeal : Ideal R where
 
 variable {R}
 
-/-- `x ∈ 𝔡(R)` if and only if `n!` divides `xⁿ` for every `n`. -/
+/-- $`x \in \mathfrak{d}(R)` if and only if $`n!` divides $`x^n` for every $`n`. -/
 theorem mem_factorialDvdPowIdeal {x : R} : x ∈ factorialDvdPowIdeal R ↔ ∀ n, (n ! : R) ∣ x ^ n :=
   Iff.rfl
 
@@ -124,20 +139,23 @@ theorem map_mem_factorialDvdPowIdeal {S F : Type*} [CommSemiring S] [FunLike F R
     f x ∈ factorialDvdPowIdeal S := fun n ↦ by
   simpa only [map_pow, map_natCast] using map_dvd f (hx n)
 
-/-- A ring map sends `𝔡` into `𝔡`, so it induces a map of the quotients by `𝔡`. -/
+/-- A ring map sends $`\mathfrak{d}` into $`\mathfrak{d}`, so it induces a map of the quotients by
+$`\mathfrak{d}`. -/
 theorem factorialDvdPowIdeal_le_comap {S : Type*} [CommSemiring S] (f : R →+* S) :
     factorialDvdPowIdeal R ≤ (factorialDvdPowIdeal S).comap f :=
   fun _ hx ↦ map_mem_factorialDvdPowIdeal f hx
 
-/-- The canonical `S ⧸ factorialDvdPowIdeal S`-algebra structure on `B ⧸ factorialDvdPowIdeal B`
-for any `S`-algebra `B`, built via `Ideal.Quotient.algebraQuotientOfLEComap`. -/
+/-- The canonical {lean}`S ⧸ factorialDvdPowIdeal S`-algebra structure on
+{lean}`B ⧸ factorialDvdPowIdeal B` for any {lean}`S`-algebra {lean}`B`, built via
+{name}`Ideal.Quotient.algebraQuotientOfLEComap`. -/
 @[instance_reducible]
 noncomputable def factorialDvdPowQuotientAlgebra (S B : Type*) [CommRing S] [CommRing B]
     [Algebra S B] :
     Algebra (S ⧸ factorialDvdPowIdeal S) (B ⧸ factorialDvdPowIdeal B) :=
   Ideal.Quotient.algebraQuotientOfLEComap (factorialDvdPowIdeal_le_comap (algebraMap S B))
 
-/-- On cosets, the structure map of `factorialDvdPowQuotientAlgebra` applies `algebraMap S B`. -/
+/-- On cosets, the structure map of {name}`factorialDvdPowQuotientAlgebra` applies
+{lean}`algebraMap S B`. -/
 @[simp]
 theorem factorialDvdPowQuotientAlgebra_algebraMap_mk {S B : Type*} [CommRing S] [CommRing B]
     [Algebra S B] (s : S) :
@@ -146,7 +164,8 @@ theorem factorialDvdPowQuotientAlgebra_algebraMap_mk {S B : Type*} [CommRing S] 
       Ideal.Quotient.mk (factorialDvdPowIdeal B) (algebraMap S B s) := by
   rfl
 
-/-- If `x ∈ 𝔡(R)`, `n ≠ 0`, `n !` is regular in `R`, and `n ! * y = x ^ n`, then `y ∈ 𝔡(R)`. -/
+/-- If $`x \in \mathfrak{d}(R)`, $`n \ne 0`, {lean}`n !` is regular in {lean}`R`, and
+{lean}`n ! * y = x ^ n`, then $`y \in \mathfrak{d}(R)`. -/
 theorem mem_factorialDvdPowIdeal_of_factorial_mul_eq_pow {x y : R}
     (hx : x ∈ factorialDvdPowIdeal R) {n : ℕ} (hn : n ≠ 0)
     (hreg : IsSMulRegular R (n ! : R)) (hxy : (n ! : R) * y = x ^ n) :
@@ -162,16 +181,17 @@ theorem mem_factorialDvdPowIdeal_of_factorial_mul_eq_pow {x y : R}
     _ = ((m * n)! : R) * c := hc
     _ = (n ! : R) ^ m * ((m ! : R) * (Nat.uniformBell m n * c)) := by rw [← hbell]; ring
 
-/-- If `x ∈ 𝔡(R)` and `n ≠ 0`, then `xⁿ ∈ n R`, since `n` divides `n!`. For a commutative ring
-`R` and a prime `p`, this is the hypothesis under which `Ideal.frobeniusQuot` is a ring map
-`R ⧸ 𝔡(R) →+* R ⧸ p`, `x ↦ x ^ p`. -/
+/-- If $`x \in \mathfrak{d}(R)` and $`n \ne 0`, then $`x^n \in n R`, since {lean}`n` divides $`n!`.
+For a commutative ring {lean}`R` and a prime $`p`, this is the hypothesis under which
+{name (scope := "TauCeti.RingTheory.Ideal.Quotient.Frobenius")}`Ideal.frobeniusQuot` is a ring map
+$`R / \mathfrak{d}(R) \to R / p`, $`x \mapsto x^p`. -/
 theorem pow_mem_span_natCast_of_mem_factorialDvdPowIdeal {x : R}
     (hx : x ∈ factorialDvdPowIdeal R) {n : ℕ} (hn : n ≠ 0) : x ^ n ∈ Ideal.span {(n : R)} :=
   Ideal.mem_span_singleton.mpr <|
     (Nat.cast_dvd_cast (Nat.dvd_factorial (Nat.pos_of_ne_zero hn) le_rfl)).trans (hx n)
 
-/-- If `x` is regular on `R` and lies in `factorialDvdPowIdeal R`, then every factorial `n !` is
-regular on `R` (since `n ! ∣ x ^ n` in `R`). -/
+/-- If {lean}`x` is regular on {lean}`R` and lies in {lean}`factorialDvdPowIdeal R`, then every
+factorial {lean}`n !` is regular on {lean}`R` (since {forward_lean}`n ! ∣ x ^ n` in {lean}`R`). -/
 theorem _root_.IsSMulRegular.factorial_of_mem_factorialDvdPowIdeal {x : R}
     (hx_reg : IsSMulRegular R x) (hx_dp : x ∈ factorialDvdPowIdeal R) (n : ℕ) :
     IsSMulRegular R (n ! : R) := by
@@ -182,7 +202,8 @@ theorem _root_.IsSMulRegular.factorial_of_mem_factorialDvdPowIdeal {x : R}
 
 end Semiring
 
-/-- **An ideal with divided powers consists of elements with divided powers**: `xⁿ = n! γₙ(x)`. -/
+/-- *An ideal with divided powers consists of elements with divided powers*:
+$`x^n = n! \gamma_n(x)`. -/
 theorem _root_.DividedPowers.le_factorialDvdPowIdeal {A : Type*} [CommSemiring A] {I : Ideal A}
     (hI : DividedPowers I) : I ≤ factorialDvdPowIdeal A :=
   fun _ hx n ↦ ⟨hI.dpow n _, (hI.factorial_mul_dpow_eq_pow hx).symm⟩
@@ -191,10 +212,11 @@ section Jacobson
 
 variable {S : Type*} [CommRing S] {n : ℕ}
 
-/-- **`n` has divided powers when it lies in the Jacobson radical**, for instance in an
-`n`-adically complete ring. For every `k`, write `k! = g m` with `g = gcd(k!, nᵏ)`. A prime `q`
-dividing `n` divides `k!` at most `k` times by Legendre's formula, hence divides `g` as often as
-`k!`, and does not divide `m`. So `m` is prime to `n`, hence a unit, and `k! ∣ nᵏ`. -/
+/-- *{lean}`n` has divided powers when it lies in the Jacobson radical*, for instance in an
+{lean}`n`-adically complete ring. For every $`k`, write $`k! = g m` with $`g = \gcd(k!, n^k)`. A
+prime $`q` dividing {lean}`n` divides $`k!` at most $`k` times by Legendre's formula, hence divides
+$`g` as often as $`k!`, and does not divide $`m`. So $`m` is prime to {lean}`n`, hence a unit, and
+$`k! \mid n^k`. -/
 theorem natCast_mem_factorialDvdPowIdeal (h : (n : S) ∈ Ring.jacobson S) :
     (n : S) ∈ factorialDvdPowIdeal S := by
   intro k
@@ -213,29 +235,31 @@ theorem natCast_mem_factorialDvdPowIdeal (h : (n : S) ∈ Ring.jacobson S) :
     ← Nat.cast_pow]
   exact Nat.cast_dvd_cast (Nat.gcd_dvd_right _ _)
 
-/-- If a nonzero `n` lies in the Jacobson radical, so does `𝔡(S)`: every `x ∈ 𝔡(S)` has
-`xⁿ ∈ n S`. -/
+/-- If a nonzero {lean}`n` lies in the Jacobson radical, so does $`\mathfrak{d}(S)`: every
+$`x \in \mathfrak{d}(S)` has $`x^n \in n S`. -/
 theorem factorialDvdPowIdeal_le_jacobson (hn : n ≠ 0) (h : (n : S) ∈ Ring.jacobson S) :
     factorialDvdPowIdeal S ≤ Ring.jacobson S := fun _ hx ↦
   Ring.isRadical_jacobson S ⟨n, (Ideal.span_singleton_le_iff_mem _).mpr h
     (pow_mem_span_natCast_of_mem_factorialDvdPowIdeal hx hn)⟩
 
-/-- If a nonzero `n` lies in the Jacobson radical, then `S → S ⧸ 𝔡(S)` is a local homomorphism:
-an element is a unit as soon as its class modulo `𝔡(S)` is. -/
+/-- If a nonzero {lean}`n` lies in the Jacobson radical, then $`S \to S / \mathfrak{d}(S)` is a
+local homomorphism: an element is a unit as soon as its class modulo $`\mathfrak{d}(S)` is. -/
 theorem isLocalHom_mk_factorialDvdPowIdeal (hn : n ≠ 0) (h : (n : S) ∈ Ring.jacobson S) :
     IsLocalHom (Ideal.Quotient.mk (factorialDvdPowIdeal S)) :=
   isLocalHom_of_le_jacobson (factorialDvdPowIdeal_le_jacobson hn h)
 
 variable (S n) in
-/-- **`n` has divided powers in an `n`-adically complete ring**: `n S ≤ 𝔡(S)`, so the reduction
-`S ⧸ n → S ⧸ 𝔡(S)` is `Ideal.Quotient.factor (span_natCast_le_factorialDvdPowIdeal S n)`. -/
+/-- *{lean}`n` has divided powers in an {lean}`n`-adically complete ring*:
+$`n S \le \mathfrak{d}(S)`, so the reduction $`S / n \to S / \mathfrak{d}(S)` is
+{name}`Ideal.Quotient.factor` applied to {forward}`TauCeti.span_natCast_le_factorialDvdPowIdeal` at
+{lean}`S` and {lean}`n`. -/
 theorem span_natCast_le_factorialDvdPowIdeal [IsAdicComplete (Ideal.span {(n : S)}) S] :
     Ideal.span {(n : S)} ≤ factorialDvdPowIdeal S :=
   (Ideal.span_singleton_le_iff_mem _).mpr <| natCast_mem_factorialDvdPowIdeal <|
     IsAdicComplete.le_jacobson _ (Ideal.mem_span_singleton_self _)
 
-/-- In an `n`-adically complete ring `S`, any multiple of `n` vanishes in
-`S ⧸ factorialDvdPowIdeal S`. -/
+/-- In an {lean}`n`-adically complete ring {lean}`S`, any multiple of {lean}`n` vanishes in
+{lean}`S ⧸ factorialDvdPowIdeal S`. -/
 theorem mk_factorialDvdPowIdeal_eq_zero_of_natCast_dvd [IsAdicComplete (Ideal.span {(n : S)}) S]
     {x : S} (h : (n : S) ∣ x) :
     Ideal.Quotient.mk (factorialDvdPowIdeal S) x = 0 :=
@@ -249,9 +273,10 @@ section Perfect
 variable {S : Type*} [CommRing S] {p : ℕ} [hp : Fact p.Prime]
   [IsAdicComplete (Ideal.span {(p : S)}) S]
 
-/-- **Teichmüller lifts modulo `𝔡`.** Let `S` be `p`-adically complete and `M` a commutative
-monoid on which `x ↦ x ^ p` is bijective. Then composition with `S → S ⧸ 𝔡(S)` is a bijection from
-monoid maps `M →* S` to monoid maps `M →* S ⧸ 𝔡(S)`. -/
+/-- *Teichmüller lifts modulo $`\mathfrak{d}`.* Let {lean}`S` be {lean}`p`-adically complete and
+{lean}`M` a commutative monoid on which $`x \mapsto x^p` is bijective. Then composition with
+$`S \to S / \mathfrak{d}(S)` is a bijection from monoid maps {lean}`M →* S` to monoid maps
+$`M \to S / \mathfrak{d}(S)`. -/
 theorem bijective_mk_factorialDvdPowIdeal_comp_monoidHom {M : Type*} [CommMonoid M]
     [PerfectRing M p] :
     Function.Bijective fun f : M →* S ↦
@@ -261,9 +286,11 @@ theorem bijective_mk_factorialDvdPowIdeal_comp_monoidHom {M : Type*} [CommMonoid
     (span_natCast_le_factorialDvdPowIdeal S p) fun _ hx ↦
       pow_mem_span_natCast_of_mem_factorialDvdPowIdeal hx hp.out.ne_zero
 
-/-- **Witt vector lifts modulo `𝔡`.** Let `S` be `p`-adically complete and `k` a perfect ring of
-characteristic `p`. Every ring map `f : k →+* S ⧸ 𝔡(S)` has exactly one lift `g : 𝕎 k →+* S` with
-`g x ≡ f x₀` modulo `𝔡(S)`, where `x₀` is the `0`-th Witt coordinate of `x`. -/
+/-- *Witt vector lifts modulo $`\mathfrak{d}`.* Let {lean}`S` be {lean}`p`-adically complete and
+{lean}`k` a perfect ring of characteristic {lean}`p`. Every ring map
+$`f : k \to S / \mathfrak{d}(S)` has exactly one lift $`g : \mathbb{W}(k) \to S` with
+$`g x \equiv f x_0` modulo $`\mathfrak{d}(S)`, where $`x_0` is the $`0`-th Witt coordinate of $`x`.
+-/
 theorem WittVector.existsUnique_mk_factorialDvdPowIdeal_comp_eq_comp_constantCoeff
     {k : Type*} [CommRing k] [CharP k p] [PerfectRing k p]
     (f : k →+* S ⧸ factorialDvdPowIdeal S) :
@@ -278,29 +305,30 @@ namespace WittVector
 
 variable (p) {k : Type*} [CommRing k] [CharP k p] [PerfectRing k p]
 
-/-- The reduction modulo `𝔡(S)` of a ring homomorphism `g : 𝕎 k →+* S` into a `p`-adically
-complete ring `S` (using `span_natCast_le_factorialDvdPowIdeal` for `p ∈ 𝔡(S)`), factoring through
-`WittVector.constantCoeff : 𝕎 k →+* k`. -/
+/-- The reduction modulo $`\mathfrak{d}(S)` of a ring homomorphism $`g : \mathbb{W}(k) \to S` into a
+{lean}`p`-adically complete ring {lean}`S` (using {name}`span_natCast_le_factorialDvdPowIdeal` for
+$`p \in \mathfrak{d}(S)`), factoring through the ring homomorphism
+{name}`WittVector.constantCoeff` from $`\mathbb{W}(k)` to $`k`. -/
 noncomputable def factorialDvdPowReduction (g : _root_.WittVector p k →+* S) :
     k →+* S ⧸ factorialDvdPowIdeal S :=
   residueHom (span_natCast_le_factorialDvdPowIdeal S p (Ideal.mem_span_singleton_self _)) g
 
-/-- Precomposing `factorialDvdPowReduction p g` with `WittVector.constantCoeff` recovers `g`
-reduced modulo `𝔡(S)`. -/
+/-- Precomposing {lean}`factorialDvdPowReduction p g` with {name}`WittVector.constantCoeff` recovers
+{lean}`g` reduced modulo $`\mathfrak{d}(S)`. -/
 theorem factorialDvdPowReduction_comp_constantCoeff (g : _root_.WittVector p k →+* S) :
     (factorialDvdPowReduction p g).comp _root_.WittVector.constantCoeff =
       (Ideal.Quotient.mk (factorialDvdPowIdeal S)).comp g :=
   residueHom_comp_constantCoeff _ g
 
-/-- Evaluating `factorialDvdPowReduction p g` at `x : k` agrees with applying `g` to the
-Teichmüller representative `[x]` and reducing modulo `𝔡(S)`. -/
+/-- Evaluating {lean}`factorialDvdPowReduction p g` at $`x : k` agrees with applying {lean}`g` to
+the Teichmüller representative $`[x]` and reducing modulo $`\mathfrak{d}(S)`. -/
 @[simp]
 theorem factorialDvdPowReduction_apply (g : _root_.WittVector p k →+* S) (x : k) :
     factorialDvdPowReduction p g x =
       Ideal.Quotient.mk (factorialDvdPowIdeal S) (g (_root_.WittVector.teichmuller p x)) :=
   residueHom_apply _ g x
 
-/-- Naturality of `factorialDvdPowReduction` in the target ring along `h : S →+* T`. -/
+/-- Naturality of {name}`factorialDvdPowReduction` in the target ring along {lean}`h : S →+* T`. -/
 theorem quotientMap_comp_factorialDvdPowReduction {T : Type*} [CommRing T]
     [IsAdicComplete (Ideal.span {(p : T)}) T]
     (h : S →+* T) (g : _root_.WittVector p k →+* S) :
@@ -310,7 +338,7 @@ theorem quotientMap_comp_factorialDvdPowReduction {T : Type*} [CommRing T]
   ext x
   simp only [RingHom.comp_apply, factorialDvdPowReduction_apply, Ideal.quotientMap_mk]
 
-/-- Naturality of `factorialDvdPowReduction` in the source ring along `f : k →+* k'`. -/
+/-- Naturality of {name}`factorialDvdPowReduction` in the source ring along {lean}`f : k →+* k'`. -/
 theorem factorialDvdPowReduction_comp_map {k' : Type*} [CommRing k'] [CharP k' p]
     [PerfectRing k' p] (f : k →+* k') (g : _root_.WittVector p k' →+* S) :
     factorialDvdPowReduction p (g.comp (_root_.WittVector.map f)) =
@@ -318,8 +346,9 @@ theorem factorialDvdPowReduction_comp_map {k' : Type*} [CommRing k'] [CharP k' p
   ext x
   simp only [RingHom.comp_apply, factorialDvdPowReduction_apply, _root_.WittVector.map_teichmuller]
 
-/-- For a perfect ring `k` of characteristic `p` and a `p`-adically complete ring `S`, ring
-homomorphisms `𝕎 k →+* S` correspond bijectively to ring homomorphisms `k →+* S ⧸ 𝔡(S)`. -/
+/-- For a perfect ring {lean}`k` of characteristic {lean}`p` and a {lean}`p`-adically complete ring
+{lean}`S`, ring homomorphisms $`\mathbb{W}(k) \to S` correspond bijectively to ring homomorphisms
+$`k \to S / \mathfrak{d}(S)`. -/
 noncomputable def factorialDvdPowReductionEquiv :
     (_root_.WittVector p k →+* S) ≃ (k →+* S ⧸ factorialDvdPowIdeal S) :=
   residueHomEquiv
@@ -327,21 +356,24 @@ noncomputable def factorialDvdPowReductionEquiv :
     (span_natCast_le_factorialDvdPowIdeal S p)
     fun _ hx ↦ pow_mem_span_natCast_of_mem_factorialDvdPowIdeal hx hp.out.ne_zero
 
-/-- Evaluating `factorialDvdPowReductionEquiv p` gives `factorialDvdPowReduction p`. -/
+/-- Evaluating {name}`factorialDvdPowReductionEquiv` at {lean}`p` gives
+{name}`factorialDvdPowReduction` at {lean}`p`. -/
 @[simp]
 theorem factorialDvdPowReductionEquiv_apply (g : _root_.WittVector p k →+* S) :
     factorialDvdPowReductionEquiv p g = factorialDvdPowReduction p g :=
   residueHomEquiv_apply _ _ _ g
 
-/-- Reducing the unique lift `(factorialDvdPowReductionEquiv p).symm f` modulo `𝔡(S)` recovers
-`f.comp WittVector.constantCoeff`. -/
+/-- Reducing the unique lift {lean}`(factorialDvdPowReductionEquiv p).symm f` modulo
+$`\mathfrak{d}(S)` recovers {name}`RingHom.comp` of {lean}`f` with {name}`WittVector.constantCoeff`.
+-/
 theorem mk_comp_factorialDvdPowReductionEquiv_symm (f : k →+* S ⧸ factorialDvdPowIdeal S) :
     (Ideal.Quotient.mk (factorialDvdPowIdeal S)).comp ((factorialDvdPowReductionEquiv p).symm f) =
       f.comp _root_.WittVector.constantCoeff :=
   mk_comp_residueHomEquiv_symm _ _ _ f
 
-/-- On a Teichmüller representative `[x]`, the unique lift
-`(factorialDvdPowReductionEquiv p).symm f` reduces modulo `𝔡(S)` to `f x`. -/
+/-- On a Teichmüller representative $`[x]`, the unique lift
+{lean}`(factorialDvdPowReductionEquiv p).symm f` reduces modulo $`\mathfrak{d}(S)` to {lean}`f x`.
+-/
 @[simp]
 theorem mk_factorialDvdPowReductionEquiv_symm_teichmuller (f : k →+* S ⧸ factorialDvdPowIdeal S)
     (x : k) :
@@ -358,8 +390,9 @@ section TorsionFree
 
 variable {p : ℕ} {B : Type*} [CommRing B]
 
-/-- **A `p`-torsion-free ring with `p` in its Jacobson radical is `ℤ`-torsion-free.** This
-covers `p`-adically complete `p`-torsion-free rings, by `IsAdicComplete.le_jacobson`. -/
+/-- *A {lean}`p`-torsion-free ring with {lean}`p` in its Jacobson radical is
+$`\mathbb{Z}`-torsion-free.* This covers {lean}`p`-adically complete {lean}`p`-torsion-free rings,
+by {name}`IsAdicComplete.le_jacobson`. -/
 theorem isTorsionFree_int_of_isSMulRegular (hp : (p : B) ∈ Ring.jacobson B)
     (hreg : IsSMulRegular B (p : B)) : Module.IsTorsionFree ℤ B := by
   -- If `n • x = 0` with `n ≠ 0`, then `N = n.natAbs` divides `N !`, which divides `p ^ N`

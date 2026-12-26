@@ -8,35 +8,46 @@ module
 public import TauCeti.RingTheory.Finiteness.Nakayama.Tangent
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local equations for finitely many sections through a point
 
-Let `S` be an `O`-algebra, `θ j : S →ₐ[O] O` a family of sections of `O → S`, and `o : S →ₐ[O] k`
-a `k`-valued point. A section `θ j` passes through `o` when `(Algebra.ofId O k).comp (θ j) = o`.
-Given an element `T` of `S`, the element `θ j T - T` vanishes along `θ j`. This file compares
-functions vanishing along the sections with powers of an element `g` of a ring `B` receiving a map
-`χ : S →+* B` that inverts the functions not vanishing at `o` (for instance the map to the local
-ring at `o`, or to a further quotient of it).
+Let $`S` be an $`O`-algebra, $`\theta j`, maps of $`O`-algebras from $`S` to $`O`, a family of
+sections of $`O \to S`, and $`o`, a map of $`O`-algebras from $`S` to $`k`, a $`k`-valued point. A
+section $`\theta j` passes through $`o` when the composite of $`\theta j` with
+{name}`Algebra.ofId` from $`O` to $`k` equals $`o`. Given an element $`T` of $`S`, the element
+$`\theta j T - T` vanishes along $`\theta j`. This file compares functions
+vanishing along the sections with powers of an element $`g` of a ring $`B` receiving a map $`\chi`,
+a ring homomorphism from $`S` to $`B`, that inverts the functions not vanishing at $`o` (for
+instance the map to the local ring at $`o`, or to a further quotient of it).
 
 ## Main results
 
-* `TauCeti.pow_card_dvd_of_sections`: if `O` is a domain, `S` is of finite type over `O`, all
-  sections `θ j` pass through `o` and are pairwise distinct, `T` has nonzero derivative along
-  every nonzero tangent vector at `o`, and `g` divides every `χ (θ j T - T)`, then `g ^ #s`
-  divides `χ a` for every `a` vanishing along the sections `θ j`, `j ∈ s`.
-* `TauCeti.exists_dvd_pow_card_of_sections`: if each `χ (θ j T - T)` with `θ j` through `o`
-  divides `g`, then some function vanishing along all the sections has image dividing `g ^ N`,
-  where `N` is the number of sections through `o`.
+* {forward}`TauCeti.pow_card_dvd_of_sections`: if $`O` is a domain, $`S` is of finite type over
+  $`O`, all sections $`\theta j` pass through $`o` and are pairwise distinct, $`T` has nonzero
+  derivative along every nonzero tangent vector at $`o`, and $`g` divides every
+  $`\chi(\theta j T - T)`, then $`g^{\#s}` divides $`\chi a` for every $`a` vanishing along the
+  sections $`\theta j`, $`j \in s`.
+* {forward}`TauCeti.exists_dvd_pow_card_of_sections`: if each $`\chi(\theta j T - T)` with
+  $`\theta j` through $`o` divides $`g`, then some function vanishing along all the sections has
+  image dividing $`g^N`, where $`N` is the number of sections through $`o`.
 
 ## Provenance
 
-Ported from `leanprover-community/riemann-hypothesis`
-(<https://github.com/leanprover-community/riemann-hypothesis>, Apache 2.0, descending from
-<https://github.com/lsernau/grh-lean>), commit `bc0e48a9c6`,
-`src/Lib/Shimura/CongruenceRelation/KernelReduction.lean`
-(`New.Variety.pow_card_dvd_of_sections`, `New.Variety.exists_dvd_pow_card_of_sections`), restated
-on Tau Ceti's `TauCeti.exists_mem_colon_and_apply_ne_zero_of_tangent_of_finiteType`.
+Ported from
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+({url}`https://github.com/leanprover-community/riemann-hypothesis`, Apache 2.0, descending from
+{url}`https://github.com/lsernau/grh-lean`), commit [bc0e48a9c6][riemannhypothesis-bc0e48a],
+[src/Lib/Shimura/CongruenceRelation/KernelReduction.lean][KernelReduction] (the source's theorem
+New.Variety.pow\_card\_dvd\_of\_sections, the source's theorem
+New.Variety.exists\_dvd\_pow\_card\_of\_sections), restated on Tau Ceti's
+{name}`TauCeti.exists_mem_colon_and_apply_ne_zero_of_tangent_of_finiteType`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[KernelReduction]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/CongruenceRelation/KernelReduction.lean
 -/
 
 public section
@@ -45,11 +56,12 @@ open Finset
 
 namespace TauCeti
 
-/-- Let `O` be a domain, `S` a finite type `O`-algebra, `θ j` pairwise distinct sections
-`S →ₐ[O] O` through a point `o : S →ₐ[O] k` with values in a domain, and `T ∈ S` with nonzero
-derivative along every nonzero tangent vector at `o`. Let `χ : S →+* B` send the elements not
-vanishing at `o` to units, and let `g` divide each `χ (θ j T - T)`. If `a` vanishes along the
-`θ j`, `j ∈ s`, then `g ^ #s` divides `χ a`. -/
+/-- Let {lean}`O` be a domain, {lean}`S` a finite type {lean}`O`-algebra, $`\theta j` pairwise
+distinct sections {lean}`S →ₐ[O] O` through a point {lean}`o : S →ₐ[O] k` with values in a domain,
+and $`T \in S` with nonzero derivative along every nonzero tangent vector at {lean}`o`. Let
+{lean}`χ : S →+* B` send the elements not vanishing at {lean}`o` to units, and let {lean}`g` divide
+each $`\chi(\theta j T - T)`. If {lean}`a` vanishes along the $`\theta j`, $`j \in s`, then
+{lean}`g ^ #s` divides {lean}`χ a`. -/
 theorem pow_card_dvd_of_sections {O S k B J : Type*} [CommRing O] [IsDomain O] [CommRing S]
     [Algebra O S] [Algebra.FiniteType O S] [CommRing k] [IsDomain k] [Algebra O k]
     [CommSemiring B] {o : S →ₐ[O] k} {T : S}
@@ -96,10 +108,11 @@ theorem pow_card_dvd_of_sections {O S k B J : Type*} [CommRing O] [IsDomain O] [
     rw [card_insert_of_notMem hj, pow_succ', ← (hχ ρ hρo).dvd_mul_left, h_ρa]
     exact mul_dvd_mul (hg j) (ih b hb_zero)
 
-/-- Let `θ j` be finitely many sections `S →ₐ[O] O` of an `O`-algebra `S`, `o : S →ₐ[O] k` a point
-and `T ∈ S`. Let `χ : S →+* B` send the elements not vanishing at `o` to units, and let
-`χ (θ j T - T)` divide `g` for each `θ j` through `o`. Then some `F ∈ S` vanishes along every
-`θ j`, and `χ F` divides `g ^ N`, where `N` is the number of sections through `o`. -/
+/-- Let $`\theta j` be finitely many sections {lean}`S →ₐ[O] O` of an {lean}`O`-algebra {lean}`S`,
+{lean}`o : S →ₐ[O] k` a point and $`T \in S`. Let {lean}`χ : S →+* B` send the elements not
+vanishing at {lean}`o` to units, and let $`\chi(\theta j T - T)` divide {lean}`g` for each
+$`\theta j` through {lean}`o`. Then some $`F \in S` vanishes along every $`\theta j`, and $`\chi F`
+divides $`g^N`, where $`N` is the number of sections through {lean}`o`. -/
 theorem exists_dvd_pow_card_of_sections {O S k B J : Type*} [CommRing O] [CommRing S]
     [Algebra O S] [CommRing k] [Algebra O k] [CommSemiring B] [Finite J] {o : S →ₐ[O] k}
     {T : S} (θ : J → S →ₐ[O] O) {χ : S →+* B} (hχ : ∀ a : S, o a ≠ 0 → IsUnit (χ a)) {g : B}

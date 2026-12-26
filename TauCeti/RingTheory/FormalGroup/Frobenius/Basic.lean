@@ -9,15 +9,17 @@ public import TauCeti.RingTheory.FormalGroup.Logarithm.Basic
 public import TauCeti.RingTheory.PowerSeries.Cartier
 import TauCeti.RingTheory.PowerSeries.Expand
 
+set_option doc.verso true
+
 /-!
 # Frobenius factorization of formal group homomorphisms
 
-Over a commutative ring of prime characteristic `p`, the series `X ^ p` is a homomorphism
-from a formal group to its coefficient Frobenius twist. Its `h`-fold iterate has series
-`X ^ (p ^ h)` and composes by expanding the outer series. It is natural with respect to
+Over a commutative ring of prime characteristic $`p`, the series $`X^p` is a homomorphism
+from a formal group to its coefficient Frobenius twist. Its $`h`-fold iterate has series
+$`X^{p^h}` and composes by expanding the outer series. It is natural with respect to
 homomorphisms, whose Frobenius twists are their base changes along Frobenius. A homomorphism
 with zero linear coefficient factors uniquely through this Frobenius homomorphism. Its factor
-is obtained by selecting the coefficients in degrees divisible by `p`, using the residue-zero
+is obtained by selecting the coefficients in degrees divisible by $`p`, using the residue-zero
 Cartier operator. The coefficient ring may have nilpotents, and the formal groups need not be
 commutative.
 
@@ -33,7 +35,7 @@ variable {R : Type*} [CommRing R] {p : ℕ} [Fact p.Prime] [CharP R p]
 
 namespace FormalGroup
 
-/-- Relative Frobenius iterated `h` times, with series `X ^ (p ^ h)`, maps to the
+/-- Relative Frobenius iterated {lean}`h` times, with series $`X^{p^h}`, maps to the
 corresponding coefficient Frobenius twist. -/
 noncomputable def iterateFrobeniusHom (F : FormalGroup R) (p : ℕ) [Fact p.Prime] [CharP R p]
     (h : ℕ) : TauCeti.FormalGroupHom F (F.map (iterateFrobenius R p h)) where
@@ -56,7 +58,7 @@ noncomputable def iterateFrobeniusHom (F : FormalGroup R) (p : ℕ) [Fact p.Prim
 theorem iterateFrobeniusHom_toPowerSeries (F : FormalGroup R) (h : ℕ) :
     (F.iterateFrobeniusHom p h).toPowerSeries = PowerSeries.X ^ (p ^ h) := (rfl)
 
-/-- Relative Frobenius is the homomorphism with series `X ^ p` to the coefficient Frobenius
+/-- Relative Frobenius is the homomorphism with series $`X^p` to the coefficient Frobenius
 twist. -/
 noncomputable def frobeniusHom (F : FormalGroup R) (p : ℕ) [Fact p.Prime] [CharP R p] :
     TauCeti.FormalGroupHom F (F.map (frobenius R p)) where
@@ -85,9 +87,9 @@ theorem comp_iterateFrobeniusHom_toPowerSeries (h : ℕ)
   rw [comp_toPowerSeries, FormalGroup.iterateFrobeniusHom_toPowerSeries,
     PowerSeries.expand_apply]
 
-/-- Iterated relative Frobenius is natural: the coefficient Frobenius twist of `f` after
-Frobenius on the source equals Frobenius on the target after `f`, that is,
-`f^(p^h)(X ^ (p ^ h)) = f(X) ^ (p ^ h)`. -/
+/-- Iterated relative Frobenius is natural: the coefficient Frobenius twist of {lean}`f` after
+Frobenius on the source equals Frobenius on the target after {lean}`f`, that is,
+$`f^{p^h}(X^{p^h}) = f(X)^{p^h}`. -/
 theorem map_comp_iterateFrobeniusHom (f : FormalGroupHom F G) (h : ℕ) :
     (f.map (iterateFrobenius R p h)).comp (F.iterateFrobeniusHom p h) =
       (G.iterateFrobeniusHom p h).comp f := by
@@ -96,8 +98,8 @@ theorem map_comp_iterateFrobeniusHom (f : FormalGroupHom F G) (h : ℕ) :
   simp [PowerSeries.map_iterateFrobenius_expand p (Fact.out : p.Prime).ne_zero,
     PowerSeries.subst_pow f.hasSubst, PowerSeries.subst_X f.hasSubst]
 
-/-- Relative Frobenius is natural: the coefficient Frobenius twist of `f` after Frobenius on the
-source equals Frobenius on the target after `f`, that is, `f^(p)(X ^ p) = f(X) ^ p`. -/
+/-- Relative Frobenius is natural: the coefficient Frobenius twist of {lean}`f` after Frobenius on
+the source equals Frobenius on the target after {lean}`f`, that is, $`f^p(X^p) = f(X)^p`. -/
 theorem map_comp_frobeniusHom (f : FormalGroupHom F G) :
     (f.map (frobenius R p)).comp (F.frobeniusHom p) = (G.frobeniusHom p).comp f := by
   ext : 1

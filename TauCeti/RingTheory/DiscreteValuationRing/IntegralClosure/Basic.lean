@@ -18,6 +18,9 @@ import Mathlib.RingTheory.Localization.Module
 import TauCeti.RingTheory.AdicCompletion.Pi
 import TauCeti.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.RingTheory.Flat.ResidueBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closures of henselian and complete discrete valuation rings
@@ -25,44 +28,44 @@ import TauCeti.RingTheory.Flat.ResidueBasis
 The integral closure of a henselian DVR in a finite extension of its fraction field is again
 a DVR, without a separability assumption. No finiteness or perfection of the residue field,
 and no normality of the field extension, is needed. Completeness of integral closures is treated
-separately in `TauCeti/RingTheory/AdicCompletion/IntegralClosure.lean`.
+separately in {module -checked}`TauCeti.RingTheory.AdicCompletion.IntegralClosure`.
 
-These results provide integer rings for ramification theory over complete discretely valued
-fields with arbitrary residue fields. When `L / K` is separable (`Algebra.IsSeparable K L`),
-finiteness, freeness and rank are already supplied by Mathlib's `IsIntegralClosure.finite`,
-`IsIntegralClosure.module_free` and `IsIntegralClosure.rank`; the additional step here is locality.
-A domain integral over a henselian local ring is local, and a local Dedekind domain that is not a
-field is a DVR.
+These results provide integer rings for ramification theory over complete discretely valued fields
+with arbitrary residue fields. When $`L / K` is separable ({name}`Algebra.IsSeparable` for $`K` and
+$`L`), finiteness, freeness and rank are already supplied by Mathlib's
+{name}`IsIntegralClosure.finite`, {name}`IsIntegralClosure.module_free` and
+{name}`IsIntegralClosure.rank`; the additional step here is locality. A domain integral over a
+henselian local ring is local, and a local Dedekind domain that is not a field is a DVR.
 Krull–Akizuki supplies Dedekindness even without separability.
 
 Over a complete DVR the integral closure is moreover a finite free module without any separability
-assumption, on `L / K` or on the residue field extension. This covers, for instance, the
-inseparable extensions of `k((t))` for an imperfect field `k`, where the trace form vanishes and
+assumption, on $`L / K` or on the residue field extension. This covers, for instance, the
+inseparable extensions of $`k((t))` for an imperfect field $`k`, where the trace form vanishes and
 Mathlib's argument does not apply. Determinant norms of the integer ring of such an extension, and
 its finite filtrations by powers of the maximal ideal, need this finiteness. Consequently a
 complete DVR is a Japanese ring and a Nagata ring.
 
-`TauCeti.IsIntegralClosure.isDiscreteValuationRing` allows any model of the integral closure
-and any chosen fraction field. `TauCeti.integralClosure.isDiscreteValuationRing` specializes to
-`integralClosure A L`, still allowing a chosen fraction field. The instance
-`TauCeti.integralClosure.isDiscreteValuationRing_fractionRing` uses `FractionRing A`, as do
-Mathlib's integral-closure instances.
+{forward}`TauCeti.IsIntegralClosure.isDiscreteValuationRing` allows any model of the integral
+closure and any chosen fraction field. {forward}`TauCeti.integralClosure.isDiscreteValuationRing`
+specializes to $`\operatorname{integralClosure}(A, L)`, still allowing a chosen fraction field. The
+instance {forward}`TauCeti.integralClosure.isDiscreteValuationRing_fractionRing` uses
+{name}`FractionRing` of $`A`, as do Mathlib's integral-closure instances.
 
 ## Main results
 
-* `TauCeti.IsIntegralClosure.isDiscreteValuationRing`: over a henselian DVR the integral closure
-  in a finite extension is a DVR.
-* `TauCeti.IsIntegralClosure.finite_of_isAdicComplete` and
-  `TauCeti.IsIntegralClosure.free_of_isAdicComplete`: over a complete DVR it is a finite free
-  module. The instances `TauCeti.integralClosure.finite_of_isAdicComplete` and
-  `TauCeti.integralClosure.free_of_isAdicComplete` give this for `integralClosure A L` over
-  `FractionRing A`.
-* `TauCeti.Ring.IsJapanese.of_isAdicComplete` and `TauCeti.Ring.IsNagata.of_isAdicComplete`: a
-  complete DVR is Japanese and Nagata.
+* {forward}`TauCeti.IsIntegralClosure.isDiscreteValuationRing`: over a henselian DVR the integral
+  closure in a finite extension is a DVR.
+* {forward}`TauCeti.IsIntegralClosure.finite_of_isAdicComplete` and
+  {forward}`TauCeti.IsIntegralClosure.free_of_isAdicComplete`: over a complete DVR it is a finite
+  free module. The instances {forward}`TauCeti.integralClosure.finite_of_isAdicComplete` and
+  {forward}`TauCeti.integralClosure.free_of_isAdicComplete` give this for
+  $`\operatorname{integralClosure}(A, L)` over {name}`FractionRing` of $`A`.
+* {forward}`TauCeti.Ring.IsJapanese.of_isAdicComplete` and
+  {forward}`TauCeti.Ring.IsNagata.of_isAdicComplete`: a complete DVR is Japanese and Nagata.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter I, §4 and Chapter II, §2, Proposition 3.
+* J.-P. Serre, _Local Fields_, Chapter I, §4 and Chapter II, §2, Proposition 3.
 * [Stacks Project, Lemma 10.162.8 (032W)](https://stacks.math.columbia.edu/tag/032W): a complete
   Noetherian local ring is Nagata; here only the DVR case is proved.
 -/
@@ -71,8 +74,8 @@ public section
 
 namespace TauCeti
 
-/-- The integral closure of a henselian DVR in a finite extension of its fraction field is a
-DVR, without a separability assumption. The closure may be any model of `IsIntegralClosure`. -/
+/-- The integral closure of a henselian DVR in a finite extension of its fraction field is a DVR,
+without a separability assumption. The closure may be any model of {name}`IsIntegralClosure`. -/
 theorem IsIntegralClosure.isDiscreteValuationRing
     (A K L B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [HenselianRing A (IsLocalRing.maximalIdeal A)] [Field K] [Algebra A K] [IsFractionRing A K]
@@ -90,9 +93,10 @@ theorem IsIntegralClosure.isDiscreteValuationRing
 
 namespace integralClosure
 
-/-- The integral closure of a henselian DVR in a finite extension of a chosen fraction field is
-a DVR, without a separability assumption. This is not an instance because `K` cannot be inferred;
-see `isDiscreteValuationRing_fractionRing` for the instance using `FractionRing A`. -/
+/-- The integral closure of a henselian DVR in a finite extension of a chosen fraction field is a
+DVR, without a separability assumption. This is not an instance because {lean}`K` cannot be
+inferred; see {forward}`isDiscreteValuationRing_fractionRing` for the instance using
+{lean}`FractionRing A`. -/
 theorem isDiscreteValuationRing (A K L : Type*) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [HenselianRing A (IsLocalRing.maximalIdeal A)]
     [Field K] [Algebra A K] [IsFractionRing A K]
@@ -117,15 +121,16 @@ section Complete
 
 /-! ### Finiteness over a complete DVR
 
-Over a complete DVR `A` the integral closure `B` of `A` in a finite extension `L` of its fraction
-field `K` is a finite free `A`-module, again without a separability assumption.
+Over a complete DVR $`A` the integral closure $`B` of $`A` in a finite extension $`L` of its
+fraction field $`K` is a finite free $`A`-module, again without a separability assumption.
 
-The residue field `k` of `A` controls the size of `B`. Since `B` is torsion-free over the
-Dedekind domain `A`, it is flat, so a family in `B` whose image in `k ⊗[A] B` is `k`-linearly
-independent is `A`-linearly independent, hence `K`-linearly independent in `L`. So `k ⊗[A] B` has
-dimension at most `[L : K]` over `k`. A spanning family of `k ⊗[A] B` lifts to a family in `B`
-spanning `B` modulo `𝔪_A B`. As `B` is a DVR it is `𝔪_A`-adically separated, and `A` is complete,
-so by the complete Nakayama lemma the lifted family spans `B`. -/
+The residue field $`k` of $`A` controls the size of $`B`. Since $`B` is torsion-free over the
+Dedekind domain $`A`, it is flat, so a family in $`B` whose image in $`k \otimes_{A} B` is
+$`k`-linearly independent is $`A`-linearly independent, hence $`K`-linearly independent in $`L`. So
+$`k \otimes_{A} B` has dimension at most $`[L : K]` over $`k`. A spanning family of
+$`k \otimes_{A} B` lifts to a family in $`B` spanning $`B` modulo $`\mathfrak{m}_A B`. As $`B` is a
+DVR it is $`\mathfrak{m}_A`-adically separated, and $`A` is complete, so by the complete Nakayama
+lemma the lifted family spans $`B`. -/
 
 open _root_.IsLocalRing TensorProduct
 
@@ -134,8 +139,9 @@ variable (A K L B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
   [CommRing B] [Algebra A B] [Algebra B L] [IsScalarTower A B L] [IsIntegralClosure B A L]
 
-/-- Over a DVR `A` with residue field `k`, the reduction `k ⊗[A] B` of the integral closure `B` of
-`A` in an extension `L` of `K = Frac A` has `k`-dimension at most `[L : K]`. -/
+/-- Over a DVR {lean}`A` with residue field $`k`, the reduction $`k \otimes_{A} B` of the integral
+closure {lean}`B` of {lean}`A` in an extension {lean}`L` of $`K = \operatorname{Frac} A` has
+$`k`-dimension at most $`[L : K]`. -/
 private theorem rank_residueField_tensorProduct_le [FiniteDimensional K L] :
     Module.rank (ResidueField A) (ResidueField A ⊗[A] B) ≤ Module.finrank K L := by
   have : Module.IsTorsionFree A L := .trans_faithfulSMul A K L
@@ -148,9 +154,10 @@ private theorem rank_residueField_tensorProduct_le [FiniteDimensional K L] :
   exact (Module.Flat.rank_baseChange_residueField_le (M := B)).trans
     (Cardinal.lift_le_natCast_iff.mpr hBL)
 
-/-- **The integral closure of a complete DVR is finite.** Let `A` be a complete DVR with fraction
-field `K` and `L` a finite extension of `K`. The integral closure of `A` in `L`, in any model `B`,
-is a finite `A`-module. Neither `L / K` nor the residue field extension needs to be separable. -/
+/-- *The integral closure of a complete DVR is finite.* Let {lean}`A` be a complete DVR with
+fraction field {lean}`K` and {lean}`L` a finite extension of {lean}`K`. The integral closure of
+{lean}`A` in {lean}`L`, in any model {lean}`B`, is a finite {lean}`A`-module. Neither $`L / K` nor
+the residue field extension needs to be separable. -/
 theorem IsIntegralClosure.finite_of_isAdicComplete [IsAdicComplete (maximalIdeal A) A]
     [FiniteDimensional K L] : Module.Finite A B := by
   have : IsDomain B :=
@@ -182,9 +189,10 @@ theorem IsIntegralClosure.finite_of_isAdicComplete [IsAdicComplete (maximalIdeal
   rw [← hker, LinearMap.mem_ker, map_sub, sub_eq_zero, TensorProduct.mk_apply _ y, ← hc]
   simp [Fintype.linearCombination_apply, ← hb, ← ha, ← ResidueField.algebraMap_eq]
 
-/-- **The integral closure of a complete DVR is free.** Let `A` be a complete DVR with fraction
-field `K` and `L` a finite extension of `K`. The integral closure of `A` in `L`, in any model `B`,
-is a finite free `A`-module, without any separability assumption. -/
+/-- *The integral closure of a complete DVR is free.* Let {lean}`A` be a complete DVR with fraction
+field {lean}`K` and {lean}`L` a finite extension of {lean}`K`. The integral closure of {lean}`A` in
+{lean}`L`, in any model {lean}`B`, is a finite free {lean}`A`-module, without any separability
+assumption. -/
 theorem IsIntegralClosure.free_of_isAdicComplete [IsAdicComplete (maximalIdeal A) A]
     [FiniteDimensional K L] : Module.Free A B :=
   have := IsIntegralClosure.finite_of_isAdicComplete A K L B
@@ -223,7 +231,7 @@ variable (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [IsAdicComplete (maximalIdeal A) A]
 
 /-- A complete DVR is Japanese: its integral closure in every finite extension of its fraction
-field is a finite module, by `TauCeti.IsIntegralClosure.finite_of_isAdicComplete`. -/
+field is a finite module, by {name}`TauCeti.IsIntegralClosure.finite_of_isAdicComplete`. -/
 instance IsJapanese.of_isAdicComplete : IsJapanese A :=
   .of_finite_integralClosure (FractionRing A) fun L _ _ _ _ _ ↦
     IsIntegralClosure.finite_of_isAdicComplete A (FractionRing A) L (integralClosure A L)

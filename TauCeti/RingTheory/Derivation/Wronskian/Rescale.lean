@@ -9,21 +9,23 @@ public import TauCeti.RingTheory.Derivation.Wronskian.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # Rescaling the derivation in a Wronskian
 
-Replacing a derivation `D` by `a • D` multiplies the Wronskian of `n` functions by
-`a ^ (n * (n - 1) / 2)`. The factor `a` need not be constant or invertible, and the
+Replacing a derivation $`D` by $`a \cdot D` multiplies the Wronskian of $`n` functions by
+$`a^{n \cdot (n - 1) / 2}`. The factor $`a` need not be constant or invertible, and the
 identity holds over commutative rings in every characteristic.
 
 For function fields this is the change-of-parameter law for Wronskians. Together with
-the transformation of `dx`, it makes the differential tensor
-`Wr_x(f) (dx)^(n(n-1)/2)` independent of the separating parameter `x`, as required
+the transformation of $`dx`, it makes the differential tensor
+$`\operatorname{Wr}_x(f)\,(dx)^{n(n-1)/2}` independent of the separating parameter $`x`, as required
 for the ramification divisor of a linear series.
 
 ## References
 
-* D. M. Goldschmidt, *Algebraic Functions and Projective Curves*, GTM 215, Springer,
+* D. M. Goldschmidt, _Algebraic Functions and Projective Curves_, GTM 215, Springer,
   2003, the Wronskian treatment of Weierstrass points.
 -/
 
@@ -33,8 +35,8 @@ namespace Derivation
 
 variable {k R : Type*} [CommSemiring k] [CommRing R] [Algebra k R]
 
-/-- Rescaling a derivation by `a` multiplies an `n`-function Wronskian by
-`a ^ (n * (n - 1) / 2)`. The scalar need not be a constant of the derivation. -/
+/-- Rescaling a derivation by {lean}`a` multiplies an {lean}`n`-function Wronskian by
+$`a^{n \cdot (n - 1) / 2}`. The scalar need not be a constant of the derivation. -/
 @[simp]
 theorem wronskian_smul (D : Derivation k R R) (a : R) {n : ℕ} (f : Fin n → R) :
     (a • D).wronskian f = a ^ (n * (n - 1) / 2) * D.wronskian f := by

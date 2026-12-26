@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A ring acting faithfully on a finitely generated module
 
-Let `M` be a finitely generated module over a semiring `A`, and let a semiring `Γ` act faithfully
-on `M` by `A`-linear maps, for instance `Γ = Module.End A M` acting by evaluation. If
-`m₁, …, mₖ` generate `M` over `A`, the map `γ ↦ (γ • m₁, …, γ • mₖ)` embeds `Γ` into `Mᵏ` as a
-`Γ`-module (`TauCeti.exists_injective_pi_of_faithfulSMul`): an element of `Γ` killing the
-generators kills `M`, since it acts `A`-linearly.
+Let $`M` be a finitely generated module over a semiring $`A`, and let a semiring $`\Gamma` act
+faithfully on $`M` by $`A`-linear maps, for instance $`\Gamma` equal to {name}`Module.End` $`A` $`M`
+acting by evaluation. If $`m_1, \ldots, m_k` generate $`M` over $`A`, the map
+$`\gamma \mapsto (\gamma \cdot m_1, \ldots, \gamma \cdot m_k)` embeds $`\Gamma` into $`M^k` as a
+$`\Gamma`-module ({forward}`TauCeti.exists_injective_pi_of_faithfulSMul`): an element of $`\Gamma`
+killing the generators kills $`M`, since it acts $`A`-linearly.
 
 ## Main results
 
-* `TauCeti.exists_injective_pi_of_faithfulSMul`: a semiring acting faithfully and `A`-linearly on
-  a finitely generated `A`-module `M` embeds into a finite power of `M`.
+* {forward}`TauCeti.exists_injective_pi_of_faithfulSMul`: a semiring acting faithfully and
+  $`A`-linearly on a finitely generated $`A`-module $`M` embeds into a finite power of $`M`.
 -/
 
 public section
@@ -32,9 +36,11 @@ variable (A Γ M : Type*) [Semiring A] [Semiring Γ] [AddCommMonoid M] [Module A
   [SMulCommClass Γ A M] [FaithfulSMul Γ M] [Module.Finite A M]
 
 include A in
-/-- **A ring acting faithfully on a finitely generated module embeds into a finite power of it.**
-If `Γ` acts faithfully and `A`-linearly on a finitely generated `A`-module `M`, then `Γ` embeds
-into some `Mᵏ` as a `Γ`-module, by `γ ↦ (γ • m₁, …, γ • mₖ)` for generators `mᵢ` of `M`. -/
+/-- *A ring acting faithfully on a finitely generated module embeds into a finite power of it.* If
+{lean}`Γ` acts faithfully and {lean}`A`-linearly on a finitely generated {lean}`A`-module {lean}`M`,
+then {lean}`Γ` embeds into some $`M^k` as a {lean}`Γ`-module, by
+$`\gamma \mapsto (\gamma \cdot m_1, \ldots, \gamma \cdot m_k)` for generators $`m_i` of {lean}`M`.
+-/
 theorem exists_injective_pi_of_faithfulSMul :
     ∃ (k : ℕ) (f : Γ →ₗ[Γ] (Fin k → M)), Function.Injective f := by
   obtain ⟨k, s, hs⟩ := Module.Finite.exists_fin (R := A) (M := M)

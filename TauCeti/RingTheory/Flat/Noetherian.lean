@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of Noetherianity along faithfully flat algebras
@@ -16,7 +19,8 @@ algebra itself.
 
 ## Main results
 
-* `IsNoetherianRing.of_faithfullyFlat`: Noetherianity descends along a faithfully flat algebra.
+* {forward}`IsNoetherianRing.of_faithfullyFlat`: Noetherianity descends along a faithfully flat
+  algebra.
 -/
 
 public section

@@ -11,20 +11,23 @@ import TauCeti.RingTheory.Flat.Pi
 import Mathlib.RingTheory.Etale.Pi
 import Mathlib.RingTheory.TensorProduct.Pi
 
+set_option doc.verso true
+
 /-!
 # The trivial finite étale torsor
 
-For a finite group `G` and any commutative ring `A`, the function algebra `G → A` with right
-translation `(h • f) g = f (g * h)` is a finite étale `G`-torsor over `A`.
+For a finite group $`G` and any commutative ring $`A`, the function algebra $`G \to A` with right
+translation $`(h \cdot f)(g) = f(g \cdot h)` is a finite étale $`G`-torsor over $`A`.
 This includes zero rings and rings whose characteristic divides the group order.
 
-The Galois map is Mathlib's `Algebra.TensorProduct.piScalarRight` followed by the coordinate
-change `(g, x) ↦ (x * g, x)`. Thus its component at `g` pairs evaluation at `x` with evaluation at
-`x * g`, not at `x * g⁻¹`. This fixes the convention needed for self-products of covers.
+The Galois map is Mathlib's {name}`Algebra.TensorProduct.piScalarRight` followed by the coordinate
+change $`(g, x) \mapsto (x \cdot g, x)`. Thus its component at $`g` pairs evaluation at $`x` with
+evaluation at $`x \cdot g`, not at $`x \cdot g^{-1}`. This fixes the convention needed for
+self-products of covers.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 15.3 and proof of Proposition 15.4.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 15.3 and proof of Proposition 15.4.
 -/
 
 public section
@@ -41,7 +44,8 @@ variable (G A : Type*) [Group G] [CommRing A]
 private local instance trivialFunctionAlgebra : Algebra (G → A) (G → G → A) :=
   Function.algebra G (G → A)
 
-/-- The scalar action of `trivialFunctionAlgebra`, preferred over the pointwise `Pi.smul'`. -/
+/-- The scalar action of {name}`trivialFunctionAlgebra`, preferred over the pointwise
+{name}`Pi.smul'`. -/
 private local instance (priority := high) trivialFunctionSMul : SMul (G → A) (G → G → A) :=
   Function.hasSMul
 

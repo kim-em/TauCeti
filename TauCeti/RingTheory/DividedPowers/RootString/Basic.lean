@@ -6,58 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DividedPowers.NormalOrdering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normal ordering divided powers along the chain `β`, `α + β`, `2α + β`
+# Normal ordering divided powers along the chain $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`
 
-Let `x`, `y`, `z`, and `w` belong to an associative algebra over `ℚ`, with
+Let $`x`, $`y`, $`z`, and $`w` belong to an associative algebra over $`\mathbb{Q}`, with
 
-```text
+```
 x * y = y * x + z,   x * z = z * x + 2 • w,
 ```
 
-`w` commuting with `x` and `y` commuting with `z`. These relations also imply that `z` commutes
-with `w`. This is the situation of two roots
-`α`, `β` for which `α + β` and `2α + β` are roots while `3α + β` and `α + 2β` are not: with `x` and
-`y` the root vectors of `α` and `β` in a Chevalley basis, `z` is `N_{α β}` times the root vector of
-`α + β`, and the second divided power `(ad x)² y / 2` of the inner derivation is again an *integral*
-multiple `w` of the root vector of `2α + β`.
+$`w` commuting with $`x` and $`y` commuting with $`z`. These relations also imply that $`z` commutes
+with $`w`. This is the situation of two roots $`\alpha`, $`\beta` for which $`\alpha + \beta` and
+$`2\alpha + \beta` are roots while $`3\alpha + \beta` and $`\alpha + 2\beta` are not: with $`x` and
+$`y` the root vectors of $`\alpha` and $`\beta` in a Chevalley basis, $`z` is $`N_{\alpha \beta}`
+times the root vector of $`\alpha + \beta`, and the second divided power $`(ad x)^2 y / 2` of the
+inner derivation is again an _integral_ multiple $`w` of the root vector of $`2\alpha + \beta`.
 
 The resulting straightening rule is again coefficient-one,
 
-```text
+```
 x⁽ᵐ⁾ y⁽ⁿ⁾ = ∑ b + c ≤ n, b + 2c ≤ m,  y⁽ⁿ⁻ᵇ⁻ᶜ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ x⁽ᵐ⁻ᵇ⁻²ᶜ⁾,
 ```
 
 so it holds in a Kostant integral form and, after base change, over a ring of any characteristic.
-The class-two rule `TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq` is the
-degenerate case `w = 0`, and covers every pair of non-proportional roots in a simply-laced root
-system; the rule proved here covers the additional chains in types `B`, `C`, and `F₄`. Type `G₂`
-also needs the longer chain containing `3α + β` and `3α + 2β`, which is
-`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul` in
-`TauCeti.RingTheory.DividedPowers.RootString.G2.Basic`.
+The class-two rule {name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq` is the
+degenerate case $`w = 0`, and covers every pair of non-proportional roots in a simply-laced root
+system; the rule proved here covers the additional chains in types $`B`, $`C`, and $`F_4`. Type
+$`G_2` also needs the longer chain containing $`3\alpha + \beta` and $`3\alpha + 2\beta`, which is
+{name (scope := "TauCeti.RingTheory.DividedPowers.RootString.G2.Basic")}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`
+in {module -checked}`TauCeti.RingTheory.DividedPowers.RootString.G2.Basic`.
 
-The proof feeds `TauCeti.Associative.dividedPower_mul_of_ad_dividedPower_series` the sequence
+The proof feeds {name}`TauCeti.Associative.dividedPower_mul_of_ad_dividedPower_series` the sequence
 
-```text
+```
 d k = ∑ b + 2c = k,  y⁽ⁿ⁻ᵇ⁻ᶜ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾,
 ```
 
-which is the `k`-th divided power of the inner derivation `ad x` applied to `y⁽ⁿ⁾`. Verifying the
-defining recurrence of that sequence is the whole content: moving `x` across one summand either
-lengthens the `z`-power, with coefficient `b + 1`, or lengthens the `w`-power, with coefficient
-`2 (c + 1)`, and the two contributions to a summand of `d (k + 1)` add up to `b + 2c = k + 1`.
+which is the $`k`-th divided power of the inner derivation $`\operatorname{ad}(x)` applied to
+$`y^{(n)}`. Verifying the defining recurrence of that sequence is the whole content: moving $`x`
+across one summand either lengthens the $`z`-power, with coefficient $`b + 1`, or lengthens the
+$`w`-power, with coefficient $`2(c + 1)`, and the two contributions to a summand of $`d(k + 1)` add
+up to $`b + 2c = k + 1`.
 
 ## Main results
 
-* `TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul`: the
-  coefficient-one straightening rule for the chain `β`, `α + β`, `2α + β`.
+* {forward}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul`: the
+  coefficient-one straightening rule for the chain $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -99,8 +103,9 @@ private theorem mul_dividedPower_triple (hxy : x * y = y * x + z) (hxz : x * z =
 
 /-! ## The divided-power series of the inner derivation -/
 
-/-- The exponents occurring in the `k`-th divided power of `ad x` applied to `y⁽ⁿ⁾`: pairs `(b, c)`
-with `b + c ≤ n` and `b + 2c = k`, the remaining `y`-exponent being `n - b - c`. -/
+/-- The exponents occurring in the {lean}`k`-th divided power of $`\operatorname{ad}(x)` applied to
+$`y^{(n)}`: pairs $`(b, c)` with $`b + c \le n` and $`b + 2c = k`, the remaining $`y`-exponent being
+$`n - b - c`. -/
 private def rootStringIndex (n k : ℕ) : Finset (ℕ × ℕ) :=
   {p ∈ range (n + 1) ×ˢ range (n + 1) | p.1 + p.2 ≤ n ∧ p.1 + 2 * p.2 = k}
 
@@ -109,7 +114,8 @@ private theorem mem_rootStringIndex {n k : ℕ} {p : ℕ × ℕ} :
   simp only [rootStringIndex, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
   omega
 
-/-- The `k`-th divided power of the inner derivation `ad x`, applied to `y⁽ⁿ⁾`. -/
+/-- The {lean}`k`-th divided power of the inner derivation $`\operatorname{ad}(x)`, applied to
+$`y^{(n)}`. -/
 private noncomputable def rootStringSeries (y z w : A) (n k : ℕ) : A :=
   ∑ p ∈ rootStringIndex n k,
     dividedPower (n - p.1 - p.2) y * dividedPower p.1 z * dividedPower p.2 w
@@ -122,8 +128,8 @@ private theorem rootStringSeries_zero (n : ℕ) : rootStringSeries y z w n 0 = d
   rw [rootStringSeries, hindex]
   simp
 
-/-- Reindexing the summands released by `y`-powers: the pairs with positive `z`-exponent in the
-next term. -/
+/-- Reindexing the summands released by {lean}`y`-powers: the pairs with positive {lean}`z`-exponent
+in the next term. -/
 private theorem sum_shift_z (n k : ℕ) :
     ∑ p ∈ {p ∈ rootStringIndex n k | 0 < n - p.1 - p.2},
       (p.1 + 1) • (dividedPower (n - (p.1 + 1) - p.2) y *
@@ -147,8 +153,8 @@ private theorem sum_shift_z (n k : ℕ) :
   · rintro ⟨b, c⟩ _
     simp
 
-/-- Reindexing the summands released by `z`-powers: the pairs with positive `w`-exponent in the
-next term. -/
+/-- Reindexing the summands released by {lean}`z`-powers: the pairs with positive {lean}`w`-exponent
+in the next term. -/
 private theorem sum_shift_w (n k : ℕ) :
     ∑ p ∈ {p ∈ rootStringIndex n k | 0 < p.1},
       (2 * (p.2 + 1)) • (dividedPower (n - (p.1 - 1) - (p.2 + 1)) y *
@@ -224,11 +230,11 @@ private theorem mul_rootStringSeries (hxy : x * y = y * x + z) (hxz : x * z = z 
 /-! ## The straightening rule -/
 
 /-- The pairs of exponents in the straightening rule for the chain
-`β`, `α + β`, `2α + β`. -/
+$`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`. -/
 def chainLeTwoIndex (m n : ℕ) : Finset (ℕ × ℕ) :=
   {p ∈ range (n + 1) ×ˢ range (n + 1) | p.1 + p.2 ≤ n ∧ p.1 + 2 * p.2 ≤ m}
 
-/-- Membership in `chainLeTwoIndex` in terms of its two mathematical inequalities. -/
+/-- Membership in {name}`chainLeTwoIndex` in terms of its two mathematical inequalities. -/
 @[simp]
 theorem mem_chainLeTwoIndex {m n : ℕ} {p : ℕ × ℕ} :
     p ∈ chainLeTwoIndex m n ↔ p.1 + p.2 ≤ n ∧ p.1 + 2 * p.2 ≤ m := by
@@ -265,22 +271,23 @@ theorem chainLeTwoIndex_reverse_degree_lt {m n : ℕ} {p : ℕ × ℕ}
   have := chainLeTwoIndex_degree_lt hp
   omega
 
-/-- **Coefficient-one normal ordering along the chain `β`, `α + β`, `2α + β`.** Suppose
+/-- *Coefficient-one normal ordering along the chain $`\beta`, $`\alpha + \beta`,
+$`2\alpha + \beta`.* Suppose
 
-```text
+```
 x * y = y * x + z,   x * z = z * x + 2 • w,
 ```
 
-that `w` commutes with `x` and `y` commutes with `z`. Then
+that {lean}`w` commutes with {lean}`x` and {lean}`y` commutes with {lean}`z`. Then
 
-```text
+```
 x⁽ᵐ⁾ y⁽ⁿ⁾ = ∑ b + c ≤ n, b + 2c ≤ m,  y⁽ⁿ⁻ᵇ⁻ᶜ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ x⁽ᵐ⁻ᵇ⁻²ᶜ⁾.
 ```
 
-Every coefficient in the divided-power basis is `1`, so the identity survives restriction to a
-Kostant integral lattice and base change to a ring of arbitrary characteristic. Taking `w = 0`
-and discarding the terms with `c ≠ 0` recovers the class-two rule
-`dividedPower_mul_dividedPower_of_commutator_eq`. -/
+Every coefficient in the divided-power basis is $`1`, so the identity survives restriction to a
+Kostant integral lattice and base change to a ring of arbitrary characteristic. Taking $`w = 0`
+and discarding the terms with $`c \ne 0` recovers the class-two rule
+{name}`dividedPower_mul_dividedPower_of_commutator_eq`. -/
 theorem dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul (hxy : x * y = y * x + z)
     (hxz : x * z = z * x + 2 • w) (hxw : Commute x w) (hyz : Commute y z)
     (m n : ℕ) :

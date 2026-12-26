@@ -11,40 +11,45 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.TensorProduct.Quotient
 import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 import TauCeti.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal-power torsion modules under formal glueing base change
 
-Let `R → S` be a flat ring map and `I` an ideal of `R` such that `R ⧸ I → S ⧸ IS` is bijective.
-The typical example is the `I`-adic completion of a Noetherian ring. `I`-power torsion modules
-do not change under base change to `S`: such a module `M` is identified with `S ⊗[R] M` by
-`m ↦ 1 ⊗ m`. This is the first input of formal glueing (Stacks, Section 15.91):
-modules over `R` are determined by their base change to `S` together with their restrictions to
-the open complement of `V(I)`, and the comparison of the two descriptions only involves
-`I`-power torsion modules.
+Let $`R \to S` be a flat ring map and $`I` an ideal of $`R` such that $`R / I \to S / IS` is
+bijective. The typical example is the $`I`-adic completion of a Noetherian ring. $`I`-power torsion
+modules do not change under base change to $`S`: such a module $`M` is identified with
+$`S \otimes_{R} M` by $`m \mapsto 1 \otimes m`. This is the first input of formal glueing (Stacks,
+Section 15.91): modules over $`R` are determined by their base change to $`S` together with their
+restrictions to the open complement of $`V(I)`, and the comparison of the two descriptions only
+involves $`I`-power torsion modules.
 
-Write `Γ_I(M)` for the `I`-primary component `Ideal.primaryComponent M I`, the submodule of
-elements killed by a power of `I`, and `IS` for the extended ideal `I.map (algebraMap R S)`.
+Write $`\Gamma_I(M)` for the $`I`-primary component {name}`Ideal.primaryComponent` applied to $`M`
+and $`I`, the submodule of elements killed by a power of $`I`, and $`IS` for the extended ideal
+{name}`Ideal.map` of $`I` along {name}`algebraMap` from $`R` to $`S`.
 
 ## Main results
 
-* `TauCeti.tensorProduct_mk_bijective_of_primaryComponent_eq_top`: if `M` is `I`-power torsion,
-  then `M → S ⊗[R] M`, `m ↦ 1 ⊗ m`, is bijective.
-* `TauCeti.primaryComponentEquivTensorProduct`: for finitely generated `I`, the map `m ↦ 1 ⊗ m`
-  identifies `Γ_I(M)` with `Γ_{IS}(S ⊗[R] M)` for every `R`-module `M`.
-* `TauCeti.baseChangeHom_bijective_of_primaryComponent_eq_top_right` and
-  `TauCeti.baseChangeHom_bijective_of_primaryComponent_eq_top_left`: base change
-  `Hom_R(M, N) → Hom_S(S ⊗ M, S ⊗ N)` is bijective if `N`, or (for finitely generated `I`) `M`,
-  is `I`-power torsion.
-* `TauCeti.isBaseChange_of_primaryComponent_eq_top`: an `IS`-power torsion `S`-module is the base
-  change of its underlying `R`-module.
+* {forward}`TauCeti.tensorProduct_mk_bijective_of_primaryComponent_eq_top`: if $`M` is $`I`-power
+  torsion, then $`M \to S \otimes_{R} M`, $`m \mapsto 1 \otimes m`, is bijective.
+* {forward}`TauCeti.primaryComponentEquivTensorProduct`: for finitely generated $`I`, the map
+  $`m \mapsto 1 \otimes m` identifies $`\Gamma_I(M)` with $`\Gamma_{IS}(S \otimes_{R} M)` for every
+  $`R`-module $`M`.
+* {forward}`TauCeti.baseChangeHom_bijective_of_primaryComponent_eq_top_right` and
+  {forward}`TauCeti.baseChangeHom_bijective_of_primaryComponent_eq_top_left`: base change
+  $`\operatorname{Hom}_R(M, N) \to \operatorname{Hom}_S(S \otimes M, S \otimes N)` is bijective if
+  $`N`, or (for finitely generated $`I`) $`M`, is $`I`-power torsion.
+* {forward}`TauCeti.isBaseChange_of_primaryComponent_eq_top`: an $`IS`-power torsion $`S`-module is
+  the base change of its underlying $`R`-module.
 
-Together with `TauCeti.primaryComponent_map_tensorProduct_eq_top`, base change of an `I`-power
-torsion module is `IS`-power torsion, these say that base change is an equivalence from
-`I`-power torsion `R`-modules to `IS`-power torsion `S`-modules.
+Together with {name}`TauCeti.primaryComponent_map_tensorProduct_eq_top`, base change of an
+$`I`-power torsion module is $`IS`-power torsion, these say that base change is an equivalence from
+$`I`-power torsion $`R`-modules to $`IS`-power torsion $`S`-modules.
 
-Along the way, `TauCeti.primaryComponent_map_tensorProduct_eq_bot` shows that flat base change
-of a module without `I`-power torsion has no `IS`-power torsion, for finitely generated `I`.
+Along the way, {name}`TauCeti.primaryComponent_map_tensorProduct_eq_bot` shows that flat base change
+of a module without $`I`-power torsion has no $`IS`-power torsion, for finitely generated $`I`.
 
 ## References
 
@@ -67,8 +72,8 @@ variable [Module.Flat R S]
 include hI
 
 omit [Module.Flat R S] in
-/-- An `R`-module killed by `I` is identified with its base change to `S`: the inverse sends
-`s ⊗ m` to `r • m` for any `r` congruent to `s` modulo `IS`. -/
+/-- An {lean}`R`-module killed by {lean}`I` is identified with its base change to {lean}`S`: the
+inverse sends $`s \otimes m` to $`r \cdot m` for any $`r` congruent to $`s` modulo $`IS`. -/
 private theorem tensorProduct_mk_bijective_of_isTorsionBySet
     (hM : Module.IsTorsionBySet R M I) : Bijective (TensorProduct.mk R S M 1) := by
   let := hM.module
@@ -98,8 +103,9 @@ private theorem tensorProduct_mk_bijective_of_isTorsionBySet
     obtain ⟨b, rfl⟩ := hy
     exact ⟨a + b, map_add _ _ _⟩
 
-/-- If `R → S` is flat and `R ⧸ I → S ⧸ IS` is bijective, then for every `R`-module `M` killed
-by `I ^ n` the map `M → S ⊗[R] M`, `m ↦ 1 ⊗ m`, is bijective. -/
+/-- If $`R \to S` is flat and $`R / I \to S / IS` is bijective, then for every {lean}`R`-module
+{lean}`M` killed by $`I^n` the map $`M \to S \otimes_{R} M`, $`m \mapsto 1 \otimes m`, is bijective.
+-/
 private theorem tensorProduct_mk_bijective_of_isTorsionBySet_pow (n : ℕ) :
     ∀ (M : Type*) [AddCommGroup M] [Module R M], Module.IsTorsionBySet R M ↑(I ^ n) →
       Bijective (TensorProduct.mk R S M 1) := by
@@ -138,9 +144,9 @@ private theorem tensorProduct_mk_bijective_of_isTorsionBySet_pow (n : ℕ) :
       simp only [mk_apply, LinearMap.lTensor_tmul, subtype_apply] at hz ⊢
       rw [tmul_add, hz, add_sub_cancel]
 
-/-- **`I`-power torsion modules are unchanged by base change.** If `R → S` is flat and
-`R ⧸ I → S ⧸ IS` is bijective, then for every `I`-power torsion `R`-module `M` the map
-`M → S ⊗[R] M`, `m ↦ 1 ⊗ m`, is bijective. -/
+/-- *{lean}`I`-power torsion modules are unchanged by base change.* If $`R \to S` is flat and
+$`R / I \to S / IS` is bijective, then for every {lean}`I`-power torsion {lean}`R`-module {lean}`M`
+the map $`M \to S \otimes_{R} M`, $`m \mapsto 1 \otimes m`, is bijective. -/
 @[stacks 05E9 "(2) ⇒ (1)"]
 theorem tensorProduct_mk_bijective_of_primaryComponent_eq_top
     (hM : I.primaryComponent M = ⊤) : Bijective (TensorProduct.mk R S M 1) := by
@@ -165,8 +171,8 @@ theorem tensorProduct_mk_bijective_of_primaryComponent_eq_top
       exact ⟨a + b, map_add _ _ _⟩
 
 omit hI in
-/-- The restriction of `m ↦ 1 ⊗ m` to `I`-power torsion elements, as a map into the
-`IS`-power torsion of `S ⊗[R] M`. -/
+/-- The restriction of $`m \mapsto 1 \otimes m` to {lean}`I`-power torsion elements, as a map into
+the $`IS`-power torsion of $`S \otimes_{R} M`. -/
 private noncomputable def primaryComponentMap :
     I.primaryComponent M →ₗ[R]
       ((I.map (algebraMap R S)).primaryComponent (S ⊗[R] M)).restrictScalars R :=
@@ -197,23 +203,24 @@ private theorem primaryComponentMap_bijective (hIfg : I.FG) :
     obtain ⟨p, rfl⟩ := hP.2 z
     exact ⟨p, Subtype.ext (by simp [coe_primaryComponentMap_apply])⟩
 
-/-- For finitely generated `I`, the map `m ↦ 1 ⊗ m` identifies the `I`-power torsion of an
-`R`-module `M` with the `IS`-power torsion of `S ⊗[R] M`. -/
+/-- For finitely generated {lean}`I`, the map $`m \mapsto 1 \otimes m` identifies the
+{lean}`I`-power torsion of an {lean}`R`-module {lean}`M` with the $`IS`-power torsion of
+$`S \otimes_{R} M`. -/
 @[stacks 05EC "(1)"]
 noncomputable def primaryComponentEquivTensorProduct (hIfg : I.FG) :
     I.primaryComponent M ≃ₗ[R]
       ((I.map (algebraMap R S)).primaryComponent (S ⊗[R] M)).restrictScalars R :=
   .ofBijective primaryComponentMap (primaryComponentMap_bijective hI hIfg)
 
-/-- `primaryComponentEquivTensorProduct` is `m ↦ 1 ⊗ m`. -/
+/-- {name}`primaryComponentEquivTensorProduct` is $`m \mapsto 1 \otimes m`. -/
 @[simp]
 theorem coe_primaryComponentEquivTensorProduct_apply (hIfg : I.FG) (m : I.primaryComponent M) :
     (primaryComponentEquivTensorProduct hI hIfg m : S ⊗[R] M) = 1 ⊗ₜ (m : M) := by
   rw [primaryComponentEquivTensorProduct, LinearEquiv.ofBijective_apply,
     coe_primaryComponentMap_apply]
 
-/-- Base change `Hom_R(M, N) → Hom_S(S ⊗ M, S ⊗ N)` is bijective when `N` is `I`-power
-torsion. -/
+/-- Base change $`\operatorname{Hom}_R(M, N) \to \operatorname{Hom}_S(S \otimes M, S \otimes N)` is
+bijective when {lean}`N` is {lean}`I`-power torsion. -/
 @[stacks 05EC "(2), for `N` torsion"]
 theorem baseChangeHom_bijective_of_primaryComponent_eq_top_right {N : Type*} [AddCommGroup N]
     [Module R N] (hN : I.primaryComponent N = ⊤) :
@@ -229,8 +236,8 @@ theorem baseChangeHom_bijective_of_primaryComponent_eq_top_right {N : Type*} [Ad
     rw [LinearEquiv.ofBijective_apply, mk_apply] at h
     simpa using h
 
-/-- Base change `Hom_R(M, N) → Hom_S(S ⊗ M, S ⊗ N)` is bijective when `M` is `I`-power
-torsion and `I` is finitely generated. -/
+/-- Base change $`\operatorname{Hom}_R(M, N) \to \operatorname{Hom}_S(S \otimes M, S \otimes N)` is
+bijective when {lean}`M` is {lean}`I`-power torsion and {lean}`I` is finitely generated. -/
 @[stacks 05EC "(2), for `M` torsion"]
 theorem baseChangeHom_bijective_of_primaryComponent_eq_top_left (hIfg : I.FG) {N : Type*}
     [AddCommGroup N] [Module R N] (hM : I.primaryComponent M = ⊤) :
@@ -254,8 +261,8 @@ theorem baseChangeHom_bijective_of_primaryComponent_eq_top_left (hIfg : I.FG) {N
     -- The goal is `h` with the codomain restriction applied to `m` unfolded.
     exact h
 
-/-- Postcomposition with `n ↦ 1 ⊗ n` detects linear maps from an `I`-power torsion module
-when the flat algebra preserves the quotient by `I`. -/
+/-- Postcomposition with $`n \mapsto 1 \otimes n` detects linear maps from an {lean}`I`-power
+torsion module when the flat algebra preserves the quotient by {lean}`I`. -/
 theorem tensorProduct_mk_comp_injective_of_primaryComponent_eq_top
     {N : Type*} [AddCommGroup N] [Module R N] (hM : I.primaryComponent M = ⊤) :
     Injective (fun f : M →ₗ[R] N ↦ (TensorProduct.mk R S N 1).comp f) := by
@@ -273,8 +280,8 @@ theorem tensorProduct_mk_comp_injective_of_primaryComponent_eq_top
       (I.primaryComponent N).injective_subtype (by simpa using h)
   exact congr(Subtype.val $(hP.1 h'))
 
-/-- An `S`-module that is `IS`-power torsion is the base change of its underlying `R`-module:
-the multiplication map `S ⊗[R] N → N` is bijective. -/
+/-- An {lean}`S`-module that is $`IS`-power torsion is the base change of its underlying
+{lean}`R`-module: the multiplication map $`S \otimes_{R} N \to N` is bijective. -/
 @[stacks 05EC "(3), essential surjectivity"]
 theorem isBaseChange_of_primaryComponent_eq_top {N : Type*} [AddCommGroup N] [Module R N]
     [Module S N] [IsScalarTower R S N]
@@ -305,8 +312,9 @@ namespace Ideal
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
 
-/-- A flat map inducing an isomorphism modulo `I` induces an isomorphism modulo any ideal `J`
-whose quotient is `I`-power torsion. In particular this applies to every power of `I`. -/
+/-- A flat map inducing an isomorphism modulo {lean}`I` induces an isomorphism modulo any ideal
+{lean}`J` whose quotient is {lean}`I`-power torsion. In particular this applies to every power of
+{lean}`I`. -/
 theorem quotientMap_bijective_of_primaryComponent_eq_top (I J : Ideal R)
     (hI : Function.Bijective
       (quotientMap (I.map (algebraMap R S)) (algebraMap R S) le_comap_map))

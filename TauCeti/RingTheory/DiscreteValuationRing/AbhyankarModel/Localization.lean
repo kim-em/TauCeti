@@ -11,43 +11,48 @@ import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
 import TauCeti.Data.Nat.Cast.IsUnit
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.RegularLocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local rings containing a root in Abhyankar's lemma
 
-Let `B` be a discrete valuation ring with uniformizer `ϖ`, let `u` be a unit and `e` invertible in
-`B`, and let `d ≠ 0`. Let `S` be an integrally closed local domain dominating `B` and containing an
-`e d`-th root `β` of `u ϖ ^ e`, such that every element of `S` becomes a polynomial in `β` with
-coefficients in `B` after multiplication by a nonzero element of `B`. Then `S` is the local ring of
-the Abhyankar model `(B[y]/(y ^ e − u))[x]/(x ^ d − ϖ y)` at a maximal ideal, with `x` sent to `β`
-(`TauCeti.exists_algEquiv_localization_abhyankarModel`). The map sends `y` to the unit
-`β ^ d / ϖ` of `S`, which lies in `S` because `S` is integrally closed.
+Let $`B` be a discrete valuation ring with uniformizer $`\varpi`, let $`u` be a unit and $`e`
+invertible in $`B`, and let $`d \ne 0`. Let $`S` be an integrally closed local domain dominating
+$`B` and containing an $`e d`-th root $`\beta` of $`u \varpi^e`, such that every element of $`S`
+becomes a polynomial in $`\beta` with coefficients in $`B` after multiplication by a nonzero element
+of $`B`. Then $`S` is the local ring of the Abhyankar model $`(B[y]/(y^e - u))[x]/(x^d - \varpi y)`
+at a maximal ideal, with $`x` sent to $`\beta`
+({forward}`TauCeti.exists_algEquiv_localization_abhyankarModel`). The map sends $`y` to the unit
+$`\beta^d / \varpi` of $`S`, which lies in $`S` because $`S` is integrally closed.
 
-Consequently `S` is a discrete valuation ring, `β` is a uniformizer of `S`, and the residue field of
-`S` is separable over that of `B`. This applies to the local rings at maximal ideals of the
-integral closure of `B` in a field `L(β)`, where `L` is the fraction field of `B`.
+Consequently $`S` is a discrete valuation ring, $`\beta` is a uniformizer of $`S`, and the residue
+field of $`S` is separable over that of $`B`. This applies to the local rings at maximal ideals of
+the integral closure of $`B` in a field $`L(\beta)`, where $`L` is the fraction field of $`B`.
 
-In Abhyankar's lemma for discrete valuation rings, `A → B` is an extension of discrete valuation
-rings with uniformizer `π` of `A` and ramification index `e` invertible in `B`, so that
-`π = u ϖ ^ e`, and `β` is a root of `X ^ (e d) − π`. The root `β` is also a uniformizer of the
-integral closure `A[β]` of `A` in `K(β)`
-(`TauCeti.IsDiscreteValuationRing.irreducible_mk_of_pow_eq_of_irreducible`). So the results here
-say that each such local ring `S` has ramification index one over `A[β]`, and that its residue
-field is separable over that of `A[β]`, which is the residue field of `A`, whenever the residue
-field extension of `B` over `A` is separable.
+In Abhyankar's lemma for discrete valuation rings, $`A \to B` is an extension of discrete valuation
+rings with uniformizer $`\pi` of $`A` and ramification index $`e` invertible in $`B`, so that
+$`\pi = u \varpi^e`, and $`\beta` is a root of $`X^{e d} - \pi`. The root $`\beta` is also a
+uniformizer of the integral closure $`A[\beta]` of $`A` in $`K(\beta)`
+({name (scope := "TauCeti.RingTheory.DiscreteValuationRing.Kummer.Basic")}`TauCeti.IsDiscreteValuationRing.irreducible_mk_of_pow_eq_of_irreducible`).
+So the results here say that each such local ring $`S` has ramification index one over $`A[\beta]`,
+and that its residue field is separable over that of $`A[\beta]`, which is the residue field of
+$`A`, whenever the residue field extension of $`B` over $`A` is separable.
 
 ## Main results
 
-* `TauCeti.exists_algEquiv_localization_abhyankarModel`: `S` is the local ring of the Abhyankar
-  model at a maximal ideal, by an isomorphism sending `x` to `β`.
-* `TauCeti.isDiscreteValuationRing_of_pow_eq_unit_mul_pow`: `S` is a discrete valuation ring.
-* `TauCeti.irreducible_of_pow_eq_unit_mul_pow`: `β` is a uniformizer of `S`.
-* `TauCeti.isSeparable_residueField_of_pow_eq_unit_mul_pow`: the residue field of `S` is
-  separable over the residue field of `B`.
+* {forward}`TauCeti.exists_algEquiv_localization_abhyankarModel`: $`S` is the local ring of the
+  Abhyankar model at a maximal ideal, by an isomorphism sending $`x` to $`\beta`.
+* {forward}`TauCeti.isDiscreteValuationRing_of_pow_eq_unit_mul_pow`: $`S` is a discrete valuation
+  ring.
+* {forward}`TauCeti.irreducible_of_pow_eq_unit_mul_pow`: $`\beta` is a uniformizer of $`S`.
+* {forward}`TauCeti.isSeparable_residueField_of_pow_eq_unit_mul_pow`: the residue field of $`S` is
+  separable over the residue field of $`B`.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé X, Lemme 3.6.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé X, Lemme 3.6.
 * [Stacks Project, Lemma 15.116.4](https://stacks.math.columbia.edu/tag/0BRM).
 -/
 
@@ -62,7 +67,7 @@ variable {B S : Type*} [CommRing B] [CommRing S] [Algebra B S] {ϖ u : B} {e d :
 variable [IsDomain B] [IsDiscreteValuationRing B]
 
 /-- The local ring of the Abhyankar model at a maximal ideal is a discrete valuation ring with
-uniformizer `x`. -/
+uniformizer $`x`. -/
 private theorem isDiscreteValuationRing_localization_abhyankarModel (hϖ : Irreducible ϖ)
     (hu : IsUnit u) (he : IsUnit (e : B)) (hd : d ≠ 0) (M : Ideal (abhyankarModel ϖ u e d))
     [M.IsMaximal] :
@@ -75,10 +80,11 @@ private theorem isDiscreteValuationRing_localization_abhyankarModel (hϖ : Irred
 
 variable [IsDomain S]
 
-/-- Let `φ` be a `B`-algebra map from the Abhyankar model to a domain `S`, sending `x` to a nonzero
-nonunit `β` and `y` to `γ` with `ϖ γ = β ^ d`, and let `ψ` be its extension to the local ring at a
-prime `M`, assumed to be a discrete valuation ring with uniformizer `x`. If every element of `S`
-times some nonzero element of `B` is a polynomial in `β` over `B`, then `ψ` is surjective. -/
+/-- Let {lean}`φ` be a {lean}`B`-algebra map from the Abhyankar model to a domain {lean}`S`, sending
+$`x` to a nonzero nonunit {lean}`β` and $`y` to {lean}`γ` with $`\varpi \gamma = \beta^d`, and let
+{lean}`ψ` be its extension to the local ring at a prime {lean}`M`, assumed to be a discrete
+valuation ring with uniformizer $`x`. If every element of {lean}`S` times some nonzero element of
+{lean}`B` is a polynomial in {lean}`β` over {lean}`B`, then {lean}`ψ` is surjective. -/
 private theorem surjective_localization_abhyankarModel (hϖ : Irreducible ϖ) {γ : S}
     (hγ : algebraMap B S ϖ * γ = β ^ d) (hβ₀ : β ≠ 0) (hβ : ¬IsUnit β)
     (hgen : ∀ c : S, ∃ s : B, s ≠ 0 ∧ algebraMap B S s * c ∈ Algebra.adjoin B {β})
@@ -113,13 +119,14 @@ private theorem surjective_localization_abhyankarModel (hϖ : Irreducible ϖ) {�
 
 variable [IsLocalRing S] [IsLocalHom (algebraMap B S)] [IsIntegrallyClosed S] [FaithfulSMul B S]
 
-/-- **Local rings containing a root in Abhyankar's lemma.** Let `B` be a discrete valuation ring
-with uniformizer `ϖ`, let `u` be a unit and `e` invertible in `B`, and let `d ≠ 0`. Let `S` be an
-integrally closed local domain dominating `B`, with `B → S` injective, containing an `e d`-th root
-`β` of `u ϖ ^ e`, such that every element of `S` times some nonzero element of `B` is a polynomial
-in `β` over `B`. Then `S` is the local ring of the Abhyankar model
-`(B[y]/(y ^ e − u))[x]/(x ^ d − ϖ y)` at a maximal ideal over the maximal ideal of `B`, by a
-`B`-algebra isomorphism sending `x` to `β`. -/
+/-- *Local rings containing a root in Abhyankar's lemma.* Let {lean}`B` be a discrete valuation ring
+with uniformizer {lean}`ϖ`, let {lean}`u` be a unit and {lean}`e` invertible in {lean}`B`, and let
+$`d \ne 0`. Let {lean}`S` be an integrally closed local domain dominating {lean}`B`, with $`B \to S`
+injective, containing an $`e d`-th root {lean}`β` of $`u \varpi^e`, such that every element of
+{lean}`S` times some nonzero element of {lean}`B` is a polynomial in {lean}`β` over {lean}`B`. Then
+{lean}`S` is the local ring of the Abhyankar model $`(B[y]/(y^e - u))[x]/(x^d - \varpi y)` at a
+maximal ideal over the maximal ideal of {lean}`B`, by a {lean}`B`-algebra isomorphism sending $`x`
+to {lean}`β`. -/
 theorem exists_algEquiv_localization_abhyankarModel (hϖ : Irreducible ϖ) (hu : IsUnit u)
     (he : IsUnit (e : B)) (hd : d ≠ 0) (hβ : β ^ (e * d) = algebraMap B S (u * ϖ ^ e))
     (hgen : ∀ c : S, ∃ s : B, s ≠ 0 ∧ algebraMap B S s * c ∈ Algebra.adjoin B {β}) :
@@ -162,8 +169,8 @@ theorem exists_algEquiv_localization_abhyankarModel (hϖ : Irreducible ϖ) (hu :
     ⟨IsDiscreteValuationRing.injective_of_map_ne_zero ψ hx (hψx ▸ hβ₀),
       surjective_localization_abhyankarModel hϖ hγ'.symm hβ₀ hβm hgen φ hφx hφy hx ψ hψ⟩, hψx⟩
 
-/-- Under the hypotheses of `TauCeti.exists_algEquiv_localization_abhyankarModel`, the integrally
-closed local domain `S` is a discrete valuation ring. -/
+/-- Under the hypotheses of {name}`TauCeti.exists_algEquiv_localization_abhyankarModel`, the
+integrally closed local domain {lean}`S` is a discrete valuation ring. -/
 theorem isDiscreteValuationRing_of_pow_eq_unit_mul_pow (hϖ : Irreducible ϖ) (hu : IsUnit u)
     (he : IsUnit (e : B)) (hd : d ≠ 0) (hβ : β ^ (e * d) = algebraMap B S (u * ϖ ^ e))
     (hgen : ∀ c : S, ∃ s : B, s ≠ 0 ∧ algebraMap B S s * c ∈ Algebra.adjoin B {β}) :
@@ -172,9 +179,9 @@ theorem isDiscreteValuationRing_of_pow_eq_unit_mul_pow (hϖ : Irreducible ϖ) (h
   obtain ⟨_, _, -⟩ := isDiscreteValuationRing_localization_abhyankarModel hϖ hu he hd M
   exact _root_.IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing σ
 
-/-- **The root is a uniformizer.** Under the hypotheses of
-`TauCeti.exists_algEquiv_localization_abhyankarModel`, the `e d`-th root `β` of `u ϖ ^ e` is a
-uniformizer of the discrete valuation ring `S`. -/
+/-- *The root is a uniformizer.* Under the hypotheses of
+{name}`TauCeti.exists_algEquiv_localization_abhyankarModel`, the $`e d`-th root {lean}`β` of
+$`u \varpi^e` is a uniformizer of the discrete valuation ring {lean}`S`. -/
 theorem irreducible_of_pow_eq_unit_mul_pow (hϖ : Irreducible ϖ) (hu : IsUnit u)
     (he : IsUnit (e : B)) (hd : d ≠ 0) (hβ : β ^ (e * d) = algebraMap B S (u * ϖ ^ e))
     (hgen : ∀ c : S, ∃ s : B, s ≠ 0 ∧ algebraMap B S s * c ∈ Algebra.adjoin B {β}) :
@@ -184,9 +191,9 @@ theorem irreducible_of_pow_eq_unit_mul_pow (hϖ : Irreducible ϖ) (hu : IsUnit u
   rw [← hσ]
   exact hx.map σ
 
-/-- **The residue field extension is separable.** Under the hypotheses of
-`TauCeti.exists_algEquiv_localization_abhyankarModel`, the residue field of `S` is separable over
-the residue field of `B`. -/
+/-- *The residue field extension is separable.* Under the hypotheses of
+{name}`TauCeti.exists_algEquiv_localization_abhyankarModel`, the residue field of {lean}`S` is
+separable over the residue field of {lean}`B`. -/
 theorem isSeparable_residueField_of_pow_eq_unit_mul_pow (hϖ : Irreducible ϖ) (hu : IsUnit u)
     (he : IsUnit (e : B)) (hd : d ≠ 0) (hβ : β ^ (e * d) = algebraMap B S (u * ϖ ^ e))
     (hgen : ∀ c : S, ∃ s : B, s ≠ 0 ∧ algebraMap B S s * c ∈ Algebra.adjoin B {β}) :

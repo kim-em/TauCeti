@@ -7,27 +7,29 @@ module
 
 public import TauCeti.RingTheory.DividedPowers.RootString.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral coefficients for signed length-two root strings
 
-For root vectors `x`, `y`, `z`, `w` in the directions `α`, `β`, `α + β`, `2α + β`,
-suppose `[x,y] = c z` and `[x,[x,y]] = 2 d w`, with integer constants `c`, `d`.
-The coefficient of `y⁽ⁿ⁻ᵇ⁻ᵏ⁾ z⁽ᵇ⁾ w⁽ᵏ⁾ x⁽ᵐ⁻ᵇ⁻²ᵏ⁾` in the straightening of
-`x⁽ᵐ⁾ y⁽ⁿ⁾` is `c^b d^k`.
+For root vectors $`x`, $`y`, $`z`, $`w` in the directions $`\alpha`, $`\beta`, $`\alpha + \beta`,
+$`2\alpha + \beta`, suppose $`[x,y] = c z` and $`[x,[x,y]] = 2 d w`, with integer constants $`c`,
+$`d`. The coefficient of $`y^{(n-b-k)} z^{(b)} w^{(k)} x^{(m-b-2k)}` in the straightening of
+$`x^{(m)} y^{(n)}` is $`c^b d^k`.
 
 This makes the signs and integer coefficients explicit in the length-two Chevalley
 straightening rule. The construction uses the coefficient-one identity
-`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul`
-with root vectors `c z` and `d w`, followed by integer homogeneity of divided powers.
+{name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul`
+with root vectors $`c z` and $`d w`, followed by integer homogeneity of divided powers.
 Neither constant is inverted, and neither needs to be a unit or nonzero. The identities
 are in a rational algebra; using them after specialization requires an integral form,
 not factorial division in positive characteristic.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -36,10 +38,10 @@ namespace TauCeti.Associative
 
 variable {A : Type*} [Ring A] [Algebra ℚ A] {x y z w : A} {c d : ℤ}
 
-/-- **Signed integral straightening for a length-two root string.** If `[x,y] = c z`
-and `[x,[x,y]] = 2 d w`, with `x` commuting with `w` and `y` commuting with `z`,
-then the coefficient of the term with `z`-degree `b` and `w`-degree `k` is `c^b d^k`.
-The second commutator is specified directly, so no division by `c` is required. -/
+/-- *Signed integral straightening for a length-two root string.* If $`[x,y] = c z` and
+$`[x,[x,y]] = 2 d w`, with {lean}`x` commuting with {lean}`w` and {lean}`y` commuting with
+{lean}`z`, then the coefficient of the term with {lean}`z`-degree $`b` and {lean}`w`-degree $`k` is
+$`c^b d^k`. The second commutator is specified directly, so no division by {lean}`c` is required. -/
 theorem dividedPower_mul_dividedPower_of_commutator_eq_of_iterated_commutator_eq
     (hxy : x * y = y * x + c • z)
     (hxxy : x * (x * y - y * x) = (x * y - y * x) * x + (2 * d) • w)

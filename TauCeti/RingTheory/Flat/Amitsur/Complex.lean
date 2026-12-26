@@ -9,10 +9,12 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import TauCeti.RingTheory.Flat.Amitsur.Basic
 
+set_option doc.verso true
+
 /-!
 # Faithfully flat Amitsur exactness
 
-The degree-`n` term is an iterated tensor product of `n + 1` copies of the algebra
+The degree-$`n` term is an iterated tensor product of $`n + 1` copies of the algebra
 with the coefficient module. Its differential is the alternating sum of the unit
 insertions. Tensoring once more with the algebra gives a contraction by
 multiplication of the two leftmost factors. Faithfully flat descent reflects
@@ -32,7 +34,7 @@ universe u v w
 variable {R : Type u} [CommRing R] (S : Type v) (M : Type w) [Ring S] [Algebra R S]
   [AddCommGroup M] [Module R M]
 
-/-- The unaugmented Amitsur term in degree `n`. -/
+/-- The unaugmented Amitsur term in degree $`n`. -/
 noncomputable abbrev cochain : ℕ → ModuleCat.{max v w} R
   | 0 => ModuleCat.of R (S ⊗[R] M)
   | n + 1 => ModuleCat.of R (S ⊗[R] cochain n)

@@ -9,37 +9,43 @@ public import TauCeti.RingTheory.Connection.Flat
 public import TauCeti.RingTheory.Derivation.PCurvature.Basic
 public import TauCeti.RingTheory.Kaehler.DualDerivation
 import TauCeti.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-curvature of a flat connection
+# The $`p`-curvature of a flat connection
 
-Katz's structure theorem for the `p`-curvature `ψ(D) = (∇_D)^p - ∇_{D^[p]}` of a connection that
-is flat in the bracket form (`TauCeti.ModuleConnection.IsFlat`).
+Katz's structure theorem for the $`p`-curvature $`\psi(D) = (\nabla_D)^p - \nabla_{D^{[p]}}` of a
+connection that is flat in the bracket form ({name}`TauCeti.ModuleConnection.IsFlat`).
 
-* `TauCeti.ModuleConnection.IsFlat.pCurvature_add`: `ψ` is additive in the derivation. Jacobson's
-  formula expands both `(∇_D + ∇_E)^p` in `Module.End R M` and `(D + E)^[p]` among derivations
-  with the correction term `Λ_p`, and a flat connection carries `Λ_p(D, E)` to `Λ_p(∇_D, ∇_E)`.
-  Together with the `p`-linearity `TauCeti.ModuleConnection.pCurvature_smul`, this makes `ψ`
-  a `p`-linear map from derivations to `A`-linear endomorphisms.
-* `TauCeti.ModuleConnection.IsFlat.commute_pCurvature_evalDerivation` and
-  `TauCeti.ModuleConnection.IsFlat.commute_pCurvature_evalDerivation_pPow`: `ψ(D)` commutes
-  with `∇_D` and with `∇_{D^[p]}`.
-* `TauCeti.ModuleConnection.IsFlat.pCurvature_eq_sum_smul`: if `Ω[A⁄R]` has a finite basis of
-  exact differentials `ds_i`, with dual derivations `∂_i`, then
-  `ψ(D) = ∑ i, D(s_i)^p • ψ(∂_i)`, where `ψ(∂_i) = (∇_{∂_i})^p`
-  (`TauCeti.ModuleConnection.pCurvature_dualDerivation_restrictScalars`).
-* `TauCeti.ModuleConnection.IsFlat.commute_pCurvature` and
-  `TauCeti.ModuleConnection.IsFlat.commute_evalDerivation_pCurvature`: in such coordinates the
-  values of `ψ` commute with each other and are horizontal, `⁅∇_E, ψ(D)⁆ = 0`.
+* {forward}`TauCeti.ModuleConnection.IsFlat.pCurvature_add`: $`\psi` is additive in the derivation.
+  Jacobson's formula expands both $`(\nabla_D + \nabla_E)^p` in the $`R`-linear endomorphisms
+  {name}`Module.End` of $`M` and $`(D + E)^p` among derivations with the correction term
+  $`\Lambda_p`, and a flat connection carries $`\Lambda_p(D, E)` to
+  $`\Lambda_p(\nabla_D, \nabla_E)`. Together with the $`p`-linearity
+  {name}`TauCeti.ModuleConnection.pCurvature_smul`, this makes $`\psi` a $`p`-linear map from
+  derivations to $`A`-linear endomorphisms.
+* {forward}`TauCeti.ModuleConnection.IsFlat.commute_pCurvature_evalDerivation` and
+  {forward}`TauCeti.ModuleConnection.IsFlat.commute_pCurvature_evalDerivation_pPow`: $`\psi(D)`
+  commutes with $`\nabla_D` and with $`\nabla_{D^{[p]}}`.
+* {forward}`TauCeti.ModuleConnection.IsFlat.pCurvature_eq_sum_smul`: if $`\Omega[A/R]` has a finite
+  basis of exact differentials $`ds_i`, with dual derivations $`\partial_i`, then
+  $`\psi(D) = \sum_i D(s_i)^p \cdot \psi(\partial_i)`, where
+  $`\psi(\partial_i) = (\nabla_{\partial_i})^p`
+  ({forward}`TauCeti.ModuleConnection.pCurvature_dualDerivation_restrictScalars`).
+* {forward}`TauCeti.ModuleConnection.IsFlat.commute_pCurvature` and
+  {forward}`TauCeti.ModuleConnection.IsFlat.commute_evalDerivation_pCurvature`: in such coordinates
+  the values of $`\psi` commute with each other and are horizontal, $`[\nabla_E, \psi(D)] = 0`.
 
-Flatness is needed for additivity: on `𝔽_2[x, y]` the connection `d + x dy` is not flat, and
-`ψ(∂_x + ∂_y) = x^2 + 1` while `ψ(∂_x) + ψ(∂_y) = x^2`.
+Flatness is needed for additivity: on $`\mathbb{F}_2[x, y]` the connection $`d + x\,dy` is not flat,
+and $`\psi(\partial_x + \partial_y) = x^2 + 1` while $`\psi(\partial_x) + \psi(\partial_y) = x^2`.
 
 ## References
 
-* N. M. Katz, *Nilpotent connections and the monodromy theorem*, Proposition 5.2, (5.2.0)–(5.2.8)
+* N. M. Katz, _Nilpotent connections and the monodromy theorem_, Proposition 5.2, (5.2.0)–(5.2.8)
   and (5.4.3)–(5.4.4).
-  <https://www.numdam.org/item/PMIHES_1970__39__175_0/>
+  {url}`https://www.numdam.org/item/PMIHES_1970__39__175_0/`
 -/
 
 public section
@@ -56,8 +62,8 @@ section Structure
 
 variable (p : ℕ) [ExpChar A p]
 
-/-- **Katz's additivity** (Katz, Proposition 5.2, (5.2.0)): the `p`-curvature of a flat
-connection is additive in the derivation, `ψ(D + E) = ψ(D) + ψ(E)`. -/
+/-- *Katz's additivity* (Katz, Proposition 5.2, (5.2.0)): the {lean}`p`-curvature of a flat
+connection is additive in the derivation, $`\psi(D + E) = \psi(D) + \psi(E)`. -/
 theorem IsFlat.pCurvature_add (hc : c.IsFlat) (D E : Derivation R A A) :
     c.pCurvature p (D + E) = c.pCurvature p D + c.pCurvature p E := by
   obtain _ | ⟨hp⟩ := ‹ExpChar A p›
@@ -76,26 +82,29 @@ theorem IsFlat.pCurvature_add (hc : c.IsFlat) (D E : Derivation R A A) :
       Derivation.pPow_add, hJ, hc.evalDerivation_jacobson]
     abel
 
-/-- The `p`-curvature of a flat connection is additive over finite sums of derivations. -/
+/-- The {lean}`p`-curvature of a flat connection is additive over finite sums of derivations. -/
 theorem IsFlat.pCurvature_sum (hc : c.IsFlat) {ι : Type*} (s : Finset ι)
     (D : ι → Derivation R A A) :
     c.pCurvature p (∑ i ∈ s, D i) = ∑ i ∈ s, c.pCurvature p (D i) :=
   map_sum (AddMonoidHom.mk' (c.pCurvature p) (hc.pCurvature_add p)) D s
 
-/-- For a flat connection, `∇_D` commutes with `∇_{D^[p]}` (Katz, (5.2.1)). -/
+/-- For a flat connection, $`\nabla_D` commutes with $`\nabla_{D^{[p]}}` (Katz, (5.2.1)). -/
 theorem IsFlat.commute_evalDerivation_pPow (hc : c.IsFlat) (D : Derivation R A A) :
     Commute (c.evalDerivation D) (c.evalDerivation (D.pPow p)) := by
   refine hc.commute_evalDerivation_of_lie_eq_zero ?_
   rw [← lie_skew, ← Derivation.pMap_eq_pPow (R := R) p, RestrictedLieAlgebra.pMap_lie_self,
     neg_zero]
 
-/-- For a flat connection, the `p`-curvature `ψ(D)` commutes with `∇_D` (Katz, (5.2.1)). -/
+/-- For a flat connection, the {lean}`p`-curvature $`\psi(D)` commutes with $`\nabla_D` (Katz,
+(5.2.1)).
+-/
 theorem IsFlat.commute_pCurvature_evalDerivation (hc : c.IsFlat) (D : Derivation R A A) :
     Commute ((c.pCurvature p D).restrictScalars R) (c.evalDerivation D) := by
   rw [pCurvature_restrictScalars]
   exact ((Commute.refl _).pow_left p).sub_left (hc.commute_evalDerivation_pPow p D).symm
 
-/-- For a flat connection, the `p`-curvature `ψ(D)` commutes with `∇_{D^[p]}` (Katz, (5.2.1)). -/
+/-- For a flat connection, the {lean}`p`-curvature $`\psi(D)` commutes with $`\nabla_{D^{[p]}}`
+(Katz, (5.2.1)). -/
 theorem IsFlat.commute_pCurvature_evalDerivation_pPow (hc : c.IsFlat) (D : Derivation R A A) :
     Commute ((c.pCurvature p D).restrictScalars R) (c.evalDerivation (D.pPow p)) := by
   rw [pCurvature_restrictScalars]
@@ -112,8 +121,9 @@ variable {ι : Type*} {b : Module.Basis ι A Ω[A⁄R]} {s : ι → A}
 include hs
 
 variable (c) in
-/-- Along a derivation `∂_i` dual to a basis of exact differentials, the `p`-curvature of any
-connection is the `p`-th power of the covariant derivative, since `∂_i^[p] = 0`. -/
+/-- Along a derivation $`\partial_i` dual to a basis of exact differentials, the {lean}`p`-curvature
+of any connection is the {lean}`p`-th power of the covariant derivative, since
+$`\partial_i^{[p]} = 0`. -/
 theorem pCurvature_dualDerivation_restrictScalars (p : ℕ) [Fact p.Prime] [CharP A p] (i : ι) :
     (c.pCurvature p (b.dualDerivation i)).restrictScalars R =
       c.evalDerivation (b.dualDerivation i) ^ p := by
@@ -121,15 +131,15 @@ theorem pCurvature_dualDerivation_restrictScalars (p : ℕ) [Fact p.Prime] [Char
 
 variable (p : ℕ) [ExpChar A p]
 
-/-- **The `p`-curvature in coordinates** (Katz, (5.4.3)–(5.4.4)). If `Ω[A⁄R]` has a finite basis
-of exact differentials `ds_i` with dual derivations `∂_i`, the `p`-curvature of a flat connection
-is `ψ(D) = ∑ i, D(s_i)^p • ψ(∂_i)`. -/
+/-- *The {lean}`p`-curvature in coordinates* (Katz, (5.4.3)–(5.4.4)). If {lean}`Ω[A⁄R]` has a finite
+basis of exact differentials $`ds_i` with dual derivations $`\partial_i`, the {lean}`p`-curvature of
+a flat connection is $`\psi(D) = \sum_i D(s_i)^p \cdot \psi(\partial_i)`. -/
 theorem IsFlat.pCurvature_eq_sum_smul [Fintype ι] (hc : c.IsFlat) (D : Derivation R A A) :
     c.pCurvature p D = ∑ i, D (s i) ^ p • c.pCurvature p (b.dualDerivation i) := by
   conv_lhs => rw [← Module.Basis.sum_smul_dualDerivation hs D]
   simp only [hc.pCurvature_sum p, pCurvature_smul]
 
-/-- The `p`-curvatures of a flat connection along two coordinate derivations commute. -/
+/-- The {lean}`p`-curvatures of a flat connection along two coordinate derivations commute. -/
 theorem IsFlat.commute_pCurvature_dualDerivation (hc : c.IsFlat) (i j : ι) :
     Commute (c.pCurvature p (b.dualDerivation i)) (c.pCurvature p (b.dualDerivation j)) := by
   obtain _ | ⟨hp⟩ := ‹ExpChar A p›
@@ -142,8 +152,9 @@ theorem IsFlat.commute_pCurvature_dualDerivation (hc : c.IsFlat) (i j : ι) :
     exact ((hc.commute_evalDerivation_of_lie_eq_zero
       (Module.Basis.lie_dualDerivation_eq_zero hs i j)).pow_pow p p).eq
 
-/-- **The values of the `p`-curvature commute** (Katz, (5.2.2)). If `Ω[A⁄R]` has a finite basis of
-exact differentials, the `p`-curvatures of a flat connection along any two derivations commute. -/
+/-- *The values of the {lean}`p`-curvature commute* (Katz, (5.2.2)). If {lean}`Ω[A⁄R]` has a finite
+basis of exact differentials, the {lean}`p`-curvatures of a flat connection along any two
+derivations commute. -/
 theorem IsFlat.commute_pCurvature [Finite ι] (hc : c.IsFlat) (D E : Derivation R A A) :
     Commute (c.pCurvature p D) (c.pCurvature p E) := by
   cases nonempty_fintype ι
@@ -151,7 +162,7 @@ theorem IsFlat.commute_pCurvature [Finite ι] (hc : c.IsFlat) (D E : Derivation 
   exact Commute.sum_left _ _ _ fun i _ ↦ Commute.sum_right _ _ _ fun j _ ↦
     ((hc.commute_pCurvature_dualDerivation hs p i j).smul_left _).smul_right _
 
-/-- The `p`-curvature of a flat connection along a coordinate derivation is horizontal. -/
+/-- The {lean}`p`-curvature of a flat connection along a coordinate derivation is horizontal. -/
 theorem IsFlat.commute_evalDerivation_pCurvature_dualDerivation [Finite ι] (hc : c.IsFlat)
     (E : Derivation R A A) (i : ι) :
     Commute (c.evalDerivation E) ((c.pCurvature p (b.dualDerivation i)).restrictScalars R) := by
@@ -173,9 +184,9 @@ theorem IsFlat.commute_evalDerivation_pCurvature_dualDerivation [Finite ι] (hc 
     simp only [mul_apply_eq_comp, map_smul, LinearMap.smul_apply,
       LinearMap.restrictScalars_apply, h]
 
-/-- **The `p`-curvature is horizontal** (Katz, (5.2.3)). If `Ω[A⁄R]` has a finite basis of exact
-differentials, the `p`-curvature `ψ(D)` of a flat connection commutes with every covariant
-derivative `∇_E`. -/
+/-- *The {lean}`p`-curvature is horizontal* (Katz, (5.2.3)). If {lean}`Ω[A⁄R]` has a finite basis of
+exact differentials, the {lean}`p`-curvature $`\psi(D)` of a flat connection commutes with every
+covariant derivative $`\nabla_E`. -/
 theorem IsFlat.commute_evalDerivation_pCurvature [Finite ι] (hc : c.IsFlat)
     (D E : Derivation R A A) :
     Commute (c.evalDerivation E) ((c.pCurvature p D).restrictScalars R) := by

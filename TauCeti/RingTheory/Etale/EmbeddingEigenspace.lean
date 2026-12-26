@@ -7,34 +7,38 @@ module
 
 public import TauCeti.RingTheory.Idempotents.Eigenspace
 public import TauCeti.RingTheory.TotallySplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedding eigenspaces over a splitting field
 
-Suppose a commutative algebra `A` over `K` becomes a finite product over a splitting field
-`Ω`. Let `T` be a commutative `Ω`-algebra with a compatible `K`-algebra structure. Every
-module over `T ⊗[K] A` is the internal direct sum over `T` of the joint eigenspaces indexed
-by the `K`-algebra maps `φ : A →ₐ[K] Ω`. The summand at `φ` consists of vectors on which
-`1 ⊗ a` acts by the image of `φ a` in `T`. This applies in particular to finite separable
-extensions and to finite étale algebras over a separably closed extension.
+Suppose a commutative algebra $`A` over $`K` becomes a finite product over a splitting field
+$`\Omega`. Let $`T` be a commutative $`\Omega`-algebra with a compatible $`K`-algebra structure.
+Every module over $`T \otimes_{K} A` is the internal direct sum over $`T` of the joint eigenspaces
+indexed by the $`K`-algebra maps $`\varphi` from $`A` to $`\Omega`. The summand at $`\varphi`
+consists of vectors on which $`1 \otimes a` acts by the image of $`\varphi a` in $`T`. This applies
+in particular to finite separable extensions and to finite étale algebras over a separably closed
+extension.
 
 The decomposition is induced by the coordinate idempotents of the split algebra. This gives
 the embedding components of a scalar-extended module along with their projections.
 The coordinate idempotents themselves are compatible with scalar maps and automorphisms
-by `TauCeti.Algebra.IsFiniteSplit.map_tensorProductEquivPiBaseChange_symm_single_one`.
+by {name}`TauCeti.Algebra.IsFiniteSplit.map_tensorProductEquivPiBaseChange_symm_single_one`.
 
 ## Main results
 
-* `TauCeti.Algebra.IsFiniteSplit.jointEigenspace_liftEquivRight_eq_smul_top` computes the
+* {forward}`TauCeti.Algebra.IsFiniteSplit.jointEigenspace_liftEquivRight_eq_smul_top` computes the
   summand cut out by a coordinate idempotent.
-* `TauCeti.Algebra.IsFiniteSplit.isInternal_jointEigenspace_liftEquivRight` gives the internal
-  direct sum.
-* `coe_ofBijective_coeLinearMap_symm_apply_jointEigenspace_liftEquivRight`
+* {forward}`TauCeti.Algebra.IsFiniteSplit.isInternal_jointEigenspace_liftEquivRight` gives the
+  internal direct sum.
+* {forward (full := TauCeti.Algebra.IsFiniteSplit.coe_ofBijective_coeLinearMap_symm_apply_jointEigenspace_liftEquivRight)}`coe_ofBijective_coeLinearMap_symm_apply_jointEigenspace_liftEquivRight`
   computes an embedding component by the corresponding coordinate idempotent.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), §2.1, proof of Lemma 2.1.
 -/
 
@@ -52,8 +56,8 @@ variable {K Ω A T : Type*} [CommRing K] [Field Ω] [CommRing A] [CommRing T]
 variable {M : Type*} [AddCommMonoid M] [Module T M] [Module (T ⊗[K] A) M]
   [IsScalarTower T (T ⊗[K] A) M]
 
-/-- The embedding eigenspace over `T` is the image of the corresponding coordinate idempotent
-of `T ⊗[K] A`. -/
+/-- The embedding eigenspace over {lean}`T` is the image of the corresponding coordinate idempotent
+of $`T \otimes_{K} A`. -/
 theorem jointEigenspace_liftEquivRight_eq_smul_top [DecidableEq (A →ₐ[K] Ω)]
     (φ : A →ₐ[K] Ω) :
     (liftEquivRight K T A T ((IsScalarTower.toAlgHom K Ω T).comp φ)).jointEigenspace T M =
@@ -62,8 +66,8 @@ theorem jointEigenspace_liftEquivRight_eq_smul_top [DecidableEq (A →ₐ[K] Ω)
   rw [← evalAlgHom_comp_tensorProductEquivPiBaseChange]
   exact (tensorProductEquivPiBaseChange K Ω A T).jointEigenspace_evalAlgHom_comp_eq_smul_top φ
 
-/-- For a module over `T ⊗[K] A`, the embedding eigenspaces form an internal direct sum over
-`T`, acting by restriction along the algebra map `T → T ⊗[K] A`. -/
+/-- For a module over $`T \otimes_{K} A`, the embedding eigenspaces form an internal direct sum over
+{lean}`T`, acting by restriction along the algebra map $`T \to T \otimes_{K} A`. -/
 theorem isInternal_jointEigenspace_liftEquivRight [DecidableEq (A →ₐ[K] Ω)] :
     DirectSum.IsInternal (fun φ : A →ₐ[K] Ω ↦
       (liftEquivRight K T A T ((IsScalarTower.toAlgHom K Ω T).comp φ)).jointEigenspace T M) := by
@@ -71,7 +75,7 @@ theorem isInternal_jointEigenspace_liftEquivRight [DecidableEq (A →ₐ[K] Ω)]
   simp_rw [← evalAlgHom_comp_tensorProductEquivPiBaseChange]
   exact (tensorProductEquivPiBaseChange K Ω A T).isInternal_jointEigenspace_evalAlgHom_comp
 
-/-- The component at `φ` in the embedding eigenspace decomposition is the action of its
+/-- The component at {lean}`φ` in the embedding eigenspace decomposition is the action of its
 coordinate idempotent. -/
 @[simp↓]
 theorem coe_ofBijective_coeLinearMap_symm_apply_jointEigenspace_liftEquivRight

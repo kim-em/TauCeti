@@ -10,82 +10,96 @@ public import TauCeti.RingTheory.DisplayFrame.Relative.Window
 import TauCeti.LinearAlgebra.Dual.FiniteProjective
 import TauCeti.LinearAlgebra.Projection
 import TauCeti.RingTheory.Spectrum.Prime.Rank.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual windows
 
-Let `(S, I, σ, σ₁)` be an `O`-frame with frame constant `θ` and `(P, Q, F, F₁)` a window over it.
-The *dual window* (`TauCeti.RelativeDisplayFrame.Window.dual`) has the module
-`P^* = Hom_S(P, S)`, the dual filtration `Q^∨ = {φ | φ Q ⊆ I}` (`Submodule.dualFiltration`), and
-the Frobenius `F^∨` and divided Frobenius `F₁^∨` determined by
+Let $`(S, I, \sigma, \sigma_1)` be an $`O`-frame with frame constant $`\theta` and $`(P, Q, F, F_1)`
+a window over it. The _dual window_ ({forward}`TauCeti.RelativeDisplayFrame.Window.dual`) has the
+module $`P^* = \operatorname{Hom}_S(P, S)`, the dual filtration
+$`Q^\vee = \{\varphi \mid \varphi(Q) \subseteq I\}` ({name}`Submodule.dualFiltration`), and the
+Frobenius $`F^\vee` and divided Frobenius $`F_1^\vee` determined by
 
-`(F^∨ φ) (F₁ x) = σ (φ x)` and `(F₁^∨ φ) (F₁ x) = σ₁ (φ x)` for `x ∈ Q`,
+$`(F^\vee \varphi)(F_1(x)) = \sigma(\varphi(x))` and
+$`(F_1^\vee \varphi)(F_1(x)) = \sigma_1(\varphi(x))` for $`x \in Q`,
 
-so that the evaluation pairing `P^* × P → S` is a pairing of windows; it then also satisfies
-`(F₁^∨ φ) (F x) = σ (φ x)` and `(F^∨ φ) (F x) = θ σ (φ x)`. These identities are the definition of
-the dual window of Ahsendorf–Cheng–Zink and Mihatsch, which is given there through a normal
-decomposition. A normal decomposition `P = L ⊕ T`, `Q = L ⊕ I T` gives the normal decomposition
-`P^* = L^⊥ ⊕ T^⊥`, `Q^∨ = L^⊥ ⊕ I T^⊥` (`Submodule.NormalDecomposition.dual`), in which `L^⊥` is
-the dual of `T` and `T^⊥` the dual of `L` (`Submodule.dualAnnihilatorEquivOfIsCompl`). Over the
-Witt `O`-frame, the relative dual of a biformal strict formal `O`-module is defined through the
-dual of its `O`-display (Mihatsch, Definition 11.6).
+so that the evaluation pairing $`P^* \times P \to S` is a pairing of windows; it then also satisfies
+$`(F_1^\vee \varphi)(F(x)) = \sigma(\varphi(x))` and
+$`(F^\vee \varphi)(F(x)) = \theta \sigma(\varphi(x))`. These identities are the definition of the
+dual window of Ahsendorf–Cheng–Zink and Mihatsch, which is given there through a normal
+decomposition. A normal decomposition $`P = L \oplus T`, $`Q = L \oplus I T` gives the normal
+decomposition $`P^* = L^\perp \oplus T^\perp`, $`Q^\vee = L^\perp \oplus I T^\perp`
+({name}`Submodule.NormalDecomposition.dual`), in which $`L^\perp` is the dual of $`T` and $`T^\perp`
+the dual of $`L` ({name}`Submodule.dualAnnihilatorEquivOfIsCompl`). Over the Witt $`O`-frame, the
+relative dual of a biformal strict formal $`O`-module is defined through the dual of its
+$`O`-display (Mihatsch, Definition 11.6).
 
-The existence of `F^∨ φ` rests on the normal coordinates of the Frobenius: for a normal
-decomposition, the `σ`-semilinear map `Ψ : P → P` equal to `F₁` on `L` and to `F` on `T`
-(`TauCeti.RelativeDisplayFrame.Window.normalFrobenius`) has image generating `P`, so its
-linearization `S ⊗_σ P → P` is a surjection of finite projective modules. These have the same
-rank at every maximal ideal `𝔪`, because `σ⁻¹ 𝔪 = 𝔪` (`π ∈ 𝔪` and `σ s ≡ s ^ q` modulo `π`), so the
-linearization is an isomorphism, and every `σ`-semilinear map out of `P` factors uniquely through
-`Ψ` (`TauCeti.RelativeDisplayFrame.Window.existsUnique_comp_normalFrobenius`). In these coordinates
-`F^∨ φ ∘ Ψ` is `x ↦ σ (φ (π_L x)) + θ σ (φ (π_T x))` and, for `φ ∈ Q^∨`, `F₁^∨ φ ∘ Ψ` is
-`x ↦ σ₁ (φ (π_L x)) + σ (φ (π_T x))`.
+The existence of $`F^\vee \varphi` rests on the normal coordinates of the Frobenius: for a normal
+decomposition, the $`\sigma`-semilinear map $`\Psi : P \to P` equal to $`F_1` on $`L` and to $`F` on
+$`T` ({forward}`TauCeti.RelativeDisplayFrame.Window.normalFrobenius`) has image generating $`P`, so
+its linearization $`S \otimes_\sigma P \to P` is a surjection of finite projective modules. These
+have the same rank at every maximal ideal $`\mathfrak{m}`, because
+$`\sigma^{-1} \mathfrak{m} = \mathfrak{m}` ($`\pi \in \mathfrak{m}` and $`\sigma s \equiv s^q`
+modulo $`\pi`), so the linearization is an isomorphism, and every $`\sigma`-semilinear map out of
+$`P` factors uniquely through $`\Psi`
+({forward}`TauCeti.RelativeDisplayFrame.Window.existsUnique_comp_normalFrobenius`). In these
+coordinates $`F^\vee \varphi \circ \Psi` is
+$`x \mapsto \sigma(\varphi(\pi_L(x))) + \theta \sigma(\varphi(\pi_T(x)))` and, for
+$`\varphi \in Q^\vee`, $`F_1^\vee \varphi \circ \Psi` is
+$`x \mapsto \sigma_1(\varphi(\pi_L(x))) + \sigma(\varphi(\pi_T(x)))`.
 
-The dual is reflexive: evaluation `P → P^{**}` is an isomorphism of windows from a window to its
-double dual (`TauCeti.RelativeDisplayFrame.Window.toDualDual`, with inverse
-`TauCeti.RelativeDisplayFrame.Window.ofDualDual`). On filtrations it rests on
-`Q = {x | φ x ∈ I for all φ ∈ Q^∨}`
-(`Submodule.NormalDecomposition.mem_iff_forall_mem_dualFiltration`).
+The dual is reflexive: evaluation $`P \to P^{\cdot\cdot}` is an isomorphism of windows from a window
+to its double dual ({forward}`TauCeti.RelativeDisplayFrame.Window.toDualDual`, with inverse
+{forward}`TauCeti.RelativeDisplayFrame.Window.ofDualDual`). On filtrations it rests on
+$`Q = \{x \mid \varphi(x) \in I \text{ for all } \varphi \in Q^\vee\}`
+({name}`Submodule.NormalDecomposition.mem_iff_forall_mem_dualFiltration`).
 
-For the frame `(S, I, σ, σ₁)` viewed as a window over itself, `P = S` and `Q = I`, the dual has
-filtration `Q^∨ = P^*` (`Submodule.dualFiltration_eq_top`, which `simp` applies), so duality
-exchanges `P / Q = S / I` and `P / Q = 0`.
+For the frame $`(S, I, \sigma, \sigma_1)` viewed as a window over itself, $`P = S` and $`Q = I`, the
+dual has filtration $`Q^\vee = P^*` ({name}`Submodule.dualFiltration_eq_top`, which {tactic}`simp`
+applies), so duality exchanges $`P / Q = S / I` and $`P / Q = 0`.
 
 ## Main definitions
 
-* `TauCeti.RelativeDisplayFrame.Window.normalFrobenius`: the map `Ψ` of a normal decomposition.
-* `TauCeti.RelativeDisplayFrame.Window.normalFrobeniusLift`: the factorization of a `σ`-semilinear
-  map through `Ψ`.
-* `TauCeti.RelativeDisplayFrame.Window.dualFrobenius`,
-  `TauCeti.RelativeDisplayFrame.Window.dualDivFrobenius`: the operators `F^∨` and `F₁^∨`.
-* `TauCeti.RelativeDisplayFrame.Window.dual`: the dual window.
-* `TauCeti.RelativeDisplayFrame.Window.toDualDual`,
-  `TauCeti.RelativeDisplayFrame.Window.ofDualDual`: the biduality isomorphism and its inverse, as
-  homomorphisms of windows.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.normalFrobenius`: the map $`\Psi` of a normal
+  decomposition.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.normalFrobeniusLift`: the factorization of a
+  $`\sigma`-semilinear map through $`\Psi`.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.dualFrobenius`,
+  {forward}`TauCeti.RelativeDisplayFrame.Window.dualDivFrobenius`: the operators $`F^\vee` and
+  $`F_1^\vee`.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.dual`: the dual window.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.toDualDual`,
+  {forward}`TauCeti.RelativeDisplayFrame.Window.ofDualDual`: the biduality isomorphism and its
+  inverse, as homomorphisms of windows.
 
 ## Main results
 
-* `TauCeti.RelativeDisplayFrame.Window.existsUnique_comp_normalFrobenius`: the linearization of `Ψ`
-  is an isomorphism, as a unique factorization property.
-* `TauCeti.RelativeDisplayFrame.Window.dualFrobenius_apply_divFrobenius`,
-  `TauCeti.RelativeDisplayFrame.Window.dualDivFrobenius_apply_divFrobenius`,
-  `TauCeti.RelativeDisplayFrame.Window.dualFrobenius_apply_frobenius`,
-  `TauCeti.RelativeDisplayFrame.Window.dualDivFrobenius_apply_frobenius`: the evaluation pairing is
-  a pairing of windows.
-* `TauCeti.RelativeDisplayFrame.Window.span_range_dualDivFrobenius`: the image of `F₁^∨` generates
-  `P^*`.
-* `TauCeti.RelativeDisplayFrame.Window.eq_dual`: the dual window is the only window structure on
-  `(P^*, Q^∨)` whose divided Frobenius satisfies `(F₁^∨ φ) (F₁ x) = σ₁ (φ x)`.
-* `TauCeti.RelativeDisplayFrame.Window.ofDualDual_comp_toDualDual`,
-  `TauCeti.RelativeDisplayFrame.Window.toDualDual_comp_ofDualDual`: biduality.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.existsUnique_comp_normalFrobenius`: the
+  linearization of $`\Psi` is an isomorphism, as a unique factorization property.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.dualFrobenius_apply_divFrobenius`,
+  {forward}`TauCeti.RelativeDisplayFrame.Window.dualDivFrobenius_apply_divFrobenius`,
+  {forward}`TauCeti.RelativeDisplayFrame.Window.dualFrobenius_apply_frobenius`,
+  {forward}`TauCeti.RelativeDisplayFrame.Window.dualDivFrobenius_apply_frobenius`: the evaluation
+  pairing is a pairing of windows.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.span_range_dualDivFrobenius`: the image of
+  $`F_1^\vee` generates $`P^*`.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.eq_dual`: the dual window is the only window
+  structure on $`(P^*, Q^\vee)` whose divided Frobenius satisfies
+  $`(F_1^\vee \varphi)(F_1(x)) = \sigma_1(\varphi(x))`.
+* {forward}`TauCeti.RelativeDisplayFrame.Window.ofDualDual_comp_toDualDual`,
+  {forward}`TauCeti.RelativeDisplayFrame.Window.toDualDual_comp_ofDualDual`: biduality.
 
 ## References
 
-* T. Ahsendorf, C. Cheng and T. Zink, *`O`-displays and `π`-divisible formal `O`-modules*,
+* T. Ahsendorf, C. Cheng and T. Zink, _$`O`-displays and $`\pi`-divisible formal $`O`-modules_,
   J. Algebra 457 (2016), §3.
-* A. Mihatsch, *Relative unitary RZ-spaces and the arithmetic fundamental lemma*,
+* A. Mihatsch, _Relative unitary RZ-spaces and the arithmetic fundamental lemma_,
   [arXiv:1611.06520v2](https://arxiv.org/pdf/1611.06520v2), Part III, §11.1, Definition 11.6,
   Lemma 11.2 and Remark 11.11, pp. 42–43.
-* E. Lau, *Frames and finite group schemes over complete regular local rings*, Doc. Math. 15
+* E. Lau, _Frames and finite group schemes over complete regular local rings_, Doc. Math. 15
   (2010), §2, for the normal coordinates of windows over frames.
 -/
 
@@ -111,27 +125,30 @@ section NormalFrobenius
 
 variable (D : W.submodule.NormalDecomposition I)
 
-/-- The `σ`-semilinear map `Ψ : P → P` of a normal decomposition `P = L ⊕ T`, `Q = L ⊕ I T`: the
-divided Frobenius `F₁` on `L` and the Frobenius `F` on `T`. Every `σ`-semilinear map out of `P`
-factors uniquely through it (`TauCeti.RelativeDisplayFrame.Window.normalFrobeniusLift`): its
-linearization `S ⊗_σ P → P` is an isomorphism. -/
+/-- The $`\sigma`-semilinear map $`\Psi : P \to P` of a normal decomposition $`P = L \oplus T`,
+$`Q = L \oplus I T`: the divided Frobenius $`F_1` on $`L` and the Frobenius {lean}`F` on $`T`. Every
+$`\sigma`-semilinear map out of {lean}`P` factors uniquely through it
+({forward}`TauCeti.RelativeDisplayFrame.Window.normalFrobeniusLift`): its linearization
+$`S \otimes_\sigma P \to P` is an isomorphism. -/
 noncomputable def normalFrobenius : P →ₛₗ[(F.frobenius : S →+* S)] P :=
   W.divFrobenius ∘ₛₗ (Submodule.inclusion D.L_le ∘ₗ D.L.projectionOnto D.T D.isCompl) +
     W.frobenius ∘ₛₗ D.T.projection D.L D.isCompl.symm
 
-/-- `Ψ x = F₁ (π_L x) + F (π_T x)` for the projections `π_L` and `π_T` of `P = L ⊕ T`. -/
+/-- $`\Psi(x) = F_1(\pi_L(x)) + F(\pi_T(x))` for the projections $`\pi_L` and $`\pi_T` of
+$`P = L \oplus T`.
+-/
 theorem normalFrobenius_apply (x : P) :
     W.normalFrobenius D x = W.divFrobenius ⟨D.L.projection D.T D.isCompl x,
       D.L_le (projection_apply_mem _ x)⟩ + W.frobenius (D.T.projection D.L D.isCompl.symm x) :=
   (rfl)
 
-/-- `Ψ` is the divided Frobenius on `L`. -/
+/-- $`\Psi` is the divided Frobenius on $`L`. -/
 theorem normalFrobenius_of_mem_L {x : P} (hx : x ∈ D.L) :
     W.normalFrobenius D x = W.divFrobenius ⟨x, D.L_le hx⟩ := by
   simp [normalFrobenius_apply, projection_apply_of_mem_left D.isCompl hx,
     projection_apply_of_mem_right D.isCompl.symm hx]
 
-/-- `Ψ` is the Frobenius on `T`. -/
+/-- $`\Psi` is the Frobenius on $`T`. -/
 theorem normalFrobenius_of_mem_T {x : P} (hx : x ∈ D.T) :
     W.normalFrobenius D x = W.frobenius x := by
   have h0 : D.L.projection D.T D.isCompl x = 0 := projection_apply_of_mem_right D.isCompl hx
@@ -139,14 +156,15 @@ theorem normalFrobenius_of_mem_T {x : P} (hx : x ∈ D.T) :
   rw [add_eq_right, ← W.divFrobenius.map_zero]
   exact congrArg W.divFrobenius (Subtype.ext h0)
 
-/-- The divided Frobenius of `a t`, for `a ∈ I` and `t ∈ T`, is `σ₁ a • Ψ t`. -/
+/-- The divided Frobenius of $`a t`, for $`a \in I` and $`t \in T`, is $`\sigma_1 a \cdot \Psi t`.
+-/
 theorem divFrobenius_smul_of_mem_T {a : S} (ha : a ∈ I) {t : P} (ht : t ∈ D.T)
     (h : a • t ∈ W.submodule) :
     W.divFrobenius ⟨a • t, h⟩ = F.divFrobenius ⟨a, ha⟩ • W.normalFrobenius D t := by
   rw [W.normalFrobenius_of_mem_T D ht]
   exact W.divFrobenius_smul ⟨a, ha⟩ t h
 
-/-- The image of `Ψ` generates `P`, as the image of the divided Frobenius does. -/
+/-- The image of $`\Psi` generates {lean}`P`, as the image of the divided Frobenius does. -/
 theorem span_range_normalFrobenius : span S (Set.range (W.normalFrobenius D)) = ⊤ := by
   set N := span S (Set.range (W.normalFrobenius D))
   have key : N.mkQ ∘ₛₗ W.divFrobenius = 0 := by
@@ -161,8 +179,9 @@ theorem span_range_normalFrobenius : span S (Set.range (W.normalFrobenius D)) = 
   rintro _ ⟨x, rfl⟩
   simpa using LinearMap.congr_fun key x
 
-/-- Every `σ`-semilinear map `g` out of `P` factors uniquely as `h ∘ Ψ` with `h` linear; that is,
-the linearization `S ⊗_σ P → P` of `Ψ` is an isomorphism. -/
+/-- Every $`\sigma`-semilinear map {lean}`g` out of {lean}`P` factors uniquely as $`h \circ \Psi`
+with $`h` linear; that is, the linearization $`S \otimes_\sigma P \to P` of $`\Psi` is an
+isomorphism. -/
 theorem existsUnique_comp_normalFrobenius {M : Type w'} [AddCommMonoid M] [Module S M]
     (g : P →ₛₗ[(F.frobenius : S →+* S)] M) :
     ∃! h : P →ₗ[S] M, h ∘ₛₗ W.normalFrobenius D = g := by
@@ -176,8 +195,8 @@ theorem existsUnique_comp_normalFrobenius {M : Type w'} [AddCommMonoid M] [Modul
   ext1
   exact (F.comap_frobenius_eq m).symm
 
-/-- The factorization of a `σ`-semilinear map `g` out of `P` through `Ψ`: the unique linear map
-with `normalFrobeniusLift D g (Ψ x) = g x`. -/
+/-- The factorization of a $`\sigma`-semilinear map {lean}`g` out of {lean}`P` through $`\Psi`: the
+unique linear map with $`\operatorname{normalFrobeniusLift}(D, g)(\Psi(x)) = g(x)`. -/
 noncomputable def normalFrobeniusLift {M : Type w'} [AddCommMonoid M] [Module S M]
     (g : P →ₛₗ[(F.frobenius : S →+* S)] M) : P →ₗ[S] M :=
   (W.existsUnique_comp_normalFrobenius D g).exists.choose
@@ -188,7 +207,7 @@ theorem normalFrobeniusLift_normalFrobenius {M : Type w'} [AddCommMonoid M] [Mod
     W.normalFrobeniusLift D g (W.normalFrobenius D x) = g x :=
   LinearMap.congr_fun (W.existsUnique_comp_normalFrobenius D g).exists.choose_spec x
 
-/-- Linear maps out of `P` agreeing on the image of `Ψ` are equal. -/
+/-- Linear maps out of {lean}`P` agreeing on the image of $`\Psi` are equal. -/
 theorem linearMap_ext_normalFrobenius {M : Type w'} [AddCommMonoid M] [Module S M]
     {h h' : P →ₗ[S] M} (hh : ∀ x, h (W.normalFrobenius D x) = h' (W.normalFrobenius D x)) :
     h = h' :=
@@ -200,8 +219,9 @@ end NormalFrobenius
 
 section Dual
 
-/-- For `φ ∈ P^*` there is a functional `g` with `g (F₁ x) = σ (φ x)` for `x ∈ Q`: in normal
-coordinates `g ∘ Ψ` is `x ↦ σ (φ (π_L x)) + θ σ (φ (π_T x))`. -/
+/-- For $`\varphi \in P^*` there is a functional $`g` with $`g(F_1(x)) = \sigma(\varphi(x))` for
+$`x \in Q`: in normal coordinates $`g \circ \Psi` is
+$`x \mapsto \sigma(\varphi(\pi_L(x))) + \theta \sigma(\varphi(\pi_T(x)))`. -/
 private theorem exists_dualFrobenius (φ : Dual S P) :
     ∃ g : Dual S P, ∀ x : W.submodule, g (W.divFrobenius x) = F.frobenius (φ x) := by
   obtain ⟨D⟩ := W.nonempty_normalDecomposition
@@ -221,8 +241,9 @@ private theorem exists_dualFrobenius (φ : Dual S P) :
       ring
   exact ⟨g, fun x ↦ LinearMap.congr_fun key x⟩
 
-/-- For `φ ∈ Q^∨` there is a functional `g` with `g (F₁ x) = σ₁ (φ x)` for `x ∈ Q`: in normal
-coordinates `g ∘ Ψ` is `x ↦ σ₁ (φ (π_L x)) + σ (φ (π_T x))`. -/
+/-- For $`\varphi \in Q^\vee` there is a functional $`g` with $`g(F_1(x)) = \sigma_1(\varphi(x))`
+for $`x \in Q`: in normal coordinates $`g \circ \Psi` is
+$`x \mapsto \sigma_1(\varphi(\pi_L(x))) + \sigma(\varphi(\pi_T(x)))`. -/
 private theorem exists_dualDivFrobenius (φ : W.submodule.dualFiltration I) :
     ∃ g : Dual S P, ∀ x : W.submodule,
       g (W.divFrobenius x) =
@@ -258,9 +279,9 @@ private theorem exists_dualDivFrobenius (φ : W.submodule.dualFiltration I) :
       ring
   exact ⟨g, fun x ↦ (LinearMap.congr_fun key x).trans (congrArg F.divFrobenius (hφQ x))⟩
 
-/-- The Frobenius `F^∨` of the dual window, on `P^* = Hom_S(P, S)`: the `σ`-semilinear map with
-`(F^∨ φ) (F₁ x) = σ (φ x)` for `x ∈ Q`
-(`TauCeti.RelativeDisplayFrame.Window.dualFrobenius_apply_divFrobenius`). -/
+/-- The Frobenius $`F^\vee` of the dual window, on $`P^* = \operatorname{Hom}_S(P, S)`: the
+$`\sigma`-semilinear map with $`(F^\vee \varphi)(F_1(x)) = \sigma(\varphi(x))` for $`x \in Q`
+({forward}`TauCeti.RelativeDisplayFrame.Window.dualFrobenius_apply_divFrobenius`). -/
 noncomputable def dualFrobenius : Dual S P →ₛₗ[(F.frobenius : S →+* S)] Dual S P where
   toFun φ := (W.exists_dualFrobenius φ).choose
   -- the left sides are rewritten by `rw`: their coercion is at `P →ₗ[S] S` rather than at
@@ -274,15 +295,17 @@ noncomputable def dualFrobenius : Dual S P →ₛₗ[(F.frobenius : S →+* S)] 
     rw [hs]
     simp only [LinearMap.smul_apply, hs, smul_eq_mul, map_mul, AlgHom.coe_toRingHom]
 
-/-- `(F^∨ φ) (F₁ x) = σ (φ x)` for `x ∈ Q`; this determines `F^∨ φ`. -/
+/-- $`(F^\vee \varphi)(F_1(x)) = \sigma(\varphi(x))` for $`x \in Q`; this determines
+$`F^\vee \varphi`. -/
 @[simp]
 theorem dualFrobenius_apply_divFrobenius (φ : Dual S P) (x : W.submodule) :
     W.dualFrobenius φ (W.divFrobenius x) = F.frobenius (φ x) :=
   (W.exists_dualFrobenius φ).choose_spec x
 
-/-- The divided Frobenius `F₁^∨` of the dual window, on the dual filtration
-`Q^∨ = {φ | φ Q ⊆ I}`: the `σ`-semilinear map with `(F₁^∨ φ) (F₁ x) = σ₁ (φ x)` for `x ∈ Q`
-(`TauCeti.RelativeDisplayFrame.Window.dualDivFrobenius_apply_divFrobenius`). -/
+/-- The divided Frobenius $`F_1^\vee` of the dual window, on the dual filtration
+$`Q^\vee = \{\varphi \mid \varphi(Q) \subseteq I\}`: the $`\sigma`-semilinear map with
+$`(F_1^\vee \varphi)(F_1(x)) = \sigma_1(\varphi(x))` for $`x \in Q`
+({forward}`TauCeti.RelativeDisplayFrame.Window.dualDivFrobenius_apply_divFrobenius`). -/
 noncomputable def dualDivFrobenius :
     W.submodule.dualFiltration I →ₛₗ[(F.frobenius : S →+* S)] Dual S P where
   toFun φ := (W.exists_dualDivFrobenius φ).choose
@@ -296,7 +319,8 @@ noncomputable def dualDivFrobenius :
       (W.exists_dualDivFrobenius φ).choose_spec]
     exact (congrArg F.divFrobenius (Subtype.ext (by simp))).trans (F.divFrobenius_smul c _)
 
-/-- `(F₁^∨ φ) (F₁ x) = σ₁ (φ x)` for `φ ∈ Q^∨` and `x ∈ Q`; this determines `F₁^∨ φ`. -/
+/-- $`(F_1^\vee \varphi)(F_1(x)) = \sigma_1(\varphi(x))` for $`\varphi \in Q^\vee` and $`x \in Q`;
+this determines $`F_1^\vee \varphi`. -/
 @[simp]
 theorem dualDivFrobenius_apply_divFrobenius (φ : W.submodule.dualFiltration I)
     (x : W.submodule) :
@@ -304,7 +328,7 @@ theorem dualDivFrobenius_apply_divFrobenius (φ : W.submodule.dualFiltration I)
       F.divFrobenius ⟨(φ : Dual S P) x, mem_dualFiltration.1 φ.property x x.property⟩ :=
   (W.exists_dualDivFrobenius φ).choose_spec x
 
-/-- `(F^∨ φ) (F x) = θ σ (φ x)`, for `θ` the frame constant. -/
+/-- $`(F^\vee \varphi)(F(x)) = \theta \sigma(\varphi(x))`, for $`\theta` the frame constant. -/
 @[simp]
 theorem dualFrobenius_apply_frobenius (φ : Dual S P) (x : P) :
     W.dualFrobenius φ (W.frobenius x) = F.constant * F.frobenius (φ x) := by
@@ -314,7 +338,7 @@ theorem dualFrobenius_apply_frobenius (φ : Dual S P) (x : P) :
   simp [F.frobenius_eq_constant_mul a]
   ring
 
-/-- `(F₁^∨ φ) (F x) = σ (φ x)` for `φ ∈ Q^∨`. -/
+/-- $`(F_1^\vee \varphi)(F(x)) = \sigma(\varphi(x))` for $`\varphi \in Q^\vee`. -/
 @[simp]
 theorem dualDivFrobenius_apply_frobenius (φ : W.submodule.dualFiltration I) (x : P) :
     W.dualDivFrobenius φ (W.frobenius x) = F.frobenius ((φ : Dual S P) x) := by
@@ -324,7 +348,8 @@ theorem dualDivFrobenius_apply_frobenius (φ : W.submodule.dualFiltration I) (x 
   exact (congrArg F.divFrobenius (Subtype.ext (by simp [mul_comm]))).trans
     (F.divFrobenius_smul _ _)
 
-/-- `F₁^∨ (a φ) = σ₁ a • F^∨ φ` for `a ∈ I` and `φ ∈ P^*`. -/
+/-- $`F_1^\vee(a \varphi) = \sigma_1(a) \cdot F^\vee \varphi` for $`a \in I` and $`\varphi \in P^*`.
+-/
 theorem dualDivFrobenius_smul (a : I) (φ : Dual S P)
     (h : (a : S) • φ ∈ W.submodule.dualFiltration I) :
     W.dualDivFrobenius ⟨(a : S) • φ, h⟩ = F.divFrobenius a • W.dualFrobenius φ := by
@@ -337,7 +362,8 @@ theorem dualDivFrobenius_smul (a : I) (φ : Dual S P)
 
 variable (D : W.submodule.NormalDecomposition I)
 
-/-- In normal coordinates, `(F^∨ φ) (Ψ y) = σ (φ (π_L y)) + θ σ (φ (π_T y))`. -/
+/-- In normal coordinates,
+$`(F^\vee \varphi)(\Psi(y)) = \sigma(\varphi(\pi_L(y))) + \theta \sigma(\varphi(\pi_T(y)))`. -/
 theorem dualFrobenius_apply_normalFrobenius (φ : Dual S P) (y : P) :
     W.dualFrobenius φ (W.normalFrobenius D y) =
       F.frobenius (φ (D.L.projection D.T D.isCompl y)) +
@@ -345,7 +371,9 @@ theorem dualFrobenius_apply_normalFrobenius (φ : Dual S P) (y : P) :
   rw [normalFrobenius_apply, map_add, dualFrobenius_apply_divFrobenius,
     dualFrobenius_apply_frobenius]
 
-/-- In normal coordinates, `(F₁^∨ φ) (Ψ y) = σ₁ (φ (π_L y)) + σ (φ (π_T y))` for `φ ∈ Q^∨`. -/
+/-- In normal coordinates,
+$`(F_1^\vee \varphi)(\Psi(y)) = \sigma_1(\varphi(\pi_L(y))) + \sigma(\varphi(\pi_T(y)))` for
+$`\varphi \in Q^\vee`. -/
 theorem dualDivFrobenius_apply_normalFrobenius (φ : W.submodule.dualFiltration I) (y : P) :
     W.dualDivFrobenius φ (W.normalFrobenius D y) =
       F.divFrobenius ⟨(φ : Dual S P) (D.L.projection D.T D.isCompl y),
@@ -354,7 +382,7 @@ theorem dualDivFrobenius_apply_normalFrobenius (φ : W.submodule.dualFiltration 
   rw [normalFrobenius_apply, map_add, dualDivFrobenius_apply_divFrobenius,
     dualDivFrobenius_apply_frobenius]
 
-/-- The image of the dual divided Frobenius generates `P^*`. -/
+/-- The image of the dual divided Frobenius generates $`P^*`. -/
 theorem span_range_dualDivFrobenius : span S (Set.range W.dualDivFrobenius) = ⊤ := by
   obtain ⟨D⟩ := W.nonempty_normalDecomposition
   set N := span S (Set.range W.dualDivFrobenius)
@@ -389,12 +417,13 @@ theorem span_range_dualDivFrobenius : span S (Set.range W.dualDivFrobenius) = �
   exact eq_top_iff.2 fun ψ _ ↦ (hψ ψ) ▸
     sum_mem fun j _ ↦ N.smul_mem _ (add_mem (subset_span ⟨_, rfl⟩) (hF _))
 
-/-- **The dual window** `(P^*, Q^∨, F^∨, F₁^∨)` of a window `(P, Q, F, F₁)`: `P^* = Hom_S(P, S)`,
-`Q^∨ = {φ | φ Q ⊆ I}`, and the Frobenius and divided Frobenius characterized by
-`(F^∨ φ) (F₁ x) = σ (φ x)` and `(F₁^∨ φ) (F₁ x) = σ₁ (φ x)` for `x ∈ Q`, so that the evaluation
-pairing `P^* × P → S` is a pairing of windows. A normal decomposition `P = L ⊕ T` gives the normal
-decomposition `P^* = L^⊥ ⊕ T^⊥` of `Q^∨`, with `L^⊥ ≅ T^*` and `T^⊥ ≅ L^*`
-(`Submodule.NormalDecomposition.dual`). -/
+/-- *The dual window* $`(P^*, Q^\vee, F^\vee, F_1^\vee)` of a window $`(P, Q, F, F_1)`:
+$`P^* = \operatorname{Hom}_S(P, S)`, $`Q^\vee = \{\varphi \mid \varphi(Q) \subseteq I\}`, and the
+Frobenius and divided Frobenius characterized by $`(F^\vee \varphi)(F_1(x)) = \sigma(\varphi(x))`
+and $`(F_1^\vee \varphi)(F_1(x)) = \sigma_1(\varphi(x))` for $`x \in Q`, so that the evaluation
+pairing $`P^* \times P \to S` is a pairing of windows. A normal decomposition $`P = L \oplus T`
+gives the normal decomposition $`P^* = L^\perp \oplus T^\perp` of $`Q^\vee`, with
+$`L^\perp \cong T^*` and $`T^\perp \cong L^*` ({name}`Submodule.NormalDecomposition.dual`). -/
 noncomputable def dual : F.Window (Dual S P) where
   submodule := W.submodule.dualFiltration I
   nonempty_normalDecomposition :=
@@ -414,25 +443,26 @@ noncomputable def dual : F.Window (Dual S P) where
   divFrobenius_smul := W.dualDivFrobenius_smul
   span_range_divFrobenius := W.span_range_dualDivFrobenius
 
-/-- The filtration of the dual window is the dual filtration `Q^∨ = {φ | φ Q ⊆ I}`. -/
+/-- The filtration of the dual window is the dual filtration
+$`Q^\vee = \{\varphi \mid \varphi(Q) \subseteq I\}`. -/
 @[simp]
 theorem dual_submodule : W.dual.submodule = W.submodule.dualFiltration I :=
   (rfl)
 
-/-- The Frobenius of the dual window is `F^∨`. -/
+/-- The Frobenius of the dual window is $`F^\vee`. -/
 @[simp]
 theorem dual_frobenius : W.dual.frobenius = W.dualFrobenius :=
   (rfl)
 
-/-- The divided Frobenius of the dual window is `F₁^∨`. -/
+/-- The divided Frobenius of the dual window is $`F_1^\vee`. -/
 @[simp]
 theorem dual_divFrobenius (φ : W.dual.submodule) :
     W.dual.divFrobenius φ = W.dualDivFrobenius ⟨φ, W.dual_submodule ▸ φ.property⟩ :=
   (rfl)
 
-/-- The dual window is the only window structure on `P^*` with filtration `Q^∨` whose divided
-Frobenius pairs with `F₁` through `σ₁`, that is, `(F₁' φ) (F₁ x) = σ₁ (φ x)` for `φ ∈ Q^∨` and
-`x ∈ Q`. -/
+/-- The dual window is the only window structure on $`P^*` with filtration $`Q^\vee` whose divided
+Frobenius pairs with $`F_1` through $`\sigma_1`, that is,
+$`(F_1' \varphi)(F_1(x)) = \sigma_1(\varphi(x))` for $`\varphi \in Q^\vee` and $`x \in Q`. -/
 theorem eq_dual {W' : F.Window (Dual S P)} (hQ : W'.submodule = W.submodule.dualFiltration I)
     (h : ∀ (φ : W'.submodule) (x : W.submodule), W'.divFrobenius φ (W.divFrobenius x) =
       F.divFrobenius ⟨(φ : Dual S P) x, mem_dualFiltration.1 (hQ.le φ.property) x x.property⟩) :
@@ -446,11 +476,11 @@ end Dual
 
 section Biduality
 
-/-- **Biduality**, forward direction: the evaluation map `P → P^**` is a homomorphism from a
+/-- *Biduality*, forward direction: the evaluation map $`P \to P^{**}` is a homomorphism from a
 window to its double dual. It is an isomorphism, with inverse the homomorphism
-`TauCeti.RelativeDisplayFrame.Window.ofDualDual`
-(`TauCeti.RelativeDisplayFrame.Window.ofDualDual_comp_toDualDual`,
-`TauCeti.RelativeDisplayFrame.Window.toDualDual_comp_ofDualDual`). -/
+{forward}`TauCeti.RelativeDisplayFrame.Window.ofDualDual`
+({forward}`TauCeti.RelativeDisplayFrame.Window.ofDualDual_comp_toDualDual`,
+{forward}`TauCeti.RelativeDisplayFrame.Window.toDualDual_comp_ofDualDual`). -/
 noncomputable def toDualDual : Hom W W.dual.dual where
   toLinearMap := Dual.eval S P
   map_mem' x hx := by
@@ -460,14 +490,15 @@ noncomputable def toDualDual : Hom W W.dual.dual where
     rw [dual_divFrobenius W.dual, dualDivFrobenius_apply_divFrobenius]
     simp
 
-/-- `toDualDual` is evaluation. -/
+/-- {name}`toDualDual` is evaluation. -/
 @[simp]
 theorem toDualDual_apply (x : P) (φ : Dual S P) : W.toDualDual x φ = φ x :=
   (rfl)
 
-/-- **Biduality**, backward direction: the inverse of the evaluation map is a homomorphism from the
-double dual of a window to the window. An element `x` with `φ x ∈ I` for every `φ ∈ Q^∨` lies in
-`Q` (`Submodule.NormalDecomposition.mem_iff_forall_mem_dualFiltration`). -/
+/-- *Biduality*, backward direction: the inverse of the evaluation map is a homomorphism from the
+double dual of a window to the window. An element $`x` with $`\varphi x \in I` for every
+$`\varphi \in Q^\vee` lies in $`Q`
+({name}`Submodule.NormalDecomposition.mem_iff_forall_mem_dualFiltration`). -/
 noncomputable def ofDualDual : Hom W.dual.dual W :=
   have := W.finite
   have := W.projective
@@ -480,33 +511,34 @@ noncomputable def ofDualDual : Hom W.dual.dual W :=
       exact (W.toDualDual.map_divFrobenius _).symm.trans (congrArg W.dual.dual.divFrobenius
         (Subtype.ext ((evalEquiv S P).apply_symm_apply Φ))) }
 
-/-- `φ (ofDualDual Φ) = Φ φ`: `ofDualDual` inverts evaluation. -/
+/-- $`\varphi(\operatorname{ofDualDual}(\Phi)) = \Phi(\varphi)`: {name}`ofDualDual` inverts
+evaluation. -/
 @[simp]
 theorem apply_ofDualDual (Φ : Dual S (Dual S P)) (φ : Dual S P) : φ (W.ofDualDual Φ) = Φ φ :=
   have := W.finite
   have := W.projective
   apply_evalEquiv_symm_apply S P φ Φ
 
-/-- `ofDualDual` inverts `toDualDual`. -/
+/-- {name}`ofDualDual` inverts {name}`toDualDual`. -/
 @[simp]
 theorem ofDualDual_toDualDual (x : P) : W.ofDualDual (W.toDualDual x) = x :=
   have := W.finite
   have := W.projective
   (evalEquiv S P).symm_apply_apply x
 
-/-- `toDualDual` inverts `ofDualDual`. -/
+/-- {name}`toDualDual` inverts {name}`ofDualDual`. -/
 @[simp]
 theorem toDualDual_ofDualDual (Φ : Dual S (Dual S P)) : W.toDualDual (W.ofDualDual Φ) = Φ :=
   have := W.finite
   have := W.projective
   (evalEquiv S P).apply_symm_apply Φ
 
-/-- Biduality: `ofDualDual` is a left inverse of `toDualDual`. -/
+/-- Biduality: {name}`ofDualDual` is a left inverse of {name}`toDualDual`. -/
 @[simp]
 theorem ofDualDual_comp_toDualDual : W.ofDualDual.comp W.toDualDual = Hom.id W :=
   Hom.ext fun x ↦ by simp
 
-/-- Biduality: `ofDualDual` is a right inverse of `toDualDual`. -/
+/-- Biduality: {name}`ofDualDual` is a right inverse of {name}`toDualDual`. -/
 @[simp]
 theorem toDualDual_comp_ofDualDual : W.toDualDual.comp W.ofDualDual = Hom.id W.dual.dual :=
   Hom.ext fun Φ ↦ by simp

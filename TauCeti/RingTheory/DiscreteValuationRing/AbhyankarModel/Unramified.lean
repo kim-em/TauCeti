@@ -15,22 +15,24 @@ import TauCeti.RingTheory.Polynomial.Eisenstein.DiscreteValuationRing
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
 import TauCeti.RingTheory.RegularLocalRing.Basic
 
+set_option doc.verso true
+
 /-!
 # The Kummer base of the Abhyankar model
 
-Let `A → B` be a map of discrete valuation rings, with uniformizers `π` and `ϖ`,
-and write `π = u ϖ ^ e`. If `e` is invertible in `B` and `n = e * d ≠ 0`, the
-Kummer ring `A[t]/(t ^ n − π)` maps to the Abhyankar model by sending `t` to `x`.
+Let $`A \to B` be a map of discrete valuation rings, with uniformizers $`\pi` and $`\varpi`,
+and write $`\pi = u \varpi^e`. If $`e` is invertible in $`B` and $`n = e \cdot d \ne 0`, the
+Kummer ring $`A[t]/(t^n - \pi)` maps to the Abhyankar model by sending $`t` to $`x`.
 At every maximal ideal of the model, the maximal ideal of the Kummer ring
 generates the maximal ideal of the localization. Thus its ramification
-index is one. When the residue extension of `B/A` is algebraic separable, so is
-that of each of these localizations over the Kummer ring. If `A → B` is also essentially
+index is one. When the residue extension of $`B/A` is algebraic separable, so is
+that of each of these localizations over the Kummer ring. If $`A \to B` is also essentially
 of finite type, these localizations are formally unramified over the Kummer ring.
 
 This is the Kummer base-change computation in Abhyankar's lemma for discrete
 valuation rings, Stacks Project, Lemma 15.116.4 (Tag 0BRM). The model has already
 been identified with the normalization of the root extraction; the results here
-measure its ramification over the new base, rather than over `B`.
+measure its ramification over the new base, rather than over $`B`.
 -/
 
 public section
@@ -54,7 +56,7 @@ variable (M : Ideal (abhyankarModel ϖ u e d)) [M.IsMaximal]
 
 include hϖ hu in
 /-- The maximal ideal of the Kummer ring generates the maximal ideal at every maximal
-localization of the Abhyankar model. No separability of the residue extension of `B/A`
+localization of the Abhyankar model. No separability of the residue extension of $`B/A`
 is needed for this assertion. -/
 theorem map_maximalIdeal_abhyankarModelKummerHom :
     letI := standardTameCover_isLocalRing
@@ -86,7 +88,7 @@ theorem isLocalHom_abhyankarModelKummerHom :
     (map_maximalIdeal_abhyankarModelKummerHom hπ hϖ hu he hd hπB M).le
 
 include hπ hϖ hu he hd in
-/-- After adjoining an `e * d`-th root of `π`, every maximal localization of the
+/-- After adjoining an $`e \cdot d`-th root of {lean}`π`, every maximal localization of the
 Abhyankar model has ramification index one over the Kummer base. -/
 theorem ramificationIdx_abhyankarModelKummerHom :
     letI := standardTameCover_isLocalRing
@@ -162,8 +164,8 @@ theorem isSeparable_abhyankarModelKummerHom
 
 include hπ hϖ hu he hd in
 /-- Each maximal localization of the Abhyankar model is formally unramified over the Kummer
-root ring `A[π^(1/(ed))]` when `A → B` is essentially of finite type with separable residue
-extension. No invertibility of `d` is required. This is the Kummer-base local computation
+root ring $`A[\pi^{1/(ed)}]` when $`A \to B` is essentially of finite type with separable residue
+extension. No invertibility of {lean}`d` is required. This is the Kummer-base local computation
 in SGA 1, Exposé X, Lemme 3.6 and Stacks, Lemma 15.116.4 (0BRM). -/
 theorem formallyUnramified_abhyankarModelKummerHom
     [IsLocalHom (algebraMap A B)] [Algebra.EssFiniteType A B]

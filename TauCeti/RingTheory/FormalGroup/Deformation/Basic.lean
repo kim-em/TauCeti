@@ -10,32 +10,38 @@ public import TauCeti.RingTheory.FormalGroup.LazardRing.Basic
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.CategoryTheory.Comma.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deformations with a fixed special-fibre coordinate
 
-Fix a formal group law `F₀` over `k` and a coefficient homomorphism `π : A →+* k`.
-A `FormalGroupLift π F₀` is a commutative formal group law over `A` whose reduction is
-exactly `F₀`. The kernel of coefficient reduction on formal coordinates acts on these
-lifts. Its orbit set, `FormalGroupDeformation π F₀`, identifies lifts by coordinate
-changes reducing to `X`, not by all strict coordinate changes. In particular, the
-linear coefficient need only reduce to one; it need not equal one in `A`.
+Fix a formal group law $`F_0` over $`k` and a coefficient homomorphism $`\pi : A \to k`.
+A {forward}`TauCeti.FormalGroupLift` of $`F_0` along $`\pi` is a commutative formal group
+law over $`A` whose reduction is exactly $`F_0`. The kernel of coefficient reduction on formal
+coordinates acts on these lifts. Its orbit set,
+{forward}`TauCeti.FormalGroupDeformation` of $`F_0` along $`\pi`, identifies lifts by coordinate
+changes reducing to $`X`, not by all strict coordinate changes. In particular, the
+linear coefficient need only reduce to one; it need not equal one in $`A`.
 
-Base change along commuting triangles defines `formalGroupDeformationFunctor` on
-rings over `k`. Restriction to complete local rings with their specified residue maps
-is the fixed-residue-coordinate deformation functor. No existence of lifts, rigidity,
-or representability is assumed: lifts are constructed when the coefficient map splits,
-and the value at the residue ring itself has exactly one element. The equivalence
-`FormalGroupLift.classifyingMapEquiv` identifies lifts with the fibre of coefficient
-reduction on ring homomorphisms from the Lazard ring, naturally in the coefficient ring.
+Base change along commuting triangles defines
+{forward (full := TauCeti.formalGroupDeformationFunctor)}`formalGroupDeformationFunctor` on rings
+over $`k`. Restriction to complete local rings with their specified residue maps is the
+fixed-residue-coordinate deformation functor. No existence of lifts, rigidity, or representability
+is assumed: lifts are constructed when the coefficient map splits, and the value at the residue ring
+itself has exactly one element. The equivalence
+{forward (full := TauCeti.FormalGroupLift.classifyingMapEquiv)}`FormalGroupLift.classifyingMapEquiv`
+identifies lifts with the fibre of coefficient reduction on ring homomorphisms from the Lazard ring,
+naturally in the coefficient ring.
 
-This is the coordinate description of deformations used in J. Lubin and J. Tate,
-*Formal moduli for one-parameter formal Lie groups*, Bull. Soc. Math. France 94 (1966).
-Here the special fibre is fixed by equality, rather than by a separate marking
-isomorphism. When coefficients and units lift along `π`,
-`FormalGroupDeformation.markedEquiv` in
-`TauCeti.RingTheory.FormalGroup.Deformation.Marked` identifies this convention with
-arbitrary marked special fibres.
+This is the coordinate description of deformations used in J. Lubin and J. Tate, _Formal moduli for
+one-parameter formal Lie groups_, Bull. Soc. Math. France 94 (1966). Here the special fibre is fixed
+by equality, rather than by a separate marking isomorphism. When coefficients and units lift along
+$`\pi`,
+{name (scope := "TauCeti.RingTheory.FormalGroup.Deformation.Marked")}`FormalGroupDeformation.markedEquiv`
+in {module -checked}`TauCeti.RingTheory.FormalGroup.Deformation.Marked` identifies this convention
+with arbitrary marked special fibres.
 -/
 
 public section
@@ -46,7 +52,7 @@ namespace TauCeti
 
 variable {A B C k : Type*} [CommRing A] [CommRing B] [CommRing C] [CommRing k]
 
-/-- A commutative lift of `F₀` with its special-fibre coordinate fixed. -/
+/-- A commutative lift of {lean}`F₀` with its special-fibre coordinate fixed. -/
 @[ext]
 structure FormalGroupLift (π : A →+* k) (F₀ : FormalGroup k) where
   /-- The formal group law before reduction. -/
@@ -172,7 +178,7 @@ theorem classifyingMapEquiv_map [F₀.IsComm] (F : FormalGroupLift π F₀)
 end FormalGroupLift
 
 /-- Deformations in a fixed special-fibre coordinate: commutative lifts modulo coordinate
-changes whose entire reduction is `X`. -/
+changes whose entire reduction is $`X`. -/
 abbrev FormalGroupDeformation (π : A →+* k) (F₀ : FormalGroup k) :=
   MulAction.orbitRel.Quotient (FormalCoordinate.map π).ker (FormalGroupLift π F₀)
 
@@ -237,8 +243,8 @@ open CategoryTheory
 
 universe u
 
-/-- The fixed-special-fibre deformation functor on commutative rings over `k`.
-Its maps extend coefficients, and its values quotient only by coordinates reducing to `X`.
+/-- The fixed-special-fibre deformation functor on commutative rings over {lean}`k`.
+Its maps extend coefficients, and its values quotient only by coordinates reducing to $`X`.
 The body is exposed so that its values compute to the concrete deformation sets, allowing
 its maps to be applied to deformation classes without transporting along type equalities. -/
 @[expose]

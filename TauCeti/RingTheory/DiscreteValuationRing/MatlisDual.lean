@@ -11,46 +11,52 @@ public import Mathlib.RingTheory.OrderOfVanishing.Noetherian
 public import TauCeti.LinearAlgebra.Matrix.RowLattice
 public import TauCeti.RingTheory.DiscreteValuationRing.Length
 public import TauCeti.RingTheory.MatlisDuality.PrincipalIdealRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matlis duality over a discrete valuation ring and lengths of orthogonals in `(K/O)ⁿ`
+# Matlis duality over a discrete valuation ring and lengths of orthogonals in $`(K/O)^n`
 
-Let `O` be a discrete valuation ring with fraction field `K`. Matlis duality over a principal
-ideal domain (`TauCeti.length_linearMap_fractionRing_quotient`) shows that `Hom_O(-, K/O)`
-preserves lengths; over `O`, `Hom_O(O/a, K/O)` has length `v(a)`. Applied to quotients of `Oⁿ`,
-this computes the length of the orthogonal in `(K/O)ⁿ` of a submodule `R ⊆ Oⁿ` under the pairing
-`⟨v, u⟩ = ∑ i, v i • u i` (Mathlib's `Submodule.orthogonalBilin` for
-`(Fintype.bilinearCombination O O).flip`): it is the colength of `R`. For the span of
-the rows of a square matrix `M` the orthogonal is the kernel of `M` acting on `(K/O)ⁿ`, and its
-length is the valuation of `det M`, both infinite when `det M = 0`.
+Let $`O` be a discrete valuation ring with fraction field $`K`. Matlis duality over a principal
+ideal domain ({name}`TauCeti.length_linearMap_fractionRing_quotient`) shows that
+$`\operatorname{Hom}_O(-, K/O)` preserves lengths; over $`O`, $`\operatorname{Hom}_O(O/a, K/O)` has
+length $`v(a)`. Applied to quotients of $`O^n`, this computes the length of the orthogonal in
+$`(K/O)^n` of a submodule $`R \subseteq O^n` under the pairing
+$`\langle v, u\rangle = \sum_i v_i \cdot u_i` (Mathlib's {name}`Submodule.orthogonalBilin` for
+the flip of {name}`Fintype.bilinearCombination`): it is the colength of $`R`.
+For the span of the rows of a square matrix $`M` the orthogonal is the kernel of $`M`
+acting on $`(K/O)^n`, and its length is the
+valuation of $`\det M`, both infinite when $`\det M = 0`.
 
 ## Main results
 
-* `IsDiscreteValuationRing.length_linearMap_quotient_span_singleton`: for `a ≠ 0`,
-  `Hom_O(O/a, K/O)` has length `v(a)`.
-* `IsDiscreteValuationRing.length_torsionBy_quotient_span_singleton_le`: the elements of `O/a`
-  killed by `c` form a module of length at most `v(c)`.
-* `IsDiscreteValuationRing.length_orthogonalBilin`: the orthogonal of `R ⊆ Oⁿ` in `(K/O)ⁿ` has
-  length `length_O (Oⁿ/R)`.
-* `Matrix.length_ker_eq_addVal_det`: the kernel of a square matrix `M` acting on `(K/O)ⁿ` has
-  length `v(det M)`.
+* {forward}`IsDiscreteValuationRing.length_linearMap_quotient_span_singleton`: for $`a \ne 0`,
+  $`\operatorname{Hom}_O(O/a, K/O)` has length $`v(a)`.
+* {forward}`IsDiscreteValuationRing.length_torsionBy_quotient_span_singleton_le`: the elements of
+  $`O/a` killed by $`c` form a module of length at most $`v(c)`.
+* {forward}`IsDiscreteValuationRing.length_orthogonalBilin`: the orthogonal of $`R \subseteq O^n` in
+  $`(K/O)^n` has length $`\operatorname{length}_O(O^n/R)`.
+* {forward}`Matrix.length_ker_eq_addVal_det`: the kernel of a square matrix $`M` acting on
+  $`(K/O)^n` has length $`v(\det M)`.
 
 ## Provenance
 
-The kernel bound `length ker ≤ v(det M)` on `(O/p)ⁿ` is `New.length_ker_le_addVal_det` in
-grh-lean (https://github.com/lsernau/grh-lean, file
-`src/Lib/General/Algebra/FittingIdealsAndLengths.lean`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), proved there by Smith normal form. The equality `length ker = v(det M)` on `(K/O)ⁿ`, with
-`K = FractionRing O`, is `Formalism.NG.lenKer` in L. Alpöge's Lean formalization of the
-Riemann hypothesis project (https://github.com/leanprover-community/riemann-hypothesis, file
-`src/Formalism/CharacterColumnKernels/IdempotentNormalForms/LengthKerOfDetEqZero.lean`); the
-statement `Matrix.length_ker_eq_addVal_det` follows it, for any fraction field `K`. The proof here
-goes through Matlis duality and the cokernel length formula
-`Matrix.length_quotient_range_mulVecLin_eq_ord_det`.
+The kernel bound $`\operatorname{length}(\ker) \le v(\det M)` on $`(O/p)^n` is the source's lemma
+bounding the kernel length in grh-lean (https://github.com/lsernau/grh-lean, file
+[src/Lib/General/Algebra/FittingIdealsAndLengths.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/Algebra/FittingIdealsAndLengths.lean),
+Apache 2.0, Copyright 2026 Anthropic, PBC), proved there by Smith normal form. The equality
+$`\operatorname{length}(\ker) = v(\det M)` on $`(K/O)^n`, with $`K` equal to {name}`FractionRing`
+$`O`, is the source's kernel length lemma in L. Alpöge's Lean formalization of the Riemann
+hypothesis project (https://github.com/leanprover-community/riemann-hypothesis, file
+[src/Formalism/CharacterColumnKernels/IdempotentNormalForms/LengthKerOfDetEqZero.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/main/src/Formalism/CharacterColumnKernels/IdempotentNormalForms/LengthKerOfDetEqZero.lean));
+the statement {forward}`Matrix.length_ker_eq_addVal_det` follows it, for any fraction field $`K`.
+The proof here goes through Matlis duality and the cokernel length formula
+{name (scope := "TauCeti.RingTheory.Length.Determinant")}`Matrix.length_quotient_range_mulVecLin_eq_ord_det`.
 
 ## References
 
-* E. Matlis, *Injective modules over Noetherian rings*, Pacific J. Math. 8 (1958).
+* E. Matlis, _Injective modules over Noetherian rings_, Pacific J. Math. 8 (1958).
 * The Stacks Project, Section 47.7, Matlis duality, Tag 08Z1.
 -/
 
@@ -65,7 +71,7 @@ universe u v
 variable {O : Type u} {K : Type v} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [Field K] [Algebra O K] [IsFractionRing O K]
 
-/-- For `a ≠ 0`, `Hom_O(O/a, K/O)` has length `v(a)`. -/
+/-- For $`a \ne 0`, $`\operatorname{Hom}_O(O/a, K/O)` has length $`v(a)`. -/
 theorem length_linearMap_quotient_span_singleton {a : O} (ha : a ≠ 0) :
     Module.length O (O ⧸ Ideal.span {a} →ₗ[O] K ⧸ range (Algebra.linearMap O K)) =
       addVal O a := by
@@ -73,7 +79,7 @@ theorem length_linearMap_quotient_span_singleton {a : O} (ha : a ≠ 0) :
     ← (TauCeti.quotientEquivTorsionBySet ha).length_eq, length_quotient_span_singleton_eq_addVal]
 
 omit [Field K] [Algebra O K] [IsFractionRing O K] in
-/-- The elements of `O ⧸ (a)` killed by `c` form a module of length at most `v(c)`. -/
+/-- The elements of $`O / (a)` killed by {lean}`c` form a module of length at most $`v(c)`. -/
 theorem length_torsionBy_quotient_span_singleton_le (a c : O) :
     Module.length O (Submodule.torsionBy O (O ⧸ Ideal.span {a}) c) ≤ addVal O c := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -107,8 +113,9 @@ theorem length_torsionBy_quotient_span_singleton_le (a c : O) :
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The orthogonal in `(K/O)^ι` of a submodule `R ⊆ O^ι` has the colength of `R`.** The
-orthogonal is `Hom_O(O^ι / R, K/O)`, and Matlis duality preserves lengths. -/
+/-- *The orthogonal in $`(K/O)^{\iota}` of a submodule $`R \subseteq O^{\iota}` has the colength of
+{lean}`R`.* The orthogonal is $`\operatorname{Hom}_O(O^{\iota} / R, K/O)`, and Matlis duality
+preserves lengths. -/
 theorem length_orthogonalBilin (R : Submodule O (ι → O)) :
     Module.length O (R.orthogonalBilin
         (Fintype.bilinearCombination O O (M := K ⧸ range (Algebra.linearMap O K))).flip) =
@@ -126,9 +133,9 @@ open IsDiscreteValuationRing
 variable {ι : Type*} {O K : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [Field K] [Algebra O K] [IsFractionRing O K] [Fintype ι] [DecidableEq ι]
 
-/-- **The kernel of a square matrix on `(K/O)^ι` has length `v(det M)`.** The kernel of `M`
-acting on `(K/O)^ι`, the orthogonal of the rows of `M`, has length the valuation of `det M`, both
-sides infinite when `det M = 0`. -/
+/-- *The kernel of a square matrix on $`(K/O)^{\iota}` has length $`v(\det M)`.* The kernel of
+{lean}`M` acting on $`(K/O)^{\iota}`, the orthogonal of the rows of {lean}`M`, has length the
+valuation of {lean}`det M`, both sides infinite when {lean}`det M = 0`. -/
 theorem length_ker_eq_addVal_det (M : Matrix ι ι O) :
     Module.length O (M.ker (K ⧸ range (Algebra.linearMap O K))) =
       addVal O M.det := by

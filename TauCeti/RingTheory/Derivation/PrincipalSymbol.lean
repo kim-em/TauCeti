@@ -10,67 +10,75 @@ public import Mathlib.LinearAlgebra.Multilinear.Curry
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.Ideal.Cotangent
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of a differential operator by iterated commutators
 
-Let `A` be a commutative `R`-algebra and `D : M →ₗ[R] N` a differential operator of order at
-most `m` between `A`-modules, in Grothendieck's sense (`TauCeti.differentialOperators`). For
-`a₁, …, aₘ : A` the iterated commutator `[⋯[D, a₁], …, aₘ]` is `A`-linear. As a function of the
-`aᵢ` it is symmetric, additive, and a derivation in each slot, and for `m ≥ 1` it vanishes
-identically exactly when `D` has order at most `m - 1`. Classically, for the smooth functions on
-a manifold acting on smooth sections of vector bundles, its value at `a₁ = ⋯ = aₘ = f` is `m!`
-times the principal symbol of `D` evaluated at the covector `df`, so the multilinear map is `m!`
-times the polarization of the principal symbol.
+Let $`A` be a commutative $`R`-algebra and an $`R`-linear map $`D : M \to N`, a differential
+operator of order at most $`m` between $`A`-modules, in Grothendieck's sense
+({name}`TauCeti.differentialOperators`). For $`a_1, \ldots, a_m : A` the iterated commutator
+$`[\cdots[D, a_1], \ldots, a_m]` is $`A`-linear. As a function of the $`a_i` it is symmetric,
+additive, and a derivation in each slot, and for $`m \ge 1` it vanishes identically exactly when
+$`D` has order at most $`m - 1`. Classically, for the smooth functions on a manifold acting on
+smooth sections of vector bundles, its value at $`a_1 = \cdots = a_m = f` is $`m!` times the
+principal symbol of $`D` evaluated at the covector $`df`, so the multilinear map is $`m!` times the
+polarization of the principal symbol.
 
-The derivation property shows that the value modulo an ideal `I` depends only on the classes
-of the `aᵢ ∈ I` in the algebraic cotangent module `I / I²`. For the vanishing ideal `I_x` of a
-point `x` of a manifold, this module is the cotangent space `T_x*M`
-(`TauCeti.smoothCotangentEquiv`), and `M / I_x M` is the fibre of a bundle at `x` when `M` is its
-module of smooth sections. The descended map is then `m!` times the polarized principal symbol
-at `x`, a symmetric multilinear map `T_x*M × ⋯ × T_x*M → Hom(E_x, F_x)`.
+The derivation property shows that the value modulo an ideal $`I` depends only on the classes of the
+$`a_i \in I` in the algebraic cotangent module $`I / I^2`. For the vanishing ideal $`I_x` of a point
+$`x` of a manifold, this module is the cotangent space $`T_x\cdot M`
+({name (scope := "TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Basic")}`TauCeti.smoothCotangentEquiv`),
+and $`M / I_x M` is the fibre of a bundle at $`x` when $`M` is its module of smooth sections. The
+descended map is then $`m!` times the polarized principal symbol at $`x`, a symmetric multilinear
+map $`T_x\cdot M \times \cdots \times T_x\cdot M \to \operatorname{Hom}(E_x, F_x)`.
 
 ## Main definitions
 
-* `TauCeti.commutatorSymbol`: the iterated commutator of an operator of order at most `m`, as an
-  `R`-multilinear map `Aᵐ → (M →ₗ[A] N)`, `R`-linear in the operator.
-* `TauCeti.commutatorSymbolDerivation`: the commutator symbol as a derivation in one slot.
-* `TauCeti.cotangentSymbol`: its descent to an `A ⧸ I`-multilinear map
-  `(I / I²)ᵐ → (M / I M →ₗ[A ⧸ I] N / I N)`.
+* {forward}`TauCeti.commutatorSymbol`: the iterated commutator of an operator of order at most $`m`,
+  as an $`R`-multilinear map $`A^m \to \operatorname{Hom}_A(M, N)`, $`R`-linear in the operator.
+* {forward}`TauCeti.commutatorSymbolDerivation`: the commutator symbol as a derivation in one slot.
+* {forward}`TauCeti.cotangentSymbol`: its descent to an $`A / I`-multilinear map
+  from $`(I / I^2)^m` to the $`A / I`-linear maps from $`M / I M` to $`N / I N`.
 
 ## Main results
 
-* `TauCeti.commutatorSymbol_apply_apply`: the commutator symbol is the iterated commutator.
-* `TauCeti.commutatorSymbol_eq_zero_iff`: the commutator symbol of an operator of order at most
-  `m + 1` vanishes if and only if the operator has order at most `m`.
-* `TauCeti.commutatorSymbol_comp_perm`: the commutator symbol is symmetric.
-* `TauCeti.commutatorSymbol_update_mul`: the Leibniz rule in each slot.
-* `TauCeti.commutatorSymbol_add_algebraMap`: adding scalars to the entries does not change the
-  commutator symbol.
-* `TauCeti.commutatorSymbol_apply_sub_apply_prod_smul_mem_smul_top`: modulo an ideal `I`, the
-  iterated commutator `[⋯[D, a₁], …, aₘ] x` with all `aᵢ ∈ I` is `D ((a₁ ⋯ aₘ) • x)`.
-* `AlgEquiv.commutatorSymbol_conjDifferentialOperators`: the commutator symbol is natural under
-  conjugation by algebra isomorphisms.
-* `TauCeti.commutatorSymbol_apply_of_intertwining`: more generally, the commutator symbols of two
-  operators intertwined by maps semilinear over a ring map are intertwined.
-* `TauCeti.commutatorSymbol_apply_of_eq_comp_comp`: the commutator symbol of `σ ∘ D ∘ ρ`, for
-  linear maps `ρ` and `σ`, is that of `D` sandwiched between `ρ` and `σ`.
-* `TauCeti.commutatorSymbol_comp_const`: on the diagonal, commutator symbols multiply under
-  composition, up to the binomial coefficient `(m + k).choose m`.
-* `Derivation.commutatorSymbol_derivation`: the commutator symbol of a derivation `δ` at `f` is
-  multiplication by `δ f`.
-* `TauCeti.commutatorSymbol_apply_sub_apply_prod_smul_mem_smul_top`: for entries `a₁, …, aₘ` in
-  an ideal `I`, the iterated commutator `[⋯[D, a₁], …, aₘ] x` is `D ((a₁ ⋯ aₘ) • x)` modulo `I`.
-* `TauCeti.cotangentSymbol_toCotangent`: the cotangent symbol on classes of elements of `I`;
-  `TauCeti.cotangentSymbol_comp_perm` and `TauCeti.cotangentSymbol_comp_const` give its symmetry
-  and its composition law.
-* `Polynomial.commutatorSymbol_derivative_comp_derivative`: for `∂²` on `R[X]` the commutator
-  symbol at `(X, X)` is multiplication by `2`.
+* {forward}`TauCeti.commutatorSymbol_apply_apply`: the commutator symbol is the iterated commutator.
+* {forward}`TauCeti.commutatorSymbol_eq_zero_iff`: the commutator symbol of an operator of order at
+  most $`m + 1` vanishes if and only if the operator has order at most $`m`.
+* {forward}`TauCeti.commutatorSymbol_comp_perm`: the commutator symbol is symmetric.
+* {forward}`TauCeti.commutatorSymbol_update_mul`: the Leibniz rule in each slot.
+* {forward}`TauCeti.commutatorSymbol_add_algebraMap`: adding scalars to the entries does not change
+  the commutator symbol.
+* {forward}`TauCeti.commutatorSymbol_apply_sub_apply_prod_smul_mem_smul_top`: modulo an ideal $`I`,
+  the iterated commutator $`[\cdots[D, a_1], \ldots, a_m] x` with all $`a_i \in I` is
+  $`D ((a_1 \cdots a_m) \cdot x)`.
+* {forward}`AlgEquiv.commutatorSymbol_conjDifferentialOperators`: the commutator symbol is natural
+  under conjugation by algebra isomorphisms.
+* {forward}`TauCeti.commutatorSymbol_apply_of_intertwining`: more generally, the commutator symbols
+  of two operators intertwined by maps semilinear over a ring map are intertwined.
+* {forward}`TauCeti.commutatorSymbol_apply_of_eq_comp_comp`: the commutator symbol of
+  $`\sigma \circ D \circ \rho`, for linear maps $`\rho` and $`\sigma`, is that of $`D` sandwiched
+  between $`\rho` and $`\sigma`.
+* {forward}`TauCeti.commutatorSymbol_comp_const`: on the diagonal, commutator symbols multiply under
+  composition, up to the binomial coefficient {forward_lean (ns := TauCeti)}`Nat.choose (m + k) m`.
+* {forward}`Derivation.commutatorSymbol_derivation`: the commutator symbol of a derivation $`\delta`
+  at $`f` is multiplication by $`\delta f`.
+* {forward}`TauCeti.commutatorSymbol_apply_sub_apply_prod_smul_mem_smul_top`: for entries
+  $`a_1, \ldots, a_m` in an ideal $`I`, the iterated commutator $`[\cdots[D, a_1], \ldots, a_m] x`
+  is $`D ((a_1 \cdots a_m) \cdot x)` modulo $`I`.
+* {forward}`TauCeti.cotangentSymbol_toCotangent`: the cotangent symbol on classes of elements of
+  $`I`; {forward}`TauCeti.cotangentSymbol_comp_perm` and
+  {forward}`TauCeti.cotangentSymbol_comp_const` give its symmetry and its composition law.
+* {forward}`Polynomial.commutatorSymbol_derivative_comp_derivative`: for $`\partial^2` on $`R[X]`
+  the commutator symbol at $`(X, X)` is multiplication by $`2`.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §12.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §12.
 -/
 
 public section
@@ -90,7 +98,7 @@ variable {R}
 
 /-! ### The commutator symbol -/
 
-/-- An operator of order at most `0`, as an `A`-linear map. -/
+/-- An operator of order at most $`0`, as an {lean}`A`-linear map. -/
 private def toLinearMapOfOrderZero : differentialOperators R A M N 0 →ₗ[R] M →ₗ[A] N where
   toFun D :=
     { toFun := D.val
@@ -99,8 +107,8 @@ private def toLinearMapOfOrderZero : differentialOperators R A M N 0 →ₗ[R] M
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The commutator with `a`, from operators of order at most `m + 1` to order at most `m`, as a
-bilinear map in the operator and `a`. -/
+/-- The commutator with $`a`, from operators of order at most $`m + 1` to order at most {lean}`m`,
+as a bilinear map in the operator and $`a`. -/
 private def smulCommutatorOfOrderSucc {m : ℕ} :
     differentialOperators R A M N (m + 1) →ₗ[R] A →ₗ[R] differentialOperators R A M N m :=
   LinearMap.mk₂ R (fun D a ↦ ⟨smulCommutator R a D, smulCommutator_mem_differentialOperators
@@ -109,11 +117,12 @@ private def smulCommutatorOfOrderSucc {m : ℕ} :
     (fun D a b ↦ by ext; simp [smulCommutator_add]) (fun r D a ↦ by ext; simp [smulCommutator_smul])
 
 variable (R A M N) in
-/-- The commutator symbol of a differential operator `D` of order at most `m`: the `R`-multilinear
-map sending `(a₁, …, aₘ)` to the `A`-linear iterated commutator `[⋯[D, a₁], …, aₘ]`
-(`commutatorSymbol_apply_apply`). It depends `R`-linearly on `D`. For the smooth functions on a
-manifold acting on smooth sections of vector bundles, its value at `a₁ = ⋯ = aₘ = f` is `m!`
-times the principal symbol of `D` at `df`. -/
+/-- The commutator symbol of a differential operator $`D` of order at most {lean}`m`: the
+{lean}`R`-multilinear map sending $`(a_1, \ldots, a_m)` to the {lean}`A`-linear iterated commutator
+$`[\cdots[D, a_1], \ldots, a_m]` ({forward}`commutatorSymbol_apply_apply`). It depends
+{lean}`R`-linearly on $`D`. For the smooth functions on a manifold acting on smooth sections of
+vector bundles, its value at $`a_1 = \cdots = a_m = f` is $`m!` times the principal symbol of $`D`
+at $`df`. -/
 def commutatorSymbol : (m : ℕ) →
     differentialOperators R A M N m →ₗ[R] MultilinearMap (RingHom.id R) (fun _ : Fin m ↦ A) (M
         →ₗ[A] N)
@@ -127,7 +136,7 @@ theorem commutatorSymbol_zero_apply (D : differentialOperators R A M N 0) (a : F
     (x : M) : commutatorSymbol R A M N 0 D a x = (D : M →ₗ[R] N) x :=
   (rfl)
 
-/-- The commutator symbol in `m + 1` slots: the commutator with the first entry, followed by the
+/-- The commutator symbol in $`m + 1` slots: the commutator with the first entry, followed by the
 commutator symbol of the result in the remaining slots. -/
 theorem commutatorSymbol_succ_apply {m : ℕ} (D : differentialOperators R A M N (m + 1))
     (a : Fin (m + 1) → A) :
@@ -150,15 +159,15 @@ theorem commutatorSymbol_apply_apply {m : ℕ} (D : differentialOperators R A M 
       (commute_smulCommutator_list_prod _ _).eq, mul_apply_eq_comp]
     rfl
 
-/-- The commutator symbol of an operator of order at most `0` is the operator itself. -/
+/-- The commutator symbol of an operator of order at most $`0` is the operator itself. -/
 theorem commutatorSymbol_zero_injective :
     Injective (commutatorSymbol R A M N 0) := by
   intro D E h
   ext x
   simpa using congr($h Fin.elim0 x)
 
-/-- The commutator symbol of an operator of order at most `m + 1` vanishes if and only if the
-operator has order at most `m`. -/
+/-- The commutator symbol of an operator of order at most $`m + 1` vanishes if and only if the
+operator has order at most {lean}`m`. -/
 theorem commutatorSymbol_eq_zero_iff {m : ℕ} (D : differentialOperators R A M N (m + 1)) :
     commutatorSymbol R A M N (m + 1) D = 0 ↔
       (D : M →ₗ[R] N) ∈ differentialOperators R A M N m := by
@@ -166,8 +175,8 @@ theorem commutatorSymbol_eq_zero_iff {m : ℕ} (D : differentialOperators R A M 
   refine forall_congr' fun a ↦ ?_
   simp [LinearMap.ext_iff]
 
-/-- The kernel of the commutator symbol on operators of order at most `m + 1` consists of the
-operators of order at most `m`. -/
+/-- The kernel of the commutator symbol on operators of order at most $`m + 1` consists of the
+operators of order at most {lean}`m`. -/
 theorem ker_commutatorSymbol (m : ℕ) :
     LinearMap.ker (commutatorSymbol R A M N (m + 1)) =
       (differentialOperators R A M N m).comap (differentialOperators R A M N (m + 1)).subtype := by
@@ -184,7 +193,8 @@ theorem commutatorSymbol_comp_perm {m : ℕ} (D : differentialOperators R A M N 
   refine List.Perm.prod_eq' (σ.ofFn_comp_perm fun i ↦ smulCommutator R (a i)) ?_
   exact List.pairwise_ofFn.2 fun _ _ _ ↦ commute_smulCommutator _ _
 
-/-- Multiplying the values of `D` by `g : A` multiplies its commutator symbol by `g`. -/
+/-- Multiplying the values of {lean}`D` by $`g : A` multiplies its commutator symbol by {lean}`g`.
+-/
 theorem commutatorSymbol_mk_smul {m : ℕ} (D : differentialOperators R A M N m) (g : A) :
     commutatorSymbol R A M N m ⟨g • (D : M →ₗ[R] N), smul_mem_differentialOperators g D.property⟩ =
       g • commutatorSymbol R A M N m D := by
@@ -252,7 +262,8 @@ theorem commutatorSymbol_add_algebraMap {m : ℕ} (D : differentialOperators R A
   ext x
   simp [smulCommutator_add]
 
-/-- The commutator symbol, as a derivation in the slot `i` with the other entries of `a` fixed. -/
+/-- The commutator symbol, as a derivation in the slot {lean}`i` with the other entries of {lean}`a`
+fixed. -/
 def commutatorSymbolDerivation {m : ℕ} (D : differentialOperators R A M N m) (a : Fin m → A)
     (i : Fin m) : Derivation R A (M →ₗ[A] N) :=
   Derivation.mk' ((commutatorSymbol R A M N m D).toLinearMap a i) fun f g ↦ by
@@ -264,16 +275,18 @@ theorem commutatorSymbolDerivation_apply {m : ℕ} (D : differentialOperators R 
     commutatorSymbolDerivation D a i f = commutatorSymbol R A M N m D (update a i f) := by
   simp [commutatorSymbolDerivation]
 
-/-- On the diagonal, the commutator symbol is the `m`-th power of the commutator with `f`. -/
+/-- On the diagonal, the commutator symbol is the {lean}`m`-th power of the commutator with
+{lean}`f`. -/
 theorem commutatorSymbol_const_apply {m : ℕ} (D : differentialOperators R A M N m) (f : A)
     (x : M) :
     commutatorSymbol R A M N m D (fun _ ↦ f) x = (smulCommutator R f ^ m) (D : M →ₗ[R] N) x := by
   simp
 
-/-- Composition multiplies commutator symbols on the diagonal: for `P` of order at most `m` and
-`Q` of order at most `k`, the commutator symbol of `P ∘ Q` at `f` is `(m + k).choose m` times the
-composition of the commutator symbols at `f`. When `(m + k)!` is invertible in `A`, dividing by
-factorials shows that principal symbols multiply. -/
+/-- Composition multiplies commutator symbols on the diagonal: for {lean}`P` of order at most
+{lean}`m` and {lean}`Q` of order at most {lean}`k`, the commutator symbol of $`P \circ Q` at
+{lean}`f` is {lean}`(m + k).choose m` times the composition of the commutator symbols at {lean}`f`.
+When $`(m + k)!` is invertible in {lean}`A`, dividing by factorials shows that principal symbols
+multiply. -/
 theorem commutatorSymbol_comp_const {m k : ℕ} (P : differentialOperators R A N O m)
     (Q : differentialOperators R A M N k) (f : A) :
     commutatorSymbol R A M O (m + k)
@@ -285,8 +298,10 @@ theorem commutatorSymbol_comp_const {m k : ℕ} (P : differentialOperators R A N
   simp only [commutatorSymbol_const_apply, smulCommutator_pow_comp_of_mem P.property Q.property,
     LinearMap.smul_apply, LinearMap.comp_apply]
 
-/-- The commutator symbol of an operator `D : A →ₗ[R] M` of order at most one at `f` is
-multiplication by `D f - f • D 1`, the value at `f` of the derivation part of `D`. -/
+/-- The commutator symbol of an operator $`D`, an $`R`-linear map from $`A` to $`M`, of order at
+most one at {lean}`f` is multiplication by $`D f - f \cdot D 1`, the value at {lean}`f` of the
+derivation part of {lean}`D`.
+-/
 theorem commutatorSymbol_one_apply (D : differentialOperators R A A N 1) (f g : A) :
     commutatorSymbol R A A N 1 D ![f] g =
       g • ((D : A →ₗ[R] N) f - f • (D : A →ₗ[R] N) 1) := by
@@ -300,7 +315,8 @@ theorem commutatorSymbol_one_apply (D : differentialOperators R A A N 1) (f g : 
   rw [h, smul_sub]
   abel
 
-/-- The commutator symbol of a derivation `δ` at `f` is multiplication by `δ f`. -/
+/-- The commutator symbol of a derivation {lean}`δ` at {lean}`f` is multiplication by {lean}`δ f`.
+-/
 theorem _root_.Derivation.commutatorSymbol_derivation (δ : Derivation R A N) (f g : A) :
     commutatorSymbol R A A N 1 ⟨δ, δ.mem_differentialOperators_one⟩ ![f] g = g • δ f := by
   rw [commutatorSymbol_one_apply]
@@ -320,11 +336,12 @@ variable {R A B M N M' N' : Type*} [CommSemiring R] [CommSemiring A] [Algebra R 
   [AddCommGroup N'] [Module B N'] [Module R N'] [IsScalarTower R B N']
   {φ : A →+* B} (f : M →ₛₗ[φ] M') (g : N →ₛₗ[φ] N')
 
-/-- **Naturality of the commutator symbol.** Let `f : M → M'` and `g : N → N'` be semilinear
-over a ring map `φ : A → B`, and let the operators `D` over `A` and `D'` over `B` be intertwined
-by them: `D' ∘ f = g ∘ D`. Then the commutator symbol of `D'` at the images `φ aᵢ` is intertwined
-with the commutator symbol of `D` at the `aᵢ`. For the pullback of sections of vector bundles along
-a smooth map, this is the naturality of the principal symbol. -/
+/-- *Naturality of the commutator symbol.* Let $`f : M \to M'` and $`g : N \to N'` be semilinear
+over a ring map $`\varphi : A \to B`, and let the operators {lean}`D` over {lean}`A` and {lean}`D'`
+over {lean}`B` be intertwined by them: $`D' \circ f = g \circ D`. Then the commutator symbol of
+{lean}`D'` at the images $`\varphi a_i` is intertwined with the commutator symbol of {lean}`D` at
+the $`a_i`. For the pullback of sections of vector bundles along a smooth map, this is the
+naturality of the principal symbol. -/
 theorem commutatorSymbol_apply_of_intertwining {m : ℕ} {D : differentialOperators R A M N m}
     {D' : differentialOperators R B M' N' m}
     (h : ∀ x, (D' : M' →ₗ[R] N') (f x) = g ((D : M →ₗ[R] N) x)) (a : Fin m → A) (x : M) :
@@ -350,11 +367,12 @@ variable {R A M N M' N' : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
   [AddCommMonoid M'] [Module A M'] [Module R M'] [IsScalarTower R A M']
   [AddCommGroup N'] [Module A N'] [Module R N'] [IsScalarTower R A N']
 
-/-- **Sandwiching by linear maps.** If `D' = σ ∘ D ∘ ρ` for `A`-linear maps `ρ : M' → M` and
-`σ : N → N'`, then the commutator symbol of `D'` is the commutator symbol of `D` sandwiched between
-`ρ` and `σ`: `[⋯[D', a₁], …, aₘ] = σ ∘ [⋯[D, a₁], …, aₘ] ∘ ρ`. For the smooth sections of vector
-bundles, `ρ` and `σ` are bundle maps, and this gives the transformation of the principal symbol
-under bundle maps. -/
+/-- *Sandwiching by linear maps.* If $`D' = \sigma \circ D \circ \rho` for {lean}`A`-linear maps
+$`\rho : M' \to M` and $`\sigma : N \to N'`, then the commutator symbol of {lean}`D'` is the
+commutator symbol of {lean}`D` sandwiched between {lean}`ρ` and {lean}`σ`:
+$`[\cdots[D', a_1], \ldots, a_m] = \sigma \circ [\cdots[D, a_1], \ldots, a_m] \circ \rho`. For the
+smooth sections of vector bundles, {lean}`ρ` and {lean}`σ` are bundle maps, and this gives the
+transformation of the principal symbol under bundle maps. -/
 theorem commutatorSymbol_apply_of_eq_comp_comp {m : ℕ} {D : differentialOperators R A M N m}
     {D' : differentialOperators R A M' N' m} (ρ : M' →ₗ[A] M) (σ : N →ₗ[A] N')
     (h : ∀ x, (D' : M' →ₗ[R] N') x = σ ((D : M →ₗ[R] N) (ρ x))) (a : Fin m → A) (x : M') :
@@ -376,8 +394,9 @@ section Conj
 variable {R A B : Type*} [CommSemiring R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
   (e : A ≃ₐ[R] B)
 
-/-- The commutator symbol of the conjugate `e ∘ D ∘ e⁻¹` of `D` by an algebra isomorphism `e`, at
-the images `e aᵢ`, is the conjugate of the commutator symbol of `D` at the `aᵢ`. -/
+/-- The commutator symbol of the conjugate $`e \circ D \circ e^{-1}` of {lean}`D` by an algebra
+isomorphism {lean}`e`, at the images $`e a_i`, is the conjugate of the commutator symbol of
+{lean}`D` at the $`a_i`. -/
 theorem _root_.AlgEquiv.commutatorSymbol_conjDifferentialOperators {m : ℕ}
     (D : differentialOperators R A A A m) (a : Fin m → A) (y : B) :
     commutatorSymbol R B B B m (e.conjDifferentialOperators m D) (fun i ↦ e (a i)) y =
@@ -398,7 +417,7 @@ variable {R : Type*} {A M N O : Type*} [CommSemiring R] [CommRing A] [Algebra R 
   [AddCommGroup O] [Module A O] [Module R O] [IsScalarTower R A O]
   {I : Ideal A}
 
-/-- Modulo `I`, the commutator symbol vanishes when one entry lies in `I ^ 2`. -/
+/-- Modulo {lean}`I`, the commutator symbol vanishes when one entry lies in $`I^2`. -/
 theorem commutatorSymbol_update_apply_mem_smul_top {m : ℕ} (D : differentialOperators R A M N m)
     (a : Fin m → A) (i : Fin m) {c : A} (hc : c ∈ I ^ 2) (x : M) :
     commutatorSymbol R A M N m D (update a i c) x ∈ I • (⊤ : Submodule A N) := by
@@ -412,7 +431,7 @@ theorem commutatorSymbol_update_apply_mem_smul_top {m : ℕ} (D : differentialOp
   · simp only [MultilinearMap.map_update_add, LinearMap.add_apply]
     exact add_mem hy hz
 
-/-- Modulo `I`, the commutator symbol depends only on its entries modulo `I ^ 2`. -/
+/-- Modulo {lean}`I`, the commutator symbol depends only on its entries modulo $`I^2`. -/
 theorem commutatorSymbol_apply_sub_mem_smul_top {m : ℕ} (D : differentialOperators R A M N m)
     {a b : Fin m → A} (h : ∀ i, a i - b i ∈ I ^ 2) (x : M) :
     commutatorSymbol R A M N m D a x - commutatorSymbol R A M N m D b x ∈
@@ -430,11 +449,13 @@ theorem commutatorSymbol_apply_sub_mem_smul_top {m : ℕ} (D : differentialOpera
   · simp
   · simp [hj.not_gt, hj.ne, hj.ne']
 
-/-- **Iterated commutators with entries in `I`, modulo `I`.** If `a₁, …, aₘ ∈ I`, then the iterated
-commutator `[⋯[D, a₁], …, aₘ] x` agrees with `D ((a₁ ⋯ aₘ) • x)` modulo `I • N`: each commutator
-`[D, a] y = D (a • y) - a • D y` differs from `D (a • y)` by a multiple of `a`. For the vanishing
-ideal of a point of a manifold, the value of `[⋯[D, f₁], …, fₘ] s` at the point is therefore that of
-`D (f₁ ⋯ fₘ • s)` whenever every `fᵢ` vanishes there. -/
+/-- *Iterated commutators with entries in {lean}`I`, modulo {lean}`I`.* If
+$`a_1, \ldots, a_m \in I`, then the iterated commutator $`[\cdots[D, a_1], \ldots, a_m] x` agrees
+with $`D ((a_1 \cdots a_m) \cdot x)` modulo $`I \cdot N`: each commutator
+$`[D, a] y = D (a \cdot y) - a \cdot D y` differs from $`D (a \cdot y)` by a multiple of {lean}`a`.
+For the vanishing ideal of a point of a manifold, the value of $`[\cdots[D, f_1], \ldots, f_m] s` at
+the point is therefore that of $`D (f_1 \cdots f_m \cdot s)` whenever every $`f_i` vanishes there.
+-/
 theorem commutatorSymbol_apply_sub_apply_prod_smul_mem_smul_top {m : ℕ}
     (D : differentialOperators R A M N m) {a : Fin m → A} (ha : ∀ i, a i ∈ I) (x : M) :
     commutatorSymbol R A M N m D a x - (D : M →ₗ[R] N) ((∏ i, a i) • x) ∈
@@ -452,7 +473,7 @@ theorem commutatorSymbol_apply_sub_apply_prod_smul_mem_smul_top {m : ℕ}
     abel
 
 variable (I) in
-/-- A representative in `I` of a cotangent class. -/
+/-- A representative in {lean}`I` of a cotangent class. -/
 private noncomputable def cotangentRep (ω : I.Cotangent) : I :=
   surjInv I.toCotangent_surjective ω
 
@@ -460,7 +481,7 @@ private theorem toCotangent_cotangentRep (ω : I.Cotangent) :
     I.toCotangent (cotangentRep I ω) = ω :=
   surjInv_eq I.toCotangent_surjective ω
 
-/-- The commutator symbol reduced modulo `I` at representatives `a` of cotangent classes
+/-- The commutator symbol reduced modulo {lean}`I` at representatives {lean}`a` of cotangent classes
 does not depend on the representatives. -/
 private theorem reduceModIdeal_commutatorSymbol_eq {m : ℕ} (D : differentialOperators R A M N m)
     {a b : Fin m → A} (h : ∀ i, a i - b i ∈ I ^ 2) :
@@ -471,8 +492,8 @@ private theorem reduceModIdeal_commutatorSymbol_eq {m : ℕ} (D : differentialOp
   rw [LinearMap.reduceModIdeal_apply, LinearMap.reduceModIdeal_apply]
   exact (Submodule.Quotient.eq _).2 (commutatorSymbol_apply_sub_mem_smul_top D h x)
 
-/-- Changing one cotangent class to the class of `z ∈ I` amounts, modulo `I`, to changing
-the corresponding representative to `z`. -/
+/-- Changing one cotangent class to the class of $`z \in I` amounts, modulo {lean}`I`, to changing
+the corresponding representative to {lean}`z`. -/
 private theorem reduceModIdeal_commutatorSymbol_update {m : ℕ}
     (D : differentialOperators R A M N m) (ω : Fin m → I.Cotangent) (i : Fin m) (z : I) :
     LinearMap.reduceModIdeal I (commutatorSymbol R A M N m D
@@ -486,11 +507,12 @@ private theorem reduceModIdeal_commutatorSymbol_update {m : ℕ}
   · simp only [update_of_ne hj, sub_self, zero_mem]
 
 variable (R I) in
-/-- The commutator symbol of `D`, descended to the cotangent module `I / I²` of an ideal `I`:
-the `A ⧸ I`-multilinear map sending the classes of `a₁, …, aₘ ∈ I` to the reduction modulo `I` of
-the iterated commutator `[⋯[D, a₁], …, aₘ]` (`cotangentSymbol_toCotangent`). For the vanishing
-ideal of a point `x` of a manifold, `I / I²` is the cotangent space at `x` and the reductions of
-spaces of sections are their fibres at `x`. -/
+/-- The commutator symbol of {lean}`D`, descended to the cotangent module $`I / I^2` of an ideal
+{lean}`I`: the $`A / I`-multilinear map sending the classes of $`a_1, \ldots, a_m \in I` to the
+reduction modulo {lean}`I` of the iterated commutator $`[\cdots[D, a_1], \ldots, a_m]`
+({forward}`cotangentSymbol_toCotangent`). For the vanishing ideal of a point $`x` of a manifold,
+$`I / I^2` is the cotangent space at $`x` and the reductions of spaces of sections are their fibres
+at $`x`. -/
 noncomputable def cotangentSymbol {m : ℕ} (D : differentialOperators R A M N m) :
     MultilinearMap (RingHom.id (A ⧸ I)) (fun _ : Fin m ↦ I.Cotangent)
       ((M ⧸ (I • ⊤ : Submodule A M)) →ₗ[A ⧸ I] (N ⧸ (I • ⊤ : Submodule A N))) where
@@ -519,8 +541,8 @@ noncomputable def cotangentSymbol {m : ℕ} (D : differentialOperators R A M N m
       exact Submodule.smul_mem_smul y.property Submodule.mem_top
     simp [h0]
 
-/-- The cotangent symbol on the classes of `a₁, …, aₘ ∈ I` is the reduction of the iterated
-commutator `[⋯[D, a₁], …, aₘ]` modulo `I`. -/
+/-- The cotangent symbol on the classes of $`a_1, \ldots, a_m \in I` is the reduction of the
+iterated commutator $`[\cdots[D, a_1], \ldots, a_m]` modulo {lean}`I`. -/
 @[simp]
 theorem cotangentSymbol_toCotangent {m : ℕ} (D : differentialOperators R A M N m)
     (a : Fin m → I) (x : M) :
@@ -549,9 +571,10 @@ theorem cotangentSymbol_comp_perm {m : ℕ} (D : differentialOperators R A M N m
         cotangentSymbol_toCotangent D (a ∘ σ) x
     _ = _ := by rw [commutatorSymbol_comp_perm, cotangentSymbol_toCotangent]
 
-/-- Composition multiplies cotangent symbols on the diagonal: for `P` of order at most `m` and
-`Q` of order at most `k`, the cotangent symbol of `P ∘ Q` at `(ω, …, ω)` is `(m + k).choose m`
-times the composition of the cotangent symbols at `(ω, …, ω)`. -/
+/-- Composition multiplies cotangent symbols on the diagonal: for {lean}`P` of order at most
+{lean}`m` and {lean}`Q` of order at most {lean}`k`, the cotangent symbol of $`P \circ Q` at
+$`(\omega, \ldots, \omega)` is {lean}`(m + k).choose m` times the composition of the cotangent
+symbols at $`(\omega, \ldots, \omega)`. -/
 theorem cotangentSymbol_comp_const {m k : ℕ} (P : differentialOperators R A N O m)
     (Q : differentialOperators R A M N k) (ω : I.Cotangent) :
     cotangentSymbol R I
@@ -572,9 +595,9 @@ end Cotangent
 /-! ### The second derivative on polynomials -/
 
 open Polynomial in
-/-- The commutator symbol of the second derivative on `R[X]` at `(X, X)` is multiplication by
-`2`. When `2` is invertible in `R`, dividing by `2!` gives the value `1` of the principal symbol
-of `∂²` at `dX`. -/
+/-- The commutator symbol of the second derivative on $`R[X]` at $`(X, X)` is multiplication by
+$`2`. When $`2` is invertible in {lean}`R`, dividing by $`2!` gives the value $`1` of the principal
+symbol of $`\partial^2` at $`dX`. -/
 theorem _root_.Polynomial.commutatorSymbol_derivative_comp_derivative {R : Type*} [CommRing R]
     (p : R[X]) :
     commutatorSymbol R R[X] R[X] R[X] 2

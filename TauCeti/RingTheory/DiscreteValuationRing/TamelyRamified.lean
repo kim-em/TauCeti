@@ -18,65 +18,76 @@ import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.Ideal.LiesOver
 import TauCeti.RingTheory.Localization.Integral
 import TauCeti.RingTheory.RamificationInertia.Bijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified, tamely and totally ramified extensions of a discrete valuation ring
 
-Let `A` be a discrete valuation ring with fraction field `K`, let `L / K` be a finite separable
-extension and let `B` be the integral closure of `A` in `L`. The maximal ideals `𝔪₁, …, 𝔪ₙ` of
-`B` are the primes over the maximal ideal of `A`; write `eᵢ` for their ramification indices and
-`fᵢ` for their residue degrees. Following Stacks, Definition 15.113.7, we say that `L` is
+Let $`A` be a discrete valuation ring with fraction field $`K`, let $`L / K` be a finite separable
+extension and let $`B` be the integral closure of $`A` in $`L`. The maximal ideals
+$`\mathfrak{m}_1, \ldots, \mathfrak{m}_n` of $`B` are the primes over the maximal ideal of $`A`;
+write $`e_i` for their ramification indices and $`f_i` for their residue degrees. Following Stacks,
+Definition 15.113.7, we say that $`L` is
 
-* *unramified with respect to `A`* (`TauCeti.Algebra.IsUnramifiedWRT A L`) if every `eᵢ = 1`
-  and every residue extension `κ(𝔪ᵢ) / κ_A` is separable;
-* *tamely ramified with respect to `A`* (`TauCeti.Algebra.IsTamelyRamifiedWRT A L`) if every
-  residue extension is separable and every `eᵢ` is invertible in `κ_A`;
-* *totally ramified with respect to `A`* (`TauCeti.Algebra.IsTotallyRamifiedWRT A L`) if
-  `n = 1` and `κ(𝔪₁) = κ_A`.
+* _unramified with respect to $`A`_ ({forward}`TauCeti.Algebra.IsUnramifiedWRT` of $`A` and $`L`)
+  if every $`e_i = 1` and every residue extension $`\kappa(\mathfrak{m}_i) / \kappa_A` is separable;
+* _tamely ramified with respect to $`A`_
+  ({forward}`TauCeti.Algebra.IsTamelyRamifiedWRT` of $`A` and $`L`) if every residue extension is
+  separable and every $`e_i` is invertible in $`\kappa_A`;
+* _totally ramified with respect to $`A`_
+  ({forward}`TauCeti.Algebra.IsTotallyRamifiedWRT` of $`A` and $`L`) if $`n = 1` and
+  $`\kappa(\mathfrak{m}_1) = \kappa_A`.
 
-The definitions take `L` to be a field; for a finite separable `K`-algebra `∏ Lⱼ` Stacks asks
-for them of every factor `Lⱼ`. Ramification indices are Mathlib's `Ideal.ramificationIdx`
-and residue degrees are Mathlib's `Ideal.inertiaDeg`. The definitions, the comparisons between
-them, their transport along integral-closure models and the tower lemmas `trans` only need `A`
-to be local (`trans` also asks the integral closure of `A` in the intermediate field to be a
-discrete valuation ring); the remaining results assume `A` is a discrete valuation ring. For
-extensions of nonarchimedean local fields, the valuation-theoretic counterparts are
-`TauCeti.IsTamelyRamified` and `TauCeti.IsTotallyRamified`.
+The definitions take $`L` to be a field; for a finite separable $`K`-algebra $`\prod_j L_j` Stacks
+asks for them of every factor $`L_j`. Ramification indices are Mathlib's
+{name}`Ideal.ramificationIdx` and residue degrees are Mathlib's {name}`Ideal.inertiaDeg`. The
+definitions, the comparisons between them, their transport along integral-closure models and the
+tower lemmas {tactic}`trans` only need $`A` to be local ({tactic}`trans` also asks the integral
+closure of $`A` in the intermediate field to be a discrete valuation ring); the remaining results
+assume $`A` is a discrete valuation ring. For extensions of nonarchimedean local fields, the
+valuation-theoretic counterparts are
+{name (scope := "TauCeti.NumberTheory.LocalField.RamificationIndex")}`TauCeti.IsTamelyRamified` and
+{name (scope := "TauCeti.NumberTheory.LocalField.RamificationIndex")}`TauCeti.IsTotallyRamified`.
 
 ## Main results
 
-* `TauCeti.Algebra.IsUnramifiedWRT.isTamelyRamifiedWRT`: unramified extensions are tamely
+* {forward}`TauCeti.Algebra.IsUnramifiedWRT.isTamelyRamifiedWRT`: unramified extensions are tamely
   ramified.
-* `TauCeti.Algebra.IsTotallyRamifiedWRT.isTamelyRamifiedWRT_iff`: a totally ramified extension
-  is tamely ramified iff its ramification index is invertible in the residue field of `A`.
-* `TauCeti.Algebra.isTamelyRamifiedWRT_iff_of_isIntegralClosure` and
-  `TauCeti.Algebra.isUnramifiedWRT_iff_of_isIntegralClosure`: the conditions may be checked on
-  any integral closure of `A` in `L`.
-* `TauCeti.Algebra.IsTamelyRamifiedWRT.trans` and `TauCeti.Algebra.IsUnramifiedWRT.trans`: for a
-  tower `K ⊆ M ⊆ L` such that the integral closure `A_M` of `A` in `M` is a discrete valuation
-  ring, if `M` is tamely ramified (resp. unramified) with respect to `A` and `L` with respect to
-  `A_M`, then `L` is tamely ramified (resp. unramified) with respect to `A`.
-* `TauCeti.Algebra.IsTamelyRamifiedWRT.tower_bot` and
-  `TauCeti.Algebra.IsUnramifiedWRT.tower_bot`: both properties pass from an extension `L` of `M`
-  to `M`, for `M` finite over `K`.
-* `TauCeti.Algebra.isTamelyRamifiedWRT_of_charZero`: if the residue field of `A` has
-  characteristic zero, every finite extension of `K` is tamely ramified with respect to `A`.
-* `TauCeti.Algebra.IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd`: when `L` is
-  tamely ramified with respect to `A`, the ramification indices of the maximal ideals of the
-  integral closure have a common multiple invertible in the residue field of `A`.
-* `TauCeti.Algebra.isUnramifiedWRT_iff_forall_isUnramifiedAt`: `L` is unramified with respect
-  to `A` iff the integral closure of `A` in `L` is unramified over `A` at every prime.
-* `TauCeti.Algebra.isUnramifiedWRT_iff_etale`: `L` is unramified with respect to `A` iff the
-  integral closure of `A` in `L` is étale over `A`.
-* `TauCeti.Algebra.isUnramifiedWRT_of_isFractionRing`: the fraction field of `A` is unramified
-  with respect to `A`.
-* `TauCeti.Algebra.isTotallyRamifiedWRT_iff_exists_ramificationIdx_eq_finrank`: `L` is totally
-  ramified with respect to `A` iff some maximal ideal of the integral closure has ramification
-  index `[L : K]`.
+* {forward}`TauCeti.Algebra.IsTotallyRamifiedWRT.isTamelyRamifiedWRT_iff`: a totally ramified
+  extension is tamely ramified iff its ramification index is invertible in the residue field of
+  $`A`.
+* {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_iff_of_isIntegralClosure` and
+  {forward}`TauCeti.Algebra.isUnramifiedWRT_iff_of_isIntegralClosure`: the conditions may be checked
+  on any integral closure of $`A` in $`L`.
+* {forward}`TauCeti.Algebra.IsTamelyRamifiedWRT.trans` and
+  {forward}`TauCeti.Algebra.IsUnramifiedWRT.trans`: for a tower $`K \subseteq M \subseteq L` such
+  that the integral closure $`A_M` of $`A` in $`M` is a discrete valuation ring, if $`M` is tamely
+  ramified (resp. unramified) with respect to $`A` and $`L` with respect to $`A_M`, then $`L` is
+  tamely ramified (resp. unramified) with respect to $`A`.
+* {forward}`TauCeti.Algebra.IsTamelyRamifiedWRT.tower_bot` and
+  {forward}`TauCeti.Algebra.IsUnramifiedWRT.tower_bot`: both properties pass from an extension $`L`
+  of $`M` to $`M`, for $`M` finite over $`K`.
+* {forward}`TauCeti.Algebra.isTamelyRamifiedWRT_of_charZero`: if the residue field of $`A` has
+  characteristic zero, every finite extension of $`K` is tamely ramified with respect to $`A`.
+* {forward}`TauCeti.Algebra.IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd`: when $`L`
+  is tamely ramified with respect to $`A`, the ramification indices of the maximal ideals of the
+  integral closure have a common multiple invertible in the residue field of $`A`.
+* {forward}`TauCeti.Algebra.isUnramifiedWRT_iff_forall_isUnramifiedAt`: $`L` is unramified with
+  respect to $`A` iff the integral closure of $`A` in $`L` is unramified over $`A` at every prime.
+* {forward}`TauCeti.Algebra.isUnramifiedWRT_iff_etale`: $`L` is unramified with respect to $`A` iff
+  the integral closure of $`A` in $`L` is étale over $`A`.
+* {forward}`TauCeti.Algebra.isUnramifiedWRT_of_isFractionRing`: the fraction field of $`A` is
+  unramified with respect to $`A`.
+* {forward}`TauCeti.Algebra.isTotallyRamifiedWRT_iff_exists_ramificationIdx_eq_finrank`: $`L` is
+  totally ramified with respect to $`A` iff some maximal ideal of the integral closure has
+  ramification index $`[L : K]`.
 
 ## References
 
-* [Stacks Project, Remark 15.113.6 and Definition 15.113.7](https://stacks.math.columbia.edu/tag/09E9).
+* [Stacks Project, Remark 15.113.6 and Definition
+  15.113.7](https://stacks.math.columbia.edu/tag/09E9).
 -/
 
 public section
@@ -89,30 +100,31 @@ section Definitions
 
 variable (A L : Type*) [CommRing A] [IsLocalRing A] [Field L] [Algebra A L]
 
-/-- `L` is **unramified with respect to the local ring `A`**: every maximal ideal of the integral
-closure of `A` in `L` has ramification index one and separable residue field extension over the
-residue field of `A`. This is Stacks' notion for `A` a discrete valuation ring and `L` a finite
-separable extension of its fraction field. -/
+/-- {lean}`L` is *unramified with respect to the local ring {lean}`A`*: every maximal ideal of the
+integral closure of {lean}`A` in {lean}`L` has ramification index one and separable residue field
+extension over the residue field of {lean}`A`. This is Stacks' notion for {lean}`A` a discrete
+valuation ring and {lean}`L` a finite separable extension of its fraction field. -/
 @[stacks 09E9 "(1)"]
 def IsUnramifiedWRT : Prop :=
   ∀ (P : Ideal (integralClosure A L)) [P.IsMaximal] [P.LiesOver (maximalIdeal A)],
     P.ramificationIdx A = 1 ∧
       Algebra.IsSeparable (A ⧸ maximalIdeal A) (integralClosure A L ⧸ P)
 
-/-- `L` is **tamely ramified with respect to the local ring `A`**: every maximal ideal of the
-integral closure of `A` in `L` has separable residue field extension over the residue field of
-`A`, and a ramification index invertible in that residue field. This is Stacks' notion for `A` a
-discrete valuation ring and `L` a finite separable extension of its fraction field. -/
+/-- {lean}`L` is *tamely ramified with respect to the local ring {lean}`A`*: every maximal ideal of
+the integral closure of {lean}`A` in {lean}`L` has separable residue field extension over the
+residue field of {lean}`A`, and a ramification index invertible in that residue field. This is
+Stacks' notion for {lean}`A` a discrete valuation ring and {lean}`L` a finite separable extension of
+its fraction field. -/
 @[stacks 09E9 "(2)"]
 def IsTamelyRamifiedWRT : Prop :=
   ∀ (P : Ideal (integralClosure A L)) [P.IsMaximal] [P.LiesOver (maximalIdeal A)],
     Algebra.IsSeparable (A ⧸ maximalIdeal A) (integralClosure A L ⧸ P) ∧
       IsUnit ((P.ramificationIdx A : ℕ) : A ⧸ maximalIdeal A)
 
-/-- `L` is **totally ramified with respect to the local ring `A`**: the integral closure of `A`
-in `L` has exactly one maximal ideal, and its residue degree over `A` is one. This is Stacks'
-notion for `A` a discrete valuation ring and `L` a finite separable extension of its fraction
-field. -/
+/-- {lean}`L` is *totally ramified with respect to the local ring {lean}`A`*: the integral closure
+of {lean}`A` in {lean}`L` has exactly one maximal ideal, and its residue degree over {lean}`A` is
+one. This is Stacks' notion for {lean}`A` a discrete valuation ring and {lean}`L` a finite separable
+extension of its fraction field. -/
 @[stacks 09E9 "(3)"]
 def IsTotallyRamifiedWRT : Prop :=
   (∃! P : Ideal (integralClosure A L), P.IsMaximal) ∧
@@ -120,7 +132,7 @@ def IsTotallyRamifiedWRT : Prop :=
 
 variable {A L}
 
-/-- Unfolds `IsUnramifiedWRT` to its defining condition on maximal ideals. -/
+/-- Unfolds {name}`IsUnramifiedWRT` to its defining condition on maximal ideals. -/
 theorem isUnramifiedWRT_def :
     IsUnramifiedWRT A L ↔
       ∀ (P : Ideal (integralClosure A L)) [P.IsMaximal] [P.LiesOver (maximalIdeal A)],
@@ -128,7 +140,7 @@ theorem isUnramifiedWRT_def :
           Algebra.IsSeparable (A ⧸ maximalIdeal A) (integralClosure A L ⧸ P) :=
   Iff.rfl
 
-/-- Unfolds `IsTamelyRamifiedWRT` to its defining condition on maximal ideals. -/
+/-- Unfolds {name}`IsTamelyRamifiedWRT` to its defining condition on maximal ideals. -/
 theorem isTamelyRamifiedWRT_def :
     IsTamelyRamifiedWRT A L ↔
       ∀ (P : Ideal (integralClosure A L)) [P.IsMaximal] [P.LiesOver (maximalIdeal A)],
@@ -137,7 +149,7 @@ theorem isTamelyRamifiedWRT_def :
   Iff.rfl
 
 omit [IsLocalRing A] in
-/-- Unfolds `IsTotallyRamifiedWRT` to its defining condition on maximal ideals. -/
+/-- Unfolds {name}`IsTotallyRamifiedWRT` to its defining condition on maximal ideals. -/
 theorem isTotallyRamifiedWRT_def :
     IsTotallyRamifiedWRT A L ↔
       (∃! P : Ideal (integralClosure A L), P.IsMaximal) ∧
@@ -149,7 +161,7 @@ theorem IsUnramifiedWRT.isTamelyRamifiedWRT (h : IsUnramifiedWRT A L) :
     IsTamelyRamifiedWRT A L := fun P _ _ ↦ ⟨(h P).2, by simp [(h P).1]⟩
 
 /-- A totally ramified extension has trivial residue field extensions, so it is tamely ramified
-exactly when its ramification index is invertible in the residue field of `A`. -/
+exactly when its ramification index is invertible in the residue field of {lean}`A`. -/
 theorem IsTotallyRamifiedWRT.isTamelyRamifiedWRT_iff (h : IsTotallyRamifiedWRT A L) :
     IsTamelyRamifiedWRT A L ↔
       ∀ (P : Ideal (integralClosure A L)) [P.IsMaximal] [P.LiesOver (maximalIdeal A)],
@@ -171,7 +183,7 @@ section IntegralClosure
 variable {A L : Type*} [CommRing A] [IsLocalRing A] [Field L] [Algebra A L]
 
 /-- Tameness at the maximal ideals over the closed point transfers along an isomorphism of
-`A`-algebras. -/
+{lean}`A`-algebras. -/
 private theorem forall_tame_of_algEquiv {B C : Type*} [CommRing B] [CommRing C] [Algebra A B]
     [Algebra A C] (e : B ≃ₐ[A] C)
     (h : ∀ (Q : Ideal C) [Q.IsMaximal] [Q.LiesOver (maximalIdeal A)],
@@ -190,7 +202,7 @@ private theorem forall_tame_of_algEquiv {B C : Type*} [CommRing B] [CommRing C] 
     Ideal.ramificationIdx_map_algEquiv e P ▸ (h (P.map (e : B →+* C))).2⟩
 
 /-- Unramifiedness at the maximal ideals over the closed point transfers along an isomorphism of
-`A`-algebras. -/
+{lean}`A`-algebras. -/
 private theorem forall_unramified_of_algEquiv {B C : Type*} [CommRing B] [CommRing C]
     [Algebra A B] [Algebra A C] (e : B ≃ₐ[A] C)
     (h : ∀ (Q : Ideal C) [Q.IsMaximal] [Q.LiesOver (maximalIdeal A)],
@@ -209,8 +221,8 @@ private theorem forall_unramified_of_algEquiv {B C : Type*} [CommRing B] [CommRi
 variable (B : Type*) [CommRing B] [Algebra A B] [Algebra B L] [IsScalarTower A B L]
   [IsIntegralClosure B A L]
 
-/-- `IsTamelyRamifiedWRT A L` can be checked on any integral closure `B` of `A` in `L`, not only
-on the subalgebra `integralClosure A L`. -/
+/-- {lean}`IsTamelyRamifiedWRT A L` can be checked on any integral closure {lean}`B` of {lean}`A` in
+{lean}`L`, not only on the subalgebra {lean}`integralClosure A L`. -/
 theorem isTamelyRamifiedWRT_iff_of_isIntegralClosure :
     IsTamelyRamifiedWRT A L ↔
       ∀ (P : Ideal B) [P.IsMaximal] [P.LiesOver (maximalIdeal A)],
@@ -219,8 +231,8 @@ theorem isTamelyRamifiedWRT_iff_of_isIntegralClosure :
   ⟨fun h ↦ forall_tame_of_algEquiv (IsIntegralClosure.equiv A B L (integralClosure A L)) h,
     fun h ↦ forall_tame_of_algEquiv (IsIntegralClosure.equiv A (integralClosure A L) L B) h⟩
 
-/-- `IsUnramifiedWRT A L` can be checked on any integral closure `B` of `A` in `L`, not only on
-the subalgebra `integralClosure A L`. -/
+/-- {lean}`IsUnramifiedWRT A L` can be checked on any integral closure {lean}`B` of {lean}`A` in
+{lean}`L`, not only on the subalgebra {lean}`integralClosure A L`. -/
 theorem isUnramifiedWRT_iff_of_isIntegralClosure :
     IsUnramifiedWRT A L ↔
       ∀ (P : Ideal B) [P.IsMaximal] [P.LiesOver (maximalIdeal A)],
@@ -237,8 +249,9 @@ variable (A K L : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [IsScalarTower A K L] [FiniteDimensional K L]
 
 include K in
-/-- If the residue field of a discrete valuation ring `A` has characteristic zero, every finite
-extension `L` of its fraction field `K` is tamely ramified with respect to `A`. -/
+/-- If the residue field of a discrete valuation ring {lean}`A` has characteristic zero, every
+finite extension {lean}`L` of its fraction field {lean}`K` is tamely ramified with respect to
+{lean}`A`. -/
 theorem isTamelyRamifiedWRT_of_charZero [CharZero (A ⧸ maximalIdeal A)] :
     IsTamelyRamifiedWRT A L := by
   have : CharZero A := (Ideal.Quotient.mk (maximalIdeal A)).charZero
@@ -253,10 +266,10 @@ theorem isTamelyRamifiedWRT_of_charZero [CharZero (A ⧸ maximalIdeal A)] :
 
 include K in
 variable {A L} in
-/-- For a finite extension `L` of the fraction field `K` of a discrete valuation ring `A` that is
-tamely ramified with respect to `A`, there is a natural number invertible in the residue field of
-`A` that is divisible by the ramification index over `A` of every maximal ideal of the integral
-closure of `A` in `L`. -/
+/-- For a finite extension {lean}`L` of the fraction field {lean}`K` of a discrete valuation ring
+{lean}`A` that is tamely ramified with respect to {lean}`A`, there is a natural number invertible in
+the residue field of {lean}`A` that is divisible by the ramification index over {lean}`A` of every
+maximal ideal of the integral closure of {lean}`A` in {lean}`L`. -/
 theorem IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd
     (h : IsTamelyRamifiedWRT A L) :
     ∃ e : ℕ, IsUnit (e : A ⧸ maximalIdeal A) ∧
@@ -280,9 +293,9 @@ variable [Algebra.IsSeparable K L]
 
 include K
 
-/-- For a finite separable extension `L` of the fraction field of a discrete valuation ring `A`,
-the integral closure of `A` in `L` is unramified over `A` at every prime exactly when `L` is
-unramified with respect to `A`. -/
+/-- For a finite separable extension {lean}`L` of the fraction field of a discrete valuation ring
+{lean}`A`, the integral closure of {lean}`A` in {lean}`L` is unramified over {lean}`A` at every
+prime exactly when {lean}`L` is unramified with respect to {lean}`A`. -/
 theorem isUnramifiedWRT_iff_forall_isUnramifiedAt :
     IsUnramifiedWRT A L ↔
       ∀ (P : Ideal (integralClosure A L)) [P.IsPrime], Algebra.IsUnramifiedAt A P := by
@@ -307,8 +320,9 @@ theorem isUnramifiedWRT_iff_forall_isUnramifiedAt :
   have : P.IsMaximal := Ideal.IsPrime.isMaximal ‹_› hP
   exact (Ideal.isUnramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable_quotient _ P).mpr (h P)
 
-/-- A finite separable extension `L` of the fraction field of a discrete valuation ring `A` is
-unramified with respect to `A` iff the integral closure of `A` in `L` is étale over `A`. -/
+/-- A finite separable extension {lean}`L` of the fraction field of a discrete valuation ring
+{lean}`A` is unramified with respect to {lean}`A` iff the integral closure of {lean}`A` in {lean}`L`
+is étale over {lean}`A`. -/
 theorem isUnramifiedWRT_iff_etale :
     IsUnramifiedWRT A L ↔ Algebra.Etale A (integralClosure A L) := by
   have : Module.Finite A (integralClosure A L) := IsIntegralClosure.finite A K L _
@@ -320,9 +334,9 @@ theorem isUnramifiedWRT_iff_etale :
     formallyUnramified_iff_forall.mpr fun q ↦ h q.asIdeal
   exact Etale.of_formallyUnramified_of_flat_of_isNoetherianRing
 
-/-- A finite separable extension `L` of the fraction field `K` of a discrete valuation ring `A` is
-totally ramified with respect to `A` iff some maximal ideal of the integral closure of `A` in `L`
-has ramification index `[L : K]`. -/
+/-- A finite separable extension {lean}`L` of the fraction field {lean}`K` of a discrete valuation
+ring {lean}`A` is totally ramified with respect to {lean}`A` iff some maximal ideal of the integral
+closure of {lean}`A` in {lean}`L` has ramification index $`[L : K]`. -/
 theorem isTotallyRamifiedWRT_iff_exists_ramificationIdx_eq_finrank :
     IsTotallyRamifiedWRT A L ↔
       ∃ P : Ideal (integralClosure A L), P.IsMaximal ∧
@@ -390,10 +404,10 @@ variable {A M L : Type*} [CommRing A] [Field M] [Field L] [Algebra A M]
 attribute [local instance] integralClosureMapAlgebra isScalarTower_integralClosureMapAlgebra_left
   isScalarTower_integralClosureMapAlgebra_right
 
-/-- **Tame ramification in towers.** Let `M ⊆ L` be fields over the local ring `A` such that the
-integral closure `A_M` of `A` in `M` is a discrete valuation ring. If `M` is tamely ramified with
-respect to `A` and `L` is tamely ramified with respect to `A_M`, then `L` is tamely ramified with
-respect to `A`. -/
+/-- *Tame ramification in towers.* Let $`M \subseteq L` be fields over the local ring {lean}`A` such
+that the integral closure $`A_M` of {lean}`A` in {lean}`M` is a discrete valuation ring. If
+{lean}`M` is tamely ramified with respect to {lean}`A` and {lean}`L` is tamely ramified with respect
+to $`A_M`, then {lean}`L` is tamely ramified with respect to {lean}`A`. -/
 theorem IsTamelyRamifiedWRT.trans [IsLocalRing A] [IsDiscreteValuationRing (integralClosure A M)]
     (hM : IsTamelyRamifiedWRT A M) (hL : IsTamelyRamifiedWRT (integralClosure A M) L) :
     IsTamelyRamifiedWRT A L := by
@@ -418,10 +432,10 @@ theorem IsTamelyRamifiedWRT.trans [IsLocalRing A] [IsDiscreteValuationRing (inte
   rw [← map_natCast (algebraMap (A ⧸ maximalIdeal A)
     (integralClosure A M ⧸ maximalIdeal (integralClosure A M))), h, map_zero]
 
-/-- **Unramified extensions in towers.** Let `M ⊆ L` be fields over the local ring `A` such that
-the integral closure `A_M` of `A` in `M` is a discrete valuation ring. If `M` is unramified with
-respect to `A` and `L` is unramified with respect to `A_M`, then `L` is unramified with respect
-to `A`. -/
+/-- *Unramified extensions in towers.* Let $`M \subseteq L` be fields over the local ring {lean}`A`
+such that the integral closure $`A_M` of {lean}`A` in {lean}`M` is a discrete valuation ring. If
+{lean}`M` is unramified with respect to {lean}`A` and {lean}`L` is unramified with respect to
+$`A_M`, then {lean}`L` is unramified with respect to {lean}`A`. -/
 theorem IsUnramifiedWRT.trans [IsLocalRing A] [IsDiscreteValuationRing (integralClosure A M)]
     (hM : IsUnramifiedWRT A M) (hL : IsUnramifiedWRT (integralClosure A M) L) :
     IsUnramifiedWRT A L := by
@@ -449,8 +463,9 @@ variable (K : Type*) [Field K] [IsDomain A] [IsDiscreteValuationRing A] [Algebra
   [IsFractionRing A K] [Algebra K M] [IsScalarTower A K M] [FiniteDimensional K M]
 
 include K in
-/-- Let `M` be a finite extension of the fraction field `K` of a discrete valuation ring `A`, and
-`L` any extension of `M`. If `L` is tamely ramified with respect to `A`, then so is `M`. -/
+/-- Let {lean}`M` be a finite extension of the fraction field {lean}`K` of a discrete valuation ring
+{lean}`A`, and {lean}`L` any extension of {lean}`M`. If {lean}`L` is tamely ramified with respect to
+{lean}`A`, then so is {lean}`M`. -/
 theorem IsTamelyRamifiedWRT.tower_bot (h : IsTamelyRamifiedWRT A L) : IsTamelyRamifiedWRT A M := by
   intro Q _ _
   have : IsDedekindDomain (integralClosure A M) := integralClosure.isDedekindDomain A K M
@@ -470,8 +485,9 @@ theorem IsTamelyRamifiedWRT.tower_bot (h : IsTamelyRamifiedWRT A L) : IsTamelyRa
     isUnit_of_dvd_unit (Nat.cast_dvd_cast hdvd) he⟩
 
 include K in
-/-- Let `M` be a finite extension of the fraction field `K` of a discrete valuation ring `A`, and
-`L` any extension of `M`. If `L` is unramified with respect to `A`, then so is `M`. -/
+/-- Let {lean}`M` be a finite extension of the fraction field {lean}`K` of a discrete valuation ring
+{lean}`A`, and {lean}`L` any extension of {lean}`M`. If {lean}`L` is unramified with respect to
+{lean}`A`, then so is {lean}`M`. -/
 theorem IsUnramifiedWRT.tower_bot (h : IsUnramifiedWRT A L) : IsUnramifiedWRT A M := by
   intro Q _ _
   have : IsDedekindDomain (integralClosure A M) := integralClosure.isDedekindDomain A K M
@@ -494,8 +510,8 @@ end TowerBot
 
 end Tower
 
-/-- The fraction field of a discrete valuation ring `A` is unramified with respect to `A`: the
-integral closure of `A` in it is `A` itself. -/
+/-- The fraction field of a discrete valuation ring {lean}`A` is unramified with respect to
+{lean}`A`: the integral closure of {lean}`A` in it is {lean}`A` itself. -/
 theorem isUnramifiedWRT_of_isFractionRing (A L : Type*) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [Field L] [Algebra A L] [IsFractionRing A L] :
     IsUnramifiedWRT A L := by

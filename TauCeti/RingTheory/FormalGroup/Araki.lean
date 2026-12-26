@@ -6,46 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.FormalGroup.Typical.Expansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Araki coefficients of the p-series
 
 For a commutative formal group law, take successive coefficients of the residual after
-subtracting the preceding terms of its `p`-series by the formal group law. For a `p`-typical
-law over a ring in which all primes other than `p` are units, this gives the full Araki
-expansion of the `p`-series as a formal-group sum in the degrees `p ^ i`. The formula
+subtracting the preceding terms of its $`p`-series by the formal group law. For a $`p`-typical
+law over a ring in which all primes other than $`p` are units, this gives the full Araki
+expansion of the $`p`-series as a formal-group sum in the degrees $`p^i`. The formula
 is stated coefficientwise using finite sums, which specify all coefficients of the infinite sum.
 
-Over a `ℚ`-algebra the Araki coefficients are triangular in the logarithm: `a_n` is
-`(p - p ^ (p ^ n)) ℓ_n` plus a function of `ℓ_k` and `a_k` for `k < n`, where `ℓ_k` is the
-degree-`p ^ k` coefficient of the logarithm (`FormalGroup.arakiCoeff_sub_arakiCoeff`).
+Over a $`\mathbb{Q}`-algebra the Araki coefficients are triangular in the logarithm: $`a_n` is
+$`(p - p^{p^n}) \mathcal{l}_n` plus a function of $`\mathcal{l}_k` and $`a_k` for $`k < n`, where
+$`\mathcal{l}_k` is the degree-$`p^k` coefficient of the logarithm
+({forward}`FormalGroup.arakiCoeff_sub_arakiCoeff`).
 
-Araki's expansion also governs homomorphisms. Let `f : G → F` be a homomorphism of `p`-typical
-laws, with `f(X) = ∑^F_{i ≥ 0} t_i X ^ (p ^ i)`, and let `a_i` and `b_j` be the Araki coefficients
-of `F` and `G`. Expanding both sides of `f([p]_G(X)) = [p]_F(f(X))` gives the identity
-`∑^F_{i, j ≥ 0} t_i b_j ^ (p ^ i) X ^ (p ^ (i + j)) =`
-`∑^F_{i, j ≥ 0} a_i t_j ^ (p ^ i) X ^ (p ^ (i + j))`
-(`TauCeti.FormalGroupHom.coeff_sum_mul_arakiCoeff_pow_eq_coeff_sum_arakiCoeff_mul_pow`). For the
-inverse of an isomorphism `t_0` is a unit, and for a strict isomorphism `t_0 = 1`; Ravenel states
-the identity for the universal strict isomorphism of `p`-typical laws, where it determines the
-right unit of the Hopf algebroid `(V, VT)`, and uses it for arbitrary isomorphisms to classify laws
-of finite height over separably closed fields. In degree `p` it reads
-`b_1 t_0 = a_1 t_0 ^ p + (p - p ^ p) t_1`
-(`TauCeti.FormalGroupHom.arakiCoeff_one_mul_coeff_one_eq`).
+Araki's expansion also governs homomorphisms. Let $`f : G \to F` be a homomorphism of $`p`-typical
+laws, with $`f(X) = \sum^F_{i \ge 0} t_i X^{p^i}`, and let $`a_i` and $`b_j` be the Araki
+coefficients of $`F` and $`G`. Expanding both sides of $`f([p]_G(X)) = [p]_F(f(X))` gives the
+identity $`\sum^F_{i, j \ge 0} t_i b_j^{p^i} X^{p^{i + j}} =`
+$`\sum^F_{i, j \ge 0} a_i t_j^{p^i} X^{p^{i + j}}`
+({forward}`TauCeti.FormalGroupHom.coeff_sum_mul_arakiCoeff_pow_eq_coeff_sum_arakiCoeff_mul_pow`).
+For the inverse of an isomorphism $`t_0` is a unit, and for a strict isomorphism $`t_0 = 1`; Ravenel
+states the identity for the universal strict isomorphism of $`p`-typical laws, where it determines
+the right unit of the Hopf algebroid $`(V, VT)`, and uses it for arbitrary isomorphisms to classify
+laws of finite height over separably closed fields. In degree $`p` it reads
+$`b_1 t_0 = a_1 t_0^p + (p - p^p) t_1`
+({forward}`TauCeti.FormalGroupHom.arakiCoeff_one_mul_coeff_one_eq`).
 
 ## Main results
 
-* `FormalGroup.coeff_nsmulSeries_eq_sum_arakiCoeff`: Araki's `p`-series formula.
-* `FormalGroup.arakiCoeff_sub_arakiCoeff`: Araki coefficients are triangular in the logarithm.
-* `FormalGroup.Curve.IsPTypical.coeff_nsmul_eq_coeff_sum_arakiCoeff_mul` and
-  `TauCeti.FormalGroupHom.coeff_nsmul_mapCurve_eq_coeff_sum_mul_arakiCoeff`: the two expansions of
-  `f([p]_G(X)) = [p]_F(f(X))`.
-* `TauCeti.FormalGroupHom.coeff_sum_mul_arakiCoeff_pow_eq_coeff_sum_arakiCoeff_mul_pow`: Ravenel's
-  Theorem A2.2.6 for homomorphisms of `p`-typical laws.
+* {forward}`FormalGroup.coeff_nsmulSeries_eq_sum_arakiCoeff`: Araki's $`p`-series formula.
+* {forward}`FormalGroup.arakiCoeff_sub_arakiCoeff`: Araki coefficients are triangular in the
+  logarithm.
+* {forward}`FormalGroup.Curve.IsPTypical.coeff_nsmul_eq_coeff_sum_arakiCoeff_mul` and
+  {forward}`TauCeti.FormalGroupHom.coeff_nsmul_mapCurve_eq_coeff_sum_mul_arakiCoeff`: the two
+  expansions of $`f([p]_G(X)) = [p]_F(f(X))`.
+* {forward}`TauCeti.FormalGroupHom.coeff_sum_mul_arakiCoeff_pow_eq_coeff_sum_arakiCoeff_mul_pow`:
+  Ravenel's Theorem A2.2.6 for homomorphisms of $`p`-typical laws.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2,
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2,
   equations (A2.2.2) and (A2.2.4), Theorem A2.2.6 and the proof of Theorem A2.2.12.
 -/
 
@@ -58,19 +63,21 @@ namespace FormalGroup
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The Araki coefficient in degree `p ^ n`, obtained from the residual of the `p`-series
-after subtracting the formal-group sum of the previous terms: the `p`-typical expansion coefficients
-of the curve `[p]_F(X)`. -/
+/-- The Araki coefficient in degree $`p^n`, obtained from the residual of the {lean}`p`-series after
+subtracting the formal-group sum of the previous terms: the {lean}`p`-typical expansion coefficients
+of the curve $`[p]_F(X)`. -/
 noncomputable def arakiCoeff (F : FormalGroup R) {p : ℕ} (hp : p.Prime) (n : ℕ) : R :=
   (p • F.tautologicalCurve).pTypicalCoeff hp.ne_zero n
 
 variable (F : FormalGroup R) {p : ℕ} (hp : p.Prime)
 
-/-- The Araki coefficients are the `p`-typical expansion coefficients of the `p`-series. -/
+/-- The Araki coefficients are the {lean}`p`-typical expansion coefficients of the {lean}`p`-series.
+-/
 theorem arakiCoeff_eq_pTypicalCoeff (n : ℕ) :
     F.arakiCoeff hp n = (p • F.tautologicalCurve).pTypicalCoeff hp.ne_zero n := (rfl)
 
-/-- The first Araki coefficient is the linear coefficient of the `p`-series, namely `p`. -/
+/-- The first Araki coefficient is the linear coefficient of the {lean}`p`-series, namely {lean}`p`.
+-/
 @[simp]
 theorem arakiCoeff_zero : F.arakiCoeff hp 0 = (p : R) := by
   simp [arakiCoeff_eq_pTypicalCoeff, Curve.toPowerSeries_nsmul]
@@ -84,7 +91,7 @@ theorem map_arakiCoeff (φ : R →+* S) (n : ℕ) :
 
 variable [F.IsComm]
 
-/-- The coefficient recursion for the formal-group expansion of the `p`-series. -/
+/-- The coefficient recursion for the formal-group expansion of the {lean}`p`-series. -/
 theorem arakiCoeff_eq_coeff_sub_sum (n : ℕ) :
     F.arakiCoeff hp n = coeff (p ^ n)
       (p • F.tautologicalCurve -
@@ -92,9 +99,9 @@ theorem arakiCoeff_eq_coeff_sub_sum (n : ℕ) :
           (F.arakiCoeff hp j)).toPowerSeries :=
   Curve.pTypicalCoeff_eq_coeff_sub_sum _ _ n
 
-/-- **Araki's `p`-series formula.** In degrees below `p ^ n`, the `p`-series is the sum
-in `F` of the monomials `a_j X ^ (p ^ j)` for `j < n`, where `a_j` are the Araki
-coefficients of `F`. -/
+/-- *Araki's {lean}`p`-series formula.* In degrees below $`p^n`, the {lean}`p`-series is the sum
+in {lean}`F` of the monomials $`a_j X^{p^j}` for $`j < n`, where $`a_j` are the Araki
+coefficients of {lean}`F`. -/
 theorem coeff_nsmulSeries_eq_sum_arakiCoeff (hF : F.IsPTypical p)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {n k : ℕ} (hk : k < p ^ n) :
     coeff k (F.nsmulSeries p) = coeff k
@@ -106,9 +113,9 @@ theorem coeff_nsmulSeries_eq_sum_arakiCoeff (hF : F.IsPTypical p)
     ← hγ.coeff_eq_coeff_sum_pTypicalCoeff hF hp hunit hk,
     Curve.toPowerSeries_nsmul, toPowerSeries_tautologicalCurve, PowerSeries.X_subst]
 
-/-- **Araki's logarithm recursion.** Writing `ℓ_i` for the degree-`p ^ i` coefficient
-of the logarithm and `a_i` for the Araki coefficients, this is
-`p * ℓ_n = ∑_{j = 0}^n ℓ_(n-j) * a_j ^ (p ^ (n-j))`. -/
+/-- *Araki's logarithm recursion.* Writing $`\mathcal{l}_i` for the degree-$`p^i` coefficient
+of the logarithm and $`a_i` for the Araki coefficients, this is
+$`p \cdot \mathcal{l}_n = \sum_{j = 0}^n \mathcal{l}_{n-j} \cdot a_j^{p^{n-j}}`. -/
 theorem natCast_mul_coeff_log_eq_sum_arakiCoeff [Algebra ℚ R] (hF : F.IsPTypical p) (n : ℕ) :
     (p : R) * coeff (p ^ n) F.log =
       ∑ j ∈ range (n + 1), coeff (p ^ (n - j)) F.log * F.arakiCoeff hp j ^ (p ^ (n - j)) := by
@@ -116,11 +123,11 @@ theorem natCast_mul_coeff_log_eq_sum_arakiCoeff [Algebra ℚ R] (hF : F.IsPTypic
     nsmulHom_toPowerSeries, coeff_one_nsmulSeries] using
     (F.nsmulHom p).coeff_one_mul_coeff_log_eq_sum_pTypicalCoeff hp.ne_zero hF hF n
 
-/-- **The Araki coefficients are triangular in the logarithm.** Let `F` and `G` be `p`-typical laws
-over a `ℚ`-algebra whose logarithms agree in the degrees `p ^ k` for `k < n`. Then
-`a_n(F) - a_n(G) = (p - p ^ (p ^ n)) (ℓ_n(F) - ℓ_n(G))`, where `ℓ_n` is the degree-`p ^ n`
-coefficient of the logarithm. In particular `a_n(F) = a_n(G)` when the logarithms also agree in
-degree `p ^ n`. -/
+/-- *The Araki coefficients are triangular in the logarithm.* Let {lean}`F` and {lean}`G` be
+{lean}`p`-typical laws over a $`\mathbb{Q}`-algebra whose logarithms agree in the degrees $`p^k` for
+$`k < n`. Then $`a_n(F) - a_n(G) = (p - p^{p^n}) (\mathcal{l}_n(F) - \mathcal{l}_n(G))`, where
+$`\mathcal{l}_n` is the degree-$`p^n` coefficient of the logarithm. In particular $`a_n(F) = a_n(G)`
+when the logarithms also agree in degree $`p^n`. -/
 theorem arakiCoeff_sub_arakiCoeff [Algebra ℚ R] (hF : F.IsPTypical p) (G : FormalGroup R)
     [G.IsComm] (hG : G.IsPTypical p) {n : ℕ}
     (h : ∀ k < n, coeff (p ^ k) F.log = coeff (p ^ k) G.log) :
@@ -149,17 +156,18 @@ theorem arakiCoeff_sub_arakiCoeff [Algebra ℚ R] (hF : F.IsPTypical p) (G : For
         rw [h _ (by omega), ha _ (by have := mem_range.1 hj; omega)]
     linear_combination key G hG - key F hF - hs
 
-/-! ### Ravenel's Theorem A2.2.6 for homomorphisms of `p`-typical laws -/
+/-! ### Ravenel's Theorem A2.2.6 for homomorphisms of $`p`-typical laws -/
 
 section Hom
 
 variable {F}
 
-/-- **The `p`-series of a `p`-typical curve.** Let `γ = ∑^F_{j ≥ 0} t_j X ^ (p ^ j)` be a
-`p`-typical curve on a `p`-typical law `F` over a ring in which every prime `q ≠ p` is invertible,
-and let `a_i` be the Araki coefficients of `F`. Then
-`[p]_F(γ(X)) = ∑^F_{i, j ≥ 0} a_i t_j ^ (p ^ i) X ^ (p ^ (i + j))`: below degree `p ^ n` it agrees
-with the formal-group sum of the terms with `i + j < n`. -/
+/-- *The {lean}`p`-series of a {lean}`p`-typical curve.* Let
+$`\gamma = \sum^F_{j \ge 0} t_j X^{p^j}` be a {lean}`p`-typical curve on a {lean}`p`-typical law
+{lean}`F` over a ring in which every prime $`q \ne p` is invertible, and let $`a_i` be the Araki
+coefficients of {lean}`F`. Then
+$`[p]_F(\gamma(X)) = \sum^F_{i, j \ge 0} a_i t_j^{p^i} X^{p^{i + j}}`: below degree $`p^n` it agrees
+with the formal-group sum of the terms with $`i + j < n`. -/
 theorem Curve.IsPTypical.coeff_nsmul_eq_coeff_sum_arakiCoeff_mul (hF : F.IsPTypical p)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {γ : F.Curve} (hγ : γ.IsPTypical p)
     {n k : ℕ} (hk : k < p ^ n) :
@@ -198,11 +206,11 @@ open FormalGroup
 variable {R : Type*} [CommRing R] {F G : FormalGroup R} [F.IsComm] [G.IsComm] {p : ℕ}
   (hp : p.Prime)
 
-/-- **The image of the `p`-series under a homomorphism of `p`-typical laws.** Let `f : G → F` be a
-homomorphism of `p`-typical laws over a ring in which every prime `q ≠ p` is invertible, with
-`f(X) = ∑^F_{i ≥ 0} t_i X ^ (p ^ i)`, and let `b_j` be the Araki coefficients of `G`. Then
-`f([p]_G(X)) = ∑^F_{i, j ≥ 0} t_i b_j ^ (p ^ i) X ^ (p ^ (i + j))`: below degree `p ^ n` it agrees
-with the formal-group sum of the terms with `i + j < n`. -/
+/-- *The image of the {lean}`p`-series under a homomorphism of {lean}`p`-typical laws.* Let
+$`f : G \to F` be a homomorphism of {lean}`p`-typical laws over a ring in which every prime
+$`q \ne p` is invertible, with $`f(X) = \sum^F_{i \ge 0} t_i X^{p^i}`, and let $`b_j` be the Araki
+coefficients of {lean}`G`. Then $`f([p]_G(X)) = \sum^F_{i, j \ge 0} t_i b_j^{p^i} X^{p^{i + j}}`:
+below degree $`p^n` it agrees with the formal-group sum of the terms with $`i + j < n`. -/
 theorem coeff_nsmul_mapCurve_eq_coeff_sum_mul_arakiCoeff (f : FormalGroupHom G F)
     (hF : F.IsPTypical p) (hG : G.IsPTypical p)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {n k : ℕ} (hk : k < p ^ n) :
@@ -233,17 +241,17 @@ theorem coeff_nsmul_mapCurve_eq_coeff_sum_mul_arakiCoeff (f : FormalGroupHom G F
     fun j hj ↦ ?_).trans (by simp only [pow_add])
   rwa [← pow_add, Nat.sub_add_cancel (mem_range.mp hj).le]
 
-/-- **Ravenel's Theorem A2.2.6 for homomorphisms of `p`-typical laws.** Let `f : G → F` be a
-homomorphism of `p`-typical laws over a ring in which every prime `q ≠ p` is invertible, with
-`f(X) = ∑^F_{i ≥ 0} t_i X ^ (p ^ i)`, and let `a_i` and `b_j` be the Araki coefficients of `F` and
-`G`. Then `∑^F_{i, j ≥ 0} t_i b_j ^ (p ^ i) X ^ (p ^ (i + j))` equals
-`∑^F_{i, j ≥ 0} a_i t_j ^ (p ^ i) X ^ (p ^ (i + j))`, both sides being
-`f([p]_G(X)) = [p]_F(f(X))`. The identity is stated below degree `p ^ n`, where each side agrees
-with the formal-group sum of its terms with `i + j < n`.
+/-- *Ravenel's Theorem A2.2.6 for homomorphisms of {lean}`p`-typical laws.* Let $`f : G \to F` be a
+homomorphism of {lean}`p`-typical laws over a ring in which every prime $`q \ne p` is invertible,
+with $`f(X) = \sum^F_{i \ge 0} t_i X^{p^i}`, and let $`a_i` and $`b_j` be the Araki coefficients of
+{lean}`F` and {lean}`G`. Then $`\sum^F_{i, j \ge 0} t_i b_j^{p^i} X^{p^{i + j}}` equals
+$`\sum^F_{i, j \ge 0} a_i t_j^{p^i} X^{p^{i + j}}`, both sides being $`f([p]_G(X)) = [p]_F(f(X))`.
+The identity is stated below degree $`p^n`, where each side agrees with the formal-group sum of its
+terms with $`i + j < n`.
 
-For an isomorphism `e : F ≅ G`, applied to `f = e⁻¹` (whose `t_0` is then a unit), this is the
-identity by which Ravenel computes the right unit of the Hopf algebroid `(V, VT)` and solves for
-isomorphisms between laws of equal height. -/
+For an isomorphism $`e : F \cong G`, applied to $`f = e^{-1}` (whose $`t_0` is then a unit), this is
+the identity by which Ravenel computes the right unit of the Hopf algebroid $`(V, VT)` and solves
+for isomorphisms between laws of equal height. -/
 theorem coeff_sum_mul_arakiCoeff_pow_eq_coeff_sum_arakiCoeff_mul_pow (f : FormalGroupHom G F)
     (hF : F.IsPTypical p) (hG : G.IsPTypical p)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {n k : ℕ} (hk : k < p ^ n) :
@@ -256,12 +264,12 @@ theorem coeff_sum_mul_arakiCoeff_pow_eq_coeff_sum_arakiCoeff_mul_pow (f : Formal
   (f.coeff_nsmul_mapCurve_eq_coeff_sum_mul_arakiCoeff hp hF hG hunit hk).symm.trans
     ((hG.tautologicalCurve.mapCurve f).coeff_nsmul_eq_coeff_sum_arakiCoeff_mul hp hF hunit hk)
 
-/-- **Ravenel's Theorem A2.2.6 in degree `p`.** Let `f : G → F` be a homomorphism of `p`-typical
-laws over a ring in which every prime `q ≠ p` is invertible, with
-`f(X) = ∑^F_{i ≥ 0} t_i X ^ (p ^ i)`, and let `a_1` and `b_1` be the first Araki coefficients of
-`F` and `G`. Then `b_1 t_0 = a_1 t_0 ^ p + (p - p ^ p) t_1`, where `t_0` is the linear coefficient
-of `f`. For a strict `f` this reads `b_1 = a_1 + (p - p ^ p) t_1`, the shape of Ravenel's
-right-unit formula `η_R(v_1) = v_1 + (p - p ^ p) t_1` for Araki's first generator. -/
+/-- *Ravenel's Theorem A2.2.6 in degree {lean}`p`.* Let $`f : G \to F` be a homomorphism of
+{lean}`p`-typical laws over a ring in which every prime $`q \ne p` is invertible, with
+$`f(X) = \sum^F_{i \ge 0} t_i X^{p^i}`, and let $`a_1` and $`b_1` be the first Araki coefficients of
+{lean}`F` and {lean}`G`. Then $`b_1 t_0 = a_1 t_0^p + (p - p^p) t_1`, where $`t_0` is the linear
+coefficient of {lean}`f`. For a strict {lean}`f` this reads $`b_1 = a_1 + (p - p^p) t_1`, the shape
+of Ravenel's right-unit formula $`\eta_R(v_1) = v_1 + (p - p^p) t_1` for Araki's first generator. -/
 theorem arakiCoeff_one_mul_coeff_one_eq (f : FormalGroupHom G F) (hF : F.IsPTypical p)
     (hG : G.IsPTypical p) (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) :
     G.arakiCoeff hp 1 * coeff 1 f.toPowerSeries =

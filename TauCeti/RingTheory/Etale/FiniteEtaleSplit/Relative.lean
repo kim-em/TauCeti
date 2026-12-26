@@ -8,29 +8,34 @@ module
 public import TauCeti.RingTheory.Etale.FiniteEtaleSplit.Basic
 public import TauCeti.RingTheory.TotallySplit
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally split algebras over a totally split algebra
 
-Let `K` be a field and `A → B` a map of totally split `K`-algebras (`Algebra.IsFiniteSplit`), with
-`B` flat over `A`. Geometrically, `Spec B → Spec A` is a finite flat morphism between finite
-disjoint unions of copies of `Spec K`. Above every `K`-point `χ` of `A` there are exactly as many
-`K`-points of `B` as the rank of `B` at the prime `ker χ`: the fibre `K ⊗[A] B` is a quotient of
-`B`, hence totally split, so its points are counted by its dimension.
+Let $`K` be a field and $`A \to B` a map of totally split $`K`-algebras
+({name}`Algebra.IsFiniteSplit`), with $`B` flat over $`A`. Geometrically,
+$`\operatorname{Spec} B \to \operatorname{Spec} A` is a finite flat morphism between finite disjoint
+unions of copies of $`\operatorname{Spec} K`. Above every $`K`-point $`\chi` of $`A` there are
+exactly as many $`K`-points of $`B` as the rank of $`B` at the prime $`\ker \chi`: the fibre
+$`K \otimes_{A} B` is a quotient of $`B`, hence totally split, so its points are counted by its
+dimension.
 
-When this rank is a constant `d`, the points of `B` are labelled by pairs of a point of `A` and an
-index in `Fin d`, compatibly with the projection to the points of `A`, and `B` is the trivial
-cover `Fin d → A` of `A`. Here flatness is automatic, since `A` is a semisimple ring. This splits
-a finite flat cover of constant rank of a finite étale
-scheme over a field once both schemes are split over the base field, for instance the branches
-of a nodal curve over its nodes.
+When this rank is a constant $`d`, the points of $`B` are labelled by pairs of a point of $`A` and
+an index in {forward_lean}`Fin d`, compatibly with the projection to the points of $`A`, and $`B` is
+the trivial cover {forward_lean}`Fin d → A` of $`A`. Here flatness is automatic, since $`A` is a
+semisimple ring. This splits a finite flat cover of constant rank of a finite étale scheme over a
+field once both schemes are split over the base field, for instance the branches of a nodal curve
+over its nodes.
 
 ## Main results
 
-* `Algebra.IsFiniteSplit.card_algHom_comp_eq_rankAtStalk`: the number of points of `B` above a
-  point `χ` of `A` is the rank of `B` at `ker χ`.
-* `Algebra.IsFiniteSplit.nonempty_algEquiv_fun_of_rankAtStalk_eq`: if `B` has constant rank `d`
-  over `A`, then `B ≃ₐ[A] (Fin d → A)`.
+* {forward}`Algebra.IsFiniteSplit.card_algHom_comp_eq_rankAtStalk`: the number of points of $`B`
+  above a point $`\chi` of $`A` is the rank of $`B` at $`\ker \chi`.
+* {forward}`Algebra.IsFiniteSplit.nonempty_algEquiv_fun_of_rankAtStalk_eq`: if $`B` has constant
+  rank $`d` over $`A`, then $`B` is isomorphic as an $`A`-algebra to $`\operatorname{Fin}(d) \to A`.
 -/
 
 public section
@@ -42,10 +47,10 @@ namespace Algebra.IsFiniteSplit
 variable {K A B : Type*} [Field K] [CommRing A] [CommRing B] [Algebra K A] [Algebra K B]
   [Algebra A B] [IsScalarTower K A B]
 
-/-- **The points of a totally split algebra above a point of its base number its rank there.**
-If `B` is a totally split `K`-algebra, flat over the `K`-algebra `A`, then the
-`K`-points of `B` restricting to a `K`-point `χ` of `A` are as many as the rank of `B` at the prime
-`ker χ` of `A`. -/
+/-- *The points of a totally split algebra above a point of its base number its rank there.* If
+{lean}`B` is a totally split {lean}`K`-algebra, flat over the {lean}`K`-algebra {lean}`A`, then the
+{lean}`K`-points of {lean}`B` restricting to a {lean}`K`-point {lean}`χ` of {lean}`A` are as many as
+the rank of {lean}`B` at the prime $`\ker \chi` of {lean}`A`. -/
 theorem card_algHom_comp_eq_rankAtStalk [IsFiniteSplit K B] [Module.Flat A B] (χ : A →ₐ[K] K) :
     Nat.card {ψ : B →ₐ[K] K // ψ.comp (IsScalarTower.toAlgHom K A B) = χ} =
       Module.rankAtStalk (R := A) B
@@ -78,11 +83,12 @@ theorem card_algHom_comp_eq_rankAtStalk [IsFiniteSplit K B] [Module.Flat A B] (�
   rw [Nat.card_congr (e.trans (Algebra.TensorProduct.liftEquivRight A K B K)),
     card_algHom_eq_finrank, hrank]
 
-/-- **A totally split algebra of constant rank over a totally split algebra is a trivial cover.**
-Let `A` and `B` be totally split algebras over a field `K`, with `B` an `A`-algebra of constant
-rank `d`. Then `B` is `A`-isomorphic to `Fin d → A`: the `K`-points of `B` are labelled by pairs
-of a `K`-point of `A` below them and an index in `Fin d`. No flatness hypothesis is needed: `A`
-is a finite product of copies of `K`, a semisimple ring, over which every module is flat. -/
+/-- *A totally split algebra of constant rank over a totally split algebra is a trivial cover.* Let
+{lean}`A` and {lean}`B` be totally split algebras over a field {lean}`K`, with {lean}`B` an
+{lean}`A`-algebra of constant rank {lean}`d`. Then {lean}`B` is {lean}`A`-isomorphic to
+{lean}`Fin d → A`: the {lean}`K`-points of {lean}`B` are labelled by pairs of a {lean}`K`-point of
+{lean}`A` below them and an index in {lean}`Fin d`. No flatness hypothesis is needed: {lean}`A` is a
+finite product of copies of {lean}`K`, a semisimple ring, over which every module is flat. -/
 theorem nonempty_algEquiv_fun_of_rankAtStalk_eq [IsFiniteSplit K A] [IsFiniteSplit K B]
     {d : ℕ} (hd : ∀ p, Module.rankAtStalk (R := A) B p = d) :
     Nonempty (B ≃ₐ[A] (Fin d → A)) := by

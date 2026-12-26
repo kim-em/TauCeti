@@ -8,16 +8,21 @@ module
 public import TauCeti.RingTheory.FilteredAlgebra.Exp.Basic
 public import TauCeti.RingTheory.Ideal.PrincipalUnitGroup
 
+set_option doc.verso true
+
 /-!
 # Powers in exponential coordinates of a filtered completion
 
 In the completion of a rational filtered algebra, the completed exponential turns natural
-multiples into powers, `exp (r • x) = (exp x) ^ r`, and the completed logarithm turns powers of
-elements congruent to one into natural multiples, `log (u ^ r) = r • log u`.
+multiples into powers, $`\exp (r \cdot x) = (\exp x)^r`, and the completed logarithm turns powers of
+elements congruent to one into natural multiples, $`\log (u^r) = r \cdot \log u`.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/Exp/Pow.lean` in
+Adapted from [Mei/RingTheory/FilteredAlgebra/Exp/Pow.lean][Pow] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Pow]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/RingTheory/FilteredAlgebra/Exp/Pow.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

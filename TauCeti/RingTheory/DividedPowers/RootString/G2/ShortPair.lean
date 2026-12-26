@@ -6,46 +6,49 @@ Authors: Claude, The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DividedPowers.RootString.G2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normal ordering divided powers for the short pair in type `G₂`
+# Normal ordering divided powers for the short pair in type $`G_2`
 
-Let `x`, `y`, `z`, `w`, and `s` belong to an associative algebra over `ℚ`, with
+Let $`x`, $`y`, $`z`, $`w`, and $`s` belong to an associative algebra over $`\mathbb{Q}`, with
 
-```text
+```
 x * y = y * x + 2 • z,   x * z = z * x + 3 • w,   z * y = y * z + 3 • s,
 ```
 
-`w` and `s` commuting with `x`, and `s` commuting with `y`. The three correction terms then
-commute pairwise.
-This is the second configuration of positive roots in type `G₂`: if `x` and `y` are the root
-vectors of `α` and `α + β`, respectively, then `z`, `w`, and `s` belong to the root spaces of
-`2α + β`, `3α + β`, and `3α + 2β`. The last root has coordinates `(1, 2)` relative to the pair
-`α`, `α + β`, and enters through the bracket of `z` with `y`.
+$`w` and $`s` commuting with $`x`, and $`s` commuting with $`y`. The three correction terms then
+commute pairwise. This is the second configuration of positive roots in type $`G_2`: if $`x` and
+$`y` are the root vectors of $`\alpha` and $`\alpha + \beta`, respectively, then $`z`, $`w`, and
+$`s` belong to the root spaces of $`2\alpha + \beta`, $`3\alpha + \beta`, and $`3\alpha + 2\beta`.
+The last root has coordinates $`(1, 2)` relative to the pair $`\alpha`, $`\alpha + \beta`, and
+enters through the bracket of $`z` with $`y`.
 
 For these canonically normalized Chevalley root vectors, the resulting straightening rule is
 
-```text
+```
 x⁽ᵐ⁾ y⁽ⁿ⁾ = ∑ b + c + 2d ≤ n, b + 2c + d ≤ m,
               2ᵇ 3ᶜ⁺ᵈ • y⁽ⁿ⁻ᵇ⁻ᶜ⁻²ᵈ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ s⁽ᵈ⁾ x⁽ᵐ⁻ᵇ⁻²ᶜ⁻ᵈ⁾.
 ```
 
 Its displayed coefficients are natural numbers. Together with
-`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`, this covers the
-two nontrivial normal-ordering configurations needed for type `G₂`.
+{name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`, this covers
+the two nontrivial normal-ordering configurations needed for type $`G_2`.
 
 ## Main results
 
-* `TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_short_pair_scaled`: the
+* {forward}`TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_short_pair_scaled`: the
   coefficient-one straightening rule for scaled short-pair root vectors.
-* `TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_short_pair`: the Chevalley-basis
-  straightening rule for the pair `α`, `α + β` in type `G₂`.
+* {forward}`TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_short_pair`: the Chevalley-basis
+  straightening rule for the pair $`\alpha`, $`\alpha + \beta` in type $`G_2`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -90,8 +93,8 @@ private theorem mul_dividedPower_shortPairMonomial (hxy : x * y = y * x + z)
 
 /-! ## The divided-power series of the inner derivation -/
 
-/-- The exponents in the `k`-th divided power of `ad x` applied to `y⁽ⁿ⁾`: triples `(b, c, d)`
-with `b + c + 2d ≤ n` and `b + 2c + d = k`. -/
+/-- The exponents in the {lean}`k`-th divided power of $`\operatorname{ad}(x)` applied to
+$`y^{(n)}`: triples $`(b, c, d)` with $`b + c + 2d \le n` and $`b + 2c + d = k`. -/
 private def g2ShortPairSeriesIndex (n k : ℕ) : Finset (ℕ × ℕ × ℕ) :=
   {p ∈ range (n + 1) ×ˢ range (n + 1) ×ˢ range (n + 1) |
     p.1 + p.2.1 + 2 * p.2.2 ≤ n ∧ p.1 + 2 * p.2.1 + p.2.2 = k}
@@ -107,7 +110,8 @@ private noncomputable def g2ShortPairMonomial (y z w s : A) (n : ℕ) (p : ℕ �
   dividedPower (n - p.1 - p.2.1 - 2 * p.2.2) y *
     (dividedPower p.1 z * (dividedPower p.2.1 w * dividedPower p.2.2 s))
 
-/-- The `k`-th divided power of `ad x` applied to `y⁽ⁿ⁾`, expressed in normal order. -/
+/-- The {lean}`k`-th divided power of $`\operatorname{ad}(x)` applied to $`y^{(n)}`, expressed in
+normal order. -/
 private noncomputable def g2ShortPairSeries (y z w s : A) (n k : ℕ) : A :=
   ∑ p ∈ g2ShortPairSeriesIndex n k, g2ShortPairMonomial y z w s n p
 
@@ -195,7 +199,7 @@ private theorem mul_g2ShortPairMonomial (hxy : x * y = y * x + z)
 -- The reindexing architecture of the next four lemmas follows the proof of the other type-`G₂`
 -- configuration in `TauCeti.RingTheory.DividedPowers.RootString.G2.Basic`.
 
-/-- Reindexing the `x`-derivative term raising the exponent of `z` in the series. -/
+/-- Reindexing the $`x`-derivative term raising the exponent of {lean}`z` in the series. -/
 private theorem sum_g2ShortPairMonomial_shift_fst {n k : ℕ} :
     ∑ p ∈ {p ∈ g2ShortPairSeriesIndex n k |
       0 < n - p.1 - p.2.1 - 2 * p.2.2},
@@ -213,7 +217,7 @@ private theorem sum_g2ShortPairMonomial_shift_fst {n k : ℕ} :
   · rintro ⟨b, c, d⟩ hq
     simp [Nat.sub_add_cancel hq.2]
 
-/-- Reindexing the `x`-derivative term raising the exponent of `w` in the series. -/
+/-- Reindexing the $`x`-derivative term raising the exponent of {lean}`w` in the series. -/
 private theorem sum_g2ShortPairMonomial_shift_snd_fst {n k : ℕ} :
     ∑ p ∈ {p ∈ g2ShortPairSeriesIndex n k | 0 < p.1},
       (2 * (p.2.1 + 1)) •
@@ -231,7 +235,7 @@ private theorem sum_g2ShortPairMonomial_shift_snd_fst {n k : ℕ} :
   · rintro ⟨b, c, d⟩ hq
     simp [Nat.sub_add_cancel hq.2]
 
-/-- Reindexing the `x`-derivative term raising the exponent of `s` in the series. -/
+/-- Reindexing the $`x`-derivative term raising the exponent of {lean}`s` in the series. -/
 private theorem sum_g2ShortPairMonomial_shift_snd_snd {n k : ℕ} :
     ∑ p ∈ {p ∈ g2ShortPairSeriesIndex n k |
       1 < n - p.1 - p.2.1 - 2 * p.2.2},
@@ -249,7 +253,7 @@ private theorem sum_g2ShortPairMonomial_shift_snd_snd {n k : ℕ} :
   · rintro ⟨b, c, d⟩ hq
     simp [Nat.sub_add_cancel hq.2]
 
-/-- The three reindexed derivative sums add up to `(k + 1)` times the next series term. -/
+/-- The three reindexed derivative sums add up to $`(k + 1)` times the next series term. -/
 private theorem sum_g2ShortPairMonomial_combine {n k : ℕ} :
     ∑ q ∈ {q ∈ g2ShortPairSeriesIndex n (k + 1) | 0 < q.1},
       q.1 • g2ShortPairMonomial y z w s n q +
@@ -284,13 +288,13 @@ private theorem mul_g2ShortPairSeries (hxy : x * y = y * x + z)
 
 /-! ## The straightening rule -/
 
-/-- The triples of exponents in the short-pair straightening rule for type `G₂`, corresponding to
-the roots `2α + β`, `3α + β`, and `3α + 2β`. -/
+/-- The triples of exponents in the short-pair straightening rule for type $`G_2`, corresponding to
+the roots $`2\alpha + \beta`, $`3\alpha + \beta`, and $`3\alpha + 2\beta`. -/
 def g2ShortPairIndex (m n : ℕ) : Finset (ℕ × ℕ × ℕ) :=
   {p ∈ range (n + 1) ×ˢ range (n + 1) ×ˢ range (n + 1) |
     p.1 + p.2.1 + 2 * p.2.2 ≤ n ∧ p.1 + 2 * p.2.1 + p.2.2 ≤ m}
 
-/-- Membership in `g2ShortPairIndex` in terms of its two mathematical inequalities. -/
+/-- Membership in {name}`g2ShortPairIndex` in terms of its two mathematical inequalities. -/
 @[simp]
 theorem mem_g2ShortPairIndex {m n : ℕ} {p : ℕ × ℕ × ℕ} :
     p ∈ g2ShortPairIndex m n ↔
@@ -298,7 +302,7 @@ theorem mem_g2ShortPairIndex {m n : ℕ} {p : ℕ × ℕ × ℕ} :
   simp only [g2ShortPairIndex, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
   omega
 
-/-- Each nonleading term of the `G₂` short-pair collection formula has strictly smaller total
+/-- Each nonleading term of the $`G_2` short-pair collection formula has strictly smaller total
 degree. Adapted from Tau Ceti pull request
 [#47453](https://github.com/TauCetiProject/TauCeti/pull/47453). -/
 theorem g2ShortPairIndex_degree_lt {m n : ℕ} {p : ℕ × ℕ × ℕ}
@@ -310,13 +314,14 @@ theorem g2ShortPairIndex_degree_lt {m n : ℕ} {p : ℕ × ℕ × ℕ}
   simp only [ne_eq, Prod.ext_iff, Prod.fst_zero, Prod.snd_zero] at hne
   omega
 
-/-- **Coefficient-one normal ordering for scaled short-pair root vectors in type `G₂`.**
-The bracket constants are `1, 2, 2`: `x * y = y * x + z`, `x * z = z * x + 2 • w`, and
-`z * y = y * z + 2 • s`. Assume also that `w` and `s` commute with `x`, that `s` commutes
-with `y`. Then every coefficient in the displayed divided-power expansion is `1`.
+/-- *Coefficient-one normal ordering for scaled short-pair root vectors in type $`G_2`.* The bracket
+constants are $`1, 2, 2`: $`x \cdot y = y \cdot x + z`, $`x \cdot z = z \cdot x + 2 \cdot w`, and
+$`z \cdot y = y \cdot z + 2 \cdot s`. Assume also that {lean}`w` and {lean}`s` commute with
+{lean}`x`, that {lean}`s` commutes with {lean}`y`. Then every coefficient in the displayed
+divided-power expansion is $`1`.
 
-For Chevalley root vectors with bracket constants `2, 3, 3`, apply this identity to
-`2 • z`, `3 • w`, and `3 • s`; see `dividedPower_mul_dividedPower_of_g2_short_pair`. -/
+For Chevalley root vectors with bracket constants $`2, 3, 3`, apply this identity to $`2 \cdot z`,
+$`3 \cdot w`, and $`3 \cdot s`; see {forward}`dividedPower_mul_dividedPower_of_g2_short_pair`. -/
 theorem dividedPower_mul_dividedPower_of_g2_short_pair_scaled
     (hxy : x * y = y * x + z)
     (hxz : x * z = z * x + 2 • w) (hzy : z * y = y * z + 2 • s) (hxw : Commute x w)
@@ -353,23 +358,25 @@ theorem dividedPower_mul_dividedPower_of_g2_short_pair_scaled
   rw [hq, g2ShortPairMonomial]
   simp only [mul_assoc]
 
-/-- **Chevalley-basis normal ordering for the short pair in type `G₂`.** Suppose
+/-- *Chevalley-basis normal ordering for the short pair in type $`G_2`.* Suppose
 
-```text
+```
 x * y = y * x + 2 • z,   x * z = z * x + 3 • w,   z * y = y * z + 3 • s,
 ```
 
-that `w` and `s` commute with `x`, and that `s` commutes with `y`. Then
+that {lean}`w` and {lean}`s` commute with {lean}`x`, and that {lean}`s` commutes with {lean}`y`.
+Then
 
-```text
+```
 x⁽ᵐ⁾ y⁽ⁿ⁾ = ∑ b + c + 2d ≤ n, b + 2c + d ≤ m,
               2ᵇ 3ᶜ⁺ᵈ • y⁽ⁿ⁻ᵇ⁻ᶜ⁻²ᵈ⁾ z⁽ᵇ⁾ w⁽ᶜ⁾ s⁽ᵈ⁾ x⁽ᵐ⁻ᵇ⁻²ᶜ⁻ᵈ⁾.
 ```
 
-Here `x`, `y`, `z`, `w`, and `s` model Chevalley root vectors for `α`, `α + β`, `2α + β`,
-`3α + β`, and `3α + 2β`, respectively. The powers of `2` and `3` are the structure constants
-introduced by passing from the scaled vectors `2 • z`, `3 • w`, and `3 • s` back to the
-Chevalley basis. In particular, every displayed coefficient is a natural number. -/
+Here {lean}`x`, {lean}`y`, {lean}`z`, {lean}`w`, and {lean}`s` model Chevalley root vectors for
+$`\alpha`, $`\alpha + \beta`, $`2\alpha + \beta`, $`3\alpha + \beta`, and $`3\alpha + 2\beta`,
+respectively. The powers of $`2` and $`3` are the structure constants introduced by passing from the
+scaled vectors $`2 \cdot z`, $`3 \cdot w`, and $`3 \cdot s` back to the Chevalley basis. In
+particular, every displayed coefficient is a natural number. -/
 theorem dividedPower_mul_dividedPower_of_g2_short_pair (hxy : x * y = y * x + 2 • z)
     (hxz : x * z = z * x + 3 • w) (hzy : z * y = y * z + 3 • s) (hxw : Commute x w)
     (hxs : Commute x s) (hys : Commute y s) (m n : ℕ) :

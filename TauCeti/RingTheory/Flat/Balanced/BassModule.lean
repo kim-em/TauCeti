@@ -10,36 +10,42 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Bass
 public import TauCeti.RingTheory.Flat.Balanced.SingleObj
 
 import TauCeti.CategoryTheory.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bass's module is flat, and projective only under a chain condition
 
-For a sequence `a` in a ring `A`, Bass's module `TauCeti.BassModule a` is the quotient of
-`ℕ →₀ A` by the relations `eᵢ - a i • eᵢ₊₁`. This file proves Bass's two facts about it:
+For a sequence $`a` in a ring $`A`, Bass's module {name}`TauCeti.BassModule` of $`a` is the quotient
+of the finitely supported functions from $`\mathbb{N}` to $`A` by the relations
+$`e_i - a i \cdot e_{i+1}`. This file proves Bass's two facts about it:
 
-* it is flat (`TauCeti.BassModule.balancedFlat`);
+* it is flat ({forward}`TauCeti.BassModule.balancedFlat`);
 * if it is projective, then the chain of principal right ideals
-  `a 0 A ⊇ a 0 a 1 A ⊇ a 0 a 1 a 2 A ⊇ ⋯` stabilizes
-  (`TauCeti.BassModule.exists_span_singleton_prod_eq_of_projective`).
+  $`a 0 A \supseteq a 0 a 1 A \supseteq a 0 a 1 a 2 A \supseteq \cdots` stabilizes
+  ({forward}`TauCeti.BassModule.exists_span_singleton_prod_eq_of_projective`).
 
-Both are read off from Bass modules over a preadditive category (`TauCeti.ModCat.bassModule`). In
-`ModuleCat A`, Bass's module is the colimit of the sequence `A → A → ⋯` whose `i`-th map is right
-multiplication by `a i` (`TauCeti.BassModule.isColimitCocone`). Under the equivalence
-`TauCeti.moduleCatEquivModCat` between left `A`-modules and modules over the one-object category
-`SingleObj Aᵐᵒᵖ`, the module `A` becomes the representable `Hom(-, ∗)` and right multiplication by
-`a i` becomes composition with `op (a i)`, so Bass's module becomes the Bass module of the
-sequence of arrows `op (a i) : ∗ ⟶ ∗` (`TauCeti.moduleCatEquivModCatBassModuleIso`). That module
-is flat, and when it is projective its sequence is factorizable. Since composition in
-`SingleObj Aᵐᵒᵖ` is multiplication in `A` in the written order, factorizability at the first
-stage says exactly that the products `a 0 * ⋯ * a (n - 1)` eventually generate the same principal
-right ideal.
+Both are read off from Bass modules over a preadditive category ({name}`TauCeti.ModCat.bassModule`).
+In $`\operatorname{ModuleCat}(A)`, Bass's module is the colimit of the sequence
+$`A \to A \to \cdots` whose $`i`-th map is right multiplication by $`a(i)`
+({forward}`TauCeti.BassModule.isColimitCocone`). Under the equivalence
+{name}`TauCeti.moduleCatEquivModCat` between left $`A`-modules and modules over the one-object
+category {forward_lean}`CategoryTheory.SingleObj Aᵐᵒᵖ`, the module $`A` becomes the representable
+$`\operatorname{Hom}(-, *)` and right multiplication by $`a(i)` becomes composition with
+$`\operatorname{op}(a(i))`, so Bass's module becomes the Bass module of the sequence of arrows
+$`op(a(i)) : * \longrightarrow *` ({forward}`TauCeti.moduleCatEquivModCatBassModuleIso`). That
+module is flat, and when it is projective its sequence is factorizable. Since composition in
+{forward_lean}`CategoryTheory.SingleObj Aᵐᵒᵖ` is multiplication in $`A` in the written order,
+factorizability at the first stage says exactly that the products
+$`a(0) \cdot \cdots \cdot a(n - 1)` eventually generate the same principal right ideal.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, Lemma 1.1 (flatness, p. 468) and Lemma 1.3
   (the chain condition, p. 469).
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Springer, 2001, (24.24),
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Springer, 2001, (24.24),
   pp. 367–368, for right modules.
 -/
 
@@ -55,13 +61,14 @@ variable {A : Type u} [Ring A] (a : ℕ → A)
 
 namespace BassModule
 
-/-- The sequence `A → A → ⋯` of free left modules whose `i`-th map is right multiplication by
-`a i`. Bass's module is its colimit (`TauCeti.BassModule.isColimitCocone`). -/
+/-- The sequence $`A \to A \to \cdots` of free left modules whose $`i`-th map is right
+multiplication by $`a(i)`. Bass's module is its colimit
+({forward}`TauCeti.BassModule.isColimitCocone`). -/
 noncomputable abbrev diagram : ℕ ⥤ ModuleCat.{u} A :=
   Functor.ofSequence fun i ↦ ModuleCat.ofHom (LinearMap.toSpanSingleton A A (a i))
 
-/-- Bass's module with the maps `ι a i : A → BassModule a`, as a cocone over
-`TauCeti.BassModule.diagram a`. -/
+/-- Bass's module with the maps {name (full := TauCeti.BassModule.ι)}`ι` {lean}`a` $`i`, from $`A`
+to {lean}`BassModule a`, as a cocone over {lean}`TauCeti.BassModule.diagram a`. -/
 -- Exposed so that the cone point is `ModuleCat.of A (BassModule a)` by definition, which the
 -- statement of `cocone_ι_app` needs.
 @[expose]
@@ -71,18 +78,19 @@ noncomputable def cocone : Cocone (diagram a) where
     ext
     simpa using ι_succ_mul a i 1
 
-/-- The cone point of `TauCeti.BassModule.cocone a` is Bass's module. -/
+/-- The cone point of {lean}`TauCeti.BassModule.cocone a` is Bass's module. -/
 @[simp]
 theorem cocone_pt : (cocone a).pt = ModuleCat.of A (BassModule a) :=
   (rfl)
 
-/-- The `i`-th leg of `TauCeti.BassModule.cocone a` is `TauCeti.BassModule.ι a i`. -/
+/-- The {lean}`i`-th leg of {lean}`TauCeti.BassModule.cocone a` is {lean}`TauCeti.BassModule.ι a i`.
+-/
 @[simp]
 theorem cocone_ι_app (i : ℕ) : (cocone a).ι.app i = ModuleCat.ofHom (ι a i) :=
   (rfl)
 
-/-- **Bass's module is the direct limit** of the sequence `A → A → ⋯` of right multiplications by
-the terms of `a`. -/
+/-- *Bass's module is the direct limit* of the sequence $`A \to A \to \cdots` of right
+multiplications by the terms of {lean}`a`. -/
 noncomputable def isColimitCocone : IsColimit (cocone a) where
   desc s := ModuleCat.ofHom <| lift a (fun i ↦ s.ι.app i (1 : A)) fun i ↦ by
     have h := ConcreteCategory.congr_hom (s.w (homOfLE (Nat.le_succ i))) (1 : A)
@@ -98,9 +106,9 @@ noncomputable def isColimitCocone : IsColimit (cocone a) where
     exact hom_ext a fun i ↦ (ConcreteCategory.congr_hom (hm i) (1 : A)).trans
       ((lift_ι (M := s.pt) a (fun j ↦ s.ι.app j (1 : A)) _ i 1).trans (one_smul A _)).symm
 
-/-- `moduleCatEquivModCat` carries the sequence `A → A → ⋯` of right multiplications by the terms
-of `a` to the Bass diagram of the arrows `op (a i)` in `SingleObj Aᵐᵒᵖ`, through
-`moduleCatEquivModCatSelfIso` at each stage. -/
+/-- {name}`moduleCatEquivModCat` carries the sequence $`A \to A \to \cdots` of right multiplications
+by the terms of {lean}`a` to the Bass diagram of the arrows $`\operatorname{op}(a(i))` in
+{lean}`SingleObj Aᵐᵒᵖ`, through {name}`moduleCatEquivModCatSelfIso` at each stage. -/
 noncomputable def diagramIso :
     diagram a ⋙ (moduleCatEquivModCat.{u} A).functor ≅
       ModCat.bassDiagram (fun _ ↦ SingleObj.star Aᵐᵒᵖ) fun i ↦ (op (a i) : Aᵐᵒᵖ) :=
@@ -115,14 +123,15 @@ noncomputable def diagramIso :
         exact moduleCatEquivModCat_functor_map_toSpanSingleton_comp_moduleCatEquivModCatSelfIso_hom
           A (a i)).naturality f
 
-/-- Each component of `TauCeti.BassModule.diagramIso a` is `moduleCatEquivModCatSelfIso`. -/
+/-- Each component of {lean}`TauCeti.BassModule.diagramIso a` is
+{name}`moduleCatEquivModCatSelfIso`. -/
 @[simp]
 theorem diagramIso_hom_app (i : ℕ) :
     (diagramIso a).hom.app i = (moduleCatEquivModCatSelfIso A).hom :=
   (rfl)
 
-/-- Each component of the inverse of `TauCeti.BassModule.diagramIso a` is the inverse of
-`moduleCatEquivModCatSelfIso`. -/
+/-- Each component of the inverse of {lean}`TauCeti.BassModule.diagramIso a` is the inverse of
+{name}`moduleCatEquivModCatSelfIso`. -/
 @[simp]
 theorem diagramIso_inv_app (i : ℕ) :
     (diagramIso a).inv.app i = (moduleCatEquivModCatSelfIso A).inv :=
@@ -130,9 +139,10 @@ theorem diagramIso_inv_app (i : ℕ) :
 
 end BassModule
 
-/-- **Bass's module over a ring and over its one-object category.** Under the equivalence
-`TauCeti.moduleCatEquivModCat`, Bass's module of a sequence `a` in `A` corresponds to the Bass
-module of the sequence of arrows `op (a i) : ∗ ⟶ ∗` in `SingleObj Aᵐᵒᵖ`. -/
+/-- *Bass's module over a ring and over its one-object category.* Under the equivalence
+{name}`TauCeti.moduleCatEquivModCat`, Bass's module of a sequence {lean}`a` in {lean}`A` corresponds
+to the Bass module of the sequence of arrows $`op(a(i)) : * \longrightarrow *` in
+{lean}`SingleObj Aᵐᵒᵖ`. -/
 noncomputable def moduleCatEquivModCatBassModuleIso :
     (moduleCatEquivModCat.{u} A).functor.obj (ModuleCat.of A (BassModule a)) ≅
       ModCat.bassModule (fun _ ↦ SingleObj.star Aᵐᵒᵖ) fun i ↦ (op (a i) : Aᵐᵒᵖ) :=
@@ -140,9 +150,9 @@ noncomputable def moduleCatEquivModCatBassModuleIso :
     (isColimitOfPreserves (moduleCatEquivModCat.{u} A).functor (BassModule.isColimitCocone a))
     (colimit.isColimit _) (BassModule.diagramIso a)
 
-/-- `moduleCatEquivModCatBassModuleIso a` sends the image of the `i`-th copy of `A` in Bass's
-module to the `i`-th colimit leg of the categorical Bass diagram, through
-`moduleCatEquivModCatSelfIso`. -/
+/-- {lean}`moduleCatEquivModCatBassModuleIso a` sends the image of the {lean}`i`-th copy of
+{lean}`A` in Bass's module to the {lean}`i`-th colimit leg of the categorical Bass diagram, through
+{name}`moduleCatEquivModCatSelfIso`. -/
 @[reassoc (attr := simp)]
 theorem moduleCatEquivModCat_functor_map_ι_comp_moduleCatEquivModCatBassModuleIso_hom (i : ℕ) :
     (moduleCatEquivModCat.{u} A).functor.map (ModuleCat.ofHom (BassModule.ι a i)) ≫
@@ -157,14 +167,14 @@ theorem moduleCatEquivModCat_functor_map_ι_comp_moduleCatEquivModCatBassModuleI
 
 namespace BassModule
 
-/-- **Bass's module is flat**, as a sequential colimit of free modules. -/
+/-- *Bass's module is flat*, as a sequential colimit of free modules. -/
 instance balancedFlat : Module.BalancedFlat A (BassModule a) :=
   Module.balancedFlat_iff_flat_singleObj.mpr
     (ModCat.Flat.of_iso (moduleCatEquivModCatBassModuleIso a).symm)
 
-/-- **Bass's module is projective only under a chain condition.** If Bass's module of `a` is
+/-- *Bass's module is projective only under a chain condition.* If Bass's module of {lean}`a` is
 projective, then the descending chain of principal right ideals generated by the products
-`a 0 * ⋯ * a (n - 1)` stabilizes. -/
+$`a(0) \cdot \cdots \cdot a(n - 1)` stabilizes. -/
 theorem exists_span_singleton_prod_eq_of_projective [Module.Projective A (BassModule a)] :
     ∃ n, ∀ m, n ≤ m → Submodule.span Aᵐᵒᵖ {((List.range m).map a).prod} =
       Submodule.span Aᵐᵒᵖ {((List.range n).map a).prod} := by

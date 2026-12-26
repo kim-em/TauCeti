@@ -9,27 +9,32 @@ public import TauCeti.RingTheory.Flat.EffectiveDescent
 import TauCeti.RingTheory.Flat.TensorProduct
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 
+set_option doc.verso true
+
 /-!
 # Descent of affine closed inclusions
 
-A closed inclusion of affine schemes is a surjection of coordinate algebras. This file
-proves that a morphism of faithfully flat descent data is surjective exactly when its
-descended morphism is surjective, and identifies the original defining ideal as the
-extension of the descended kernel, uniquely. Thus effective descent for commutative algebras
-retains affine closed inclusions, including their nonreduced scheme structures. Combined with
-`DescentDatum.Hom.spec` and `DescentDatum.specDescendedHom`, these results supply the coordinate
-algebra and ideal of a descended affine closed inclusion; cocycles and the comparison with
-base change are provided by the existing algebra and affine-scheme descent APIs.
+A closed inclusion of affine schemes is a surjection of coordinate algebras. This file proves that a
+morphism of faithfully flat descent data is surjective exactly when its descended morphism is
+surjective, and identifies the original defining ideal as the extension of the descended kernel,
+uniquely. Thus effective descent for commutative algebras retains affine closed inclusions,
+including their nonreduced scheme structures. Combined with
+{name (scope := "TauCeti.AlgebraicGeometry.Descent.Affine")}`TauCeti.DescentDatum.Hom.spec` and
+{name (scope := "TauCeti.AlgebraicGeometry.Descent.Affine")}`TauCeti.DescentDatum.specDescendedHom`,
+these results supply the coordinate algebra and ideal of a descended affine closed inclusion;
+cocycles and the comparison with base change are provided by the existing algebra and affine-scheme
+descent APIs.
 
-The argument uses the effectivity comparison `DescentDatum.baseChangeEquiv`, Mathlib's
-`Module.FaithfullyFlat.lTensor_surjective_iff_surjective`, and
-`Algebra.TensorProduct.lTensor_ker_of_flat`. The surjectivity and kernel identities work for
-possibly noncommutative algebras; uniqueness of the ideal uses a commutative ambient algebra.
-The kernel identity needs only flatness.
+The argument uses the effectivity comparison
+{name (full := TauCeti.Algebra.DescentDatum.baseChangeEquiv)}`DescentDatum.baseChangeEquiv`,
+Mathlib's {name}`Module.FaithfullyFlat.lTensor_surjective_iff_surjective`, and
+{name}`Algebra.TensorProduct.lTensor_ker_of_flat`. The surjectivity and kernel identities work for
+possibly noncommutative algebras; uniqueness of the ideal uses a commutative ambient algebra. The
+kernel identity needs only flatness.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII,
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII,
   Théorème 2.1.
 * The Stacks Project, Descent, descent of closed immersions.
 -/

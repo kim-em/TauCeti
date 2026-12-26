@@ -12,28 +12,31 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.BaseChange.Unramified
 import TauCeti.RingTheory.Unramified.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining a tame root of a unit to a discrete valuation ring
 
-Let `A` be a discrete valuation ring with fraction field `K`, let `u` be a unit of `A`, and let `n`
-be invertible in `A`. Adjoining an `n`-th root `γ` of `u` to `K` produces a finite separable
-extension `L = K(γ)` that is unramified with respect to `A`: `L` is a field quotient of the generic
-fibre `K ⊗[A] A[x] ⧸ (x ^ n - u)` of the standard finite étale cover
-`TauCeti.standardTameCover A u n`.
+Let $`A` be a discrete valuation ring with fraction field $`K`, let $`u` be a unit of $`A`, and let
+$`n` be invertible in $`A`. Adjoining an $`n`-th root $`\gamma` of $`u` to $`K` produces a finite
+separable extension $`L = K(\gamma)` that is unramified with respect to $`A`: $`L` is a field
+quotient of the generic fibre $`K \otimes_{A} A[x] / (x^n - u)` of the standard finite étale cover
+{name}`TauCeti.standardTameCover` of $`A`, $`u` and $`n`.
 
 Together with the uniformizer root-extraction theorems of
-`TauCeti.RingTheory.DiscreteValuationRing.Kummer.Basic`, this splits the root of `u ϖ ^ m` used in
-base change of tamely ramified extensions into a tame uniformizer root followed by an unramified
-unit root.
+{module -checked}`TauCeti.RingTheory.DiscreteValuationRing.Kummer.Basic`, this splits the root of
+$`u \varpi^m` used in base change of tamely ramified extensions into a tame uniformizer root
+followed by an unramified unit root.
 
 ## Main results
 
-* `TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_of_pow_eq_of_isUnit`: an extension `L = K(γ)`
-  generated over `K` by an `n`-th root of a unit `u` of `A`, with `n` invertible in `A`, is finite
-  and separable over `K` and unramified with respect to `A`.
-* `TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_adjoin_of_pow_eq_of_isUnit`: the
-  adjoined-subfield form for `K(γ)` inside an ambient extension of `K`.
+* {forward}`TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_of_pow_eq_of_isUnit`: an extension
+  $`L = K(\gamma)` generated over $`K` by an $`n`-th root of a unit $`u` of $`A`, with $`n`
+  invertible in $`A`, is finite and separable over $`K` and unramified with respect to $`A`.
+* {forward}`TauCeti.IsDiscreteValuationRing.isUnramifiedWRT_adjoin_of_pow_eq_of_isUnit`: the
+  adjoined-subfield form for $`K(\gamma)` inside an ambient extension of $`K`.
 -/
 
 public section
@@ -47,10 +50,10 @@ variable {A K L : Type*} [CommRing A] [IsDomain A] [_root_.IsDiscreteValuationRi
   [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
 
 include K in
-/-- **Adjoining a tame root of a unit is unramified.** Let `A` be a discrete valuation ring with
-fraction field `K`. If `L` is generated over `K` by an `n`-th root `γ` of a unit `u` of `A`, with
-`n` invertible in `A`, then `L` is a finite separable extension of `K` that is unramified with
-respect to `A`. -/
+/-- *Adjoining a tame root of a unit is unramified.* Let {lean}`A` be a discrete valuation ring with
+fraction field {lean}`K`. If {lean}`L` is generated over {lean}`K` by an {lean}`n`-th root {lean}`γ`
+of a unit {lean}`u` of {lean}`A`, with {lean}`n` invertible in {lean}`A`, then {lean}`L` is a finite
+separable extension of {lean}`K` that is unramified with respect to {lean}`A`. -/
 theorem isUnramifiedWRT_of_pow_eq_of_isUnit {u : A} (hu : IsUnit u) {n : ℕ} (hn : IsUnit (n : A))
     {γ : L} (hγ : γ ^ n = algebraMap A L u) (hgen : K⟮γ⟯ = ⊤) :
     Algebra.IsUnramifiedWRT A L ∧ FiniteDimensional K L ∧ Algebra.IsSeparable K L := by
@@ -63,10 +66,11 @@ theorem isUnramifiedWRT_of_pow_eq_of_isUnit {u : A} (hu : IsUnit u) {n : ℕ} (h
     χ.isSeparable_of_surjective hχ⟩
 
 variable (K) in
-/-- **Adjoining a tame root of a unit gives an unramified subfield.** Let `A` be a discrete
-valuation ring with fraction field `K`. For an `n`-th root `γ` of a unit `u` of `A` in an
-extension `L` of `K`, with `n` invertible in `A`, the subfield `K(γ)` is finite and separable over
-`K` and unramified with respect to `A`. -/
+/-- *Adjoining a tame root of a unit gives an unramified subfield.* Let {lean}`A` be a discrete
+valuation ring with fraction field {lean}`K`. For an {lean}`n`-th root {lean}`γ` of a unit {lean}`u`
+of {lean}`A` in an extension {lean}`L` of {lean}`K`, with {lean}`n` invertible in {lean}`A`, the
+subfield $`K(\gamma)` is finite and separable over {lean}`K` and unramified with respect to
+{lean}`A`. -/
 theorem isUnramifiedWRT_adjoin_of_pow_eq_of_isUnit {u : A} (hu : IsUnit u) {n : ℕ}
     (hn : IsUnit (n : A)) {γ : L} (hγ : γ ^ n = algebraMap A L u) :
     Algebra.IsUnramifiedWRT A K⟮γ⟯ ∧ FiniteDimensional K K⟮γ⟯ ∧ Algebra.IsSeparable K K⟮γ⟯ :=

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Derivation.Basic
 public import TauCeti.RingTheory.Nilpotent.Exp.Basic
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Exponentials of scaled derivations
 
@@ -20,17 +22,22 @@ of the scaled derivation acts as multiplication by the exponential of the weight
 This allows degree derivations, which need not be nilpotent themselves, to generate finite
 exponential automorphisms.
 
-References: T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+References: T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 Example 2.1(i), [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5); M. Gross, P. Hacking,
-S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*, §1.1,
+S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_, §1.1,
 [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2); M. Carl, M. Pumperla, and B. Siebert,
-*A tropical view on Landau–Ginzburg models*,
+_A tropical view on Landau–Ginzburg models_,
 [arXiv:2205.07753v2](https://arxiv.org/abs/2205.07753v2).
 
-Adapted from `Mei/RingTheory/Derivation/Grading.lean` and `Mei/RingTheory/Derivation/Exp.lean` in
+Adapted from [Mei/RingTheory/Derivation/Grading.lean][Grading] and
+[Mei/RingTheory/Derivation/Exp.lean][Exp] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex.
+
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/RingTheory/Derivation/Grading.lean
+[Exp]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/RingTheory/Derivation/Exp.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -70,8 +77,9 @@ section Exp
 
 variable [CommRing A] [Algebra R A] [Module ℚ A]
 
-/-- On an eigenvector `a` with eigenvalue `c` in the kernel of `D`, exponentiating a derivation
-scaled by an invariant nilpotent coefficient `x` multiplies by `exp (c * x)`. -/
+/-- On an eigenvector {lean}`a` with eigenvalue {lean}`c` in the kernel of {lean}`D`, exponentiating
+a derivation scaled by an invariant nilpotent coefficient {lean}`x` multiplies by
+$`\exp (c \cdot x)`. -/
 theorem exp_smul_toLinearMap_apply_of_mul (D : Derivation R A A) {x c a : A}
     (hx : D x = 0) (hn : IsNilpotent x) (hc : D c = 0) (ha : D a = c * a) :
     IsNilpotent.exp (x • D).toLinearMap a = IsNilpotent.exp (c * x) * a := by
@@ -96,8 +104,8 @@ theorem exp_smul_toLinearMap_apply_of_mul (D : Derivation R A A) {x c a : A}
       (by rw [LinearMap.pow_mulLeft, hr]; simp)]
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, ht]
 
-/-- On a vector of scalar weight `r`, exponentiating a derivation with an invariant nilpotent
-coefficient multiplies by `exp (r • x)`. -/
+/-- On a vector of scalar weight {lean}`r`, exponentiating a derivation with an invariant nilpotent
+coefficient multiplies by $`\exp (r \cdot x)`. -/
 theorem exp_smul_toLinearMap_apply (D : Derivation R A A) {x : A}
     (hx : D x = 0) (hn : IsNilpotent x) {r : R} {a : A} (ha : D a = r • a) :
     IsNilpotent.exp (x • D).toLinearMap a = IsNilpotent.exp (r • x) * a := by

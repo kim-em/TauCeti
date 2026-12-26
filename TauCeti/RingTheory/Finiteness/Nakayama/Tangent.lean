@@ -16,42 +16,56 @@ import TauCeti.LinearAlgebra.Dual.DoubleDual
 import TauCeti.RingTheory.Derivation.TrivSqZeroExt
 import TauCeti.RingTheory.FiniteType.EqualizerIdeal
 import TauCeti.RingTheory.Finiteness.Nakayama.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent-space Nakayama criterion for colon ideals
 
-Let `x : S →ₐ[V] V` be a `V`-algebra augmentation of a `V`-algebra `S` (hence a retraction of the
-structure map `V → S`), and let `o : S →ₐ[V] k` be the `k`-valued point obtained by composing `x`
-with `V → k`.
+Let $`x` (a $`V`-algebra homomorphism from $`S` to $`V`) be a $`V`-algebra augmentation of a
+$`V`-algebra $`S` (hence a retraction of the structure map $`V \to S`), and let $`o` (a $`V`-algebra
+homomorphism from $`S` to $`k`) be the $`k`-valued point obtained by composing $`x` with $`V \to k`.
 
-When `(RingHom.ker o).IsPrime` and `RingHom.ker x ⧸ I` (written as
-`Submodule.map I.mkQ (RingHom.ker x)`) is a finite `S`-module (for example when `S` is of finite
-type over `V`), if every dual-number lift of `o` killing `I` has zero infinitesimal part, then
-some `b ∈ I.colon (RingHom.ker x)` satisfies `o b ≠ 0`
-(`TauCeti.exists_mem_colon_and_apply_ne_zero_of_tangent`). The proof reduces via
-`Ideal.kerLiftAlg` to the integral domain `S ⧸ RingHom.ker o`, uses base change to
-`FractionRing (S ⧸ RingHom.ker o)` to produce a nonzero functional on `RingHom.ker x ⧸ I` valued in
-`S ⧸ RingHom.ker o`, and lifts it to a dual-number point over `S ⧸ RingHom.ker o`.
+When $`\ker(o)` is prime and $`\ker(x) / I` (the {name}`Submodule.map` of $`\ker(x)` along
+{name}`Submodule.mkQ` for $`I`) is a finite $`S`-module (for example when $`S` is of finite type
+over $`V`), if every dual-number lift of $`o` killing $`I` has zero infinitesimal part, then
+some $`b \in (I : \ker(x))` satisfies $`o b \ne 0`
+({forward}`TauCeti.exists_mem_colon_and_apply_ne_zero_of_tangent`). The proof reduces via
+{name}`Ideal.kerLiftAlg` to the integral domain $`S / \ker(o)`, uses base change to
+$`\operatorname{FractionRing}(S / \ker(o))` to produce a nonzero functional on $`\ker(x) / I` valued
+in $`S / \ker(o)`, and lifts it to a dual-number point over $`S / \ker(o)`.
 
 ## Main results
 
-* `TauCeti.exists_mem_colon_and_apply_ne_zero_of_tangent`: if `RingHom.ker x ⧸ I` is finite over
-  `S`, `RingHom.ker o` is prime, and no nonzero tangent vector at `o` kills `I`, then some
-  `b ∈ I.colon (RingHom.ker x)` satisfies `o b ≠ 0`.
-* `TauCeti.exists_mem_colon_and_apply_ne_zero_of_tangent_of_finiteType`: the specialization to
-  finite-type `V`-algebras `S`.
+* {forward}`TauCeti.exists_mem_colon_and_apply_ne_zero_of_tangent`: if $`\ker(x) / I` is finite
+  over $`S`, $`\ker(o)` is prime, and no nonzero tangent vector at $`o` kills $`I`, then some
+  $`b \in (I : \ker(x))` satisfies $`o b \ne 0`.
+* {forward}`TauCeti.exists_mem_colon_and_apply_ne_zero_of_tangent_of_finiteType`: the specialization
+  to finite-type $`V`-algebras $`S`.
 
 ## Provenance
 
-Adapted and generalized from `New.exists_mem_colon_of_tangent` in `lsernau/grh-lean`
-(<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC;
-`grh/src/Lib/General/Algebra/MultivariatePolynomials.lean`, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`) and `leanprover-community/riemann-hypothesis`
-(<https://github.com/leanprover-community/riemann-hypothesis>,
-`src/Lib/General/Algebra/MultivariatePolynomials.lean`, commit
-`47fcde57c49eedd5a6352f4c8745d30bebbe4b0b`, with module/import updates in
-`dba5aded4bf78456fb1df3d46e7c73a1c0d009d6`, `481bcab76c4f9e841bf6d88b2a21ab93098e69ee`,
-`5164fa12d2df4dc68508d4ab7238aa5f66c94370`, and `b729dcfe9f0cd78aebcc448c214d1d634e7152f6`).
+Adapted and generalized from the source's tangent-form colon lemma in
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+Apache 2.0, Copyright 2026 Anthropic, PBC;
+[grh/src/Lib/General/Algebra/MultivariatePolynomials.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/MultivariatePolynomials.lean),
+commit
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207)) and
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+({url}`https://github.com/leanprover-community/riemann-hypothesis`,
+[src/Lib/General/Algebra/MultivariatePolynomials.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/47fcde57c49eedd5a6352f4c8745d30bebbe4b0b/src/Lib/General/Algebra/MultivariatePolynomials.lean),
+commit [47fcde57c49eedd5a6352f4c8745d30bebbe4b0b][riemannhypothesis-47fcde5], with module/import
+updates in [dba5aded4bf78456fb1df3d46e7c73a1c0d009d6][riemannhypothesis-dba5ade],
+[481bcab76c4f9e841bf6d88b2a21ab93098e69ee][riemannhypothesis-481bcab],
+[5164fa12d2df4dc68508d4ab7238aa5f66c94370][riemannhypothesis-5164fa1], and
+[b729dcfe9f0cd78aebcc448c214d1d634e7152f6][riemannhypothesis-b729dcf]).
+
+[riemannhypothesis-47fcde5]: https://github.com/leanprover-community/riemann-hypothesis/tree/47fcde57c49eedd5a6352f4c8745d30bebbe4b0b
+[riemannhypothesis-dba5ade]: https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf78456fb1df3d46e7c73a1c0d009d6
+[riemannhypothesis-481bcab]: https://github.com/leanprover-community/riemann-hypothesis/tree/481bcab76c4f9e841bf6d88b2a21ab93098e69ee
+[riemannhypothesis-5164fa1]: https://github.com/leanprover-community/riemann-hypothesis/tree/5164fa12d2df4dc68508d4ab7238aa5f66c94370
+[riemannhypothesis-b729dcf]: https://github.com/leanprover-community/riemann-hypothesis/tree/b729dcfe9f0cd78aebcc448c214d1d634e7152f6
 -/
 
 public section
@@ -100,12 +114,13 @@ private theorem exists_mem_colon_and_apply_ne_zero_of_tangent_of_isDomain {V S k
   rw [LinearMap.zero_apply, ← LinearMap.comp_apply (f := l₀) (g := q)]
   exact (tangentDualLift_snd_of_mem_ker ho (l₀.comp q) ha).symm.trans (h_snd a)
 
-/-- **Nakayama's lemma in tangent form.** Let `x : S →ₐ[V] V` be a `V`-algebra augmentation of a
-`V`-algebra `S` (hence a retraction of `V → S`), `o : S →ₐ[V] k` the point given by `x` composed
-with `V → k` into a commutative ring `k` such that `RingHom.ker o` is prime, and
-`I ≤ RingHom.ker x` an ideal such that `RingHom.ker x ⧸ I` is a finite `S`-module. If every
-`V`-algebra lift `w : S →ₐ[V] DualNumber k` of `o` that kills `I` has zero infinitesimal part,
-then some `b ∈ I.colon (RingHom.ker x)` satisfies `o b ≠ 0`. -/
+/-- *Nakayama's lemma in tangent form.* Let {lean}`x : S →ₐ[V] V` be a {lean}`V`-algebra
+augmentation of a {lean}`V`-algebra {lean}`S` (hence a retraction of $`V \to S`),
+{lean}`o : S →ₐ[V] k` the point given by {lean}`x` composed with $`V \to k` into a commutative ring
+{lean}`k` such that $`\ker(o)` is prime, and $`I \le \ker(x)` an ideal such that $`\ker(x) / I` is a
+finite {lean}`S`-module. If every {lean}`V`-algebra lift $`w` (a $`V`-algebra homomorphism from $`S`
+to the dual numbers over $`k`) of {lean}`o` that kills {lean}`I` has zero infinitesimal part, then
+some $`b \in (I : \ker(x))` satisfies $`o b \ne 0`. -/
 theorem exists_mem_colon_and_apply_ne_zero_of_tangent {V S k : Type*} [CommSemiring V] [CommRing S]
     [Algebra V S] [CommRing k] [Algebra V k] {x : S →ₐ[V] V} {o : S →ₐ[V] k}
     (ho : (Algebra.ofId V k).comp x = o) (h_prime : (RingHom.ker (o : S →+* k)).IsPrime)
@@ -145,7 +160,7 @@ theorem exists_mem_colon_and_apply_ne_zero_of_tangent {V S k : Type*} [CommSemir
   refine ⟨b, hb_mem, fun hbo ↦ hqb ?_⟩
   simpa [q, p, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem, RingHom.mem_ker] using hbo
 
-/-- **Nakayama's lemma in tangent form** for finite-type algebras. -/
+/-- *Nakayama's lemma in tangent form* for finite-type algebras. -/
 theorem exists_mem_colon_and_apply_ne_zero_of_tangent_of_finiteType {V S k : Type*}
     [CommSemiring V] [CommRing S] [Algebra V S] [Algebra.FiniteType V S] [CommRing k]
     [Algebra V k] {x : S →ₐ[V] V} {o : S →ₐ[V] k} (ho : (Algebra.ofId V k).comp x = o)

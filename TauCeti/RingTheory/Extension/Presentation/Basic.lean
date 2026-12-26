@@ -7,35 +7,41 @@ module
 
 public import Mathlib.RingTheory.Extension.Presentation.Basic
 public import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra homomorphisms out of a presented algebra
 
-Let `P` be a presentation of an `R`-algebra `S`. Every family in an `R`-algebra `T` satisfying
-the relations of `P` is the family of values on the generators of an `R`-algebra homomorphism
-`S →ₐ[R] T`. This homomorphism is unique: an `R`-algebra homomorphism out of `S` is determined
-by its values on the generators (`Algebra.Generators.algHom_ext`, in
-`TauCeti.RingTheory.Extension.Generators`).
+Let $`P` be a presentation of an $`R`-algebra $`S`. Every family in an $`R`-algebra $`T` satisfying
+the relations of $`P` is the family of values on the generators of an $`R`-algebra homomorphism from
+$`S` to $`T`. This homomorphism is unique: an $`R`-algebra homomorphism out of $`S` is determined by
+its values on the generators
+({name (scope := "TauCeti.RingTheory.Extension.Generators")}`Algebra.Generators.algHom_ext`, in
+{module -checked}`TauCeti.RingTheory.Extension.Generators`).
 
 ## Main definitions
 
-* `Algebra.Generators.kerPresentation P`: the presentation using the chosen generators of `P`
-  and every element of its kernel as a relation.
-* `Algebra.Presentation.lift P x hx`: the `R`-algebra homomorphism out of `S` sending the
-  generators of `P` to a family `x` satisfying the relations of `P`.
+* {forward}`Algebra.Generators.kerPresentation` $`P`: the presentation using the chosen generators
+  of $`P` and every element of its kernel as a relation.
+* {forward}`Algebra.Presentation.lift` applied to $`P`, $`x` and $`hx`: the $`R`-algebra
+  homomorphism out of $`S` sending the generators of $`P` to a family $`x` satisfying the relations
+  of $`P`.
 
 ## Main results
 
-* `Algebra.Presentation.lift_val`: `P.lift x hx` sends the `i`-th generator to `x i`.
-* `Algebra.Presentation.range_points_coordinates`: over a base `k`, the coefficient restrictions
-  and generator values of the `k`-algebra homomorphisms out of `S` are exactly the solutions of
-  the relations of `P`, with the coefficient homomorphism out of `R` varying.
-* `Algebra.Presentation.eval_relation_eq_zero`: the generator values of an `R`-point of `S` are a
-  zero of every relation.
-* `MvPolynomial.map_ker_aeval_eq_ker_aeval_tmul`: base change of the kernel of a surjection
-  `R[ι] → S` is the kernel of the corresponding map `B[ι] → B ⊗[R] S`.
-* `Algebra.Presentation.ker_baseChange_eq_map`: the kernel of the base change of a presentation is
-  the extension of its kernel.
+* {forward}`Algebra.Presentation.lift_val`: {forward}`Algebra.Presentation.lift` applied to $`P`,
+  $`x` and $`hx` sends the $`i`-th generator to $`x(i)`.
+* {forward}`Algebra.Presentation.range_points_coordinates`: over a base $`k`, the coefficient
+  restrictions and generator values of the $`k`-algebra homomorphisms out of $`S` are exactly the
+  solutions of the relations of $`P`, with the coefficient homomorphism out of $`R` varying.
+* {forward}`Algebra.Presentation.eval_relation_eq_zero`: the generator values of an $`R`-point of
+  $`S` are a zero of every relation.
+* {forward}`MvPolynomial.map_ker_aeval_eq_ker_aeval_tmul`: base change of the kernel of a surjection
+  $`R[\iota] \to S` is the kernel of the corresponding map $`B[\iota] \to B \otimes_{R} S`.
+* {forward}`Algebra.Presentation.ker_baseChange_eq_map`: the kernel of the base change of a
+  presentation is the extension of its kernel.
 -/
 
 public section
@@ -72,8 +78,8 @@ namespace Presentation
 
 variable {ι σ : Type*} (P : Presentation R S ι σ) {T : Type*} [CommRing T] [Algebra R T]
 
-/-- The `R`-algebra homomorphism out of `S` sending the generators of the presentation `P` to a
-family `x` that satisfies the relations of `P`. -/
+/-- The {lean}`R`-algebra homomorphism out of {lean}`S` sending the generators of the presentation
+{lean}`P` to a family {lean}`x` that satisfies the relations of {lean}`P`. -/
 noncomputable def lift (x : ι → T) (hx : ∀ r, aeval x (P.relation r) = 0) : S →ₐ[R] T :=
   (aeval P.val).liftOfSurjective P.aeval_val_surjective (aeval x) <| by
     -- the kernel of `aeval P.val` is spanned by the relations, which `aeval x` kills
@@ -81,7 +87,7 @@ noncomputable def lift (x : ι → T) (hx : ∀ r, aeval x (P.relation r) = 0) :
     rw [← P.ker_eq_ker_aeval_val, ← P.span_range_relation_eq_ker, Ideal.span_le]
     exact Set.range_subset_iff.2 hx
 
-/-- `P.lift x hx` sends the `i`-th generator of `P` to `x i`. -/
+/-- {lean}`P.lift x hx` sends the {lean}`i`-th generator of {lean}`P` to {lean}`x i`. -/
 @[simp]
 theorem lift_val (x : ι → T) (hx : ∀ r, aeval x (P.relation r) = 0) (i : ι) :
     P.lift x hx (P.val i) = x i := by
@@ -145,7 +151,7 @@ theorem aevalTower_comp_eq_eval (x : S →ₐ[R] R) (p : MvPolynomial ι R) :
   rw [Subsingleton.elim (x.comp (IsScalarTower.toAlgHom R R S)) (Algebra.ofId R R),
     MvPolynomial.aevalTower_ofId, MvPolynomial.aeval_eq_eval]
 
-/-- The values of a point `x : S →ₐ[R] R` at the generators are a zero of every relation. -/
+/-- The values of a point {lean}`x : S →ₐ[R] R` at the generators are a zero of every relation. -/
 theorem eval_relation_eq_zero (x : S →ₐ[R] R) (j : σ) :
     eval (fun i ↦ x (P.val i)) (P.relation j) = 0 := by
   rw [← P.aevalTower_comp_eq_eval, P.aevalTower_comp_toAlgHom_val, P.aeval_val_relation,
@@ -157,7 +163,7 @@ section BaseChange
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
-/-- The kernel of the base change of a presentation to `K` is the extension of its kernel. -/
+/-- The kernel of the base change of a presentation to {lean}`K` is the extension of its kernel. -/
 theorem ker_baseChange_eq_map (K : Type*) [CommRing K] [Algebra R K] :
     (P.baseChange K).ker = P.ker.map (algebraMap P.Ring (P.baseChange K).Ring) := by
   rw [← P.span_range_relation_eq_ker, Ideal.map_span, ← Set.range_comp]
@@ -168,9 +174,10 @@ end BaseChange
 
 end Presentation
 
-/-- Base change of the kernel of a surjection from a polynomial ring onto `S`: if `ϕ : R[ι] → S`
-sends the variables to `val`, then for every commutative `R`-algebra `B` the kernel of the map
-`B[ι] → B ⊗[R] S` sending the variables to `1 ⊗ val i` is the extension of `ker ϕ` to `B[ι]`. -/
+/-- Base change of the kernel of a surjection from a polynomial ring onto {lean}`S`: if
+$`\phi : R[\iota] \to S` sends the variables to {lean}`val`, then for every commutative
+{lean}`R`-algebra {lean}`B` the kernel of the map $`B[\iota] \to B \otimes_{R} S` sending the
+variables to $`1 \otimes \operatorname{val}(i)` is the extension of $`\ker \phi` to $`B[\iota]`. -/
 theorem _root_.MvPolynomial.map_ker_aeval_eq_ker_aeval_tmul {ι : Type*} {val : ι → S}
     (B : Type*) [CommRing B] [Algebra R B] (hϕ : Function.Surjective (aeval (R := R) val)) :
     (RingHom.ker (aeval (R := R) val : MvPolynomial ι R →+* S)).map (map (algebraMap R B)) =

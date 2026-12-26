@@ -13,32 +13,39 @@ import TauCeti.LinearAlgebra.Matrix.Diagonal.ZPowFactorization
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.FractionRing
 import TauCeti.RingTheory.Localization.IntegerMultiple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Column reduction for matrices over a discrete valuation ring
 
-Given a discrete valuation ring `R` with uniformizer `π` and fraction field `K`, every matrix `U`
-over `K` factors as `W * diag(π ^ k i)` with `W` over `R` and `k : ι → ℤ`. Well-foundedness of
-strict divisibility in `R`, combined with the elementary column-reduction step of
-`TauCeti.LinearAlgebra.Matrix.Diagonal.ZPowFactorization`, then descends any invertible `U` to a
-factorization `U * Y = W * diag(π ^ k)` with `W` invertible over `R` and `Y` in a prescribed
-submonoid `H ≤ SL_ι(R)`, whenever every singular residual reduction `W.map (IsLocalRing.residue R)`
-admits a kernel witness in `H`.
+Given a discrete valuation ring $`R` with uniformizer $`\pi` and fraction field $`K`, every matrix
+$`U` over $`K` factors as $`W \cdot \operatorname{diag}(\pi^{k(i)})` with $`W` over $`R` and
+$`k : \iota \to \mathbb{Z}`. Well-foundedness of strict divisibility in $`R`, combined with the
+elementary column-reduction step of
+{module}`TauCeti.LinearAlgebra.Matrix.Diagonal.ZPowFactorization`, then descends any invertible $`U`
+to a factorization $`U \cdot Y = W \cdot \operatorname{diag}(\pi^k)` with $`W` invertible over $`R`
+and $`Y` in a prescribed submonoid $`H \le \operatorname{SL}_{\iota}(R)`, whenever every singular
+residual reduction {name}`Matrix.map` of $`W` under {name}`IsLocalRing.residue` of $`R` admits a
+kernel witness in $`H`.
 
 ## Main results
 
-* `Irreducible.exists_eq_mul_diagonal_zpow`: denominator clearing over a DVR into
-  `W * diag(π ^ k)`.
-* `Irreducible.exists_isUnit_mul_diagonal_zpow`: well-founded DVR column reduction to an
-  invertible integral factor `W` with `Y ∈ H`.
+* {forward}`Irreducible.exists_eq_mul_diagonal_zpow`: denominator clearing over a DVR into
+  $`W \cdot \operatorname{diag}(\pi^k)`.
+* {forward}`Irreducible.exists_isUnit_mul_diagonal_zpow`: well-founded DVR column reduction to an
+  invertible integral factor $`W` with $`Y \in H`.
 
 ## Provenance
 
-Adapted from `New.Period.exists_eq_hodgeMatrix` and the minimal-determinant descent of
-`New.Period.exists_isHodgeFrame` in `src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean` from
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `B_dR⁺` and `SL_ι(ℚ_p^alg)` to an arbitrary discrete valuation ring and
-`H ≤ SL_ι(R)`.
+Adapted from the source's Hodge-matrix factorization lemma and the minimal-determinant descent of
+the source's Hodge-frame existence theorem in
+[src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean)
+from [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized from $`B_{\mathrm{dR}}^{+}` and
+$`\operatorname{SL}_{\iota}(\mathbb{Q}_p^{\mathrm{alg}})` to an arbitrary discrete valuation ring
+and $`H \le \operatorname{SL}_{\iota}(R)`.
 -/
 
 public section
@@ -51,8 +58,9 @@ variable {ι R K : Type*} [Fintype ι] [DecidableEq ι]
   [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- Over a discrete valuation ring `R` with uniformizer `π` and fraction field `K`, every matrix
-over `K` factors as `W * diag(π ^ k)` for `W : Matrix ι ι R` and `k : ι → ℤ`. -/
+/-- Over a discrete valuation ring {lean}`R` with uniformizer {lean}`π` and fraction field
+{lean}`K`, every matrix over {lean}`K` factors as $`W \cdot \operatorname{diag}(\pi^k)` for
+$`W` in {lean}`Matrix ι ι R` and $`k : \iota \to \mathbb{Z}`. -/
 theorem exists_eq_mul_diagonal_zpow {π : R} (hπ : Irreducible π) (U : Matrix ι ι K) :
     ∃ (W : Matrix ι ι R) (k : ι → ℤ),
       U = W.map (algebraMap R K) * Matrix.diagonal (fun j ↦ algebraMap R K π ^ k j) := by
@@ -67,10 +75,11 @@ theorem exists_eq_mul_diagonal_zpow {π : R} (hπ : Irreducible π) (U : Matrix 
   simp only [Matrix.mul_diagonal, Matrix.map_apply, zpow_neg, zpow_natCast, hij]
   rw [mul_comm (algebraMap R K π ^ d), mul_assoc, mul_inv_cancel₀ (pow_ne_zero d hπK), mul_one]
 
-/-- Well-founded DVR column reduction: if `U` is invertible over `K` and every non-invertible
-integral factor `W` in `U * Y = W * diag(π ^ k)` (`Y ∈ H`) admits a residual kernel vector `a`
-supported where `k x = k i` with `1.updateCol i a` in `H`, then `U` admits such a factorization
-with `W` invertible over `R`. -/
+/-- Well-founded DVR column reduction: if {lean}`U` is invertible over {lean}`K` and every
+non-invertible integral factor $`W` in $`U \cdot Y = W \cdot \operatorname{diag}(\pi^k)`
+($`Y \in H`) admits a residual kernel vector $`a` supported where $`k(x) = k(i)` with
+{name}`Matrix.updateCol` applied to $`1`, $`i` and $`a` in {lean}`H`, then {lean}`U` admits such a
+factorization with $`W` invertible over {lean}`R`. -/
 theorem exists_isUnit_mul_diagonal_zpow {π : R} (hπ : Irreducible π)
     (H : Submonoid (Matrix.SpecialLinearGroup ι R)) {U : Matrix ι ι K} (hU : IsUnit U)
     (h_elim : ∀ (W : Matrix ι ι R) (Y : Matrix.SpecialLinearGroup ι R) (k : ι → ℤ), Y ∈ H →

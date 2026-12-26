@@ -11,35 +11,39 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraically closed points of faithfully flat algebras
 
-Let `K` be an algebraically closed field over a commutative ring `k`, and let `f : A →ₐ[k] B`
-be faithfully flat and of finite type. Every `K`-point of `A` lifts to a `K`-point of `B`.
+Let $`K` be an algebraically closed field over a commutative ring $`k`, and let $`f`, a $`k`-algebra
+homomorphism from $`A` to $`B`, be faithfully flat and of finite type. Every $`K`-point of $`A`
+lifts to a $`K`-point of $`B`.
 
-Faithful flatness first gives a prime of `B` over the kernel of the prescribed point. The affine
-Nullstellensatz then gives a `K`-point of `B` whose kernel contains that prime. Its restriction to
-`A` agrees with the prescribed point. This last step is carried out in the fiber over the
-prescribed point, which is a nontrivial finite-type `K`-algebra and therefore has a `K`-point.
+Faithful flatness first gives a prime of $`B` over the kernel of the prescribed point. The affine
+Nullstellensatz then gives a $`K`-point of $`B` whose kernel contains that prime. Its restriction to
+$`A` agrees with the prescribed point. This last step is carried out in the fiber over the
+prescribed point, which is a nontrivial finite-type $`K`-algebra and therefore has a $`K`-point.
 
 ## Main declarations
 
-* `AlgHom.exists_comp_eq_of_comap_eq_ker`: a point lifts when its kernel lies in the
+* {forward}`AlgHom.exists_comp_eq_of_comap_eq_ker`: a point lifts when its kernel lies in the
   spectral image of a finite-type map.
-* `AlgHom.surjective_comp_right_of_comap_surjective`: a map surjective on prime spectra is
+* {forward}`AlgHom.surjective_comp_right_of_comap_surjective`: a map surjective on prime spectra is
   surjective on algebraically closed points when the map is of finite type.
-* `AlgHom.surjective_comp_right_of_faithfullyFlat`: precomposition along a faithfully flat
+* {forward}`AlgHom.surjective_comp_right_of_faithfullyFlat`: precomposition along a faithfully flat
   map of finite type is surjective on algebraically closed points.
 
 ## References
 
 * The Stacks Project, Tag 00HQ, Lemma 10.39.16.
-* The Stacks Project, Tag 00FV, *Hilbert Nullstellensatz*.
+* The Stacks Project, Tag 00FV, _Hilbert Nullstellensatz_.
 
 This is the pointwise bridge needed to transfer unipotence from a finite-type affine group onto the
 scheme-theoretic image of a faithfully flat group morphism; its form for affine group morphisms is
-`TauCeti.CommHopfAlgCat.mapPointsFunctor_app_surjective_of_faithfullyFlat`.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.FaithfullyFlatPoints")}`TauCeti.CommHopfAlgCat.mapPointsFunctor_app_surjective_of_faithfullyFlat`.
 -/
 
 public section
@@ -56,7 +60,7 @@ variable [CommRing A] [Algebra k A]
 variable [CommRing B] [Algebra k B]
 variable [Field K] [Algebra k K] [IsAlgClosed K]
 
-/-- A point of `A` lifts through `f` if a prime of `B` lies over its kernel. -/
+/-- A point of {lean}`A` lifts through {lean}`f` if a prime of {lean}`B` lies over its kernel. -/
 theorem exists_comp_eq_of_comap_eq_ker (f : A →ₐ[k] B) (hft : f.FiniteType)
     (p : A →ₐ[k] K)
     (P : PrimeSpectrum B)
@@ -124,8 +128,9 @@ theorem surjective_comp_right_of_comap_surjective (f : A →ₐ[k] B) (hft : f.F
 /-- Precomposition along a faithfully flat morphism is surjective on points valued in an
 algebraically closed field over the base ring, provided the morphism is of finite type.
 
-In scheme language, a faithfully flat morphism of finite type `Spec B ⟶ Spec A` is surjective
-on `K`-points for every algebraically closed field `K` with a `k`-algebra structure. -/
+In scheme language, a faithfully flat morphism of finite type
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` is surjective on {lean}`K`-points for
+every algebraically closed field {lean}`K` with a {lean}`k`-algebra structure. -/
 theorem surjective_comp_right_of_faithfullyFlat (f : A →ₐ[k] B) (hft : f.FiniteType)
     (hf : f.toRingHom.FaithfullyFlat) :
     Function.Surjective (fun q : B →ₐ[k] K ↦ q.comp f) :=

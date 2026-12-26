@@ -7,23 +7,25 @@ module
 
 public import TauCeti.RingTheory.Etale.NoetherianDescent
 public import TauCeti.RingTheory.Localization.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spreading finite étale algebras from a localization
 
-Every finite étale algebra over `M⁻¹R` is the base change of a finite étale algebra over
-`R[1/s]` for one `s ∈ M`. In particular, a finite étale algebra over `Rₚ` spreads to a
-principal open neighbourhood of `p`. Neither `R` nor the localization is required to be
+Every finite étale algebra over $`M^{-1}R` is the base change of a finite étale algebra over
+$`R[1/s]` for one $`s \in M`. In particular, a finite étale algebra over $`R_p` spreads to a
+principal open neighbourhood of $`p`. Neither $`R` nor the localization is required to be
 Noetherian, and the algebra is allowed to be zero.
 
-We first take a finite étale model over a finitely generated subring of `M⁻¹R`, using
-`Algebra.Etale.exists_subalgebra_fg_of_finite`. Finite presentation factors that subring's
-inclusion through a principal localization. Base change of the model gives the result, first
-at a stage `R[1/∏ s]` of the filtered presentation `Submonoid.localizationAwayRingCocone`
-(`TauCeti.Algebra.exists_etale_finite_algEquiv_tensorProduct_localizationAwayRingCocone`) and
-then at the single denominator `∏ s`.
-This supplies the affine existence step in spreading finite étale covers from a local scheme;
-it does not assert gluing or uniqueness on a larger open.
+We first take a finite étale model over a finitely generated subring of $`M^{-1}R`, using
+{name}`Algebra.Etale.exists_subalgebra_fg_of_finite`. Finite presentation factors that subring's
+inclusion through a principal localization. Base change of the model gives the result, first at a
+stage $`R[1/\prod s]` of the filtered presentation {name}`Submonoid.localizationAwayRingCocone`
+({forward}`TauCeti.Algebra.exists_etale_finite_algEquiv_tensorProduct_localizationAwayRingCocone`)
+and then at the single denominator $`\prod s`. This supplies the affine existence step in spreading
+finite étale covers from a local scheme; it does not assert gluing or uniqueness on a larger open.
 
 ## References
 
@@ -39,8 +41,8 @@ universe u
 
 namespace TauCeti.Algebra
 
-/-- A finite étale algebra over a localization `M⁻¹R` descends to a stage `R[1/∏ s]` of the
-filtered presentation `Submonoid.localizationAwayRingCocone`, for some finite set `s` of
+/-- A finite étale algebra over a localization $`M^{-1}R` descends to a stage $`R[1/\prod s]` of the
+filtered presentation {name}`Submonoid.localizationAwayRingCocone`, for some finite set $`s` of
 denominators, along the leg of that presentation. -/
 theorem exists_etale_finite_algEquiv_tensorProduct_localizationAwayRingCocone
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
@@ -66,9 +68,9 @@ theorem exists_etale_finite_algEquiv_tensorProduct_localizationAwayRingCocone
     ((algebraMap ℤ R).comp ULift.ringEquiv.toRingHom) g (by ext; simp [f])
   exact ⟨s, φ, hφ⟩
 
-/-- A finite étale algebra over a localization descends to a principal localization at a
-single element of the denominator submonoid. For `M = p.primeCompl`, this is a finite étale
-model on a principal open neighbourhood of `p`. -/
+/-- A finite étale algebra over a localization descends to a principal localization at a single
+element of the denominator submonoid. For $`M` equal to {name}`Ideal.primeCompl` of $`p`, this is a
+finite étale model on a principal open neighbourhood of $`p`. -/
 theorem exists_etale_finite_algEquiv_tensorProduct_localizationAway
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (B : Type*) [CommRing B] [Algebra S B] [Algebra.Etale S B] [Module.Finite S B]

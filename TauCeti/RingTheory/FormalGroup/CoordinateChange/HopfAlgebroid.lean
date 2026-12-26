@@ -9,69 +9,88 @@ public import TauCeti.RingTheory.FormalGroup.CoordinateChange.Lazard
 public import TauCeti.RingTheory.FormalGroup.Height.Ideal
 import Mathlib.Algebra.MvPolynomial.Monad
 import TauCeti.RingTheory.FormalGroup.NSMul.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hopf algebroid `(L, L[b₁, b₂, …])` of strict coordinate changes
+# The Hopf algebroid $`(L, L[b_1, b_2, \ldots])` of strict coordinate changes
 
-Write `Γ = L[b₁, b₂, …] = MvPolynomial ℕ+ LazardRing`. Ring homomorphisms `Γ →+* R` classify pairs
-`(F, φ)` of a commutative formal group law `F` over `R` and a strict coordinate
-`φ = X + ∑ bᵢ X^(i + 1)`, that is, strict isomorphisms `φ : F → φ • F`
-(`TauCeti.LazardRing.coordinateChangeLift`). The source and target of `φ` are classified by the
-left unit `η_L = C` and the right unit `η_R = TauCeti.LazardRing.rightUnit`, and the identity
-isomorphisms by the counit `ε`. This file constructs the remaining structure maps, which classify
-composition and inversion of strict isomorphisms, and proves the Hopf algebroid equations: the pair
-`(L, Γ)` is a cogroupoid object in commutative rings, corepresenting the groupoid of commutative
-formal group laws and their strict isomorphisms.
+Write $`\Gamma = L[b_1, b_2, \ldots]`, that is {lean}`MvPolynomial ℕ+ TauCeti.LazardRing`. Ring
+homomorphisms from $`\Gamma` to $`R` classify pairs $`(F, \varphi)` of a commutative formal group
+law $`F` over $`R` and a strict coordinate $`\varphi = X + \sum b_i X^{i + 1}`, that is, strict
+isomorphisms $`\varphi : F \to \varphi \cdot F` ({name}`TauCeti.LazardRing.coordinateChangeLift`).
+The source and target of $`\varphi` are classified by the left unit $`\eta_L = C` and the right unit
+$`\eta_R =` {name}`TauCeti.LazardRing.rightUnit`, and the identity isomorphisms by the counit
+$`\varepsilon`. This file constructs the remaining structure maps, which classify composition and
+inversion of strict isomorphisms, and proves the Hopf algebroid equations: the pair $`(L, \Gamma)`
+is a cogroupoid object in commutative rings, corepresenting the groupoid of commutative formal group
+laws and their strict isomorphisms.
 
-Composable pairs `F → φ • F → ψ • (φ • F)` are classified by the pushout `Γ ⊗_L Γ` of `η_R` on the
-left factor and `η_L` on the right factor. As `Γ` is a polynomial ring over `L` through `η_L`, this
-pushout is the polynomial ring `Γ[b₁', b₂', …] = MvPolynomial ℕ+ Γ`, with left factor `C` and right
-factor `MvPolynomial.map η_R`; `TauCeti.LazardRing.tensorLift` is its universal property. The
-**coproduct** `Δ : Γ → Γ ⊗_L Γ` classifies the composite `ψ * φ = ψ ∘ φ`, and the
-**conjugation** `c : Γ → Γ` classifies the inverse `φ⁻¹ : φ • F → F`.
+Composable pairs $`F \to \varphi \cdot F \to \psi \cdot (\varphi \cdot F)` are classified by the
+pushout $`\Gamma \otimes_L \Gamma` of $`\eta_R` on the left factor and $`\eta_L` on the right
+factor. As $`\Gamma` is a polynomial ring over $`L` through $`\eta_L`, this pushout is the
+polynomial ring $`\Gamma[b_1', b_2', \ldots] = \operatorname{MvPolynomial}(\mathbb{N}^+, \Gamma)`,
+with left factor $`C` and right factor the coefficientwise map {name}`MvPolynomial.map` of
+$`\eta_R`; {forward}`TauCeti.LazardRing.tensorLift` is its universal property. The *coproduct*
+$`\Delta : \Gamma \to \Gamma \otimes_L \Gamma` classifies the composite
+$`\psi \cdot \varphi = \psi \circ \varphi`, and the *conjugation* $`c : \Gamma \to \Gamma`
+classifies the inverse $`\varphi^{-1} : \varphi \cdot F \to F`.
 
-The equations are proved by comparing classified data: a ring homomorphism out of `Γ` is
-determined by its restriction to `L` and by its base change of the universal strict coordinate
-(`TauCeti.FormalCoordinate.ringHom_ext_universalStrictCoordinate`), and then each equation is a
-groupoid law in the group of strict coordinates. In the tensor model, the composite
-`μ ∘ (f ⊗ g) : Γ ⊗_L Γ → R` of a tensor product of maps with multiplication is `tensorLift (f, g)`.
+The equations are proved by comparing classified data: a ring homomorphism out of $`\Gamma` is
+determined by its restriction to $`L` and by its base change of the universal strict coordinate
+({name}`TauCeti.FormalCoordinate.ringHom_ext_universalStrictCoordinate`), and then each equation is
+a groupoid law in the group of strict coordinates. In the tensor model, the composite
+$`\mu \circ (f \otimes g) : \Gamma \otimes_L \Gamma \to R` of a tensor product of maps with
+multiplication is {forward}`TauCeti.LazardRing.tensorLift` of $`(f, g)`.
 
 ## Main definitions
 
-* `TauCeti.LazardRing.tensorLift`: the universal property of `Γ ⊗_L Γ = MvPolynomial ℕ+ Γ` as the
-  pushout of `η_R` and `η_L`.
-* `TauCeti.LazardRing.coproduct`: the coproduct `Δ : Γ →+* Γ ⊗_L Γ`.
-* `TauCeti.LazardRing.conjugation`: the conjugation `c : Γ →+* Γ`.
+* {forward}`TauCeti.LazardRing.tensorLift`: the universal property of
+  $`\Gamma \otimes_L \Gamma = \operatorname{MvPolynomial}(\mathbb{N}^+, \Gamma)` as the pushout of
+  $`\eta_R` and $`\eta_L`.
+* {forward}`TauCeti.LazardRing.coproduct`: the coproduct ring homomorphism
+  $`\Delta : \Gamma \to \Gamma \otimes_L \Gamma`.
+* {forward}`TauCeti.LazardRing.conjugation`: the conjugation ring homomorphism
+  $`c : \Gamma \to \Gamma`.
 
 ## Main results
 
-* `TauCeti.LazardRing.map_comp_coproduct_universalStrictCoordinate`,
-  `TauCeti.LazardRing.comp_coproduct_comp_C`: the coproduct classifies the composite of a
+* {forward}`TauCeti.LazardRing.map_comp_coproduct_universalStrictCoordinate`,
+  {forward}`TauCeti.LazardRing.comp_coproduct_comp_C`: the coproduct classifies the composite of a
   composable pair of strict isomorphisms.
-* `TauCeti.LazardRing.coproduct_comp_C`, `TauCeti.LazardRing.coproduct_comp_rightUnit`:
-  `Δ η_L = (η_L ⊗ 1) η_L` and `Δ η_R = (1 ⊗ η_R) η_R`.
-* `TauCeti.LazardRing.tensorLift_counit_id_comp_coproduct`,
-  `TauCeti.LazardRing.tensorLift_id_counit_comp_coproduct`: `(ε ⊗ id) Δ = id = (id ⊗ ε) Δ`.
-* `TauCeti.LazardRing.coproduct_coassoc`: coassociativity, `(Δ ⊗ id) Δ = (id ⊗ Δ) Δ`.
-* `TauCeti.LazardRing.conjugation_comp_C`, `TauCeti.LazardRing.conjugation_comp_rightUnit`,
-  `TauCeti.LazardRing.conjugation_comp_conjugation`: `c η_L = η_R`, `c η_R = η_L` and `c c = id`.
-* `TauCeti.LazardRing.counit_comp_conjugation`: `ε c = ε`.
-* `TauCeti.LazardRing.tensorLift_conjugation_id_comp_coproduct`,
-  `TauCeti.LazardRing.tensorLift_id_conjugation_comp_coproduct`: the antipode equations
-  `μ (c ⊗ id) Δ = η_R ε` and `μ (id ⊗ c) Δ = η_L ε`.
-* `TauCeti.LazardRing.map_rightUnit_eq_map_C_iff_le`: an ideal `I` of `L` is invariant,
-  `η_R(I) Γ = η_L(I) Γ`, as soon as `η_R(I) Γ ≤ η_L(I) Γ`.
-* `TauCeti.LazardRing.map_rightUnit_heightIdeal`: the height ideals `I_n` of the Lazard ring
-  (`FormalGroup.heightIdeal`) are invariant ideals: `η_R(I_n) Γ = η_L(I_n) Γ`.
-* `TauCeti.LazardRing.map_rightUnit_iSup_heightIdeal`: so is their union `I_∞`.
-* `TauCeti.LazardRing.rightUnit_sub_C_mem_map_heightIdeal`: `η_R(v_n) ≡ η_L(v_n)` modulo `I_n Γ`,
-  where `v_n` is the coefficient of `X^(pⁿ)` in the `p`-series of the universal formal group law.
+* {forward}`TauCeti.LazardRing.coproduct_comp_C`,
+  {forward}`TauCeti.LazardRing.coproduct_comp_rightUnit`:
+  $`\Delta \eta_L = (\eta_L \otimes 1) \eta_L` and $`\Delta \eta_R = (1 \otimes \eta_R) \eta_R`.
+* {forward}`TauCeti.LazardRing.tensorLift_counit_id_comp_coproduct`,
+  {forward}`TauCeti.LazardRing.tensorLift_id_counit_comp_coproduct`:
+  $`(\varepsilon \otimes id) \Delta = id = (id \otimes \varepsilon) \Delta`.
+* {forward}`TauCeti.LazardRing.coproduct_coassoc`: coassociativity,
+  $`(\Delta \otimes id) \Delta = (id \otimes \Delta) \Delta`.
+* {forward}`TauCeti.LazardRing.conjugation_comp_C`,
+  {forward}`TauCeti.LazardRing.conjugation_comp_rightUnit`,
+  {forward}`TauCeti.LazardRing.conjugation_comp_conjugation`: $`c \eta_L = \eta_R`,
+  $`c \eta_R = \eta_L` and $`c c = id`.
+* {forward}`TauCeti.LazardRing.counit_comp_conjugation`: $`\varepsilon c = \varepsilon`.
+* {forward}`TauCeti.LazardRing.tensorLift_conjugation_id_comp_coproduct`,
+  {forward}`TauCeti.LazardRing.tensorLift_id_conjugation_comp_coproduct`: the antipode equations
+  $`\mu (c \otimes id) \Delta = \eta_R \varepsilon` and
+  $`\mu (id \otimes c) \Delta = \eta_L \varepsilon`.
+* {forward}`TauCeti.LazardRing.map_rightUnit_eq_map_C_iff_le`: an ideal $`I` of $`L` is invariant,
+  $`\eta_R(I) \Gamma = \eta_L(I) \Gamma`, as soon as $`\eta_R(I) \Gamma \le \eta_L(I) \Gamma`.
+* {forward}`TauCeti.LazardRing.map_rightUnit_heightIdeal`: the height ideals $`I_n` of the Lazard
+  ring ({name}`FormalGroup.heightIdeal`) are invariant ideals:
+  $`\eta_R(I_n) \Gamma = \eta_L(I_n) \Gamma`.
+* {forward}`TauCeti.LazardRing.map_rightUnit_iSup_heightIdeal`: so is their union $`I_{\infty}`.
+* {forward}`TauCeti.LazardRing.rightUnit_sub_C_mem_map_heightIdeal`:
+  $`\eta_R(v_n) \equiv \eta_L(v_n)` modulo $`I_n \Gamma`, where $`v_n` is the coefficient of
+  $`X^{p^n}` in the $`p`-series of the universal formal group law.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A1.1
-  (Hopf algebroids) and A2.1 (the Hopf algebroid `(L, LB)`).
-* J. Lurie, *Chromatic Homotopy Theory* (Harvard lecture notes, 2010), Lecture 3.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A1.1
+  (Hopf algebroids) and A2.1 (the Hopf algebroid $`(L, LB)`).
+* J. Lurie, _Chromatic Homotopy Theory_ (Harvard lecture notes, 2010), Lecture 3.
 -/
 
 public section
@@ -88,14 +107,17 @@ open MvPolynomial
 open FormalCoordinate (universalStrictCoordinate map_universalStrictCoordinate_mem_ker
   ringHom_ext_universalStrictCoordinate)
 
-/-! ### The tensor square `Γ ⊗_L Γ` -/
+/-! ### The tensor square $`\Gamma \otimes_L \Gamma` -/
 
-/-- **The universal property of `Γ ⊗_L Γ`**, for `Γ = L[b₁, b₂, …]`: ring homomorphisms out of
-`Γ[b₁', b₂', …] = MvPolynomial ℕ+ Γ` correspond to pairs `(f, g)` of ring homomorphisms out of `Γ`
-with `f ∘ η_R = g ∘ η_L`, by restriction along the left factor `C` and the right factor
-`MvPolynomial.map η_R`. Thus `MvPolynomial ℕ+ Γ` is the pushout `Γ ⊗_L Γ` of the right unit on the
-left factor and the left unit on the right factor, and its homomorphisms to `R` classify
-composable pairs `F → φ • F → ψ • (φ • F)` of strict isomorphisms. -/
+/-- *The universal property of $`\Gamma \otimes_L \Gamma`*, for $`\Gamma = L[b_1, b_2, \ldots]`:
+ring homomorphisms out of
+$`\Gamma[b_1', b_2', \ldots] = \operatorname{MvPolynomial}(\mathbb{N}^+, \Gamma)` correspond to
+pairs $`(f, g)` of ring homomorphisms out of $`\Gamma` with $`f \circ \eta_R = g \circ \eta_L`, by
+restriction along the left factor {name}`C` and the right factor the coefficientwise map
+{name}`MvPolynomial.map` of $`\eta_R`. Thus $`\operatorname{MvPolynomial}(\mathbb{N}^+, \Gamma)` is
+the pushout $`\Gamma \otimes_L \Gamma` of the right unit on the left factor and the left unit on the
+right factor, and its homomorphisms to {lean}`R` classify composable pairs
+$`F \to \varphi \cdot F \to \psi \cdot (\varphi \cdot F)` of strict isomorphisms. -/
 def tensorLift :
     {p : (MvPolynomial ℕ+ LazardRing →+* R) × (MvPolynomial ℕ+ LazardRing →+* R) //
       p.1.comp rightUnit = p.2.comp C} ≃ (MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing) →+* R) where
@@ -109,21 +131,22 @@ def tensorLift :
     simpa using RingHom.congr_fun p.property r
   right_inv k := ringHom_ext' (RingHom.ext fun r ↦ by simp) fun i ↦ by simp
 
-/-- The left component of the pair classified by `k : Γ ⊗_L Γ →+* R` is its restriction along the
-left factor `C`. -/
+/-- The left component of the pair classified by the ring homomorphism
+$`k : \Gamma \otimes_L \Gamma \to R` is its restriction along the left factor {name}`C`. -/
 @[simp]
 theorem tensorLift_symm_apply_fst (k : MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing) →+* R) :
     (tensorLift.symm k).val.1 = k.comp C :=
   (rfl)
 
-/-- The right component of the pair classified by `k : Γ ⊗_L Γ →+* R` is its restriction along the
-right factor `MvPolynomial.map η_R`. -/
+/-- The right component of the pair classified by the ring homomorphism
+$`k : \Gamma \otimes_L \Gamma \to R` is its restriction along the right factor the coefficientwise
+map {name}`MvPolynomial.map` of $`\eta_R`. -/
 @[simp]
 theorem tensorLift_symm_apply_snd (k : MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing) →+* R) :
     (tensorLift.symm k).val.2 = k.comp (map rightUnit) :=
   (rfl)
 
-/-- `tensorLift (f, g)` restricts to `f` on the left factor. -/
+/-- {forward}`TauCeti.LazardRing.tensorLift` of $`(f, g)` restricts to $`f` on the left factor. -/
 @[simp]
 theorem tensorLift_comp_C
     (p : {p : (MvPolynomial ℕ+ LazardRing →+* R) × (MvPolynomial ℕ+ LazardRing →+* R) //
@@ -131,7 +154,7 @@ theorem tensorLift_comp_C
     (tensorLift p).comp C = p.val.1 :=
   congrArg (fun q ↦ q.val.1) (tensorLift.left_inv p)
 
-/-- `tensorLift (f, g)` restricts to `g` on the right factor. -/
+/-- {forward}`TauCeti.LazardRing.tensorLift` of $`(f, g)` restricts to $`g` on the right factor. -/
 @[simp]
 theorem tensorLift_comp_map_rightUnit
     (p : {p : (MvPolynomial ℕ+ LazardRing →+* R) × (MvPolynomial ℕ+ LazardRing →+* R) //
@@ -139,7 +162,7 @@ theorem tensorLift_comp_map_rightUnit
     (tensorLift p).comp (map rightUnit) = p.val.2 :=
   congrArg (fun q ↦ q.val.2) (tensorLift.left_inv p)
 
-/-- `tensorLift (f, g)` agrees with `f` on the left factor. -/
+/-- {forward}`TauCeti.LazardRing.tensorLift` of $`(f, g)` agrees with $`f` on the left factor. -/
 @[simp]
 theorem tensorLift_C
     (p : {p : (MvPolynomial ℕ+ LazardRing →+* R) × (MvPolynomial ℕ+ LazardRing →+* R) //
@@ -147,7 +170,7 @@ theorem tensorLift_C
     tensorLift p (C x) = p.val.1 x :=
   RingHom.congr_fun (tensorLift_comp_C p) x
 
-/-- `tensorLift (f, g)` agrees with `g` on the right factor. -/
+/-- {forward}`TauCeti.LazardRing.tensorLift` of $`(f, g)` agrees with $`g` on the right factor. -/
 @[simp]
 theorem tensorLift_map_rightUnit
     (p : {p : (MvPolynomial ℕ+ LazardRing →+* R) × (MvPolynomial ℕ+ LazardRing →+* R) //
@@ -155,7 +178,8 @@ theorem tensorLift_map_rightUnit
     tensorLift p (map rightUnit x) = p.val.2 x :=
   RingHom.congr_fun (tensorLift_comp_map_rightUnit p) x
 
-/-- `tensorLift (f, g)` agrees with `g` on the generators of the right factor. -/
+/-- {forward}`TauCeti.LazardRing.tensorLift` of $`(f, g)` agrees with $`g` on the generators of the
+right factor. -/
 @[simp]
 theorem tensorLift_X
     (p : {p : (MvPolynomial ℕ+ LazardRing →+* R) × (MvPolynomial ℕ+ LazardRing →+* R) //
@@ -163,7 +187,8 @@ theorem tensorLift_X
     tensorLift p (X i) = p.val.2 (X i) := by
   simpa using tensorLift_map_rightUnit p (X i)
 
-/-- A ring homomorphism out of `Γ ⊗_L Γ` is determined by its restrictions to both factors. -/
+/-- A ring homomorphism out of $`\Gamma \otimes_L \Gamma` is determined by its restrictions to both
+factors. -/
 theorem tensor_ringHom_ext {k k' : MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing) →+* R}
     (h₁ : k.comp C = k'.comp C) (h₂ : k.comp (map rightUnit) = k'.comp (map rightUnit)) :
     k = k' :=
@@ -171,27 +196,29 @@ theorem tensor_ringHom_ext {k k' : MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRi
 
 /-! ### The coproduct -/
 
-/-- The **coproduct** `Δ : Γ →+* Γ ⊗_L Γ`, classifying the composite `ψ * φ = ψ ∘ φ` of the
-universal composable pair `F → φ • F → ψ • (φ • F)` of strict isomorphisms: `F` and `φ` come from
-the left factor and `ψ` from the right factor. -/
+/-- The *coproduct* ring homomorphism $`\Delta : \Gamma \to \Gamma \otimes_L \Gamma`, classifying
+the composite $`\psi \cdot \varphi = \psi \circ \varphi` of the universal composable pair
+$`F \to \varphi \cdot F \to \psi \cdot (\varphi \cdot F)` of strict isomorphisms: $`F` and
+$`\varphi` come from the left factor and $`\psi` from the right factor. -/
 def coproduct : MvPolynomial ℕ+ LazardRing →+* MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing) :=
   coordinateChangeLift (⟨formalGroup.map (C.comp C), inferInstance⟩,
     ⟨FormalCoordinate.map (map rightUnit) universalStrictCoordinate *
         FormalCoordinate.map C universalStrictCoordinate,
       mul_mem (map_universalStrictCoordinate_mem_ker _) (map_universalStrictCoordinate_mem_ker _)⟩)
 
-/-- `Δ η_L = (η_L ⊗ 1) η_L`: the source of a composite is the source of its first factor. -/
+/-- $`\Delta \eta_L = (\eta_L \otimes 1) \eta_L`: the source of a composite is the source of its
+first factor. -/
 @[simp]
 theorem coproduct_comp_C : coproduct.comp C = C.comp C :=
   (coordinateChangeLift_comp_C _).trans (hom_ext (map_lift _))
 
-/-- The coproduct agrees with the left factor on `L`. -/
+/-- The coproduct agrees with the left factor on $`L`. -/
 @[simp]
 theorem coproduct_C (r : LazardRing) : coproduct (C r) = C (C r) :=
   RingHom.congr_fun coproduct_comp_C r
 
-/-- The coproduct sends the universal strict coordinate to the composite `ψ * φ` of the universal
-strict coordinates `φ` of the left factor and `ψ` of the right factor. -/
+/-- The coproduct sends the universal strict coordinate to the composite $`\psi \cdot \varphi` of
+the universal strict coordinates $`\varphi` of the left factor and $`\psi` of the right factor. -/
 @[simp]
 theorem map_coproduct_universalStrictCoordinate :
     FormalCoordinate.map coproduct universalStrictCoordinate =
@@ -199,9 +226,11 @@ theorem map_coproduct_universalStrictCoordinate :
         FormalCoordinate.map C universalStrictCoordinate :=
   map_coordinateChangeLift_universalStrictCoordinate _
 
-/-- **The coproduct classifies composition**: if `k : Γ ⊗_L Γ →+* R` classifies the composable pair
-`F → φ • F → ψ • (φ • F)`, then `k ∘ Δ` classifies the composite `ψ * φ`. This is its coordinate;
-`TauCeti.LazardRing.comp_coproduct_comp_C` is its source. -/
+/-- *The coproduct classifies composition*: if the ring homomorphism
+$`k : \Gamma \otimes_L \Gamma \to R` classifies the composable pair
+$`F \to \varphi \cdot F \to \psi \cdot (\varphi \cdot F)`, then $`k \circ \Delta` classifies the
+composite $`\psi \cdot \varphi`. This is its coordinate;
+{forward}`TauCeti.LazardRing.comp_coproduct_comp_C` is its source. -/
 theorem map_comp_coproduct_universalStrictCoordinate
     (k : MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing) →+* R) :
     FormalCoordinate.map (k.comp coproduct) universalStrictCoordinate =
@@ -210,13 +239,14 @@ theorem map_comp_coproduct_universalStrictCoordinate
   rw [FormalCoordinate.map_comp, map_coproduct_universalStrictCoordinate, map_mul,
     ← FormalCoordinate.map_comp, ← FormalCoordinate.map_comp]
 
-/-- The source of the composite classified by `k ∘ Δ` is the source classified by the left
-factor of `k`. -/
+/-- The source of the composite classified by $`k \circ \Delta` is the source classified by the left
+factor of {lean}`k`. -/
 theorem comp_coproduct_comp_C (k : MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing) →+* R) :
     (k.comp coproduct).comp C = (k.comp C).comp C := by
   rw [RingHom.comp_assoc, coproduct_comp_C, RingHom.comp_assoc]
 
-/-- `Δ η_R = (1 ⊗ η_R) η_R`: the target of a composite is the target of its second factor. -/
+/-- $`\Delta \eta_R = (1 \otimes \eta_R) \eta_R`: the target of a composite is the target of its
+second factor. -/
 @[simp]
 theorem coproduct_comp_rightUnit : coproduct.comp rightUnit = (map rightUnit).comp rightUnit := by
   refine hom_ext ?_
@@ -229,8 +259,9 @@ theorem coproduct_rightUnit (r : LazardRing) :
     coproduct (rightUnit r) = map rightUnit (rightUnit r) :=
   RingHom.congr_fun coproduct_comp_rightUnit r
 
-/-- **The left counit law** `(ε ⊗ id) Δ = id`: composing with an identity on the left does
-nothing. Here `ε ⊗ id` is `tensorLift (η_L ε, id)`. -/
+/-- *The left counit law* $`(\varepsilon \otimes id) \Delta = id`: composing with an identity on the
+left does nothing. Here $`\varepsilon \otimes id` is
+$`\operatorname{tensorLift}(\eta_L \varepsilon, id)`. -/
 theorem tensorLift_counit_id_comp_coproduct :
     (tensorLift ⟨(C.comp counit, RingHom.id _), by
         rw [RingHom.comp_assoc, counit_comp_rightUnit, RingHom.comp_id, RingHom.id_comp]⟩).comp
@@ -243,8 +274,9 @@ theorem tensorLift_counit_id_comp_coproduct :
       tensorLift_comp_C]
     simp [FormalCoordinate.map_comp]
 
-/-- **The right counit law** `(id ⊗ ε) Δ = id`: composing with an identity on the right does
-nothing. Here `id ⊗ ε` is `tensorLift (id, η_R ε)`. -/
+/-- *The right counit law* $`(id \otimes \varepsilon) \Delta = id`: composing with an identity on
+the right does nothing. Here $`id \otimes \varepsilon` is
+$`\operatorname{tensorLift}(id, \eta_R \varepsilon)`. -/
 theorem tensorLift_id_counit_comp_coproduct :
     (tensorLift ⟨(RingHom.id _, rightUnit.comp counit), by
         rw [RingHom.comp_assoc, counit_comp_C, RingHom.comp_id, RingHom.id_comp]⟩).comp
@@ -256,13 +288,19 @@ theorem tensorLift_id_counit_comp_coproduct :
       tensorLift_comp_C]
     simp [FormalCoordinate.map_comp]
 
-/-- **Coassociativity** `(Δ ⊗ id) Δ = (id ⊗ Δ) Δ` of the coproduct: composition of strict
-isomorphisms is associative. Both sides take values in the triple tensor product
-`Γ ⊗_L Γ ⊗_L Γ = MvPolynomial ℕ+ (Γ ⊗_L Γ)`, the pushout of `Γ ⊗_L Γ` along the target of its right
-factor and of `Γ` along `η_L`, whose three factors are `C ∘ C`, `C ∘ MvPolynomial.map η_R` and
-`MvPolynomial.map (MvPolynomial.map η_R ∘ η_R)`. In it, `Δ ⊗ id` is `tensorLift (C ∘ Δ, ι₃)` with
-`ι₃` the third factor, and `id ⊗ Δ` is `tensorLift (C ∘ C, ι₂₃ ∘ Δ)` with
-`ι₂₃ = MvPolynomial.map (MvPolynomial.map η_R)` the inclusion of the last two factors. -/
+/-- *Coassociativity* $`(\Delta \otimes id) \Delta = (id \otimes \Delta) \Delta` of the coproduct:
+composition of strict isomorphisms is associative. Both sides take values in the triple tensor
+product
+$`\Gamma \otimes_L \Gamma \otimes_L \Gamma = \operatorname{MvPolynomial}(\mathbb{N}^+, \Gamma \otimes_L \Gamma)`,
+the pushout of $`\Gamma \otimes_L \Gamma` along the target of its right factor and of $`\Gamma`
+along $`\eta_L`, whose three factors are $`C \circ C`,
+$`C \circ \operatorname{MvPolynomial.map}(\eta_R)` and
+$`\operatorname{MvPolynomial.map}(\operatorname{MvPolynomial.map}(\eta_R) \circ \eta_R)`, where
+{name}`MvPolynomial.map` is coefficientwise. In it, $`\Delta \otimes id` is
+$`\operatorname{tensorLift}(C \circ \Delta, \iota_3)` with $`\iota_3` the third factor, and
+$`id \otimes \Delta` is $`\operatorname{tensorLift}(C \circ C, \iota_{23} \circ \Delta)` with
+$`\iota_{23} = \operatorname{MvPolynomial.map}(\operatorname{MvPolynomial.map}(\eta_R))`
+the inclusion of the last two factors. -/
 theorem coproduct_coassoc :
     (tensorLift (R := MvPolynomial ℕ+ (MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing)))
         ⟨(C.comp coproduct, map ((map (σ := ℕ+) rightUnit).comp rightUnit)),
@@ -283,19 +321,20 @@ theorem coproduct_coassoc :
 
 /-! ### The conjugation -/
 
-/-- The **conjugation** `c : Γ →+* Γ`, classifying the inverse `φ⁻¹ : φ • F → F` of the universal
-strict isomorphism `φ : F → φ • F`. -/
+/-- The *conjugation* ring homomorphism $`c : \Gamma \to \Gamma`, classifying the inverse
+$`\varphi^{-1} : \varphi \cdot F \to F` of the universal strict isomorphism
+$`\varphi : F \to \varphi \cdot F`. -/
 def conjugation : MvPolynomial ℕ+ LazardRing →+* MvPolynomial ℕ+ LazardRing :=
   coordinateChangeLift (⟨formalGroup.map rightUnit, inferInstance⟩,
     ⟨universalStrictCoordinate⁻¹, inv_mem (by
       simpa using map_universalStrictCoordinate_mem_ker (RingHom.id _))⟩)
 
-/-- `c η_L = η_R`: the source of the inverse is the target. -/
+/-- $`c \eta_L = \eta_R`: the source of the inverse is the target. -/
 @[simp]
 theorem conjugation_comp_C : conjugation.comp C = rightUnit :=
   (coordinateChangeLift_comp_C _).trans (hom_ext (map_lift _))
 
-/-- The conjugation agrees with the right unit on `L`. -/
+/-- The conjugation agrees with the right unit on $`L`. -/
 @[simp]
 theorem conjugation_C (r : LazardRing) : conjugation (C r) = rightUnit r :=
   RingHom.congr_fun conjugation_comp_C r
@@ -306,7 +345,7 @@ theorem map_conjugation_universalStrictCoordinate :
     FormalCoordinate.map conjugation universalStrictCoordinate = universalStrictCoordinate⁻¹ :=
   map_coordinateChangeLift_universalStrictCoordinate _
 
-/-- `c η_R = η_L`: the target of the inverse is the source. -/
+/-- $`c \eta_R = \eta_L`: the target of the inverse is the source. -/
 @[simp]
 theorem conjugation_comp_rightUnit : conjugation.comp rightUnit = C := by
   refine hom_ext ?_
@@ -318,7 +357,7 @@ theorem conjugation_comp_rightUnit : conjugation.comp rightUnit = C := by
 theorem conjugation_rightUnit (r : LazardRing) : conjugation (rightUnit r) = C r :=
   RingHom.congr_fun conjugation_comp_rightUnit r
 
-/-- `c c = id`: the inverse of the inverse is the original strict isomorphism. -/
+/-- $`c c = id`: the inverse of the inverse is the original strict isomorphism. -/
 @[simp]
 theorem conjugation_comp_conjugation :
     conjugation.comp conjugation = RingHom.id (MvPolynomial ℕ+ LazardRing) := by
@@ -335,7 +374,7 @@ theorem conjugation_conjugation (x : MvPolynomial ℕ+ LazardRing) :
     conjugation (conjugation x) = x :=
   RingHom.congr_fun conjugation_comp_conjugation x
 
-/-- `ε c = ε`: the inverse of an identity is an identity. -/
+/-- $`\varepsilon c = \varepsilon`: the inverse of an identity is an identity. -/
 @[simp]
 theorem counit_comp_conjugation : counit.comp conjugation = counit := by
   refine ringHom_ext_universalStrictCoordinate ?_ ?_
@@ -349,9 +388,9 @@ theorem counit_conjugation (x : MvPolynomial ℕ+ LazardRing) :
     counit (conjugation x) = counit x :=
   RingHom.congr_fun counit_comp_conjugation x
 
-/-- **The left antipode equation** `μ (c ⊗ id) Δ = η_R ε`: composing the inverse of a strict
-isomorphism with it gives the identity of its target. Here `μ (c ⊗ id)` is
-`tensorLift (c, id)`. -/
+/-- *The left antipode equation* $`\mu (c \otimes id) \Delta = \eta_R \varepsilon`: composing the
+inverse of a strict isomorphism with it gives the identity of its target. Here $`\mu (c \otimes id)`
+is $`\operatorname{tensorLift}(c, id)`. -/
 theorem tensorLift_conjugation_id_comp_coproduct :
     (tensorLift ⟨(conjugation, RingHom.id _), by
         rw [conjugation_comp_rightUnit, RingHom.id_comp]⟩).comp coproduct =
@@ -364,8 +403,9 @@ theorem tensorLift_conjugation_id_comp_coproduct :
       map_counit_universalStrictCoordinate, map_one]
     simp
 
-/-- **The right antipode equation** `μ (id ⊗ c) Δ = η_L ε`: composing a strict isomorphism with
-its inverse gives the identity of its source. Here `μ (id ⊗ c)` is `tensorLift (id, c)`. -/
+/-- *The right antipode equation* $`\mu (id \otimes c) \Delta = \eta_L \varepsilon`: composing a
+strict isomorphism with its inverse gives the identity of its source. Here $`\mu (id \otimes c)` is
+$`\operatorname{tensorLift}(id, c)`. -/
 theorem tensorLift_id_conjugation_comp_coproduct :
     (tensorLift ⟨(RingHom.id _, conjugation), by
         rw [conjugation_comp_C, RingHom.id_comp]⟩).comp coproduct = C.comp counit := by
@@ -379,34 +419,35 @@ theorem tensorLift_id_conjugation_comp_coproduct :
 
 /-! ### Invariant ideals -/
 
-/-- **Invariance is a single inclusion.** The extensions of an ideal of the Lazard ring along the
-two units of `(L, L[b₁, b₂, …])` agree as soon as the extension along the right unit is contained
-in the extension along the left unit, since the conjugation exchanges the two units. -/
+/-- *Invariance is a single inclusion.* The extensions of an ideal of the Lazard ring along the two
+units of $`(L, L[b_1, b_2, \ldots])` agree as soon as the extension along the right unit is
+contained in the extension along the left unit, since the conjugation exchanges the two units. -/
 theorem map_rightUnit_eq_map_C_iff_le {I : Ideal LazardRing} :
     I.map rightUnit = I.map MvPolynomial.C ↔ I.map rightUnit ≤ I.map MvPolynomial.C := by
   refine ⟨le_of_eq, fun h ↦ le_antisymm h ?_⟩
   simpa only [Ideal.map_map, conjugation_comp_rightUnit, conjugation_comp_C] using
     Ideal.map_mono (f := conjugation) h
 
-/-- **The height ideals of the Lazard ring are invariant.** Their extensions to the ring
-`L[b₁, b₂, …]` of strict coordinate changes along the left unit `η_L = C` and the right unit
-`η_R` agree. -/
+/-- *The height ideals of the Lazard ring are invariant.* Their extensions to the ring
+$`L[b_1, b_2, \ldots]` of strict coordinate changes along the left unit $`\eta_L = C` and the right
+unit $`\eta_R` agree. -/
 theorem map_rightUnit_heightIdeal (p n : ℕ) :
     (formalGroup.heightIdeal p n).map rightUnit =
       (formalGroup.heightIdeal p n).map MvPolynomial.C := by
   rw [FormalGroup.map_heightIdeal, FormalGroup.map_heightIdeal, map_rightUnit,
     FormalGroup.heightIdeal_smul]
 
-/-- The union `I_∞ = ⨆ n, I_n` of the height ideals of the Lazard ring is invariant: its extensions
-to `L[b₁, b₂, …]` along the two units agree. -/
+/-- The union $`I_{\infty} = \bigvee_n I_n` of the height ideals of the Lazard ring is invariant:
+its extensions to $`L[b_1, b_2, \ldots]` along the two units agree. -/
 theorem map_rightUnit_iSup_heightIdeal (p : ℕ) :
     (⨆ n, formalGroup.heightIdeal p n).map rightUnit =
       (⨆ n, formalGroup.heightIdeal p n).map MvPolynomial.C := by
   simp only [Ideal.map_iSup, map_rightUnit_heightIdeal]
 
-/-- **The right unit fixes `v_n` modulo `I_n`.** Let `v_n ∈ L` be the coefficient of `X^(pⁿ)` in
-the `p`-series of the universal formal group law. Then `η_R(v_n) ≡ η_L(v_n)` modulo the extension of
-the height ideal `I_n` to `L[b₁, b₂, …]`, so the class of `v_n` modulo `I_n` is primitive. -/
+/-- *The right unit fixes $`v_n` modulo $`I_n`.* Let $`v_n \in L` be the coefficient of $`X^{p^n}`
+in the {lean}`p`-series of the universal formal group law. Then $`\eta_R(v_n) \equiv \eta_L(v_n)`
+modulo the extension of the height ideal $`I_n` to $`L[b_1, b_2, \ldots]`, so the class of $`v_n`
+modulo $`I_n` is primitive. -/
 theorem rightUnit_sub_C_mem_map_heightIdeal (p n : ℕ) :
     rightUnit (PowerSeries.coeff (p ^ n) (formalGroup.nsmulSeries p)) -
         C (PowerSeries.coeff (p ^ n) (formalGroup.nsmulSeries p)) ∈

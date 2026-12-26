@@ -11,49 +11,54 @@ public import TauCeti.RingTheory.Etale.Torsor.Tower.Basic
 import TauCeti.Algebra.Category.CommAlgCat.DirectLimit
 import TauCeti.Algebra.Colimit.FinitePresentation
 import TauCeti.RingTheory.Flat.FaithfullyFlat.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The colimit of a finite étale torsor tower over its base
 
-Let `T` be a finite étale torsor tower over a commutative ring `A`
-(`TauCeti.FiniteEtaleTorsorTower`), with levels `A_i` and colimit `A_∞ = colim_i A_i`. This file
-describes `A_∞` as an `A`-algebra.
+Let $`T` be a finite étale torsor tower over a commutative ring $`A`
+({name}`TauCeti.FiniteEtaleTorsorTower`), with levels $`A_i` and colimit
+$`A_{\infty} = \operatorname{colim}_i A_i`. This file describes $`A_{\infty}` as an $`A`-algebra.
 
-* Every finite étale `A`-algebra `S` becomes totally split over some level `A_i`
-  (`TauCeti.FiniteEtaleTorsorTower.exists_level_totallySplit`). By definition, `S` becomes totally
-  split over `A_∞`; the point is that this already happens at a finite level. Choose a finite étale
-  torsor `P` over which `S` becomes totally split
-  (`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`). As `P` is faithfully flat and
-  finite étale over `A` and `A_∞` has no nonsplit finite étale covers, there is an `A`-algebra map
-  `P → A_∞` (`TauCeti.IsFiniteEtaleSplit.nonempty_algHom`). Since `P` is of finite type and the
-  transition maps are injective, this map factors through some level `A_i`
-  (`TauCeti.FiniteEtaleTorsorTower.exists_eq_comp_of_finiteType`, an instance of
-  `TauCeti.DirectLimit.Algebra.exists_eq_comp_of_finiteType`), and `S` stays totally split over
-  the `P`-algebra `A_i`.
-* `A_∞` is a faithfully flat `A`-algebra
-  (`TauCeti.FiniteEtaleTorsorTower.faithfullyFlat_colim`), as a directed colimit of the
-  faithfully flat levels (`TauCeti.Module.FaithfullyFlat.directLimit`).
-* When the index set and the levels live in the universe of `A`, `A_∞` is an ind-étale
-  `A`-algebra (`TauCeti.FiniteEtaleTorsorTower.indEtale_colim`): it is the colimit of the directed
-  diagram of the finite étale algebras `A_i` in `CommAlgCat A`.
+* Every finite étale $`A`-algebra $`S` becomes totally split over some level $`A_i`
+  ({forward}`TauCeti.FiniteEtaleTorsorTower.exists_level_totallySplit`). By definition, $`S` becomes
+  totally split over $`A_{\infty}`; the point is that this already happens at a finite level. Choose
+  a finite étale torsor $`P` over which $`S` becomes totally split
+  ({name}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`). As $`P` is faithfully flat
+  and finite étale over $`A` and $`A_{\infty}` has no nonsplit finite étale covers, there is an
+  $`A`-algebra map $`P \to A_{\infty}` ({name}`TauCeti.IsFiniteEtaleSplit.nonempty_algHom`). Since
+  $`P` is of finite type and the transition maps are injective, this map factors through some level
+  $`A_i` ({forward}`TauCeti.FiniteEtaleTorsorTower.exists_eq_comp_of_finiteType`, an instance of
+  {name}`TauCeti.DirectLimit.Algebra.exists_eq_comp_of_finiteType`), and $`S` stays totally split
+  over the $`P`-algebra $`A_i`.
+* $`A_{\infty}` is a faithfully flat $`A`-algebra
+  ({forward}`TauCeti.FiniteEtaleTorsorTower.faithfullyFlat_colim`), as a directed colimit of the
+  faithfully flat levels ({name}`TauCeti.Module.FaithfullyFlat.directLimit`).
+* When the index set and the levels live in the universe of $`A`, $`A_{\infty}` is an ind-étale
+  $`A`-algebra ({forward}`TauCeti.FiniteEtaleTorsorTower.indEtale_colim`): it is the colimit of the
+  directed diagram of the finite étale algebras $`A_i` in {name}`CommAlgCat` of $`A`.
 
-Geometrically, `Spec A_∞ → Spec A` is a pro-finite étale cover which is surjective and flat, and
-every finite étale cover of `Spec A` becomes a finite disjoint union of clopen subschemes of the
-base after pullback to a finite stage of the tower.
+Geometrically, $`\operatorname{Spec} A_{\infty} \to \operatorname{Spec} A` is a pro-finite étale
+cover which is surjective and flat, and every finite étale cover of $`\operatorname{Spec} A` becomes
+a finite disjoint union of clopen subschemes of the base after pullback to a finite stage of the
+tower.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleTorsorTower.exists_eq_comp_of_finiteType`: an `A`-algebra map from an
-  `A`-algebra of finite type into `A_∞` factors through some level.
-* `TauCeti.FiniteEtaleTorsorTower.exists_level_totallySplit`: every finite étale `A`-algebra
-  becomes totally split over some level.
-* `TauCeti.FiniteEtaleTorsorTower.faithfullyFlat_colim`: `A_∞` is faithfully flat over `A`.
-* `TauCeti.FiniteEtaleTorsorTower.indEtale_colim`: `A_∞` is ind-étale over `A`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.exists_eq_comp_of_finiteType`: an $`A`-algebra map from
+  an $`A`-algebra of finite type into $`A_{\infty}` factors through some level.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.exists_level_totallySplit`: every finite étale
+  $`A`-algebra becomes totally split over some level.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.faithfullyFlat_colim`: $`A_{\infty}` is faithfully flat
+  over $`A`.
+* {forward}`TauCeti.FiniteEtaleTorsorTower.indEtale_colim`: $`A_{\infty}` is ind-étale over $`A`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §15, proof of Lemma 15.3.
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Lecture 10, proof of
+* P. Scholze, _Étale cohomology of diamonds_, §15, proof of Lemma 15.3.
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Lecture 10, proof of
   Lemma 10.1.6.
 -/
 
@@ -70,7 +75,7 @@ variable {A : Type u} [CommRing A] (T : FiniteEtaleTorsorTower.{u, v, w₁, w₂
 section DirectLimit
 
 /-- The colimit of a finite étale torsor tower is the generic directed colimit of its levels as
-`A`-algebras, along the `A`-algebra transition maps. -/
+{lean}`A`-algebras, along the {lean}`A`-algebra transition maps. -/
 private noncomputable def colimAlgEquiv :
     T.colim ≃ₐ[A] _root_.DirectLimit T.level fun _ _ h ↦ T.transition h :=
   .ofCommutes (TauCeti.Ring.DirectLimit.ringEquivOfEq (G := T.level)
@@ -80,8 +85,8 @@ private noncomputable def colimAlgEquiv :
         TauCeti.Ring.DirectLimit.ringEquivOfEq_of]
       exact (_root_.DirectLimit.Algebra.of _ _ _).commutes a
 
-/-- The comparison `colimAlgEquiv` carries the map from a level to `A_∞` to the canonical map
-into the generic directed colimit. -/
+/-- The comparison {name}`colimAlgEquiv` carries the map from a level to $`A_{\infty}` to the
+canonical map into the generic directed colimit. -/
 private theorem colimAlgEquiv_toColim (i : T.ι) (a : T.level i) :
     T.colimAlgEquiv (T.toColim i a) = _root_.DirectLimit.Algebra.of _ _ i a := by
   rw [toColim_def]
@@ -91,9 +96,10 @@ end DirectLimit
 
 section Splitting
 
-/-- **Maps from algebras of finite type into the colimit factor through a level.** An `A`-algebra
-map from an `A`-algebra of finite type into the colimit `A_∞` of a finite étale torsor tower is the
-composite of an `A`-algebra map into some level `A_i` with the map `A_i → A_∞`. -/
+/-- *Maps from algebras of finite type into the colimit factor through a level.* An
+{lean}`A`-algebra map from an {lean}`A`-algebra of finite type into the colimit $`A_{\infty}` of a
+finite étale torsor tower is the composite of an {lean}`A`-algebra map into some level $`A_i` with
+the map $`A_i \to A_{\infty}`. -/
 theorem exists_eq_comp_of_finiteType {P : Type*} [Semiring P] [_root_.Algebra A P]
     [_root_.Algebra.FiniteType A P] (φ : P →ₐ[A] T.colim) :
     ∃ i, ∃ ψ : P →ₐ[A] T.level i, φ = (T.toColimAlgHom i).comp ψ := by
@@ -102,9 +108,9 @@ theorem exists_eq_comp_of_finiteType {P : Type*} [Semiring P] [_root_.Algebra A 
   refine ⟨i, ψ, AlgHom.ext fun x ↦ T.colimAlgEquiv.injective ?_⟩
   simpa [colimAlgEquiv_toColim] using congr($hψ x)
 
-/-- **Every finite étale algebra is totally split at some level.** For a finite étale torsor tower
-over `A` and a finite étale `A`-algebra `S`, there is a level `A_i` such that `A_i ⊗[A] S` is
-totally split over `A_i`. -/
+/-- *Every finite étale algebra is totally split at some level.* For a finite étale torsor tower
+over {lean}`A` and a finite étale {lean}`A`-algebra {lean}`S`, there is a level $`A_i` such that
+$`A_i \otimes_{A} S` is totally split over $`A_i`. -/
 theorem exists_level_totallySplit (S : Type*) [CommRing S] [_root_.Algebra A S]
     [_root_.Algebra.Etale A S] [Module.Finite A S] :
     ∃ i, Algebra.IsTotallySplit (T.level i) (T.level i ⊗[A] S) := by
@@ -128,7 +134,7 @@ section FaithfullyFlat
 private theorem faithfullyFlat_level (i : T.ι) : Module.FaithfullyFlat A (T.level i) :=
   Algebra.IsFiniteEtaleTorsor.faithfullyFlat (G := T.G i)
 
-/-- **The colimit of a finite étale torsor tower is faithfully flat over the base**, as a directed
+/-- *The colimit of a finite étale torsor tower is faithfully flat over the base*, as a directed
 colimit of the faithfully flat levels. -/
 instance faithfullyFlat_colim : Module.FaithfullyFlat A T.colim :=
   have := T.faithfullyFlat_level
@@ -141,10 +147,10 @@ section IndEtale
 
 variable (T : FiniteEtaleTorsorTower.{u, u, w₁, u} A)
 
-/-- **The colimit of a finite étale torsor tower is ind-étale over the base**, as the colimit of
-the directed diagram of its finite étale levels in `CommAlgCat A`. The index set and the levels
-are required to lie in the universe of `A`, as `TauCeti.Algebra.IndEtale` asks of a small filtered
-colimit. -/
+/-- *The colimit of a finite étale torsor tower is ind-étale over the base*, as the colimit of the
+directed diagram of its finite étale levels in {lean}`CommAlgCat A`. The index set and the levels
+are required to lie in the universe of {lean}`A`, as {name}`TauCeti.Algebra.IndEtale` asks of a
+small filtered colimit. -/
 instance indEtale_colim : Algebra.IndEtale A T.colim :=
   Algebra.IndEtale.of_isColimit
     (D := TauCeti.CommAlgCat.directLimitDiagram.{u, u} T.level fun _ _ h ↦ T.transition h)

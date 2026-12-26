@@ -34,7 +34,7 @@ in $`I`, and this instance of D3 is not a relation of $`D(R, I)`.
 
 The group $`D(R, I)` is a presentation of the relative group $`K_2(R, I)` when $`I` lies in the
 Jacobson radical (Keune). In that case every relative generator $`(r, s)` is admissible, since
-$`r \cdot s \in I`, and the generator map `D(R, I) →+ D(R)` of
+$`r \cdot s \in I`, and the generator map $`D(R, I) \to D(R)` of
 {forward}`TauCeti.RelativeDennisSteinGroup.toDennisSteinGroup` is defined.
 
 As for the absolute group, {forward}`TauCeti.RelativeDennisSteinGroup.symbol` applied to $`I`, $`r`
@@ -46,7 +46,7 @@ and $`s` is defined for every pair and is $`0` when neither entry lies in $`I`.
 * {forward}`TauCeti.RelativeDennisSteinGroup.symbol`: the relative symbol $`\langle r, s\rangle`.
 * {forward}`TauCeti.RelativeDennisSteinGroup.lift`: the universal property of $`D(R, I)`.
 * {forward}`TauCeti.RelativeDennisSteinGroup.toDennisSteinGroup`: the generator map
-  `D(R, I) →+ D(R)` for $`I` contained in the Jacobson radical.
+  $`D(R, I) \to D(R)` for $`I` contained in the Jacobson radical.
 
 ## Main results
 
@@ -271,8 +271,8 @@ theorem lift_symbol {r s : R} (h : r ∈ I ∨ s ∈ I) :
 
 end lift
 
-/-- The *generator map* `D(R, I) →+ D(R)` for an ideal {lean}`I` contained in the Jacobson radical,
-sending each relative symbol $`\langle r, s\rangle` to the Dennis–Stein symbol
+/-- The *generator map* $`D(R, I) \to D(R)` for an ideal {lean}`I` contained in the Jacobson
+radical, sending each relative symbol $`\langle r, s\rangle` to the Dennis–Stein symbol
 $`\langle r, s\rangle`, which is admissible because $`r \cdot s \in I`
 ({name}`Ideal.isUnit_one_sub_mul_of_le_jacobson`). -/
 noncomputable def toDennisSteinGroup (hI : I ≤ Ring.jacobson R) :

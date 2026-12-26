@@ -12,24 +12,28 @@ public import TauCeti.RingTheory.Flat.Balanced.Dimension
 import TauCeti.Algebra.Homology.Ext.Equivalence
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Dual
 import TauCeti.RingTheory.Flat.Balanced.Lambek
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat dimension and character modules
 
-The flat dimension of a left module `M` over a ring `A` is the injective dimension of its
-character module `M⁺ = Hom_ℤ(M, ℚ ⧸ ℤ)` as a right `A`-module
-(`TauCeti.flatDimension_eq_injectiveDimension_characterModule`).
+The flat dimension of a left module $`M` over a ring $`A` is the injective dimension of its
+character module $`M^+ = \operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q} / \mathbb{Z})` as a right
+$`A`-module ({forward}`TauCeti.flatDimension_eq_injectiveDimension_characterModule`).
 
 This is deduced from the corresponding formula for modules over a preadditive category,
-`TauCeti.ModCat.flatDimension_eq_injectiveDimension_dual`, applied over the small model of the
-one-object category `SingleObj Aᵐᵒᵖ` to the injective cogenerator `ℚ ⧸ ℤ` of abelian groups. The
-dual commutes with restriction to the small model
-(`TauCeti.ModCat.dualRestrictIso`), and over `SingleObj Aᵐᵒᵖ` it is the right module corresponding
-to `M⁺` (`ModuleCat.dualSingleObjIso`).
+{name}`TauCeti.ModCat.flatDimension_eq_injectiveDimension_dual`, applied over the small model of the
+one-object category {forward_lean (ns := CategoryTheory)}`SingleObj Aᵐᵒᵖ` to the injective
+cogenerator $`\mathbb{Q} / \mathbb{Z}` of abelian groups. The dual commutes with restriction to the
+small model ({name}`TauCeti.ModCat.dualRestrictIso`), and over
+{forward_lean (ns := CategoryTheory)}`SingleObj Aᵐᵒᵖ` it is the right module corresponding to $`M^+`
+({name}`ModuleCat.dualSingleObjIso`).
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   §5D, (5.57), p. 184.
 -/
 
@@ -45,8 +49,8 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A] [Small.{v} A]
 
-/-- The flat dimension of a left module `M` is the injective dimension of its character module
-`M⁺ = Hom_ℤ(M, ℚ ⧸ ℤ)` as a right module. -/
+/-- The flat dimension of a left module {lean}`M` is the injective dimension of its character module
+$`M^+ = \operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q} / \mathbb{Z})` as a right module. -/
 theorem flatDimension_eq_injectiveDimension_characterModule (M : ModuleCat.{v} A) :
     flatDimension M = injectiveDimension (ModuleCat.of Aᵐᵒᵖ (CharacterModule M)) := by
   let e := (equivSmallModel.{v} (SingleObj Aᵐᵒᵖ)).symm

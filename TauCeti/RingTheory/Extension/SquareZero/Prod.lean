@@ -7,40 +7,61 @@ module
 
 public import TauCeti.RingTheory.Pullback
 public import TauCeti.RingTheory.Extension.SquareZero.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products of square-zero extensions
 
-Given two square-zero extensions `E → B` (kernel `M`) and `F → B` (kernel `N`) over a commutative
-ring `A`, their fibre product `AlgHom.pullback E.π F.π` is a square-zero extension of `B` by
-`M × N` (`TauCeti.SquareZeroExtension.prod`). Taking `F = squareZero A B N` yields `E ×_B (B ⊕ N)`
-as a square-zero extension of `B` by `M × N`, so `E ×_B (B ⊕ N) → B` is surjective with square-zero
-kernel.
+Given two square-zero extensions $`E \to B` (kernel $`M`) and $`F \to B` (kernel $`N`) over a
+commutative ring $`A`, their fibre product ({name}`AlgHom.pullback` of the two projections to
+$`B`) is a square-zero extension of $`B` by $`M \times N`
+({forward}`TauCeti.SquareZeroExtension.prod`). Taking $`F = \operatorname{squareZero}(A, B, N)`
+yields $`E \times_B (B \oplus N)` as a square-zero extension of $`B` by $`M \times N`, so
+$`E \times_B (B \oplus N) \to B` is surjective with square-zero kernel.
 
 ## Main definitions
 
-* `TauCeti.SquareZeroExtension.prod`, `prodMk`: the fibre product `E ×_B F` on
-  `AlgHom.pullback E.π F.π` as a square-zero extension of `B` by `M × N`, and its element
-  constructor.
-* `TauCeti.SquareZeroExtension.prodMap`: functoriality of `prod` on morphisms of extensions.
-* `TauCeti.SquareZeroExtension.Splitting.prod`: product of splittings of `E` and `F`.
+* {forward}`TauCeti.SquareZeroExtension.prod`,
+  {forward (full := TauCeti.SquareZeroExtension.prodMk)}`prodMk`: the fibre product $`E \times_B F`
+  on {name}`AlgHom.pullback` of the projections to $`B`, as a square-zero extension of $`B` by
+  $`M \times N`, and its element constructor.
+* {forward}`TauCeti.SquareZeroExtension.prodMap`: functoriality of
+  {forward}`TauCeti.SquareZeroExtension.prod` on morphisms of extensions.
+* {forward}`TauCeti.SquareZeroExtension.Splitting.prod`: product of splittings of $`E` and $`F`.
 
 ## Main results
 
-* `TauCeti.SquareZeroExtension.coe_prodMk`, `pullbackFst_prodMk`, `pullbackSnd_prodMk`, `π_prodMk`,
-  `prodMk_coe`, `π_prod_pullbackFst`, `π_prod_pullbackSnd`, `coe_prod_ι`, `prod_pullbackFst_ι`,
-  `prod_pullbackSnd_ι`: constructor, projection, and kernel lemmas.
-* `TauCeti.SquareZeroExtension.coe_prodMap`, `pullbackFst_prodMap`, `pullbackSnd_prodMap`,
-  `prodMap_id`, `prodMap_comp`: functoriality laws for `prodMap`.
-* `TauCeti.SquareZeroExtension.Splitting.coe_prod`, `Splitting.pullbackFst_prod`,
-  `Splitting.pullbackSnd_prod`: projections of the product splitting.
+* {forward}`TauCeti.SquareZeroExtension.coe_prodMk`,
+  {forward (full := TauCeti.SquareZeroExtension.pullbackFst_prodMk)}`pullbackFst_prodMk`,
+  {forward (full := TauCeti.SquareZeroExtension.pullbackSnd_prodMk)}`pullbackSnd_prodMk`,
+  {forward (full := TauCeti.SquareZeroExtension.π_prodMk)}`π_prodMk`,
+  {forward (full := TauCeti.SquareZeroExtension.prodMk_coe)}`prodMk_coe`,
+  {forward (full := TauCeti.SquareZeroExtension.π_prod_pullbackFst)}`π_prod_pullbackFst`,
+  {forward (full := TauCeti.SquareZeroExtension.π_prod_pullbackSnd)}`π_prod_pullbackSnd`,
+  {forward (full := TauCeti.SquareZeroExtension.coe_prod_ι)}`coe_prod_ι`,
+  {forward (full := TauCeti.SquareZeroExtension.prod_pullbackFst_ι)}`prod_pullbackFst_ι`,
+  {forward (full := TauCeti.SquareZeroExtension.prod_pullbackSnd_ι)}`prod_pullbackSnd_ι`:
+  constructor, projection, and kernel lemmas.
+* {forward}`TauCeti.SquareZeroExtension.coe_prodMap`,
+  {forward (full := TauCeti.SquareZeroExtension.pullbackFst_prodMap)}`pullbackFst_prodMap`,
+  {forward (full := TauCeti.SquareZeroExtension.pullbackSnd_prodMap)}`pullbackSnd_prodMap`,
+  {forward (full := TauCeti.SquareZeroExtension.prodMap_id)}`prodMap_id`,
+  {forward (full := TauCeti.SquareZeroExtension.prodMap_comp)}`prodMap_comp`: functoriality laws for
+  {forward (full := TauCeti.SquareZeroExtension.prodMap)}`prodMap`.
+* {forward}`TauCeti.SquareZeroExtension.Splitting.coe_prod`,
+  {forward (full := TauCeti.SquareZeroExtension.Splitting.pullbackFst_prod)}`Splitting.pullbackFst_prod`,
+  {forward (full := TauCeti.SquareZeroExtension.Splitting.pullbackSnd_prod)}`Splitting.pullbackSnd_prod`:
+  projections of the product splitting.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.HodgeTatePair.PairRing` and
-`New.Variety.HodgeTatePair.isSquareZero_toGeneric` in `src/Lib/PadicComparison/HodgeTate/Map.lean`
-of `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's pair-ring structure PairRing in New.Variety.HodgeTatePair
+and the source's lemma that the generic map of New.Variety.HodgeTatePair has square-zero kernel in
+[src/Lib/PadicComparison/HodgeTate/Map.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/HodgeTate/Map.lean)
+of grh-lean (https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
+Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -61,7 +82,8 @@ section Prod
 
 variable (E : SquareZeroExtension.{w} A B M) (F : SquareZeroExtension.{w'} A B N)
 
-/-- The fibre product `E ×_B F` of two square-zero extensions of `B` by `M` and `N`. -/
+/-- The fibre product $`E \times_B F` of two square-zero extensions of {lean}`B` by {lean}`M` and
+{lean}`N`. -/
 -- Reducible so that `(E.prod F).Ring`, with its instances, is `AlgHom.pullback E.π F.π`.
 abbrev prod : SquareZeroExtension.{max w w'} A B (M × N) where
   Ring := AlgHom.pullback E.π F.π
@@ -89,7 +111,8 @@ abbrev prod : SquareZeroExtension.{max w w'} A B (M × N) where
     (F.mul_ι x.val.snd p.snd).trans <| by
       simp [AlgHom.pullback_comm_sq_apply E.π F.π x]
 
-/-- Construct an element of the fibre product `E ×_B F` from compatible elements of `E` and `F`. -/
+/-- Construct an element of the fibre product $`E \times_B F` from compatible elements of {lean}`E`
+and {lean}`F`. -/
 def prodMk (x : E.Ring) (y : F.Ring) (h : E.π x = F.π y) : (E.prod F).Ring :=
   ⟨(x, y), AlgHom.mem_pullback_iff.2 h⟩
 
@@ -124,7 +147,7 @@ section Splitting
 variable {E : SquareZeroExtension.{w} A B M} {F : SquareZeroExtension.{w'} A B N}
   (s : E.Splitting) (t : F.Splitting)
 
-/-- Product of splittings of `E` and `F`, giving a splitting of `E ×_B F`. -/
+/-- Product of splittings of {lean}`E` and {lean}`F`, giving a splitting of $`E \times_B F`. -/
 def Splitting.prod : (E.prod F).Splitting where
   toAlgHom := AlgHom.pullbackLift E.π F.π s.toAlgHom t.toAlgHom (AlgHom.ext fun _ ↦ by simp)
   π_toAlgHom b := by simp
@@ -149,7 +172,7 @@ section Map
 variable {E E' : SquareZeroExtension.{w} A B M} {F F' : SquareZeroExtension.{w'} A B N}
   (e : E ⟶ E') (f : F ⟶ F')
 
-/-- Functoriality of `prod` on morphisms of square-zero extensions. -/
+/-- Functoriality of {name}`prod` on morphisms of square-zero extensions. -/
 def prodMap : E.prod F ⟶ E'.prod F' where
   toAlgHom := AlgHom.pullbackMap E.π F.π E'.π F'.π e.toAlgHom f.toAlgHom (AlgHom.id A B)
     (AlgHom.ext fun x ↦ by simp) (AlgHom.ext fun x ↦ by simp)

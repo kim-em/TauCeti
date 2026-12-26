@@ -15,53 +15,57 @@ import TauCeti.LinearAlgebra.Submodule.Prod.Index
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.RingTheory.Length.CardQuot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules of given colength in a free module over a discrete valuation ring
 
-Let `O` be a discrete valuation ring whose residue field has `q` elements, and `M` a free
-`O`-module of rank `j + 1`. The number of submodules of `M` of colength `e`, that is of index
-`q ^ e`, is the Gaussian binomial coefficient `[e + j, j]_q`
-(`TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_eq_gaussianBinomial`).
-In the notation of a rank `j ≥ 1` this is `[e + j - 1, j - 1]_q`. It is at most
-`q ^ (e (j + 1))` and at most `(e + 1) ^ j q ^ (e j)`; in rank `j` the second bound reads
-`(e + 1) ^ (j - 1) q ^ (e (j - 1))`.
+Let $`O` be a discrete valuation ring whose residue field has $`q` elements, and $`M` a free
+$`O`-module of rank $`j + 1`. The number of submodules of $`M` of colength $`e`, that is of index
+$`q^e`, is the Gaussian binomial coefficient $`[e + j, j]_q`
+({forward}`TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_eq_gaussianBinomial`).
+In the notation of a rank $`j \ge 1` this is $`[e + j - 1, j - 1]_q`. It is at most
+$`q^{e (j + 1)}` and at most $`(e + 1)^j q^{e j}`; in rank $`j` the second bound reads
+$`(e + 1)^{j - 1} q^{e (j - 1)}`.
 
-The count is by induction on the rank. In `O × N`, a submodule `L` of index `q ^ e` has a
-projection `ϖ^c O` to `O`, of index `q ^ c`
-(`TauCeti.IsDiscreteValuationRing.cardQuot_eq_pow_iff`), and an intersection `K` with `N`, of
-index `q ^ (e - c)`, and the submodules with given `c` and `K` are the graphs `O (ϖ^c, x) + K` for
-the classes `x ∈ N ⧸ K` (`Submodule.prodFiberEquivQuotient`). Writing `s_j(e)` for the number
-of submodules of index `q ^ e` in `O^j`, this gives
-`s_{j+1}(e) = ∑_{k ≤ e} q^k s_j(k)`, the column recursion of the Gaussian binomial coefficients
-(`TauCeti.gaussianBinomial_add_succ_eq_sum`).
+The count is by induction on the rank. In $`O \times N`, a submodule $`L` of index $`q^e` has a
+projection $`\varpi^c O` to $`O`, of index $`q^c`
+({name}`TauCeti.IsDiscreteValuationRing.cardQuot_eq_pow_iff`), and an intersection $`K` with $`N`,
+of index $`q^{e - c}`, and the submodules with given $`c` and $`K` are the graphs
+$`O (\varpi^c, x) + K` for the classes $`x \in N / K` ({name}`Submodule.prodFiberEquivQuotient`).
+Writing $`s_j(e)` for the number of submodules of index $`q^e` in $`O^j`, this gives
+$`s_{j+1}(e) = \sum_{k \le e} q^k s_j(k)`, the column recursion of the Gaussian binomial
+coefficients ({name}`TauCeti.gaussianBinomial_add_succ_eq_sum`).
 
 ## Main results
 
-* `TauCeti.IsDiscreteValuationRing.card_submodule_prod_cardQuot_eq_sum`: the recursion
-  `s_{O × N}(e) = ∑_{k ≤ e} q^k s_N(k)`.
-* `TauCeti.IsDiscreteValuationRing.card_submodule_cardQuot_eq_gaussianBinomial`,
-  `TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_eq_gaussianBinomial`: the
-  number of submodules of index `q ^ e`, equivalently of colength `e`, of a free module of
-  rank `j + 1` is `[e + j, j]_q`.
-* `TauCeti.IsDiscreteValuationRing.finite_submodule_length_quotient_eq`: a finite free module has
-  finitely many submodules of each colength.
-* `TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_le_pow`,
-  `TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_le_succ_pow_mul_pow`: the bounds
-  `q ^ (e (j + 1))` and `(e + 1) ^ j q ^ (e j)`.
+* {forward}`TauCeti.IsDiscreteValuationRing.card_submodule_prod_cardQuot_eq_sum`: the recursion
+  $`s_{O \times N}(e) = \sum_{k \le e} q^k s_N(k)`.
+* {forward}`TauCeti.IsDiscreteValuationRing.card_submodule_cardQuot_eq_gaussianBinomial`,
+  {forward}`TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_eq_gaussianBinomial`: the
+  number of submodules of index $`q^e`, equivalently of colength $`e`, of a free module of
+  rank $`j + 1` is $`[e + j, j]_q`.
+* {forward}`TauCeti.IsDiscreteValuationRing.finite_submodule_length_quotient_eq`: a finite free
+  module has finitely many submodules of each colength.
+* {forward}`TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_le_pow`,
+  {forward}`TauCeti.IsDiscreteValuationRing.card_submodule_length_quotient_le_succ_pow_mul_pow`: the
+  bounds $`q^{e (j + 1)}` and $`(e + 1)^j q^{e j}`.
 
 ## Attribution
 
-The decomposition of a submodule of `O × N` into its projection and its intersection with `N`
-is adapted from the proof of `submoduleZeta_prod_le` in the file
-`src/New/Spanning/RemainingTerms/Discriminants.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which bounds
-the zeta function of `R ^ r` by the same induction. The exact count is new here.
+The decomposition of a submodule of $`O \times N` into its projection and its intersection with $`N`
+is adapted from the proof of
+{name (scope := "TauCeti.LinearAlgebra.Submodule.Zeta")}`submoduleZeta_prod_le` in the file
+[src/New/Spanning/RemainingTerms/Discriminants.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Spanning/RemainingTerms/Discriminants.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which
+bounds the zeta function of $`R^r` by the same induction. The exact count is new here.
 
 ## References
 
-* L. Solomon, *Zeta functions and integral representation theory*, Adv. Math. 26 (1977),
-  306-326 (the zeta function `∏_{t<j} (1 - q^t X)⁻¹` of `O ^ j`, whose coefficients are these
+* L. Solomon, _Zeta functions and integral representation theory_, Adv. Math. 26 (1977),
+  306-326 (the zeta function $`\prod_{t<j} (1 - q^t X)^{-1}` of $`O^j`, whose coefficients are these
   counts).
 -/
 
@@ -78,8 +82,8 @@ section Prod
 
 variable {N : Type*} [AddCommGroup N] [Module O N]
 
-/-- A submodule of `O × N` of index `q ^ e` projects onto `ϖ^(e - k) O` and meets `N` in a
-submodule of index `q ^ k`, for some `k ≤ e`. -/
+/-- A submodule of $`O \times N` of index $`q^e` projects onto $`\varpi^{e - k} O` and meets
+{lean}`N` in a submodule of index $`q^k`, for some $`k \le e`. -/
 theorem exists_map_fst_eq_span_pow_of_cardQuot_eq (hϖ : Irreducible ϖ) {e : ℕ}
     {L : Submodule O (O × N)} (hL : L.cardQuot = Nat.card (ResidueField O) ^ e) :
     ∃ k : Fin (e + 1), L.map (LinearMap.fst O O N) = O ∙ ϖ ^ (e - k) ∧
@@ -94,8 +98,8 @@ theorem exists_map_fst_eq_span_pow_of_cardQuot_eq (hϖ : Irreducible ϖ) {e : �
   rw [← Nat.add_sub_of_le hce, pow_add] at hL
   exact Nat.eq_of_mul_eq_mul_left (by positivity) hL
 
-/-- The colength data of a submodule `L ≤ O × N` of index `q ^ e`: the colength `k ≤ e` of its
-intersection with `N`, and this intersection. -/
+/-- The colength data of a submodule $`L \le O \times N` of index $`q^e`: the colength $`k \le e` of
+its intersection with {lean}`N`, and this intersection. -/
 private noncomputable def colengthData (hϖ : Irreducible ϖ) (e : ℕ)
     (L : {L : Submodule O (O × N) // L.cardQuot = Nat.card (ResidueField O) ^ e}) :
     Σ k : Fin (e + 1), {K : Submodule O N // K.cardQuot = Nat.card (ResidueField O) ^ (k : ℕ)} :=
@@ -126,8 +130,8 @@ private theorem colengthData_eq_iff (hϖ : Irreducible ϖ) {e : ℕ}
     have h₃ := b.fst.isLt
     omega
 
-/-- The submodules of `O × N` of index `q ^ e` with colength data `⟨k, K⟩` are those that
-project onto `ϖ^(e - k) O` and meet `N` in `K`. -/
+/-- The submodules of $`O \times N` of index $`q^e` with colength data $`\langle k, K\rangle` are
+those that project onto $`\varpi^{e - k} O` and meet {lean}`N` in $`K`. -/
 private noncomputable def fiberEquiv (hϖ : Irreducible ϖ) (e : ℕ)
     (b : Σ k : Fin (e + 1),
       {K : Submodule O N // K.cardQuot = Nat.card (ResidueField O) ^ (k : ℕ)}) :
@@ -143,8 +147,9 @@ private noncomputable def fiberEquiv (hϖ : Irreducible ϖ) (e : ℕ)
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The submodules of `O × N` of index `q ^ e` decompose by their colength data `⟨k, K⟩`, and
-those with given data are the graphs `O (ϖ^(e - k), x) + K`, `x ∈ N ⧸ K`. -/
+/-- The submodules of $`O \times N` of index $`q^e` decompose by their colength data
+$`\langle k, K\rangle`, and those with given data are the graphs $`O (\varpi^{e - k}, x) + K`,
+$`x \in N / K`. -/
 private noncomputable def prodEquiv (hϖ : Irreducible ϖ) (e : ℕ) :
     {L : Submodule O (O × N) // L.cardQuot = Nat.card (ResidueField O) ^ e} ≃
       Σ b : Σ k : Fin (e + 1),
@@ -154,7 +159,7 @@ private noncomputable def prodEquiv (hϖ : Irreducible ϖ) (e : ℕ) :
       (mem_nonZeroDivisors_of_ne_zero (pow_ne_zero _ hϖ.ne_zero)) b.snd.val
 
 variable (O N) in
-/-- If `N` has finitely many submodules of each index `q ^ k`, then so has `O × N`. -/
+/-- If {lean}`N` has finitely many submodules of each index $`q^k`, then so has $`O \times N`. -/
 theorem finite_submodule_prod_cardQuot_eq
     (hN : ∀ k : ℕ, Finite {K : Submodule O N // K.cardQuot = Nat.card (ResidueField O) ^ k})
     (e : ℕ) : Finite {L : Submodule O (O × N) // L.cardQuot = Nat.card (ResidueField O) ^ e} := by
@@ -166,9 +171,9 @@ theorem finite_submodule_prod_cardQuot_eq
   exact Finite.of_equiv _ (prodEquiv hϖ e).symm
 
 variable (O N) in
-/-- **The recursion for the number of submodules of given index.** Write `s_N(k)` for the number
-of submodules of index `q ^ k` of an `O`-module `N`. If these are finite, then
-`s_{O × N}(e) = ∑_{k ≤ e} q^k s_N(k)`. -/
+/-- *The recursion for the number of submodules of given index.* Write $`s_N(k)` for the number
+of submodules of index $`q^k` of an {lean}`O`-module {lean}`N`. If these are finite, then
+$`s_{O \times N}(e) = \sum_{k \le e} q^k s_N(k)`. -/
 theorem card_submodule_prod_cardQuot_eq_sum
     (hN : ∀ k : ℕ, Finite {K : Submodule O N // K.cardQuot = Nat.card (ResidueField O) ^ k})
     (e : ℕ) :
@@ -194,7 +199,7 @@ end Prod
 section Free
 
 variable (O) in
-/-- A free module `O ^ j` has finitely many submodules of each index `q ^ e`. -/
+/-- A free module $`O^j` has finitely many submodules of each index $`q^e`. -/
 theorem finite_submodule_pi_cardQuot_eq (j e : ℕ) :
     Finite {L : Submodule O (Fin j → O) // L.cardQuot = Nat.card (ResidueField O) ^ e} := by
   induction j generalizing e with
@@ -204,8 +209,8 @@ theorem finite_submodule_pi_cardQuot_eq (j e : ℕ) :
     exact Finite.of_equiv _ (subtypeCardQuotEquiv (Fin.consLinearEquiv O fun _ ↦ O) _)
 
 variable (O) in
-/-- **The number of submodules of given index in `O ^ (j + 1)`**: the submodules of index `q ^ e`
-are counted by the Gaussian binomial coefficient `[e + j, j]_q`. -/
+/-- *The number of submodules of given index in $`O^{j + 1}`*: the submodules of index $`q^e`
+are counted by the Gaussian binomial coefficient $`[e + j, j]_q`. -/
 theorem card_submodule_pi_cardQuot_eq_gaussianBinomial (j e : ℕ) :
     Nat.card {L : Submodule O (Fin (j + 1) → O) // L.cardQuot = Nat.card (ResidueField O) ^ e} =
       gaussianBinomial (Nat.card (ResidueField O)) (e + j) j := by
@@ -228,10 +233,10 @@ theorem card_submodule_pi_cardQuot_eq_gaussianBinomial (j e : ℕ) :
 
 variable {M : Type*} [AddCommGroup M] [Module O M] [Module.Free O M] {j : ℕ}
 
-/-- **The number of submodules of given index in a free module.** Let `O` be a discrete valuation
-ring whose residue field has `q` elements and `M` a free `O`-module of rank `j + 1`. The
-submodules of `M` of index `q ^ e` are counted by the Gaussian binomial coefficient
-`[e + j, j]_q`. -/
+/-- *The number of submodules of given index in a free module.* Let {lean}`O` be a discrete
+valuation ring whose residue field has $`q` elements and {lean}`M` a free {lean}`O`-module of rank
+$`j + 1`. The submodules of {lean}`M` of index $`q^e` are counted by the Gaussian binomial
+coefficient $`[e + j, j]_q`. -/
 theorem card_submodule_cardQuot_eq_gaussianBinomial (hM : finrank O M = j + 1) (e : ℕ) :
     Nat.card {L : Submodule O M // L.cardQuot = Nat.card (ResidueField O) ^ e} =
       gaussianBinomial (Nat.card (ResidueField O)) (e + j) j := by
@@ -239,10 +244,10 @@ theorem card_submodule_cardQuot_eq_gaussianBinomial (hM : finrank O M = j + 1) (
   rw [Nat.card_congr (subtypeCardQuotEquiv (finBasisOfFinrankEq O M hM).equivFun _),
     card_submodule_pi_cardQuot_eq_gaussianBinomial]
 
-/-- **The number of submodules of given colength in a free module.** Let `O` be a discrete
-valuation ring whose residue field has `q` elements and `M` a free `O`-module of rank `j + 1`.
-The submodules `L` of `M` of colength `e`, that is with `M ⧸ L` of length `e`, are counted by the
-Gaussian binomial coefficient `[e + j, j]_q`. -/
+/-- *The number of submodules of given colength in a free module.* Let {lean}`O` be a discrete
+valuation ring whose residue field has $`q` elements and {lean}`M` a free {lean}`O`-module of rank
+$`j + 1`. The submodules $`L` of {lean}`M` of colength {lean}`e`, that is with $`M / L` of length
+{lean}`e`, are counted by the Gaussian binomial coefficient $`[e + j, j]_q`. -/
 theorem card_submodule_length_quotient_eq_gaussianBinomial (hM : finrank O M = j + 1) (e : ℕ) :
     Nat.card {L : Submodule O M // Module.length O (M ⧸ L) = e} =
       gaussianBinomial (Nat.card (ResidueField O)) (e + j) j := by
@@ -250,23 +255,23 @@ theorem card_submodule_length_quotient_eq_gaussianBinomial (hM : finrank O M = j
   exact Nat.card_congr <| Equiv.subtypeEquivRight fun _ ↦ length_quotient_eq_iff_cardQuot_eq_pow e
 
 /-- A finite free module over a discrete valuation ring with finite residue field has finitely
-many submodules of each colength `e`. -/
+many submodules of each colength {lean}`e`. -/
 theorem finite_submodule_length_quotient_eq [Module.Finite O M] (e : ℕ) :
     Finite {L : Submodule O M // Module.length O (M ⧸ L) = e} := by
   have := finite_submodule_pi_cardQuot_eq O (finrank O M) e
   exact Finite.of_equiv _ <| (subtypeCardQuotEquiv (Module.finBasis O M).equivFun _).symm.trans <|
     Equiv.subtypeEquivRight fun _ ↦ (length_quotient_eq_iff_cardQuot_eq_pow e).symm
 
-/-- The number of submodules of colength `e` of a free module of rank `j + 1` over a discrete
-valuation ring with residue field of `q` elements is at most `q ^ (e (j + 1))`. -/
+/-- The number of submodules of colength {lean}`e` of a free module of rank $`j + 1` over a discrete
+valuation ring with residue field of $`q` elements is at most $`q^{e (j + 1)}`. -/
 theorem card_submodule_length_quotient_le_pow (hM : finrank O M = j + 1) (e : ℕ) :
     Nat.card {L : Submodule O M // Module.length O (M ⧸ L) = e} ≤
       Nat.card (ResidueField O) ^ (e * (j + 1)) := by
   rw [card_submodule_length_quotient_eq_gaussianBinomial hM]
   exact gaussianBinomial_add_le_pow Finite.one_lt_card e j
 
-/-- The number of submodules of colength `e` of a free module of rank `j + 1` over a discrete
-valuation ring with residue field of `q` elements is at most `(e + 1) ^ j q ^ (e j)`. -/
+/-- The number of submodules of colength {lean}`e` of a free module of rank $`j + 1` over a discrete
+valuation ring with residue field of $`q` elements is at most $`(e + 1)^j q^{e j}`. -/
 theorem card_submodule_length_quotient_le_succ_pow_mul_pow (hM : finrank O M = j + 1) (e : ℕ) :
     Nat.card {L : Submodule O M // Module.length O (M ⧸ L) = e} ≤
       (e + 1) ^ j * Nat.card (ResidueField O) ^ (e * j) := by

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.FiniteType.PointSeparation
 import TauCeti.LinearAlgebra.TensorProduct.Separation
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Reduced tensor products over an algebraically closed field
 
@@ -19,7 +21,7 @@ constructed on that quotient.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §11.4, for the application to
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §11.4, for the application to
   reductions of affine groups.
 -/
 

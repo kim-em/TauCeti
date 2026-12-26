@@ -10,27 +10,33 @@ public import Mathlib.RingTheory.RingHom.Etale
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import TauCeti.RingTheory.Kaehler.FormallyEtale
 import TauCeti.RingTheory.MvPolynomial.OrderAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal lifting criterion for étale coordinates
 
-For a commutative ring `k`, a `k`-algebra `R`, and `x : ι → R`, we characterize formal étaleness
-and étaleness of `MvPolynomial.aeval (R := k) x : k[X_i] →+* R` via unique square-zero lifting with
-prescribed lifts of `x i` (`RingHom.FormallyEtale.existsUnique_algHom_aeval`,
-`TauCeti.formallyEtale_aeval_iff`, `TauCeti.etale_aeval_iff`), together with uniqueness modulo
-nilpotent kernels (`RingHom.FormallyUnramified.algHom_ext_aeval`) and scalar-shift invariance
-(`RingHom.FormallyEtale.aeval_add_algebraMap`, `RingHom.Etale.aeval_add_algebraMap`). For trivial
-square-zero extensions `A ⊕ M → A`, the lift with prescribed second components at the coordinates
-is `RingHom.FormallyEtale.existsUnique_algHom_trivSqZeroExt_aeval`.
+For a commutative ring $`k`, a $`k`-algebra $`R`, and $`x : \iota \to R`, we characterize formal
+étaleness and étaleness of {name}`MvPolynomial.aeval` $`(x)` over $`k`, viewed as a ring
+homomorphism from $`k[X_i]` to $`R` (with base ring $`R := k`) via unique square-zero lifting with
+prescribed lifts of $`x(i)` ({forward}`RingHom.FormallyEtale.existsUnique_algHom_aeval`,
+{forward}`TauCeti.formallyEtale_aeval_iff`, {forward}`TauCeti.etale_aeval_iff`), together with
+uniqueness modulo nilpotent kernels ({forward}`RingHom.FormallyUnramified.algHom_ext_aeval`) and
+scalar-shift invariance ({forward}`RingHom.FormallyEtale.aeval_add_algebraMap`,
+{forward}`RingHom.Etale.aeval_add_algebraMap`). For trivial square-zero extensions
+$`A \oplus M \to A`, the lift with prescribed second components at the coordinates is
+{forward}`RingHom.FormallyEtale.existsUnique_algHom_trivSqZeroExt_aeval`.
 
 ## Attribution
 
-Adapted from `New.Variety.etale_polyEval_iff`, `New.Variety.EtaleChart.lift_unique`, and
-`New.Variety.EtaleChart.etale_polyEval_coordinate_add_ite` in
-`grh/src/Lib/General/Geometry/EtaleCharts.lean` of grh-lean
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized to arbitrary `ι`, nilpotent kernels, `[Algebra.FinitePresentation k R]`, and arbitrary
-scalar shifts.
+Adapted from the source's étaleness criterion for polynomial evaluation (in its New.Variety
+namespace), the source's uniqueness lemma for lifts through étale charts, and the source's lemma on
+étaleness of coordinate shifts of polynomial evaluation in the source file
+grh/src/Lib/General/Geometry/EtaleCharts.lean of grh-lean (commit
+72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to
+arbitrary $`\iota`, nilpotent kernels, {name}`Algebra.FinitePresentation` for $`R` over $`k`, and
+arbitrary scalar shifts.
 -/
 
 public section
@@ -44,8 +50,9 @@ section Coordinates
 variable {k : Type u} [CommRing k] {R : Type v} [CommRing R] [Algebra k R]
   {ι : Type w} {x : ι → R}
 
-/-- Upgrade a `k`-algebra map `u : R →ₐ[k] B` sending `x i ↦ algebraMap (MvPolynomial ι k) B (X i)`
-to an `MvPolynomial ι k`-algebra map when `R` carries the `aeval x` algebra structure. -/
+/-- Upgrade a {lean}`k`-algebra map {lean}`u : R →ₐ[k] B` sending
+{lean}`∀ i, u (x i) = algebraMap (MvPolynomial ι k) B (X i)` to an {lean}`MvPolynomial ι k`-algebra
+map when {lean}`R` carries the {lean}`aeval (R := k) x` algebra structure. -/
 private def liftToMvPolynomial {B : Type*} [CommRing B] [Algebra k B]
     [Algebra (MvPolynomial ι k) B] [IsScalarTower k (MvPolynomial ι k) B]
     (u : R →ₐ[k] B) (hu : ∀ i, u (x i) = algebraMap (MvPolynomial ι k) B (X i)) :
@@ -65,8 +72,8 @@ private theorem liftToMvPolynomial_apply {B : Type*} [CommRing B] [Algebra k B]
     liftToMvPolynomial (x := x) u hu r = u r :=
   rfl
 
-/-- If `MvPolynomial.aeval x` is formally unramified, two `k`-algebra maps `R →ₐ[k] B` agreeing
-modulo a nilpotent kernel and on every `x i` are equal. -/
+/-- If {lean}`MvPolynomial.aeval (R := k) x` is formally unramified, two {lean}`k`-algebra maps
+{lean}`R →ₐ[k] B` agreeing modulo a nilpotent kernel and on every $`x(i)` are equal. -/
 theorem RingHom.FormallyUnramified.algHom_ext_aeval
     (hx : (aeval (R := k) x).toRingHom.FormallyUnramified)
     {A B : Type*} [Ring A] [CommRing B] [Algebra k A] [Algebra k B]
@@ -84,8 +91,9 @@ theorem RingHom.FormallyUnramified.algHom_ext_aeval
   exact AlgHom.ext fun r ↦ by
     simpa [s', t', liftToMvPolynomial_apply] using AlgHom.congr_fun heq r
 
-/-- If `MvPolynomial.aeval x` is formally étale, every `k`-algebra map `R →ₐ[k] A` lifts uniquely
-along any surjection `B →ₐ[k] A` with nilpotent kernel once lifts of `x i` are prescribed. -/
+/-- If {lean}`MvPolynomial.aeval (R := k) x` is formally étale, every {lean}`k`-algebra map
+{lean}`R →ₐ[k] A` lifts uniquely along any surjection {lean}`B →ₐ[k] A` with nilpotent kernel once
+lifts of $`x(i)` are prescribed. -/
 theorem RingHom.FormallyEtale.existsUnique_algHom_aeval
     (hx : (aeval (R := k) x).toRingHom.FormallyEtale)
     {A B : Type*} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
@@ -109,9 +117,10 @@ theorem RingHom.FormallyEtale.existsUnique_algHom_aeval
     RingHom.FormallyUnramified.algHom_ext_aeval (formallyUnramified_algebraMap.2 inferInstance)
       hπ_nil (ht_comp.trans hs_comp.symm) fun i ↦ (ht_coord i).trans (hs_coord i).symm⟩
 
-/-- **Lifting to a trivial square-zero extension.** If `MvPolynomial.aeval x` is formally étale,
-every `k`-algebra map `ζ : R →ₐ[k] A` has exactly one lift `s : R →ₐ[k] A ⊕ M` along the
-projection with prescribed second components `s (x i) = (ζ (x i), v i)`. -/
+/-- *Lifting to a trivial square-zero extension.* If {lean}`MvPolynomial.aeval (R := k) x` is
+formally étale, every {lean}`k`-algebra map {lean}`ζ : R →ₐ[k] A` has exactly one lift $`s`, a
+{lean}`k`-algebra map {lean}`R →ₐ[k] TrivSqZeroExt A M`, along the projection with prescribed second
+components $`s(x(i)) = (\zeta(x(i)), v(i))`. -/
 theorem RingHom.FormallyEtale.existsUnique_algHom_trivSqZeroExt_aeval
     (hx : (aeval (R := k) x).toRingHom.FormallyEtale)
     {A M : Type*} [CommRing A] [Algebra k A] [AddCommGroup M] [Module A M] [Module Aᵐᵒᵖ M]
@@ -124,8 +133,8 @@ theorem RingHom.FormallyEtale.existsUnique_algHom_trivSqZeroExt_aeval
   exact hx.existsUnique_algHom_aeval (fun a ↦ ⟨.inl a, TrivSqZeroExt.fst_inl M a⟩)
     ⟨2, hker ▸ TrivSqZeroExt.kerIdeal_sq A M⟩ ζ _ fun i ↦ by simp
 
-/-- `MvPolynomial.aeval x` is formally étale iff every `k`-algebra map lifts uniquely along
-square-zero extensions with prescribed lifts of `x i`. -/
+/-- {lean}`MvPolynomial.aeval (R := k) x` is formally étale iff every {lean}`k`-algebra map lifts
+uniquely along square-zero extensions with prescribed lifts of $`x(i)`. -/
 theorem TauCeti.formallyEtale_aeval_iff :
     (aeval (R := k) x).toRingHom.FormallyEtale ↔
       ∀ ⦃A B : Type (max u v w)⦄ [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
@@ -154,8 +163,9 @@ theorem TauCeti.formallyEtale_aeval_iff :
       simpa [algebraMap_toAlgebra] using t.commutes (X i)⟩
   exact AlgHom.restrictScalars_injective k (ht_rest.trans hs'_rest.symm)
 
-/-- For a finitely presented `k`-algebra `R`, `MvPolynomial.aeval x` is étale iff every
-`k`-algebra map lifts uniquely along square-zero extensions with prescribed lifts of `x i`. -/
+/-- For a finitely presented {lean}`k`-algebra {lean}`R`, {lean}`MvPolynomial.aeval (R := k) x` is
+étale iff every {lean}`k`-algebra map lifts uniquely along square-zero extensions with prescribed
+lifts of $`x(i)`. -/
 theorem TauCeti.etale_aeval_iff [Algebra.FinitePresentation k R] :
     (aeval (R := k) x).toRingHom.Etale ↔
       ∀ ⦃A B : Type (max u v w)⦄ [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
@@ -171,8 +181,8 @@ theorem TauCeti.etale_aeval_iff [Algebra.FinitePresentation k R] :
       (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k (MvPolynomial ι k) R)
   exact etale_algebraMap.2 ⟨inferInstance, inferInstance⟩
 
-/-- Shifting formally étale coordinates `x : ι → R` by scalars `c : ι → k` yields formally étale
-coordinates. -/
+/-- Shifting formally étale coordinates $`x : \iota \to R` by scalars $`c : \iota \to k` yields
+formally étale coordinates. -/
 theorem RingHom.FormallyEtale.aeval_add_algebraMap
     (hx : (aeval (R := k) x).toRingHom.FormallyEtale) (c : ι → k) :
     (aeval (R := k) fun i ↦ x i + algebraMap k R (c i)).toRingHom.FormallyEtale := by
@@ -187,7 +197,8 @@ theorem RingHom.FormallyEtale.aeval_add_algebraMap
       (RingHom.Etale.of_bijective hbij)
   exact he.comp hx
 
-/-- Shifting étale coordinates `x : ι → R` by scalars `c : ι → k` yields étale coordinates. -/
+/-- Shifting étale coordinates $`x : \iota \to R` by scalars $`c : \iota \to k` yields étale
+coordinates. -/
 theorem RingHom.Etale.aeval_add_algebraMap
     (hx : (aeval (R := k) x).toRingHom.Etale) (c : ι → k) :
     (aeval (R := k) fun i ↦ x i + algebraMap k R (c i)).toRingHom.Etale := by

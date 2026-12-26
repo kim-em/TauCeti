@@ -8,22 +8,24 @@ module
 public import TauCeti.RingTheory.DividedPowers.SubDPIdeal
 public import TauCeti.RingTheory.AdicCompletion.Algebra
 
+set_option doc.verso true
+
 /-!
 # Divided powers on an adic completion
 
-Let `γ` be divided powers on an ideal `I` of a commutative ring, and let `J` be a finitely
-generated sub-divided-power ideal. The extended ideal in the ordinary `J`-adic completion
-carries divided powers obtained by applying `γ` to representatives modulo `J^e`.
+Let $`\gamma` be divided powers on an ideal $`I` of a commutative ring, and let $`J` be a finitely
+generated sub-divided-power ideal. The extended ideal in the ordinary $`J`-adic completion
+carries divided powers obtained by applying $`\gamma` to representatives modulo $`J^e`.
 The sub-divided-power condition makes these operations independent of representatives.
 
 This construction applies to completing a divided-power thickening along the ideal of its
-base, in particular the principal Fontaine envelope along `(p)`. It uses ordinary adic
+base, in particular the principal Fontaine envelope along $`(p)`. It uses ordinary adic
 completion and imposes no torsion-freeness assumption.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), §2.2.
-* P. Berthelot and A. Ogus, *Notes on crystalline cohomology*, §3.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), §2.2.
+* P. Berthelot and A. Ogus, _Notes on crystalline cohomology_, §3.
 -/
 
 public section

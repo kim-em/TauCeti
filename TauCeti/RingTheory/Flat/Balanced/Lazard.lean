@@ -11,42 +11,48 @@ public import TauCeti.RingTheory.Flat.Balanced.SingleObj
 
 import Mathlib.CategoryTheory.Abelian.Exact
 import TauCeti.CategoryTheory.Presentable.CardinalPure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard's theorem for flat modules over a ring
 
-For a left module `M` over a ring `A`, Lazard's theorem characterizes flatness
-(`TauCeti.Module.BalancedFlat A M`) by finite free modules
-(`TauCeti.Module.balancedFlat_lazard_tfae`): the following are equivalent.
+For a left module $`M` over a ring $`A`, Lazard's theorem characterizes flatness
+({name}`TauCeti.Module.BalancedFlat` of $`A` and $`M`) by finite free modules
+({forward}`TauCeti.Module.balancedFlat_lazard_tfae`): the following are equivalent.
 
-1. `M` is flat.
-2. Every linear map from a finitely presented module to `M` factors through a finite free module
-   `Fin n →₀ A`.
-3. The category `TauCeti.FiniteFreeOver A M` of linear maps `Aⁿ → M` is filtered.
-4. `M` is a small filtered colimit of finite free modules.
-5. For every epimorphism `p : L ⟶ M`, the kernel `kernel.ι p` is an `ℵ₀`-pure morphism in the
-   sense of Mathlib's `CategoryTheory.IsCardinalPure`, so maps from finitely presented modules to
-   `M` lift along `p`.
+1. $`M` is flat.
+2. Every linear map from a finitely presented module to $`M` factors through a finite free module
+   of finitely supported functions $`\operatorname{Fin}(n) \to A`.
+3. The category {name (full := TauCeti.FiniteFreeOver)}`FiniteFreeOver` of $`A` and $`M`
+   of linear maps $`A^n \to M` is filtered.
+4. $`M` is a small filtered colimit of finite free modules.
+5. For every epimorphism $`p : L \longrightarrow M`, the kernel
+   {name (full := CategoryTheory.Limits.kernel.ι)}`kernel.ι` of $`p` is an {forward_lean}`ℵ₀`-pure
+   morphism in the sense of Mathlib's {name}`CategoryTheory.IsCardinalPure`, so maps from finitely
+   presented modules to $`M` lift along $`p`.
 
-For a flat module, the tautological cocone over `FiniteFreeOver A M` is a colimit
-(`TauCeti.Module.BalancedFlat.isDenseAt`), so constructions on finite free modules extend to flat
-modules through filtered colimits.
+For a flat module, the tautological cocone over
+{name (full := TauCeti.FiniteFreeOver)}`FiniteFreeOver` of $`A` and $`M` is a colimit
+({forward}`TauCeti.Module.BalancedFlat.isDenseAt`), so constructions on finite free modules extend
+to flat modules through filtered colimits.
 
 All of this is deduced from the corresponding results for modules over a preadditive category,
-`TauCeti.ModCat.flat_lazard_tfae` and `TauCeti.ModCat.Flat.denseAtIsFiniteFreeι`, through the
-equivalence `TauCeti.moduleCatEquivModCat A` between left `A`-modules and modules over the
-one-object category `SingleObj Aᵐᵒᵖ`. That equivalence identifies finite free modules with finite
-sums of representable functors (`ModuleCat.isFiniteFree_moduleCatEquivModCat_functor_obj_iff`),
-finitely presented modules with finitely presented functors, and the kernels of pure
-epimorphisms with `ℵ₀`-pure monomorphisms
-(`ModuleCat.isPureEpi_moduleCatEquivModCat_functor_map_iff`).
+{name}`TauCeti.ModCat.flat_lazard_tfae` and {name}`TauCeti.ModCat.Flat.denseAtIsFiniteFreeι`,
+through the equivalence {name}`TauCeti.moduleCatEquivModCat` for $`A` between left $`A`-modules and
+modules over the one-object category {forward_lean (ns := CategoryTheory)}`SingleObj Aᵐᵒᵖ`. That
+equivalence identifies finite free modules with finite sums of representable functors
+({forward}`ModuleCat.isFiniteFree_moduleCatEquivModCat_functor_obj_iff`), finitely presented modules
+with finitely presented functors, and the kernels of pure epimorphisms with {forward_lean}`ℵ₀`-pure
+monomorphisms ({forward}`ModuleCat.isPureEpi_moduleCatEquivModCat_functor_map_iff`).
 
 ## References
 
-* D. Lazard, *Autour de la platitude*, Bull. Soc. Math. France 97 (1969), 81–128, Chapitre I,
+* D. Lazard, _Autour de la platitude_, Bull. Soc. Math. France 97 (1969), 81–128, Chapitre I,
   Lemme 1.1, Théorème 1.2 and Corollaire 1.3, pp. 84–85, for left modules over a ring that need
   not be commutative; Lemme 2.2 and Théorème 2.3, pp. 86–87, for purity of the kernel.
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   (4.32)–(4.34), pp. 133–134.
 -/
 
@@ -66,9 +72,9 @@ open TauCeti
 
 variable {A : Type u} [Ring A]
 
-/-- **Transfer of finite freeness**: a left `A`-module is isomorphic to a finite free module
-`Fin n →₀ A` exactly when the corresponding module over `SingleObj Aᵐᵒᵖ` is a finite sum of
-representable functors. -/
+/-- *Transfer of finite freeness*: a left {lean}`A`-module is isomorphic to a finite free module of
+finitely supported functions $`\operatorname{Fin}(n) \to A` exactly when the corresponding module
+over {lean}`SingleObj Aᵐᵒᵖ` is a finite sum of representable functors. -/
 theorem isFiniteFree_moduleCatEquivModCat_functor_obj_iff (N : ModuleCat.{u} A) :
     ModCat.isFiniteFree (SingleObj Aᵐᵒᵖ) ((moduleCatEquivModCat A).functor.obj N) ↔
       (finiteFreeModuleInclusion A).essImage N := by
@@ -88,9 +94,10 @@ theorem isFiniteFree_moduleCatEquivModCat_functor_obj_iff (N : ModuleCat.{u} A) 
   · rintro ⟨n, ⟨f⟩⟩
     exact ⟨n, fun _ ↦ SingleObj.star Aᵐᵒᵖ, ⟨E.functor.mapIso f.symm ≪≫ e n⟩⟩
 
-/-- **Transfer of purity**: an epimorphism `p` of left `A`-modules has an `ℵ₀`-pure kernel
-exactly when the corresponding morphism of modules over `SingleObj Aᵐᵒᵖ` is a pure epimorphism,
-that is, maps from finitely presented modules lift along it. -/
+/-- *Transfer of purity*: an epimorphism {lean}`p` of left {lean}`A`-modules has an
+{forward_lean}`ℵ₀`-pure kernel exactly when the corresponding morphism of modules over
+{lean}`SingleObj Aᵐᵒᵖ` is a pure epimorphism, that is, maps from finitely presented modules lift
+along it. -/
 theorem isPureEpi_moduleCatEquivModCat_functor_map_iff {L N : ModuleCat.{u} A} (p : L ⟶ N)
     [Epi p] : ModCat.IsPureEpi ((moduleCatEquivModCat A).functor.map p) ↔
       IsCardinalPure Cardinal.aleph0.{u} (kernel.ι p) := by
@@ -105,15 +112,15 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A]
 
-/-- Finite free left `A`-modules, viewed as finite sums of representable modules over
-`SingleObj Aᵐᵒᵖ`. -/
+/-- Finite free left {lean}`A`-modules, viewed as finite sums of representable modules over
+{lean}`SingleObj Aᵐᵒᵖ`. -/
 private abbrev finiteFreeModuleCatLift :
     FiniteFreeModuleCat A ⥤ (ModCat.isFiniteFree (SingleObj Aᵐᵒᵖ)).FullSubcategory :=
   ObjectProperty.lift _ (finiteFreeModuleInclusion A ⋙ (moduleCatEquivModCat A).functor)
     fun n ↦ (ModuleCat.isFiniteFree_moduleCatEquivModCat_functor_obj_iff _).2 ⟨n, ⟨Iso.refl _⟩⟩
 
-/-- Every finite sum of representable modules over `SingleObj Aᵐᵒᵖ` comes from a finite free
-left `A`-module. -/
+/-- Every finite sum of representable modules over {lean}`SingleObj Aᵐᵒᵖ` comes from a finite free
+left {lean}`A`-module. -/
 private instance : (finiteFreeModuleCatLift (A := A)).EssSurj where
   mem_essImage Q := by
     let E := moduleCatEquivModCat.{u} A
@@ -126,8 +133,9 @@ private instance : (finiteFreeModuleCatLift (A := A)).IsEquivalence where
 
 variable (M : Type u) [AddCommGroup M] [Module A M]
 
-/-- The category of finite free modules over a left `A`-module `M` is equivalent to the category
-of finite sums of representable modules over the corresponding module over `SingleObj Aᵐᵒᵖ`. -/
+/-- The category of finite free modules over a left {lean}`A`-module {lean}`M` is equivalent to the
+category of finite sums of representable modules over the corresponding module over
+{lean}`SingleObj Aᵐᵒᵖ`. -/
 private def finiteFreeOverEquiv : FiniteFreeOver A M ≌
     ModCat.FiniteFreeOver ((moduleCatEquivModCat A).functor.obj (ModuleCat.of A M)) :=
   (CostructuredArrow.post _ (moduleCatEquivModCat A).functor _).asEquivalence.trans
@@ -137,7 +145,7 @@ private def finiteFreeOverEquiv : FiniteFreeOver A M ≌
 variable {M}
 
 /-- Factorization of maps from finitely presented modules through finite free modules, for a
-left `A`-module and for the corresponding module over `SingleObj Aᵐᵒᵖ`. -/
+left {lean}`A`-module and for the corresponding module over {lean}`SingleObj Aᵐᵒᵖ`. -/
 private theorem forall_exists_factorization_iff :
     (∀ (P : Type u) [AddCommGroup P] [Module A P] [Module.FinitePresentation A P]
         (φ : P →ₗ[A] M), ∃ (n : ℕ) (a : P →ₗ[A] Fin n →₀ A) (b : (Fin n →₀ A) →ₗ[A] M),
@@ -174,8 +182,8 @@ private theorem forall_exists_factorization_iff :
     exact ⟨_, (E.functor.preimage (a ≫ f.inv)).hom, (E.functor.preimage (f.hom ≫ b)).hom,
       congr(($h).hom)⟩
 
-/-- Filtered colimits of finite free modules, for a left `A`-module and for the corresponding
-module over `SingleObj Aᵐᵒᵖ`. -/
+/-- Filtered colimits of finite free modules, for a left {lean}`A`-module and for the corresponding
+module over {lean}`SingleObj Aᵐᵒᵖ`. -/
 private theorem ind_essImage_finiteFreeModuleInclusion_iff :
     (finiteFreeModuleInclusion A).essImage.ind.{u} (ModuleCat.of A M) ↔
       (ModCat.isFiniteFree (SingleObj Aᵐᵒᵖ)).ind.{u}
@@ -187,8 +195,8 @@ private theorem ind_essImage_finiteFreeModuleInclusion_iff :
   rw [this, ObjectProperty.ind_inverseImage_eq_of_isEquivalence,
     ObjectProperty.prop_inverseImage_iff]
 
-/-- Purity of epimorphisms onto a left `A`-module and onto the corresponding module over
-`SingleObj Aᵐᵒᵖ`. -/
+/-- Purity of epimorphisms onto a left {lean}`A`-module and onto the corresponding module over
+{lean}`SingleObj Aᵐᵒᵖ`. -/
 private theorem forall_isCardinalPure_kernel_iff :
     (∀ (L : ModuleCat.{u} A) (p : L ⟶ ModuleCat.of A M), Epi p →
         IsCardinalPure Cardinal.aleph0.{u} (kernel.ι p)) ↔
@@ -211,11 +219,11 @@ private theorem forall_isCardinalPure_kernel_iff :
 namespace Module
 
 variable (M) in
-/-- **Lazard's theorem.** For a left module `M` over a ring `A`, the following are equivalent:
-`M` is flat; every linear map from a finitely presented module to `M` factors through a finite
-free module; the category `FiniteFreeOver A M` of linear maps `Aⁿ → M` is filtered; `M` is a small
-filtered colimit of finite free modules; and every epimorphism onto `M` has an `ℵ₀`-pure
-kernel. -/
+/-- *Lazard's theorem.* For a left module {lean}`M` over a ring {lean}`A`, the following are
+equivalent: {lean}`M` is flat; every linear map from a finitely presented module to {lean}`M`
+factors through a finite free module; the category {lean}`FiniteFreeOver A M` of linear maps
+$`A^n \to M` is filtered; {lean}`M` is a small filtered colimit of finite free modules; and every
+epimorphism onto {lean}`M` has an {forward_lean}`ℵ₀`-pure kernel. -/
 theorem balancedFlat_lazard_tfae :
     List.TFAE
       [BalancedFlat A M,
@@ -234,16 +242,16 @@ theorem balancedFlat_lazard_tfae :
     ind_essImage_finiteFreeModuleInclusion_iff, forall_isCardinalPure_kernel_iff]
   exact ModCat.flat_lazard_tfae _
 
-/-- For a flat left `A`-module `M`, the category `FiniteFreeOver A M` of linear maps `Aⁿ → M` is
-filtered. -/
+/-- For a flat left {lean}`A`-module {lean}`M`, the category {lean}`FiniteFreeOver A M` of linear
+maps $`A^n \to M` is filtered. -/
 instance BalancedFlat.isFiltered_finiteFreeOver [BalancedFlat A M] :
     IsFiltered (FiniteFreeOver A M) :=
   ((balancedFlat_lazard_tfae (A := A) M).out 1 3).1 ‹_›
 
 variable (M) in
-/-- **Lazard's theorem, colimit form.** A flat left `A`-module `M` is the colimit of the finite
-free modules mapping to it: the tautological cocone over `FiniteFreeOver A M` with vertex `M` is a
-colimit. -/
+/-- *Lazard's theorem, colimit form.* A flat left {lean}`A`-module {lean}`M` is the colimit of the
+finite free modules mapping to it: the tautological cocone over {lean}`FiniteFreeOver A M` with
+vertex {lean}`M` is a colimit. -/
 theorem BalancedFlat.isDenseAt [BalancedFlat A M] :
     (finiteFreeModuleInclusion A).isDenseAt (ModuleCat.of A M) := by
   let E := moduleCatEquivModCat.{u} A

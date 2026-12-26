@@ -7,31 +7,39 @@ module
 
 public import Mathlib.RingTheory.Discriminant
 public import TauCeti.RingTheory.NormTrace.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants under base change
 
-The trace matrix of an arbitrary family, and the discriminant of a finite family, in a free
-algebra commute with scalar extension. In particular, for a basis `b` of `S` over `R` and
-an `R`-algebra `A`, the discriminant of the base-changed basis of `A ⊗[R] S` over `A` is the
-image of the discriminant of `b`. This lets statements about discriminants pass to residue
-fields and localizations.
+The trace matrix of an arbitrary family, and the discriminant of a finite family, in a free algebra
+commute with scalar extension. In particular, for a basis $`b` of $`S` over $`R` and an $`R`-algebra
+$`A`, the discriminant of the base-changed basis of $`A \otimes_{R} S` over $`A` is the image of the
+discriminant of $`b`. This lets statements about discriminants pass to residue fields and
+localizations.
 
 ## Main results
 
-* `TauCeti.Algebra.traceMatrix_baseChange`: the trace matrix of a base-changed family is
+* {forward}`TauCeti.Algebra.traceMatrix_baseChange`: the trace matrix of a base-changed family is
   the image of its original trace matrix.
-* `TauCeti.Algebra.discr_baseChange`: the discriminant of a base-changed finite family is the
-  image of its original discriminant.
-* `TauCeti.Algebra.discr_basis_baseChange`: the basis specialization.
+* {forward}`TauCeti.Algebra.discr_baseChange`: the discriminant of a base-changed finite family is
+  the image of its original discriminant.
+* {forward}`TauCeti.Algebra.discr_basis_baseChange`: the basis specialization.
 
 ## References
 
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Purity/DiscriminantFiber.lean`: `traceMatrix_baseChange` and `discr_baseChange`
-  are its `Pcf.Stacks.Algebra.traceMatrix_baseChange` and `Pcf.Stacks.Algebra.discr_baseChange`.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Purity/DiscriminantFiber.lean][DiscriminantFiber]:
+  {forward (full := TauCeti.Algebra.traceMatrix_baseChange)}`traceMatrix_baseChange` and
+  {forward (full := TauCeti.Algebra.discr_baseChange)}`discr_baseChange` are its lemma of the same
+  name in the namespace Pcf.Stacks.Algebra and the lemma of the same name in that namespace.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[DiscriminantFiber]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/DiscriminantFiber.lean
 -/
 
 public section

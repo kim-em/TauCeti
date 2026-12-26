@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.FilteredAlgebra.AlgHom
 
+set_option doc.verso true
+
 /-!
 # Completion of filtered algebra equivalences
 
@@ -17,12 +19,16 @@ The result is independent of both moduli. Exact identification of filtration
 ideals is a specialization. Thus cofinal presentations of coefficient algebras
 can be completed without requiring separatedness.
 
-The construction uses `AlgFiltration.mapCompletionₐ` in both directions, its
-composition law, and independence of the cutoff modulus.
+The construction uses
+{name (full := TauCeti.AlgFiltration.mapCompletionₐ)}`AlgFiltration.mapCompletionₐ` in both
+directions, its composition law, and independence of the cutoff modulus.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/Equiv.lean` in
+Adapted from [Mei/RingTheory/FilteredAlgebra/Equiv.lean][Equiv] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Equiv]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/RingTheory/FilteredAlgebra/Equiv.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -60,8 +66,8 @@ private theorem mapCompletionₐ_equiv_leftInverse :
   exact fun x => (AlgHom.congr_fun (hid.symm.trans h) x).symm
 
 /-- An algebra equivalence filtered in both directions extends to completions.
-The forward component at order `k` uses source order `ρ k`, and the inverse
-component uses `σ k`. The moduli may differ, so the filtrations need not agree
+The forward component at order $`k` uses source order $`\rho k`, and the inverse
+component uses $`\sigma k`. The moduli may differ, so the filtrations need not agree
 at equal orders; monotonicity ensures compatibility with the quotient towers. -/
 def completionEquivOfModuli : F.completion ≃ₐ[R] G.completion where
   __ := F.mapCompletionₐ G e.toAlgHom ρ hρ hf
@@ -69,7 +75,7 @@ def completionEquivOfModuli : F.completion ≃ₐ[R] G.completion where
   left_inv := F.mapCompletionₐ_equiv_leftInverse G e ρ σ hρ hσ hf hi
   right_inv := G.mapCompletionₐ_equiv_leftInverse F e.symm σ ρ hσ hρ hi hf
 
-/-- The underlying algebra homomorphism is the completion map with forward cutoff `ρ`. -/
+/-- The underlying algebra homomorphism is the completion map with forward cutoff {lean}`ρ`. -/
 theorem toAlgHom_completionEquivOfModuli :
     (F.completionEquivOfModuli G e ρ σ hρ hσ hf hi).toAlgHom =
       F.mapCompletionₐ G e.toAlgHom ρ hρ hf := (rfl)
@@ -98,7 +104,7 @@ theorem completionEquivOfModuli_symm :
   -- exactly G.mapCompletionₐ F e.symm.toAlgHom σ hσ hi by construction.
   rfl
 
-/-- Finite projections of the inverse use the inverse modulus `σ`. -/
+/-- Finite projections of the inverse use the inverse modulus {lean}`σ`. -/
 @[simp]
 theorem projection_completionEquivOfModuli_symm (k : ℕ) (y : G.completion) :
     F.projection k ((F.completionEquivOfModuli G e ρ σ hρ hσ hf hi).symm y) =
@@ -138,8 +144,8 @@ theorem completionEquivOfModuli_refl
   exact AlgHom.congr_fun ((F.mapCompletionₐ_eq F (AlgHom.id R A) ρ hρ hf₀
     id monotone_id (fun _ => by simp)).trans F.mapCompletionₐ_id) x
 
-/-- Completing successive equivalences composes the forward cutoffs as `ρ ∘ ρ'`
-and the inverse cutoffs in the reverse order `σ' ∘ σ`. -/
+/-- Completing successive equivalences composes the forward cutoffs as $`\rho \circ \rho'`
+and the inverse cutoffs in the reverse order $`\sigma' \circ \sigma`. -/
 theorem completionEquivOfModuli_trans {C : Type*} [Ring C] [Algebra R C]
     (H : AlgFiltration C) (e' : B ≃ₐ[R] C) (ρ' σ' : ℕ → ℕ)
     (hρ' : Monotone ρ') (hσ' : Monotone σ')

@@ -8,13 +8,17 @@ module
 public import TauCeti.Algebra.Lie.Derivation.Basic
 public import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.Algebra.DualNumber.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal automorphisms and derivations
 
-An automorphism of `A[ε]` over `R` that fixes `ε` and reduces to the identity modulo `ε`
-is uniquely of the form `a + b ε ↦ a + (b + d a) ε`, for an `R`-derivation `d` of `A`.
-Composition corresponds to addition of derivations. Fixing `ε` is essential: reduction to
+An automorphism of $`A[\varepsilon]` over $`R` that fixes $`\varepsilon` and reduces to the identity
+modulo $`\varepsilon` is uniquely of the form
+$`a + b \varepsilon \mapsto a + (b + d a) \varepsilon`, for an $`R`-derivation $`d` of $`A`.
+Composition corresponds to addition of derivations. Fixing $`\varepsilon` is essential: reduction to
 identity alone would also allow changes of the infinitesimal parameter.
 
 These are the affine infinitesimal automorphisms of the trivial first-order deformation.
@@ -22,25 +26,25 @@ The conditions for such automorphisms to commute with a morphism are the corresp
 compatibility conditions on derivations; in particular, fixing a target map or a marking
 amounts to a vanishing condition on the derivation.
 
-The automorphism `TauCeti.derivationLieAlgebra.toDualNumberAut` is built for derivations of a
-not necessarily commutative algebra, using `DualNumber.lift` to extend `a ↦ a + (D a) ε` to the
-dual numbers; `Derivation.toDualNumberAut` is its commutative case through
-`TauCeti.derivationEquivDerivationLieAlgebra`.
-The group isomorphism `TauCeti.derivationLieAlgebra.equivInfinitesimalDualNumberAut` identifies
-derivations of a not necessarily commutative algebra, with addition written multiplicatively,
-with the subgroup `TauCeti.infinitesimalDualNumberAut`; its inverse reads off the coefficient of
-`ε` in the image of a constant. The commutative
-`TauCeti.derivationEquivInfinitesimalDualNumberAut` is obtained from it through
-`TauCeti.derivationEquivDerivationLieAlgebra`.
+The automorphism {forward}`TauCeti.derivationLieAlgebra.toDualNumberAut` is built for derivations of
+a not necessarily commutative algebra, using {name}`DualNumber.lift` to extend
+$`a \mapsto a + (D a) \varepsilon` to the dual numbers; {forward}`Derivation.toDualNumberAut` is its
+commutative case through {name}`TauCeti.derivationEquivDerivationLieAlgebra`. The group isomorphism
+{forward}`TauCeti.derivationLieAlgebra.equivInfinitesimalDualNumberAut` identifies derivations of a
+not necessarily commutative algebra, with addition written multiplicatively, with the subgroup
+{forward}`TauCeti.infinitesimalDualNumberAut`; its inverse reads off the coefficient of
+$`\varepsilon` in the image of a constant. The commutative
+{forward}`TauCeti.derivationEquivInfinitesimalDualNumberAut` is obtained from it through
+{name}`TauCeti.derivationEquivDerivationLieAlgebra`.
 
-A derivation `d` of a commutative algebra `A` also acts on `A[ε]` coefficientwise,
-`a + b ε ↦ d a + (d b) ε` (`Derivation.mapCoeffsToDualNumber`). This is the derivation used to
-differentiate along `d` with first-order infinitesimal coefficients, for instance to compute the
-infinitesimal gauge action of an affine group on connections.
+A derivation $`d` of a commutative algebra $`A` also acts on $`A[\varepsilon]` coefficientwise,
+$`a + b \varepsilon \mapsto d a + (d b) \varepsilon` ({forward}`Derivation.mapCoeffsToDualNumber`).
+This is the derivation used to differentiate along $`d` with first-order infinitesimal coefficients,
+for instance to compute the infinitesimal gauge action of an affine group on connections.
 
 ## References
 
-* R. Hartshorne, *Deformation Theory*, Chapter 1, for infinitesimal automorphisms
+* R. Hartshorne, _Deformation Theory_, Chapter 1, for infinitesimal automorphisms
   as derivations.
 -/
 
@@ -52,8 +56,8 @@ namespace TauCeti.derivationLieAlgebra
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- The algebra map `a ↦ a + (D a) ε` attached to a derivation; its multiplicativity is the
-Leibniz rule. -/
+/-- The algebra map $`a \mapsto a + (D a) \varepsilon` attached to a derivation; its
+multiplicativity is the Leibniz rule. -/
 private def toDualNumberAlgHom (D : derivationLieAlgebra R A) : A →ₐ[R] A[ε] where
   toFun a := inl a + inr ((D : Module.End R A) a)
   map_one' := by ext <;> simp
@@ -74,8 +78,8 @@ private theorem dualNumberEnd_snd (D : derivationLieAlgebra R A) (z : A[ε]) :
     (dualNumberEnd D z).snd = z.snd + (D : Module.End R A) z.fst := by
   simp [dualNumberEnd, DualNumber.lift_apply_apply, toDualNumberAlgHom, add_comm]
 
-/-- The infinitesimal automorphism `a + b ε ↦ a + (b + D a) ε` attached to a derivation `D`.
-Its inverse is the automorphism attached to `-D`. -/
+/-- The infinitesimal automorphism $`a + b \varepsilon \mapsto a + (b + D a) \varepsilon` attached
+to a derivation {lean}`D`. Its inverse is the automorphism attached to $`-D`. -/
 def toDualNumberAut (D : derivationLieAlgebra R A) : A[ε] ≃ₐ[R] A[ε] :=
   AlgEquiv.ofAlgHom (dualNumberEnd D) (dualNumberEnd (-D))
     (by ext z <;> simp [dualNumberEnd_fst, dualNumberEnd_snd])
@@ -93,7 +97,7 @@ theorem toDualNumberAut_snd (D : derivationLieAlgebra R A) (z : A[ε]) :
     (toDualNumberAut D z).snd = z.snd + (D : Module.End R A) z.fst :=
   dualNumberEnd_snd D z
 
-/-- An infinitesimal automorphism fixes `ε`. -/
+/-- An infinitesimal automorphism fixes $`\varepsilon`. -/
 @[simp]
 theorem toDualNumberAut_eps (D : derivationLieAlgebra R A) : toDualNumberAut D ε = ε := by
   ext <;> simp
@@ -119,8 +123,8 @@ namespace Derivation
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- The infinitesimal automorphism `a + b ε ↦ a + (b + d a) ε` attached to a derivation: the
-commutative case of `TauCeti.derivationLieAlgebra.toDualNumberAut`. -/
+/-- The infinitesimal automorphism $`a + b \varepsilon \mapsto a + (b + d a) \varepsilon` attached
+to a derivation: the commutative case of {name}`TauCeti.derivationLieAlgebra.toDualNumberAut`. -/
 def toDualNumberAut (d : Derivation R A A) : A[ε] ≃ₐ[R] A[ε] :=
   TauCeti.derivationLieAlgebra.toDualNumberAut (TauCeti.derivationEquivDerivationLieAlgebra d)
 
@@ -155,8 +159,8 @@ theorem toDualNumberAut_neg (d : Derivation R A A) :
     (-d).toDualNumberAut = d.toDualNumberAut⁻¹ := by
   simp [toDualNumberAut]
 
-/-- Infinitesimal automorphisms commute with the coefficient map of `f` exactly when
-their derivations are compatible with `f`. This is the affine compatibility criterion
+/-- Infinitesimal automorphisms commute with the coefficient map of {lean}`f` exactly when
+their derivations are compatible with {lean}`f`. This is the affine compatibility criterion
 for automorphisms of a morphism and for restriction to open charts. -/
 theorem toDualNumberAut_comp_iff {B : Type*} [CommRing B] [Algebra R B]
     (d : Derivation R A A) (e : Derivation R B B) (f : A →ₐ[R] B) :
@@ -188,9 +192,10 @@ theorem dualNumberMap_comp_toDualNumberAut_eq_iff {B : Type*} [CommRing B] [Alge
   simpa [AlgEquiv.aut_one] using
     (toDualNumberAut_comp_iff d (0 : Derivation R B B) f)
 
-/-- A derivation `d` of `A` acting coefficientwise on the dual numbers `A[ε]`:
-`a + b ε ↦ d a + (d b) ε`. It is the derivation of the trivial first-order deformation of `A`
-that kills `ε`, and the inclusion `A → A[ε]` intertwines it with `d`. -/
+/-- A derivation {lean}`d` of {lean}`A` acting coefficientwise on the dual numbers
+$`A[\varepsilon]`: $`a + b \varepsilon \mapsto d a + (d b) \varepsilon`. It is the derivation of the
+trivial first-order deformation of {lean}`A` that kills $`\varepsilon`, and the inclusion
+$`A \to A[\varepsilon]` intertwines it with {lean}`d`. -/
 def mapCoeffsToDualNumber (d : Derivation R A A) : Derivation R A[ε] A[ε] where
   toFun z := inl (d z.fst) + inr (d z.snd)
   map_add' z w := by ext <;> simp
@@ -214,7 +219,7 @@ theorem mapCoeffsToDualNumber_snd (d : Derivation R A A) (z : A[ε]) :
     (d.mapCoeffsToDualNumber z).snd = d z.snd := by
   simp [mapCoeffsToDualNumber]
 
-/-- The coefficientwise derivation restricts to `d` on the constant dual numbers. -/
+/-- The coefficientwise derivation restricts to {lean}`d` on the constant dual numbers. -/
 @[simp]
 theorem mapCoeffsToDualNumber_inl (d : Derivation R A A) (a : A) :
     d.mapCoeffsToDualNumber (inl a) = inl (d a) := by
@@ -225,7 +230,8 @@ theorem mapCoeffsToDualNumber_eps (d : Derivation R A A) :
     d.mapCoeffsToDualNumber (ε : A[ε]) = 0 := by
   ext <;> simp
 
-/-- The classical part of `d` extended to `A[ε]` is `d` applied to the classical part. -/
+/-- The classical part of {lean}`d` extended to $`A[\varepsilon]` is {lean}`d` applied to the
+classical part. -/
 theorem fstHom_comp_mapCoeffsToDualNumber_comp {M : Type*} [AddCommMonoid M] [Module R M]
     (d : Derivation R A A) (f : M →ₗ[R] A[ε]) :
     (fstHom R A A).toLinearMap ∘ₗ (d.mapCoeffsToDualNumber : A[ε] →ₗ[R] A[ε]) ∘ₗ f =
@@ -233,7 +239,8 @@ theorem fstHom_comp_mapCoeffsToDualNumber_comp {M : Type*} [AddCommMonoid M] [Mo
   ext a
   simp
 
-/-- The infinitesimal part of `d` extended to `A[ε]` is `d` applied to the infinitesimal part. -/
+/-- The infinitesimal part of {lean}`d` extended to $`A[\varepsilon]` is {lean}`d` applied to the
+infinitesimal part. -/
 theorem sndHom_comp_mapCoeffsToDualNumber_comp {M : Type*} [AddCommMonoid M] [Module R M]
     (d : Derivation R A A) (f : M →ₗ[R] A[ε]) :
     (sndHom A A).restrictScalars R ∘ₗ
@@ -250,8 +257,8 @@ section Subgroup
 
 variable (R A : Type*) [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- Automorphisms of `A[ε]` that fix the infinitesimal parameter and induce the identity
-on `A` modulo `ε`. Equivalently these are automorphisms of the trivial first-order
+/-- Automorphisms of $`A[\varepsilon]` that fix the infinitesimal parameter and induce the identity
+on {lean}`A` modulo $`\varepsilon`. Equivalently these are automorphisms of the trivial first-order
 deformation over the dual-number base, reducing to the identity. -/
 def infinitesimalDualNumberAut : Subgroup (A[ε] ≃ₐ[R] A[ε]) where
   carrier := {e | (∀ z, (e z).fst = z.fst) ∧ e ε = ε}
@@ -268,7 +275,7 @@ def infinitesimalDualNumberAut : Subgroup (A[ε] ≃ₐ[R] A[ε]) where
 variable {R A}
 
 /-- Membership in the infinitesimal automorphism subgroup is reduction to the identity
-and preservation of `ε`. -/
+and preservation of $`\varepsilon`. -/
 @[simp]
 theorem mem_infinitesimalDualNumberAut (e : A[ε] ≃ₐ[R] A[ε]) :
     e ∈ infinitesimalDualNumberAut R A ↔ (∀ z, (e z).fst = z.fst) ∧ e ε = ε :=
@@ -280,8 +287,8 @@ namespace derivationLieAlgebra
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- The derivation `a ↦ (e a).snd` read off an infinitesimal automorphism `e`; multiplicativity
-of `e` is its Leibniz rule. -/
+/-- The derivation {lean}`fun a : A ↦ (e.val (inl a)).snd` read off an infinitesimal automorphism
+{lean}`e`; multiplicativity of {lean}`e` is its Leibniz rule. -/
 private def ofInfinitesimalDualNumberAut (e : infinitesimalDualNumberAut R A) :
     derivationLieAlgebra R A :=
   ⟨{ toFun := fun a ↦ (e.val (inl a)).snd
@@ -292,9 +299,10 @@ private def ofInfinitesimalDualNumberAut (e : infinitesimalDualNumberAut R A) :
     rw [← inl_mul, DualNumber.snd_mul, hfst, hfst] at h
     simpa [add_comm] using h⟩
 
-/-- **Infinitesimal automorphisms are derivations**: derivations of `A`, with addition written
-multiplicatively, are the automorphisms of `A[ε]` over `R` that fix `ε` and reduce to the identity
-modulo `ε`. The inverse reads off the coefficient of `ε` in the image of a constant. -/
+/-- *Infinitesimal automorphisms are derivations*: derivations of {lean}`A`, with addition written
+multiplicatively, are the automorphisms of $`A[\varepsilon]` over {lean}`R` that fix $`\varepsilon`
+and reduce to the identity modulo $`\varepsilon`. The inverse reads off the coefficient of
+$`\varepsilon` in the image of a constant. -/
 def equivInfinitesimalDualNumberAut :
     Multiplicative (derivationLieAlgebra R A) ≃* infinitesimalDualNumberAut R A where
   toFun D := ⟨toDualNumberAut D.toAdd, by simp⟩
@@ -315,7 +323,7 @@ def equivInfinitesimalDualNumberAut :
       simp [ofInfinitesimalDualNumberAut, hfst, add_comm]
   map_mul' D E := Subtype.ext (toDualNumberAut_add D.toAdd E.toAdd)
 
-/-- The automorphism corresponding to a derivation is `toDualNumberAut`. -/
+/-- The automorphism corresponding to a derivation is {name}`toDualNumberAut`. -/
 @[simp]
 theorem equivInfinitesimalDualNumberAut_apply_coe
     (D : Multiplicative (derivationLieAlgebra R A)) :
@@ -336,13 +344,13 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
 /-- Derivations, with addition written multiplicatively, are the infinitesimal
 automorphisms of the dual numbers: the commutative case of
-`TauCeti.derivationLieAlgebra.equivInfinitesimalDualNumberAut`. -/
+{name}`TauCeti.derivationLieAlgebra.equivInfinitesimalDualNumberAut`. -/
 def derivationEquivInfinitesimalDualNumberAut :
     Multiplicative (Derivation R A A) ≃* infinitesimalDualNumberAut R A :=
   (AddEquiv.toMultiplicative derivationEquivDerivationLieAlgebra.toLinearEquiv.toAddEquiv).trans
     derivationLieAlgebra.equivInfinitesimalDualNumberAut
 
-/-- The automorphism corresponding to a derivation is `Derivation.toDualNumberAut`. -/
+/-- The automorphism corresponding to a derivation is {name}`Derivation.toDualNumberAut`. -/
 @[simp]
 theorem derivationEquivInfinitesimalDualNumberAut_apply_coe
     (d : Multiplicative (Derivation R A A)) :

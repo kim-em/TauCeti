@@ -13,31 +13,33 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.Ideal.IsPrimary
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Formal curves of derivations and their multiplicities
 
-For a derivation `D` in characteristic zero, the formal Taylor expansion
-`a ↦ ∑ Dⁿ(a) Xⁿ / n!` is an algebra homomorphism, without a local nilpotence
-assumption. Composing with a point `ε : A →ₐ[k] k` gives its formal integral curve.
-The kernel of its `N`-jet consists exactly of the elements whose first `N`
-derivatives vanish at `ε`.
+For a derivation $`D` in characteristic zero, the formal Taylor expansion
+$`a \mapsto \sum_n D^n(a) X^n / n!` is an algebra homomorphism, without a local nilpotence
+assumption. Composing with a point $`\varepsilon`, a $`k`-algebra homomorphism from $`A` to $`k`,
+gives its formal integral curve. The kernel of its $`N`-jet consists exactly of the elements whose
+first $`N` derivatives vanish at $`\varepsilon`.
 
-If `D x = 1`, this jet map is surjective: the centered coordinate `x - ε(x)`
-maps to `X`. Consequently the jet ideal has colength exactly `N`. For positive `N`
-its radical is the maximal ideal of `ε`, so it is primary. This is the local
-multiplicity calculation for a nonsingular direction, including the direction
-`∂/∂z₀ + Y ∂/∂Y` on an additive group times a torus; the torus coordinate need
-not be killed by any iterate of the derivation.
+If $`D(x) = 1`, this jet map is surjective: the centered coordinate $`x - \varepsilon(x)` maps to
+$`X`. Consequently the jet ideal has colength exactly $`N`. For positive $`N` its radical is the
+maximal ideal of $`\varepsilon`, so it is primary. This is the local multiplicity calculation for a
+nonsingular direction, including the direction $`\partial/\partial z_0 + Y \partial/\partial Y` on
+an additive group times a torus; the torus coordinate need not be killed by any iterate of the
+derivation.
 
 For finitely many distinct points the combined colength is the sum of the jet
 lengths, by the Chinese remainder theorem.
 
-The finite locally nilpotent version is `Derivation.taylorExpPolynomial`;
+The finite locally nilpotent version is {name}`Derivation.taylorExpPolynomial`;
 the divided Leibniz formula is reused from that construction.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*,
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_,
   Springer (2000), Chapter 5 and §9.2.3, for directional multiplicities.
 -/
 
@@ -68,7 +70,7 @@ noncomputable def formalTaylor (D : Derivation R A A) : A →ₐ[R] A⟦X⟧ whe
     cases n <;> simp [Function.iterate_succ_apply, iterate_map_zero,
       PowerSeries.algebraMap_apply]
 
-/-- The coefficient of degree `n` is the divided `n`-th derivative. -/
+/-- The coefficient of degree {lean}`n` is the divided {lean}`n`-th derivative. -/
 @[simp]
 theorem coeff_formalTaylor (D : Derivation R A A) (a : A) (n : ℕ) :
     PowerSeries.coeff n (D.formalTaylor a) = (n.factorial : ℚ)⁻¹ • D^[n] a := by
@@ -88,7 +90,7 @@ section Point
 variable {k A : Type*} [CommRing A] [Field k] [CharZero k] [Algebra k A]
   (D : Derivation k A A) (ε : A →ₐ[k] k)
 
-/-- The formal integral curve of `D` starting at the point `ε`. -/
+/-- The formal integral curve of {lean}`D` starting at the point {lean}`ε`. -/
 noncomputable def formalCurve : A →ₐ[k] k⟦X⟧ :=
   letI : Algebra ℚ A := ((algebraMap k A).comp (algebraMap ℚ k)).toAlgebra
   (PowerSeries.mapAlgHom ε).comp D.formalTaylor
@@ -103,7 +105,7 @@ theorem coeff_formalCurve (a : A) (n : ℕ) :
     RingHom.map_rat_algebraMap ε.toRingHom q
   simp [formalCurve, PowerSeries.mapAlgHom_apply, Algebra.smul_def, hrat]
 
-/-- The formal curve starts at `ε`. -/
+/-- The formal curve starts at {lean}`ε`. -/
 @[simp]
 theorem constantCoeff_formalCurve (a : A) :
     PowerSeries.constantCoeff (D.formalCurve ε a) = ε a := by
@@ -122,7 +124,7 @@ theorem derivative_formalCurve (a : A) :
   rw [← Function.iterate_succ_apply, Function.iterate_succ_apply']
   field_simp
 
-/-- The `N`-jet of the formal integral curve. -/
+/-- The {lean}`N`-jet of the formal integral curve. -/
 noncomputable def curveJet (N : ℕ) : A →ₐ[k] AdjoinRoot (Polynomial.X ^ N : k[X]) :=
   (PowerSeries.jet k N).comp (D.formalCurve ε)
 
@@ -215,7 +217,7 @@ theorem isCoprime_ker_curveJet {η : A →ₐ[k] k} (h : ε ≠ η) (M N : ℕ) 
     (_root_.AlgHom.isCoprime_ker h).sup_eq, Ideal.radical_top]
 
 /-- Independent jet conditions at finitely many distinct points have total colength equal
-to the sum of their lengths, provided `D` admits a slice. -/
+to the sum of their lengths, provided {lean}`D` admits a slice. -/
 theorem finrank_quotient_iInf_ker_curveJet {ι : Type*} [Fintype ι]
     (ε : ι → A →ₐ[k] k) (hε : Function.Injective ε) {x : A} (hx : D x = 1) (N : ι → ℕ) :
     Module.finrank k (A ⧸ ⨅ i, RingHom.ker

@@ -9,26 +9,30 @@ public import TauCeti.RingTheory.FilteredAlgebra.Algebra
 public import TauCeti.RingTheory.FilteredAlgebra.Map
 public import TauCeti.CategoryTheory.Limits.Reindex
 
+set_option doc.verso true
+
 /-!
 # Algebra maps between filtered completions
 
 An algebra homomorphism with a monotone cutoff modulus induces an algebra
 homomorphism on compatible-family completions. The underlying ring map is
-`TauCeti.AlgFiltration.mapCompletion`; its scalar compatibility follows from the
-canonical algebra maps `TauCeti.AlgFiltration.toCompletionₐ`. Finite-order components
-use Mathlib's `Ideal.quotientMapₐ`.
+{name}`TauCeti.AlgFiltration.mapCompletion`; its scalar compatibility follows from the
+canonical algebra maps {name}`TauCeti.AlgFiltration.toCompletionₐ`. Finite-order components
+use Mathlib's {name}`Ideal.quotientMapₐ`.
 
-The induced map is independent of the chosen modulus, respects identity and
-composition, and commutes with restriction of scalars. Its projection formula
-and filtration bound allow maps of complete coefficient algebras to be used at
-any finite order. The algebras may be noncommutative, and no separatedness
-or adic-presentation hypothesis is required. The quotient maps form a natural
-comparison of algebra diagrams along the cutoff modulus; its categorical limit
-agrees with the concrete completion map under `completionAlgebraIsoLimit`.
+The induced map is independent of the chosen modulus, respects identity and composition, and
+commutes with restriction of scalars. Its projection formula and filtration bound allow maps of
+complete coefficient algebras to be used at any finite order. The algebras may be noncommutative,
+and no separatedness or adic-presentation hypothesis is required. The quotient maps form a natural
+comparison of algebra diagrams along the cutoff modulus; its categorical limit agrees with the
+concrete completion map under {forward}`TauCeti.AlgFiltration.completionAlgebraIsoLimit`.
 
-Adapted from `Mei/RingTheory/FilteredAlgebra/AlgHom.lean` in
+Adapted from [Mei/RingTheory/FilteredAlgebra/AlgHom.lean][AlgHom] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[AlgHom]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/RingTheory/FilteredAlgebra/AlgHom.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -57,7 +61,8 @@ theorem coe_mapCompletionₐ :
     (F.mapCompletionₐ G f l hl hf : F.completion →+* G.completion) =
       F.mapCompletion G (f : A →+* B) l hl hf := (rfl)
 
-/-- The order-`k` projection is the induced quotient algebra map at source order `l k`. -/
+/-- The order-{lean}`k` projection is the induced quotient algebra map at source order {lean}`l k`.
+-/
 @[simp]
 theorem projection_mapCompletionₐ (k : ℕ) (x : F.completion) :
     G.projection k (F.mapCompletionₐ G f l hl hf x) =
@@ -121,7 +126,7 @@ theorem mapCompletionₐ_id :
 variable (H : TauCeti.AlgFiltration C) (g : B →ₐ[R] C) (m : ℕ → ℕ) (hm : Monotone m)
   (hg : ∀ k, G.ideal (m k + 1) ≤ (H.ideal (k + 1)).comap g)
 
-/-- Successive algebra completion maps compose with cutoff modulus `l ∘ m`. -/
+/-- Successive algebra completion maps compose with cutoff modulus $`l \circ m`. -/
 theorem mapCompletionₐ_comp :
     F.mapCompletionₐ H (g.comp f) (l ∘ m) (hl.comp hm)
       (fun k => by
@@ -170,7 +175,7 @@ def quotientAlgebraDiagramMap :
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
     rfl
 
-/-- The comparison at order `k` is the induced algebra map from source order `μ k`. -/
+/-- The comparison at order {lean}`k` is the induced algebra map from source order $`\mu k`. -/
 @[simp]
 theorem quotientAlgebraDiagramMap_app (k : ℕᵒᵖ) :
     (F.quotientAlgebraDiagramMap G f μ hμ hf).app k =

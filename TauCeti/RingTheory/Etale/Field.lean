@@ -7,25 +7,28 @@ module
 
 public import Mathlib.RingTheory.Etale.Field
 import TauCeti.RingTheory.Kaehler.Separable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable algebras of finite type over a field are étale
 
-Mathlib's `Algebra.FormallyEtale.of_formallyUnramified_of_field` shows that a formally unramified
-algebra of essentially finite type over a field is formally étale. Combined with
-`Algebra.FormallyUnramified.of_isSeparable'`, this file shows that an algebra `L` of essentially
-finite type over a field `K` in which every element is separable is étale
-(`Algebra.Etale.of_isSeparable`); `L` need not be a field, so this covers finite products of
-finite separable field extensions.
+Mathlib's {name}`Algebra.FormallyEtale.of_formallyUnramified_of_field` shows that a formally
+unramified algebra of essentially finite type over a field is formally étale. Combined with
+{name}`Algebra.FormallyUnramified.of_isSeparable'`, this file shows that an algebra $`L` of
+essentially finite type over a field $`K` in which every element is separable is étale
+({forward}`Algebra.Etale.of_isSeparable`); $`L` need not be a field, so this covers finite products
+of finite separable field extensions.
 -/
 
 public section
 
 namespace Algebra.Etale
 
-/-- **A separable algebra of essentially finite type over a field is étale.** Here `L` is any
-commutative `K`-algebra of essentially finite type in which every element is separable over `K`;
-such an algebra is automatically finite over `K`. -/
+/-- *A separable algebra of essentially finite type over a field is étale.* Here {lean}`L` is any
+commutative {lean}`K`-algebra of essentially finite type in which every element is separable over
+{lean}`K`; such an algebra is automatically finite over {lean}`K`. -/
 theorem of_isSeparable (K L : Type*) [Field K] [CommRing L] [Algebra K L] [EssFiniteType K L]
     [Algebra.IsSeparable K L] : Algebra.Etale K L :=
   have := FormallyUnramified.of_isSeparable' K L

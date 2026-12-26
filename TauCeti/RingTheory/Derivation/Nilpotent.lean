@@ -9,18 +9,21 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations preserve nilpotence in characteristic zero
 
-Let `D` be a derivation of a commutative semiring `A`, and let `p` be a prime ideal of `A`
-containing no positive integer, so that `A ⧸ p` has characteristic zero. Then `D` carries every
-nilpotent element of `A` into `p`. Over a `ℚ`-algebra every prime ideal qualifies, so a
-derivation of a `ℚ`-algebra carries nilpotent elements to nilpotent elements: the nilradical is
-a differential ideal.
+Let $`D` be a derivation of a commutative semiring $`A`, and let $`p` be a prime ideal of $`A`
+containing no positive integer, so that $`A / p` has characteristic zero. Then $`D` carries every
+nilpotent element of $`A` into $`p`. Over a $`\mathbb{Q}`-algebra every prime ideal qualifies, so a
+derivation of a $`\mathbb{Q}`-algebra carries nilpotent elements to nilpotent elements: the
+nilradical is a differential ideal.
 
-The characteristic hypothesis cannot be dropped. Over `𝔽ₚ[t] ⧸ (tᵖ)` the derivation `d/dt`
-sends the nilpotent class of `t` to `1`.
+The characteristic hypothesis cannot be dropped. Over $`\mathbb{F}_p[t] / (t^p)` the derivation
+$`\frac{d}{dt}` sends the nilpotent class of $`t` to $`1`.
 
 These facts are the commutative-algebra input to Cartier's theorem that affine group schemes of
 finite type over a field of characteristic zero are smooth: a tangent vector at the identity
@@ -29,15 +32,15 @@ vanish on nilpotent functions.
 
 ## Main results
 
-* `Derivation.apply_mem_of_isNilpotent`: a derivation sends nilpotent elements into every prime
-  ideal of residual characteristic zero.
-* `Derivation.isNilpotent_apply_of_isNilpotent`: a derivation of a `ℚ`-algebra sends nilpotent
-  elements to nilpotent elements.
+* {forward}`Derivation.apply_mem_of_isNilpotent`: a derivation sends nilpotent elements into every
+  prime ideal of residual characteristic zero.
+* {forward}`Derivation.isNilpotent_apply_of_isNilpotent`: a derivation of a $`\mathbb{Q}`-algebra
+  sends nilpotent elements to nilpotent elements.
 
 ## References
 
-* I. Kaplansky, *An Introduction to Differential Algebra* (1957), Chapter I: the radical of a
-  differential ideal in a ring containing `ℚ` is differential.
+* I. Kaplansky, _An Introduction to Differential Algebra_ (1957), Chapter I: the radical of a
+  differential ideal in a ring containing $`\mathbb{Q}` is differential.
 -/
 
 public section
@@ -46,8 +49,8 @@ namespace Derivation
 
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
-/-- **A derivation sends nilpotent elements into every prime ideal of residual characteristic
-zero.** The hypothesis `hchar` says that `p` contains no positive integer. -/
+/-- *A derivation sends nilpotent elements into every prime ideal of residual characteristic
+zero.* The hypothesis {lean}`hchar` says that {lean}`p` contains no positive integer. -/
 theorem apply_mem_of_isNilpotent (D : Derivation R A A) {p : Ideal A} [hp : p.IsPrime]
     (hchar : ∀ n : ℕ, (n : A) ∈ p → n = 0) {x : A} (hx : IsNilpotent x) : D x ∈ p := by
   by_contra hDx
@@ -70,7 +73,7 @@ theorem apply_mem_of_isNilpotent (D : Derivation R A A) {p : Ideal A} [hp : p.Is
     rw [← mul_zero s, ← hD, mul_add, ← mul_assoc s (x ^ (n + 1)), hsx]
     ring
 
-/-- **In a `ℚ`-algebra, a derivation sends nilpotent elements to nilpotent elements**: the
+/-- *In a $`\mathbb{Q}`-algebra, a derivation sends nilpotent elements to nilpotent elements*: the
 nilradical is a differential ideal. -/
 theorem isNilpotent_apply_of_isNilpotent [Algebra ℚ A] (D : Derivation R A A) {x : A}
     (hx : IsNilpotent x) : IsNilpotent (D x) := by

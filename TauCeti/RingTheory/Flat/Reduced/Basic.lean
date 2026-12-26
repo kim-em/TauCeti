@@ -11,6 +11,8 @@ import Mathlib.RingTheory.LocalProperties.Reduced
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+
 /-!
 # Constant fibre dimension over reduced rings
 
@@ -23,7 +25,7 @@ are dimensions over residue fields, not ranks of possibly nonfree localized modu
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, the proof of Theorem III.12.9.
+* R. Hartshorne, _Algebraic Geometry_, the proof of Theorem III.12.9.
 * The Stacks Project, Tag 00NX, finite locally free modules.
 -/
 

@@ -10,15 +10,18 @@ public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
 import TauCeti.RingTheory.Flat.Extensions
 import TauCeti.RingTheory.Flat.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective dimension and the closed fibre
 
-For a flat Noetherian local `A`-algebra `B`, a finite `B`-module that is flat over `A` inherits
-any projective dimension bound from its fibre over the prime below the maximal ideal of `B`
-(`TauCeti.hasProjectiveDimensionLE_of_flat_fiber`). In particular, when `A` is local and the
-closed fibre is regular, its Krull dimension bounds the projective dimension of every such
-module (`TauCeti.projectiveDimension_le_ringKrullDim_of_isRegularLocalRing_fiber`).
+For a flat Noetherian local $`A`-algebra $`B`, a finite $`B`-module that is flat over $`A` inherits
+any projective dimension bound from its fibre over the prime below the maximal ideal of $`B`
+({forward}`TauCeti.hasProjectiveDimensionLE_of_flat_fiber`). In particular, when $`A` is local and
+the closed fibre is regular, its Krull dimension bounds the projective dimension of every such
+module ({forward}`TauCeti.projectiveDimension_le_ringKrullDim_of_isRegularLocalRing_fiber`).
 -/
 
 public section
@@ -37,8 +40,9 @@ variable {A : Type u} {B : Type v} {N : Type w} [CommRing A] [CommRing B] [Algeb
 
 local notation "F" => B ⊗[A] Ideal.ResidueField (Ideal.comap (algebraMap A B) (maximalIdeal B))
 
-/-- For a flat algebra `B` that is Noetherian local, a finite `B`-module `N` flat over the base
-has projective dimension at most `n` if its fibre over the prime below `maximalIdeal B` does. -/
+/-- For a flat algebra {lean}`B` that is Noetherian local, a finite {lean}`B`-module {lean}`N` flat
+over the base has projective dimension at most {lean}`n` if its fibre over the prime below
+{lean}`maximalIdeal B` does. -/
 theorem hasProjectiveDimensionLE_of_flat_fiber {n : ℕ}
     (h : HasProjectiveDimensionLE (ModuleCat.of F (F ⊗[B] N)) n) :
     HasProjectiveDimensionLE (ModuleCat.of B N) n := by
@@ -76,10 +80,10 @@ theorem hasProjectiveDimensionLE_of_flat_fiber {n : ℕ}
       exact hasProjectiveDimensionLT_of_iso eIso.symm (n + 1)
     exact (f.hasProjectiveDimensionLE_succ_iff_ker hf n).mpr (ih hk)
 
-/-- Let `A` be local and `B` a Noetherian local algebra flat over `A`. If the closed fibre
-`B ⊗[A] (maximalIdeal A).ResidueField` is regular, its Krull dimension bounds the projective
-dimension over `B` of any finite `B`-module flat over `A`. Regularity makes the closed fibre
-nontrivial, so `algebraMap A B` is automatically local. -/
+/-- Let {lean}`A` be local and {lean}`B` a Noetherian local algebra flat over {lean}`A`. If the
+closed fibre {lean}`B ⊗[A] (maximalIdeal A).ResidueField` is regular, its Krull dimension bounds the
+projective dimension over {lean}`B` of any finite {lean}`B`-module flat over {lean}`A`. Regularity
+makes the closed fibre nontrivial, so {lean}`algebraMap A B` is automatically local. -/
 theorem projectiveDimension_le_ringKrullDim_of_isRegularLocalRing_fiber [IsLocalRing A]
     [IsRegularLocalRing (B ⊗[A] (maximalIdeal A).ResidueField)] :
     projectiveDimension (ModuleCat.of B N) ≤

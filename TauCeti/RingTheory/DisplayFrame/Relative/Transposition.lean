@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DisplayFrame.Relative.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposition of homomorphisms of windows
 
-Over an `O`-frame, transposition makes window duality contravariant and `O`-linear.
-The frame Frobenius fixes the image of `O` in `S`, so scalar multiples by elements of
-`O` commute with divided Frobenius even though arbitrary `S`-multiples need not.
+Over an $`O`-frame, transposition makes window duality contravariant and $`O`-linear.
+The frame Frobenius fixes the image of $`O` in $`S`, so scalar multiples by elements of
+$`O` commute with divided Frobenius even though arbitrary $`S`-multiples need not.
 
-`TauCeti.RelativeDisplayFrame.Window.Hom.dualEquiv` identifies the module of homomorphisms
+{forward}`TauCeti.RelativeDisplayFrame.Window.Hom.dualEquiv` identifies the module of homomorphisms
 with the module of homomorphisms between the dual windows in reverse order. Evaluation is
 natural and satisfies the duality triangle. In particular, a map to the dual window can
 be compared with its transpose on the original window, as required for polarizations.
@@ -80,7 +83,7 @@ noncomputable def dual (f : Hom W W') : Hom W'.dual W.dual where
   ext
   simp
 
-/-- Transposition is an `O`-linear equivalence on homomorphisms of windows. Its inverse
+/-- Transposition is an {lean}`O`-linear equivalence on homomorphisms of windows. Its inverse
 transposes again and transports along evaluation at the two ends. -/
 noncomputable def dualEquiv (W : F.Window P) (W' : F.Window P') :
     Hom W W' ≃ₗ[O] Hom W'.dual W.dual where

@@ -8,30 +8,34 @@ module
 public import TauCeti.RingTheory.FormalGroup.CoordinateChange.Lazard
 public import TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial
 
+set_option doc.verso true
+
 /-!
 # The grading of the strict coordinate-change ring
 
-The ring `Γ = L[b₁, b₂, …]` carries the combined homological grading: its coefficient ring has
-its Lazard grading and `bᵢ` has degree `2i`. In particular, the coefficients of `L` are not
-placed in degree zero. The inclusion `L → Γ` and the counit `Γ → L` preserve this grading.
+The ring $`\Gamma = L[b_1, b_2, \ldots]` carries the combined homological grading: its coefficient
+ring has its Lazard grading and $`b_i` has degree $`2i`. In particular, the coefficients of $`L` are
+not placed in degree zero. The inclusion $`L \to \Gamma` and the counit $`\Gamma \to L` preserve
+this grading.
 
-A homomorphism out of `Γ` preserves degrees exactly when its restriction to `L` does and the
-images of the `bᵢ` have degree `2i`. Applying the ungraded representing equivalence gives the
-graded universal property: graded maps out of `Γ` classify a graded commutative formal group
-law together with a strict coordinate whose coefficient of `Xⁿ` has degree `2(n - 1)`.
+A homomorphism out of $`\Gamma` preserves degrees exactly when its restriction to $`L` does and the
+images of the $`b_i` have degree $`2i`. Applying the ungraded representing equivalence gives the
+graded universal property: graded maps out of $`\Gamma` classify a graded commutative formal group
+law together with a strict coordinate whose coefficient of $`X^n` has degree $`2(n - 1)`.
 
 The construction transports the weighted polynomial grading along Lazard's polynomial
 isomorphism. The mapping criterion characterizes it independently of that presentation.
 The ring of composable pairs carries the analogous grading, with both families of coordinate
-variables in degree `2i`. Its mapping criterion tests the first factor and the variables of
+variables in degree $`2i`. Its mapping criterion tests the first factor and the variables of
 the second coordinate. This supplies the graded coefficient rings for strict formal-group
 isomorphisms and their composition. The counit is graded here; the coproduct is graded in
-`CoordinateChange.Coproduct`. The right unit and conjugation are graded in
-`CoordinateChange.Homogeneous`.
+{module -checked}`TauCeti.RingTheory.FormalGroup.CoordinateChange.Coproduct`.
+The right unit and conjugation are graded in
+the module TauCeti.RingTheory.FormalGroup.CoordinateChange.Homogeneous.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -52,14 +56,14 @@ private theorem coordinatePolynomialEquiv_X (i : ℕ+ ⊕ ℕ+) :
     coordinatePolynomialEquiv (X i) = Sum.elim X (fun j ↦ C (generator j)) i := by
   cases i <;> simp [coordinatePolynomialEquiv, mapAlgEquiv_apply]
 
-/-- The combined homological grading on `L[b₁, b₂, …]`, with `|bᵢ| = 2i` and with the existing
-Lazard grading on the coefficient ring. -/
+/-- The combined homological grading on $`L[b_1, b_2, \ldots]`, with $`|b_i| = 2i` and with the
+existing Lazard grading on the coefficient ring. -/
 def coordinateGrading (n : ℕ) : Submodule ℤ (MvPolynomial ℕ+ LazardRing) :=
   (weightedHomogeneousSubmodule ℤ (Sum.elim (fun i : ℕ+ ↦ 2 * (i : ℕ))
     (fun i : ℕ+ ↦ 2 * (i : ℕ))) n).map coordinatePolynomialEquiv.toLinearMap
 
 /-- A homogeneous element of the coordinate-change ring is represented by a weighted homogeneous
-polynomial in the coordinate variables and Lazard generators, both of degree `2i`. -/
+polynomial in the coordinate variables and Lazard generators, both of degree $`2i`. -/
 private theorem mem_coordinateGrading_iff {n : ℕ} {x : MvPolynomial ℕ+ LazardRing} :
     x ∈ coordinateGrading n ↔ ∃ p : MvPolynomial (ℕ+ ⊕ ℕ+) ℤ,
       p.IsWeightedHomogeneous (Sum.elim (fun i : ℕ+ ↦ 2 * (i : ℕ))
@@ -72,7 +76,7 @@ private theorem coordinatePolynomialEquiv_apply (p : MvPolynomial (ℕ+ ⊕ ℕ+
     DFunLike.congr_fun (aeval_unique coordinatePolynomialEquiv.toAlgHom) p
 
 /-- A homogeneous element is a weighted homogeneous polynomial in the coordinate variables
-`bᵢ` and the included Lazard generators `xᵢ`, both of degree `2i`. -/
+$`b_i` and the included Lazard generators $`x_i`, both of degree $`2i`. -/
 theorem mem_coordinateGrading_iff_aeval {n : ℕ} {x : MvPolynomial ℕ+ LazardRing} :
     x ∈ coordinateGrading n ↔ ∃ p : MvPolynomial (ℕ+ ⊕ ℕ+) ℤ,
       p.IsWeightedHomogeneous (Sum.elim (fun i : ℕ+ ↦ 2 * (i : ℕ))
@@ -93,7 +97,7 @@ theorem isInternal_coordinateGrading : DirectSum.IsInternal coordinateGrading :=
 /-- The combined grading is an algebra grading over the integers. -/
 instance : GradedAlgebra coordinateGrading := isInternal_coordinateGrading.gradedAlgebra
 
-/-- The coordinate generator `bᵢ` has homological degree `2i`. -/
+/-- The coordinate generator $`b_i` has homological degree $`2i`. -/
 @[simp]
 theorem X_mem_coordinateGrading (i : ℕ+) : X i ∈ coordinateGrading (2 * (i : ℕ)) := by
   exact mem_coordinateGrading_iff.mpr ⟨X (.inl i), isWeightedHomogeneous_X _ _ _,
@@ -114,7 +118,7 @@ theorem C_mem_coordinateGrading {n : ℕ} {x : LazardRing} (hx : x ∈ grading n
       simp [coordinatePolynomialEquiv_X]
     exact DFunLike.congr_fun he p
 
-/-- A map from the coordinate-change ring is graded if and only if its restriction to `L` is
+/-- A map from the coordinate-change ring is graded if and only if its restriction to $`L` is
 graded and its coordinate coefficients have the prescribed degrees. The target grading may
 also be a grading by subgroups rather than submodules. -/
 theorem coordinateGrading_map_mem_iff {A σ ι : Type*} [CommRing A] [SetLike σ A]
@@ -155,7 +159,7 @@ variable {A σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   {𝒜 : ℕ → σ} [SetLike.GradedMonoid 𝒜]
 
 /-- A classifying map preserves degrees exactly when its formal group coefficients and strict
-coordinate coefficients have the homological degrees `2(i + j - 1)` and `2i`, respectively.
+coordinate coefficients have the homological degrees $`2(i + j - 1)` and $`2i`, respectively.
 An additive map on degrees permits homological or cohomological regrading in the target. -/
 theorem coordinateChangeLift_mem_iff {ι : Type*} [AddCommMonoid ι] (ℬ : ι → σ)
     [SetLike.GradedMonoid ℬ] (e : ℕ →+ ι)
@@ -167,7 +171,7 @@ theorem coordinateChangeLift_mem_iff {ι : Type*} [AddCommMonoid ι] (ℬ : ι �
   rw [coordinateGrading_map_mem_iff ℬ e]
   simp only [coordinateChangeLift_C, coordinateChangeLift_X, lift_mem_iff e p.1]
 
-/-- The graded universal property of `L[b₁, b₂, …]`: graded classifying maps correspond to
+/-- The graded universal property of $`L[b_1, b_2, \ldots]`: graded classifying maps correspond to
 commutative graded formal group laws equipped with strict graded coordinates. -/
 def gradedCoordinateChangeLift :
     {p : {F : FormalGroup A // F.IsComm} × (FormalCoordinate.linearCoeff (R := A)).ker //
@@ -225,8 +229,8 @@ private abbrev coordinateTensorWeight : ℕ+ ⊕ (ℕ+ ⊕ ℕ+) → ℕ :=
     (Sum.elim (fun i : ℕ+ ↦ 2 * (i : ℕ)) (fun i : ℕ+ ↦ 2 * (i : ℕ)))
 
 /-- The combined homological grading on the ring of composable strict coordinate changes
-`Γ ⊗_L Γ = L[b₁,b₂,…][b₁',b₂',…]`. Both families of coordinate variables have degree `2i`,
-and the coefficient ring retains its Lazard grading. -/
+$`\Gamma \otimes_L \Gamma = L[b_1, b_2, \ldots][b_1', b_2', \ldots]`. Both families of coordinate
+variables have degree $`2i`, and the coefficient ring retains its Lazard grading. -/
 def coordinateTensorGrading (n : ℕ) :
     Submodule ℤ (MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing)) :=
   (weightedHomogeneousSubmodule ℤ coordinateTensorWeight n).map
@@ -252,7 +256,7 @@ theorem isInternal_coordinateTensorGrading : DirectSum.IsInternal coordinateTens
 instance : GradedAlgebra coordinateTensorGrading :=
   isInternal_coordinateTensorGrading.gradedAlgebra
 
-/-- The second coordinate variable has homological degree `2i`. -/
+/-- The second coordinate variable has homological degree $`2i`. -/
 @[simp]
 theorem X_mem_coordinateTensorGrading (i : ℕ+) :
     X i ∈ coordinateTensorGrading (2 * (i : ℕ)) :=
@@ -284,7 +288,7 @@ private theorem coordinateTensorPolynomialEquiv_apply
 
 -- The public statement spells out the weights because `coordinateTensorWeight` is private.
 /-- A homogeneous element of the ring of composable pairs is a weighted homogeneous polynomial
-in the two families of coordinate variables and the Lazard generators, all of degree `2i`. -/
+in the two families of coordinate variables and the Lazard generators, all of degree $`2i`. -/
 theorem mem_coordinateTensorGrading_iff_aeval {n : ℕ}
     {x : MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing)} :
     x ∈ coordinateTensorGrading n ↔ ∃ p : MvPolynomial (ℕ+ ⊕ (ℕ+ ⊕ ℕ+)) ℤ,
@@ -294,7 +298,7 @@ theorem mem_coordinateTensorGrading_iff_aeval {n : ℕ}
   simp only [mem_coordinateTensorGrading_iff, coordinateTensorPolynomialEquiv_apply]
 
 /-- A ring map on composable pairs preserves degrees exactly when its restriction to the
-first factor does and its second coordinate coefficients have degrees `2i`. -/
+first factor does and its second coordinate coefficients have degrees $`2i`. -/
 theorem coordinateTensorGrading_map_mem_iff {A σ ι : Type*} [CommRing A] [SetLike σ A]
     [AddSubgroupClass σ A] [AddCommMonoid ι] (𝒜 : ι → σ) [SetLike.GradedMonoid 𝒜]
     (e : ℕ →+ ι) (f : MvPolynomial ℕ+ (MvPolynomial ℕ+ LazardRing) →+* A) :

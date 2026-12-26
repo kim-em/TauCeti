@@ -12,30 +12,33 @@ import Mathlib.RingTheory.PrincipalIdealDomain
 import TauCeti.RingTheory.Etale.IndEtale.Normal
 import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.Valuation.ValuationRing.Criterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation rings along ind-étale maps
 
-Let `R` be a valuation ring. Every local ring that is ind-étale over `R` is again a valuation ring.
-In particular the henselization of a valuation ring is a valuation ring
-(`TauCeti.Henselization.valuationRing_algebra`), which is the ring of integers of the
-henselization of a valued field. The étale counterpart is
-`TauCeti.Algebra.Etale.valuationRing_localization_atPrime`.
+Let $`R` be a valuation ring. Every local ring that is ind-étale over $`R` is again a valuation
+ring. In particular the henselization of a valuation ring is a valuation ring
+({name (scope := "TauCeti.RingTheory.Henselization.ValuationRing")}`TauCeti.Henselization.valuationRing_algebra`),
+which is the ring of integers of the henselization of a valued field. The étale counterpart is
+{name (scope := "TauCeti.RingTheory.Etale.ValuationRing")}`TauCeti.Algebra.Etale.valuationRing_localization_atPrime`.
 
-The statement comes from a criterion (`ValuationRing.of_isAlgebraic`): an integrally closed local
-domain into which `R` maps injectively, and which is algebraic over `R`, is a valuation ring. A
-local ring ind-étale over `R` is an integrally closed domain because a valuation ring is integrally
-closed and normality ascends along ind-étale maps
-(`TauCeti.Algebra.IndEtale.isIntegrallyClosed_of_isLocalRing`). It is algebraic over `R` because
-étale algebras are quasi-finite (`TauCeti.Algebra.IndEtale.isAlgebraic`), and `R` maps into it
-injectively because it is flat over the domain `R` and nonzero.
+The statement comes from a criterion ({name}`ValuationRing.of_isAlgebraic`): an integrally closed
+local domain into which $`R` maps injectively, and which is algebraic over $`R`, is a valuation
+ring. A local ring ind-étale over $`R` is an integrally closed domain because a valuation ring is
+integrally closed and normality ascends along ind-étale maps
+({name}`TauCeti.Algebra.IndEtale.isIntegrallyClosed_of_isLocalRing`). It is algebraic over $`R`
+because étale algebras are quasi-finite ({name}`TauCeti.Algebra.IndEtale.isAlgebraic`), and $`R`
+maps into it injectively because it is flat over the domain $`R` and nonzero.
 
-The value group is not compared with that of `R` here.
+The value group is not compared with that of $`R` here.
 
 ## Main results
 
-* `TauCeti.Algebra.IndEtale.valuationRing_of_isLocalRing`: a local ring ind-étale over a valuation
-  ring is a valuation ring.
+* {forward}`TauCeti.Algebra.IndEtale.valuationRing_of_isLocalRing`: a local ring ind-étale over a
+  valuation ring is a valuation ring.
 
 ## References
 
@@ -53,9 +56,9 @@ variable (R S : Type u) [CommRing R] [IsDomain R] [ValuationRing R] [CommRing S]
   [IsDomain S] [Algebra R S] [IndEtale R S]
 
 include R in
-/-- **Local rings ind-étale over a valuation ring are valuation rings.** Let `R` be a valuation
-ring and `S` a local ring that is ind-étale over `R`. Then `S` is a valuation ring. It is a domain
-by `TauCeti.Algebra.IndEtale.isDomain_of_isLocalRing`. -/
+/-- *Local rings ind-étale over a valuation ring are valuation rings.* Let {lean}`R` be a valuation
+ring and {lean}`S` a local ring that is ind-étale over {lean}`R`. Then {lean}`S` is a valuation
+ring. It is a domain by {name}`TauCeti.Algebra.IndEtale.isDomain_of_isLocalRing`. -/
 @[stacks 0ASK "valuation ring part, for local rings ind-étale over a valuation ring"]
 theorem valuationRing_of_isLocalRing : ValuationRing S :=
   have := isIntegrallyClosed_of_isLocalRing R S

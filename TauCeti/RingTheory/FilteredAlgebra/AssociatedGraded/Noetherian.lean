@@ -10,38 +10,42 @@ public import Mathlib.RingTheory.Noetherian.Defs
 public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
 public import TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Basic
 import Mathlib.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete filtrations with a noetherian associated graded ring
 
-Let `F` be a decreasing ideal filtration of a possibly noncommutative ring `A` which is complete
-and separated (`TauCeti.IsCompleteFiltration`): `⋂ₙ Fⁿ = 0`, and every sequence whose successive
-differences lie in `F⁰, F¹, F², …` converges. If the associated graded ring `gr A` is left
-noetherian, then so is `A`. No hypothesis such as `F¹ ⊆ Jac(A)` is needed; it follows from
-completeness.
+Let $`F` be a decreasing ideal filtration of a possibly noncommutative ring $`A` which is complete
+and separated ({name}`TauCeti.IsCompleteFiltration`): $`\bigcap_n F^n = 0`, and every sequence whose
+successive differences lie in $`F^0, F^1, F^2, \ldots` converges. If the associated graded ring
+$`\operatorname{gr}(A)` is left noetherian, then so is $`A`. No hypothesis such as
+$`F^1 \subseteq \operatorname{Jac}(A)` is needed; it follows from completeness.
 
-The proof lifts generators. For a left ideal `J` of `A`, the principal symbols of elements of `J`
-span a left ideal of `gr A`, which is finitely generated, by symbols of finitely many `gᵢ ∈ J` of
-orders `dᵢ`. The symbol of any `x ∈ J ∩ Fⁿ` is then a combination of the symbols of the `gᵢ`;
-reading off its degree-`n` component gives `aᵢ ∈ Fⁿ⁻ᵈⁱ` with `x - ∑ aᵢ gᵢ ∈ J ∩ Fⁿ⁺¹`. Repeating
-this on the error produces coefficient series which converge by completeness, and their limits
-`cᵢ` satisfy `x - ∑ cᵢ gᵢ ∈ ⋂ₙ Fⁿ = 0`. Hence the `gᵢ` generate `J`.
+The proof lifts generators. For a left ideal $`J` of $`A`, the principal symbols of elements of $`J`
+span a left ideal of $`\operatorname{gr}(A)`, which is finitely generated, by symbols of finitely
+many $`g_i \in J` of orders $`d_i`. The symbol of any $`x \in J \cap F^n` is then a combination of
+the symbols of the $`g_i`; reading off its degree-$`n` component gives $`a_i \in F^{n-di}` with
+$`x - \sum a_i g_i \in J \cap F^{n+1}`. Repeating this on the error produces coefficient series
+which converge by completeness, and their limits $`c_i` satisfy
+$`x - \sum c_i g_i \in \bigcap_n F^n = 0`. Hence the $`g_i` generate $`J`.
 
-This is the noetherian half of the transfer from graded to filtered rings used for Iwasawa
-algebras of compact `p`-adic analytic groups, whose associated graded rings for suitable
-filtrations are polynomial rings or their skew analogues. The right-sided statement, for the
-opposite ring, is in `TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Opposite`.
+This is the noetherian half of the transfer from graded to filtered rings used for Iwasawa algebras
+of compact $`p`-adic analytic groups, whose associated graded rings for suitable filtrations are
+polynomial rings or their skew analogues. The right-sided statement, for the opposite ring, is in
+{module -checked}`TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Opposite`.
 
 ## Main results
 
-* `TauCeti.AlgFiltration.isNoetherianRing_of_isNoetherianRing_associatedGraded`: a complete
+* {forward}`TauCeti.AlgFiltration.isNoetherianRing_of_isNoetherianRing_associatedGraded`: a complete
   separated filtered ring with left noetherian associated graded ring is left noetherian.
 
 ## References
 
-* P. Schneider and J. Teitelbaum, *Algebras of `p`-adic distributions and admissible
+* P. Schneider and J. Teitelbaum, *Algebras of $`p`-adic distributions and admissible
   representations*, Invent. Math. 153 (2003), Proposition 1.1 and Lemma 1.4.
-* J.-E. Björk, *Filtered Noetherian rings*, in *Noetherian rings and their applications*, Math.
+* J.-E. Björk, _Filtered Noetherian rings_, in _Noetherian rings and their applications_, Math.
   Surveys Monogr. 24 (1987).
 -/
 
@@ -53,8 +57,8 @@ namespace TauCeti.AlgFiltration
 
 variable {A : Type*} [Ring A] {F : AlgFiltration A}
 
-/-- The degree-`n` component of `c * σ(g)`, for the symbol `σ(g)` of some `g ∈ Fᵈ`, is the class
-of `a * g` for some `a ∈ Fⁿ⁻ᵈ`. -/
+/-- The degree-{lean}`n` component of $`c \cdot \sigma(g)`, for the symbol $`\sigma(g)` of some
+$`g \in F^d`, is the class of $`a \cdot g` for some $`a \in F^{n-d}`. -/
 private theorem exists_mul_of_apply (c : F.AssociatedGraded) {d : ℕ} (g : F.ideal d) (n : ℕ) :
     ∃ a ∈ F.ideal (n - d), ∃ h : a * g ∈ F.ideal n,
       (c * DirectSum.of F.GradedPiece d (g : F.GradedPiece d)) n =
@@ -79,8 +83,9 @@ private theorem exists_mul_of_apply (c : F.AssociatedGraded) {d : ℕ} (g : F.id
     rw [add_mul, DirectSum.add_apply, e, e', ← QuotientAddGroup.mk_add]
     exact congrArg _ (Subtype.ext (add_mul a a' g).symm)
 
-/-- If the symbol of `x ∈ Fⁿ` lies in the left ideal of `gr A` spanned by the symbols of finitely
-many `gᵢ ∈ Fᵈⁱ`, then `x ≡ ∑ aᵢ gᵢ` modulo `Fⁿ⁺¹` for some `aᵢ ∈ Fⁿ⁻ᵈⁱ`. -/
+/-- If the symbol of $`x \in F^n` lies in the left ideal of $`\operatorname{gr}(A)` spanned by the
+symbols of finitely many $`g_i \in F^{di}`, then $`x \equiv \sum a_i g_i` modulo $`F^{n+1}` for some
+$`a_i \in F^{n-di}`. -/
 private theorem exists_sub_sum_mul_mem_succ {ι : Type*} [Fintype ι] {d : ι → ℕ}
     (g : ∀ i, F.ideal (d i)) {n : ℕ} (x : F.ideal n)
     (hx : DirectSum.of F.GradedPiece n (x : F.GradedPiece n) ∈ Submodule.span F.AssociatedGraded
@@ -96,8 +101,9 @@ private theorem exists_sub_sum_mul_mem_succ {ι : Type*} [Fintype ι] {d : ι �
     exact sum_congr rfl fun i _ => e i
   simpa using (gradedPiece_mk_eq_mk_iff _ _).1 hsum
 
-/-- In a complete separated filtered ring, if every `x ∈ J ∩ Fⁿ` is congruent modulo `Fⁿ⁺¹` to a
-combination `∑ aᵢ gᵢ` of elements `gᵢ ∈ J ∩ Fᵈⁱ` with `aᵢ ∈ Fⁿ⁻ᵈⁱ`, then the `gᵢ` generate `J`. -/
+/-- In a complete separated filtered ring, if every $`x \in J \cap F^n` is congruent modulo
+$`F^{n+1}` to a combination $`\sum a_i g_i` of elements $`g_i \in J \cap F^{di}` with
+$`a_i \in F^{n-di}`, then the $`g_i` generate {lean}`J`. -/
 private theorem le_span_range (hF : IsCompleteFiltration F.ideal) {ι : Type*} [Fintype ι]
     {J : Submodule A A} {d : ι → ℕ} {g : ι → A} (hg : ∀ i, g i ∈ J)
     (hgd : ∀ i, g i ∈ F.ideal (d i))

@@ -12,36 +12,41 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Flat.Equalizer
 import TauCeti.Algebra.Exact.LiftCancel
 import TauCeti.RingTheory.Flat.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal exactness of a matrix factorization
 
-Let `S` be a commutative ring, `F ∈ S` a nonzerodivisor and `Φ Ψ` square matrices over `S` with
-`Ψ * Φ = Φ * Ψ = F • 1`, a matrix factorization of `F`. Over `R = S ⧸ (F)` the two reductions
-`Φ_R`, `Ψ_R` compose to zero in both orders, and the two-periodic complex
-`⋯ → Rⁿ --Ψ_R--> Rⁿ --Φ_R--> Rⁿ --Ψ_R--> ⋯` is exact (Eisenbud). Here we prove more: if `S` and
-`R` are algebras over a commutative ring `A` and `R` is flat over `A`, the complex stays exact
-after tensoring over `A` with an arbitrary `A`-module `N`, flat or not.
+Let $`S` be a commutative ring, $`F \in S` a nonzerodivisor and $`\Phi \Psi` square matrices over
+$`S` with $`\Psi \cdot \Phi = \Phi \cdot \Psi = F \cdot 1`, a matrix factorization of $`F`. Over
+$`R = S / (F)` the two reductions $`\Phi_R`, $`\Psi_R` compose to zero in both orders, and the
+two-periodic complex $`\cdots \to R^n --\Psi_R-\to R^n --\Phi_R-\to R^n --\Psi_R-\to \cdots` is
+exact (Eisenbud). Here we prove more: if $`S` and $`R` are algebras over a commutative ring $`A` and
+$`R` is flat over $`A`, the complex stays exact after tensoring over $`A` with an arbitrary
+$`A`-module $`N`, flat or not.
 
-The argument lifts and cancels. A vector `x` of `Rⁿ ⊗[A] N` killed by `Φ_R` lifts to `Sⁿ ⊗[A] N`,
-where `Φ x` becomes `F • z` for some `z`. Then `F • x = Ψ Φ x = F • Ψ z`. Multiplication by `F`
-stays injective on `Sⁿ ⊗[A] N` because its cokernel `Rⁿ` is `A`-flat, so `x = Ψ z` and the
-class of `x` is the image of the class of `z` under `Ψ_R`.
+The argument lifts and cancels. A vector $`x` of $`R^n \otimes_{A} N` killed by $`\Phi_R` lifts to
+$`S^n \otimes_{A} N`, where $`\Phi x` becomes $`F \cdot z` for some $`z`. Then
+$`F \cdot x = \Psi \Phi x = F \cdot \Psi z`. Multiplication by $`F` stays injective on
+$`S^n \otimes_{A} N` because its cokernel $`R^n` is $`A`-flat, so $`x = \Psi z` and the class of
+$`x` is the image of the class of $`z` under $`\Psi_R`.
 
 This is the algebra behind Knudsen's presentation of the ideal of a section through a node and
-of its dual: there `S = A[Y][X]`, `F = q(X, Y) - q(s, t)` is monic in `X`, and `R = S ⧸ (F)`
-is free over `A`.
+of its dual: there $`S = A[Y][X]`, $`F = q(X, Y) - q(s, t)` is monic in $`X`, and $`R = S / (F)`
+is free over $`A`.
 
 ## Main results
 
-* `Matrix.exact_rTensor_mulVecLin_map_of_mul_eq_smul_one`: the reduced complex stays exact after
-  tensoring over `A` with any `A`-module.
+* {forward}`Matrix.exact_rTensor_mulVecLin_map_of_mul_eq_smul_one`: the reduced complex stays exact
+  after tensoring over $`A` with any $`A`-module.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
   representations*, Trans. Amer. Math. Soc. 260 (1980), 35–64, §5.
-* F. F. Knudsen, *A closer look at the stacks of stable pointed curves*, arXiv:1106.1588v2
+* F. F. Knudsen, _A closer look at the stacks of stable pointed curves_, arXiv:1106.1588v2
   (2012), §3, Key Example and the proof of Proposition 3.1.
 -/
 
@@ -54,10 +59,12 @@ namespace Matrix
 variable {A S R : Type*} [CommRing A] [CommRing S] [CommRing R] [Algebra A S] [Algebra A R]
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Universal exactness of a matrix factorization.** Let `Ψ * Φ = Φ * Ψ = F • 1` be a matrix
-factorization of a nonzerodivisor `F` of `S`, and `π : S → R` a surjection of `A`-algebras with
-kernel `(F)` and `R` flat over `A`. Then for every `A`-module `N`, the reductions of `Ψ` and `Φ`
-form an exact sequence `Rⁿ ⊗[A] N → Rⁿ ⊗[A] N → Rⁿ ⊗[A] N`. -/
+/-- *Universal exactness of a matrix factorization.* Let
+$`\Psi \cdot \Phi = \Phi \cdot \Psi = F \cdot 1` be a matrix factorization of a nonzerodivisor
+{lean}`F` of {lean}`S`, and $`\pi : S \to R` a surjection of {lean}`A`-algebras with kernel $`(F)`
+and {lean}`R` flat over {lean}`A`. Then for every {lean}`A`-module {lean}`N`, the reductions of
+{lean}`Ψ` and {lean}`Φ` form an exact sequence
+$`R^n \otimes_{A} N \to R^n \otimes_{A} N \to R^n \otimes_{A} N`. -/
 theorem exact_rTensor_mulVecLin_map_of_mul_eq_smul_one (Φ Ψ : Matrix n n S) {F : S}
     (π : S →ₐ[A] R) (hπ : Function.Surjective π) (hker : RingHom.ker (π : S →+* R) = Ideal.span {F})
     (hF : IsSMulRegular S F) [Module.Flat A R] (hΨΦ : Ψ * Φ = F • 1) (hΦΨ : Φ * Ψ = F • 1)

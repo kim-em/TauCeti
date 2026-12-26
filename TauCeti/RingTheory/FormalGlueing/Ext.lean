@@ -16,11 +16,13 @@ public import TauCeti.Algebra.Module.Torsion.Presentation
 import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import Mathlib.Algebra.Category.ModuleCat.Products
 
+set_option doc.verso true
+
 /-!
 # Ext comparison under formal base change for ideal-power torsion modules
 
-Let `R → S` be flat and induce an isomorphism `R/I → S/IS`, with `I` finitely generated.
-Scalar extension is injective on `Ext¹_R(M, N)` when `M` is `I`-power torsion.
+Let $`R \to S` be flat and induce an isomorphism $`R/I \to S/IS`, with $`I` finitely generated.
+Scalar extension is injective on $`\operatorname{Ext}^1_R(M, N)` when $`M` is $`I`-power torsion.
 Thus an extension with ideal-power torsion quotient splits if its scalar extension splits.
 Neither faithful flatness nor a finiteness assumption on the modules is needed.
 
@@ -28,22 +30,24 @@ This is the injectivity part of the extension comparison in formal glueing.
 It follows from the Hom comparison for torsion sources: a section after base change descends, and
 the section identity can be checked after base change.
 
-Surjectivity on Ext¹ from arbitrary `I`-power torsion modules reduces to surjectivity from
-the cyclic quotients `R/Iⁿ`. The cyclic presentation `⨁ R/I^{n_i} → M` has torsion kernel, so Hom
-from that kernel descends and Ext¹ from it is detected. No finite generation of the source
+Surjectivity on Ext¹ from arbitrary $`I`-power torsion modules reduces to surjectivity from the
+cyclic quotients $`R/I^n`. The cyclic presentation $`\bigoplus R/I^{n_i} \to M` has torsion kernel,
+so Hom from that kernel descends and Ext¹ from it is detected. No finite generation of the source
 module or Noetherianity of the ring is required. The presentation is supplied by
-`Ideal.primaryComponent_eq_top_iff_exists_surjective_directSum_quotient_pow`; the reduction
-uses `Functor.mapExt_one_surjective_of_coproduct` and
-`Functor.mapExt_one_surjective_of_shortExact`.
+{name}`Ideal.primaryComponent_eq_top_iff_exists_surjective_directSum_quotient_pow`; the reduction
+uses
+{name (full := CategoryTheory.Functor.mapExt_one_surjective_of_coproduct)}`Functor.mapExt_one_surjective_of_coproduct`
+and
+{name (full := CategoryTheory.Functor.mapExt_one_surjective_of_shortExact)}`Functor.mapExt_one_surjective_of_shortExact`.
 
-If instead the coefficient module `N` is `I`-power torsion, scalar extension is bijective
-on `Extⁿ_R(M, N)` in every degree, with no restriction on `M` and no finite-generation
-hypothesis on `I`. This supplies the torsion-coefficient case of the degree-one
-extension comparison. The adjunction between extension and restriction of scalars
-identifies this comparison with transport along `N → S ⊗[R] N`, which is an isomorphism
-by `TauCeti.tensorProduct_mk_bijective_of_primaryComponent_eq_top`. In particular,
-comparison in degrees one and two is available for the long exact sequence associated
-to the torsion submodule of a general coefficient module.
+If instead the coefficient module $`N` is $`I`-power torsion, scalar extension is bijective on
+$`\operatorname{Ext}^n_R(M, N)` in every degree, with no restriction on $`M` and no
+finite-generation hypothesis on $`I`. This supplies the torsion-coefficient case of the degree-one
+extension comparison. The adjunction between extension and restriction of scalars identifies this
+comparison with transport along $`N \to S \otimes_{R} N`, which is an isomorphism by
+{name}`TauCeti.tensorProduct_mk_bijective_of_primaryComponent_eq_top`. In particular, comparison in
+degrees one and two is available for the long exact sequence associated to the torsion submodule of
+a general coefficient module.
 
 ## References
 
@@ -63,8 +67,8 @@ namespace RingHom
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- For a flat ring map inducing `R/I ≅ S/IS` with finitely generated `I`, morphisms from
-an `I`-power torsion module descend along scalar extension. -/
+/-- For a flat ring map inducing $`R/I \cong S/IS` with finitely generated {lean}`I`, morphisms from
+an {lean}`I`-power torsion module descend along scalar extension. -/
 theorem extendScalars_map_surjective_of_primaryComponent_eq_top (f : R →+* S) (hf : f.Flat)
     (I : Ideal R) (hIfg : I.FG)
     (hI : Function.Bijective (Ideal.quotientMap (I.map f) f Ideal.le_comap_map))
@@ -83,8 +87,9 @@ theorem extendScalars_map_surjective_of_primaryComponent_eq_top (f : R →+* S) 
     (S := S) hI hIfg (N := N) hM).2 g.hom
   exact ⟨ModuleCat.ofHom t, (hmap t).trans (ModuleCat.hom_ext ht)⟩
 
-/-- A flat ring map inducing `R/I ≅ S/IS` detects degree-one extension classes with
-`I`-power torsion source, for finitely generated `I`. No faithful flatness is required. -/
+/-- A flat ring map inducing $`R/I \cong S/IS` detects degree-one extension classes with
+{lean}`I`-power torsion source, for finitely generated {lean}`I`. No faithful flatness is required.
+-/
 @[stacks 05EG "injectivity of the degree-one extension comparison"]
 theorem mapExt_one_injective_of_primaryComponent_eq_top (f : R →+* S) (hf : f.Flat)
     (I : Ideal R) (hIfg : I.FG)
@@ -104,9 +109,10 @@ theorem mapExt_one_injective_of_primaryComponent_eq_top (f : R →+* S) (hf : f.
     ext m
     exact congrArg (fun k ↦ k ((1 : S) ⊗ₜ m)) hab
 
-/-- For a flat ring map `f : R → S` inducing `R/I ≅ S/IS`, with `I` finitely generated,
-to descend extensions with arbitrary `I`-power torsion source it suffices to descend extensions
-with source `R/Iⁿ` for every `n`. The source and coefficient modules need not be finite. -/
+/-- For a flat ring map $`f : R \to S` inducing $`R/I \cong S/IS`, with {lean}`I` finitely
+generated, to descend extensions with arbitrary {lean}`I`-power torsion source it suffices to
+descend extensions with source $`R/I^n` for every $`n`. The source and coefficient modules need not
+be finite. -/
 @[stacks 05EG "reduction of surjectivity to cyclic quotients"]
 theorem mapExt_one_surjective_of_quotient_pow (f : R →+* S) (hf : f.Flat)
     (I : Ideal R) (hIfg : I.FG)
@@ -137,8 +143,8 @@ theorem mapExt_one_surjective_of_quotient_pow (f : R →+* S) (hf : f.Flat)
       (ModuleCat.coproductCoconeIsColimit
         (fun i : ι ↦ ModuleCat.of R (R ⧸ I ^ n i))) N (fun i ↦ hcyclic (n i))
 
-/-- A flat ring map inducing `R/I ≅ S/IS` preserves all Ext groups with `I`-power
-torsion coefficients. The source module is arbitrary, and `I` need not be finitely generated. -/
+/-- A flat ring map inducing $`R/I \cong S/IS` preserves all Ext groups with {lean}`I`-power torsion
+coefficients. The source module is arbitrary, and {lean}`I` need not be finitely generated. -/
 @[stacks 05EG "the torsion-coefficient case, in every degree"]
 theorem mapExt_bijective_of_primaryComponent_eq_top_right (f : R →+* S) (hf : f.Flat)
     (I : Ideal R)

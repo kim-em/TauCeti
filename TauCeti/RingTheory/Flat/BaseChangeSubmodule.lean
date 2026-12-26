@@ -10,29 +10,36 @@ public import Mathlib.RingTheory.Flat.Equalizer
 public import Mathlib.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Support.BaseChange
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules are determined by a jointly faithful family of flat scalar extensions
 
-Let `R` be a commutative ring and `M` an `R`-module. Mathlib shows that a single faithfully flat
-`R`-algebra `A` reflects the order of submodules of `M` through `Submodule.baseChange A`. Here the
-single algebra is replaced by a family `A i` of flat `R`-algebras that is jointly faithful: every
-proper ideal `I` of `R` has a proper extension `I A i` for some `i`. No member needs to be
-faithfully flat over `R`. The result is used to compare two submodules, or two subalgebras, by
-comparing their scalar extensions locally. For the completions of a Dedekind domain this gives
-`TauCeti.le_iff_forall_baseChange_adicCompletionIntegers_le`.
+Let $`R` be a commutative ring and $`M` an $`R`-module. Mathlib shows that a single faithfully flat
+$`R`-algebra $`A` reflects the order of submodules of $`M` through {name}`Submodule.baseChange`
+along $`A`. Here the single algebra is replaced by a family $`A(i)` of flat $`R`-algebras that is
+jointly faithful: every proper ideal $`I` of $`R` has a proper extension $`I A(i)` for some $`i`. No
+member needs to be faithfully flat over $`R`. The result is used to compare two submodules, or two
+subalgebras, by comparing their scalar extensions locally. For the completions of a Dedekind domain
+this gives
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.FaithfullyFlat")}`TauCeti.le_iff_forall_baseChange_adicCompletionIntegers_le`.
 
 ## Main results
 
-* `Submodule.mem_of_forall_one_tmul_mem_baseChange`: an element `x` lies in a submodule `p` as soon
-  as `1 ⊗ x` lies in `p.baseChange (A i)` for every `i`.
-* `Submodule.le_of_forall_baseChange_le`: containment of submodules is detected by the family.
-* `Submodule.eq_of_forall_baseChange_eq`: equality of submodules is detected by the family.
-* `Subalgebra.eq_of_forall_baseChange_eq`: equality of subalgebras is detected by the family.
+* {forward}`Submodule.mem_of_forall_one_tmul_mem_baseChange`: an element $`x` lies in a submodule
+  $`p` as soon as $`1 \otimes x` lies in {name}`Submodule.baseChange` of $`p` to $`A(i)` for every
+  $`i`.
+* {forward}`Submodule.le_of_forall_baseChange_le`: containment of submodules is detected by the
+  family.
+* {forward}`Submodule.eq_of_forall_baseChange_eq`: equality of submodules is detected by the family.
+* {forward}`Subalgebra.eq_of_forall_baseChange_eq`: equality of subalgebras is detected by the
+  family.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra, Chapters 1-7*, 1989, Chapter I, §2 and §3 (flat and
+* N. Bourbaki, _Commutative Algebra, Chapters 1-7_, 1989, Chapter I, §2 and §3 (flat and
   faithfully flat modules).
 -/
 
@@ -45,9 +52,9 @@ namespace Submodule
 variable {R M ι : Type*} [CommRing R] [AddCommGroup M] [Module R M] (A : ι → Type*)
   [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)] [∀ i, Module.Flat R (A i)]
 
-/-- An element `x` of an `R`-module lies in a submodule `p` if `1 ⊗ x` lies in the scalar extension
-of `p` to `A i` for every `i`, where the flat `R`-algebras `A i` are such that every proper ideal
-of `R` has a proper extension to some `A i`. -/
+/-- An element {lean}`x` of an {lean}`R`-module lies in a submodule {lean}`p` if $`1 \otimes x` lies
+in the scalar extension of {lean}`p` to $`A(i)` for every $`i`, where the flat {lean}`R`-algebras
+$`A(i)` are such that every proper ideal of {lean}`R` has a proper extension to some $`A(i)`. -/
 theorem mem_of_forall_one_tmul_mem_baseChange
     (hA : ∀ I : Ideal R, I ≠ ⊤ → ∃ i, I.map (algebraMap R (A i)) ≠ ⊤)
     {p : Submodule R M} {x : M} (h : ∀ i, (1 : A i) ⊗ₜ[R] x ∈ p.baseChange (A i)) : x ∈ p := by
@@ -80,8 +87,8 @@ namespace Subalgebra
 variable {R S ι : Type*} [CommRing R] [Ring S] [Algebra R S] (A : ι → Type*)
   [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)] [∀ i, Module.Flat R (A i)]
 
-/-- Equality of `R`-subalgebras of `S` is detected by a jointly faithful family of flat scalar
-extensions. -/
+/-- Equality of {lean}`R`-subalgebras of {lean}`S` is detected by a jointly faithful family of flat
+scalar extensions. -/
 theorem eq_of_forall_baseChange_eq
     (hA : ∀ I : Ideal R, I ≠ ⊤ → ∃ i, I.map (algebraMap R (A i)) ≠ ⊤) {U V : Subalgebra R S}
     (h : ∀ i, U.baseChange (A i) = V.baseChange (A i)) : U = V :=

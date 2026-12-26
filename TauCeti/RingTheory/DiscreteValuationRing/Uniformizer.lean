@@ -10,34 +10,38 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.RingTheory.DiscreteValuationRing.Basic
 public import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformizer coordinates on maximal-ideal graded pieces
 
-Let `R` be a discrete valuation ring with maximal ideal `𝔪` and residue field `k`. Fixing a
-uniformizer `π` identifies `k` with the graded piece `𝔪^m / 𝔪^(m+1)` by sending the residue
-of `x` to the class of `x * π ^ m`. This file constructs that identification explicitly and
-computes how it changes when the uniformizer is replaced.
+Let $`R` be a discrete valuation ring with maximal ideal $`\mathfrak{m}` and residue field $`k`.
+Fixing a uniformizer $`\pi` identifies $`k` with the graded piece
+$`\mathfrak{m}^m / \mathfrak{m}^{m+1}` by sending the residue of $`x` to the class of
+$`x \cdot \pi^m`. This file constructs that identification explicitly and computes how it changes
+when the uniformizer is replaced.
 
-If `π' = π * a` for a unit `a` of `R`, then the identification for `π'` is the identification
-for `π` precomposed with multiplication by the residue of `a ^ m`. Thus it is independent of
-the uniformizer up to multiplication by a unit of the residue field.
+If $`\pi' = \pi \cdot a` for a unit $`a` of $`R`, then the identification for $`\pi'` is the
+identification for $`\pi` precomposed with multiplication by the residue of $`a^m`. Thus it is
+independent of the uniformizer up to multiplication by a unit of the residue field.
 
 The explicit principal-power equivalence below follows the construction of Mathlib's
-`Ideal.quotEquivPowQuotPowSucc`, retaining a specified generator in order to expose the
-change-of-uniformizer formula.
+{name (scope := "Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient")}`Ideal.quotEquivPowQuotPowSucc`,
+retaining a specified generator in order to expose the change-of-uniformizer formula.
 
 ## Main results
 
-* `TauCeti.residueFieldEquivMaximalIdealGradedOfUniformizer`: the identification of the residue
-  field with a maximal-ideal graded piece determined by a uniformizer.
-* `TauCeti.residueFieldEquivMaximalIdealGradedOfUniformizer_change`: changing the uniformizer
-  scales the residue coordinate by the residue of the `m`th power of the change unit.
+* {forward}`TauCeti.residueFieldEquivMaximalIdealGradedOfUniformizer`: the identification of the
+  residue field with a maximal-ideal graded piece determined by a uniformizer.
+* {forward}`TauCeti.residueFieldEquivMaximalIdealGradedOfUniformizer_change`: changing the
+  uniformizer scales the residue coordinate by the residue of the $`m`th power of the change unit.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -49,13 +53,13 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
-/-- The unique unit `a` such that `π * a = π'`, for two uniformizers `π` and `π'` of a discrete
-valuation ring. -/
+/-- The unique unit $`a` such that $`\pi \cdot a = \pi'`, for two uniformizers {lean}`π` and
+{lean}`π'` of a discrete valuation ring. -/
 noncomputable def uniformizerChangeUnit (π π' : R) (hπ : Irreducible π)
     (hπ' : Irreducible π') : Rˣ :=
   (IsDiscreteValuationRing.associated_of_irreducible R hπ hπ').choose
 
-/-- The unit `uniformizerChangeUnit π π'` carries `π` to `π'`. -/
+/-- The unit {lean}`uniformizerChangeUnit π π'` carries {lean}`π` to {lean}`π'`. -/
 @[simp]
 theorem mul_uniformizerChangeUnit (π π' : R) (hπ : Irreducible π)
     (hπ' : Irreducible π') :
@@ -88,8 +92,8 @@ open TauCeti
 variable {R S : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
 
-/-- A ring homomorphism preserving irreducibility of `π` and `π'` carries
-`uniformizerChangeUnit π π'` to the change unit between their images. -/
+/-- A ring homomorphism preserving irreducibility of {lean}`π` and {lean}`π'` carries
+{lean}`uniformizerChangeUnit π π'` to the change unit between their images. -/
 theorem unitsMap_uniformizerChangeUnit (f : R →+* S) (π π' : R)
     (hπ : Irreducible π) (hπ' : Irreducible π')
     (hfπ : Irreducible (f π)) (hfπ' : Irreducible (f π')) :
@@ -144,8 +148,9 @@ private theorem uniformizerPowToMaximalIdealGraded_surjective (π : R)
   obtain ⟨y, rfl⟩ := hx
   exact ⟨y, congrArg Submodule.Quotient.mk (Subtype.ext (mul_comm y _))⟩
 
-/-- Multiplication by a chosen uniformizer to the `m`th power identifies the residue field with
-the `m`th graded piece `𝔪^m / 𝔪^(m+1)` of the maximal-ideal filtration. -/
+/-- Multiplication by a chosen uniformizer to the {lean}`m`th power identifies the residue field
+with the {lean}`m`th graded piece $`\mathfrak{m}^m / \mathfrak{m}^{m+1}` of the maximal-ideal
+filtration. -/
 noncomputable def residueFieldEquivMaximalIdealGradedOfUniformizer (π : R)
     (hπ : Irreducible π) (m : ℕ) :
     ResidueField R ≃ₗ[R] (maximalIdeal R ^ m : Ideal R) ⧸
@@ -154,8 +159,8 @@ noncomputable def residueFieldEquivMaximalIdealGradedOfUniformizer (π : R)
     (uniformizerPowToMaximalIdealGraded π hπ m).quotKerEquivOfSurjective
       (uniformizerPowToMaximalIdealGraded_surjective π hπ m)
 
-/-- The explicit principal-power equivalence sends the residue of `x` to the class of
-`x * π ^ m`. -/
+/-- The explicit principal-power equivalence sends the residue of {lean}`x` to the class of
+$`x \cdot \pi^m`. -/
 @[simp]
 theorem residueFieldEquivMaximalIdealGradedOfUniformizer_mk (π : R)
     (hπ : Irreducible π) (m : ℕ) (x : R) :
@@ -172,8 +177,8 @@ theorem residueFieldEquivMaximalIdealGradedOfUniformizer_mk (π : R)
     (LinearMap.quotKerEquivOfSurjective_apply_mk ..).trans
       (uniformizerPowToMaximalIdealGraded_apply π hπ m x)
 
-/-- Replacing `π` by `π' = π * a` in the principal-power equivalence is the same as first
-multiplying the residue coordinate by `a ^ m`. -/
+/-- Replacing {lean}`π` by $`\pi' = \pi \cdot a` in the principal-power equivalence is the same as
+first multiplying the residue coordinate by $`a^m`. -/
 theorem residueFieldEquivMaximalIdealGradedOfUniformizer_change (π π' : R)
     (hπ : Irreducible π) (hπ' : Irreducible π') (m : ℕ)
     (x : ResidueField R) :
@@ -188,8 +193,8 @@ theorem residueFieldEquivMaximalIdealGradedOfUniformizer_change (π π' : R)
   conv_lhs => rw [← mul_uniformizerChangeUnit π π' hπ hπ']
   ring
 
-/-- In inverse coordinates, when `π' = π * a`, the coordinate relative to `π` equals the
-residue of `a ^ m` times the coordinate relative to `π'`. -/
+/-- In inverse coordinates, when $`\pi' = \pi \cdot a`, the coordinate relative to {lean}`π` equals
+the residue of $`a^m` times the coordinate relative to {lean}`π'`. -/
 theorem residueFieldEquivMaximalIdealGradedOfUniformizer_symm_change (π π' : R)
     (hπ : Irreducible π) (hπ' : Irreducible π') (m : ℕ)
     (z : (maximalIdeal R ^ m : Ideal R) ⧸

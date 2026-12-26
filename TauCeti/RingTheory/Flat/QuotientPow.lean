@@ -11,26 +11,33 @@ import TauCeti.RingTheory.Ideal.ArtinRees
 import TauCeti.RingTheory.Ideal.KrullIntersection
 import TauCeti.RingTheory.Ideal.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Flatness from bijections on infinitesimal quotients
 
-Let `A → B` be a homomorphism of noetherian rings. Suppose that for every maximal ideal `𝔫` of
-`B`, with contraction `𝔪 = 𝔫 ∩ A`, the induced maps `A ⧸ 𝔪ᵏ → B ⧸ 𝔪ᵏ B` are bijective for every
-`k`. Then `B` is flat over `A`. The contraction `𝔪` need not be maximal, and no completion or
-localisation of `A` or `B` enters the statement.
+Let $`A \to B` be a homomorphism of noetherian rings. Suppose that for every maximal ideal
+$`\mathfrak{n}` of $`B`, with contraction $`\mathfrak{m} = \mathfrak{n} \cap A`, the induced maps
+$`A / \mathfrak{m}^k \to B / \mathfrak{m}^k B` are bijective for every $`k`. Then $`B` is flat over
+$`A`. The contraction $`\mathfrak{m}` need not be maximal, and no completion or localisation of $`A`
+or $`B` enters the statement.
 
 This is the criterion through which restriction maps of affinoid subdomains are flat: there the
-bijections `A ⧸ 𝔪ᵏ ≃ B ⧸ 𝔪ᵏ B` come from the universal property alone.
+bijections $`A / \mathfrak{m}^k \simeq B / \mathfrak{m}^k B` come from the universal property alone.
 
 ## Implementation notes
 
-By Mathlib's ideal criterion it suffices that `B ⊗[A] I → B` is injective for every ideal `I` of
-`A`. Let `z` be in its kernel and fix a maximal ideal `𝔫` of `B` with contraction `𝔪`, and `j > 0`.
-Artin–Rees gives `c` with `𝔪ᵏ ∩ I ⊆ 𝔪ʲ I` for `k = j + c`. Surjectivity of `A → B ⧸ 𝔪ᵏ B` writes
-`z = 1 ⊗ i + w` with `i ∈ I` and `w ∈ 𝔪ᵏ (B ⊗[A] I)`. The image of `z` in `B` vanishes, so the
-image of `i` lies in `𝔪ᵏ B`, and injectivity of `A ⧸ 𝔪ᵏ → B ⧸ 𝔪ᵏ B` puts `i` in `𝔪ᵏ ∩ I ⊆ 𝔪ʲ I`.
-Hence `z ∈ 𝔫ʲ (B ⊗[A] I)`. Since `B ⊗[A] I` is a finite `B`-module and `𝔫` and `j` were arbitrary,
-the separation of finite modules by powers of all maximal ideals gives `z = 0`.
+By Mathlib's ideal criterion it suffices that $`B \otimes_{A} I \to B` is injective for every ideal
+$`I` of $`A`. Let $`z` be in its kernel and fix a maximal ideal $`\mathfrak{n}` of $`B` with
+contraction $`\mathfrak{m}`, and $`j > 0`. Artin–Rees gives $`c` with
+$`\mathfrak{m}^k \cap I \subseteq \mathfrak{m}^j I` for $`k = j + c`. Surjectivity of
+$`A \to B / \mathfrak{m}^k B` writes $`z = 1 \otimes i + w` with $`i \in I` and
+$`w \in \mathfrak{m}^k (B \otimes_{A} I)`. The image of $`z` in $`B` vanishes, so the image of $`i`
+lies in $`\mathfrak{m}^k B`, and injectivity of $`A / \mathfrak{m}^k \to B / \mathfrak{m}^k B` puts
+$`i` in $`\mathfrak{m}^k \cap I \subseteq \mathfrak{m}^j I`. Hence
+$`z \in \mathfrak{n}^j (B \otimes_{A} I)`. Since $`B \otimes_{A} I` is a finite $`B`-module and
+$`\mathfrak{n}` and $`j` were arbitrary, the separation of finite modules by powers of all maximal
+ideals gives $`z = 0`.
 -/
 
 public section
@@ -42,9 +49,10 @@ namespace Module.Flat
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   [IsNoetherianRing A] [IsNoetherianRing B]
 
-/-- **Flatness from bijections on infinitesimal quotients.** If, for every maximal ideal `𝔫` of
-`B` with contraction `𝔪` to `A`, the maps `A ⧸ 𝔪ᵏ → B ⧸ 𝔪ᵏ B` are bijective for all `k`, then
-`B` is flat over `A`. -/
+/-- *Flatness from bijections on infinitesimal quotients.* If, for every maximal ideal
+$`\mathfrak{n}` of {lean}`B` with contraction $`\mathfrak{m}` to {lean}`A`, the maps
+$`A / \mathfrak{m}^k \to B / \mathfrak{m}^k B` are bijective for all $`k`, then {lean}`B` is flat
+over {lean}`A`. -/
 theorem of_bijective_quotientMap_pow
     (h : ∀ (n : Ideal B), n.IsMaximal → ∀ k : ℕ,
       Function.Bijective (Ideal.quotientMap ((n.comap (algebraMap A B) ^ k).map (algebraMap A B))
@@ -112,9 +120,10 @@ namespace RingHom.Flat
 
 variable {A B : Type*} [CommRing A] [CommRing B] [IsNoetherianRing A] [IsNoetherianRing B]
 
-/-- **Flatness from bijections on infinitesimal quotients**, for a ring homomorphism. If, for
-every maximal ideal `𝔫` of `B` with contraction `𝔪` along `f`, the maps `A ⧸ 𝔪ᵏ → B ⧸ 𝔪ᵏ B`
-induced by `f` are bijective for all `k`, then `f` is flat. -/
+/-- *Flatness from bijections on infinitesimal quotients*, for a ring homomorphism. If, for every
+maximal ideal $`\mathfrak{n}` of {lean}`B` with contraction $`\mathfrak{m}` along {lean}`f`, the
+maps $`A / \mathfrak{m}^k \to B / \mathfrak{m}^k B` induced by {lean}`f` are bijective for all $`k`,
+then {lean}`f` is flat. -/
 theorem of_bijective_quotientMap_pow {f : A →+* B}
     (h : ∀ (n : Ideal B), n.IsMaximal → ∀ k : ℕ,
       Function.Bijective (Ideal.quotientMap ((n.comap f ^ k).map f) f Ideal.le_comap_map)) :

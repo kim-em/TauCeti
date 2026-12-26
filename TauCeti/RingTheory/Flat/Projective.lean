@@ -10,21 +10,24 @@ public import Mathlib.RingTheory.FinitePresentation
 public import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Flat.EquationalCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity of finite flat algebras of finite presentation
 
-A module-finite commutative algebra `A` over a commutative ring `R` is projective as an `R`-module
-if and only if it is flat as an `R`-module and finitely presented as an `R`-algebra. Indeed,
-for a finite `R`-algebra, finite presentation as a module is equivalent to finite presentation as
-an algebra (`Module.FinitePresentation.iff_finitePresentation_of_finite`), every finitely
-generated projective module is flat and finitely presented, and conversely every flat finitely
-presented module is projective (`Module.Flat.projective_of_finitePresentation`).
+A module-finite commutative algebra $`A` over a commutative ring $`R` is projective as an
+$`R`-module if and only if it is flat as an $`R`-module and finitely presented as an $`R`-algebra.
+Indeed, for a finite $`R`-algebra, finite presentation as a module is equivalent to finite
+presentation as an algebra ({name}`Module.FinitePresentation.iff_finitePresentation_of_finite`),
+every finitely generated projective module is flat and finitely presented, and conversely every flat
+finitely presented module is projective ({name}`Module.Flat.projective_of_finitePresentation`).
 
 ## Main results
 
-* `TauCeti.moduleProjective_iff_flat_and_finitePresentation`: a finite commutative algebra is
-  projective as a module if and only if it is flat and finitely presented as an algebra.
+* {forward}`TauCeti.moduleProjective_iff_flat_and_finitePresentation`: a finite commutative algebra
+  is projective as a module if and only if it is flat and finitely presented as an algebra.
 
 ## References
 

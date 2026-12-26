@@ -34,152 +34,167 @@ import TauCeti.RingTheory.Ideal.ArtinRees
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.Ideal.TensorProduct
 import TauCeti.RingTheory.TensorProduct.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local criterion for flatness
 
-Let `R` be a Noetherian ring, `S` a Noetherian `R`-algebra, `M` a finite `S`-module and `I` an
-ideal of `R` whose extension `I S` lies in the Jacobson radical of `S`. If `I ⊗[R] M → M` is
-injective, that is `Tor₁ᴿ(R ⧸ I, M) = 0`, and `M ⧸ I M` is flat over `R ⧸ I`, then `M` is flat
-over `R` (`Module.Flat.of_subtype_rTensor_injective`). This is the local criterion for flatness
+Let $`R` be a Noetherian ring, $`S` a Noetherian $`R`-algebra, $`M` a finite $`S`-module and $`I` an
+ideal of $`R` whose extension $`I S` lies in the Jacobson radical of $`S`. If
+$`I \otimes_{R} M \to M` is injective, that is $`\operatorname{Tor}_1^R(R / I, M) = 0`, and
+$`M / I M` is flat over $`R / I`, then $`M` is flat over $`R`
+({forward}`Module.Flat.of_subtype_rTensor_injective`). This is the local criterion for flatness
 (Stacks, Tag 00MK), stated with the Jacobson radical in place of a local homomorphism of local
-rings. For a local homomorphism `R → S` and `I` the maximal ideal of `R`, the quotient `M ⧸ I M`
-is a vector space over the residue field, so flatness of `M` reduces to the vanishing of
-`Tor₁ᴿ(κ, M)`. In its infinitesimal form the criterion needs no `Tor₁` hypothesis: `M` is flat
-over `R` as soon as `M ⧸ Iⁿ M` is flat over `R ⧸ Iⁿ` for every `n`
-(`Module.Flat.of_forall_flat_quotient_pow`), and conversely these quotients are flat when `M` is
-(`Module.Flat.quotient_smul_top`). This form applies when `M` is only known modulo powers of `I`,
-as for the completion of a ring that is flat over `R` but not yet known to be Noetherian.
+rings. For a local homomorphism $`R \to S` and $`I` the maximal ideal of $`R`, the quotient
+$`M / I M` is a vector space over the residue field, so flatness of $`M` reduces to the vanishing of
+$`\operatorname{Tor}_1^R(\kappa, M)`. In its infinitesimal form the criterion needs no
+$`\operatorname{Tor}_1` hypothesis: $`M` is flat over $`R` as soon as $`M / I^n M` is flat over
+$`R / I^n` for every $`n` ({forward}`Module.Flat.of_forall_flat_quotient_pow`), and conversely these
+quotients are flat when $`M` is ({forward}`Module.Flat.quotient_smul_top`). This form applies when
+$`M` is only known modulo powers of $`I`, as for the completion of a ring that is flat over $`R` but
+not yet known to be Noetherian.
 
 The infinitesimal form holds without any Noetherian or finiteness hypothesis, provided that for
-every finitely generated ideal `J` of `R` the `I`-adic topology of `R` induces the `I`-adic
-topology of `J` (for every `n` there is `m` with `J ⊓ I ^ m ≤ I ^ n J`) and `J ⊗[R] M` is
-`I`-adically separated (`Module.Flat.of_forall_flat_quotient_pow_of_isHausdorff`). Over Noetherian
-rings these are the Artin–Rees lemma and Krull's intersection theorem. Bosch and Lütkebohmert
-reduce their flatness criterion for algebras topologically of finite presentation over a complete
-valuation ring of rank one, which need not be Noetherian, to this form. Faithful flatness then
-follows from faithful flatness of `M ⧸ I M` over `R ⧸ I` when `I` lies in the Jacobson radical
-(`Module.FaithfullyFlat.of_faithfullyFlat_quotient_smul_top`, in
-`TauCeti.RingTheory.Flat.Jacobson`).
+every finitely generated ideal $`J` of $`R` the $`I`-adic topology of $`R` induces the $`I`-adic
+topology of $`J` (for every $`n` there is $`m` with $`J \sqcap I^m \le I^n J`) and
+$`J \otimes_{R} M` is $`I`-adically separated
+({forward}`Module.Flat.of_forall_flat_quotient_pow_of_isHausdorff`). Over Noetherian rings these are
+the Artin–Rees lemma and Krull's intersection theorem. Bosch and Lütkebohmert reduce their flatness
+criterion for algebras topologically of finite presentation over a complete valuation ring of rank
+one, which need not be Noetherian, to this form. Faithful flatness then follows from faithful
+flatness of $`M / I M` over $`R / I` when $`I` lies in the Jacobson radical
+({name (scope := "TauCeti.RingTheory.Flat.Jacobson")}`Module.FaithfullyFlat.of_faithfullyFlat_quotient_smul_top`,
+in {module -checked}`TauCeti.RingTheory.Flat.Jacobson`).
 
-The closed-fibre injection criterion applies over any local ring: a map from a finite module to
-an arbitrary flat module is injective with flat cokernel if its residue-field tensor is injective
-(`LinearMap.injective_of_lTensor_residueField_injective` and
-`LinearMap.flat_quotient_range_of_lTensor_residueField_injective`). This removes the Noetherian
-hypothesis in the identity-map case of the Stacks Project, Algebra §10.99,
-Lemma 10.99.1 (Tag 00ME). Lemma 10.128.4 (Tag 046Y) treats the non-Noetherian case with
-finite presentation hypotheses. Unlike
-`IsLocalRing.split_injective_iff_lTensor_residueField_injective`, this criterion does not require
-the target to be finite free or assert that the injection splits. Over an arbitrary commutative
-ring, the same conclusions hold if the map is injective on the fibres at all maximal ideals
-(`LinearMap.injective_of_forall_lTensor_residueField_injective` and
-`LinearMap.flat_quotient_range_of_forall_lTensor_residueField_injective`), since both can be
-checked after localizing at the maximal ideals.
+The closed-fibre injection criterion applies over any local ring: a map from a finite module to an
+arbitrary flat module is injective with flat cokernel if its residue-field tensor is injective
+({forward}`LinearMap.injective_of_lTensor_residueField_injective` and
+{forward}`LinearMap.flat_quotient_range_of_lTensor_residueField_injective`). This removes the
+Noetherian hypothesis in the identity-map case of the Stacks Project, Algebra §10.99, Lemma 10.99.1
+(Tag 00ME). Lemma 10.128.4 (Tag 046Y) treats the non-Noetherian case with finite presentation
+hypotheses. Unlike {name}`IsLocalRing.split_injective_iff_lTensor_residueField_injective`, this
+criterion does not require the target to be finite free or assert that the injection splits. Over an
+arbitrary commutative ring, the same conclusions hold if the map is injective on the fibres at all
+maximal ideals ({forward}`LinearMap.injective_of_forall_lTensor_residueField_injective` and
+{forward}`LinearMap.flat_quotient_range_of_forall_lTensor_residueField_injective`), since both can
+be checked after localizing at the maximal ideals.
 
 Two special cases of the local criterion for flatness are derived.
 
-* **A regular element** (Stacks, Tag 00ML, for the ideal `(x)`). If `x ∈ R` is `M`-regular, then
-  `Tor₁ᴿ(R ⧸ (x), M) = 0` (`IsSMulRegular.span_singleton_subtype_rTensor_injective`), so `M` is
-  flat over `R` as soon as `M ⧸ x M` is flat over `R ⧸ (x)` (`Module.Flat.of_flat_quotSMulTop`).
-  Conversely `M ⧸ x M` is flat over `R ⧸ (x)` whenever `M` is flat over `R`, so for an
-  `M`-regular `x` the two conditions are equivalent (`Module.flat_quotSMulTop_iff_flat`), the flat
-  counterpart of Mathlib's `Module.free_quotSMulTop_iff_free`. This is the inductive step of
-  miracle flatness (Stacks, Tag 00R4).
-* **Flatness over the fibres** (Stacks, Tag 00MP). Let `R → S → T` be ring maps with `S` and `T`
-  Noetherian, `M` a finite `T`-module flat over `R`, and `J` an ideal of `R` with `J T` in the
-  Jacobson radical of `T`. Flatness over `R` already gives `Tor₁ˢ(S ⧸ J S, M) = 0`
-  (`Module.Flat.map_subtype_rTensor_injective`, in `TauCeti.RingTheory.Ideal.TensorProduct`), so
-  `M` is flat over `S` as soon as `M ⧸ J M` is flat over `S ⧸ J S`
-  (`Module.Flat.of_flat_quotient_map`). For local rings and `J` the maximal ideal of `R`, the
-  fibre condition holds automatically when `J S` is the maximal ideal of `S`; in ring
-  homomorphism form, `f : S → T` is flat as soon as `f ∘ g` is, for some `g : R → S` with
-  `𝔪_R S = 𝔪_S` (`RingHom.Flat.of_comp_of_map_maximalIdeal_eq`). The typical `g` is the map to
-  the completion of a Noetherian local ring, which transports flatness of an endomorphism such as
+* *A regular element* (Stacks, Tag 00ML, for the ideal $`(x)`). If $`x \in R` is $`M`-regular, then
+  $`\operatorname{Tor}_1^R(R / (x), M) = 0`
+  ({name}`IsSMulRegular.span_singleton_subtype_rTensor_injective`), so $`M` is flat over $`R` as
+  soon as $`M / x M` is flat over $`R / (x)` ({forward}`Module.Flat.of_flat_quotSMulTop`).
+  Conversely $`M / x M` is flat over $`R / (x)` whenever $`M` is flat over $`R`, so for an
+  $`M`-regular $`x` the two conditions are equivalent ({forward}`Module.flat_quotSMulTop_iff_flat`),
+  the flat counterpart of Mathlib's
+  {name (scope := "Mathlib.RingTheory.Regular.Free")}`Module.free_quotSMulTop_iff_free`. This is the
+  inductive step of miracle flatness (Stacks, Tag 00R4).
+* *Flatness over the fibres* (Stacks, Tag 00MP). Let $`R \to S \to T` be ring maps with $`S` and
+  $`T` Noetherian, $`M` a finite $`T`-module flat over $`R`, and $`J` an ideal of $`R` with $`J T`
+  in the Jacobson radical of $`T`. Flatness over $`R` already gives
+  $`\operatorname{Tor}_1^s(S / J S, M) = 0` ({name}`Module.Flat.map_subtype_rTensor_injective`, in
+  {module}`TauCeti.RingTheory.Ideal.TensorProduct`), so $`M` is flat over $`S` as soon as $`M / J M`
+  is flat over $`S / J S` ({forward}`Module.Flat.of_flat_quotient_map`). For local rings and $`J`
+  the maximal ideal of $`R`, the fibre condition holds automatically when $`J S` is the maximal
+  ideal of $`S`; in ring homomorphism form, $`f : S \to T` is flat as soon as $`f \circ g` is, for
+  some $`g : R \to S` with $`\mathfrak{m}_R S = \mathfrak{m}_S`
+  ({forward}`RingHom.Flat.of_comp_of_map_maximalIdeal_eq`). The typical $`g` is the map to the
+  completion of a Noetherian local ring, which transports flatness of an endomorphism such as
   Frobenius to the completion.
 
-Iterating the criterion along a sequence gives a flatness test for a local homomorphism `R → S`
-of Noetherian local rings: if `r₁, …, rₙ` generate the maximal ideal of `R` and their images form
-a weakly `S`-regular sequence, then `S` is flat over `R`
-(`Module.Flat.of_isWeaklyRegular_map_algebraMap`). Dividing by `r₁` on both sides preserves the
-hypotheses, and for `n = 0` the ring `R` is a field. The test needs no regularity of `R` or
-Cohen–Macaulayness of `S`; these are only ways of producing the regular sequence. For instance,
-the Frobenius endomorphism of a regular local ring of characteristic `p` sends a regular system
-of parameters to their `p`-th powers, again a regular sequence, which proves Kunz's theorem
-(`TauCeti.IsRegularLocalRing.flat_frobenius`). The ring homomorphism form
-`RingHom.Flat.of_isWeaklyRegular_map` applies to such endomorphisms without an algebra
-structure of a ring over itself.
+Iterating the criterion along a sequence gives a flatness test for a local homomorphism $`R \to S`
+of Noetherian local rings: if $`r_1, \ldots, r_n` generate the maximal ideal of $`R` and their
+images form a weakly $`S`-regular sequence, then $`S` is flat over $`R`
+({forward}`Module.Flat.of_isWeaklyRegular_map_algebraMap`). Dividing by $`r_1` on both sides
+preserves the hypotheses, and for $`n = 0` the ring $`R` is a field. The test needs no regularity of
+$`R` or Cohen–Macaulayness of $`S`; these are only ways of producing the regular sequence. For
+instance, the Frobenius endomorphism of a regular local ring of characteristic $`p` sends a regular
+system of parameters to their $`p`-th powers, again a regular sequence, which proves Kunz's theorem
+({name (scope := "TauCeti.RingTheory.RegularLocalRing.Frobenius")}`TauCeti.IsRegularLocalRing.flat_frobenius`).
+The ring homomorphism form {forward}`RingHom.Flat.of_isWeaklyRegular_map` applies to such
+endomorphisms without an algebra structure of a ring over itself.
 
-A related criterion runs along a regular element of the algebra rather than of the base
-(compare Matsumura, Commutative Ring Theory, §22, for local homomorphisms of Noetherian local
-rings). If `S` is Noetherian, `M` is a finite `S`-module, `x ∈ S` lies in the Jacobson radical of
-`S` and is `M`-regular, and `M ⧸ x M` is flat over `R`, then `M` is flat over `R`
-(`Module.Flat.of_flat_quotSMulTop_of_isSMulRegular`). No Noetherian hypothesis on `R` is needed:
-the kernel of `M ⊗[R] I → M ⊗[R] R` is a finite `S`-module equal to `x` times itself, so it
-vanishes by Nakayama's lemma.
+A related criterion runs along a regular element of the algebra rather than of the base (compare
+Matsumura, Commutative Ring Theory, §22, for local homomorphisms of Noetherian local rings). If $`S`
+is Noetherian, $`M` is a finite $`S`-module, $`x \in S` lies in the Jacobson radical of $`S` and is
+$`M`-regular, and $`M / x M` is flat over $`R`, then $`M` is flat over $`R`
+({forward}`Module.Flat.of_flat_quotSMulTop_of_isSMulRegular`). No Noetherian hypothesis on $`R` is
+needed: the kernel of $`M \otimes_{R} I \to M \otimes_{R} R` is a finite $`S`-module equal to $`x`
+times itself, so it vanishes by Nakayama's lemma.
 
 ## Implementation notes
 
-By Mathlib's ideal criterion it suffices that `J ⊗[R] M → M` is injective for every ideal `J`.
+By Mathlib's ideal criterion it suffices that $`J \otimes_{R} M \to M` is injective for every ideal
+$`J`.
 
-Steps 1–3 hold without Noetherian hypotheses and live in `TauCeti.RingTheory.Flat.TensorProduct`.
+Steps 1–3 hold without Noetherian hypotheses and live in
+{module}`TauCeti.RingTheory.Flat.TensorProduct`.
 
-1. Tensoring with `M` preserves injectivity of maps between modules killed by `I`: over `R ⧸ I`
-   this is flatness of `M ⧸ I M` (`Ideal.rTensor_injective_of_isTorsionBySet`).
-2. If `L ⧸ N` is killed by `I`, then `N ⊗[R] M → L ⊗[R] M` is injective, by a chase along a free
-   module covering `L` (`Ideal.subtype_rTensor_injective_of_smul_top_le`).
-3. By induction, the same holds when `L ⧸ N` is killed by `Iⁿ`
-   (`Ideal.subtype_rTensor_injective_of_pow_smul_top_le`). Applied to `J ⧸ (J ⊓ Iⁿ)` inside
-   `R ⧸ Iⁿ`, it shows that the kernel of `J ⊗[R] M → M` comes from `(J ⊓ Iⁿ) ⊗[R] M`
-   (`Ideal.mem_range_rTensor_inclusion_inf_pow`).
-4. If `J ⊓ I ^ m ⊆ I ^ n J`, an element `t` of the kernel coming from `(J ⊓ I ^ m) ⊗[R] M` lies
-   in `I ^ n (J ⊗[R] M)`. When this holds for every `n` and `J ⊗[R] M` is `I`-adically separated,
-   `t = 0`. In the Noetherian case the inclusion is the Artin–Rees lemma
-   `J ⊓ I ^ (n + c) ⊆ I ^ n J`, and separatedness holds because the image of `J ⊗[R] M` in
-   `M ⊗[R] J`, a finite `S`-module (`Module.Finite.tensor`), satisfies Krull's intersection
-   theorem over `S`.
+1. Tensoring with $`M` preserves injectivity of maps between modules killed by $`I`: over $`R / I`
+   this is flatness of $`M / I M` ({name}`Ideal.rTensor_injective_of_isTorsionBySet`).
+2. If $`L / N` is killed by $`I`, then $`N \otimes_{R} M \to L \otimes_{R} M` is injective, by a
+   chase along a free module covering $`L` ({name}`Ideal.subtype_rTensor_injective_of_smul_top_le`).
+3. By induction, the same holds when $`L / N` is killed by $`I^n`
+   ({name}`Ideal.subtype_rTensor_injective_of_pow_smul_top_le`). Applied to $`J / (J \sqcap I^n)`
+   inside $`R / I^n`, it shows that the kernel of $`J \otimes_{R} M \to M` comes from
+   $`(J \sqcap I^n) \otimes_{R} M` ({name}`Ideal.mem_range_rTensor_inclusion_inf_pow`).
+4. If $`J \sqcap I^m \subseteq I^n J`, an element $`t` of the kernel coming from
+   $`(J \sqcap I^m) \otimes_{R} M` lies in $`I^n (J \otimes_{R} M)`. When this holds for every $`n`
+   and $`J \otimes_{R} M` is $`I`-adically separated, $`t = 0`. In the Noetherian case the inclusion
+   is the Artin–Rees lemma $`J \sqcap I^{n + c} \subseteq I^n J`, and separatedness holds because
+   the image of $`J \otimes_{R} M` in $`M \otimes_{R} J`, a finite $`S`-module
+   ({name}`Module.Finite.tensor`), satisfies Krull's intersection theorem over $`S`.
 
-For the infinitesimal form, step 3 is replaced by flatness of `M ⧸ Iⁿ M` over `R ⧸ Iⁿ`
-(`Ideal.mem_range_rTensor_inclusion_inf_of_flat`), and step 4 is unchanged.
+For the infinitesimal form, step 3 is replaced by flatness of $`M / I^n M` over $`R / I^n`
+({name}`Ideal.mem_range_rTensor_inclusion_inf_of_flat`), and step 4 is unchanged.
 
 ## Main results
 
-* `LinearMap.free_of_lTensor_residueField_injective`,
-  `LinearMap.injective_of_lTensor_residueField_injective`, and
-  `LinearMap.flat_quotient_range_of_lTensor_residueField_injective`: over a local ring, a map from
-  a finite module to a flat module that is injective on the closed fibre has free source, is
-  injective, and has flat cokernel.
-* `LinearMap.mem_smul_top_of_lTensor_residueField_injective_of_apply_mem_smul_top`: such a map
-  reflects membership in the ideal multiple of the module for every ideal.
-* `LinearMap.injective_of_forall_lTensor_residueField_injective` and
-  `LinearMap.flat_quotient_range_of_forall_lTensor_residueField_injective`: over any commutative
-  ring, a map from a finite module to a flat module that is injective on the fibres at all maximal
-  ideals is injective and has flat cokernel.
+* {forward}`LinearMap.free_of_lTensor_residueField_injective`,
+  {forward}`LinearMap.injective_of_lTensor_residueField_injective`, and
+  {forward}`LinearMap.flat_quotient_range_of_lTensor_residueField_injective`: over a local ring, a
+  map from a finite module to a flat module that is injective on the closed fibre has free source,
+  is injective, and has flat cokernel.
+* {forward}`LinearMap.mem_smul_top_of_lTensor_residueField_injective_of_apply_mem_smul_top`: such a
+  map reflects membership in the ideal multiple of the module for every ideal.
+* {forward}`LinearMap.injective_of_forall_lTensor_residueField_injective` and
+  {forward}`LinearMap.flat_quotient_range_of_forall_lTensor_residueField_injective`: over any
+  commutative ring, a map from a finite module to a flat module that is injective on the fibres at
+  all maximal ideals is injective and has flat cokernel.
 
-* `Module.Flat.quotient_of_lTensor_injective`: test quotient flatness on modules killed by the
-  ideal.
-* `Module.Flat.of_lTensor_injective`: the local criterion with a tensor test for quotient flatness.
-* `Module.Flat.of_subtype_rTensor_injective`: the local criterion for flatness.
-* `Module.Flat.of_forall_flat_quotient_pow_of_isHausdorff`: the infinitesimal form of the local
-  criterion without Noetherian hypotheses;
-  `Module.flat_iff_forall_flat_quotient_pow_of_isHausdorff` is the equivalence.
-* `Module.Flat.of_forall_flat_quotient_pow`: the infinitesimal form of the local criterion over
-  Noetherian rings; `Module.flat_iff_forall_flat_quotient_pow` is the equivalence.
-* `Module.Flat.quotient_smul_top`: `M ⧸ I M` is flat over `R ⧸ I` when `M` is flat over `R`.
-* `Module.Flat.of_flat_quotient_map`: the criterion for flatness over the fibres.
-* `Module.Free.of_free_closed_fiber`: for a local map `A → B` of local rings with `B` Noetherian,
-  a finite `B`-module `N` flat over `A` is free over `B` if `N ⧸ 𝔪_A N` is free over `B ⧸ 𝔪_A B`.
-  This lets one check freeness on the closed fibre in deformation arguments.
-* `RingHom.Flat.of_comp_of_map_maximalIdeal_eq`: `f` is flat if `f ∘ g` is flat and `g` maps the
-  maximal ideal onto the maximal ideal.
-* `Module.Flat.of_flat_quotSMulTop`: the criterion along a regular element.
-* `Module.Flat.quotSMulTop`: `M ⧸ x M` is flat over `R ⧸ (x)` when `M` is flat over `R`.
-* `Module.flat_quotSMulTop_iff_flat`: for an `M`-regular `x` as above, `M ⧸ x M` is flat over
-  `R ⧸ (x)` if and only if `M` is flat over `R`.
-* `Module.Flat.of_flat_quotSMulTop_of_isSMulRegular`: the criterion along a regular element of the
-  algebra `S`.
-* `Module.Flat.of_isWeaklyRegular_map_algebraMap`: a local homomorphism `R → S` of Noetherian
-  local rings is flat if generators of the maximal ideal of `R` map to a weakly `S`-regular
-  sequence; `RingHom.Flat.of_isWeaklyRegular_map` is the same for a ring homomorphism.
+* {forward}`Module.Flat.quotient_of_lTensor_injective`: test quotient flatness on modules killed by
+  the ideal.
+* {forward}`Module.Flat.of_lTensor_injective`: the local criterion with a tensor test for quotient
+  flatness.
+* {forward}`Module.Flat.of_subtype_rTensor_injective`: the local criterion for flatness.
+* {forward}`Module.Flat.of_forall_flat_quotient_pow_of_isHausdorff`: the infinitesimal form of the
+  local criterion without Noetherian hypotheses;
+  {forward}`Module.flat_iff_forall_flat_quotient_pow_of_isHausdorff` is the equivalence.
+* {forward}`Module.Flat.of_forall_flat_quotient_pow`: the infinitesimal form of the local criterion
+  over Noetherian rings; {forward}`Module.flat_iff_forall_flat_quotient_pow` is the equivalence.
+* {forward}`Module.Flat.quotient_smul_top`: $`M / I M` is flat over $`R / I` when $`M` is flat over
+  $`R`.
+* {forward}`Module.Flat.of_flat_quotient_map`: the criterion for flatness over the fibres.
+* {forward}`Module.Free.of_free_closed_fiber`: for a local map $`A \to B` of local rings with $`B`
+  Noetherian, a finite $`B`-module $`N` flat over $`A` is free over $`B` if $`N / \mathfrak{m}_A N`
+  is free over $`B / \mathfrak{m}_A B`. This lets one check freeness on the closed fibre in
+  deformation arguments.
+* {forward}`RingHom.Flat.of_comp_of_map_maximalIdeal_eq`: $`f` is flat if $`f \circ g` is flat and
+  $`g` maps the maximal ideal onto the maximal ideal.
+* {forward}`Module.Flat.of_flat_quotSMulTop`: the criterion along a regular element.
+* {forward}`Module.Flat.quotSMulTop`: $`M / x M` is flat over $`R / (x)` when $`M` is flat over
+  $`R`.
+* {forward}`Module.flat_quotSMulTop_iff_flat`: for an $`M`-regular $`x` as above, $`M / x M` is flat
+  over $`R / (x)` if and only if $`M` is flat over $`R`.
+* {forward}`Module.Flat.of_flat_quotSMulTop_of_isSMulRegular`: the criterion along a regular element
+  of the algebra $`S`.
+* {forward}`Module.Flat.of_isWeaklyRegular_map_algebraMap`: a local homomorphism $`R \to S` of
+  Noetherian local rings is flat if generators of the maximal ideal of $`R` map to a weakly
+  $`S`-regular sequence; {forward}`RingHom.Flat.of_isWeaklyRegular_map` is the same for a ring
+  homomorphism.
 
 ## References
 
@@ -193,10 +208,10 @@ For the infinitesimal form, step 3 is replaced by flatness of `M ⧸ Iⁿ M` ove
   fibres.
 * [The Stacks Project, Tag 00R4](https://stacks.math.columbia.edu/tag/00R4), miracle flatness,
   whose proof uses the criterion along a regular element.
-* H. Matsumura, *Commutative Ring Theory*, Theorems 22.3 and 22.5.
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §5, no. 2, Theorem 1, the infinitesimal
+* H. Matsumura, _Commutative Ring Theory_, Theorems 22.3 and 22.5.
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §5, no. 2, Theorem 1, the infinitesimal
   criterion without Noetherian hypotheses.
-* S. Bosch, W. Lütkebohmert, *Formal and rigid geometry I. Rigid spaces*, Math. Ann. 295 (1993),
+* S. Bosch, W. Lütkebohmert, _Formal and rigid geometry I. Rigid spaces_, Math. Ann. 295 (1993),
   §1, Lemma 1.6, which reduces its flatness criterion to Bourbaki's under the two conditions above.
 -/
 
@@ -212,7 +227,7 @@ variable {A N P : Type*} [CommRing A] [IsLocalRing A]
   [AddCommGroup N] [Module A N] [Module.Finite A N]
   [AddCommGroup P] [Module A P] [Module.Flat A P]
 
-/-- Over a local ring, a finite module `N` mapping into a flat module is free if the map
+/-- Over a local ring, a finite module {lean}`N` mapping into a flat module is free if the map
 is injective after tensoring with the residue field. Compare the basis-lifting argument in the
 Stacks Project, Algebra, Lemma 10.99.4 (Tag 00MH). -/
 theorem LinearMap.free_of_lTensor_residueField_injective (f : N →ₗ[A] P)
@@ -232,10 +247,10 @@ theorem LinearMap.free_of_lTensor_residueField_injective (f : N →ₗ[A] P)
   have hli' : LinearIndependent A (f ∘ v) := Module.IsLocalRing.linearIndependent_of_flat _ hli
   exact Module.Free.of_basis (Module.Basis.mk (LinearIndependent.of_comp f hli') hspan.ge)
 
-/-- If the closed-fibre map is injective, an element whose image belongs to `I • ⊤`
-already belongs to `I • ⊤` in the source. This applies to a map from a finite module to a flat
-module over a local ring. Compare the reflection of membership in powers of the maximal ideal
-in the proof of the Stacks Project, Algebra, Lemma 10.99.1 (Tag 00ME). -/
+/-- If the closed-fibre map is injective, an element whose image belongs to $`I \cdot \top` already
+belongs to $`I \cdot \top` in the source. This applies to a map from a finite module to a flat
+module over a local ring. Compare the reflection of membership in powers of the maximal ideal in the
+proof of the Stacks Project, Algebra, Lemma 10.99.1 (Tag 00ME). -/
 theorem LinearMap.mem_smul_top_of_lTensor_residueField_injective_of_apply_mem_smul_top
     (f : N →ₗ[A] P) (hf : Function.Injective (f.lTensor (ResidueField A))) (I : Ideal A)
     {x : N} (hx : f x ∈ I • (⊤ : Submodule A P)) : x ∈ I • (⊤ : Submodule A N) := by
@@ -281,8 +296,8 @@ theorem LinearMap.mem_smul_top_of_lTensor_residueField_injective_of_apply_mem_sm
     Submodule.smul_top_le_comap_smul_top I (t ∘ₗ LinearMap.inr A N F) hb
   exact (sub_eq_zero.mp he).symm ▸ htb
 
-/-- A map from a finite module to a flat module over a local ring `A` is injective
-if it is injective after tensoring with `ResidueField A`. This extends the injectivity conclusion of
+/-- A map from a finite module to a flat module over a local ring {lean}`A` is injective if it is
+injective after tensoring with {lean}`ResidueField A`. This extends the injectivity conclusion of
 the Stacks Project, Algebra, Lemma 10.99.1 (Tag 00ME), in the identity-map case. -/
 theorem LinearMap.injective_of_lTensor_residueField_injective (f : N →ₗ[A] P)
     (hf : Function.Injective (f.lTensor (ResidueField A))) : Function.Injective f := by
@@ -294,7 +309,7 @@ theorem LinearMap.injective_of_lTensor_residueField_injective (f : N →ₗ[A] P
   simpa only [Submodule.bot_smul] using
     f.mem_smul_top_of_lTensor_residueField_injective_of_apply_mem_smul_top hf ⊥ hx'
 
-/-- The cokernel `P ⧸ LinearMap.range f` of a map from a finite module into a flat module
+/-- The cokernel {lean}`P ⧸ LinearMap.range f` of a map from a finite module into a flat module
 over a local ring is flat if the closed-fibre map is injective. This extends the flatness conclusion
 of the Stacks Project, Algebra, Lemma 10.99.1 (Tag 00ME), in the identity-map case. -/
 theorem LinearMap.flat_quotient_range_of_lTensor_residueField_injective (f : N →ₗ[A] P)
@@ -327,7 +342,7 @@ theorem LinearMap.injective_of_forall_lTensor_residueField_injective (f : N →�
     ((f.injective_lTensor_baseChange_iff _ I.ResidueField).2 (hf I))
   simp [hxy]
 
-/-- **Fibrewise criterion for a flat cokernel.** The cokernel of a map from a finite module to a
+/-- *Fibrewise criterion for a flat cokernel.* The cokernel of a map from a finite module to a
 flat module is flat if the map is injective after tensoring with the residue field of every
 maximal ideal. -/
 theorem LinearMap.flat_quotient_range_of_forall_lTensor_residueField_injective (f : N →ₗ[R] P)
@@ -351,12 +366,12 @@ namespace Module
 
 variable {R : Type uTensorCriterion} {M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- If `M` is flat over `R`, then `M ⧸ x M` is flat over `R ⧸ (x)`. -/
+/-- If {lean}`M` is flat over {lean}`R`, then $`M / x M` is flat over $`R / (x)`. -/
 instance Flat.quotSMulTop [Flat R M] (x : R) : Flat (R ⧸ Ideal.span {x}) (QuotSMulTop x M) :=
   .of_linearEquiv ((QuotSMulTop.equivQuotTensor x M).extendScalarsOfSurjective
     Ideal.Quotient.mk_surjective)
 
-/-- If `M` is flat over `R`, then `M ⧸ I M` is flat over `R ⧸ I`. -/
+/-- If {lean}`M` is flat over {lean}`R`, then $`M / I M` is flat over $`R / I`. -/
 instance Flat.quotient_smul_top [Flat R M] (I : Ideal R) :
     Flat (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)) :=
   .of_linearEquiv ((quotTensorEquivQuotSMul M I).symm.extendScalarsOfSurjective
@@ -364,10 +379,11 @@ instance Flat.quotient_smul_top [Flat R M] (I : Ideal R) :
 
 /-! ### The local criterion -/
 
-/-- Let `I` be an ideal of `R` such that, for every finitely generated ideal `J`, the `I`-adic
-topology of `R` induces the `I`-adic topology of `J` and `J ⊗[R] M` is `I`-adically separated. If
-for every `n` the kernel of `J ⊗[R] M → M` comes from `(J ⊓ I ^ n) ⊗[R] M`, then `M` is flat over
-`R`. -/
+/-- Let {lean}`I` be an ideal of {lean}`R` such that, for every finitely generated ideal $`J`, the
+{lean}`I`-adic topology of {lean}`R` induces the {lean}`I`-adic topology of $`J` and
+$`J \otimes_{R} M` is {lean}`I`-adically separated. If for every $`n` the kernel of
+$`J \otimes_{R} M \to M` comes from $`(J \sqcap I^n) \otimes_{R} M`, then {lean}`M` is flat over
+{lean}`R`. -/
 private theorem Flat.of_forall_mem_range_rTensor_inclusion_inf_pow_of_isHausdorff {I : Ideal R}
     (hinf : ∀ J : Ideal R, J.FG → ∀ n, ∃ m, J ⊓ I ^ m ≤ I ^ n • J)
     (hsep : ∀ J : Ideal R, J.FG → IsHausdorff I (J ⊗[R] M))
@@ -385,9 +401,10 @@ private theorem Flat.of_forall_mem_range_rTensor_inclusion_inf_pow_of_isHausdorf
   refine (range_rTensor_inclusion_smul (I ^ n) J).le ⟨(Submodule.inclusion hm).rTensor M u, ?_⟩
   rw [← rTensor_comp_apply, hcomp]
 
-/-- Let `R` and `S` be Noetherian, `M` a finite `S`-module and `I` an ideal of `R` with `I S` in the
-Jacobson radical of `S`. If for every `n` the kernel of `J ⊗[R] M → M` comes from
-`(J ⊓ I ^ n) ⊗[R] M`, then `M` is flat over `R`: by Artin–Rees and Krull's intersection theorem. -/
+/-- Let {lean}`R` and {lean}`S` be Noetherian, {lean}`M` a finite {lean}`S`-module and {lean}`I` an
+ideal of {lean}`R` with $`I S` in the Jacobson radical of {lean}`S`. If for every $`n` the kernel of
+$`J \otimes_{R} M \to M` comes from $`(J \sqcap I^n) \otimes_{R} M`, then {lean}`M` is flat over
+{lean}`R`: by Artin–Rees and Krull's intersection theorem. -/
 private theorem Flat.of_forall_mem_range_rTensor_inclusion_inf_pow [IsNoetherianRing R]
     {S : Type*} [CommRing S] [IsNoetherianRing S] [Algebra R S] [Module S M] [IsScalarTower R S M]
     [Module.Finite S M] {I : Ideal R} (hIS : I.map (algebraMap R S) ≤ Ring.jacobson S)
@@ -413,16 +430,16 @@ private theorem Flat.of_forall_mem_range_rTensor_inclusion_inf_pow [IsNoetherian
       Submodule.mem_iInf _ |>.mpr fun n ↦ hle n (hcomm n)
     simpa [hbot] using this
 
-/-- **Local criterion for flatness**, infinitesimal form without Noetherian hypotheses
-(Bourbaki, *Commutative Algebra*, III §5.2, Theorem 1, (iii) ⇒ (i)). Let `I` be an ideal of `R`
-such that, for every finitely generated ideal `J` of `R`,
-1. the `I`-adic topology of `R` induces the `I`-adic topology of `J`: for every `n` there is `m`
-   with `J ⊓ I ^ m ≤ I ^ n J`, and
-2. `J ⊗[R] M` is `I`-adically separated.
+/-- *Local criterion for flatness*, infinitesimal form without Noetherian hypotheses (Bourbaki,
+_Commutative Algebra_, III §5.2, Theorem 1, (iii) ⇒ (i)). Let {lean}`I` be an ideal of {lean}`R`
+such that, for every finitely generated ideal $`J` of {lean}`R`,
+1. the {lean}`I`-adic topology of {lean}`R` induces the {lean}`I`-adic topology of $`J`: for every
+   $`n` there is $`m` with $`J \sqcap I^m \le I^n J`, and
+2. $`J \otimes_{R} M` is {lean}`I`-adically separated.
 
-If `M ⧸ I ^ n M` is flat over `R ⧸ I ^ n` for every `n`, then `M` is flat over `R`. Over a
-Noetherian ring the two conditions are the Artin–Rees lemma and Krull's intersection theorem
-(`Module.Flat.of_forall_flat_quotient_pow`). -/
+If $`M / I^n M` is flat over $`R / I^n` for every $`n`, then {lean}`M` is flat over {lean}`R`. Over
+a Noetherian ring the two conditions are the Artin–Rees lemma and Krull's intersection theorem
+({forward}`Module.Flat.of_forall_flat_quotient_pow`). -/
 theorem Flat.of_forall_flat_quotient_pow_of_isHausdorff {I : Ideal R}
     (hinf : ∀ J : Ideal R, J.FG → ∀ n, ∃ m, J ⊓ I ^ m ≤ I ^ n • J)
     (hsep : ∀ J : Ideal R, J.FG → IsHausdorff I (J ⊗[R] M))
@@ -431,18 +448,19 @@ theorem Flat.of_forall_flat_quotient_pow_of_isHausdorff {I : Ideal R}
     have := hflat n
     (I ^ n).mem_range_rTensor_inclusion_inf_of_flat ht
 
-/-- Under the hypotheses of `Module.Flat.of_forall_flat_quotient_pow_of_isHausdorff`, `M` is flat
-over `R` if and only if `M ⧸ I ^ n M` is flat over `R ⧸ I ^ n` for every `n`. -/
+/-- Under the hypotheses of {name}`Module.Flat.of_forall_flat_quotient_pow_of_isHausdorff`,
+{lean}`M` is flat over {lean}`R` if and only if $`M / I^n M` is flat over $`R / I^n` for every $`n`.
+-/
 theorem flat_iff_forall_flat_quotient_pow_of_isHausdorff {I : Ideal R}
     (hinf : ∀ J : Ideal R, J.FG → ∀ n, ∃ m, J ⊓ I ^ m ≤ I ^ n • J)
     (hsep : ∀ J : Ideal R, J.FG → IsHausdorff I (J ⊗[R] M)) :
     Flat R M ↔ ∀ n, Flat (R ⧸ I ^ n) (M ⧸ I ^ n • (⊤ : Submodule R M)) :=
   ⟨fun _ _ ↦ inferInstance, Flat.of_forall_flat_quotient_pow_of_isHausdorff hinf hsep⟩
 
-/-- **Local criterion for flatness**, infinitesimal form (Matsumura, Theorem 22.3, (4) ⇒ (1)). Let
-`R` and `S` be Noetherian, `M` a finite `S`-module and `I` an ideal of `R` with `I S` in the
-Jacobson radical of `S`. If `M ⧸ I ^ n M` is flat over `R ⧸ I ^ n` for every `n`, then `M` is flat
-over `R`. -/
+/-- *Local criterion for flatness*, infinitesimal form (Matsumura, Theorem 22.3, (4) ⇒ (1)). Let
+{lean}`R` and {lean}`S` be Noetherian, {lean}`M` a finite {lean}`S`-module and {lean}`I` an ideal of
+{lean}`R` with $`I S` in the Jacobson radical of {lean}`S`. If $`M / I^n M` is flat over $`R / I^n`
+for every $`n`, then {lean}`M` is flat over {lean}`R`. -/
 theorem Flat.of_forall_flat_quotient_pow [IsNoetherianRing R] {S : Type*} [CommRing S]
     [IsNoetherianRing S] [Algebra R S] [Module S M] [IsScalarTower R S M] [Module.Finite S M]
     {I : Ideal R} (hIS : I.map (algebraMap R S) ≤ Ring.jacobson S)
@@ -451,8 +469,8 @@ theorem Flat.of_forall_flat_quotient_pow [IsNoetherianRing R] {S : Type*} [CommR
     have := hflat n
     (I ^ n).mem_range_rTensor_inclusion_inf_of_flat ht
 
-/-- Under the hypotheses of `Module.Flat.of_forall_flat_quotient_pow`, `M` is flat over `R` if and
-only if `M ⧸ I ^ n M` is flat over `R ⧸ I ^ n` for every `n`. -/
+/-- Under the hypotheses of {name}`Module.Flat.of_forall_flat_quotient_pow`, {lean}`M` is flat over
+{lean}`R` if and only if $`M / I^n M` is flat over $`R / I^n` for every $`n`. -/
 theorem flat_iff_forall_flat_quotient_pow [IsNoetherianRing R] {S : Type*} [CommRing S]
     [IsNoetherianRing S] [Algebra R S] [Module S M] [IsScalarTower R S M] [Module.Finite S M]
     {I : Ideal R} (hIS : I.map (algebraMap R S) ≤ Ring.jacobson S) :
@@ -463,10 +481,11 @@ section
 
 variable {I : Ideal R} [Flat (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M))]
 
-/-- **Local criterion for flatness** (Stacks, Tag 00MK). Let `R` and `S` be Noetherian, `M` a finite
-`S`-module and `I` an ideal of `R` with `I S` in the Jacobson radical of `S`. If `I ⊗[R] M → M` is
-injective, that is `Tor₁ᴿ(R ⧸ I, M) = 0`, and `M ⧸ I M` is flat over `R ⧸ I`, then `M` is flat over
-`R`. -/
+/-- *Local criterion for flatness* (Stacks, Tag 00MK). Let {lean}`R` and {lean}`S` be Noetherian,
+{lean}`M` a finite {lean}`S`-module and {lean}`I` an ideal of {lean}`R` with $`I S` in the Jacobson
+radical of {lean}`S`. If $`I \otimes_{R} M \to M` is injective, that is
+$`\operatorname{Tor}_1^R(R / I, M) = 0`, and $`M / I M` is flat over $`R / I`, then {lean}`M` is
+flat over {lean}`R`. -/
 @[stacks 00MK "with `I S` in the Jacobson radical in place of a local homomorphism"]
 theorem Flat.of_subtype_rTensor_injective [IsNoetherianRing R] {S : Type*} [CommRing S]
     [IsNoetherianRing S] [Algebra R S] [Module S M] [IsScalarTower R S M] [Module.Finite S M]
@@ -477,8 +496,8 @@ theorem Flat.of_subtype_rTensor_injective [IsNoetherianRing R] {S : Type*} [Comm
 
 end
 
-/-- If tensoring with `M` preserves submodule inclusions of modules annihilated by `I`, then
-`M ⧸ I M` is flat over `R ⧸ I`. No finiteness or Noetherian hypothesis is required. -/
+/-- If tensoring with {lean}`M` preserves submodule inclusions of modules annihilated by {lean}`I`,
+then $`M / I M` is flat over $`R / I`. No finiteness or Noetherian hypothesis is required. -/
 theorem Flat.quotient_of_lTensor_injective (I : Ideal R)
     (h : ∀ (N : Type uTensorCriterion) [AddCommGroup N] [Module R N],
       (∀ r ∈ I, ∀ n : N, r • n = 0) →
@@ -510,9 +529,9 @@ theorem Flat.quotient_of_lTensor_injective (I : Ideal R)
   apply hQ
   rw [← quotientScalarEquiv_lTensor, ← quotientScalarEquiv_lTensor, hxy]
 
-/-- A finite module over a Noetherian algebra is flat if tensoring preserves inclusions of
-modules annihilated by `I` and the inclusion of `I`, provided `I S` lies in the Jacobson radical.
-This is the local flatness criterion with quotient flatness expressed as a tensor test. -/
+/-- A finite module over a Noetherian algebra is flat if tensoring preserves inclusions of modules
+annihilated by {lean}`I` and the inclusion of {lean}`I`, provided $`I S` lies in the Jacobson
+radical. This is the local flatness criterion with quotient flatness expressed as a tensor test. -/
 theorem Flat.of_lTensor_injective [IsNoetherianRing R]
     {S : Type*} [CommRing S] [Algebra R S] [Module S M] [IsScalarTower R S M]
     [IsNoetherianRing S] [Module.Finite S M] (I : Ideal R)
@@ -526,10 +545,10 @@ theorem Flat.of_lTensor_injective [IsNoetherianRing R]
   exact Module.Flat.of_subtype_rTensor_injective hIS
     ((LinearMap.lTensor_inj_iff_rTensor_inj M I.subtype).mp hI)
 
-/-- **Flatness over the fibres** (Stacks, Tag 00MP). Let `R → S → T` be ring maps with `S` and `T`
-Noetherian, let `M` be a finite `T`-module which is flat over `R`, and let `J` be an ideal of `R`
-with `J T` in the Jacobson radical of `T`. If `M ⧸ J M` is flat over `S ⧸ J S`, then `M` is flat
-over `S`. -/
+/-- *Flatness over the fibres* (Stacks, Tag 00MP). Let $`R \to S \to T` be ring maps with {lean}`S`
+and {lean}`T` Noetherian, let {lean}`M` be a finite {lean}`T`-module which is flat over {lean}`R`,
+and let {lean}`J` be an ideal of {lean}`R` with $`J T` in the Jacobson radical of {lean}`T`. If
+$`M / J M` is flat over $`S / J S`, then {lean}`M` is flat over {lean}`S`. -/
 @[stacks 00MP "with `J T` in the Jacobson radical in place of local homomorphisms"]
 theorem Flat.of_flat_quotient_map {S T : Type*} [CommRing S] [IsNoetherianRing S]
     [Algebra R S] [Module S M] [IsScalarTower R S M] [CommRing T] [IsNoetherianRing T]
@@ -540,8 +559,9 @@ theorem Flat.of_flat_quotient_map {S T : Type*} [CommRing S] [IsNoetherianRing S
   of_subtype_rTensor_injective hJ (map_subtype_rTensor_injective J)
 
 open _root_.IsLocalRing in
-/-- For a local homomorphism `A → B` of local rings with `B` Noetherian, a finite `B`-module `N`
-flat over `A` is free over `B` if `N ⧸ 𝔪_A N` is free over `B ⧸ 𝔪_A B`. -/
+/-- For a local homomorphism $`A \to B` of local rings with {lean}`B` Noetherian, a finite
+{lean}`B`-module {lean}`N` flat over {lean}`A` is free over {lean}`B` if $`N / \mathfrak{m}_A N` is
+free over $`B / \mathfrak{m}_A B`. -/
 theorem Free.of_free_closed_fiber {A B N : Type*} [CommRing A] [IsLocalRing A]
     [CommRing B] [IsLocalRing B] [IsNoetherianRing B] [Algebra A B]
     [IsLocalHom (algebraMap A B)] [AddCommGroup N] [Module A N] [Module B N]
@@ -560,10 +580,10 @@ theorem Free.of_free_closed_fiber {A B N : Type*} [CommRing A] [IsLocalRing A]
 
 variable {x : R}
 
-/-- **Local criterion for flatness** along a regular element (Stacks, Tag 00ML, for the ideal
-`(x)`). Let `R` and `S` be Noetherian, `M` a finite `S`-module and `x ∈ R` with image in the
-Jacobson radical of `S`. If `x` is `M`-regular and `M ⧸ x M` is flat over `R ⧸ (x)`, then `M` is
-flat over `R`. -/
+/-- *Local criterion for flatness* along a regular element (Stacks, Tag 00ML, for the ideal $`(x)`).
+Let {lean}`R` and {lean}`S` be Noetherian, {lean}`M` a finite {lean}`S`-module and $`x \in R` with
+image in the Jacobson radical of {lean}`S`. If {lean}`x` is {lean}`M`-regular and $`M / x M` is flat
+over $`R / (x)`, then {lean}`M` is flat over {lean}`R`. -/
 @[stacks 00ML "the case of a principal ideal"]
 theorem Flat.of_flat_quotSMulTop [IsNoetherianRing R] {S : Type*} [CommRing S]
     [IsNoetherianRing S] [Algebra R S] [Module S M] [IsScalarTower R S M] [Module.Finite S M]
@@ -575,10 +595,10 @@ theorem Flat.of_flat_quotSMulTop [IsNoetherianRing R] {S : Type*} [CommRing S]
   refine of_subtype_rTensor_injective (S := S) ?_ reg.span_singleton_subtype_rTensor_injective
   simpa [Ideal.map_span, Ideal.span_singleton_le_iff_mem] using hx
 
-/-- **Local criterion for flatness** along a regular element, for a local homomorphism `R → S` of
-Noetherian local rings (Stacks, Lemma 10.99.10 (00ML), for the ideal `(x)`): if `x` lies in the
-maximal ideal of `R`, is `M`-regular, and `M ⧸ x M` is flat over `R ⧸ (x)`, then the finite
-`S`-module `M` is flat over `R`. -/
+/-- *Local criterion for flatness* along a regular element, for a local homomorphism $`R \to S` of
+Noetherian local rings (Stacks, Lemma 10.99.10 (00ML), for the ideal $`(x)`): if {lean}`x` lies in
+the maximal ideal of {lean}`R`, is {lean}`M`-regular, and $`M / x M` is flat over $`R / (x)`, then
+the finite {lean}`S`-module {lean}`M` is flat over {lean}`R`. -/
 @[stacks 00ML "the case of a principal ideal"]
 theorem Flat.of_flat_quotSMulTop_of_isLocalHom [IsLocalRing R] [IsNoetherianRing R] {S : Type*}
     [CommRing S] [IsLocalRing S] [IsNoetherianRing S] [Algebra R S]
@@ -589,8 +609,8 @@ theorem Flat.of_flat_quotSMulTop_of_isLocalHom [IsLocalRing R] [IsNoetherianRing
     rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
     exact map_nonunit (algebraMap R S) x hx) reg
 
-/-- For an `M`-regular element `x` as in `Module.Flat.of_flat_quotSMulTop`, `M ⧸ x M` is flat over
-`R ⧸ (x)` if and only if `M` is flat over `R`. -/
+/-- For an {lean}`M`-regular element {lean}`x` as in {name}`Module.Flat.of_flat_quotSMulTop`,
+$`M / x M` is flat over $`R / (x)` if and only if {lean}`M` is flat over {lean}`R`. -/
 theorem flat_quotSMulTop_iff_flat [IsNoetherianRing R] {S : Type*} [CommRing S]
     [IsNoetherianRing S] [Algebra R S] [Module S M] [IsScalarTower R S M] [Module.Finite S M]
     (hx : algebraMap R S x ∈ Ring.jacobson S) (reg : IsSMulRegular M x) :
@@ -600,10 +620,11 @@ theorem flat_quotSMulTop_iff_flat [IsNoetherianRing R] {S : Type*} [CommRing S]
 /-! ### Along a regular element of the algebra -/
 
 open Pointwise in
-/-- **Flatness along a regular element of the algebra.** Let `S` be a Noetherian `R`-algebra, `M`
-a finite `S`-module and `x` an `M`-regular element of the Jacobson radical of `S`. If `M ⧸ x M` is
-flat over `R`, then so is `M`. Unlike `Module.Flat.of_flat_quotSMulTop`, the element `x` need not
-come from `R`, and `R` need not be Noetherian. -/
+/-- *Flatness along a regular element of the algebra.* Let {lean}`S` be a Noetherian
+{lean}`R`-algebra, {lean}`M` a finite {lean}`S`-module and {lean}`x` an {lean}`M`-regular element of
+the Jacobson radical of {lean}`S`. If $`M / x M` is flat over {lean}`R`, then so is {lean}`M`.
+Unlike {name}`Module.Flat.of_flat_quotSMulTop`, the element {lean}`x` need not come from {lean}`R`,
+and {lean}`R` need not be Noetherian. -/
 theorem Flat.of_flat_quotSMulTop_of_isSMulRegular {S : Type*} [CommRing S] [IsNoetherianRing S]
     [Algebra R S] [Module S M] [IsScalarTower R S M] [Module.Finite S M] {x : S}
     (hx : x ∈ Ring.jacobson S) (reg : IsSMulRegular M x)
@@ -647,11 +668,12 @@ theorem Flat.of_flat_quotSMulTop_of_isSMulRegular {S : Type*} [CommRing S] [IsNo
 end Module
 
 open IsLocalRing in
-/-- Let `g : R → S` and `f : S → T` be ring homomorphisms of local rings, with `S` and `T`
-Noetherian and `f` local. If `f ∘ g` is flat and `g` maps the maximal ideal of `R` onto a generating
-set of the maximal ideal of `S`, then `f` is flat. This is flatness over the fibres
-(`Module.Flat.of_flat_quotient_map`), whose fibre condition holds because `S ⧸ 𝔪_R S` is a field.
-Unlike the module version, it applies to endomorphisms such as Frobenius. -/
+/-- Let $`g : R \to S` and $`f : S \to T` be ring homomorphisms of local rings, with {lean}`S` and
+{lean}`T` Noetherian and {lean}`f` local. If $`f \circ g` is flat and {lean}`g` maps the maximal
+ideal of {lean}`R` onto a generating set of the maximal ideal of {lean}`S`, then {lean}`f` is flat.
+This is flatness over the fibres ({name}`Module.Flat.of_flat_quotient_map`), whose fibre condition
+holds because $`S / \mathfrak{m}_R S` is a field. Unlike the module version, it applies to
+endomorphisms such as Frobenius. -/
 theorem RingHom.Flat.of_comp_of_map_maximalIdeal_eq {R S T : Type*} [CommRing R] [IsLocalRing R]
     [CommRing S] [IsLocalRing S] [IsNoetherianRing S] [CommRing T] [IsLocalRing T]
     [IsNoetherianRing T] (g : R →+* S) (f : S →+* T) [IsLocalHom f] (hfg : (f.comp g).Flat)
@@ -672,8 +694,9 @@ namespace Module
 
 universe u v
 
-/-- The induction on the length behind `Module.Flat.of_isWeaklyRegular_map_algebraMap`, stated for
-all local homomorphisms in the given universes so that it applies to `R ⧸ (x) → S ⧸ x S`. -/
+/-- The induction on the length behind {forward}`Module.Flat.of_isWeaklyRegular_map_algebraMap`,
+stated for all local homomorphisms in the given universes so that it applies to
+$`R / (x) \to S / x S`. -/
 private theorem flat_of_isWeaklyRegular_map_algebraMap_aux (n : ℕ) :
     ∀ (R : Type u) (S : Type v) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [CommRing S]
       [IsLocalRing S] [IsNoetherianRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
@@ -735,10 +758,10 @@ private theorem flat_of_isWeaklyRegular_map_algebraMap_aux (n : ℕ) :
 variable {R S : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [CommRing S]
   [IsLocalRing S] [IsNoetherianRing S]
 
-/-- **Flatness from a regular sequence.** Let `R → S` be a local homomorphism of Noetherian local
-rings. If `r₁, …, rₙ` generate the maximal ideal of `R` and their images form a weakly `S`-regular
-sequence, then `S` is flat over `R`. This iterates the local criterion
-`Module.Flat.of_flat_quotSMulTop_of_isLocalHom` along the sequence. -/
+/-- *Flatness from a regular sequence.* Let $`R \to S` be a local homomorphism of Noetherian local
+rings. If $`r_1, \ldots, r_n` generate the maximal ideal of {lean}`R` and their images form a weakly
+{lean}`S`-regular sequence, then {lean}`S` is flat over {lean}`R`. This iterates the local criterion
+{name}`Module.Flat.of_flat_quotSMulTop_of_isLocalHom` along the sequence. -/
 theorem Flat.of_isWeaklyRegular_map_algebraMap [Algebra R S] [IsLocalHom (algebraMap R S)]
     {rs : List R} (hrs : Ideal.ofList rs = maximalIdeal R)
     (hreg : IsWeaklyRegular S (rs.map (algebraMap R S))) : Flat R S :=
@@ -746,11 +769,11 @@ theorem Flat.of_isWeaklyRegular_map_algebraMap [Algebra R S] [IsLocalHom (algebr
 
 end Module
 
-/-- **Flatness from a regular sequence**, for a local homomorphism `f : R →+* S` of Noetherian
-local rings: if `r₁, …, rₙ` generate the maximal ideal of `R` and `f r₁, …, f rₙ` is a weakly
-`S`-regular sequence, then `f` is flat. Unlike `Module.Flat.of_isWeaklyRegular_map_algebraMap`,
-this applies to endomorphisms, such as Frobenius, without an algebra structure of `R` over
-itself. -/
+/-- *Flatness from a regular sequence*, for a local homomorphism {lean}`f : R →+* S` of Noetherian
+local rings: if $`r_1, \ldots, r_n` generate the maximal ideal of {lean}`R` and
+$`f r_1, \ldots, f r_n` is a weakly {lean}`S`-regular sequence, then {lean}`f` is flat. Unlike
+{name}`Module.Flat.of_isWeaklyRegular_map_algebraMap`, this applies to endomorphisms, such as
+Frobenius, without an algebra structure of {lean}`R` over itself. -/
 theorem RingHom.Flat.of_isWeaklyRegular_map {R S : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] [CommRing S] [IsLocalRing S] [IsNoetherianRing S] (f : R →+* S)
     [IsLocalHom f] {rs : List R} (hrs : Ideal.ofList rs = IsLocalRing.maximalIdeal R)

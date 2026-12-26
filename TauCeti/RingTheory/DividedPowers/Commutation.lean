@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Algebra.Polynomial.Semiconj
 public import TauCeti.RingTheory.DividedPowers.Associative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting binomial coefficients with divided powers
 
-Suppose that `a * x = x * (a + c)` in an associative algebra over `ℚ`, with `c` commuting with
-`x`.  This file combines polynomial semiconjugacy with normalized powers to prove
+Suppose that $`a \cdot x = x \cdot (a + c)` in an associative algebra over $`\mathbb{Q}`, with $`c`
+commuting with $`x`. This file combines polynomial semiconjugacy with normalized powers to prove
 
-```text
+```
 (a choose m) x⁽ⁿ⁾ = x⁽ⁿ⁾ (a + n c choose m),
 x⁽ⁿ⁾ (a choose m) = (a - n c choose m) x⁽ⁿ⁾.
 ```
 
 These identities are the Cartan/root-vector reordering rules used in a PBW basis of the Kostant
-integral form.  Their significance is integral: although `x⁽ⁿ⁾` contains the denominator `n!`,
+integral form.  Their significance is integral: although $`x^{(n)}` contains the denominator $`n!`,
 moving it past a Cartan binomial coefficient introduces no new rational coefficient.
 
 ## Main results
 
-* `TauCeti.Associative.ringChoose_mul_dividedPower`: move a binomial coefficient to the right.
-* `TauCeti.Associative.dividedPower_mul_ringChoose`: move a binomial coefficient to the left.
+* {forward}`TauCeti.Associative.ringChoose_mul_dividedPower`: move a binomial coefficient to the
+  right.
+* {forward}`TauCeti.Associative.dividedPower_mul_ringChoose`: move a binomial coefficient to the
+  left.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -43,7 +48,7 @@ universe u
 variable {A : Type u} [Ring A] [Algebra ℚ A] [BinomialRing A]
 
 /-- A generalized binomial coefficient can be moved to the right across a divided power by
-shifting its argument by `n • c`. -/
+shifting its argument by $`n \cdot c`. -/
 theorem ringChoose_mul_dividedPower (m : ℕ) {a x c : A}
     (h : a * x = x * (a + c)) (hc : Commute c x) (n : ℕ) :
     Ring.choose a m * dividedPower n x =
@@ -51,7 +56,7 @@ theorem ringChoose_mul_dividedPower (m : ℕ) {a x c : A}
   rw [dividedPower_def, mul_smul_comm, smul_mul_assoc, ringChoose_mul_pow m h hc n]
 
 /-- A generalized binomial coefficient can be moved to the left across a divided power by
-shifting its argument by `-n • c`. -/
+shifting its argument by $`-n \cdot c`. -/
 theorem dividedPower_mul_ringChoose (m : ℕ) {a x c : A}
     (h : a * x = x * (a + c)) (hc : Commute c x) (n : ℕ) :
     dividedPower n x * Ring.choose a m =

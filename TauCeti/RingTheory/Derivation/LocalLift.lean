@@ -9,29 +9,37 @@ public import TauCeti.RingTheory.Derivation.Localization
 public import TauCeti.RingTheory.Kaehler.Conormal
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.LocalProperties.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting local residue functionals to global derivations
 
-Let `A` be a local localization of a `k`-algebra `R` at a submonoid `S`, with residue field `κ`.
-When `Ω[R⁄k]` is finitely generated and projective over `R`, `Ω[A⁄k]` is projective over `A` by
-`Module.projective_of_isLocalizedModule` applied to `KaehlerDifferential.map`. Any `κ`-linear
-functional `φ : κ ⊗[A] Ω[A⁄k] →ₗ[κ] κ` lifts to an `A`-linear map `Ω[A⁄k] →ₗ[A] A`, hence to a
-`k`-derivation `D` of `A`; applying `Derivation.exists_extendOfIsLocalization_eq_smul` produces
-`s ∈ S` and a global `k`-derivation `δ` of `R` whose extension to `A` equals `algebraMap R A s • D`,
-and therefore agrees modulo `𝔪_A` with `s • φ ∘ (1 ⊗ d)`.
+Let $`A` be a local localization of a $`k`-algebra $`R` at a submonoid $`S`, with residue field
+$`\kappa`. When $`\Omega_{R/k}` is finitely generated and projective over $`R`, $`\Omega_{A/k}` is
+projective over $`A` by {name}`Module.projective_of_isLocalizedModule` applied to
+{name}`KaehlerDifferential.map`. Any $`\kappa`-linear functional $`\varphi` from
+$`\kappa \otimes_A \Omega_{A/k}` to $`\kappa` lifts to an $`A`-linear map from $`\Omega_{A/k}` to
+$`A`, hence to a $`k`-derivation $`D` of $`A`; applying
+{name}`Derivation.exists_extendOfIsLocalization_eq_smul` produces $`s \in S` and a global
+$`k`-derivation $`\delta` of $`R` whose extension to $`A` equals
+$`\operatorname{algebraMap}_{R,A}(s) \cdot D`, and therefore agrees modulo $`\mathfrak{m}_A` with
+$`s \cdot \varphi \circ (1 \otimes d)`.
 
-When `κ` is formally smooth over `k`, the tensors `1 ⊗ d(t j)` of a minimal generating set `t` of
-`𝔪_A` are `κ`-linearly independent (`KaehlerDifferential.linearIndependent_tmul_D`). Dualizing
-produces, for each coordinate `i`, a global derivation `δ` and denominator `s ∈ S` sending `t j` to
-`s · δ_{ij}` modulo `𝔪_A`.
+When $`\kappa` is formally smooth over $`k`, the tensors $`1 \otimes d(t j)` of a minimal generating
+set $`t` of $`\mathfrak{m}_A` are $`\kappa`-linearly independent
+({name}`KaehlerDifferential.linearIndependent_tmul_D`). Dualizing produces, for each coordinate
+$`i`, a global derivation $`\delta` and denominator $`s \in S` sending $`t(j)` to
+$`s \cdot \delta_{ij}` modulo $`\mathfrak{m}_A`.
 
 ## Main results
 
-* `TauCeti.exists_derivation_residue_eq`: lifts a `κ`-linear functional on `κ ⊗[A] Ω[A⁄k]` to
-  a global derivation of `R` up to a unit denominator `s ∈ S`;
-* `TauCeti.exists_dual_derivation`: constructs global derivations dual modulo `𝔪_A` to a
-  minimal generating set of `𝔪_A`.
+* {forward}`TauCeti.exists_derivation_residue_eq`: lifts a $`\kappa`-linear functional on
+  $`\kappa \otimes_A \Omega_{A/k}` to a global derivation of $`R` up to a unit denominator
+  $`s \in S`;
+* {forward}`TauCeti.exists_dual_derivation`: constructs global derivations dual modulo
+  $`\mathfrak{m}_A` to a minimal generating set of $`\mathfrak{m}_A`.
 -/
 
 public section
@@ -40,10 +48,12 @@ open IsLocalRing KaehlerDifferential TensorProduct
 
 namespace TauCeti
 
-/-- Given a `κ`-linear functional `φ : κ ⊗[A] Ω[A⁄k] →ₗ[κ] κ` on a local localization `A` of a
-`k`-algebra `R` with finitely generated projective `Ω[R⁄k]`, there exist `s ∈ S` and a global
-`k`-derivation `δ : Derivation k R R` whose localization `D : Derivation k A A` satisfies
-`residue A (D x) = residue A (algebraMap R A s) * φ (1 ⊗ d x)` for all `x : A`. -/
+/-- Given a $`\kappa`-linear functional $`\varphi` from $`\kappa \otimes_A \Omega_{A/k}` to
+$`\kappa` on a local localization {lean}`A` of a {lean}`k`-algebra {lean}`R` with finitely generated
+projective {lean}`Ω[R⁄k]`, there exist $`s \in S` and a global {lean}`k`-derivation $`\delta` of
+type {lean}`Derivation k R R` whose localization {lean}`D : Derivation k A A` satisfies
+$`\operatorname{residue}_A(D(x)) = \operatorname{residue}_A(\operatorname{algebraMap}_{R,A}(s)) \cdot \varphi(1 \otimes d(x))`
+for all $`x : A`. -/
 theorem exists_derivation_residue_eq {k R A : Type*} [CommRing k] [CommRing R] [CommRing A]
     [Algebra k R] [Algebra R A] [Algebra k A] [IsScalarTower k R A]
     [Module.Projective R Ω[R⁄k]] [Module.Finite R Ω[R⁄k]]
@@ -73,10 +83,11 @@ theorem exists_derivation_residue_eq {k R A : Type*} [CommRing k] [CommRing R] [
       LinearMap.congr_fun hfA (KaehlerDifferential.D k A x)
   simpa [D, Submonoid.smul_def, Algebra.smul_def, map_mul, hfAx] using hdx
 
-/-- For a minimal system of generators `t : Fin r → A` of the maximal ideal of a local localization
-`A` of `R` (with `Ω[R⁄k]` finite projective and `κ` formally smooth over `k`), each coordinate `i`
-admits a global derivation `δ` and a denominator `s ∈ S` such that the localization `D` of `δ`
-sends `t j` to `s · δ_{ij}` modulo `𝔪_A`. -/
+/-- For a minimal system of generators {lean}`t : Fin r → A` of the maximal ideal of a local
+localization {lean}`A` of {lean}`R` (with {lean}`Ω[R⁄k]` finite projective and $`\kappa` formally
+smooth over {lean}`k`), each coordinate {lean}`i` admits a global derivation $`\delta` and a
+denominator $`s \in S` such that the localization {name}`D` of $`\delta` sends $`t(j)` to
+$`s \cdot \delta_{ij}` modulo $`\mathfrak{m}_A`. -/
 theorem exists_dual_derivation {k R A : Type*} [CommRing k] [CommRing R] [CommRing A]
     [Algebra k R] [Algebra R A] [Algebra k A] [IsScalarTower k R A]
     [Module.Projective R Ω[R⁄k]] [Module.Finite R Ω[R⁄k]]

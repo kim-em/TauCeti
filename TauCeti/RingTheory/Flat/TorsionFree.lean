@@ -9,47 +9,55 @@ public import Mathlib.RingTheory.Flat.TorsionFree
 public import TauCeti.LinearAlgebra.TensorProduct.Kernel
 import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of torsion-free modules and base change of kernels
 
-Over a Bézout domain `R`, every torsion-free `R`-module is flat (`Module.Flat.of_isBezout`).
+Over a Bézout domain $`R`, every torsion-free $`R`-module is flat
+({forward}`Module.Flat.of_isBezout`).
 
-Let `R` be a principal ideal domain and `f : M →ₗ[R] N` a linear map into a torsion-free
-`R`-module. Extending scalars to an `R`-algebra `A` always gives the containment
-`(ker f).baseChange A ≤ ker (f.baseChange A)`. This file also shows that the containment is an
-equality for **every** `A` as soon as it is one for the residue fields `A = R ⧸ p` of the maximal
-ideals `p` of `R`; that is, formation of `ker f` commutes with arbitrary base change once it
-commutes with reduction modulo every maximal ideal.
+Let $`R` be a principal ideal domain and $`f \colon M \to N` a linear map into a torsion-free
+$`R`-module. Extending scalars to an $`R`-algebra $`A` always gives the containment
+{name}`Submodule.baseChange` of $`\ker f` to $`A` $`\le` the kernel of {name}`LinearMap.baseChange`
+of $`f` to $`A`. This file also shows that the containment is an equality for *every* $`A` as soon
+as it is one for the residue fields $`A = R / p` of the maximal ideals $`p` of $`R`; that is,
+formation of $`\ker f` commutes with arbitrary base change once it commutes with reduction modulo
+every maximal ideal.
 
-Both conditions are equivalent to the torsion-freeness of the cokernel `N ⧸ range f`
-(`LinearMap.isTorsionFree_quotient_range_iff_forall_isMaximal`); over a principal ideal domain a
-torsion-free module is flat, so the equality for every `A` is then
-`LinearMap.ker_baseChange_of_flat_quotient_range`.
+Both conditions are equivalent to the torsion-freeness of the cokernel $`N / \operatorname{range} f`
+({forward}`LinearMap.isTorsionFree_quotient_range_iff_forall_isMaximal`); over a principal ideal
+domain a torsion-free module is flat, so the equality for every $`A` is then
+{name}`LinearMap.ker_baseChange_of_flat_quotient_range`.
 
-A typical application is to the invariant ring of a finite group `G` acting on a flat algebra `B`
-over `R`: it is the kernel of `b ↦ (g • b - b)_g`, so formation of `B^G` commutes with every base
-change exactly when, for every maximal ideal `p`, every invariant of `B ⧸ p B` lifts to an
-invariant of `B`.
+A typical application is to the invariant ring of a finite group $`G` acting on a flat algebra $`B`
+over $`R`: it is the kernel of $`b \mapsto (g \cdot b - b)_g`, so formation of $`B^G` commutes with
+every base change exactly when, for every maximal ideal $`p`, every invariant of $`B / p B` lifts to
+an invariant of $`B`.
 
 ## Main results
 
-* `Module.Flat.of_isBezout`: every torsion-free module over a Bézout domain is flat.
-* `Module.IsTorsionFree.of_flat_localization`: if the localization of an `R`-algebra `S` at a
-  submonoid of nonzerodivisors is flat over `R`, for instance étale, then `S` is torsion free over
-  `R`.
-* `LinearMap.isTorsionFree_quotient_range_iff_forall_isMaximal`: the cokernel of `f` is
-  torsion-free if and only if, for every maximal ideal `p`, every element of the kernel of
-  `f.baseChange (R ⧸ p)` comes from `ker f`.
-* `LinearMap.ker_baseChange_of_forall_isMaximal`: under that condition at every maximal ideal,
-  `ker (f.baseChange A) = (ker f).baseChange A` for every `R`-algebra `A`.
+* {forward}`Module.Flat.of_isBezout`: every torsion-free module over a Bézout domain is flat.
+* {forward}`Module.IsTorsionFree.of_flat_localization`: if the localization of an $`R`-algebra $`S`
+  at a submonoid of nonzerodivisors is flat over $`R`, for instance étale, then $`S` is torsion free
+  over $`R`.
+* {forward}`LinearMap.isTorsionFree_quotient_range_iff_forall_isMaximal`: the cokernel of $`f` is
+  torsion-free if and only if, for every maximal ideal $`p`, every element of the kernel of
+  {name}`LinearMap.baseChange` of $`f` to $`R / p` comes from $`\ker f`.
+* {forward}`LinearMap.ker_baseChange_of_forall_isMaximal`: under that condition at every maximal
+  ideal, the kernel of {name}`LinearMap.baseChange` of $`f` to $`A` equals
+  {name}`Submodule.baseChange` of $`\ker f` to $`A` for every $`R`-algebra $`A`.
 
 ## Implementation notes
 
-Reduction modulo a prime element `π` detects `π`-torsion in the cokernel: if `π • n = f m`, then
-`1 ⊗ m` lies in the kernel of `f.baseChange (R ⧸ (π))`, and writing it as the image of an element
-of `(R ⧸ (π)) ⊗ ker f` shows `m ∈ ker f + π • M`, whence `n ∈ range f` because `N` is
-torsion-free. Factoring an arbitrary nonzero scalar into primes handles the remaining torsion.
+Reduction modulo a prime element $`\pi` detects $`\pi`-torsion in the cokernel: if
+$`\pi \cdot n = f m`, then $`1 \otimes m` lies in the kernel of {name}`LinearMap.baseChange` of
+$`f` to $`R / (\pi)`, and
+writing it as the image of an element of $`(R / (\pi)) \otimes \ker f` shows
+$`m \in \ker f + \pi \cdot M`, whence $`n \in \operatorname{range} f` because $`N` is torsion-free.
+Factoring an arbitrary nonzero scalar into primes handles the remaining torsion.
 -/
 
 public section
@@ -60,8 +68,9 @@ instance Module.Flat.of_isBezout {R M : Type*} [CommRing R] [IsDomain R] [IsBezo
   Module.Flat.flat_iff_torsion_eq_bot_of_isBezout.mpr
     (Submodule.isTorsionFree_iff_torsion_eq_bot.mp inferInstance)
 
-/-- If an `R`-algebra `S` is localized at a submonoid `M` of nonzerodivisors and `S_M` is flat over
-`R`, for instance étale, then `S` is torsion free over `R`: it embeds in `S_M`. -/
+/-- If an {lean}`R`-algebra {lean}`S` is localized at a submonoid {lean}`M` of nonzerodivisors and
+$`S_M` is flat over {lean}`R`, for instance étale, then {lean}`S` is torsion free over {lean}`R`: it
+embeds in $`S_M`. -/
 theorem Module.IsTorsionFree.of_flat_localization {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] {M : Submonoid S} (hM : M ≤ nonZeroDivisors S)
     [Module.Flat R (Localization M)] : Module.IsTorsionFree R S :=
@@ -76,9 +85,10 @@ variable {R M N : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (f : M →ₗ[R] N)
 
 omit [IsPrincipalIdealRing R] in
-/-- Reduction modulo a prime element `π` detects `π`-torsion in the cokernel of `f`: if every
-element of the kernel of `f.baseChange (R ⧸ (π))` comes from `ker f` and `N` is torsion-free, then
-`π • n ∈ range f` implies `n ∈ range f`. -/
+/-- Reduction modulo a prime element {lean}`π` detects {lean}`π`-torsion in the cokernel of
+{lean}`f`: if every element of the kernel of {lean}`f.baseChange (R ⧸ Ideal.span {π})` comes from
+{lean}`ker f` and {lean}`N` is torsion-free, then {lean}`π • n ∈ range f` implies
+{lean}`n ∈ range f`. -/
 private theorem mem_range_of_prime_smul_mem_range [Module.IsTorsionFree R N] {π : R}
     (hπ : Prime π)
     (h : ker (f.baseChange (R ⧸ Ideal.span {π})) ≤ (ker f).baseChange (R ⧸ Ideal.span {π}))
@@ -102,11 +112,12 @@ private theorem mem_range_of_prime_smul_mem_range [Module.IsTorsionFree R N] {π
       mem_ker.1 k.property,
     zero_sub, neg_neg, hm]
 
-/-- Over a principal ideal domain, for a linear map `f : M →ₗ[R] N` into a torsion-free module,
-**the cokernel `N ⧸ range f` is torsion-free if and only if, for every maximal ideal `p`, every
-element of the kernel of `f.baseChange (R ⧸ p)` comes from `ker f`**. The reverse containment
-always holds, so the condition says that formation of `ker f` commutes with reduction modulo
-every maximal ideal. -/
+/-- Over a principal ideal domain, for a linear map {lean}`f : M →ₗ[R] N` into a torsion-free
+module, *the cokernel {lean}`N ⧸ range f` is torsion-free if and only if, for every maximal ideal
+$`p`, every element of the kernel of {name}`LinearMap.baseChange` of {lean}`f` to $`R / p` comes
+from {lean}`ker f`*. The reverse
+containment always holds, so the condition says that formation of {lean}`ker f` commutes with
+reduction modulo every maximal ideal. -/
 theorem isTorsionFree_quotient_range_iff_forall_isMaximal [Module.IsTorsionFree R N] :
     Module.IsTorsionFree R (N ⧸ range f) ↔
       ∀ p : Ideal R, p.IsMaximal → ker (f.baseChange (R ⧸ p)) ≤ (ker f).baseChange (R ⧸ p) := by
@@ -123,9 +134,10 @@ theorem isTorsionFree_quotient_range_iff_forall_isMaximal [Module.IsTorsionFree 
     exact ih _ (.of_ne_zero ha) (mem_range_of_prime_smul_mem_range f hπ
       (h _ (PrincipalIdealRing.isMaximal_of_irreducible hπ.irreducible)) hn)
 
-/-- Over a principal ideal domain, for a linear map `f : M →ₗ[R] N` into a torsion-free module,
-**if formation of `ker f` commutes with reduction modulo every maximal ideal, then it commutes with
-every base change**: `ker (f.baseChange A) = (ker f).baseChange A` for every `R`-algebra `A`. -/
+/-- Over a principal ideal domain, for a linear map {lean}`f : M →ₗ[R] N` into a torsion-free
+module, *if formation of {lean}`ker f` commutes with reduction modulo every maximal ideal, then it
+commutes with every base change*: {lean}`ker (f.baseChange A) = (ker f).baseChange A` for every
+{lean}`R`-algebra {lean}`A`. -/
 theorem ker_baseChange_of_forall_isMaximal [Module.IsTorsionFree R N]
     (h : ∀ p : Ideal R, p.IsMaximal → ker (f.baseChange (R ⧸ p)) ≤ (ker f).baseChange (R ⧸ p))
     (A : Type*) [Ring A] [Algebra R A] :

@@ -9,32 +9,39 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Extension.Basic
 import Mathlib.RingTheory.Etale.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique lifting for formally étale algebras
 
-Combines `Algebra.FormallySmooth.liftOfSurjective` and `Algebra.FormallyUnramified.ext'` into a
-single unique-lifting statement for formally étale algebras along surjective algebra homomorphisms
-with nilpotent kernel, together with specializations to separable field extensions over a
-localization and to squared-kernel thickenings `R ⧸ (ker θ)² →ₐ[A] B` (`AlgHom.kerSquareLift`).
+Combines {name}`Algebra.FormallySmooth.liftOfSurjective` and {name}`Algebra.FormallyUnramified.ext'`
+into a single unique-lifting statement for formally étale algebras along surjective algebra
+homomorphisms with nilpotent kernel, together with specializations to separable field extensions
+over a localization and to squared-kernel thickenings an $`A`-algebra map from
+$`R / (\ker \theta)^2` to $`B` ({name}`AlgHom.kerSquareLift`).
 
 ## Main results
 
-* `Algebra.FormallyEtale.existsUnique_lift_of_surjective`: every `A`-algebra map from a formally
-  étale `A`-algebra `K` lifts uniquely along any surjective `A`-algebra map `π : B →ₐ[A] C` with
-  nilpotent kernel.
-* `Algebra.FormallyEtale.existsUnique_lift_of_isSeparable`: specialization to a separable field
-  extension `K / F` over a localization `F` of `A` (such as `ℤ_p → ℚ_p → ℚ_p^alg`).
-* `AlgHom.existsUnique_lift_kerSquareLift`: unique lifting along `θ.kerSquareLift` for any
-  surjective `θ : R →ₐ[A] B`.
+* {forward}`Algebra.FormallyEtale.existsUnique_lift_of_surjective`: every $`A`-algebra map from a
+  formally étale $`A`-algebra $`K` lifts uniquely along any surjective $`A`-algebra map
+  $`\pi \colon B \to C` with nilpotent kernel.
+* {forward}`Algebra.FormallyEtale.existsUnique_lift_of_isSeparable`: specialization to a separable
+  field extension $`K / F` over a localization $`F` of $`A` (such as
+  $`\mathbb{Z}_p \to \mathbb{Q}_p \to \mathbb{Q}_p^{\mathrm{alg}}`).
+* {forward}`AlgHom.existsUnique_lift_kerSquareLift`: unique lifting along
+  {name}`AlgHom.kerSquareLift` of $`\theta` for any surjective
+  $`A`-algebra map $`\theta \colon R \to B`.
 -/
 
 public section
 
 namespace Algebra.FormallyEtale
 
-/-- Every `A`-algebra homomorphism from a formally étale `A`-algebra `K` lifts uniquely along any
-surjective `A`-algebra homomorphism `π : B →ₐ[A] C` with nilpotent kernel. -/
+/-- Every {lean}`A`-algebra homomorphism from a formally étale {lean}`A`-algebra {lean}`K` lifts
+uniquely along any surjective {lean}`A`-algebra homomorphism {lean}`π : B →ₐ[A] C` with nilpotent
+kernel. -/
 theorem existsUnique_lift_of_surjective
     {A K B C : Type*} [CommRing A] [CommRing K] [Algebra A K] [Algebra.FormallyEtale A K]
     [CommRing B] [Algebra A B] [CommRing C] [Algebra A C]
@@ -48,8 +55,9 @@ theorem existsUnique_lift_of_surjective
     Algebra.FormallyUnramified.ext' (π : B →+* C) hI ρ' ρ fun z ↦
       (AlgHom.congr_fun hρ' z).trans (AlgHom.congr_fun hρ z).symm⟩
 
-/-- Specialization of `existsUnique_lift_of_surjective` to a separable field extension `K / F`
-where `F` is a localization of `A` (for example `ℤ_p → ℚ_p → ℚ_p^alg`). -/
+/-- Specialization of {name}`existsUnique_lift_of_surjective` to a separable field extension
+$`K / F` where {lean}`F` is a localization of {lean}`A` (for example
+$`\mathbb{Z}_p \to \mathbb{Q}_p \to \mathbb{Q}_p^{\mathrm{alg}}`). -/
 theorem existsUnique_lift_of_isSeparable
     {A F K B C : Type*} [CommRing A] [Field F] [Field K]
     [Algebra A F] [Algebra A K] [Algebra F K] [IsScalarTower A F K]
@@ -67,8 +75,9 @@ end Algebra.FormallyEtale
 
 namespace AlgHom
 
-/-- Every `A`-algebra map from a formally étale `A`-algebra `K` into `B` lifts uniquely along
-`θ.kerSquareLift : R ⧸ (ker θ)² →ₐ[A] B` for any surjective `θ : R →ₐ[A] B`. -/
+/-- Every {lean}`A`-algebra map from a formally étale {lean}`A`-algebra {lean}`K` into {lean}`B`
+lifts uniquely along {lean}`θ.kerSquareLift : R ⧸ RingHom.ker (θ : R →+* B) ^ 2 →ₐ[A] B` for any
+surjective {lean}`θ : R →ₐ[A] B`. -/
 theorem existsUnique_lift_kerSquareLift
     {A R B K : Type*} [CommRing A] [CommRing R] [CommRing B] [CommRing K]
     [Algebra A R] [Algebra A B] [Algebra A K] [Algebra.FormallyEtale A K]

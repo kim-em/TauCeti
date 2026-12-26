@@ -10,29 +10,33 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.RingHom.Flat
 
 import TauCeti.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzerodivisors in flat algebras
 
-A flat algebra `A` over a commutative ring `R` is torsion-free: multiplication by a nonzerodivisor
-of `R` is injective on `A` (`Module.Flat.isSMulRegular_of_nonZeroDivisors`). Since the image of
-`R` in `A` is central, this says that the structure map sends nonzerodivisors of `R` to
-nonzerodivisors of `A`. Over a Bezout domain, such as a discrete valuation ring, torsion-freeness
+A flat algebra $`A` over a commutative ring $`R` is torsion-free: multiplication by a nonzerodivisor
+of $`R` is injective on $`A` ({name}`Module.Flat.isSMulRegular_of_nonZeroDivisors`). Since the image
+of $`R` in $`A` is central, this says that the structure map sends nonzerodivisors of $`R` to
+nonzerodivisors of $`A`. Over a Bezout domain, such as a discrete valuation ring, torsion-freeness
 is also sufficient for flatness, so an algebra over a Bezout domain is flat exactly when every
 nonzero scalar becomes a nonzerodivisor.
 
 ## Main results
 
-* `Module.Flat.algebraMap_mem_nonZeroDivisors` and `RingHom.Flat.map_mem_nonZeroDivisors`: the
-  structure map of a flat `R`-algebra (or any flat ring homomorphism) sends nonzerodivisors to
-  nonzerodivisors; in particular, `RingHom.Flat.mem_nonZeroDivisors_of_aeval` shows that `w : S` is
-  a nonzerodivisor whenever evaluation `R[X] →+* S` at `w` is flat.
-* `Module.Flat.flat_iff_algebraMap_mem_nonZeroDivisors_of_isBezout`: over a Bezout domain, an
-  algebra is flat exactly when the structure map sends nonzero elements to nonzerodivisors.
-* `Module.Flat.of_algebraMap_injective_of_isBezout`: a domain is flat over a Bezout domain mapping
-  injectively into it.
-* `Module.Flat.not_quotient_of_mem_nonZeroDivisors`: the quotient `R ⧸ I` by a proper ideal `I`
-  containing a nonzerodivisor is not flat over `R`.
+* {forward}`Module.Flat.algebraMap_mem_nonZeroDivisors` and
+  {forward}`RingHom.Flat.map_mem_nonZeroDivisors`: the structure map of a flat $`R`-algebra (or any
+  flat ring homomorphism) sends nonzerodivisors to nonzerodivisors; in particular,
+  {forward}`RingHom.Flat.mem_nonZeroDivisors_of_aeval` shows that $`w : S` is a nonzerodivisor
+  whenever evaluation from $`R[X]` to $`S` at $`w` is flat.
+* {forward}`Module.Flat.flat_iff_algebraMap_mem_nonZeroDivisors_of_isBezout`: over a Bezout domain,
+  an algebra is flat exactly when the structure map sends nonzero elements to nonzerodivisors.
+* {forward}`Module.Flat.of_algebraMap_injective_of_isBezout`: a domain is flat over a Bezout domain
+  mapping injectively into it.
+* {forward}`Module.Flat.not_quotient_of_mem_nonZeroDivisors`: the quotient $`R / I` by a proper
+  ideal $`I` containing a nonzerodivisor is not flat over $`R`.
 -/
 
 public section
@@ -68,9 +72,9 @@ theorem of_algebraMap_injective_of_isBezout [IsBezout R] [IsDomain A]
   have : Module.IsTorsionFree R A := isTorsionFree_iff_algebraMap_injective.mpr h
   infer_instance
 
-/-- The quotient `R ⧸ I` by a proper ideal `I` containing a nonzerodivisor `r` is not flat over
-`R`: the nonzerodivisor `r` would map to a nonzerodivisor of `R ⧸ I`, but it maps to zero in this
-nonzero ring. -/
+/-- The quotient $`R / I` by a proper ideal {lean}`I` containing a nonzerodivisor {lean}`r` is not
+flat over {lean}`R`: the nonzerodivisor {lean}`r` would map to a nonzerodivisor of $`R / I`, but it
+maps to zero in this nonzero ring. -/
 theorem not_quotient_of_mem_nonZeroDivisors {I : Ideal R} (hI : I ≠ ⊤) {r : R}
     (hr : r ∈ nonZeroDivisors R) (hrI : r ∈ I) : ¬ Flat R (R ⧸ I) := by
   intro _
@@ -88,8 +92,8 @@ theorem RingHom.Flat.map_mem_nonZeroDivisors {R S : Type*} [CommRing R] [CommRin
   algebraize [f]
   exact Module.Flat.algebraMap_mem_nonZeroDivisors hr
 
-/-- If evaluation at `w : S` defines a flat ring homomorphism `R[X] →+* S`, then `w` is a
-nonzerodivisor in `S`. -/
+/-- If evaluation at $`w : S` defines a flat ring homomorphism from $`R[X]` to $`S`, then {lean}`w`
+is a nonzerodivisor in {lean}`S`. -/
 theorem RingHom.Flat.mem_nonZeroDivisors_of_aeval {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] {w : S} (hw : (Polynomial.aeval (R := R) w).toRingHom.Flat) :
     w ∈ nonZeroDivisors S :=

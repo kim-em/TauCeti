@@ -12,63 +12,73 @@ public import TauCeti.RingTheory.Henselian.Basic
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.FieldDivision
 import TauCeti.RingTheory.Henselian.Newton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hensel's lemma with an estimate over a discrete valuation ring
 
-Let `A` be a discrete valuation ring with additive valuation `v = IsDiscreteValuationRing.addVal`,
-and let `F` be a polynomial over `A`. If `y₀` is an approximate root of `F` in the sense that
-`2 v(F'(y₀)) < v(F(y₀))`, then `F` has a root `z` with
-`v(F(y₀)) = v(F'(y₀)) + v(z − y₀)`, and `z` is the only root of `F` with
-`v(F'(y₀)) < v(z − y₀)`. This is Mathlib's `hensels_lemma`, which is stated over `ℤ_[p]` in norm
-spelling, here over an arbitrary Henselian discrete valuation ring (for instance a complete one,
-by `TauCeti.IsAdicComplete.henselianLocalRing`) in `addVal` spelling.
+Let $`A` be a discrete valuation ring with additive valuation
+{forward_lean}`v = IsDiscreteValuationRing.addVal`, and let $`F` be a polynomial over $`A`. If
+$`y_0` is an approximate root of $`F` in the sense that $`2 v(F'(y_0)) < v(F(y_0))`, then $`F` has a
+root $`z` with $`v(F(y_0)) = v(F'(y_0)) + v(z - y_0)`, and $`z` is the only root of $`F` with
+$`v(F'(y_0)) < v(z - y_0)`. This is Mathlib's
+{name (scope := "Mathlib.NumberTheory.Padics.Hensel")}`hensels_lemma`, which is stated over
+$`\mathbb{Z}_p` in norm spelling, here over an arbitrary Henselian discrete valuation ring (for
+instance a complete one, by {name}`TauCeti.IsAdicComplete.henselianLocalRing`) in
+{name (full := IsDiscreteValuationRing.addVal)}`addVal` spelling.
 
-The quantitative statement is what distinguishes this from `HenselianLocalRing`, which lifts a
+The quantitative statement is what distinguishes this from {name}`HenselianLocalRing`, which lifts a
 simple root modulo the maximal ideal without a distance bound: the estimate locates the root in a
-ball around `y₀` whose radius is read off `F(y₀)` and `F'(y₀)`, which is what is needed to count
-roots of nearby polynomials. If `U f + V f' = β` is a Bézout certificate for `f` and its
-derivative, then every `g` whose coefficients differ from those of `f` by elements of order larger
-than `2 v(β)` has as many roots as `f`: each root of `f` lifts to a root of `g` close to it, and
-conversely.
+ball around $`y_0` whose radius is read off $`F(y_0)` and $`F'(y_0)`, which is what is needed to
+count roots of nearby polynomials. If $`U f + V f' = \beta` is a Bézout certificate for $`f` and its
+derivative, then every $`g` whose coefficients differ from those of $`f` by elements of order larger
+than $`2 v(\beta)` has as many roots as $`f`: each root of $`f` lifts to a root of $`g` close to it,
+and conversely.
 
 Three parts of the argument need no Henselian hypothesis and are stated separately. Two distinct
-roots `z ≠ z'` of `F` satisfy `v(z' − z) ≤ v(F'(z))`, by the Taylor expansion of `F` at `z`;
-the order of `F'` is constant on the ball `v(y' − y) > v(F'(y))`; and a root at distance of
-order at least `r ≥ d` from `x`, with `v(F'(x)) ≥ d`, forces `v(F(x)) ≥ r + d`.
+roots $`z \ne z'` of $`F` satisfy $`v(z' - z) \le v(F'(z))`, by the Taylor expansion of $`F` at
+$`z`; the order of $`F'` is constant on the ball $`v(y' - y) > v(F'(y))`; and a root at distance of
+order at least $`r \ge d` from $`x`, with $`v(F'(x)) \ge d`, forces $`v(F(x)) \ge r + d`.
 
 ## Main results
 
-* `Polynomial.eq_of_isRoot_of_addVal_lt`: a root of `F` closer to a root `z` than the order of
-  `F'(z)` is `z`.
-* `Polynomial.addVal_derivative_eval_eq_of_lt`: the order of `F'` is constant on the ball
-  `v(y' − y) > v(F'(y))`.
-* `Polynomial.le_addVal_eval_of_isRoot`: a root in a ball of order `r ≥ d` forces the value
-  at its center to have order at least `r + d`, if the derivative there has order at least `d`.
-* `Polynomial.exists_isRoot_addVal_eval_eq`: Hensel's lemma with an estimate, a root `z` with
-  `v(F(y₀)) = v(F'(y₀)) + v(z − y₀)`.
-* `Polynomial.existsUnique_isRoot_addVal_lt`: that root is the unique root of `F` in the ball
-  `v(z − y₀) > v(F'(y₀))`.
-* `Polynomial.existsUnique_isRoot_le_addVal_iff`: a closed ball of order `r > v(F'(y₀))`
-  contains exactly one root if and only if `r + v(F'(y₀)) ≤ v(F(y₀))`.
-* `Polynomial.addVal_derivative_eval_le_of_lt`: if `U F + V F' = β`, the order of `F'` is at most
-  `v(β)` wherever `F` has order larger than `v(β)`.
-* `Polynomial.exists_isRoot_addVal_lt_of_eq_add_C_mul`: a root `y` of `F` lifts to a nearby root
-  of a perturbation `F + δ k`, when the order of `δ` exceeds twice that of `F'(y)`.
-* `Polynomial.card_roots_le_of_eq_add_C_mul`: a perturbation `F + δ k` of `F`, with `δ` of order
-  larger than twice that of `F'` at each root of `F`, has at least as many roots as `F`.
-* `Polynomial.card_roots_eq_of_addVal_lt_coeff_sub`: a polynomial whose coefficients are close to
-  those of `f`, compared with a Bézout certificate for `f` and `f'`, has as many roots as `f`.
+* {forward}`Polynomial.eq_of_isRoot_of_addVal_lt`: a root of $`F` closer to a root $`z` than the
+  order of $`F'(z)` is $`z`.
+* {forward}`Polynomial.addVal_derivative_eval_eq_of_lt`: the order of $`F'` is constant on the ball
+  $`v(y' - y) > v(F'(y))`.
+* {forward}`Polynomial.le_addVal_eval_of_isRoot`: a root in a ball of order $`r \ge d` forces the
+  value at its center to have order at least $`r + d`, if the derivative there has order at least
+  $`d`.
+* {forward}`Polynomial.exists_isRoot_addVal_eval_eq`: Hensel's lemma with an estimate, a root $`z`
+  with $`v(F(y_0)) = v(F'(y_0)) + v(z - y_0)`.
+* {forward}`Polynomial.existsUnique_isRoot_addVal_lt`: that root is the unique root of $`F` in the
+  ball $`v(z - y_0) > v(F'(y_0))`.
+* {forward}`Polynomial.existsUnique_isRoot_le_addVal_iff`: a closed ball of order $`r > v(F'(y_0))`
+  contains exactly one root if and only if $`r + v(F'(y_0)) \le v(F(y_0))`.
+* {forward}`Polynomial.addVal_derivative_eval_le_of_lt`: if $`U F + V F' = \beta`, the order of
+  $`F'` is at most $`v(\beta)` wherever $`F` has order larger than $`v(\beta)`.
+* {forward}`Polynomial.exists_isRoot_addVal_lt_of_eq_add_C_mul`: a root $`y` of $`F` lifts to a
+  nearby root of a perturbation $`F + \delta k`, when the order of $`\delta` exceeds twice that of
+  $`F'(y)`.
+* {forward}`Polynomial.card_roots_le_of_eq_add_C_mul`: a perturbation $`F + \delta k` of $`F`, with
+  $`\delta` of order larger than twice that of $`F'` at each root of $`F`, has at least as many
+  roots as $`F`.
+* {forward}`Polynomial.card_roots_eq_of_addVal_lt_coeff_sub`: a polynomial whose coefficients are
+  close to those of $`f`, compared with a Bézout certificate for $`f` and $`f'`, has as many roots
+  as $`f`.
 
 ## Implementation notes
 
-Write `d = F'(y₀)`. The hypothesis makes `F(y₀) = d² c` with `c ∈ 𝔪`, so Newton's lemma
-(`TauCeti.HenselianRing.exists_isRoot_add_mul_of_eval_eq_mul`) gives a root `z = y₀ + d c s` of
-`F` with `s` a unit. Then `v(z - y₀) = v(d) + v(c)`, which is the estimate.
+Write $`d = F'(y_0)`. The hypothesis makes $`F(y_0) = d^2 c` with $`c \in \mathfrak{m}`, so Newton's
+lemma ({name}`TauCeti.HenselianRing.exists_isRoot_add_mul_of_eval_eq_mul`) gives a root
+$`z = y_0 + d c s` of $`F` with $`s` a unit. Then $`v(z - y_0) = v(d) + v(c)`, which is the
+estimate.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chap. II, §2.
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chap. II, §2.
 -/
 
 public section
@@ -79,9 +89,10 @@ namespace Polynomial
 
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 
-/-- **Separation of roots.** A root `z'` of `F` whose distance to a root `z` has order larger than
-that of `F'(z)` is equal to `z`. Equivalently, two distinct roots `z ≠ z'` of `F` satisfy
-`addVal (z' - z) ≤ addVal (F'(z))`. -/
+/-- *Separation of roots.* A root {lean}`z'` of {lean}`F` whose distance to a root {lean}`z` has
+order larger than that of $`F'(z)` is equal to {lean}`z`. Equivalently, two distinct roots
+$`z \ne z'` of {lean}`F` satisfy $`\operatorname{addVal}(z' - z) \le \operatorname{addVal}(F'(z))`.
+-/
 theorem eq_of_isRoot_of_addVal_lt (F : A[X]) {z z' : A} (hz : F.IsRoot z) (hz' : F.IsRoot z')
     (hlt : addVal A (F.derivative.eval z) < addVal A (z' - z)) : z' = z := by
   obtain ⟨k, hk⟩ := exists_mul_sq_add_linear_part_eq_eval_add F z (z' - z)
@@ -97,7 +108,8 @@ theorem eq_of_isRoot_of_addVal_lt (F : A[X]) {z z' : A} (hz : F.IsRoot z) (hz' :
   exact (dvd_mul_left _ _).neg_right
 
 /-- The order of the derivative is constant on a ball whose radius exceeds it: if
-`addVal (F'(y)) < addVal (y' - y)`, then `F'(y')` and `F'(y)` have the same order. -/
+$`\operatorname{addVal}(F'(y)) < \operatorname{addVal}(y' - y)`, then $`F'(y')` and $`F'(y)` have
+the same order. -/
 theorem addVal_derivative_eval_eq_of_lt (F : A[X]) {y y' : A}
     (hlt : addVal A (F.derivative.eval y) < addVal A (y' - y)) :
     addVal A (F.derivative.eval y') = addVal A (F.derivative.eval y) := by
@@ -107,9 +119,9 @@ theorem addVal_derivative_eval_eq_of_lt (F : A[X]) {y y' : A}
   rw [← add_sub_cancel (F.derivative.eval y) (F.derivative.eval y')]
   exact (addVal A).map_add_eq_of_lt_left (hlt.trans_le hdiff)
 
-/-- **The order of the derivative is bounded by a Bézout certificate.** If `U F + V F' = β`, then
-at every point where `F` has order larger than `β` (for instance at a root of `F`, when
-`β ≠ 0`), the order of `F'` is at most that of `β`. -/
+/-- *The order of the derivative is bounded by a Bézout certificate.* If $`U F + V F' = \beta`, then
+at every point where {lean}`F` has order larger than {lean}`β` (for instance at a root of {lean}`F`,
+when $`\beta \ne 0`), the order of $`F'` is at most that of {lean}`β`. -/
 theorem addVal_derivative_eval_le_of_lt {F U V : A[X]} {β : A}
     (hβ : U * F + V * derivative F = C β) {y : A} (hy : addVal A β < addVal A (F.eval y)) :
     addVal A (F.derivative.eval y) ≤ addVal A β := by
@@ -122,11 +134,13 @@ theorem addVal_derivative_eval_le_of_lt {F U V : A[X]} {β : A}
   · rw [addVal_mul]
     exact hlt.trans_le le_add_self
 
-/-- **Hensel's lemma with an estimate** over a Henselian discrete valuation ring. If the order of
-`F` at `y₀` exceeds twice the order of its derivative there, then `F` has a root `z` whose
-distance to `y₀` has order exactly `addVal (F(y₀)) - addVal (F'(y₀))`. This is the existence
-part of Mathlib's `hensels_lemma` in `addVal` spelling; the uniqueness of `z` in that ball is
-`Polynomial.existsUnique_isRoot_addVal_lt`. -/
+/-- *Hensel's lemma with an estimate* over a Henselian discrete valuation ring. If the order of
+{lean}`F` at {lean}`y₀` exceeds twice the order of its derivative there, then {lean}`F` has a root
+$`z` whose distance to {lean}`y₀` has order exactly
+$`\operatorname{addVal}(F(y_0)) - \operatorname{addVal}(F'(y_0))`. This is the existence part of
+Mathlib's {name (scope := "Mathlib.NumberTheory.Padics.Hensel")}`hensels_lemma` in {name}`addVal`
+spelling; the uniqueness of $`z` in that ball is
+{forward}`Polynomial.existsUnique_isRoot_addVal_lt`. -/
 theorem exists_isRoot_addVal_eval_eq [HenselianLocalRing A] (F : A[X]) (y₀ : A)
     (hlt : addVal A (F.derivative.eval y₀) + addVal A (F.derivative.eval y₀) <
       addVal A (F.eval y₀)) :
@@ -150,10 +164,10 @@ theorem exists_isRoot_addVal_eval_eq [HenselianLocalRing A] (F : A[X]) (y₀ : A
   rw [add_sub_cancel_left, hval, addVal_mul, addVal_mul, addVal_eq_zero_iff.mpr hs, add_zero,
     add_assoc]
 
-/-- **Hensel's lemma with uniqueness** over a Henselian discrete valuation ring. If the order of
-`F` at `y₀` exceeds twice the order of its derivative there, then `F` has exactly one root `z`
-whose distance to `y₀` has order larger than that of `F'(y₀)`. Its distance to `y₀` is given by
-`Polynomial.exists_isRoot_addVal_eval_eq`. -/
+/-- *Hensel's lemma with uniqueness* over a Henselian discrete valuation ring. If the order of
+{lean}`F` at {lean}`y₀` exceeds twice the order of its derivative there, then {lean}`F` has exactly
+one root $`z` whose distance to {lean}`y₀` has order larger than that of $`F'(y_0)`. Its distance to
+{lean}`y₀` is given by {name}`Polynomial.exists_isRoot_addVal_eval_eq`. -/
 theorem existsUnique_isRoot_addVal_lt [HenselianLocalRing A] (F : A[X]) (y₀ : A)
     (hlt : addVal A (F.derivative.eval y₀) + addVal A (F.derivative.eval y₀) <
       addVal A (F.eval y₀)) :
@@ -165,8 +179,8 @@ theorem existsUnique_isRoot_addVal_lt [HenselianLocalRing A] (F : A[X]) (y₀ : 
   rw [F.addVal_derivative_eval_eq_of_lt hzlt, ← sub_sub_sub_cancel_right z' z y₀]
   exact lt_min hz'lt hzlt |>.trans_le ((addVal A).map_sub _ _)
 
-/-- A root in a ball of radius order `r ≥ d` forces the value at its center to have order
-at least `r + d`, provided the derivative there has order at least `d`. No Henselian hypothesis
+/-- A root in a ball of radius order $`r \ge d` forces the value at its center to have order at
+least $`r + d`, provided the derivative there has order at least {lean}`d`. No Henselian hypothesis
 is needed, and infinite orders are allowed. -/
 theorem le_addVal_eval_of_isRoot {F : A[X]} {x z : A} {d r : ℕ∞}
     (hd : d ≤ addVal A (F.derivative.eval x)) (hdr : d ≤ r)
@@ -187,7 +201,7 @@ theorem le_addVal_eval_of_isRoot {F : A[X]} {x z : A} {d r : ℕ∞}
 
 /-- A closed ball strictly smaller than the derivative scale contains exactly one root
 precisely when evaluation at its center has the corresponding extra order. Radius orders
-may be extended naturals; order `⊤` gives the singleton ball `{x}`. -/
+may be extended naturals; order {lean}`(⊤ : ℕ∞)` gives the singleton ball {lean}`({x} : Set A)`. -/
 theorem existsUnique_isRoot_le_addVal_iff [HenselianLocalRing A] (F : A[X]) (x : A)
     {r : ℕ∞} (hdr : addVal A (F.derivative.eval x) < r) :
     (∃! z : A, F.IsRoot z ∧ r ≤ addVal A (z - x)) ↔
@@ -209,9 +223,10 @@ theorem existsUnique_isRoot_le_addVal_iff [HenselianLocalRing A] (F : A[X]) (x :
     exact ⟨z, ⟨hz, hball⟩, fun z' ⟨hz', h'⟩ ↦
       (huniq z' ⟨hz', hdr.trans_le h'⟩).trans hzw.symm⟩
 
-/-- **Roots survive a small perturbation.** Let `G = F + δ k` and let `y` be a root of `F` at which
-the order of `δ` exceeds twice that of `F'(y)`. Then `G` has a root `z` with `z - y` of order
-greater than that of `F'(y)`. This is Hensel's lemma for `G` at `y`, where `G(y) = δ k(y)`. -/
+/-- *Roots survive a small perturbation.* Let $`G = F + \delta k` and let {lean}`y` be a root of
+{lean}`F` at which the order of {lean}`δ` exceeds twice that of $`F'(y)`. Then {lean}`G` has a root
+$`z` with $`z - y` of order greater than that of $`F'(y)`. This is Hensel's lemma for {lean}`G` at
+{lean}`y`, where $`G(y) = \delta k(y)`. -/
 theorem exists_isRoot_addVal_lt_of_eq_add_C_mul [HenselianLocalRing A] {F G k : A[X]} {δ : A}
     (hG : G = F + C δ * k) {y : A} (hy : F.IsRoot y)
     (hδ : addVal A (F.derivative.eval y) + addVal A (F.derivative.eval y) < addVal A δ) :
@@ -227,9 +242,9 @@ theorem exists_isRoot_addVal_lt_of_eq_add_C_mul [HenselianLocalRing A] {F G k : 
   rw [hder] at h
   exact h.exists
 
-/-- **A small perturbation has at least as many roots.** Let `G = F + δ k`, where at
-every root `y` of `F` the order of `δ` exceeds twice that of `F'(y)`. Then `G` has at least as
-many roots as `F`, counted with multiplicity. -/
+/-- *A small perturbation has at least as many roots.* Let $`G = F + \delta k`, where at every root
+$`y` of {lean}`F` the order of {lean}`δ` exceeds twice that of $`F'(y)`. Then {lean}`G` has at least
+as many roots as {lean}`F`, counted with multiplicity. -/
 theorem card_roots_le_of_eq_add_C_mul [HenselianLocalRing A] {F G k : A[X]} {δ : A}
     (hG : G = F + C δ * k)
     (hδ : ∀ y, F.IsRoot y →
@@ -280,9 +295,9 @@ theorem card_roots_le_of_eq_add_C_mul [HenselianLocalRing A] {F G k : A[X]} {δ 
   rw [← sub_add_sub_cancel y₂ (φ y₁) y₁]
   exact (lt_min h₂' h₁).trans_le ((addVal A).map_add _ _)
 
-/-- **Nearby polynomials have equally many roots.** Let `U f + V f' = β` be a Bézout certificate
-for `f` and its derivative over a Henselian discrete valuation ring. If every coefficient of
-`g - f` has order larger than `2 v(β)`, then `g` has as many roots as `f`. -/
+/-- *Nearby polynomials have equally many roots.* Let $`U f + V f' = \beta` be a Bézout certificate
+for {lean}`f` and its derivative over a Henselian discrete valuation ring. If every coefficient of
+$`g - f` has order larger than $`2 v(\beta)`, then {lean}`g` has as many roots as {lean}`f`. -/
 theorem card_roots_eq_of_addVal_lt_coeff_sub [HenselianLocalRing A] {f g U V : A[X]} {β : A}
     (hβ : U * f + V * derivative f = C β)
     (hfg : ∀ i, addVal A β + addVal A β < addVal A ((g - f).coeff i)) :

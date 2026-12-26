@@ -11,54 +11,59 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.TensorProduct.Maps
 
 import TauCeti.RingTheory.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation by algebraically closed points
 
-Let `A` be a commutative algebra of finite type over a field `k`, and let `K` be an
-algebraically closed extension of `k`. An element of `A` vanishes under every `k`-algebra
-homomorphism `A →ₐ[k] K` exactly when it is nilpotent. In particular, when `A` is reduced,
-its `K`-valued points separate elements of `A`. This turns pointwise identities over an
-algebraically closed field into identities in a finite-type algebra, such as the coordinate
-algebra of a smooth affine group.
+Let $`A` be a commutative algebra of finite type over a field $`k`, and let $`K` be an algebraically
+closed extension of $`k`. An element of $`A` vanishes under every $`k`-algebra homomorphism
+$`A \to K` (a {name}`AlgHom` over $`k`) exactly when it is nilpotent. In particular, when $`A` is
+reduced, its $`K`-valued points separate elements of $`A`. This turns pointwise identities over an
+algebraically closed field into identities in a finite-type algebra, such as the coordinate algebra
+of a smooth affine group.
 
 The proof is the weak Nullstellensatz in intrinsic form. A finite-type algebra over a field is a
 Jacobson ring, so a non-nilpotent element is avoided by some maximal ideal. The residue field at
-that ideal is finite over `k` by Zariski's lemma and therefore embeds into `K`.
+that ideal is finite over $`k` by Zariski's lemma and therefore embeds into $`K`.
 
-Applied to the special fibre `k ⊗[R] C` of an algebra `C` over a ring `R` with an algebraically
-closed residue field `k`, this shows that an element of `C` with nonzero reduction is nonzero at
-some `k`-point of `C`, provided the special fibre is reduced and of finite type over `k`.
+Applied to the special fibre $`k \otimes_{R} C` of an algebra $`C` over a ring $`R` with an
+algebraically closed residue field $`k`, this shows that an element of $`C` with nonzero reduction
+is nonzero at some $`k`-point of $`C`, provided the special fibre is reduced and of finite type over
+$`k`.
 
 ## Main declarations
 
-* `TauCeti.exists_algHom_apply_ne_zero_of_notMem_radical`: an element outside the radical of an
-  ideal is nonzero at some algebraically closed point annihilating the ideal.
-* `TauCeti.mem_radical_iff_forall_algHom_apply_eq_zero`: the intrinsic affine
+* {forward}`TauCeti.exists_algHom_apply_ne_zero_of_notMem_radical`: an element outside the radical
+  of an ideal is nonzero at some algebraically closed point annihilating the ideal.
+* {forward}`TauCeti.mem_radical_iff_forall_algHom_apply_eq_zero`: the intrinsic affine
   Nullstellensatz for finite-type algebras.
-* `TauCeti.exists_algHom_apply_ne_zero_of_not_isNilpotent`: a non-nilpotent element is nonzero at
+* {forward}`TauCeti.exists_algHom_apply_ne_zero_of_not_isNilpotent`: a non-nilpotent element is
+  nonzero at some algebraically closed point.
+* {forward}`TauCeti.forall_algHom_apply_eq_zero_iff_isNilpotent`: the common kernel of all
+  algebraically closed points is the nilradical.
+* {forward}`TauCeti.eq_of_isIdempotentElem_of_forall_algHom_apply_eq`: two idempotents that agree at
+  every algebraically closed point are equal.
+* {forward}`TauCeti.eq_one_of_isIdempotentElem_of_forall_algHom_apply_eq_one`: an idempotent
+  evaluating to one at every algebraically closed point is one.
+* {forward}`IsIdempotentElem.exists_algHom_apply_eq_one`: a nonzero idempotent evaluates to one at
   some algebraically closed point.
-* `TauCeti.forall_algHom_apply_eq_zero_iff_isNilpotent`: the common kernel of all algebraically
-  closed points is the nilradical.
-* `TauCeti.eq_of_isIdempotentElem_of_forall_algHom_apply_eq`: two idempotents that agree at every
-  algebraically closed point are equal.
-* `TauCeti.eq_one_of_isIdempotentElem_of_forall_algHom_apply_eq_one`: an idempotent evaluating to
-  one at every algebraically closed point is one.
-* `IsIdempotentElem.exists_algHom_apply_eq_one`: a nonzero idempotent evaluates to one at some
-  algebraically closed point.
-* `TauCeti.exists_algHom_apply_ne_zero_of_ne_zero`: a nonzero element of a reduced finite-type
-  algebra is nonzero at some algebraically closed point.
-* `TauCeti.eq_of_forall_algHom_apply_eq`: the corresponding point-separation principle.
-* `TauCeti.exists_algHom_apply_ne_zero_of_notMem_map_ker`: for a surjection `R → k` onto an
-  algebraically closed field with kernel `𝔪` and an `R`-algebra `C` whose special fibre `k ⊗[R] C`
-  is reduced and of finite type, an element of `C` outside `𝔪 C` is nonzero at some `k`-point.
-* `Set.Finite.exists_algHom_injOn`: one point simultaneously distinguishes all elements of
+* {forward}`TauCeti.exists_algHom_apply_ne_zero_of_ne_zero`: a nonzero element of a reduced
+  finite-type algebra is nonzero at some algebraically closed point.
+* {forward}`TauCeti.eq_of_forall_algHom_apply_eq`: the corresponding point-separation principle.
+* {forward}`TauCeti.exists_algHom_apply_ne_zero_of_notMem_map_ker`: for a surjection $`R \to k` onto
+  an algebraically closed field with kernel $`\mathfrak{m}` and an $`R`-algebra $`C` whose special
+  fibre $`k \otimes_{R} C` is reduced and of finite type, an element of $`C` outside
+  $`\mathfrak{m} C` is nonzero at some $`k`-point.
+* {forward}`Set.Finite.exists_algHom_injOn`: one point simultaneously distinguishes all elements of
   a prescribed finite subset of a finite-type domain.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Chapter 4.
-* The Stacks Project, Tag 00FV, *Hilbert Nullstellensatz*.
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, Chapter 4.
+* The Stacks Project, Tag 00FV, _Hilbert Nullstellensatz_.
 -/
 
 public section
@@ -153,9 +158,10 @@ variable {R C k : Type*} [CommRing R] [CommRing C] [Algebra R C] [Field k] [Alge
 
 open TensorProduct
 
-/-- **Residue points detect the special fibre.** Let `R → k` be onto an algebraically closed field,
-with kernel `𝔪`, and let `C` be an `R`-algebra whose special fibre `k ⊗[R] C` is reduced and of
-finite type over `k`. An element of `C` outside `𝔪 C` is nonzero at some `k`-point of `C`. -/
+/-- *Residue points detect the special fibre.* Let $`R \to k` be onto an algebraically closed field,
+with kernel $`\mathfrak{m}`, and let {lean}`C` be an {lean}`R`-algebra whose special fibre
+$`k \otimes_{R} C` is reduced and of finite type over {lean}`k`. An element of {lean}`C` outside
+$`\mathfrak{m} C` is nonzero at some {lean}`k`-point of {lean}`C`. -/
 theorem exists_algHom_apply_ne_zero_of_notMem_map_ker [IsAlgClosed k]
     [Algebra.FiniteType k (k ⊗[R] C)] [IsReduced (k ⊗[R] C)]
     (hk : Function.Surjective (algebraMap R k)) {y : C}
@@ -174,9 +180,9 @@ namespace IsIdempotentElem
 variable {k A K : Type*} [Field k] [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
   [Field K] [Algebra k K] [IsAlgClosed K]
 
-/-- **Existence of a character at an idempotent.** For an algebraically closed extension `K` of
-`k`, some `k`-algebra homomorphism `A → K` takes the value `1` at a nonzero idempotent `e` of a
-commutative `k`-algebra `A` of finite type. -/
+/-- *Existence of a character at an idempotent.* For an algebraically closed extension {lean}`K` of
+{lean}`k`, some {lean}`k`-algebra homomorphism $`A \to K` takes the value $`1` at a nonzero
+idempotent {lean}`e` of a commutative {lean}`k`-algebra {lean}`A` of finite type. -/
 theorem exists_algHom_apply_eq_one {e : A} (he : IsIdempotentElem e) (hne : e ≠ 0) :
     ∃ φ : A →ₐ[k] K, φ e = 1 := by
   obtain ⟨φ, hφ⟩ := TauCeti.exists_algHom_apply_ne_zero_of_not_isNilpotent (k := k) (K := K)

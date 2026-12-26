@@ -8,57 +8,64 @@ module
 public import TauCeti.RingTheory.DiscreteValuationRing.Herbrand.IntegralClosure
 public import TauCeti.RingTheory.LocalRing.Herbrand.TransitionFunction
 import TauCeti.RingTheory.IntegralClosure.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The transition function `ψ_{L/K}` does not depend on the Galois level
+# The transition function $`\psi_{L/K}` does not depend on the Galois level
 
-Let `L/K` be a finite separable extension of fields complete for a discrete valuation, with a
-separable residue extension, and let `M/K` be a finite Galois extension containing `L`. Serre's
-**transition function** of `L/K` is
+Let $`L/K` be a finite separable extension of fields complete for a discrete valuation, with a
+separable residue extension, and let $`M/K` be a finite Galois extension containing $`L`. Serre's
+*transition function* of $`L/K` is
 
-`ψ_{L/K} = φ_{M/L} ∘ ψ_{M/K}`,
+$`\psi_{L/K} = \varphi_{M/L} \circ \psi_{M/K}`,
 
-with inverse `φ_{L/K} = φ_{M/K} ∘ ψ_{M/L}`. In group-theoretic form, for `G = Gal(M/K)` acting
-on the integer ring `B` of `M` and its subgroup `H = Gal(M/L)`, these are `φ_H ∘ ψ_G` and
-`φ_G ∘ ψ_H` (`TauCeti.IsLocalRing.herbrandFun`, `TauCeti.IsLocalRing.inverseHerbrandFun`). They
-reindex the upper filtration along `H ∩ G^u = H^{ψ_{L/K}(u)}`
-(`TauCeti.IsLocalRing.subgroupOf_upperRamificationGroup`), and they are only well defined
-invariants of `L/K` because they do not depend on the choice of `M`. This file proves that
-independence, and that for `L/K` Galois the transition function is the inverse Herbrand function
-of `Gal(L/K)`.
+with inverse $`\varphi_{L/K} = \varphi_{M/K} \circ \psi_{M/L}`. In group-theoretic form, for
+$`G = \operatorname{Gal}(M/K)` acting on the integer ring $`B` of $`M` and its subgroup
+$`H = \operatorname{Gal}(M/L)`, these are $`\varphi_H \circ \psi_G` and $`\varphi_G \circ \psi_H`
+({name}`TauCeti.IsLocalRing.herbrandFun`, {name}`TauCeti.IsLocalRing.inverseHerbrandFun`). They
+reindex the upper filtration along $`H \cap G^u = H^{\psi_{L/K}(u)}`
+({name}`TauCeti.IsLocalRing.subgroupOf_upperRamificationGroup`), and they are only well defined
+invariants of $`L/K` because they do not depend on the choice of $`M`. This file proves that
+independence, and that for $`L/K` Galois the transition function is the inverse Herbrand function of
+$`\operatorname{Gal}(L/K)`.
 
-In group-theoretic form, passing from `M` to a smaller Galois level `M^N ⊇ L` replaces `G` by
-`G ⧸ N` acting on the fixed ring `B^N` and `H` by its image `H N / N`, for a normal subgroup
-`N ≤ H`. By Herbrand's theorem `(G/N)^t = G^t N / N`, so the integrands `[G : G^t H] / [G : G_0 H]`
-of the integral formula `TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_eq_integral` at the two
-levels coincide. In field form, the same statement follows from tower transitivity of the Herbrand
-functions (`TauCeti.IsLocalRing.herbrandFun_integralClosure_tower`,
-`TauCeti.IsLocalRing.inverseHerbrandFun_integralClosure_tower`) for a tower `K ⊆ F ⊆ E ⊆ L` with
-`L/K` finite Galois and `E/K` normal: `F` plays the role of the non-Galois extension and `E` and `L`
-the two Galois levels.
+In group-theoretic form, passing from $`M` to a smaller Galois level $`M^N \supseteq L` replaces
+$`G` by $`G / N` acting on the fixed ring $`B^N` and $`H` by its image $`H N / N`, for a normal
+subgroup $`N \le H`. By Herbrand's theorem $`(G/N)^t = G^t N / N`, so the integrands
+$`[G : G^t H] / [G : G_0 H]` of the integral formula
+{name}`TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_eq_integral` at the two levels coincide.
+In field form, the same statement follows from tower transitivity of the Herbrand functions
+({name}`TauCeti.IsLocalRing.herbrandFun_integralClosure_tower`,
+{name}`TauCeti.IsLocalRing.inverseHerbrandFun_integralClosure_tower`) for a tower
+$`K \subseteq F \subseteq E \subseteq L` with $`L/K` finite Galois and $`E/K` normal: $`F` plays the
+role of the non-Galois extension and $`E` and $`L` the two Galois levels.
 
-Neither completeness nor finiteness of the residue field is assumed: the base is a local ring `A`
-and the integer rings are discrete valuation rings with separable residue extension over `A`.
+Neither completeness nor finiteness of the residue field is assumed: the base is a local ring $`A`
+and the integer rings are discrete valuation rings with separable residue extension over $`A`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.herbrandFun_map_mk'_inverseHerbrandFun_quotient`,
-  `TauCeti.IsLocalRing.herbrandFun_quotient_inverseHerbrandFun_map_mk'`: for `N` normal and
-  `N ≤ H`, `φ_{HN/N} ∘ ψ_{G/N} = φ_H ∘ ψ_G` and `φ_{G/N} ∘ ψ_{HN/N} = φ_G ∘ ψ_H`.
-* `TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_eq_inverseHerbrandFun_quotient`: for `N`
-  normal, `φ_N ∘ ψ_G = ψ_{G/N}`.
-* `TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_integralClosure_tower`,
-  `TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_integralClosure_tower'`: in a tower
-  `K ⊆ F ⊆ E ⊆ L`, `φ_{L/F} ∘ ψ_{L/K} = φ_{E/F} ∘ ψ_{E/K}` and
-  `φ_{L/K} ∘ ψ_{L/F} = φ_{E/K} ∘ ψ_{E/F}`.
-* `TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_integralClosure_eq_inverseHerbrandFun`: for
-  `E/K` normal, `φ_{L/E} ∘ ψ_{L/K} = ψ_{E/K}`.
+* {forward}`TauCeti.IsLocalRing.herbrandFun_map_mk'_inverseHerbrandFun_quotient`,
+  {forward}`TauCeti.IsLocalRing.herbrandFun_quotient_inverseHerbrandFun_map_mk'`: for $`N` normal
+  and $`N \le H`, $`\varphi_{HN/N} \circ \psi_{G/N} = \varphi_H \circ \psi_G` and
+  $`\varphi_{G/N} \circ \psi_{HN/N} = \varphi_G \circ \psi_H`.
+* {forward}`TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_eq_inverseHerbrandFun_quotient`: for
+  $`N` normal, $`\varphi_N \circ \psi_G = \psi_{G/N}`.
+* {forward}`TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_integralClosure_tower`,
+  {forward}`TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_integralClosure_tower'`: in a tower
+  $`K \subseteq F \subseteq E \subseteq L`,
+  $`\varphi_{L/F} \circ \psi_{L/K} = \varphi_{E/F} \circ \psi_{E/K}` and
+  $`\varphi_{L/K} \circ \psi_{L/F} = \varphi_{E/K} \circ \psi_{E/F}`.
+* {forward}`TauCeti.IsLocalRing.herbrandFun_inverseHerbrandFun_integralClosure_eq_inverseHerbrandFun`:
+  for $`E/K` normal, $`\varphi_{L/E} \circ \psi_{L/K} = \psi_{E/K}`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1, Proposition 2, and §3,
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1, Proposition 2, and §3,
   Propositions 14 and 15.
-* J.-P. Serre, *Sur les corps locaux à corps résiduel algébriquement clos*, Bull. Soc. Math.
+* J.-P. Serre, _Sur les corps locaux à corps résiduel algébriquement clos_, Bull. Soc. Math.
   France 89 (1961), n° 3.1, Proposition 4 and the remark after it.
 -/
 
@@ -79,11 +86,13 @@ variable {A B : Type*} [CommRing A] [IsLocalRing A]
   (N : Subgroup G) [N.Normal]
 
 variable (A) in
-/-- **The transition function does not depend on the Galois level.** For a normal subgroup `N`
-of `G` contained in the subgroup `H`, the transition function of `H N / N ≤ G ⧸ N`, acting on the
-fixed ring `B^N`, is that of `H ≤ G` acting on `B`: `φ_{HN/N} ∘ ψ_{G/N} = φ_H ∘ ψ_G`. For
-`G = Gal(M/K)`, `H = Gal(M/L)` and `N = Gal(M/M')` with `L ⊆ M' ⊆ M` and `M'/K` Galois, this says
-that `ψ_{L/K} = φ_{M/L} ∘ ψ_{M/K}` can be computed at `M'` as well as at `M`. -/
+/-- *The transition function does not depend on the Galois level.* For a normal subgroup {lean}`N`
+of {lean}`G` contained in the subgroup {lean}`H`, the transition function of $`H N / N \le G / N`,
+acting on the fixed ring $`B^N`, is that of $`H \le G` acting on {lean}`B`:
+$`\varphi_{HN/N} \circ \psi_{G/N} = \varphi_H \circ \psi_G`. For $`G = \operatorname{Gal}(M/K)`,
+$`H = \operatorname{Gal}(M/L)` and $`N = \operatorname{Gal}(M/M')` with
+$`L \subseteq M' \subseteq M` and $`M'/K` Galois, this says that
+$`\psi_{L/K} = \varphi_{M/L} \circ \psi_{M/K}` can be computed at $`M'` as well as at $`M`. -/
 theorem herbrandFun_map_mk'_inverseHerbrandFun_quotient {H : Subgroup G} (hNH : N ≤ H) (u : ℝ) :
     herbrandFun (H.map (QuotientGroup.mk' N)) (FixedPoints.subalgebra A B N)
         (inverseHerbrandFun (G ⧸ N) (FixedPoints.subalgebra A B N) u) =
@@ -105,9 +114,11 @@ theorem herbrandFun_map_mk'_inverseHerbrandFun_quotient {H : Subgroup G} (hNH : 
   simp only [← map_mk'_upperRamificationGroup (B := B) A N t, h₀, hidx]
 
 variable (A) in
-/-- **The inverse transition function does not depend on the Galois level.** For a normal
-subgroup `N` of `G` contained in the subgroup `H`, `φ_{G/N} ∘ ψ_{HN/N} = φ_G ∘ ψ_H`: the function
-`φ_{L/K} = φ_{M/K} ∘ ψ_{M/L}` can be computed at any Galois level `M' ⊇ L`. -/
+/-- *The inverse transition function does not depend on the Galois level.* For a normal subgroup
+{lean}`N` of {lean}`G` contained in the subgroup {lean}`H`,
+$`\varphi_{G/N} \circ \psi_{HN/N} = \varphi_G \circ \psi_H`: the function
+$`\varphi_{L/K} = \varphi_{M/K} \circ \psi_{M/L}` can be computed at any Galois level
+$`M' \supseteq L`. -/
 theorem herbrandFun_quotient_inverseHerbrandFun_map_mk' {H : Subgroup G} (hNH : N ≤ H) (v : ℝ) :
     herbrandFun (G ⧸ N) (FixedPoints.subalgebra A B N)
         (inverseHerbrandFun (H.map (QuotientGroup.mk' N)) (FixedPoints.subalgebra A B N) v) =
@@ -119,10 +130,12 @@ theorem herbrandFun_quotient_inverseHerbrandFun_map_mk' {H : Subgroup G} (hNH : 
   rw [inverseHerbrandFun_herbrandFun, herbrandFun_inverseHerbrandFun]
 
 variable (A) in
-/-- **The transition function of a normal subgroup.** For `N` normal in `G`, the transition
-function of `N ≤ G` is the inverse Herbrand function of `G ⧸ N` acting on `B^N`:
-`φ_N ∘ ψ_G = ψ_{G/N}`. For `G = Gal(M/K)` and `N = Gal(M/L)` with `L/K` Galois, this says that
-`ψ_{L/K} = φ_{M/L} ∘ ψ_{M/K}` is the inverse Herbrand function of `Gal(L/K)`. -/
+/-- *The transition function of a normal subgroup.* For {lean}`N` normal in {lean}`G`, the
+transition function of $`N \le G` is the inverse Herbrand function of $`G / N` acting on $`B^N`:
+$`\varphi_N \circ \psi_G = \psi_{G/N}`. For $`G = \operatorname{Gal}(M/K)` and
+$`N = \operatorname{Gal}(M/L)` with $`L/K` Galois, this says that
+$`\psi_{L/K} = \varphi_{M/L} \circ \psi_{M/K}` is the inverse Herbrand function of
+$`\operatorname{Gal}(L/K)`. -/
 theorem herbrandFun_inverseHerbrandFun_eq_inverseHerbrandFun_quotient (u : ℝ) :
     herbrandFun N B (inverseHerbrandFun G B u) =
       inverseHerbrandFun (G ⧸ N) (FixedPoints.subalgebra A B N) u := by
@@ -143,9 +156,9 @@ variable (A : Type*) {K L : Type*} [CommRing A] [Field K] [Field L] [Algebra A K
   (E : Type*) [Field E] [Algebra K E] [Algebra E L] [Algebra A E] [IsScalarTower A K E]
   [IsScalarTower K E L] [IsScalarTower A E L] [IsLocalRing (integralClosure A E)] [Normal K E]
 
-/-- **The transition function of a Galois subextension.** In a tower `K ⊆ E ⊆ L` with `L/K`
-finite Galois and `E/K` normal, `ψ_{E/K}` computed at `L` is the inverse Herbrand function of
-`Gal(E/K)`: `φ_{L/E} ∘ ψ_{L/K} = ψ_{E/K}`. -/
+/-- *The transition function of a Galois subextension.* In a tower $`K \subseteq E \subseteq L` with
+$`L/K` finite Galois and $`E/K` normal, $`\psi_{E/K}` computed at {lean}`L` is the inverse Herbrand
+function of $`\operatorname{Gal}(E/K)`: $`\varphi_{L/E} \circ \psi_{L/K} = \psi_{E/K}`. -/
 theorem herbrandFun_inverseHerbrandFun_integralClosure_eq_inverseHerbrandFun (u : ℝ) :
     herbrandFun (L ≃ₐ[E] L) (integralClosure A L)
         (inverseHerbrandFun (L ≃ₐ[K] L) (integralClosure A L) u) =
@@ -157,9 +170,10 @@ variable (F : Type*) [Field F] [Algebra K F] [Algebra F E] [Algebra F L] [Algebr
   [IsScalarTower K F E] [IsScalarTower K F L] [IsScalarTower F E L] [IsScalarTower A F E]
   [IsScalarTower A F L]
 
-/-- **The transition function does not depend on the Galois level, in a field tower.** Let
-`K ⊆ F ⊆ E ⊆ L` with `L/K` finite Galois and `E/K` normal. Then `ψ_{F/K}` computed at `L` equals
-`ψ_{F/K}` computed at `E`: `φ_{L/F} ∘ ψ_{L/K} = φ_{E/F} ∘ ψ_{E/K}`. -/
+/-- *The transition function does not depend on the Galois level, in a field tower.* Let
+$`K \subseteq F \subseteq E \subseteq L` with $`L/K` finite Galois and $`E/K` normal. Then
+$`\psi_{F/K}` computed at {lean}`L` equals $`\psi_{F/K}` computed at {lean}`E`:
+$`\varphi_{L/F} \circ \psi_{L/K} = \varphi_{E/F} \circ \psi_{E/K}`. -/
 theorem herbrandFun_inverseHerbrandFun_integralClosure_tower (u : ℝ) :
     herbrandFun (L ≃ₐ[F] L) (integralClosure A L)
         (inverseHerbrandFun (L ≃ₐ[K] L) (integralClosure A L) u) =
@@ -173,9 +187,10 @@ theorem herbrandFun_inverseHerbrandFun_integralClosure_tower (u : ℝ) :
   rw [inverseHerbrandFun_integralClosure_tower A E, herbrandFun_integralClosure_tower A (K := F) E,
     herbrandFun_inverseHerbrandFun]
 
-/-- **The inverse transition function does not depend on the Galois level, in a field tower.**
-Let `K ⊆ F ⊆ E ⊆ L` with `L/K` finite Galois and `E/K` normal. Then `φ_{F/K}` computed at `L`
-equals `φ_{F/K}` computed at `E`: `φ_{L/K} ∘ ψ_{L/F} = φ_{E/K} ∘ ψ_{E/F}`. -/
+/-- *The inverse transition function does not depend on the Galois level, in a field tower.* Let
+$`K \subseteq F \subseteq E \subseteq L` with $`L/K` finite Galois and $`E/K` normal. Then
+$`\varphi_{F/K}` computed at {lean}`L` equals $`\varphi_{F/K}` computed at {lean}`E`:
+$`\varphi_{L/K} \circ \psi_{L/F} = \varphi_{E/K} \circ \psi_{E/F}`. -/
 theorem herbrandFun_inverseHerbrandFun_integralClosure_tower' (v : ℝ) :
     herbrandFun (L ≃ₐ[K] L) (integralClosure A L)
         (inverseHerbrandFun (L ≃ₐ[F] L) (integralClosure A L) v) =

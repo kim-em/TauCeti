@@ -10,6 +10,9 @@ public import Mathlib.FieldTheory.Perfect
 public import Mathlib.FieldTheory.IsSepClosed
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import TauCeti.RingTheory.Etale.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale algebras over perfect fields
@@ -17,22 +20,23 @@ import TauCeti.RingTheory.Etale.Splitting
 An algebra over a perfect field is étale exactly when it is finite and reduced. This permits
 finite affine quotients to be recognized as finite étale schemes from their coordinate algebras.
 
-Counting points detects reducedness. Every `k`-algebra map from a finite algebra `A` to a domain
-`L` kills the nilradical of `A`, so when `A` is not reduced it has fewer than `finrank k A` such
-points. When `k` is perfect and `A` is reduced, `A` is étale, and an étale algebra has exactly
-`finrank k A` points in a separably closed field. For the quotient of a polynomial ring by an
-ideal, whose points are the common zeros of the ideal, this says that a zero-dimensional ideal over
-a perfect field has as many geometric points as the dimension of its quotient exactly when it is
-radical.
+Counting points detects reducedness. Every $`k`-algebra map from a finite algebra $`A` to a domain
+$`L` kills the nilradical of $`A`, so when $`A` is not reduced it has fewer than
+$`\operatorname{finrank}(k, A)` such points. When $`k` is perfect and $`A` is reduced, $`A` is
+étale, and an étale algebra has exactly $`\operatorname{finrank}(k, A)` points in a separably closed
+field. For the quotient of a polynomial ring by an ideal, whose points are the common zeros of the
+ideal, this says that a zero-dimensional ideal over a perfect field has as many geometric points as
+the dimension of its quotient exactly when it is radical.
 
 ## Main results
 
-* `TauCeti.algebraEtale_iff_finite_and_isReduced`: an algebra over a perfect field is étale if and
-  only if it is finite and reduced.
-* `TauCeti.card_algHom_lt_finrank_of_not_isReduced`: a finite algebra over a field that is not
-  reduced has fewer `k`-algebra maps to any domain than its dimension.
-* `TauCeti.card_algHom_eq_finrank_iff_isReduced`: a finite algebra over a perfect field has as
-  many `k`-algebra maps to a separably closed field as its dimension if and only if it is reduced.
+* {forward}`TauCeti.algebraEtale_iff_finite_and_isReduced`: an algebra over a perfect field is étale
+  if and only if it is finite and reduced.
+* {forward}`TauCeti.card_algHom_lt_finrank_of_not_isReduced`: a finite algebra over a field that is
+  not reduced has fewer $`k`-algebra maps to any domain than its dimension.
+* {forward}`TauCeti.card_algHom_eq_finrank_iff_isReduced`: a finite algebra over a perfect field has
+  as many $`k`-algebra maps to a separably closed field as its dimension if and only if it is
+  reduced.
 -/
 
 public section
@@ -59,9 +63,10 @@ open Module
 
 variable (k A : Type*) [Field k] [CommRing A] [Algebra k A]
 
-/-- **A non-reduced algebra has fewer points than its dimension.** If a finite algebra `A` over a
-field `k` is not reduced, it has fewer `k`-algebra maps to any domain `L` than `finrank k A`:
-they all factor through the quotient of `A` by its nilradical, which has smaller dimension. -/
+/-- *A non-reduced algebra has fewer points than its dimension.* If a finite algebra {lean}`A` over
+a field {lean}`k` is not reduced, it has fewer {lean}`k`-algebra maps to any domain {lean}`L` than
+{lean}`finrank k A`: they all factor through the quotient of {lean}`A` by its nilradical, which has
+smaller dimension. -/
 theorem card_algHom_lt_finrank_of_not_isReduced (L : Type*) [CommRing L] [IsDomain L] [Algebra k L]
     [Module.Finite k A] (h : ¬ IsReduced A) :
     Nat.card (A →ₐ[k] L) < finrank k A := by
@@ -85,9 +90,10 @@ theorem card_algHom_lt_finrank_of_not_isReduced (L : Type*) [CommRing L] [IsDoma
 
 variable (L : Type*) [Field L] [Algebra k L] [IsSepClosed L]
 
-/-- **The points of a finite algebra over a perfect field count its dimension exactly when it is
-reduced.** For a finite algebra `A` over a perfect field `k` and a separably closed field `L`, the
-number of `k`-algebra maps `A → L` equals `finrank k A` if and only if `A` is reduced. -/
+/-- *The points of a finite algebra over a perfect field count its dimension exactly when it is
+reduced.* For a finite algebra {lean}`A` over a perfect field {lean}`k` and a separably closed field
+{lean}`L`, the number of {lean}`k`-algebra maps $`A \to L` equals {lean}`finrank k A` if and only if
+{lean}`A` is reduced. -/
 theorem card_algHom_eq_finrank_iff_isReduced [PerfectField k] [Module.Finite k A] :
     Nat.card (A →ₐ[k] L) = finrank k A ↔ IsReduced A := by
   refine ⟨fun h ↦ ?_, fun _ ↦ ?_⟩

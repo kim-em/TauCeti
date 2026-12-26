@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.FiniteType.PointSeparation
 public import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 import Mathlib.LinearAlgebra.Lagrange
 
+set_option doc.verso true
+
 /-!
 # Regular functions with finite image
 

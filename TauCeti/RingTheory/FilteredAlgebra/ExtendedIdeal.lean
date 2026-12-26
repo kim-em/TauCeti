@@ -11,19 +11,23 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 
 import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completion along an extended ideal
 
-For an ideal `I` of a commutative scalar ring and a possibly noncommutative algebra `A`,
-the completion of the extended ideal has finite-order algebra projections to the native
-quotients `A ⧸ (I.map (algebraMap R A)) ^ (k + 1)`. These projections are surjective,
-commute with reduction, and determine completed elements. Compatible algebra maps into
-these power quotients lift uniquely to the completion. Scalar-adic separatedness makes the
-canonical map injective, without finite-generation or completeness assumptions.
+For an ideal $`I` of a commutative scalar ring and a possibly noncommutative algebra $`A`, the
+completion of the extended ideal has finite-order algebra projections to the native quotients
+$`A \mathbin{/} \left(\operatorname{map}(\operatorname{algebraMap}(R, A), I)\right)^{k + 1}`. These
+projections are surjective, commute with reduction, and determine completed elements. Compatible
+algebra maps into these power quotients lift uniquely to the completion. Scalar-adic separatedness
+makes the canonical map injective, without finite-generation or completeness assumptions.
 
-Every `R`-algebra map `A → B` carries the powers of the extended ideal of `A` into those of `B`,
-so it induces an algebra map `Ideal.extendedIdealCompletionMap` of completions, functorially.
+Every $`R`-algebra map $`A \to B` carries the powers of the extended ideal of $`A` into those of
+$`B`, so it induces an algebra map {forward}`Ideal.extendedIdealCompletionMap` of completions,
+functorially.
 -/
 
 public section
@@ -172,7 +176,7 @@ theorem extendedIdealCompletionLift_unique
   rw [extendedIdealCompletionProjection_extendedIdealCompletionLift]
   exact AlgHom.congr_fun (hg k) x
 
-/-! ### Maps of completions -/
+/-! ## Maps of completions -/
 
 section Map
 

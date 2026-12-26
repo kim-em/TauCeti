@@ -10,21 +10,23 @@ public import TauCeti.RingTheory.KoszulComplex.Cohomology
 public import TauCeti.RingTheory.FormalGlueing.Torsion
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Koszul cohomology under formal-glueing base change
 
-Let `R → S` be flat and induce an isomorphism `R/I ≅ S/IS`. For a finite projective
-module `M` and a functional `φ : M → R` with image `I`, the coefficient map
-`N → S ⊗[R] N` induces an isomorphism on Koszul cohomology in every degree.
+Let $`R \to S` be flat and induce an isomorphism $`R/I \cong S/IS`. For a finite projective
+module $`M` and a functional $`\varphi : M \to R` with image $`I`, the coefficient map
+$`N \to S \otimes_{R} N` induces an isomorphism on Koszul cohomology in every degree.
 There is no regular-sequence assumption, and the coefficients need not be finite.
 
 This is the Koszul-cohomology comparison in the proof of descent of extensions
 (Stacks 05EG). Together with the Hom comparison for ideal-power torsion sources and
 the Ext-to-Koszul exact sequence, it supplies the middle vertical isomorphism used
-to descend extensions of `R/I`. Such extension descent is the essential-surjectivity
+to descend extensions of $`R/I`. Such extension descent is the essential-surjectivity
 input in formal gluing of modules.
 
-The proof combines `ChainComplex.tensorLinearYonedaHomologyIso`, annihilation of
+The proof combines {name}`ChainComplex.tensorLinearYonedaHomologyIso`, annihilation of
 Koszul cohomology by the image ideal, and invariance of ideal-power torsion modules
 under this base change.
 
@@ -45,7 +47,7 @@ namespace TauCeti.koszulComplex
 variable {R S M : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
   [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Projective R M]
 
-/-- A flat base change preserving the quotient by the image ideal of `φ` leaves Koszul
+/-- A flat base change preserving the quotient by the image ideal of {lean}`φ` leaves Koszul
 cohomology unchanged. The isomorphism is induced by the canonical coefficient map,
 not merely an abstract equivalence between the cohomology modules. -/
 @[stacks 05EG "the Koszul-cohomology comparison, in all degrees"]

@@ -9,21 +9,28 @@ public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.RingTheory.Jacobson.Radical
 import Mathlib.RingTheory.Finiteness.Nakayama
 import Mathlib.RingTheory.Nakayama
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-units acting surjectively on finite torsion-free modules
 
-Let `M` be a finitely generated torsion-free module over a domain `R`. If multiplication by a
-non-unit `r` is surjective on `M`, then `M = 0` (`Module.subsingleton_of_surjective_smul`).
-Indeed `M = (r) • M`, so by Nakayama's lemma some `s ≡ 1` modulo `r` kills `M`; and `s ≠ 0`, since
-otherwise `r` divides `1`, so `s` acts injectively on the torsion-free module `M`.
+Let $`M` be a finitely generated torsion-free module over a domain $`R`. If multiplication by a
+non-unit $`r` is surjective on $`M`, then $`M = 0`
+({forward}`Module.subsingleton_of_surjective_smul`). Indeed $`M = (r) \cdot M`, so by Nakayama's
+lemma some $`s \equiv 1` modulo $`r` kills $`M`; and $`s \ne 0`, since otherwise $`r` divides $`1`,
+so $`s` acts injectively on the torsion-free module $`M`.
 
-The same lemma cancels a scalar multiple: if `a • ⊤` is finitely generated, then
-`a • ⊤ ≤ N ⊔ (a * z) • ⊤` with `z` in the Jacobson radical implies `a • ⊤ ≤ N`
-(`Submodule.smul_top_le_of_le_sup_mul_smul_top`).
-Adapted from Tau Ceti PR #50400 by sqrt-of-2; it is used for the edge pairing in
-lsernau/grh-lean, `grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean`
-(revision `72fead1`; Copyright 2026 Anthropic, PBC; Apache 2.0).
+The same lemma cancels a scalar multiple: if $`a \cdot \top` is finitely generated, then
+$`a \cdot \top \le N \sqcup (a \cdot z) \cdot \top` with $`z` in the Jacobson radical implies
+$`a \cdot \top \le N` ({forward}`Submodule.smul_top_le_of_le_sup_mul_smul_top`). Adapted from Tau
+Ceti PR #50400 by sqrt-of-2; it is used for the edge pairing in lsernau/grh-lean,
+[grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean][EDT] (revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1); Copyright 2026 Anthropic, PBC; Apache
+2.0).
+
+[EDT]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean
 -/
 
 public section
@@ -33,8 +40,8 @@ namespace Module
 variable {R M : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
   [Module.Finite R M] [IsTorsionFree R M] {r : R}
 
-/-- **A finitely generated torsion-free module over a domain on which a non-unit `r` acts
-surjectively is zero.** -/
+/-- *A finitely generated torsion-free module over a domain on which a non-unit {lean}`r` acts
+surjectively is zero.* -/
 theorem subsingleton_of_surjective_smul (hr : ¬ IsUnit r)
     (h : Function.Surjective (r • · : M → M)) : Subsingleton M := by
   -- `M = (r) • M`, so Nakayama gives `s ≡ 1` modulo `r` killing `M`.
@@ -57,9 +64,9 @@ open scoped Pointwise
 
 namespace Submodule
 
-/-- **Nakayama cancellation for scalar multiples.** If `a • ⊤` is finitely generated and lies in
-`N` up to the smaller multiple `(a * z) • ⊤` with `z` in the Jacobson radical, then
-`a • ⊤ ≤ N`. -/
+/-- *Nakayama cancellation for scalar multiples.* If $`a \cdot \top` is finitely generated and lies
+in {lean}`N` up to the smaller multiple $`(a \cdot z) \cdot \top` with {lean}`z` in the Jacobson
+radical, then $`a \cdot \top \le N`. -/
 theorem smul_top_le_of_le_sup_mul_smul_top {O M : Type*} [CommRing O] [AddCommGroup M]
     [Module O M] (N : Submodule O M) {a z : O} (hfg : (a • (⊤ : Submodule O M)).FG)
     (hz : z ∈ Ring.jacobson O) (h : a • (⊤ : Submodule O M) ≤ N ⊔ (a * z) • ⊤) :

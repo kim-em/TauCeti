@@ -11,62 +11,72 @@ public import TauCeti.RingTheory.Derivation.CyclicVector
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oper flags of differential modules
 
-Let `(V, D)` be a differential module of dimension `n` over a differential field `F`: `D` is an
-additive endomorphism of `V` satisfying the Leibniz rule `D (f • v) = f′ • v + f • D v`
-(`TauCeti.IsDifferentialModuleMap`). A `GL_n`-oper structure on `(V, D)` is a full flag
-`0 = W₀ ⊂ W₁ ⊂ ⋯ ⊂ Wₙ = V`, `dim Wᵢ = i`, which is transversal to `D`: `D` maps `Wᵢ` into
-`Wᵢ₊₁`, and for `0 < i < n` the map `Wᵢ / Wᵢ₋₁ → Wᵢ₊₁ / Wᵢ` it induces is an isomorphism. This
-induced map is `F`-linear because `D (f • w) - f • D w = f′ • w` lies in `Wᵢ`, and both quotients
-are lines, so the isomorphism condition says that `D` does not preserve `Wᵢ`.
+Let $`(V, D)` be a differential module of dimension $`n` over a differential field $`F`: $`D` is an
+additive endomorphism of $`V` satisfying the Leibniz rule
+$`D (f \cdot v) = f' \cdot v + f \cdot D v` ({name}`TauCeti.IsDifferentialModuleMap`). A
+$`\operatorname{GL}_n`-oper structure on $`(V, D)` is a full flag
+$`0 = W_0 \subset W_1 \subset \cdots \subset W_n = V`, $`\dim W_i = i`, which is transversal to
+$`D`: $`D` maps $`W_i` into $`W_{i+1}`, and for $`0 < i < n` the map
+$`W_i / W_{i-1} \to W_{i+1} / W_i` it induces is an isomorphism. This induced map is $`F`-linear
+because $`D (f \cdot w) - f \cdot D w = f' \cdot w` lies in $`W_i`, and both quotients are lines, so
+the isomorphism condition says that $`D` does not preserve $`W_i`.
 
-This file proves that oper flags are the same thing as cyclic vectors up to scaling. For a
-vector `v`, `TauCeti.iterateSpan F D v i` is the span of `v, D v, …, Dⁱ⁻¹ v`. If `v` is a cyclic
-vector, then `i ↦ iterateSpan F D v i` is an oper flag, and every oper flag arises in this way
-from any generator of its line `W₁`. Two vectors give the same flag exactly when they differ by
-a nonzero scalar, because the Leibniz rule makes the spans of the first `i` iterates of `v` and of
-`f • v` equal. Combined with the cyclic-vector theorem `TauCeti.exists_cyclicVector`, every
-differential module over a field of characteristic zero with nonzero derivation has an oper
-flag. For a connection on the punctured formal disc this is the `GL_n` case of the theorem that
-every connection admits an oper structure; the Borel subgroup of the reduction is the
-stabilizer of the flag.
+This file proves that oper flags are the same thing as cyclic vectors up to scaling. For a vector
+$`v`, {forward}`TauCeti.iterateSpan` applied to $`F`, $`D`, $`v` and $`i` is the span of
+$`v, D v, \ldots, D^{i-1} v`. If $`v` is a cyclic vector, then
+$`i \mapsto \operatorname{iterateSpan}(F, D, v, i)` is an oper flag, and every oper flag arises in
+this way from any generator of its line $`W_1`. Two vectors give the same flag exactly when they
+differ by a nonzero scalar, because the Leibniz rule makes the spans of the first $`i` iterates of
+$`v` and of $`f \cdot v` equal. Combined with the cyclic-vector theorem
+{name}`TauCeti.exists_cyclicVector`, every differential module over a field of characteristic zero
+with nonzero derivation has an oper flag. For a connection on the punctured formal disc this is the
+$`\operatorname{GL}_n` case of the theorem that every connection admits an oper structure; the Borel
+subgroup of the reduction is the stabilizer of the flag.
 
-Flags are indexed by `ℕ` rather than by `Fin (n + 1)`: the conditions `dim Wᵢ = min i n` force
-`Wᵢ = V` for `i ≥ n`, so the family carries no data beyond the flag.
+Flags are indexed by $`\mathbb{N}` rather than by {forward_lean}`Fin (n + 1)`: the conditions
+$`\dim W_i = \min i n` force $`W_i = V` for $`i \ge n`, so the family carries no data beyond the
+flag.
 
 ## Main definitions
 
-* `TauCeti.iterateSpan R D v i`: the span of the first `i` iterates of `v` under `D`.
-* `TauCeti.IsOperFlag D W`: the family `W` is a full flag transversal to `D`.
+* {forward}`TauCeti.iterateSpan` applied to $`R`, $`D`, $`v` and $`i`: the span of the first $`i`
+  iterates of $`v` under $`D`.
+* {forward}`TauCeti.IsOperFlag` applied to $`D` and $`W`: the family $`W` is a full flag transversal
+  to $`D`.
 
 ## Main results
 
-* `TauCeti.IsDifferentialModuleMap.map_mem_iterateSpan_succ`: `D` maps the span of the first `i`
-  iterates of `v` into the span of the first `i + 1`.
-* `TauCeti.IsDifferentialModuleMap.iterateSpan_units_smul`: rescaling `v` by a unit does not
-  change the spans of its iterates.
-* `TauCeti.IsOperFlag.eq_iterateSpan`, `TauCeti.IsOperFlag.linearIndependent_iterate`: an oper
-  flag is the flag of iterates of any generator of its first step, which is a cyclic vector.
-* `TauCeti.IsDifferentialModuleMap.isOperFlag_iterateSpan`: the flag of iterates of a cyclic
-  vector is an oper flag.
-* `TauCeti.IsDifferentialModuleMap.isOperFlag_iff`: oper flags are exactly the flags of iterates
-  of cyclic vectors.
-* `TauCeti.IsDifferentialModuleMap.iterateSpan_eq_iterateSpan_iff`: over a domain, two vectors
-  have the same spans of iterates if and only if they differ by a unit.
-* `TauCeti.iterateSpan_eq_flag`: for a cyclic vector, the spans of iterates are the steps of
-  Mathlib's `Module.Basis.flag` of the basis of iterates.
-* `TauCeti.exists_isOperFlag`: in characteristic zero with a nonzero derivation, every
+* {forward}`TauCeti.IsDifferentialModuleMap.map_mem_iterateSpan_succ`: $`D` maps the span of the
+  first $`i` iterates of $`v` into the span of the first $`i + 1`.
+* {forward}`TauCeti.IsDifferentialModuleMap.iterateSpan_units_smul`: rescaling $`v` by a unit does
+  not change the spans of its iterates.
+* {forward}`TauCeti.IsOperFlag.eq_iterateSpan`,
+  {forward}`TauCeti.IsOperFlag.linearIndependent_iterate`: an oper flag is the flag of iterates of
+  any generator of its first step, which is a cyclic vector.
+* {forward}`TauCeti.IsDifferentialModuleMap.isOperFlag_iterateSpan`: the flag of iterates of a
+  cyclic vector is an oper flag.
+* {forward}`TauCeti.IsDifferentialModuleMap.isOperFlag_iff`: oper flags are exactly the flags of
+  iterates of cyclic vectors.
+* {forward}`TauCeti.IsDifferentialModuleMap.iterateSpan_eq_iterateSpan_iff`: over a domain, two
+  vectors have the same spans of iterates if and only if they differ by a unit.
+* {forward}`TauCeti.iterateSpan_eq_flag`: for a cyclic vector, the spans of iterates are the steps
+  of Mathlib's {name}`Module.Basis.flag` of the basis of iterates.
+* {forward}`TauCeti.exists_isOperFlag`: in characteristic zero with a nonzero derivation, every
   differential module has an oper flag.
 
 ## References
 
-* A. Beilinson, V. Drinfeld, *Opers*, arXiv:math/0501398.
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Stud. Adv. Math. 103,
+* A. Beilinson, V. Drinfeld, _Opers_, arXiv:math/0501398.
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Stud. Adv. Math. 103,
   Cambridge University Press, 2007, §4.2.
-* E. Frenkel, X. Zhu, *Any flat bundle on a punctured disc has an oper structure*, Math. Res.
+* E. Frenkel, X. Zhu, _Any flat bundle on a punctured disc has an oper structure_, Math. Res.
   Lett. 17 (2010), Remark 1.
 -/
 
@@ -81,8 +91,9 @@ section Semiring
 
 variable (R : Type*) {V : Type*} [Semiring R] [AddCommMonoid V] [Module R V]
 
-/-- The span `⟨v, D v, …, Dⁱ⁻¹ v⟩` of the first `i` iterates of `v` under an additive map
-`D : V → V`. For a cyclic vector `v` of a differential module these spans form its oper flag. -/
+/-- The span $`\langle v, D v, \ldots, D^{i-1} v\rangle` of the first {lean}`i` iterates of
+{lean}`v` under an additive map $`D : V \to V`. For a cyclic vector {lean}`v` of a differential
+module these spans form its oper flag. -/
 def iterateSpan (D : V →+ V) (v : V) (i : ℕ) : Submodule R V :=
   Submodule.span R (Set.range fun j : Fin i ↦ (⇑D)^[j] v)
 
@@ -99,7 +110,8 @@ theorem iterateSpan_le_iff {i : ℕ} {W : Submodule R V} :
     iterateSpan R D v i ≤ W ↔ ∀ j < i, (⇑D)^[j] v ∈ W := by
   simp [iterateSpan_def, Submodule.span_le, Set.range_subset_iff, Fin.forall_iff]
 
-/-- The vectors in `iterateSpan R D v i` are the combinations of `v, D v, …, Dⁱ⁻¹ v`. -/
+/-- The vectors in {lean}`iterateSpan R D v i` are the combinations of $`v, D v, \ldots, D^{i-1} v`.
+-/
 theorem mem_iterateSpan_iff {i : ℕ} {w : V} :
     w ∈ iterateSpan R D v i ↔ ∃ c : Fin i → R, ∑ j, c j • (⇑D)^[j] v = w :=
   Submodule.mem_span_range_iff_exists_fun R
@@ -123,8 +135,8 @@ theorem iterateSpan_zero : iterateSpan R D v 0 = ⊥ := by
 theorem iterateSpan_one : iterateSpan R D v 1 = R ∙ v := by
   simp [iterateSpan_def, Set.range_unique]
 
-/-- When the first `n` iterates of `v` form a basis `b`, the spans of the iterates are the steps
-`Basis.flag b k` of the flag of `b`. -/
+/-- When the first {lean}`n` iterates of {lean}`v` form a basis {lean}`b`, the spans of the iterates
+are the steps {lean}`Basis.flag b k` of the flag of {lean}`b`. -/
 theorem iterateSpan_eq_flag {n : ℕ} (b : Basis (Fin n) R V) (hb : ∀ i, b i = (⇑D)^[i] v)
     (k : Fin (n + 1)) : iterateSpan R D v k = b.flag k := by
   refine le_antisymm (iterateSpan_le_iff.2 fun j hj ↦ ?_) (b.flag_le_iff.2 fun i hi ↦ ?_)
@@ -145,8 +157,8 @@ namespace IsDifferentialModuleMap
 variable (hD : IsDifferentialModuleMap R D)
 include hD
 
-/-- `D` maps the span of the first `i` iterates of `v` into the span of the first `i + 1`: by the
-Leibniz rule, `D (f • Dʲ v) = f′ • Dʲ v + f • Dʲ⁺¹ v`. -/
+/-- {lean}`D` maps the span of the first {lean}`i` iterates of {lean}`v` into the span of the first
+$`i + 1`: by the Leibniz rule, $`D(f \cdot D^j v) = f' \cdot D^j v + f \cdot D^{j+1} v`. -/
 theorem map_mem_iterateSpan_succ {i : ℕ} {w : V} (hw : w ∈ iterateSpan R D v i) :
     D w ∈ iterateSpan R D v (i + 1) := by
   induction hw using Submodule.span_induction with
@@ -161,7 +173,7 @@ theorem map_mem_iterateSpan_succ {i : ℕ} {w : V} (hw : w ∈ iterateSpan R D v
     exact add_mem (Submodule.smul_mem _ _ (iterateSpan_mono (Nat.le_succ i) hw))
       (Submodule.smul_mem _ _ h)
 
-/-- The `j`-th iterate of `c • v` is a combination of `v, D v, …, Dʲ v`. -/
+/-- The {lean}`j`-th iterate of $`c \cdot v` is a combination of $`v, D v, \ldots, D^j v`. -/
 theorem iterate_smul_mem_iterateSpan (c : R) (j : ℕ) :
     (⇑D)^[j] (c • v) ∈ iterateSpan R D v (j + 1) := by
   induction j with
@@ -173,17 +185,17 @@ theorem iterate_smul_mem_iterateSpan (c : R) (j : ℕ) :
 theorem iterateSpan_smul_le (c : R) (i : ℕ) : iterateSpan R D (c • v) i ≤ iterateSpan R D v i :=
   iterateSpan_le_iff.2 fun j hj ↦ iterateSpan_mono hj (hD.iterate_smul_mem_iterateSpan c j)
 
-/-- Rescaling `v` by a unit does not change the spans of its iterates. -/
+/-- Rescaling {lean}`v` by a unit does not change the spans of its iterates. -/
 theorem iterateSpan_units_smul (c : Rˣ) (i : ℕ) :
     iterateSpan R D (c • v) i = iterateSpan R D v i := by
   refine le_antisymm (hD.iterateSpan_smul_le (c : R) i) ?_
   have := hD.iterateSpan_smul_le (v := c • v) (c⁻¹ : Rˣ) i
   rwa [← Units.smul_def, inv_smul_smul] at this
 
-/-- Over a domain, two vectors of a torsion-free differential module have the same spans of
-iterates if and only if they differ by a unit. With
-`TauCeti.IsDifferentialModuleMap.isOperFlag_iff`, oper flags therefore correspond bijectively
-to cyclic vectors up to scaling. -/
+/-- Over a domain, two vectors of a torsion-free differential module have the same spans of iterates
+if and only if they differ by a unit. With
+{forward}`TauCeti.IsDifferentialModuleMap.isOperFlag_iff`, oper flags therefore correspond
+bijectively to cyclic vectors up to scaling. -/
 theorem iterateSpan_eq_iterateSpan_iff [IsDomain R] [Module.IsTorsionFree R V] {w : V} :
     iterateSpan R D v = iterateSpan R D w ↔ ∃ c : Rˣ, c • v = w := by
   refine ⟨fun h ↦ Submodule.span_singleton_eq_span_singleton.1 ?_, ?_⟩
@@ -200,20 +212,22 @@ section Field
 variable {F V : Type*} [Field F] [AddCommGroup V] [Module F V] [FiniteDimensional F V]
   {D : V →+ V}
 
-/-- A family `W : ℕ → Submodule F V` is an **oper flag** of `(V, D)`, for `n = finrank F V`, when
-it is a full flag `0 = W₀ ⊂ W₁ ⊂ ⋯ ⊂ Wₙ = V` with `dim Wᵢ = i` (and `Wᵢ = V` for `i ≥ n`) that is
-transversal to `D`: `D` maps `Wᵢ` into `Wᵢ₊₁`, and for `0 < i < n` it does not map `Wᵢ` into
-itself. For a differential module the last condition says that the `F`-linear map
-`Wᵢ / Wᵢ₋₁ → Wᵢ₊₁ / Wᵢ` induced by `D` between these two lines is an isomorphism. The notion is
-meant for finite-dimensional `V`, which every result about it assumes. -/
+/-- A family {lean}`W : ℕ → Submodule F V` is an *oper flag* of $`(V, D)`, for
+$`n = \operatorname{finrank}(F, V)`, when it is a full flag
+$`0 = W_0 \subset W_1 \subset \cdots \subset W_n = V` with $`\dim W_i = i` (and $`W_i = V` for
+$`i \ge n`) that is transversal to {lean}`D`: {lean}`D` maps $`W_i` into $`W_{i+1}`, and for
+$`0 < i < n` it does not map $`W_i` into itself. For a differential module the last condition says
+that the {lean}`F`-linear map $`W_i / W_{i-1} \to W_{i+1} / W_i` induced by {lean}`D` between these
+two lines is an isomorphism. The notion is meant for finite-dimensional {lean}`V`, which every
+result about it assumes. -/
 structure IsOperFlag (D : V →+ V) (W : ℕ → Submodule F V) : Prop where
   /-- The subspaces increase. -/
   monotone : Monotone W
-  /-- The `i`-th subspace has dimension `i`, until it fills `V`. -/
+  /-- The {lean}`i`-th subspace has dimension {lean}`i`, until it fills {lean}`V`. -/
   finrank_eq (i : ℕ) : finrank F (W i) = min i (finrank F V)
-  /-- Griffiths transversality: `D` raises the filtration degree by at most one. -/
+  /-- Griffiths transversality: {lean}`D` raises the filtration degree by at most one. -/
   map_mem_succ {i : ℕ} {w : V} : w ∈ W i → D w ∈ W (i + 1)
-  /-- Nondegeneracy: below the top, `D` does not preserve a step of the flag. -/
+  /-- Nondegeneracy: below the top, {lean}`D` does not preserve a step of the flag. -/
   exists_map_notMem {i : ℕ} : 0 < i → i < finrank F V → ∃ w ∈ W i, D w ∉ W i
 
 namespace IsOperFlag
@@ -235,7 +249,7 @@ theorem exists_one_eq_span_singleton : ∃ v : V, W 1 = F ∙ v :=
 variable [Differential F] (hD : IsDifferentialModuleMap F D)
 include hD
 
-/-- An oper flag is the flag of iterates of any generator `v` of its first step. -/
+/-- An oper flag is the flag of iterates of any generator {lean}`v` of its first step. -/
 theorem eq_iterateSpan {v : V} (hv : W 1 = F ∙ v) : W = iterateSpan F D v := by
   -- Every iterate `Dʲ v` lies in `W (j + 1)`, so `iterateSpan F D v i ≤ W i` for all `i`.
   have hiter (j : ℕ) : (⇑D)^[j] v ∈ W (j + 1) := by
@@ -286,7 +300,8 @@ include hD
 
 namespace IsDifferentialModuleMap
 
-/-- The flag of iterates `⟨v⟩ ⊂ ⟨v, D v⟩ ⊂ ⋯` of a cyclic vector `v` is an oper flag. -/
+/-- The flag of iterates $`\langle v\rangle \subset \langle v, D v\rangle \subset \cdots` of a
+cyclic vector {lean}`v` is an oper flag. -/
 theorem isOperFlag_iterateSpan {v : V}
     (hv : LinearIndependent F fun i : Fin (finrank F V) ↦ (⇑D)^[i] v) :
     IsOperFlag D (iterateSpan F D v) := by
@@ -310,9 +325,9 @@ theorem isOperFlag_iterateSpan {v : V}
       simp [Fin.init]
     simpa [iterateSpan_def, hinit] using this.2
 
-/-- **Oper flags are flags of cyclic vectors.** A family `W` is an oper flag of the differential
-module `(V, D)` if and only if it is the flag of iterates `⟨v⟩ ⊂ ⟨v, D v⟩ ⊂ ⋯` of a cyclic
-vector `v`. -/
+/-- *Oper flags are flags of cyclic vectors.* A family {lean}`W` is an oper flag of the differential
+module $`(V, D)` if and only if it is the flag of iterates
+$`\langle v\rangle \subset \langle v, D v\rangle \subset \cdots` of a cyclic vector $`v`. -/
 theorem isOperFlag_iff {W : ℕ → Submodule F V} :
     IsOperFlag D W ↔ ∃ v : V, (LinearIndependent F fun i : Fin (finrank F V) ↦ (⇑D)^[i] v) ∧
       W = iterateSpan F D v := by
@@ -324,9 +339,9 @@ theorem isOperFlag_iff {W : ℕ → Submodule F V} :
 
 end IsDifferentialModuleMap
 
-/-- **`GL_n` oper reduction.** Over a field of characteristic zero whose derivation is not zero,
-every differential module `(V, D)` has an oper flag: the flag of iterates of a cyclic vector,
-which exists by `TauCeti.exists_cyclicVector`. -/
+/-- *$`\operatorname{GL}_n` oper reduction.* Over a field of characteristic zero whose derivation is
+not zero, every differential module $`(V, D)` has an oper flag: the flag of iterates of a cyclic
+vector, which exists by {name}`TauCeti.exists_cyclicVector`. -/
 theorem exists_isOperFlag [CharZero F] (hd : (Differential.deriv : Derivation ℤ F F) ≠ 0) :
     ∃ W : ℕ → Submodule F V, IsOperFlag D W := by
   obtain ⟨v, hv⟩ := exists_cyclicVector F hd D hD

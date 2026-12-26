@@ -8,20 +8,24 @@ module
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.IntegralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete valuation rings of p-adic extensions
 
-`integralClosure.isDiscreteValuationRing_padicInt` makes the integral closure of the p-adic
-integers in a finite extension of the p-adic field a DVR. It uses
-`TauCeti.integralClosure.isDiscreteValuationRing` with the p-adic field as the fraction field.
+{forward (full := TauCeti.integralClosure.isDiscreteValuationRing_padicInt)}`integralClosure.isDiscreteValuationRing_padicInt`
+makes the integral closure of the p-adic integers in a finite extension of the p-adic field a DVR.
+It uses {name}`TauCeti.integralClosure.isDiscreteValuationRing` with the p-adic field as the
+fraction field.
 -/
 
 public section
 
 namespace TauCeti.integralClosure
 
-/-- The integral closure of `ℤ_[p]` in a finite extension of `ℚ_[p]` is a DVR. -/
+/-- The integral closure of $`\mathbb{Z}_p` in a finite extension of $`\mathbb{Q}_p` is a DVR. -/
 instance isDiscreteValuationRing_padicInt {p : ℕ} [Fact p.Prime] {K : Type*}
     [Field K] [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
     [Algebra ℤ_[p] K] [IsScalarTower ℤ_[p] ℚ_[p] K] :

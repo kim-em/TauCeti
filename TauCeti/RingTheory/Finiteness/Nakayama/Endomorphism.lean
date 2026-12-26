@@ -8,40 +8,43 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.Algebra.Polynomial.Module.AEval
 import Mathlib.RingTheory.Finiteness.Nakayama
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms that are surjective modulo an ideal
 
-Let `M` be a finitely generated module over a commutative ring `R`, `f` an endomorphism of `M`
-and `I` an ideal of `R`. If `f` is surjective modulo `I`, that is `M = f(M) + I • M`, then no
-nonzero vector of the `I`-torsion `M[I] = {x | I • x = 0}` is killed by `f`
-(`Module.End.disjoint_ker_torsionBySet_of_codisjoint_range`). For a principal ideal `(r)` this
-says that `M = f(M) + rM` forces `ker f ∩ M[r] = 0`
-(`Module.End.disjoint_ker_torsionBy_of_codisjoint_range`). Over `R = ℤ` it applies to every
-finitely generated abelian group, in particular to every finite one, and every integer `n`,
-including `n = 0`.
+Let $`M` be a finitely generated module over a commutative ring $`R`, $`f` an endomorphism of $`M`
+and $`I` an ideal of $`R`. If $`f` is surjective modulo $`I`, that is $`M = f(M) + I \cdot M`, then
+no nonzero vector of the $`I`-torsion $`M[I] = \{x \mid I \cdot x = 0\}` is killed by $`f`
+({forward}`Module.End.disjoint_ker_torsionBySet_of_codisjoint_range`). For a principal ideal $`(r)`
+this says that $`M = f(M) + rM` forces $`\ker f \cap M[r] = 0`
+({forward}`Module.End.disjoint_ker_torsionBy_of_codisjoint_range`). Over $`R = \mathbb{Z}` it
+applies to every finitely generated abelian group, in particular to every finite one, and every
+integer $`n`, including $`n = 0`.
 
-The proof views `M` as a module over `R[X]` on which `X` acts as `f` (`Module.AEval'`). The
-hypothesis says `M = J • M` for the ideal `J = (X) + I R[X]`, so Nakayama's lemma gives an
-`s ≡ 1` modulo `J` that kills `M`, while `J` kills `ker f ∩ M[I]`. For `I = ⊥` the statement is
-Vasconcelos' theorem that a surjective endomorphism of a finitely generated module over a
-commutative ring is injective, proved in this way in Matsumura's book; Mathlib has it as
-`OrzechProperty.injective_of_surjective_endomorphism`.
+The proof views $`M` as a module over $`R[X]` on which $`X` acts as $`f` ({name}`Module.AEval'`).
+The hypothesis says $`M = J \cdot M` for the ideal $`J = (X) + I R[X]`, so Nakayama's lemma gives an
+$`s \equiv 1` modulo $`J` that kills $`M`, while $`J` kills $`\ker f \cap M[I]`. For $`I = \bot` the
+statement is Vasconcelos' theorem that a surjective endomorphism of a finitely generated module over
+a commutative ring is injective, proved in this way in Matsumura's book; Mathlib has it as
+{name (scope := "Mathlib.RingTheory.OrzechProperty")}`OrzechProperty.injective_of_surjective_endomorphism`.
 
-Finite generation cannot be dropped: multiplication by `3` on `ℚ/ℤ` is surjective but kills
-the nonzero `3`-torsion.
+Finite generation cannot be dropped: multiplication by $`3` on $`\mathbb{Q}/\mathbb{Z}` is
+surjective but kills the nonzero $`3`-torsion.
 
 ## Main results
 
-* `Module.End.disjoint_ker_torsionBySet_of_codisjoint_range`: if `M = f(M) + I • M`, then
-  `ker f` and the `I`-torsion meet in zero.
-* `Module.End.disjoint_ker_torsionBy_of_codisjoint_range`: if `M = f(M) + r • M`, then `ker f`
-  and the `r`-torsion meet in zero.
+* {forward}`Module.End.disjoint_ker_torsionBySet_of_codisjoint_range`: if $`M = f(M) + I \cdot M`,
+  then $`\ker f` and the $`I`-torsion meet in zero.
+* {forward}`Module.End.disjoint_ker_torsionBy_of_codisjoint_range`: if $`M = f(M) + r \cdot M`, then
+  $`\ker f` and the $`r`-torsion meet in zero.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Cambridge University Press (1986), Theorem 2.4.
-* W. V. Vasconcelos, *On finitely generated flat modules*, Trans. Amer. Math. Soc. 138 (1969),
+* H. Matsumura, _Commutative Ring Theory_, Cambridge University Press (1986), Theorem 2.4.
+* W. V. Vasconcelos, _On finitely generated flat modules_, Trans. Amer. Math. Soc. 138 (1969),
   505–512.
 * F. Calegari, S. Garoufalidis and D. Zagier, *Bloch groups, algebraic K-theory, units, and
   Nahm's conjecture*, arXiv:1712.04887 (v3), Lemma 3.5, a step of which is the case of a finite
@@ -57,10 +60,11 @@ namespace Module.End
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- **An endomorphism that is surjective modulo an ideal `I` is injective on the `I`-torsion.**
-If `f` is an endomorphism of a finitely generated module `M` over a commutative ring with
-`M = f(M) + I • M`, then the only vector of `M` killed by `f` and by every element of `I` is
-zero. For `I = ⊥` this says that a surjective endomorphism is injective. -/
+/-- *An endomorphism that is surjective modulo an ideal {lean}`I` is injective on the
+{lean}`I`-torsion.* If {lean}`f` is an endomorphism of a finitely generated module {lean}`M` over a
+commutative ring with $`M = f(M) + I \cdot M`, then the only vector of {lean}`M` killed by {lean}`f`
+and by every element of {lean}`I` is zero. For $`I = \bot` this says that a surjective endomorphism
+is injective. -/
 theorem disjoint_ker_torsionBySet_of_codisjoint_range (f : Module.End R M) {I : Ideal R}
     (h : Codisjoint (LinearMap.range f) (I • ⊤)) :
     Disjoint (LinearMap.ker f) (torsionBySet R M I) := by
@@ -96,10 +100,11 @@ theorem disjoint_ker_torsionBySet_of_codisjoint_range (f : Module.End R M) {I : 
     simpa only [LinearMap.toSpanSingleton_apply] using LinearMap.mem_ker.mp (hJx hs1)
   rwa [sub_smul, one_smul, hs _ mem_top, zero_sub, neg_eq_zero] at h1
 
-/-- **An endomorphism that is surjective modulo `r` is injective on the `r`-torsion.** If `f` is
-an endomorphism of a finitely generated module `M` over a commutative ring with
-`M = f(M) + r • M`, then `ker f ∩ M[r] = 0`. Over `ℤ` this applies to a finite abelian group
-`M` and every integer `r`; for `r = 0` it says that a surjective endomorphism is injective. -/
+/-- *An endomorphism that is surjective modulo {lean}`r` is injective on the {lean}`r`-torsion.* If
+{lean}`f` is an endomorphism of a finitely generated module {lean}`M` over a commutative ring with
+$`M = f(M) + r \cdot M`, then $`\ker f \cap M[r] = 0`. Over $`\mathbb{Z}` this applies to a finite
+abelian group {lean}`M` and every integer {lean}`r`; for $`r = 0` it says that a surjective
+endomorphism is injective. -/
 theorem disjoint_ker_torsionBy_of_codisjoint_range (f : Module.End R M) {r : R}
     (h : Codisjoint (LinearMap.range f) (r • ⊤)) :
     Disjoint (LinearMap.ker f) (torsionBy R M r) := by

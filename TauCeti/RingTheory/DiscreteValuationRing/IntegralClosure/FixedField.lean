@@ -8,26 +8,30 @@ module
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import TauCeti.RingTheory.IntegralClosure.FixedField
 import TauCeti.RingTheory.DiscreteValuationRing.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete valuation ring instances for integral closures in Galois fixed fields
 
-For a Galois subgroup `H ≤ Gal(L/K)` and a base ring `A` acting on `L` through `K`, if
-`integralClosure A L` is a discrete valuation ring then so is
-`integralClosure A (IntermediateField.fixedField H)`.
+For a Galois subgroup $`H \le \operatorname{Gal}(L/K)` and a base ring $`A` acting on $`L` through
+$`K`, if $`\operatorname{integralClosure}(A, L)` is a discrete valuation ring then so is
+{name}`integralClosure` of $`A` in {name}`IntermediateField.fixedField` of $`H`.
 
 ## Main results
 
-* `TauCeti.instIsDiscreteValuationRingIntegralClosureFixedField`: transfers
-  `IsDiscreteValuationRing` from `integralClosure A L` to `integralClosure A (fixedField H)`.
+* {forward}`TauCeti.instIsDiscreteValuationRingIntegralClosureFixedField`: transfers
+  {name}`IsDiscreteValuationRing` from $`\operatorname{integralClosure}(A, L)` to
+  $`\operatorname{integralClosure}(A, \operatorname{fixedField}(H))`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `integralClosure A L` is a DVR and `H ≤ Gal(L/K)`, then
-`integralClosure A (fixedField H)` is a DVR. -/
+/-- If {lean}`integralClosure A L` is a DVR and $`H \le \operatorname{Gal}(L/K)`, then
+$`\operatorname{integralClosure}(A, \operatorname{fixedField}(H))` is a DVR. -/
 instance instIsDiscreteValuationRingIntegralClosureFixedField {A K L : Type*} [CommRing A]
     [Field K] [Field L] [Algebra A K] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
     [_root_.IsDiscreteValuationRing (integralClosure A L)] {H : Subgroup (L ≃ₐ[K] L)} :

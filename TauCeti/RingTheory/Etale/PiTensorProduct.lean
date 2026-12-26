@@ -10,13 +10,15 @@ public import TauCeti.RingTheory.PiTensorProduct.Equiv
 
 import Mathlib.Data.Fintype.Option
 
+set_option doc.verso true
+
 /-!
 # Étale indexed tensor products
 
-A tensor product of finitely many étale algebras is étale. The family may be dependent and the
-index type may be empty; the empty tensor product is the base ring. Together with Mathlib's
-`PiTensorProduct.finite`, this also shows that finite indexed tensor products of finite étale
-algebras are finite étale.
+A tensor product of finitely many étale algebras is étale. The family may be dependent and the index
+type may be empty; the empty tensor product is the base ring. Together with Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.PiTensorProduct.Finite")}`PiTensorProduct.finite`, this also
+shows that finite indexed tensor products of finite étale algebras are finite étale.
 
 In particular, tensor powers of a finite étale algebra remain finite étale. Their idempotent
 components can therefore be used to construct finite étale algebras of ordered distinct points.

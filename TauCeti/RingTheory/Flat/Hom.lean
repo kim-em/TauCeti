@@ -10,28 +10,37 @@ public import Mathlib.RingTheory.Flat.Basic
 import Mathlib.Algebra.FiveLemma
 import Mathlib.LinearAlgebra.Contraction
 import Mathlib.LinearAlgebra.LeftExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps out of a finitely presented module into a flat tensor product
 
-Let `M` be a finitely presented module over a commutative ring `R` and `P` a flat `R`-module.
-For every `R`-module `Q`, the canonical map `P ⊗[R] (M →ₗ[R] Q) → (M →ₗ[R] P ⊗[R] Q)`, sending
-`p ⊗ f` to `m ↦ p ⊗ f m` (Mathlib's `TensorProduct.lTensorHomToHomLTensor`), is bijective
-(`TensorProduct.lTensorHomToHomLTensor_bijective`). Mathlib has the case of a finite projective
-`M` and an arbitrary `P` (`TensorProduct.lTensorHomEquivHomLTensor`), and the analogous statement
-for scalar extension along a flat algebra (`Module.FinitePresentation.isBaseChange_map`).
+Let $`M` be a finitely presented module over a commutative ring $`R` and $`P` a flat $`R`-module.
+For every $`R`-module $`Q`, the canonical map
+$`P \otimes_R \operatorname{Hom}_R(M, Q) \to \operatorname{Hom}_R(M, P \otimes_R Q)`, sending
+$`p \otimes f` to $`m \mapsto p \otimes f m` (Mathlib's
+{name}`TensorProduct.lTensorHomToHomLTensor`), is bijective
+({forward}`TensorProduct.lTensorHomToHomLTensor_bijective`). Mathlib has the case of a finite
+projective $`M` and an arbitrary $`P` (see
+{name (scope := "Mathlib.LinearAlgebra.Contraction")}`TensorProduct.lTensorHomEquivHomLTensor`),
+and the analogous statement for scalar extension along a flat algebra
+({name}`Module.FinitePresentation.isBaseChange_map`).
 
-A finite presentation `R^k → R^m → M → 0` gives left exact sequences
-`0 → Hom(M, Q) → Hom(R^m, Q) → Hom(R^k, Q)`, which stay left exact after tensoring with the flat
-`P`. The five lemma compares them with the corresponding sequence for `P ⊗[R] Q`, using the finite
-free case.
+A finite presentation $`R^k \to R^m \to M \to 0` gives left exact sequences
+$`0 \to \operatorname{Hom}(M, Q) \to \operatorname{Hom}(R^m, Q) \to \operatorname{Hom}(R^k, Q)`,
+which stay left exact after tensoring with the flat $`P`. The five lemma compares them with the
+corresponding sequence for $`P \otimes_{R} Q`, using the finite free case.
 
-This is the degree-zero case of the comparison `P ⊗ Extⁿ(M, Q) ≅ Extⁿ(M, P ⊗ Q)` for a finite
-module `M` over a Noetherian ring (`ModuleCat.tensorExt_bijective`).
+This is the degree-zero case of the comparison
+$`P \otimes \operatorname{Ext}^n(M, Q) \cong \operatorname{Ext}^n(M, P \otimes Q)` for a finite
+module $`M` over a Noetherian ring
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Ext.FlatTensor")}`ModuleCat.tensorExt_bijective`).
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Cambridge Studies in Advanced Mathematics 8, Cambridge
+* H. Matsumura, _Commutative Ring Theory_, Cambridge Studies in Advanced Mathematics 8, Cambridge
   University Press (1986), Theorem 7.11.
 -/
 
@@ -42,9 +51,10 @@ namespace TensorProduct
 variable {R : Type*} [CommRing R] (M P Q : Type*) [AddCommGroup M] [Module R M]
   [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
 
-/-- **Linear maps out of a finitely presented module commute with flat tensor products.** For `M`
-finitely presented and `P` flat, the map `P ⊗[R] (M →ₗ[R] Q) → (M →ₗ[R] P ⊗[R] Q)` sending
-`p ⊗ f` to `m ↦ p ⊗ f m` is bijective. -/
+/-- *Linear maps out of a finitely presented module commute with flat tensor products.* For
+{lean}`M` finitely presented and {lean}`P` flat, the map
+{lean}`P ⊗[R] (M →ₗ[R] Q) → (M →ₗ[R] P ⊗[R] Q)` sending $`p \otimes f` to $`m \mapsto p \otimes f m`
+is bijective. -/
 theorem lTensorHomToHomLTensor_bijective [Module.FinitePresentation R M] [Module.Flat R P] :
     Function.Bijective (lTensorHomToHomLTensor (RingHom.id R) M P Q) := by
   obtain ⟨n, m, π, g, hπ, hgπ⟩ := Module.FinitePresentation.exists_fin' R M

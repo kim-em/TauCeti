@@ -10,82 +10,93 @@ public import TauCeti.RingTheory.FormalGroup.Curve.Projector
 import TauCeti.Algebra.Algebra.NatCast
 import TauCeti.Data.Nat.Pow
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Typical curves and Cartier's `p`-typicalization projector
+# Typical curves and Cartier's $`p`-typicalization projector
 
-Let `F(X, Y)` be a one-dimensional commutative formal group law over a commutative ring `R`, and
-fix a natural number `p` (in applications a prime). Following Cartier (1967), a curve
-`γ(T) ∈ R⟦T⟧` on `F` is **`p`-typical** (`FormalGroup.Curve.IsPTypical`) if Cartier's Frobenius
-operator `f_q` kills `γ` for every prime `q ≠ p`. By Cartier's composition law `f_{m n} = f_m ∘ f_n`
-on curves, a `p`-typical curve is automatically killed by `f_n` for every composite index `n`
-divisible by a prime `q ≠ p`, and in particular for every `n > 1` coprime to `p` (without assuming
-`p` is prime); when `p` is prime, the prime and coprime formulations are equivalent.
+Let $`F(X, Y)` be a one-dimensional commutative formal group law over a commutative ring $`R`, and
+fix a natural number $`p` (in applications a prime). Following Cartier (1967), a curve
+$`\gamma(T) \in R[[T]]` on $`F` is *$`p`-typical* ({forward}`FormalGroup.Curve.IsPTypical`) if
+Cartier's Frobenius operator $`f_q` kills $`\gamma` for every prime $`q \ne p`. By Cartier's
+composition law $`f_{m n} = f_m \circ f_n` on curves, a $`p`-typical curve is automatically killed
+by $`f_n` for every composite index $`n` divisible by a prime $`q \ne p`, and in particular for
+every $`n > 1` coprime to $`p` (without assuming $`p` is prime); when $`p` is prime, the prime and
+coprime formulations are equivalent.
 
-`p`-typical curves form an additive subgroup `FormalGroup.pTypicalCurveSubgroup F p` of `F.Curve`,
-stable under all Frobenius operators `f_n`, under Verschiebung `V_{p^k}` when `p` is prime, under
-every elementary Cartier projector, under Cartier's homothety operators `[r]`, and under base change
-and homomorphisms of formal group laws.
-Over a `ℚ`-algebra, `γ` is `p`-typical precisely when `log_F(γ(T))` has zero coefficients in every
-nonzero degree divisible by a prime `q ≠ p` (equivalently, when `p` is prime, in every degree
-outside the powers `p^n`).
+$`p`-typical curves form an additive subgroup {forward}`FormalGroup.pTypicalCurveSubgroup` of $`F`
+and $`p` of {name}`FormalGroup.Curve` of $`F`, stable under all Frobenius operators $`f_n`, under Verschiebung $`V_{p^k}` when $`p` is prime, under
+every elementary Cartier projector, under Cartier's homothety operators $`[r]`, and under base
+change and homomorphisms of formal group laws. Over a $`\mathbb{Q}`-algebra, $`\gamma` is
+$`p`-typical precisely when $`\log_F(\gamma(T))` has zero coefficients in every nonzero degree
+divisible by a prime $`q \ne p` (equivalently, when $`p` is prime, in every degree outside the
+powers $`p^n`).
 
-When every prime `q ≠ p` is invertible in `R`, iterating the commuting elementary Cartier projectors
-`1 - V_q [q]⁻¹ f_q` from `FormalGroup.cartierProjectorCurve` across primes `q ≠ p` stabilizes in
-each power-series degree `k` as soon as all primes `q ≤ k` have been applied, because `V_q` vanishes
-below degree `q`. Taking the stabilized coefficient in each degree constructs **Cartier's
-`p`-typicalization projector** `FormalGroup.pTypicalProjectorCurve`: an idempotent additive
-endomorphism `F.Curve →+ F.Curve` with image `F.pTypicalCurveSubgroup p` that preserves linear
-coefficients, annihilates `V_n` whenever a prime `q ≠ p` divides `n`, and commutes with base change,
-homomorphisms of formal group laws, elementary Cartier projectors, homotheties `[r]`, and `f_m`,
-`V_m` for every
-nonzero `m` coprime to all primes `q ≠ p` (in particular `f_{p^r}` and `V_{p^r}` when `p` is
-prime). See `TauCeti.RingTheory.FormalGroup.Typical` for `p`-typical formal group laws, the
-Hazewinkel classification, and Cartier–Quillen's canonical strict `p`-typicalization.
+When every prime $`q \ne p` is invertible in $`R`, iterating the commuting elementary Cartier
+projectors $`1 - V_q [q]^{-1} f_q` from {name}`FormalGroup.cartierProjectorCurve` across primes
+$`q \ne p` stabilizes in each power-series degree $`k` as soon as all primes $`q \le k` have been
+applied, because $`V_q` vanishes below degree $`q`. Taking the stabilized coefficient in each degree
+constructs *Cartier's $`p`-typicalization projector* {forward}`FormalGroup.pTypicalProjectorCurve`:
+an idempotent additive endomorphism of {name}`FormalGroup.Curve` of $`F` with image
+{forward}`FormalGroup.pTypicalCurveSubgroup` of $`F` and $`p` that preserves linear coefficients,
+annihilates $`V_n` whenever a prime $`q \ne p` divides $`n`, and commutes with base change,
+homomorphisms of formal group laws, elementary Cartier projectors, homotheties $`[r]`, and $`f_m`,
+$`V_m` for every nonzero $`m` coprime to all primes $`q \ne p` (in particular $`f_{p^r}` and
+$`V_{p^r}` when $`p` is prime). See {module -checked}`TauCeti.RingTheory.FormalGroup.Typical` for
+$`p`-typical formal group laws, the Hazewinkel classification, and Cartier–Quillen's canonical
+strict $`p`-typicalization.
 
 ## Main definitions
 
-* `FormalGroup.Curve.IsPTypical`: predicate that a curve `γ` on `F` satisfies `f_q γ = 0` for every
-  prime `q ≠ p`.
-* `FormalGroup.pTypicalCurveSubgroup`: the additive subgroup of `p`-typical curves in `F.Curve`.
-* `FormalGroup.pTypicalProjectorCurve`: Cartier's idempotent `p`-typicalization projector
-  `F.Curve →+ F.Curve` when every prime `q ≠ p` is a unit in `R`.
-* `FormalGroup.pTypicalCurveEquiv`: the direct-sum decomposition
-  `F.Curve ≃+ F.pTypicalCurveSubgroup p × (F.pTypicalProjectorCurve p hunit).ker`.
-* `TauCeti.FormalGroupIso.pTypicalCurveSubgroupEquiv`: the equivalence of `p`-typical curve
-  subgroups induced by an isomorphism of formal group laws.
+* {forward}`FormalGroup.Curve.IsPTypical`: predicate that a curve $`\gamma` on $`F` satisfies
+  $`f_q \gamma = 0` for every prime $`q \ne p`.
+* {forward}`FormalGroup.pTypicalCurveSubgroup`: the additive subgroup of $`p`-typical curves in
+  {name}`FormalGroup.Curve` of $`F`.
+* {forward}`FormalGroup.pTypicalProjectorCurve`: Cartier's idempotent $`p`-typicalization projector
+  (an additive endomorphism of {name}`FormalGroup.Curve` of $`F`) when every prime $`q \ne p` is a
+  unit in $`R`.
+* {forward}`FormalGroup.pTypicalCurveEquiv`: the direct-sum decomposition, as an additive
+  equivalence, of {name}`FormalGroup.Curve` of $`F` into the product of
+  {forward}`FormalGroup.pTypicalCurveSubgroup` and the kernel of
+  {forward}`FormalGroup.pTypicalProjectorCurve`.
+* {forward}`TauCeti.FormalGroupIso.pTypicalCurveSubgroupEquiv`: the equivalence of $`p`-typical
+  curve subgroups induced by an isomorphism of formal group laws.
 
 ## Main results
 
-* `FormalGroup.Curve.IsPTypical.frobeniusCurve_eq_zero_of_coprime` and
-  `FormalGroup.Curve.isPTypical_iff_forall_coprime`: vanishing at coprime indices `n > 1`, and
-  equivalence when `p` is prime.
-* `FormalGroup.Curve.isPTypical_iff_forall_ne_pow`: `p`-typicality as vanishing of `f_n` at every
-  nonzero `n` that is not a power of `p`.
-* `FormalGroup.Curve.isPTypical_iff_coeff_subst_log_eq_zero_of_prime`: rational logarithm
-  characterization of `p`-typical curves.
-* `FormalGroup.isPTypical_pTypicalProjectorCurve`, `FormalGroup.pTypicalProjectorCurve_eq_self_iff`,
-  `FormalGroup.pTypicalProjectorCurve_pTypicalProjectorCurve`, and
-  `FormalGroup.range_pTypicalProjectorCurve`: Cartier's projector lands in `p`-typical curves, fixes
-  precisely the `p`-typical curves, and is idempotent with image `F.pTypicalCurveSubgroup p`.
-* `FormalGroup.Curve.IsPTypical.coeff_eq_zero_of_forall_lt`: over a ring in which all other
-  primes are units, the leading degree of a nonzero typical curve is a power of `p`.
-* `FormalGroup.frobeniusCurve_pTypicalProjectorCurve_of_forall_coprime` and
-  `FormalGroup.pTypicalProjectorCurve_verschiebungCurve_of_forall_coprime`: commutation of Cartier's
-  projector with `f_m` and `V_m` for `m ≠ 0` coprime to every prime `q ≠ p` (specializing to
-  `f_{p^r}` and `V_{p^r}` when `p` is prime).
-* `FormalGroup.pTypicalProjectorCurve_cartierProjectorCurve_of_prime` and
-  `FormalGroup.cartierProjectorCurve_pTypicalProjectorCurve_of_prime`: Cartier's projector absorbs
-  every elementary Cartier projector `1 - V_q [q]⁻¹ f_q` at a prime `q ≠ p`.
+* {forward}`FormalGroup.Curve.IsPTypical.frobeniusCurve_eq_zero_of_coprime` and
+  {forward}`FormalGroup.Curve.isPTypical_iff_forall_coprime`: vanishing at coprime indices $`n > 1`,
+  and equivalence when $`p` is prime.
+* {forward}`FormalGroup.Curve.isPTypical_iff_forall_ne_pow`: $`p`-typicality as vanishing of $`f_n`
+  at every nonzero $`n` that is not a power of $`p`.
+* {forward}`FormalGroup.Curve.isPTypical_iff_coeff_subst_log_eq_zero_of_prime`: rational logarithm
+  characterization of $`p`-typical curves.
+* {forward}`FormalGroup.isPTypical_pTypicalProjectorCurve`,
+  {forward}`FormalGroup.pTypicalProjectorCurve_eq_self_iff`,
+  {forward}`FormalGroup.pTypicalProjectorCurve_pTypicalProjectorCurve`, and
+  {forward}`FormalGroup.range_pTypicalProjectorCurve`: Cartier's projector lands in $`p`-typical
+  curves, fixes precisely the $`p`-typical curves, and is idempotent with image
+  {forward}`FormalGroup.pTypicalCurveSubgroup` of $`F` and $`p`.
+* {forward}`FormalGroup.Curve.IsPTypical.coeff_eq_zero_of_forall_lt`: over a ring in which all other
+  primes are units, the leading degree of a nonzero typical curve is a power of $`p`.
+* {forward}`FormalGroup.frobeniusCurve_pTypicalProjectorCurve_of_forall_coprime` and
+  {forward}`FormalGroup.pTypicalProjectorCurve_verschiebungCurve_of_forall_coprime`: commutation of
+  Cartier's projector with $`f_m` and $`V_m` for $`m \ne 0` coprime to every prime $`q \ne p`
+  (specializing to $`f_{p^r}` and $`V_{p^r}` when $`p` is prime).
+* {forward}`FormalGroup.pTypicalProjectorCurve_cartierProjectorCurve_of_prime` and
+  {forward}`FormalGroup.cartierProjectorCurve_pTypicalProjectorCurve_of_prime`: Cartier's projector
+  absorbs every elementary Cartier projector $`1 - V_q [q]^{-1} f_q` at a prime $`q \ne p`.
 
 ## References
 
-* P. Cartier, *Modules associés à un groupe formel commutatif. Courbes typiques*, C. R. Acad. Sci.
+* P. Cartier, _Modules associés à un groupe formel commutatif. Courbes typiques_, C. R. Acad. Sci.
   Paris Sér. A-B 265 (1967), A129–A132.
-* D. Quillen, *On the formal group laws of unoriented and complex cobordism theory*, Bull. Amer.
+* D. Quillen, _On the formal group laws of unoriented and complex cobordism theory_, Bull. Amer.
   Math. Soc. 75 (1969), 1293–1298.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter III, §16.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Academic Press (1986),
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter III, §16.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Academic Press (1986),
   Appendix A2.1.20–A2.1.26.
 -/
 
@@ -95,7 +106,7 @@ namespace FormalGroup
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-! ### `p`-typical curves -/
+/-! ### $`p`-typical curves -/
 
 namespace Curve
 
@@ -103,22 +114,23 @@ section IsPTypical
 
 variable {F G : FormalGroup R} [F.IsComm] [G.IsComm]
 
-/-- A curve `γ` on a commutative formal group law `F` is **`p`-typical** if Cartier's Frobenius
-operator `f_q` kills `γ` for every prime `q ≠ p`. -/
+/-- A curve {lean}`γ` on a commutative formal group law {lean}`F` is *{lean}`p`-typical* if
+Cartier's Frobenius operator $`f_q` kills {lean}`γ` for every prime $`q \ne p`. -/
 def IsPTypical (p : ℕ) (γ : F.Curve) : Prop :=
   ∀ q : ℕ, (hq : q.Prime) → q ≠ p → F.frobeniusCurve q hq.ne_zero γ = 0
 
-/-- Unfold `FormalGroup.Curve.IsPTypical`. -/
+/-- Unfold {name}`FormalGroup.Curve.IsPTypical`. -/
 theorem isPTypical_def (p : ℕ) (γ : F.Curve) :
     γ.IsPTypical p ↔ ∀ q : ℕ, (hq : q.Prime) → q ≠ p → F.frobeniusCurve q hq.ne_zero γ = 0 :=
   ⟨id, id⟩
 
-/-- A `p`-typical curve is killed by `f_q` for every prime `q ≠ p`. -/
+/-- A {lean}`p`-typical curve is killed by $`f_q` for every prime $`q \ne p`. -/
 theorem IsPTypical.frobeniusCurve_eq_zero {p q : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p)
     (hq : q.Prime) (hqp : q ≠ p) : F.frobeniusCurve q hq.ne_zero γ = 0 :=
   hγ q hq hqp
 
-/-- A `p`-typical curve is killed by `f_n` whenever `n ≠ 0` has a prime divisor `q ≠ p`. -/
+/-- A {lean}`p`-typical curve is killed by $`f_n` whenever $`n \ne 0` has a prime divisor
+$`q \ne p`. -/
 theorem IsPTypical.frobeniusCurve_eq_zero_of_dvd {p q n : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p)
     (hq : q.Prime) (hqp : q ≠ p) (hqn : q ∣ n) (hn : n ≠ 0) :
     F.frobeniusCurve n hn γ = 0 := by
@@ -129,8 +141,8 @@ theorem IsPTypical.frobeniusCurve_eq_zero_of_dvd {p q n : ℕ} {γ : F.Curve} (h
   rw [F.frobeniusCurve_congr (Nat.div_mul_cancel hqn).symm hn (mul_ne_zero hdiv hq.ne_zero),
     ← F.frobeniusCurve_frobeniusCurve hdiv hq.ne_zero, hγ q hq hqp, map_zero]
 
-/-- A `p`-typical curve is killed by `f_n` for every `n > 1` coprime to `p`, without assuming `p`
-is prime. -/
+/-- A {lean}`p`-typical curve is killed by $`f_n` for every $`n > 1` coprime to {lean}`p`, without
+assuming {lean}`p` is prime. -/
 theorem IsPTypical.frobeniusCurve_eq_zero_of_coprime {p n : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p)
     (hn : 1 < n) (hcop : n.Coprime p) :
     F.frobeniusCurve n (Nat.ne_zero_of_lt hn) γ = 0 := by
@@ -139,22 +151,24 @@ theorem IsPTypical.frobeniusCurve_eq_zero_of_coprime {p n : ℕ} {γ : F.Curve} 
     hq.not_dvd_one (hcop ▸ Nat.dvd_gcd (Nat.minFac_dvd n) (heq ▸ dvd_rfl))
   exact hγ.frobeniusCurve_eq_zero_of_dvd hq hqp (Nat.minFac_dvd n) (Nat.ne_zero_of_lt hn)
 
-/-- When `p` is prime, a curve is `p`-typical if and only if it is killed by `f_n` for every
-`n > 1` coprime to `p`. -/
+/-- When {lean}`p` is prime, a curve is {lean}`p`-typical if and only if it is killed by $`f_n` for
+every $`n > 1` coprime to {lean}`p`. -/
 theorem isPTypical_iff_forall_coprime {p : ℕ} (hp : p.Prime) (γ : F.Curve) :
     γ.IsPTypical p ↔
       ∀ n : ℕ, (hn : 1 < n) → n.Coprime p → F.frobeniusCurve n (Nat.ne_zero_of_lt hn) γ = 0 :=
   ⟨fun hγ _ hn hcop ↦ hγ.frobeniusCurve_eq_zero_of_coprime hn hcop,
     fun h q hq hqp ↦ h q hq.one_lt ((Nat.coprime_primes hq hp).mpr hqp)⟩
 
-/-- A `p`-typical curve is killed by `f_n` at every nonzero `n` that is not a power of `p`. -/
+/-- A {lean}`p`-typical curve is killed by $`f_n` at every nonzero {lean}`n` that is not a power of
+{lean}`p`. -/
 theorem IsPTypical.frobeniusCurve_eq_zero_of_forall_ne_pow {p n : ℕ} {γ : F.Curve}
     (hγ : γ.IsPTypical p) (hn : n ≠ 0) (hpow : ∀ k, n ≠ p ^ k) :
     F.frobeniusCurve n hn γ = 0 := by
   obtain ⟨q, hq, hqn, hqp⟩ := Nat.exists_prime_dvd_ne_of_forall_ne_pow hpow
   exact hγ.frobeniusCurve_eq_zero_of_dvd hq hqp hqn hn
 
-/-- A curve is `p`-typical if and only if `f_n γ = 0` for all nonzero `n` not of the form `p^k`. -/
+/-- A curve is {lean}`p`-typical if and only if $`f_n \gamma = 0` for all nonzero $`n` not of the
+form $`p^k`. -/
 theorem isPTypical_iff_forall_ne_pow (p : ℕ) (γ : F.Curve) :
     γ.IsPTypical p ↔ ∀ n : ℕ, (hn : n ≠ 0) → (∀ k, n ≠ p ^ k) → F.frobeniusCurve n hn γ = 0 := by
   refine ⟨fun hγ _ hn hpow ↦ hγ.frobeniusCurve_eq_zero_of_forall_ne_pow hn hpow, fun h q hq hqp ↦
@@ -165,7 +179,7 @@ theorem isPTypical_iff_forall_ne_pow (p : ℕ) (γ : F.Curve) :
     · exact hq.ne_one (hqk.trans (one_pow k))
     · exact hqp rfl
 
-/-- Division by an invertible natural number preserves `p`-typicality of curves. -/
+/-- Division by an invertible natural number preserves {lean}`p`-typicality of curves. -/
 theorem IsPTypical.nsmulCurveEquiv_symm {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p)
     (n : ℕ) (hunit : IsUnit (n : R)) :
     ((F.nsmulCurveEquiv n hunit).symm γ).IsPTypical p :=
@@ -173,7 +187,7 @@ theorem IsPTypical.nsmulCurveEquiv_symm {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTy
     rw [F.map_nsmulCurveEquiv_symm (F.frobeniusCurve q hq.ne_zero) n hunit hunit,
       hγ q hq hqp, map_zero]
 
-/-- Every Frobenius operator `f_n` preserves `p`-typicality of curves. -/
+/-- Every Frobenius operator $`f_n` preserves {lean}`p`-typicality of curves. -/
 theorem IsPTypical.frobeniusCurve {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p)
     (n : ℕ) (hn : n ≠ 0) : (F.frobeniusCurve n hn γ).IsPTypical p :=
   fun q hq hqp ↦ by
@@ -181,7 +195,8 @@ theorem IsPTypical.frobeniusCurve {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical 
       F.frobeniusCurve_congr (Nat.mul_comm q n) _ (mul_ne_zero hn hq.ne_zero),
       ← F.frobeniusCurve_frobeniusCurve hn hq.ne_zero, hγ q hq hqp, map_zero]
 
-/-- Verschiebung `V_m` preserves `p`-typicality whenever `m` is coprime to every prime `q ≠ p`. -/
+/-- Verschiebung $`V_m` preserves {lean}`p`-typicality whenever {lean}`m` is coprime to every prime
+$`q \ne p`. -/
 theorem IsPTypical.verschiebungCurve_of_forall_coprime {p m : ℕ} {γ : F.Curve}
     (hγ : γ.IsPTypical p) (hm : m ≠ 0) (hcop : ∀ q : ℕ, q.Prime → q ≠ p → q.Coprime m) :
     (F.verschiebungCurve m hm γ).IsPTypical p :=
@@ -189,8 +204,8 @@ theorem IsPTypical.verschiebungCurve_of_forall_coprime {p m : ℕ} {γ : F.Curve
     rw [F.frobeniusCurve_verschiebungCurve_of_coprime hq.ne_zero hm (hcop q hq hqp),
       hγ q hq hqp, map_zero]
 
-/-- Verschiebung `V_m` preserves and reflects `p`-typicality whenever `m` is coprime to every prime
-`q ≠ p`. -/
+/-- Verschiebung $`V_m` preserves and reflects {lean}`p`-typicality whenever {lean}`m` is coprime to
+every prime $`q \ne p`. -/
 theorem isPTypical_verschiebungCurve_iff_of_forall_coprime {p m : ℕ} {γ : F.Curve} (hm : m ≠ 0)
     (hcop : ∀ q : ℕ, q.Prime → q ≠ p → q.Coprime m) :
     (F.verschiebungCurve m hm γ).IsPTypical p ↔ γ.IsPTypical p := by
@@ -199,21 +214,22 @@ theorem isPTypical_verschiebungCurve_iff_of_forall_coprime {p m : ℕ} {γ : F.C
   rw [← F.frobeniusCurve_verschiebungCurve_of_coprime hq.ne_zero hm (hcop q hq hqp), h q hq hqp,
     map_zero]
 
-/-- When `p` is prime, Verschiebung `V_{p^k}` of any `p`-power index preserves `p`-typicality. -/
+/-- When {lean}`p` is prime, Verschiebung $`V_{p^k}` of any {lean}`p`-power index preserves
+{lean}`p`-typicality. -/
 theorem IsPTypical.verschiebungCurve_pow {p : ℕ} (hp : p.Prime) {γ : F.Curve}
     (hγ : γ.IsPTypical p) (k : ℕ) :
     (F.verschiebungCurve (p ^ k) (pow_ne_zero k hp.ne_zero) γ).IsPTypical p :=
   hγ.verschiebungCurve_of_forall_coprime (pow_ne_zero k hp.ne_zero) fun _ hq hqp ↦
     ((Nat.coprime_primes hq hp).mpr hqp).pow_right k
 
-/-- When `p` is prime, Verschiebung `V_{p^k}` preserves and reflects `p`-typicality. -/
+/-- When {lean}`p` is prime, Verschiebung $`V_{p^k}` preserves and reflects {lean}`p`-typicality. -/
 @[simp]
 theorem isPTypical_verschiebungCurve_pow_iff {p : ℕ} (hp : p.Prime) (k : ℕ) (γ : F.Curve) :
     (F.verschiebungCurve (p ^ k) (pow_ne_zero k hp.ne_zero) γ).IsPTypical p ↔ γ.IsPTypical p :=
   isPTypical_verschiebungCurve_iff_of_forall_coprime (pow_ne_zero k hp.ne_zero) fun _ hq hqp ↦
     ((Nat.coprime_primes hq hp).mpr hqp).pow_right k
 
-/-- Every elementary Cartier projector preserves `p`-typicality of curves. -/
+/-- Every elementary Cartier projector preserves {lean}`p`-typicality of curves. -/
 theorem IsPTypical.cartierProjectorCurve {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p)
     (n : ℕ) (hn : n ≠ 0) (hunit : IsUnit (n : R)) :
     (F.cartierProjectorCurve n hn hunit γ).IsPTypical p :=
@@ -224,29 +240,29 @@ theorem IsPTypical.cartierProjectorCurve {p : ℕ} {γ : F.Curve} (hγ : γ.IsPT
     · rw [F.frobeniusCurve_cartierProjectorCurve_of_coprime hq.ne_zero hn hunit
         (hq.coprime_iff_not_dvd.mpr hqn), hγ q hq hqp, map_zero]
 
-/-- Cartier's homothety operator `[r]` preserves `p`-typicality of curves. -/
+/-- Cartier's homothety operator $`[r]` preserves {lean}`p`-typicality of curves. -/
 theorem IsPTypical.homothetyCurve {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p) (r : R) :
     (F.homothetyCurve r γ).IsPTypical p :=
   fun q hq hqp ↦ by rw [F.frobeniusCurve_homothetyCurve, hγ q hq hqp, map_zero]
 
-/-- Base change along a ring homomorphism preserves `p`-typicality of curves. -/
+/-- Base change along a ring homomorphism preserves {lean}`p`-typicality of curves. -/
 theorem IsPTypical.map {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p) (φ : R →+* S) :
     (Curve.map φ γ).IsPTypical p :=
   fun q hq hqp ↦ by rw [← F.map_frobeniusCurve φ q hq.ne_zero, hγ q hq hqp, map_zero]
 
-/-- Base change along an injective ring homomorphism preserves and reflects `p`-typicality. -/
+/-- Base change along an injective ring homomorphism preserves and reflects {lean}`p`-typicality. -/
 theorem isPTypical_map_iff {φ : R →+* S} (hφ : Function.Injective φ) (p : ℕ) (γ : F.Curve) :
     (Curve.map φ γ).IsPTypical p ↔ γ.IsPTypical p := by
   refine ⟨fun h q hq hqp ↦ Curve.map_injective hφ ?_, fun h ↦ h.map φ⟩
   rw [F.map_frobeniusCurve φ q hq.ne_zero, h q hq hqp, map_zero]
 
-/-- Pushing forward along a homomorphism of formal group laws preserves `p`-typicality. -/
+/-- Pushing forward along a homomorphism of formal group laws preserves {lean}`p`-typicality. -/
 theorem IsPTypical.mapCurve {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p)
     (f : TauCeti.FormalGroupHom F G) : (f.mapCurve γ).IsPTypical p :=
   fun q hq hqp ↦ by rw [← f.mapCurve_frobeniusCurve q hq.ne_zero, hγ q hq hqp, map_zero]
 
 /-- Pushing forward along the forward homomorphism of a formal-group isomorphism preserves and
-reflects `p`-typicality of curves. -/
+reflects {lean}`p`-typicality of curves. -/
 @[simp]
 theorem isPTypical_toHom_mapCurve_iff (e : TauCeti.FormalGroupIso F G) (p : ℕ) (γ : F.Curve) :
     (e.toHom.mapCurve γ).IsPTypical p ↔ γ.IsPTypical p :=
@@ -254,21 +270,22 @@ theorem isPTypical_toHom_mapCurve_iff (e : TauCeti.FormalGroupIso F G) (p : ℕ)
     fun h ↦ h.mapCurve e.toHom⟩
 
 /-- Pushing forward along the inverse homomorphism of a formal-group isomorphism preserves and
-reflects `p`-typicality of curves. -/
+reflects {lean}`p`-typicality of curves. -/
 @[simp]
 theorem isPTypical_invHom_mapCurve_iff (e : TauCeti.FormalGroupIso F G) (p : ℕ) (γ : G.Curve) :
     (e.invHom.mapCurve γ).IsPTypical p ↔ γ.IsPTypical p := by
   simpa only [TauCeti.FormalGroupIso.symm_toHom] using isPTypical_toHom_mapCurve_iff e.symm p γ
 
 /-- Transporting along the curve equivalence of a formal-group isomorphism preserves and reflects
-`p`-typicality of curves. -/
+{lean}`p`-typicality of curves. -/
 theorem isPTypical_curveEquiv_iff (e : TauCeti.FormalGroupIso F G) (p : ℕ) (γ : F.Curve) :
     (e.curveEquiv γ).IsPTypical p ↔ γ.IsPTypical p := by
   rw [TauCeti.FormalGroupIso.curveEquiv_apply, isPTypical_toHom_mapCurve_iff]
 
-/-- On the additive formal group law over any commutative ring, a curve `γ` is `p`-typical if and
-only if `(q : R) * PowerSeries.coeff k γ.toPowerSeries = 0` for every prime `q ≠ p` and every
-nonzero multiple `k` of `q`. -/
+/-- On the additive formal group law over any commutative ring, a curve {lean}`γ` is
+{lean}`p`-typical if and only if
+{lean}`∀ q k : ℕ, (q : R) * PowerSeries.coeff k γ.toPowerSeries = 0` for every prime $`q \ne p` and
+every nonzero multiple $`k` of $`q`. -/
 theorem isPTypical_𝔾ₐ_iff (p : ℕ) (γ : (𝔾ₐ (R := R)).Curve) :
     γ.IsPTypical p ↔
       ∀ q : ℕ, q.Prime → q ≠ p → ∀ k : ℕ, k ≠ 0 → q ∣ k →
@@ -288,15 +305,15 @@ theorem isPTypical_𝔾ₐ_iff (p : ℕ) (γ : (𝔾ₐ (R := R)).Curve) :
     · exact hγ q hq hqp (q * m) (mul_ne_zero hq.ne_zero hm) ⟨m, rfl⟩
 
 /-- On the additive formal group law over any commutative ring, a curve whose nonzero-degree
-coefficients vanish at all multiples of primes `q ≠ p` is `p`-typical. -/
+coefficients vanish at all multiples of primes $`q \ne p` is {lean}`p`-typical. -/
 theorem isPTypical_𝔾ₐ_of_coeff_eq_zero (p : ℕ) {γ : (𝔾ₐ (R := R)).Curve}
     (hγ : ∀ q : ℕ, q.Prime → q ≠ p → ∀ k : ℕ, k ≠ 0 → q ∣ k →
       PowerSeries.coeff k γ.toPowerSeries = 0) :
     γ.IsPTypical p :=
   (isPTypical_𝔾ₐ_iff p γ).mpr fun q hq hqp k hk hqk ↦ by rw [hγ q hq hqp k hk hqk, mul_zero]
 
-/-- On the additive formal group law over any commutative ring, the monomial curve `T^(p^m)` is
-`p`-typical for every prime `p` and `m : ℕ`. -/
+/-- On the additive formal group law over any commutative ring, the monomial curve $`T^{p^m}` is
+{lean}`p`-typical for every prime {lean}`p` and $`m : \mathbb{N}`. -/
 theorem isPTypical_𝔾ₐ_X_pow_prime_pow {p : ℕ} (hp : p.Prime) (m : ℕ) :
     (⟨PowerSeries.X ^ p ^ m, by simp [hp.ne_zero]⟩ : (𝔾ₐ (R := R)).Curve).IsPTypical p := by
   refine isPTypical_𝔾ₐ_of_coeff_eq_zero p fun q hq hqp k _ hqk ↦ ?_
@@ -304,9 +321,9 @@ theorem isPTypical_𝔾ₐ_X_pow_prime_pow {p : ℕ} (hp : p.Prime) (m : ℕ) :
   refine ite_eq_right fun hkp ↦ ?_
   exact hp.forall_prime_ne_not_dvd_iff_exists_pow_eq.mpr ⟨m, hkp.symm⟩ q hq hqp hqk
 
-/-- On the additive formal group law, when every prime `q ≠ p` is regular in `R`, a curve is
-`p`-typical if and only if its nonzero-degree coefficients vanish at all multiples of primes
-`q ≠ p`. -/
+/-- On the additive formal group law, when every prime $`q \ne p` is regular in {lean}`R`, a curve
+is {lean}`p`-typical if and only if its nonzero-degree coefficients vanish at all multiples of
+primes $`q \ne p`. -/
 theorem isPTypical_𝔾ₐ_iff_of_forall_isRegular (p : ℕ)
     (hreg : ∀ q : ℕ, q.Prime → q ≠ p → IsRegular (q : R)) (γ : (𝔾ₐ (R := R)).Curve) :
     γ.IsPTypical p ↔
@@ -317,8 +334,8 @@ theorem isPTypical_𝔾ₐ_iff_of_forall_isRegular (p : ℕ)
       simpa only [mul_zero] using (isPTypical_𝔾ₐ_iff p γ).mp hγ q hq hqp k hk hqk),
     isPTypical_𝔾ₐ_of_coeff_eq_zero p⟩
 
-/-- When every prime `q ≠ p` is a unit in `R`, every `p`-typical curve on `𝔾ₐ` has zero
-coefficients outside the degrees `p^n`. -/
+/-- When every prime $`q \ne p` is a unit in {lean}`R`, every {lean}`p`-typical curve on {name}`𝔾ₐ`
+has zero coefficients outside the degrees $`p^n`. -/
 theorem IsPTypical.coeff_𝔾ₐ_eq_zero {p : ℕ} (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R))
     {γ : (𝔾ₐ (R := R)).Curve} (hγ : γ.IsPTypical p) {k : ℕ} (hk : ∀ n, p ^ n ≠ k) :
     PowerSeries.coeff k γ.toPowerSeries = 0 := by
@@ -328,8 +345,8 @@ theorem IsPTypical.coeff_𝔾ₐ_eq_zero {p : ℕ} (hunit : ∀ q : ℕ, q.Prime
   · exact (hunit q hq hqp).isRegular.left <| by
       simpa only [mul_zero] using (isPTypical_𝔾ₐ_iff p γ).mp hγ q hq hqp k hk0 hqk
 
-/-- For `p` prime and every prime `q ≠ p` a unit in `R`, a curve on `𝔾ₐ` is `p`-typical if and
-only if its coefficients vanish outside the degrees `p^n`. -/
+/-- For {lean}`p` prime and every prime $`q \ne p` a unit in {lean}`R`, a curve on {name}`𝔾ₐ` is
+{lean}`p`-typical if and only if its coefficients vanish outside the degrees $`p^n`. -/
 theorem isPTypical_𝔾ₐ_iff_of_prime {p : ℕ} (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : (𝔾ₐ (R := R)).Curve) :
     γ.IsPTypical p ↔ ∀ k, (∀ n, p ^ n ≠ k) → PowerSeries.coeff k γ.toPowerSeries = 0 :=
@@ -337,8 +354,9 @@ theorem isPTypical_𝔾ₐ_iff_of_prime {p : ℕ} (hp : p.Prime)
     isPTypical_𝔾ₐ_of_coeff_eq_zero p fun q hq hqp k _ hqk ↦ h k fun n hn ↦
       hp.forall_prime_ne_not_dvd_iff_exists_pow_eq.mpr ⟨n, hn⟩ q hq hqp hqk⟩
 
-/-- Over a `ℚ`-algebra, a curve `γ` on `F` is `p`-typical if and only if `log_F(γ(T))` has zero
-coefficient in every nonzero degree divisible by a prime `q ≠ p`. -/
+/-- Over a $`\mathbb{Q}`-algebra, a curve {lean}`γ` on {lean}`F` is {lean}`p`-typical if and only if
+$`\log_F(\gamma(T))` has zero coefficient in every nonzero degree divisible by a prime $`q \ne p`.
+-/
 theorem isPTypical_iff_coeff_subst_log_eq_zero [Algebra ℚ R] (p : ℕ) (γ : F.Curve) :
     γ.IsPTypical p ↔
       ∀ q : ℕ, q.Prime → q ≠ p → ∀ k : ℕ, k ≠ 0 → q ∣ k →
@@ -351,8 +369,8 @@ theorem isPTypical_iff_coeff_subst_log_eq_zero [Algebra ℚ R] (p : ℕ) (γ : F
     isPTypical_𝔾ₐ_iff_of_forall_isRegular p hreg (F.logIso.toHom.mapCurve γ)]
   simp only [logIso_toHom, TauCeti.FormalGroupHom.toPowerSeries_mapCurve, logHom_toPowerSeries]
 
-/-- Over a `ℚ`-algebra and for `p` prime, a curve `γ` on `F` is `p`-typical if and only if
-`log_F(γ(T))` vanishes outside the degrees `p^n`. -/
+/-- Over a $`\mathbb{Q}`-algebra and for {lean}`p` prime, a curve {lean}`γ` on {lean}`F` is
+{lean}`p`-typical if and only if $`\log_F(\gamma(T))` vanishes outside the degrees $`p^n`. -/
 theorem isPTypical_iff_coeff_subst_log_eq_zero_of_prime [Algebra ℚ R] {p : ℕ} (hp : p.Prime)
     (γ : F.Curve) :
     γ.IsPTypical p ↔
@@ -374,8 +392,8 @@ theorem isPTypical_iff_coeff_subst_log_eq_zero_of_prime [Algebra ℚ R] {p : ℕ
     refine h k fun n hpn ↦ ?_
     exact hp.forall_prime_ne_not_dvd_iff_exists_pow_eq.mpr ⟨n, hpn⟩ q hq hqp hqk
 
-/-- Over a `ℚ`-algebra, the formal logarithm of a `p`-typical curve vanishes outside the degrees
-`p^n`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the formal logarithm of a {lean}`p`-typical curve vanishes outside
+the degrees $`p^n`. -/
 theorem IsPTypical.coeff_subst_log_eq_zero [Algebra ℚ R] {p : ℕ} {γ : F.Curve}
     (hγ : γ.IsPTypical p) {k : ℕ} (hk : ∀ n, p ^ n ≠ k) :
     PowerSeries.coeff k (PowerSeries.subst γ.toPowerSeries F.log) = 0 := by
@@ -388,32 +406,32 @@ end IsPTypical
 
 end Curve
 
-/-- The additive subgroup of `p`-typical curves on a commutative formal group law `F`: the
-intersection of the kernels of `f_q` over all primes `q ≠ p`. -/
+/-- The additive subgroup of {lean}`p`-typical curves on a commutative formal group law {lean}`F`:
+the intersection of the kernels of $`f_q` over all primes $`q \ne p`. -/
 noncomputable def pTypicalCurveSubgroup (F : FormalGroup R) [F.IsComm] (p : ℕ) :
     AddSubgroup F.Curve :=
   ⨅ (q : ℕ) (hq : q.Prime) (_ : q ≠ p), (F.frobeniusCurve q hq.ne_zero).ker
 
-/-- Membership in `F.pTypicalCurveSubgroup p` is `p`-typicality. -/
+/-- Membership in {lean}`F.pTypicalCurveSubgroup p` is {lean}`p`-typicality. -/
 @[simp]
 theorem mem_pTypicalCurveSubgroup (F : FormalGroup R) [F.IsComm] (p : ℕ) (γ : F.Curve) :
     γ ∈ F.pTypicalCurveSubgroup p ↔ γ.IsPTypical p := by
   simp [pTypicalCurveSubgroup, Curve.isPTypical_def]
 
-/-- The defining equation of `F.pTypicalCurveSubgroup p`: the intersection of the kernels of `f_q`
-over all primes `q ≠ p`. -/
+/-- The defining equation of {lean}`F.pTypicalCurveSubgroup p`: the intersection of the kernels of
+$`f_q` over all primes $`q \ne p`. -/
 theorem pTypicalCurveSubgroup_def (F : FormalGroup R) [F.IsComm] (p : ℕ) :
     F.pTypicalCurveSubgroup p =
       ⨅ (q : ℕ) (hq : q.Prime) (_ : q ≠ p), (F.frobeniusCurve q hq.ne_zero).ker :=
   (rfl)
 
-/-- The zero curve is `p`-typical. -/
+/-- The zero curve is {lean}`p`-typical. -/
 @[simp]
 theorem Curve.IsPTypical.zero {F : FormalGroup R} [F.IsComm] (p : ℕ) :
     (0 : F.Curve).IsPTypical p :=
   (F.mem_pTypicalCurveSubgroup p 0).mp (zero_mem _)
 
-/-- Negation preserves and reflects `p`-typicality of curves. -/
+/-- Negation preserves and reflects {lean}`p`-typicality of curves. -/
 @[simp]
 theorem Curve.isPTypical_neg_iff {F : FormalGroup R} [F.IsComm] (p : ℕ) (γ : F.Curve) :
     (-γ).IsPTypical p ↔ γ.IsPTypical p := by
@@ -424,7 +442,7 @@ section Iso
 variable {F G : FormalGroup R} [F.IsComm] [G.IsComm]
 
 /-- An isomorphism of commutative formal group laws induces an additive equivalence between their
-subgroups of `p`-typical curves. -/
+subgroups of {lean}`p`-typical curves. -/
 noncomputable def _root_.TauCeti.FormalGroupIso.pTypicalCurveSubgroupEquiv
     (e : TauCeti.FormalGroupIso F G) (p : ℕ) :
     F.pTypicalCurveSubgroup p ≃+ G.pTypicalCurveSubgroup p where
@@ -461,14 +479,14 @@ theorem _root_.TauCeti.FormalGroupIso.pTypicalCurveSubgroupEquiv_symm
 
 end Iso
 
-/-! ### Cartier's infinite `p`-typicalization projector -/
+/-! ### Cartier's infinite $`p`-typicalization projector -/
 
 section Projector
 
 variable (F : FormalGroup R) [F.IsComm]
 
-/-- Finite-stage approximation to Cartier's `p`-typicalization projector, applying the elementary
-Cartier projectors `1 - V_q [q]⁻¹ f_q` at all primes `q ≤ N` with `q ≠ p`. -/
+/-- Finite-stage approximation to Cartier's {lean}`p`-typicalization projector, applying the
+elementary Cartier projectors $`1 - V_q [q]^{-1} f_q` at all primes $`q \le N` with $`q \ne p`. -/
 private noncomputable def pTypicalProjectorStage (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) : ℕ → (F.Curve →+ F.Curve)
   | 0 => AddMonoidHom.id F.Curve
@@ -594,10 +612,11 @@ private theorem coeff_pTypicalProjectorStage_𝔾ₐ (p : ℕ)
     · rw [dite_eq_right h, ih]
       simp [← and_assoc, h]
 
-/-- **Cartier's `p`-typicalization projector** on curves of a commutative formal group law `F`,
-when every prime `q ≠ p` is invertible in `R`. Defined coefficientwise by the stabilizing finite
-products of elementary Cartier projectors `1 - V_q [q]⁻¹ f_q` over primes `q ≠ p`, it is an
-idempotent additive endomorphism projecting `F.Curve` onto the `p`-typical curves. -/
+/-- *Cartier's {lean}`p`-typicalization projector* on curves of a commutative formal group law
+{lean}`F`, when every prime $`q \ne p` is invertible in {lean}`R`. Defined coefficientwise by the
+stabilizing finite products of elementary Cartier projectors $`1 - V_q [q]^{-1} f_q` over primes
+$`q \ne p`, it is an idempotent additive endomorphism projecting {lean}`F.Curve` onto the
+{lean}`p`-typical curves. -/
 noncomputable def pTypicalProjectorCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) : F.Curve →+ F.Curve where
   toFun γ :=
@@ -626,8 +645,9 @@ private theorem coeff_pTypicalProjectorCurve_eq_stage (p : ℕ)
   dsimp only [pTypicalProjectorCurve, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
   rw [PowerSeries.coeff_mk, ← coeff_pTypicalProjectorStage_eq_of_le F p hunit le_rfl hk γ]
 
-/-- If `f_q γ = 0` for every prime `q ≤ k` with `q ≠ p`, then Cartier's `p`-typicalization
-projector leaves the degree-`k` coefficient of `γ` unchanged. -/
+/-- If $`f_q \gamma = 0` for every prime $`q \le k` with $`q \ne p`, then Cartier's
+{lean}`p`-typicalization projector leaves the degree-{lean}`k` coefficient of {lean}`γ` unchanged.
+-/
 theorem coeff_pTypicalProjectorCurve_of_forall_frobeniusCurve_eq_zero (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {k : ℕ} {γ : F.Curve}
     (hγ : ∀ q : ℕ, (hq : q.Prime) → q ≠ p → q ≤ k → F.frobeniusCurve q hq.ne_zero γ = 0) :
@@ -636,7 +656,7 @@ theorem coeff_pTypicalProjectorCurve_of_forall_frobeniusCurve_eq_zero (p : ℕ)
   rw [coeff_pTypicalProjectorCurve_eq_stage F p hunit le_rfl,
     pTypicalProjectorStage_eq_self_of_forall_frobeniusCurve_eq_zero F p hunit hγ]
 
-/-- Below every prime `q ≠ p`, Cartier's `p`-typicalization projector leaves power-series
+/-- Below every prime $`q \ne p`, Cartier's {lean}`p`-typicalization projector leaves power-series
 coefficients unchanged. -/
 theorem coeff_pTypicalProjectorCurve_of_forall_prime_gt (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {k : ℕ}
@@ -646,7 +666,7 @@ theorem coeff_pTypicalProjectorCurve_of_forall_prime_gt (p : ℕ)
   F.coeff_pTypicalProjectorCurve_of_forall_frobeniusCurve_eq_zero p hunit fun q hq hqp hqk ↦
     absurd (hgt q hq hqp) (Nat.not_lt.mpr hqk)
 
-/-- Cartier's `p`-typicalization projector preserves the linear coefficient of every curve. -/
+/-- Cartier's {lean}`p`-typicalization projector preserves the linear coefficient of every curve. -/
 @[simp]
 theorem coeff_one_pTypicalProjectorCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
@@ -654,8 +674,9 @@ theorem coeff_one_pTypicalProjectorCurve (p : ℕ)
       PowerSeries.coeff 1 γ.toPowerSeries :=
   F.coeff_pTypicalProjectorCurve_of_forall_prime_gt p hunit (fun _ hq _ ↦ hq.one_lt) γ
 
-/-- The degree-`k` coefficient of `F.pTypicalProjectorCurve p hunit γ` depends only on the
-coefficients of `γ` in degrees `≤ k`. -/
+/-- The degree-{lean}`k` coefficient of
+{lean}`fun γ : F.Curve => F.pTypicalProjectorCurve p hunit γ` depends only on the coefficients of
+$`\gamma` in degrees $`\le k`. -/
 theorem coeff_pTypicalProjectorCurve_congr (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {k : ℕ} {γ₁ γ₂ : F.Curve}
     (h : ∀ i ≤ k, PowerSeries.coeff i γ₁.toPowerSeries = PowerSeries.coeff i γ₂.toPowerSeries) :
@@ -677,7 +698,8 @@ theorem coeff_pTypicalProjectorCurve_congr (p : ℕ)
     coeff_pTypicalProjectorCurve_eq_stage F p hunit le_rfl]
   exact hstage k k le_rfl
 
-/-- Base change along a ring homomorphism commutes with Cartier's `p`-typicalization projector. -/
+/-- Base change along a ring homomorphism commutes with Cartier's {lean}`p`-typicalization
+projector. -/
 theorem map_pTypicalProjectorCurve (φ : R →+* S) (p : ℕ)
     (hR : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
     Curve.map φ (F.pTypicalProjectorCurve p hR γ) =
@@ -690,7 +712,7 @@ theorem map_pTypicalProjectorCurve (φ : R →+* S) (p : ℕ)
     coeff_pTypicalProjectorCurve_eq_stage (F.map φ) p _ le_rfl,
     ← map_pTypicalProjectorStage F φ p hR _ k γ, Curve.toPowerSeries_map, PowerSeries.coeff_map]
 
-/-- Formal-group homomorphisms commute with Cartier's `p`-typicalization projector. -/
+/-- Formal-group homomorphisms commute with Cartier's {lean}`p`-typicalization projector. -/
 theorem _root_.TauCeti.FormalGroupHom.mapCurve_pTypicalProjectorCurve
     {F G : FormalGroup R} [F.IsComm] [G.IsComm] (f : TauCeti.FormalGroupHom F G) (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
@@ -717,7 +739,8 @@ theorem _root_.TauCeti.FormalGroupHom.mapCurve_pTypicalProjectorCurve
     mapCurve_pTypicalProjectorStage F f p hunit k γ,
     coeff_pTypicalProjectorCurve_eq_stage G p hunit le_rfl]
 
-/-- Cartier's `p`-typicalization projector commutes with Cartier's homothety operator `[r]`. -/
+/-- Cartier's {lean}`p`-typicalization projector commutes with Cartier's homothety operator $`[r]`.
+-/
 theorem pTypicalProjectorCurve_homothetyCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (r : R) (γ : F.Curve) :
     F.pTypicalProjectorCurve p hunit (F.homothetyCurve r γ) =
@@ -729,8 +752,8 @@ theorem pTypicalProjectorCurve_homothetyCurve (p : ℕ)
     coeff_pTypicalProjectorCurve_eq_stage F p hunit le_rfl]
 
 open scoped Classical in
-/-- On the additive formal group law, Cartier's `p`-typicalization projector deletes precisely the
-coefficients whose degrees are divisible by a prime `q ≠ p`. -/
+/-- On the additive formal group law, Cartier's {lean}`p`-typicalization projector deletes precisely
+the coefficients whose degrees are divisible by a prime $`q \ne p`. -/
 theorem coeff_pTypicalProjectorCurve_𝔾ₐ (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (k : ℕ) (γ : (𝔾ₐ (R := R)).Curve) :
     PowerSeries.coeff k ((𝔾ₐ (R := R)).pTypicalProjectorCurve p hunit γ).toPowerSeries =
@@ -744,8 +767,8 @@ theorem coeff_pTypicalProjectorCurve_𝔾ₐ (p : ℕ)
       fun ⟨q, hq, hqp, hqk⟩ ↦ ⟨q, Nat.le_of_dvd (Nat.pos_of_ne_zero hk0) hqk, hq, hqp, hqk⟩⟩
       rfl rfl
 
-/-- On the additive formal group law, Cartier's `p`-typicalization projector deletes every
-coefficient outside the degrees `p^n`. -/
+/-- On the additive formal group law, Cartier's {lean}`p`-typicalization projector deletes every
+coefficient outside the degrees $`p^n`. -/
 theorem coeff_pTypicalProjectorCurve_𝔾ₐ_eq_zero (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {k : ℕ} (hk : ∀ n, p ^ n ≠ k)
     (γ : (𝔾ₐ (R := R)).Curve) :
@@ -753,8 +776,8 @@ theorem coeff_pTypicalProjectorCurve_𝔾ₐ_eq_zero (p : ℕ)
   obtain ⟨q, hq, hqk, hqp⟩ := Nat.exists_prime_dvd_ne_of_forall_ne_pow fun n hkn ↦ hk n hkn.symm
   rw [coeff_pTypicalProjectorCurve_𝔾ₐ, ite_eq_left ⟨q, hq, hqp, hqk⟩]
 
-/-- On the additive formal group law and for `p` prime, Cartier's `p`-typicalization projector
-leaves every degree-`p^n` coefficient unchanged. -/
+/-- On the additive formal group law and for {lean}`p` prime, Cartier's {lean}`p`-typicalization
+projector leaves every degree-$`p^n` coefficient unchanged. -/
 @[simp]
 theorem coeff_pTypicalProjectorCurve_𝔾ₐ_pow {p : ℕ} (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (n : ℕ) (γ : (𝔾ₐ (R := R)).Curve) :
@@ -764,16 +787,16 @@ theorem coeff_pTypicalProjectorCurve_𝔾ₐ_pow {p : ℕ} (hp : p.Prime)
   rintro ⟨q, hq, hqp, hqk⟩
   exact hp.forall_prime_ne_not_dvd_iff_exists_pow_eq.mpr ⟨n, rfl⟩ q hq hqp hqk
 
-/-- On the additive formal group law, Cartier's `p`-typicalization projector deletes every
-coefficient whose degree is divisible by a prime `q ≠ p`. -/
+/-- On the additive formal group law, Cartier's {lean}`p`-typicalization projector deletes every
+coefficient whose degree is divisible by a prime $`q \ne p`. -/
 theorem coeff_pTypicalProjectorCurve_𝔾ₐ_eq_zero_of_dvd (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q k : ℕ} (hq : q.Prime) (hqp : q ≠ p)
     (hqk : q ∣ k) (γ : (𝔾ₐ (R := R)).Curve) :
     PowerSeries.coeff k ((𝔾ₐ (R := R)).pTypicalProjectorCurve p hunit γ).toPowerSeries = 0 := by
   rw [coeff_pTypicalProjectorCurve_𝔾ₐ, ite_eq_left ⟨q, hq, hqp, hqk⟩]
 
-/-- On the additive formal group law, Cartier's `p`-typicalization projector preserves every
-coefficient whose degree has no prime factor distinct from `p`. -/
+/-- On the additive formal group law, Cartier's {lean}`p`-typicalization projector preserves every
+coefficient whose degree has no prime factor distinct from {lean}`p`. -/
 theorem coeff_pTypicalProjectorCurve_𝔾ₐ_of_forall_not_dvd (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {k : ℕ}
     (hk : ∀ q : ℕ, q.Prime → q ≠ p → ¬ q ∣ k) (γ : (𝔾ₐ (R := R)).Curve) :
@@ -781,8 +804,8 @@ theorem coeff_pTypicalProjectorCurve_𝔾ₐ_of_forall_not_dvd (p : ℕ)
       PowerSeries.coeff k γ.toPowerSeries := by
   rw [coeff_pTypicalProjectorCurve_𝔾ₐ, ite_eq_right fun ⟨q, hq, hqp, hqk⟩ ↦ hk q hq hqp hqk]
 
-/-- On the additive formal group law and for `p` prime, Cartier's `p`-typicalization projector
-keeps precisely the coefficients in the degrees `p^n` and deletes all others. -/
+/-- On the additive formal group law and for {lean}`p` prime, Cartier's {lean}`p`-typicalization
+projector keeps precisely the coefficients in the degrees $`p^n` and deletes all others. -/
 theorem coeff_pTypicalProjectorCurve_𝔾ₐ_of_prime {p : ℕ} (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (k : ℕ) (γ : (𝔾ₐ (R := R)).Curve) :
     PowerSeries.coeff k ((𝔾ₐ (R := R)).pTypicalProjectorCurve p hunit γ).toPowerSeries =
@@ -794,8 +817,8 @@ theorem coeff_pTypicalProjectorCurve_𝔾ₐ_of_prime {p : ℕ} (hp : p.Prime)
       (fun n hn ↦ hpow (by rw [← hn, Nat.log_pow hp.one_lt])) γ
 
 open scoped Classical in
-/-- Over a `ℚ`-algebra, Cartier's `p`-typicalization projector acts on the formal logarithm by
-deleting precisely the degrees divisible by a prime `q ≠ p`. -/
+/-- Over a $`\mathbb{Q}`-algebra, Cartier's {lean}`p`-typicalization projector acts on the formal
+logarithm by deleting precisely the degrees divisible by a prime $`q \ne p`. -/
 theorem coeff_subst_pTypicalProjectorCurve_log [Algebra ℚ R] (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (k : ℕ) (γ : F.Curve) :
     PowerSeries.coeff k (PowerSeries.subst
@@ -807,8 +830,8 @@ theorem coeff_subst_pTypicalProjectorCurve_log [Algebra ℚ R] (p : ℕ)
   simpa only [TauCeti.FormalGroupHom.toPowerSeries_mapCurve, logHom_toPowerSeries,
     coeff_pTypicalProjectorCurve_𝔾ₐ] using h
 
-/-- Over a `ℚ`-algebra and for `p` prime, Cartier's `p`-typicalization projector acts on the formal
-logarithm by keeping precisely the `p^n`-th degree terms. -/
+/-- Over a $`\mathbb{Q}`-algebra and for {lean}`p` prime, Cartier's {lean}`p`-typicalization
+projector acts on the formal logarithm by keeping precisely the $`p^n`-th degree terms. -/
 theorem coeff_subst_pTypicalProjectorCurve_log_of_prime [Algebra ℚ R] {p : ℕ} (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (k : ℕ) (γ : F.Curve) :
     PowerSeries.coeff k (PowerSeries.subst
@@ -828,8 +851,8 @@ theorem coeff_subst_pTypicalProjectorCurve_log_of_prime [Algebra ℚ R] {p : ℕ
       exact hpow (by rw [Nat.log_pow hp.one_lt])
     rw [ite_eq_left hex, ite_eq_right hpow]
 
-/-- Over a `ℚ`-algebra and for `p` prime, Cartier's `p`-typicalization projector leaves the
-`p^n`-th logarithm coefficients unchanged. -/
+/-- Over a $`\mathbb{Q}`-algebra and for {lean}`p` prime, Cartier's {lean}`p`-typicalization
+projector leaves the $`p^n`-th logarithm coefficients unchanged. -/
 @[simp]
 theorem coeff_pow_subst_pTypicalProjectorCurve_log [Algebra ℚ R] {p : ℕ} (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (n : ℕ) (γ : F.Curve) :
@@ -839,8 +862,8 @@ theorem coeff_pow_subst_pTypicalProjectorCurve_log [Algebra ℚ R] {p : ℕ} (hp
   rw [F.coeff_subst_pTypicalProjectorCurve_log_of_prime hp hunit (p ^ n) γ,
     ite_eq_left (by rw [Nat.log_pow hp.one_lt])]
 
-/-- Over a `ℚ`-algebra, the formal logarithm turns Cartier's `p`-typicalization projector on `F`
-into Cartier's `p`-typicalization projector on `𝔾ₐ`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the formal logarithm turns Cartier's {lean}`p`-typicalization
+projector on {lean}`F` into Cartier's {lean}`p`-typicalization projector on {name}`𝔾ₐ`. -/
 theorem subst_pTypicalProjectorCurve_log [Algebra ℚ R] (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
     PowerSeries.subst (F.pTypicalProjectorCurve p hunit γ).toPowerSeries F.log =
@@ -848,8 +871,8 @@ theorem subst_pTypicalProjectorCurve_log [Algebra ℚ R] (p : ℕ)
   simpa only [TauCeti.FormalGroupHom.toPowerSeries_mapCurve, logHom_toPowerSeries] using
     congrArg Curve.toPowerSeries (F.logHom.mapCurve_pTypicalProjectorCurve p hunit γ)
 
-/-- Over a `ℚ`-algebra, Cartier's `p`-typicalization projector deletes from `log_F(γ(T))` every
-degree divisible by a prime `q ≠ p`. -/
+/-- Over a $`\mathbb{Q}`-algebra, Cartier's {lean}`p`-typicalization projector deletes from
+$`\log_F(\gamma(T))` every degree divisible by a prime $`q \ne p`. -/
 theorem coeff_subst_pTypicalProjectorCurve_log_eq_zero_of_dvd [Algebra ℚ R] (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q k : ℕ} (hq : q.Prime) (hqp : q ≠ p)
     (hqk : q ∣ k) (γ : F.Curve) :
@@ -857,8 +880,8 @@ theorem coeff_subst_pTypicalProjectorCurve_log_eq_zero_of_dvd [Algebra ℚ R] (p
       (PowerSeries.subst (F.pTypicalProjectorCurve p hunit γ).toPowerSeries F.log) = 0 := by
   rw [F.coeff_subst_pTypicalProjectorCurve_log p hunit k γ, ite_eq_left ⟨q, hq, hqp, hqk⟩]
 
-/-- Over a `ℚ`-algebra, Cartier's `p`-typicalization projector preserves every coefficient of
-`log_F(γ(T))` whose degree has no prime factor distinct from `p`. -/
+/-- Over a $`\mathbb{Q}`-algebra, Cartier's {lean}`p`-typicalization projector preserves every
+coefficient of $`\log_F(\gamma(T))` whose degree has no prime factor distinct from {lean}`p`. -/
 theorem coeff_subst_pTypicalProjectorCurve_log_of_forall_not_dvd [Algebra ℚ R] (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {k : ℕ}
     (hk : ∀ q : ℕ, q.Prime → q ≠ p → ¬ q ∣ k) (γ : F.Curve) :
@@ -868,8 +891,8 @@ theorem coeff_subst_pTypicalProjectorCurve_log_of_forall_not_dvd [Algebra ℚ R]
   rw [F.coeff_subst_pTypicalProjectorCurve_log p hunit k γ,
     ite_eq_right fun ⟨q, hq, hqp, hqk⟩ ↦ hk q hq hqp hqk]
 
-/-- Every prime Frobenius operator `f_q` with `q ≠ p` kills the image of Cartier's
-`p`-typicalization projector. -/
+/-- Every prime Frobenius operator $`f_q` with $`q \ne p` kills the image of Cartier's
+{lean}`p`-typicalization projector. -/
 @[simp]
 theorem frobeniusCurve_pTypicalProjectorCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q : ℕ} (hq : q.Prime) (hqp : q ≠ p)
@@ -895,15 +918,16 @@ theorem frobeniusCurve_pTypicalProjectorCurve (p : ℕ)
     (fun _ f δ ↦ by rw [f.mapCurve_frobeniusCurve, f.mapCurve_pTypicalProjectorCurve])
     (fun _ f _ ↦ map_zero f.mapCurve)
 
-/-- The image of any curve under Cartier's `p`-typicalization projector is `p`-typical. -/
+/-- The image of any curve under Cartier's {lean}`p`-typicalization projector is {lean}`p`-typical.
+-/
 @[simp]
 theorem isPTypical_pTypicalProjectorCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
     (F.pTypicalProjectorCurve p hunit γ).IsPTypical p :=
   fun _ hq hqp ↦ F.frobeniusCurve_pTypicalProjectorCurve p hunit hq hqp γ
 
-/-- Over a `ℚ`-algebra, Cartier's `p`-typicalization projector deletes every formal-logarithm
-coefficient outside the degrees `p^n`. -/
+/-- Over a $`\mathbb{Q}`-algebra, Cartier's {lean}`p`-typicalization projector deletes every
+formal-logarithm coefficient outside the degrees $`p^n`. -/
 theorem coeff_subst_pTypicalProjectorCurve_log_eq_zero [Algebra ℚ R] (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {k : ℕ} (hk : ∀ n, p ^ n ≠ k)
     (γ : F.Curve) :
@@ -911,7 +935,7 @@ theorem coeff_subst_pTypicalProjectorCurve_log_eq_zero [Algebra ℚ R] (p : ℕ)
       (PowerSeries.subst (F.pTypicalProjectorCurve p hunit γ).toPowerSeries F.log) = 0 :=
   (F.isPTypical_pTypicalProjectorCurve p hunit γ).coeff_subst_log_eq_zero hk
 
-/-- Cartier's `p`-typicalization projector fixes every `p`-typical curve. -/
+/-- Cartier's {lean}`p`-typicalization projector fixes every {lean}`p`-typical curve. -/
 theorem pTypicalProjectorCurve_eq_self (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {γ : F.Curve} (hγ : γ.IsPTypical p) :
     F.pTypicalProjectorCurve p hunit γ = γ := by
@@ -919,7 +943,8 @@ theorem pTypicalProjectorCurve_eq_self (p : ℕ)
   exact F.coeff_pTypicalProjectorCurve_of_forall_frobeniusCurve_eq_zero p hunit
     fun q hq hqp _ ↦ hγ q hq hqp
 
-/-- A curve is fixed by Cartier's `p`-typicalization projector if and only if it is `p`-typical. -/
+/-- A curve is fixed by Cartier's {lean}`p`-typicalization projector if and only if it is
+{lean}`p`-typical. -/
 @[simp]
 theorem pTypicalProjectorCurve_eq_self_iff (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
@@ -927,7 +952,7 @@ theorem pTypicalProjectorCurve_eq_self_iff (p : ℕ)
   ⟨fun h ↦ h ▸ F.isPTypical_pTypicalProjectorCurve p hunit γ,
     F.pTypicalProjectorCurve_eq_self p hunit⟩
 
-/-- Cartier's `p`-typicalization projector is idempotent. -/
+/-- Cartier's {lean}`p`-typicalization projector is idempotent. -/
 @[simp]
 theorem pTypicalProjectorCurve_pTypicalProjectorCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
@@ -935,15 +960,16 @@ theorem pTypicalProjectorCurve_pTypicalProjectorCurve (p : ℕ)
       F.pTypicalProjectorCurve p hunit γ :=
   F.pTypicalProjectorCurve_eq_self p hunit (F.isPTypical_pTypicalProjectorCurve p hunit γ)
 
-/-- Cartier's `p`-typicalization projector is an idempotent in the endomorphism ring of curves. -/
+/-- Cartier's {lean}`p`-typicalization projector is an idempotent in the endomorphism ring of
+curves. -/
 @[simp]
 theorem isIdempotentElem_pTypicalProjectorCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) :
     IsIdempotentElem (M := AddMonoid.End F.Curve) (F.pTypicalProjectorCurve p hunit) :=
   AddMonoidHom.ext (F.pTypicalProjectorCurve_pTypicalProjectorCurve p hunit)
 
-/-- The image of Cartier's `p`-typicalization projector is precisely the subgroup of `p`-typical
-curves. -/
+/-- The image of Cartier's {lean}`p`-typicalization projector is precisely the subgroup of
+{lean}`p`-typical curves. -/
 @[simp]
 theorem range_pTypicalProjectorCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) :
@@ -953,8 +979,9 @@ theorem range_pTypicalProjectorCurve (p : ℕ)
   exact ⟨fun ⟨δ, hδ⟩ ↦ hδ ▸ F.isPTypical_pTypicalProjectorCurve p hunit δ,
     fun hγ ↦ ⟨γ, F.pTypicalProjectorCurve_eq_self p hunit hγ⟩⟩
 
-/-- A curve `δ` is the `p`-typical projection of `γ` if and only if `δ` is `p`-typical and `γ - δ`
-lies in the kernel of Cartier's `p`-typicalization projector. -/
+/-- A curve {lean}`δ` is the {lean}`p`-typical projection of {lean}`γ` if and only if {lean}`δ` is
+{lean}`p`-typical and $`\gamma - \delta` lies in the kernel of Cartier's {lean}`p`-typicalization
+projector. -/
 theorem pTypicalProjectorCurve_eq_iff (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {γ δ : F.Curve} :
     F.pTypicalProjectorCurve p hunit γ = δ ↔
@@ -964,8 +991,9 @@ theorem pTypicalProjectorCurve_eq_iff (p : ℕ)
       by rw [F.pTypicalProjectorCurve_pTypicalProjectorCurve, sub_self]⟩,
     fun ⟨hδ, hker⟩ ↦ sub_eq_zero.mp (F.pTypicalProjectorCurve_eq_self p hunit hδ ▸ hker)⟩
 
-/-- When every prime `q ≠ p` is invertible in `R`, every curve on `F` decomposes uniquely as the
-sum of a `p`-typical curve and a curve in the kernel of Cartier's `p`-typicalization projector. -/
+/-- When every prime $`q \ne p` is invertible in {lean}`R`, every curve on {lean}`F` decomposes
+uniquely as the sum of a {lean}`p`-typical curve and a curve in the kernel of Cartier's
+{lean}`p`-typicalization projector. -/
 noncomputable def pTypicalCurveEquiv (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) :
     F.Curve ≃+ F.pTypicalCurveSubgroup p × (F.pTypicalProjectorCurve p hunit).ker where
@@ -1011,8 +1039,8 @@ theorem pTypicalCurveEquiv_symm_apply (p : ℕ)
     (F.pTypicalCurveEquiv p hunit).symm δ = δ.fst.val + δ.snd.val :=
   (rfl)
 
-/-- Cartier's `p`-typicalization projector kills `V_n γ` whenever `n ≠ 0` is divisible by a prime
-`q ≠ p`. -/
+/-- Cartier's {lean}`p`-typicalization projector kills $`V_n \gamma` whenever $`n \ne 0` is
+divisible by a prime $`q \ne p`. -/
 theorem pTypicalProjectorCurve_verschiebungCurve_of_dvd (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q n : ℕ} (hq : q.Prime) (hqp : q ≠ p)
     (hqn : q ∣ n) (hn : n ≠ 0) (γ : F.Curve) :
@@ -1039,7 +1067,7 @@ theorem pTypicalProjectorCurve_verschiebungCurve_of_dvd (p : ℕ)
     (fun _ f δ ↦ by rw [f.mapCurve_pTypicalProjectorCurve, f.mapCurve_verschiebungCurve])
     (fun _ f _ ↦ map_zero f.mapCurve)
 
-/-- Cartier's `p`-typicalization projector kills `V_q γ` for every prime `q ≠ p`. -/
+/-- Cartier's {lean}`p`-typicalization projector kills $`V_q \gamma` for every prime $`q \ne p`. -/
 @[simp]
 theorem pTypicalProjectorCurve_verschiebungCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q : ℕ} (hq : q.Prime) (hqp : q ≠ p)
@@ -1047,8 +1075,8 @@ theorem pTypicalProjectorCurve_verschiebungCurve (p : ℕ)
     F.pTypicalProjectorCurve p hunit (F.verschiebungCurve q hq.ne_zero γ) = 0 :=
   F.pTypicalProjectorCurve_verschiebungCurve_of_dvd p hunit hq hqp dvd_rfl hq.ne_zero γ
 
-/-- Cartier's `p`-typicalization projector kills `V_n γ` for every nonzero `n` that is not a power
-of `p`. -/
+/-- Cartier's {lean}`p`-typicalization projector kills $`V_n \gamma` for every nonzero {lean}`n`
+that is not a power of {lean}`p`. -/
 theorem pTypicalProjectorCurve_verschiebungCurve_eq_zero_of_forall_ne_pow (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {n : ℕ} (hn : n ≠ 0)
     (hpow : ∀ k, n ≠ p ^ k) (γ : F.Curve) :
@@ -1056,7 +1084,7 @@ theorem pTypicalProjectorCurve_verschiebungCurve_eq_zero_of_forall_ne_pow (p : �
   obtain ⟨q, hq, hqn, hqp⟩ := Nat.exists_prime_dvd_ne_of_forall_ne_pow hpow
   exact F.pTypicalProjectorCurve_verschiebungCurve_of_dvd p hunit hq hqp hqn hn γ
 
-/-- If a typical curve vanishes below a degree which is not a power of `p`, it
+/-- If a typical curve vanishes below a degree which is not a power of {lean}`p`, it
 also vanishes in that degree, provided every other prime is invertible. -/
 theorem Curve.IsPTypical.coeff_eq_zero_of_forall_lt {F : FormalGroup R} [F.IsComm]
     {p : ℕ} {γ : F.Curve} (hγ : γ.IsPTypical p)
@@ -1076,7 +1104,8 @@ theorem Curve.IsPTypical.coeff_eq_zero_of_forall_lt {F : FormalGroup R} [F.IsCom
     F.pTypicalProjectorCurve_verschiebungCurve_eq_zero_of_forall_ne_pow p hunit hk hpow] at h
   simpa using h
 
-/-- Cartier's `p`-typicalization projector commutes with every elementary Cartier projector. -/
+/-- Cartier's {lean}`p`-typicalization projector commutes with every elementary Cartier projector.
+-/
 theorem cartierProjectorCurve_pTypicalProjectorCurve (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (n : ℕ) (hn : n ≠ 0)
     (hn_unit : IsUnit (n : R)) (γ : F.Curve) :
@@ -1104,8 +1133,8 @@ theorem cartierProjectorCurve_pTypicalProjectorCurve (p : ℕ)
     (fun _ f δ ↦ by rw [f.mapCurve_cartierProjectorCurve, f.mapCurve_pTypicalProjectorCurve])
     (fun _ f δ ↦ by rw [f.mapCurve_pTypicalProjectorCurve, f.mapCurve_cartierProjectorCurve])
 
-/-- Every elementary Cartier projector `1 - V_n [n]⁻¹ f_n` whose index `n ≠ 0` is divisible by a
-prime `q ≠ p` fixes the image of Cartier's `p`-typicalization projector. -/
+/-- Every elementary Cartier projector $`1 - V_n [n]^{-1} f_n` whose index $`n \ne 0` is divisible
+by a prime $`q \ne p` fixes the image of Cartier's {lean}`p`-typicalization projector. -/
 theorem cartierProjectorCurve_pTypicalProjectorCurve_of_dvd (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q n : ℕ} (hq : q.Prime) (hqp : q ≠ p)
     (hqn : q ∣ n) (hn : n ≠ 0) (hn_unit : IsUnit (n : R)) (γ : F.Curve) :
@@ -1114,8 +1143,8 @@ theorem cartierProjectorCurve_pTypicalProjectorCurve_of_dvd (p : ℕ)
   F.cartierProjectorCurve_eq_self n hn hn_unit
     ((F.isPTypical_pTypicalProjectorCurve p hunit γ).frobeniusCurve_eq_zero_of_dvd hq hqp hqn hn)
 
-/-- For every prime `q ≠ p`, the elementary Cartier projector at `q` fixes the image of Cartier's
-`p`-typicalization projector. -/
+/-- For every prime $`q \ne p`, the elementary Cartier projector at {lean}`q` fixes the image of
+Cartier's {lean}`p`-typicalization projector. -/
 @[simp]
 theorem cartierProjectorCurve_pTypicalProjectorCurve_of_prime (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q : ℕ} (hq : q.Prime) (hqp : q ≠ p)
@@ -1125,8 +1154,8 @@ theorem cartierProjectorCurve_pTypicalProjectorCurve_of_prime (p : ℕ)
   F.cartierProjectorCurve_pTypicalProjectorCurve_of_dvd p hunit hq hqp dvd_rfl hq.ne_zero
     hq_unit γ
 
-/-- Cartier's `p`-typicalization projector absorbs every precomposed elementary Cartier projector
-whose index `n ≠ 0` is divisible by a prime `q ≠ p`. -/
+/-- Cartier's {lean}`p`-typicalization projector absorbs every precomposed elementary Cartier
+projector whose index $`n \ne 0` is divisible by a prime $`q \ne p`. -/
 theorem pTypicalProjectorCurve_cartierProjectorCurve_of_dvd (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q n : ℕ} (hq : q.Prime) (hqp : q ≠ p)
     (hqn : q ∣ n) (hn : n ≠ 0) (hn_unit : IsUnit (n : R)) (γ : F.Curve) :
@@ -1135,8 +1164,8 @@ theorem pTypicalProjectorCurve_cartierProjectorCurve_of_dvd (p : ℕ)
   rw [cartierProjectorCurve_apply, map_sub,
     F.pTypicalProjectorCurve_verschiebungCurve_of_dvd p hunit hq hqp hqn hn, sub_zero]
 
-/-- For every prime `q ≠ p`, Cartier's `p`-typicalization projector absorbs the precomposed
-elementary Cartier projector at `q`. -/
+/-- For every prime $`q \ne p`, Cartier's {lean}`p`-typicalization projector absorbs the precomposed
+elementary Cartier projector at {lean}`q`. -/
 @[simp]
 theorem pTypicalProjectorCurve_cartierProjectorCurve_of_prime (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {q : ℕ} (hq : q.Prime) (hqp : q ≠ p)
@@ -1146,8 +1175,8 @@ theorem pTypicalProjectorCurve_cartierProjectorCurve_of_prime (p : ℕ)
   F.pTypicalProjectorCurve_cartierProjectorCurve_of_dvd p hunit hq hqp dvd_rfl hq.ne_zero
     hq_unit γ
 
-/-- Frobenius `f_m` commutes with Cartier's `p`-typicalization projector whenever `m ≠ 0` is
-coprime to every prime `q ≠ p`. -/
+/-- Frobenius $`f_m` commutes with Cartier's {lean}`p`-typicalization projector whenever $`m \ne 0`
+is coprime to every prime $`q \ne p`. -/
 theorem frobeniusCurve_pTypicalProjectorCurve_of_forall_coprime (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {m : ℕ} (hm : m ≠ 0)
     (hcop : ∀ q : ℕ, q.Prime → q ≠ p → q.Coprime m) (γ : F.Curve) :
@@ -1178,8 +1207,8 @@ theorem frobeniusCurve_pTypicalProjectorCurve_of_forall_coprime (p : ℕ)
     (fun _ f δ ↦ by rw [f.mapCurve_frobeniusCurve, f.mapCurve_pTypicalProjectorCurve])
     (fun _ f δ ↦ by rw [f.mapCurve_pTypicalProjectorCurve, f.mapCurve_frobeniusCurve])
 
-/-- When `p` is prime, Frobenius `f_{p^r}` of any `p`-power index commutes with Cartier's
-`p`-typicalization projector. -/
+/-- When {lean}`p` is prime, Frobenius $`f_{p^r}` of any {lean}`p`-power index commutes with
+Cartier's {lean}`p`-typicalization projector. -/
 theorem frobeniusCurve_pow_pTypicalProjectorCurve {p : ℕ} (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (r : ℕ) (γ : F.Curve) :
     F.frobeniusCurve (p ^ r) (pow_ne_zero r hp.ne_zero) (F.pTypicalProjectorCurve p hunit γ) =
@@ -1187,8 +1216,8 @@ theorem frobeniusCurve_pow_pTypicalProjectorCurve {p : ℕ} (hp : p.Prime)
   F.frobeniusCurve_pTypicalProjectorCurve_of_forall_coprime p hunit (pow_ne_zero r hp.ne_zero)
     (fun _ hq hqp ↦ ((Nat.coprime_primes hq hp).mpr hqp).pow_right r) γ
 
-/-- Verschiebung `V_m` commutes with Cartier's `p`-typicalization projector whenever `m ≠ 0` is
-coprime to every prime `q ≠ p`. -/
+/-- Verschiebung $`V_m` commutes with Cartier's {lean}`p`-typicalization projector whenever
+$`m \ne 0` is coprime to every prime $`q \ne p`. -/
 theorem pTypicalProjectorCurve_verschiebungCurve_of_forall_coprime (p : ℕ)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {m : ℕ} (hm : m ≠ 0)
     (hcop : ∀ q : ℕ, q.Prime → q ≠ p → q.Coprime m) (γ : F.Curve) :
@@ -1203,8 +1232,8 @@ theorem pTypicalProjectorCurve_verschiebungCurve_of_forall_coprime (p : ℕ)
   · exact (coeff_pTypicalProjectorCurve_eq_stage F p hunit (Nat.div_le_self k m) γ).symm
   · rfl
 
-/-- When `p` is prime, Verschiebung `V_{p^r}` of any `p`-power index commutes with Cartier's
-`p`-typicalization projector. -/
+/-- When {lean}`p` is prime, Verschiebung $`V_{p^r}` of any {lean}`p`-power index commutes with
+Cartier's {lean}`p`-typicalization projector. -/
 theorem pTypicalProjectorCurve_verschiebungCurve_pow {p : ℕ} (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (r : ℕ) (γ : F.Curve) :
     F.pTypicalProjectorCurve p hunit (F.verschiebungCurve (p ^ r) (pow_ne_zero r hp.ne_zero) γ) =

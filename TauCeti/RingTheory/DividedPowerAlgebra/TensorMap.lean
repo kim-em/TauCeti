@@ -11,73 +11,93 @@ public import TauCeti.RingTheory.DividedPowerAlgebra.Representability
 public import TauCeti.RingTheory.PolynomialLaw.Bilinear
 import TauCeti.LinearAlgebra.TensorProduct.Decomposition
 import TauCeti.RingTheory.GradedAlgebra.DecomposeTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divided powers of a tensor product
 
-For modules `M` and `N` over a commutative semiring `R` and `d : ℕ`, this file constructs Roby's
-natural `R`-linear map
-`Γ^d_R(M) ⊗[R] Γ^d_R(N) → Γ^d_R(M ⊗[R] N)`,
-sending `dp R d m ⊗ dp R d n` to `dp R d (m ⊗ n)`. It is characterized by the polynomial law
-`(m, n) ↦ γ_d(m ⊗ n)` on `M × N`, which is separately homogeneous of degree `d` in `m` and in `n`.
+For modules $`M` and $`N` over a commutative semiring $`R` and $`d \in \mathbb{N}`, this file
+constructs Roby's natural $`R`-linear map
+$`\Gamma^d_R(M) \otimes_R \Gamma^d_R(N) \to \Gamma^d_R(M \otimes_R N)`,
+sending $`\operatorname{dp}_d(m) \otimes \operatorname{dp}_d(n)` to
+$`\operatorname{dp}_d(m \otimes n)`.
+It is characterized by the polynomial law $`(m, n) \mapsto \gamma_d(m \otimes n)` on $`M \times N`,
+which is separately homogeneous of degree $`d` in $`m` and in $`n`.
 On products of divided powers it is given by the mixed coefficient formula: the image of
-`(∏ᵢ dp R aᵢ mᵢ) ⊗ (∏ⱼ dp R bⱼ nⱼ)` is the coefficient of `∏ᵢ Xᵢ ^ aᵢ ∏ⱼ Yⱼ ^ bⱼ` in
-`γ_d(∑ᵢ ∑ⱼ XᵢYⱼ ⊗ (mᵢ ⊗ nⱼ))`, computed over the polynomial ring `R[Xᵢ, Yⱼ]`. No factorial is
-inverted, so the map is defined integrally: over `ℤ`, `dp 2 1 ⊗ dp 2 1` goes to `dp 2 (1 ⊗ 1)`,
-with no factor `2` or `1/2`. No assertion that the map is an isomorphism is made.
+$`(\prod_i \operatorname{dp}_{a_i}(m_i)) \otimes (\prod_j \operatorname{dp}_{b_j}(n_j))` is the
+coefficient of $`\prod_i X_i^{a_i} \prod_j Y_j^{b_j}` in
+$`\gamma_d(\sum_i \sum_j X_i Y_j \otimes (m_i \otimes n_j))`, computed over the polynomial ring
+$`R[X_i, Y_j]`. No factorial is inverted, so the map is defined integrally: over $`\mathbb{Z}`,
+$`\operatorname{dp}_2(1) \otimes \operatorname{dp}_2(1)` goes to
+$`\operatorname{dp}_2(1 \otimes 1)`,
+with no factor $`2` or $`1/2`. No assertion that the map is an isomorphism is made.
 
-In the other direction, and in all degrees at once, there is a natural `R`-algebra map
-`Γ_R(M ⊗[R] N) → Γ_R(M) ⊗[R] Γ_R(N)` sending `dp R n (m ⊗ x)` to `n! • (dp R n m ⊗ dp R n x)`,
-that is, to `(dp R 1 m) ^ n ⊗ dp R n x`. It sends degree `d` into bidegree `(d, d)`, so it
-restricts to linear maps `Γ^d_R(M ⊗[R] N) → Γ^d_R(M) ⊗[R] Γ^d_R(N)`. Composed with the
-antisymmetrization `⋀²M → M ⊗[R] M`, it gives the integral divided powers of the antisymmetric
-tensor `x ⊗ y - y ⊗ x` used in the Clebsch–Gordan maps of Kings–Loeffler–Zerbes.
+In the other direction, and in all degrees at once, there is a natural $`R`-algebra map
+$`\Gamma_R(M \otimes_R N) \to \Gamma_R(M) \otimes_R \Gamma_R(N)` sending
+$`\operatorname{dp}_n(m \otimes x)` to
+$`n! \cdot (\operatorname{dp}_n(m) \otimes \operatorname{dp}_n(x))`,
+that is, to $`\operatorname{dp}_1(m)^n \otimes \operatorname{dp}_n(x)`. It sends degree $`d` into
+bidegree $`(d, d)`, so it restricts to linear maps
+$`\Gamma^d_R(M \otimes_R N) \to \Gamma^d_R(M) \otimes_R \Gamma^d_R(N)`. Composed with the
+antisymmetrization $`\bigwedge^2 M \to M \otimes_R M`, it gives the integral divided powers of the
+antisymmetric tensor $`x \otimes y - y \otimes x` used in the Clebsch–Gordan maps of
+Kings–Loeffler–Zerbes.
 
-Followed by `Γ^d` of the multiplication `A ⊗[R] A → A` of an `R`-algebra `A`, the tensor map gives
-the internal multiplication of the Roby algebra `Γ^d_R(A)`, whose algebra maps classify the
-multiplicative homogeneous polynomial laws on `A`.
+Followed by $`\Gamma^d` of the multiplication $`A \otimes_R A \to A` of an $`R`-algebra $`A`, the
+tensor map gives the internal multiplication of the Roby algebra $`\Gamma^d_R(A)`, whose algebra
+maps classify the multiplicative homogeneous polynomial laws on $`A`.
 
 ## Main declarations
 
-* `DividedPowerAlgebra.homogeneousTensorMap R M N d`: the linear map
-  `Γ^d_R(M) ⊗[R] Γ^d_R(N) → Γ^d_R(M ⊗[R] N)`.
-* `DividedPowerAlgebra.homogeneousTensorMap_tmul_prod_dp`: the mixed coefficient formula.
-* `DividedPowerAlgebra.homogeneousTensorMap_dp_tmul_dp`: `dp R d m ⊗ dp R d n ↦ dp R d (m ⊗ n)`.
-* `DividedPowerAlgebra.homogeneousTensorMap_comp_map`: naturality, i.e. the map commutes with
-  `Γ^d(f) ⊗ Γ^d(g)` and `Γ^d(f ⊗ g)`.
-* `DividedPowerAlgebra.toTensorProduct R M N`: the algebra map
-  `Γ_R(M ⊗[R] N) → Γ_R(M) ⊗[R] Γ_R(N)`, with `toTensorProduct_dp_tmul` and the naturality
-  `toTensorProduct_comp_map`.
-* `DividedPowerAlgebra.homogeneousToTensorProduct R M N d`: its restriction
-  `Γ^d_R(M ⊗[R] N) → Γ^d_R(M) ⊗[R] Γ^d_R(N)`, characterized by
-  `mapIncl_homogeneousToTensorProduct`.
-* `DividedPowerAlgebra.homogeneousToTensorProduct_comp_baseChangeHomogeneousEquiv`: the
-  restriction commutes with extension of scalars.
+* {forward}`DividedPowerAlgebra.homogeneousTensorMap`, with explicit arguments $`R`, $`M`, $`N`,
+  $`d`: the linear map $`\Gamma^d_R(M) \otimes_R \Gamma^d_R(N) \to \Gamma^d_R(M \otimes_R N)`.
+* {forward}`DividedPowerAlgebra.homogeneousTensorMap_tmul_prod_dp`: the mixed coefficient
+  formula.
+* {forward}`DividedPowerAlgebra.homogeneousTensorMap_dp_tmul_dp`:
+  $`\operatorname{dp}_d(m) \otimes \operatorname{dp}_d(n) \mapsto \operatorname{dp}_d(m \otimes n)`.
+* {forward}`DividedPowerAlgebra.homogeneousTensorMap_comp_map`: naturality, i.e. the map commutes
+  with $`\Gamma^d(f) \otimes \Gamma^d(g)` and $`\Gamma^d(f \otimes g)`.
+* {forward}`DividedPowerAlgebra.toTensorProduct`, with explicit arguments $`R`, $`M`, $`N`: the
+  algebra map $`\Gamma_R(M \otimes_R N) \to \Gamma_R(M) \otimes_R \Gamma_R(N)`, with
+  {forward}`DividedPowerAlgebra.toTensorProduct_dp_tmul` and the naturality
+  {forward}`DividedPowerAlgebra.toTensorProduct_comp_map`.
+* {forward}`DividedPowerAlgebra.homogeneousToTensorProduct`, with explicit arguments $`R`, $`M`,
+  $`N`, $`d`: its restriction
+  $`\Gamma^d_R(M \otimes_R N) \to \Gamma^d_R(M) \otimes_R \Gamma^d_R(N)`, characterized by
+  {forward}`DividedPowerAlgebra.mapIncl_homogeneousToTensorProduct`.
+* {forward}`DividedPowerAlgebra.homogeneousToTensorProduct_comp_baseChangeHomogeneousEquiv`:
+  the restriction commutes with extension of scalars.
 
 ## Implementation notes
 
-The product `x ⊗ y ↦ Γ(inl)(x) Γ(inr)(y)` (`DividedPowerAlgebra.homogeneousProdMul`) maps
-`Γ^d_R(M) ⊗[R] Γ^d_R(N)` to `Γ^{2d}_R(M × N)`.
-The law `(m, n) ↦ γ_d(m ⊗ n)` is homogeneous of degree `2d` on `M × N`, so by Roby
-representability (`DividedPowerAlgebra.homogeneousLawEquiv`) it is represented by a linear map
-`Γ^{2d}_R(M × N) → Γ^d_R(M ⊗[R] N)`. The tensor map is the composite. Its values on products of
+The product $`x \otimes y \mapsto \Gamma(\mathrm{inl})(x)\,\Gamma(\mathrm{inr})(y)`
+({name}`DividedPowerAlgebra.homogeneousProdMul`) maps
+$`\Gamma^d_R(M) \otimes_R \Gamma^d_R(N)` to $`\Gamma^{2d}_R(M \times N)`.
+The law $`(m, n) \mapsto \gamma_d(m \otimes n)` is homogeneous of degree $`2d` on $`M \times N`,
+so by Roby representability ({name}`DividedPowerAlgebra.homogeneousLawEquiv`) it is represented
+by a linear map $`\Gamma^{2d}_R(M \times N) \to \Gamma^d_R(M \otimes_R N)`. The tensor map is the
+composite. Its values on products of
 divided powers are coefficients of the law, and naturality follows from the naturality of
 representability, since a representing linear map is unique.
 
-The algebra map `toTensorProduct` is `Γ` of `(dp R 1 ⊗ id) : M ⊗[R] N → S ⊗[R] N`, with
-`S = Γ_R(M)`, landing in `Γ_S(S ⊗[R] N)`, followed by the inverse of the base change isomorphism
-`DividedPowerAlgebra.baseChangeEquiv`, which identifies `Γ_S(S ⊗[R] N)` with `S ⊗[R] Γ_R(N)`.
+The algebra map {forward}`DividedPowerAlgebra.toTensorProduct` is $`\Gamma` of
+$`\operatorname{dp}_1 \otimes \operatorname{id} : M \otimes_R N \to S \otimes_R N`, with
+$`S = \Gamma_R(M)`, landing in $`\Gamma_S(S \otimes_R N)`, followed by the inverse of the base
+change isomorphism {name}`DividedPowerAlgebra.baseChangeEquiv`, which identifies
+$`\Gamma_S(S \otimes_R N)` with $`S \otimes_R \Gamma_R(N)`.
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963),
-  IV §11, Proposition IV.9][Roby-1963]
-* [G. Kings, D. Loeffler, S. L. Zerbes, *Rankin–Eisenstein classes for modular forms*,
+* N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963),
+  IV §11, Proposition IV.9
+* [G. Kings, D. Loeffler, S. L. Zerbes, _Rankin–Eisenstein classes for modular forms_,
   §5.1](https://arxiv.org/abs/1501.03289v2)
 * [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations over arbitrary rings*, §1.1](https://arxiv.org/abs/0809.0415)
-* The ambient `DividedPowerAlgebra` and the `PolynomialLaw`s are the Mathlib formalizations by
-  Antoine Chambert-Loir and María Inés de Frutos-Fernández.
+* The ambient {name}`DividedPowerAlgebra` and the {name}`PolynomialLaw`s are the Mathlib
+  formalizations by Antoine Chambert-Loir and María Inés de Frutos-Fernández.
 -/
 
 public section
@@ -95,7 +115,8 @@ variable {M N M' N' : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N] [M
   [AddCommMonoid M'] [Module R M'] [AddCommMonoid N'] [Module R N']
 
 variable (R M N) in
-/-- The law `(m, n) ↦ γ_d(m ⊗ n)` on `M × N`, homogeneous of degree `d + d`. -/
+/-- The law $`(m, n) \mapsto \gamma_d(m \otimes n)` on $`M \times N`, homogeneous of degree
+$`d + d`. -/
 private def tensorLaw (d : ℕ) :
     PolynomialLaw.homogeneousSubmodule R (M × N)
       (homogeneousSubmodule (R := R) (M := M ⊗[R] N) d) (d + d) :=
@@ -103,7 +124,7 @@ private def tensorLaw (d : ℕ) :
     simpa [two_mul] using (isHomogeneousOfDegree_gamma (R := R) (M := M ⊗[R] N) d).comp
       (TensorProduct.mk R M N).isHomogeneousOfDegree_toPolynomialLaw₂⟩
 
-/-- The law `(m, n) ↦ γ_d(m ⊗ n)` is natural in both modules. -/
+/-- The law $`(m, n) \mapsto \gamma_d(m \otimes n)` is natural in both modules. -/
 private theorem tensorLaw_comp (d : ℕ) (f : M →ₗ[R] M') (g : N →ₗ[R] N') :
     (tensorLaw R M' N' d : M' × N' →ₚₗ[R] _).comp (f.prodMap g).toPolynomialLaw =
       (mapHomogeneousSubmodule (TensorProduct.map f g) d).toPolynomialLaw.comp
@@ -119,20 +140,24 @@ private theorem tensorLaw_comp (d : ℕ) (f : M →ₗ[R] M') (g : N →ₗ[R] N
   simp only [PolynomialLaw.comp_assoc, gamma_comp_toPolynomialLaw]
 
 variable (R M N) in
-/-- Roby's tensor map `Γ^d_R(M) ⊗[R] Γ^d_R(N) → Γ^d_R(M ⊗[R] N)` of homogeneous divided powers,
-sending `dp R d m ⊗ dp R d n` to `dp R d (m ⊗ n)` (`homogeneousTensorMap_dp_tmul_dp`). It is
-characterized by the polynomial law `(m, n) ↦ γ_d(m ⊗ n)` on `M × N`, through the mixed
-coefficient formula `homogeneousTensorMap_tmul_prod_dp`. -/
+/-- Roby's tensor map $`\Gamma^d_R(M) \otimes_{R} \Gamma^d_R(N) \to \Gamma^d_R(M \otimes_{R} N)` of
+homogeneous divided powers, sending $`dp R d m \otimes dp R d n` to $`dp R d (m \otimes n)`
+({forward}`homogeneousTensorMap_dp_tmul_dp`). It is characterized by the polynomial law
+$`(m, n) \mapsto \gamma_d(m \otimes n)` on $`M \times N`, through the mixed coefficient formula
+{forward}`homogeneousTensorMap_tmul_prod_dp`. -/
 def homogeneousTensorMap (d : ℕ) :
     homogeneousSubmodule (R := R) (M := M) d ⊗[R] homogeneousSubmodule (R := R) (M := N) d →ₗ[R]
       homogeneousSubmodule (R := R) (M := M ⊗[R] N) d :=
   (homogeneousLawEquiv R (M × N) _ (d + d)).symm (tensorLaw R M N d) ∘ₗ homogeneousProdMul R M N d d
 
 open MvPolynomial in
-/-- The mixed coefficient formula for the tensor map: for families `m : ι → M`, `n : κ → N` and
-exponents `a`, `b` of total degree `d`, the image of `(∏ᵢ dp R aᵢ mᵢ) ⊗ (∏ⱼ dp R bⱼ nⱼ)` is the
-coefficient of `∏ᵢ Xᵢ ^ aᵢ ∏ⱼ Yⱼ ^ bⱼ` in `γ_d(∑ᵢ ∑ⱼ XᵢYⱼ ⊗ (mᵢ ⊗ nⱼ))`, computed over the
-polynomial ring in the variables `Xᵢ = X (inl i)` and `Yⱼ = X (inr j)`. -/
+/-- The mixed coefficient formula for the tensor map: for families $`m : \iota \to M`,
+$`n : \kappa \to N` and exponents {lean}`a`, {lean}`b` of total degree {lean}`d`, the image of
+$`\left(\prod_i \operatorname{dp}(R, a_i, m_i)\right) \otimes \left(\prod_j \operatorname{dp}(R, b_j, n_j)\right)`
+is the coefficient of $`\prod_i X_i^{a_i} \prod_j Y_j^{b_j}` in
+$`\gamma_d\left(\sum_i \sum_j X_i Y_j \otimes (m_i \otimes n_j)\right)`, computed over the
+polynomial ring in the variables $`X_i = X(\operatorname{inl}(i))` and
+$`Y_j = X(\operatorname{inr}(j))`. -/
 theorem homogeneousTensorMap_tmul_prod_dp (d : ℕ) {ι κ : Type*} [Fintype ι] [Fintype κ]
     (m : ι → M) (n : κ → N) (a : ι →₀ ℕ) (b : κ →₀ ℕ) (ha : ∑ i, a i = d)
     (hb : ∑ j, b j = d) :
@@ -158,7 +183,7 @@ theorem homogeneousTensorMap_tmul_prod_dp (d : ℕ) {ι κ : Type*} [Fintype ι]
   simp only [v, Sum.elim_inl, Sum.elim_inr, LinearMap.toPolynomialLaw₂_toFun_sum_add_sum,
     TensorProduct.mk_apply]
 
-/-- The tensor map sends `dp R d m ⊗ dp R d n` to `dp R d (m ⊗ n)`. -/
+/-- The tensor map sends $`dp R d m \otimes dp R d n` to $`dp R d (m \otimes n)`. -/
 @[simp]
 theorem homogeneousTensorMap_dp_tmul_dp (d : ℕ) (m : M) (n : N) :
     homogeneousTensorMap R M N d
@@ -183,7 +208,8 @@ theorem homogeneousTensorMap_dp_tmul_dp (d : ℕ) (m : M) (n : N) :
     TensorProduct.lid_tmul, one_smul] at h
   exact h
 
-/-- The tensor map is natural: it intertwines `Γ^d(f) ⊗ Γ^d(g)` with `Γ^d(f ⊗ g)`. -/
+/-- The tensor map is natural: it intertwines $`\Gamma^d(f) \otimes \Gamma^d(g)` with
+$`\Gamma^d(f \otimes g)`. -/
 theorem homogeneousTensorMap_comp_map (d : ℕ) (f : M →ₗ[R] M') (g : N →ₗ[R] N') :
     homogeneousTensorMap R M' N' d ∘ₗ
         TensorProduct.map (mapHomogeneousSubmodule f d) (mapHomogeneousSubmodule g d) =
@@ -198,31 +224,35 @@ theorem homogeneousTensorMap_comp_map (d : ℕ) (f : M →ₗ[R] M') (g : N →�
 section ToTensorProduct
 
 variable (R M N) in
-/-- The `R`-algebra map `Γ_R(M ⊗[R] N) → Γ_R(M) ⊗[R] Γ_R(N)` sending `dp R n (m ⊗ x)` to
-`(dp R 1 m) ^ n ⊗ dp R n x = n! • (dp R n m ⊗ dp R n x)` (`toTensorProduct_dp_tmul`). It is
-`Γ` of `(dp R 1 ⊗ id) : M ⊗[R] N → Γ_R(M) ⊗[R] N`, read over `S = Γ_R(M)`, followed by the inverse
-of the base change isomorphism `S ⊗[R] Γ_R(N) ≃ Γ_S(S ⊗[R] N)`. -/
+/-- The {lean}`R`-algebra map $`\Gamma_R(M \otimes_{R} N) \to \Gamma_R(M) \otimes_{R} \Gamma_R(N)`
+sending $`dp R n (m \otimes x)` to
+$`(dp R 1 m)^n \otimes dp R n x = n! \cdot (dp R n m \otimes dp R n x)`
+({forward}`toTensorProduct_dp_tmul`). It is $`\Gamma` of
+$`(dp R 1 \otimes id) : M \otimes_{R} N \to \Gamma_R(M) \otimes_{R} N`, read over
+$`S = \Gamma_R(M)`, followed by the inverse of the base change isomorphism
+$`S \otimes_{R} \Gamma_R(N) \simeq \Gamma_S(S \otimes_{R} N)`. -/
 def toTensorProduct :
     DividedPowerAlgebra R (M ⊗[R] N) →ₐ[R] DividedPowerAlgebra R M ⊗[R] DividedPowerAlgebra R N :=
   (AlgHom.restrictScalars R (S := DividedPowerAlgebra R M)
     (baseChangeEquiv R N (DividedPowerAlgebra R M)).symm.toAlgHom).comp
     (DividedPowerAlgebra.map (DividedPowerAlgebra R M) ((embed R M).rTensor N))
 
-/-- The algebra map `toTensorProduct` on a divided power of a pure tensor. -/
+/-- The algebra map {name}`toTensorProduct` on a divided power of a pure tensor. -/
 theorem toTensorProduct_dp_tmul_eq_pow (n : ℕ) (m : M) (x : N) :
     toTensorProduct R M N (dp R n (m ⊗ₜ x)) = ((dp R 1 m) ^ n) ⊗ₜ[R] dp R n x := by
   simp only [toTensorProduct, AlgHom.coe_comp, AlgHom.coe_restrictScalars', AlgEquiv.coe_toAlgHom,
     Function.comp_apply, map_apply_dp, LinearMap.rTensor_tmul, embed_def,
     baseChangeEquiv_symm_dp_tmul]
 
-/-- The algebra map `toTensorProduct` sends `dp R n (m ⊗ x)` to `n! • (dp R n m ⊗ dp R n x)`. -/
+/-- The algebra map {name}`toTensorProduct` sends $`dp R n (m \otimes x)` to
+$`n! \cdot (dp R n m \otimes dp R n x)`. -/
 @[simp]
 theorem toTensorProduct_dp_tmul (n : ℕ) (m : M) (x : N) :
     toTensorProduct R M N (dp R n (m ⊗ₜ x)) = n.factorial • (dp R n m ⊗ₜ[R] dp R n x) := by
   rw [toTensorProduct_dp_tmul_eq_pow, ← natFactorial_mul_dp_eq (R := R) n m, smul_tmul',
     nsmul_eq_mul]
 
-/-- The algebra map `toTensorProduct` is natural in both modules. -/
+/-- The algebra map {name}`toTensorProduct` is natural in both modules. -/
 theorem toTensorProduct_comp_map (f : M →ₗ[R] M') (g : N →ₗ[R] N') :
     (toTensorProduct R M' N').comp (DividedPowerAlgebra.map R (TensorProduct.map f g)) =
       (Algebra.TensorProduct.map (DividedPowerAlgebra.map R f)
@@ -235,8 +265,8 @@ theorem toTensorProduct_comp_map (f : M →ₗ[R] M') (g : N →ₗ[R] N') :
     simp only [AlgHom.comp_apply] at hz hz' ⊢
     simp only [dp_add, map_sum, map_mul, hz, hz']
 
-/-- The algebra map `toTensorProduct` sends the degree-`d` piece into the image of
-`Γ^d_R(M) ⊗[R] Γ^d_R(N)`. -/
+/-- The algebra map {name}`toTensorProduct` sends the degree-{lean}`d` piece into the image of
+$`\Gamma^d_R(M) \otimes_{R} \Gamma^d_R(N)`. -/
 theorem toTensorProduct_mem_range_mapIncl {d : ℕ} {z : DividedPowerAlgebra R (M ⊗[R] N)}
     (hz : z ∈ homogeneousSubmodule (R := R) (M := M ⊗[R] N) d) :
     toTensorProduct R M N z ∈ LinearMap.range (TensorProduct.mapIncl
@@ -269,8 +299,8 @@ theorem toTensorProduct_mem_range_mapIncl {d : ℕ} {z : DividedPowerAlgebra R (
   | smul r x _ hx => simpa only [map_smul] using Submodule.smul_mem _ r hx
 
 variable (R M N) in
-/-- The restriction `Γ^d_R(M ⊗[R] N) → Γ^d_R(M) ⊗[R] Γ^d_R(N)` of `toTensorProduct`
-(`mapIncl_homogeneousToTensorProduct`). -/
+/-- The restriction $`\Gamma^d_R(M \otimes_{R} N) \to \Gamma^d_R(M) \otimes_{R} \Gamma^d_R(N)` of
+{name}`toTensorProduct` ({forward}`mapIncl_homogeneousToTensorProduct`). -/
 def homogeneousToTensorProduct (d : ℕ) :
     homogeneousSubmodule (R := R) (M := M ⊗[R] N) d →ₗ[R]
       homogeneousSubmodule (R := R) (M := M) d ⊗[R] homogeneousSubmodule (R := R) (M := N) d :=
@@ -279,7 +309,8 @@ def homogeneousToTensorProduct (d : ℕ) :
     (toTensorProduct R M N).toLinearMap ∘ₗ
       (homogeneousSubmodule (R := R) (M := M ⊗[R] N) d).subtype
 
-/-- Including `Γ^d_R(M) ⊗[R] Γ^d_R(N)` into `Γ_R(M) ⊗[R] Γ_R(N)` recovers `toTensorProduct`. -/
+/-- Including $`\Gamma^d_R(M) \otimes_{R} \Gamma^d_R(N)` into $`\Gamma_R(M) \otimes_{R} \Gamma_R(N)`
+recovers {name}`toTensorProduct`. -/
 @[simp]
 theorem mapIncl_homogeneousToTensorProduct (d : ℕ)
     (z : homogeneousSubmodule (R := R) (M := M ⊗[R] N) d) :
@@ -291,7 +322,7 @@ theorem mapIncl_homogeneousToTensorProduct (d : ℕ)
     AlgHom.toLinearMap_apply, ← hy, ← LinearMap.comp_apply (TensorProduct.map _ _),
     TauCeti.DirectSum.map_homogeneousProj_comp_mapIncl, LinearMap.id_apply]
 
-/-- The restriction `homogeneousToTensorProduct` on a divided power of a pure tensor. -/
+/-- The restriction {name}`homogeneousToTensorProduct` on a divided power of a pure tensor. -/
 @[simp]
 theorem homogeneousToTensorProduct_dp_tmul (d : ℕ) (m : M) (x : N) :
     homogeneousToTensorProduct R M N d ⟨dp R d (m ⊗ₜ x), dp_mem_homogeneousSubmodule d _⟩ =
@@ -301,7 +332,7 @@ theorem homogeneousToTensorProduct_dp_tmul (d : ℕ) (m : M) (x : N) :
     AlgHom.toLinearMap_apply, toTensorProduct_dp_tmul, map_nsmul, TensorProduct.map_tmul,
     TauCeti.homogeneousProj_apply, decompose_dp, DirectSum.of_eq_same]
 
-/-- The restriction `homogeneousToTensorProduct` is natural in both modules. -/
+/-- The restriction {name}`homogeneousToTensorProduct` is natural in both modules. -/
 theorem homogeneousToTensorProduct_comp_mapHomogeneousSubmodule (d : ℕ) (f : M →ₗ[R] M')
     (g : N →ₗ[R] N') :
     homogeneousToTensorProduct R M' N' d ∘ₗ
@@ -324,8 +355,9 @@ section BaseChange
 variable (S : Type*) [CommSemiring S] [Algebra R S]
 
 variable (M N) in
-/-- The `R`-algebra map `Γ_R(M) ⊗[R] Γ_R(N) → Γ_S(S ⊗[R] M) ⊗[S] Γ_S(S ⊗[R] N)` extending scalars
-in both factors. -/
+/-- The {lean}`R`-algebra map
+$`\Gamma_R(M) \otimes_{R} \Gamma_R(N) \to \Gamma_S(S \otimes_{R} M) \otimes_{S} \Gamma_S(S \otimes_{R} N)`
+extending scalars in both factors. -/
 private def baseChangeTensorAlgHom :
     DividedPowerAlgebra R M ⊗[R] DividedPowerAlgebra R N →ₐ[R]
       DividedPowerAlgebra S (S ⊗[R] M) ⊗[S] DividedPowerAlgebra S (S ⊗[R] N) :=
@@ -343,8 +375,8 @@ private theorem baseChangeTensorAlgHom_tmul (x : DividedPowerAlgebra R M)
       map S (TensorProduct.mk R S M 1) x ⊗ₜ[S] map S (TensorProduct.mk R S N 1) y := by
   simp [baseChangeTensorAlgHom, Algebra.TensorProduct.tmul_mul_tmul]
 
-/-- Extending scalars and then applying `toTensorProduct` over `S` agrees with applying
-`toTensorProduct` and then extending scalars in both factors. -/
+/-- Extending scalars and then applying {name}`toTensorProduct` over {lean}`S` agrees with applying
+{name}`toTensorProduct` and then extending scalars in both factors. -/
 private theorem toTensorProduct_map_distribBaseChange (z : DividedPowerAlgebra R (M ⊗[R] N)) :
     toTensorProduct S (S ⊗[R] M) (S ⊗[R] N)
         (map S (AlgebraTensorModule.distribBaseChange R S M N).toLinearMap
@@ -364,9 +396,9 @@ private theorem toTensorProduct_map_distribBaseChange (z : DividedPowerAlgebra R
         simp only [dp_add, map_sum, map_mul, hw, hw']
   exact congr($h z)
 
-/-- The restriction `homogeneousToTensorProduct` commutes with extension of scalars to a
-commutative `R`-algebra `S`, with the distribution of scalar extension over the two tensor
-factors of the module and of the target. -/
+/-- The restriction {name}`homogeneousToTensorProduct` commutes with extension of scalars to a
+commutative {lean}`R`-algebra {lean}`S`, with the distribution of scalar extension over the two
+tensor factors of the module and of the target. -/
 theorem homogeneousToTensorProduct_comp_baseChangeHomogeneousEquiv (d : ℕ) :
     homogeneousToTensorProduct S (S ⊗[R] M) (S ⊗[R] N) d ∘ₗ
         mapHomogeneousSubmodule (AlgebraTensorModule.distribBaseChange R S M N).toLinearMap d ∘ₗ

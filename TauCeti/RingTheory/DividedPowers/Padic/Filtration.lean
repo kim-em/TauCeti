@@ -9,54 +9,67 @@ public import TauCeti.RingTheory.DividedPowers.Nilpotent
 public import TauCeti.RingTheory.DividedPowers.Padic.Basic
 
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divided power filtrations and PD-nilpotence on `ℤ_[p]` and `ZMod (p ^ e)`
+# Divided power filtrations and PD-nilpotence on $`\mathbb{Z}_p` and {forward_lean}`ZMod (p ^ e)`
 
 This file establishes the divided power filtration behavior and complete PD-nilpotence
-classification of the canonical divided power structure `PadicInt.dividedPowers p` on
-`(p) ⊂ ℤ_[p]` and of its quotient `ZMod.dividedPowers p e` on `(p) ⊂ ZMod (p ^ e)`: exact
-filtration steps for `p = 2`, sufficient containment and vanishing bounds for odd primes `p`, and
-a complete classification of PD-nilpotence.
+classification of the canonical divided power structure {name}`PadicInt.dividedPowers` applied to
+$`p` on $`(p) \subset \mathbb{Z}_p` and of its quotient {name}`ZMod.dividedPowers` applied to $`p`
+and $`e` on $`(p) \subset \operatorname{ZMod}(p^e)`: exact filtration steps for $`p = 2`, sufficient
+containment and vanishing bounds for odd primes $`p`, and a complete classification of
+PD-nilpotence.
 
-* Over `ℤ_[p]`, `(p)` is never PD-nilpotent (`PadicInt.not_isPDNilpotent_dividedPowers`), since
-  `ℤ_[p]` is an integral domain.
-* For an odd prime `p`, `(p - 1) * e ≤ (p - 2) * n` is a sufficient condition for
-  `(PadicInt.dividedPowers p).pdFiltration n ≤ Ideal.span {(p : ℤ_[p]) ^ e}` (in particular,
-  `F^(2e) ≤ (p ^ e)`). Hence `(ZMod.dividedPowers p e).pdFiltration n = ⊥` for `n` large enough,
-  so `ZMod.dividedPowers p e` is PD-nilpotent.
-* For `p = 2`, `γ₂(2) = 2 ∈ F² \ I²` and `(PadicInt.dividedPowers 2).dpow (2 ^ a) 2` is `2` times
-  a unit for every `a : ℕ`, so the divided power filtration on `(2) ⊂ ℤ_[2]` is constant from
-  degree `1` onward: `Fⁿ = (2)` for every `n ≠ 0`. Pushing forward to `ZMod (2 ^ e)` gives
-  `Fⁿ = (2)` for all `n ≠ 0`, which vanishes only when `e ≤ 1`.
-* Combining both cases yields the complete classification
-  `(ZMod.dividedPowers p e).IsPDNilpotent ↔ p ≠ 2 ∨ e ≤ 1`.
-* In particular, on `(2) ⊂ ZMod (2 ^ 2)` (`ℤ/4ℤ`), we have `(2) ^ 2 = 0`:
-  `DividedPowers.OfSquareZero.dividedPowers` is PD-nilpotent (`F² = ⊥`), whereas
-  `ZMod.dividedPowers 2 2` satisfies `γ₂(2) = 2` and is not PD-nilpotent, proving both that
-  `IsNilpotent I` does not imply `IsPDNilpotent` and that `(2) ⊂ ZMod 4` carries two distinct
-  divided power structures.
+* Over $`\mathbb{Z}_p`, $`(p)` is never PD-nilpotent
+  ({forward}`PadicInt.not_isPDNilpotent_dividedPowers`), since $`\mathbb{Z}_p` is an integral
+  domain.
+* For an odd prime $`p`, $`(p - 1) \cdot e \le (p - 2) \cdot n` is a sufficient condition for
+  $`F^n \le (p^e)` in $`\mathbb{Z}_p`, where $`F^n` is the step
+  {name}`DividedPowers.pdFiltration` $`n` of {name}`PadicInt.dividedPowers` applied to $`p`
+  (in particular, $`F^{2e} \le (p^e)`). Hence $`F^n = \bot` in $`\operatorname{ZMod}(p^e)` for
+  $`n` large enough, so {name}`ZMod.dividedPowers` applied to $`p` and $`e` is PD-nilpotent.
+* For $`p = 2`, $`\gamma_2(2) = 2 \in F^2 \setminus I^2` and
+  {forward_lean}`(PadicInt.dividedPowers 2).dpow (2 ^ a) 2` is $`2` times a unit for every
+  $`a : \mathbb{N}`, so the divided power filtration on $`(2) \subset \mathbb{Z}_2` is constant from
+  degree $`1` onward: $`F^n = (2)` for every $`n \ne 0`. Pushing forward to
+  {forward_lean}`ZMod (2 ^ e)` gives $`F^n = (2)` for all $`n \ne 0`, which vanishes only when
+  $`e \le 1`.
+* Combining both cases yields the complete classification: {name}`ZMod.dividedPowers` applied
+  to $`p` and $`e` is PD-nilpotent ({name}`DividedPowers.IsPDNilpotent`) if and only if
+  $`p \ne 2 \lor e \le 1`.
+* In particular, on $`(2) \subset \operatorname{ZMod}(2^2)` ($`\mathbb{Z}/4\mathbb{Z}`), we have
+  $`(2)^2 = 0`: {name}`DividedPowers.OfSquareZero.dividedPowers` is PD-nilpotent ($`F^2 = \bot`),
+  whereas {lean}`ZMod.dividedPowers 2 2` satisfies $`\gamma_2(2) = 2` and is not PD-nilpotent,
+  proving both that {forward_lean}`IsNilpotent (I : Ideal (ZMod 4))` does not imply
+  {name}`DividedPowers.IsPDNilpotent` and that $`(2) \subset \operatorname{ZMod}(4)` carries two
+  distinct divided power structures.
 
 ## Main results
 
-* `PadicInt.pdFiltration_le_span_pow`: `(p - 1) * e ≤ (p - 2) * n → Fⁿ ≤ (p ^ e)`.
-* `PadicInt.pdFiltration_two_mul_le_span_pow`: for odd `p`, `F^(2e) ≤ (p ^ e)`.
-* `PadicInt.pdFiltration_dividedPowers_two`: for `p = 2` and `n ≠ 0`, `Fⁿ = (2)`.
-* `PadicInt.span_two_sq_lt_pdFiltration_two`: `(2) ^ 2 < F²` in `ℤ_[2]`.
-* `PadicInt.not_isPDNilpotent_dividedPowers`: `¬ (dividedPowers p).IsPDNilpotent`.
-* `ZMod.pdFiltration_dividedPowers` and `ZMod.pdFiltration_dividedPowers_eq_bot_iff`: quotient
-  filtration characterization.
-* `ZMod.isPDNilpotent_dividedPowers_iff`:
-  `(ZMod.dividedPowers p e).IsPDNilpotent ↔ p ≠ 2 ∨ e ≤ 1`.
-* `ZMod.not_isPDNilpotent_dividedPowers_two`: for `e ≥ 2`, `ZMod.dividedPowers 2 e` is not
-  PD-nilpotent.
+* {forward}`PadicInt.pdFiltration_le_span_pow`:
+  $`(p - 1) \cdot e \le (p - 2) \cdot n \to F^n \le (p^e)`.
+* {forward}`PadicInt.pdFiltration_two_mul_le_span_pow`: for odd $`p`, $`F^{2e} \le (p^e)`.
+* {forward}`PadicInt.pdFiltration_dividedPowers_two`: for $`p = 2` and $`n \ne 0`, $`F^n = (2)`.
+* {forward}`PadicInt.span_two_sq_lt_pdFiltration_two`: $`(2)^2 < F^2` in {lean}`ℤ_[2]`.
+* {forward}`PadicInt.not_isPDNilpotent_dividedPowers`: {name}`PadicInt.dividedPowers`
+  applied to $`p` is not PD-nilpotent.
+* {forward}`ZMod.pdFiltration_dividedPowers` and
+  {forward}`ZMod.pdFiltration_dividedPowers_eq_bot_iff`: quotient filtration characterization.
+* {forward}`ZMod.isPDNilpotent_dividedPowers_iff`:
+  {name}`ZMod.dividedPowers` applied to $`p` and $`e` is PD-nilpotent if and only if
+  $`p \ne 2 \lor e \le 1`.
+* {forward}`ZMod.not_isPDNilpotent_dividedPowers_two`: for $`e \ge 2`,
+  {forward_lean}`ZMod.dividedPowers 2 e` is not PD-nilpotent.
 
 ## References
 
 * [Stacks Project, Section 60.6 (Tag 07HQ)](https://stacks.math.columbia.edu/tag/07HQ).
 * Stacks Project, Divided Power Algebra, Section 23.3 (Remark 23.3.6) and
   Section 23.5 (Lemma 23.5.3).
-* P. Berthelot and A. Ogus, *Notes on crystalline cohomology*, Princeton Univ. Press, 1978, §3.
+* P. Berthelot and A. Ogus, _Notes on crystalline cohomology_, Princeton Univ. Press, 1978, §3.
 -/
 
 public section
@@ -67,9 +80,9 @@ section GeneralPrime
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- Sufficient condition for containment of a divided power filtration step of `(p) ⊂ ℤ_[p]` in
-`(p ^ e)`: whenever `(p - 1) * e ≤ (p - 2) * n`,
-`(dividedPowers p).pdFiltration n ≤ Ideal.span {(p : ℤ_[p]) ^ e}`. -/
+/-- Sufficient condition for containment of a divided power filtration step of
+$`(p) \subset \mathbb{Z}_p` in $`(p^e)`: whenever $`(p - 1) \cdot e \le (p - 2) \cdot n`,
+{lean}`(dividedPowers p).pdFiltration n ≤ Ideal.span {(p : ℤ_[p]) ^ e}`. -/
 theorem pdFiltration_le_span_pow {n e : ℕ} (h : (p - 1) * e ≤ (p - 2) * n) :
     (dividedPowers p).pdFiltration n ≤ Ideal.span {(p : ℤ_[p]) ^ e} := by
   rw [(dividedPowers p).pdFiltration_le_iff_of_eq_span_singleton rfl]
@@ -82,8 +95,8 @@ theorem pdFiltration_le_span_pow {n e : ℕ} (h : (p - 1) * e ≤ (p - 2) * n) :
   have hineq : (p - 1) * e ≤ (p - 1) * (m - multiplicity p m.factorial) := by omega
   exact Nat.le_of_mul_le_mul_left hineq hp1
 
-/-- For an odd prime `p`, the divided power filtration on `(p) ⊂ ℤ_[p]` satisfies
-`F^(2e) ≤ (p ^ e)` for every `e : ℕ`. -/
+/-- For an odd prime {lean}`p`, the divided power filtration on $`(p) \subset \mathbb{Z}_p`
+satisfies $`F^{2e} \le (p^e)` for every $`e : \mathbb{N}`. -/
 theorem pdFiltration_two_mul_le_span_pow (hp2 : p ≠ 2) (e : ℕ) :
     (dividedPowers p).pdFiltration (2 * e) ≤ Ideal.span {(p : ℤ_[p]) ^ e} := by
   have hp3 : 3 ≤ p := by
@@ -92,7 +105,8 @@ theorem pdFiltration_two_mul_le_span_pow (hp2 : p ≠ 2) (e : ℕ) :
   exact pdFiltration_le_span_pow p
     ((Nat.mul_le_mul_right e (by omega)).trans_eq (Nat.mul_assoc _ _ _))
 
-/-- The canonical divided power ideal `(p) ⊂ ℤ_[p]` is not PD-nilpotent for any prime `p`. -/
+/-- The canonical divided power ideal $`(p) \subset \mathbb{Z}_p` is not PD-nilpotent for any prime
+{lean}`p`. -/
 @[simp]
 theorem not_isPDNilpotent_dividedPowers : ¬ (dividedPowers p).IsPDNilpotent := by
   rw [DividedPowers.isPDNilpotent_iff_eq_bot, Ideal.span_singleton_eq_bot]
@@ -102,8 +116,8 @@ end GeneralPrime
 
 section PrimeTwo
 
-/-- For `p = 2` and every `n ≠ 0`, the `n`-th divided power filtration step of `(2) ⊂ ℤ_[2]`
-equals `(2)` itself. -/
+/-- For $`p = 2` and every $`n \ne 0`, the {lean}`n`-th divided power filtration step of
+$`(2) \subset \mathbb{Z}_2` equals $`(2)` itself. -/
 @[simp]
 theorem pdFiltration_dividedPowers_two {n : ℕ} (hn : n ≠ 0) :
     (dividedPowers 2).pdFiltration n = Ideal.span {(2 : ℤ_[2])} := by
@@ -117,7 +131,7 @@ theorem pdFiltration_dividedPowers_two {n : ℕ} (hn : n ≠ 0) :
     rw [← Ideal.span_singleton_mul_left_unit u.isUnit (2 : ℤ_[2]), ← hu]
     exact (Ideal.span_singleton_le_iff_mem _).mpr hmem
 
-/-- In `ℤ_[2]`, `2` lies in every step of the divided power filtration of `(2)`. -/
+/-- In {lean}`ℤ_[2]`, $`2` lies in every step of the divided power filtration of $`(2)`. -/
 theorem two_mem_pdFiltration_dividedPowers_two (n : ℕ) :
     (2 : ℤ_[2]) ∈ (dividedPowers 2).pdFiltration n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -125,7 +139,7 @@ theorem two_mem_pdFiltration_dividedPowers_two (n : ℕ) :
   · rw [pdFiltration_dividedPowers_two hn]
     exact Ideal.subset_span (Set.mem_singleton _)
 
-/-- Strict containment `(2) ^ 2 < F²((2))` in `ℤ_[2]`. -/
+/-- Strict containment $`(2)^2 < F^2((2))` in {lean}`ℤ_[2]`. -/
 theorem span_two_sq_lt_pdFiltration_two :
     (Ideal.span {(2 : ℤ_[2])}) ^ 2 < (dividedPowers 2).pdFiltration 2 := by
   have hle : (Ideal.span {(2 : ℤ_[2])}) ^ 2 ≤ (dividedPowers 2).pdFiltration 2 := by
@@ -143,23 +157,25 @@ section Filtration
 
 variable (p : ℕ) [hp : Fact p.Prime] (e : ℕ)
 
-/-- The divided power filtration of `ZMod.dividedPowers p e` is the image under `toZModPow e` of
-the divided power filtration of `PadicInt.dividedPowers p`. -/
+/-- The divided power filtration of {lean}`ZMod.dividedPowers p e` is the image under
+$`\operatorname{toZModPow}(e)` of the divided power filtration of {lean}`PadicInt.dividedPowers p`.
+-/
 theorem pdFiltration_dividedPowers (n : ℕ) :
     (ZMod.dividedPowers p e).pdFiltration n =
       ((PadicInt.dividedPowers p).pdFiltration n).map (PadicInt.toZModPow e) :=
   ((toZModPow_isDPMorphism p e).map_pdFiltration_eq (map_span_p_toZModPow p e) n).symm
 
-/-- Vanishing of the `n`-th divided power filtration step in `ZMod (p ^ e)` is equivalent to
-containment of the `n`-th filtration step in `Ideal.span {(p : ℤ_[p]) ^ e}`. -/
+/-- Vanishing of the {lean}`n`-th divided power filtration step in {lean}`ZMod (p ^ e)` is
+equivalent to containment of the {lean}`n`-th filtration step in
+{lean}`Ideal.span {(p : ℤ_[p]) ^ e}`. -/
 theorem pdFiltration_dividedPowers_eq_bot_iff (n : ℕ) :
     (ZMod.dividedPowers p e).pdFiltration n = ⊥ ↔
       (PadicInt.dividedPowers p).pdFiltration n ≤ Ideal.span {(p : ℤ_[p]) ^ e} := by
   rw [pdFiltration_dividedPowers p e n, Ideal.map_eq_bot_iff_le_ker (PadicInt.toZModPow e),
     PadicInt.ker_toZModPow e]
 
-/-- Whenever `(p - 1) * e ≤ (p - 2) * n`, the `n`-th divided power filtration step of
-`ZMod.dividedPowers p e` vanishes. -/
+/-- Whenever $`(p - 1) \cdot e \le (p - 2) \cdot n`, the {lean}`n`-th divided power filtration step
+of {lean}`ZMod.dividedPowers p e` vanishes. -/
 theorem pdFiltration_dividedPowers_eq_bot {n : ℕ} (h : (p - 1) * e ≤ (p - 2) * n) :
     (ZMod.dividedPowers p e).pdFiltration n = ⊥ :=
   (pdFiltration_dividedPowers_eq_bot_iff p e n).mpr (PadicInt.pdFiltration_le_span_pow p h)
@@ -168,8 +184,8 @@ end Filtration
 
 section PrimeTwoAndClassification
 
-/-- For every `e : ℕ` and `n ≠ 0`, the `n`-th divided power filtration step of
-`ZMod.dividedPowers 2 e` equals `Ideal.span {(2 : ZMod (2 ^ e))}`. -/
+/-- For every $`e : \mathbb{N}` and $`n \ne 0`, the {lean}`n`-th divided power filtration step of
+{lean}`ZMod.dividedPowers 2 e` equals {lean}`Ideal.span {(2 : ZMod (2 ^ e))}`. -/
 @[simp]
 theorem pdFiltration_dividedPowers_two {e n : ℕ} (hn : n ≠ 0) :
     (ZMod.dividedPowers 2 e).pdFiltration n = Ideal.span {(2 : ZMod (2 ^ e))} := by
@@ -177,7 +193,9 @@ theorem pdFiltration_dividedPowers_two {e n : ℕ} (hn : n ≠ 0) :
     Ideal.map_span, Set.image_singleton, map_ofNat]
 
 /-- Complete classification of PD-nilpotence for the canonical divided power structure on
-`(p) ⊂ ZMod (p ^ e)`: it is PD-nilpotent if and only if `p` is odd (`p ≠ 2`) or `e ≤ 1`. -/
+$`(p) \subset \operatorname{ZMod}(p^e)`: it is PD-nilpotent if and only if {lean}`p` is odd
+($`p \ne 2`) or $`e \le 1`.
+-/
 @[simp]
 theorem isPDNilpotent_dividedPowers_iff (p : ℕ) [hp : Fact p.Prime] (e : ℕ) :
     (ZMod.dividedPowers p e).IsPDNilpotent ↔ p ≠ 2 ∨ e ≤ 1 := by
@@ -197,8 +215,8 @@ theorem isPDNilpotent_dividedPowers_iff (p : ℕ) [hp : Fact p.Prime] (e : ℕ) 
       rw [Ideal.span_singleton_eq_bot, ZMod.natCast_eq_zero_iff]
       rcases Nat.le_one_iff_eq_zero_or_eq_one.mp he with rfl | rfl <;> simp
 
-/-- For every `e ≥ 2`, the canonical `2`-adic divided power structure on `(2) ⊂ ZMod (2 ^ e)` is
-not PD-nilpotent, even though `(2) ^ e = 0`. -/
+/-- For every $`e \ge 2`, the canonical $`2`-adic divided power structure on
+$`(2) \subset \operatorname{ZMod}(2^e)` is not PD-nilpotent, even though $`(2)^e = 0`. -/
 theorem not_isPDNilpotent_dividedPowers_two {e : ℕ} (he : 2 ≤ e) :
     ¬ (ZMod.dividedPowers 2 e).IsPDNilpotent := by
   rw [isPDNilpotent_dividedPowers_iff 2 e]

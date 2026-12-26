@@ -10,23 +10,26 @@ public import TauCeti.RingTheory.FormalGroup.Curve.Homothety
 public import Mathlib.Algebra.Group.Hom.End
 public import Mathlib.Algebra.Group.Idempotent
 
+set_option doc.verso true
+
 /-!
 # Elementary Cartier projectors on curves
 
-For a commutative formal group law `F`, when `n` is invertible in the coefficient ring,
-multiplication by `n` on the group of curves is an automorphism. The elementary Cartier projector
-`γ ↦ γ - V_n ([n]⁻¹ (f_n γ))` projects onto the kernel of `f_n`, along the image of `V_n`.
-It preserves coefficients below degree `n`. On the additive formal group law, and over a rational
-algebra on the formal logarithm, its effect is to delete precisely the degrees divisible by `n`.
+For a commutative formal group law $`F`, when $`n` is invertible in the coefficient ring,
+multiplication by $`n` on the group of curves is an automorphism. The elementary Cartier projector
+$`\gamma \mapsto \gamma - V_n([n]^{-1}(f_n(\gamma)))` projects onto the kernel of $`f_n`, along the
+image of $`V_n`. It preserves coefficients below degree $`n`. On the additive formal group law, and
+over a rational algebra on the formal logarithm, its effect is to delete precisely the degrees
+divisible by $`n`.
 
-These are the individual factors in Cartier's prime-to-`p` projection onto typical curves;
+These are the individual factors in Cartier's prime-to-$`p` projection onto typical curves;
 this file constructs individual factors, without taking an infinite product.
 
 ## References
 
-* P. Cartier, *Modules associés à un groupe formel commutatif. Courbes typiques*, C. R. Acad. Sci.
+* P. Cartier, _Modules associés à un groupe formel commutatif. Courbes typiques_, C. R. Acad. Sci.
   Paris Sér. A-B 265 (1967), A129–A132.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter III, §16.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter III, §16.
 -/
 
 public section
@@ -36,8 +39,8 @@ namespace FormalGroup
 variable {R S : Type*} [CommRing R] [CommRing S]
 variable (F : FormalGroup R) [F.IsComm]
 
-/-- The elementary Cartier projector `1 - V_n [n]⁻¹ f_n` on curves of a commutative formal
-group law, for `n` invertible in `R`. -/
+/-- The elementary Cartier projector $`1 - V_n [n]^{-1} f_n` on curves of a commutative formal
+group law, for {lean}`n` invertible in {lean}`R`. -/
 noncomputable def cartierProjectorCurve (n : ℕ) (hn : n ≠ 0) (hunit : IsUnit (n : R)) :
     F.Curve →+ F.Curve :=
   AddMonoidHom.id F.Curve -
@@ -58,7 +61,7 @@ theorem cartierProjectorCurve_one (hn : (1 : ℕ) ≠ 0) (hunit : IsUnit ((1 : �
   ext γ
   simp [cartierProjectorCurve_apply]
 
-/-- The image of the elementary Cartier projector is killed by `f_n`. -/
+/-- The image of the elementary Cartier projector is killed by $`f_n`. -/
 @[simp]
 theorem frobeniusCurve_cartierProjectorCurve (n : ℕ) (hn : n ≠ 0)
     (hunit : IsUnit (n : R)) (γ : F.Curve) :
@@ -78,7 +81,7 @@ theorem cartierProjectorCurve_eq_self (n : ℕ) (hn : n ≠ 0) (hunit : IsUnit (
     F.cartierProjectorCurve n hn hunit γ = γ := by
   simp [cartierProjectorCurve_apply, hγ]
 
-/-- The fixed curves of the elementary Cartier projector are exactly `ker f_n`. -/
+/-- The fixed curves of the elementary Cartier projector are exactly $`\ker f_n`. -/
 @[simp]
 theorem cartierProjectorCurve_eq_self_iff (n : ℕ) (hn : n ≠ 0)
     (hunit : IsUnit (n : R)) (γ : F.Curve) :
@@ -151,8 +154,8 @@ theorem frobeniusCurve_surjective_of_isUnit (n : ℕ) (hn : n ≠ 0)
   intro γ
   exact ⟨F.verschiebungCurve n hn ((F.nsmulCurveEquiv n hunit).symm γ), by simp⟩
 
-/-- A curve has a unique decomposition into a curve killed by `f_n` and a curve in the image
-of `V_n`. The second coordinate is the parameter of that Verschiebung. -/
+/-- A curve has a unique decomposition into a curve killed by $`f_n` and a curve in the image
+of $`V_n`. The second coordinate is the parameter of that Verschiebung. -/
 noncomputable def cartierCurveEquiv (n : ℕ) (hn : n ≠ 0) (hunit : IsUnit (n : R)) :
     F.Curve ≃+ (F.frobeniusCurve n hn).ker × F.Curve where
   toFun γ :=
@@ -207,7 +210,7 @@ theorem _root_.TauCeti.FormalGroupHom.mapCurve_cartierProjectorCurve
   simp only [cartierProjectorCurve_apply, map_sub, f.mapCurve_verschiebungCurve,
     F.map_nsmulCurveEquiv_symm f.mapCurve n hunit hunit, f.mapCurve_frobeniusCurve]
 
-/-- Projecting at index `n` leaves all coefficients of degree `< n` unchanged. -/
+/-- Projecting at index {lean}`n` leaves all coefficients of degree $`< n` unchanged. -/
 theorem coeff_cartierProjectorCurve_of_lt (n : ℕ) (hn : n ≠ 0)
     (hunit : IsUnit (n : R)) {k : ℕ} (hk : k < n) (γ : F.Curve) :
     PowerSeries.coeff k (F.cartierProjectorCurve n hn hunit γ).toPowerSeries =
@@ -216,8 +219,8 @@ theorem coeff_cartierProjectorCurve_of_lt (n : ℕ) (hn : n ≠ 0)
   exact Curve.coeff_add_eq_left_of_forall_lt_coeff_eq_zero _ _ hk
     (fun i hi ↦ F.coeff_verschiebungCurve_eq_zero_of_lt hn hi _)
 
-/-- The degree-`k` coefficient of `F.cartierProjectorCurve n hn hunit γ` depends only on the
-coefficients of `γ` in degrees `≤ k`. -/
+/-- The degree-{lean}`k` coefficient of {name}`cartierProjectorCurve` applied to $`\gamma` (at index
+{lean}`n`) depends only on the coefficients of $`\gamma` in degrees $`\le k`. -/
 theorem coeff_cartierProjectorCurve_congr {n k : ℕ} (hn : n ≠ 0) (hunit : IsUnit (n : R))
     {γ₁ γ₂ : F.Curve}
     (h : ∀ i ≤ k, PowerSeries.coeff i γ₁.toPowerSeries = PowerSeries.coeff i γ₂.toPowerSeries) :
@@ -267,7 +270,7 @@ theorem frobeniusCurve_cartierProjectorCurve_of_coprime {m n : ℕ} (hm : m ≠ 
     frobeniusCurve_verschiebungCurve_of_coprime F hm hn hcop,
     F.map_nsmulCurveEquiv_symm (F.frobeniusCurve m hm) n hunit hunit, hf]
 
-/-- Elementary Cartier projectors commute with Cartier's homothety operator `[r]`. -/
+/-- Elementary Cartier projectors commute with Cartier's homothety operator $`[r]`. -/
 theorem cartierProjectorCurve_homothetyCurve (r : R) (n : ℕ) (hn : n ≠ 0)
     (hunit : IsUnit (n : R)) (γ : F.Curve) :
     F.cartierProjectorCurve n hn hunit (F.homothetyCurve r γ) =
@@ -308,7 +311,7 @@ theorem coeff_toPowerSeries_cartierProjectorCurve_𝔾ₐ (n : ℕ) (hn : n ≠ 
   · rw [sub_zero]
 
 /-- The logarithm of a projected curve is obtained by subtracting the part supported in degrees
-divisible by `n`. -/
+divisible by {lean}`n`. -/
 theorem subst_cartierProjectorCurve_log [Algebra ℚ R] (n : ℕ) (hn : n ≠ 0)
     (hunit : IsUnit (n : R)) (γ : F.Curve) :
     PowerSeries.subst (F.cartierProjectorCurve n hn hunit γ).toPowerSeries F.log =

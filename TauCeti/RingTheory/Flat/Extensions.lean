@@ -9,27 +9,32 @@ public import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.Algebra.FiveLemma
 import Mathlib.LinearAlgebra.TensorProduct.Quotient
 import Mathlib.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of flat modules
 
-In a short exact sequence `0 → M → N → P → 0` of modules over a commutative ring, if `M` and
-`P` are flat, then `N` is flat. This allows flatness of a quotient to be established from
-simpler subquotients without requiring the ambient module to be flat. Likewise, if `N` and `P`
-are flat, then so is `M`: a submodule of a flat module with flat quotient is flat.
+In a short exact sequence $`0 \to M \to N \to P \to 0` of modules over a commutative ring, if $`M`
+and $`P` are flat, then $`N` is flat. This allows flatness of a quotient to be established from
+simpler subquotients without requiring the ambient module to be flat. Likewise, if $`N` and $`P` are
+flat, then so is $`M`: a submodule of a flat module with flat quotient is flat.
 
 ## Main results
 
-* `Function.Exact.flat_of_injective_of_surjective`: the middle term of a short exact sequence
-  with flat outer terms is flat.
-* `Module.Flat.of_exact_of_lTensor_quotient_injective`: for an exact pair `M → N → P → 0` with
-  `N` flat, the cokernel `P` is flat when `M → N` stays injective after tensoring with every
-  `R ⧸ I`.
-* `Module.Flat.of_surjective_of_ker_inf_smul_top_le`: the target of a surjection `f` from a flat
-  module is flat when `ker f ∩ I M ⊆ I (ker f)` for every finitely generated ideal `I`.
-* `Function.Exact.flat_left_of_injective_of_surjective`: the first term of a short exact
+* {forward}`Function.Exact.flat_of_injective_of_surjective`: the middle term of a short exact
+  sequence with flat outer terms is flat.
+* {forward}`Module.Flat.of_exact_of_lTensor_quotient_injective`: for an exact pair
+  $`M \to N \to P \to 0` with $`N` flat, the cokernel $`P` is flat when $`M \to N` stays injective
+  after tensoring with every $`R / I`.
+* {forward}`Module.Flat.of_surjective_of_ker_inf_smul_top_le`: the target of a surjection $`f` from
+  a flat module is flat when $`\ker f \cap I M \subseteq I (\ker f)` for every finitely generated
+  ideal $`I`.
+* {forward}`Function.Exact.flat_left_of_injective_of_surjective`: the first term of a short exact
   sequence whose other two terms are flat is flat.
-* `Submodule.flat_of_flat_quotient`: a submodule of a flat module with flat quotient is flat.
+* {forward}`Submodule.flat_of_flat_quotient`: a submodule of a flat module with flat quotient is
+  flat.
 -/
 
 public section
@@ -64,12 +69,13 @@ theorem Function.Exact.flat_of_injective_of_surjective
     (Module.Flat.rTensor_preserves_injective_linearMap i hi)
     (Module.Flat.rTensor_preserves_injective_linearMap i hi)
 
-/-- **A cokernel is flat when the presentation stays injective modulo ideals.** Let
-`f : M → N` and `g : N → P` be exact with `g` surjective and `N` flat over `R`. If
-`id ⊗ f : (R ⧸ I) ⊗[R] M → (R ⧸ I) ⊗[R] N` is injective for every finitely generated ideal `I`,
-then `P` is flat over `R`. In terms of `Tor`, the hypothesis kills the image of
-`Tor₁(R ⧸ I, P)` in `(R ⧸ I) ⊗[R] M`, and flatness of `N` makes `Tor₁(R ⧸ I, P) → (R ⧸ I) ⊗[R] M`
-injective. No flatness of `M` and no injectivity of `f` is needed. -/
+/-- *A cokernel is flat when the presentation stays injective modulo ideals.* Let $`f : M \to N` and
+$`g : N \to P` be exact with {lean}`g` surjective and {lean}`N` flat over {lean}`R`. If
+$`id \otimes f : (R / I) \otimes_{R} M \to (R / I) \otimes_{R} N` is injective for every finitely
+generated ideal $`I`, then {lean}`P` is flat over {lean}`R`. In terms of $`\operatorname{Tor}`, the
+hypothesis kills the image of $`\operatorname{Tor}_1(R / I, P)` in $`(R / I) \otimes_{R} M`, and
+flatness of {lean}`N` makes $`\operatorname{Tor}_1(R / I, P) \to (R / I) \otimes_{R} M` injective.
+No flatness of {lean}`M` and no injectivity of {lean}`f` is needed. -/
 theorem Module.Flat.of_exact_of_lTensor_quotient_injective [Module.Flat R N]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hexact : Function.Exact f g)
     (hg : Function.Surjective g)
@@ -84,10 +90,11 @@ theorem Module.Flat.of_exact_of_lTensor_quotient_injective [Module.Flat R N]
     ((LinearMap.lTensor_inj_iff_rTensor_inj _ _).mp (hf hI))
     (Module.Flat.lTensor_preserves_injective_linearMap _ I.injective_subtype)
 
-/-- **Flatness of a quotient by the intersection criterion.** Let `f : M → N` be surjective with
-`M` flat over `R`. If `ker f ∩ I M ⊆ I (ker f)` for every finitely generated ideal `I`, then `N`
-is flat over `R`. This is the converse of `LinearMap.ker_inf_smul_top_eq_smul_of_flat`: the
-quotient `(ker f ∩ I M) ⧸ I (ker f)` is `Tor₁(R ⧸ I, N)`. -/
+/-- *Flatness of a quotient by the intersection criterion.* Let $`f : M \to N` be surjective with
+{lean}`M` flat over {lean}`R`. If $`\ker f \cap I M \subseteq I (\ker f)` for every finitely
+generated ideal $`I`, then {lean}`N` is flat over {lean}`R`. This is the converse of
+{name (scope := "Mathlib.RingTheory.Smooth.Quotient")}`LinearMap.ker_inf_smul_top_eq_smul_of_flat`:
+the quotient $`(\ker f \cap I M) / I (\ker f)` is $`\operatorname{Tor}_1(R / I, N)`. -/
 theorem Module.Flat.of_surjective_of_ker_inf_smul_top_le [Module.Flat R M] (f : M →ₗ[R] N)
     (hf : Function.Surjective f)
     (h : ∀ ⦃I : Ideal R⦄, I.FG → LinearMap.ker f ⊓ I • ⊤ ≤ I • LinearMap.ker f) :

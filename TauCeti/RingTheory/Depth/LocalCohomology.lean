@@ -20,31 +20,33 @@ set_option doc.verso true
 # Local cohomology and depth
 
 Let $`R` be a Noetherian ring, $`I` an ideal of $`R` and $`M` a finite $`R`-module. The local
-cohomology module $`H^i_I(M)`, the value at $`M` of {name}`localCohomology` $`I` $`i` vanishes for every $`i` smaller than the
-depth $`\operatorname{depth}_I(M)` of $`M` with respect to $`I` (Stacks, Lemma 47.11.1 (0AVZ), first part). For
-instance, over a Noetherian local ring $`(A, \mathfrak{m})` of depth at least $`3`, the modules
-$`H^1_{\mathfrak{m}}(A)` and $`H^2_{\mathfrak{m}}(A)` vanish; this is the hypothesis through which
-depth enters the full faithfulness of restricting finite étale covers of a punctured spectrum to a
-hypersurface section (Stacks, Lemmas 58.19.6 (0BM6) and 58.19.7 (0BLJ)).
+cohomology module $`H^i_I(M)`, the value at $`M` of {name}`localCohomology` $`I` $`i` vanishes for
+every $`i` smaller than the depth $`\operatorname{depth}_I(M)` of $`M` with respect to $`I` (Stacks,
+Lemma 47.11.1 (0AVZ), first part). For instance, over a Noetherian local ring $`(A, \mathfrak{m})`
+of depth at least $`3`, the modules $`H^1_{\mathfrak{m}}(A)` and $`H^2_{\mathfrak{m}}(A)` vanish;
+this is the hypothesis through which depth enters the full faithfulness of restricting finite étale
+covers of a punctured spectrum to a hypersurface section (Stacks, Lemmas 58.19.6 (0BM6) and 58.19.7
+(0BLJ)).
 
 Mathlib defines $`H^i_I(M)` as the colimit of the $`R`-modules $`\operatorname{Ext}^i(R / I^n, M)`,
-while $`\operatorname{depth}_I(M)` is defined by the vanishing of the groups $`\operatorname{Ext} (R / I) M i`; both
-are Mathlib's derived-category $`\operatorname{Ext}`. So it suffices to show that each
-$`\operatorname{Ext} (R / I^n) M i` vanishes for $`i < \operatorname{depth}_I(M)`
-({name}`localCohomology.isZero_obj_of_forall_subsingleton_ext`). This follows from the Rees theorem
-{name}`ModuleCat.exists_isRegular_tfae`: below the $`I`-depth of $`M`,
-$`\operatorname{Ext}(N, M, i)` vanishes for every finite module $`N` supported in $`V(I)`.
+while $`\operatorname{depth}_I(M)` is defined by the vanishing of the groups
+$`\operatorname{Ext} (R / I) M i`; both are Mathlib's derived-category $`\operatorname{Ext}`. So it
+suffices to show that each $`\operatorname{Ext} (R / I^n) M i` vanishes for
+$`i < \operatorname{depth}_I(M)` ({name}`localCohomology.isZero_obj_of_forall_subsingleton_ext`).
+This follows from the Rees theorem {name}`ModuleCat.exists_isRegular_tfae`: below the $`I`-depth of
+$`M`, $`\operatorname{Ext}(N, M, i)` vanishes for every finite module $`N` supported in $`V(I)`.
 Equivalently, $`\operatorname{depth}_I(M) \le \operatorname{depth}_N(M)` for such $`N`
 ({name}`ModuleCat.depth_le_depth_of_support_subset` in {module}`TauCeti.RingTheory.Depth.Basic`),
 which also holds when $`I M = M`, as then $`N` and $`M` have comaximal annihilators.
 
-In degree zero the converse holds over any commutative ring. A nonzero element killed by a
-power of $`I` yields a nonzero element killed by $`I` itself, and the latter identifies with a
-nonzero linear map from $`R / I`. Thus $`H^0_I(M) \ne 0` exactly when $`\operatorname{depth}_I(M) = 0`.
+In degree zero the converse holds over any commutative ring. A nonzero element killed by a power of
+$`I` yields a nonzero element killed by $`I` itself, and the latter identifies with a nonzero linear
+map from $`R / I`. Thus $`H^0_I(M) \ne 0` exactly when $`\operatorname{depth}_I(M) = 0`.
 
 ## Main results
 
-* {forward}`localCohomology.isZero_obj_of_lt_depth`: $`H^i_I(M) = 0` for $`i < \operatorname{depth}_I(M)`.
+* {forward}`localCohomology.isZero_obj_of_lt_depth`: $`H^i_I(M) = 0` for
+  $`i < \operatorname{depth}_I(M)`.
 * {forward}`localCohomology.not_isZero_obj_zero_iff_depth_eq_zero`: $`H^0_I(M) \ne 0` exactly at
   depth zero.
 

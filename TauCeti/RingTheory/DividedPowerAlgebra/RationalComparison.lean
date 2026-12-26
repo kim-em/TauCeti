@@ -15,17 +15,19 @@ import Mathlib.RingTheory.DividedPowers.RatAlgebra
 import TauCeti.Data.Nat.Factorial.NatCast
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Powers
 
+set_option doc.verso true
+
 /-!
 # Rational comparison of divided and symmetric powers
 
-Over a commutative `ℚ`-algebra, the divided-power algebra is isomorphic to the symmetric
-algebra, with `dp R n m` corresponding to `ι(m)^n / n!`. The comparison preserves degree,
-commutes with scalar extension, and identifies Roby's homogeneous tensor map with unnormalized
-symmetrization. The equivalence from invariant tensors to the symmetric power sends a tensor to
-its quotient divided by `n!`; its inverse is full symmetrization.
+Over a commutative $`\mathbb{Q}`-algebra, the divided-power algebra is isomorphic to the symmetric
+algebra, with $`\operatorname{dp}(R, n, m)` corresponding to $`\iota(m)^n / n!`. The comparison
+preserves degree, commutes with scalar extension, and identifies Roby's homogeneous tensor map with
+unnormalized symmetrization. The equivalence from invariant tensors to the symmetric power sends a
+tensor to its quotient divided by $`n!`; its inverse is full symmetrization.
 
 The normalization is the one in Kings–Loeffler–Zerbes,
-*Rankin–Eisenstein classes and explicit reciprocity laws*, §2.2, Remark 2.2.1.
+_Rankin–Eisenstein classes and explicit reciprocity laws_, §2.2, Remark 2.2.1.
 The constructions use Mathlib's rational divided powers and Tau Ceti's Roby comparison.
 -/
 
@@ -37,8 +39,8 @@ namespace TauCeti
 
 open _root_.DividedPowerAlgebra
 
-/-- The lift of the degree-one embedding to the symmetric algebra sends the `n`th power
-of a generator to `n!` times its divided power. -/
+/-- The lift of the degree-one embedding to the symmetric algebra sends the {lean}`n`th power
+of a generator to $`n!` times its divided power. -/
 theorem symmetricAlgebraLift_embed_ι_pow {R M : Type*} [CommSemiring R] [AddCommMonoid M]
     [Module R M] (n : ℕ) (m : M) :
     SymmetricAlgebra.lift (embed R M) (SymmetricAlgebra.ι R M m ^ n) =
@@ -65,7 +67,7 @@ private theorem toSymmetricAlgebraAux_dp (n : ℕ) (m : M) :
     map_natCast]
 
 /-- Over a rational algebra, the divided-power algebra is the symmetric algebra, with
-`dp R n m` corresponding to `ι(m)^n / n!`. -/
+$`\operatorname{dp}(R, n, m)` corresponding to $`\iota(m)^n / n!`. -/
 noncomputable def dividedPowerAlgebraEquivSymmetricAlgebra :
     DividedPowerAlgebra R M ≃ₐ[R] SymmetricAlgebra R M :=
   AlgEquiv.ofAlgHom toSymmetricAlgebraAux (SymmetricAlgebra.lift (embed R M))
@@ -235,8 +237,8 @@ theorem baseChangeHomogeneousEquiv_comp_baseChange_dividedPowerEquivSymmetricPow
     (s ⊗ₜ[R] SymmetricPower.toSymmetricAlgebra R M n x)
   simpa [coe_baseChangeHomogeneousEquiv_apply, ← SymmetricPower.coe_equivHomogeneous_apply] using h
 
-/-- Over a rational algebra, the degree-`n` part is spanned by the individual divided powers
-of degree `n`. -/
+/-- Over a rational algebra, the degree-{lean}`n` part is spanned by the individual divided powers
+of degree {lean}`n`. -/
 theorem span_range_dp_eq_homogeneousSubmodule (n : ℕ) :
     Submodule.span R (Set.range (dp R n : M → DividedPowerAlgebra R M)) =
       homogeneousSubmodule n := by

@@ -7,26 +7,29 @@ module
 
 public import TauCeti.RingTheory.FormalGroup.Deformation.Basic
 import TauCeti.RingTheory.PowerSeries.Coordinate.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked special fibres of formal group deformations
 
-A marked lift consists of a commutative formal group law over `A` and an isomorphism
-from its reduction along `π : A →+* k` to a fixed law `F₀`. We encode the marking by
-its formal coordinate, with the equation that transporting the reduced law gives `F₀`.
-Changing coordinates over `A` also changes the marking by the inverse reduced coordinate.
-The resulting orbit set is `MarkedFormalGroupDeformation π F₀`.
+A marked lift consists of a commutative formal group law over $`A` and an isomorphism
+from its reduction along $`\pi \colon A \to k` to a fixed law $`F_0`. We encode the marking by
+its formal coordinate, with the equation that transporting the reduced law gives $`F_0`.
+Changing coordinates over $`A` also changes the marking by the inverse reduced coordinate.
+The resulting orbit set is $`\operatorname{MarkedFormalGroupDeformation}(\pi, F_0)`.
 
-If coordinates lift along `π`, every marked deformation has a representative whose
-special fibre equals `F₀` and whose marking is the identity. The equivalence
-`FormalGroupDeformation.markedEquiv` identifies the fixed-special-fibre and marked
-conventions, naturally under coefficient extension. In particular it applies to
-surjective local coefficient maps, including residue maps. No completeness or height
-hypothesis is needed for this comparison.
+If coordinates lift along $`\pi`, every marked deformation has a representative whose special fibre
+equals $`F_0` and whose marking is the identity. The equivalence
+{forward (full := TauCeti.FormalGroupDeformation.markedEquiv)}`FormalGroupDeformation.markedEquiv`
+identifies the fixed-special-fibre and marked conventions, naturally under coefficient extension. In
+particular it applies to surjective local coefficient maps, including residue maps. No completeness
+or height hypothesis is needed for this comparison.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups*,
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_,
   Bull. Soc. Math. France 94 (1966).
 -/
 
@@ -38,8 +41,8 @@ namespace TauCeti
 
 variable {A B C k : Type*} [CommRing A] [CommRing B] [CommRing C] [CommRing k]
 
-/-- A commutative lift with a specified special-fibre isomorphism to `F₀`, encoded by
-its coordinate. The marking is directed from the reduced law to `F₀`. -/
+/-- A commutative lift with a specified special-fibre isomorphism to {lean}`F₀`, encoded by
+its coordinate. The marking is directed from the reduced law to {lean}`F₀`. -/
 @[ext]
 structure MarkedFormalGroupLift (π : A →+* k) (F₀ : FormalGroup k) where
   /-- The law before reduction. -/
@@ -136,7 +139,7 @@ instance : MulAction (FormalCoordinate A) (MarkedFormalGroupLift π F₀) where
   mul_smul φ ψ F := MarkedFormalGroupLift.ext (mul_smul φ ψ F.formalGroup)
     (by simp [mul_assoc])
 
-/-- Extend coefficients without changing the specified marking over `k`. -/
+/-- Extend coefficients without changing the specified marking over {lean}`k`. -/
 def map (F : MarkedFormalGroupLift π F₀) (f : A →+* B) (hf : ρ.comp f = π) :
     MarkedFormalGroupLift ρ F₀ where
   formalGroup := F.formalGroup.map f
@@ -204,7 +207,7 @@ theorem ofLift_map (F : FormalGroupLift π F₀) (f : A →+* B) (hf : ρ.comp f
 
 end MarkedFormalGroupLift
 
-/-- Marked lifts modulo all coordinate changes over `A`, each acting on the law and
+/-- Marked lifts modulo all coordinate changes over {lean}`A`, each acting on the law and
 precomposing the marking with the inverse reduced coordinate. -/
 abbrev MarkedFormalGroupDeformation (π : A →+* k) (F₀ : FormalGroup k) :=
   MulAction.orbitRel.Quotient (FormalCoordinate A) (MarkedFormalGroupLift π F₀)

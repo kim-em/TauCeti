@@ -10,87 +10,105 @@ public import TauCeti.RingTheory.TensorProduct.IsBaseChange
 public import TauCeti.RingTheory.TensorProduct.Maps
 
 import TauCeti.RingTheory.Flat.Amitsur.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective faithfully flat descent for algebras
 
-Let `S` be an `R`-algebra. A descent datum on an `S`-algebra `B` relative to `R → S` is recorded
-as an `S`-algebra map `θ : B → S ⊗[R] B` (the *coaction*) which is a section of the
-multiplication map `S ⊗[R] B → B` and satisfies the coassociativity condition
-`(id ⊗ θ) ∘ θ = (id ⊗ (1 ⊗ ·)) ∘ θ` in `S ⊗[R] (S ⊗[R] B)`.
+Let $`S` be an $`R`-algebra. A descent datum on an $`S`-algebra $`B` relative to $`R \to S` is
+recorded as an $`S`-algebra map $`\theta : B \to S \otimes_{R} B` (the _coaction_) which is a
+section of the multiplication map $`S \otimes_{R} B \to B` and satisfies the coassociativity
+condition $`(id \otimes \theta) \circ \theta = (id \otimes (1 \otimes \cdot)) \circ \theta` in
+$`S \otimes_{R} (S \otimes_{R} B)`.
 
 The definitions of descent data and their morphisms, and the equivalence with classical gluing
-data below, allow commutative semirings `R` and `S` and a possibly noncommutative semiring `B`.
+data below, allow commutative semirings $`R` and $`S` and a possibly noncommutative semiring $`B`.
 The flatness and effectivity results assume rings.
 
 The coaction formulation is equivalent to the classical isomorphism-plus-cocycle formulation
-`TauCeti.Algebra.IsoDescentDatum`: an isomorphism of `S ⊗[R] S`-algebras
-`φ : B ⊗[R] S ≅ S ⊗[R] B` with `φ₁₃ = φ₂₃ ∘ φ₁₂` on `B ⊗[R] S ⊗[R] S`. The equivalence
-`TauCeti.Algebra.DescentDatum.equivIsoDescentDatum` is given by `θ b = φ (b ⊗ 1)` and
-`φ (b ⊗ t) = θ b * (1 ⊗ t)`. The cocycle condition corresponds to coassociativity, while the
-counit equation (the normalisation of `φ` along the diagonal) is not imposed on `φ`: it follows
-from the cocycle condition and the invertibility of `φ`. For commutative `B`, `B ⊗[R] S` and
-`S ⊗[R] B` are the coordinate rings of the two pullbacks of `Spec B` along the projections
-`Spec (S ⊗[R] S) → Spec S`, so `IsoDescentDatum` is the usual scheme-theoretic descent datum on
-an affine scheme over `Spec S`, and the equivalence makes the results below available for it.
+{forward}`TauCeti.Algebra.IsoDescentDatum`: an isomorphism of $`S \otimes_{R} S`-algebras
+$`\varphi : B \otimes_{R} S \cong S \otimes_{R} B` with
+$`\varphi_{13} = \varphi_{23} \circ \varphi_{12}` on $`B \otimes_{R} S \otimes_{R} S`. The
+equivalence {forward}`TauCeti.Algebra.DescentDatum.equivIsoDescentDatum` is given by
+$`\theta b = \varphi (b \otimes 1)` and $`\varphi(b \otimes t) = \theta(b) \cdot (1 \otimes t)`. The
+cocycle condition corresponds to coassociativity, while the counit equation (the normalisation of
+$`\varphi` along the diagonal) is not imposed on $`\varphi`: it follows from the cocycle condition
+and the invertibility of $`\varphi`. For commutative $`B`, $`B \otimes_{R} S` and $`S \otimes_{R} B`
+are the coordinate rings of the two pullbacks of $`\operatorname{Spec} B` along the projections
+$`\operatorname{Spec} (S \otimes_{R} S) \to \operatorname{Spec} S`, so
+{forward (full := TauCeti.Algebra.IsoDescentDatum)}`IsoDescentDatum` is the usual scheme-theoretic
+descent datum on an affine scheme over $`\operatorname{Spec} S`, and the equivalence makes the
+results below available for it.
 
 Forgetting the multiplication, a descent datum is in particular a coalgebra for the comonad
-`S ⊗[R] -` on `S`-modules (the module form of descent, behind Mathlib's
-`comonadicExtendScalars`); the algebra structure adds the requirement that the coaction be an
-`S`-algebra map.
+$`S \otimes_{R} -` on $`S`-modules (the module form of descent, behind Mathlib's comonadicity result
+for extension of scalars); the algebra structure adds the requirement that the coaction be an
+$`S`-algebra map.
 
-Since `Spec` is an anti-equivalence between commutative `R`-algebras and affine schemes over
-`Spec R`, the results below are effective descent for affine schemes along a faithfully flat
-morphism `Spec S → Spec R` of affine schemes (the scheme-theoretic statements are in
-`TauCeti.AlgebraicGeometry.Descent.Affine`):
+Since $`\operatorname{Spec}` is an anti-equivalence between commutative $`R`-algebras and affine
+schemes over $`\operatorname{Spec} R`, the results below are effective descent for affine schemes
+along a faithfully flat morphism $`\operatorname{Spec} S \to \operatorname{Spec} R` of affine
+schemes (the scheme-theoretic statements are in
+{module -checked}`TauCeti.AlgebraicGeometry.Descent.Affine`):
 
-* `TauCeti.Algebra.DescentDatum.baseChangeEquiv` (effectivity): if `S` is flat over `R`, the
-  descended algebra `D.descended = {b | θ b = 1 ⊗ b}` satisfies `S ⊗[R] D.descended ≃ B`, and
-  `coaction_baseChangeEquiv` identifies `θ` with the canonical datum on `S ⊗[R] D.descended`.
-* `TauCeti.Algebra.DescentDatum.toBaseChangeDescended`: the inverse of `baseChangeEquiv` as a
-  morphism from `D` to the canonical descent datum on `S ⊗[R] D.descended`.
-* `TauCeti.Algebra.DescentDatum.descended_baseChange`: if `S` is faithfully flat over `R`, the
-  canonical datum on `S ⊗[R] A` descends to (the image of) `A`.
-* `TauCeti.Algebra.DescentDatum.equivDescended` (uniqueness): if `S` is faithfully flat over `R`,
-  every `R`-algebra `A` with `S ⊗[R] A ≃ B` compatibly with the descent data is isomorphic to
-  `D.descended`.
+* {forward}`TauCeti.Algebra.DescentDatum.baseChangeEquiv` (effectivity): if $`S` is flat over $`R`,
+  the descended algebra $`\operatorname{descended}(D) = \{b \mid \theta(b) = 1 \otimes b\}`
+  satisfies $`S \otimes_{R} \operatorname{descended}(D) \simeq B`, and
+  {forward (full := TauCeti.Algebra.DescentDatum.coaction_baseChangeEquiv)}`coaction_baseChangeEquiv`
+  identifies $`\theta` with the canonical datum on $`S \otimes_{R} \operatorname{descended}(D)`.
+* {forward}`TauCeti.Algebra.DescentDatum.toBaseChangeDescended`: the inverse of
+  {forward (full := TauCeti.Algebra.DescentDatum.baseChangeEquiv)}`baseChangeEquiv` as a morphism
+  from $`D` to the canonical descent datum on $`S \otimes_{R} \operatorname{descended}(D)`.
+* {forward}`TauCeti.Algebra.DescentDatum.descended_baseChange`: if $`S` is faithfully flat over
+  $`R`, the canonical datum on $`S \otimes_{R} A` descends to (the image of) $`A`.
+* {forward}`TauCeti.Algebra.DescentDatum.equivDescended` (uniqueness): if $`S` is faithfully flat
+  over $`R`, every $`R`-algebra $`A` with $`S \otimes_{R} A \simeq B` compatibly with the descent
+  data is isomorphic to {forward}`TauCeti.Algebra.DescentDatum.descended` of $`D`.
 
-Morphisms of descent data (`TauCeti.Algebra.DescentDatum.Hom`, `S`-algebra maps intertwining the
-coactions) descend as well. Together with effectivity, this says that `A ↦ baseChange R S A` from
-`R`-algebras to algebras with descent data is fully faithful and essentially surjective when `S`
-is faithfully flat over `R`:
+Morphisms of descent data ({forward}`TauCeti.Algebra.DescentDatum.Hom`, $`S`-algebra maps
+intertwining the coactions) descend as well. Together with effectivity, this says that
+$`A \mapsto \operatorname{baseChange}(R, S, A)` from $`R`-algebras to algebras with descent data is
+fully faithful and essentially surjective when $`S` is faithfully flat over $`R`:
 
-* `TauCeti.Algebra.DescentDatum.homEquiv` (descent of morphisms): if `S` is flat over `R`,
-  morphisms of descent data `D → D'` correspond to `R`-algebra maps
-  `D.descended → D'.descended`, compatibly with identities and composition (`Hom.descend_id`,
-  `Hom.descend_comp`) and with `baseChangeEquiv` (`Hom.toAlgHom_baseChangeEquiv`).
-* `TauCeti.Algebra.DescentDatum.baseChangeHomEquiv` (full faithfulness): if `S` is faithfully
-  flat over `R`, the `R`-algebra maps `A → A'` are exactly the morphisms between the canonical
-  descent data on `S ⊗[R] A` and `S ⊗[R] A'`.
+* {forward}`TauCeti.Algebra.DescentDatum.homEquiv` (descent of morphisms): if $`S` is flat over
+  $`R`, morphisms of descent data $`D \to D'` correspond to $`R`-algebra maps
+  $`\operatorname{descended}(D) \to \operatorname{descended}(D')`, compatibly with identities and
+  composition ({forward (full := TauCeti.Algebra.DescentDatum.Hom.descend_id)}`Hom.descend_id`,
+  {forward (full := TauCeti.Algebra.DescentDatum.Hom.descend_comp)}`Hom.descend_comp`) and with
+  {forward (full := TauCeti.Algebra.DescentDatum.baseChangeEquiv)}`baseChangeEquiv`
+  ({forward (full := TauCeti.Algebra.DescentDatum.Hom.toAlgHom_baseChangeEquiv)}`Hom.toAlgHom_baseChangeEquiv`).
+* {forward}`TauCeti.Algebra.DescentDatum.baseChangeHomEquiv` (full faithfulness): if $`S` is
+  faithfully flat over $`R`, the $`R`-algebra maps $`A \to A'` are exactly the morphisms between the
+  canonical descent data on $`S \otimes_{R} A` and $`S \otimes_{R} A'`.
 
-Forming the descended algebra commutes with arbitrary base change `R → R'`:
+Forming the descended algebra commutes with arbitrary base change $`R \to R'`:
 
-* `TauCeti.Algebra.DescentDatum.exact_lTensor_descended_val` and
-  `lTensor_descended_val_injective`: if `S` is faithfully flat over `R`, then
-  `M ⊗[R] D.descended → M ⊗[R] B ⇉ M ⊗[R] (S ⊗[R] B)` is an equalizer for every `R`-module `M`.
-* `TauCeti.Algebra.DescentDatum.tensorDescendedEquiv`: if `S` is faithfully flat over `R` and a
-  descent datum `D'` on `B'` relative to `R' → S'` is the base change of `D` along `R → R'`
-  (that is, `S' = R' ⊗[R] S` and `B' = R' ⊗[R] B` compatibly with the coactions), then
-  `R' ⊗[R] D.descended ≃ D'.descended`. This is the compatibility on overlaps needed to glue
-  the descents over the affine opens of a non-affine base.
+* {forward}`TauCeti.Algebra.DescentDatum.exact_lTensor_descended_val` and
+  {forward (full := TauCeti.Algebra.DescentDatum.lTensor_descended_val_injective)}`lTensor_descended_val_injective`:
+  if $`S` is faithfully flat over $`R`, then
+  $`M \otimes_{R} \operatorname{descended}(D) \to M \otimes_{R} B \rightrightarrows M \otimes_{R} (S \otimes_{R} B)`
+  is an equalizer for every $`R`-module $`M`.
+* {forward}`TauCeti.Algebra.DescentDatum.tensorDescendedEquiv`: if $`S` is faithfully flat over $`R`
+  and a descent datum $`D'` on $`B'` relative to $`R' \to S'` is the base change of $`D` along
+  $`R \to R'` (that is, $`S' = R' \otimes_{R} S` and $`B' = R' \otimes_{R} B` compatibly with the
+  coactions), then
+  $`R' \otimes_{R} \operatorname{descended}(D) \simeq \operatorname{descended}(D')`. This is the
+  compatibility on overlaps needed to glue the descents over the affine opens of a non-affine base.
 
 The faithfully flat input is the exactness of the Amitsur sequence
-`M → S ⊗[R] M ⇉ S ⊗[R] (S ⊗[R] M)` for an arbitrary `R`-module `M`
-(`Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one`), which generalises Mathlib's
-`Algebra.IsEffective.of_faithfullyFlat` (the case `M = R`, after identifying `S ⊗[R] R` with
-`S`).
+$`M \to S \otimes_{R} M \rightrightarrows S \otimes_{R} (S \otimes_{R} M)` for an arbitrary
+$`R`-module $`M` ({name}`Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one`), which generalises
+Mathlib's {name}`Algebra.IsEffective.of_faithfullyFlat` (the case $`M = R`, after identifying
+$`S \otimes_{R} R` with $`S`).
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII,
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII,
   Théorème 2.1 (effective descent for affine morphisms along faithfully flat quasi-compact
   morphisms).
-* The Stacks Project, Chapter *Descent*, Section *Descent for modules* (the Amitsur complex
+* The Stacks Project, Chapter _Descent_, Section _Descent for modules_ (the Amitsur complex
   argument used here, and the isomorphism-plus-cocycle definition of a descent datum).
 -/
 
@@ -107,18 +125,23 @@ section Semiring
 variable (R S B : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
   [Semiring B] [Algebra R B] [Algebra S B] [IsScalarTower R S B]
 
-/-- A descent datum on the `S`-algebra `B` relative to `R → S`, in coalgebra form: an
-`S`-algebra map `coaction : B → S ⊗[R] B` (where `S` acts on the left factor) which is a section
-of the multiplication map `s ⊗ b ↦ s • b` and is coassociative. In terms of the classical
-gluing isomorphism `φ : B ⊗[R] S ≅ S ⊗[R] B` one has `coaction b = φ (b ⊗ 1)`;
-`counit_coaction` is the normalisation of `φ` and `coassoc` is the cocycle condition. -/
+/-- A descent datum on the {lean}`S`-algebra {lean}`B` relative to $`R \to S`, in coalgebra form: an
+{lean}`S`-algebra map {forward (full := TauCeti.Algebra.DescentDatum.coaction)}`coaction`
+$`: B \to S \otimes_{R} B` (where {lean}`S` acts on the left factor) which is a section of the
+multiplication map $`s \otimes b \mapsto s \cdot b` and is coassociative. In terms of the classical
+gluing isomorphism $`\varphi : B \otimes_{R} S \cong S \otimes_{R} B` one has
+$`\operatorname{coaction}(b) = \varphi(b \otimes 1)`;
+{forward (full := TauCeti.Algebra.DescentDatum.counit_coaction)}`counit_coaction` is the
+normalisation of $`\varphi` and {forward (full := TauCeti.Algebra.DescentDatum.coassoc)}`coassoc` is
+the cocycle condition. -/
 @[ext]
 structure DescentDatum where
-  /-- The coaction `B → S ⊗[R] B`, linear over `S` acting on the left factor. -/
+  /-- The coaction $`B \to S \otimes_{R} B`, linear over {lean}`S` acting on the left factor. -/
   coaction : B →ₐ[S] S ⊗[R] B
-  /-- The coaction is a section of the multiplication map `S ⊗[R] B → B`. -/
+  /-- The coaction is a section of the multiplication map $`S \otimes_{R} B \to B`. -/
   counit_coaction (b : B) : Algebra.TensorProduct.mulLeft (coaction b) = b
-  /-- The cocycle condition: `(id ⊗ θ) ∘ θ = (id ⊗ (1 ⊗ ·)) ∘ θ`. -/
+  /-- The cocycle condition:
+  $`(id \otimes \theta) \circ \theta = (id \otimes (1 \otimes \cdot)) \circ \theta`. -/
   coassoc (b : B) :
     Algebra.TensorProduct.map (AlgHom.id R S) (coaction.restrictScalars R) (coaction b) =
       Algebra.TensorProduct.map (AlgHom.id R S) Algebra.TensorProduct.includeRight (coaction b)
@@ -133,8 +156,8 @@ variable {R S B} (D : DescentDatum R S B)
 theorem coaction_injective : Function.Injective D.coaction :=
   Function.LeftInverse.injective D.counit_coaction
 
-/-- The algebra descended from a descent datum: the `R`-subalgebra of elements `b` with
-`coaction b = 1 ⊗ b`. -/
+/-- The algebra descended from a descent datum: the {lean}`R`-subalgebra of elements $`b` with
+$`\operatorname{coaction}(b) = 1 \otimes b`. -/
 def descended : Subalgebra R B :=
   AlgHom.equalizer (D.coaction.restrictScalars R) Algebra.TensorProduct.includeRight
 
@@ -142,7 +165,7 @@ def descended : Subalgebra R B :=
 theorem mem_descended_iff {b : B} : b ∈ D.descended ↔ D.coaction b = 1 ⊗ₜ b :=
   Iff.rfl
 
-/-- The comparison map `S ⊗[R] D.descended → B`, `s ⊗ a ↦ s • a`. -/
+/-- The comparison map {lean}`S ⊗[R] D.descended → B`, $`s \otimes a \mapsto s \cdot a`. -/
 private noncomputable def baseChangeHom : S ⊗[R] D.descended →ₐ[S] B :=
   AlgHom.liftEquiv R S D.descended B D.descended.val
 
@@ -158,7 +181,8 @@ private theorem coaction_baseChangeHom (x : S ⊗[R] D.descended) :
   | add x y hx hy => simp [hx, hy]
 
 variable (R S) in
-/-- The canonical descent datum on `S ⊗[R] A`, with coaction `s ⊗ a ↦ s ⊗ (1 ⊗ a)`. -/
+/-- The canonical descent datum on $`S \otimes_{R} A`, with coaction
+$`s \otimes a \mapsto s \otimes (1 \otimes a)`. -/
 noncomputable def baseChange (A : Type*) [Semiring A] [Algebra R A] :
     DescentDatum R S (S ⊗[R] A) where
   coaction := Algebra.TensorProduct.map (AlgHom.id S S) Algebra.TensorProduct.includeRight
@@ -209,8 +233,9 @@ private theorem baseChangeHom_bijective [Module.Flat R S] :
       AlgHom.lTensor_toLinearMap_apply, D.coassoc, sub_self]
   exact ⟨x, D.coaction_injective (by rw [hθ, hx])⟩
 
-/-- **Effectivity of flat descent for algebras.** If `S` is flat over `R`, every descent datum
-on `B` is effective: the descended algebra base changes back to `B`, via `s ⊗ a ↦ s • a`. -/
+/-- *Effectivity of flat descent for algebras.* If {lean}`S` is flat over {lean}`R`, every descent
+datum on {lean}`B` is effective: the descended algebra base changes back to {lean}`B`, via
+$`s \otimes a \mapsto s \cdot a`. -/
 noncomputable def baseChangeEquiv [Module.Flat R S] : S ⊗[R] D.descended ≃ₐ[S] B :=
   AlgEquiv.ofBijective D.baseChangeHom D.baseChangeHom_bijective
 
@@ -219,16 +244,18 @@ theorem baseChangeEquiv_tmul [Module.Flat R S] (s : S) (a : D.descended) :
     D.baseChangeEquiv (s ⊗ₜ a) = s • (a : B) := by
   simp [baseChangeEquiv, baseChangeHom, Algebra.smul_def]
 
-/-- `baseChangeEquiv` is compatible with the descent data: the coaction of `D` sends
-`s • a`, for `a` in the descended algebra, to `s ⊗ a`. Equivalently, `baseChangeEquiv`
-carries the canonical descent datum `s ⊗ a ↦ s ⊗ (1 ⊗ a)` on `S ⊗[R] D.descended` to `D`. -/
+/-- {name}`baseChangeEquiv` is compatible with the descent data: the coaction of {lean}`D` sends
+$`s \cdot a`, for $`a` in the descended algebra, to $`s \otimes a`. Equivalently,
+{name}`baseChangeEquiv` carries the canonical descent datum
+$`s \otimes a \mapsto s \otimes (1 \otimes a)` on {lean}`S ⊗[R] D.descended` to {lean}`D`. -/
 theorem coaction_baseChangeEquiv [Module.Flat R S] (x : S ⊗[R] D.descended) :
     D.coaction (D.baseChangeEquiv x) =
       Algebra.TensorProduct.map (AlgHom.id R S) D.descended.val x :=
   D.coaction_baseChangeHom x
 
-/-- If `S` is faithfully flat over `R`, the canonical descent datum on `S ⊗[R] A` descends to
-the image of `A`, i.e. the elements of the form `1 ⊗ a`. -/
+/-- If {lean}`S` is faithfully flat over {lean}`R`, the canonical descent datum on
+$`S \otimes_{R} A` descends to the image of {lean}`A`, i.e. the elements of the form $`1 \otimes a`.
+-/
 theorem descended_baseChange [Module.FaithfullyFlat R S] (A : Type*) [Ring A] [Algebra R A] :
     (baseChange R S A).descended = (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A).range
     := by
@@ -241,10 +268,11 @@ theorem descended_baseChange [Module.FaithfullyFlat R S] (A : Type*) [Ring A] [A
   simpa [Amitsur.d₀_def, eq_comm] using
     Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one S A x
 
-/-- **Uniqueness of descent.** If `S` is faithfully flat over `R`, `A` is an `R`-algebra and
-`e : S ⊗[R] A ≃ B` is an `S`-algebra isomorphism carrying `1 ⊗ A` into the descended algebra
-(equivalently, carrying the canonical descent datum on `S ⊗[R] A` to `D`), then
-`a ↦ e (1 ⊗ a)` is an isomorphism of `A` onto `D.descended`. -/
+/-- *Uniqueness of descent.* If {lean}`S` is faithfully flat over {lean}`R`, {lean}`A` is an
+{lean}`R`-algebra and $`e : S \otimes_{R} A \simeq B` is an {lean}`S`-algebra isomorphism carrying
+$`1 \otimes A` into the descended algebra (equivalently, carrying the canonical descent datum on
+$`S \otimes_{R} A` to {lean}`D`), then $`a \mapsto e (1 \otimes a)` is an isomorphism of {lean}`A`
+onto {lean}`D.descended`. -/
 noncomputable def equivDescended [Module.FaithfullyFlat R S] {A : Type*} [Ring A] [Algebra R A]
     (e : S ⊗[R] A ≃ₐ[S] B) (he : ∀ a : A, e (1 ⊗ₜ a) ∈ D.descended) : A ≃ₐ[R] D.descended :=
   AlgEquiv.ofBijective
@@ -300,8 +328,8 @@ theorem baseChangeEquiv_comp_includeRight [Module.Flat R S] :
   change D.baseChangeEquiv (1 ⊗ₜ a) = (a : B)
   rw [← D.baseChangeEquiv_symm_coe, AlgEquiv.apply_symm_apply]
 
-/-- If `S` is flat over `R`, the inclusion of the descended algebra exhibits `B` as its base
-change along `R → S`. -/
+/-- If {lean}`S` is flat over {lean}`R`, the inclusion of the descended algebra exhibits {lean}`B`
+as its base change along $`R \to S`. -/
 theorem isBaseChange_descended_val [Module.Flat R S] :
     IsBaseChange S (D.descended.val.toLinearMap : D.descended →ₗ[R] B) :=
   IsBaseChange.of_equiv D.baseChangeEquiv.toLinearEquiv fun a ↦ by simp
@@ -326,11 +354,12 @@ section Hom
 variable {B' B'' : Type*} [Semiring B'] [Algebra R B'] [Algebra S B'] [IsScalarTower R S B']
   [Semiring B''] [Algebra R B''] [Algebra S B''] [IsScalarTower R S B'']
 
-/-- A morphism of descent data from `D` on `B` to `D'` on `B'`: an `S`-algebra map `f : B → B'`
-intertwining the coactions, `θ' ∘ f = (id ⊗ f) ∘ θ`. -/
+/-- A morphism of descent data from {lean}`D` on {lean}`B` to {lean}`D'` on {lean}`B'`: an
+{lean}`S`-algebra map $`f : B \to B'` intertwining the coactions,
+$`\theta' \circ f = (id \otimes f) \circ \theta`. -/
 @[ext]
 structure Hom (D : DescentDatum R S B) (D' : DescentDatum R S B') where
-  /-- The underlying `S`-algebra map. -/
+  /-- The underlying {lean}`S`-algebra map. -/
   toAlgHom : B →ₐ[S] B'
   /-- The map intertwines the coactions. -/
   coaction_toAlgHom (b : B) : D'.coaction (toAlgHom b) =
@@ -402,8 +431,8 @@ section BaseChange
 
 variable {A A' : Type*} [Semiring A] [Algebra R A] [Semiring A'] [Algebra R A']
 
-/-- The morphism of canonical descent data `S ⊗[R] A → S ⊗[R] A'` induced by an `R`-algebra map
-`A → A'`. -/
+/-- The morphism of canonical descent data $`S \otimes_{R} A \to S \otimes_{R} A'` induced by an
+{lean}`R`-algebra map $`A \to A'`. -/
 noncomputable def Hom.baseChange (f : A →ₐ[R] A') :
     Hom (DescentDatum.baseChange R S A) (DescentDatum.baseChange R S A') where
   toAlgHom := Algebra.TensorProduct.map (AlgHom.id S S) f
@@ -441,8 +470,8 @@ namespace Hom
 
 variable {D : DescentDatum R S B} {D' : DescentDatum R S B'} {D'' : DescentDatum R S B''}
 
-/-- Under the effectivity isomorphisms `baseChangeEquiv`, a morphism of descent data is the base
-change of the induced morphism of descended algebras. -/
+/-- Under the effectivity isomorphisms {name}`baseChangeEquiv`, a morphism of descent data is the
+base change of the induced morphism of descended algebras. -/
 theorem toAlgHom_baseChangeEquiv [Module.Flat R S] (f : Hom D D') (x : S ⊗[R] D.descended) :
     f.toAlgHom (D.baseChangeEquiv x) =
       D'.baseChangeEquiv (Algebra.TensorProduct.map (AlgHom.id R S) f.descend x) := by
@@ -457,7 +486,8 @@ private theorem descend_injective [Module.Flat R S] :
   obtain ⟨x, rfl⟩ := D.baseChangeEquiv.surjective b
   rw [toAlgHom_baseChangeEquiv, toAlgHom_baseChangeEquiv, h]
 
-/-- The base change of a morphism of descended algebras, transported along `baseChangeEquiv`. -/
+/-- The base change of a morphism of descended algebras, transported along {name}`baseChangeEquiv`.
+-/
 private noncomputable def ofDescend [Module.Flat R S] (φ : D.descended →ₐ[R] D'.descended) :
     Hom D D' where
   toAlgHom := (D'.baseChangeEquiv.toAlgHom.comp (Algebra.TensorProduct.map (AlgHom.id S S) φ)).comp
@@ -479,8 +509,8 @@ private theorem descend_ofDescend [Module.Flat R S] (φ : D.descended →ₐ[R] 
 
 end Hom
 
-/-- **Descent of morphisms.** If `S` is flat over `R`, morphisms of descent data correspond to
-morphisms of the descended algebras. -/
+/-- *Descent of morphisms.* If {lean}`S` is flat over {lean}`R`, morphisms of descent data
+correspond to morphisms of the descended algebras. -/
 noncomputable def homEquiv [Module.Flat R S] (D : DescentDatum R S B) (D' : DescentDatum R S B') :
     Hom D D' ≃ (D.descended →ₐ[R] D'.descended) where
   toFun := Hom.descend
@@ -499,8 +529,8 @@ section BaseChange
 
 variable {A A' : Type*} [Ring A] [Algebra R A] [Ring A'] [Algebra R A']
 
-/-- The isomorphism of `A` with the algebra descended from the canonical descent datum on
-`S ⊗[R] A`, for `S` faithfully flat over `R`. -/
+/-- The isomorphism of {lean}`A` with the algebra descended from the canonical descent datum on
+$`S \otimes_{R} A`, for {lean}`S` faithfully flat over {lean}`R`. -/
 private noncomputable def equivDescendedBaseChange [Module.FaithfullyFlat R S] :
     A ≃ₐ[R] (DescentDatum.baseChange R S A).descended :=
   (DescentDatum.baseChange R S A).equivDescended AlgEquiv.refl fun a ↦ by simp
@@ -509,9 +539,9 @@ private theorem coe_equivDescendedBaseChange_apply [Module.FaithfullyFlat R S] (
     (equivDescendedBaseChange (R := R) (S := S) a : S ⊗[R] A) = 1 ⊗ₜ a :=
   (rfl)
 
-/-- **Full faithfulness of base change.** If `S` is faithfully flat over `R`, the
-`R`-algebra maps `A → A'` are exactly the morphisms between the canonical descent data on
-`S ⊗[R] A` and `S ⊗[R] A'`, via `f ↦ id ⊗ f`. -/
+/-- *Full faithfulness of base change.* If {lean}`S` is faithfully flat over {lean}`R`, the
+{lean}`R`-algebra maps $`A \to A'` are exactly the morphisms between the canonical descent data on
+$`S \otimes_{R} A` and $`S \otimes_{R} A'`, via $`f \mapsto id \otimes f`. -/
 noncomputable def baseChangeHomEquiv [Module.FaithfullyFlat R S] :
     (A →ₐ[R] A') ≃ Hom (DescentDatum.baseChange R S A) (DescentDatum.baseChange R S A') :=
   Equiv.ofBijective Hom.baseChange <| by
@@ -534,8 +564,8 @@ theorem baseChangeHomEquiv_apply [Module.FaithfullyFlat R S] (f : A →ₐ[R] A'
     baseChangeHomEquiv (S := S) f = Hom.baseChange f :=
   (rfl)
 
-/-- The `R`-algebra map descended from a morphism `h` of canonical descent data is characterised
-by `1 ⊗ (baseChangeHomEquiv.symm h a) = h (1 ⊗ a)`. -/
+/-- The {lean}`R`-algebra map descended from a morphism {lean}`h` of canonical descent data is
+characterised by {lean}`(1 : S) ⊗ₜ[R] (baseChangeHomEquiv.symm h a) = h.toAlgHom (1 ⊗ₜ a)`. -/
 theorem tmul_baseChangeHomEquiv_symm_apply [Module.FaithfullyFlat R S]
     (h : Hom (DescentDatum.baseChange R S A) (DescentDatum.baseChange R S A')) (a : A) :
     (1 : S) ⊗ₜ[R] baseChangeHomEquiv.symm h a = h.toAlgHom (1 ⊗ₜ a) := by
@@ -545,8 +575,8 @@ theorem tmul_baseChangeHomEquiv_symm_apply [Module.FaithfullyFlat R S]
 
 end BaseChange
 
-/-- The effectivity isomorphism `baseChangeEquiv`, inverted, as a morphism of descent data from
-`D` to the canonical descent datum on `S ⊗[R] D.descended`. -/
+/-- The effectivity isomorphism {name}`baseChangeEquiv`, inverted, as a morphism of descent data
+from {lean}`D` to the canonical descent datum on {lean}`S ⊗[R] D.descended`. -/
 noncomputable def toBaseChangeDescended [Module.Flat R S] (D : DescentDatum R S B) :
     Hom D (baseChange R S D.descended) where
   toAlgHom := D.baseChangeEquiv.symm
@@ -567,21 +597,23 @@ variable (D : DescentDatum R S B)
 
 /-! ### Change of the base ring
 
-If `S` is faithfully flat over `R`, the equalizer `D.descended → B ⇉ S ⊗[R] B` stays an equalizer
-after tensoring with any `R`-module. Hence forming the descended algebra commutes with arbitrary
-base change `R → R'`. -/
+If $`S` is faithfully flat over $`R`, the equalizer
+$`\operatorname{descended}(D) \to B \rightrightarrows S \otimes_{R} B` stays an equalizer after
+tensoring with any $`R`-module. Hence forming the descended algebra commutes with arbitrary base
+change $`R \to R'`. -/
 
 section ChangeOfBase
 
-/-- The isomorphism `S ⊗[R] (M ⊗[R] D.descended) ≃ M ⊗[R] B`, `s ⊗ m ⊗ a ↦ m ⊗ s • a`. -/
+/-- The isomorphism {lean}`S ⊗[R] (M ⊗[R] D.descended) ≃ M ⊗[R] B`,
+$`s \otimes m \otimes a \mapsto m \otimes s \cdot a`. -/
 private noncomputable def leftCommBaseChangeEquiv [Module.Flat R S] (M : Type*) [AddCommGroup M]
     [Module R M] :
     S ⊗[R] (M ⊗[R] D.descended) ≃ₗ[R] M ⊗[R] B :=
   TensorProduct.leftComm R S M D.descended ≪≫ₗ
     (D.baseChangeEquiv.toLinearEquiv.restrictScalars R).lTensor M
 
-/-- The isomorphism `S ⊗[R] (S ⊗[R] (M ⊗[R] D.descended)) ≃ M ⊗[R] (S ⊗[R] B)`,
-`s ⊗ t ⊗ m ⊗ a ↦ m ⊗ s ⊗ t • a`. -/
+/-- The isomorphism {lean}`S ⊗[R] (S ⊗[R] (M ⊗[R] D.descended)) ≃ M ⊗[R] (S ⊗[R] B)`,
+$`s \otimes t \otimes m \otimes a \mapsto m \otimes s \otimes t \cdot a`. -/
 private noncomputable def leftCommBaseChangeEquiv₂ [Module.Flat R S] (M : Type*) [AddCommGroup M]
     [Module R M] :
     S ⊗[R] (S ⊗[R] (M ⊗[R] D.descended)) ≃ₗ[R] M ⊗[R] (S ⊗[R] B) :=
@@ -590,8 +622,8 @@ private noncomputable def leftCommBaseChangeEquiv₂ [Module.Flat R S] (M : Type
 
 variable (M : Type*) [AddCommGroup M] [Module R M]
 
-/-- Under `leftCommBaseChangeEquiv`, the inclusion `M ⊗ D.descended → M ⊗ B` is the first map
-`x ↦ 1 ⊗ x` of the Amitsur complex of `M ⊗ D.descended`. -/
+/-- Under {name}`leftCommBaseChangeEquiv`, the inclusion {lean}`M ⊗[R] D.descended →ₗ[R] M ⊗[R] B`
+is the first map $`x \mapsto 1 \otimes x` of the Amitsur complex of {lean}`M ⊗[R] D.descended`. -/
 private theorem lTensor_descended_val_eq [Module.Flat R S] :
     D.descended.val.toLinearMap.lTensor M =
       (D.leftCommBaseChangeEquiv M).toLinearMap ∘ₗ
@@ -599,17 +631,18 @@ private theorem lTensor_descended_val_eq [Module.Flat R S] :
   ext m a
   simp [leftCommBaseChangeEquiv]
 
-/-- If `S` is faithfully flat over `R`, the inclusion `D.descended → B` is universally
-injective: it stays injective after tensoring with any `R`-module `M`. -/
+/-- If {lean}`S` is faithfully flat over {lean}`R`, the inclusion {lean}`D.descended → B` is
+universally injective: it stays injective after tensoring with any {lean}`R`-module {lean}`M`. -/
 theorem lTensor_descended_val_injective [Module.FaithfullyFlat R S] :
     Function.Injective (D.descended.val.toLinearMap.lTensor M) := by
   rw [lTensor_descended_val_eq, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     EquivLike.comp_injective]
   exact Module.FaithfullyFlat.tensorProduct_mk_injective _
 
-/-- **The descended algebra is a universal equalizer.** If `S` is faithfully flat over `R`, then
-for every `R`-module `M` the sequence `M ⊗ D.descended → M ⊗ B → M ⊗ (S ⊗ B)`, whose second map
-is `m ⊗ b ↦ m ⊗ (θ b - 1 ⊗ b)`, is exact. -/
+/-- *The descended algebra is a universal equalizer.* If {lean}`S` is faithfully flat over
+{lean}`R`, then for every {lean}`R`-module {lean}`M` the sequence
+$`M \otimes \operatorname{descended}(D) \to M \otimes B \to M \otimes (S \otimes B)`, whose second
+map is $`m \otimes b \mapsto m \otimes (\theta b - 1 \otimes b)`, is exact. -/
 theorem exact_lTensor_descended_val [Module.FaithfullyFlat R S] :
     Function.Exact (D.descended.val.toLinearMap.lTensor M)
       (((D.coaction.restrictScalars R).toLinearMap -
@@ -642,7 +675,8 @@ private theorem mem_descended_of_coaction_comp (a : D.descended) : ψ a ∈ D'.d
   have ha : D.coaction a = 1 ⊗ₜ (a : B) := a.property
   simp [hθ, ha]
 
-/-- The comparison map `R' ⊗[R] D.descended → D'.descended`, `r ⊗ a ↦ r • ψ a`. -/
+/-- The comparison map {lean}`R' ⊗[R] D.descended → D'.descended`,
+$`r \otimes a \mapsto r \cdot \psi a`. -/
 private noncomputable def tensorDescendedHom : R' ⊗[R] D.descended →ₐ[R'] D'.descended :=
   (AlgHom.liftEquiv R R' D.descended B' (ψ.comp D.descended.val)).codRestrict
     D'.descended fun x ↦ by
@@ -660,8 +694,8 @@ private theorem coe_tensorDescendedHom (hψ : IsBaseChange R' (ψ.toLinearMap : 
   | add x y hx hy => simp only [map_add, Subalgebra.coe_add, hx, hy]
 
 include hθ in
-/-- Under the identification `R' ⊗[R] (S ⊗[R] B) ≃ S' ⊗[R'] B'`, the base change of the
-equalizer pair of `D` becomes the equalizer pair of `D'`. -/
+/-- Under the identification $`R' \otimes_{R} (S \otimes_{R} B) \simeq S' \otimes_{R'} B'`, the base
+change of the equalizer pair of {lean}`D` becomes the equalizer pair of {lean}`D'`. -/
 private theorem equiv_lTensor_coaction_sub (hφ : IsBaseChange R' φ.toLinearMap)
     (hψ : IsBaseChange R' (ψ.toLinearMap : B →ₗ[R] B')) (y : R' ⊗[R] B) :
     (hφ.tensorProduct hψ).equiv (((D.coaction.restrictScalars R).toLinearMap -
@@ -691,11 +725,13 @@ private theorem tensorDescendedHom_bijective [Module.FaithfullyFlat R S]
       exact x'.property
   exact ⟨z, Subtype.ext ((D.coe_tensorDescendedHom hθ hψ z).trans hy')⟩
 
-/-- **Descent commutes with base change.** Let `S` be faithfully flat over `R`, let `R → R'` be
-any ring map, and let `D'` be a descent datum on `B'` relative to `R' → S'`. Suppose that
-`φ : S → S'` and `ψ : B → B'` exhibit `S'` and `B'` as the base changes `R' ⊗[R] S` and
-`R' ⊗[R] B`, and that `ψ` intertwines the coactions, `θ' ∘ ψ = (φ ⊗ ψ) ∘ θ`. Then
-`r ⊗ a ↦ r • ψ a` is an isomorphism `R' ⊗[R] D.descended ≃ D'.descended`. -/
+/-- *Descent commutes with base change.* Let {lean}`S` be faithfully flat over {lean}`R`, let
+$`R \to R'` be any ring map, and let {lean}`D'` be a descent datum on {lean}`B'` relative to
+$`R' \to S'`. Suppose that $`\varphi : S \to S'` and $`\psi : B \to B'` exhibit {lean}`S'` and
+{lean}`B'` as the base changes $`R' \otimes_{R} S` and $`R' \otimes_{R} B`, and that {lean}`ψ`
+intertwines the coactions, $`\theta' \circ \psi = (\varphi \otimes \psi) \circ \theta`. Then
+$`r \otimes a \mapsto r \cdot \psi a` is an isomorphism {lean}`R' ⊗[R] D.descended ≃ D'.descended`.
+-/
 noncomputable def tensorDescendedEquiv [Module.FaithfullyFlat R S]
     (hφ : IsBaseChange R' φ.toLinearMap) (hψ : IsBaseChange R' (ψ.toLinearMap : B →ₗ[R] B')) :
     R' ⊗[R] D.descended ≃ₐ[R'] D'.descended :=
@@ -721,23 +757,32 @@ variable (R S B : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
 
 /-! ### The classical form of a descent datum -/
 
-/-- A descent datum on the `S`-algebra `B` relative to `R → S`, in the classical form of a
-gluing isomorphism between the two pullbacks of `B` to `S ⊗[R] S`: an isomorphism
-`iso : B ⊗[R] S ≃ S ⊗[R] B` of `S ⊗[R] S`-algebras satisfying the cocycle condition
-`φ₁₃ = φ₂₃ ∘ φ₁₂` of `S ⊗[R] S ⊗[R] S`-algebra maps `B ⊗[R] S ⊗[R] S → S ⊗[R] S ⊗[R] B`.
-Linearity over `S ⊗[R] S` is recorded as linearity over the left copy of `S` (acting on `B`,
-respectively on the left factor) together with `iso_one_tmul` for the right copy.
-No normalisation of `iso` along the diagonal is imposed: it follows from the cocycle condition
-(see `toDescentDatum`). -/
+/-- A descent datum on the {lean}`S`-algebra {lean}`B` relative to $`R \to S`, in the classical form
+of a gluing isomorphism between the two pullbacks of {lean}`B` to $`S \otimes_{R} S`: an isomorphism
+{forward (full := TauCeti.Algebra.IsoDescentDatum.iso)}`iso`
+$`: B \otimes_{R} S \simeq S \otimes_{R} B` of $`S \otimes_{R} S`-algebras satisfying the cocycle
+condition $`\varphi_{13} = \varphi_{23} \circ \varphi_{12}` of
+$`S \otimes_{R} S \otimes_{R} S`-algebra maps
+$`B \otimes_{R} S \otimes_{R} S \to S \otimes_{R} S \otimes_{R} B`. Linearity over
+$`S \otimes_{R} S` is recorded as linearity over the left copy of {lean}`S` (acting on {lean}`B`,
+respectively on the left factor) together with
+{forward (full := TauCeti.Algebra.IsoDescentDatum.iso_one_tmul)}`iso_one_tmul` for the right copy.
+No normalisation of {forward (full := TauCeti.Algebra.IsoDescentDatum.iso)}`iso` along the diagonal
+is imposed: it follows from the cocycle condition (see
+{forward (full := TauCeti.Algebra.IsoDescentDatum.toDescentDatum)}`toDescentDatum`). -/
 @[ext]
 structure IsoDescentDatum where
-  /-- The gluing isomorphism `B ⊗[R] S ≃ S ⊗[R] B`. -/
+  /-- The gluing isomorphism $`B \otimes_{R} S \simeq S \otimes_{R} B`. -/
   iso : B ⊗[R] S ≃ₐ[S] S ⊗[R] B
-  /-- `iso` is linear for the right copy of `S`, which acts on the right factor of `B ⊗[R] S`
-  and through `algebraMap S B` on the right factor of `S ⊗[R] B`. -/
+  /-- {name (full := TauCeti.Algebra.IsoDescentDatum.iso)}`iso` is linear for the right copy of
+  {lean}`S`, which acts on the right factor of $`B \otimes_{R} S` and through {lean}`algebraMap S B`
+  on the right factor of $`S \otimes_{R} B`. -/
   iso_one_tmul (t : S) : iso (1 ⊗ₜ t) = 1 ⊗ₜ algebraMap S B t
-  /-- The cocycle condition `φ₂₃ ∘ φ₁₂ = φ₁₃`, where `φ₁₂ = iso ⊗ id`, `φ₂₃ = id ⊗ iso` and
-  `φ₁₃` applies `iso` to the first and third factors, leaving the middle one in place. -/
+  /-- The cocycle condition $`\varphi_{23} \circ \varphi_{12} = \varphi_{13}`, where
+  $`\varphi_{12} = \operatorname{iso} \otimes \operatorname{id}`,
+  $`\varphi_{23} = \operatorname{id} \otimes \operatorname{iso}` and $`\varphi_{13}` applies
+  {name (full := TauCeti.Algebra.IsoDescentDatum.iso)}`iso` to the first and third factors, leaving
+  the middle one in place. -/
   cocycle (x : B ⊗[R] S ⊗[R] S) :
     Algebra.TensorProduct.map (AlgHom.id R S) ((iso : B ⊗[R] S →ₐ[S] S ⊗[R] B).restrictScalars R)
         (Algebra.TensorProduct.assoc R R R S B S
@@ -755,8 +800,9 @@ variable {R S B}
 
 attribute [simp] iso_one_tmul
 
-/-- The gluing isomorphism is determined by its values on `B ⊗ 1`: by linearity for the right
-copy of `S`, `iso (b ⊗ t) = iso (b ⊗ 1) * (1 ⊗ t)`. -/
+/-- The gluing isomorphism is determined by its values on $`B \otimes 1`: by linearity for the right
+copy of {lean}`S`,
+$`\operatorname{iso}(b \otimes t) = \operatorname{iso}(b \otimes 1) \cdot (1 \otimes t)`. -/
 theorem iso_tmul (E : IsoDescentDatum R S B) (b : B) (t : S) :
     E.iso (b ⊗ₜ t) = E.iso (b ⊗ₜ 1) * 1 ⊗ₜ algebraMap S B t := by
   rw [← E.iso_one_tmul, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
@@ -771,7 +817,8 @@ open _root_.Algebra.TensorProduct
 
 variable (D : DescentDatum R S B)
 
-/-- The gluing map `B ⊗[R] S → S ⊗[R] B`, `b ⊗ t ↦ coaction b * (1 ⊗ t)`. -/
+/-- The gluing map $`B \otimes_{R} S \to S \otimes_{R} B`,
+$`b \otimes t \mapsto \operatorname{coaction}(b) \cdot (1 \otimes t)`. -/
 private noncomputable def isoHom : B ⊗[R] S →ₐ[S] S ⊗[R] B :=
   Algebra.TensorProduct.lift D.coaction
     (Algebra.TensorProduct.includeRight.comp (IsScalarTower.toAlgHom R S B))
@@ -782,8 +829,9 @@ private theorem isoHom_tmul (b : B) (t : S) :
   rw [isoHom, Algebra.TensorProduct.lift_tmul]
   rfl
 
-/-- The inverse gluing map `S ⊗[R] B → B ⊗[R] S`, `s ⊗ b ↦ (s ⊗ 1) * τ (coaction b)`, where
-`τ` swaps the two factors. -/
+/-- The inverse gluing map $`S \otimes_{R} B \to B \otimes_{R} S`,
+$`s \otimes b \mapsto (s \otimes 1) \cdot \tau(\operatorname{coaction}(b))`, where $`\tau` swaps the
+two factors. -/
 private noncomputable def isoInv : S ⊗[R] B →ₐ[S] B ⊗[R] S :=
   AlgHom.liftEquiv R S B (B ⊗[R] S)
     ((Algebra.TensorProduct.comm R S B).toAlgHom.comp (D.coaction.restrictScalars R))
@@ -851,7 +899,7 @@ private theorem isoInv_isoHom (x : B ⊗[R] S) : D.isoInv (D.isoHom x) = x := by
     simpa [isoHom_tmul, ← Algebra.TensorProduct.one_def] using h1
   · simp [isoHom_tmul, isoInv_tmul, Algebra.TensorProduct.algebraMap_apply]
 
-/-- The gluing isomorphism `B ⊗[R] S ≃ S ⊗[R] B` of a descent datum. -/
+/-- The gluing isomorphism $`B \otimes_{R} S \simeq S \otimes_{R} B` of a descent datum. -/
 private noncomputable def isoEquiv : B ⊗[R] S ≃ₐ[S] S ⊗[R] B :=
   AlgEquiv.ofAlgHom D.isoHom D.isoInv (AlgHom.ext D.isoHom_isoInv) (AlgHom.ext D.isoInv_isoHom)
 
@@ -860,7 +908,7 @@ private theorem isoEquiv_tmul (b : B) (t : S) :
   D.isoHom_tmul b t
 
 /-- The classical form of a descent datum: the gluing isomorphism
-`b ⊗ t ↦ coaction b * (1 ⊗ t)`. -/
+$`b \otimes t \mapsto \operatorname{coaction}(b) \cdot (1 \otimes t)`. -/
 noncomputable def toIsoDescentDatum : IsoDescentDatum R S B where
   iso := D.isoEquiv
   iso_one_tmul t := by simp [isoEquiv_tmul]
@@ -916,9 +964,10 @@ private theorem coassoc (b : B) :
     AlgHom.restrictScalars_apply, AlgEquiv.coe_toAlgHom, AlgHom.id_apply] at h
   rwa [map_assoc_tmul_one, map_assoc_tmul_one, Algebra.TensorProduct.comm_comp_includeLeft] at h
 
-/-- **Normalisation of a descent datum along the diagonal.** The composite
-`B → B ⊗[R] S → S ⊗[R] B → B`, `b ↦ μ (iso (b ⊗ 1))` with `μ` the multiplication map, is the
-identity. This is a consequence of the cocycle condition and the invertibility of `iso`. -/
+/-- *Normalisation of a descent datum along the diagonal.* The composite
+$`B \to B \otimes_{R} S \to S \otimes_{R} B \to B`,
+$`b \mapsto \mu(\operatorname{iso}(b \otimes 1))` with $`\mu` the multiplication map, is the
+identity. This is a consequence of the cocycle condition and the invertibility of {name}`iso`. -/
 private theorem mulLeft_iso_tmul_one (b : B) : mulLeft (E.iso (b ⊗ₜ 1)) = b := by
   set c : B →ₐ[S] B := mulLeft.comp
     ((E.iso : B ⊗[R] S →ₐ[S] S ⊗[R] B).comp Algebra.TensorProduct.includeLeft) with hc
@@ -938,7 +987,8 @@ private theorem mulLeft_iso_tmul_one (b : B) : mulLeft (E.iso (b ⊗ₜ 1)) = b 
   obtain ⟨a, rfl⟩ := hsurj b
   simpa [hc] using hidem a
 
-/-- The coaction form of a classical descent datum: `coaction b = iso (b ⊗ 1)`. -/
+/-- The coaction form of a classical descent datum:
+$`\operatorname{coaction}(b) = \operatorname{iso}(b \otimes 1)`. -/
 noncomputable def toDescentDatum : DescentDatum R S B where
   coaction := (E.iso : B ⊗[R] S →ₐ[S] S ⊗[R] B).comp Algebra.TensorProduct.includeLeft
   counit_coaction := E.mulLeft_iso_tmul_one
@@ -956,8 +1006,8 @@ variable {R S B}
 
 variable (R S B) in
 /-- Descent data in coalgebra form and in the classical form of a gluing isomorphism with the
-cocycle condition are equivalent: `coaction b = iso (b ⊗ 1)` and
-`iso (b ⊗ t) = coaction b * (1 ⊗ t)`. -/
+cocycle condition are equivalent: $`\operatorname{coaction}(b) = \operatorname{iso}(b \otimes 1)`
+and $`\operatorname{iso}(b \otimes t) = \operatorname{coaction}(b) \cdot (1 \otimes t)`. -/
 noncomputable def equivIsoDescentDatum : DescentDatum R S B ≃ IsoDescentDatum R S B where
   toFun := toIsoDescentDatum
   invFun := IsoDescentDatum.toDescentDatum

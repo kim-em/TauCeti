@@ -9,52 +9,62 @@ public import Mathlib.RingTheory.AdicCompletion.LocalRing
 public import Mathlib.RingTheory.TensorProduct.Quotient
 public import TauCeti.RingTheory.Etale.AdicCompletion
 public import TauCeti.RingTheory.Etale.Deformation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion of a marked étale deformation
 
-Let `I` be a finitely generated ideal of `B` and `L` a marked étale deformation of a
-`B ⧸ I`-algebra `D`: an étale `B`-algebra `E` with a marking `(B ⧸ I) ⊗[B] E ≃ D`. The completion
-`Ê = lim E ⧸ Iⁿ E` of `E` (`TauCeti.EtaleDeformation.completion`) is complete and separated for
-`I Ê`, and `Ê ⧸ Iⁿ Ê ≃ E ⧸ Iⁿ E` for every `n` (`AdicCompletion.quotientMapPowAlgEquiv`, for the
-ideal `I E` of `E`). In particular `Ê` inherits a marking `(B ⧸ I) ⊗[B] Ê ≃ D`
-(`TauCeti.EtaleDeformation.completionMarking`), restricting to the marking of `E`.
+Let $`I` be a finitely generated ideal of $`B` and $`L` a marked étale deformation of a
+$`B / I`-algebra $`D`: an étale $`B`-algebra $`E` with a marking $`(B / I) \otimes_{B} E \simeq D`.
+The completion $`\hat{E} = \lim E / I^n E` of $`E` ({forward}`TauCeti.EtaleDeformation.completion`)
+is complete and separated for $`I \hat{E}`, and $`\hat{E} / I^n \hat{E} \simeq E / I^n E` for every
+$`n` ({name}`AdicCompletion.quotientMapPowAlgEquiv`, for the ideal $`I E` of $`E`). In particular
+{forward_lean}`Ê` inherits a marking $`(B / I) \otimes_{B} \hat{E} \simeq D`
+({forward}`TauCeti.EtaleDeformation.completionMarking`), restricting to the marking of $`E`.
 
-The lift `E` is not determined by `D`, but its completion is. For every `B`-algebra `C` complete and
-separated for `I C`, reduction modulo `I`, transported along the marking, identifies `B`-algebra
-maps `Ê → C` with `B ⧸ I`-algebra maps `D → (B ⧸ I) ⊗[B] C`
-(`TauCeti.EtaleDeformation.completionHomEquiv`). Consequently every map `D → D'` lifts uniquely to
-a map of completions compatible with the markings (`TauCeti.EtaleDeformation.completionMap`),
-functorially, and two marked étale deformations of the same algebra have canonically isomorphic
-completions (`TauCeti.EtaleDeformation.completionCongr`).
+The lift $`E` is not determined by $`D`, but its completion is. For every $`B`-algebra $`C` complete
+and separated for $`I C`, reduction modulo $`I`, transported along the marking, identifies
+$`B`-algebra maps {forward_lean}`Ê → C` with $`B / I`-algebra maps $`D \to (B / I) \otimes_{B} C`
+({forward}`TauCeti.EtaleDeformation.completionHomEquiv`). Consequently every map $`D \to D'` lifts
+uniquely to a map of completions compatible with the markings
+({forward}`TauCeti.EtaleDeformation.completionMap`), functorially, and two marked étale deformations
+of the same algebra have canonically isomorphic completions
+({forward}`TauCeti.EtaleDeformation.completionCongr`).
 
 ## Main definitions
 
-* `TauCeti.EtaleDeformation.completion`: the completion of the lift at the extension of `I`.
-* `TauCeti.EtaleDeformation.completionMarking`: the marking of the completion.
-* `TauCeti.EtaleDeformation.completionHomEquiv`: maps from the completion into a complete
-  algebra `C` are the maps from `D` into the reduction of `C`.
-* `TauCeti.EtaleDeformation.completionMap`: the map of completions lifting a map of reductions.
-* `TauCeti.EtaleDeformation.completionCongr`: the isomorphism of completions lifting an
+* {forward}`TauCeti.EtaleDeformation.completion`: the completion of the lift at the extension of
+  $`I`.
+* {forward}`TauCeti.EtaleDeformation.completionMarking`: the marking of the completion.
+* {forward}`TauCeti.EtaleDeformation.completionHomEquiv`: maps from the completion into a complete
+  algebra $`C` are the maps from $`D` into the reduction of $`C`.
+* {forward}`TauCeti.EtaleDeformation.completionMap`: the map of completions lifting a map of
+  reductions.
+* {forward}`TauCeti.EtaleDeformation.completionCongr`: the isomorphism of completions lifting an
   isomorphism of reductions.
 
 ## Main results
 
-* `TauCeti.EtaleDeformation.isAdicComplete_completion`: the completion is complete and separated.
-* `TauCeti.EtaleDeformation.reduceMap_toAlgHom_completion`: the completion map `E → Ê` reduces to
-  the identity of `D`.
-* `TauCeti.EtaleDeformation.completionHomEquiv_apply`: the bijection `completionHomEquiv` is
-  reduction, transported along the marking of the completion.
-* `TauCeti.EtaleDeformation.reduceMap_completionMap` and
-  `TauCeti.EtaleDeformation.completionMap_unique`: `completionMap g` is the unique map of
-  completions reducing to `g`, and `TauCeti.EtaleDeformation.completionMap_id` and
-  `TauCeti.EtaleDeformation.completionMap_comp` make it functorial.
-* `TauCeti.EtaleDeformation.bijective_of_reduceMap_eq`: a map of completions reducing to an
+* {forward}`TauCeti.EtaleDeformation.isAdicComplete_completion`: the completion is complete and
+  separated.
+* {forward}`TauCeti.EtaleDeformation.reduceMap_toAlgHom_completion`: the completion map
+  {forward_lean}`E → Ê` reduces to the identity of $`D`.
+* {forward}`TauCeti.EtaleDeformation.completionHomEquiv_apply`: the bijection
+  {forward (full := TauCeti.EtaleDeformation.completionHomEquiv)}`completionHomEquiv` is reduction,
+  transported along the marking of the completion.
+* {forward}`TauCeti.EtaleDeformation.reduceMap_completionMap` and
+  {forward}`TauCeti.EtaleDeformation.completionMap_unique`:
+  {forward}`TauCeti.EtaleDeformation.completionMap` applied to $`g` is the unique map of completions
+  reducing to $`g`, and {forward}`TauCeti.EtaleDeformation.completionMap_id` and
+  {forward}`TauCeti.EtaleDeformation.completionMap_comp` make it functorial.
+* {forward}`TauCeti.EtaleDeformation.bijective_of_reduceMap_eq`: a map of completions reducing to an
   isomorphism is bijective.
 
 ## References
 
-* F. Wagner, *q-Hodge complexes over the Habiro ring*, arXiv:2510.04782, Theorem 2.9 and its
+* F. Wagner, _q-Hodge complexes over the Habiro ring_, arXiv:2510.04782, Theorem 2.9 and its
   proof, for completed étale lifts along a principal ideal.
 -/
 
@@ -67,23 +77,23 @@ namespace TauCeti.EtaleDeformation
 variable {B : Type*} [CommRing B] {I : Ideal B} {D D' D'' : Type*} [CommRing D] [CommRing D']
   [CommRing D''] [Algebra (B ⧸ I) D] [Algebra (B ⧸ I) D'] [Algebra (B ⧸ I) D'']
 
-/-- The completion `lim E ⧸ Iⁿ E` of the étale lift `E` of a marked étale deformation, that is,
-the completion of `E` at the extension of `I`. -/
+/-- The completion $`\lim E / I^n E` of the étale lift $`E` of a marked étale deformation, that is,
+the completion of $`E` at the extension of {lean}`I`. -/
 abbrev completion (L : EtaleDeformation I D) : Type _ :=
   AdicCompletion (I.map (algebraMap B L.carrier)) L.carrier
 
 variable (L : EtaleDeformation I D) (M : EtaleDeformation I D') (N : EtaleDeformation I D'')
 
-/-- For finitely generated `I`, the completion of a marked étale deformation is complete and
-separated for the extension of `I`. -/
+/-- For finitely generated {lean}`I`, the completion of a marked étale deformation is complete and
+separated for the extension of {lean}`I`. -/
 theorem isAdicComplete_completion (hI : I.FG) :
     IsAdicComplete (I.map (algebraMap B L.completion)) L.completion := by
   rw [IsScalarTower.algebraMap_eq B L.carrier L.completion, ← Ideal.map_map]
   exact AdicCompletion.isAdicComplete_self _ (hI.map _)
 
-/-- For finitely generated `I`, the marking `(B ⧸ I) ⊗[B] Ê ≃ D` of the completion `Ê` of a
-marked étale deformation: the reduction of `Ê` modulo `I` is that of the lift, followed by the
-marking of the lift. -/
+/-- For finitely generated {lean}`I`, the marking $`(B / I) \otimes_{B} \hat{E} \simeq D` of the
+completion {forward_lean}`Ê` of a marked étale deformation: the reduction of {forward_lean}`Ê`
+modulo {lean}`I` is that of the lift, followed by the marking of the lift. -/
 noncomputable def completionMarking (hI : I.FG) : (B ⧸ I) ⊗[B] L.completion ≃ₐ[B ⧸ I] D :=
   (Algebra.TensorProduct.quotIdealMapEquivQuotTensor L.completion I).symm.trans <|
     (AlgEquiv.extendScalarsOfSurjective Ideal.Quotient.mk_surjective
@@ -116,8 +126,8 @@ theorem completionMarking_symm_marking_tmul (hI : I.FG) (b : B ⧸ I) (x : L.car
       b ⊗ₜ algebraMap L.carrier L.completion x := by
   rw [AlgEquiv.symm_apply_eq, completionMarking_tmul_algebraMap]
 
-/-- The completion map `E → Ê`, reduced modulo `I` and transported along the markings of the lift
-and of its completion, is the identity of `D`. -/
+/-- The completion map {forward_lean}`E → Ê`, reduced modulo {lean}`I` and transported along the
+markings of the lift and of its completion, is the identity of {lean}`D`. -/
 @[simp]
 theorem reduceMap_toAlgHom_completion (hI : I.FG) :
     L.marking.reduceMap (L.completionMarking hI)
@@ -129,17 +139,17 @@ theorem reduceMap_toAlgHom_completion (hI : I.FG) :
   | tmul b x => simp
   | add t t' ht ht' => simp only [map_add, ht, ht']
 
-/-- For finitely generated `I` and a `B`-algebra `C` complete and separated for `I C`, the
-bijection between `B`-algebra maps `Ê → C` and `B ⧸ I`-algebra maps `D → (B ⧸ I) ⊗[B] C`. It
-reduces a map modulo `I` and transports it along the marking of `Ê`
-(`TauCeti.EtaleDeformation.completionHomEquiv_apply`). -/
+/-- For finitely generated {lean}`I` and a {lean}`B`-algebra {lean}`C` complete and separated for
+$`I C`, the bijection between {lean}`B`-algebra maps {forward_lean}`Ê → C` and $`B / I`-algebra maps
+$`D \to (B / I) \otimes_{B} C`. It reduces a map modulo {lean}`I` and transports it along the
+marking of {forward_lean}`Ê` ({forward}`TauCeti.EtaleDeformation.completionHomEquiv_apply`). -/
 noncomputable def completionHomEquiv (hI : I.FG) (C : Type*) [CommRing C] [Algebra B C]
     [IsAdicComplete (I.map (algebraMap B C)) C] :
     (L.completion →ₐ[B] C) ≃ (D →ₐ[B ⧸ I] (B ⧸ I) ⊗[B] C) :=
   (Algebra.FormallyEtale.adicCompletionHomEquiv I hI).trans (L.quotientHomEquiv C)
 
-/-- The bijection `completionHomEquiv` reduces a map modulo `I` and transports it along the
-marking of the completion. -/
+/-- The bijection {name}`completionHomEquiv` reduces a map modulo {lean}`I` and transports it along
+the marking of the completion. -/
 @[simp]
 theorem completionHomEquiv_apply (hI : I.FG) (C : Type*) [CommRing C] [Algebra B C]
     [IsAdicComplete (I.map (algebraMap B C)) C] (h : L.completion →ₐ[B] C) :
@@ -148,7 +158,8 @@ theorem completionHomEquiv_apply (hI : I.FG) (C : Type*) [CommRing C] [Algebra B
     quotientHomEquiv_mkₐ_comp, AlgEquiv.reduceMap_comp _ (L.completionMarking hI),
     reduceMap_toAlgHom_completion, AlgHom.comp_id]
 
-/-- The map out of the completion corresponding to `φ : D → (B ⧸ I) ⊗[B] C` reduces to `φ`. -/
+/-- The map out of the completion corresponding to $`\varphi : D \to (B / I) \otimes_{B} C` reduces
+to {lean}`φ`. -/
 @[simp]
 theorem reduceMap_completionHomEquiv_symm_apply (hI : I.FG) (C : Type*) [CommRing C]
     [Algebra B C] [IsAdicComplete (I.map (algebraMap B C)) C]
@@ -156,7 +167,7 @@ theorem reduceMap_completionHomEquiv_symm_apply (hI : I.FG) (C : Type*) [CommRin
     (L.completionMarking hI).reduceMap AlgEquiv.refl ((L.completionHomEquiv hI C).symm φ) = φ := by
   rw [← completionHomEquiv_apply, Equiv.apply_symm_apply]
 
-/-- `completionHomEquiv` is natural in the complete target. -/
+/-- {name}`completionHomEquiv` is natural in the complete target. -/
 theorem completionHomEquiv_comp (hI : I.FG) {C C' : Type*} [CommRing C] [Algebra B C]
     [IsAdicComplete (I.map (algebraMap B C)) C] [CommRing C'] [Algebra B C']
     [IsAdicComplete (I.map (algebraMap B C')) C'] (ψ : C →ₐ[B] C')
@@ -167,17 +178,17 @@ theorem completionHomEquiv_comp (hI : I.FG) {C C' : Type*} [CommRing C] [Algebra
   ext d
   simp [Algebra.TensorProduct.map_id_comp]
 
-/-- For finitely generated `I`, the map of completions of marked étale deformations `L` of `D`
-and `M` of `D'` lifting a map `g : D → D'`: its reduction, transported along the two markings, is
-`g` (`TauCeti.EtaleDeformation.reduceMap_completionMap`), and it is the only such map
-(`TauCeti.EtaleDeformation.completionMap_unique`). -/
+/-- For finitely generated {lean}`I`, the map of completions of marked étale deformations {lean}`L`
+of {lean}`D` and {lean}`M` of {lean}`D'` lifting a map $`g : D \to D'`: its reduction, transported
+along the two markings, is {lean}`g` ({forward}`TauCeti.EtaleDeformation.reduceMap_completionMap`),
+and it is the only such map ({forward}`TauCeti.EtaleDeformation.completionMap_unique`). -/
 noncomputable def completionMap (hI : I.FG) (g : D →ₐ[B ⧸ I] D') :
     L.completion →ₐ[B] M.completion :=
   haveI := M.isAdicComplete_completion hI
   (L.completionHomEquiv hI M.completion).symm ((M.completionMarking hI).symm.toAlgHom.comp g)
 
 /-- With the marking of a completed lift as target marking, the reduced map is
-`completionHomEquiv` followed by that marking. -/
+{name}`completionHomEquiv` followed by that marking. -/
 private theorem reduceMap_completionMarking (hI : I.FG)
     [IsAdicComplete (I.map (algebraMap B M.completion)) M.completion]
     (f : L.completion →ₐ[B] M.completion) :
@@ -187,7 +198,8 @@ private theorem reduceMap_completionMarking (hI : I.FG)
     AlgEquiv.ext fun _ ↦ rfl
   rw [completionHomEquiv_apply, ← AlgEquiv.reduceMap_trans_right, hM]
 
-/-- The reduction of `completionMap g`, transported along the markings, is `g`. -/
+/-- The reduction of {forward}`TauCeti.EtaleDeformation.completionMap` applied to $`g`, transported
+along the markings, is {lean}`g`. -/
 @[simp]
 theorem reduceMap_completionMap (hI : I.FG) (g : D →ₐ[B ⧸ I] D') :
     (L.completionMarking hI).reduceMap (M.completionMarking hI) (L.completionMap M hI g) = g := by
@@ -195,8 +207,8 @@ theorem reduceMap_completionMap (hI : I.FG) (g : D →ₐ[B ⧸ I] D') :
   rw [reduceMap_completionMarking, completionMap, Equiv.apply_symm_apply, ← AlgHom.comp_assoc,
     AlgEquiv.comp_symm, AlgHom.id_comp]
 
-/-- A map of completions whose reduction, transported along the markings, is `g` is
-`completionMap g`. -/
+/-- A map of completions whose reduction, transported along the markings, is {lean}`g` is
+{forward}`TauCeti.EtaleDeformation.completionMap` applied to $`g`. -/
 theorem completionMap_unique (hI : I.FG) (g : D →ₐ[B ⧸ I] D')
     (f : L.completion →ₐ[B] M.completion)
     (hf : (L.completionMarking hI).reduceMap (M.completionMarking hI) f = g) :
@@ -205,28 +217,29 @@ theorem completionMap_unique (hI : I.FG) (g : D →ₐ[B ⧸ I] D')
   rw [completionMap, Equiv.eq_symm_apply, ← hf, reduceMap_completionMarking, ← AlgHom.comp_assoc,
     AlgEquiv.symm_comp, AlgHom.id_comp]
 
-/-- The identity of `D` lifts to the identity of the completion. -/
+/-- The identity of {lean}`D` lifts to the identity of the completion. -/
 @[simp]
 theorem completionMap_id (hI : I.FG) :
     L.completionMap L hI (AlgHom.id (B ⧸ I) D) = AlgHom.id B L.completion :=
   (L.completionMap_unique L hI _ _ (AlgEquiv.reduceMap_id _)).symm
 
-/-- `completionMap` respects composition of maps of reductions. -/
+/-- {name}`completionMap` respects composition of maps of reductions. -/
 theorem completionMap_comp (hI : I.FG) (g : D →ₐ[B ⧸ I] D') (g' : D' →ₐ[B ⧸ I] D'') :
     L.completionMap N hI (g'.comp g) = (M.completionMap N hI g').comp (L.completionMap M hI g) :=
   (L.completionMap_unique N hI _ _ (by
     rw [AlgEquiv.reduceMap_comp _ (M.completionMarking hI), reduceMap_completionMap,
       reduceMap_completionMap])).symm
 
-/-- `completionMap` respects composition of maps of reductions, on elements. -/
+/-- {name}`completionMap` respects composition of maps of reductions, on elements. -/
 @[simp]
 theorem completionMap_completionMap (hI : I.FG) (g : D →ₐ[B ⧸ I] D') (g' : D' →ₐ[B ⧸ I] D'')
     (x : L.completion) :
     M.completionMap N hI g' (L.completionMap M hI g x) = L.completionMap N hI (g'.comp g) x := by
   rw [completionMap_comp L M N, AlgHom.comp_apply]
 
-/-- `completionHomEquiv` is natural in the reduction: precomposing with `completionMap g`
-corresponds to precomposing with `g`. -/
+/-- {name}`completionHomEquiv` is natural in the reduction: precomposing with
+{forward}`TauCeti.EtaleDeformation.completionMap` applied to $`g` corresponds to precomposing with
+{lean}`g`. -/
 theorem completionHomEquiv_comp_completionMap (hI : I.FG) {C : Type*} [CommRing C] [Algebra B C]
     [IsAdicComplete (I.map (algebraMap B C)) C] (g : D →ₐ[B ⧸ I] D')
     (h : M.completion →ₐ[B] C) :
@@ -235,43 +248,45 @@ theorem completionHomEquiv_comp_completionMap (hI : I.FG) {C : Type*} [CommRing 
   rw [completionHomEquiv_apply, completionHomEquiv_apply,
     AlgEquiv.reduceMap_comp _ (M.completionMarking hI), reduceMap_completionMap]
 
-/-- For finitely generated `I`, the isomorphism of completions of marked étale deformations `L`
-of `D` and `M` of `D'` lifting an isomorphism `e : D ≃ D'`: its underlying map is
-`completionMap e`, so its reduction, transported along the markings, is `e`. For `D = D'` and
-`e = AlgEquiv.refl`, it identifies the completions of any two marked étale deformations of `D`,
-compatibly with their markings. -/
+/-- For finitely generated {lean}`I`, the isomorphism of completions of marked étale deformations
+{lean}`L` of {lean}`D` and {lean}`M` of {lean}`D'` lifting an isomorphism $`e : D \simeq D'`: its
+underlying map is {name}`completionMap` applied to {lean}`e`, so its reduction, transported along
+the markings, is {lean}`e`. For $`D = D'` and $`e` equal to {name}`AlgEquiv.refl`, it identifies the
+completions of any two marked étale deformations of {lean}`D`, compatibly with their markings. -/
 noncomputable def completionCongr (hI : I.FG) (e : D ≃ₐ[B ⧸ I] D') :
     L.completion ≃ₐ[B] M.completion :=
   AlgEquiv.ofAlgHom (L.completionMap M hI e) (M.completionMap L hI e.symm)
     (by rw [← completionMap_comp, AlgEquiv.comp_symm, completionMap_id])
     (by rw [← completionMap_comp, AlgEquiv.symm_comp, completionMap_id])
 
-/-- The underlying map of `completionCongr e` is `completionMap e`. -/
+/-- The underlying map of {name}`completionCongr` applied to {lean}`e` is {name}`completionMap`
+applied to {lean}`e`. -/
 @[simp]
 theorem toAlgHom_completionCongr (hI : I.FG) (e : D ≃ₐ[B ⧸ I] D') :
     (L.completionCongr M hI e : L.completion →ₐ[B] M.completion) = L.completionMap M hI e :=
   (rfl)
 
-/-- `completionCongr e` acts on elements as `completionMap e`. -/
+/-- {name}`completionCongr` applied to {lean}`e` acts on elements as {name}`completionMap` applied
+to {lean}`e`. -/
 @[simp]
 theorem completionCongr_apply (hI : I.FG) (e : D ≃ₐ[B ⧸ I] D') (x : L.completion) :
     L.completionCongr M hI e x = L.completionMap M hI e x :=
   (rfl)
 
-/-- The identity of `D` lifts to the identity of the completion. -/
+/-- The identity of {lean}`D` lifts to the identity of the completion. -/
 @[simp]
 theorem completionCongr_refl (hI : I.FG) : L.completionCongr L hI AlgEquiv.refl = AlgEquiv.refl :=
   AlgEquiv.ext fun x ↦ congr($(L.completionMap_id hI) x)
 
-/-- The inverse of `completionCongr e` lifts the inverse of `e`. -/
+/-- The inverse of {name}`completionCongr` applied to {lean}`e` lifts the inverse of {lean}`e`. -/
 @[simp]
 theorem completionCongr_symm (hI : I.FG) (e : D ≃ₐ[B ⧸ I] D') :
     (L.completionCongr M hI e).symm = M.completionCongr L hI e.symm :=
   (rfl)
 
 /-- The lift of a composite of isomorphisms of reductions is the composite of their lifts. For
-`D = D' = D''` and `e = e' = AlgEquiv.refl`, the comparison of the completions of three marked
-étale deformations of `D` is transitive. -/
+$`D = D' = D''` and $`e = e' = \operatorname{refl}`, the comparison of the completions of three
+marked étale deformations of {lean}`D` is transitive. -/
 @[simp]
 theorem completionCongr_trans (hI : I.FG) (e : D ≃ₐ[B ⧸ I] D') (e' : D' ≃ₐ[B ⧸ I] D'') :
     (L.completionCongr M hI e).trans (M.completionCongr N hI e') =
@@ -279,8 +294,9 @@ theorem completionCongr_trans (hI : I.FG) (e : D ≃ₐ[B ⧸ I] D') (e' : D' �
   AlgEquiv.ext fun x ↦ congr($(L.completionMap_comp M N hI e e') x).symm
 
 /-- A map of completions whose reduction, transported along the markings, is an isomorphism is
-bijective. This uses that the target is a completed étale lift: the map `ℤ₂ → 𝔽₂` is not
-bijective, although its reduction modulo `2` is an isomorphism. -/
+bijective. This uses that the target is a completed étale lift: the map
+$`\mathbb{Z}_2 \to \mathbb{F}_2` is not bijective, although its reduction modulo $`2` is an
+isomorphism. -/
 theorem bijective_of_reduceMap_eq (hI : I.FG) (f : L.completion →ₐ[B] M.completion)
     (e : D ≃ₐ[B ⧸ I] D')
     (hf : (L.completionMarking hI).reduceMap (M.completionMarking hI) f = e) :
