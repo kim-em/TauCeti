@@ -7,28 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Reconstruction.Basic
 
+set_option doc.verso true
+
 /-!
 # Equivariant reconstruction from Clifford multiplicities
 
-The inertia group acts on `Hom_N(A,W) ⊗_{End_N(A)} A` by
-`f ⊗ x ↦ (W(t) f U⁻¹) ⊗ U(x)`, where `U` implements conjugation by `t`.
+The inertia group acts on $`\operatorname{Hom}_N(A,W) \otimes_{\operatorname{End}_N(A)} A` by
+$`f \otimes x \mapsto (W(t) f U^{-1}) \otimes U(x)`, where $`U` implements conjugation by $`t`.
 Both factors are semilinear for the same automorphism of the full commutant,
-so their tensor map is balanced. Changing `U` by an equivariant automorphism
+so their tensor map is balanced. Changing $`U` by an equivariant automorphism
 has no effect on the balanced tensor. This constructs the action without
 choosing a section of the inertia quotient.
 
-Evaluation `f ⊗ x ↦ f(x)` intertwines this action with `W`. If the restriction
-of `W` is semisimple and isotypic of type `A`, evaluation is an equivalence of
+Evaluation $`f \otimes x \mapsto f(x)` intertwines this action with $`W`. If the restriction
+of $`W` is semisimple and isotypic of type $`A`, evaluation is an equivalence of
 representations. No splitting-field or scalar-Schur assumption is needed.
 
-The multiplicity operators are `FDRep.cliffordMultiplicityRepresentation`;
-the underlying reconstruction is `FDRep.isotypicBalancedEvaluationEquiv`.
-The inertia action descends along `TauCeti.CliffordExtension.projection` using
-Mathlib's `MonoidHom.liftOfSurjective`.
+The multiplicity operators are {name}`FDRep.cliffordMultiplicityRepresentation`;
+the underlying reconstruction is {name}`FDRep.isotypicBalancedEvaluationEquiv`.
+The inertia action descends along {name}`TauCeti.CliffordExtension.projection` using
+Mathlib's {name}`MonoidHom.liftOfSurjective`.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -146,7 +148,7 @@ noncomputable def cliffordBalancedEvaluation :
       ((congrArg (W.ρ (projection A p)) (heval f x).symm).trans
         (LinearMap.comp_apply _ _ _).symm)))
 
-/-- Balanced evaluation sends `f ⊗ x` to `f(x)`. -/
+/-- Balanced evaluation sends $`f \otimes x` to $`f(x)`. -/
 @[simp]
 theorem cliffordBalancedEvaluation_tmul (f : M) (x : V) :
     cliffordBalancedEvaluation A W (BalancedTensorProduct.tmul k (End A) (N := V) f x) =

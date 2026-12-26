@@ -6,40 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations lying over a constituent
 
-Given a homomorphism `φ : N →* H`, an `H`-representation `U` *lies over* an
-`N`-representation `V` when there is a nonzero intertwiner from `V` to the restriction of `U`
-along `φ`.  For simple `V` in the semisimple setting, this says that `V` occurs as a constituent
-of the restriction.
+Given a homomorphism $`\varphi` from $`N` to $`H`, an $`H`-representation $`U` _lies over_ an
+$`N`-representation $`V` when there is a nonzero intertwiner from $`V` to the restriction of $`U`
+along $`\varphi`. For simple $`V` in the semisimple setting, this says that $`V` occurs as a
+constituent of the restriction.
 
-The predicate is invariant under isomorphism of either representation, and the main result says
-that it is preserved by induction from a finite-index subgroup: if `A` lies over `V` along
-`φ : N →* S`, then `Ind_S^G A` lies over `V` along `N → S → G`.  The witness is the composite of
-the given intertwiner with the unit `FDRep.indFDRepUnit`, which is injective.
+The predicate is invariant under isomorphism of either representation, and the main result says that
+it is preserved by induction from a finite-index subgroup: if $`A` lies over $`V` along a group
+homomorphism $`\varphi` from $`N` to $`S`, then $`\operatorname{Ind}_S^G A` lies over $`V` along
+$`N \to S \to G`. The witness is the composite of the given intertwiner with the unit
+{name}`FDRep.indFDRepUnit`, which is injective.
 
 ## Main definitions
 
-* `FDRep.LiesOver`: occurrence in a restriction, expressed by a nonzero intertwiner.
+* {forward}`FDRep.LiesOver`: occurrence in a restriction, expressed by a nonzero intertwiner.
 
 ## Main statements
 
-* `FDRep.liesOver_iff`: the characterisation by nonzero intertwiners.
-* `FDRep.LiesOver.of_iso_left`, `FDRep.LiesOver.of_iso_right`: transport across isomorphisms.
-* `FDRep.liesOver_res_self`: a nontrivial representation lies over its own restriction.
-* `FDRep.LiesOver.of_res_iso`: transport across isomorphisms of restrictions.
-* `FDRep.liesOver_of_ne_bot`: a representation lies over each nonzero subrepresentation of its
-  restriction.
-* `FDRep.liesOver_of_intertwiningMap`: a nonzero intertwiner into a restriction witnesses lying
-  over.
-* `FDRep.LiesOver.indFDRep`: induction preserves lying over along the composite homomorphism.
+* {forward}`FDRep.liesOver_iff`: the characterisation by nonzero intertwiners.
+* {forward}`FDRep.LiesOver.of_iso_left`, {forward}`FDRep.LiesOver.of_iso_right`: transport across
+  isomorphisms.
+* {forward}`FDRep.liesOver_res_self`: a nontrivial representation lies over its own restriction.
+* {forward}`FDRep.LiesOver.of_res_iso`: transport across isomorphisms of restrictions.
+* {forward}`FDRep.liesOver_of_ne_bot`: a representation lies over each nonzero subrepresentation of
+  its restriction.
+* {forward}`FDRep.liesOver_of_intertwiningMap`: a nonzero intertwiner into a restriction witnesses
+  lying over.
+* {forward}`FDRep.LiesOver.indFDRep`: induction preserves lying over along the composite
+  homomorphism.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 6.11.
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory, Vol. I*, §11.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 6.11.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory, Vol. I_, §11.
 -/
 
 public section
@@ -56,14 +62,15 @@ section Defs
 
 variable {k : Type u} {N : Type v} {H : Type w} [Field k] [Group N] [Group H]
 
-/-- An `H`-representation lies over an `N`-representation along `φ : N →* H` when the
-smaller representation admits a nonzero intertwiner into the restriction of the larger one. -/
+/-- An {lean}`H`-representation lies over an {lean}`N`-representation along {lean}`φ : N →* H` when
+the smaller representation admits a nonzero intertwiner into the restriction of the larger one. -/
 def LiesOver (U : FDRep k H) (φ : N →* H) (V : FDRep k N) : Prop :=
   ∃ f : V ⟶ (Action.res (FGModuleCat k) φ).obj U, f ≠ 0
 
 variable {U : FDRep k H} {φ : N →* H} {V : FDRep k N}
 
-/-- `U` lies over `V` along `φ` exactly when some intertwiner `V ⟶ Res_φ U` is nonzero. -/
+/-- {lean}`U` lies over {lean}`V` along {lean}`φ` exactly when some intertwiner
+$`V \longrightarrow \operatorname{Res}_{\varphi} U` is nonzero. -/
 theorem liesOver_iff :
     U.LiesOver φ V ↔ ∃ f : V ⟶ (Action.res (FGModuleCat k) φ).obj U, f ≠ 0 :=
   Iff.rfl
@@ -96,9 +103,10 @@ theorem LiesOver.of_iso_right {V' : FDRep k N} (h : U.LiesOver φ V) (e : V ≅ 
   intro hzero
   exact hf ((cancel_epi e.inv).mp (hzero.trans Limits.comp_zero.symm))
 
-/-- **A nonzero intertwiner into a restriction witnesses lying over.**  If `f` is a nonzero
-intertwiner from a finite-dimensional representation `ρ` of `N` to the restriction of `U` along
-`φ`, then `U` lies over `ρ` regarded as an object of `FDRep k N`. -/
+/-- *A nonzero intertwiner into a restriction witnesses lying over.* If {lean}`f` is a nonzero
+intertwiner from a finite-dimensional representation {name}`ρ` of {lean}`N` to the restriction of
+{lean}`U` along {lean}`φ`, then {lean}`U` lies over {name}`ρ` regarded as an object of
+{lean}`FDRep k N`. -/
 theorem liesOver_of_intertwiningMap (U : FDRep k H) (φ : N →* H) {V : Type u} [AddCommGroup V]
     [Module k V] [Module.Finite k V] {ρ : _root_.Representation k N V}
     (f : ρ.IntertwiningMap (U.ρ.comp φ)) (hf : f ≠ 0) : U.LiesOver φ (FDRep.of ρ) := by
@@ -114,9 +122,9 @@ theorem liesOver_of_intertwiningMap (U : FDRep k H) (φ : N →* H) {V : Type u}
   ext v
   exact ConcreteCategory.congr_hom h v
 
-/-- **A representation lies over each of its nonzero subrepresentations.**  If `σ` is a nonzero
-subrepresentation of the restriction of `U` along `φ`, then `U` lies over `σ` regarded as a
-representation, the witness being the inclusion of `σ`. -/
+/-- *A representation lies over each of its nonzero subrepresentations.* If {lean}`σ` is a nonzero
+subrepresentation of the restriction of {lean}`U` along {lean}`φ`, then {lean}`U` lies over
+{lean}`σ` regarded as a representation, the witness being the inclusion of {lean}`σ`. -/
 theorem liesOver_of_ne_bot (U : FDRep k H) (φ : N →* H) {σ : Subrepresentation (U.ρ.comp φ)}
     (hσ : σ ≠ ⊥) : U.LiesOver φ (FDRep.of σ.toRepresentation) := by
   refine liesOver_of_intertwiningMap U φ ⟨σ.toSubmodule.subtype, fun _ => rfl⟩ fun h => hσ ?_
@@ -130,8 +138,8 @@ section Induction
 
 variable {k G : Type u} {N : Type v} [Field k] [Group G] [Group N]
 
-/-- **Induction preserves lying over.** If `A` lies over `V` along `φ : N →* S`, then
-`Ind_S^G A` lies over `V` along the composite `N → S → G`. -/
+/-- *Induction preserves lying over.* If {lean}`A` lies over {lean}`V` along {lean}`φ : N →* S`,
+then $`\operatorname{Ind}_S^G A` lies over {lean}`V` along the composite $`N \to S \to G`. -/
 theorem LiesOver.indFDRep {S : Subgroup G} [S.FiniteIndex] {A : FDRep k S}
     {φ : N →* S} {V : FDRep k N} (h : A.LiesOver φ V) :
     (indFDRep A).LiesOver (S.subtype.comp φ) V := by

@@ -7,48 +7,60 @@ module
 
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.RepresentationTheory.Induction.ClassFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroup eigenvectors from induced class-function sums
 
-Let `G` be a finite group, `S ≤ G` a subgroup, and `ρ` an `R`-linear representation of `G` on an
-`R`-module `V` over a commutative semiring `R`. For any function `f : S → R` and vector `x : V`,
-reindexing the defining coset sum of `Subgroup.indClassFun S f` decomposes the group-algebra action
-of `S.indClassFun f` on `x` into translated `S`-coset sums:
+Let $`G` be a finite group, $`S \le G` a subgroup, and $`\rho` an $`R`-linear representation of $`G`
+on an $`R`-module $`V` over a commutative semiring $`R`. For any function $`f : S \to R` and vector
+$`x : V`, reindexing the defining coset sum of {name}`Subgroup.indClassFun` applied to $`S` and $`f`
+decomposes the group-algebra action of $`\operatorname{indClassFun}_S(f)` on $`x` into translated
+$`S`-coset sums:
 
-`∑ g : G, S.indClassFun f g • ρ g x =`
-`  ∑ t : G ⧸ S, ρ (Quotient.out t) (∑ p : S, f p • ρ (p * (Quotient.out t)⁻¹) x)`.
+$`\sum_{g : G} \operatorname{indClassFun}_S(f)(g) \cdot \rho(g)(x) =`
+$`\sum_{t : G / S} \rho(\operatorname{out}(t))\left(\sum_{p : S} f(p) \cdot \rho(p \cdot \operatorname{out}(t)^{-1})(x)\right)`.
 
-More generally, when `φ : H →* G` is a group homomorphism with a section `s : G → H` and `x` is
-fixed by `φ.ker` (for instance `GL_n(𝒪) → GL_n(k)` with `x` fixed by the principal congruence
-subgroup), the same decomposition holds with `ρ (s ·) x`. Consequently, whenever `ψ : S →* Rˣ` is a
-linear character of `S` and `∑ g : G, S.indClassFun (fun p ↦ (ψ p⁻¹ : R)) g • ρ (s g) x ≠ 0`,
-some coset sum `y = ∑ p : S, (ψ p⁻¹ : R) • ρ (s (p * g₀)) x` is a nonzero vector in the cyclic
-span of `x` on which `S.comap φ` acts by `ψ ∘ φ`.
+More generally, when $`\varphi : H \to G` is a group homomorphism with a section $`s : G \to H` and
+$`x` is fixed by $`\ker(\varphi)` (for instance
+$`\operatorname{GL}_n(\mathcal{O}) \to \operatorname{GL}_n(k)` with $`x` fixed by the principal
+congruence subgroup), the same decomposition holds with $`\rho (s \cdot) x`. Consequently, whenever
+$`\psi : S \to R^\times` is a linear character of $`S` and
+$`\sum_{g : G} \operatorname{indClassFun}_S(p \mapsto \psi(p^{-1}))(g) \cdot \rho(s(g))(x) \neq 0`,
+some coset sum $`y = \sum_{p : S} \psi(p^{-1}) \cdot \rho(s(p \cdot g_0))(x)` is a nonzero vector in
+the cyclic span of $`x` on which $`\varphi^{-1}(S)` (the {name}`Subgroup.comap` of $`S` along
+$`\varphi`) acts by $`\psi \circ \varphi`.
 
 ## Main results
 
-* `Representation.apply_apply_section`: moving `ρ h` through `ρ (s g) x` when `s` is a section of
-  `φ : H →* G` and `x` is fixed by `φ.ker`.
-* `Representation.sum_indClassFun_smul_apply_section`: coset-sum decomposition of
-  `∑ g : G, S.indClassFun f g • ρ (s g) x` for a `φ.ker`-fixed vector `x` and section `s` of
-  `φ : H →* G`.
-* `Representation.sum_indClassFun_smul_apply`: specialization to `H = G`, `φ = id`, `s = id`.
-* `Representation.apply_sum_inv_smul_section`, `Representation.apply_sum_inv_smul`: a coset sum
-  weighted by `ψ p⁻¹` for `ψ : S →* Rˣ` is a `(S.comap φ)`-eigenvector (respectively
-  `S`-eigenvector) with eigencharacter `ψ ∘ φ` (respectively `ψ`).
-* `Representation.exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero_section`,
-  `Representation.exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero`: nonvanishing of the
-  induced-character sum produces a nonzero eigenvector in `Submodule.span R (Set.range (ρ · x))`.
+* {forward}`Representation.apply_apply_section`: moving $`\rho h` through $`\rho(s(g))(x)` when $`s`
+  is a section of $`\varphi : H \to G` and $`x` is fixed by $`\ker(\varphi)`.
+* {forward}`Representation.sum_indClassFun_smul_apply_section`: coset-sum decomposition of
+  $`\sum_{g : G} \operatorname{indClassFun}_S(f)(g) \cdot \rho(s(g))(x)` for a
+  $`\ker(\varphi)`-fixed vector $`x` and section $`s` of $`\varphi : H \to G`.
+* {forward}`Representation.sum_indClassFun_smul_apply`: specialization to $`H = G`, $`\varphi = id`,
+  $`s = \operatorname{id}`.
+* {forward}`Representation.apply_sum_inv_smul_section`,
+  {forward}`Representation.apply_sum_inv_smul`: a coset sum weighted by $`\psi p^{-1}` for
+  $`\psi : S \to R^\times` is a $`\varphi^{-1}(S)`-eigenvector (respectively $`S`-eigenvector) with
+  eigencharacter $`\psi \circ \varphi` (respectively $`\psi`).
+* {forward}`Representation.exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero_section`,
+  {forward}`Representation.exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero`: nonvanishing of the
+  induced-character sum produces a nonzero eigenvector in the {name}`Submodule.span` over $`R` of
+  the range of $`g \mapsto \rho(g)(x)`.
 
 ## Provenance
 
-* Adapted from `New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero` in
-  `src/Lib/LocalGL/Iwahori/SortedExponents.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), generalized from
-  `GL_n(𝒪) → GL_n(k)` and parabolic determinant characters over `ℂ` to an arbitrary group
-  homomorphism `φ : H →* G` with section, subgroup `S ≤ G`, linear character `ψ : S →* Rˣ`, and
-  commutative semiring `R`.
+* Adapted from the source's lemma on reindexing over $`\operatorname{GL}_n` with a nonvanishing
+  finite sum in
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+  generalized from $`\operatorname{GL}_n(\mathcal{O}) \to \operatorname{GL}_n(k)` and parabolic
+  determinant characters over $`\mathbb{C}` to an arbitrary group homomorphism $`\varphi : H \to G`
+  with section, subgroup $`S \le G`, linear character $`\psi : S \to R^\times`, and commutative
+  semiring $`R`.
 -/
 
 public section
@@ -57,9 +69,9 @@ namespace Representation
 
 variable {R G H V : Type*} [CommSemiring R] [Group G] [Group H] [AddCommMonoid V] [Module R V]
 
-/-- **Group action through a section on a kernel-fixed vector.**
-If `φ : H →* G` has section `s : G → H` and `x : V` is fixed by `φ.ker`, then
-`ρ h (ρ (s g) x) = ρ (s (φ h * g)) x` for all `h : H` and `g : G`. -/
+/-- *Group action through a section on a kernel-fixed vector.*
+If {lean}`φ : H →* G` has section $`s : G \to H` and $`x : V` is fixed by {lean}`φ.ker`, then
+{lean}`ρ h (ρ (s g) x) = ρ (s (φ h * g)) x` for all $`h : H` and $`g : G`. -/
 theorem apply_apply_section (φ : H →* G) {s : G → H} (hs : ∀ g : G, φ (s g) = g)
     (ρ : Representation R H V) {x : V} (hx : ∀ k ∈ φ.ker, ρ k x = x) (h : H) (g : G) :
     ρ h (ρ (s g) x) = ρ (s (φ h * g)) x := by
@@ -68,10 +80,10 @@ theorem apply_apply_section (φ : H →* G) {s : G → H} (hs : ∀ g : G, φ (s
   have hfix := congrArg (ρ (s (φ h * g))) (hx _ hmem)
   simpa [← mul_apply_eq_comp, ← map_mul, mul_assoc] using hfix
 
-/-- **Coset-sum decomposition of an induced class-function action along a section.**
-If `φ : H →* G` has section `s : G → H` and `x : V` is fixed by `φ.ker`, then acting on `x` by
-`∑ g : G, S.indClassFun f g • ρ (s g)` decomposes over coset representatives `Quotient.out t` into
-translated `S`-coset sums. -/
+/-- *Coset-sum decomposition of an induced class-function action along a section.* If
+{lean}`φ : H →* G` has section $`s : G \to H` and $`x : V` is fixed by {lean}`φ.ker`, then acting on
+{lean}`x` by {lean}`∑ g : G, S.indClassFun f g • ρ (s g)` decomposes over coset representatives
+{forward_lean}`Quotient.out t` into translated {lean}`S`-coset sums. -/
 theorem sum_indClassFun_smul_apply_section [Fintype G] {S : Subgroup G} [Fintype S]
     [Fintype (G ⧸ S)] (φ : H →* G) {s : G → H} (hs : ∀ g : G, φ (s g) = g)
     (ρ : Representation R H V) {x : V} (hx : ∀ k ∈ φ.ker, ρ k x = x) (f : S → R) :
@@ -95,8 +107,9 @@ theorem sum_indClassFun_smul_apply_section [Fintype G] {S : Subgroup G} [Fintype
     (fun p _ ↦ ?_)).symm
   simp [map_smul, apply_apply_section φ hs ρ hx, hs, mul_assoc]
 
-/-- **Coset-sum decomposition of an induced class-function action.**
-Specialization of `sum_indClassFun_smul_apply_section` to `H = G`, `φ = id`, `s = id`. -/
+/-- *Coset-sum decomposition of an induced class-function action.* Specialization of
+{name}`sum_indClassFun_smul_apply_section` to $`H = G`, $`\varphi = id`, $`s = \operatorname{id}`.
+-/
 theorem sum_indClassFun_smul_apply [Fintype G] {S : Subgroup G} [Fintype S] [Fintype (G ⧸ S)]
     (ρ : Representation R G V) (f : S → R) (x : V) :
     ∑ g : G, S.indClassFun f g • ρ g x =
@@ -104,9 +117,10 @@ theorem sum_indClassFun_smul_apply [Fintype G] {S : Subgroup G} [Fintype S] [Fin
   sum_indClassFun_smul_apply_section (MonoidHom.id G) (fun _ ↦ rfl) ρ
     (fun _ hk ↦ by rw [MonoidHom.mem_ker, MonoidHom.id_apply] at hk; simp [hk]) f
 
-/-- **Subgroup eigenvector property of a character-weighted coset sum along a section.**
-For a linear character `ψ : S →* Rˣ`, a section `s` of `φ : H →* G`, and a `φ.ker`-fixed vector `x`,
-every `h ∈ S.comap φ` acts on `∑ p : S, (ψ p⁻¹ : R) • ρ (s (p * g₀)) x` by `ψ ⟨φ h, hh⟩`. -/
+/-- *Subgroup eigenvector property of a character-weighted coset sum along a section.* For a linear
+character {lean}`ψ : S →* Rˣ`, a section {lean}`s` of {lean}`φ : H →* G`, and a {lean}`φ.ker`-fixed
+vector {lean}`x`, every {lean}`h ∈ S.comap φ` acts on
+{lean}`∑ p : S, (ψ p⁻¹ : R) • ρ (s (p * g₀)) x` by {lean}`ψ ⟨φ h, hh⟩`. -/
 theorem apply_sum_inv_smul_section {S : Subgroup G} [Fintype S] (φ : H →* G) {s : G → H}
     (hs : ∀ g : G, φ (s g) = g) (ρ : Representation R H V) {x : V}
     (hx : ∀ k ∈ φ.ker, ρ k x = x) (ψ : S →* Rˣ) (g₀ : G) {h : H} (hh : h ∈ S.comap φ) :
@@ -116,9 +130,9 @@ theorem apply_sum_inv_smul_section {S : Subgroup G} [Fintype S] (φ : H →* G) 
   refine (Fintype.sum_equiv (Equiv.mulLeft (⟨φ h, hh⟩ : S)⁻¹) _ _ fun p ↦ ?_).symm
   simp [map_smul, apply_apply_section φ hs ρ hx, smul_smul, ← Units.val_mul, mul_comm, ← mul_assoc]
 
-/-- **Subgroup eigenvector property of a character-weighted coset sum.**
-For a linear character `ψ : S →* Rˣ` of a finite subgroup `S ≤ G`, every `q : S` acts on
-`∑ p : S, (ψ p⁻¹ : R) • ρ (p * g₀) x` by `ψ q`. -/
+/-- *Subgroup eigenvector property of a character-weighted coset sum.*
+For a linear character {lean}`ψ : S →* Rˣ` of a finite subgroup $`S \le G`, every $`q : S` acts on
+{lean}`∑ p : S, (ψ p⁻¹ : R) • ρ (p * g₀) x` by {lean}`ψ q`. -/
 theorem apply_sum_inv_smul {S : Subgroup G} [Fintype S] (ρ : Representation R G V)
     (ψ : S →* Rˣ) (g₀ : G) (x : V) (q : S) :
     ρ q (∑ p : S, (ψ p⁻¹ : R) • ρ (p * g₀) x) =
@@ -126,10 +140,11 @@ theorem apply_sum_inv_smul {S : Subgroup G} [Fintype S] (ρ : Representation R G
   apply_sum_inv_smul_section (MonoidHom.id G) (fun _ ↦ rfl) ρ
     (fun _ hk ↦ by rw [MonoidHom.mem_ker, MonoidHom.id_apply] at hk; simp [hk]) ψ g₀ q.property
 
-/-- **Extracting a lifted subgroup eigenvector from a nonzero induced-character sum.**
-If `φ : H →* G` has section `s`, `x` is fixed by `φ.ker`, and
-`∑ g : G, S.indClassFun (fun p ↦ (ψ p⁻¹ : R)) g • ρ (s g) x ≠ 0`, then the cyclic `H`-span of
-`x` contains a nonzero vector on which `S.comap φ` acts by `ψ ∘ φ`. -/
+/-- *Extracting a lifted subgroup eigenvector from a nonzero induced-character sum.* If
+{lean}`φ : H →* G` has section {lean}`s`, {lean}`x` is fixed by {lean}`φ.ker`, and
+{lean}`∑ g : G, S.indClassFun (fun p ↦ (ψ p⁻¹ : R)) g • ρ (s g) x ≠ 0`, then the cyclic
+{lean}`H`-span of {lean}`x` contains a nonzero vector on which {lean}`S.comap φ` acts by
+$`\psi \circ \varphi`. -/
 theorem exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero_section [Fintype G] {S : Subgroup G}
     (φ : H →* G) {s : G → H} (hs : ∀ g : G, φ (s g) = g) (ρ : Representation R H V) {x : V}
     (hx : ∀ k ∈ φ.ker, ρ k x = x) (ψ : S →* Rˣ)
@@ -145,10 +160,10 @@ theorem exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero_section [Fintype G] {
     fun hy ↦ ht (by rw [hy, map_zero]),
     fun h hh ↦ apply_sum_inv_smul_section φ hs ρ hx ψ (Quotient.out t)⁻¹ hh⟩
 
-/-- **Extracting a subgroup eigenvector from a nonzero induced-character sum.**
-If `∑ g : G, S.indClassFun (fun p ↦ (ψ p⁻¹ : R)) g • ρ g x ≠ 0` for a linear character
-`ψ : S →* Rˣ` of a subgroup `S ≤ G`, then the cyclic `G`-span of `x` contains a nonzero
-`S`-eigenvector with eigencharacter `ψ`. -/
+/-- *Extracting a subgroup eigenvector from a nonzero induced-character sum.* If
+{lean}`∑ g : G, S.indClassFun (fun p ↦ (ψ p⁻¹ : R)) g • ρ g x ≠ 0` for a linear character
+{lean}`ψ : S →* Rˣ` of a subgroup $`S \le G`, then the cyclic {lean}`G`-span of {lean}`x` contains a
+nonzero {lean}`S`-eigenvector with eigencharacter {lean}`ψ`. -/
 theorem exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero [Fintype G] {S : Subgroup G}
     (ρ : Representation R G V) {x : V} (ψ : S →* Rˣ)
     (hne : ∑ g : G, S.indClassFun (fun p ↦ (ψ p⁻¹ : R)) g • ρ g x ≠ 0) :

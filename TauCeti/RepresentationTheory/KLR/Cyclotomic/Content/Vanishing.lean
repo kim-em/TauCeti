@@ -8,21 +8,25 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Restrict
 import TauCeti.RepresentationTheory.KLR.Cyclotomic.Vanishing
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic vanishing for arbitrary colour sets
 
-For any content `β` and colour `c`, the cyclotomic algebra `R^Λ(β + mα_c)` is zero for
-all sufficiently large `m`, even when the colour type is infinite. This is the algebraic
+For any content $`\beta` and colour $`c`, the cyclotomic algebra $`R^\Lambda(\beta + m\alpha_c)` is
+zero for all sufficiently large $`m`, even when the colour type is infinite. This is the algebraic
 vanishing used for local nilpotency of cyclotomic induction along a colour.
 
 All the contents in this family are supported on the single finite set
-`insert c β.support`. Computing their algebras on that set allows the uniform finite-colour
-vanishing theorem to apply. Restricting separately to each content's support would not by
-itself give a bound uniform in `m`.
+$`\{c\} \cup \operatorname{support}(\beta)`. Computing their algebras on that set allows the uniform
+finite-colour vanishing theorem to apply. Restricting separately to each content's support would not
+by itself give a bound uniform in $`m`.
 
-The result holds over every commutative coefficient ring, for every weight and all parameters.
-It uses `CyclotomicQuiverHeckeAlgebra.exists_forall_subsingleton_corner` and the finite-colour
-comparison `ContentCyclotomicQuiverHeckeAlgebra.algEquivOfEmbedding`.
+The result holds over every commutative coefficient ring, for every weight and all parameters. It
+uses
+{name (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_forall_subsingleton_corner)}`CyclotomicQuiverHeckeAlgebra.exists_forall_subsingleton_corner`
+and the finite-colour comparison
+{name (full := TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra.algEquivOfEmbedding)}`ContentCyclotomicQuiverHeckeAlgebra.algEquivOfEmbedding`.
 
 ## References
 
@@ -38,9 +42,10 @@ namespace TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra
 
 variable {I k : Type*} [DecidableEq I] [CommRing k] {A : SymmetrizableDatum I}
 
-/-- **Vanishing along a colour for arbitrary colour sets.** For each content `β` and colour
-`c` there is a bound `N` such that the cyclotomic algebra `R^Λ(β + mα_c)` is zero for every
-`m ≥ N`. Neither finiteness of the colour type nor homogeneity of the parameters is required. -/
+/-- *Vanishing along a colour for arbitrary colour sets.* For each content {lean}`β` and colour
+{lean}`c` there is a bound $`N` such that the cyclotomic algebra $`R^\Lambda(\beta + m\alpha_c)` is
+zero for every $`m \ge N`. Neither finiteness of the colour type nor homogeneity of the parameters
+is required. -/
 theorem exists_forall_subsingleton (P : Parameters A k) (Λ : I → ℕ)
     (β : I →₀ ℕ) (c : I) :
     ∃ N, ∀ m, N ≤ m →

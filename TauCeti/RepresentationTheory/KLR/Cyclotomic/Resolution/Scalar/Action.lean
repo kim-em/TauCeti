@@ -9,14 +9,16 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Scalar.Basi
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Evaluation
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Action
 
+set_option doc.verso true
+
 /-!
 # Compression of the cyclotomic resolution scalar
 
-The regular scalar for cyclotomic induction has coefficients in a fixed-content corner.
-Its coefficientwise lift to the full strand-count algebra is
-`C (contentIdempotent ν) * (X ^ Λ c * resolutionParameterPolynomial P ν.degree c)`.
-After imposing the cyclotomic relations, its coefficients are the images of these
-coefficients under the quotient map.
+The regular scalar for cyclotomic induction has coefficients in a fixed-content corner. Its
+coefficientwise lift to the full strand-count algebra is
+$`C(\operatorname{contentIdempotent}(\nu)) \cdot (X^{\Lambda(c)} \cdot \operatorname{resolutionParameterPolynomial}(P, \operatorname{degree}(\nu), c))`.
+After imposing the cyclotomic relations, its coefficients are the images of these coefficients under
+the quotient map.
 
 The lifted polynomial acts on the partial cyclotomic module as the composite of the
 resolution differential and its reverse map on the selected content and first-colour
@@ -43,7 +45,7 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ)
 
 /-- The coefficientwise lift of the fixed-content scalar acts by the resolution composite
-on the first-colour summand, projecting the remaining strands onto content `ν`. -/
+on the first-colour summand, projecting the remaining strands onto content {lean}`ν`. -/
 theorem resolutionIntertwinerMap_resolutionDifferential_mk_mul_firstColor_mul_content
     (ν : I →₀ ℕ) (c : I) (x : QuiverHeckeAlgebra P (ν.degree + 1)) :
     resolutionIntertwinerMap P Λ ν.degree

@@ -8,17 +8,20 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Basic
 public import TauCeti.RepresentationTheory.KLR.OneStrand
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic quiver Hecke algebras on one strand
 
-On one strand, the cyclotomic quiver Hecke algebra of weight `Λ` is the product of the
-truncated polynomial rings `k[X] ⧸ (X ^ Λ c)` over all colours `c`. The idempotent `e(i)` goes
-to the indicator of the colour of `i`, and the dot goes to the class of `X` in every factor.
-Thus the block of a single colour `c` is `k[y] ⧸ (y ^ Λ c)`.
+On one strand, the cyclotomic quiver Hecke algebra of weight $`\Lambda` is the product of the
+truncated polynomial rings $`k[X] / (X^{\Lambda} c)` over all colours $`c`. The idempotent $`e(i)`
+goes to the indicator of the colour of $`i`, and the dot goes to the class of $`X` in every factor.
+Thus the block of a single colour $`c` is $`k[y] / (y^{\Lambda} c)`.
 
-The equivalence `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.oneStrandEquiv` is induced by
-`TauCeti.KLR.QuiverHeckeAlgebra.oneStrandEquiv` and holds over every commutative ring and for
+The equivalence {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.oneStrandEquiv` is induced by
+{name}`TauCeti.KLR.QuiverHeckeAlgebra.oneStrandEquiv` and holds over every commutative ring and for
 all parameters.
 
 ## References
@@ -42,7 +45,7 @@ open QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ)
 
-/-- The product of the truncation maps `k[X] → k[X] ⧸ (X ^ Λ c)`. -/
+/-- The product of the truncation maps $`k[X] \to k[X] / (X^{\Lambda} c)`. -/
 private def truncate : (I → k[X]) →ₐ[k] Π c, k[X] ⧸ Ideal.span {(X ^ Λ c : k[X])} :=
   AlgHom.pi fun c => (Ideal.Quotient.mkₐ k _).comp (Pi.evalAlgHom k _ c)
 
@@ -94,8 +97,8 @@ private theorem toTruncated_surjective : Function.Surjective (toTruncated P Λ) 
   exact ⟨mkAlgHom ((oneStrandEquiv P).symm f), funext fun c => by
     simp [toTruncated, truncate_apply, hf]⟩
 
-/-- On one strand, the cyclotomic quiver Hecke algebra of weight `Λ` is the product of the
-truncated polynomial rings `k[X] ⧸ (X ^ Λ c)` over all colours `c`. -/
+/-- On one strand, the cyclotomic quiver Hecke algebra of weight {lean}`Λ` is the product of the
+truncated polynomial rings $`k[X] / (X^{\Lambda} c)` over all colours $`c`. -/
 def oneStrandEquiv : CyclotomicQuiverHeckeAlgebra P 1 Λ ≃ₐ[k]
     Π c, k[X] ⧸ Ideal.span {(X ^ Λ c : k[X])} :=
   AlgEquiv.ofBijective (toTruncated P Λ) ⟨toTruncated_injective P Λ, toTruncated_surjective P Λ⟩

@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.LSPath.Realization.Basic
 
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice-valued endpoints of Lakshmibai–Seshadri paths
@@ -17,25 +20,25 @@ conditions imply more than integrality of its pairings: the endpoint is the imag
 in the original character lattice. This supplies the lattice-valued endpoints needed to equip LS
 encodings with a crystal structure, including when the roots do not span the character lattice.
 
-Summation by parts expresses the endpoint as the last orbit weight plus the sum of the
-corrections `a_j (τ_{j-1} λ - τ_j λ)`. Each correction is the image of an integral root-lattice
-vector, because each edge of its `a_j`-chain is a root multiplied by an integral coefficient.
-Thus the endpoint differs from the last orbit weight by an actual root-lattice vector.
-No injectivity or spanning assumption is needed for this existence result; injectivity of a
-chosen realization then gives uniqueness of the lattice weight.
+Summation by parts expresses the endpoint as the last orbit weight plus the sum of the corrections
+$`a_j (\tau_{j-1} \lambda - \tau_j \lambda)`. Each correction is the image of an integral
+root-lattice vector, because each edge of its $`a_j`-chain is a root multiplied by an integral
+coefficient. Thus the endpoint differs from the last orbit weight by an actual root-lattice vector.
+No injectivity or spanning assumption is needed for this existence result; injectivity of a chosen
+realization then gives uniqueness of the lattice weight.
 
-Using the canonical rational realization `M → ℚ ⊗[ℤ] M` (`RootPairing.tensorProduct_mk_injective`),
-this yields the intrinsic lattice-valued weight `TauCeti.LSPath.weight`, which maps to the
-endpoint in every additive realization (`TauCeti.LSPath.apply_weight`) and is uniquely characterized
-by the endpoint in the canonical rational realization
-(`TauCeti.LSPath.weight_eq_iff_endpoint_toRatPLPath`) or in any injective realization
-(`TauCeti.LSPath.weight_eq_iff_endpoint`).
+Using the canonical rational realization $`M \to \mathbb{Q} \otimes_{\mathbb{Z}} M`
+({name}`RootPairing.tensorProduct_mk_injective`), this yields the intrinsic lattice-valued weight
+{forward}`TauCeti.LSPath.weight`, which maps to the endpoint in every additive realization
+({forward}`TauCeti.LSPath.apply_weight`) and is uniquely characterized by the endpoint in the
+canonical rational realization ({forward}`TauCeti.LSPath.weight_eq_iff_endpoint_toRatPLPath`) or in
+any injective realization ({forward}`TauCeti.LSPath.weight_eq_iff_endpoint`).
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), §4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §4.
 -/
 
@@ -104,15 +107,15 @@ universe u w x
 variable {ι : Type u} {M : Type w} {N : Type x} [AddCommGroup M] [AddCommGroup N]
   {P : RootPairing ι ℤ M N} {b : P.Base} [Finite ι] [P.IsReduced] {lam : M}
 
-/-- **The lattice-valued weight of an LS path**, sent to the endpoint in every additive realization
-(`TauCeti.LSPath.apply_weight`) and uniquely characterized by the endpoint in any injective
-realization (`TauCeti.LSPath.weight_eq_iff_endpoint`) or in the canonical rational realization
-(`TauCeti.LSPath.weight_eq_iff_endpoint_toRatPLPath`). -/
+/-- *The lattice-valued weight of an LS path*, sent to the endpoint in every additive realization
+({forward}`TauCeti.LSPath.apply_weight`) and uniquely characterized by the endpoint in any injective
+realization ({forward}`TauCeti.LSPath.weight_eq_iff_endpoint`) or in the canonical rational
+realization ({forward}`TauCeti.LSPath.weight_eq_iff_endpoint_toRatPLPath`). -/
 noncomputable def weight (π : LSPath P b lam) : M :=
   Classical.choose (π.existsUnique_endpoint_eq (𝕜 := ℚ)
     (TensorProduct.mk ℤ ℚ M 1).toAddMonoidHom (P.tensorProduct_mk_injective ℚ))
 
-/-- The canonical rational endpoint of `π` is the image of `π.weight`. -/
+/-- The canonical rational endpoint of {lean}`π` is the image of {lean}`π.weight`. -/
 @[simp]
 theorem endpoint_toRatPLPath (π : LSPath P b lam) :
     π.toRatPLPath.endpoint = TensorProduct.mk ℤ ℚ M 1 π.weight := by
@@ -120,7 +123,8 @@ theorem endpoint_toRatPLPath (π : LSPath P b lam) :
   exact (Classical.choose_spec (π.existsUnique_endpoint_eq (𝕜 := ℚ)
     (TensorProduct.mk ℤ ℚ M 1).toAddMonoidHom (P.tensorProduct_mk_injective ℚ))).1
 
-/-- In every realization `(𝕜, V, f)`, `f π.weight` is the endpoint of `π.toPLPath 𝕜 f`. -/
+/-- In every realization $`(\mathbb{k}, V, f)`, {lean}`f π.weight` is the endpoint of
+{lean}`π.toPLPath 𝕜 f`. -/
 theorem apply_weight (𝕜 : Type*) {V : Type*} [Field 𝕜] [PartialOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommGroup V] [Module 𝕜 V] (f : M →+ V) (π : LSPath P b lam) :
     f π.weight = (π.toPLPath 𝕜 f).endpoint := by
@@ -135,14 +139,15 @@ theorem apply_weight (𝕜 : Type*) {V : Type*} [Field 𝕜] [PartialOrder 𝕜]
         refine Finset.sum_congr rfl fun j _ ↦ ?_
         rw [map_smulₛₗ, AddMonoidHom.liftBaseChangeSemilinear_mk_one, Rat.coe_castHom, Rat.cast_id]
 
-/-- Characterization of `π.weight` by its endpoint in any injective realization `f : M →+ V`. -/
+/-- Characterization of {lean}`π.weight` by its endpoint in any injective realization
+{lean}`f : M →+ V`. -/
 theorem weight_eq_iff_endpoint {𝕜 V : Type*} [Field 𝕜] [PartialOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommGroup V] [Module 𝕜 V] {f : M →+ V} (hf : Function.Injective f) (π : LSPath P b lam)
     {μ : M} : π.weight = μ ↔ (π.toPLPath 𝕜 f).endpoint = f μ := by
   rw [← apply_weight 𝕜 f π, hf.eq_iff]
 
-/-- Characterization of `π.weight` by the endpoint of its canonical rational realization
-`π.toRatPLPath`. -/
+/-- Characterization of {lean}`π.weight` by the endpoint of its canonical rational realization
+{lean}`π.toRatPLPath`. -/
 theorem weight_eq_iff_endpoint_toRatPLPath (π : LSPath P b lam) {μ : M} :
     π.weight = μ ↔ π.toRatPLPath.endpoint = TensorProduct.mk ℤ ℚ M 1 μ := by
   rw [toRatPLPath_def]
@@ -158,7 +163,8 @@ theorem weight_congr {lam' : M} (h : lam = lam') (π : LSPath P b lam) :
     (congr h π).weight = π.weight := by
   subst h; simp
 
-/-- The weight of an LS path differs from its last orbit weight `τ_l • λ` by a root-lattice element.
+/-- The weight of an LS path differs from its last orbit weight $`\tau_l \bullet \lambda` by a
+root-lattice element.
 -/
 theorem weight_sub_last_mem_rootSpan (π : LSPath P b lam) :
     π.weight - (π.dir (Fin.last _)).val • lam ∈ P.rootSpan ℤ := by

@@ -8,35 +8,41 @@ module
 public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite image from a finite irreducible restriction to a normal subgroup
 
-Let `ρ` be a representation of a group `G` over an algebraically closed field, and `N` a normal
-subgroup on which `ρ` restricts irreducibly with finite image. Then `ρ` has finite image exactly
-when its determinant does. Neither `G` nor `G ⧸ N` need be finite.
+Let $`\rho` be a representation of a group $`G` over an algebraically closed field, and $`N` a
+normal subgroup on which $`\rho` restricts irreducibly with finite image. Then $`\rho` has finite
+image exactly when its determinant does. Neither $`G` nor $`G / N` need be finite.
 
-Conjugation by `ρ g` permutes the finite set `ρ(N)`, so up to finitely many choices `ρ g` is
-determined by `ρ g'` for a `g'` inducing the same permutation; then `ρ (g'⁻¹ * g)` commutes with the
-irreducible `ρ(N)`, so it is a scalar by Schur's lemma, and a scalar `c` of determinant
-`c ^ dim V` lies in a finite set once the determinant takes finitely many values.
+Conjugation by $`\rho g` permutes the finite set $`\rho(N)`, so up to finitely many choices
+$`\rho g` is determined by $`\rho g'` for a $`g'` inducing the same permutation; then
+$`\rho(g'^{-1} \cdot g)` commutes with the irreducible $`\rho(N)`, so it is a scalar by Schur's
+lemma, and a scalar $`c` of determinant $`c^{\dim V}` lies in a finite set once the determinant
+takes finitely many values.
 
-Without the determinant condition the statement fails: for `G = N × ℤ` and `ρ (n, m) = 2 ^ m • σ n`
-with `σ` irreducible of finite image, the image of `ρ` is infinite. Normality cannot be dropped
-either: the quaternion group in `SL₂(ℤ[i])` acts irreducibly on `ℂ²` with finite image, while
-`SL₂(ℤ[i])` itself is infinite.
+Without the determinant condition the statement fails: for $`G = N \times \mathbb{Z}` and
+$`\rho (n, m) = 2^m \cdot \sigma n` with $`\sigma` irreducible of finite image, the image of $`\rho`
+is infinite. Normality cannot be dropped either: the quaternion group in
+$`\operatorname{SL}_2(\mathbb{Z}[i])` acts irreducibly on $`\mathbb{C}^2` with finite image, while
+$`\operatorname{SL}_2(\mathbb{Z}[i])` itself is infinite.
 
 This is the finiteness half of the normal restriction lemma of Landesman and Litt, which passes
 finiteness of the monodromy of a family of curves restricted to a fibre to the whole family.
 
 ## Main results
 
-* `Representation.finite_range_iff_finite_range_det`: if `ρ` restricts irreducibly to a normal
-  subgroup with finite image, then `ρ` has finite image exactly when `det ∘ ρ` does.
+* {forward}`Representation.finite_range_iff_finite_range_det`: if $`\rho` restricts irreducibly to a
+  normal subgroup with finite image, then $`\rho` has finite image exactly when $`\det \circ \rho`
+  does.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Lemma 2.4.1.
 -/
 
@@ -48,8 +54,8 @@ namespace Representation
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- If `g` and `g'` induce the same conjugation on the image of `N`, then `ρ (g'⁻¹ * g)` commutes
-with the image of `N`. -/
+/-- If {lean}`g` and {lean}`g'` induce the same conjugation on the image of {lean}`N`, then
+{lean}`ρ (g'⁻¹ * g)` commutes with the image of {lean}`N`. -/
 private theorem apply_comm_of_conj_eq {ρ : Representation k G V} {N : Subgroup G}
     {g g' : G} (h : ∀ n ∈ N, ρ (g' * n * g'⁻¹) = ρ (g * n * g⁻¹)) (n : N) (v : V) :
     ρ (g'⁻¹ * g) (ρ n v) = ρ n (ρ (g'⁻¹ * g) v) := by
@@ -60,11 +66,11 @@ private theorem apply_comm_of_conj_eq {ρ : Representation k G V} {N : Subgroup 
       _ = ρ n * ρ (g'⁻¹ * g) := by simp only [← map_mul]; congr 1; group
   exact LinearMap.congr_fun key v
 
-/-- **Finite image from a finite irreducible restriction to a normal subgroup.** Over an
-algebraically closed field, let `ρ` restrict irreducibly to a normal subgroup `N` with finite
-image. Then `ρ` has finite image exactly when its determinant takes finitely many values. No
-finiteness of `G` or of `G ⧸ N` is assumed, and `V` is not assumed finite-dimensional: an
-irreducible representation with finite image is. -/
+/-- *Finite image from a finite irreducible restriction to a normal subgroup.* Over an algebraically
+closed field, let {lean}`ρ` restrict irreducibly to a normal subgroup {lean}`N` with finite image.
+Then {lean}`ρ` has finite image exactly when its determinant takes finitely many values. No
+finiteness of {lean}`G` or of $`G / N` is assumed, and {lean}`V` is not assumed finite-dimensional:
+an irreducible representation with finite image is. -/
 theorem finite_range_iff_finite_range_det [IsAlgClosed k] {ρ : Representation k G V}
     {N : Subgroup G} [N.Normal] (hN : IsIrreducible (ρ.comp N.subtype))
     (hNfin : (Set.range (ρ.comp N.subtype)).Finite) :

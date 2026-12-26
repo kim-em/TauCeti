@@ -6,46 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.LSPath.Concatenation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first wall hit of a path
 
-Fix a finite family of linear forms `F j` on `V`; in Littelmann's path model they are the simple
-coroots `⟨-, α_j^∨⟩`. A path `π` starting at `0` *hits a wall* when one of its running heights
-`t ↦ F j (π t)` reaches `-1`, that is when the shifted path `ρ + π` meets a wall of the dominant
-chamber. `TauCeti.PLPath.wallHit F π` is the first point of `π` at which this happens, or `none` if
-every height stays above `-1` (`TauCeti.PLPath.wallHit_eq_none_iff`). It is computed on segment
-lists by `TauCeti.PLPath.listWallHit`, and does not depend on the presentation.
+Fix a finite family of linear forms $`F(j)` on $`V`; in Littelmann's path model they are the simple
+coroots $`\langle -, \alpha_j^\vee \rangle`. A path $`\pi` starting at $`0` _hits a wall_ when one
+of its running heights $`t \mapsto F(j)(\pi(t))` reaches $`-1`, that is when the shifted path
+$`\rho + \pi` meets a wall of the dominant chamber. `TauCeti.PLPath.wallHit F π` is the first point
+of $`\pi` at which this happens, or {name}`none` if every height stays above $`-1`
+({forward}`TauCeti.PLPath.wallHit_eq_none_iff`). It is computed on segment lists by
+{forward}`TauCeti.PLPath.listWallHit`, and does not depend on the presentation.
 
-The point of the first wall hit is that the root operators along a wall through it do not change
-the path before it. A path with first wall hit `p` is a concatenation `P * q` in which `P` ends
-at `p` and all heights of `P` stay at least `-1`
-(`TauCeti.PLPath.exists_mul_eq_of_wallHit_eq_some`).
-If `F i p = -1`, Kashiwara's tensor rule for concatenations makes lowering along `αᵢ` act on `q`,
-and also raising along `αᵢ` whenever the minimal height is at most `-2`. Hence such operators keep
-the first wall hit (`TauCeti.PLPath.wallHit_eq_of_lower_eq_some`,
-`TauCeti.PLPath.wallHit_eq_of_raise_eq_some`). This is the input of Littelmann's cancellation
-argument for the character formula.
+The point of the first wall hit is that the root operators along a wall through it do not change the
+path before it. A path with first wall hit $`p` is a concatenation $`P \cdot q` in which $`P` ends
+at $`p` and all heights of $`P` stay at least $`-1`
+({forward}`TauCeti.PLPath.exists_mul_eq_of_wallHit_eq_some`). If $`F(i)(p) = -1`, Kashiwara's tensor
+rule for concatenations makes lowering along $`\alpha_i` act on $`q`, and also raising along
+$`\alpha_i` whenever the minimal height is at most $`-2`. Hence such operators keep the first wall
+hit ({forward}`TauCeti.PLPath.wallHit_eq_of_lower_eq_some`,
+{forward}`TauCeti.PLPath.wallHit_eq_of_raise_eq_some`). This is the input of Littelmann's
+cancellation argument for the character formula.
 
 ## Main definitions
 
-* `TauCeti.PLPath.listWallHit`: the first point of a segment list, started at `s`, at which some
-  height `F j` is at most `-1`.
-* `TauCeti.PLPath.wallHit`: the first wall hit of a path.
+* {forward}`TauCeti.PLPath.listWallHit`: the first point of a segment list, started at $`s`, at
+  which some height $`F(j)` is at most $`-1`.
+* {forward}`TauCeti.PLPath.wallHit`: the first wall hit of a path.
 
 ## Main results
 
-* `TauCeti.PLPath.wallHit_ofSegments`: the first wall hit may be computed on any presentation.
-* `TauCeti.PLPath.wallHit_mul`: the first wall hit of a concatenation.
-* `TauCeti.PLPath.wallHit_eq_none_iff`: a path hits no wall exactly when all its minimal heights
-  exceed `-1`.
-* `TauCeti.PLPath.exists_mul_eq_of_wallHit_eq_some`: splitting a path at its first wall hit.
-* `TauCeti.PLPath.wallHit_eq_of_lower_eq_some`, `TauCeti.PLPath.wallHit_eq_of_raise_eq_some`: root
-  operators along a wall through the first wall hit keep it.
+* {forward}`TauCeti.PLPath.wallHit_ofSegments`: the first wall hit may be computed on any
+  presentation.
+* {forward}`TauCeti.PLPath.wallHit_mul`: the first wall hit of a concatenation.
+* {forward}`TauCeti.PLPath.wallHit_eq_none_iff`: a path hits no wall exactly when all its minimal
+  heights exceed $`-1`.
+* {forward}`TauCeti.PLPath.exists_mul_eq_of_wallHit_eq_some`: splitting a path at its first wall
+  hit.
+* {forward}`TauCeti.PLPath.wallHit_eq_of_lower_eq_some`,
+  {forward}`TauCeti.PLPath.wallHit_eq_of_raise_eq_some`: root operators along a wall through the
+  first wall hit keep it.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, §§2 and 9.
 -/
 
@@ -60,14 +67,15 @@ variable {𝕜 V J : Type*} [Field 𝕜] [LinearOrder 𝕜]
 
 /-! ### First wall hits of segment lists -/
 
-/-- The fraction of the segment from `s` to `s + v` after which some height `F j` first reaches
-`-1`, assuming that all heights exceed `-1` at `s`. -/
+/-- The fraction of the segment from {lean}`s` to $`s + v` after which some height $`F(j)` first
+reaches $`-1`, assuming that all heights exceed $`-1` at {lean}`s`. -/
 noncomputable def wallHitFraction (s v : V) : 𝕜 :=
   Finset.univ.fold min 1 fun j ↦
     if F j (s + v) ≤ -1 then (F j s + 1) / (F j s - F j (s + v)) else 1
 
-/-- The **first wall hit** of a segment list started at `s`: the first point at which some height
-`F j` is at most `-1`, assuming that all heights exceed `-1` at `s`, or `none` if there is none. -/
+/-- The *first wall hit* of a segment list started at {lean}`s`: the first point at which some
+height $`F(j)` is at most $`-1`, assuming that all heights exceed $`-1` at {lean}`s`, or
+{name}`none` if there is none. -/
 noncomputable def listWallHit (s : V) : List V → Option V
   | [] => none
   | v :: l => if ∃ j, F j (s + v) ≤ -1 then some (s + wallHitFraction F s v • v)
@@ -90,8 +98,8 @@ theorem listWallHit_cons_of_not_exists (h : ¬ ∃ j, F j (s + v) ≤ -1) :
 variable [IsStrictOrderedRing 𝕜]
 
 omit [Fintype J] [IsStrictOrderedRing 𝕜] in
-/-- The fraction after which the height `F j` reaches `-1` on a segment along which it crosses
-`-1`, as it enters `TauCeti.PLPath.wallHitFraction`. -/
+/-- The fraction after which the height {lean}`F j` reaches $`-1` on a segment along which it
+crosses $`-1`, as it enters {name}`TauCeti.PLPath.wallHitFraction`. -/
 private theorem ite_eq_div (hj : F j (s + v) ≤ -1) :
     (if F j (s + v) ≤ -1 then (F j s + 1) / (F j s - F j (s + v)) else 1) =
       (F j s + 1) / -F j v := by
@@ -105,13 +113,13 @@ private theorem apply_lt_zero (hs : ∀ j, -1 < F j s) (hj : F j (s + v) ≤ -1)
   linarith
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- The hit fraction is at most the fraction of each height crossing `-1`. -/
+/-- The hit fraction is at most the fraction of each height crossing $`-1`. -/
 theorem wallHitFraction_le_div (hj : F j (s + v) ≤ -1) :
     wallHitFraction F s v ≤ (F j s + 1) / -F j v := by
   rw [← ite_eq_div hj]
   exact ((Finset.le_fold_min _).mp le_rfl).2 j (Finset.mem_univ j)
 
-/-- The hit fraction is the fraction of some height crossing `-1`. -/
+/-- The hit fraction is the fraction of some height crossing $`-1`. -/
 theorem exists_div_le_wallHitFraction (hs : ∀ j, -1 < F j s)
     (hv : ∃ j, F j (s + v) ≤ -1) :
     ∃ j, F j (s + v) ≤ -1 ∧ (F j s + 1) / -F j v ≤ wallHitFraction F s v := by
@@ -128,7 +136,7 @@ theorem exists_div_le_wallHitFraction (hs : ∀ j, -1 < F j s)
       exact ⟨j₀, hj₀, hg₀.trans hj⟩
 
 /-- On a segment that crosses a wall, the hit fraction is the first point where some height
-reaches `-1`: there every height is at least `-1`, and one is exactly `-1`. -/
+reaches $`-1`: there every height is at least $`-1`, and one is exactly $`-1`. -/
 theorem wallHitFraction_spec (hs : ∀ j, -1 < F j s) (hv : ∃ j, F j (s + v) ≤ -1) :
     0 < wallHitFraction F s v ∧ wallHitFraction F s v ≤ 1 ∧
       (∀ j, -1 ≤ F j (s + wallHitFraction F s v • v)) ∧
@@ -159,8 +167,8 @@ theorem wallHitFraction_spec (hs : ∀ j, -1 < F j s) (hv : ∃ j, F j (s + v) �
   ring
 
 omit [Fintype J] in
-/-- Two points on a ray from `s`, at which every height is at least `-1` and some height is `-1`,
-coincide when every height exceeds `-1` at `s`. -/
+/-- Two points on a ray from {lean}`s`, at which every height is at least $`-1` and some height is
+$`-1`, coincide when every height exceeds $`-1` at {lean}`s`. -/
 private theorem smul_eq_smul_of_isWallHit (hs : ∀ j, -1 < F j s) {a a' : 𝕜} (ha : 0 ≤ a)
     (ha' : 0 ≤ a') (h : ∀ j, -1 ≤ F j (s + a • v)) (h' : ∃ j, F j (s + a • v) = -1)
     (k : ∀ j, -1 ≤ F j (s + a' • v)) (k' : ∃ j, F j (s + a' • v) = -1) : a • v = a' • v := by
@@ -193,7 +201,7 @@ theorem listWallHit_append :
         List.sum_cons, add_assoc]
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- A segment list without wall hit keeps every height above `-1` at each of its vertices. -/
+/-- A segment list without wall hit keeps every height above $`-1` at each of its vertices. -/
 theorem listWallHit_eq_none_iff (hs : ∀ j, -1 < F j s) :
     listWallHit F s l = none ↔ ∀ n j, -1 < F j (s + (l.take n).sum) := by
   induction l generalizing s with
@@ -215,8 +223,8 @@ theorem listWallHit_eq_none_iff (hs : ∀ j, -1 < F j s) :
       · intro H n j
         simpa [add_assoc] using H (n + 1) j
 
-/-- **Splitting a segment list at its first wall hit**: it presents the same path as a
-concatenation of a list ending at the hit, along which every height stays at least `-1`, with
+/-- *Splitting a segment list at its first wall hit*: it presents the same path as a
+concatenation of a list ending at the hit, along which every height stays at least $`-1`, with
 another list. -/
 theorem exists_ofSegments_eq_of_listWallHit_eq_some (hs : ∀ j, -1 < F j s)
     (h : listWallHit F s l = some p) :
@@ -338,8 +346,8 @@ theorem listWallHit_normalize (hs : ∀ j, -1 < F j s) (l : List V) :
 /-! ### First wall hits of paths -/
 
 variable (F) in
-/-- The **first wall hit** of a path: the first point at which some height `F j` reaches `-1`,
-or `none` if every height stays above `-1`. -/
+/-- The *first wall hit* of a path: the first point at which some height $`F(j)` reaches $`-1`,
+or {name}`none` if every height stays above $`-1`. -/
 noncomputable def wallHit (π : PLPath 𝕜 V) : Option V :=
   listWallHit F 0 π.segments
 
@@ -369,9 +377,9 @@ theorem wallHit_mul_of_eq_some {π₁ : PLPath 𝕜 V} (h : wallHit F π₁ = so
     wallHit F (π₁ * π₂) = some p := by
   rw [wallHit_mul, h, Option.some_or]
 
-/-- **Splitting a path at its first wall hit** `p`: it is a concatenation `P * q` in which `P`
-ends at `p`, has first wall hit `p`, and keeps every height at least `-1`; some height is `-1` at
-`p`. -/
+/-- *Splitting a path at its first wall hit* {lean}`p`: it is a concatenation $`P \cdot q` in which
+$`P` ends at {lean}`p`, has first wall hit {lean}`p`, and keeps every height at least $`-1`; some
+height is $`-1` at {lean}`p`. -/
 theorem exists_mul_eq_of_wallHit_eq_some {π : PLPath 𝕜 V} (h : wallHit F π = some p) :
     ∃ P q : PLPath 𝕜 V, π = P * q ∧ P.endpoint = p ∧ wallHit F P = some p ∧
       (∀ j, -1 ≤ P.minHeight (F j)) ∧ ∃ j, F j p = -1 := by
@@ -385,13 +393,13 @@ theorem exists_mul_eq_of_wallHit_eq_some {π : PLPath 𝕜 V} (h : wallHit F π 
     rw [minHeight_ofSegments, hn]
     simpa using hge n j
 
-/-- Every height is at least `-1` at the first wall hit. -/
+/-- Every height is at least $`-1` at the first wall hit. -/
 theorem neg_one_le_apply_of_wallHit_eq_some {π : PLPath 𝕜 V} (h : wallHit F π = some p) (j : J) :
     -1 ≤ F j p := by
   obtain ⟨P, q, -, hP, -, hge, -⟩ := exists_mul_eq_of_wallHit_eq_some h
   exact (hge j).trans (hP ▸ minHeight_le_apply_endpoint P)
 
-/-- Some height is `-1` at the first wall hit. -/
+/-- Some height is $`-1` at the first wall hit. -/
 theorem exists_apply_eq_neg_one_of_wallHit_eq_some {π : PLPath 𝕜 V} (h : wallHit F π = some p) :
     ∃ j, F j p = -1 := by
   obtain ⟨-, -, -, -, -, -, hj⟩ := exists_mul_eq_of_wallHit_eq_some h
@@ -404,7 +412,7 @@ theorem minHeight_le_apply_of_wallHit_eq_some {π : PLPath 𝕜 V} (h : wallHit 
   rw [minHeight_mul, ← hP]
   exact min_le_of_right_le (by linarith [minHeight_nonpos (f := F j) q])
 
-/-- **A path hits no wall exactly when all its minimal heights exceed `-1`.** -/
+/-- *A path hits no wall exactly when all its minimal heights exceed $`-1`.* -/
 theorem wallHit_eq_none_iff {π : PLPath 𝕜 V} :
     wallHit F π = none ↔ ∀ j, -1 < π.minHeight (F j) := by
   constructor
@@ -424,7 +432,7 @@ theorem wallHit_eq_none_iff {π : PLPath 𝕜 V} :
 
 variable {x : V} {i : J} {π π' : PLPath 𝕜 V}
 
-/-- **Lowering along a wall through the first wall hit keeps it**: by Kashiwara's tensor rule,
+/-- *Lowering along a wall through the first wall hit keeps it*: by Kashiwara's tensor rule,
 it acts after the first wall hit. -/
 theorem wallHit_eq_of_lower_eq_some (hp : wallHit F π = some p) (hi : F i p = -1)
     (h : lower (F i) x π = some π') : wallHit F π' = some p := by
@@ -435,8 +443,8 @@ theorem wallHit_eq_of_lower_eq_some (hp : wallHit F π = some p) (hi : F i p = -
   obtain ⟨q', -, rfl⟩ := Option.map_eq_some_iff.mp h
   exact wallHit_mul_of_eq_some hP q'
 
-/-- **Raising along a wall through the first wall hit keeps it**, as long as the minimal height
-along that wall is at most `-2`, so that raising acts after the first wall hit. -/
+/-- *Raising along a wall through the first wall hit keeps it*, as long as the minimal height
+along that wall is at most $`-2`, so that raising acts after the first wall hit. -/
 theorem wallHit_eq_of_raise_eq_some (hp : wallHit F π = some p) (hi : F i p = -1)
     (hmin : π.minHeight (F i) ≤ -2) (h : raise (F i) x π = some π') : wallHit F π' = some p := by
   obtain ⟨P, q, rfl, hPe, hP, hge, -⟩ := exists_mul_eq_of_wallHit_eq_some hp

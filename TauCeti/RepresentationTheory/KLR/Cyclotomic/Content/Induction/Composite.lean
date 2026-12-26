@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.D
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.Unique
 
+set_option doc.verso true
+
 /-!
 # Transitivity of graded cyclotomic induction
 
@@ -18,9 +20,10 @@ their union. More generally this holds whenever every sequence of the combined c
 the prescribed content in its initial block. For different colours this condition is essential:
 induction along two successive blocks selects fewer sequences than induction along their union.
 
-The comparison is the mate, under graded Frobenius reciprocity, of
-the inverse of `gradedRestrictionCompIso`. Transport functors account for propositionally
-equal strand counts and contents. No flatness or projectivity of induction is required.
+The comparison is the mate, under graded Frobenius reciprocity, of the inverse of
+{name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionCompIso`. Transport functors
+account for propositionally equal strand counts and contents. No flatness or projectivity of
+induction is required.
 
 ## References
 
@@ -59,7 +62,7 @@ def gradedInductionIsoOfEqZero {ν : I →₀ ℕ} (hν : ν = 0) :
       (eqToIso (contentCastEquivalence_functor P Λ hn hβ))
 
 /-- The zero-content comparison is the unique comparison of the induction adjunction
-with the inverse transport adjunction. Mathlib's `Adjunction.leftAdjointUniq` equations
+with the inverse transport adjunction. Mathlib's {name}`Adjunction.leftAdjointUniq` equations
 therefore characterize its components through the units and counits. -/
 theorem gradedInductionIsoOfEqZero_def {ν : I →₀ ℕ} (hν : ν = 0) :
     gradedInductionIsoOfEqZero.{u₁, u₂, v} P Λ β hν =
@@ -121,8 +124,8 @@ section Color
 
 variable (i : I) (m l : ℕ)
 
-/-- Induction along `m` strands and then `l` strands of colour `i` is induction along
-`m + l` strands of that colour, with the target transported to the iterated strand count. -/
+/-- Induction along {lean}`m` strands and then {lean}`l` strands of colour {lean}`i` is induction
+along $`m + l` strands of that colour, with the target transported to the iterated strand count. -/
 def gradedColorInductionCompIso :
     (gradedInductionFunctor.{u₁, u₂, max u₁ u₂ v} P Λ β (Finsupp.single i m) ⋙
         contentCastFunctor P Λ (Finsupp.degree.map_add β (Finsupp.single i m)).symm rfl) ⋙
@@ -186,9 +189,9 @@ theorem gradedColorInductionCompCastIso_def :
                (eqToIso (contentCastEquivalence_inverse P Λ hn hβ).symm))) := (rfl)
 
 /-- The composite of two same-colour block inductions is a direct sum of shifted copies of
-`Fᵢ^(m+l)`. The shifts are the exponents of `[m+l]ᵢ!`. This includes empty blocks.
+$`F_i^{m+l}`. The shifts are the exponents of $`[m+l]_i!`. This includes empty blocks.
 The composite is transported to the strand count and content of the one-block divided-power
-induction. The isomorphisms are natural in the input module `N`. -/
+induction. The isomorphisms are natural in the input module $`N`. -/
 theorem exists_iso_directSumObj_gradedColorInductionComp :
     ∃ E : ∀ N : GradedModuleCat.{max u₁ u₂ v} (contentGradedPiece P Λ (n := β.degree) β),
       ((gradedInductionFunctor.{u₁, u₂, max u₁ u₂ v} P Λ β (Finsupp.single i m) ⋙

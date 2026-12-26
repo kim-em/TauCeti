@@ -7,53 +7,67 @@ module
 
 public import TauCeti.Data.Finsupp.Weight
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Functors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composites of cyclotomic restriction
 
-Restricting a graded `R^Λ(β + ν + μ)`-module first to `R^Λ(β + ν)` (cutting by `e(β + ν, μ)`)
-and then to `R^Λ(β)` (cutting by `e(β, ν)`) is the same as restricting it to `R^Λ(β)` along
-`ν + μ` in one step, provided every colour sequence of content `ν + μ` begins with a sequence of
-content `ν`. This holds when `ν` and `μ` are multiples of a single simple root `αᵢ`, and fails in
-general: a sequence of content `αᵢ + αⱼ` may start with `j`.
+Restricting a graded $`R^{\Lambda}(\beta + \nu + \mu)`-module first to $`R^{\Lambda}(\beta + \nu)`
+(cutting by $`e(\beta + \nu, \mu)`) and then to $`R^{\Lambda}(\beta)` (cutting by $`e(\beta, \nu)`)
+is the same as restricting it to $`R^{\Lambda}(\beta)` along $`\nu + \mu` in one step, provided
+every colour sequence of content $`\nu + \mu` begins with a sequence of content $`\nu`. This holds
+when $`\nu` and $`\mu` are multiples of a single simple root $`\alpha_i`, and fails in general: a
+sequence of content $`\alpha_i + \alpha_j` may start with $`j`.
 
 The two routes start from modules over fixed-content algebras whose strand counts,
-`(β + ν).degree + μ.degree` and `β.degree + (ν + μ).degree`, and contents,
-`β + ν + μ` and `β + (ν + μ)`, agree only
-propositionally. They are compared through `contentCastAlgEquiv`, the isomorphism placing the
-strands of one cyclotomic quotient in the same positions of the other, and the induced
-transport `contentCastFunctor` of graded modules, which keeps underlying vectors and gradings.
+$`\operatorname{degree}(\beta + \nu) + \operatorname{degree}(\mu)` and
+$`\operatorname{degree}(\beta) + \operatorname{degree}(\nu + \mu)`, and contents,
+$`\beta + \nu + \mu` and $`\beta + (\nu + \mu)`, agree only propositionally. They are compared
+through
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentCastAlgEquiv)}`contentCastAlgEquiv`,
+the isomorphism placing the strands of one cyclotomic quotient in the same positions of the other,
+and the induced transport
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentCastFunctor)}`contentCastFunctor`
+of graded modules, which keeps underlying vectors and gradings.
 
-Applied to `Eᵢ`, this identifies the composite of `Eᵢ` at `β + mαᵢ` with graded restriction along
-`mαᵢ`, shifted by `dᵢ(m(1 - ⟨hᵢ, Λ - β⟩) + m(m - 1))`, with graded restriction along `(m + 1)αᵢ`
-and the corresponding shift. This is the inductive step identifying the `m`-fold composite
-`Eᵢ^m` of Kang–Kashiwara with graded restriction along `mαᵢ` with this shift, which
-`exists_iso_directSumObj_gradedDividedPowerRestriction` decomposes as `[m]ᵢ!` shifted copies of
-the divided power `Eᵢ^(m)`; the induction is `gradedColorRestrictionPowIso` below.
-The decomposition is in
-`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Composite`. The base case is
-`gradedRestrictionIsoOfEqZero`: graded restriction along the zero content is the identity, up to
-the transport `contentCastFunctor`.
+Applied to $`E_i`, this identifies the composite of $`E_i` at $`\beta + m\alpha_i` with graded
+restriction along $`m\alpha_i`, shifted by
+$`d_i(m(1 - \langle h_i, \Lambda - \beta\rangle) + m(m - 1))`, with graded restriction along
+$`(m + 1)\alpha_i` and the corresponding shift. This is the inductive step identifying the $`m`-fold
+composite $`E_i^m` of Kang–Kashiwara with graded restriction along $`m\alpha_i` with this shift,
+which
+{name (scope := "TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Basic")}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_iso_directSumObj_gradedDividedPowerRestriction`
+decomposes as $`[m]_i!` shifted copies of the divided power $`E_i^m`; the induction is
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionPowIso)}`gradedColorRestrictionPowIso`
+below. The decomposition is in
+{module -checked}`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Composite`. The
+base case is
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionIsoOfEqZero)}`gradedRestrictionIsoOfEqZero`:
+graded restriction along the zero content is the identity, up to the transport
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentCastFunctor)}`contentCastFunctor`.
 
 Everything holds over every commutative coefficient ring and for all parameters.
 
 ## Main definitions
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionIsoOfEqZero`: graded restriction
-  along the zero content is the transport of modules.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionCompIso`: transitivity of graded
-  restriction.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionCompIso`: `Eᵢ` followed by the
-  shifted restriction along `mαᵢ` is the shifted restriction along `(m + 1)αᵢ`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionIsoOfEqZero`: graded
+  restriction along the zero content is the transport of modules.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionCompIso`: transitivity of
+  graded restriction.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionCompIso`: $`E_i` followed
+  by the shifted restriction along $`m\alpha_i` is the shifted restriction along $`(m + 1)\alpha_i`.
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionPow`: the composite `Eᵢ^m`.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionPowIso`: its comparison with
-  shifted restriction along `mαᵢ`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionPow`: the composite
+  $`E_i^m`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionPowIso`: its comparison
+  with shifted restriction along $`m\alpha_i`.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
-  Khovanov–Lauda–Rouquier algebras*, §6, for the functors `Eᵢ` and their shifts.
+  Khovanov–Lauda–Rouquier algebras*, §6, for the functors $`E_i` and their shifts.
 -/
 
 public section
@@ -77,11 +91,11 @@ section Zero
 
 variable (β : I →₀ ℕ) {ν : I →₀ ℕ} (hν : ν = 0)
 
-/-- **Restriction along the zero content.** Graded restriction along a content `ν = 0` is the
-transport `contentCastFunctor` of modules from `R^Λ(β + ν)` to `R^Λ(β)`: the block projection
-`e(β, ν)` is the unit and the initial-block action is the transport of scalars. The content is
-only required to be propositionally zero, as for `ν = Finsupp.single i 0`. The isomorphism does
-not change underlying vectors. -/
+/-- *Restriction along the zero content.* Graded restriction along a content $`\nu = 0` is the
+transport {name}`contentCastFunctor` of modules from $`R^{\Lambda}(\beta + \nu)` to
+$`R^{\Lambda}(\beta)`: the block projection $`e(\beta, \nu)` is the unit and the initial-block
+action is the transport of scalars. The content is only required to be propositionally zero, as for
+{forward_lean}`ν = Finsupp.single i 0`. The isomorphism does not change underlying vectors. -/
 def gradedRestrictionIsoOfEqZero :
     gradedRestriction.{v} P Λ β ν ≅
       contentCastFunctor P Λ (by rw [hν, map_zero, add_zero]) (by rw [hν, add_zero]) :=
@@ -105,7 +119,7 @@ def gradedRestrictionIsoOfEqZero :
 
 variable {β} {M : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν))}
 
-/-- The components of `gradedRestrictionIsoOfEqZero` do not change underlying vectors. -/
+/-- The components of {name}`gradedRestrictionIsoOfEqZero` do not change underlying vectors. -/
 @[simp]
 theorem contentCastObjAddEquiv_gradedRestrictionIsoOfEqZero_hom_app
     (x : (gradedRestriction P Λ β ν).obj M) :
@@ -113,7 +127,8 @@ theorem contentCastObjAddEquiv_gradedRestrictionIsoOfEqZero_hom_app
       gradedRestrictionInclusion P Λ β ν M x := by
   simp [gradedRestrictionIsoOfEqZero]
 
-/-- The inverse components of `gradedRestrictionIsoOfEqZero` do not change underlying vectors. -/
+/-- The inverse components of {name}`gradedRestrictionIsoOfEqZero` do not change underlying vectors.
+-/
 @[simp]
 theorem gradedRestrictionInclusion_gradedRestrictionIsoOfEqZero_inv_app
     (y : (contentCastFunctor P Λ (by rw [hν, map_zero, add_zero]) (by rw [hν, add_zero])).obj M) :
@@ -133,14 +148,14 @@ variable (β ν μ : I →₀ ℕ) {ρ : I →₀ ℕ} (hρ : ν + μ = ρ)
 variable {M : GradedModuleCat.{v} (contentGradedPiece P Λ
   (n := (β + ν).degree + μ.degree) (β + ν + μ))}
 
-/-- The vector of `M` underlying a vector of the iterated restriction. -/
+/-- The vector of {lean}`M` underlying a vector of the iterated restriction. -/
 private abbrev iterIncl
     (x : (gradedRestriction P Λ β ν).obj ((contentCastFunctor P Λ
       (Finsupp.degree.map_add β ν) rfl).obj ((gradedRestriction P Λ (β + ν) μ).obj M))) : M :=
   gradedRestrictionInclusion P Λ (β + ν) μ M (contentCastObjAddEquiv P Λ _ _ _
     (gradedRestrictionInclusion P Λ β ν _ x))
 
-/-- The vector of `M` underlying a vector of the restriction of the transported module. -/
+/-- The vector of {lean}`M` underlying a vector of the restriction of the transported module. -/
 private abbrev directIncl
     (z : (gradedRestriction P Λ β ρ).obj
       ((contentCastFunctor P Λ (Finsupp.degree_add_add_eq_of_add_eq β hρ)
@@ -148,8 +163,9 @@ private abbrev directIncl
   contentCastObjAddEquiv P Λ _ _ M (gradedRestrictionInclusion P Λ β ρ _ z)
 
 variable {β ν μ} in
-/-- Through the transport `contentCastFunctor`, an element `w` of `R^Λ(β + ν)` acts on the
-graded restriction `e(β + ν, μ)M` as the ambient element `w ⊗ e(μ)` of `R^Λ(β + ν + μ)`. -/
+/-- Through the transport {name}`contentCastFunctor`, an element {lean}`w` of
+$`R^{\Lambda}(\beta + \nu)` acts on the graded restriction $`e(\beta + \nu, \mu)M` as the ambient
+element $`w \otimes e(\mu)` of $`R^{\Lambda}(\beta + \nu + \mu)`. -/
 private theorem gradedRestrictionInclusion_contentCast_smul
     (w : (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree + ν.degree) (Λ := Λ) (β + ν)).Corner)
@@ -167,25 +183,25 @@ private theorem gradedRestrictionInclusion_contentCast_smul
     val_contentInitialBlockMap_apply, val_contentCastAlgEquiv_apply,
     initialBlockMap_initialBlockMap]
 
-/-- Compression to the total content `β + ν + μ`. -/
+/-- Compression to the total content $`\beta + \nu + \mu`. -/
 private abbrev totalCompress :=
   (isIdempotentElem_mkAlgHom_contentIdempotent
     (P := P) (n := (β + ν).degree + μ.degree) (Λ := Λ) (β + ν + μ)).compressAlgHom k
     (isMulCentral_mkAlgHom_contentIdempotent (β + ν + μ))
 
-/-- The ambient projection through which `e(β, ν)` acts on the iterated restriction. -/
+/-- The ambient projection through which $`e(\beta, \nu)` acts on the iterated restriction. -/
 private abbrev iterProjection : CyclotomicQuiverHeckeAlgebra P ((β + ν).degree + μ.degree) Λ :=
   initialBlockMap P Λ (β.degree + ν.degree) ((β + ν).degree + μ.degree)
     (by rw [Finsupp.degree.map_add β ν]; omega) (concatIdempotent P Λ β.degree ν.degree β ν) *
     finalBlockMap P Λ (β + ν).degree μ.degree (contentIdempotent μ)
 
-/-- The ambient projection through which `e(β, ρ)` acts on the transported module. -/
+/-- The ambient projection through which $`e(\beta, \rho)` acts on the transported module. -/
 private abbrev directProjection : CyclotomicQuiverHeckeAlgebra P ((β + ν).degree + μ.degree) Λ :=
   initialBlockMap P Λ (β.degree + ρ.degree) ((β + ν).degree + μ.degree)
     (Finsupp.degree_add_add_eq_of_add_eq β hρ).ge (concatIdempotent P Λ β.degree ρ.degree β ρ)
 
-/-- Through the transport, the block projection `e(β, ν)` acts on the restriction
-`e(β + ν, μ)M` as `iterProjection`. -/
+/-- Through the transport, the block projection $`e(\beta, \nu)` acts on the restriction
+$`e(\beta + \nu, \mu)M` as {name}`iterProjection`. -/
 private theorem iterProjection_smul
     (w : (contentCastFunctor P Λ (Finsupp.degree.map_add β ν) rfl).obj
       ((gradedRestriction P Λ (β + ν) μ).obj M)) :
@@ -198,7 +214,8 @@ private theorem iterProjection_smul
   rw [gradedRestrictionInclusion_contentCast_smul, IsIdempotentElem.val_compressAlgHom,
     mkAlgHom_contentIdempotent_mul_concatIdempotent]
 
-/-- The block projection `e(β, ρ)` acts on the transported module as `directProjection`. -/
+/-- The block projection $`e(\beta, \rho)` acts on the transported module as
+{name}`directProjection`. -/
 private theorem contentCastObjAddEquiv_concatIdempotent_smul
     (w : (contentCastFunctor P Λ (Finsupp.degree_add_add_eq_of_add_eq β hρ)
         ((add_assoc β ν μ).trans (congrArg (β + ·) hρ))).obj M) :
@@ -211,7 +228,7 @@ private theorem contentCastObjAddEquiv_concatIdempotent_smul
         contentCastObjAddEquiv P Λ _ _ M w := by
   rw [contentCastObjAddEquiv_smul, contentCastAlgEquiv_compressAlgHom]
 
-/-- The iterated restriction is fixed by `iterProjection`. -/
+/-- The iterated restriction is fixed by {name}`iterProjection`. -/
 private theorem iterProjection_smul_iterIncl
     (x : (gradedRestriction P Λ β ν).obj ((contentCastFunctor P Λ
       (Finsupp.degree.map_add β ν) rfl).obj ((gradedRestriction P Λ (β + ν) μ).obj M))) :
@@ -220,7 +237,7 @@ private theorem iterProjection_smul_iterIncl
   rw [iterIncl, iterProjection_smul, concatIdempotent_smul_gradedRestrictionInclusion]
 
 include hνμ in
-/-- The iterated restriction is fixed by `directProjection`. -/
+/-- The iterated restriction is fixed by {name}`directProjection`. -/
 private theorem directProjection_smul_iterIncl
     (x : (gradedRestriction P Λ β ν).obj ((contentCastFunctor P Λ
       (Finsupp.degree.map_add β ν) rfl).obj ((gradedRestriction P Λ (β + ν) μ).obj M))) :
@@ -233,7 +250,7 @@ private theorem directProjection_smul_iterIncl
     concatIdempotent_smul_gradedRestrictionInclusion]
   exact iterProjection_smul_iterIncl P Λ β ν μ x
 
-/-- The restriction of the transported module is fixed by `directProjection`. -/
+/-- The restriction of the transported module is fixed by {name}`directProjection`. -/
 private theorem directProjection_smul_directIncl
     (z : (gradedRestriction P Λ β ρ).obj
       ((contentCastFunctor P Λ (Finsupp.degree_add_add_eq_of_add_eq β hρ)
@@ -243,7 +260,7 @@ private theorem directProjection_smul_directIncl
   rw [directIncl, ← contentCastObjAddEquiv_concatIdempotent_smul,
     concatIdempotent_smul_gradedRestrictionInclusion]
 
-/-- On the iterated restriction, `b ∈ R^Λ(β)` acts as its initial-block image. -/
+/-- On the iterated restriction, $`b \in R^{\Lambda}(\beta)` acts as its initial-block image. -/
 private theorem iterIncl_smul
     (b : (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree) (Λ := Λ) β).Corner)
@@ -260,8 +277,8 @@ private theorem iterIncl_smul
   rw [← mul_smul, ← map_mul]
   exact iterProjection_smul_iterIncl P Λ β ν μ x
 
-/-- On the restriction of the transported module, `b ∈ R^Λ(β)` acts as its initial-block
-image. -/
+/-- On the restriction of the transported module, $`b \in R^{\Lambda}(\beta)` acts as its
+initial-block image. -/
 private theorem directIncl_smul
     (b : (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree) (Λ := Λ) β).Corner)
@@ -288,8 +305,8 @@ private theorem directIncl_smul
 
 variable (M) in
 include hνμ in
-/-- The components of `gradedRestrictionCompIso`: both restrictions are the vectors of `M` fixed
-by `directProjection`. -/
+/-- The components of {forward}`gradedRestrictionCompIso`: both restrictions are the vectors of
+{lean}`M` fixed by {name}`directProjection`. -/
 private def gradedRestrictionCompObjIso :
     (gradedRestriction P Λ β ν).obj ((contentCastFunctor P Λ (Finsupp.degree.map_add β ν) rfl).obj
       ((gradedRestriction P Λ (β + ν) μ).obj M)) ≅
@@ -339,7 +356,7 @@ private def gradedRestrictionCompObjIso :
         simp [iterIncl] } fun p x ↦ by simp [iterIncl]
 
 include hνμ in
-/-- The components of `gradedRestrictionCompObjIso` do not change underlying vectors. -/
+/-- The components of {name}`gradedRestrictionCompObjIso` do not change underlying vectors. -/
 private theorem directIncl_gradedRestrictionCompObjIso_hom
     (x : (gradedRestriction P Λ β ν).obj ((contentCastFunctor P Λ
       (Finsupp.degree.map_add β ν) rfl).obj ((gradedRestriction P Λ (β + ν) μ).obj M))) :
@@ -348,12 +365,13 @@ private theorem directIncl_gradedRestrictionCompObjIso_hom
   rw [gradedRestrictionCompObjIso, isoMk_hom_hom]
   simp [directIncl]
 
-/-- **Transitivity of graded cyclotomic restriction.** Restricting a graded
-`R^Λ(β + ν + μ)`-module to `R^Λ(β + ν)` and then to `R^Λ(β)` is restricting it to `R^Λ(β)` along
-`ρ = ν + μ` directly, provided every colour sequence of content `ν + μ` starts with a sequence of
-content `ν` (for instance when `ν` and `μ` are multiples of one simple root). The strand counts
-and contents of the two routes agree only propositionally; `contentCastFunctor` transports
-between them. The isomorphism does not change underlying vectors. -/
+/-- *Transitivity of graded cyclotomic restriction.* Restricting a graded
+$`R^{\Lambda}(\beta + \nu + \mu)`-module to $`R^{\Lambda}(\beta + \nu)` and then to
+$`R^{\Lambda}(\beta)` is restricting it to $`R^{\Lambda}(\beta)` along $`\rho = \nu + \mu` directly,
+provided every colour sequence of content $`\nu + \mu` starts with a sequence of content {lean}`ν`
+(for instance when {lean}`ν` and {lean}`μ` are multiples of one simple root). The strand counts and
+contents of the two routes agree only propositionally; {name}`contentCastFunctor` transports between
+them. The isomorphism does not change underlying vectors. -/
 def gradedRestrictionCompIso :
     gradedRestriction.{v} P Λ (β + ν) μ ⋙
         contentCastFunctor P Λ (Finsupp.degree.map_add β ν) rfl ⋙ gradedRestriction P Λ β ν ≅
@@ -372,8 +390,9 @@ def gradedRestrictionCompIso :
     simp [iterIncl]
 
 include hνμ in
-/-- The components of `gradedRestrictionCompIso` do not change underlying vectors. Not `@[simp]`:
-the types in its left-hand side mention composite functors, which `simp` unfolds. -/
+/-- The components of {name}`gradedRestrictionCompIso` do not change underlying vectors. Not
+{attr}`@[simp]`: the types in its left-hand side mention composite functors, which {tactic}`simp`
+unfolds. -/
 theorem contentCastObjAddEquiv_gradedRestrictionCompIso_hom_app
     (x : (gradedRestriction P Λ β ν).obj ((contentCastFunctor P Λ
       (Finsupp.degree.map_add β ν) rfl).obj ((gradedRestriction P Λ (β + ν) μ).obj M))) :
@@ -386,8 +405,8 @@ theorem contentCastObjAddEquiv_gradedRestrictionCompIso_hom_app
   exact directIncl_gradedRestrictionCompObjIso_hom P Λ β ν μ hρ hνμ x
 
 include hνμ in
-/-- The inverse components of `gradedRestrictionCompIso` do not change underlying vectors. Not
-`@[simp]`, for the same reason. -/
+/-- The inverse components of {name}`gradedRestrictionCompIso` do not change underlying vectors. Not
+{attr}`@[simp]`, for the same reason. -/
 theorem gradedRestrictionInclusion_gradedRestrictionCompIso_inv_app
     (z : (gradedRestriction P Λ β ρ).obj
       ((contentCastFunctor P Λ (Finsupp.degree_add_add_eq_of_add_eq β hρ)
@@ -406,12 +425,14 @@ section Color
 
 variable (β : I →₀ ℕ) (i : I) (m : ℕ)
 
-/-- **`Eᵢ` followed by the shifted restriction along `mαᵢ`.** Applying `Eᵢ` at `β + mαᵢ` and then
-graded restriction along `mαᵢ`, shifted by `dᵢ(m(1 - ⟨hᵢ, Λ - β⟩) + m(m - 1))` (the shift of
-`Eᵢ^m`), is graded restriction along `(m + 1)αᵢ` with the corresponding shift of `Eᵢ^{m+1}`. This
-is the inductive step identifying the `m`-fold composite `Eᵢ^m` with the shifted restriction that
-`exists_iso_directSumObj_gradedDividedPowerRestriction` decomposes. The strand counts and contents
-of the two sides agree only propositionally; `contentCastFunctor` transports between them. -/
+/-- *$`E_i` followed by the shifted restriction along $`m\alpha_i`.* Applying $`E_i` at
+$`\beta + m\alpha_i` and then graded restriction along $`m\alpha_i`, shifted by
+$`d_i(m(1 - \langle h_i, \Lambda - \beta\rangle) + m(m - 1))` (the shift of $`E_i^m`), is graded
+restriction along $`(m + 1)\alpha_i` with the corresponding shift of $`E_i^{m+1}`. This is the
+inductive step identifying the {lean}`m`-fold composite $`E_i^m` with the shifted restriction that
+{name (scope := "TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Basic")}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_iso_directSumObj_gradedDividedPowerRestriction`
+decomposes. The strand counts and contents of the two sides agree only propositionally;
+{name}`contentCastFunctor` transports between them. -/
 def gradedColorRestrictionCompIso :
     gradedColorRestriction.{v} P Λ (β + Finsupp.single i m) i ⋙
         contentCastFunctor P Λ (Finsupp.degree.map_add β (Finsupp.single i m)) rfl ⋙
@@ -447,9 +468,9 @@ def gradedColorRestrictionCompIso :
       (gradedRestrictionCompIso P Λ β (Finsupp.single i m) (Finsupp.single i 1)
         (Finsupp.single_add i m 1).symm (content_castAdd_eq_single i m 1)) _
 
-/-- `gradedColorRestrictionCompIso` is assembled from the shift comparisons
-`contentCastShiftIso` and `gradedRestrictionShiftIso`, the additivity of shifts, and the
-transitivity isomorphism `gradedRestrictionCompIso`; their component formulas compute its
+/-- {name}`gradedColorRestrictionCompIso` is assembled from the shift comparisons
+{name}`contentCastShiftIso` and {name}`gradedRestrictionShiftIso`, the additivity of shifts, and the
+transitivity isomorphism {name}`gradedRestrictionCompIso`; their component formulas compute its
 components. -/
 theorem gradedColorRestrictionCompIso_def :
     gradedColorRestrictionCompIso.{v} P Λ β i m =
@@ -484,10 +505,11 @@ section Power
 
 variable (β : I →₀ ℕ) (i : I)
 
-/-- **The `m`-fold composite `Eᵢ^m`.** It takes graded `R^Λ(β + mαᵢ)`-modules to graded
-`R^Λ(β)`-modules. For `m = 0` it is the transport from `R^Λ(β + 0αᵢ)` to `R^Λ(β)`; `Eᵢ^{m+1}`
-applies `Eᵢ` at `β + mαᵢ` and then `Eᵢ^m`, joined by transports of modules between equal contents
-and strand counts. -/
+/-- *The {lean}`m`-fold composite $`E_i^m`.* It takes graded
+$`R^{\Lambda}(\beta + m\alpha_i)`-modules to graded $`R^{\Lambda}(\beta)`-modules. For $`m = 0` it
+is the transport from $`R^{\Lambda}(\beta + 0\alpha_i)` to $`R^{\Lambda}(\beta)`; $`E_i^{m+1}`
+applies $`E_i` at $`\beta + m\alpha_i` and then $`E_i^m`, joined by transports of modules between
+equal contents and strand counts. -/
 def gradedColorRestrictionPow : (m : ℕ) →
     GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + (Finsupp.single i m).degree)
       (β + Finsupp.single i m)) ⥤ GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree) β)
@@ -500,12 +522,12 @@ def gradedColorRestrictionPow : (m : ℕ) →
       contentCastFunctor P Λ (Finsupp.degree.map_add β (Finsupp.single i m)) rfl ⋙
       gradedColorRestrictionPow m
 
-/-- `Eᵢ^0` is the transport from `R^Λ(β + 0αᵢ)` to `R^Λ(β)`. -/
+/-- $`E_i^0` is the transport from $`R^{\Lambda}(\beta + 0\alpha_i)` to $`R^{\Lambda}(\beta)`. -/
 theorem gradedColorRestrictionPow_zero :
     gradedColorRestrictionPow.{v} P Λ β i 0 = contentCastFunctor P Λ (by simp) (by simp) :=
   (rfl)
 
-/-- `Eᵢ^{m+1}` is `Eᵢ` at `β + mαᵢ` followed by `Eᵢ^m`. -/
+/-- $`E_i^{m+1}` is $`E_i` at $`\beta + m\alpha_i` followed by $`E_i^m`. -/
 theorem gradedColorRestrictionPow_succ (m : ℕ) :
     gradedColorRestrictionPow.{v} P Λ β i (m + 1) =
       contentCastFunctor P Λ
@@ -516,9 +538,10 @@ theorem gradedColorRestrictionPow_succ (m : ℕ) :
         gradedColorRestrictionPow P Λ β i m :=
   (rfl)
 
-/-- **`Eᵢ^m` is shifted restriction along `mαᵢ`.** The `m`-fold composite of `Eᵢ` is graded
-restriction `M ↦ e(β, mαᵢ)M` followed by the shift `dᵢ(m(1 - ⟨hᵢ, Λ - β⟩) + m(m - 1))`, the sum of
-the shifts of its factors. -/
+/-- *$`E_i^m` is shifted restriction along $`m\alpha_i`.* The {lean}`m`-fold composite of $`E_i` is
+graded restriction $`M \mapsto e(\beta, m\alpha_i)M` followed by the shift
+$`d_i(m(1 - \langle h_i, \Lambda - \beta\rangle) + m(m - 1))`, the sum of the shifts of its factors.
+-/
 def gradedColorRestrictionPowIso : (m : ℕ) →
     gradedColorRestrictionPow.{v} P Λ β i m ≅
       gradedRestriction P Λ β (Finsupp.single i m) ⋙
@@ -546,8 +569,8 @@ theorem gradedColorRestrictionPowIso_zero :
   exact (Iso.refl_trans _).symm
 
 /-- The successor comparison is obtained by whiskering the preceding comparison, absorbing
-one more factor with `gradedColorRestrictionCompIso`, and cancelling the content transports.
-The source is transported along `gradedColorRestrictionPow_succ`. -/
+one more factor with {name}`gradedColorRestrictionCompIso`, and cancelling the content transports.
+The source is transported along {name}`gradedColorRestrictionPow_succ`. -/
 theorem gradedColorRestrictionPowIso_succ (m : ℕ) :
     cast (congrArg (fun F ↦ F ≅
       gradedRestriction.{v} P Λ β (Finsupp.single i (m + 1)) ⋙

@@ -7,46 +7,51 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.LongestElement
 public import TauCeti.RepresentationTheory.LSPath.Crystal.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The character of `B(λ)` is the longest Demazure character
+# The character of $`B(\lambda)` is the longest Demazure character
 
-Let `λ` be a dominant weight of a finite reduced root datum with weight lattice `X`, and let
-`ω = (i₁, …, iᵣ)` be a reduced word of the longest element `w₀` of the Weyl group. Write
-`D_{w₀} = D_{i₁} ⋯ D_{iᵣ}` for the product of the integral Demazure operators
-(`RootPairing.demazureOperator`) along `ω`; it does not depend on the reduced word
-(`RootPairing.prod_map_demazureOperator_eq_of_wordProd_eq`). This file proves that the
-character of Littelmann's crystal `B(λ)` of Lakshmibai–Seshadri paths is
+Let $`\lambda` be a dominant weight of a finite reduced root datum with weight lattice $`X`, and let
+$`\omega = (i_1, \ldots, i_r)` be a reduced word of the longest element $`w_0` of the Weyl group.
+Write $`D_{w_0} = D_{i_1} \cdots D_{i_r}` for the product of the integral Demazure operators
+({name}`RootPairing.demazureOperator`) along $`\omega`; it does not depend on the reduced word
+({name}`RootPairing.prod_map_demazureOperator_eq_of_wordProd_eq`). This file proves that the
+character of Littelmann's crystal $`B(\lambda)` of Lakshmibai–Seshadri paths is
 
-`char B(λ) = D_{w₀}(e^λ)`
+$`\operatorname{char} B(\lambda) = D_{w_0}(e^\lambda)`
 
-in the group ring `ℤ[X]`
-(`TauCeti.LSPath.formalCharacter_crystal_eq_prod_map_demazureOperator_single`).
-Both sides become the dot alternatization `J(e^λ)` after multiplication by the Weyl denominator
-`Δ = ∏_{α > 0} (1 - e^{-α})`: the left side by Littelmann's character formula
-(`TauCeti.LSPath.weylDenominator_mul_formalCharacter_crystal`), the right side by Demazure's
-formula for the longest element (`RootPairing.weylDenominator_mul_prod_map_demazureOperator`).
-Multiplication by `Δ` is injective on `ℤ[X]` (`TauCeti.isRegular_weylDenominator`).
+in the group ring $`\mathbb{Z}[X]`
+({forward}`TauCeti.LSPath.formalCharacter_crystal_eq_prod_map_demazureOperator_single`). Both sides
+become the dot alternatization $`J(e^\lambda)` after multiplication by the Weyl denominator
+$`\Delta = \prod_{\alpha > 0} (1 - e^{-\alpha})`: the left side by Littelmann's character formula
+({name}`TauCeti.LSPath.weylDenominator_mul_formalCharacter_crystal`), the right side by Demazure's
+formula for the longest element ({name}`RootPairing.weylDenominator_mul_prod_map_demazureOperator`).
+Multiplication by $`\Delta` is injective on $`\mathbb{Z}[X]`
+({name}`TauCeti.isRegular_weylDenominator`).
 
 The same identity is stated on the lattice weights of the paths, and coefficientwise: the
-multiplicity of a weight `ν` in `D_{w₀}(e^λ)` is the number of Lakshmibai–Seshadri paths of
-shape `λ` ending at `ν`. In particular the coefficients of `D_{w₀}(e^λ)` are nonnegative, which
-is not visible from the signed root strings defining the Demazure operators.
+multiplicity of a weight $`\nu` in $`D_{w_0}(e^\lambda)` is the number of Lakshmibai–Seshadri paths
+of shape $`\lambda` ending at $`\nu`. In particular the coefficients of $`D_{w_0}(e^\lambda)` are
+nonnegative, which is not visible from the signed root strings defining the Demazure operators.
 
 ## Main results
 
-* `TauCeti.LSPath.formalCharacter_crystal_eq_prod_map_demazureOperator_single`:
-  `char B(λ) = D_{w₀}(e^λ)`.
-* `TauCeti.LSPath.finsum_single_weight_eq_prod_map_demazureOperator_single`: the same identity
-  on the lattice weights of the paths, `∑_π e^{wt π} = D_{w₀}(e^λ)`.
-* `TauCeti.LSPath.coeff_prod_map_demazureOperator_single_eq_natCard`: the coefficient of `e^ν`
-  in `D_{w₀}(e^λ)` is the number of paths of shape `λ` and weight `ν`.
+* {forward}`TauCeti.LSPath.formalCharacter_crystal_eq_prod_map_demazureOperator_single`:
+  $`\operatorname{char} B(\lambda) = D_{w_0}(e^\lambda)`.
+* {forward}`TauCeti.LSPath.finsum_single_weight_eq_prod_map_demazureOperator_single`: the same
+  identity on the lattice weights of the paths,
+  $`\sum_\pi e^{\operatorname{wt} \pi} = D_{w_0}(e^\lambda)`.
+* {forward}`TauCeti.LSPath.coeff_prod_map_demazureOperator_single_eq_natCard`: the coefficient of
+  $`e^{\nu}` in $`D_{w_0}(e^\lambda)` is the number of paths of shape $`\lambda` and weight $`\nu`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Theorem 9.1.
-* M. Demazure, *Désingularisation des variétés de Schubert généralisées*, Ann. Sci. École
+* M. Demazure, _Désingularisation des variétés de Schubert généralisées_, Ann. Sci. École
   Norm. Sup. (4) 7 (1974), §2.
 -/
 
@@ -64,12 +69,13 @@ variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 include hlam hω hdesc
 
-/-- **The character of `B(λ)` is the longest Demazure character.** For a dominant weight `λ` and
-a reduced word `ω` of the longest element `w₀` (an element of which every simple reflection is a
-left descent), the formal character of the crystal `B(λ)` of Lakshmibai–Seshadri paths is the
-product of the Demazure operators along `ω` applied to `e^λ`:
+/-- *The character of $`B(\lambda)` is the longest Demazure character.* For a dominant weight
+$`\lambda` and a reduced word {lean}`ω` of the longest element $`w_0` (an element of which every
+simple reflection is a left descent), the formal character of the crystal $`B(\lambda)` of
+Lakshmibai–Seshadri paths is the product of the Demazure operators along {lean}`ω` applied to
+$`e^\lambda`:
 
-`char B(λ) = D_{w₀}(e^λ)`. -/
+$`\operatorname{char} B(\lambda) = D_{w_0}(e^\lambda)`. -/
 theorem formalCharacter_crystal_eq_prod_map_demazureOperator_single
     [Fintype (LSPath P b lam)] :
     (crystal hlam).formalCharacter =
@@ -80,9 +86,10 @@ theorem formalCharacter_crystal_eq_prod_map_demazureOperator_single
     ((weylDenominator_mul_formalCharacter_crystal hlam).trans
       (weylDenominator_mul_prod_map_demazureOperator P b hω hdesc _).symm)
 
-/-- **The longest Demazure character on lattice weights**: for a dominant weight `λ` and a
-reduced word `ω` of the longest element `w₀`, summing `e^{wt π}` over the Lakshmibai–Seshadri
-paths `π` of shape `λ` gives `∑_π e^{wt π} = D_{w₀}(e^λ)`. -/
+/-- *The longest Demazure character on lattice weights*: for a dominant weight $`\lambda` and a
+reduced word {lean}`ω` of the longest element $`w_0`, summing $`e^{wt \pi}` over the
+Lakshmibai–Seshadri paths $`\pi` of shape $`\lambda` gives
+$`\sum_\pi e^{\operatorname{wt} \pi} = D_{w_0}(e^\lambda)`. -/
 theorem finsum_single_weight_eq_prod_map_demazureOperator_single :
     ∑ᶠ π : LSPath P b lam, AddMonoidAlgebra.single π.weight (1 : ℤ) =
       (ω.map fun i : b.support ↦ P.demazureOperator i).prod (AddMonoidAlgebra.single lam 1) := by
@@ -91,10 +98,10 @@ theorem finsum_single_weight_eq_prod_map_demazureOperator_single :
   rw [finsum_single_weight_eq_formalCharacter_crystal hlam,
     formalCharacter_crystal_eq_prod_map_demazureOperator_single hlam hω hdesc]
 
-/-- **Weight multiplicities of the longest Demazure character**: for a dominant weight `λ` and a
-reduced word `ω` of the longest element `w₀`, the coefficient of `e^ν` in `D_{w₀}(e^λ)` is the
-number of Lakshmibai–Seshadri paths of shape `λ` and weight `ν`. In particular it is
-nonnegative. -/
+/-- *Weight multiplicities of the longest Demazure character*: for a dominant weight $`\lambda` and
+a reduced word {lean}`ω` of the longest element $`w_0`, the coefficient of $`e^{\nu}` in
+$`D_{w_0}(e^\lambda)` is the number of Lakshmibai–Seshadri paths of shape $`\lambda` and weight
+{lean}`ν`. In particular it is nonnegative. -/
 theorem coeff_prod_map_demazureOperator_single_eq_natCard (ν : X) :
     ((ω.map fun i : b.support ↦ P.demazureOperator i).prod
         (AddMonoidAlgebra.single lam 1)).coeff ν =

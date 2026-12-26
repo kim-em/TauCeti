@@ -9,50 +9,56 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Produc
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.HomologySequence
 public import TauCeti.RepresentationTheory.Rep.TensorShortExact
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product and the connecting maps of a short exact sequence
 
-The Tate cup product is defined in the second variable by the rule `x ∪ δ y = (-1)^p δ (x ∪ y)`
-for the connecting maps `δ` of the upward dimension-shifting sequence when `y` has degree `q ≥ 0`,
-and of the downward one when `q < 0` (`TauCeti.TateCohomology.cup_dimensionShiftUpIso_hom`,
-`TauCeti.TateCohomology.cup_dimensionShiftDownIso_hom`). This file extends the rule, in every
-degree `q`, to the connecting maps of every short exact sequence `0 → N₁ → N₂ → N₃ → 0` whose first
-map has a `k`-linear retraction (`TauCeti.TateCohomology.cup_δ_of_leftInverse`). This applies in
-particular to the tensor products of the dimension-shifting sequences with a representation, which
-are split `k`-linearly but in general not as sequences of representations.
+The Tate cup product is defined in the second variable by the rule
+$`x \cup \delta y = (-1)^p \delta (x \cup y)` for the connecting maps $`\delta` of the upward
+dimension-shifting sequence when $`y` has degree $`q \ge 0`, and of the downward one when $`q < 0`
+({name}`TauCeti.TateCohomology.cup_dimensionShiftUpIso_hom`,
+{name}`TauCeti.TateCohomology.cup_dimensionShiftDownIso_hom`). This file extends the rule, in every
+degree $`q`, to the connecting maps of every short exact sequence $`0 \to N_1 \to N_2 \to N_3 \to 0`
+whose first map has a $`k`-linear retraction
+({forward}`TauCeti.TateCohomology.cup_δ_of_leftInverse`). This applies in particular to the tensor
+products of the dimension-shifting sequences with a representation, which are split $`k`-linearly
+but in general not as sequences of representations.
 
-When the first factor `M` is flat over `k`, the rule holds for every short exact sequence in the
-second variable (`TauCeti.TateCohomology.cup_δ_of_flat`). This covers sequences which do not split
-over `k`, such as `0 → ℤ → ℚ → ℚ/ℤ → 0` against classes of the trivial representation `ℤ`, whose
-connecting map produces the class `δχ ∈ H²(G, ℤ)` of a character `χ` in the Artin–Tate character
-formula.
+When the first factor $`M` is flat over $`k`, the rule holds for every short exact sequence in the
+second variable ({forward}`TauCeti.TateCohomology.cup_δ_of_flat`). This covers sequences which do
+not split over $`k`, such as $`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`
+against classes of the trivial representation $`\mathbb{Z}`, whose connecting map produces the class
+$`\delta\chi \in H^2(G, \mathbb{Z})` of a character $`\chi` in the Artin–Tate character formula.
 
-In the first variable, the rule `δ (x ∪ y) = δ x ∪ y` holds for every short exact sequence whose
-first map has a `k`-linear retraction (`TauCeti.TateCohomology.δ_cup_of_leftInverse`), where the
-connecting map on the left is that of the tensor product of the sequence on the right with the
-second factor. It is proved by the same dimension shifting in the second variable, using that the
-connecting maps of the `3 × 3` diagram of tensor products of two `k`-split short exact sequences
-anticommute (`TauCeti.TateCohomology.δ_comp_δ_eq_neg`).
+In the first variable, the rule $`\delta (x \cup y) = \delta x \cup y` holds for every short exact
+sequence whose first map has a $`k`-linear retraction
+({forward}`TauCeti.TateCohomology.δ_cup_of_leftInverse`), where the connecting map on the left is
+that of the tensor product of the sequence on the right with the second factor. It is proved by the
+same dimension shifting in the second variable, using that the connecting maps of the $`3 \times 3`
+diagram of tensor products of two $`k`-split short exact sequences anticommute
+({name}`TauCeti.TateCohomology.δ_comp_δ_eq_neg`).
 
 ## Main statements
 
-* `TauCeti.TateCohomology.cup_δ_of_leftInverse`: for a short exact sequence whose first map has a
-  `k`-linear retraction, `x ∪ δ y = (-1)^p δ (x ∪ y)` for `x` of degree `p` and `y` of any degree
-  `q`.
-* `TauCeti.TateCohomology.cup_δ_of_flat`: if the underlying module of `M` is flat over `k`, then
-  `x ∪ δ y = (-1)^p δ (x ∪ y)` for every short exact sequence, `x` of degree `p` and `y` of any
-  degree `q`.
-* `TauCeti.TateCohomology.δ_cup_of_leftInverse`: the rule in the first variable: for a short exact
-  sequence whose first map has a `k`-linear retraction, `δ (x ∪ y) = δ x ∪ y` for `x` and `y` of
-  any degrees.
+* {forward}`TauCeti.TateCohomology.cup_δ_of_leftInverse`: for a short exact sequence whose first map
+  has a $`k`-linear retraction, $`x \cup \delta y = (-1)^p \delta (x \cup y)` for $`x` of degree
+  $`p` and $`y` of any degree $`q`.
+* {forward}`TauCeti.TateCohomology.cup_δ_of_flat`: if the underlying module of $`M` is flat over
+  $`k`, then $`x \cup \delta y = (-1)^p \delta (x \cup y)` for every short exact sequence, $`x` of
+  degree $`p` and $`y` of any degree $`q`.
+* {forward}`TauCeti.TateCohomology.δ_cup_of_leftInverse`: the rule in the first variable: for a
+  short exact sequence whose first map has a $`k`-linear retraction,
+  $`\delta (x \cup y) = \delta x \cup y` for $`x` and $`y` of any degrees.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter IV (Atiyah–Wall),
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter IV (Atiyah–Wall),
   §7.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public noncomputable section
@@ -74,9 +80,9 @@ identity on `N₃`: on `Ind_⊥^G N₃` it is `⟦g ⊗ₜ n⟧ ↦ g⁻¹ • s
 of the two sequences, and of their tensor products with the first factor, are related by
 naturality of the connecting maps, and the cup product is natural in the second variable. -/
 
-/-- The morphism from a short exact sequence whose first map has a `k`-linear retraction `r` to the
-upward dimension-shifting sequence of its first term: the identity on the first term, and
-`n ↦ (g ↦ r (g • n))` on the middle term. -/
+/-- The morphism from a short exact sequence whose first map has a {lean}`k`-linear retraction
+{lean}`r` to the upward dimension-shifting sequence of its first term: the identity on the first
+term, and $`n \mapsto (g \mapsto r (g \cdot n))` on the middle term. -/
 private def toDimensionShiftUpSES {S : ShortComplex (Rep k G)} (hS : S.ShortExact)
     {r : S.X₂.V →ₗ[k] S.X₁.V} (hr : Function.LeftInverse r S.f.hom) :
     S ⟶ ShortComplex.mk (coindBotUnit S.X₁) (dimensionShiftUpπ S.X₁)
@@ -92,9 +98,9 @@ private def toDimensionShiftUpSES {S : ShortComplex (Rep k G)} (hS : S.ShortExac
       exact (comp_toCoindBot_of_leftInverse S.f hr).symm
     comm₂₃ := (hS.exact.g_desc _ _).symm }
 
-/-- The morphism to a short exact sequence whose last map has a `k`-linear section `s` from the
-downward dimension-shifting sequence of its last term: the identity on the last term, and
-`⟦g ⊗ₜ a⟧ ↦ g⁻¹ • s a` on the middle term. -/
+/-- The morphism to a short exact sequence whose last map has a {lean}`k`-linear section {lean}`s`
+from the downward dimension-shifting sequence of its last term: the identity on the last term, and
+$`[g \otimes a] \mapsto g^{-1} \cdot s(a)` on the middle term. -/
 private def fromDimensionShiftDownSES {S : ShortComplex (Rep k G)} (hS : S.ShortExact)
     {s : S.X₃.V →ₗ[k] S.X₂.V} (hs : Function.RightInverse s S.g.hom) :
     ShortComplex.mk (dimensionShiftDownι S.X₃) (indBotCounit S.X₃)
@@ -112,8 +118,8 @@ private def fromDimensionShiftDownSES {S : ShortComplex (Rep k G)} (hS : S.Short
 
 variable [Fintype G]
 
-/-- The rule `x ∪ δ y = (-1)^p δ (x ∪ y)` for a short exact sequence whose first map has a
-`k`-linear retraction, when `y` has degree `q ≥ 0`. -/
+/-- The rule $`x \cup \delta y = (-1)^p \delta (x \cup y)` for a short exact sequence whose first
+map has a {lean}`k`-linear retraction, when {lean}`y` has degree $`q \ge 0`. -/
 private theorem cup_δ_of_leftInverse_of_nonneg (M : Rep k G) {S : ShortComplex (Rep k G)}
     (hS : S.ShortExact) {r : S.X₂.V →ₗ[k] S.X₁.V} (hr : Function.LeftInverse r S.f.hom)
     (hMS : (S.map (tensorLeft M)).ShortExact) {p q n : ℤ} (hq : 0 ≤ q) (h : p + q = n)
@@ -146,8 +152,8 @@ private theorem cup_δ_of_leftInverse_of_nonneg (M : Rep k G) {S : ShortComplex 
   -- `Ψ.τ₃` is `M ◁ Φ.τ₃` by definition of `tensorLeft`.
   rfl
 
-/-- The rule `x ∪ δ y = (-1)^p δ (x ∪ y)` for a short exact sequence whose last map has a
-`k`-linear section, when `y` has degree `q < 0`. -/
+/-- The rule $`x \cup \delta y = (-1)^p \delta (x \cup y)` for a short exact sequence whose last map
+has a {lean}`k`-linear section, when {lean}`y` has degree $`q < 0`. -/
 private theorem cup_δ_of_rightInverse_of_neg (M : Rep k G) {S : ShortComplex (Rep k G)}
     (hS : S.ShortExact) {s : S.X₃.V →ₗ[k] S.X₂.V} (hs : Function.RightInverse s S.g.hom)
     (hMS : (S.map (tensorLeft M)).ShortExact) {p q n : ℤ} (hq : q < 0) (h : p + q = n)
@@ -179,10 +185,11 @@ private theorem cup_δ_of_rightInverse_of_neg (M : Rep k G) {S : ShortComplex (R
   -- `Ψ.τ₁` is `M ◁ Φ.τ₁` by definition of `tensorLeft`.
   rfl
 
-/-- **The cup product rule for a split short exact sequence in the second variable.** For a short
-exact sequence `S` whose first map has a `k`-linear retraction, `x` of degree `p` and `y` of any
-degree `q`, `x ∪ δ y = (-1)^p δ (x ∪ y)`, where the second `δ` is the connecting map of the tensor
-product of `S` with `M`, which is short exact by `Rep.shortExact_map_tensorLeft_of_leftInverse`. -/
+/-- *The cup product rule for a split short exact sequence in the second variable.* For a short
+exact sequence {lean}`S` whose first map has a {lean}`k`-linear retraction, {lean}`x` of degree
+{lean}`p` and {lean}`y` of any degree {lean}`q`, $`x \cup \delta y = (-1)^p \delta (x \cup y)`,
+where the second $`\delta` is the connecting map of the tensor product of {lean}`S` with {lean}`M`,
+which is short exact by {name}`Rep.shortExact_map_tensorLeft_of_leftInverse`. -/
 theorem cup_δ_of_leftInverse (M : Rep k G) {S : ShortComplex (Rep k G)} (hS : S.ShortExact)
     {r : S.X₂.V →ₗ[k] S.X₁.V} (hr : Function.LeftInverse r S.f.hom) {p q n : ℤ}
     (h : p + q = n) (x : tateCohomology M p) (y : tateCohomology S.X₃ q) :
@@ -206,8 +213,8 @@ exact because `M` is flat, and their middle terms have no Tate cohomology, so th
 are isomorphisms; hence `M ⊗ K → M ⊗ dimensionShiftDown N₃` is an isomorphism on Tate cohomology,
 and the defect vanishes for `T`, hence for `S`. -/
 
-/-- The left side `x ∪ δ y` of the cup product rule is natural along a morphism of short exact
-sequences. -/
+/-- The left side $`x \cup \delta y` of the cup product rule is natural along a morphism of short
+exact sequences. -/
 private theorem cup_δ_naturality (M : Rep k G) {S S' : ShortComplex (Rep k G)}
     (hS : S.ShortExact) (hS' : S'.ShortExact) (Φ : S' ⟶ S) {p q r : ℤ} (h : p + (q + 1) = r)
     (x : tateCohomology M p) (y : tateCohomology S'.X₃ q) :
@@ -218,8 +225,8 @@ private theorem cup_δ_naturality (M : Rep k G) {S S' : ShortComplex (Rep k G)}
   rw [← ModuleCat.comp_apply, ← _root_.TateCohomology.δ_naturality hS' hS Φ q,
     ModuleCat.comp_apply, cup_map_right]
 
-/-- The right side `δ (x ∪ y)` of the cup product rule is natural along a morphism of short exact
-sequences. -/
+/-- The right side $`\delta (x \cup y)` of the cup product rule is natural along a morphism of short
+exact sequences. -/
 private theorem δ_cup_naturality (M : Rep k G) {S S' : ShortComplex (Rep k G)}
     (hMS : (S.map (tensorLeft M)).ShortExact) (hMS' : (S'.map (tensorLeft M)).ShortExact)
     (Φ : S' ⟶ S) {p q n : ℤ} (h : p + q = n) (x : tateCohomology M p)
@@ -231,12 +238,14 @@ private theorem δ_cup_naturality (M : Rep k G) {S S' : ShortComplex (Rep k G)}
   exact congrArg (fun φ ↦ φ (cup M S'.X₃ p q n h x y)) (_root_.TateCohomology.δ_naturality hMS'
     hMS ((tensorLeft M).mapShortComplex.map Φ) n).symm
 
-/-- **The cup product rule for a flat first factor.** If the underlying module of `M` is flat
-over `k`, then for every short exact sequence `S`, `x` of degree `p` and `y` of any degree `q`,
-`x ∪ δ y = (-1)^p δ (x ∪ y)`, where the second `δ` is the connecting map of the tensor product of
-`S` with `M`, which is short exact by `Rep.shortExact_map_tensorLeft_of_flat`. Unlike
-`TauCeti.TateCohomology.cup_δ_of_leftInverse`, the sequence need not split `k`-linearly: for
-`k = ℤ` and `M` the trivial representation `ℤ`, this applies to `0 → ℤ → ℚ → ℚ/ℤ → 0`. -/
+/-- *The cup product rule for a flat first factor.* If the underlying module of {lean}`M` is flat
+over {lean}`k`, then for every short exact sequence {lean}`S`, {lean}`x` of degree {lean}`p` and
+{lean}`y` of any degree {lean}`q`, $`x \cup \delta y = (-1)^p \delta (x \cup y)`, where the second
+$`\delta` is the connecting map of the tensor product of {lean}`S` with {lean}`M`, which is short
+exact by {name}`Rep.shortExact_map_tensorLeft_of_flat`. Unlike
+{name}`TauCeti.TateCohomology.cup_δ_of_leftInverse`, the sequence need not split {lean}`k`-linearly:
+for $`k = \mathbb{Z}` and {lean}`M` the trivial representation $`\mathbb{Z}`, this applies to
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`. -/
 theorem cup_δ_of_flat (M : Rep k G) [Module.Flat k M.V] {S : ShortComplex (Rep k G)}
     (hS : S.ShortExact) {p q n : ℤ} (h : p + q = n) (x : tateCohomology M p)
     (y : tateCohomology S.X₃ q) :
@@ -317,18 +326,19 @@ are short exact because both sequences split `k`-linearly. Its two composites of
 differ by a sign (`TauCeti.TateCohomology.δ_comp_δ_eq_neg`), which accounts for the change of the
 sign `(-1)^p` of the rule for `x` to the sign `(-1)^(p + 1)` of the rule for `δ x`. -/
 
-/-- The `3 × 3` diagram of tensor products of the terms of `S` and of `T`: its rows are the tensor
-products of `T` on the left with the terms of `S`, and its columns are the tensor products of `S`
-on the right with the terms of `T`. -/
+/-- The $`3 \times 3` diagram of tensor products of the terms of {lean}`S` and of {lean}`T`: its
+rows are the tensor products of {lean}`T` on the left with the terms of {lean}`S`, and its columns
+are the tensor products of {lean}`S` on the right with the terms of {lean}`T`. -/
 private def tensorDiagram (S T : ShortComplex (Rep k G)) :
     ShortComplex (ShortComplex (Rep k G)) :=
   ShortComplex.mk (T.mapNatTrans ((tensoringLeft (Rep k G)).map S.f))
     (T.mapNatTrans ((tensoringLeft (Rep k G)).map S.g)) (by
       ext <;> simp [← comp_whiskerRight])
 
-/-- The connecting maps of the tensor products of two short exact sequences `S` and `T` that split
-`k`-linearly anticommute: the two composites `Ĥⁿ(G, S₃ ⊗ T₃) ⟶ Ĥⁿ⁺²(G, S₁ ⊗ T₁)` differ by a
-sign. -/
+/-- The connecting maps of the tensor products of two short exact sequences {lean}`S` and {lean}`T`
+that split {lean}`k`-linearly anticommute: the two composites
+$`\hat{H}^n(G, S_3 \otimes T_3) \longrightarrow \hat{H}^{n+2}(G, S_1 \otimes T_1)` differ by a sign.
+-/
 private theorem δ_comp_δ_tensor {S T : ShortComplex (Rep k G)} (hS : S.ShortExact)
     {r : S.X₂.V →ₗ[k] S.X₁.V} (hr : Function.LeftInverse r S.f.hom) (hT : T.ShortExact)
     {r' : T.X₂.V →ₗ[k] T.X₁.V} (hr' : Function.LeftInverse r' T.f.hom) (n : ℤ)
@@ -355,8 +365,8 @@ variable {S : ShortComplex (Rep k G)} (hS : S.ShortExact) {r : S.X₂.V →ₗ[k
   (hr : Function.LeftInverse r S.f.hom)
 include hS hr
 
-/-- The rule `δ (x ∪ y) = δ x ∪ y` for a short exact sequence whose first map has a `k`-linear
-retraction, when `y` has degree zero. -/
+/-- The rule $`\delta (x \cup y) = \delta x \cup y` for a short exact sequence whose first map has a
+{lean}`k`-linear retraction, when {lean}`y` has degree zero. -/
 private theorem δ_cup_of_leftInverse_zero (N : Rep k G) {p n : ℤ} (h : p + 0 = n)
     (x : tateCohomology S.X₃ p) (y : tateCohomology N 0) :
     _root_.TateCohomology.δ (haveI := hS.epi_g;
@@ -366,8 +376,8 @@ private theorem δ_cup_of_leftInverse_zero (N : Rep k G) {p n : ℤ} (h : p + 0 
   rw [cup_zero_right, cup_zero_right]
   exact δ_cupH0 hS _ p x y
 
-/-- The upward step in the proof of `δ_cup_of_leftInverse`: if the rule holds in degree `q ≥ 0` for
-the upward shift of `N`, then it holds in degree `q + 1` for `N`. -/
+/-- The upward step in the proof of {forward}`δ_cup_of_leftInverse`: if the rule holds in degree
+$`q \ge 0` for the upward shift of {lean}`N`, then it holds in degree $`q + 1` for {lean}`N`. -/
 private theorem δ_cup_of_leftInverse_add_one (N : Rep k G) {p q n : ℤ} (hq : 0 ≤ q)
     (h : p + q = n) (x : tateCohomology S.X₃ p)
     (ih : ∀ y : tateCohomology (dimensionShiftUp N) q,
@@ -393,8 +403,9 @@ private theorem δ_cup_of_leftInverse_add_one (N : Rep k G) {p q n : ℤ} (hq : 
   exact congrArg (p.negOnePow • ·)
     (δ_comp_δ_tensor hS hr hD (leftInverse_coindBotUnit N) n (cup S.X₃ _ p q n h x y))
 
-/-- The downward step in the proof of `δ_cup_of_leftInverse`: if the rule holds in degree `q + 1`
-for the downward shift of `N`, where `q < 0`, then it holds in degree `q` for `N`. -/
+/-- The downward step in the proof of {forward}`δ_cup_of_leftInverse`: if the rule holds in degree
+$`q + 1` for the downward shift of {lean}`N`, where $`q < 0`, then it holds in degree {lean}`q` for
+{lean}`N`. -/
 private theorem δ_cup_of_leftInverse_of_add_one (N : Rep k G) {p q n : ℤ} (hq : q < 0)
     (h : p + q = n) (x : tateCohomology S.X₃ p)
     (ih : ∀ y : tateCohomology (dimensionShiftDown N) (q + 1),
@@ -424,13 +435,14 @@ private theorem δ_cup_of_leftInverse_of_add_one (N : Rep k G) {p q n : ℤ} (hq
   rw [tensorDimensionShiftDownIso_hom]
   exact neg_inj.1 (key.symm.trans e)
 
-/-- **The cup product rule in the first variable for a split short exact sequence.** For a short
-exact sequence `S` whose first map has a `k`-linear retraction, `x` of degree `p` and `y` of any
-degree `q`, `δ (x ∪ y) = δ x ∪ y`, where the first `δ` is the connecting map of the tensor product
-of `S` on the right with `N`, which is short exact by
-`Rep.shortExact_map_tensorRight_of_leftInverse`. Together with the rule
-`x ∪ δ y = (-1)^p δ (x ∪ y)` in the second variable (`TauCeti.TateCohomology.cup_δ_of_leftInverse`),
-this is the compatibility of the cup product with connecting maps in both variables. -/
+/-- *The cup product rule in the first variable for a split short exact sequence.* For a short exact
+sequence {lean}`S` whose first map has a {lean}`k`-linear retraction, {lean}`x` of degree {lean}`p`
+and {lean}`y` of any degree {lean}`q`, $`\delta (x \cup y) = \delta x \cup y`, where the first
+$`\delta` is the connecting map of the tensor product of {lean}`S` on the right with {lean}`N`,
+which is short exact by {name}`Rep.shortExact_map_tensorRight_of_leftInverse`. Together with the
+rule $`x \cup \delta y = (-1)^p \delta (x \cup y)` in the second variable
+({name}`TauCeti.TateCohomology.cup_δ_of_leftInverse`), this is the compatibility of the cup product
+with connecting maps in both variables. -/
 theorem δ_cup_of_leftInverse (N : Rep k G) {p q n : ℤ} (h : p + q = n)
     (x : tateCohomology S.X₃ p) (y : tateCohomology N q) :
     _root_.TateCohomology.δ (haveI := hS.epi_g;

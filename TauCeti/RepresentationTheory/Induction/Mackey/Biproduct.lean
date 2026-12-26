@@ -8,16 +8,18 @@ module
 public import TauCeti.RepresentationTheory.Rep.DirectSum.Biproduct
 public import TauCeti.RepresentationTheory.Induction.Mackey.Decomposition
 
+set_option doc.verso true
+
 /-!
 # Mackey decomposition as a biproduct
 
-For subgroups `H` and `K` of `G`, the canonical maps from the Mackey summands exhibit
-the restriction to `K` of a representation induced from `H` as their biproduct whenever
+For subgroups $`H` and $`K` of $`G`, the canonical maps from the Mackey summands exhibit
+the restriction to $`K` of a representation induced from $`H` as their biproduct whenever
 that biproduct exists. In particular this applies when there are finitely many double
 cosets, even for infinite groups.
 
-We use the representatives and conventions of `Rep.mackeyDecomposition` (see Curtis and
-Reiner, *Methods of Representation Theory*, Vol. I, §§10–11).
+We use the representatives and conventions of {name}`Rep.mackeyDecomposition` (see Curtis and
+Reiner, _Methods of Representation Theory_, Vol. I, §§10–11).
 -/
 
 public section
@@ -29,7 +31,7 @@ namespace Rep
 universe u
 
 /-- The Mackey inclusions induce an isomorphism from the categorical biproduct over
-`K \ G / H` to the restriction of the induced representation. -/
+$`K \backslash G / H` to the restriction of the induced representation. -/
 theorem isIso_biproductDesc_mackeyInclusion {k G : Type u} [CommRing k] [Group G]
     {H K : Subgroup G} (A : Rep.{u} k H)
     [HasBiproduct (fun D : DoubleCoset.Quotient (K : Set G) (H : Set G) ↦

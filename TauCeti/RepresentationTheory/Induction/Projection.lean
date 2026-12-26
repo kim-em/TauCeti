@@ -7,94 +7,113 @@ module
 
 public import Mathlib.RepresentationTheory.Induced
 import TauCeti.RepresentationTheory.Induction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula for induced representations
 
-For a group homomorphism `φ : G →* H`, a `G`-representation `A` and an `H`-representation `B`, the
-*projection formula* (or *tensor identity*) is the isomorphism of `H`-representations
+For a group homomorphism $`\varphi : G \to H`, a $`G`-representation $`A` and an $`H`-representation
+$`B`, the _projection formula_ (or _tensor identity_) is the isomorphism of $`H`-representations
 
-`Ind_φ (A ⊗ Res_φ B) ≅ (Ind_φ A) ⊗ B`.
+$`\operatorname{Ind}_{\varphi}(A \otimes \operatorname{Res}_{\varphi} B) \cong (\operatorname{Ind}_{\varphi} A) \otimes B`.
 
-It says that induction is a morphism of modules over the representation ring of `H`: an induced
-representation may be tensored with an `H`-representation either before or after inducing.
+It says that induction is a morphism of modules over the representation ring of $`H`: an induced
+representation may be tensored with an $`H`-representation either before or after inducing.
 
-Mathlib has only the shadow of this statement obtained by taking `H`-coinvariants of both sides,
-`Rep.coinvariantsTensorIndNatIso`, which it uses for Shapiro's lemma. The isomorphism of
+Mathlib has only the shadow of this statement obtained by taking $`H`-coinvariants of both sides,
+{name}`Rep.coinvariantsTensorIndNatIso`, which it uses for Shapiro's lemma. The isomorphism of
 representations itself is not a formal consequence of the induction--restriction adjunction:
-`Representation.ind` is built as the coinvariants of `k[H] ⊗[k] A`, so the map has to be produced
-by hand on representatives and then shown to descend and to be equivariant. That is what this file
-does, over an arbitrary commutative ring, at the generality of a group homomorphism rather than a
-subgroup inclusion.
+{name}`Representation.ind` is built as the coinvariants of $`k[H] \otimes_{k} A`, so the map has to
+be produced by hand on representatives and then shown to descend and to be equivariant. That is what
+this file does, over an arbitrary commutative ring, at the generality of a group homomorphism rather
+than a subgroup inclusion.
 
 The two directions are
 
-`⟦h ⊗ₜ (a ⊗ₜ b)⟧ ↦ ⟦h ⊗ₜ a⟧ ⊗ₜ ρ_B(h⁻¹) b`,  `⟦h ⊗ₜ a⟧ ⊗ₜ b ↦ ⟦h ⊗ₜ (a ⊗ₜ ρ_B(h) b)⟧`.
+$`[h \otimes (a \otimes b)] \mapsto [h \otimes a] \otimes \rho_B(h^{-1})(b)`,
+$`[h \otimes a] \otimes b \mapsto [h \otimes (a \otimes \rho_B(h)(b))]`.
 
-The inverse `h⁻¹` is not decorative. In Mathlib's model, `g : G` identifies `h ⊗ₜ (a ⊗ₜ b)` with
-`φ(g)h ⊗ₜ (ρ_A(g) a ⊗ₜ ρ_B(φ g) b)`, so a twist `ρ_B(f h)` by a function `f : H → H` descends to
-the coinvariants as soon as `f (φ(g) h) · φ(g) = f h` for all `g` and `h` — a condition on `f`
-alone, which does not mention `B`. The canonical solution is `f h = h⁻¹`, and it is also the one
-that makes the map `H`-equivariant, because `H` acts on `Ind_φ A` by
-`h₁ • ⟦h ⊗ₜ a⟧ = ⟦h h₁⁻¹ ⊗ₜ a⟧`.
+The inverse $`h^{-1}` is not decorative. In Mathlib's model, $`g : G` identifies
+$`h \otimes (a \otimes b)` with $`\varphi(g)h \otimes (\rho_A(g)(a) \otimes \rho_B(\varphi(g))(b))`,
+so a twist $`\rho_B(f h)` by a function $`f : H \to H` descends to the coinvariants as soon as
+$`f (\varphi(g) h) \cdot \varphi(g) = f h` for all $`g` and $`h` — a condition on $`f` alone, which
+does not mention $`B`. The canonical solution is $`f h = h^{-1}`, and it is also the one that makes
+the map $`H`-equivariant, because $`H` acts on $`\operatorname{Ind}_{\varphi} A` by
+$`h_1 \cdot [h \otimes a] = [h h_1^{-1} \otimes a]`.
 
 ## Main definitions
 
-* `TauCeti.indProjection`: **the projection formula**,
-  `Rep.ind φ (X ⊗ Rep.res φ Y) ≅ Rep.ind φ X ⊗ Y` in `Rep k H`.
-* `TauCeti.indProjectionEquiv`, `TauCeti.indProjectionLEquiv`: the same isomorphism as an
-  equivalence of `Representation`s and as a `k`-linear equivalence of the underlying modules, built
-  from the two explicit maps `TauCeti.indProjectionHom` and `TauCeti.indProjectionInv`.
-* `TauCeti.indProjectionNatIsoLeft`, `TauCeti.indProjectionNatIsoRight`: the projection formula as
-  a natural isomorphism of functors, in the left tensor factor (the `Rep k G` argument) and in the
-  right one (the `Rep k H` argument) respectively.
-* `TauCeti.indTensorUnitHom`: the morphism `X ⊗ Res_φ Y ⟶ Res_φ (Ind_φ X ⊗ Y)`,
-  `x ⊗ₜ y ↦ ⟦1 ⊗ₜ x⟧ ⊗ₜ y`. It is the adjunct of the projection formula.
+* {forward}`TauCeti.indProjection`: *the projection formula*,
+  $`\operatorname{Ind}_{\varphi}(X \otimes \operatorname{Res}_{\varphi} Y) \cong \operatorname{Ind}_{\varphi} X \otimes Y`
+  in $`\operatorname{Rep}(k, H)`.
+* {forward}`TauCeti.indProjectionEquiv`, {forward}`TauCeti.indProjectionLEquiv`: the same
+  isomorphism as an equivalence of {name}`Representation`s and as a $`k`-linear equivalence of the
+  underlying modules, built from the two explicit maps {forward}`TauCeti.indProjectionHom` and
+  {forward}`TauCeti.indProjectionInv`.
+* {forward}`TauCeti.indProjectionNatIsoLeft`, {forward}`TauCeti.indProjectionNatIsoRight`: the
+  projection formula as a natural isomorphism of functors, in the left tensor factor (the
+  $`\operatorname{Rep}(k, G)` argument) and in the right one (the $`\operatorname{Rep}(k, H)`
+  argument) respectively.
+* {forward}`TauCeti.indTensorUnitHom`: the morphism
+  $`X \otimes \operatorname{Res}_{\varphi} Y \longrightarrow \operatorname{Res}_{\varphi}(\operatorname{Ind}_{\varphi} X \otimes Y)`,
+  $`x \otimes y \mapsto [1 \otimes x] \otimes y`. It is the adjunct of the projection formula.
 
-The classical corollary for a subgroup `S ≤ G`, `Ind_S^G (Res_S^G Y) ≅ k[G ⧸ S] ⊗ Y`, needs the
-identification of `Ind_S^G (trivial)` with the permutation representation and therefore lives
-downstream, as `TauCeti.indResProjection` in
-`TauCeti/RepresentationTheory/Induction/Permutation.lean`.
+The classical corollary for a subgroup $`S \le G`,
+$`\operatorname{Ind}_S^G(\operatorname{Res}_S^G Y) \cong k[G / S] \otimes Y`, needs the
+identification of $`\operatorname{Ind}_S^G(\text{trivial})` with the permutation representation and
+therefore lives downstream, as
+{name (scope := "TauCeti.RepresentationTheory.Induction.Permutation")}`TauCeti.indResProjection` in
+{module -checked}`TauCeti.RepresentationTheory.Induction.Permutation`.
 
 ## Main statements
 
-* `TauCeti.indProjectionHom_apply_mk`, `TauCeti.indProjectionInv_apply_mk`: the two `k`-linear maps
-  on generators. Every proof below about the projection formula goes through these two rules rather
-  than through the definitions.
-* `TauCeti.indProjection_hom_hom_apply`, `TauCeti.indProjection_inv_hom_apply`: the two directions
-  of the `Rep k H` isomorphism on generators.
-* `TauCeti.indProjection_hom_naturality_left`, `TauCeti.indProjection_hom_naturality_right`:
-  naturality in each variable.
-* `TauCeti.coinvariantsTensorIndHom_map_indProjection_mk`: the comparison with Mathlib's
-  coinvariants shadow. Taking `H`-coinvariants of `indProjection` and following with Mathlib's
-  `Rep.coinvariantsTensorIndHom` sends `⟦⟦h ⊗ₜ z⟧⟧` to `⟦z⟧`, with no trace of `h` left.
+* {forward}`TauCeti.indProjectionHom_apply_mk`, {forward}`TauCeti.indProjectionInv_apply_mk`: the
+  two $`k`-linear maps on generators. Every proof below about the projection formula goes through
+  these two rules rather than through the definitions.
+* {forward}`TauCeti.indProjection_hom_hom_apply`, {forward}`TauCeti.indProjection_inv_hom_apply`:
+  the two directions of the $`\operatorname{Rep}(k, H)` isomorphism on generators.
+* {forward}`TauCeti.indProjection_hom_naturality_left`,
+  {forward}`TauCeti.indProjection_hom_naturality_right`: naturality in each variable.
+* {forward}`TauCeti.coinvariantsTensorIndHom_map_indProjection_mk`: the comparison with Mathlib's
+  coinvariants shadow. Taking $`H`-coinvariants of
+  {forward (full := TauCeti.indProjection)}`indProjection` and following with Mathlib's
+  {name}`Rep.coinvariantsTensorIndHom` sends $`[[h \otimes z]]` to {forward_lean}`⟦z⟧`, with no
+  trace of $`h` left.
 
 ## Implementation notes
 
-`Representation.IndV.mk φ ρ h` is a reducible abbreviation for
-`Coinvariants.mk _ ∘ₗ TensorProduct.mk k _ _ (MonoidAlgebra.single h 1)`, which `simp` unfolds.
-The generator lemmas below are therefore stated with `IndV.mk`, the readable form, but are not
-`simp` lemmas: their left-hand sides are not in `simp`-normal form and they never fire. This
-matches Mathlib's own `Rep.coinvariantsTensorIndHom_mk_tmul_indVMk`. They are applied by
-explicit `rw`/`Eq.trans` instead, so that
-only the two definitions `TauCeti.indProjectionHom` and `TauCeti.indProjectionInv` are ever
-unfolded, and only in their own generator lemmas. For the same reason the proofs below reach the
-generators by an explicit `Representation.IndV.hom_ext`/`TensorProduct.ext'` chain and peel the
-resulting compositions one at a time with `LinearMap.comp_apply` under `conv_lhs`/`conv_rhs`: an
-unrestricted `ext`/`simp` step also unfolds `IndV.mk`, after which the generator lemmas no longer
+{name}`Representation.IndV.mk` at $`\varphi`, $`\rho`, $`h` is a reducible abbreviation for
+the composite of {name}`Representation.Coinvariants.mk` with {name}`TensorProduct.mk` applied to
+{name}`MonoidAlgebra.single` $`h` $`1`, which {tactic}`simp` unfolds. The generator lemmas
+below are therefore stated with
+{name (full := Representation.IndV.mk)}`IndV.mk`, the readable form, but are not {tactic}`simp`
+lemmas: their left-hand sides are not in {tactic}`simp`-normal form and they never fire. This
+matches Mathlib's own {name}`Rep.coinvariantsTensorIndHom_mk_tmul_indVMk`. They are applied by
+explicit {tactic}`rw`/{name}`Eq.trans` instead, so that only the two definitions
+{forward}`TauCeti.indProjectionHom` and {forward}`TauCeti.indProjectionInv` are ever unfolded, and
+only in their own generator lemmas. For the same reason the proofs below reach the generators by an
+explicit {name}`Representation.IndV.hom_ext`/{name}`TensorProduct.ext'` chain and peel the resulting
+compositions one at a time with {name}`LinearMap.comp_apply` under
+{tactic}`conv_lhs`/{tactic}`conv_rhs`: an unrestricted {tactic}`ext`/{tactic}`simp` step also
+unfolds {name (full := Representation.IndV.mk)}`IndV.mk`, after which the generator lemmas no longer
 match.
 
-The `Representation`-level constructions are universe-polymorphic in `k`, `G`, `H` and the two
-carrier modules. The `Rep k H` layer is not, and cannot be: `Rep.{w} k G` is monoidal only for
-`w` the universe of `k` (`ModuleCat.monoidalCategory` is stated for `ModuleCat.{u} R` with
-`R : Type u`), while `Rep.ind φ` lands in `Rep.{max u v' w} k H` for `H : Type v'`. Tensoring
-`Rep.ind φ X` with `Y` therefore forces `H` into the universe of `k`, exactly as in Mathlib's own
-`Rep.coinvariantsTensorIndHom` section; only the source group `G` stays free.
+The {name}`Representation`-level constructions are universe-polymorphic in $`k`, $`G`, $`H` and the
+two carrier modules. The $`\operatorname{Rep}(k, H)` layer is not, and cannot be: {name}`Rep` $`k`
+$`G` at universe level $`w` is monoidal only for $`w` the universe of $`k`
+({name (scope := "Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic")}`ModuleCat.monoidalCategory`
+is stated for {name}`ModuleCat` $`R` at universe level $`u` with $`R : \operatorname{Type} u`),
+while $`\operatorname{Ind}_{\varphi}` lands in {name}`Rep` $`k` $`H` at universe level
+$`\max(u, v', w)` for $`H : \operatorname{Type} v'`. Tensoring $`\operatorname{Ind}_{\varphi} X`
+with $`Y` therefore forces $`H` into the universe of $`k`, exactly as in Mathlib's own
+{name}`Rep.coinvariantsTensorIndHom` section; only the source group $`G` stays free.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §3.3.
-* C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, §10.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §3.3.
+* C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, §10.
 -/
 
 public section
@@ -112,9 +131,11 @@ variable {k : Type u} {G : Type v} {H : Type v'} [CommRing k] [Group G] [Group H
   {A : Type w} {B : Type w'} [AddCommGroup A] [Module k A] [AddCommGroup B] [Module k B]
   (ρ : Representation k G A) (τ : Representation k H B)
 
-/-- The forward map of the projection formula, `⟦h ⊗ₜ (a ⊗ₜ b)⟧ ↦ ⟦h ⊗ₜ a⟧ ⊗ₜ τ(h⁻¹) b`. The
-twist by `τ h⁻¹` is what makes the expression independent of the representative: it undoes the
-translation of the group coordinate recorded by `Representation.Coinvariants.mk_self_apply`. -/
+/-- The forward map of the projection formula,
+$`[h \otimes (a \otimes b)] \mapsto [h \otimes a] \otimes \tau(h^{-1})(b)`. The twist by
+$`\tau h^{-1}` is what makes the expression independent of the representative: it undoes the
+translation of the group coordinate recorded by {name}`Representation.Coinvariants.mk_self_apply`.
+-/
 noncomputable def indProjectionHom :
     IndV φ (ρ.tprod (τ.comp φ)) →ₗ[k] IndV φ ρ ⊗[k] B :=
   Coinvariants.lift _ (TensorProduct.lift <|
@@ -125,14 +146,15 @@ noncomputable def indProjectionHom :
       (Coinvariants.mk_self_apply (tprod ((leftRegular k H).comp φ) ρ) g
         (MonoidAlgebra.single h 1 ⊗ₜ[k] a))
 
-/-- `TauCeti.indProjectionHom` on generators. This is the only place the definition is unfolded;
-every later proof rewrites with this rule instead. -/
+/-- {name}`TauCeti.indProjectionHom` on generators. This is the only place the definition is
+unfolded; every later proof rewrites with this rule instead. -/
 theorem indProjectionHom_apply_mk (h : H) (a : A) (b : B) :
     indProjectionHom φ ρ τ (IndV.mk φ (ρ.tprod (τ.comp φ)) h (a ⊗ₜ[k] b))
       = IndV.mk φ ρ h a ⊗ₜ[k] τ h⁻¹ b := by
   simp [indProjectionHom]
 
-/-- The backward map of the projection formula, `⟦h ⊗ₜ a⟧ ⊗ₜ b ↦ ⟦h ⊗ₜ (a ⊗ₜ τ(h) b)⟧`. -/
+/-- The backward map of the projection formula,
+$`[h \otimes a] \otimes b \mapsto [h \otimes (a \otimes \tau(h)(b))]`. -/
 noncomputable def indProjectionInv :
     IndV φ ρ ⊗[k] B →ₗ[k] IndV φ (ρ.tprod (τ.comp φ)) :=
   TensorProduct.lift <| Coinvariants.lift _ (TensorProduct.lift <|
@@ -143,15 +165,15 @@ noncomputable def indProjectionInv :
     simpa using Coinvariants.mk_self_apply (tprod ((leftRegular k H).comp φ) (ρ.tprod (τ.comp φ)))
       g (MonoidAlgebra.single h 1 ⊗ₜ[k] (a ⊗ₜ[k] τ h b))
 
-/-- `TauCeti.indProjectionInv` on generators. This is the only place the definition is unfolded;
-every later proof rewrites with this rule instead. -/
+/-- {name}`TauCeti.indProjectionInv` on generators. This is the only place the definition is
+unfolded; every later proof rewrites with this rule instead. -/
 theorem indProjectionInv_apply_mk (h : H) (a : A) (b : B) :
     indProjectionInv φ ρ τ (IndV.mk φ ρ h a ⊗ₜ[k] b)
       = IndV.mk φ (ρ.tprod (τ.comp φ)) h (a ⊗ₜ[k] τ h b) := by
   simp [indProjectionInv]
 
-/-- The projection formula as a `k`-linear equivalence of the underlying modules: the two maps
-above are mutually inverse because `τ h` and `τ h⁻¹` cancel. -/
+/-- The projection formula as a {lean}`k`-linear equivalence of the underlying modules: the two maps
+above are mutually inverse because $`\tau h` and $`\tau h^{-1}` cancel. -/
 noncomputable def indProjectionLEquiv :
     IndV φ (ρ.tprod (τ.comp φ)) ≃ₗ[k] IndV φ ρ ⊗[k] B :=
   LinearEquiv.ofLinearMap (indProjectionHom φ ρ τ) (indProjectionInv φ ρ τ)
@@ -164,21 +186,23 @@ noncomputable def indProjectionLEquiv :
       exact (congrArg (indProjectionInv φ ρ τ) (indProjectionHom_apply_mk φ ρ τ h a b)).trans <|
         (indProjectionInv_apply_mk φ ρ τ h a (τ h⁻¹ b)).trans <| by simp)
 
-/-- `TauCeti.indProjectionLEquiv` is `TauCeti.indProjectionHom` in the forward direction. -/
+/-- {name}`TauCeti.indProjectionLEquiv` is {name}`TauCeti.indProjectionHom` in the forward
+direction. -/
 @[simp]
 theorem indProjectionLEquiv_apply (x : IndV φ (ρ.tprod (τ.comp φ))) :
     indProjectionLEquiv φ ρ τ x = indProjectionHom φ ρ τ x :=
   (rfl)
 
-/-- `TauCeti.indProjectionLEquiv` is `TauCeti.indProjectionInv` in the backward direction. -/
+/-- {name}`TauCeti.indProjectionLEquiv` is {name}`TauCeti.indProjectionInv` in the backward
+direction. -/
 @[simp]
 theorem indProjectionLEquiv_symm_apply (y : IndV φ ρ ⊗[k] B) :
     (indProjectionLEquiv φ ρ τ).symm y = indProjectionInv φ ρ τ y :=
   (rfl)
 
 /-- The projection formula as an equivalence of representations. Equivariance is the computation
-`(h h₁⁻¹)⁻¹ = h₁ h⁻¹`: translating the group coordinate on the induced side by `h₁⁻¹` on the right
-is matched by acting with `h₁` on the second tensor factor. -/
+$`(h h_1^{-1})^{-1} = h_1 h^{-1}`: translating the group coordinate on the induced side by
+$`h_1^{-1}` on the right is matched by acting with $`h_1` on the second tensor factor. -/
 noncomputable def indProjectionEquiv :
     (Representation.ind φ (ρ.tprod (τ.comp φ))).Equiv ((Representation.ind φ ρ).tprod τ) :=
   Representation.Equiv.mk (indProjectionLEquiv φ ρ τ) fun h₁ =>
@@ -190,7 +214,8 @@ noncomputable def indProjectionEquiv :
         indProjectionHom_apply_mk]
       simp
 
-/-- `TauCeti.indProjectionEquiv` is `TauCeti.indProjectionHom` in the forward direction. -/
+/-- {name}`TauCeti.indProjectionEquiv` is {name}`TauCeti.indProjectionHom` in the forward direction.
+-/
 @[simp]
 theorem indProjectionEquiv_apply (x : IndV φ (ρ.tprod (τ.comp φ))) :
     indProjectionEquiv φ ρ τ x = indProjectionHom φ ρ τ x :=
@@ -203,27 +228,28 @@ section Rep
 variable {k : Type u} {G : Type v} {H : Type u} [CommRing k] [Group G] [Group H] (φ : G →* H)
   (X : Rep.{u} k G) (Y : Rep.{u} k H)
 
-/-- **The projection formula** in `Rep k H`: inducing a representation tensored with a restricted
-one is the induced representation tensored with the original,
-`Ind_φ (X ⊗ Res_φ Y) ≅ (Ind_φ X) ⊗ Y`. -/
+/-- *The projection formula* in {lean}`Rep k H`: inducing a representation tensored with a
+restricted one is the induced representation tensored with the original,
+$`\operatorname{Ind}_{\varphi}(X \otimes \operatorname{Res}_{\varphi} Y) \cong (\operatorname{Ind}_{\varphi} X) \otimes Y`.
+-/
 noncomputable def indProjection : Rep.ind φ (X ⊗ Rep.res φ Y) ≅ Rep.ind φ X ⊗ Y :=
   Rep.mkIso (indProjectionEquiv φ X.ρ Y.ρ)
 
-/-- The forward direction of `TauCeti.indProjection` on generators. Not a `simp` lemma: `simp`
-unfolds the reducible `Representation.IndV.mk`, so the left-hand side is not in `simp`-normal
-form. -/
+/-- The forward direction of {name}`TauCeti.indProjection` on generators. Not a {tactic}`simp`
+lemma: {tactic}`simp` unfolds the reducible {name}`Representation.IndV.mk`, so the left-hand side is
+not in {tactic}`simp`-normal form. -/
 theorem indProjection_hom_hom_apply (h : H) (x : X) (y : Y) :
     (indProjection φ X Y).hom.hom (IndV.mk φ (X ⊗ Rep.res φ Y).ρ h (x ⊗ₜ[k] y))
       = IndV.mk φ X.ρ h x ⊗ₜ[k] Y.ρ h⁻¹ y :=
   indProjectionHom_apply_mk φ X.ρ Y.ρ h x y
 
-/-- The backward direction of `TauCeti.indProjection` on generators. -/
+/-- The backward direction of {name}`TauCeti.indProjection` on generators. -/
 theorem indProjection_inv_hom_apply (h : H) (x : X) (y : Y) :
     (indProjection φ X Y).inv.hom (IndV.mk φ X.ρ h x ⊗ₜ[k] y)
       = IndV.mk φ (X ⊗ Rep.res φ Y).ρ h (x ⊗ₜ[k] Y.ρ h y) :=
   indProjectionInv_apply_mk φ X.ρ Y.ρ h x y
 
-/-- The projection formula is natural in the left tensor factor, the `Rep k G` argument. -/
+/-- The projection formula is natural in the left tensor factor, the {lean}`Rep k G` argument. -/
 theorem indProjection_hom_naturality_left {X X' : Rep.{u} k G} (f : X ⟶ X') (Y : Rep.{u} k H) :
     Rep.indMap φ (f ⊗ₘ 𝟙 (Rep.res φ Y)) ≫ (indProjection φ X' Y).hom
       = (indProjection φ X Y).hom ≫ (Rep.indMap φ f ⊗ₘ 𝟙 Y) := by
@@ -240,7 +266,7 @@ theorem indProjection_hom_naturality_left {X X' : Rep.{u} k G} (f : X ⟶ X') (Y
   rw [hmap, indProjection_hom_hom_apply, indProjection_hom_hom_apply]
   simp [Rep.indMap]
 
-/-- The projection formula is natural in the right tensor factor, the `Rep k H` argument. -/
+/-- The projection formula is natural in the right tensor factor, the {lean}`Rep k H` argument. -/
 theorem indProjection_hom_naturality_right (X : Rep.{u} k G) {Y Y' : Rep.{u} k H} (g : Y ⟶ Y') :
     Rep.indMap φ (𝟙 X ⊗ₘ (Rep.resFunctor φ).map g) ≫ (indProjection φ X Y').hom
       = (indProjection φ X Y).hom ≫ (𝟙 (Rep.ind φ X) ⊗ₘ g) := by
@@ -257,19 +283,20 @@ theorem indProjection_hom_naturality_right (X : Rep.{u} k G) {Y Y' : Rep.{u} k H
   rw [hmap, indProjection_hom_hom_apply, indProjection_hom_hom_apply]
   simp [← Rep.hom_comm_apply]
 
-/-- The morphism `X ⊗ Res_φ Y ⟶ Res_φ (Ind_φ X ⊗ Y)` of representations of `G` that sends `x ⊗ₜ y`
-to `⟦1 ⊗ₜ x⟧ ⊗ₜ y`. -/
+/-- The morphism
+$`X \otimes \operatorname{Res}_{\varphi} Y \longrightarrow \operatorname{Res}_{\varphi}(\operatorname{Ind}_{\varphi} X \otimes Y)`
+of representations of {lean}`G` that sends $`x \otimes y` to $`[1 \otimes x] \otimes y`. -/
 noncomputable def indTensorUnitHom : X ⊗ Rep.res φ Y ⟶ Rep.res φ (Rep.ind φ X ⊗ Y) :=
   (Rep.indResAdjunction.{u} k φ).unit.app X ▷ Rep.res φ Y
 
-/-- The value of `TauCeti.indTensorUnitHom` on a pure tensor. -/
+/-- The value of {name}`TauCeti.indTensorUnitHom` on a pure tensor. -/
 -- Simplify before `Rep.tensor_V` and `Rep.tensor_ρ` rewrite the type of the morphism.
 @[simp↓]
 theorem indTensorUnitHom_hom_apply_tmul (x : X) (y : Y) :
     (indTensorUnitHom φ X Y).hom (x ⊗ₜ[k] y) = IndV.mk φ X.ρ 1 x ⊗ₜ[k] y :=
   congrArg (· ⊗ₜ[k] y) (Rep.indResAdjunction_unit_app_hom_apply φ X x)
 
-/-- `TauCeti.indTensorUnitHom` is the adjunct of the projection formula for induction and
+/-- {name}`TauCeti.indTensorUnitHom` is the adjunct of the projection formula for induction and
 restriction. -/
 theorem unit_comp_resMap_indProjection_hom :
     (Rep.indResAdjunction.{u} k φ).unit.app (X ⊗ Rep.res φ Y) ≫
@@ -284,7 +311,7 @@ theorem unit_comp_resMap_indProjection_hom :
       rw [inv_one, map_one]
       exact (indTensorUnitHom_hom_apply_tmul φ X Y x y).symm
 
-/-- `TauCeti.indTensorUnitHom` is natural in both representations. -/
+/-- {name}`TauCeti.indTensorUnitHom` is natural in both representations. -/
 @[reassoc]
 theorem tensorHom_comp_indTensorUnitHom {X X' : Rep.{u} k G} (f : X ⟶ X') {Y Y' : Rep.{u} k H}
     (g : Y ⟶ Y') :
@@ -295,7 +322,9 @@ theorem tensorHom_comp_indTensorUnitHom {X X' : Rep.{u} k G} (f : X ⟶ X') {Y Y
     congr(($((Rep.indResAdjunction.{u} k φ).unit.naturality f)).hom x)
 
 /-- The projection formula as a natural isomorphism in the left tensor factor: the functors
-`X ↦ Ind_φ (X ⊗ Res_φ Y)` and `X ↦ (Ind_φ X) ⊗ Y` from `Rep k G` to `Rep k H` agree. -/
+$`X \mapsto \operatorname{Ind}_{\varphi}(X \otimes \operatorname{Res}_{\varphi} Y)` and
+$`X \mapsto (\operatorname{Ind}_{\varphi} X) \otimes Y` from {lean}`Rep k G` to {lean}`Rep k H`
+agree. -/
 noncomputable def indProjectionNatIsoLeft (Y : Rep.{u} k H) :
     (curriedTensor (Rep.{u} k G)).flip.obj (Rep.res φ Y) ⋙ Rep.indFunctor k φ
       ≅ Rep.indFunctor k φ ⋙ (curriedTensor (Rep.{u} k H)).flip.obj Y :=
@@ -303,8 +332,9 @@ noncomputable def indProjectionNatIsoLeft (Y : Rep.{u} k H) :
     simpa using indProjection_hom_naturality_left φ f Y
 
 /-- The projection formula as a natural isomorphism in the right tensor factor: the endofunctors
-`Y ↦ Ind_φ (X ⊗ Res_φ Y)` and `Y ↦ (Ind_φ X) ⊗ Y` of `Rep k H` agree. This is the shape of
-Mathlib's coinvariants version `Rep.coinvariantsTensorIndNatIso`. -/
+$`Y \mapsto \operatorname{Ind}_{\varphi}(X \otimes \operatorname{Res}_{\varphi} Y)` and
+$`Y \mapsto (\operatorname{Ind}_{\varphi} X) \otimes Y` of {lean}`Rep k H` agree. This is the shape
+of Mathlib's coinvariants version {name}`Rep.coinvariantsTensorIndNatIso`. -/
 noncomputable def indProjectionNatIsoRight (X : Rep.{u} k G) :
     Rep.resFunctor φ ⋙ (curriedTensor (Rep.{u} k G)).obj X ⋙ Rep.indFunctor k φ
       ≅ (curriedTensor (Rep.{u} k H)).obj (Rep.ind φ X) :=
@@ -317,15 +347,16 @@ section Comparison
 
 variable {k : Type u} {G H : Type u} [CommRing k] [Group G] [Group H] (φ : G →* H)
 
-/-- **The comparison with Mathlib's coinvariants shadow.** Applying `H`-coinvariants to
-`TauCeti.indProjection` and composing with `Rep.coinvariantsTensorIndHom` sends the class of a
-generator `⟦h ⊗ₜ z⟧` to `⟦z⟧`, with no trace of `h` left: the twist `Y.ρ h⁻¹` introduced by the
-projection formula is absorbed by the coinvariants relation.
+/-- *The comparison with Mathlib's coinvariants shadow.* Applying {lean}`H`-coinvariants to
+{name}`TauCeti.indProjection` and composing with {name}`Rep.coinvariantsTensorIndHom` sends the
+class of a generator $`[h \otimes z]` to {forward_lean}`⟦z⟧`, with no trace of {lean}`h` left: the
+twist {lean}`Y.ρ h⁻¹` introduced by the projection formula is absorbed by the coinvariants relation.
 
-This computes that one composite on generators; it is not an equality of the two isomorphisms,
-which do not have the same source and target: `Rep.coinvariantsTensorIndHom` runs from the
-coinvariants of `(Ind_φ X) ⊗ Y` to the coinvariants of `X ⊗ Res_φ Y` downstairs, while
-`TauCeti.indProjection` is an isomorphism in `Rep k H` upstairs. -/
+This computes that one composite on generators; it is not an equality of the two isomorphisms, which
+do not have the same source and target: {name}`Rep.coinvariantsTensorIndHom` runs from the
+coinvariants of $`(\operatorname{Ind}_{\varphi} X) \otimes Y` to the coinvariants of
+$`X \otimes \operatorname{Res}_{\varphi} Y` downstairs, while {name}`TauCeti.indProjection` is an
+isomorphism in {lean}`Rep k H` upstairs. -/
 theorem coinvariantsTensorIndHom_map_indProjection_mk (X : Rep k G) (Y : Rep k H)
     (h : H) (x : X) (y : Y) :
     (Rep.coinvariantsTensorIndHom φ X Y).hom

@@ -7,28 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.ChangeOfGroup
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate cup product under change of group in positive degrees
 
-Let `φ : G →* Q` be a homomorphism of finite groups. For classes `x` and `y` of positive degrees in
-the Tate cohomology of `Q`-representations `M` and `N`, and morphisms `f : Res_φ M ⟶ M'` and
-`g : Res_φ N ⟶ N'`, change of group (`TauCeti.TateCohomology.posMap`) carries the cup product
-`x ∪ y` along `f ⊗ g` to the cup product of the changed classes
-(`TauCeti.TateCohomology.cup_posMap`). Restriction to a subgroup and inflation from a quotient are
-both instances. For inflation this is the compatibility that, together with the scaling of the
-fundamental class, gives the inflation formula for the Tate isomorphism of a class formation.
-Both degrees must be positive, since change of group does not exist in Tate degree zero.
+Let $`\varphi`, a group homomorphism from $`G` to $`Q`, be a homomorphism of finite groups. For
+classes $`x` and $`y` of positive degrees in the Tate cohomology of $`Q`-representations $`M` and
+$`N`, and morphisms $`f : \operatorname{Res}_{\varphi} M \longrightarrow M'` and
+$`g : \operatorname{Res}_{\varphi} N \longrightarrow N'`, change of group
+({name}`TauCeti.TateCohomology.posMap`) carries the cup product $`x \cup y` along $`f \otimes g` to
+the cup product of the changed classes ({forward}`TauCeti.TateCohomology.cup_posMap`). Restriction
+to a subgroup and inflation from a quotient are both instances. For inflation this is the
+compatibility that, together with the scaling of the fundamental class, gives the inflation formula
+for the Tate isomorphism of a class formation. Both degrees must be positive, since change of group
+does not exist in Tate degree zero.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.cup_posMap`: change of group preserves the cup product of two classes
-  of positive degree.
+* {forward}`TauCeti.TateCohomology.cup_posMap`: change of group preserves the cup product of two
+  classes of positive degree.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter V, §3 and Chapter VI, §5.
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter IV (Atiyah–Wall),
+* K. S. Brown, _Cohomology of Groups_, Chapter V, §3 and Chapter VI, §5.
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter IV (Atiyah–Wall),
   §7.
 -/
 
@@ -80,8 +85,8 @@ private theorem fromGroupCohomology_zero_map (N : Rep k Q) (z : groupCohomology 
     (groupCohomology.map_H0Iso_hom_f_apply φ (𝟙 (Rep.res φ N)) z))
 
 /-- The inductive step: the compatibility of the cup product with change of group for an ordinary
-class of degree `q + 1` in the second factor follows from the compatibility in degree `q` for the
-upward dimension shift of the second factor. -/
+class of degree $`q + 1` in the second factor follows from the compatibility in degree {lean}`q` for
+the upward dimension shift of the second factor. -/
 private theorem posMap_cup_fromGroupCohomology_succ (M : Rep k Q) (p : ℕ)
     (x : tateCohomology M (p + 1 : ℕ)) (q : ℕ) (N : Rep k Q)
     (ih : ∀ z : groupCohomology (dimensionShiftUp N) q,
@@ -183,9 +188,11 @@ private theorem posMap_id_cup (M N : Rep k Q) (p q r : ℕ) [NeZero p] [NeZero q
     ModuleCat.comp_apply]
   exact posMap_cup_fromGroupCohomology φ M p x (q + 1) N z
 
-/-- **Change of group preserves the Tate cup product in positive degrees.** For `φ : G →* Q` and
-morphisms `f : Res_φ M ⟶ M'`, `g : Res_φ N ⟶ N'`, changing the group of `x ∪ y` along
-`f ⊗ g` gives the cup product of the changed classes, for `x` and `y` of positive degrees. -/
+/-- *Change of group preserves the Tate cup product in positive degrees.* For {lean}`φ : G →* Q` and
+morphisms $`f : \operatorname{Res}_{\varphi} M \longrightarrow M'`,
+$`g : \operatorname{Res}_{\varphi} N \longrightarrow N'`, changing the group of $`x \cup y` along
+$`f \otimes g` gives the cup product of the changed classes, for {lean}`x` and {lean}`y` of positive
+degrees. -/
 theorem cup_posMap (M N : Rep k Q) {M' N' : Rep k G} (f : Rep.res φ M ⟶ M')
     (g : Rep.res φ N ⟶ N') (p q r : ℕ) [NeZero p] [NeZero q] [NeZero r] (h : (p : ℤ) + q = r)
     (x : tateCohomology M p) (y : tateCohomology N q) :

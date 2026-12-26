@@ -8,49 +8,60 @@ module
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Character
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parahoric determinant-product eigenvectors and Iwahori character descent
 
-Let `R` be a commutative local ring with residue field `k := IsLocalRing.ResidueField R` and
-residue map `residue R : R →+* k`, let `m` and `α` be finite index types with `[LinearOrder α]`,
-let `b : m → α` be a level function, and let `χ : α → kˣ →* A` be a family of multiplicative
-characters into a commutative semiring `A`.
+Let $`R` be a commutative local ring with residue field {name}`IsLocalRing.ResidueField` $`R`,
+denoted $`k`, and residue map {name (full := IsLocalRing.residue)}`residue` $`R`, a ring
+homomorphism from $`R` to $`k`, let $`m` and $`\alpha` be finite index types with
+{forward_lean}`[LinearOrder α]`, let $`b : m \to \alpha` be a level function, and let $`\chi`,
+assigning to each $`a : \alpha` a monoid homomorphism $`\chi(a)` from $`k^\times` to $`A`, be a
+family of multiplicative characters into a commutative semiring $`A`.
 
-Consider an `A`-linear representation `ρ` of `GL m R` on `V` and a vector `y : V` on which every
-`g : GL m R` whose residue reduction lies in the block upper-triangular subgroup
-`TauCeti.blockTriangularGroup k b` acts by the determinant-product character
-`TauCeti.BlockTriangularGroup.detProdChar b χ`. This file establishes the consequent action of the
-Iwahori subgroup, the pro-`p` Iwahori subgroup, the diagonal torus, and level-preserving
-permutation matrices on `y`:
+Consider an $`A`-linear representation $`\rho` of $`\operatorname{GL}(m, R)` on $`V` and a vector
+$`y : V` on which every $`g : \operatorname{GL}(m, R)` whose residue reduction lies in the block
+upper-triangular subgroup {name}`TauCeti.blockTriangularGroup` for $`k` and $`b` acts by the
+determinant-product character $`\operatorname{detProdChar}(b, \chi)`. This file establishes the
+consequent action of the Iwahori subgroup, the pro-$`p` Iwahori subgroup, the diagonal torus, and
+level-preserving permutation matrices on $`y`:
 
-* `Representation.apply_iwahori_of_parahoric_detProd`: when `b` is monotone, every `g ∈ iwahori m R`
-  acts on `y` by the product of `χ (b i)` evaluated on the residue diagonal entries of `g`.
-* `Representation.apply_iwahoriOne_of_parahoric_detProd`: when `b` is monotone, `y` is fixed by the
-  pro-`p` Iwahori subgroup `TauCeti.iwahoriOne m R`.
-* `Representation.apply_diagGL_of_parahoric_detProd`: without monotonicity on `b`, every diagonal
-  matrix `GeneralLinearGroup.diagonal t` (`t : m → Rˣ`) acts on `y` by
-  `∏ i, χ (b i) (residue (t i))`.
-* `Representation.apply_permutationGL_of_parahoric_detProd`: without monotonicity on `b`, every
-  permutation matrix `TauCeti.permutationGL σ` with `∀ i, b (σ i) = b i` acts on `y` by the product
-  of `χ a` evaluated on the signs of the restricted permutations `σ` on the fibers `{i // b i = a}`.
-* `Representation.exists_apply_permutationGL_eq_smul_of_forall_comp_residue_eq`: when `χ` is
-  injective, every permutation preserving the residue-unit diagonal character acts on `y` by some
-  scalar `c : A`.
+* {forward}`Representation.apply_iwahori_of_parahoric_detProd`: when $`b` is monotone, every
+  $`g \in \operatorname{iwahori}(m, R)` acts on $`y` by the product of $`\chi(b(i))` evaluated on
+  the residue diagonal entries of $`g`.
+* {forward}`Representation.apply_iwahoriOne_of_parahoric_detProd`: when $`b` is monotone, $`y` is
+  fixed by the pro-$`p` Iwahori subgroup {name}`TauCeti.iwahoriOne` of $`m` and $`R`.
+* {forward}`Representation.apply_diagGL_of_parahoric_detProd`: without monotonicity on $`b`, every
+  diagonal matrix {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal`
+  $`t` ($`t : m \to R^x`) acts on $`y` by $`\prod_i \chi(b(i))(\operatorname{residue}(t(i)))`.
+* {forward}`Representation.apply_permutationGL_of_parahoric_detProd`: without monotonicity on $`b`,
+  every permutation matrix $`\operatorname{permutationGL}(\sigma)` with
+  $`\forall i, b(\sigma(i)) = b(i)` acts on $`y` by the product of $`\chi a` evaluated on the signs
+  of the restricted permutations $`\sigma` on the fibers $`\{i \mid b(i) = a\}`.
+* {forward}`Representation.exists_apply_permutationGL_eq_smul_of_forall_comp_residue_eq`: when
+  $`\chi` is injective, every permutation preserving the residue-unit diagonal character acts on
+  $`y` by some scalar $`c : A`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* Adapted from `src/Lib/LocalGL/Iwahori/SortedExponents.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.blockTriangular_intGL_map_reindexGL_symm_of_valuation_lt_one`,
-  `New.reindexGL_apply_eq_prod_smul_of_blockTriangular`,
-  `New.mem_levelSpace_proIwahori_of_forall_apply_eq_prod_smul`,
-  `New.apply_eq_prod_smul_of_valuation_lt_one`, and
-  `New.eq_of_forall_mulChar_residue_eq`, generalized here to an arbitrary commutative local ring
-  `R` and arbitrary commutative coefficient semiring `A`.
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC): the source's lemma on block-triangularity of reindexed integral matrices with off-block
+  valuations less than one, the source's lemma on the action of reindexed block-triangular matrices
+  by a product of scalars, the source's lemma on membership in the pro-Iwahori level space, the
+  source's lemma on the action of matrices with valuations less than one by a product of scalars,
+  and the source's lemma on equality from agreement of multiplicative characters on residues,
+  generalized here to an arbitrary commutative local ring $`R` and arbitrary commutative coefficient
+  semiring $`A`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -64,10 +75,10 @@ section MonotoneIwahori
 variable {m α R A V : Type*} [Fintype m] [LinearOrder m] [Fintype α] [LinearOrder α]
   [CommRing R] [IsLocalRing R] [CommSemiring A] [AddCommMonoid V] [Module A V]
 
-/-- Let `b : m → α` be monotone, and suppose every element of `GL m R` whose residue reduction lies
-in `blockTriangularGroup (ResidueField R) b` acts on `y` by `BlockTriangularGroup.detProdChar b χ`.
-Then every `g ∈ iwahori m R` acts on `y` by the product of `χ (b i)` on the residue diagonal
-entries of `g`. -/
+/-- Let $`b : m \to \alpha` be monotone, and suppose every element of {lean}`GL m R` whose residue
+reduction lies in {lean}`blockTriangularGroup (ResidueField R) b` acts on {lean}`y` by
+{lean}`BlockTriangularGroup.detProdChar b χ`. Then every $`g \in \operatorname{iwahori}(m, R)` acts
+on {lean}`y` by the product of $`\chi(b(i))` on the residue diagonal entries of {lean}`g`. -/
 theorem apply_iwahori_of_parahoric_detProd (ρ : Representation A (GL m R) V) {b : m → α}
     (hb : Monotone b) (χ : α → (ResidueField R)ˣ →* A) {y : V}
     (hy : ∀ (g : GL m R)
@@ -88,8 +99,8 @@ theorem apply_iwahori_of_parahoric_detProd (ρ : Representation A (GL m R) V) {b
   rw [UpperTriangularGroup.diag_apply_val, iwahoriQuotientEquiv_mk_apply_val,
     Matrix.GeneralLinearGroup.map_apply]
 
-/-- Under the hypotheses of `apply_iwahori_of_parahoric_detProd`, the vector `y` is fixed by the
-pro-`p` Iwahori subgroup `iwahoriOne m R`. -/
+/-- Under the hypotheses of {name}`apply_iwahori_of_parahoric_detProd`, the vector {lean}`y` is
+fixed by the pro-$`p` Iwahori subgroup {lean}`iwahoriOne m R`. -/
 theorem apply_iwahoriOne_of_parahoric_detProd (ρ : Representation A (GL m R) V) {b : m → α}
     (hb : Monotone b) (χ : α → (ResidueField R)ˣ →* A) {y : V}
     (hy : ∀ (g : GL m R)
@@ -112,9 +123,9 @@ section DiagonalAndPermutation
 variable {m α R A V : Type*} [Fintype m] [DecidableEq m] [Fintype α] [LinearOrder α]
   [CommRing R] [IsLocalRing R] [CommSemiring A] [AddCommMonoid V] [Module A V]
 
-/-- Every diagonal matrix `GeneralLinearGroup.diagonal t` (`t : m → Rˣ`) acts on a parahoric
-determinant-product
-eigenvector `y` by `∏ i, χ (b i) (residue (t i))`, without monotonicity on `b`. -/
+/-- Every diagonal matrix {lean}`GeneralLinearGroup.diagonal t` ($`t : m \to R^x`) acts on a
+parahoric determinant-product eigenvector {lean}`y` by
+$`\prod_i \chi(b(i))(\operatorname{residue}(t(i)))`, without monotonicity on {lean}`b`. -/
 theorem apply_diagGL_of_parahoric_detProd (ρ : Representation A (GL m R) V) (b : m → α)
     (χ : α → (ResidueField R)ˣ →* A) {y : V}
     (hy : ∀ (g : GL m R)
@@ -134,9 +145,10 @@ theorem apply_diagGL_of_parahoric_detProd (ρ : Representation A (GL m R) V) (b 
     Subtype.ext (map_diagGL (residue R) t)
   rw [hy (GeneralLinearGroup.diagonal t) ht_bt, hsub, BlockTriangularGroup.detProdChar_diagGL]
 
-/-- Every permutation matrix `permutationGL σ` whose permutation `σ` preserves the level function
-`b` (`∀ i, b (σ i) = b i`) acts on a parahoric determinant-product eigenvector `y` by the product
-of `χ a` evaluated on the signs of the restricted permutations on the fibers `{i // b i = a}`. -/
+/-- Every permutation matrix $`\operatorname{permutationGL}(\sigma)` whose permutation {lean}`σ`
+preserves the level function {lean}`b` ({lean}`∀ i, b (σ i) = b i`) acts on a parahoric
+determinant-product eigenvector {lean}`y` by the product of $`\chi a` evaluated on the signs of the
+restricted permutations on the fibers $`\{i \mid b(i) = a\}`. -/
 theorem apply_permutationGL_of_parahoric_detProd (ρ : Representation A (GL m R) V) (b : m → α)
     (χ : α → (ResidueField R)ˣ →* A) {y : V}
     (hy : ∀ (g : GL m R)
@@ -157,9 +169,9 @@ theorem apply_permutationGL_of_parahoric_detProd (ρ : Representation A (GL m R)
     Subtype.ext (map_permutationGL (residue R) σ)
   rw [hy (permutationGL σ) hσ_bt, hsub, BlockTriangularGroup.detProdChar_permutationGL χ hσ]
 
-/-- When `χ` is injective, any permutation `σ : Equiv.Perm m` preserving the residue-unit diagonal
-character `i ↦ χ (b i) ∘ residue` acts on a parahoric determinant-product eigenvector `y` by some
-scalar `c : A`. -/
+/-- When {lean}`χ` is injective, any permutation {lean}`σ : Equiv.Perm m` preserving the
+residue-unit diagonal character $`i \mapsto \chi(b(i)) \circ \operatorname{residue}` acts on a
+parahoric determinant-product eigenvector {lean}`y` by some scalar $`c : A`. -/
 theorem exists_apply_permutationGL_eq_smul_of_forall_comp_residue_eq
     (ρ : Representation A (GL m R) V) (b : m → α) {χ : α → (ResidueField R)ˣ →* A}
     (hχ : Function.Injective χ) {y : V}

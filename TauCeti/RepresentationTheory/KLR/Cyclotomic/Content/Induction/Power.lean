@@ -7,24 +7,26 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Induction.Composite
 
+set_option doc.verso true
+
 /-!
 # Iterated cyclotomic induction and divided powers
 
-The composite of `m` consecutive one-strand cyclotomic induction functors of colour `i`
-is naturally isomorphic to induction with a final block of content `mαᵢ`. Consequently,
+The composite of $`m` consecutive one-strand cyclotomic induction functors of colour $`i`
+is naturally isomorphic to induction with a final block of content $`m\alpha_i`. Consequently,
 on every graded module it splits into shifted copies of the normalized divided-power
-induction `Fᵢ^(m)`, with shifts given by the quantum factorial `[m]ᵢ!`.
+induction $`F_i^m`, with shifts given by the quantum factorial $`[m]_i!`.
 
 The recursive functor uses content transports between consecutive factors, since equal
 contents and strand counts need not agree definitionally. Its zero-fold value is the
-transport along `β = β + 0αᵢ`. No exactness or projectivity of induction is assumed.
+transport along $`\beta = \beta + 0\alpha_i`. No exactness or projectivity of induction is assumed.
 The results hold over arbitrary commutative coefficient rings with homogeneous parameters.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §6, for cyclotomic divided-power functors.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke splitting underlying the quantum factorial multiplicities.
 -/
 
@@ -44,8 +46,8 @@ variable {I : Type u₁} {k : Type u₂} [Fintype I] [DecidableEq I] [CommRing k
 
 variable (i : I)
 
-/-- The `m`-fold composite of the one-strand functor `Fᵢ`, with content transports between
-successive factors. The zero-fold composite is transport along `β = β + 0αᵢ`. -/
+/-- The {lean}`m`-fold composite of the one-strand functor $`F_i`, with content transports between
+successive factors. The zero-fold composite is transport along $`\beta = \beta + 0\alpha_i`. -/
 def gradedColorInductionPow : (m : ℕ) →
     GradedModuleCat.{max u₁ u₂ v} (contentGradedPiece P Λ (n := β.degree) β) ⥤
       GradedModuleCat.{max u₁ u₂ v}
@@ -60,12 +62,12 @@ def gradedColorInductionPow : (m : ℕ) →
         (Finsupp.degree_add_add_eq_of_add_eq β (Finsupp.single_add i m 1).symm)
         ((add_assoc _ _ _).trans (congrArg (β + ·) (Finsupp.single_add i m 1).symm))
 
-/-- The zero-fold induction is the transport to `β + 0αᵢ`. -/
+/-- The zero-fold induction is the transport to $`\beta + 0\alpha_i`. -/
 theorem gradedColorInductionPow_zero :
     gradedColorInductionPow.{u₁, u₂, v} P Λ β i 0 =
       contentCastFunctor P Λ (by simp) (by simp) := (rfl)
 
-/-- The successor composite first applies `Fᵢ^m`, then one more one-strand induction `Fᵢ`. -/
+/-- The successor composite first applies $`F_i^m`, then one more one-strand induction $`F_i`. -/
 theorem gradedColorInductionPow_succ (m : ℕ) :
     gradedColorInductionPow.{u₁, u₂, v} P Λ β i (m + 1) =
       ((gradedColorInductionPow P Λ β i m ⋙
@@ -75,7 +77,7 @@ theorem gradedColorInductionPow_succ (m : ℕ) :
           (Finsupp.degree_add_add_eq_of_add_eq β (Finsupp.single_add i m 1).symm)
           ((add_assoc _ _ _).trans (congrArg (β + ·) (Finsupp.single_add i m 1).symm)) := (rfl)
 
-/-- Iterating the one-strand cyclotomic induction `m` times is induction along `mαᵢ`,
+/-- Iterating the one-strand cyclotomic induction {lean}`m` times is induction along $`m\alpha_i`,
 with no grading shift. -/
 def gradedColorInductionPowIso : (m : ℕ) →
     gradedColorInductionPow.{u₁, u₂, v} P Λ β i m ≅
@@ -106,8 +108,8 @@ theorem gradedColorInductionPowIso_succ (m : ℕ) :
 instance (m : ℕ) : (gradedColorInductionPow.{u₁, u₂, v} P Λ β i m).Additive :=
   Functor.additive_of_iso (gradedColorInductionPowIso P Λ β i m).symm
 
-/-- The `m`-fold composite `Fᵢ^m` is a direct sum of shifted copies of `Fᵢ^(m)`, indexed by
-Artin monomials. The shifts `dᵢ(choose(m,2) - 2|a|)` are the exponents of `[m]ᵢ!`.
+/-- The {lean}`m`-fold composite $`F_i^m` is a direct sum of shifted copies of $`F_i^m`, indexed by
+Artin monomials. The shifts $`d_i(\binom{m}{2} - 2|a|)` are the exponents of $`[m]_i!`.
 The isomorphisms are natural in the input module. -/
 theorem exists_iso_directSumObj_gradedColorInductionPow (m : ℕ) :
     ∃ E : ∀ N : GradedModuleCat.{max u₁ u₂ v} (contentGradedPiece P Λ (n := β.degree) β),

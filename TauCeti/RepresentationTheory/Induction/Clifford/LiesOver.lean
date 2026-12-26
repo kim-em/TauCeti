@@ -7,25 +7,29 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Inertia
 public import TauCeti.RepresentationTheory.Induction.LiesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction from the inertia group preserves lying over
 
-For a normal subgroup `N` of `G`, an `N`-representation `V`, and its inertia group `inertia V`,
-this file specialises `FDRep.LiesOver.indFDRep` to induction from `inertia V` to `G`: inducing a
-representation of `inertia V` lying over `V` gives a representation of `G` that still lies over
-`V`.  This is the "lies over" half of the forward map in the Clifford correspondence; the
-irreducibility half is `FDRep.simple_indFDRep_of_inertia`.
+For a normal subgroup $`N` of $`G`, an $`N`-representation $`V`, and its inertia group
+$`\operatorname{inertia}(V)`, this file specialises {name}`FDRep.LiesOver.indFDRep` to induction
+from $`\operatorname{inertia}(V)` to $`G`: inducing a representation of $`\operatorname{inertia}(V)`
+lying over $`V` gives a representation of $`G` that still lies over $`V`. This is the "lies over"
+half of the forward map in the Clifford correspondence; the irreducibility half is
+{name (scope := "TauCeti.RepresentationTheory.Induction.Clifford.Correspondence")}`FDRep.simple_indFDRep_of_inertia`.
 
 ## Main statements
 
-* `FDRep.liesOver_indFDRep_of_inertia`: the inertia-group specialization of
-  `FDRep.LiesOver.indFDRep`.
+* {forward}`FDRep.liesOver_indFDRep_of_inertia`: the inertia-group specialization of
+  {name}`FDRep.LiesOver.indFDRep`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 6.11.
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory, Vol. I*, §11.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 6.11.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory, Vol. I_, §11.
 -/
 
 public section

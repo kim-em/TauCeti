@@ -9,34 +9,39 @@ public import TauCeti.RepresentationTheory.KLR.CentralScalars
 public import TauCeti.RepresentationTheory.KLR.Sequence
 public import TauCeti.RingTheory.MvPolynomial.PermInvariant.FiberSubgroup
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of fixed-content polynomial families
 
-The polynomial module of a fixed-content quiver Hecke algebra consists of one polynomial
-summand for each sequence in `TauCeti.KLR.Seq ν`. Its invariant families are those fixed by
+The polynomial module of a fixed-content quiver Hecke algebra consists of one polynomial summand for
+each sequence in {forward_lean}`TauCeti.KLR.Seq ν`. Its invariant families are those fixed by
 simultaneous permutation of the variables and the sequence labels.
 
-Evaluation at any sequence identifies these invariants with the polynomials invariant under
-its Young subgroup. The polynomial module is finite free over this invariant algebra, of rank
-`ν.degree!` over a nonzero coefficient ring. This is the polynomial factor in the freeness of
-the quiver Hecke algebra over its centre. Colours may be infinite, and the coefficient ring
-may have zero divisors.
+Evaluation at any sequence identifies these invariants with the polynomials invariant under its
+Young subgroup. The polynomial module is finite free over this invariant algebra, of rank
+$`\operatorname{degree}(\nu)!` over a nonzero coefficient ring. This is the polynomial factor in the
+freeness of the quiver Hecke algebra over its centre. Colours may be infinite, and the coefficient
+ring may have zero divisors.
 
-The construction reuses `TauCeti.KLR.evalFiberInvariants_surjective` for arbitrary polynomial
-families and `TauCeti.finrank_permInvariants_fiberSubgroup` for Young-subgroup invariants.
+The construction reuses {name}`TauCeti.KLR.evalFiberInvariants_surjective` for arbitrary polynomial
+families and {name}`TauCeti.finrank_permInvariants_fiberSubgroup` for Young-subgroup invariants.
 
 ## Implementation notes
 
 The component twisting and orbit–stabilizer freeness argument specialize the all-sequence
-construction in `TauCeti/RepresentationTheory/KLR/Polynomial/InvariantFree.lean`, in particular
-its private `orbitTuplesEquiv` construction, to the single orbit of sequences of content `ν`.
+construction in {module -checked}`TauCeti.RepresentationTheory.KLR.Polynomial.InvariantFree`, in
+particular its private
+{name (scope := "TauCeti.RepresentationTheory.KLR.Polynomial.InvariantFree")}`TauCeti.KLR.orbitTuplesEquiv`
+construction, to the single orbit of sequences of content $`\nu`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3.
 -/
 
 public section
@@ -53,7 +58,7 @@ section Semiring
 
 variable [CommSemiring k]
 
-/-- Families of polynomials of content `ν` invariant under simultaneous permutation of strand
+/-- Families of polynomials of content {lean}`ν` invariant under simultaneous permutation of strand
 variables and colour sequences. -/
 def contentPolynomialInvariants (ν : I →₀ ℕ) (k : Type*) [CommSemiring k] :
     Subalgebra k (Seq ν → MvPolynomial (Fin ν.degree) k) where
@@ -77,7 +82,7 @@ theorem mem_contentPolynomialInvariants_iff_adjacent
         f (transposition r • i) = rename (transposition r) (f i) :=
   TauCeti.MvPolynomial.family_equivariant_iff_adjacent
 
-/-- Restrict an invariant family on all colour sequences to the sequences of content `ν`. -/
+/-- Restrict an invariant family on all colour sequences to the sequences of content {lean}`ν`. -/
 def restrictInvariantPolynomialFamilies : invariantPolynomialFamilies I (Fin ν.degree) k →ₐ[k]
     contentPolynomialInvariants ν k :=
   (AlgHom.pi fun i : Seq ν ↦
@@ -210,8 +215,8 @@ instance instFiniteContentPolynomialInvariants :
 
 variable {ν k}
 
-/-- Over a nonzero ring, the polynomial module of content `ν` has rank `ν.degree!` over the
-invariant polynomial families. -/
+/-- Over a nonzero ring, the polynomial module of content {lean}`ν` has rank
+$`\operatorname{degree}(\nu)!` over the invariant polynomial families. -/
 @[simp]
 theorem finrank_contentPolynomialInvariants [Nontrivial k] :
     finrank (contentPolynomialInvariants ν k) (Seq ν → MvPolynomial (Fin ν.degree) k) =

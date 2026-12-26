@@ -14,32 +14,36 @@ public import Mathlib.Algebra.Algebra.Tower
 import TauCeti.LinearAlgebra.Pi.Map
 import TauCeti.LinearAlgebra.Pi.Swap
 
+set_option doc.verso true
+
 /-!
 # The polynomial representation of the quiver Hecke algebra
 
-The finite-colour quiver Hecke algebra `QuiverHeckeAlgebra P n` acts on the family of
-polynomial rings `k[y₁, …, yₙ] e(i)`, one for each colour sequence `i`, represented as
-functions `(Fin n → I) → MvPolynomial (Fin n) k`. The idempotent `e(i)` projects onto the
-summand of `i`, the dot `yᵣ` multiplies every summand by the variable `Xᵣ`, and the crossing
-`ψᵣ` sends the summand of `i` to the summand of `sᵣi`. There `ψᵣ` acts by minus the Demazure
-operator when `iᵣ = iᵣ₊₁`, and by `F iᵣ iᵣ₊₁ (yᵣ₊₁, yᵣ) sᵣ` otherwise.
+The finite-colour quiver Hecke algebra {name}`TauCeti.KLR.QuiverHeckeAlgebra` with parameters $`P`
+on $`n` strands (written QuiverHeckeAlgebra P n) acts on the family of polynomial rings
+$`k[y_1, \ldots, y_n] e(i)`, one for each colour sequence $`i`, represented as functions
+$`(\operatorname{Fin}(n) \to I) \to \operatorname{MvPolynomial}(\operatorname{Fin}(n), k)`. The
+idempotent $`e(i)` projects onto the summand of $`i`, the dot $`y_r` multiplies every summand by the
+variable $`X_r`, and the crossing $`\psi_r` sends the summand of $`i` to the summand of $`s_ri`.
+There $`\psi_r` acts by minus the Demazure operator when $`i_r = i_{r+1}`, and by
+$`F i_r i_{r+1} (y_{r+1}, y_r) s_r` otherwise.
 
-Here `F` is any family of factors with `F i j (u, v) F j i (v, u) = Q i j (u, v)` for distinct
-colours, for instance the ordered factors `TauCeti.KLR.Parameters.crossingFactor` of a linear
-order on the colours; such factors always exist. The representation is defined over every
+Here $`F` is any family of factors with $`F(i, j)(u, v) \, F(j, i)(v, u) = Q(i, j)(u, v)` for
+distinct colours, for instance the ordered factors {name}`TauCeti.KLR.Parameters.crossingFactor` of
+a linear order on the colours; such factors always exist. The representation is defined over every
 commutative coefficient ring, for parameters that need not be homogeneous.
 
 Polynomials in the dots act on every summand by multiplication. In particular, each
-polynomial ring `k[y]e(i)` embeds in the quiver Hecke algebra, and every sequence idempotent
+polynomial ring $`k[y]e(i)` embeds in the quiver Hecke algebra, and every sequence idempotent
 is nonzero over a nonzero ring.
 
 ## References
 
 * The representation construction adapts the Tau Ceti contributors’ formalization in
   https://github.com/TauCetiProject/TauCeti/pull/53911.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3 (the polynomial
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3 (the polynomial
   representation).
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3. The same-colour crossing here is minus their divided difference.
 -/
 
@@ -66,8 +70,8 @@ private def idempotentOp (i : Fin n → I) :
     Module.End k ((Fin n → I) → MvPolynomial (Fin n) k) :=
   LinearMap.single k (fun _ ↦ MvPolynomial (Fin n) k) i ∘ₗ LinearMap.proj i
 
-/-- The crossing operator: the target summand `j` receives the crossing of the source summand
-`j ∘ sᵣ`, whose colours on the two strands are `j (r + 1)` and `j r`. -/
+/-- The crossing operator: the target summand $`j` receives the crossing of the source summand
+$`j \circ s_r`, whose colours on the two strands are $`j(r + 1)` and $`j(r)`. -/
 private def crossingOp (F : I → I → MvPolynomial (Fin 2) k) (r : Fin (n - 1)) :
     Module.End k ((Fin n → I) → MvPolynomial (Fin n) k) :=
   LinearMap.pi fun j ↦ polynomialCrossing F (j (strandSucc r)) (j (strand r))
@@ -113,7 +117,7 @@ variable [DecidableEq I] {A : SymmetrizableDatum I} (P : Parameters A k) (n : �
   (F : I → I → MvPolynomial (Fin 2) k)
   (hF : ∀ i j, i ≠ j → F i j * rename (Equiv.swap 0 1) (F j i) = P.Q i j)
 
-/-- Moving the right dot through a crossing, on the summand of `i`. -/
+/-- Moving the right dot through a crossing, on the summand of {lean}`i`. -/
 private theorem crossingOp_mul_dot_mul_idempotentOp [Finite I] (r : Fin (n - 1))
     (i : Fin n → I) :
     crossingOp F r * Algebra.lsmul k k _ (X (strandSucc r) : MvPolynomial (Fin n) k) *
@@ -129,7 +133,7 @@ private theorem crossingOp_mul_dot_mul_idempotentOp [Finite I] (r : Fin (n - 1))
   · simp [h, transposition_eq_swap, comp_swap_eq_self_iff.mpr h, Pi.single_add]
   · simp [h]
 
-/-- Moving a crossing through the right dot, on the summand of `i`. -/
+/-- Moving a crossing through the right dot, on the summand of {lean}`i`. -/
 private theorem dot_mul_crossingOp_mul_idempotentOp [Finite I] (r : Fin (n - 1))
     (i : Fin n → I) :
     Algebra.lsmul k k _ (X (strandSucc r) : MvPolynomial (Fin n) k) * crossingOp F r *
@@ -146,7 +150,7 @@ private theorem dot_mul_crossingOp_mul_idempotentOp [Finite I] (r : Fin (n - 1))
   · simp [h]
 
 include hF in
-/-- A squared crossing multiplies the summand of `i` by `Q` of its two crossed colours. -/
+/-- A squared crossing multiplies the summand of {lean}`i` by $`Q` of its two crossed colours. -/
 private theorem crossingOp_mul_crossingOp_mul_idempotentOp [Finite I] (r : Fin (n - 1))
     (i : Fin n → I) :
     crossingOp F r * crossingOp F r * idempotentOp i =
@@ -290,10 +294,11 @@ private theorem polynomialRelations :
     split_ifs <;> simp [Algebra.lsmul_apply, ← Pi.single_smul, smul_eq_mul]
 
 /-- The polynomial representation of the quiver Hecke algebra on the polynomial rings
-`k[y₁, …, yₙ] e(i)` indexed by colour sequences. The idempotent `e(i)` projects onto the summand
-of `i`, the dot `yᵣ` multiplies by `Xᵣ`, and the crossing `ψᵣ` maps the summand of `i` to the
-summand of `sᵣi` by `TauCeti.KLR.polynomialCrossing F`. The crossing factors `F` are any family
-with `F i j (u, v) F j i (v, u) = Q i j (u, v)` for distinct colours. -/
+$`k[y_1, \ldots, y_n] e(i)` indexed by colour sequences. The idempotent $`e(i)` projects onto the
+summand of $`i`, the dot $`y_r` multiplies by $`X_r`, and the crossing $`\psi_r` maps the summand of
+$`i` to the summand of $`s_ri` by {name}`TauCeti.KLR.polynomialCrossing` applied to {lean}`F`. The
+crossing factors {lean}`F` are any family with $`F(i, j)(u, v) \, F(j, i)(v, u) = Q(i, j)(u, v)` for
+distinct colours. -/
 def polynomialRepresentation :
     QuiverHeckeAlgebra P n →ₐ[k] Module.End k ((Fin n → I) → MvPolynomial (Fin n) k) :=
   lift _ _ _ (polynomialRelations P n F hF)
@@ -312,8 +317,8 @@ theorem polynomialRepresentation_y_apply (r : Fin n)
     polynomialRepresentation P n F hF (y r) f = (X r : MvPolynomial (Fin n) k) • f := by
   simp [polynomialRepresentation, Algebra.lsmul_apply]
 
-/-- The summand `j` of the image of a crossing is the crossing applied to the summand `j ∘ sᵣ`,
-whose colours on the two crossed strands are `j (r + 1)` and `j r`. -/
+/-- The summand {lean}`j` of the image of a crossing is the crossing applied to the summand
+$`j \circ s_r`, whose colours on the two crossed strands are $`j(r + 1)` and $`j(r)`. -/
 @[simp]
 theorem polynomialRepresentation_psi_apply (r : Fin (n - 1))
     (f : (Fin n → I) → MvPolynomial (Fin n) k) (j : Fin n → I) :
@@ -322,8 +327,8 @@ theorem polynomialRepresentation_psi_apply (r : Fin (n - 1))
         (f (j ∘ transposition r)) := by
   simp [polynomialRepresentation, crossingOp]
 
-/-- A crossing sends the summand of `i` to the summand of `i ∘ sᵣ` by the polynomial crossing
-of the two colours of `i` on the crossed strands. -/
+/-- A crossing sends the summand of {lean}`i` to the summand of $`i \circ s_r` by the polynomial
+crossing of the two colours of {lean}`i` on the crossed strands. -/
 @[simp]
 theorem polynomialRepresentation_psi_single (r : Fin (n - 1)) (i : Fin n → I)
     (p : MvPolynomial (Fin n) k) :

@@ -11,52 +11,62 @@ public import TauCeti.RepresentationTheory.LSPath.SimpleRootString
 
 import Mathlib.Tactic.Ring
 import TauCeti.RepresentationTheory.LSPath.Concatenation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical operations and simple-root strings on path crystals
 
 This file equips the normal crystals of integral piecewise-linear paths from
-`TauCeti.RepresentationTheory.LSPath.Crystal.Basic` with their categorical operations and
+{module}`TauCeti.RepresentationTheory.LSPath.Crystal.Basic` with their categorical operations and
 rank-one/isolated-node string examples:
 
-* central straight paths `t ↦ t • f χ` (including the constant path `1` at `χ = 0`) realize the
-  one-element central crystals `TauCeti.NormalCrystal.central` (`centralStraightIso`, `centralHom`,
-  `oneHom`);
-* path reversal `π ↦ π.reverse` preserves integral paths and gives an involutive strict crystal
-  isomorphism `TauCeti.PLPath.reverseIso` from `(normalCrystal hf hF).dual` to
-  `normalCrystal hf hF`;
-* path concatenation `(π₁, π₂) ↦ π₁ * π₂` preserves crystal-admissible sets and integral paths and
-  induces strict crystal morphisms `TauCeti.PLPath.mulOnHom` and `TauCeti.PLPath.mulHom` from the
-  Kashiwara tensor product, compatible with the tensor associator and crystal duality and having the
-  constant path `oneHom` as left and right identity;
+* central straight paths $`t \mapsto t \cdot f \chi` (including the constant path $`1` at
+  $`\chi = 0`) realize the one-element central crystals {name}`TauCeti.NormalCrystal.central`
+  ({forward (full := TauCeti.PLPath.centralStraightIso)}`centralStraightIso`,
+  {forward (full := TauCeti.PLPath.centralHom)}`centralHom`,
+  {forward (full := TauCeti.PLPath.oneHom)}`oneHom`);
+* path reversal $`\pi \mapsto \operatorname{reverse}(\pi)` preserves integral paths and gives an
+  involutive strict crystal isomorphism {forward}`TauCeti.PLPath.reverseIso` from the dual of
+  {name}`TauCeti.PLPath.normalCrystal` $`hf` $`hF` to {name}`TauCeti.PLPath.normalCrystal` $`hf`
+  $`hF`;
+* path concatenation $`(\pi_1, \pi_2) \mapsto \pi_1 \cdot \pi_2` preserves crystal-admissible sets
+  and integral paths and induces strict crystal morphisms {forward}`TauCeti.PLPath.mulOnHom` and
+  {forward}`TauCeti.PLPath.mulHom` from the Kashiwara tensor product, compatible with the tensor
+  associator and crystal duality and having the constant path
+  {forward (full := TauCeti.PLPath.oneHom)}`oneHom` as left and right identity;
 * linear maps preserving the lattice embedding and the simple-coroot height forms push
   crystal-admissible sets and integral paths forward and induce strict crystal morphisms and
-  isomorphisms (`TauCeti.PLPath.mapHom`, `TauCeti.PLPath.mapIso`);
-* for any isolated simple node `i` (in particular on every rank-one root datum), the three-element
-  simple-root string `{straight α_i, simpleRootBent, straight (-α_i)}` from
-  `TauCeti.RepresentationTheory.LSPath.SimpleRootString` is crystal-admissible, and iterated
-  concatenations `straight (-α_i)^n * straight α_i^n` witness that the zero-weight fibre of
-  `normalCrystal` and the set of integral paths are infinite
-  (`TauCeti.PLPath.infinite_zero_weight_normalCrystal_of_isolated`,
-  `TauCeti.PLPath.infinite_isIntegralPath_of_isolated`).
+  isomorphisms ({forward}`TauCeti.PLPath.mapHom`, {forward}`TauCeti.PLPath.mapIso`);
+* for any isolated simple node $`i` (in particular on every rank-one root datum), the three-element
+  simple-root string
+  $`\{\operatorname{straight}(\alpha_i), \operatorname{simpleRootBent}, \operatorname{straight}(-\alpha_i)\}`
+  from {module}`TauCeti.RepresentationTheory.LSPath.SimpleRootString` is crystal-admissible, and
+  iterated concatenations
+  $`\operatorname{straight}(-\alpha_i)^n \cdot \operatorname{straight}(\alpha_i)^n` witness that the
+  zero-weight fibre of {name}`TauCeti.PLPath.normalCrystal` and the set of integral paths are
+  infinite ({forward}`TauCeti.PLPath.infinite_zero_weight_normalCrystal_of_isolated`,
+  {forward}`TauCeti.PLPath.infinite_isIntegralPath_of_isolated`).
 
 ## Main definitions
 
-* `TauCeti.PLPath.centralStraightIso`, `TauCeti.PLPath.centralHom`, `TauCeti.PLPath.oneHom`:
-  central straight paths and the constant path `1` as strict morphisms from
-  `TauCeti.NormalCrystal.central`.
-* `TauCeti.PLPath.reverseIso`: path reversal as a strict crystal isomorphism from
-  `(normalCrystal hf hF).dual` to `normalCrystal hf hF`.
-* `TauCeti.PLPath.mulOnHom`, `TauCeti.PLPath.mulHom`: path concatenation as strict crystal
-  morphisms from the Kashiwara tensor product.
-* `TauCeti.PLPath.mapHom`, `TauCeti.PLPath.mapIso`: strict crystal morphisms and isomorphisms
-  induced by compatible linear maps and equivalences.
+* {forward}`TauCeti.PLPath.centralStraightIso`, {forward}`TauCeti.PLPath.centralHom`,
+  {forward}`TauCeti.PLPath.oneHom`: central straight paths and the constant path $`1` as strict
+  morphisms from {name}`TauCeti.NormalCrystal.central`.
+* {forward}`TauCeti.PLPath.reverseIso`: path reversal as a strict crystal isomorphism from the dual
+  of {name}`TauCeti.PLPath.normalCrystal` $`hf` $`hF` to {name}`TauCeti.PLPath.normalCrystal` $`hf`
+  $`hF`.
+* {forward}`TauCeti.PLPath.mulOnHom`, {forward}`TauCeti.PLPath.mulHom`: path concatenation as strict
+  crystal morphisms from the Kashiwara tensor product.
+* {forward}`TauCeti.PLPath.mapHom`, {forward}`TauCeti.PLPath.mapIso`: strict crystal morphisms and
+  isomorphisms induced by compatible linear maps and equivalences.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§1–2.
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
 -/
 
 public section
@@ -84,9 +94,9 @@ private theorem apply_eq_zero_of_forall_coroot_eq_zero
     F i (f χ) = 0 := by
   simp [hF, RootPairing.coroot', hχ i]
 
-/-- For a weight `χ` annihilating the simple coroots, the singleton `{straight 𝕜 (f χ)}` is
-crystal-admissible: all simple-coroot heights along the straight path vanish, so every raising and
-lowering operator returns `none`. -/
+/-- For a weight {lean}`χ` annihilating the simple coroots, the singleton
+{lean}`({straight 𝕜 (f χ)} : Set (PLPath 𝕜 V))` is crystal-admissible: all simple-coroot heights
+along the straight path vanish, so every raising and lowering operator returns {name}`none`. -/
 theorem isCrystalSet_singleton_straight
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {χ : X} (hχ : ∀ i : b.support, P.toLinearMap χ (P.coroot i) = 0) :
@@ -115,7 +125,7 @@ theorem isIntegralPath_straight_of_forall_coroot_eq_zero
     IsIntegralPath b f F (straight 𝕜 (f χ)) :=
   (isCrystalSet_singleton_straight hF hχ).subset_isIntegralPath rfl
 
-/-- The constant path `1` is an integral path. -/
+/-- The constant path $`1` is an integral path. -/
 @[simp]
 theorem isIntegralPath_one : IsIntegralPath b f F (1 : PLPath 𝕜 V) := by
   rw [isIntegralPath_iff]
@@ -131,8 +141,9 @@ theorem isIntegralPath_one : IsIntegralPath b f F (1 : PLPath 𝕜 V) := by
           (by simp : F j (1 : PLPath 𝕜 V).endpoint - (1 : PLPath 𝕜 V).minHeight (F j) < 1)] at hl
   exact ⟨0, by simp [h1]⟩
 
-/-- The singleton path crystal `{straight 𝕜 (f χ)}` of a central weight `χ` is strictly isomorphic
-to the one-element central crystal `NormalCrystal.central χ hχ`. -/
+/-- The singleton path crystal {lean}`({straight 𝕜 (f χ)} : Set (PLPath 𝕜 V))` of a central weight
+{lean}`χ` is strictly isomorphic to the one-element central crystal
+{lean}`NormalCrystal.central χ hχ`. -/
 noncomputable def centralStraightIso (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     (χ : X) (hχ : ∀ i : b.support, P.toLinearMap χ (P.coroot i) = 0) :
@@ -153,7 +164,8 @@ theorem centralStraightIso_apply (hf : Function.Injective f)
     (centralStraightIso hf hF χ hχ u).val = straight 𝕜 (f χ) :=
   (rfl)
 
-/-- Embed the one-element central crystal of `χ` into `normalCrystal` as `straight 𝕜 (f χ)`. -/
+/-- Embed the one-element central crystal of {lean}`χ` into {name}`normalCrystal` as
+{lean}`straight 𝕜 (f χ)`. -/
 noncomputable def centralHom (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     (χ : X) (hχ : ∀ i : b.support, P.toLinearMap χ (P.coroot i) = 0) :
@@ -168,8 +180,8 @@ theorem centralHom_apply (hf : Function.Injective f)
     (centralHom hf hF χ hχ u).val = straight 𝕜 (f χ) := by
   simp [centralHom]
 
-/-- The unit embedding of the trivial zero-weight crystal into `normalCrystal` as the constant path
-`1`. -/
+/-- The unit embedding of the trivial zero-weight crystal into {name}`normalCrystal` as the constant
+path $`1`. -/
 noncomputable def oneHom (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) :
     NormalCrystal.StrictHom (NormalCrystal.central (P := P) (b := b) 0 (by simp))
@@ -231,8 +243,8 @@ theorem IsIntegralPath.reverse
     IsIntegralPath b f F π.reverse :=
   (isIntegralPath_reverse_iff hF).mpr h
 
-/-- **Path reversal realizes crystal duality**: `π ↦ π.reverse` is a strict isomorphism from the
-dual of Littelmann's integral-path crystal to itself. -/
+/-- *Path reversal realizes crystal duality*: $`\pi \mapsto \operatorname{reverse}(\pi)` is a strict
+isomorphism from the dual of Littelmann's integral-path crystal to itself. -/
 noncomputable def reverseIso (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) :
     NormalCrystal.StrictIso (normalCrystal hf hF).dual (normalCrystal hf hF) where
@@ -259,7 +271,7 @@ theorem reverseIso_symm_apply (hf : Function.Injective f)
   have h := congrArg (fun x ↦ x.val.reverse) ((reverseIso hf hF).apply_symm_apply π)
   rwa [reverseIso_apply, reverse_reverse] at h
 
-/-- Applying `reverseIso` twice returns the original integral path. -/
+/-- Applying {name}`reverseIso` twice returns the original integral path. -/
 @[simp]
 theorem reverseIso_reverseIso (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
@@ -283,7 +295,8 @@ private theorem exists_gap_eq_intCast
   obtain ⟨z₂, hz₂⟩ := h₂.exists_minHeight_eq_intCast hπ₂ i
   exact ⟨P.coroot' i μ₁ - z₁ + z₂, by rw [← hμ₁, hF, hz₁, hz₂]; push_cast; ring⟩
 
-/-- Pointwise concatenation `S₁ * S₂` of two crystal-admissible path sets is crystal-admissible. -/
+/-- Pointwise concatenation $`S_1 \cdot S_2` of two crystal-admissible path sets is
+crystal-admissible. -/
 theorem IsCrystalSet.mul (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {S₁ S₂ : Set (PLPath 𝕜 V)} (h₁ : IsCrystalSet b f F S₁) (h₂ : IsCrystalSet b f F S₂) :
     IsCrystalSet b f F (S₁ * S₂) where
@@ -316,7 +329,7 @@ theorem IsCrystalSet.mul (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroo
     · obtain ⟨π₂', hπ₂', rfl⟩ := Option.map_eq_some_iff.mp hl
       exact ⟨π₁, hπ₁, π₂', h₂.mem_of_lower_eq_some hπ₂' hπ₂, rfl⟩
 
-/-- **Concatenation preserves integral paths.** -/
+/-- *Concatenation preserves integral paths.* -/
 theorem IsIntegralPath.mul (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {π₁ π₂ : PLPath 𝕜 V} (h₁ : IsIntegralPath b f F π₁) (h₂ : IsIntegralPath b f F π₂) :
     IsIntegralPath b f F (π₁ * π₂) :=
@@ -331,8 +344,8 @@ theorem IsIntegralPath.pow (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.cor
   | zero => simp
   | succ n ih => rw [pow_succ]; exact ih.mul hF h
 
-/-- For every integral straight path `straight 𝕜 (f lam)` and every `n : ℕ`, the straight path
-`straight 𝕜 (f (n • lam))` is also an integral path. -/
+/-- For every integral straight path {lean}`straight 𝕜 (f lam)` and every $`n : \mathbb{N}`, the
+straight path {lean}`straight 𝕜 (f (n • lam))` is also an integral path. -/
 theorem IsIntegralPath.straight_nsmul
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {lam : X} (h : IsIntegralPath b f F (straight 𝕜 (f lam))) (n : ℕ) :
@@ -340,7 +353,7 @@ theorem IsIntegralPath.straight_nsmul
   rw [map_nsmul, ← Nat.cast_smul_eq_nsmul 𝕜, straight_natCast_smul]
   exact h.pow hF n
 
-/-- Dilation by any `n : ℕ` preserves integrality of straight paths. -/
+/-- Dilation by any $`n : \mathbb{N}` preserves integrality of straight paths. -/
 theorem IsIntegralPath.map_natCast_smul_straight
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {v : V} (h : IsIntegralPath b f F (straight 𝕜 v)) (n : ℕ) :
@@ -348,7 +361,8 @@ theorem IsIntegralPath.map_natCast_smul_straight
   simpa using h.pow hF n
 
 /-- Path concatenation induces a strict crystal morphism from the Kashiwara tensor product of two
-`normalCrystalOn` crystals to any `normalCrystalOn` crystal containing their concatenations. -/
+{name}`normalCrystalOn` crystals to any {name}`normalCrystalOn` crystal containing their
+concatenations. -/
 noncomputable def mulOnHom (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {S₁ S₂ T : Set (PLPath 𝕜 V)} (h₁ : IsCrystalSet b f F S₁) (h₂ : IsCrystalSet b f F S₂)
@@ -385,8 +399,10 @@ theorem mulOnHom_apply (hf : Function.Injective f)
     (mulOnHom hf hF h₁ h₂ hT hmul x).val = x.1.val * x.2.val :=
   (rfl)
 
-/-- **Path concatenation realizes the crystal tensor product** (with Kashiwara's tie convention) as
-a strict morphism `(normalCrystal hf hF) ⊗ (normalCrystal hf hF) → normalCrystal hf hF`. -/
+/-- *Path concatenation realizes the crystal tensor product* (with Kashiwara's tie convention) as a
+strict morphism
+{lean}`NormalCrystal.StrictHom ((normalCrystal hf hF).tensor (normalCrystal hf hF)) (normalCrystal hf hF)`.
+-/
 noncomputable def mulHom (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) :
     NormalCrystal.StrictHom
@@ -412,7 +428,8 @@ theorem mulHom_comp_tensorAssoc (hf : Function.Injective f)
         ((mulHom hf hF).tensor (NormalCrystal.StrictHom.id (normalCrystal hf hF))) :=
   NormalCrystal.StrictHom.ext fun _ ↦ Subtype.ext (by simp [mul_assoc])
 
-/-- Reversing a concatenation matches the swapped dual tensor morphism `(B ⊗ B)^∨ → B^∨ ⊗ B^∨`. -/
+/-- Reversing a concatenation matches the swapped dual tensor morphism
+$`(B \otimes B)^\vee \to B^\vee \otimes B^\vee`. -/
 theorem reverseIso_comp_mulHom_dual (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) :
     (reverseIso hf hF).toStrictHom.comp (mulHom hf hF).dual =
@@ -421,7 +438,8 @@ theorem reverseIso_comp_mulHom_dual (hf : Function.Injective f)
         ((normalCrystal hf hF).dualTensor (normalCrystal hf hF)) :=
   NormalCrystal.StrictHom.ext fun _ ↦ Subtype.ext (by simp)
 
-/-- Concatenating the constant path `1` (the image of `oneHom`) on the left returns the path. -/
+/-- Concatenating the constant path $`1` (the image of {name}`oneHom`) on the left returns the path.
+-/
 @[simp]
 theorem mulHom_oneHom_left (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
@@ -429,7 +447,8 @@ theorem mulHom_oneHom_left (hf : Function.Injective f)
     mulHom hf hF (oneHom hf hF u, x) = x :=
   Subtype.ext (by simp)
 
-/-- Concatenating the constant path `1` (the image of `oneHom`) on the right returns the path. -/
+/-- Concatenating the constant path $`1` (the image of {name}`oneHom`) on the right returns the
+path. -/
 @[simp]
 theorem mulHom_oneHom_right (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
@@ -446,7 +465,7 @@ section LinearMap
 variable {W : Type*} [AddCommGroup W] [Module 𝕜 W]
   {f' : X →+ W} {F' : b.support → Dual 𝕜 W}
 
-/-- Compatible linear maps preserve crystal-admissible sets of paths, even when `g` collapses
+/-- Compatible linear maps preserve crystal-admissible sets of paths, even when {lean}`g` collapses
 stationary directions in the kernel of all simple coroots. -/
 theorem IsCrystalSet.image_map {g : V →ₗ[𝕜] W}
     (hgf : ∀ x, g (f x) = f' x) (hFg : ∀ i, (F' i).comp g = F i)
@@ -479,8 +498,8 @@ theorem IsIntegralPath.map {g : V →ₗ[𝕜] W}
   (isCrystalSet_setOf_isIntegralPath.image_map hgf hFg).subset_isIntegralPath ⟨π, h, rfl⟩
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
-/-- If a linear map `g` intertwines two weight realizations `(f, F)` and `(f', F')` and `F'` agrees
-with the simple coroots on `f'(X)`, then so does `F` on `f(X)`. -/
+/-- If a linear map {lean}`g` intertwines two weight realizations $`(f, F)` and $`(f', F')` and
+{lean}`F'` agrees with the simple coroots on $`f'(X)`, then so does {lean}`F` on $`f(X)`. -/
 theorem apply_eq_coroot'_of_comp
     (hF' : ∀ (i : b.support) (x : X), F' i (f' x) = (P.coroot' i x : 𝕜))
     {g : V →ₗ[𝕜] W} (hgf : ∀ x, g (f x) = f' x) (hFg : ∀ i, (F' i).comp g = F i)
@@ -488,7 +507,7 @@ theorem apply_eq_coroot'_of_comp
     F i (f x) = (P.coroot' i x : 𝕜) := by
   rw [← hFg i, LinearMap.comp_apply, hgf, hF']
 
-/-- A linear map intertwining two realizations `(f, F)` and `(f', F')` induces a strict crystal
+/-- A linear map intertwining two realizations $`(f, F)` and $`(f', F')` induces a strict crystal
 morphism between their integral-path crystals. -/
 noncomputable def mapHom (hf' : Function.Injective f')
     (hF' : ∀ (i : b.support) (x : X), F' i (f' x) = (P.coroot' i x : 𝕜))
@@ -562,9 +581,10 @@ end LinearMap
 
 section SimpleRootString
 
-/-- For an isolated simple node `i` (`⟨α_i, α_j^∨⟩ = 0` for all `j ≠ i`, in particular in rank
-one), the three-element simple-root string `{straight α_i, simpleRootBent, straight (-α_i)}` is
-crystal-admissible. -/
+/-- For an isolated simple node {lean}`i` ($`\langle \alpha_i, \alpha_j^\vee \rangle = 0` for all
+$`j \ne i`, in particular in rank one), the three-element simple-root string
+$`\{\operatorname{straight}(\alpha_i), \operatorname{simpleRootBent}, \operatorname{straight}(-\alpha_i)\}`
+is crystal-admissible. -/
 theorem isCrystalSet_simpleRootString
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support)
     (hi : ∀ j : b.support, j ≠ i → P.pairing i.val j.val = 0) :
@@ -605,8 +625,8 @@ theorem isCrystalSet_simpleRootString
     · rcases hπ with rfl | rfl | rfl <;>
         nomatch hl.symm.trans (by simp [simpleRootBent_def, hFj hj] : _ = none)
 
-/-- For an isolated simple node `i`, the straight simple-root path `straight 𝕜 (f (P.root i))` is
-an integral path. -/
+/-- For an isolated simple node {lean}`i`, the straight simple-root path
+{lean}`straight 𝕜 (f (P.root i))` is an integral path. -/
 theorem isIntegralPath_straight_root
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support)
     (hi : ∀ j : b.support, j ≠ i → P.pairing i.val j.val = 0) :
@@ -641,10 +661,10 @@ private theorem infinite_subtype_endpoint_eq_zero_isIntegralPath_of_isolated
   have hnat : 2 * m = 2 * n := Nat.cast_injective (R := 𝕜) (neg_inj.mp heq)
   omega
 
-/-- **The ambient integral-path crystal has an infinite zero-weight fibre** whenever `b.support`
-contains an isolated simple node `i` (in particular for every rank-one root datum): the paths
-`straight 𝕜 (-f α_i) ^ n * straight 𝕜 (f α_i) ^ n` all have weight `0`, while `ε_i` takes the
-distinct values `2 n` on them. -/
+/-- *The ambient integral-path crystal has an infinite zero-weight fibre* whenever {lean}`b.support`
+contains an isolated simple node {lean}`i` (in particular for every rank-one root datum): the paths
+$`\operatorname{straight}(\Bbbk, -f(\alpha_i))^n \cdot \operatorname{straight}(\Bbbk, f(\alpha_i))^n`
+all have weight $`0`, while $`\varepsilon_i` takes the distinct values $`2n` on them. -/
 theorem infinite_zero_weight_normalCrystal_of_isolated (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support)
     (hi : ∀ j : b.support, j ≠ i → P.pairing i.val j.val = 0) :
@@ -656,8 +676,8 @@ theorem infinite_zero_weight_normalCrystal_of_isolated (hf : Function.Injective 
       ⟨⟨x.val, x.property.2⟩, normalCrystalOn_wt_eq_iff.mpr (by simp [x.property.1])⟩)
     fun _ _ h ↦ Subtype.ext (congrArg (fun z ↦ z.val.val) h)
 
-/-- Over any rank-one root datum (`Nonempty b.support` and `Subsingleton b.support`), the
-zero-weight fibre of Littelmann's ambient integral-path crystal is infinite. -/
+/-- Over any rank-one root datum ({lean}`Nonempty b.support` and {lean}`Subsingleton b.support`),
+the zero-weight fibre of Littelmann's ambient integral-path crystal is infinite. -/
 theorem infinite_zero_weight_normalCrystal [Nonempty b.support] [Subsingleton b.support]
     (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) :
@@ -667,8 +687,8 @@ theorem infinite_zero_weight_normalCrystal [Nonempty b.support] [Subsingleton b.
   exact infinite_zero_weight_normalCrystal_of_isolated hf hF i
     fun j hj ↦ absurd (Subsingleton.elim j i) hj
 
-/-- Whenever `b.support` contains an isolated simple node `i`, the set of integral paths is
-infinite. -/
+/-- Whenever {lean}`b.support` contains an isolated simple node {lean}`i`, the set of integral paths
+is infinite. -/
 theorem infinite_isIntegralPath_of_isolated
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support)
     (hi : ∀ j : b.support, j ≠ i → P.pairing i.val j.val = 0) :

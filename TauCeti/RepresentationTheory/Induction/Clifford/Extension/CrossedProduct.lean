@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Gauge
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The crossed system of a Clifford section
 
-A normalized section of the canonical Clifford extension determines a crossed system on the
-full equivariant endomorphism algebra. Its coefficient automorphisms are the existing commutant
-automorphisms, and its factors are the units measured by the group extension. Thus
-`(cliffordCrossedSystem A s hs).Algebra` is the finite-support crossed-product algebra with
-coefficients in `CategoryTheory.End A` and indices in the actual inertia quotient.
+A normalized section of the canonical Clifford extension determines a crossed system on the full
+equivariant endomorphism algebra. Its coefficient automorphisms are the existing commutant
+automorphisms, and its factors are the units measured by the group extension. Thus the algebra
+{name}`TauCeti.CrossedSystem.Algebra` of {forward}`FDRep.cliffordCrossedSystem` applied to $`A`,
+$`s` and $`hs` is the finite-support crossed-product algebra with coefficients in
+{name}`CategoryTheory.End` of $`A` and indices in the actual inertia quotient.
 
 This construction retains noncommutative coefficients and does not assume that the section's
 automorphisms form an action. No simplicity, scalar-Schur, semisimplicity, characteristic, or
 finite-group assumption is required.
 
-For any two normalized sections, `cliffordCrossedProductEquiv` compares the resulting algebras
-by the actual section difference. It fixes the commutant and sends each basis element to the
-corresponding section-difference multiple, giving independence of the chosen section up to
-algebra isomorphism.
+For any two normalized sections,
+{forward (full := FDRep.cliffordCrossedProductEquiv)}`cliffordCrossedProductEquiv` compares the
+resulting algebras by the actual section difference. It fixes the commutant and sends each basis
+element to the corresponding section-difference multiple, giving independence of the chosen section
+up to algebra isomorphism.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -95,8 +100,8 @@ theorem cliffordCrossedSystem_factor_sectionDiff
   simpa using h
 
 /-- The crossed-product algebras of two normalized Clifford sections are isomorphic.
-The map from the `t`-algebra to the `s`-algebra fixes the commutant and multiplies the
-basis element at `q` by the actual section difference `t(q)s(q)⁻¹` in the kernel. -/
+The map from the {lean}`t`-algebra to the {lean}`s`-algebra fixes the commutant and multiplies the
+basis element at $`q` by the actual section difference $`t(q)s(q)^{-1}` in the kernel. -/
 noncomputable def cliffordCrossedProductEquiv
     (s t : (groupExtension A).Section) (hs : s 1 = 1) (ht : t 1 = 1) :
     CrossedSystem.Algebra (cliffordCrossedSystem A t ht) ≃ₐ[k]
@@ -115,7 +120,7 @@ theorem cliffordCrossedProductEquiv_inc
         CrossedSystem.Algebra.inc (cliffordCrossedSystem A s hs) f := by
   simp [cliffordCrossedProductEquiv]
 
-/-- The section comparison sends `[q]` to `sectionDiff t s q [q]`. -/
+/-- The section comparison sends $`[q]` to {lean}`sectionDiff t s q` $`[q]`. -/
 @[simp]
 theorem cliffordCrossedProductEquiv_basis
     (s t : (groupExtension A).Section) (hs : s 1 = 1) (ht : t 1 = 1) (q : Quotient A) :

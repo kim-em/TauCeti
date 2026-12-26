@@ -13,91 +13,103 @@ public import TauCeti.RepresentationTheory.LSPath.RationalChain
 import TauCeti.Data.Option.Basic
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.RepresentationTheory.LSPath.Realization.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littelmann's path similarity under positive-scalar dilation and stretching
 
-Fix a vector `x : V` and a linear form `f : Dual 𝕜 V` with `f x = 2`. Combining the single
-capped-reflection formula for `lowerIter f x n` (`TauCeti.PLPath.lowerIter_eq_ite_cappedReflection`)
-with positive scalar equivariance of capped reflection (`TauCeti.PLPath.cappedReflection_map_smul`)
-yields Littelmann's general **positive-scalar path similarity theorem**
-(`TauCeti.PLPath.lowerIter_map_smul`, `TauCeti.PLPath.raiseIter_map_smul`): for every `0 < a`
-and `m, n : ℕ` satisfying `(m : 𝕜) = a * n`, `m`-fold lowering or raising on the `a`-dilated path
-equals the `a`-dilation of `n`-fold lowering or raising on the original path (with no integrality
-assumption on the path). Specializing to `(a, m, n) = (n, n, 1)` recovers positive-integer
-dilation (`TauCeti.PLPath.lowerIter_map_natCast_smul`, `TauCeti.PLPath.raiseIter_map_natCast_smul`),
-and specializing to `(a, m, n) = ((n : 𝕜)⁻¹, 1, n)` for `0 < n` gives fractional
-`(n : 𝕜)⁻¹`-contraction.
+Fix a vector $`x : V` and a linear form $`f : \operatorname{Dual}(\mathbb{k}, V)` with $`f(x) = 2`.
+Combining the single capped-reflection formula for $`\operatorname{lowerIter}(f, x, n)`
+({name}`TauCeti.PLPath.lowerIter_eq_ite_cappedReflection`) with positive scalar equivariance of
+capped reflection ({name}`TauCeti.PLPath.cappedReflection_map_smul`) yields Littelmann's general
+*positive-scalar path similarity theorem* ({forward}`TauCeti.PLPath.lowerIter_map_smul`,
+{forward}`TauCeti.PLPath.raiseIter_map_smul`): for every $`0 < a` and $`m, n : \mathbb{N}`
+satisfying $`(m : \mathbb{k}) = a \cdot n`, $`m`-fold lowering or raising on the $`a`-dilated path
+equals the $`a`-dilation of $`n`-fold lowering or raising on the original path (with no integrality
+assumption on the path). Specializing to $`(a, m, n) = (n, n, 1)` recovers positive-integer dilation
+({forward}`TauCeti.PLPath.lowerIter_map_natCast_smul`,
+{forward}`TauCeti.PLPath.raiseIter_map_natCast_smul`), and specializing to
+$`(a, m, n) = ((n : \mathbb{k})^{-1}, 1, n)` for $`0 < n` gives fractional
+$`(n : \mathbb{k})^{-1}`-contraction.
 
-Because nonzero scalar dilation acts injectively on `PLPath 𝕜 V`
-(`TauCeti.PLPath.map_smul_id_injective`), whenever `(m : 𝕜) = a * n` for `0 < a`, dilation by `a`
-both preserves and reflects defined iterated root operators and replicated root-operator words,
-matching `m` steps (or `m` copies per letter) after dilation with `n` steps (or `n` copies per
-letter) before dilation (`TauCeti.PLPath.lowerIter_map_smul_eq_some_iff`,
-`TauCeti.PLPath.lowerWord_flatMap_replicate_map_smul_eq_some_iff`). On crystal-admissible
+Because nonzero scalar dilation acts injectively on $`\operatorname{PLPath}(\mathbb{k}, V)`
+({name}`TauCeti.PLPath.map_smul_id_injective`), whenever $`(m : \mathbb{k}) = a \cdot n` for
+$`0 < a`, dilation by $`a` both preserves and reflects defined iterated root operators and
+replicated root-operator words, matching $`m` steps (or $`m` copies per letter) after dilation with
+$`n` steps (or $`n` copies per letter) before dilation
+({forward}`TauCeti.PLPath.lowerIter_map_smul_eq_some_iff`,
+{forward}`TauCeti.PLPath.lowerWord_flatMap_replicate_map_smul_eq_some_iff`). On crystal-admissible
 sets of paths and connected path components, positive-integer dilation assembles into injective
-similarity morphisms of normal crystals (`TauCeti.PLPath.dilationSimilarityHom`,
-`TauCeti.PLPath.componentDilationSimilarityHom`), and in particular embeds every integral
-straight-path component `B(π_λ)` into `B(π_{n λ})`
-(`TauCeti.PLPath.straightComponentDilationSimilarityHom`,
-`TauCeti.PLPath.simpleRootStringDilationSimilarityHom`).
+similarity morphisms of normal crystals ({forward}`TauCeti.PLPath.dilationSimilarityHom`,
+{forward}`TauCeti.PLPath.componentDilationSimilarityHom`), and in particular embeds every integral
+straight-path component $`B(\pi_\lambda)` into $`B(\pi_{n \lambda})`
+({forward}`TauCeti.PLPath.straightComponentDilationSimilarityHom`,
+{forward}`TauCeti.PLPath.simpleRootStringDilationSimilarityHom`).
 
-Specializing to Lakshmibai–Seshadri paths connects `LSPath.stretch` and the denominator-clearing
-construction `LSPath.ofBruhatChain` with iterated root operators and `n`-replicated words, and
-packages stretching as a similarity morphism `LSPath.stretchSimilarityHom : B(λ) → B(n • λ)` whose
-rigidity and injectivity follow from highest-weight generation of `B(λ)`
-(`LSPath.eq_of_similarityHom_apply_straight_eq`, `LSPath.similarityHom_injective`).
+Specializing to Lakshmibai–Seshadri paths connects
+{name (full := TauCeti.LSPath.stretch)}`LSPath.stretch` and the denominator-clearing construction
+{name (full := TauCeti.LSPath.ofBruhatChain)}`LSPath.ofBruhatChain` with iterated root operators and
+$`n`-replicated words, and packages stretching as a similarity morphism
+{forward (full := TauCeti.LSPath.stretchSimilarityHom)}`LSPath.stretchSimilarityHom` from
+$`B(\lambda)` to $`B(n \lambda)` whose rigidity and injectivity follow from
+highest-weight generation of $`B(\lambda)`
+({forward (full := TauCeti.LSPath.eq_of_similarityHom_apply_straight_eq)}`LSPath.eq_of_similarityHom_apply_straight_eq`,
+{forward (full := TauCeti.LSPath.similarityHom_injective)}`LSPath.similarityHom_injective`).
 
 ## Main definitions
 
-* `TauCeti.PLPath.dilationSimilarityHom`: positive-integer dilation as a
-  `TauCeti.NormalCrystal.SimilarityHom` between normal crystals on crystal-admissible path sets.
-* `TauCeti.PLPath.componentDilationSimilarityHom`,
-  `TauCeti.PLPath.straightComponentDilationSimilarityHom`,
-  `TauCeti.PLPath.simpleRootStringDilationSimilarityHom`: Kashiwara–Littelmann similarity embeddings
-  on connected path components, integral straight-path components `B(π_λ) ↪ B(π_{n λ})`, and
-  isolated simple-root strings.
-* `TauCeti.LSPath.stretchSimilarityHom`: positive-integer stretching as a scale-factor-`n`
-  similarity morphism `B(λ) → B(n • λ)`.
+* {forward}`TauCeti.PLPath.dilationSimilarityHom`: positive-integer dilation as a
+  {name}`TauCeti.NormalCrystal.SimilarityHom` between normal crystals on crystal-admissible path
+  sets.
+* {forward}`TauCeti.PLPath.componentDilationSimilarityHom`,
+  {forward}`TauCeti.PLPath.straightComponentDilationSimilarityHom`,
+  {forward}`TauCeti.PLPath.simpleRootStringDilationSimilarityHom`: Kashiwara–Littelmann similarity
+  embeddings on connected path components, integral straight-path components
+  $`B(\pi_\lambda) \hookrightarrow B(\pi_{n \lambda})`, and isolated simple-root strings.
+* {forward}`TauCeti.LSPath.stretchSimilarityHom`: positive-integer stretching as a scale-factor-$`n`
+  similarity morphism $`B(\lambda) \to B(n \cdot \lambda)`.
 
 ## Main results
 
-* `TauCeti.PLPath.lowerIter_map_smul`, `TauCeti.PLPath.raiseIter_map_smul`: Littelmann's
-  positive-scalar path similarity theorem for `(m : 𝕜) = a * n` on arbitrary piecewise-linear
-  paths (covering both positive-integer dilation `(a, m, n) = (n, n, 1)` and fractional
-  contraction `(a, m, n) = ((n : 𝕜)⁻¹, 1, n)` for `0 < n`), with positive-integer corollaries
-  `TauCeti.PLPath.lowerIter_map_natCast_smul` and `TauCeti.PLPath.raiseIter_map_natCast_smul`.
-* `TauCeti.PLPath.lowerWord_flatMap_replicate_map_smul`,
-  `TauCeti.PLPath.raiseWord_flatMap_replicate_map_smul`,
-  `TauCeti.PLPath.lowerWord_flatMap_replicate_map_smul_eq_some_iff`,
-  `TauCeti.PLPath.raiseWord_flatMap_replicate_map_smul_eq_some_iff`,
-  `TauCeti.PLPath.lowerWord_flatMap_replicate_map_natCast_smul`,
-  `TauCeti.PLPath.raiseWord_flatMap_replicate_map_natCast_smul`,
-  `TauCeti.PLPath.lowerWord_flatMap_replicate_map_natCast_smul_eq_some_iff`,
-  `TauCeti.PLPath.raiseWord_flatMap_replicate_map_natCast_smul_eq_some_iff`: when `(m : 𝕜) = a * n`
-  for `0 < a`, dilation by `a` intertwines (and preserves/reflects definedness of) lowering and
-  raising along `m`-replicated words after dilation and `n`-replicated words before dilation
-  (specializing, for `0 < n`, to `n` copies vs. `1` copy at `a = n`, and `1` copy vs. `n` copies
-  at `a = (n : 𝕜)⁻¹`).
-* `TauCeti.PLPath.reflTransGen_rootStep_map_natCast_smul`,
-  `TauCeti.PLPath.IsIntegralPath.map_natCast_smul_of_reflTransGen_rootStep`: dilation by
-  any `n : ℕ` preserves finite sequences of simple-root steps and transports integrality
+* {forward}`TauCeti.PLPath.lowerIter_map_smul`, {forward}`TauCeti.PLPath.raiseIter_map_smul`:
+  Littelmann's positive-scalar path similarity theorem for $`(m : \mathbb{k}) = a \cdot n` on
+  arbitrary piecewise-linear paths (covering both positive-integer dilation $`(a, m, n) = (n, n, 1)`
+  and fractional contraction $`(a, m, n) = ((n : \mathbb{k})^{-1}, 1, n)` for $`0 < n`), with
+  positive-integer corollaries {forward}`TauCeti.PLPath.lowerIter_map_natCast_smul` and
+  {forward}`TauCeti.PLPath.raiseIter_map_natCast_smul`.
+* {forward}`TauCeti.PLPath.lowerWord_flatMap_replicate_map_smul`,
+  {forward}`TauCeti.PLPath.raiseWord_flatMap_replicate_map_smul`,
+  {forward}`TauCeti.PLPath.lowerWord_flatMap_replicate_map_smul_eq_some_iff`,
+  {forward}`TauCeti.PLPath.raiseWord_flatMap_replicate_map_smul_eq_some_iff`,
+  {forward}`TauCeti.PLPath.lowerWord_flatMap_replicate_map_natCast_smul`,
+  {forward}`TauCeti.PLPath.raiseWord_flatMap_replicate_map_natCast_smul`,
+  {forward}`TauCeti.PLPath.lowerWord_flatMap_replicate_map_natCast_smul_eq_some_iff`,
+  {forward}`TauCeti.PLPath.raiseWord_flatMap_replicate_map_natCast_smul_eq_some_iff`: when
+  $`(m : \mathbb{k}) = a \cdot n` for $`0 < a`, dilation by $`a` intertwines (and preserves/reflects
+  definedness of) lowering and raising along $`m`-replicated words after dilation and
+  $`n`-replicated words before dilation (specializing, for $`0 < n`, to $`n` copies vs. $`1` copy at
+  $`a = n`, and $`1` copy vs. $`n` copies at $`a = (n : \mathbb{k})^{-1}`).
+* {forward}`TauCeti.PLPath.reflTransGen_rootStep_map_natCast_smul`,
+  {forward}`TauCeti.PLPath.IsIntegralPath.map_natCast_smul_of_reflTransGen_rootStep`: dilation by
+  any $`n : \mathbb{N}` preserves finite sequences of simple-root steps and transports integrality
   along root-step walks.
-* `TauCeti.LSPath.lowerIter_toPLPath_stretch`,
-  `TauCeti.LSPath.lowerIter_toPLPath_ofBruhatChain`,
-  `TauCeti.LSPath.lowerWord_flatMap_replicate_toPLPath_ofBruhatChain_eq_some_iff`: root-operator
-  similarity for stretched LS paths and cleared rational Bruhat-chain paths.
-* `TauCeti.LSPath.eq_of_similarityHom_apply_straight_eq`,
-  `TauCeti.LSPath.similarityHom_injective`: rigidity and automatic injectivity of similarity
-  morphisms out of `B(λ)`.
+* {forward}`TauCeti.LSPath.lowerIter_toPLPath_stretch`,
+  {forward}`TauCeti.LSPath.lowerIter_toPLPath_ofBruhatChain`,
+  {forward}`TauCeti.LSPath.lowerWord_flatMap_replicate_toPLPath_ofBruhatChain_eq_some_iff`:
+  root-operator similarity for stretched LS paths and cleared rational Bruhat-chain paths.
+* {forward}`TauCeti.LSPath.eq_of_similarityHom_apply_straight_eq`,
+  {forward}`TauCeti.LSPath.similarityHom_injective`: rigidity and automatic injectivity of
+  similarity morphisms out of $`B(\lambda)`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, §§1–2, 5.
-* M. Kashiwara, *Similarity of crystal bases*, in Lie algebras and their representations (Seoul,
+* M. Kashiwara, _Similarity of crystal bases_, in Lie algebras and their representations (Seoul,
   1995), Contemp. Math. 194, Amer. Math. Soc. (1996), 177–186, §3.
-* D. Bump and A. Schilling, *Crystal bases: representations and combinatorics*, World Scientific
+* D. Bump and A. Schilling, _Crystal bases: representations and combinatorics_, World Scientific
   (2017), §14.1 (crystal similarity morphisms and automatic injectivity/rigidity).
 -/
 
@@ -114,11 +126,11 @@ section DilationSimilarity
 variable {ι 𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup V] [Module 𝕜 V] {f : Dual 𝕜 V} {x : V}
 
-/-- **Dilation similarity for iterated lowering** (Littelmann): for `f x = 2`, `0 < a`, and
-`(m : 𝕜) = a * n`, `m`-fold lowering on the `a`-dilated path equals the `a`-dilation of `n`-fold
-lowering on the original path. No integrality of the path is needed. Specializing to
-`(a, m, n) = ((n : 𝕜)⁻¹, 1, n)` for `0 < n` yields fractional `(n : 𝕜)⁻¹`-contraction (Littelmann,
-Lemma 2.1(d)). -/
+/-- *Dilation similarity for iterated lowering* (Littelmann): for {lean}`f x = 2`, $`0 < a`, and
+$`(m : \mathbb{k}) = a \cdot n`, {lean}`m`-fold lowering on the {lean}`a`-dilated path equals the
+{lean}`a`-dilation of {lean}`n`-fold lowering on the original path. No integrality of the path is
+needed. Specializing to $`(a, m, n) = ((n : \mathbb{k})^{-1}, 1, n)` for $`0 < n` yields fractional
+$`(n : \mathbb{k})^{-1}`-contraction (Littelmann, Lemma 2.1(d)). -/
 theorem lowerIter_map_smul (hx : f x = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     (hmn : (m : 𝕜) = a * n) (p : PLPath 𝕜 V) :
     lowerIter f x m (p.map (a • LinearMap.id)) =
@@ -135,10 +147,11 @@ theorem lowerIter_map_smul (hx : f x = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
   · simp [minHeight_map_smul ha.le, hmn, ← mul_add, cappedReflection_map_smul ha]
   · rfl
 
-/-- **Dilation similarity for iterated raising** (Littelmann): for `f x = 2`, `0 < a`, and
-`(m : 𝕜) = a * n`, `m`-fold raising on the `a`-dilated path equals the `a`-dilation of `n`-fold
-raising on the original path. Specializing to `(a, m, n) = ((n : 𝕜)⁻¹, 1, n)` for `0 < n` yields
-fractional `(n : 𝕜)⁻¹`-contraction. -/
+/-- *Dilation similarity for iterated raising* (Littelmann): for {lean}`f x = 2`, $`0 < a`, and
+$`(m : \mathbb{k}) = a \cdot n`, {lean}`m`-fold raising on the {lean}`a`-dilated path equals the
+{lean}`a`-dilation of {lean}`n`-fold raising on the original path. Specializing to
+$`(a, m, n) = ((n : \mathbb{k})^{-1}, 1, n)` for $`0 < n` yields fractional
+$`(n : \mathbb{k})^{-1}`-contraction. -/
 theorem raiseIter_map_smul (hx : f x = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     (hmn : (m : 𝕜) = a * n) (p : PLPath 𝕜 V) :
     raiseIter f x m (p.map (a • LinearMap.id)) =
@@ -147,7 +160,8 @@ theorem raiseIter_map_smul (hx : f x = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     lowerIter_map_smul hx ha hmn]
   simp only [Option.map_map, Function.comp_def, map_reverse]
 
-/-- Positive-scalar dilation preserves and reflects iterated lowering via `(m : 𝕜) = a * n`. -/
+/-- Positive-scalar dilation preserves and reflects iterated lowering via
+$`(m : \mathbb{k}) = a \cdot n`. -/
 theorem lowerIter_map_smul_eq_some_iff (hx : f x = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     (hmn : (m : 𝕜) = a * n) {p q : PLPath 𝕜 V} :
     lowerIter f x m (p.map (a • LinearMap.id)) = some (q.map (a • LinearMap.id)) ↔
@@ -155,7 +169,8 @@ theorem lowerIter_map_smul_eq_some_iff (hx : f x = 2) {a : 𝕜} (ha : 0 < a) {m
   rw [lowerIter_map_smul hx ha hmn, Option.map_eq_some_iff]
   simp [(map_smul_id_injective (V := V) ha.ne').eq_iff]
 
-/-- Positive-scalar dilation preserves and reflects iterated raising via `(m : 𝕜) = a * n`. -/
+/-- Positive-scalar dilation preserves and reflects iterated raising via
+$`(m : \mathbb{k}) = a \cdot n`. -/
 theorem raiseIter_map_smul_eq_some_iff (hx : f x = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     (hmn : (m : 𝕜) = a * n) {p q : PLPath 𝕜 V} :
     raiseIter f x m (p.map (a • LinearMap.id)) = some (q.map (a • LinearMap.id)) ↔
@@ -163,37 +178,39 @@ theorem raiseIter_map_smul_eq_some_iff (hx : f x = 2) {a : 𝕜} (ha : 0 < a) {m
   rw [raiseIter_map_smul hx ha hmn, Option.map_eq_some_iff]
   simp [(map_smul_id_injective (V := V) ha.ne').eq_iff]
 
-/-- **Littelmann's path similarity theorem (lowering)**: for `f x = 2` and any positive integer `n`,
-dilating a piecewise-linear path `p` by `n` intertwines `lower f x` with the `n`-fold iterate
-`lowerIter f x n`. No integrality assumption on `p` is required. -/
+/-- *Littelmann's path similarity theorem (lowering)*: for {lean}`f x = 2` and any positive integer
+{lean}`n`, dilating a piecewise-linear path {lean}`p` by {lean}`n` intertwines {lean}`lower f x`
+with the {lean}`n`-fold iterate {lean}`lowerIter f x n`. No integrality assumption on {lean}`p` is
+required. -/
 theorem lowerIter_map_natCast_smul (hx : f x = 2) {n : ℕ} (hn : 0 < n) (p : PLPath 𝕜 V) :
     lowerIter f x n (p.map ((n : 𝕜) • LinearMap.id)) =
       (lower f x p).map (·.map ((n : 𝕜) • LinearMap.id)) := by
   simpa using lowerIter_map_smul hx (Nat.cast_pos.mpr hn) (m := n) (n := 1) (by simp) p
 
-/-- **Littelmann's path similarity theorem (raising)**: for `f x = 2` and any positive integer `n`,
-dilating a piecewise-linear path `p` by `n` intertwines `raise f x` with the `n`-fold iterate
-`raiseIter f x n`. -/
+/-- *Littelmann's path similarity theorem (raising)*: for {lean}`f x = 2` and any positive integer
+{lean}`n`, dilating a piecewise-linear path {lean}`p` by {lean}`n` intertwines {lean}`raise f x`
+with the {lean}`n`-fold iterate {lean}`raiseIter f x n`. -/
 theorem raiseIter_map_natCast_smul (hx : f x = 2) {n : ℕ} (hn : 0 < n) (p : PLPath 𝕜 V) :
     raiseIter f x n (p.map ((n : 𝕜) • LinearMap.id)) =
       (raise f x p).map (·.map ((n : 𝕜) • LinearMap.id)) := by
   simpa using raiseIter_map_smul hx (Nat.cast_pos.mpr hn) (m := n) (n := 1) (by simp) p
 
-/-- Dilation by `n > 0` intertwines `lowerIter f x k` with `lowerIter f x (n * k)`. -/
+/-- Dilation by $`n > 0` intertwines {lean}`lowerIter f x k` with {lean}`lowerIter f x (n * k)`. -/
 theorem lowerIter_mul_map_natCast_smul (hx : f x = 2) {n : ℕ} (hn : 0 < n) (k : ℕ)
     (p : PLPath 𝕜 V) :
     lowerIter f x (n * k) (p.map ((n : 𝕜) • LinearMap.id)) =
       (lowerIter f x k p).map (·.map ((n : 𝕜) • LinearMap.id)) :=
   lowerIter_map_smul hx (Nat.cast_pos.mpr hn) (m := n * k) (n := k) (by push_cast; ring) p
 
-/-- Dilation by `n > 0` intertwines `raiseIter f x k` with `raiseIter f x (n * k)`. -/
+/-- Dilation by $`n > 0` intertwines {lean}`raiseIter f x k` with {lean}`raiseIter f x (n * k)`. -/
 theorem raiseIter_mul_map_natCast_smul (hx : f x = 2) {n : ℕ} (hn : 0 < n) (k : ℕ)
     (p : PLPath 𝕜 V) :
     raiseIter f x (n * k) (p.map ((n : 𝕜) • LinearMap.id)) =
       (raiseIter f x k p).map (·.map ((n : 𝕜) • LinearMap.id)) :=
   raiseIter_map_smul hx (Nat.cast_pos.mpr hn) (m := n * k) (n := k) (by push_cast; ring) p
 
-/-- Positive-integer dilation preserves and reflects single-step lowering via `lowerIter f x n`. -/
+/-- Positive-integer dilation preserves and reflects single-step lowering via
+{lean}`lowerIter f x n`. -/
 theorem lowerIter_map_natCast_smul_eq_some_iff (hx : f x = 2) {n : ℕ} (hn : 0 < n)
     {p q : PLPath 𝕜 V} :
     lowerIter f x n (p.map ((n : 𝕜) • LinearMap.id)) =
@@ -202,7 +219,8 @@ theorem lowerIter_map_natCast_smul_eq_some_iff (hx : f x = 2) {n : ℕ} (hn : 0 
   simpa using lowerIter_map_smul_eq_some_iff hx (Nat.cast_pos.mpr hn)
     (m := n) (n := 1) (by simp) (p := p) (q := q)
 
-/-- Positive-integer dilation preserves and reflects single-step raising via `raiseIter f x n`. -/
+/-- Positive-integer dilation preserves and reflects single-step raising via
+{lean}`raiseIter f x n`. -/
 theorem raiseIter_map_natCast_smul_eq_some_iff (hx : f x = 2) {n : ℕ} (hn : 0 < n)
     {p q : PLPath 𝕜 V} :
     raiseIter f x n (p.map ((n : 𝕜) • LinearMap.id)) =
@@ -211,12 +229,13 @@ theorem raiseIter_map_natCast_smul_eq_some_iff (hx : f x = 2) {n : ℕ} (hn : 0 
   simpa using raiseIter_map_smul_eq_some_iff hx (Nat.cast_pos.mpr hn)
     (m := n) (n := 1) (by simp) (p := p) (q := q)
 
-/-- **Dilation similarity for lowering words**: for `F i (x i) = 2` on every letter `i ∈ w`,
-`0 < a`, and `(m : 𝕜) = a * n`, lowering along `w.flatMap fun i ↦ List.replicate m i` on the
-`a`-dilated path equals the `a`-dilation of lowering along
-`w.flatMap fun i ↦ List.replicate n i` on the original path. Specializing to
-`(a, m, n) = ((n : 𝕜)⁻¹, 1, n)` for `0 < n` contracts `n`-replicated lowering on `π` to lowering
-along `w` on `(n : 𝕜)⁻¹ • π`. -/
+/-- *Dilation similarity for lowering words*: for $`F(i)(x(i)) = 2` on every letter $`i \in w`,
+$`0 < a`, and $`(m : \mathbb{k}) = a \cdot n`, lowering along
+{lean}`w.flatMap fun i ↦ List.replicate m i` on the {lean}`a`-dilated path equals the
+{lean}`a`-dilation of lowering along {lean}`w.flatMap fun i ↦ List.replicate n i` on the original
+path. Specializing to $`(a, m, n) = ((n : \mathbb{k})^{-1}, 1, n)` for $`0 < n` contracts
+{lean}`n`-replicated lowering on {lean}`π` to lowering along {lean}`w` on
+$`(n : \mathbb{k})^{-1} \cdot \pi`. -/
 theorem lowerWord_flatMap_replicate_map_smul {F : ι → Dual 𝕜 V} {x : ι → V}
     (w : List ι) (hx : ∀ i ∈ w, F i (x i) = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     (hmn : (m : 𝕜) = a * n) (π : PLPath 𝕜 V) :
@@ -232,12 +251,13 @@ theorem lowerWord_flatMap_replicate_map_smul {F : ι → Dual 𝕜 V} {x : ι �
     cases lowerIter (F i) (x i) n π <;>
       simp [ih fun j hj ↦ hx j (List.mem_cons_of_mem i hj)]
 
-/-- **Dilation similarity for raising words**: for `F i (x i) = 2` on every letter `i ∈ w`,
-`0 < a`, and `(m : 𝕜) = a * n`, raising along `w.flatMap fun i ↦ List.replicate m i` on the
-`a`-dilated path equals the `a`-dilation of raising along
-`w.flatMap fun i ↦ List.replicate n i` on the original path. Specializing to
-`(a, m, n) = ((n : 𝕜)⁻¹, 1, n)` for `0 < n` contracts `n`-replicated raising on `π` to raising
-along `w` on `(n : 𝕜)⁻¹ • π`. -/
+/-- *Dilation similarity for raising words*: for $`F(i)(x(i)) = 2` on every letter $`i \in w`,
+$`0 < a`, and $`(m : \mathbb{k}) = a \cdot n`, raising along
+{lean}`w.flatMap fun i ↦ List.replicate m i` on the {lean}`a`-dilated path equals the
+{lean}`a`-dilation of raising along {lean}`w.flatMap fun i ↦ List.replicate n i` on the original
+path. Specializing to $`(a, m, n) = ((n : \mathbb{k})^{-1}, 1, n)` for $`0 < n` contracts
+{lean}`n`-replicated raising on {lean}`π` to raising along {lean}`w` on
+$`(n : \mathbb{k})^{-1} \cdot \pi`. -/
 theorem raiseWord_flatMap_replicate_map_smul {F : ι → Dual 𝕜 V} {x : ι → V}
     (w : List ι) (hx : ∀ i ∈ w, F i (x i) = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     (hmn : (m : 𝕜) = a * n) (π : PLPath 𝕜 V) :
@@ -248,8 +268,8 @@ theorem raiseWord_flatMap_replicate_map_smul {F : ι → Dual 𝕜 V} {x : ι �
     lowerWord_flatMap_replicate_map_smul w hx ha hmn]
   simp only [Option.map_map, Function.comp_def, map_reverse]
 
-/-- Lowering along a word commutes with positive-integer dilation upon repeating each letter `n`
-times. -/
+/-- Lowering along a word commutes with positive-integer dilation upon repeating each letter
+{lean}`n` times. -/
 theorem lowerWord_flatMap_replicate_map_natCast_smul {F : ι → Dual 𝕜 V} {x : ι → V}
     (w : List ι) (hx : ∀ i ∈ w, F i (x i) = 2) {n : ℕ} (hn : 0 < n) (p : PLPath 𝕜 V) :
     lowerWord F x (w.flatMap fun i ↦ List.replicate n i) (p.map ((n : 𝕜) • LinearMap.id)) =
@@ -257,8 +277,8 @@ theorem lowerWord_flatMap_replicate_map_natCast_smul {F : ι → Dual 𝕜 V} {x
   simpa [List.flatMap_singleton] using
     lowerWord_flatMap_replicate_map_smul w hx (Nat.cast_pos.mpr hn) (m := n) (n := 1) (by simp) p
 
-/-- Raising along a word commutes with positive-integer dilation upon repeating each letter `n`
-times. -/
+/-- Raising along a word commutes with positive-integer dilation upon repeating each letter
+{lean}`n` times. -/
 theorem raiseWord_flatMap_replicate_map_natCast_smul {F : ι → Dual 𝕜 V} {x : ι → V}
     (w : List ι) (hx : ∀ i ∈ w, F i (x i) = 2) {n : ℕ} (hn : 0 < n) (p : PLPath 𝕜 V) :
     raiseWord F x (w.flatMap fun i ↦ List.replicate n i) (p.map ((n : 𝕜) • LinearMap.id)) =
@@ -267,7 +287,7 @@ theorem raiseWord_flatMap_replicate_map_natCast_smul {F : ι → Dual 𝕜 V} {x
     raiseWord_flatMap_replicate_map_smul w hx (Nat.cast_pos.mpr hn) (m := n) (n := 1) (by simp) p
 
 /-- Positive-scalar dilation preserves and reflects lowering along replicated words via
-`(m : 𝕜) = a * n`. -/
+$`(m : \mathbb{k}) = a \cdot n`. -/
 theorem lowerWord_flatMap_replicate_map_smul_eq_some_iff {F : ι → Dual 𝕜 V} {x : ι → V}
     (w : List ι) (hx : ∀ i ∈ w, F i (x i) = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     (hmn : (m : 𝕜) = a * n) {π ρ : PLPath 𝕜 V} :
@@ -278,7 +298,7 @@ theorem lowerWord_flatMap_replicate_map_smul_eq_some_iff {F : ι → Dual 𝕜 V
   simp [(map_smul_id_injective (V := V) ha.ne').eq_iff]
 
 /-- Positive-scalar dilation preserves and reflects raising along replicated words via
-`(m : 𝕜) = a * n`. -/
+$`(m : \mathbb{k}) = a \cdot n`. -/
 theorem raiseWord_flatMap_replicate_map_smul_eq_some_iff {F : ι → Dual 𝕜 V} {x : ι → V}
     (w : List ι) (hx : ∀ i ∈ w, F i (x i) = 2) {a : 𝕜} (ha : 0 < a) {m n : ℕ}
     (hmn : (m : 𝕜) = a * n) {π ρ : PLPath 𝕜 V} :
@@ -288,7 +308,7 @@ theorem raiseWord_flatMap_replicate_map_smul_eq_some_iff {F : ι → Dual 𝕜 V
   rw [raiseWord_flatMap_replicate_map_smul w hx ha hmn, Option.map_eq_some_iff]
   simp [(map_smul_id_injective (V := V) ha.ne').eq_iff]
 
-/-- Dilation by `n > 0` preserves and reflects lowering along any word via `n`-fold letter
+/-- Dilation by $`n > 0` preserves and reflects lowering along any word via {lean}`n`-fold letter
 replication. -/
 theorem lowerWord_flatMap_replicate_map_natCast_smul_eq_some_iff {F : ι → Dual 𝕜 V} {x : ι → V}
     (w : List ι) (hx : ∀ i ∈ w, F i (x i) = 2) {n : ℕ} (hn : 0 < n) {p q : PLPath 𝕜 V} :
@@ -299,7 +319,7 @@ theorem lowerWord_flatMap_replicate_map_natCast_smul_eq_some_iff {F : ι → Dua
     lowerWord_flatMap_replicate_map_smul_eq_some_iff w hx (Nat.cast_pos.mpr hn)
       (m := n) (n := 1) (by simp) (π := p) (ρ := q)
 
-/-- Dilation by `n > 0` preserves and reflects raising along any word via `n`-fold letter
+/-- Dilation by $`n > 0` preserves and reflects raising along any word via {lean}`n`-fold letter
 replication. -/
 theorem raiseWord_flatMap_replicate_map_natCast_smul_eq_some_iff {F : ι → Dual 𝕜 V} {x : ι → V}
     (w : List ι) (hx : ∀ i ∈ w, F i (x i) = 2) {n : ℕ} (hn : 0 < n) {p q : PLPath 𝕜 V} :
@@ -321,8 +341,8 @@ variable {ι X Y 𝕜 V : Type*} [AddCommGroup X] [AddCommGroup Y]
   [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup V] [Module 𝕜 V]
   {f : X →+ V} {F : b.support → Dual 𝕜 V}
 
-/-- Dilation by any natural number `n` (including `n = 0`, which sends both paths to `1`) preserves
-finite sequences of simple-root raising and lowering steps. -/
+/-- Dilation by any natural number {lean}`n` (including $`n = 0`, which sends both paths to $`1`)
+preserves finite sequences of simple-root raising and lowering steps. -/
 theorem reflTransGen_rootStep_map_natCast_smul
     (hx : ∀ i : b.support, F i (f (P.root i)) = 2) (n : ℕ) {π π' : PLPath 𝕜 V}
     (h : ReflTransGen (RootStep b f F) π π') :
@@ -401,8 +421,8 @@ theorem dilationSimilarityHom_injective {S T : Set (PLPath 𝕜 V)} (hf : Functi
     Function.Injective (dilationSimilarityHom hf hF hS hT hn hST) := fun _ _ h ↦
   Subtype.ext <| map_smul_id_injective (Nat.cast_pos.mpr hn).ne' <| congrArg Subtype.val h
 
-/-- If the `n`-dilation of `π₀` is an integral path, then the `n`-dilation of every path reachable
-from `π₀` by simple-root steps is also an integral path. -/
+/-- If the {lean}`n`-dilation of {lean}`π₀` is an integral path, then the {lean}`n`-dilation of
+every path reachable from {lean}`π₀` by simple-root steps is also an integral path. -/
 theorem IsIntegralPath.map_natCast_smul_of_reflTransGen_rootStep
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {n : ℕ} {π₀ π : PLPath 𝕜 V}
@@ -422,10 +442,11 @@ private theorem reflTransGen_rootStep_of_mem_connectedComponentMk_map_natCast_sm
   hx' ▸ reflTransGen_rootStep_map_natCast_smul (apply_root_eq_two hF) n
     ((mem_supp_connectedComponentMk_normalCrystalOn_iff x y).mp hy)
 
-/-- **Component similarity morphism on integral-path components**: whenever the `n`-dilation of an
-integral path `x` equals an integral path `x'` (`n > 0`), positive-integer dilation embeds the
-connected path crystal component `normalCrystalComponent hf hF x` into
-`normalCrystalComponent hf hF x'` as an injective similarity morphism of scale factor `n`. -/
+/-- *Component similarity morphism on integral-path components*: whenever the {lean}`n`-dilation of
+an integral path {lean}`x` equals an integral path {lean}`x'` ($`n > 0`), positive-integer dilation
+embeds the connected path crystal component {lean}`normalCrystalComponent hf hF x` into
+{lean}`normalCrystalComponent hf hF x'` as an injective similarity morphism of scale factor
+{lean}`n`. -/
 noncomputable def componentDilationSimilarityHom (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {x x' : {π : PLPath 𝕜 V | IsIntegralPath b f F π}} {n : ℕ} (hn : 0 < n)
@@ -469,10 +490,11 @@ theorem componentDilationSimilarityHom_injective (hf : Function.Injective f)
     map_smul_id_injective (Nat.cast_pos.mpr hn).ne' <|
       congrArg (fun z ↦ z.val.val) h
 
-/-- **Kashiwara–Littelmann similarity embedding `B(π_λ) ↪ B(π_{n λ})`** on straight-path crystal
-components: for every integral straight path `straight 𝕜 (f lam)` and every `n > 0`, dilating paths
-by `n` gives an injective similarity morphism of scale factor `n` from the connected component of
-`straight 𝕜 (f lam)` to that of `straight 𝕜 (f (n • lam))`. -/
+/-- *Kashiwara–Littelmann similarity embedding $`B(\pi_\lambda) \hookrightarrow B(\pi_{n \lambda})`*
+on straight-path crystal components: for every integral straight path {lean}`straight 𝕜 (f lam)` and
+every $`n > 0`, dilating paths by {lean}`n` gives an injective similarity morphism of scale factor
+{lean}`n` from the connected component of {lean}`straight 𝕜 (f lam)` to that of
+{lean}`straight 𝕜 (f (n • lam))`. -/
 noncomputable def straightComponentDilationSimilarityHom (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {lam : X} (hlam : IsIntegralPath b f F (straight 𝕜 (f lam))) {n : ℕ} (hn : 0 < n) :
@@ -498,9 +520,10 @@ theorem straightComponentDilationSimilarityHom_injective (hf : Function.Injectiv
     Function.Injective (straightComponentDilationSimilarityHom hf hF hlam hn) :=
   componentDilationSimilarityHom_injective hf hF hn _
 
-/-- Unconditional similarity embedding of scale factor `n > 0` on the connected path crystal
-component of `straight 𝕜 (f (P.root i))` for any isolated simple node `i` (in particular on any
-rank-one root datum), sending the length-`2` simple-root string into a string of length `2 n`. -/
+/-- Unconditional similarity embedding of scale factor $`n > 0` on the connected path crystal
+component of {lean}`straight 𝕜 (f (P.root i))` for any isolated simple node {lean}`i` (in particular
+on any rank-one root datum), sending the length-$`2` simple-root string into a string of length
+$`2 n`. -/
 noncomputable def simpleRootStringDilationSimilarityHom (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     (i : b.support) (hi : ∀ j : b.support, j ≠ i → P.pairing i.val j.val = 0)
@@ -551,31 +574,32 @@ section Stretch
 
 variable (𝕜) (f : M →+ V)
 
-/-- Stretching an LS path by `n > 0` multiplies its minimum height under any linear form by `n`. -/
+/-- Stretching an LS path by $`n > 0` multiplies its minimum height under any linear form by
+{lean}`n`. -/
 @[simp]
 theorem minHeight_toPLPath_stretch (π : LSPath P b lam) (n : ℕ) (hn : 0 < n)
     (F : Module.Dual 𝕜 V) :
     ((π.stretch n hn).toPLPath 𝕜 f).minHeight F = (n : 𝕜) * (π.toPLPath 𝕜 f).minHeight F := by
   rw [toPLPath_stretch, PLPath.minHeight_map_smul (Nat.cast_nonneg n)]
 
-/-- Applying `lowerIter F x n` to a stretched LS path dilates the result of `lower F x` on the
-original LS path. -/
+/-- Applying $`\operatorname{lowerIter}(F, x, n)` to a stretched LS path dilates the result of
+$`\operatorname{lower}(F, x)` on the original LS path. -/
 theorem lowerIter_toPLPath_stretch {F : Module.Dual 𝕜 V} {x : V} (hx : F x = 2)
     (π : LSPath P b lam) {n : ℕ} (hn : 0 < n) :
     PLPath.lowerIter F x n ((π.stretch n hn).toPLPath 𝕜 f) =
       (PLPath.lower F x (π.toPLPath 𝕜 f)).map (·.map ((n : 𝕜) • LinearMap.id)) := by
   rw [toPLPath_stretch, PLPath.lowerIter_map_natCast_smul hx hn]
 
-/-- Applying `raiseIter F x n` to a stretched LS path dilates the result of `raise F x` on the
-original LS path. -/
+/-- Applying $`\operatorname{raiseIter}(F, x, n)` to a stretched LS path dilates the result of
+$`\operatorname{raise}(F, x)` on the original LS path. -/
 theorem raiseIter_toPLPath_stretch {F : Module.Dual 𝕜 V} {x : V} (hx : F x = 2)
     (π : LSPath P b lam) {n : ℕ} (hn : 0 < n) :
     PLPath.raiseIter F x n ((π.stretch n hn).toPLPath 𝕜 f) =
       (PLPath.raise F x (π.toPLPath 𝕜 f)).map (·.map ((n : 𝕜) • LinearMap.id)) := by
   rw [toPLPath_stretch, PLPath.raiseIter_map_natCast_smul hx hn]
 
-/-- `n`-fold lowering links the realizations of two stretched LS paths if and only if single-step
-lowering links the realizations of the unstretched paths. -/
+/-- {lean}`n`-fold lowering links the realizations of two stretched LS paths if and only if
+single-step lowering links the realizations of the unstretched paths. -/
 theorem lowerIter_toPLPath_stretch_eq_some_iff {F : Module.Dual 𝕜 V} {x : V} (hx : F x = 2)
     (π : LSPath P b lam) (ρ : LSPath P b μ) {n : ℕ} (hn : 0 < n) :
     PLPath.lowerIter F x n ((π.stretch n hn).toPLPath 𝕜 f) =
@@ -583,8 +607,8 @@ theorem lowerIter_toPLPath_stretch_eq_some_iff {F : Module.Dual 𝕜 V} {x : V} 
       PLPath.lower F x (π.toPLPath 𝕜 f) = some (ρ.toPLPath 𝕜 f) := by
   rw [toPLPath_stretch, toPLPath_stretch, PLPath.lowerIter_map_natCast_smul_eq_some_iff hx hn]
 
-/-- `n`-fold raising links the realizations of two stretched LS paths if and only if single-step
-raising links the realizations of the unstretched paths. -/
+/-- {lean}`n`-fold raising links the realizations of two stretched LS paths if and only if
+single-step raising links the realizations of the unstretched paths. -/
 theorem raiseIter_toPLPath_stretch_eq_some_iff {F : Module.Dual 𝕜 V} {x : V} (hx : F x = 2)
     (π : LSPath P b lam) (ρ : LSPath P b μ) {n : ℕ} (hn : 0 < n) :
     PLPath.raiseIter F x n ((π.stretch n hn).toPLPath 𝕜 f) =
@@ -592,8 +616,8 @@ theorem raiseIter_toPLPath_stretch_eq_some_iff {F : Module.Dual 𝕜 V} {x : V} 
       PLPath.raise F x (π.toPLPath 𝕜 f) = some (ρ.toPLPath 𝕜 f) := by
   rw [toPLPath_stretch, toPLPath_stretch, PLPath.raiseIter_map_natCast_smul_eq_some_iff hx hn]
 
-/-- Lowering a stretched LS path along an `n`-replicated word dilates lowering the original LS path
-along the un-replicated word. -/
+/-- Lowering a stretched LS path along an {lean}`n`-replicated word dilates lowering the original LS
+path along the un-replicated word. -/
 theorem lowerWord_flatMap_replicate_toPLPath_stretch {α : Type*}
     {F : α → Module.Dual 𝕜 V} {x : α → V} (w : List α) (hx : ∀ i ∈ w, F i (x i) = 2)
     (π : LSPath P b lam) {n : ℕ} (hn : 0 < n) :
@@ -602,8 +626,8 @@ theorem lowerWord_flatMap_replicate_toPLPath_stretch {α : Type*}
       (PLPath.lowerWord F x w (π.toPLPath 𝕜 f)).map (·.map ((n : 𝕜) • LinearMap.id)) := by
   rw [toPLPath_stretch, PLPath.lowerWord_flatMap_replicate_map_natCast_smul w hx hn]
 
-/-- Raising a stretched LS path along an `n`-replicated word dilates raising the original LS path
-along the un-replicated word. -/
+/-- Raising a stretched LS path along an {lean}`n`-replicated word dilates raising the original LS
+path along the un-replicated word. -/
 theorem raiseWord_flatMap_replicate_toPLPath_stretch {α : Type*}
     {F : α → Module.Dual 𝕜 V} {x : α → V} (w : List α) (hx : ∀ i ∈ w, F i (x i) = 2)
     (π : LSPath P b lam) {n : ℕ} (hn : 0 < n) :
@@ -612,8 +636,8 @@ theorem raiseWord_flatMap_replicate_toPLPath_stretch {α : Type*}
       (PLPath.raiseWord F x w (π.toPLPath 𝕜 f)).map (·.map ((n : 𝕜) • LinearMap.id)) := by
   rw [toPLPath_stretch, PLPath.raiseWord_flatMap_replicate_map_natCast_smul w hx hn]
 
-/-- Lowering along an `n`-replicated word links two stretched LS paths if and only if lowering along
-the original word links the unstretched paths. -/
+/-- Lowering along an {lean}`n`-replicated word links two stretched LS paths if and only if lowering
+along the original word links the unstretched paths. -/
 theorem lowerWord_flatMap_replicate_toPLPath_stretch_eq_some_iff {α : Type*}
     {F : α → Module.Dual 𝕜 V} {x : α → V} (w : List α) (hx : ∀ i ∈ w, F i (x i) = 2)
     (π : LSPath P b lam) (ρ : LSPath P b μ) {n : ℕ} (hn : 0 < n) :
@@ -623,8 +647,8 @@ theorem lowerWord_flatMap_replicate_toPLPath_stretch_eq_some_iff {α : Type*}
   rw [toPLPath_stretch, toPLPath_stretch,
     PLPath.lowerWord_flatMap_replicate_map_natCast_smul_eq_some_iff w hx hn]
 
-/-- Raising along an `n`-replicated word links two stretched LS paths if and only if raising along
-the original word links the unstretched paths. -/
+/-- Raising along an {lean}`n`-replicated word links two stretched LS paths if and only if raising
+along the original word links the unstretched paths. -/
 theorem raiseWord_flatMap_replicate_toPLPath_stretch_eq_some_iff {α : Type*}
     {F : α → Module.Dual 𝕜 V} {x : α → V} (w : List α) (hx : ∀ i ∈ w, F i (x i) = 2)
     (π : LSPath P b lam) (ρ : LSPath P b μ) {n : ℕ} (hn : 0 < n) :
@@ -649,8 +673,9 @@ variable {l : ℕ}
   (hden : ∀ j : Fin l, (time j.castSucc.succ).den ∣ n)
   (𝕜) (f : M →+ V)
 
-/-- Applying `lowerIter F x n` to the LS path `ofBruhatChain` obtained by clearing break
-denominators dilates single-step lowering on the original rational Bruhat-chain path. -/
+/-- Applying $`\operatorname{lowerIter}(F, x, n)` to the LS path {name}`ofBruhatChain` obtained by
+clearing break denominators dilates single-step lowering on the original rational Bruhat-chain path.
+-/
 theorem lowerIter_toPLPath_ofBruhatChain {F : Module.Dual 𝕜 V} {x : V} (hx : F x = 2) :
     PLPath.lowerIter F x n
         ((ofBruhatChain dir hdir hne time hzero hlast htime n hn hden).toPLPath 𝕜 f) =
@@ -659,8 +684,8 @@ theorem lowerIter_toPLPath_ofBruhatChain {F : Module.Dual 𝕜 V} {x : V} (hx : 
           (·.map ((n : 𝕜) • LinearMap.id)) := by
   rw [toPLPath_ofBruhatChain, PLPath.lowerIter_map_natCast_smul hx hn]
 
-/-- Applying `raiseIter F x n` to `ofBruhatChain` dilates single-step raising on the original
-rational Bruhat-chain path. -/
+/-- Applying $`\operatorname{raiseIter}(F, x, n)` to {name}`ofBruhatChain` dilates single-step
+raising on the original rational Bruhat-chain path. -/
 theorem raiseIter_toPLPath_ofBruhatChain {F : Module.Dual 𝕜 V} {x : V} (hx : F x = 2) :
     PLPath.raiseIter F x n
         ((ofBruhatChain dir hdir hne time hzero hlast htime n hn hden).toPLPath 𝕜 f) =
@@ -669,9 +694,10 @@ theorem raiseIter_toPLPath_ofBruhatChain {F : Module.Dual 𝕜 V} {x : V} (hx : 
           (·.map ((n : 𝕜) • LinearMap.id)) := by
   rw [toPLPath_ofBruhatChain, PLPath.raiseIter_map_natCast_smul hx hn]
 
-/-- The denominator-cleared LS path `ofBruhatChain` is obtained from `straight (n • lam)` by
-lowering along an `n`-replicated word if and only if the original rational Bruhat-chain path is
-obtained from `PLPath.straight 𝕜 (f lam)` by lowering along the un-replicated word. -/
+/-- The denominator-cleared LS path {name}`ofBruhatChain` is obtained from
+{lean}`(straight (n • lam) : LSPath P b (n • lam))` by lowering along an {lean}`n`-replicated word
+if and only if the original rational Bruhat-chain path is obtained from
+{lean}`PLPath.straight 𝕜 (f lam)` by lowering along the un-replicated word. -/
 theorem lowerWord_flatMap_replicate_toPLPath_ofBruhatChain_eq_some_iff {α : Type*}
     {F : α → Module.Dual 𝕜 V} {x : α → V} (w : List α) (hx : ∀ i ∈ w, F i (x i) = 2) :
     PLPath.lowerWord F x (w.flatMap fun i ↦ List.replicate n i)
@@ -683,9 +709,10 @@ theorem lowerWord_flatMap_replicate_toPLPath_ofBruhatChain_eq_some_iff {α : Typ
   rw [toPLPath_straight_nsmul, toPLPath_ofBruhatChain,
     PLPath.lowerWord_flatMap_replicate_map_natCast_smul_eq_some_iff w hx hn]
 
-/-- Dual raising criterion for `ofBruhatChain`: raising `ofBruhatChain` along an `n`-replicated
-word reaches `straight (n • lam)` if and only if raising the original rational Bruhat-chain path
-along the un-replicated word reaches `PLPath.straight 𝕜 (f lam)`. -/
+/-- Dual raising criterion for {name}`ofBruhatChain`: raising {name}`ofBruhatChain` along an
+{lean}`n`-replicated word reaches {lean}`(straight (n • lam) : LSPath P b (n • lam))` if and only if
+raising the original rational Bruhat-chain path along the un-replicated word reaches
+{lean}`PLPath.straight 𝕜 (f lam)`. -/
 theorem raiseWord_flatMap_replicate_toPLPath_ofBruhatChain_eq_some_iff {α : Type*}
     {F : α → Module.Dual 𝕜 V} {x : α → V} (w : List α) (hx : ∀ i ∈ w, F i (x i) = 2) :
     PLPath.raiseWord F x (w.flatMap fun i ↦ List.replicate n i)
@@ -712,8 +739,8 @@ open RootPairing
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
   {P : RootDatum ι X Y} {b : P.Base} [Finite ι] [P.IsReduced] {lam : X}
 
-/-- **Kashiwara–Littelmann similarity morphism `B(λ) → B(n • λ)`** on the normal crystal of
-Lakshmibai–Seshadri paths, induced by `LSPath.stretch`. -/
+/-- *Kashiwara–Littelmann similarity morphism $`B(\lambda) \to B(n \cdot \lambda)`* on the normal
+crystal of Lakshmibai–Seshadri paths, induced by {name}`LSPath.stretch`. -/
 noncomputable def stretchSimilarityHom (hlam : lam ∈ dominantChamber P b) {n : ℕ} (hn : 0 < n) :
     NormalCrystal.SimilarityHom n (crystal hlam)
       (crystal (nsmul_mem_dominantChamber P b n hlam)) :=
@@ -745,8 +772,8 @@ theorem stretchSimilarityHom_apply (hlam : lam ∈ dominantChamber P b) {n : ℕ
     stretchSimilarityHom hlam hn π = π.stretch n hn := by
   rw [stretchSimilarityHom, NormalCrystal.SimilarityHom.coe_copy]
 
-/-- Rigidity of similarity morphisms out of `B(λ)`: any two scale-factor-`n` similarity morphisms
-out of `crystal hlam` agreeing on the straight path are equal. -/
+/-- Rigidity of similarity morphisms out of $`B(\lambda)`: any two scale-factor-{lean}`n` similarity
+morphisms out of {lean}`crystal hlam` agreeing on the straight path are equal. -/
 theorem eq_of_similarityHom_apply_straight_eq {B' : Type*} {d : NormalCrystal P b B'} {n : ℕ}
     (hlam : lam ∈ dominantChamber P b)
     {ψ₁ ψ₂ : NormalCrystal.SimilarityHom n (crystal hlam) d}
@@ -755,8 +782,8 @@ theorem eq_of_similarityHom_apply_straight_eq {B' : Type*} {d : NormalCrystal P 
   NormalCrystal.SimilarityHom.eq_of_apply_eq_of_forall_exists_fWord_eq_some hstraight
     (exists_fWord_straight_eq_some hlam)
 
-/-- Automatic injectivity of similarity morphisms out of `B(λ)` (in particular of
-`LSPath.stretchSimilarityHom`). -/
+/-- Automatic injectivity of similarity morphisms out of $`B(\lambda)` (in particular of
+{name}`LSPath.stretchSimilarityHom`). -/
 theorem similarityHom_injective {B' : Type*} {d : NormalCrystal P b B'} {n : ℕ}
     (hlam : lam ∈ dominantChamber P b)
     (ψ : NormalCrystal.SimilarityHom n (crystal hlam) d) :

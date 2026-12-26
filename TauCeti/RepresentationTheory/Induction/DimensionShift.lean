@@ -9,57 +9,69 @@ import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.RepresentationTheory.Rep.TensorShortExact
 
 public import TauCeti.RepresentationTheory.Induction.TrivialSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension-shifting sequences
 
-For a representation `A` of a group `G`, the embedding `A ⟶ Coind_⊥^G A` into the representation
-coinduced from the trivial subgroup and the projection `Ind_⊥^G A ⟶ A` from the induced
-representation give short exact sequences
+For a representation $`A` of a group $`G`, the embedding $`A \to \operatorname{Coind}_{\bot}^{G} A`
+into the representation coinduced from the trivial subgroup and the projection
+$`\operatorname{Ind}_{\bot}^{G} A \to A` from the induced representation give short exact sequences
 
-`0 ⟶ A ⟶ Coind_⊥^G A ⟶ dimensionShiftUp A ⟶ 0` and
-`0 ⟶ dimensionShiftDown A ⟶ Ind_⊥^G A ⟶ A ⟶ 0`,
+$`0 \to A \to \operatorname{Coind}_{\bot}^{G} A \to \operatorname{dimensionShiftUp}(A) \to 0` and
+$`0 \to \operatorname{dimensionShiftDown}(A) \to \operatorname{Ind}_{\bot}^{G} A \to A \to 0`,
 
-which stay short exact after restriction along any monoid homomorphism `H →* G`. As
-representations of `G` itself, the middle terms have vanishing positive-degree cohomology
-(`groupCohomology.isZero_coindBot_succ`), respectively homology
-(`groupHomology.isZero_indBot_succ`), and for a finite group vanishing Tate cohomology in every
-degree (`TauCeti.TateCohomology.isZero_coindBot`, `TauCeti.TateCohomology.isZero_indBot`), so the
-connecting homomorphisms of these sequences shift degrees. This is the *dimension shifting* of
-Milne, *Class Field Theory*, II 1.13 and 1.28; this file provides the sequences themselves.
+which stay short exact after restriction along any monoid homomorphism from $`H` to $`G`. As
+representations of $`G` itself, the middle terms have vanishing positive-degree cohomology
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Coinduced")}`groupCohomology.isZero_coindBot_succ`),
+respectively homology
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupHomology.Induced.Basic")}`groupHomology.isZero_indBot_succ`),
+and for a finite group vanishing Tate cohomology in every degree
+({name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced")}`TauCeti.TateCohomology.isZero_coindBot`,
+{name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced")}`TauCeti.TateCohomology.isZero_indBot`),
+so the connecting homomorphisms of these sequences shift degrees. This is the _dimension shifting_
+of Milne, _Class Field Theory_, II 1.13 and 1.28; this file provides the sequences themselves.
 
-The constructions follow `ClassFieldTheory/Cohomology/Functors/UpDown.lean` in
-`kbuzzard/ClassFieldTheory`, commit `ccc3323c6750abca25b49b35106f54eb3a398509`.
+The constructions follow
+[ClassFieldTheory/Cohomology/Functors/UpDown.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/Functors/UpDown.lean)
+in [kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), commit
+[ccc3323c6750abca25b49b35106f54eb3a398509](https://github.com/kbuzzard/ClassFieldTheory/commit/ccc3323c6750abca25b49b35106f54eb3a398509).
 
 ## Main definitions
 
-* `Rep.dimensionShiftUp`, `Rep.dimensionShiftUpπ`, `Rep.dimensionShiftUpSES`: the cokernel of
-  `A ⟶ Coind_⊥^G A` and its short complex.
-* `Rep.dimensionShiftDown`, `Rep.dimensionShiftDownι`, `Rep.dimensionShiftDownSES`: the kernel of
-  `Ind_⊥^G A ⟶ A` and its short complex.
-* `Rep.dimensionShiftUpπIsCokernel`, `Rep.dimensionShiftDownιIsKernel`: their universal
-  properties. The shifts and their maps are opaque, so consumers construct maps through these
-  properties; the two short complexes are exposed as `ShortComplex.mk` of these maps.
-* `Rep.dimensionShiftUpMap`, `Rep.dimensionShiftDownMap`: the maps a morphism of coefficients
-  induces on the two shifts, and `Rep.dimensionShiftUpSESMap`, `Rep.dimensionShiftDownSESMap`: the
-  morphisms it induces between the short complexes.
+* {forward}`Rep.dimensionShiftUp`, {forward}`Rep.dimensionShiftUpπ`,
+  {forward}`Rep.dimensionShiftUpSES`: the cokernel of $`A \to \operatorname{Coind}_{\bot}^{G} A` and
+  its short complex.
+* {forward}`Rep.dimensionShiftDown`, {forward}`Rep.dimensionShiftDownι`,
+  {forward}`Rep.dimensionShiftDownSES`: the kernel of $`\operatorname{Ind}_{\bot}^{G} A \to A` and
+  its short complex.
+* {forward}`Rep.dimensionShiftUpπIsCokernel`, {forward}`Rep.dimensionShiftDownιIsKernel`: their
+  universal properties. The shifts and their maps are opaque, so consumers construct maps through
+  these properties; the two short complexes are exposed as
+  {name (full := CategoryTheory.ShortComplex.mk)}`ShortComplex.mk` of these maps.
+* {forward}`Rep.dimensionShiftUpMap`, {forward}`Rep.dimensionShiftDownMap`: the maps a morphism of
+  coefficients induces on the two shifts, and {forward}`Rep.dimensionShiftUpSESMap`,
+  {forward}`Rep.dimensionShiftDownSESMap`: the morphisms it induces between the short complexes.
 
 ## Main statements
 
-* `Rep.dimensionShiftUpSES_def`, `Rep.dimensionShiftDownSES_def`: the maps in the two short
-  complexes.
-* `Rep.dimensionShiftUpSES_shortExact`, `Rep.dimensionShiftUpSES_res_shortExact`,
-  `Rep.dimensionShiftUpSES_tensorLeft_shortExact`: the upward sequence is short exact, also after
-  restriction and after tensoring on the left with any representation.
-* `Rep.dimensionShiftDownSES_shortExact`, `Rep.dimensionShiftDownSES_res_shortExact`,
-  `Rep.dimensionShiftDownSES_tensorLeft_shortExact`: the same for the downward sequence.
-* `Rep.dimensionShiftUpπ_naturality`, `Rep.dimensionShiftDownι_naturality`: the coefficient maps
-  commute with the quotient projection and with the kernel inclusion.
+* {forward}`Rep.dimensionShiftUpSES_def`, {forward}`Rep.dimensionShiftDownSES_def`: the maps in the
+  two short complexes.
+* {forward}`Rep.dimensionShiftUpSES_shortExact`, {forward}`Rep.dimensionShiftUpSES_res_shortExact`,
+  {forward}`Rep.dimensionShiftUpSES_tensorLeft_shortExact`: the upward sequence is short exact, also
+  after restriction and after tensoring on the left with any representation.
+* {forward}`Rep.dimensionShiftDownSES_shortExact`,
+  {forward}`Rep.dimensionShiftDownSES_res_shortExact`,
+  {forward}`Rep.dimensionShiftDownSES_tensorLeft_shortExact`: the same for the downward sequence.
+* {forward}`Rep.dimensionShiftUpπ_naturality`, {forward}`Rep.dimensionShiftDownι_naturality`: the
+  coefficient maps commute with the quotient projection and with the kernel inclusion.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter II, §1.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §7.
+* J. S. Milne, _Class Field Theory_, Chapter II, §1.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §7.
 -/
 
 public noncomputable section
@@ -74,15 +86,15 @@ variable {k G : Type u} [CommRing k] [Group G]
 
 /-! ### The upward dimension shift -/
 
-/-- The cokernel of the embedding `A ⟶ Coind_⊥^G A`, so that
-`Hⁿ⁺¹(G, dimensionShiftUp A) ≅ Hⁿ⁺²(G, A)`. -/
+/-- The cokernel of the embedding $`A \to \operatorname{Coind}_{\bot}^{G} A`, so that
+$`H^{n+1}(G, \operatorname{dimensionShiftUp}(A)) \cong H^{n+2}(G, A)`. -/
 def dimensionShiftUp (A : Rep k G) : Rep k G := cokernel (coindBotUnit A)
 
-/-- The projection from the coinduced module onto `dimensionShiftUp A`. -/
+/-- The projection from the coinduced module onto {lean}`dimensionShiftUp A`. -/
 def dimensionShiftUpπ (A : Rep k G) : coindBot k G A.V ⟶ dimensionShiftUp A :=
   cokernel.π (coindBotUnit A)
 
-/-- The projection onto `dimensionShiftUp A` is an epimorphism. -/
+/-- The projection onto {lean}`dimensionShiftUp A` is an epimorphism. -/
 instance dimensionShiftUpπ_epi (A : Rep k G) : Epi (dimensionShiftUpπ A) :=
   inferInstanceAs (Epi (cokernel.π (coindBotUnit A)))
 
@@ -98,8 +110,9 @@ def dimensionShiftUpπIsCokernel (A : Rep k G) :
       (coindBotUnit_comp_dimensionShiftUpπ A)) :=
   cokernelIsCokernel (coindBotUnit A)
 
-/-- The short complex `A ⟶ Coind_⊥^G A ⟶ dimensionShiftUp A`, the cokernel sequence of
-`coindBotUnit A`. -/
+/-- The short complex
+$`A \to \operatorname{Coind}_{\bot}^{G} A \to \operatorname{dimensionShiftUp}(A)`, the cokernel
+sequence of {lean}`coindBotUnit A`. -/
 @[expose, implicit_reducible, simps X₁ X₂ X₃ f g]
 def dimensionShiftUpSES (A : Rep k G) : ShortComplex (Rep k G) :=
   ShortComplex.mk (coindBotUnit A) (dimensionShiftUpπ A) (coindBotUnit_comp_dimensionShiftUpπ A)
@@ -111,19 +124,20 @@ theorem dimensionShiftUpSES_def (A : Rep k G) :
       (coindBotUnit_comp_dimensionShiftUpπ A) :=
   (rfl)
 
-/-- The short complex `A ⟶ Coind_⊥^G A ⟶ dimensionShiftUp A` is short exact. -/
+/-- The short complex
+$`A \to \operatorname{Coind}_{\bot}^{G} A \to \operatorname{dimensionShiftUp}(A)` is short exact. -/
 theorem dimensionShiftUpSES_shortExact (A : Rep k G) : (dimensionShiftUpSES A).ShortExact :=
   TauCeti.cokernelSequence_shortExact (coindBotUnit A)
 
 /-- The upward dimension-shifting short complex stays short exact after restriction along any
-monoid homomorphism `f : H →* G`. -/
+monoid homomorphism {lean}`f : H →* G`. -/
 theorem dimensionShiftUpSES_res_shortExact (A : Rep k G) {H : Type*} [Monoid H] (f : H →* G) :
     ((dimensionShiftUpSES A).map (resFunctor f)).ShortExact :=
   (shortExact_res f).mpr (dimensionShiftUpSES_shortExact A)
 
 /-- The upward dimension-shifting short complex stays short exact after tensoring on the left with
-any representation `M`: the embedding into the coinduced module has the `k`-linear retraction
-`f ↦ f 1`. -/
+any representation {lean}`M`: the embedding into the coinduced module has the {lean}`k`-linear
+retraction $`f \mapsto f 1`. -/
 theorem dimensionShiftUpSES_tensorLeft_shortExact (A M : Rep k G) :
     ((dimensionShiftUpSES A).map (tensorLeft M)).ShortExact := by
   have : Epi (dimensionShiftUpSES A).g := (dimensionShiftUpSES_shortExact A).epi_g
@@ -132,57 +146,60 @@ theorem dimensionShiftUpSES_tensorLeft_shortExact (A M : Rep k G) :
 
 /-! ### The downward dimension shift -/
 
-/-- The kernel of the projection `Ind_⊥^G A ⟶ A`, so that
-`Ĥⁿ(G, A) ≅ Ĥⁿ⁺¹(G, dimensionShiftDown A)` when `G` is finite. -/
+/-- The kernel of the projection $`\operatorname{Ind}_{\bot}^{G} A \to A`, so that
+$`\hat{H}^n(G, A) \cong \hat{H}^{n+1}(G, \operatorname{dimensionShiftDown}(A))` when {lean}`G` is
+finite. -/
 def dimensionShiftDown (A : Rep k G) : Rep k G := kernel (indBotCounit A)
 
-/-- The inclusion of `dimensionShiftDown A` into the induced module. -/
+/-- The inclusion of {lean}`dimensionShiftDown A` into the induced module. -/
 def dimensionShiftDownι (A : Rep k G) : dimensionShiftDown A ⟶ indBot k G A.V :=
   kernel.ι (indBotCounit A)
 
-/-- The inclusion of `dimensionShiftDown A` is a monomorphism. -/
+/-- The inclusion of {lean}`dimensionShiftDown A` is a monomorphism. -/
 instance dimensionShiftDownι_mono (A : Rep k G) : Mono (dimensionShiftDownι A) :=
   inferInstanceAs (Mono (kernel.ι (indBotCounit A)))
 
-/-- The dimension-shift inclusion followed by the projection onto `A` is zero. -/
+/-- The dimension-shift inclusion followed by the projection onto {lean}`A` is zero. -/
 @[reassoc (attr := simp)]
 theorem dimensionShiftDownι_comp_indBotCounit (A : Rep k G) :
     dimensionShiftDownι A ≫ indBotCounit A = 0 :=
   kernel.condition (indBotCounit A)
 
-/-- The dimension-shift inclusion is a kernel of the projection onto `A`. -/
+/-- The dimension-shift inclusion is a kernel of the projection onto {lean}`A`. -/
 def dimensionShiftDownιIsKernel (A : Rep k G) :
     IsLimit (KernelFork.ofι (dimensionShiftDownι A)
       (dimensionShiftDownι_comp_indBotCounit A)) :=
   kernelIsKernel (indBotCounit A)
 
-/-- The short complex `dimensionShiftDown A ⟶ Ind_⊥^G A ⟶ A`, the kernel sequence of
-`indBotCounit A`. -/
+/-- The short complex
+$`\operatorname{dimensionShiftDown}(A) \to \operatorname{Ind}_{\bot}^{G} A \to A`, the kernel
+sequence of {lean}`indBotCounit A`. -/
 @[expose, implicit_reducible, simps X₁ X₂ X₃ f g]
 def dimensionShiftDownSES (A : Rep k G) : ShortComplex (Rep k G) :=
   ShortComplex.mk (dimensionShiftDownι A) (indBotCounit A) (dimensionShiftDownι_comp_indBotCounit A)
 
 /-- The downward dimension-shifting short complex has maps the dimension-shift inclusion and the
-projection onto `A`. -/
+projection onto {lean}`A`. -/
 theorem dimensionShiftDownSES_def (A : Rep k G) :
     dimensionShiftDownSES A = ShortComplex.mk (dimensionShiftDownι A) (indBotCounit A)
       (dimensionShiftDownι_comp_indBotCounit A) :=
   (rfl)
 
-/-- The short complex `dimensionShiftDown A ⟶ Ind_⊥^G A ⟶ A` is short exact. -/
+/-- The short complex
+$`\operatorname{dimensionShiftDown}(A) \to \operatorname{Ind}_{\bot}^{G} A \to A` is short exact. -/
 theorem dimensionShiftDownSES_shortExact (A : Rep k G) :
     (dimensionShiftDownSES A).ShortExact :=
   TauCeti.kernelSequence_shortExact (indBotCounit A)
 
 /-- The downward dimension-shifting short complex stays short exact after restriction along any
-monoid homomorphism `f : H →* G`. -/
+monoid homomorphism {lean}`f : H →* G`. -/
 theorem dimensionShiftDownSES_res_shortExact (A : Rep k G) {H : Type*} [Monoid H] (f : H →* G) :
     ((dimensionShiftDownSES A).map (resFunctor f)).ShortExact :=
   (shortExact_res f).mpr (dimensionShiftDownSES_shortExact A)
 
-/-- The downward dimension-shifting short complex stays short exact after tensoring on the left
-with any representation `M`: the projection from the induced module has the `k`-linear section
-`a ↦ ⟦1 ⊗ₜ a⟧`. -/
+/-- The downward dimension-shifting short complex stays short exact after tensoring on the left with
+any representation {lean}`M`: the projection from the induced module has the {lean}`k`-linear
+section $`a \mapsto [1 \otimes a]`. -/
 theorem dimensionShiftDownSES_tensorLeft_shortExact (A M : Rep k G) :
     ((dimensionShiftDownSES A).map (tensorLeft M)).ShortExact := by
   have : Mono (dimensionShiftDownSES A).f := (dimensionShiftDownSES_shortExact A).mono_f

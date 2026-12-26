@@ -9,54 +9,64 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Basic
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
 import TauCeti.Algebra.BigOperators.AlternatingSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmented complex of unimodular frames
 
-A unimodular `p`-frame of `Rⁿ` is an `n × p` matrix with a left inverse; `GL n R` acts on
-the set `TauCeti.unimodularFrames R n (Fin p)` of frames, and deleting the `i`-th column of a
-`(p + 1)`-frame is the equivariant face `TauCeti.frameFace` (see
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Basic`).
+A unimodular $`p`-frame of $`R^n` is an $`n \times p` matrix with a left inverse;
+$`\operatorname{GL}(n, R)` acts on the set {name}`TauCeti.unimodularFrames` applied to $`R`, $`n`
+and $`\operatorname{Fin}(p)` of frames, and deleting the $`i`-th column of a $`(p + 1)`-frame is the
+equivariant face {name}`TauCeti.frameFace` (see
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Basic`).
 
-The augmented complex of frames, `TauCeti.frameComplex k R n`, is the chain complex of
-`k`-linear representations of `GL n R` whose term in degree `p` is the permutation representation
-`k[F_p]` on the set `F_p` of `p`-frames, with differential the alternating sum of the faces,
-`A ↦ ∑ᵢ (-1)ⁱ (A with column i deleted)`. The empty matrix is the only `0`-frame, so the term in
-degree `0` is the trivial representation `k` (`TauCeti.frameComplexXZeroIso`) and the differential
-out of degree `1` is the augmentation, sending every unimodular vector to `1`.
+The augmented complex of frames, {forward}`TauCeti.frameComplex` applied to $`k`, $`R` and $`n`, is
+the chain complex of $`k`-linear representations of $`\operatorname{GL}(n, R)` whose term in degree
+$`p` is the permutation representation $`k[F_p]` on the set $`F_p` of $`p`-frames, with differential
+the alternating sum of the faces,
+$`A \mapsto \sum_i (-1)^i (A \text{ with column } i \text{ deleted})`. The empty matrix is the only
+$`0`-frame, so the term in degree $`0` is the trivial representation $`k`
+({forward}`TauCeti.frameComplexXZeroIso`) and the differential out of degree $`1` is the
+augmentation, sending every unimodular vector to $`1`.
 
-Degrees are shifted by one from the usual convention for augmented complexes, which puts the
-frames of length `j + 1` in degree `j` and the augmentation in degree `-1`: here the frames of
-length `p` sit in degree `p`, so that the complex is indexed by `ℕ`. Exactness of this complex in
-degree `p` is the vanishing of the reduced homology of the frame complex in degree `p - 1`; for
-instance, over a nontrivial ring of coefficients, it is exact in degree `0` exactly when `Rⁿ` has
-a unimodular vector (`TauCeti.frameComplex_exactAt_zero_iff`), as it does when `n` is nonempty.
+Degrees are shifted by one from the usual convention for augmented complexes, which puts the frames
+of length $`j + 1` in degree $`j` and the augmentation in degree $`-1`: here the frames of length
+$`p` sit in degree $`p`, so that the complex is indexed by $`\mathbb{N}`. Exactness of this complex
+in degree $`p` is the vanishing of the reduced homology of the frame complex in degree $`p - 1`; for
+instance, over a nontrivial ring of coefficients, it is exact in degree $`0` exactly when $`R^n` has
+a unimodular vector ({forward}`TauCeti.frameComplex_exactAt_zero_iff`), as it does when $`n` is
+nonempty.
 
-A group acting on a highly acyclic complex of this kind relates its homology to the homology of
-the stabilisers of the frames, through the spectral sequence of group hyperhomology
-(`HomologicalComplex.groupHyperhomologySpectralSequence`): this is the complex on which van der
-Kallen's and Suslin's proofs of homological stability for general linear groups let `GL n R` act.
+A group acting on a highly acyclic complex of this kind relates its homology to the homology of the
+stabilisers of the frames, through the spectral sequence of group hyperhomology
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupHomology.Hyperhomology")}`HomologicalComplex.groupHyperhomologySpectralSequence`):
+this is the complex on which van der Kallen's and Suslin's proofs of homological stability for
+general linear groups let $`\operatorname{GL}(n, R)` act.
 
 ## Main definitions
 
-* `TauCeti.frameComplex k R n`: the augmented complex of frames, a chain complex of `k`-linear
-  representations of `GL n R`.
-* `TauCeti.frameComplexXZeroIso`: its term in degree `0` is the trivial representation `k`.
+* {forward}`TauCeti.frameComplex` applied to $`k`, $`R` and $`n`: the augmented complex of frames, a
+  chain complex of $`k`-linear representations of $`\operatorname{GL}(n, R)`.
+* {forward}`TauCeti.frameComplexXZeroIso`: its term in degree $`0` is the trivial representation
+  $`k`.
 
 ## Main results
 
-* `TauCeti.frameDifferential_single`: the differential on a frame.
-* `TauCeti.frameComplex_exactAt_zero_iff`: over a nontrivial ring of coefficients, the complex is
-  exact in degree `0` if and only if `Rⁿ` has a unimodular vector; the sufficient direction is
-  `TauCeti.frameComplex_exactAt_zero_of_isUnimodular`, over any ring of coefficients.
+* {forward}`TauCeti.frameDifferential_single`: the differential on a frame.
+* {forward}`TauCeti.frameComplex_exactAt_zero_iff`: over a nontrivial ring of coefficients, the
+  complex is exact in degree $`0` if and only if $`R^n` has a unimodular vector; the sufficient
+  direction is {forward}`TauCeti.frameComplex_exactAt_zero_of_isUnimodular`, over any ring of
+  coefficients.
 
 ## References
 
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   2.4 (unimodular sequences) and 2.9 (acyclicity of augmented complexes).
-* A. A. Suslin, *Homology of `GL_n`, characteristic classes and Milnor K-theory*, in Algebraic
-  K-theory, number theory, geometry and analysis, Lecture Notes in Math. 1046, Springer, 1984,
-  357–375.
+* A. A. Suslin, _Homology of $`\operatorname{GL}_n`, characteristic classes and Milnor K-theory_, in
+  Algebraic K-theory, number theory, geometry and analysis, Lecture Notes in Math. 1046, Springer,
+  1984, 357–375.
 -/
 
 public section
@@ -71,15 +81,15 @@ universe u
 
 variable (k : Type u) [Ring k] (R : Type u) [CommRing R] (n : Type u) [Fintype n] [DecidableEq n]
 
-/-- The face `F_(p+1) → F_p` deleting the `i`-th column, extended linearly to a morphism of
-permutation representations `k[F_(p+1)] ⟶ k[F_p]`. -/
+/-- The face $`F_{p+1} \to F_p` deleting the {lean}`i`-th column, extended linearly to a morphism of
+permutation representations $`k[F_{p+1}] \longrightarrow k[F_p]`. -/
 abbrev frameFaceHom {p : ℕ} (i : Fin (p + 1)) :
     Rep.ofMulAction k (GL n R) (unimodularFrames R n (Fin (p + 1))) ⟶
       Rep.ofMulAction k (GL n R) (unimodularFrames R n (Fin p)) :=
   (frameFace R n i).toRepRes (φ := MonoidHom.id _)
 
-/-- The differential `k[F_(p+1)] ⟶ k[F_p]` of the frame complex, the alternating sum of the faces
-`A ↦ ∑ᵢ (-1)ⁱ (A with column i deleted)`. -/
+/-- The differential $`k[F_{p+1}] \longrightarrow k[F_p]` of the frame complex, the alternating sum
+of the faces $`A \mapsto \sum_i (-1)^i (A \text{ with column } i \text{ deleted})`. -/
 def frameDifferential (p : ℕ) :
     Rep.ofMulAction k (GL n R) (unimodularFrames R n (Fin (p + 1))) ⟶
       Rep.ofMulAction k (GL n R) (unimodularFrames R n (Fin p)) :=
@@ -103,7 +113,7 @@ theorem frameDifferential_single {p : ℕ} (A : unimodularFrames R n (Fin (p + 1
   -- `simp` does not use `frameFaceHom_single` inside these sums, so close them termwise
   exact Finset.sum_congr rfl fun i _ ↦ congrArg _ (frameFaceHom_single i A r)
 
-/-- The differential out of degree `1` sends every unimodular vector to the empty frame. -/
+/-- The differential out of degree $`1` sends every unimodular vector to the empty frame. -/
 theorem frameDifferential_zero_single (A : unimodularFrames R n (Fin 1)) (r : k) :
     (frameDifferential k R n 0).hom (single A r) = single default r := by
   rw [frameDifferential_single, Fin.sum_univ_one, Fin.val_zero, pow_zero, one_smul,
@@ -122,11 +132,12 @@ theorem frameDifferential_comp_frameDifferential (p : ℕ) :
 
 variable (k R n)
 
-/-- The augmented complex of unimodular frames of `Rⁿ`, a chain complex of `k`-linear
-representations of `GL n R`: its term in degree `p` is the permutation representation on the
-`p`-frames, and its differential is the alternating sum of the faces. The term in degree `0` is
-the trivial representation `k`, spanned by the empty frame (`TauCeti.frameComplexXZeroIso`), and
-the differential out of degree `1` is the augmentation. -/
+/-- The augmented complex of unimodular frames of $`R^n`, a chain complex of {lean}`k`-linear
+representations of {lean}`GL n R`: its term in degree $`p` is the permutation representation on the
+$`p`-frames, and its differential is the alternating sum of the faces. The term in degree $`0` is
+the trivial representation {lean}`k`, spanned by the empty frame
+({forward}`TauCeti.frameComplexXZeroIso`), and the differential out of degree $`1` is the
+augmentation. -/
 @[expose] def frameComplex : ChainComplex (Rep k (GL n R)) ℕ :=
   ChainComplex.of (fun p ↦ Rep.ofMulAction k (GL n R) (unimodularFrames R n (Fin p)))
     (frameDifferential k R n) frameDifferential_comp_frameDifferential
@@ -143,7 +154,7 @@ theorem frameComplex_d (p : ℕ) :
 
 variable {k R n}
 
-/-- The differential out of degree `1` is the augmentation: it sends every unimodular vector to
+/-- The differential out of degree $`1` is the augmentation: it sends every unimodular vector to
 the empty frame. -/
 theorem frameComplex_d_one_zero_single (A : unimodularFrames R n (Fin 1)) (r : k) :
     ((frameComplex k R n).d 1 0).hom (single A r) = single default r := by
@@ -151,16 +162,16 @@ theorem frameComplex_d_one_zero_single (A : unimodularFrames R n (Fin 1)) (r : k
   exact frameDifferential_zero_single A r
 
 variable (k R n) in
-/-- The term in degree `0` of the frame complex, the permutation representation on the single
-`0`-frame, is the trivial representation `k`. -/
+/-- The term in degree $`0` of the frame complex, the permutation representation on the single
+$`0`-frame, is the trivial representation {lean}`k`. -/
 def frameComplexXZeroIso : (frameComplex k R n).X 0 ≅ Rep.trivial k (GL n R) k :=
   -- Mathlib's isomorphism asks for a monoid structure on the one-point `GL n R`-set, which only
   -- serves to name its point; the unique `0`-frame borrows the one of `PUnit`
   letI := (Equiv.ofUnique (unimodularFrames R n (Fin 0)) PUnit.{u + 1}).mulOneClass
   Rep.ofMulActionSubsingletonIsoTrivial k (GL n R) (unimodularFrames R n (Fin 0))
 
-/-- The inverse identification of `k` with the term in degree `0` sends a scalar to that multiple
-of the empty frame. -/
+/-- The inverse identification of {lean}`k` with the term in degree $`0` sends a scalar to that
+multiple of the empty frame. -/
 @[simp]
 theorem frameComplexXZeroIso_inv_hom_apply (r : k) :
     (frameComplexXZeroIso k R n).inv.hom r = single default r :=
@@ -168,14 +179,14 @@ theorem frameComplexXZeroIso_inv_hom_apply (r : k) :
   -- from `PUnit`, which is the unique `0`-frame
   congrArg (single · r) (Subsingleton.elim _ _)
 
-/-- The identification of the term in degree `0` with `k` reads off the coefficient of the empty
-frame. -/
+/-- The identification of the term in degree $`0` with {lean}`k` reads off the coefficient of the
+empty frame. -/
 @[simp]
 theorem frameComplexXZeroIso_hom_hom_single (A : unimodularFrames R n (Fin 0)) (r : k) :
     (frameComplexXZeroIso k R n).hom.hom (single A r) = r := by
   rw [Subsingleton.elim A default, ← frameComplexXZeroIso_inv_hom_apply, Rep.hom_inv_apply]
 
-/-- Exactness in degree `0` is the surjectivity of the augmentation `k[F_1] ⟶ k`. -/
+/-- Exactness in degree $`0` is the surjectivity of the augmentation $`k[F_1] \longrightarrow k`. -/
 private theorem frameComplex_exactAt_zero_iff_surjective :
     (frameComplex k R n).ExactAt 0 ↔ Function.Surjective (frameDifferential k R n 0).hom := by
   have hd : Epi ((frameComplex k R n).d 1 0) ↔ Epi (frameDifferential k R n 0) := by
@@ -187,7 +198,7 @@ private theorem frameComplex_exactAt_zero_iff_surjective :
     ShortComplex.exact_iff_epi _ (by simp), HomologicalComplex.shortComplexFunctor'_obj_f, hd,
     Rep.epi_iff_surjective]
 
-/-- If `Rⁿ` has a unimodular vector, the augmented frame complex is exact in degree `0`: the
+/-- If $`R^n` has a unimodular vector, the augmented frame complex is exact in degree $`0`: the
 augmentation is onto. -/
 theorem frameComplex_exactAt_zero_of_isUnimodular {v : n → R} (hv : Module.IsUnimodular R v) :
     (frameComplex k R n).ExactAt 0 := by
@@ -199,8 +210,8 @@ theorem frameComplex_exactAt_zero_of_isUnimodular {v : n → R} (hv : Module.IsU
   rw [Subsingleton.elim a default]
   simp
 
-/-- Over a nontrivial ring of coefficients, the augmented frame complex is exact in degree `0`, its
-augmentation being onto, if and only if `Rⁿ` has a unimodular vector. -/
+/-- Over a nontrivial ring of coefficients, the augmented frame complex is exact in degree $`0`, its
+augmentation being onto, if and only if $`R^n` has a unimodular vector. -/
 theorem frameComplex_exactAt_zero_iff [Nontrivial k] :
     (frameComplex k R n).ExactAt 0 ↔ ∃ v : n → R, Module.IsUnimodular R v := by
   refine ⟨fun h ↦ ?_, fun ⟨_, hv⟩ ↦ frameComplex_exactAt_zero_of_isUnimodular hv⟩
@@ -214,8 +225,8 @@ theorem frameComplex_exactAt_zero_iff [Nontrivial k] :
   rw [hy0, map_zero] at hy
   simpa using congrArg (fun z : k[unimodularFrames R n (Fin 0)] ↦ z.coeff default) hy
 
-/-- If `n` is nonempty, the augmented frame complex is exact in degree `0`: the standard basis
-vectors of `Rⁿ` are unimodular, so the augmentation is onto. -/
+/-- If {lean}`n` is nonempty, the augmented frame complex is exact in degree $`0`: the standard
+basis vectors of $`R^n` are unimodular, so the augmentation is onto. -/
 theorem frameComplex_exactAt_zero [Nonempty n] : (frameComplex k R n).ExactAt 0 :=
   frameComplex_exactAt_zero_of_isUnimodular (v := Pi.single (Classical.arbitrary n) 1)
     (IsUnit.isUnimodular_pi (i := Classical.arbitrary n) (by simp))

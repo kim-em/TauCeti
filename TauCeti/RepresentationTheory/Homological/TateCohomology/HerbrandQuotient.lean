@@ -16,93 +16,103 @@ import TauCeti.RepresentationTheory.Homological.TateCohomology.Finite
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Functoriality
 import TauCeti.RepresentationTheory.Homological.TateCohomology.HomologySequence
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Herbrand quotients of finite cyclic group representations
 
-For a representation `M` of a finite cyclic group, its Herbrand quotient is the quotient of the
-orders of `H-hat^0(G, M)` and `H-hat^(-1)(G, M)`. This file defines it directly on Mathlib's
+For a representation $`M` of a finite cyclic group, its Herbrand quotient is the quotient of the
+orders of $`\hat{H}^0(G, M)` and $`\hat{H}^{-1}(G, M)`. This file defines it directly on Mathlib's
 Tate-cohomology carrier, on top of the low-degree descriptions
 
-`H-hat^0(G, M) = M^G / N M` and `H-hat^(-1)(G, M) = ker(N) / I_G M`,
+$`\hat{H}^0(G, M) = M^G / N M` and $`\hat{H}^{-1}(G, M) = \ker(N) / I_G M`,
 
-and proves its two base calculations: the quotient is `1` for a finite module, and it is `|G|`
+and proves its two base calculations: the quotient is $`1` for a finite module, and it is $`|G|`
 for the trivial integral representation. Both low-degree Tate groups of a finite module are
 finite, since each is a subquotient of the module itself. By two-periodicity it is also the
-classical ratio `|H²(G, M)| / |H¹(G, M)|` of ordinary group cohomology, so that it computes the
-order of `H²(G, M)` whenever `H¹(G, M)` vanishes.
+classical ratio $`|H^2(G, M)| / |H^1(G, M)|` of ordinary group cohomology, so that it computes the
+order of $`H^2(G, M)` whenever $`H^1(G, M)` vanishes.
 
-It then proves that the Herbrand quotient is **multiplicative in a short exact sequence**. The
+It then proves that the Herbrand quotient is *multiplicative in a short exact sequence*. The
 argument is the classical exact hexagon: the periodic chain complex of
-`TauCeti.RepresentationTheory.Homological.TateCohomology.Periodic` is a functor of the
-coefficients, so a short exact sequence of representations gives a short exact sequence of
-complexes and hence a long exact sequence of homology groups, which alternates between the
-degree-`0` and the degree-`-1` Tate groups; naturality of the periodicity in odd degrees splices
-that sequence into a cycle of six maps. Counting each of the six groups against the image of the
-map leaving it and the image of the map entering it gives the identity
-`|H-hat^0(X₁)| |H-hat^0(X₃)| |H-hat^(-1)(X₂)| =
-|H-hat^(-1)(X₁)| |H-hat^(-1)(X₃)| |H-hat^0(X₂)|`, which is multiplicativity once the
-degree-`-1` orders are known to be nonzero.
+{module}`TauCeti.RepresentationTheory.Homological.TateCohomology.Periodic` is a functor of the
+coefficients, so a short exact sequence of representations gives a short exact sequence of complexes
+and hence a long exact sequence of homology groups, which alternates between the degree-$`0` and the
+degree-$`-1` Tate groups; naturality of the periodicity in odd degrees splices that sequence into a
+cycle of six maps. Counting each of the six groups against the image of the map leaving it and the
+image of the map entering it gives the identity
+$`|\hat{H}^0(X_1)| \, |\hat{H}^0(X_3)| \, |\hat{H}^{-1}(X_2)| = |\hat{H}^{-1}(X_1)| \, |\hat{H}^{-1}(X_3)| \, |\hat{H}^0(X_2)|`,
+which is multiplicativity once the degree-$`-1` orders are known to be nonzero.
 
-The same hexagon gives the **invariance** of the Herbrand quotient: a short exact sequence with a
+The same hexagon gives the *invariance* of the Herbrand quotient: a short exact sequence with a
 finite outer term has the same quotient at the two remaining terms, and therefore a morphism with
 finite kernel and cokernel, factored through its image, leaves the quotient unchanged. Invariance
 is what lets an arithmetic computation of a Herbrand quotient replace a module by a commensurable
 one, such as a unit group by a lattice on which the group acts freely.
-This invariance construction follows E. Artin and J. Tate, *Class Field Theory*, Chapter IX,
+This invariance construction follows E. Artin and J. Tate, _Class Field Theory_, Chapter IX,
 section 4.
 
-The proofs are adapted to Mathlib's current Tate complex from the corresponding calculations in
-`ClassFieldTheory/Cohomology/FiniteCyclic/HerbrandQuotient/{Defs,Finite,Trivial}.lean` in
-`kbuzzard/ClassFieldTheory`, commit `ccc3323c6750abca25b49b35106f54eb3a398509`. The trivial
-integral calculation reads off the low-degree evaluations
-`natCard_tateCohomology_zero_trivial_int_eq_card` and
-`subsingleton_tateCohomology_negOne_trivial_int`.
+The proofs are adapted to Mathlib's current Tate complex from the corresponding calculations in the
+files Defs.lean, Finite.lean and Trivial.lean of the directory
+ClassFieldTheory/Cohomology/FiniteCyclic/HerbrandQuotient in
+[kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), commit
+ccc3323c6750abca25b49b35106f54eb3a398509. The trivial integral calculation reads off the low-degree
+evaluations
+{name (full := TauCeti.TateCohomology.natCard_tateCohomology_zero_trivial_int_eq_card)}`natCard_tateCohomology_zero_trivial_int_eq_card`
+and
+{name (full := TauCeti.TateCohomology.subsingleton_tateCohomology_negOne_trivial_int)}`subsingleton_tateCohomology_negOne_trivial_int`.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.herbrandQuotient` is the Herbrand quotient.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_one_of_finite` computes it for a finite module.
-* `TauCeti.TateCohomology.herbrandQuotient_trivial_int_eq_card` computes it for trivial integral
-  coefficients.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient` is the Herbrand quotient.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_one_of_finite` computes it for a finite
+  module.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_trivial_int_eq_card` computes it for trivial
+  integral coefficients.
 
 ## Main results
 
-* `TauCeti.TateCohomology.herbrandQuotient_eq_natCard_H2_div_natCard_H1`: the Herbrand quotient
-  is `|H²(G, M)| / |H¹(G, M)|`; `TauCeti.TateCohomology.herbrandQuotient_eq_natCard_H2` is the
-  case `H¹(G, M) = 0`.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_of_iso`: isomorphic representations have the same
-  Herbrand quotient.
-* `TauCeti.TateCohomology.herbrandQuotient_coind`: **Shapiro's lemma for Herbrand quotients**,
-  `h_G(Coind_S^G A) = h_S(A)` for a subgroup `S` of a finite cyclic group `G`.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_of_isIntertwiningMap`: representations of two
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_natCard_H2_div_natCard_H1`: the Herbrand
+  quotient is $`|H^2(G, M)| / |H^1(G, M)|`;
+  {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_natCard_H2` is the case $`H^1(G, M) = 0`.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_of_iso`: isomorphic representations have the
+  same Herbrand quotient.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_coind`: *Shapiro's lemma for Herbrand
+  quotients*, $`h_G(\operatorname{Coind}_S^G A) = h_S(A)` for a subgroup $`S` of a finite cyclic
+  group $`G`.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_of_isIntertwiningMap`: representations of two
   finite groups matched by an isomorphism of groups and an intertwining equivalence of
   coefficients have the same Herbrand quotient.
-* `TauCeti.TateCohomology.herbrandQuotient_res_of_bijective`: restriction along an isomorphism of
-  finite groups does not change the Herbrand quotient.
-* `TauCeti.TateCohomology.natCard_tateCohomology_mul_of_shortExact`: the exact hexagon of a short
-  exact sequence, in the form of an identity between two products of three orders. It assumes no
-  finiteness.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_mul_of_shortExact`: **multiplicativity of the
-  Herbrand quotient** in a short exact sequence whose outer terms have finite degree-`-1` Tate
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_res_of_bijective`: restriction along an
+  isomorphism of finite groups does not change the Herbrand quotient.
+* {forward}`TauCeti.TateCohomology.natCard_tateCohomology_mul_of_shortExact`: the exact hexagon of a
+  short exact sequence, in the form of an identity between two products of three orders. It assumes
+  no finiteness.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_mul_of_shortExact`: *multiplicativity of the
+  Herbrand quotient* in a short exact sequence whose outer terms have finite degree-$`-1` Tate
   cohomology.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_div_of_shortExact`: the Herbrand quotient of the
-  last term of a short exact sequence is the quotient of those of the other two, when the first
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_div_of_shortExact`: the Herbrand quotient of
+  the last term of a short exact sequence is the quotient of those of the other two, when the first
   term has finite Tate cohomology.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_of_shortExact_of_finite_X₁` and
-  `TauCeti.TateCohomology.herbrandQuotient_eq_of_shortExact_of_finite_X₃`: a finite outer term of
-  a short exact sequence may be discarded.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_of_epi_of_finite_kernel` and
-  `TauCeti.TateCohomology.herbrandQuotient_eq_of_mono_of_finite_cokernel`: the one-sided forms.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_of_finite_kernel_of_finite_cokernel`:
-  **invariance of the Herbrand quotient** under a morphism with finite kernel and cokernel.
-* `TauCeti.TateCohomology.herbrandQuotient_eq_mul_of_exact_of_finite_cokernel`: multiplicativity
-  along an exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃` whose last map has finite cokernel.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_of_shortExact_of_finite_X₁` and
+  {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_of_shortExact_of_finite_X₃`: a finite outer
+  term of a short exact sequence may be discarded.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_of_epi_of_finite_kernel` and
+  {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_of_mono_of_finite_cokernel`: the one-sided
+  forms.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_of_finite_kernel_of_finite_cokernel`:
+  *invariance of the Herbrand quotient* under a morphism with finite kernel and cokernel.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_eq_mul_of_exact_of_finite_cokernel`:
+  multiplicativity along an exact sequence
+  $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3` whose last map has finite
+  cokernel.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter VIII, section 4.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IX, section 4.
+* J.-P. Serre, _Local Fields_, Chapter VIII, section 4.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IX, section 4.
 -/
 
 public noncomputable section
@@ -115,18 +125,18 @@ namespace TauCeti.TateCohomology
 
 variable {R G : Type u} [CommRing R] [Group G] [Fintype G]
 
-/-- The Herbrand quotient, the order of degree-zero Tate cohomology divided by the order of
-degree `-1` Tate cohomology. Classically the invariant is only defined when both Tate groups are
-finite; this definition is totalized by `Nat.card`, which is `0` on an infinite type, so together
-with division by zero it returns `0` as soon as either group is infinite. The definition makes
+/-- The Herbrand quotient, the order of degree-zero Tate cohomology divided by the order of degree
+$`-1` Tate cohomology. Classically the invariant is only defined when both Tate groups are finite;
+this definition is totalized by {name}`Nat.card`, which is $`0` on an infinite type, so together
+with division by zero it returns $`0` as soon as either group is infinite. The definition makes
 sense for any finite group; periodicity makes it useful for cyclic groups. -/
 def herbrandQuotient (M : Rep R G) : ℚ :=
   Nat.card (tateCohomology M 0) / Nat.card (tateCohomology M (-1))
 
-/-- The Herbrand quotient is the ratio of the orders of degree zero and degree `-1` Tate
-cohomology. This unfolding equation is deliberately not `@[simp]`: the terminating evaluations
-below keep `herbrandQuotient` as their left-hand side, and unfolding it first would make each of
-them non-simp-normal. -/
+/-- The Herbrand quotient is the ratio of the orders of degree zero and degree $`-1` Tate
+cohomology. This unfolding equation is deliberately not {attr}`@[simp]`: the terminating evaluations
+below keep {name}`herbrandQuotient` as their left-hand side, and unfolding it first would make each
+of them non-simp-normal. -/
 theorem herbrandQuotient_def (M : Rep R G) :
     herbrandQuotient M =
       Nat.card (tateCohomology M 0) / Nat.card (tateCohomology M (-1)) := by
@@ -139,8 +149,8 @@ theorem herbrandQuotient_eq_zero_iff {M : Rep R G} :
       Infinite (tateCohomology M 0) ∨ Infinite (tateCohomology M (-1)) := by
   simp [herbrandQuotient_def, Nat.card_eq_zero]
 
-/-- A representation with nonzero Herbrand quotient has finite Tate cohomology in degrees `0` and
-`-1`. -/
+/-- A representation with nonzero Herbrand quotient has finite Tate cohomology in degrees $`0` and
+$`-1`. -/
 theorem finite_tateCohomology_of_herbrandQuotient_ne_zero {M : Rep R G}
     (h : herbrandQuotient M ≠ 0) :
     Finite (tateCohomology M 0) ∧ Finite (tateCohomology M (-1)) := by
@@ -205,9 +215,9 @@ theorem herbrandQuotient_eq_of_iso {M N : Rep R G} (e : M ≅ N) :
     Nat.card_congr ((tateCohomologyFunctor (-1)).mapIso e).toLinearEquiv.toEquiv]
 
 /-- For a finite cyclic group the Herbrand quotient is the ratio of the orders of ordinary group
-cohomology in degrees two and one, `h(M) = #H²(G, M) / #H¹(G, M)`: two-periodicity identifies the
-Tate groups of degrees `0` and `-1` with those of degrees `2` and `1`, which are ordinary group
-cohomology. -/
+cohomology in degrees two and one, $`h(M) = \#H^2(G, M) / \#H^1(G, M)`: two-periodicity identifies
+the Tate groups of degrees $`0` and $`-1` with those of degrees $`2` and $`1`, which are ordinary
+group cohomology. -/
 theorem herbrandQuotient_eq_natCard_H2_div_natCard_H1 [IsCyclic G] (M : Rep R G) :
     herbrandQuotient M = Nat.card (groupCohomology.H2 M) / Nat.card (groupCohomology.H1 M) := by
   -- `isoGroupCohomology n` is stated at the Tate degree `((n : ℕ) : ℤ)`, which is `n` up to the
@@ -220,9 +230,9 @@ theorem herbrandQuotient_eq_natCard_H2_div_natCard_H1 [IsCyclic G] (M : Rep R G)
     Rep.FiniteCyclicGroup.natCard_tateCohomology_eq_of_modEq M 0 2 (by decide),
     Rep.FiniteCyclicGroup.natCard_tateCohomology_eq_of_modEq M (-1) 1 (by decide), h2, h1]
 
-/-- For a finite cyclic group, if `H¹(G, M)` vanishes then the Herbrand quotient of `M` is the
-order of `H²(G, M)`. This is how a computation of the Herbrand quotient determines `H²` once
-`H¹` is known to vanish, as Hilbert's Theorem 90 gives for the units of a cyclic extension. -/
+/-- For a finite cyclic group, if $`H^1(G, M)` vanishes then the Herbrand quotient of {lean}`M` is
+the order of $`H^2(G, M)`. This is how a computation of the Herbrand quotient determines $`H^2` once
+$`H^1` is known to vanish, as Hilbert's Theorem 90 gives for the units of a cyclic extension. -/
 theorem herbrandQuotient_eq_natCard_H2 [IsCyclic G] (M : Rep R G)
     [Subsingleton (groupCohomology.H1 M)] :
     herbrandQuotient M = Nat.card (groupCohomology.H2 M) := by
@@ -245,25 +255,27 @@ theorem herbrandQuotient_trivial_int_eq_card :
 
 end TrivialInt
 
-/-- **Shapiro's lemma for Herbrand quotients.** For a subgroup `S` of a finite cyclic group `G` and
-a representation `A` of `S`, the coinduced representation `Coind_S^G A` has the same Herbrand
-quotient over `G` as `A` has over `S`. Both quotients are ratios `|H²| / |H¹|` of ordinary group
-cohomology, `S` being cyclic as well, and Shapiro's lemma `groupCohomology.coindIso` identifies the
-cohomology of `Coind_S^G A` with that of `A` in every degree.
+/-- *Shapiro's lemma for Herbrand quotients.* For a subgroup {lean}`S` of a finite cyclic group
+{lean}`G` and a representation {lean}`A` of {lean}`S`, the coinduced representation
+$`\operatorname{Coind}_S^G A` has the same Herbrand quotient over {lean}`G` as {lean}`A` has over
+{lean}`S`. Both quotients are ratios $`|H^2| / |H^1|` of ordinary group cohomology, {lean}`S` being
+cyclic as well, and Shapiro's lemma {name}`groupCohomology.coindIso` identifies the cohomology of
+$`\operatorname{Coind}_S^G A` with that of {lean}`A` in every degree.
 
-This computes the Herbrand quotient of a module whose factors are permuted transitively by `G`
-from that of the stabilizer of one factor. For a cyclic extension `L/K` of number fields and a
-place `v` of `K`, the module `∏_{w ∣ v} L_wˣ` is coinduced in this way from the decomposition group
-of one place `w` acting on `L_wˣ`. -/
+This computes the Herbrand quotient of a module whose factors are permuted transitively by {lean}`G`
+from that of the stabilizer of one factor. For a cyclic extension $`L/K` of number fields and a
+place $`v` of $`K`, the module $`\prod_{w \mid v} L_w^x` is coinduced in this way from the
+decomposition group of one place $`w` acting on $`L_w^x`. -/
 theorem herbrandQuotient_coind [IsCyclic G] (S : Subgroup G) [Fintype S] (A : Rep R S) :
     herbrandQuotient (Rep.coind S.subtype A) = herbrandQuotient A := by
   rw [herbrandQuotient_eq_natCard_H2_div_natCard_H1, herbrandQuotient_eq_natCard_H2_div_natCard_H1,
     Nat.card_congr (groupCohomology.coindIso A 2).toLinearEquiv.toEquiv,
     Nat.card_congr (groupCohomology.coindIso A 1).toLinearEquiv.toEquiv]
 
-/-- **The Herbrand quotient is invariant under a compatible pair**: an isomorphism `e : G ≃* H`
-of finite groups and an equivalence `e'` of coefficient modules intertwining the action of `G` on
-`M` with the action of `H` on `N` through `e` give `M` and `N` the same Herbrand quotient. -/
+/-- *The Herbrand quotient is invariant under a compatible pair*: an isomorphism {lean}`e : G ≃* H`
+of finite groups and an equivalence {lean}`e'` of coefficient modules intertwining the action of
+{lean}`G` on {lean}`M` with the action of {lean}`H` on {lean}`N` through {lean}`e` give {lean}`M`
+and {lean}`N` the same Herbrand quotient. -/
 theorem herbrandQuotient_eq_of_isIntertwiningMap {H : Type u} [Group H] [Fintype H]
     {M : Rep R G} {N : Rep R H} {e : G ≃* H} {e' : M.V ≃ₗ[R] N.V}
     (he : M.ρ.IsIntertwiningMap (N.ρ.comp (e : G →* H)) (e' : M.V →ₗ[R] N.V)) :
@@ -289,8 +301,8 @@ variable {R G : Type u} [CommRing R] [CommGroup G] [Fintype G]
 representations of a finite cyclic group.
 
 Splicing the long exact sequence of the periodic chain complex against its two-periodicity turns
-it into a cycle of six maps through the Tate groups of degrees `0` and `-1` of the three
-representations. Writing `rᵢ`, `sᵢ` and `tᵢ` for the cardinalities of the images of those six
+it into a cycle of six maps through the Tate groups of degrees $`0` and $`-1` of the three
+representations. Writing $`r_i`, $`s_i` and $`t_i` for the cardinalities of the images of those six
 maps, each of the six Tate groups is an extension of the image of the map leaving it by the image
 of the map entering it. The six equations below are exactly that statement, and they are all this
 file uses about the hexagon. -/
@@ -357,7 +369,7 @@ section Multiplicativity
 
 variable {R G : Type u} [CommRing R] [Group G] [Fintype G] [IsCyclic G]
 
-/-- The hexagon of `exists_hexagon_natCard`, with a generator produced from cyclicity. -/
+/-- The hexagon of {name}`exists_hexagon_natCard`, with a generator produced from cyclicity. -/
 private theorem exists_hexagon_natCard_of_isCyclic {S : ShortComplex (Rep R G)}
     (hS : S.ShortExact) :
     ∃ r₁ r₂ s₁ s₂ t₁ t₂ : ℕ,
@@ -372,7 +384,7 @@ private theorem exists_hexagon_natCard_of_isCyclic {S : ShortComplex (Rep R G)}
   let _inst : CommGroup G := IsCyclic.commGroup
   exact exists_hexagon_natCard hS g hg
 
-/-- **The exact hexagon in cardinality form.** For a short exact sequence of representations of a
+/-- *The exact hexagon in cardinality form.* For a short exact sequence of representations of a
 finite cyclic group, the product of the orders of the Tate groups at three alternate corners of
 the hexagon equals the product at the other three. No finiteness is assumed: an infinite Tate
 group makes both sides zero. -/
@@ -386,11 +398,12 @@ theorem natCard_tateCohomology_mul_of_shortExact {S : ShortComplex (Rep R G)}
   rw [h₁, h₂, h₃, h₄, h₅, h₆]
   ring
 
-/-- **The Herbrand quotient is multiplicative in a short exact sequence.** For a short exact
-sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a finite cyclic group whose outer terms
-have finite Tate cohomology in degree `-1`, the Herbrand quotient of the middle term is the
-product of the Herbrand quotients of the outer ones. The degree-zero groups are unconstrained:
-if one of them is infinite both sides are zero. -/
+/-- *The Herbrand quotient is multiplicative in a short exact sequence.* For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a finite cyclic group whose outer terms have finite Tate cohomology in degree
+$`-1`, the Herbrand quotient of the middle term is the product of the Herbrand quotients of the
+outer ones. The degree-zero groups are unconstrained: if one of them is infinite both sides are
+zero. -/
 theorem herbrandQuotient_eq_mul_of_shortExact {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     [Finite (tateCohomology S.X₁ (-1))] [Finite (tateCohomology S.X₃ (-1))] :
     herbrandQuotient S.X₂ = herbrandQuotient S.X₁ * herbrandQuotient S.X₃ := by
@@ -411,9 +424,11 @@ theorem herbrandQuotient_eq_mul_of_shortExact {S : ShortComplex (Rep R G)} (hS :
   field_simp
   linear_combination -keyQ
 
-/-- For a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a finite cyclic
-group, if the degree `-1` Tate cohomology of `X₂` and the degree-zero Tate cohomology of `X₃` are
-finite, then so is the degree `-1` Tate cohomology of `X₁`. -/
+/-- For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a finite cyclic group, if the degree $`-1` Tate cohomology of $`X_2` and the
+degree-zero Tate cohomology of $`X_3` are finite, then so is the degree $`-1` Tate cohomology of
+$`X_1`. -/
 theorem finite_tateCohomology_negOne_X₁_of_shortExact {S : ShortComplex (Rep R G)}
     (hS : S.ShortExact) [Finite (tateCohomology S.X₂ (-1))] [Finite (tateCohomology S.X₃ 0)] :
     Finite (tateCohomology S.X₁ (-1)) := by
@@ -426,10 +441,11 @@ theorem finite_tateCohomology_negOne_X₁_of_shortExact {S : ShortComplex (Rep R
   rw [h₂]
   exact mul_ne_zero (right_ne_zero_of_mul h2) (left_ne_zero_of_mul h3)
 
-/-- **The Herbrand quotient of a quotient.** For a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a finite cyclic group in which `X₁` has finite
-Tate cohomology, the Herbrand quotient of `X₃` is the quotient of those of `X₂` and `X₁`. If the
-degree `-1` Tate group of `X₂` is infinite, both sides are zero. -/
+/-- *The Herbrand quotient of a quotient.* For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a finite cyclic group in which $`X_1` has finite Tate cohomology, the Herbrand
+quotient of $`X_3` is the quotient of those of $`X_2` and $`X_1`. If the degree $`-1` Tate group of
+$`X_2` is infinite, both sides are zero. -/
 theorem herbrandQuotient_eq_div_of_shortExact {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     [Finite (tateCohomology S.X₁ 0)] [Finite (tateCohomology S.X₁ (-1))] :
     herbrandQuotient S.X₃ = herbrandQuotient S.X₂ / herbrandQuotient S.X₁ := by
@@ -458,10 +474,11 @@ open Limits
 
 variable {R G : Type u} [CommRing R] [Group G] [Fintype G] [IsCyclic G]
 
-/-- A finite outer term on the left may be discarded: if `X₁` is finite in a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a finite cyclic group, then `X₂` and `X₃` have the
-same Herbrand quotient. Nothing is assumed about the Tate cohomology of `X₂` and `X₃`: if one of
-their Tate groups is infinite, both quotients are `0`. -/
+/-- A finite outer term on the left may be discarded: if $`X_1` is finite in a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a finite cyclic group, then $`X_2` and $`X_3` have the same Herbrand quotient.
+Nothing is assumed about the Tate cohomology of $`X_2` and $`X_3`: if one of their Tate groups is
+infinite, both quotients are $`0`. -/
 theorem herbrandQuotient_eq_of_shortExact_of_finite_X₁ {S : ShortComplex (Rep R G)}
     (hS : S.ShortExact) [Finite S.X₁] :
     herbrandQuotient S.X₂ = herbrandQuotient S.X₃ := by
@@ -482,10 +499,11 @@ theorem herbrandQuotient_eq_of_shortExact_of_finite_X₁ {S : ShortComplex (Rep 
     push_cast
     linear_combination (s₁ * s₂ : ℚ) * hrt
 
-/-- A finite outer term on the right may be discarded: if `X₃` is finite in a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a finite cyclic group, then `X₂` and `X₁` have the
-same Herbrand quotient. Nothing is assumed about the Tate cohomology of `X₁` and `X₂`: if one of
-their Tate groups is infinite, both quotients are `0`. -/
+/-- A finite outer term on the right may be discarded: if $`X_3` is finite in a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a finite cyclic group, then $`X_2` and $`X_1` have the same Herbrand quotient.
+Nothing is assumed about the Tate cohomology of $`X_1` and $`X_2`: if one of their Tate groups is
+infinite, both quotients are $`0`. -/
 theorem herbrandQuotient_eq_of_shortExact_of_finite_X₃ {S : ShortComplex (Rep R G)}
     (hS : S.ShortExact) [Finite S.X₃] :
     herbrandQuotient S.X₂ = herbrandQuotient S.X₁ := by
@@ -528,10 +546,11 @@ theorem herbrandQuotient_eq_of_mono_of_finite_cokernel {M N : Rep R G} (f : M �
         (inferInstanceAs (Mono f)) inferInstance)
   exact h.symm
 
-/-- **The Herbrand quotient is invariant under a morphism with finite kernel and cokernel.**
-For representations of a finite cyclic group, a morphism `f : M ⟶ N` whose kernel and cokernel
-are finite does not change the Herbrand quotient: factoring `f` through its image, the first
-half is a surjection with finite kernel and the second an injection with finite cokernel. -/
+/-- *The Herbrand quotient is invariant under a morphism with finite kernel and cokernel.* For
+representations of a finite cyclic group, a morphism $`f : M \longrightarrow N` whose kernel and
+cokernel are finite does not change the Herbrand quotient: factoring {lean}`f` through its image,
+the first half is a surjection with finite kernel and the second an injection with finite cokernel.
+-/
 theorem herbrandQuotient_eq_of_finite_kernel_of_finite_cokernel {M N : Rep R G} (f : M ⟶ N)
     [Finite ↑(kernel f)] [Finite ↑(cokernel f)] :
     herbrandQuotient M = herbrandQuotient N := by
@@ -544,11 +563,14 @@ theorem herbrandQuotient_eq_of_finite_kernel_of_finite_cokernel {M N : Rep R G} 
   exact (herbrandQuotient_eq_of_epi_of_finite_kernel (factorThruImage f)).trans
     (herbrandQuotient_eq_of_mono_of_finite_cokernel (image.ι f))
 
-/-- **Multiplicativity along a sequence with finite cokernel.** Let `0 ⟶ X₁ ⟶ X₂ ⟶ X₃` be an
-exact sequence of representations of a finite cyclic group whose last map has finite cokernel,
-and suppose that `X₁` and `X₃` have finite Tate cohomology in degree `-1`. Then
-`h(X₂) = h(X₁) · h(X₃)`: the image of `X₂ ⟶ X₃` has finite index in `X₃`, so it has the Herbrand
-quotient of `X₃`, and `0 ⟶ X₁ ⟶ X₂ ⟶ image ⟶ 0` is short exact. -/
+/-- *Multiplicativity along a sequence with finite cokernel.* Let
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3` be an exact sequence of
+representations of a finite cyclic group whose last map has finite cokernel, and suppose that $`X_1`
+and $`X_3` have finite Tate cohomology in degree $`-1`. Then $`h(X_2) = h(X_1) \cdot h(X_3)`: the
+image of $`X_2 \longrightarrow X_3` has finite index in $`X_3`, so it has the Herbrand quotient of
+$`X_3`, and
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow \operatorname{image} \longrightarrow 0`
+is short exact. -/
 theorem herbrandQuotient_eq_mul_of_exact_of_finite_cokernel {S : ShortComplex (Rep R G)}
     (hS : S.Exact) [Mono S.f] [Finite ↑(cokernel S.g)] [Finite (tateCohomology S.X₁ (-1))]
     [Finite (tateCohomology S.X₃ (-1))] :

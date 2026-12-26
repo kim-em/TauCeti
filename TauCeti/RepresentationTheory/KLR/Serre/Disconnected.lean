@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.KLR.Projectives
 public import TauCeti.RingTheory.Idempotents.Hom
 
+set_option doc.verso true
+
 /-!
 # Swapping disconnected colours in sequence projectives
 
@@ -51,7 +53,7 @@ variable [Semiring S]
 
 /-- Swapping two adjacent disconnected colours identifies their sequence projectives
 in any ring image of the quiver Hecke algebra. The forward map is right multiplication
-by the crossing supported on the target sequence; the inverse is divided by `t`. -/
+by the crossing supported on the target sequence; the inverse is divided by $`t`. -/
 def disconnectedSequenceEquiv (f : QuiverHeckeAlgebra P n →+* S) :
     (Ideal.span {f (e i)} : Ideal S) ≃ₗ[S] (Ideal.span {f (e (i ∘ s))} : Ideal S) :=
   ((isIdempotentElem_e P n i).map f).spanSingletonLinearEquivOfMulEq

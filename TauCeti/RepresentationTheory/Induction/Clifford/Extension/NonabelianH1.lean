@@ -8,26 +8,28 @@ module
 public import TauCeti.GroupTheory.GroupExtension.NonabelianH1
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Conjugacy
 
+set_option doc.verso true
+
 /-!
 # Nonabelian first cohomology of ordinary inertia extensions
 
-Choose a splitting `s` of the canonical Clifford extension of a representation `A`
+Choose a splitting $`s` of the canonical Clifford extension of a representation $`A`
 of a normal subgroup. Ordinary inertia actions on the same vector space, restricting
-to exactly `A`, are classified up to isomorphism by nonabelian `H¹` with coefficients
-in `CategoryTheory.End A`'s unit group. The quotient acts on these units by conjugation
-through `s`. All groups in this cohomology are given the discrete topology, so this
+to exactly $`A`, are classified up to isomorphism by nonabelian $`H^1` with coefficients
+in {name}`CategoryTheory.End` $`A`'s unit group. The quotient acts on these units by conjugation
+through $`s`. All groups in this cohomology are given the discrete topology, so this
 is an algebraic classification.
 
 The reference splitting recovers an ordinary inertia action and determines the base
 point. The commutant need not consist of scalars. In particular the result applies to
 simple representations over nonsplitting fields, without a finite-group or Maschke
-hypothesis. The construction combines `FDRep.cliffordExtensionConjClassesEquiv`
-with `GroupExtension.Splitting.nonabelianH1Equiv`.
+hypothesis. The construction combines {name}`FDRep.cliffordExtensionConjClassesEquiv`
+with {name}`GroupExtension.Splitting.nonabelianH1Equiv`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.
-* G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker, 1985.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.
+* G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker, 1985.
 -/
 
 public section
@@ -42,7 +44,7 @@ variable {k : Type u} {G : Type v} [Field k] [Group G]
   {N : Subgroup G} [N.Normal] (A : FDRep k N)
 
 /-- Isomorphism classes of ordinary extensions of the specified normal-subgroup action
-are classified by nonabelian `H¹`, after choosing a reference Clifford splitting.
+are classified by nonabelian $`H^1`, after choosing a reference Clifford splitting.
 The coefficient group is the full commutant-unit group with the induced action. -/
 noncomputable def cliffordExtensionNonabelianH1Equiv (s : (groupExtension A).Splitting) :
     letI : TopologicalSpace (Quotient A) := ⊥

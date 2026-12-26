@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.Scalars
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Annihilator
 
+set_option doc.verso true
+
 /-!
 # A monic annihilator for fixed-content cyclotomic cokernels
 

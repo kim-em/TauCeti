@@ -10,13 +10,16 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Inflation
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Sylow
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.DimensionShift
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's cohomological triviality criterion
 
-Let `G` be a finite group and `A` a representation of `G`. If the cohomology of `A` vanishes in
-two consecutive degrees on every subgroup of `G` of prime-power order, then it vanishes in every
-degree on every subgroup of `G` (Milne, *Class Field Theory*, II 3.10). This file proves the
+Let $`G` be a finite group and $`A` a representation of $`G`. If the cohomology of $`A` vanishes in
+two consecutive degrees on every subgroup of $`G` of prime-power order, then it vanishes in every
+degree on every subgroup of $`G` (Milne, _Class Field Theory_, II 3.10). This file proves the
 criterion for ordinary cohomology in positive degrees and for Tate cohomology in all integer
 degrees. It is the step of Tate's theorem that makes the splitting module of a degree-two
 cohomology class cohomologically trivial.
@@ -25,39 +28,43 @@ The proof has three steps.
 
 * For a finite cyclic group, cohomology in positive degrees is two-periodic, so vanishing in two
   consecutive positive degrees gives vanishing in all of them
-  (`isZero_succ_of_isCyclic_of_isZero`).
-* For a subgroup `S` of prime-power order, argue by induction on `#S`. A nontrivial such `S` has a
-  normal subgroup `T` of index `p` with `S ⧸ T` cyclic. By induction the cohomology of `T`
-  vanishes in every positive degree, so inflation `Hⁿ⁺¹(S ⧸ T, A^T) ⟶ Hⁿ⁺¹(S, A)` is an
-  isomorphism in every degree, and the cyclic case applies to `S ⧸ T`.
+  ({forward (full := TauCeti.groupCohomology.isZero_succ_of_isCyclic_of_isZero)}`isZero_succ_of_isCyclic_of_isZero`).
+* For a subgroup $`S` of prime-power order, argue by induction on $`\#S`. A nontrivial such $`S` has
+  a normal subgroup $`T` of index $`p` with $`S / T` cyclic. By induction the cohomology of $`T`
+  vanishes in every positive degree, so inflation
+  $`H^{n+1}(S / T, A^T) \longrightarrow H^{n+1}(S, A)` is an isomorphism in every degree, and the
+  cyclic case applies to $`S / T`.
 * For an arbitrary subgroup, restriction to Sylow subgroups detects vanishing
-  (`TauCeti.groupCohomology.isZero_of_isZero_sylow`).
+  ({name}`TauCeti.groupCohomology.isZero_of_isZero_sylow`).
 
 Tate cohomology is reduced to the ordinary case by dimension shifting: Tate cohomology of
-`dimensionShiftDown A` in degree `n + 1` is Tate cohomology of `A` in degree `n`, on every
-subgroup at once, so enough downward shifts move both the hypothesis and the conclusion into
-positive degrees.
+$`\operatorname{dimensionShiftDown}(A)` in degree $`n + 1` is Tate cohomology of $`A` in degree
+$`n`, on every subgroup at once, so enough downward shifts move both the hypothesis and the
+conclusion into positive degrees.
 
 ## Main statements
 
-* `TauCeti.groupCohomology.isZero_succ_of_isCyclic_of_isZero`: for a finite cyclic group,
-  vanishing of `H^{q+1}` and `H^{q+2}` implies vanishing of `Hⁿ⁺¹` for every `n`.
-* `TauCeti.groupCohomology.isZero_of_forall_isPGroup`: the criterion for ordinary cohomology in
-  positive degrees.
-* `TauCeti.TateCohomology.isZero_of_forall_isPGroup`: the criterion for Tate cohomology in all
-  integer degrees.
+* {forward}`TauCeti.groupCohomology.isZero_succ_of_isCyclic_of_isZero`: for a finite cyclic group,
+  vanishing of $`H^{q+1}` and $`H^{q+2}` implies vanishing of $`H^{n+1}` for every $`n`.
+* {forward}`TauCeti.groupCohomology.isZero_of_forall_isPGroup`: the criterion for ordinary
+  cohomology in positive degrees.
+* {forward}`TauCeti.TateCohomology.isZero_of_forall_isPGroup`: the criterion for Tate cohomology in
+  all integer degrees.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter II, Theorem 3.10.
-* J.-P. Serre, *Local Fields*, Chapter IX, §5 (the criterion for a finite group, via its Sylow
+* J. S. Milne, _Class Field Theory_, Chapter II, Theorem 3.10.
+* J.-P. Serre, _Local Fields_, Chapter IX, §5 (the criterion for a finite group, via its Sylow
   subgroups) and §8 (its use in the theorem of Tate and Nakayama).
-* `ClassFieldTheory/Cohomology/TrivialityCriterion.lean` in `kbuzzard/ClassFieldTheory`, commit
-  `ccc3323c6750abca25b49b35106f54eb3a398509`, proves the same criterion
-  (`groupCohomology.trivialCohomology_of_even_of_odd` and
-  `Rep.tateCohomology_of_trivialCohomology`) by the same three steps, for hypotheses on all
-  injective group homomorphisms into `G`; it is reimplemented here for subgroups of prime-power
-  order, on Tau Ceti's inflation-restriction, Sylow and dimension-shifting API.
+* [ClassFieldTheory/Cohomology/TrivialityCriterion.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/TrivialityCriterion.lean)
+  in [kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), [commit
+  ccc3323c][cfc-commit], proves the same criterion (the source's criterion for trivial
+  cohomology from an even and an odd degree, and its theorem that trivial cohomology gives
+  trivial Tate cohomology of a representation) by the same three steps, for
+  hypotheses on all injective group homomorphisms into $`G`; it is reimplemented here for subgroups
+  of prime-power order, on Tau Ceti's inflation-restriction, Sylow and dimension-shifting API.
+
+[cfc-commit]: https://github.com/kbuzzard/ClassFieldTheory/commit/ccc3323c6750abca25b49b35106f54eb3a398509
 -/
 
 public section
@@ -72,8 +79,8 @@ open _root_.groupCohomology
 
 variable {k G : Type u} [CommRing k] [Group G]
 
-/-- **Periodicity for a finite cyclic group.** If the cohomology of a finite cyclic group vanishes
-in the two consecutive positive degrees `q + 1` and `q + 2`, it vanishes in every positive
+/-- *Periodicity for a finite cyclic group.* If the cohomology of a finite cyclic group vanishes
+in the two consecutive positive degrees $`q + 1` and $`q + 2`, it vanishes in every positive
 degree. -/
 theorem isZero_succ_of_isCyclic_of_isZero [Finite G] [IsCyclic G] (A : Rep k G) {q : ℕ}
     (h₁ : IsZero (groupCohomology A (q + 1))) (h₂ : IsZero (groupCohomology A (q + 2)))
@@ -97,8 +104,9 @@ theorem isZero_succ_of_isCyclic_of_isZero [Finite G] [IsCyclic G] (A : Rep k G) 
 variable [Finite G] (A : Rep k G)
 
 /-- The criterion for a subgroup of prime-power order, by induction on its order: a nontrivial
-`p`-group `S` has a normal subgroup `T` of index `p`, whose cohomology vanishes by induction, so
-inflation from the cyclic quotient `S ⧸ T` is an isomorphism in every positive degree. -/
+{lean}`p`-group {lean}`S` has a normal subgroup $`T` of index {lean}`p`, whose cohomology vanishes
+by induction, so inflation from the cyclic quotient $`S / T` is an isomorphism in every positive
+degree. -/
 private theorem isZero_succ_of_isPGroup (p : ℕ) [Fact p.Prime] {q : ℕ}
     (h₁ : ∀ S : Subgroup G, IsPGroup p S →
       IsZero (groupCohomology (res S.subtype A) (q + 1)))
@@ -130,10 +138,10 @@ private theorem isZero_succ_of_isPGroup (p : ℕ) [Fact p.Prime] {q : ℕ}
   exact (e n).isZero_iff.1 <| isZero_succ_of_isCyclic_of_isZero _
     ((e q).isZero_iff.2 (h₁ S hS)) ((e (q + 1)).isZero_iff.2 (h₂ S hS)) n
 
-/-- **Tate's cohomological triviality criterion** for ordinary cohomology (Milne II 3.10). Let `G`
-be a finite group and `A` a representation of `G`. If `H^{q+1}(S, A)` and `H^{q+2}(S, A)` vanish
-for every subgroup `S` of `G` of prime-power order, then `Hⁿ⁺¹(S, A)` vanishes for every
-subgroup `S` of `G` and every `n`. -/
+/-- *Tate's cohomological triviality criterion* for ordinary cohomology (Milne II 3.10). Let
+{lean}`G` be a finite group and {lean}`A` a representation of {lean}`G`. If $`H^{q+1}(S, A)` and
+$`H^{q+2}(S, A)` vanish for every subgroup {lean}`S` of {lean}`G` of prime-power order, then
+$`H^{n+1}(S, A)` vanishes for every subgroup {lean}`S` of {lean}`G` and every {lean}`n`. -/
 theorem isZero_of_forall_isPGroup {q : ℕ}
     (h₁ : ∀ (p : ℕ) [Fact p.Prime] (S : Subgroup G), IsPGroup p S →
       IsZero (groupCohomology (res S.subtype A) (q + 1)))
@@ -154,8 +162,9 @@ namespace TauCeti.TateCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] [Finite G]
 
-/-- The criterion after `d` downward dimension shifts: for degrees `q` and `n` with
-`1 ≤ q + d` and `1 ≤ n + d`, shifting `A` down `d` times moves both into positive degrees. -/
+/-- The criterion after {lean}`d` downward dimension shifts: for degrees {lean}`q` and {lean}`n`
+with $`1 \le q + d` and $`1 \le n + d`, shifting {lean}`A` down {lean}`d` times moves both into
+positive degrees. -/
 private theorem isZero_of_forall_isPGroup_aux (d : ℕ) :
     ∀ (A : Rep k G) (q n : ℤ), 1 ≤ q + d → 1 ≤ n + d →
       (∀ (p : ℕ) [Fact p.Prime] (S : Subgroup G) [Fintype S], IsPGroup p S →
@@ -186,10 +195,10 @@ private theorem isZero_of_forall_isPGroup_aux (d : ℕ) :
         (fun p _ T _ hT => (isZero_res_dimensionShiftDown_iff A T q).2 (h₁ p T hT))
         (fun p _ T _ hT => (isZero_res_dimensionShiftDown_iff A T (q + 1)).2 (h₂ p T hT)) S
 
-/-- **Tate's cohomological triviality criterion** (Milne II 3.10). Let `G` be a finite group and
-`A` a representation of `G`. If its Tate cohomology vanishes in degrees `q` and `q + 1` for every
-subgroup `S` of `G` of prime-power order, then it vanishes in degree `n` for every subgroup `S`
-of `G` and every integer `n`. -/
+/-- *Tate's cohomological triviality criterion* (Milne II 3.10). Let {lean}`G` be a finite group and
+{lean}`A` a representation of {lean}`G`. If its Tate cohomology vanishes in degrees {lean}`q` and
+$`q + 1` for every subgroup {lean}`S` of {lean}`G` of prime-power order, then it vanishes in degree
+{lean}`n` for every subgroup {lean}`S` of {lean}`G` and every integer {lean}`n`. -/
 theorem isZero_of_forall_isPGroup (A : Rep k G) {q : ℤ}
     (h₁ : ∀ (p : ℕ) [Fact p.Prime] (S : Subgroup G) [Fintype S], IsPGroup p S →
       IsZero (tateCohomology (res S.subtype A) q))

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Filtered
 
+set_option doc.verso true
+
 /-!
 # One-parameter deformation of quiver Hecke parameters
 
@@ -22,7 +24,7 @@ twice the symmetrizer. No flatness or basis theorem for the resulting algebras i
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §3, for parameters over graded coefficient rings.
 -/
@@ -140,7 +142,7 @@ theorem IsFiltered.rees {P : Parameters A k} (hP : P.IsFiltered) : P.rees.IsFilt
   intro hz
   exact hs (by simp [hz])
 
-/-- The quadratic polynomial of the deformation is the weighted homogenization of `Q`.
+/-- The quadratic polynomial of the deformation is the weighted homogenization of {name}`Q`.
 The evaluation homomorphism moves the coefficient variable outside the dot variables. -/
 theorem Q_rees (i j : I) :
     eval₂Hom (Polynomial.mapRingHom (C : k →+* MvPolynomial (Fin 2) k))

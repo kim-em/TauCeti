@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.KLR.CentralScalars
 public import TauCeti.RingTheory.MvPolynomial.End
 
+set_option doc.verso true
+
 /-!
 # The commutant of coloured polynomial operators
 
@@ -24,17 +26,19 @@ sequence projection. The calculation holds over arbitrary commutative rings, inc
 rings with zero divisors. Colours need not be finite: for infinite colour sets the ambient
 module is a product of polynomial modules.
 
-The indices may be any type injectively labelled by colour sequences and closed under
-adjacent swaps. The invariant subalgebra is supplied with its adjacent-swap membership
-criterion. The all-sequence specializations use the identity labelling, precomposition by
-each adjacent swap, and `TauCeti.KLR.mem_invariantPolynomialFamilies_iff_adjacent`;
-fixed-content indices use their subtype inclusion and `TauCeti.KLR.Seq.swap`.
+The indices may be any type injectively labelled by colour sequences and closed under adjacent
+swaps. The invariant subalgebra is supplied with its adjacent-swap membership criterion. The
+all-sequence specializations use the identity labelling, precomposition by each adjacent swap, and
+{name}`TauCeti.KLR.mem_invariantPolynomialFamilies_iff_adjacent`; fixed-content indices use their
+subtype inclusion and
+{name (scope := "TauCeti.RepresentationTheory.KLR.Sequence")}`TauCeti.KLR.Seq.swap`.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, for the polynomial
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, for the polynomial
   representation and its centre.
-* The uncoloured calculation is `TauCeti.centralizer_mulLeft_X_union_adjDemazure`.
+* The uncoloured calculation is
+  {name (scope := "TauCeti.RingTheory.MvPolynomial.Demazure.Centralizer")}`TauCeti.centralizer_mulLeft_X_union_adjDemazure`.
 -/
 
 public section
@@ -61,7 +65,7 @@ include hι hs hB
 /-- An endomorphism commutes with all sequence projections, dots and coloured crossing
 components exactly when it is multiplication by an invariant polynomial family.
 The multiplying family is uniquely its value at one. The injective labelling and the
-swap criterion for `B` allow both all-sequence and fixed-content indices. -/
+swap criterion for {lean}`B` allow both all-sequence and fixed-content indices. -/
 theorem Parameters.commute_mulLeft_single_one_and_const_X_and_polynomialCrossingComponent_iff
     (T : Module.End k (J → MvPolynomial (Fin n) k)) :
     ((∀ i, Commute T (LinearMap.mulLeft k (Pi.single i (1 : MvPolynomial (Fin n) k)))) ∧

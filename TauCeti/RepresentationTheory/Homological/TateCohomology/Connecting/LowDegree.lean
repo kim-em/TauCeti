@@ -7,23 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting map across the Tate norm
 
-For a short exact sequence `0 → M₁ → M₂ → M₃ → 0`, the Tate connecting map from degree `-1`
-of `M₃` to degree zero of `M₁` has a concrete description: lift a norm-zero element of `M₃` to
-`M₂`, take its norm, and lift that norm to an invariant element of `M₁`. The class of this
-invariant is the image under the connecting map. This description allows the change-of-group
+For a short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0`, the Tate connecting map from degree
+$`-1` of $`M_3` to degree zero of $`M_1` has a concrete description: lift a norm-zero element of
+$`M_3` to $`M_2`, take its norm, and lift that norm to an invariant element of $`M_1`. The class of
+this invariant is the image under the connecting map. This description allows the change-of-group
 maps on the norm kernel and the invariants to be compared across the boundary of the Tate complex.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IV, §6.
-* Mathlib's `CategoryTheory.ShortComplex.ShortExact.δ_apply` in
-  `Mathlib.Algebra.Homology.ConcreteCategory`: `δ_neg_one_HNegOneπ` specializes this formula
-  through the norm-kernel and invariant cycle identifications.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6.
+* Mathlib's {name}`CategoryTheory.ShortComplex.ShortExact.δ_apply` in
+  {module}`Mathlib.Algebra.Homology.ConcreteCategory`:
+  {forward (full := TauCeti.TateCohomology.δ_neg_one_HNegOneπ)}`δ_neg_one_HNegOneπ` specializes this
+  formula through the norm-kernel and invariant cycle identifications.
 -/
 
 public noncomputable section
@@ -36,7 +40,8 @@ namespace TauCeti.TateCohomology
 
 variable {R G : Type u} [CommRing R] [Group G] [Fintype G]
 
-/-- The map `S.g` sends the lift `y` of a norm-zero element `z` to the cycle representing `z`. -/
+/-- The map {lean}`S.g` sends the lift {lean}`y` of a norm-zero element {lean}`z` to the cycle
+representing {lean}`z`. -/
 private lemma tateComplex_map_g_f_neg_one_chainsIso₀_inv {S : ShortComplex (Rep R G)}
     (z : LinearMap.ker S.X₃.ρ.norm) (y : S.X₂) (hy : S.g.hom y = z) :
     (tateComplex.map S.g).f (-1) ((chainsIso₀ S.X₂).inv y) =
@@ -55,8 +60,8 @@ private lemma tateComplex_map_g_f_neg_one_chainsIso₀_inv {S : ShortComplex (Re
           (HNegOneCyclesIso_inv_comp_iCycles S.X₃))).trans (by simp)
       simpa only [ConcreteCategory.comp_apply] using! (ConcreteCategory.congr_hom hcomp z).symm
 
-/-- The map `S.f` sends the cycle representing an invariant lift `x` of the norm of `y` to the
-differential of `y`. -/
+/-- The map {lean}`S.f` sends the cycle representing an invariant lift {lean}`x` of the norm of
+{lean}`y` to the differential of {lean}`y`. -/
 private lemma tateComplex_map_f_f_zero_H0CyclesIso_inv {S : ShortComplex (Rep R G)}
     (y : S.X₂) (x : S.X₁.ρ.invariants) (hx : S.f.hom x = S.X₂.ρ.norm y) :
     (tateComplex.map S.f).f 0 ((tateComplex S.X₁).iCycles 0 ((H0CyclesIso S.X₁).inv x)) =
@@ -84,7 +89,7 @@ private lemma tateComplex_map_f_f_zero_H0CyclesIso_inv {S : ShortComplex (Rep R 
       simpa only [ConcreteCategory.comp_apply] using!
         (ConcreteCategory.congr_hom hn y).symm
 
-/-- The connecting map from degree `-1` to degree zero sends a norm-zero representative to the
+/-- The connecting map from degree $`-1` to degree zero sends a norm-zero representative to the
 class of the norm of a lift, read in the invariant submodule of the first coefficient module. -/
 theorem δ_neg_one_HNegOneπ {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     (z : LinearMap.ker S.X₃.ρ.norm) (y : S.X₂) (hy : S.g.hom y = z)
@@ -100,7 +105,7 @@ theorem δ_neg_one_HNegOneπ {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
   exact h
 
 
-/-- Every class in degree `-1` admits lifts realizing the norm formula for its connecting image. -/
+/-- Every class in degree $`-1` admits lifts realizing the norm formula for its connecting image. -/
 theorem exists_δ_neg_one_eq_H0π {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     (z : LinearMap.ker S.X₃.ρ.norm) :
     ∃ (y : S.X₂) (x : S.X₁.ρ.invariants), S.g.hom y = z ∧

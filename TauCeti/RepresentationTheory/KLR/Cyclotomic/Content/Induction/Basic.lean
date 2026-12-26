@@ -8,46 +8,57 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Functors
 public import TauCeti.RingTheory.Morita.Corner.Induction
 public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic induction and Frobenius reciprocity
 
-Cyclotomic induction from content `β` to content `β + ν` is tensoring with
-`R^Λ(β + ν)e(β,ν)` over `R^Λ(β)`. The final block has prescribed content `ν`, but its
-algebra does not act on the input. In particular, taking `ν` to be a simple root gives
-the unshifted functor `Fᵢ`.
+Cyclotomic induction from content $`\beta` to content $`\beta + \nu` is tensoring with
+$`R^{\Lambda}(\beta + \nu)e(\beta,\nu)` over $`R^{\Lambda}(\beta)`. The final block has prescribed
+content $`\nu`, but its algebra does not act on the input. In particular, taking $`\nu` to be a
+simple root gives the unshifted functor $`F_i`.
 
-The initial-block scalar map takes values in the corner at `e(β,ν)` inside the
-fixed-content algebra. Induction along this map is left adjoint to the existing
-cyclotomic restriction functor: the generic corner adjunction is transported along
-`cornerFunctorCompRestrictScalarsIso`. Frobenius reciprocity sends a map `f` out of an
-induced module to `m ↦ f(e(β,ν) ⊗ m)`. Tensors are the generic
-`IsIdempotentElem.Induction.tmul`, so the generic tensor API applies to them (for instance
-`IsIdempotentElem.Induction.functor_map_tmul` evaluates induced maps), and right
-exactness is the generic instance making corner induction a left adjoint.
+The initial-block scalar map takes values in the corner at $`e(\beta,\nu)` inside the fixed-content
+algebra. Induction along this map is left adjoint to the existing cyclotomic restriction functor:
+the generic corner adjunction is transported along
+{forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.cornerFunctorCompRestrictScalarsIso`. Frobenius
+reciprocity sends a map $`f` out of an induced module to $`m \mapsto f(e(\beta,\nu) \otimes m)`.
+Tensors are the generic {name}`IsIdempotentElem.Induction.tmul`, so the generic tensor API applies
+to them (for instance {name}`IsIdempotentElem.Induction.functor_map_tmul` evaluates induced maps),
+and right exactness is the generic instance making corner induction a left adjoint.
 
 These constructions require neither a field nor projectivity of the induction bimodule.
 They hold for all parameters. Exactness of induction is a separate result.
 
-For homogeneous parameters, `gradedInductionFunctor` is graded cyclotomic induction: the
-tensor `b e(β,ν) ⊗ m` of homogeneous elements has degree `|b| + |m|`, with no shift. For
-`ν = αᵢ` it is the graded functor `Fᵢ`. It is left adjoint to graded restriction
-(`gradedInductionAdjunction`), with the same formulas as in the ungraded case, so degree-zero
-maps `Fᵢ M → N` correspond to degree-zero maps from `M` to the unshifted restriction of `N`.
-The graded restriction functor and the graded corner functor followed by restriction of
-scalars along the induction map agree (`gradedCornerFunctorCompRestrictScalarsIso`); this
-identification holds for all parameters. Forgetting the grading recovers ungraded induction by
-the generic `IsIdempotentElem.gradedInductionFunctorCompToModuleCatIso`.
+For homogeneous parameters,
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionFunctor)}`gradedInductionFunctor`
+is graded cyclotomic induction: the tensor $`b e(\beta,\nu) \otimes m` of homogeneous elements has
+degree $`|b| + |m|`, with no shift. For $`\nu = \alpha_i` it is the graded functor $`F_i`. It is
+left adjoint to graded restriction
+({forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionAdjunction)}`gradedInductionAdjunction`),
+with the same formulas as in the ungraded case, so degree-zero maps $`F_i M \to N` correspond to
+degree-zero maps from $`M` to the unshifted restriction of $`N`. The graded restriction functor and
+the graded corner functor followed by restriction of scalars along the induction map agree
+({forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedCornerFunctorCompRestrictScalarsIso`);
+this identification holds for all parameters. Forgetting the grading recovers ungraded induction by
+the generic {name}`IsIdempotentElem.gradedInductionFunctorCompToModuleCatIso`.
 
-Induction along `mαᵢ` sends sequence projectives to sequence projectives. The induction map
-sends the compressed idempotent `e(j)` of a sequence of content `β` to `e(j) ⊗ 1`, the sum of the
-`e(jl)` over the sequences `l` of content `ν`, so for general `ν` the induced module is a sum of
-sequence projectives. For `ν = mαᵢ` this is the single idempotent `e(j iᵐ)`, so
-`Ind_{β,mαᵢ} R^Λ(β)e(j) ≅ R^Λ(β + mαᵢ)e(j iᵐ)` (`inductionSequenceEquiv`), graded with no shift
-for homogeneous parameters (`gradedInductionSequenceIso`). For `m = 1` this is
-`Fᵢ(R^Λ(β)e(j)) ≅ R^Λ(β + αᵢ)e(j i)`, the cyclotomic counterpart of
-`TauCeti.KLR.QuiverHeckeAlgebra.inductionSequenceEquiv`: by induction on the length of `j`,
-`R^Λ(β)e(j)` is obtained from `R^Λ(0)` by applying the functors `F_{j₁}, …, F_{jₙ}` in turn.
+Induction along $`m\alpha_i` sends sequence projectives to sequence projectives. The induction map
+sends the compressed idempotent $`e(j)` of a sequence of content $`\beta` to $`e(j) \otimes 1`, the
+sum of the $`e(jl)` over the sequences $`l` of content $`\nu`, so for general $`\nu` the induced
+module is a sum of sequence projectives. For $`\nu = m\alpha_i` this is the single idempotent
+$`e(j i^m)`, so
+$`\operatorname{Ind}_{\beta,m\alpha_i} R^{\Lambda}(\beta)e(j) \cong R^{\Lambda}(\beta + m\alpha_i)e(j i^m)`
+({forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.inductionSequenceEquiv)}`inductionSequenceEquiv`),
+graded with no shift for homogeneous parameters
+({forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionSequenceIso)}`gradedInductionSequenceIso`).
+For $`m = 1` this is $`F_i(R^{\Lambda}(\beta)e(j)) \cong R^{\Lambda}(\beta + \alpha_i)e(j i)`, the
+cyclotomic counterpart of
+{name (scope := "TauCeti.RepresentationTheory.KLR.Content.Induction")}`TauCeti.KLR.QuiverHeckeAlgebra.inductionSequenceEquiv`:
+by induction on the length of $`j`, $`R^{\Lambda}(\beta)e(j)` is obtained from $`R^{\Lambda}(0)` by
+applying the functors $`F_{j_1}, \ldots, F_{j_n}` in turn.
 
 ## References
 
@@ -68,8 +79,8 @@ universe u₁ u₂ v
 variable {I : Type u₁} {k : Type u₂} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ) (β ν : I →₀ ℕ)
 
-/-- Cyclotomic induction `R^Λ(β + ν)e(β,ν) ⊗_{R^Λ(β)} -`.
-For `ν = Finsupp.single i 1`, this is the unshifted cyclotomic functor `Fᵢ`. -/
+/-- Cyclotomic induction $`R^{\Lambda}(\beta + \nu)e(\beta,\nu) \otimes_{R^{\Lambda}(\beta)} -`.
+For {forward_lean}`ν = Finsupp.single i 1`, this is the unshifted cyclotomic functor $`F_i`. -/
 abbrev inductionFunctor :
     ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree) (Λ := Λ) β).Corner ⥤
@@ -94,7 +105,7 @@ variable {P Λ β ν}
   {N : ModuleCat.{max u₁ u₂ v} (isIdempotentElem_mkAlgHom_contentIdempotent
     (P := P) (n := β.degree + ν.degree) (Λ := Λ) (β + ν)).Corner}
 
-/-- Frobenius reciprocity evaluates a map on the tensors `e(β,ν) ⊗ m`, read in the
+/-- Frobenius reciprocity evaluates a map on the tensors $`e(\beta,\nu) \otimes m`, read in the
 original module by the restriction inclusion. This is not a simp lemma: simplification
 unfolds the composite restriction functor in its left-hand side. -/
 theorem restrictionInclusion_inductionAdjunction_homEquiv_apply
@@ -107,7 +118,7 @@ theorem restrictionInclusion_inductionAdjunction_homEquiv_apply
     restrictionInclusion_cornerFunctorCompRestrictScalarsIso_hom_app_apply]
   exact IsIdempotentElem.Induction.coe_adjunction_homEquiv_apply _ _ f m
 
-/-- The inverse of Frobenius reciprocity extends `g : M → e(β,ν)N` by left multiplication
+/-- The inverse of Frobenius reciprocity extends $`g : M \to e(\beta,\nu)N` by left multiplication
 on the tensor factor. This is not a simp lemma, for the same reason as the forward formula. -/
 theorem inductionAdjunction_homEquiv_symm_apply_tmul
     (g : M ⟶ (restriction P Λ β ν).obj N)
@@ -132,9 +143,10 @@ open GradedModuleCat
 
 variable [Fact P.IsHomogeneous]
 
-/-- **Graded cyclotomic induction** `R^Λ(β + ν)e(β,ν) ⊗_{R^Λ(β)} -` for homogeneous parameters,
-the tensor `b e(β,ν) ⊗ m` of homogeneous elements having degree `|b| + |m|`. For
-`ν = Finsupp.single i 1` this is the graded functor `Fᵢ`, with no shift. -/
+/-- *Graded cyclotomic induction*
+$`R^{\Lambda}(\beta + \nu)e(\beta,\nu) \otimes_{R^{\Lambda}(\beta)} -` for homogeneous parameters,
+the tensor $`b e(\beta,\nu) \otimes m` of homogeneous elements having degree $`|b| + |m|`. For
+{forward_lean}`ν = Finsupp.single i 1` this is the graded functor $`F_i`, with no shift. -/
 abbrev gradedInductionFunctor :
     GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree) β) ⥤
       GradedModuleCat.{max u₁ u₂ v} (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν)) :=
@@ -143,8 +155,9 @@ abbrev gradedInductionFunctor :
     (contentInductionMap P Λ β.degree ν.degree β ν)
     (fun _ _ hx ↦ contentInductionMap_mem_grading P Λ β ν hx)
 
-/-- **Graded Frobenius reciprocity** for cyclotomic induction and unshifted graded restriction:
-degree-zero maps `Ind M → N` correspond to degree-zero maps `M → e(β,ν)N`. -/
+/-- *Graded Frobenius reciprocity* for cyclotomic induction and unshifted graded restriction:
+degree-zero maps $`\operatorname{Ind} M \to N` correspond to degree-zero maps
+$`M \to e(\beta,\nu)N`. -/
 def gradedInductionAdjunction :
     gradedInductionFunctor.{u₁, u₂, max u₁ u₂ v} P Λ β ν ⊣ gradedRestriction P Λ β ν :=
   (IsIdempotentElem.gradedInductionAdjunction _ _ _ _).ofNatIsoRight
@@ -157,9 +170,9 @@ variable {P Λ β ν}
   {N : GradedModuleCat.{max u₁ u₂ v}
     (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν))}
 
-/-- Graded Frobenius reciprocity evaluates a map on the tensors `e(β,ν) ⊗ m`, read in the
-original module by the restriction inclusion. This is not a simp lemma: simplification
-unfolds the composite restriction functor in its left-hand side. -/
+/-- Graded Frobenius reciprocity evaluates a map on the tensors $`e(\beta,\nu) \otimes m`, read in
+the original module by the restriction inclusion. This is not a simp lemma: simplification unfolds
+the composite restriction functor in its left-hand side. -/
 theorem gradedRestrictionInclusion_gradedInductionAdjunction_homEquiv_apply
     (f : (gradedInductionFunctor P Λ β ν).obj M ⟶ N) (m : M) :
     gradedRestrictionInclusion P Λ β ν N
@@ -172,7 +185,7 @@ theorem gradedRestrictionInclusion_gradedInductionAdjunction_homEquiv_apply
     gradedRestrictionInclusion_gradedCornerFunctorCompRestrictScalarsIso_hom_app_apply]
   exact IsIdempotentElem.coe_gradedInductionAdjunction_homEquiv_apply _ _ _ _ f m
 
-/-- The inverse of graded Frobenius reciprocity extends `g : M → e(β,ν)N` by left
+/-- The inverse of graded Frobenius reciprocity extends $`g : M \to e(\beta,\nu)N` by left
 multiplication on the tensor factor. This is not a simp lemma, for the same reason as the
 forward formula. -/
 theorem gradedInductionAdjunction_homEquiv_symm_apply_tmul
@@ -200,10 +213,11 @@ open QuiverHeckeAlgebra
 
 variable {P Λ β ν} {n m : ℕ}
 
-/-- **`Ind_{β,mαᵢ} P(j) ≅ P(j iᵐ)`.** For a sequence `j` of content `β`, cyclotomic induction
-along `mαᵢ` sends the projective `R^Λ(β)e(j)` to the projective `R^Λ(β + mαᵢ)e(j iᵐ)` of the
-sequence extended by `m` strands of colour `i`, by `b ⊗ x ↦ b x`. For `m = 1` this is
-`Fᵢ(R^Λ(β)e(j)) ≅ R^Λ(β + αᵢ)e(j i)`. -/
+/-- *$`\operatorname{Ind}_{\beta,m\alpha_i} P(j) \cong P(j i^m)`.* For a sequence {lean}`j` of
+content {lean}`β`, cyclotomic induction along $`m\alpha_i` sends the projective
+$`R^{\Lambda}(\beta)e(j)` to the projective $`R^{\Lambda}(\beta + m\alpha_i)e(j i^m)` of the
+sequence extended by {lean}`m` strands of colour {lean}`i`, by $`b \otimes x \mapsto b x`. For
+$`m = 1` this is $`F_i(R^{\Lambda}(\beta)e(j)) \cong R^{\Lambda}(\beta + \alpha_i)e(j i)`. -/
 def inductionSequenceEquiv {j : Fin n → I} (hj : content j = β) (i : I) (m : ℕ) :
     IsIdempotentElem.Induction
         (isIdempotentElem_contentConcatIdempotent P Λ n (Finsupp.single i m).degree β
@@ -224,7 +238,8 @@ def inductionSequenceEquiv {j : Fin n → I} (hj : content j = β) (i : I) (m : 
     (isIdempotentElem_compress_mkAlgHom_e β j)
     (val_contentInductionMap_single_compress_mkAlgHom_e hj i m)
 
-/-- `Ind_{β,mαᵢ} P(j) ≅ P(j iᵐ)` sends `b ⊗ x` to `b` times the image of `x`. -/
+/-- $`\operatorname{Ind}_{\beta,m\alpha_i} P(j) \cong P(j i^m)` sends $`b \otimes x` to {lean}`b`
+times the image of {lean}`x`. -/
 @[simp]
 theorem coe_inductionSequenceEquiv_tmul {j : Fin n → I} (hj : content j = β) (i : I)
     (m : ℕ)
@@ -241,8 +256,9 @@ theorem coe_inductionSequenceEquiv_tmul {j : Fin n → I} (hj : content j = β) 
         (Finsupp.single i m) x.val).val := by
   exact IsIdempotentElem.Induction.coe_spanSingletonEquivOfEq_tmul _ _ _ _ b x
 
-/-- `Ind_{β,mαᵢ} P(j) ≅ P(j iᵐ)` sends `b ⊗ e(j)` to `b e(j iᵐ)`. Its priority is above that of
-`coe_inductionSequenceEquiv_tmul`, so `simp` evaluates the generator all the way to `b e(j iᵐ)`. -/
+/-- $`\operatorname{Ind}_{\beta,m\alpha_i} P(j) \cong P(j i^m)` sends $`b \otimes e(j)` to
+$`b e(j i^m)`. Its priority is above that of {name}`coe_inductionSequenceEquiv_tmul`, so
+{tactic}`simp` evaluates the generator all the way to $`b e(j i^m)`. -/
 @[simp high]
 theorem coe_inductionSequenceEquiv_tmul_spanSingletonGenerator {j : Fin n → I}
     (hj : content j = β) (i : I) (m : ℕ)
@@ -258,7 +274,8 @@ theorem coe_inductionSequenceEquiv_tmul_spanSingletonGenerator {j : Fin n → I}
   rw [coe_inductionSequenceEquiv_tmul, coe_spanSingletonGenerator]
   exact congrArg (b * ·) (val_contentInductionMap_single_compress_mkAlgHom_e hj i m)
 
-/-- The inverse of `Ind_{β,mαᵢ} P(j) ≅ P(j iᵐ)` sends `y` to `y ⊗ e(j)`. -/
+/-- The inverse of $`\operatorname{Ind}_{\beta,m\alpha_i} P(j) \cong P(j i^m)` sends {name}`y` to
+$`y \otimes e(j)`. -/
 @[simp]
 theorem inductionSequenceEquiv_symm_apply {j : Fin n → I} (hj : content j = β) (i : I)
     (m : ℕ)
@@ -271,11 +288,13 @@ theorem inductionSequenceEquiv_symm_apply {j : Fin n → I} (hj : content j = β
       IsIdempotentElem.Induction.tmul _ _ y.val (spanSingletonGenerator _) := by
   exact IsIdempotentElem.Induction.spanSingletonEquivOfEq_symm_apply _ _ _ _ y
 
-/-- **Graded `Ind_{β,mαᵢ} P(j) ≅ P(j iᵐ)`.** For homogeneous parameters and a sequence `j` of
-content `β`, graded cyclotomic induction along `mαᵢ` sends the graded projective `R^Λ(β)e(j)` to
-the graded projective `R^Λ(β + mαᵢ)e(j iᵐ)`, with no shift. For `m = 1` this is the graded
-`Fᵢ(R^Λ(β)e(j)) ≅ R^Λ(β + αᵢ)e(j i)`, the step `[R^Λ(β + αᵢ)e(j i)] = [Fᵢ][R^Λ(β)e(j)]` on
-classes of projectives. -/
+/-- *Graded $`\operatorname{Ind}_{\beta,m\alpha_i} P(j) \cong P(j i^m)`.* For homogeneous parameters
+and a sequence {lean}`j` of content {lean}`β`, graded cyclotomic induction along $`m\alpha_i` sends
+the graded projective $`R^{\Lambda}(\beta)e(j)` to the graded projective
+$`R^{\Lambda}(\beta + m\alpha_i)e(j i^m)`, with no shift. For $`m = 1` this is the graded
+$`F_i(R^{\Lambda}(\beta)e(j)) \cong R^{\Lambda}(\beta + \alpha_i)e(j i)`, the step
+$`[R^{\Lambda}(\beta + \alpha_i)e(j i)] = [F_i][R^{\Lambda}(\beta)e(j)]` on classes of projectives.
+-/
 def gradedInductionSequenceIso [Fact P.IsHomogeneous] {j : Fin β.degree → I}
     (hj : content j = β) (i : I) (m : ℕ) :
     (gradedInductionFunctor.{u₁, u₂, max u₁ u₂} P Λ β (Finsupp.single i m)).obj
@@ -293,7 +312,8 @@ def gradedInductionSequenceIso [Fact P.IsHomogeneous] {j : Fin β.degree → I}
     (isIdempotentElem_compress_mkAlgHom_e β j) (compress_mkAlgHom_e_mem_contentGradedPiece P Λ β j)
     (val_contentInductionMap_single_compress_mkAlgHom_e hj i m)
 
-/-- Graded `Ind_{β,mαᵢ} P(j) ≅ P(j iᵐ)` sends `b ⊗ x` to `b` times the image of `x`. -/
+/-- Graded $`\operatorname{Ind}_{\beta,m\alpha_i} P(j) \cong P(j i^m)` sends $`b \otimes x` to
+{lean}`b` times the image of {lean}`x`. -/
 @[simp]
 theorem coe_gradedInductionSequenceIso_hom_hom_tmul [Fact P.IsHomogeneous]
     {j : Fin β.degree → I} (hj : content j = β) (i : I) (m : ℕ)
@@ -310,9 +330,9 @@ theorem coe_gradedInductionSequenceIso_hom_hom_tmul [Fact P.IsHomogeneous]
         (Finsupp.single i m) x.val).val :=
   IsIdempotentElem.coe_gradedInductionSpanSingletonIso_hom_tmul _ _ _ _ _ _ _ b x
 
-/-- Graded `Ind_{β,mαᵢ} P(j) ≅ P(j iᵐ)` sends `b ⊗ e(j)` to `b e(j iᵐ)`. Its priority is above
-that of `coe_gradedInductionSequenceIso_hom_hom_tmul`, so `simp` evaluates the generator all the
-way to `b e(j iᵐ)`. -/
+/-- Graded $`\operatorname{Ind}_{\beta,m\alpha_i} P(j) \cong P(j i^m)` sends $`b \otimes e(j)` to
+$`b e(j i^m)`. Its priority is above that of {name}`coe_gradedInductionSequenceIso_hom_hom_tmul`, so
+{tactic}`simp` evaluates the generator all the way to $`b e(j i^m)`. -/
 @[simp high]
 theorem coe_gradedInductionSequenceIso_hom_hom_tmul_spanSingletonGenerator [Fact P.IsHomogeneous]
     {j : Fin β.degree → I} (hj : content j = β) (i : I) (m : ℕ)
@@ -328,7 +348,8 @@ theorem coe_gradedInductionSequenceIso_hom_hom_tmul_spanSingletonGenerator [Fact
   rw [coe_gradedInductionSequenceIso_hom_hom_tmul, coe_spanSingletonGenerator]
   exact congrArg (b * ·) (val_contentInductionMap_single_compress_mkAlgHom_e hj i m)
 
-/-- The inverse of graded `Ind_{β,mαᵢ} P(j) ≅ P(j iᵐ)` sends `y` to `y ⊗ e(j)`. -/
+/-- The inverse of graded $`\operatorname{Ind}_{\beta,m\alpha_i} P(j) \cong P(j i^m)` sends
+{name}`y` to $`y \otimes e(j)`. -/
 @[simp]
 theorem gradedInductionSequenceIso_inv_hom_apply [Fact P.IsHomogeneous]
     {j : Fin β.degree → I} (hj : content j = β) (i : I) (m : ℕ)

@@ -11,44 +11,51 @@ public import TauCeti.GroupTheory.Perm.Coxeter
 public import Mathlib.RingTheory.FilteredAlgebra.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening in quiver Hecke algebras
 
-The crossing filtration `QuiverHeckeAlgebra.crossingFiltration P n` of the finite-colour quiver
-Hecke algebra has as its `m`-th piece the span of the products of generator words with at most
-`m` crossings: sequence idempotents and dots have degree zero and crossings degree one. It is a
+The crossing filtration {forward}`TauCeti.KLR.QuiverHeckeAlgebra.crossingFiltration` of $`P` and
+$`n` of the finite-colour quiver Hecke algebra has as its $`m`-th piece the span of the products of
+generator words with at most
+$`m` crossings: sequence idempotents and dots have degree zero and crossings degree one. It is a
 ring filtration, and every element lies in some piece.
 
-The main result is straightening. Fix a reduced expression `ω w` for each permutation `w`.
-Then the `m`-th piece of the crossing filtration is spanned by the elements
-`ψ_(ω w) y^a e(i)` with `ℓ(w) ≤ m`, where `y^a` is the dot monomial with the dots in increasing
-strand order (`QuiverHeckeAlgebra.crossingFiltration_eq_span`). In particular these elements span
-the whole algebra (`QuiverHeckeAlgebra.span_psi_mul_monomial_mul_e_eq_top`). This is the spanning
-half of the quiver Hecke basis theorem, over every commutative ring and for all parameters.
-As a consequence, a surjective image of the quiver Hecke algebra is a finite module over the
-coefficient ring once the images of the dots generate a module-finite subalgebra
-(`QuiverHeckeAlgebra.finite_of_surjective_of_finite_adjoin_y`); since the dots commute, this
-holds once the image of each dot is integral (`QuiverHeckeAlgebra.finite_adjoin_range_comp_y`).
+The main result is straightening. Fix a reduced expression $`\omega w` for each permutation $`w`.
+Then the $`m`-th piece of the crossing filtration is spanned by the elements
+$`\psi_{\omega w} y^a e(i)` with $`\mathcal{l}(w) \le m`, where $`y^a` is the dot monomial with the
+dots in increasing strand order
+({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.crossingFiltration_eq_span)}`QuiverHeckeAlgebra.crossingFiltration_eq_span`).
+In particular these elements span the whole algebra
+({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.span_psi_mul_monomial_mul_e_eq_top)}`QuiverHeckeAlgebra.span_psi_mul_monomial_mul_e_eq_top`).
+This is the spanning half of the quiver Hecke basis theorem, over every commutative ring and for all
+parameters. As a consequence, a surjective image of the quiver Hecke algebra is a finite module over
+the coefficient ring once the images of the dots generate a module-finite subalgebra
+({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.finite_of_surjective_of_finite_adjoin_y)}`QuiverHeckeAlgebra.finite_of_surjective_of_finite_adjoin_y`);
+since the dots commute, this holds once the image of each dot is integral
+({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.finite_adjoin_range_comp_y)}`QuiverHeckeAlgebra.finite_adjoin_range_comp_y`).
 For a single colour it recovers the nilHecke spanning theorem
-`TauCeti.NilHeckeAlgebra.span_range_dPerm`.
+{name (scope := "TauCeti.Algebra.NilHecke.Spanning")}`TauCeti.NilHeckeAlgebra.span_range_dPerm`.
 
 ## Implementation notes
 
 The argument works in the associated graded of the filtration by normal-form words, with all
-crossings to the left. Moving dots and idempotents to the right of crossings only creates terms
-with fewer crossings. In the associated graded the crossings square to zero and satisfy the
-braid relations exactly, since the quadratic and braid relations differ from these by terms
-with fewer crossings. The Coxeter straightening principle for filtered modules,
-`CoxeterSystem.prod_map_apply_mem_of_not_isReduced` and
-`CoxeterSystem.prod_map_apply_sub_prod_map_apply_mem_of_isReduced`, then shows that non-reduced
-crossing words have lower degree, and that two reduced expressions for the same permutation agree
-up to lower degree. No polynomial representation is used.
+crossings to the left. Moving dots and idempotents to the right of crossings only creates terms with
+fewer crossings. In the associated graded the crossings square to zero and satisfy the braid
+relations exactly, since the quadratic and braid relations differ from these by terms with fewer
+crossings. The Coxeter straightening principle for filtered modules,
+{name}`CoxeterSystem.prod_map_apply_mem_of_not_isReduced` and
+{name}`CoxeterSystem.prod_map_apply_sub_prod_map_apply_mem_of_isReduced`, then shows that
+non-reduced crossing words have lower degree, and that two reduced expressions for the same
+permutation agree up to lower degree. No polynomial representation is used.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -90,8 +97,8 @@ end Generator
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (n : ℕ)
 
-/-- The crossing filtration of the quiver Hecke algebra: its `m`-th piece is spanned by the
-products of generator words with at most `m` crossings. -/
+/-- The crossing filtration of the quiver Hecke algebra: its {lean}`m`-th piece is spanned by the
+products of generator words with at most {lean}`m` crossings. -/
 def crossingFiltration (m : ℕ) : Submodule k (QuiverHeckeAlgebra P n) :=
   Submodule.span k {a | ∃ l : List (Generator I n),
     (l.map Generator.crossingNumber).sum ≤ m ∧
@@ -238,8 +245,8 @@ theorem orderedProdEval_y_mem_crossingFiltration (p : MvPolynomial (Fin n) k) :
   orderedProdEval_mem_of_weight_le (crossingFiltration P n) crossingFiltration_mono (w := 0)
     (fun r => y_mem_crossingFiltration r) fun d _ => by simp [Finsupp.weight_apply]
 
-/-- A normal-form word `ψ_ω p(y) e(i)` lies in the piece of the crossing filtration given by
-the length of `ω`. -/
+/-- A normal-form word $`\psi_{\omega} p(y) e(i)` lies in the piece of the crossing filtration given
+by the length of {lean}`ω`. -/
 theorem psi_prod_mul_orderedProdEval_mul_e_mem_crossingFiltration (ω : List (Fin (n - 1)))
     (p : MvPolynomial (Fin n) k) (i : Fin n → I) :
     (ω.map (psi (P := P))).prod * orderedProdEval y p * e i ∈
@@ -250,8 +257,9 @@ theorem psi_prod_mul_orderedProdEval_mul_e_mem_crossingFiltration (ω : List (Fi
 
 /-! ### Normal-form words
 
-`normalSpan P n m` is spanned by the words `ψ_ω y^a e(i)` with at most `m` crossings, with every
-crossing to the left of the dots and the idempotent. -/
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.normalSpan)}`normalSpan` of $`P`, $`n` and $`m` is
+spanned by the words $`\psi_{\omega} y^a e(i)` with at most $`m` crossings, with every crossing to
+the left of the dots and the idempotent. -/
 
 variable (P n) in
 private def normalSpan (m : ℕ) : Submodule k (QuiverHeckeAlgebra P n) :=
@@ -387,7 +395,7 @@ private theorem braid_sub_mem_stabilizer {r s : Fin (n - 1)} (h : (r : ℕ) + 1 
 
 Left multiplication by the crossings raises the normal-form degree by one and satisfies the
 nilCoxeter relations up to lower degree, so the Coxeter straightening principle
-`CoxeterSystem.prod_map_apply_mem_of_not_isReduced` applies. -/
+{name}`CoxeterSystem.prod_map_apply_mem_of_not_isReduced` applies. -/
 
 private theorem prod_map_lmul_psi_apply (ω : List (Fin (n - 1))) (x : QuiverHeckeAlgebra P n) :
     (ω.map fun r => LinearMap.mulLeft k (psi (P := P) r)).prod x =
@@ -449,7 +457,7 @@ private theorem normalSpan_le_crossingFiltration (m : ℕ) :
   exact crossingFiltration_mono hω
     (psi_prod_mul_orderedProdEval_mul_e_mem_crossingFiltration ω _ i)
 
-/-- A non-reduced word of `m + 1` crossings lies in the `m`-th piece of the crossing
+/-- A non-reduced word of $`m + 1` crossings lies in the {lean}`m`-th piece of the crossing
 filtration. -/
 theorem psi_prod_mem_crossingFiltration_of_not_isReduced {ω : List (Fin (n - 1))}
     (hω : ¬(permCoxeterSystem n).IsReduced ω) {m : ℕ} (hm : ω.length = m + 1) :
@@ -458,7 +466,7 @@ theorem psi_prod_mem_crossingFiltration_of_not_isReduced {ω : List (Fin (n - 1)
   rw [mul_one, hm, Nat.add_sub_cancel] at h
   exact normalSpan_le_crossingFiltration m h
 
-/-- Two reduced words of `m + 1` crossings for the same permutation agree up to the `m`-th
+/-- Two reduced words of $`m + 1` crossings for the same permutation agree up to the {lean}`m`-th
 piece of the crossing filtration. -/
 theorem psi_prod_sub_psi_prod_mem_crossingFiltration_of_isReduced {ω ω' : List (Fin (n - 1))}
     (hω : (permCoxeterSystem n).IsReduced ω) (hω' : (permCoxeterSystem n).IsReduced ω')
@@ -470,7 +478,7 @@ theorem psi_prod_sub_psi_prod_mem_crossingFiltration_of_isReduced {ω ω' : List
   exact normalSpan_le_crossingFiltration m h
 
 variable (P) in
-/-- The span of the words `ψ_(ω w) y^a e(i)` with `ℓ(w) ≤ m`. -/
+/-- The span of the words $`\psi_{\omega w} y^a e(i)` with $`\mathcal{l}(w) \le m`. -/
 private def reducedSpan (ω : Equiv.Perm (Fin n) → List (Fin (n - 1))) (m : ℕ) :
     Submodule k (QuiverHeckeAlgebra P n) :=
   Submodule.span k {z | ∃ w : Equiv.Perm (Fin n), (permCoxeterSystem n).length w ≤ m ∧
@@ -534,8 +542,9 @@ private theorem crossingFiltration_le_normalSpan (m : ℕ) :
     | crossing r =>
       simpa [add_comm] using psi_mul_mem_normalSpan r (ih (by simp at hl ⊢; omega))
 
-/-- **Straightening.** For any choice of reduced expressions `ω w`, the `m`-th piece of the
-crossing filtration is spanned by the elements `ψ_(ω w) y^a e(i)` with `ℓ(w) ≤ m`. -/
+/-- *Straightening.* For any choice of reduced expressions $`\omega w`, the {lean}`m`-th piece of
+the crossing filtration is spanned by the elements $`\psi_{\omega w} y^a e(i)` with
+$`\mathcal{l}(w) \le m`. -/
 theorem crossingFiltration_eq_span (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))
     (hω : ∀ w, (permCoxeterSystem n).IsReduced (ω w))
     (hprod : ∀ w, (permCoxeterSystem n).wordProd (ω w) = w) (m : ℕ) :
@@ -550,8 +559,8 @@ theorem crossingFiltration_eq_span (ω : Equiv.Perm (Fin n) → List (Fin (n - 1
   rw [← hω w, hprod]
   exact hw
 
-/-- **Spanning.** For any choice of reduced expressions `ω w`, the elements
-`ψ_(ω w) y^a e(i)` span the quiver Hecke algebra over its coefficient ring. -/
+/-- *Spanning.* For any choice of reduced expressions $`\omega w`, the elements
+$`\psi_{\omega w} y^a e(i)` span the quiver Hecke algebra over its coefficient ring. -/
 theorem span_psi_mul_monomial_mul_e_eq_top (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))
     (hω : ∀ w, (permCoxeterSystem n).IsReduced (ω w))
     (hprod : ∀ w, (permCoxeterSystem n).wordProd (ω w) = w) :

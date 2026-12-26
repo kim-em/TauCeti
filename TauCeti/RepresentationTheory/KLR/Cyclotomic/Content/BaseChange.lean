@@ -8,26 +8,32 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Basic
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.BaseChange
 public import TauCeti.RepresentationTheory.KLR.Content.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of fixed-content cyclotomic quotients
 
-For finite colour sets, the comparison `k' ⊗[k] R^Λ(ν; P) ≃ₐ[k'] R^Λ(ν; P')` follows from
-scalar extension of the all-sequence cyclotomic algebra and of idempotent corners. It commutes
-with the quotient map from `R(ν)` and allows finite generation, projectivity and freeness of an
-individual cyclotomic block to pass to every coefficient specialization. All commutative coefficient
-rings and parameter families are allowed; neither flatness nor homogeneity is required.
+For finite colour sets, the comparison
+$`k' \otimes_k R^\Lambda(\nu; P) \simeq_{k'\text{-alg}} R^\Lambda(\nu; P')` follows from scalar
+extension of the all-sequence cyclotomic algebra and of idempotent corners. It commutes with the
+quotient map from $`R(\nu)` and allows finite generation, projectivity and freeness of an individual
+cyclotomic block to pass to every coefficient specialization. All commutative coefficient rings and
+parameter families are allowed; neither flatness nor homogeneity is required.
 
-Along a surjective coefficient map, `contentQuotientKerEquiv` identifies the specialized block
-with the original block modulo the coefficient kernel times that block. Its representative
-formula agrees with ambient coefficient change. The construction follows the ambient
-`CyclotomicQuiverHeckeAlgebra.quotientKerEquiv`.
+Along a surjective coefficient map,
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentQuotientKerEquiv)}`contentQuotientKerEquiv`
+identifies the specialized block with the original block modulo the coefficient kernel times that
+block. Its representative formula agrees with ambient coefficient change. The construction follows
+the ambient
+{name (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.quotientKerEquiv)}`CyclotomicQuiverHeckeAlgebra.quotientKerEquiv`.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for the cyclotomic quotients.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the presentation
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the presentation
   and change of coefficients.
 -/
 
@@ -46,7 +52,7 @@ variable {I k k' : Type*} [Fintype I] [DecidableEq I] [CommRing k] [CommRing k']
 
 variable [Algebra k k'] (hP : P.map (algebraMap k k') = P')
 
-/-- Scalar extension commutes with the fixed-content cyclotomic quotient `R^Λ(ν)` for
+/-- Scalar extension commutes with the fixed-content cyclotomic quotient $`R^{\Lambda}(\nu)` for
 finite colour sets. -/
 def contentBaseChangeAlgEquiv (ν : I →₀ ℕ) :
     k' ⊗[k] (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := n) (Λ := Λ) ν).Corner
@@ -104,7 +110,7 @@ theorem contentBaseChangeAlgEquiv_tmul_compress (ν : I →₀ ℕ) (a : k')
     IsIdempotentElem.compress_smul]
 
 /-- The inverse comparison sends the compression of the coefficient image of a cyclotomic
-element `z` to one tensored with the compression of `z`. -/
+element {lean}`z` to one tensored with the compression of {lean}`z`. -/
 @[simp 1100]
 theorem contentBaseChangeAlgEquiv_symm_compress_map (ν : I →₀ ℕ)
     (z : CyclotomicQuiverHeckeAlgebra P n Λ) :

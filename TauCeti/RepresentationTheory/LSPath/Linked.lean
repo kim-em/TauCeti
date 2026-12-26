@@ -9,56 +9,62 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.IntervalBondGcd
 public import TauCeti.RepresentationTheory.LSPath.Basic
 
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lakshmibai–Seshadri paths from linked lists of directions
 
-A Lakshmibai–Seshadri path of shape `λ` (`TauCeti.LSPath`) is recorded by strictly decreasing
-directions `τ₀ > ⋯ > τ_l` in `W / W_λ` and break times `0 = a₀ < ⋯ < a_{l+1} = 1`, linked at each
-internal break `a` by an `a`-chain. Operations on paths, such as Littelmann's root operators,
-naturally produce lists of directions with durations in which a direction may repeat, or a segment
-may have duration `0`. This file packages such lists.
+A Lakshmibai–Seshadri path of shape $`\lambda` ({name}`TauCeti.LSPath`) is recorded by strictly
+decreasing directions $`\tau_0 > \cdots > \tau_l` in $`W / W_\lambda` and break times
+$`0 = a_0 < \cdots < a_{l+1} = 1`, linked at each internal break $`a` by an $`a`-chain. Operations
+on paths, such as Littelmann's root operators, naturally produce lists of directions with durations
+in which a direction may repeat, or a segment may have duration $`0`. This file packages such lists.
 
-A list `[(τ₀, d₀), …, (τ_l, d_l)]` of Weyl group elements with durations is *linked*, starting at
-time `t` (`TauCeti.LSPath.Linked`), when consecutive directions are joined by an `a`-chain at
-each break `a = t + d₀ + ⋯ + d_k`; repeated consecutive directions are joined by the chain of
-length `0`. The directions and durations of an LS path form a linked list starting at time `0`
-(`TauCeti.LSPath.linked_dirDurations`). Conversely, a linked list of minimal coset
-representatives with nonnegative durations adding up to `1` defines an LS path
-(`TauCeti.LSPath.ofLinked`): dropping the entries of duration `0` and merging consecutive entries
-with the same direction keeps the list linked, since the chains at a dropped entry are
+A list $`[(\tau_0, d_0), \ldots, (\tau_l, d_l)]` of Weyl group elements with durations is _linked_,
+starting at time $`t` ({forward}`TauCeti.LSPath.Linked`), when consecutive directions are joined by
+an $`a`-chain at each break $`a = t + d_0 + \cdots + d_k`; repeated consecutive directions are
+joined by the chain of length $`0`. The directions and durations of an LS path form a linked list
+starting at time $`0` ({forward}`TauCeti.LSPath.linked_dirDurations`). Conversely, a linked list of
+minimal coset representatives with nonnegative durations adding up to $`1` defines an LS path
+({forward}`TauCeti.LSPath.ofLinked`): dropping the entries of duration $`0` and merging consecutive
+entries with the same direction keeps the list linked, since the chains at a dropped entry are
 concatenated, and it does not change the piecewise-linear path that the list presents
-(`TauCeti.LSPath.toPLPath_ofLinked`).
+({forward}`TauCeti.LSPath.toPLPath_ofLinked`).
 
 ## Main definitions
 
-* `TauCeti.LSPath.Linked`: the chain condition on a list of directions with durations.
-* `TauCeti.LSPath.dirDurations`: the directions of an LS path with the durations of its segments.
-* `TauCeti.LSPath.ofLinked`: the LS path presented by a linked list.
+* {forward}`TauCeti.LSPath.Linked`: the chain condition on a list of directions with durations.
+* {forward}`TauCeti.LSPath.dirDurations`: the directions of an LS path with the durations of its
+  segments.
+* {forward}`TauCeti.LSPath.ofLinked`: the LS path presented by a linked list.
 
 ## Main results
 
-* `TauCeti.LSPath.linked_iff_getElem`: a list is linked exactly when each of its breaks carries an
-  `a`-chain at the total duration before it.
-* `TauCeti.LSPath.linked_ofFn_iff_den_dvd`: **the integral break test**, a Bruhat chain of
+* {forward}`TauCeti.LSPath.linked_iff_getElem`: a list is linked exactly when each of its breaks
+  carries an $`a`-chain at the total duration before it.
+* {forward}`TauCeti.LSPath.linked_ofFn_iff_den_dvd`: *the integral break test*, a Bruhat chain of
   minimal coset representatives with durations is linked exactly when the denominator of each
   break divides the interval bond gcd of its two directions.
-* `TauCeti.LSPath.Linked.split`: subdividing an entry keeps a list linked.
-* `TauCeti.LSPath.Linked.subdivide`: subdividing an entry at a fraction of its duration keeps a
-  list linked and its directions minimal coset representatives.
-* `TauCeti.LSPath.Linked.exists_sum_take_sub_mul_eq_intCast`: along a linked list, the height at a
-  break `a` before the direction `τ` differs from `a ⟨τ λ, -⟩` by an integer.
-* `TauCeti.LSPath.linked_dirDurations` and `TauCeti.LSPath.map_snd_timed`: the directions and
-  durations of an LS path form a linked list presenting its path.
-* `TauCeti.LSPath.toPLPath_ofLinked`: **the LS path of a linked list presents the path of the
-  list**.
-* `TauCeti.LSPath.dirDurations_ofLinked` and `TauCeti.LSPath.ofLinked_dirDurations`: on lists with
-  positive durations and distinct consecutive directions, `TauCeti.LSPath.ofLinked` inverts
-  `TauCeti.LSPath.dirDurations`.
+* {forward}`TauCeti.LSPath.Linked.split`: subdividing an entry keeps a list linked.
+* {forward}`TauCeti.LSPath.Linked.subdivide`: subdividing an entry at a fraction of its duration
+  keeps a list linked and its directions minimal coset representatives.
+* {forward}`TauCeti.LSPath.Linked.exists_sum_take_sub_mul_eq_intCast`: along a linked list, the
+  height at a break $`a` before the direction $`\tau` differs from
+  $`a \langle \tau \lambda, - \rangle` by an integer.
+* {forward}`TauCeti.LSPath.linked_dirDurations` and {forward}`TauCeti.LSPath.map_snd_timed`: the
+  directions and durations of an LS path form a linked list presenting its path.
+* {forward}`TauCeti.LSPath.toPLPath_ofLinked`: *the LS path of a linked list presents the path of
+  the list*.
+* {forward}`TauCeti.LSPath.dirDurations_ofLinked` and
+  {forward}`TauCeti.LSPath.ofLinked_dirDurations`: on lists with positive durations and distinct
+  consecutive directions, {forward}`TauCeti.LSPath.ofLinked` inverts
+  {forward}`TauCeti.LSPath.dirDurations`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Section 4.
 -/
 
@@ -76,14 +82,14 @@ variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N]
 section Merge
 
 open scoped Classical in
-/-- Prepend an entry to a list of directions with durations, dropping it if its duration is `0` and
+/-- Prepend an entry to a list of directions with durations, dropping it if its duration is $`0` and
 merging it into the first entry if they have the same direction. -/
 private noncomputable def consMergeDir (p : P.weylGroup × ℚ) :
     List (P.weylGroup × ℚ) → List (P.weylGroup × ℚ)
   | [] => if p.2 = 0 then [] else [p]
   | q :: l => if p.2 = 0 then q :: l else if p.1 = q.1 then (p.1, p.2 + q.2) :: l else p :: q :: l
 
-/-- Drop the entries of duration `0` and merge consecutive entries with the same direction. -/
+/-- Drop the entries of duration $`0` and merge consecutive entries with the same direction. -/
 private noncomputable def mergeDirs (l : List (P.weylGroup × ℚ)) : List (P.weylGroup × ℚ) :=
   l.foldr consMergeDir []
 
@@ -226,11 +232,12 @@ variable [Finite ι] [P.IsReduced]
 /-! ### Linked lists of directions -/
 
 variable (P b lam) in
-/-- A list `[(τ₀, d₀), …, (τ_l, d_l)]` of Weyl group elements with durations is **linked**,
-starting at time `t`, when for each break, at time `a = t + d₀ + ⋯ + d_k`, some saturated chain of
-`W / W_λ` from `τ_k` down to `τ_{k+1}` is an `a`-chain. Consecutive directions may coincide, joined
-by the chain of length `0`. These are the conditions on the directions and breaks of a
-Lakshmibai–Seshadri path (`TauCeti.LSPath`), before merging repeated directions. -/
+/-- A list $`[(\tau_0, d_0), \ldots, (\tau_l, d_l)]` of Weyl group elements with durations is
+*linked*, starting at time $`t`, when for each break, at time $`a = t + d_0 + \cdots + d_k`, some
+saturated chain of $`W / W_\lambda` from $`\tau_k` down to $`\tau_{k+1}` is an $`a`-chain.
+Consecutive directions may coincide, joined by the chain of length $`0`. These are the conditions on
+the directions and breaks of a Lakshmibai–Seshadri path ({name}`TauCeti.LSPath`), before merging
+repeated directions. -/
 def Linked : ℚ → List (P.weylGroup × ℚ) → Prop
   | _, [] => True
   | _, [_] => True
@@ -253,8 +260,8 @@ theorem linked_cons_cons {t : ℚ} {p q : P.weylGroup × ℚ} {l : List (P.weylG
       Linked P b lam (t + p.2) (q :: l) :=
   Iff.rfl
 
-/-- A list `p :: l` is linked when `p` is joined to the first entry of `l` and `l` is linked from
-the end of `p`. -/
+/-- A list $`p :: l` is linked when {lean}`p` is joined to the first entry of {lean}`l` and
+{lean}`l` is linked from the end of {lean}`p`. -/
 theorem linked_cons_iff {t : ℚ} {p : P.weylGroup × ℚ} {l : List (P.weylGroup × ℚ)} :
     Linked P b lam t (p :: l) ↔
       (∀ q ∈ l.head?, ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam),
@@ -263,7 +270,7 @@ theorem linked_cons_iff {t : ℚ} {p : P.weylGroup × ℚ} {l : List (P.weylGrou
   cases l <;> simp
 
 /-- A list is linked exactly when each break, at the total duration before it, is joined by an
-`a`-chain. -/
+$`a`-chain. -/
 theorem linked_iff_getElem {t : ℚ} {l : List (P.weylGroup × ℚ)} :
     Linked P b lam t l ↔ ∀ k (hk : k + 1 < l.length),
       ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam),
@@ -289,9 +296,12 @@ theorem linked_iff_getElem {t : ℚ} {l : List (P.weylGroup × ℚ)} :
           simpa using h 0 (by simp)
         · simpa [add_assoc] using h (k + 1) (by simpa using hk)
 
-/-- **Linked chains.** For a dominant shape, minimal coset representatives `τ₀ ≥ τ₁ ≥ ⋯ ≥ τ_s` and
-durations `d`, the list `[(τ₀, d₀), …, (τ_s, d_s)]` is linked from time `0` exactly when each break
-`a_{j+1} = d₀ + ⋯ + d_j` has denominator dividing the interval bond gcd `d_λ(τ_j, τ_{j+1})`. -/
+/-- *Linked chains.* For a dominant shape, minimal coset representatives
+$`\tau_0 \ge \tau_1 \ge \cdots \ge \tau_s` and durations {lean}`d`, the list
+$`[(\tau_0, d_0), \ldots, (\tau_s, d_s)]` is linked from time $`0` exactly when each break
+$`a_{j+1} = d_0 + \cdots + d_j` has denominator dividing the interval bond gcd
+$`d_\lambda(\tau_j, \tau_{j+1})`.
+-/
 theorem linked_ofFn_iff_den_dvd (hlam : lam ∈ dominantChamber P b) {s : ℕ}
     {τ : Fin (s + 1) → P.weylGroup}
     (hmin : ∀ j, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) (τ j))
@@ -320,8 +330,8 @@ theorem linked_ofFn_iff_den_dvd (hlam : lam ∈ dominantChamber P b) {s : ℕ}
     · simp only [List.getElem_ofFn]
       exact hlast
 
-/-- Splitting an entry `(w, d₁ + d₂)` of a linked list into two consecutive entries `(w, d₁)` and
-`(w, d₂)` keeps it linked. -/
+/-- Splitting an entry $`(w, d_1 + d_2)` of a linked list into two consecutive entries $`(w, d_1)`
+and $`(w, d_2)` keeps it linked. -/
 theorem Linked.split {t : ℚ} {l₁ l₂ : List (P.weylGroup × ℚ)} {w : P.weylGroup} {d₁ d₂ : ℚ}
     (hw : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w)
     (h : Linked P b lam t (l₁ ++ (w, d₁ + d₂) :: l₂)) :
@@ -337,8 +347,9 @@ theorem Linked.split {t : ℚ} {l₁ l₂ : List (P.weylGroup × ℚ)} {w : P.we
     refine ⟨?_, ih h.2⟩
     cases l₁ <;> simpa using h.1
 
-/-- Subdividing an entry `(τ, d)` of a linked list of minimal coset representatives at the fraction
-`θ` of its duration keeps the list linked, and its directions are minimal coset representatives. -/
+/-- Subdividing an entry $`(\tau, d)` of a linked list of minimal coset representatives at the
+fraction {lean}`θ` of its duration keeps the list linked, and its directions are minimal coset
+representatives. -/
 theorem Linked.subdivide {t : ℚ} {l : List (P.weylGroup × ℚ)} (hl : Linked P b lam t l)
     (hlmin : ∀ p ∈ l, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) p.1)
     {j₁ : ℕ} (hj₁ : j₁ < l.length) {τ : P.weylGroup} {d : ℚ} (hτd : l[j₁] = (τ, d)) (θ : ℚ) :
@@ -360,10 +371,11 @@ theorem Linked.subdivide {t : ℚ} {l : List (P.weylGroup × ℚ)} (hl : Linked 
     · exact hτmin
     · exact hlmin p (List.mem_of_mem_drop hp)
 
-/-- **Heights at breaks, up to integers.** Along a linked list starting at time `0`, the height
-`∑_{m < j} d_m g(τ_m λ)` at the `j`-th break differs by an integer from `a_j g(τ_j λ)`, where
-`a_j = ∑_{m < j} d_m`, for every integral linear form `g`. This is
-`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain` for the break times of the list. -/
+/-- *Heights at breaks, up to integers.* Along a linked list starting at time $`0`, the height
+$`\sum_{m < j} d_m g(\tau_m \lambda)` at the {lean}`j`-th break differs by an integer from
+$`a_j g(\tau_j \lambda)`, where $`a_j = \sum_{m < j} d_m`, for every integral linear form {lean}`g`.
+This is {name}`TauCeti.exists_sum_sub_mul_eq_intCast_of_isAChain` for the break times of the list.
+-/
 theorem Linked.exists_sum_take_sub_mul_eq_intCast
     (hlam : lam ∈ dominantChamber P b) {l : List (P.weylGroup × ℚ)} (hl : Linked P b lam 0 l)
     (g : Module.Dual ℤ M) {j : ℕ} (hj : j < l.length) :
@@ -396,8 +408,8 @@ theorem Linked.exists_sum_take_sub_mul_eq_intCast
   rw [Finset.sum_range_succ, ← hhgt j hj.le, hτl j hj, ht_succ j hj] at hz
   exact ⟨z, by linear_combination hz⟩
 
-/-- Along a linked list starting at time `0`, if the height at the `j`-th break lies strictly
-between two consecutive integers, then `a_j g(τ_j λ)` is not an integer. -/
+/-- Along a linked list starting at time $`0`, if the height at the {lean}`j`-th break lies strictly
+between two consecutive integers, then $`a_j g(\tau_j \lambda)` is not an integer. -/
 theorem Linked.not_exists_sum_take_mul_eq_intCast
     (hlam : lam ∈ dominantChamber P b) {l : List (P.weylGroup × ℚ)} (hl : Linked P b lam 0 l)
     (g : Module.Dual ℤ M) {j : ℕ} (hj : j < l.length) {z : ℤ}
@@ -412,8 +424,9 @@ theorem Linked.not_exists_sum_take_mul_eq_intCast
   have h₂' : m' + m < z + 1 := by exact_mod_cast h₂
   omega
 
-/-- Along a linked list starting at time `0`, if the height reaches an integer after the fraction
-`θ` of the `j`-th segment, then `(a_j + θ d_j) g(τ_j λ)` is an integer. -/
+/-- Along a linked list starting at time $`0`, if the height reaches an integer after the fraction
+{lean}`θ` of the {lean}`j`-th segment, then $`(a_j + \theta d_j) g(\tau_j \lambda)` is an integer.
+-/
 theorem Linked.exists_sum_take_add_mul_mul_eq_intCast
     (hlam : lam ∈ dominantChamber P b) {l : List (P.weylGroup × ℚ)} (hl : Linked P b lam 0 l)
     (g : Module.Dual ℤ M) {j : ℕ} (hj : j < l.length) (θ : ℚ) {z : ℤ}
@@ -425,8 +438,8 @@ theorem Linked.exists_sum_take_add_mul_mul_eq_intCast
 
 /-! ### Merging linked lists -/
 
-/-- If `x` is joined to the first entry of a linked list, then also to the first entry after
-merging: dropped entries of duration `0` sit at the same break, and their chains are
+/-- If {lean}`x` is joined to the first entry of a linked list, then also to the first entry after
+merging: dropped entries of duration $`0` sit at the same break, and their chains are
 concatenated. -/
 private theorem exists_isAChain_head?_mergeDirs {T : ℚ} {l : List (P.weylGroup × ℚ)}
     (hl : Linked P b lam T l) {x : P.weylGroup}
@@ -478,7 +491,7 @@ private theorem Linked.mergeDirs {t : ℚ} {l : List (P.weylGroup × ℚ)} (hl :
 /-! ### Lakshmibai–Seshadri paths from linked lists -/
 
 /-- The directions of an LS path with the durations of their segments,
-`[(τ₀, a₁ - a₀), …, (τ_l, a_{l+1} - a_l)]`. -/
+$`[(\tau_0, a_1 - a_0), \ldots, (\tau_l, a_{l+1} - a_l)]`. -/
 def dirDurations (π : LSPath P b lam) : List (P.weylGroup × ℚ) :=
   List.ofFn fun j ↦ ((π.dir j).val, π.duration j)
 
@@ -505,7 +518,8 @@ theorem pos_of_mem_dirDurations (π : LSPath P b lam) {p : P.weylGroup × ℚ}
   obtain ⟨j, rfl⟩ := List.mem_ofFn.mp hp
   exact π.duration_pos j
 
-/-- The total duration of the first `k` segments of an LS path is its `k`-th break time `a_k`. -/
+/-- The total duration of the first {lean}`k` segments of an LS path is its {lean}`k`-th break time
+$`a_k`. -/
 theorem sum_map_snd_take_dirDurations (π : LSPath P b lam) (k : ℕ) (hk : k < π.length + 2) :
     ((π.dirDurations.take k).map Prod.snd).sum = π.time ⟨k, hk⟩ := by
   induction k with
@@ -515,13 +529,13 @@ theorem sum_map_snd_take_dirDurations (π : LSPath P b lam) (k : ℕ) (hk : k < 
       ih (by omega)]
     simp [duration_def]
 
-/-- The durations of the segments of an LS path add up to `1`. -/
+/-- The durations of the segments of an LS path add up to $`1`. -/
 @[simp]
 theorem sum_map_snd_dirDurations (π : LSPath P b lam) : (π.dirDurations.map Prod.snd).sum = 1 := by
   simp only [dirDurations, List.map_ofFn, Function.comp_def, List.sum_ofFn]
   exact π.sum_duration
 
-/-- The directions and durations of an LS path form a linked list starting at time `0`. -/
+/-- The directions and durations of an LS path form a linked list starting at time $`0`. -/
 theorem linked_dirDurations (π : LSPath P b lam) : Linked P b lam 0 π.dirDurations := by
   refine linked_iff_getElem.mpr fun k hk ↦ ?_
   obtain ⟨C, hhead, hlast, hC⟩ := π.exists_isAChain ⟨k, by simpa using hk⟩
@@ -542,9 +556,9 @@ theorem map_snd_timed (π : LSPath P b lam) (f : M →+ V) :
   simp [timed_def, dirDurations, List.map_ofFn, Function.comp_def]
 
 omit [Finite ι] [P.IsReduced] in
-/-- For a form `F` inducing an integral linear form `g` through `f`, the height under `F` after
-the first `k` segments presented by a list of directions and durations is the rational height
-`∑_{m < k} d_m g(τ_m λ)`. -/
+/-- For a form {lean}`F` inducing an integral linear form {lean}`g` through {lean}`f`, the height
+under {lean}`F` after the first {lean}`k` segments presented by a list of directions and durations
+is the rational height $`\sum_{m < k} d_m g(\tau_m \lambda)`. -/
 theorem apply_sum_take_map_smul (l : List (P.weylGroup × ℚ)) (f : M →+ V) (F : Module.Dual 𝕜 V)
     (g : Module.Dual ℤ M) (hF : ∀ m, F (f m) = (g m : 𝕜)) (k : ℕ) :
     F ((l.map fun p ↦ (p.2 : 𝕜) • f (p.1 • lam)).take k).sum =
@@ -554,10 +568,11 @@ theorem apply_sum_take_map_smul (l : List (P.weylGroup × ℚ)) (f : M →+ V) (
   refine List.map_congr_left fun p _ ↦ ?_
   simp [hF]
 
-/-- The LS path presented by a linked list `[(τ₀, d₀), …, (τ_l, d_l)]`, starting at time `0`, of
-minimal coset representatives with nonnegative durations adding up to `1`. Its directions are
-those of the list, with the entries of duration `0` dropped and consecutive repeated directions
-merged; it presents the same piecewise-linear path (`TauCeti.LSPath.toPLPath_ofLinked`). -/
+/-- The LS path presented by a linked list $`[(\tau_0, d_0), \ldots, (\tau_l, d_l)]`, starting at
+time $`0`, of minimal coset representatives with nonnegative durations adding up to $`1`. Its
+directions are those of the list, with the entries of duration $`0` dropped and consecutive repeated
+directions merged; it presents the same piecewise-linear path
+({forward}`TauCeti.LSPath.toPLPath_ofLinked`). -/
 noncomputable def ofLinked (l : List (P.weylGroup × ℚ))
     (hmin : ∀ p ∈ l, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) p.1)
     (hnonneg : ∀ p ∈ l, 0 ≤ p.2) (hsum : (l.map Prod.snd).sum = 1) (hl : Linked P b lam 0 l) :
@@ -605,7 +620,8 @@ private theorem dir_ofLinked (l : List (P.weylGroup × ℚ))
       ((mergeDirs l)[j.val]'(by rw [← length_ofLinked l hmin hnonneg hsum hl]; exact j.isLt)).1 :=
   rfl
 
-/-- The directions and durations of `TauCeti.LSPath.ofLinked l` are those of `l` after merging. -/
+/-- The directions and durations of {lean}`TauCeti.LSPath.ofLinked l` are those of {lean}`l` after
+merging. -/
 private theorem dirDurations_ofLinked_eq_mergeDirs (l : List (P.weylGroup × ℚ))
     (hmin : ∀ p ∈ l, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) p.1)
     (hnonneg : ∀ p ∈ l, 0 ≤ p.2) (hsum : (l.map Prod.snd).sum = 1) (hl : Linked P b lam 0 l) :
@@ -652,7 +668,8 @@ theorem ofLinked_dirDurations (π : LSPath P b lam)
     (fun _ hp ↦ π.pos_of_mem_dirDurations hp) (List.isChain_iff_getElem.mpr fun k hk ↦ ?_))
   simpa using fun h ↦ π.dir_succ_ne ⟨k, by simpa using hk⟩ (Subtype.ext h.symm)
 
-/-- The path of `TauCeti.LSPath.ofLinked l` is presented by the segments `d • τ λ` of the list. -/
+/-- The path of {lean}`TauCeti.LSPath.ofLinked l` is presented by the segments
+$`d \cdot \tau \lambda` of the list. -/
 theorem toPLPath_ofLinked (f : M →+ V) (l : List (P.weylGroup × ℚ))
     (hmin : ∀ p ∈ l, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) p.1)
     (hnonneg : ∀ p ∈ l, 0 ≤ p.2) (hsum : (l.map Prod.snd).sum = 1) (hl : Linked P b lam 0 l) :

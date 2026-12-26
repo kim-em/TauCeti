@@ -18,10 +18,10 @@ set_option doc.verso true
 /-!
 # Low-degree cohomology of an amalgamated product
 
-Let `G = PushoutI φ` be the amalgamated product of a family of groups `G i` along homomorphisms
-`φ i : H →* G i` from a common base $`H` (Mathlib's {name}`Monoid.PushoutI`; no injectivity is
-assumed), and let $`A` be a $`k`-linear representation of $`G`. This file computes $`H^0(G, A)` and
-$`H^1(G, A)` from the factors and the base.
+Let $`G = \operatorname{PushoutI}(\varphi)` be the amalgamated product of a family of groups $`G_i`
+along homomorphisms $`\varphi_i \colon H \to G_i` from a common base $`H` (Mathlib's
+{name}`Monoid.PushoutI`; no injectivity is assumed), and let $`A` be a $`k`-linear representation of
+$`G`. This file computes $`H^0(G, A)` and $`H^1(G, A)` from the factors and the base.
 
 A one-cocycle on $`G` is the same as a family of one-cocycles on the factors and a one-cocycle on
 the base which agree on $`H`: such a family glues ({forward}`TauCeti.groupCohomology.pushoutILift`),
@@ -35,39 +35,43 @@ From the gluing we obtain the low-degree Mayer–Vietoris sequence of the amalga
 $$`0 → A^G → A^H × ∏_i A^{G_i} → ∏_i A^H → H¹(G, A) → H¹(H, A) × ∏_i H¹(G_i, A),`
 where the first map is the inclusion of invariants ({forward}`Representation.pushoutIRes₀`), the
 second sends $`(w, a)` to $`(a i - w)_i` ({forward}`Representation.pushoutIDiff₀`), the connecting
-map sends $`u` to the class of the cocycle that is $`g \mapsto g \cdot u i - u i` on `G i` and
+map sends $`u` to the class of the cocycle that is $`g \mapsto g \cdot u i - u i` on $`G_i` and
 vanishes on $`H` ({forward}`TauCeti.groupCohomology.pushoutIδ`), and the last map is restriction
 ({forward}`TauCeti.groupCohomology.pushoutIRes₁`). It is exact at every displayed term
 ({forward}`Representation.pushoutIRes₀_injective`,
 {forward}`Representation.exact_pushoutIRes₀_pushoutIDiff₀`,
 {forward}`TauCeti.groupCohomology.exact_pushoutIDiff₀_pushoutIδ`,
 {forward}`TauCeti.groupCohomology.exact_pushoutIδ_pushoutIRes₁`). This is the Mayer–Vietoris
-sequence of the tree of groups with a central vertex $`H` joined to a vertex `G i` for each $`i`,
-all edge groups being $`H`. For an amalgam `G₁ ∗_H G₂` of two groups, discarding the redundant
+sequence of the tree of groups with a central vertex $`H` joined to a vertex $`G_i` for each $`i`,
+all edge groups being $`H`. For an amalgam $`G_1 *_H G_2` of two groups, discarding the redundant
 vertex $`H` gives the classical sequence
 $`0 \to A^G \to A^{G_1} \times A^{G_2} \to A^H \to H^1(G, A) \to H^1(G_1, A) \times H^1(G_2, A)`,
-with middle map $`(a, b) \mapsto a - b`; its connecting map is `u ↦ pushoutIδ (u, 0)`.
+with middle map $`(a, b) \mapsto a - b`; its connecting map is
+$`u \mapsto \operatorname{pushoutI\delta}(u, 0)`.
 
 When there is at least one factor and $`H^1` of every factor vanishes, for instance for finite
-groups whose orders are invertible in $`k` (`groupCohomology.subsingleton_of_isUnit_natCard`), the
-restriction to the base, which factors through any `G i`, vanishes too, and the sequence computes
-$`H^1(G, A)` as the cokernel of {forward (full := Representation.pushoutIDiff₀)}`pushoutIDiff₀`.
-Over a field, with finitely many factors and $`A` finite-dimensional, this gives
-`dim H¹(G, A) + dim A^H + ∑ᵢ dim A^(G i) = |ι| dim A^H + dim A^G`
+groups whose orders are invertible in $`k`
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestriction")}`groupCohomology.subsingleton_of_isUnit_natCard`),
+the restriction to the base, which factors through any $`G_i`, vanishes too, and the sequence
+computes $`H^1(G, A)` as the cokernel of
+{forward (full := Representation.pushoutIDiff₀)}`pushoutIDiff₀`. Over a field, with finitely many
+factors and $`A` finite-dimensional, this gives
+$`\dim H^1(G, A) + \dim A^H + \sum_i \dim A^{G_i} = |\iota| \dim A^H + \dim A^G`
 ({forward}`TauCeti.groupCohomology.finrank_H1_pushoutI_add`). Transported along
-`SL(2, ℤ) ≅ ℤ/4 ∗_{ℤ/2} ℤ/6` (`TauCeti.ModularGroup.slAmalgamEquiv`), for a complex representation
-$`W` on which $`-1` acts trivially, so that $`W^H = W`, this is the formula
+$`\operatorname{SL}(2, \mathbb{Z}) \cong \mathbb{Z}/4 *_{\mathbb{Z}/2} \mathbb{Z}/6`
+({name (scope := "TauCeti.NumberTheory.Modular.Amalgam")}`TauCeti.ModularGroup.slAmalgamEquiv`), for
+a complex representation $`W` on which $`-1` acts trivially, so that $`W^H = W`, this is the formula
 $`\dim H^1(\operatorname{SL}(2, \mathbb{Z}), W) = \dim W - \dim W^{\mathbb{Z}/4} - \dim W^{\mathbb{Z}/6} + \dim W^{\operatorname{SL}(2, \mathbb{Z})}`
-(`TauCeti.ModularGroup.finrank_H1_add_of_ρ_neg_one_eq_one`).
+({name (scope := "TauCeti.NumberTheory.Modular.GroupCohomology")}`TauCeti.ModularGroup.finrank_H1_add_of_ρ_neg_one_eq_one`).
 
 ## References
 
 * J.-P. Serre, _Trees_, Springer, 1980, Chapter II, §2.8 (the cohomology exact sequence of an
   amalgam).
 * Formally: the affine action used to glue cocycles is the device by which
-  `Representation.presentedCocyclesEquiv`, of
-  {module -checked}`TauCeti.RepresentationTheory.Homological.GroupCohomology.PresentedGroup`, builds
-  cocycles on a presented group.
+  {name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.PresentedGroup")}`Representation.presentedCocyclesEquiv`,
+  of {module -checked}`TauCeti.RepresentationTheory.Homological.GroupCohomology.PresentedGroup`,
+  builds cocycles on a presented group.
 -/
 
 public noncomputable section
@@ -101,15 +105,15 @@ theorem invariants_comp_of_le_invariants_comp_base (i : ι) :
     invariants (ρ.comp (PushoutI.of (φ := φ) i)) ≤ invariants (ρ.comp (PushoutI.base φ)) :=
   fun v hv h ↦ by simpa [← PushoutI.of_apply_eq_base φ i h] using hv (φ i h)
 
-/-- The restriction of invariants `V^G → V^H × ∏ᵢ V^(G i)` of the Mayer–Vietoris sequence of the
-amalgamated product `G = PushoutI φ`. -/
+/-- The restriction of invariants $`V^G \to V^H \times \prod_i V^{G_i}` of the Mayer–Vietoris
+sequence of the amalgamated product $`G = \operatorname{PushoutI}(\varphi)`. -/
 def pushoutIRes₀ : ρ.invariants →ₗ[k] invariants (ρ.comp (PushoutI.base φ)) ×
     ∀ i, invariants (ρ.comp (PushoutI.of (φ := φ) i)) :=
   (Submodule.inclusion fun _ ↦ ((mem_invariants_pushoutI_iff ρ).1 · |>.1)).prod
     (LinearMap.pi fun i ↦ Submodule.inclusion fun _ ↦ ((mem_invariants_pushoutI_iff ρ).1 · |>.2 i))
 
-/-- The difference map $`(w, a) \mapsto (a i - w)_i`, `V^H × ∏ᵢ V^(G i) → ∏ᵢ V^H`, of the
-Mayer–Vietoris sequence of {lean}`PushoutI φ`. -/
+/-- The difference map $`(w, a) \mapsto (a i - w)_i`, $`V^H \times \prod_i V^{G_i} \to \prod_i V^H`,
+of the Mayer–Vietoris sequence of {lean}`PushoutI φ`. -/
 def pushoutIDiff₀ : invariants (ρ.comp (PushoutI.base φ)) ×
     (∀ i, invariants (ρ.comp (PushoutI.of (φ := φ) i))) →ₗ[k]
       ι → invariants (ρ.comp (PushoutI.base φ)) :=
@@ -137,8 +141,8 @@ variable (ρ)
 theorem pushoutIRes₀_injective : Function.Injective (pushoutIRes₀ ρ) := fun w w' h ↦
   Subtype.ext <| by simpa using congrArg (fun p ↦ (p.1 : V)) h
 
-/-- *Exactness at `V^H × ∏ᵢ V^(G i)`.* A pair $`(w, a)` has vanishing differences `a i - w`
-exactly when it is the restriction of a {lean}`PushoutI φ`-invariant vector. -/
+/-- *Exactness at $`V^H \times \prod_i V^{G_i}`.* A pair $`(w, a)` has vanishing differences
+$`a(i) - w` exactly when it is the restriction of a {lean}`PushoutI φ`-invariant vector. -/
 theorem exact_pushoutIRes₀_pushoutIDiff₀ : Function.Exact (pushoutIRes₀ ρ) (pushoutIDiff₀ ρ) := by
   intro p
   constructor
@@ -197,9 +201,9 @@ private theorem pushoutIPerm_apply (f : ∀ i, cocycles₁ (res (PushoutI.of (φ
     rw [map_mul, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, hy, hx, hx (pushoutIPerm f c hf y 0)]
     simp [add_assoc]
 
-/-- *Gluing one-cocycles on an amalgamated product.* One-cocycles `f i` on the factors `G i` and
-{lean}`c` on the base {lean}`H` of {lean}`PushoutI φ` which agree on {lean}`H`, `f i (φ i h) = c h`,
-are the restrictions of a one-cocycle on {lean}`PushoutI φ`
+/-- *Gluing one-cocycles on an amalgamated product.* One-cocycles $`f(i)` on the factors $`G_i` and
+{lean}`c` on the base {lean}`H` of {lean}`PushoutI φ` which agree on {lean}`H`,
+{lean}`∀ i h, f i (φ i h) = c h`, are the restrictions of a one-cocycle on {lean}`PushoutI φ`
 ({forward}`TauCeti.groupCohomology.pushoutILift_of`,
 {forward}`TauCeti.groupCohomology.pushoutILift_base`), which is unique by
 {forward}`TauCeti.groupCohomology.cocycles₁_ext_pushoutI`. -/
@@ -251,7 +255,7 @@ variable [CommRing k] {A : Rep.{u} k (PushoutI φ)}
 variable (A)
 
 /-- The one-cocycle on {lean}`PushoutI φ` attached to a family $`u` of {lean}`H`-invariant vectors:
-on the factor `G i` it is the coboundary $`g \mapsto g \cdot u i - u i`, and it vanishes on the
+on the factor $`G_i` it is the coboundary $`g \mapsto g \cdot u i - u i`, and it vanishes on the
 base. -/
 def pushoutIδCocycle :
     (ι → Representation.invariants (A.ρ.comp (PushoutI.base φ))) →ₗ[k] cocycles₁ A where
@@ -280,13 +284,14 @@ theorem pushoutIδCocycle_base (u : ι → Representation.invariants (A.ρ.comp 
     (h : H) : pushoutIδCocycle A u (PushoutI.base φ h) = 0 := by
   simp [pushoutIδCocycle]
 
-/-- The connecting map `∏ᵢ A^H → H¹(PushoutI φ, A)` of the Mayer–Vietoris sequence: the class of
-{name}`TauCeti.groupCohomology.pushoutIδCocycle`. -/
+/-- The connecting map $`\prod_i A^H \to H^1(\operatorname{PushoutI}(\varphi), A)` of the
+Mayer–Vietoris sequence: the class of {name}`TauCeti.groupCohomology.pushoutIδCocycle`. -/
 def pushoutIδ : (ι → Representation.invariants (A.ρ.comp (PushoutI.base φ))) →ₗ[k] H1 A :=
   (H1π A).hom ∘ₗ pushoutIδCocycle A
 
-/-- The restriction `H¹(PushoutI φ, A) → H¹(H, A) × ∏ᵢ H¹(G i, A)` of the Mayer–Vietoris
-sequence. -/
+/-- The restriction
+$`H^1(\operatorname{PushoutI}(\varphi), A) \to H^1(H, A) \times \prod_i H^1(G_i, A)` of the
+Mayer–Vietoris sequence. -/
 def pushoutIRes₁ : H1 A →ₗ[k] H1 (res (PushoutI.base φ) A) ×
     ∀ i, H1 (res (PushoutI.of (φ := φ) i) A) :=
   (map (PushoutI.base φ) (𝟙 _) 1).hom.prod
@@ -303,8 +308,9 @@ theorem pushoutIRes₁_apply (x : H1 A) :
       (map (PushoutI.base φ) (𝟙 _) 1 x, fun i ↦ map (PushoutI.of (φ := φ) i) (𝟙 _) 1 x) :=
   (rfl)
 
-/-- *Exactness at `∏ᵢ A^H`.* The connecting map kills a family $`u` exactly when it is a family of
-differences `a i - w` of an {lean}`H`-invariant $`w` and `G i`-invariant vectors `a i`. -/
+/-- *Exactness at $`\prod_i A^H`.* The connecting map kills a family $`u` exactly when it is a
+family of differences $`a(i) - w` of an {lean}`H`-invariant $`w` and $`G_i`-invariant vectors
+$`a(i)`. -/
 theorem exact_pushoutIDiff₀_pushoutIδ :
     Function.Exact (Representation.pushoutIDiff₀ A.ρ) (pushoutIδ A) := by
   intro u
@@ -329,8 +335,8 @@ theorem exact_pushoutIDiff₀_pushoutIδ :
         simp [hw]
     exact ⟨-w, by rw [hF, coe_d₀₁ToCocycles₁]⟩
 
-/-- *Exactness at `H¹(PushoutI φ, A)`.* A class restricts to zero on the base and on every
-factor exactly when it is in the image of the connecting map. -/
+/-- *Exactness at $`H^1(\operatorname{PushoutI}(\varphi), A)`.* A class restricts to zero on the
+base and on every factor exactly when it is in the image of the connecting map. -/
 theorem exact_pushoutIδ_pushoutIRes₁ : Function.Exact (pushoutIδ A) (pushoutIRes₁ A) := by
   intro x
   simp only [pushoutIRes₁, LinearMap.prod_apply, Function.prod_apply, Prod.ext_iff,
@@ -369,7 +375,8 @@ variable [Field k] {A : Rep.{u} k (PushoutI φ)}
 open Module in
 /-- *The dimension of $`H^1` of an amalgamated product.* Over a field, for a finite-dimensional
 representation {lean}`A` of {lean}`PushoutI φ` with a finite nonempty family of factors, if $`H^1`
-of every factor vanishes then `dim H¹(G, A) + dim A^H + ∑ᵢ dim A^(G i) = |ι| dim A^H + dim A^G`. -/
+of every factor vanishes then
+$`\dim H^1(G, A) + \dim A^H + \sum_i \dim A^{G_i} = |\iota| \dim A^H + \dim A^G`. -/
 theorem finrank_H1_pushoutI_add [Fintype ι] [Nonempty ι] [Module.Finite k A]
     (hG : ∀ i, Subsingleton (H1 (res (PushoutI.of (φ := φ) i) A))) :
     finrank k (H1 A) + finrank k (Representation.invariants (A.ρ.comp (PushoutI.base φ))) +

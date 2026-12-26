@@ -9,48 +9,55 @@ public import Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree
 public import TauCeti.RepresentationTheory.Coinvariants
 import Mathlib.CategoryTheory.Abelian.ShortExact
 import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group homology in low degrees
 
-Complements to Mathlib's `Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree`, which
-identifies `H₀(G, A)` with the coinvariants of `A`, and `H₁(G, A)` with `Gᵃᵇ ⊗ A` for trivial
-coefficients `A`.
+Complements to Mathlib's {module}`Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree`,
+which identifies $`H_0(G, A)` with the coinvariants of $`A`, and $`H_1(G, A)` with
+$`G^{\mathrm{ab}} \otimes A` for trivial coefficients $`A`.
 
-For trivial coefficients this file also reads off from that identification which `1`-chains are
-boundaries, and records that a `2`-cycle supported on the pairs `(1, g)` is a boundary. These are
+For trivial coefficients this file also reads off from that identification which $`1`-chains are
+boundaries, and records that a $`2`-cycle supported on the pairs $`(1, g)` is a boundary. These are
 chain-level inputs of the low-degree exact sequence of a central extension.
 
-It also records the `H₁` criterion for taking coinvariants to preserve a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0`. The general result for `G`-coinvariants follows from the degree-zero
-part of Mathlib's long exact homology sequence. The result for a normal subgroup `S` applies it
-to the restricted sequence and retains the quotient-group action.
+It also records the $`H_1` criterion for taking coinvariants to preserve a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0`. The general
+result for $`G`-coinvariants follows from the degree-zero part of Mathlib's long exact homology
+sequence. The result for a normal subgroup $`S` applies it to the restricted sequence and retains
+the quotient-group action.
 
 ## Main definitions
 
-* `TauCeti.groupHomology.H0IsoOfForallMemZpowers`: if `g` generates `G`, then `H₀(G, A)` is
-  `A / (ρ(g) - 𝟙) A`. Unlike Mathlib's `Rep.FiniteCyclicGroup.groupHomologyIso₀`, `G` need not be
-  finite.
+* {forward}`TauCeti.groupHomology.H0IsoOfForallMemZpowers`: if $`g` generates $`G`, then
+  $`H_0(G, A)` is $`A / (\rho(g) - 𝟙) A`. Unlike Mathlib's
+  {name (scope := "Mathlib.RepresentationTheory.Homological.GroupHomology.FiniteCyclic")}`Rep.FiniteCyclicGroup.groupHomologyIso₀`,
+  $`G` need not be finite.
 
 ## Main results
 
-* `TauCeti.groupHomology.H0π_eq_iff`: two elements of `A` have the same class in `H₀(G, A)`
-  exactly when their difference lies in the augmentation submodule
-  `Representation.Coinvariants.ker A.ρ`.
-* `TauCeti.groupHomology.H0π_comp_H0IsoOfForallMemZpowers_hom`: `H0IsoOfForallMemZpowers` sends
-  the class of `a` to the class of `a`.
-* `TauCeti.groupHomology.isZero_H1_of_forall_exists_zpow_eq`: if every element of `G` is an
-  `m`-th power and `m` kills the trivial coefficients `A`, then `H₁(G, A) = 0`.
-* `TauCeti.groupHomology.shortExact_map_coinvariantsFunctor`: taking `G`-coinvariants preserves
-  a short exact sequence when `H₁(G, X₃) = 0`.
-* `TauCeti.groupHomology.shortExact_map_quotientToCoinvariantsFunctor`: taking `S`-coinvariants
-  preserves a short exact sequence whose cokernel `X₃` has `H₁(S, X₃) = 0`.
-* `TauCeti.groupHomology.mem_boundaries₁_iff_of_isTrivial`,
-  `TauCeti.groupHomology.mem_boundaries₁_trivial_int_iff`: for trivial coefficients, a `1`-chain
-  `∑ [gᵢ] ⊗ aᵢ` is a boundary exactly when `∑ [gᵢ] ⊗ aᵢ` vanishes in `Gᵃᵇ ⊗ A`; for integer
-  coefficients, exactly when `∑ nᵢ [gᵢ]` vanishes in `Gᵃᵇ`.
-* `TauCeti.groupHomology.mapDomain_one_prod_mem_boundaries₂_iff`: a `2`-chain supported on the
-  pairs `(1, g)` is a boundary exactly when it is a cycle.
+* {forward}`TauCeti.groupHomology.H0π_eq_iff`: two elements of $`A` have the same class in
+  $`H_0(G, A)` exactly when their difference lies in the augmentation submodule
+  {name}`Representation.Coinvariants.ker` of $`\rho`.
+* {forward}`TauCeti.groupHomology.H0π_comp_H0IsoOfForallMemZpowers_hom`:
+  {forward (full := TauCeti.groupHomology.H0IsoOfForallMemZpowers)}`H0IsoOfForallMemZpowers` sends
+  the class of $`a` to the class of $`a`.
+* {forward}`TauCeti.groupHomology.isZero_H1_of_forall_exists_zpow_eq`: if every element of $`G` is
+  an $`m`-th power and $`m` kills the trivial coefficients $`A`, then $`H_1(G, A) = 0`.
+* {forward}`TauCeti.groupHomology.shortExact_map_coinvariantsFunctor`: taking $`G`-coinvariants
+  preserves a short exact sequence when $`H_1(G, X_3) = 0`.
+* {forward}`TauCeti.groupHomology.shortExact_map_quotientToCoinvariantsFunctor`: taking
+  $`S`-coinvariants preserves a short exact sequence whose cokernel $`X_3` has $`H_1(S, X_3) = 0`.
+* {forward}`TauCeti.groupHomology.mem_boundaries₁_iff_of_isTrivial`,
+  {forward}`TauCeti.groupHomology.mem_boundaries₁_trivial_int_iff`: for trivial coefficients, a
+  $`1`-chain $`\sum_i [g_i] \otimes a_i` is a boundary exactly when $`\sum_i [g_i] \otimes a_i`
+  vanishes in $`G^{\mathrm{ab}} \otimes A`; for integer coefficients, exactly when
+  $`\sum_i n_i [g_i]` vanishes in $`G^{\mathrm{ab}}`.
+* {forward}`TauCeti.groupHomology.mapDomain_one_prod_mem_boundaries₂_iff`: a $`2`-chain supported on
+  the pairs $`(1, g)` is a boundary exactly when it is a cycle.
 -/
 
 public section
@@ -63,26 +70,27 @@ open _root_.groupHomology
 
 variable {k G : Type u} [CommRing k] [Group G] (A : Rep k G)
 
-/-- Two elements of `A` have the same class in `H₀(G, A)` exactly when their difference lies in
-the augmentation submodule `Representation.Coinvariants.ker A.ρ`, the kernel of the projection to
-the coinvariants. -/
+/-- Two elements of {lean}`A` have the same class in $`H_0(G, A)` exactly when their difference lies
+in the augmentation submodule {lean}`Representation.Coinvariants.ker A.ρ`, the kernel of the
+projection to the coinvariants. -/
 theorem H0π_eq_iff {x y : A.V} :
     H0π A x = H0π A y ↔ x - y ∈ Representation.Coinvariants.ker A.ρ := by
   rw [← coinvariantsMk_comp_H0Iso_inv_apply, ← coinvariantsMk_comp_H0Iso_inv_apply]
   exact (H0Iso A).toLinearEquiv.symm.injective.eq_iff.trans
     (Representation.Coinvariants.mk_eq_iff _)
 
-/-- **The zeroth homology of a cyclic group** generated by `g` is the module of coinvariants
-`A / (ρ(g) - 𝟙) A`. Unlike Mathlib's `Rep.FiniteCyclicGroup.groupHomologyIso₀`, `G` need not be
-finite. -/
+/-- *The zeroth homology of a cyclic group* generated by {lean}`g` is the module of coinvariants
+$`A / (\rho(g) - 𝟙) A`. Unlike Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupHomology.FiniteCyclic")}`Rep.FiniteCyclicGroup.groupHomologyIso₀`,
+{lean}`G` need not be finite. -/
 noncomputable def H0IsoOfForallMemZpowers {g : G} (hg : ∀ x, x ∈ Subgroup.zpowers g) :
     groupHomology A 0 ≅ ModuleCat.of k (A ⧸ LinearMap.range (A.ρ g - LinearMap.id)) :=
   H0Iso A ≪≫ (Submodule.quotEquivOfEq _ _
     (Representation.coinvariantsKer_eq_range_of_forall_mem_zpowers A.ρ g hg)).toModuleIso
 
 open CategoryTheory in
-/-- The identification `H0IsoOfForallMemZpowers` sends the class of `a` to the class of `a`
-modulo `(ρ(g) - 𝟙) A`. -/
+/-- The identification {name}`H0IsoOfForallMemZpowers` sends the class of $`a` to the class of $`a`
+modulo $`(\rho(g) - 𝟙) A`. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem H0π_comp_H0IsoOfForallMemZpowers_hom {g : G} (hg : ∀ x, x ∈ Subgroup.zpowers g) :
     H0π A ≫ (H0IsoOfForallMemZpowers A hg).hom =
@@ -98,9 +106,9 @@ theorem H0π_comp_H0IsoOfForallMemZpowers_hom {g : G} (hg : ∀ x, x ∈ Subgrou
     (Submodule.quotEquivOfEq_mk _ _ _ x)
 
 open TensorProduct in
-/-- **First homology of a divisible group.** If every element of `G` is an `m`-th power and
-multiplication by `m` is zero on the trivial representation `A`, then `H₁(G, A) = Gᵃᵇ ⊗ A`
-vanishes. -/
+/-- *First homology of a divisible group.* If every element of {lean}`G` is an {lean}`m`-th power
+and multiplication by {lean}`m` is zero on the trivial representation {lean}`A`, then
+$`H_1(G, A) = G^{\mathrm{ab}} \otimes A` vanishes. -/
 theorem isZero_H1_of_forall_exists_zpow_eq [A.IsTrivial] (m : ℤ) (hG : ∀ g : G, ∃ x, x ^ m = g)
     (hA : ∀ a : A.V, m • a = 0) : CategoryTheory.Limits.IsZero (H1 A) := by
   rw [ModuleCat.isZero_iff_subsingleton]
@@ -124,8 +132,9 @@ open Finsupp
 variable {A}
 
 open TensorProduct in
-/-- For trivial coefficients, a `1`-chain `x = ∑ aᵢ [gᵢ]` is a boundary exactly when
-`∑ [gᵢ] ⊗ aᵢ` vanishes in `Gᵃᵇ ⊗ A`: its class in `H₁(G, A) ≅ Gᵃᵇ ⊗ A` is zero. -/
+/-- For trivial coefficients, a $`1`-chain $`x = \sum_i a_i [g_i]` is a boundary exactly when
+$`\sum_i [g_i] \otimes a_i` vanishes in $`G^{\mathrm{ab}} \otimes A`: its class in
+$`H_1(G, A) \cong G^{\mathrm{ab}} \otimes A` is zero. -/
 theorem mem_boundaries₁_iff_of_isTrivial [A.IsTrivial] (x : G →₀ A) :
     x ∈ boundaries₁ A ↔
       x.sum (fun g a ↦ Additive.ofMul (Group.Abelianization.of g) ⊗ₜ[ℤ] a) = 0 := by
@@ -140,8 +149,8 @@ theorem mem_boundaries₁_iff_of_isTrivial [A.IsTrivial] (x : G →₀ A) :
       exact H1AddEquivOfIsTrivial_single (A := A) g a
   rw [← key, AddEquivClass.map_eq_zero_iff, H1π_eq_zero_iff, cycles₁IsoOfIsTrivial_inv_apply]
 
-/-- For integer coefficients, a `1`-chain `∑ nᵢ [gᵢ]` is a boundary exactly when `∑ nᵢ [gᵢ]`
-vanishes in the abelianization `Gᵃᵇ`, written additively. -/
+/-- For integer coefficients, a $`1`-chain $`\sum_i n_i [g_i]` is a boundary exactly when
+$`\sum_i n_i [g_i]` vanishes in the abelianization $`G^{\mathrm{ab}}`, written additively. -/
 theorem mem_boundaries₁_trivial_int_iff {G : Type} [Group G] (x : G →₀ ℤ) :
     x ∈ boundaries₁ (Rep.trivial ℤ G ℤ) ↔
       linearCombination ℤ (fun g ↦ Additive.ofMul (Group.Abelianization.of g)) x = 0 := by
@@ -149,8 +158,8 @@ theorem mem_boundaries₁_trivial_int_iff {G : Type} [Group G] (x : G →₀ ℤ
     linearCombination_apply, map_finsuppSum]
   simp
 
-/-- A `2`-chain `∑ aᵢ [1 | gᵢ]`, supported on the pairs `(1, g)`, is a boundary exactly when it
-is a cycle, that is, exactly when `∑ aᵢ = 0`. -/
+/-- A $`2`-chain $`\sum_i a_i [1 \mid g_i]`, supported on the pairs $`(1, g)`, is a boundary exactly
+when it is a cycle, that is, exactly when $`\sum_i a_i = 0`. -/
 theorem mapDomain_one_prod_mem_boundaries₂_iff {y : G →₀ A} :
     mapDomain (fun g ↦ ((1 : G), g)) y ∈ boundaries₂ A ↔
       mapDomain (fun g ↦ ((1 : G), g)) y ∈ cycles₂ A := by
@@ -185,7 +194,7 @@ end Chains
 open CategoryTheory Limits Rep
 
 variable (k G) in
-/-- Taking coinvariants preserves a short exact sequence of `G`-representations when the first
+/-- Taking coinvariants preserves a short exact sequence of {lean}`G`-representations when the first
 homology of its cokernel vanishes. -/
 theorem shortExact_map_coinvariantsFunctor {X : ShortComplex (Rep k G)}
     (hX : X.ShortExact) (h1 : IsZero (groupHomology X.X₃ 1)) :
@@ -198,8 +207,9 @@ theorem shortExact_map_coinvariantsFunctor {X : ShortComplex (Rep k G)}
     (ShortComplex.isoMk (H0Iso X.X₁) (H0Iso X.X₂) (H0Iso X.X₃)
       (map_id_comp_H0Iso_hom X.f).symm (map_id_comp_H0Iso_hom X.g).symm) h0
 
-/-- If `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` is short exact and `H₁(S, X₃) = 0`, then taking `S`-coinvariants
-preserves short exactness as a sequence of representations of `G ⧸ S`. -/
+/-- If $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` is short
+exact and $`H_1(S, X_3) = 0`, then taking {lean}`S`-coinvariants preserves short exactness as a
+sequence of representations of $`G / S`. -/
 theorem shortExact_map_quotientToCoinvariantsFunctor (S : Subgroup G) [S.Normal]
     {X : ShortComplex (Rep k G)} (hX : X.ShortExact)
     (h1 : IsZero (groupHomology (res S.subtype X.X₃) 1)) :

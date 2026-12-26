@@ -7,19 +7,22 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Mackey.Hom
 
+set_option doc.verso true
+
 /-!
 # Naturality of the Mackey decomposition of intertwining spaces
 
-The double-coset decomposition of `Hom(Ind A, Ind B)` is contravariantly natural in `A`
-and covariantly natural in `B`. Thus pre- and postcomposition by induced morphisms become
-pre- and postcomposition by the restricted morphisms in every intersection-subgroup Hom space.
-These identities allow the decomposition to be used functorially, not just to count dimensions.
+The double-coset decomposition of $`\operatorname{Hom}(\operatorname{Ind} A, \operatorname{Ind} B)`
+is contravariantly natural in $`A` and covariantly natural in $`B`. Thus pre- and postcomposition by
+induced morphisms become pre- and postcomposition by the restricted morphisms in every
+intersection-subgroup Hom space. These identities allow the decomposition to be used functorially,
+not just to count dimensions.
 
 The representation-level statements work over commutative rings, without semisimplicity.
 
 ## References
 
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory*, Vol. I, §10.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory_, Vol. I, §10.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Summands
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Action
 
+set_option doc.verso true
+
 /-!
 # The reverse map on fixed-content cyclotomic presentations
 
@@ -15,11 +17,11 @@ The reverse map of the cyclotomic induction presentation transports the last col
 first strand while preserving the content of the cyclotomic block. It therefore restricts
 to a polynomial-linear map between the fixed-content presenting terms.
 
-On the summand with extra colour `c`, composing the differential with this reverse map is
+On the summand with extra colour $`c`, composing the differential with this reverse map is
 multiplication by the central polynomial scalar
-`T ^ Λ(c) * resolutionParameterPolynomial P n c`. This identity takes place on the actual
-polynomial submodules used in the presentation. It identifies the scalar action whose
-injectivity is needed to deduce injectivity of the differential; it makes no regularity or
+$`T^{\Lambda}(c) \cdot \operatorname{resolutionParameterPolynomial}(P, n, c)`. This identity takes
+place on the actual polynomial submodules used in the presentation. It identifies the scalar action
+whose injectivity is needed to deduce injectivity of the differential; it makes no regularity or
 projectivity assumption on these modules. The coefficient ring may have zero divisors.
 
 ## References
@@ -101,7 +103,7 @@ private theorem firstColor_fixed (β : I →₀ ℕ) (c : I)
   congr 1
   rw [mul_assoc, ← hc.eq, ← mul_assoc, he.eq]
 
-/-- **The fixed-content resolution composite.** On the summand with extra colour `c`, the
+/-- *The fixed-content resolution composite.* On the summand with extra colour {lean}`c`, the
 reverse map after the differential is multiplication by the central resolution scalar.
 This is an equality in the polynomial content submodule, without an injectivity assumption. -/
 theorem contentResolutionIntertwinerMap_contentResolutionDifferential (β : I →₀ ℕ) (c : I)

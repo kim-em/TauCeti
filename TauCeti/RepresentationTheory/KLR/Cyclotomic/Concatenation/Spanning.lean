@@ -7,24 +7,29 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Concatenation.Spanning
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Concatenation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shuffle crossings span a cyclotomic quotient over the cyclotomic concatenation
 
-Let `ι : R^Λₙ ⊗ Rₘ → R^Λₙ₊ₘ` be the concatenation of a cyclotomic quiver Hecke algebra on the
-initial strands with a quiver Hecke algebra on the final strands
-(`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.concat`). Fix a reduced expression `û` of each
-`(n, m)`-shuffle `u`, the minimal left coset representatives of `Sₙ × Sₘ` in `Sₙ₊ₘ`. Then
+Let $`\iota : R^{\Lambda}_n \otimes R_m \to R^{\Lambda}_{n+m}` be the concatenation of a cyclotomic
+quiver Hecke algebra on the initial strands with a quiver Hecke algebra on the final strands
+({name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.concat`). Fix a reduced expression
+{forward_lean}`û` of each $`(n, m)`-shuffle $`u`, the minimal left coset representatives of
+$`S_n \times S_m` in $`S_{n+m}`. Then
 
-`R^Λₙ₊ₘ = ∑_u ψ_û ι(R^Λₙ ⊗ Rₘ)`
+$`R^{\Lambda}_{n+m} = \sum_u \psi_{\hat{u}} \iota(R^{\Lambda}_n \otimes R_m)`
 
-(`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.span_psi_mul_concat_eq_top`), the image of the same
-statement for quiver Hecke algebras
-(`TauCeti.KLR.QuiverHeckeAlgebra.span_psi_mul_concat_eq_top`). For `m = 1` the shuffles are the
-cycles `sₐ sₐ₊₁ ⋯ sₙ₋₁`, so `R^Λₙ₊₁` is generated as a right `R^Λₙ ⊗ R₁`-module by the `n + 1`
-elements `ψₐ ψₐ₊₁ ⋯ ψₙ₋₁`, where `R₁ = ⊕ᵢ k[y]e(i)`. On fixed content this is the module
-`R^Λ(β + αᵢ)e(β, i)` through which the induction functor `Fᵢ` between cyclotomic quotients is
-defined.
+({forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.span_psi_mul_concat_eq_top`), the image of the
+same statement for quiver Hecke algebras
+({name}`TauCeti.KLR.QuiverHeckeAlgebra.span_psi_mul_concat_eq_top`). For $`m = 1` the shuffles are
+the cycles $`s_a s_{a+1} \cdots s_{n-1}`, so $`R^{\Lambda}_{n+1}` is generated as a right
+$`R^{\Lambda}_n \otimes R_1`-module by the $`n + 1` elements $`\psi_a \psi_{a+1} \cdots \psi_{n-1}`,
+where $`R_1 = \bigoplus_i k[y]e(i)`. On fixed content this is the module
+$`R^{\Lambda}(\beta + \alpha_i)e(\beta, i)` through which the induction functor $`F_i` between
+cyclotomic quotients is defined.
 
 ## References
 
@@ -45,9 +50,10 @@ open QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} {P : Parameters A k} {Λ : I → ℕ} {n m : ℕ}
 
-/-- **Shuffle crossings span a cyclotomic quotient over the cyclotomic concatenation.** For any
-choice of reduced expressions `ω u` of the `(n, m)`-shuffles `u`, the elements `ψ_(ω u) ι(x)`,
-`x ∈ R^Λₙ ⊗ Rₘ`, span `R^Λₙ₊ₘ` over the coefficient ring. -/
+/-- *Shuffle crossings span a cyclotomic quotient over the cyclotomic concatenation.* For any choice
+of reduced expressions $`\omega u` of the $`(n, m)`-shuffles $`u`, the elements
+$`\psi_{\omega u} \iota(x)`, $`x \in R^{\Lambda}_n \otimes R_m`, span $`R^{\Lambda}_{n+m}` over the
+coefficient ring. -/
 theorem span_psi_mul_concat_eq_top (ω : Equiv.Perm (Fin (n + m)) → List (Fin (n + m - 1)))
     (hω : ∀ u, (permCoxeterSystem (n + m)).IsMinimalCosetRep (blockParabolicSet n m) u →
       (permCoxeterSystem (n + m)).IsReduced (ω u))

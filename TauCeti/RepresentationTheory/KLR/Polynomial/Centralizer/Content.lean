@@ -7,29 +7,32 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Content.Basic
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Centralizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutant on fixed-content polynomial families
 
-On the polynomial module indexed by `TauCeti.KLR.Seq ν`, the commutant of sequence
+On the polynomial module indexed by {forward_lean}`TauCeti.KLR.Seq ν`, the commutant of sequence
 projections, dots and coloured crossing components consists exactly of multiplication by
-`TauCeti.KLR.contentPolynomialInvariants ν k`. This is the operator calculation for the
-centre of the fixed-content quiver Hecke algebra, without assuming faithfulness of its
-polynomial representation. The colour set may be infinite and the coefficient ring may
-have zero divisors.
+{name}`TauCeti.KLR.contentPolynomialInvariants` of $`\nu` and $`k`. This is the operator
+calculation for the centre of the fixed-content quiver Hecke algebra, without assuming
+faithfulness of its polynomial representation. The colour set may be infinite and the
+coefficient ring may have zero divisors.
 
 The projection and dot calculation reuses
-`LinearMap.commute_mulLeft_single_one_and_const_X_iff`. The crossing calculation reuses
-`TauCeti.KLR.Parameters.polynomialCrossing_mul_family_iff`, so cancellation of crossing
+{name}`LinearMap.commute_mulLeft_single_one_and_const_X_iff`. The crossing calculation reuses
+{name}`TauCeti.KLR.Parameters.polynomialCrossing_mul_family_iff`, so cancellation of crossing
 factors and the equal-colour Demazure case need not be reproved.
 The commutant theorems specialize the shared indexed calculation in
-`TauCeti/RepresentationTheory/KLR/Polynomial/Centralizer/Basic.lean` using the subtype
+{module}`TauCeti.RepresentationTheory.KLR.Polynomial.Centralizer.Basic` using the subtype
 inclusion of fixed-content sequences. Both index types use the same crossing components.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 

@@ -13,6 +13,8 @@ import TauCeti.Algebra.MonoidAlgebra.KillCompl
 import all TauCeti.RepresentationTheory.KLR.UniversalCoefficients.Basic
 import all TauCeti.RepresentationTheory.KLR.UniversalCoefficients.Filtered
 
+set_option doc.verso true
+
 /-!
 # Universal homogeneous coefficients and reduction of filtered coefficients
 
@@ -27,7 +29,7 @@ their homogeneous specializations, without imposing any conditions on the target
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §3, for homogeneous parameters over a graded base.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.3.3, for universal parameters.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.3.3, for universal parameters.
 -/
 
 public section

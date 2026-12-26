@@ -9,29 +9,36 @@ import TauCeti.RepresentationTheory.Homological.TateCohomology.DimensionShift
 public import Mathlib.RepresentationTheory.Homological.TateCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree
 public import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate cohomology along an isomorphism of finite groups
 
-Mathlib's `TateCohomology.cochainsMap e φ` and `TateCohomology.map e φ n` are the maps of Tate
-complexes and of Tate cohomology induced by a group isomorphism `e : G ≃* H` and a morphism
-`φ : M ⟶ Res(e)(N)`. This file develops them further. A **compatible pair** consists of `e` and a
-linear map `φ` between the coefficient modules of `M : Rep R G` and `N : Rep R H` satisfying
+Mathlib's {name}`TateCohomology.cochainsMap` and {name}`TateCohomology.map` (in degree $`n`)
+are the maps of Tate complexes and of Tate cohomology induced by a group isomorphism
+$`e : G \simeq_{*} H` and a morphism $`\varphi : M \longrightarrow \operatorname{Res}(e)(N)`. This
+file develops them further. A *compatible pair* consists of $`e` and a linear map $`\varphi`
+between the coefficient modules of $`M` (a representation of $`G` over $`R`) and $`N` (a
+representation of $`H` over $`R`) satisfying
 
-`φ ∘ ρ g = σ (e g) ∘ φ`,
+$`\varphi \circ \rho(g) = \sigma(e(g)) \circ \varphi`,
 
-which is Mathlib's `Representation.IsIntertwiningMap M.ρ (N.ρ.comp e) φ`; the general
-representation-theoretic API of such a map lives in
-`TauCeti.RepresentationTheory.Rep.ChangeOfGroup`, and
-`Representation.IsIntertwiningMap.toRes` reads it as the morphism `M ⟶ Res(e)(N)` that Mathlib's
-maps consume. The results about Mathlib's maps are stated for an arbitrary morphism
-`φ : M ⟶ Res(e)(N)`, so they apply to compatible pairs through `toRes`.
+which is Mathlib's {name}`Representation.IsIntertwiningMap` for $`\rho`, $`\sigma \circ e` and
+$`\varphi`; the general representation-theoretic API of such a map lives in
+{module}`TauCeti.RepresentationTheory.Rep.ChangeOfGroup`, and
+{name}`Representation.IsIntertwiningMap.toRes` reads it as the morphism
+$`M \longrightarrow \operatorname{Res}(e)(N)` that Mathlib's maps consume. The results about
+Mathlib's maps are stated for an arbitrary morphism
+$`\varphi : M \longrightarrow \operatorname{Res}(e)(N)`, so they apply to compatible pairs through
+{name (full := Representation.IsIntertwiningMap.toRes)}`toRes`.
 
-On the chain half of the Tate complex Mathlib's construction is `groupHomology.chainsMap` along
-`e`, on the cochain half it is `groupCohomology.cochainsMap` along `e.symm`. This file records the
-explicit formulas in degrees `0` and `-1`, the maps induced on invariants modulo norms and on
-elements of norm zero, the comparison with ordinary group cohomology and homology, naturality in
-the coefficients and compatibility with connecting maps.
+On the chain half of the Tate complex Mathlib's construction is {name}`groupHomology.chainsMap`
+along $`e`, on the cochain half it is {name}`groupCohomology.cochainsMap` along $`e^{-1}`. This file
+records the explicit formulas in degrees $`0` and $`-1`, the maps induced on invariants modulo norms
+and on elements of norm zero, the comparison with ordinary group cohomology and homology, naturality
+in the coefficients and compatibility with connecting maps.
 
 The main application is conjugation: for an element of a group acting on a normal layer of a
 class formation, conjugation is an isomorphism of finite Galois groups covered by an isomorphism
@@ -40,54 +47,59 @@ invariants of its conjugate through the resulting map in degree two.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.cochainsMapIso`: the isomorphism of Tate complexes induced by a
+* {forward}`TauCeti.TateCohomology.cochainsMapIso`: the isomorphism of Tate complexes induced by a
   compatible pair whose linear part is an equivalence.
-* `TauCeti.TateCohomology.mapInvariants`, `TauCeti.TateCohomology.mapNormQuotient`,
-  `TauCeti.TateCohomology.mapKerNorm`: the maps a morphism `M ⟶ Res(e)(N)` induces on invariants,
-  on invariants modulo norms and on elements of norm zero (`mapInvariants` only needs the group
+* {forward}`TauCeti.TateCohomology.mapInvariants`,
+  {forward}`TauCeti.TateCohomology.mapNormQuotient`, {forward}`TauCeti.TateCohomology.mapKerNorm`:
+  the maps a morphism $`M \longrightarrow \operatorname{Res}(e)(N)` induces on invariants, on
+  invariants modulo norms and on elements of norm zero
+  ({forward (full := TauCeti.TateCohomology.mapInvariants)}`mapInvariants` only needs the group
   homomorphism to be surjective).
-* `TauCeti.TateCohomology.negSuccIso`: Mathlib's identification of Tate cohomology in degree
-  `-(n+1)` with group homology in degree `n`, as an isomorphism of the two modules.
-* `TauCeti.TateCohomology.resIso`: the packaged natural isomorphism
-  `Res(e) ⋙ tateCohomologyFunctor n ≅ tateCohomologyFunctor n`.
+* {forward}`TauCeti.TateCohomology.negSuccIso`: Mathlib's identification of Tate cohomology in
+  degree $`-(n+1)` with group homology in degree $`n`, as an isomorphism of the two modules.
+* {forward}`TauCeti.TateCohomology.resIso`: the packaged natural isomorphism
+  $`\operatorname{Res}(e) \ggg \operatorname{tateCohomologyFunctor}(n) \cong \operatorname{tateCohomologyFunctor}(n)`.
 
 ## Main results
 
-* `TauCeti.TateCohomology.cochainsMap_refl` and `TauCeti.TateCohomology.map_refl`: along the
-  identity isomorphism the construction is Mathlib's coefficient functoriality.
-* `TauCeti.TateCohomology.map_comp_map`: composing the maps along `e₁` and `e₂` gives the map
-  along `e₁.trans e₂` of any morphism whose linear part is the composite of the linear parts.
-* `TauCeti.TateCohomology.map_comp_isoGroupCohomology_hom`: in positive degrees the construction
-  is `groupCohomology.map` along `e.symm`.
-* `TauCeti.TateCohomology.map_comp_isoGroupHomology_hom`: in degrees at most `-2` it is
-  `groupHomology.map` along `e`; `TauCeti.TateCohomology.map_comp_negSuccIso_hom` restates this
-  through `TauCeti.TateCohomology.negSuccIso`, which `TauCeti.TateCohomology.negSuccIso_hom`
-  identifies with Mathlib's comparison.
-* `TauCeti.TateCohomology.map_comp_H0IsoNormQuotient_hom`: in degree zero the construction is
-  the map induced on the quotient of invariants by the norm image.
-* `TauCeti.TateCohomology.HNegOneπ_comp_map`: in degree `-1` the construction sends the class of
-  a norm-zero element to the class of its image (`TauCeti.TateCohomology.mapKerNorm`).
-* `TauCeti.TateCohomology.H0π_comp_tateCohomologyFunctor_map`: in degree zero, Mathlib's
+* {forward}`TauCeti.TateCohomology.cochainsMap_refl` and {forward}`TauCeti.TateCohomology.map_refl`:
+  along the identity isomorphism the construction is Mathlib's coefficient functoriality.
+* {forward}`TauCeti.TateCohomology.map_comp_map`: composing the maps along $`e_1` and $`e_2` gives
+  the map along $`e_2 \circ e_1` of any morphism whose linear part is the composite of the linear
+  parts.
+* {forward}`TauCeti.TateCohomology.map_comp_isoGroupCohomology_hom`: in positive degrees the
+  construction is {name}`groupCohomology.map` along $`e^{-1}`.
+* {forward}`TauCeti.TateCohomology.map_comp_isoGroupHomology_hom`: in degrees at most $`-2` it is
+  {name}`groupHomology.map` along $`e`; {forward}`TauCeti.TateCohomology.map_comp_negSuccIso_hom`
+  restates this through {forward}`TauCeti.TateCohomology.negSuccIso`, which
+  {forward}`TauCeti.TateCohomology.negSuccIso_hom` identifies with Mathlib's comparison.
+* {forward}`TauCeti.TateCohomology.map_comp_H0IsoNormQuotient_hom`: in degree zero the construction
+  is the map induced on the quotient of invariants by the norm image.
+* {forward}`TauCeti.TateCohomology.HNegOneπ_comp_map`: in degree $`-1` the construction sends the
+  class of a norm-zero element to the class of its image
+  ({forward}`TauCeti.TateCohomology.mapKerNorm`).
+* {forward}`TauCeti.TateCohomology.H0π_comp_tateCohomologyFunctor_map`: in degree zero, Mathlib's
   coefficient functoriality sends the class of an invariant to the class of its image.
-* `TauCeti.TateCohomology.tateCohomologyFunctor_map_comp_map` and
-  `TauCeti.TateCohomology.δ_comp_map`: the construction is natural in the coefficients and commutes
-  with the connecting maps of short exact sequences;
-  `TauCeti.TateCohomology.tateCohomologyFunctor_map_comp_map_toRes` states the naturality for
-  compatible pairs.
-* `TauCeti.TateCohomology.map_inner`: inner conjugation paired with the coefficient action
+* {forward}`TauCeti.TateCohomology.tateCohomologyFunctor_map_comp_map` and
+  {forward}`TauCeti.TateCohomology.δ_comp_map`: the construction is natural in the coefficients and
+  commutes with the connecting maps of short exact sequences;
+  {forward}`TauCeti.TateCohomology.tateCohomologyFunctor_map_comp_map_toRes` states the naturality
+  for compatible pairs.
+* {forward}`TauCeti.TateCohomology.map_inner`: inner conjugation paired with the coefficient action
   is the identity.
-* `TauCeti.TateCohomology.map_trivial_zero_eq_id`,
-  `TauCeti.TateCohomology.map_trivial_negOne_eq_id`: an automorphism of `G`, paired with the
-  identity of trivial coefficients, acts as the identity in degrees `0` and `-1`.
-* `TauCeti.TateCohomology.tateCohomologyFunctor_map_comp_map_res`: the map of every morphism
-  `M ⟶ Res(e)(N)` factors as its coefficient map followed by the pair `Res(e)(N) → N`.
-* `TauCeti.TateCohomology.isZero_of_forall_isZero_res`: vanishing on every subgroup includes
-  vanishing on `G` itself.
+* {forward}`TauCeti.TateCohomology.map_trivial_zero_eq_id`,
+  {forward}`TauCeti.TateCohomology.map_trivial_negOne_eq_id`: an automorphism of $`G`, paired with
+  the identity of trivial coefficients, acts as the identity in degrees $`0` and $`-1`.
+* {forward}`TauCeti.TateCohomology.tateCohomologyFunctor_map_comp_map_res`: the map of every
+  morphism $`M \longrightarrow \operatorname{Res}(e)(N)` factors as its coefficient map followed by
+  the pair $`\operatorname{Res}(e)(N) \to N`.
+* {forward}`TauCeti.TateCohomology.isZero_of_forall_isZero_res`: vanishing on every subgroup
+  includes vanishing on $`G` itself.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, Chapter I, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, Chapter I, §5.
 -/
 
 public noncomputable section
@@ -105,9 +117,10 @@ section Complex
 
 variable [Fintype G] [Fintype H] {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N)
 
-/-- In degree zero, the map of Tate complexes attached to `φ : M ⟶ Res(e)(N)` is the degree-zero
-component of `groupCohomology.cochainsMap` along `e.symm`, for any `ψ : Res(e⁻¹)(M) ⟶ N` with the
-same linear part as `φ`. -/
+/-- In degree zero, the map of Tate complexes attached to
+$`\varphi : M \longrightarrow \operatorname{Res}(e)(N)` is the degree-zero component of
+{name}`groupCohomology.cochainsMap` along {lean}`e.symm`, for any
+$`\psi : \operatorname{Res}(e^{-1})(M) \longrightarrow N` with the same linear part as {lean}`φ`. -/
 theorem cochainsMap_f_zero (ψ : Rep.res (e.symm : H →* G) M ⟶ N)
     (hψ : ψ.hom.toLinearMap = φ.hom.toLinearMap) :
     (_root_.TateCohomology.cochainsMap e φ).f 0 =
@@ -116,8 +129,9 @@ theorem cochainsMap_f_zero (ψ : Rep.res (e.symm : H →* G) M ⟶ N)
   exact congr(HomologicalComplex.Hom.f
     $(groupCohomology.cochainsMap_congr rfl (by simp [hψ])) 0)
 
-/-- In degree `-1`, the map of Tate complexes attached to `φ : M ⟶ Res(e)(N)` is the degree-zero
-component of `groupHomology.chainsMap` along `e`. -/
+/-- In degree $`-1`, the map of Tate complexes attached to
+$`\varphi : M \longrightarrow \operatorname{Res}(e)(N)` is the degree-zero component of
+{name}`groupHomology.chainsMap` along {lean}`e`. -/
 theorem cochainsMap_f_negOne :
     (_root_.TateCohomology.cochainsMap e φ).f (-1) =
       (groupHomology.chainsMap (e : G →* H) φ).f 0 := by
@@ -126,9 +140,9 @@ theorem cochainsMap_f_negOne :
   -- definition, so the `match` selects the chain component (cf. `ConnectData.X_negOne`).
   rfl
 
-/-- Under the identification `groupCohomology.cochainsIso₀` of the degree-zero term of the Tate
-complex with the coefficient module, the degree-zero component of the map of Tate complexes becomes
-the linear part of `φ`. -/
+/-- Under the identification {name}`groupCohomology.cochainsIso₀` of the degree-zero term of the
+Tate complex with the coefficient module, the degree-zero component of the map of Tate complexes
+becomes the linear part of {lean}`φ`. -/
 @[reassoc]
 theorem cochainsMap_f_zero_comp_cochainsIso₀_hom :
     (_root_.TateCohomology.cochainsMap e φ).f 0 ≫ (groupCohomology.cochainsIso₀ N).hom =
@@ -139,9 +153,9 @@ theorem cochainsMap_f_zero_comp_cochainsIso₀_hom :
   exact (groupCohomology.cochainsMap_f_0_comp_cochainsIso₀ _ _).trans <| by
     simp [Rep.Hom.toModuleCatHom]
 
-/-- Under the identification `groupHomology.chainsIso₀` of the degree `-1` term of the Tate complex
-with the coefficient module, the degree `-1` component of the map of Tate complexes becomes the
-linear part of `φ`. -/
+/-- Under the identification {name}`groupHomology.chainsIso₀` of the degree $`-1` term of the Tate
+complex with the coefficient module, the degree $`-1` component of the map of Tate complexes becomes
+the linear part of {lean}`φ`. -/
 @[reassoc]
 theorem cochainsMap_f_negOne_comp_chainsIso₀_hom :
     (_root_.TateCohomology.cochainsMap e φ).f (-1) ≫ (groupHomology.chainsIso₀ N).hom =
@@ -157,16 +171,17 @@ section Degrees
 
 variable [Fintype G] [Fintype H] [Fintype K]
 
-/-- **Along the identity isomorphism the construction is Mathlib's coefficient
-functoriality.** Restriction along the identity is the identity (`Rep.res_id`), so every
-morphism `f : M ⟶ N` is also a morphism `M ⟶ Res(id)(N)`. -/
+/-- *Along the identity isomorphism the construction is Mathlib's coefficient functoriality.*
+Restriction along the identity is the identity ({name}`Rep.res_id`), so every morphism
+$`f : M \longrightarrow N` is also a morphism $`M \longrightarrow \operatorname{Res}(id)(N)`. -/
 theorem cochainsMap_refl {M N : Rep R G} (f : M ⟶ N) :
     _root_.TateCohomology.cochainsMap (MulEquiv.refl G) f = tateComplex.map f := by
   rw [tateComplex.map]
   congr 1
 
-/-- **The isomorphism of Tate complexes attached to a compatible pair whose linear part is an
-equivalence**, built from Mathlib's `TateCohomology.cochainsMap` along `e` and `e.symm`. -/
+/-- *The isomorphism of Tate complexes attached to a compatible pair whose linear part is an
+equivalence*, built from Mathlib's {name}`TateCohomology.cochainsMap` along {lean}`e` and
+{lean}`e.symm`. -/
 def cochainsMapIso {e : G ≃* H} {e' : M.V ≃ₗ[R] N.V}
     (he : M.ρ.IsIntertwiningMap (N.ρ.comp (e : G →* H)) (e' : M.V →ₗ[R] N.V)) :
     tateComplex M ≅ tateComplex N where
@@ -191,26 +206,27 @@ def cochainsMapIso {e : G ≃* H} {e' : M.V ≃ₗ[R] N.V}
       _root_.TateCohomology.cochainsMap e.symm (IsIntertwiningMap.toRes he.symm) := by
   rw [cochainsMapIso]
 
-/-- Mathlib's `TateCohomology.mapIso`, for a compatible pair whose linear part is an equivalence,
-has Tate cohomology of the pair as its forward map. -/
+/-- Mathlib's {name}`TateCohomology.mapIso`, for a compatible pair whose linear part is an
+equivalence, has Tate cohomology of the pair as its forward map. -/
 theorem mapIso_hom_eq_map_toRes {e : G ≃* H} {e' : M.V ≃ₗ[R] N.V}
     (he : M.ρ.IsIntertwiningMap (N.ρ.comp (e : G →* H)) (e' : M.V →ₗ[R] N.V)) (n : ℤ) :
     (_root_.TateCohomology.mapIso e e' (fun g ↦ LinearMap.ext (he.isIntertwining g)) n).hom =
       _root_.TateCohomology.map e he.toRes n :=
   _root_.TateCohomology.map_congr rfl (by simp) n
 
-/-- Mathlib's `TateCohomology.mapIso`, for a compatible pair whose linear part is an equivalence,
-has Tate cohomology of the inverse pair as its inverse map. -/
+/-- Mathlib's {name}`TateCohomology.mapIso`, for a compatible pair whose linear part is an
+equivalence, has Tate cohomology of the inverse pair as its inverse map. -/
 theorem mapIso_inv_eq_map_toRes {e : G ≃* H} {e' : M.V ≃ₗ[R] N.V}
     (he : M.ρ.IsIntertwiningMap (N.ρ.comp (e : G →* H)) (e' : M.V →ₗ[R] N.V)) (n : ℤ) :
     (_root_.TateCohomology.mapIso e e' (fun g ↦ LinearMap.ext (he.isIntertwining g)) n).inv =
       _root_.TateCohomology.map e.symm he.symm.toRes n :=
   _root_.TateCohomology.map_congr rfl (by simp) n
 
-/-- **Composing Tate cohomology along `e₁` and along `e₂`** is Tate cohomology along
-`e₁.trans e₂` of any morphism whose linear part is the composite of the two linear parts.
-Unlike Mathlib's `TateCohomology.map_comp`, this does not fix the composite morphism, so it applies
-directly to compatible pairs (`IsIntertwiningMap.toRes`) without splitting a composite. -/
+/-- *Composing Tate cohomology along {lean}`e₁` and along {lean}`e₂`* is Tate cohomology along
+{lean}`e₁.trans e₂` of any morphism whose linear part is the composite of the two linear parts.
+Unlike Mathlib's {name}`TateCohomology.map_comp`, this does not fix the composite morphism, so it
+applies directly to compatible pairs ({name}`IsIntertwiningMap.toRes`) without splitting a
+composite. -/
 theorem map_comp_map {e₁ : G ≃* H} {e₂ : H ≃* K} (φ : M ⟶ Rep.res (e₁ : G →* H) N)
     (ψ : N ⟶ Rep.res (e₂ : H →* K) P) {e₃ : G ≃* K} (he : e₁.trans e₂ = e₃)
     (χ : M ⟶ Rep.res (e₃ : G →* K) P)
@@ -225,8 +241,8 @@ theorem map_comp_map {e₁ : G ≃* H} {e₂ : H ≃* K} (φ : M ⟶ Rep.res (e�
 /-! ### Degree zero -/
 
 omit [Fintype G] [Fintype H] in
-/-- A morphism `M ⟶ Res(f)(N)` along a surjective homomorphism `f : G →* H` carries invariants to
-invariants. -/
+/-- A morphism $`M \longrightarrow \operatorname{Res}(f)(N)` along a surjective homomorphism
+{lean}`f : G →* H` carries invariants to invariants. -/
 def mapInvariants {f : G →* H} (hf : Function.Surjective f) (φ : M ⟶ Rep.res f N) :
     M.ρ.invariants →ₗ[R] N.ρ.invariants :=
   (φ.hom.toLinearMap.comp M.ρ.invariants.subtype).codRestrict N.ρ.invariants fun x ↦ by
@@ -242,7 +258,8 @@ theorem mapInvariants_apply_coe {f : G →* H} (hf : Function.Surjective f) (φ 
     ((mapInvariants hf φ x : N.ρ.invariants) : N.V) = φ.hom.toLinearMap x :=
   (rfl)
 
-/-- The map on norm quotients induced by a morphism `M ⟶ Res(e)(N)`. -/
+/-- The map on norm quotients induced by a morphism $`M \longrightarrow \operatorname{Res}(e)(N)`.
+-/
 def mapNormQuotient {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) :
     M.ρ.invariants ⧸ (LinearMap.range M.ρ.norm).submoduleOf M.ρ.invariants →ₗ[R]
       N.ρ.invariants ⧸ (LinearMap.range N.ρ.norm).submoduleOf N.ρ.invariants :=
@@ -260,9 +277,9 @@ theorem mapNormQuotient_mk {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) 
       Submodule.Quotient.mk (mapInvariants e.surjective φ x) := by
   rw [mapNormQuotient, Submodule.mapQ_apply]
 
-/-- Under the identifications `H0CyclesIso` of the degree-zero cycles of the Tate complexes of `M`
-and `N` with the invariants, the map that `TateCohomology.cochainsMap` induces on degree-zero cycles
-is `mapInvariants`, the restriction of `φ` to the invariants. -/
+/-- Under the identifications {name}`H0CyclesIso` of the degree-zero cycles of the Tate complexes of
+{lean}`M` and {lean}`N` with the invariants, the map that {name}`TateCohomology.cochainsMap` induces
+on degree-zero cycles is {name}`mapInvariants`, the restriction of {lean}`φ` to the invariants. -/
 @[reassoc]
 theorem H0CyclesIso_inv_comp_cyclesMap {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) :
     (H0CyclesIso M).inv ≫
@@ -285,7 +302,7 @@ theorem H0CyclesIso_inv_comp_cyclesMap {e : G ≃* H} (φ : M ⟶ Rep.res (e : G
       (Category.assoc _ _ _).symm
 
 /-- The degree-zero Tate map sends the class of an invariant to the class of its image under the
-linear part of `φ`. -/
+linear part of {lean}`φ`. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem H0π_comp_map {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) :
     H0π M ≫ _root_.TateCohomology.map e φ 0 =
@@ -299,8 +316,8 @@ theorem H0π_comp_map {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) :
       (_root_.TateCohomology.cochainsMap e φ) 0).trans <|
       H0CyclesIso_inv_comp_cyclesMap_assoc φ _
 
-/-- A morphism `M ⟶ Res(e)(M)` acting identically on invariants induces the identity on
-degree-zero Tate cohomology. -/
+/-- A morphism $`M \longrightarrow \operatorname{Res}(e)(M)` acting identically on invariants
+induces the identity on degree-zero Tate cohomology. -/
 theorem map_zero_eq_id_of_mapInvariants_eq_id {e : G ≃* G} {φ : M ⟶ Rep.res (e : G →* G) M}
     (hinv : mapInvariants e.surjective φ = LinearMap.id) :
     _root_.TateCohomology.map e φ 0 = 𝟙 (tateCohomology M 0) := by
@@ -308,8 +325,8 @@ theorem map_zero_eq_id_of_mapInvariants_eq_id {e : G ≃* G} {φ : M ⟶ Rep.res
   rw [H0π_comp_map, hinv]
   simp only [ModuleCat.ofHom_id, Category.comp_id, Category.id_comp]
 
-/-- In degree zero, the map attached to `φ : M ⟶ Res(e)(N)` is the induced map on the quotient of
-invariants by the norm image. -/
+/-- In degree zero, the map attached to $`\varphi : M \longrightarrow \operatorname{Res}(e)(N)` is
+the induced map on the quotient of invariants by the norm image. -/
 theorem map_comp_H0IsoNormQuotient_hom {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) :
     _root_.TateCohomology.map e φ 0 ≫ (H0IsoNormQuotient N).hom =
       (H0IsoNormQuotient M).hom ≫ ModuleCat.ofHom (mapNormQuotient φ) := by
@@ -322,7 +339,8 @@ theorem map_comp_H0IsoNormQuotient_hom {e : G ≃* H} (φ : M ⟶ Rep.res (e : G
 
 /-! ### Degree minus one -/
 
-/-- A morphism `M ⟶ Res(e)(N)` carries norm-zero elements to norm-zero elements. -/
+/-- A morphism $`M \longrightarrow \operatorname{Res}(e)(N)` carries norm-zero elements to norm-zero
+elements. -/
 def mapKerNorm {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) :
     LinearMap.ker M.ρ.norm →ₗ[R] LinearMap.ker N.ρ.norm :=
   (φ.hom.toLinearMap.comp (LinearMap.ker M.ρ.norm).subtype).codRestrict (LinearMap.ker N.ρ.norm)
@@ -337,9 +355,10 @@ theorem mapKerNorm_apply_coe {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N
     ((mapKerNorm φ x : LinearMap.ker N.ρ.norm) : N.V) = φ.hom.toLinearMap x :=
   (rfl)
 
-/-- Under the identifications `HNegOneCyclesIso` of the degree `-1` cycles of the Tate complexes of
-`M` and `N` with the kernels of the norms, the map that `TateCohomology.cochainsMap` induces on
-degree `-1` cycles is `mapKerNorm`, the restriction of `φ` to the elements of norm zero. -/
+/-- Under the identifications {name}`HNegOneCyclesIso` of the degree $`-1` cycles of the Tate
+complexes of {lean}`M` and {lean}`N` with the kernels of the norms, the map that
+{name}`TateCohomology.cochainsMap` induces on degree $`-1` cycles is {name}`mapKerNorm`, the
+restriction of {lean}`φ` to the elements of norm zero. -/
 @[reassoc]
 theorem HNegOneCyclesIso_inv_comp_cyclesMap {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) :
     (HNegOneCyclesIso M).inv ≫
@@ -361,8 +380,8 @@ theorem HNegOneCyclesIso_inv_comp_cyclesMap {e : G ≃* H} (φ : M ⟶ Rep.res (
     (congrArg ((tateComplex M).iCycles (-1) ≫ ·)
       (cochainsMap_f_negOne_comp_chainsIso₀_hom φ)).trans (Category.assoc _ _ _).symm
 
-/-- The degree `-1` Tate map sends the class of a norm-zero element to the class of its image
-under the linear part of `φ`. -/
+/-- The degree $`-1` Tate map sends the class of a norm-zero element to the class of its image
+under the linear part of {lean}`φ`. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem HNegOneπ_comp_map {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) :
     HNegOneπ M ≫ _root_.TateCohomology.map e φ (-1) =
@@ -377,8 +396,9 @@ theorem HNegOneπ_comp_map {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) 
       (_root_.TateCohomology.cochainsMap e φ) (-1)).trans <|
       HNegOneCyclesIso_inv_comp_cyclesMap_assoc φ _
 
-/-- Along the identity isomorphism, Tate cohomology of a morphism `f : M ⟶ N` (which is also a
-morphism `M ⟶ Res(id)(N)`, by `Rep.res_id`) is Mathlib's coefficient functoriality. -/
+/-- Along the identity isomorphism, Tate cohomology of a morphism $`f : M \longrightarrow N` (which
+is also a morphism $`M \longrightarrow \operatorname{Res}(id)(N)`, by {name}`Rep.res_id`) is
+Mathlib's coefficient functoriality. -/
 @[simp]
 theorem map_refl {M N : Rep R G} (f : M ⟶ N) (n : ℤ) :
     _root_.TateCohomology.map (MulEquiv.refl G) f n = (tateCohomologyFunctor n).map f := by
@@ -387,9 +407,9 @@ theorem map_refl {M N : Rep R G} (f : M ⟶ N) (n : ℤ) :
   exact (congrArg (HomologicalComplex.homologyMap · n) (cochainsMap_refl f)).trans
     (HomologicalComplex.homologyFunctor_map (ModuleCat R) (ComplexShape.up ℤ) n _).symm
 
-/-- **In positive degrees the construction is the ordinary cohomological change-of-group map**
-along `e.symm` of any `ψ : Res(e⁻¹)(M) ⟶ N` with the same linear part as `φ`, read through
-Mathlib's comparison between Tate and group cohomology. -/
+/-- *In positive degrees the construction is the ordinary cohomological change-of-group map* along
+{lean}`e.symm` of any $`\psi : \operatorname{Res}(e^{-1})(M) \longrightarrow N` with the same linear
+part as {lean}`φ`, read through Mathlib's comparison between Tate and group cohomology. -/
 theorem map_comp_isoGroupCohomology_hom {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N)
     (ψ : Rep.res (e.symm : H →* G) M ⟶ N) (hψ : ψ.hom.toLinearMap = φ.hom.toLinearMap) (n : ℕ)
     [NeZero n] :
@@ -415,8 +435,8 @@ theorem map_comp_isoGroupCohomology_hom {e : G ≃* H} (φ : M ⟶ Rep.res (e : 
   -- `rw`/`simp` cannot cross them, because their motives are ill-typed at `implicit` transparency.
   exact key
 
-/-- **In degrees at most `-2` the construction is the ordinary homological change-of-group map**
-along `e`, read through Mathlib's comparison between Tate cohomology and group homology. -/
+/-- *In degrees at most $`-2` the construction is the ordinary homological change-of-group map*
+along {lean}`e`, read through Mathlib's comparison between Tate cohomology and group homology. -/
 theorem map_comp_isoGroupHomology_hom {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N)
     (m : ℤ) (n : ℕ) (hmn : m = -(n + 1)) [NeZero n] :
     _root_.TateCohomology.map e φ m ≫
@@ -435,22 +455,22 @@ theorem map_comp_isoGroupHomology_hom {e : G ≃* H} (φ : M ⟶ Rep.res (e : G 
   exact key
 
 variable (M) in
-/-- Tate cohomology in degree `-(n+1)`, for `n > 0`, is group homology in degree `n`: the
-component at `M` of Mathlib's comparison `TateCohomology.isoGroupHomology`. -/
+/-- Tate cohomology in degree $`-(n+1)`, for $`n > 0`, is group homology in degree {lean}`n`: the
+component at {lean}`M` of Mathlib's comparison {name}`TateCohomology.isoGroupHomology`. -/
 def negSuccIso (n : ℕ) [NeZero n] :
     tateCohomology M (Int.negSucc n) ≅ groupHomology M n :=
   (_root_.TateCohomology.isoGroupHomology (Int.negSucc n) n (Int.negSucc_eq n)).app M
 
 variable (M) in
-/-- `TauCeti.TateCohomology.negSuccIso` is the component at `M` of Mathlib's comparison
-`TateCohomology.isoGroupHomology`. -/
+/-- {name}`TauCeti.TateCohomology.negSuccIso` is the component at {lean}`M` of Mathlib's comparison
+{name}`TateCohomology.isoGroupHomology`. -/
 theorem negSuccIso_hom (n : ℕ) [NeZero n] :
     (negSuccIso M n).hom =
       ((_root_.TateCohomology.isoGroupHomology (Int.negSucc n) n (Int.negSucc_eq n)).app M).hom :=
   (rfl)
 
-/-- **In degrees `-(n+1)` with `n > 0` the construction is the ordinary homological
-change-of-group map** along `e`, read through `TauCeti.TateCohomology.negSuccIso`. -/
+/-- *In degrees $`-(n+1)` with $`n > 0` the construction is the ordinary homological
+change-of-group map* along {lean}`e`, read through {name}`TauCeti.TateCohomology.negSuccIso`. -/
 @[reassoc (attr := simp)]
 theorem map_comp_negSuccIso_hom {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H) N) (n : ℕ)
     [NeZero n] :
@@ -460,9 +480,10 @@ theorem map_comp_negSuccIso_hom {e : G ≃* H} (φ : M ⟶ Rep.res (e : G →* H
 
 /-! ### Naturality in the coefficients and the connecting maps -/
 
-/-- **The map of Tate complexes is natural in the coefficients**: if morphisms `f : M ⟶ M'` and
-`f' : N ⟶ N'` commute with the linear parts of morphisms `M ⟶ Res(e)(N)` and `M' ⟶ Res(e)(N')`,
-the induced square of Tate complexes commutes. -/
+/-- *The map of Tate complexes is natural in the coefficients*: if morphisms
+$`f : M \longrightarrow M'` and $`f' : N \longrightarrow N'` commute with the linear parts of
+morphisms $`M \longrightarrow \operatorname{Res}(e)(N)` and
+$`M' \longrightarrow \operatorname{Res}(e)(N')`, the induced square of Tate complexes commutes. -/
 theorem cochainsMap_naturality {M M' : Rep R G} {N N' : Rep R H} {e : G ≃* H}
     (φ : M ⟶ Rep.res (e : G →* H) N) (φ' : M' ⟶ Rep.res (e : G →* H) N') (f : M ⟶ M')
     (f' : N ⟶ N')
@@ -477,7 +498,7 @@ theorem cochainsMap_naturality {M M' : Rep R G} {N N' : Rep R H} {e : G ≃* H}
       _root_.TateCohomology.cochainsMap_comp e (MulEquiv.refl H) φ f'
   rwa [cochainsMap_refl, cochainsMap_refl] at h
 
-/-- **Tate cohomology is natural in the coefficients**, in every degree. -/
+/-- *Tate cohomology is natural in the coefficients*, in every degree. -/
 @[reassoc]
 theorem tateCohomologyFunctor_map_comp_map {M M' : Rep R G} {N N' : Rep R H} {e : G ≃* H}
     (φ : M ⟶ Rep.res (e : G →* H) N) (φ' : M' ⟶ Rep.res (e : G →* H) N') (f : M ⟶ M')
@@ -492,11 +513,12 @@ theorem tateCohomologyFunctor_map_comp_map {M M' : Rep R G} {N N' : Rep R H} {e 
     (congrArg (HomologicalComplex.homologyMap · n)
       (cochainsMap_naturality φ φ' f f' hf)).trans (HomologicalComplex.homologyMap_comp _ _ n)
 
-/-- `tateCohomologyFunctor_map_comp_map` for compatible pairs, with the compatibility of `f` and
-`f'` stated on the linear parts `φ` and `φ'` themselves. `IsIntertwiningMap.toRes` is not
-reducible, so this form spares callers rewriting the linear parts of `toRes` inside their proof of
-`hf`; for tensor products of compatible pairs that rewriting is not even possible, because the
-representation of the pair matches the source of `f'` only up to unfolding. -/
+/-- {name}`tateCohomologyFunctor_map_comp_map` for compatible pairs, with the compatibility of
+{lean}`f` and {lean}`f'` stated on the linear parts {lean}`φ` and {lean}`φ'` themselves.
+{name}`IsIntertwiningMap.toRes` is not reducible, so this form spares callers rewriting the linear
+parts of {name (full := Representation.IsIntertwiningMap.toRes)}`toRes` inside their proof of
+{lean}`hf`; for tensor products of compatible pairs that rewriting is not even possible, because the
+representation of the pair matches the source of {lean}`f'` only up to unfolding. -/
 @[reassoc]
 theorem tateCohomologyFunctor_map_comp_map_toRes {M M' : Rep R G} {N N' : Rep R H} {e : G ≃* H}
     {φ : M.V →ₗ[R] N.V} {φ' : M'.V →ₗ[R] N'.V}
@@ -509,8 +531,8 @@ theorem tateCohomologyFunctor_map_comp_map_toRes {M M' : Rep R G} {N N' : Rep R 
     rw [IsIntertwiningMap.toRes_hom_toLinearMap, IsIntertwiningMap.toRes_hom_toLinearMap]
     exact hf) n
 
-/-- **Restricting the coefficients along an isomorphism of finite groups does not change Tate
-cohomology**, naturally in the coefficients. -/
+/-- *Restricting the coefficients along an isomorphism of finite groups does not change Tate
+cohomology*, naturally in the coefficients. -/
 def resIso (e : G ≃* H) (n : ℤ) :
     Rep.resFunctor (e : G →* H) ⋙ tateCohomologyFunctor (R := R) (G := G) n ≅
       tateCohomologyFunctor n :=
@@ -527,7 +549,8 @@ def resIso (e : G ≃* H) (n : ℤ) :
         (Rep.isIntertwiningMap_res N' (e : G →* H)).toRes
         ((Rep.resFunctor (e : G →* H)).map ψ) ψ (by ext; simp) n
 
-/-- The components of `resIso` are Tate cohomology of the compatible pairs `Res(e)(N) → N`. -/
+/-- The components of {name}`resIso` are Tate cohomology of the compatible pairs
+$`\operatorname{Res}(e)(N) \to N`. -/
 @[simp] theorem resIso_hom_app (e : G ≃* H) (n : ℤ) (N : Rep R H) :
     (resIso e n).hom.app N =
       _root_.TateCohomology.map e (Rep.isIntertwiningMap_res N (e : G →* H)).toRes n := by
@@ -537,8 +560,8 @@ def resIso (e : G ≃* H) (n : ℤ) :
   exact mapIso_hom_eq_map_toRes (M := Rep.res (e : G →* H) N) (e' := LinearEquiv.refl R N.V)
     (Rep.isIntertwiningMap_res N (e : G →* H)) n
 
-/-- The inverse components of `resIso` are Tate cohomology of the inverse pairs `N → Res(e)(N)`
-along `e.symm`. -/
+/-- The inverse components of {name}`resIso` are Tate cohomology of the inverse pairs
+$`N \to \operatorname{Res}(e)(N)` along {lean}`e.symm`. -/
 @[simp] theorem resIso_inv_app (e : G ≃* H) (n : ℤ) (N : Rep R H) :
     (resIso e n).inv.app N =
       _root_.TateCohomology.map e.symm (IsIntertwiningMap.symm (e' := LinearEquiv.refl R N.V)
@@ -548,7 +571,7 @@ along `e.symm`. -/
   exact mapIso_inv_eq_map_toRes (M := Rep.res (e : G →* H) N) (e' := LinearEquiv.refl R N.V)
     (Rep.isIntertwiningMap_res N (e : G →* H)) n
 
-/-- Tate cohomology vanishing on every subgroup of `G` vanishes on `G` itself. -/
+/-- Tate cohomology vanishing on every subgroup of {lean}`G` vanishes on {lean}`G` itself. -/
 theorem isZero_of_forall_isZero_res (A : Rep R G)
     (hA : ∀ (S : Subgroup G) [Fintype S] (n : ℤ),
       Limits.IsZero (tateCohomology (Rep.res S.subtype A) n))
@@ -577,10 +600,10 @@ theorem H0π_comp_tateCohomologyFunctor_map {M N : Rep R G} (f : M ⟶ N) :
 
 /-! ### Connecting maps -/
 
-/-- **Tate cohomology commutes with the connecting maps.** Morphisms from the terms of a short
-exact sequence `S` of `G`-representations to the restrictions of those of a short exact sequence
-`S'` of `H`-representations, whose linear parts commute with the maps of the two sequences,
-intertwine the connecting maps of `S` and `S'` in every degree. -/
+/-- *Tate cohomology commutes with the connecting maps.* Morphisms from the terms of a short exact
+sequence {lean}`S` of {lean}`G`-representations to the restrictions of those of a short exact
+sequence {lean}`S'` of {lean}`H`-representations, whose linear parts commute with the maps of the
+two sequences, intertwine the connecting maps of {lean}`S` and {lean}`S'` in every degree. -/
 theorem δ_comp_map {S : ShortComplex (Rep R G)} {S' : ShortComplex (Rep R H)}
     (hS : S.ShortExact) (hS' : S'.ShortExact) {e : G ≃* H}
     (φ₁ : S.X₁ ⟶ Rep.res (e : G →* H) S'.X₁) (φ₂ : S.X₂ ⟶ Rep.res (e : G →* H) S'.X₂)
@@ -600,8 +623,9 @@ theorem δ_comp_map {S : ShortComplex (Rep R G)} {S' : ShortComplex (Rep R H)}
     (_root_.TateCohomology.map_tateComplexFunctor_shortExact hS)
     (_root_.TateCohomology.map_tateComplexFunctor_shortExact hS') r (r + 1) rfl
 
-/-- **Tate cohomology of `φ : M ⟶ Res(e)(N)` factors through the restriction of its target**: it
-is the coefficient map induced by `φ`, followed by Tate cohomology of the pair `Res(e)(N) → N`. -/
+/-- *Tate cohomology of $`\varphi : M \longrightarrow \operatorname{Res}(e)(N)` factors through the
+restriction of its target*: it is the coefficient map induced by {lean}`φ`, followed by Tate
+cohomology of the pair $`\operatorname{Res}(e)(N) \to N`. -/
 theorem tateCohomologyFunctor_map_comp_map_res {M : Rep R G} {N : Rep R H} {e : G ≃* H}
     (φ : M ⟶ Rep.res (e : G →* H) N) (n : ℤ) :
     (tateCohomologyFunctor n).map φ ≫
@@ -612,14 +636,14 @@ theorem tateCohomologyFunctor_map_comp_map_res {M : Rep R G} {N : Rep R H} {e : 
 
 end Degrees
 
-/-! ### Automorphisms acting on trivial coefficients in degrees `0` and `-1` -/
+/-! ### Automorphisms acting on trivial coefficients in degrees $`0` and $`-1` -/
 
 section Trivial
 
 variable [Fintype G] (A : Type u) [AddCommGroup A] [Module R A]
 
-/-- **An automorphism of `G` acts as the identity on `H-hat^0(G, A)`** for the trivial action on
-`A`: it is the identity on the invariants `A`. -/
+/-- *An automorphism of {lean}`G` acts as the identity on $`\hat{H}^0(G, A)`* for the trivial action
+on {lean}`A`: it is the identity on the invariants {lean}`A`. -/
 @[simp]
 theorem map_trivial_zero_eq_id (α : G ≃* G) :
     _root_.TateCohomology.map α (Rep.isIntertwiningMap_trivial (R := R) A (α : G →* G)).toRes 0 =
@@ -629,8 +653,8 @@ theorem map_trivial_zero_eq_id (α : G ≃* G) :
       LinearMap.congr_fun (IsIntertwiningMap.toRes_hom_toLinearMap
         (Rep.isIntertwiningMap_trivial (R := R) A (α : G →* G))) (x : A))
 
-/-- **An automorphism of `G` acts as the identity on `H-hat^(-1)(G, A)`** for the trivial action
-on `A`: it is the identity on the elements of norm zero. -/
+/-- *An automorphism of {lean}`G` acts as the identity on $`\hat{H}^{-1}(G, A)`* for the trivial
+action on {lean}`A`: it is the identity on the elements of norm zero. -/
 @[simp]
 theorem map_trivial_negOne_eq_id (α : G ≃* G) :
     _root_.TateCohomology.map α
@@ -649,9 +673,10 @@ end Trivial
 section Inner
 
 variable [Fintype G]
-/-- Inner conjugation by `g`, paired with the coefficient action `M.ρ g`, induces the identity
-on Tate cohomology in every degree. For a subgroup, apply this to the restricted representation
-and an element of the subgroup (cf. Hochschild–Serre, Ch. I, §2, corollary to Proposition 2). -/
+/-- Inner conjugation by {lean}`g`, paired with the coefficient action {lean}`M.ρ g`, induces the
+identity on Tate cohomology in every degree. For a subgroup, apply this to the restricted
+representation and an element of the subgroup (cf. Hochschild–Serre, Ch. I, §2, corollary to
+Proposition 2). -/
 @[simp]
 theorem map_inner (g : G) (M : Rep R G) (n : ℤ) :
     _root_.TateCohomology.map (MulAut.conj g) (M.ρ.isIntertwiningMap_conj g).toRes n =

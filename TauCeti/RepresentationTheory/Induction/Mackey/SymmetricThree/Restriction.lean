@@ -12,13 +12,15 @@ import TauCeti.GroupTheory.DoubleCoset.PointStabilizer
 import TauCeti.GroupTheory.Perm.FinThree.Basic
 import TauCeti.RepresentationTheory.CharacterTable.Determined
 
-/-!
-# The two Mackey terms for the sign character of a point stabilizer in `S₃`
+set_option doc.verso true
 
-Let `H` be the stabilizer of a point in `S₃`. The two double cosets are represented by
-`1` and a transposition moving that point. The identity term of the Mackey restriction
-formula is the sign representation of `H`. The other term is induced from the trivial
-intersection of the two stabilizers and has the regular character of `H`.
+/-!
+# The two Mackey terms for the sign character of a point stabilizer in $`S_3`
+
+Let $`H` be the stabilizer of a point in $`S_3`. The two double cosets are represented by
+$`1` and a transposition moving that point. The identity term of the Mackey restriction
+formula is the sign representation of $`H`. The other term is induced from the trivial
+intersection of the two stabilizers and has the regular character of $`H`.
 
 Compute each term over every field, and sum them using the Mackey character formula.
 In characteristic zero this identifies the restricted induced representation as the
@@ -27,8 +29,8 @@ prevents the induced sign representation from being irreducible is visible expli
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.3–7.4.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 5.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.3–7.4.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 5.
 -/
 
 public section
@@ -77,7 +79,7 @@ theorem character_mackeySummand_sign_stabilizer_perm_fin_three
     simp only [F, Subgroup.indClassFun_bot, card_stabilizer_perm_fin_three]
     simp
 
-/-- Restricting the sign representation induced from a point stabilizer of `S₃` gives
+/-- Restricting the sign representation induced from a point stabilizer of $`S_3` gives
 sign plus the regular character of the stabilizer. The two terms are exactly the two
 Mackey terms. -/
 theorem character_resFDRep_indFDRep_sign_stabilizer_perm_fin_three (x : H) :
@@ -132,7 +134,7 @@ theorem character_resFDRep_indFDRep_sign_stabilizer_perm_fin_three_eq_one_add (x
     ring
 
 /-- In characteristic zero, the sign representation induced from a point stabilizer of
-`S₃` restricts to the trivial representation plus two copies of sign. -/
+$`S_3` restricts to the trivial representation plus two copies of sign. -/
 theorem nonempty_iso_resFDRep_indFDRep_sign_stabilizer_perm_fin_three [CharZero k] :
     Nonempty ((H).resFDRep (indFDRep A) ≅
       FDRep.of (Representation.trivial k H k) ⊞ (A ⊞ A)) := by

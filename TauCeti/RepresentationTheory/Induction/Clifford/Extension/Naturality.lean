@@ -8,22 +8,24 @@ module
 public import TauCeti.CategoryTheory.Linear.Conj
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Commutant
 
+set_option doc.verso true
+
 /-!
 # Changing the representation in a Clifford extension
 
-An isomorphism `e : A ≅ B` of representations of a normal subgroup transports an
-implementing pair `(t, U)` to `(t, e U e⁻¹)`. It identifies the diagonal copies of the
+An isomorphism $`e : A \cong B` of representations of a normal subgroup transports an
+implementing pair $`(t, U)` to $`(t, e U e^{-1})`. It identifies the diagonal copies of the
 normal subgroup and hence induces an isomorphism of the canonical Clifford groups.
 The resulting maps preserve both the inclusion of commutant units and the projection
 to the inertia quotient. They also intertwine the actions on the full endomorphism
 algebras. Thus the Clifford extension and its commutant action depend on the
 representation only up to isomorphism, including over nonsplitting fields.
 
-The construction uses Mathlib's `QuotientGroup.congr` and `CategoryTheory.Iso.conj`.
+The construction uses Mathlib's {name}`QuotientGroup.congr` and {name}`CategoryTheory.Iso.conj`.
 
 ## References
 
-G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985).
+G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985).
 -/
 
 public section

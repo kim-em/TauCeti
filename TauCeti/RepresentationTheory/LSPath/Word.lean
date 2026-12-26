@@ -11,6 +11,8 @@ public import TauCeti.RepresentationTheory.LSPath.StringLength
 import TauCeti.Logic.Relation
 import Mathlib.Algebra.Order.Archimedean.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounds on words of path root operators
 
@@ -31,7 +33,7 @@ with components generated from straight paths.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§4–5 (finite path components and root-operator distance).
 -/
 
@@ -78,7 +80,8 @@ theorem raiseWord_singleton (i : ι) (π : PLPath 𝕜 V) :
     raiseWord F x [i] π = raise (F i) (x i) π := by
   simp [raiseWord_cons]
 
-/-- Lowering along the constant word `List.replicate n i` is `lowerIter (F i) (x i) n`. -/
+/-- Lowering along the constant word {lean}`List.replicate n i` is {lean}`lowerIter (F i) (x i) n`.
+-/
 @[simp]
 theorem lowerWord_replicate (n : ℕ) (i : ι) (π : PLPath 𝕜 V) :
     lowerWord F x (List.replicate n i) π = lowerIter (F i) (x i) n π := by
@@ -86,7 +89,8 @@ theorem lowerWord_replicate (n : ℕ) (i : ι) (π : PLPath 𝕜 V) :
   | zero => simp
   | succ n ih => simp only [List.replicate_succ, lowerWord_cons, lowerIter_succ, ih]
 
-/-- Raising along the constant word `List.replicate n i` is `raiseIter (F i) (x i) n`. -/
+/-- Raising along the constant word {lean}`List.replicate n i` is {lean}`raiseIter (F i) (x i) n`.
+-/
 @[simp]
 theorem raiseWord_replicate (n : ℕ) (i : ι) (π : PLPath 𝕜 V) :
     raiseWord F x (List.replicate n i) π = raiseIter (F i) (x i) n π := by
@@ -130,15 +134,15 @@ theorem raiseWord_eq_some_iff (hx : ∀ i, F i (x i) = 2) :
     raiseWord F x w π = some ρ ↔ lowerWord F x w.reverse ρ = some π := by
   simpa using (lowerWord_eq_some_iff hx (w := w.reverse) (π := ρ) (ρ := π)).symm
 
-/-- A path is reached from `π` by a defined lowering word exactly when it is reached by finitely
-many single lowering steps. -/
+/-- A path is reached from {lean}`π` by a defined lowering word exactly when it is reached by
+finitely many single lowering steps. -/
 theorem exists_lowerWord_eq_some_iff_reflTransGen :
     (∃ w, lowerWord F x w π = some ρ) ↔
       Relation.ReflTransGen (fun p q ↦ ∃ i, lower (F i) (x i) p = some q) π ρ :=
   List.exists_foldlM_eq_some_iff_reflTransGen
 
-/-- A path is reached from `π` by a defined raising word exactly when it is reached by finitely
-many single raising steps. -/
+/-- A path is reached from {lean}`π` by a defined raising word exactly when it is reached by
+finitely many single raising steps. -/
 theorem exists_raiseWord_eq_some_iff_reflTransGen :
     (∃ w, raiseWord F x w π = some ρ) ↔
       Relation.ReflTransGen (fun p q ↦ ∃ i, raise (F i) (x i) p = some q) π ρ :=

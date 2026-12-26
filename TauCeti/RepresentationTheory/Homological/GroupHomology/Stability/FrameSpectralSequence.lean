@@ -10,56 +10,62 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FrameComplex
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Hyperhomology
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Permutation
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FrameComplex.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The spectral sequence of `GL_n` acting on the frame complex over a semilocal ring
+# The spectral sequence of $`\operatorname{GL}_n` acting on the frame complex over a semilocal ring
 
-Let `R` be a commutative ring with finitely many maximal ideals. The general linear group
-`GL_n(R)` acts on the augmented complex `C` of unimodular frames of `Rⁿ`
-(`TauCeti.frameSystem`), whose term in degree `p` is the permutation representation `k[F_p]` on
-the frames with `p` columns. The spectral sequence of group hyperhomology
-(`HomologicalComplex.groupHyperhomologySpectralSequence`) has first page
-`E¹_(p,q) = H_q(GL_n(R), k[F_p])` and abuts to the hyperhomology `H_(p+q)(GL_n(R); C)`. This is
-Suslin's spectral sequence, through which Suslin, and Nesterenko and Suslin, prove homological
-stability for `GL_n` over infinite fields and over local rings with infinite residue field. This
-file identifies its first page and the range in which its abutment vanishes.
+Let $`R` be a commutative ring with finitely many maximal ideals. The general linear group
+$`\operatorname{GL}_n(R)` acts on the augmented complex $`C` of unimodular frames of $`R^n`
+({name}`TauCeti.frameSystem`), whose term in degree $`p` is the permutation representation $`k[F_p]`
+on the frames with $`p` columns. The spectral sequence of group hyperhomology
+({name}`HomologicalComplex.groupHyperhomologySpectralSequence`) has first page
+$`E^1_{p,q} = H_q(\operatorname{GL}_n(R), k[F_p])` and abuts to the hyperhomology
+$`H_{p+q}(\operatorname{GL}_n(R); C)`. This is Suslin's spectral sequence, through which Suslin, and
+Nesterenko and Suslin, prove homological stability for $`\operatorname{GL}_n` over infinite fields
+and over local rings with infinite residue field. This file identifies its first page and the range
+in which its abutment vanishes.
 
-* **The first page.** For `p ≤ n`, `GL_n(R)` acts transitively on `F_p`
-  (`TauCeti.isPretransitive_frameSystem`), and the stabiliser of the standard frame
-  `(e₁, …, e_p)` (`TauCeti.standardUnimodularFrame`) is the affine group `A_{n-p,p}(R)` of block
-  matrices `(g 0; u 1)` (`TauCeti.stabilizerStandardUnimodularFrameEquivAffineGroup`). By Shapiro's
-  lemma `E¹_(p,q) ≅ H_q(A_{n-p,p}(R), k)` (`TauCeti.frameSpectralSequenceFirstPageXIso`). For
-  `p > n` there are no frames with `p` columns over a nontrivial ring, and `E¹_(p,q) = 0`
-  (`TauCeti.isZero_frameSpectralSequenceFirstPageX_of_lt`).
-* **The abutment.** If moreover every residue field of `R` is infinite, the frame complex is
-  exact in every degree `p < n` (`TauCeti.frameSystem_chainComplex_exactAt_of_lt`), so the
-  hyperhomology vanishes in every degree `< n`
-  (`TauCeti.isZero_groupHyperhomology_frameSystem_of_lt`).
+* *The first page.* For $`p \le n`, $`\operatorname{GL}_n(R)` acts transitively on $`F_p`
+  ({name}`TauCeti.isPretransitive_frameSystem`), and the stabiliser of the standard frame
+  $`(e_1, \ldots, e_p)` ({name}`TauCeti.standardUnimodularFrame`) is the affine group
+  $`A_{n-p,p}(R)` of block matrices $`\begin{pmatrix} g & 0 \\ u & 1 \end{pmatrix}`
+  ({name}`TauCeti.stabilizerStandardUnimodularFrameEquivAffineGroup`). By Shapiro's lemma
+  $`E^1_{p,q} \cong H_q(A_{n-p,p}(R), k)` ({forward}`TauCeti.frameSpectralSequenceFirstPageXIso`).
+  For $`p > n` there are no frames with $`p` columns over a nontrivial ring, and $`E^1_{p,q} = 0`
+  ({forward}`TauCeti.isZero_frameSpectralSequenceFirstPageX_of_lt`).
+* *The abutment.* If moreover every residue field of $`R` is infinite, the frame complex is
+  exact in every degree $`p < n` ({name}`TauCeti.frameSystem_chainComplex_exactAt_of_lt`), so the
+  hyperhomology vanishes in every degree $`< n`
+  ({forward}`TauCeti.isZero_groupHyperhomology_frameSystem_of_lt`).
 
-The Nesterenko–Suslin property, that `g ↦ diag(g, 1)` induces isomorphisms
-`H_q(GL_{n-p}(R)) ≅ H_q(A_{n-p,p}(R))` for such rings, then rewrites the first page as
-`E¹_(p,q) ≅ H_q(GL_{n-p}(R))`.
+The Nesterenko–Suslin property, that $`g \mapsto \operatorname{diag}(g, 1)` induces isomorphisms
+$`H_q(\operatorname{GL}_{n-p}(R)) \cong H_q(A_{n-p,p}(R))` for such rings, then rewrites the first
+page as $`E^1_{p,q} \cong H_q(\operatorname{GL}_{n-p}(R))`.
 
 ## Main definitions
 
-* `TauCeti.groupHomologyFrameSystemIso`: Shapiro's lemma, `H_q(GL_n(R), k[F_p]) ≅
-  H_q(A_{n-p,p}(R), k)`.
-* `TauCeti.frameSpectralSequenceFirstPageXIso`: the first page, `E¹_(p,q) ≅ H_q(A_{n-p,p}(R), k)`.
+* {forward}`TauCeti.groupHomologyFrameSystemIso`: Shapiro's lemma,
+  $`H_q(\operatorname{GL}_n(R), k[F_p]) \cong H_q(A_{n-p,p}(R), k)`.
+* {forward}`TauCeti.frameSpectralSequenceFirstPageXIso`: the first page,
+  $`E^1_{p,q} \cong H_q(A_{n-p,p}(R), k)`.
 
 ## Main results
 
-* `TauCeti.isZero_frameSpectralSequenceFirstPageX_of_lt`: `E¹_(p,q) = 0` for `p > n`.
-* `TauCeti.isZero_groupHyperhomology_frameSystem_of_lt`: over a semilocal ring with infinite
-  residue fields, `H_i(GL_n(R); C) = 0` for `i < n`.
+* {forward}`TauCeti.isZero_frameSpectralSequenceFirstPageX_of_lt`: $`E^1_{p,q} = 0` for $`p > n`.
+* {forward}`TauCeti.isZero_groupHyperhomology_frameSystem_of_lt`: over a semilocal ring with
+  infinite residue fields, $`H_i(\operatorname{GL}_n(R); C) = 0` for $`i < n`.
 
 ## References
 
-* A. A. Suslin, *Homology of `GL_n`, characteristic classes and Milnor K-theory*, in Algebraic
-  K-theory, number theory, geometry and analysis, Lecture Notes in Math. 1046, Springer, 1984,
-  357–375, §2.
+* A. A. Suslin, _Homology of $`\operatorname{GL}_n`, characteristic classes and Milnor K-theory_, in
+  Algebraic K-theory, number theory, geometry and analysis, Lecture Notes in Math. 1046, Springer,
+  1984, 357–375, §2.
 * Yu. P. Nesterenko and A. A. Suslin, *Homology of the full linear group over a local ring, and
   Milnor's K-theory*, Math. USSR-Izv. 34 (1990), 121–145, §§1–2.
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   Proposition 3.7.
 -/
 
@@ -75,12 +81,12 @@ universe u
 
 variable (k R : Type u) [CommRing k] [CommRing R]
 
-/-- **Shapiro's lemma for the frames of a semilocal ring.** Over a commutative ring with finitely
-many maximal ideals, the homology of `GL_n(R)` with coefficients in the permutation
-representation on the frames of `Rⁿ` with `p ≤ n` columns is the homology of the affine group
-`A_{n-p,p}(R)`, the stabiliser of the standard frame. Its inverse is the map induced by the
-inclusion of the stabiliser and by `r ↦ r • [e₁, …, e_p]`
-(`TauCeti.groupHomologyFrameSystemIso_inv`). -/
+/-- *Shapiro's lemma for the frames of a semilocal ring.* Over a commutative ring with finitely
+many maximal ideals, the homology of $`\operatorname{GL}_n(R)` with coefficients in the permutation
+representation on the frames of $`R^n` with $`p \le n` columns is the homology of the affine group
+$`A_{n-p,p}(R)`, the stabiliser of the standard frame. Its inverse is the map induced by the
+inclusion of the stabiliser and by $`r \mapsto r \cdot [e_1, \ldots, e_p]`
+({forward}`TauCeti.groupHomologyFrameSystemIso_inv`). -/
 def groupHomologyFrameSystemIso [Finite (MaximalSpectrum R)] {p n : ℕ} (h : p ≤ n) (q : ℕ) :
     groupHomology (Rep.ofMulAction k (GL (Fin n) R) ((frameSystem R (Fin n)).carrier p)) q ≅
       groupHomology (Rep.trivial k (affineGroup R (Fin (n - p)) (Fin p)) k) q :=
@@ -90,7 +96,7 @@ def groupHomologyFrameSystemIso [Finite (MaximalSpectrum R)] {p n : ℕ} (h : p 
 
 /-- The inverse of Shapiro's isomorphism for the frames is the map induced by the identification
 of the affine group with the stabiliser of the standard frame, followed by the map induced by the
-inclusion of the stabiliser and by `r ↦ r • [e₁, …, e_p]`. -/
+inclusion of the stabiliser and by $`r \mapsto r \cdot [e_1, \ldots, e_p]`. -/
 @[simp]
 theorem groupHomologyFrameSystemIso_inv [Finite (MaximalSpectrum R)] {p n : ℕ} (h : p ≤ n)
     (q : ℕ) :
@@ -107,10 +113,11 @@ theorem groupHomologyFrameSystemIso_inv [Finite (MaximalSpectrum R)] {p n : ℕ}
 
 variable {k R}
 
-/-- **The first page of the frame spectral sequence over a semilocal ring.** For `GL_n(R)` acting
-on the frame complex of `Rⁿ`, the term `E¹_(p,q) = H_q(GL_n(R), k[F_p])` of the spectral sequence
-of group hyperhomology is the homology `H_q(A_{n-p,p}(R), k)` of the affine group, for `p ≤ n`. It
-sits at the position `(-q - 2p, p)` of Mathlib's cohomological indexing. -/
+/-- *The first page of the frame spectral sequence over a semilocal ring.* For
+$`\operatorname{GL}_n(R)` acting on the frame complex of $`R^n`, the term
+$`E^1_{p,q} = H_q(\operatorname{GL}_n(R), k[F_p])` of the spectral sequence of group hyperhomology
+is the homology $`H_q(A_{n-p,p}(R), k)` of the affine group, for $`p \le n`. It sits at the position
+$`(-q - 2p, p)` of Mathlib's cohomological indexing. -/
 def frameSpectralSequenceFirstPageXIso [Finite (MaximalSpectrum R)] {p n : ℕ} (h : p ≤ n)
     (q : ℕ) :
     ((((frameSystem R (Fin n)).chainComplex k).groupHyperhomologySpectralSequence.page 2).X
@@ -120,8 +127,9 @@ def frameSpectralSequenceFirstPageXIso [Finite (MaximalSpectrum R)] {p n : ℕ} 
     (groupHomology.functor k _ q).mapIso ((frameSystem R (Fin n)).chainComplexXIso k p) ≪≫
     groupHomologyFrameSystemIso k R h q
 
-/-- **The frame spectral sequence has no columns beyond the rank.** Over a nontrivial ring there are
-no frames of `Rᵐ` with more than `card m` columns, so `E¹_(p,q) = 0` for `p > card m`. -/
+/-- *The frame spectral sequence has no columns beyond the rank.* Over a nontrivial ring there are
+no frames of $`R^m` with more than $`\operatorname{card} m` columns, so $`E^1_{p,q} = 0` for
+$`p > \operatorname{card} m`. -/
 theorem isZero_frameSpectralSequenceFirstPageX_of_lt [Nontrivial R] {m : Type u} [Fintype m]
     [DecidableEq m] {p : ℕ} (h : Fintype.card m < p) (q : ℕ) :
     IsZero ((((frameSystem R m).chainComplex k).groupHyperhomologySpectralSequence.page 2).X
@@ -133,9 +141,10 @@ theorem isZero_frameSpectralSequenceFirstPageX_of_lt [Nontrivial R] {m : Type u}
   exact (groupHomology.functor k _ q).map_isZero
     ((Rep.isZero_ofMulAction_of_isEmpty).of_iso ((frameSystem R m).chainComplexXIso k p))
 
-/-- **Vanishing of the abutment.** Over a semilocal ring all of whose residue fields are infinite,
-the group hyperhomology of `GL(Rᵐ)` with coefficients in the augmented frame complex of `Rᵐ`
-vanishes in every degree below the rank `card m`, the complex being exact in those degrees. -/
+/-- *Vanishing of the abutment.* Over a semilocal ring all of whose residue fields are infinite, the
+group hyperhomology of $`\operatorname{GL}(R^m)` with coefficients in the augmented frame complex of
+$`R^m` vanishes in every degree below the rank $`\operatorname{card} m`, the complex being exact in
+those degrees. -/
 theorem isZero_groupHyperhomology_frameSystem_of_lt [Finite (MaximalSpectrum R)]
     [∀ 𝔪 : MaximalSpectrum R, Infinite (R ⧸ 𝔪.asIdeal)] {m : Type u} [Fintype m]
     [DecidableEq m] {i : ℕ} (hi : i < Fintype.card m) :

@@ -9,52 +9,60 @@ public import TauCeti.Data.Fin.Basic
 public import TauCeti.RepresentationTheory.KLR.Presentation
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import TauCeti.Data.Matrix.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two disconnected colours
 
-Let `c ≠ d` be colours with Cartan entry `a_cd = 0`, so that `Q_cd = t_cd` is a constant unit
-(and `t_cd = t_dc`). On two strands, the idempotent `e(cd) + e(dc)` is central in the
-finite-colour quiver Hecke algebra `R₂`, and its corner is the fixed-content algebra
-`R(α_c + α_d)`. This file identifies that corner with the matrix algebra `M₂(k[y₁, y₂])`:
+Let $`c \ne d` be colours with Cartan entry $`a_{cd} = 0`, so that $`Q_{cd} = t_{cd}` is a constant
+unit (and $`t_{cd} = t_{dc}`). On two strands, the idempotent $`e(cd) + e(dc)` is central in the
+finite-colour quiver Hecke algebra $`R_2`, and its corner is the fixed-content algebra
+$`R(\alpha_c + \alpha_d)`. This file identifies that corner with the matrix algebra
+$`M_2(k[y_1, y_2])`:
 
-* `f(y₁, y₂) e(cd) ↦ f(y₁, y₂) E₁₁` and `f(y₁, y₂) e(dc) ↦ f(y₂, y₁) E₂₂`;
-* `ψ₁ e(cd) ↦ E₂₁` and `ψ₁ e(dc) ↦ t_cd E₁₂`.
+* $`f(y_1, y_2) e(cd) \mapsto f(y_1, y_2) E_{11}` and
+  $`f(y_1, y_2) e(dc) \mapsto f(y_2, y_1) E_{22}`;
+* $`\psi_1 e(cd) \mapsto E_{21}` and $`\psi_1 e(dc) \mapsto t_{cd} E_{12}`.
 
-The dots do not go to scalar matrices, since `ψ₁ y₂ e(cd) = y₁ ψ₁ e(cd)`: a crossing of two
-different colours exchanges the dots. The isomorphism holds over every commutative ring, for every
-finite colour set and all parameters. The relations defining `R(α_c + α_d)` only involve the
-colours `c` and `d`, so for an infinite colour set it applies to the parameters restricted
-(`TauCeti.KLR.Parameters.restrict`) to any finite set of colours containing `c` and `d`.
+The dots do not go to scalar matrices, since $`\psi_1 y_2 e(cd) = y_1 \psi_1 e(cd)`: a crossing of
+two different colours exchanges the dots. The isomorphism holds over every commutative ring, for
+every finite colour set and all parameters. The relations defining $`R(\alpha_c + \alpha_d)` only
+involve the colours $`c` and $`d`, so for an infinite colour set it applies to the parameters
+restricted
+({name (scope := "TauCeti.RepresentationTheory.KLR.Parameters.Restrict")}`TauCeti.KLR.Parameters.restrict`)
+to any finite set of colours containing $`c` and $`d`.
 
-Both directions are built from universal properties, so neither the basis theorem nor the
-polynomial representation is used. The map `TauCeti.KLR.QuiverHeckeAlgebra.toMatrix` out of `R₂`
+Both directions are built from universal properties, so neither the basis theorem nor the polynomial
+representation is used. The map {forward}`TauCeti.KLR.QuiverHeckeAlgebra.toMatrix` out of $`R_2`
 comes from the presentation and kills the other sequence idempotents. The inverse comes from the
-universal property of matrix algebras (`Matrix.liftOfMatrixUnits`): the elements `e(cd)`,
-`t_cd⁻¹ ψ₁ e(dc)`, `ψ₁ e(cd)` and `e(dc)` form a complete system of matrix units in the corner,
-because `ψ₁² e(cd) = t_cd e(cd)` and `ψ₁² e(dc) = t_cd e(dc)`; these are instances of
-`TauCeti.KLR.QuiverHeckeAlgebra.psi_mul_self_mul_e_of_cartan_eq_zero`.
+universal property of matrix algebras ({name}`Matrix.liftOfMatrixUnits`): the elements $`e(cd)`,
+$`t_{cd}^{-1} \psi_1 e(dc)`, $`\psi_1 e(cd)` and $`e(dc)` form a complete system of matrix units in
+the corner, because $`\psi_1^2 e(cd) = t_{cd} e(cd)` and $`\psi_1^2 e(dc) = t_{cd} e(dc)`; these are
+instances of {name}`TauCeti.KLR.QuiverHeckeAlgebra.psi_mul_self_mul_e_of_cartan_eq_zero`.
 
 ## Main definitions
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.toMatrix`: the map `R₂ → M₂(k[y₁, y₂])` above.
-* `TauCeti.KLR.QuiverHeckeAlgebra.cornerMatrixEquiv`:
-  `(e(cd) + e(dc)) R₂ (e(cd) + e(dc)) ≃ₐ M₂(k[y₁, y₂])`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.toMatrix`: the map $`R_2 \to M_2(k[y_1, y_2])` above.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.cornerMatrixEquiv`:
+  $`(e(cd) + e(dc)) R_2 (e(cd) + e(dc))` is isomorphic as a $`k`-algebra to $`M_2(k[y_1, y_2])`.
 
 ## Main results
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.isMulCentral_e_add_e`: `e(cd) + e(dc)` is central.
-* `TauCeti.KLR.QuiverHeckeAlgebra.val_cornerMatrixEquiv_symm_single_zero_zero` and
-  `TauCeti.KLR.QuiverHeckeAlgebra.val_cornerMatrixEquiv_symm_single_one_one`: the inverse sends
-  `f E₁₁` to `f(y₁, y₂) e(cd)` and `f E₂₂` to `f(y₂, y₁) e(dc)`, for every polynomial `f`.
-* `TauCeti.KLR.QuiverHeckeAlgebra.toMatrix_surjective` and
-  `TauCeti.KLR.QuiverHeckeAlgebra.ker_toMatrix`: `M₂(k[y₁, y₂])` is the quotient of `R₂` by
-  `1 - e(cd) - e(dc)`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.isMulCentral_e_add_e`: $`e(cd) + e(dc)` is central.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.val_cornerMatrixEquiv_symm_single_zero_zero` and
+  {forward}`TauCeti.KLR.QuiverHeckeAlgebra.val_cornerMatrixEquiv_symm_single_one_one`: the inverse
+  sends $`f E_{11}` to $`f(y_1, y_2) e(cd)` and $`f E_{22}` to $`f(y_2, y_1) e(dc)`, for every
+  polynomial $`f`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.toMatrix_surjective` and
+  {forward}`TauCeti.KLR.QuiverHeckeAlgebra.ker_toMatrix`: $`M_2(k[y_1, y_2])` is the quotient of
+  $`R_2` by $`1 - e(cd) - e(dc)`.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.1.
 -/
 
@@ -75,7 +83,7 @@ section Idempotent
 
 variable (c d)
 
-/-- A crossing of two strands exchanges `e(cd)` and `e(dc)`. -/
+/-- A crossing of two strands exchanges $`e(cd)` and $`e(dc)`. -/
 private theorem psi_mul_e_pair : psi (P := P) (n := 2) 0 * e ![c, d] = e ![d, c] * psi 0 := by
   simpa using psi_mul_e (P := P) (n := 2) 0 ![c, d]
 
@@ -86,7 +94,7 @@ private theorem e_pair_mul_e_pair_swap (hcd : c ≠ d) : e (P := P) ![c, d] * e 
 
 variable (P)
 
-/-- The two arrangements of two distinct colours give an idempotent `e(cd) + e(dc)`. -/
+/-- The two arrangements of two distinct colours give an idempotent $`e(cd) + e(dc)`. -/
 theorem isIdempotentElem_e_add_e (hcd : c ≠ d) :
     IsIdempotentElem (e (P := P) ![c, d] + e ![d, c]) := by
   have h₁ := e_pair_mul_e_pair_swap (P := P) c d hcd
@@ -94,7 +102,7 @@ theorem isIdempotentElem_e_add_e (hcd : c ≠ d) :
   simp only [IsIdempotentElem, add_mul, mul_add, h₁, h₂, (isIdempotentElem_e P 2 _).eq,
     add_zero, zero_add]
 
-/-- The idempotent `e(cd) + e(dc)` is central: crossings exchange its two summands. -/
+/-- The idempotent $`e(cd) + e(dc)` is central: crossings exchange its two summands. -/
 theorem isMulCentral_e_add_e : IsMulCentral (e (P := P) ![c, d] + e ![d, c]) := by
   classical
   let w : (Fin 2 → I) → k := fun i =>
@@ -111,7 +119,7 @@ end Idempotent
 
 variable (hcd : c ≠ d) (hA : A.cartan c d = 0)
 
-/-- The generator images of `toMatrix`. -/
+/-- The generator images of {forward}`toMatrix`. -/
 private def matrixIdempotent (c d : I) (i : Fin 2 → I) :
     Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 2) k) :=
   if i = ![c, d] then single 0 0 1 else if i = ![d, c] then single 1 1 1 else 0
@@ -266,9 +274,10 @@ private theorem toMatrixRelations (hA : A.cartan c d = 0) :
   braid h i := by
     omega
 
-/-- The map from the two-strand quiver Hecke algebra to `M₂(k[y₁, y₂])` for disconnected colours
-`c ≠ d`. It sends `e(cd)` and `e(dc)` to the diagonal matrix units and kills every other sequence
-idempotent; `y₁ ↦ diag(y₁, y₂)`, `y₂ ↦ diag(y₂, y₁)` and `ψ₁ ↦ E₂₁ + t_cd E₁₂`. -/
+/-- The map from the two-strand quiver Hecke algebra to $`M_2(k[y_1, y_2])` for disconnected colours
+$`c \ne d`. It sends $`e(cd)` and $`e(dc)` to the diagonal matrix units and kills every other
+sequence idempotent; $`y_1 \mapsto \operatorname{diag}(y_1, y_2)`,
+$`y_2 \mapsto \operatorname{diag}(y_2, y_1)` and $`\psi_1 \mapsto E_{21} + t_{cd} E_{12}`. -/
 def toMatrix : QuiverHeckeAlgebra P 2 →ₐ[k] Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 2) k) :=
   lift _ _ _ (toMatrixRelations P hcd hA)
 
@@ -287,7 +296,7 @@ theorem toMatrix_psi (r : Fin (2 - 1)) :
     toMatrix P hcd hA (psi r) = single 1 0 1 + single 0 1 (C (P.t c d hcd : k)) :=
   lift_psi _ r
 
-/-- The idempotent `e(cd) + e(dc)` goes to the unit. -/
+/-- The idempotent $`e(cd) + e(dc)` goes to the unit. -/
 theorem toMatrix_e_add_e : toMatrix P hcd hA (e ![c, d] + e ![d, c]) = 1 := by
   ext a b : 1
   fin_cases a <;> fin_cases b <;> simp [(vec_ne hcd).symm]
@@ -310,11 +319,11 @@ private theorem psi_mul_y_mul_e {i : Fin 2 → I} (hi : i 0 ≠ i 1) (r : Fin 2)
   · have h : psi 0 * y 1 * e i = y 0 * psi 0 * e i := psi_mul_y_mul_e_of_ne (P := P) 0 i hi
     simpa [mul_assoc] using h
 
-/-- The first column of matrix units, `E₁₁ = e(cd)` and `E₂₁ = ψ₁ e(cd)`. -/
+/-- The first column of matrix units, $`E_{11} = e(cd)` and $`E_{21} = \psi_1 e(cd)`. -/
 private def unitCol (c d : I) : Fin 2 → QuiverHeckeAlgebra P 2 :=
   ![e ![c, d], psi 0 * e ![c, d]]
 
-/-- The first row of matrix units, `E₁₁ = e(cd)` and `E₁₂ = t_cd⁻¹ ψ₁ e(dc)`. -/
+/-- The first row of matrix units, $`E_{11} = e(cd)` and $`E_{12} = t_{cd}^{-1} \psi_1 e(dc)`. -/
 private def unitRow : Fin 2 → QuiverHeckeAlgebra P 2 :=
   ![e ![c, d], (↑(P.t c d hcd)⁻¹ : k) • (psi 0 * e ![d, c])]
 
@@ -340,7 +349,7 @@ private theorem unitRow_mul_unitCol (b a : Fin 2) :
     simp [unitRow, unitCol, e_mul_e, mul_assoc, e_pair_mul_psi_mul, (vec_ne hcd).symm,
       psi_mul_psi_mul_e_pair P hcd hA, smul_smul]
 
-/-- The matrix units `E_ab = E_a1 E_1b` of the corner, before compression. -/
+/-- The matrix units $`E_{ab} = E_{a1} E_{1b}` of the corner, before compression. -/
 private def unitMat (a b : Fin 2) : QuiverHeckeAlgebra P 2 := unitCol P c d a * unitRow P hcd b
 
 private theorem unitCol_mul_e (a : Fin 2) : unitCol P c d a * e ![c, d] = unitCol P c d a := by
@@ -369,7 +378,7 @@ private theorem unitMat_zero_one :
     unitMat P hcd 0 1 = (↑(P.t c d hcd)⁻¹ : k) • (psi 0 * e ![d, c]) := by
   simp [unitMat, unitCol, unitRow, e_pair_mul_psi_mul, e_mul_e]
 
-/-- The image of the scalar `y_r`: `y_r e(cd) + y_{3-r} e(dc)`. -/
+/-- The image of the scalar $`y_r`: $`y_r e(cd) + y_{3-r} e(dc)`. -/
 private def dotPair (c d : I) (r : Fin 2) : QuiverHeckeAlgebra P 2 :=
   y r * e ![c, d] + y r.rev * e ![d, c]
 
@@ -409,7 +418,7 @@ end MatrixUnits
 
 section Corner
 
-/-- Compression onto the corner of the central idempotent `e(cd) + e(dc)`. -/
+/-- Compression onto the corner of the central idempotent $`e(cd) + e(dc)`. -/
 private def compress : QuiverHeckeAlgebra P 2 →ₐ[k] (isIdempotentElem_e_add_e P c d hcd).Corner :=
   (isIdempotentElem_e_add_e P c d hcd).compressAlgHom k (isMulCentral_e_add_e P c d)
 
@@ -439,7 +448,7 @@ private theorem sum_cornerUnit : ∑ a, cornerUnit P hcd a a = 1 := by
     unitMat_one_one P hcd hA, compress_e_add_e]
 
 /-- The commutative subalgebra of the corner generated by the images
-`y_r e(cd) + y_{3-r} e(dc)` of the scalar dots. -/
+$`y_r e(cd) + y_{3-r} e(dc)` of the scalar dots. -/
 private abbrev dotsSubalgebra : Subalgebra k (isIdempotentElem_e_add_e P c d hcd).Corner :=
   Algebra.adjoin k (Set.range fun r ↦ compress P hcd (dotPair P c d r))
 
@@ -449,7 +458,7 @@ private instance : IsMulCommutative (dotsSubalgebra P hcd) :=
     exact (commute_dotPair P r s).map _
 
 open scoped IsMulCommutative in
-/-- Evaluation of polynomials at the images `y_r e(cd) + y_{3-r} e(dc)` of the scalar dots. -/
+/-- Evaluation of polynomials at the images $`y_r e(cd) + y_{3-r} e(dc)` of the scalar dots. -/
 private def cornerDots :
     MvPolynomial (Fin 2) k →ₐ[k] (isIdempotentElem_e_add_e P c d hcd).Corner :=
   (dotsSubalgebra P hcd).val.comp (MvPolynomial.aeval fun r ↦
@@ -477,7 +486,7 @@ private theorem commute_cornerDots_cornerUnit (p : MvPolynomial (Fin 2) k) (a b 
   rintro _ ⟨r, rfl⟩
   exact (commute_unitMat_dotPair P hcd a b r).map _
 
-/-- The inverse of `toMatrix` on the corner. -/
+/-- The inverse of {name}`toMatrix` on the corner. -/
 private def fromMatrix :
     Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 2) k) →ₐ[k]
       (isIdempotentElem_e_add_e P c d hcd).Corner :=
@@ -488,7 +497,7 @@ private theorem fromMatrix_single (a b : Fin 2) (p : MvPolynomial (Fin 2) k) :
     fromMatrix P hcd hA (single a b p) = cornerDots P hcd p * cornerUnit P hcd a b :=
   liftOfMatrixUnits_single _ _ _ a b p
 
-/-- The inverse sends `y_r` times a matrix unit to the compressed product with the dot pair. -/
+/-- The inverse sends $`y_r` times a matrix unit to the compressed product with the dot pair. -/
 private theorem fromMatrix_single_X (a b r : Fin 2) :
     fromMatrix P hcd hA (single a b (X r)) =
       compress P hcd (dotPair P c d r * unitMat P hcd a b) := by
@@ -548,8 +557,8 @@ private theorem fromMatrix_comp_toMatrix :
     rw [AlgHom.comp_apply, toMatrix_psi, ← C_1, map_add, fromMatrix_single_C, fromMatrix_single_C,
       one_smul, ← map_add, key, map_mul, compress_e_add_e, mul_one]
 
-/-- The corner `(e(cd) + e(dc)) R₂ (e(cd) + e(dc))` of two disconnected colours, which is the
-fixed-content algebra `R(α_c + α_d)`, is the matrix algebra `M₂(k[y₁, y₂])`. -/
+/-- The corner $`(e(cd) + e(dc)) R_2 (e(cd) + e(dc))` of two disconnected colours, which is the
+fixed-content algebra $`R(\alpha_c + \alpha_d)`, is the matrix algebra $`M_2(k[y_1, y_2])`. -/
 def cornerMatrixEquiv :
     (isIdempotentElem_e_add_e P c d hcd).Corner ≃ₐ[k]
       Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 2) k) :=
@@ -588,7 +597,8 @@ private theorem val_cornerMatrixEquiv_symm_eq {x : QuiverHeckeAlgebra P 2}
     (hM : toMatrix P hcd hA x = M) : ((cornerMatrixEquiv P hcd hA).symm M).val = x := by
   rw [← hM, ← hx, ← val_compress P hcd, ← cornerMatrixEquiv_apply, AlgEquiv.symm_apply_apply]
 
-/-- Evaluating a polynomial at the dots, in the order given by `σ`, maps to a diagonal matrix. -/
+/-- Evaluating a polynomial at the dots, in the order given by {lean}`σ`, maps to a diagonal matrix.
+-/
 private theorem toMatrix_orderedProdEval (σ : Fin 2 → Fin 2) (p : MvPolynomial (Fin 2) k) :
     toMatrix P hcd hA (orderedProdEval (fun r ↦ y (σ r)) p) =
       Matrix.diagonal ![aeval (fun r ↦ X (σ r)) p, aeval (fun r ↦ X (σ r).rev) p] := by
@@ -605,7 +615,7 @@ private theorem toMatrix_orderedProdEval (σ : Fin 2 → Fin 2) (p : MvPolynomia
   funext a
   fin_cases a <;> simp [hev]
 
-/-- The inverse sends `f E₁₁` to `f(y₁, y₂) e(cd)`. -/
+/-- The inverse sends $`f E_{11}` to $`f(y_1, y_2) e(cd)`. -/
 @[simp]
 theorem val_cornerMatrixEquiv_symm_single_zero_zero (p : MvPolynomial (Fin 2) k) :
     ((cornerMatrixEquiv P hcd hA).symm (single 0 0 p)).val = orderedProdEval y p * e ![c, d] := by
@@ -618,7 +628,7 @@ theorem val_cornerMatrixEquiv_symm_single_zero_zero (p : MvPolynomial (Fin 2) k)
     ext a b : 1
     fin_cases a <;> fin_cases b <;> simp [aeval_X_left_apply]
 
-/-- The inverse sends `f E₂₂` to `f(y₂, y₁) e(dc)`. -/
+/-- The inverse sends $`f E_{22}` to $`f(y_2, y_1) e(dc)`. -/
 @[simp]
 theorem val_cornerMatrixEquiv_symm_single_one_one (p : MvPolynomial (Fin 2) k) :
     ((cornerMatrixEquiv P hcd hA).symm (single 1 1 p)).val =
@@ -631,20 +641,20 @@ theorem val_cornerMatrixEquiv_symm_single_one_one (p : MvPolynomial (Fin 2) k) :
     ext a b : 1
     fin_cases a <;> fin_cases b <;> simp [(vec_ne hcd).symm, aeval_X_left_apply]
 
-/-- The inverse sends `E₂₁` to `ψ₁ e(cd)`. -/
+/-- The inverse sends $`E_{21}` to $`\psi_1 e(cd)`. -/
 @[simp]
 theorem val_cornerMatrixEquiv_symm_single_one_zero :
     ((cornerMatrixEquiv P hcd hA).symm (single 1 0 1)).val = psi 0 * e ![c, d] := by
   rw [val_cornerMatrixEquiv_symm_single, unitMat_one_zero]
 
-/-- The inverse sends `E₁₂` to `t_cd⁻¹ ψ₁ e(dc)`. -/
+/-- The inverse sends $`E_{12}` to $`t_{cd}^{-1} \psi_1 e(dc)`. -/
 @[simp]
 theorem val_cornerMatrixEquiv_symm_single_zero_one :
     ((cornerMatrixEquiv P hcd hA).symm (single 0 1 1)).val =
       (↑(P.t c d hcd)⁻¹ : k) • (psi 0 * e ![d, c]) := by
   rw [val_cornerMatrixEquiv_symm_single, unitMat_zero_one]
 
-/-- The inverse sends the scalar matrix `f` to `f(y₁, y₂) e(cd) + f(y₂, y₁) e(dc)`. -/
+/-- The inverse sends the scalar matrix $`f` to $`f(y_1, y_2) e(cd) + f(y_2, y_1) e(dc)`. -/
 @[simp]
 theorem val_cornerMatrixEquiv_symm_diagonal (p : MvPolynomial (Fin 2) k) :
     ((cornerMatrixEquiv P hcd hA).symm (Matrix.diagonal fun _ ↦ p)).val =
@@ -656,12 +666,12 @@ theorem val_cornerMatrixEquiv_symm_diagonal (p : MvPolynomial (Fin 2) k) :
   rw [h, map_add, IsIdempotentElem.Corner.val_add, val_cornerMatrixEquiv_symm_single_zero_zero,
     val_cornerMatrixEquiv_symm_single_one_one]
 
-/-- The map `toMatrix` is surjective. -/
+/-- The map {name}`toMatrix` is surjective. -/
 theorem toMatrix_surjective : Function.Surjective (toMatrix P hcd hA) :=
   (isIdempotentElem_e_add_e P c d hcd).surjective_of_surjective_restrictCorner _
     (toMatrix_e_add_e P hcd hA) (cornerMatrixEquiv P hcd hA).surjective
 
-/-- The kernel of `toMatrix` is generated by `1 - e(cd) - e(dc)`: the matrix algebra is the
+/-- The kernel of {name}`toMatrix` is generated by $`1 - e(cd) - e(dc)`: the matrix algebra is the
 quotient of the two-strand quiver Hecke algebra by the complementary central idempotent. -/
 theorem ker_toMatrix :
     RingHom.ker (toMatrix P hcd hA :

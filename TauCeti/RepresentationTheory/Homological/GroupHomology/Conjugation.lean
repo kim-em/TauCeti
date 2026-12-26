@@ -8,28 +8,34 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.InnerConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation and corestriction in group homology
 
-Let `A ≤ G`, `β : B →* G`, and suppose `g⁻¹β(B)g ⊆ A`. Conjugating `β` by `g⁻¹`
-and acting by `g⁻¹` on coefficients gives a compatible pair from `B` to `A`, hence a map
-`Hₙ(B, Res_β M) ⟶ Hₙ(A, Res_A M)`. The homomorphism `β` need not be injective.
+Let $`A \le G`, $`\beta` a group homomorphism from $`B` to $`G`, and suppose
+$`g^{-1}\beta(B)g \subseteq A`. Conjugating $`\beta` by $`g^{-1}` and acting by $`g^{-1}` on
+coefficients gives a compatible pair from $`B` to $`A`, hence a map
+$`H_n(B, \operatorname{Res}_{\beta} M) \longrightarrow H_n(A, \operatorname{Res}_A M)`. The
+homomorphism $`\beta` need not be injective.
 
-For a subgroup `H ≤ G` and `g : G`, `Subgroup.groupHomologyConj` is the conjugation map
-`c_g : Hₙ(H, M) → Hₙ(gHg⁻¹, M)` induced by `h ↦ g h g⁻¹` on groups and by `M.ρ g` on
-coefficients, the homological counterpart of `Subgroup.groupCohomologyConj`. In degree zero it
-sends the class of `m` to the class of `g • m`. After identifying the target subgroups, `c_1` is
-the identity (`Subgroup.groupHomologyConj_one`), `c_g ∘ c_h = c_{gh}`
-(`Subgroup.groupHomologyConj_mul`), and `c_g` is the identity for `g ∈ H`
-(`Subgroup.groupHomologyConj_of_mem`), by the inner triviality
-`TauCeti.groupHomology.map_eq_id_of_inner`. Finally `c_g` is the conjugation-corestriction map
-from `H` to `gHg⁻¹` for the inclusion of `H` and the element `g⁻¹`
-(`Subgroup.groupHomologyConj_eq_conjCores`).
+For a subgroup $`H \le G` and $`g : G`, {forward}`Subgroup.groupHomologyConj` is the conjugation map
+$`c_g : H_n(H, M) \to H_n(gHg^{-1}, M)` induced by $`h \mapsto g h g^{-1}` on groups and by
+{name}`Rep.ρ` of $`M` at $`g` on coefficients, the homological counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Conjugation")}`Subgroup.groupCohomologyConj`.
+In degree zero it sends the class of $`m` to the class of $`g \cdot m`. After identifying the target
+subgroups, $`c_1` is the identity ({forward}`Subgroup.groupHomologyConj_one`),
+$`c_g \circ c_h = c_{gh}` ({forward}`Subgroup.groupHomologyConj_mul`), and $`c_g` is the identity
+for $`g \in H` ({forward}`Subgroup.groupHomologyConj_of_mem`), by the inner triviality
+{name}`TauCeti.groupHomology.map_eq_id_of_inner`. Finally $`c_g` is the conjugation-corestriction
+map from $`H` to $`gHg^{-1}` for the inclusion of $`H` and the element $`g^{-1}`
+({forward}`Subgroup.groupHomologyConj_eq_conjCores`).
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §8.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §8.
 -/
 
 public section
@@ -45,19 +51,19 @@ open _root_.groupHomology
 
 variable {k G B : Type u} [CommRing k] [Group G] [Group B]
 
-/-- Conjugating `β` by `g⁻¹` gives a homomorphism into the target subgroup. -/
+/-- Conjugating {lean}`β` by $`g^{-1}` gives a homomorphism into the target subgroup. -/
 def conjCoresHom (A : Subgroup G) (β : B →* G) (g : G)
     (h : ∀ b, g⁻¹ * β b * g ∈ A) : B →* A :=
   ((MulAut.conj g⁻¹).toMonoidHom.comp β).codRestrict A (fun b ↦ by simpa using h b)
 
-/-- The conjugation homomorphism sends `b` to `g⁻¹ * β b * g` in the ambient group. -/
+/-- The conjugation homomorphism sends {lean}`b` to {lean}`g⁻¹ * β b * g` in the ambient group. -/
 @[simp]
 theorem conjCoresHom_apply (A : Subgroup G) (β : B →* G) (g : G)
     (h : ∀ b, g⁻¹ * β b * g ∈ A) (b : B) :
     (conjCoresHom A β g h b : G) = g⁻¹ * β b * g := by
   simp [conjCoresHom]
 
-/-- The coefficient map for conjugation followed by homological corestriction acts by `g⁻¹`. -/
+/-- The coefficient map for conjugation followed by homological corestriction acts by $`g^{-1}`. -/
 def conjCoresCoeff (M : Rep k G) (A : Subgroup G) (β : B →* G) (g : G)
     (h : ∀ b, g⁻¹ * β b * g ∈ A) :
     res β M ⟶ res (conjCoresHom A β g h) (res A.subtype M) :=
@@ -69,22 +75,22 @@ def conjCoresCoeff (M : Rep k G) (A : Subgroup G) (β : B →* G) (g : G)
     congr 1
     group⟩
 
-/-- The underlying linear map of the homological conjugation coefficient map is `M.ρ g⁻¹`. -/
+/-- The underlying linear map of the homological conjugation coefficient map is {lean}`M.ρ g⁻¹`. -/
 @[simp]
 theorem conjCoresCoeff_hom_toLinearMap (M : Rep k G) (A : Subgroup G) (β : B →* G) (g : G)
     (h : ∀ b, g⁻¹ * β b * g ∈ A) :
     (conjCoresCoeff M A β g h).hom.toLinearMap = M.ρ g⁻¹ := by
   rfl
 
-/-- The homological conjugation coefficient map acts by `g⁻¹` on each vector. -/
+/-- The homological conjugation coefficient map acts by $`g^{-1}` on each vector. -/
 @[simp]
 theorem conjCoresCoeff_hom_apply (M : Rep k G) (A : Subgroup G) (β : B →* G) (g : G)
     (h : ∀ b, g⁻¹ * β b * g ∈ A) (m : M) :
     (conjCoresCoeff M A β g h).hom m = M.ρ g⁻¹ m := by
   rfl
 
-/-- Conjugation and corestriction along an arbitrary group homomorphism.
-The compatible pair has homomorphism `b ↦ g⁻¹ * β b * g` and coefficient map `M.ρ g⁻¹`. -/
+/-- Conjugation and corestriction along an arbitrary group homomorphism. The compatible pair has
+homomorphism {lean}`fun b ↦ g⁻¹ * β b * g` and coefficient map {lean}`M.ρ g⁻¹`. -/
 noncomputable def conjCores (M : Rep k G) (A : Subgroup G) (β : B →* G) (g : G)
     (h : ∀ b, g⁻¹ * β b * g ∈ A) (n : ℕ) :
     groupHomology (res β M) n ⟶ groupHomology (res A.subtype M) n :=
@@ -97,7 +103,8 @@ theorem conjCores_def (M : Rep k G) (A : Subgroup G) (β : B →* G) (g : G)
       map (conjCoresHom A β g h) (conjCoresCoeff M A β g h) n := by
   rfl
 
-/-- In degree zero, conjugation-corestriction sends the class of `m` to the class of `g⁻¹·m`. -/
+/-- In degree zero, conjugation-corestriction sends the class of {lean}`m` to the class of
+$`g^{-1}\cdot m`. -/
 @[simp]
 theorem conjCores_H0π_apply (M : Rep k G) (A : Subgroup G) (β : B →* G) (g : G)
     (h : ∀ b, g⁻¹ * β b * g ∈ A) (m : M) :
@@ -106,7 +113,7 @@ theorem conjCores_H0π_apply (M : Rep k G) (A : Subgroup G) (β : B →* G) (g :
   rw [conjCores_def, H0π_comp_map_apply, conjCoresCoeff_hom_apply]
 
 /-- Under the degree-zero coinvariant isomorphisms, conjugation-corestriction sends
-the class of `m` to the class of `g⁻¹·m`. -/
+the class of {lean}`m` to the class of $`g^{-1}\cdot m`. -/
 theorem conjCores_H0Iso_hom_apply (M : Rep k G) (A : Subgroup G)
     (β : B →* G) (g : G) (h : ∀ b, g⁻¹ * β b * g ∈ A) (m : M) :
     (H0Iso (res A.subtype M)).hom
@@ -116,7 +123,7 @@ theorem conjCores_H0Iso_hom_apply (M : Rep k G) (A : Subgroup G)
   rw [coinvariantsMk_comp_H0Iso_inv_apply, conjCores_H0π_apply, H0π_comp_H0Iso_hom_apply]
 
 /-- A further change-of-group map followed by conjugation-corestriction composes its
-homomorphism with `β`, without requiring either homomorphism to be injective. -/
+homomorphism with {lean}`β`, without requiring either homomorphism to be injective. -/
 @[reassoc]
 theorem conjCores_comp {B' : Type u} [Group B'] (M : Rep k G) (A : Subgroup G)
     (β : B →* G) (β' : B' →* B) (g : G) (h : ∀ b, g⁻¹ * β b * g ∈ A) (n : ℕ) :
@@ -132,7 +139,7 @@ theorem conjCores_comp {B' : Type u} [Group B'] (M : Rep k G) (A : Subgroup G)
       Representation.IntertwiningMap.toLinearMap_id,
       resMap_hom_toLinearMap, conjCoresCoeff_hom_toLinearMap, LinearMap.id_apply]
 
-/-- At `g = 1`, conjugation-corestriction is the ordinary change-of-group map
+/-- At $`g = 1`, conjugation-corestriction is the ordinary change-of-group map
 with the identity coefficient morphism. -/
 theorem conjCores_one (M : Rep k G) (A : Subgroup G) (β : B →* G)
     (hβ : ∀ b, β b ∈ A) (n : ℕ) :
@@ -189,8 +196,9 @@ open _root_.groupHomology
 
 variable {k G : Type u} [CommRing k] [Group G] (H : Subgroup G) (A : Rep k G)
 
-/-- The coefficient morphism for homological conjugation by `g` acts by `A.ρ g`, from the
-restriction to `H` to the restriction to `gHg⁻¹` pulled back along `h ↦ g h g⁻¹`. -/
+/-- The coefficient morphism for homological conjugation by {lean}`g` acts by {lean}`A.ρ g`, from
+the restriction to {lean}`H` to the restriction to $`gHg^{-1}` pulled back along
+$`h \mapsto g h g^{-1}`. -/
 def groupHomologyConjCoeff (g : G) :
     res H.subtype A ⟶
       res (equivSMul (MulAut.conj g) H).toMonoidHom (res (MulAut.conj g • H).subtype A) :=
@@ -202,41 +210,41 @@ def groupHomologyConjCoeff (g : G) :
     group⟩
 
 /-- The underlying linear map of the homological conjugation coefficient morphism is the action
-of `g`. -/
+of {lean}`g`. -/
 @[simp]
 theorem groupHomologyConjCoeff_hom_toLinearMap (g : G) :
     (groupHomologyConjCoeff H A g).hom.toLinearMap = A.ρ g :=
   (rfl)
 
-/-- The homological conjugation coefficient morphism acts by `g` on each vector. -/
+/-- The homological conjugation coefficient morphism acts by {lean}`g` on each vector. -/
 @[simp]
 theorem groupHomologyConjCoeff_hom_apply (g : G) (m : A) :
     (groupHomologyConjCoeff H A g).hom m = A.ρ g m :=
   (rfl)
 
-/-- Conjugation by `g` sends the homology of `H` to that of `gHg⁻¹`, through the group
-isomorphism `h ↦ g h g⁻¹` and the action of `g` on coefficients. -/
+/-- Conjugation by {lean}`g` sends the homology of {lean}`H` to that of $`gHg^{-1}`, through the
+group isomorphism $`h \mapsto g h g^{-1}` and the action of {lean}`g` on coefficients. -/
 noncomputable def groupHomologyConj (g : G) (n : ℕ) :
     groupHomology (res H.subtype A) n ⟶ groupHomology (res (MulAut.conj g • H).subtype A) n :=
   groupHomology.map (equivSMul (MulAut.conj g) H).toMonoidHom (groupHomologyConjCoeff H A g) n
 
-/-- On homology, conjugation is the map induced by conjugation of `H` onto `gHg⁻¹` and the
-coefficient morphism `groupHomologyConjCoeff`. -/
+/-- On homology, conjugation is the map induced by conjugation of {lean}`H` onto $`gHg^{-1}` and the
+coefficient morphism {name}`groupHomologyConjCoeff`. -/
 theorem groupHomologyConj_eq_map (g : G) (n : ℕ) :
     groupHomologyConj H A g n =
       groupHomology.map (equivSMul (MulAut.conj g) H).toMonoidHom
         (groupHomologyConjCoeff H A g) n :=
   (rfl)
 
-/-- In degree zero, conjugation sends the class of `m` to the class of `g • m`. -/
+/-- In degree zero, conjugation sends the class of {lean}`m` to the class of $`g \cdot m`. -/
 @[simp]
 theorem groupHomologyConj_H0π_apply (g : G) (m : A) :
     groupHomologyConj H A g 0 (H0π (res H.subtype A) m) =
       H0π (res (MulAut.conj g • H).subtype A) (A.ρ g m) := by
   rw [groupHomologyConj_eq_map, H0π_comp_map_apply, groupHomologyConjCoeff_hom_apply]
 
-/-- Under the degree-zero coinvariant isomorphisms, conjugation sends the class of `m` in the
-`H`-coinvariants to the class of `g • m` in the `gHg⁻¹`-coinvariants. -/
+/-- Under the degree-zero coinvariant isomorphisms, conjugation sends the class of {lean}`m` in the
+{lean}`H`-coinvariants to the class of $`g \cdot m` in the $`gHg^{-1}`-coinvariants. -/
 theorem groupHomologyConj_H0Iso_hom_apply (g : G) (m : A) :
     (H0Iso (res (MulAut.conj g • H).subtype A)).hom
       (groupHomologyConj H A g 0 ((H0Iso (res H.subtype A)).inv
@@ -245,8 +253,8 @@ theorem groupHomologyConj_H0Iso_hom_apply (g : G) (m : A) :
   rw [coinvariantsMk_comp_H0Iso_inv_apply, groupHomologyConj_H0π_apply,
     H0π_comp_H0Iso_hom_apply]
 
-/-- Conjugating first by `h` and then by `g` agrees with conjugation by `g * h`, followed by
-transport to the iterated conjugate subgroup. -/
+/-- Conjugating first by {lean}`h` and then by {lean}`g` agrees with conjugation by $`g \cdot h`,
+followed by transport to the iterated conjugate subgroup. -/
 @[reassoc]
 theorem groupHomologyConj_mul (g h : G) (n : ℕ) :
     groupHomologyConj H A h n ≫ groupHomologyConj (MulAut.conj h • H) A g n =
@@ -261,8 +269,8 @@ theorem groupHomologyConj_mul (g h : G) (n : ℕ) :
   simp only [groupHomologyConjCoeff_hom_toLinearMap, Rep.hom_comp_toLinearMap,
     Rep.resMap_hom_toLinearMap, map_mul, Module.End.mul_eq_comp]
 
-/-- **Inner conjugation is trivial on group homology.** For `g ∈ H`, conjugation by `g` is the
-identity of `Hₙ(H, A)` after identifying `gHg⁻¹` with `H`. -/
+/-- *Inner conjugation is trivial on group homology.* For $`g \in H`, conjugation by {lean}`g` is
+the identity of $`H_n(H, A)` after identifying $`gHg^{-1}` with {lean}`H`. -/
 @[reassoc]
 theorem groupHomologyConj_of_mem {g : G} (hg : g ∈ H) (n : ℕ) :
     groupHomologyConj H A g n ≫
@@ -278,8 +286,8 @@ theorem groupHomologyConj_of_mem {g : G} (hg : g ∈ H) (n : ℕ) :
   exact TauCeti.groupHomology.map_eq_id_of_inner a⁻¹ φ hφ _ _
     (TauCeti.groupHomology.innerConjCoeff_hom_apply a⁻¹ φ hφ _) n
 
-/-- Conjugation by `1` on group homology is the identity after identifying the target subgroup
-with `H`. -/
+/-- Conjugation by $`1` on group homology is the identity after identifying the target subgroup
+with {lean}`H`. -/
 @[reassoc]
 theorem groupHomologyConj_one (n : ℕ) :
     groupHomologyConj H A 1 n ≫
@@ -287,8 +295,8 @@ theorem groupHomologyConj_one (n : ℕ) :
         (by rw [map_one, one_smul])) = 𝟙 _ :=
   groupHomologyConj_of_mem H A H.one_mem n
 
-/-- Conjugation by `g` on homology is conjugation-corestriction from `H` to `gHg⁻¹` for the
-inclusion of `H` and the conjugating element `g⁻¹`. -/
+/-- Conjugation by {lean}`g` on homology is conjugation-corestriction from {lean}`H` to $`gHg^{-1}`
+for the inclusion of {lean}`H` and the conjugating element $`g^{-1}`. -/
 theorem groupHomologyConj_eq_conjCores (g : G) (n : ℕ) :
     groupHomologyConj H A g n =
       TauCeti.groupHomology.conjCores A (MulAut.conj g • H) H.subtype g⁻¹

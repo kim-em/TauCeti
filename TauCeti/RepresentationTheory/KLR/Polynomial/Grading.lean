@@ -11,19 +11,23 @@ public import TauCeti.RepresentationTheory.KLR.Parameters.Homogeneous
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Grading
 public import TauCeti.Data.Finset.Inversions
 public import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading the coloured polynomial summands
 
-The polynomial summand of a colour sequence gives its variable at position `a` degree
-`2dᵢ`, where `i` is the colour at that position. Ordered crossing factors are `Qᵢⱼ` in one
-direction and one in the other. To make both crossings have degree `-dᵢaᵢⱼ`, shift the summand
-by the sum of `-dᵢaᵢⱼ` over position pairs whose colours are increasing.
+The polynomial summand of a colour sequence gives its variable at position $`a` degree
+$`2d_i`, where $`i` is the colour at that position. Ordered crossing factors are $`Q_{ij}` in one
+direction and one in the other. To make both crossings have degree $`-d_ia_{ij}`, shift the summand
+by the sum of $`-d_ia_{ij}` over position pairs whose colours are increasing.
 
-`polynomialGrade` is the resulting integer decomposition of each polynomial summand. Dots
-have degree `2dᵢ`, and, for homogeneous parameters, the full polynomial crossings carry its
-pieces to the pieces of the exchanged colour sequence with the prescribed crossing degree.
-This includes the equal-colour branch, which acts by minus a divided difference.
+{forward (full := TauCeti.KLR.polynomialGrade)}`polynomialGrade` is the resulting integer
+decomposition of each polynomial summand. Dots have degree $`2d_i`, and, for homogeneous parameters,
+the full polynomial crossings carry its pieces to the pieces of the exchanged colour sequence with
+the prescribed crossing degree. This includes the equal-colour branch, which acts by minus a divided
+difference.
 
 All statements allow arbitrary commutative coefficient rings and arbitrary finite linearly
 ordered position types. In particular they apply to zero strands and to coefficient rings
@@ -31,8 +35,8 @@ with zero divisors.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3, for the graded polynomial representation.
 -/
 
@@ -77,8 +81,8 @@ section Polynomial
 
 variable [CommSemiring k]
 
-/-- The degree-`d` submodule of the polynomial summand indexed by `c`, including its shift.
-The variable at position `a` has weight `2d_(c a)`. -/
+/-- The degree-$`d` submodule of the polynomial summand indexed by {lean}`c`, including its shift.
+The variable at position $`a` has weight $`2d_{c a}`. -/
 def polynomialGrade (c : σ → I) : ℤ → Submodule k (MvPolynomial σ k) :=
   fun d ↦ weightedHomogeneousSubmodule k (fun a ↦ (2 * A.symmetrizer (c a) : ℤ))
     (d - polynomialShift A c)
@@ -110,8 +114,8 @@ instance polynomialGradeDecomposition (c : σ → I) :
     (weightedHomogeneousSubmodule k (fun a ↦ (2 * A.symmetrizer (c a) : ℤ)))).comp_equiv
       (Equiv.subRight (polynomialShift A c))
 
-/-- The degree-`d` component of a shifted summand is its weighted homogeneous component of
-weight `d - polynomialShift A c`. -/
+/-- The degree-{lean}`d` component of a shifted summand is its weighted homogeneous component of
+weight {lean}`d - polynomialShift A c`. -/
 @[simp]
 theorem coe_decompose_polynomialGrade (c : σ → I) (f : MvPolynomial σ k) (d : ℤ) :
     (DirectSum.decompose (polynomialGrade A c) f d : MvPolynomial σ k) =
@@ -169,8 +173,8 @@ private theorem crossingFactor_rename_homogeneous {τ : Type*} [DecidableEq τ]
   intro t
   fin_cases t <;> simp
 
-/-- For homogeneous parameters, a crossing carries a homogeneous polynomial to the exchanged
-colour summand with degree `-dᵢaᵢⱼ`. This includes the negative Demazure equal-colour action. -/
+/-- For homogeneous parameters, a crossing carries a homogeneous polynomial to the exchanged colour
+summand with degree $`-d_ia_{ij}`. This includes the negative Demazure equal-colour action. -/
 theorem IsHomogeneous.polynomialCrossing_mem_polynomialGrade (hP : P.IsHomogeneous)
     (c : σ → I) {a b : σ} (hab : a ⋖ b) {d : ℤ} {f : MvPolynomial σ k}
     (hf : f ∈ polynomialGrade A c d) :

@@ -10,73 +10,82 @@ public import TauCeti.GroupTheory.DoubleCoset.Identity
 public import TauCeti.RepresentationTheory.Induction.Mackey.Intertwining
 import TauCeti.CategoryTheory.Simple.Endomorphism
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mackey disjointness and the necessary condition for irreducibility
 
-Let `H` be a subgroup of a finite group `G` and let `A` be a finite-dimensional representation of
-`H` over a field. The intertwining-number formula `TauCeti.finrank_hom_indFDRep_mackey_erase` reads
+Let $`H` be a subgroup of a finite group $`G` and let $`A` be a finite-dimensional representation of
+$`H` over a field. The intertwining-number formula {name}`TauCeti.finrank_hom_indFDRep_mackey_erase`
+reads
 
-`dim End_G(Ind_H^G A) = dim End_H A + ∑_{HsH ≠ H} dim Hom_{H ⊓ sHs⁻¹}(Res A, {}^s A)`,
+$`\dim \operatorname{End}_G(\operatorname{Ind}_H^G A) = \dim \operatorname{End}_H A + \sum_{HsH \ne H} \dim \operatorname{Hom}_{H \sqcap sHs^{-1}}(\operatorname{Res} A, {}^s A)`,
 
-a sum of natural numbers. If the left-hand side is `1`, the first summand is `1` and every other
-summand is `0`. Thus `A` is simple and the restrictions `Res_{H ⊓ sHs⁻¹} A` and
-`Res_{H ⊓ sHs⁻¹} ({}^s A)` are **disjoint**, that is, have no nonzero intertwiner, for every
-nonidentity double coset. Disjointness is named here as `TauCeti.MackeyDisjoint`.
+a sum of natural numbers. If the left-hand side is $`1`, the first summand is $`1` and every other
+summand is $`0`. Thus $`A` is simple and the restrictions
+$`\operatorname{Res}_{H \sqcap sHs^{-1}} A` and $`\operatorname{Res}_{H \sqcap sHs^{-1}} ({}^s A)`
+are *disjoint*, that is, have no nonzero intertwiner, for every nonidentity double coset.
+Disjointness is named here as {forward}`TauCeti.MackeyDisjoint`.
 
-This necessary condition holds over any field in which `|H|` is invertible, without algebraic
-closure or invertibility of `|G|`. `FDRep.forall_mackeyDisjoint_out_iff` converts between the
-double-coset and elementwise forms over any field. `Mackey.Split` builds on these lemmas for the
-splitting-field criterion and its algebraically closed corollaries.
+This necessary condition holds over any field in which $`|H|` is invertible, without algebraic
+closure or invertibility of $`|G|`. {forward}`FDRep.forall_mackeyDisjoint_out_iff` converts between
+the double-coset and elementwise forms over any field. the companion module Mackey.Split builds on
+these lemmas for the splitting-field criterion and its algebraically closed corollaries.
 
 ## Main definitions
 
-* `TauCeti.MackeyDisjoint`: the restrictions of `A` and of `{}^s A` to the Mackey subgroup
-  `H ⊓ sHs⁻¹` admit no nonzero intertwiner.
+* {forward}`TauCeti.MackeyDisjoint`: the restrictions of $`A` and of $`{}^s A` to the Mackey
+  subgroup $`H \sqcap sHs^{-1}` admit no nonzero intertwiner.
 
 ## Main statements
 
-* `TauCeti.mackeyDisjoint_iff_subsingleton`, `TauCeti.MackeyDisjoint.eq_zero` and
-  `TauCeti.mackeyDisjoint_of_forall_eq_zero`: the predicate read back as the vanishing of every
-  intertwiner.
-* `FDRep.simple_and_mackeyDisjoint_of_finrank_end_indFDRep_eq_one`: the necessary condition
-  from a one-dimensional induced endomorphism space, assuming only invertibility of `|H|`.
-* `FDRep.forall_mackeyDisjoint_out_iff`: equivalence of double-coset and elementwise disjointness.
-* `TauCeti.mackeyDisjoint_mul_left_mul_right_iff`: Mackey disjointness depends only on the double
-  coset.
+* {forward}`TauCeti.mackeyDisjoint_iff_subsingleton`, {forward}`TauCeti.MackeyDisjoint.eq_zero` and
+  {forward}`TauCeti.mackeyDisjoint_of_forall_eq_zero`: the predicate read back as the vanishing of
+  every intertwiner.
+* {forward}`FDRep.simple_and_mackeyDisjoint_of_finrank_end_indFDRep_eq_one`: the necessary condition
+  from a one-dimensional induced endomorphism space, assuming only invertibility of $`|H|`.
+* {forward}`FDRep.forall_mackeyDisjoint_out_iff`: equivalence of double-coset and elementwise
+  disjointness.
+* {forward}`TauCeti.mackeyDisjoint_mul_left_mul_right_iff`: Mackey disjointness depends only on the
+  double coset.
 
 ## Implementation notes
 
-`TauCeti.MackeyDisjoint` is stated as `Subsingleton` of the intertwining space; the
+{forward}`TauCeti.MackeyDisjoint` is stated as {name}`Subsingleton` of the intertwining space; the
 intertwining-number formula produces the dimension of that space instead, and
-`TauCeti.mackeyDisjoint_iff_finrank_eq_zero` is the bridge between the two readings, along which
-the double-coset criterion is proved.  That bridge is deliberately not a `simp` lemma: the named
-predicate is the form the criteria are stated in and the form its own API
-(`TauCeti.mackeyDisjoint_mul_left_mul_right_iff`) applies to, so unfolding it to a dimension on
-sight would be the wrong normal form.
+{forward}`TauCeti.mackeyDisjoint_iff_finrank_eq_zero` is the bridge between the two readings, along
+which the double-coset criterion is proved. That bridge is deliberately not a {tactic}`simp` lemma:
+the named predicate is the form the criteria are stated in and the form its own API
+({forward}`TauCeti.mackeyDisjoint_mul_left_mul_right_iff`) applies to, so unfolding it to a
+dimension on sight would be the wrong normal form.
 
-The step in those proofs that the arithmetic does not hand over for free is that `dim End_H A`
-cannot be `0`: a representation with no nonzero endomorphism is a zero object, whose induction
-is also zero, contradicting `dim End_G(Ind A) = 1`. The resulting necessary condition
-`FDRep.simple_and_mackeyDisjoint_of_finrank_end_indFDRep_eq_one` needs no algebraic closure.
+The step in those proofs that the arithmetic does not hand over for free is that
+$`\dim \operatorname{End}_H A` cannot be $`0`: a representation with no nonzero endomorphism is a
+zero object, whose induction is also zero, contradicting
+$`\dim \operatorname{End}_G(\operatorname{Ind} A) = 1`. The resulting necessary condition
+{forward}`FDRep.simple_and_mackeyDisjoint_of_finrank_end_indFDRep_eq_one` needs no algebraic
+closure.
 
 Passing between the two forms of the criterion needs the Mackey term to be constant on a double
-coset, which is `TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`, proved with the formula it
-belongs to; `TauCeti.mackeyDisjoint_mul_left_mul_right_iff` is its reading through the predicate.
+coset, which is {name}`TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`, proved with the
+formula it belongs to; {forward}`TauCeti.mackeyDisjoint_mul_left_mul_right_iff` is its reading
+through the predicate.
 
-The dimension formula follows from `FDRep.indHomMackeyLinearEquiv` and holds over every
-field. `TauCeti.MackeyDisjoint` and its API hold over any field.
+The dimension formula follows from {name}`FDRep.indHomMackeyLinearEquiv` and holds over every
+field. {forward}`TauCeti.MackeyDisjoint` and its API hold over any field.
 
-For a normal subgroup the Mackey subgroup is all of `H`. Restricting along
-`TauCeti.mackeySubgroupNormalEquiv` shows that the corresponding Mackey term and
-`Hom_H(A, {}^s A)` have equal dimensions. For simple `A`,
-`TauCeti.mackeyDisjoint_iff_isEmpty_iso_of_normal` identifies disjointness with the absence of
-an isomorphism from the conjugate to `A`.
+For a normal subgroup the Mackey subgroup is all of $`H`. Restricting along
+{name}`TauCeti.mackeySubgroupNormalEquiv` shows that the corresponding Mackey term and
+$`\operatorname{Hom}_H(A, {}^s A)` have equal dimensions. For simple $`A`,
+{forward}`TauCeti.mackeyDisjoint_iff_isEmpty_iso_of_normal` identifies disjointness with the absence
+of an isomorphism from the conjugate to $`A`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Chapter 7.4, Proposition 23.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 5, Theorem 5.6 and Corollary 5.7.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Chapter 7.4, Proposition 23.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 5, Theorem 5.6 and Corollary 5.7.
 -/
 
 public section
@@ -93,17 +102,17 @@ section Disjoint
 
 variable {k G : Type u} [Field k] [Group G] {H : Subgroup G}
 
-/-- **Mackey disjointness at `s`**: the restrictions of `A` and of its conjugate `{}^s A` to the
-Mackey subgroup `H ⊓ sHs⁻¹` admit no nonzero intertwiner.  The conjugation and the restriction of
-`{}^s A` are packaged into the single homomorphism `TauCeti.mackeyToH`.
+/-- *Mackey disjointness at {lean}`s`*: the restrictions of {lean}`A` and of its conjugate $`{}^s A`
+to the Mackey subgroup $`H \sqcap sHs^{-1}` admit no nonzero intertwiner. The conjugation and the
+restriction of $`{}^s A` are packaged into the single homomorphism {name}`TauCeti.mackeyToH`.
 
 This is the condition the Mackey irreducibility criterion imposes on every double coset other than
-`H` itself. -/
+{lean}`H` itself. -/
 def MackeyDisjoint (A : FDRep k H) (s : G) : Prop :=
   Subsingleton (Subgroup.resFDRep ((mackeySubgroup s H H).subgroupOf H) A ⟶
     (Action.res (FGModuleCat k) (mackeyToH s H H)).obj A)
 
-/-- **Mackey disjointness unfolded.**  The body of `TauCeti.MackeyDisjoint` is not exposed, so
+/-- *Mackey disjointness unfolded.*  The body of {name}`TauCeti.MackeyDisjoint` is not exposed, so
 this is how a consumer reads the definition. -/
 theorem mackeyDisjoint_iff_subsingleton (A : FDRep k H) (s : G) :
     MackeyDisjoint A s ↔
@@ -131,10 +140,10 @@ theorem mackeyDisjoint_iff_finrank_eq_zero (A : FDRep k H) (s : G) :
         (Action.res (FGModuleCat k) (mackeyToH s H H)).obj A) = 0 :=
   Module.finrank_zero_iff.symm
 
-/-- **Mackey disjointness depends only on the double coset**: it holds at `h₁ s h₂` with
-`h₁, h₂ ∈ H` exactly when it holds at `s`.  This is the predicate form of
-`TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`, and is what moves the criterion between
-its double-coset and its elementwise reading. -/
+/-- *Mackey disjointness depends only on the double coset*: it holds at $`h_1 s h_2` with
+$`h_1, h_2 \in H` exactly when it holds at {lean}`s`. This is the predicate form of
+{name}`TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`, and is what moves the criterion
+between its double-coset and its elementwise reading. -/
 theorem mackeyDisjoint_mul_left_mul_right_iff (A : FDRep k H) {h₁ h₂ : G} (hh₁ : h₁ ∈ H)
     (hh₂ : h₂ ∈ H) (s : G) : MackeyDisjoint A (h₁ * s * h₂) ↔ MackeyDisjoint A s := by
   rw [mackeyDisjoint_iff_finrank_eq_zero, mackeyDisjoint_iff_finrank_eq_zero,
@@ -146,8 +155,8 @@ section NormalDisjoint
 
 variable {k G : Type u} [Field k] [Group G] {H : Subgroup G} [H.Normal]
 
-/-- For a normal subgroup and an irreducible `A`, Mackey disjointness at `s` says exactly that
-the conjugate `{}^s A` is not isomorphic to `A`. -/
+/-- For a normal subgroup and an irreducible {lean}`A`, Mackey disjointness at {lean}`s` says
+exactly that the conjugate $`{}^s A` is not isomorphic to {lean}`A`. -/
 theorem mackeyDisjoint_iff_isEmpty_iso_of_normal (A : FDRep k H) [Simple A] (s : G) :
     MackeyDisjoint A s ↔ IsEmpty (conjNormalFDRep s A ≅ A) := by
   have hsimple : Simple (conjNormalFDRep s A) := by

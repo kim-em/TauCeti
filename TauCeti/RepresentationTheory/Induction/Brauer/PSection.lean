@@ -7,57 +7,62 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Ideal
 public import TauCeti.RepresentationTheory.Induction.PElementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-section indicator as a combination of characters
+# The $`p`-section indicator as a combination of characters
 
-Fix a prime `p`, a finite group `G`, and an algebraically closed field `k` in which `|G|` is
-invertible.
-Brauer's induction theorem, which writes every character of `G` as an integral combination of
-characters induced from elementary subgroups, is proved one prime at a time: for each `p` one
-needs a function on `G` with natural-number values, none divisible by `p`, that is a combination
-of characters induced from `p`-elementary subgroups. The coefficients of that combination need not
-be integers; they lie in any subring `A ≤ k` containing the required roots of unity. The intended
-later specialization takes `A` to be a ring of cyclotomic integers, from which descent to `ℤ` is a
-separate step. This file constructs that function.
+Fix a prime $`p`, a finite group $`G`, and an algebraically closed field $`k` in which $`|G|` is
+invertible. Brauer's induction theorem, which writes every character of $`G` as an integral
+combination of characters induced from elementary subgroups, is proved one prime at a time: for each
+$`p` one needs a function on $`G` with natural-number values, none divisible by $`p`, that is a
+combination of characters induced from $`p`-elementary subgroups. The coefficients of that
+combination need not be integers; they lie in any subring $`A \le k` containing the required roots
+of unity. The intended later specialization takes $`A` to be a ring of cyclotomic integers, from
+which descent to $`\mathbb{Z}` is a separate step. This file constructs that function.
 
-The building block is the `p`-section indicator of a `p`-regular element `s`
-(`TauCeti.pSectionIndicator`), a class function on the `p`-elementary subgroup
-`H = TauCeti.pElementaryOfSylow s P`. On the cyclic group `⟨s⟩` the indicator of `s` expands as
-`|⟨s⟩|⁻¹ ∑ χ, χ(s⁻¹) χ` over the linear characters `χ`, whose values are roots of unity of order
-dividing `orderOf s`; the section indicator is its pullback along the projection
-`TauCeti.pFreePartHom : H →* ⟨s⟩`. So `orderOf s` times the section indicator is an
-`A`-combination of characters of `H`, for every subring `A` of `k` containing those roots of
-unity (`TauCeti.orderOf_nsmul_pSectionIndicator_mem_span_virtualCharacters`), and inducing it
-gives an `A`-combination of virtual characters induced from `p`-elementary subgroups
-(`TauCeti.orderOf_nsmul_indPSectionIndicator_mem_span_indVirtualCharacters`).
+The building block is the $`p`-section indicator of a $`p`-regular element $`s`
+({name}`TauCeti.pSectionIndicator`), a class function on the $`p`-elementary subgroup $`H` =
+{name}`TauCeti.pElementaryOfSylow` applied to $`s` and $`P`. On the cyclic group $`\langle s\rangle`
+the indicator of $`s` expands as $`|\langle s\rangle|^{-1} \sum_{\chi} \chi(s^{-1})\, \chi` over the
+linear characters $`\chi`, whose values are roots of unity of order dividing
+$`\operatorname{orderOf}(s)`; the section indicator is its pullback along the projection
+{name}`TauCeti.pFreePartHom`, a group homomorphism from $`H` to $`\langle s\rangle`. So
+$`\operatorname{orderOf}(s)` times the section indicator is an $`A`-combination of characters of
+$`H`, for every subring $`A` of $`k` containing those roots of unity
+({forward}`TauCeti.orderOf_nsmul_pSectionIndicator_mem_span_virtualCharacters`), and inducing it
+gives an $`A`-combination of virtual characters induced from $`p`-elementary subgroups
+({forward}`TauCeti.orderOf_nsmul_indPSectionIndicator_mem_span_indVirtualCharacters`).
 
-Summing these induced functions over the conjugacy classes of `p`-regular elements `s` gives the
-function wanted: at `y` only the class of the `p`-free part of `y` contributes, with a value
-`orderOf s` times a count of cosets that is prime to `p`
-(`TauCeti.exists_mem_span_indVirtualCharacters_isPElementary_not_dvd`).
+Summing these induced functions over the conjugacy classes of $`p`-regular elements $`s` gives the
+function wanted: at $`y` only the class of the $`p`-free part of $`y` contributes, with a value
+$`\operatorname{orderOf}(s)` times a count of cosets that is prime to $`p`
+({forward}`TauCeti.exists_mem_span_indVirtualCharacters_isPElementary_not_dvd`).
 
-The scaling by `orderOf s`, rather than by the order of `H`, is what keeps the values prime to
-`p`: expanding the section indicator directly on `H` would clear a denominator divisible by the
-`p`-part of `|H|`.
+The scaling by $`\operatorname{orderOf}(s)`, rather than by the order of $`H`, is what keeps the
+values prime to $`p`: expanding the section indicator directly on $`H` would clear a denominator
+divisible by the $`p`-part of $`|H|`.
 
 ## Main statements
 
-* `TauCeti.pSectionIndicator_eq_comp_pFreePartHom`: the `p`-section indicator is the pullback of
-  the indicator of `s` along the `p`-free-part homomorphism.
-* `TauCeti.orderOf_nsmul_pSectionIndicator_mem_span_virtualCharacters`: `orderOf s` times the
-  `p`-section indicator is an `A`-combination of characters of the `p`-elementary subgroup.
-* `TauCeti.orderOf_nsmul_indPSectionIndicator_mem_span_indVirtualCharacters`: its induction is an
-  `A`-combination of virtual characters induced from `p`-elementary subgroups.
-* `TauCeti.exists_mem_span_indVirtualCharacters_isPElementary_not_dvd`: **there is a
-  natural-number-valued function with no value divisible by `p` whose cast is such a
-  combination.**
+* {forward}`TauCeti.pSectionIndicator_eq_comp_pFreePartHom`: the $`p`-section indicator is the
+  pullback of the indicator of $`s` along the $`p`-free-part homomorphism.
+* {forward}`TauCeti.orderOf_nsmul_pSectionIndicator_mem_span_virtualCharacters`:
+  $`\operatorname{orderOf}(s)` times the $`p`-section indicator is an $`A`-combination of characters
+  of the $`p`-elementary subgroup.
+* {forward}`TauCeti.orderOf_nsmul_indPSectionIndicator_mem_span_indVirtualCharacters`: its induction
+  is an $`A`-combination of virtual characters induced from $`p`-elementary subgroups.
+* {forward}`TauCeti.exists_mem_span_indVirtualCharacters_isPElementary_not_dvd`: *there is a
+  natural-number-valued function with no value divisible by $`p` whose cast is such a
+  combination.*
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Part II, §10.3,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Part II, §10.3,
   whose construction this follows.
-* I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976), Chapter 8.
+* I. M. Isaacs, _Character Theory of Finite Groups_, AMS Chelsea (1976), Chapter 8.
 -/
 
 public section
@@ -81,8 +86,9 @@ section Pullback
 variable [Zero k] [One k]
 
 open scoped Classical in
-/-- **The `p`-section indicator is a pullback.** It is the indicator of `s` in the cyclic group
-`⟨s⟩`, pulled back along the `p`-free-part homomorphism `TauCeti.pFreePartHom`. -/
+/-- *The {lean}`p`-section indicator is a pullback.* It is the indicator of {lean}`s` in the cyclic
+group $`\langle s\rangle`, pulled back along the {lean}`p`-free-part homomorphism
+{name}`TauCeti.pFreePartHom`. -/
 theorem pSectionIndicator_eq_comp_pFreePartHom (hs : ¬ p ∣ orderOf s) :
     pSectionIndicator k s P =
       Pi.single (⟨s, mem_zpowers s⟩ : zpowers s) (1 : k) ∘ pFreePartHom s P hs := by
@@ -97,11 +103,12 @@ variable [Field k]
 variable [Finite G] [IsAlgClosed k] [Invertible (orderOf s : k)]
 
 omit [Finite G] in
-/-- **The `p`-section indicator, scaled by the order of `s`, is an `A`-combination of characters
-of the `p`-elementary subgroup**, for every subring `A` of `k` containing the roots of unity of
-order dividing `orderOf s`. On `⟨s⟩` the scaled indicator of `s` is `∑ χ, χ(s⁻¹) χ` over the
-irreducible characters `χ`, whose values are such roots of unity, and the section indicator is the
-pullback of the indicator of `s` along `TauCeti.pFreePartHom`. -/
+/-- *The {lean}`p`-section indicator, scaled by the order of {lean}`s`, is an {lean}`A`-combination
+of characters of the {lean}`p`-elementary subgroup*, for every subring {lean}`A` of {lean}`k`
+containing the roots of unity of order dividing {lean}`orderOf s`. On $`\langle s\rangle` the scaled
+indicator of {lean}`s` is $`\sum_{\chi} \chi(s^{-1})\, \chi` over the irreducible characters
+$`\chi`, whose values are such roots of unity, and the section indicator is the pullback of the
+indicator of {lean}`s` along {name}`TauCeti.pFreePartHom`. -/
 theorem orderOf_nsmul_pSectionIndicator_mem_span_virtualCharacters (A : Subring k)
     (hA : ∀ x : k, x ^ orderOf s = 1 → x ∈ A) (hs : ¬ p ∣ orderOf s) :
     orderOf s • pSectionIndicator k s P ∈
@@ -121,8 +128,8 @@ theorem orderOf_nsmul_pSectionIndicator_mem_span_virtualCharacters (A : Subring 
     (Submodule.span_mono irreducibleCharacters_subset_virtualCharacters h1)
   rwa [Nat.card_zpowers, Pi.smul_comp, ← pSectionIndicator_eq_comp_pFreePartHom hs] at h2
 
-/-- **The induced `p`-section indicator, scaled by the order of `s`, is an `A`-combination of
-virtual characters induced from `p`-elementary subgroups.** -/
+/-- *The induced {lean}`p`-section indicator, scaled by the order of {lean}`s`, is an
+{lean}`A`-combination of virtual characters induced from {lean}`p`-elementary subgroups.* -/
 theorem orderOf_nsmul_indPSectionIndicator_mem_span_indVirtualCharacters (A : Subring k)
     (hA : ∀ x : k, x ^ orderOf s = 1 → x ∈ A) (hs : ¬ p ∣ orderOf s) :
     orderOf s • indPSectionIndicator k s P ∈
@@ -135,18 +142,19 @@ theorem orderOf_nsmul_indPSectionIndicator_mem_span_indVirtualCharacters (A : Su
 
 end Section
 
-/-! ### A function prime to `p` everywhere -/
+/-! ### A function prime to $`p` everywhere -/
 
 variable [Field k]
 variable [Finite G] [IsAlgClosed k] [Invertible (Nat.card G : k)]
 
 variable (k) in
-/-- **Brauer's local lemma.** For every prime `p` there is a function `ψ : G → ℕ`, none of whose
-values is divisible by `p`, whose cast to `k` is an `A`-combination of virtual characters induced
-from `p`-elementary subgroups, for every subring `A` of `k` containing the `|G|`-th roots of
-unity. It is the sum, over the conjugacy classes of `p`-regular elements `s`, of `orderOf s` times
-the induced `p`-section indicator of `s`: at `y` only the class of the `p`-free part of `y`
-contributes, and its contribution is prime to `p`. -/
+/-- *Brauer's local lemma.* For every prime {lean}`p` there is a function
+$`\psi : G \to \mathbb{N}`, none of whose values is divisible by {lean}`p`, whose cast to {lean}`k`
+is an $`A`-combination of virtual characters induced from {lean}`p`-elementary subgroups, for every
+subring $`A` of {lean}`k` containing the $`|G|`-th roots of unity. It is the sum, over the conjugacy
+classes of {lean}`p`-regular elements $`s`, of $`\operatorname{orderOf}(s)` times the induced
+{lean}`p`-section indicator of $`s`: at $`y` only the class of the {lean}`p`-free part of $`y`
+contributes, and its contribution is prime to {lean}`p`. -/
 theorem exists_mem_span_indVirtualCharacters_isPElementary_not_dvd (p : ℕ) [Fact p.Prime] :
     ∃ ψ : G → ℕ, (∀ y, ¬ p ∣ ψ y) ∧ ∀ A : Subring k, (∀ x : k, x ^ Nat.card G = 1 → x ∈ A) →
       (fun y => (ψ y : k)) ∈ Submodule.span A

@@ -7,16 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Scalars
 
+set_option doc.verso true
+
 /-!
 # Central polynomials for the cyclotomic resolution
 
-The product `∏_(r : iᵣ ≠ c) Q_(c,iᵣ)(T, yᵣ)`, summed over the sequence idempotents, is a
-polynomial with central coefficients. Here `T` is an indeterminate, independent of all
+The product $`\prod_{r : i_r \ne c} Q_{c,i_r}(T, y_r)`, summed over the sequence idempotents, is a
+polynomial with central coefficients. Here $`T` is an indeterminate, independent of all
 dots. This product is the parameter factor in the composite of the two maps in
 the cyclotomic resolution. After passing to fixed content and the cyclotomic quotient,
-it combines with the cyclotomic factor to give a central scalar in `R^Λ(β)[T]`.
-Right multiplication by this scalar is `R^Λ(β)[T]`-linear. Kang–Kashiwara Theorem 4.15
-identifies that multiplication map with the composite `Q ∘ P`.
+it combines with the cyclotomic factor to give a central scalar in $`R^{\Lambda}(\beta)[T]`.
+Right multiplication by this scalar is $`R^{\Lambda}(\beta)[T]`-linear. Kang–Kashiwara Theorem 4.15
+identifies that multiplication map with the composite $`Q \circ P`.
 
 This construction works over any commutative coefficient ring and for all parameters.
 No polynomial representation or basis theorem is used.
@@ -38,7 +40,7 @@ open _root_.MvPolynomial
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) {n : ℕ}
 
-/-- The parameter product `∏_(r : iᵣ ≠ c) Q_(c,iᵣ)(T, yᵣ)` on each sequence.
+/-- The parameter product $`\prod_{r : i_r \ne c} Q_{c,i_r}(T, y_r)` on each sequence.
 Equal-colour strands contribute one. -/
 def resolutionParameterPolynomial (n : ℕ) (c : I) : Polynomial (QuiverHeckeAlgebra P n) :=
   centralColorPolynomial P n (fun j => if j = c then 1 else P.Q c j)

@@ -9,26 +9,28 @@ public import TauCeti.RepresentationTheory.KLR.Serre.Basic
 public import TauCeti.RepresentationTheory.KLR.Grading
 public import TauCeti.Algebra.Category.GradedModuleCat.Ideal
 
+set_option doc.verso true
+
 /-!
 # Degrees in the Serre decomposition
 
-For Cartan entry `a_ij = -1`, the Serre decomposition identifies
-`R E₀⟨dᵢ⟩ ⊕ R E₂⟨dᵢ⟩` with `R E₁`, where the `Eₖ` are the Serre
-idempotents on the three sequences `jii`, `iji`, `iij`. Only the outer two involve
-divided powers; the middle one is the sequence idempotent `e(iji)`.
-The existing splitting maps preserve these normalized degrees in both directions.
-These are the graded projective relations used in categorification.
+For Cartan entry $`a_{ij} = -1`, the Serre decomposition identifies
+$`R E_0\langle d_i\rangle \oplus R E_2\langle d_i\rangle` with $`R E_1`, where the $`E_k` are the
+Serre idempotents on the three sequences $`jii`, $`iji`, $`iij`. Only the outer two involve divided
+powers; the middle one is the sequence idempotent $`e(iji)`. The existing splitting maps preserve
+these normalized degrees in both directions. These are the graded projective relations used in
+categorification.
 
 The degree calculations hold for all parameters; homogeneous parameters make the
 word spans an actual grading.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   Proposition 2.13 (simply laced).
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups II*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups II_,
   Proposition 6.
-* R. Rouquier, *2-Kac–Moody algebras*, Lemma 3.13.
+* R. Rouquier, _2-Kac–Moody algebras_, Lemma 3.13.
 -/
 
 public section
@@ -59,7 +61,7 @@ theorem serreIdempotent_mem_gradedPiece (i j : I) (r : Fin 3) :
   · simpa only [serreIdempotent_one] using e_mem_gradedPiece P ![i, j, i]
   · simpa only [serreIdempotent_two, Fin.val_zero, Fin.reduceFinMk] using hyψ 0 ![i, i, j] rfl
 
-/-- The left Serre differential has degree `dᵢ`. -/
+/-- The left Serre differential has degree $`d_i`. -/
 theorem serreDifferential_zero_mem_gradedPiece (ha : A.cartan i j = -1) :
     serreDifferential P i j 0 ∈ gradedPiece P 3 (A.symmetrizer i : ℤ) := by
   have h := SetLike.mul_mem_graded (serreIdempotent_mem_gradedPiece (P := P) i j 0)
@@ -81,7 +83,7 @@ private theorem psi_mul_psi_mul_e_mem_gradedPiece (b : Fin 2) (c : Fin 3 → I) 
   have h1' : BraidGroup.strandSucc (1 : Fin 2) = (2 : Fin 3) := Fin.ext (by simp)
   fin_cases b <;> simpa [h0, h1, h0', h1', Equiv.swap_apply_def] using h
 
-/-- The right Serre differential has degree `-dᵢ`. -/
+/-- The right Serre differential has degree $`-d_i`. -/
 theorem serreDifferential_one_mem_gradedPiece (ha : A.cartan i j = -1) :
     serreDifferential P i j 1 ∈ gradedPiece P 3 (-(A.symmetrizer i : ℤ)) := by
   have h : psi 1 * psi 0 * e (P := P) ![i, i, j] ∈
@@ -91,7 +93,7 @@ theorem serreDifferential_one_mem_gradedPiece (ha : A.cartan i j = -1) :
   have hd : (A.symmetrizer i : ℤ) + -(2 * A.symmetrizer i) = -A.symmetrizer i := by ring
   simpa only [serreDifferential_one, hd] using h
 
-/-- The left Serre homotopy has degree `-dᵢ`. -/
+/-- The left Serre homotopy has degree $`-d_i`. -/
 theorem serreHomotopy_zero_mem_gradedPiece (ha : A.cartan i j = -1) :
     serreHomotopy P i j 0 ∈ gradedPiece P 3 (-(A.symmetrizer i : ℤ)) := by
   have h : psi 0 * psi 1 * e (P := P) ![j, i, i] ∈
@@ -102,7 +104,7 @@ theorem serreHomotopy_zero_mem_gradedPiece (ha : A.cartan i j = -1) :
   have hd : (A.symmetrizer i : ℤ) + -(2 * A.symmetrizer i) = -A.symmetrizer i := by ring
   simpa only [serreHomotopy_zero, hd] using h
 
-/-- The right Serre homotopy has degree `dᵢ`. -/
+/-- The right Serre homotopy has degree $`d_i`. -/
 theorem serreHomotopy_one_mem_gradedPiece (ha : A.cartan i j = -1) :
     serreHomotopy P i j 1 ∈ gradedPiece P 3 (A.symmetrizer i : ℤ) := by
   have h := SetLike.mul_mem_graded (serreIdempotent_mem_gradedPiece (P := P) i j 2)
@@ -110,9 +112,10 @@ theorem serreHomotopy_one_mem_gradedPiece (ha : A.cartan i j = -1) :
   simpa [serreHomotopy_def, mul_assoc, A.crossingDegree_comm j i,
     SymmetrizableDatum.crossingDegree_eq_neg_symmetrizer_mul_cartan, ha] using h
 
-/-- **The normalized Serre decomposition preserves and reflects degrees.** An element in
-`R E₀⟨dᵢ⟩ ⊕ R E₂⟨dᵢ⟩` has degree `d` exactly when its image in `R E₁` does.
-This also holds for the word spans when the parameters are not homogeneous. -/
+/-- *The normalized Serre decomposition preserves and reflects degrees.* An element in
+$`R E_0\langle d_i\rangle \oplus R E_2\langle d_i\rangle` has degree {lean}`d` exactly when its
+image in $`R E_1` does. This also holds for the word spans when the parameters are not homogeneous.
+-/
 theorem serreEquiv_mem_gradedPiece_iff (ha : A.cartan i j = -1) (d : ℤ)
     (x : (Ideal.span {serreIdempotent P i j 0} : Ideal (QuiverHeckeAlgebra P 3)) ×
       (Ideal.span {serreIdempotent P i j 2} : Ideal (QuiverHeckeAlgebra P 3))) :
@@ -141,7 +144,8 @@ section Homogeneous
 variable [Fact P.IsHomogeneous]
 
 variable (P i j) in
-/-- The normalized graded Serre projectives: `R E₀⟨dᵢ⟩`, `R E₁`, `R E₂⟨dᵢ⟩`. -/
+/-- The normalized graded Serre projectives: $`R E_0\langle d_i\rangle`, $`R E_1`,
+$`R E_2\langle d_i\rangle`. -/
 abbrev serreProjective (r : Fin 3) : GradedModuleCat (gradedPiece P 3) :=
   (GradedModuleCat.ofIdeal (gradedPiece P 3) (Ideal.span {serreIdempotent P i j r})
     (Ideal.isHomogeneous_span_singleton _ ⟨0, serreIdempotent_mem_gradedPiece i j r⟩)).shiftObj
@@ -165,7 +169,7 @@ theorem mem_serreProjective_piece_iff (r : Fin 3) (d : ℤ) (x : serreProjective
   rw [GradedModuleCat.mem_shiftObj_piece_iff, GradedModuleCat.mem_ofIdeal_piece_iff]
 
 variable (P) in
-/-- **The graded Serre decomposition for `a_ij = -1`.** The normalized outer projectives
+/-- *The graded Serre decomposition for $`a_{ij} = -1`.* The normalized outer projectives
 sum to the middle one, with no further shifts. The underlying maps are the existing
 Serre splitting and its inverse. -/
 def serreGradedIso (ha : A.cartan i j = -1) :

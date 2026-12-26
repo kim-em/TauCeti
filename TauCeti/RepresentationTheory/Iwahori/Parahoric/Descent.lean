@@ -16,51 +16,66 @@ import Mathlib.Tactic.Module
 import TauCeti.Analysis.Normed.Field.NatCast
 import TauCeti.Data.Finset.Basic
 import TauCeti.RepresentationTheory.Iwahori.Parahoric.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Parahoric descent for Iwahori-invariant linear maps on `GL_n`
+# Parahoric descent for Iwahori-invariant linear maps on $`\operatorname{GL}_n`
 
-Let `A` be a commutative local ring with maximal ideal `𝔪` and residue field `k` of cardinality
-`q := Nat.card k`, and let `n` be a finite linearly ordered index type. For `m : n`, let
-`P_m := parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) 𝔪` be the parahoric subgroup of
-`GL_n(A)` whose columns before `m` lie in `𝔪` below the diagonal, let `P'_m` be its subgroup where
-row `m` also lies in `𝔪` off the diagonal, let `Q_m := parahoricSubgroupMinCol 𝔪 m` be its subgroup
-where column `m` lies in `𝔪` off the diagonal, and write `s_{m,i} := permutationGL (Equiv.swap m i)`
-for the transposition matrix exchanging `m` and `i`.
+Let $`A` be a commutative local ring with maximal ideal $`\mathfrak{m}` and residue field $`k` of
+cardinality $`q :=` {name}`Nat.card` $`k`, and let $`n` be a finite linearly ordered index type. For
+$`m : n`, let $`P_m :=` {name}`TauCeti.parahoricSubgroup` applied to
+$`i \mapsto \operatorname{toDual}(\min(i, m))` and $`\mathfrak{m}` be the parahoric subgroup of
+$`\operatorname{GL}_n(A)` whose columns before $`m` lie in $`\mathfrak{m}` below the diagonal, let
+$`P'_m` be its subgroup where row $`m` also lies in $`\mathfrak{m}` off the diagonal, let $`Q_m :=`
+{name}`TauCeti.parahoricSubgroupMinCol` of $`\mathfrak{m}` and $`m` be its subgroup where column
+$`m` lies in $`\mathfrak{m}` off the diagonal, and write $`s_{m,i} :=` {name}`TauCeti.permutationGL`
+of the swap {name}`Equiv.swap` of $`m` and $`i` for the transposition matrix exchanging $`m` and
+$`i`.
 
-Given an `R`-linear representation `ρ` of `GL_n(A)` on `V` over an integral domain `R` (with `q`
-and `q - 1` nonzero in `R`), a torsion-free `R`-module `W`, and an Iwahori-invariant linear map
-`φ : V →ₗ[R] W`, this file proves the descent step from `P_m` to `Q_m` (by peeling off top indices
-`j > m` where `φ ∘ ρ s_{m,i}` vanishes for `i > j`), and iterates it along the chain of parahoric
-subgroups from `GL_n(A)` down to `iwahori n A`:
+Given an $`R`-linear representation $`\rho` of $`\operatorname{GL}_n(A)` on $`V` over an integral
+domain $`R` (with $`q` and $`q - 1` nonzero in $`R`), a torsion-free $`R`-module $`W`, and an
+Iwahori-invariant linear map $`\varphi`, $`R`-linear from $`V` to $`W`, this file proves the descent
+step from $`P_m` to $`Q_m` (by peeling off top indices $`j > m` where $`\varphi \circ \rho s_{m,i}`
+vanishes for $`i > j`), and iterates it along the chain of parahoric subgroups from
+$`\operatorname{GL}_n(A)` down to $`\operatorname{iwahori}(n, A)`:
 
-* `Representation.map_eq_zero_of_minCol_invariants_of_min_invariants_eq_zero`: full single-step
-  descent from `V^{P_m}` to `V^{Q_m}`.
-* `Representation.map_eq_zero_of_iwahori_invariants_of_invariants_eq_zero`: if `φ` vanishes on
-  `V^{GL_n(A)}` and shift operators exist for all non-maximal `m : n` with `c k ≠ 0` whenever
-  `i < j < k` and `c j ≠ q * c i` whenever `i < j`, then `φ` vanishes on `V^{iwahori n A}`.
-* `Representation.map_eq_zero_of_iwahori_invariants_of_antitone_norm`: over a normed field `R` with
-  `1 < ‖(q : R)‖`, antitone norms `i ↦ ‖c i‖` together with `c j ≠ 0` for every non-minimal `j`
-  (i.e., `i < j → c j ≠ 0`) automatically imply the non-resonance condition `c j ≠ q * c i` for
-  `i < j` (and `1 < ‖(q : R)‖` forces `CharZero R`, hence `((q - 1 : ℕ) : R) ≠ 0`), so the same
-  shift-operator hypotheses imply `φ` vanishes on `V^{iwahori n A}`.
+* {forward}`Representation.map_eq_zero_of_minCol_invariants_of_min_invariants_eq_zero`: full
+  single-step descent from $`V^{P_m}` to $`V^{Q_m}`.
+* {forward}`Representation.map_eq_zero_of_iwahori_invariants_of_invariants_eq_zero`: if $`\varphi`
+  vanishes on $`V^{\operatorname{GL}_n(A)}` and shift operators exist for all non-maximal $`m : n`
+  with $`c k \ne 0` whenever $`i < j < k` and $`c(j) \ne q \cdot c(i)` whenever $`i < j`, then
+  $`\varphi` vanishes on $`V^{\operatorname{iwahori}(n, A)}`.
+* {forward}`Representation.map_eq_zero_of_iwahori_invariants_of_antitone_norm`: over a normed field
+  $`R` with $`1 < \|(q : R)\|`, antitone norms $`i \mapsto \|c i\|` together with $`c j \ne 0` for
+  every non-minimal $`j` (i.e., $`i < j \to c j \ne 0`) automatically imply the non-resonance
+  condition $`c(j) \ne q \cdot c(i)` for $`i < j` (and $`1 < \|(q : R)\|` forces {name}`CharZero`
+  $`R`, hence $`((q - 1 : \mathbb{N}) : R) \ne 0`), so the same shift-operator hypotheses imply
+  $`\varphi` vanishes on $`V^{\operatorname{iwahori}(n, A)}`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* T. J. Haines, R. E. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*, J. Ramanujan Math. Soc.
-  **25** (2010), 113–145.
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* T. J. Haines, R. E. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_, J. Ramanujan Math. Soc.
+  *25* (2010), 113–145.
 
 ## Provenance
 
-* Adapted from `src/Lib/LocalGL/Iwahori/SphericalExponents.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC):
-  `New.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero` and the parahoric chain descent of
-  `New.IsExponent.eq_zero_of_eq_zero_on_spherical`, generalized from complex smooth representations
-  of `GL_N` over a local field to arbitrary `R`-linear representations of `GL_n(A)` over a
-  commutative local ring `A`, an integral domain `R`, and a finite linearly ordered index type `n`.
+* Adapted from [src/Lib/LocalGL/Iwahori/SphericalExponents.lean][SphericalExponents] in grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC): the source's swap-vanishing lemma for exponents
+  ([New.IsExponent.eq\_zero\_of\_apply\_permGL\_swap\_eq\_zero][SphericalExponents]) and
+  the parahoric chain descent of the
+  source's spherical vanishing lemma for exponents, generalized from complex smooth representations
+  of $`\operatorname{GL}_N` over a local field to arbitrary $`R`-linear representations of
+  $`\operatorname{GL}_n(A)` over a commutative local ring $`A`, an integral domain $`R`, and a
+  finite linearly ordered index type $`n`.
+
+[SphericalExponents]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/SphericalExponents.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -75,12 +90,14 @@ variable {R A n V W : Type*} [CommRing R] [IsDomain R] [CommRing A] [IsLocalRing
   [Fintype n] [LinearOrder n] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
   [Module.IsTorsionFree R W] (ρ : Representation R (GL n A) V) (φ : V →ₗ[R] W)
 
-/-- **Top-index reduction step for parahoric descent at `m : n`.** Suppose `φ` is
-Iwahori-invariant and vanishes on `V^{P_m}`, `T : V → V` sends `P'_m`-invariants to `Q_m`-invariants
-while shifting `φ ∘ ρ s_{m,i}` by `c i`, and `x ∈ V^{Q_m}` satisfies `φ (ρ s_{m,i} x) = 0` for all
-`i > j` (where `m < j`). If `q = Nat.card (ResidueField A)` has `q ≠ 0` and `q - 1 ≠ 0` in `R`,
-`c i ≠ 0` for `j < i`, and `c j ≠ q * c m`, then there is a vector `x' ∈ V^{Q_m}`, killed by
-`φ ∘ ρ s_{m,i}` for all `i ≥ j`, such that `φ x' = 0 → φ x = 0`. -/
+/-- *Top-index reduction step for parahoric descent at $`m : n`.* Suppose {lean}`φ` is
+Iwahori-invariant and vanishes on $`V^{P_m}`, $`T : V \to V` sends $`P'_m`-invariants to
+$`Q_m`-invariants while shifting $`\varphi \circ \rho s_{m,i}` by $`c(i)`, and $`x \in V^{Q_m}`
+satisfies $`\varphi(\rho(s_{m,i})(x)) = 0` for all $`i > j` (where $`m < j`). If $`q =`
+{lean}`Nat.card (IsLocalRing.ResidueField A)` has $`q \ne 0` and $`q - 1 \ne 0` in {lean}`R`,
+$`c i \ne 0` for $`j < i`, and $`c(j) \ne q \cdot c(m)`, then there is a vector $`x' \in V^{Q_m}`,
+killed by $`\varphi \circ \rho s_{m,i}` for all $`i \ge j`, such that
+$`\varphi x' = 0 \to \varphi x = 0`. -/
 private theorem exists_parahoric_descent_step {m j : n} (hmj : m < j) {T : V → V} {c : n → R}
     (hq : (Nat.card (IsLocalRing.ResidueField A) : R) ≠ 0)
     (hq_sub : ((Nat.card (IsLocalRing.ResidueField A) - 1 : ℕ) : R) ≠ 0)
@@ -160,10 +177,10 @@ private theorem exists_parahoric_descent_step {m j : n} (hmj : m < j) {T : V →
     exact (smul_eq_zero.mp hdiff).resolve_left
       (mul_ne_zero (sub_ne_zero.mpr hc_nonres) (by simp [hq, hq_sub]))
 
-/-- **Single-step parahoric descent on `GL_n(A)`.** If an Iwahori-invariant linear map
-`φ : V →ₗ[R] W` vanishes on `V^{P_m}` and admits a shift operator `T` at `m` with `c i ≠ 0`
-whenever `m < j < i` and `c j ≠ q * c m` whenever `m < j`, then `φ x = 0` for every
-`x ∈ V^{Q_m}`. -/
+/-- *Single-step parahoric descent on $`\operatorname{GL}_n(A)`.* If an Iwahori-invariant linear map
+{lean}`φ : V →ₗ[R] W` vanishes on $`V^{P_m}` and admits a shift operator {lean}`T` at {lean}`m` with
+$`c i \ne 0` whenever $`m < j < i` and $`c(j) \ne q \cdot c(m)` whenever $`m < j`, then
+{lean}`φ x = 0` for every $`x \in V^{Q_m}`. -/
 theorem map_eq_zero_of_minCol_invariants_of_min_invariants_eq_zero {m : n} {T : V → V} {c : n → R}
     (hq : (Nat.card (IsLocalRing.ResidueField A) : R) ≠ 0)
     (hq_sub : ((Nat.card (IsLocalRing.ResidueField A) - 1 : ℕ) : R) ≠ 0)
@@ -222,10 +239,11 @@ theorem map_eq_zero_of_minCol_invariants_of_min_invariants_eq_zero {m : n} {T : 
   exact hbound (univ.max' ⟨m, mem_univ m⟩) (le_max' univ m (mem_univ m)) x hx fun i hi ↦
     absurd (le_max' univ i (mem_univ i)) (not_le_of_gt hi)
 
-/-- **Parahoric chain descent from `GL_n(A)` to `iwahori n A`.** If an Iwahori-invariant linear map
-`φ : V →ₗ[R] W` vanishes on `GL_n(A)`-invariants and admits shift operators `T m` at every
-non-maximal `m : n` with `c k ≠ 0` whenever `i < j < k` and `c j ≠ q * c i` whenever `i < j`, then
-`φ` vanishes on all `iwahori n A`-invariants. -/
+/-- *Parahoric chain descent from $`\operatorname{GL}_n(A)` to $`\operatorname{iwahori}(n, A)`.* If
+an Iwahori-invariant linear map {lean}`φ : V →ₗ[R] W` vanishes on
+$`\operatorname{GL}_n(A)`-invariants and admits shift operators $`T(m)` at every non-maximal
+$`m : n` with $`c k \ne 0` whenever $`i < j < k` and $`c(j) \ne q \cdot c(i)` whenever $`i < j`,
+then {lean}`φ` vanishes on all $`\operatorname{iwahori}(n, A)`-invariants. -/
 theorem map_eq_zero_of_iwahori_invariants_of_invariants_eq_zero {T : n → V → V} {c : n → R}
     (hq : (Nat.card (IsLocalRing.ResidueField A) : R) ≠ 0)
     (hq_sub : ((Nat.card (IsLocalRing.ResidueField A) - 1 : ℕ) : R) ≠ 0)
@@ -293,13 +311,14 @@ variable {R A n V W : Type*} [NormedField R] [CommRing A] [IsLocalRing A]
   [Fintype n] [LinearOrder n] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
   (ρ : Representation R (GL n A) V) (φ : V →ₗ[R] W)
 
-/-- **Parahoric chain descent for antitone norms over a normed field.** When `R` is a normed field
-with `1 < ‖(q : R)‖` (for example `R = ℂ` with finite residue field), an antitone norm condition
-`Antitone (fun i ↦ ‖c i‖)` with `c j ≠ 0` for non-minimal `j` automatically implies
-`c j ≠ q * c i` whenever `i < j`. Consequently, if an Iwahori-invariant linear map `φ : V →ₗ[R] W`
-vanishes on `GL_n(A)`-invariants and admits shift operators `T m` at every non-maximal `m : n`
-satisfying the `Q_m`-invariance and `φ ∘ ρ s_{m,i}` shift identities, then `φ` vanishes on all
-`iwahori n A`-invariants. -/
+/-- *Parahoric chain descent for antitone norms over a normed field.* When {lean}`R` is a normed
+field with $`1 < \|(q : R)\|` (for example $`R = \mathbb{C}` with finite residue field), an antitone
+norm condition {lean}`Antitone (fun i ↦ ‖c i‖)` with $`c j \ne 0` for non-minimal $`j` automatically
+implies $`c(j) \ne q \cdot c(i)` whenever $`i < j`. Consequently, if an Iwahori-invariant linear map
+{lean}`φ : V →ₗ[R] W` vanishes on $`\operatorname{GL}_n(A)`-invariants and admits shift operators
+$`T(m)` at every non-maximal $`m : n` satisfying the $`Q_m`-invariance and
+$`\varphi \circ \rho s_{m,i}` shift identities, then {lean}`φ` vanishes on all
+$`\operatorname{iwahori}(n, A)`-invariants. -/
 theorem map_eq_zero_of_iwahori_invariants_of_antitone_norm {T : n → V → V} {c : n → R}
     (hq_norm : 1 < ‖(Nat.card (IsLocalRing.ResidueField A) : R)‖)
     (hc_ne : ∀ ⦃i j : n⦄, i < j → c j ≠ 0)

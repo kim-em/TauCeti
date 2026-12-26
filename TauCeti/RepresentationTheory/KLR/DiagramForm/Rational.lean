@@ -10,19 +10,21 @@ public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Symmetrizable
 public import TauCeti.RingTheory.LaurentSeries.RatFunc
 import TauCeti.Algebra.FreeAlgebra
 
+set_option doc.verso true
+
 /-!
 # Rational values of the diagram form
 
 The diagram-counting form has values in integral Laurent series. Its rational realization is
-Lusztig's weighted free pairing over `RatFunc ℚ`, with braiding `X^(-(αᵢ, αⱼ))` and generator
-norms `(1 - X^(2dᵢ))⁻¹`. Expanding this pairing at zero recovers the integral diagram form,
-after including its coefficients in the rationals. Thus the diagram form takes rational
-function values, and its rational realization uses the quantum parameter `v = X⁻¹`.
+Lusztig's weighted free pairing over {lean}`RatFunc ℚ`, with braiding $`X^{-(\alpha_i, \alpha_j)}`
+and generator norms $`(1 - X^{2d_i})^{-1}`. Expanding this pairing at zero recovers the integral
+diagram form, after including its coefficients in the rationals. Thus the diagram form takes
+rational function values, and its rational realization uses the quantum parameter $`v = X^{-1}`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, §1.2.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups II*,
+* G. Lusztig, _Introduction to Quantum Groups_, §1.2.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups II_,
   p. 1, for the diagram-counting normalization.
 -/
 
@@ -38,7 +40,7 @@ namespace TauCeti.SymmetrizableDatum
 variable {I : Type*} (A : SymmetrizableDatum I) [DecidableEq I]
 
 /-- Lusztig's weighted free form over the rational function field, with quantum parameter
-`v = X⁻¹`, so its generator norms are `(1 - X^(2dᵢ))⁻¹`. -/
+$`v = X^{-1}`, so its generator norms are $`(1 - X^{2d_i})^{-1}`. -/
 def rationalDiagramForm : LinearMap.BilinForm (RatFunc ℚ) (FreeAlgebra (RatFunc ℚ) I) :=
   freePairingWithNorms (fun i j => (RatFunc.X : RatFunc ℚ) ^ A.crossingDegree i j)
     (fun i => (1 - (RatFunc.X : RatFunc ℚ) ^ (2 * A.symmetrizer i))⁻¹)
@@ -48,7 +50,7 @@ theorem rationalDiagramForm_def : A.rationalDiagramForm =
     freePairingWithNorms (fun i j => (RatFunc.X : RatFunc ℚ) ^ A.crossingDegree i j)
       (fun i => (1 - (RatFunc.X : RatFunc ℚ) ^ (2 * A.symmetrizer i))⁻¹) := (rfl)
 
-/-- The rational form has Lusztig's generator norms at `v = X⁻¹`. -/
+/-- The rational form has Lusztig's generator norms at $`v = X^{-1}`. -/
 theorem rationalDiagramForm_ι_ι (i j : I) :
     A.rationalDiagramForm (ι (RatFunc ℚ) i) (ι (RatFunc ℚ) j) =
       if i = j then (1 - (RatFunc.X : RatFunc ℚ) ^ (2 * A.symmetrizer i))⁻¹ else 0 :=
@@ -120,7 +122,7 @@ private theorem expansion_norm (i : I) :
   simpa only [Nat.cast_mul, Nat.cast_two] using inv_eq_of_mul_eq_one_right h
 
 /-- Laurent expansion of the rational form after extending both inputs along Laurent
-evaluation at `RatFunc.X` is the coefficientwise inclusion of the integral diagram form. -/
+evaluation at {name}`RatFunc.X` is the coefficientwise inclusion of the integral diagram form. -/
 theorem algebraMap_rationalDiagramForm_lift_ι (x y : FreeAlgebra ℤ[T;T⁻¹] I) :
     letI : Algebra ℤ[T;T⁻¹] (RatFunc ℚ) :=
       (laurentEval (R := ℤ) (Units.mk0 (RatFunc.X : RatFunc ℚ)
@@ -155,7 +157,7 @@ theorem algebraMap_rationalDiagramForm_lift_ι (x y : FreeAlgebra ℤ[T;T⁻¹] 
     rw [← hr, freeRemove_lift_ι]
     simp only [map_mul, expansion_norm, hx, diagramForm_ι_mul_left]
 
-/-- **Rational comparison on words.** Laurent expansion of the rational form is the
+/-- *Rational comparison on words.* Laurent expansion of the rational form is the
 coefficientwise inclusion of the integral diagram-counting form. -/
 theorem algebraMap_rationalDiagramForm_list_prod_list_prod (u v : List I) :
     algebraMap (RatFunc ℚ) ℚ⸨X⸩
@@ -182,7 +184,7 @@ theorem rationalDiagramForm_list_prod_list_prod (u v : List I) :
     algebraMap_int_eq]
 
 /-- Every value of the integral diagram form is the Laurent expansion of a unique rational
-function. The comparison of integral and rational coefficients takes place in `ℚ⸨X⸩`. -/
+function. The comparison of integral and rational coefficients takes place in {lean}`ℚ⸨X⸩`. -/
 theorem existsUnique_ratFunc_diagramForm (x y : FreeAlgebra ℤ[T;T⁻¹] I) :
     ∃! f : RatFunc ℚ, algebraMap (RatFunc ℚ) ℚ⸨X⸩ f =
       HahnSeries.mapRingHom (Int.castRingHom ℚ) (A.diagramForm x y) := by

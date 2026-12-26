@@ -11,6 +11,8 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.CoefficientGrading
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.HomogeneousFibre.Basic
 public import TauCeti.RepresentationTheory.KLR.Parameters.Universal.Grading
 
+set_option doc.verso true
+
 /-!
 # The grading of the homogeneous cyclotomic fibre
 

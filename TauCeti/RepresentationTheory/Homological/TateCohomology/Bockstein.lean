@@ -9,41 +9,47 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree
 public import TauCeti.RepresentationTheory.Rep.Trivial
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting.LowDegree
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bockstein of `ℤ/n` coefficients in Tate cohomology
+# The Bockstein of $`\mathbb{Z}/n` coefficients in Tate cohomology
 
-For a natural number `n ≠ 0`, multiplication by `n` followed by reduction modulo `n` is the short
-exact sequence `0 → ℤ/n → ℤ/n² → ℤ/n → 0`. With the trivial action of a group `G` it is a short
-exact sequence of integral representations (`Rep.bocksteinShortComplex`, in
-`TauCeti/RepresentationTheory/Rep/Trivial.lean`). For a finite group `G`,
-its Tate connecting maps are the Bockstein operations `β : Ĥⁱ(G, ℤ/n) → Ĥⁱ⁺¹(G, ℤ/n)`
-(`TauCeti.TateCohomology.bockstein`), in every integer degree `i`.
+For a natural number $`n \ne 0`, multiplication by $`n` followed by reduction modulo $`n` is the
+short exact sequence $`0 \to \mathbb{Z}/n \to \mathbb{Z}/n^2 \to \mathbb{Z}/n \to 0`. With the
+trivial action of a group $`G` it is a short exact sequence of integral representations
+({name}`Rep.bocksteinShortComplex`, in {module}`TauCeti.RepresentationTheory.Rep.Trivial`). For a
+finite group $`G`, its Tate connecting maps are the Bockstein operations
+$`\beta : \hat{H}^i(G, \mathbb{Z}/n) \to \hat{H}^{i+1}(G, \mathbb{Z}/n)`
+({forward}`TauCeti.TateCohomology.bockstein`), in every integer degree $`i`.
 
-When `n` is the order of `G`, the norm of the trivial representation `ℤ/n` is multiplication by
-`n`, which vanishes, so every element of `ℤ/n` represents a class in degree `-1` and a class in
-degree `0`. The Bockstein from degree `-1` to degree `0` is the identity on these representatives
-(`TauCeti.TateCohomology.bockstein_HNegOneπ`): a lift `s ∈ ℤ/n²` of `z ∈ ℤ/n` has norm `n s`,
-which is the image of `z` under multiplication by `n`.
+When $`n` is the order of $`G`, the norm of the trivial representation $`\mathbb{Z}/n` is
+multiplication by $`n`, which vanishes, so every element of $`\mathbb{Z}/n` represents a class in
+degree $`-1` and a class in degree $`0`. The Bockstein from degree $`-1` to degree $`0` is the
+identity on these representatives ({forward}`TauCeti.TateCohomology.bockstein_HNegOneπ`): a lift
+$`s \in \mathbb{Z}/n^2` of $`z \in \mathbb{Z}/n` has norm $`n s`, which is the image of $`z` under
+multiplication by $`n`.
 
 The same coefficient sequence defines the Bockstein in continuous cohomology
-(`TauCeti.cyclicBocksteinShortExact`); here it is a short complex of representations, which is
-the input of the Tate connecting maps.
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Bockstein.AllDegrees")}`TauCeti.cyclicBocksteinShortExact`);
+here it is a short complex of representations, which is the input of the Tate connecting maps.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.bockstein`: the Bockstein `Ĥⁱ(G, ℤ/n) → Ĥⁱ⁺¹(G, ℤ/n)`.
+* {forward}`TauCeti.TateCohomology.bockstein`: the Bockstein
+  $`\hat{H}^i(G, \mathbb{Z}/n) \to \hat{H}^{i+1}(G, \mathbb{Z}/n)`.
 
 ## Main results
 
-* `TauCeti.TateCohomology.bockstein_HNegOneπ`: for a group of order `n`, the Bockstein sends the
-  degree-`-1` class of `z ∈ ℤ/n` to the degree-`0` class of `z`.
+* {forward}`TauCeti.TateCohomology.bockstein_HNegOneπ`: for a group of order $`n`, the Bockstein
+  sends the degree-$`-1` class of $`z \in \mathbb{Z}/n` to the degree-$`0` class of $`z`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), §3.E (Bockstein
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), §3.E (Bockstein
   homomorphisms).
-* T. Nikolaus and P. Scholze, *On topological cyclic homology*, Acta Math. 221 (2018), §IV.1.
+* T. Nikolaus and P. Scholze, _On topological cyclic homology_, Acta Math. 221 (2018), §IV.1.
 -/
 
 public noncomputable section
@@ -56,8 +62,8 @@ section
 
 variable {G : Type} [Group G] [Fintype G] {n : ℕ}
 
-/-- If `n` divides the order of `G`, every element of `ℤ/n` is killed by the norm of the trivial
-representation `ℤ/n`, which is multiplication by `|G|`. -/
+/-- If {lean}`n` divides the order of {lean}`G`, every element of $`\mathbb{Z}/n` is killed by the
+norm of the trivial representation $`\mathbb{Z}/n`, which is multiplication by $`|G|`. -/
 theorem mem_ker_norm_trivial_zmod (hn : n ∣ Nat.card G) (z : ZMod n) :
     z ∈ LinearMap.ker (Rep.trivial ℤ G (ZMod n)).ρ.norm := by
   obtain ⟨m, hm⟩ := hn
@@ -70,8 +76,9 @@ variable (G : Type) [Group G] [Fintype G] (n : ℕ) [NeZero n]
 
 -- The definition is reducible, so that the long exact sequence API of
 -- `TateCohomology.δ` applies to it directly.
-/-- **The Bockstein** `β : Ĥⁱ(G, ℤ/n) → Ĥⁱ⁺¹(G, ℤ/n)` of Tate cohomology with trivial coefficients
-`ℤ/n`: the connecting map of `0 → ℤ/n → ℤ/n² → ℤ/n → 0`. -/
+/-- *The Bockstein* $`\beta : \hat{H}^i(G, \mathbb{Z}/n) \to \hat{H}^{i+1}(G, \mathbb{Z}/n)` of Tate
+cohomology with trivial coefficients $`\mathbb{Z}/n`: the connecting map of
+$`0 \to \mathbb{Z}/n \to \mathbb{Z}/n^2 \to \mathbb{Z}/n \to 0`. -/
 abbrev bockstein (i : ℤ) :
     tateCohomology (Rep.trivial ℤ G (ZMod n)) i ⟶
       tateCohomology (Rep.trivial ℤ G (ZMod n)) (i + 1) :=
@@ -79,9 +86,9 @@ abbrev bockstein (i : ℤ) :
 
 variable {G n}
 
-/-- **The Bockstein from degree `-1` to degree `0`.** For a group `G` of order `n`, the Bockstein
-sends the class in `Ĥ⁻¹(G, ℤ/n)` of `z ∈ ℤ/n` (which the norm kills) to the class of `z` in
-`Ĥ⁰(G, ℤ/n)`. -/
+/-- *The Bockstein from degree $`-1` to degree $`0`.* For a group {lean}`G` of order {lean}`n`, the
+Bockstein sends the class in $`\hat{H}^{-1}(G, \mathbb{Z}/n)` of $`z \in \mathbb{Z}/n` (which the
+norm kills) to the class of {lean}`z` in $`\hat{H}^0(G, \mathbb{Z}/n)`. -/
 theorem bockstein_HNegOneπ (hn : Nat.card G = n)
     (z : LinearMap.ker (Rep.trivial ℤ G (ZMod n)).ρ.norm) :
     bockstein G n (-1) (HNegOneπ _ z) = H0π (Rep.trivial ℤ G (ZMod n)) ⟨z, fun _ ↦ rfl⟩ := by

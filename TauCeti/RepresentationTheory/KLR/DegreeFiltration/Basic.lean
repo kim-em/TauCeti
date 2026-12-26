@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.KLR.CrossingDegree
 public import TauCeti.RepresentationTheory.KLR.Filtered
 public import Mathlib.RingTheory.FilteredAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # The degree filtration of a quiver Hecke algebra
 
@@ -26,7 +28,7 @@ No separatedness or associated-graded identification is asserted here.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §3, for the coloured degrees.
 -/
@@ -78,7 +80,7 @@ instance : SetLike.GradedMonoid (degreeFiltration P n) where
       (.mul ((mem_degreeFiltration_iff_degreeBound P n).mp ha)
         ((mem_degreeFiltration_iff_degreeBound P n).mp hb))
 
-/-- The lower stage at integer degree `d` is the stage at `d - 1`. -/
+/-- The lower stage at integer degree $`d` is the stage at $`d - 1`. -/
 instance : IsRingFiltration (degreeFiltration P n) (fun d => degreeFiltration P n (d - 1)) :=
   IsRingFiltration.mk_int _ (degreeFiltration_mono P n)
 
@@ -209,7 +211,7 @@ theorem iSup_degreeFiltration : ⨆ d, degreeFiltration P n d = ⊤ := by
 /-! ### Degree bounds for dot polynomials
 
 The bounds hold in every monotone multiplicative filtration containing the sequence idempotent
-`e(i)` in degree zero and the coloured dots `y_r e(i)` in their degrees. -/
+$`e(i)` in degree zero and the coloured dots $`y_r e(i)` in their degrees. -/
 
 section Bounds
 
@@ -221,7 +223,7 @@ include hF he hy
 
 /-- A dot polynomial on a fixed sequence summand has at most its weighted polynomial degree, in
 any monotone multiplicative filtration bounding the sequence idempotent and the coloured dots.
-Repeated or omitted variables in `σ` are allowed. -/
+Repeated or omitted variables in {lean}`σ` are allowed. -/
 theorem orderedProdEval_y_mul_e_mem {m D : ℕ} (σ : Fin m → Fin n) {p : MvPolynomial (Fin m) k}
     (hp : p ∈ MvPolynomial.weightFiltration k (fun r => 2 * A.symmetrizer (i (σ r))) D) :
     orderedProdEval (fun r => y (σ r)) p * e (P := P) i ∈ F D := by
@@ -277,7 +279,7 @@ theorem orderedProdEval_braidPolynomial_mul_e_mem (hP : P.IsFiltered) (a b c : F
 end Bounds
 
 /-- A dot polynomial on a fixed sequence summand has at most its weighted polynomial degree.
-Repeated or omitted variables in `σ` are allowed. -/
+Repeated or omitted variables in {lean}`σ` are allowed. -/
 theorem orderedProdEval_y_mul_e_mem_degreeFiltration {m D : ℕ} (σ : Fin m → Fin n)
     (i : Fin n → I) {p : MvPolynomial (Fin m) k}
     (hp : p ∈ MvPolynomial.weightFiltration k (fun r => 2 * A.symmetrizer (i (σ r))) D) :

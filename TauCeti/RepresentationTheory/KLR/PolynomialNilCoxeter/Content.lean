@@ -8,26 +8,29 @@ module
 public import TauCeti.RepresentationTheory.KLR.PolynomialNilCoxeter.Basic
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Content.Basic
 public import Mathlib.LinearAlgebra.Dimension.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial–nilCoxeter algebra of fixed content
 
-For a content `ν`, permutations move both the strand variables and the labels in `Seq ν`.
-The skew nilCoxeter algebra for this action has terms `f e(i) T_w` with the product
-prescribed by matching colour sequences and adding Coxeter lengths. Its monomial–permutation
-basis is the model for the basis of the crossing-associated graded of `R(ν)`.
+For a content $`\nu`, permutations move both the strand variables and the labels in
+{forward_lean}`Seq ν`. The skew nilCoxeter algebra for this action has terms $`f e(i) T_w` with the
+product prescribed by matching colour sequences and adding Coxeter lengths. Its monomial–permutation
+basis is the model for the basis of the crossing-associated graded of $`R(\nu)`.
 
-The construction uses the existing regular skew nilCoxeter algebra. Unlike the full product
-on all sequences for infinitely many colours, its polynomial coefficient algebra has finitely
-many summands for every colour type. Restriction from the all-sequence model is surjective
-and preserves its standard terms. Over a commutative ring the fixed-content model is finite free
-over invariant polynomial families, with rank `(ν.degree!)²` when the ring is nonzero.
-No Cartan datum or crossing parameters are needed.
+The construction uses the existing regular skew nilCoxeter algebra. Unlike the full product on all
+sequences for infinitely many colours, its polynomial coefficient algebra has finitely many summands
+for every colour type. Restriction from the all-sequence model is surjective and preserves its
+standard terms. Over a commutative ring the fixed-content model is finite free over invariant
+polynomial families, with rank $`(\operatorname{degree}(\nu)!)^2` when the ring is nonzero. No
+Cartan datum or crossing parameters are needed.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -181,7 +184,8 @@ instance instFiniteContentPolynomialNilCoxeter :
     Module.Finite (contentPolynomialInvariants ν k) (contentPolynomialNilCoxeterAlgebra ν k) :=
   Module.Finite.trans (Seq ν → MvPolynomial (Fin ν.degree) k) _
 
-/-- Over a nonzero ring the model has rank `(ν.degree!)²` over invariant polynomial families. -/
+/-- Over a nonzero ring the model has rank $`(\operatorname{degree}(\nu)!)^2` over invariant
+polynomial families. -/
 @[simp]
 theorem finrank_contentPolynomialNilCoxeterAlgebra [Nontrivial k] :
     finrank (contentPolynomialInvariants ν k) (contentPolynomialNilCoxeterAlgebra ν k) =

@@ -12,23 +12,25 @@ public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Regular factors for the polynomial representation
 
 This module imports single-factor monicity and regularity from
-`TauCeti.RepresentationTheory.KLR.Parameters.Specialization` and proves regularity of
-`rename ![a, b] (Q i j)` for distinct colours and strand variables over every commutative
-coefficient ring. It also proves regularity of the ordered crossing factors below.
+{module}`TauCeti.RepresentationTheory.KLR.Parameters.Specialization` and proves regularity of
+$`\operatorname{rename}([a, b])(Q(i, j))` for distinct colours and strand variables over every
+commutative coefficient ring. It also proves regularity of the ordered crossing factors below.
 
-Ordering the colours gives factors `crossingFactor i j`, equal to `Q i j` when `i < j`
-and to one when `j < i`, with value zero on the diagonal. They are the coefficients of the
-distinct-colour crossings in the polynomial representation. The operators satisfy the
-dot–crossing and quadratic relations. For distinct colours and strand positions,
+Ordering the colours gives factors {forward}`TauCeti.KLR.Parameters.crossingFactor` $`i` $`j`, equal
+to $`Q(i, j)` when $`i < j` and to one when $`j < i`, with value zero on the diagonal. They are the
+coefficients of the distinct-colour crossings in the polynomial representation. The operators
+satisfy the dot–crossing and quadratic relations. For distinct colours and strand positions,
 regularity makes these operators injective.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, Propositions 3.7–3.8.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, Propositions 3.7–3.8.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4.
 -/
@@ -42,7 +44,7 @@ open MvPolynomial
 variable {I k S : Type*} [CommRing k] [CommRing S]
   {A : SymmetrizableDatum I} (P : Parameters A k)
 
-/-- Substituting distinct strand variables into `Q` preserves regularity, including over
+/-- Substituting distinct strand variables into {name}`Q` preserves regularity, including over
 coefficient rings with zero divisors. -/
 theorem isRegular_rename_Q {σ : Type*} {i j : I} (h : i ≠ j) {a b : σ} (hab : a ≠ b) :
     IsRegular (rename ![a, b] (P.Q i j)) := by
@@ -71,8 +73,8 @@ section Ordered
 
 variable [LinearOrder I]
 
-/-- The ordered factor used by a distinct-colour crossing: `Q i j` for `i < j`, one for
-`j < i`, and zero on the diagonal. -/
+/-- The ordered factor used by a distinct-colour crossing: $`Q(i, j)` for $`i < j`, one for
+$`j < i`, and zero on the diagonal. -/
 noncomputable def crossingFactor (i j : I) : MvPolynomial (Fin 2) k :=
   if i < j then P.Q i j else if j < i then 1 else 0
 
@@ -144,7 +146,7 @@ theorem offDiagonalCrossing_mul (i j : I) (a b : σ) (p q : MvPolynomial σ k) :
   ring
 
 /-- Successive crossings, with colours exchanged after the first, give multiplication by
-`Q i j` at the original strand variables. -/
+$`Q(i, j)` at the original strand variables. -/
 theorem offDiagonalCrossing_comp (i j : I) (a b : σ) :
     (P.offDiagonalCrossing j i a b).comp (P.offDiagonalCrossing i j a b) =
       LinearMap.mulLeft k (rename ![a, b] (P.Q i j)) := by

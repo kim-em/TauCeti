@@ -7,47 +7,57 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.DimensionShift
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension shifting in Tate cohomology
 
-For a finite group `G`, the connecting maps of the canonical sequences
+For a finite group $`G`, the connecting maps of the canonical sequences
 
-`0 ⟶ A ⟶ Coind_⊥^G A ⟶ dimensionShiftUp A ⟶ 0` and
-`0 ⟶ dimensionShiftDown A ⟶ Ind_⊥^G A ⟶ A ⟶ 0`
+$`0 \to A \to \operatorname{Coind}_\perp^G A \to \operatorname{dimensionShiftUp}(A) \to 0` and
+$`0 \to \operatorname{dimensionShiftDown}(A) \to \operatorname{Ind}_\perp^G A \to A \to 0`
 
 are isomorphisms in every integer Tate degree. The same is true after restriction to any finite
-subgroup of `G`, even when `G` itself is infinite. These subgroupwise shifts allow a vanishing
+subgroup of $`G`, even when $`G` itself is infinite. These subgroupwise shifts allow a vanishing
 condition in consecutive degrees to be moved to other degrees simultaneously on all subgroups,
 as required in Tate's cohomological triviality and cup-product criteria.
 
-The two sequences stay short exact after tensoring on the left with any representation `M`, and
-the middle terms `M ⊗ Coind_⊥^G A` and `M ⊗ Ind_⊥^G A` still have vanishing Tate cohomology, so
-their connecting maps are isomorphisms as well (`tensorDimensionShiftUpIso`,
-`tensorDimensionShiftDownIso`). These tensored shifts take the target degree as a parameter, so
-that a construction proceeding by recursion on the degree, such as the cup product in all
-bidegrees, needs no transport along equalities of degrees between its recursive steps; the cup
-product transports its result once, at the end, to the requested target degree.
+The two sequences stay short exact after tensoring on the left with any representation $`M`, and the
+middle terms $`M \otimes \operatorname{Coind}_\perp^G A` and
+$`M \otimes \operatorname{Ind}_\perp^G A` still have vanishing Tate cohomology, so their connecting
+maps are isomorphisms as well
+({forward (full := TauCeti.TateCohomology.tensorDimensionShiftUpIso)}`tensorDimensionShiftUpIso`,
+{forward (full := TauCeti.TateCohomology.tensorDimensionShiftDownIso)}`tensorDimensionShiftDownIso`).
+These tensored shifts take the target degree as a parameter, so that a construction proceeding by
+recursion on the degree, such as the cup product in all bidegrees, needs no transport along
+equalities of degrees between its recursive steps; the cup product transports its result once, at
+the end, to the requested target degree.
 
-The composites of two consecutive upward shifts, on the group (`dimensionShiftUpTwoIso`, from
-degree `0` to degree `2`) and on a finite subgroup (`dimensionShiftUpTwoResIso`), present a
-degree-two class as the double shift of a degree-zero class.
+The composites of two consecutive upward shifts, on the group
+({forward (full := TauCeti.TateCohomology.dimensionShiftUpTwoIso)}`dimensionShiftUpTwoIso`, from
+degree $`0` to degree $`2`) and on a finite subgroup
+({forward (full := TauCeti.TateCohomology.dimensionShiftUpTwoResIso)}`dimensionShiftUpTwoResIso`),
+present a degree-two class as the double shift of a degree-zero class.
 
-Each isomorphism below has Mathlib's connecting homomorphism `TateCohomology.δ` as its forward
+Each isomorphism below has Mathlib's connecting homomorphism {name}`TateCohomology.δ` as its forward
 map. Thus its naturality in a morphism of the short exact sequences is the existing theorem
-`TateCohomology.δ_naturality`; no choices of abstract isomorphisms enter the construction.
+{name}`TateCohomology.δ_naturality`; no choices of abstract isomorphisms enter the construction.
 The naturality statements here apply both to a shift and to its tensor with a fixed
 representation, so they transport cup products along coefficient maps.
 
-The unrestricted constructions adapt `δUpIsoTate` and `δDownIsoTate` from
-`ClassFieldTheory/Cohomology/Functors/UpDown.lean` in `kbuzzard/ClassFieldTheory`, commit
-`ccc3323c6750abca25b49b35106f54eb3a398509`. The restricted constructions use the vanishing of
-restricted induced and coinduced representations proved in `TateCohomology.Coinduced`.
-All four reuse Mathlib's `CategoryTheory.ShortComplex.ShortExact.δIso`.
+The unrestricted constructions adapt the source's δUpIsoTate and δDownIsoTate from
+[ClassFieldTheory/Cohomology/Functors/UpDown.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/Functors/UpDown.lean)
+in [kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), commit
+[ccc3323c](https://github.com/kbuzzard/ClassFieldTheory/commit/ccc3323c6750abca25b49b35106f54eb3a398509). The restricted constructions use the vanishing of
+restricted induced and coinduced representations proved in
+{module}`TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced`. All four reuse
+Mathlib's {name}`CategoryTheory.ShortComplex.ShortExact.δIso`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter II, §3 (dimension shifting and Theorem 3.10).
+* J. S. Milne, _Class Field Theory_, Chapter II, §3 (dimension shifting and Theorem 3.10).
 -/
 
 public noncomputable section
@@ -67,8 +77,8 @@ variable [Fintype G] (n : ℤ)
 -- State the connecting maps at the `ShortComplex.mk` presentations of `dimensionShiftUpSES` and
 -- `dimensionShiftDownSES` (their exposed bodies), so that their endpoints are visible.
 
-/-- The upward dimension-shifting sequence identifies Tate cohomology of `dimensionShiftUp A`
-in degree `n` with Tate cohomology of `A` in degree `n + 1`. -/
+/-- The upward dimension-shifting sequence identifies Tate cohomology of {lean}`dimensionShiftUp A`
+in degree {lean}`n` with Tate cohomology of {lean}`A` in degree $`n + 1`. -/
 def dimensionShiftUpIso :
     tateCohomology (dimensionShiftUp A) n ≅ tateCohomology A (n + 1) :=
   (_root_.TateCohomology.map_tateComplexFunctor_shortExact
@@ -86,8 +96,8 @@ theorem dimensionShiftUpIso_hom :
           (coindBotUnit_comp_dimensionShiftUpπ A))
         (dimensionShiftUpSES_shortExact A) n := (rfl)
 
-/-- The downward dimension-shifting sequence identifies Tate cohomology of `A` in degree `n`
-with Tate cohomology of `dimensionShiftDown A` in degree `n + 1`. -/
+/-- The downward dimension-shifting sequence identifies Tate cohomology of {lean}`A` in degree
+{lean}`n` with Tate cohomology of {lean}`dimensionShiftDown A` in degree $`n + 1`. -/
 def dimensionShiftDownIso :
     tateCohomology A n ≅ tateCohomology (dimensionShiftDown A) (n + 1) :=
   (_root_.TateCohomology.map_tateComplexFunctor_shortExact
@@ -164,7 +174,7 @@ theorem dimensionShiftDownIso_inv_naturality {B : Rep k G} (f : A ⟶ B) :
   rw [Iso.comp_inv_eq, Category.assoc, dimensionShiftDownIso_hom_naturality,
     Iso.inv_hom_id_assoc]
 
-/-- Vanishing in degree `n` of an upward shift is vanishing in degree `n + 1` of the original
+/-- Vanishing in degree {lean}`n` of an upward shift is vanishing in degree $`n + 1` of the original
 module. -/
 @[simp]
 theorem isZero_dimensionShiftUp_iff :
@@ -172,8 +182,8 @@ theorem isZero_dimensionShiftUp_iff :
       IsZero (tateCohomology A (n + 1)) :=
   (dimensionShiftUpIso A n).isZero_iff
 
-/-- Vanishing in degree `n + 1` of a downward shift is vanishing in degree `n` of the original
-module. -/
+/-- Vanishing in degree $`n + 1` of a downward shift is vanishing in degree {lean}`n` of the
+original module. -/
 @[simp]
 theorem isZero_dimensionShiftDown_iff :
     IsZero (tateCohomology (dimensionShiftDown A) (n + 1)) ↔
@@ -184,9 +194,9 @@ section Tensor
 
 variable (M : Rep k G)
 
-/-- Tensoring the upward dimension-shifting sequence of `A` on the left with `M` identifies Tate
-cohomology of `M ⊗ dimensionShiftUp A` in degree `i` with Tate cohomology of `M ⊗ A` in degree
-`j = i + 1`. -/
+/-- Tensoring the upward dimension-shifting sequence of {lean}`A` on the left with {lean}`M`
+identifies Tate cohomology of {lean}`M ⊗ dimensionShiftUp A` in degree {lean}`i` with Tate
+cohomology of $`M \otimes A` in degree $`j = i + 1`. -/
 def tensorDimensionShiftUpIso (i j : ℤ) (hij : i + 1 = j) :
     tateCohomology (M ⊗ dimensionShiftUp A) i ≅ tateCohomology (M ⊗ A) j :=
   (_root_.TateCohomology.map_tateComplexFunctor_shortExact
@@ -205,9 +215,9 @@ theorem tensorDimensionShiftUpIso_hom (i j : ℤ) (hij : i + 1 = j) :
           (coindBotUnit_comp_dimensionShiftUpπ A)).map (tensorLeft M))
         (dimensionShiftUpSES_tensorLeft_shortExact A M)).δ i j hij := (rfl)
 
-/-- Tensoring the downward dimension-shifting sequence of `A` on the left with `M` identifies Tate
-cohomology of `M ⊗ A` in degree `i` with Tate cohomology of `M ⊗ dimensionShiftDown A` in degree
-`j = i + 1`. -/
+/-- Tensoring the downward dimension-shifting sequence of {lean}`A` on the left with {lean}`M`
+identifies Tate cohomology of $`M \otimes A` in degree {lean}`i` with Tate cohomology of
+{lean}`M ⊗ dimensionShiftDown A` in degree $`j = i + 1`. -/
 def tensorDimensionShiftDownIso (i j : ℤ) (hij : i + 1 = j) :
     tateCohomology (M ⊗ A) i ≅ tateCohomology (M ⊗ dimensionShiftDown A) j :=
   (_root_.TateCohomology.map_tateComplexFunctor_shortExact
@@ -363,7 +373,7 @@ section Restriction
 variable (S : Subgroup G) [Fintype S] (n : ℤ)
 
 /-- Upward dimension shifting after restriction to a finite subgroup. The shift is constructed
-over `G`, so the same coefficient representation works for every finite subgroup. -/
+over {lean}`G`, so the same coefficient representation works for every finite subgroup. -/
 def dimensionShiftUpResIso :
     tateCohomology (res S.subtype (dimensionShiftUp A)) n ≅
       tateCohomology (res S.subtype A) (n + 1) :=
@@ -383,7 +393,7 @@ theorem dimensionShiftUpResIso_hom :
         (dimensionShiftUpSES_res_shortExact A S.subtype) n := (rfl)
 
 /-- Downward dimension shifting after restriction to a finite subgroup. The shift is constructed
-over `G`, so the same coefficient representation works for every finite subgroup. -/
+over {lean}`G`, so the same coefficient representation works for every finite subgroup. -/
 def dimensionShiftDownResIso :
     tateCohomology (res S.subtype A) n ≅
       tateCohomology (res S.subtype (dimensionShiftDown A)) (n + 1) :=
@@ -403,8 +413,8 @@ theorem dimensionShiftDownResIso_hom :
         (dimensionShiftDownSES_res_shortExact A S.subtype) n := (rfl)
 
 /-- Two upward dimension shifts after restriction to a finite subgroup identify Tate cohomology
-of the twice-shifted representation in degree `n` with Tate cohomology of the representation
-itself in degree `n + 1 + 1`. -/
+of the twice-shifted representation in degree {lean}`n` with Tate cohomology of the representation
+itself in degree $`n + 1 + 1`. -/
 def dimensionShiftUpTwoResIso :
     tateCohomology (res S.subtype (dimensionShiftUp (dimensionShiftUp A))) n ≅
       tateCohomology (res S.subtype A) (n + 1 + 1) :=
@@ -418,7 +428,7 @@ theorem dimensionShiftUpTwoResIso_hom :
         (dimensionShiftUpResIso A S (n + 1)).hom := by
   rw [dimensionShiftUpTwoResIso, Iso.trans_hom]
 
-/-- Vanishing in degree `n` of an upward shift is vanishing in degree `n + 1` of the original
+/-- Vanishing in degree {lean}`n` of an upward shift is vanishing in degree $`n + 1` of the original
 module, also on a finite subgroup. -/
 @[simp]
 theorem isZero_res_dimensionShiftUp_iff :
@@ -426,8 +436,8 @@ theorem isZero_res_dimensionShiftUp_iff :
       IsZero (tateCohomology (res S.subtype A) (n + 1)) :=
   (dimensionShiftUpResIso A S n).isZero_iff
 
-/-- Vanishing in degree `n + 1` of a downward shift is vanishing in degree `n` of the original
-module, also on a finite subgroup. -/
+/-- Vanishing in degree $`n + 1` of a downward shift is vanishing in degree {lean}`n` of the
+original module, also on a finite subgroup. -/
 @[simp]
 theorem isZero_res_dimensionShiftDown_iff :
     IsZero (tateCohomology (res S.subtype (dimensionShiftDown A)) (n + 1)) ↔

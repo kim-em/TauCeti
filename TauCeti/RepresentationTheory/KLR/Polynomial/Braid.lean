@@ -12,16 +12,19 @@ public import TauCeti.RingTheory.MvPolynomial.Demazure.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The braid relation in the polynomial representation
 
-For polynomial factors `F i j`, the crossing on a source summand with colours `i,j` acts by
-minus the Demazure operator for equal colours and by `F i j(y_b,y_a) s_ab` otherwise.
-`TauCeti.KLR.polynomialCrossing` includes both branches. Its three-strand braid defect is the
-divided difference of `Q i j` when the outside colours agree and differ from the middle
-colour, and is zero otherwise, provided
-`F i j(u,v) F j i(v,u) = Q i j(u,v)` for distinct colours.
+For polynomial factors $`F_{ij}`, the crossing on a source summand with colours $`i,j` acts by minus
+the Demazure operator for equal colours and by $`F_{ij}(y_b, y_a)\, s_{ab}` otherwise.
+{forward}`TauCeti.KLR.polynomialCrossing` includes both branches. Its three-strand braid defect is
+the divided difference of $`Q_{ij}` when the outside colours agree and differ from the middle
+colour, and is zero otherwise, provided $`F_{ij}(u, v)\, F_{ji}(v, u) = Q_{ij}(u, v)` for distinct
+colours.
 
 The three positions may lie in any variable type, so spectator variables are allowed.
 The identities are on individual polynomial summands: the colour labels in each composite
@@ -31,8 +34,8 @@ are allowed; variable differences are cancelled using their regularity rather th
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3. The same-colour crossing here is minus their polynomial divided difference.
 -/
 
@@ -44,9 +47,9 @@ open _root_.MvPolynomial
 
 variable {I k σ : Type*} [CommRing k] [DecidableEq I] [DecidableEq σ]
 
-/-- The polynomial operator of a crossing on a source summand of colours `i,j`.
-The target summand has colours `j,i`. The off-diagonal factors are evaluated in reversed
-strand order; diagonal values of `F` are ignored. -/
+/-- The polynomial operator of a crossing on a source summand of colours $`i,j`.
+The target summand has colours $`j,i`. The off-diagonal factors are evaluated in reversed
+strand order; diagonal values of {lean}`F` are ignored. -/
 noncomputable def polynomialCrossing (F : I → I → MvPolynomial (Fin 2) k)
     (i j : I) {a b : σ} (h : a ≠ b) : MvPolynomial σ k →ₗ[k] MvPolynomial σ k :=
   if i = j then -demazure k h else
@@ -201,10 +204,10 @@ private theorem polynomialCrossing_braid_outer (F : I → I → MvPolynomial (Fi
 
 /-- The three-strand braid defect in the polynomial representation, with all intermediate
 colour labels displayed. Factorization is needed only for distinct colours; diagonal values
-of `Q` are ignored. The defect vanishes unless the outside colours agree and differ from
+of {lean}`Q` are ignored. The defect vanishes unless the outside colours agree and differ from
 the middle colour. The three arguments of the divided difference are the left, right, and
 middle strand variables.
-The positions `a,b,c` are pairwise distinct; no finiteness assumption is needed. -/
+The positions $`a,b,c` are pairwise distinct; no finiteness assumption is needed. -/
 theorem polynomialCrossing_braid (F : I → I → MvPolynomial (Fin 2) k)
     (Q : I → I → MvPolynomial (Fin 2) k)
     (hF : ∀ i j, i ≠ j → F i j * rename (Equiv.swap 0 1) (F j i) = Q i j)

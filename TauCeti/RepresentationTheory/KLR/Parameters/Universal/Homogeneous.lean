@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.KLR.Parameters.Universal.Filtered
 public import TauCeti.RepresentationTheory.KLR.UniversalCoefficients.Homogeneous
 public import TauCeti.RepresentationTheory.KLR.Parameters.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # The universal homogeneous quiver Hecke parameter family
 
@@ -24,7 +26,7 @@ cyclotomic quotients for filtered parameters with quotients for their homogeneou
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §§3.2.2 and 3.3.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §§3.2.2 and 3.3.3.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §3.
 -/

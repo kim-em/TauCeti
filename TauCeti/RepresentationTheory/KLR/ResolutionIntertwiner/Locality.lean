@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.KLR.ResolutionIntertwiner.Basic
 public import TauCeti.RepresentationTheory.KLR.Concatenation.Basic
 
+set_option doc.verso true
+
 /-!
 # Locality of cyclotomic resolution intertwiners
 
@@ -17,8 +19,8 @@ a disjoint block, with distant crossings, and with other distant resolution inte
 The same commutation holds for products of intertwiners supported away from a crossing.
 
 These identities move a crossing past the distant factors in the reverse cyclotomic
-resolution word `g_n ⋯ g_1`. The adjacent identity
-`ψ_r g_(r+1) g_r = g_(r+1) g_r ψ_(r+1)` is a separate calculation.
+resolution word $`g_n \cdots g_1`. The adjacent identity
+$`\psi_r g_{r+1} g_r = g_{r+1} g_r \psi_{r+1}` is a separate calculation.
 All statements hold over arbitrary commutative coefficient rings and for all parameters.
 
 ## References

@@ -7,11 +7,13 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Annihilator
 
+set_option doc.verso true
+
 /-!
 # The polynomial cokernel of cyclotomic induction
 
-The cyclotomic algebra on `n + 1` strands is a module over the polynomial ring of the
-opposite cyclotomic algebra on the first `n` strands: coefficients multiply on the right
+The cyclotomic algebra on $`n + 1` strands is a module over the polynomial ring of the
+opposite cyclotomic algebra on the first $`n` strands: coefficients multiply on the right
 through block placement, and the variable multiplies by the last dot. The projection from
 the initial-block partial quotient is linear for these scalars. Its kernel is exactly the
 image of the cyclotomic resolution differential, giving a polynomial-linear identification
@@ -49,7 +51,7 @@ private def inductionPolynomialAction :
       simpa [blockMap_y] using hc.op
 
 /-- Polynomial scalars on the cyclotomic induction target. Coefficients act from the first
-`n` strands on the right, and the variable acts by the last dot. -/
+{lean}`n` strands on the right, and the variable acts by the last dot. -/
 @[instance_reducible]
 def inductionPolynomialModule :
     Module (Polynomial (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ)

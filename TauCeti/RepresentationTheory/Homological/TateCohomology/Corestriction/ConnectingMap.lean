@@ -11,14 +11,17 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting.GroupCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction and connecting maps in every Tate degree
 
-For a subgroup `H` of a finite group `G`, Tate corestriction commutes with the connecting map
-of every short exact sequence of representations, from degree `r` to degree `r + 1` for
-every integer `r`. This includes the norm boundary from degree minus one to degree zero. When both
-degrees are at most `-2`, the compatibility holds along any homomorphism of finite groups.
+For a subgroup $`H` of a finite group $`G`, Tate corestriction commutes with the connecting map
+of every short exact sequence of representations, from degree $`r` to degree $`r + 1` for
+every integer $`r`. This includes the norm boundary from degree minus one to degree zero. When both
+degrees are at most $`-2`, the compatibility holds along any homomorphism of finite groups.
 
 In negative degrees, the canonical comparison with group homology intertwines corestriction
 with the map induced by subgroup inclusion. At the norm boundary, the compatibility relates
@@ -34,21 +37,21 @@ in particular when proving the projection formula for cup products.
 
 ## Main results
 
-* `TauCeti.TateCohomology.cor_comp_toGroupHomology`: negative corestriction is the covariant
-  map on group homology through the canonical comparison.
-* `TauCeti.TateCohomology.δ_comp_negSuccCor`: corestriction along any homomorphism of finite
-  groups commutes with connecting maps whose source and target degrees are at most `-2`.
-* `TauCeti.TateCohomology.δ_comp_cor_neg_one`: corestriction commutes with the norm-boundary
-  connecting map.
-* `Rep.fromGroupCohomology_comp_cor`: the comparison from ordinary
+* {forward}`TauCeti.TateCohomology.cor_comp_toGroupHomology`: negative corestriction is the
+  covariant map on group homology through the canonical comparison.
+* {forward}`TauCeti.TateCohomology.δ_comp_negSuccCor`: corestriction along any homomorphism of
+  finite groups commutes with connecting maps whose source and target degrees are at most $`-2`.
+* {forward}`TauCeti.TateCohomology.δ_comp_cor_neg_one`: corestriction commutes with the
+  norm-boundary connecting map.
+* {forward}`Rep.fromGroupCohomology_comp_cor`: the comparison from ordinary
   cohomology intertwines corestriction in every nonnegative degree.
-* `TauCeti.TateCohomology.δ_comp_cor`: corestriction commutes with connecting maps in every
+* {forward}`TauCeti.TateCohomology.δ_comp_cor`: corestriction commutes with connecting maps in every
   integer degree.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9 and Chapter VI, §5.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IV, §6 and Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9 and Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6 and Chapter XIV, §4.
 -/
 
 public noncomputable section
@@ -88,7 +91,7 @@ theorem cor_comp_toGroupHomology (M : Rep R G) (H : Subgroup G) (n : ℕ) :
       toGroupHomology_eq_negSuccIso_hom, negSuccCor_comp_negSuccIso_hom]
 
 /-- Corestriction commutes with the connecting map from degree minus one to degree zero.
-On representatives this is the relative-norm identity `N_{G/H} N_H = N_G`. -/
+On representatives this is the relative-norm identity $`N_{G/H} N_H = N_G`. -/
 @[reassoc (attr := simp)]
 theorem δ_comp_cor_neg_one {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     (H : Subgroup G) :
@@ -120,7 +123,7 @@ theorem δ_comp_cor_neg_one {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
         rw [hx', ← Representation.relNorm_apply, Representation.relNorm_norm_apply]
 
 /-- Corestriction along a homomorphism of finite groups commutes with the connecting map
-from degree `-(n+2)` to degree `-(n+1)` when `n > 0`, so both degrees are at most `-2`. -/
+from degree $`-(n+2)` to degree $`-(n+1)` when $`n > 0`, so both degrees are at most $`-2`. -/
 @[reassoc (attr := simp)]
 theorem δ_comp_negSuccCor {H : Type u} [Group H] [Fintype H]
     {S : ShortComplex (Rep R G)} (hS : S.ShortExact) (f : H →* G) (n : ℕ) [NeZero n] :
@@ -188,8 +191,8 @@ private theorem δ_comp_cor_negSucc {S : ShortComplex (Rep R G)} (hS : S.ShortEx
         rw [← cor_comp_toGroupHomology_assoc, Category.assoc]
         exact congrArg (_ ≫ ·) (δ_comp_toGroupHomology hS 0).symm
 
-/-- Tate corestriction commutes with the connecting map from degree `r` to `r + 1` for
-every negative degree `r`, including the boundary from minus one to zero. -/
+/-- Tate corestriction commutes with the connecting map from degree {lean}`r` to $`r + 1` for
+every negative degree {lean}`r`, including the boundary from minus one to zero. -/
 private theorem δ_comp_cor_of_neg {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     (H : Subgroup G) {r : ℤ} (hr : r < 0) :
     _root_.TateCohomology.δ ((shortExact_res H.subtype).2 hS) r ≫ cor S.X₁ H (r + 1) =
@@ -206,9 +209,9 @@ private theorem δ_comp_cor_of_neg {S : ShortComplex (Rep R G)} (hS : S.ShortExa
 /-- The canonical comparison from ordinary cohomology to Tate cohomology intertwines
 corestriction in every nonnegative degree, including the relative norm in degree zero.
 
-As in `cor`, the subgroup Tate carrier uses `Subgroup.fintypeOfFinite H`; callers with
-another `Fintype H` should select this instance when forming the square. The generic
-`Rep.fromGroupCohomology` comparison itself preserves the ambient group instance. -/
+As in {name}`cor`, the subgroup Tate carrier uses {lean}`Subgroup.fintypeOfFinite H`; callers with
+another {lean}`Fintype H` should select this instance when forming the square. The generic
+{name}`Rep.fromGroupCohomology` comparison itself preserves the ambient group instance. -/
 @[reassoc]
 theorem _root_.Rep.fromGroupCohomology_comp_cor (M : Rep R G) (H : Subgroup G) (n : ℕ) :
     fromGroupCohomology (Rep.res H.subtype M) n ≫ cor M H n =
@@ -263,10 +266,11 @@ private theorem δ_comp_cor_of_nonneg {S : ShortComplex (Rep R G)} (hS : S.Short
     _ = _ := ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hC₃.symm)).trans
       (Category.assoc _ _ _)
 
-/-- Tate corestriction commutes with the connecting map from degree `r` to degree `r + 1`
+/-- Tate corestriction commutes with the connecting map from degree {lean}`r` to degree $`r + 1`
 for every integer degree, including both sides of the norm boundary.
 
-The subgroup Tate carrier uses the `Subgroup.fintypeOfFinite H` instance fixed by `cor`. -/
+The subgroup Tate carrier uses the {lean}`Subgroup.fintypeOfFinite H` instance fixed by {name}`cor`.
+-/
 @[reassoc (attr := simp)]
 theorem δ_comp_cor {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     (H : Subgroup G) (r : ℤ) :

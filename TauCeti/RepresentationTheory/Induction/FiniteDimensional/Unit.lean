@@ -7,37 +7,41 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
 public import TauCeti.RepresentationTheory.Induction.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit map into an induced representation
 
-For a finite-index subgroup `S` of a group `G`, every finite-dimensional representation `A` of
-`S` maps naturally into the restriction of `Ind_S^G A`.  On Mathlib's induced carrier this is the
-map `a ↦ ⟦1 ⊗ a⟧`; this file transports the unit of Mathlib's adjunction `Rep.indResAdjunction`
-to the small carrier used by `TauCeti.indFDRep`.
+For a finite-index subgroup $`S` of a group $`G`, every finite-dimensional representation $`A` of
+$`S` maps naturally into the restriction of $`\operatorname{Ind}_S^G A`. On Mathlib's induced
+carrier this is the map $`a \mapsto [1 \otimes a]`; this file transports the unit of Mathlib's
+adjunction {name}`Rep.indResAdjunction` to the small carrier used by {name}`TauCeti.indFDRep`.
 
-The map is natural in `A` and injective.  Injectivity is the representation-theoretic statement
-that the identity coset supplies a distinguished copy of `A` inside the restriction of its induced
+The map is natural in $`A` and injective.  Injectivity is the representation-theoretic statement
+that the identity coset supplies a distinguished copy of $`A` inside the restriction of its induced
 representation.  It is used in Clifford theory to show that induction preserves the property of
 lying over a constituent.
 
-The scalar field and the group share one universe: `Rep.indResAdjunction` relates functors on a
-single `Rep` carrier universe, as does the comparison `TauCeti.indFDRepForgetIso` used here.
-The linear reciprocity maps in
-`TauCeti.RepresentationTheory.Induction.FiniteDimensional.Adjunction` instead use the adjunctions
-on `FDRep` and allow separate scalar and group universes.
+The scalar field and the group share one universe: {name}`Rep.indResAdjunction` relates functors on
+a single {name}`Rep` carrier universe, as does the comparison {name}`TauCeti.indFDRepForgetIso` used
+here. The linear reciprocity maps in
+{module -checked}`TauCeti.RepresentationTheory.Induction.FiniteDimensional.Adjunction` instead use
+the adjunctions on {name}`FDRep` and allow separate scalar and group universes.
 
 ## Main definitions
 
-* `FDRep.indFDRepUnit`: the canonical map `A ⟶ Res_S (Ind_S^G A)`.
+* {forward}`FDRep.indFDRepUnit`: the canonical map
+  $`A \longrightarrow \operatorname{Res}_S(\operatorname{Ind}_S^G A)`.
 
 ## Main statements
 
-* `FDRep.forget₂_map_indFDRepUnit`: after forgetting finite-dimensionality, the unit is Mathlib's
-  adjunction unit followed by the small-carrier comparison.
-* `FDRep.indFDRepUnit_naturality`: the unit commutes with induction of intertwiners.
-* `FDRep.indFDRepUnit_apply`: the map on the induced-representation model.
-* `FDRep.indFDRepUnit_injective`: the unit map is injective.
+* {forward}`FDRep.forget₂_map_indFDRepUnit`: after forgetting finite-dimensionality, the unit is
+  Mathlib's adjunction unit followed by the small-carrier comparison.
+* {forward}`FDRep.indFDRepUnit_naturality`: the unit commutes with induction of intertwiners.
+* {forward}`FDRep.indFDRepUnit_apply`: the map on the induced-representation model.
+* {forward}`FDRep.indFDRepUnit_injective`: the unit map is injective.
 -/
 
 public section
@@ -52,9 +56,9 @@ open TauCeti
 
 variable {k G : Type u} [Field k] [Group G] {S : Subgroup G} [S.FiniteIndex]
 
-/-- The unit of induction--restriction on finite-dimensional representations: the unit of
-Mathlib's adjunction `Rep.indResAdjunction`, transported to the small carrier of `indFDRep`
-along `indFDRepForgetIso`.  Under that comparison it sends `a` to the generator `⟦1 ⊗ a⟧`. -/
+/-- The unit of induction--restriction on finite-dimensional representations: the unit of Mathlib's
+adjunction {name}`Rep.indResAdjunction`, transported to the small carrier of {name}`indFDRep` along
+{name}`indFDRepForgetIso`. Under that comparison it sends $`a` to the generator $`[1 \otimes a]`. -/
 noncomputable def indFDRepUnit (A : FDRep k S) : A ⟶ Subgroup.resFDRep S (indFDRep A) :=
   -- The universes of `Rep.indResAdjunction` are pinned: left to unification, the constraint
   -- `max u u ?w = u` makes elaborating this composite cost most of a second (see #8353).
@@ -63,16 +67,17 @@ noncomputable def indFDRepUnit (A : FDRep k S) : A ⟶ Subgroup.resFDRep S (indF
         ((forget₂ (FDRep k S) (Rep k S)).obj A) ≫
       (Rep.resFunctor S.subtype).map (indFDRepForgetIso A).inv
 
-/-- After forgetting finite-dimensionality, `indFDRepUnit` is Mathlib's adjunction unit followed
-by the restricted small-carrier comparison. -/
+/-- After forgetting finite-dimensionality, {name}`indFDRepUnit` is Mathlib's adjunction unit
+followed by the restricted small-carrier comparison. -/
 theorem forget₂_map_indFDRepUnit (A : FDRep k S) :
     (forget₂ (FDRep k S) (Rep k S)).map (indFDRepUnit A) =
       (Rep.indResAdjunction k S.subtype).unit.app ((forget₂ (FDRep k S) (Rep k S)).obj A) ≫
         (Rep.resFunctor S.subtype).map (indFDRepForgetIso A).inv :=
   Functor.map_preimage _ _
 
-/-- **Naturality of the unit**: for an intertwiner `f : A ⟶ B`, following `indFDRepUnit A` by the
-restriction of `indFDRepMap f` is the same as following `f` by `indFDRepUnit B`. -/
+/-- *Naturality of the unit*: for an intertwiner $`f : A \longrightarrow B`, following
+{lean}`indFDRepUnit A` by the restriction of {lean}`indFDRepMap f` is the same as following
+{lean}`f` by {lean}`indFDRepUnit B`. -/
 theorem indFDRepUnit_naturality {A B : FDRep k S} (f : A ⟶ B) :
     indFDRepUnit A ≫ (Action.res (FGModuleCat k) S.subtype).map (indFDRepMap f) =
       f ≫ indFDRepUnit B := by
@@ -101,7 +106,8 @@ theorem indFDRepUnit_naturality {A B : FDRep k S} (f : A ⟶ B) :
   -- does not see; `erw` finishes up to those.
   erw [Adjunction.unit_naturality_assoc]
 
-/-- On Mathlib's induced carrier, `indFDRepUnit` is the generator map `a ↦ ⟦1 ⊗ a⟧`. -/
+/-- On Mathlib's induced carrier, {name}`indFDRepUnit` is the generator map
+$`a \mapsto [1 \otimes a]`. -/
 theorem indFDRepUnit_apply (A : FDRep k S) (a : A) :
     (indFDRepForgetIso A).hom.hom (indFDRepUnit A a) =
       Representation.IndV.mk S.subtype

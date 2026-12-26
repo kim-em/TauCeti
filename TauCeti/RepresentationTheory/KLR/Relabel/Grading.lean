@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.KLR.Relabel.Basic
 public import TauCeti.RepresentationTheory.KLR.Grading
 public import Mathlib.Algebra.Module.Submodule.Equiv
 
+set_option doc.verso true
+
 /-!
 # Graded colour relabelling of quiver Hecke algebras
 
@@ -24,8 +26,8 @@ symmetrizer is essential, since the degree of a coloured dot is twice its symmet
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.1, for the degrees of coloured generators.
 -/
 

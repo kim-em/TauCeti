@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Intertwining
 public import TauCeti.RepresentationTheory.Irreducible
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of intertwiners with prescribed nonzero trace
 

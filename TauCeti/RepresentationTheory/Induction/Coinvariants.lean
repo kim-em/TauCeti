@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import TauCeti.RepresentationTheory.Induction.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinvariants of induced representations
@@ -14,20 +17,20 @@ public import TauCeti.RepresentationTheory.Induction.Projection
 Taking coinvariants after induction along a group homomorphism is naturally isomorphic to
 taking coinvariants before induction. This is the comparison of left adjoints to the
 trivial-action functor: restriction of a trivial representation is trivial. Its forward map
-sends `⟦⟦h ⊗ₜ a⟧⟧` to `⟦a⟧`.
+sends $`[\![\, [\![\, h \otimes a \,]\!] \,]\!]` to {forward_lean}`⟦a⟧`.
 
 The comparison identifies the image of the projection formula under coinvariants with
-Mathlib's `Rep.coinvariantsTensorIndIso`. This makes the representation-level tensor identity
+Mathlib's {name}`Rep.coinvariantsTensorIndIso`. This makes the representation-level tensor identity
 and the coinvariants tensor identity agree as isomorphisms.
 
-The tensor comparison uses a common universe for `k`, `G`, and `H`, as required by
-Mathlib's `Rep.coinvariantsTensorIndIso`.
+The tensor comparison uses a common universe for $`k`, $`G`, and $`H`, as required by
+Mathlib's {name}`Rep.coinvariantsTensorIndIso`.
 
 ## References
 
-C. W. Curtis and I. Reiner, *Methods of Representation Theory, Vol. I*, §10.
+C. W. Curtis and I. Reiner, _Methods of Representation Theory, Vol. I_, §10.
 The construction uses Mathlib's induction and coinvariants adjunctions and
-`CategoryTheory.Adjunction.leftAdjointUniq`.
+{name}`CategoryTheory.Adjunction.leftAdjointUniq`.
 -/
 
 public section

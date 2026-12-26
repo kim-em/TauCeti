@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import TauCeti.RepresentationTheory.Subrepresentation.ProjectedTranslate
 
+set_option doc.verso true
+
 /-!
 # Pairing normalized translates against the projected subspace
 

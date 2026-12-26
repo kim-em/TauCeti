@@ -7,44 +7,49 @@ module
 
 public import TauCeti.Data.Option.Iterate
 public import TauCeti.RepresentationTheory.LSPath.RootOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # String lengths of the root operators on piecewise-linear paths
 
-Fix a vector `x : V` and a linear form `f : V → 𝕜` with `f x = 2`; in Littelmann's path model
-`x` is a simple root `α` and `f` the pairing with its coroot. Write `H(t) = f (π t)` for the
-running height of a path `π` and `h = min H` for its minimal height
-(`TauCeti.PLPath.minHeight`). The single-step formulas in
-`TauCeti.RepresentationTheory.LSPath.RootOperator` show that the root operators
-`f_α = TauCeti.PLPath.lower f x` and `e_α = TauCeti.PLPath.raise f x` move the minimal height by
-exactly one step: `min H(f_α π) = h - 1` and `min H(e_α π) = h + 1`. Since `f_α` lowers the final
-height by `f x = 2`, it shortens `H(1) - h` by one.
+Fix a vector $`x : V` and a linear form $`f : V \to \mathbb{k}` with $`f(x) = 2`; in Littelmann's
+path model $`x` is a simple root $`\alpha` and $`f` the pairing with its coroot. Write
+$`H(t) = f(\pi(t))` for the running height of a path $`\pi` and $`h = \min H` for its minimal height
+({name}`TauCeti.PLPath.minHeight`). The single-step formulas in
+{module}`TauCeti.RepresentationTheory.LSPath.RootOperator` show that the root operators
+$`f_{\alpha} = \operatorname{lower}(f, x)` and $`e_{\alpha} = \operatorname{raise}(f, x)` move the
+minimal height by exactly one step: $`\min H(f_{\alpha} \pi) = h - 1` and
+$`\min H(e_{\alpha} \pi) = h + 1`. Since $`f_{\alpha}` lowers the final height by $`f(x) = 2`, it
+shortens $`H(1) - h` by one.
 
-Together with the criteria `f_α π = 0 ↔ H(1) - h < 1` and `e_α π = 0 ↔ -1 < h`, this computes
-the lengths of the root strings through every path: `f_α ^ n π` is defined exactly when
-`n ≤ H(1) - h`, and `e_α ^ n π` exactly when `n ≤ -h`. These ambient statements hold for every
-path. When `h` and `H(1)` are integers, as on Littelmann's integral paths, they become the
-string-length identities `ε_α(π) = -h` and `φ_α(π) = H(1) - h` of a normal crystal
-(`TauCeti.NormalCrystal`).
+Together with the criteria $`f_{\alpha} \pi = 0 \leftrightarrow H(1) - h < 1` and
+$`e_{\alpha} \pi = 0 \leftrightarrow -1 < h`, this computes the lengths of the root strings through
+every path: $`f_{\alpha}^n \pi` is defined exactly when $`n \le H(1) - h`, and $`e_{\alpha}^n \pi`
+exactly when $`n \le -h`. These ambient statements hold for every path. When $`h` and $`H(1)` are
+integers, as on Littelmann's integral paths, they become the string-length identities
+$`\varepsilon_{\alpha}(\pi) = -h` and $`\varphi_{\alpha}(\pi) = H(1) - h` of a normal crystal
+({name (scope := "TauCeti.RepresentationTheory.Crystal.Basic")}`TauCeti.NormalCrystal`).
 
 The key computation is the minimal height of capped reflection
-(`TauCeti.PLPath.listMinHeight_reflectRecords`): reflecting the pieces of a path along which the
-height is at most `c` and at most every later height lowers the minimal height by the increase
-`min (H 1) c - min h c`, just as it lowers the final height by twice that amount.
+({name}`TauCeti.PLPath.listMinHeight_reflectRecords`): reflecting the pieces of a path along which
+the height is at most $`c` and at most every later height lowers the minimal height by the increase
+$`\min(H(1), c) - \min(h, c)`, just as it lowers the final height by twice that amount.
 
 ## Main results
 
-* `TauCeti.PLPath.lowerIter`, `TauCeti.PLPath.raiseIter`: iterated partial root operators,
-  with composition, reversal, endpoint and minimum-height formulas.
-* `TauCeti.PLPath.isSome_lowerIter_iff`, `TauCeti.PLPath.isSome_raiseIter_iff`:
+* {forward}`TauCeti.PLPath.lowerIter`, {forward}`TauCeti.PLPath.raiseIter`: iterated partial root
+  operators, with composition, reversal, endpoint and minimum-height formulas.
+* {forward}`TauCeti.PLPath.isSome_lowerIter_iff`, {forward}`TauCeti.PLPath.isSome_raiseIter_iff`:
   the lengths of the root strings through a path.
-* `TauCeti.PLPath.isSome_lowerIter_iff_of_eq_natCast`,
-  `TauCeti.PLPath.isSome_raiseIter_iff_of_eq_natCast`: the string-length identities
-  `φ_α = H(1) - h` and `ε_α = -h` when these are natural numbers.
+* {forward}`TauCeti.PLPath.isSome_lowerIter_iff_of_eq_natCast`,
+  {forward}`TauCeti.PLPath.isSome_raiseIter_iff_of_eq_natCast`: the string-length identities
+  $`\varphi_{\alpha} = H(1) - h` and $`\varepsilon_{\alpha} = -h` when these are natural numbers.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§1–2.
 -/
 
@@ -64,12 +69,12 @@ variable {p q : PLPath 𝕜 V}
 /-! ### Iterated root operators -/
 
 variable (f x) in
-/-- Apply lowering `n` times, returning `none` as soon as an application is undefined. -/
+/-- Apply lowering $`n` times, returning {name}`none` as soon as an application is undefined. -/
 noncomputable def lowerIter : ℕ → PLPath 𝕜 V → Option (PLPath 𝕜 V) :=
   Option.iterate (lower f x)
 
 variable (f x) in
-/-- Apply raising `n` times, returning `none` as soon as an application is undefined. -/
+/-- Apply raising $`n` times, returning {name}`none` as soon as an application is undefined. -/
 noncomputable def raiseIter : ℕ → PLPath 𝕜 V → Option (PLPath 𝕜 V) :=
   Option.iterate (raise f x)
 
@@ -126,7 +131,7 @@ theorem raiseIter_succ' (n : ℕ) (p : PLPath 𝕜 V) :
 
 variable {n : ℕ}
 
-/-- Lowering `n` times subtracts `n` copies of the root from the endpoint. -/
+/-- Lowering {lean}`n` times subtracts {lean}`n` copies of the root from the endpoint. -/
 theorem endpoint_of_lowerIter_eq_some (h : lowerIter f x n p = some q) :
     q.endpoint = p.endpoint - n • x := by
   induction n generalizing p with
@@ -140,7 +145,7 @@ theorem endpoint_of_lowerIter_eq_some (h : lowerIter f x n p = some q) :
     rw [ih hq, endpoint_of_lower_eq_some hr, add_nsmul, one_nsmul]
     abel
 
-/-- Lowering `n` times decreases the minimum height by `n`. -/
+/-- Lowering {lean}`n` times decreases the minimum height by {lean}`n`. -/
 theorem minHeight_of_lowerIter_eq_some (hx : f x = 2)
     (h : lowerIter f x n p = some q) : q.minHeight f = p.minHeight f - n := by
   induction n generalizing p with
@@ -154,7 +159,7 @@ theorem minHeight_of_lowerIter_eq_some (hx : f x = 2)
     rw [ih hq, minHeight_of_lower_eq_some hx hr, Nat.cast_add, Nat.cast_one]
     ring
 
-/-- Raising `n` times adds `n` copies of the root to the endpoint. -/
+/-- Raising {lean}`n` times adds {lean}`n` copies of the root to the endpoint. -/
 theorem endpoint_of_raiseIter_eq_some (h : raiseIter f x n p = some q) :
     q.endpoint = p.endpoint + n • x := by
   rw [raiseIter_eq_map_lowerIter_reverse] at h
@@ -162,7 +167,7 @@ theorem endpoint_of_raiseIter_eq_some (h : raiseIter f x n p = some q) :
   rw [endpoint_reverse, endpoint_of_lowerIter_eq_some hr, endpoint_reverse]
   abel
 
-/-- Raising `n` times increases the minimum height by `n`. -/
+/-- Raising {lean}`n` times increases the minimum height by {lean}`n`. -/
 theorem minHeight_of_raiseIter_eq_some (hx : f x = 2)
     (h : raiseIter f x n p = some q) : q.minHeight f = p.minHeight f + n := by
   rw [raiseIter_eq_map_lowerIter_reverse] at h
@@ -216,15 +221,15 @@ theorem raiseIter_eq_none_iff (hx : f x = 2) :
     raiseIter f x n p = none ↔ -p.minHeight f < n := by
   simpa using not_congr (isSome_raiseIter_iff (n := n) (p := p) hx)
 
-/-- **The string-length identity `φ_α = H(1) - min H`**: when `H(1) - min H` is a natural number
-`φ`, the lowering string through the path has length exactly `φ`. -/
+/-- *The string-length identity $`\varphi_{\alpha} = H(1) - \min H`*: when $`H(1) - \min H` is a
+natural number {lean}`φ`, the lowering string through the path has length exactly {lean}`φ`. -/
 theorem isSome_lowerIter_iff_of_eq_natCast (hx : f x = 2) {φ : ℕ}
     (hφ : f p.endpoint - p.minHeight f = φ) (n : ℕ) :
     (lowerIter f x n p).isSome ↔ n ≤ φ := by
   rw [isSome_lowerIter_iff hx, hφ, Nat.cast_le]
 
-/-- **The string-length identity `ε_α = -min H`**: when `-min H` is a natural number `ε`, the
-raising string through the path has length exactly `ε`. -/
+/-- *The string-length identity $`\varepsilon_{\alpha} = -\min H`*: when $`-\min H` is a natural
+number {lean}`ε`, the raising string through the path has length exactly {lean}`ε`. -/
 theorem isSome_raiseIter_iff_of_eq_natCast (hx : f x = 2) {ε : ℕ}
     (hε : -p.minHeight f = ε) (n : ℕ) :
     (raiseIter f x n p).isSome ↔ n ≤ ε := by

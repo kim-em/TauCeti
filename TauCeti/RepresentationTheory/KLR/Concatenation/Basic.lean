@@ -10,32 +10,34 @@ public import TauCeti.RepresentationTheory.KLR.Symmetries.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Concatenation of quiver Hecke algebras
 
-Placing the generators of the finite-colour quiver Hecke algebra `Rₙ` on the `n` consecutive
-strands starting at position `a` of `Rₘ` defines an algebra map `Rₙ → Rₘ`. Dots and crossings
-are shifted by `a`. A sequence idempotent `e(i)` goes to the sum of the `e(j)` over the length-`m`
-colour sequences `j` that read `i` on the block. These sums run over all colourings of the
-strands outside the block, so the map is unital.
+Placing the generators of the finite-colour quiver Hecke algebra $`R_n` on the $`n` consecutive
+strands starting at position $`a` of $`R_m` defines an algebra map $`R_n \to R_m`. Dots and
+crossings are shifted by $`a`. A sequence idempotent $`e(i)` goes to the sum of the $`e(j)` over the
+length-$`m` colour sequences $`j` that read $`i` on the block. These sums run over all colourings of
+the strands outside the block, so the map is unital.
 
-Maps for disjoint blocks have commuting images. The two blocks `[0, n)` and `[n, n + m)` give the
-concatenation map `Rₙ ⊗ Rₘ → Rₙ₊ₘ` from the ordinary, unsigned tensor product, which sends
-`e(i) ⊗ e(j)` to the idempotent `e(ij)` of the concatenated sequence. Concatenation is
-associative. This is the strand-count concatenation map: `Rₙ` is the product of the
-fixed-content blocks `R(ν)` with `|ν| = n`. The non-unital fixed-content embedding
-`R(ν) ⊗ R(ν′) → R(ν + ν′)`, along which restriction and induction of modules are defined, is its
-restriction to a pair of blocks; that restriction, and its injectivity, are not formalized here.
-Only the presentation is used: neither the polynomial representation nor the basis theorem is
-needed.
+Maps for disjoint blocks have commuting images. The two blocks $`[0, n)` and $`[n, n + m)` give the
+concatenation map $`R_n \otimes R_m \to R_{n+m}` from the ordinary, unsigned tensor product, which
+sends $`e(i) \otimes e(j)` to the idempotent $`e(ij)` of the concatenated sequence. Concatenation is
+associative. This is the strand-count concatenation map: $`R_n` is the product of the fixed-content
+blocks $`R(\nu)` with $`|\nu| = n`. The non-unital fixed-content embedding
+$`R(\nu) \otimes R(\nu') \to R(\nu + \nu')`, along which restriction and induction of modules are
+defined, is its restriction to a pair of blocks; that restriction, and its injectivity, are not
+formalized here. Only the presentation is used: neither the polynomial representation nor the basis
+theorem is needed.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.6, for the concatenation embedding, restriction and induction.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the presentation used
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the presentation used
   here.
-* The construction follows `TauCeti.Algebra.NilHecke.Concatenation`.
+* The construction follows {module -checked}`TauCeti.Algebra.NilHecke.Concatenation`.
 -/
 
 public section
@@ -53,8 +55,8 @@ section Block
 
 variable (a n m : ℕ) (h : a + n ≤ m)
 
-/-- The image of `e(i)` under the block map: the sum of the `e(j)` over the colour sequences `j`
-which read `i` on the block. -/
+/-- The image of $`e(i)` under the block map: the sum of the $`e(j)` over the colour sequences $`j`
+which read {lean}`i` on the block. -/
 private def blockE (i : Fin n → I) : QuiverHeckeAlgebra P m :=
   diagonal (fun j ↦ if (fun r : Fin n ↦ j ⟨a + r, by omega⟩) = i then 1 else 0)
 
@@ -92,8 +94,8 @@ private theorem sum_blockE : ∑ i, blockE (P := P) a n m h i = 1 := by
   simp only [blockE_eq_sum]
   rw [Finset.sum_fiberwise, sum_e]
 
-/-- A product with `blockE i` is computed summand by summand, when all the summands it involves
-satisfy the same relation. -/
+/-- A product with {lean}`blockE (P := P) a n m h i` is computed summand by summand, when all the
+summands it involves satisfy the same relation. -/
 private theorem mul_blockE_of_forall {z w : QuiverHeckeAlgebra P m} {i : Fin n → I}
     (hzw : ∀ j : Fin m → I, (fun r : Fin n ↦ j ⟨a + r, by omega⟩) = i → z * e j = w * e j) :
     z * blockE a n m h i = w * blockE a n m h i := by
@@ -177,9 +179,9 @@ private theorem blockRelations :
 
 variable (P a n m h)
 
-/-- Place a quiver Hecke algebra on the `n` consecutive strands starting at `a` in `m` strands.
-All strand indices start at zero. A sequence idempotent goes to the sum of the idempotents of all
-sequences which read it on the block. -/
+/-- Place a quiver Hecke algebra on the {lean}`n` consecutive strands starting at {lean}`a` in
+{lean}`m` strands. All strand indices start at zero. A sequence idempotent goes to the sum of the
+idempotents of all sequences which read it on the block. -/
 def blockMap : QuiverHeckeAlgebra P n →ₐ[k] QuiverHeckeAlgebra P m :=
   lift (blockE a n m h) (fun r ↦ y ⟨a + r, by omega⟩) (fun r ↦ psi ⟨a + r, by omega⟩)
     blockRelations
@@ -469,7 +471,7 @@ theorem unop_reverseOpEquiv_mem_range_concat {n m : ℕ} {c : QuiverHeckeAlgebra
     rw [map_add, map_add, MulOpposite.unop_add]
     exact add_mem hx hx'
 
-/-- Placements on the last strand commute with the image of `Rₙ ⊗ R₁`, since `R₁` is
+/-- Placements on the last strand commute with the image of $`R_n \otimes R_1`, since $`R_1` is
 commutative. -/
 theorem commute_blockMap_last_of_mem_range_concat {n : ℕ} (b : QuiverHeckeAlgebra P 1)
     {c : QuiverHeckeAlgebra P (n + 1)} (hc : c ∈ (concat P n 1).range) :

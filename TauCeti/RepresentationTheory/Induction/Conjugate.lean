@@ -9,81 +9,92 @@ public import Mathlib.CategoryTheory.Skeletal
 public import TauCeti.Algebra.Group.Action.End
 public import TauCeti.Algebra.Group.Subgroup.Pointwise
 public import TauCeti.RepresentationTheory.Induction.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate representations
 
-For a subgroup `H` of a group `G` and `s : G`, this file defines the conjugate of an
-`H`-representation as a representation of `sHs⁻¹`.  The action is transported along the canonical
-isomorphism
+For a subgroup $`H` of a group $`G` and $`s : G`, this file defines the conjugate of an
+$`H`-representation as a representation of $`sHs^{-1}`. The action is transported along the
+canonical isomorphism
 
-`sHs⁻¹ → H, x ↦ s⁻¹xs`.
+$`sHs^{-1} \to H,\ x \mapsto s^{-1}xs`.
 
 This is the representation occurring in the summands of the Mackey decomposition.
 
-The conjugation convention itself, that `MulAut.conj s • H` is `sHs⁻¹` and so that the membership
-proof `conjRep` needs is `s⁻¹xs ∈ H`, is pinned in `TauCeti.Algebra.Group.Subgroup.Pointwise` as
-`TauCeti.mem_conj_smul`.  The laws `TauCeti.conj_one_smul` and `TauCeti.conj_mul_smul` of
-`TauCeti.Algebra.Group.Action.End` make conjugation an action of `G` on the subgroups of `G`; the
-coherence below transports the representations along them.
+The conjugation convention itself, that {name}`MulAut.conj` $`s` acting on $`H` is $`sHs^{-1}` and
+so that the membership proof {forward (full := TauCeti.conjRep)}`conjRep` needs is
+$`s^{-1}xs \in H`, is pinned in {module}`TauCeti.Algebra.Group.Subgroup.Pointwise` as
+{name}`TauCeti.mem_conj_smul`. The laws {name}`TauCeti.conj_one_smul` and
+{name}`TauCeti.conj_mul_smul` of {module}`TauCeti.Algebra.Group.Action.End` make conjugation an
+action of $`G` on the subgroups of $`G`; the coherence below transports the representations along
+them.
 
-The file also records the coherence making `s ↦ {}^s(-)` an action: conjugating by `1` does
-nothing and `{}^{st} A = {}^s({}^t A)`.  Neither statement is literally an equation between
-representations of one group, because `{}^s({}^t A)` is a representation of `s(tHt⁻¹)s⁻¹` while
-`{}^{st} A` is a representation of `(st)H(st)⁻¹`; the two subgroups are equal, and the coherence
-is stated after transporting along that equality with `MulEquiv.subgroupCongr` and `Rep.res`.
-Both halves are proved as equalities of *functors*; the statements about a single representation
-are their evaluations.
+The file also records the coherence making $`s \mapsto {}^s(-)` an action: conjugating by $`1` does
+nothing and $`{}^{st} A = {}^s({}^t A)`. Neither statement is literally an equation between
+representations of one group, because $`{}^s({}^t A)` is a representation of $`s(tHt^{-1})s^{-1}`
+while $`{}^{st} A` is a representation of $`(st)H(st)^{-1}`; the two subgroups are equal, and the
+coherence is stated after transporting along that equality with {name}`MulEquiv.subgroupCongr` and
+{name}`Rep.res`. Both halves are proved as equalities of _functors_; the statements about a single
+representation are their evaluations.
 
-For a *normal* subgroup `N` the conjugated subgroup is `N` itself, so no transport is needed:
-conjugation by `g` is an endofunctor of `Rep k N`, indeed an autoequivalence, and the coherence
-makes `g ↦ conjNormalRep g` a `MulAction` of `G` on `Rep k N`.  This is the action of `G` on
-`Rep k N` that Clifford theory runs on.  Because conjugation is a *functor*, it descends along
-`CategoryTheory.Functor.mapSkeleton` to isomorphism classes, giving the action of `G` on
-`CategoryTheory.Skeleton (FDRep k N)` whose stabilizers are the inertia groups
-(`TauCeti.RepresentationTheory.Induction.Inertia`); those stabilizers are not
-`MulAction.stabilizer G A`, which asks for `{}^g A = A` on the nose.  Conjugation does preserve
-irreducibility (`TauCeti.isIrreducible_conjRep_iff`, `TauCeti.isIrreducible_conjFDRep_iff`), since
-it identifies the invariant subspaces; the restriction of the action on isomorphism classes to the
-irreducible ones is not carved out here.
+For a _normal_ subgroup $`N` the conjugated subgroup is $`N` itself, so no transport is needed:
+conjugation by $`g` is an endofunctor of {name}`Rep` $`k` $`N`, indeed an autoequivalence, and the
+coherence makes $`g \mapsto` {forward}`TauCeti.conjNormalRep` $`g` a {name}`MulAction` of $`G` on
+{name}`Rep` $`k` $`N`. This is the action of $`G` on {name}`Rep` $`k` $`N` that Clifford theory runs
+on. Because conjugation is a _functor_, it descends along {name}`CategoryTheory.Functor.mapSkeleton`
+to isomorphism classes, giving the action of $`G` on {name}`CategoryTheory.Skeleton` of
+{name}`FDRep` $`k` $`N` whose stabilizers are the inertia groups
+({module -checked}`TauCeti.RepresentationTheory.Induction.Inertia`); those stabilizers are not
+{name}`MulAction.stabilizer` of $`A` under $`G`, which asks for $`{}^g A = A` on the nose.
+Conjugation does preserve irreducibility ({forward}`TauCeti.isIrreducible_conjRep_iff`,
+{forward}`TauCeti.isIrreducible_conjFDRep_iff`), since it identifies the invariant subspaces; the
+restriction of the action on isomorphism classes to the irreducible ones is not carved out here.
 
 ## Main definitions
 
-* `TauCeti.conjSubgroupEquiv`: the canonical isomorphism from `sHs⁻¹` to `H`.
-* `TauCeti.conjRepFunctor`, `TauCeti.conjFDRepFunctor`: conjugation as a functor between
-  representation categories, with `TauCeti.conjRepEquiv` and `TauCeti.conjFDRepEquiv` the
-  equivalences `Rep k H ≌ Rep k (sHs⁻¹)` and `FDRep k H ≌ FDRep k (sHs⁻¹)` they underlie.
-* `TauCeti.conjRep`: the conjugate of a representation.
-* `TauCeti.conjRepSubrepresentationOrderIso`: the invariant-subspace correspondence under
+* {forward}`TauCeti.conjSubgroupEquiv`: the canonical isomorphism from $`sHs^{-1}` to $`H`.
+* {forward}`TauCeti.conjRepFunctor`, {forward}`TauCeti.conjFDRepFunctor`: conjugation as a functor
+  between representation categories, with {forward}`TauCeti.conjRepEquiv` and
+  {forward}`TauCeti.conjFDRepEquiv` the equivalences
+  $`\operatorname{Rep}(k, H) \simeq \operatorname{Rep}(k, sHs^{-1})` and
+  $`\operatorname{FDRep}(k, H) \simeq \operatorname{FDRep}(k, sHs^{-1})` they underlie.
+* {forward}`TauCeti.conjRep`: the conjugate of a representation.
+* {forward}`TauCeti.conjRepSubrepresentationOrderIso`: the invariant-subspace correspondence under
   conjugation.
-* `TauCeti.conjFDRep`: the finite-dimensional version.
-* `TauCeti.conjNormalRepFunctor`, `TauCeti.conjNormalFDRepFunctor`: for a normal subgroup,
-  conjugation as an endofunctor, with `TauCeti.conjNormalRepEquiv` and
-  `TauCeti.conjNormalFDRepEquiv` the autoequivalences they underlie.
-* `TauCeti.conjNormalRep`, `TauCeti.conjNormalFDRep`: conjugation of a representation of a normal
-  subgroup, again a representation of that subgroup; these are the `MulAction` of `G` on
-  `Rep k N` and on `FDRep k N`.
-* `FDRep.conjNormalIso`: conjugating by an element of `N` itself is an inner twist, so
+* {forward}`TauCeti.conjFDRep`: the finite-dimensional version.
+* {forward}`TauCeti.conjNormalRepFunctor`, {forward}`TauCeti.conjNormalFDRepFunctor`: for a normal
+  subgroup, conjugation as an endofunctor, with {forward}`TauCeti.conjNormalRepEquiv` and
+  {forward}`TauCeti.conjNormalFDRepEquiv` the autoequivalences they underlie.
+* {forward}`TauCeti.conjNormalRep`, {forward}`TauCeti.conjNormalFDRep`: conjugation of a
+  representation of a normal subgroup, again a representation of that subgroup; these are the
+  {name}`MulAction` of $`G` on {name}`Rep` $`k` $`N` and on {name}`FDRep` $`k` $`N`.
+* {forward}`FDRep.conjNormalIso`: conjugating by an element of $`N` itself is an inner twist, so
   it gives an isomorphic representation.
-* `TauCeti.conjNormalFDRepSkeletonSMul`, `TauCeti.conjNormalFDRepSkeletonMulAction`: conjugation
-  acting on isomorphism classes of finite-dimensional representations of `N`.
+* {forward}`TauCeti.conjNormalFDRepSkeletonSMul`,
+  {forward}`TauCeti.conjNormalFDRepSkeletonMulAction`: conjugation acting on isomorphism classes of
+  finite-dimensional representations of $`N`.
 
 ## Main statements
 
-* `TauCeti.conjRepFunctor_one`, `TauCeti.conjRepFunctor_mul` and their `FDRep` counterparts: the
-  coherence of conjugation, as equalities of functors, up to the identification of the conjugated
-  subgroups; `TauCeti.conjRep_one`, `TauCeti.conjRep_mul` evaluate them at a representation.
-* `TauCeti.conjNormalRep_one`, `TauCeti.conjNormalRep_mul` and their `FDRep` counterparts: for a
-  normal subgroup that coherence becomes a genuine left action of `G`, recorded as `MulAction`
-  instances.
-* `Representation.apply_conjNormal_inv`: the basic intertwining identity between an
+* {forward}`TauCeti.conjRepFunctor_one`, {forward}`TauCeti.conjRepFunctor_mul` and their
+  {name}`FDRep` counterparts: the coherence of conjugation, as equalities of functors, up to the
+  identification of the conjugated subgroups; {forward}`TauCeti.conjRep_one`,
+  {forward}`TauCeti.conjRep_mul` evaluate them at a representation.
+* {forward}`TauCeti.conjNormalRep_one`, {forward}`TauCeti.conjNormalRep_mul` and their {name}`FDRep`
+  counterparts: for a normal subgroup that coherence becomes a genuine left action of $`G`, recorded
+  as {name}`MulAction` instances.
+* {forward}`Representation.apply_conjNormal_inv`: the basic intertwining identity between an
   ambient representation operator and the action of a normal subgroup.
-* `Representation.apply_conjNormal_coe`: its inner counterpart for a representation of
+* {forward}`Representation.apply_conjNormal_coe`: its inner counterpart for a representation of
   the normal subgroup itself.
-* `TauCeti.res_conjRep`, `TauCeti.res_conjFDRep`: the normal-subgroup conjugation is the general
-  conjugate representation, read through `MulAut.conj g • N = N`.
-* `TauCeti.isIrreducible_conjRep_iff`, `TauCeti.isIrreducible_conjFDRep_iff`: conjugation
-  preserves irreducibility, because it identifies the invariant subspaces.
+* {forward}`TauCeti.res_conjRep`, {forward}`TauCeti.res_conjFDRep`: the normal-subgroup conjugation
+  is the general conjugate representation, read through the equality
+  $`\mathrm{conj}(g) \bullet N = N` given by {name}`MulAut.conj`.
+* {forward}`TauCeti.isIrreducible_conjRep_iff`, {forward}`TauCeti.isIrreducible_conjFDRep_iff`:
+  conjugation preserves irreducibility, because it identifies the invariant subspaces.
 
 -/
 
@@ -98,7 +109,8 @@ namespace TauCeti
 
 variable {k : Type u} {G : Type v} [Group G]
 
-/-- The canonical multiplicative equivalence `sHs⁻¹ ≃* H`, given by `x ↦ s⁻¹xs`. -/
+/-- The canonical multiplicative equivalence $`sHs^{-1} \simeq_{*} H`, given by
+$`x \mapsto s^{-1}xs`. -/
 def conjSubgroupEquiv (s : G) (H : Subgroup G) : (MulAut.conj s • H : Subgroup G) ≃* H :=
   (Subgroup.equivSMul (MulAut.conj s) H).symm
 
@@ -115,33 +127,34 @@ theorem coe_conjSubgroupEquiv_symm_apply (s : G) (H : Subgroup G) (x : H) :
     ((conjSubgroupEquiv s H).symm x : G) = s * (x : G) * s⁻¹ := by
   simp [conjSubgroupEquiv]
 
-/-- For a subgroup `P` of a group `G`, a surjective homomorphism `π : P →* L` and `s : G`, the
-conjugate projection `sPs⁻¹ →* L`, `x ↦ π (s⁻¹xs)`, is surjective. -/
+/-- For a subgroup {lean}`P` of a group {lean}`G`, a surjective homomorphism {lean}`π : P →* L` and
+$`s : G`, the conjugate projection from $`sPs^{-1}` to $`L`, $`x \mapsto \pi (s^{-1}xs)`, is
+surjective. -/
 theorem surjective_comp_conjSubgroupEquiv {P : Subgroup G} {L : Type*} [Group L] {π : P →* L}
     (hπ : Function.Surjective π) (s : G) :
     Function.Surjective (π.comp (conjSubgroupEquiv s P).toMonoidHom) := by
   rw [MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom]
   exact hπ.comp (conjSubgroupEquiv s P).surjective
 
-/-- Conjugating representations by `s` is restriction along the isomorphism
-`sHs⁻¹ ≃* H`.
+/-- Conjugating representations by {lean}`s` is restriction along the isomorphism
+$`sHs^{-1} \simeq_{*} H`.
 
-`@[expose]`, like Mathlib's `Rep.resFunctor`, so that the conjugate of `A` has carrier `A.V` on
-the nose: this is what lets `conjRep_ρ` and its consequences be plain equalities in importing
-files. -/
+{attr}`@[expose]`, like Mathlib's {name}`Rep.resFunctor`, so that the conjugate of $`A` has carrier
+{name}`Action.V` of $`A` on the nose: this is what lets {forward}`conjRep_ρ` and its consequences be
+plain equalities in importing files. -/
 @[expose]
 def conjRepFunctor [Semiring k] (s : G) (H : Subgroup G) :
     Rep k H ⥤ Rep k (MulAut.conj s • H : Subgroup G) :=
   Rep.resFunctor (conjSubgroupEquiv s H).toMonoidHom
 
-/-- The conjugate representation `{}^s A` of `sHs⁻¹`. -/
+/-- The conjugate representation $`{}^s A` of $`sHs^{-1}`. -/
 @[expose]
 def conjRep [Semiring k] (s : G) {H : Subgroup G} (A : Rep k H) :
     Rep k (MulAut.conj s • H : Subgroup G) :=
   (conjRepFunctor s H).obj A
 
-/-- Restriction along `conjSubgroupEquiv` sends `A` to `conjRep s A`.  The `Rep` mirror of
-`res_obj_eq_conjFDRep`. -/
+/-- Restriction along {name}`conjSubgroupEquiv` sends {lean}`A` to {lean}`conjRep s A`. The
+{name}`Rep` mirror of {forward}`res_obj_eq_conjFDRep`. -/
 theorem res_obj_eq_conjRep [Semiring k] (s : G) (H : Subgroup G) (A : Rep k H) :
     Rep.res (conjSubgroupEquiv s H : _ →* _) A = conjRep s A := by
   rfl
@@ -157,7 +170,7 @@ theorem conjRepFunctor_map_hom_toLinearMap [Semiring k] (s : G) {H : Subgroup G}
     ((conjRepFunctor s H).map f).hom.toLinearMap = f.hom.toLinearMap :=
   rfl
 
-/-- The conjugate action: `x` acts on `{}^s A` as `s⁻¹xs` acts on `A`. -/
+/-- The conjugate action: {lean}`x` acts on $`{}^s A` as $`s^{-1}xs` acts on {lean}`A`. -/
 @[simp]
 theorem conjRep_ρ [Semiring k] (s : G) {H : Subgroup G} (A : Rep k H)
     (x : (MulAut.conj s • H : Subgroup G)) :
@@ -214,24 +227,25 @@ theorem isIrreducible_conjRep_iff [Field k] (s : G) {H : Subgroup G} (A : Rep.{w
 
 section Coherence
 
-/-- The transported form of `conjSubgroupEquiv 1`: conjugating by `1` is the identification of
-`1 · H · 1⁻¹` with `H`. -/
+/-- The transported form of {lean}`conjSubgroupEquiv (G := G) 1`: conjugating by $`1` is the
+identification of $`1 \cdot H \cdot 1^{-1}` with {lean}`H`. -/
 private theorem conjSubgroupEquiv_one (H : Subgroup G) : (conjSubgroupEquiv (1 : G) H).toMonoidHom =
       (MulEquiv.subgroupCongr (conj_one_smul H)).toMonoidHom :=
   MonoidHom.ext fun x => Subtype.ext (by simp)
 
-/-- Conjugating by `s⁻¹`, after identifying `H` with `s⁻¹(sHs⁻¹)s`, is the identification
-`H →* sHs⁻¹` inverse to the one `{}^s` restricts along.  This is what makes the inverse of the
-conjugation equivalence conjugation by `s⁻¹`. -/
+/-- Conjugating by $`s^{-1}`, after identifying {lean}`H` with $`s^{-1}(sHs^{-1})s`, is the
+identification from $`H` to $`sHs^{-1}` inverse to the one $`{}^s` restricts along. This is what
+makes the inverse of the conjugation equivalence conjugation by $`s^{-1}`. -/
 private theorem conjSubgroupEquiv_inv_comp_subgroupCongr (s : G) (H : Subgroup G) :
     (conjSubgroupEquiv s⁻¹ (MulAut.conj s • H)).toMonoidHom.comp
         (MulEquiv.subgroupCongr (conj_inv_smul_smul s H).symm).toMonoidHom =
       (conjSubgroupEquiv s H).symm.toMonoidHom :=
   MonoidHom.ext fun x => Subtype.ext (by simp)
 
-/-- The homomorphism `(st)H(st)⁻¹ →* H` underlying `{}^{st}` is the one underlying `{}^t`
-composed with the one underlying `{}^s`, after identifying `(st)H(st)⁻¹` with `s(tHt⁻¹)s⁻¹`.
-This is the sole computation behind the coherence statements below: `(st)⁻¹ x (st) = t⁻¹(s⁻¹ x s)t`.
+/-- The homomorphism from $`(st)H(st)^{-1}` to $`H` underlying $`{}^{st}` is the one underlying
+$`{}^t` composed with the one underlying $`{}^s`, after identifying $`(st)H(st)^{-1}` with
+$`s(tHt^{-1})s^{-1}`. This is the sole computation behind the coherence statements below:
+$`(st)^{-1} x (st) = t^{-1}(s^{-1} x s)t`.
 -/
 private theorem conjSubgroupEquiv_mul (s t : G) (H : Subgroup G) :
     (conjSubgroupEquiv (s * t) H).toMonoidHom = ((conjSubgroupEquiv t H).toMonoidHom.comp
@@ -244,21 +258,21 @@ private theorem conjSubgroupEquiv_mul (s t : G) (H : Subgroup G) :
 
 variable [Semiring k]
 
-/-- Conjugating by `1` does nothing, once `1 · H · 1⁻¹` is identified with `H`: an equality of
-functors, of which `conjRep_one` is the evaluation at a representation. -/
+/-- Conjugating by $`1` does nothing, once $`1 \cdot H \cdot 1^{-1}` is identified with {lean}`H`:
+an equality of functors, of which {forward}`conjRep_one` is the evaluation at a representation. -/
 theorem conjRepFunctor_one (H : Subgroup G) :
     conjRepFunctor (k := k) (1 : G) H =
       Rep.resFunctor (MulEquiv.subgroupCongr (conj_one_smul H)).toMonoidHom :=
   congrArg (fun φ : (MulAut.conj (1 : G) • H : Subgroup G) →* H => Rep.resFunctor (k := k) φ)
     (conjSubgroupEquiv_one H)
 
-/-- **Cocycle coherence for conjugation**, at the level of functors: `{}^{st}(-) = {}^s({}^t(-))`,
-once `(st)H(st)⁻¹` is identified with `s(tHt⁻¹)s⁻¹`.  Being an equality of functors this also
-pins down the behaviour on morphisms, which the evaluation `conjRep_mul` does not see.
+/-- *Cocycle coherence for conjugation*, at the level of functors: $`{}^{st}(-) = {}^s({}^t(-))`,
+once $`(st)H(st)^{-1}` is identified with $`s(tHt^{-1})s^{-1}`. Being an equality of functors this
+also pins down the behaviour on morphisms, which the evaluation {forward}`conjRep_mul` does not see.
 
-Together with `conjRepFunctor_one` this is what makes `s ↦ {}^s(-)` an action of `G`; both Mackey
-theory (where a double-coset representative may be replaced by another) and Clifford theory
-consume it. -/
+Together with {name}`conjRepFunctor_one` this is what makes $`s \mapsto {}^s(-)` an action of
+{lean}`G`; both Mackey theory (where a double-coset representative may be replaced by another) and
+Clifford theory consume it. -/
 theorem conjRepFunctor_mul (s t : G) (H : Subgroup G) :
     conjRepFunctor (k := k) (s * t) H =
       conjRepFunctor t H ⋙ conjRepFunctor s (MulAut.conj t • H) ⋙
@@ -270,27 +284,29 @@ theorem conjRepFunctor_mul (s t : G) (H : Subgroup G) :
   rw [conjSubgroupEquiv_mul, MonoidHom.resFunctor_comp, MonoidHom.resFunctor_comp]
   rfl
 
-/-- Conjugating by `1` does nothing, once `1 · H · 1⁻¹` is identified with `H`. -/
+/-- Conjugating by $`1` does nothing, once $`1 \cdot H \cdot 1^{-1}` is identified with {lean}`H`.
+-/
 theorem conjRep_one {H : Subgroup G} (A : Rep k H) :
     conjRep (1 : G) A =
       Rep.res (MulEquiv.subgroupCongr (conj_one_smul H)).toMonoidHom A :=
   Functor.congr_obj (conjRepFunctor_one H) A
 
-/-- **Cocycle coherence for conjugation**: `{}^{st} A = {}^s({}^t A)`, once `(st)H(st)⁻¹` is
-identified with `s(tHt⁻¹)s⁻¹`.  The evaluation of `conjRepFunctor_mul` at `A`. -/
+/-- *Cocycle coherence for conjugation*: $`{}^{st} A = {}^s({}^t A)`, once $`(st)H(st)^{-1}` is
+identified with $`s(tHt^{-1})s^{-1}`.  The evaluation of {name}`conjRepFunctor_mul` at {lean}`A`. -/
 theorem conjRep_mul (s t : G) {H : Subgroup G} (A : Rep k H) :
     conjRep (s * t) A =
       Rep.res (MulEquiv.subgroupCongr (conj_mul_smul s t H)).toMonoidHom
         (conjRep s (conjRep t A)) :=
   Functor.congr_obj (conjRepFunctor_mul s t H) A
 
-/-- **Conjugation is an equivalence of categories** `Rep k H ≌ Rep k (sHs⁻¹)`: it is restriction
-along the isomorphism `conjSubgroupEquiv s H`, and `MulEquiv.resFunctorEquiv` makes any such
-restriction an equivalence.  Its inverse is conjugation by `s⁻¹`, read through `s⁻¹(sHs⁻¹)s = H`
-(`conjRepEquiv_inverse_eq_conjRepFunctor`).
+/-- *Conjugation is an equivalence of categories*
+$`\operatorname{Rep}(k, H) \simeq \operatorname{Rep}(k, sHs^{-1})`: it is restriction along the
+isomorphism {lean}`conjSubgroupEquiv s H`, and {name}`MulEquiv.resFunctorEquiv` makes any such
+restriction an equivalence. Its inverse is conjugation by $`s^{-1}`, read through
+$`s^{-1}(sHs^{-1})s = H` ({forward}`conjRepEquiv_inverse_eq_conjRepFunctor`).
 
-`conjNormalRepEquiv` is the normal-subgroup form, where source and target coincide, so that the
-equivalence is an autoequivalence and the coherence below becomes an action. -/
+{forward}`conjNormalRepEquiv` is the normal-subgroup form, where source and target coincide, so that
+the equivalence is an autoequivalence and the coherence below becomes an action. -/
 def conjRepEquiv (s : G) (H : Subgroup G) :
     Rep k H ≌ Rep k (MulAut.conj s • H : Subgroup G) :=
   MulEquiv.resFunctorEquiv (conjSubgroupEquiv s H)
@@ -310,8 +326,8 @@ theorem conjRepEquiv_inverse (s : G) (H : Subgroup G) : (conjRepEquiv (k := k) s
   change (MulEquiv.resFunctorEquiv (conjSubgroupEquiv s H)).inverse = _
   rw [MulEquiv.resFunctorEquiv_inverse]
 
-/-- The inverse of the conjugation equivalence is conjugation by `s⁻¹`, once `s⁻¹(sHs⁻¹)s` is
-identified with `H`. -/
+/-- The inverse of the conjugation equivalence is conjugation by $`s^{-1}`, once
+$`s^{-1}(sHs^{-1})s` is identified with {lean}`H`. -/
 theorem conjRepEquiv_inverse_eq_conjRepFunctor (s : G) (H : Subgroup G) :
     (conjRepEquiv (k := k) s H).inverse =
       conjRepFunctor s⁻¹ (MulAut.conj s • H) ⋙
@@ -329,10 +345,10 @@ section FDRep
 
 variable [Ring k]
 
-/-- Conjugating finite-dimensional representations by `s` is restriction along the isomorphism
-`sHs⁻¹ ≃* H`.  The `FDRep` mirror of `conjRepFunctor`: `FDRep k H` is by definition
-`Action (FGModuleCat k) H`, so the restriction functor is Mathlib's `Action.res`.  Exposed for the
-same reason as `conjRepFunctor`. -/
+/-- Conjugating finite-dimensional representations by {lean}`s` is restriction along the isomorphism
+$`sHs^{-1} \simeq_{*} H`. The {name}`FDRep` mirror of {name}`conjRepFunctor`: {lean}`FDRep k H` is
+by definition {lean}`Action (FGModuleCat k) H`, so the restriction functor is Mathlib's
+{name}`Action.res`. Exposed for the same reason as {name}`conjRepFunctor`. -/
 @[expose]
 def conjFDRepFunctor (s : G) (H : Subgroup G) :
     FDRep k H ⥤ FDRep k (MulAut.conj s • H : Subgroup G) :=
@@ -344,7 +360,7 @@ def conjFDRep (s : G) {H : Subgroup G} (A : FDRep k H) :
     FDRep k (MulAut.conj s • H : Subgroup G) :=
   (conjFDRepFunctor s H).obj A
 
-/-- Restriction along `conjSubgroupEquiv` sends `A` to `conjFDRep s A`. -/
+/-- Restriction along {name}`conjSubgroupEquiv` sends {lean}`A` to {lean}`conjFDRep s A`. -/
 @[simp]
 theorem res_obj_eq_conjFDRep (s : G) (H : Subgroup G) (A : FDRep k H) :
     (Action.res (FGModuleCat k) (conjSubgroupEquiv s H : _ →* _)).obj A = conjFDRep s A := by
@@ -355,8 +371,8 @@ theorem res_obj_eq_conjFDRep (s : G) (H : Subgroup G) (A : FDRep k H) :
 theorem conjFDRep_V (s : G) {H : Subgroup G} (A : FDRep k H) : (conjFDRep s A).V = A.V :=
   (rfl)
 
-/-- Conjugating by `1` does nothing, as an equality of functors.  The `FDRep` mirror of
-`conjRepFunctor_one`. -/
+/-- Conjugating by $`1` does nothing, as an equality of functors.  The {name}`FDRep` mirror of
+{name}`conjRepFunctor_one`. -/
 theorem conjFDRepFunctor_one (H : Subgroup G) :
     conjFDRepFunctor (k := k) (1 : G) H =
       Action.res (FGModuleCat k) (MulEquiv.subgroupCongr (conj_one_smul H)).toMonoidHom :=
@@ -364,9 +380,9 @@ theorem conjFDRepFunctor_one (H : Subgroup G) :
     (fun φ : (MulAut.conj (1 : G) • H : Subgroup G) →* H => Action.res (FGModuleCat k) φ)
     (conjSubgroupEquiv_one H)
 
-/-- **Cocycle coherence** for finite-dimensional representations, at the level of functors.  The
-`FDRep` mirror of `conjRepFunctor_mul`, and the form in which the character computations of Mackey
-and Clifford theory use it. -/
+/-- *Cocycle coherence* for finite-dimensional representations, at the level of functors. The
+{name}`FDRep` mirror of {name}`conjRepFunctor_mul`, and the form in which the character computations
+of Mackey and Clifford theory use it. -/
 theorem conjFDRepFunctor_mul (s t : G) (H : Subgroup G) :
     conjFDRepFunctor (k := k) (s * t) H =
       conjFDRepFunctor t H ⋙ conjFDRepFunctor s (MulAut.conj t • H) ⋙
@@ -377,17 +393,18 @@ theorem conjFDRepFunctor_mul (s t : G) (H : Subgroup G) :
   rw [conjSubgroupEquiv_mul, MonoidHom.actionRes_comp, MonoidHom.actionRes_comp]
   rfl
 
-/-- Conjugating a finite-dimensional representation by `1` does nothing, once `1 · H · 1⁻¹` is
-identified with `H`.  The `FDRep` mirror of `conjRep_one`. -/
+/-- Conjugating a finite-dimensional representation by $`1` does nothing, once
+$`1 \cdot H \cdot 1^{-1}` is identified with {lean}`H`. The {name}`FDRep` mirror of
+{name}`conjRep_one`. -/
 theorem conjFDRep_one {H : Subgroup G} (A : FDRep k H) :
     conjFDRep (1 : G) A =
       (Action.res (FGModuleCat k)
         (MulEquiv.subgroupCongr (conj_one_smul H)).toMonoidHom).obj A :=
   Functor.congr_obj (conjFDRepFunctor_one H) A
 
-/-- **Cocycle coherence** for finite-dimensional representations: `{}^{st} A = {}^s({}^t A)`, once
-`(st)H(st)⁻¹` is identified with `s(tHt⁻¹)s⁻¹`.  The evaluation of `conjFDRepFunctor_mul` at
-`A`. -/
+/-- *Cocycle coherence* for finite-dimensional representations: $`{}^{st} A = {}^s({}^t A)`, once
+$`(st)H(st)^{-1}` is identified with $`s(tHt^{-1})s^{-1}`. The evaluation of
+{name}`conjFDRepFunctor_mul` at {lean}`A`. -/
 theorem conjFDRep_mul (s t : G) {H : Subgroup G} (A : FDRep k H) :
     conjFDRep (s * t) A =
       (Action.res (FGModuleCat k)
@@ -395,9 +412,10 @@ theorem conjFDRep_mul (s t : G) {H : Subgroup G} (A : FDRep k H) :
           (conjFDRep s (conjFDRep t A)) :=
   Functor.congr_obj (conjFDRepFunctor_mul s t H) A
 
-/-- **Conjugation is an equivalence** `FDRep k H ≌ FDRep k (sHs⁻¹)`.  The `FDRep` mirror of
-`conjRepEquiv`; here `FDRep k H` is `Action (FGModuleCat k) H`, so this is Mathlib's
-`Action.resEquiv` for `conjSubgroupEquiv s H`. -/
+/-- *Conjugation is an equivalence*
+$`\operatorname{FDRep}(k, H) \simeq \operatorname{FDRep}(k, sHs^{-1})`. The {name}`FDRep` mirror of
+{name}`conjRepEquiv`; here {lean}`FDRep k H` is {lean}`Action (FGModuleCat k) H`, so this is
+Mathlib's {name}`Action.resEquiv` for {lean}`conjSubgroupEquiv s H`. -/
 def conjFDRepEquiv (s : G) (H : Subgroup G) :
     FDRep k H ≌ FDRep k (MulAut.conj s • H : Subgroup G) :=
   Action.resEquiv (FGModuleCat k) (conjSubgroupEquiv s H)
@@ -419,8 +437,9 @@ theorem conjFDRepEquiv_inverse (s : G) (H : Subgroup G) : (conjFDRepEquiv (k := 
   rw [Action.resEquiv_inverse]
   rfl
 
-/-- The inverse of the conjugation equivalence is conjugation by `s⁻¹`, once `s⁻¹(sHs⁻¹)s` is
-identified with `H`.  The `FDRep` mirror of `conjRepEquiv_inverse_eq_conjRepFunctor`. -/
+/-- The inverse of the conjugation equivalence is conjugation by $`s^{-1}`, once
+$`s^{-1}(sHs^{-1})s` is identified with {lean}`H`. The {name}`FDRep` mirror of
+{name}`conjRepEquiv_inverse_eq_conjRepFunctor`. -/
 theorem conjFDRepEquiv_inverse_eq_conjFDRepFunctor (s : G) (H : Subgroup G) :
     (conjFDRepEquiv (k := k) s H).inverse =
       conjFDRepFunctor s⁻¹ (MulAut.conj s • H) ⋙
@@ -436,16 +455,18 @@ end FDRep
 
 /-! ## The conjugate action on a finite-dimensional representation
 
-Mathlib develops `FDRep.ρ` and the coercion of an `FDRep` to a type only over a commutative ring,
-so the statements about the conjugate action ask for `[CommRing k]`. The definitions, coherence
-and preservation of finrank need only `[Ring k]`; finrank is taken on the underlying module `.V`.
+Mathlib develops {name}`FDRep.ρ` and the coercion of an {name}`FDRep` to a type only over a
+commutative ring, so the statements about the conjugate action ask for {forward_lean}`[CommRing k]`.
+The definitions, coherence and preservation of finrank need only {forward_lean}`[Ring k]`; finrank
+is taken on the underlying module {name}`Action.V`.
 -/
 
 section FDRepAction
 
 variable [CommRing k]
 
-/-- The conjugate finite-dimensional action: `x` acts on `{}^s A` as `s⁻¹xs` acts on `A`. -/
+/-- The conjugate finite-dimensional action: {lean}`x` acts on $`{}^s A` as $`s^{-1}xs` acts on
+{lean}`A`. -/
 @[simp]
 theorem conjFDRep_ρ (s : G) {H : Subgroup G} (A : FDRep k H)
     (x : (MulAut.conj s • H : Subgroup G)) :
@@ -489,7 +510,7 @@ section Character
 
 variable [Field k]
 
-/-- The character of a conjugate representation is evaluated through `conjSubgroupEquiv`. -/
+/-- The character of a conjugate representation is evaluated through {name}`conjSubgroupEquiv`. -/
 @[simp]
 theorem char_conjFDRep (s : G) {H : Subgroup G} (A : FDRep k H)
     (x : (MulAut.conj s • H : Subgroup G)) :
@@ -497,7 +518,7 @@ theorem char_conjFDRep (s : G) {H : Subgroup G} (A : FDRep k H)
   rw [FDRep.character, FDRep.character]
   congr 1
 
-/-- The conjugate-character formula `({}^s χ)(x) = χ(s⁻¹xs)`. -/
+/-- The conjugate-character formula $`({}^s \chi)(x) = \chi(s^{-1}xs)`. -/
 theorem char_conjFDRep_mk (s : G) {H : Subgroup G} (A : FDRep k H)
     (x : (MulAut.conj s • H : Subgroup G)) : (conjFDRep s A).character x =
       A.character ⟨s⁻¹ * (x : G) * s, (mem_conj_smul s H x).mp x.property⟩ := by
@@ -508,11 +529,12 @@ end Character
 
 /-! ## Conjugation on a normal subgroup
 
-For `N ◁ G` the conjugated subgroup `MulAut.conj g • N` is `N` itself
-(`Subgroup.Normal.conj_smul_eq_self`), so conjugation does not move the group it is a
-representation of: it is an endofunctor of `Rep k N`, in fact an autoequivalence, and the
-coherence of the previous sections becomes a genuine left action of `G` on `Rep k N`, recorded as
-a `MulAction` instance.  This is the action of `G` on `Rep k N` that Clifford theory runs on. -/
+For $`N \triangleleft G` the conjugated subgroup {name}`MulAut.conj` $`g` acting on $`N` is $`N`
+itself ({name}`Subgroup.Normal.conj_smul_eq_self`), so conjugation does not move the group it is a
+representation of: it is an endofunctor of {name}`Rep` $`k` $`N`, in fact an autoequivalence, and
+the coherence of the previous sections becomes a genuine left action of $`G` on {name}`Rep` $`k`
+$`N`, recorded as a {name}`MulAction` instance. This is the action of $`G` on {name}`Rep` $`k` $`N`
+that Clifford theory runs on. -/
 
 section Normal
 
@@ -522,9 +544,9 @@ section Representation
 
 variable [Semiring k] [AddCommMonoid V] [Module k V] (ρ : _root_.Representation k G V)
 
-/-- Acting by `g` and then by `n ∈ N` is the same as acting by the conjugate `g⁻¹ n g` and then by
-`g`. This conjugation identity underlies both translated normal-subgroup subrepresentations and
-the transport of normal-subgroup weight spaces. -/
+/-- Acting by {lean}`g` and then by $`n \in N` is the same as acting by the conjugate $`g^{-1} n g`
+and then by {lean}`g`. This conjugation identity underlies both translated normal-subgroup
+subrepresentations and the transport of normal-subgroup weight spaces. -/
 theorem _root_.Representation.apply_conjNormal_inv (g : G) (n : N) (v : V) :
     ρ g (ρ (MulAut.conjNormal g⁻¹ n : G) v) = ρ (n : G) (ρ g v) := by
   have hg : g * (MulAut.conjNormal g⁻¹ n : G) = (n : G) * g := by
@@ -534,8 +556,8 @@ theorem _root_.Representation.apply_conjNormal_inv (g : G) (n : N) (v : V) :
 
 end Representation
 
-/-- On a normal subgroup, the homomorphism `N →* gNg⁻¹ →* N` that `conjRep` restricts along is
-`MulAut.conjNormal g⁻¹`. -/
+/-- On a normal subgroup, the homomorphism from $`N` through $`gNg^{-1}` back to $`N` that
+{name}`conjRep` restricts along is {lean}`(MulAut.conjNormal g⁻¹ : MulAut N)`. -/
 private theorem conjSubgroupEquiv_comp_subgroupCongr (g : G) :
     (conjSubgroupEquiv g N).toMonoidHom.comp
         (MulEquiv.subgroupCongr (Subgroup.Normal.conj_smul_eq_self g N).symm).toMonoidHom =
@@ -546,31 +568,36 @@ section NormalRep
 
 variable [Semiring k]
 
-/-- Conjugation by `g` as an endofunctor of `Rep k N`: for a normal subgroup the conjugated
-subgroup is `N` again, so `conjRepFunctor` becomes an endofunctor, namely restriction along
-Mathlib's `MulAut.conjNormal g⁻¹`.  It is an autoequivalence; see `conjNormalRepEquiv`.
+/-- Conjugation by {lean}`g` as an endofunctor of {lean}`Rep k N`: for a normal subgroup the
+conjugated subgroup is {lean}`N` again, so {name}`conjRepFunctor` becomes an endofunctor, namely
+restriction along Mathlib's {lean}`(MulAut.conjNormal g⁻¹ : MulAut N)`. It is an autoequivalence;
+see {forward}`conjNormalRepEquiv`.
 
-`@[expose]`, as `conjRepFunctor` is, so that the carrier is `A.V` on the nose, which is what lets
-`conjNormalRep_ρ` and its consequences be plain equalities. -/
+{attr}`@[expose]`, as {name}`conjRepFunctor` is, so that the carrier is {name}`Action.V` of $`A` on
+the nose, which is what lets {forward}`conjNormalRep_ρ` and its consequences be plain equalities. -/
 @[expose]
 def conjNormalRepFunctor (g : G) : Rep k N ⥤ Rep k N :=
   Rep.resFunctor (MulAut.conjNormal g⁻¹ : MulAut N).toMonoidHom
 
-/-- The conjugate `{}^g A` of a representation of a **normal** subgroup `N`, again a
-representation of `N`: the element `x : N` acts by `A.ρ (g⁻¹ x g)`.
+/-- The conjugate $`{}^g A` of a representation of a *normal* subgroup {lean}`N`, again a
+representation of {lean}`N`: the element $`x : N` acts by $`\rho_A(g^{-1} x g)`.
 
-This is `conjRep` with the conjugated subgroup identified with `N`, as `res_conjRep` records; the
-conjugating automorphism is Mathlib's `MulAut.conjNormal g⁻¹`. -/
+This is {name}`conjRep` with the conjugated subgroup identified with {lean}`N`, as
+{forward}`res_conjRep` records; the conjugating automorphism is Mathlib's
+{lean}`(MulAut.conjNormal g⁻¹ : MulAut N)`.
+-/
 @[expose]
 def conjNormalRep (g : G) (A : Rep k N) : Rep k N :=
   (conjNormalRepFunctor g).obj A
 
-/-- Conjugation on a normal subgroup preserves the underlying module.  Not a `simp` lemma: it is
-`rfl`, and as a rewrite it fires inside the *type* of the left-hand side of `conjNormalRep_ρ`. -/
+/-- Conjugation on a normal subgroup preserves the underlying module. Not a {tactic}`simp` lemma: it
+is {name}`rfl`, and as a rewrite it fires inside the _type_ of the left-hand side of
+{forward}`conjNormalRep_ρ`. -/
 theorem conjNormalRep_V (g : G) (A : Rep k N) : (conjNormalRep g A).V = A.V :=
   rfl
 
-/-- The conjugate action on a normal subgroup: `x` acts on `{}^g A` as `g⁻¹xg` acts on `A`. -/
+/-- The conjugate action on a normal subgroup: {lean}`x` acts on $`{}^g A` as $`g^{-1}xg` acts on
+{lean}`A`. -/
 @[simp]
 theorem conjNormalRep_ρ (g : G) (A : Rep k N) (x : N) :
     (conjNormalRep g A).ρ x = A.ρ (MulAut.conjNormal g⁻¹ x) :=
@@ -583,8 +610,8 @@ theorem conjNormalRep_ρ_mk (g : G) (A : Rep k N) (x : N) :
   congr 1
   exact Subtype.ext (by simp)
 
-/-- On a normal subgroup, the conjugation functor `conjRepFunctor`, read through the
-identification `gNg⁻¹ = N`, is `conjNormalRepFunctor`. -/
+/-- On a normal subgroup, the conjugation functor {name}`conjRepFunctor`, read through the
+identification $`gNg^{-1} = N`, is {name}`conjNormalRepFunctor`. -/
 theorem res_conjRepFunctor (g : G) :
     conjRepFunctor (k := k) g N ⋙
         Rep.resFunctor
@@ -597,21 +624,21 @@ theorem res_conjRepFunctor (g : G) :
   rw [← MonoidHom.resFunctor_comp, conjSubgroupEquiv_comp_subgroupCongr]
   rfl
 
-/-- On a normal subgroup, `conjNormalRep` is the general conjugate representation `conjRep`, read
-through the identification `gNg⁻¹ = N`. -/
+/-- On a normal subgroup, {name}`conjNormalRep` is the general conjugate representation
+{name}`conjRep`, read through the identification $`gNg^{-1} = N`. -/
 theorem res_conjRep (g : G) (A : Rep k N) :
     Rep.res (MulEquiv.subgroupCongr (Subgroup.Normal.conj_smul_eq_self g N).symm).toMonoidHom
         (conjRep g A) = conjNormalRep g A :=
   Functor.congr_obj (res_conjRepFunctor g) A
 
-/-- Conjugating by `1` is the identity endofunctor. -/
+/-- Conjugating by $`1` is the identity endofunctor. -/
 theorem conjNormalRepFunctor_one :
     conjNormalRepFunctor (k := k) (N := N) (1 : G) = 𝟭 (Rep k N) := by
   unfold conjNormalRepFunctor
   rw [inv_one, map_one]
   exact MonoidHom.resFunctor_id
 
-/-- Conjugation is a left action, as an equality of endofunctors: `{}^{st}(-) = {}^s({}^t(-))`. -/
+/-- Conjugation is a left action, as an equality of endofunctors: $`{}^{st}(-) = {}^s({}^t(-))`. -/
 theorem conjNormalRepFunctor_mul (s t : G) :
     conjNormalRepFunctor (k := k) (N := N) (s * t) =
       conjNormalRepFunctor t ⋙ conjNormalRepFunctor s := by
@@ -620,24 +647,25 @@ theorem conjNormalRepFunctor_mul (s t : G) :
   simp only [MulAut.mul_def, MulEquiv.toMonoidHom_eq_coe, MulEquiv.toMonoidHom_trans,
     MonoidHom.resFunctor_comp]
 
-/-- Conjugating by `1` is the identity. -/
+/-- Conjugating by $`1` is the identity. -/
 @[simp]
 theorem conjNormalRep_one (A : Rep k N) : conjNormalRep (1 : G) A = A :=
   Functor.congr_obj conjNormalRepFunctor_one A
 
-/-- Conjugation is a left action: `{}^{st} A = {}^s({}^t A)`. -/
+/-- Conjugation is a left action: $`{}^{st} A = {}^s({}^t A)`. -/
 @[simp]
 theorem conjNormalRep_mul (s t : G) (A : Rep k N) :
     conjNormalRep (s * t) A = conjNormalRep s (conjNormalRep t A) :=
   Functor.congr_obj (conjNormalRepFunctor_mul s t) A
 
-/-- Conjugation by `g` is an autoequivalence of `Rep k N`, with inverse conjugation by `g⁻¹`: the
-autoequivalence used in Clifford theory.  Conjugation on a normal subgroup is restriction along the
-automorphism `MulAut.conjNormal g⁻¹`, so this is `MulEquiv.resFunctorEquiv` for that automorphism,
-exactly as `conjNormalFDRepEquiv` is Mathlib's `Action.resEquiv` for it.
+/-- Conjugation by {lean}`g` is an autoequivalence of {lean}`Rep k N`, with inverse conjugation by
+$`g^{-1}`: the autoequivalence used in Clifford theory. Conjugation on a normal subgroup is
+restriction along the automorphism {lean}`(MulAut.conjNormal g⁻¹ : MulAut N)`, so this is
+{name}`MulEquiv.resFunctorEquiv` for that automorphism, exactly as {forward}`conjNormalFDRepEquiv`
+is Mathlib's {name}`Action.resEquiv` for it.
 
-The body is sealed; `conjNormalRepEquiv_functor` and `conjNormalRepEquiv_inverse` are the
-interface identifying it with conjugation. -/
+The body is sealed; {forward}`conjNormalRepEquiv_functor` and {forward}`conjNormalRepEquiv_inverse`
+are the interface identifying it with conjugation. -/
 def conjNormalRepEquiv (g : G) : Rep k N ≌ Rep k N :=
   MulEquiv.resFunctorEquiv (MulAut.conjNormal g⁻¹ : MulAut N)
 
@@ -659,10 +687,11 @@ theorem conjNormalRepEquiv_inverse (g : G) :
   exact congrArg (fun e : MulAut N => Rep.resFunctor (k := k) (MulEquiv.toMonoidHom e))
     (map_inv MulAut.conjNormal (g⁻¹ : G)).symm
 
-/-- Conjugation is a left action of `G` on `Rep k N`: `g • A` is `conjNormalRep g A`.  Clifford
-theory's inertia group of `A` is the stabilizer of the isomorphism class of `A`,
-`{g | {}^g A ≅ A}`, rather than `MulAction.stabilizer G A`, which asks for `{}^g A = A` on the
-nose; the induced action on isomorphism classes is not constructed here. -/
+/-- Conjugation is a left action of {lean}`G` on {lean}`Rep k N`: $`g \cdot A` is
+{name}`conjNormalRep` applied to $`g` and $`A`. Clifford theory's inertia group of $`A` is the
+stabilizer of the isomorphism class of $`A`, $`\{g \mid {}^g A \cong A\}`, rather than
+{name}`MulAction.stabilizer` of $`A` under $`G`, which asks for $`{}^g A = A` on the nose; the
+induced action on isomorphism classes is not constructed here. -/
 instance conjNormalRepMulAction : MulAction G (Rep k N) where
   smul := conjNormalRep
   one_smul := conjNormalRep_one
@@ -678,28 +707,28 @@ section NormalFDRep
 
 variable [Ring k]
 
-/-- Conjugation by `g` as an endofunctor of `FDRep k N`.  The `FDRep` mirror of
-`conjNormalRepFunctor`: `FDRep k N` is by definition `Action (FGModuleCat k) N`, so this is
-Mathlib's `Action.res` along the conjugating automorphism, and the underlying module of an object
-is unchanged on the nose. -/
+/-- Conjugation by {lean}`g` as an endofunctor of {lean}`FDRep k N`. The {name}`FDRep` mirror of
+{name}`conjNormalRepFunctor`: {lean}`FDRep k N` is by definition {lean}`Action (FGModuleCat k) N`,
+so this is Mathlib's {name}`Action.res` along the conjugating automorphism, and the underlying
+module of an object is unchanged on the nose. -/
 @[expose]
 def conjNormalFDRepFunctor (g : G) : FDRep k N ⥤ FDRep k N :=
   Action.res (FGModuleCat k) (MulAut.conjNormal g⁻¹ : MulAut N).toMonoidHom
 
-/-- The conjugate `{}^g A` of a finite-dimensional representation of a **normal** subgroup, again
+/-- The conjugate $`{}^g A` of a finite-dimensional representation of a *normal* subgroup, again
 a finite-dimensional representation of that subgroup. -/
 @[expose]
 def conjNormalFDRep (g : G) (A : FDRep k N) : FDRep k N :=
   (conjNormalFDRepFunctor g).obj A
 
-/-- Conjugation on a normal subgroup preserves the underlying module.  Not a `simp` lemma, for the
-same reason as `conjNormalRep_V`. -/
+/-- Conjugation on a normal subgroup preserves the underlying module. Not a {tactic}`simp` lemma,
+for the same reason as {name}`conjNormalRep_V`. -/
 theorem conjNormalFDRep_V (g : G) (A : FDRep k N) : (conjNormalFDRep g A).V = A.V :=
   rfl
 
-/-- On a normal subgroup, the conjugation functor `conjFDRepFunctor`, read through the
-identification `gNg⁻¹ = N`, is `conjNormalFDRepFunctor`.  The `FDRep` mirror of
-`res_conjRepFunctor`. -/
+/-- On a normal subgroup, the conjugation functor {name}`conjFDRepFunctor`, read through the
+identification $`gNg^{-1} = N`, is {name}`conjNormalFDRepFunctor`.  The {name}`FDRep` mirror of
+{name}`res_conjRepFunctor`. -/
 theorem res_conjFDRepFunctor (g : G) :
     conjFDRepFunctor (k := k) g N ⋙
         Action.res (FGModuleCat k)
@@ -711,22 +740,23 @@ theorem res_conjFDRepFunctor (g : G) :
   rw [← MonoidHom.actionRes_comp, conjSubgroupEquiv_comp_subgroupCongr]
   rfl
 
-/-- On a normal subgroup, `conjNormalFDRep` is `conjFDRep` read through `gNg⁻¹ = N`. -/
+/-- On a normal subgroup, {name}`conjNormalFDRep` is {name}`conjFDRep` read through $`gNg^{-1} = N`.
+-/
 theorem res_conjFDRep (g : G) (A : FDRep k N) : (Action.res (FGModuleCat k)
         (MulEquiv.subgroupCongr (Subgroup.Normal.conj_smul_eq_self g N).symm).toMonoidHom).obj
       (conjFDRep g A) = conjNormalFDRep g A :=
   Functor.congr_obj (res_conjFDRepFunctor g) A
 
-/-- Conjugating by `1` is the identity endofunctor.  The `FDRep` mirror of
-`conjNormalRepFunctor_one`. -/
+/-- Conjugating by $`1` is the identity endofunctor.  The {name}`FDRep` mirror of
+{name}`conjNormalRepFunctor_one`. -/
 theorem conjNormalFDRepFunctor_one :
     conjNormalFDRepFunctor (k := k) (N := N) (1 : G) = 𝟭 (FDRep k N) := by
   unfold conjNormalFDRepFunctor
   rw [inv_one, map_one]
   exact MonoidHom.actionRes_id
 
-/-- Conjugation is a left action, as an equality of endofunctors.  The `FDRep` mirror of
-`conjNormalRepFunctor_mul`. -/
+/-- Conjugation is a left action, as an equality of endofunctors.  The {name}`FDRep` mirror of
+{name}`conjNormalRepFunctor_mul`. -/
 theorem conjNormalFDRepFunctor_mul (s t : G) :
     conjNormalFDRepFunctor (k := k) (N := N) (s * t) =
       conjNormalFDRepFunctor t ⋙ conjNormalFDRepFunctor s := by
@@ -735,22 +765,23 @@ theorem conjNormalFDRepFunctor_mul (s t : G) :
   simp only [MulAut.mul_def, MulEquiv.toMonoidHom_eq_coe, MulEquiv.toMonoidHom_trans,
     MonoidHom.actionRes_comp]
 
-/-- Conjugating by `1` is the identity. -/
+/-- Conjugating by $`1` is the identity. -/
 @[simp]
 theorem conjNormalFDRep_one (A : FDRep k N) : conjNormalFDRep (1 : G) A = A :=
   Functor.congr_obj conjNormalFDRepFunctor_one A
 
-/-- Conjugation is a left action: `{}^{st} A = {}^s({}^t A)`. -/
+/-- Conjugation is a left action: $`{}^{st} A = {}^s({}^t A)`. -/
 @[simp]
 theorem conjNormalFDRep_mul (s t : G) (A : FDRep k N) :
     conjNormalFDRep (s * t) A = conjNormalFDRep s (conjNormalFDRep t A) :=
   Functor.congr_obj (conjNormalFDRepFunctor_mul s t) A
 
-/-- Conjugation by `g` is an autoequivalence of `FDRep k N`, with inverse conjugation by `g⁻¹`:
-Mathlib's `Action.resEquiv` for the automorphism `MulAut.conjNormal g⁻¹` of `N`.
+/-- Conjugation by {lean}`g` is an autoequivalence of {lean}`FDRep k N`, with inverse conjugation by
+$`g^{-1}`: Mathlib's {name}`Action.resEquiv` for the automorphism
+{lean}`(MulAut.conjNormal g⁻¹ : MulAut N)` of {lean}`N`.
 
-The body is sealed, as for `conjNormalRepEquiv`; `conjNormalFDRepEquiv_functor` and
-`conjNormalFDRepEquiv_inverse` are the interface identifying it with conjugation. -/
+The body is sealed, as for {name}`conjNormalRepEquiv`; {forward}`conjNormalFDRepEquiv_functor` and
+{forward}`conjNormalFDRepEquiv_inverse` are the interface identifying it with conjugation. -/
 def conjNormalFDRepEquiv (g : G) : FDRep k N ≌ FDRep k N :=
   Action.resEquiv (FGModuleCat k) (MulAut.conjNormal g⁻¹ : MulAut N)
 
@@ -765,8 +796,8 @@ theorem conjNormalFDRepEquiv_inverse (g : G) :
   congrArg (fun e : MulAut N => Action.res (FGModuleCat k) (MulEquiv.toMonoidHom e))
     (map_inv MulAut.conjNormal (g⁻¹ : G)).symm
 
-/-- Conjugation is a left action of `G` on `FDRep k N`.  The `FDRep` mirror of the `MulAction` on
-`Rep k N`. -/
+/-- Conjugation is a left action of {lean}`G` on {lean}`FDRep k N`. The {name}`FDRep` mirror of the
+{name}`MulAction` on {lean}`Rep k N`. -/
 instance conjNormalFDRepMulAction : MulAction G (FDRep k N) where
   smul := conjNormalFDRep
   one_smul := conjNormalFDRep_one
@@ -776,10 +807,11 @@ instance conjNormalFDRepMulAction : MulAction G (FDRep k N) where
 theorem smul_eq_conjNormalFDRep (g : G) (A : FDRep k N) : g • A = conjNormalFDRep g A :=
   rfl
 
-/-- Conjugating a representation of a normal subgroup `N` by an element `n` **of `N` itself**
-does not change its isomorphism class: the action of `n` is an isomorphism `{}^n A ≅ A`.
+/-- Conjugating a representation of a normal subgroup {lean}`N` by an element {lean}`n` *of
+{lean}`N` itself* does not change its isomorphism class: the action of {lean}`n` is an isomorphism
+$`{}^n A \cong A`.
 
-The intertwining property is the computation `n · (n⁻¹xn) = xn` in `N`. -/
+The intertwining property is the computation $`n \cdot (n^{-1}xn) = xn` in {lean}`N`. -/
 def _root_.FDRep.conjNormalIso (A : FDRep k N) (n : N) : conjNormalFDRep (n : G) A ≅ A :=
   Action.mkIso (A.ρAut n).asIso fun x => by
     -- `{}^n A` has the same underlying object as `A`, and its action is by definition
@@ -792,21 +824,21 @@ def _root_.FDRep.conjNormalIso (A : FDRep k N) (n : N) : conjNormalFDRep (n : G)
     rw [← End.mul_asHom, ← End.mul_asHom, ← map_mul, ← map_mul]
     exact congrArg (fun x ↦ (Action.ρ A x).asHom) (Subtype.ext (by simp [mul_assoc]))
 
-/-- The isomorphism `{}^n A ≅ A` for `n : N` is the action of `n`. -/
+/-- The isomorphism $`{}^n A \cong A` for $`n : N` is the action of {lean}`n`. -/
 @[simp]
 theorem _root_.FDRep.conjNormalIso_hom_hom (A : FDRep k N) (n : N) :
     (A.conjNormalIso n).hom.hom = (Action.ρ A n).asHom :=
   (rfl)
 
-/-- The inverse of `{}^n A ≅ A` for `n : N` is the action of `n⁻¹`. -/
+/-- The inverse of $`{}^n A \cong A` for $`n : N` is the action of $`n^{-1}`. -/
 @[simp]
 theorem _root_.FDRep.conjNormalIso_inv_hom (A : FDRep k N) (n : N) :
     (A.conjNormalIso n).inv.hom = (Action.ρ A n⁻¹).asHom :=
   (rfl)
 
-/-- Conjugation acts on the isomorphism classes of finite-dimensional representations of `N`: the
-descent of the conjugation functor to the skeleton is Mathlib's
-`CategoryTheory.Functor.mapSkeleton`. -/
+/-- Conjugation acts on the isomorphism classes of finite-dimensional representations of {lean}`N`:
+the descent of the conjugation functor to the skeleton is Mathlib's
+{name}`CategoryTheory.Functor.mapSkeleton`. -/
 noncomputable instance conjNormalFDRepSkeletonSMul : SMul G (Skeleton (FDRep k N)) where
   smul g := (conjNormalFDRepFunctor g).mapSkeleton.obj
 
@@ -817,10 +849,12 @@ theorem smul_toSkeleton (g : G) (A : FDRep k N) :
   (conjNormalFDRepFunctor g).mapSkeleton_obj_toSkeleton A
 
 /-- Conjugation on isomorphism classes is an action, because conjugation is one
-(`conjNormalFDRep_one`, `conjNormalFDRep_mul`); every class is `toSkeleton` of a representative, so
-`smul_toSkeleton` reduces both laws to their counterparts on representations.
+({name}`conjNormalFDRep_one`, {name}`conjNormalFDRep_mul`); every class is {name}`toSkeleton` of a
+representative, so {name}`smul_toSkeleton` reduces both laws to their counterparts on
+representations.
 
-This is the action whose stabilizers are the inertia groups (`TauCeti.inertia`). -/
+This is the action whose stabilizers are the inertia groups
+({name (scope := "TauCeti.RepresentationTheory.Induction.Inertia")}`TauCeti.inertia`). -/
 noncomputable instance conjNormalFDRepSkeletonMulAction : MulAction G (Skeleton (FDRep k N)) where
   one_smul X := by
     obtain ⟨A, rfl⟩ : ∃ A, toSkeleton A = X := ⟨_, toSkeleton_fromSkeleton_obj X⟩
@@ -833,8 +867,8 @@ end NormalFDRep
 
 /-! ### The conjugate action on a normal subgroup, in finite dimensions
 
-As in the general case, `FDRep.ρ` and the coercion of an `FDRep` to a type are Mathlib API over a
-commutative ring, so these statements ask for `[CommRing k]`. -/
+As in the general case, {name}`FDRep.ρ` and the coercion of an {name}`FDRep` to a type are Mathlib
+API over a commutative ring, so these statements ask for {forward_lean}`[CommRing k]`. -/
 
 section NormalFDRepAction
 
@@ -877,7 +911,7 @@ theorem char_conjNormalFDRep (g : G) (A : FDRep k N) (x : N) :
     (conjNormalFDRep g A).character x = A.character (MulAut.conjNormal g⁻¹ x) :=
   rfl
 
-/-- The conjugate-character formula on a normal subgroup: `({}^g χ)(x) = χ(g⁻¹xg)`. -/
+/-- The conjugate-character formula on a normal subgroup: $`({}^g \chi)(x) = \chi(g^{-1}xg)`. -/
 theorem char_conjNormalFDRep_mk (g : G) (A : FDRep k N) (x : N) :
     (conjNormalFDRep g A).character x =
       A.character ⟨g⁻¹ * (x : G) * g, hN.conj_mem' (x : G) x.property g⟩ := by
@@ -891,9 +925,9 @@ end Normal
 
 end TauCeti
 
-/-- For a representation of the normal subgroup itself, acting by `n` and then by `m ∈ N` is the
-same as acting by `m` and then by the conjugate `m n m⁻¹`: the inner case of
-`Representation.apply_conjNormal_inv`. -/
+/-- For a representation of the normal subgroup itself, acting by {lean}`n` and then by $`m \in N`
+is the same as acting by {lean}`m` and then by the conjugate $`m n m^{-1}`: the inner case of
+{name}`Representation.apply_conjNormal_inv`. -/
 theorem Representation.apply_conjNormal_coe {k : Type u} {G : Type v} {V : Type w} [Group G]
     [Semiring k] [AddCommMonoid V] [Module k V] {N : Subgroup G} [N.Normal]
     (σ : Representation k N V) (m n : N) (v : V) :

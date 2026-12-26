@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Differentia
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.ReverseMap
 import TauCeti.LinearAlgebra.End.Aeval
 
+set_option doc.verso true
+
 /-!
 # Polynomial scalars on the cyclotomic induction resolution
 
@@ -18,7 +20,7 @@ the polynomial ring over the opposite cyclotomic algebra. The variable acts by r
 multiplication by the extra dot. This construction uses noncommutative polynomial evaluation;
 no commutativity of the cyclotomic algebra is assumed.
 
-On the presenting modules `K₁` and `K₀`, the extra strand is respectively the first and last
+On the presenting modules $`K_1` and $`K_0`, the extra strand is respectively the first and last
 strand. Both the resolution differential and its reverse map intertwine these polynomial
 scalar actions. They are bundled as linear maps over this polynomial ring, so their kernels
 and images can be used as polynomial submodules when studying the resolution.
@@ -45,7 +47,7 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   (hab : a + n ≤ b ∨ b + 1 ≤ a)
 
 /-- Polynomial scalars on a partial cyclotomic quotient: coefficients act on the right
-through the cyclotomic block, and `X` acts by the dot on a disjoint strand `b`. -/
+through the cyclotomic block, and {name}`X` acts by the dot on a disjoint strand {lean}`b`. -/
 def polynomialRightAction :
     Polynomial (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ →+*
       Module.End (QuiverHeckeAlgebra P m) (BlockCyclotomicModule P Λ a n m h) :=
@@ -83,14 +85,14 @@ def polynomialModule :
       (BlockCyclotomicModule P Λ a n m h) :=
   Module.compHom _ (polynomialRightAction P Λ a n m h hb hab)
 
-/-- The scalar action of `polynomialModule` is the polynomial right-action operator. -/
+/-- The scalar action of {name}`polynomialModule` is the polynomial right-action operator. -/
 theorem polynomialModule_smul
     (p : Polynomial (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ)
     (v : BlockCyclotomicModule P Λ a n m h) :
     letI := polynomialModule P Λ a n m h hb hab
     p • v = polynomialRightAction P Λ a n m h hb hab p v := (rfl)
 
-/-- Polynomial scalars extend the right cyclotomic action: `polynomialModule` forms a scalar
+/-- Polynomial scalars extend the right cyclotomic action: {name}`polynomialModule` forms a scalar
 tower over the opposite cyclotomic algebra, so polynomial submodules restrict to it. -/
 theorem polynomialModule_isScalarTower :
     letI := polynomialModule P Λ a n m h hb hab
@@ -155,7 +157,7 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ) (n : ℕ)
 
 /-- The differential of the cyclotomic resolution is linear for polynomial scalars, with the
-variable acting on the first strand of `K₁` and on the last strand of `K₀`. -/
+variable acting on the first strand of $`K_1` and on the last strand of $`K_0`. -/
 theorem resolutionDifferential_polynomialRightAction
     (p : Polynomial (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ)
     (v : BlockCyclotomicModule P Λ 1 n (n + 1) (by omega)) :
@@ -171,7 +173,7 @@ theorem resolutionDifferential_polynomialRightAction
         (fun z => LinearMap.ext (resolutionDifferential_op_smul P Λ n z)) p) v
 
 /-- The reverse resolution map is linear for the same polynomial scalars, transporting the
-extra dot from the last strand of `K₀` to the first strand of `K₁`. -/
+extra dot from the last strand of $`K_0` to the first strand of $`K_1`. -/
 theorem resolutionIntertwinerMap_polynomialRightAction
     (p : Polynomial (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ)
     (v : BlockCyclotomicModule P Λ 0 n (n + 1) (by omega)) :

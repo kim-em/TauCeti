@@ -12,55 +12,59 @@ public import TauCeti.RepresentationTheory.OfGL
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.LinearAlgebra.Matrix.Spanning
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute irreducibility of matrix representations
 
-For a matrix representation `ρ : G →* GL(n, k)` over a field,
-`Representation.IsAbsolutelyIrreducible` asks, in Burnside's formulation, that the matrices `ρ g`
-span `M_n(k)`. This file compares that
-condition with irreducibility after extension of scalars, which is how absolute irreducibility of a
-residual Galois representation is usually stated.
+For a matrix representation $`\rho`, a monoid homomorphism from $`G` to $`\mathrm{GL}(n, k)` over a
+field, {name}`Representation.IsAbsolutelyIrreducible` asks, in Burnside's formulation, that the
+matrices $`\rho g` span $`M_n(k)`. This file compares that condition with irreducibility after
+extension of scalars, which is how absolute irreducibility of a residual Galois representation is
+usually stated.
 
-* The span criterion is unchanged by any field extension `K / k`: the matrices `ρ g` span `M_n(k)`
-  exactly when they span `M_n(K)`.
-* Over an algebraically closed field `K`, Burnside's theorem identifies spanning with
-  irreducibility. Hence `ρ` is absolutely irreducible exactly when its extension of scalars to `K`
-  is irreducible, for any algebraically closed extension `K`, such as an algebraic closure of `k`.
-* In dimension two a proper nonzero subrepresentation is a line, so `ρ` fails to be absolutely
+* The span criterion is unchanged by any field extension $`K / k`: the matrices $`\rho g` span
+  $`M_n(k)` exactly when they span $`M_n(K)`.
+* Over an algebraically closed field $`K`, Burnside's theorem identifies spanning with
+  irreducibility. Hence $`\rho` is absolutely irreducible exactly when its extension of scalars to
+  $`K` is irreducible, for any algebraically closed extension $`K`, such as an algebraic closure of
+  $`k`.
+* In dimension two a proper nonzero subrepresentation is a line, so $`\rho` fails to be absolutely
   irreducible exactly when its extension of scalars to an algebraically closed field has an
-  invariant line (`MonoidHom.HasInvariantLine`). This is the absolute reducibility of a
-  two-dimensional residual representation, tested on any subgroup by restricting `ρ` to it.
+  invariant line ({name}`MonoidHom.HasInvariantLine`). This is the absolute reducibility of a
+  two-dimensional residual representation, tested on any subgroup by restricting $`\rho` to it.
 
-As a consequence, two values of a two-dimensional `ρ` that anticommute make `ρ` absolutely
-irreducible away from characteristic `2`.
+As a consequence, two values of a two-dimensional $`\rho` that anticommute make $`\rho` absolutely
+irreducible away from characteristic $`2`.
 
 ## Main results
 
-* `Representation.isAbsolutelyIrreducible_ofGL_iff`: the span criterion for `ofGL ρ`, in terms
-  of the matrices `ρ g`.
-* `Representation.isAbsolutelyIrreducible_ofGL_map_iff`: absolute irreducibility is preserved and
-  reflected by every field extension.
-* `Representation.isAbsolutelyIrreducible_ofGL_iff_isIrreducible_map`: `ρ` is absolutely
-  irreducible exactly when its extension of scalars to an algebraically closed field is
+* {forward}`Representation.isAbsolutelyIrreducible_ofGL_iff`: the span criterion for
+  $`\operatorname{ofGL}(\rho)`, in terms of the matrices $`\rho g`.
+* {forward}`Representation.isAbsolutelyIrreducible_ofGL_map_iff`: absolute irreducibility is
+  preserved and reflected by every field extension.
+* {forward}`Representation.isAbsolutelyIrreducible_ofGL_iff_isIrreducible_map`: $`\rho` is
+  absolutely irreducible exactly when its extension of scalars to an algebraically closed field is
   irreducible.
-* `MonoidHom.HasInvariantLine.not_isIrreducible_ofGL`: an invariant line rules out irreducibility
-  in dimension at least two.
-* `MonoidHom.hasInvariantLine_iff_not_isIrreducible_ofGL`: in dimension two, an invariant line
-  is the same as reducibility.
-* `MonoidHom.hasInvariantLine_map_iff_not_isAbsolutelyIrreducible_ofGL`: in dimension two, `ρ`
-  has an invariant line over an algebraically closed extension exactly when it is not absolutely
-  irreducible.
-* `MonoidHom.HasInvariantLine.not_isAbsolutelyIrreducible_ofGL`: an invariant line over `k` rules
-  out absolute irreducibility in dimension at least two.
-* `MonoidHom.isAbsolutelyIrreducible_ofGL_of_mul_eq_neg_mul`: anticommuting values give absolute
-  irreducibility in dimension two, away from characteristic `2`.
+* {forward}`MonoidHom.HasInvariantLine.not_isIrreducible_ofGL`: an invariant line rules out
+  irreducibility in dimension at least two.
+* {forward}`MonoidHom.hasInvariantLine_iff_not_isIrreducible_ofGL`: in dimension two, an invariant
+  line is the same as reducibility.
+* {forward}`MonoidHom.hasInvariantLine_map_iff_not_isAbsolutelyIrreducible_ofGL`: in dimension two,
+  $`\rho` has an invariant line over an algebraically closed extension exactly when it is not
+  absolutely irreducible.
+* {forward}`MonoidHom.HasInvariantLine.not_isAbsolutelyIrreducible_ofGL`: an invariant line over
+  $`k` rules out absolute irreducibility in dimension at least two.
+* {forward}`MonoidHom.isAbsolutelyIrreducible_ofGL_of_mul_eq_neg_mul`: anticommuting values give
+  absolute irreducibility in dimension two, away from characteristic $`2`.
 
 ## References
 
-* J.-P. Serre, *Sur les représentations modulaires de degré 2 de Gal(ℚ-bar/ℚ)*,
+* J.-P. Serre, _Sur les représentations modulaires de degré 2 de Gal(ℚ-bar/ℚ)_,
   Duke Math. J. 54 (1987), 179–230, §1.1, p. 180.
-* F. Calegari, D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari, D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), 297–433, §3.1.
 -/
 
@@ -72,8 +76,8 @@ namespace Representation
 
 variable {G : Type*} [Monoid G] {n : Type*} [Fintype n] [DecidableEq n] {k : Type*} [Field k]
 
-/-- **The span criterion for a matrix representation.** `ofGL ρ` is absolutely irreducible exactly
-when `n` is nonempty and the matrices `ρ g` span `M_n(k)`. -/
+/-- *The span criterion for a matrix representation.* {lean}`ofGL ρ` is absolutely irreducible
+exactly when {lean}`n` is nonempty and the matrices $`\rho g` span $`M_n(k)`. -/
 theorem isAbsolutelyIrreducible_ofGL_iff {ρ : G →* GL n k} :
     (ofGL ρ).IsAbsolutelyIrreducible ↔
       Nonempty n ∧ Submodule.span k (Set.range fun g ↦ (ρ g : Matrix n n k)) = ⊤ := by
@@ -86,8 +90,9 @@ theorem isAbsolutelyIrreducible_ofGL_iff {ρ : G →* GL n k} :
     exact congrArg Set.range (funext fun g ↦ ofGL_apply ρ g)
   rw [hrange, Submodule.span_image, Submodule.map_eq_top_iff]
 
-/-- **Absolute irreducibility is invariant under field extension.** For a field extension `K / k`,
-the extension of scalars of `ρ` to `K` is absolutely irreducible exactly when `ρ` is. -/
+/-- *Absolute irreducibility is invariant under field extension.* For a field extension $`K / k`,
+the extension of scalars of {lean}`ρ` to {lean}`K` is absolutely irreducible exactly when {lean}`ρ`
+is. -/
 @[simp]
 theorem isAbsolutelyIrreducible_ofGL_map_iff {K : Type*} [Field K] [Algebra k K]
     {ρ : G →* GL n k} :
@@ -97,9 +102,9 @@ theorem isAbsolutelyIrreducible_ofGL_map_iff {K : Type*} [Field K] [Algebra k K]
     GeneralLinearGroup.val_map_apply]
   exact and_congr_right fun _ ↦ span_range_map_algebraMap_eq_top_iff
 
-/-- **Absolute irreducibility is irreducibility over an algebraic closure.** For an algebraically
-closed extension `K` of `k`, the representation `ofGL ρ` is absolutely irreducible exactly when its
-extension of scalars to `K` is irreducible. -/
+/-- *Absolute irreducibility is irreducibility over an algebraic closure.* For an algebraically
+closed extension {lean}`K` of {lean}`k`, the representation {lean}`ofGL ρ` is absolutely irreducible
+exactly when its extension of scalars to {lean}`K` is irreducible. -/
 theorem isAbsolutelyIrreducible_ofGL_iff_isIrreducible_map {K : Type*} [Field K] [IsAlgClosed K]
     [Algebra k K] {ρ : G →* GL n k} :
     (ofGL ρ).IsAbsolutelyIrreducible ↔
@@ -116,7 +121,7 @@ section Field
 variable {G : Type*} [Monoid G] {n : Type*} [Fintype n] [DecidableEq n] {K : Type*} [Field K]
   {ρ : G →* GL n K}
 
-/-- An invariant line of `ρ` as a subrepresentation of `ofGL ρ`. -/
+/-- An invariant line of {lean}`ρ` as a subrepresentation of $`\operatorname{ofGL}(\rho)`. -/
 private theorem hasInvariantLine_iff_exists_subrepresentation :
     ρ.HasInvariantLine ↔
       ∃ W : Subrepresentation (Representation.ofGL ρ), finrank K W.toSubmodule = 1 := by
@@ -127,8 +132,8 @@ private theorem hasInvariantLine_iff_exists_subrepresentation :
   · rintro ⟨W, hW⟩
     exact ⟨W.toSubmodule, hW, fun g v hv ↦ by simpa using W.apply_mem_toSubmodule g hv⟩
 
-/-- **An invariant line obstructs irreducibility.** In dimension at least two, a line invariant
-under every `ρ g` is a proper nonzero subrepresentation of `ofGL ρ`. -/
+/-- *An invariant line obstructs irreducibility.* In dimension at least two, a line invariant
+under every $`\rho g` is a proper nonzero subrepresentation of $`\operatorname{ofGL}(\rho)`. -/
 theorem HasInvariantLine.not_isIrreducible_ofGL (h : ρ.HasInvariantLine)
     (hn : 1 < Fintype.card n) : ¬ (Representation.ofGL ρ).IsIrreducible := by
   intro hirr
@@ -138,7 +143,7 @@ theorem HasInvariantLine.not_isIrreducible_ofGL (h : ρ.HasInvariantLine)
   · rw [Subrepresentation.toSubmodule_top, finrank_top, finrank_fintype_fun_eq_card] at hW
     omega
 
-/-- **Reducibility in dimension two.** A two-dimensional matrix representation over a field has an
+/-- *Reducibility in dimension two.* A two-dimensional matrix representation over a field has an
 invariant line exactly when it is not irreducible. -/
 theorem hasInvariantLine_iff_not_isIrreducible_ofGL (hn : Fintype.card n = 2) :
     ρ.HasInvariantLine ↔ ¬ (Representation.ofGL ρ).IsIrreducible := by
@@ -167,10 +172,11 @@ section AlgClosed
 variable {G : Type*} [Monoid G] {n : Type*} [Fintype n] [DecidableEq n] {k : Type*} [Field k]
   {ρ : G →* GL n k}
 
-/-- **Absolute reducibility in dimension two.** For a two-dimensional matrix representation `ρ`
-over a field `k` and an algebraically closed extension `K` of `k`, the extension of scalars of `ρ`
-to `K` has an invariant line exactly when `ρ` is not absolutely irreducible. Restricting `ρ` to a
-subgroup `H` along `H.subtype` gives the same test for absolute reducibility on `H`. -/
+/-- *Absolute reducibility in dimension two.* For a two-dimensional matrix representation {lean}`ρ`
+over a field {lean}`k` and an algebraically closed extension {lean}`K` of {lean}`k`, the extension
+of scalars of {lean}`ρ` to {lean}`K` has an invariant line exactly when {lean}`ρ` is not absolutely
+irreducible. Restricting {lean}`ρ` to a subgroup $`H` along {name}`Subgroup.subtype` of $`H` gives
+the same test for absolute reducibility on $`H`. -/
 theorem hasInvariantLine_map_iff_not_isAbsolutelyIrreducible_ofGL (hn : Fintype.card n = 2)
     {K : Type*} [Field K] [IsAlgClosed K] [Algebra k K] :
     ((GeneralLinearGroup.map (algebraMap k K)).comp ρ).HasInvariantLine ↔
@@ -178,15 +184,15 @@ theorem hasInvariantLine_map_iff_not_isAbsolutelyIrreducible_ofGL (hn : Fintype.
   rw [hasInvariantLine_iff_not_isIrreducible_ofGL hn,
     Representation.isAbsolutelyIrreducible_ofGL_iff_isIrreducible_map (K := K)]
 
-/-- **An invariant line obstructs absolute irreducibility.** In dimension at least two, a matrix
-representation with an invariant line over `k` is not absolutely irreducible. -/
+/-- *An invariant line obstructs absolute irreducibility.* In dimension at least two, a matrix
+representation with an invariant line over {lean}`k` is not absolutely irreducible. -/
 theorem HasInvariantLine.not_isAbsolutelyIrreducible_ofGL (h : ρ.HasInvariantLine)
     (hn : 1 < Fintype.card n) : ¬ (Representation.ofGL ρ).IsAbsolutelyIrreducible :=
   fun habs ↦ h.not_isIrreducible_ofGL hn habs.isIrreducible
 
-/-- **Anticommuting values give absolute irreducibility.** If two values of a two-dimensional
-matrix representation `ρ` over a field of characteristic other than `2` anticommute,
-`ρ g * ρ h = -(ρ h * ρ g)`, then `ρ` is absolutely irreducible. -/
+/-- *Anticommuting values give absolute irreducibility.* If two values of a two-dimensional
+matrix representation {lean}`ρ` over a field of characteristic other than $`2` anticommute,
+{lean}`ρ g * ρ h = -(ρ h * ρ g)`, then {lean}`ρ` is absolutely irreducible. -/
 theorem isAbsolutelyIrreducible_ofGL_of_mul_eq_neg_mul (hn : Fintype.card n = 2)
     (h2 : (2 : k) ≠ 0) {g h : G}
     (hgh : (ρ g : Matrix n n k) * ρ h = -((ρ h : Matrix n n k) * ρ g)) :

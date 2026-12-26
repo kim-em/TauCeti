@@ -10,10 +10,12 @@ import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.VecNotation
 
+set_option doc.verso true
+
 /-!
 # Crossing compatibility of resolution intertwiners
 
-The universal three-strand identity `ψ₁ g₂ g₁ = g₂ g₁ ψ₂` moves a crossing past two
+The universal three-strand identity $`\psi_1 g_2 g_1 = g_2 g_1 \psi_2` moves a crossing past two
 consecutive resolution intertwiners. Its images under algebra homomorphisms give the local
 crossing compatibility needed for the reverse map in the cyclotomic resolution. The identity
 is also available at every consecutive triple of strands. All results hold over every
@@ -117,7 +119,8 @@ local macro "normalize_resolution_dots" p:term : tactic => `(tactic| (
     (commute_y (P := $p) (n := 3) 2 0).left_comm,
     (commute_y (P := $p) (n := 3) 2 1).left_comm]))
 
-/-- The three-strand braid relation, solved for the word `ψ₀ψ₁ψ₀` acting on a sequence. -/
+/-- The three-strand braid relation, solved for the word $`\psi_0\psi_1\psi_0` acting on a sequence.
+-/
 private theorem psi_braid_three (a b c : I) :
     psi (P := P) (n := 3) 0 * (psi 1 * (psi 0 * e ![a, b, c])) =
       psi 1 * (psi 0 * (psi 1 * e ![a, b, c])) -

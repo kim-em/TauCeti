@@ -15,76 +15,96 @@ import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Data.Set.Function
 import TauCeti.Geometry.Convex.ConvexSpace.Cardinality
 import TauCeti.LinearAlgebra.RootSystem.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-chain simplices, monotone face/merge identifications, and LS break integrality
 
-Fixing a finite sequence of velocities `v₀, …, v_l` in a vector space `V` over an ordered field `𝕜`
-parametrizes a family of duration-one piecewise-linear paths indexed by the standard `l`-simplex
-`Convexity.StdSimplex 𝕜 (Fin (l + 1))`: a weight vector `w` traverses `v_j` for duration `w_j`,
-producing the displacement `w_j • v_j` on the interval `[t_j, t_{j+1}]` between cumulative prefix
-sums `t_k = ∑_{j < k} w_j`.
+Fixing a finite sequence of velocities $`v_0, \ldots, v_l` in a vector space $`V` over an ordered
+field $`\mathbb{k}` parametrizes a family of duration-one piecewise-linear paths indexed by the
+standard $`l`-simplex $`\operatorname{StdSimplex}(\mathbb{k}, \operatorname{Fin}(l + 1))`: a weight
+vector $`w` traverses $`v_j` for duration $`w_j`, producing the displacement $`w_j \cdot v_j` on the
+interval $`[t_j, t_{j+1}]` between cumulative prefix sums $`t_k = \sum_{j < k} w_j`.
 
-Up to piecewise-linear reparametrization (`TauCeti.PLPath`), this evaluation `chainSimplexPath`
-satisfies a universal simplicial law (`TauCeti.PLPath.chainSimplexPath_map_orderHom`): pushing
-barycentric weights forward along any monotone map `φ : Fin m →o Fin n` gives the same path as
-pulling velocities back along `φ`. Two elementary identifications are special cases:
+Up to piecewise-linear reparametrization ({name}`TauCeti.PLPath`), this evaluation
+{forward (full := TauCeti.PLPath.chainSimplexPath)}`chainSimplexPath` satisfies a universal
+simplicial law ({forward}`TauCeti.PLPath.chainSimplexPath_map_orderHom`): pushing barycentric
+weights forward along any monotone map {forward_lean (ns := TauCeti.PLPath)}`(φ : Fin m →o Fin n)`
+gives the same path as pulling velocities back along $`\varphi`. Two elementary identifications are
+special cases:
 
-* **Face inclusion** (`φ = p.succAboveOrderEmb`): setting the `p`-th weight to `0` identifies the
-  facet opposite vertex `p` with the `(l - 1)`-simplex obtained by omitting direction `v_p`.
-* **Adjacent-direction merge** (`φ = p.predAboveOrderHom`): when `v_p = v_{p+1}`, adding the two
-  adjacent weights `w_p + w_{p+1}` and deleting the internal prefix sum `t_{p+1}` identifies the
-  `l`-simplex with the `(l - 1)`-simplex in which the duplicate direction has been merged.
+* *Face inclusion* ($`\varphi` equal to {name}`Fin.succAboveOrderEmb` of $`p`): setting the $`p`-th
+  weight to $`0` identifies the facet opposite vertex $`p` with the $`(l - 1)`-simplex obtained by
+  omitting direction $`v_p`.
+* *Adjacent-direction merge* ($`\varphi` equal to {name}`Fin.predAboveOrderHom` of $`p`): when
+  $`v_p = v_{p+1}`, adding the two adjacent weights $`w_p + w_{p+1}` and deleting the internal
+  prefix sum $`t_{p+1}` identifies the $`l`-simplex with the $`(l - 1)`-simplex in which the
+  duplicate direction has been merged.
 
 Conversely, when no two velocities at distinct indices lie in the same ray (as on distinct orbit
-weights in `W λ`), `chainSimplexPath` is injective on the **entire closed simplex**
-(`TauCeti.PLPath.chainSimplexPath_injective`), recovering both the support face of nonvanishing
-weights and the weights themselves from the unparametrized path.
+weights in $`W \lambda`), {forward (full := TauCeti.PLPath.chainSimplexPath)}`chainSimplexPath` is
+injective on the *entire closed simplex* ({forward}`TauCeti.PLPath.chainSimplexPath_injective`),
+recovering both the support face of nonvanishing weights and the weights themselves from the
+unparametrized path.
 
-Specializing to a direction sequence `τ₀ > τ₁ > ⋯ > τ_l` of minimal coset representatives for
-`P.wallIndices b lam`, the rational break-chain integrality predicate
-`TauCeti.LSPath.IsLSChainBreak` on `StdSimplex ℚ (Fin (l + 1))` is characterized for dominant `λ`
-by positivity of weights and divisibility of internal break denominators by the interval bond gcds
-`d_λ(τ_j, τ_{j+1})` (`TauCeti.LSPath.isLSChainBreak_iff_den_dvd_intervalBondGcd`). Over any ordered
-field `𝕜`, the Lakshmibai–Seshadri paths of shape `λ` supported on order-embedded subchains of `τ`
-cut out the subset `TauCeti.LSPath.lsChainSimplexSet 𝕜 τ` of the closed simplex, whose open-simplex
-points are precisely the scalar pushforwards along `Rat.castHom 𝕜` of rational points satisfying
-`IsLSChainBreak` (`TauCeti.LSPath.mem_lsChainSimplexSet_and_weights_pos_iff`). For dominant `λ`,
-this subset is finite (`TauCeti.LSPath.finite_lsChainSimplexSet`) and strictly smaller than the
-simplex whenever `1 ≤ l` (`TauCeti.LSPath.lsChainSimplexSet_ssubset_univ_iff`).
+Specializing to a direction sequence $`\tau_0 > \tau_1 > \cdots > \tau_l` of minimal coset
+representatives for $`\operatorname{wallIndices}(P, b, \mathrm{lam})`, the rational break-chain
+integrality predicate {forward}`TauCeti.LSPath.IsLSChainBreak` on
+{forward_lean (ns := TauCeti.LSPath)}`Convexity.StdSimplex ℚ (Fin (l + 1))` is characterized for
+dominant $`\lambda` by positivity of weights and divisibility of internal break denominators by the
+interval bond gcds $`d_\lambda(\tau_j, \tau_{j+1})`
+({forward}`TauCeti.LSPath.isLSChainBreak_iff_den_dvd_intervalBondGcd`). Over any ordered field
+$`\mathbb{k}`, the Lakshmibai–Seshadri paths of shape $`\lambda` supported on order-embedded
+subchains of $`\tau` cut out the subset {forward}`TauCeti.LSPath.lsChainSimplexSet` for 𝕜 and τ of
+the closed simplex, whose open-simplex points are precisely the scalar pushforwards along
+{name}`Rat.castHom` into 𝕜 of rational points satisfying
+{forward (full := TauCeti.LSPath.IsLSChainBreak)}`IsLSChainBreak`
+({forward}`TauCeti.LSPath.mem_lsChainSimplexSet_and_weights_pos_iff`). For dominant $`\lambda`, this
+subset is finite ({forward}`TauCeti.LSPath.finite_lsChainSimplexSet`) and strictly smaller than the
+simplex whenever $`1 \le l` ({forward}`TauCeti.LSPath.lsChainSimplexSet_ssubset_univ_iff`).
 
 ## Main definitions
 
-* `TauCeti.PLPath.chainSimplexTimed`, `TauCeti.PLPath.chainSimplexPath`: the duration-one list of
-  `(duration, displacement)` pairs (a timed presentation on the open simplex) and reparametrization
-  class of a standard-simplex weight vector along a velocity sequence.
-* `TauCeti.LSPath.durationSimplex`: the rational standard-simplex point of segment durations of an
-  LS path.
-* `TauCeti.LSPath.IsLSChainBreak`, `TauCeti.LSPath.ofChainSimplex`: the break-chain integrality
-  predicate on `StdSimplex ℚ (Fin (l + 1))` and the LS encoding it constructs.
-* `TauCeti.LSPath.lsChainSimplexSet`: the subset of `StdSimplex 𝕜 (Fin (l + 1))` cut out by LS paths
-  on order-embedded subchains of a fixed direction chain.
+* {forward}`TauCeti.PLPath.chainSimplexTimed`, {forward}`TauCeti.PLPath.chainSimplexPath`: the
+  duration-one list of $`(\text{duration}, \text{displacement})` pairs (a timed presentation on the
+  open simplex) and reparametrization class of a standard-simplex weight vector along a velocity
+  sequence.
+* {forward}`TauCeti.LSPath.durationSimplex`: the rational standard-simplex point of segment
+  durations of an LS path.
+* {forward}`TauCeti.LSPath.IsLSChainBreak`, {forward}`TauCeti.LSPath.ofChainSimplex`: the
+  break-chain integrality predicate on
+  {forward_lean (ns := TauCeti.LSPath)}`Convexity.StdSimplex ℚ (Fin (l + 1))` and the LS encoding it
+  constructs.
+* {forward}`TauCeti.LSPath.lsChainSimplexSet`: the subset of
+  $`\operatorname{StdSimplex}(\mathbb{k}, \operatorname{Fin}(l + 1))` cut out by LS paths on
+  order-embedded subchains of a fixed direction chain.
 
 ## Main results
 
-* `TauCeti.PLPath.chainSimplexPath_map_orderHom`: functoriality of `chainSimplexPath` under all
-  monotone maps `Fin m →o Fin n`, with specializations `chainSimplexPath_map_succAbove` (faces) and
-  `TauCeti.PLPath.chainSimplexPath_map_predAbove` (merging equal adjacent directions).
-* `TauCeti.PLPath.chainSimplexPath_injective`: injectivity on the closed simplex when distinct
-  indices have velocities in distinct rays.
-* `TauCeti.LSPath.isLSChainBreak_iff_den_dvd_intervalBondGcd`: break-chain integrality via interval
-  bond gcds for dominant shapes.
-* `TauCeti.LSPath.mem_lsChainSimplexSet_and_weights_pos_iff` and
-  `TauCeti.LSPath.chainSimplexPath_mem_range_toPLPath_iff`: open-simplex and closed-simplex
-  characterizations of `lsChainSimplexSet`.
-* `TauCeti.LSPath.finite_lsChainSimplexSet`, `TauCeti.LSPath.lsChainSimplexSet_ssubset_univ_iff`:
-  finiteness of the LS subset and strict containment in the simplex whenever `1 ≤ l`.
+* {forward}`TauCeti.PLPath.chainSimplexPath_map_orderHom`: functoriality of
+  {forward (full := TauCeti.PLPath.chainSimplexPath)}`chainSimplexPath` under all monotone maps
+  {forward_lean}`Fin m →o Fin n`, with specializations
+  {forward (full := TauCeti.PLPath.chainSimplexPath_map_succAbove)}`chainSimplexPath_map_succAbove`
+  (faces) and {forward}`TauCeti.PLPath.chainSimplexPath_map_predAbove` (merging equal adjacent
+  directions).
+* {forward}`TauCeti.PLPath.chainSimplexPath_injective`: injectivity on the closed simplex when
+  distinct indices have velocities in distinct rays.
+* {forward}`TauCeti.LSPath.isLSChainBreak_iff_den_dvd_intervalBondGcd`: break-chain integrality via
+  interval bond gcds for dominant shapes.
+* {forward}`TauCeti.LSPath.mem_lsChainSimplexSet_and_weights_pos_iff` and
+  {forward}`TauCeti.LSPath.chainSimplexPath_mem_range_toPLPath_iff`: open-simplex and closed-simplex
+  characterizations of {forward (full := TauCeti.LSPath.lsChainSimplexSet)}`lsChainSimplexSet`.
+* {forward}`TauCeti.LSPath.finite_lsChainSimplexSet`,
+  {forward}`TauCeti.LSPath.lsChainSimplexSet_ssubset_univ_iff`: finiteness of the LS subset and
+  strict containment in the simplex whenever $`1 \le l`.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), §4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §4.
 -/
 
@@ -98,54 +118,57 @@ variable {𝕜 V : Type*} [Field 𝕜] [PartialOrder 𝕜] [IsStrictOrderedRing 
   [AddCommGroup V] [Module 𝕜 V]
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- The duration-one list of `(duration, displacement)` pairs associated to a velocity sequence
-`v : Fin n → V` and a barycentric weight vector `w : StdSimplex 𝕜 (Fin n)`: the `j`-th entry is
-`(w_j, w_j • v_j)`. On the open simplex where every weight is positive, this is a timed
-presentation (`PLPath.IsTimed`). -/
+/-- The duration-one list of $`(\text{duration}, \text{displacement})` pairs associated to a
+velocity sequence {lean}`v : Fin n → V` and a barycentric weight vector
+{lean}`(w : Convexity.StdSimplex 𝕜 (Fin n))`: the $`j`-th entry is $`(w_j, w_j \cdot v_j)`. On the
+open simplex where every weight is positive, this is a timed presentation ({name}`PLPath.IsTimed`).
+-/
 def chainSimplexTimed {n : ℕ} (v : Fin n → V) (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     List (𝕜 × V) :=
   List.ofFn fun j ↦ (w.weights j, w.weights j • v j)
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- Defining formula for `TauCeti.PLPath.chainSimplexTimed`. -/
+/-- Defining formula for {name}`TauCeti.PLPath.chainSimplexTimed`. -/
 theorem chainSimplexTimed_def {n : ℕ} (v : Fin n → V) (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     chainSimplexTimed v w = List.ofFn fun j ↦ (w.weights j, w.weights j • v j) :=
   (rfl)
 
-/-- The piecewise-linear path up to reparametrization presented by a velocity sequence `v` and
-barycentric weights `w` in the standard simplex. -/
+/-- The piecewise-linear path up to reparametrization presented by a velocity sequence {lean}`v` and
+barycentric weights {lean}`w` in the standard simplex. -/
 noncomputable def chainSimplexPath {n : ℕ} (v : Fin n → V) (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     PLPath 𝕜 V :=
   ofSegments 𝕜 (List.ofFn fun j ↦ w.weights j • v j)
 
-/-- Defining formula for `TauCeti.PLPath.chainSimplexPath`. -/
+/-- Defining formula for {name}`TauCeti.PLPath.chainSimplexPath`. -/
 theorem chainSimplexPath_def {n : ℕ} (v : Fin n → V) (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     chainSimplexPath v w = ofSegments 𝕜 (List.ofFn fun j ↦ w.weights j • v j) :=
   (rfl)
 
-/-- `chainSimplexPath` is the path presented by the displacements of `chainSimplexTimed`. -/
+/-- {name}`chainSimplexPath` is the path presented by the displacements of
+{name}`chainSimplexTimed`. -/
 theorem ofSegments_map_snd_chainSimplexTimed {n : ℕ} (v : Fin n → V)
     (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     ofSegments 𝕜 ((chainSimplexTimed v w).map Prod.snd) = chainSimplexPath v w := by
   simp [chainSimplexTimed_def, chainSimplexPath_def, Function.comp_def]
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- `chainSimplexTimed v w` has total duration `1`. -/
+/-- {lean}`chainSimplexTimed v w` has total duration $`1`. -/
 @[simp]
 theorem duration_chainSimplexTimed {n : ℕ} (v : Fin n → V) (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     duration (chainSimplexTimed v w) = 1 := by
   rw [duration_def, chainSimplexTimed_def, List.map_ofFn, List.sum_ofFn]
   exact w.total_of_fintype
 
-/-- The endpoint of a fixed-chain simplex path is the barycentric combination `∑_j w_j • v_j` of
-its vertex velocities. -/
+/-- The endpoint of a fixed-chain simplex path is the barycentric combination
+$`\sum_j w_j \cdot v_j` of its vertex velocities. -/
 @[simp]
 theorem endpoint_chainSimplexPath {n : ℕ} (v : Fin n → V) (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     (chainSimplexPath v w).endpoint = ∑ j, w.weights j • v j := by
   rw [chainSimplexPath_def, endpoint_ofSegments, List.sum_ofFn]
 
-/-- Helper for `chainSimplexPath_map_orderHom`: grouping nonnegative scalar multiples along the
-contiguous fibres of any monotone map `φ : Fin m →o Fin n` preserves the presented path. -/
+/-- Helper for {forward}`chainSimplexPath_map_orderHom`: grouping nonnegative scalar multiples along
+the contiguous fibres of any monotone map {lean}`φ : Fin m →o Fin n` preserves the presented path.
+-/
 private theorem ofSegments_sum_ite_orderHom {m n : ℕ} {a : Fin m → 𝕜} (ha : ∀ i, 0 ≤ a i)
     (v : Fin n → V) (φ : Fin m →o Fin n) :
     ofSegments 𝕜 (List.ofFn fun k : Fin n ↦ (∑ i, if φ i = k then a i else 0) • v k) =
@@ -196,10 +219,10 @@ private theorem ofSegments_sum_ite_orderHom {m n : ℕ} {a : Fin m → 𝕜} (ha
           funext i
           simp [hψ]
 
-/-- **Simplicial functoriality of fixed-chain simplex paths.** Pushing barycentric weights forward
-along any monotone map `φ : Fin m →o Fin n` produces the same path modulo reparametrization as
-pulling the velocity sequence back along `φ`: empty fibres contribute stationary zero segments and
-nonempty fibres merge collinear segments in the same ray. -/
+/-- *Simplicial functoriality of fixed-chain simplex paths.* Pushing barycentric weights forward
+along any monotone map {lean}`φ : Fin m →o Fin n` produces the same path modulo reparametrization as
+pulling the velocity sequence back along {lean}`φ`: empty fibres contribute stationary zero segments
+and nonempty fibres merge collinear segments in the same ray. -/
 theorem chainSimplexPath_map_orderHom {m n : ℕ} (v : Fin n → V) (φ : Fin m →o Fin n)
     (w : Convexity.StdSimplex 𝕜 (Fin m)) :
     chainSimplexPath v (w.map φ) = chainSimplexPath (v ∘ φ) w := by
@@ -207,8 +230,8 @@ theorem chainSimplexPath_map_orderHom {m n : ℕ} (v : Fin n → V) (φ : Fin m 
     Function.comp_apply]
   exact ofSegments_sum_ite_orderHom w.nonneg v φ
 
-/-- At the `j`-th vertex of the standard simplex, `chainSimplexPath` is the straight path along
-`v j`. -/
+/-- At the {lean}`j`-th vertex of the standard simplex, {name}`chainSimplexPath` is the straight
+path along {lean}`v j`. -/
 @[simp]
 theorem chainSimplexPath_single {n : ℕ} (v : Fin n → V) (j : Fin n) :
     chainSimplexPath v (Convexity.StdSimplex.single j) = straight 𝕜 (v j) := by
@@ -216,18 +239,19 @@ theorem chainSimplexPath_single {n : ℕ} (v : Fin n → V) (j : Fin n) :
     (Convexity.StdSimplex.single (R := 𝕜) 0)
   simpa [Convexity.StdSimplex.map_single, chainSimplexPath_def, straight_def] using h
 
-/-- **Face identification.** Embedding the `(n - 1)`-simplex as the facet opposite vertex `p`
-(`w_p = 0`) identifies its path with the path along the subchain `v ∘ p.succAbove` omitting
-`v p`. -/
+/-- *Face identification.* Embedding the $`(n - 1)`-simplex as the facet opposite vertex {lean}`p`
+($`w_p = 0`) identifies its path with the path along the subchain {lean}`v ∘ p.succAbove` omitting
+{lean}`v p`. -/
 @[simp]
 theorem chainSimplexPath_map_succAbove {n : ℕ} (v : Fin (n + 1) → V) (p : Fin (n + 1))
     (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     chainSimplexPath v (w.map p.succAbove) = chainSimplexPath (v ∘ p.succAbove) w :=
   chainSimplexPath_map_orderHom v p.succAboveOrderEmb.toOrderHom w
 
-/-- **Merging equal adjacent directions.** When `v p.castSucc = v p.succ`, collapsing the two
-adjacent vertices along `p.predAbove` (summing weights `w p.castSucc + w p.succ` and deleting the
-internal prefix sum `p.castSucc.succ`) leaves the presented piecewise-linear path unchanged. -/
+/-- *Merging equal adjacent directions.* When {lean}`v p.castSucc = v p.succ`, collapsing the two
+adjacent vertices along {lean}`p.predAbove` (summing weights
+{lean}`w.weights p.castSucc + w.weights p.succ` and deleting the internal prefix sum
+{lean}`p.castSucc.succ`) leaves the presented piecewise-linear path unchanged. -/
 theorem chainSimplexPath_map_predAbove {n : ℕ} {v : Fin (n + 1) → V} {p : Fin n}
     (hv : v p.castSucc = v p.succ) (w : Convexity.StdSimplex 𝕜 (Fin (n + 1))) :
     chainSimplexPath (v ∘ p.succ.succAbove) (w.map p.predAbove) = chainSimplexPath v w := by
@@ -236,7 +260,7 @@ theorem chainSimplexPath_map_predAbove {n : ℕ} {v : Fin (n + 1) → V} {p : Fi
     chainSimplexPath_map_orderHom (v ∘ p.succ.succAbove) p.predAboveOrderHom w
   rw [hord, Fin.comp_succ_succAbove_comp_predAbove hv]
 
-/-- Linear images commute with `chainSimplexPath`. -/
+/-- Linear images commute with {name}`chainSimplexPath`. -/
 @[simp]
 theorem map_chainSimplexPath {W : Type*} [AddCommGroup W] [Module 𝕜 W] {n : ℕ} (v : Fin n → V)
     (w : Convexity.StdSimplex 𝕜 (Fin n)) (g : V →ₗ[𝕜] W) :
@@ -252,8 +276,8 @@ variable {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
 
 omit [IsStrictOrderedRing 𝕜] in
 /-- On the open interior of a standard simplex (where every weight is strictly positive),
-`chainSimplexTimed v w` for a velocity sequence in `S` with distinct adjacent velocities is a
-distinguished timed presentation. -/
+{lean}`chainSimplexTimed v w` for a velocity sequence in {lean}`S` with distinct adjacent velocities
+is a distinguished timed presentation. -/
 theorem isDistinguished_chainSimplexTimed {n : ℕ} {S : Set V} {v : Fin n → V}
     (hvS : ∀ j, v j ∈ S) (hvne : ∀ i : Fin n, ∀ h : i.val + 1 < n, v i ≠ v ⟨i.val + 1, h⟩)
     {w : Convexity.StdSimplex 𝕜 (Fin n)} (hw : ∀ j, 0 < w.weights j) :
@@ -274,8 +298,8 @@ theorem isDistinguished_chainSimplexTimed {n : ℕ} {S : Set V} {v : Fin n → V
     intro i hi
     exact hvne ⟨i, by omega⟩ hi
 
-/-- Restricting a standard-simplex point `w` to the order-embedded face of its weight support yields
-a distinguished timed presentation of `chainSimplexPath v w`. -/
+/-- Restricting a standard-simplex point {lean}`w` to the order-embedded face of its weight support
+yields a distinguished timed presentation of {lean}`chainSimplexPath v w`. -/
 private theorem isDistinguished_support_chainSimplexTimed {n : ℕ} {S : Set V} {v : Fin n → V}
     (hv : Function.Injective v) (hvS : ∀ j, v j ∈ S) (w : Convexity.StdSimplex 𝕜 (Fin n)) :
     let φ : Fin w.weights.support.card ↪o Fin n := w.weights.support.orderEmbOfFin rfl
@@ -301,10 +325,11 @@ private theorem isDistinguished_support_chainSimplexTimed {n : ℕ} {S : Set V} 
         (φ.injective (hv h))) hw'pos, ?_⟩
   simp [chainSimplexTimed_def, Function.comp_def, hslope]
 
-/-- **Closed-simplex injectivity of `chainSimplexPath`.** When velocities at distinct indices never
-lie in the same ray (for example distinct images `f (w • λ)` of a Weyl orbit lying in pairwise
-distinct rays; note that `0` cannot appear when `2 ≤ n` since `SameRay 𝕜 0 v` always holds),
-`chainSimplexPath v` is injective on the entire closed standard simplex `StdSimplex 𝕜 (Fin n)`. -/
+/-- *Closed-simplex injectivity of {name}`chainSimplexPath`.* When velocities at distinct indices
+never lie in the same ray (for example distinct images $`f(w \cdot \lambda)` of a Weyl orbit lying
+in pairwise distinct rays; note that $`0` cannot appear when $`2 \le n` since {lean}`SameRay 𝕜 0 v`
+always holds), {lean}`chainSimplexPath (𝕜 := 𝕜) v` is injective on the entire closed standard
+simplex {lean}`Convexity.StdSimplex 𝕜 (Fin n)`. -/
 theorem chainSimplexPath_injective {n : ℕ} {v : Fin n → V}
     (hv : Pairwise fun i j ↦ ¬ SameRay 𝕜 (v i) (v j)) :
     Function.Injective (chainSimplexPath (𝕜 := 𝕜) v) := by
@@ -359,8 +384,8 @@ variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N]
 
 section DurationSimplex
 
-/-- The point of the rational standard `π.length`-simplex whose weights are the segment durations
-`a_{j+1} - a_j` of an LS path `π`. -/
+/-- The point of the rational standard {lean}`π.length`-simplex whose weights are the segment
+durations $`a_{j+1} - a_j` of an LS path {lean}`π`. -/
 noncomputable def durationSimplex (π : LSPath P b lam) :
     Convexity.StdSimplex ℚ (Fin (π.length + 1)) where
   weights := Finsupp.equivFunOnFinite.symm π.duration
@@ -369,26 +394,27 @@ noncomputable def durationSimplex (π : LSPath P b lam) :
     rw [Finsupp.sum_fintype _ _ (by simp)]
     simp
 
-/-- The `j`-th barycentric weight of `π.durationSimplex` is `π.duration j`. -/
+/-- The {lean}`j`-th barycentric weight of {lean}`π.durationSimplex` is {lean}`π.duration j`. -/
 @[simp]
 theorem weights_durationSimplex_apply (π : LSPath P b lam) (j : Fin (π.length + 1)) :
     π.durationSimplex.weights j = π.duration j := by
   simp [durationSimplex]
 
-/-- Every barycentric weight of `π.durationSimplex` is strictly positive. -/
+/-- Every barycentric weight of {lean}`π.durationSimplex` is strictly positive. -/
 theorem weights_durationSimplex_pos (π : LSPath P b lam) (j : Fin (π.length + 1)) :
     0 < π.durationSimplex.weights j := by
   simpa using π.duration_pos j
 
-/-- `π.durationSimplex` lies in the open interior of `StdSimplex ℚ (Fin (π.length + 1))`: its
-support is all of `Finset.univ`. -/
+/-- {lean}`π.durationSimplex` lies in the open interior of
+{lean}`Convexity.StdSimplex ℚ (Fin (π.length + 1))`: its support is all of {name}`Finset.univ`. -/
 @[simp]
 theorem support_weights_durationSimplex (π : LSPath P b lam) :
     π.durationSimplex.weights.support = Finset.univ := by
   ext j
   simp [Finsupp.mem_support_iff, (π.duration_pos j).ne']
 
-/-- The duration simplex of `LSPath.single τ` is the unique point `single 0` of the `0`-simplex. -/
+/-- The duration simplex of {lean}`LSPath.single τ` is the unique point
+{lean}`(Convexity.StdSimplex.single 0 : Convexity.StdSimplex ℚ (Fin 1))` of the $`0`-simplex. -/
 @[simp]
 theorem durationSimplex_single
     (τ : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
@@ -397,14 +423,14 @@ theorem durationSimplex_single
   have hj : j = 0 := Fin.ext (by have := j.isLt; have := length_single τ; simp; omega)
   simp [hj]
 
-/-- The duration simplex of `LSPath.straight lam` is the unique point `single 0` of the
-`0`-simplex. -/
+/-- The duration simplex of {lean}`(LSPath.straight lam : LSPath P b lam)` is the unique point
+{lean}`(Convexity.StdSimplex.single 0 : Convexity.StdSimplex ℚ (Fin 1))` of the $`0`-simplex. -/
 @[simp]
 theorem durationSimplex_straight :
     (straight lam : LSPath P b lam).durationSimplex = Convexity.StdSimplex.single 0 := by
   rw [← single_one, durationSimplex_single]
 
-/-- The cumulative prefix sums of `π.durationSimplex` recover `π.time`. -/
+/-- The cumulative prefix sums of {lean}`π.durationSimplex` recover {lean}`π.time`. -/
 @[simp]
 theorem prefixSum_durationSimplex (π : LSPath P b lam) (k : Fin (π.length + 2)) :
     π.durationSimplex.prefixSum k = π.time k := by
@@ -415,8 +441,8 @@ theorem prefixSum_durationSimplex (π : LSPath P b lam) (k : Fin (π.length + 2)
     simp [duration_def]
   rw [heq, Convexity.StdSimplex.prefixSum_equivPrefixSum_symm]
 
-/-- Evaluating `chainSimplexTimed` at the scalar pushforward of `π.durationSimplex` recovers
-`π.timed`. -/
+/-- Evaluating {name (full := TauCeti.PLPath.chainSimplexTimed)}`chainSimplexTimed` at the scalar
+pushforward of {lean}`π.durationSimplex` recovers {name}`LSPath.timed` of π. -/
 theorem chainSimplexTimed_durationSimplex (π : LSPath P b lam) (𝕜 : Type*) {V : Type*}
     [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup V] [Module 𝕜 V]
     (f : M →+ V) :
@@ -425,8 +451,8 @@ theorem chainSimplexTimed_durationSimplex (π : LSPath P b lam) (𝕜 : Type*) {
         π.timed 𝕜 f := by
   simp [PLPath.chainSimplexTimed_def, timed_def]
 
-/-- Evaluating `chainSimplexPath` at the scalar pushforward of `π.durationSimplex` recovers
-`π.toPLPath`. -/
+/-- Evaluating {name (full := TauCeti.PLPath.chainSimplexPath)}`chainSimplexPath` at the scalar
+pushforward of {lean}`π.durationSimplex` recovers {name}`LSPath.toPLPath` of π. -/
 theorem chainSimplexPath_durationSimplex (π : LSPath P b lam) (𝕜 : Type*) {V : Type*}
     [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup V] [Module 𝕜 V]
     (f : M →+ V) :
@@ -440,10 +466,11 @@ end DurationSimplex
 
 section BreakChainIntegrality
 
-/-- A rational standard-simplex point `w` satisfies the **Lakshmibai–Seshadri break-chain
-condition** along a direction sequence `dir` of shape `λ` if every weight is strictly positive (so
-`w` lies in the open simplex) and each internal cumulative prefix sum `w.prefixSum (j + 1)` admits
-an `a`-chain from `dir j` down to `dir (j + 1)` for `P.wallIndices b lam`. -/
+/-- A rational standard-simplex point {lean}`w` satisfies the *Lakshmibai–Seshadri break-chain
+condition* along a direction sequence {name}`dir` of shape $`\lambda` if every weight is strictly
+positive (so {lean}`w` lies in the open simplex) and each internal cumulative prefix sum
+{lean}`fun j ↦ w.prefixSum (j + 1)` admits an $`a`-chain from $`\operatorname{dir}(j)` down to
+$`\operatorname{dir}(j + 1)` for {lean}`P.wallIndices b lam`. -/
 def IsLSChainBreak {l : ℕ}
     (dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w})
@@ -453,7 +480,7 @@ def IsLSChainBreak {l : ℕ}
       C.head = dir j.castSucc ∧ C.last = dir j.succ ∧
         IsAChain (w.prefixSum j.castSucc.succ) lam C
 
-/-- Defining characterization of `TauCeti.LSPath.IsLSChainBreak`. -/
+/-- Defining characterization of {name}`TauCeti.LSPath.IsLSChainBreak`. -/
 theorem isLSChainBreak_iff {l : ℕ}
     {dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -465,7 +492,7 @@ theorem isLSChainBreak_iff {l : ℕ}
             IsAChain (w.prefixSum j.castSucc.succ) lam C :=
   Iff.rfl
 
-/-- On a `0`-simplex (`l = 0`), the LS break-chain condition holds automatically at the unique
+/-- On a $`0`-simplex ($`l = 0`), the LS break-chain condition holds automatically at the unique
 point. -/
 @[simp]
 theorem isLSChainBreak_fin_one
@@ -473,17 +500,19 @@ theorem isLSChainBreak_fin_one
     (w : Convexity.StdSimplex ℚ (Fin 1)) : IsLSChainBreak dir w :=
   ⟨fun j ↦ by rw [w.weights_apply_eq_one j]; exact zero_lt_one, fun j ↦ j.elim0⟩
 
-/-- The duration simplex of any LS path satisfies `IsLSChainBreak` along its direction sequence. -/
+/-- The duration simplex of any LS path satisfies {name}`IsLSChainBreak` along its direction
+sequence. -/
 @[simp]
 theorem isLSChainBreak_durationSimplex (π : LSPath P b lam) :
     IsLSChainBreak π.dir π.durationSimplex := by
   refine ⟨π.weights_durationSimplex_pos, fun j ↦ ?_⟩
   simpa only [prefixSum_durationSimplex] using π.exists_isAChain j
 
-/-- **Interval bond gcd criterion for `IsLSChainBreak`.** For a dominant shape `λ` and a decreasing
-direction sequence in `W / W_λ`, a rational simplex point `w` satisfies `IsLSChainBreak` if and
-only if all its weights are positive and the denominator of each internal cumulative prefix sum
-`w.prefixSum (j + 1)` divides the interval bond gcd `d_λ(dir j, dir (j + 1))`. -/
+/-- *Interval bond gcd criterion for {name}`IsLSChainBreak`.* For a dominant shape $`\lambda` and a
+decreasing direction sequence in $`W / W_\lambda`, a rational simplex point {lean}`w` satisfies
+{name}`IsLSChainBreak` if and only if all its weights are positive and the denominator of each
+internal cumulative prefix sum {lean}`fun j ↦ w.prefixSum (j + 1)` divides the interval bond gcd
+$`d_\lambda(\operatorname{dir}(j), \operatorname{dir}(j + 1))`. -/
 theorem isLSChainBreak_iff_den_dvd_intervalBondGcd (hlam : lam ∈ dominantChamber P b) {l : ℕ}
     {dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -498,8 +527,8 @@ theorem isLSChainBreak_iff_den_dvd_intervalBondGcd (hlam : lam ∈ dominantChamb
     exists_isAChain_iff_den_dvd_intervalBondGcd hlam (dir j.castSucc).property (dir j.succ).property
         (hdir j)
 
-/-- Construct the Lakshmibai–Seshadri path of shape `λ` from a direction sequence with distinct
-adjacent directions and a rational simplex point satisfying `IsLSChainBreak`. -/
+/-- Construct the Lakshmibai–Seshadri path of shape $`\lambda` from a direction sequence with
+distinct adjacent directions and a rational simplex point satisfying {name}`IsLSChainBreak`. -/
 noncomputable def ofChainSimplex {l : ℕ}
     (dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w})
@@ -515,7 +544,7 @@ noncomputable def ofChainSimplex {l : ℕ}
   dir_succ_ne := hne
   exists_isAChain := hw.2
 
-/-- `ofChainSimplex` has `l` internal breaks. -/
+/-- {name}`ofChainSimplex` has {lean}`l` internal breaks. -/
 @[simp]
 theorem length_ofChainSimplex {l : ℕ}
     (dir : Fin (l + 1) →
@@ -525,7 +554,7 @@ theorem length_ofChainSimplex {l : ℕ}
     (ofChainSimplex dir hne w hw).length = l :=
   (rfl)
 
-/-- The direction sequence of `ofChainSimplex` is `dir`. -/
+/-- The direction sequence of {name}`ofChainSimplex` is {name}`dir`. -/
 @[simp]
 theorem dir_ofChainSimplex {l : ℕ}
     (dir : Fin (l + 1) →
@@ -537,7 +566,7 @@ theorem dir_ofChainSimplex {l : ℕ}
       dir (j.cast (congrArg (· + 1) (length_ofChainSimplex dir hne w hw))) :=
   (rfl)
 
-/-- The break-time sequence of `ofChainSimplex` is `w.prefixSum`. -/
+/-- The break-time sequence of {name}`ofChainSimplex` is {lean}`w.prefixSum`. -/
 @[simp]
 theorem time_ofChainSimplex {l : ℕ}
     (dir : Fin (l + 1) →
@@ -549,7 +578,7 @@ theorem time_ofChainSimplex {l : ℕ}
       w.prefixSum (k.cast (congrArg (· + 2) (length_ofChainSimplex dir hne w hw))) :=
   (rfl)
 
-/-- The segment durations of `ofChainSimplex` recover the weights of `w`. -/
+/-- The segment durations of {name}`ofChainSimplex` recover the weights of {lean}`w`. -/
 @[simp]
 theorem duration_ofChainSimplex {l : ℕ}
     (dir : Fin (l + 1) →
@@ -563,7 +592,8 @@ theorem duration_ofChainSimplex {l : ℕ}
   exact w.prefixSum_succ_sub_castSucc
     (j.cast (congrArg (· + 1) (length_ofChainSimplex dir hne w hw)))
 
-/-- Taking `durationSimplex` of `ofChainSimplex` recovers `w` up to index casting. -/
+/-- Taking {name}`durationSimplex` of {name}`ofChainSimplex` recovers {lean}`w` up to index casting.
+-/
 @[simp]
 theorem durationSimplex_ofChainSimplex {l : ℕ}
     (dir : Fin (l + 1) →
@@ -579,7 +609,8 @@ theorem durationSimplex_ofChainSimplex {l : ℕ}
     weights_durationSimplex_apply, duration_ofChainSimplex]
   simp [e]
 
-/-- Reconstructing an LS path from `π.dir` and `π.durationSimplex` recovers `π`. -/
+/-- Reconstructing an LS path from {lean}`π.dir` and {lean}`π.durationSimplex` recovers {lean}`π`.
+-/
 @[simp]
 theorem ofChainSimplex_durationSimplex (π : LSPath P b lam)
     (hne : ∀ j : Fin π.length, π.dir j.succ ≠ π.dir j.castSucc)
@@ -590,7 +621,7 @@ theorem ofChainSimplex_durationSimplex (π : LSPath P b lam)
     rfl
   · exact congrArg List.ofFn (funext π.prefixSum_durationSimplex)
 
-/-- `ofChainSimplex` determines the underlying rational simplex point `w`. -/
+/-- {name}`ofChainSimplex` determines the underlying rational simplex point $`w`. -/
 theorem ofChainSimplex_injective {l : ℕ}
     {dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -602,7 +633,9 @@ theorem ofChainSimplex_injective {l : ℕ}
   Convexity.StdSimplex.prefixSum_injective
     (List.ofFn_injective (congrArg (fun π ↦ List.ofFn π.time) h))
 
-/-- Realizing `ofChainSimplex` gives `chainSimplexPath` at the scalar pushforward of `w`. -/
+/-- Realizing {name}`ofChainSimplex` gives
+{name (full := TauCeti.PLPath.chainSimplexPath)}`chainSimplexPath` at the scalar pushforward of
+{lean}`w`. -/
 @[simp]
 theorem toPLPath_ofChainSimplex {l : ℕ}
     (dir : Fin (l + 1) →
@@ -618,8 +651,8 @@ theorem toPLPath_ofChainSimplex {l : ℕ}
   rw [List.map_ofFn, List.ofFn_congr (congrArg (· + 1) (length_ofChainSimplex dir hne w hw))]
   simp
 
-/-- For dominant `λ` and distinct adjacent directions, only finitely many points of the rational
-`l`-simplex satisfy `IsLSChainBreak`. -/
+/-- For dominant $`\lambda` and distinct adjacent directions, only finitely many points of the
+rational {lean}`l`-simplex satisfy {name}`IsLSChainBreak`. -/
 theorem finite_setOf_isLSChainBreak (hlam : lam ∈ dominantChamber P b) {l : ℕ}
     {dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -631,8 +664,8 @@ theorem finite_setOf_isLSChainBreak (hlam : lam ∈ dominantChamber P b) {l : �
     (fun w : {w // IsLSChainBreak dir w} ↦ ofChainSimplex dir hne w.val w.property)
     fun w₁ w₂ h ↦ Subtype.ext (ofChainSimplex_injective hne w₁.property w₂.property h)
 
-/-- Inside the rational `l`-simplex, the points satisfying `IsLSChainBreak` form a strict subset
-whenever `1 ≤ l` (and exhaust the `0`-simplex when `l = 0`). -/
+/-- Inside the rational {lean}`l`-simplex, the points satisfying {name}`IsLSChainBreak` form a
+strict subset whenever $`1 \le l` (and exhaust the $`0`-simplex when $`l = 0`). -/
 theorem setOf_isLSChainBreak_ssubset_univ_iff {l : ℕ}
     (dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
@@ -653,9 +686,10 @@ section ClosedChainSimplex
 
 variable (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- The subset of the closed fixed-chain simplex `StdSimplex 𝕜 (Fin (l + 1))` consisting of the
-barycentric weight vectors of Lakshmibai–Seshadri paths of shape `λ` whose direction sequence is an
-order-embedded subchain of `dir` (including all boundary faces where weights vanish). -/
+/-- The subset of the closed fixed-chain simplex {lean}`Convexity.StdSimplex 𝕜 (Fin (l + 1))`
+consisting of the barycentric weight vectors of Lakshmibai–Seshadri paths of shape $`\lambda` whose
+direction sequence is an order-embedded subchain of {name}`dir` (including all boundary faces where
+weights vanish). -/
 def lsChainSimplexSet {l : ℕ}
     (dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
@@ -667,7 +701,7 @@ def lsChainSimplexSet {l : ℕ}
 
 variable {𝕜}
 
-/-- Membership characterization of `TauCeti.LSPath.lsChainSimplexSet`. -/
+/-- Membership characterization of {name}`TauCeti.LSPath.lsChainSimplexSet`. -/
 theorem mem_lsChainSimplexSet_iff {l : ℕ}
     {dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -679,11 +713,11 @@ theorem mem_lsChainSimplexSet_iff {l : ℕ}
             (fun _ ↦ Rat.cast_nonneg.2)).map φ = x :=
   Iff.rfl
 
-/-- **Open-simplex characterization of `lsChainSimplexSet`.** For a direction sequence `dir` with
-distinct adjacent directions, a point `x` in the open interior of `StdSimplex 𝕜 (Fin (l + 1))`
-(where every weight is strictly positive) belongs to `lsChainSimplexSet 𝕜 dir` if and only if it is
-the scalar pushforward along `Rat.castHom 𝕜` of a rational simplex point satisfying
-`IsLSChainBreak dir`. -/
+/-- *Open-simplex characterization of {name}`lsChainSimplexSet`.* For a direction sequence
+{name}`dir` with distinct adjacent directions, a point {lean}`x` in the open interior of
+{lean}`Convexity.StdSimplex 𝕜 (Fin (l + 1))` (where every weight is strictly positive) belongs to
+{lean}`lsChainSimplexSet 𝕜 dir` if and only if it is the scalar pushforward along
+{lean}`Rat.castHom 𝕜` of a rational simplex point satisfying {lean}`IsLSChainBreak dir`. -/
 theorem mem_lsChainSimplexSet_and_weights_pos_iff {l : ℕ}
     {dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -732,8 +766,8 @@ theorem mem_lsChainSimplexSet_and_weights_pos_iff {l : ℕ}
     · rw [Convexity.StdSimplex.weights_mapRange_apply]
       exact Rat.cast_pos.mpr (hw.1 j)
 
-/-- Pushing `lsChainSimplexSet` along an order embedding of subchains carries LS points of the face
-into LS points of the ambient simplex. -/
+/-- Pushing {name}`lsChainSimplexSet` along an order embedding of subchains carries LS points of the
+face into LS points of the ambient simplex. -/
 theorem map_mem_lsChainSimplexSet {m l : ℕ}
     {dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}}
@@ -744,8 +778,8 @@ theorem map_mem_lsChainSimplexSet {m l : ℕ}
   refine ⟨π, φ.trans ψ, hdir, ?_⟩
   rw [RelEmbedding.coe_trans, Convexity.StdSimplex.map_comp]
 
-/-- Every vertex of a fixed-chain simplex belongs to `lsChainSimplexSet`, realized by the
-zero-break LS path `LSPath.single (dir j)`. -/
+/-- Every vertex of a fixed-chain simplex belongs to {name}`lsChainSimplexSet`, realized by the
+zero-break LS path {lean}`LSPath.single (dir j)`. -/
 theorem single_mem_lsChainSimplexSet {l : ℕ}
     (dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w})
@@ -759,7 +793,8 @@ theorem single_mem_lsChainSimplexSet {l : ℕ}
   rw [durationSimplex_single, Convexity.StdSimplex.mapRange_single, Convexity.StdSimplex.map_single]
   simp [c]
 
-/-- Every point of `lsChainSimplexSet` realizes a Lakshmibai–Seshadri path of shape `λ`. -/
+/-- Every point of {name}`lsChainSimplexSet` realizes a Lakshmibai–Seshadri path of shape
+$`\lambda`. -/
 theorem chainSimplexPath_mem_range_toPLPath_of_mem_lsChainSimplexSet {V : Type*}
     [AddCommGroup V] [Module 𝕜 V] (f : M →+ V) {l : ℕ}
     {dir : Fin (l + 1) →
@@ -781,11 +816,12 @@ theorem chainSimplexPath_mem_range_toPLPath_of_mem_lsChainSimplexSet {V : Type*}
     PLPath.chainSimplexPath_map_orderHom (fun j ↦ f ((dir j).val • lam)) φ.toOrderHom _
   rw [hmap, hcomp, π.chainSimplexPath_durationSimplex 𝕜 f]
 
-/-- **Characterization of LS paths inside a closed fixed-chain simplex.** For a dominant shape `λ`,
-an additive map `f` injective on the Weyl orbit of `λ` whose realized orbit has no two distinct
-weights in the same ray, and an injective direction sequence `dir` (such as any strictly decreasing
-Bruhat chain in `W / W_λ`), a point `x` of the closed simplex `StdSimplex 𝕜 (Fin (l + 1))` presents
-an LS path of shape `λ` if and only if `x ∈ lsChainSimplexSet 𝕜 dir`. -/
+/-- *Characterization of LS paths inside a closed fixed-chain simplex.* For a dominant shape
+$`\lambda`, an additive map {lean}`f` injective on the Weyl orbit of $`\lambda` whose realized orbit
+has no two distinct weights in the same ray, and an injective direction sequence {name}`dir` (such
+as any strictly decreasing Bruhat chain in $`W / W_\lambda`), a point {lean}`x` of the closed
+simplex {lean}`Convexity.StdSimplex 𝕜 (Fin (l + 1))` presents an LS path of shape $`\lambda` if and
+only if {lean}`x ∈ lsChainSimplexSet 𝕜 dir`. -/
 theorem chainSimplexPath_mem_range_toPLPath_iff {V : Type*} [AddCommGroup V] [Module 𝕜 V]
     {f : M →+ V} (hlam : lam ∈ dominantChamber P b)
     (hf : Set.InjOn f (Set.range fun w : P.weylGroup ↦ w • lam))
@@ -838,8 +874,8 @@ theorem chainSimplexPath_mem_range_toPLPath_iff {V : Type*} [AddCommGroup V] [Mo
     rw [Convexity.StdSimplex.weights_map_apply_of_injective (Fin.castOrderIso hcard).injective]
     simpa [hx'wt, φ, ψ] using (congrArg Prod.fst (hentry i)).symm
 
-/-- **Finiteness of the LS subset in a closed fixed-chain simplex.** For a dominant shape `λ`,
-`lsChainSimplexSet 𝕜 dir` is finite. -/
+/-- *Finiteness of the LS subset in a closed fixed-chain simplex.* For a dominant shape $`\lambda`,
+{lean}`lsChainSimplexSet 𝕜 dir` is finite. -/
 theorem finite_lsChainSimplexSet (hlam : lam ∈ dominantChamber P b) {l : ℕ}
     (dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
@@ -856,9 +892,10 @@ theorem finite_lsChainSimplexSet (hlam : lam ∈ dominantChamber P b) {l : ℕ}
   · rintro _ ⟨π, φ, -, rfl⟩
     exact Set.mem_iUnion.mpr ⟨π, φ, rfl⟩
 
-/-- **The LS subset is not the whole continuum of a positive-dimensional chain simplex.** For a
-dominant shape `λ`, `lsChainSimplexSet 𝕜 dir` is a strict subset of `StdSimplex 𝕜 (Fin (l + 1))`
-if and only if `1 ≤ l` (and equals the unique point of the `0`-simplex when `l = 0`). -/
+/-- *The LS subset is not the whole continuum of a positive-dimensional chain simplex.* For a
+dominant shape $`\lambda`, {lean}`lsChainSimplexSet 𝕜 dir` is a strict subset of
+{lean}`Convexity.StdSimplex 𝕜 (Fin (l + 1))` if and only if $`1 \le l` (and equals the unique point
+of the $`0`-simplex when $`l = 0`). -/
 theorem lsChainSimplexSet_ssubset_univ_iff (hlam : lam ∈ dominantChamber P b) {l : ℕ}
     (dir : Fin (l + 1) →
       {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :

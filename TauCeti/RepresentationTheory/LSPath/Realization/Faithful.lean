@@ -11,6 +11,9 @@ public import TauCeti.RepresentationTheory.LSPath.Realization.Basic
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful realization of Lakshmibai–Seshadri encodings
@@ -18,22 +21,22 @@ import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Ray
 An LS encoding records minimal coset directions and rational breaks. Its timed presentation
 recovers both: durations determine the breaks, and velocities determine the minimal coset
 representatives for a dominant shape. Consequently an injective realization of the orbit gives
-an injective map from encodings to timed presentations (`TauCeti.LSPath.timed_injective`).
+an injective map from encodings to timed presentations ({forward}`TauCeti.LSPath.timed_injective`).
 
 If distinct realized orbit weights never lie in the same ray, the distinguished-presentation
 uniqueness theorem also recovers the timed presentation from the unparametrized path. Thus
-`LSPath.toPLPath_injective` identifies encodings with their realized paths, rather than merely
-counting presentations. This allows root operators on paths to be transferred to encodings
-once their stability is established. Zero and central shapes are included; no regularity of
-the dominant shape is required.
+{forward (full := TauCeti.LSPath.toPLPath_injective)}`LSPath.toPLPath_injective` identifies
+encodings with their realized paths, rather than merely counting presentations. This allows root
+operators on paths to be transferred to encodings once their stability is established. Zero and
+central shapes are included; no regularity of the dominant shape is required.
 
 In particular, this holds in any compatible realization
-(`TauCeti.LSPath.toPLPath_injective_of_compatible`) and in the canonical rational realization
-(`TauCeti.LSPath.toRatPLPath_injective`).
+({forward}`TauCeti.LSPath.toPLPath_injective_of_compatible`) and in the canonical rational
+realization ({forward}`TauCeti.LSPath.toRatPLPath_injective`).
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §4.
 -/
 
@@ -124,9 +127,9 @@ theorem toPLPath_inj (hlam : lam ∈ dominantChamber P b)
     π.toPLPath 𝕜 f = π'.toPLPath 𝕜 f ↔ π = π' :=
   (toPLPath_injective hlam hf hS).eq_iff
 
-/-- In any compatible realization `(𝕜, V, f, F)`, the realized piecewise-linear path determines the
-LS encoding of a dominant shape without needing global injectivity of `f` or an explicit
-ray-separation hypothesis. -/
+/-- In any compatible realization $`(\mathbb{k}, V, f, F)`, the realized piecewise-linear path
+determines the LS encoding of a dominant shape without needing global injectivity of {lean}`f` or an
+explicit ray-separation hypothesis. -/
 theorem toPLPath_injective_of_compatible (hlam : lam ∈ dominantChamber P b)
     {f : M →+ V} {F : b.support → Module.Dual 𝕜 V}
     (hF : ∀ (i : b.support) (x : M), F i (f x) = (P.coroot' i x : 𝕜)) :
@@ -138,7 +141,8 @@ end PLPath
 
 section Rational
 
-/-- The canonical rational realization `LSPath.toRatPLPath` is injective for any dominant shape. -/
+/-- The canonical rational realization {name}`LSPath.toRatPLPath` is injective for any dominant
+shape. -/
 theorem toRatPLPath_injective (hlam : lam ∈ dominantChamber P b) :
     Function.Injective (toRatPLPath (P := P) (b := b) (lam := lam)) := by
   intro π₁ π₂ h

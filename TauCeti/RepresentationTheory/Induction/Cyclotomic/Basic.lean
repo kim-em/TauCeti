@@ -12,25 +12,27 @@ public import TauCeti.RepresentationTheory.CharacterTable.Determined
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic realization of induced linear characters
 
-Let `G` be a finite group and `L / K` an extension of fields of characteristic zero. If `K`
-contains a primitive root of unity of order the exponent of `G`, every representation induced
-from a linear character of a subgroup is realized over `K`. More precisely, descend the linear
-character to `K`, induce it there, and extend scalars to recover the original representation.
+Let $`G` be a finite group and $`L / K` an extension of fields of characteristic zero. If $`K`
+contains a primitive root of unity of order the exponent of $`G`, every representation induced
+from a linear character of a subgroup is realized over $`K`. More precisely, descend the linear
+character to $`K`, induce it there, and extend scalars to recover the original representation.
 
 The character comparison is valid in every characteristic: induction commutes with the map of
 coefficients because its coset formula has no division. Characteristic zero enters only when
 turning equality of characters into an isomorphism of representations.
 
-In particular, take `K = ℚ(ζ_e)` with `e` the exponent of `G` and `L = ℂ`. This realizes the
-monomial representations used in Brauer's field-of-definition theorem. The statements here do
-not assert that all representations are monomial.
+In particular, take $`K = \mathbb{Q}(\zeta_e)` with $`e` the exponent of $`G` and $`L = \mathbb{C}`.
+This realizes the monomial representations used in Brauer's field-of-definition theorem. The
+statements here do not assert that all representations are monomial.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups* (1977), Section 12.3.
+* J.-P. Serre, _Linear Representations of Finite Groups_ (1977), Section 12.3.
 -/
 
 public section
@@ -95,7 +97,7 @@ theorem nonempty_iso_baseChange_indFDRep_ofLinearCharacter [CharZero K] [Finite 
   apply FDRep.nonempty_iso_of_character_eq
   rw [FDRep.character_baseChange, character_indFDRep_ofLinearCharacter_map]
 
-/-- If the base field contains a primitive root of an order divisible by the exponent of `G`,
+/-- If the base field contains a primitive root of an order divisible by the exponent of {lean}`G`,
 then a representation induced from a linear character is realized over that field. The realizing
 representation is explicitly the induction of the descended linear character. -/
 theorem exists_nonempty_iso_baseChange_indFDRep_of_isPrimitiveRoot [CharZero K] [Finite G]
@@ -111,7 +113,7 @@ theorem exists_nonempty_iso_baseChange_indFDRep_of_isPrimitiveRoot [CharZero K] 
   exact ⟨ψ, nonempty_iso_baseChange_indFDRep_ofLinearCharacter ψ⟩
 
 /-- The exponent cyclotomic field realizes every representation induced from a linear character
-of a subgroup of `G`. In particular the ambient extension can be the complex numbers. -/
+of a subgroup of {lean}`G`. In particular the ambient extension can be the complex numbers. -/
 theorem exists_nonempty_iso_baseChange_indFDRep_of_isCyclotomicExtension [Finite G]
     [Algebra ℚ K] [IsCyclotomicExtension {Monoid.exponent G} ℚ K] (χ : S →* Lˣ) :
     ∃ ψ : S →* Kˣ,

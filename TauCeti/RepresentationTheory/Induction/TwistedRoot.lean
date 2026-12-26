@@ -9,46 +9,61 @@ public import TauCeti.GroupTheory.SemidirectProduct.TwistedRoot
 public import TauCeti.RepresentationTheory.Induction.ClassFunction
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction commutes with coset descent along twisted roots
 
-Let a group `Q` act on a finite group `N` through `φ : Q →* MulAut N`, let `σ : Q`, and let
-`ρ : N^σ → N` be a twisted root function (`MonoidHom.IsTwistedRoot φ σ ρ`), where `N^σ` is the
-subgroup of points fixed by `φ σ`. Let `H ≤ N` be a subgroup such that `S := {g | g.left ∈ H}` is
-a finite-index subgroup of `N ⋊[φ] Q` and `ρ` maps `H ∩ N^σ` into `H`, and let
-`H₀ := H.subgroupOf N^σ`.
+Let a group $`Q` act on a finite group $`N` through $`\varphi`, a monoid homomorphism from $`Q` to
+$`\operatorname{MulAut}(N)`, let $`\sigma : Q`, and let $`\rho : N^{\sigma} \to N` be a twisted root
+function ({name}`MonoidHom.IsTwistedRoot` applied to φ, σ and ρ), where $`N^{\sigma}` is the
+subgroup of points fixed by $`\varphi \sigma`. Let $`H \le N` be a subgroup such that
+$`S := \{g \mid \operatorname{left}(g) \in H\}` is a finite-index subgroup of
+$`N \rtimes[\varphi] Q` and $`\rho` maps $`H \cap N^{\sigma}` into $`H`, and let
+$`H_0 := H \cap N^{\sigma}`, viewed via {name}`Subgroup.subgroupOf` as a subgroup of $`N^{\sigma}`.
 
-This file proves that induction of class functions from `S` to `N ⋊[φ] Q` commutes with descent on
-the coset of `σ`: if a conjugation-invariant function `f : S → M` (valued in any additive
-commutative monoid `M`) agrees on the chosen roots `inl (ρ δ) * inr σ` (`δ : H₀`) with a function
-`f₀ : H₀ → M`, then for every element `s : N ⋊[φ] Q` over `σ` whose `orderOf σ`-th power is
-`inl γ` (`γ : N^σ`),
-`(Subgroup.indClassFun S f) s = (Subgroup.indClassFun H₀ f₀) γ`.
+This file proves that induction of class functions from $`S` to $`N \rtimes[\varphi] Q` commutes
+with descent on the coset of $`\sigma`: if a conjugation-invariant function $`f : S \to M` (valued
+in any additive commutative monoid $`M`) agrees on the chosen roots
+$`\operatorname{inl}(\rho(\delta)) \cdot \operatorname{inr}(\sigma)` ($`\delta : H_0`) with a
+function $`f_0 : H_0 \to M`, then for every element $`s : N \rtimes[\varphi] Q` over $`\sigma` whose
+$`\operatorname{orderOf}(\sigma)`-th power is {forward_lean (ns := MonoidHom.IsTwistedRoot)}`inl γ`
+($`\gamma : N^{\sigma}`),
+$`\operatorname{indClassFun}(S, f)(s) = \operatorname{indClassFun}(H_0, f_0)(\gamma)`.
 
 The proof works directly on the left coset sum without division or Frobenius reciprocity: the
-inclusion `N^σ ⧸ H₀ ↪ N ⧸ H ≃ (N ⋊[φ] Q) ⧸ S` matches the cosets contributing to
-`S.indClassFun f (inl (ρ γ) * inr σ)` bijectively with those contributing to
-`H₀.indClassFun f₀ γ`, with identical summands.
+inclusion $`N^{\sigma} / H_0 \hookrightarrow N / H \simeq (N \rtimes[\varphi] Q) / S` matches the
+cosets contributing to
+$`\operatorname{indClassFun}(S, f)(\operatorname{inl}(\rho(\gamma)) \cdot \operatorname{inr}(\sigma))`
+bijectively with those contributing to $`\operatorname{indClassFun}(H_0, f_0)(\gamma)`, with
+identical summands.
 
 ## Main results
 
-* `MonoidHom.IsTwistedRoot.indClassFun_eq`: induction of conjugation-invariant functions from
-  `S ≤ N ⋊[φ] Q` commutes with descent on the coset of `σ`, over any additive commutative monoid.
-* `MonoidHom.IsTwistedRoot.indClassFunction_eq`: the bundled form for
-  `Subgroup.indClassFunction` on `TauCeti.ClassFunction k`.
+* {forward}`MonoidHom.IsTwistedRoot.indClassFun_eq`: induction of conjugation-invariant functions
+  from $`S \le N \rtimes[\varphi] Q` commutes with descent on the coset of $`\sigma`, over any
+  additive commutative monoid.
+* {forward}`MonoidHom.IsTwistedRoot.indClassFunction_eq`: the bundled form for
+  {name}`Subgroup.indClassFunction` on {forward_lean}`TauCeti.ClassFunction k`.
 
 ## Provenance
 
-Adapted from `New.DescendsOnCoset.induce` in `src/Lib/LocalGL/Shintani/CosetRootChoice.lean` of
-https://github.com/lsernau/grh-lean (commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC); proved directly on coset sums over an arbitrary
-`AddCommMonoid` rather than through complex inner products and Frobenius reciprocity.
+Adapted from the source's induction lemma for functions descending on a coset in
+[src/Lib/LocalGL/Shintani/CosetRootChoice.lean][CosetRootChoice] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC); proved directly on coset sums over an arbitrary {name}`AddCommMonoid` rather than through
+complex inner products and Frobenius reciprocity.
 
 ## References
 
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
   J. Math. Soc. Japan 28 (1976), 396–414.
+
+[CosetRootChoice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetRootChoice.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,8 +75,8 @@ namespace MonoidHom.IsTwistedRoot
 variable {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} {σ : Q}
   {ρ : TauCeti.fixedSubgroup (φ σ).toMonoidHom → N}
 
-/-- Every coset `x H : N ⧸ H` whose representative conjugates the root `r γ` into `S` contains a
-point fixed by `φ σ`. -/
+/-- Every coset $`x H : N / H` whose representative conjugates the root $`r \gamma` into {lean}`S`
+contains a point fixed by {lean}`φ σ`. -/
 private theorem exists_fixed_mk_eq_of_mem (h : φ.IsTwistedRoot σ ρ)
     {H : Subgroup N} [Finite H] {S : Subgroup (N ⋊[φ] Q)}
     (hS : ∀ g : N ⋊[φ] Q, g ∈ S ↔ g.left ∈ H)
@@ -95,8 +110,8 @@ private theorem exists_fixed_mk_eq_of_mem (h : φ.IsTwistedRoot σ ρ)
   exact ⟨⟨x * y, (h.map_eq_self_and_mul_mul_inv_eq hxy).1⟩,
     QuotientGroup.eq.2 (by simp [H.inv_mem y.property])⟩
 
-/-- On a fixed-point representative `v : N^σ`, the induction summand of `f` at `r γ` equals the
-induction summand of `f₀` at `γ`. -/
+/-- On a fixed-point representative $`v : N^{\sigma}`, the induction summand of {lean}`f` at
+$`r \gamma` equals the induction summand of {lean}`f₀` at {lean}`γ`. -/
 private theorem indTerm_root_eq (h : φ.IsTwistedRoot σ ρ)
     {H : Subgroup N} {S : Subgroup (N ⋊[φ] Q)}
     (hS : ∀ g : N ⋊[φ] Q, g ∈ S ↔ g.left ∈ H)
@@ -142,11 +157,15 @@ private theorem indTerm_root_eq (h : φ.IsTwistedRoot σ ρ)
       mt hmem_iff.1 hv
     simp only [Function.indTerm_apply, dite_eq_right hnot, dite_eq_right hv]
 
-/-- **Induction commutes with descent along twisted roots.** For finite `N`, let `S ≤ N ⋊[φ] Q`
-be a finite-index subgroup consisting of the elements with left component in `H ≤ N`, and suppose
-`ρ` maps `H ∩ N^σ` into `H`. If a conjugation-invariant function `f : S → M` agrees on the chosen
-roots `inl (ρ δ) * inr σ` (`δ : H.subgroupOf N^σ`) with `f₀`, then `S.indClassFun f` agrees on
-every `s` over `σ` with `s ^ orderOf σ = inl γ` with `(H.subgroupOf N^σ).indClassFun f₀ γ`. -/
+/-- *Induction commutes with descent along twisted roots.* For finite {lean}`N`, let
+$`S \le N \rtimes[\varphi] Q` be a finite-index subgroup consisting of the elements with left
+component in $`H \le N`, and suppose {lean}`ρ` maps $`H \cap N^{\sigma}` into {lean}`H`. If a
+conjugation-invariant function $`f : S \to M` agrees on the chosen roots
+$`\operatorname{inl}(\rho(\delta)) \cdot \operatorname{inr}(\sigma)` ($`\delta` in
+$`H \cap N^{\sigma}`, viewed as a subgroup of $`N^{\sigma}`) with {lean}`f₀`, then
+{lean}`S.indClassFun f` agrees on every {lean}`s` over {lean}`σ` with
+$`s^{\operatorname{orderOf}(\sigma)} = \operatorname{inl}(\gamma)` with
+$`\operatorname{indClassFun}(H \cap N^{\sigma}, f_0)(\gamma)`. -/
 theorem indClassFun_eq [Finite N] (h : φ.IsTwistedRoot σ ρ)
     {H : Subgroup N} {S : Subgroup (N ⋊[φ] Q)} [S.FiniteIndex]
     (hS : ∀ g : N ⋊[φ] Q, g ∈ S ↔ g.left ∈ H)
@@ -204,10 +223,11 @@ theorem indClassFun_eq [Finite N] (h : φ.IsTwistedRoot σ ρ)
       (by rw [← he_mk, ← he_mk, hNH])]
     exact (h.indTerm_root_eq hS hρ hdesc γ d.out).symm
 
-/-- Bundled `ClassFunction` form of `MonoidHom.IsTwistedRoot.indClassFun_eq`: for a finite-index
-subgroup `S = {g | g.left ∈ H}` of `N ⋊[φ] Q` and a class function `f` on `S` descending on the
-chosen roots over `σ` to `f₀`, the induced class function `S.indClassFunction f` descends on the
-coset of `σ` to `(H.subgroupOf N^σ).indClassFunction f₀`. -/
+/-- Bundled {name}`ClassFunction` form of {name}`MonoidHom.IsTwistedRoot.indClassFun_eq`: for a
+finite-index subgroup $`S = \{g \mid \operatorname{left}(g) \in H\}` of $`N \rtimes[\varphi] Q` and
+a class function {lean}`f` on {lean}`S` descending on the chosen roots over {lean}`σ` to {lean}`f₀`,
+the induced class function {lean}`S.indClassFunction f` descends on the coset of {lean}`σ` to
+$`\operatorname{indClassFunction}(H \cap N^{\sigma}, f_0)`. -/
 theorem indClassFunction_eq [Finite N] (h : φ.IsTwistedRoot σ ρ)
     {H : Subgroup N} {S : Subgroup (N ⋊[φ] Q)} [S.FiniteIndex]
     (hS : ∀ g : N ⋊[φ] Q, g ∈ S ↔ g.left ∈ H)

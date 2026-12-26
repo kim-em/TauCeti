@@ -8,39 +8,47 @@ module
 public import TauCeti.RepresentationTheory.KLR.Concatenation.Basic
 public import TauCeti.RepresentationTheory.KLR.Spanning
 public import TauCeti.GroupTheory.Perm.Parabolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shuffle crossings span the quiver Hecke algebra over a concatenation
 
-Let `ι : Rₙ ⊗ Rₘ → Rₙ₊ₘ` be the concatenation map of finite-colour quiver Hecke algebras
-(`TauCeti.KLR.QuiverHeckeAlgebra.concat`). The minimal left coset representatives of the
-parabolic subgroup `Sₙ × Sₘ` of `Sₙ₊ₘ` are the `(n, m)`-shuffles `u`, the permutations increasing
-on `{0, …, n - 1}` and on `{n, …, n + m - 1}` (`TauCeti.isMinimalCosetRep_blockParabolicSet_iff`).
-Fix a reduced expression `û` of each shuffle `u`. This file proves that
+Let $`\iota : R_n \otimes R_m \to R_{n+m}` be the concatenation map of finite-colour quiver Hecke
+algebras ({name}`TauCeti.KLR.QuiverHeckeAlgebra.concat`). The minimal left coset representatives of
+the parabolic subgroup $`S_n \times S_m` of $`S_{n+m}` are the $`(n, m)`-shuffles $`u`, the
+permutations increasing on $`\{0, \ldots, n - 1\}` and on $`\{n, \ldots, n + m - 1\}`
+({name}`TauCeti.isMinimalCosetRep_blockParabolicSet_iff`). Fix a reduced expression
+{forward_lean}`û` of each shuffle $`u`. This file proves that
 
-`Rₙ₊ₘ = ∑_u ψ_û ι(Rₙ ⊗ Rₘ)`,
+$`R_{n+m} = \sum_u \psi_{\hat{u}} \iota(R_n \otimes R_m)`,
 
-so `Rₙ₊ₘ` is generated as a right `Rₙ ⊗ Rₘ`-module through `ι` by the elements `ψ_û`, one for
-each of the `binom(n + m, n)` shuffles (`TauCeti.KLR.QuiverHeckeAlgebra.span_psi_mul_concat_eq_top`
-and `TauCeti.KLR.QuiverHeckeAlgebra.exists_sum_psi_mul_concat_eq`). Since `ι` is multiplicative,
-multiplying on the right by the idempotent `e(ν, ν′) = ι(e_ν ⊗ e_ν′)` of a pair of content blocks
-shows that the `ψ_û e(ν, ν′)` generate `R(ν + ν′)e(ν, ν′)` as a right `R(ν) ⊗ R(ν′)`-module. These
-are the generators of the basis of `R(ν + ν′)e(ν, ν′)` over `R(ν) ⊗ R(ν′)` (Khovanov–Lauda,
-Proposition 2.16); their independence needs the basis theorem. The cyclotomic version is
-`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.span_psi_mul_concat_eq_top`.
+so $`R_{n+m}` is generated as a right $`R_n \otimes R_m`-module through $`\iota` by the elements
+$`\psi_{\hat{u}}`, one for each of the $`\operatorname{binom}(n + m, n)` shuffles
+({forward}`TauCeti.KLR.QuiverHeckeAlgebra.span_psi_mul_concat_eq_top` and
+{forward}`TauCeti.KLR.QuiverHeckeAlgebra.exists_sum_psi_mul_concat_eq`). Since $`\iota` is
+multiplicative, multiplying on the right by the idempotent
+$`e(\nu, \nu') = \iota(e_{\nu} \otimes e_{\nu}')` of a pair of content blocks shows that the
+$`\psi_{\hat{u}} e(\nu, \nu')` generate $`R(\nu + \nu')e(\nu, \nu')` as a right
+$`R(\nu) \otimes R(\nu')`-module. These are the generators of the basis of
+$`R(\nu + \nu')e(\nu, \nu')` over $`R(\nu) \otimes R(\nu')` (Khovanov–Lauda, Proposition 2.16);
+their independence needs the basis theorem. The cyclotomic version is
+{name (scope := "TauCeti.RepresentationTheory.KLR.Cyclotomic.Concatenation.Spanning")}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.span_psi_mul_concat_eq_top`.
 
 ## Implementation notes
 
 The proof applies straightening
-(`TauCeti.KLR.QuiverHeckeAlgebra.span_psi_mul_monomial_mul_e_eq_top`) to the reduced
-expressions `û v̂` of the permutations `w = uv` with `u` a shuffle and `v ∈ Sₙ × Sₘ`, where `v̂`
-uses only the crossings inside the two blocks. Lengths add along this factorization
-(`CoxeterSystem.length_mul_of_isMinimalCosetRep`), so `û v̂` is reduced, and `ψ_v̂ y^a e(i)` lies
-in the image of `ι`. Only the presentation is used.
+({name}`TauCeti.KLR.QuiverHeckeAlgebra.span_psi_mul_monomial_mul_e_eq_top`) to the reduced
+expressions $`\hat{u} \hat{v}` of the permutations $`w = uv` with $`u` a shuffle and
+$`v \in S_n \times S_m`, where $`\hat{v}` uses only the crossings inside the two blocks. Lengths add
+along this factorization ({name}`CoxeterSystem.length_mul_of_isMinimalCosetRep`), so
+$`\hat{u} \hat{v}` is reduced, and $`\psi_{\hat{v}} y^a e(i)` lies in the image of $`\iota`. Only
+the presentation is used.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   Proposition 2.16.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4.
@@ -93,9 +101,10 @@ theorem diagonal_mem_range_concat (f : (Fin (n + m) → I) → k) :
   rw [diagonal_def]
   exact sum_mem fun i _ ↦ Subalgebra.smul_mem _ (e_mem_range_concat i) _
 
-/-- **Shuffle crossings span over the concatenation.** For any choice of reduced expressions `ω u`
-of the `(n, m)`-shuffles `u`, the minimal left coset representatives of `Sₙ × Sₘ` in `Sₙ₊ₘ`, the
-elements `ψ_(ω u) ι(x)`, `x ∈ Rₙ ⊗ Rₘ`, span `Rₙ₊ₘ` over the coefficient ring. -/
+/-- *Shuffle crossings span over the concatenation.* For any choice of reduced expressions
+$`\omega u` of the $`(n, m)`-shuffles $`u`, the minimal left coset representatives of
+$`S_n \times S_m` in $`S_{n+m}`, the elements $`\psi_{\omega u} \iota(x)`, $`x \in R_n \otimes R_m`,
+span $`R_{n+m}` over the coefficient ring. -/
 theorem span_psi_mul_concat_eq_top (ω : Equiv.Perm (Fin (n + m)) → List (Fin (n + m - 1)))
     (hω : ∀ u, (permCoxeterSystem (n + m)).IsMinimalCosetRep (blockParabolicSet n m) u →
       (permCoxeterSystem (n + m)).IsReduced (ω u))
@@ -138,9 +147,9 @@ theorem span_psi_mul_concat_eq_top (ω : Equiv.Perm (Fin (n + m)) → List (Fin 
   simp only [Ω, List.map_append, List.prod_append, hx, mul_assoc]
 
 open scoped Classical in
-/-- **`Rₙ₊ₘ` is generated over `Rₙ ⊗ Rₘ` by the shuffle crossings.** For any choice of reduced
-expressions `ω u` of the `(n, m)`-shuffles `u`, every element of `Rₙ₊ₘ` is a sum
-`∑_u ψ_(ω u) ι(x_u)` with `x_u ∈ Rₙ ⊗ Rₘ`. -/
+/-- *$`R_{n+m}` is generated over $`R_n \otimes R_m` by the shuffle crossings.* For any choice of
+reduced expressions $`\omega u` of the $`(n, m)`-shuffles $`u`, every element of $`R_{n+m}` is a sum
+$`\sum_u \psi_{\omega u} \iota(x_u)` with $`x_u \in R_n \otimes R_m`. -/
 theorem exists_sum_psi_mul_concat_eq (ω : Equiv.Perm (Fin (n + m)) → List (Fin (n + m - 1)))
     (hω : ∀ u, (permCoxeterSystem (n + m)).IsMinimalCosetRep (blockParabolicSet n m) u →
       (permCoxeterSystem (n + m)).IsReduced (ω u))

@@ -12,97 +12,106 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.Separating
 public import TauCeti.RepresentationTheory.InvariantForm.Hermitian
 public import TauCeti.RepresentationTheory.QuaternionicStructure
 public import TauCeti.RepresentationTheory.RealForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structure maps and invariant bilinear forms, against a fixed invariant Hermitian form
 
-An invariant *bilinear* form on an irreducible complex representation is strictly weaker than a
-structure map.  Together with a positive definite invariant *Hermitian* form `H`, however, it
-produces one: this file builds a conjugate-linear equivariant map of `V` out of the two forms, and
-goes back again, so that against a fixed `H` one exists exactly when the other does.
+An invariant _bilinear_ form on an irreducible complex representation is strictly weaker than a
+structure map.  Together with a positive definite invariant _Hermitian_ form $`H`, however, it
+produces one: this file builds a conjugate-linear equivariant map of $`V` out of the two forms, and
+goes back again, so that against a fixed $`H` one exists exactly when the other does.
 
-Which structure map comes out is decided by the **flip rule** of the bilinear form.  Writing
-`B x y = ε * B y x` -- with `ε = 1` for a symmetric form and `ε = -1` for an alternating one -- the
-map `J` produced squares to `ε`:
+Which structure map comes out is decided by the *flip rule* of the bilinear form. Writing
+$`B(x, y) = \varepsilon \cdot B(y, x)` -- with $`\varepsilon = 1` for a symmetric form and
+$`\varepsilon = -1` for an alternating one -- the map $`J` produced squares to $`\varepsilon`:
 
-* a symmetric `B` gives a conjugate-linear involution, a `Representation.IsRealStructure`,
+* a symmetric $`B` gives a conjugate-linear involution, a {name}`Representation.IsRealStructure`,
   whose real points are a real form;
-* an alternating `B` gives a conjugate-linear `J` with `J (J x) = -x`, a
-  `Representation.IsQuaternionicStructure`, whose fixed points are only `0`.
+* an alternating $`B` gives a conjugate-linear $`J` with $`J(J(x)) = -x`, a
+  {name}`Representation.IsQuaternionicStructure`, whose fixed points are only $`0`.
 
-Both cases are proved once here, for a real sign `ε` with `ε * ε = 1`, and specialized twice.
+Both cases are proved once here, for a real sign $`\varepsilon` with
+$`\varepsilon \cdot \varepsilon = 1`, and specialized twice.
 
-Comparing the two forms produces a conjugate-linear map `J` of `V` determined by
-`H (J x) y = B x y`.  It exists because `H`, read as a map `V → V*`, is injective by definiteness
-and hence bijective -- as an `ℝ`-linear map between two spaces of the same finite real dimension --
-so it can be inverted on the `ℂ`-linear map `x ↦ B x`.  Invariance of both forms makes `J` commute
-with the action, so `J ∘ J` is a `ℂ`-linear self-intertwiner, and Schur's lemma over the
-algebraically closed `ℂ` forces `J ∘ J = c • id`.  The flip rule of `B` and the Hermitian symmetry
-of `H` then evaluate `c`:
+Comparing the two forms produces a conjugate-linear map $`J` of $`V` determined by
+$`H(J(x), y) = B(x, y)`. It exists because $`H`, read as a map $`V \to V^*`, is injective by
+definiteness and hence bijective -- as an $`\mathbb{R}`-linear map between two spaces of the same
+finite real dimension -- so it can be inverted on the $`\mathbb{C}`-linear map $`x \mapsto B x`.
+Invariance of both forms makes $`J` commute with the action, so $`J \circ J` is a
+$`\mathbb{C}`-linear self-intertwiner, and Schur's lemma over the algebraically closed $`\mathbb{C}`
+forces $`J \circ J = c \cdot id`. The flip rule of $`B` and the Hermitian symmetry of $`H` then
+evaluate $`c`:
 
-`H (J x) (J x) = B x (J x) = ε * B (J x) x = ε * H (J (J x)) x = ε * conj c * H x x`,
+$`H(J(x), J(x)) = B(x, J(x)) = \varepsilon \cdot B(J(x), x) = \varepsilon \cdot H(J(J(x)), x) = \varepsilon \cdot \operatorname{conj}(c) \cdot H(x, x)`,
 
-so `ε * c` is the ratio of two positive reals.  Rescaling `J` by the inverse square root of that
-ratio -- a *real* scalar, so conjugate-linearity survives -- makes `J ∘ J` equal to `ε`: a real
-structure when `ε = 1`, a quaternionic one when `ε = -1`.
+so $`\varepsilon \cdot c` is the ratio of two positive reals. Rescaling $`J` by the inverse square
+root of that ratio -- a _real_ scalar, so conjugate-linearity survives -- makes $`J \circ J` equal
+to $`\varepsilon`: a real structure when $`\varepsilon = 1`, a quaternionic one when
+$`\varepsilon = -1`.
 
 Only the two forms are needed, so nothing here asks for a finite group -- nor even for a group,
 since a definite invariant Hermitian form on a finite-dimensional space already makes each action
-map bijective, which is all the equivariance argument would use an inverse for.  Producing the
+map bijective, which is all the equivariance argument would use an inverse for. Producing the
 invariant Hermitian form is where finiteness enters, in
-`TauCeti/RepresentationTheory/InvariantForm/Hermitian.lean`, and the Frobenius-Schur criteria this
-feeds are in `TauCeti/RepresentationTheory/CharacterTable/FrobeniusSchur/Realizability.lean` and
-`TauCeti/RepresentationTheory/Compact/FrobeniusSchur/StructureMap.lean`.
+{module}`TauCeti.RepresentationTheory.InvariantForm.Hermitian`, and the Frobenius-Schur criteria
+this feeds are in
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Realizability` and
+{module -checked}`TauCeti.RepresentationTheory.Compact.FrobeniusSchur.StructureMap`.
 
-The **converse** passage, from a structure map `K` back to an invariant bilinear form, is the
-second half of the file, and it needs neither irreducibility nor finite dimensionality.  The naive
-guess `B x y = H (K x) y` is bilinear, invariant and nondegenerate for free, but it obeys a flip
-rule only if `H` is compatible with `K` in the sense `H (K x) (K y) = conj (H x y)`, which an
-arbitrary invariant `H` need not be.  Replacing `H` by the **balanced** form
-`LinearMap.balance H K x y = H x y + conj (H (K x) (K y))` of
-`TauCeti/LinearAlgebra/SesquilinearForm/Balance.lean` -- still invariant, Hermitian and positive
-definite, since `K` is bijective -- makes it compatible, and then `B x y = H (K x) y` flips by the
-sign that `K ∘ K` carries: symmetric for a real structure, alternating for a quaternionic one.
-Against a fixed `H` the two directions assemble into the existence criteria
-`Representation.exists_isRealStructure_iff` and
-`Representation.exists_isQuaternionicStructure_iff`, which are what turn the Frobenius-Schur values
-`1` and `-1` into structure maps whenever a positive definite invariant Hermitian form is
-available -- by Haar averaging for a compact group as much as by summation for a finite one.
+The *converse* passage, from a structure map $`K` back to an invariant bilinear form, is the second
+half of the file, and it needs neither irreducibility nor finite dimensionality. The naive guess
+$`B(x, y) = H(K(x), y)` is bilinear, invariant and nondegenerate for free, but it obeys a flip rule
+only if $`H` is compatible with $`K` in the sense $`H(K(x), K(y)) = \operatorname{conj}(H(x, y))`,
+which an arbitrary invariant $`H` need not be. Replacing $`H` by the *balanced* form
+{name}`LinearMap.balance`, given by
+$`(x, y) \mapsto H(x, y) + \operatorname{conj}(H(K(x), K(y)))`, of
+{module}`TauCeti.LinearAlgebra.SesquilinearForm.Balance` -- still invariant, Hermitian and positive
+definite, since $`K` is bijective -- makes it compatible, and then $`B(x, y) = H(K(x), y)` flips by
+the sign that $`K \circ K` carries: symmetric for a real structure, alternating for a quaternionic
+one. Against a fixed $`H` the two directions assemble into the existence criteria
+{forward}`Representation.exists_isRealStructure_iff` and
+{forward}`Representation.exists_isQuaternionicStructure_iff`, which are what turn the
+Frobenius-Schur values $`1` and $`-1` into structure maps whenever a positive definite invariant
+Hermitian form is available -- by Haar averaging for a compact group as much as by summation for a
+finite one.
 
 ## Main results
 
-* `Representation.exists_isRealStructure_of_isInvariantForm_of_isInvariantSesqForm`: **an
+* {forward}`Representation.exists_isRealStructure_of_isInvariantForm_of_isInvariantSesqForm`: *an
   irreducible representation carrying a nondegenerate invariant symmetric form and a nonnegative
-  invariant Hermitian form that is definite off the origin has a real structure.**
-* `Representation.exists_isQuaternionicStructure_of_isInvariantForm_of_isInvariantSesqForm`: **the
-  same with an alternating form in place of a symmetric one produces a quaternionic structure.**
-* `Representation.exists_isInvariantForm_isSymm_nondegenerate_of_isRealStructure`: **a real
+  invariant Hermitian form that is definite off the origin has a real structure.*
+* {forward}`Representation.exists_isQuaternionicStructure_of_isInvariantForm_of_isInvariantSesqForm`:
+  *the same with an alternating form in place of a symmetric one produces a quaternionic structure.*
+* {forward}`Representation.exists_isInvariantForm_isSymm_nondegenerate_of_isRealStructure`: *a real
   structure, together with a positive definite invariant Hermitian form, produces a nondegenerate
-  invariant symmetric form.**
-* `Representation.exists_isInvariantForm_isAlt_nondegenerate_of_isQuaternionicStructure`: **a
-  quaternionic structure produces a nondegenerate invariant alternating form the same way.**
-* `Representation.isInvariantSesqForm_balance`: **balancing an invariant sesquilinear form
-  against an equivariant map leaves it invariant**, which is what makes the balanced form of
-  `TauCeti/LinearAlgebra/SesquilinearForm/Balance.lean` usable on a representation.
-* `Representation.exists_isRealStructure_iff` and
-  `Representation.exists_isQuaternionicStructure_iff`: against a positive definite invariant
-  Hermitian form, an irreducible finite-dimensional representation has a real, respectively a
-  quaternionic, structure exactly when it carries a nondegenerate invariant symmetric,
-  respectively alternating, form.
+  invariant symmetric form.*
+* {forward}`Representation.exists_isInvariantForm_isAlt_nondegenerate_of_isQuaternionicStructure`:
+  *a quaternionic structure produces a nondegenerate invariant alternating form the same way.*
+* {forward}`Representation.isInvariantSesqForm_balance`: *balancing an invariant sesquilinear form
+  against an equivariant map leaves it invariant*, which is what makes the balanced form of
+  {module}`TauCeti.LinearAlgebra.SesquilinearForm.Balance` usable on a representation.
+* {forward}`Representation.exists_isRealStructure_iff` and
+  {forward}`Representation.exists_isQuaternionicStructure_iff`: against a positive definite
+  invariant Hermitian form, an irreducible finite-dimensional representation has a real,
+  respectively a quaternionic, structure exactly when it carries a nondegenerate invariant
+  symmetric, respectively alternating, form.
 
 ## Implementation notes
 
 The two structure-map predicates are defined away from this file, so that stating one costs none of
-the machinery used to produce it: `Representation.IsRealStructure` in
-`TauCeti/RepresentationTheory/RealForm.lean`, beside the real-form theory that consumes it, and
-`Representation.IsQuaternionicStructure` in
-`TauCeti/RepresentationTheory/QuaternionicStructure.lean`, on its own -- nothing of that real-form
-theory attaches to it, since the fixed points of a `J` with `J (J v) = -v` are `0`.
+the machinery used to produce it: {name}`Representation.IsRealStructure` in
+{module}`TauCeti.RepresentationTheory.RealForm`, beside the real-form theory that consumes it, and
+{name}`Representation.IsQuaternionicStructure` in
+{module}`TauCeti.RepresentationTheory.QuaternionicStructure`, on its own -- nothing of that
+real-form theory attaches to it, since the fixed points of a $`J` with $`J(J(v)) = -v` are $`0`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2.
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2.
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter II, §6.
 -/
 
@@ -127,8 +136,8 @@ section Inverting
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-/-- A sesquilinear form read as an `ℝ`-linear map to the complex dual.  The conjugation on the
-scalars is the identity on the reals, so only the real structure survives the bundling; that is
+/-- A sesquilinear form read as an $`\mathbb{R}`-linear map to the complex dual. The conjugation on
+the scalars is the identity on the reals, so only the real structure survives the bundling; that is
 enough for the dimension count, which is all this map is used for. -/
 private noncomputable def sesqToDualReal (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) : V →ₗ[ℝ] Dual ℂ V where
   toFun := H
@@ -143,8 +152,8 @@ private theorem sesqToDualReal_apply (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) (x
 variable [FiniteDimensional ℂ V]
 
 /-- A positive definite sesquilinear form on a finite-dimensional complex space is a bijection onto
-the complex dual: definiteness makes it injective, and `V` and `V*` have the same finite dimension
-over `ℝ`, having the same finite dimension over `ℂ`. -/
+the complex dual: definiteness makes it injective, and {lean}`V` and $`V^*` have the same finite
+dimension over $`\mathbb{R}`, having the same finite dimension over $`\mathbb{C}`. -/
 private theorem sesqToDualReal_bijective (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ)
     (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) : Function.Bijective (sesqToDualReal H) := by
   have hfinV : FiniteDimensional ℝ V := Module.Finite.trans ℂ V
@@ -160,8 +169,8 @@ private theorem sesqToDualReal_bijective (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ
   rw [← Module.finrank_mul_finrank ℝ ℂ V, ← Module.finrank_mul_finrank ℝ ℂ (Dual ℂ V),
     Subspace.dual_finrank_eq]
 
-/-- A positive definite sesquilinear form on a finite-dimensional complex space, as an `ℝ`-linear
-equivalence onto the complex dual. -/
+/-- A positive definite sesquilinear form on a finite-dimensional complex space, as an
+$`\mathbb{R}`-linear equivalence onto the complex dual. -/
 private noncomputable def sesqEquivDual (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ)
     (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) : V ≃ₗ[ℝ] Dual ℂ V :=
   LinearEquiv.ofBijective (sesqToDualReal H) (sesqToDualReal_bijective H hdef)
@@ -178,9 +187,9 @@ private theorem sesq_apply_symm_apply (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ)
 
 /-! ### The conjugate-linear map comparing the two forms -/
 
-/-- The conjugate-linear map `J` comparing a bilinear form `B` with a positive definite
-sesquilinear form `H`, characterized by `H (J x) y = B x y`.  It is conjugate-linear because `H`
-carries a conjugation in its first argument while `B` carries none. -/
+/-- The conjugate-linear map $`J` comparing a bilinear form {lean}`B` with a positive definite
+sesquilinear form {lean}`H`, characterized by $`H(J(x), y) = B(x, y)`. It is conjugate-linear
+because {lean}`H` carries a conjugation in its first argument while {lean}`B` carries none. -/
 private noncomputable def compareForms (B : BilinForm ℂ V) (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ)
     (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) : V →ₛₗ[starRingEnd ℂ] V where
   toFun x := (sesqEquivDual H hdef).symm (B x)
@@ -203,8 +212,8 @@ private theorem sesq_compareForms (B : BilinForm ℂ V) (H : V →ₗ⋆[ℂ] V 
     H (compareForms B H hdef x) y = B x y := by
   rw [compareForms_apply, sesq_apply_symm_apply]
 
-/-- The comparison map is injective when `B` is nondegenerate: a vector it kills is
-`B`-orthogonal to everything. -/
+/-- The comparison map is injective when {lean}`B` is nondegenerate: a vector it kills is
+{lean}`B`-orthogonal to everything. -/
 private theorem compareForms_ne_zero {B : BilinForm ℂ V} {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
     (hBnd : B.Nondegenerate) (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) {x : V} (hx : x ≠ 0) :
     compareForms B H hdef x ≠ 0 := by
@@ -212,8 +221,8 @@ private theorem compareForms_ne_zero {B : BilinForm ℂ V} {H : V →ₗ⋆[ℂ]
   refine hx (hBnd.1 x fun y => ?_)
   rw [← sesq_compareForms B H hdef x y, hzero, map_zero, LinearMap.zero_apply]
 
-/-- The square of the comparison map is `ℂ`-linear: the two conjugations cancel, which is what
-composing two `starRingEnd ℂ`-semilinear maps records. -/
+/-- The square of the comparison map is $`\mathbb{C}`-linear: the two conjugations cancel, which is
+what composing two {lean}`starRingEnd ℂ`-semilinear maps records. -/
 private noncomputable def compareFormsSq (B : BilinForm ℂ V) (H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ)
     (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) : V →ₗ[ℂ] V :=
   (compareForms B H hdef).comp (compareForms B H hdef)
@@ -233,7 +242,7 @@ variable {G V : Type*} [Monoid G] [AddCommGroup V] [Module ℂ V] {ρ : Represen
 
 /-- The comparison map of two invariant forms commutes with the action: both sides pair identically
 against every vector, and a positive definite form separates vectors.  The second argument is
-written as `ρ g z`, which is no loss because the action is surjective. -/
+written as $`\rho g z`, which is no loss because the action is surjective. -/
 private theorem compareForms_apply_rep (hBinv : IsInvariantForm ρ B)
     (hHinv : IsInvariantSesqForm ρ H) (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) (g : G) (x : V) :
     compareForms B H hdef (ρ g x) = ρ g (compareForms B H hdef x) := by
@@ -248,9 +257,9 @@ private theorem compareForms_apply_rep (hBinv : IsInvariantForm ρ B)
 
 variable [ρ.IsIrreducible]
 
-/-- **Schur's lemma applied to the square of the comparison map.**  It is a `ℂ`-linear
-self-intertwiner of an irreducible representation over the algebraically closed `ℂ`, hence a
-scalar. -/
+/-- *Schur's lemma applied to the square of the comparison map.* It is a $`\mathbb{C}`-linear
+self-intertwiner of an irreducible representation over the algebraically closed $`\mathbb{C}`, hence
+a scalar. -/
 private theorem exists_compareFormsSq_eq_smul (hBinv : IsInvariantForm ρ B)
     (hHinv : IsInvariantSesqForm ρ H) (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) :
     ∃ c : ℂ, ∀ x : V, compareFormsSq B H hdef x = c • x := by
@@ -264,14 +273,14 @@ private theorem exists_compareFormsSq_eq_smul (hBinv : IsInvariantForm ρ B)
   refine ⟨c, fun x => ?_⟩
   simpa using (congrArg (fun f : Representation.IntertwiningMap ρ ρ => f x) hc).symm
 
-/-- **The Schur scalar of the squared comparison map is the flip sign times a positive real.**
-The flip rule `B x y = ε * B y x` and Hermitian symmetry of `H` turn `H (J x) (J x)` into
-`ε * conj c` times `H x x`, and both self-pairings are positive because `H` is nonnegative and
-definite off the origin and `J` is injective; `ε * ε = 1` then reads `c` off as `ε` times their
-ratio.
+/-- *The Schur scalar of the squared comparison map is the flip sign times a positive real.* The
+flip rule $`B(x, y) = \varepsilon \cdot B(y, x)` and Hermitian symmetry of {lean}`H` turn
+$`H(J(x), J(x))` into $`\varepsilon \cdot \operatorname{conj}(c)` times $`H(x, x)`, and both
+self-pairings are positive because {lean}`H` is nonnegative and definite off the origin and $`J` is
+injective; $`\varepsilon \cdot \varepsilon = 1` then reads $`c` off as {lean}`ε` times their ratio.
 
-The two cases used below are a symmetric `B`, where `ε = 1`, and an alternating one, where
-`ε = -1`. -/
+The two cases used below are a symmetric {lean}`B`, where $`\varepsilon = 1`, and an alternating
+one, where $`\varepsilon = -1`. -/
 private theorem exists_compareFormsSq_eq_sign_smul {ε : ℝ} (hε : ε * ε = 1)
     (hBinv : IsInvariantForm ρ B) (hflip : ∀ x y : V, B x y = (ε : ℂ) * B y x)
     (hBnd : B.Nondegenerate) (hHinv : IsInvariantSesqForm ρ H) (hHnonneg : H.IsNonneg)
@@ -330,11 +339,11 @@ section StructureMap
 variable {G V : Type*} [Monoid G] [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ G V}
   [FiniteDimensional ℂ V] [ρ.IsIrreducible]
 
-/-- **An invariant bilinear form obeying a flip rule, together with an invariant Hermitian form,
-produces a conjugate-linear equivariant map squaring to the flip sign.**  The comparison map `J` of
-the two forms commutes with the action, and its square is `ε` times a positive real scalar by
-Schur's lemma; rescaling `J` by the inverse square root of that scalar -- a real scalar, so
-conjugate-linearity is untouched -- leaves the square equal to `ε`. -/
+/-- *An invariant bilinear form obeying a flip rule, together with an invariant Hermitian form,
+produces a conjugate-linear equivariant map squaring to the flip sign.*  The comparison map $`J` of
+the two forms commutes with the action, and its square is {lean}`ε` times a positive real scalar by
+Schur's lemma; rescaling $`J` by the inverse square root of that scalar -- a real scalar, so
+conjugate-linearity is untouched -- leaves the square equal to {lean}`ε`. -/
 private theorem exists_conjLinear_sq_eq_sign_smul {B : BilinForm ℂ V} {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
     {ε : ℝ} (hε : ε * ε = 1) (hBinv : IsInvariantForm ρ B)
     (hflip : ∀ x y : V, B x y = (ε : ℂ) * B y x) (hBnd : B.Nondegenerate)
@@ -359,9 +368,9 @@ private theorem exists_conjLinear_sq_eq_sign_smul {B : BilinForm ℂ V} {H : V �
     rw [ht x, smul_smul, hsq]
   · simp only [LinearMap.smul_apply, compareForms_apply_rep hBinv hHinv hdef, map_smul]
 
-/-- **An invariant symmetric form and an invariant Hermitian form produce a real structure.**  This
-is the flip sign `ε = 1` of the construction: the rescaled comparison map of the two forms is a
-conjugate-linear involution commuting with the action. -/
+/-- *An invariant symmetric form and an invariant Hermitian form produce a real structure.* This is
+the flip sign $`\varepsilon = 1` of the construction: the rescaled comparison map of the two forms
+is a conjugate-linear involution commuting with the action. -/
 theorem exists_isRealStructure_of_isInvariantForm_of_isInvariantSesqForm {B : BilinForm ℂ V}
     {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} (hBinv : IsInvariantForm ρ B) (hBsymm : B.IsSymm)
     (hBnd : B.Nondegenerate) (hHinv : IsInvariantSesqForm ρ H) (hHnonneg : H.IsNonneg)
@@ -371,10 +380,10 @@ theorem exists_isRealStructure_of_isInvariantForm_of_isInvariantSesqForm {B : Bi
     (fun x y => by rw [Complex.ofReal_one, one_mul]; exact hBsymm.eq x y) hBnd hHinv hHnonneg hdef
   exact ⟨K, fun x => by simpa using hKsq x, hKint⟩
 
-/-- **An invariant alternating form and an invariant Hermitian form produce a quaternionic
-structure.**  This is the flip sign `ε = -1` of the same construction, the only change being that
-the Schur scalar of the squared comparison map comes out negative, so that rescaling leaves a
-conjugate-linear `J` with `J (J x) = -x` rather than an involution. -/
+/-- *An invariant alternating form and an invariant Hermitian form produce a quaternionic
+structure.* This is the flip sign $`\varepsilon = -1` of the same construction, the only change
+being that the Schur scalar of the squared comparison map comes out negative, so that rescaling
+leaves a conjugate-linear $`J` with $`J(J(x)) = -x` rather than an involution. -/
 theorem exists_isQuaternionicStructure_of_isInvariantForm_of_isInvariantSesqForm
     {B : BilinForm ℂ V} {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} (hBinv : IsInvariantForm ρ B) (hBalt : B.IsAlt)
     (hBnd : B.Nondegenerate) (hHinv : IsInvariantSesqForm ρ H) (hHnonneg : H.IsNonneg)
@@ -395,9 +404,9 @@ section OfStructureMap
 
 variable {G V : Type*} [Monoid G] [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ G V}
 
-/-- **The balanced form of an invariant sesquilinear form against an equivariant map is
-invariant.**  Both summands of `LinearMap.balance H K` are, the second because `K` commutes with
-the action.  This is the only interaction between balancing and invariance that the passage from a
+/-- *The balanced form of an invariant sesquilinear form against an equivariant map is invariant.*
+Both summands of {lean}`LinearMap.balance H K` are, the second because {lean}`K` commutes with the
+action. This is the only interaction between balancing and invariance that the passage from a
 structure map to an invariant bilinear form uses. -/
 theorem isInvariantSesqForm_balance {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
     {K : V →ₛₗ[starRingEnd ℂ] V} (hHinv : IsInvariantSesqForm ρ H)
@@ -405,12 +414,13 @@ theorem isInvariantSesqForm_balance {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
   isInvariantSesqForm_iff.mpr fun g x y => by
     rw [balance_apply, balance_apply, hHinv.apply g x y, hK g x, hK g y, hHinv.apply g (K x) (K y)]
 
-/-- **A structure map produces a nondegenerate invariant bilinear form flipping by the sign of its
-square.**  Balancing the given invariant Hermitian form `H` against the structure map `K` makes it
-satisfy `H (K x) (K y) = conj (H x y)`, and then `B x y = H (K x) y` is a bilinear form -- the two
-conjugations, one from `K` and one from the first argument of `H`, cancel -- which is invariant
-because both `H` and `K` are, obeys the flip rule `B x y = ε * B y x` by that compatibility, and is
-nondegenerate because `H` is definite and `K` is injective.
+/-- *A structure map produces a nondegenerate invariant bilinear form flipping by the sign of its
+square.* Balancing the given invariant Hermitian form {lean}`H` against the structure map {lean}`K`
+makes it satisfy $`H(K(x), K(y)) = \operatorname{conj}(H(x, y))`, and then $`B(x, y) = H(K(x), y)`
+is a bilinear form -- the two conjugations, one from {lean}`K` and one from the first argument of
+{lean}`H`, cancel -- which is invariant because both {lean}`H` and {lean}`K` are, obeys the flip
+rule $`B(x, y) = \varepsilon \cdot B(y, x)` by that compatibility, and is nondegenerate because
+{lean}`H` is definite and {lean}`K` is injective.
 
 Neither irreducibility nor finite dimensionality is used: this is the elementary direction of the
 correspondence. -/
@@ -468,9 +478,9 @@ private theorem exists_isInvariantForm_flip_of_sq_eq_smul {H : V →ₗ⋆[ℂ] 
       smul_eq_mul, mul_eq_zero] at h
     exact h.resolve_left hεne
 
-/-- **A real structure, together with a positive definite invariant Hermitian form, produces a
-nondegenerate invariant symmetric form.**  Here the invariant form `H` is nonnegative and nonzero
-off the origin. -/
+/-- *A real structure, together with a positive definite invariant Hermitian form, produces a
+nondegenerate invariant symmetric form.* Here the invariant form {lean}`H` is nonnegative and
+nonzero off the origin. -/
 theorem exists_isInvariantForm_isSymm_nondegenerate_of_isRealStructure
     {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} {K : V →ₛₗ[starRingEnd ℂ] V} (hK : IsRealStructure ρ K)
     (hHinv : IsInvariantSesqForm ρ H) (hHnonneg : H.IsNonneg)
@@ -480,9 +490,9 @@ theorem exists_isInvariantForm_isSymm_nondegenerate_of_isRealStructure
     (fun x => by simpa using hK.involutive x) hK.isIntertwining hHinv hHnonneg hdef
   exact ⟨B, hBinv, ⟨fun x y => by simpa using hflip x y⟩, hBnd⟩
 
-/-- **A quaternionic structure, together with a positive definite invariant Hermitian form,
-produces a nondegenerate invariant alternating form.**  Here the invariant form `H` is nonnegative
-and nonzero off the origin. -/
+/-- *A quaternionic structure, together with a positive definite invariant Hermitian form, produces
+a nondegenerate invariant alternating form.* Here the invariant form {lean}`H` is nonnegative and
+nonzero off the origin. -/
 theorem exists_isInvariantForm_isAlt_nondegenerate_of_isQuaternionicStructure
     {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} {J : V →ₛₗ[starRingEnd ℂ] V} (hJ : IsQuaternionicStructure ρ J)
     (hHinv : IsInvariantSesqForm ρ H) (hHnonneg : H.IsNonneg)
@@ -505,11 +515,11 @@ section Equivalence
 variable {G V : Type*} [Monoid G] [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ G V}
   [FiniteDimensional ℂ V] [ρ.IsIrreducible]
 
-/-- **Against a positive definite invariant Hermitian form, a real structure exists exactly when a
-nondegenerate invariant symmetric form does.**  Both directions are proved above; the Hermitian
+/-- *Against a positive definite invariant Hermitian form, a real structure exists exactly when a
+nondegenerate invariant symmetric form does.*  Both directions are proved above; the Hermitian
 form is the fixed background datum, supplied by summation over a finite group or by Haar averaging
 over a compact one.  This is an equivalence of the two existence statements, not of the two data:
-each direction produces *some* witness from a given one, and no inverse pair of constructions is
+each direction produces _some_ witness from a given one, and no inverse pair of constructions is
 claimed. -/
 theorem exists_isRealStructure_iff {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} (hHinv : IsInvariantSesqForm ρ H)
     (hHnonneg : H.IsNonneg) (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) :
@@ -521,10 +531,10 @@ theorem exists_isRealStructure_iff {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} (hHi
       exists_isRealStructure_of_isInvariantForm_of_isInvariantSesqForm hBinv hBsymm hBnd hHinv
         hHnonneg hdef⟩
 
-/-- **Against a positive definite invariant Hermitian form, a quaternionic structure exists exactly
-when a nondegenerate invariant alternating form does.**  This is the value `-1` of the
-Frobenius-Schur trichotomy, `Representation.exists_isRealStructure_iff` being the value `1`; the
-remaining value `0` is the case where no invariant bilinear form of either kind exists. -/
+/-- *Against a positive definite invariant Hermitian form, a quaternionic structure exists exactly
+when a nondegenerate invariant alternating form does.* This is the value $`-1` of the
+Frobenius-Schur trichotomy, {name}`Representation.exists_isRealStructure_iff` being the value $`1`;
+the remaining value $`0` is the case where no invariant bilinear form of either kind exists. -/
 theorem exists_isQuaternionicStructure_iff {H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
     (hHinv : IsInvariantSesqForm ρ H) (hHnonneg : H.IsNonneg)
     (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) :

@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.Induction.VirtualCharacter
 import Mathlib.GroupTheory.IndexNormal
 
+set_option doc.verso true
+
 /-!
 # Pairing with induction from a normal subgroup
 
-For a normal subgroup `N`, the restriction of an induced class function pairs with a class
-function on `N` as a sum over the cosets. If the second class function is invariant under
+For a normal subgroup $`N`, the restriction of an induced class function pairs with a class
+function on $`N` as a sum over the cosets. If the second class function is invariant under
 ambient conjugation, every term in that sum is the same. In particular, the pairing for virtual
 characters is an integer multiple of the index. At prime index this makes the induced
-constituents of a virtual character contribute zero modulo the index to the pairing on `N`.
+constituents of a virtual character contribute zero modulo the index to the pairing on $`N`.
 
 The coset sum is the normal-subgroup case of Mackey's formula (Serre, *Linear Representations
 of Finite Groups*, Chapter 7, §3).
@@ -56,8 +58,8 @@ theorem characterPairing_res_ind_eq_sum [N.FiniteIndex] (f y : ClassFunction k N
   -- Use bilinearity in the first variable, with the second variable fixed.
   simp only [hres, map_sum, LinearMap.sum_apply]
 
-/-- If `y` is invariant under ambient conjugation, restriction after induction multiplies its
-pairing with `f` by the subgroup index. No invertibility of the index is needed. -/
+/-- If {lean}`y` is invariant under ambient conjugation, restriction after induction multiplies its
+pairing with {lean}`f` by the subgroup index. No invertibility of the index is needed. -/
 theorem characterPairing_res_ind_eq_index_mul [N.FiniteIndex] (f y : ClassFunction k N)
     (hy : ∀ (g : G) (n : N), y.val (MulAut.conjNormal g n) = y.val n) :
     characterPairing (comap N.subtype (N.indClassFunction f)) y =
@@ -81,9 +83,9 @@ end ClassFunction
 
 open ClassFunction
 
-/-- In prime index, the pairing on `N` of a restricted induced virtual character with an
-`x`-stable virtual character is an integer multiple of the index, where `x` is any element
-outside `N`. -/
+/-- In prime index, the pairing on {lean}`N` of a restricted induced virtual character with an
+{lean}`x`-stable virtual character is an integer multiple of the index, where {lean}`x` is any
+element outside {lean}`N`. -/
 theorem exists_characterPairing_res_ind_eq_index_mul_intCast {G k : Type*} [Group G] [Field k]
     {N : Subgroup G} [N.Normal] [Fintype N] (hp : N.index.Prime) {x : G} (hx : x ∉ N)
     {f y : ClassFunction k N} (hf : f.val ∈ virtualCharacters k N)

@@ -10,33 +10,39 @@ public import TauCeti.RepresentationTheory.LSPath.Crystal.Normal
 public import TauCeti.RepresentationTheory.LSPath.WallHit
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.RepresentationTheory.LSPath.SimpleRootString
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littelmann's character formula for path crystals
 
-Let `B` be a finite normal crystal over a finite reduced root datum, realized by piecewise-linear
-paths: a map `ψ` from `B` to paths in a compatible realization `(f, F)` that carries the crystal
-raising and lowering operators to Littelmann's root operators. Then
-(`TauCeti.NormalCrystal.weylDenominator_mul_formalCharacter_of_raise_of_lower`)
+Let $`B` be a finite normal crystal over a finite reduced root datum, realized by piecewise-linear
+paths: a map $`\psi` from $`B` to paths in a compatible realization $`(f, F)` that carries the
+crystal raising and lowering operators to Littelmann's root operators. Then
+({forward}`TauCeti.NormalCrystal.weylDenominator_mul_formalCharacter_of_raise_of_lower`)
 
-`Δ · char B = ∑_{x highest} J(e^{wt x})`,
+$`\Delta \cdot \operatorname{char} B = \sum_{x \text{ highest}} J(e^{\operatorname{wt} x})`,
 
-where `Δ = ∏_{α > 0} (1 - e^{-α})` is the Weyl denominator and `J` the dot alternatization,
-`J(e^μ) = ∑_{w ∈ W} sgn(w) e^{w(μ + ρ) - ρ}`. The string index is the first wall of the shifted
-dominant chamber met by `ρ + ψ(x)`: some simple coroot height of `ψ(x)` reaches `-1` at the first
-wall hit of `TauCeti.PLPath.wallHit`, and root operators along that wall do not change the path
-before it.
+where $`\Delta = \prod_{\alpha > 0} (1 - e^{-\alpha})` is the Weyl denominator and $`J` the dot
+alternatization, $`J(e^{\mu}) = \sum_{w \in W} \operatorname{sgn}(w) e^{w(\mu + \rho) - \rho}`. The
+string index is the first wall of the shifted dominant chamber met by $`\rho + \psi(x)`: some simple
+coroot height of $`\psi(x)` reaches $`-1` at the first wall hit of {name}`TauCeti.PLPath.wallHit`,
+and root operators along that wall do not change the path before it.
 
-For the crystal `B(λ)` of Lakshmibai–Seshadri paths of a dominant shape `λ`, the straight path
-is the only highest element, so `Δ · char B(λ) = J(e^λ)`
-(`TauCeti.LSPath.weylDenominator_mul_formalCharacter_crystal`,
-`TauCeti.LSPath.weylDenominator_mul_finsum_single_eq_dotAlternatization`). The exponents
-`w(λ + ρ) - ρ` lie in the weight lattice even when `ρ` does not, as for `PGL₂`. This is
-Littelmann's form `∑_w sgn(w) e^{wρ} · char B(λ) = ∑_w sgn(w) e^{w(λ + ρ)}` divided by `e^ρ`.
+For the crystal $`B(\lambda)` of Lakshmibai–Seshadri paths of a dominant shape $`\lambda`, the
+straight path is the only highest element, so
+$`\Delta \cdot \operatorname{char} B(\lambda) = J(e^\lambda)`
+({forward}`TauCeti.LSPath.weylDenominator_mul_formalCharacter_crystal`,
+{forward}`TauCeti.LSPath.weylDenominator_mul_finsum_single_eq_dotAlternatization`). The exponents
+$`w(\lambda + \rho) - \rho` lie in the weight lattice even when $`\rho` does not, as for
+$`\operatorname{PGL}_2`. This is Littelmann's form
+$`\sum_w \operatorname{sgn}(w) e^{w\rho} \cdot \operatorname{char} B(\lambda) = \sum_w \operatorname{sgn}(w) e^{w(\lambda + \rho)}`
+divided by $`e^{\rho}`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Theorem 9.1.
 -/
 
@@ -51,7 +57,7 @@ variable {ι X Y B 𝕜 V : Type*} [AddCommGroup X] [AddCommGroup Y]
   [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup V] [Module 𝕜 V]
   {f : X →+ V} {F : b.support → Dual 𝕜 V} {ψ : B → PLPath 𝕜 V}
 
-/-- A simple root whose height is `-1` at the point `p`, if any. -/
+/-- A simple root whose height is $`-1` at the point {lean}`p`, if any. -/
 private noncomputable def wallIndex (F : b.support → Dual 𝕜 V) (p : V) : Option b.support :=
   if h : ∃ i, F i p = -1 then some h.choose else none
 
@@ -78,7 +84,7 @@ private theorem pathStringIndex_eq_of_wallHit_eq {x y : B}
     pathStringIndex F ψ y = pathStringIndex F ψ x := by
   rw [pathStringIndex, pathStringIndex, h]
 
-/-- In a path realization, raising is defined exactly when the height of the path reaches `-1`. -/
+/-- In a path realization, raising is defined exactly when the height of the path reaches $`-1`. -/
 private theorem e_ne_none_iff_minHeight_le_neg_one
     (he : ∀ i x, raise (F i) (f (P.root i)) (ψ x) = (c.e i x).map ψ) {x : B} {i : b.support} :
     c.e i x ≠ none ↔ (ψ x).minHeight (F i) ≤ -1 := by
@@ -122,15 +128,15 @@ private theorem isStringIndex_pathStringIndex (hF : ∀ i, F i (f (P.root i)) = 
 variable [Finite ι] [P.IsReduced] [Fintype P.weylGroup] [Fintype B]
 
 open Finset in
-/-- **Littelmann's character formula for path crystals.** If a finite normal crystal is realized
+/-- *Littelmann's character formula for path crystals.* If a finite normal crystal is realized
 by piecewise-linear paths, so that its raising and lowering operators are Littelmann's root
-operators for height forms `F i` with `F i (αᵢ) = 2`, then the Weyl denominator times its
+operators for height forms $`F i` with $`F i (\alpha_i) = 2`, then the Weyl denominator times its
 character is the sum of the dot alternatizations of the weights of its highest elements:
 
-`Δ · char B = ∑_{x highest} J(e^{wt x})`.
+$`\Delta \cdot \operatorname{char} B = \sum_{x \text{ highest}} J(e^{\operatorname{wt} x})`.
 
-Compatible realizations, `F i (f x) = ⟨x, αᵢ^∨⟩`, satisfy `F i (αᵢ) = 2` by
-`TauCeti.PLPath.apply_root_eq_two`. -/
+Compatible realizations, $`F i (f(x)) = \langle x, \alpha_i^\vee \rangle`, satisfy
+$`F i (\alpha_i) = 2` by {name}`TauCeti.PLPath.apply_root_eq_two`. -/
 theorem weylDenominator_mul_formalCharacter_of_raise_of_lower (hF : ∀ i, F i (f (P.root i)) = 2)
     (he : ∀ i x, raise (F i) (f (P.root i)) (ψ x) = (c.e i x).map ψ)
     (hf : ∀ i x, lower (F i) (f (P.root i)) (ψ x) = (c.f i x).map ψ) :
@@ -150,9 +156,10 @@ variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 include hlam
 
-/-- **Littelmann's character formula** (Littelmann 1995, Theorem 9.1): the Weyl denominator times
-the character of the crystal `B(λ)` of Lakshmibai–Seshadri paths of dominant shape `λ` is the dot
-alternatization of `e^λ`, `Δ · char B(λ) = J(e^λ)`. -/
+/-- *Littelmann's character formula* (Littelmann 1995, Theorem 9.1): the Weyl denominator times the
+character of the crystal $`B(\lambda)` of Lakshmibai–Seshadri paths of dominant shape $`\lambda` is
+the dot alternatization of $`e^\lambda`,
+$`\Delta \cdot \operatorname{char} B(\lambda) = J(e^\lambda)`. -/
 theorem weylDenominator_mul_formalCharacter_crystal [Fintype (LSPath P b lam)] :
     weylDenominator P b * (crystal hlam).formalCharacter =
       dotAlternatization P b (AddMonoidAlgebra.single lam 1) := by
@@ -171,15 +178,16 @@ theorem weylDenominator_mul_formalCharacter_crystal [Fintype (LSPath P b lam)] :
   rw [hfilter, Finset.sum_singleton, crystal_wt, weight_straight]
 
 omit [Fintype P.weylGroup] in
-/-- The sum of `e^{wt π}` over the Lakshmibai–Seshadri paths `π` of dominant shape `λ` is the
-formal character of the crystal `B(λ)`. -/
+/-- The sum of $`e^{wt \pi}` over the Lakshmibai–Seshadri paths $`\pi` of dominant shape $`\lambda`
+is the formal character of the crystal $`B(\lambda)`. -/
 theorem finsum_single_weight_eq_formalCharacter_crystal [Fintype (LSPath P b lam)] :
     ∑ᶠ π : LSPath P b lam, AddMonoidAlgebra.single π.weight (1 : ℤ) =
       (crystal hlam).formalCharacter := by
   simp only [finsum_eq_sum_of_fintype, NormalCrystal.formalCharacter_def, crystal_wt]
 
-/-- **Littelmann's character formula on lattice weights**: summing `e^{wt π}` over the
-Lakshmibai–Seshadri paths `π` of dominant shape `λ`, `Δ · ∑_π e^{wt π} = J(e^λ)`. -/
+/-- *Littelmann's character formula on lattice weights*: summing $`e^{wt \pi}` over the
+Lakshmibai–Seshadri paths $`\pi` of dominant shape $`\lambda`,
+$`\Delta \cdot \sum_\pi e^{\operatorname{wt} \pi} = J(e^\lambda)`. -/
 theorem weylDenominator_mul_finsum_single_eq_dotAlternatization :
     weylDenominator P b * ∑ᶠ π : LSPath P b lam, AddMonoidAlgebra.single π.weight (1 : ℤ) =
       dotAlternatization P b (AddMonoidAlgebra.single lam 1) := by

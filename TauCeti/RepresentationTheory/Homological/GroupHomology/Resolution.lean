@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group homology from a projective resolution, through a comparison map
 
-For a projective resolution `P` of the trivial representation `k` of `G`, Mathlib's
-`groupHomologyIso A n P : Hₙ(G, A) ≅ Hₙ((A ⊗ P)_G)` is defined through `Tor`. This file makes it
-explicit: given a chain map `φ` from the bar resolution of `G` to `P` lying over the identity of
-`k`, it is the map induced on homology by
+For a projective resolution $`P` of the trivial representation $`k` of $`G`, Mathlib's
+$`\operatorname{groupHomologyIso}(A, n, P) : H_n(G, A) \cong H_n((A \otimes P)_G)` is defined
+through $`\operatorname{Tor}`. This file makes it explicit: given a chain map $`\varphi` from the
+bar resolution of $`G` to $`P` lying over the identity of $`k`, it is the map induced on homology by
 
-`Cₙ(G, A) ≅ (A ⊗ bar)_G ⟶ (A ⊗ P)_G`,
+$`C_n(G, A) \cong (A \otimes \operatorname{bar})_G \longrightarrow (A \otimes P)_G`,
 
-the identification of the inhomogeneous chains with the bar coinvariants followed by `A ⊗ φ`.
-This is the homological counterpart of `TauCeti.Rep.groupCohomologyIso_inv_eq_homologyMap`.
+the identification of the inhomogeneous chains with the bar coinvariants followed by
+$`A \otimes \varphi`. This is the homological counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Resolution")}`TauCeti.Rep.groupCohomologyIso_inv_eq_homologyMap`.
 
 ## Main results
 
-* `Rep.groupHomologyIso_hom_eq_homologyMap`: `groupHomologyIso A n P` is the map on
-  homology induced by a comparison map from the bar resolution to `P`.
-* `Rep.groupHomologyIso_barResolution_hom`: for the bar resolution itself, this is the map
+* {forward}`Rep.groupHomologyIso_hom_eq_homologyMap`: $`\operatorname{groupHomologyIso}(A, n, P)` is
+  the map on homology induced by a comparison map from the bar resolution to $`P`.
+* {forward}`Rep.groupHomologyIso_barResolution_hom`: for the bar resolution itself, this is the map
   induced by the inhomogeneous chain isomorphism.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter I, §7 (comparison of projective resolutions) and Chapter III, §1.
 
-The comparisons `groupHomologyIso` and `groupHomology.inhomogeneousChainsIso` are Mathlib's
-constructions by Amelia Livingston; the proof uses Mathlib's computation of left derived functors
-by projective resolutions, `ProjectiveResolution.isoLeftDerivedObj_hom_naturality`.
+The comparisons {name}`groupHomologyIso` and {name}`groupHomology.inhomogeneousChainsIso` are
+Mathlib's constructions by Amelia Livingston; the proof uses Mathlib's computation of left derived
+functors by projective resolutions,
+{name (full := CategoryTheory.ProjectiveResolution.isoLeftDerivedObj_hom_naturality)}`ProjectiveResolution.isoLeftDerivedObj_hom_naturality`.
 -/
 
 public section
@@ -47,10 +52,11 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G] (A : Rep.{u} k G)
 
-/-- **Group homology from a projective resolution, through a comparison map.** For a projective
-resolution `P` of the trivial representation `k` and a chain map `φ` from the bar resolution to `P`
-lying over the identity of `k`, `groupHomologyIso A n P` is the map on homology induced by the
-identification of the inhomogeneous chains with `(A ⊗ bar)_G` followed by `A ⊗ φ`. -/
+/-- *Group homology from a projective resolution, through a comparison map.* For a projective
+resolution {lean}`P` of the trivial representation {lean}`k` and a chain map {lean}`φ` from the bar
+resolution to {lean}`P` lying over the identity of {lean}`k`, {lean}`groupHomologyIso A n P` is the
+map on homology induced by the identification of the inhomogeneous chains with
+$`(A \otimes \operatorname{bar})_G` followed by $`A \otimes \varphi`. -/
 theorem groupHomologyIso_hom_eq_homologyMap (P : ProjectiveResolution (Rep.trivial k G k))
     (φ : Rep.barComplex k G ⟶ P.complex)
     (comm : φ.f 0 ≫ P.π.f 0 = (Rep.barResolution k G).π.f 0) (n : ℕ) :
@@ -73,7 +79,7 @@ theorem groupHomologyIso_hom_eq_homologyMap (P : ProjectiveResolution (Rep.trivi
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ((Iso.inv_comp_eq _).2 h))
 
 /-- For the bar resolution, the group homology isomorphism is induced by the identification of
-inhomogeneous chains with the coinvariants of the bar complex tensored with `A`. -/
+inhomogeneous chains with the coinvariants of the bar complex tensored with {lean}`A`. -/
 theorem groupHomologyIso_barResolution_hom (n : ℕ) :
     (groupHomologyIso A n (barResolution k G)).hom =
       HomologicalComplex.homologyMap (groupHomology.inhomogeneousChainsIso A).hom n := by

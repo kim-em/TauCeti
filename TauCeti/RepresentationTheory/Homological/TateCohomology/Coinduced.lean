@@ -12,48 +12,60 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree
 public import TauCeti.RepresentationTheory.QuotSMulTop
 public import TauCeti.RepresentationTheory.RestrictScalars
 import TauCeti.RepresentationTheory.Coinduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate cohomology of modules induced and coinduced from the trivial subgroup
 
-For a finite group `G`, every Tate cohomology group of the representation `Coind_⊥^G X` coinduced
-from the trivial subgroup vanishes (Milne, *Class Field Theory*, II 3.1): in positive degrees this
-is Shapiro's lemma for cohomology, in degrees below `-1` Shapiro's lemma for homology (induction and
-coinduction from the trivial subgroup agree for a finite group), and degrees `0` and `-1` are
-checked by hand. The same holds for `Ind_⊥^G X`. For a finite subgroup `S` of an arbitrary
-group `G`, the Tate cohomology of `S` with coefficients in the restrictions of `Coind_⊥^G X`,
-`Ind_⊥^G X` and `k[G]` vanishes as well. These statements follow
-`ClassFieldTheory/Cohomology/IndCoind/TrivialCohomology.lean` in `kbuzzard/ClassFieldTheory`,
-commit `ccc3323c6750abca25b49b35106f54eb3a398509`.
+For a finite group $`G`, every Tate cohomology group of the representation
+$`\operatorname{Coind}_{\bot}^{G} X` coinduced from the trivial subgroup vanishes (Milne, _Class
+Field Theory_, II 3.1): in positive degrees this is Shapiro's lemma for cohomology, in degrees below
+$`-1` Shapiro's lemma for homology (induction and coinduction from the trivial subgroup agree for a
+finite group), and degrees $`0` and $`-1` are checked by hand. The same holds for
+$`\operatorname{Ind}_{\bot}^{G} X`. For a finite subgroup $`S` of an arbitrary group $`G`, the Tate
+cohomology of $`S` with coefficients in the restrictions of $`\operatorname{Coind}_{\bot}^{G} X`,
+$`\operatorname{Ind}_{\bot}^{G} X` and $`k[G]` vanishes as well. These statements follow
+[ClassFieldTheory/Cohomology/IndCoind/TrivialCohomology.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/IndCoind/TrivialCohomology.lean)
+in [kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), commit
+[ccc3323c6750abca25b49b35106f54eb3a398509](https://github.com/kbuzzard/ClassFieldTheory/commit/ccc3323c6750abca25b49b35106f54eb3a398509).
 
 More generally, Tate cohomology vanishes for every representation whose identity is a norm
-`x ↦ ∑ g, g φ(g⁻¹ x)` of a linear map `φ`, since such an identity factors through
-`Coind_⊥^G`. This criterion is stable under reduction modulo a scalar `r : k`. Hence a
-representation free of rank one over `k[G]` remains Tate-trivial modulo `r`, read as an integral
-representation. This is the form in which the graded pieces `A ⧸ ϖ • A` of a Galois-stable lattice
-`A` in a local field enter Serre's computation of the Herbrand quotient of its local units
-(Serre, *Local class field theory*, VI §1.4).
+$`x \mapsto \sum_{g} g\,\varphi(g^{-1} x)` of a linear map $`\varphi`, since such an identity
+factors through $`\operatorname{Coind}_{\bot}^{G}`. This criterion is stable under reduction modulo
+a scalar $`r : k`. Hence a representation free of rank one over $`k[G]` remains Tate-trivial modulo
+$`r`, read as an integral representation. This is the form in which the graded pieces
+$`A / \varpi \cdot A` of a Galois-stable lattice $`A` in a local field enter Serre's computation of
+the Herbrand quotient of its local units (Serre, _Local class field theory_, VI §1.4).
 
 ## Main statements
 
-* `TauCeti.TateCohomology.isZero_coindBot`, `TauCeti.TateCohomology.isZero_indBot`: for a finite
-  group `G`, `Ĥⁿ(G, Coind_⊥^G X) = 0` and `Ĥⁿ(G, Ind_⊥^G X) = 0` for all `n : ℤ` (Milne II 3.1).
-* `TauCeti.TateCohomology.isZero_leftRegular`: for a finite group `G`, `Ĥⁿ(G, k[G]) = 0`.
-* `TauCeti.TateCohomology.isZero_res_coindBot`, `TauCeti.TateCohomology.isZero_res_indBot`,
-  `TauCeti.TateCohomology.isZero_res_leftRegular`: for a finite subgroup `S` of any group `G`,
-  `Ĥⁿ(S, Coind_⊥^G X) = Ĥⁿ(S, Ind_⊥^G X) = Ĥⁿ(S, k[G]) = 0` for all `n : ℤ`.
-* `TauCeti.TateCohomology.isZero_of_forall_eq_sum`: if the identity of `C` is a norm
-  `x ↦ ∑ g, g φ(g⁻¹ x)`, then `Ĥⁿ(G, C) = 0` for all `n : ℤ`.
-* `TauCeti.TateCohomology.isZero_restrictScalars_of_equiv_leftRegular`: if `V` is free of rank
-  one over `k[G]`, then `Ĥⁿ(G, V) = 0` over `ℤ`.
-* `TauCeti.TateCohomology.isZero_restrictScalars_quotSMulTop_of_equiv_leftRegular`: if `V` is
-  free of rank one over `k[G]`, then `Ĥⁿ(G, V ⧸ r • V) = 0` over `ℤ` for every `r : k`.
+* {forward}`TauCeti.TateCohomology.isZero_coindBot`,
+  {forward}`TauCeti.TateCohomology.isZero_indBot`: for a finite group $`G`,
+  $`\hat{H}^n(G, \operatorname{Coind}_{\bot}^{G} X) = 0` and
+  $`\hat{H}^n(G, \operatorname{Ind}_{\bot}^{G} X) = 0` for all $`n : \mathbb{Z}` (Milne II 3.1).
+* {forward}`TauCeti.TateCohomology.isZero_leftRegular`: for a finite group $`G`,
+  $`\hat{H}^n(G, k[G]) = 0`.
+* {forward}`TauCeti.TateCohomology.isZero_res_coindBot`,
+  {forward}`TauCeti.TateCohomology.isZero_res_indBot`,
+  {forward}`TauCeti.TateCohomology.isZero_res_leftRegular`: for a finite subgroup $`S` of any group
+  $`G`,
+  $`\hat{H}^n(S, \operatorname{Coind}_{\bot}^{G} X) = \hat{H}^n(S, \operatorname{Ind}_{\bot}^{G} X) = \hat{H}^n(S, k[G]) = 0`
+  for all $`n : \mathbb{Z}`.
+* {forward}`TauCeti.TateCohomology.isZero_of_forall_eq_sum`: if the identity of $`C` is a norm
+  $`x \mapsto \sum_{g} g\,\varphi(g^{-1} x)`, then $`\hat{H}^n(G, C) = 0` for all $`n : \mathbb{Z}`.
+* {forward}`TauCeti.TateCohomology.isZero_restrictScalars_of_equiv_leftRegular`: if $`V` is free of
+  rank one over $`k[G]`, then $`\hat{H}^n(G, V) = 0` over $`\mathbb{Z}`.
+* {forward}`TauCeti.TateCohomology.isZero_restrictScalars_quotSMulTop_of_equiv_leftRegular`: if $`V`
+  is free of rank one over $`k[G]`, then $`\hat{H}^n(G, V / r \cdot V) = 0` over $`\mathbb{Z}` for
+  every $`r : k`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter II, §3.
-* J.-P. Serre, *Local class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VI, §1.4.
+* J. S. Milne, _Class Field Theory_, Chapter II, §3.
+* J.-P. Serre, _Local class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VI, §1.4.
 -/
 
 public section
@@ -71,7 +83,7 @@ section Fintype
 variable [Fintype G] (X : Type u) [AddCommGroup X] [Module k X]
 
 /-- Degree-zero Tate cohomology of a representation coinduced from the trivial subgroup vanishes
-(Milne II 3.1, case `r = 0`). -/
+(Milne II 3.1, case $`r = 0`). -/
 theorem isZero_coindBot_zero : IsZero (tateCohomology (coindBot k G X) 0) := by
   classical
   have : Subsingleton (tateCohomology (coindBot k G X) 0) := by
@@ -101,8 +113,8 @@ theorem isZero_coindBot_zero : IsZero (tateCohomology (coindBot k G X) 0) := by
       simp
   exact ModuleCat.isZero_of_subsingleton _
 
-/-- Degree `-1` Tate cohomology of a representation coinduced from the trivial subgroup vanishes
-(Milne II 3.1, case `r = -1`). -/
+/-- Degree $`-1` Tate cohomology of a representation coinduced from the trivial subgroup vanishes
+(Milne II 3.1, case $`r = -1`). -/
 theorem isZero_coindBot_negOne : IsZero (tateCohomology (coindBot k G X) (-1)) := by
   classical
   have : Subsingleton (tateCohomology (coindBot k G X) (-1)) := by
@@ -166,15 +178,15 @@ theorem isZero_indBot (n : ℤ) : IsZero (tateCohomology (indBot k G X) n) :=
   (isZero_coindBot X n).of_iso ((tateCohomologyFunctor n).mapIso (indBotIsoCoindBot X))
 
 omit X in
-/-- For a finite group, all Tate cohomology of the left regular representation `k[G]` vanishes. -/
+/-- For a finite group, all Tate cohomology of the left regular representation $`k[G]` vanishes. -/
 theorem isZero_leftRegular (n : ℤ) : IsZero (tateCohomology (leftRegular k G) n) :=
   (isZero_indBot k n).of_iso ((tateCohomologyFunctor n).mapIso indBotIsoLeftRegular.symm)
 
 omit X in
 /-- For a finite group, a morphism of representations which is the norm
-`x ↦ ∑ g, B.ρ g (φ (A.ρ g⁻¹ x))` of a linear map `φ : A → B` induces zero on Tate cohomology in
-every degree: it factors through the coinduced representation `Coind_⊥^G A`, whose Tate cohomology
-vanishes. -/
+{lean}`fun x ↦ ∑ g : G, B.ρ g (φ (A.ρ g⁻¹ x))` of a linear map $`\varphi : A \to B` induces zero on
+Tate cohomology in every degree: it factors through the coinduced representation
+$`\operatorname{Coind}_{\bot}^{G} A`, whose Tate cohomology vanishes. -/
 theorem map_eq_zero_of_hom_apply_eq_sum {A B : Rep k G} (f : A ⟶ B) (φ : A.V →ₗ[k] B.V)
     (hf : ∀ x, f.hom x = ∑ g : G, B.ρ g (φ (A.ρ g⁻¹ x))) (n : ℤ) :
     (tateCohomologyFunctor n).map f = 0 := by
@@ -202,18 +214,18 @@ theorem map_eq_zero_of_hom_apply_eq_sum {A B : Rep k G} (f : A ⟶ B) (φ : A.V 
     ((tateCohomologyFunctor n).map ψ), Limits.comp_zero]
 
 omit X in
-/-- If the identity of `C` is the norm `x ↦ ∑ g, C.ρ g (φ (C.ρ g⁻¹ x))` of a `k`-linear map `φ`,
-then all Tate cohomology of `C` vanishes: the identity of `C` factors through the coinduced
-representation `Coind_⊥^G C`. -/
+/-- If the identity of {lean}`C` is the norm {lean}`fun x ↦ ∑ g : G, C.ρ g (φ (C.ρ g⁻¹ x))` of a
+{lean}`k`-linear map {lean}`φ`, then all Tate cohomology of {lean}`C` vanishes: the identity of
+{lean}`C` factors through the coinduced representation $`\operatorname{Coind}_{\bot}^{G} C`. -/
 theorem isZero_of_forall_eq_sum {C : Rep k G} (φ : C.V →ₗ[k] C.V)
     (hφ : ∀ x, x = ∑ g : G, C.ρ g (φ (C.ρ g⁻¹ x))) (n : ℤ) : IsZero (tateCohomology C n) := by
   rw [IsZero.iff_id_eq_zero, ← (tateCohomologyFunctor n).map_id]
   exact map_eq_zero_of_hom_apply_eq_sum (𝟙 C) φ hφ n
 
 omit X in
-/-- If the identity of `C` is the norm `x ↦ ∑ g, C.ρ g (φ (C.ρ g⁻¹ x))` of a `k`-linear map `φ`,
-then for every representation `M` all Tate cohomology of `M ⊗ C` vanishes: the identity of `M ⊗ C`
-is the norm of `M ⊗ φ`. -/
+/-- If the identity of {lean}`C` is the norm {lean}`fun x ↦ ∑ g : G, C.ρ g (φ (C.ρ g⁻¹ x))` of a
+{lean}`k`-linear map {lean}`φ`, then for every representation {lean}`M` all Tate cohomology of
+$`M \otimes C` vanishes: the identity of $`M \otimes C` is the norm of $`M \otimes \varphi`. -/
 theorem isZero_tensor_of_forall_eq_sum {C : Rep k G} (φ : C.V →ₗ[k] C.V)
     (hφ : ∀ x, x = ∑ g : G, C.ρ g (φ (C.ρ g⁻¹ x))) (M : Rep k G) (n : ℤ) :
     IsZero (tateCohomology (M ⊗ C) n) := by
@@ -227,9 +239,10 @@ theorem isZero_tensor_of_forall_eq_sum {C : Rep k G} (φ : C.V →ₗ[k] C.V)
     conv_lhs => rw [hx, hy]
     simp only [map_add, Finset.sum_add_distrib]
 
-/-- For a finite group and any representation `M`, all Tate cohomology of
-`M ⊗ Coind_⊥^G X` vanishes: the identity of `Coind_⊥^G X` is the norm of the projection onto the
-functions supported at `1`. -/
+/-- For a finite group and any representation {lean}`M`, all Tate cohomology of
+$`M \otimes \operatorname{Coind}_{\bot}^{G} X` vanishes: the identity of
+$`\operatorname{Coind}_{\bot}^{G} X` is the norm of the projection onto the functions supported at
+$`1`. -/
 theorem isZero_tensor_coindBot (M : Rep k G) (n : ℤ) :
     IsZero (tateCohomology (M ⊗ coindBot k G X) n) := by
   classical
@@ -254,8 +267,8 @@ theorem isZero_tensor_coindBot (M : Rep k G) (n : ℤ) :
     (fun H ↦ (H (Finset.mem_univ _)).elim)]
   simp
 
-/-- For a finite group and any representation `M`, all Tate cohomology of `M ⊗ Ind_⊥^G X`
-vanishes. -/
+/-- For a finite group and any representation {lean}`M`, all Tate cohomology of
+$`M \otimes \operatorname{Ind}_{\bot}^{G} X` vanishes. -/
 theorem isZero_tensor_indBot (M : Rep k G) (n : ℤ) :
     IsZero (tateCohomology (M ⊗ indBot k G X) n) :=
   (isZero_tensor_coindBot X M n).of_iso
@@ -267,21 +280,21 @@ section Restriction
 
 variable (S : Subgroup G) [Fintype S] (X : Type u) [AddCommGroup X] [Module k X] (n : ℤ)
 
-/-- For a finite subgroup `S` of a group `G`, all Tate cohomology of the restriction to `S` of a
-representation coinduced from the trivial subgroup of `G` vanishes. -/
+/-- For a finite subgroup {lean}`S` of a group {lean}`G`, all Tate cohomology of the restriction to
+{lean}`S` of a representation coinduced from the trivial subgroup of {lean}`G` vanishes. -/
 theorem isZero_res_coindBot : IsZero (tateCohomology (res S.subtype (coindBot k G X)) n) :=
   (isZero_coindBot (G := S) (G ⧸ S → X) n).of_iso
     ((tateCohomologyFunctor n).mapIso (resCoindBotIso S X))
 
-/-- For a finite subgroup `S` of a group `G`, all Tate cohomology of the restriction to `S` of a
-representation induced from the trivial subgroup of `G` vanishes. -/
+/-- For a finite subgroup {lean}`S` of a group {lean}`G`, all Tate cohomology of the restriction to
+{lean}`S` of a representation induced from the trivial subgroup of {lean}`G` vanishes. -/
 theorem isZero_res_indBot : IsZero (tateCohomology (res S.subtype (indBot k G X)) n) :=
   (isZero_indBot (G := S) (G ⧸ S →₀ X) n).of_iso
     ((tateCohomologyFunctor n).mapIso (resIndBotIso S X))
 
 omit X in
-/-- For a finite subgroup `S` of a group `G`, all Tate cohomology of the restriction to `S` of the
-left regular representation `k[G]` vanishes. -/
+/-- For a finite subgroup {lean}`S` of a group {lean}`G`, all Tate cohomology of the restriction to
+{lean}`S` of the left regular representation $`k[G]` vanishes. -/
 theorem isZero_res_leftRegular : IsZero (tateCohomology (res S.subtype (leftRegular k G)) n) :=
   (isZero_res_indBot S k n).of_iso
     ((tateCohomologyFunctor n).mapIso ((resFunctor S.subtype).mapIso indBotIsoLeftRegular.symm))
@@ -293,20 +306,21 @@ section QuotSMulTop
 /-! ### Free representations modulo a scalar
 
 This is the graded-piece step of Serre's computation of the Herbrand quotient of the units of a
-local field (Serre, *Local class field theory*, VI §1.4). -/
+local field (Serre, _Local class field theory_, VI §1.4). -/
 
 variable {k : Type*} {G V : Type} [Group G] [Fintype G] [AddCommGroup V]
 
-/-- If the identity of `ρ` is the norm `x ↦ ∑ g, ρ g (φ (ρ g⁻¹ x))` of a `k`-linear map `φ`, then
-all Tate cohomology of `ρ`, read as an integral representation, vanishes. -/
+/-- If the identity of {name}`ρ` is the norm $`x \mapsto \sum_{g} \rho(g)(\varphi(\rho(g^{-1})(x)))`
+of a {lean}`k`-linear map {lean}`φ`, then all Tate cohomology of {name}`ρ`, read as an integral
+representation, vanishes. -/
 theorem isZero_restrictScalars_of_forall_eq_sum [Semiring k] [Module k V]
     {ρ : Representation k G V} (φ : V →ₗ[k] V) (hφ : ∀ x, x = ∑ g : G, ρ g (φ (ρ g⁻¹ x)))
     (n : ℤ) : IsZero (tateCohomology (Rep.of (ρ.restrictScalars ℤ)) n) :=
   isZero_of_forall_eq_sum (C := Rep.of _) (φ.restrictScalars ℤ) (fun x ↦ by simpa using hφ x) n
 
-/-- If `ρ` is free of rank one over the group ring `k[G]`, then the identity of `ρ` is the norm
-`x ↦ ∑ g, ρ g (φ (ρ g⁻¹ x))` of a `k`-linear map `φ`: the projection onto the coefficient of
-`1 ∈ G`. -/
+/-- If {name}`ρ` is free of rank one over the group ring $`k[G]`, then the identity of {name}`ρ` is
+the norm $`x \mapsto \sum_{g} \rho(g)(\varphi(\rho(g^{-1})(x)))` of a {lean}`k`-linear map
+$`\varphi`: the projection onto the coefficient of $`1 \in G`. -/
 theorem exists_forall_eq_sum_of_equiv_leftRegular [Semiring k] [Module k V]
     {ρ : Representation k G V} (e : (Representation.leftRegular k G).Equiv ρ) :
     ∃ φ : V →ₗ[k] V, ∀ x, x = ∑ g : G, ρ g (φ (ρ g⁻¹ x)) := by
@@ -324,8 +338,8 @@ theorem exists_forall_eq_sum_of_equiv_leftRegular [Semiring k] [Module k V]
   refine Finset.sum_congr rfl fun g _ ↦ ?_
   simp [← he]
 
-/-- If `ρ` is free of rank one over the group ring `k[G]`, then all Tate cohomology of `ρ`, read
-as an integral representation, vanishes. -/
+/-- If {name}`ρ` is free of rank one over the group ring $`k[G]`, then all Tate cohomology of
+{name}`ρ`, read as an integral representation, vanishes. -/
 theorem isZero_restrictScalars_of_equiv_leftRegular [Semiring k] [Module k V]
     {ρ : Representation k G V} (e : (Representation.leftRegular k G).Equiv ρ) (n : ℤ) :
     IsZero (tateCohomology (Rep.of (ρ.restrictScalars ℤ)) n) :=
@@ -334,19 +348,20 @@ theorem isZero_restrictScalars_of_equiv_leftRegular [Semiring k] [Module k V]
 
 variable [CommRing k] [Module k V] {ρ : Representation k G V}
 
-/-- If the identity of `ρ` is the norm `x ↦ ∑ g, ρ g (φ (ρ g⁻¹ x))` of a `k`-linear map `φ`, then
-for every `r : k` all Tate cohomology of the reduction `V ⧸ r • V`, as an integral representation,
-vanishes: its identity is the norm of the reduction of `φ`. -/
+/-- If the identity of {name}`ρ` is the norm $`x \mapsto \sum_{g} \rho(g)(\varphi(\rho(g^{-1})(x)))`
+of a {lean}`k`-linear map {lean}`φ`, then for every $`r : k` all Tate cohomology of the reduction
+$`V / r \cdot V`, as an integral representation, vanishes: its identity is the norm of the reduction
+of {lean}`φ`. -/
 theorem isZero_restrictScalars_quotSMulTop_of_forall_eq_sum (φ : V →ₗ[k] V)
     (hφ : ∀ x, x = ∑ g : G, ρ g (φ (ρ g⁻¹ x))) (r : k) (n : ℤ) :
     IsZero (tateCohomology (Rep.of ((ρ.quotSMulTop r).restrictScalars ℤ)) n) :=
   isZero_restrictScalars_of_forall_eq_sum _ (ρ.quotSMulTop_forall_eq_sum φ hφ r) n
 
-/-- **A free representation modulo a scalar has trivial Tate cohomology.** If `ρ` is free of rank
-one over the group ring `k[G]`, then for every `r : k` all Tate cohomology of the reduction
-`V ⧸ r • V`, a free module of rank one over `(k ⧸ (r))[G]`, read as an integral representation,
-vanishes. Its identity is the norm of the reduction of the projection onto the coefficient of
-`1 ∈ G`. -/
+/-- *A free representation modulo a scalar has trivial Tate cohomology.* If {name}`ρ` is free of
+rank one over the group ring $`k[G]`, then for every $`r : k` all Tate cohomology of the reduction
+$`V / r \cdot V`, a free module of rank one over $`(k / (r))[G]`, read as an integral
+representation, vanishes. Its identity is the norm of the reduction of the projection onto the
+coefficient of $`1 \in G`. -/
 theorem isZero_restrictScalars_quotSMulTop_of_equiv_leftRegular
     (e : (Representation.leftRegular k G).Equiv ρ) (r : k) (n : ℤ) :
     IsZero (tateCohomology (Rep.of ((ρ.quotSMulTop r).restrictScalars ℤ)) n) :=

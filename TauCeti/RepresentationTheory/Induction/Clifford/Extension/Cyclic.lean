@@ -11,6 +11,8 @@ import TauCeti.GroupTheory.GroupExtension.Cyclic
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Commutant
 
+set_option doc.verso true
+
 /-!
 # Extending irreducible representations across cyclic quotients
 
@@ -24,7 +26,7 @@ the generator's order relation.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985),
+* G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985),
   for the Clifford obstruction to extension.
 -/
 

@@ -10,79 +10,92 @@ public import TauCeti.RepresentationTheory.LSPath.PLPath
 import Mathlib.Algebra.Order.Group.MinMax
 import TauCeti.Algebra.GroupWithZero.Action.Basic
 import TauCeti.LinearAlgebra.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Running heights and root operators on piecewise-linear paths
 
-Fix a vector `x : V` and a linear form `f : V → 𝕜`; in Littelmann's path model `x` is a simple
-root `α` and `f` the pairing `⟨-, α^∨⟩` with its coroot, so that `f x = 2` and
-`Module.preReflection x f` is the simple reflection `s_α`. The *running height* of a path `π`
-is `t ↦ f (π t)`. For a path presented by a segment list `[v₁, …, vₙ]` the height is affine on
-each segment, so its minimum `h` is attained at a vertex, that is at a partial sum
-`v₁ + ⋯ + vₖ`; `TauCeti.PLPath.minHeight` is this minimum. It is independent of the
-presentation. On Littelmann's path crystals the string lengths are `ε = -h` and
-`φ = f (π 1) - h`.
+Fix a vector $`x : V` and a linear form $`f : V \to \mathbb{k}`; in Littelmann's path model $`x` is
+a simple root $`\alpha` and $`f` the pairing $`\langle -, \alpha^\vee \rangle` with its coroot, so
+that $`f(x) = 2` and {name}`Module.preReflection` of $`x` and $`f` is the simple reflection
+$`s_{\alpha}`. The _running height_ of a path $`\pi` is $`t \mapsto f(\pi(t))`. For a path
+presented by a segment list $`[v_1, \ldots, v_n]` the height is affine on each segment, so its
+minimum $`h` is attained at a vertex, that is at a partial sum $`v_1 + \cdots + v_k`;
+{forward}`TauCeti.PLPath.minHeight` is this minimum. It is independent of the presentation. On
+Littelmann's path crystals the string lengths are $`\varepsilon = -h` and
+$`\varphi = f (\pi 1) - h`.
 
-Littelmann's *lowering operator* `f_α` is defined when `f (π 1) - h ≥ 1`. Let `t₀` be the **last**
-time at which the height equals `h`, and `t₁` the **first** time from which on the height is at
-least `h + 1`. Subdivide the piece of `π` from `t₀` to `t₁` into pieces of two kinds: those along
-which the height increases and stays at most every later height, and equal-height excursions,
-along which the height starts and ends at the same value and stays at least that value. Then
-`f_α π` reflects the pieces of the first kind by `s_α`, keeps the excursions, and translates the
-rest of `π` after `t₁` by `-α`. Equivalently, with `m t` the minimum of the height on `[t, 1]`,
-`f_α π t = π t - min 1 (m t - h) • α`. In terms of segments, each segment is cut at most once,
-and its reflected part is the initial piece along which the height stays at most both `h + 1` and
-every later height. The *raising operator* `e_α` is conjugate to
-`f_α` by the reversal `π ↦ π^∨` of paths; it is defined when `h ≤ -1`. With `t₁` the **first**
-time at which the height equals `h` and `t₀` the **last** time up to which the height is at least
-`h + 1`, it reflects the pieces between `t₀` and `t₁` along which the height decreases and stays
-at most every earlier height, keeps the equal-height excursions, and translates the rest of `π`
-after `t₁` by `α`.
+Littelmann's _lowering operator_ $`f_{\alpha}` is defined when $`f (\pi 1) - h \ge 1`. Let $`t_0` be
+the *last* time at which the height equals $`h`, and $`t_1` the *first* time from which on the
+height is at least $`h + 1`. Subdivide the piece of $`\pi` from $`t_0` to $`t_1` into pieces of two
+kinds: those along which the height increases and stays at most every later height, and equal-height
+excursions, along which the height starts and ends at the same value and stays at least that value.
+Then $`f_{\alpha} \pi` reflects the pieces of the first kind by $`s_{\alpha}`, keeps the excursions,
+and translates the rest of $`\pi` after $`t_1` by $`-\alpha`. Equivalently, with $`m(t)` the minimum
+of the height on $`[t, 1]`, $`f_{\alpha} \pi t = \pi t - \min 1 (m t - h) \cdot \alpha`. In terms of
+segments, each segment is cut at most once, and its reflected part is the initial piece along which
+the height stays at most both $`h + 1` and every later height. The _raising operator_ $`e_{\alpha}`
+is conjugate to $`f_{\alpha}` by the reversal $`\pi \mapsto \pi^\vee` of paths; it is defined when
+$`h \le -1`. With $`t_1` the *first* time at which the height equals $`h` and $`t_0` the *last* time
+up to which the height is at least $`h + 1`, it reflects the pieces between $`t_0` and $`t_1` along
+which the height decreases and stays at most every earlier height, keeps the equal-height
+excursions, and translates the rest of $`\pi` after $`t_1` by $`\alpha`.
 
-The operators are defined on segment lists (`TauCeti.PLPath.reflectRecords`,
-`TauCeti.PLPath.listLower`) and then on `TauCeti.PLPath`, using its reduced presentation. The
-main result of this file is that the operators do not depend on the chosen presentation: the
-elementary moves (subdividing a segment, inserting a stationary segment) commute with them up to
-the same moves. The weight changes by `-α` under `f_α` and by `α` under `e_α`, while the minimal
-height changes by `-1` and `+1`, respectively, when `f x = 2`.
+The operators are defined on segment lists ({forward}`TauCeti.PLPath.reflectRecords`,
+{forward}`TauCeti.PLPath.listLower`) and then on {name}`TauCeti.PLPath`, using its reduced
+presentation. The main result of this file is that the operators do not depend on the chosen
+presentation: the elementary moves (subdividing a segment, inserting a stationary segment) commute
+with them up to the same moves. The weight changes by $`-\alpha` under $`f_{\alpha}` and by
+$`\alpha` under $`e_{\alpha}`, while the minimal height changes by $`-1` and $`+1`, respectively,
+when $`f(x) = 2`.
 
-This file works with the ambient operators on all paths. That `e_α` and `f_α` are partial
-inverses is proved in `TauCeti.RepresentationTheory.LSPath.PartialInverse`, and the lengths
-of the root strings through a path in `TauCeti.RepresentationTheory.LSPath.StringLength`.
+This file works with the ambient operators on all paths. That $`e_{\alpha}` and $`f_{\alpha}` are
+partial inverses is proved in {module -checked}`TauCeti.RepresentationTheory.LSPath.PartialInverse`,
+and the lengths of the root strings through a path in
+{module -checked}`TauCeti.RepresentationTheory.LSPath.StringLength`.
 
 ## Main definitions
 
-* `TauCeti.PLPath.minHeight`: the minimum of the running height `t ↦ f (π t)`.
-* `TauCeti.PLPath.lower`, `TauCeti.PLPath.raise`: Littelmann's root operators `f_α` and `e_α`,
-  with `none` standing for `0`.
+* {forward}`TauCeti.PLPath.minHeight`: the minimum of the running height $`t \mapsto f(\pi(t))`.
+* {forward}`TauCeti.PLPath.lower`, {forward}`TauCeti.PLPath.raise`: Littelmann's root operators
+  $`f_{\alpha}` and $`e_{\alpha}`, with {name}`none` standing for $`0`.
 
 ## Main results
 
-* `TauCeti.PLPath.exists_listMinHeight_eq`, `TauCeti.PLPath.listMinHeight_le_apply_sum_take`:
-  the minimal height of a presentation is the minimum of the heights of its vertices.
-* `TauCeti.PLPath.minHeight_ofSegments`, `TauCeti.PLPath.minHeight_mul`,
-  `TauCeti.PLPath.minHeight_reverse`, `TauCeti.PLPath.minHeight_straight_neg_mul_straight`: the
-  minimal height is independent of the presentation, and its behaviour under concatenation,
-  reversal, and back-and-forth straight excursions.
-* `TauCeti.PLPath.reflectRecords_append`: capped reflection `TauCeti.PLPath.reflectRecords` of a
-  concatenation.
-* `TauCeti.PLPath.reflectRecords_of_le_listMinHeight`: capped reflection is the identity when
-  the cap is at most the minimal height.
-* `TauCeti.PLPath.ofSegments_reflectRecords_of_forall_nonneg`: capped reflection, up to the final
-  height, of a path whose segments all have nonnegative height reflects the whole path.
-* `TauCeti.PLPath.lower_ofSegments`: the lowering operator may be computed on any presentation.
-* `TauCeti.PLPath.lower_eq_none_iff`, `TauCeti.PLPath.raise_eq_none_iff`: `f_α π = 0` exactly when
-  `f (π 1) - h < 1`, and `e_α π = 0` exactly when `-1 < h`.
-* `TauCeti.PLPath.endpoint_of_lower_eq_some`, `TauCeti.PLPath.endpoint_of_raise_eq_some`: the
-  root operators change the endpoint by `∓ α`.
-* `TauCeti.PLPath.listMinHeight_reflectRecords`: the minimal height of capped reflection.
-* `TauCeti.PLPath.minHeight_of_lower_eq_some`, `TauCeti.PLPath.minHeight_of_raise_eq_some`:
-  `f_α` lowers and `e_α` raises the minimal height by one.
-* `TauCeti.PLPath.lower_straight`: lowering a straight path `t ↦ t • v` with `f v ≥ 1`.
+* {forward}`TauCeti.PLPath.exists_listMinHeight_eq`,
+  {forward}`TauCeti.PLPath.listMinHeight_le_apply_sum_take`: the minimal height of a presentation is
+  the minimum of the heights of its vertices.
+* {forward}`TauCeti.PLPath.minHeight_ofSegments`, {forward}`TauCeti.PLPath.minHeight_mul`,
+  {forward}`TauCeti.PLPath.minHeight_reverse`,
+  {forward}`TauCeti.PLPath.minHeight_straight_neg_mul_straight`: the minimal height is independent
+  of the presentation, and its behaviour under concatenation, reversal, and back-and-forth straight
+  excursions.
+* {forward}`TauCeti.PLPath.reflectRecords_append`: capped reflection
+  {forward}`TauCeti.PLPath.reflectRecords` of a concatenation.
+* {forward}`TauCeti.PLPath.reflectRecords_of_le_listMinHeight`: capped reflection is the identity
+  when the cap is at most the minimal height.
+* {forward}`TauCeti.PLPath.ofSegments_reflectRecords_of_forall_nonneg`: capped reflection, up to the
+  final height, of a path whose segments all have nonnegative height reflects the whole path.
+* {forward}`TauCeti.PLPath.lower_ofSegments`: the lowering operator may be computed on any
+  presentation.
+* {forward}`TauCeti.PLPath.lower_eq_none_iff`, {forward}`TauCeti.PLPath.raise_eq_none_iff`:
+  $`f_{\alpha} \pi = 0` exactly when $`f (\pi 1) - h < 1`, and $`e_{\alpha} \pi = 0` exactly when
+  $`-1 < h`.
+* {forward}`TauCeti.PLPath.endpoint_of_lower_eq_some`,
+  {forward}`TauCeti.PLPath.endpoint_of_raise_eq_some`: the root operators change the endpoint by
+  $`\mp \alpha`.
+* {forward}`TauCeti.PLPath.listMinHeight_reflectRecords`: the minimal height of capped reflection.
+* {forward}`TauCeti.PLPath.minHeight_of_lower_eq_some`,
+  {forward}`TauCeti.PLPath.minHeight_of_raise_eq_some`: $`f_{\alpha}` lowers and $`e_{\alpha}`
+  raises the minimal height by one.
+* {forward}`TauCeti.PLPath.lower_straight`: lowering a straight path $`t \mapsto t \cdot v` with
+  $`f v \ge 1`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §1.
 -/
 
@@ -104,10 +117,10 @@ variable [Semiring 𝕜] [LinearOrder 𝕜] [AddCommMonoid V] [Module 𝕜 V]
 
 variable (f : Dual 𝕜 V)
 
-/-- The running-height recursion for a segment list. When addition preserves the scalar order,
-this is the minimum of `f` over the vertices `0, v₁, v₁ + v₂, …, v₁ + ⋯ + vₙ`. For a
-piecewise-linear path over an ordered field, the minimum of its affine height on each segment
-is attained at a vertex. -/
+/-- The running-height recursion for a segment list. When addition preserves the scalar order, this
+is the minimum of {lean}`f` over the vertices $`0, v_1, v_1 + v_2, \ldots, v_1 + \cdots + v_n`. For
+a piecewise-linear path over an ordered field, the minimum of its affine height on each segment is
+attained at a vertex. -/
 def listMinHeight : List V → 𝕜
   | [] => 0
   | v :: l => min 0 (f v + listMinHeight l)
@@ -123,8 +136,9 @@ theorem listMinHeight_cons (v : V) (l : List V) :
     listMinHeight f (v :: l) = min 0 (f v + listMinHeight f l) :=
   (rfl)
 
-/-- Running minimum height commutes with a semilinear map along a monotone ring homomorphism
-when the target height form pulls back along `g` to the source height form followed by `σ`. -/
+/-- Running minimum height commutes with a semilinear map along a monotone ring homomorphism when
+the target height form pulls back along {lean}`g` to the source height form followed by {lean}`σ`.
+-/
 theorem listMinHeight_mapSemilinear {𝕜' W : Type*} [Semiring 𝕜'] [LinearOrder 𝕜']
     [AddCommMonoid W] [Module 𝕜' W] {σ : 𝕜 →+* 𝕜'} {g : V →ₛₗ[σ] W} (hσ : Monotone σ)
     {f' : Dual 𝕜' W} (hf : ∀ v, f' (g v) = σ (f v)) (l : List V) :
@@ -275,7 +289,7 @@ theorem Move.listMinHeight_eq (h : Move 𝕜 l₁ l₂) : listMinHeight f l₁ =
   rw [← listMinHeight_normalize, h.normalize_eq, listMinHeight_normalize]
 
 variable (f) in
-/-- The minimal running height `min_t f (π t)` of a path. -/
+/-- The minimal running height $`\min_t(f, \pi(t))` of a path. -/
 def minHeight (p : PLPath 𝕜 V) : 𝕜 :=
   listMinHeight f p.segments
 
@@ -287,8 +301,8 @@ theorem minHeight_def (p : PLPath 𝕜 V) : p.minHeight f = listMinHeight f p.se
 theorem minHeight_ofSegments (l : List V) : (ofSegments 𝕜 l).minHeight f = listMinHeight f l := by
   rw [minHeight_def, segments_ofSegments, listMinHeight_normalize]
 
-/-- Minimum height commutes with a semilinear image along a monotone ring homomorphism when
-the target height form pulls back along `g` to the source height form followed by `σ`. -/
+/-- Minimum height commutes with a semilinear image along a monotone ring homomorphism when the
+target height form pulls back along {lean}`g` to the source height form followed by {lean}`σ`. -/
 theorem minHeight_mapSemilinear {𝕜' W : Type*} [Field 𝕜'] [LinearOrder 𝕜']
     [IsStrictOrderedRing 𝕜'] [AddCommGroup W] [Module 𝕜' W] {σ : 𝕜 →+* 𝕜'} {g : V →ₛₗ[σ] W}
     (hσ : Monotone σ) {f' : Dual 𝕜' W} (hf : ∀ v, f' (g v) = σ (f v)) (p : PLPath 𝕜 V) :
@@ -321,14 +335,14 @@ theorem minHeight_le_apply_endpoint (p : PLPath 𝕜 V) : p.minHeight f ≤ f p.
   rw [minHeight_def, endpoint_def]
   exact listMinHeight_le_apply_sum _
 
-/-- A lower bound `c` on the minimal height that is attained at the endpoint is the minimal
+/-- A lower bound {lean}`c` on the minimal height that is attained at the endpoint is the minimal
 height. -/
 theorem minHeight_eq_of_le_of_apply_endpoint_eq {p : PLPath 𝕜 V} {c : 𝕜} (hge : c ≤ p.minHeight f)
     (he : f p.endpoint = c) : p.minHeight f = c :=
   le_antisymm (he ▸ minHeight_le_apply_endpoint p) hge
 
-/-- The minimal height of a concatenation `p * q` is the smaller of the minimal height of `p` and
-the endpoint height of `p` plus the minimal height of `q`. -/
+/-- The minimal height of a concatenation $`p \cdot q` is the smaller of the minimal height of
+{lean}`p` and the endpoint height of {lean}`p` plus the minimal height of {lean}`q`. -/
 @[simp]
 theorem minHeight_mul (p q : PLPath 𝕜 V) :
     (p * q).minHeight f = min (p.minHeight f) (f p.endpoint + q.minHeight f) := by
@@ -345,7 +359,7 @@ theorem minHeight_reverse (p : PLPath 𝕜 V) :
 theorem minHeight_straight (v : V) : (straight 𝕜 v).minHeight f = min 0 (f v) := by
   simp [straight_def]
 
-/-- An excursion along `-v` followed by `v` has minimum height `min 0 (-f v)`. -/
+/-- An excursion along $`-v` followed by {lean}`v` has minimum height {lean}`min 0 (-f v)`. -/
 theorem minHeight_straight_neg_mul_straight (v : V) :
     (straight 𝕜 (-v) * straight 𝕜 v).minHeight f = min 0 (-f v) := by
   simp [← min_add_add_left]
@@ -358,13 +372,15 @@ section ListLower
 
 variable (f : Dual 𝕜 V) (x : V)
 
-/-- `reflectRecords f x c l` reflects, by `Module.preReflection x f`, the pieces of the path
-presented by `l` along which the running height (starting from `0`) increases, stays at most `c`,
-and is at most every later height; it keeps the rest of the path, in particular every excursion
-that returns to a height reached before. For a segment `v` followed by `l`, the height relative to
-the start of `v` is at least `f v + listMinHeight f l` from the end of `v` on. When
-`r = min (f v + listMinHeight f l) c` is positive, `v` is cut at height `r` into the reflected
-initial piece `(r / f v) • v` and the kept piece `(1 - r / f v) • v`. -/
+/-- {name (full := TauCeti.PLPath.reflectRecords)}`reflectRecords` applied to $`f`, $`x`, $`c` and
+$`l` reflects, by {lean}`Module.preReflection x f`, the pieces of the path presented by $`l` along
+which the running height (starting from $`0`) increases, stays at most {lean}`c`, and is at most
+every later height; it keeps the rest of the path, in particular every excursion that returns to a
+height reached before. For a segment $`v` followed by $`l`, the height relative to the start of $`v`
+is at least $`f(v) + \operatorname{listMinHeight}(f, l)` from the end of $`v` on. When
+$`r = \min(f(v) + \operatorname{listMinHeight}(f, l), c)` is positive, $`v` is cut at height $`r`
+into the reflected initial piece $`(r / f v) \cdot v` and the kept piece $`(1 - r / f v) \cdot v`.
+-/
 def reflectRecords (c : 𝕜) : List V → List V
   | [] => []
   | v :: l =>
@@ -373,10 +389,10 @@ def reflectRecords (c : 𝕜) : List V → List V
         (1 - min (f v + listMinHeight f l) c / f v) • v :: reflectRecords (c - f v) l
     else v :: reflectRecords (c - f v) l
 
-/-- Littelmann's lowering operator on segment lists. With `h = listMinHeight f l`, it is defined
-when the final height is at least `h + 1`, and then reflects the pieces of the path along which the
-height increases from `h` to `h + 1` while staying at most every later height
-(`TauCeti.PLPath.reflectRecords`). -/
+/-- Littelmann's lowering operator on segment lists. With $`h = \operatorname{listMinHeight}(f, l)`,
+it is defined when the final height is at least $`h + 1`, and then reflects the pieces of the path
+along which the height increases from $`h` to $`h + 1` while staying at most every later height
+({name}`TauCeti.PLPath.reflectRecords`). -/
 def listLower (l : List V) : Option (List V) :=
   if 1 ≤ f l.sum - listMinHeight f l then some (reflectRecords f x (listMinHeight f l + 1) l)
   else none
@@ -406,10 +422,10 @@ theorem listLower_def (l : List V) :
       some (reflectRecords f x (listMinHeight f l + 1) l) else none :=
   (rfl)
 
-/-- Capped reflection only cuts segments at fractions in `[0, 1]` and reflects some of the pieces
-by `s = preReflection x f`. So if a set `T` is stable under positive rescaling and under `s`, and
-contains every segment of `l`, then it contains every nonstationary segment of
-`reflectRecords f x c l`. -/
+/-- Capped reflection only cuts segments at fractions in $`[0, 1]` and reflects some of the pieces
+by $`s = \operatorname{preReflection}(x, f)`. So if a set {lean}`T` is stable under positive
+rescaling and under $`s`, and contains every segment of {lean}`l`, then it contains every
+nonstationary segment of {lean}`reflectRecords f x c l`. -/
 theorem mem_of_mem_reflectRecords {T : Set V} (hpos : ∀ a : 𝕜, 0 < a → ∀ v ∈ T, a • v ∈ T)
     (hs : Set.MapsTo (preReflection x f) T T) (hl : ∀ v ∈ l, v ∈ T) {w : V}
     (hw : w ∈ reflectRecords f x c l) (hw0 : w ≠ 0) : w ∈ T := by
@@ -433,8 +449,8 @@ theorem mem_of_mem_reflectRecords {T : Set V} (hpos : ∀ a : 𝕜, 0 < a → �
       · exact hl.1
       · exact ih hl.2 hw
 
-/-- Reflecting the records up to height `c` subtracts from the endpoint `x` times the increase,
-along the path, of the minimum of `c` and the later minimal height. -/
+/-- Reflecting the records up to height {lean}`c` subtracts from the endpoint {lean}`x` times the
+increase, along the path, of the minimum of {lean}`c` and the later minimal height. -/
 theorem sum_reflectRecords (c : 𝕜) (l : List V) :
     (reflectRecords f x c l).sum = l.sum - (min (f l.sum) c - min (listMinHeight f l) c) • x := by
   induction l generalizing c with
@@ -459,9 +475,9 @@ theorem sum_reflectRecords (c : 𝕜) (l : List V) :
       simp only [List.sum_cons, ih]
       module
 
-/-- Reflecting the records up to height `c` lowers the minimal height by the increase, along the
-path, of the minimum of `c` and the later minimal height. Compare
-`TauCeti.PLPath.sum_reflectRecords`, by which the final height drops by twice this amount. -/
+/-- Reflecting the records up to height {lean}`c` lowers the minimal height by the increase, along
+the path, of the minimum of {lean}`c` and the later minimal height. Compare
+{name}`TauCeti.PLPath.sum_reflectRecords`, by which the final height drops by twice this amount. -/
 theorem listMinHeight_reflectRecords (hx : f x = 2) (c : 𝕜) (l : List V) :
     listMinHeight f (reflectRecords f x c l) =
       listMinHeight f l - (min (f l.sum) c - min (listMinHeight f l) c) := by
@@ -512,8 +528,8 @@ theorem sum_of_listLower_eq_some (h : listLower f x l₁ = some l₂) : l₂.sum
   rw [← Option.some.inj h, sum_reflectRecords, min_eq_right (by linarith),
     min_eq_left (by linarith), add_sub_cancel_left, one_smul]
 
-/-- Reflecting the records of a concatenation `l₁ ++ l₂` up to the cap `c`: on `l₁`, the later
-heights in `l₂` act as a further cap. -/
+/-- Reflecting the records of a concatenation $`l_1 ++ l_2` up to the cap {lean}`c`: on {lean}`l₁`,
+the later heights in {lean}`l₂` act as a further cap. -/
 theorem reflectRecords_append (c : 𝕜) (l₁ l₂ : List V) :
     reflectRecords f x c (l₁ ++ l₂) =
       reflectRecords f x (min c (f l₁.sum + listMinHeight f l₂)) l₁ ++
@@ -591,8 +607,8 @@ private theorem zero_lt_apply_of_zero_lt_min_cons (w : V)
   have := listMinHeight_nonpos (f := f) (w :: l)
   linarith
 
-/-- Merging `v` and `μ • v` when the first segment is reflected entirely and the second one in
-part. -/
+/-- Merging {lean}`v` and $`\mu \cdot v` when the first segment is reflected entirely and the second
+one in part. -/
 private theorem normalize_reflectRecords_cons_smul_of_pos {μ : 𝕜} (hfv : 0 < f v)
     (h₂ : 0 < min (μ * f v + listMinHeight f l) (c - f v)) :
     normalize 𝕜 (reflectRecords f x c (v :: μ • v :: l)) =
@@ -631,8 +647,8 @@ private theorem normalize_reflectRecords_cons_smul_of_pos {μ : 𝕜} (hfv : 0 <
   -- Erase the stationary segment, then merge the two reflected pieces.
   simp only [normalize_cons, consMerge_zero, consMerge_consMerge hray]
 
-/-- Merging `v` and `μ • v` when the first segment is reflected in part and the second one is
-kept. -/
+/-- Merging {lean}`v` and $`\mu \cdot v` when the first segment is reflected in part and the second
+one is kept. -/
 private theorem normalize_reflectRecords_cons_smul_of_nonpos {μ : 𝕜}
     (hμ : 0 ≤ μ) (h₁ : 0 < min (f v + listMinHeight f (μ • v :: l)) c)
     (h₂ : min (μ * f v + listMinHeight f l) (c - f v) ≤ 0) :
@@ -664,7 +680,7 @@ private theorem normalize_reflectRecords_cons_smul_of_nonpos {μ : 𝕜}
   simp only [List.cons_append, List.nil_append] at hm
   rw [hm, div_mul_smul_smul_cancel_left h1μ, e₂]
 
-/-- Merging `v` and `μ • v` when no part of either segment is reflected. -/
+/-- Merging {lean}`v` and $`\mu \cdot v` when no part of either segment is reflected. -/
 private theorem normalize_reflectRecords_cons_smul_of_cap_nonpos {μ : 𝕜} (hμ : 0 ≤ μ)
     (h₁ : min (f v + listMinHeight f (μ • v :: l)) c ≤ 0) :
     normalize 𝕜 (reflectRecords f x c (v :: μ • v :: l)) =
@@ -767,21 +783,23 @@ section RootOperator
 
 variable (f : Dual 𝕜 V) (x : V)
 
-/-- Littelmann's lowering operator `f_α` on paths, for the root `α = x` and the coroot pairing
-`f = ⟨-, α^∨⟩`. Let `h` be the minimal height, `t₀` the last time at which the height equals `h`
-and `t₁` the first time from which on the height is at least `h + 1`. Between `t₀` and `t₁`, the
-pieces along which the height increases and stays at most every later height are reflected by
-`Module.preReflection x f`, the equal-height excursions are kept, and the rest of the path after
-`t₁` is translated by `-x`. It is `none` when `f (π 1) - h < 1`. -/
+/-- Littelmann's lowering operator $`f_{\alpha}` on paths, for the root $`\alpha = x` and the coroot
+pairing $`f = \langle -, \alpha^\vee \rangle`. Let $`h` be the minimal height, $`t_0` the last time
+at which the height equals $`h` and $`t_1` the first time from which on the height is at least
+$`h + 1`. Between $`t_0` and $`t_1`, the pieces along which the height increases and stays at most
+every later height are reflected by {lean}`Module.preReflection x f`, the equal-height excursions
+are kept, and the rest of the path after $`t_1` is translated by $`-x`. It is {name}`none` when
+$`f (\pi 1) - h < 1`. -/
 noncomputable def lower (p : PLPath 𝕜 V) : Option (PLPath 𝕜 V) :=
   (listLower f x p.segments).map (ofSegments 𝕜)
 
-/-- Littelmann's raising operator `e_α` on paths, the conjugate of `TauCeti.PLPath.lower` by the
-reversal of paths. Let `h` be the minimal height, `t₁` the first time at which the height equals
-`h` and `t₀` the last time up to which the height is at least `h + 1`. Between `t₀` and `t₁`, the
-pieces along which the height decreases and stays at most every earlier height are reflected by
-`Module.preReflection x f`, the equal-height excursions are kept, and the rest of the path after
-`t₁` is translated by `x`. It is `none` when `-1 < h`. -/
+/-- Littelmann's raising operator $`e_{\alpha}` on paths, the conjugate of
+{name}`TauCeti.PLPath.lower` by the reversal of paths. Let $`h` be the minimal height, $`t_1` the
+first time at which the height equals $`h` and $`t_0` the last time up to which the height is at
+least $`h + 1`. Between $`t_0` and $`t_1`, the pieces along which the height decreases and stays at
+most every earlier height are reflected by {lean}`Module.preReflection x f`, the equal-height
+excursions are kept, and the rest of the path after $`t_1` is translated by {lean}`x`. It is
+{name}`none` when $`-1 < h`. -/
 noncomputable def raise (p : PLPath 𝕜 V) : Option (PLPath 𝕜 V) :=
   (lower f x p.reverse).map reverse
 
@@ -808,30 +826,30 @@ theorem lower_reverse (p : PLPath 𝕜 V) : lower f x p.reverse = (raise f x p).
   simp [raise_def, Option.map_map, reverse_involutive.comp_self]
 
 /-- The lowering operator is defined exactly when the final height exceeds the minimal height by
-at least `1`. -/
+at least $`1`. -/
 @[simp]
 theorem lower_eq_none_iff : lower f x p = none ↔ f p.endpoint - p.minHeight f < 1 := by
   rw [lower, Option.map_eq_none_iff, listLower_eq_none_iff, endpoint_def, minHeight_def]
 
-/-- The raising operator is defined exactly when the minimal height is at most `-1`. -/
+/-- The raising operator is defined exactly when the minimal height is at most $`-1`. -/
 @[simp]
 theorem raise_eq_none_iff : raise f x p = none ↔ -1 < p.minHeight f := by
   rw [raise_def, Option.map_eq_none_iff, lower_eq_none_iff, minHeight_reverse, endpoint_reverse,
     map_neg]
   constructor <;> intro h <;> linarith
 
-/-- Lowering subtracts `x` from the endpoint. -/
+/-- Lowering subtracts {lean}`x` from the endpoint. -/
 theorem endpoint_of_lower_eq_some (h : lower f x p = some q) : q.endpoint = p.endpoint - x := by
   obtain ⟨l, hl, rfl⟩ := Option.map_eq_some_iff.1 h
   rw [endpoint_ofSegments, sum_of_listLower_eq_some hl, endpoint_def]
 
-/-- Raising adds `x` to the endpoint. -/
+/-- Raising adds {lean}`x` to the endpoint. -/
 theorem endpoint_of_raise_eq_some (h : raise f x p = some q) : q.endpoint = p.endpoint + x := by
   obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.1 h
   rw [endpoint_reverse, endpoint_of_lower_eq_some hr, endpoint_reverse]
   abel
 
-/-- **Lowering lowers the minimal height by one**: `min H(f_α π) = min H(π) - 1`. -/
+/-- *Lowering lowers the minimal height by one*: $`\min H(f_{\alpha} \pi) = \min H(\pi) - 1`. -/
 theorem minHeight_of_lower_eq_some (hx : f x = 2) (h : lower f x p = some q) :
     q.minHeight f = p.minHeight f - 1 := by
   rw [← ofSegments_segments p, lower_ofSegments] at h
@@ -843,7 +861,7 @@ theorem minHeight_of_lower_eq_some (hx : f x = 2) (h : lower f x p = some q) :
     min_eq_right (by linarith), min_eq_left (by linarith)]
   ring
 
-/-- **Raising raises the minimal height by one**: `min H(e_α π) = min H(π) + 1`. -/
+/-- *Raising raises the minimal height by one*: $`\min H(e_{\alpha} \pi) = \min H(\pi) + 1`. -/
 theorem minHeight_of_raise_eq_some (hx : f x = 2) (h : raise f x p = some q) :
     q.minHeight f = p.minHeight f + 1 := by
   rw [raise_def] at h
@@ -852,14 +870,15 @@ theorem minHeight_of_raise_eq_some (hx : f x = 2) (h : raise f x p = some q) :
     minHeight_reverse, map_sub, endpoint_reverse, map_neg, hx]
   ring
 
-/-- Lowering shortens the lowering string by one: `H(1) - min H` drops by one under `f_α`. -/
+/-- Lowering shortens the lowering string by one: $`H(1) - \min H` drops by one under $`f_{\alpha}`.
+-/
 theorem apply_endpoint_sub_minHeight_of_lower_eq_some (hx : f x = 2) (h : lower f x p = some q) :
     f q.endpoint - q.minHeight f + 1 = f p.endpoint - p.minHeight f := by
   rw [endpoint_of_lower_eq_some h, minHeight_of_lower_eq_some hx h, map_sub, hx]
   ring
 
-/-- Lowering the straight path `t ↦ t • v` with `f v ≥ 1` reflects its initial piece, up to the
-time `1 / f v` at which the height reaches `1`. -/
+/-- Lowering the straight path $`t \mapsto t \cdot v` with {lean}`f v ≥ 1` reflects its initial
+piece, up to the time {lean}`1 / f v` at which the height reaches $`1`. -/
 theorem lower_straight (h : 1 ≤ f v) :
     lower f x (straight 𝕜 v) =
       some (straight 𝕜 (preReflection x f ((f v)⁻¹ • v)) * straight 𝕜 ((1 - (f v)⁻¹) • v)) := by

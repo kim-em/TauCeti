@@ -54,16 +54,16 @@ $`(z \cdot g)^{-1} \cdot (g \cdot z)` lies in $`L` the lemma applies.
 * {forward}`groupCohomology.IsCocycle₁.isCoboundary₁_of_commute`: Sah's lemma, for $`z` central in
   $`G`.
 * {forward}`groupCohomology.subsingleton_H1_of_commute`: Sah's lemma for a representation $`A`,
-  $`H^1(G, A) = 0` when $`z` is central and `A.ρ z - 1` is bijective.
+  $`H^1(G, A) = 0` when $`z` is central and $`\rho_A(z) - 1` is bijective.
 
 ## Provenance
 
 The argument is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
-2026 Anthropic, PBC), file `src/New/Congruences/Selmer/SelmerData.lean`, declarations
-`New.Selmer.SelmerDatum.cocycle_commutator_γ` and
-`New.Selmer.SelmerDatum.cocycle_eq_zero_of_sahGroup`, where it is stated for cocycles normalised
-to vanish at $`z`, with values in $`(O / a)^n` under a matrix representation. Here it is stated
-for an arbitrary action and an arbitrary bijective $`m \mapsto z \cdot m - m`.
+2026 Anthropic, PBC), file src/New/Congruences/Selmer/SelmerData.lean, declarations
+New.Selmer.SelmerDatum's commutator lemma for cocycles (at $`\gamma`) and New.Selmer.SelmerDatum's
+lemma that cocycles vanish for a Sah group, where it is stated for cocycles normalised to vanish at
+$`z`, with values in $`(O / a)^n` under a matrix representation. Here it is stated for an arbitrary
+action and an arbitrary bijective $`m \mapsto z \cdot m - m`.
 
 ## References
 

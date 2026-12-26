@@ -11,57 +11,63 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.HomologySe
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.TrivialityCriterion
 public import TauCeti.RepresentationTheory.Pi.Basic
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate cohomology of a product of representations
 
-Let `G` be a finite group and `M i` a family of representations of `G`, indexed by an arbitrary
-type `ι`. This file shows that Tate cohomology commutes with the product `Rep.pi M` in every
-integer degree:
+Let $`G` be a finite group and $`M(i)` a family of representations of $`G`, indexed by an arbitrary
+type $`\iota`. This file shows that Tate cohomology commutes with the product {name}`Rep.pi` applied
+to $`M` in every integer degree:
 
-`H-hat^n(G, ∏ i, M i) ≃ ∏ i, H-hat^n(G, M i)`,
+$`\hat{H}^n(G, \prod_i M(i)) \simeq \prod_i \hat{H}^n(G, M(i))`,
 
-the `i`-th component being induced by the projection onto `M i` (`linearEquivPi`).
+the $`i`-th component being induced by the projection onto $`M(i)`
+({forward (full := TauCeti.TateCohomology.linearEquivPi)}`linearEquivPi`).
 
-Degrees `0` and `-1` rest on the low-degree descriptions `H-hat^0 = Mᴳ / N_G M` and
-`H-hat^(-1) = ker N_G / I_G M`, where invariants, norms and the augmentation submodule `I_G M` of a
-product are all computed componentwise. For the norm image and the augmentation submodule this
-needs a choice in every factor at once, and for the latter also the finiteness of `G`
-(`Representation.mem_coinvariantsKer_pi_iff`). By Tate's triviality criterion, which needs only
-two consecutive degrees on the subgroups of prime-power order, a product of cohomologically
-trivial representations is then cohomologically trivial (`isZero_res_pi`). The
-products of the dimension-shifting sequences `0 → M i → Coind_⊥^G (M i) → ⋯ → 0` and
-`0 → ⋯ → Ind_⊥^G (M i) → M i → 0` are short exact with cohomologically trivial middle terms, so
-their connecting maps, which are natural in the projections, carry the low-degree computation to
-every degree.
+Degrees $`0` and $`-1` rest on the low-degree descriptions $`\hat{H}^0 = M^G / N_G M` and
+$`\hat{H}^{-1} = \ker N_G / I_G M`, where invariants, norms and the augmentation submodule $`I_G M`
+of a product are all computed componentwise. For the norm image and the augmentation submodule this
+needs a choice in every factor at once, and for the latter also the finiteness of $`G`
+({name}`Representation.mem_coinvariantsKer_pi_iff`). By Tate's triviality criterion, which needs
+only two consecutive degrees on the subgroups of prime-power order, a product of cohomologically
+trivial representations is then cohomologically trivial
+({forward (full := TauCeti.TateCohomology.isZero_res_pi)}`isZero_res_pi`). The products of the
+dimension-shifting sequences $`0 \to M(i) \to \operatorname{Coind}_\bot^G(M(i)) \to \cdots \to 0`
+and $`0 \to \cdots \to \operatorname{Ind}_\bot^G(M(i)) \to M(i) \to 0` are short exact with
+cohomologically trivial middle terms, so their connecting maps, which are natural in the
+projections, carry the low-degree computation to every degree.
 
-Consequently the **Herbrand quotient of a product** is the product of the Herbrand quotients of
-the factors, as soon as all but finitely many factors have trivial Tate cohomology in degrees `0`
-and `-1`. This is the shape of the `S`-ideles of a Galois extension `L/K` of number fields: they
-are the product over the places `v` of `K` of the Galois modules `∏_{w ∣ v} L_wˣ` for `v ∈ S` and
-`∏_{w ∣ v} 𝒪_wˣ` for `v ∉ S`, and the factors of the second kind are cohomologically trivial
-when `L/K` is unramified at `v`.
+Consequently the *Herbrand quotient of a product* is the product of the Herbrand quotients of the
+factors, as soon as all but finitely many factors have trivial Tate cohomology in degrees $`0` and
+$`-1`. This is the shape of the $`S`-ideles of a Galois extension $`L/K` of number fields: they are
+the product over the places $`v` of $`K` of the Galois modules $`\prod_{w \mid v} L_w^x` for
+$`v \in S` and $`\prod_{w \mid v} \mathcal{O}_w^x` for $`v \notin S`, and the factors of the second
+kind are cohomologically trivial when $`L/K` is unramified at $`v`.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.linearEquivPi`: `H-hat^n(G, ∏ i, M i) ≃ ∏ i, H-hat^n(G, M i)` for every
-  `n : ℤ`.
+* {forward}`TauCeti.TateCohomology.linearEquivPi`:
+  $`\hat{H}^n(G, \prod_i M(i)) \simeq \prod_i \hat{H}^n(G, M(i))` for every $`n : \mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.TateCohomology.linearEquivPi_zero_H0π` and
-  `TauCeti.TateCohomology.linearEquivPi_negOne_HNegOneπ`: in degrees `0` and `-1` the equivalence
-  sends the class of an element to the family of the classes of its components.
-* `TauCeti.TateCohomology.isZero_res_pi`: a product of cohomologically trivial
+* {forward}`TauCeti.TateCohomology.linearEquivPi_zero_H0π` and
+  {forward}`TauCeti.TateCohomology.linearEquivPi_negOne_HNegOneπ`: in degrees $`0` and $`-1` the
+  equivalence sends the class of an element to the family of the classes of its components.
+* {forward}`TauCeti.TateCohomology.isZero_res_pi`: a product of cohomologically trivial
   representations is cohomologically trivial.
-* `TauCeti.TateCohomology.herbrandQuotient_pi`: `h(∏ i, M i) = ∏ i ∈ s, h(M i)` when the factors
-  outside the finite set `s` have trivial Tate cohomology in degrees `0` and `-1`.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_pi`:
+  $`h(\prod_i M(i)) = \prod_{i \in s} h(M(i))` when the factors outside the finite set $`s` have
+  trivial Tate cohomology in degrees $`0` and $`-1`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §2.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §§6–7.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §2.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §§6–7.
 -/
 
 public noncomputable section
@@ -75,7 +81,8 @@ namespace TauCeti.TateCohomology
 variable {R G ι : Type u} [CommRing R] [Group G] [Fintype G] (M : ι → Rep R G)
 
 omit [Fintype G] in
-/-- The projection of a product onto a factor, as a compatible pair along the identity of `G`. -/
+/-- The projection of a product onto a factor, as a compatible pair along the identity of {lean}`G`.
+-/
 private theorem isIntertwiningMap_proj (i : ι) :
     (Rep.pi M).ρ.IsIntertwiningMap ((M i).ρ.comp ((MulEquiv.refl G : G ≃* G) : G →* G))
       (LinearMap.proj i) :=
@@ -83,7 +90,8 @@ private theorem isIntertwiningMap_proj (i : ι) :
 
 /-! ### Degree zero -/
 
-/-- The family of the maps `H-hat^0(G, ∏ j, M j) → H-hat^0(G, M i)` induced by the projections. -/
+/-- The family of the maps $`\hat{H}^0(G, \prod_j M(j)) \to \hat{H}^0(G, M(i))` induced by the
+projections. -/
 private def H0ToPi : tateCohomology (Rep.pi M) 0 →ₗ[R] ∀ i, tateCohomology (M i) 0 :=
   LinearMap.pi fun i ↦ (_root_.TateCohomology.map _ (isIntertwiningMap_proj M i).toRes 0).hom
 
@@ -117,7 +125,7 @@ private theorem H0ToPi_bijective : Function.Bijective (H0ToPi M) := by
 
 /-! ### Degree minus one -/
 
-/-- The family of the maps `H-hat^(-1)(G, ∏ j, M j) → H-hat^(-1)(G, M i)` induced by the
+/-- The family of the maps $`\hat{H}^{-1}(G, \prod_j M(j)) \to \hat{H}^{-1}(G, M(i))` induced by the
 projections. -/
 private def HNegOneToPi : tateCohomology (Rep.pi M) (-1) →ₗ[R] ∀ i, tateCohomology (M i) (-1) :=
   LinearMap.pi fun i ↦ (_root_.TateCohomology.map _ (isIntertwiningMap_proj M i).toRes (-1)).hom
@@ -151,8 +159,8 @@ private theorem HNegOneToPi_bijective : Function.Bijective (HNegOneToPi M) := by
 /-! ### Products of cohomologically trivial representations -/
 
 omit [Fintype G] in
-/-- **A product of cohomologically trivial representations is cohomologically trivial.** By Tate's
-triviality criterion it suffices to check degrees `-1` and `0` on the subgroups of prime-power
+/-- *A product of cohomologically trivial representations is cohomologically trivial.* By Tate's
+triviality criterion it suffices to check degrees $`-1` and $`0` on the subgroups of prime-power
 order, where the Tate cohomology of the product is the product of the Tate cohomologies. -/
 theorem isZero_res_pi [Finite G]
     (hM : ∀ i (S : Subgroup G) [Fintype S] (n : ℤ),
@@ -182,7 +190,8 @@ theorem isZero_pi
 
 /-! ### Every degree -/
 
-/-- The family of the maps `H-hat^n(G, ∏ j, M j) → H-hat^n(G, M i)` induced by the projections. -/
+/-- The family of the maps $`\hat{H}^n(G, \prod_j M(j)) \to \hat{H}^n(G, M(i))` induced by the
+projections. -/
 private def toPi (n : ℤ) : tateCohomology (Rep.pi M) n →ₗ[R] ∀ i, tateCohomology (M i) n :=
   LinearMap.pi fun i ↦ ((tateCohomologyFunctor n).map (Rep.piProj M i)).hom
 
@@ -206,7 +215,7 @@ private theorem toPi_negOne : toPi M (-1) = HNegOneToPi M := by
   simp only [toPi, HNegOneToPi, LinearMap.pi_apply, map_isIntertwiningMap_proj]
 
 /-- The connecting maps of a product of short exact sequences with cohomologically trivial middle
-terms transport bijectivity of `toPi` from the third to the first terms, one degree up. -/
+terms transport bijectivity of {name}`toPi` from the third to the first terms, one degree up. -/
 private theorem toPi_bijective_of_shortExact {A B C : ι → Rep R G} (f : ∀ i, A i ⟶ B i)
     (g : ∀ i, B i ⟶ C i) (hfg : ∀ i, f i ≫ g i = 0)
     (hS : ∀ i, (ShortComplex.mk (f i) (g i) (hfg i)).ShortExact)
@@ -231,7 +240,7 @@ private theorem toPi_bijective_of_shortExact {A B C : ι → Rep R G} (f : ∀ i
   rw [← Function.Bijective.of_comp_iff' (Equiv.piCongrRight e).bijective, ← hcomm,
     Function.Bijective.of_comp_iff _ hδ]
 
-/-- `toPi` is bijective in every degree, for every family: degree `0` is the low-degree
+/-- {name}`toPi` is bijective in every degree, for every family: degree $`0` is the low-degree
 computation, and the dimension-shifting sequences move bijectivity up and down one degree. -/
 private theorem toPi_bijective (n : ℤ) : ∀ M : ι → Rep R G, Function.Bijective (toPi M n) := by
   induction n using Int.induction_on with
@@ -251,28 +260,29 @@ private theorem toPi_bijective (n : ℤ) : ∀ M : ι → Rep R G, Function.Bije
     rw [sub_add_cancel]
     exact ih _
 
-/-- **Tate cohomology commutes with products** in every integer degree:
-`H-hat^n(G, ∏ i, M i) ≃ ∏ i, H-hat^n(G, M i)`, the `i`-th component being induced by the
-projection onto `M i`. -/
+/-- *Tate cohomology commutes with products* in every integer degree:
+$`\hat{H}^n(G, \prod_i M(i)) \simeq \prod_i \hat{H}^n(G, M(i))`, the $`i`-th component being induced
+by the projection onto $`M(i)`. -/
 def linearEquivPi (n : ℤ) : tateCohomology (Rep.pi M) n ≃ₗ[R] ∀ i, tateCohomology (M i) n :=
   LinearEquiv.ofBijective (toPi M n) (toPi_bijective n M)
 
-/-- The `i`-th component of `linearEquivPi` is induced by the projection onto `M i`. -/
+/-- The {lean}`i`-th component of {name}`linearEquivPi` is induced by the projection onto
+{lean}`M i`. -/
 @[simp]
 theorem linearEquivPi_apply (n : ℤ) (x : tateCohomology (Rep.pi M) n) (i : ι) :
     linearEquivPi M n x i = ((tateCohomologyFunctor n).map (Rep.piProj M i)).hom x :=
   (rfl)
 
-/-- In degree `0`, `linearEquivPi` sends the class of an invariant element of the product to the
-family of the classes of its components. -/
+/-- In degree $`0`, {name}`linearEquivPi` sends the class of an invariant element of the product to
+the family of the classes of its components. -/
 theorem linearEquivPi_zero_H0π (y : (Rep.pi M).ρ.invariants) (i : ι) :
     linearEquivPi M 0 (H0π (Rep.pi M) y) i =
       H0π (M i) ⟨y.val i, ((Representation.mem_invariants_pi_iff _).1 y.property) i⟩ := by
   rw [← H0ToPi_H0π, ← toPi_zero]
   rfl
 
-/-- In degree `-1`, `linearEquivPi` sends the class of a norm-zero element of the product to the
-family of the classes of its components. -/
+/-- In degree $`-1`, {name}`linearEquivPi` sends the class of a norm-zero element of the product to
+the family of the classes of its components. -/
 theorem linearEquivPi_negOne_HNegOneπ (y : ker (Rep.pi M).ρ.norm) (i : ι) :
     linearEquivPi M (-1) (HNegOneπ (Rep.pi M) y) i =
       HNegOneπ (M i) ⟨y.val i, (Representation.mem_ker_norm_pi_iff _).1 y.property i⟩ := by
@@ -281,9 +291,9 @@ theorem linearEquivPi_negOne_HNegOneπ (y : ker (Rep.pi M).ρ.norm) (i : ι) :
 
 /-! ### The Herbrand quotient of a product -/
 
-/-- **The Herbrand quotient of a product** of representations of a finite group is the product of
-the Herbrand quotients of the factors, when the factors outside a finite set `s` have trivial Tate
-cohomology in degrees `0` and `-1`. In particular, for a finite index type it is the product of
+/-- *The Herbrand quotient of a product* of representations of a finite group is the product of the
+Herbrand quotients of the factors, when the factors outside a finite set {lean}`s` have trivial Tate
+cohomology in degrees $`0` and $`-1`. In particular, for a finite index type it is the product of
 all the Herbrand quotients. -/
 theorem herbrandQuotient_pi (s : Finset ι)
     (h0 : ∀ i ∉ s, Subsingleton (tateCohomology (M i) 0))

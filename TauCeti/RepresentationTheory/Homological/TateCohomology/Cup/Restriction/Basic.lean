@@ -7,18 +7,22 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Product
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.AllDegrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the Tate cup product
 
-Restriction preserves the Tate cup product with a degree-zero right factor in every integer
-degree (`cup_res_zero_right`). An invariant vector represents the right factor, so coefficient
-naturality gives this base case of the all-degree restriction law used in Tate's theorem. In
-bidegree `(0, 0)`, restriction carries an invariant pure tensor to the tensor of its restrictions.
+Restriction preserves the Tate cup product with a degree-zero right factor in every integer degree
+({forward (full := TauCeti.TateCohomology.cup_res_zero_right)}`cup_res_zero_right`). An invariant
+vector represents the right factor, so coefficient naturality gives this base case of the all-degree
+restriction law used in Tate's theorem. In bidegree $`(0, 0)`, restriction carries an invariant pure
+tensor to the tensor of its restrictions.
 
 The product and restriction are those of the existing Tate cohomology API. See
-Artin and Tate, *Class Field Theory*, Preliminaries, §2, and Brown,
-*Cohomology of Groups*, Chapter VI, §5.
+Artin and Tate, _Class Field Theory_, Preliminaries, §2, and Brown,
+_Cohomology of Groups_, Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -51,8 +55,8 @@ private theorem restrict_invariant_pure_tensor (M N : Rep k G) (H : Subgroup G)
             (Rep.res H.subtype N).ρ.invariants).val) := by
   rfl
 
-/-- Restriction commutes with the degree-zero cup product in its `cupH0` normal form.
-This is the form used by `simp` after reducing `cup` and `res` in degree zero. -/
+/-- Restriction commutes with the degree-zero cup product in its {name}`cupH0` normal form. This is
+the form used by {tactic}`simp` after reducing {name}`cup` and {name}`res` in degree zero. -/
 @[simp]
 theorem cupH0_H0Res (M N : Rep k G) (H : Subgroup G)
     (x : tateCohomology M 0) (y : tateCohomology N 0) :

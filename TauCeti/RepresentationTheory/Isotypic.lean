@@ -11,45 +11,55 @@ public import TauCeti.RepresentationTheory.Admissible
 public import TauCeti.RingTheory.SimpleModule.Isotypic
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotypic components of a representation
 
-For representations `ρ` on `V` and `σ` on `W` of a monoid `G`, the `σ`-isotypic component `V(σ)`
-of `ρ` is the sum of the images of the `G`-equivariant maps from `σ` to `ρ`. It is stable under
-`G`. For irreducible `σ` it is Mathlib's `isotypicComponent` of the simple `k[G]`-module
-`σ.asModule` in `ρ.asModule`, and evaluating `Hom_G(σ, ρ)` at a nonzero vector of `W` embeds it
-into `V(σ)`. This bounds the multiplicity of `σ` in `ρ` by the dimension of `V(σ)`, so a
-representation with finite-dimensional isotypic components has finite multiplicities. For a
-`(𝔤, K)`-module `M` (`TauCeti/RepresentationTheory/GKModule/Basic.lean`), the isotypic components
-of `M.ρ` are `K`-stable but not `𝔤`-stable in general, since `𝔤` moves `K`-types.
+For representations $`\rho` on $`V` and $`\sigma` on $`W` of a monoid $`G`, the $`\sigma`-isotypic
+component $`V(\sigma)` of $`\rho` is the sum of the images of the $`G`-equivariant maps from
+$`\sigma` to $`\rho`. It is stable under $`G`. For irreducible $`\sigma` it is Mathlib's
+{name}`isotypicComponent` of the simple $`k[G]`-module {name}`Representation.asModule` of
+$`\sigma` in the $`k[G]`-module of $`\rho`, and evaluating $`\operatorname{Hom}_G(\sigma, \rho)` at
+a nonzero vector of $`W` embeds it into $`V(\sigma)`. This bounds the multiplicity of $`\sigma` in
+$`\rho` by the dimension of $`V(\sigma)`, so a representation with finite-dimensional isotypic
+components has finite multiplicities. For a $`(\mathfrak{g}, K)`-module $`M`
+({module -checked}`TauCeti.RepresentationTheory.GKModule.Basic`), the isotypic components of the
+underlying $`K`-representation $`\rho` of $`M` are $`K`-stable but not $`\mathfrak{g}`-stable in
+general, since $`\mathfrak{g}` moves $`K`-types.
 
 ## Main definitions
 
-* `Representation.isotypicComponent ρ σ`: the `σ`-isotypic component of `ρ`.
-* `Representation.isotypicComponentSubrep ρ σ`: the isotypic component as a subrepresentation.
-* `Representation.evalIntertwiningMap ρ σ w`: evaluation of `Hom_G(σ, ρ)` at `w`, with values in
-  the isotypic component.
+* {forward}`Representation.isotypicComponent` of $`\rho` and $`\sigma`: the $`\sigma`-isotypic
+  component of $`\rho`.
+* {forward}`Representation.isotypicComponentSubrep` of $`\rho` and $`\sigma`: the isotypic
+  component as a subrepresentation.
+* {forward}`Representation.evalIntertwiningMap` of $`\rho`, $`\sigma` and $`w`: evaluation of
+  $`\operatorname{Hom}_G(\sigma, \rho)` at $`w`, with values in the isotypic component.
 
 ## Main statements
 
-* `Representation.mem_isotypicComponent_iff`: for irreducible `σ`, the isotypic component is
-  Mathlib's `isotypicComponent` of the simple `k[G]`-module `σ.asModule`.
-* `Representation.evalIntertwiningMap_injective`: for irreducible `σ` and `w ≠ 0`, evaluation at
-  `w` embeds `Hom_G(σ, ρ)` into the isotypic component `V(σ)`.
-* `Representation.multiplicity_le_rank_isotypicComponent`: for irreducible `σ`, the multiplicity
-  of `σ` is at most the dimension of the isotypic component.
-* `Representation.hasFiniteMultiplicities_of_finiteDimensional_isotypicComponent`: a
+* {forward}`Representation.mem_isotypicComponent_iff`: for irreducible $`\sigma`, the isotypic
+  component is Mathlib's {name}`isotypicComponent` of the simple $`k[G]`-module
+  {name}`Representation.asModule` of $`\sigma`.
+* {forward}`Representation.evalIntertwiningMap_injective`: for irreducible $`\sigma` and $`w \ne 0`,
+  evaluation at $`w` embeds $`\operatorname{Hom}_G(\sigma, \rho)` into the isotypic component
+  $`V(\sigma)`.
+* {forward}`Representation.multiplicity_le_rank_isotypicComponent`: for irreducible $`\sigma`, the
+  multiplicity of $`\sigma` is at most the dimension of the isotypic component.
+* {forward}`Representation.hasFiniteMultiplicities_of_finiteDimensional_isotypicComponent`: a
   representation whose isotypic components are finite-dimensional has finite multiplicities.
-* `Representation.iSupIndep_isotypicComponent`: the isotypic components of pairwise inequivalent
-  irreducible representations are independent.
-* `Representation.iSup_isotypicComponent_eq_top`: a semisimple representation is the sum of the
-  isotypic components of a family containing every irreducible subrepresentation up to
+* {forward}`Representation.iSupIndep_isotypicComponent`: the isotypic components of pairwise
+  inequivalent irreducible representations are independent.
+* {forward}`Representation.iSup_isotypicComponent_eq_top`: a semisimple representation is the sum of
+  the isotypic components of a family containing every irreducible subrepresentation up to
   equivalence.
 
 ## References
 
-* N. R. Wallach, *Real Reductive Groups I*, Academic Press (1988), §3.3.
+* N. R. Wallach, _Real Reductive Groups I_, Academic Press (1988), §3.3.
 -/
 
 public section
@@ -63,20 +73,22 @@ section CommSemiring
 variable [CommSemiring k] [AddCommMonoid V] [Module k V] [AddCommMonoid W] [Module k W]
   (ρ : Representation k G V) (σ : Representation k G W)
 
-/-- The **`σ`-isotypic component** `V(σ)` of a representation `ρ`: the sum of the images of the
-`G`-equivariant linear maps from `σ` to `ρ`. For irreducible `σ` it is the sum of the
-subrepresentations isomorphic to `σ` (`Representation.mem_isotypicComponent_iff`). It is stable
-under `G` (`Representation.isotypicComponentSubrep`). -/
+/-- The *{lean}`σ`-isotypic component* $`V(\sigma)` of a representation {lean}`ρ`: the sum of the
+images of the {lean}`G`-equivariant linear maps from {lean}`σ` to {lean}`ρ`. For irreducible
+{lean}`σ` it is the sum of the subrepresentations isomorphic to {lean}`σ`
+({forward}`Representation.mem_isotypicComponent_iff`). It is stable under {lean}`G`
+({forward}`Representation.isotypicComponentSubrep`). -/
 def isotypicComponent : Submodule k V :=
   ⨆ f : IntertwiningMap σ ρ, LinearMap.range f.toLinearMap
 
-/-- The isotypic component is the supremum of the ranges of the `G`-equivariant maps from `σ`. -/
+/-- The isotypic component is the supremum of the ranges of the {lean}`G`-equivariant maps from
+{lean}`σ`. -/
 theorem isotypicComponent_def :
     ρ.isotypicComponent σ = ⨆ f : IntertwiningMap σ ρ, LinearMap.range f.toLinearMap :=
   (rfl)
 
-/-- The isotypic component is the least submodule containing the ranges of all `G`-equivariant
-maps from `σ`. -/
+/-- The isotypic component is the least submodule containing the ranges of all {lean}`G`-equivariant
+maps from {lean}`σ`. -/
 theorem isotypicComponent_le_iff {P : Submodule k V} :
     ρ.isotypicComponent σ ≤ P ↔ ∀ f : IntertwiningMap σ ρ, LinearMap.range f.toLinearMap ≤ P := by
   rw [isotypicComponent_def, iSup_le_iff]
@@ -91,7 +103,7 @@ theorem apply_mem_isotypicComponent (f : IntertwiningMap σ ρ) (w : W) :
     f w ∈ ρ.isotypicComponent σ :=
   range_le_isotypicComponent f ⟨w, rfl⟩
 
-/-- The isotypic component is stable under `G`. -/
+/-- The isotypic component is stable under {lean}`G`. -/
 theorem apply_mem_isotypicComponent_of_mem (g : G) {v : V} (hv : v ∈ ρ.isotypicComponent σ) :
     ρ g v ∈ ρ.isotypicComponent σ := by
   refine Submodule.iSup_induction _ (motive := fun v ↦ ρ g v ∈ ρ.isotypicComponent σ) hv ?_ ?_ ?_
@@ -114,8 +126,8 @@ theorem mem_isotypicComponentSubrep {v : V} :
     v ∈ ρ.isotypicComponentSubrep σ ↔ v ∈ ρ.isotypicComponent σ :=
   Iff.rfl
 
-/-- Evaluation of `G`-equivariant maps `σ → ρ` at a vector `w`, which lands in the isotypic
-component `V(σ)`. -/
+/-- Evaluation of {lean}`G`-equivariant maps $`\sigma \to \rho` at a vector {lean}`w`, which lands
+in the isotypic component $`V(\sigma)`. -/
 def evalIntertwiningMap (w : W) : IntertwiningMap σ ρ →ₗ[k] ρ.isotypicComponent σ where
   toFun f := ⟨f w, apply_mem_isotypicComponent f w⟩
   map_add' _ _ := rfl
@@ -134,8 +146,9 @@ variable [Field k] [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
   {ρ : Representation k G V} {σ : Representation k G W}
 
 open scoped MonoidAlgebra in
-/-- For irreducible `σ`, the isotypic component is Mathlib's `isotypicComponent` of the simple
-`k[G]`-module `σ.asModule` in `ρ.asModule`, read on `V` through `Representation.asModuleEquiv`. -/
+/-- For irreducible {lean}`σ`, the isotypic component is Mathlib's {name}`isotypicComponent` of the
+simple $`k[G]`-module {lean}`σ.asModule` in {lean}`ρ.asModule`, read on {lean}`V` through
+{name}`Representation.asModuleEquiv`. -/
 theorem mem_isotypicComponent_iff [σ.IsIrreducible] {v : V} :
     v ∈ ρ.isotypicComponent σ ↔
       ρ.asModuleEquiv.symm v ∈ _root_.isotypicComponent k[G] ρ.asModule σ.asModule := by
@@ -173,8 +186,9 @@ theorem mem_isotypicComponent_iff [σ.IsIrreducible] {v : V} :
       rw [map_add]
       exact add_mem hx hy
 
-/-- For irreducible `σ`, evaluation at a nonzero vector is injective on `Hom_G(σ, ρ)`: a nonzero
-equivariant map from an irreducible representation is injective. -/
+/-- For irreducible {lean}`σ`, evaluation at a nonzero vector is injective on
+$`\operatorname{Hom}_G(\sigma, \rho)`: a nonzero equivariant map from an irreducible representation
+is injective. -/
 theorem evalIntertwiningMap_injective [σ.IsIrreducible] {w : W} (hw : w ≠ 0) :
     Function.Injective (ρ.evalIntertwiningMap σ w) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -183,8 +197,8 @@ theorem evalIntertwiningMap_injective [σ.IsIrreducible] {w : W} (hw : w ≠ 0) 
   · exact absurd (hinj (by simpa using congrArg Subtype.val hf)) hw
   · exact h0
 
-/-- For irreducible `σ`, a finite-dimensional isotypic component `V(σ)` makes `Hom_G(σ, ρ)`
-finite-dimensional. -/
+/-- For irreducible {lean}`σ`, a finite-dimensional isotypic component $`V(\sigma)` makes
+$`\operatorname{Hom}_G(\sigma, \rho)` finite-dimensional. -/
 theorem finiteDimensional_intertwiningMap_of_finiteDimensional_isotypicComponent
     [σ.IsIrreducible] [FiniteDimensional k (ρ.isotypicComponent σ)] :
     FiniteDimensional k (IntertwiningMap σ ρ) := by
@@ -192,8 +206,8 @@ theorem finiteDimensional_intertwiningMap_of_finiteDimensional_isotypicComponent
   obtain ⟨w, hw⟩ := exists_ne (0 : W)
   exact Module.Finite.of_injective _ (evalIntertwiningMap_injective (ρ := ρ) hw)
 
-/-- For irreducible `σ`, the multiplicity of `σ` in `ρ` is at most the dimension of the isotypic
-component. -/
+/-- For irreducible {lean}`σ`, the multiplicity of {lean}`σ` in {lean}`ρ` is at most the dimension
+of the isotypic component. -/
 theorem multiplicity_le_rank_isotypicComponent [σ.IsIrreducible] :
     ρ.multiplicity σ ≤ (Module.rank k (ρ.isotypicComponent σ)).toENat := by
   have := Representation.IsIrreducible.nontrivial (ρ := σ) inferInstance
@@ -219,8 +233,8 @@ variable {ι : Type*} {W : ι → Type*} [∀ i, AddCommGroup (W i)] [∀ i, Mod
   {σ : ∀ i, Representation k G (W i)}
 
 open scoped MonoidAlgebra in
-/-- **The isotypic components of pairwise inequivalent irreducible representations are
-independent.** This is `TauCeti.iSupIndep_isotypicComponent` for the modules over the group
+/-- *The isotypic components of pairwise inequivalent irreducible representations are
+independent.* This is {name}`TauCeti.iSupIndep_isotypicComponent` for the modules over the group
 algebra. -/
 theorem iSupIndep_isotypicComponent [∀ i, (σ i).IsIrreducible]
     (hσ : ∀ i j, Nonempty ((σ i).Equiv (σ j)) → i = j) :
@@ -237,7 +251,7 @@ theorem iSupIndep_isotypicComponent [∀ i, (σ i).IsIrreducible]
     Submodule.mem_map_equiv]
   exact (Submodule.restrictScalars_mem k _ _).symm
 
-/-- **A semisimple representation is the sum of the isotypic components** of a family of
+/-- *A semisimple representation is the sum of the isotypic components* of a family of
 representations to one of which each irreducible subrepresentation is equivalent. -/
 theorem iSup_isotypicComponent_eq_top [ρ.IsSemisimpleRepresentation]
     (hσ : ∀ U : Subrepresentation ρ, U.toRepresentation.IsIrreducible →

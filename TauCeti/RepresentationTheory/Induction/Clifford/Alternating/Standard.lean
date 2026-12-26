@@ -11,23 +11,25 @@ public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Altern
 import Mathlib.RepresentationTheory.FinGroupCharZero
 import TauCeti.RepresentationTheory.Induction.Permutation
 
-/-!
-# The three-dimensional constituent for `A₄ ◁ S₄`
+set_option doc.verso true
 
-Restrict the standard representation of `S₄` to `A₄`. Its character is the fixed-point
-count minus one, with values `3, -1, 0, 0` on the four conjugacy classes. The character
+/-!
+# The three-dimensional constituent for $`A_4 \trianglelefteq S_4`
+
+Restrict the standard representation of $`S_4` to $`A_4`. Its character is the fixed-point
+count minus one, with values $`3, -1, 0, 0` on the four conjugacy classes. The character
 has norm one, so the restriction is irreducible over an algebraically closed field of
-characteristic zero. It has full inertia in `S₄`, since it extends to the standard
+characteristic zero. It has full inertia in $`S_4`, since it extends to the standard
 representation there. This supplies the nonlinear fixed constituent in Clifford theory
-for `A₄ ◁ S₄`, complementary to the two conjugate nontrivial linear characters.
+for $`A_4 \trianglelefteq S_4`, complementary to the two conjugate nontrivial linear characters.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 6.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §5.2.
-* Mathlib's character-norm criterion: `FDRep.simple_iff_char_is_norm_one`.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 6.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §5.2.
+* Mathlib's character-norm criterion: {name}`FDRep.simple_iff_char_is_norm_one`.
 * The standard representation's augmentation character formula:
-  `TauCeti.char_standardRepresentation`.
+  {name}`TauCeti.char_standardRepresentation`.
 -/
 
 public section
@@ -42,7 +44,7 @@ section Ring
 
 variable [CommRing k]
 
-/-- The standard representation of `S₄`, restricted to `A₄`. -/
+/-- The standard representation of $`S_4`, restricted to $`A_4`. -/
 noncomputable def alternatingGroupFourStandard : FDRep k (alternatingGroup (Fin 4)) :=
   (alternatingGroup (Fin 4)).resFDRep (FDRep.of (standardRepresentation k (Fin 4)))
 
@@ -83,7 +85,7 @@ private theorem standardCharacter_rep (i : Fin alternatingGroupFourClassData.num
   fin_cases i <;> decide
 
 /-- On the identity, double transpositions, and the two classes of three-cycles,
-the restricted standard character takes the values `3, -1, 0, 0`. -/
+the restricted standard character takes the values $`3, -1, 0, 0`. -/
 @[simp high]
 theorem character_alternatingGroupFourStandard_rep
     (i : Fin alternatingGroupFourClassData.numClasses) :
@@ -99,7 +101,7 @@ private theorem standard_norm_sum :
         ((Fintype.card {x : Fin 4 // g⁻¹.val x = x} : ℤ) - 1) = 12 := by
   decide
 
-/-- The restricted standard representation of `A₄` is irreducible over an algebraically
+/-- The restricted standard representation of $`A_4` is irreducible over an algebraically
 closed field of characteristic zero. -/
 theorem simple_alternatingGroupFourStandard (k : Type) [Field k] [IsAlgClosed k] [CharZero k] :
     Simple (alternatingGroupFourStandard k) := by
@@ -112,8 +114,8 @@ end Field
 
 variable [CommRing k]
 
-/-- The restricted standard representation of `A₄` is fixed by every conjugation from `S₄`.
-Its extension to `S₄` implements the conjugation isomorphisms. -/
+/-- The restricted standard representation of $`A_4` is fixed by every conjugation from $`S_4`.
+Its extension to $`S_4` implements the conjugation isomorphisms. -/
 @[simp]
 theorem inertia_alternatingGroupFourStandard :
     inertia (alternatingGroupFourStandard k) = ⊤ := by

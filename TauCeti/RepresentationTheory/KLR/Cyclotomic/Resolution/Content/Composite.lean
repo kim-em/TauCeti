@@ -9,13 +9,15 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.Sca
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.ReverseMap
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Scalar.Action
 
+set_option doc.verso true
+
 /-!
 # The cyclotomic resolution composite over content-corner coefficients
 
 The reverse map of the fixed-content cyclotomic presentation is linear over
-`R^Λ(β)ᵐᵒᵖ[T]`, the same coefficient ring as the differential. On the summand with extra
-colour `c`, their composite is multiplication by the coefficientwise opposite of
-`CyclotomicQuiverHeckeAlgebra.contentResolutionPolynomial P β Λ c`.
+$`R^{\Lambda}(\beta)^{mop}[T]`, the same coefficient ring as the differential. On the summand with
+extra colour $`c`, their composite is multiplication by the coefficientwise opposite of
+$`\operatorname{contentResolutionPolynomial}(P, \beta, \Lambda, c)`.
 
 This identifies the composite with the scalar already known to be regular in the
 content-corner polynomial ring. Regularity in that ring alone does not imply injectivity

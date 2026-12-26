@@ -11,29 +11,34 @@ public import Mathlib.RepresentationTheory.Invariants
 public import Mathlib.RepresentationTheory.Rep.Res
 import TauCeti.GroupTheory.Solvable.Basic
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.InflationRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounding `H²` of a finite solvable group from its cyclic subquotients
+# Bounding $`H^2` of a finite solvable group from its cyclic subquotients
 
-Let `A` be a representation of a finite solvable group `G`. Suppose that `H¹(H, A) = 0` for every
-subgroup `H` of `G`, and that for every normal subgroup `N` of prime index in such an `H` the
-order of `H²(H ⧸ N, A^N)` divides `[H : N]`. Then the order of `H²(G, A)` divides `#G`
-(`natCard_groupCohomology_two_dvd_natCard`); in particular `H²(G, A)` is finite.
+Let $`A` be a representation of a finite solvable group $`G`. Suppose that $`H^1(H, A) = 0` for
+every subgroup $`H` of $`G`, and that for every normal subgroup $`N` of prime index in such an $`H`
+the order of $`H^2(H / N, A^N)` divides $`[H : N]`. Then the order of $`H^2(G, A)` divides $`\#G`
+({forward (full := TauCeti.groupCohomology.natCard_groupCohomology_two_dvd_natCard)}`natCard_groupCohomology_two_dvd_natCard`);
+in particular $`H^2(G, A)` is finite.
 
-This is how the upper bound `#H²(Gal(L/K), Lˣ) ≤ [L : K]` for a finite Galois extension of local
-fields is reduced to cyclic extensions of prime degree: `Gal(L/K)` is solvable, Hilbert's
-Theorem 90 gives the vanishing of `H¹`, and the cyclic case is a Herbrand quotient computation.
+This is how the upper bound $`\#H^2(\operatorname{Gal}(L/K), L^\times) \le [L : K]` for a finite
+Galois extension of local fields is reduced to cyclic extensions of prime degree:
+$`\operatorname{Gal}(L/K)` is solvable, Hilbert's Theorem 90 gives the vanishing of $`H^1`, and the
+cyclic case is a Herbrand quotient computation.
 
 ## Main statements
 
-* `TauCeti.groupCohomology.natCard_groupCohomology_two_dvd_natCard`: the order of `H²(G, A)`
-  divides `#G`.
+* {forward}`TauCeti.groupCohomology.natCard_groupCohomology_two_dvd_natCard`: the order of
+  $`H^2(G, A)` divides $`\#G`.
 
 ## References
 
-* J.-P. Serre, *Local class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VI, §1.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter III, §2.
+* J.-P. Serre, _Local class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VI, §1.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter III, §2.
 -/
 
 public section
@@ -57,8 +62,8 @@ The subgroups of `G` enter through injective homomorphisms `H →* G` rather tha
 `Subgroup G`. A subgroup of a subgroup is then again such a homomorphism, by composition, and the
 induction needs no identification of `Subgroup ↥H` with a subgroup of `G`. -/
 
-/-- The induction behind `natCard_groupCohomology_two_dvd_natCard`, on the order `n` of a group
-`H` mapping injectively to `G`. -/
+/-- The induction behind {forward}`natCard_groupCohomology_two_dvd_natCard`, on the order {lean}`n`
+of a group {lean}`H` mapping injectively to {lean}`G`. -/
 private theorem natCard_groupCohomology_two_res_dvd [Finite G] [Group.IsSolvable G]
     (A : Rep k G)
     (h1 : ∀ (H : Type u) [Group H] (f : H →* G), Function.Injective f →
@@ -95,12 +100,13 @@ private theorem natCard_groupCohomology_two_res_dvd [Finite G] [Group.IsSolvable
   · rw [← hcard, mul_comm (Nat.card N)]
     exact mul_dvd_mul (hcyc H f hf N hp) (hres ▸ ih _ hlt N _ hfN rfl)
 
-/-- **`H²` of a finite solvable group is bounded by its cyclic subquotients.** Let `A` be a
-representation of a solvable group `G`. Suppose that `H¹(H, A) = 0` for every subgroup `H`
-of `G` (given as an injective homomorphism `f : H →* G`), and that for every normal subgroup `N`
-of prime index in such an `H`, the order of `H²(H ⧸ N, A^N)` divides `[H : N]`. Then the order of
-`H²(G, A)` divides `#G`; for finite `G` in particular `H²(G, A)` is finite (for infinite `G` the
-order `#G` is `0` by convention and the statement is trivial). -/
+/-- *$`H^2` of a finite solvable group is bounded by its cyclic subquotients.* Let {lean}`A` be a
+representation of a solvable group {lean}`G`. Suppose that $`H^1(H, A) = 0` for every subgroup $`H`
+of {lean}`G` (given as an injective homomorphism $`f` from $`H` to $`G`), and that for every normal
+subgroup $`N` of prime index in such an $`H`, the order of $`H^2(H / N, A^N)` divides $`[H : N]`.
+Then the order of $`H^2(G, A)` divides $`\#G`; for finite {lean}`G` in particular $`H^2(G, A)` is
+finite (for infinite {lean}`G` the order $`\#G` is $`0` by convention and the statement is trivial).
+-/
 theorem natCard_groupCohomology_two_dvd_natCard [Group.IsSolvable G] (A : Rep k G)
     (h1 : ∀ (H : Type u) [Group H] (f : H →* G), Function.Injective f →
       IsZero (groupCohomology (res f A) 1))

@@ -9,21 +9,23 @@ public import TauCeti.RepresentationTheory.KLR.Polynomial.Filtered
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Grading
 public import TauCeti.Data.Finsupp.Weight
 
+set_option doc.verso true
+
 /-!
 # The shifted filtration of coloured polynomial summands
 
 Give each monomial its polynomial weight plus the shift of its colour sequence.
 These integer sublevels give an increasing, exhaustive filtration, with zero steps below
 the shift. For filtered parameters every adjacent polynomial crossing has filtered degree
-`-dᵢ aᵢⱼ`, including the equal-colour crossing, whose degree is negative. Dots have
-filtered degree `2dᵢ`.
+$`-d_i a_{ij}`, including the equal-colour crossing, whose degree is negative. Dots have
+filtered degree $`2d_i`.
 
 This is the filtered polynomial module used when comparing a quiver Hecke algebra with
 its homogeneous degeneration. The statements hold over any commutative ring.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
 -/
 
 public section
@@ -48,7 +50,7 @@ section Polynomial
 
 variable [CommSemiring k]
 
-/-- Polynomials whose shifted monomial degrees are at most `d`. -/
+/-- Polynomials whose shifted monomial degrees are at most {lean}`d`. -/
 def polynomialFiltration (c : σ → I) (d : ℤ) : Submodule k (MvPolynomial σ k) :=
   restrictSupport k {u | Finsupp.weight (fun t ↦ (2 * A.symmetrizer (c t) : ℤ)) u +
     polynomialShift A c ≤ d}
@@ -113,7 +115,7 @@ theorem polynomialGrade_le_polynomialFiltration (c : σ → I) (d : ℤ) :
   have h := hf (mem_support_iff.mp hu)
   omega
 
-/-- The filtration is obtained by summing the homogeneous pieces of degree at most `d`. -/
+/-- The filtration is obtained by summing the homogeneous pieces of degree at most {lean}`d`. -/
 theorem polynomialFiltration_eq_iSup_polynomialGrade (c : σ → I) (d : ℤ) :
     polynomialFiltration (k := k) A c d = ⨆ e : {e : ℤ // e ≤ d}, polynomialGrade A c e := by
   classical

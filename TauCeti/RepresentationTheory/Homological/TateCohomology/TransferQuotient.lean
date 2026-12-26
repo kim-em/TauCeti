@@ -8,52 +8,60 @@ module
 public import TauCeti.RepresentationTheory.Cyclic.Automorphism
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Periodic
 public import TauCeti.RingTheory.Invariant.TateDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even-degree Tate cohomology of a ring automorphism of finite period
 
-Throughout, `Hⁿ(G, M)` denotes the Tate cohomology `tateCohomology M n` in an integer degree `n`.
+Throughout, $`H^n(G, M)` denotes the Tate cohomology $`\operatorname{tateCohomology}(M, n)` in an
+integer degree $`n`.
 
-Let `σ` be a ring automorphism of a commutative ring `A` with `σ ^ p = 1`, `p > 0`. Then
-`C_p = Multiplicative (ZMod p)` acts on the additive group of `A` with generator acting by `σ`:
-this is the integral representation `(σ : A ≃+ A).cyclicRep`. The fixed points of the generator
-form the fixed subring `A^σ`, and the norm is the cyclic transfer
-`Tr a = a + σ a + ⋯ + σ^(p-1) a`. So, by the periodicity of the Tate cohomology of a cyclic
-group, in every even degree `n` the Tate cohomology `Hⁿ(C_p, A)` is, as an abelian group, the
-quotient `A^σ / Tr(A)` of the fixed subring by the transfer ideal `RingEquiv.transferIdeal σ p`
-(`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal`). The equivalence sends the class of a fixed
-element `b` to the coset of `b`
-(`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven`). In degree zero,
-`A^σ / Tr(A)` is the quotient `Mᴳ / N_G M` of invariants by norms through which
-`TauCeti.TateCohomology.H0IsoNormQuotient` describes `H⁰(G, M)`, for this representation `M`, and
-the equivalence sends the class `TauCeti.TateCohomology.H0π` of an invariant `b` to the coset of
-`b` (`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_H0π`).
+Let $`\sigma` be a ring automorphism of a commutative ring $`A` with $`\sigma^p = 1`, $`p > 0`. Then
+$`C_p` (that is, {forward_lean}`Multiplicative (ZMod p)`) acts on the additive group of $`A` with
+generator acting by $`\sigma`: this is the integral representation {name}`AddEquiv.cyclicRep` of σ
+viewed as an additive automorphism of A. The fixed points of the generator form the fixed subring
+$`A^{\sigma}`, and the norm is the cyclic transfer
+$`\operatorname{Tr} a = a + \sigma a + \cdots + \sigma^{p-1} a`. So, by the periodicity of the Tate
+cohomology of a cyclic group, in every even degree $`n` the Tate cohomology $`H^n(C_p, A)` is, as an
+abelian group, the quotient $`A^{\sigma} / \operatorname{Tr}(A)` of the fixed subring by the
+transfer ideal {forward}`RingEquiv.transferIdeal` of σ and p
+({forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal`). The equivalence sends the class of
+a fixed element $`b` to the coset of $`b`
+({forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven`). In degree zero,
+$`A^{\sigma} / \operatorname{Tr}(A)` is the quotient $`M^G / N_G M` of invariants by norms through
+which {name}`TauCeti.TateCohomology.H0IsoNormQuotient` describes $`H^0(G, M)`, for this
+representation $`M`, and the equivalence sends the class {name}`TauCeti.TateCohomology.H0π` of an
+invariant $`b` to the coset of $`b`
+({forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_H0π`).
 
-For `p` prime the quotient `A^σ / Tr(A)` is the target of the Tate diagonal
-`RingEquiv.tateDiagonal`, the ring homomorphism `a ↦ [Nm a]`; under the equivalence, the Tate
-diagonal of `a` is the Tate class of the norm `Nm a`
-(`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_symm_tateDiagonal`). The comparison is additive
-only: it does not say that a multiplicative structure on Tate cohomology induces the Tate
+For $`p` prime the quotient $`A^{\sigma} / \operatorname{Tr}(A)` is the target of the Tate diagonal
+{name}`RingEquiv.tateDiagonal`, the ring homomorphism $`a \mapsto [\operatorname{Nm} a]`; under the
+equivalence, the Tate diagonal of $`a` is the Tate class of the norm $`\operatorname{Nm} a`
+({forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_symm_tateDiagonal`). The comparison is
+additive only: it does not say that a multiplicative structure on Tate cohomology induces the Tate
 diagonal.
 
 ## Main definitions
 
-* `RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal σ hσ n hn`: for even `n`, the `ℤ`-linear
-  equivalence between `Hⁿ(C_p, A)` and the fixed subring of `σ` modulo the transfer ideal.
+* {forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal` applied to σ, hσ, n and hn: for even
+  $`n`, the $`\mathbb{Z}`-linear equivalence between $`H^n(C_p, A)` and the fixed subring of
+  $`\sigma` modulo the transfer ideal.
 
 ## Main results
 
-* `RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven`,
-  `RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_symm_mk`: the equivalence matches the Tate
-  class of a fixed element with its coset.
-* `RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_H0π`: in degree zero, the equivalence sends
-  the low-degree class `TauCeti.TateCohomology.H0π` of an invariant to its coset.
-* `RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_symm_tateDiagonal`: the Tate diagonal of `a`
-  corresponds to the Tate class of `Nm a`.
+* {forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven`,
+  {forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_symm_mk`: the equivalence matches the
+  Tate class of a fixed element with its coset.
+* {forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_H0π`: in degree zero, the equivalence
+  sends the low-degree class {name}`TauCeti.TateCohomology.H0π` of an invariant to its coset.
+* {forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_symm_tateDiagonal`: the Tate diagonal
+  of $`a` corresponds to the Tate class of $`\operatorname{Nm} a`.
 
 ## References
 
-* T. Feng, *Smith theory and cyclic base change functoriality*, Forum Math. Pi **12** (2024),
+* T. Feng, _Smith theory and cyclic base change functoriality_, Forum Math. Pi *12* (2024),
   e1, Definition 5.14.
 -/
 
@@ -68,8 +76,8 @@ namespace RingEquiv
 -- universe, here that of `ℤ`.
 variable {A : Type} [CommRing A] {p : ℕ} [NeZero p] {σ : A ≃+* A}
 
-/-- The map sending a fixed point of the generator in the cyclic representation of `σ`, that is a
-fixed element of `σ`, to its coset modulo the transfer ideal. -/
+/-- The map sending a fixed point of the generator in the cyclic representation of {lean}`σ`, that
+is a fixed element of {lean}`σ`, to its coset modulo the transfer ideal. -/
 private def fixedMkQ (hσ : σ ^ p = 1) :
     LinearMap.ker (applyAsHom ((σ : A ≃+ A).cyclicRep (iterate_toAddEquiv_eq_id hσ))
       (.ofAdd 1) - 𝟙 _).hom.toLinearMap →ₗ[ℤ]
@@ -101,10 +109,11 @@ private theorem ker_tateCohomologyπEven_eq_ker_fixedMkQ (hσ : σ ^ p = 1) (n :
     mem_transferIdeal_iff]
 
 variable (σ) in
-/-- **Even-degree Tate cohomology of a ring automorphism.** If `σ ^ p = 1`, then for every even
-integer `n` the Tate cohomology `Hⁿ(C_p, A)` of the cyclic representation of `σ` on the additive
-group of `A` is the fixed subring of `σ` modulo the transfer ideal. It sends the class of a fixed
-element to its coset (`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven`). -/
+/-- *Even-degree Tate cohomology of a ring automorphism.* If $`\sigma^p = 1`, then for every even
+integer {lean}`n` the Tate cohomology $`H^n(C_p, A)` of the cyclic representation of {lean}`σ` on
+the additive group of {lean}`A` is the fixed subring of {lean}`σ` modulo the transfer ideal. It
+sends the class of a fixed element to its coset
+({forward}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven`). -/
 def tateCohomologyEvenEquivQuotTransferIdeal (hσ : σ ^ p = 1) (n : ℤ) (hn : Even n) :
     tateCohomology ((σ : A ≃+ A).cyclicRep (iterate_toAddEquiv_eq_id hσ)) n ≃ₗ[ℤ]
       (σ : A →+* A).eqLocus (RingHom.id A) ⧸ σ.transferIdeal p :=
@@ -112,8 +121,8 @@ def tateCohomologyEvenEquivQuotTransferIdeal (hσ : σ ^ p = 1) (n : ℤ) (hn : 
     Submodule.quotEquivOfEq _ _ (ker_tateCohomologyπEven_eq_ker_fixedMkQ hσ n hn) ≪≫ₗ
     LinearMap.quotKerEquivOfSurjective _ (fixedMkQ_surjective hσ)
 
-/-- The equivalence `RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal` sends the Tate class of a
-fixed element `b` to the coset of `b`. -/
+/-- The equivalence {name}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal` sends the Tate class
+of a fixed element {lean}`b` to the coset of {lean}`b`. -/
 @[simp]
 theorem tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven (hσ : σ ^ p = 1) (n : ℤ)
     (hn : Even n)
@@ -127,8 +136,8 @@ theorem tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven (hσ : σ 
     LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk, fixedMkQ_apply]
 
-/-- The inverse of `RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal` sends the coset of a fixed
-element `b` to the Tate class of `b`. -/
+/-- The inverse of {name}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal` sends the coset of a
+fixed element {lean}`b` to the Tate class of {lean}`b`. -/
 @[simp]
 theorem tateCohomologyEvenEquivQuotTransferIdeal_symm_mk (hσ : σ ^ p = 1) (n : ℤ) (hn : Even n)
     (b : (σ : A →+* A).eqLocus (RingHom.id A)) :
@@ -138,9 +147,10 @@ theorem tateCohomologyEvenEquivQuotTransferIdeal_symm_mk (hσ : σ ^ p = 1) (n :
         ⟨b, (mem_ker_cyclicRep_applyAsHom_sub_iff hσ b).2 b.property⟩ := by
   rw [LinearEquiv.symm_apply_eq, tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven]
 
-/-- In degree zero, the equivalence `RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal` sends the
-class `TauCeti.TateCohomology.H0π` of an invariant `b`, the representative through which
-`TauCeti.TateCohomology.H0IsoNormQuotient` describes `H⁰(C_p, A)`, to the coset of `b`. -/
+/-- In degree zero, the equivalence {name}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal` sends
+the class {name}`TauCeti.TateCohomology.H0π` of an invariant {lean}`b`, the representative through
+which {name}`TauCeti.TateCohomology.H0IsoNormQuotient` describes $`H^0(C_p, A)`, to the coset of
+{lean}`b`. -/
 @[simp]
 theorem tateCohomologyEvenEquivQuotTransferIdeal_H0π (hσ : σ ^ p = 1) (h0 : Even (0 : ℤ))
     (b : ((σ : A ≃+ A).cyclicRep (iterate_toAddEquiv_eq_id hσ)).ρ.invariants) :
@@ -151,8 +161,9 @@ theorem tateCohomologyEvenEquivQuotTransferIdeal_H0π (hσ : σ ^ p = 1) (h0 : E
   rw [← tateCohomologyπEven_zero _ _ mem_zpowers_ofAdd_one h0 b,
     tateCohomologyEvenEquivQuotTransferIdeal_tateCohomologyπEven]
 
-/-- For `p` prime, the Tate diagonal `a ↦ [Nm a]` corresponds, under
-`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal`, to the Tate class of the norm `Nm a`. -/
+/-- For {lean}`p` prime, the Tate diagonal $`a \mapsto [\operatorname{Nm} a]` corresponds, under
+{name}`RingEquiv.tateCohomologyEvenEquivQuotTransferIdeal`, to the Tate class of the norm
+$`\operatorname{Nm} a`. -/
 theorem tateCohomologyEvenEquivQuotTransferIdeal_symm_tateDiagonal [Fact p.Prime] (hσ : σ ^ p = 1)
     (n : ℤ) (hn : Even n) (a : A) :
     (σ.tateCohomologyEvenEquivQuotTransferIdeal hσ n hn).symm (σ.tateDiagonal hσ a) =

@@ -12,57 +12,62 @@ public import TauCeti.RepresentationTheory.KLR.Scalars
 public import TauCeti.RepresentationTheory.KLR.Spanning
 public import TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Rees
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial–nilCoxeter algebra maps onto the associated graded of the crossing filtration
 
-The crossing filtration of the quiver Hecke algebra `Rₙ`
-(`TauCeti.KLR.QuiverHeckeAlgebra.crossingFiltration`) counts crossings. Here it is extended by
-zero to negative degrees, as `TauCeti.KLR.QuiverHeckeAlgebra.crossingFiltrationInt`, and its
-associated graded algebra `gr Rₙ` is realized through the Rees algebra
-(`TauCeti.laurentCoeffSubalgebra.AssociatedGraded`).
+The crossing filtration of the quiver Hecke algebra $`R_n`
+({name}`TauCeti.KLR.QuiverHeckeAlgebra.crossingFiltration`) counts crossings. Here it is extended by
+zero to negative degrees, as {forward}`TauCeti.KLR.QuiverHeckeAlgebra.crossingFiltrationInt`, and
+its associated graded algebra $`gr R_n` is realized through the Rees algebra
+({name}`TauCeti.laurentCoeffSubalgebra.AssociatedGraded`).
 
-In `gr Rₙ` the crossings satisfy the nilCoxeter relations, and they move polynomials in the dots
+In $`gr R_n` the crossings satisfy the nilCoxeter relations, and they move polynomials in the dots
 and the sequence idempotents exactly by the corresponding permutation, without the Demazure
 corrections, which have fewer crossings. Precisely, modulo words with fewer crossings:
 
-* two reduced words for the same permutation give the same crossing product, and a non-reduced
-  word vanishes (`TauCeti.KLR.QuiverHeckeAlgebra.psi_prod_mem_crossingFiltration_of_not_isReduced`
-  and `TauCeti.KLR.QuiverHeckeAlgebra.psi_prod_sub_psi_prod_mem_crossingFiltration_of_isReduced`);
-* a crossing word `ψ_ω` moves a polynomial family `∑ᵢ fᵢ(y) e(i)` to the family transformed by the
-  permutation of `ω`, acting on both the variables and the sequence labels
-  (`psi_prod_mul_polynomialFamilyMap_sub_mem_crossingFiltrationInt`).
+* two reduced words for the same permutation give the same crossing product, and a non-reduced word
+  vanishes ({name}`TauCeti.KLR.QuiverHeckeAlgebra.psi_prod_mem_crossingFiltration_of_not_isReduced`
+  and
+  {name}`TauCeti.KLR.QuiverHeckeAlgebra.psi_prod_sub_psi_prod_mem_crossingFiltration_of_isReduced`);
+* a crossing word $`\psi_{\omega}` moves a polynomial family $`\sum_i f_i(y) e(i)` to the family
+  transformed by the permutation of $`\omega`, acting on both the variables and the sequence labels
+  ({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.psi_prod_mul_polynomialFamilyMap_sub_mem_crossingFiltrationInt)}`psi_prod_mul_polynomialFamilyMap_sub_mem_crossingFiltrationInt`).
 
 These are exactly the relations of the polynomial–nilCoxeter algebra
-`TauCeti.KLR.polynomialNilCoxeterAlgebra`, so its universal property gives an algebra map
-`TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded` to `gr Rₙ`. It sends
-`f e(i) T_w` to the symbol of `f(y) e(i) ψ_ω` in degree `ℓ(w)`, for every reduced word `ω` of `w`.
-It is surjective, by straightening: the crossing filtration is spanned by such normal forms.
-All of this holds over every commutative ring and for all parameters. Injectivity, which makes
-the map an isomorphism, is not proved here: it amounts to the linear independence of the normal
-forms `ψ_ω y^a e(i)`, that is, to the basis theorem.
+{name}`TauCeti.KLR.polynomialNilCoxeterAlgebra`, so its universal property gives an algebra map
+{forward}`TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded` to $`gr R_n`. It sends
+$`f e(i) T_w` to the symbol of $`f(y) e(i) \psi_{\omega}` in degree $`\mathcal{l}(w)`, for every
+reduced word $`\omega` of $`w`. It is surjective, by straightening: the crossing filtration is
+spanned by such normal forms. All of this holds over every commutative ring and for all parameters.
+Injectivity, which makes the map an isomorphism, is not proved here: it amounts to the linear
+independence of the normal forms $`\psi_{\omega} y^a e(i)`, that is, to the basis theorem.
 
 ## Main definitions
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.crossingFiltrationInt`: the crossing filtration indexed by `ℤ`.
-* `TauCeti.KLR.QuiverHeckeAlgebra.CrossingAssociatedGraded`: its associated graded algebra.
-* `TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded`: the comparison map from the
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.crossingFiltrationInt`: the crossing filtration indexed
+  by $`\mathbb{Z}`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.CrossingAssociatedGraded`: its associated graded algebra.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded`: the comparison map from the
   polynomial–nilCoxeter algebra.
 
 ## Main results
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded_polynomialNilCoxeterTerm`: the value
-  on `f e(i) T_w`.
-* `TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded_polynomialNilCoxeterTerm_mem`: it
-  lies in the degree `ℓ(w)` piece of the associated graded algebra.
-* `TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded_surjective`: the comparison map is
-  surjective.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded_polynomialNilCoxeterTerm`: the
+  value on $`f e(i) T_w`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded_polynomialNilCoxeterTerm_mem`:
+  it lies in the degree $`\mathcal{l}(w)` piece of the associated graded algebra.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded_surjective`: the comparison
+  map is surjective.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, for the PBW property: the
-  associated graded of the crossing filtration is `k^(I)[y] ≀ ⁰Hₙ`.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, for the PBW property: the
+  associated graded of the crossing filtration is $`k^{(I)}[y] \wr {}^0H_n`.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -79,8 +84,8 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
 
 section IntegerFiltration
 
-/-- The crossing filtration indexed by the integers: the `m`-th piece of the crossing filtration
-in degree `m ≥ 0`, and zero in negative degrees. -/
+/-- The crossing filtration indexed by the integers: the $`m`-th piece of the crossing filtration
+in degree $`m \ge 0`, and zero in negative degrees. -/
 def crossingFiltrationInt (p : ℤ) : Submodule k (QuiverHeckeAlgebra P n) :=
   Graded.extendByZero (crossingFiltration P n) p
 
@@ -96,8 +101,8 @@ theorem crossingFiltrationInt_natCast (m : ℕ) :
 theorem crossingFiltrationInt_of_neg {p : ℤ} (hp : p < 0) : crossingFiltrationInt P n p = ⊥ :=
   Graded.extendByZero_of_neg _ hp
 
-/-- An element with at most `m` crossings lies in every degree `p ≥ m` of the integer crossing
-filtration. -/
+/-- An element with at most {lean}`m` crossings lies in every degree $`p \ge m` of the integer
+crossing filtration. -/
 theorem mem_crossingFiltrationInt_of_mem {m : ℕ} {p : ℤ} (hp : (m : ℤ) ≤ p)
     {a : QuiverHeckeAlgebra P n} (ha : a ∈ crossingFiltration P n m) :
     a ∈ crossingFiltrationInt P n p := by
@@ -117,8 +122,8 @@ theorem one_mem_crossingFiltrationInt_one :
   mem_crossingFiltrationInt_of_mem (m := 0) zero_le_one one_mem_crossingFiltration
 
 variable (P n) in
-/-- The associated graded algebra `⨁ₚ Fₚ / Fₚ₋₁` of the crossing filtration of the quiver
-Hecke algebra. -/
+/-- The associated graded algebra $`\bigoplus_p F_p / F_{p-1}` of the crossing filtration of the
+quiver Hecke algebra. -/
 abbrev CrossingAssociatedGraded : Type _ :=
   AssociatedGraded (crossingFiltrationInt P n) one_mem_crossingFiltrationInt_one
 
@@ -237,7 +242,8 @@ private theorem coeffSymbol_apply (f : (Fin n → I) → MvPolynomial (Fin n) k)
   (rfl)
 
 variable (P n) in
-/-- The symbol of the crossing product along the chosen reduced word of `w`, in degree `ℓ(w)`. -/
+/-- The symbol of the crossing product along the chosen reduced word of {lean}`w`, in degree
+$`\mathcal{l}(w)`. -/
 private def crossingSymbol (w : Equiv.Perm (Fin n)) : CrossingAssociatedGraded P n :=
   totalSymbol _ one_mem_crossingFiltrationInt_one ((permCoxeterSystem n).length w)
     (((permCoxeterSystem n).reducedWord w).map (psi (P := P))).prod
@@ -312,14 +318,17 @@ private theorem crossingSymbol_mul_coeffSymbol (w : Equiv.Perm (Fin n))
 
 variable (P n) in
 /-- The comparison map from the polynomial–nilCoxeter algebra to the associated graded of the
-crossing filtration. It sends a polynomial family `f` to the degree zero symbol of
-`∑ᵢ fᵢ(y) e(i)`, and `T_w` to the degree `ℓ(w)` symbol of a reduced crossing word for `w`. -/
+crossing filtration. It sends a polynomial family $`f` to the degree zero symbol of
+$`\sum_i f_i(y) e(i)`, and $`T_w` to the degree $`\mathcal{l}(w)` symbol of a reduced crossing word
+for $`w`. -/
 def toCrossingAssociatedGraded :
     polynomialNilCoxeterAlgebra k I n →ₐ[k] CrossingAssociatedGraded P n :=
   (permCoxeterSystem n).skewNilCoxeterLift (sequencePolynomialAction k I n) (coeffSymbol P n)
     (crossingSymbol P n) crossingSymbol_one crossingSymbol_mul crossingSymbol_mul_coeffSymbol
 
-/-- The comparison map sends the coefficient `f` to the degree zero symbol of `∑ᵢ fᵢ(y) e(i)`. -/
+/-- The comparison map sends the coefficient {lean}`f` to the degree zero symbol of
+$`\sum_i f_i(y) e(i)`.
+-/
 @[simp]
 theorem toCrossingAssociatedGraded_skewNilCoxeterCoeff
     (f : (Fin n → I) → MvPolynomial (Fin n) k) :
@@ -328,8 +337,8 @@ theorem toCrossingAssociatedGraded_skewNilCoxeterCoeff
       totalSymbol _ one_mem_crossingFiltrationInt_one 0 (polynomialFamilyMap P n f) :=
   (CoxeterSystem.skewNilCoxeterLift_skewNilCoxeterCoeff _ _ _ _ _ _ _ f).trans (coeffSymbol_apply f)
 
-/-- The comparison map sends `T_w` to the symbol of `ψ_ω` in degree `ℓ(w)`, for any reduced word
-`ω` of `w`. -/
+/-- The comparison map sends $`T_w` to the symbol of $`\psi_{\omega}` in degree $`\mathcal{l}(w)`,
+for any reduced word {lean}`ω` of $`w`. -/
 theorem toCrossingAssociatedGraded_skewNilCoxeterT {ω : List (Fin (n - 1))}
     (hω : (permCoxeterSystem n).IsReduced ω) :
     toCrossingAssociatedGraded P n ((permCoxeterSystem n).skewNilCoxeterT
@@ -338,8 +347,8 @@ theorem toCrossingAssociatedGraded_skewNilCoxeterT {ω : List (Fin (n - 1))}
   rw [toCrossingAssociatedGraded, CoxeterSystem.skewNilCoxeterLift_skewNilCoxeterT,
     crossingSymbol_eq hω]
 
-/-- The comparison map sends `f e(i) T_w` to the symbol of `f(y) e(i) ψ_ω` in degree `ℓ(w)`, for
-any reduced word `ω` of `w`. -/
+/-- The comparison map sends $`f e(i) T_w` to the symbol of $`f(y) e(i) \psi_{\omega}` in degree
+$`\mathcal{l}(w)`, for any reduced word {lean}`ω` of $`w`. -/
 theorem toCrossingAssociatedGraded_polynomialNilCoxeterTerm (i : Fin n → I)
     {ω : List (Fin (n - 1))} (hω : (permCoxeterSystem n).IsReduced ω)
     (p : MvPolynomial (Fin n) k) :
@@ -353,8 +362,8 @@ theorem toCrossingAssociatedGraded_polynomialNilCoxeterTerm (i : Fin n → I)
     totalSymbol_mul_totalSymbol _ (polynomialFamilyMap_mem_crossingFiltrationInt _)
       (psi_prod_mem_crossingFiltrationInt ω), zero_add, polynomialFamilyMap_single]
 
-/-- The comparison map sends `f e(i) T_w` to the degree `ℓ(w)` piece of the associated graded
-algebra. -/
+/-- The comparison map sends $`f e(i) T_w` to the degree $`\mathcal{l}(w)` piece of the associated
+graded algebra. -/
 theorem toCrossingAssociatedGraded_polynomialNilCoxeterTerm_mem (i : Fin n → I)
     (w : Equiv.Perm (Fin n)) (p : MvPolynomial (Fin n) k) :
     toCrossingAssociatedGraded P n
@@ -373,7 +382,8 @@ private theorem coeffSymbol_mem_range (f : (Fin n → I) → MvPolynomial (Fin n
     coeffSymbol P n f ∈ (toCrossingAssociatedGraded P n).range :=
   ⟨_, CoxeterSystem.skewNilCoxeterLift_skewNilCoxeterCoeff _ _ _ _ _ _ _ f⟩
 
-/-- The symbol of a normal form `ψ_ω y^a e(i)` with `ℓ(ω) ≤ m` in degree `m` is in the range. -/
+/-- The symbol of a normal form $`\psi_{\omega} y^a e(i)` with $`\mathcal{l}(\omega) \le m` in
+degree {lean}`m` is in the range. -/
 private theorem totalSymbol_psi_prod_mul_mem_range {m : ℕ} (w : Equiv.Perm (Fin n))
     (hw : (permCoxeterSystem n).length w ≤ m) (q : MvPolynomial (Fin n) k) (i : Fin n → I) :
     totalSymbol _ one_mem_crossingFiltrationInt_one m
@@ -396,7 +406,7 @@ private theorem totalSymbol_psi_prod_mul_mem_range {m : ℕ} (w : Equiv.Perm (Fi
         (polynomialFamilyMap_mem_crossingFiltrationInt _)]
     exact mul_mem (crossingSymbol_mem_range w) (coeffSymbol_mem_range _)
 
-/-- **PBW surjection.** The polynomial–nilCoxeter algebra maps onto the associated graded
+/-- *PBW surjection.* The polynomial–nilCoxeter algebra maps onto the associated graded
 algebra of the crossing filtration. -/
 theorem toCrossingAssociatedGraded_surjective :
     Function.Surjective (toCrossingAssociatedGraded P n) := by

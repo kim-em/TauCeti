@@ -7,25 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.CrossingDegree
 public import Mathlib.Algebra.MvPolynomial.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameters for quiver Hecke algebras
 
-For a symmetrizable Cartan datum, `TauCeti.KLR.Parameters` records Rouquier-style units and
+For a symmetrizable Cartan datum, {forward}`TauCeti.KLR.Parameters` records Rouquier-style units and
 bounded lower coefficients over an arbitrary commutative ring, without imposing homogeneity.
-Its polynomial `Q i j` vanishes on the diagonal and satisfies `Q i j (u,v) = Q j i (v,u)`.
+Its polynomial $`Q_{ij}` vanishes on the diagonal and satisfies $`Q_{ij}(u,v) = Q_{ji}(v,u)`.
 For disconnected colours it is the single constant unit, rather than the sum of two copies
 of that unit.
 
-The coefficients are indexed only where they occur in the polynomial, so the parameter
-structure carries no unused diagonal or out-of-range data. The lower coefficients are ungraded:
-no condition involving the symmetrizer is imposed. `Parameters.map` changes the
-coefficient ring, and `Parameters.ofUnits` gives the family with no lower terms.
+The coefficients are indexed only where they occur in the polynomial, so the parameter structure
+carries no unused diagonal or out-of-range data. The lower coefficients are ungraded: no condition
+involving the symmetrizer is imposed. {forward (full := TauCeti.KLR.Parameters.map)}`Parameters.map`
+changes the coefficient ring, and
+{forward (full := TauCeti.KLR.Parameters.ofUnits)}`Parameters.ofUnits` gives the family with no
+lower terms.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.3.3.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §1.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.3.3.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §1.
 -/
 
 public section
@@ -85,7 +90,7 @@ theorem edgeDegree_eq_one (A : SymmetrizableDatum I) (hA : A.cartan.IsSimplyLace
   · exact absurd hz' hz
   · omega
 
-/-- A Cartan entry `-1` has leading exponent `1`. -/
+/-- A Cartan entry $`-1` has leading exponent $`1`. -/
 theorem edgeDegree_eq_one_of_cartan_eq_neg_one (A : SymmetrizableDatum I) {i j : I}
     (h : A.cartan i j = -1) : edgeDegree A i j = 1 := by
   rw [edgeDegree_def, h]
@@ -122,8 +127,8 @@ namespace Parameters
 
 variable {A : SymmetrizableDatum I} (P : Parameters A k)
 
-/-- The polynomial controlling the square of a crossing of colours `i,j`.
-The variables `0,1` are respectively `u,v`; the polynomial need not be homogeneous. -/
+/-- The polynomial controlling the square of a crossing of colours $`i,j`.
+The variables $`0,1` are respectively $`u,v`; the polynomial need not be homogeneous. -/
 noncomputable def Q (i j : I) : MvPolynomial (Fin 2) k := by
   classical
   exact if h : i = j then 0 else

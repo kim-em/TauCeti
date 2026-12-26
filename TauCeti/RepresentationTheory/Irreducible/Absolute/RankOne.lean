@@ -9,38 +9,43 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.RepresentationTheory.Irreducible.Absolute
 import TauCeti.LinearAlgebra.Eigenspace.Involution
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute irreducibility from an operator of rank one
 
-Let `ρ` be an irreducible finite-dimensional representation of a monoid over a field `k`. If the
-`k`-span of the operators `ρ g` contains an operator `T` of rank one, then `ρ` is absolutely
-irreducible: an operator `f` commuting with `ρ` commutes with `T`, so it preserves the line
-`range T` and acts on it by a scalar `a`; this eigenvalue `a` of `f` makes `f = a` by
-Schur's lemma (`Representation.IsIrreducible.forall_apply_eq_smul_of_hasEigenvalue`). The
-commutant of `ρ` is therefore `k`, and the density theorem gives that the operators `ρ g` span
-`End_k(V)`. No hypothesis on `k` is needed.
+Let $`\rho` be an irreducible finite-dimensional representation of a monoid over a field $`k`. If
+the $`k`-span of the operators $`\rho g` contains an operator $`T` of rank one, then $`\rho` is
+absolutely irreducible: an operator $`f` commuting with $`\rho` commutes with $`T`, so it preserves
+the line $`\operatorname{range}(T)` and acts on it by a scalar $`a`; this eigenvalue $`a` of $`f`
+makes $`f = a` by Schur's lemma
+({name}`Representation.IsIrreducible.forall_apply_eq_smul_of_hasEigenvalue`). The commutant of
+$`\rho` is therefore $`k`, and the density theorem gives that the operators $`\rho g` span
+$`\operatorname{End}_k(V)`. No hypothesis on $`k` is needed.
 
-In dimension two this gives the criterion that irreducibility and absolute irreducibility agree
-as soon as some operator `ρ g` is not a scalar but has an eigenvalue in `k`: then `ρ g - a` has
-rank one. In particular an involution `ρ g` other than `± 1` has the eigenvalue `1`. This is how
-complex conjugation makes odd irreducible two-dimensional Galois representations absolutely
-irreducible.
+In dimension two this gives the criterion that irreducibility and absolute irreducibility agree as
+soon as some operator $`\rho g` is not a scalar but has an eigenvalue in $`k`: then $`\rho g - a`
+has rank one. In particular an involution $`\rho g` other than $`\pm 1` has the eigenvalue $`1`.
+This is how complex conjugation makes odd irreducible two-dimensional Galois representations
+absolutely irreducible.
 
 ## Main results
 
-* `Representation.isAbsolutelyIrreducible_of_mem_span_of_finrank_range_eq_one`: an irreducible
-  finite-dimensional representation whose image spans an operator of rank one is absolutely
-  irreducible.
-* `Representation.isAbsolutelyIrreducible_of_hasEigenvalue_of_finrank_eq_two`: in dimension two,
-  an irreducible representation with a nonscalar operator `ρ g` having an eigenvalue in `k` is
+* {forward}`Representation.isAbsolutelyIrreducible_of_mem_span_of_finrank_range_eq_one`: an
+  irreducible finite-dimensional representation whose image spans an operator of rank one is
   absolutely irreducible.
-* `Representation.isAbsolutelyIrreducible_of_mul_self_eq_one_of_finrank_eq_two`: in dimension two,
-  an irreducible representation with an involution `ρ g ≠ ± 1` is absolutely irreducible.
+* {forward}`Representation.isAbsolutelyIrreducible_of_hasEigenvalue_of_finrank_eq_two`: in dimension
+  two, an irreducible representation with a nonscalar operator $`\rho g` having an eigenvalue in
+  $`k` is absolutely irreducible.
+* {forward}`Representation.isAbsolutelyIrreducible_of_mul_self_eq_one_of_finrank_eq_two`: in
+  dimension two, an irreducible representation with an involution $`\rho g \ne \pm 1` is absolutely
+  irreducible.
 
 ## References
 
-* J.-P. Serre, *Sur les représentations modulaires de degré 2 de Gal(ℚ-bar/ℚ)*,
+* J.-P. Serre, _Sur les représentations modulaires de degré 2 de Gal(ℚ-bar/ℚ)_,
   Duke Math. J. 54 (1987), 179–230, §1.1 and §3.3.
 -/
 
@@ -53,9 +58,9 @@ namespace Representation
 variable {k G V : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V]
   {ρ : Representation k G V}
 
-/-- **An operator of rank one forces absolute irreducibility.** An irreducible finite-dimensional
-representation over any field is absolutely irreducible as soon as the `k`-span of its operators
-contains an operator `T` of rank one. -/
+/-- *An operator of rank one forces absolute irreducibility.* An irreducible finite-dimensional
+representation over any field is absolutely irreducible as soon as the {lean}`k`-span of its
+operators contains an operator {lean}`T` of rank one. -/
 theorem isAbsolutelyIrreducible_of_mem_span_of_finrank_range_eq_one [FiniteDimensional k V]
     (hρ : ρ.IsIrreducible) {T : Module.End k V} (hT : T ∈ Submodule.span k (Set.range ρ))
     (hT1 : finrank k (LinearMap.range T) = 1) : ρ.IsAbsolutelyIrreducible := by
@@ -80,9 +85,9 @@ theorem isAbsolutelyIrreducible_of_mem_span_of_finrank_range_eq_one [FiniteDimen
   simpa [IntertwiningMap.algebraMap_apply] using
     (hρ.forall_apply_eq_smul_of_hasEigenvalue f.toLinearMap f.isIntertwining hev x).symm
 
-/-- **A nonscalar operator with an eigenvalue in dimension two.** A two-dimensional irreducible
-representation over any field is absolutely irreducible as soon as some operator `ρ g` has an
-eigenvalue `a ∈ k` without being the scalar `a`: then `ρ g - a` has rank one. -/
+/-- *A nonscalar operator with an eigenvalue in dimension two.* A two-dimensional irreducible
+representation over any field is absolutely irreducible as soon as some operator {lean}`ρ g` has an
+eigenvalue $`a \in k` without being the scalar {lean}`a`: then $`\rho g - a` has rank one. -/
 theorem isAbsolutelyIrreducible_of_hasEigenvalue_of_finrank_eq_two (hρ : ρ.IsIrreducible)
     (hdim : finrank k V = 2) {g : G} {a : k} (ha : Module.End.HasEigenvalue (ρ g) a)
     (hne : ρ g ≠ algebraMap k (Module.End k V) a) : ρ.IsAbsolutelyIrreducible := by
@@ -102,10 +107,10 @@ theorem isAbsolutelyIrreducible_of_hasEigenvalue_of_finrank_eq_two (hρ : ρ.IsI
   have hsum := LinearMap.finrank_range_add_finrank_ker T
   exact isAbsolutelyIrreducible_of_mem_span_of_finrank_range_eq_one hρ hT (by omega)
 
-/-- **An involution other than `± 1` in dimension two.** A two-dimensional irreducible
-representation over any field is absolutely irreducible as soon as some operator `ρ g` is an
-involution different from `1` and `-1`: it then has the eigenvalue `1`, since an involution whose
-`1`-eigenspace is trivial is `-1` (`Module.End.eq_neg_smul_one_of_eigenspace_eq_bot`). -/
+/-- *An involution other than $`\pm 1` in dimension two.* A two-dimensional irreducible
+representation over any field is absolutely irreducible as soon as some operator {lean}`ρ g` is an
+involution different from $`1` and $`-1`: it then has the eigenvalue $`1`, since an involution whose
+$`1`-eigenspace is trivial is $`-1` ({name}`Module.End.eq_neg_smul_one_of_eigenspace_eq_bot`). -/
 theorem isAbsolutelyIrreducible_of_mul_self_eq_one_of_finrank_eq_two (hρ : ρ.IsIrreducible)
     (hdim : finrank k V = 2) {g : G} (hg : ρ g * ρ g = 1) (hg₁ : ρ g ≠ 1) (hg₂ : ρ g ≠ -1) :
     ρ.IsAbsolutelyIrreducible := by

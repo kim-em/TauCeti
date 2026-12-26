@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.KLR.Polynomial.Factors
 public import TauCeti.RepresentationTheory.KLR.Parameters.Homogeneous
 public import TauCeti.RepresentationTheory.KLR.Filtered
 
+set_option doc.verso true
+
 /-!
 # Symbols of filtered polynomial crossings
 
@@ -19,18 +21,22 @@ the polynomial crossing for the homogeneous part of the parameters. Thus the pol
 operators in the filtered and homogeneous presentations have the same symbols.
 
 The weights here are the unshifted nonnegative polynomial weights. The factor has weight
-`2dᵢ(-aᵢⱼ)` in the increasing-colour direction and zero in the decreasing direction.
-Together with `polynomialShift_comp_swap`, this is the crossing degree `-dᵢaᵢⱼ` on the shifted
-summands. Equal-colour crossings are independent of the parameters: they are minus a divided
-difference, whose filtration bound and component formula are
-`TauCeti.demazure_mem_weightFiltration` and `TauCeti.weightedHomogeneousComponent_demazure`.
+$`2d_i(-a_{ij})` in the increasing-colour direction and zero in the decreasing direction. Together
+with
+{name (scope := "TauCeti.RepresentationTheory.KLR.Polynomial.Grading")}`TauCeti.polynomialShift_comp_swap`,
+this is the crossing degree $`-d_ia_{ij}` on the shifted summands. Equal-colour crossings are
+independent of the parameters: they are minus a divided difference, whose filtration bound and
+component formula are
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Demazure.Filtered")}`TauCeti.demazure_mem_weightFiltration`
+and
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Demazure.Grading")}`TauCeti.weightedHomogeneousComponent_demazure`.
 
 All statements allow arbitrary commutative coefficient rings, including zero rings and
 rings with zero divisors, and arbitrary colour and position types.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3, for the
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3, for the
   polynomial representation and its filtered PBW comparison.
 -/
 

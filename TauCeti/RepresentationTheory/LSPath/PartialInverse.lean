@@ -7,35 +7,40 @@ module
 
 public import TauCeti.RepresentationTheory.LSPath.RootOperator
 import TauCeti.LinearAlgebra.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root operators on piecewise-linear paths are partial inverses
 
-Fix a vector `x : V` and a linear form `f : V → 𝕜` with `f x = 2`; in Littelmann's path model
-`x` is a simple root `α` and `f` the pairing with its coroot. This file proves that Littelmann's
-lowering and raising operators `f_α = TauCeti.PLPath.lower f x` and
-`e_α = TauCeti.PLPath.raise f x` are partial inverses on all piecewise-linear paths:
-`f_α π = π'` exactly when `e_α π' = π`. This is the partial-inverse axiom of a crystal; no
-integrality of the path is needed.
+Fix a vector $`x : V` and a linear form $`f : V \to \mathbb{k}` with $`f(x) = 2`; in Littelmann's
+path model $`x` is a simple root $`\alpha` and $`f` the pairing with its coroot. This file proves
+that Littelmann's lowering and raising operators $`f_{\alpha}` $`=`
+{forward_lean}`TauCeti.PLPath.lower f x` and $`e_{\alpha}` $`=`
+{forward_lean}`TauCeti.PLPath.raise f x` are partial inverses on all piecewise-linear paths:
+$`f_{\alpha} \pi = \pi'` exactly when $`e_{\alpha} \pi' = \pi`. This is the partial-inverse axiom of
+a crystal; no integrality of the path is needed.
 
-Capped reflection `TauCeti.PLPath.reflectRecords f x c` reflects the pieces of a path along which
-the running height `H` is at most `c` and at most every later height: it subtracts
-`(min c (m t) - min c h) • x` at time `t`, where `m t` is the minimum of `H` on `[t, 1]` and `h`
-the minimal height. Lowering is the case `c = h + 1`. Since `e_α` is `f_α` conjugated by
-reversal, the key identity is that the inverse of this capped reflection is again a capped
-reflection, on the reversed lowered path, whose cap is `h` minus the final height of the lowered
-path (`TauCeti.PLPath.normalize_reflectRecords_reverse_map_neg_reflectRecords`).
+Capped reflection {name}`TauCeti.PLPath.reflectRecords` applied to $`f`, $`x` and $`c` reflects the
+pieces of a path along which the running height $`H` is at most $`c` and at most every later height:
+it subtracts $`(\min(c, m(t)) - \min(c, h)) \cdot x` at time $`t`, where $`m(t)` is the minimum of
+$`H` on $`[t, 1]` and $`h` the minimal height. Lowering is the case $`c = h + 1`. Since
+$`e_{\alpha}` is $`f_{\alpha}` conjugated by reversal, the key identity is that the inverse of this
+capped reflection is again a capped reflection, on the reversed lowered path, whose cap is $`h`
+minus the final height of the lowered path
+({forward}`TauCeti.PLPath.normalize_reflectRecords_reverse_map_neg_reflectRecords`).
 
 ## Main results
 
-* `TauCeti.PLPath.normalize_reflectRecords_reverse_map_neg_reflectRecords`: capped reflection of
-  a reversed path undoes capped reflection.
-* `TauCeti.PLPath.lower_eq_some_iff`, `TauCeti.PLPath.raise_eq_some_iff`: `f_α π = π'` exactly
-  when `e_α π' = π`.
+* {forward}`TauCeti.PLPath.normalize_reflectRecords_reverse_map_neg_reflectRecords`: capped
+  reflection of a reversed path undoes capped reflection.
+* {forward}`TauCeti.PLPath.lower_eq_some_iff`, {forward}`TauCeti.PLPath.raise_eq_some_iff`:
+  $`f_{\alpha} \pi = \pi'` exactly when $`e_{\alpha} \pi' = \pi`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §1.
 -/
 
@@ -53,16 +58,16 @@ variable {𝕜 : Type*} {V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrd
 /-! ### Undoing capped reflection -/
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
-/-- The heights of the two pieces into which `TauCeti.PLPath.reflectRecords` cuts a segment `v`
-at height `r`: the reflected initial piece and the kept final piece. -/
+/-- The heights of the two pieces into which {name}`TauCeti.PLPath.reflectRecords` cuts a segment
+{lean}`v` at height {lean}`r`: the reflected initial piece and the kept final piece. -/
 private theorem apply_reflect_cut (hx : f x = 2) {v : V} (hv : f v ≠ 0) (r : 𝕜) :
     f (preReflection x f ((r / f v) • v)) = -r ∧ f ((1 - r / f v) • v) = f v - r := by
   refine ⟨?_, ?_⟩
   · rw [apply_preReflection hx, map_smul, smul_eq_mul, div_mul_cancel₀ _ hv]
   · rw [map_smul, smul_eq_mul, sub_mul, one_mul, div_mul_cancel₀ _ hv]
 
-/-- Undoing the reflection of a single segment `v`, cut at height `r` with `0 < r ≤ f v`: on the
-reversed segments, the formerly reflected piece is reflected back. -/
+/-- Undoing the reflection of a single segment {lean}`v`, cut at height {lean}`r` with
+$`0 < r \le f v`: on the reversed segments, the formerly reflected piece is reflected back. -/
 private theorem normalize_reflectRecords_reverse_map_neg_cut (hx : f x = 2) {v : V} {r : 𝕜}
     (hr : 0 < r) (hrv : r ≤ f v) :
     normalize 𝕜 (reflectRecords f x (2 * r - f v)
@@ -99,8 +104,8 @@ private theorem normalize_reflectRecords_reverse_map_neg_cut (hx : f x = 2) {v :
   have hmerge : -((1 - r / f v) • v) + -((r / f v) • v) = -v := by module
   rw [consMerge_consMerge hsame, hmerge]
 
-/-- Reflecting the records of a reversed concatenation `P ++ l` splits into the reflections of the
-two reversed pieces, as `TauCeti.PLPath.reflectRecords_append` dictates. -/
+/-- Reflecting the records of a reversed concatenation $`P ++ l` splits into the reflections of the
+two reversed pieces, as {name}`TauCeti.PLPath.reflectRecords_append` dictates. -/
 private theorem normalize_reflectRecords_reverse_map_neg_append {P l A B : List V} {k : 𝕜}
     (hl : normalize 𝕜 (reflectRecords f x (min k (-f l.sum + listMinHeight f
         (P.map Neg.neg).reverse)) (l.map Neg.neg).reverse) = normalize 𝕜 B)
@@ -120,9 +125,9 @@ private theorem normalize_reflectRecords_reverse_map_neg_append {P l A B : List 
       rw [normalize_normalize_append, normalize_append_normalize]
 
 /-- Reflecting the records of a reversed path undoes the reflection of the records up to any cap
-`c`: if `l'` is obtained from `l` by reflecting its records up to `c`, then reflecting the records
-of the reversal of `l'` up to the minimal height of `l` minus the final height of `l'` gives back
-the reversal of `l`, up to the elementary moves. -/
+{lean}`c`: if $`l'` is obtained from {lean}`l` by reflecting its records up to {lean}`c`, then
+reflecting the records of the reversal of $`l'` up to the minimal height of {lean}`l` minus the
+final height of $`l'` gives back the reversal of {lean}`l`, up to the elementary moves. -/
 theorem normalize_reflectRecords_reverse_map_neg_reflectRecords (hx : f x = 2) (c : 𝕜)
     (l : List V) :
     normalize 𝕜 (reflectRecords f x (listMinHeight f l - f (reflectRecords f x c l).sum)
@@ -217,7 +222,7 @@ theorem normalize_reflectRecords_reverse_map_neg_reflectRecords (hx : f x = 2) (
 
 /-! ### The root operators are partial inverses -/
 
-/-- If lowering `p` gives `q`, then raising `q` gives back `p`. -/
+/-- If lowering {lean}`p` gives {lean}`q`, then raising {lean}`q` gives back {lean}`p`. -/
 private theorem raise_eq_some_of_lower_eq_some (hx : f x = 2) {p q : PLPath 𝕜 V}
     (h : lower f x p = some q) : raise f x q = some p := by
   rw [← ofSegments_segments p, lower_ofSegments] at h
@@ -260,8 +265,8 @@ private theorem raise_eq_some_of_lower_eq_some (hx : f x = 2) {p q : PLPath 𝕜
     exact PLPath.ext (by rw [segments_ofSegments, segments_ofSegments, hinv])
   rw [hp, reverse_reverse]
 
-/-- Littelmann's root operators are partial inverses: lowering `p` gives `q` exactly when raising
-`q` gives `p`. -/
+/-- Littelmann's root operators are partial inverses: lowering {lean}`p` gives {lean}`q` exactly
+when raising {lean}`q` gives {lean}`p`. -/
 theorem lower_eq_some_iff (hx : f x = 2) {p q : PLPath 𝕜 V} :
     lower f x p = some q ↔ raise f x q = some p := by
   refine ⟨raise_eq_some_of_lower_eq_some hx, fun h ↦ ?_⟩
@@ -273,8 +278,8 @@ theorem lower_eq_some_iff (hx : f x = 2) {p q : PLPath 𝕜 V} :
   obtain ⟨s, hs, hsr⟩ := this
   rwa [← reverse_involutive.injective hsr]
 
-/-- Littelmann's root operators are partial inverses: raising `p` gives `q` exactly when lowering
-`q` gives `p`. -/
+/-- Littelmann's root operators are partial inverses: raising {lean}`p` gives {lean}`q` exactly when
+lowering {lean}`q` gives {lean}`p`. -/
 theorem raise_eq_some_iff (hx : f x = 2) {p q : PLPath 𝕜 V} :
     raise f x p = some q ↔ lower f x q = some p :=
   (lower_eq_some_iff hx).symm

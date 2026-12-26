@@ -9,28 +9,31 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 public import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible representations and commutative subgroups of finite index
 
-Over an algebraically closed field, a finite-dimensional irreducible representation of a group `G`
-with a commutative subgroup `A` of finite index has dimension at most the index `[G : A]`.
+Over an algebraically closed field, a finite-dimensional irreducible representation of a group $`G`
+with a commutative subgroup $`A` of finite index has dimension at most the index $`[G : A]`.
 
-A common eigenvector `v` of `A` exists
-(`TauCeti.exists_unitHom_jointEigenvector_of_pairwise_commute_of_isAlgClosed`). Writing an
-element of `G` as `g = r a` with `r` a chosen representative of the coset `g A` and `a ∈ A`, the
-vector `g v` is a multiple of `r v`, so the span of the vectors `r v`, one for each coset, is a
-nonzero subrepresentation. In an irreducible representation it is everything.
+A common eigenvector $`v` of $`A` exists
+({name}`TauCeti.exists_unitHom_jointEigenvector_of_pairwise_commute_of_isAlgClosed`). Writing an
+element of $`G` as $`g = r a` with $`r` a chosen representative of the coset $`g A` and $`a \in A`,
+the vector $`g v` is a multiple of $`r v`, so the span of the vectors $`r v`, one for each coset, is
+a nonzero subrepresentation. In an irreducible representation it is everything.
 
 ## Main results
 
-* `Representation.IsIrreducible.finrank_le_index`: an irreducible finite-dimensional
+* {forward}`Representation.IsIrreducible.finrank_le_index`: an irreducible finite-dimensional
   representation over an algebraically closed field has dimension at most the index of any
   commutative subgroup of finite index.
 
 ## References
 
-* J.-P. Serre, *Linear representations of finite groups*, Graduate Texts in Mathematics 42,
+* J.-P. Serre, _Linear representations of finite groups_, Graduate Texts in Mathematics 42,
   Springer (1977), §3.1, Corollary of Theorem 9.
 -/
 
@@ -42,10 +45,11 @@ namespace Representation
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **Irreducible representations are no bigger than the index of a commutative subgroup.** Over
-an algebraically closed field, a finite-dimensional irreducible representation of `G` has dimension
-at most `[G : A]` for every commutative subgroup `A` of finite index: the translates of a common
-eigenvector of `A` by representatives of the cosets of `A` span it. -/
+/-- *Irreducible representations are no bigger than the index of a commutative subgroup.* Over an
+algebraically closed field, a finite-dimensional irreducible representation of {lean}`G` has
+dimension at most $`[G : A]` for every commutative subgroup {lean}`A` of finite index: the
+translates of a common eigenvector of {lean}`A` by representatives of the cosets of {lean}`A` span
+it. -/
 theorem IsIrreducible.finrank_le_index [IsAlgClosed k] [FiniteDimensional k V]
     {ρ : Representation k G V} (h : ρ.IsIrreducible) (A : Subgroup G) [IsMulCommutative A]
     [A.FiniteIndex] : finrank k V ≤ A.index := by

@@ -14,74 +14,83 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Order.Interval.Set.Nat
 import TauCeti.Data.Rat.NumDenDvd
 import TauCeti.LinearAlgebra.RootSystem.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-chain simplices of Lakshmibai–Seshadri paths
 
-Let `λ` be a weight of a finite reduced root datum with a base, and let `τ₀, …, τ_{n-1}` be minimal
-coset representatives of `W / W_λ`, typically a chain `τ₀ > ⋯ > τ_{n-1}`, that is a simplex of the
-order complex of the Bruhat order on `W / W_λ` (for regular `λ` in type `A₂` this complex is
-`TauCeti.symmetricThreeBruhatComplex`, with four maximal tetrahedra). A point `x` of the standard
-simplex `Convexity.StdSimplex 𝕜 (Fin n)` over an ordered field `𝕜` gives the piecewise-linear path
-`TauCeti.LSPath.chainSimplexPath`, which runs along the realized orbit weight `f (τ_j λ)` for the
-time `x_j`. Littelmann's paths of shape `λ` are the points of these simplices with directions in a
-chain and rational coordinates satisfying an integrality condition at each break.
+Let $`\lambda` be a weight of a finite reduced root datum with a base, and let
+$`\tau_0, \ldots, \tau_{n-1}` be minimal coset representatives of $`W / W_\lambda`, typically a
+chain $`\tau_0 > \cdots > \tau_{n-1}`, that is a simplex of the order complex of the Bruhat order on
+$`W / W_\lambda` (for regular $`\lambda` in type $`A_2` this complex is
+{name (scope := "TauCeti.GroupTheory.Perm.FinThree.ChainComplex")}`TauCeti.symmetricThreeBruhatComplex`,
+with four maximal tetrahedra). A point $`x` of the standard simplex
+$`\operatorname{StdSimplex}(\mathbb{k}, \operatorname{Fin}(n))` over an ordered field $`\mathbb{k}`
+gives the piecewise-linear path {forward}`TauCeti.LSPath.chainSimplexPath`, which runs along the
+realized orbit weight $`f(\tau_j \lambda)` for the time $`x_j`. Littelmann's paths of shape
+$`\lambda` are the points of these simplices with directions in a chain and rational coordinates
+satisfying an integrality condition at each break.
 
-The realization respects the simplicial structure: for a monotone map `σ : Fin m → Fin n`, a point
-of the simplex of `τ ∘ σ` and its image under `σ` in the simplex of `τ` have the same path
-(`TauCeti.LSPath.chainSimplexPath_map`). For face inclusions this identifies the faces of a
+The realization respects the simplicial structure: for a monotone map
+$`\sigma : \operatorname{Fin}(m) \to \operatorname{Fin}(n)`, a point of the simplex of
+$`\tau \circ \sigma` and its image under $`\sigma` in the simplex of $`\tau` have the same path
+({forward}`TauCeti.LSPath.chainSimplexPath_map`). For face inclusions this identifies the faces of a
 simplex, where some coordinates vanish, with the simplices of subchains; for degeneracies it says
 that merging a repeated adjacent direction, adding up its coordinates, gives the same point.
 
-The face data `TauCeti.LSPath.faceData` of a point lists the directions with nonzero coordinate
-together with these coordinates. For dominant `λ` and a realization separating the orbit `W λ` with
-no two realized orbit weights on a common ray, two points of the simplices of sequences of
-distinct minimal coset representatives have the same path exactly when they have the same face
-data (`TauCeti.LSPath.chainSimplexPath_eq_chainSimplexPath_iff`): the simplices are glued exactly
-along their common faces.
+The face data {forward}`TauCeti.LSPath.faceData` of a point lists the directions with nonzero
+coordinate together with these coordinates. For dominant $`\lambda` and a realization separating the
+orbit $`W \lambda` with no two realized orbit weights on a common ray, two points of the simplices
+of sequences of distinct minimal coset representatives have the same path exactly when they have the
+same face data ({forward}`TauCeti.LSPath.chainSimplexPath_eq_chainSimplexPath_iff`): the simplices
+are glued exactly along their common faces.
 
 The simplices are continua, whereas the Lakshmibai–Seshadri paths of a dominant shape are finitely
-many. The Lakshmibai–Seshadri points `TauCeti.LSPath.chainLSPoints` of a simplex are the points
-whose face data are the directions and durations of an LS path, equivalently, under the
+many. The Lakshmibai–Seshadri points {forward}`TauCeti.LSPath.chainLSPoints` of a simplex are the
+points whose face data are the directions and durations of an LS path, equivalently, under the
 hypotheses of the gluing theorem, whose path is the realized path of an LS path; for distinct
-directions they are finitely many, and the rational points among them in the open simplex of a
-chain are cut out by the integral break test: the break `a_{j+1} = x_0 + ⋯ + x_j` has denominator
-dividing the interval bond gcd `d_λ(τ_j, τ_{j+1})`. On the edge of a chain `x > y` the interior
-Lakshmibai–Seshadri points are the `d_λ(x, y) - 1` breaks `k / d_λ(x, y)`; for a bond `2` the only
-one is `1 / 2`, while `1 / 3` is a point of the edge failing the test.
+directions they are finitely many, and the rational points among them in the open simplex of a chain
+are cut out by the integral break test: the break $`a_{j+1} = x_0 + \cdots + x_j` has denominator
+dividing the interval bond gcd $`d_\lambda(\tau_j, \tau_{j+1})`. On the edge of a chain $`x > y` the
+interior Lakshmibai–Seshadri points are the $`d_\lambda(x, y) - 1` breaks $`k / d_\lambda(x, y)`;
+for a bond $`2` the only one is $`1 / 2`, while $`1 / 3` is a point of the edge failing the test.
 
 ## Main definitions
 
-* `TauCeti.LSPath.chainSimplexPath`: the path of a point of the simplex of a list of directions.
-* `TauCeti.LSPath.faceData`: the directions with nonzero coordinate of a simplex point, with these
-  coordinates.
-* `TauCeti.LSPath.simplexPoint`: the point of an LS path in the simplex of its directions.
-* `TauCeti.LSPath.chainLSPoints`: the Lakshmibai–Seshadri points of the simplex of a list of
+* {forward}`TauCeti.LSPath.chainSimplexPath`: the path of a point of the simplex of a list of
   directions.
+* {forward}`TauCeti.LSPath.faceData`: the directions with nonzero coordinate of a simplex point,
+  with these coordinates.
+* {forward}`TauCeti.LSPath.simplexPoint`: the point of an LS path in the simplex of its directions.
+* {forward}`TauCeti.LSPath.chainLSPoints`: the Lakshmibai–Seshadri points of the simplex of a list
+  of directions.
 
 ## Main results
 
-* `TauCeti.LSPath.chainSimplexPath_map`: **the realization commutes with the face and degeneracy
-  maps**.
-* `TauCeti.LSPath.chainSimplexPath_eq_straight`: the simplex of one direction is a single point.
-* `TauCeti.LSPath.chainSimplexPath_eq_chainSimplexPath_iff`: **chain simplices are glued exactly
-  along common faces**, through their face data.
-* `TauCeti.LSPath.toPLPath_eq_chainSimplexPath` and
-  `TauCeti.LSPath.mem_chainLSPoints_iff_exists_toPLPath_eq`: the realized LS paths are the paths of
-  the Lakshmibai–Seshadri points.
-* `TauCeti.LSPath.finite_chainLSPoints`: a chain simplex has finitely many Lakshmibai–Seshadri
-  points.
-* `TauCeti.LSPath.mem_chainLSPoints_iff_den_dvd`: **the integral break test** for the rational
-  points of the open simplex of a chain.
-* `TauCeti.LSPath.mem_chainLSPoints_pair_iff` and
-  `TauCeti.LSPath.ncard_interior_chainLSPoints_pair`: the interior Lakshmibai–Seshadri points of an
-  edge `x > y` are the `d_λ(x, y) - 1` breaks `k / d_λ(x, y)`.
+* {forward}`TauCeti.LSPath.chainSimplexPath_map`: *the realization commutes with the face and
+  degeneracy maps*.
+* {forward}`TauCeti.LSPath.chainSimplexPath_eq_straight`: the simplex of one direction is a single
+  point.
+* {forward}`TauCeti.LSPath.chainSimplexPath_eq_chainSimplexPath_iff`: *chain simplices are glued
+  exactly along common faces*, through their face data.
+* {forward}`TauCeti.LSPath.toPLPath_eq_chainSimplexPath` and
+  {forward}`TauCeti.LSPath.mem_chainLSPoints_iff_exists_toPLPath_eq`: the realized LS paths are the
+  paths of the Lakshmibai–Seshadri points.
+* {forward}`TauCeti.LSPath.finite_chainLSPoints`: a chain simplex has finitely many
+  Lakshmibai–Seshadri points.
+* {forward}`TauCeti.LSPath.mem_chainLSPoints_iff_den_dvd`: *the integral break test* for the
+  rational points of the open simplex of a chain.
+* {forward}`TauCeti.LSPath.mem_chainLSPoints_pair_iff` and
+  {forward}`TauCeti.LSPath.ncard_interior_chainLSPoints_pair`: the interior Lakshmibai–Seshadri
+  points of an edge $`x > y` are the $`d_\lambda(x, y) - 1` breaks $`k / d_\lambda(x, y)`.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), 329--346, Section 4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Section 4.
 -/
 
@@ -104,9 +113,9 @@ section Simplex
 variable [IsStrictOrderedRing 𝕜]
 
 variable (lam f) in
-/-- The path of the point `x` of the simplex spanned by the directions `τ₀, …, τ_{n-1}`: it runs
-along the realized orbit weight `f (τ_j λ)` for the time `x_j`, the barycentric coordinate of `x`
-at the vertex `j`. -/
+/-- The path of the point {lean}`x` of the simplex spanned by the directions
+$`\tau_0, \ldots, \tau_{n-1}`: it runs along the realized orbit weight $`f(\tau_j \lambda)` for the
+time $`x_j`, the barycentric coordinate of {lean}`x` at the vertex $`j`. -/
 noncomputable def chainSimplexPath (τ : Fin n → P.weylGroup) (x : StdSimplex 𝕜 (Fin n)) :
     PLPath 𝕜 V :=
   PLPath.ofSegments 𝕜 (List.ofFn fun j ↦ x.weights j • f (τ j • lam))
@@ -116,18 +125,19 @@ theorem chainSimplexPath_def (τ : Fin n → P.weylGroup) (x : StdSimplex 𝕜 (
       PLPath.ofSegments 𝕜 (List.ofFn fun j ↦ x.weights j • f (τ j • lam)) :=
   (rfl)
 
-/-- The endpoint of the path of a simplex point is the barycentre `∑_j x_j f (τ_j λ)` of the
-realized orbit weights of the vertices. -/
+/-- The endpoint of the path of a simplex point is the barycentre $`\sum_j x_j f(\tau_j \lambda)` of
+the realized orbit weights of the vertices. -/
 @[simp]
 theorem endpoint_chainSimplexPath (τ : Fin n → P.weylGroup) (x : StdSimplex 𝕜 (Fin n)) :
     (chainSimplexPath lam f τ x).endpoint = ∑ j, x.weights j • f (τ j • lam) := by
   rw [chainSimplexPath_def, PLPath.endpoint_ofSegments, List.sum_ofFn]
 
-/-- **Simplicial functoriality.** For a monotone map `σ : Fin m → Fin n`, the point of the simplex
-of `τ ∘ σ` with coordinates `x` has the path of its image under `σ` in the simplex of `τ`. For a
-face inclusion `σ` this identifies the face of the simplex of `τ` with the simplex of the
-subsequence `τ ∘ σ`; for a degeneracy `σ` it says that removing a repeated direction, adding up
-the coordinates of its copies, gives the same point. -/
+/-- *Simplicial functoriality.* For a monotone map {lean}`σ : Fin m → Fin n`, the point of the
+simplex of $`\tau \circ \sigma` with coordinates {lean}`x` has the path of its image under {lean}`σ`
+in the simplex of {lean}`τ`. For a face inclusion {lean}`σ` this identifies the face of the simplex
+of {lean}`τ` with the simplex of the subsequence $`\tau \circ \sigma`; for a degeneracy {lean}`σ` it
+says that removing a repeated direction, adding up the coordinates of its copies, gives the same
+point. -/
 theorem chainSimplexPath_map {σ : Fin m → Fin n} (hσ : Monotone σ) (τ : Fin n → P.weylGroup)
     (x : StdSimplex 𝕜 (Fin m)) :
     chainSimplexPath lam f τ (x.map σ) = chainSimplexPath lam f (τ ∘ σ) x := by
@@ -138,7 +148,8 @@ theorem chainSimplexPath_map {σ : Fin m → Fin n} (hσ : Monotone σ) (τ : Fi
   rw [h]
   simp [Finsupp.mapDomain_apply, Finsupp.sum_fintype, Finsupp.single_apply, eq_comm]
 
-/-- The vertex `j` of the simplex of `τ` is the straight path along `f (τ_j λ)`. -/
+/-- The vertex {lean}`j` of the simplex of {lean}`τ` is the straight path along
+$`f(\tau_j \lambda)`. -/
 @[simp]
 theorem chainSimplexPath_single (τ : Fin n → P.weylGroup) (j : Fin n) :
     chainSimplexPath lam f τ (StdSimplex.single (R := 𝕜) j) =
@@ -160,9 +171,9 @@ end Simplex
 
 section Gluing
 
-/-- The **face data** of a point `x` of the simplex of `τ`: the directions `τ_j` at which `x` has a
-nonzero coordinate, in order, together with these coordinates. It records the open face of the
-simplex containing `x` and the position of `x` in it. -/
+/-- The *face data* of a point {lean}`x` of the simplex of {lean}`τ`: the directions $`\tau_j` at
+which {lean}`x` has a nonzero coordinate, in order, together with these coordinates. It records the
+open face of the simplex containing {lean}`x` and the position of {lean}`x` in it. -/
 def faceData (τ : Fin n → P.weylGroup) (x : StdSimplex 𝕜 (Fin n)) : List (P.weylGroup × 𝕜) :=
   (List.ofFn fun j ↦ (τ j, x.weights j)).filter fun p ↦ p.2 ≠ 0
 
@@ -186,7 +197,7 @@ theorem pos_of_mem_faceData {τ : Fin n → P.weylGroup} {x : StdSimplex 𝕜 (F
   obtain ⟨j, hj, rfl⟩ := mem_faceData_iff.mp hp
   exact (x.weights_nonneg j).lt_of_ne' hj
 
-/-- A sum over the face data of a function vanishing at coordinate `0` is the sum over all the
+/-- A sum over the face data of a function vanishing at coordinate $`0` is the sum over all the
 vertices. -/
 theorem sum_map_faceData {R : Type*} [AddCommMonoid R] (τ : Fin n → P.weylGroup)
     (x : StdSimplex 𝕜 (Fin n)) {g : P.weylGroup × 𝕜 → R} (hg : ∀ w, g (w, 0) = 0) :
@@ -204,7 +215,7 @@ theorem sum_map_faceData {R : Type*} [AddCommMonoid R] (τ : Fin n → P.weylGro
     · rw [List.filter_cons_of_pos (by simpa using hd), List.map_cons, List.map_cons,
         List.sum_cons, List.sum_cons, ih]
 
-/-- The coordinates recorded in the face data add up to `1`. -/
+/-- The coordinates recorded in the face data add up to $`1`. -/
 @[simp]
 theorem sum_map_snd_faceData (τ : Fin n → P.weylGroup) (x : StdSimplex 𝕜 (Fin n)) :
     ((faceData τ x).map Prod.snd).sum = 1 := by
@@ -222,8 +233,8 @@ theorem faceData_injective {τ : Fin n → P.weylGroup} (hτ : Function.Injectiv
     simp [hτ.eq_iff]
   rw [← key x, ← key y, h]
 
-/-- If a function `g` of the directions separates the directions `τ_j`, its values along the face
-data are pairwise distinct. -/
+/-- If a function {lean}`g` of the directions separates the directions $`\tau_j`, its values along
+the face data are pairwise distinct. -/
 private theorem nodup_map_faceData {α : Type*} {τ : Fin n → P.weylGroup} {g : P.weylGroup → α}
     (hg : Function.Injective (g ∘ τ)) (x : StdSimplex 𝕜 (Fin n)) :
     ((faceData τ x).map fun p ↦ g p.1).Nodup := by
@@ -244,9 +255,9 @@ theorem chainSimplexPath_eq_ofSegments_faceData (τ : Fin n → P.weylGroup)
 variable [Finite ι] [P.IsReduced]
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- For a dominant shape and distinct minimal coset representatives `τ_j`, the timed presentation
-running along the face data of a simplex point, each entry `(w, d)` traversed in time `d` with
-velocity `f (w λ)`, is distinguished for the realized orbit. -/
+/-- For a dominant shape and distinct minimal coset representatives $`\tau_j`, the timed
+presentation running along the face data of a simplex point, each entry $`(w, d)` traversed in time
+$`d` with velocity $`f(w \lambda)`, is distinguished for the realized orbit. -/
 private theorem isDistinguished_faceData (hlam : lam ∈ dominantChamber P b)
     (hf : Set.InjOn f (Set.range fun w : P.weylGroup ↦ w • lam)) {τ : Fin n → P.weylGroup}
     (hτ : Function.Injective τ)
@@ -275,11 +286,11 @@ private theorem isDistinguished_faceData (hlam : lam ∈ dominantChamber P b)
     exact fun i j h ↦ hτ (eq_of_isMinimalCosetRep_of_smul_eq hlam (hmin i) (hmin j)
       (hf ⟨_, rfl⟩ ⟨_, rfl⟩ h))
 
-/-- **Gluing of chain simplices.** For a dominant shape `λ` and a realization `f` injective on the
-orbit `W λ` with no two realized orbit weights on a common ray, two points of the simplices of
-sequences of distinct minimal coset representatives have the same path exactly when they have the
-same face data: the simplices are glued exactly along common faces, through their identical
-directions and coordinates. -/
+/-- *Gluing of chain simplices.* For a dominant shape $`\lambda` and a realization {lean}`f`
+injective on the orbit $`W \lambda` with no two realized orbit weights on a common ray, two points
+of the simplices of sequences of distinct minimal coset representatives have the same path exactly
+when they have the same face data: the simplices are glued exactly along common faces, through their
+identical directions and coordinates. -/
 theorem chainSimplexPath_eq_chainSimplexPath_iff (hlam : lam ∈ dominantChamber P b)
     (hf : Set.InjOn f (Set.range fun w : P.weylGroup ↦ w • lam))
     (hS : (Set.range fun w : P.weylGroup ↦ f (w • lam)).Pairwise fun u v ↦ ¬ SameRay 𝕜 u v)
@@ -322,7 +333,7 @@ variable [IsStrictOrderedRing 𝕜] [Finite ι] [P.IsReduced]
 
 variable (𝕜) in
 /-- The point of the simplex of the directions of an LS path whose coordinates are the durations
-`a_{j+1} - a_j` of its segments. -/
+$`a_{j+1} - a_j` of its segments. -/
 noncomputable def simplexPoint (π : LSPath P b lam) : StdSimplex 𝕜 (Fin (π.length + 1)) where
   weights := Finsupp.equivFunOnFinite.symm fun j ↦ (π.duration j : 𝕜)
   nonneg := Finsupp.le_def.mpr fun j ↦ by simpa using (π.duration_pos j).le
@@ -352,14 +363,14 @@ theorem faceData_simplexPoint (π : LSPath P b lam) :
     simpa using (π.duration_pos j).ne'
 
 variable (b lam) in
-/-- The **Lakshmibai–Seshadri points** of the simplex of a list of directions `τ`: the points whose
-face data are the directions and durations of an LS path of shape `λ`. For a dominant shape, a
-realization injective on the orbit with no two realized orbit weights on a common ray, and distinct
-minimal coset representatives, they are the points whose path is the realized path of an LS path
-(`TauCeti.LSPath.mem_chainLSPoints_iff_exists_toPLPath_eq`); for a dominant shape and distinct
-directions there are finitely many (`TauCeti.LSPath.finite_chainLSPoints`), and for rational points
-of the open simplex of a chain they are cut out by the integrality of the breaks
-(`TauCeti.LSPath.mem_chainLSPoints_iff_den_dvd`). -/
+/-- The *Lakshmibai–Seshadri points* of the simplex of a list of directions {lean}`τ`: the points
+whose face data are the directions and durations of an LS path of shape $`\lambda`. For a dominant
+shape, a realization injective on the orbit with no two realized orbit weights on a common ray, and
+distinct minimal coset representatives, they are the points whose path is the realized path of an LS
+path ({forward}`TauCeti.LSPath.mem_chainLSPoints_iff_exists_toPLPath_eq`); for a dominant shape and
+distinct directions there are finitely many ({forward}`TauCeti.LSPath.finite_chainLSPoints`), and
+for rational points of the open simplex of a chain they are cut out by the integrality of the breaks
+({forward}`TauCeti.LSPath.mem_chainLSPoints_iff_den_dvd`). -/
 def chainLSPoints (τ : Fin n → P.weylGroup) : Set (StdSimplex 𝕜 (Fin n)) :=
   {x | ∃ π : LSPath P b lam, faceData τ x = π.dirDurations.map fun p ↦ (p.1, (p.2 : 𝕜))}
 
@@ -374,9 +385,9 @@ theorem simplexPoint_mem_chainLSPoints (π : LSPath P b lam) :
     π.simplexPoint 𝕜 ∈ chainLSPoints b lam fun j ↦ (π.dir j).val :=
   ⟨π, faceData_simplexPoint π⟩
 
-/-- For a dominant shape, a realization injective on the orbit with no two realized orbit weights
-on a common ray, and distinct minimal coset representatives `τ_j`, the Lakshmibai–Seshadri points
-of the simplex of `τ` are exactly the points whose path is the realized path of an LS path. -/
+/-- For a dominant shape, a realization injective on the orbit with no two realized orbit weights on
+a common ray, and distinct minimal coset representatives $`\tau_j`, the Lakshmibai–Seshadri points
+of the simplex of {lean}`τ` are exactly the points whose path is the realized path of an LS path. -/
 theorem mem_chainLSPoints_iff_exists_toPLPath_eq (hlam : lam ∈ dominantChamber P b)
     (hf : Set.InjOn f (Set.range fun w : P.weylGroup ↦ w • lam))
     (hS : (Set.range fun w : P.weylGroup ↦ f (w • lam)).Pairwise fun u v ↦ ¬ SameRay 𝕜 u v)
@@ -391,7 +402,7 @@ theorem mem_chainLSPoints_iff_exists_toPLPath_eq (hlam : lam ∈ dominantChamber
     faceData_simplexPoint, eq_comm]
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- **The Lakshmibai–Seshadri points of a chain simplex are finite in number**, for a dominant
+/-- *The Lakshmibai–Seshadri points of a chain simplex are finite in number*, for a dominant
 shape and distinct directions, whereas the simplex itself is infinite as soon as it has two
 vertices. -/
 theorem finite_chainLSPoints (hlam : lam ∈ dominantChamber P b) {τ : Fin n → P.weylGroup}
@@ -402,10 +413,10 @@ theorem finite_chainLSPoints (hlam : lam ∈ dominantChamber P b) {τ : Fin n �
   rintro _ ⟨x, ⟨π, hπ⟩, rfl⟩
   exact ⟨π, hπ.symm⟩
 
-/-- **The integral break test.** For a dominant shape and a chain `τ₀ > τ₁ > ⋯ > τ_s` of minimal
-coset representatives, a rational point of the open simplex of the chain is a
-Lakshmibai–Seshadri point exactly when each internal break `a_{j+1} = x_0 + ⋯ + x_j` has
-denominator dividing the interval bond gcd `d_λ(τ_j, τ_{j+1})`. -/
+/-- *The integral break test.* For a dominant shape and a chain $`\tau_0 > \tau_1 > \cdots > \tau_s`
+of minimal coset representatives, a rational point of the open simplex of the chain is a
+Lakshmibai–Seshadri point exactly when each internal break $`a_{j+1} = x_0 + \cdots + x_j` has
+denominator dividing the interval bond gcd $`d_\lambda(\tau_j, \tau_{j+1})`. -/
 theorem mem_chainLSPoints_iff_den_dvd (hlam : lam ∈ dominantChamber P b) {s : ℕ}
     {τ : Fin (s + 1) → P.weylGroup}
     (hmin : ∀ j, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) (τ j))
@@ -438,10 +449,10 @@ theorem mem_chainLSPoints_iff_den_dvd (hlam : lam ∈ dominantChamber P b) {s : 
       · rw [hLdef, List.isChain_ofFn]
         exact fun i hi ↦ (hne ⟨i, by omega⟩).symm
 
-/-- **Lakshmibai–Seshadri points of an edge.** For a dominant shape and minimal coset
-representatives `y < x`, a rational interior point `z` of the edge from `x` to `y` is a
-Lakshmibai–Seshadri point exactly when its coordinate at `x`, the break of the path, is
-`k / d_λ(x, y)` for some `0 < k < d_λ(x, y)`. -/
+/-- *Lakshmibai–Seshadri points of an edge.* For a dominant shape and minimal coset representatives
+$`y < x`, a rational interior point {lean}`z` of the edge from {lean}`x` to {lean}`y` is a
+Lakshmibai–Seshadri point exactly when its coordinate at {lean}`x`, the break of the path, is
+$`k / d_\lambda(x, y)` for some $`0 < k < d_\lambda(x, y)`. -/
 theorem mem_chainLSPoints_pair_iff (hlam : lam ∈ dominantChamber P b) {x y : P.weylGroup}
     (hx : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) x)
     (hy : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) y)
@@ -472,9 +483,9 @@ theorem mem_chainLSPoints_pair_iff (hlam : lam ∈ dominantChamber P b) {x y : P
   · rintro ⟨k, -, -, hk⟩
     exact ⟨k, by simpa using hk⟩
 
-/-- **The edge from `x` to `y` carries `d_λ(x, y) - 1` interior Lakshmibai–Seshadri points**, for a
-dominant shape and minimal coset representatives `y < x`: one for each break `k / d_λ(x, y)`,
-`0 < k < d_λ(x, y)`. -/
+/-- *The edge from {lean}`x` to {lean}`y` carries $`d_\lambda(x, y) - 1` interior
+Lakshmibai–Seshadri points*, for a dominant shape and minimal coset representatives $`y < x`: one
+for each break $`k / d_\lambda(x, y)`, $`0 < k < d_\lambda(x, y)`. -/
 theorem ncard_interior_chainLSPoints_pair (hlam : lam ∈ dominantChamber P b) {x y : P.weylGroup}
     (hx : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) x)
     (hy : (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) y)

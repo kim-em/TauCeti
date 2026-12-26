@@ -9,49 +9,53 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Splitting
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Augmentation
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.TrivialityCriterion
 import TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomological triviality of the splitting module
 
-Let `G` be a finite group, `k` a commutative ring without additive torsion, `A` a representation
-of `G` over `k` and `u ∈ H²(G, A)`. Suppose that for every subgroup `S` of `G` of prime-power
-order
+Let $`G` be a finite group, $`k` a commutative ring without additive torsion, $`A` a representation
+of $`G` over $`k` and $`u \in H^2(G, A)`. Suppose that for every subgroup $`S` of $`G` of
+prime-power order
 
-* `H¹(S, A) = 0`,
-* the restriction of `u` generates `H²(S, A)`, and
-* `H²(S, A)` has as many elements as `k ⧸ |S|k`.
+* $`H^1(S, A) = 0`,
+* the restriction of $`u` generates $`H^2(S, A)`, and
+* $`H^2(S, A)` has as many elements as $`k / |S|k`.
 
-Then the splitting module `A(u)` of `u` (`Rep.splittingModule`), the extension
-`0 → A → A(u) → I_G → 0` of the augmentation ideal by `A` attached to `u`, is cohomologically
-trivial: its Tate cohomology vanishes on every subgroup in every degree
-(`TauCeti.TateCohomology.isZero_res_splittingModule`). For `k = ℤ` these are Tate's hypotheses
-(J. Tate, *The higher dimensional cohomology groups of class field theory*, 1952), with
-`ℤ ⧸ |S|ℤ` of order `|S|`; for `k = ℤ_p` the order of `ℤ_p ⧸ |S|ℤ_p` is the `p`-part of `|S|`.
+Then the splitting module $`A(u)` of $`u` ({name}`Rep.splittingModule`), the extension
+$`0 \to A \to A(u) \to I_G \to 0` of the augmentation ideal by $`A` attached to $`u`, is
+cohomologically trivial: its Tate cohomology vanishes on every subgroup in every degree
+({forward}`TauCeti.TateCohomology.isZero_res_splittingModule`). For $`k = \mathbb{Z}` these are
+Tate's hypotheses (J. Tate, _The higher dimensional cohomology groups of class field theory_, 1952),
+with $`\mathbb{Z} / |S|\mathbb{Z}` of order $`|S|`; for $`k = \mathbb{Z}_p` the order of
+$`\mathbb{Z}_p / |S|\mathbb{Z}_p` is the $`p`-part of $`|S|`.
 
-The proof is the second dimension shift of Tate's theorem (Milne, *Class Field Theory*, II,
-proof of Theorem 3.11). On a subgroup `S` of prime-power order, the long exact sequence of
-`0 → A → A(u) → I_G → 0` reads
+The proof is the second dimension shift of Tate's theorem (Milne, _Class Field Theory_, II,
+proof of Theorem 3.11). On a subgroup $`S` of prime-power order, the long exact sequence of
+$`0 \to A \to A(u) \to I_G \to 0` reads
 
-`H¹(S, A) → H¹(S, A(u)) → H¹(S, I_G) → H²(S, A) → H²(S, A(u)) → H²(S, I_G)`.
+$`H^1(S, A) \to H^1(S, A(u)) \to H^1(S, I_G) \to H^2(S, A) \to H^2(S, A(u)) \to H^2(S, I_G)`.
 
-The connecting map is onto, because `u` restricts to a generator of `H²(S, A)` and dies in
-`H²(S, A(u))` (`Rep.map_splittingModuleIncl_res_eq_zero`); its source `H¹(S, I_G)` is, by the
-augmentation dimension shift, `H-hat^0(S, k) = k ⧸ |S|k`
-(`TauCeti.TateCohomology.H0LinearEquivTrivial`), of the same finite order as its target, so it
-is a bijection. With `H¹(S, A) = 0` and `H²(S, I_G) = 0` this makes
-`H¹(S, A(u))` and `H²(S, A(u))` vanish, and Tate's cohomological triviality criterion
-(`TauCeti.TateCohomology.isZero_of_forall_isPGroup`) concludes.
+The connecting map is onto, because $`u` restricts to a generator of $`H^2(S, A)` and dies in
+$`H^2(S, A(u))` ({name}`Rep.map_splittingModuleIncl_res_eq_zero`); its source $`H^1(S, I_G)` is, by
+the augmentation dimension shift, $`\hat{H}^0(S, k) = k / |S| k`
+({name}`TauCeti.TateCohomology.H0LinearEquivTrivial`), of the same finite order as its target, so it
+is a bijection. With $`H^1(S, A) = 0` and $`H^2(S, I_G) = 0` this makes $`H^1(S, A(u))` and
+$`H^2(S, A(u))` vanish, and Tate's cohomological triviality criterion
+({name}`TauCeti.TateCohomology.isZero_of_forall_isPGroup`) concludes.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.isZero_res_splittingModule`: the splitting module of a class satisfying
-  Tate's hypotheses on the subgroups of prime-power order is cohomologically trivial.
+* {forward}`TauCeti.TateCohomology.isZero_res_splittingModule`: the splitting module of a class
+  satisfying Tate's hypotheses on the subgroups of prime-power order is cohomologically trivial.
 
 ## References
 
-* J. Tate, *The higher dimensional cohomology groups of class field theory*, Ann. of Math. 56
+* J. Tate, _The higher dimensional cohomology groups of class field theory_, Ann. of Math. 56
   (1952), 294–297.
-* J. S. Milne, *Class Field Theory*, Chapter II, Theorems 3.10 and 3.11.
+* J. S. Milne, _Class Field Theory_, Chapter II, Theorems 3.10 and 3.11.
 -/
 
 public noncomputable section
@@ -66,9 +70,9 @@ variable {k G : Type u} [CommRing k] [Group G]
 
 variable (A : Rep k G) (u : groupCohomology A 2) [IsAddTorsionFree k]
 
-/-- On a finite subgroup `S` on which `H¹(S, A) = 0`, the restriction of `u` generates
-`H²(S, A)` and `H²(S, A)` has the finite order of `k ⧸ |S|k`, the splitting module has vanishing
-first and second cohomology. -/
+/-- On a finite subgroup {lean}`S` on which $`H^1(S, A) = 0`, the restriction of {lean}`u` generates
+$`H^2(S, A)` and $`H^2(S, A)` has the finite order of $`k / |S|k`, the splitting module has
+vanishing first and second cohomology. -/
 private theorem isZero_groupCohomology_res_splittingModule (S : Subgroup G) [Finite S]
     (h1 : IsZero (groupCohomology (res S.subtype A) 1))
     (hgen : ∀ x : groupCohomology (res S.subtype A) 2,
@@ -128,12 +132,13 @@ private theorem isZero_groupCohomology_res_splittingModule (S : Subgroup G) [Fin
       exact hzero₁ b
     rw [hzero y, hzero y']
 
-/-- **The splitting module is cohomologically trivial** (Tate; Milne, *Class Field Theory*, II,
-proof of Theorem 3.11). Let `G` be a finite group, `k` a commutative ring without additive
-torsion, `A` a representation of `G` over `k` and `u ∈ H²(G, A)`. Suppose that for every subgroup
-`S` of `G` of prime-power order, `H¹(S, A) = 0`, the restriction of `u` generates `H²(S, A)`,
-and `H²(S, A)` has the finite order of `k ⧸ |S|k`. Then the Tate cohomology of the splitting
-module `A(u)` vanishes on every subgroup of `G` in every degree. -/
+/-- *The splitting module is cohomologically trivial* (Tate; Milne, _Class Field Theory_, II, proof
+of Theorem 3.11). Let {lean}`G` be a finite group, {lean}`k` a commutative ring without additive
+torsion, {lean}`A` a representation of {lean}`G` over {lean}`k` and $`u \in H^2(G, A)`. Suppose that
+for every subgroup {lean}`S` of {lean}`G` of prime-power order, $`H^1(S, A) = 0`, the restriction of
+{lean}`u` generates $`H^2(S, A)`, and $`H^2(S, A)` has the finite order of $`k / |S|k`. Then the
+Tate cohomology of the splitting module $`A(u)` vanishes on every subgroup of {lean}`G` in every
+degree. -/
 theorem isZero_res_splittingModule [Finite G]
     (h1 : ∀ (p : ℕ) [Fact p.Prime] (S : Subgroup G), IsPGroup p S →
       IsZero (groupCohomology (res S.subtype A) 1))

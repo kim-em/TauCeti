@@ -8,31 +8,36 @@ module
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the homology of a finite group
 
-Let `G` be a finite group. In each degree `n` the inhomogeneous chains `Cₙ(G, A) = Gⁿ →₀ A` of a
-finitely generated representation `A` over a noetherian ring `k` form a finitely generated
-`k`-module, so every homology group `Hₙ(G, A)` is a finitely generated `k`-module.
+Let $`G` be a finite group. In each degree $`n` the inhomogeneous chains $`C_n(G, A)`, the finitely
+supported functions $`G^n \to A`, of a finitely generated representation $`A` over a noetherian ring
+$`k` form a finitely generated $`k`-module, so every homology group $`H_n(G, A)` is a finitely
+generated $`k`-module.
 
-Over `ℤ` this combines with the fact that positive-degree homology of a finite group is killed by
-the order of the group (`groupHomology.natCard_nsmul_eq_zero`): a finitely generated torsion
-abelian group is finite, so `Hₙ₊₁(G, A)` is finite for every finitely generated integral
-representation `A`. In particular the integral homology `Hₙ₊₁(G, ℤ)` with trivial coefficients is
-finite in every positive degree; for `n + 1 = 2` this is the finiteness of the Schur multiplier
-`H₂(G, ℤ)`. Degree zero is excluded: `H₀(G, ℤ) ≅ ℤ` is infinite.
+Over $`\mathbb{Z}` this combines with the fact that positive-degree homology of a finite group is
+killed by the order of the group ({name}`groupHomology.natCard_nsmul_eq_zero`): a finitely generated
+torsion abelian group is finite, so $`H_{n+1}(G, A)` is finite for every finitely generated integral
+representation $`A`. In particular the integral homology $`H_{n+1}(G, \mathbb{Z})` with trivial
+coefficients is finite in every positive degree; for $`n + 1 = 2` this is the finiteness of the
+Schur multiplier $`H_2(G, \mathbb{Z})`. Degree zero is excluded:
+$`H_0(G, \mathbb{Z}) \cong \mathbb{Z}` is infinite.
 
 ## Main results
 
-* `groupHomology.moduleFinite`: the homology of a finite group with coefficients in a finitely
-  generated representation over a noetherian ring is finitely generated in every degree.
-* `groupHomology.finite_succ`: the positive-degree homology of a finite group with coefficients
-  in a finitely generated integral representation is finite.
+* {forward}`groupHomology.moduleFinite`: the homology of a finite group with coefficients in a
+  finitely generated representation over a noetherian ring is finitely generated in every degree.
+* {forward}`groupHomology.finite_succ`: the positive-degree homology of a finite group with
+  coefficients in a finitely generated integral representation is finite.
 
 ## References
 
-* C. Löh, *Group Cohomology*, Theorem 1.7.15 and Corollary 1.7.16.
+* C. Löh, _Group Cohomology_, Theorem 1.7.15 and Corollary 1.7.16.
 -/
 
 public section
@@ -51,8 +56,8 @@ instance moduleFinite {k G : Type u} [CommRing k] [IsNoetherianRing k] [Group G]
   ((inhomogeneousChains A).sc n).finite_homology
 
 /-- The positive-degree homology of a finite group with coefficients in a finitely generated
-integral representation is finite. In particular `Hₙ₊₁(G, ℤ)` with trivial coefficients is finite;
-in degree two this is the finiteness of the Schur multiplier `H₂(G, ℤ)`. -/
+integral representation is finite. In particular $`H_{n+1}(G, \mathbb{Z})` with trivial coefficients
+is finite; in degree two this is the finiteness of the Schur multiplier $`H_2(G, \mathbb{Z})`. -/
 instance finite_succ {G : Type} [Group G] [Finite G] (A : Rep ℤ G) [Module.Finite ℤ A] (n : ℕ) :
     Finite (groupHomology A (n + 1)) :=
   -- `#G` is a non-zero-divisor of `ℤ` killing every class. A non-zero-divisor `⟨a, h⟩` acts as

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.FullFaithful
 
+set_option doc.verso true
+
 /-!
 # Endomorphism algebras of Clifford multiplicities
 
@@ -24,7 +26,7 @@ identifying the commutant with the ground field.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section

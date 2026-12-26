@@ -9,53 +9,58 @@ public import Mathlib.RepresentationTheory.Homological.GroupHomology.Basic
 public import TauCeti.Algebra.Homology.Bifunctor.Homotopy
 public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Basic
 public import TauCeti.RepresentationTheory.Homological.CoinvariantsTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group hyperhomology
 
-Let `C` be a chain complex of representations of a group `G` over a commutative ring `k`,
-concentrated in degrees `≥ 0`, and let `P` be a projective resolution of the trivial
-representation `k`. Applying the tensor-coinvariant bifunctor `(A, B) ↦ (A ⊗[k] B)_G` to `C` and
-`P` gives a first-quadrant bicomplex with terms `(C_p ⊗ P_q)_G`, and the group hyperhomology
-`H_n(G; C)` is the homology of its total complex. We take for `P` the bar resolution, so that for a
-representation `A` placed in degree `0` this is the group homology `H_n(G, A)`, computed from the
-inhomogeneous chains (`Rep.groupHyperhomologySingleIso`); any other projective resolution gives
-canonically isomorphic groups (`HomologicalComplex.groupHyperhomologyIso`).
+Let $`C` be a chain complex of representations of a group $`G` over a commutative ring $`k`,
+concentrated in degrees $`\ge 0`, and let $`P` be a projective resolution of the trivial
+representation $`k`. Applying the tensor-coinvariant bifunctor $`(A, B) \mapsto (A \otimes_{k} B)_G`
+to $`C` and $`P` gives a first-quadrant bicomplex with terms $`(C_p \otimes P_q)_G`, and the group
+hyperhomology $`H_n(G; C)` is the homology of its total complex. We take for $`P` the bar
+resolution, so that for a representation $`A` placed in degree $`0` this is the group homology
+$`H_n(G, A)`, computed from the inhomogeneous chains ({forward}`Rep.groupHyperhomologySingleIso`);
+any other projective resolution gives canonically isomorphic groups
+({forward}`HomologicalComplex.groupHyperhomologyIso`).
 
-The groups `H_n(G; C)` are the abutment of a spectral sequence with first page
-`E¹_(p,q) = H_q(G, C_p)`, from filtering by the degree of `C`
-(`HomologicalComplex.groupHyperhomologySpectralSequence`). On the other hand the hyperhomology
-only sees the homology of `C` in low degrees: if `C` is exact in all degrees `≤ n`, then
-`H_n(G; C) = 0` (`HomologicalComplex.isZero_groupHyperhomology_of_exactAt`), since tensor
-coinvariants with a projective representation are exact. This is how a group acting on a highly
-acyclic complex, such as the complexes of unimodular frames in van der Kallen's proof of homology
-stability for general linear groups, yields relations between the homology of the stabilisers of
-the cells.
+The groups $`H_n(G; C)` are the abutment of a spectral sequence with first page
+$`E^1_{p,q} = H_q(G, C_p)`, from filtering by the degree of $`C`
+({forward}`HomologicalComplex.groupHyperhomologySpectralSequence`). On the other hand the
+hyperhomology only sees the homology of $`C` in low degrees: if $`C` is exact in all degrees
+$`\le n`, then $`H_n(G; C) = 0`
+({forward}`HomologicalComplex.isZero_groupHyperhomology_of_exactAt`), since tensor coinvariants with
+a projective representation are exact. This is how a group acting on a highly acyclic complex, such
+as the complexes of unimodular frames in van der Kallen's proof of homology stability for general
+linear groups, yields relations between the homology of the stabilisers of the cells.
 
 ## Main definitions
 
-* `HomologicalComplex.groupHyperhomology`: the group hyperhomology `H_n(G; C)`.
-* `HomologicalComplex.groupHyperhomologyIso`: its computation from any projective resolution of
-  the trivial representation.
-* `Rep.groupHyperhomologySingleIso`: for `A` placed in degree `0`, `H_n(G; A[0]) ≅ H_n(G, A)`.
-* `HomologicalComplex.groupHyperhomologySpectralSequence`: the spectral sequence of the filtration
-  by the degree of `C`, with first page identified by
-  `HomologicalComplex.groupHyperhomologySpectralSequenceFirstPageXIso` and abutment by
-  `HomologicalComplex.groupHyperhomologySpectralSequenceAbutmentIso`.
+* {forward}`HomologicalComplex.groupHyperhomology`: the group hyperhomology $`H_n(G; C)`.
+* {forward}`HomologicalComplex.groupHyperhomologyIso`: its computation from any projective
+  resolution of the trivial representation.
+* {forward}`Rep.groupHyperhomologySingleIso`: for $`A` placed in degree $`0`,
+  $`H_n(G; A[0]) \cong H_n(G, A)`.
+* {forward}`HomologicalComplex.groupHyperhomologySpectralSequence`: the spectral sequence of the
+  filtration by the degree of $`C`, with first page identified by
+  {forward}`HomologicalComplex.groupHyperhomologySpectralSequenceFirstPageXIso` and abutment by
+  {forward}`HomologicalComplex.groupHyperhomologySpectralSequenceAbutmentIso`.
 
 ## Main results
 
-* `HomologicalComplex.exactAt_mapBifunctor_coinvariantsTensor`: for a degreewise projective
-  complex `P`, the total complex of `(C_p ⊗ P_q)_G` is exact in degree `n` once `C` is exact in
-  every degree `≤ n`.
-* `HomologicalComplex.isZero_groupHyperhomology_of_exactAt`: `H_n(G; C) = 0` once `C` is exact
-  in every degree `≤ n`.
+* {forward}`HomologicalComplex.exactAt_mapBifunctor_coinvariantsTensor`: for a degreewise projective
+  complex $`P`, the total complex of $`(C_p \otimes P_q)_G` is exact in degree $`n` once $`C` is
+  exact in every degree $`\le n`.
+* {forward}`HomologicalComplex.isZero_groupHyperhomology_of_exactAt`: $`H_n(G; C) = 0` once $`C` is
+  exact in every degree $`\le n`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Section VII.5 (equivariant homology and its two spectral sequences).
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   proof of Proposition 3.7.
 -/
 
@@ -71,10 +76,10 @@ variable {k G : Type u} [CommRing k] [Group G]
 
 namespace HomologicalComplex
 
-/-- For a degreewise projective complex `P` of representations, the total complex of the bicomplex
-`(C_p ⊗ P_q)_G` is exact in degree `n` as soon as `C` is exact in every degree `≤ n`: tensor
-coinvariants with the projective representation `P_q` are exact, so the row `q` is exact in every
-degree `≤ n`. -/
+/-- For a degreewise projective complex {lean}`P` of representations, the total complex of the
+bicomplex $`(C_p \otimes P_q)_G` is exact in degree {lean}`n` as soon as {lean}`C` is exact in every
+degree $`\le n`: tensor coinvariants with the projective representation $`P_q` are exact, so the row
+$`q` is exact in every degree $`\le n`. -/
 theorem exactAt_mapBifunctor_coinvariantsTensor (C P : ChainComplex (Rep.{u} k G) ℕ)
     [∀ q, Projective (P.X q)] (n : ℕ) (hC : ∀ p ≤ n, C.ExactAt p) :
     (mapBifunctor C P (Rep.coinvariantsTensor k G) (ComplexShape.down ℕ)).ExactAt n := by
@@ -86,22 +91,22 @@ theorem exactAt_mapBifunctor_coinvariantsTensor (C P : ChainComplex (Rep.{u} k G
   -- (`Rep.preservesHomology_coinvariantsTensor_flip_obj_of_projective`).
   exact (hC p (by omega)).map ((Rep.coinvariantsTensor k G).flip.obj (P.X q))
 
-/-- The **group hyperhomology** `H_n(G; C)` of a chain complex `C` of representations of `G`: the
-homology in degree `n` of the total complex of the bicomplex `(C_p ⊗ P_q)_G`, where `P` is the bar
-resolution of the trivial representation `k`. -/
+/-- The *group hyperhomology* $`H_n(G; C)` of a chain complex {lean}`C` of representations of
+{lean}`G`: the homology in degree {lean}`n` of the total complex of the bicomplex
+$`(C_p \otimes P_q)_G`, where $`P` is the bar resolution of the trivial representation {lean}`k`. -/
 @[expose] def groupHyperhomology (C : ChainComplex (Rep.{u} k G) ℕ) (n : ℕ) : ModuleCat.{u} k :=
   (mapBifunctor C (Rep.barComplex k G) (Rep.coinvariantsTensor k G)
     (ComplexShape.down ℕ)).homology n
 
-/-- Group hyperhomology is the homology of the total complex of `(C_p ⊗ P_q)_G`, for `P` the bar
-resolution. -/
+/-- Group hyperhomology is the homology of the total complex of $`(C_p \otimes P_q)_G`, for $`P` the
+bar resolution. -/
 lemma groupHyperhomology_def (C : ChainComplex (Rep.{u} k G) ℕ) (n : ℕ) :
     C.groupHyperhomology n = (mapBifunctor C (Rep.barComplex k G) (Rep.coinvariantsTensor k G)
       (ComplexShape.down ℕ)).homology n :=
   (rfl)
 
-/-- Group hyperhomology can be computed from any projective resolution `P` of the trivial
-representation, as the homology of the total complex of `(C_p ⊗ P_q)_G`. -/
+/-- Group hyperhomology can be computed from any projective resolution {lean}`P` of the trivial
+representation, as the homology of the total complex of $`(C_p \otimes P_q)_G`. -/
 def groupHyperhomologyIso (C : ChainComplex (Rep.{u} k G) ℕ)
     (P : ProjectiveResolution (Rep.trivial k G k)) (n : ℕ) :
     C.groupHyperhomology n ≅
@@ -109,8 +114,8 @@ def groupHyperhomologyIso (C : ChainComplex (Rep.{u} k G) ℕ)
   (HomotopyEquiv.mapBifunctor (Rep.coinvariantsTensor k G) (ComplexShape.down ℕ)
     (HomotopyEquiv.refl C) ((Rep.barResolution k G).homotopyEquiv P)).toHomologyIso n
 
-/-- The computation of group hyperhomology from a projective resolution `P` is induced by the
-comparison map from the bar resolution to `P`. -/
+/-- The computation of group hyperhomology from a projective resolution {lean}`P` is induced by the
+comparison map from the bar resolution to {lean}`P`. -/
 lemma groupHyperhomologyIso_hom (C : ChainComplex (Rep.{u} k G) ℕ)
     (P : ProjectiveResolution (Rep.trivial k G k)) (n : ℕ) :
     (C.groupHyperhomologyIso P n).hom = homologyMap (mapBifunctorMap (𝟙 C)
@@ -118,20 +123,20 @@ lemma groupHyperhomologyIso_hom (C : ChainComplex (Rep.{u} k G) ℕ)
       (ComplexShape.down ℕ)) n :=
   congrArg (homologyMap · n) (HomotopyEquiv.mapBifunctor_hom _ _)
 
-/-- **Group hyperhomology vanishes in degrees where the complex is acyclic.** If `C` is exact in
-every degree `≤ n`, then `H_n(G; C) = 0`. -/
+/-- *Group hyperhomology vanishes in degrees where the complex is acyclic.* If {lean}`C` is exact in
+every degree $`\le n`, then $`H_n(G; C) = 0`. -/
 theorem isZero_groupHyperhomology_of_exactAt (C : ChainComplex (Rep.{u} k G) ℕ) (n : ℕ)
     (hC : ∀ p ≤ n, C.ExactAt p) : IsZero (C.groupHyperhomology n) :=
   (exactAt_mapBifunctor_coinvariantsTensor C (Rep.barComplex k G) n hC).isZero_homology
 
-/-- The bicomplex `(C_p ⊗ P_q)_G` computing the group hyperhomology of `C`, with `P` the bar
-resolution. -/
+/-- The bicomplex $`(C_p \otimes P_q)_G` computing the group hyperhomology of {lean}`C`, with $`P`
+the bar resolution. -/
 abbrev groupHyperhomologyBicomplex (C : ChainComplex (Rep.{u} k G) ℕ) :
     HomologicalComplex₂ (ModuleCat.{u} k) (ComplexShape.down ℕ) (ComplexShape.down ℕ) :=
   (((Rep.coinvariantsTensor k G).mapBifunctorHomologicalComplex _ _).obj C).obj (Rep.barComplex k G)
 
-/-- The column `p` of the bicomplex computing group hyperhomology is the complex `(C_p ⊗ P_•)_G`
-computing the group homology of `C_p`. -/
+/-- The column {lean}`p` of the bicomplex computing group hyperhomology is the complex
+$`(C_p \otimes P_\bullet)_G` computing the group homology of $`C_p`. -/
 def groupHyperhomologyBicomplexXIso (C : ChainComplex (Rep.{u} k G) ℕ) (p : ℕ) :
     C.groupHyperhomologyBicomplex.X p ≅ (Rep.barComplex k G).coinvariantsTensorObj (C.X p) :=
   Hom.isoOfComponents (fun _ ↦ Iso.refl _) (by simp)
@@ -150,16 +155,17 @@ lemma groupHyperhomologyBicomplexXIso_inv_f (C : ChainComplex (Rep.{u} k G) ℕ)
     (C.groupHyperhomologyBicomplexXIso p).inv.f q = 𝟙 _ :=
   (rfl)
 
-/-- The **spectral sequence of group hyperhomology** obtained by filtering by the degree of `C`.
-In Mathlib's cohomological indexing, its object at `(-q - 2p, p)` on the first page (numbered `2`)
-is `H_q(G, C_p)` (`HomologicalComplex.groupHyperhomologySpectralSequenceFirstPageXIso`), and it
-converges to `H_(p+q)(G; C)` (`HomologicalComplex.groupHyperhomologySpectralSequenceAbutmentIso`).
+/-- The *spectral sequence of group hyperhomology* obtained by filtering by the degree of {lean}`C`.
+In Mathlib's cohomological indexing, its object at $`(-q - 2p, p)` on the first page (numbered $`2`)
+is $`H_q(G, C_p)` ({forward}`HomologicalComplex.groupHyperhomologySpectralSequenceFirstPageXIso`),
+and it converges to $`H_{p+q}(G; C)`
+({forward}`HomologicalComplex.groupHyperhomologySpectralSequenceAbutmentIso`).
 -/
 abbrev groupHyperhomologySpectralSequence (C : ChainComplex (Rep.{u} k G) ℕ) :=
   C.groupHyperhomologyBicomplex.columnFiltrationSpectralSequence
 
-/-- The first page of the spectral sequence of group hyperhomology: `E¹_(p,q) = H_q(G, C_p)`, at
-the position `(-q - 2p, p)` of Mathlib's cohomological indexing. -/
+/-- The first page of the spectral sequence of group hyperhomology: $`E^1_{p,q} = H_q(G, C_p)`, at
+the position $`(-q - 2p, p)` of Mathlib's cohomological indexing. -/
 def groupHyperhomologySpectralSequenceFirstPageXIso (C : ChainComplex (Rep.{u} k G) ℕ)
     (p q : ℕ) :
     (C.groupHyperhomologySpectralSequence.page 2).X (-(q : ℤ) - 2 * p, p) ≅
@@ -169,9 +175,10 @@ def groupHyperhomologySpectralSequenceFirstPageXIso (C : ChainComplex (Rep.{u} k
     (homologyMapIso (groupHomology.inhomogeneousChainsIso (C.X p)) q).symm
 
 /-- The identification of the first page of the spectral sequence of group hyperhomology is the
-identification `columnFiltrationSpectralSequenceFirstPageXIso` of the first page of the column
-filtration, followed by the identification of the columns with the complexes computing group
-homology. -/
+identification
+{name (full := HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso)}`columnFiltrationSpectralSequenceFirstPageXIso`
+of the first page of the column filtration, followed by the identification of the columns with the
+complexes computing group homology. -/
 lemma groupHyperhomologySpectralSequenceFirstPageXIso_eq (C : ChainComplex (Rep.{u} k G) ℕ)
     (p q : ℕ) :
     C.groupHyperhomologySpectralSequenceFirstPageXIso p q =
@@ -180,7 +187,7 @@ lemma groupHyperhomologySpectralSequenceFirstPageXIso_eq (C : ChainComplex (Rep.
         (homologyMapIso (groupHomology.inhomogeneousChainsIso (C.X p)) q).symm :=
   (rfl)
 
-/-- The abutment of the spectral sequence of group hyperhomology in degree `-n` is `H_n(G; C)`. -/
+/-- The abutment of the spectral sequence of group hyperhomology in degree $`-n` is $`H_n(G; C)`. -/
 def groupHyperhomologySpectralSequenceAbutmentIso (C : ChainComplex (Rep.{u} k G) ℕ) (n : ℕ) :
     (CochainComplex.spectralObject (CochainComplex.filtrationFunctor
       C.groupHyperhomologyBicomplex.flip.rowFiltration
@@ -189,7 +196,9 @@ def groupHyperhomologySpectralSequenceAbutmentIso (C : ChainComplex (Rep.{u} k G
   C.groupHyperhomologyBicomplex.columnFiltrationAbutmentIso n
 
 /-- The identification of the abutment of the spectral sequence of group hyperhomology is the
-identification `columnFiltrationAbutmentIso` of the abutment of the column filtration. -/
+identification
+{name (full := HomologicalComplex₂.columnFiltrationAbutmentIso)}`columnFiltrationAbutmentIso` of the
+abutment of the column filtration. -/
 lemma groupHyperhomologySpectralSequenceAbutmentIso_eq (C : ChainComplex (Rep.{u} k G) ℕ)
     (n : ℕ) :
     C.groupHyperhomologySpectralSequenceAbutmentIso n =
@@ -202,16 +211,16 @@ namespace Rep
 
 open HomologicalComplex
 
-/-- For a representation `A` placed in degree `0`, the bicomplex computing its group
-hyperhomology has zero horizontal differential out of the column `1`. -/
+/-- For a representation {lean}`A` placed in degree $`0`, the bicomplex computing its group
+hyperhomology has zero horizontal differential out of the column $`1`. -/
 private lemma groupHyperhomologyBicomplex_single_d_one_zero (A : Rep.{u} k G) :
     ((single _ (ComplexShape.down ℕ) 0).obj A).groupHyperhomologyBicomplex.d 1 0 = 0 := by
   ext q : 1
   simp only [Functor.mapBifunctorHomologicalComplex_obj_obj_d_f, single_obj_d, Functor.map_zero,
     NatTrans.app_zero, zero_f]
 
-/-- For a representation `A` placed in degree `0`, the bicomplex computing its group
-hyperhomology has the single nonzero column `0`, so the augmentation of its total complex onto
+/-- For a representation {lean}`A` placed in degree $`0`, the bicomplex computing its group
+hyperhomology has the single nonzero column $`0`, so the augmentation of its total complex onto
 that column is a quasi-isomorphism. -/
 private lemma quasiIso_totalAugmentation_groupHyperhomologyBicomplex_single (A : Rep.{u} k G) :
     QuasiIso (HomologicalComplex₂.totalAugmentation
@@ -239,8 +248,8 @@ private lemma quasiIso_totalAugmentation_groupHyperhomologyBicomplex_single (A :
   exact HomologicalComplex₂.quasiIso_totalAugmentation_of_rows_of_quasiIso φ hφ (𝟙 _)
     (by simp [hd]) (by simp [φ, K])
 
-/-- **Group hyperhomology of a single representation.** For a representation `A` placed in degree
-`0`, the group hyperhomology `H_n(G; A[0])` is the group homology `H_n(G, A)`. -/
+/-- *Group hyperhomology of a single representation.* For a representation {lean}`A` placed in
+degree $`0`, the group hyperhomology $`H_n(G; A[0])` is the group homology $`H_n(G, A)`. -/
 def groupHyperhomologySingleIso (A : Rep.{u} k G) (n : ℕ) :
     ((single _ (ComplexShape.down ℕ) 0).obj A).groupHyperhomology n ≅ groupHomology A n :=
   have := quasiIso_totalAugmentation_groupHyperhomologyBicomplex_single A
@@ -251,8 +260,8 @@ def groupHyperhomologySingleIso (A : Rep.{u} k G) (n : ℕ) :
       (Rep.barComplex k G).coinvariantsTensorFunctor.mapIso (singleObjXSelf _ 0 A) ≪≫
       (groupHomology.inhomogeneousChainsIso A).symm) n
 
-/-- The identification of the group hyperhomology of a representation placed in degree `0` with
-its group homology is induced by the augmentation of the total complex onto the column `0`,
+/-- The identification of the group hyperhomology of a representation placed in degree $`0` with
+its group homology is induced by the augmentation of the total complex onto the column $`0`,
 followed by the identification of that column with the inhomogeneous chains. -/
 lemma groupHyperhomologySingleIso_hom (A : Rep.{u} k G) (n : ℕ) :
     (groupHyperhomologySingleIso A n).hom =

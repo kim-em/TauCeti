@@ -7,41 +7,50 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Composite
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divided-power decomposition of the `m`-fold composite of `Eᵢ`
+# Divided-power decomposition of the $`m`-fold composite of $`E_i`
 
-Fix a content `β` and a colour `i`. The `m`-fold composite `Eᵢ^m` of the graded cyclotomic
-functor `Eᵢ`, applied at `β + (m - 1)αᵢ`, …, `β + αᵢ`, `β`, takes graded `R^Λ(β + mαᵢ)`-modules to
-graded `R^Λ(β)`-modules. The contents `β + mαᵢ` and `(β + (m - 1)αᵢ) + αᵢ`, and the strand counts
-of the intermediate algebras, agree only propositionally, so consecutive factors are joined by the
-transport `contentCastFunctor`.
+Fix a content $`\beta` and a colour $`i`. The $`m`-fold composite $`E_i^m` of the graded cyclotomic
+functor $`E_i`, applied at $`\beta + (m - 1)\alpha_i`, …, $`\beta + \alpha_i`, $`\beta`, takes
+graded $`R^{\Lambda}(\beta + m\alpha_i)`-modules to graded $`R^{\Lambda}(\beta)`-modules. The
+contents $`\beta + m\alpha_i` and $`(\beta + (m - 1)\alpha_i) + \alpha_i`, and the strand counts of
+the intermediate algebras, agree only propositionally, so consecutive factors are joined by the
+transport
+{name (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentCastFunctor)}`contentCastFunctor`.
 
-`Eᵢ^m` is graded restriction along `mαᵢ`, shifted by `dᵢ(m(1 - ⟨hᵢ, Λ - β⟩) + m(m - 1))`, the sum
-of the shifts `dᵢ(1 - ⟨hᵢ, Λ - β⟩ + 2t)`, `t = 0, …, m - 1`, of its factors. This follows by
-induction on `m` from `gradedColorRestrictionCompIso`, which absorbs one more factor `Eᵢ`,
-in `Cyclotomic.Content.Composite`, starting
-from `gradedRestrictionIsoOfEqZero` (restriction along the zero content is the identity) for
-`m = 0`. Combined with the splitting `exists_iso_directSumObj_gradedDividedPowerRestriction` of
-shifted restriction along `mαᵢ`, this gives `Eᵢ^m ≅ Eᵢ^(m)^(⊕[m]ᵢ!)` on every module: `Eᵢ^m M` is
-the direct sum, over the Artin exponents `a` on `m` variables, of `Eᵢ^(m)M⟨dᵢ(2|a| - m(m-1)/2)⟩`.
-These shifts are the exponents of `q` in the quantum factorial `[m]ᵢ!` after substituting
-`qᵢ = q^(dᵢ)`; this is the
-categorified form of the relation `Eᵢ^m = [m]ᵢ! Eᵢ^(m)` between divided powers.
+$`E_i^m` is graded restriction along $`m\alpha_i`, shifted by
+$`d_i(m(1 - \langle h_i, \Lambda - \beta\rangle) + m(m - 1))`, the sum of the shifts
+$`d_i(1 - \langle h_i, \Lambda - \beta\rangle + 2t)`, $`t = 0, \ldots, m - 1`, of its factors. This
+follows by induction on $`m` from
+{name (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionCompIso)}`gradedColorRestrictionCompIso`,
+which absorbs one more factor $`E_i`, in
+{module}`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Composite`, starting from
+{name (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionIsoOfEqZero)}`gradedRestrictionIsoOfEqZero`
+(restriction along the zero content is the identity) for $`m = 0`. Combined with the splitting
+{name (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_iso_directSumObj_gradedDividedPowerRestriction)}`exists_iso_directSumObj_gradedDividedPowerRestriction`
+of shifted restriction along $`m\alpha_i`, this gives $`E_i^m \cong E_i^{m^{\oplus[m]_i!}}` on every
+module: $`E_i^m M` is the direct sum, over the Artin exponents $`a` on $`m` variables, of
+$`E_i^mM\langle d_i(2|a| - m(m-1)/2)\rangle`. These shifts are the exponents of $`q` in the quantum
+factorial $`[m]_i!` after substituting $`q_i = q^{d_i}`; this is the categorified form of the
+relation $`E_i^m = [m]_i! E_i^m` between divided powers.
 
 Everything holds over every commutative coefficient ring and for all parameters.
 
 ## Main definitions and results
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.nonempty_iso_directSumObj_gradedColorRestrictionPow`:
-  `Eᵢ^m M` is a direct sum of `[m]ᵢ!` shifted copies of `Eᵢ^(m)M`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.nonempty_iso_directSumObj_gradedColorRestrictionPow`:
+  $`E_i^m M` is a direct sum of $`[m]_i!` shifted copies of $`E_i^mM`.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
-  Khovanov–Lauda–Rouquier algebras*, §6, for the functors `Eᵢ`, `Eᵢ^(m)` and their shifts.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  §2.2, for the splitting of `e(iᵐ)` into divided powers.
+  Khovanov–Lauda–Rouquier algebras*, §6, for the functors $`E_i`, $`E_i^m` and their shifts.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  §2.2, for the splitting of $`e(i^m)` into divided powers.
 -/
 
 public section
@@ -61,13 +70,14 @@ universe v
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ) (β : I →₀ ℕ) (i : I)
 
-/-- **`Eᵢ^m ≅ Eᵢ^(m)^(⊕[m]ᵢ!)`.** For every graded `R^Λ(β + mαᵢ)`-module `M`, the `m`-fold
-composite `Eᵢ^m M` is isomorphic, as a graded `R^Λ(β)`-module, to the direct sum over the Artin
-exponents `a` on `m` variables of the divided power `Eᵢ^(m)M` shifted by `dᵢ(2|a| - m(m-1)/2)`.
-These shifts are the exponents of the quantum factorial `[m]ᵢ!`. The isomorphism is
-`gradedColorRestrictionPowIso` followed by the splitting of
-`exists_iso_directSumObj_gradedDividedPowerRestriction`, which is given by fixed elements of
-`R(mαᵢ)` on the last strands, independent of `M`. -/
+/-- *$`E_i^m \cong E_i^{m^{\oplus[m]_i!}}`.* For every graded
+$`R^{\Lambda}(\beta + m\alpha_i)`-module {lean}`M`, the {lean}`m`-fold composite $`E_i^m M` is
+isomorphic, as a graded $`R^{\Lambda}(\beta)`-module, to the direct sum over the Artin exponents
+$`a` on {lean}`m` variables of the divided power $`E_i^mM` shifted by $`d_i(2|a| - m(m-1)/2)`. These
+shifts are the exponents of the quantum factorial $`[m]_i!`. The isomorphism is
+{name}`gradedColorRestrictionPowIso` followed by the splitting of
+{name}`exists_iso_directSumObj_gradedDividedPowerRestriction`, which is given by fixed elements of
+$`R(m\alpha_i)` on the last strands, independent of {lean}`M`. -/
 theorem nonempty_iso_directSumObj_gradedColorRestrictionPow (m : ℕ)
     (M : GradedModuleCat.{v} (contentGradedPiece P Λ
       (n := β.degree + (Finsupp.single i m).degree) (β + Finsupp.single i m))) :

@@ -11,20 +11,22 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.RingTheory.AlgebraTower
 public import Mathlib.LinearAlgebra.StdBasis
 
+set_option doc.verso true
+
 /-!
 # The polynomial–nilCoxeter algebra with colour idempotents
 
 A permutation acts on a family of polynomials indexed by colour sequences by moving both
 the variables and the sequence labels. The skew nilCoxeter algebra for this action has
-terms `f e(i) T_w`, with product zero unless the intermediate colour sequences agree and
+terms $`f e(i) T_w`, with product zero unless the intermediate colour sequences agree and
 the Coxeter lengths add. In the remaining case its product is
-`f w(g) e(i) T_(wv)`.
+$`f w(g) e(i) T_{wv}`.
 
 This is the model algebra for the associated graded of the crossing filtration of a
 quiver Hecke algebra. The construction here is independent of the crossing parameters;
 identifying it with that associated graded requires the PBW theorem.
 For finitely many colours its coefficient algebra is the direct sum of the polynomial
-summands on all length-`n` sequences. For infinite colour sets the same construction uses
+summands on all length-$`n` sequences. For infinite colour sets the same construction uses
 the full product instead, so no finite-sum-of-idempotents assertion is made there.
 
 The action, terms, product rule and basis are constructed for any label type with an
@@ -33,7 +35,7 @@ fixed content, using their respective actions on labels.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3,
   for the polynomial–nilCoxeter product in the PBW theorem.
 -/
 
@@ -48,7 +50,7 @@ open MvPolynomial
 variable (R X : Type*) [CommSemiring R] (n : ℕ)
     (σ : Equiv.Perm (Fin n) →* Equiv.Perm X)
 
-/-- Permutations act on polynomial families by renaming variables and moving labels by `σ`. -/
+/-- Permutations act on polynomial families by renaming variables and moving labels by {lean}`σ`. -/
 def labelPolynomialAction : Equiv.Perm (Fin n) →*
     ((X → MvPolynomial (Fin n) R) ≃ₐ[R] (X → MvPolynomial (Fin n) R)) where
   toFun w :=
@@ -93,7 +95,7 @@ theorem sequenceLabelAction_symm_apply (I : Type*) (w : Equiv.Perm (Fin n)) (i :
     (sequenceLabelAction n I w).symm i = i ∘ w := (rfl)
 
 /-- Permutations act simultaneously on polynomial variables and colour-sequence labels.
-The value on the target sequence `i` is obtained from the source sequence `i ∘ w`. -/
+The value on the target sequence $`i` is obtained from the source sequence $`i \circ w`. -/
 abbrev sequencePolynomialAction (R I : Type*) [CommSemiring R] (n : ℕ) :=
   labelPolynomialAction R (Fin n → I) n (sequenceLabelAction n I)
 
@@ -103,7 +105,7 @@ theorem sequencePolynomialAction_apply (R I : Type*) [CommSemiring R] (n : ℕ)
     (p : (Fin n → I) → MvPolynomial (Fin n) R) (i : Fin n → I) :
     sequencePolynomialAction R I n w p i = rename w (p (i ∘ w)) := (rfl)
 
-/-- The polynomial–nilCoxeter model on all colour sequences of length `n`.
+/-- The polynomial–nilCoxeter model on all colour sequences of length {lean}`n`.
 For finite colours, its coefficients are exactly the finite sum of polynomial summands. -/
 abbrev polynomialNilCoxeterAlgebra (R I : Type*) [CommSemiring R] (n : ℕ) : Subalgebra R
     (Module.End R (Equiv.Perm (Fin n) →₀ ((Fin n → I) → MvPolynomial (Fin n) R))) :=
@@ -154,7 +156,7 @@ def polynomialNilCoxeterBasis [Finite X] :
   (Pi.basis fun _ : X => MvPolynomial.basisMonomials (Fin n) R).smulTower
     ((permCoxeterSystem n).skewNilCoxeterBasis (labelPolynomialAction R X n σ))
 
-/-- The basis vectors are precisely monomials on single label summands times `T_w`. -/
+/-- The basis vectors are precisely monomials on single label summands times $`T_w`. -/
 @[simp]
 theorem polynomialNilCoxeterBasis_apply [Finite X] (i : X)
     (d : Fin n →₀ ℕ) (w : Equiv.Perm (Fin n)) :

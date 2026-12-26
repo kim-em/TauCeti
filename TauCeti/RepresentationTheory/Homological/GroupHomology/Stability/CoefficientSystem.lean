@@ -10,91 +10,105 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable.BlockSum
 import TauCeti.LinearAlgebra.ExtendByZero
 public import TauCeti.RepresentationTheory.ClassicalGroups.Standard
 public import TauCeti.RepresentationTheory.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient systems for the general linear groups
 
-Homological stability with twisted coefficients compares `H_m(GL_n(R); ρ_n)` with
-`H_m(GL_(n+1)(R); ρ_(n+1))` for a sequence of modules `ρ_n` over the groups `GL_n(R)`, linked by
-maps along the stabilization `g ↦ diag(g, 1)`. Following Dwyer and van der Kallen, such a sequence
-is a *coefficient system*, `TauCeti.GLCoefficientSystem R`: integral representations `ρ_n` of
-`GL (Fin n) R` and `ℤ`-linear maps `F_n : ρ_n → ρ_(n+1)` with
-`F_n (g • x) = diag(g, 1) • F_n x`. A morphism of coefficient systems is a family of equivariant
-maps commuting with the `F_n`.
+Homological stability with twisted coefficients compares $`H_m(\operatorname{GL}_n(R); \rho_n)` with
+$`H_m(\operatorname{GL}_{n+1}(R); \rho_{n+1})` for a sequence of modules $`\rho_n` over the groups
+$`\operatorname{GL}_n(R)`, linked by maps along the stabilization
+$`g \mapsto \operatorname{diag}(g, 1)`. Following Dwyer and van der Kallen, such a sequence is a
+_coefficient system_, {forward}`TauCeti.GLCoefficientSystem` R: integral representations $`\rho_n`
+of $`\operatorname{GL}_n(R)` and $`\mathbb{Z}`-linear maps $`F_n : \rho_n \to \rho_{n+1}` with
+$`F_n(g \cdot x) = \operatorname{diag}(g, 1) \cdot F_n(x)`. A morphism of coefficient systems is a
+family of equivariant maps commuting with the $`F_n`.
 
 Van der Kallen's stability theorem with twisted coefficients is about strongly central systems of
-finite degree. A system is *central* (`TauCeti.GLCoefficientSystem.IsCentral`) when the image of
-`ρ_n` in `ρ_(n+2)` is fixed by the permutation matrix `s_(n+2)` exchanging the last two coordinates,
-and *strongly central* (`TauCeti.GLCoefficientSystem.IsStronglyCentral`) when that image is also
-fixed by the elementary matrix `e_(n+1,n+2)`, which adds the last coordinate to the one before it.
+finite degree. A system is _central_ ({forward}`TauCeti.GLCoefficientSystem.IsCentral`) when the
+image of $`\rho_n` in $`\rho_{n+2}` is fixed by the permutation matrix $`s_{n+2}` exchanging the
+last two coordinates, and _strongly central_
+({forward}`TauCeti.GLCoefficientSystem.IsStronglyCentral`) when that image is also fixed by the
+elementary matrix $`e_{n+1,n+2}`, which adds the last coordinate to the one before it.
 
-The degree of a system is measured through its *shift* `Σρ` (`TauCeti.GLCoefficientSystem.shift`):
-its term in degree `n` is `ρ_(n+1)` restricted along the lower inclusion `g ↦ diag(1, g)`, with the
-maps `F_(n+1)`. The maps `τ_n : ρ_n → ρ_(n+1)`, `x ↦ c_(n+1) • F_n x`, where the permutation matrix
-`c_(n+1)` moves each coordinate one step forward cyclically and so conjugates `diag(g, 1)` to
-`diag(1, g)`, are `GL_n(R)`-equivariant (`TauCeti.GLCoefficientSystem.toShiftApp`). They form a
-morphism of coefficient systems `ρ ⟶ Σρ` exactly when `ρ` is central
-(`TauCeti.GLCoefficientSystem.isCentral_iff_map_toShiftApp`), because the two ways of carrying `ρ_n`
-into `ρ_(n+2)` differ by `s_(n+2)`; this morphism is `TauCeti.GLCoefficientSystem.toShift`. The
-shift of a (strongly) central system is again (strongly) central.
+The degree of a system is measured through its _shift_ $`\Sigma\rho`
+({forward}`TauCeti.GLCoefficientSystem.shift`): its term in degree $`n` is $`\rho_{n+1}` restricted
+along the lower inclusion $`g \mapsto \operatorname{diag}(1, g)`, with the maps $`F_{n+1}`. The maps
+$`\tau_n : \rho_n \to \rho_{n+1}`, $`x \mapsto c_{n+1} \cdot F_n x`, where the permutation matrix
+$`c_{n+1}` moves each coordinate one step forward cyclically and so conjugates
+$`\operatorname{diag}(g, 1)` to $`\operatorname{diag}(1, g)`, are
+$`\operatorname{GL}_n(R)`-equivariant ({forward}`TauCeti.GLCoefficientSystem.toShiftApp`). They form
+a morphism of coefficient systems $`\rho \longrightarrow \Sigma\rho` exactly when $`\rho` is central
+({forward}`TauCeti.GLCoefficientSystem.isCentral_iff_map_toShiftApp`), because the two ways of
+carrying $`\rho_n` into $`\rho_{n+2}` differ by $`s_{n+2}`; this morphism is
+{forward}`TauCeti.GLCoefficientSystem.toShift`. The shift of a (strongly) central system is again
+(strongly) central.
 
-The degree of a system is defined through the cokernel of `τ`. The cokernel
-`TauCeti.GLCoefficientSystem.coker` of a morphism `f : ρ ⟶ σ` is the system of quotients
-`σ_n ⧸ f(ρ_n)`, with its projection `TauCeti.GLCoefficientSystem.toCoker` and universal property
-`TauCeti.GLCoefficientSystem.cokerDesc`; it is (strongly) central when `σ` is.
+The degree of a system is defined through the cokernel of $`\tau`. The cokernel
+{forward}`TauCeti.GLCoefficientSystem.coker` of a morphism $`f : \rho \longrightarrow \sigma` is the
+system of quotients $`\sigma_n / f(\rho_n)`, with its projection
+{forward}`TauCeti.GLCoefficientSystem.toCoker` and universal property
+{forward}`TauCeti.GLCoefficientSystem.cokerDesc`; it is (strongly) central when $`\sigma` is.
 
-Two systems serve as the basic examples. The constant system `TauCeti.GLCoefficientSystem.const`
-on an abelian group `A`, with trivial actions and identity maps, is strongly central, and its `τ`
-is the identity. The standard system `TauCeti.GLCoefficientSystem.standard`, the column vectors
-`ρ_n = Rⁿ` with `F_n v = (v; 0)`, is strongly central since the image of `Rⁿ` in `Rⁿ⁺²` lies in
-the span of the first `n` coordinates, and its `τ_n` is `v ↦ (0; v)`.
+Two systems serve as the basic examples. The constant system
+{forward}`TauCeti.GLCoefficientSystem.const` on an abelian group $`A`, with trivial actions and
+identity maps, is strongly central, and its $`\tau` is the identity. The standard system
+{forward}`TauCeti.GLCoefficientSystem.standard`, the column vectors $`\rho_n = R^n` with
+$`F_n(v) = (v; 0)`, is strongly central since the image of $`R^n` in $`R^{n+2}` lies in the span of
+the first $`n` coordinates, and its $`\tau_n` is $`v \mapsto (0; v)`.
 
-Indices are those of `Fin`: the last two coordinates of `Fin (n + 2)` are
-`(Fin.last n).castSucc` and `Fin.last (n + 1)`, the coordinates `n + 1` and `n + 2` in van der
-Kallen's numbering from `1`.
+Indices are those of {name}`Fin`: the last two coordinates of {forward_lean}`Fin (n + 2)` are
+{forward_lean}`(Fin.last n).castSucc` and {forward_lean}`Fin.last (n + 1)`, the coordinates $`n + 1`
+and $`n + 2` in van der Kallen's numbering from $`1`.
 
 ## Main definitions
 
-* `TauCeti.GLCoefficientSystem R`: coefficient systems for the groups `GL (Fin n) R`, with their
-  category structure.
-* `TauCeti.GLCoefficientSystem.mapHom`: the structure map `F_n` as a morphism from `ρ_n` to the
-  restriction of `ρ_(n+1)` along the stabilization, the form taken by `groupHomology.map`.
-* `TauCeti.GLCoefficientSystem.IsCentral`, `TauCeti.GLCoefficientSystem.IsStronglyCentral`.
-* `TauCeti.GLCoefficientSystem.shift`: the shifted system `Σρ`.
-* `TauCeti.GLCoefficientSystem.toShiftApp`, `TauCeti.GLCoefficientSystem.toShift`: the maps
-  `τ_n : ρ_n → (Σρ)_n` and, for a central system, the morphism `τ : ρ ⟶ Σρ`.
-* `TauCeti.GLCoefficientSystem.coker`, `TauCeti.GLCoefficientSystem.toCoker`,
-  `TauCeti.GLCoefficientSystem.cokerDesc`: the cokernel of a morphism of coefficient systems, its
-  projection and its universal property.
-* `TauCeti.GLCoefficientSystem.const`, `TauCeti.GLCoefficientSystem.standard`: the constant and
-  the standard systems.
-* `TauCeti.standardRep`: the standard representation `TauCeti.stdRep` of `GL (Fin n) R` on column
-  vectors, as an integral representation.
+* {forward}`TauCeti.GLCoefficientSystem` R: coefficient systems for the groups
+  $`\operatorname{GL}_n(R)`, with their category structure.
+* {forward}`TauCeti.GLCoefficientSystem.mapHom`: the structure map $`F_n` as a morphism from
+  $`\rho_n` to the restriction of $`\rho_{n+1}` along the stabilization, the form taken by
+  the functoriality map of group homology.
+* {forward}`TauCeti.GLCoefficientSystem.IsCentral`,
+  {forward}`TauCeti.GLCoefficientSystem.IsStronglyCentral`.
+* {forward}`TauCeti.GLCoefficientSystem.shift`: the shifted system $`\Sigma\rho`.
+* {forward}`TauCeti.GLCoefficientSystem.toShiftApp`, {forward}`TauCeti.GLCoefficientSystem.toShift`:
+  the maps $`\tau_n : \rho_n \to (\Sigma\rho)_n` and, for a central system, the morphism
+  $`\tau : \rho \longrightarrow \Sigma\rho`.
+* {forward}`TauCeti.GLCoefficientSystem.coker`, {forward}`TauCeti.GLCoefficientSystem.toCoker`,
+  {forward}`TauCeti.GLCoefficientSystem.cokerDesc`: the cokernel of a morphism of coefficient
+  systems, its projection and its universal property.
+* {forward}`TauCeti.GLCoefficientSystem.const`, {forward}`TauCeti.GLCoefficientSystem.standard`: the
+  constant and the standard systems.
+* {forward}`TauCeti.standardRep`: the standard representation {name}`TauCeti.stdRep` of
+  $`\operatorname{GL}_n(R)` on column vectors, as an integral representation.
 
 ## Main results
 
-* `TauCeti.GLCoefficientSystem.mapHom_naturality`: the structure morphisms `mapHom` are natural
-  in morphisms of coefficient systems.
-* `TauCeti.GLCoefficientSystem.isIso_iff_bijective`: a morphism of coefficient systems is an
-  isomorphism exactly when its components are bijective.
-* `TauCeti.GLCoefficientSystem.IsStronglyCentral.shift`,
-  `TauCeti.GLCoefficientSystem.IsStronglyCentral.coker`: shifts and cokernels of strongly
+* {forward}`TauCeti.GLCoefficientSystem.mapHom_naturality`: the structure morphisms
+  {forward (full := TauCeti.GLCoefficientSystem.mapHom)}`mapHom` are natural in morphisms of
+  coefficient systems.
+* {forward}`TauCeti.GLCoefficientSystem.isIso_iff_bijective`: a morphism of coefficient systems is
+  an isomorphism exactly when its components are bijective.
+* {forward}`TauCeti.GLCoefficientSystem.IsStronglyCentral.shift`,
+  {forward}`TauCeti.GLCoefficientSystem.IsStronglyCentral.coker`: shifts and cokernels of strongly
   central systems are strongly central.
-* `TauCeti.GLCoefficientSystem.isCentral_iff_map_toShiftApp`: `ρ` is central if and only if the
-  maps `τ_n` commute with the structure maps of `ρ` and `Σρ`.
-* `TauCeti.GLCoefficientSystem.isStronglyCentral_const`,
-  `TauCeti.GLCoefficientSystem.isStronglyCentral_standard`: the constant and standard systems are
-  strongly central.
-* `TauCeti.GLCoefficientSystem.isStronglyCentral_of_subsingleton`: a system whose terms are all
-  zero is strongly central.
-* `TauCeti.GLCoefficientSystem.standard_toShiftApp_hom_apply`: for the standard system,
-  `τ_n v = (0; v)`.
+* {forward}`TauCeti.GLCoefficientSystem.isCentral_iff_map_toShiftApp`: $`\rho` is central if and
+  only if the maps $`\tau_n` commute with the structure maps of $`\rho` and $`\Sigma\rho`.
+* {forward}`TauCeti.GLCoefficientSystem.isStronglyCentral_const`,
+  {forward}`TauCeti.GLCoefficientSystem.isStronglyCentral_standard`: the constant and standard
+  systems are strongly central.
+* {forward}`TauCeti.GLCoefficientSystem.isStronglyCentral_of_subsingleton`: a system whose terms are
+  all zero is strongly central.
+* {forward}`TauCeti.GLCoefficientSystem.standard_toShiftApp_hom_apply`: for the standard system,
+  $`\tau_n(v) = (0; v)`.
 
 ## References
 
-* W. G. Dwyer, *Twisted homological stability for general linear groups*, Ann. of Math. (2) 111
+* W. G. Dwyer, _Twisted homological stability for general linear groups_, Ann. of Math. (2) 111
   (1980), 239–251.
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   5.2–5.5.
 -/
 
@@ -112,15 +126,17 @@ universe u w
 
 variable (R : Type u) [Ring R]
 
-/-- A **coefficient system** for the general linear groups of `R`, after Dwyer and van der Kallen:
-integral representations `ρ_n` of `GL (Fin n) R` with `ℤ`-linear maps `F_n : ρ_n → ρ_(n+1)` that
-are linear along the stabilization, `F_n (g • x) = diag(g, 1) • F_n x`. -/
+/-- A *coefficient system* for the general linear groups of {lean}`R`, after Dwyer and van der
+Kallen: integral representations $`\rho_n` of $`\operatorname{GL}_n(R)` with $`\mathbb{Z}`-linear
+maps $`F_n : \rho_n \to \rho_{n+1}` that are linear along the stabilization,
+$`F_n(g \cdot x) = \operatorname{diag}(g, 1) \cdot F_n(x)`. -/
 structure GLCoefficientSystem where
-  /-- The representation `ρ_n` of `GL (Fin n) R`. -/
+  /-- The representation $`\rho_n` of {lean}`GL (Fin n) R`. -/
   obj (n : ℕ) : Rep.{w} ℤ (GL (Fin n) R)
-  /-- The structure map `F_n : ρ_n → ρ_(n+1)`. -/
+  /-- The structure map $`F_n : \rho_n \to \rho_{n+1}`. -/
   map (n : ℕ) : obj n →ₗ[ℤ] obj (n + 1)
-  /-- The structure maps are linear along the stabilization `g ↦ diag(g, 1)`. -/
+  /-- The structure maps are linear along the stabilization $`g \mapsto \operatorname{diag}(g, 1)`.
+-/
   map_ρ_apply (n : ℕ) (g : GL (Fin n) R) (x : obj n) :
     map n ((obj n).ρ g x) = (obj (n + 1)).ρ (stabilizeGL R (Nat.le_succ n) g) (map n x)
 
@@ -130,21 +146,22 @@ attribute [simp] map_ρ_apply
 
 variable {R} (ρ : GLCoefficientSystem.{u, w} R)
 
-/-- The structure map `F_n` as a morphism from `ρ_n` to the restriction of `ρ_(n+1)` along the
-stabilization; this is the coefficient map along which `groupHomology.map` compares
-`H_m(GL_n(R); ρ_n)` with `H_m(GL_(n+1)(R); ρ_(n+1))`. -/
+/-- The structure map $`F_n` as a morphism from $`\rho_n` to the restriction of $`\rho_{n+1}` along
+the stabilization; this is the coefficient map along which the functoriality map of group homology
+compares $`H_m(\operatorname{GL}_n(R); \rho_n)` with $`H_m(\operatorname{GL}_{n+1}(R); \rho_{n+1})`.
+-/
 def mapHom (n : ℕ) : ρ.obj n ⟶ Rep.res (stabilizeGL R (Nat.le_succ n)) (ρ.obj (n + 1)) :=
   Rep.ofHom ((ρ.map n).intertwiningMap_of_isIntertwiningMap _ _ (ρ.map_ρ_apply n))
 
-/-- The morphism `mapHom` is the structure map. -/
+/-- The morphism {name}`mapHom` is the structure map. -/
 @[simp]
 theorem mapHom_hom_apply (n : ℕ) (x : ρ.obj n) : (ρ.mapHom n).hom x = ρ.map n x := (rfl)
 
-/-- A morphism of coefficient systems: equivariant maps `ρ_n ⟶ σ_n` commuting with the structure
-maps. -/
+/-- A morphism of coefficient systems: equivariant maps $`\rho_n \longrightarrow \sigma_n` commuting
+with the structure maps. -/
 @[ext]
 structure Hom (ρ σ : GLCoefficientSystem.{u, w} R) where
-  /-- The component `ρ_n ⟶ σ_n`. -/
+  /-- The component $`\rho_n \longrightarrow \sigma_n`. -/
   app (n : ℕ) : ρ.obj n ⟶ σ.obj n
   /-- The components commute with the structure maps. -/
   comm (n : ℕ) (x : ρ.obj n) : σ.map n ((app n).hom x) = (app (n + 1)).hom (ρ.map n x)
@@ -173,7 +190,7 @@ theorem id_app (n : ℕ) : Hom.app (𝟙 ρ) n = 𝟙 (ρ.obj n) := (rfl)
 theorem comp_app {ρ σ τ : GLCoefficientSystem.{u, w} R} (f : ρ ⟶ σ) (g : σ ⟶ τ) (n : ℕ) :
     (f ≫ g).app n = f.app n ≫ g.app n := (rfl)
 
-/-- The structure morphisms `mapHom` are natural in morphisms of coefficient systems. -/
+/-- The structure morphisms {name}`mapHom` are natural in morphisms of coefficient systems. -/
 @[reassoc]
 theorem mapHom_naturality {ρ σ : GLCoefficientSystem.{u, w} R} (f : ρ ⟶ σ) (n : ℕ) :
     f.app n ≫ σ.mapHom n =
@@ -204,19 +221,19 @@ theorem app_hom_injective_of_isSplitMono {ρ σ : GLCoefficientSystem.{u, w} R} 
   Function.LeftInverse.injective (g := ((retraction f).app n).hom) fun x ↦ by
     rw [← Rep.comp_apply, ← comp_app, IsSplitMono.id, id_app, Rep.id_apply]
 
-/-- A coefficient system is **central** when the image of `ρ_n` in `ρ_(n+2)` is fixed by the
-permutation matrix `s_(n+2)` exchanging the last two coordinates. -/
+/-- A coefficient system is *central* when the image of $`\rho_n` in $`\rho_{n+2}` is fixed by the
+permutation matrix $`s_{n+2}` exchanging the last two coordinates. -/
 structure IsCentral : Prop where
-  /-- The image of `ρ_n` in `ρ_(n+2)` is fixed by `s_(n+2)`. -/
+  /-- The image of $`\rho_n` in $`\rho_{n+2}` is fixed by $`s_{n+2}`. -/
   permutationGL_swap_apply_map_map (n : ℕ) (x : ρ.obj n) :
     (ρ.obj (n + 2)).ρ (permutationGL (Equiv.swap (Fin.last n).castSucc (Fin.last (n + 1))))
       (ρ.map (n + 1) (ρ.map n x)) = ρ.map (n + 1) (ρ.map n x)
 
-/-- A coefficient system is **strongly central** when it is central and the image of `ρ_n` in
-`ρ_(n+2)` is also fixed by the elementary matrix `e_(n+1,n+2) = 1 + E_(n+1,n+2)`, which adds the
-last coordinate to the one before it. -/
+/-- A coefficient system is *strongly central* when it is central and the image of $`\rho_n` in
+$`\rho_{n+2}` is also fixed by the elementary matrix $`e_{n+1,n+2} = 1 + E_{n+1,n+2}`, which adds
+the last coordinate to the one before it. -/
 structure IsStronglyCentral : Prop extends ρ.IsCentral where
-  /-- The image of `ρ_n` in `ρ_(n+2)` is fixed by `e_(n+1,n+2)`. -/
+  /-- The image of $`\rho_n` in $`\rho_{n+2}` is fixed by $`e_{n+1,n+2}`. -/
   transvectionUnit_apply_map_map (n : ℕ) (x : ρ.obj n) :
     (ρ.obj (n + 2)).ρ (transvectionUnit (Fin.castSucc_lt_last (Fin.last n)).ne 1)
       (ρ.map (n + 1) (ρ.map n x)) = ρ.map (n + 1) (ρ.map n x)
@@ -224,8 +241,8 @@ structure IsStronglyCentral : Prop extends ρ.IsCentral where
 /-! ### The constant systems -/
 
 variable (R) in
-/-- The **constant coefficient system** on an abelian group `A`: the trivial representations on
-`A`, with identity maps. -/
+/-- The *constant coefficient system* on an abelian group {lean}`A`: the trivial representations on
+{lean}`A`, with identity maps. -/
 @[expose]
 def const (A : Type w) [AddCommGroup A] : GLCoefficientSystem.{u, w} R where
   obj n := Rep.trivial ℤ (GL (Fin n) R) A
@@ -251,9 +268,9 @@ theorem isStronglyCentral_of_subsingleton (h : ∀ n, Subsingleton (ρ.obj n)) :
 
 /-! ### The shift -/
 
-/-- The **shift** `Σρ` of a coefficient system: its term in degree `n` is `ρ_(n+1)` restricted
-along the lower inclusion `g ↦ diag(1, g)` of `GL (Fin n) R` into `GL (Fin (n + 1)) R`, with the
-structure maps `F_(n+1)`. -/
+/-- The *shift* $`\Sigma\rho` of a coefficient system: its term in degree $`n` is $`\rho_{n+1}`
+restricted along the lower inclusion $`g \mapsto \operatorname{diag}(1, g)` of
+$`\operatorname{GL}_n(R)` into $`\operatorname{GL}_{n+1}(R)`, with the structure maps $`F_{n+1}`. -/
 @[expose]
 def shift : GLCoefficientSystem.{u, w} R where
   obj n := Rep.res ((Fin.succEmb n).extendGL R) (ρ.obj (n + 1))
@@ -261,18 +278,20 @@ def shift : GLCoefficientSystem.{u, w} R where
   map_ρ_apply n g x := by
     simp only [MonoidHom.comp_apply, map_ρ_apply, stabilizeGL_extendGL_succEmb]
 
-/-- The group `GL (Fin n) R` acts on `(Σρ)_n` through the lower inclusion `g ↦ diag(1, g)`. -/
+/-- The group {lean}`GL (Fin n) R` acts on $`(\Sigma\rho)_n` through the lower inclusion
+$`g \mapsto \operatorname{diag}(1, g)`. -/
 @[simp]
 theorem shift_obj_ρ_apply (n : ℕ) (g : GL (Fin n) R) (x : ρ.shift.obj n) :
     (ρ.shift.obj n).ρ g x = (ρ.obj (n + 1)).ρ ((Fin.succEmb n).extendGL R g) x := (rfl)
 
-/-- The structure maps of the shift are those of `ρ`, one degree up. -/
+/-- The structure maps of the shift are those of {lean}`ρ`, one degree up. -/
 @[simp]
 theorem shift_map_apply (n : ℕ) (x : ρ.shift.obj n) : ρ.shift.map n x = ρ.map (n + 1) x := (rfl)
 
-/-- The map `τ_n : ρ_n → (Σρ)_n`, `x ↦ c_(n+1) • F_n x`, where the cyclic permutation matrix
-`c_(n+1)` sends `e_i` to `e_(i+1)` and the last basis vector to the first. It is equivariant
-because `c_(n+1)` conjugates `diag(g, 1)` to `diag(1, g)`. -/
+/-- The map $`\tau_n : \rho_n \to (\Sigma\rho)_n`, $`x \mapsto c_{n+1} \cdot F_n x`, where the
+cyclic permutation matrix $`c_{n+1}` sends $`e_i` to $`e_{i+1}` and the last basis vector to the
+first. It is equivariant because $`c_{n+1}` conjugates $`\operatorname{diag}(g, 1)` to
+$`\operatorname{diag}(1, g)`. -/
 def toShiftApp (n : ℕ) : ρ.obj n ⟶ ρ.shift.obj n :=
   Rep.ofHom <| ((ρ.obj (n + 1)).ρ (permutationGL (finRotate (n + 1))) ∘ₗ
       ρ.map n).intertwiningMap_of_isIntertwiningMap _ _ fun g x ↦ by
@@ -280,14 +299,15 @@ def toShiftApp (n : ℕ) : ρ.obj n ⟶ ρ.shift.obj n :=
     rw [← mul_apply_eq_comp, ← map_mul, permutationGL_finRotate_mul_stabilizeGL, map_mul,
       mul_apply_eq_comp]
 
-/-- The value of `τ_n`. -/
+/-- The value of $`\tau_n`. -/
 @[simp]
 theorem toShiftApp_hom_apply (n : ℕ) (x : ρ.obj n) :
     (ρ.toShiftApp n).hom x = (ρ.obj (n + 1)).ρ (permutationGL (finRotate (n + 1))) (ρ.map n x) :=
   (rfl)
 
-/-- A coefficient system is central exactly when the maps `τ_n` commute with the structure maps
-of `ρ` and `Σρ`, that is, when they form a morphism `ρ ⟶ Σρ`. -/
+/-- A coefficient system is central exactly when the maps $`\tau_n` commute with the structure maps
+of {lean}`ρ` and $`\Sigma\rho`, that is, when they form a morphism
+$`\rho \longrightarrow \Sigma\rho`. -/
 theorem isCentral_iff_map_toShiftApp :
     ρ.IsCentral ↔ ∀ (n : ℕ) (x : ρ.obj n),
       ρ.shift.map n ((ρ.toShiftApp n).hom x) = (ρ.toShiftApp (n + 1)).hom (ρ.map n x) := by
@@ -301,16 +321,17 @@ theorem isCentral_iff_map_toShiftApp :
   exact ⟨fun h n x ↦ (key n x).1 (h.permutationGL_swap_apply_map_map n x),
     fun h ↦ ⟨fun n x ↦ (key n x).2 (h n x)⟩⟩
 
-/-- The morphism `τ : ρ ⟶ Σρ` of a central coefficient system. -/
+/-- The morphism $`\tau : \rho \longrightarrow \Sigma\rho` of a central coefficient system. -/
 def toShift (hρ : ρ.IsCentral) : ρ ⟶ ρ.shift :=
   ⟨ρ.toShiftApp, ρ.isCentral_iff_map_toShiftApp.1 hρ⟩
 
-/-- The components of `τ` are the maps `τ_n`. -/
+/-- The components of $`\tau` are the maps $`\tau_n`. -/
 @[simp]
 theorem toShift_app (hρ : ρ.IsCentral) (n : ℕ) : (ρ.toShift hρ).app n = ρ.toShiftApp n := (rfl)
 
-/-- The shift of a central system is central: the lower inclusion `g ↦ diag(1, g)` carries the
-exchange `s_(n+2)` of the last two coordinates to `s_(n+3)`. -/
+/-- The shift of a central system is central: the lower inclusion
+$`g \mapsto \operatorname{diag}(1, g)` carries the exchange $`s_{n+2}` of the last two coordinates
+to $`s_{n+3}`. -/
 theorem IsCentral.shift (hρ : ρ.IsCentral) : ρ.shift.IsCentral where
   permutationGL_swap_apply_map_map n x := by
     rw [shift_obj_ρ_apply, shift_map_apply, shift_map_apply,
@@ -319,7 +340,8 @@ theorem IsCentral.shift (hρ : ρ.IsCentral) : ρ.shift.IsCentral where
     exact hρ.permutationGL_swap_apply_map_map (n + 1) x
 
 /-- The shift of a strongly central system is strongly central: the lower inclusion
-`g ↦ diag(1, g)` carries `s_(n+2)` to `s_(n+3)` and `e_(n+1,n+2)` to `e_(n+2,n+3)`. -/
+$`g \mapsto \operatorname{diag}(1, g)` carries $`s_{n+2}` to $`s_{n+3}` and $`e_{n+1,n+2}` to
+$`e_{n+2,n+3}`. -/
 theorem IsStronglyCentral.shift (hρ : ρ.IsStronglyCentral) : ρ.shift.IsStronglyCentral where
   toIsCentral := hρ.toIsCentral.shift
   transvectionUnit_apply_map_map n x := by
@@ -328,7 +350,7 @@ theorem IsStronglyCentral.shift (hρ : ρ.IsStronglyCentral) : ρ.shift.IsStrong
     simp only [Fin.coe_succEmb, Fin.succ_castSucc, Fin.succ_last]
     exact hρ.transvectionUnit_apply_map_map (n + 1) x
 
-/-- For a constant system, `τ_n` is the identity. -/
+/-- For a constant system, $`\tau_n` is the identity. -/
 @[simp]
 theorem const_toShiftApp_hom_apply (A : Type w) [AddCommGroup A] (n : ℕ) (x : A) :
     ((const R A).toShiftApp n).hom x = x := (rfl)
@@ -344,8 +366,8 @@ canonical `ℤ`-module structure of its additive group; the representation on th
 former. -/
 attribute [local instance 1100] Submodule.Quotient.module
 
-/-- The **cokernel** of a morphism `f : ρ ⟶ σ` of coefficient systems: the quotients
-`σ_n ⧸ f(ρ_n)`, with the actions and structure maps induced from `σ`. -/
+/-- The *cokernel* of a morphism $`f : \rho \longrightarrow \sigma` of coefficient systems: the
+quotients $`\sigma_n / f(\rho_n)`, with the actions and structure maps induced from {lean}`σ`. -/
 @[expose]
 def coker : GLCoefficientSystem.{u, w} R where
   obj n := (σ.obj n).quotient (LinearMap.range (f.app n).hom.toLinearMap) fun g ↦ by
@@ -358,18 +380,18 @@ def coker : GLCoefficientSystem.{u, w} R where
     induction x using Submodule.Quotient.induction_on
     simp
 
-/-- The action on the cokernel is induced from that on `σ`. -/
+/-- The action on the cokernel is induced from that on {lean}`σ`. -/
 @[simp]
 theorem coker_obj_ρ_mk (n : ℕ) (g : GL (Fin n) R) (y : σ.obj n) :
     ((coker f).obj n).ρ g (Submodule.Quotient.mk y) =
       Submodule.Quotient.mk ((σ.obj n).ρ g y) := (rfl)
 
-/-- The structure maps of the cokernel are induced from those of `σ`. -/
+/-- The structure maps of the cokernel are induced from those of {lean}`σ`. -/
 @[simp]
 theorem coker_map_mk (n : ℕ) (y : σ.obj n) :
     (coker f).map n (Submodule.Quotient.mk y) = Submodule.Quotient.mk (σ.map n y) := (rfl)
 
-/-- The projection `σ ⟶ coker f` onto the cokernel. -/
+/-- The projection {lean}`σ ⟶ coker f` onto the cokernel. -/
 def toCoker : σ ⟶ coker f where
   app n := (σ.obj n).mkQ _ _
   comm _ _ := rfl
@@ -383,7 +405,8 @@ theorem toCoker_app_hom_apply (n : ℕ) (y : σ.obj n) :
 theorem toCoker_app_surjective (n : ℕ) : Function.Surjective ((toCoker f).app n).hom :=
   Submodule.mkQ_surjective _
 
-/-- An element of `σ_n` vanishes in the cokernel exactly when it lies in the image of `ρ_n`. -/
+/-- An element of $`\sigma_n` vanishes in the cokernel exactly when it lies in the image of
+$`\rho_n`. -/
 theorem toCoker_app_hom_eq_zero_iff {n : ℕ} {y : σ.obj n} :
     ((toCoker f).app n).hom y = 0 ↔ ∃ x, (f.app n).hom x = y :=
   Submodule.Quotient.mk_eq_zero _
@@ -400,8 +423,8 @@ theorem coker_hom_ext {a b : coker f ⟶ τ} (h : toCoker f ≫ a = toCoker f �
   obtain ⟨y, rfl⟩ := toCoker_app_surjective f n y
   exact congr(($h).app n |>.hom y)
 
-/-- The **universal property of the cokernel**: a morphism `g : σ ⟶ τ` that vanishes on the image
-of `f` factors through the projection onto `coker f`. -/
+/-- The *universal property of the cokernel*: a morphism $`g : \sigma \longrightarrow \tau` that
+vanishes on the image of {lean}`f` factors through the projection onto {lean}`coker f`. -/
 def cokerDesc (g : σ ⟶ τ) (hg : ∀ n x, (g.app n).hom ((f.app n).hom x) = 0) : coker f ⟶ τ where
   app n := Rep.ofHom ((Submodule.liftQ _ (g.app n).hom.toLinearMap (by
     rintro _ ⟨x, rfl⟩
@@ -425,7 +448,7 @@ theorem toCoker_cokerDesc (g : σ ⟶ τ) (hg : ∀ n x, (g.app n).hom ((f.app n
   ext n y
   exact cokerDesc_app_hom_mk f g hg n y
 
-/-- The cokernel vanishes in degree `n` exactly when the component `f_n` is surjective. -/
+/-- The cokernel vanishes in degree {lean}`n` exactly when the component $`f_n` is surjective. -/
 theorem subsingleton_coker_obj_iff {n : ℕ} :
     Subsingleton ((coker f).obj n) ↔ Function.Surjective (f.app n).hom := by
   -- The terms of the cokernel are the quotients `σ_n ⧸ f(ρ_n)`.
@@ -456,8 +479,8 @@ section Standard
 
 variable (R : Type u) [CommRing R]
 
-/-- The **standard representation** of `GL (Fin n) R` on the column vectors `Fin n → R`, by
-matrix-vector multiplication: `TauCeti.stdRep`, read as an integral representation. -/
+/-- The *standard representation* of {lean}`GL (Fin n) R` on the column vectors {lean}`Fin n → R`,
+by matrix-vector multiplication: {name}`TauCeti.stdRep`, read as an integral representation. -/
 abbrev standardRep (n : ℕ) : Rep.{u} ℤ (GL (Fin n) R) :=
   Rep.of ((stdRep R n).restrictScalars ℤ)
 
@@ -466,8 +489,9 @@ theorem standardRep_ρ_apply {n : ℕ} (g : GL (Fin n) R) (v : Fin n → R) :
     (standardRep R n).ρ g v = (g : Matrix (Fin n) (Fin n) R) *ᵥ v := by
   simp only [Representation.restrictScalars_apply, stdRep_apply_apply]
 
-/-- The **standard coefficient system**: the standard representations on `Rⁿ`, with the structure
-maps `v ↦ (v; 0)` adding a last coordinate `0`, extension by zero along `Fin.castSucc`. -/
+/-- The *standard coefficient system*: the standard representations on $`R^n`, with the structure
+maps $`v \mapsto (v; 0)` adding a last coordinate $`0`, extension by zero along
+{name}`Fin.castSucc`. -/
 abbrev GLCoefficientSystem.standard : GLCoefficientSystem.{u, u} R where
   obj := standardRep R
   map n := Function.ExtendByZero.linearMap ℤ R (Fin.castSucc : Fin n → Fin (n + 1))
@@ -485,8 +509,8 @@ namespace GLCoefficientSystem
 theorem standard_map_apply {n : ℕ} (v : Fin n → R) :
     (standard R).map n v = Function.ExtendByZero.linearMap ℤ R Fin.castSucc v := (rfl)
 
-/-- The standard system is strongly central: the image of `Rⁿ` in `Rⁿ⁺²` consists of vectors whose
-last two coordinates vanish, which `s_(n+2)` and `e_(n+1,n+2)` fix. -/
+/-- The standard system is strongly central: the image of $`R^n` in $`R^{n+2}` consists of vectors
+whose last two coordinates vanish, which $`s_{n+2}` and $`e_{n+1,n+2}` fix. -/
 theorem isStronglyCentral_standard : (standard R).IsStronglyCentral where
   permutationGL_swap_apply_map_map n v := by
     rw [Function.ExtendByZero.linearMap_castSucc_apply,
@@ -505,7 +529,7 @@ theorem isStronglyCentral_standard : (standard R).IsStronglyCentral where
     simp only [Representation.restrictScalars_apply, stdRep_apply_apply, coe_transvectionUnit]
     simp [Matrix.transvection, Matrix.add_mulVec, Matrix.single_mulVec]
 
-/-- For the standard system, `τ_n v = (0; v)`. -/
+/-- For the standard system, $`\tau_n(v) = (0; v)`. -/
 theorem standard_toShiftApp_hom_apply {n : ℕ} (v : Fin n → R) :
     ((standard R).toShiftApp n).hom v = Fin.cons 0 v := by
   rw [toShiftApp_hom_apply, Function.ExtendByZero.linearMap_castSucc_apply]

@@ -10,40 +10,46 @@ import TauCeti.LinearAlgebra.Trace.Pi
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RepresentationTheory.Simple.Basic
 import TauCeti.RingTheory.SimpleModule.Isotypic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representation decomposition in Clifford's theorem
 
-Let `N` be a normal subgroup of a group `G`, and let `W` be an irreducible
-finite-dimensional representation of `G` over a splitting field. The isotypic components of the
-restriction of `W` to `N` are indexed by the inertia cosets of any one constituent `V`, and every
-component is a power of its constituent with one common positive exponent `e`. Combining these
+Let $`N` be a normal subgroup of a group $`G`, and let $`W` be an irreducible
+finite-dimensional representation of $`G` over a splitting field. The isotypic components of the
+restriction of $`W` to $`N` are indexed by the inertia cosets of any one constituent $`V`, and every
+component is a power of its constituent with one common positive exponent $`e`. Combining these
 two statements gives the classical decomposition
 
-`Res_N W ≅ ⨁ (g : G / inertia V), e · {}^g V`.
+$`\operatorname{Res}_N W \cong \bigoplus_{g \in G / \operatorname{inertia}(V)} e \cdot {}^g V`.
 
-The quotient index is preferable to a chosen transversal: `Quotient.out g` supplies the conjugate
-representative, while changing that representative changes the summand only up to isomorphism.
+The quotient index is preferable to a chosen transversal: {forward_lean}`Quotient.out g` supplies
+the conjugate representative, while changing that representative changes the summand only up to
+isomorphism.
 
 ## Main definitions
 
-* `FDRep.cliffordSum`: the finite sum of `e` copies of the conjugate of `V` attached to every
-  inertia coset.
+* {forward}`FDRep.cliffordSum`: the finite sum of $`e` copies of the conjugate of $`V` attached to
+  every inertia coset.
 ## Main properties
 
-* `FDRep.finrank_cliffordSum` and `FDRep.character_cliffordSum`: its dimension and character.
+* {forward}`FDRep.finrank_cliffordSum` and {forward}`FDRep.character_cliffordSum`: its dimension and
+  character.
 
 ## Main result
 
-* `FDRep.clifford_restrict_iso_of_isAtom`: **Clifford's theorem for a specified constituent**.
-* `FDRep.clifford_restrict_iso`: **Clifford's theorem, representation form**. It supplies a
+* {forward}`FDRep.clifford_restrict_iso_of_isAtom`: *Clifford's theorem for a specified
+  constituent*.
+* {forward}`FDRep.clifford_restrict_iso`: *Clifford's theorem, representation form*. It supplies a
   simple constituent, finiteness of its inertia quotient, a positive common multiplicity, and an
-  isomorphism from the restriction to `cliffordSum`.
+  isomorphism from the restriction to {forward (full := FDRep.cliffordSum)}`cliffordSum`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 6.
-* C. W. Curtis and I. Reiner, *Representation Theory of Finite Groups and Associative Algebras*,
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 6.
+* C. W. Curtis and I. Reiner, _Representation Theory of Finite Groups and Associative Algebras_,
   §49.
 -/
 
@@ -58,9 +64,9 @@ namespace FDRep
 
 open TauCeti
 
-/-- The finite sum of `e` copies of every conjugate of `V` indexed by the left cosets of its
-inertia group. A finite product of modules is their direct sum; `FDRep.ofShrink` only returns its
-possibly larger carrier to the universe in which `FDRep k N` lives. -/
+/-- The finite sum of {lean}`e` copies of every conjugate of {lean}`V` indexed by the left cosets of
+its inertia group. A finite product of modules is their direct sum; {name}`FDRep.ofShrink` only
+returns its possibly larger carrier to the universe in which {lean}`FDRep k N` lives. -/
 noncomputable def cliffordSum {k : Type u} {G : Type v} [Field k] [Group G]
     {N : Subgroup G} [N.Normal] (V : FDRep k N) [Finite (G ⧸ inertia V)]
     (e : ℕ) : FDRep k N :=
@@ -68,8 +74,8 @@ noncomputable def cliffordSum {k : Type u} {G : Type v} [Field k] [Group G]
     ((q : G ⧸ inertia V) → Fin e →
       _root_.Representation.asModule (conjNormalFDRep (Quotient.out q) V).ρ)
 
-/-- The dimension of `V.cliffordSum e` is the number of inertia cosets times `e` times the
-dimension of `V`. -/
+/-- The dimension of {lean}`V.cliffordSum e` is the number of inertia cosets times {lean}`e` times
+the dimension of {lean}`V`. -/
 @[simp]
 theorem finrank_cliffordSum {k : Type u} {G : Type v} [Field k] [Group G]
     {N : Subgroup G} [N.Normal] (V : FDRep k N) [Finite (G ⧸ inertia V)] (e : ℕ) :
@@ -82,8 +88,8 @@ theorem finrank_cliffordSum {k : Type u} {G : Type v} [Field k] [Group G]
     (_root_.Representation.asModuleEquiv _).finrank_eq]
   simp [Nat.card_eq_fintype_card, mul_assoc]
 
-/-- The character of `V.cliffordSum e` is `e` times the sum of the characters of its conjugate
-summands. -/
+/-- The character of {lean}`V.cliffordSum e` is {lean}`e` times the sum of the characters of its
+conjugate summands. -/
 @[simp]
 theorem character_cliffordSum {k : Type u} {G : Type v} [Field k] [Group G]
     {N : Subgroup G} [N.Normal] (V : FDRep k N) [Finite (G ⧸ inertia V)]
@@ -102,8 +108,8 @@ end FDRep
 
 namespace TauCeti
 
-/-- The module carried by an isotypic component is `e` copies of the translated constituent that
-defines it, where `e` is the common Clifford multiplicity. -/
+/-- The module carried by an isotypic component is {lean}`e` copies of the translated constituent
+that defines it, where {lean}`e` is the common Clifford multiplicity. -/
 private noncomputable def componentLinearEquiv
     {k : Type u} {G : Type v} [Field k] [IsAlgClosed k] [Group G]
     {X : Type u} [AddCommGroup X] [Module k X] {N : Subgroup G} [N.Normal]
@@ -145,8 +151,8 @@ private noncomputable def componentLinearEquiv
   simpa only [τ, g] using
     eComponent.trans (LinearEquiv.piCongrRight fun _ ↦ eConj)
 
-/-- The inertia group of a simple constituent of the restriction to `N` of a finite-dimensional
-irreducible representation has finite index. -/
+/-- The inertia group of a simple constituent of the restriction to {lean}`N` of a
+finite-dimensional irreducible representation has finite index. -/
 private theorem finite_quotient_inertia {k : Type u} {G : Type v} [Field k] [Group G] {X : Type u}
     [AddCommGroup X] [Module k X] {N : Subgroup G} [N.Normal] (ρ : Representation k G X)
     [FiniteDimensional k X] [ρ.IsIrreducible] (σ : Subrepresentation (ρ.comp N.subtype))
@@ -155,9 +161,10 @@ private theorem finite_quotient_inertia {k : Type u} {G : Type v} [Field k] [Gro
   -- and these are indexed by the inertia cosets.
   .of_equiv _ (ρ.isotypicComponentsEquivQuotientInertia σ hσ)
 
-/-- **Clifford's decomposition of the module of the restriction.**  The `k[N]`-module carried by
-the restriction to `N` is the product, over the inertia cosets of a simple constituent `σ`, of `e`
-copies of the translate of `σ`, where `e` is the common Clifford multiplicity. -/
+/-- *Clifford's decomposition of the module of the restriction.* The $`k[N]`-module carried by the
+restriction to {lean}`N` is the product, over the inertia cosets of a simple constituent {lean}`σ`,
+of {lean}`e` copies of the translate of {lean}`σ`, where {lean}`e` is the common Clifford
+multiplicity. -/
 private noncomputable def restrictLinearEquivPi {k : Type u} {G : Type v} [Field k] [IsAlgClosed k]
     [Group G] {X : Type u} [AddCommGroup X] [Module k X] {N : Subgroup G} [N.Normal]
     (ρ : Representation k G X) [FiniteDimensional k X] [ρ.IsIrreducible]
@@ -185,12 +192,12 @@ namespace FDRep
 
 open TauCeti
 
-/-- **Clifford's theorem for a specified constituent.** Given a simple constituent `σ` of the
-restriction of an irreducible representation to a normal subgroup, the restriction is isomorphic
-to `e` copies of every conjugate of `σ`, with the distinct conjugates indexed by the left cosets
+/-- *Clifford's theorem for a specified constituent.* Given a simple constituent {lean}`σ` of the
+restriction of an irreducible representation to a normal subgroup, the restriction is isomorphic to
+$`e` copies of every conjugate of {lean}`σ`, with the distinct conjugates indexed by the left cosets
 of its inertia group.
 
-Algebraic closure makes `k` a splitting field, so the Hom-space dimension in the multiplicity
+Algebraic closure makes {lean}`k` a splitting field, so the Hom-space dimension in the multiplicity
 theorem is the actual number of copies. Finite dimensionality makes the set of isotypic components,
 and hence the inertia quotient indexing the sum, finite. -/
 theorem clifford_restrict_iso_of_isAtom {k : Type u} {G : Type v} [Field k] [Group G]
@@ -214,11 +221,11 @@ theorem clifford_restrict_iso_of_isAtom {k : Type u} {G : Type v} [Field k] [Gro
   exact (Representation.equivOfAsModuleLinearEquiv (restrictLinearEquivPi W.ρ σ hσ e hcommon ≪≫ₗ
     (Representation.ofModule'AsModuleEquiv _).symm)).trans (FDRep.ofShrinkEquiv _).symm
 
-/-- **Clifford's theorem, representation form.** The restriction of an irreducible
-representation to a normal subgroup is isomorphic to `e` copies of every conjugate of one simple
+/-- *Clifford's theorem, representation form.* The restriction of an irreducible
+representation to a normal subgroup is isomorphic to $`e` copies of every conjugate of one simple
 constituent, with the distinct conjugates indexed by the left cosets of its inertia group.
 
-Algebraic closure makes `k` a splitting field, so the Hom-space dimension in the multiplicity
+Algebraic closure makes {lean}`k` a splitting field, so the Hom-space dimension in the multiplicity
 theorem is the actual number of copies. The conclusion includes the finite inertia quotient that
 indexes the sum. -/
 theorem clifford_restrict_iso {k : Type u} {G : Type v} [Field k] [Group G]

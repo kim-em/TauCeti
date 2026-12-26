@@ -12,50 +12,60 @@ import TauCeti.RepresentationTheory.Homological.GroupHomology.DimensionShift
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Induced.Basic
 import TauCeti.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 import TauCeti.RepresentationTheory.Homological.GroupHomology.LowDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinflation is an isomorphism when the normal subgroup is acyclic
 
-Let `S` be a normal subgroup of a group `G` and `A` a representation of `G`. Mathlib's coinflation
-map `groupHomology.coinfNatTrans k S n`, `Hₙ(G, A) ⟶ Hₙ(G ⧸ S, A_S)`, is induced by the quotient
-maps `G →* G ⧸ S` and `A → A_S` to the `S`-coinvariants. If the restriction of `A` to `S` has no
-homology in positive degrees, coinflation is an isomorphism in every degree (Spiess). This is the
-edge map of the Hochschild–Serre spectral sequence `H_p(G ⧸ S, H_q(S, A)) ⇒ H_{p+q}(G, A)` when
-that sequence is concentrated in the row `q = 0`; the proof here needs no spectral sequence. It is
-the homological counterpart of `TauCeti.groupCohomology.isIso_HInfRes_f` for inflation.
+Let $`S` be a normal subgroup of a group $`G` and $`A` a representation of $`G`. Mathlib's
+coinflation map {name}`groupHomology.coinfNatTrans` applied to $`k`, $`S` and $`n`,
+$`H_n(G, A) \longrightarrow H_n(G / S, A_S)`, is induced by the quotient maps
+{name}`QuotientGroup.mk'`, the monoid homomorphism from $`G` to $`G / S` and $`A \to A_S` to the
+$`S`-coinvariants. If the restriction of $`A` to $`S` has no homology in positive degrees,
+coinflation is an isomorphism in every degree (Spiess). This is the edge map of the Hochschild–Serre
+spectral sequence $`H_p(G / S, H_q(S, A)) \Rightarrow H_{p+q}(G, A)` when that sequence is
+concentrated in the row $`q = 0`; the proof here needs no spectral sequence. It is the homological
+counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.InflationRestriction")}`TauCeti.groupCohomology.isIso_HInfRes_f`
+for inflation.
 
-In degree `0` both sides are the `G`-coinvariants of `A`, with no hypothesis. In degree `1` the
-statement is Mathlib's exactness of `H₁(S, A) ⟶ H₁(G, A) ⟶ H₁(G ⧸ S, A_S)` and surjectivity of
+In degree $`0` both sides are the $`G`-coinvariants of $`A`, with no hypothesis. In degree $`1` the
+statement is Mathlib's exactness of
+$`H_1(S, A) \longrightarrow H_1(G, A) \longrightarrow H_1(G / S, A_S)` and surjectivity of
 coinflation. Higher degrees follow by dimension shifting along
-`0 ⟶ K ⟶ Ind_⊥^G A ⟶ A ⟶ 0` (`Rep.dimensionShiftDownSES`). The kernel `K` inherits the vanishing
-hypothesis one degree lower (`TauCeti.groupHomology.isZero_res_dimensionShiftDown_iff`), and the
-hypothesis `H₁(S, A) = 0` keeps the sequence exact after taking `S`-coinvariants
-(`TauCeti.groupHomology.shortExact_map_quotientToCoinvariantsFunctor`). The induced module is
-acyclic over `G`, and so are its `S`-coinvariants over `G ⧸ S`, since they are induced from the
-trivial subgroup of `G ⧸ S` (`TauCeti.groupHomology.isZero_quotientToCoinvariants_indBot_succ`).
-The connecting maps over `G` and over `G ⧸ S` therefore identify coinflation for `A` with
-coinflation for `K` one degree lower, using the naturality of the connecting map along the change
-of group (`TauCeti.groupHomology.δ_naturality`).
+$`0 \longrightarrow K \longrightarrow \operatorname{Ind}_{\bot}^{G} A \longrightarrow A \longrightarrow 0`
+({name}`Rep.dimensionShiftDownSES`). The kernel $`K` inherits the vanishing hypothesis one degree
+lower ({name}`TauCeti.groupHomology.isZero_res_dimensionShiftDown_iff`), and the hypothesis
+$`H_1(S, A) = 0` keeps the sequence exact after taking $`S`-coinvariants
+({name}`TauCeti.groupHomology.shortExact_map_quotientToCoinvariantsFunctor`). The induced module is
+acyclic over $`G`, and so are its $`S`-coinvariants over $`G / S`, since they are induced from the
+trivial subgroup of $`G / S`
+({name}`TauCeti.groupHomology.isZero_quotientToCoinvariants_indBot_succ`). The connecting maps over
+$`G` and over $`G / S` therefore identify coinflation for $`A` with coinflation for $`K` one degree
+lower, using the naturality of the connecting map along the change of group
+({name}`TauCeti.groupHomology.δ_naturality`).
 
 ## Main statements
 
-* `TauCeti.groupHomology.isIso_coinfNatTrans_app_zero`: coinflation is an isomorphism in
-  degree `0`.
-* `TauCeti.groupHomology.isIso_coinfNatTrans_app_one`: coinflation is an isomorphism in degree
-  `1` when `H₁(S, A) = 0`.
-* `TauCeti.groupHomology.isIso_coinfNatTrans_app_succ`: coinflation is an isomorphism in degree
-  `n + 1` when `Hᵢ(S, A) = 0` for `0 < i ≤ n + 1`.
-* `TauCeti.groupHomology.isIso_coinfNatTrans_app_of_isZero_groupHomology_res`: Spiess's edge
-  isomorphism, in every degree.
-* `TauCeti.groupHomology.coinfNatTrans_app_hom_injective`: under the same hypothesis, a class of
-  `Hₙ(G, A)` vanishes once its image under coinflation does.
+* {forward}`TauCeti.groupHomology.isIso_coinfNatTrans_app_zero`: coinflation is an isomorphism in
+  degree $`0`.
+* {forward}`TauCeti.groupHomology.isIso_coinfNatTrans_app_one`: coinflation is an isomorphism in
+  degree $`1` when $`H_1(S, A) = 0`.
+* {forward}`TauCeti.groupHomology.isIso_coinfNatTrans_app_succ`: coinflation is an isomorphism in
+  degree $`n + 1` when $`H_i(S, A) = 0` for $`0 < i \le n + 1`.
+* {forward}`TauCeti.groupHomology.isIso_coinfNatTrans_app_of_isZero_groupHomology_res`: Spiess's
+  edge isomorphism, in every degree.
+* {forward}`TauCeti.groupHomology.coinfNatTrans_app_hom_injective`: under the same hypothesis, a
+  class of $`H_n(G, A)` vanishes once its image under coinflation does.
 
 ## References
 
 * P. Charollois and S. Dasgupta, *Integral Eisenstein cocycles on GLₙ, I: Sczech's cocycle and
   p-adic L-functions of totally real fields*, Cambridge Journal of Mathematics 2 (2014),
   Theorem 5.1 (after M. Spiess).
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapter VII, §6.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapter VII, §6.
 -/
 
 public noncomputable section
@@ -70,8 +80,8 @@ open _root_.groupHomology
 
 variable {k G : Type u} [CommRing k] [Group G]
 
-/-- In degree `0`, coinflation `H₀(G, A) ⟶ H₀(G ⧸ S, A_S)` is an isomorphism for every
-representation `A`: both sides are the `G`-coinvariants of `A`. -/
+/-- In degree $`0`, coinflation $`H_0(G, A) \longrightarrow H_0(G / S, A_S)` is an isomorphism for
+every representation {lean}`A`: both sides are the {lean}`G`-coinvariants of {lean}`A`. -/
 theorem isIso_coinfNatTrans_app_zero (S : Subgroup G) [S.Normal] (A : Rep k G) :
     IsIso ((coinfNatTrans k S 0).app A) := by
   -- The inverse on coinvariants, `⟦⟦a⟧⟧ ↦ ⟦a⟧`.
@@ -101,8 +111,8 @@ theorem isIso_coinfNatTrans_app_zero (S : Subgroup G) [S.Normal] (A : Rep k G) :
   have : Epi ((coinfNatTrans k S 0).app A) := epi_of_epi_fac h
   exact isIso_of_mono_of_epi _
 
-/-- In degree `1`, coinflation `H₁(G, A) ⟶ H₁(G ⧸ S, A_S)` is an isomorphism as soon as
-`H₁(S, A) = 0`: it is always surjective, and its kernel is the image of `H₁(S, A)` under
+/-- In degree $`1`, coinflation $`H_1(G, A) \longrightarrow H_1(G / S, A_S)` is an isomorphism as
+soon as $`H_1(S, A) = 0`: it is always surjective, and its kernel is the image of $`H_1(S, A)` under
 corestriction. -/
 theorem isIso_coinfNatTrans_app_one (S : Subgroup G) [S.Normal] (A : Rep k G)
     (hA : IsZero (groupHomology (res S.subtype A) 1)) :
@@ -110,8 +120,8 @@ theorem isIso_coinfNatTrans_app_one (S : Subgroup G) [S.Normal] (A : Rep k G)
   have : Mono (H1CoresCoinf A S).g := (H1CoresCoinf_exact A S).mono_g (hA.eq_of_src _ _)
   exact isIso_of_mono_of_epi (H1CoresCoinf A S).g
 
-/-- Coinflation `Hₙ₊₁(G, A) ⟶ Hₙ₊₁(G ⧸ S, A_S)` is an isomorphism when `Hᵢ(S, A) = 0` for
-`0 < i ≤ n + 1`. -/
+/-- Coinflation $`H_{n+1}(G, A) \longrightarrow H_{n+1}(G / S, A_S)` is an isomorphism when
+$`H_i(S, A) = 0` for $`0 < i \le n + 1`. -/
 theorem isIso_coinfNatTrans_app_succ (S : Subgroup G) [S.Normal] (A : Rep k G) (n : ℕ)
     (hA : ∀ i ≤ n, IsZero (groupHomology (res S.subtype A) (i + 1))) :
     IsIso ((coinfNatTrans k S (n + 1)).app A) := by
@@ -149,11 +159,11 @@ theorem isIso_coinfNatTrans_app_succ (S : Subgroup G) [S.Normal] (A : Rep k G) (
     rw [e]
     infer_instance
 
-/-- **Spiess's edge isomorphism.** Let `S` be a normal subgroup of a group `G` and `A` a
-representation of `G` whose restriction to `S` has no homology in positive degrees. Then for every
-`n` the coinflation map `Hₙ(G, A) ⟶ Hₙ(G ⧸ S, A_S)`, induced by the quotient maps `G →* G ⧸ S` and
-`A → A_S`, is an isomorphism. This is the edge map of the Hochschild–Serre spectral sequence in
-the case where it degenerates. -/
+/-- *Spiess's edge isomorphism.* Let {lean}`S` be a normal subgroup of a group {lean}`G` and
+{lean}`A` a representation of {lean}`G` whose restriction to {lean}`S` has no homology in positive
+degrees. Then for every {lean}`n` the coinflation map $`H_n(G, A) \longrightarrow H_n(G / S, A_S)`,
+induced by the quotient maps {lean}`G →* G ⧸ S` and $`A \to A_S`, is an isomorphism. This is the
+edge map of the Hochschild–Serre spectral sequence in the case where it degenerates. -/
 theorem isIso_coinfNatTrans_app_of_isZero_groupHomology_res (S : Subgroup G) [S.Normal]
     (A : Rep k G) (hA : ∀ q : ℕ, 0 < q → IsZero (groupHomology (res S.subtype A) q)) (n : ℕ) :
     IsIso ((coinfNatTrans k S n).app A) := by
@@ -161,8 +171,8 @@ theorem isIso_coinfNatTrans_app_of_isZero_groupHomology_res (S : Subgroup G) [S.
   | zero => exact isIso_coinfNatTrans_app_zero S A
   | succ n => exact isIso_coinfNatTrans_app_succ S A n fun i _ => hA (i + 1) i.succ_pos
 
-/-- Under the hypothesis of Spiess's edge isomorphism, a class of `Hₙ(G, A)` whose image under
-coinflation in `Hₙ(G ⧸ S, A_S)` vanishes is itself zero. -/
+/-- Under the hypothesis of Spiess's edge isomorphism, a class of $`H_n(G, A)` whose image under
+coinflation in $`H_n(G / S, A_S)` vanishes is itself zero. -/
 theorem coinfNatTrans_app_hom_injective (S : Subgroup G) [S.Normal] (A : Rep k G)
     (hA : ∀ q : ℕ, 0 < q → IsZero (groupHomology (res S.subtype A) q)) (n : ℕ) :
     Function.Injective ((coinfNatTrans k S n).app A).hom :=

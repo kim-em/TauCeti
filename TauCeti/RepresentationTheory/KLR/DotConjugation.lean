@@ -12,14 +12,16 @@ import TauCeti.Algebra.Polynomial.Semiconj
 import Mathlib.Algebra.Polynomial.Smeval
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Moving dots across a crossing in a quiver Hecke algebra
 
-On a colour sequence `i` whose colours at strands `r` and `r + 1` agree, the element
-`(1 + (yᵣ - yᵣ₊₁) ψᵣ) e(i)` squares to `e(i)` and exchanges the two adjacent dots. Thus the
-two dots are conjugate inside the corner algebra `e(i) R e(i)`, and every polynomial relation
-satisfied by `yᵣ` on `e(i)` is also satisfied by `yᵣ₊₁`. When the two colours differ, the
-crossing itself intertwines the dots: `ψᵣ e(i)` carries `yᵣ` to `yᵣ₊₁`.
+On a colour sequence $`i` whose colours at strands $`r` and $`r + 1` agree, the element
+$`(1 + (y_r - y_{r+1}) \psi_r) e(i)` squares to $`e(i)` and exchanges the two adjacent dots. Thus
+the two dots are conjugate inside the corner algebra $`e(i) R e(i)`, and every polynomial relation
+satisfied by $`y_r` on $`e(i)` is also satisfied by $`y_{r+1}`. When the two colours differ, the
+crossing itself intertwines the dots: $`\psi_r e(i)` carries $`y_r` to $`y_{r+1}`.
 
 These identities hold over every commutative coefficient ring and for all parameters. They
 transport polynomial relations from one strand to the next, as in the finiteness argument for
@@ -29,7 +31,7 @@ cyclotomic quotients.
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, Lemma 4.3.
-* The equal-colour element is the quiver Hecke form of `TauCeti.NilHeckeAlgebra.reflection`.
+* The equal-colour element is the quiver Hecke form of {name}`TauCeti.NilHeckeAlgebra.reflection`.
 -/
 
 public section
@@ -43,9 +45,9 @@ open Polynomial
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} {P : Parameters A k} {n : ℕ}
 
-/-- The equal-colour reflection `(1 + (yᵣ - yᵣ₊₁) ψᵣ) e(i)`. When strands `r` and `r + 1` of
-`i` carry the same colour, it is an involution of the corner at `e(i)` exchanging the two
-adjacent dots. -/
+/-- The equal-colour reflection $`(1 + (y_r - y_{r+1}) \psi_r) e(i)`. When strands {lean}`r` and
+$`r + 1` of {lean}`i` carry the same colour, it is an involution of the corner at $`e(i)` exchanging
+the two adjacent dots. -/
 def reflection (r : Fin (n - 1)) (i : Fin n → I) : QuiverHeckeAlgebra P n :=
   (1 + (y ⟨r, by omega⟩ - y ⟨r + 1, by omega⟩) * psi r) * e i
 
@@ -122,7 +124,7 @@ theorem reflection_mul_y_swap {r : Fin (n - 1)} {i : Fin n → I}
 
 /-- On an equal-colour sequence, the crossing times the dot difference, cut by the sequence
 idempotent, is the sequence idempotent plus the reflection:
-`ψᵣ (yᵣ₊₁ - yᵣ) e(i) = e(i) + (1 + (yᵣ - yᵣ₊₁) ψᵣ) e(i)`.
+$`\psi_r (y_{r+1} - y_r) e(i) = e(i) + (1 + (y_r - y_{r+1}) \psi_r) e(i)`.
 This is the equal-colour identity in Kang–Kashiwara, Remark 4.11. -/
 theorem psi_mul_y_sub_mul_e {r : Fin (n - 1)} {i : Fin n → I}
     (h : i ⟨r, by omega⟩ = i ⟨r + 1, by omega⟩) :
@@ -145,7 +147,7 @@ theorem aeval_y_succ_mul_e {r : Fin (n - 1)} {i : Fin n → I}
   rw [← reflection_mul_self h, ← mul_assoc, aeval_eq_smeval, aeval_eq_smeval,
     (hs.smeval_right p).eq]
 
-/-- On a sequence whose colours at strands `r` and `r + 1` differ, the crossing carries a
+/-- On a sequence whose colours at strands {lean}`r` and $`r + 1` differ, the crossing carries a
 polynomial in the left dot to the same polynomial in the right dot. -/
 theorem psi_mul_e_mul_aeval_y {r : Fin (n - 1)} {i : Fin n → I}
     (h : i ⟨r, by omega⟩ ≠ i ⟨r + 1, by omega⟩) (p : k[X]) :

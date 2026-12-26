@@ -14,84 +14,95 @@ import TauCeti.Data.Rat.BoundedDen
 import TauCeti.Data.Rat.Cast.Order
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.IntervalBondGcd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lakshmibai–Seshadri paths
 
-Let `λ` be a weight of a finite reduced root datum with a base. Littelmann encodes a
-**Lakshmibai–Seshadri path** of shape `λ` by a pair `π = (τ; a)` of
+Let $`\lambda` be a weight of a finite reduced root datum with a base. Littelmann encodes a
+*Lakshmibai–Seshadri path* of shape $`\lambda` by a pair $`\pi = (\tau; a)` of
 
-* a strictly decreasing sequence `τ₀ > τ₁ > ⋯ > τ_l` of cosets in the parabolic quotient
-  `W / W_λ`, modelled by their minimal coset representatives; and
-* a sequence of rational times `0 = a₀ < a₁ < ⋯ < a_{l+1} = 1`,
+* a strictly decreasing sequence $`\tau_0 > \tau_1 > \cdots > \tau_l` of cosets in the parabolic
+  quotient $`W / W_\lambda`, modelled by their minimal coset representatives; and
+* a sequence of rational times $`0 = a_0 < a_1 < \cdots < a_{l+1} = 1`,
 
-such that for each internal break `a_{j+1}` there is an `a_{j+1}`-chain for `(τ_j, τ_{j+1})`: a
-saturated chain of `W / W_λ` from `τ_j` down to `τ_{j+1}` along which `a_{j+1}` times every bond
-`b_λ(x, y)` is an integer (`TauCeti.IsAChain`). The path it encodes has constant velocity the
-orbit weight `τ_j λ` during `[a_j, a_{j+1}]`:
+such that for each internal break $`a_{j+1}` there is an $`a_{j+1}`-chain for
+$`(\tau_j, \tau_{j+1})`: a saturated chain of $`W / W_\lambda` from $`\tau_j` down to $`\tau_{j+1}`
+along which $`a_{j+1}` times every bond $`b_\lambda(x, y)` is an integer ({name}`TauCeti.IsAChain`).
+The path it encodes has constant velocity the orbit weight $`\tau_j \lambda` during
+$`[a_j, a_{j+1}]`:
 
-`π(t) = ∑_{k < j} (a_{k+1} - a_k) τ_k λ + (t - a_j) τ_j λ` for `a_j ≤ t ≤ a_{j+1}`.
+$`\pi(t) = \sum_{k < j} (a_{k+1} - a_k) \tau_k \lambda + (t - a_j) \tau_j \lambda` for
+$`a_j \le t \le a_{j+1}`.
 
-This file defines these encodings as the structure `TauCeti.LSPath`, together with their
-canonical timed presentation `TauCeti.LSPath.timed`, whose velocities are `f (τ_j • λ)`
-(distinguished under `TauCeti.LSPath.isDistinguished_timed`), and the piecewise-linear path
-`TauCeti.LSPath.toPLPath` they present. The weights live in a `ℤ`-module `M`, so that bonds are
-integers; the paths live in a vector space `V` over an ordered field, reached by an additive map
-`f : M →+ V` (typically `M → ℚ ⊗ M`).
+This file defines these encodings as the structure {forward}`TauCeti.LSPath`, together with their
+canonical timed presentation {forward}`TauCeti.LSPath.timed`, whose velocities are
+$`f(\tau_j \cdot \lambda)` (distinguished under
+{name (scope := "TauCeti.RepresentationTheory.LSPath.Distinguished")}`TauCeti.LSPath.isDistinguished_timed`),
+and the piecewise-linear path {forward}`TauCeti.LSPath.toPLPath` they present. The weights live in a
+$`\mathbb{Z}`-module $`M`, so that bonds are integers; the paths live in a vector space $`V` over an
+ordered field, reached by an additive map $`f` from $`M` to $`V` (typically
+$`M \to \mathbb{Q} \otimes M`).
 
-The main result is finiteness: for dominant `λ` there are only finitely many
-Lakshmibai–Seshadri paths of shape `λ`. The Weyl group is finite, so there are finitely many
+The main result is finiteness: for dominant $`\lambda` there are only finitely many
+Lakshmibai–Seshadri paths of shape $`\lambda`. The Weyl group is finite, so there are finitely many
 cosets, and a strictly decreasing sequence of them is no longer than their number. The
 denominator of an internal break divides the bond gcd of its chain, which is positive and divides
-a bond, and the bonds `b_λ(x, y)` take finitely many values. So the breaks have bounded
-denominators in `(0, 1)`.
+a bond, and the bonds $`b_\lambda(x, y)` take finitely many values. So the breaks have bounded
+denominators in $`(0, 1)`.
 
-The straight path `t ↦ t λ` (`TauCeti.LSPath.straight`) and, for a simple root `αᵢ` with
-`⟨λ, αᵢ^∨⟩ ≠ 0`, the paths `(sᵢ, 1; 0, a, 1)` with `a ⟨λ, αᵢ^∨⟩ ∈ ℤ`
-(`TauCeti.LSPath.simple`) are Lakshmibai–Seshadri paths.
+The straight path $`t \mapsto t\lambda` ({forward}`TauCeti.LSPath.straight`) and, for a simple root
+$`\alpha_i` with $`\langle \lambda, \alpha_i^\vee \rangle \ne 0`, the paths $`(s_i, 1; 0, a, 1)`
+with $`a \langle \lambda, \alpha_i^\vee \rangle \in \mathbb{Z}` ({forward}`TauCeti.LSPath.simple`)
+are Lakshmibai–Seshadri paths.
 
 ## Main definitions
 
-* `TauCeti.LSPath`: Littelmann's encoding `(τ; a)` of a Lakshmibai–Seshadri path of shape `λ`.
-* `TauCeti.LSPath.congr`: transport of encodings along an equality of shape weights.
-* `TauCeti.LSPath.duration`: the duration `a_{j+1} - a_j` of the `j`-th segment.
-* `TauCeti.LSPath.timed`: the canonical timed presentation, running with constant velocity
-  `f (τ_j • λ)` for time `a_{j+1} - a_j` (distinguished under
-  `TauCeti.LSPath.isDistinguished_timed`).
-* `TauCeti.LSPath.toPLPath`: the piecewise-linear path presented by it.
-* `TauCeti.LSPath.straight`, `TauCeti.LSPath.single`, and `TauCeti.LSPath.simple`: the straight
-  path, the zero-break path along any minimal coset representative, and the two-direction paths
-  along a simple root.
+* {forward}`TauCeti.LSPath`: Littelmann's encoding $`(\tau; a)` of a Lakshmibai–Seshadri path of
+  shape $`\lambda`.
+* {forward}`TauCeti.LSPath.congr`: transport of encodings along an equality of shape weights.
+* {forward}`TauCeti.LSPath.duration`: the duration $`a_{j+1} - a_j` of the $`j`-th segment.
+* {forward}`TauCeti.LSPath.timed`: the canonical timed presentation, running with constant velocity
+  $`f(\tau_j \cdot \lambda)` for time $`a_{j+1} - a_j` (distinguished under
+  {name (scope := "TauCeti.RepresentationTheory.LSPath.Distinguished")}`TauCeti.LSPath.isDistinguished_timed`).
+* {forward}`TauCeti.LSPath.toPLPath`: the piecewise-linear path presented by it.
+* {forward}`TauCeti.LSPath.straight`, {forward}`TauCeti.LSPath.single`, and
+  {forward}`TauCeti.LSPath.simple`: the straight path, the zero-break path along any minimal coset
+  representative, and the two-direction paths along a simple root.
 
 ## Main results
 
-* `TauCeti.LSPath.finite`: **for dominant `λ` there are finitely many Lakshmibai–Seshadri paths
-  of shape `λ`.**
-* `TauCeti.LSPath.instCountable`: for any weight `λ`, `LSPath P b lam` is countable.
-* `TauCeti.LSPath.eq_straight_of_forall_coroot'_eq_zero`: every LS path of a pure central shape
-  equals `straight`.
-* `TauCeti.LSPath.bruhatLE_dir_succ`, `TauCeti.LSPath.strictAnti_dir`,
-  `TauCeti.LSPath.bruhatLE_dir_of_le`, and `TauCeti.LSPath.strictAnti_length_dir`: the directions
-  strictly decrease in the Bruhat order, and so do their lengths.
-* `TauCeti.LSPath.sum_duration`, `TauCeti.LSPath.isTimed_timed` and
-  `TauCeti.LSPath.duration_timed`: the canonical timed presentation is a timed presentation of
-  duration `1`.
-* `TauCeti.LSPath.inv_smul_mem_range_of_mem_timed`: its velocities lie in the realized Weyl orbit of
-  `λ`.
-* `TauCeti.LSPath.endpoint_toPLPath`: the endpoint is `∑_j (a_{j+1} - a_j) τ_j λ`.
-* `TauCeti.LSPath.isAChain`: for dominant `λ`, every saturated chain from `τ_j` down to `τ_{j+1}`
-  is an `a_{j+1}`-chain, not only the one witnessing the definition.
-* `TauCeti.LSPath.one_lt_den_time`,
-  `TauCeti.LSPath.den_time_dvd_natAbs_reflectionBond_of_length_eq_succ`, and
-  `TauCeti.LSPath.dir_succ_ne_one_of_dir_castSucc_eq_simple`: every internal break has denominator
-  greater than `1`, divides the reflection bond across a length-one step, and therefore cannot step
-  from `sᵢ` to `1` when `|⟨λ, αᵢ^∨⟩| = 1`.
+* {forward}`TauCeti.LSPath.finite`: *for dominant $`\lambda` there are finitely many
+  Lakshmibai–Seshadri paths of shape $`\lambda`.*
+* {forward}`TauCeti.LSPath.instCountable`: for any weight $`\lambda`,
+  $`\operatorname{LSPath}(P, b, \lambda)` is countable.
+* {forward}`TauCeti.LSPath.eq_straight_of_forall_coroot'_eq_zero`: every LS path of a pure central
+  shape equals {forward (full := TauCeti.LSPath.straight)}`straight`.
+* {forward}`TauCeti.LSPath.bruhatLE_dir_succ`, {forward}`TauCeti.LSPath.strictAnti_dir`,
+  {forward}`TauCeti.LSPath.bruhatLE_dir_of_le`, and {forward}`TauCeti.LSPath.strictAnti_length_dir`:
+  the directions strictly decrease in the Bruhat order, and so do their lengths.
+* {forward}`TauCeti.LSPath.sum_duration`, {forward}`TauCeti.LSPath.isTimed_timed` and
+  {forward}`TauCeti.LSPath.duration_timed`: the canonical timed presentation is a timed presentation
+  of duration $`1`.
+* {forward}`TauCeti.LSPath.inv_smul_mem_range_of_mem_timed`: its velocities lie in the realized Weyl
+  orbit of $`\lambda`.
+* {forward}`TauCeti.LSPath.endpoint_toPLPath`: the endpoint is
+  $`\sum_j (a_{j+1} - a_j) \tau_j \lambda`.
+* {forward}`TauCeti.LSPath.isAChain`: for dominant $`\lambda`, every saturated chain from $`\tau_j`
+  down to $`\tau_{j+1}` is an $`a_{j+1}`-chain, not only the one witnessing the definition.
+* {forward}`TauCeti.LSPath.one_lt_den_time`,
+  {forward}`TauCeti.LSPath.den_time_dvd_natAbs_reflectionBond_of_length_eq_succ`, and
+  {forward}`TauCeti.LSPath.dir_succ_ne_one_of_dir_castSucc_eq_simple`: every internal break has
+  denominator greater than $`1`, divides the reflection bond across a length-one step, and therefore
+  cannot step from $`s_i` to $`1` when $`|\langle \lambda, \alpha_i^\vee \rangle| = 1`.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), 329--346, Section 4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Section 4.
 -/
 
@@ -107,30 +118,34 @@ variable {ι : Type u} {M : Type w} {N : Type x} [AddCommGroup M] [AddCommGroup 
   {P : RootPairing ι ℤ M N} {b : P.Base} [Finite ι] [P.IsReduced]
 
 variable (P b) in
-/-- A **Lakshmibai–Seshadri path** of shape `λ`, in Littelmann's encoding `(τ₀, …, τ_l; a₀, …,
-a_{l+1})`: minimal coset representatives `τ₀ > τ₁ > ⋯ > τ_l` of `W / W_λ` (the directions) and
-rational times `0 = a₀ < a₁ < ⋯ < a_{l+1} = 1`, such that for each internal break `a_{j+1}` some
-saturated chain of `W / W_λ` from `τ_j` down to `τ_{j+1}` is an `a_{j+1}`-chain. The path runs
-along the orbit weight `τ_j λ` during `[a_j, a_{j+1}]` (`TauCeti.LSPath.toPLPath`). The
-definition makes sense for every weight `λ`; Littelmann's theory, and the finiteness theorem
-`TauCeti.LSPath.finite`, concern dominant `λ`. -/
+/-- A *Lakshmibai–Seshadri path* of shape $`\lambda`, in Littelmann's encoding
+$`(\tau_0, \ldots, \tau_l; a_0, \ldots, a_{l+1})`: minimal coset representatives
+$`\tau_0 > \tau_1 > \cdots > \tau_l` of $`W / W_\lambda` (the directions) and rational times
+$`0 = a_0 < a_1 < \cdots < a_{l+1} = 1`, such that for each internal break $`a_{j+1}` some saturated
+chain of $`W / W_\lambda` from $`\tau_j` down to $`\tau_{j+1}` is an $`a_{j+1}`-chain. The path runs
+along the orbit weight $`\tau_j \lambda` during $`[a_j, a_{j+1}]`
+({forward}`TauCeti.LSPath.toPLPath`). The definition makes sense for every weight $`\lambda`;
+Littelmann's theory, and the finiteness theorem {forward}`TauCeti.LSPath.finite`, concern dominant
+$`\lambda`. -/
 structure LSPath (lam : M) where
-  /-- The number `l` of internal breaks; there are `l + 1` directions. -/
+  /-- The number $`l` of internal breaks; there are $`l + 1` directions. -/
   length : ℕ
-  /-- The directions `τ₀, …, τ_l`, as minimal coset representatives of `W / W_λ`. -/
+  /-- The directions $`\tau_0, \ldots, \tau_l`, as minimal coset representatives of
+  $`W / W_\lambda`. -/
   dir : Fin (length + 1) →
     {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}
-  /-- The times `a₀, …, a_{l+1}` at which the path changes direction, including the ends. -/
+  /-- The times $`a_0, \ldots, a_{l+1}` at which the path changes direction, including the ends. -/
   time : Fin (length + 2) → ℚ
-  /-- The path starts at time `a₀ = 0`. -/
+  /-- The path starts at time $`a_0 = 0`. -/
   time_zero : time 0 = 0
-  /-- The path ends at time `a_{l+1} = 1`. -/
+  /-- The path ends at time $`a_{l+1} = 1`. -/
   time_last : time (Fin.last _) = 1
   /-- The times strictly increase. -/
   strictMono_time : StrictMono time
   /-- Consecutive directions are distinct. -/
   dir_succ_ne (j : Fin length) : dir j.succ ≠ dir j.castSucc
-  /-- Each internal break `a_{j+1}` admits an `a_{j+1}`-chain from `τ_j` down to `τ_{j+1}`. -/
+  /-- Each internal break $`a_{j+1}` admits an $`a_{j+1}`-chain from $`\tau_j` down to
+  $`\tau_{j+1}`. -/
   exists_isAChain (j : Fin length) :
     ∃ C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam),
       C.head = dir j.castSucc ∧ C.last = dir j.succ ∧ IsAChain (time j.castSucc.succ) lam C
@@ -163,15 +178,15 @@ theorem ext' {π π' : LSPath P b lam} (hlen : π.length = π'.length)
   obtain rfl : a = a' := funext htime
   rfl
 
-/-- The directions of a Lakshmibai–Seshadri path decrease in the Bruhat order of `W / W_λ`; they
-strictly decrease by `TauCeti.LSPath.dir_succ_ne`. -/
+/-- The directions of a Lakshmibai–Seshadri path decrease in the Bruhat order of $`W / W_\lambda`;
+they strictly decrease by {name}`TauCeti.LSPath.dir_succ_ne`. -/
 theorem bruhatLE_dir_succ (π : LSPath P b lam) (j : Fin π.length) :
     (weylCoxeterSystem P b).BruhatLE (π.dir j.succ) (π.dir j.castSucc) := by
   obtain ⟨C, hhead, hlast, -⟩ := π.exists_isAChain j
   exact hhead ▸ hlast ▸ C.bruhatLE_last_head
 
 /-- The directions of a Lakshmibai–Seshadri path strictly decrease in the Bruhat order of
-`W / W_λ`. -/
+$`W / W_\lambda`. -/
 theorem strictAnti_dir (π : LSPath P b lam) :
     letI : PartialOrder P.weylGroup := (weylCoxeterSystem P b).bruhatPartialOrder
     StrictAnti π.dir := by
@@ -182,8 +197,8 @@ theorem strictAnti_dir (π : LSPath P b lam) :
         π.bruhatLE_dir_succ j)
       (π.dir_succ_ne j)
 
-/-- The directions of a Lakshmibai–Seshadri path weakly decrease in the Bruhat order: if `i ≤ j`
-then `π.dir j ≤ π.dir i`. -/
+/-- The directions of a Lakshmibai–Seshadri path weakly decrease in the Bruhat order: if $`i \le j`
+then {lean}`(weylCoxeterSystem P b).BruhatLE (π.dir j) (π.dir i)`. -/
 theorem bruhatLE_dir_of_le (π : LSPath P b lam) {i j : Fin (π.length + 1)} (h : i ≤ j) :
     (weylCoxeterSystem P b).BruhatLE (π.dir j).val (π.dir i).val := by
   let : PartialOrder P.weylGroup := (weylCoxeterSystem P b).bruhatPartialOrder
@@ -201,8 +216,8 @@ theorem dir_injective (π : LSPath P b lam) : Function.Injective π.dir :=
   fun _ _ h ↦
     π.strictAnti_length_dir.injective (congrArg (fun x ↦ (weylCoxeterSystem P b).length x.val) h)
 
-/-- The duration `a_{j+1} - a_j` of the `j`-th segment of a Lakshmibai–Seshadri path, during which
-it runs along the orbit weight `τ_j λ`. -/
+/-- The duration $`a_{j+1} - a_j` of the {lean}`j`-th segment of a Lakshmibai–Seshadri path, during
+which it runs along the orbit weight $`\tau_j \lambda`. -/
 def duration (π : LSPath P b lam) (j : Fin (π.length + 1)) : ℚ :=
   π.time j.succ - π.time j.castSucc
 
@@ -214,7 +229,7 @@ theorem duration_def (π : LSPath P b lam) (j : Fin (π.length + 1)) :
 theorem duration_pos (π : LSPath P b lam) (j : Fin (π.length + 1)) : 0 < π.duration j :=
   sub_pos.mpr (π.strictMono_time j.castSucc_lt_succ)
 
-/-- The durations of the segments of a Lakshmibai–Seshadri path add up to `1`. -/
+/-- The durations of the segments of a Lakshmibai–Seshadri path add up to $`1`. -/
 @[simp]
 theorem sum_duration (π : LSPath P b lam) : ∑ j, π.duration j = 1 := by
   rw [← Finset.Iic_top, Fin.top_eq_last]
@@ -223,10 +238,12 @@ theorem sum_duration (π : LSPath P b lam) : ∑ j, π.duration j = 1 := by
 
 variable (𝕜 : Type*) {V : Type*} [Field 𝕜] [AddCommGroup V] [Module 𝕜 V] (f : M →+ V)
 
-/-- The **canonical timed presentation** of a Lakshmibai–Seshadri path: for each direction
-`τ_j`, the segment `(a_{j+1} - a_j) • f (τ_j • λ)` traversed during time `a_{j+1} - a_j`, so with
-constant velocity `f (τ_j • λ)`. It is distinguished for `f (W λ)` under the hypotheses of
-`TauCeti.LSPath.isDistinguished_timed`. -/
+/-- The *canonical timed presentation* of a Lakshmibai–Seshadri path: for each direction $`\tau_j`,
+the segment $`(a_{j+1} - a_j) \cdot f(\tau_j \cdot \lambda)` traversed during time $`a_{j+1} - a_j`,
+so with constant velocity $`f(\tau_j \cdot \lambda)`. It is distinguished for $`f(W\lambda)` under
+the hypotheses of
+{name (scope := "TauCeti.RepresentationTheory.LSPath.Distinguished")}`TauCeti.LSPath.isDistinguished_timed`.
+-/
 noncomputable def timed (π : LSPath P b lam) : List (𝕜 × V) :=
   List.ofFn fun j ↦ ((π.duration j : 𝕜), (π.duration j : 𝕜) • f ((π.dir j).val • lam))
 
@@ -235,21 +252,21 @@ theorem timed_def (π : LSPath P b lam) :
       List.ofFn fun j ↦ ((π.duration j : 𝕜), (π.duration j : 𝕜) • f ((π.dir j).val • lam)) :=
   (rfl)
 
-/-- The segments of the canonical timed presentation are `(a_{j+1} - a_j) • f (τ_j • λ)`,
-traversed during time `a_{j+1} - a_j`. -/
+/-- The segments of the canonical timed presentation are
+$`(a_{j+1} - a_j) \cdot f(\tau_j \cdot \lambda)`, traversed during time $`a_{j+1} - a_j`. -/
 theorem mem_timed_iff (π : LSPath P b lam) {y : 𝕜 × V} :
     y ∈ π.timed 𝕜 f ↔
       ∃ j, ((π.duration j : 𝕜), (π.duration j : 𝕜) • f ((π.dir j).val • lam)) = y := by
   rw [timed_def, List.mem_ofFn]
 
-/-- The canonical timed presentation of a Lakshmibai–Seshadri path has duration `1`. -/
+/-- The canonical timed presentation of a Lakshmibai–Seshadri path has duration $`1`. -/
 @[simp]
 theorem duration_timed [CharZero 𝕜] (π : LSPath P b lam) : PLPath.duration (π.timed 𝕜 f) = 1 := by
   simp only [PLPath.duration_def, timed, List.map_ofFn, List.sum_ofFn, Function.comp_apply]
   rw [← Rat.cast_sum, sum_duration, Rat.cast_one]
 
 /-- The velocities of the canonical timed presentation of a Lakshmibai–Seshadri path of shape
-`λ` lie in the realized Weyl orbit of `λ`. -/
+$`\lambda` lie in the realized Weyl orbit of $`\lambda`. -/
 theorem inv_smul_mem_range_of_mem_timed [CharZero 𝕜] (π : LSPath P b lam) {y : 𝕜 × V}
     (hy : y ∈ π.timed 𝕜 f) : y.1⁻¹ • y.2 ∈ Set.range fun w : P.weylGroup ↦ f (w • lam) := by
   obtain ⟨j, rfl⟩ := List.mem_ofFn.mp hy
@@ -265,7 +282,7 @@ theorem isTimed_timed [PosMulReflectLT 𝕜] (π : LSPath P b lam) :
   exact fun j ↦ Rat.cast_pos_of_partialOrder (π.duration_pos j)
 
 /-- The piecewise-linear path of a Lakshmibai–Seshadri path, presented by its canonical timed
-presentation and carried to `V` by `f`. -/
+presentation and carried to {lean}`V` by {lean}`f`. -/
 noncomputable def toPLPath (π : LSPath P b lam) : PLPath 𝕜 V :=
   PLPath.ofSegments 𝕜 ((π.timed 𝕜 f).map Prod.snd)
 
@@ -273,14 +290,14 @@ theorem toPLPath_def (π : LSPath P b lam) :
     π.toPLPath 𝕜 f = PLPath.ofSegments 𝕜 ((π.timed 𝕜 f).map Prod.snd) :=
   (rfl)
 
-/-- The endpoint of a Lakshmibai–Seshadri path is `∑_j (a_{j+1} - a_j) τ_j λ`. -/
+/-- The endpoint of a Lakshmibai–Seshadri path is $`\sum_j (a_{j+1} - a_j) \tau_j \lambda`. -/
 theorem endpoint_toPLPath (π : LSPath P b lam) :
     (π.toPLPath 𝕜 f).endpoint = ∑ j, (π.duration j : 𝕜) • f ((π.dir j).val • lam) := by
   simp only [toPLPath, PLPath.endpoint_ofSegments, timed, List.map_ofFn, List.sum_ofFn,
     Function.comp_apply]
 
 /-- Taking a semilinear image of a realized LS path along a monotone ring homomorphism commutes
-with `toPLPath` by postcomposing the realization `f` with the semilinear map. -/
+with {name}`toPLPath` by postcomposing the realization {lean}`f` with the semilinear map. -/
 theorem mapSemilinear_toPLPath {𝕜' W : Type*} [Field 𝕜'] [PartialOrder 𝕜'] [IsStrictOrderedRing 𝕜']
     [AddCommGroup W] [Module 𝕜' W] {σ : 𝕜 →+* 𝕜'} (g : V →ₛₗ[σ] W) (hσ : Monotone σ)
     (π : LSPath P b lam) :
@@ -291,7 +308,8 @@ theorem mapSemilinear_toPLPath {𝕜' W : Type*} [Field 𝕜'] [PartialOrder �
 section Examples
 
 variable (lam) in
-/-- The **straight** Lakshmibai–Seshadri path `t ↦ t λ`, with the single direction `1`. -/
+/-- The *straight* Lakshmibai–Seshadri path $`t \mapsto t\lambda`, with the single direction $`1`.
+-/
 noncomputable def straight : LSPath P b lam where
   length := 0
   dir _ := ⟨1, (weylCoxeterSystem P b).isMinimalCosetRep_one _⟩
@@ -313,7 +331,7 @@ theorem dir_straight (j : Fin ((straight lam : LSPath P b lam).length + 1)) :
     ((straight lam : LSPath P b lam).dir j).val = 1 :=
   (rfl)
 
-/-- The straight Lakshmibai–Seshadri path has the single segment from time `0` to time `1`. -/
+/-- The straight Lakshmibai–Seshadri path has the single segment from time $`0` to time $`1`. -/
 @[simp]
 theorem time_straight (k : Fin ((straight lam : LSPath P b lam).length + 2)) :
     (straight lam : LSPath P b lam).time k = k.val := by
@@ -350,8 +368,8 @@ theorem eq_straight_iff_dir_zero_eq_one (π : LSPath P b lam) :
       · simpa using hzero
       · simpa using hlast
 
-/-- **Uniqueness of the LS path for a pure central shape.** If `χ` is killed by every simple coroot,
-every LS path of shape `χ` equals `straight χ`. -/
+/-- *Uniqueness of the LS path for a pure central shape.* If {lean}`χ` is killed by every simple
+coroot, every LS path of shape {lean}`χ` equals $`\operatorname{straight}(\chi)`. -/
 theorem eq_straight_of_forall_coroot'_eq_zero {χ : M}
     (hχ : ∀ i ∈ b.support, P.coroot' i χ = 0) (π : LSPath P b χ) :
     π = straight χ := by
@@ -362,15 +380,15 @@ theorem eq_straight_of_forall_coroot'_eq_zero {χ : M}
     ((weylCoxeterSystem P b).isMinimalCosetRep_one _)
     (by rw [smul_eq_self_of_forall_coroot'_eq_zero b hχ, one_smul])
 
-/-- The path of the straight Lakshmibai–Seshadri path is the straight path along `λ`. -/
+/-- The path of the straight Lakshmibai–Seshadri path is the straight path along $`\lambda`. -/
 @[simp]
 theorem toPLPath_straight :
     (straight lam : LSPath P b lam).toPLPath 𝕜 f = PLPath.straight 𝕜 (f lam) := by
   simp [toPLPath, timed, duration, straight, PLPath.straight_def]
 
-/-- The zero-break Lakshmibai–Seshadri path running along a single minimal coset representative `τ`
-for `P.wallIndices b lam` from time `0` to time `1`. When `τ = 1` this is
-`TauCeti.LSPath.straight`. -/
+/-- The zero-break Lakshmibai–Seshadri path running along a single minimal coset representative
+{lean}`τ` for {lean}`P.wallIndices b lam` from time $`0` to time $`1`. When $`\tau = 1` this is
+{name}`TauCeti.LSPath.straight`. -/
 noncomputable def single
     (τ : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
     LSPath P b lam where
@@ -385,14 +403,14 @@ noncomputable def single
   dir_succ_ne j := j.elim0
   exists_isAChain j := j.elim0
 
-/-- `LSPath.single τ` has zero internal breaks. -/
+/-- {lean}`LSPath.single τ` has zero internal breaks. -/
 @[simp]
 theorem length_single
     (τ : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
     (single τ : LSPath P b lam).length = 0 :=
   (rfl)
 
-/-- The sole segment direction of `LSPath.single τ` is `τ`. -/
+/-- The sole segment direction of {lean}`LSPath.single τ` is {lean}`τ`. -/
 @[simp]
 theorem dir_single
     (τ : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w})
@@ -400,7 +418,7 @@ theorem dir_single
     (single τ : LSPath P b lam).dir j = τ :=
   (rfl)
 
-/-- `LSPath.single τ` has the single segment from time `0` to time `1`. -/
+/-- {lean}`LSPath.single τ` has the single segment from time $`0` to time $`1`. -/
 @[simp]
 theorem time_single
     (τ : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w})
@@ -408,7 +426,7 @@ theorem time_single
     (single τ : LSPath P b lam).time k = k.val := by
   fin_cases k <;> rfl
 
-/-- The sole segment of `LSPath.single τ` has duration `1`. -/
+/-- The sole segment of {lean}`LSPath.single τ` has duration $`1`. -/
 @[simp]
 theorem duration_single
     (τ : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w})
@@ -417,14 +435,17 @@ theorem duration_single
   fin_cases j
   simp [duration_def]
 
-/-- At the identity minimal coset representative, `LSPath.single` is `LSPath.straight`. -/
+/-- At the identity minimal coset representative, {name}`LSPath.single` is {name}`LSPath.straight`.
+-/
 @[simp]
 theorem single_one :
     (single ⟨1, (weylCoxeterSystem P b).isMinimalCosetRep_one _⟩ : LSPath P b lam) =
       straight lam :=
   (rfl)
 
-/-- The piecewise-linear path of `LSPath.single τ` is the straight path along `f (τ • lam)`. -/
+/-- The piecewise-linear path of {lean}`LSPath.single τ` is the straight path along
+{lean}`f (τ.val • lam)`.
+-/
 @[simp]
 theorem toPLPath_single
     (τ : {w // (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) w}) :
@@ -485,9 +506,11 @@ theorem toPLPath_congr (h : lam = lam') (π : LSPath P b lam) :
 
 end Congr
 
-/-- The **two-direction** Lakshmibai–Seshadri path `(sᵢ, 1; 0, a, 1)` along a simple root `αᵢ`
-with `⟨λ, αᵢ^∨⟩ ≠ 0`, for `0 < a < 1` with `a ⟨λ, αᵢ^∨⟩ ∈ ℤ`. It runs along `sᵢ λ` until time
-`a`, then along `λ`. The chain `sᵢ ⋗ 1` has the single bond `⟨λ, αᵢ^∨⟩`. -/
+/-- The *two-direction* Lakshmibai–Seshadri path $`(s_i, 1; 0, a, 1)` along a simple root
+$`\alpha_i` with $`\langle \lambda, \alpha_i^\vee \rangle \ne 0`, for $`0 < a < 1` with
+$`a \langle \lambda, \alpha_i^\vee \rangle \in \mathbb{Z}`. It runs along $`s_i \lambda` until time
+{lean}`a`, then along $`\lambda`. The chain $`s_i \gtrdot 1` has the single bond
+$`\langle \lambda, \alpha_i^\vee \rangle`. -/
 noncomputable def simple (i : b.support) (hi : P.coroot' i lam ≠ 0) (a : ℚ) (ha₀ : 0 < a)
     (ha₁ : a < 1) (ha : ∃ z : ℤ, a * P.coroot' i lam = z) : LSPath P b lam where
   length := 1
@@ -525,26 +548,28 @@ variable {i : b.support} {hi : P.coroot' i lam ≠ 0} {a : ℚ} {ha₀ : 0 < a} 
 theorem length_simple : (simple i hi a ha₀ ha₁ ha).length = 1 :=
   (rfl)
 
-/-- The two-direction Lakshmibai–Seshadri path `(sᵢ, 1; 0, a, 1)` first runs along `sᵢ λ`. -/
+/-- The two-direction Lakshmibai–Seshadri path $`(s_i, 1; 0, a, 1)` first runs along $`s_i \lambda`.
+-/
 @[simp]
 theorem dir_simple_zero : ((simple i hi a ha₀ ha₁ ha).dir 0).val = (weylCoxeterSystem P b).simple i
     :=
   (rfl)
 
-/-- The two-direction Lakshmibai–Seshadri path `(sᵢ, 1; 0, a, 1)` then runs along `λ`. -/
+/-- The two-direction Lakshmibai–Seshadri path $`(s_i, 1; 0, a, 1)` then runs along $`\lambda`. -/
 @[simp]
 theorem dir_simple_one : ((simple i hi a ha₀ ha₁ ha).dir 1).val = 1 :=
   (rfl)
 
-/-- The two-direction Lakshmibai–Seshadri path `(sᵢ, 1; 0, a, 1)` changes direction at time `a`. -/
+/-- The two-direction Lakshmibai–Seshadri path $`(s_i, 1; 0, a, 1)` changes direction at time
+{lean}`a`. -/
 @[simp]
 theorem time_simple_one : (simple i hi a ha₀ ha₁ ha).time 1 = a :=
   (rfl)
 
 end Simple
 
-/-- The path of the two-direction Lakshmibai–Seshadri path `(sᵢ, 1; 0, a, 1)` runs along `sᵢ λ`
-for time `a`, then along `λ`. -/
+/-- The path of the two-direction Lakshmibai–Seshadri path $`(s_i, 1; 0, a, 1)` runs along
+$`s_i \lambda` for time {lean}`a`, then along $`\lambda`. -/
 theorem toPLPath_simple (i : b.support) (hi : P.coroot' i lam ≠ 0) (a : ℚ) (ha₀ : 0 < a)
     (ha₁ : a < 1) (ha : ∃ z : ℤ, a * P.coroot' i lam = z) :
     (simple i hi a ha₀ ha₁ ha).toPLPath 𝕜 f = PLPath.ofSegments 𝕜
@@ -556,7 +581,7 @@ end Examples
 section Finite
 
 /-- The bond gcd of the chain witnessing an internal break of a Lakshmibai–Seshadri path is a
-positive multiple of the denominator of the break, and divides a bond `b_λ(x, y)`. -/
+positive multiple of the denominator of the break, and divides a bond $`b_\lambda(x, y)`. -/
 private theorem exists_den_le_natAbs_reflectionBond (hlam : lam ∈ dominantChamber P b)
     (π : LSPath P b lam) (j : Fin π.length) :
     ∃ x y : P.weylGroup,
@@ -573,9 +598,9 @@ private theorem exists_den_le_natAbs_reflectionBond (hlam : lam ∈ dominantCham
   exact Int.natAbs_pos.mpr (reflectionBond_pos_of_minimalCosetRepCovBy hlam
     (C.minimalCosetRepCovBy ⟨0, Nat.pos_of_ne_zero hlen⟩)).ne'
 
-/-- **There are finitely many Lakshmibai–Seshadri paths of a dominant shape `λ`.** The
-directions strictly decrease in the finite parabolic quotient `W / W_λ`, and the times are
-rationals in `[0, 1]` whose denominators are bounded by the bonds `b_λ(x, y)`. -/
+/-- *There are finitely many Lakshmibai–Seshadri paths of a dominant shape $`\lambda`.* The
+directions strictly decrease in the finite parabolic quotient $`W / W_\lambda`, and the times are
+rationals in $`[0, 1]` whose denominators are bounded by the bonds $`b_\lambda(x, y)`. -/
 theorem finite (hlam : lam ∈ dominantChamber P b) : Finite (LSPath P b lam) := by
   have := P.finite_weylGroup_of_base b
   -- The bonds `b_λ(x, y)` take finitely many values, so they are bounded by some `B`.
@@ -616,7 +641,7 @@ theorem finite (hlam : lam ∈ dominantChamber P b) : Finite (LSPath P b lam) :=
   · have := congrArg (List.map Subtype.val ∘ Subtype.val) (Prod.ext_iff.mp h).2
     simpa [e, List.map_ofFn, Function.comp_def] using this
 
-/-- For any weight `λ` (not necessarily dominant), `LSPath P b lam` is countable. -/
+/-- For any weight $`\lambda` (not necessarily dominant), {lean}`LSPath P b lam` is countable. -/
 instance instCountable : Countable (LSPath P b lam) := by
   have := P.finite_weylGroup_of_base b
   exact Function.Injective.countable
@@ -627,10 +652,10 @@ end Finite
 
 section Chains
 
-/-- **Every saturated chain at an internal break of a Lakshmibai–Seshadri path is an `a`-chain.**
-For dominant `λ`, every saturated chain of `W / W_λ` from `τ_j` down to `τ_{j+1}` is an
-`a_{j+1}`-chain: the definition provides one, and whether a chain is an `a`-chain depends only on
-its ends (`TauCeti.isAChain_iff_den_dvd_intervalBondGcd`). -/
+/-- *Every saturated chain at an internal break of a Lakshmibai–Seshadri path is an $`a`-chain.* For
+dominant $`\lambda`, every saturated chain of $`W / W_\lambda` from $`\tau_j` down to $`\tau_{j+1}`
+is an $`a_{j+1}`-chain: the definition provides one, and whether a chain is an $`a`-chain depends
+only on its ends ({name}`TauCeti.isAChain_iff_den_dvd_intervalBondGcd`). -/
 theorem isAChain (hlam : lam ∈ dominantChamber P b) (π : LSPath P b lam) (j : Fin π.length)
     {C : (weylCoxeterSystem P b).MinimalCosetRepChain (P.wallIndices b lam)}
     (hhead : C.head = π.dir j.castSucc) (hlast : C.last = π.dir j.succ) :
@@ -639,8 +664,8 @@ theorem isAChain (hlam : lam ∈ dominantChamber P b) (π : LSPath P b lam) (j :
   rw [isAChain_iff_den_dvd_intervalBondGcd hlam] at hC₀ ⊢
   rwa [hhead, hlast, ← hhead₀, ← hlast₀]
 
-/-- Every internal break time of a Lakshmibai–Seshadri path lies strictly between `0` and `1`, so
-its reduced denominator is strictly greater than `1`. -/
+/-- Every internal break time of a Lakshmibai–Seshadri path lies strictly between $`0` and $`1`, so
+its reduced denominator is strictly greater than $`1`. -/
 theorem one_lt_den_time (π : LSPath P b lam) (j : Fin π.length) :
     1 < (π.time j.castSucc.succ).den := by
   by_contra! hle
@@ -659,8 +684,8 @@ theorem one_lt_den_time (π : LSPath P b lam) (j : Fin π.length) :
   have h1' : (π.time j.castSucc.succ).num < 1 := by exact_mod_cast h1
   omega
 
-/-- At an internal break between directions whose Coxeter lengths differ by `1`, any witnessing
-saturated chain has length `1`, so the denominator of the break time divides the absolute value of
+/-- At an internal break between directions whose Coxeter lengths differ by $`1`, any witnessing
+saturated chain has length $`1`, so the denominator of the break time divides the absolute value of
 the reflection bond between the two orbit weights. -/
 theorem den_time_dvd_natAbs_reflectionBond_of_length_eq_succ (π : LSPath P b lam)
     (j : Fin π.length)
@@ -681,9 +706,9 @@ theorem den_time_dvd_natAbs_reflectionBond_of_length_eq_succ (π : LSPath P b la
     (congrArg C (show k.succ = Fin.last C.length from Fin.ext (by simp [k, hClen]))).trans hlast
   rwa [h0, h1] at hstep
 
-/-- An internal break of a Lakshmibai–Seshadri path cannot step from a simple reflection `sᵢ`
-directly to `1` when `|⟨λ, αᵢ^∨⟩| = 1`. This holds for every weight `λ` (not necessarily dominant)
-in every finite reduced root datum. -/
+/-- An internal break of a Lakshmibai–Seshadri path cannot step from a simple reflection $`s_i`
+directly to $`1` when $`|\langle \lambda, \alpha_i^\vee \rangle| = 1`. This holds for every weight
+$`\lambda` (not necessarily dominant) in every finite reduced root datum. -/
 theorem dir_succ_ne_one_of_dir_castSucc_eq_simple (π : LSPath P b lam) {j : Fin π.length}
     {i : b.support} (hi : (P.coroot' i lam).natAbs = 1)
     (hj : (π.dir j.castSucc).val = (weylCoxeterSystem P b).simple i) :

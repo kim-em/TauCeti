@@ -9,102 +9,109 @@ public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.Algebra.Group.Coprime
 public import TauCeti.RepresentationTheory.Induction.VirtualCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The virtual characters induced from a family of subgroups form an ideal
 
-Fix a finite group `G` and a property `P` of its subgroups.  The virtual characters of `G` induced
-from subgroups satisfying `P` span an additive subgroup
-`TauCeti.ClassFunction.indVirtualCharacters k G P` of the functions on `G`; in Serre's notation,
-for `P` the elementary subgroups, this is the image `V_G` of `⨁_{E} R(E) → R(G)`.
+Fix a finite group $`G` and a property $`P` of its subgroups. The virtual characters of $`G` induced
+from subgroups satisfying $`P` span an additive subgroup
+{forward}`TauCeti.ClassFunction.indVirtualCharacters` applied to $`k`, $`G` and $`P` of the
+functions on $`G`; in Serre's notation, for $`P` the elementary subgroups, this is the image $`V_G`
+of $`\bigoplus_{E} R(E) \to R(G)`.
 
-The theorem of this file is that `V_G` is an **ideal** of the virtual-character ring `R(G)`
-(`TauCeti.ClassFunction.mul_mem_indVirtualCharacters`): multiplying an induced virtual character by
-a virtual character of `G` gives another induced virtual character.  This is the projection formula
-`Subgroup.indClassFun_comp_subtype_mul` -- Frobenius reciprocity in its module form -- together with
-the closure of the virtual characters of a subgroup under restriction and under products.  The
-projection formula asks only that the multiplier be a class function whose restriction to each
-subgroup of the family is a virtual character, and
-`TauCeti.ClassFunction.mul_mem_indVirtualCharacters_of_forall_comp_subtype` records the ideal
-property under that weaker hypothesis; it is the form in which a class function known only locally
-to be a virtual character is recognized as one.
+The theorem of this file is that $`V_G` is an *ideal* of the virtual-character ring $`R(G)`
+({forward}`TauCeti.ClassFunction.mul_mem_indVirtualCharacters`): multiplying an induced virtual
+character by a virtual character of $`G` gives another induced virtual character. This is the
+projection formula {name}`Subgroup.indClassFun_comp_subtype_mul` -- Frobenius reciprocity in its
+module form -- together with the closure of the virtual characters of a subgroup under restriction
+and under products. The projection formula asks only that the multiplier be a class function whose
+restriction to each subgroup of the family is a virtual character, and
+{forward}`TauCeti.ClassFunction.mul_mem_indVirtualCharacters_of_forall_comp_subtype` records the
+ideal property under that weaker hypothesis; it is the form in which a class function known only
+locally to be a virtual character is recognized as one.
 
 The family-general induction map is also bundled here as
-`TauCeti.ClassFunction.indVirtualCharacterDirectSumAddHom`, the homomorphism
-`⨁_{S} R(S) → R(G)`.  Its range is exactly `V_G`.  After tensoring source and target with `ℚ`, a
-nonzero multiple of `1` in `V_G` makes the resulting map surjective.  These constructions belong
-with the ideal property because they work for an arbitrary family and use no cyclic or elementary
-input; `TauCeti.RepresentationTheory.Induction.Artin.Basic` supplies those arithmetic
-specializations.
+{forward}`TauCeti.ClassFunction.indVirtualCharacterDirectSumAddHom`, the homomorphism
+$`\bigoplus_{S} R(S) \to R(G)`. Its range is exactly $`V_G`. After tensoring source and target with
+$`\mathbb{Q}`, a nonzero multiple of $`1` in $`V_G` makes the resulting map surjective. These
+constructions belong with the ideal property because they work for an arbitrary family and use no
+cyclic or elementary input; {module -checked}`TauCeti.RepresentationTheory.Induction.Artin.Basic`
+supplies those arithmetic specializations.
 
-Its consequence `TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff` is the
-standard reduction of an induction theorem to a single membership: `V_G` is all of `R(G)` **iff**
-the constant function `1` lies in `V_G`.  Brauer's induction theorem is exactly the statement that
-`1 ∈ V_G` for the elementary subgroups, and that arithmetic input is not proved here.
+Its consequence {forward}`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff` is
+the standard reduction of an induction theorem to a single membership: $`V_G` is all of $`R(G)`
+*iff* the constant function $`1` lies in $`V_G`. Brauer's induction theorem is exactly the statement
+that $`1 \in V_G` for the elementary subgroups, and that arithmetic input is not proved here.
 
-Putting the two together gives the **restriction criterion**
-`TauCeti.mem_virtualCharacters_of_forall_comp_subtype`: as soon as `1 ∈ V_G`, a class function
-whose restriction to every subgroup of the family is a virtual character is itself a virtual
-character, and `TauCeti.mem_virtualCharacters_iff_forall_comp_subtype` makes that an equivalence,
-its forward direction being the compatibility of restriction with the lattice.  Both are stated for
-an arbitrary family and use no cyclic or elementary input;
-`TauCeti.RepresentationTheory.Induction.Brauer.Characterization` specializes them to the elementary
-subgroups, where Brauer's induction theorem supplies the hypothesis.
+Putting the two together gives the *restriction criterion*
+{forward}`TauCeti.mem_virtualCharacters_of_forall_comp_subtype`: as soon as $`1 \in V_G`, a class
+function whose restriction to every subgroup of the family is a virtual character is itself a
+virtual character, and {forward}`TauCeti.mem_virtualCharacters_iff_forall_comp_subtype` makes that
+an equivalence, its forward direction being the compatibility of restriction with the lattice. Both
+are stated for an arbitrary family and use no cyclic or elementary input;
+{module -checked}`TauCeti.RepresentationTheory.Induction.Brauer.Characterization` specializes them
+to the elementary subgroups, where Brauer's induction theorem supplies the hypothesis.
 
 What is proved here is the form in which that membership is established:
-`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff_forall_prime` weakens it to
-asking, one prime `p` at a time, for a multiple `m • 1` with `p ∤ m` that is a combination of
-induced virtual characters with coefficients in a ring such as `ℤ[ζ]`. The coefficients descend to
-`ℤ` by `TauCeti.mem_of_mem_span_of_mem_virtualCharacters`, and the primes are assembled by
-`TauCeti.mem_of_forall_prime_exists_nsmul_mem`.
+{forward}`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff_forall_prime` weakens
+it to asking, one prime $`p` at a time, for a multiple $`m \cdot 1` with $`p \nmid m` that is a
+combination of induced virtual characters with coefficients in a ring such as $`\mathbb{Z}[\zeta]`.
+The coefficients descend to $`\mathbb{Z}` by
+{name}`TauCeti.mem_of_mem_span_of_mem_virtualCharacters`, and the primes are assembled by
+{name}`TauCeti.mem_of_forall_prime_exists_nsmul_mem`.
 
 ## Main definitions
 
-* `TauCeti.ClassFunction.indVirtualCharacters`: the additive subgroup generated by virtual
+* {forward}`TauCeti.ClassFunction.indVirtualCharacters`: the additive subgroup generated by virtual
   characters induced from a family of subgroups.
-* `TauCeti.ClassFunction.indVirtualCharacterDirectSumAddHom`: the bundled direct-sum induction
-  map from the virtual-character lattices of that family.
-* `TauCeti.ClassFunction.indVirtualCharacterDirectSumBaseChangeRat`: its scalar extension to
-  `ℚ`.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacterDirectSumAddHom`: the bundled direct-sum
+  induction map from the virtual-character lattices of that family.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacterDirectSumBaseChangeRat`: its scalar extension
+  to $`\mathbb{Q}`.
 
 ## Main statements
 
-* `TauCeti.ClassFunction.indVirtualCharacters_le_virtualCharacters`: an induced virtual character
-  is a virtual character.
-* `TauCeti.ClassFunction.indVirtualCharacters_eq_closure_indFDRepCharacter`: induced genuine
-  characters already generate the subgroup of induced virtual characters.
-* `TauCeti.ClassFunction.range_subtype_comp_indVirtualCharacterDirectSumAddHom`: the range of the
-  bundled map is exactly `indVirtualCharacters`.
-* `TauCeti.ClassFunction.indVirtualCharacterDirectSumAddHom_surjective_iff`: the bundled induction
-  map is surjective exactly when the induced virtual characters exhaust all virtual characters.
-* `TauCeti.ClassFunction.indVirtualCharacterDirectSumBaseChangeRat_surjective_of_nsmul_one_mem`: a
-  general criterion for rational surjectivity of the scalar-extended induction map.
-* `TauCeti.ClassFunction.mul_mem_indVirtualCharacters_of_forall_comp_subtype`: the
+* {forward}`TauCeti.ClassFunction.indVirtualCharacters_le_virtualCharacters`: an induced virtual
+  character is a virtual character.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacters_eq_closure_indFDRepCharacter`: induced
+  genuine characters already generate the subgroup of induced virtual characters.
+* {forward}`TauCeti.ClassFunction.range_subtype_comp_indVirtualCharacterDirectSumAddHom`: the range
+  of the bundled map is exactly
+  {forward (full := TauCeti.ClassFunction.indVirtualCharacters)}`indVirtualCharacters`.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacterDirectSumAddHom_surjective_iff`: the bundled
+  induction map is surjective exactly when the induced virtual characters exhaust all virtual
+  characters.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacterDirectSumBaseChangeRat_surjective_of_nsmul_one_mem`:
+  a general criterion for rational surjectivity of the scalar-extended induction map.
+* {forward}`TauCeti.ClassFunction.mul_mem_indVirtualCharacters_of_forall_comp_subtype`: the
   projection-formula step, for a class function that is a virtual character on each subgroup of
   the family.
-* `TauCeti.ClassFunction.mul_mem_indVirtualCharacters`: the ideal property.
-* `TauCeti.ClassFunction.mul_mem_span_indVirtualCharacters`: the corresponding ideal property for
-  spans over a subring of the coefficient field.
-* `TauCeti.ClassFunction.nsmul_mem_indVirtualCharacters_of_nsmul_one_mem`: propagation of a
-  multiple of `1` to the same multiple of every virtual character.
-* `TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff`: the induction theorem for
-  a family of subgroups holds exactly when `1` is induced from that family.
-* `TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff_forall_prime`: equivalently,
-  for every prime `p` some multiple `m • 1` with `p ∤ m` is induced with coefficients in a subring
-  of `k` that retracts additively onto `ℤ`.
-* `TauCeti.mem_virtualCharacters_of_forall_comp_subtype`: if `1` is induced from a family of
-  subgroups, a class function whose restrictions to the family are virtual characters is a virtual
-  character.
-* `TauCeti.mem_virtualCharacters_iff_forall_comp_subtype`: for a family of subgroups satisfying an
-  induction theorem, the restrictions to that family detect the virtual characters among the class
-  functions.
+* {forward}`TauCeti.ClassFunction.mul_mem_indVirtualCharacters`: the ideal property.
+* {forward}`TauCeti.ClassFunction.mul_mem_span_indVirtualCharacters`: the corresponding ideal
+  property for spans over a subring of the coefficient field.
+* {forward}`TauCeti.ClassFunction.nsmul_mem_indVirtualCharacters_of_nsmul_one_mem`: propagation of a
+  multiple of $`1` to the same multiple of every virtual character.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff`: the induction
+  theorem for a family of subgroups holds exactly when $`1` is induced from that family.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff_forall_prime`:
+  equivalently, for every prime $`p` some multiple $`m \cdot 1` with $`p \nmid m` is induced with
+  coefficients in a subring of $`k` that retracts additively onto $`\mathbb{Z}`.
+* {forward}`TauCeti.mem_virtualCharacters_of_forall_comp_subtype`: if $`1` is induced from a family
+  of subgroups, a class function whose restrictions to the family are virtual characters is a
+  virtual character.
+* {forward}`TauCeti.mem_virtualCharacters_iff_forall_comp_subtype`: for a family of subgroups
+  satisfying an induction theorem, the restrictions to that family detect the virtual characters
+  among the class functions.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Section 10.1,
-  where `V_G` is introduced and shown to be an ideal, and Theorem 18; Chapter 10, in the proof of
-  Theorem 18, for the reduction to one prime at a time over `ℤ[ζ]`.
-* C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, Wiley (1981), Section 15.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Section 10.1,
+  where $`V_G` is introduced and shown to be an ideal, and Theorem 18; Chapter 10, in the proof of
+  Theorem 18, for the reduction to one prime at a time over $`\mathbb{Z}[\zeta]`.
+* C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, Wiley (1981), Section 15.
 -/
 
 public section
@@ -120,19 +127,21 @@ open scoped TensorProduct
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G]
 
 variable (k G) in
-/-- The set of class functions on `G` induced from a virtual character of a subgroup satisfying
-`P`.  Its members are genuine virtual characters of `G`
-(`TauCeti.ClassFunction.indVirtualCharacters_le_virtualCharacters`); the additive subgroup they
-generate is `TauCeti.ClassFunction.indVirtualCharacters`. -/
+/-- The set of class functions on {lean}`G` induced from a virtual character of a subgroup
+satisfying {lean}`P`. Its members are genuine virtual characters of {lean}`G`
+({forward}`TauCeti.ClassFunction.indVirtualCharacters_le_virtualCharacters`); the additive subgroup
+they generate is {forward}`TauCeti.ClassFunction.indVirtualCharacters`. -/
 private def indVirtualCharacterSet (P : Subgroup G → Prop) : Set (G → k) :=
   {u | ∃ S : Subgroup G, P S ∧ ∃ ψ ∈ virtualCharacters k S, Subgroup.indClassFun S ψ = u}
 
 variable (k G) in
-/-- **The virtual characters of `G` induced from a family of subgroups**: the additive subgroup of
-`G → k` generated by `Ind_S^G ψ` for `S` satisfying `P` and `ψ` a virtual character of `S`.
+/-- *The virtual characters of {lean}`G` induced from a family of subgroups*: the additive subgroup
+of $`G \to k` generated by $`\operatorname{Ind}_S^G \psi` for $`S` satisfying {lean}`P` and $`\psi`
+a virtual character of $`S`.
 
-For `P` the cyclic or elementary subgroups this is the subgroup generated by induction from their
-virtual-character lattices; it is the image of the induction map `⨁_S R(S) → R(G)`. -/
+For {lean}`P` the cyclic or elementary subgroups this is the subgroup generated by induction from
+their virtual-character lattices; it is the image of the induction map $`\bigoplus_S R(S) \to R(G)`.
+-/
 def indVirtualCharacters (P : Subgroup G → Prop) : AddSubgroup (G → k) :=
   AddSubgroup.closure (indVirtualCharacterSet k G P)
 
@@ -143,9 +152,10 @@ theorem indClassFun_mem_indVirtualCharacters {S : Subgroup G} (hS : P S) {ψ : S
     (hψ : ψ ∈ virtualCharacters k S) : Subgroup.indClassFun S ψ ∈ indVirtualCharacters k G P :=
   AddSubgroup.subset_closure ⟨S, hS, ψ, hψ, rfl⟩
 
-/-- **Induction preserves `A`-combinations of virtual characters**, for any subring `A` of `k`:
-an `A`-combination of virtual characters of a subgroup of the family induces to an
-`A`-combination of induced virtual characters, induction being additive and `k`-homogeneous. -/
+/-- *Induction preserves {lean}`A`-combinations of virtual characters*, for any subring {lean}`A` of
+{lean}`k`: an {lean}`A`-combination of virtual characters of a subgroup of the family induces to an
+{lean}`A`-combination of induced virtual characters, induction being additive and
+{lean}`k`-homogeneous. -/
 theorem indClassFun_mem_span_indVirtualCharacters (A : Subring k) {S : Subgroup G} (hS : P S)
     {ψ : S → k} (hψ : ψ ∈ Submodule.span A (virtualCharacters k S : Set (S → k))) :
     Subgroup.indClassFun S ψ ∈ Submodule.span A (indVirtualCharacters k G P : Set (G → k)) := by
@@ -157,8 +167,8 @@ theorem indClassFun_mem_span_indVirtualCharacters (A : Subring k) {S : Subgroup 
     rw [Subring.smul_def, Subgroup.indClassFun_smul, ← Subring.smul_def]
     exact Submodule.smul_mem _ a hx
 
-/-- The universal property of `TauCeti.ClassFunction.indVirtualCharacters`: it is contained in an
-additive subgroup exactly when every induced virtual character of the family is. -/
+/-- The universal property of {name}`TauCeti.ClassFunction.indVirtualCharacters`: it is contained in
+an additive subgroup exactly when every induced virtual character of the family is. -/
 theorem indVirtualCharacters_le_iff {H : AddSubgroup (G → k)} :
     indVirtualCharacters k G P ≤ H ↔
       ∀ S : Subgroup G, P S → ∀ ψ ∈ virtualCharacters k S, Subgroup.indClassFun S ψ ∈ H := by
@@ -168,9 +178,9 @@ theorem indVirtualCharacters_le_iff {H : AddSubgroup (G → k)} :
   · rintro h - ⟨S, hS, ψ, hψ, rfl⟩
     exact h S hS ψ hψ
 
-/-- **Induced genuine characters generate the induced virtual characters.** Although
-`TauCeti.ClassFunction.indVirtualCharacters` is defined by inducing all virtual characters, it is
-already generated by the inductions of characters of genuine finite-dimensional representations.
+/-- *Induced genuine characters generate the induced virtual characters.* Although
+{name}`TauCeti.ClassFunction.indVirtualCharacters` is defined by inducing all virtual characters, it
+is already generated by the inductions of characters of genuine finite-dimensional representations.
 -/
 theorem indVirtualCharacters_eq_closure_indFDRepCharacter :
     indVirtualCharacters k G P =
@@ -198,8 +208,8 @@ theorem indVirtualCharacters_mono (h : ∀ S : Subgroup G, P S → Q S) :
   indVirtualCharacters_le_iff.mpr fun S hS _ hψ =>
     indClassFun_mem_indVirtualCharacters (h S hS) hψ
 
-/-- **An induced virtual character is a virtual character.**  Equivalently, the induction map lands
-in `R(G)`, so `TauCeti.ClassFunction.indVirtualCharacters` really is a subgroup of the
+/-- *An induced virtual character is a virtual character.*  Equivalently, the induction map lands
+in $`R(G)`, so {name}`TauCeti.ClassFunction.indVirtualCharacters` really is a subgroup of the
 virtual-character lattice. -/
 theorem indVirtualCharacters_le_virtualCharacters :
     indVirtualCharacters k G P ≤ virtualCharacters k G :=
@@ -208,15 +218,16 @@ theorem indVirtualCharacters_le_virtualCharacters :
 /-! ### The direct-sum induction map -/
 
 variable (k G) in
-/-- **The direct-sum induction homomorphism for a family of subgroups.** Its `S`-component is
-`Ind_S^G : R(S) → R(G)`. -/
+/-- *The direct-sum induction homomorphism for a family of subgroups.* Its $`S`-component is
+$`\operatorname{Ind}_S^G : R(S) \to R(G)`. -/
 noncomputable def indVirtualCharacterDirectSumAddHom (P : Subgroup G → Prop) :
     DirectSum {S : Subgroup G // P S} (fun S ↦ ↑(virtualCharacters k (S : Subgroup G))) →+
       virtualCharacters k G := by
   classical
   exact DirectSum.toAddMonoid fun S ↦ indVirtualCharacterAddHom k G S
 
-/-- The direct-sum induction map sends a vector supported at `S` to induction from `S`. -/
+/-- The direct-sum induction map sends a vector supported at {lean}`S` to induction from {lean}`S`.
+-/
 @[simp]
 theorem indVirtualCharacterDirectSumAddHom_of [DecidableEq {S : Subgroup G // P S}]
     (S : {S : Subgroup G // P S})
@@ -229,7 +240,7 @@ theorem indVirtualCharacterDirectSumAddHom_of [DecidableEq {S : Subgroup G // P 
   exact DirectSum.toAddMonoid_of _ _ _
 
 /-- The range of the bundled induction map, after forgetting the target subtype, is exactly the
-canonical subgroup `indVirtualCharacters k G P`. -/
+canonical subgroup {lean}`indVirtualCharacters k G P`. -/
 theorem range_subtype_comp_indVirtualCharacterDirectSumAddHom :
     ((virtualCharacters k G).subtype.comp
       (indVirtualCharacterDirectSumAddHom k G P)).range =
@@ -252,7 +263,7 @@ theorem range_subtype_comp_indVirtualCharacterDirectSumAddHom :
       indVirtualCharacterAddHom_apply_coe (k := k) (G := G) S' ψ'
 
 /-- The direct-sum induction map for a family of subgroups is surjective exactly when the virtual
-characters induced from that family exhaust the virtual characters of `G`. -/
+characters induced from that family exhaust the virtual characters of {lean}`G`. -/
 theorem indVirtualCharacterDirectSumAddHom_surjective_iff :
     Function.Surjective (indVirtualCharacterDirectSumAddHom k G P) ↔
       indVirtualCharacters k G P = virtualCharacters k G := by
@@ -273,14 +284,16 @@ theorem indVirtualCharacterDirectSumAddHom_surjective_iff :
     obtain ⟨x, hx⟩ := hf
     exact ⟨x, Subtype.ext hx⟩
 
-/-- **The induced virtual characters absorb multiplication by a class function that is a virtual
-character on the family.**  For a virtual character `ψ` of a subgroup `S` of the family, the
-projection formula rewrites `f · Ind_S^G ψ` as `Ind_S^G ((Res_S f) · ψ)`, and `(Res_S f) · ψ` is a
-virtual character of `S` as soon as `Res_S f` is, the virtual characters being closed under
-products.  Only the class-function property of `f` enters, through the projection formula.
+/-- *The induced virtual characters absorb multiplication by a class function that is a virtual
+character on the family.* For a virtual character $`\psi` of a subgroup $`S` of the family, the
+projection formula rewrites $`f \cdot \operatorname{Ind}_S^G \psi` as
+$`\operatorname{Ind}_S^G ((\operatorname{Res}_S f) \cdot \psi)`, and
+$`(\operatorname{Res}_S f) \cdot \psi` is a virtual character of $`S` as soon as
+$`\operatorname{Res}_S f` is, the virtual characters being closed under products. Only the
+class-function property of {lean}`f` enters, through the projection formula.
 
-`TauCeti.ClassFunction.mul_mem_indVirtualCharacters` is the case of a virtual character `f`, where
-the restriction hypothesis is automatic. -/
+{forward}`TauCeti.ClassFunction.mul_mem_indVirtualCharacters` is the case of a virtual character
+{lean}`f`, where the restriction hypothesis is automatic. -/
 theorem mul_mem_indVirtualCharacters_of_forall_comp_subtype {f : G → k}
     (hf : f ∈ ClassFunction k G)
     (hres : ∀ S : Subgroup G, P S → (fun s : S => f s) ∈ virtualCharacters k S)
@@ -294,21 +307,21 @@ theorem mul_mem_indVirtualCharacters_of_forall_comp_subtype {f : G → k}
     exact indClassFun_mem_indVirtualCharacters hS (mul_mem_virtualCharacters (hres S hS) hψ)
   exact hle hu
 
-/-- **The induced virtual characters form an ideal of the virtual-character ring.**  Multiplying an
-induced virtual character by a virtual character of `G` gives an induced virtual character, because
-a virtual character is a class function whose restriction to every subgroup is again a virtual
-character.
+/-- *The induced virtual characters form an ideal of the virtual-character ring.* Multiplying an
+induced virtual character by a virtual character of {lean}`G` gives an induced virtual character,
+because a virtual character is a class function whose restriction to every subgroup is again a
+virtual character.
 
-This is the structural half of every induction theorem: once `1` is known to be induced from the
-family, `TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff` turns the ideal into
-all of `R(G)`. -/
+This is the structural half of every induction theorem: once $`1` is known to be induced from the
+family, {forward}`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff` turns the
+ideal into all of $`R(G)`. -/
 theorem mul_mem_indVirtualCharacters {f u : G → k} (hf : f ∈ virtualCharacters k G)
     (hu : u ∈ indVirtualCharacters k G P) : f * u ∈ indVirtualCharacters k G P :=
   mul_mem_indVirtualCharacters_of_forall_comp_subtype (virtualCharacters_le_classFunction hf)
     (fun S _ => comp_subtype_mem_virtualCharacters S hf) hu
 
-/-- Multiplying an `A`-linear combination of virtual characters by an `A`-linear combination of
-virtual characters induced from a family of subgroups remains in the induced span. -/
+/-- Multiplying an {lean}`A`-linear combination of virtual characters by an {lean}`A`-linear
+combination of virtual characters induced from a family of subgroups remains in the induced span. -/
 theorem mul_mem_span_indVirtualCharacters (A : Subring k) (P : Subgroup G → Prop) {f u : G → k}
     (hf : f ∈ Submodule.span A (virtualCharacters k G : Set (G → k)))
     (hu : u ∈ Submodule.span A (indVirtualCharacters k G P : Set (G → k))) :
@@ -328,7 +341,7 @@ theorem nsmul_mem_indVirtualCharacters_of_nsmul_one_mem {n : ℕ}
 /-! ### Rational scalar extension -/
 
 variable (k G) in
-/-- The direct-sum induction map after extension of scalars from `ℤ` to `ℚ`. -/
+/-- The direct-sum induction map after extension of scalars from $`\mathbb{Z}` to $`\mathbb{Q}`. -/
 noncomputable def indVirtualCharacterDirectSumBaseChangeRat (P : Subgroup G → Prop) :
     (ℚ ⊗[ℤ] DirectSum {S : Subgroup G // P S}
       (fun S ↦ ↑(virtualCharacters k (S : Subgroup G)))) →ₗ[ℚ]
@@ -375,12 +388,12 @@ theorem indVirtualCharacterDirectSumBaseChangeRat_surjective_of_nsmul_one_mem
         ac_rfl
       exact congrArg (fun a : ℚ ↦ a ⊗ₜ[ℤ] f) hscalar
 
-/-- **An induction theorem is a single membership.**  The virtual characters induced from a family
-of subgroups exhaust `R(G)` exactly when the constant function `1`, the character of the trivial
+/-- *An induction theorem is a single membership.*  The virtual characters induced from a family
+of subgroups exhaust $`R(G)` exactly when the constant function $`1`, the character of the trivial
 representation, is one of them.
 
 Brauer's induction theorem is this statement for the elementary subgroups, and its whole content is
-therefore the membership `1 ∈ V_G`. -/
+therefore the membership $`1 \in V_G`. -/
 theorem indVirtualCharacters_eq_virtualCharacters_iff :
     indVirtualCharacters k G P = virtualCharacters k G ↔
       (1 : G → k) ∈ indVirtualCharacters k G P := by
@@ -392,15 +405,15 @@ end ClassFunction
 
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] {P : Subgroup G → Prop}
 
-/-- **The restriction criterion for virtual characters.**  If the constant function `1` is induced
-from a family of subgroups, then a class function on `G` whose restriction to every subgroup of the
-family is a virtual character is itself a virtual character.
+/-- *The restriction criterion for virtual characters.* If the constant function $`1` is induced
+from a family of subgroups, then a class function on {lean}`G` whose restriction to every subgroup
+of the family is a virtual character is itself a virtual character.
 
-Writing `f = f · 1` and pushing `f` inside the inductions through the projection formula
-(`TauCeti.ClassFunction.mul_mem_indVirtualCharacters_of_forall_comp_subtype`) exhibits `f` as a sum
-of virtual characters induced from the family.  By
-`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff` the hypothesis on the family
-is exactly the induction theorem for it. -/
+Writing $`f = f \cdot 1` and pushing {lean}`f` inside the inductions through the projection formula
+({name}`TauCeti.ClassFunction.mul_mem_indVirtualCharacters_of_forall_comp_subtype`) exhibits
+{lean}`f` as a sum of virtual characters induced from the family. By
+{name}`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_iff` the hypothesis on the
+family is exactly the induction theorem for it. -/
 theorem mem_virtualCharacters_of_forall_comp_subtype
     (h1 : (1 : G → k) ∈ ClassFunction.indVirtualCharacters k G P) {f : G → k}
     (hf : f ∈ ClassFunction k G)
@@ -410,11 +423,11 @@ theorem mem_virtualCharacters_of_forall_comp_subtype
   rw [mul_one] at h
   exact ClassFunction.indVirtualCharacters_le_virtualCharacters h
 
-/-- **An induction theorem for a family of subgroups makes restriction to that family detect the
-virtual characters.**  For a class function on `G`, membership in the virtual-character lattice is
-equivalent to membership of all its restrictions to the family.
+/-- *An induction theorem for a family of subgroups makes restriction to that family detect the
+virtual characters.* For a class function on {lean}`G`, membership in the virtual-character lattice
+is equivalent to membership of all its restrictions to the family.
 
-The forward direction `TauCeti.comp_subtype_mem_virtualCharacters` needs no hypothesis on the
+The forward direction {name}`TauCeti.comp_subtype_mem_virtualCharacters` needs no hypothesis on the
 family; the hypothesis is used only for the converse. -/
 theorem mem_virtualCharacters_iff_forall_comp_subtype
     (hP : ClassFunction.indVirtualCharacters k G P = virtualCharacters k G) {f : G → k}
@@ -429,16 +442,17 @@ namespace ClassFunction
 
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] {P : Subgroup G → Prop}
 
-/-- **An induction theorem, one prime at a time and with coefficients in a subring.** Let `A` be a
-subring of `k` admitting an additive map `t : A → ℤ` with `t 1 = 1`; for example `ℤ[ζ]` for a root
-of unity `ζ` in characteristic zero (`PowerBasis.exists_linearMap_apply_one`). The virtual
-characters induced from a family of subgroups exhaust `R(G)` exactly when, for every prime `p`,
-some multiple `m • 1` with `p ∤ m` is an `A`-linear combination of them.
+/-- *An induction theorem, one prime at a time and with coefficients in a subring.* Let {lean}`A` be
+a subring of {lean}`k` admitting an additive map $`t : A \to \mathbb{Z}` with {lean}`t 1 = 1`; for
+example $`\mathbb{Z}[\zeta]` for a root of unity $`\zeta` in characteristic zero
+({name (scope := "TauCeti.RingTheory.PowerBasis")}`PowerBasis.exists_linearMap_apply_one`). The
+virtual characters induced from a family of subgroups exhaust $`R(G)` exactly when, for every prime
+$`p`, some multiple $`m \cdot 1` with $`p \nmid m` is an {lean}`A`-linear combination of them.
 
-This reduces an induction theorem to a separate statement for each prime `p`. In Serre's proof of
+This reduces an induction theorem to a separate statement for each prime $`p`. In Serre's proof of
 Brauer's induction theorem, that statement is supplied, for the elementary subgroups, by the
-`p`-elementary subgroups with coefficients in `ℤ[ζ]`, `ζ` a primitive `|G|`-th root of unity; this
-declaration does not prove it. -/
+$`p`-elementary subgroups with coefficients in $`\mathbb{Z}[\zeta]`, $`\zeta` a primitive $`|G|`-th
+root of unity; this declaration does not prove it. -/
 theorem indVirtualCharacters_eq_virtualCharacters_iff_forall_prime [IsAlgClosed k]
     (A : Subring k) (t : A →+ ℤ) (ht : t 1 = 1) :
     indVirtualCharacters k G P = virtualCharacters k G ↔

@@ -11,77 +11,83 @@ public import TauCeti.RepresentationTheory.Induction.Mackey.Hom
 import TauCeti.RepresentationTheory.Induction.Mackey.IdentityComponent
 
 public import TauCeti.RepresentationTheory.Induction.Mackey.Representative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intertwining-number formula
 
-Let `H` and `K` be subgroups of a finite group `G`.  Frobenius reciprocity moves a pairing of two
-induced class functions down to `H`, and the Mackey decomposition then splits the restriction to
-`H` of the function induced from `K` into a sum over the double cosets `H \ G / K`.  Applying
-Frobenius reciprocity once more, inside `H`, to each summand gives
+Let $`H` and $`K` be subgroups of a finite group $`G`. Frobenius reciprocity moves a pairing of two
+induced class functions down to $`H`, and the Mackey decomposition then splits the restriction to
+$`H` of the function induced from $`K` into a sum over the double cosets $`H \backslash G / K`.
+Applying Frobenius reciprocity once more, inside $`H`, to each summand gives
 
-`⟨Ind_H^G f, Ind_K^G h⟩_G = ∑_{HsK} ⟨{}^s h, f⟩_{H ⊓ sKs⁻¹}`,
+$`\langle \operatorname{Ind}_H^G f, \operatorname{Ind}_K^G h\rangle_G = \sum_{HsK} \langle {}^s h, f\rangle_{H \sqcap sKs^{-1}}`,
 
-where `{}^s h` is the conjugate `y ↦ h (s⁻¹ y s)` of `h` on the Mackey subgroup and `f` is
-restricted to that same subgroup. The corresponding decomposition of intertwining spaces gives
-the **intertwining-number formula**, over every field,
+where $`{}^s h` is the conjugate $`y \mapsto h(s^{-1} y s)` of $`h` on the Mackey subgroup and $`f`
+is restricted to that same subgroup. The corresponding decomposition of intertwining spaces gives
+the *intertwining-number formula*, over every field,
 
-`dim Hom_G(Ind_H^G A, Ind_K^G B) = ∑_{HsK} dim Hom_{H ⊓ sKs⁻¹}(Res A, {}^s B)`,
+$`\dim \operatorname{Hom}_G(\operatorname{Ind}_H^G A, \operatorname{Ind}_K^G B) = \sum_{HsK} \dim \operatorname{Hom}_{H \sqcap sKs^{-1}}(\operatorname{Res} A, {}^s B)`,
 
 the quantitative core of the Mackey irreducibility criterion.
 
-Taking `K = H` and `h = f`, the double coset of `1` is the class of every element of `H`, its
-Mackey subgroup is all of `H`, and its term is the self-pairing `⟨f, f⟩_H`.  Splitting that term
-off is `TauCeti.characterPairing_ind_ind_mackey_erase`, and
-`TauCeti.finrank_hom_indFDRep_mackey_erase` is the same split for dimensions, where the term
-becomes `dim End_H A`: this is the shape in which the Mackey irreducibility criterion reads the
-formula.
+Taking $`K = H` and $`h = f`, the double coset of $`1` is the class of every element of $`H`, its
+Mackey subgroup is all of $`H`, and its term is the self-pairing $`\langle f, f\rangle_H`. Splitting
+that term off is {forward}`TauCeti.characterPairing_ind_ind_mackey_erase`, and
+{forward}`TauCeti.finrank_hom_indFDRep_mackey_erase` is the same split for dimensions, where the
+term becomes $`\dim \operatorname{End}_H A`: this is the shape in which the Mackey irreducibility
+criterion reads the formula.
 
-A term of the sum is read at a representative `s` of its double coset, but does not depend on that
-choice: replacing `s` by `h₁ s h₂` with `h₁ ∈ H` and `h₂ ∈ K` leaves the dimension unchanged
-(`TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`).
+A term of the sum is read at a representative $`s` of its double coset, but does not depend on that
+choice: replacing $`s` by $`h_1 s h_2` with $`h_1 \in H` and $`h_2 \in K` leaves the dimension
+unchanged ({forward}`TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`).
 
 ## Main statements
 
-* `TauCeti.characterPairing_ind_ind_mackey`: the intertwining-number formula for class functions.
-* `TauCeti.finrank_hom_indFDRep_mackey`: the intertwining-number formula as an identity of
+* {forward}`TauCeti.characterPairing_ind_ind_mackey`: the intertwining-number formula for class
+  functions.
+* {forward}`TauCeti.finrank_hom_indFDRep_mackey`: the intertwining-number formula as an identity of
   intertwining-space dimensions.
-* `TauCeti.characterPairing_mackeyClassFunction_of_mem`: the term of a double coset meeting `H`
-  is the self-pairing over `H`.
-* `TauCeti.characterPairing_ind_ind_mackey_erase`: the formula for `K = H`, with the term of the
-  identity double coset split off.
-* `TauCeti.finrank_hom_indFDRep_mackey_erase`: the same split for intertwining-space dimensions,
-  whose identity-coset term is `dim End_H A`.
-* `TauCeti.finrank_hom_res_mackeyToH_one`: the Mackey term at the identity representative has
-  the same dimension as the ordinary intertwining space over `H`.
-* `TauCeti.finrank_hom_res_mackeyToH_of_normal`: for normal `H`, a Mackey term has the same
-  dimension as the ordinary intertwining space from `A` to `{}^s A`.
-* `TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`: a term of the formula does not depend
-  on the representative chosen for its double coset.
+* {forward}`TauCeti.characterPairing_mackeyClassFunction_of_mem`: the term of a double coset meeting
+  $`H` is the self-pairing over $`H`.
+* {forward}`TauCeti.characterPairing_ind_ind_mackey_erase`: the formula for $`K = H`, with the term
+  of the identity double coset split off.
+* {forward}`TauCeti.finrank_hom_indFDRep_mackey_erase`: the same split for intertwining-space
+  dimensions, whose identity-coset term is $`\dim \operatorname{End}_H A`.
+* {forward}`TauCeti.finrank_hom_res_mackeyToH_one`: the Mackey term at the identity representative
+  has the same dimension as the ordinary intertwining space over $`H`.
+* {forward}`TauCeti.finrank_hom_res_mackeyToH_of_normal`: for normal $`H`, a Mackey term has the
+  same dimension as the ordinary intertwining space from $`A` to $`{}^s A`.
+* {forward}`TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`: a term of the formula does not
+  depend on the representative chosen for its double coset.
 
 ## Implementation notes
 
 The formula is proved for class functions first and specialized to characters, exactly as
-`TauCeti.frobenius_reciprocity_classFunction` is: no representation is involved in the class
+{name}`TauCeti.frobenius_reciprocity_classFunction` is: no representation is involved in the class
 function form, so it also covers class functions that are not characters.
 
-The character pairing produces an identity in `k` of the *casts* of the dimensions, with
-`Hom_G(Ind_K^G B, Ind_H^G A)` on the left. The natural-number formula instead uses
-`FDRep.indHomMackeyLinearEquiv`, preserving the direction of Hom on both sides, and holds over
-every field, including when `|G|` vanishes in `k`. Its self-intertwining specialization therefore
-supplies the dimension formula for the Mackey irreducibility criterion in every characteristic.
-The invariance of a single term under a change of representative is also proved by transporting
-the intertwining space itself, and holds over any field.
+The character pairing produces an identity in $`k` of the _casts_ of the dimensions, with
+$`\operatorname{Hom}_G(\operatorname{Ind}_K^G B, \operatorname{Ind}_H^G A)` on the left. The
+natural-number formula instead uses {name}`FDRep.indHomMackeyLinearEquiv`, preserving the direction
+of Hom on both sides, and holds over every field, including when $`|G|` vanishes in $`k`. Its
+self-intertwining specialization therefore supplies the dimension formula for the Mackey
+irreducibility criterion in every characteristic. The invariance of a single term under a change of
+representative is also proved by transporting the intertwining space itself, and holds over any
+field.
 
-The right-hand argument of each intertwining space is the representation `TauCeti.mackeySummand`
-is induced from, written the way `TauCeti.mackeySummand` writes it: the restriction of `B` along
-`TauCeti.mackeyToH`, which is the conjugate `{}^s B` restricted to the Mackey subgroup
-(`TauCeti.mackeySummand_eq_indFDRep_res_conjFDRep` unfolds it into those two steps).
+The right-hand argument of each intertwining space is the representation
+{name}`TauCeti.mackeySummand` is induced from, written the way {name}`TauCeti.mackeySummand` writes
+it: the restriction of $`B` along {name}`TauCeti.mackeyToH`, which is the conjugate $`{}^s B`
+restricted to the Mackey subgroup ({name}`TauCeti.mackeySummand_eq_indFDRep_res_conjFDRep` unfolds
+it into those two steps).
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Chapter 7.3, Proposition 22.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 5.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Chapter 7.3, Proposition 22.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 5.
 -/
 
 public section
@@ -97,10 +103,10 @@ section ClassFunctions
 variable {k : Type u} {G : Type v} [Field k] [Group G] {H K : Subgroup G}
 
 open scoped Classical in
-/-- **The intertwining-number formula for class functions.**  The pairing over `G` of a class
-function induced from `H` with one induced from `K` is the sum, over the double cosets
-`H \ G / K`, of the pairings over the Mackey subgroup `H ⊓ sKs⁻¹` of the conjugate `{}^s h` with
-the restriction of `f`. -/
+/-- *The intertwining-number formula for class functions.* The pairing over {lean}`G` of a class
+function induced from {lean}`H` with one induced from {lean}`K` is the sum, over the double cosets
+$`H \backslash G / K`, of the pairings over the Mackey subgroup $`H \sqcap sKs^{-1}` of the
+conjugate $`{}^s h` with the restriction of {lean}`f`. -/
 theorem characterPairing_ind_ind_mackey [Fintype G] (hG : IsUnit (Nat.card G : k))
     (f : ClassFunction k H) (h : ClassFunction k K) :
     ClassFunction.characterPairing (Subgroup.indClassFunction H f) (Subgroup.indClassFunction K h) =
@@ -142,12 +148,13 @@ section IdentityCoset
 variable {k : Type u} {G : Type v} [Field k] [Group G] {H : Subgroup G}
 
 open scoped Classical in
-/-- **The term of a double coset that meets `H`.**  When the chosen representative lies in `H`, the
-Mackey subgroup is all of `H`, conjugating by the representative does not change a class function,
-and the term of `TauCeti.characterPairing_ind_ind_mackey` is the self-pairing `⟨f, f⟩_H`.
+/-- *The term of a double coset that meets {lean}`H`.* When the chosen representative lies in
+{lean}`H`, the Mackey subgroup is all of {lean}`H`, conjugating by the representative does not
+change a class function, and the term of {name}`TauCeti.characterPairing_ind_ind_mackey` is the
+self-pairing $`\langle f, f\rangle_H`.
 
-For `K = H` this is the term of the identity double coset, the one that
-`TauCeti.characterPairing_ind_ind_mackey_erase` splits off. -/
+For $`K = H` this is the term of the identity double coset, the one that
+{forward}`TauCeti.characterPairing_ind_ind_mackey_erase` splits off. -/
 theorem characterPairing_mackeyClassFunction_of_mem [Fintype H] {s : G} (hs : s ∈ H)
     (f : ClassFunction k H) :
     ClassFunction.characterPairing (mackeyClassFunction s H H f)
@@ -173,19 +180,19 @@ theorem characterPairing_mackeyClassFunction_of_mem [Fintype H] {s : G} (hs : s 
   rfl
 
 open scoped Classical in
-/-- **The intertwining-number formula with the identity double coset split off.**  Inducing one
-class function `f` from `H` to `G`, the self-pairing of the result is `⟨f, f⟩_H` plus the Mackey
-terms of the remaining double cosets.
+/-- *The intertwining-number formula with the identity double coset split off.* Inducing one class
+function {lean}`f` from {lean}`H` to {lean}`G`, the self-pairing of the result is
+$`\langle f, f\rangle_H` plus the Mackey terms of the remaining double cosets.
 
 For the character of an irreducible representation over an algebraically closed field the first
-summand is `1` (`TauCeti.ClassFunction.characterPairing_ofFDRep_self`), so the self-pairing of
-`Ind_H^G f` is `1` exactly when the remaining terms *sum* to zero.  That the terms then vanish
-one by one is a separate matter: `TauCeti.finrank_hom_indFDRep_mackey_erase` gives a formula
-of natural-number dimensions over every field, where a zero sum forces every summand to vanish.
-The character-pairing identity below separately assumes that the group order is invertible in
-`k`; in positive characteristic, vanishing of the sum of dimension casts alone does not imply
-vanishing of the dimensions. The natural-number formula underlies the Mackey irreducibility
-criterion. -/
+summand is $`1` ({name}`TauCeti.ClassFunction.characterPairing_ofFDRep_self`), so the self-pairing
+of $`\operatorname{Ind}_H^G f` is $`1` exactly when the remaining terms _sum_ to zero. That the
+terms then vanish one by one is a separate matter:
+{forward}`TauCeti.finrank_hom_indFDRep_mackey_erase` gives a formula of natural-number dimensions
+over every field, where a zero sum forces every summand to vanish. The character-pairing identity
+below separately assumes that the group order is invertible in {lean}`k`; in positive
+characteristic, vanishing of the sum of dimension casts alone does not imply vanishing of the
+dimensions. The natural-number formula underlies the Mackey irreducibility criterion. -/
 theorem characterPairing_ind_ind_mackey_erase [Fintype G] (hG : IsUnit (Nat.card G : k))
     (f : ClassFunction k H) :
     ClassFunction.characterPairing (Subgroup.indClassFunction H f) (Subgroup.indClassFunction H f) =
@@ -206,8 +213,8 @@ section Representations
 variable {k G : Type u} [Field k] [Group G] {H K : Subgroup G}
 
 /-- The class function of the source of the Mackey summand -- the representation
-`TauCeti.mackeySummand` is induced from, namely the conjugate `{}^s A` restricted to the Mackey
-subgroup -- is the conjugated class function `TauCeti.mackeyClassFunction`. -/
+{name}`TauCeti.mackeySummand` is induced from, namely the conjugate $`{}^s A` restricted to the
+Mackey subgroup -- is the conjugated class function {name}`TauCeti.mackeyClassFunction`. -/
 @[simp]
 theorem ofFDRep_res_mackeyToH (s : G) (H K : Subgroup G) (A : FDRep k H) :
     ClassFunction.ofFDRep ((Action.res (FGModuleCat k) (mackeyToH s H K)).obj A) =
@@ -217,12 +224,15 @@ theorem ofFDRep_res_mackeyToH (s : G) (H K : Subgroup G) (A : FDRep k H) :
       ClassFunction.ofFDRep_apply, character_res_mackeyToH, mackeyClassFun_apply]
 
 open scoped Classical in
-/-- **The intertwining-number formula**, as an identity in `k` of the casts of the dimensions of
-the intertwining spaces: the dimension of `Hom_G(Ind_K^G B, Ind_H^G A)` is the sum, over the double
-cosets `H \ G / K`, of the dimensions of `Hom_{H ⊓ sKs⁻¹}(Res A, {}^s B)`.
+/-- *The intertwining-number formula*, as an identity in {lean}`k` of the casts of the dimensions of
+the intertwining spaces: the dimension of
+$`\operatorname{Hom}_G(\operatorname{Ind}_K^G B, \operatorname{Ind}_H^G A)` is the sum, over the
+double cosets $`H \backslash G / K`, of the dimensions of
+$`\operatorname{Hom}_{H \sqcap sKs^{-1}}(\operatorname{Res} A, {}^s B)`.
 
-The characteristic-free natural-number formula
-`TauCeti.finrank_hom_indFDRep_mackey` instead uses `Hom_G(Ind_H^G A, Ind_K^G B)` on the left. -/
+The characteristic-free natural-number formula {forward}`TauCeti.finrank_hom_indFDRep_mackey`
+instead uses $`\operatorname{Hom}_G(\operatorname{Ind}_H^G A, \operatorname{Ind}_K^G B)` on the
+left. -/
 theorem natCast_finrank_hom_indFDRep_mackey [Finite G] (hG : IsUnit (Nat.card G : k))
     (A : FDRep k H) (B : FDRep k K) :
     (Module.finrank k (indFDRep B ⟶ indFDRep A) : k) =
@@ -243,11 +253,12 @@ theorem natCast_finrank_hom_indFDRep_mackey [Finite G] (hG : IsUnit (Nat.card G 
     ClassFunction.characterPairing_ofFDRep_eq_finrank]
 
 open scoped Classical in
-/-- **The intertwining-number formula**, over every field:
-`dim Hom_G(Ind_H^G A, Ind_K^G B) = ∑_{HsK} dim Hom_{H ⊓ sKs⁻¹}(Res A, {}^s B)`.
+/-- *The intertwining-number formula*, over every field:
+$`\dim \operatorname{Hom}_G(\operatorname{Ind}_H^G A, \operatorname{Ind}_K^G B) = \sum_{HsK} \dim \operatorname{Hom}_{H \sqcap sKs^{-1}}(\operatorname{Res} A, {}^s B)`.
 
-Applied with `K = H` and `B = A`, the identity double coset contributes `dim End_H A`, and the
-formula is the quantitative core of the Mackey irreducibility criterion. -/
+Applied with $`K = H` and $`B = A`, the identity double coset contributes
+$`\dim \operatorname{End}_H A`, and the formula is the quantitative core of the Mackey
+irreducibility criterion. -/
 theorem finrank_hom_indFDRep_mackey [Finite G] (A : FDRep k H) (B : FDRep k K) :
     Module.finrank k (indFDRep A ⟶ indFDRep B) =
       letI := Fintype.ofFinite (DoubleCoset.Quotient (H : Set G) (K : Set G))
@@ -267,7 +278,7 @@ theorem finrank_hom_res_mackeyToH_one (A B : FDRep k H) :
   exact (FDRep.mackeyHomSelfLinearEquiv (s := (1 : G)) (one_mem H) A B).finrank_eq
 
 /-- For a normal subgroup, the dimension of a Mackey intertwining space equals the dimension of
-the ordinary intertwining space from `A` to its conjugate `{}^s A`. -/
+the ordinary intertwining space from {lean}`A` to its conjugate $`{}^s A`. -/
 theorem finrank_hom_res_mackeyToH_of_normal [H.Normal] (A : FDRep k H) (s : G) :
     Module.finrank k (Subgroup.resFDRep ((mackeySubgroup s H H).subgroupOf H) A ⟶
         (Action.res (FGModuleCat k) (mackeyToH s H H)).obj A) =
@@ -295,12 +306,13 @@ theorem finrank_hom_res_mackeyToH_of_normal [H.Normal] (A : FDRep k H) (s : G) :
   exact e.toMonoidHom.finrank_hom_actionRes_of_surjective e.surjective A (conjNormalFDRep s A)
 
 open CategoryTheory in
-/-- **The Mackey term depends only on the double coset**, as a dimension: the intertwining space
-`Hom_{H ⊓ sKs⁻¹}(Res A, {}^s B)` has the same dimension at `s` and at `h₁ s h₂` for `h₁ ∈ H` and
-`h₂ ∈ K`, which is exactly the change of representative of the double coset `HsK`.
+/-- *The Mackey term depends only on the double coset*, as a dimension: the intertwining space
+$`\operatorname{Hom}_{H \sqcap sKs^{-1}}(\operatorname{Res} A, {}^s B)` has the same dimension at
+{lean}`s` and at $`h_1 s h_2` for $`h_1 \in H` and $`h_2 \in K`, which is exactly the change of
+representative of the double coset $`HsK`.
 
-Nothing is assumed of `k` beyond being a field: the two intertwining spaces are carried into one
-another by the action of `h₁` on `A` and of `h₂` on `B`. -/
+Nothing is assumed of {lean}`k` beyond being a field: the two intertwining spaces are carried into
+one another by the action of {lean}`h₁` on {lean}`A` and of {lean}`h₂` on {lean}`B`. -/
 theorem finrank_hom_res_mackeyToH_mul_left_mul_right (A : FDRep k H) (B : FDRep k K) {h₁ h₂ : G}
     (hh₁ : h₁ ∈ H) (hh₂ : h₂ ∈ K) (s : G) :
     Module.finrank k (Subgroup.resFDRep ((mackeySubgroup (h₁ * s * h₂) K H).subgroupOf H) A ⟶
@@ -310,13 +322,14 @@ theorem finrank_hom_res_mackeyToH_mul_left_mul_right (A : FDRep k H) (B : FDRep 
   exact (Action.mackeyHomCongr k A B hh₁ hh₂ s).finrank_eq
 
 open scoped Classical in
-/-- **The intertwining-number formula for a single induced representation**, over every field
+/-- *The intertwining-number formula for a single induced representation*, over every field
 and with the identity double coset split off:
 
-`dim End_G(Ind_H^G A) = dim End_H A + ∑_{HsH ≠ H} dim Hom_{H ⊓ sHs⁻¹}(Res A, {}^s A)`.
+$`\dim \operatorname{End}_G(\operatorname{Ind}_H^G A) = \dim \operatorname{End}_H A + \sum_{HsH \ne H} \dim \operatorname{Hom}_{H \sqcap sHs^{-1}}(\operatorname{Res} A, {}^s A)`.
 
-All the summands are natural numbers, so `Ind_H^G A` has a one-dimensional endomorphism algebra
-exactly when `A` does and every non-identity double coset contributes nothing. -/
+All the summands are natural numbers, so $`\operatorname{Ind}_H^G A` has a one-dimensional
+endomorphism algebra exactly when {lean}`A` does and every non-identity double coset contributes
+nothing. -/
 theorem finrank_hom_indFDRep_mackey_erase [Finite G] (A : FDRep k H) :
     Module.finrank k (indFDRep A ⟶ indFDRep A) =
       Module.finrank k (A ⟶ A) +

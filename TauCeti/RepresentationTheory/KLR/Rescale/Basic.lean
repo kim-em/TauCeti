@@ -6,39 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.KLR.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the generators of a quiver Hecke algebra
 
-Let `μ i` (`i ∈ I`) and `κ i j` (`i ≠ j`) be units of `k`, and let `P' = P.rescale μ κ`, so that
-`Q' i j (μ i * u, μ j * v) = κ i j * κ j i * Q i j (u, v)` for distinct colours
-(`TauCeti.KLR.Parameters.mvPolynomialRescale_Q_rescale`). Then
-`TauCeti.KLR.QuiverHeckeAlgebra.rescaleAlgEquiv` is the isomorphism
-`QuiverHeckeAlgebra P' n ≃ₐ[k] QuiverHeckeAlgebra P n` which fixes every sequence idempotent and
-sends
+Let $`\mu i` ($`i \in I`) and $`\kappa i j` ($`i \ne j`) be units of $`k`, and let
+$`P' = \operatorname{rescale}(P, \mu, \kappa)`, so that
+$`Q'(i, j, (\mu(i) \cdot u, \mu(j) \cdot v)) = \kappa(i, j) \cdot \kappa(j, i) \cdot Q(i, j, (u, v))`
+for distinct colours ({name}`TauCeti.KLR.Parameters.mvPolynomialRescale_Q_rescale`). Then
+{forward}`TauCeti.KLR.QuiverHeckeAlgebra.rescaleAlgEquiv` is the isomorphism of $`k`-algebras from
+$`\operatorname{QuiverHeckeAlgebra}(P', n)` to $`\operatorname{QuiverHeckeAlgebra}(P, n)` which
+fixes every sequence idempotent and sends
 
-* `y_r e(i)` to `μ (i r) • y_r e(i)`;
-* `ψ_r e(i)` to `κ (i r) (i (r+1)) • ψ_r e(i)` when `i r ≠ i (r+1)`, and to
-  `(μ (i r))⁻¹ • ψ_r e(i)` when `i r = i (r+1)`.
+* $`y_r e(i)` to $`\mu(i(r)) \cdot y_r e(i)`;
+* $`\psi_r e(i)` to $`\kappa(i(r), i(r+1)) \cdot \psi_r e(i)` when $`i r \ne i (r+1)`, and to
+  $`(\mu (i r))^{-1} \cdot \psi_r e(i)` when $`i(r) = i(r+1)`.
 
-The scalar on a crossing is `TauCeti.KLR.crossingScale μ κ`. The inverse dot scale on
+The scalar on a crossing is {name}`TauCeti.KLR.crossingScale` of μ and κ. The inverse dot scale on
 equal-colour crossings is forced by the dot–crossing relation
-`ψ_r y_(r+1) e(i) = (y_r ψ_r + 1) e(i)`. The braid defect acquires an extra inverse dot scale
-of the outside colour (`TauCeti.KLR.Parameters.mvPolynomialRescale_braidPolynomial_rescale`),
+$`\psi_r y_{r+1} e(i) = (y_r \psi_r + 1) e(i)`. The braid defect acquires an extra inverse dot scale
+of the outside colour ({name}`TauCeti.KLR.Parameters.mvPolynomialRescale_braidPolynomial_rescale`),
 which matches the product of the three crossing scales of a braid. The direction matters: the
-formula is a homomorphism from the algebra of the rescaled parameters `P'` to the algebra of `P`.
+formula is a homomorphism from the algebra of the rescaled parameters $`P'` to the algebra of $`P`.
 
-The construction works over every commutative ring and for all parameters, homogeneous or not.
-In particular (`μ = 1`), multiplying each `Q i j` by a unit `κ i j * κ j i` (which scales its
-variable swap `Q j i` by the same unit) does not change the quiver Hecke algebra up to
-isomorphism. Rescalings compose
-(`TauCeti.KLR.QuiverHeckeAlgebra.rescaleAlgHom_comp`), and the inverse of a rescaling is the
-rescaling by the inverse units.
+The construction works over every commutative ring and for all parameters, homogeneous or not. In
+particular ($`\mu = 1`), multiplying each $`Q(i, j)` by a unit $`\kappa(i, j) \cdot \kappa(j, i)`
+(which scales its variable swap $`Q(j, i)` by the same unit) does not change the quiver Hecke
+algebra up to isomorphism. Rescalings compose
+({forward}`TauCeti.KLR.QuiverHeckeAlgebra.rescaleAlgHom_comp`), and the inverse of a rescaling is
+the rescaling by the inverse units.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §§1–2.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §§1–2.
 -/
 
 public section
@@ -55,9 +59,9 @@ section CrossingScale
 
 variable [DecidableEq I] (μ : I → kˣ) (κ : ∀ i j : I, i ≠ j → kˣ)
 
-/-- The scale of a crossing of a strand of colour `i` with a strand of colour `j` under the
-rescaling by dot scales `μ` and crossing scales `κ`: `κ i j` for distinct colours and `(μ i)⁻¹`
-for equal colours. -/
+/-- The scale of a crossing of a strand of colour {lean}`i` with a strand of colour {lean}`j` under
+the rescaling by dot scales {lean}`μ` and crossing scales {lean}`κ`: {lean}`κ i j` for distinct
+colours and {lean}`(μ i)⁻¹` for equal colours. -/
 def crossingScale (i j : I) : kˣ :=
   if h : i = j then (μ i)⁻¹ else κ i j h
 
@@ -100,11 +104,12 @@ section Images
 
 variable (μ : I → kˣ) (κ : ∀ i j : I, i ≠ j → kˣ)
 
-/-- The image `∑ᵢ μ(i r) y_r e(i)` of a dot under rescaling. -/
+/-- The image $`\sum_i \mu(i(r)) y_r e(i)` of a dot under rescaling. -/
 private def rescaledY (r : Fin n) : QuiverHeckeAlgebra P n :=
   y r * diagonal fun i => (μ (i r) : k)
 
-/-- The image `∑ᵢ c(i) ψ_r e(i)` of a crossing under rescaling, with `c` the crossing scale. -/
+/-- The image $`\sum_i c(i) \psi_r e(i)` of a crossing under rescaling, with $`c` the crossing
+scale. -/
 private def rescaledPsi (r : Fin (n - 1)) : QuiverHeckeAlgebra P n :=
   psi r * diagonal fun i =>
     (crossingScale μ κ (i ⟨r, by omega⟩) (i ⟨r + 1, by omega⟩) : k)
@@ -254,8 +259,9 @@ section Rescale
 variable (μ : I → kˣ) (κ : ∀ i j : I, i ≠ j → kˣ)
 
 /-- The rescaling homomorphism from the quiver Hecke algebra of the rescaled parameters
-`P' = P.rescale μ κ` to that of `P`. It fixes the sequence idempotents, sends `y_r e(i)` to
-`μ (i r) • y_r e(i)` and `ψ_r e(i)` to `crossingScale μ κ (i r) (i (r+1)) • ψ_r e(i)`. -/
+{lean}`P' = P.rescale μ κ` to that of {lean}`P`. It fixes the sequence idempotents, sends
+$`y_r e(i)` to $`\mu(i(r)) \cdot y_r e(i)` and $`\psi_r e(i)` to
+$`\operatorname{crossingScale}(\mu, \kappa, i(r), i(r+1)) \cdot \psi_r e(i)`. -/
 def rescaleAlgHom (hP : P.rescale μ κ = P') :
     QuiverHeckeAlgebra P' n →ₐ[k] QuiverHeckeAlgebra P n :=
   lift e (rescaledY μ) (rescaledPsi μ κ) (by subst hP; exact relations_rescale μ κ)
@@ -266,34 +272,34 @@ variable {μ κ} (hP : P.rescale μ κ = P')
 theorem rescaleAlgHom_e (i : Fin n → I) : rescaleAlgHom μ κ hP (e i) = e i :=
   lift_e _ i
 
-/-- Rescaling sends the dot `y_r` to `∑ᵢ μ(i r) y_r e(i)`. -/
+/-- Rescaling sends the dot $`y_r` to $`\sum_i \mu(i(r)) y_r e(i)`. -/
 theorem rescaleAlgHom_y (r : Fin n) :
     rescaleAlgHom μ κ hP (y r) = ∑ i, (μ (i r) : k) • (y r * e i) :=
   (lift_y _ r).trans (rescaledY_eq_sum μ r)
 
-/-- Rescaling sends the crossing `ψ_r` to `∑ᵢ c(i) ψ_r e(i)`, with `c` the crossing scale of the
-colours `i r` and `i (r+1)`. -/
+/-- Rescaling sends the crossing $`\psi_r` to $`\sum_i c(i) \psi_r e(i)`, with $`c` the crossing
+scale of the colours $`i(r)` and $`i(r+1)`. -/
 theorem rescaleAlgHom_psi (r : Fin (n - 1)) :
     rescaleAlgHom μ κ hP (psi r) =
       ∑ i, (crossingScale μ κ (i ⟨r, by omega⟩) (i ⟨r + 1, by omega⟩) : k) • (psi r * e i) :=
   (lift_psi _ r).trans (rescaledPsi_eq_sum μ κ r)
 
-/-- Rescaling multiplies the dot `y_r e(i)` by the dot scale of the colour `i r`. -/
+/-- Rescaling multiplies the dot $`y_r e(i)` by the dot scale of the colour {lean}`i r`. -/
 @[simp]
 theorem rescaleAlgHom_y_mul_e (r : Fin n) (i : Fin n → I) :
     rescaleAlgHom μ κ hP (y r * e i) = (μ (i r) : k) • (y r * e i) := by
   rw [map_mul, rescaleAlgHom, lift_y, lift_e, rescaledY_mul_e]
 
-/-- Rescaling multiplies the crossing `ψ_r e(i)` by the crossing scale of the colours
-`i r` and `i (r+1)`. -/
+/-- Rescaling multiplies the crossing $`\psi_r e(i)` by the crossing scale of the colours
+$`i(r)` and $`i(r+1)`. -/
 @[simp]
 theorem rescaleAlgHom_psi_mul_e (r : Fin (n - 1)) (i : Fin n → I) :
     rescaleAlgHom μ κ hP (psi r * e i) =
       (crossingScale μ κ (i ⟨r, by omega⟩) (i ⟨r + 1, by omega⟩) : k) • (psi r * e i) := by
   rw [map_mul, rescaleAlgHom, lift_psi, lift_e, rescaledPsi_mul_e]
 
-/-- Rescaling multiplies a power of the dot `y_r` on `e(i)` by the corresponding power of the
-dot scale of the colour `i r`. -/
+/-- Rescaling multiplies a power of the dot $`y_r` on $`e(i)` by the corresponding power of the
+dot scale of the colour {lean}`i r`. -/
 @[simp]
 theorem rescaleAlgHom_y_pow_mul_e (r : Fin n) (m : ℕ) (i : Fin n → I) :
     rescaleAlgHom μ κ hP (y r ^ m * e i) = (μ (i r) : k) ^ m • (y r ^ m * e i) := by
@@ -323,8 +329,8 @@ theorem rescaleAlgHom_comp {P'' : Parameters A k} (μ' : I → kˣ) (κ' : ∀ i
   · simp [rescaleAlgHom_y, map_sum, smul_smul, mul_comm]
   · simp [rescaleAlgHom_psi, map_sum, smul_smul, mul_comm, ← crossingScale_mul]
 
-/-- The rescaling isomorphism `R(P') ≃ₐ[k] R(P)` for `P' = P.rescale μ κ`, with inverse the
-rescaling by the inverse units. -/
+/-- The rescaling isomorphism of $`k`-algebras from $`R(P')` to $`R(P)` for
+{lean}`P' = P.rescale μ κ`, with inverse the rescaling by the inverse units. -/
 def rescaleAlgEquiv : QuiverHeckeAlgebra P' n ≃ₐ[k] QuiverHeckeAlgebra P n :=
   AlgEquiv.ofAlgHom (rescaleAlgHom μ κ hP)
     (rescaleAlgHom (fun i => (μ i)⁻¹) (fun i j h => (κ i j h)⁻¹)

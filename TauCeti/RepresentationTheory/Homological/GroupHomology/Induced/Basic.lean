@@ -10,33 +10,39 @@ public import TauCeti.RepresentationTheory.Induction.TrivialSubgroup
 public import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
 import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 import Mathlib.RepresentationTheory.Homological.GroupHomology.Shapiro
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of modules induced from the trivial subgroup
 
-By Shapiro's lemma, the representation `Ind_⊥^G X` induced from the trivial subgroup has vanishing
-homology in positive degrees, and so does its restriction to any subgroup `S`, since that
-restriction is again induced from the trivial subgroup (`Rep.resIndBotIso`). For a normal
-subgroup `S`, the `S`-coinvariants of `Ind_⊥^G X` have vanishing homology over `G ⧸ S` in positive
-degrees, since they are induced from the trivial subgroup of `G ⧸ S`
-(`Rep.quotientToCoinvariantsIndBotIso`).
+By Shapiro's lemma, the representation $`\operatorname{Ind}_{\bot}^{G} X` induced from the trivial
+subgroup has vanishing homology in positive degrees, and so does its restriction to any subgroup
+$`S`, since that restriction is again induced from the trivial subgroup ({name}`Rep.resIndBotIso`).
+For a normal subgroup $`S`, the $`S`-coinvariants of $`\operatorname{Ind}_{\bot}^{G} X` have
+vanishing homology over $`G / S` in positive degrees, since they are induced from the trivial
+subgroup of $`G / S` ({name}`Rep.quotientToCoinvariantsIndBotIso`).
 
-The statements follow `ClassFieldTheory/Cohomology/IndCoind/TrivialCohomology.lean` in
-`kbuzzard/ClassFieldTheory`, commit `ccc3323c6750abca25b49b35106f54eb3a398509`.
+The statements follow
+[ClassFieldTheory/Cohomology/IndCoind/TrivialCohomology.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/IndCoind/TrivialCohomology.lean)
+in [kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), commit
+[ccc3323c](https://github.com/kbuzzard/ClassFieldTheory/commit/ccc3323c6750abca25b49b35106f54eb3a398509).
 
 ## Main statements
 
-* `groupHomology.isZero_indBot_succ`: `Hₙ₊₁(G, Ind_⊥^G X) = 0`.
-* `groupHomology.isZero_res_indBot_succ`: `Hₙ₊₁(S, Ind_⊥^G X) = 0` for every subgroup `S ≤ G`.
-* `TauCeti.groupHomology.isZero_res_leftRegular_succ`: `Hₙ₊₁(S, k[G]) = 0`
+* {forward}`groupHomology.isZero_indBot_succ`: $`H_{n+1}(G, \operatorname{Ind}_{\bot}^{G} X) = 0`.
+* {forward}`groupHomology.isZero_res_indBot_succ`:
+  $`H_{n+1}(S, \operatorname{Ind}_{\bot}^{G} X) = 0` for every subgroup $`S \le G`.
+* {forward}`TauCeti.groupHomology.isZero_res_leftRegular_succ`: $`H_{n+1}(S, k[G]) = 0`
   for every subgroup.
-* `TauCeti.groupHomology.isZero_quotientToCoinvariants_indBot_succ`:
-  `Hₙ₊₁(G ⧸ S, (Ind_⊥^G X)_S) = 0` for every normal subgroup `S`.
+* {forward}`TauCeti.groupHomology.isZero_quotientToCoinvariants_indBot_succ`:
+  $`H_{n+1}(G / S, (\operatorname{Ind}_{\bot}^{G} X)_S) = 0` for every normal subgroup $`S`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §6.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 6.3.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §6.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 6.3.
 -/
 
 public section
@@ -50,7 +56,9 @@ namespace groupHomology
 variable {k G : Type u} [CommRing k] [Group G]
 
 /-- Positive-degree homology of a representation induced from the trivial subgroup vanishes (Weibel
-6.3.3). Unlike the Tate analogue `TauCeti.TateCohomology.isZero_indBot`, no finiteness is needed. -/
+6.3.3). Unlike the Tate analogue
+{name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced")}`TauCeti.TateCohomology.isZero_indBot`,
+no finiteness is needed. -/
 theorem isZero_indBot_succ (X : Type u) [AddCommGroup X] [Module k X] (n : ℕ) :
     Limits.IsZero (groupHomology (indBot k G X) (n + 1)) := by
   classical
@@ -59,8 +67,9 @@ theorem isZero_indBot_succ (X : Type u) [AddCommGroup X] [Module k X] (n : ℕ) 
   exact (isZero_groupHomology_succ_of_subsingleton _ n).of_iso (indIso _ _ _)
 
 /-- Positive-degree homology of the restriction to a subgroup of a representation induced from the
-trivial subgroup vanishes. Unlike the Tate analogue `TauCeti.TateCohomology.isZero_res_indBot`, no
-finiteness is needed. -/
+trivial subgroup vanishes. Unlike the Tate analogue
+{name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced")}`TauCeti.TateCohomology.isZero_res_indBot`,
+no finiteness is needed. -/
 theorem isZero_res_indBot_succ (S : Subgroup G) (X : Type u) [AddCommGroup X] [Module k X] (n : ℕ) :
     Limits.IsZero (groupHomology (res S.subtype (indBot k G X)) (n + 1)) :=
   (isZero_indBot_succ (G := S) (G ⧸ S →₀ X) n).of_iso
@@ -79,8 +88,8 @@ theorem isZero_res_leftRegular_succ {k G : Type u} [CommRing k] [Group G]
     ((_root_.groupHomology.functor k S (n + 1)).mapIso
       ((resFunctor S.subtype).mapIso indBotIsoLeftRegular.symm))
 
-/-- The `S`-coinvariants of `Ind_⊥^G X` have no homology over `G ⧸ S` in positive degrees: they
-are induced from the trivial subgroup of `G ⧸ S`. -/
+/-- The {lean}`S`-coinvariants of $`\operatorname{Ind}_{\bot}^{G} X` have no homology over $`G / S`
+in positive degrees: they are induced from the trivial subgroup of $`G / S`. -/
 theorem isZero_quotientToCoinvariants_indBot_succ {k G : Type u} [CommRing k] [Group G]
     (S : Subgroup G) [S.Normal] (X : Type u) [AddCommGroup X] [Module k X] (n : ℕ) :
     Limits.IsZero (groupHomology ((indBot k G X).quotientToCoinvariants S) (n + 1)) :=

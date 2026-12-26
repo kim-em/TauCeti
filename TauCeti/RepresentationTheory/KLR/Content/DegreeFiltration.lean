@@ -9,23 +9,25 @@ public import TauCeti.RepresentationTheory.KLR.Content.Grading
 public import TauCeti.RepresentationTheory.KLR.Content.Spanning
 public import TauCeti.RepresentationTheory.KLR.DegreeFiltration.Spanning
 
+set_option doc.verso true
+
 /-!
 # Degree straightening in fixed-content quiver Hecke algebras
 
-The degree filtration on a content block `R(ν)` is induced from the coloured degree
-filtration on `Rₙ`. Compression is surjective in every filtration degree. For filtered
-parameters and every choice of reduced expressions, its stage of degree `d` is spanned
-by the normal forms `ψ_w y^a e(i)` of content `ν` and degree at most `d`.
-This supplies the filtered spanning statement for the degree associated graded of `R(ν)`.
+The degree filtration on a content block $`R(\nu)` is induced from the coloured degree
+filtration on $`R_n`. Compression is surjective in every filtration degree. For filtered
+parameters and every choice of reduced expressions, its stage of degree $`d` is spanned
+by the normal forms $`\psi_w y^a e(i)` of content $`\nu` and degree at most $`d`.
+This supplies the filtered spanning statement for the degree associated graded of $`R(\nu)`.
 
 For homogeneous parameters, filtration membership is equivalent to the vanishing of the
 homogeneous components above the bound, and the filtration is separated. All constructions
 include zero coefficient rings, zero strands and contents of the wrong height. For arbitrary
-colour sets they apply to the finite-support corner defining `ContentQuiverHeckeAlgebra`.
+colour sets they apply to the finite-support corner defining {forward}`ContentQuiverHeckeAlgebra`.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2, for the filtered
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2, for the filtered
   presentation and the reduced-crossing normal forms.
 -/
 
@@ -40,7 +42,7 @@ namespace TauCeti.KLR.QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} {P : Parameters A k} {n : ℕ}
 
-/-- The degree filtration on the fixed-content algebra `R(ν)`, induced from `Rₙ`. -/
+/-- The degree filtration on the fixed-content algebra $`R(\nu)`, induced from $`R_n`. -/
 def contentDegreeFiltration (ν : I →₀ ℕ) (d : ℤ) :
     Submodule k (isIdempotentElem_contentIdempotent (P := P) (n := n) ν).Corner :=
   (isIdempotentElem_contentIdempotent ν).grading (degreeFiltration P n) d
@@ -114,8 +116,9 @@ theorem contentNormalForm_mem_contentDegreeFiltration (ν : I →₀ ℕ)
   exact gradedPiece_le_degreeFiltration P n _
     (psi_prod_mul_monomial_mul_e_mem_gradedPiece P τ a i.val)
 
-/-- **Fixed-content degree straightening.** For filtered parameters, the stage of degree `d`
-is spanned by the reduced normal forms of content `ν` whose coloured degree is at most `d`. -/
+/-- *Fixed-content degree straightening.* For filtered parameters, the stage of degree {lean}`d` is
+spanned by the reduced normal forms of content {lean}`ν` whose coloured degree is at most {lean}`d`.
+-/
 theorem contentDegreeFiltration_eq_span (hP : P.IsFiltered) (ν : I →₀ ℕ)
     (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))
     (hω : ∀ w, (permCoxeterSystem n).IsReduced (ω w))
@@ -154,8 +157,8 @@ theorem contentDegreeFiltration_eq_span (hP : P.IsFiltered) (ν : I →₀ ℕ)
     have h := contentNormalForm_mem_contentDegreeFiltration (P := P) ν (ω w) a i
     rwa [A.wordDegree_eq_permutationDegree _ (hω w), hprod] at h
 
-/-- For homogeneous parameters, a content-block element has filtration degree at most `d`
-exactly when its homogeneous components above `d` vanish. -/
+/-- For homogeneous parameters, a content-block element has filtration degree at most {lean}`d`
+exactly when its homogeneous components above {lean}`d` vanish. -/
 theorem mem_contentDegreeFiltration_iff_decompose [Fact P.IsHomogeneous]
     (ν : I →₀ ℕ) (d : ℤ)
     (x : (isIdempotentElem_contentIdempotent (P := P) (n := n) ν).Corner) :

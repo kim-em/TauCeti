@@ -8,15 +8,17 @@ module
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Product
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree
 
+set_option doc.verso true
+
 /-!
 # Cup product with trivial integral coefficients in degree zero
 
-The canonical class of `1` acts as the identity under cup product after removing the left tensor
+The canonical class of $`1` acts as the identity under cup product after removing the left tensor
 unit. Consequently, cup product with a generating class is bijective when the target has the
 order of the finite group.
 
 These Tate cohomology operations are parameterized by a representation and live alongside the
-generic cup product in `TauCeti.TateCohomology`.
+generic cup product in the TauCeti.TateCohomology namespace.
 -/
 
 public noncomputable section
@@ -27,7 +29,7 @@ namespace TauCeti.TateCohomology
 
 variable {H : Type} [Group H] [Fintype H]
 
-/-- Cup product with a class of degree `q`, with trivial integral coefficients in degree zero
+/-- Cup product with a class of degree {lean}`q`, with trivial integral coefficients in degree zero
 and the left tensor unit removed. -/
 def cupTrivialInt (N : Rep ℤ H) {q : ℤ} (u : tateCohomology N q) :
     tateCohomology (Rep.trivial ℤ H ℤ) 0 →+ tateCohomology N q :=
@@ -45,7 +47,7 @@ theorem cupTrivialInt_apply (N : Rep ℤ H) {q : ℤ} (u : tateCohomology N q)
       (cup (Rep.trivial ℤ H ℤ) N 0 q q (by omega) x u) := by
   rfl
 
-/-- The canonical degree-zero class of `1` acts as the identity under cup product. -/
+/-- The canonical degree-zero class of $`1` acts as the identity under cup product. -/
 @[simp]
 theorem cupTrivialInt_trivialOne (N : Rep ℤ H) {q : ℤ}
     (u : tateCohomology N q) :
@@ -63,7 +65,7 @@ theorem cupTrivialInt_trivialOne (N : Rep ℤ H) {q : ℤ}
   rw [← ModuleCat.comp_apply, ← Functor.map_comp, Category.assoc, hunit]
   simp
 
-/-- Cupping with a generating degree-`q` class is bijective when the target has the order of
+/-- Cupping with a generating degree-{lean}`q` class is bijective when the target has the order of
 the finite group. -/
 theorem cupTrivialInt_bijective (N : Rep ℤ H) {q : ℤ} (u : tateCohomology N q)
     (hgen : ∀ y : tateCohomology N q, ∃ m : ℤ, m • u = y)

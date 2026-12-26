@@ -9,19 +9,21 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.I
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Induction
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Basic
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic divided powers on projective classes
 
 Normalized divided-power induction induces a Laurent-linear map on the Grothendieck groups
-of finite graded projectives. It sends `[P]` to `[Fᵢ^(m)P]`; the normalization contributes
-`q^(dᵢ choose(m,2))`. In particular its value on a degree-zero idempotent projective is the
+of finite graded projectives. It sends $`[P]` to $`[F_i^mP]`; the normalization contributes
+$`q^{d_i \binom{m}{2}}`. In particular its value on a degree-zero idempotent projective is the
 class of the corresponding induced ideal, shifted by this amount.
 
 Over a field, Frobenius reciprocity gives the normalized pairing formula
-`⟨Fᵢ^(m)x, N⟩ = q^(dᵢ(m(⟨hᵢ,Λ - β⟩ - 1) - m(m-1))) ⟨x, Eᵢ^(m)N⟩`.
-The pairing is conjugate-linear in the projective class. The formula includes both the
-induction shift and the restriction shift; their sum is the exponent of the correction to
-the normalized adjunction. It holds for every finite-dimensional graded target module.
+$`\langle F_i^mx, N\rangle = q^{d_i(m(\langle h_i,\Lambda - \beta\rangle - 1) - m(m-1))} \langle x, E_i^mN\rangle`.
+The pairing is conjugate-linear in the projective class. The formula includes both the induction
+shift and the restriction shift; their sum is the exponent of the correction to the normalized
+adjunction. It holds for every finite-dimensional graded target module.
 
 Induction on projective classes is defined over any commutative ring, with homogeneous
 parameters. It requires no projectivity or flatness of the induction bimodule over the
@@ -31,7 +33,7 @@ smaller algebra: induction already preserves finite projectives.
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §6, for the normalized cyclotomic functors.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the normalization of divided-power projectives.
 -/
 
@@ -55,7 +57,7 @@ section K0
 variable [CommRing k] (P : Parameters A k) [Fact P.IsHomogeneous]
   (Λ : I → ℕ) (β : I →₀ ℕ) (i : I) (m : ℕ)
 
-/-- Normalized divided-power induction on projective classes: `[P] ↦ [Fᵢ^(m)P]`. -/
+/-- Normalized divided-power induction on projective classes: $`[P] \mapsto [F_i^mP]`. -/
 def gradedDividedPowerInductionK0 :
     LaurentK0.{max u₁ u₂} (gradedFiniteProjectiveModulesExactStructure
       (contentGradedPiece P Λ (n := β.degree) β)) →ₗ[LaurentPolynomial ℤ]
@@ -147,8 +149,8 @@ theorem gradedHomShiftCoordinate_gradedDividedPowerInductionK0
   congr 2
   ring
 
-/-- **The normalized divided-power pairing formula**:
-`⟨Fᵢ^(m)x, N⟩ = q^(dᵢ(m(⟨hᵢ,Λ - β⟩ - 1) - m(m-1))) ⟨x, Eᵢ^(m)N⟩`.
+/-- *The normalized divided-power pairing formula*:
+$`\langle F_i^mx, N\rangle = q^{d_i(m(\langle h_i,\Lambda - \beta\rangle - 1) - m(m-1))} \langle x, E_i^mN\rangle`.
 It holds for arbitrary projective classes and finite-dimensional graded target modules. -/
 theorem gradedProjectiveExtEulerTarget_gradedDividedPowerInductionK0
     (N : GradedModuleCat.{max u₁ u₂} (contentGradedPiece P Λ

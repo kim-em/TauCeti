@@ -7,18 +7,21 @@ module
 
 public import TauCeti.RepresentationTheory.LSPath.RootOperator
 
+set_option doc.verso true
+
 /-!
 # Root operators under linear and semilinear maps
 
-This file proves naturality of `PLPath.lower` and `PLPath.raise` (extending the minimum-height
-naturality in `TauCeti.RepresentationTheory.LSPath.RootOperator`) under semilinear maps
-`g : V →ₛₗ[σ] W` along a monotone ring homomorphism `σ : 𝕜 →+* 𝕜'` carrying the source root `x` to
-the target root `g x` and intertwining the height forms (`f' (g v) = σ (f v)`), and specializes to
-`σ = RingHom.id 𝕜` for linear maps.
+This file proves naturality of {name (full := TauCeti.PLPath.lower)}`PLPath.lower` and
+{name (full := TauCeti.PLPath.raise)}`PLPath.raise` (extending the minimum-height naturality in
+{module}`TauCeti.RepresentationTheory.LSPath.RootOperator`) under semilinear maps $`g` from $`V` to
+$`W` over $`\sigma` along a monotone ring homomorphism $`\sigma` from $`\Bbbk` to $`\Bbbk'` carrying
+the source root $`x` to the target root $`g(x)` and intertwining the height forms
+($`f'(g(v)) = \sigma(f(v))`), and specializes to $`\sigma = \mathrm{id}_{\Bbbk}` for linear maps.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §1 (paths, reparametrizations and root operators).
 -/
 
@@ -34,8 +37,9 @@ variable {𝕜 𝕜' V W : Type*} [Field 𝕜] [LinearOrder 𝕜] [Field 𝕜'] 
   [AddCommGroup V] [Module 𝕜 V] [AddCommGroup W] [Module 𝕜' W] {σ : 𝕜 →+* 𝕜'}
   {g : V →ₛₗ[σ] W} {f : Dual 𝕜 V} {f' : Dual 𝕜' W}
 
-/-- Capped record reflection commutes with a semilinear map along a monotone ring homomorphism
-when the target height form pulls back along `g` to the source height form followed by `σ`. -/
+/-- Capped record reflection commutes with a semilinear map along a monotone ring homomorphism when
+the target height form pulls back along {lean}`g` to the source height form followed by {lean}`σ`.
+-/
 theorem reflectRecords_mapSemilinear (hσ : Monotone σ) (hf : ∀ v, f' (g v) = σ (f v))
     (x : V) (c : 𝕜) (l : List V) :
     reflectRecords f' (g x) (σ c) (l.map g) = (reflectRecords f x c l).map g := by
@@ -60,7 +64,7 @@ theorem reflectRecords_mapSemilinear (hσ : Monotone σ) (hf : ∀ v, f' (g v) =
         reflectRecords_cons_of_nonpos (le_of_not_gt (mt hcond.mp h)), hc, ih (c - f v)]
 
 /-- Lowering on lists is natural for semilinear maps along a monotone ring homomorphism when the
-target height form pulls back along `g` to the source height form followed by `σ`. -/
+target height form pulls back along {lean}`g` to the source height form followed by {lean}`σ`. -/
 theorem listLower_mapSemilinear (hσ : Monotone σ) (hf : ∀ v, f' (g v) = σ (f v))
     (x : V) (l : List V) :
     listLower f' (g x) (l.map g) = (listLower f x l).map (List.map g) := by
@@ -77,7 +81,7 @@ theorem listLower_mapSemilinear (hσ : Monotone σ) (hf : ∀ v, f' (g v) = σ (
   · simp only [h, mt hcond.mp h, ↓reduceIte, Option.map_none]
 
 /-- Lowering commutes with a semilinear image along a monotone ring homomorphism when the target
-height form pulls back along `g` to the source height form followed by `σ`. -/
+height form pulls back along {lean}`g` to the source height form followed by {lean}`σ`. -/
 theorem lower_mapSemilinear [IsStrictOrderedRing 𝕜] [IsStrictOrderedRing 𝕜']
     (p : PLPath 𝕜 V) (hσ : Monotone σ) (hf : ∀ v, f' (g v) = σ (f v)) (x : V) :
     lower f' (g x) (p.mapSemilinear g hσ) =
@@ -88,7 +92,7 @@ theorem lower_mapSemilinear [IsStrictOrderedRing 𝕜] [IsStrictOrderedRing 𝕜
   exact congrArg (Option.map · _) (funext fun m ↦ (mapSemilinear_ofSegments m g hσ).symm)
 
 /-- Raising commutes with a semilinear image along a monotone ring homomorphism when the target
-height form pulls back along `g` to the source height form followed by `σ`. -/
+height form pulls back along {lean}`g` to the source height form followed by {lean}`σ`. -/
 theorem raise_mapSemilinear [IsStrictOrderedRing 𝕜] [IsStrictOrderedRing 𝕜']
     (p : PLPath 𝕜 V) (hσ : Monotone σ) (hf : ∀ v, f' (g v) = σ (f v)) (x : V) :
     raise f' (g x) (p.mapSemilinear g hσ) =

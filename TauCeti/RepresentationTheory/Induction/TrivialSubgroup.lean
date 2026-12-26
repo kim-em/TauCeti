@@ -10,65 +10,81 @@ public import TauCeti.GroupTheory.Coset.Basic
 public import TauCeti.RepresentationTheory.Induction.Permutation
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
 import TauCeti.Algebra.MonoidAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction and coinduction from the trivial subgroup
 
-For a group `G` and a `k`-module `X`, the representation coinduced from the trivial subgroup,
-`coindBot k G X = Coind_⊥^G X`, is the module of functions `G → X` with `G` acting by right
-translation, `(g • f) h = f (h * g)`, and the representation induced from the trivial subgroup,
-`indBot k G X = Ind_⊥^G X`, is `k[G] ⊗ X`, which is the module of finitely supported functions
-`G →₀ X` with the same right-translation action (`Rep.indBotEquivFinsupp`). Every representation
-`A` embeds into `coindBot k G A.V` (by `a ↦ (g ↦ g • a)`) and is a quotient of `indBot k G A.V`;
-these are the two maps used for dimension shifting. For a finite group the two constructions agree
-(`Rep.indBotIsoCoindBot`), and for any group `k[G]` is induced from the trivial subgroup
-(`Rep.indBotIsoLeftRegular`).
+For a group $`G` and a $`k`-module $`X`, the representation coinduced from the trivial subgroup,
+$`\operatorname{coindBot}(k, G, X) = \operatorname{Coind}_\bot^G X`, is the module of functions
+$`G \to X` with $`G` acting by right translation, $`(g \cdot f)(h) = f(h \cdot g)`, and the
+representation induced from the trivial subgroup,
+$`\operatorname{indBot}(k, G, X) = \operatorname{Ind}_\bot^G X`, is $`k[G] \otimes X`, which is the
+module of finitely supported functions $`G \to_0 X` with the same right-translation action
+({forward}`Rep.indBotEquivFinsupp`). Every representation $`A` embeds into
+$`\operatorname{coindBot}(k, G, A)` (on the underlying module of $`A`) (by
+$`a \mapsto (g \mapsto g \cdot a)`) and is a quotient of $`\operatorname{indBot}(k, G, A)`; these
+are the two maps used for dimension shifting. For a finite group the two constructions agree
+({forward}`Rep.indBotIsoCoindBot`), and for any group $`k[G]` is induced from the trivial subgroup
+({forward}`Rep.indBotIsoLeftRegular`).
 
-Both constructions are stable under restriction to a subgroup `S`: writing `G` as `S × G ⧸ S`
-through `(s, y) ↦ y.out * s` (Mathlib's `Subgroup.groupEquivQuotientProdSubgroup`), the restriction
-of `Coind_⊥^G X` to `S` is `Coind_⊥^S (G ⧸ S → X)` (`Rep.resCoindBotIso`), and
-the restriction of `Ind_⊥^G X` to `S` is `Ind_⊥^S (G ⧸ S →₀ X)` (`Rep.resIndBotIso`).
+Both constructions are stable under restriction to a subgroup $`S`: writing $`G` as
+$`S \times G / S` through $`(s, y) \mapsto \operatorname{out}(y) \cdot s` (Mathlib's
+{name}`Subgroup.groupEquivQuotientProdSubgroup`), the restriction of
+$`\operatorname{Coind}_\bot^G X` to $`S` is $`\operatorname{Coind}_\bot^S (G / S \to X)`
+({forward}`Rep.resCoindBotIso`), and the restriction of $`\operatorname{Ind}_\bot^G X` to $`S` is
+$`\operatorname{Ind}_\bot^S (G / S \to_0 X)` ({forward}`Rep.resIndBotIso`).
 
-The constructions follow `ClassFieldTheory/Cohomology/IndCoind/Finite.lean` and
-`IndCoind/TrivialCohomology.lean` in `kbuzzard/ClassFieldTheory`, commit
-`ccc3323c6750abca25b49b35106f54eb3a398509`, adapted to Mathlib's `Rep.coind` and `Rep.ind`.
+The constructions follow
+[ClassFieldTheory/Cohomology/IndCoind/Finite.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/IndCoind/Finite.lean)
+and
+[IndCoind/TrivialCohomology.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/IndCoind/TrivialCohomology.lean)
+in [kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), commit
+[ccc3323](https://github.com/kbuzzard/ClassFieldTheory/commit/ccc3323c6750abca25b49b35106f54eb3a398509), adapted to Mathlib's {name}`Rep.coind` and
+{name}`Rep.ind`.
 
 ## Main definitions
 
-* `Rep.resBotIsoTrivial`: the restriction of a representation to the trivial subgroup is the
-  trivial representation on its underlying module.
-* `Rep.coindBot`, `Rep.coindBotFunctor`: coinduction from the trivial subgroup.
-* `Rep.coindBotRepFunctor`, `Rep.indBotRepFunctor`: coinduction and induction on the underlying
-  module, as endofunctors of representations.
-* `Rep.coindBotUnitNatTrans`, `Rep.indBotCounitNatTrans`: the canonical embedding into
-  coinduction and projection from induction, as natural transformations.
-* `Rep.coindBotMap`, `Rep.indBotMap`: maps induced by morphisms of representations.
-* `Rep.coindBotUnit`: the monomorphism `A ⟶ coindBot k G A.V`.
-* `Rep.toCoindBot`: the morphism `B ⟶ coindBot k G X`, `b ↦ (g ↦ r (g • b))`, attached to a
-  `k`-linear map `r : B → X`.
-* `Rep.indBot`, `Rep.indBotFunctor`: induction from the trivial subgroup.
-* `Rep.indBotCounit`: the epimorphism `indBot k G A.V ⟶ A`.
-* `Rep.fromIndBot`: the morphism `indBot k G X ⟶ B`, `⟦g ⊗ₜ x⟧ ↦ g⁻¹ • s x`, attached to a
-  `k`-linear map `s : X → B`.
-* `Rep.coindV_bot_eq_top`: every function `G → X` lies in the module coinduced from the trivial
-  subgroup.
-* `Rep.coindBotEquivPi`, `Rep.indBotEquivFinsupp`: the underlying modules as functions `G → X`
-  and finitely supported functions `G →₀ X`.
-* `Rep.indBotIsoCoindBot`: for a finite group, `indBot k G X ≅ coindBot k G X`.
-* `Rep.indBotIsoLeftRegular`: `indBot k G k ≅ k[G]`.
-* `Rep.leftRegularIsoCoindBot`: for a finite group, `k[G] ≅ coindBot k G k`.
-* `Rep.resCoindBotIso`, `Rep.resIndBotIso`: restrictions to a subgroup, again coinduced,
-  respectively induced, from the trivial subgroup.
-* `Rep.quotientToInvariantsCoindBotIso`: the invariants under a normal subgroup `S` of a
+* {forward}`Rep.resBotIsoTrivial`: the restriction of a representation to the trivial subgroup is
+  the trivial representation on its underlying module.
+* {forward}`Rep.coindBot`, {forward}`Rep.coindBotFunctor`: coinduction from the trivial subgroup.
+* {forward}`Rep.coindBotRepFunctor`, {forward}`Rep.indBotRepFunctor`: coinduction and induction on
+  the underlying module, as endofunctors of representations.
+* {forward}`Rep.coindBotUnitNatTrans`, {forward}`Rep.indBotCounitNatTrans`: the canonical embedding
+  into coinduction and projection from induction, as natural transformations.
+* {forward}`Rep.coindBotMap`, {forward}`Rep.indBotMap`: maps induced by morphisms of
+  representations.
+* {forward}`Rep.coindBotUnit`: the monomorphism
+  $`A \longrightarrow \operatorname{coindBot}(k, G, A)`.
+* {forward}`Rep.toCoindBot`: the morphism $`B \longrightarrow \operatorname{coindBot}(k, G, X)`,
+  $`b \mapsto (g \mapsto r (g \cdot b))`, attached to a $`k`-linear map $`r : B \to X`.
+* {forward}`Rep.indBot`, {forward}`Rep.indBotFunctor`: induction from the trivial subgroup.
+* {forward}`Rep.indBotCounit`: the epimorphism $`\operatorname{indBot}(k, G, A) \longrightarrow A`.
+* {forward}`Rep.fromIndBot`: the morphism $`\operatorname{indBot}(k, G, X) \longrightarrow B`,
+  $`[g \otimes x] \mapsto g^{-1} \cdot s(x)`, attached to a $`k`-linear map $`s : X \to B`.
+* {forward}`Rep.coindV_bot_eq_top`: every function $`G \to X` lies in the module coinduced from the
+  trivial subgroup.
+* {forward}`Rep.coindBotEquivPi`, {forward}`Rep.indBotEquivFinsupp`: the underlying modules as
+  functions $`G \to X` and finitely supported functions $`G \to_0 X`.
+* {forward}`Rep.indBotIsoCoindBot`: for a finite group,
+  $`\operatorname{indBot}(k, G, X) \cong \operatorname{coindBot}(k, G, X)`.
+* {forward}`Rep.indBotIsoLeftRegular`: $`\operatorname{indBot}(k, G, k) \cong k[G]`.
+* {forward}`Rep.leftRegularIsoCoindBot`: for a finite group,
+  $`k[G] \cong \operatorname{coindBot}(k, G, k)`.
+* {forward}`Rep.resCoindBotIso`, {forward}`Rep.resIndBotIso`: restrictions to a subgroup, again
+  coinduced, respectively induced, from the trivial subgroup.
+* {forward}`Rep.quotientToInvariantsCoindBotIso`: the invariants under a normal subgroup $`S` of a
   representation coinduced from the trivial subgroup, coinduced from the trivial subgroup of
-  `G ⧸ S`.
-* `Rep.quotientToCoinvariantsIndBotIso`: dually, the coinvariants under a normal subgroup `S` of
-  `Ind_⊥^G X` are `Ind_⊥^{G ⧸ S} X`.
+  $`G / S`.
+* {forward}`Rep.quotientToCoinvariantsIndBotIso`: dually, the coinvariants under a normal subgroup
+  $`S` of $`\operatorname{Ind}_\bot^G X` are $`\operatorname{Ind}_\bot^{G / S} X`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter II, §1.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §5.
+* J. S. Milne, _Class Field Theory_, Chapter II, §1.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §5.
 -/
 
 public noncomputable section
@@ -119,20 +135,21 @@ variable [CommRing k]
 section Coinduction
 
 variable (k G) in
-/-- The representation of `G` coinduced from the trivial subgroup on a `k`-module `X`: the
-functions `G → X`, with `G` acting by right translation, `(g • f) h = f (h * g)`. -/
+/-- The representation of {lean}`G` coinduced from the trivial subgroup on a {lean}`k`-module
+{lean}`X`: the functions $`G \to X`, with {lean}`G` acting by right translation,
+$`(g \cdot f)(h) = f(h \cdot g)`. -/
 abbrev coindBot (X : Type u) [AddCommGroup X] [Module k X] : Rep k G :=
   coind (⊥ : Subgroup G).subtype (trivial k (⊥ : Subgroup G) X)
 
 variable (k G) in
-/-- Coinduction from the trivial subgroup, as a functor `ModuleCat k ⥤ Rep k G`. -/
+/-- Coinduction from the trivial subgroup, as a functor {lean}`ModuleCat k ⥤ Rep k G`. -/
 -- The body is exposed because the object and map characterizations below mention `coindBot`
 -- elements of `(coindBotFunctor k G).obj X`; with an opaque body those statements do not
 -- typecheck in the public view of this module.
 @[expose] def coindBotFunctor : ModuleCat.{u} k ⥤ Rep k G :=
   trivialFunctor k (⊥ : Subgroup G) ⋙ coindFunctor k (⊥ : Subgroup G).subtype
 
-/-- Evaluating the coinduction functor from the trivial subgroup gives `coindBot`. -/
+/-- Evaluating the coinduction functor from the trivial subgroup gives {name}`coindBot`. -/
 @[simp]
 theorem coindBotFunctor_obj (X : ModuleCat.{u} k) : (coindBotFunctor k G).obj X = coindBot k G X :=
   (rfl)
@@ -144,13 +161,15 @@ theorem coindBotFunctor_map_hom_apply_coe {X Y : ModuleCat.{u} k} (f : X ⟶ Y)
     (((coindBotFunctor k G).map f).hom x).val g = f.hom (x.val g) :=
   (rfl)
 
-/-- The canonical embedding of a representation `A` into the representation coinduced from the
-trivial subgroup on its underlying module, `a ↦ (g ↦ A.ρ g a)`. -/
+/-- The canonical embedding of a representation {lean}`A` into the representation coinduced from the
+trivial subgroup on its underlying module, {lean}`fun (a : A) (g : G) ↦ A.ρ g a`. -/
 def coindBotUnit (A : Rep k G) : A ⟶ coindBot k G A.V :=
   resCoindToHom (⊥ : Subgroup G).subtype A (trivial k (⊥ : Subgroup G) A.V)
     (resBotIsoTrivial A).hom
 
-/-- The embedding into the coinduced representation sends `a` to the function `g ↦ A.ρ g a`. -/
+/-- The embedding into the coinduced representation sends {lean}`a` to the function
+{lean}`fun g ↦ A.ρ g a`.
+-/
 @[simp]
 theorem coindBotUnit_hom_apply_coe (A : Rep k G) (a : A) (g : G) :
     (dsimp% only (((coindBotUnit A).hom a).val g)) = A.ρ g a :=
@@ -178,7 +197,7 @@ variable {A B : Rep k G}
 @[simp] theorem coindBotRepFunctor_obj (A : Rep k G) :
     (coindBotRepFunctor (k := k) (G := G)).obj A = coindBot k G A.V := rfl
 
-/-- The coinduction endofunctor acts on morphisms by `coindBotMap`. -/
+/-- The coinduction endofunctor acts on morphisms by {name}`coindBotMap`. -/
 @[simp] theorem coindBotRepFunctor_map (f : A ⟶ B) :
     (coindBotRepFunctor (k := k) (G := G)).map f = coindBotMap f := by
   simp [coindBotRepFunctor, coindBotMap]
@@ -226,20 +245,20 @@ theorem coindBotUnit_naturality {A B : Rep k G} (f : A ⟶ B) :
     change f ≫ coindBotUnit B = coindBotUnit A ≫ coindBotMap f
     exact coindBotUnit_naturality f
 
-/-- The component of the coinduction unit at `A` is its canonical embedding. -/
+/-- The component of the coinduction unit at {lean}`A` is its canonical embedding. -/
 @[simp] theorem coindBotUnitNatTrans_app (A : Rep k G) :
     (coindBotUnitNatTrans (k := k) (G := G)).app A = coindBotUnit A := rfl
 
 variable (k) in
-/-- Every function `G → X` lies in the module coinduced from the trivial subgroup: the
-compatibility condition only involves the identity of `G`. -/
+/-- Every function $`G \to X` lies in the module coinduced from the trivial subgroup: the
+compatibility condition only involves the identity of {lean}`G`. -/
 private theorem mem_coindV_bot {X : Type u} [AddCommGroup X] [Module k X] (f : G → X) :
     f ∈ coindV (⊥ : Subgroup G).subtype (trivial k (⊥ : Subgroup G) X).ρ := fun g _ ↦ by
   obtain rfl : g = 1 := Subsingleton.elim g 1
   simp
 
 variable (k G) in
-/-- Every function `G → X` is equivariant for the trivial subgroup: the module coinduced from the
+/-- Every function $`G \to X` is equivariant for the trivial subgroup: the module coinduced from the
 trivial subgroup is the whole space of functions. -/
 theorem coindV_bot_eq_top (X : Type u) [AddCommGroup X] [Module k X] :
     coindV (⊥ : Subgroup G).subtype (trivial k (⊥ : Subgroup G) X).ρ = ⊤ :=
@@ -247,7 +266,7 @@ theorem coindV_bot_eq_top (X : Type u) [AddCommGroup X] [Module k X] :
 
 variable (k G) in
 /-- The underlying module of the representation coinduced from the trivial subgroup is the module
-of all functions `G → X`. -/
+of all functions $`G \to X`. -/
 def coindBotEquivPi (X : Type u) [AddCommGroup X] [Module k X] :
     (coindBot k G X : Type u) ≃ₗ[k] (G → X) :=
   LinearEquiv.ofTop _ (coindV_bot_eq_top k G X)
@@ -265,19 +284,20 @@ theorem coindBotEquivPi_symm_apply_coe (X : Type u) [AddCommGroup X] [Module k X
     (dsimp% only (((coindBotEquivPi k G X).symm f).val)) = f :=
   (rfl)
 
-/-- Evaluation at `1` is a `k`-linear retraction of the embedding of a representation into the
-representation coinduced from the trivial subgroup. -/
+/-- Evaluation at $`1` is a {lean}`k`-linear retraction of the embedding of a representation into
+the representation coinduced from the trivial subgroup. -/
 theorem leftInverse_coindBotUnit (A : Rep k G) :
     Function.LeftInverse (LinearMap.proj 1 ∘ₗ (coindBotEquivPi k G A.V).toLinearMap)
       (coindBotUnit A).hom := fun a ↦ by simp
 
-/-- The morphism `n ↦ (g ↦ r (g • n))` from a representation to the representation coinduced from
-the trivial subgroup, attached to a `k`-linear map `r`. -/
+/-- The morphism $`n \mapsto (g \mapsto r (g \cdot n))` from a representation to the representation
+coinduced from the trivial subgroup, attached to a {lean}`k`-linear map {lean}`r`. -/
 def toCoindBot (A : Rep k G) {X : Type u} [AddCommGroup X] [Module k X]
     (r : A.V →ₗ[k] X) : A ⟶ coindBot k G X :=
   coindBotUnit A ≫ (coindBotFunctor k G).map (ModuleCat.ofHom r)
 
-/-- The morphism attached to `r` sends `a` to the function `g ↦ r (g • a)`. -/
+/-- The morphism attached to {lean}`r` sends {lean}`a` to the function $`g \mapsto r (g \cdot a)`.
+-/
 @[simp]
 theorem toCoindBot_hom_apply_coe (A : Rep k G) {X : Type u} [AddCommGroup X] [Module k X]
     (r : A.V →ₗ[k] X) (a : A) (g : G) :
@@ -288,8 +308,9 @@ theorem toCoindBot_hom_apply_coe (A : Rep k G) {X : Type u} [AddCommGroup X] [Mo
   change (((coindBotFunctor k G).map (ModuleCat.ofHom r)).hom ((coindBotUnit A).hom a)).val g = _
   rw [coindBotFunctor_map_hom_apply_coe, ModuleCat.hom_ofHom, coindBotUnit_hom_apply_coe]
 
-/-- If `r` is a retraction of `f : A ⟶ B`, then `f` followed by `n ↦ (g ↦ r (g • n))` is the
-embedding of `A` into its coinduced representation. -/
+/-- If {lean}`r` is a retraction of $`f : A \longrightarrow B`, then {lean}`f` followed by
+$`n \mapsto (g \mapsto r (g \cdot n))` is the embedding of {lean}`A` into its coinduced
+representation. -/
 @[reassoc]
 theorem comp_toCoindBot_of_leftInverse {A B : Rep k G} (f : A ⟶ B) {r : B.V →ₗ[k] A.V}
     (hr : Function.LeftInverse r f.hom) : f ≫ toCoindBot B r = coindBotUnit A := by
@@ -310,20 +331,21 @@ section Induction
 attribute [local instance] Classical.decEq
 
 variable (k G) in
-/-- The representation of `G` induced from the trivial subgroup on a `k`-module `X`, namely
-`k[G] ⊗[k] X`; `Rep.indBotEquivFinsupp` identifies it with the finitely supported functions
-`G →₀ X` with `G` acting by right translation, `(g • f) h = f (h * g)`. -/
+/-- The representation of {lean}`G` induced from the trivial subgroup on a {lean}`k`-module
+{lean}`X`, namely $`k[G] \otimes_{k} X`; {forward}`Rep.indBotEquivFinsupp` identifies it with the
+finitely supported functions {lean}`G →₀ X` with {lean}`G` acting by right translation,
+$`(g \cdot f)(h) = f(h \cdot g)`. -/
 abbrev indBot (X : Type u) [AddCommGroup X] [Module k X] : Rep k G :=
   ind (⊥ : Subgroup G).subtype (trivial k (⊥ : Subgroup G) X)
 
 variable (k G) in
-/-- Induction from the trivial subgroup, as a functor `ModuleCat k ⥤ Rep k G`. -/
+/-- Induction from the trivial subgroup, as a functor {lean}`ModuleCat k ⥤ Rep k G`. -/
 -- The body is exposed for the same reason as `coindBotFunctor`: `indBotFunctor_map_hom_mk`
 -- evaluates the map on generators of `(indBotFunctor k G).obj X`.
 @[expose] def indBotFunctor : ModuleCat.{u} k ⥤ Rep k G :=
   trivialFunctor k (⊥ : Subgroup G) ⋙ indFunctor k (⊥ : Subgroup G).subtype
 
-/-- Evaluating the induction functor from the trivial subgroup gives `indBot`. -/
+/-- Evaluating the induction functor from the trivial subgroup gives {name}`indBot`. -/
 @[simp]
 theorem indBotFunctor_obj (X : ModuleCat.{u} k) : (indBotFunctor k G).obj X = indBot k G X :=
   (rfl)
@@ -332,7 +354,7 @@ theorem indBotFunctor_obj (X : ModuleCat.{u} k) : (indBotFunctor k G).obj X = in
 -- simp, so `@[simp]` would violate the `simpNF` linter. `indBotCounit_hom_mk` is a pre-simp lemma
 -- (`@[simp↓]`) instead, which fires before the argument unfolds.
 /-- The induction functor from the trivial subgroup acts on generators through the morphism:
-`⟦g ⊗ₜ x⟧ ↦ ⟦g ⊗ₜ f x⟧`. -/
+$`[g \otimes x] \mapsto [g \otimes f(x)]`. -/
 theorem indBotFunctor_map_hom_mk {X Y : ModuleCat.{u} k} (f : X ⟶ Y) (g : G) (x : X) :
     ((indBotFunctor k G).map f).hom
         (IndV.mk (⊥ : Subgroup G).subtype (Representation.trivial k (⊥ : Subgroup G) X) g x) =
@@ -340,8 +362,8 @@ theorem indBotFunctor_map_hom_mk {X Y : ModuleCat.{u} k} (f : X ⟶ Y) (g : G) (
   (rfl)
 
 /-- Two morphisms out of the representation induced from the trivial subgroup agree once they
-agree on the generators `⟦1 ⊗ₜ x⟧`: by equivariance, these determine the values on every
-`⟦g ⊗ₜ x⟧`. -/
+agree on the generators $`[1 \otimes x]`: by equivariance, these determine the values on every
+$`[g \otimes x]`. -/
 theorem indBot_hom_ext {X : Type u} [AddCommGroup X] [Module k X] {B : Rep k G}
     {f f' : indBot k G X ⟶ B}
     (h : ∀ x : X,
@@ -353,12 +375,13 @@ theorem indBot_hom_ext {X : Type u} [AddCommGroup X] [Module k X] {B : Rep k G}
     IntertwiningMap.ext <| LinearMap.ext h
 
 /-- The canonical projection from the representation induced from the trivial subgroup on the
-underlying module of `A` onto `A`, `⟦g ⊗ₜ a⟧ ↦ A.ρ g⁻¹ a`. -/
+underlying module of {lean}`A` onto {lean}`A`, $`[g \otimes a] \mapsto \rho_A(g^{-1})(a)`. -/
 def indBotCounit (A : Rep k G) : indBot k G A.V ⟶ A :=
   (indResHomEquiv (⊥ : Subgroup G).subtype (trivial k (⊥ : Subgroup G) A.V) A).symm
     (resBotIsoTrivial A).inv
 
-/-- The projection from the induced representation on generators: `⟦g ⊗ₜ a⟧ ↦ A.ρ g⁻¹ a`. -/
+/-- The projection from the induced representation on generators:
+$`[g \otimes a] \mapsto \rho_A(g^{-1})(a)`. -/
 @[simp↓]
 theorem indBotCounit_hom_mk (A : Rep k G) (g : G) (a : A) :
     (indBotCounit A).hom
@@ -366,8 +389,8 @@ theorem indBotCounit_hom_mk (A : Rep k G) (g : G) (a : A) :
       A.ρ g⁻¹ a := by
   simp [indBotCounit, resBotIsoTrivial]
 
-/-- The generator map `a ↦ ⟦1 ⊗ₜ a⟧` is a `k`-linear section of the projection from the
-representation induced from the trivial subgroup onto a representation. -/
+/-- The generator map $`a \mapsto [1 \otimes a]` is a {lean}`k`-linear section of the projection
+from the representation induced from the trivial subgroup onto a representation. -/
 theorem rightInverse_indBotCounit (A : Rep k G) :
     Function.RightInverse
       (IndV.mk (⊥ : Subgroup G).subtype (Representation.trivial k (⊥ : Subgroup G) A.V) 1)
@@ -414,14 +437,14 @@ theorem indBotCounit_naturality {A B : Rep k G} (f : A ⟶ B) :
       indBotMap_hom_mk, indBotCounit_hom_mk, indBotCounit_hom_mk]
     exact (hom_comm_apply f 1⁻¹ a).symm
 
-/-- The morphism `⟦g ⊗ₜ x⟧ ↦ g⁻¹ • s x` to a representation from the representation induced from
-the trivial subgroup, attached to a `k`-linear map `s`. -/
+/-- The morphism $`[g \otimes x] \mapsto g^{-1} \cdot s(x)` to a representation from the
+representation induced from the trivial subgroup, attached to a {lean}`k`-linear map {lean}`s`. -/
 def fromIndBot (B : Rep k G) {X : Type u} [AddCommGroup X] [Module k X]
     (s : X →ₗ[k] B.V) : indBot k G X ⟶ B :=
   indMap (⊥ : Subgroup G).subtype ((trivialFunctor k (⊥ : Subgroup G)).map (ModuleCat.ofHom s)) ≫
     indBotCounit B
 
-/-- The morphism attached to `s` on generators: `⟦g ⊗ₜ x⟧ ↦ g⁻¹ • s x`. -/
+/-- The morphism attached to {lean}`s` on generators: $`[g \otimes x] \mapsto g^{-1} \cdot s(x)`. -/
 -- `indMap` sends the generator `⟦g ⊗ₜ x⟧` to `⟦g ⊗ₜ s x⟧` by definition, so this is
 -- `indBotCounit_hom_mk`.
 theorem fromIndBot_hom_mk (B : Rep k G) {X : Type u} [AddCommGroup X] [Module k X]
@@ -431,8 +454,10 @@ theorem fromIndBot_hom_mk (B : Rep k G) {X : Type u} [AddCommGroup X] [Module k 
       B.ρ g⁻¹ (s x) :=
   indBotCounit_hom_mk B g (s x)
 
-/-- If `s` is a section of `f : B ⟶ A`, then `⟦g ⊗ₜ a⟧ ↦ g⁻¹ • s a` followed by `f` is the
-projection of the representation induced from the trivial subgroup onto `A`. -/
+/-- If {lean}`s` is a section of $`f : B \longrightarrow A`, then
+$`[g \otimes a] \mapsto g^{-1} \cdot s(a)` followed by {lean}`f` is the projection of the
+representation induced from the trivial subgroup onto {lean}`A`.
+-/
 @[reassoc]
 theorem fromIndBot_comp_of_rightInverse {A B : Rep k G} (f : B ⟶ A)
     {s : A.V →ₗ[k] B.V} (hs : Function.RightInverse s f.hom) :
@@ -449,7 +474,7 @@ theorem fromIndBot_comp_of_rightInverse {A B : Rep k G} (f : B ⟶ A)
 @[simp] theorem indBotRepFunctor_obj (A : Rep k G) :
     (indBotRepFunctor (k := k) (G := G)).obj A = indBot k G A.V := rfl
 
-/-- The induction endofunctor acts on morphisms by `indBotMap`. -/
+/-- The induction endofunctor acts on morphisms by {name}`indBotMap`. -/
 @[simp] theorem indBotRepFunctor_map {A B : Rep k G} (f : A ⟶ B) :
     (indBotRepFunctor (k := k) (G := G)).map f = indBotMap f := (rfl)
 
@@ -462,14 +487,14 @@ theorem fromIndBot_comp_of_rightInverse {A B : Rep k G} (f : B ⟶ A)
     change indBotMap f ≫ indBotCounit B = indBotCounit A ≫ f
     exact indBotCounit_naturality f
 
-/-- The component of the induction counit at `A` is its canonical projection. -/
+/-- The component of the induction counit at {lean}`A` is its canonical projection. -/
 @[simp] theorem indBotCounitNatTrans_app (A : Rep k G) :
     (indBotCounitNatTrans (k := k) (G := G)).app A = indBotCounit A := rfl
 
 variable (k G) in
-/-- The underlying module of the representation induced from the trivial subgroup is the module
-of finitely supported functions `G →₀ X`, `⟦g ⊗ₜ x⟧ ↦ single g x`: the coinvariants of the trivial
-group are the whole module `k[G] ⊗ X`. -/
+/-- The underlying module of the representation induced from the trivial subgroup is the module of
+finitely supported functions {lean}`G →₀ X`, $`[g \otimes x] \mapsto \operatorname{single}(g, x)`:
+the coinvariants of the trivial group are the whole module $`k[G] \otimes X`. -/
 def indBotEquivFinsupp (X : Type u) [AddCommGroup X] [Module k X] :
     (indBot k G X : Type u) ≃ₗ[k] (G →₀ X) :=
   (Submodule.quotEquivOfEqBot _ <| Submodule.span_eq_bot.2 fun _ hx ↦ by
@@ -477,7 +502,8 @@ def indBotEquivFinsupp (X : Type u) [AddCommGroup X] [Module k X] :
     obtain rfl : g = 1 := Subsingleton.elim g 1
     simp).trans (TauCeti.MonoidAlgebra.tensorEquivFinsupp k G X)
 
-/-- The underlying module of the induced representation on generators: `⟦g ⊗ₜ x⟧ ↦ single g x`. -/
+/-- The underlying module of the induced representation on generators:
+$`[g \otimes x] \mapsto \operatorname{single}(g, x)`. -/
 theorem indBotEquivFinsupp_mk (X : Type u) [AddCommGroup X] [Module k X] (g : G) (x : X) :
     indBotEquivFinsupp k G X
         (IndV.mk (⊥ : Subgroup G).subtype (Representation.trivial k (⊥ : Subgroup G) X) g x) =
@@ -487,8 +513,8 @@ theorem indBotEquivFinsupp_mk (X : Type u) [AddCommGroup X] [Module k X] (g : G)
   change TauCeti.MonoidAlgebra.tensorEquivFinsupp k G X (MonoidAlgebra.single g (1 : k) ⊗ₜ[k] x) = _
   simp
 
-/-- `G` acts on the finitely supported functions underlying the representation induced from the
-trivial subgroup by right translation: `(g • v) h = v (h * g)`. -/
+/-- {lean}`G` acts on the finitely supported functions underlying the representation induced from
+the trivial subgroup by right translation: $`(g \cdot v)(h) = v(h \cdot g)`. -/
 -- Not `@[simp]`: simp first unfolds the action `(indBot k G X).ρ g` through
 -- `Representation.ind_apply`, so the left-hand side is not in simp-normal form (`simpNF`).
 theorem indBotEquivFinsupp_ρ_apply (X : Type u) [AddCommGroup X] [Module k X] (g : G)
@@ -512,7 +538,8 @@ theorem indBotEquivFinsupp_ρ_apply (X : Type u) [AddCommGroup X] [Module k X] (
     Finsupp.single_apply]
   simp only [eq_mul_inv_iff_mul_eq]
 
-/-- For any group, `k[G]` is induced from the trivial subgroup: `Ind_⊥^G k ≅ k[G ⧸ ⊥] ≅ k[G]`. -/
+/-- For any group, $`k[G]` is induced from the trivial subgroup:
+$`\operatorname{Ind}_\bot^G k \cong k[G / \bot] \cong k[G]`. -/
 def indBotIsoLeftRegular : indBot k G k ≅ leftRegular k G :=
   TauCeti.indTrivialIso k (⊥ : Subgroup G) ≪≫ TauCeti.quotientBotIsoLeftRegular k
 
@@ -568,7 +595,7 @@ attribute [local instance] Classical.decRel
 def indBotIsoCoindBot (X : Type u) [AddCommGroup X] [Module k X] : indBot k G X ≅ coindBot k G X :=
   indCoindIso (trivial k (⊥ : Subgroup G) X)
 
-/-- For a finite group, the left regular representation `k[G]` is coinduced from the trivial
+/-- For a finite group, the left regular representation $`k[G]` is coinduced from the trivial
 subgroup. -/
 def leftRegularIsoCoindBot : leftRegular k G ≅ coindBot k G k :=
   indBotIsoLeftRegular.symm ≪≫ indBotIsoCoindBot k
@@ -579,9 +606,10 @@ section Restriction
 
 variable (S : Subgroup G)
 
-/-- The restriction to a subgroup `S` of a representation coinduced from the trivial subgroup of
-`G` is coinduced from the trivial subgroup of `S`, on `[G : S]` copies of the coefficients:
-`f ↦ (s ↦ (y ↦ f (y.out * s)))` (`resCoindBotIso_hom_hom_apply_coe`). -/
+/-- The restriction to a subgroup {lean}`S` of a representation coinduced from the trivial subgroup
+of {lean}`G` is coinduced from the trivial subgroup of {lean}`S`, on $`[G : S]` copies of the
+coefficients: $`f \mapsto (s \mapsto (y \mapsto f(\operatorname{out}(y) \cdot s)))`
+({forward}`resCoindBotIso_hom_hom_apply_coe`). -/
 def resCoindBotIso (X : Type u) [AddCommGroup X] [Module k X] :
     res S.subtype (coindBot k G X) ≅ coindBot k S (G ⧸ S → X) :=
   mkIso <| .mk (coindBotEquivPi k G X ≪≫ₗ
@@ -600,7 +628,8 @@ def resCoindBotIso (X : Type u) [AddCommGroup X] [Module k X] :
     rw [Subgroup.groupEquivQuotientProdSubgroup_symm_apply,
       Subgroup.groupEquivQuotientProdSubgroup_symm_apply, Subgroup.coe_mul, mul_assoc]
 
-/-- The restriction of a coinduced representation to `S`: `f ↦ (s ↦ (y ↦ f (y.out * s)))`. -/
+/-- The restriction of a coinduced representation to {lean}`S`:
+$`f \mapsto (s \mapsto (y \mapsto f(\operatorname{out}(y) \cdot s)))`. -/
 @[simp]
 theorem resCoindBotIso_hom_hom_apply_coe (X : Type u) [AddCommGroup X] [Module k X]
     (f : coindBot k G X) (s : S) (y : G ⧸ S) :
@@ -608,9 +637,9 @@ theorem resCoindBotIso_hom_hom_apply_coe (X : Type u) [AddCommGroup X] [Module k
   -- The forward map evaluates `f` at the point of `G` with coset `y` and subgroup part `s`.
   congrArg f.val (Subgroup.groupEquivQuotientProdSubgroup_symm_apply y s)
 
-/-- The inverse of the restriction of a coinduced representation to `S`: a function
-`F : S → (G ⧸ S → X)` goes to `g ↦ F (⟦g⟧.out⁻¹ * g) ⟦g⟧`, read through Mathlib's decomposition
-`Subgroup.groupEquivQuotientProdSubgroup` of `g`. -/
+/-- The inverse of the restriction of a coinduced representation to {lean}`S`: a function
+$`F : S \to (G / S \to X)` goes to $`g \mapsto F(\operatorname{out}([g])^{-1} \cdot g, [g])`, read
+through Mathlib's decomposition {name}`Subgroup.groupEquivQuotientProdSubgroup` of {lean}`g`. -/
 @[simp]
 theorem resCoindBotIso_inv_hom_apply_coe (X : Type u) [AddCommGroup X] [Module k X]
     (F : coindBot k S (G ⧸ S → X)) (g : G) :
@@ -618,10 +647,11 @@ theorem resCoindBotIso_inv_hom_apply_coe (X : Type u) [AddCommGroup X] [Module k
       F.val (Subgroup.groupEquivQuotientProdSubgroup g).2 (g : G ⧸ S) :=
   (rfl)
 
-/-- The restriction to a subgroup `S` of a representation induced from the trivial subgroup of `G`
-is induced from the trivial subgroup of `S`, on the finitely supported functions `G ⧸ S →₀ X`: a
-finitely supported function on `G = S × G ⧸ S` is a finitely supported function on `S` with values
-finitely supported on `G ⧸ S` (`indBotEquivFinsupp_resIndBotIso_hom_hom_apply`). -/
+/-- The restriction to a subgroup {lean}`S` of a representation induced from the trivial subgroup of
+{lean}`G` is induced from the trivial subgroup of {lean}`S`, on the finitely supported functions
+{lean}`G ⧸ S →₀ X`: a finitely supported function on $`G = S \times G / S` is a finitely supported
+function on {lean}`S` with values finitely supported on $`G / S`
+({forward}`indBotEquivFinsupp_resIndBotIso_hom_hom_apply`). -/
 def resIndBotIso (X : Type u) [AddCommGroup X] [Module k X] :
     res S.subtype (indBot k G X) ≅ indBot k S (G ⧸ S →₀ X) :=
   mkIso <| .mk (indBotEquivFinsupp k G X ≪≫ₗ
@@ -641,8 +671,9 @@ def resIndBotIso (X : Type u) [AddCommGroup X] [Module k X] :
           Subgroup.groupEquivQuotientProdSubgroup_symm_apply]
         rw [indBotEquivFinsupp_ρ_apply, Subgroup.coe_mul, mul_assoc]
 
-/-- The restriction of an induced representation to `S`: the finitely supported function attached
-to `v` sends `s` to the finitely supported function `y ↦ v (y.out * s)`. -/
+/-- The restriction of an induced representation to {lean}`S`: the finitely supported function
+attached to {lean}`v` sends {lean}`s` to the finitely supported function
+$`y \mapsto v(\operatorname{out}(y) \cdot s)`. -/
 @[simp]
 theorem indBotEquivFinsupp_resIndBotIso_hom_hom_apply (X : Type u) [AddCommGroup X] [Module k X]
     (v : indBot k G X) (s : S) (y : G ⧸ S) :
@@ -650,9 +681,9 @@ theorem indBotEquivFinsupp_resIndBotIso_hom_hom_apply (X : Type u) [AddCommGroup
       indBotEquivFinsupp k G X v (y.out * s) := by
   simp [resIndBotIso]
 
-/-- The inverse of the restriction of an induced representation to `S`: the finitely supported
-function on `G` attached to `W` evaluates `W` at the decomposition `g = ⟦g⟧.out * (⟦g⟧.out⁻¹ * g)`
-of `g` into a coset and an element of `S`. -/
+/-- The inverse of the restriction of an induced representation to {lean}`S`: the finitely supported
+function on {lean}`G` attached to {lean}`W` evaluates {lean}`W` at the decomposition
+{lean}`g = ⟦g⟧.out * (⟦g⟧.out⁻¹ * g)` of {lean}`g` into a coset and an element of {lean}`S`. -/
 @[simp]
 theorem indBotEquivFinsupp_resIndBotIso_inv_hom_apply (X : Type u) [AddCommGroup X] [Module k X]
     (W : indBot k S (G ⧸ S →₀ X)) (g : G) :
@@ -667,7 +698,8 @@ section Invariants
 
 variable (S : Subgroup G) (X : Type u) [AddCommGroup X] [Module k X]
 
-/-- An `S`-invariant function `G → X` in `Coind_⊥^G X` is constant on the cosets of `S`. -/
+/-- An {lean}`S`-invariant function $`G \to X` in $`\operatorname{Coind}_\bot^G X` is constant on
+the cosets of {lean}`S`. -/
 private theorem coindBot_apply_eq_of_mem_invariants
     {f : coindBot k G X} (hf : f ∈ Representation.invariants ((coindBot k G X).ρ.comp S.subtype))
     {a b : G} (hab : (a : G ⧸ S) = b) : f.val a = f.val b := by
@@ -676,10 +708,11 @@ private theorem coindBot_apply_eq_of_mem_invariants
 
 variable [S.Normal]
 
-/-- For a normal subgroup `S`, the `S`-invariants of the representation coinduced from the trivial
-subgroup of `G` are coinduced from the trivial subgroup of `G ⧸ S`: an `S`-invariant function on
-`G` is a function on `G ⧸ S`, `f ↦ (y ↦ f y.out)`
-(`quotientToInvariantsCoindBotIso_hom_hom_apply_coe`). -/
+/-- For a normal subgroup {lean}`S`, the {lean}`S`-invariants of the representation coinduced from
+the trivial subgroup of {lean}`G` are coinduced from the trivial subgroup of $`G / S`: an
+{lean}`S`-invariant function on {lean}`G` is a function on $`G / S`,
+$`f \mapsto (y \mapsto f(\operatorname{out}(y)))`
+({forward}`quotientToInvariantsCoindBotIso_hom_hom_apply_coe`). -/
 def quotientToInvariantsCoindBotIso :
     (coindBot k G X).quotientToInvariants S ≅ coindBot k (G ⧸ S) X :=
   mkIso <| .mk
@@ -700,7 +733,8 @@ def quotientToInvariantsCoindBotIso :
       ext f y
       exact coindBot_apply_eq_of_mem_invariants S X f.property (by simp)
 
-/-- The `S`-invariants of a coinduced representation, as a function on `G ⧸ S`: `f ↦ (y ↦ f y.out)`.
+/-- The {lean}`S`-invariants of a coinduced representation, as a function on $`G / S`:
+$`f \mapsto (y \mapsto f(\operatorname{out}(y)))`.
 -/
 @[simp]
 theorem quotientToInvariantsCoindBotIso_hom_hom_apply_coe
@@ -708,8 +742,8 @@ theorem quotientToInvariantsCoindBotIso_hom_hom_apply_coe
     (dsimp% only (((quotientToInvariantsCoindBotIso S X).hom.hom f).val y)) = f.val.val y.out :=
   (rfl)
 
-/-- An invariant function has the same value at a representative and at the chosen representative
-of its coset. Together with `quotientToInvariantsCoindBotIso_hom_hom_apply_coe`, this evaluates
+/-- An invariant function has the same value at a representative and at the chosen representative of
+its coset. Together with {name}`quotientToInvariantsCoindBotIso_hom_hom_apply_coe`, this evaluates
 the forward isomorphism on cosets of representatives. -/
 @[simp]
 theorem quotientToInvariants_coindBot_apply_out_mk
@@ -717,7 +751,8 @@ theorem quotientToInvariants_coindBot_apply_out_mk
     f.val.val (QuotientGroup.mk g : G ⧸ S).out = f.val.val g :=
   coindBot_apply_eq_of_mem_invariants S X f.property (QuotientGroup.out_eq' _)
 
-/-- A function on `G ⧸ S`, as an `S`-invariant function on `G`: `F ↦ (g ↦ F ⟦g⟧)`. -/
+/-- A function on $`G / S`, as an {lean}`S`-invariant function on {lean}`G`:
+$`F \mapsto (g \mapsto F([g]))`. -/
 @[simp]
 theorem quotientToInvariantsCoindBotIso_inv_hom_apply_coe_coe (F : coindBot k (G ⧸ S) X) (g : G) :
     (dsimp% only (((quotientToInvariantsCoindBotIso S X).inv.hom F).val.val g)) = F.val g :=
@@ -729,7 +764,8 @@ section Coinvariants
 
 variable (S : Subgroup G) [S.Normal] (X : Type u) [AddCommGroup X] [Module k X]
 
-/-- The `G`-equivariant map `⟦g ⊗ₜ x⟧ ↦ ⟦g S ⊗ₜ x⟧` from `Ind_⊥^G X` to `Ind_⊥^{G ⧸ S} X`. -/
+/-- The {lean}`G`-equivariant map $`[g \otimes x] \mapsto [g S \otimes x]` from
+$`\operatorname{Ind}_\bot^G X` to $`\operatorname{Ind}_\bot^{G / S} X`. -/
 private def indBotToIndBotQuotient :
     indBot k G X ⟶ res (QuotientGroup.mk' S) (indBot k (G ⧸ S) X) :=
   fromIndBot _ (IndV.mk (⊥ : Subgroup (G ⧸ S)).subtype
@@ -743,8 +779,8 @@ private theorem indBotToIndBotQuotient_hom_mk (g : G) (x : X) :
   rw [indBotToIndBotQuotient, fromIndBot_hom_mk]
   exact (ind_mk _ _ _ _ x).trans (congrArg (fun q => IndV.mk _ _ q x) (by simp))
 
-/-- The map `⟦g S ⊗ₜ x⟧ ↦ ⟦⟦g ⊗ₜ x⟧⟧` from `Ind_⊥^{G ⧸ S} X` to the `S`-coinvariants of
-`Ind_⊥^G X`. -/
+/-- The map $`[g S \otimes x] \mapsto [[g \otimes x]]` from $`\operatorname{Ind}_\bot^{G / S} X` to
+the {lean}`S`-coinvariants of $`\operatorname{Ind}_\bot^G X`. -/
 private def indBotQuotientToCoinvariants :
     indBot k (G ⧸ S) X ⟶ (indBot k G X).quotientToCoinvariants S :=
   fromIndBot _ (Coinvariants.mk _ ∘ₗ IndV.mk (⊥ : Subgroup G).subtype
@@ -760,9 +796,10 @@ private theorem indBotQuotientToCoinvariants_hom_mk (g : G) (x : X) :
   exact congrArg (Coinvariants.mk _)
     ((ind_mk _ _ _ _ x).trans (congrArg (fun q => IndV.mk _ _ q x) (by simp)))
 
-/-- For a normal subgroup `S`, the `S`-coinvariants of the representation induced from the trivial
-subgroup of `G` are induced from the trivial subgroup of `G ⧸ S`:
-`⟦⟦g ⊗ₜ x⟧⟧ ↦ ⟦g S ⊗ₜ x⟧` (`quotientToCoinvariantsIndBotIso_hom_hom_mk`). -/
+/-- For a normal subgroup {lean}`S`, the {lean}`S`-coinvariants of the representation induced from
+the trivial subgroup of {lean}`G` are induced from the trivial subgroup of $`G / S`:
+$`[[g \otimes x]] \mapsto [g S \otimes x]` ({forward}`quotientToCoinvariantsIndBotIso_hom_hom_mk`).
+-/
 def quotientToCoinvariantsIndBotIso :
     (indBot k G X).quotientToCoinvariants S ≅ indBot k (G ⧸ S) X where
   hom := ofHom
@@ -792,7 +829,8 @@ def quotientToCoinvariantsIndBotIso :
 -- As for `indBotCounit_hom_mk`, the generator-evaluation lemmas below are pre-simp lemmas
 -- (`@[simp↓]`): their `IndV.mk` arguments unfold under simp, so `@[simp]` would violate the
 -- `simpNF` linter.
-/-- `Rep.quotientToCoinvariantsIndBotIso` on generators: `⟦⟦g ⊗ₜ x⟧⟧ ↦ ⟦g S ⊗ₜ x⟧`. -/
+/-- {name}`Rep.quotientToCoinvariantsIndBotIso` on generators:
+$`[[g \otimes x]] \mapsto [g S \otimes x]`. -/
 @[simp↓]
 theorem quotientToCoinvariantsIndBotIso_hom_hom_mk (g : G) (x : X) :
     (quotientToCoinvariantsIndBotIso S X).hom.hom (Coinvariants.mk _
@@ -801,8 +839,8 @@ theorem quotientToCoinvariantsIndBotIso_hom_hom_mk (g : G) (x : X) :
         (Representation.trivial k (⊥ : Subgroup (G ⧸ S)) X) (g : G ⧸ S) x :=
   indBotToIndBotQuotient_hom_mk S X g x
 
-/-- The inverse of `Rep.quotientToCoinvariantsIndBotIso` on generators:
-`⟦g S ⊗ₜ x⟧ ↦ ⟦⟦g ⊗ₜ x⟧⟧`. -/
+/-- The inverse of {name}`Rep.quotientToCoinvariantsIndBotIso` on generators:
+$`[g S \otimes x] \mapsto [[g \otimes x]]`. -/
 @[simp↓]
 theorem quotientToCoinvariantsIndBotIso_inv_hom_mk (g : G) (x : X) :
     (quotientToCoinvariantsIndBotIso S X).inv.hom

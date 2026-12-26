@@ -7,17 +7,20 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Restriction.Basic
 
+set_option doc.verso true
+
 /-!
 # Restricting negative Tate cups with a degree-zero class
 
-For a negative-degree Tate class and a degree-zero Tate class, restriction of their cup product
-is the cup product of their restrictions (`cup_res_zero_right`). The degree-zero class is
-represented by an invariant vector, so the result follows from naturality of restriction in the
-coefficient representation (`res_natural`).
+For a negative-degree Tate class and a degree-zero Tate class, restriction of their cup product is
+the cup product of their restrictions
+({name (full := TauCeti.TateCohomology.cup_res_zero_right)}`cup_res_zero_right`). The degree-zero
+class is represented by an invariant vector, so the result follows from naturality of restriction in
+the coefficient representation ({name (full := TauCeti.TateCohomology.res_natural)}`res_natural`).
 
-The lemmas expose the negative-degree restriction law in the `cupH0` normal form used by `simp`.
-The restriction convention follows Artin and Tate, *Class Field Theory*, Preliminaries
-§2, and Brown, *Cohomology of Groups*, Chapter VI §5.
+The lemmas expose the negative-degree restriction law in the {name}`TauCeti.TateCohomology.cupH0`
+normal form used by {tactic}`simp`. The restriction convention follows Artin and Tate, _Class Field
+Theory_, Preliminaries §2, and Brown, _Cohomology of Groups_, Chapter VI §5.
 -/
 
 public noncomputable section
@@ -32,8 +35,8 @@ variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
 
 attribute [local instance] Subgroup.fintypeOfFinite
 
-/-- Restriction commutes with `cupH0` in degree `-1`. This form matches the normal form of a cup
-product with a degree-zero right factor. -/
+/-- Restriction commutes with {name}`cupH0` in degree $`-1`. This form matches the normal form of a
+cup product with a degree-zero right factor. -/
 @[simp]
 theorem cupH0_HNegOneRes_zero_right (M N : Rep k G) (H : Subgroup G)
     (x : tateCohomology M (-1)) (y : tateCohomology N 0) :
@@ -43,8 +46,8 @@ theorem cupH0_HNegOneRes_zero_right (M N : Rep k G) (H : Subgroup G)
   simpa only [cup_zero_right, res_neg_one] using
     cup_res_zero_right M N H (-1) x y
 
-/-- Restriction commutes with `cupH0` in degree at most `-2`. This form matches the normal form
-of a cup product with a degree-zero right factor. -/
+/-- Restriction commutes with {name}`cupH0` in degree at most $`-2`. This form matches the normal
+form of a cup product with a degree-zero right factor. -/
 @[simp]
 theorem cupH0_negSuccRes_zero_right (M N : Rep k G) (H : Subgroup G) (n : ℕ) [NeZero n]
     (x : tateCohomology M (Int.negSucc n)) (y : tateCohomology N 0) :

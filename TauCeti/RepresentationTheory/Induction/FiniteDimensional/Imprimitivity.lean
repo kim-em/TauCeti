@@ -7,37 +7,42 @@ module
 
 public import Mathlib.RepresentationTheory.Subrepresentation
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising a finite-dimensional induced representation
 
-Let `H` be a subgroup of finite index of a group `G`, let `ρ` be a finite-dimensional
-representation of `G` over a field `k`, and let `W` be an `H`-stable subspace of its space `V`.
-The translates `ρ g W` depend only on the coset `gH`, so when they span `V` there are at most
-`[G : H]` of them and `dim V ≤ [G : H] · dim W`. Equality is exactly the condition that the
-translates form a direct sum, that is, that `W` is a system of imprimitivity for `ρ`: then the
-map `Ind_H^G W → V` adjoint to the inclusion `W ⊆ V` is an isomorphism.
+Let $`H` be a subgroup of finite index of a group $`G`, let $`\rho` be a finite-dimensional
+representation of $`G` over a field $`k`, and let $`W` be an $`H`-stable subspace of its space $`V`.
+The translates $`\rho g W` depend only on the coset $`gH`, so when they span $`V` there are at most
+$`[G : H]` of them and $`\dim V \le [G : H] \cdot \dim W`. Equality is exactly the condition that
+the translates form a direct sum, that is, that $`W` is a system of imprimitivity for $`\rho`: then
+the map $`\operatorname{Ind}_H^G W \to V` adjoint to the inclusion $`W \subseteq V` is an
+isomorphism.
 
 This file proves that criterion and its converse, which together describe the representations
-induced from `H` intrinsically, as data inside `V`: `ρ ≅ Ind_H^G σ` for some representation
-`σ` of `H` if and only if some `H`-stable subspace `W` has spanning translates and
-`[G : H] · dim W ≤ dim V`. The intrinsic form is what makes induction comparable across groups
-with the same image in `GL(V)`, where the induced representations themselves live on different
-spaces.
+induced from $`H` intrinsically, as data inside $`V`: $`\rho \cong \operatorname{Ind}_H^G \sigma`
+for some representation $`\sigma` of $`H` if and only if some $`H`-stable subspace $`W` has spanning
+translates and $`[G : H] \cdot \dim W \le \dim V`. The intrinsic form is what makes induction
+comparable across groups with the same image in $`\operatorname{GL}(V)`, where the induced
+representations themselves live on different spaces.
 
 ## Main statements
 
-* `Subrepresentation.finrank_le_index_mul_finrank_of_iSup_map_eq_top`: if the translates of an
-  `H`-stable subspace `W` span `V`, then `dim V ≤ [G : H] · dim W`.
-* `Subrepresentation.nonempty_equiv_ind_of_iSup_map_eq_top`: if moreover
-  `[G : H] · dim W ≤ dim V`, then `ρ` is induced from the representation of `H` on `W`.
-* `Representation.Equiv.exists_iSup_map_eq_top`: conversely, a representation induced from `H`
-  has an `H`-stable subspace with spanning translates and `dim V = [G : H] · dim W`.
+* {forward}`Subrepresentation.finrank_le_index_mul_finrank_of_iSup_map_eq_top`: if the translates of
+  an $`H`-stable subspace $`W` span $`V`, then $`\dim V \le [G : H] \cdot \dim W`.
+* {forward}`Subrepresentation.nonempty_equiv_ind_of_iSup_map_eq_top`: if moreover
+  $`[G : H] \cdot \dim W \le \dim V`, then $`\rho` is induced from the representation of $`H` on
+  $`W`.
+* {forward}`Representation.Equiv.exists_iSup_map_eq_top`: conversely, a representation induced from
+  $`H` has an $`H`-stable subspace with spanning translates and $`\dim V = [G : H] \cdot \dim W`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §3.3 (definition of induced
-  representations through the decomposition `V = ⊕_{gH} ρ(g) W`).
+* J.-P. Serre, _Linear Representations of Finite Groups_, §3.3 (definition of induced
+  representations through the decomposition $`V = \bigoplus_{gH} \rho(g) W`).
 -/
 
 public section
@@ -49,8 +54,8 @@ variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
 namespace Subrepresentation
 
-/-- The map `Ind_H^G W → V` adjoint to the inclusion of an `H`-stable subspace `W`, as an
-intertwining map; it sends `⟦g ⊗ w⟧` to `ρ g⁻¹ w`. -/
+/-- The map $`\operatorname{Ind}_H^G W \to V` adjoint to the inclusion of an {lean}`H`-stable
+subspace {lean}`W`, as an intertwining map; it sends $`[g \otimes w]` to $`\rho g^{-1} w`. -/
 private noncomputable def indLift (W : Subrepresentation (ρ.comp H.subtype)) :
     IntertwiningMap (ind H.subtype W.toRepresentation) ρ where
   toLinearMap := IndV.lift H.subtype W.toSubmodule.subtype fun _ ↦ LinearMap.ext fun _ ↦ rfl
@@ -64,15 +69,16 @@ private theorem indLift_mk_inv (W : Subrepresentation (ρ.comp H.subtype)) (g : 
     IndV.lift_mk (ρ := W.toRepresentation) (τ := ρ) H.subtype W.toSubmodule.subtype
       (fun _ ↦ LinearMap.ext fun _ ↦ rfl) g⁻¹ w
 
-/-- The map `Ind_H^G W → V` is onto as soon as the translates of `W` span `V`. -/
+/-- The map $`\operatorname{Ind}_H^G W \to V` is onto as soon as the translates of {lean}`W` span
+{lean}`V`. -/
 private theorem surjective_indLift (W : Subrepresentation (ρ.comp H.subtype))
     (hW : ⨆ g, W.toSubmodule.map (ρ g) = ⊤) : Function.Surjective (indLift W) := by
   refine LinearMap.range_eq_top.1 (eq_top_iff.2 (hW ▸ iSup_le fun g ↦ ?_))
   rintro _ ⟨w, hw, rfl⟩
   exact ⟨_, indLift_mk_inv W g ⟨w, hw⟩⟩
 
-/-- **Spanning translates bound the dimension.** If the translates `ρ g W` of an `H`-stable
-subspace `W` span `V`, then `dim V ≤ [G : H] · dim W`. -/
+/-- *Spanning translates bound the dimension.* If the translates $`\rho g W` of an {lean}`H`-stable
+subspace {lean}`W` span {lean}`V`, then $`\dim V \le [G : H] \cdot \dim W`. -/
 theorem finrank_le_index_mul_finrank_of_iSup_map_eq_top [H.FiniteIndex]
     (W : Subrepresentation (ρ.comp H.subtype)) (hW : ⨆ g, W.toSubmodule.map (ρ g) = ⊤) :
     finrank k V ≤ H.index * finrank k W.toSubmodule := by
@@ -83,8 +89,9 @@ theorem finrank_le_index_mul_finrank_of_iSup_map_eq_top [H.FiniteIndex]
   · rw [finrank_of_not_finite hV]
     exact Nat.zero_le _
 
-/-- **Imprimitivity criterion.** If the translates `ρ g W` of an `H`-stable subspace `W` span
-`V` and `[G : H] · dim W ≤ dim V`, then `ρ` is induced from the representation of `H` on `W`. -/
+/-- *Imprimitivity criterion.* If the translates $`\rho g W` of an {lean}`H`-stable subspace
+{lean}`W` span {lean}`V` and $`[G : H] \cdot \dim W \le \dim V`, then {lean}`ρ` is induced from the
+representation of {lean}`H` on {lean}`W`. -/
 theorem nonempty_equiv_ind_of_iSup_map_eq_top [H.FiniteIndex] [FiniteDimensional k V]
     (W : Subrepresentation (ρ.comp H.subtype)) (hW : ⨆ g, W.toSubmodule.map (ρ g) = ⊤)
     (hdim : H.index * finrank k W.toSubmodule ≤ finrank k V) :
@@ -100,9 +107,10 @@ end Subrepresentation
 
 namespace Representation
 
-/-- **Induced representations carry a system of imprimitivity.** If `ρ` is induced from a
-representation of a finite-index subgroup `H`, then `V` has an `H`-stable subspace `W`, the image
-of the inducing representation, whose translates span `V` and with `dim V = [G : H] · dim W`. -/
+/-- *Induced representations carry a system of imprimitivity.* If {lean}`ρ` is induced from a
+representation of a finite-index subgroup {lean}`H`, then {lean}`V` has an {lean}`H`-stable subspace
+$`W`, the image of the inducing representation, whose translates span {lean}`V` and with
+$`\dim V = [G : H] \cdot \dim W`. -/
 theorem Equiv.exists_iSup_map_eq_top [H.FiniteIndex] {U : Type*} [AddCommGroup U]
     [Module k U] {σ : Representation k H U} (e : ρ.Equiv (Representation.ind H.subtype σ)) :
     ∃ W : Subrepresentation (ρ.comp H.subtype), ⨆ g, W.toSubmodule.map (ρ g) = ⊤ ∧

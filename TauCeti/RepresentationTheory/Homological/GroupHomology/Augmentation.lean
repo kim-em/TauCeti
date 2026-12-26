@@ -9,25 +9,28 @@ public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSe
 public import TauCeti.RepresentationTheory.Homological.Augmentation.Basic
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.LowDegree
 public import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation connecting map in first group homology
 
-The connecting map of the augmentation sequence sends the first-homology class of `g ⊗ a`
-to the coinvariant class of `[g⁻¹] a - [1] a`. The same formula holds after restricting the
+The connecting map of the augmentation sequence sends the first-homology class of $`g \otimes a` to
+the coinvariant class of $`[g^{-1}] a - [1] a`. The same formula holds after restricting the
 sequence to a subgroup. These formulas identify the connecting-map images of the classes
-`g ⊗ a` in `H₀(G, I_G)` and `H₀(S, I_G)`, which is how the transfer on first homology is compared
-with the group-theoretic transfer (Verlagerung) in
-`TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Abelianization`.
+$`g \otimes a` in $`H_0(G, I_G)` and $`H_0(S, I_G)`, which is how the transfer on first homology is
+compared with the group-theoretic transfer (Verlagerung) in
+{module -checked}`TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Abelianization`.
 
 ## Main results
 
-* `TauCeti.groupHomology.δ_mkH1OfIsTrivial`: the formula for the original sequence.
-* `TauCeti.groupHomology.δ_res_mkH1OfIsTrivial`: the formula for the restricted sequence.
+* {forward}`TauCeti.groupHomology.δ_mkH1OfIsTrivial`: the formula for the original sequence.
+* {forward}`TauCeti.groupHomology.δ_res_mkH1OfIsTrivial`: the formula for the restricted sequence.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
 -/
 
 public noncomputable section
@@ -48,7 +51,7 @@ private theorem shortExact_aug (k G : Type u) [CommRing k] [Group G] :
       (augmentationι_comp_augmentation k G)).ShortExact :=
   augmentationSES_def k G ▸ augmentationSES_shortExact k G
 
-/-- The augmentation connecting map sends `g ⊗ a` to the class of `[g⁻¹] a - [1] a`. -/
+/-- The augmentation connecting map sends $`g \otimes a` to the class of $`[g^{-1}] a - [1] a`. -/
 theorem δ_mkH1OfIsTrivial (g : G) (a : k) :
     δ (augmentationSES_def k G ▸ augmentationSES_shortExact k G) 1 0 rfl
         (mkH1OfIsTrivial (trivial k G k) (Additive.ofMul (Group.Abelianization.of g)) a) =
@@ -60,9 +63,9 @@ theorem δ_mkH1OfIsTrivial (g : G) (a : k) :
     (TauCeti.AugmentationIdeal.singleSub k G a g⁻¹)
     (by rw [TauCeti.AugmentationIdeal.ι_singleSub, d₁₀_single]; simp)
 
-/-- The restricted augmentation connecting map sends `s ⊗ a` to the class of
-`[s⁻¹] a - [1] a`. The short exactness witness may be transported from
-`Rep.augmentationSES_shortExact` through `Rep.augmentationSES_def`. -/
+/-- The restricted augmentation connecting map sends $`s \otimes a` to the class of
+$`[s^{-1}] a - [1] a`. The short exactness witness may be transported from
+{name}`Rep.augmentationSES_shortExact` through {name}`Rep.augmentationSES_def`. -/
 theorem δ_res_mkH1OfIsTrivial (S : Subgroup G)
     (hAug : (ShortComplex.mk (augmentationι k G) (augmentation k G)
       (augmentationι_comp_augmentation k G)).ShortExact) (s : S) (a : k) :

@@ -9,45 +9,54 @@ public import TauCeti.RepresentationTheory.LSPath.Integrality
 public import TauCeti.RepresentationTheory.LSPath.Linked
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.ReflectedChain
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littelmann's lowering operator preserves Lakshmibai–Seshadri paths
 
-Let `π` be a Lakshmibai–Seshadri path of dominant shape `λ` and `αᵢ` a simple root, and write
-`H(t) = ⟨π(t), αᵢ^∨⟩` for its running height, with minimum `h`. When `H(1) - h ≥ 1`, Littelmann's
-lowering operator `f_αᵢ` reflects by `sᵢ` the single piece of the path between the last time `t₀`
-at which `H = h` and the first later time `t₁` at which `H = h + 1`, and keeps the rest
-(`TauCeti.LSPath.exists_lower_toPLPath_eq`). This file proves Littelmann's theorem that the result
-is again the path of an LS path of shape `λ` (`TauCeti.LSPath.exists_toPLPath_eq_of_lower_eq_some`).
+Let $`\pi` be a Lakshmibai–Seshadri path of dominant shape $`\lambda` and $`\alpha_i` a simple root,
+and write $`H(t) = \langle \pi(t), \alpha_i^\vee \rangle` for its running height, with minimum $`h`.
+When $`H(1) - h \ge 1`, Littelmann's lowering operator $`f_{\alpha_i}` reflects by $`s_i` the single
+piece of the path between the last time $`t_0` at which $`H = h` and the first later time $`t_1` at
+which $`H = h + 1`, and keeps the rest ({name}`TauCeti.LSPath.exists_lower_toPLPath_eq`). This file
+proves Littelmann's theorem that the result is again the path of an LS path of shape $`\lambda`
+({forward}`TauCeti.LSPath.exists_toPLPath_eq_of_lower_eq_some`).
 
-In terms of the directions `τ₀ > ⋯ > τ_l` and durations of `π`, with `t₀` a break and `t₁` inside
-the segment `j₁`, the lowered path runs along the list of directions
-`τ₀, …, τ_{k₀ - 1}, sᵢ τ_{k₀}, …, sᵢ τ_{j₁}, τ_{j₁}, …, τ_l`, the segment `j₁` being cut at `t₁`.
-This list is linked (`TauCeti.LSPath.Linked`), so it defines an LS path by
-`TauCeti.LSPath.ofLinked`, which merges repeated directions. The chain conditions at its breaks
-are Littelmann's, proved in `TauCeti.LinearAlgebra.RootSystem.Weyl.ReflectedChain`:
+In terms of the directions $`\tau_0 > \cdots > \tau_l` and durations of $`\pi`, with $`t_0` a break
+and $`t_1` inside the segment $`j_1`, the lowered path runs along the list of directions
+$`\tau_0, \ldots, \tau_{k_0 - 1}, s_i \tau_{k_0}, \ldots, s_i \tau_{j_1}, \tau_{j_1}, \ldots, \tau_l`,
+the segment $`j_1` being cut at $`t_1`. This list is linked ({name}`TauCeti.LSPath.Linked`), so it
+defines an LS path by {name}`TauCeti.LSPath.ofLinked`, which merges repeated directions. The chain
+conditions at its breaks are Littelmann's, proved in
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.ReflectedChain`:
 
-* at `t₀` the height has a local minimum, so `⟨τ_{k₀ - 1} λ, αᵢ^∨⟩ ≤ 0 < ⟨τ_{k₀} λ, αᵢ^∨⟩`, and an
-  `a`-chain from `τ_{k₀ - 1}` down to `τ_{k₀}` gives one down to `sᵢ τ_{k₀}`, possibly of length
-  `0`;
-* at a break `a` strictly inside the reflected piece the height lies strictly between the integers
-  `h` and `h + 1`, so `a ⟨τ λ, αᵢ^∨⟩` is not an integer, and the `a`-chain stays on the positive
-  side of the wall of `αᵢ`, where `sᵢ` carries it to an `a`-chain;
-* at `t₁` the height `h + 1` is an integer, so the cover `τ_{j₁} ⋖ sᵢ τ_{j₁}` is a `t₁`-chain.
+* at $`t_0` the height has a local minimum, so
+  $`\langle \tau_{k_0 - 1} \lambda, \alpha_i^\vee \rangle \le 0 < \langle \tau_{k_0} \lambda, \alpha_i^\vee \rangle`,
+  and an $`a`-chain from $`\tau_{k_0 - 1}` down to $`\tau_{k_0}` gives one down to
+  $`s_i \tau_{k_0}`, possibly of length $`0`;
+* at a break $`a` strictly inside the reflected piece the height lies strictly between the integers
+  $`h` and $`h + 1`, so $`a \langle \tau \lambda, \alpha_i^\vee \rangle` is not an integer, and the
+  $`a`-chain stays on the positive side of the wall of $`\alpha_i`, where $`s_i` carries it to an
+  $`a`-chain;
+* at $`t_1` the height $`h + 1` is an integer, so the cover $`\tau_{j_1} \lessdot s_i \tau_{j_1}` is
+  a $`t_1`-chain.
 
-The integrality statements use that the height at a break `a` before the direction `τ` differs from
-`a ⟨τ λ, αᵢ^∨⟩` by an integer (`TauCeti.LSPath.Linked.exists_sum_take_sub_mul_eq_intCast`).
+The integrality statements use that the height at a break $`a` before the direction $`\tau` differs
+from $`a \langle \tau \lambda, \alpha_i^\vee \rangle` by an integer
+({name}`TauCeti.LSPath.Linked.exists_sum_take_sub_mul_eq_intCast`).
 
 ## Main results
 
-* `TauCeti.LSPath.exists_toPLPath_eq_of_lower_eq_some`: **Littelmann's lowering operator
-  preserves Lakshmibai–Seshadri paths**.
+* {forward}`TauCeti.LSPath.exists_toPLPath_eq_of_lower_eq_some`: *Littelmann's lowering operator
+  preserves Lakshmibai–Seshadri paths*.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), 329--346, Section 4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Sections 1 and 4.
 -/
 
@@ -60,12 +69,12 @@ open RootPairing
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N]
   {P : RootPairing ι ℤ M N} {b : P.Base} [Finite ι] [P.IsReduced] {lam : M}
 
-/-- **Reflecting a rising window of a linked list.** Let `[k₀, j₁]` be a window of entries of a
-linked list along which the heights `⟨τ λ, αᵢ^∨⟩` of the directions are positive, with
-`a ⟨τ λ, αᵢ^∨⟩` nonintegral at the internal breaks `a`, entered from a direction of nonpositive
-height, and followed by an entry with the same direction as its last one, at a break `a` with
-`a ⟨τ λ, αᵢ^∨⟩` integral. Replacing the directions `τ` in the window by `sᵢ τ` keeps the list
-linked. -/
+/-- *Reflecting a rising window of a linked list.* Let $`[k_0, j_1]` be a window of entries of a
+linked list along which the heights $`\langle \tau \lambda, \alpha_i^\vee \rangle` of the directions
+are positive, with $`a \langle \tau \lambda, \alpha_i^\vee \rangle` nonintegral at the internal
+breaks $`a`, entered from a direction of nonpositive height, and followed by an entry with the same
+direction as its last one, at a break $`a` with $`a \langle \tau \lambda, \alpha_i^\vee \rangle`
+integral. Replacing the directions $`\tau` in the window by $`s_i \tau` keeps the list linked. -/
 private theorem Linked.mapIdx_simple_mul (hlam : lam ∈ dominantChamber P b) {t : ℚ}
     {l : List (P.weylGroup × ℚ)} (hl : Linked P b lam t l)
     (hmin : ∀ p ∈ l, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) p.1)
@@ -114,10 +123,10 @@ private theorem Linked.mapIdx_simple_mul (hlam : lam ∈ dominantChamber P b) {t
   · exact ⟨C, hhead, hlast, hC⟩
 
 variable (b) in
-/-- The directions and durations produced from `l` by Littelmann's lowering operator along the
-simple root `αᵢ`: the entries `k₀, …, j₁ - 1` and the first part `(τ, θ d)` of the entry
-`l[j₁] = (τ, d)` are reflected by `sᵢ`, and the rest `(τ, (1 - θ) d)` of that entry and the later
-entries are kept. -/
+/-- The directions and durations produced from {lean}`l` by Littelmann's lowering operator along the
+simple root $`\alpha_i`: the entries $`k_0, \ldots, j_1 - 1` and the first part $`(\tau, \theta d)`
+of the entry $`l[j_1] = (\tau, d)` are reflected by $`s_i`, and the rest $`(\tau, (1 - \theta) d)`
+of that entry and the later entries are kept. -/
 private noncomputable def lowerList (i : b.support) (l : List (P.weylGroup × ℚ)) (k₀ j₁ : ℕ)
     (τ : P.weylGroup) (d θ : ℚ) : List (P.weylGroup × ℚ) :=
   l.take k₀ ++ ((l.take j₁).drop k₀ ++ [(τ, θ * d)]).map
@@ -145,8 +154,8 @@ private theorem sum_map_snd_lowerList (i : b.support) {l : List (P.weylGroup × 
     List.sum_append, List.sum_cons, List.sum_nil, Function.comp_def]
   ring
 
-/-- The list `TauCeti.LSPath.lowerList` is the subdivided list `Dp` with the directions in the
-window `[k₀, j₁]` reflected by `sᵢ`. -/
+/-- The list {name}`TauCeti.LSPath.lowerList` is the subdivided list {lean}`Dp` with the directions
+in the window $`[k_0, j_1]` reflected by $`s_i`. -/
 private theorem lowerList_eq_mapIdx (i : b.support) {l : List (P.weylGroup × ℚ)} {k₀ j₁ : ℕ}
     (hj₁ : j₁ < l.length) (hk₀j₁ : k₀ ≤ j₁) (τ : P.weylGroup) (d θ : ℚ)
     {Dp : List (P.weylGroup × ℚ)}
@@ -167,12 +176,13 @@ private theorem lowerList_eq_mapIdx (i : b.support) {l : List (P.weylGroup × �
     List.length_append, List.length_map, hA, hB]
   split_ifs <;> first | rfl | omega
 
-/-- **The lowered list is linked.** Let `l` be a linked list of minimal coset representatives,
-let `[k₀, j₁]` be a window along which the height `⟨-, αᵢ^∨⟩` of the directions is positive, with
-`a ⟨τ λ, αᵢ^∨⟩` nonintegral at its internal breaks `a`, entered from a direction of nonpositive
-height, and let `θ` cut the entry `l[j₁] = (τ, d)` at an `a`-integral time. Then the list
-`TauCeti.LSPath.lowerList` produced by Littelmann's lowering operator is linked, and its
-directions are minimal coset representatives. -/
+/-- *The lowered list is linked.* Let {lean}`l` be a linked list of minimal coset representatives,
+let $`[k_0, j_1]` be a window along which the height $`\langle -, \alpha_i^\vee \rangle` of the
+directions is positive, with $`a \langle \tau \lambda, \alpha_i^\vee \rangle` nonintegral at its
+internal breaks $`a`, entered from a direction of nonpositive height, and let {lean}`θ` cut the
+entry $`l[j_1] = (\tau, d)` at an $`a`-integral time. Then the list {name}`TauCeti.LSPath.lowerList`
+produced by Littelmann's lowering operator is linked, and its directions are minimal coset
+representatives. -/
 private theorem linked_lowerList (hlam : lam ∈ dominantChamber P b)
     {l : List (P.weylGroup × ℚ)} (hl : Linked P b lam 0 l)
     (hlmin : ∀ p ∈ l, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) p.1)
@@ -239,13 +249,15 @@ private theorem linked_lowerList (hlam : lam ∈ dominantChamber P b)
     exact (hpos k (by omega) hw.1 hw.2).ne'
   · exact hDpmin _ (List.getElem_mem hk')
 
-/-- **The window of a lowering step, from its heights.** Let `D` be a linked list of directions and
-positive durations starting at time `0`, whose heights `hₖ = ∑_{j<k} dⱼ ⟨τⱼ λ, αᵢ^∨⟩` are at least
-the integer `z = h_{k₀}`, rise strictly on the window `[k₀, j₁]`, and reach `z + 1` at the fraction
-`θ > 0` of the entry `j₁`. Then the window satisfies the hypotheses of
-`TauCeti.LSPath.linked_lowerList`: the heights `⟨τ λ, αᵢ^∨⟩` of its directions are positive,
-`a ⟨τ λ, αᵢ^∨⟩` is not an integer at its internal breaks `a`, the direction entering it has
-nonpositive height, and the cut is at a time `a` with `a ⟨τ λ, αᵢ^∨⟩` an integer. -/
+/-- *The window of a lowering step, from its heights.* Let {lean}`D` be a linked list of directions
+and positive durations starting at time $`0`, whose heights
+$`h_k = \sum_{j<k} d_j \langle \tau_j \lambda, \alpha_i^\vee \rangle` are at least the integer
+$`z = h_{k_0}`, rise strictly on the window $`[k_0, j_1]`, and reach $`z + 1` at the fraction
+$`\theta > 0` of the entry {lean}`j₁`. Then the window satisfies the hypotheses of
+{name}`TauCeti.LSPath.linked_lowerList`: the heights $`\langle \tau \lambda, \alpha_i^\vee \rangle`
+of its directions are positive, $`a \langle \tau \lambda, \alpha_i^\vee \rangle` is not an integer
+at its internal breaks $`a`, the direction entering it has nonpositive height, and the cut is at a
+time $`a` with $`a \langle \tau \lambda, \alpha_i^\vee \rangle` an integer. -/
 private theorem lowerList_window_of_heights (hlam : lam ∈ dominantChamber P b)
     {D : List (P.weylGroup × ℚ)} (hD : Linked P b lam 0 D) (hdpos : ∀ p ∈ D, 0 < p.2)
     (i : b.support) {k₀ j₁ : ℕ} (hj₁ : j₁ < D.length) {z : ℤ} {θ : ℚ} (hθ : 0 < θ)
@@ -298,18 +310,20 @@ variable {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
   [Module 𝕜 V]
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
-/-- The reflection `s = Module.preReflection (f αᵢ) F`, for a form `F` inducing `⟨-, αᵢ^∨⟩`,
-sends the segment `d • f (τ λ)` to `d • f ((sᵢ τ) λ)`. -/
+/-- The reflection $`s`, given by {name}`Module.preReflection` applied to $`f(\alpha_i)` and $`F`,
+for a form {lean}`F` inducing $`\langle -, \alpha_i^\vee \rangle`, sends the segment
+$`d \cdot f(\tau \lambda)` to $`d \cdot f((s_i \tau) \lambda)`. -/
 theorem preReflection_smul_apply (f : M →+ V) (i : b.support) (F : Module.Dual 𝕜 V)
     (hF : ∀ m, F (f m) = (P.coroot' i m : 𝕜)) (d : 𝕜) (w : P.weylGroup) :
     Module.preReflection (f (P.root i)) F (d • f (w • lam)) =
       d • f (((weylCoxeterSystem P b).simple i * w) • lam) := by
   rw [map_smul, ← P.map_reflection_eq_preReflection i hF, simple_mul_smul_eq_reflection]
 
-/-- **The rational data of a lowering step.** If Littelmann's lowering operator `f_αᵢ` is defined on
-the path of an LS path `π` of dominant shape, it is presented by the lowered list
-`TauCeti.LSPath.lowerList` of the directions and durations of `π`, for a window `[k₀, j₁]` and a
-cut `θ` satisfying the hypotheses of `TauCeti.LSPath.linked_lowerList`. -/
+/-- *The rational data of a lowering step.* If Littelmann's lowering operator $`f_{\alpha_i}` is
+defined on the path of an LS path {lean}`π` of dominant shape, it is presented by the lowered list
+{name}`TauCeti.LSPath.lowerList` of the directions and durations of {lean}`π`, for a window
+$`[k_0, j_1]` and a cut $`\theta` satisfying the hypotheses of
+{name}`TauCeti.LSPath.linked_lowerList`. -/
 private theorem exists_lower_toPLPath_eq_ofSegments_lowerList (π : LSPath P b lam)
     (hlam : lam ∈ dominantChamber P b) (f : M →+ V) (i : b.support) (F : Module.Dual 𝕜 V)
     (hF : ∀ m, F (f m) = (P.coroot' i m : 𝕜))
@@ -370,10 +384,11 @@ private theorem exists_lower_toPLPath_eq_ofSegments_lowerList (π : LSPath P b l
     List.map_take, List.map_drop, Function.comp_def, preReflection_smul_apply f i F hF,
     Rat.cast_mul, Rat.cast_sub, Rat.cast_one]
 
-/-- **Littelmann's lowering operator preserves Lakshmibai–Seshadri paths.** Let `π` be an LS path of
-dominant shape `λ`, realized in `V` by `f`, let `αᵢ` be a simple root and let `F` be a form on `V`
-inducing the simple coroot pairing `⟨-, αᵢ^∨⟩`. If the lowering operator `f_αᵢ` is defined on the
-path of `π`, then its result is again the path of an LS path of shape `λ`. -/
+/-- *Littelmann's lowering operator preserves Lakshmibai–Seshadri paths.* Let {lean}`π` be an LS
+path of dominant shape $`\lambda`, realized in {lean}`V` by {lean}`f`, let $`\alpha_i` be a simple
+root and let {lean}`F` be a form on {lean}`V` inducing the simple coroot pairing
+$`\langle -, \alpha_i^\vee \rangle`. If the lowering operator $`f_{\alpha_i}` is defined on the path
+of {lean}`π`, then its result is again the path of an LS path of shape $`\lambda`. -/
 theorem exists_toPLPath_eq_of_lower_eq_some (π : LSPath P b lam)
     (hlam : lam ∈ dominantChamber P b) (f : M →+ V) (i : b.support) (F : Module.Dual 𝕜 V)
     (hF : ∀ m, F (f m) = (P.coroot' i m : 𝕜)) {q : PLPath 𝕜 V}

@@ -8,32 +8,38 @@ module
 public import TauCeti.RepresentationTheory.KLR.Content.Restrict
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Basic
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-content cyclotomic quiver Hecke algebras for arbitrary colour sets
 
-The fixed-content cyclotomic quotient `R^Λ(ν)` only involves the relation polynomials of the
-colours occurring in `ν` and the values of the weight `Λ` on them. So, like `R(ν)`
-(`TauCeti.KLR.ContentQuiverHeckeAlgebra`), it makes sense for an arbitrary, possibly infinite,
+The fixed-content cyclotomic quotient $`R^{\Lambda}(\nu)` only involves the relation polynomials of
+the colours occurring in $`\nu` and the values of the weight $`\Lambda` on them. So, like $`R(\nu)`
+({name}`TauCeti.KLR.ContentQuiverHeckeAlgebra`), it makes sense for an arbitrary, possibly infinite,
 colour type.
 
-For finite colour sets, an embedding `f : J ↪ I` matching the relation polynomials and the weights
-restricts the cyclotomic colour restriction to an isomorphism `R^Λ(f ν) ≃ₐ R^Λ'(ν)`
-(`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentRestrictColorsEquiv`).
+For finite colour sets, an embedding $`f : J \hookrightarrow I` matching the relation polynomials
+and the weights restricts the cyclotomic colour restriction to an isomorphism
+$`R^{\Lambda}(f(\nu)) \simeq_{\mathrm{alg}} R^{\Lambda'}(\nu)`
+({forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentRestrictColorsEquiv`).
 
-For an arbitrary colour type, `TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra P Λ ν` is the
-fixed-content cyclotomic quotient of the parameters and the weight restricted to `supp ν`. It is
-the quotient of `R(ν)` by the cyclotomic relations
-(`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentMkAlgHom`), and it is computed on every finite
-colour set containing `supp ν`
-(`TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra.algEquivOfEmbedding`), in particular on `I`
-itself when `I` is finite (`TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra.algEquivCorner`).
-Everything holds over every commutative ring and for all parameters and weights.
+For an arbitrary colour type,
+{forward}`TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra` of $`P`, $`\Lambda`, $`\nu` is the
+fixed-content cyclotomic quotient of the parameters and the weight restricted to
+$`\operatorname{supp}(\nu)`. It is the quotient of $`R(\nu)` by the cyclotomic relations
+({name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentMkAlgHom`), and it is computed on every
+finite colour set containing $`\operatorname{supp}(\nu)`
+({forward}`TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra.algEquivOfEmbedding`), in particular on
+$`I` itself when $`I` is finite
+({forward}`TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra.algEquivCorner`). Everything holds over
+every commutative ring and for all parameters and weights.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
-  Khovanov–Lauda–Rouquier algebras*, §4, for the cyclotomic quotients `R^Λ(ν)`.
+  Khovanov–Lauda–Rouquier algebras*, §4, for the cyclotomic quotients $`R^{\Lambda}(\nu)`.
 -/
 
 public section
@@ -51,16 +57,18 @@ variable {I J k : Type*} [CommRing k] [Fintype I] [DecidableEq I] [Fintype J] [D
   {P : Parameters A k} {P' : Parameters A' k} {n : ℕ} {Λ : I → ℕ} {Λ' : J → ℕ}
   (f : J ↪ I) (hQ : ∀ i j, P.Q (f i) (f j) = P'.Q i j) (hΛ : ∀ j, Λ (f j) = Λ' j)
 
-/-- Cyclotomic colour restriction preserves the content idempotent pushed forward along `f`. -/
+/-- Cyclotomic colour restriction preserves the content idempotent pushed forward along {lean}`f`.
+-/
 theorem restrictColors_mkAlgHom_contentIdempotent_embDomain (ν : J →₀ ℕ) :
     restrictColors (n := n) f hQ hΛ (mkAlgHom (contentIdempotent (ν.embDomain f))) =
       mkAlgHom (contentIdempotent ν) := by
   rw [restrictColors_mkAlgHom, restrictColors_contentIdempotent_embDomain]
 
-/-- **Fixed-content cyclotomic quotients only see the colours of their content.** For an
-embedding of colours `f : J ↪ I` matching the relation polynomials and the weights, and a content
-`ν` on `J`, cyclotomic colour restriction is an isomorphism `R^Λ(f ν) ≃ₐ[k] R^Λ'(ν)`. It sends
-`e(f ∘ j)` to `e(j)` and fixes dots and crossings. -/
+/-- *Fixed-content cyclotomic quotients only see the colours of their content.* For an embedding of
+colours $`f : J \hookrightarrow I` matching the relation polynomials and the weights, and a content
+{lean}`ν` on {lean}`J`, cyclotomic colour restriction is an isomorphism
+$`R^{\Lambda}(f(\nu)) \simeq_{k\text{-alg}} R^{\Lambda'}(\nu)`. It sends $`e(f \circ j)` to $`e(j)`
+and fixes dots and crossings. -/
 def contentRestrictColorsEquiv {ν : J →₀ ℕ} {μ : I →₀ ℕ} (hμ : ν.embDomain f = μ) :
     (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := n) (Λ := Λ) μ).Corner ≃ₐ[k]
       (isIdempotentElem_mkAlgHom_contentIdempotent (P := P') (n := n) (Λ := Λ') ν).Corner :=
@@ -79,7 +87,7 @@ theorem val_contentRestrictColorsEquiv_apply {ν : J →₀ ℕ} {μ : I →₀ 
     (contentRestrictColorsEquiv f hQ hΛ hμ x).val = restrictColors f hQ hΛ x.val :=
   IsIdempotentElem.val_cornerAlgHom_apply _ _ _ _ x
 
-/-- `contentRestrictColorsEquiv` commutes with compression to the fixed-content corners. -/
+/-- {name}`contentRestrictColorsEquiv` commutes with compression to the fixed-content corners. -/
 @[simp]
 theorem contentRestrictColorsEquiv_compress {ν : J →₀ ℕ} {μ : I →₀ ℕ} (hμ : ν.embDomain f = μ)
     (x : CyclotomicQuiverHeckeAlgebra P n Λ) :
@@ -96,11 +104,11 @@ open QuiverHeckeAlgebra CyclotomicQuiverHeckeAlgebra
 
 variable {I k : Type*} [DecidableEq I] [CommRing k] {A : SymmetrizableDatum I}
 
-/-- **The fixed-content cyclotomic quotient `R^Λ(ν)` for an arbitrary colour type.** It is the
-fixed-content cyclotomic quotient `e(ν) R^Λₙ e(ν)`, with `n` the height of `ν`, of the parameters
-and the weight restricted to the finite set of colours occurring in `ν`. For finitely many colours
-it is the corner `e(ν) R^Λₙ(P) e(ν)`
-(`TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra.algEquivCorner`). -/
+/-- *The fixed-content cyclotomic quotient $`R^{\Lambda}(\nu)` for an arbitrary colour type.* It is
+the fixed-content cyclotomic quotient $`e(\nu) R^{\Lambda}_n e(\nu)`, with $`n` the height of
+{lean}`ν`, of the parameters and the weight restricted to the finite set of colours occurring in
+{lean}`ν`. For finitely many colours it is the corner $`e(\nu) R^{\Lambda}_n(P) e(\nu)`
+({forward}`TauCeti.KLR.ContentCyclotomicQuiverHeckeAlgebra.algEquivCorner`). -/
 abbrev ContentCyclotomicQuiverHeckeAlgebra (P : Parameters A k) (Λ : I → ℕ) (ν : I →₀ ℕ) :
     Type _ :=
   (isIdempotentElem_mkAlgHom_contentIdempotent
@@ -116,11 +124,12 @@ variable {J : Type*} [Fintype J] [DecidableEq J] {A' : SymmetrizableDatum J}
   (f : J ↪ I) (hQ : ∀ i j, P.Q (f i) (f j) = P'.Q i j) (hΛ : ∀ j, Λ (f j) = Λ' j)
   {μ : J →₀ ℕ} (hμ : μ.embDomain f = ν)
 
-/-- **`R^Λ(ν)` on any finite set of colours containing its support.** For an embedding of a
-finite colour set `f : J ↪ I`, and parameters `P'` and a weight `Λ'` on `J` matching `P` and `Λ`
-along `f`, the fixed-content cyclotomic quotient `R^Λ(ν)` of `P` is the fixed-content cyclotomic
-quotient on `J` of the content `μ` with `f μ = ν`. Every sequence idempotent `e(i)` goes to `e(j)`
-for the sequence `j` with `f ∘ j = i`, and dots and crossings are fixed. -/
+/-- *$`R^{\Lambda}(\nu)` on any finite set of colours containing its support.* For an embedding of a
+finite colour set $`f : J \hookrightarrow I`, and parameters {lean}`P'` and a weight {lean}`Λ'` on
+{lean}`J` matching {lean}`P` and {lean}`Λ` along {lean}`f`, the fixed-content cyclotomic quotient
+$`R^{\Lambda}(\nu)` of {lean}`P` is the fixed-content cyclotomic quotient on {lean}`J` of the
+content {lean}`μ` with $`f \mu = \nu`. Every sequence idempotent $`e(i)` goes to $`e(j)` for the
+sequence $`j` with $`f \circ j = i`, and dots and crossings are fixed. -/
 def algEquivOfEmbedding :
     ContentCyclotomicQuiverHeckeAlgebra P Λ ν ≃ₐ[k]
       (isIdempotentElem_mkAlgHom_contentIdempotent (P := P') (n := ν.degree) (Λ := Λ') μ).Corner :=
@@ -170,7 +179,8 @@ theorem algEquivOfEmbedding_compress_mkAlgHom_restrictColors
   rw [← algEquivOfEmbedding_compress_restrictColors f hQ hΛ hμ
     (CyclotomicQuiverHeckeAlgebra.mkAlgHom x), restrictColors_mkAlgHom]
 
-/-- `algEquivOfEmbedding` sends `e(i)` to `e(j)` for the sequence `j` with `f ∘ j = i`. -/
+/-- {name}`algEquivOfEmbedding` sends $`e(i)` to $`e(j)` for the sequence {lean}`j` with
+$`f \circ j = i`. -/
 theorem algEquivOfEmbedding_compress_mkAlgHom_e (i : Fin ν.degree → ν.support)
     (j : Fin ν.degree → J) (hij : f ∘ j = Subtype.val ∘ i) :
     algEquivOfEmbedding f hQ hΛ hμ
@@ -182,7 +192,7 @@ theorem algEquivOfEmbedding_compress_mkAlgHom_e (i : Fin ν.degree → ν.suppor
   rw [← algEquivOfEmbedding_compress_mkAlgHom_restrictColors f hQ hΛ hμ (e j), ← hj,
     QuiverHeckeAlgebra.restrictColors_e_comp]
 
-/-- `algEquivOfEmbedding` fixes the dots. -/
+/-- {name}`algEquivOfEmbedding` fixes the dots. -/
 @[simp]
 theorem algEquivOfEmbedding_compress_mkAlgHom_y (r : Fin ν.degree) :
     algEquivOfEmbedding f hQ hΛ hμ
@@ -193,7 +203,7 @@ theorem algEquivOfEmbedding_compress_mkAlgHom_y (r : Fin ν.degree) :
   rw [← algEquivOfEmbedding_compress_mkAlgHom_restrictColors f hQ hΛ hμ (y r),
     QuiverHeckeAlgebra.restrictColors_y]
 
-/-- `algEquivOfEmbedding` fixes the crossings. -/
+/-- {name}`algEquivOfEmbedding` fixes the crossings. -/
 @[simp]
 theorem algEquivOfEmbedding_compress_mkAlgHom_psi (r : Fin (ν.degree - 1)) :
     algEquivOfEmbedding f hQ hΛ hμ
@@ -204,8 +214,8 @@ theorem algEquivOfEmbedding_compress_mkAlgHom_psi (r : Fin (ν.degree - 1)) :
   rw [← algEquivOfEmbedding_compress_mkAlgHom_restrictColors f hQ hΛ hμ (psi r),
     QuiverHeckeAlgebra.restrictColors_psi]
 
-/-- The comparisons of `R(ν)` and `R^Λ(ν)` with a finite set of colours commute with the
-quotient maps. -/
+/-- The comparisons of $`R(\nu)` and $`R^{\Lambda}(\nu)` with a finite set of colours commute with
+the quotient maps. -/
 @[simp]
 theorem algEquivOfEmbedding_contentMkAlgHom (x : ContentQuiverHeckeAlgebra P ν) :
     algEquivOfEmbedding f hQ hΛ hμ
@@ -218,8 +228,8 @@ theorem algEquivOfEmbedding_contentMkAlgHom (x : ContentQuiverHeckeAlgebra P ν)
 
 omit [Fintype J] [DecidableEq J] in
 variable (P Λ ν) in
-/-- **For finitely many colours, `R^Λ(ν)` is the corner `e(ν) R^Λₙ e(ν)`** of the cyclotomic
-quotient on `n = |ν|` strands. -/
+/-- *For finitely many colours, $`R^{\Lambda}(\nu)` is the corner $`e(\nu) R^{\Lambda}_n e(\nu)`* of
+the cyclotomic quotient on $`n = |\nu|` strands. -/
 def algEquivCorner [Fintype I] :
     ContentCyclotomicQuiverHeckeAlgebra P Λ ν ≃ₐ[k]
       (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := ν.degree) (Λ := Λ) ν).Corner :=
@@ -248,7 +258,8 @@ theorem algEquivCorner_contentMkAlgHom (x : ContentQuiverHeckeAlgebra P ν) :
   exact algEquivOfEmbedding_contentMkAlgHom (P' := P) (Λ' := Λ) (μ := ν)
     (Function.Embedding.refl I) (fun _ _ => rfl) (fun _ => rfl) (by simp) x
 
-/-- `algEquivCorner` sends `e(i)` to `e(i)`, viewed as a sequence of colours of `I`. -/
+/-- {name}`algEquivCorner` sends $`e(i)` to $`e(i)`, viewed as a sequence of colours of {lean}`I`.
+-/
 @[simp]
 theorem algEquivCorner_compress_mkAlgHom_e (i : Fin ν.degree → ν.support) :
     algEquivCorner P Λ ν
@@ -258,7 +269,7 @@ theorem algEquivCorner_compress_mkAlgHom_e (i : Fin ν.degree → ν.support) :
         (CyclotomicQuiverHeckeAlgebra.mkAlgHom (e (Subtype.val ∘ i))) :=
   algEquivOfEmbedding_compress_mkAlgHom_e _ _ _ _ i (Subtype.val ∘ i) rfl
 
-/-- `algEquivCorner` fixes the dots. -/
+/-- {name}`algEquivCorner` fixes the dots. -/
 @[simp]
 theorem algEquivCorner_compress_mkAlgHom_y (r : Fin ν.degree) :
     algEquivCorner P Λ ν
@@ -268,7 +279,7 @@ theorem algEquivCorner_compress_mkAlgHom_y (r : Fin ν.degree) :
         (CyclotomicQuiverHeckeAlgebra.mkAlgHom (y r)) :=
   algEquivOfEmbedding_compress_mkAlgHom_y _ _ _ _ r
 
-/-- `algEquivCorner` fixes the crossings. -/
+/-- {name}`algEquivCorner` fixes the crossings. -/
 @[simp]
 theorem algEquivCorner_compress_mkAlgHom_psi (r : Fin (ν.degree - 1)) :
     algEquivCorner P Λ ν

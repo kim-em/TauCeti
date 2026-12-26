@@ -7,22 +7,27 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
 public import TauCeti.Algebra.Homology.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearity of Tate cohomology in the coefficient morphism
 
 Mathlib shows that the Tate complex of a representation of a finite group is an additive functor
-of the representation. This file records that it is moreover `k`-linear, and deduces that Tate
-cohomology in each integer degree is an additive, `k`-linear functor: the map induced on
-`tateCohomology · n` by `c • f` is `c` times the map induced by `f`.
+of the representation. This file records that it is moreover $`k`-linear, and deduces that Tate
+cohomology in each integer degree is an additive, $`k`-linear functor: the map induced on
+$`\operatorname{tateCohomology}(\cdot, n)` by $`c \cdot f` is $`c` times the map induced by $`f`.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.tateComplex_map_smul`: the chain map of Tate complexes induced by
-  `c • f` is `c • tateComplex.map f`.
-* The `Functor.Linear` instances on `tateComplexFunctor k G` and on `tateCohomologyFunctor n`,
-  and the `Functor.Additive` instance on `tateCohomologyFunctor n`.
-* `TauCeti.TateCohomology.smul_bijective`: a bijective scalar action on a representation
+* {forward}`TauCeti.TateCohomology.tateComplex_map_smul`: the chain map of Tate complexes induced by
+  $`c \cdot f` is $`c` times {name}`tateComplex.map` applied to $`f`.
+* The {name (full := CategoryTheory.Functor.Linear)}`Functor.Linear` instances on
+  $`\operatorname{tateComplexFunctor}(k, G)` and on $`\operatorname{tateCohomologyFunctor}(n)`, and
+  the {name (full := CategoryTheory.Functor.Additive)}`Functor.Additive` instance on
+  $`\operatorname{tateCohomologyFunctor}(n)`.
+* {forward}`TauCeti.TateCohomology.smul_bijective`: a bijective scalar action on a representation
   induces a bijective scalar action on its Tate cohomology.
 -/
 
@@ -55,7 +60,7 @@ theorem tateComplex_map_smul {M N : Rep k G} (c : k) (f : M ⟶ N) :
   -- scalar action on `tateComplex` morphisms with the one on `inhomogeneousChains` morphisms.
   · simp only [CochainComplex.ConnectData.map_f, hchains, HomologicalComplex.smul_f_apply]
 
-/-- The Tate complex is a `k`-linear functor of the representation. -/
+/-- The Tate complex is a {lean}`k`-linear functor of the representation. -/
 instance : (tateComplexFunctor k G).Linear k where
   map_smul f c := tateComplex_map_smul c f
 
@@ -66,7 +71,7 @@ instance (n : ℤ) : (tateCohomologyFunctor (R := k) (G := G) n).Additive :=
   inferInstanceAs (tateComplexFunctor k G ⋙
     HomologicalComplex.homologyFunctor (ModuleCat k) (ComplexShape.up ℤ) n).Additive
 
-/-- Tate cohomology in each degree is a `k`-linear functor of the representation. -/
+/-- Tate cohomology in each degree is a {lean}`k`-linear functor of the representation. -/
 instance (n : ℤ) : (tateCohomologyFunctor (R := k) (G := G) n).Linear k :=
   inferInstanceAs <| Functor.Linear k (tateComplexFunctor k G ⋙
     HomologicalComplex.homologyFunctor (ModuleCat k) (ComplexShape.up ℤ) n)

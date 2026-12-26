@@ -7,30 +7,39 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Basic
 public import TauCeti.RepresentationTheory.KLR.Symmetries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The anti-involution of a cyclotomic quiver Hecke algebra
 
-The anti-involution `ω` of the quiver Hecke algebra, `QuiverHeckeAlgebra.reverseOpEquiv`, fixes
-every sequence idempotent, dot and crossing. It sends a generator `y₁ ^ Λ(i₁) e(i)` of the
-cyclotomic ideal to `e(i) y₁ ^ Λ(i₁)`, which is the same element because dots commute with
-sequence idempotents. So `ω` preserves the cyclotomic ideal of every weight `Λ`, and descends
-to an anti-involution `CyclotomicQuiverHeckeAlgebra.reverseOpEquiv` of `R^Λ`, bundled as an
-algebra equivalence `R^Λ ≃ₐ[k] (R^Λ)ᵐᵒᵖ`. This holds over every commutative ring and for all
-parameters.
+The anti-involution $`\omega` of the quiver Hecke algebra,
+{name (full := TauCeti.KLR.QuiverHeckeAlgebra.reverseOpEquiv)}`QuiverHeckeAlgebra.reverseOpEquiv`,
+fixes every sequence idempotent, dot and crossing. It sends a generator $`y_1^{\Lambda}(i_1) e(i)`
+of the cyclotomic ideal to $`e(i) y_1^{\Lambda}(i_1)`, which is the same element because dots
+commute with sequence idempotents. So $`\omega` preserves the cyclotomic ideal of every weight
+$`\Lambda`, and descends to an anti-involution
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.reverseOpEquiv)}`CyclotomicQuiverHeckeAlgebra.reverseOpEquiv`
+of $`R^{\Lambda}`, bundled as an algebra equivalence
+$`R^{\Lambda} \simeq_{k} (R^{\Lambda})^{\mathrm{mop}}` over $`k`. This holds over every commutative
+ring and for all parameters.
 
-Since `ω` fixes every sequence idempotent, it turns a right ideal `e R^Λ` into the left ideal
-`R^Λ e`, and turns statements about right `R^Λ`-modules into statements about left ones.
+Since $`\omega` fixes every sequence idempotent, it turns a right ideal $`e R^{\Lambda}` into the
+left ideal $`R^{\Lambda} e`, and turns statements about right $`R^{\Lambda}`-modules into statements
+about left ones.
 
-The strand reversal `QuiverHeckeAlgebra.strandRevEquiv` does not descend in the same way: it
-moves the cyclotomic relation from the first strand to the last.
+The strand reversal
+{name (full := TauCeti.KLR.QuiverHeckeAlgebra.strandRevEquiv)}`QuiverHeckeAlgebra.strandRevEquiv`
+does not descend in the same way: it moves the cyclotomic relation from the first strand to the
+last.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for the cyclotomic quotients and the use of the
-  anti-involution `ψ` (their notation) to pass between left and right modules.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+  anti-involution $`\psi` (their notation) to pass between left and right modules.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.1, for the anti-involution.
 -/
 
@@ -45,7 +54,7 @@ open MulOpposite QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} {P : Parameters A k} {n : ℕ} {Λ : I → ℕ}
 
-/-- The reflection `ω` of representatives, read in the opposite cyclotomic quotient. -/
+/-- The reflection $`\omega` of representatives, read in the opposite cyclotomic quotient. -/
 private def reverseOpHom :
     CyclotomicQuiverHeckeAlgebra P n Λ →ₐ[k] (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ :=
   lift ((AlgHom.op mkAlgHom).comp (QuiverHeckeAlgebra.reverseOpEquiv P n).toAlgHom)
@@ -66,9 +75,9 @@ private theorem reverseOpHom_comp_self :
   hom_ext (AlgHom.ext fun a => by simp [AlgHom.opComm_apply_apply, reverseOpHom_mkAlgHom])
 
 variable (P n Λ) in
-/-- The anti-involution `ω` of the cyclotomic quotient `R^Λ`, fixing the images of every
-sequence idempotent, dot and crossing, bundled as an algebra equivalence with the opposite
-algebra. It is induced by `QuiverHeckeAlgebra.reverseOpEquiv`. -/
+/-- The anti-involution $`\omega` of the cyclotomic quotient $`R^{\Lambda}`, fixing the images of
+every sequence idempotent, dot and crossing, bundled as an algebra equivalence with the opposite
+algebra. It is induced by {name}`QuiverHeckeAlgebra.reverseOpEquiv`. -/
 def reverseOpEquiv :
     CyclotomicQuiverHeckeAlgebra P n Λ ≃ₐ[k] (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ :=
   AlgEquiv.ofAlgHom reverseOpHom (AlgHom.opComm reverseOpHom)

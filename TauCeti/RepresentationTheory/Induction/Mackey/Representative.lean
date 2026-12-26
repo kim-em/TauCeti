@@ -8,24 +8,27 @@ module
 public import TauCeti.RepresentationTheory.Induction.Mackey.Basic
 public import TauCeti.CategoryTheory.Action.Restriction
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing representatives in Mackey intertwining spaces
 
-Replacing a representative `s` of `H \ G / K` by `h₁ * s * h₂`, with `h₁ ∈ H` and
-`h₂ ∈ K`, identifies the corresponding intertwining spaces. The identification sends `f`
-at the new representative to `B(h₂) ∘ f ∘ A(h₁)` at the old representative. It is linear
-and natural in both representations. In particular it preserves the actual intertwining
+Replacing a representative $`s` of $`H \backslash G / K` by $`h_1 \cdot s \cdot h_2`, with
+$`h_1 \in H` and $`h_2 \in K`, identifies the corresponding intertwining spaces. The identification
+sends $`f` at the new representative to $`B(h_2) \circ f \circ A(h_1)` at the old representative. It
+is linear and natural in both representations. In particular it preserves the actual intertwining
 spaces, rather than only their dimensions or the vanishing of their character pairings.
 
-`Action.mackeyHomCongr` works for actions in any linear category, including modules and
+{forward}`Action.mackeyHomCongr` works for actions in any linear category, including modules and
 finite-dimensional representations. Its definition uses restriction along the conjugation
-isomorphism of the intersection subgroups. The transport depends on the supplied `h₁` and
-`h₂`; no canonical choice of such elements is asserted.
+isomorphism of the intersection subgroups. The transport depends on the supplied $`h_1` and
+$`h_2`; no canonical choice of such elements is asserted.
 
 ## References
 
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory*, Vol. I, §10.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory_, Vol. I, §10.
 -/
 
 public section
@@ -40,9 +43,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
   {k : Type t} [Semiring k] [Linear k C]
   {G : Type w} [Group G] {H K : Subgroup G}
 
-/-- Changing `s` to `h₁ * s * h₂` in a Mackey intertwining space. The map goes from the
-new representative to the old one, by precomposition with `A(h₁)` and postcomposition
-with `B(h₂)`. No finiteness or semisimplicity assumption is needed. -/
+/-- Changing {lean}`s` to $`h_1 \cdot s \cdot h_2` in a Mackey intertwining space. The map goes from
+the new representative to the old one, by precomposition with $`A(h_1)` and postcomposition with
+$`B(h_2)`. No finiteness or semisimplicity assumption is needed. -/
 noncomputable def mackeyHomCongr (k : Type t) [Semiring k] [Linear k C]
     (A : Action C H) (B : Action C K)
     {h₁ h₂ : G} (hh₁ : h₁ ∈ H) (hh₂ : h₂ ∈ K) (s : G) :

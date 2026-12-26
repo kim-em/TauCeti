@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Induction.ClassFunction
 public import TauCeti.RepresentationTheory.CharacterTable.Gallagher
 
+set_option doc.verso true
+
 /-!
 # Inducing restrictions across a normal subgroup
 
@@ -17,8 +19,8 @@ with their degrees as weights. In particular, for an abelian quotient, the induc
 irreducible character that extends is the sum of the irreducible characters lying over it,
 each with multiplicity one.
 
-The decomposition uses Gallagher's correspondence (Isaacs, *Character Theory of Finite Groups*,
-Corollary 6.17) in the form `TauCeti.gallagher_bijOn`.
+The decomposition uses Gallagher's correspondence (Isaacs, _Character Theory of Finite Groups_,
+Corollary 6.17) in the form {name}`TauCeti.gallagher_bijOn`.
 -/
 
 public section

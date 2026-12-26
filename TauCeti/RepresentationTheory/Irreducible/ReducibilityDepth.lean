@@ -8,48 +8,55 @@ module
 public import TauCeti.Data.ENat.LeastBound
 public import TauCeti.RepresentationTheory.Irreducible.Absolute.Residual
 public import TauCeti.RepresentationTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reducibility depth of a representation
 
-Let `ρ` be a representation of a monoid `G` on a module `R` over a commutative ring `O`, and let
-`ϖ ∈ O`; the case of interest is a discrete valuation ring `O` with uniformiser `ϖ` and a torsion
-`O[G]`-module `R` of finite type. Following Liu, Tian, Xiao, Zhang and Zhu, the
-*reducibility depth* of `R` is the least `r ≥ 0` such that
+Let $`\rho` be a representation of a monoid $`G` on a module $`R` over a commutative ring $`O`, and
+let $`\varpi \in O`; the case of interest is a discrete valuation ring $`O` with uniformiser
+$`\varpi` and a torsion $`O[G]`-module $`R` of finite type. Following Liu, Tian, Xiao, Zhang and
+Zhu, the _reducibility depth_ of $`R` is the least $`r \ge 0` such that
 
-1. every `G`-stable `O`-submodule `R' ⊆ R` not contained in `ϖ R` contains `ϖ ^ r R`, and
-2. for every `m`, every `O`-linear `G`-endomorphism of `R / ϖ ^ m R` becomes a scalar after
-   multiplication by `ϖ ^ r`.
+1. every $`G`-stable $`O`-submodule $`R' \subseteq R` not contained in $`\varpi R` contains
+   $`\varpi^r R`, and
+2. for every $`m`, every $`O`-linear $`G`-endomorphism of $`R / \varpi^m R` becomes a scalar after
+   multiplication by $`\varpi^r`.
 
-It measures how far `R` is from having an absolutely irreducible reduction: it vanishes when the
-reduction `R / ϖ R` is absolutely irreducible, and in general it enters the error terms of the
+It measures how far $`R` is from having an absolutely irreducible reduction: it vanishes when the
+reduction $`R / \varpi R` is absolutely irreducible, and in general it enters the error terms of the
 error-tolerant Euler and Kolyvagin system bounds, which reduce to the classical ones when it is
-zero. When `ϖ ^ n` kills `R`, both conditions hold with `r = n`, so the depth is finite.
+zero. When $`\varpi^n` kills $`R`, both conditions hold with $`r = n`, so the depth is finite.
 
-The vanishing theorem has two halves. A `G`-stable submodule `W` not inside `ϖ R` reduces to a
-nonzero subrepresentation of `R / ϖ R`, so `W + ϖ R = R` and `W = R` by Nakayama's lemma
-(`Subrepresentation.eq_top_of_isIrreducible_baseChange`). For endomorphisms, Schur's lemma for
-`R / ϖ R` is lifted one power of `ϖ` at a time: for `M = R / ϖ ^ m R`, an endomorphism `ψ` of `M`
-with image in `ϖ ^ j M` induces, after dividing by `ϖ ^ j`, an endomorphism of `M / ϖ M`, which is
-a scalar `b`, so `ψ - ϖ ^ j b` has image in `ϖ ^ (j + 1) M`
-(`Representation.algebraMap_intertwiningMap_surjective_of_isTorsionBy`).
+The vanishing theorem has two halves. A $`G`-stable submodule $`W` not inside $`\varpi R` reduces to
+a nonzero subrepresentation of $`R / \varpi R`, so $`W + \varpi R = R` and $`W = R` by Nakayama's
+lemma ({name}`Subrepresentation.eq_top_of_isIrreducible_baseChange`). For endomorphisms, Schur's
+lemma for $`R / \varpi R` is lifted one power of $`\varpi` at a time: for $`M = R / \varpi^m R`, an
+endomorphism $`\psi` of $`M` with image in $`\varpi^j M` induces, after dividing by $`\varpi^j`, an
+endomorphism of $`M / \varpi M`, which is a scalar $`b`, so $`\psi - \varpi^j b` has image in
+$`\varpi^{j + 1} M` ({name}`Representation.algebraMap_intertwiningMap_surjective_of_isTorsionBy`).
 
 ## Main definitions
 
-* `Representation.IsReducibilityDepthBound ρ ϖ r`: conditions (1) and (2) above hold for `r`.
-* `Representation.reducibilityDepth ρ ϖ`: the least such `r`, in `ℕ∞`.
+* {forward}`Representation.IsReducibilityDepthBound` of $`\rho`, $`\varpi` and $`r`: conditions (1)
+  and (2) above hold for $`r`.
+* {forward}`Representation.reducibilityDepth` of $`\rho` and $`\varpi`: the least such $`r`, in
+  {lean}`ℕ∞`.
 
 ## Main results
 
-* `Representation.reducibilityDepth_le_iff`: `reducibilityDepth ρ ϖ ≤ r` exactly when `r` is a
-  reducibility depth bound.
-* `Representation.reducibilityDepth_le_of_isTorsionBy`: if `ϖ ^ n` kills `R`, the depth is at
-  most `n`.
-* `Representation.lt_reducibilityDepth_of_not_le`: a `G`-stable submodule not inside `ϖ R` and
-  missing `ϖ ^ d R` shows that the depth exceeds `d`.
-* `Representation.reducibilityDepth_eq_zero_of_isAbsolutelyIrreducible_baseChange`: over a local
-  ring with principal maximal ideal `(ϖ)`, a representation on a finite module whose reduction is
-  absolutely irreducible has reducibility depth zero.
+* {forward}`Representation.reducibilityDepth_le_iff`:
+  $`\operatorname{reducibilityDepth}(\rho, \varpi) \le r` exactly when $`r` is a reducibility depth
+  bound.
+* {forward}`Representation.reducibilityDepth_le_of_isTorsionBy`: if $`\varpi^n` kills $`R`, the
+  depth is at most $`n`.
+* {forward}`Representation.lt_reducibilityDepth_of_not_le`: a $`G`-stable submodule not inside
+  $`\varpi R` and missing $`\varpi^d R` shows that the depth exceeds $`d`.
+* {forward}`Representation.reducibilityDepth_eq_zero_of_isAbsolutelyIrreducible_baseChange`: over a
+  local ring with principal maximal ideal $`(\varpi)`, a representation on a finite module whose
+  reduction is absolutely irreducible has reducibility depth zero.
 
 ## References
 
@@ -68,14 +75,15 @@ namespace Representation
 
 /-! ### The definition -/
 
-/-- `r` bounds the **reducibility depth** of `ρ` with respect to `ϖ` (Liu–Tian–Xiao–Zhang–Zhu,
-Definition 2.3.2): every subrepresentation not contained in `ϖ R` contains `ϖ ^ r R`, and for every
-`m`, `ϖ ^ r` times any intertwining endomorphism of the reduction `R / ϖ ^ m R` is a scalar. -/
+/-- {lean}`r` bounds the *reducibility depth* of {lean}`ρ` with respect to {lean}`ϖ`
+(Liu–Tian–Xiao–Zhang–Zhu, Definition 2.3.2): every subrepresentation not contained in $`\varpi R`
+contains $`\varpi^r R`, and for every $`m`, $`\varpi^r` times any intertwining endomorphism of the
+reduction $`R / \varpi^m R` is a scalar. -/
 structure IsReducibilityDepthBound (ρ : Representation O G R) (ϖ : O) (r : ℕ) : Prop where
-  /-- A subrepresentation not contained in `ϖ R` contains `ϖ ^ r R`. -/
+  /-- A subrepresentation not contained in $`\varpi R` contains $`\varpi^r R`. -/
   pow_smul_top_le (W : Subrepresentation ρ) (hW : ¬W.toSubmodule ≤ ϖ • ⊤) :
     ϖ ^ r • ⊤ ≤ W.toSubmodule
-  /-- `ϖ ^ r` times an intertwining endomorphism of `R / ϖ ^ m R` is a scalar. -/
+  /-- $`\varpi^r` times an intertwining endomorphism of $`R / \varpi^m R` is a scalar. -/
   exists_pow_smul_eq_algebraMap (m : ℕ)
     (f : IntertwiningMap (ρ.quotSMulTop (ϖ ^ m)) (ρ.quotSMulTop (ϖ ^ m))) :
     ∃ a : O, ϖ ^ r • f = algebraMap O _ a
@@ -95,33 +103,36 @@ theorem IsReducibilityDepthBound.mono {r s : ℕ} (h : ρ.IsReducibilityDepthBou
     rw [← Nat.sub_add_cancel hrs, pow_add, mul_smul, ha]
     simp [mul_smul]
 
-/-- The **reducibility depth** of a representation `ρ` with respect to `ϖ`
-(Liu–Tian–Xiao–Zhang–Zhu, Definition 2.3.2): the least `r` such that every subrepresentation not
-contained in `ϖ R` contains `ϖ ^ r R`, and `ϖ ^ r` times every intertwining endomorphism of every
-reduction `R / ϖ ^ m R` is a scalar. It is `⊤` when there is no such `r`. -/
+/-- The *reducibility depth* of a representation {lean}`ρ` with respect to {lean}`ϖ`
+(Liu–Tian–Xiao–Zhang–Zhu, Definition 2.3.2): the least $`r` such that every subrepresentation not
+contained in $`\varpi R` contains $`\varpi^r R`, and $`\varpi^r` times every intertwining
+endomorphism of every reduction $`R / \varpi^m R` is a scalar. It is {lean}`(⊤ : ℕ∞)` when there is
+no such $`r`.
+-/
 noncomputable def reducibilityDepth (ρ : Representation O G R) (ϖ : O) : ℕ∞ :=
   TauCeti.leastENatBound (ρ.IsReducibilityDepthBound ϖ)
 
-/-- The reducibility depth is at most `r` exactly when `r` is a reducibility depth bound. -/
+/-- The reducibility depth is at most {lean}`r` exactly when {lean}`r` is a reducibility depth
+bound. -/
 @[simp]
 theorem reducibilityDepth_le_iff {r : ℕ} :
     ρ.reducibilityDepth ϖ ≤ r ↔ ρ.IsReducibilityDepthBound ϖ r :=
   TauCeti.leastENatBound_le_iff_of_monotone (fun _ _ hrs h ↦ h.mono hrs) r
 
-/-- The reducibility depth vanishes exactly when `0` is a reducibility depth bound. -/
+/-- The reducibility depth vanishes exactly when $`0` is a reducibility depth bound. -/
 @[simp]
 theorem reducibilityDepth_eq_zero_iff :
     ρ.reducibilityDepth ϖ = 0 ↔ ρ.IsReducibilityDepthBound ϖ 0 :=
   TauCeti.leastENatBound_eq_zero_iff
 
-/-- The reducibility depth is infinite exactly when no `r` is a reducibility depth bound. -/
+/-- The reducibility depth is infinite exactly when no $`r` is a reducibility depth bound. -/
 @[simp]
 theorem reducibilityDepth_eq_top_iff :
     ρ.reducibilityDepth ϖ = ⊤ ↔ ∀ r : ℕ, ¬ρ.IsReducibilityDepthBound ϖ r :=
   TauCeti.leastENatBound_eq_top_iff
 
-/-- If `ϖ ^ n` kills `R`, then `n` is a reducibility depth bound: `ϖ ^ n R = 0`, and `ϖ ^ n` kills
-every endomorphism of a quotient of `R`. -/
+/-- If $`\varpi^n` kills {lean}`R`, then {lean}`n` is a reducibility depth bound: $`\varpi^n R = 0`,
+and $`\varpi^n` kills every endomorphism of a quotient of {lean}`R`. -/
 theorem isReducibilityDepthBound_of_isTorsionBy {n : ℕ}
     (hn : Module.IsTorsionBy O R (ϖ ^ n)) : ρ.IsReducibilityDepthBound ϖ n where
   pow_smul_top_le W _ := hn.smul_top_eq_bot.trans_le bot_le
@@ -130,13 +141,14 @@ theorem isReducibilityDepthBound_of_isTorsionBy {n : ℕ}
     obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective _ (f x)
     simp [← hy, ← Submodule.Quotient.mk_smul, hn (x := y)]
 
-/-- If `ϖ ^ n` kills `R`, the reducibility depth is at most `n`; in particular it is finite. -/
+/-- If $`\varpi^n` kills {lean}`R`, the reducibility depth is at most {lean}`n`; in particular it is
+finite. -/
 theorem reducibilityDepth_le_of_isTorsionBy {n : ℕ} (hn : Module.IsTorsionBy O R (ϖ ^ n)) :
     ρ.reducibilityDepth ϖ ≤ n :=
   reducibilityDepth_le_iff.mpr (isReducibilityDepthBound_of_isTorsionBy hn)
 
-/-- A subrepresentation that is not contained in `ϖ R` and does not contain `ϖ ^ d R` shows that
-the reducibility depth exceeds `d`. -/
+/-- A subrepresentation that is not contained in $`\varpi R` and does not contain $`\varpi^d R`
+shows that the reducibility depth exceeds {lean}`d`. -/
 theorem lt_reducibilityDepth_of_not_le {d : ℕ} (W : Subrepresentation ρ)
     (hW : ¬W.toSubmodule ≤ ϖ • ⊤) (hd : ¬ϖ ^ d • ⊤ ≤ W.toSubmodule) :
     (d : ℕ∞) < ρ.reducibilityDepth ϖ :=
@@ -144,12 +156,12 @@ theorem lt_reducibilityDepth_of_not_le {d : ℕ} (W : Subrepresentation ρ)
 
 /-! ### Vanishing of the reducibility depth -/
 
-/-- **Absolutely irreducible reduction forces reducibility depth zero**
-(Liu–Tian–Xiao–Zhang–Zhu, §2.3). Let `O` be a local ring with principal maximal ideal `(ϖ)`, such
-as a discrete valuation ring with uniformiser `ϖ` or one of its quotients `O / ϖ ^ n`, and let `R`
-be a finite `O`-module. If the reduction `κ ⊗_O R = R / ϖ R` of `ρ` is absolutely irreducible, then
-every subrepresentation not contained in `ϖ R` is `R`, and every intertwining endomorphism of every
-`R / ϖ ^ m R` is a scalar. -/
+/-- *Absolutely irreducible reduction forces reducibility depth zero* (Liu–Tian–Xiao–Zhang–Zhu,
+§2.3). Let {lean}`O` be a local ring with principal maximal ideal $`(\varpi)`, such as a discrete
+valuation ring with uniformiser {lean}`ϖ` or one of its quotients $`O / \varpi^n`, and let {lean}`R`
+be a finite {lean}`O`-module. If the reduction $`\kappa \otimes_O R = R / \varpi R` of {lean}`ρ` is
+absolutely irreducible, then every subrepresentation not contained in $`\varpi R` is {lean}`R`, and
+every intertwining endomorphism of every $`R / \varpi^m R` is a scalar. -/
 theorem reducibilityDepth_eq_zero_of_isAbsolutelyIrreducible_baseChange [IsLocalRing O]
     [Module.Finite O R] (hϖ : maximalIdeal O = Ideal.span {ϖ})
     (h : (ρ.baseChange (ResidueField O)).IsAbsolutelyIrreducible) :

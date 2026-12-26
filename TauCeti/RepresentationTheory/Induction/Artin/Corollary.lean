@@ -9,14 +9,17 @@ public import TauCeti.RepresentationTheory.Induction.Artin.Basic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import TauCeti.RepresentationTheory.CharacterTable.Determined
 import TauCeti.RepresentationTheory.CharacterTable.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artin's fixed-point corollary for rational representations
 
 A rational representation of a finite group is determined by the dimensions of its fixed spaces
-under cyclic subgroups. In character language the invariant attached to `C ≤ G` is the raw sum
+under cyclic subgroups. In character language the invariant attached to $`C \le G` is the raw sum
 
-`∑ c : C, χ(c) = |C| · dim V^C`.
+$`\sum_{c \in C} \chi(c) = |C| \cdot \dim V^C`.
 
 This module provides the subgroup character sum and identifies it with the corresponding
 fixed-space dimension. Equality of these invariants on every cyclic subgroup determines a
@@ -24,16 +27,16 @@ rational representation up to isomorphism, both in character-sum form and in fix
 
 ## Main result
 
-* `FDRep.nonempty_iso_of_subgroupCharacterSum_eq_cyclic`: two rational representations with
+* {forward}`FDRep.nonempty_iso_of_subgroupCharacterSum_eq_cyclic`: two rational representations with
   equal character sums on every cyclic subgroup are isomorphic.
-* `FDRep.subgroupCharacterSum`: the character sum over a finite subgroup, with the finite
+* {forward}`FDRep.subgroupCharacterSum`: the character sum over a finite subgroup, with the finite
   structure chosen canonically up to proof irrelevance.
-* `FDRep.nonempty_iso_of_finrank_invariants_eq_cyclic`: the equivalent fixed-space-dimension
-  formulation.
+* {forward}`FDRep.nonempty_iso_of_finrank_invariants_eq_cyclic`: the equivalent
+  fixed-space-dimension formulation.
 
 ## References
 
-See J.-P. Serre, *Linear Representations of Finite Groups*, Part II, §9.2.
+See J.-P. Serre, _Linear Representations of Finite Groups_, Part II, §9.2.
 -/
 
 public section
@@ -52,7 +55,7 @@ noncomputable def _root_.FDRep.subgroupCharacterSum {k : Type*} {G : Type u} [Fi
   let _ : Fintype C := Fintype.ofFinite C
   exact ∑ c : C, X.character (c : G)
 
-/-- The subgroup character sum is the sum over any supplied `Fintype` structure on the
+/-- The subgroup character sum is the sum over any supplied {name}`Fintype` structure on the
 subgroup. -/
 @[simp]
 theorem _root_.FDRep.subgroupCharacterSum_eq_sum {k : Type*} {G : Type u} [Field k] [Group G]
@@ -66,8 +69,8 @@ theorem _root_.FDRep.subgroupCharacterSum_eq_sum {k : Type*} {G : Type u} [Field
   · intro
     simp
 
-/-- The character sum over `C` is `|C|` times the dimension of the fixed space of the restricted
-representation. -/
+/-- The character sum over {lean}`C` is $`|C|` times the dimension of the fixed space of the
+restricted representation. -/
 theorem _root_.FDRep.subgroupCharacterSum_eq_card_mul_finrank_invariants
     {k : Type*} {G : Type u} [Field k] [Group G]
     (X : FDRep k G) (C : Subgroup G) [Finite C] [Invertible (Nat.card C : k)] :
@@ -88,9 +91,9 @@ theorem _root_.FDRep.subgroupCharacterSum_eq_card_mul_finrank_invariants
     _ = (Nat.card C : k) *
         Module.finrank k (_root_.Representation.invariants (Subgroup.resFDRep C X).ρ) := by rw [hav]
 
-/-- **Artin's fixed-point corollary.** A rational representation of a finite group is determined
-by the sums of its character over the cyclic subgroups. Equivalently, since the sum over `C` is
-`|C|` times the dimension of the `C`-fixed space, it is determined by those fixed-space
+/-- *Artin's fixed-point corollary.* A rational representation of a finite group is determined
+by the sums of its character over the cyclic subgroups. Equivalently, since the sum over $`C` is
+$`|C|` times the dimension of the $`C`-fixed space, it is determined by those fixed-space
 dimensions. -/
 theorem _root_.FDRep.nonempty_iso_of_subgroupCharacterSum_eq_cyclic
     {G : Type u} [Group G] [Finite G]
@@ -148,7 +151,7 @@ theorem _root_.FDRep.nonempty_iso_of_subgroupCharacterSum_eq_cyclic
       exact sub_eq_zero.mp <| (mul_eq_zero.mp hmul).resolve_left (Nat.cast_ne_zero.mpr hcard)
   exact hchar (orderOf g) g rfl
 
-/-- **Artin's fixed-point corollary, in invariant-space form.** Two rational representations are
+/-- *Artin's fixed-point corollary, in invariant-space form.* Two rational representations are
 isomorphic when the dimensions of their fixed spaces agree on every cyclic subgroup. -/
 theorem _root_.FDRep.nonempty_iso_of_finrank_invariants_eq_cyclic
     {G : Type u} [Group G] [Finite G]

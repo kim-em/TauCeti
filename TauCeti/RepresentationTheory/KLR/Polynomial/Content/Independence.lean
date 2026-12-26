@@ -7,28 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Independence
 public import TauCeti.RepresentationTheory.KLR.Sequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent polynomial normal forms of fixed content
 
-`contentPolynomialCrossingWordTerm` is the operator of a normal form `ψ_ω p(y)e(i)`
-on the polynomial module indexed by sequences of content `ν`. Its output is in the
-summand indexed by `w • i`, where `w` is the product of the crossing word.
+{forward (full := TauCeti.KLR.contentPolynomialCrossingWordTerm)}`contentPolynomialCrossingWordTerm`
+is the operator of a normal form $`\psi_{\omega} p(y)e(i)` on the polynomial module indexed by
+sequences of content $`\nu`. Its output is in the summand indexed by $`w \cdot i`, where $`w` is the
+product of the crossing word.
 
-For the ordered parameter factors these operators, with monomials for `p` and one
+For the ordered parameter factors these operators, with monomials for $`p` and one
 reduced word for each permutation and source sequence, are linearly independent over
 any commutative coefficient ring. This is the independence input for the basis theorem
 of the fixed-content quiver Hecke algebra, including when the colour set is infinite.
 
-The proof transfers `Parameters.linearIndependent_polynomialCrossingWordTerm` along
-extension by zero from fixed-content families to all sequence families. No polynomial
-representation of the presented algebra, domain assumption, or finiteness assumption
-on the colour set is needed.
+The proof transfers
+{name (full := TauCeti.KLR.Parameters.linearIndependent_polynomialCrossingWordTerm)}`Parameters.linearIndependent_polynomialCrossingWordTerm`
+along extension by zero from fixed-content families to all sequence families. No polynomial
+representation of the presented algebra, domain assumption, or finiteness assumption on the colour
+set is needed.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, Propositions 3.7–3.8.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, Propositions 3.7–3.8.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -42,7 +47,7 @@ open _root_.MvPolynomial
 
 variable {I k : Type*} [CommRing k] {ν : I →₀ ℕ}
 
-/-- Multiply a source polynomial by `p`, apply a crossing word, and insert the result
+/-- Multiply a source polynomial by $`p`, apply a crossing word, and insert the result
 in the transported sequence summand of the fixed-content polynomial module. -/
 def contentPolynomialCrossingWordTerm [DecidableEq I] (F : I → I → MvPolynomial (Fin 2) k)
     (ω : List (Fin (ν.degree - 1))) (i : Seq ν) :

@@ -12,6 +12,8 @@ import TauCeti.RepresentationTheory.CharacterTable.CyclicQuotient
 import TauCeti.RepresentationTheory.CharacterTable.Table
 import TauCeti.RepresentationTheory.Induction.Clifford.PrimeIndex
 
+set_option doc.verso true
+
 /-!
 # Virtual character expansion in prime index
 
@@ -35,16 +37,17 @@ variable {k G : Type u} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Finite
   {N : Subgroup G} [N.Normal] {x : G}
 
 variable (k N x) in
-/-- The indices of the irreducible characters of `N` that are stable under conjugation by `x`. -/
+/-- The indices of the irreducible characters of {lean}`N` that are stable under conjugation by
+{lean}`x`. -/
 abbrev StableIrreducibleIndex : Type :=
   {i : Fin (Nat.card (ConjClasses N)) //
     irreducibleCharacter k i ∘ MulAut.conjNormal x = irreducibleCharacter k i}
 
 noncomputable instance : Fintype (StableIrreducibleIndex k N x) := Fintype.ofFinite _
 
-/-- Distinct pairs of a stable index and a quotient power give distinct Gallagher twists: on `N`
-the twist restricts to the stable character, which recovers the index, and the twists of one
-extension are pairwise distinct. -/
+/-- Distinct pairs of a stable index and a quotient power give distinct Gallagher twists: on
+{lean}`N` the twist restricts to the stable character, which recovers the index, and the twists of
+one extension are pairwise distinct. -/
 private theorem injective_gallagher_twist {χ : StableIrreducibleIndex k N x → G → k}
     (hres : ∀ i (n : N), χ i n = irreducibleCharacter k i.val n) (ε : G ⧸ N →* kˣ)
     (hinj : ∀ i, Set.InjOn (fun (j : Fin N.index) (g : G) => χ i g * (ε g : k) ^ (j : ℕ))
@@ -76,8 +79,8 @@ private theorem exists_indClassFun_eq_of_not_mem_packets (hp : N.index.Prime)
       Set.mem_singleton_iff] at hψθ
     exact ⟨_, hθ, hψθ.symm⟩
 
-/-- Expand a virtual character in the packets of extensions of stable irreducibles of `N`,
-plus induction of a virtual character of `N`. The coefficients within each packet are integers
+/-- Expand a virtual character in the packets of extensions of stable irreducibles of {lean}`N`,
+plus induction of a virtual character of {lean}`N`. The coefficients within each packet are integers
 indexed by the powers of a primitive quotient character. -/
 theorem exists_sum_quotient_twists_add_indClassFun (hp : N.index.Prime) (hx : x ∉ N)
     {ζ : k} (hζ : IsPrimitiveRoot ζ N.index) {X : G → k} (hX : X ∈ virtualCharacters k G) :

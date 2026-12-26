@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.LSPath.RootOperator
 public import TauCeti.RepresentationTheory.LSPath.Reparametrization
 
+set_option doc.verso true
+
 /-!
 # Minimum heights of timed paths
 

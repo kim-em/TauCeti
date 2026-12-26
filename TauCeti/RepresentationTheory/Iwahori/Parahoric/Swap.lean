@@ -11,49 +11,57 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iw
 
 import TauCeti.Data.Fintype.BigOperators
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Parahoric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parahoric-invariant vectors and swap sums over local rings
 
-Let `A` be a commutative local ring with maximal ideal `𝔪` and residue field `k`, set
-`q := Nat.card k` (which is `0` when `k` is infinite), and let `n` be a finite linearly ordered
-index type. For `m : n`, consider the
-parahoric subgroup `P_m := parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) 𝔪` of `GL_n(A)`
-(matrices with `g i j ∈ 𝔪` whenever `j < i` and `j < m`) and its subgroup `P'_m` where row `m` also
-lies in `𝔪` off the diagonal (`parahoricSubgroup (Function.update (fun i ↦
-WithBot.some (OrderDual.toDual (min i m))) m ⊥) 𝔪`).
+Let $`A` be a commutative local ring with maximal ideal $`\mathfrak{m}` and residue field $`k`, set
+$`q :=` {name}`Nat.card` $`k` (which is $`0` when $`k` is infinite), and let $`n` be a finite
+linearly ordered index type. For $`m : n`, consider the parahoric subgroup $`P_m :=`
+{name}`TauCeti.parahoricSubgroup` applied to $`i \mapsto \operatorname{toDual}(\min(i, m))` and
+$`\mathfrak{m}` of $`\operatorname{GL}_n(A)` (matrices with $`g i j \in \mathfrak{m}` whenever
+$`j < i` and $`j < m`) and its subgroup $`P'_m` where row $`m` also lies in $`\mathfrak{m}` off the
+diagonal
+($`\operatorname{parahoricSubgroup}(\operatorname{update}(i \mapsto \operatorname{some}(\operatorname{toDual}(\min(i, m))), m, \bot), \mathfrak{m})`).
 
-Given an `R`-linear representation `ρ` of `GL_n(A)` on `V`, an Iwahori-invariant `R`-linear map
-`φ : V →ₗ[R] W`, and a vector `x : V` fixed by every `p ∈ P_m` whose column `m` lies in `𝔪` off the
-diagonal, this file constructs a `P_m`-invariant vector `y` and a `P'_m`-invariant vector `z` whose
-values under `φ` (and its twists by the transpositions `(m i)`) are explicit weighted sums of
-`a j := ((q - 1) * q ^ #{r : n | r < j}) • φ (ρ (permutationGL (Equiv.swap m j)) x)` for `j ≥ m`:
+Given an $`R`-linear representation $`\rho` of $`\operatorname{GL}_n(A)` on $`V`, an
+Iwahori-invariant $`R`-linear map $`\varphi` from $`V` to $`W`, and a vector $`x : V` fixed by every
+$`p \in P_m` whose column $`m` lies in $`\mathfrak{m}` off the diagonal, this file constructs a
+$`P_m`-invariant vector $`y` and a $`P'_m`-invariant vector $`z` whose values under $`\varphi` (and
+its twists by the transpositions $`(m\;i)`) are explicit weighted sums of
+$`a(j) := ((q - 1) \cdot q^{\#\{r : n \mid r < j\}}) \cdot \varphi(\rho(\operatorname{permutationGL}(\operatorname{swap}(m, j)))(x))`
+for $`j \ge m`:
 
-* `φ y = ∑ j : n with m ≤ j, a j`;
-* `q • φ (ρ (permutationGL (Equiv.swap m i)) z) = (q - 1) • ∑ j : n with i < j, a j + q • a i`
-  for every `i ≥ m`.
+* $`\varphi(y) = \sum_{j : n,\ m \le j} a(j)`;
+* $`q \cdot \varphi(\rho(\operatorname{permutationGL}(\operatorname{swap}(m, i)))(z)) = (q - 1) \cdot \sum_{j : n,\ i < j} a(j) + q \cdot a(i)`
+  for every $`i \ge m`.
 
-When `k` is finite, these vectors are obtained by summing `ρ p x` over the residue-field columns
-`c : n → k` arising as column `m` mod `𝔪` of elements of `P_m` (all such columns for `y`, and
-those with `c m ≠ 0` for `z`), and counting the columns by their last nonzero coordinate
-(`Fintype.sum_by_last_nonzero_coord`); when `k` is infinite, `q = 0` and `y = z = 0` works
-trivially.
+When $`k` is finite, these vectors are obtained by summing $`\rho p x` over the residue-field
+columns $`c : n \to k` arising as column $`m` mod $`\mathfrak{m}` of elements of $`P_m` (all such
+columns for $`y`, and those with $`c m \ne 0` for $`z`), and counting the columns by their last
+nonzero coordinate ({name}`Fintype.sum_by_last_nonzero_coord`); when $`k` is infinite, $`q = 0` and
+$`y = z = 0` works trivially.
 
 ## Main results
 
-* `Representation.exists_parahoric_invariant_and_swap_sum`: existence of the `P_m`-invariant vector
-  `y` and `P'_m`-invariant vector `z` with the swap-sum formulas above.
-* `Representation.exists_parahoric_invariant_and_swap_sum_split`: variant taking
-  `TauCeti.parahoricSubgroupMinCol`-invariance and splitting the `j = m` term out of `φ y`.
+* {forward}`Representation.exists_parahoric_invariant_and_swap_sum`: existence of the
+  $`P_m`-invariant vector $`y` and $`P'_m`-invariant vector $`z` with the swap-sum formulas above.
+* {forward}`Representation.exists_parahoric_invariant_and_swap_sum_split`: variant taking
+  {name}`TauCeti.parahoricSubgroupMinCol`-invariance and splitting the $`j = m` term out of
+  $`\varphi y`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* Adapted from `src/Lib/LocalGL/Iwahori/SphericalExponents.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.exists_compactMean_and_swap_eq_sum`, generalized here to any commutative local ring, any
-  finite linearly ordered index type, and any `R`-linear representation without smoothness or
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/SphericalExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SphericalExponents.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the
+  source's lemma on compact means and swap sums, generalized here to any commutative local ring, any
+  finite linearly ordered index type, and any $`R`-linear representation without smoothness or
   averaging hypotheses.
 -/
 
@@ -214,14 +222,17 @@ private theorem apply_sum_extendParahoricCol_ne_zero [Fintype (IsLocalRing.Resid
 
 end Helpers
 
-/-- Given an `R`-linear representation `ρ` of `GL_n(A)` over a commutative local ring `A` with
-residue field `k` of cardinality `q = Nat.card k`, an Iwahori-invariant `R`-linear map
-`φ : V →ₗ[R] W`, and a vector `x : V` fixed by every `p` in the parahoric subgroup
-`P_m = parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) 𝔪` whose column `m` lies in `𝔪` off
-the diagonal, there exist a `P_m`-invariant vector `y` and a `P'_m`-invariant vector `z` (where
-`P'_m` additionally requires row `m` to lie in `𝔪` off the diagonal) whose images under `φ` and its
-transposition twists `(m i)` are weighted sums of
-`a j = ((q - 1) * q ^ #{r : n | r < j}) • φ (ρ (permutationGL (Equiv.swap m j)) x)` over `j ≥ m`.
+/-- Given an {lean}`R`-linear representation {lean}`ρ` of $`\operatorname{GL}_n(A)` over a
+commutative local ring {lean}`A` with residue field $`k` of cardinality
+{forward_lean}`q = Nat.card k`, an Iwahori-invariant {lean}`R`-linear map {lean}`φ : V →ₗ[R] W`, and
+a vector $`x : V` fixed by every $`p` in the parahoric subgroup $`P_m =`
+{lean}`TauCeti.parahoricSubgroup (fun i : n ↦ OrderDual.toDual (min i m)) (IsLocalRing.maximalIdeal A)`
+whose column {lean}`m` lies in $`\mathfrak{m}` off the diagonal, there exist a $`P_m`-invariant
+vector $`y` and a $`P'_m`-invariant vector $`z` (where $`P'_m` additionally requires row {lean}`m`
+to lie in $`\mathfrak{m}` off the diagonal) whose images under {lean}`φ` and its transposition
+twists $`(m\;i)` are weighted sums of
+$`a(j) = ((q - 1) \cdot q^{\#\{r : n \mid r < j\}}) \cdot \varphi(\rho(\operatorname{permutationGL}(\operatorname{swap}(m, j)))(x))`
+over $`j \ge m`.
 -/
 theorem exists_parahoric_invariant_and_swap_sum {R A n V W : Type*} [CommRing R] [CommRing A]
     [IsLocalRing A] [Fintype n] [LinearOrder n] [AddCommGroup V] [Module R V] [AddCommMonoid W]
@@ -293,8 +304,9 @@ theorem exists_parahoric_invariant_and_swap_sum {R A n V W : Type*} [CommRing R]
     · simp only [hfilt, insert_eq_of_mem (mem_singleton_self i), card_singleton, pow_one,
         Nat.card_eq_fintype_card, k]
 
-/-- Variant of `exists_parahoric_invariant_and_swap_sum` taking invariance under
-`TauCeti.parahoricSubgroupMinCol` and splitting the `j = m` term out of the sum for `φ y`. -/
+/-- Variant of {name}`exists_parahoric_invariant_and_swap_sum` taking invariance under
+{name}`TauCeti.parahoricSubgroupMinCol` and splitting the $`j = m` term out of the sum for
+$`\varphi y`. -/
 theorem exists_parahoric_invariant_and_swap_sum_split {R A n V W : Type*} [CommRing R]
     [CommRing A] [IsLocalRing A] [Fintype n] [LinearOrder n] [AddCommGroup V] [Module R V]
     [AddCommMonoid W] [Module R W] (ρ : Representation R (GL n A) V) (φ : V →ₗ[R] W) (m : n)

@@ -10,79 +10,89 @@ public import TauCeti.LinearAlgebra.Ray
 
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-linear paths up to reparametrization
 
-Littelmann's path model works with piecewise-linear paths `π : [0, 1] → V` starting at `π 0 = 0`
-in a vector space `V` over an ordered field `𝕜` (the weight space `X ⊗ ℚ` or `X ⊗ ℝ` of a root
-datum), identified up to nondecreasing surjective piecewise-linear reparametrization. A finite
-presentation of such a path is a subdivision `0 = t₀ ≤ t₁ ≤ ⋯ ≤ tₙ = 1` on whose pieces `π` is
-affine; it is recorded by its list of *segments* `[v₁, …, vₙ]`, `vₖ = π tₖ - π tₖ₋₁`. The lengths
-`tₖ - tₖ₋₁` are not recorded, since a reparametrization can change them at will. Two elementary
+Littelmann's path model works with piecewise-linear paths $`\pi : [0, 1] \to V` starting at
+$`\pi 0 = 0` in a vector space $`V` over an ordered field $`\mathbb{k}` (the weight space
+$`X \otimes \mathbb{Q}` or $`X \otimes \mathbb{R}` of a root datum), identified up to nondecreasing
+surjective piecewise-linear reparametrization. A finite presentation of such a path is a subdivision
+$`0 = t_0 \le t_1 \le \cdots \le t_n = 1` on whose pieces $`\pi` is affine; it is recorded by its
+list of _segments_ $`[v_1, \ldots, v_n]`, $`v_k = \pi t_k - \pi t_{k-1}`. The lengths
+$`t_k - t_{k-1}` are not recorded, since a reparametrization can change them at will. Two elementary
 moves change a presentation but are meant not to change the path it presents:
 
-* a *merge* `[…, v, w, …] ↦ […, v + w, …]` of two adjacent segments pointing in the same
-  direction (`SameRay 𝕜 v w`), whose inverse subdivides a segment;
-* the removal `[…, 0, …] ↦ […, …]` of a stationary segment.
+* a _merge_ $`[\ldots, v, w, \ldots] \mapsto [\ldots, v + w, \ldots]` of two adjacent segments
+  pointing in the same direction ($`\operatorname{SameRay}(\Bbbk, v, w)`), whose inverse subdivides
+  a segment;
+* the removal $`[\ldots, 0, \ldots] \mapsto [\ldots, \ldots]` of a stationary segment.
 
 This file develops these presentations and their normal form. The algorithm
-`TauCeti.PLPath.normalize` removes the stationary segments and merges adjacent segments pointing
-in the same direction, using only the vector-space operations of `V` (so a presentation over `ℚ`
-stays over `ℚ`; no Euclidean arc length is involved). Its output is reduced, and two segment lists
-have the same normal form exactly when they are related by the elementary moves. The type
-`TauCeti.PLPath 𝕜 V` models paths by reduced segment lists, with Littelmann's concatenation
-`π₁ * π₂` as a monoid structure, the endpoint `π 1`, and the reversed path `t ↦ π (1 - t) - π 1`.
+{forward}`TauCeti.PLPath.normalize` removes the stationary segments and merges adjacent segments
+pointing in the same direction, using only the vector-space operations of $`V` (so a presentation
+over $`\mathbb{Q}` stays over $`\mathbb{Q}`; no Euclidean arc length is involved). Its output is
+reduced, and two segment lists have the same normal form exactly when they are related by the
+elementary moves. The type {forward}`TauCeti.PLPath` 𝕜 V models paths by reduced segment lists, with
+Littelmann's concatenation $`\pi_1 \cdot \pi_2` as a monoid structure, the endpoint $`\pi 1`, and
+the reversed path $`t \mapsto \pi (1 - t) - \pi 1`.
 
-This file works with segment lists only. The parametrized paths `𝕜 → V` of presentations with
-durations (running over `[0, duration p]`), and the theorem that two presentations are
-reparametrizations of a common one exactly when their normal forms agree, are in
-`TauCeti/RepresentationTheory/LSPath/Reparametrization.lean`.
+This file works with segment lists only. The parametrized paths $`\mathbb{k} \to V` of presentations
+with durations (running over $`[0, \operatorname{duration}(p)]`), and the theorem that two
+presentations are reparametrizations of a common one exactly when their normal forms agree, are in
+{module -checked}`TauCeti.RepresentationTheory.LSPath.Reparametrization`.
 
 ## Main definitions
 
-* `TauCeti.PLPath.normalize`: the normal form of a segment list, computed by
-  `TauCeti.PLPath.consMerge`.
-* `TauCeti.PLPath.IsReduced`: a segment list with no stationary segment and no two adjacent
+* {forward}`TauCeti.PLPath.normalize`: the normal form of a segment list, computed by
+  {forward}`TauCeti.PLPath.consMerge`.
+* {forward}`TauCeti.PLPath.IsReduced`: a segment list with no stationary segment and no two adjacent
   segments pointing in the same direction.
-* `TauCeti.PLPath.Move`: the elementary moves between segment lists.
-* `TauCeti.PLPath`: the model of piecewise-linear paths up to reparametrization by reduced
+* {forward}`TauCeti.PLPath.Move`: the elementary moves between segment lists.
+* {forward}`TauCeti.PLPath`: the model of piecewise-linear paths up to reparametrization by reduced
   segment lists.
-* `TauCeti.PLPath.ofSegments`: the path presented by a segment list.
-* `TauCeti.PLPath.endpoint`, `TauCeti.PLPath.reverse`, `TauCeti.PLPath.straight`: the endpoint,
-  the reversed path and the straight path `t ↦ t • v`.
-* `TauCeti.PLPath.map`, `TauCeti.PLPath.mapSemilinear`: the linear image of a path, and the
-  semilinear image along a monotone scalar homomorphism.
+* {forward}`TauCeti.PLPath.ofSegments`: the path presented by a segment list.
+* {forward}`TauCeti.PLPath.endpoint`, {forward}`TauCeti.PLPath.reverse`,
+  {forward}`TauCeti.PLPath.straight`: the endpoint, the reversed path and the straight path
+  $`t \mapsto t \cdot v`.
+* {forward}`TauCeti.PLPath.map`, {forward}`TauCeti.PLPath.mapSemilinear`: the linear image of a
+  path, and the semilinear image along a monotone scalar homomorphism.
 
 ## Main results
 
-* `TauCeti.PLPath.normalize_eq_self_iff`: a segment list is its own normal form exactly when it is
-  reduced.
-* `TauCeti.PLPath.normalize_eq_normalize_iff`, `TauCeti.PLPath.ofSegments_eq_ofSegments_iff`: two
-  segment lists have the same normal form, that is define the same `TauCeti.PLPath`, exactly when
-  they are related by the elementary moves.
-* `TauCeti.PLPath.ofSegments_append`: concatenation of presentations presents the product.
-* `TauCeti.PLPath.endpoint_mul`, `TauCeti.PLPath.reverse_mul`, `TauCeti.PLPath.reverse_reverse`:
-  the endpoint is additive and reversal is an involutive anti-automorphism.
-* `TauCeti.PLPath.straight_add`: a straight path along `v + w`, for `v` and `w` in the same ray,
-  is the concatenation of the straight paths along `v` and along `w`.
-* `TauCeti.PLPath.straight_smul_mul_straight_smul`, `TauCeti.PLPath.ofSegments_smul_cons_smul_cons`:
-  subdividing a straight path, or a segment of a segment list, along a ray.
-* `TauCeti.PLPath.ofSegments_append_cut_eq`: cutting a segment at a fraction `θ ∈ [0, 1]`, in the
-  middle of a segment list, does not change the presented path.
-* `TauCeti.PLPath.ofSegments_div_smul_cons_sub_div_smul_cons`: subdividing a segment of a segment
-  list at a fraction `d / e` with `0 ≤ d ≤ e`.
-* `TauCeti.PLPath.ofSegments_ofFn_smul_comp_of_monotone`: regrouping segments along a monotone
-  map does not change the presented path.
-* `TauCeti.PLPath.map_injective`, `TauCeti.PLPath.map_smul_id_injective`: injective linear maps
-  (in particular nonzero scalar dilations) commute with normalization and act injectively on
-  piecewise-linear paths.
+* {forward}`TauCeti.PLPath.normalize_eq_self_iff`: a segment list is its own normal form exactly
+  when it is reduced.
+* {forward}`TauCeti.PLPath.normalize_eq_normalize_iff`,
+  {forward}`TauCeti.PLPath.ofSegments_eq_ofSegments_iff`: two segment lists have the same normal
+  form, that is define the same {forward}`TauCeti.PLPath`, exactly when they are related by the
+  elementary moves.
+* {forward}`TauCeti.PLPath.ofSegments_append`: concatenation of presentations presents the product.
+* {forward}`TauCeti.PLPath.endpoint_mul`, {forward}`TauCeti.PLPath.reverse_mul`,
+  {forward}`TauCeti.PLPath.reverse_reverse`: the endpoint is additive and reversal is an involutive
+  anti-automorphism.
+* {forward}`TauCeti.PLPath.straight_add`: a straight path along $`v + w`, for $`v` and $`w` in the
+  same ray, is the concatenation of the straight paths along $`v` and along $`w`.
+* {forward}`TauCeti.PLPath.straight_smul_mul_straight_smul`,
+  {forward}`TauCeti.PLPath.ofSegments_smul_cons_smul_cons`: subdividing a straight path, or a
+  segment of a segment list, along a ray.
+* {forward}`TauCeti.PLPath.ofSegments_append_cut_eq`: cutting a segment at a fraction
+  $`\theta \in [0, 1]`, in the middle of a segment list, does not change the presented path.
+* {forward}`TauCeti.PLPath.ofSegments_div_smul_cons_sub_div_smul_cons`: subdividing a segment of a
+  segment list at a fraction $`d / e` with $`0 \le d \le e`.
+* {forward}`TauCeti.PLPath.ofSegments_ofFn_smul_comp_of_monotone`: regrouping segments along a
+  monotone map does not change the presented path.
+* {forward}`TauCeti.PLPath.map_injective`, {forward}`TauCeti.PLPath.map_smul_id_injective`:
+  injective linear maps (in particular nonzero scalar dilations) commute with normalization and act
+  injectively on piecewise-linear paths.
 
 ## References
 
-* P. Littelmann, *A Littlewood-Richardson rule for symmetrizable Kac-Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood-Richardson rule for symmetrizable Kac-Moody algebras_, Invent.
   Math. 116 (1994), §1.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §1.
 -/
 
@@ -102,22 +112,22 @@ variable (𝕜 : Type u) {V : Type v} [Field 𝕜] [PartialOrder 𝕜] [IsStrict
 /-! ### The normalization algorithm -/
 
 open scoped Classical in
-/-- Prepend the segment `v` to the segment list `l`, merging it into the first segment of `l` when
-the two point in the same direction, and dropping it when `v = 0` and `l` is empty. This is the
-single step of `TauCeti.PLPath.normalize`. -/
+/-- Prepend the segment {lean}`v` to the segment list $`l`, merging it into the first segment of
+$`l` when the two point in the same direction, and dropping it when $`v = 0` and $`l` is empty. This
+is the single step of {forward}`TauCeti.PLPath.normalize`. -/
 noncomputable def consMerge (v : V) : List V → List V
   | [] => if v = 0 then [] else [v]
   | w :: l => if SameRay 𝕜 v w then (v + w) :: l else v :: w :: l
 
 /-- The normal form of a segment list: the stationary segments are removed and adjacent segments
 pointing in the same direction are merged, by prepending the segments one at a time with
-`TauCeti.PLPath.consMerge`. -/
+{name}`TauCeti.PLPath.consMerge`. -/
 noncomputable def normalize (l : List V) : List V :=
   l.foldr (consMerge 𝕜) []
 
-/-- A segment list is *reduced* if it has no stationary (zero) segment and no two adjacent segments
+/-- A segment list is _reduced_ if it has no stationary (zero) segment and no two adjacent segments
 point in the same direction. Reduced lists are the normal forms of
-`TauCeti.PLPath.normalize`. -/
+{name}`TauCeti.PLPath.normalize`. -/
 structure IsReduced (l : List V) : Prop where
   /-- No segment is stationary. -/
   ne_zero : ∀ v ∈ l, v ≠ 0
@@ -212,7 +222,7 @@ theorem normalize_append_normalize (l₁ l₂ : List V) :
     normalize 𝕜 (l₁ ++ normalize 𝕜 l₂) = normalize 𝕜 (l₁ ++ l₂) := by
   rw [normalize_append, normalize_append, normalize_normalize]
 
-/-- Prepending a segment with `TauCeti.PLPath.consMerge` adds it to the endpoint. -/
+/-- Prepending a segment with {name}`TauCeti.PLPath.consMerge` adds it to the endpoint. -/
 @[simp]
 theorem sum_consMerge (v : V) (l : List V) : (consMerge 𝕜 v l).sum = v + l.sum := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -224,7 +234,7 @@ theorem sum_consMerge (v : V) (l : List V) : (consMerge 𝕜 v l).sum = v + l.su
     · simp [consMerge_cons_of_sameRay hvw, add_assoc]
     · simp [consMerge_cons_of_not_sameRay hvw]
 
-/-- Normalization preserves the endpoint `v₁ + ⋯ + vₙ` of a presentation. -/
+/-- Normalization preserves the endpoint $`v_1 + \cdots + v_n` of a presentation. -/
 @[simp]
 theorem sum_normalize (l : List V) : (normalize 𝕜 l).sum = l.sum := by
   induction l <;> simp [*]
@@ -274,9 +284,9 @@ theorem isReduced_normalize (l : List V) : IsReduced 𝕜 (normalize 𝕜 l) := 
   | nil => exact isReduced_nil
   | cons v l ih => exact ih.consMerge v
 
-/-- Normalization only merges segments in the same ray and drops stationary ones. So if a set `T`
-contains `v + w` for all `v, w ∈ T` in the same ray, and contains every nonstationary segment of
-`l`, then it contains every segment of `normalize 𝕜 l`. -/
+/-- Normalization only merges segments in the same ray and drops stationary ones. So if a set
+{lean}`T` contains $`v + w` for all $`v, w \in T` in the same ray, and contains every nonstationary
+segment of {lean}`l`, then it contains every segment of {lean}`normalize 𝕜 l`. -/
 theorem mem_of_mem_normalize {T : Set V} (hT : ∀ v ∈ T, ∀ w ∈ T, SameRay 𝕜 v w → v + w ∈ T)
     (hl : ∀ v ∈ l, v ≠ 0 → v ∈ T) {v : V} (hv : v ∈ normalize 𝕜 l) : v ∈ T := by
   induction l generalizing v with
@@ -347,7 +357,7 @@ theorem Move.normalize_eq (h : Move 𝕜 l₁ l₂) : normalize 𝕜 l₁ = norm
   | merge m₁ m₂ hvw => simp [normalize_append, consMerge_consMerge hvw]
   | erase_zero m₁ m₂ => simp [normalize_append]
 
-/-- Prepending a segment with `TauCeti.PLPath.consMerge` is a sequence of elementary moves. -/
+/-- Prepending a segment with {name}`TauCeti.PLPath.consMerge` is a sequence of elementary moves. -/
 theorem reflTransGen_move_consMerge (v : V) (l : List V) :
     ReflTransGen (Move 𝕜) (v :: l) (consMerge 𝕜 v l) := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -390,12 +400,12 @@ theorem normalize_reverse_map_neg (l : List V) :
 
 end PLPath
 
-/-- A model of piecewise-linear paths `π : [0, 1] → V` with `π 0 = 0`, up to nondecreasing
+/-- A model of piecewise-linear paths $`\pi : [0, 1] \to V` with $`\pi 0 = 0`, up to nondecreasing
 surjective piecewise-linear reparametrization, by reduced segment lists: a path is meant to be
 recorded by the successive displacements along its maximal straight pieces. See
-`TauCeti.PLPath.ofSegments` for the path presented by an arbitrary segment list, and
-`TauCeti.PLPath.ofSegments_map_snd_eq_iff_exists_isReparam` for the comparison with parametrized
-paths. -/
+{forward}`TauCeti.PLPath.ofSegments` for the path presented by an arbitrary segment list, and
+{name (scope := "TauCeti.RepresentationTheory.LSPath.Reparametrization")}`TauCeti.PLPath.ofSegments_map_snd_eq_iff_exists_isReparam`
+for the comparison with parametrized paths. -/
 @[ext]
 structure PLPath (𝕜 : Type u) (V : Type v) [Field 𝕜] [PartialOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommGroup V] [Module 𝕜 V] where
@@ -417,7 +427,7 @@ variable (𝕜 : Type u) {V : Type v} [Field 𝕜] [PartialOrder 𝕜] [IsStrict
 noncomputable def ofSegments (l : List V) : PLPath 𝕜 V :=
   ⟨normalize 𝕜 l, isReduced_normalize l⟩
 
-/-- The straight path `t ↦ t • v`. -/
+/-- The straight path $`t \mapsto t \cdot v`. -/
 noncomputable def straight (v : V) : PLPath 𝕜 V :=
   ofSegments 𝕜 [v]
 
@@ -437,20 +447,20 @@ theorem ofSegments_segments (p : PLPath 𝕜 V) : ofSegments 𝕜 p.segments = p
 theorem ofSegments_surjective : Function.Surjective (ofSegments 𝕜 : List V → PLPath 𝕜 V) :=
   fun p ↦ ⟨p.segments, ofSegments_segments p⟩
 
-/-- Two segment lists define the same `TauCeti.PLPath`, that is have the same normal form, exactly
-when they are related by elementary moves. -/
+/-- Two segment lists define the same {name}`TauCeti.PLPath`, that is have the same normal form,
+exactly when they are related by elementary moves. -/
 theorem ofSegments_eq_ofSegments_iff :
     ofSegments 𝕜 l₁ = ofSegments 𝕜 l₂ ↔ EqvGen (Move 𝕜) l₁ l₂ := by
   rw [PLPath.ext_iff, segments_ofSegments, segments_ofSegments, normalize_eq_normalize_iff]
 
 /-! ### Concatenation -/
 
-/-- The constant path at `0`. -/
+/-- The constant path at $`0`. -/
 instance : One (PLPath 𝕜 V) :=
   ⟨⟨[], isReduced_nil⟩⟩
 
-/-- Littelmann's concatenation `π₁ * π₂`: traverse `π₁`, then the translate of `π₂` by the endpoint
-of `π₁`. -/
+/-- Littelmann's concatenation $`\pi_1 \cdot \pi_2`: traverse $`\pi_1`, then the translate of
+$`\pi_2` by the endpoint of $`\pi_1`. -/
 noncomputable instance : Mul (PLPath 𝕜 V) :=
   ⟨fun p q ↦ ofSegments 𝕜 (p.segments ++ q.segments)⟩
 
@@ -484,8 +494,8 @@ noncomputable instance : Monoid (PLPath 𝕜 V) where
   mul_one p := by
     rw [← ofSegments_nil, ← ofSegments_segments p, ← ofSegments_append, List.append_nil]
 
-/-- A path presented by `v :: l` is the straight path along `v` followed by the path presented by
-`l`. -/
+/-- A path presented by $`v :: l` is the straight path along {lean}`v` followed by the path
+presented by {lean}`l`. -/
 theorem ofSegments_cons (v : V) (l : List V) :
     ofSegments 𝕜 (v :: l) = straight 𝕜 v * ofSegments 𝕜 l := by
   rw [straight, ← ofSegments_append, List.singleton_append]
@@ -518,7 +528,7 @@ theorem ofSegments_map_filter {α : Type*} (g : α → V) {q : α → Bool} (l :
 
 /-! ### The endpoint -/
 
-/-- The endpoint `π 1` of a path, the sum of its segments. -/
+/-- The endpoint $`\pi 1` of a path, the sum of its segments. -/
 def endpoint (p : PLPath 𝕜 V) : V :=
   p.segments.sum
 
@@ -539,8 +549,8 @@ theorem endpoint_mul (p q : PLPath 𝕜 V) : (p * q).endpoint = p.endpoint + q.e
 
 /-! ### Reversal -/
 
-/-- The reversed path `t ↦ π (1 - t) - π 1`: its segments are those of `π`, negated and in the
-opposite order. -/
+/-- The reversed path $`t \mapsto \pi (1 - t) - \pi 1`: its segments are those of $`\pi`, negated
+and in the opposite order. -/
 def reverse (p : PLPath 𝕜 V) : PLPath 𝕜 V :=
   ⟨(p.segments.map Neg.neg).reverse, p.isReduced.reverse_map_neg⟩
 
@@ -590,15 +600,15 @@ theorem endpoint_straight (v : V) : (straight 𝕜 v).endpoint = v := by
 theorem reverse_straight (v : V) : (straight 𝕜 v).reverse = straight 𝕜 (-v) := by
   simp [straight]
 
-/-- Subdivision: the straight path along `v + w`, for `v` and `w` in the same ray, is the straight
-path along `v` followed by the straight path along `w`. -/
+/-- Subdivision: the straight path along $`v + w`, for {lean}`v` and {lean}`w` in the same ray, is
+the straight path along {lean}`v` followed by the straight path along {lean}`w`. -/
 theorem straight_add (h : SameRay 𝕜 v w) : straight 𝕜 (v + w) = straight 𝕜 v * straight 𝕜 w := by
   rw [straight, straight, straight, ← ofSegments_append, List.singleton_append,
     ofSegments_eq_ofSegments_iff]
   exact .symm _ _ (.rel _ _ (Move.merge [] [] h))
 
-/-- Subdivision along a ray: for `0 ≤ a` and `0 ≤ b`, the straight path along `a • w` followed by
-the straight path along `b • w` is the straight path along `(a + b) • w`. -/
+/-- Subdivision along a ray: for $`0 \le a` and $`0 \le b`, the straight path along $`a \cdot w`
+followed by the straight path along $`b \cdot w` is the straight path along $`(a + b) \cdot w`. -/
 theorem straight_smul_mul_straight_smul {a b : 𝕜} (ha : 0 ≤ a) (hb : 0 ≤ b) (w : V) :
     straight 𝕜 (a • w) * straight 𝕜 (b • w) = straight 𝕜 ((a + b) • w) := by
   rw [add_smul, straight_add ((SameRay.sameRay_nonneg_smul_left w ha).nonneg_smul_right hb)]
@@ -614,16 +624,16 @@ theorem straight_natCast_smul (n : ℕ) (v : V) :
     rw [Nat.cast_succ, ← straight_smul_mul_straight_smul (Nat.cast_nonneg n) zero_le_one,
       one_smul, ih, pow_succ]
 
-/-- Subdividing a segment along its ray does not change the presented path: for `0 ≤ a` and
-`0 ≤ b`, the segments `a • w` and `b • w` present the same path as the single segment
-`(a + b) • w`. -/
+/-- Subdividing a segment along its ray does not change the presented path: for $`0 \le a` and
+$`0 \le b`, the segments $`a \cdot w` and $`b \cdot w` present the same path as the single segment
+$`(a + b) \cdot w`. -/
 theorem ofSegments_smul_cons_smul_cons {a b : 𝕜} (ha : 0 ≤ a) (hb : 0 ≤ b) (w : V)
     (l : List V) : ofSegments 𝕜 (a • w :: b • w :: l) = ofSegments 𝕜 ((a + b) • w :: l) := by
   rw [ofSegments_cons, ofSegments_cons, ← mul_assoc, straight_smul_mul_straight_smul ha hb,
     ofSegments_cons]
 
-/-- Cutting a segment `v` of a path at the fraction `θ ∈ [0, 1]`, in the middle of the segments
-`a ++ m ++ v :: r`, does not change the path presented by the segments. -/
+/-- Cutting a segment {lean}`v` of a path at the fraction $`\theta \in [0, 1]`, in the middle of the
+segments $`a ++ m ++ v :: r`, does not change the path presented by the segments. -/
 theorem ofSegments_append_cut_eq {a m r : List V} {v : V} {θ : 𝕜} (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1) :
     ofSegments 𝕜 (a ++ (m ++ [θ • v]) ++ ((1 - θ) • v :: r)) =
       ofSegments 𝕜 (a ++ m ++ v :: r) := by
@@ -633,16 +643,17 @@ theorem ofSegments_append_cut_eq {a m r : List V} {v : V} {θ : 𝕜} (hθ₀ : 
   rw [hr, ofSegments_append (a ++ m), ofSegments_append (a ++ m),
     ofSegments_smul_cons_smul_cons hθ₀ (sub_nonneg.mpr hθ₁), add_sub_cancel, one_smul]
 
-/-- Subdividing a segment `w` at the fraction `d / e`, for `0 ≤ d ≤ e` and `0 < e`, into the
-segments `(d / e) • w` and `((e - d) / e) • w` does not change the presented path. -/
+/-- Subdividing a segment {lean}`w` at the fraction $`d / e`, for $`0 \le d \le e` and $`0 < e`,
+into the segments $`(d / e) \cdot w` and $`((e - d) / e) \cdot w` does not change the presented
+path. -/
 theorem ofSegments_div_smul_cons_sub_div_smul_cons [PosMulReflectLT 𝕜] {d e : 𝕜} (hd : 0 ≤ d)
     (hde : d ≤ e) (he : 0 < e) (w : V) (l : List V) :
     ofSegments 𝕜 ((d / e) • w :: ((e - d) / e) • w :: l) = ofSegments 𝕜 (w :: l) := by
   rw [ofSegments_smul_cons_smul_cons (div_nonneg hd he.le) (div_nonneg (sub_nonneg.2 hde) he.le),
     ← add_div, add_sub_cancel, div_self he.ne', one_smul]
 
-/-- Appending a segment `e • v K` to segments `c k • v k`, `k : Fin n`, all of which vanish after
-`K`, adds `e` to the coefficient of `v K`. -/
+/-- Appending a segment {lean}`e • v K` to segments $`c k \cdot v k`, $`k : \operatorname{Fin}(n)`,
+all of which vanish after {lean}`K`, adds {lean}`e` to the coefficient of {lean}`v K`. -/
 private theorem ofSegments_ofFn_append_smul {n : ℕ} (v : Fin n → V) {c : Fin n → 𝕜} (hc : 0 ≤ c)
     {K : Fin n} (hK : ∀ k, K < k → c k = 0) {e : 𝕜} (he : 0 ≤ e) :
     ofSegments 𝕜 ((List.ofFn fun k ↦ c k • v k) ++ [e • v K]) =
@@ -665,10 +676,10 @@ private theorem ofSegments_ofFn_append_smul {n : ℕ} (v : Fin n → V) {c : Fin
         ofSegments_zero_cons, ofSegments_nil, mul_one]
       exact ih (fun k ↦ v k.castSucc) (fun k ↦ hc _) (fun k hk ↦ hK _ (by simpa using hk))
 
-/-- **Regrouping segments along a monotone map.** For nonnegative coefficients `c` and a monotone
-map `σ : Fin m → Fin n`, the segments `c i • v (σ i)` present the same path as the segments
-`(∑_{σ i = k} c i) • v k`: consecutive segments along a common vector merge, and the vectors
-`v k` that `σ` misses contribute stationary segments. -/
+/-- *Regrouping segments along a monotone map.* For nonnegative coefficients {lean}`c` and a
+monotone map {lean}`σ : Fin m → Fin n`, the segments $`c(i) \cdot v(\sigma(i))` present the same
+path as the segments $`(\sum_{\sigma i = k} c i) \cdot v k`: consecutive segments along a common
+vector merge, and the vectors $`v(k)` that {lean}`σ` misses contribute stationary segments. -/
 theorem ofSegments_ofFn_smul_comp_of_monotone {m n : ℕ} (v : Fin n → V) {σ : Fin m → Fin n}
     (hσ : Monotone σ) {c : Fin m → 𝕜} (hc : 0 ≤ c) :
     ofSegments 𝕜 (List.ofFn fun i ↦ c i • v (σ i)) =
@@ -708,14 +719,14 @@ theorem ofSegments_map_normalize_semilinear (g : V →ₛₗ[σ] W) (hσ : Monot
   ofSegments_eq_ofSegments_iff.mpr ((Relation.reflTransGen_le_eqvGen _ _ _
     ((reflTransGen_move_normalize l).lift _ fun _ _ h ↦ h.mapSemilinear g hσ)).symm _ _)
 
-/-- The semilinear image of a piecewise-linear path along `g : V →ₛₗ[σ] W` for a monotone scalar
-homomorphism `σ`, defined by mapping its normalized segments and presentation-independent by
-`TauCeti.PLPath.mapSemilinear_ofSegments`. -/
+/-- The semilinear image of a piecewise-linear path along {lean}`g : V →ₛₗ[σ] W` for a monotone
+scalar homomorphism {lean}`σ`, defined by mapping its normalized segments and
+presentation-independent by {forward}`TauCeti.PLPath.mapSemilinear_ofSegments`. -/
 noncomputable def mapSemilinear (p : PLPath 𝕜 V) (g : V →ₛₗ[σ] W) (_hσ : Monotone σ) :
     PLPath 𝕜' W :=
   ofSegments 𝕜' (p.segments.map g)
 
-/-- Definitional unfolding of `PLPath.mapSemilinear`. -/
+/-- Definitional unfolding of {name}`PLPath.mapSemilinear`. -/
 theorem mapSemilinear_def (p : PLPath 𝕜 V) (g : V →ₛₗ[σ] W) (hσ : Monotone σ) :
     p.mapSemilinear g hσ = ofSegments 𝕜' (p.segments.map g) := (rfl)
 
@@ -793,7 +804,7 @@ noncomputable def map (p : PLPath 𝕜 V) (g : V →ₗ[𝕜] W) : PLPath 𝕜 W
 theorem map_def (p : PLPath 𝕜 V) (g : V →ₗ[𝕜] W) : p.map g = ofSegments 𝕜 (p.segments.map g) :=
   (rfl)
 
-/-- For a `𝕜`-linear map, `mapSemilinear` coincides with `PLPath.map`. -/
+/-- For a {lean}`𝕜`-linear map, {name}`mapSemilinear` coincides with {name}`PLPath.map`. -/
 @[simp]
 theorem mapSemilinear_eq_map (p : PLPath 𝕜 V) (g : V →ₗ[𝕜] W)
     (hσ : Monotone (RingHom.id 𝕜) := monotone_id) :
@@ -842,14 +853,14 @@ theorem map_reverse (p : PLPath 𝕜 V) (g : V →ₗ[𝕜] W) :
   mapSemilinear_reverse p g monotone_id
 
 /-- Mapping by the zero linear map collapses every piecewise-linear path to the constant path
-`1`. -/
+$`1`. -/
 @[simp]
 theorem map_zero_linearMap (p : PLPath 𝕜 V) : p.map (0 : V →ₗ[𝕜] W) = 1 := by
   obtain ⟨l, rfl⟩ := ofSegments_surjective p
   apply PLPath.ext
   simp [segments_ofSegments, normalize_eq_nil_iff]
 
-/-- An injective linear map commutes with the single normalization step `consMerge`, since it
+/-- An injective linear map commutes with the single normalization step {name}`consMerge`, since it
 preserves and reflects both zero segments and collinear rays. -/
 theorem consMerge_map_of_injective {g : V →ₗ[𝕜] W} (hg : Function.Injective g)
     (v : V) (l : List V) :

@@ -7,29 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.AsModule
 public import TauCeti.RingTheory.KrullSchmidt.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancelling a common summand from an equivalence of representations
 
-Let `ρ`, `σ` and `τ` be representations of a monoid `G` over a commutative ring `k`, with `τ` on a
-`k`-module of finite length, for instance a finite-dimensional vector space. If `τ ⊕ ρ` and
-`τ ⊕ σ` are equivalent, then so are `ρ` and `σ`
-(`Representation.nonempty_prod_equiv_prod_iff`). No finiteness is needed of `ρ` and `σ`.
+Let $`\rho`, $`\sigma` and $`\tau` be representations of a monoid $`G` over a commutative ring $`k`,
+with $`\tau` on a $`k`-module of finite length, for instance a finite-dimensional vector space. If
+$`\tau \oplus \rho` and $`\tau \oplus \sigma` are equivalent, then so are $`\rho` and $`\sigma`
+({forward}`Representation.nonempty_prod_equiv_prod_iff`). No finiteness is needed of $`\rho` and
+$`\sigma`.
 
-This is Krull–Schmidt cancellation for the `k[G]`-modules of the representations
-(`TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isFiniteLength`), read through the
+This is Krull–Schmidt cancellation for the $`k[G]`-modules of the representations
+({name}`TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isFiniteLength`), read through the
 identification of equivalences of representations with isomorphisms of their modules
-(`TauCeti.Representation.nonempty_equiv_iff`): the module of `τ` has finite length over `k[G]`
-because it has finite length over `k`.
+({name}`TauCeti.Representation.nonempty_equiv_iff`): the module of $`\tau` has finite length over
+$`k[G]` because it has finite length over $`k`.
 
-The main use is with `τ` the trivial representation on the line `k`: an isomorphism of the
-eight-dimensional octonion representations of two homomorphisms into `G₂`, each the trivial line
+The main use is with $`\tau` the trivial representation on the line $`k`: an isomorphism of the
+eight-dimensional octonion representations of two homomorphisms into $`G_2`, each the trivial line
 plus a seven-dimensional representation, gives an isomorphism of the seven-dimensional ones.
 
 ## Main results
 
-* `Representation.nonempty_prod_equiv_prod_iff`: `τ ⊕ ρ` and `τ ⊕ σ` are equivalent exactly when
-  `ρ` and `σ` are.
+* {forward}`Representation.nonempty_prod_equiv_prod_iff`: $`\tau \oplus \rho` and
+  $`\tau \oplus \sigma` are equivalent exactly when $`\rho` and $`\sigma` are.
 -/
 
 public section
@@ -40,10 +44,10 @@ variable {k G U V W : Type*} [CommRing k] [Monoid G] [AddCommGroup U] [Module k 
   [AddCommMonoid V] [Module k V] [AddCommMonoid W] [Module k W] {ρ : Representation k G V}
   {σ : Representation k G W}
 
-/-- **Cancellation of a common summand of finite length.** If `τ` is a representation on a
-Noetherian and Artinian `k`-module, for instance a finite-dimensional vector space, then
-`τ ⊕ ρ` and `τ ⊕ σ` are equivalent exactly when `ρ` and `σ` are. No finiteness is assumed of `ρ`
-and `σ`. -/
+/-- *Cancellation of a common summand of finite length.* If {lean}`τ` is a representation on a
+Noetherian and Artinian {lean}`k`-module, for instance a finite-dimensional vector space, then
+$`\tau \oplus \rho` and $`\tau \oplus \sigma` are equivalent exactly when {lean}`ρ` and {lean}`σ`
+are. No finiteness is assumed of {lean}`ρ` and {lean}`σ`. -/
 theorem nonempty_prod_equiv_prod_iff [IsNoetherian k U] [IsArtinian k U]
     (τ : Representation k G U) :
     Nonempty ((τ.prod ρ).Equiv (τ.prod σ)) ↔ Nonempty (ρ.Equiv σ) := by

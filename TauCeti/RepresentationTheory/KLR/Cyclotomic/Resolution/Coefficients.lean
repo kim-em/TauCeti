@@ -8,11 +8,13 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.Basic
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Content compression of cyclotomic resolution coefficients
 
-On a partial cyclotomic quotient cut by block content `β`, polynomial scalars depend only
-on their coefficients compressed to `R^Λ(β)`. In particular the kernel of coefficient
+On a partial cyclotomic quotient cut by block content $`\beta`, polynomial scalars depend only
+on their coefficients compressed to $`R^{\Lambda}(\beta)`. In particular the kernel of coefficient
 compression annihilates the content cut. This identifies the scalar action needed to
 regard the fixed-content induction presentation over the polynomial ring of its content
 corner, rather than over the full strand algebra.

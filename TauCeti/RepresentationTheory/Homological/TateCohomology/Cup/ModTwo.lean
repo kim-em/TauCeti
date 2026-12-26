@@ -11,28 +11,35 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import TauCeti.Data.ZMod.Four
 import TauCeti.Data.ZMod.Two
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Tate cup square and one-periodicity
 
-For a finite group `G`, the Bockstein for `0 → 𝔽₂ → ℤ/4 → 𝔽₂ → 0` sends a degree-one
-Tate class to its cup square. On lifting a character to the representatives `0, 1`, the
-coboundary records the carry in addition modulo two. This is the calculation used for
-continuous cohomology in `TauCeti.explicitBockstein1_eq_explicitCup11_self`. Here the
-comparison `TauCeti.TateCohomology.cup_fromGroupCohomology_H1π` identifies that carry with
-the product defined by Tate dimension shifting.
+For a finite group $`G`, the Bockstein for
+$`0 \to \mathbb{F}_2 \to \mathbb{Z}/4 \to \mathbb{F}_2 \to 0` sends a degree-one Tate class to its
+cup square. On lifting a character to the representatives $`0, 1`, the coboundary records the carry
+in addition modulo two. This is the calculation used for continuous cohomology in
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Bockstein.Basic")}`TauCeti.explicitBockstein1_eq_explicitCup11_self`.
+Here the comparison {name}`TauCeti.TateCohomology.cup_fromGroupCohomology_H1π` identifies that carry
+with the product defined by Tate dimension shifting.
 
-For `G` of order two, let `b` be the degree-one character, `u` the degree-two periodicity
-class and `t` its inverse. Then `b² = βb = u`, so `s = b t` in degree `-1` is inverse to
-`b` and satisfies `s² = t`. This is the class `zmodNormKernelClass` of `1` in the norm kernel.
-Multiplication by either generator shifts Tate cohomology bijectively by one degree.
-`modTwoCoeff` and `modTwoCoeff_cupMul` identify the homogeneous groups and products with
-those of `𝔽₂[s, s⁻¹]` in all integer degrees. A class of degree `r` has exponent `-r`.
+For $`G` of order two, let $`b` be the degree-one character, $`u` the degree-two periodicity class
+and $`t` its inverse. Then $`b^2 = \beta b = u`, so $`s = b t` in degree $`-1` is inverse to $`b`
+and satisfies $`s^2 = t`. This is the class
+{name (full := TauCeti.TateCohomology.zmodNormKernelClass)}`zmodNormKernelClass` of $`1` in the norm
+kernel. Multiplication by either generator shifts Tate cohomology bijectively by one degree.
+{forward (full := TauCeti.TateCohomology.modTwoCoeff)}`modTwoCoeff` and
+{forward (full := TauCeti.TateCohomology.modTwoCoeff_cupMul)}`modTwoCoeff_cupMul` identify the
+homogeneous groups and products with those of $`\mathbb{F}_2[s, s^{-1}]` in all integer degrees. A
+class of degree $`r` has exponent $`-r`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §3.E.
-* T. Nikolaus and P. Scholze, *On topological cyclic homology*, Acta Math. 221 (2018), §IV.1.
+* A. Hatcher, _Algebraic Topology_, §3.E.
+* T. Nikolaus and P. Scholze, _On topological cyclic homology_, Acta Math. 221 (2018), §IV.1.
 -/
 
 public noncomputable section
@@ -82,13 +89,13 @@ variable {G : Type} [CommGroup G] [Fintype G] {g : G} (hg : ∀ x, x ∈ Subgrou
   (hG : Nat.card G = 2)
 
 /-- For a group of order two, the square of the nontrivial mod-two character is the
-periodicity class `u`. -/
+periodicity class $`u`. -/
 theorem cupMul_zmodCharacterClass_self_of_card_eq_two :
     cupMul (ZMod 2) 1 1 2 (by decide) (zmodCharacterClass hg hG.symm.dvd)
       (zmodCharacterClass hg hG.symm.dvd) = zmodPeriodicityClass hg := by
   rw [← bockstein_one_eq_cupMul_self, bockstein_zmodCharacterClass hg hG]
 
-/-- The degree-one character times the norm-kernel class is the unit: `b s = 1`. -/
+/-- The degree-one character times the norm-kernel class is the unit: $`b s = 1`. -/
 theorem cupMul_zmodCharacterClass_zmodNormKernelClass :
     cupMul (ZMod 2) 1 (-1) 0 (by decide) (zmodCharacterClass hg hG.symm.dvd)
       (zmodNormKernelClass hG.symm.dvd) = trivialOne (ZMod 2) := by
@@ -97,7 +104,7 @@ theorem cupMul_zmodCharacterClass_zmodNormKernelClass :
     cupMul_zmodCharacterClass_self_of_card_eq_two hg hG,
     cupMul_zmodPeriodicityClass_zmodPeriodicityClassInv]
 
-/-- The norm-kernel class is also a left inverse: `s b = 1`. -/
+/-- The norm-kernel class is also a left inverse: $`s b = 1`. -/
 theorem cupMul_zmodNormKernelClass_zmodCharacterClass :
     cupMul (ZMod 2) (-1) 1 0 (by decide) (zmodNormKernelClass hG.symm.dvd)
       (zmodCharacterClass hg hG.symm.dvd) = trivialOne (ZMod 2) := by
@@ -108,7 +115,7 @@ theorem cupMul_zmodNormKernelClass_zmodCharacterClass :
     cupMul_zmodCharacterClass_zmodPeriodicityClassInv hg hG,
     cupMul_zmodCharacterClass_zmodNormKernelClass hg hG]
 
-/-- The degree-minus-one generator squares to the inverse periodicity class: `s² = t`. -/
+/-- The degree-minus-one generator squares to the inverse periodicity class: $`s^2 = t`. -/
 theorem cupMul_zmodNormKernelClass_self_of_card_eq_two :
     cupMul (ZMod 2) (-1) (-1) (-2) (by decide) (zmodNormKernelClass hG.symm.dvd)
       (zmodNormKernelClass hG.symm.dvd) = zmodPeriodicityClassInv hg := by
@@ -117,7 +124,7 @@ theorem cupMul_zmodNormKernelClass_self_of_card_eq_two :
     cupMul_zmodNormKernelClass_zmodPeriodicityClass hg hG,
     cupMul_zmodNormKernelClass_zmodCharacterClass hg hG]
 
-/-- **One-periodicity.** Right multiplication by the degree-one character of a group of
+/-- *One-periodicity.* Right multiplication by the degree-one character of a group of
 order two acts bijectively between successive Tate groups with mod-two coefficients. -/
 theorem cupMul_zmodCharacterClass_bijective {r r' : ℤ} (h : r + 1 = r') :
     Function.Bijective fun x : tateCohomology (Rep.trivial ℤ G (ZMod 2)) r ↦
@@ -139,8 +146,9 @@ section Coefficients
 
 variable {G : Type} [Group G] [Fintype G]
 
-/-- The coefficient of `s^(-r)` in a homogeneous Tate class of degree `r` for a group of
-order two. Each additive group has order two, so its identification with `𝔽₂` is unique. -/
+/-- The coefficient of $`s^{-r}` in a homogeneous Tate class of degree {lean}`r` for a group of
+order two. Each additive group has order two, so its identification with $`\mathbb{F}_2` is unique.
+-/
 def modTwoCoeff (hG : Nat.card G = 2) (r : ℤ) :
     tateCohomology (Rep.trivial ℤ G (ZMod 2)) r ≃ₗ[ℤ] ZMod 2 :=
   haveI := isCyclic_of_prime_card hG
@@ -162,16 +170,16 @@ theorem modTwoCoeff_trivialOne :
   rw [modTwoCoeff_eq_one_iff]
   simpa using mt (zsmul_trivialOne_eq_zero_iff hG.symm.dvd 1).mp (by decide)
 
-/-- The norm-kernel class is the monomial `s`. -/
+/-- The norm-kernel class is the monomial $`s`. -/
 @[simp]
 theorem modTwoCoeff_zmodNormKernelClass :
     modTwoCoeff hG (-1) (zmodNormKernelClass hG.symm.dvd) = 1 := by
   rw [modTwoCoeff_eq_one_iff]
   simpa using mt (zsmul_zmodNormKernelClass_eq_zero_iff hG.symm.dvd 1).mp (by decide)
 
-/-- **Homogeneous Laurent multiplication** for the mod-two Tate cohomology of a group of
-order two. The coefficients of `s^(-p)` and `s^(-q)` multiply to the coefficient of `s^(-r)`
-in the product, for all integers `p + q = r`. -/
+/-- *Homogeneous Laurent multiplication* for the mod-two Tate cohomology of a group of
+order two. The coefficients of $`s^{-p}` and $`s^{-q}` multiply to the coefficient of $`s^{-r}`
+in the product, for all integers $`p + q = r`. -/
 @[simp]
 theorem modTwoCoeff_cupMul {p q r : ℤ} (h : p + q = r)
     (x : tateCohomology (Rep.trivial ℤ G (ZMod 2)) p)
@@ -207,8 +215,8 @@ theorem modTwoCoeff_cupMul {p q r : ℤ} (h : p + q = r)
     rw [← cupMul_assoc h (by omega) rfl, step, step] at e
     exact e
 
-/-- In Laurent coordinates, the product of the monomials with coefficients `a` and `b`
-has coefficient `a b` in the sum of the degrees. -/
+/-- In Laurent coordinates, the product of the monomials with coefficients {lean}`a` and {lean}`b`
+has coefficient {lean}`a * b` in the sum of the degrees. -/
 @[simp]
 theorem cupMul_modTwoCoeff_symm {p q r : ℤ} (h : p + q = r) (a b : ZMod 2) :
     cupMul (ZMod 2) p q r h ((modTwoCoeff hG p).symm a) ((modTwoCoeff hG q).symm b) =
@@ -216,7 +224,7 @@ theorem cupMul_modTwoCoeff_symm {p q r : ℤ} (h : p + q = r) (a b : ZMod 2) :
   apply (modTwoCoeff hG r).injective
   simp
 
-/-- Multiplication by the degree-minus-one generator `s` shifts degrees down bijectively. -/
+/-- Multiplication by the degree-minus-one generator $`s` shifts degrees down bijectively. -/
 theorem cupMul_zmodNormKernelClass_bijective {r r' : ℤ} (h : r + -1 = r') :
     Function.Bijective fun x : tateCohomology (Rep.trivial ℤ G (ZMod 2)) r ↦
       cupMul (ZMod 2) r (-1) r' h x (zmodNormKernelClass hG.symm.dvd) := by
@@ -228,20 +236,20 @@ end Coefficients
 variable {G : Type} [CommGroup G] [Fintype G] {g : G} (hg : ∀ x, x ∈ Subgroup.zpowers g)
   (hG : Nat.card G = 2)
 
-/-- The degree-one character corresponds to `s⁻¹`. -/
+/-- The degree-one character corresponds to $`s^{-1}`. -/
 @[simp]
 theorem modTwoCoeff_zmodCharacterClass :
     modTwoCoeff hG 1 (zmodCharacterClass hg hG.symm.dvd) = 1 := by
   simpa using congrArg (modTwoCoeff hG 0) (cupMul_zmodCharacterClass_zmodNormKernelClass hg hG)
 
-/-- The degree-two periodicity class corresponds to `s⁻²`. -/
+/-- The degree-two periodicity class corresponds to $`s^{-2}`. -/
 @[simp]
 theorem modTwoCoeff_zmodPeriodicityClass :
     modTwoCoeff hG 2 (zmodPeriodicityClass hg) = 1 := by
   rw [← cupMul_zmodCharacterClass_self_of_card_eq_two hg hG]
   simp
 
-/-- The inverse periodicity class corresponds to `s²`. -/
+/-- The inverse periodicity class corresponds to $`s^2`. -/
 @[simp]
 theorem modTwoCoeff_zmodPeriodicityClassInv :
     modTwoCoeff hG (-2) (zmodPeriodicityClassInv hg) = 1 := by

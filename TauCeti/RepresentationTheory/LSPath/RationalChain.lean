@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.LSPath.Stretch
 import TauCeti.GroupTheory.Coxeter.ChainProperty
 import TauCeti.Data.Rat.NumDenDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clearing the breaks of a rational Bruhat-chain path
@@ -17,13 +20,14 @@ need not encode an LS path: the breaks may fail the bond-integrality conditions.
 the shape by a positive common multiple of the break denominators removes this obstruction.
 The stabilizer quotient is unchanged, and each bond is multiplied by that same integer.
 
-`LSPath.ofBruhatChain` constructs the resulting LS encoding, retaining the original directions
-and times. `LSPath.toPLPath_ofBruhatChain` identifies its realization with the linear dilation
-of the original rationally timed orbit path. In particular,
-`LSPath.exists_toPLPath_eq_dilation_of_bruhatChain` requires no integrality assumption on the
-original breaks. This supplies rational decreasing orbit paths for stretching and linking
-arguments; it does not assert root-operator similarity or membership in the straight-path
-component.
+{forward (full := TauCeti.LSPath.ofBruhatChain)}`LSPath.ofBruhatChain` constructs the resulting LS
+encoding, retaining the original directions and times.
+{forward (full := TauCeti.LSPath.toPLPath_ofBruhatChain)}`LSPath.toPLPath_ofBruhatChain` identifies
+its realization with the linear dilation of the original rationally timed orbit path. In particular,
+{forward (full := TauCeti.LSPath.exists_toPLPath_eq_dilation_of_bruhatChain)}`LSPath.exists_toPLPath_eq_dilation_of_bruhatChain`
+requires no integrality assumption on the original breaks. This supplies rational decreasing orbit
+paths for stretching and linking arguments; it does not assert root-operator similarity or
+membership in the straight-path component.
 
 The construction does not require a regular or even dominant shape. The directions are actual
 minimal representatives for its wall parabolic. A single direction, zero shape, and empty root
@@ -31,7 +35,7 @@ systems are allowed; no internal break requires an arbitrary extra direction in 
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§4–5 (LS chains and stretching).
 -/
 

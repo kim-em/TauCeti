@@ -8,29 +8,33 @@ module
 public import TauCeti.RepresentationTheory.LSPath.Basic
 public import TauCeti.RepresentationTheory.LSPath.RootOperator
 import TauCeti.RepresentationTheory.LSPath.Concatenation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral heights and root strings of Lakshmibai–Seshadri paths
 
-The chain conditions of an LS encoding imply integrality of its endpoint against every
-integral linear form, and integrality of its minimum height against every simple coroot.
-Here these facts are proved for the actual `LSPath.toPLPath` realization, so they apply directly
-to the raising and lowering operators. In particular the raising and lowering strings have
-lengths exactly `-min H` and `H(1) - min H`, not just their integer parts, by the
-iteration criteria in `TauCeti.RepresentationTheory.LSPath.StringLength`.
+The chain conditions of an LS encoding imply integrality of its endpoint against every integral
+linear form, and integrality of its minimum height against every simple coroot. Here these facts are
+proved for the actual {name (full := TauCeti.LSPath.toPLPath)}`LSPath.toPLPath` realization, so they
+apply directly to the raising and lowering operators. In particular the raising and lowering strings
+have lengths exactly $`-\min H` and $`H(1) - \min H`, not just their integer parts, by the iteration
+criteria in {module -checked}`TauCeti.RepresentationTheory.LSPath.StringLength`.
 
 The same chain conditions control the shape of the height around a lowering step. After the last
-time `t₀` at which the height `⟨π(t), αᵢ^∨⟩` attains its minimum `h`, it rises strictly until it
-reaches `h + 1`, and it never returns below `h + 1` afterwards
-(`TauCeti.exists_isLeast_sum_coroot'_Icc_of_isAChain` and the lemmas following it). Hence
-Littelmann's lowering operator `f_αᵢ` acts on an LS path by reflecting the single piece of the path
-between `t₀` and the first time `t₁` at which the height is `h + 1`, cutting the segment containing
-`t₁` there, and keeping the rest (`TauCeti.LSPath.exists_lower_toPLPath_eq`). This is the form in
-which Littelmann proves that `f_αᵢ` preserves LS paths. Symmetrically, before the first time `t₁`
-at which the height is `h`, it falls strictly from the last earlier time `t₀` at which it is
-`h + 1`, and it is at least `h + 1` before `t₀` (`TauCeti.exists_strictly_falling_of_isAChain`), so
-the raising operator `e_αᵢ` reflects the single piece between `t₀` and `t₁`
-(`TauCeti.LSPath.exists_raise_toPLPath_eq`).
+time $`t_0` at which the height $`\langle \pi(t), \alpha_i^\vee \rangle` attains its minimum $`h`,
+it rises strictly until it reaches $`h + 1`, and it never returns below $`h + 1` afterwards
+({name}`TauCeti.exists_isLeast_sum_coroot'_Icc_of_isAChain` and the lemmas following it). Hence
+Littelmann's lowering operator $`f_{\alpha_i}` acts on an LS path by reflecting the single piece of
+the path between $`t_0` and the first time $`t_1` at which the height is $`h + 1`, cutting the
+segment containing $`t_1` there, and keeping the rest
+({forward}`TauCeti.LSPath.exists_lower_toPLPath_eq`). This is the form in which Littelmann proves
+that $`f_{\alpha_i}` preserves LS paths. Symmetrically, before the first time $`t_1` at which the
+height is $`h`, it falls strictly from the last earlier time $`t_0` at which it is $`h + 1`, and it
+is at least $`h + 1` before $`t_0` ({name}`TauCeti.exists_strictly_falling_of_isAChain`), so the
+raising operator $`e_{\alpha_i}` reflects the single piece between $`t_0` and $`t_1`
+({forward}`TauCeti.LSPath.exists_raise_toPLPath_eq`).
 
 The realization may use any vector space over a linearly ordered field and any additive map
 from the weight lattice. A height form on that vector space must agree with the indicated
@@ -40,7 +44,7 @@ are included.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§1, 4.
 -/
 
@@ -112,8 +116,9 @@ private theorem apply_sum_take (π : LSPath P b lam) (f : M →+ V)
       min_eq_left (by omega : k ≤ π.length + 1),
       min_eq_left (by omega : k + 1 ≤ π.length + 1)]
 
-/-- If the vertex heights of the realization of an LS path are `H` and
-`θ (H (j + 1) - H j) = c - H j`, its height after the fraction `θ` of the segment `j` is `c`. -/
+/-- If the vertex heights of the realization of an LS path are {lean}`H` and
+$`\theta (H (j + 1) - H j) = c - H j`, its height after the fraction {lean}`θ` of the segment
+{lean}`j` is {lean}`c`. -/
 private theorem apply_sum_take_add_mul_apply_duration_smul (π : LSPath P b lam) (f : M →+ V)
     (F : Module.Dual 𝕜 V) {H : ℕ → ℚ}
     (hH : ∀ k, k ≤ π.length + 1 → F (((π.timed 𝕜 f).map Prod.snd).take k).sum = (H k : 𝕜))
@@ -210,19 +215,22 @@ theorem exists_neg_minHeight_eq_natCast_and_apply_endpoint_sub_minHeight_eq_natC
   exact ⟨(-a).toNat, (c - a).toNat, by rw [ha]; exact_mod_cast (Int.toNat_of_nonneg ha').symm,
     by rw [ha, hc]; exact_mod_cast (Int.toNat_of_nonneg hc').symm⟩
 
-/-- **Littelmann's lowering operator on an LS path reflects one strictly rising piece.** Let `π` be
-an LS path of dominant shape `λ`, realized in `V` by `f`, and let `F` be a form on `V` inducing the
-simple coroot pairing `⟨-, αᵢ^∨⟩`, with minimal height `h` along the path. Write
-`[v₀, …, v_l]` for the segments `vⱼ = (a_{j+1} - a_j) f (τⱼ λ)` of its distinguished presentation.
-If the lowering operator `f_x`, for any `x : V`, is defined, that is `F (π 1) - h ≥ 1`, there are a
-vertex `k₀`, a segment `j₁ ≥ k₀` and a rational fraction `0 < θ ≤ 1` such that
+/-- *Littelmann's lowering operator on an LS path reflects one strictly rising piece.* Let {lean}`π`
+be an LS path of dominant shape $`\lambda`, realized in {lean}`V` by {lean}`f`, and let {lean}`F` be
+a form on {lean}`V` inducing the simple coroot pairing $`\langle -, \alpha_i^\vee \rangle`, with
+minimal height {lean}`h` along the path. Write $`[v_0, \ldots, v_l]` for the segments
+$`v_j = (a_{j+1} - a_j) f(\tau_j \lambda)` of its distinguished presentation. If the lowering
+operator $`f_x`, for any $`x : V`, is defined, that is $`F (\pi 1) - h \ge 1`, there are a vertex
+$`k_0`, a segment $`j_1 \ge k_0` and a rational fraction $`0 < \theta \le 1` such that
 
-* the height is `h` at the vertex `k₀` and rises strictly along the segments `v_{k₀}, …, v_{j₁}`;
-* it reaches `h + 1` after the fraction `θ` of the segment `v_{j₁}`, and is at least `h + 1` at
-  every later vertex;
-* the lowering operator reflects the piece `v_{k₀}, …, v_{j₁ - 1}, θ v_{j₁}` of the path by
-  `s = Module.preReflection x F` and keeps the rest, so that `f_x π` is presented by
-  `v₀, …, v_{k₀ - 1}, s v_{k₀}, …, s v_{j₁ - 1}, s (θ v_{j₁}), (1 - θ) v_{j₁}, v_{j₁ + 1}, …, v_l`.
+* the height is {lean}`h` at the vertex $`k_0` and rises strictly along the segments
+  $`v_{k_0}, \ldots, v_{j_1}`;
+* it reaches $`h + 1` after the fraction $`\theta` of the segment $`v_{j_1}`, and is at least
+  $`h + 1` at every later vertex;
+* the lowering operator reflects the piece $`v_{k_0}, \ldots, v_{j_1 - 1}, \theta v_{j_1}` of the
+  path by $`s` = {lean}`Module.preReflection x F` and keeps the rest, so that $`f_x \pi` is
+  presented by
+  $`v_0, \ldots, v_{k_0 - 1}, s(v_{k_0}), \ldots, s(v_{j_1 - 1}), s(\theta v_{j_1}), (1 - \theta) v_{j_1}, v_{j_1 + 1}, \ldots, v_l`.
 -/
 theorem exists_lower_toPLPath_eq (π : LSPath P b lam) (hlam : lam ∈ dominantChamber P b)
     (f : M →+ V) (i : b.support) (F : Module.Dual 𝕜 V)
@@ -316,20 +324,22 @@ theorem exists_lower_toPLPath_eq (π : LSPath P b lam) (hlam : lam ∈ dominantC
     rw [hmin', hHF]
     exact_mod_cast hafter (min j s) (le_min hj hk₁s) (Nat.min_le_right j s)
 
-/-- **Littelmann's raising operator on an LS path reflects one strictly falling piece.** Let `π` be
-an LS path of dominant shape `λ`, realized in `V` by `f`, and let `F` be a form on `V` inducing the
-simple coroot pairing `⟨-, αᵢ^∨⟩`, with minimal height `h` along the path. Write
-`[v₀, …, v_l]` for the segments `vⱼ = (a_{j+1} - a_j) f (τⱼ λ)` of its distinguished presentation.
-If the raising operator `e_x`, for any `x : V`, is defined, that is `h ≤ -1`, there are a
-segment `j₀`, a vertex `k₁ > j₀` and a rational fraction `0 ≤ θ < 1` such that
+/-- *Littelmann's raising operator on an LS path reflects one strictly falling piece.* Let {lean}`π`
+be an LS path of dominant shape $`\lambda`, realized in {lean}`V` by {lean}`f`, and let {lean}`F` be
+a form on {lean}`V` inducing the simple coroot pairing $`\langle -, \alpha_i^\vee \rangle`, with
+minimal height {lean}`h` along the path. Write $`[v_0, \ldots, v_l]` for the segments
+$`v_j = (a_{j+1} - a_j) f(\tau_j \lambda)` of its distinguished presentation. If the raising
+operator $`e_x`, for any $`x : V`, is defined, that is $`h \le -1`, there are a segment $`j_0`, a
+vertex $`k_1 > j_0` and a rational fraction $`0 \le \theta < 1` such that
 
-* the height is `h` at the vertex `k₁` and falls strictly along the segments
-  `v_{j₀}, …, v_{k₁ - 1}`;
-* it reaches `h + 1` after the fraction `θ` of the segment `v_{j₀}`, and is at least `h + 1` at
-  every earlier vertex;
-* the raising operator reflects the piece `(1 - θ) v_{j₀}, v_{j₀ + 1}, …, v_{k₁ - 1}` of the path by
-  `s = Module.preReflection x F` and keeps the rest, so that `e_x π` is presented by
-  `v₀, …, v_{j₀ - 1}, θ v_{j₀}, s ((1 - θ) v_{j₀}), s v_{j₀ + 1}, …, s v_{k₁ - 1}, v_{k₁}, …, v_l`.
+* the height is {lean}`h` at the vertex $`k_1` and falls strictly along the segments
+  $`v_{j_0}, \ldots, v_{k_1 - 1}`;
+* it reaches $`h + 1` after the fraction $`\theta` of the segment $`v_{j_0}`, and is at least
+  $`h + 1` at every earlier vertex;
+* the raising operator reflects the piece $`(1 - \theta) v_{j_0}, v_{j_0 + 1}, \ldots, v_{k_1 - 1}`
+  of the path by $`s` = {lean}`Module.preReflection x F` and keeps the rest, so that $`e_x \pi` is
+  presented by
+  $`v_0, \ldots, v_{j_0 - 1}, \theta v_{j_0}, s ((1 - \theta) v_{j_0}), s v_{j_0 + 1}, \ldots, s v_{k_1 - 1}, v_{k_1}, \ldots, v_l`.
 -/
 theorem exists_raise_toPLPath_eq (π : LSPath P b lam) (hlam : lam ∈ dominantChamber P b)
     (f : M →+ V) (i : b.support) (F : Module.Dual 𝕜 V)

@@ -7,15 +7,20 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Symmetries.Basic
 public import TauCeti.RepresentationTheory.KLR.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading of horizontal reflection of the quiver Hecke algebra
 
-The horizontal reflection `ω` preserves the coloured word span `QuiverHeckeAlgebra.gradedPiece`
-of each degree (`QuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff`), for all
-parameters: it reverses each word, and sends a coloured generator `g e(i)` to `e(i) g`, which is
-again a coloured generator of the same degree. For homogeneous parameters `ω` is therefore a
-graded anti-involution.
+The horizontal reflection $`\omega` preserves the coloured word span
+{name (full := TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece)}`QuiverHeckeAlgebra.gradedPiece` of each
+degree
+({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff)}`QuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff`),
+for all parameters: it reverses each word, and sends a coloured generator $`g\, e(i)` to
+$`e(i)\, g`, which is again a coloured generator of the same degree. For homogeneous parameters
+$`\omega` is therefore a graded anti-involution.
 
 -/
 

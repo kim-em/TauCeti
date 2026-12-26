@@ -13,6 +13,8 @@ import TauCeti.CategoryTheory.Simple.Endomorphism
 import TauCeti.RepresentationTheory.FDRep.Endomorphism
 import TauCeti.CategoryTheory.Linear.Conj
 
+set_option doc.verso true
+
 /-!
 # Real quaternion induction
 
@@ -27,7 +29,7 @@ for a simple induced representation over a nonsplitting field.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.4 and §13.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.4 and §13.2.
 -/
 
 public section
@@ -153,7 +155,7 @@ private theorem quaternionIndHom_mk (g : Q₈) (z : ℂ) :
     quaternionRealRepresentation_apply]
 
 /-- Induction of the real rotation plane is the left Hamilton quaternion representation.
-In native coinvariant coordinates the comparison is `⟦g ⊗ z⟧ ↦ g⁻¹z`. -/
+In native coinvariant coordinates the comparison is $`[g \otimes z] \mapsto g^{-1} z`. -/
 noncomputable def quaternionRealIndEquiv :
     (Representation.ind (quaternionRotations 2).subtype quaternionRotationRealRepresentation).Equiv
       quaternionRealRepresentation := by

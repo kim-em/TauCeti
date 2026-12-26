@@ -8,22 +8,25 @@ module
 public import TauCeti.Algebra.Group.FreeCommMonoidCharacter
 public import TauCeti.RepresentationTheory.KLR.Parameters.Specialization
 public import TauCeti.RepresentationTheory.KLR.Sequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-content monicity of cyclotomic resolution scalars
 
-For a sequence of content `ν` and a colour `c`, the product of the factors
-`Q(c,iᵣ)(T,vᵣ)` over the strands with `c ≠ iᵣ` has degree
-`∑ j ≠ c, νⱼ (-a_cj)` and a leading unit depending only on `ν` and `c`, independently of
-all the dot values `vᵣ`. Equal colours are omitted from this sum since `edgeDegree A c c = 0`.
-The leading-unit statement holds after any specialization to a commutative coefficient ring;
-the degree formula holds after any specialization to a nontrivial commutative ring.
+For a sequence of content $`\nu` and a colour $`c`, the product of the factors $`Q(c,i_r)(T,v_r)`
+over the strands with $`c \ne i_r` has degree $`\sum_{j \ne c} \nu_j (-a_{cj})` and a leading unit
+depending only on $`\nu` and $`c`, independently of all the dot values $`v_r`. Equal colours are
+omitted from this sum since {forward_lean (ns := TauCeti.KLR.Parameters)}`edgeDegree A c c = 0`. The
+leading-unit statement holds after any specialization to a commutative coefficient ring; the degree
+formula holds after any specialization to a nontrivial commutative ring.
 
-With a monic cyclotomic prefix, the same content-dependent unit normalizes the product to a
-monic polynomial. Regularity of the scalar follows factorwise from
-`TauCeti.KLR.Parameters.isRegular_eval₂_Q` and `IsRegular.prod`. This is the fixed-content monicity
-input for the composite of the presenting maps in the cyclotomic induction resolution.
-Monicity and regularity do not require a nontrivial target ring.
+With a monic cyclotomic prefix, the same content-dependent unit normalizes the product to a monic
+polynomial. Regularity of the scalar follows factorwise from
+{name}`TauCeti.KLR.Parameters.isRegular_eval₂_Q` and {name}`IsRegular.prod`. This is the
+fixed-content monicity input for the composite of the presenting maps in the cyclotomic induction
+resolution. Monicity and regularity do not require a nontrivial target ring.
 
 ## References
 
@@ -43,13 +46,13 @@ variable {I k S : Type*} [CommRing k] [CommRing S]
   {A : SymmetrizableDatum I} (P : Parameters A k) {ν : I →₀ ℕ}
 
 open Classical in
-/-- The leading unit of the parameter product on content `ν`, omitting colour `c`.
+/-- The leading unit of the parameter product on content {lean}`ν`, omitting colour {lean}`c`.
 It does not depend on the order of the strands or on their dot values. -/
 def parameterProductLeadingUnit (ν : I →₀ ℕ) (c : I) : kˣ :=
   (freeCommMonoidCharEquiv.symm (fun j => if h : c = j then 1 else P.t c j h))
     (Multiplicative.ofAdd ν)
 
-/-- The leading unit as a `Finsupp.prod` over the content. -/
+/-- The leading unit as a {name}`Finsupp.prod` over the content. -/
 theorem parameterProductLeadingUnit_eq_finsuppProd (ν : I →₀ ℕ) (c : I) [∀ j, Decidable (c = j)] :
     P.parameterProductLeadingUnit ν c =
       ν.prod (fun j m => (if h : c = j then 1 else P.t c j h) ^ m) := by
@@ -88,8 +91,8 @@ theorem parameterProductLeadingUnit_single_self (c : I) (m : ℕ) :
   classical
   simp
 
-/-- `m` copies of a colour `j` distinct from the omitted colour `c` contribute the `m`th power
-of the leading parameter unit `P.t c j h`. -/
+/-- {lean}`m` copies of a colour {lean}`j` distinct from the omitted colour {lean}`c` contribute the
+{lean}`m`th power of the leading parameter unit {lean}`P.t c j h`. -/
 @[simp]
 theorem parameterProductLeadingUnit_single_of_ne {j c : I} (h : c ≠ j) (m : ℕ) :
     P.parameterProductLeadingUnit (Finsupp.single j m) c = P.t c j h ^ m := by
@@ -151,8 +154,8 @@ theorem monic_normalized_mul_prod_eval₂_Q_seq {p : S[X]} (hp : p.Monic) :
   simp
 
 /-- The degree of the resolution scalar is the degree of its nonzero prefix plus the
-fixed-content parameter degree. In particular a cyclotomic prefix `X ^ (Λ c)` contributes the
-colour component `Λ c`. -/
+fixed-content parameter degree. In particular a cyclotomic prefix $`X^{\Lambda c}` contributes the
+colour component $`\Lambda c`. -/
 @[simp]
 theorem natDegree_mul_prod_eval₂_Q_seq {p : S[X]} (hp : p ≠ 0) :
     (p * ∏ r ∈ Finset.univ.filter (fun r => c ≠ i r),

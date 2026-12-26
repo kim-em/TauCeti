@@ -10,43 +10,52 @@ public import TauCeti.RepresentationTheory.LSPath.RootOperator
 
 import Mathlib.Tactic.Linarith
 import TauCeti.RepresentationTheory.LSPath.PartialInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient simple-root string of piecewise-linear paths
 
-Fix a root datum `P : RootDatum ι X Y` with a base `b : P.Base`, an additive realization
-`f : X →+ V` in a vector space over a linearly ordered field `𝕜`, and height forms
-`F : b.support → Module.Dual 𝕜 V` agreeing with the simple coroots on `f(X)`.
+Fix a root datum $`P`, a {name}`RootDatum` on $`\iota`, $`X`, $`Y` with a base $`b`, a
+{name}`RootPairing.Base` of $`P`, an additive realization $`f`, an additive group homomorphism from
+$`X` to $`V` in a vector space over a linearly ordered field $`\mathbb{k}`, and height forms
+$`F : \operatorname{support}(b) \to \operatorname{Dual}_{\mathbb{k}}(V)` (values in
+{name}`Module.Dual`) agreeing with the simple coroots on $`f(X)`.
 
-For any simple root `α_i` (`i : b.support`), the height form `F i` takes value `2` on `f α_i`
-(`TauCeti.PLPath.apply_root_eq_two`). Lowering the straight simple-root path `t ↦ t • f α_i` once
-under `f_i = lower (F i) (f α_i)` cuts it at the midpoint and reflects its first half, producing the
-zero-weight bent path `TauCeti.PLPath.simpleRootBent` traversing `-(1/2) f α_i` followed by
-`(1/2) f α_i`; lowering once more produces the opposite straight path `t ↦ -t • f α_i`, and raising
-steps back through the same three-element string.
+For any simple root $`\alpha_i` ($`i \in \operatorname{support}(b)`), the height form $`F(i)` takes
+value $`2` on $`f \alpha_i` ({forward}`TauCeti.PLPath.apply_root_eq_two`). Lowering the straight
+simple-root path $`t \mapsto t \cdot f \alpha_i` once under
+$`f_i = \operatorname{lower}(F(i), f(\alpha_i))` cuts it at the midpoint and reflects its first
+half, producing the zero-weight bent path {forward}`TauCeti.PLPath.simpleRootBent` traversing
+$`-(1/2) f \alpha_i` followed by $`(1/2) f \alpha_i`; lowering once more produces the opposite
+straight path $`t \mapsto -t \cdot f \alpha_i`, and raising steps back through the same
+three-element string.
 
-These ambient path-operator calculations depend only on `F i (f α_i) = 2` and require neither
-injectivity of `f`, crystal admissibility, nor isolation of `i`.
+These ambient path-operator calculations depend only on $`F(i)(f(\alpha_i)) = 2` and require neither
+injectivity of $`f`, crystal admissibility, nor isolation of $`i`.
 
 ## Main definitions
 
-* `TauCeti.PLPath.simpleRootBent`: the zero-weight bent path `-(1/2) α_i` followed by `(1/2) α_i`
-  at the middle of the `i`-th simple-root string.
+* {forward}`TauCeti.PLPath.simpleRootBent`: the zero-weight bent path $`-(1/2) \alpha_i` followed by
+  $`(1/2) \alpha_i` at the middle of the $`i`-th simple-root string.
 
 ## Main results
 
-* `TauCeti.PLPath.apply_root_eq_two`: `F i (f (P.root i)) = 2` whenever `F` agrees with the simple
-  coroots on `f(X)`.
-* `TauCeti.PLPath.minHeight_simpleRootBent_self`: `simpleRootBent` has minimum `i`-th coroot height
-  `-1`.
-* `TauCeti.PLPath.lower_straight_root`, `TauCeti.PLPath.lower_simpleRootBent`,
-  `TauCeti.PLPath.raise_straight_neg_root`, `TauCeti.PLPath.raise_simpleRootBent`: explicit action
-  of `lower (F i) (f α_i)` and `raise (F i) (f α_i)` along `{straight α_i, simpleRootBent,
-  straight (-α_i)}`.
+* {forward}`TauCeti.PLPath.apply_root_eq_two`: $`F(i)(f(\operatorname{root}_P(i))) = 2` whenever
+  $`F` agrees with the simple coroots on $`f(X)`.
+* {forward}`TauCeti.PLPath.minHeight_simpleRootBent_self`:
+  {forward (full := TauCeti.PLPath.simpleRootBent)}`simpleRootBent` has minimum $`i`-th coroot
+  height $`-1`.
+* {forward}`TauCeti.PLPath.lower_straight_root`, {forward}`TauCeti.PLPath.lower_simpleRootBent`,
+  {forward}`TauCeti.PLPath.raise_straight_neg_root`, {forward}`TauCeti.PLPath.raise_simpleRootBent`:
+  explicit action of $`\operatorname{lower}(F(i), f(\alpha_i))` and
+  $`\operatorname{raise}(F(i), f(\alpha_i))` along
+  $`\{\operatorname{straight}(\alpha_i), \operatorname{simpleRootBent}, \operatorname{straight}(-\alpha_i)\}`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §1.
 -/
 
@@ -64,7 +73,7 @@ section Pairing
 variable [Ring 𝕜] [AddCommMonoid V] [Module 𝕜 V]
   {f : X →+ V} {F : b.support → Dual 𝕜 V}
 
-/-- Every simple-coroot height form evaluates to `2` on its realized simple root. -/
+/-- Every simple-coroot height form evaluates to $`2` on its realized simple root. -/
 theorem apply_root_eq_two (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     (i : b.support) : F i (f (P.root i)) = 2 := by
   rw [hF, P.root_coroot'_eq_pairing, P.pairing_same, Int.cast_ofNat]
@@ -77,8 +86,8 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGrou
   {f : X →+ V} {F : b.support → Dual 𝕜 V}
 
 variable (𝕜) in
-/-- The zero-weight bent path `-(1/2) α_i` followed by `(1/2) α_i` obtained by lowering the
-straight simple-root path `t ↦ t • α_i` once. -/
+/-- The zero-weight bent path $`-(1/2) \alpha_i` followed by $`(1/2) \alpha_i` obtained by lowering
+the straight simple-root path $`t \mapsto t \cdot \alpha_i` once. -/
 noncomputable def simpleRootBent (f : X →+ V) (i : b.support) : PLPath 𝕜 V :=
   straight 𝕜 (-(2 : 𝕜)⁻¹ • f (P.root i)) * straight 𝕜 ((2 : 𝕜)⁻¹ • f (P.root i))
 
@@ -97,7 +106,7 @@ theorem reverse_simpleRootBent (i : b.support) :
     (simpleRootBent 𝕜 f i).reverse = simpleRootBent 𝕜 f i := by
   simp [simpleRootBent]
 
-/-- The bent path `simpleRootBent` has minimum `i`-th coroot height `-1`. -/
+/-- The bent path {name}`simpleRootBent` has minimum {lean}`i`-th coroot height $`-1`. -/
 theorem minHeight_simpleRootBent_self
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support) :
     (simpleRootBent 𝕜 f i).minHeight (F i) = -1 := by
@@ -105,7 +114,8 @@ theorem minHeight_simpleRootBent_self
   simp only [map_smul, smul_eq_mul, apply_root_eq_two hF i]
   norm_num
 
-/-- Lowering the straight simple-root path `t ↦ t • α_i` gives `simpleRootBent`. -/
+/-- Lowering the straight simple-root path $`t \mapsto t \cdot \alpha_i` gives
+{name}`simpleRootBent`. -/
 theorem lower_straight_root
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support) :
     lower (F i) (f (P.root i)) (straight 𝕜 (f (P.root i))) = some (simpleRootBent 𝕜 f i) := by
@@ -119,20 +129,21 @@ theorem lower_straight_root
   have hsub : (1 - (2 : 𝕜)⁻¹) = (2 : 𝕜)⁻¹ := by norm_num
   rw [hrefl, hsub, simpleRootBent]
 
-/-- Raising `simpleRootBent` recovers `straight 𝕜 (f (P.root i))`. -/
+/-- Raising {name}`simpleRootBent` recovers {lean}`straight 𝕜 (f (P.root i))`. -/
 theorem raise_simpleRootBent
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support) :
     raise (F i) (f (P.root i)) (simpleRootBent 𝕜 f i) = some (straight 𝕜 (f (P.root i))) :=
   (lower_eq_some_iff (apply_root_eq_two hF i)).mp (lower_straight_root hF i)
 
-/-- Lowering `simpleRootBent` gives the opposite straight simple-root path `t ↦ -t • α_i`. -/
+/-- Lowering {name}`simpleRootBent` gives the opposite straight simple-root path
+$`t \mapsto -t \cdot \alpha_i`. -/
 theorem lower_simpleRootBent
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support) :
     lower (F i) (f (P.root i)) (simpleRootBent 𝕜 f i) = some (straight 𝕜 (-f (P.root i))) := by
   conv_lhs => rw [← reverse_simpleRootBent (f := f) i]
   rw [lower_reverse, raise_simpleRootBent hF i, Option.map_some, reverse_straight]
 
-/-- Raising `straight 𝕜 (-f (P.root i))` gives `simpleRootBent`. -/
+/-- Raising {lean}`straight 𝕜 (-f (P.root i))` gives {name}`simpleRootBent`. -/
 theorem raise_straight_neg_root
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) (i : b.support) :
     raise (F i) (f (P.root i)) (straight 𝕜 (-f (P.root i))) = some (simpleRootBent 𝕜 f i) :=

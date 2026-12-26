@@ -8,63 +8,81 @@ module
 public import TauCeti.Algebra.Ring.NegOnePow
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.ZeroLeft
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.DimensionShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate cup product in all bidegrees
 
-For a finite group `G` and representations `M`, `N`, this file constructs the cup product
+For a finite group $`G` and representations $`M`, $`N`, this file constructs the cup product
 
-`tateCohomology M p × tateCohomology N q → tateCohomology (M ⊗ N) r`, `r = p + q`,
+$`\operatorname{tateCohomology}(M, p) \times \operatorname{tateCohomology}(N, q) \to \operatorname{tateCohomology}(M \otimes N, r)`,
+$`r = p + q`,
 
-for all integers `p` and `q`, as a `k`-bilinear map. It extends the product `cupH0` with a
-degree-zero class by dimension shifting in the second variable (Cassels–Fröhlich, Chapter IV, §7;
-Brown, Chapter VI, §5). Writing `δ` for the connecting maps of the dimension-shifting sequences
-`0 → N → Coind_⊥^G N → dimensionShiftUp N → 0` and `0 → dimensionShiftDown N → Ind_⊥^G N → N → 0`,
+for all integers $`p` and $`q`, as a $`k`-bilinear map. It extends the product
+{name (full := TauCeti.TateCohomology.cupH0)}`cupH0` with a degree-zero class by dimension shifting
+in the second variable (Cassels–Fröhlich, Chapter IV, §7; Brown, Chapter VI, §5). Writing $`\delta`
+for the connecting maps of the dimension-shifting sequences
+$`0 \to N \to \operatorname{Coind}_{\perp}^{G} N \to \operatorname{dimensionShiftUp}(N) \to 0` and
+$`0 \to \operatorname{dimensionShiftDown}(N) \to \operatorname{Ind}_{\perp}^{G} N \to N \to 0`,
 which are isomorphisms on Tate cohomology, and also for the connecting maps of the same sequences
-tensored on the left with `M`, the product is determined by its value `cupH0` on degree-zero
-classes and by the rule
+tensored on the left with $`M`, the product is determined by its value
+{name (full := TauCeti.TateCohomology.cupH0)}`cupH0` on degree-zero classes and by the rule
 
-`x ∪ δ y = (-1)^p δ (x ∪ y)` for `x` of degree `p`.
+$`x \cup \delta y = (-1)^p \delta (x \cup y)` for $`x` of degree $`p`.
 
-The sign is the standard one for a bigraded product compatible with connecting homomorphisms in
-the second variable. For `q ≥ 0` the rule is applied upwards, with the upward shift of `N`, and for
-`q < 0` downwards, with the downward shift of `N`; in each range the rule holds by construction
-(`cup_dimensionShiftUpIso_hom`, `cup_dimensionShiftDownIso_hom`). That the rule holds for every
-`k`-split short exact sequence in the second variable, the compatibility with connecting maps in
-the first variable, associativity, graded commutativity and the compatibility with restriction are
-the further properties of the product; they are not proved here.
+The sign is the standard one for a bigraded product compatible with connecting homomorphisms in the
+second variable. For $`q \ge 0` the rule is applied upwards, with the upward shift of $`N`, and for
+$`q < 0` downwards, with the downward shift of $`N`; in each range the rule holds by construction
+({forward (full := TauCeti.TateCohomology.cup_dimensionShiftUpIso_hom)}`cup_dimensionShiftUpIso_hom`,
+{forward (full := TauCeti.TateCohomology.cup_dimensionShiftDownIso_hom)}`cup_dimensionShiftDownIso_hom`).
+That the rule holds for every $`k`-split short exact sequence in the second variable, the
+compatibility with connecting maps in the first variable, associativity, graded commutativity and
+the compatibility with restriction are the further properties of the product; they are not proved
+here.
 
-The target degree of `cup` is a parameter `r` together with a proof of `p + q = r`, in the style of
-Mathlib's `ShortComplex.ShortExact.δ`. The definition transports the degree produced by its
-recursion to `r` along this proof, once, so that consumers can supply the target degree they need
-together with the equality of degrees and never transport classes themselves.
+The target degree of {forward (full := TauCeti.TateCohomology.cup)}`cup` is a parameter $`r`
+together with a proof of $`p + q = r`, in the style of Mathlib's
+{name (full := CategoryTheory.ShortComplex.ShortExact.δ)}`ShortComplex.ShortExact.δ`. The definition
+transports the degree produced by its recursion to $`r` along this proof, once, so that consumers
+can supply the target degree they need together with the equality of degrees and never transport
+classes themselves.
 
-In bidegree `(0, q)` the product is the existing product `cup0H` with a degree-zero class in the
-first factor (`cup_zero_left`), because both satisfy the same rule for the dimension shifts.
+In bidegree $`(0, q)` the product is the existing product
+{name (full := TauCeti.TateCohomology.cup0H)}`cup0H` with a degree-zero class in the first factor
+({forward (full := TauCeti.TateCohomology.cup_zero_left)}`cup_zero_left`), because both satisfy the
+same rule for the dimension shifts.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.cup`: the cup product
-  `tateCohomology M p →ₗ[k] tateCohomology N q →ₗ[k] tateCohomology (M ⊗ N) r` for `p + q = r`.
+* {forward}`TauCeti.TateCohomology.cup`: the cup product a $`k`-linear map from
+  $`\operatorname{tateCohomology}(M, p)` to the $`k`-linear maps from
+  $`\operatorname{tateCohomology}(N, q)` to $`\operatorname{tateCohomology}(M \otimes N, r)` for
+  $`p + q = r`.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.cup_zero_right`: in bidegree `(p, 0)` the product is `cupH0`.
-* `TauCeti.TateCohomology.cup_zero_left`: in bidegree `(0, q)` the product is `cup0H`.
-* `TauCeti.TateCohomology.cup_dimensionShiftUpIso_hom`,
-  `TauCeti.TateCohomology.cup_dimensionShiftDownIso_hom`: the defining rule
-  `x ∪ δ y = (-1)^p δ (x ∪ y)` for the upward shift when the second degree is nonnegative, and for
-  the downward shift when it is negative.
-* `TauCeti.TateCohomology.cup_dimensionShiftUpTwoIso_hom`: for the double upward shift
-  `TauCeti.TateCohomology.dimensionShiftUpTwoIso` of a degree-zero class, the two signs cancel.
-* `TauCeti.TateCohomology.cup_map_left`, `cup_map_right`: naturality in either coefficient
-  representation.
+* {forward}`TauCeti.TateCohomology.cup_zero_right`: in bidegree $`(p, 0)` the product is
+  {name (full := TauCeti.TateCohomology.cupH0)}`cupH0`.
+* {forward}`TauCeti.TateCohomology.cup_zero_left`: in bidegree $`(0, q)` the product is
+  {name (full := TauCeti.TateCohomology.cup0H)}`cup0H`.
+* {forward}`TauCeti.TateCohomology.cup_dimensionShiftUpIso_hom`,
+  {forward}`TauCeti.TateCohomology.cup_dimensionShiftDownIso_hom`: the defining rule
+  $`x \cup \delta y = (-1)^p \delta (x \cup y)` for the upward shift when the second degree is
+  nonnegative, and for the downward shift when it is negative.
+* {forward}`TauCeti.TateCohomology.cup_dimensionShiftUpTwoIso_hom`: for the double upward shift
+  {name}`TauCeti.TateCohomology.dimensionShiftUpTwoIso` of a degree-zero class, the two signs
+  cancel.
+* {forward}`TauCeti.TateCohomology.cup_map_left`,
+  {forward (full := TauCeti.TateCohomology.cup_map_right)}`cup_map_right`: naturality in either
+  coefficient representation.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter IV (Atiyah–Wall),
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter IV (Atiyah–Wall),
   §7.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -77,9 +95,10 @@ namespace TauCeti.TateCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
 
-/-- `addNat p n = p + n`, by recursion on `n`, so that `addNat p 0` is `p` and `addNat p (n + 1)` is
-`addNat p n + 1` definitionally. It indexes the target degrees of the recursion defining the cup
-product with a class of nonnegative degree, whose base case is `cupH0`, landing in degree `p`. -/
+/-- {lean}`∀ n : ℕ, addNat p n = p + n`, by recursion on $`n`, so that {lean}`addNat p 0` is
+{lean}`p` and $`\operatorname{addNat}(p, n + 1)` is $`\operatorname{addNat}(p, n) + 1`
+definitionally. It indexes the target degrees of the recursion defining the cup product with a class
+of nonnegative degree, whose base case is {name}`cupH0`, landing in degree {lean}`p`. -/
 private def addNat (p : ℤ) : ℕ → ℤ
   | 0 => p
   | n + 1 => addNat p n + 1
@@ -94,9 +113,10 @@ private theorem addNat_eq (p : ℤ) (n : ℕ) : addNat p n = p + n := by
 
 variable (M : Rep k G)
 
-/-- The cup product with a class of nonnegative second degree `n`, by recursion on `n`: for `n = 0`
-it is `cupH0`, and for `y` of degree `n + 1` it is `x ∪ y = (-1)^p δ (x ∪ δ⁻¹ y)`, with `δ⁻¹ y` in
-degree `n` of the upward shift of `N`. -/
+/-- The cup product with a class of nonnegative second degree {lean}`n`, by recursion on {lean}`n`:
+for $`n = 0` it is {name}`cupH0`, and for $`y` of degree $`n + 1` it is
+$`x \cup y = (-1)^p \delta (x \cup \delta^{-1} y)`, with $`\delta^{-1} y` in degree {lean}`n` of the
+upward shift of {lean}`N`. -/
 private def cupNonneg (p : ℤ) : (n : ℕ) → (N : Rep k G) →
     tateCohomology M p →ₗ[k] tateCohomology N n →ₗ[k] tateCohomology (M ⊗ N) (addNat p n)
   | 0, N => cupH0 M N p
@@ -105,9 +125,9 @@ private def cupNonneg (p : ℤ) : (n : ℕ) → (N : Rep k G) →
         (tensorDimensionShiftUpIso N M (addNat p n) (addNat p (n + 1))
           (addNat_succ p n).symm).hom.hom).compl₂ (dimensionShiftUpIso N n).inv.hom)
 
-/-- The cup product with a class of negative second degree `-(n + 1)`, by recursion on `n`: for `y`
-of degree `-(n + 1)` it is `x ∪ y = (-1)^p δ⁻¹ (x ∪ δ y)`, with `δ y` in degree `-n` of the
-downward shift of `N`. -/
+/-- The cup product with a class of negative second degree $`-(n + 1)`, by recursion on {lean}`n`:
+for $`y` of degree $`-(n + 1)` it is $`x \cup y = (-1)^p \delta^{-1} (x \cup \delta y)`, with
+$`\delta y` in degree $`-n` of the downward shift of {lean}`N`. -/
 private def cupNeg (p : ℤ) : (n : ℕ) → (N : Rep k G) →
     tateCohomology M p →ₗ[k] tateCohomology N (Int.negSucc n) →ₗ[k]
       tateCohomology (M ⊗ N) (p - (n + 1 : ℕ))
@@ -123,11 +143,12 @@ private def cupNeg (p : ℤ) : (n : ℕ) → (N : Rep k G) →
 
 variable (N : Rep k G)
 
-/-- **The Tate cup product** `H^p(G, M) × H^q(G, N) → H^r(G, M ⊗ N)` for `p + q = r`, in all integer
-bidegrees, as a `k`-bilinear map. In bidegree `(p, 0)` it is `cupH0` (`cup_zero_right`), and it is
-determined from there by the rule `x ∪ δ y = (-1)^p δ (x ∪ y)` for the connecting maps of the
-dimension-shifting sequences of `N` and of their tensor products with `M`
-(`cup_dimensionShiftUpIso_hom`, `cup_dimensionShiftDownIso_hom`). -/
+/-- *The Tate cup product* $`H^p(G, M) \times H^q(G, N) \to H^r(G, M \otimes N)` for $`p + q = r`,
+in all integer bidegrees, as a {lean}`k`-bilinear map. In bidegree $`(p, 0)` it is {name}`cupH0`
+({forward}`cup_zero_right`), and it is determined from there by the rule
+$`x \cup \delta y = (-1)^p \delta (x \cup y)` for the connecting maps of the dimension-shifting
+sequences of {lean}`N` and of their tensor products with {lean}`M`
+({forward}`cup_dimensionShiftUpIso_hom`, {forward}`cup_dimensionShiftDownIso_hom`). -/
 def cup (p q r : ℤ) (h : p + q = r) :
     tateCohomology M p →ₗ[k] tateCohomology N q →ₗ[k] tateCohomology (M ⊗ N) r :=
   match q, h with
@@ -138,11 +159,12 @@ def cup (p q r : ℤ) (h : p + q = r) :
 
 /-!
 The unfolding lemmas below are stated with the target degree in the form in which the recursion
-produces it, so that the transport along an equality of degrees in the definition of `cup` is
-along a reflexivity proof and disappears definitionally. Where a proof needs them at a second
-degree such as `(n : ℤ) + 1` or `Int.negSucc n + 1`, which is of the form the recursion matches on
-by definition but not syntactically, they are applied as terms through `LinearMap.congr_fun₂`,
-which unifies up to definitional equality, rather than by `rw`.
+produces it, so that the transport along an equality of degrees in the definition of {forward}`cup`
+is along a reflexivity proof and disappears definitionally. Where a proof needs them at a second
+degree such as $`(n : \mathbb{Z}) + 1` or {forward_lean}`Int.negSucc n + 1`, which is of the form
+the recursion matches on by definition but not syntactically, they are applied as terms through
+{name}`LinearMap.congr_fun₂`, which unifies up to definitional equality, rather than by
+{tactic}`rw`.
 -/
 
 private theorem cup_natCast (p : ℤ) (n : ℕ) (h : p + n = addNat p n) :
@@ -179,15 +201,16 @@ private theorem cupNeg_succ_apply (p : ℤ) (n : ℕ) (x : tateCohomology M p)
 
 -- This is the case `n = 0` of `cup_natCast`: `((0 : ℕ) : ℤ)` is `0`, `addNat p 0` is `p` and
 -- `cupNonneg M p 0 N` is `cupH0 M N p`, each by definition.
-/-- In bidegree `(p, 0)` the cup product is the product `cupH0` with a degree-zero class. -/
+/-- In bidegree $`(p, 0)` the cup product is the product {name}`cupH0` with a degree-zero class. -/
 @[simp]
 theorem cup_zero_right (p : ℤ) (h : p + 0 = p) : cup M N p 0 p h = cupH0 M N p :=
   cup_natCast M N p 0 h
 
-/-- **The defining rule of the cup product for the upward dimension shift**: for `x` of degree `p`
-and `y` of nonnegative degree `q` in `dimensionShiftUp N`, `x ∪ δ y = (-1)^p δ (x ∪ y)`, where the
-first `δ` is the shift `H^q(G, dimensionShiftUp N) ≅ H^(q+1)(G, N)` and the second is its tensor
-product with `M`. -/
+/-- *The defining rule of the cup product for the upward dimension shift*: for {lean}`x` of degree
+{lean}`p` and {lean}`y` of nonnegative degree {lean}`q` in {lean}`dimensionShiftUp N`,
+$`x \cup \delta y = (-1)^p \delta (x \cup y)`, where the first $`\delta` is the shift
+$`H^q(G, \operatorname{dimensionShiftUp}(N)) \cong H^{q+1}(G, N)` and the second is its tensor
+product with {lean}`M`. -/
 theorem cup_dimensionShiftUpIso_hom {p q r' r : ℤ} (hq : 0 ≤ q) (h' : p + q = r')
     (h : r' + 1 = r) (x : tateCohomology M p) (y : tateCohomology (dimensionShiftUp N) q) :
     cup M N p (q + 1) r (by omega) x ((dimensionShiftUpIso N q).hom y) =
@@ -200,10 +223,11 @@ theorem cup_dimensionShiftUpIso_hom {p q r' r : ℤ} (hq : 0 ≤ q) (h' : p + q 
   refine (LinearMap.congr_fun₂ (cup_natCast M N p (n + 1) _) x _).trans ?_
   rw [cupNonneg_succ_apply, Iso.hom_inv_id_apply]
 
-/-- **The defining rule of the cup product for the downward dimension shift**: for `x` of degree
-`p` and `y` of negative degree `q` in `N`, `x ∪ δ y = (-1)^p δ (x ∪ y)`, where the first `δ` is the
-shift `H^q(G, N) ≅ H^(q+1)(G, dimensionShiftDown N)` and the second is its tensor product with
-`M`. -/
+/-- *The defining rule of the cup product for the downward dimension shift*: for {lean}`x` of degree
+{lean}`p` and {lean}`y` of negative degree {lean}`q` in {lean}`N`,
+$`x \cup \delta y = (-1)^p \delta (x \cup y)`, where the first $`\delta` is the shift
+$`H^q(G, N) \cong H^{q+1}(G, \operatorname{dimensionShiftDown}(N))` and the second is its tensor
+product with {lean}`M`. -/
 theorem cup_dimensionShiftDownIso_hom {p q r' r : ℤ} (hq : q < 0) (h' : p + q = r')
     (h : r' + 1 = r) (x : tateCohomology M p) (y : tateCohomology N q) :
     cup M (dimensionShiftDown N) p (q + 1) r (by omega) x ((dimensionShiftDownIso N q).hom y) =
@@ -225,9 +249,9 @@ theorem cup_dimensionShiftDownIso_hom {p q r' r : ℤ} (hq : q < 0) (h' : p + q 
       Iso.inv_hom_id_apply]
     exact LinearMap.congr_fun₂ (cup_negSucc M (dimensionShiftDown N) p n _) x _
 
-/-- Cup product with a degree-two class obtained by shifting a degree-zero class `z` twice is the
-degree-zero cup product with `z`, followed by the two tensored dimension shifts. The two signs
-`(-1)^p` of the shifting rule cancel. -/
+/-- Cup product with a degree-two class obtained by shifting a degree-zero class {lean}`z` twice is
+the degree-zero cup product with {lean}`z`, followed by the two tensored dimension shifts. The two
+signs $`(-1)^p` of the shifting rule cancel. -/
 theorem cup_dimensionShiftUpTwoIso_hom (p : ℤ) (x : tateCohomology M p)
     (z : tateCohomology (dimensionShiftUp (dimensionShiftUp N)) 0) :
     cup M N p 2 (p + 2) rfl x ((dimensionShiftUpTwoIso N).hom z) =
@@ -249,9 +273,9 @@ theorem cup_dimensionShiftUpTwoIso_hom (p : ℤ) (x : tateCohomology M p)
   refine h₂.trans ?_
   rw [h₁, map_zsmul_unit, Int.negOnePow_smul_negOnePow_smul]
 
-/-- The upward step in the proof of `cup_zero_left`: if `cup` agrees with `cup0H` in bidegree
-`(0, q)` for the upward shift of `N`, where `0 ≤ q`, then it does in bidegree `(0, q + 1)` for
-`N`. -/
+/-- The upward step in the proof of {forward}`cup_zero_left`: if {name}`cup` agrees with
+{name}`cup0H` in bidegree $`(0, q)` for the upward shift of {lean}`N`, where $`0 \le q`, then it
+does in bidegree $`(0, q + 1)` for {lean}`N`. -/
 private theorem cup_zero_left_add_one {q : ℤ} (hq : 0 ≤ q) (h : 0 + (q + 1) = q + 1)
     (ih : ∀ h : 0 + q = q,
       cup M (dimensionShiftUp N) 0 q q h = cup0H M (dimensionShiftUp N) q) :
@@ -271,9 +295,9 @@ private theorem cup_zero_left_add_one {q : ℤ} (hq : 0 ≤ q) (h : 0 + (q + 1) 
     tensorDimensionShiftUpIso_hom, dimensionShiftUpIso_hom]
   exact hδ
 
-/-- The downward step in the proof of `cup_zero_left`: if `cup` agrees with `cup0H` in bidegree
-`(0, q + 1)` for the downward shift of `N`, where `q < 0`, then it does in bidegree `(0, q)` for
-`N`. -/
+/-- The downward step in the proof of {forward}`cup_zero_left`: if {name}`cup` agrees with
+{name}`cup0H` in bidegree $`(0, q + 1)` for the downward shift of {lean}`N`, where $`q < 0`, then it
+does in bidegree $`(0, q)` for {lean}`N`. -/
 private theorem cup_zero_left_of_add_one {q : ℤ} (hq : q < 0) (h : 0 + q = q)
     (ih : ∀ h : 0 + (q + 1) = q + 1,
       cup M (dimensionShiftDown N) 0 (q + 1) (q + 1) h = cup0H M (dimensionShiftDown N) (q + 1)) :
@@ -293,9 +317,9 @@ private theorem cup_zero_left_of_add_one {q : ℤ} (hq : q < 0) (h : 0 + q = q)
     dimensionShiftDownIso_hom]
   exact hδ.symm
 
-/-- In bidegree `(0, q)` the cup product is the product `cup0H` with a degree-zero class in the
-first factor: both are `cupH0` in bidegree `(0, 0)` and both satisfy `x ∪ δ y = δ (x ∪ y)` for the
-dimension shifts of the second variable. -/
+/-- In bidegree $`(0, q)` the cup product is the product {name}`cup0H` with a degree-zero class in
+the first factor: both are {name}`cupH0` in bidegree $`(0, 0)` and both satisfy
+$`x \cup \delta y = \delta (x \cup y)` for the dimension shifts of the second variable. -/
 @[simp]
 theorem cup_zero_left (q : ℤ) (h : 0 + q = q) : cup M N 0 q q h = cup0H M N q := by
   rcases le_or_gt 0 q with hq | hq
@@ -346,8 +370,8 @@ theorem cup_map_left {M' : Rep k G} (f : M ⟶ M') (p q r : ℤ) (h : p + q = r)
         map_zsmul, ← ModuleCat.comp_apply, ← ModuleCat.comp_apply,
         tensorDimensionShiftDownIso_inv_naturality_left]
 
-/-- The negative-degree case of `cup_map_right`: `cupNeg` is natural in the second coefficient
-representation. -/
+/-- The negative-degree case of {forward}`cup_map_right`: {name}`cupNeg` is natural in the second
+coefficient representation. -/
 private theorem cupNeg_map_right {N' : Rep k G} (f : N ⟶ N') (p : ℤ) (n : ℕ)
     (x : tateCohomology M p) (y : tateCohomology N (Int.negSucc n)) :
     cupNeg M p n N' x ((tateCohomologyFunctor (Int.negSucc n)).map f y) =

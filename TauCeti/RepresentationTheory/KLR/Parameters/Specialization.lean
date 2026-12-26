@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.KLR.Parameters.Basic
 public import Mathlib.Algebra.Polynomial.Monic
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specialization and monicity of parameter products
@@ -21,16 +24,16 @@ vary with the index. After arbitrary specialization of the coefficient ring and
 strand dots, the product has unit leading coefficient. Normalizing by the inverse
 leading units makes a monic prefix times this product monic.
 
-Over a nontrivial target ring, the natural degree of the bare product is the sum
-of the first-variable degrees `edgeDegree A i j`. Mathlib's prefix rules then give
-the degree and leading coefficient for a monic prefix, including the cyclotomic
-power case. These statements include disconnected colours and empty products,
-and require neither a domain nor homogeneous parameters. The substituted dot
-values can be variables in a multivariate polynomial ring.
+Over a nontrivial target ring, the natural degree of the bare product is the sum of the
+first-variable degrees {forward_lean (ns := TauCeti.KLR.Parameters)}`edgeDegree A i j`. Mathlib's
+prefix rules then give the degree and leading coefficient for a monic prefix, including the
+cyclotomic power case. These statements include disconnected colours and empty products, and require
+neither a domain nor homogeneous parameters. The substituted dot values can be variables in a
+multivariate polynomial ring.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4.3, Theorem 4.15 and Remark 4.20(i).
 -/
@@ -61,7 +64,7 @@ private theorem coeff_eval₂_Q_of_edgeDegree_le {i j : I} (h : i ≠ j)
   simp [-map_pow, ← Polynomial.C_pow, mul_assoc,
     Polynomial.coeff_C, (lt_of_lt_of_le hn hm).ne', hpm]
 
-/-- Specializing the second variable does not increase the first-variable degree of `Q`. -/
+/-- Specializing the second variable does not increase the first-variable degree of {name}`Q`. -/
 theorem natDegree_eval₂_Q_le (i j : I) (f : k →+* S) (v : S) :
     (eval₂ (Polynomial.C.comp f) ![Polynomial.X, Polynomial.C v] (P.Q i j)).natDegree ≤
       edgeDegree A i j := by
@@ -72,7 +75,7 @@ theorem natDegree_eval₂_Q_le (i j : I) (f : k →+* S) (v : S) :
   intro m hm
   simp [P.coeff_eval₂_Q_of_edgeDegree_le h f v hm.le, hm.ne']
 
-/-- For distinct colours, the highest possible coefficient of `Q(X,v)` is the prescribed
+/-- For distinct colours, the highest possible coefficient of $`Q(X,v)` is the prescribed
 leading unit,
 independently of the specialization of the second variable. -/
 @[simp]
@@ -81,7 +84,7 @@ theorem coeff_eval₂_Q_edgeDegree {i j : I} (h : i ≠ j) (f : k →+* S) (v : 
       (edgeDegree A i j) = f (P.t i j h) := by
   simp [P.coeff_eval₂_Q_of_edgeDegree_le h f v le_rfl]
 
-/-- Over a nontrivial target ring, `Q(X,v)` has natural degree `edgeDegree A i j`. -/
+/-- Over a nontrivial target ring, $`Q(X,v)` has natural degree {lean}`edgeDegree A i j`. -/
 @[simp]
 theorem natDegree_eval₂_Q [Nontrivial S] (i j : I) (f : k →+* S) (v : S) :
     (eval₂ (Polynomial.C.comp f) ![Polynomial.X, Polynomial.C v] (P.Q i j)).natDegree =
@@ -92,7 +95,7 @@ theorem natDegree_eval₂_Q [Nontrivial S] (i j : I) (f : k →+* S) (v : S) :
   exact Polynomial.natDegree_eq_of_le_of_coeff_ne_zero (P.natDegree_eval₂_Q_le i j f v)
     (by rw [P.coeff_eval₂_Q_edgeDegree h f v]; exact ((P.t i j h).isUnit.map f).ne_zero)
 
-/-- For distinct colours, the leading coefficient of `Q(X,v)` is its prescribed unit. -/
+/-- For distinct colours, the leading coefficient of $`Q(X,v)` is its prescribed unit. -/
 @[simp]
 theorem leadingCoeff_eval₂_Q {i j : I} (h : i ≠ j) (f : k →+* S) (v : S) :
     (eval₂ (Polynomial.C.comp f) ![Polynomial.X, Polynomial.C v] (P.Q i j)).leadingCoeff =
@@ -100,7 +103,7 @@ theorem leadingCoeff_eval₂_Q {i j : I} (h : i ≠ j) (f : k →+* S) (v : S) :
   nontriviality S
   rw [Polynomial.leadingCoeff, P.natDegree_eval₂_Q i j f v, P.coeff_eval₂_Q_edgeDegree h f v]
 
-/-- For distinct colours, the leading coefficient of `Q(X,v)` is a unit after
+/-- For distinct colours, the leading coefficient of $`Q(X,v)` is a unit after
 arbitrary specialization. -/
 theorem isUnit_leadingCoeff_eval₂_Q {i j : I} (h : i ≠ j) (f : k →+* S) (v : S) :
     IsUnit (eval₂ (Polynomial.C.comp f) ![Polynomial.X, Polynomial.C v]
@@ -108,7 +111,7 @@ theorem isUnit_leadingCoeff_eval₂_Q {i j : I} (h : i ≠ j) (f : k →+* S) (v
   rw [P.leadingCoeff_eval₂_Q h f v]
   exact (P.t i j h).isUnit.map f
 
-/-- For distinct colours, specializing the second variable and normalizing makes `Q` monic.
+/-- For distinct colours, specializing the second variable and normalizing makes {name}`Q` monic.
 This includes disconnected colours, where the result is the constant polynomial one. -/
 theorem monic_normalized_Q {i j : I} (h : i ≠ j) (f : k →+* S) (v : S) :
     (Polynomial.C (f ((P.t i j h)⁻¹ : kˣ)) *
@@ -117,7 +120,7 @@ theorem monic_normalized_Q {i j : I} (h : i ≠ j) (f : k →+* S) (v : S) :
   rw [P.leadingCoeff_eval₂_Q h f v, ← map_mul]
   simp
 
-/-- For distinct colours, `Q(X,v)` is regular after arbitrary specialization of the coefficient
+/-- For distinct colours, $`Q(X,v)` is regular after arbitrary specialization of the coefficient
 ring and second
 variable, because its leading coefficient is a unit. -/
 theorem isRegular_eval₂_Q {i j : I} (h : i ≠ j) (f : k →+* S) (v : S) :

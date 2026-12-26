@@ -7,45 +7,53 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compressing central endomorphisms along a retraction
 
-Let `p : ρ → σ` be an intertwining map of representations with a section `s : σ → ρ`, that is
-`p ∘ s = 1`, so that `σ` is a retract of `ρ`. A central element `c` of the algebra `End_G(ρ)` of
-intertwining endomorphisms of `ρ` compresses to `p ∘ c ∘ s`, which is central in `End_G(σ)`. This
-compression is an `A`-algebra homomorphism `Z(End_G(ρ)) → Z(End_G(σ))`
-(`Representation.IntertwiningMap.centerCompress`).
+Let $`p : \rho \to \sigma` be an intertwining map of representations with a section
+$`s : \sigma \to \rho`, that is $`p \circ s = 1`, so that $`\sigma` is a retract of $`\rho`. A
+central element $`c` of the algebra $`\operatorname{End}_G(\rho)` of intertwining endomorphisms of
+$`\rho` compresses to $`p \circ c \circ s`, which is central in $`\operatorname{End}_G(\sigma)`.
+This compression is an $`A`-algebra homomorphism
+$`Z(\operatorname{End}_G(\rho)) \to Z(\operatorname{End}_G(\sigma))`
+({forward}`Representation.IntertwiningMap.centerCompress`).
 
-The compression `d` of `c` is characterized by `d ∘ p = p ∘ c`
-(`Representation.IntertwiningMap.centerCompress_eq_iff`), so it does not depend on the section.
-More generally `d` and `c` are intertwined by every intertwining map between `ρ` and `σ`, in either
-direction (`Representation.IntertwiningMap.centerCompress_comp` and
-`Representation.IntertwiningMap.comp_centerCompress`): every map `χ : ρ → σ` factors as
-`p ∘ (s ∘ χ)` through the endomorphism `s ∘ χ` of `ρ`, which commutes with `c`.
+The compression $`d` of $`c` is characterized by $`d \circ p = p \circ c`
+({forward}`Representation.IntertwiningMap.centerCompress_eq_iff`), so it does not depend on the
+section. More generally $`d` and $`c` are intertwined by every intertwining map between $`\rho` and
+$`\sigma`, in either direction ({forward}`Representation.IntertwiningMap.centerCompress_comp` and
+{forward}`Representation.IntertwiningMap.comp_centerCompress`): every map $`\chi : \rho \to \sigma`
+factors as $`p \circ (s \circ \chi)` through the endomorphism $`s \circ \chi` of $`\rho`, which
+commutes with $`c`.
 
-For the permutation representations `A[G ⧸ K']` and `A[G ⧸ K]` of a group `G` and subgroups
-`K' ≤ K` of finite index invertible in `A`, the projection on cosets with the normalized transfer
-as its section makes `A[G ⧸ K]` a retract of `A[G ⧸ K']`. The compression is then the transition
-map between the centres of the Hecke algebras `End_G(A[G ⧸ K'])` and `End_G(A[G ⧸ K])` along which
-the Bernstein centre of a locally profinite group is the inverse limit.
+For the permutation representations $`A[G / K']` and $`A[G / K]` of a group $`G` and subgroups
+$`K' \le K` of finite index invertible in $`A`, the projection on cosets with the normalized
+transfer as its section makes $`A[G / K]` a retract of $`A[G / K']`. The compression is then the
+transition map between the centres of the Hecke algebras $`\operatorname{End}_G(A[G / K'])` and
+$`\operatorname{End}_G(A[G / K])` along which the Bernstein centre of a locally profinite group is
+the inverse limit.
 
 ## Main definitions
 
-* `Representation.IntertwiningMap.centerCompress p s h`: for `h : p ∘ s = 1`, the `A`-algebra
-  homomorphism `c ↦ p ∘ c ∘ s` from the centre of `End_G(ρ)` to the centre of `End_G(σ)`.
+* {forward}`Representation.IntertwiningMap.centerCompress` applied to $`p`, $`s` and $`h`: for
+  $`h : p \circ s = 1`, the $`A`-algebra homomorphism $`c \mapsto p \circ c \circ s` from the centre
+  of $`\operatorname{End}_G(\rho)` to the centre of $`\operatorname{End}_G(\sigma)`.
 
 ## Main results
 
-* `Representation.IntertwiningMap.centerCompress_comp`,
-  `Representation.IntertwiningMap.comp_centerCompress`: intertwining maps `ρ → σ` and `σ → ρ`
-  intertwine a central element with its compression.
-* `Representation.IntertwiningMap.centerCompress_eq_iff`: the compression of `c` is the central
-  element `d` with `d ∘ p = p ∘ c`.
+* {forward}`Representation.IntertwiningMap.centerCompress_comp`,
+  {forward}`Representation.IntertwiningMap.comp_centerCompress`: intertwining maps
+  $`\rho \to \sigma` and $`\sigma \to \rho` intertwine a central element with its compression.
+* {forward}`Representation.IntertwiningMap.centerCompress_eq_iff`: the compression of $`c` is the
+  central element $`d` with $`d \circ p = p \circ c`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.8, p. 8.
 -/
 
@@ -66,13 +74,15 @@ private theorem apply_apply_comm {c : IntertwiningMap ρ ρ}
     b (c v) = c (b v) := by
   simpa using congr($(Subalgebra.mem_center_iff.1 hc b) v)
 
-/-- A section `s` of `p` is a right inverse of `p` pointwise: `p (s w) = w`. -/
+/-- A section {lean}`s` of {lean}`p` is a right inverse of {lean}`p` pointwise: {lean}`p (s w) = w`.
+-/
 private theorem apply_apply_of_comp_eq_id {p : IntertwiningMap ρ σ} {s : IntertwiningMap σ ρ}
     (h : p.comp s = id σ) (w : W) : p (s w) = w := by
   simpa using congr($h w)
 
-/-- The compression `p ∘ c ∘ s` of a central endomorphism `c` intertwines `c` with itself along
-every intertwining map `χ : ρ → σ`. The underlying statement of `centerCompress_comp`. -/
+/-- The compression $`p \circ c \circ s` of a central endomorphism {lean}`c` intertwines {lean}`c`
+with itself along every intertwining map $`\chi : \rho \to \sigma`. The underlying statement of
+{forward}`centerCompress_comp`. -/
 private theorem compress_comp {p : IntertwiningMap ρ σ} {s : IntertwiningMap σ ρ}
     (h : p.comp s = id σ) {c : IntertwiningMap ρ ρ}
     (hc : c ∈ Subalgebra.center A (IntertwiningMap ρ ρ)) (χ : IntertwiningMap ρ σ) :
@@ -84,7 +94,8 @@ private theorem compress_comp {p : IntertwiningMap ρ σ} {s : IntertwiningMap �
   simp only [toLinearMap_apply, comp_apply]
   rw [← this, apply_apply_of_comp_eq_id h]
 
-/-- The compression `p ∘ c ∘ s` of a central endomorphism `c` of `ρ` is central in `End_G(σ)`. -/
+/-- The compression $`p \circ c \circ s` of a central endomorphism {lean}`c` of {lean}`ρ` is central
+in $`\operatorname{End}_G(\sigma)`. -/
 private theorem compress_mem_center {p : IntertwiningMap ρ σ} {s : IntertwiningMap σ ρ}
     (h : p.comp s = id σ) {c : IntertwiningMap ρ ρ}
     (hc : c ∈ Subalgebra.center A (IntertwiningMap ρ ρ)) :
@@ -98,9 +109,10 @@ private theorem compress_mem_center {p : IntertwiningMap ρ σ} {s : Intertwinin
 
 variable (p : IntertwiningMap ρ σ) (s : IntertwiningMap σ ρ) (h : p.comp s = id σ)
 
-/-- **Compression of central endomorphisms along a retraction.** For intertwining maps
-`p : ρ → σ` and `s : σ → ρ` with `p ∘ s = 1`, the `A`-algebra homomorphism `c ↦ p ∘ c ∘ s` from
-the centre of `End_G(ρ)` to the centre of `End_G(σ)`. -/
+/-- *Compression of central endomorphisms along a retraction.* For intertwining maps
+$`p : \rho \to \sigma` and $`s : \sigma \to \rho` with $`p \circ s = 1`, the {lean}`A`-algebra
+homomorphism $`c \mapsto p \circ c \circ s` from the centre of $`\operatorname{End}_G(\rho)` to the
+centre of $`\operatorname{End}_G(\sigma)`. -/
 def centerCompress :
     Subalgebra.center A (IntertwiningMap ρ ρ) →ₐ[A] Subalgebra.center A (IntertwiningMap σ σ) where
   toFun c := ⟨p.comp ((c : IntertwiningMap ρ ρ).comp s), compress_mem_center h c.property⟩
@@ -115,21 +127,23 @@ def centerCompress :
     ext w
     simpa using congr(a • $h w)
 
-/-- The compression of `c` is `p ∘ c ∘ s`. -/
+/-- The compression of {lean}`c` is $`p \circ c \circ s`. -/
 @[simp]
 theorem coe_centerCompress (c : Subalgebra.center A (IntertwiningMap ρ ρ)) :
     (centerCompress p s h c : IntertwiningMap σ σ) = p.comp ((c : IntertwiningMap ρ ρ).comp s) :=
   (rfl)
 
-/-- **Intertwining maps `ρ → σ` intertwine a central element with its compression**:
-`d ∘ χ = χ ∘ c` for the compression `d` of `c` and every intertwining map `χ : ρ → σ`. -/
+/-- *Intertwining maps $`\rho \to \sigma` intertwine a central element with its compression*:
+$`d \circ \chi = \chi \circ c` for the compression $`d` of {lean}`c` and every intertwining map
+$`\chi : \rho \to \sigma`. -/
 theorem centerCompress_comp (c : Subalgebra.center A (IntertwiningMap ρ ρ))
     (χ : IntertwiningMap ρ σ) :
     (centerCompress p s h c : IntertwiningMap σ σ).comp χ = χ.comp c :=
   compress_comp h c.property χ
 
-/-- **Intertwining maps `σ → ρ` intertwine a central element with its compression**:
-`ψ ∘ d = c ∘ ψ` for the compression `d` of `c` and every intertwining map `ψ : σ → ρ`. -/
+/-- *Intertwining maps $`\sigma \to \rho` intertwine a central element with its compression*:
+$`\psi \circ d = c \circ \psi` for the compression $`d` of {lean}`c` and every intertwining map
+$`\psi : \sigma \to \rho`. -/
 theorem comp_centerCompress (c : Subalgebra.center A (IntertwiningMap ρ ρ))
     (ψ : IntertwiningMap σ ρ) :
     ψ.comp (centerCompress p s h c : IntertwiningMap σ σ) = (c : IntertwiningMap ρ ρ).comp ψ := by
@@ -139,8 +153,9 @@ theorem comp_centerCompress (c : Subalgebra.center A (IntertwiningMap ρ ρ))
   simp only [comp_apply, apply_apply_of_comp_eq_id h] at this
   simpa using this
 
-/-- **The compression is characterized by the retraction**: the compression of `c` is the central
-element `d` with `d ∘ p = p ∘ c`. In particular it does not depend on the section `s`. -/
+/-- *The compression is characterized by the retraction*: the compression of {lean}`c` is the
+central element {lean}`d` with $`d \circ p = p \circ c`. In particular it does not depend on the
+section {lean}`s`. -/
 theorem centerCompress_eq_iff {c : Subalgebra.center A (IntertwiningMap ρ ρ)}
     {d : Subalgebra.center A (IntertwiningMap σ σ)} :
     centerCompress p s h c = d ↔

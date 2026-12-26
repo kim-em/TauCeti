@@ -12,23 +12,27 @@ import TauCeti.RepresentationTheory.Homological.GroupHomology.Induced.Basic
 import TauCeti.RepresentationTheory.Homological.GroupHomology.LowDegree
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Delta
 import TauCeti.RepresentationTheory.Induction.DimensionShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of the transfer
 
-For finite-index subgroups `K ≤ H ≤ G`, the transfer in group homology is transitive: transferring
-from `G` to `H` and then from `H` to `K` is the transfer from `G` to `K`, once `K.subgroupOf H` is
-identified with `K`. This lets a transfer to a small subgroup be computed in stages through an
-intermediate subgroup; it is what makes Tate restriction below degree `-1` functorial along a tower
-of layers of a class formation.
+For finite-index subgroups $`K \le H \le G`, the transfer in group homology is transitive:
+transferring from $`G` to $`H` and then from $`H` to $`K` is the transfer from $`G` to $`K`, once
+{name}`Subgroup.subgroupOf` of $`K` in $`H` is identified with $`K`. This lets a transfer to a small
+subgroup be computed in stages through an intermediate subgroup; it is what makes Tate restriction
+below degree $`-1` functorial along a tower of layers of a class formation.
 
 ## Main results
 
-* `TauCeti.groupHomology.transfer_trans`: the transfer is transitive along a tower of subgroups.
+* {forward}`TauCeti.groupHomology.transfer_trans`: the transfer is transitive along a tower of
+  subgroups.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter III, §9.
 -/
 
@@ -76,11 +80,12 @@ private theorem transfer_trans_succ [K.FiniteIndex] [H.FiniteIndex] {X : ShortCo
     (congrArg (_ ≫ ·) ih).trans (δ_comp_transfer K hX (n + 1) n rfl)
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex in
-/-- **The transfer is transitive along a tower of finite-index subgroups** `K ≤ H ≤ G`: the
-transfer `Hₙ(G, M) ⟶ Hₙ(H, Res_H M)` followed by the transfer to `K.subgroupOf H` is the transfer
-`Hₙ(G, M) ⟶ Hₙ(K, Res_K M)`. Here `K.subgroupOf H`, which is `K` viewed as a subgroup of `H`, is
-identified with `K` by the change-of-group map along `Subgroup.subgroupOfEquivOfLe hKH`, under
-which the two restrictions of `M` agree (`Rep.isIntertwiningMap_res_res`). This is the
+/-- *The transfer is transitive along a tower of finite-index subgroups* $`K \le H \le G`: the
+transfer $`H_n(G, M) \longrightarrow H_n(H, \operatorname{Res}_H M)` followed by the transfer to
+{lean}`K.subgroupOf H` is the transfer $`H_n(G, M) \longrightarrow H_n(K, \operatorname{Res}_K M)`.
+Here {lean}`K.subgroupOf H`, which is {lean}`K` viewed as a subgroup of {lean}`H`, is identified
+with {lean}`K` by the change-of-group map along {lean}`Subgroup.subgroupOfEquivOfLe hKH`, under
+which the two restrictions of {lean}`M` agree ({name}`Rep.isIntertwiningMap_res_res`). This is the
 transitivity of the transfer described in Brown, Chapter III, §9. -/
 @[reassoc]
 theorem transfer_trans [K.FiniteIndex] (M : Rep.{u} R G) (n : ℕ) :

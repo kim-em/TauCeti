@@ -8,16 +8,20 @@ module
 public import TauCeti.RepresentationTheory.KLR.Concatenation.Basic
 public import TauCeti.RepresentationTheory.KLR.Content.Basic
 public import TauCeti.RingTheory.Idempotents.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Content projections placed on a block
 
-A block map places the quiver Hecke algebra on `n` strands on `n` consecutive strands of a larger
-one. This file records how the image of a content projection `e(ν)` interacts with the sequence
-idempotents of the larger algebra: `e(l)` survives multiplication by it exactly when `l` has
-content `ν` on the block. It also proves transitivity of block projections under the
+A block map places the quiver Hecke algebra on $`n` strands on $`n` consecutive strands of a larger
+one. This file records how the image of a content projection $`e(\nu)` interacts with the sequence
+idempotents of the larger algebra: $`e(l)` survives multiplication by it exactly when $`l` has
+content $`\nu` on the block. It also proves transitivity of block projections under the
 prefix-content hypothesis used for iterated restriction. The concatenation idempotent
-`concatIdempotent` is the image of `e(β) ⊗ e(ν)` under concatenation.
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.concatIdempotent)}`concatIdempotent` is the image
+of $`e(\beta) \otimes e(\nu)` under concatenation.
 -/
 
 public section
@@ -37,11 +41,11 @@ section ConcatIdempotent
 
 variable (P) (n m : ℕ) (β ν : I →₀ ℕ)
 
-/-! ### The idempotent `e(β, ν)` -/
+/-! ## The idempotent $`e(\beta, \nu)` -/
 
-/-- The idempotent `e(β, ν)` of `Rₙ₊ₘ`: the image under concatenation of the tensor product of
-the content idempotents `e(β)` of `Rₙ` and `e(ν)` of `Rₘ`. It is zero unless `β` has height `n`
-and `ν` has height `m`. -/
+/-- The idempotent $`e(\beta, \nu)` of $`R_{n+m}`: the image under concatenation of the tensor
+product of the content idempotents $`e(\beta)` of $`R_n` and $`e(\nu)` of $`R_m`. It is zero unless
+{lean}`β` has height {lean}`n` and {lean}`ν` has height {lean}`m`. -/
 def concatIdempotent : QuiverHeckeAlgebra P (n + m) :=
   concat P n m (contentIdempotent β ⊗ₜ[k] contentIdempotent ν)
 
@@ -49,8 +53,8 @@ theorem concatIdempotent_def :
     concatIdempotent P n m β ν = concat P n m (contentIdempotent β ⊗ₜ[k] contentIdempotent ν) :=
   (rfl)
 
-/-- `e(β, ν)` is the sum of the idempotents `e(ij)` over the sequences `i` of content `β` and `j`
-of content `ν`. -/
+/-- $`e(\beta, \nu)` is the sum of the idempotents $`e(ij)` over the sequences $`i` of content
+{lean}`β` and $`j` of content {lean}`ν`. -/
 theorem concatIdempotent_eq_sum :
     concatIdempotent P n m β ν =
       ∑ i : Fin n → I with content i = β, ∑ j : Fin m → I with content j = ν,
@@ -63,7 +67,7 @@ theorem isIdempotentElem_concatIdempotent : IsIdempotentElem (concatIdempotent P
   ((isIdempotentElem_contentIdempotent β).tmul (isIdempotentElem_contentIdempotent ν)).map
     (concat P n m)
 
-/-- `e(β, ν)` lies under the content idempotent `e(β + ν)`. -/
+/-- $`e(\beta, \nu)` lies under the content idempotent $`e(\beta + \nu)`. -/
 @[simp]
 theorem contentIdempotent_add_mul_concatIdempotent :
     contentIdempotent (β + ν) * concatIdempotent P n m β ν = concatIdempotent P n m β ν := by
@@ -93,9 +97,9 @@ theorem e_mul_blockMap_contentIdempotent {a n m : ℕ} (h : a + n ≤ m) (l : Fi
   rw [Finset.sum_ite_eq]
   simp
 
-/-- **Transitivity of block projections.** Cutting by `e(β,ν)` on the first strands and then by
-`e(β + ν, μ)` is cutting by `e(β, ρ)`, `ρ = ν + μ`, provided every sequence of content `ν + μ`
-starts with one of content `ν`. -/
+/-- *Transitivity of block projections.* Cutting by $`e(\beta,\nu)` on the first strands and then by
+$`e(\beta + \nu, \mu)` is cutting by $`e(\beta, \rho)`, $`\rho = \nu + \mu`, provided every sequence
+of content $`\nu + \mu` starts with one of content {lean}`ν`. -/
 theorem blockMap_concatIdempotent_mul_concatIdempotent {n₁ n₂ n₃ M L : ℕ}
     (β ν μ : I →₀ ℕ) {ρ : I →₀ ℕ}
     (hνμ : ∀ j : Fin (n₂ + n₃) → I, content j = ν + μ →

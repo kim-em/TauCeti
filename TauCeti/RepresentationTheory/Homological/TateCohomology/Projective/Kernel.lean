@@ -7,37 +7,43 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.IsoCriterion
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate cohomology isomorphisms have projective kernels
 
-Let `G` be a finite group and `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` a short exact sequence of representations
-of `G` over an integral domain `k` of characteristic zero in which every prime number is a unit or
-generates a maximal ideal, such as `ℤ` or `ℤ_[p]`. Suppose that `X₁` is projective over
-`k`, and that for every subgroup `S` of `G` of prime-power order the map `X₂ ⟶ X₃` induces on the
-Tate cohomology of `S` a surjection in degree `q - 1`, a bijection in degree `q` and an injection in
-degree `q + 1`. Then `X₁` is a projective `k[G]`-module.
+Let $`G` be a finite group and
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` a short exact
+sequence of representations of $`G` over an integral domain $`k` of characteristic zero in which
+every prime number is a unit or generates a maximal ideal, such as $`\mathbb{Z}` or $`\mathbb{Z}_p`.
+Suppose that $`X_1` is projective over $`k`, and that for every subgroup $`S` of $`G` of prime-power
+order the map $`X_2 \longrightarrow X_3` induces on the Tate cohomology of $`S` a surjection in
+degree $`q - 1`, a bijection in degree $`q` and an injection in degree $`q + 1`. Then $`X_1` is a
+projective $`k[G]`-module.
 
 Indeed, Tate's isomorphism criterion
-(`TauCeti.TateCohomology.map_res_bijective_of_forall_isPGroup`) upgrades the hypothesis to
-bijectivity in every degree on every subgroup, so the long exact sequence makes `X₁`
+({name}`TauCeti.TateCohomology.map_res_bijective_of_forall_isPGroup`) upgrades the hypothesis to
+bijectivity in every degree on every subgroup, so the long exact sequence makes $`X_1`
 cohomologically trivial, and the theorem of Nakayama and Rim in its lattice form
-(`Rep.projective_of_isZero_res`) makes it projective. This is a converse of the fact that a
+({name}`Rep.projective_of_isZero_res`) makes it projective. This is a converse of the fact that a
 surjection with projective kernel induces isomorphisms in positive degrees
-(`TauCeti.groupCohomology.isIso_map_of_surjective_of_projective_ker`). It is how one recognizes
-that the kernel of a map between two class modules, such as a relation module and the completed
-multiplicative group of a local field, is projective from its effect on degree-two cohomology.
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.ProjectiveKernel")}`TauCeti.groupCohomology.isIso_map_of_surjective_of_projective_ker`).
+It is how one recognizes that the kernel of a map between two class modules, such as a relation
+module and the completed multiplicative group of a local field, is projective from its effect on
+degree-two cohomology.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.projective_X₁_of_forall_isPGroup`: the kernel of a morphism inducing
-  isomorphisms on Tate cohomology in three consecutive degrees on every subgroup of prime-power
-  order is projective, provided it is projective over `k`.
+* {forward}`TauCeti.TateCohomology.projective_X₁_of_forall_isPGroup`: the kernel of a morphism
+  inducing isomorphisms on Tate cohomology in three consecutive degrees on every subgroup of
+  prime-power order is projective, provided it is projective over $`k`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IX, §§5–6.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.1.4) and
+* J.-P. Serre, _Local Fields_, Chapter IX, §§5–6.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.1.4) and
   the proof of (7.4.2).
 -/
 
@@ -51,12 +57,14 @@ namespace TauCeti.TateCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] [Finite G] [IsDomain k] [CharZero k]
 
-/-- **A Tate cohomology isomorphism has a projective kernel.** Let `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` be a
-short exact sequence of representations of a finite group `G` over an integral domain `k` of
-characteristic zero in which every prime number is a unit or generates a maximal ideal, with `X₁`
-projective over `k`. If for every subgroup `S` of prime-power order the map `X₂ ⟶ X₃` induces on
-the Tate cohomology of `S` a surjection in degree `q - 1`, a bijection in degree `q` and an
-injection in degree `q + 1`, then `X₁` is a projective `k[G]`-module. -/
+/-- *A Tate cohomology isomorphism has a projective kernel.* Let
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` be a short exact
+sequence of representations of a finite group {lean}`G` over an integral domain {lean}`k` of
+characteristic zero in which every prime number is a unit or generates a maximal ideal, with $`X_1`
+projective over {lean}`k`. If for every subgroup $`S` of prime-power order the map
+$`X_2 \longrightarrow X_3` induces on the Tate cohomology of $`S` a surjection in degree $`q - 1`, a
+bijection in degree {lean}`q` and an injection in degree $`q + 1`, then $`X_1` is a projective
+$`k[G]`-module. -/
 theorem projective_X₁_of_forall_isPGroup
     (hk : ∀ p : ℕ, p.Prime → IsUnit (p : k) ∨ (Ideal.span {(p : k)}).IsMaximal)
     {T : ShortComplex (Rep k G)} (hT : T.ShortExact) [Module.Projective k T.X₁.V] {q : ℤ}

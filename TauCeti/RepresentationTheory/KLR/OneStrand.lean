@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.KLR.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quiver Hecke algebras on one strand
 
-On one strand there are no crossings, and the finite-colour quiver Hecke algebra is a product
-of polynomial rings, one for each colour: `R₁ ≅ I → k[X]`. The idempotent `e(i)` goes to the
-indicator of the colour of `i`, and the dot goes to `X` in every factor. The block of a single
-colour is the polynomial ring `k[y]`. The identification
-`TauCeti.KLR.QuiverHeckeAlgebra.oneStrandEquiv` holds over every commutative ring and for all
-parameters.
+On one strand there are no crossings, and the finite-colour quiver Hecke algebra is a product of
+polynomial rings, one for each colour: $`R_1 \cong I \to k[X]`. The idempotent $`e(i)` goes to the
+indicator of the colour of $`i`, and the dot goes to $`X` in every factor. The block of a single
+colour is the polynomial ring $`k[y]`. The identification
+{forward}`TauCeti.KLR.QuiverHeckeAlgebra.oneStrandEquiv` holds over every commutative ring and for
+all parameters.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.
 -/
 
 public section
@@ -109,8 +112,8 @@ private theorem ofPiPolynomial_apply (f : I → k[X]) :
   ofPiPolynomialLinear_apply P f
 
 /-- On one strand, the quiver Hecke algebra is the product of polynomial rings indexed by the
-colours. The idempotent `e(i)` goes to the indicator of the colour of `i` and the dot goes to
-`X` in every factor. -/
+colours. The idempotent $`e(i)` goes to the indicator of the colour of $`i` and the dot goes to
+{name}`X` in every factor. -/
 def oneStrandEquiv : QuiverHeckeAlgebra P 1 ≃ₐ[k] (I → k[X]) :=
   AlgEquiv.ofAlgHom (toPiPolynomial P) (ofPiPolynomial P)
     (by

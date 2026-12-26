@@ -10,50 +10,59 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.TypeA.MinimalCosetRep
 public import TauCeti.RepresentationTheory.LSPath.Simplex.BruhatComplex
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.NumberOfRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `A₂` Bruhat-chain realization and its four maximal tetrahedra
+# The $`A_2` Bruhat-chain realization and its four maximal tetrahedra
 
-For the general type-`Aₙ` identification `RootPairing.typeAMinimalCosetRepEquiv` between minimal
-coset representatives off simple root walls and `Equiv.Perm (Fin (n + 1))`, see
-`TauCeti.LinearAlgebra.RootSystem.Weyl.TypeA.MinimalCosetRep`.
+For the general type-$`A_n` identification {name}`RootPairing.typeAMinimalCosetRepEquiv` between
+minimal coset representatives off simple root walls and {forward_lean}`Equiv.Perm (Fin (n + 1))`,
+see {module}`TauCeti.LinearAlgebra.RootSystem.Weyl.TypeA.MinimalCosetRep`.
 
-Specializing to rank two (`A₂`), when `λ` lies off both simple root walls
-(`∀ i : b.support, ⟨λ, αᵢ^∨⟩ ≠ 0`, so `P.wallIndices b lam = ∅`; when `λ` is dominant this means
-`λ` is regular and `W_λ` is trivial), `TauCeti.LSPath.bruhatChainComplex P b lam` is isomorphic to
-`TauCeti.symmetricThreeBruhatComplex` on the six permutations of `Fin 3`, with homeomorphic
-polyhedron (`TauCeti.LSPath.typeATwoBruhatRealizationHomeomorph`) and four maximal tetrahedra
-(`TauCeti.LSPath.typeATwoBruhatTetrahedron`) meeting along shared triangles or the common edge
-`{1, w₀}`. At any weight with unit-magnitude simple-coroot pairings `|⟨λ, αᵢ^∨⟩| = 1` (such as
-`![1, 1]` on `DynkinType.typeASimplyConnectedRootDatum 2`), every Lakshmibai–Seshadri path has at
-most two internal breaks (`π.length < 3`, deduced from the general type-independent integrality
-obstruction `TauCeti.LSPath.dir_succ_ne_one_of_dir_castSucc_eq_simple`), so no LS path has support
-equal to any of the four maximal tetrahedra.
+Specializing to rank two ($`A_2`), when $`\lambda` lies off both simple root walls
+($`\forall i \in \operatorname{support}(b),\ \langle \lambda, \alpha_i^\vee \rangle \ne 0`, so
+{name}`RootPairing.wallIndices` of $`P`, $`b`, $`lam` is empty; when $`\lambda` is dominant this
+means $`\lambda` is regular and $`W_\lambda` is trivial), {name}`TauCeti.LSPath.bruhatChainComplex`
+of $`P`, $`b`, $`lam` is isomorphic to {name}`TauCeti.symmetricThreeBruhatComplex` on the six
+permutations of {lean}`Fin 3`, with homeomorphic polyhedron
+({forward}`TauCeti.LSPath.typeATwoBruhatRealizationHomeomorph`) and four maximal tetrahedra
+({forward}`TauCeti.LSPath.typeATwoBruhatTetrahedron`) meeting along shared triangles or the common
+edge $`\{1, w_0\}`. At any weight with unit-magnitude simple-coroot pairings
+$`|\langle \lambda, \alpha_i^\vee \rangle| = 1` (such as {lean}`![1, 1]` on
+{forward_lean (ns := TauCeti.LSPath)}`DynkinType.typeASimplyConnectedRootDatum 2`), every
+Lakshmibai–Seshadri path has at most two internal breaks ({name}`TauCeti.LSPath.length` of π is less
+than 3, deduced from the general type-independent integrality obstruction
+{name}`TauCeti.LSPath.dir_succ_ne_one_of_dir_castSucc_eq_simple`), so no LS path has support equal
+to any of the four maximal tetrahedra.
 
 ## Main definitions
 
-* `TauCeti.LSPath.typeATwoBruhatRealizationHomeomorph`: homeomorphism between
-  `(bruhatChainComplex P b lam).Realization` in type `A₂` and
-  `symmetricThreeBruhatComplex.Realization`.
-* `TauCeti.LSPath.typeATwoBruhatTetrahedron`: the four maximal Bruhat tetrahedra in type `A₂`.
+* {forward}`TauCeti.LSPath.typeATwoBruhatRealizationHomeomorph`: homeomorphism between the
+  Realization of {name}`TauCeti.LSPath.bruhatChainComplex` of $`P`, $`b`, $`lam` in type $`A_2` and
+  {forward_lean (ns := TauCeti.LSPath)}`symmetricThreeBruhatComplex.Realization`.
+* {forward}`TauCeti.LSPath.typeATwoBruhatTetrahedron`: the four maximal Bruhat tetrahedra in type
+  $`A_2`.
 
 ## Main results
 
-* `TauCeti.LSPath.maximal_typeATwo_bruhatChainComplex_iff` and
-  `TauCeti.LSPath.typeATwoBruhatTetrahedron_inter`: the four maximal tetrahedra of
-  `bruhatChainComplex P b lam` in type `A₂` and their pairwise intersections.
-* `TauCeti.LSPath.length_lt_three_of_hasCartanType_A_two`,
-  `TauCeti.LSPath.support_toBruhatRealization_ne_typeATwoBruhatTetrahedron`, and
-  `TauCeti.LSPath.length_lt_three_typeASimplyConnectedRootDatum_two`: at unit-magnitude
-  simple-coroot pairings in type `A₂`, every LS path has fewer than three internal breaks and its
+* {forward}`TauCeti.LSPath.maximal_typeATwo_bruhatChainComplex_iff` and
+  {forward}`TauCeti.LSPath.typeATwoBruhatTetrahedron_inter`: the four maximal tetrahedra of
+  {name}`TauCeti.LSPath.bruhatChainComplex` of $`P`, $`b`, $`lam` in type $`A_2`
+  and their pairwise intersections.
+* {forward}`TauCeti.LSPath.length_lt_three_of_hasCartanType_A_two`,
+  {forward}`TauCeti.LSPath.support_toBruhatRealization_ne_typeATwoBruhatTetrahedron`, and
+  {forward}`TauCeti.LSPath.length_lt_three_typeASimplyConnectedRootDatum_two`: at unit-magnitude
+  simple-coroot pairings in type $`A_2`, every LS path has fewer than three internal breaks and its
   support is distinct from each of the four maximal tetrahedra.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, GTM 231, Springer (2005), §§2.2–2.5.
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, GTM 231, Springer (2005), §§2.2–2.5.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), 329–346, §4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499–525, §4.
 -/
 
@@ -72,9 +81,9 @@ attribute [local instance] Classical.propDecidable
 variable {ι : Type u} {M : Type w} {N : Type x} [AddCommGroup M] [AddCommGroup N]
   {P : RootPairing ι ℤ M N} {b : P.Base} [Finite ι] [P.IsReduced] {lam : M}
 
-/-- Under `RootPairing.typeAMinimalCosetRepEquiv` in rank two, a finite set of minimal coset
-representatives is a face of `bruhatChainComplex P b lam` if and only if its image in
-`Equiv.Perm (Fin 3)` is a face of `symmetricThreeBruhatComplex`. -/
+/-- Under {name}`RootPairing.typeAMinimalCosetRepEquiv` in rank two, a finite set of minimal coset
+representatives is a face of {lean}`bruhatChainComplex P b lam` if and only if its image in
+{lean}`Equiv.Perm (Fin 3)` is a face of {name}`symmetricThreeBruhatComplex`. -/
 theorem map_mem_symmetricThreeBruhatComplex_iff (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
     (hreg : ∀ i : b.support, P.coroot' i lam ≠ 0)
@@ -136,8 +145,8 @@ private theorem coe_typeATwoBruhatSimplicialMapSymm (e : b.support ≃ Fin 2)
       (P.typeAMinimalCosetRepEquiv b e he hreg).symm :=
   (rfl)
 
-/-- **Homeomorphism of the `A₂` Bruhat-chain polyhedron (off simple root walls) with the six-vertex
-`S₃` four-tetrahedron complex.** -/
+/-- *Homeomorphism of the $`A_2` Bruhat-chain polyhedron (off simple root walls) with the six-vertex
+$`S_3` four-tetrahedron complex.* -/
 noncomputable def typeATwoBruhatRealizationHomeomorph (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
     (hreg : ∀ i : b.support, P.coroot' i lam ≠ 0) :
@@ -155,8 +164,8 @@ noncomputable def typeATwoBruhatRealizationHomeomorph (e : b.support ≃ Fin 2)
         coe_typeATwoBruhatSimplicialMap, coe_typeATwoBruhatSimplicialMapSymm]
       exact (P.typeAMinimalCosetRepEquiv b e he hreg).self_comp_symm))
 
-/-- `typeATwoBruhatRealizationHomeomorph` pushes barycentric coordinates forward along
-`RootPairing.typeAMinimalCosetRepEquiv`. -/
+/-- {name}`typeATwoBruhatRealizationHomeomorph` pushes barycentric coordinates forward along
+{name}`RootPairing.typeAMinimalCosetRepEquiv`. -/
 @[simp]
 theorem typeATwoBruhatRealizationHomeomorph_val (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
@@ -169,8 +178,8 @@ theorem typeATwoBruhatRealizationHomeomorph_val (e : b.support ≃ Fin 2)
     _root_.PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
     coe_typeATwoBruhatSimplicialMap]
 
-/-- The inverse of `typeATwoBruhatRealizationHomeomorph` pushes barycentric coordinates forward
-along `(P.typeAMinimalCosetRepEquiv b e he hreg).symm`. -/
+/-- The inverse of {name}`typeATwoBruhatRealizationHomeomorph` pushes barycentric coordinates
+forward along {lean}`(P.typeAMinimalCosetRepEquiv b e he hreg).symm`. -/
 @[simp]
 theorem typeATwoBruhatRealizationHomeomorph_symm_val (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
@@ -184,8 +193,8 @@ theorem typeATwoBruhatRealizationHomeomorph_symm_val (e : b.support ≃ Fin 2)
     _root_.PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val,
     coe_typeATwoBruhatSimplicialMapSymm]
 
-/-- `typeATwoBruhatRealizationHomeomorph` maps each realization vertex `u` to the vertex
-`P.typeAMinimalCosetRepEquiv b e he hreg u` of `symmetricThreeBruhatComplex`. -/
+/-- {name}`typeATwoBruhatRealizationHomeomorph` maps each realization vertex {lean}`u` to the vertex
+{lean}`P.typeAMinimalCosetRepEquiv b e he hreg u` of {name}`symmetricThreeBruhatComplex`. -/
 @[simp]
 theorem typeATwoBruhatRealizationHomeomorph_vertex (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
@@ -198,8 +207,8 @@ theorem typeATwoBruhatRealizationHomeomorph_vertex (e : b.support ≃ Fin 2)
   apply Subtype.ext
   simp
 
-/-- The inverse of `typeATwoBruhatRealizationHomeomorph` maps each vertex `σ` of
-`symmetricThreeBruhatComplex` to `(P.typeAMinimalCosetRepEquiv b e he hreg).symm σ`. -/
+/-- The inverse of {name}`typeATwoBruhatRealizationHomeomorph` maps each vertex {lean}`σ` of
+{name}`symmetricThreeBruhatComplex` to {lean}`(P.typeAMinimalCosetRepEquiv b e he hreg).symm σ`. -/
 @[simp]
 theorem typeATwoBruhatRealizationHomeomorph_symm_vertex (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
@@ -212,8 +221,8 @@ theorem typeATwoBruhatRealizationHomeomorph_symm_vertex (e : b.support ≃ Fin 2
   apply Subtype.ext
   simp
 
-/-- The four maximal tetrahedra of `bruhatChainComplex P b lam` in type `A₂` off simple root walls,
-transported from `symmetricThreeBruhatTetrahedron`. -/
+/-- The four maximal tetrahedra of {lean}`bruhatChainComplex P b lam` in type $`A_2` off simple root
+walls, transported from {name}`symmetricThreeBruhatTetrahedron`. -/
 noncomputable def typeATwoBruhatTetrahedron (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
     (hreg : ∀ i : b.support, P.coroot' i lam ≠ 0) (a c : Fin 2) :
@@ -221,7 +230,7 @@ noncomputable def typeATwoBruhatTetrahedron (e : b.support ≃ Fin 2)
   (symmetricThreeBruhatTetrahedron a c).map
     (P.typeAMinimalCosetRepEquiv b e he hreg).symm.toEmbedding
 
-/-- Defining formula for `typeATwoBruhatTetrahedron`. -/
+/-- Defining formula for {name}`typeATwoBruhatTetrahedron`. -/
 theorem typeATwoBruhatTetrahedron_def (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
     (hreg : ∀ i : b.support, P.coroot' i lam ≠ 0) (a c : Fin 2) :
@@ -230,7 +239,8 @@ theorem typeATwoBruhatTetrahedron_def (e : b.support ≃ Fin 2)
         (P.typeAMinimalCosetRepEquiv b e he hreg).symm.toEmbedding :=
   (rfl)
 
-/-- Each maximal tetrahedron of `bruhatChainComplex P b lam` in type `A₂` has `4` vertices. -/
+/-- Each maximal tetrahedron of {lean}`bruhatChainComplex P b lam` in type $`A_2` has $`4` vertices.
+-/
 @[simp]
 theorem card_typeATwoBruhatTetrahedron (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
@@ -238,7 +248,7 @@ theorem card_typeATwoBruhatTetrahedron (e : b.support ≃ Fin 2)
     (typeATwoBruhatTetrahedron e he hreg a c).card = 4 := by
   simp [typeATwoBruhatTetrahedron_def]
 
-/-- Each `typeATwoBruhatTetrahedron` is a face of `bruhatChainComplex P b lam`. -/
+/-- Each {name}`typeATwoBruhatTetrahedron` is a face of {lean}`bruhatChainComplex P b lam`. -/
 @[simp↓]
 theorem typeATwoBruhatTetrahedron_mem (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
@@ -252,7 +262,8 @@ theorem typeATwoBruhatTetrahedron_mem (e : b.support ≃ Fin 2)
   rw [hmap]
   exact symmetricThreeBruhatTetrahedron_mem a c
 
-/-- The four tetrahedra `typeATwoBruhatTetrahedron e he hreg a c` are pairwise distinct. -/
+/-- The four tetrahedra {lean}`typeATwoBruhatTetrahedron e he hreg` applied to $`a` and $`c` are
+pairwise distinct. -/
 theorem typeATwoBruhatTetrahedron_injective (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
     (hreg : ∀ i : b.support, P.coroot' i lam ≠ 0) :
@@ -263,8 +274,8 @@ theorem typeATwoBruhatTetrahedron_injective (e : b.support ≃ Fin 2)
   have hmap := congrArg (Finset.map (P.typeAMinimalCosetRepEquiv b e he hreg).toEmbedding) h
   simpa [typeATwoBruhatTetrahedron_def, Finset.map_map] using hmap
 
-/-- Two maximal tetrahedra of `bruhatChainComplex P b lam` in type `A₂` share both endpoints and
-whichever middle vertices agree between their index pairs. -/
+/-- Two maximal tetrahedra of {lean}`bruhatChainComplex P b lam` in type $`A_2` share both endpoints
+and whichever middle vertices agree between their index pairs. -/
 theorem typeATwoBruhatTetrahedron_inter (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
     (hreg : ∀ i : b.support, P.coroot' i lam ≠ 0) (a c a' c' : Fin 2) :
@@ -276,8 +287,9 @@ theorem typeATwoBruhatTetrahedron_inter (e : b.support ≃ Fin 2)
   rw [typeATwoBruhatTetrahedron_def, typeATwoBruhatTetrahedron_def, ← Finset.map_inter,
     symmetricThreeBruhatTetrahedron_inter]
 
-/-- The maximal faces of `bruhatChainComplex P b lam` in type `A₂` off simple root walls are
-precisely the four tetrahedra `typeATwoBruhatTetrahedron e he hreg a c`. -/
+/-- The maximal faces of {lean}`bruhatChainComplex P b lam` in type $`A_2` off simple root walls are
+precisely the four tetrahedra {lean}`typeATwoBruhatTetrahedron e he hreg` applied to $`a` and $`c`.
+-/
 theorem maximal_typeATwo_bruhatChainComplex_iff (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
     (hreg : ∀ i : b.support, P.coroot' i lam ≠ 0)
@@ -324,11 +336,11 @@ private theorem dir_two_three_of_hasCartanType_A_two (hA : HasCartanType P b (.A
   obtain ⟨i, rfl⟩ := List.length_eq_one_iff.mp (hω.eq.symm.trans hl2)
   exact ⟨(weylCoxeterSystem P b).length_eq_zero_iff.mp hl3, i, by simpa [i2] using hprod⟩
 
-/-- **Length bound for type `A₂` at unit-magnitude simple-coroot pairings.** On any root datum of
-Cartan type `A₂` and any weight `λ` with `|⟨λ, αᵢ^∨⟩| = 1` on both simple coroots, every
-Lakshmibai–Seshadri path of shape `λ` has `π.length < 3` (at most three directions). For the
-resulting support obstruction against the four maximal Bruhat tetrahedra, see
-`support_toBruhatRealization_ne_typeATwoBruhatTetrahedron`. -/
+/-- *Length bound for type $`A_2` at unit-magnitude simple-coroot pairings.* On any root datum of
+Cartan type $`A_2` and any weight $`\lambda` with $`|\langle \lambda, \alpha_i^\vee \rangle| = 1` on
+both simple coroots, every Lakshmibai–Seshadri path of shape $`\lambda` has {lean}`π.length < 3` (at
+most three directions). For the resulting support obstruction against the four maximal Bruhat
+tetrahedra, see {forward}`support_toBruhatRealization_ne_typeATwoBruhatTetrahedron`. -/
 theorem length_lt_three_of_hasCartanType_A_two (hA : HasCartanType P b (.A 2))
     (hρ : ∀ i : b.support, (P.coroot' i lam).natAbs = 1) (π : LSPath P b lam) :
     π.length < 3 := by
@@ -336,8 +348,8 @@ theorem length_lt_three_of_hasCartanType_A_two (hA : HasCartanType P b (.A 2))
   obtain ⟨hd3, i, hd2⟩ := dir_two_three_of_hasCartanType_A_two hA hlen
   exact π.dir_succ_ne_one_of_dir_castSucc_eq_simple (j := ⟨2, by omega⟩) (hρ i) hd2 hd3
 
-/-- No LS path of shape `λ` with unit-magnitude simple-coroot pairings in type `A₂` has support
-equal to any of the four maximal Bruhat tetrahedra. -/
+/-- No LS path of shape $`\lambda` with unit-magnitude simple-coroot pairings in type $`A_2` has
+support equal to any of the four maximal Bruhat tetrahedra. -/
 theorem support_toBruhatRealization_ne_typeATwoBruhatTetrahedron (e : b.support ≃ Fin 2)
     (he : ∀ i j, b.cartanMatrix i j = CartanMatrix.A 2 (e i) (e j))
     (hρ : ∀ i : b.support, (P.coroot' i lam).natAbs = 1) (π : LSPath P b lam) (a c : Fin 2) :
@@ -354,8 +366,8 @@ theorem support_toBruhatRealization_ne_typeATwoBruhatTetrahedron (e : b.support 
     Finset.card_univ, Fintype.card_fin, card_typeATwoBruhatTetrahedron] at h4
   omega
 
-/-- Concrete specialization to the pinned simply connected root datum of type `A₂` at the
-fundamental-weight sum `![1, 1]`: every Lakshmibai–Seshadri path has fewer than `3` internal
+/-- Concrete specialization to the pinned simply connected root datum of type $`A_2` at the
+fundamental-weight sum {lean}`![1, 1]`: every Lakshmibai–Seshadri path has fewer than $`3` internal
 breaks. -/
 theorem length_lt_three_typeASimplyConnectedRootDatum_two
     (π : LSPath (DynkinType.typeASimplyConnectedRootDatum 2)

@@ -8,16 +8,19 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.Grading
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.MapGrading
 
+set_option doc.verso true
+
 /-!
 # Degreewise exactness of the cyclotomic induction presentation
 
-This file proves degreewise exactness on the content summands `(c, β) → (β, c)`:
+This file proves degreewise exactness on the content summands $`(c, \beta) \to (\beta, c)`:
 every homogeneous element in the kernel of the cyclotomic projection has a homogeneous
 differential preimage with the differential degree subtracted.
 
-`Resolution.MapGrading` supplies the constant differential degree `2 d_c Λ_c - (α_c, β)`
-and its homogeneity formula. `Resolution.Content.Grading` supplies degreewise surjectivity
-of the projection onto the induction module. Together these results give a graded right
+{module}`TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.MapGrading` supplies the constant
+differential degree $`2 d_c \Lambda_c - (\alpha_c, \beta)` and its homogeneity formula.
+{module}`TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.Grading` supplies degreewise
+surjectivity of the projection onto the induction module. Together these results give a graded right
 exact presentation; they do not assert injectivity of the differential.
 
 All coefficient rings are commutative rings, and the parameters are homogeneous.
@@ -41,9 +44,9 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
 
 variable [Fact P.IsHomogeneous]
 
-/-- Degreewise exactness on the induction summand. A homogeneous element of `K₀ e(β,c)`
+/-- Degreewise exactness on the induction summand. A homogeneous element of $`K_0 e(\beta,c)`
 is killed by the cyclotomic projection exactly when it is the differential of a homogeneous
-element of `K₁ e(c,β)`, with the differential degree subtracted. -/
+element of $`K_1 e(c,\beta)`, with the differential degree subtracted. -/
 theorem exists_homogeneous_resolutionDifferential_eq_iff (β : I →₀ ℕ) (c : I) {d : ℤ}
     (x : BlockCyclotomicModule P Λ 0 β.degree (β.degree + 1) (by omega))
     (hx : x ∈ (grading P Λ 0 β.degree (β.degree + 1) (by omega)).piece d)

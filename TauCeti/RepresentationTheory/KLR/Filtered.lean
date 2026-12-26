@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.BraidPolynomial
 
+set_option doc.verso true
+
 /-!
 # Filtered quiver Hecke parameters
 
@@ -20,8 +22,8 @@ not homogeneous. The results hold over every commutative coefficient ring.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §1.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §1.
 -/
 
 public section
@@ -34,7 +36,7 @@ variable {I k k' : Type*} [CommRing k] [CommRing k']
   {A : SymmetrizableDatum I} (P : Parameters A k)
 
 /-- Filtered parameters have no lower coefficient above the line joining the two leading
-exponents. We use half the polynomial degrees, so the variables have weights `dᵢ,dⱼ`. -/
+exponents. We use half the polynomial degrees, so the variables have weights $`d_i,d_j`. -/
 def IsFiltered : Prop :=
   ∀ i j (h : i ≠ j) (p : Fin (edgeDegree A i j)) (q : Fin (edgeDegree A j i)),
     A.symmetrizer i * (p : ℕ) + A.symmetrizer j * (q : ℕ) >
@@ -83,7 +85,7 @@ theorem isFiltered_ofUnits (t : ∀ i j : I, i ≠ j → kˣ) (ht) :
   simp
 
 /-- Filtered parameters give quadratic relation polynomials of at most their leading degree,
-with variable degrees `2dᵢ,2dⱼ`. -/
+with variable degrees $`2d_i,2d_j`. -/
 theorem IsFiltered.Q_mem_weightFiltration {P : Parameters A k} (hP : P.IsFiltered)
     (i j : I) :
     P.Q i j ∈ MvPolynomial.weightFiltration k ![2 * A.symmetrizer i, 2 * A.symmetrizer j]
@@ -176,7 +178,7 @@ theorem IsFiltered.braidPolynomial_mem_weightFiltration {P : Parameters A k}
   apply firstDividedDifference_mem_weightFiltration
   simpa only [he] using hP.Q_mem_weightFiltration i j
 
-/-- If one Cartan entry at every edge is `-1`, all parameter choices are filtered. This
+/-- If one Cartan entry at every edge is $`-1`, all parameter choices are filtered. This
 includes finite type and also applies without a finite colour set. -/
 theorem isFiltered_of_cartan_eq_neg_one
     (hA : ∀ i j, i ≠ j → A.cartan i j = 0 ∨ A.cartan i j = -1 ∨ A.cartan j i = -1) :

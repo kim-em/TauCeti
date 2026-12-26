@@ -9,15 +9,16 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Summands
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Coefficients
 public import TauCeti.Algebra.Ring.Opposite
 
+set_option doc.verso true
+
 /-!
 # Polynomial scalars over fixed-content cyclotomic algebras
 
 The content summands of the partial cyclotomic modules are modules over
-`R^Λ(β)ᵐᵒᵖ[T]`: compressing every coefficient of a polynomial scalar leaves its action
-unchanged. The action descends along the surjective compression map because its kernel
-annihilates the content summand. The descent uses Mathlib’s `RingCon.lift`
-and `RingCon.quotientKerEquivOfSurjective`. These modules are finite for either presenting
-term of
+$`R^{\Lambda}(\beta)^{mop}[T]`: compressing every coefficient of a polynomial scalar leaves its
+action unchanged. The action descends along the surjective compression map because its kernel
+annihilates the content summand. The descent uses Mathlib’s {name}`RingCon.lift` and
+{name}`RingCon.quotientKerEquivOfSurjective`. These modules are finite for either presenting term of
 cyclotomic induction. The differential is linear over these smaller polynomial rings.
 
 This places the fixed-content presentation over the coefficient ring in which the central

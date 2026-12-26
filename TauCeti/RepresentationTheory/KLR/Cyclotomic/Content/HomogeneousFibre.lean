@@ -9,18 +9,20 @@ public import TauCeti.Algebra.Algebra.Tower
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.BaseChange
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.HomogeneousFibre.Basic
 
+set_option doc.verso true
+
 /-!
 # Homogeneous fibres of fixed-content cyclotomic algebras
 
-For each content `ν`, reducing the universal filtered cyclotomic block modulo the positive
+For each content $`\nu`, reducing the universal filtered cyclotomic block modulo the positive
 coefficient ideal gives the universal homogeneous block of the same content. The kernel is
 exactly that ideal times the block itself. Thus homogeneous specialization commutes with
 selecting a content, without flatness or projectivity hypotheses.
 
-The equivalence is linear over homogeneous coefficients. Its formula on representatives
-identifies the comparison with ambient coefficient reduction, so it can be used as the fibre
-identification in scalar-extension comparisons for individual cyclotomic blocks. This
-construction follows the ambient `CyclotomicQuiverHeckeAlgebra.homogeneousFiberEquiv`.
+The equivalence is linear over homogeneous coefficients. Its formula on representatives identifies
+the comparison with ambient coefficient reduction, so it can be used as the fibre identification in
+scalar-extension comparisons for individual cyclotomic blocks. This construction follows the ambient
+{name (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.homogeneousFiberEquiv)}`CyclotomicQuiverHeckeAlgebra.homogeneousFiberEquiv`.
 
 ## References
 
@@ -66,7 +68,7 @@ private local instance homogeneousCornerTower :
       rw [HomogeneousCoefficients.algebraMap_eq_embed, RingHom.algebraMap_toAlgebra,
         HomogeneousCoefficients.project_embed]
 
-/-- The homogeneous fibre of the universal cyclotomic block of content `ν`, as a module
+/-- The homogeneous fibre of the universal cyclotomic block of content {lean}`ν`, as a module
 over homogeneous coefficients. The quotient uses the positive ideal times this block. -/
 def contentHomogeneousFiberEquiv :
     ((isIdempotentElem_mkAlgHom_contentIdempotent

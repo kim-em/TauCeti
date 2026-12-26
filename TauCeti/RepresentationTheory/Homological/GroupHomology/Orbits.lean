@@ -13,20 +13,22 @@ public import TauCeti.RepresentationTheory.Rep.Permutation.Coproduct
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
 import TauCeti.GroupTheory.GroupAction.Hom
 
+set_option doc.verso true
+
 /-!
 # Homology of permutation representations
 
-Let a group `G` act on a set `X`, and let `x i` be a family of points that contains exactly one
-point of each orbit. For every representation `M` of `G`, the homology of `k[X] ⊗ M` is the direct
-sum of the homology of the stabilizers:
-`⨁ i, Hₙ(Stab (x i), M) ≃ Hₙ(G, k[X] ⊗ M)`.
-On the summand `i` the equivalence is the map that the inclusion of the stabilizer and
-`m ↦ [x i] ⊗ m` induce. The case of one orbit is Shapiro's lemma for a transitive permutation
-representation, `TauCeti.groupHomology.ofMulActionTensorStabilizerIso`.
+Let a group $`G` act on a set $`X`, and let $`x_i` be a family of points that contains exactly one
+point of each orbit. For every representation $`M` of $`G`, the homology of $`k[X] \otimes M` is the
+direct sum of the homology of the stabilizers:
+$`\bigoplus i, H_n(\operatorname{Stab}(x(i)), M) \simeq H_n(G, k[X] \otimes M)`. On the summand $`i`
+the equivalence is the map that the inclusion of the stabilizer and $`m \mapsto [x i] \otimes m`
+induce. The case of one orbit is Shapiro's lemma for a transitive permutation representation,
+{name}`TauCeti.groupHomology.ofMulActionTensorStabilizerIso`.
 
-The coinvariant description of `groupHomology.H0Iso` and the orbit-sum kernel computation
-`Representation.coinvariantsKer_ofMulAction_eq_ker` identify `H₀(G, k[X])` with the free module
-on the orbits. This computes the components in permutation-coefficient models of covers,
+The coinvariant description of {name}`groupHomology.H0Iso` and the orbit-sum kernel computation
+{name}`Representation.coinvariantsKer_ofMulAction_eq_ker` identify $`H_0(G, k[X])` with the free
+module on the orbits. This computes the components in permutation-coefficient models of covers,
 including covers with nontransitive monodromy. No finiteness or freeness is needed.
 -/
 
@@ -103,7 +105,7 @@ open _root_.groupHomology
 
 variable {k G : Type u} [CommRing k] [Group G] {X : Type u} [MulAction G X]
 
-/-- Shapiro's lemma for the orbit of `x`, with the stabilizer of `x` in `X`. -/
+/-- Shapiro's lemma for the orbit of {lean}`x`, with the stabilizer of {lean}`x` in {lean}`X`. -/
 private def stabilizerIsoOrbit (x : X) (M : Rep.{u} k G) (n : ℕ) :
     groupHomology (res (stabilizer G x).subtype M) n ≅
       groupHomology (Rep.ofMulAction k G (orbit G x) ⊗ M) n :=
@@ -138,17 +140,17 @@ variable {ι : Type u} {x : ι → X} (M : Rep.{u} k G)
 variable [DecidableEq ι]
 
 
-/-- **The homology of a permutation representation.** If the family `x` contains exactly one point
-of each orbit of `G` on `X`, then `Hₙ(G, k[X] ⊗ M)` is the direct sum of the homology
-`Hₙ(Stab (x i), M)` of the stabilizers. -/
+/-- *The homology of a permutation representation.* If the family {lean}`x` contains exactly one
+point of each orbit of {lean}`G` on {lean}`X`, then $`H_n(G, k[X] \otimes M)` is the direct sum of
+the homology $`H_n(\operatorname{Stab}(x(i)), M)` of the stabilizers. -/
 def _root_.Rep.groupHomologyOfMulActionTensorEquiv :
     (⨁ i, groupHomology (res (stabilizer G (x i)).subtype M) n) ≃ₗ[k]
       groupHomology (Rep.ofMulAction k G X ⊗ M) n :=
   (DirectSum.congrLinearEquiv fun i ↦ (stabilizerIsoOrbit (x i) M n).toLinearEquiv).trans
     ((M.isColimitOrbitTensorCofan hx).groupHomologyDirectSumEquiv n)
 
-/-- On the summand `i`, `Rep.groupHomologyOfMulActionTensorEquiv` is the map that the inclusion
-of the stabilizer of `x i` and `m ↦ [x i] ⊗ m` induce. -/
+/-- On the summand {lean}`i`, {name}`Rep.groupHomologyOfMulActionTensorEquiv` is the map that the
+inclusion of the stabilizer of {lean}`x i` and $`m \mapsto [x i] \otimes m` induce. -/
 @[simp]
 theorem _root_.Rep.groupHomologyOfMulActionTensorEquiv_lof (i : ι)
     (z : groupHomology (res (stabilizer G (x i)).subtype M) n) :

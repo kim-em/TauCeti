@@ -9,13 +9,15 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Concatenation
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Concatenation.Grading
 public import TauCeti.RepresentationTheory.KLR.Content.Grading
 
+set_option doc.verso true
+
 /-!
 # Graded fixed-content cyclotomic scalar maps
 
-The content projection and the two-block projection `e(β,ν)` have degree zero in the
-cyclotomic quotient. Their corner algebras therefore inherit the ambient grading. The scalar
-map from `R^Λ(β)` to the corner at `e(β,ν)` preserves this grading: placing the initial block
-preserves degree, and the final-block content projection has degree zero.
+The content projection and the two-block projection $`e(\beta,\nu)` have degree zero in the
+cyclotomic quotient. Their corner algebras therefore inherit the ambient grading. The scalar map
+from $`R^{\Lambda}(\beta)` to the corner at $`e(\beta,\nu)` preserves this grading: placing the
+initial block preserves degree, and the final-block content projection has degree zero.
 
 For a one-strand final block this is the graded scalar map used by cyclotomic induction and
 restriction. No shift is built into the map; shifts of the resulting modules can be chosen
@@ -43,7 +45,7 @@ theorem mkAlgHom_contentIdempotent_mem_gradedPiece (ν : I →₀ ℕ) :
     mkAlgHom (Λ := Λ) (contentIdempotent (P := P) (n := n) ν) ∈ gradedPiece P n Λ 0 :=
   mkAlgHom_mem_gradedPiece (contentIdempotent_mem_gradedPiece P ν)
 
-/-- The grading of the fixed-content cyclotomic algebra `R^Λ(ν)`. -/
+/-- The grading of the fixed-content cyclotomic algebra $`R^{\Lambda}(\nu)`. -/
 def contentGradedPiece (ν : I →₀ ℕ) (d : ℤ) :
     Submodule k (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := n) (Λ := Λ) ν).Corner :=
@@ -90,7 +92,8 @@ theorem val_decompose_contentGradedPiece [Fact P.IsHomogeneous] (ν : I →₀ �
     inferInstanceAs (GradedAlgebra (contentGradedPiece P Λ ν))
   exact IsIdempotentElem.val_decompose_grading _ _ _ _
 
-/-- The degree-`d` piece of `R^Λ(ν)` is the image of the degree-`d` piece of `R(ν)`. -/
+/-- The degree-{lean}`d` piece of $`R^{\Lambda}(\nu)` is the image of the degree-{lean}`d` piece of
+$`R(\nu)`. -/
 theorem contentGradedPiece_eq_map (ν : I →₀ ℕ) (d : ℤ) :
     contentGradedPiece P Λ (n := n) ν d =
       (QuiverHeckeAlgebra.contentGradedPiece P ν d).map (contentMkAlgHom ν).toLinearMap := by
@@ -125,8 +128,8 @@ theorem contentMkGradedAlgHom_apply [Fact P.IsHomogeneous] (ν : I →₀ ℕ)
     contentMkGradedAlgHom P Λ ν x = contentMkAlgHom ν x := (rfl)
 
 /-- On ambient values the graded content quotient map is the cyclotomic quotient map. Not a
-simp lemma: `simp` reaches it through `contentMkGradedAlgHom_apply` and
-`val_contentMkAlgHom_apply`. -/
+simp lemma: {tactic}`simp` reaches it through {name}`contentMkGradedAlgHom_apply` and
+{name}`val_contentMkAlgHom_apply`. -/
 theorem val_contentMkGradedAlgHom_apply [Fact P.IsHomogeneous] (ν : I →₀ ℕ)
     (x : (isIdempotentElem_contentIdempotent (P := P) (n := n) ν).Corner) :
     (contentMkGradedAlgHom P Λ ν x).val = mkAlgHom x.val :=
@@ -141,7 +144,7 @@ theorem compressAlgHom_mkAlgHom_contentIdempotent_mem_contentGradedPiece (ν : I
   exact IsIdempotentElem.compress_mem_grading _ _ (mkAlgHom_contentIdempotent_mem_gradedPiece P Λ ν)
     ha
 
-/-- The idempotent `e(i)` of a sequence, compressed to `R^Λ(ν)`, has degree zero. -/
+/-- The idempotent $`e(i)` of a sequence, compressed to $`R^{\Lambda}(\nu)`, has degree zero. -/
 theorem compress_mkAlgHom_e_mem_contentGradedPiece (ν : I →₀ ℕ) (i : Fin n → I) :
     (isIdempotentElem_mkAlgHom_contentIdempotent (Λ := Λ) ν).compress (mkAlgHom (e (P := P) i)) ∈
       contentGradedPiece P Λ ν 0 := by
@@ -180,7 +183,7 @@ theorem concatIdempotent_mem_gradedPiece (β ν : I →₀ ℕ) :
   rw [concatIdempotent_eq_sum]
   exact sum_mem fun i _ => sum_mem fun j _ => mkAlgHom_e_mem_gradedPiece (Fin.append i j)
 
-/-- The grading on the cyclotomic two-block corner at `e(β,ν)`. -/
+/-- The grading on the cyclotomic two-block corner at $`e(\beta,\nu)`. -/
 def concatGradedPiece (β ν : I →₀ ℕ) (d : ℤ) :
     Submodule k (isIdempotentElem_concatIdempotent P Λ n m β ν).Corner :=
   (isIdempotentElem_concatIdempotent P Λ n m β ν).grading (gradedPiece P (n + m) Λ) d
@@ -236,7 +239,8 @@ theorem contentInitialBlockMap_mem_concatGradedPiece (β ν : I →₀ ℕ) {d :
     (mkAlgHom_mem_gradedPiece
       (blockMap_mem_gradedPiece le_rfl (contentIdempotent_mem_gradedPiece P ν)))
 
-/-- The graded scalar map `R^Λ(β) → e(β,ν)R^Λ(β+ν)e(β,ν)`. -/
+/-- The graded scalar map $`R^{\Lambda}(\beta) \to e(\beta,\nu)R^{\Lambda}(\beta+\nu)e(\beta,\nu)`.
+-/
 def contentInitialBlockMapGraded [Fact P.IsHomogeneous] (β ν : I →₀ ℕ) :
     contentGradedPiece P Λ (n := n) β →ₐᵍ[k] concatGradedPiece P Λ (n := n) (m := m) β ν where
   __ := contentInitialBlockMap P Λ n m β ν
@@ -258,15 +262,15 @@ theorem val_contentInitialBlockMapGraded_apply [Fact P.IsHomogeneous] (β ν : I
         finalBlockMap P Λ n m (contentIdempotent ν) :=
   val_contentInitialBlockMap_apply P Λ n m β ν x
 
-/-- The two-block projection `e(β,ν)` has degree zero in the total-content algebra
-`R^Λ(β + ν)`. -/
+/-- The two-block projection $`e(\beta,\nu)` has degree zero in the total-content algebra
+$`R^{\Lambda}(\beta + \nu)`. -/
 theorem contentConcatIdempotent_mem_contentGradedPiece (β ν : I →₀ ℕ) :
     contentConcatIdempotent P Λ n m β ν ∈ contentGradedPiece P Λ (n := n + m) (β + ν) 0 := by
   rw [mem_contentGradedPiece_iff, val_contentConcatIdempotent]
   exact concatIdempotent_mem_gradedPiece P Λ β ν
 
-/-- The scalar map `R^Λ(β) → e(β,ν)R^Λ(β + ν)e(β,ν)` defining cyclotomic induction preserves
-degrees. -/
+/-- The scalar map $`R^{\Lambda}(\beta) \to e(\beta,\nu)R^{\Lambda}(\beta + \nu)e(\beta,\nu)`
+defining cyclotomic induction preserves degrees. -/
 theorem contentInductionMap_mem_grading (β ν : I →₀ ℕ) {d : ℤ}
     {x : (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := n) (Λ := Λ) β).Corner}

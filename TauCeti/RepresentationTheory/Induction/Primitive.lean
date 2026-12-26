@@ -33,114 +33,126 @@ import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Quotient
 import TauCeti.RepresentationTheory.Semisimple.Induction
 import TauCeti.RepresentationTheory.Unipotent.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly and strongly primitive representations
 
-Let `ρ` be a representation of a topological group `G` over a field `k` (or, for weak primitivity,
-over any commutative ring). It is *weakly primitive* if it is not isomorphic to a representation
-`Ind_H^G σ` induced from a proper open subgroup `H` of finite index, and *strongly primitive* if it
-is semisimple and not isomorphic to the semisimplification of a representation induced from a
-finite-dimensional representation of a proper open subgroup of finite index.
-These are two readings of the hypothesis "the residual representation is primitive" in automorphy
-lifting theorems for residually reducible Galois representations: Thorne, Allen–Newton–Thorne and
-Newton–Thorne state the weak form, while the strong form compares `ρ` only with semisimplifications
-of induced representations. Both depend on `k`: the two-dimensional representation of `S₃` is
-strongly primitive over `𝔽₅` but induced from `A₃` over `𝔽₂₅`.
+Let $`\rho` be a representation of a topological group $`G` over a field $`k` (or, for weak
+primitivity, over any commutative ring). It is _weakly primitive_ if it is not isomorphic to a
+representation $`\operatorname{Ind}_H^G \sigma` induced from a proper open subgroup $`H` of finite
+index, and _strongly primitive_ if it is semisimple and not isomorphic to the semisimplification of
+a representation induced from a finite-dimensional representation of a proper open subgroup of
+finite index. These are two readings of the hypothesis "the residual representation is primitive" in
+automorphy lifting theorems for residually reducible Galois representations: Thorne,
+Allen–Newton–Thorne and Newton–Thorne state the weak form, while the strong form compares $`\rho`
+only with semisimplifications of induced representations. Both depend on $`k`: the two-dimensional
+representation of $`S_3` is strongly primitive over $`\mathbb{F}_5` but induced from $`A_3` over
+$`\mathbb{F}_{25}`.
 
-For a semisimple representation of dimension `n` with `n!` invertible in `k` (characteristic zero,
-or characteristic `p > n`) the two notions agree. If `ρ` is the semisimplification of `Ind_H^G σ`,
-then `[G : H] ≤ n`, the index of the normal core of `H` divides `[G : H]!` and so is invertible in
-`k`, and therefore `Ind_H^G (σ^ss)` is semisimple with the composition factors of `Ind_H^G σ`
-(`Representation.nonempty_equiv_semisimplification_ind`); so `ρ ≅ Ind_H^G (σ^ss)` is induced. The
-bound is sharp: over `𝔽₂` the trivial two-dimensional representation of `C₂` is weakly primitive,
-since the regular representation `Ind_1^{C₂} 𝔽₂` is a non-split Jordan block, but it is the
-semisimplification of that induced representation.
+For a semisimple representation of dimension $`n` with $`n!` invertible in $`k` (characteristic
+zero, or characteristic $`p > n`) the two notions agree. If $`\rho` is the semisimplification of
+$`\operatorname{Ind}_H^G \sigma`, then $`[G : H] \le n`, the index of the normal core of $`H`
+divides $`[G : H]!` and so is invertible in $`k`, and therefore
+$`\operatorname{Ind}_H^G (\sigma^{\mathrm{ss}})` is semisimple with the composition factors of
+$`\operatorname{Ind}_H^G \sigma` ({name}`Representation.nonempty_equiv_semisimplification_ind`); so
+$`\rho \cong \operatorname{Ind}_H^G (\sigma^{\mathrm{ss}})` is induced. The bound is sharp: over
+$`\mathbb{F}_2` the trivial two-dimensional representation of $`C_2` is weakly primitive, since the
+regular representation $`\operatorname{Ind}_1^{C_2} \mathbb{F}_2` is a non-split Jordan block, but
+it is the semisimplification of that induced representation.
 
 Weak primitivity of a nonzero finite-dimensional representation depends only on its image: if
-`Γ₁` is an open subgroup with `ρ(Γ₁) = ρ(G)`, for instance the absolute Galois group of a finite
-extension linearly disjoint from the field cut out by `ρ`, then `ρ` and its restriction to `Γ₁` are
-weakly primitive together. Both directions read an induction as a system of imprimitivity inside
-the space of `ρ` (`Representation.Equiv.exists_iSup_map_eq_top` and
-`Subrepresentation.nonempty_equiv_ind_of_iSup_map_eq_top`), which the two groups share: an
-induction from `H` restricts to one from `H ⊓ Γ₁`, and an induction from `H₁ ≤ Γ₁` extends to one
-from `H₁ · ker ρ`. The image hypothesis cannot be dropped: over `ℂ` the standard two-dimensional
-representation of `S₃` is induced from `A₃`, while its restriction to `A₃`, which has no subgroup
-of index two, is weakly primitive.
+$`\Gamma_1` is an open subgroup with $`\rho(\Gamma_1) = \rho(G)`, for instance the absolute Galois
+group of a finite extension linearly disjoint from the field cut out by $`\rho`, then $`\rho` and
+its restriction to $`\Gamma_1` are weakly primitive together. Both directions read an induction as a
+system of imprimitivity inside the space of $`\rho`
+({name}`Representation.Equiv.exists_iSup_map_eq_top` and
+{name}`Subrepresentation.nonempty_equiv_ind_of_iSup_map_eq_top`), which the two groups share: an
+induction from $`H` restricts to one from $`H \sqcap \Gamma_1`, and an induction from
+$`H_1 \le \Gamma_1` extends to one from $`H_1 \cdot \ker \rho`. The image hypothesis cannot be
+dropped: over $`\mathbb{C}` the standard two-dimensional representation of $`S_3` is induced from
+$`A_3`, while its restriction to $`A_3`, which has no subgroup of index two, is weakly primitive.
 
-In characteristic `p`, when `p` does not divide the dimension of `ρ`, strong primitivity depends
-only on the image of `ρ`: for an open subgroup `G₁` with `ρ(G₁) = ρ(G)`, the restriction of `ρ` to
-`G₁` is strongly primitive exactly when `ρ` is
-(`Representation.isStronglyPrimitive_comp_subtype_iff`). If `ρ` is the semisimplification of
-`Ind_H^G σ`, then `[G : H]` divides `dim ρ`, so is prime to `p`, and the kernel of `ρ`, which acts
-unipotently on `Ind_H^G σ`, lies in `H` (`Representation.ker_le_of_equiv_semisimplification_ind`).
-So `G = G₁ H` and the restriction of `ρ` to `G₁` is the semisimplification of the representation
-induced from `H ∩ G₁`. Conversely, a representation `τ` of `H₁ ≤ G₁` with
-`ρ|_{G₁} ≅ (Ind_{H₁}^{G₁} τ)^ss` has a semisimplification trivial on `H₁ ∩ ker ρ`, so it extends to
-`(ker ρ) H₁`, and Brauer–Nesbitt identifies `ρ` with the semisimplification of the induced
-representation. The rank-two example over `𝔽₂` above has `p ∣ n` and lies outside this statement.
+In characteristic $`p`, when $`p` does not divide the dimension of $`\rho`, strong primitivity
+depends only on the image of $`\rho`: for an open subgroup $`G_1` with $`\rho(G_1) = \rho(G)`, the
+restriction of $`\rho` to $`G_1` is strongly primitive exactly when $`\rho` is
+({forward}`Representation.isStronglyPrimitive_comp_subtype_iff`). If $`\rho` is the
+semisimplification of $`\operatorname{Ind}_H^G \sigma`, then $`[G : H]` divides $`\dim \rho`, so is
+prime to $`p`, and the kernel of $`\rho`, which acts unipotently on
+$`\operatorname{Ind}_H^G \sigma`, lies in $`H`
+({forward}`Representation.ker_le_of_equiv_semisimplification_ind`). So $`G = G_1 H` and the
+restriction of $`\rho` to $`G_1` is the semisimplification of the representation induced from
+$`H \cap G_1`. Conversely, a representation $`\tau` of $`H_1 \le G_1` with
+$`\rho|_{G_1} \cong (\operatorname{Ind}_{H_1}^{G_1} \tau)^{\mathrm{ss}}` has a semisimplification
+trivial on $`H_1 \cap \ker \rho`, so it extends to $`(\ker \rho) H_1`, and Brauer–Nesbitt identifies
+$`\rho` with the semisimplification of the induced representation. The rank-two example over
+$`\mathbb{F}_2` above has $`p \mid n` and lies outside this statement.
 
-For a compact group, such as a profinite Galois group, every open subgroup has finite index, so
-the finite-index condition only matters for non-compact groups. No continuity is imposed on `σ`:
-when `ρ` is continuous for the discrete topology on its space, any `σ` with `ρ ≅ Ind_H^G σ` is
-continuous too, since `σ` embeds `H`-equivariantly in the restriction of `ρ` through
-`a ↦ ⟦1 ⊗ a⟧` (`Representation.IndV.mk_one_injective`, `Representation.ind_apply_map_mk_one`).
-In both definitions `σ` ranges over representations on modules in the universe of the space of
-`ρ`; this loses nothing (`Representation.not_isWeaklyPrimitive_of_equiv_ind` and
-`Representation.not_isStronglyPrimitive_of_equiv_semisimplification_ind` accept `σ` in any
-universe).
+For a compact group, such as a profinite Galois group, every open subgroup has finite index, so the
+finite-index condition only matters for non-compact groups. No continuity is imposed on $`\sigma`:
+when $`\rho` is continuous for the discrete topology on its space, any $`\sigma` with
+$`\rho \cong \operatorname{Ind}_H^G \sigma` is continuous too, since $`\sigma` embeds
+$`H`-equivariantly in the restriction of $`\rho` through $`a \mapsto [\![ 1 \otimes a ]\!]`
+({name}`Representation.IndV.mk_one_injective`, {name}`Representation.ind_apply_map_mk_one`). In both
+definitions $`\sigma` ranges over representations on modules in the universe of the space of
+$`\rho`; this loses nothing ({forward}`Representation.not_isWeaklyPrimitive_of_equiv_ind` and
+{forward}`Representation.not_isStronglyPrimitive_of_equiv_semisimplification_ind` accept $`\sigma`
+in any universe).
 
 ## Main definitions
 
-* `Representation.IsWeaklyPrimitive`: `ρ` is not induced from a proper open subgroup of finite
-  index.
-* `Representation.IsStronglyPrimitive`: `ρ` is semisimple and not the semisimplification of a
-  representation induced from a finite-dimensional representation of a proper open subgroup of
+* {forward}`Representation.IsWeaklyPrimitive`: $`\rho` is not induced from a proper open subgroup of
   finite index.
+* {forward}`Representation.IsStronglyPrimitive`: $`\rho` is semisimple and not the
+  semisimplification of a representation induced from a finite-dimensional representation of a
+  proper open subgroup of finite index.
 
 ## Main statements
 
-* `Representation.not_isWeaklyPrimitive_of_equiv_ind` and
-  `Representation.not_isWeaklyPrimitive_ind`: a representation induced from a proper open
+* {forward}`Representation.not_isWeaklyPrimitive_of_equiv_ind` and
+  {forward}`Representation.not_isWeaklyPrimitive_ind`: a representation induced from a proper open
   subgroup of finite index is not weakly primitive.
-* `Representation.not_isStronglyPrimitive_of_equiv_semisimplification_ind` and
-  `Representation.not_isStronglyPrimitive_semisimplification_ind`: the semisimplification of a
-  representation induced from a finite-dimensional representation of a proper open subgroup of
+* {forward}`Representation.not_isStronglyPrimitive_of_equiv_semisimplification_ind` and
+  {forward}`Representation.not_isStronglyPrimitive_semisimplification_ind`: the semisimplification
+  of a representation induced from a finite-dimensional representation of a proper open subgroup of
   finite index is not strongly primitive.
-* `Representation.IsStronglyPrimitive.isWeaklyPrimitive`: strong primitivity implies weak
+* {forward}`Representation.IsStronglyPrimitive.isWeaklyPrimitive`: strong primitivity implies weak
   primitivity for finite-dimensional representations.
-* `Representation.isWeaklyPrimitive_of_finrank_eq_one` and
-  `Representation.isStronglyPrimitive_of_finrank_eq_one`: one-dimensional representations are
-  weakly and strongly primitive.
-* `Representation.isWeaklyPrimitive_pi_ofLinearCharacter`: a sum `χ₁ ⊕ ⋯ ⊕ χₙ` of `n ≥ 1`
-  characters whose ratios `χᵢ / χⱼ` (`i ≠ j`) all have order greater than `n` is weakly
-  primitive.
-* `Representation.IsWeaklyPrimitive.isStronglyPrimitive` and
-  `Representation.isWeaklyPrimitive_iff_isStronglyPrimitive_of_finrank_lt`: for a semisimple
-  representation of dimension `n` with `n!` invertible in `k`, in particular when `k` has
-  characteristic `p > n`, weak and strong primitivity agree.
-* `Representation.IsWeaklyPrimitive.of_comp_subtype`,
-  `Representation.IsWeaklyPrimitive.comp_subtype` and
-  `Representation.isWeaklyPrimitive_comp_subtype_iff`: a nonzero finite-dimensional
-  representation and its restriction to an open subgroup `Γ₁` with `ρ(Γ₁) = ρ(G)` are weakly
-  primitive together.
-* `Representation.ker_le_of_equiv_semisimplification_ind`: in characteristic `p`, if
-  `ρ ≅ (Ind_H^G σ)^ss` with `σ` nonzero and `p ∤ [G : H]`, the kernel of `ρ` lies in `H`.
-* `Representation.isStronglyPrimitive_comp_subtype_iff`: in characteristic `p ∤ dim ρ`, the
-  restriction of `ρ` to an open subgroup with the same image is strongly primitive exactly when
-  `ρ` is.
+* {forward}`Representation.isWeaklyPrimitive_of_finrank_eq_one` and
+  {forward}`Representation.isStronglyPrimitive_of_finrank_eq_one`: one-dimensional representations
+  are weakly and strongly primitive.
+* {forward}`Representation.isWeaklyPrimitive_pi_ofLinearCharacter`: a sum
+  $`\chi_1 \oplus \cdots \oplus \chi_n` of $`n \ge 1` characters whose ratios $`\chi_i / \chi_j`
+  ($`i \ne j`) all have order greater than $`n` is weakly primitive.
+* {forward}`Representation.IsWeaklyPrimitive.isStronglyPrimitive` and
+  {forward}`Representation.isWeaklyPrimitive_iff_isStronglyPrimitive_of_finrank_lt`: for a
+  semisimple representation of dimension $`n` with $`n!` invertible in $`k`, in particular when $`k`
+  has characteristic $`p > n`, weak and strong primitivity agree.
+* {forward}`Representation.IsWeaklyPrimitive.of_comp_subtype`,
+  {forward}`Representation.IsWeaklyPrimitive.comp_subtype` and
+  {forward}`Representation.isWeaklyPrimitive_comp_subtype_iff`: a nonzero finite-dimensional
+  representation and its restriction to an open subgroup $`\Gamma_1` with
+  $`\rho(\Gamma_1) = \rho(G)` are weakly primitive together.
+* {forward}`Representation.ker_le_of_equiv_semisimplification_ind`: in characteristic $`p`, if
+  $`\rho \cong (\operatorname{Ind}_H^G \sigma)^{\mathrm{ss}}` with $`\sigma` nonzero and
+  $`p \nmid [G : H]`, the kernel of $`\rho` lies in $`H`.
+* {forward}`Representation.isStronglyPrimitive_comp_subtype_iff`: in characteristic
+  $`p \nmid \dim \rho`, the restriction of $`\rho` to an open subgroup with the same image is
+  strongly primitive exactly when $`\rho` is.
 
 ## References
 
-* J. A. Thorne, *Automorphy lifting for residually reducible l-adic Galois representations*,
+* J. A. Thorne, _Automorphy lifting for residually reducible l-adic Galois representations_,
   J. Amer. Math. Soc. 28 (2015), Theorem 7.1(5); the proof of Theorem 7.1 (p. 67) uses the
   invariance of primitivity under image-preserving restriction.
 * P. B. Allen, J. Newton, J. A. Thorne, *Automorphy lifting for residually reducible l-adic Galois
   representations, II*, Compos. Math. 156 (2020), Theorem 1.1(7), and Lemma 5.2, whose proof
   uses the same invariance.
-* J. Newton, J. A. Thorne, *Symmetric power functoriality for holomorphic modular forms*,
+* J. Newton, J. A. Thorne, _Symmetric power functoriality for holomorphic modular forms_,
   Publ. Math. IHÉS 134 (2021), §5 and Lemma 5.1, whose proof is followed for
-  `Representation.isWeaklyPrimitive_pi_ofLinearCharacter`.
+  {forward}`Representation.isWeaklyPrimitive_pi_ofLinearCharacter`.
 -/
 
 public section
@@ -154,10 +166,11 @@ section CommRing
 variable {k G : Type*} {V : Type w} [CommRing k] [Group G] [TopologicalSpace G]
   [AddCommGroup V] [Module k V]
 
-/-- A representation `ρ` of a topological group `G` is **weakly primitive** if it is not isomorphic
-to `Ind_H^G σ` for any proper open subgroup `H` of finite index and any representation `σ` of `H`.
-Here `σ` ranges over representations on modules in the universe of the space of `ρ`, which loses
-nothing by `Representation.not_isWeaklyPrimitive_of_equiv_ind`. -/
+/-- A representation {lean}`ρ` of a topological group {lean}`G` is *weakly primitive* if it is not
+isomorphic to $`\operatorname{Ind}_H^G \sigma` for any proper open subgroup $`H` of finite index and
+any representation $`\sigma` of $`H`. Here $`\sigma` ranges over representations on modules in the
+universe of the space of {lean}`ρ`, which loses nothing by
+{forward}`Representation.not_isWeaklyPrimitive_of_equiv_ind`. -/
 def IsWeaklyPrimitive (ρ : Representation k G V) : Prop :=
   ∀ ⦃H : Subgroup G⦄, IsOpen (H : Set G) → H ≠ ⊤ → ∀ [H.FiniteIndex] (W : Type w)
     [AddCommGroup W] [Module k W] (σ : Representation k H W), IsEmpty (ρ.Equiv (ind H.subtype σ))
@@ -169,8 +182,8 @@ theorem isWeaklyPrimitive_iff : ρ.IsWeaklyPrimitive ↔ ∀ ⦃H : Subgroup G�
     (σ : Representation k H W), IsEmpty (ρ.Equiv (ind H.subtype σ)) :=
   Iff.rfl
 
-/-- **A representation induced from a proper open subgroup of finite index is not weakly
-primitive**, whatever the universe of the inducing representation. -/
+/-- *A representation induced from a proper open subgroup of finite index is not weakly
+primitive*, whatever the universe of the inducing representation. -/
 theorem not_isWeaklyPrimitive_of_equiv_ind {H : Subgroup G} (hH : IsOpen (H : Set G))
     (hne : H ≠ ⊤) [H.FiniteIndex] {W : Type*} [AddCommGroup W] [Module k W]
     {σ : Representation k H W} (e : ρ.Equiv (ind H.subtype σ)) : ¬ρ.IsWeaklyPrimitive := by
@@ -180,7 +193,8 @@ theorem not_isWeaklyPrimitive_of_equiv_ind {H : Subgroup G} (hH : IsOpen (H : Se
     (e.symm.injective.comp (IndV.mk_one_injective H.subtype_injective σ))
   exact (h hH hne _ (σ.transport ε)).false (e.trans (Equiv.ind H.subtype (σ.transportEquiv ε)))
 
-/-- **`Ind_H^G σ` is not weakly primitive** when `H` is a proper open subgroup of finite index. -/
+/-- *$`\operatorname{Ind}_H^G \sigma` is not weakly primitive* when {lean}`H` is a proper open
+subgroup of finite index. -/
 theorem not_isWeaklyPrimitive_ind {H : Subgroup G} (hH : IsOpen (H : Set G)) (hne : H ≠ ⊤)
     [H.FiniteIndex] {W : Type*} [AddCommGroup W] [Module k W] (σ : Representation k H W) :
     ¬(ind H.subtype σ).IsWeaklyPrimitive :=
@@ -199,10 +213,10 @@ section Field
 variable {k G : Type*} {V : Type w} [Field k] [Group G] [TopologicalSpace G]
   [AddCommGroup V] [Module k V]
 
-/-- A representation `ρ` of a topological group `G` is **strongly primitive** if it is semisimple
-and not isomorphic to the semisimplification of `Ind_H^G σ` for any proper open subgroup `H` of
-finite index and any finite-dimensional representation `σ` of `H` (on a module in the universe of
-the space of `ρ`). -/
+/-- A representation {lean}`ρ` of a topological group {lean}`G` is *strongly primitive* if it is
+semisimple and not isomorphic to the semisimplification of $`\operatorname{Ind}_H^G \sigma` for any
+proper open subgroup $`H` of finite index and any finite-dimensional representation $`\sigma` of
+$`H` (on a module in the universe of the space of {lean}`ρ`). -/
 def IsStronglyPrimitive (ρ : Representation k G V) : Prop :=
   ρ.IsSemisimpleRepresentation ∧ ∀ ⦃H : Subgroup G⦄, IsOpen (H : Set G) → H ≠ ⊤ →
     ∀ [H.FiniteIndex] (W : Type w) [AddCommGroup W] [Module k W] [FiniteDimensional k W]
@@ -220,8 +234,8 @@ theorem IsStronglyPrimitive.isSemisimpleRepresentation (h : ρ.IsStronglyPrimiti
     ρ.IsSemisimpleRepresentation :=
   h.1
 
-/-- **The semisimplification of a representation induced from a proper open subgroup of finite
-index is not strongly primitive**, whatever the universe of the finite-dimensional inducing
+/-- *The semisimplification of a representation induced from a proper open subgroup of finite
+index is not strongly primitive*, whatever the universe of the finite-dimensional inducing
 representation. -/
 theorem not_isStronglyPrimitive_of_equiv_semisimplification_ind {H : Subgroup G}
     (hH : IsOpen (H : Set G)) (hne : H ≠ ⊤) [H.FiniteIndex] {W : Type*} [AddCommGroup W]
@@ -239,8 +253,8 @@ theorem not_isStronglyPrimitive_of_equiv_semisimplification_ind {H : Subgroup G}
     (Equiv.ind H.subtype (σ.transportEquiv ε))
   exact (h.2 hH hne _ (σ.transport ε)).false (e.trans f)
 
-/-- **The semisimplification of `Ind_H^G σ` is not strongly primitive** when `H` is a proper open
-subgroup of finite index and `σ` is finite-dimensional. -/
+/-- *The semisimplification of $`\operatorname{Ind}_H^G \sigma` is not strongly primitive* when
+{lean}`H` is a proper open subgroup of finite index and {lean}`σ` is finite-dimensional. -/
 theorem not_isStronglyPrimitive_semisimplification_ind {H : Subgroup G} (hH : IsOpen (H : Set G))
     (hne : H ≠ ⊤) [H.FiniteIndex] {W : Type*} [AddCommGroup W] [Module k W] [FiniteDimensional k W]
     (σ : Representation k H W) : ¬(ind H.subtype σ).semisimplification.IsStronglyPrimitive :=
@@ -255,8 +269,8 @@ theorem IsStronglyPrimitive.of_equiv {V' : Type*} [AddCommGroup V'] [Module k V'
     fun _ hH hne _ _ _ _ _ _ ↦
       ⟨fun e' ↦ not_isStronglyPrimitive_of_equiv_semisimplification_ind hH hne (e.trans e') h⟩⟩
 
-/-- **Strong primitivity implies weak primitivity** for a finite-dimensional representation: a
-semisimple representation induced from `H` is its own semisimplification. -/
+/-- *Strong primitivity implies weak primitivity* for a finite-dimensional representation: a
+semisimple representation induced from {lean}`H` is its own semisimplification. -/
 theorem IsStronglyPrimitive.isWeaklyPrimitive [FiniteDimensional k V]
     (h : ρ.IsStronglyPrimitive) : ρ.IsWeaklyPrimitive := by
   intro H hH hne _ W _ _ σ
@@ -277,13 +291,13 @@ private theorem eq_top_of_finrank_indV_eq_one {H : Subgroup G} [H.FiniteIndex] {
     (h : Module.finrank k (IndV H.subtype σ) = 1) : H = ⊤ :=
   Subgroup.index_eq_one.mp (Nat.eq_one_of_mul_eq_one_right ((finrank_indV σ).symm.trans h))
 
-/-- **A one-dimensional representation is weakly primitive.** -/
+/-- *A one-dimensional representation is weakly primitive.* -/
 theorem isWeaklyPrimitive_of_finrank_eq_one (hρ : Module.finrank k V = 1) :
     ρ.IsWeaklyPrimitive :=
   fun _ _ hne _ _ _ _ σ ↦
     ⟨fun e ↦ hne (eq_top_of_finrank_indV_eq_one σ (e.toLinearEquiv.finrank_eq.symm.trans hρ))⟩
 
-/-- **A one-dimensional representation is strongly primitive.** -/
+/-- *A one-dimensional representation is strongly primitive.* -/
 theorem isStronglyPrimitive_of_finrank_eq_one (hρ : Module.finrank k V = 1) :
     ρ.IsStronglyPrimitive := by
   have := isIrreducible_of_finrank_eq_one ρ hρ
@@ -292,9 +306,9 @@ theorem isStronglyPrimitive_of_finrank_eq_one (hρ : Module.finrank k V = 1) :
   rw [← (ind H.subtype σ).finrank_semisimplification, ← e.toLinearEquiv.finrank_eq, hρ]
 
 omit [TopologicalSpace G] in
-/-- Characters `χᵢ` such that no power `(χᵢ / χⱼ) ^ m` with `i ≠ j` and `0 < m ≤ n` is trivial have
-pairwise distinct restrictions to a subgroup `H` of index at most `n`: a ratio trivial on `H` has
-order dividing `[G : H]`. -/
+/-- Characters $`\chi_i` such that no power $`(\chi_i / \chi_j)^m` with $`i \ne j` and
+$`0 < m \le n` is trivial have pairwise distinct restrictions to a subgroup {lean}`H` of index at
+most {lean}`n`: a ratio trivial on {lean}`H` has order dividing $`[G : H]`. -/
 private theorem injective_restrict_of_index_le {ι : Type*} {χ : ι → G →* kˣ} {n : ℕ}
     (hχ : ∀ i j, i ≠ j → ∀ m, 0 < m → m ≤ n → (χ i / χ j) ^ m ≠ 1) {H : Subgroup G}
     [H.FiniteIndex] (hidx : H.index ≤ n) :
@@ -309,10 +323,10 @@ private theorem injective_restrict_of_index_le {ι : Type*} {χ : ι → G →* 
   rw [MonoidHom.pow_apply, ← map_pow, MonoidHom.one_apply]
   exact Subgroup.pow_mem_of_index_dvd _ (Subgroup.index_dvd_of_le hle) g
 
-/-- **A sum of characters with large ratios is weakly primitive.** Let `χ₁, …, χₙ` (`n ≥ 1`) be
-characters of `G` such that for `i ≠ j` the ratio `χᵢ / χⱼ` has order greater than `n` (possibly
-infinite): no power `(χᵢ / χⱼ) ^ m` with `0 < m ≤ n` is trivial. Then `χ₁ ⊕ ⋯ ⊕ χₙ` is weakly
-primitive. -/
+/-- *A sum of characters with large ratios is weakly primitive.* Let $`\chi_1, \ldots, \chi_n`
+($`n \ge 1`) be characters of {lean}`G` such that for $`i \ne j` the ratio $`\chi_i / \chi_j` has
+order greater than $`n` (possibly infinite): no power $`(\chi_i / \chi_j)^m` with $`0 < m \le n` is
+trivial. Then $`\chi_1 \oplus \cdots \oplus \chi_n` is weakly primitive. -/
 theorem isWeaklyPrimitive_pi_ofLinearCharacter {ι : Type*} [Fintype ι] [Nonempty ι]
     (χ : ι → G →* kˣ)
     (hχ : ∀ i j, i ≠ j → ∀ m, 0 < m → m ≤ Fintype.card ι → (χ i / χ j) ^ m ≠ 1) :
@@ -366,10 +380,10 @@ theorem isWeaklyPrimitive_pi_ofLinearCharacter {ι : Type*} [Fintype ι] [Nonemp
     (Nat.pos_of_ne_zero Subgroup.FiniteIndex.index_ne_zero))
 
 open Module in
-/-- **Weak primitivity implies strong primitivity below the characteristic.** A semisimple
-finite-dimensional representation `ρ` whose dimension `n` has `n!` invertible in `k` is strongly
-primitive as soon as it is weakly primitive. The hypothesis holds in characteristic zero and in
-characteristic `p > n`. -/
+/-- *Weak primitivity implies strong primitivity below the characteristic.* A semisimple
+finite-dimensional representation {lean}`ρ` whose dimension $`n` has $`n!` invertible in {lean}`k`
+is strongly primitive as soon as it is weakly primitive. The hypothesis holds in characteristic zero
+and in characteristic $`p > n`. -/
 theorem IsWeaklyPrimitive.isStronglyPrimitive [FiniteDimensional k V] [ρ.IsSemisimpleRepresentation]
     [NeZero ((finrank k V).factorial : k)] (h : ρ.IsWeaklyPrimitive) : ρ.IsStronglyPrimitive := by
   refine ⟨‹_›, fun H hH hne _ W _ _ _ σ ↦ ⟨fun e ↦ ?_⟩⟩
@@ -393,9 +407,9 @@ theorem IsWeaklyPrimitive.isStronglyPrimitive [FiniteDimensional k V] [ρ.IsSemi
   exact not_isWeaklyPrimitive_of_equiv_ind hH hne (e.trans f) h
 
 open Module in
-/-- **Weak and strong primitivity agree below the characteristic.** Over a field of characteristic
-`p`, a semisimple representation of dimension less than `p` is weakly primitive if and only if it
-is strongly primitive. -/
+/-- *Weak and strong primitivity agree below the characteristic.* Over a field of characteristic
+{lean}`p`, a semisimple representation of dimension less than {lean}`p` is weakly primitive if and
+only if it is strongly primitive. -/
 theorem isWeaklyPrimitive_iff_isStronglyPrimitive_of_finrank_lt (p : ℕ) [CharP k p]
     [FiniteDimensional k V] [ρ.IsSemisimpleRepresentation] (hp : finrank k V < p) :
     ρ.IsWeaklyPrimitive ↔ ρ.IsStronglyPrimitive := by
@@ -423,7 +437,8 @@ private theorem ne_top_of_finrank_eq_index_mul {G₀ : Type*} [Group G₀]
   exact Nat.le_of_mul_le_mul_right (by rwa [one_mul, ← hdim]) hd
 
 omit [TopologicalSpace G] in
-/-- A subgroup `Γ₁` with `ρ(Γ₁) = ρ(G)` moves a subspace to the same translates as `G` does. -/
+/-- A subgroup {lean}`Γ₁` with $`\rho(\Gamma_1) = \rho(G)` moves a subspace to the same translates
+as {lean}`G` does. -/
 private theorem iSup_map_comp_subtype_eq {Γ₁ : Subgroup G}
     (him : MonoidHom.mrange (ρ.comp Γ₁.subtype) = MonoidHom.mrange ρ) (W : Submodule k V) :
     ⨆ g₁, W.map (ρ.comp Γ₁.subtype g₁) = ⨆ g, W.map (ρ g) := by
@@ -433,10 +448,11 @@ private theorem iSup_map_comp_subtype_eq {Γ₁ : Subgroup G}
   exact iSup_range' (fun x ↦ W.map x) ρ
 
 open Module in
-/-- **Weak primitivity descends from an image-preserving subgroup.** If `ρ` is a nonzero
-finite-dimensional representation of `G` and `Γ₁` is a subgroup with `ρ(Γ₁) = ρ(G)` on which `ρ`
-restricts to a weakly primitive representation, then `ρ` is weakly primitive: an induction from
-`H` restricts to an induction from `H ⊓ Γ₁`. -/
+/-- *Weak primitivity descends from an image-preserving subgroup.* If {lean}`ρ` is a nonzero
+finite-dimensional representation of {lean}`G` and {lean}`Γ₁` is a subgroup with
+$`\rho(\Gamma_1) = \rho(G)` on which {lean}`ρ` restricts to a weakly primitive representation, then
+{lean}`ρ` is weakly primitive: an induction from {lean}`H` restricts to an induction from
+$`H \sqcap \Gamma_1`. -/
 theorem IsWeaklyPrimitive.of_comp_subtype [FiniteDimensional k V] [Nontrivial V]
     {Γ₁ : Subgroup G} (him : MonoidHom.mrange (ρ.comp Γ₁.subtype) = MonoidHom.mrange ρ)
     (h : IsWeaklyPrimitive (ρ.comp Γ₁.subtype)) : ρ.IsWeaklyPrimitive := by
@@ -459,10 +475,11 @@ theorem IsWeaklyPrimitive.of_comp_subtype [FiniteDimensional k V] [Nontrivial V]
   exact (h (hH.preimage continuous_subtypeVal) hne₁ _ W₁.toRepresentation).false e₁
 
 open Module in
-/-- **Weak primitivity restricts to an open image-preserving subgroup.** If `ρ` is a nonzero
-finite-dimensional weakly primitive representation of `G` and `Γ₁` is an open subgroup with
-`ρ(Γ₁) = ρ(G)`, then the restriction of `ρ` to `Γ₁` is weakly primitive: an induction from
-`H₁ ≤ Γ₁` extends to an induction from the open subgroup `H₁ · ker ρ` of `G`. -/
+/-- *Weak primitivity restricts to an open image-preserving subgroup.* If {lean}`ρ` is a nonzero
+finite-dimensional weakly primitive representation of {lean}`G` and {lean}`Γ₁` is an open subgroup
+with $`\rho(\Gamma_1) = \rho(G)`, then the restriction of {lean}`ρ` to {lean}`Γ₁` is weakly
+primitive: an induction from $`H_1 \le \Gamma_1` extends to an induction from the open subgroup
+$`H_1 \cdot \ker \rho` of {lean}`G`. -/
 theorem IsWeaklyPrimitive.comp_subtype [SeparatelyContinuousMul G] [FiniteDimensional k V]
     [Nontrivial V] {Γ₁ : Subgroup G} (hΓ₁ : IsOpen (Γ₁ : Set G))
     (him : MonoidHom.mrange (ρ.comp Γ₁.subtype) = MonoidHom.mrange ρ)
@@ -509,10 +526,10 @@ theorem IsWeaklyPrimitive.comp_subtype [SeparatelyContinuousMul G] [FiniteDimens
       (Subgroup.le_comap_map f H₁)))).trans hdim₁.ge)
   exact (h hopen hne' _ W.toRepresentation).false e'
 
-/-- **Weak primitivity is invariant under image-preserving restriction.** Let `Γ₁` be an open
-subgroup of `G` and `ρ` a nonzero finite-dimensional representation of `G` whose image on `Γ₁` is
-its whole image, `ρ(Γ₁) = ρ(G)`. Then the restriction of `ρ` to `Γ₁` is weakly primitive if and
-only if `ρ` is. -/
+/-- *Weak primitivity is invariant under image-preserving restriction.* Let {lean}`Γ₁` be an open
+subgroup of {lean}`G` and {lean}`ρ` a nonzero finite-dimensional representation of {lean}`G` whose
+image on {lean}`Γ₁` is its whole image, $`\rho(\Gamma_1) = \rho(G)`. Then the restriction of
+{lean}`ρ` to {lean}`Γ₁` is weakly primitive if and only if {lean}`ρ` is. -/
 theorem isWeaklyPrimitive_comp_subtype_iff [SeparatelyContinuousMul G] [FiniteDimensional k V]
     [Nontrivial V] {Γ₁ : Subgroup G} (hΓ₁ : IsOpen (Γ₁ : Set G))
     (him : MonoidHom.mrange (ρ.comp Γ₁.subtype) = MonoidHom.mrange ρ) :
@@ -527,8 +544,9 @@ section Image
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   {ρ : Representation k G V} (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- An element of the kernel of `ρ ≅ (Ind_H^G σ)^ss` acts unipotently on `Ind_H^G σ`, since it
-acts trivially on the semisimplification. -/
+/-- An element of the kernel of $`\rho \cong (\operatorname{Ind}_H^G \sigma)^{\mathrm{ss}}` acts
+unipotently on $`\operatorname{Ind}_H^G \sigma`, since it acts trivially on the semisimplification.
+-/
 private theorem isNilpotent_ind_apply_sub_one_of_mem_ker {H : Subgroup G} [H.FiniteIndex]
     {W : Type*} [AddCommGroup W] [Module k W] [FiniteDimensional k W]
     {σ : Representation k H W} (e : ρ.Equiv (ind H.subtype σ).semisimplification) {g : G}
@@ -537,10 +555,11 @@ private theorem isNilpotent_ind_apply_sub_one_of_mem_ker {H : Subgroup G} [H.Fin
     sub_self]
   exact IsNilpotent.zero
 
-/-- **The kernel of `ρ ≅ (Ind_H^G σ)^ss` lies in `H` when `p ∤ [G : H]`.** Over a field of prime
-characteristic `p`, let `ρ` be equivalent to the semisimplification of the representation induced
-from a nonzero finite-dimensional representation `σ` of a subgroup `H` of index prime to `p`. Then
-every element acting trivially through `ρ` lies in `H`. -/
+/-- *The kernel of $`\rho \cong (\operatorname{Ind}_H^G \sigma)^{\mathrm{ss}}` lies in {lean}`H`
+when $`p \nmid [G : H]`.* Over a field of prime characteristic {lean}`p`, let {lean}`ρ` be
+equivalent to the semisimplification of the representation induced from a nonzero finite-dimensional
+representation {lean}`σ` of a subgroup {lean}`H` of index prime to {lean}`p`. Then every element
+acting trivially through {lean}`ρ` lies in {lean}`H`. -/
 theorem ker_le_of_equiv_semisimplification_ind {H : Subgroup G} [H.FiniteIndex] {W : Type*}
     [AddCommGroup W] [Module k W] [FiniteDimensional k W] [Nontrivial W]
     {σ : Representation k H W} (hp : ¬ p ∣ H.index)
@@ -554,8 +573,8 @@ theorem ker_le_of_equiv_semisimplification_ind {H : Subgroup G} [H.FiniteIndex] 
   exact ⟨n, by rw [MonoidHom.mem_ker, map_pow, hn]⟩
 
 omit [Fact p.Prime] [CharP k p] in
-/-- If `ρ ≅ (Ind_H^G σ)^ss` and `p` does not divide the dimension of `ρ`, then `p ∤ [G : H]` and
-`σ` is nonzero. -/
+/-- If $`\rho \cong (\operatorname{Ind}_H^G \sigma)^{\mathrm{ss}}` and {lean}`p` does not divide the
+dimension of {lean}`ρ`, then $`p \nmid [G : H]` and {lean}`σ` is nonzero. -/
 private theorem not_dvd_index_and_nontrivial_of_equiv
     (hn : ¬ p ∣ Module.finrank k V) {H : Subgroup G} [H.FiniteIndex] {W : Type*} [AddCommGroup W]
     [Module k W] [FiniteDimensional k W] {σ : Representation k H W}
@@ -565,10 +584,12 @@ private theorem not_dvd_index_and_nontrivial_of_equiv
   exact Nat.pos_of_ne_zero fun h ↦ hn (by rw [h, mul_zero]; exact dvd_zero p)
 
 include p in
-/-- If `ρ ≅ (Ind_H^G σ)^ss`, the semisimplification of `σ` is trivial on `H ∩ ker ρ`. Every such
-element acts unipotently on `σ`, which embeds in the restriction of `Ind_H^G σ` through
-`w ↦ ⟦1 ⊗ w⟧`, hence on `σ^ss`. As `H ∩ ker ρ` is normal in `H`, the restriction of `σ^ss` to it is
-semisimple, and a semisimple representation by unipotent operators is trivial. -/
+/-- If $`\rho \cong (\operatorname{Ind}_H^G \sigma)^{\mathrm{ss}}`, the semisimplification of
+{lean}`σ` is trivial on $`H \cap \ker \rho`. Every such element acts unipotently on {lean}`σ`, which
+embeds in the restriction of $`\operatorname{Ind}_H^G \sigma` through
+$`w \mapsto [\![ 1 \otimes w ]\!]`, hence on $`\sigma^{\mathrm{ss}}`. As $`H \cap \ker \rho` is
+normal in {lean}`H`, the restriction of $`\sigma^{\mathrm{ss}}` to it is semisimple, and a
+semisimple representation by unipotent operators is trivial. -/
 private theorem semisimplification_apply_eq_one_of_mem_ker {H : Subgroup G} [H.FiniteIndex]
     {W : Type*} [AddCommGroup W] [Module k W] [FiniteDimensional k W]
     {σ : Representation k H W} (e : ρ.Equiv (ind H.subtype σ).semisimplification) (h : H)
@@ -589,18 +610,18 @@ private theorem semisimplification_apply_eq_one_of_mem_ker {H : Subgroup G} [H.F
   exact congrArg (· ⟨h, hh⟩) htriv
 
 omit [Fact p.Prime] [CharP k p] in
-/-- If every `ρ g` is some `ρ g₁` with `g₁ ∈ G₁`, the restriction of `ρ` to `G₁` has the image
-of `ρ`. -/
+/-- If every $`\rho g` is some $`\rho g_1` with $`g_1 \in G_1`, the restriction of {lean}`ρ` to
+{lean}`G₁` has the image of {lean}`ρ`. -/
 private theorem range_subset_range_comp_subtype {G₁ : Subgroup G}
     (himage : ∀ g, ∃ g₁ ∈ G₁, ρ g₁ = ρ g) : Set.range ρ ⊆ Set.range (ρ.comp G₁.subtype) := by
   rintro _ ⟨g, rfl⟩
   obtain ⟨g₁, hg₁, hg⟩ := himage g
   exact ⟨⟨g₁, hg₁⟩, hg⟩
 
-/-- One direction of `Representation.isStronglyPrimitive_comp_subtype_iff`: if `ρ` is the
-semisimplification of `Ind_H^G σ`, then `ker ρ ≤ H`, so `G = G₁ H` and, by Brauer–Nesbitt, the
-restriction of `ρ` to `G₁` is the semisimplification of the representation induced from
-`H ∩ G₁`. -/
+/-- One direction of {forward}`Representation.isStronglyPrimitive_comp_subtype_iff`: if {lean}`ρ` is
+the semisimplification of $`\operatorname{Ind}_H^G \sigma`, then $`\ker \rho \le H`, so $`G = G_1 H`
+and, by Brauer–Nesbitt, the restriction of {lean}`ρ` to {lean}`G₁` is the semisimplification of the
+representation induced from $`H \cap G_1`. -/
 private theorem isStronglyPrimitive_of_comp_subtype [TopologicalSpace G] [FiniteDimensional k V]
     (hn : ¬ p ∣ Module.finrank k V) {G₁ : Subgroup G} (himage : ∀ g, ∃ g₁ ∈ G₁, ρ g₁ = ρ g)
     (h : IsStronglyPrimitive (ρ.comp G₁.subtype)) : ρ.IsStronglyPrimitive := by
@@ -629,10 +650,12 @@ private theorem isStronglyPrimitive_of_comp_subtype [TopologicalSpace G] [Finite
   obtain ⟨e₂⟩ := (nonempty_equiv_semisimplification_iff (ρ.comp G₁.subtype)).mpr hss
   exact (h.2 hH₁ hne₁ W σ₁).false (e₂.symm.trans e₁)
 
-/-- The other direction of `Representation.isStronglyPrimitive_comp_subtype_iff`: if the restriction
-of `ρ` to `G₁` is the semisimplification of `Ind_{H₁}^{G₁} τ`, then `G₁ ∩ ker ρ ≤ H₁`, and `τ^ss`
-extends to a representation `τ'` of `H = (ker ρ) H₁` trivial on `ker ρ`. By Brauer–Nesbitt `ρ` is
-the semisimplification of `Ind_H^G τ'`. -/
+/-- The other direction of {forward}`Representation.isStronglyPrimitive_comp_subtype_iff`: if the
+restriction of {lean}`ρ` to {lean}`G₁` is the semisimplification of
+$`\operatorname{Ind}_{H_1}^{G_1} \tau`, then $`G_1 \cap \ker \rho \le H_1`, and
+$`\tau^{\mathrm{ss}}` extends to a representation $`\tau'` of $`H = (\ker \rho) H_1` trivial on
+$`\ker \rho`. By Brauer–Nesbitt {lean}`ρ` is the semisimplification of
+$`\operatorname{Ind}_H^G \tau'`. -/
 private theorem IsStronglyPrimitive.comp_subtype_of_forall_exists [TopologicalSpace G]
     [SeparatelyContinuousMul G] [FiniteDimensional k V] (hn : ¬ p ∣ Module.finrank k V)
     {G₁ : Subgroup G} (hG₁ : IsOpen (G₁ : Set G)) (himage : ∀ g, ∃ g₁ ∈ G₁, ρ g₁ = ρ g)
@@ -675,15 +698,16 @@ private theorem IsStronglyPrimitive.comp_subtype_of_forall_exists [TopologicalSp
   obtain ⟨e₃⟩ := ρ.nonempty_equiv_semisimplification_iff.mpr h.1
   exact not_isStronglyPrimitive_of_equiv_semisimplification_ind hHopen hHne (e₃.symm.trans e₂) h
 
-/-- **Strong primitivity depends only on the image, in rank prime to the characteristic.** Let `ρ`
-be a finite-dimensional representation of a topological group `G` over a field of prime
-characteristic `p` not dividing its dimension, and let `G₁` be an open subgroup with
-`ρ(G₁) = ρ(G)`. Then the restriction of `ρ` to `G₁` is strongly primitive if and only if `ρ` is.
+/-- *Strong primitivity depends only on the image, in rank prime to the characteristic.* Let
+{lean}`ρ` be a finite-dimensional representation of a topological group {lean}`G` over a field of
+prime characteristic {lean}`p` not dividing its dimension, and let {lean}`G₁` be an open subgroup
+with $`\rho(G_1) = \rho(G)`. Then the restriction of {lean}`ρ` to {lean}`G₁` is strongly primitive
+if and only if {lean}`ρ` is.
 
-Whether `ρ` is the semisimplification of a representation induced from a subgroup `H` of index
-dividing `dim ρ` is decided in the image of `ρ`: as `p ∤ [G : H]`, the kernel of `ρ`, which acts
-unipotently on the induced representation, lies in `H`
-(`Representation.ker_le_of_equiv_semisimplification_ind`). -/
+Whether {lean}`ρ` is the semisimplification of a representation induced from a subgroup $`H` of
+index dividing $`\dim \rho` is decided in the image of {lean}`ρ`: as $`p \nmid [G : H]`, the kernel
+of {lean}`ρ`, which acts unipotently on the induced representation, lies in $`H`
+({name}`Representation.ker_le_of_equiv_semisimplification_ind`). -/
 theorem isStronglyPrimitive_comp_subtype_iff [TopologicalSpace G] [SeparatelyContinuousMul G]
     [FiniteDimensional k V] (hn : ¬ p ∣ Module.finrank k V) {G₁ : Subgroup G}
     (hG₁ : IsOpen (G₁ : Set G)) (himage : ρ '' G₁ = Set.range ρ) :

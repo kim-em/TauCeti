@@ -14,191 +14,205 @@ public import TauCeti.RepresentationTheory.Dual
 public import TauCeti.RepresentationTheory.Intertwining
 public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Irreducible.Absolute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant bilinear forms on a representation
 
-A bilinear form `B` on the space of a representation `ρ` of `G` is **invariant** when every `ρ g`
-preserves it, `B (ρ g x) (ρ g y) = B x y`.  The invariant forms are a submodule of all bilinear
-forms, and read as maps `V → V*` they are exactly the intertwiners from `ρ` to its dual
-representation -- the concrete form of the statement that they are the `G`-invariants of a space
-of bilinear forms.  Cutting the invariant forms down by symmetry, respectively by alternation,
-gives two further submodules, and away from characteristic two they meet only in `0`.
+A bilinear form $`B` on the space of a representation $`\rho` of $`G` is *invariant* when every
+$`\rho g` preserves it, $`B(\rho g\, x, \rho g\, y) = B(x, y)`. The invariant forms are a submodule
+of all bilinear forms, and read as maps $`V \to V^*` they are exactly the intertwiners from $`\rho`
+to its dual representation -- the concrete form of the statement that they are the $`G`-invariants
+of a space of bilinear forms. Cutting the invariant forms down by symmetry, respectively by
+alternation, gives two further submodules, and away from characteristic two they meet only in $`0`.
 
-On an **irreducible** representation the invariant forms are tightly constrained, and the three
-constraints proved here are the ones the Frobenius-Schur trichotomy is read off from.  First, the
+On an *irreducible* representation the invariant forms are tightly constrained, and the three
+constraints proved here are the ones the Frobenius-Schur trichotomy is read off from. First, the
 left radical of an invariant form is the kernel of an intertwiner out of an irreducible
-representation, so a nonzero invariant form on one is nondegenerate.  Second, on an absolutely
+representation, so a nonzero invariant form on one is nondegenerate. Second, on an absolutely
 irreducible representation, where every endomorphism commuting with the action is a scalar, a
-nonzero invariant form is unique up to a scalar; this covers an irreducible representation of
-finite dimension over an algebraically closed field, whose invariant forms are therefore the line
-that a nonzero one spans.  Third -- and this is the
-point -- the flip of an invariant form is invariant, so a nonzero invariant form is a scalar
-multiple of its own flip; flipping twice squares the scalar to `1`, and the form is therefore
-either symmetric or the negative of its flip.
-Away from characteristic two the second alternative is exactly alternation, which gives the
+nonzero invariant form is unique up to a scalar; this covers an irreducible representation of finite
+dimension over an algebraically closed field, whose invariant forms are therefore the line that a
+nonzero one spans. Third -- and this is the point -- the flip of an invariant form is invariant, so
+a nonzero invariant form is a scalar multiple of its own flip; flipping twice squares the scalar to
+$`1`, and the form is therefore either symmetric or the negative of its flip. Away from
+characteristic two the second alternative is exactly alternation, which gives the
 orthogonal/symplectic dichotomy: an irreducible representation carries at most a line of invariant
 forms, and any nonzero one on it is either symmetric or alternating (in characteristic two it is
-symmetric).  For an irreducible representation of a finite group over an algebraically closed
-field in which `|G|` is invertible, the values `+1` and `-1` of the Frobenius-Schur indicator
-`TauCeti.Representation.frobeniusSchurIndicator` are characterized by these invariant symmetric
-and alternating forms (for `-1`, also when `2 ≠ 0`); this file supplies the forms, not their
-character-theoretic count.
+symmetric). For an irreducible representation of a finite group over an algebraically closed field
+in which $`|G|` is invertible, the values $`+1` and $`-1` of the Frobenius-Schur indicator
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Basic")}`TauCeti.Representation.frobeniusSchurIndicator`
+are characterized by these invariant symmetric and alternating forms (for $`-1`, also when
+$`2 \ne 0`); this file supplies the forms, not their character-theoretic count.
 
-Apart from averaging over `G` and the counts that rest on it, which need `|G|` to be invertible,
+Apart from averaging over $`G` and the counts that rest on it, which need $`|G|` to be invertible,
 nothing here needs a finite group, and few results need finite dimensions: invariance, and the
-symmetric and alternating invariant forms with it, are defined for a representation of a monoid on
-a module over a commutative semiring.  Finite dimensions are asked for by the results on an
-irreducible representation over an algebraically closed field (an absolutely irreducible
-representation is finite-dimensional by definition), by
-`TauCeti.Representation.IsInvariantForm.equivDual`, and by the two
-`finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms` counts.  The `g⁻¹` in
-`TauCeti.Representation.IsInvariantForm.apply_left`, and with it the comparison with the dual
-representation, makes `G` a group, as does averaging over `G`
-(`Representation.exists_mem_invariantForms_sub_flip_eq`), which reindexes the sum by `g ↦ g * h`.
+symmetric and alternating invariant forms with it, are defined for a representation of a monoid on a
+module over a commutative semiring. Finite dimensions are asked for by the results on an irreducible
+representation over an algebraically closed field (an absolutely irreducible representation is
+finite-dimensional by definition), by {forward}`TauCeti.Representation.IsInvariantForm.equivDual`,
+and by the two
+{forward (full := Representation.finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms)}`finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms`
+counts. The $`g^{-1}` in {forward}`TauCeti.Representation.IsInvariantForm.apply_left`, and with it
+the comparison with the dual representation, makes $`G` a group, as does averaging over $`G`
+({forward}`Representation.exists_mem_invariantForms_sub_flip_eq`), which reindexes the sum by
+$`g \mapsto g \cdot h`.
 
 ## Main definitions
 
-* `TauCeti.Representation.IsInvariantForm`: `B (ρ g x) (ρ g y) = B x y` for all `g`, `x`, `y`.
-* `TauCeti.Representation.invariantForms`: the invariant forms, as a submodule of `BilinForm k V`.
-* `TauCeti.Representation.symmetricInvariantForms` and
-  `TauCeti.Representation.alternatingInvariantForms`: the invariant forms that are symmetric,
-  respectively alternating.
-* `TauCeti.Representation.invariantFormsEquivIntertwiningMapDual`: the invariant forms of `ρ` as
-  the intertwiners from `ρ` to its dual.
-* `TauCeti.Representation.IsInvariantForm.equivDual`: in finite dimensions, a nondegenerate
-  invariant form identifies `ρ` with its dual.
-* `TauCeti.Representation.IsInvariantForm.toDual_symm_dual_apply`: the inverse `V* → V` of a
-  nondegenerate invariant form intertwines `ρ.dual` with `ρ`.
-* `TauCeti.Representation.IsInvariantForm.kerRepresentation`: the restriction of `ρ` to the left
-  radical of an invariant form.
+* {forward}`TauCeti.Representation.IsInvariantForm`: $`B(\rho g\, x, \rho g\, y) = B(x, y)` for all
+  $`g`, $`x`, $`y`.
+* {forward}`TauCeti.Representation.invariantForms`: the invariant forms, as a submodule of
+  {name}`LinearMap.BilinForm` $`k` $`V`.
+* {forward}`TauCeti.Representation.symmetricInvariantForms` and
+  {forward}`TauCeti.Representation.alternatingInvariantForms`: the invariant forms that are
+  symmetric, respectively alternating.
+* {forward}`TauCeti.Representation.invariantFormsEquivIntertwiningMapDual`: the invariant forms of
+  $`\rho` as the intertwiners from $`\rho` to its dual.
+* {forward}`TauCeti.Representation.IsInvariantForm.equivDual`: in finite dimensions, a nondegenerate
+  invariant form identifies $`\rho` with its dual.
+* {forward}`TauCeti.Representation.IsInvariantForm.toDual_symm_dual_apply`: the inverse $`V^* \to V`
+  of a nondegenerate invariant form intertwines the dual representation {name}`Representation.dual`
+  of $`\rho` with $`\rho`.
+* {forward}`TauCeti.Representation.IsInvariantForm.kerRepresentation`: the restriction of $`\rho` to
+  the left radical of an invariant form.
 
 ## Main results
 
-* `TauCeti.Representation.IsInvariantForm.comp` and
-  `TauCeti.Representation.IsInvariantForm.restrict`: invariance survives restriction along a monoid
-  homomorphism and to a subrepresentation.
-* `TauCeti.Representation.IsInvariantForm.comp_equiv_symm`: invariant forms transport along an
-  equivalence of `ρ` with the restriction of a representation along a surjective homomorphism.
-* `TauCeti.Representation.IsInvariantForm.invariantForms_eq_span_of_forall_exists_eq_smul`: an
-  invariant form of which every invariant form is a multiple spans the invariant forms.
-* `TauCeti.Representation.isInvariantForm_iff_isIntertwiningMap`: a form is invariant exactly when
-  it intertwines `ρ` with `ρ.dual`.
-* `Representation.forall_apply_apply_eq_iff_of_closure_eq_top`: invariance of any function `Q` of
-  two vectors, `Q (ρ g x) (ρ g y) = Q x y`, may be tested on a generating set of the group, and
-  `TauCeti.Representation.isInvariantForm_iff_of_closure_eq_top` is the case of a bilinear form.
-* `TauCeti.Representation.IsInvariantForm.dual_apply`: the dual representation acts on a covector
-  `B v` through `ρ`.
-* `TauCeti.Representation.IsInvariantForm.stabilizer_dual_apply_eq_stabilizer`: for an injective
-  invariant form, the stabilizer of the covector `B v` is the stabilizer of `v`.
-* `TauCeti.Representation.invariantForms_eq_invariants_linHom_dual`: the invariant forms are the
-  invariants of `linHom ρ ρ.dual`.
-* `TauCeti.Representation.symmetricInvariantForms_inf_alternatingInvariantForms`: away from
-  characteristic two the symmetric and the alternating invariant forms meet only in `0`.
-* `Representation.sub_flip_mem_alternatingInvariantForms`: for an invariant form `B`, the form
-  `B - B.flip` is an invariant alternating form.
-* `Representation.symmetricInvariantForms_sup_alternatingInvariantForms`: when `2` is invertible,
-  every invariant form is the sum of a symmetric and an alternating one.
-* `Representation.finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms`: so
-  away from characteristic two, in finite dimensions, the two counts add to the number of invariant
-  forms.
-* `Representation.exists_mem_invariantForms_sub_flip_eq`: when `|G|` is invertible, an invariant
-  form of the shape `B₀ - B₀.flip` is `B - B.flip` for an invariant form `B`, by averaging.
-* When `|G|` is invertible in the field `k`, the two counts add to the number of invariant forms in
-  finite dimensions, in every characteristic, by
-`Representation.finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible`
-  (the map `B ↦ B - B.flip` carries the invariant forms onto the invariant alternating forms, with
-  the invariant symmetric forms as kernel).
-* `Representation.map_lcurry_eq_invariantForms`: currying maps the invariant functionals on the
-  tensor square `V ⊗ V` onto the invariant forms, over any commutative ring.
-* `Representation.finrank_invariantForms_eq_finrank_invariants_tprod_self`: over a field in which
-  `|G|` is invertible, the invariant forms and the invariants of `V ⊗ V` have the same `finrank`.
-* `TauCeti.Representation.IsInvariantForm.nondegenerate` and
-  `TauCeti.Representation.IsInvariantForm.nondegenerate_iff_ne_zero`: an invariant form on an
-  irreducible representation is nondegenerate exactly when it is nonzero.
-* `TauCeti.Representation.IsInvariantForm.exists_eq_smul_of_isAbsolutelyIrreducible`: over any
-  field, an invariant form on an absolutely irreducible representation is a scalar multiple of any
-  nonzero one.
-* `TauCeti.Representation.IsInvariantForm.exists_forall_apply_intertwiningMap_eq_mul`: if an
-  absolutely irreducible representation has a nonzero invariant form `B`, then the pullback of an
-  invariant form along a map of representations out of it is a scalar multiple of `B`; the scalar
-  may be zero.
-* `TauCeti.Representation.IsInvariantForm.exists_ne_zero_forall_apply_equiv_eq_mul`: for an
+* {forward}`TauCeti.Representation.IsInvariantForm.comp` and
+  {forward}`TauCeti.Representation.IsInvariantForm.restrict`: invariance survives restriction along
+  a monoid homomorphism and to a subrepresentation.
+* {forward}`TauCeti.Representation.IsInvariantForm.comp_equiv_symm`: invariant forms transport along
+  an equivalence of $`\rho` with the restriction of a representation along a surjective
+  homomorphism.
+* {forward}`TauCeti.Representation.IsInvariantForm.invariantForms_eq_span_of_forall_exists_eq_smul`:
+  an invariant form of which every invariant form is a multiple spans the invariant forms.
+* {forward}`TauCeti.Representation.isInvariantForm_iff_isIntertwiningMap`: a form is invariant
+  exactly when it intertwines $`\rho` with the dual representation {name}`Representation.dual` of
+  $`\rho`.
+* {forward}`Representation.forall_apply_apply_eq_iff_of_closure_eq_top`: invariance of any function
+  $`Q` of two vectors, $`Q(\rho g\, x, \rho g\, y) = Q(x, y)`, may be tested on a generating set of
+  the group, and {forward}`TauCeti.Representation.isInvariantForm_iff_of_closure_eq_top` is the case
+  of a bilinear form.
+* {forward}`TauCeti.Representation.IsInvariantForm.dual_apply`: the dual representation acts on a
+  covector $`B(v)` through $`\rho`.
+* {forward}`TauCeti.Representation.IsInvariantForm.stabilizer_dual_apply_eq_stabilizer`: for an
+  injective invariant form, the stabilizer of the covector $`B(v)` is the stabilizer of $`v`.
+* {forward}`TauCeti.Representation.invariantForms_eq_invariants_linHom_dual`: the invariant forms
+  are the invariants of the representation {name}`Representation.linHom` built from $`\rho` and its
+  dual {name}`Representation.dual`.
+* {forward}`TauCeti.Representation.symmetricInvariantForms_inf_alternatingInvariantForms`: away from
+  characteristic two the symmetric and the alternating invariant forms meet only in $`0`.
+* {forward}`Representation.sub_flip_mem_alternatingInvariantForms`: for an invariant form $`B`, the
+  form $`B` minus its flip {name}`LinearMap.flip` is an invariant alternating form.
+* {forward}`Representation.symmetricInvariantForms_sup_alternatingInvariantForms`: when $`2` is
+  invertible, every invariant form is the sum of a symmetric and an alternating one.
+* {forward}`Representation.finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms`:
+  so away from characteristic two, in finite dimensions, the two counts add to the number of
+  invariant forms.
+* {forward}`Representation.exists_mem_invariantForms_sub_flip_eq`: when $`|G|` is invertible, an
+  invariant form of the shape $`B_0` minus its flip {name}`LinearMap.flip` is $`B` minus its flip
+  {name}`LinearMap.flip` for an invariant form $`B`, by averaging.
+* When $`|G|` is invertible in the field $`k`, the two counts add to the number of invariant forms
+  in finite dimensions, in every characteristic, by
+  {forward}`Representation.finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible`
+  (the map sending $`B` to $`B` minus its flip {name}`LinearMap.flip` carries the invariant forms
+  onto the invariant alternating forms, with the invariant symmetric forms as kernel).
+* {forward}`Representation.map_lcurry_eq_invariantForms`: currying maps the invariant functionals on
+  the tensor square $`V \otimes V` onto the invariant forms, over any commutative ring.
+* {forward}`Representation.finrank_invariantForms_eq_finrank_invariants_tprod_self`: over a field in
+  which $`|G|` is invertible, the invariant forms and the invariants of $`V \otimes V` have the same
+  {name}`Module.finrank`.
+* {forward}`TauCeti.Representation.IsInvariantForm.nondegenerate` and
+  {forward}`TauCeti.Representation.IsInvariantForm.nondegenerate_iff_ne_zero`: an invariant form on
+  an irreducible representation is nondegenerate exactly when it is nonzero.
+* {forward}`TauCeti.Representation.IsInvariantForm.exists_eq_smul_of_isAbsolutelyIrreducible`: over
+  any field, an invariant form on an absolutely irreducible representation is a scalar multiple of
+  any nonzero one.
+* {forward}`TauCeti.Representation.IsInvariantForm.exists_forall_apply_intertwiningMap_eq_mul`: if
+  an absolutely irreducible representation has a nonzero invariant form $`B`, then the pullback of
+  an invariant form along a map of representations out of it is a scalar multiple of $`B`; the
+  scalar may be zero.
+* {forward}`TauCeti.Representation.IsInvariantForm.exists_ne_zero_forall_apply_equiv_eq_mul`: for an
   equivalence and a nonzero invariant form on the target the scalar is not zero, so the
   equivalence is a similitude of the two forms.
-* `TauCeti.Representation.IsInvariantForm.exists_eq_smul`: over an algebraically closed field and
-  in finite dimensions, an invariant form on an irreducible representation is a scalar multiple of
-  any nonzero one.
-* `TauCeti.Representation.IsInvariantForm.invariantForms_eq_span`: over an algebraically closed
-  field and in finite dimensions, a nonzero invariant form on an irreducible representation spans
-  all of them.
-* `TauCeti.Representation.IsInvariantForm.flip_eq_or_flip_eq_neg`: in every characteristic, the
-  flip of such a form is the form itself or its negative.
-* `TauCeti.Representation.IsInvariantForm.isSymm_or_isAlt`: in every characteristic, such a form is
-  symmetric or alternating.
-* `TauCeti.Representation.exists_isSymm_or_exists_isAlt_or_invariantForms_eq_bot`: the case split
-  that dichotomy gives, that an irreducible representation carries a nonzero invariant symmetric
-  form, or a nonzero invariant alternating one, or no nonzero invariant form at all.
+* {forward}`TauCeti.Representation.IsInvariantForm.exists_eq_smul`: over an algebraically closed
+  field and in finite dimensions, an invariant form on an irreducible representation is a scalar
+  multiple of any nonzero one.
+* {forward}`TauCeti.Representation.IsInvariantForm.invariantForms_eq_span`: over an algebraically
+  closed field and in finite dimensions, a nonzero invariant form on an irreducible representation
+  spans all of them.
+* {forward}`TauCeti.Representation.IsInvariantForm.flip_eq_or_flip_eq_neg`: in every characteristic,
+  the flip of such a form is the form itself or its negative.
+* {forward}`TauCeti.Representation.IsInvariantForm.isSymm_or_isAlt`: in every characteristic, such a
+  form is symmetric or alternating.
+* {forward}`TauCeti.Representation.exists_isSymm_or_exists_isAlt_or_invariantForms_eq_bot`: the case
+  split that dichotomy gives, that an irreducible representation carries a nonzero invariant
+  symmetric form, or a nonzero invariant alternating one, or no nonzero invariant form at all.
 
 ## Implementation notes
 
-`TauCeti.Representation.IsInvariantForm` is the statement that every `ρ g` is an isometry of the
-form, `TauCeti.BilinForm.IsIsometry B (ρ g)`, so that the invariant forms of a representation and
-the isometry group of a form are the same notion read two ways.  Its body is not exposed:
-`TauCeti.Representation.isInvariantForm_iff_isIsometry` and
-`TauCeti.Representation.isInvariantForm_iff` introduce its isometry and pointwise forms, while
-`TauCeti.Representation.IsInvariantForm.isIsometry` and
-`TauCeti.Representation.IsInvariantForm.apply` eliminate them, so nothing outside this file has to
-unfold the definition.  The pointwise `iff` is deliberately not a `simp` lemma: unfolding
-invariance into its quantified equation would take
-`TauCeti.Representation.isInvariantForm_zero` and
-`TauCeti.Representation.mem_invariantForms` out of simp-normal form, which the `simpNF` linter
-rejects.  What the file adds around that pair is the two rewritings that are *not*
-immediate -- moving a single `ρ g` across the form at the cost of an inverse
-(`TauCeti.Representation.IsInvariantForm.apply_left`), and the identification with intertwiners
-into the dual.  That identification is recorded twice: once unbundled as
-`TauCeti.Representation.isInvariantForm_iff_isIntertwiningMap`, which is the shape the proofs
-below use, and once as the linear equivalence
-`TauCeti.Representation.invariantFormsEquivIntertwiningMapDual`, which is the shape a dimension
-count of the invariant forms needs.  The equivalence is not built by hand: the invariant forms are
-literally the invariants of `linHom ρ ρ.dual`
-(`TauCeti.Representation.invariantForms_eq_invariants_linHom_dual`), so it is Mathlib's
-`Representation.invariantsEquivIntertwiningMap` transported along that equality.  Mathlib's
-`Representation.invariants` asks for a commutative ring and an additive group, which is why the two
-declarations sit in a narrower section than the rest of the file; the additive group on the space
-of maps `V → V*` is supplied explicitly, because a representation records only the additive monoid
-and the elaborator does not solve for a group structure inducing a given one.  The equivalence is
-not exposed,
-so a downstream module uses it opaquely -- a dimension count goes through `LinearEquiv.finrank_eq`
-and never looks at a value.  When a value is needed, the two `simp` lemmas
-`TauCeti.Representation.invariantFormsEquivIntertwiningMapDual_apply_toLinearMap` and
-`TauCeti.Representation.invariantFormsEquivIntertwiningMapDual_symm_apply_coe` are what identify
-it: they say the equivalence moves a form and an intertwiner to each other unchanged.
+{forward}`TauCeti.Representation.IsInvariantForm` is the statement that every $`\rho g` is an
+isometry of the form, $`\rho g` satisfying {name}`TauCeti.BilinForm.IsIsometry` for $`B`, so that
+the invariant forms of a representation and the isometry group of a form are the same notion read
+two ways. Its body is not exposed: {forward}`TauCeti.Representation.isInvariantForm_iff_isIsometry`
+and {forward}`TauCeti.Representation.isInvariantForm_iff` introduce its isometry and pointwise
+forms, while {forward}`TauCeti.Representation.IsInvariantForm.isIsometry` and
+{forward}`TauCeti.Representation.IsInvariantForm.apply` eliminate them, so nothing outside this file
+has to unfold the definition. The pointwise iff is deliberately not a {tactic}`simp` lemma:
+unfolding invariance into its quantified equation would take
+{forward}`TauCeti.Representation.isInvariantForm_zero` and
+{forward}`TauCeti.Representation.mem_invariantForms` out of simp-normal form, which the
+{name}`Batteries.Linter.simpNF` linter rejects. What the file adds around that pair is the two
+rewritings that are _not_ immediate -- moving a single $`\rho g` across the form at the cost of an
+inverse ({forward}`TauCeti.Representation.IsInvariantForm.apply_left`), and the identification with
+intertwiners into the dual. That identification is recorded twice: once unbundled as
+{forward}`TauCeti.Representation.isInvariantForm_iff_isIntertwiningMap`, which is the shape the
+proofs below use, and once as the linear equivalence
+{forward}`TauCeti.Representation.invariantFormsEquivIntertwiningMapDual`, which is the shape a
+dimension count of the invariant forms needs. The equivalence is not built by hand: the invariant
+forms are literally the invariants of the representation {name}`Representation.linHom` built from
+$`\rho` and its dual {name}`Representation.dual`
+({forward}`TauCeti.Representation.invariantForms_eq_invariants_linHom_dual`), so it is Mathlib's
+{name}`Representation.invariantsEquivIntertwiningMap` transported along that equality. Mathlib's
+{name}`Representation.invariants` asks for a commutative ring and an additive group, which is why
+the two declarations sit in a narrower section than the rest of the file; the additive group on the
+space of maps $`V \to V^*` is supplied explicitly, because a representation records only the
+additive monoid and the elaborator does not solve for a group structure inducing a given one. The
+equivalence is not exposed, so a downstream module uses it opaquely -- a dimension count goes
+through {name}`LinearEquiv.finrank_eq` and never looks at a value. When a value is needed, the two
+{tactic}`simp` lemmas
+{forward}`TauCeti.Representation.invariantFormsEquivIntertwiningMapDual_apply_toLinearMap` and
+{forward}`TauCeti.Representation.invariantFormsEquivIntertwiningMapDual_symm_apply_coe` are what
+identify it: they say the equivalence moves a form and an intertwiner to each other unchanged.
 
 That identification is also what controls the left radical: the form is an intertwiner out of an
-irreducible representation, so `TauCeti.Representation.IsInvariantForm.ker_eq_bot` is Mathlib's
-`Representation.IsIrreducible.injective_or_eq_zero` rather than a hand-built subrepresentation
-argument.  Uniqueness up to a scalar is proved once, for an absolutely irreducible representation
-in Burnside's formulation (`Representation.IsAbsolutelyIrreducible`: the operators `ρ g` span all
-endomorphisms), where `Representation.exists_smul_eq_of_commute_of_span_range_eq_top` makes the
-endomorphism comparing two invariant forms a scalar.  The algebraically closed case follows from
-it, because an irreducible representation of finite dimension over an algebraically closed field
-is absolutely irreducible (`Representation.IsIrreducible.isAbsolutelyIrreducible`).
+irreducible representation, so {forward}`TauCeti.Representation.IsInvariantForm.ker_eq_bot` is
+Mathlib's {name}`Representation.IsIrreducible.injective_or_eq_zero` rather than a hand-built
+subrepresentation argument. Uniqueness up to a scalar is proved once, for an absolutely irreducible
+representation in Burnside's formulation ({name}`Representation.IsAbsolutelyIrreducible`: the
+operators $`\rho g` span all endomorphisms), where
+{name}`Representation.exists_smul_eq_of_commute_of_span_range_eq_top` makes the endomorphism
+comparing two invariant forms a scalar. The algebraically closed case follows from it, because an
+irreducible representation of finite dimension over an algebraically closed field is absolutely
+irreducible ({name}`Representation.IsIrreducible.isAbsolutelyIrreducible`).
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2.
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 4.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 4.
 -/
 
 public section
 
 namespace Representation
 
-/-- **Invariance may be tested on a generating set**: if `s` generates the group `G`, a function
-`Q` of two vectors satisfies `Q (ρ g x) (ρ g y) = Q x y` for every `g : G` exactly when it does for
-every `g ∈ s`. No structure on `Q` is used: it may be a bilinear or a sesquilinear form, and no
-positivity or nondegeneracy enters. -/
+/-- *Invariance may be tested on a generating set*: if {lean}`s` generates the group {lean}`G`, a
+function {lean}`Q` of two vectors satisfies $`Q(\rho g\, x, \rho g\, y) = Q(x, y)` for every
+$`g : G` exactly when it does for every $`g \in s`. No structure on {lean}`Q` is used: it may be a
+bilinear or a sesquilinear form, and no positivity or nondegeneracy enters. -/
 theorem forall_apply_apply_eq_iff_of_closure_eq_top {k G V : Type*} {α : Sort*} [Semiring k]
     [Group G] [AddCommMonoid V] [Module k V] (ρ : Representation k G V) {s : Set G}
     (hs : Subgroup.closure s = ⊤) (Q : V → V → α) :
@@ -224,14 +238,15 @@ section Monoid
 
 variable {k G V : Type*} [CommSemiring k] [Monoid G] [AddCommMonoid V] [Module k V]
 
-/-- A bilinear form `B` is **invariant** for a representation `ρ` when every `ρ g` preserves it:
-`B (ρ g x) (ρ g y) = B x y`; that is, when every `ρ g` is an isometry of `B`. -/
+/-- A bilinear form {lean}`B` is *invariant* for a representation {lean}`ρ` when every $`\rho g`
+preserves it: $`B(\rho g\, x, \rho g\, y) = B(x, y)`; that is, when every $`\rho g` is an isometry
+of {lean}`B`. -/
 def IsInvariantForm (ρ : Representation k G V) (B : BilinForm k V) : Prop :=
   ∀ g : G, BilinForm.IsIsometry B (ρ g)
 
 variable {ρ : Representation k G V} {B C : BilinForm k V}
 
-/-- A form is invariant for `ρ` exactly when every `ρ g` is an isometry of the form. -/
+/-- A form is invariant for {lean}`ρ` exactly when every $`\rho g` is an isometry of the form. -/
 theorem isInvariantForm_iff_isIsometry :
     IsInvariantForm ρ B ↔ ∀ g : G, BilinForm.IsIsometry B (ρ g) := Iff.rfl
 
@@ -240,19 +255,20 @@ theorem IsInvariantForm.isIsometry (hB : IsInvariantForm ρ B) (g : G) :
     BilinForm.IsIsometry B (ρ g) :=
   isInvariantForm_iff_isIsometry.mp hB g
 
-/-- A form is invariant for `ρ` exactly when it satisfies the pointwise equation
-`B (ρ g x) (ρ g y) = B x y`. -/
+/-- A form is invariant for {lean}`ρ` exactly when it satisfies the pointwise equation
+$`B(\rho g\, x, \rho g\, y) = B(x, y)`. -/
 theorem isInvariantForm_iff :
     IsInvariantForm ρ B ↔ ∀ (g : G) (x y : V), B (ρ g x) (ρ g y) = B x y :=
   ⟨fun h g => BilinForm.isIsometry_iff.mp (h g),
     fun h g => BilinForm.isIsometry_iff.mpr (h g)⟩
 
-/-- An invariant form takes the same value on `ρ g x` and `ρ g y` as it does on `x` and `y`. -/
+/-- An invariant form takes the same value on {lean}`ρ g x` and {lean}`ρ g y` as it does on
+{lean}`x` and {lean}`y`. -/
 @[grind =]
 theorem IsInvariantForm.apply (hB : IsInvariantForm ρ B) (g : G) (x y : V) :
     B (ρ g x) (ρ g y) = B x y := (hB g).apply x y
 
-/-- The invariant bilinear forms of `ρ`, as a submodule of all bilinear forms on `V`. -/
+/-- The invariant bilinear forms of {lean}`ρ`, as a submodule of all bilinear forms on {lean}`V`. -/
 def invariantForms (ρ : Representation k G V) : Submodule k (BilinForm k V) where
   carrier := {B | IsInvariantForm ρ B}
   add_mem' hB hC g := BilinForm.isIsometry_iff.mpr fun x y => by
@@ -261,7 +277,7 @@ def invariantForms (ρ : Representation k G V) : Submodule k (BilinForm k V) whe
   smul_mem' c _ hB g := BilinForm.isIsometry_iff.mpr fun x y => by
     simp only [LinearMap.smul_apply, hB.apply g x y]
 
-/-- Membership in `TauCeti.Representation.invariantForms` is invariance. -/
+/-- Membership in {name}`TauCeti.Representation.invariantForms` is invariance. -/
 @[simp]
 theorem mem_invariantForms : B ∈ invariantForms ρ ↔ IsInvariantForm ρ B := Iff.rfl
 
@@ -301,9 +317,10 @@ theorem isInvariantForm_trivial (B : BilinForm k V) :
     IsInvariantForm (Representation.trivial k G V) B :=
   fun _ => BilinForm.isIsometry_iff.mpr fun _ _ => rfl
 
-/-- **Invariant forms transport along an equivalence of representations.** If `E` identifies `ρ`
-with the restriction of `σ` along a surjective monoid homomorphism `f`, then the transported form
-`(x, y) ↦ B (E⁻¹ x) (E⁻¹ y)` of a `ρ`-invariant form `B` is `σ`-invariant. -/
+/-- *Invariant forms transport along an equivalence of representations.* If {lean}`E` identifies
+{lean}`ρ` with the restriction of {lean}`σ` along a surjective monoid homomorphism {lean}`f`, then
+the transported form $`(x, y) \mapsto B(E^{-1} x, E^{-1} y)` of a {lean}`ρ`-invariant form {lean}`B`
+is {lean}`σ`-invariant. -/
 theorem IsInvariantForm.comp_equiv_symm {H W : Type*} [Monoid H] [AddCommMonoid W] [Module k W]
     {σ : Representation k H W} {f : G →* H} (hB : IsInvariantForm ρ B) (E : ρ.Equiv (σ.comp f))
     (hf : Function.Surjective f) :
@@ -318,9 +335,9 @@ theorem IsInvariantForm.comp_equiv_symm {H W : Type*} [Monoid H] [AddCommMonoid 
     simp only [BilinForm.comp_apply, LinearEquiv.coe_toLinearMap, hE, LinearEquiv.symm_apply_apply]
     exact hB.apply g s t
 
-/-- **An invariant form that every invariant form is a multiple of spans them all**: if each
-invariant form of `ρ` is a scalar multiple of the invariant form `B`, then the invariant forms are
-the span of `B`. -/
+/-- *An invariant form that every invariant form is a multiple of spans them all*: if each invariant
+form of {lean}`ρ` is a scalar multiple of the invariant form {lean}`B`, then the invariant forms are
+the span of {lean}`B`. -/
 theorem IsInvariantForm.invariantForms_eq_span_of_forall_exists_eq_smul
     (hB : IsInvariantForm ρ B) (h : ∀ C, IsInvariantForm ρ C → ∃ c : k, C = c • B) :
     invariantForms ρ = Submodule.span k {B} := by
@@ -337,28 +354,29 @@ section SymmetricAlternating
 variable {k G V : Type*} [CommSemiring k] [Monoid G] [AddCommMonoid V] [Module k V]
 variable {ρ : Representation k G V} {B : BilinForm k V}
 
-/-- The **invariant symmetric** bilinear forms of `ρ`, as a submodule of all bilinear forms. -/
+/-- The *invariant symmetric* bilinear forms of {lean}`ρ`, as a submodule of all bilinear forms. -/
 def symmetricInvariantForms (ρ : Representation k G V) : Submodule k (BilinForm k V) where
   carrier := {B | IsInvariantForm ρ B ∧ B.IsSymm}
   zero_mem' := ⟨isInvariantForm_zero, LinearMap.BilinForm.isSymm_zero⟩
   add_mem' hB hC := ⟨hB.1.add hC.1, hB.2.add hC.2⟩
   smul_mem' c _ hB := ⟨hB.1.smul c, hB.2.smul c⟩
 
-/-- The **invariant alternating** bilinear forms of `ρ`, as a submodule of all bilinear forms. -/
+/-- The *invariant alternating* bilinear forms of {lean}`ρ`, as a submodule of all bilinear forms.
+-/
 def alternatingInvariantForms (ρ : Representation k G V) : Submodule k (BilinForm k V) where
   carrier := {B | IsInvariantForm ρ B ∧ B.IsAlt}
   zero_mem' := ⟨isInvariantForm_zero, LinearMap.BilinForm.isAlt_zero⟩
   add_mem' hB hC := ⟨hB.1.add hC.1, hB.2.add hC.2⟩
   smul_mem' c _ hB := ⟨hB.1.smul c, hB.2.smul c⟩
 
-/-- Membership in `TauCeti.Representation.symmetricInvariantForms` is invariance together with
+/-- Membership in {name}`TauCeti.Representation.symmetricInvariantForms` is invariance together with
 symmetry. -/
 @[simp]
 theorem mem_symmetricInvariantForms :
     B ∈ symmetricInvariantForms ρ ↔ IsInvariantForm ρ B ∧ B.IsSymm := Iff.rfl
 
-/-- Membership in `TauCeti.Representation.alternatingInvariantForms` is invariance together with
-alternation. -/
+/-- Membership in {name}`TauCeti.Representation.alternatingInvariantForms` is invariance together
+with alternation. -/
 @[simp]
 theorem mem_alternatingInvariantForms :
     B ∈ alternatingInvariantForms ρ ↔ IsInvariantForm ρ B ∧ B.IsAlt := Iff.rfl
@@ -380,8 +398,8 @@ section SymmetricAlternatingRing
 variable {k G V : Type*} [CommRing k] [Monoid G] [AddCommGroup V] [Module k V]
 
 /-- Away from characteristic two, a form cannot be both symmetric and alternating, so the two
-invariant subspaces meet only in `0`.  All that is asked of `k` is that `2` be regular, which over
-a field is `IsRegular.of_ne_zero`. -/
+invariant subspaces meet only in $`0`. All that is asked of {lean}`k` is that $`2` be regular, which
+over a field is {name}`IsRegular.of_ne_zero`. -/
 theorem symmetricInvariantForms_inf_alternatingInvariantForms (h2 : IsLeftRegular (2 : k))
     (ρ : Representation k G V) :
     symmetricInvariantForms ρ ⊓ alternatingInvariantForms ρ = ⊥ :=
@@ -397,18 +415,18 @@ section Group
 variable {k G V : Type*} [CommSemiring k] [Group G] [AddCommMonoid V] [Module k V]
 variable {ρ : Representation k G V} {B : BilinForm k V}
 
-/-- Moving a single `ρ g` across an invariant form replaces it by its inverse on the other side.
-This is the shape invariance is used in whenever only one of the two arguments carries the action,
-as in the radical of the form or in a comparison with the dual representation. -/
+/-- Moving a single {lean}`ρ g` across an invariant form replaces it by its inverse on the other
+side. This is the shape invariance is used in whenever only one of the two arguments carries the
+action, as in the radical of the form or in a comparison with the dual representation. -/
 theorem IsInvariantForm.apply_left (hB : IsInvariantForm ρ B) (g : G) (x y : V) :
     B (ρ g x) y = B x (ρ g⁻¹ y) := by
   conv_lhs => rw [← Representation.self_inv_apply ρ g y]
   exact hB.apply g x (ρ g⁻¹ y)
 
-/-- **A bilinear form is invariant exactly when it intertwines `ρ` with its dual.** Read as a
-linear map `V → V*`, an invariant form is a map of representations from `ρ` to `ρ.dual`, and
-conversely.  This is what makes the invariant forms a `Hom` space rather than just a submodule,
-and it is how Schur's lemma reaches them. -/
+/-- *A bilinear form is invariant exactly when it intertwines {lean}`ρ` with its dual.* Read as a
+linear map $`V \to V^*`, an invariant form is a map of representations from {lean}`ρ` to
+{lean}`ρ.dual`, and conversely. This is what makes the invariant forms a $`\operatorname{Hom}` space
+rather than just a submodule, and it is how Schur's lemma reaches them. -/
 theorem isInvariantForm_iff_isIntertwiningMap (ρ : Representation k G V) (B : BilinForm k V) :
     IsInvariantForm ρ B ↔ Representation.IsIntertwiningMap ρ ρ.dual B := by
   constructor
@@ -420,29 +438,32 @@ theorem isInvariantForm_iff_isIntertwiningMap (ρ : Representation k G V) (B : B
     have h := DFunLike.congr_fun (hB.isIntertwining g x) (ρ g y)
     simpa [Module.Dual.transpose_apply] using h
 
-/-- **Invariance of a bilinear form may be tested on a generating set**: if `s` generates `G`, the
-form `B` is invariant exactly when every `ρ g` with `g ∈ s` preserves it. -/
+/-- *Invariance of a bilinear form may be tested on a generating set*: if {lean}`s` generates
+{lean}`G`, the form {lean}`B` is invariant exactly when every $`\rho g` with $`g \in s` preserves
+it. -/
 theorem isInvariantForm_iff_of_closure_eq_top {s : Set G} (hs : Subgroup.closure s = ⊤) :
     IsInvariantForm ρ B ↔ ∀ g ∈ s, ∀ x y, B (ρ g x) (ρ g y) = B x y :=
   isInvariantForm_iff.trans
     (_root_.Representation.forall_apply_apply_eq_iff_of_closure_eq_top ρ hs fun x y ↦ B x y)
 
-/-- **The dual action on covectors given by an invariant form.** For an invariant form `B`, the
-dual representation acts on the covector `B v` through `ρ`: `ρ.dual g (B v) = B (ρ g v)`. This is
-`TauCeti.Representation.isInvariantForm_iff_isIntertwiningMap` evaluated at `v`. -/
+/-- *The dual action on covectors given by an invariant form.* For an invariant form {lean}`B`, the
+dual representation acts on the covector {lean}`B v` through {lean}`ρ`:
+{lean}`ρ.dual g (B v) = B (ρ g v)`. This is
+{name}`TauCeti.Representation.isInvariantForm_iff_isIntertwiningMap` evaluated at {lean}`v`. -/
 theorem IsInvariantForm.dual_apply (hB : IsInvariantForm ρ B) (g : G) (v : V) :
     ρ.dual g (B v) = B (ρ g v) :=
   (((isInvariantForm_iff_isIntertwiningMap ρ B).mp hB).isIntertwining g v).symm
 
-/-- The left radical `ker B = {x | B x = 0}` of an invariant form is invariant. -/
+/-- The left radical $`\ker B = \{x \mid B x = 0\}` of an invariant form is invariant. -/
 theorem IsInvariantForm.apply_mem_ker (hB : IsInvariantForm ρ B) (g : G) {x : V}
     (hx : x ∈ LinearMap.ker B) : ρ g x ∈ LinearMap.ker B := by
   rw [LinearMap.mem_ker] at hx ⊢
   ext y
   rw [hB.apply_left, hx, LinearMap.zero_apply, LinearMap.zero_apply]
 
-/-- The restriction of `ρ` to the left radical `ker B = {x | B x = 0}` of an invariant form: the
-kernel of `B`, read as an intertwiner from `ρ` to `ρ.dual`, is a subrepresentation. -/
+/-- The restriction of {lean}`ρ` to the left radical $`\ker B = \{x \mid B x = 0\}` of an invariant
+form: the kernel of {lean}`B`, read as an intertwiner from {lean}`ρ` to {lean}`ρ.dual`, is a
+subrepresentation. -/
 def IsInvariantForm.kerRepresentation (hB : IsInvariantForm ρ B) :
     Representation k G (LinearMap.ker B) :=
   -- The carrier of `IntertwiningMap.ker f` is `LinearMap.ker f.toLinearMap` by definition, and
@@ -456,10 +477,11 @@ theorem IsInvariantForm.coe_kerRepresentation_apply (hB : IsInvariantForm ρ B) 
     (x : LinearMap.ker B) : (hB.kerRepresentation g x : V) = ρ g x :=
   (Subrepresentation.toRepresentation_apply_coe.1 rfl).symm
 
-/-- **Stabilizers of covectors given by an invariant form.** An injective invariant form `B`
-identifies `V` with a subrepresentation of the dual, so `g` fixes the covector `B v` under the
-dual representation exactly when it fixes `v`. This is
-`Representation.IntertwiningMap.stabilizer_apply_eq_of_injective` for the intertwiner `B`. -/
+/-- *Stabilizers of covectors given by an invariant form.* An injective invariant form {lean}`B`
+identifies {lean}`V` with a subrepresentation of the dual, so $`g` fixes the covector {lean}`B v`
+under the dual representation exactly when it fixes {lean}`v`. This is
+{name}`Representation.IntertwiningMap.stabilizer_apply_eq_of_injective` for the intertwiner
+{lean}`B`. -/
 theorem IsInvariantForm.stabilizer_dual_apply_eq_stabilizer (hB : IsInvariantForm ρ B)
     (hB' : Function.Injective B) (v : V) :
     _root_.Representation.stabilizer ρ.dual (B v) = _root_.Representation.stabilizer ρ v :=
@@ -473,9 +495,10 @@ section GroupRing
 
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **The invariant forms of `ρ` are the invariants of `linHom ρ ρ.dual`.**  Invariance of a form
-is intertwining of the map `V → V*` it is, which is Mathlib's membership criterion for the
-invariants of a `Hom` representation. -/
+/-- *The invariant forms of {lean}`ρ` are the invariants of the representation
+{name}`Representation.linHom` built from $`\rho` and its dual {name}`Representation.dual`.*
+Invariance of a form is intertwining of the map $`V \to V^*` it is, which is Mathlib's membership
+criterion for the invariants of a $`\operatorname{Hom}` representation. -/
 theorem invariantForms_eq_invariants_linHom_dual (ρ : Representation k G V) :
     invariantForms ρ =
       @Representation.invariants k G (V →ₗ[k] Module.Dual k V) _ _ LinearMap.addCommGroup _
@@ -485,24 +508,24 @@ theorem invariantForms_eq_invariants_linHom_dual (ρ : Representation k G V) :
     ← Representation.mem_linHom_invariants_iff_isIntertwining]
   exact Iff.rfl
 
-/-- **The invariant forms of `ρ` are the intertwiners from `ρ` to its dual.**  This is the bundled
-form of `TauCeti.Representation.isInvariantForm_iff_isIntertwiningMap`, and it is what puts the
-invariant forms in reach of machinery that counts intertwiners: it is Mathlib's
-`Representation.invariantsEquivIntertwiningMap`, transported along
-`TauCeti.Representation.invariantForms_eq_invariants_linHom_dual`. -/
+/-- *The invariant forms of {lean}`ρ` are the intertwiners from {lean}`ρ` to its dual.* This is the
+bundled form of {name}`TauCeti.Representation.isInvariantForm_iff_isIntertwiningMap`, and it is what
+puts the invariant forms in reach of machinery that counts intertwiners: it is Mathlib's
+{name}`Representation.invariantsEquivIntertwiningMap`, transported along
+{name}`TauCeti.Representation.invariantForms_eq_invariants_linHom_dual`. -/
 noncomputable def invariantFormsEquivIntertwiningMapDual (ρ : Representation k G V) :
     invariantForms ρ ≃ₗ[k] Representation.IntertwiningMap ρ ρ.dual :=
   (LinearEquiv.ofEq _ _ (invariantForms_eq_invariants_linHom_dual ρ)).trans
     (Representation.invariantsEquivIntertwiningMap ρ ρ.dual)
 
-/-- The intertwiner attached to an invariant form is that form, read as a map `V → V*`. -/
+/-- The intertwiner attached to an invariant form is that form, read as a map $`V \to V^*`. -/
 @[simp]
 theorem invariantFormsEquivIntertwiningMapDual_apply_toLinearMap (ρ : Representation k G V)
     (B : invariantForms ρ) :
     (invariantFormsEquivIntertwiningMapDual ρ B).toLinearMap = (B : BilinForm k V) := (rfl)
 
-/-- The invariant form attached to an intertwiner `ρ → ρ.dual` is that intertwiner, read as a
-bilinear form. -/
+/-- The invariant form attached to an intertwiner from {lean}`ρ` to {lean}`ρ.dual` is that
+intertwiner, read as a bilinear form. -/
 @[simp]
 theorem invariantFormsEquivIntertwiningMapDual_symm_apply_coe (ρ : Representation k G V)
     (f : Representation.IntertwiningMap ρ ρ.dual) :
@@ -518,23 +541,24 @@ section Nondegenerate
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
 variable {ρ : Representation k G V} {B : BilinForm k V}
 
-/-- **A nondegenerate invariant form makes a representation self-dual.**  In finite dimensions a
-nondegenerate form identifies `V` with its dual by `v ↦ B v`, and invariance of the form is
-exactly the statement that this identification intertwines `ρ` with its contragredient
-`ρ.dual`, on which `g` acts by `φ ↦ φ ∘ ρ g⁻¹`. -/
+/-- *A nondegenerate invariant form makes a representation self-dual.* In finite dimensions a
+nondegenerate form identifies {lean}`V` with its dual by $`v \mapsto B v`, and invariance of the
+form is exactly the statement that this identification intertwines {lean}`ρ` with its contragredient
+{lean}`ρ.dual`, on which $`g` acts by $`\varphi \mapsto \varphi \circ \rho g^{-1}`. -/
 noncomputable def IsInvariantForm.equivDual (hB : IsInvariantForm ρ B) (hB' : B.Nondegenerate) :
     ρ.Equiv ρ.dual :=
   .mk (B.toDual hB') fun g => LinearMap.ext fun v =>
     ((isInvariantForm_iff_isIntertwiningMap ρ B).mp hB).isIntertwining g v
 
-/-- The self-duality attached to a nondegenerate invariant form sends `v` to `B v`. -/
+/-- The self-duality attached to a nondegenerate invariant form sends {lean}`v` to {lean}`B v`. -/
 @[simp]
 theorem IsInvariantForm.equivDual_apply (hB : IsInvariantForm ρ B) (hB' : B.Nondegenerate)
     (v w : V) : hB.equivDual hB' v w = B v w :=
   LinearMap.BilinForm.toDual_def hB'
 
-/-- **The inverse of a nondegenerate invariant form intertwines `ρ.dual` with `ρ`.** The inverse
-`B⁻¹ : V* → V` of `v ↦ B v` satisfies `B⁻¹ (ρ.dual g ν) = ρ g (B⁻¹ ν)`. -/
+/-- *The inverse of a nondegenerate invariant form intertwines {lean}`ρ.dual` with {lean}`ρ`.* The
+inverse $`B^{-1} : V^* \to V` of $`v \mapsto B v` satisfies
+$`B^{-1}(\rho^* g\, \nu) = \rho g\, (B^{-1} \nu)`. -/
 theorem IsInvariantForm.toDual_symm_dual_apply (hB : IsInvariantForm ρ B)
     (hB' : B.Nondegenerate) (g : G) (ν : Module.Dual k V) :
     (B.toDual hB').symm (ρ.dual g ν) = ρ g ((B.toDual hB').symm ν) :=
@@ -549,7 +573,7 @@ section Irreducible
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 variable {ρ : Representation k G V} {B C : BilinForm k V}
 
-/-- **A nonzero invariant form on an irreducible representation has trivial left radical.** -/
+/-- *A nonzero invariant form on an irreducible representation has trivial left radical.* -/
 theorem IsInvariantForm.ker_eq_bot [ρ.IsIrreducible] (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) :
     LinearMap.ker B = ⊥ := by
   -- Read as a map `V → V*`, `B` intertwines `ρ` with `ρ.dual`; an intertwiner out of an
@@ -561,7 +585,7 @@ theorem IsInvariantForm.ker_eq_bot [ρ.IsIrreducible] (hB : IsInvariantForm ρ B
   exact LinearMap.ker_eq_bot.mpr
     ((Representation.IsIrreducible.injective_or_eq_zero f).resolve_right hf0)
 
-/-- **A nonzero invariant form on an irreducible representation is nondegenerate.** -/
+/-- *A nonzero invariant form on an irreducible representation is nondegenerate.* -/
 theorem IsInvariantForm.nondegenerate [ρ.IsIrreducible] (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) :
     B.Nondegenerate := by
   -- Both radicals are handled by `ker_eq_bot`, the right one via the flipped form.
@@ -569,17 +593,18 @@ theorem IsInvariantForm.nondegenerate [ρ.IsIrreducible] (hB : IsInvariantForm �
     LinearMap.flip_separatingLeft.mp (LinearMap.separatingLeft_iff_ker_eq_bot.mpr ?_)⟩
   exact hB.flip.ker_eq_bot fun h => hB0 (LinearMap.BilinForm.flipHom.map_eq_zero_iff.mp h)
 
-/-- **On an irreducible representation, an invariant form is nondegenerate exactly when it is
-nonzero.** The interesting direction is `TauCeti.Representation.IsInvariantForm.nondegenerate`; the
-other is Mathlib's `LinearMap.BilinForm.Nondegenerate.ne_zero`, once the space an irreducible
-representation acts on is known to be nonzero. -/
+/-- *On an irreducible representation, an invariant form is nondegenerate exactly when it is
+nonzero.* The interesting direction is {name}`TauCeti.Representation.IsInvariantForm.nondegenerate`;
+the other is Mathlib's {name}`LinearMap.BilinForm.Nondegenerate.ne_zero`, once the space an
+irreducible representation acts on is known to be nonzero. -/
 theorem IsInvariantForm.nondegenerate_iff_ne_zero [ρ.IsIrreducible] (hB : IsInvariantForm ρ B) :
     B.Nondegenerate ↔ B ≠ 0 := by
   have : Nontrivial V := Representation.IsIrreducible.nontrivial ‹ρ.IsIrreducible›
   exact ⟨fun h => h.ne_zero, hB.nondegenerate⟩
 
-/-- **An invariant form on an absolutely irreducible representation is unique up to a scalar**,
-over any field: every invariant form `C` is a scalar multiple of a nonzero invariant form `B`. -/
+/-- *An invariant form on an absolutely irreducible representation is unique up to a scalar*, over
+any field: every invariant form {lean}`C` is a scalar multiple of a nonzero invariant form
+{lean}`B`. -/
 theorem IsInvariantForm.exists_eq_smul_of_isAbsolutelyIrreducible
     (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) (hρ : ρ.IsAbsolutelyIrreducible)
     (hC : IsInvariantForm ρ C) : ∃ c : k, C = c • B := by
@@ -602,11 +627,12 @@ theorem IsInvariantForm.exists_eq_smul_of_isAbsolutelyIrreducible
   rw [← hφB, ← hc]
   simp
 
-/-- **The pullback of an invariant form along a map of representations out of an absolutely
-irreducible representation is a multiple of a given nonzero invariant form.** Let `ρ` be
-absolutely irreducible and assume that it has a nonzero invariant form `B`, and let `B'` be an
-invariant form of a representation `σ`. For a map of representations `e` from `ρ` to `σ` there is
-a scalar `a` with `B' (e x) (e y) = a * B x y`. The scalar may be zero, as it is for `e = 0`. -/
+/-- *The pullback of an invariant form along a map of representations out of an absolutely
+irreducible representation is a multiple of a given nonzero invariant form.* Let {lean}`ρ` be
+absolutely irreducible and assume that it has a nonzero invariant form {lean}`B`, and let {lean}`B'`
+be an invariant form of a representation {lean}`σ`. For a map of representations {lean}`e` from
+{lean}`ρ` to {lean}`σ` there is a scalar $`a` with $`B'(e(x), e(y)) = a \cdot B(x, y)`. The scalar
+may be zero, as it is for $`e = 0`. -/
 theorem IsInvariantForm.exists_forall_apply_intertwiningMap_eq_mul {W : Type*} [AddCommMonoid W]
     [Module k W] {σ : Representation k G W} {B' : BilinForm k W}
     (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) (hρ : ρ.IsAbsolutelyIrreducible)
@@ -619,10 +645,11 @@ theorem IsInvariantForm.exists_forall_apply_intertwiningMap_eq_mul {W : Type*} [
   obtain ⟨a, ha⟩ := hB.exists_eq_smul_of_isAbsolutelyIrreducible hB0 hρ hC
   exact ⟨a, fun x y ↦ by simpa using congr($ha x y)⟩
 
-/-- **An equivalence out of an absolutely irreducible representation is a similitude of nonzero
-invariant forms.** Let `ρ` be absolutely irreducible and assume that it has a nonzero invariant
-form `B`, and let `B'` be a nonzero invariant form of a representation `σ`. An equivalence `e` of
-`ρ` with `σ` satisfies `B' (e x) (e y) = a * B x y` for a scalar `a ≠ 0`. -/
+/-- *An equivalence out of an absolutely irreducible representation is a similitude of nonzero
+invariant forms.* Let {lean}`ρ` be absolutely irreducible and assume that it has a nonzero invariant
+form {lean}`B`, and let {lean}`B'` be a nonzero invariant form of a representation {lean}`σ`. An
+equivalence {lean}`e` of {lean}`ρ` with {lean}`σ` satisfies $`B'(e(x), e(y)) = a \cdot B(x, y)` for
+a scalar $`a \ne 0`. -/
 theorem IsInvariantForm.exists_ne_zero_forall_apply_equiv_eq_mul {W : Type*} [AddCommMonoid W]
     [Module k W] {σ : Representation k G W} {B' : BilinForm k W}
     (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) (hρ : ρ.IsAbsolutelyIrreducible)
@@ -635,21 +662,21 @@ theorem IsInvariantForm.exists_ne_zero_forall_apply_equiv_eq_mul {W : Type*} [Ad
 
 variable [FiniteDimensional k V] [IsAlgClosed k] [ρ.IsIrreducible]
 
-/-- **An invariant form on an irreducible representation is unique up to a scalar**: over an
-algebraically closed field and in finite dimensions, every invariant form `C` is a scalar multiple
-of a nonzero invariant form `B`. Such a representation is absolutely irreducible, so this is
-`TauCeti.Representation.IsInvariantForm.exists_eq_smul_of_isAbsolutelyIrreducible`. -/
+/-- *An invariant form on an irreducible representation is unique up to a scalar*: over an
+algebraically closed field and in finite dimensions, every invariant form {lean}`C` is a scalar
+multiple of a nonzero invariant form {lean}`B`. Such a representation is absolutely irreducible, so
+this is {name}`TauCeti.Representation.IsInvariantForm.exists_eq_smul_of_isAbsolutelyIrreducible`. -/
 theorem IsInvariantForm.exists_eq_smul (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0)
     (hC : IsInvariantForm ρ C) : ∃ c : k, C = c • B :=
   hB.exists_eq_smul_of_isAbsolutelyIrreducible hB0 ‹ρ.IsIrreducible›.isAbsolutelyIrreducible hC
 
-/-- **A nonzero invariant form on an irreducible representation spans all of them**: the invariant
+/-- *A nonzero invariant form on an irreducible representation spans all of them*: the invariant
 forms are a line. -/
 theorem IsInvariantForm.invariantForms_eq_span (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) :
     invariantForms ρ = Submodule.span k {B} :=
   hB.invariantForms_eq_span_of_forall_exists_eq_smul fun _ hC => hB.exists_eq_smul hB0 hC
 
-/-- **A nonzero invariant form on an irreducible representation is its own flip up to sign**: its
+/-- *A nonzero invariant form on an irreducible representation is its own flip up to sign*: its
 flip is either the form itself or its negative.  This holds in every characteristic. -/
 theorem IsInvariantForm.flip_eq_or_flip_eq_neg (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) :
     B.flip = B ∨ B.flip = -B := by
@@ -671,9 +698,9 @@ theorem IsInvariantForm.flip_eq_or_flip_eq_neg (hB : IsInvariantForm ρ B) (hB0 
   · exact Or.inl (by rw [hc, one_smul])
   · exact Or.inr (by rw [hc]; module)
 
-/-- **The orthogonal/symplectic dichotomy.** A nonzero invariant form on a finite-dimensional
+/-- *The orthogonal/symplectic dichotomy.* A nonzero invariant form on a finite-dimensional
 irreducible representation over an algebraically closed field is either symmetric or alternating.
-In characteristic two the form is always symmetric, since there `-B = B`. -/
+In characteristic two the form is always symmetric, since there $`-B = B`. -/
 theorem IsInvariantForm.isSymm_or_isAlt (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) :
     B.IsSymm ∨ B.IsAlt := by
   rcases hB.flip_eq_or_flip_eq_neg hB0 with h | h
@@ -692,12 +719,13 @@ theorem IsInvariantForm.isSymm_or_isAlt (hB : IsInvariantForm ρ B) (hB0 : B ≠
       exact (mul_eq_zero.mp this).resolve_left h2
 
 variable (ρ) in
-/-- **An irreducible representation carries a symmetric, an alternating, or no invariant form.**
-Over an algebraically closed field it carries a nonzero invariant symmetric form, or a nonzero
-invariant alternating form, or no nonzero invariant form at all.  This is the case split the three
-values of the Frobenius-Schur indicator are read off from, for a finite group in
-`TauCeti/RepresentationTheory/CharacterTable/FrobeniusSchur/Trichotomy.lean` and for a compact group
-in `TauCeti/RepresentationTheory/Compact/FrobeniusSchur/InvariantForm.lean`. -/
+/-- *An irreducible representation carries a symmetric, an alternating, or no invariant form.* Over
+an algebraically closed field it carries a nonzero invariant symmetric form, or a nonzero invariant
+alternating form, or no nonzero invariant form at all. This is the case split the three values of
+the Frobenius-Schur indicator are read off from, for a finite group in
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Trichotomy` and for a
+compact group in
+{module -checked}`TauCeti.RepresentationTheory.Compact.FrobeniusSchur.InvariantForm`. -/
 theorem exists_isSymm_or_exists_isAlt_or_invariantForms_eq_bot :
     (∃ B : BilinForm k V, IsInvariantForm ρ B ∧ B ≠ 0 ∧ B.IsSymm) ∨
       (∃ B : BilinForm k V, IsInvariantForm ρ B ∧ B ≠ 0 ∧ B.IsAlt) ∨ invariantForms ρ = ⊥ := by
@@ -727,7 +755,8 @@ section SubFlip
 
 variable {k G V : Type*} [CommRing k] [Monoid G] [AddCommMonoid V] [Module k V]
 
-/-- **For an invariant form `B`, the form `B - B.flip` is an invariant alternating form.** -/
+/-- *For an invariant form {lean}`B`, the form {lean}`B - B.flip` is an invariant alternating form.*
+-/
 theorem sub_flip_mem_alternatingInvariantForms (ρ : Representation k G V) {B : BilinForm k V}
     (hB : B ∈ invariantForms ρ) : B - B.flip ∈ alternatingInvariantForms ρ := by
   refine mem_alternatingInvariantForms.mpr ⟨?_, fun x ↦ by simp⟩
@@ -744,7 +773,7 @@ section SymmetricAlternatingSup
 variable {k G V : Type*} [CommRing k] [Invertible (2 : k)] [Monoid G] [AddCommMonoid V]
   [Module k V]
 
-/-- **Every invariant form is the sum of a symmetric and an alternating invariant form** when `2` is
+/-- *Every invariant form is the sum of a symmetric and an alternating invariant form* when $`2` is
 invertible. -/
 theorem symmetricInvariantForms_sup_alternatingInvariantForms (ρ : Representation k G V) :
     symmetricInvariantForms ρ ⊔ alternatingInvariantForms ρ = invariantForms ρ := by
@@ -765,7 +794,7 @@ section SymmetricAlternatingFinrank
 variable {k G V : Type*} [Field k] [NeZero (2 : k)] [Monoid G] [AddCommGroup V] [Module k V]
   [FiniteDimensional k V]
 
-/-- **The two invariant form counts add to the number of invariant forms**, away from
+/-- *The two invariant form counts add to the number of invariant forms*, away from
 characteristic two and in finite dimensions. -/
 theorem finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms
     (ρ : Representation k G V) :
@@ -782,8 +811,9 @@ end SymmetricAlternatingFinrank
 
 section SymmetricAlternatingInvertible
 
-/-- **An invariant form of the shape `B₀ - B₀.flip` is `B - B.flip` for an invariant form `B`**
-when `|G|` is invertible in the commutative ring `k`: average `B₀` over `G`. -/
+/-- *An invariant form of the shape {lean}`B₀ - B₀.flip` is $`B` minus its flip
+{name}`LinearMap.flip` for an invariant form $`B`* when $`|G|` is invertible in the commutative ring
+{lean}`k`: average {lean}`B₀` over {lean}`G`. -/
 theorem exists_mem_invariantForms_sub_flip_eq {k G V : Type*} [CommRing k] [Group G]
     [AddCommMonoid V] [Module k V] [Invertible (Nat.card G : k)] (ρ : Representation k G V)
     {A B₀ : BilinForm k V} (hA : IsInvariantForm ρ A) (hB₀ : B₀ - B₀.flip = A) :
@@ -807,11 +837,11 @@ theorem exists_mem_invariantForms_sub_flip_eq {k G V : Type*} [CommRing k] [Grou
       ← Finset.sum_sub_distrib, hB₀', hA.apply, Finset.sum_const, Finset.card_univ,
       Fintype.card_eq_nat_card, nsmul_eq_mul, invOf_mul_cancel_left]
 
-/-- **The invariant symmetric and alternating forms together are as many as the invariant forms**,
-for a finite-dimensional `V` over a field in which `|G|` is invertible, in every characteristic.
-In characteristic two the two kinds of form overlap and need not span the invariant forms, but
-the map `B ↦ B - B.flip` still carries the invariant forms onto the invariant alternating forms,
-by averaging, with the invariant symmetric forms as kernel. -/
+/-- *The invariant symmetric and alternating forms together are as many as the invariant forms*, for
+a finite-dimensional {lean}`V` over a field in which $`|G|` is invertible, in every characteristic.
+In characteristic two the two kinds of form overlap and need not span the invariant forms, but the
+map sending $`B` to $`B` minus its flip {name}`LinearMap.flip` still carries the invariant forms
+onto the invariant alternating forms, by averaging, with the invariant symmetric forms as kernel. -/
 theorem finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible
     {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
     [Invertible (Nat.card G : k)] (ρ : Representation k G V) :
@@ -862,9 +892,9 @@ section TensorSquare
 
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommMonoid V] [Module k V]
 
-/-- Over any commutative ring, currying (`TensorProduct.lcurry`) maps the invariant functionals on
-the tensor square onto the invariant forms: a functional `ψ` on `V ⊗ V` is invariant exactly when
-the form `(x, y) ↦ ψ (x ⊗ y)` is. -/
+/-- Over any commutative ring, currying ({name}`TensorProduct.lcurry`) maps the invariant
+functionals on the tensor square onto the invariant forms: a functional $`\psi` on $`V \otimes V` is
+invariant exactly when the form $`(x, y) \mapsto \psi (x \otimes y)` is. -/
 theorem map_lcurry_eq_invariantForms (ρ : Representation k G V) :
     Submodule.map (TensorProduct.lcurry (RingHom.id k) V V k) (ρ.tprod ρ).dual.invariants =
       invariantForms ρ := by
@@ -883,12 +913,12 @@ theorem map_lcurry_eq_invariantForms (ρ : Representation k G V) :
 
 end TensorSquare
 
-/-- **The invariant forms and the invariants of the tensor square have the same `finrank`**,
-whenever `|G|` is invertible in the field `k`: currying identifies the invariant forms with the
-invariant functionals on `V ⊗ V` (`Representation.map_lcurry_eq_invariantForms`), and a
-representation and its dual have equally many invariants
-(`TauCeti.Representation.finrank_invariants_dual`).  They have the same dimension when
-finite-dimensional, and both `finrank`s are `0`, by convention, when infinite-dimensional. -/
+/-- *The invariant forms and the invariants of the tensor square have the same {name}`finrank`*,
+whenever $`|G|` is invertible in the field {lean}`k`: currying identifies the invariant forms with
+the invariant functionals on $`V \otimes V` ({name}`Representation.map_lcurry_eq_invariantForms`),
+and a representation and its dual have equally many invariants
+({name}`TauCeti.Representation.finrank_invariants_dual`). They have the same dimension when
+finite-dimensional, and both {name}`finrank`s are $`0`, by convention, when infinite-dimensional. -/
 theorem finrank_invariantForms_eq_finrank_invariants_tprod_self {k G V : Type*} [Field k] [Group G]
     [AddCommGroup V] [Module k V] [Invertible (Nat.card G : k)] (ρ : Representation k G V) :
     finrank k (invariantForms ρ) = finrank k (ρ.tprod ρ).invariants := by

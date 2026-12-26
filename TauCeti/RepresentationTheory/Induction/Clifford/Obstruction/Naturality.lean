@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Induction.Clifford.Obstruction.Basic
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Naturality
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Isomorphism invariance of the Clifford obstruction
 
@@ -20,13 +22,13 @@ of the target to that of the source. The obstruction therefore depends only on t
 isomorphism class of the normal-subgroup representation.
 
 The comparison uses the canonical quotient identification
-`CategoryTheory.Iso.cliffordExtensionQuotientEquiv`. It works over arbitrary fields,
+{name}`CategoryTheory.Iso.cliffordExtensionQuotientEquiv`. It works over arbitrary fields,
 with the scalar-endomorphism hypothesis explicit and without finiteness of the group.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 11.
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 11.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public noncomputable section

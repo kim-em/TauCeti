@@ -10,60 +10,66 @@ public import TauCeti.RepresentationTheory.Simple.Basic
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.CharacterTable.Determined
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inertia group of a representation of a normal subgroup
 
-Let `N` be a normal subgroup of `G`.  Conjugation makes `G` act on `FDRep k N`
-(`TauCeti.conjNormalFDRepMulAction`), and the *inertia group* of `A : FDRep k N` is the stabilizer
-of the isomorphism class of `A`,
+Let $`N` be a normal subgroup of $`G`. Conjugation makes $`G` act on $`\operatorname{FDRep}(k, N)`
+({name}`TauCeti.conjNormalFDRepMulAction`), and the _inertia group_ of
+$`A : \operatorname{FDRep}(k, N)` is the stabilizer of the isomorphism class of $`A`,
 
-`inertia A = {g : G | {}^g A ≅ A}`.
+$`\operatorname{inertia}(A) = \{g : G \mid {}^g A \cong A\}`.
 
-This is not `MulAction.stabilizer G A`, which asks for `{}^g A = A` on the nose; the two are
-compared in `TauCeti.stabilizer_le_inertia`.  Instead, isomorphism classes of objects of a
-category are Mathlib's `CategoryTheory.Skeleton`, and conjugation descends to them because it is a
-*functor*; that descent is the `MulAction` instance
-`TauCeti.conjNormalFDRepSkeletonMulAction` of the conjugation file, and `inertia A` is literally
-`MulAction.stabilizer G (toSkeleton A)`.  Everything else — that the inertia group is a subgroup,
-that it only depends on the isomorphism class, and that conjugating the representation conjugates
-it — is then Mathlib's generic stabilizer API.
+This is not {name}`MulAction.stabilizer` of $`A` under $`G`, which asks for $`{}^g A = A` on the
+nose; the two are compared in {forward}`TauCeti.stabilizer_le_inertia`. Instead, isomorphism classes
+of objects of a category are Mathlib's {name}`CategoryTheory.Skeleton`, and conjugation descends to
+them because it is a _functor_; that descent is the {name}`MulAction` instance
+{name}`TauCeti.conjNormalFDRepSkeletonMulAction` of the conjugation file, and
+{forward}`TauCeti.inertia` $`A` is literally {name}`MulAction.stabilizer` $`G`
+({name}`CategoryTheory.toSkeleton` $`A`). Everything else — that the inertia group is a subgroup,
+that it only depends on the isomorphism class, and that conjugating the representation conjugates it
+— is then Mathlib's generic stabilizer API.
 
-The inertia group contains `N` (`TauCeti.le_inertia`), because conjugating by an element `n` of `N`
-itself is an inner twist: `A.ρ n` intertwines `{}^n A` with `A`
-(`FDRep.conjNormalIso`).  Together with the normality of `N` inside `inertia A`, which
-Mathlib's `Subgroup.normal_subgroupOf` instance supplies for any subgroup of `G`, this is what makes
-the quotient `inertia A / N` — where the Clifford-theory obstruction lives — available.
+The inertia group contains $`N` ({forward}`TauCeti.le_inertia`), because conjugating by an element
+$`n` of $`N` itself is an inner twist: {name}`FDRep.ρ` of $`A` at $`n` intertwines $`{}^n A` with
+$`A` ({name}`FDRep.conjNormalIso`). Together with the normality of $`N` inside
+{forward}`TauCeti.inertia` $`A`, which Mathlib's {name}`Subgroup.normal_subgroupOf` instance
+supplies for any subgroup of $`G`, this is what makes the quotient $`\operatorname{inertia}(A) / N`
+— where the Clifford-theory obstruction lives — available.
 
-The inertia group and its basic properties need no irreducibility hypothesis.  Irreducibility
-enters only in `Representation.IntertwiningMap.mem_inertia`, where Schur's lemma turns a nonzero
+The inertia group and its basic properties need no irreducibility hypothesis. Irreducibility enters
+only in {forward}`Representation.IntertwiningMap.mem_inertia`, where Schur's lemma turns a nonzero
 intertwiner into an isomorphism, and later when Clifford's theorem identifies the constituents of a
-restriction with a single `G`-orbit.
+restriction with a single $`G`-orbit.
 
 ## Main definitions
 
-* `TauCeti.inertia`: the inertia group of a representation of a normal subgroup.
+* {forward}`TauCeti.inertia`: the inertia group of a representation of a normal subgroup.
 
 ## Main statements
 
-* `TauCeti.mem_inertia_iff`: membership in the inertia group is the existence of an isomorphism
-  `{}^g A ≅ A`.
-* `TauCeti.mem_inertia_iff_exists_linearEquiv`: equivalently, conjugation by `g` on `N` is
-  implemented by an invertible operator on `A`.
-* `Representation.IntertwiningMap.mem_inertia`: a nonzero intertwiner from an irreducible
+* {forward}`TauCeti.mem_inertia_iff`: membership in the inertia group is the existence of an
+  isomorphism $`{}^g A \cong A`.
+* {forward}`TauCeti.mem_inertia_iff_exists_linearEquiv`: equivalently, conjugation by $`g` on $`N`
+  is implemented by an invertible operator on $`A`.
+* {forward}`Representation.IntertwiningMap.mem_inertia`: a nonzero intertwiner from an irreducible
   representation to one of its conjugates puts the conjugating element in the inertia group.
-* `Representation.IntertwiningMap.inv_mem_inertia_of_comp_ne_zero`: if an intertwiner from `V`
-  followed by one from a conjugate back to `V` is nonzero, the inverse conjugator is in the inertia
+* {forward}`Representation.IntertwiningMap.inv_mem_inertia_of_comp_ne_zero`: if an intertwiner from
+  $`V` followed by one from a conjugate back to $`V` is nonzero, the inverse conjugator is in the
+  inertia group.
+* {forward}`TauCeti.le_inertia`: the inertia group contains $`N`.
+* {forward}`TauCeti.inertia_congr`: isomorphic representations have the same inertia group, so the
+  inertia group is an invariant of the isomorphism class.
+* {forward}`TauCeti.inertia_conjNormalFDRep`: conjugating the representation conjugates its inertia
   group.
-* `TauCeti.le_inertia`: the inertia group contains `N`.
-* `TauCeti.inertia_congr`: isomorphic representations have the same inertia group, so the inertia
-  group is an invariant of the isomorphism class.
-* `TauCeti.inertia_conjNormalFDRep`: conjugating the representation conjugates its inertia group.
-* `FDRep.inertia_resFDRep`: a representation restricted from `G` to `N` has full inertia.
-* `TauCeti.char_conj_eq_of_mem_inertia`: the character of `A` is invariant under conjugation
-  by an element of the inertia group.
-* `TauCeti.mem_inertia_iff_forall_char_conj_eq`: for a finite `N` in characteristic zero, this
-  invariance characterises the inertia group.
+* {forward}`FDRep.inertia_resFDRep`: a representation restricted from $`G` to $`N` has full inertia.
+* {forward}`TauCeti.char_conj_eq_of_mem_inertia`: the character of $`A` is invariant under
+  conjugation by an element of the inertia group.
+* {forward}`TauCeti.mem_inertia_iff_forall_char_conj_eq`: for a finite $`N` in characteristic zero,
+  this invariance characterises the inertia group.
 -/
 
 public section
@@ -81,12 +87,13 @@ section Ring
 
 variable [Ring k]
 
-/-- The **inertia group** of `A : FDRep k N`, for `N` a normal subgroup of `G`: the elements of
-`G` whose conjugate representation `{}^g A` is isomorphic to `A`, i.e. the stabilizer of the
-isomorphism class of `A` under `conjNormalFDRepSkeletonMulAction`.
+/-- The *inertia group* of {lean}`A : FDRep k N`, for {lean}`N` a normal subgroup of {lean}`G`: the
+elements of {lean}`G` whose conjugate representation $`{}^g A` is isomorphic to {lean}`A`, i.e. the
+stabilizer of the isomorphism class of {lean}`A` under {name}`conjNormalFDRepSkeletonMulAction`.
 
-See `TauCeti.mem_inertia_iff` for the description as `{g | {}^g A ≅ A}`, and
-`TauCeti.stabilizer_le_inertia` for the comparison with the stabilizer of `A` itself. -/
+See {forward}`TauCeti.mem_inertia_iff` for the description as $`\{g \mid {}^g A \cong A\}`, and
+{forward}`TauCeti.stabilizer_le_inertia` for the comparison with the stabilizer of {lean}`A` itself.
+-/
 noncomputable def inertia (A : FDRep k N) : Subgroup G :=
   MulAction.stabilizer G (toSkeleton A)
 
@@ -97,25 +104,27 @@ theorem mem_inertia_iff {A : FDRep k N} {g : G} :
     g ∈ inertia A ↔ Nonempty (conjNormalFDRep g A ≅ A) := by
   rw [inertia, MulAction.mem_stabilizer_iff, smul_toSkeleton, toSkeleton_eq_toSkeleton_iff]
 
-/-- The inertia group of `A` contains the elements fixing `A` on the nose. -/
+/-- The inertia group of {lean}`A` contains the elements fixing {lean}`A` on the nose. -/
 theorem stabilizer_le_inertia (A : FDRep k N) :
     MulAction.stabilizer G A ≤ inertia A :=
   fun _ hg => mem_inertia_iff.2 ⟨eqToIso hg⟩
 
-/-- **The inertia group contains the normal subgroup**: conjugating by an element of `N` is an
+/-- *The inertia group contains the normal subgroup*: conjugating by an element of {lean}`N` is an
 inner twist, so it fixes the isomorphism class. -/
 theorem le_inertia (A : FDRep k N) : N ≤ inertia A :=
   fun n hn => mem_inertia_iff.2 ⟨A.conjNormalIso ⟨n, hn⟩⟩
 
 /-- Isomorphic representations have the same inertia group: the inertia group depends only on the
-isomorphism class of `A`, which — once `A` is irreducible — is a point of `Irr(N)`. -/
+isomorphism class of {lean}`A`, which — once {lean}`A` is irreducible — is a point of
+$`\operatorname{Irr}(N)`. -/
 theorem inertia_congr {A B : FDRep k N} (e : A ≅ B) : inertia A = inertia B :=
   congrArg (MulAction.stabilizer G) (congr_toSkeleton_of_iso e)
 
-/-- **Conjugating the representation conjugates the inertia group**: `I({}^g A) = g I(A) g⁻¹`.
+/-- *Conjugating the representation conjugates the inertia group*: $`I({}^g A) = g\, I(A)\, g^{-1}`.
 
-Equivalently the inertia groups along a `G`-orbit in `Irr(N)` are all conjugate, so they share an
-index; that index is the number of constituents in Clifford's theorem. -/
+Equivalently the inertia groups along a {lean}`G`-orbit in $`\operatorname{Irr}(N)` are all
+conjugate, so they share an index; that index is the number of constituents in Clifford's theorem.
+-/
 theorem inertia_conjNormalFDRep (g : G) (A : FDRep k N) :
     inertia (conjNormalFDRep g A) = MulAut.conj g • inertia A := by
   rw [inertia, ← smul_toSkeleton, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
@@ -128,20 +137,20 @@ section Field
 
 variable [Field k]
 
-/-- The character of `A` is invariant under conjugation by an element of its inertia group:
-`χ(g⁻¹xg) = χ(x)` for `g ∈ inertia A` and `x : N`.
+/-- The character of {lean}`A` is invariant under conjugation by an element of its inertia group:
+$`\chi(g^{-1}xg) = \chi(x)` for {lean}`g ∈ inertia A` and $`x : N`.
 
-This is the character shadow of `mem_inertia_iff`, and the form in which Clifford's theorem uses
-the inertia group. -/
+This is the character shadow of {name}`mem_inertia_iff`, and the form in which Clifford's theorem
+uses the inertia group. -/
 theorem char_conj_eq_of_mem_inertia {A : FDRep k N} {g : G} (hg : g ∈ inertia A) (x : N) :
     A.character ⟨g⁻¹ * (x : G) * g, hN.conj_mem' (x : G) x.property g⟩ = A.character x := by
   obtain ⟨e⟩ := mem_inertia_iff.1 hg
   rw [← char_conjNormalFDRep_mk, FDRep.char_iso e]
 
-/-- Membership in the inertia group, read on operators: `g ∈ inertia A` exactly when conjugation
-by `g` on `N` is implemented by an invertible operator `a` on `A`, that is,
-`a ∘ A.ρ n = A.ρ (g n g⁻¹) ∘ a` for all `n : N`.  Such an `a` is an isomorphism `{}^g A ≅ A` read
-on the common underlying space. -/
+/-- Membership in the inertia group, read on operators: {lean}`g ∈ inertia A` exactly when
+conjugation by {lean}`g` on {lean}`N` is implemented by an invertible operator $`a` on {lean}`A`,
+that is, $`a \circ \rho_A(n) = \rho_A(g n g^{-1}) \circ a` for all $`n : N`. Such an $`a` is an
+isomorphism $`{}^g A \cong A` read on the common underlying space. -/
 theorem mem_inertia_iff_exists_linearEquiv {A : FDRep k N} {g : G} :
     g ∈ inertia A ↔
       ∃ a : A ≃ₗ[k] A, ∀ n x, a (A.ρ n x) = A.ρ (MulAut.conjNormal g n) (a x) := by
@@ -166,11 +175,12 @@ theorem mem_inertia_iff_exists_linearEquiv {A : FDRep k N} {g : G} :
     -- two semiring structures on `k` block rewriting, so the instance of `ha` is closed directly.
     exact (ha _ x).trans (congrArg (fun m ↦ A.ρ m (a x)) hn)
 
-/-- **The inertia group is read off the character** when `N` is finite and `k` has characteristic
-zero: `g ∈ inertia A` exactly when `χ(g⁻¹xg) = χ(x)` for every `x : N`, where `χ` is the
-character of `A`. The forward direction is `TauCeti.char_conj_eq_of_mem_inertia`, valid over any
-field; the converse holds because the character of `{}^g A` is `x ↦ χ(g⁻¹xg)`
-(`TauCeti.char_conjNormalFDRep_mk`) and such representations are determined by their characters. -/
+/-- *The inertia group is read off the character* when {lean}`N` is finite and {lean}`k` has
+characteristic zero: {lean}`g ∈ inertia A` exactly when $`\chi(g^{-1}xg) = \chi(x)` for every
+$`x : N`, where $`\chi` is the character of {lean}`A`. The forward direction is
+{name}`TauCeti.char_conj_eq_of_mem_inertia`, valid over any field; the converse holds because the
+character of $`{}^g A` is $`x \mapsto \chi(g^{-1}xg)` ({name}`TauCeti.char_conjNormalFDRep_mk`) and
+such representations are determined by their characters. -/
 theorem mem_inertia_iff_forall_char_conj_eq [CharZero k] [Finite N] {A : FDRep k N} {g : G} :
     g ∈ inertia A ↔ ∀ x : N,
       A.character ⟨g⁻¹ * (x : G) * g, hN.conj_mem' (x : G) x.property g⟩ = A.character x := by
@@ -210,9 +220,9 @@ open CategoryTheory TauCeti
 
 variable {k G : Type*} [Field k] [Group G] {N : Subgroup G} [N.Normal]
 
-/-- **A nonzero intertwiner into a conjugate puts the conjugating element in the inertia group.**
-If `V` is irreducible and some intertwiner from `V` to `{}^g V` is nonzero, then Schur's lemma makes
-it an isomorphism, so `g ∈ inertia V`. -/
+/-- *A nonzero intertwiner into a conjugate puts the conjugating element in the inertia group.* If
+{lean}`V` is irreducible and some intertwiner from {lean}`V` to $`{}^g V` is nonzero, then Schur's
+lemma makes it an isomorphism, so {lean}`g ∈ inertia V`. -/
 theorem mem_inertia {V : FDRep k N} [Simple V] {g : G}
     (q : IntertwiningMap V.ρ (conjNormalFDRep g V).ρ) (hq : q ≠ 0) : g ∈ inertia V := by
   have := FDRep.isIrreducible_of_simple V
@@ -224,9 +234,10 @@ theorem mem_inertia {V : FDRep k N} [Simple V] {g : G}
     (_root_.Representation.IsIrreducible.nonempty_equiv_of_ne_zero q hq)
   exact mem_inertia_iff.mpr ⟨i.symm⟩
 
-/-- If an intertwiner `g : V → σ` followed by an intertwiner `p` from the conjugate of `σ` by `s⁻¹`
-back to `V` is nonzero, then the composite is a nonzero intertwiner `V → {}^{s⁻¹} V`, so `s⁻¹` lies
-in the inertia group `TauCeti.inertia V` of `V`. -/
+/-- If an intertwiner $`g : V \to \sigma` followed by an intertwiner {lean}`p` from the conjugate of
+{lean}`σ` by $`s^{-1}` back to {lean}`V` is nonzero, then the composite is a nonzero intertwiner
+$`V \to {}^{s^{-1}} V`, so $`s^{-1}` lies in the inertia group {lean}`TauCeti.inertia V` of
+{lean}`V`. -/
 theorem inv_mem_inertia_of_comp_ne_zero {V : FDRep k N} [Simple V] {W : Type*}
     [AddCommMonoid W] [Module k W] {σ : Representation k N W} {s : G}
     (p : IntertwiningMap (σ.comp (MulAut.conjNormal s⁻¹).toMonoidHom) V.ρ)

@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of finite-index induction
 
@@ -16,12 +18,12 @@ Scalar extension commutes with induction from a finite-index subgroup, over comm
 The comparison matches the two finite coset models coordinatewise. Its evaluation and naturality
 formulas allow it to be used in computations and to descend to Grothendieck groups.
 
-The construction uses `Representation.indVEquivPi` and Mathlib's `TensorProduct.piRight`.
-No flatness or finite generation of the representation is required.
+The construction uses {name}`Representation.indVEquivPi` and Mathlib's
+{name}`TensorProduct.piRight`. No flatness or finite generation of the representation is required.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.
 -/
 
 open TensorProduct
@@ -74,8 +76,8 @@ noncomputable def indBaseChangeEquiv (V : Rep.{max t u} R S) :
         indBaseChangeLinearEquiv_tmul (A := A) V]
       simp
 
-/-- In coset coordinates, the induction comparison sends `a ⊗ x` to the function
-whose coordinate at `q` is `a ⊗ x(q)`. -/
+/-- In coset coordinates, the induction comparison sends $`a \otimes x` to the function
+whose coordinate at {lean}`q` is $`a \otimes x(q)`. -/
 @[simp↓]
 theorem indBaseChangeEquiv_tmul (V : Rep.{max t u} R S) (a : A)
     (x : ind S.subtype V) (q : Quotient (QuotientGroup.rightRel S)) :

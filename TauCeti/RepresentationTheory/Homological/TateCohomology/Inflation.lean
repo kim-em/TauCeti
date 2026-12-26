@@ -6,14 +6,17 @@ Authors: Codex
 module
 
 public import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation in positive-degree Tate cohomology
 
-For a normal subgroup `S` of a finite group `G`, ordinary group cohomology has the canonical
+For a normal subgroup $`S` of a finite group $`G`, ordinary group cohomology has the canonical
 inflation map
 
-`H^n(G/S, M^S) ⟶ H^n(G, M)`.
+$`H^n(G/S, M^S) \longrightarrow H^n(G, M)`.
 
 In positive degrees, Mathlib identifies Tate cohomology naturally with ordinary group
 cohomology. This file transports ordinary inflation across that identification. The resulting
@@ -25,20 +28,20 @@ this naive inflation map.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.inflNatTrans`: positive-degree Tate inflation as a natural
+* {forward}`TauCeti.TateCohomology.inflNatTrans`: positive-degree Tate inflation as a natural
   transformation in the coefficients.
-* `TauCeti.TateCohomology.infl`: its value on a representation.
+* {forward}`TauCeti.TateCohomology.infl`: its value on a representation.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.infl_comp_isoGroupCohomology_hom`: comparison with ordinary
+* {forward}`TauCeti.TateCohomology.infl_comp_isoGroupCohomology_hom`: comparison with ordinary
   cohomological inflation.
-* `TauCeti.TateCohomology.map_comp_infl`: naturality in the coefficient representation.
+* {forward}`TauCeti.TateCohomology.map_comp_infl`: naturality in the coefficient representation.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -55,10 +58,10 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 variable (S : Subgroup G) [S.Normal]
 
-/-- **Inflation in positive-degree Tate cohomology.** For a normal subgroup `S ◁ G`, this is
-the natural transformation
+/-- *Inflation in positive-degree Tate cohomology.* For a normal subgroup
+{lean}`(S : Subgroup G).Normal`, this is the natural transformation
 
-`Ĥ^n(G/S, M^S) ⟶ Ĥ^n(G, M)`,
+$`\hat{H}^n(G/S, M^S) \longrightarrow \hat{H}^n(G, M)`,
 
 obtained by transporting ordinary cohomological inflation across Mathlib's natural comparison
 between positive-degree Tate cohomology and group cohomology. -/
@@ -76,7 +79,7 @@ def infl (M : Rep R G) (n : ℕ) [NeZero n] :
       tateCohomology M n :=
   (inflNatTrans S n).app M
 
-/-- Evaluating the natural transformation of positive-degree Tate inflation gives `infl`. -/
+/-- Evaluating the natural transformation of positive-degree Tate inflation gives {name}`infl`. -/
 @[simp]
 theorem inflNatTrans_app (M : Rep R G) (n : ℕ) [NeZero n] :
     (inflNatTrans S n).app M = infl S M n :=

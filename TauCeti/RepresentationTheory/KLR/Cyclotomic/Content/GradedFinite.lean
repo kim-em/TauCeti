@@ -8,11 +8,13 @@ module
 public import TauCeti.RepresentationTheory.KLR.Content.GradedFinite
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Grading
 
+set_option doc.verso true
+
 /-!
 # Finiteness of fixed-content cyclotomic homogeneous pieces
 
-Each homogeneous piece of `R^Λ(ν)` is the image of the corresponding piece of `R(ν)`, so it is
-finite over the coefficient ring whenever that piece is, in particular for homogeneous
+Each homogeneous piece of $`R^{\Lambda}(\nu)` is the image of the corresponding piece of $`R(\nu)`,
+so it is finite over the coefficient ring whenever that piece is, in particular for homogeneous
 parameters.
 -/
 

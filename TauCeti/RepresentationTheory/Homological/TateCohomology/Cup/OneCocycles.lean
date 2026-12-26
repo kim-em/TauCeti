@@ -8,22 +8,25 @@ module
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Cup
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting.GroupCohomology
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate cup product of two one-cocycles
 
-`TauCeti.TateCohomology.cup_fromGroupCohomology_H1π` computes the Tate product on
-representatives in bidegree `(1, 1)`. It identifies the dimension-shifting product with the
-inhomogeneous formula `(g, h) ↦ x(g) ⊗ g y(h)`, including for nontrivial actions.
+{forward}`TauCeti.TateCohomology.cup_fromGroupCohomology_H1π` computes the Tate product on
+representatives in bidegree $`(1, 1)`. It identifies the dimension-shifting product with the
+inhomogeneous formula $`(g, h) \mapsto x(g) \otimes g y(h)`, including for nontrivial actions.
 
-The first cocycle `x` becomes a coboundary in the coinduced module. Its primitive gives an
+The first cocycle $`x` becomes a coboundary in the coinduced module. Its primitive gives an
 invariant in the quotient, so the connecting-map rule for the first factor reduces the
 calculation to the degree-zero product. This uses the dimension-shifting construction of
-`TauCeti.TateCohomology.cup` and the cochain formula for `groupCohomology.δ₁_apply`.
+{name}`TauCeti.TateCohomology.cup` and the cochain formula for {name}`groupCohomology.δ₁_apply`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter V, §3 and Chapter VI, §5.
+* K. S. Brown, _Cohomology of Groups_, Chapter V, §3 and Chapter VI, §5.
 -/
 
 public noncomputable section

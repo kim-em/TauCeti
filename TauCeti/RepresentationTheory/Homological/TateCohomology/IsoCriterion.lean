@@ -10,48 +10,54 @@ public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.HomologySequence
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.TrivialityCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's isomorphism criterion for a morphism of representations
 
-Let `G` be a finite group and `f : A ⟶ B` a morphism of representations of `G`. Suppose that for
-every subgroup `S` of `G` of prime-power order the map induced by `f` on the Tate cohomology of
-`S` is surjective in degree `q - 1`, bijective in degree `q` and injective in degree `q + 1`.
-Then `f` induces isomorphisms `Ĥⁿ(S, A) ≃ Ĥⁿ(S, B)` in every integer degree `n`, for every
-subgroup `S` of `G` (`TauCeti.TateCohomology.map_res_bijective_of_forall_isPGroup`), and in
-particular for `G` itself (`TauCeti.TateCohomology.map_bijective_of_forall_isPGroup`).
+Let $`G` be a finite group and $`f : A \longrightarrow B` a morphism of representations of $`G`.
+Suppose that for every subgroup $`S` of $`G` of prime-power order the map induced by $`f` on the
+Tate cohomology of $`S` is surjective in degree $`q - 1`, bijective in degree $`q` and injective in
+degree $`q + 1`. Then $`f` induces isomorphisms $`\hat{H}^n(S, A) \simeq \hat{H}^n(S, B)` in every
+integer degree $`n`, for every subgroup $`S` of $`G`
+({forward}`TauCeti.TateCohomology.map_res_bijective_of_forall_isPGroup`), and in particular for $`G`
+itself ({forward}`TauCeti.TateCohomology.map_bijective_of_forall_isPGroup`).
 
-This is the heart of Tate's theorem in the form given by Artin and Tate (*Class Field Theory*,
+This is the heart of Tate's theorem in the form given by Artin and Tate (_Class Field Theory_,
 Preliminaries, §2, Theorem A): once the cohomology class is moved to degree zero by dimension
-shifting, their cup-product criterion is the case of this statement in which `f` is the morphism
-`ℤ ⟶ A`, `1 ↦ a`, attached to an invariant `a`. The proof is the standard one. Replace `f` by the
-monomorphism `A ⟶ B ⊞ Coind_⊥^G A` with components `f` and the coinduction unit; the second
-summand has no Tate cohomology on any subgroup, so this changes nothing on cohomology. The long
-exact sequence of the cokernel `C` then shows that the Tate cohomology of `C` vanishes in the
-two consecutive degrees `q - 1` and `q` on every subgroup of prime-power order, so `C` is
-cohomologically trivial by Tate's triviality criterion
-(`TauCeti.TateCohomology.isZero_of_forall_isPGroup`), and the long exact sequence gives the
+shifting, their cup-product criterion is the case of this statement in which $`f` is the morphism
+$`\mathbb{Z} \longrightarrow A`, $`1 \mapsto a`, attached to an invariant $`a`. The proof is the
+standard one. Replace $`f` by the monomorphism
+$`A \longrightarrow B \oplus \operatorname{Coind}_{\perp}^G A` with components $`f` and the
+coinduction unit; the second summand has no Tate cohomology on any subgroup, so this changes nothing
+on cohomology. The long exact sequence of the cokernel $`C` then shows that the Tate cohomology of
+$`C` vanishes in the two consecutive degrees $`q - 1` and $`q` on every subgroup of prime-power
+order, so $`C` is cohomologically trivial by Tate's triviality criterion
+({name}`TauCeti.TateCohomology.isZero_of_forall_isPGroup`), and the long exact sequence gives the
 conclusion in every degree.
 
 The other classical route to Tate's theorem, through the splitting module of a degree-two class
-(Serre, *Local Fields*, Chapter IX, §8; `ClassFieldTheory/Cohomology/SplittingModule.lean` in
-`kbuzzard/ClassFieldTheory`), is not taken here: the criterion below applies to any morphism and
-any triple of consecutive degrees, which is what the cup-product formulation of Tate's theorem
-consumes.
+(Serre, _Local Fields_, Chapter IX, §8;
+[ClassFieldTheory/Cohomology/SplittingModule.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/main/ClassFieldTheory/Cohomology/SplittingModule.lean)
+in [kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory)), is not taken here:
+the criterion below applies to any morphism and any triple of consecutive degrees, which is what the
+cup-product formulation of Tate's theorem consumes.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.map_res_bijective_of_forall_isPGroup`: the criterion, with the
-  conclusion on every subgroup of `G`.
-* `TauCeti.TateCohomology.map_bijective_of_forall_isPGroup`: the criterion, with the conclusion
-  on `G` itself.
+* {forward}`TauCeti.TateCohomology.map_res_bijective_of_forall_isPGroup`: the criterion, with the
+  conclusion on every subgroup of $`G`.
+* {forward}`TauCeti.TateCohomology.map_bijective_of_forall_isPGroup`: the criterion, with the
+  conclusion on $`G` itself.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Preliminaries, §2, Theorem A.
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter IV (Atiyah–Wall),
+* E. Artin and J. Tate, _Class Field Theory_, Preliminaries, §2, Theorem A.
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter IV (Atiyah–Wall),
   §10.
-* J.-P. Serre, *Local Fields*, Chapter IX, §8.
+* J.-P. Serre, _Local Fields_, Chapter IX, §8.
 -/
 
 public section
@@ -65,8 +71,9 @@ namespace TauCeti.TateCohomology
 variable {k G : Type u} [CommRing k] [Group G] {A B : Rep k G} (f : A ⟶ B)
 
 variable (A B) in
-/-- On the Tate cohomology of a finite subgroup, the projection `B ⊞ Coind_⊥^G A ⟶ B` is a
-bijection, because the second summand has no Tate cohomology there. -/
+/-- On the Tate cohomology of a finite subgroup, the projection
+$`B \oplus \operatorname{Coind}_{\perp}^G A \longrightarrow B` is a bijection, because the second
+summand has no Tate cohomology there. -/
 private theorem map_res_biprod_fst_bijective (S : Subgroup G) [Fintype S] (n : ℤ) :
     Function.Bijective ((tateCohomologyFunctor n).map
       ((resFunctor S.subtype).map (biprod.fst : B ⊞ coindBot k G A.V ⟶ B))) :=
@@ -75,8 +82,9 @@ private theorem map_res_biprod_fst_bijective (S : Subgroup G) [Fintype S] (n : �
   ConcreteCategory.bijective_of_isIso
     ((resFunctor S.subtype ⋙ tateCohomologyFunctor n).map (biprod.fst : B ⊞ coindBot k G A.V ⟶ B))
 
-/-- On the Tate cohomology of a finite subgroup, `f` is the morphism `A ⟶ B ⊞ Coind_⊥^G A`
-followed by the projection onto `B`. -/
+/-- On the Tate cohomology of a finite subgroup, {lean}`f` is the morphism
+$`A \longrightarrow B \oplus \operatorname{Coind}_{\perp}^G A` followed by the projection onto
+{lean}`B`. -/
 private theorem coe_map_res_eq (S : Subgroup G) [Fintype S] (n : ℤ) :
     ⇑((tateCohomologyFunctor n).map ((resFunctor S.subtype).map f)) =
       ⇑((tateCohomologyFunctor n).map ((resFunctor S.subtype).map
@@ -85,16 +93,16 @@ private theorem coe_map_res_eq (S : Subgroup G) [Fintype S] (n : ℤ) :
         (biprod.lift f (coindBotUnit A)))) := by
   rw [← ConcreteCategory.coe_comp, ← Functor.map_comp, ← Functor.map_comp, biprod.lift_fst]
 
-/-- `f` and the monomorphism `A ⟶ B ⊞ Coind_⊥^G A` are surjective in the same degrees on the Tate
-cohomology of a finite subgroup. -/
+/-- {lean}`f` and the monomorphism $`A \longrightarrow B \oplus \operatorname{Coind}_{\perp}^G A`
+are surjective in the same degrees on the Tate cohomology of a finite subgroup. -/
 private theorem map_res_lift_surjective_iff (S : Subgroup G) [Fintype S] (n : ℤ) :
     Function.Surjective ((tateCohomologyFunctor n).map ((resFunctor S.subtype).map
         (biprod.lift f (coindBotUnit A)))) ↔
       Function.Surjective ((tateCohomologyFunctor n).map ((resFunctor S.subtype).map f)) := by
   rw [coe_map_res_eq f S n, Function.Surjective.of_comp_iff' (map_res_biprod_fst_bijective A B S n)]
 
-/-- `f` and the monomorphism `A ⟶ B ⊞ Coind_⊥^G A` are injective in the same degrees on the Tate
-cohomology of a finite subgroup. -/
+/-- {lean}`f` and the monomorphism $`A \longrightarrow B \oplus \operatorname{Coind}_{\perp}^G A`
+are injective in the same degrees on the Tate cohomology of a finite subgroup. -/
 private theorem map_res_lift_injective_iff (S : Subgroup G) [Fintype S] (n : ℤ) :
     Function.Injective ((tateCohomologyFunctor n).map ((resFunctor S.subtype).map
         (biprod.lift f (coindBotUnit A)))) ↔
@@ -102,11 +110,12 @@ private theorem map_res_lift_injective_iff (S : Subgroup G) [Fintype S] (n : ℤ
   rw [coe_map_res_eq f S n,
     Function.Injective.of_comp_iff (map_res_biprod_fst_bijective A B S n).1]
 
-/-- **Tate's isomorphism criterion**, on every subgroup. Let `G` be a finite group and `f : A ⟶ B`
-a morphism of representations of `G`. If, for every subgroup `S` of `G` of prime-power order, the
-map induced by `f` on the Tate cohomology of `S` is surjective in degree `q - 1`, bijective in
-degree `q` and injective in degree `q + 1`, then it is bijective in every degree `n` for every
-subgroup `S` of `G`. -/
+/-- *Tate's isomorphism criterion*, on every subgroup. Let {lean}`G` be a finite group and
+$`f : A \longrightarrow B` a morphism of representations of {lean}`G`. If, for every subgroup
+{lean}`S` of {lean}`G` of prime-power order, the map induced by {lean}`f` on the Tate cohomology of
+{lean}`S` is surjective in degree $`q - 1`, bijective in degree {lean}`q` and injective in degree
+$`q + 1`, then it is bijective in every degree {lean}`n` for every subgroup {lean}`S` of {lean}`G`.
+-/
 theorem map_res_bijective_of_forall_isPGroup [Finite G] {q : ℤ}
     (hsurj : ∀ (p : ℕ) [Fact p.Prime] (S : Subgroup G) [Fintype S], IsPGroup p S →
       Function.Surjective ((tateCohomologyFunctor (q - 1)).map ((resFunctor S.subtype).map f)))
@@ -139,11 +148,11 @@ theorem map_res_bijective_of_forall_isPGroup [Finite G] {q : ℤ}
     ⟨map_f_injective_of_isZero_X₃ (hT S) (n - 1) n (sub_add_cancel n 1) (hC S (n - 1)),
       map_f_surjective_of_isZero_X₃ (hT S) n (hC S n)⟩
 
-/-- **Tate's isomorphism criterion.** Let `G` be a finite group and `f : A ⟶ B` a morphism of
-representations of `G`. If, for every subgroup `S` of `G` of prime-power order, the map induced by
-`f` on the Tate cohomology of `S` is surjective in degree `q - 1`, bijective in degree `q` and
-injective in degree `q + 1`, then `f` induces a bijection `Ĥⁿ(G, A) → Ĥⁿ(G, B)` in every
-degree `n`. -/
+/-- *Tate's isomorphism criterion.* Let {lean}`G` be a finite group and $`f : A \longrightarrow B` a
+morphism of representations of {lean}`G`. If, for every subgroup $`S` of {lean}`G` of prime-power
+order, the map induced by {lean}`f` on the Tate cohomology of $`S` is surjective in degree $`q - 1`,
+bijective in degree {lean}`q` and injective in degree $`q + 1`, then {lean}`f` induces a bijection
+$`\hat{H}^n(G, A) \to \hat{H}^n(G, B)` in every degree {lean}`n`. -/
 theorem map_bijective_of_forall_isPGroup [Fintype G] {q : ℤ}
     (hsurj : ∀ (p : ℕ) [Fact p.Prime] (S : Subgroup G) [Fintype S], IsPGroup p S →
       Function.Surjective ((tateCohomologyFunctor (q - 1)).map ((resFunctor S.subtype).map f)))

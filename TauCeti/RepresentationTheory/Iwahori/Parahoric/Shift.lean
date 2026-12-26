@@ -8,37 +8,46 @@ module
 public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Parahoric.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Parahoric.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shift operators between parahoric invariants of `GL_m(K)`
+# Shift operators between parahoric invariants of $`\operatorname{GL}_m(K)`
 
-Let `K` be a field with valuation subring `A` and maximal ideal `𝔪`, let `m` be a finite linear
-order, and let `ϖ : Kˣ` have the largest valuation below `1` (e.g. a uniformizer in the discrete
-case). For `a : m`, let `P'_a` be the parahoric subgroup of `GL_m(A)` in which index `a` is moved to
-the bottom of the order, and let `Q_a := TauCeti.parahoricSubgroupMinCol 𝔪 a`. For a representation
-`ρ` of `GL_m(K)`, the operator `ρ (GeneralLinearGroup.diagonal (Pi.mulSingle a ϖ⁻¹))` carries
-`P'_a`-fixed vectors to
-`Q_a`-fixed vectors. These are the shift operators consumed by the parahoric descent in
-`TauCeti.RepresentationTheory.Iwahori.Parahoric.Descent`.
+Let $`K` be a field with valuation subring $`A` and maximal ideal $`\mathfrak{m}`, let $`m` be a
+finite linear order, and let $`\varpi : K^x` have the largest valuation below $`1` (e.g. a
+uniformizer in the discrete case). For $`a : m`, let $`P'_a` be the parahoric subgroup of
+$`\operatorname{GL}_m(A)` in which index $`a` is moved to the bottom of the order, and let $`Q_a` :=
+{name}`TauCeti.parahoricSubgroupMinCol` applied to $`\mathfrak{m}` and $`a`. For a representation
+$`\rho` of $`\operatorname{GL}_m(K)`, let $`d_a` be {name}`Matrix.GeneralLinearGroup.diagonal`
+applied to {name}`Pi.mulSingle` $`a` $`\varpi^{-1}` (the diagonal matrix with $`\varpi^{-1}` at
+$`a` and $`1` elsewhere). The operator $`\rho(d_a)` carries $`P'_a`-fixed vectors to $`Q_a`-fixed
+vectors. These are the shift operators consumed by the parahoric descent in
+{module -checked}`TauCeti.RepresentationTheory.Iwahori.Parahoric.Descent`.
 
 ## Main results
 
-* `Representation.diagGL_mulSingle_inv_mem_invariants_parahoricSubgroupMinCol`: the shift operator
-  `ρ (GeneralLinearGroup.diagonal (Pi.mulSingle a ϖ⁻¹))` carries the vectors fixed by `P'_a` to
-  vectors fixed by `Q_a`.
+* {forward}`Representation.diagGL_mulSingle_inv_mem_invariants_parahoricSubgroupMinCol`: the shift
+  operator $`\rho(d_a)` carries the vectors fixed by
+  $`P'_a` to vectors fixed by $`Q_a`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406, Proposition 3.6.
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406, Proposition 3.6.
 
 ## Provenance
 
-Adapted from the shift-operator step of `New.IsExponent.eq_zero_of_eq_zero_on_spherical` in
-`src/Lib/LocalGL/Iwahori/SphericalExponents.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean, Copyright 2026 Anthropic, PBC), stated for an
-arbitrary representation over a commutative ring and an arbitrary valuation subring.
+Adapted from the shift-operator step of the source's lemma that an exponent vanishing on spherical
+vectors is zero in [src/Lib/LocalGL/Iwahori/SphericalExponents.lean][SphericalExponents] of the
+community Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis
+at commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean, Copyright 2026 Anthropic, PBC), stated for an arbitrary
+representation over a commutative ring and an arbitrary valuation subring.
+
+[SphericalExponents]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/LocalGL/Iwahori/SphericalExponents.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -51,11 +60,10 @@ namespace Representation
 
 variable [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- Let `ϖ` have the largest valuation below `1` in the valuation subring `A`. The shift operator
-`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle a ϖ⁻¹))` carries the vectors fixed by the parahoric
-subgroup `P'_a`, in
-which index `a` is moved to the bottom of the order, to vectors fixed by
-`Q_a = parahoricSubgroupMinCol 𝔪 a`. -/
+/-- Let {lean}`ϖ` have the largest valuation below $`1` in the valuation subring {lean}`A`. The
+shift operator {lean}`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle a ϖ⁻¹))` carries the vectors
+fixed by the parahoric subgroup $`P'_a`, in which index {lean}`a` is moved to the bottom of the
+order, to vectors fixed by $`Q_a = \operatorname{parahoricSubgroupMinCol}(\mathfrak{m}, a)`. -/
 theorem diagGL_mulSingle_inv_mem_invariants_parahoricSubgroupMinCol
     (ρ : Representation R (GL m K) V) {A : ValuationSubring K} (a : m) {ϖ : Kˣ}
     (hϖ : A.valuation (ϖ : K) < 1)

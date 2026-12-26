@@ -12,54 +12,65 @@ public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Adjunctio
 public import TauCeti.RepresentationTheory.Induction.Restriction
 public import Mathlib.RepresentationTheory.Character
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius reciprocity as a character identity
 
-For a finite-index subgroup `S` of a group `G`, the finite-dimensional induction adjunctions
+For a finite-index subgroup $`S` of a group $`G`, the finite-dimensional induction adjunctions
 identify the corresponding intertwining spaces. This file reads the dimension identities from
-`Induction.FiniteDimensional.Adjunction` as identities of character scalar products:
+{module}`TauCeti.RepresentationTheory.Induction.FiniteDimensional.Adjunction` as identities of
+character scalar products:
 
-`⟨Ind χ, ψ⟩_G = ⟨χ, Res ψ⟩_S`,
+$`\langle\operatorname{Ind} \chi, \psi\rangle_G = \langle\chi, \operatorname{Res} \psi\rangle_S`,
 
-together with the identity in the other direction `⟨Res ψ, χ⟩_S = ⟨ψ, Ind χ⟩_G`.
+together with the identity in the other direction
+$`\langle\operatorname{Res} \psi, \chi\rangle_S = \langle\psi, \operatorname{Ind} \chi\rangle_G`.
 
-The same identity holds for arbitrary class functions, with `Subgroup.indClassFun` in place of the
-induced character and `TauCeti.ClassFunction.comap` in place of restriction.  That version is
-proved here too, but by a double count over `G × G` rather than by the adjunction: no
+The same identity holds for arbitrary class functions, with {name}`Subgroup.indClassFun` in place of
+the induced character and {name}`TauCeti.ClassFunction.comap` in place of restriction. That version
+is proved here too, but by a double count over $`G \times G` rather than by the adjunction: no
 representation is involved, so it also covers class functions that are not characters.
 
 ## Main statements
 
-* `TauCeti.frobenius_reciprocity` and `TauCeti.frobenius_reciprocity_resFDRep`: the character form
-  in both directions, with all scalar products written out as explicit normalized sums.
-* `TauCeti.characterPairing_indFDRep`, `TauCeti.characterPairing_resFDRep`: the same two identities
-  phrased against `TauCeti.ClassFunction.characterPairing`.
-* `TauCeti.card_inv_mul_sum_character_indFDRep`: reciprocity against the trivial representation,
-  which says that induction does not change the (normalized) average of a character.
-* `FDRep.finrank_invariants_indFDRep`: induction does not change the dimension of invariants.
-* `TauCeti.frobenius_reciprocity_classFunction` and `TauCeti.characterPairing_ind`: the class
-  function form, `⟨Ind f, h⟩_G = ⟨f, Res h⟩_S`, for arbitrary class functions `f` on `S` and `h`
-  on `G`.  `TauCeti.frobenius_reciprocity` is its special case for two characters and follows
-  directly from the representation-theoretic reciprocity isomorphism.
+* {forward}`TauCeti.frobenius_reciprocity` and {forward}`TauCeti.frobenius_reciprocity_resFDRep`:
+  the character form in both directions, with all scalar products written out as explicit normalized
+  sums.
+* {forward}`TauCeti.characterPairing_indFDRep`, {forward}`TauCeti.characterPairing_resFDRep`: the
+  same two identities phrased against {name}`TauCeti.ClassFunction.characterPairing`.
+* {forward}`TauCeti.card_inv_mul_sum_character_indFDRep`: reciprocity against the trivial
+  representation, which says that induction does not change the (normalized) average of a character.
+* {forward}`FDRep.finrank_invariants_indFDRep`: induction does not change the dimension of
+  invariants.
+* {forward}`TauCeti.frobenius_reciprocity_classFunction` and
+  {forward}`TauCeti.characterPairing_ind`: the class function form,
+  $`\langle\operatorname{Ind} f, h\rangle_G = \langle f, \operatorname{Res} h\rangle_S`, for
+  arbitrary class functions $`f` on $`S` and $`h` on $`G`. {forward}`TauCeti.frobenius_reciprocity`
+  is its special case for two characters and follows directly from the representation-theoretic
+  reciprocity isomorphism.
 
 ## Implementation notes
 
-The character identities assume only a coefficient field and the invertibility of `Nat.card G`;
-no algebraic closure is needed, because each side is computed by
-`TauCeti.ClassFunction.characterPairing_ofFDRep_eq_finrank` rather than by orthogonality of
-irreducible characters.  Invertibility of `Nat.card S` is not a separate hypothesis: it follows
-from `Subgroup.card_mul_index`, via `TauCeti.isUnit_natCard_subgroup`.
-The class-function identities need only a semifield of coefficients and the same invertibility
+The character identities assume only a coefficient field and the invertibility of
+{forward_lean}`Nat.card G`; no algebraic closure is needed, because each side is computed by
+{name}`TauCeti.ClassFunction.characterPairing_ofFDRep_eq_finrank` rather than by orthogonality of
+irreducible characters. Invertibility of {forward_lean}`Nat.card S` is not a separate hypothesis: it
+follows from {name}`Subgroup.card_mul_index`, via {name}`TauCeti.isUnit_natCard_subgroup`. The
+class-function identities need only a semifield of coefficients and the same invertibility
 hypothesis.
 
-That pairing-to-dimension lemma computes `⟨χ_V, χ_W⟩` as `finrank k (W ⟶ V)`, exchanging the two
-arguments.  So the identity stated in the order `⟨Ind χ, ψ⟩ = ⟨χ, Res ψ⟩` is read off the *second*
-reciprocity, `FDRep.finrank_hom_resFDRep`. The identity in the order
-`⟨Res ψ, χ⟩ = ⟨ψ, Ind χ⟩` is then
-just that one with both sides flipped, by `TauCeti.ClassFunction.characterPairing_symm`, so it is
-derived rather than proved again from `FDRep.finrank_hom_indFDRep`. Neither direction needs a
-reindexing of the sums.
+That pairing-to-dimension lemma computes $`\langle\chi_V, \chi_W\rangle` as
+$`\operatorname{finrank}(k, W \longrightarrow V)`, exchanging the two arguments. So the identity
+stated in the order
+$`\langle\operatorname{Ind} \chi, \psi\rangle = \langle\chi, \operatorname{Res} \psi\rangle` is read
+off the _second_ reciprocity, {name}`FDRep.finrank_hom_resFDRep`. The identity in the order
+$`\langle\operatorname{Res} \psi, \chi\rangle = \langle\psi, \operatorname{Ind} \chi\rangle` is then
+just that one with both sides flipped, by {name}`TauCeti.ClassFunction.characterPairing_symm`, so it
+is derived rather than proved again from {name}`FDRep.finrank_hom_indFDRep`. Neither direction needs
+a reindexing of the sums.
 
 The dimension identities use the two adjunctions on finite-dimensional representations. These
 adjunctions lift the carriers to a universe containing both the field and the group, so the field
@@ -67,8 +78,8 @@ and group may lie in separate universes.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Chapter 7.2.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Lemma 5.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Chapter 7.2.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Lemma 5.2.
 -/
 
 public section
@@ -85,8 +96,8 @@ section HomSpaces
 
 variable {k : Type u} {G : Type v} [Field k] [Group G] {S : Subgroup G}
 
-/-- **Induction preserves the dimension of invariants.** The invariant subspace of
-`Ind_S^G A` has the same dimension as the invariant subspace of `A`. -/
+/-- *Induction preserves the dimension of invariants.* The invariant subspace of
+$`\operatorname{Ind}_S^G A` has the same dimension as the invariant subspace of {lean}`A`. -/
 theorem finrank_invariants_indFDRep [S.FiniteIndex] (A : FDRep k S) :
     Module.finrank k (Representation.invariants (indFDRep A).ρ) =
       Module.finrank k (Representation.invariants A.ρ) := by
@@ -110,14 +121,14 @@ section Characters
 variable {k : Type u} {G : Type v} [Field k] [Group G] {S : Subgroup G}
 
 open scoped Classical in
-/-- **Frobenius reciprocity as a character identity.**  The scalar product over `G` of an induced
-character with a character of `G` equals the scalar product over `S` of the original character with
-the restricted character.
+/-- *Frobenius reciprocity as a character identity.* The scalar product over {lean}`G` of an induced
+character with a character of {lean}`G` equals the scalar product over {lean}`S` of the original
+character with the restricted character.
 
 Both sides are written as explicit normalized sums, so the statement does not depend on the name of
-any particular pairing; `TauCeti.characterPairing_indFDRep` is the same identity phrased against
-`TauCeti.ClassFunction.characterPairing`.  The hypothesis `hG` is what makes the normalizing factors
-meaningful; it also supplies the invertibility of `Nat.card S`. -/
+any particular pairing; {forward}`TauCeti.characterPairing_indFDRep` is the same identity phrased
+against {name}`TauCeti.ClassFunction.characterPairing`. The hypothesis {lean}`hG` is what makes the
+normalizing factors meaningful; it also supplies the invertibility of {lean}`Nat.card S`. -/
 theorem frobenius_reciprocity [Fintype G] (hG : IsUnit (Nat.card G : k))
     (A : FDRep k S) (B : FDRep k G) :
     (Nat.card G : k)⁻¹ * ∑ g : G, (indFDRep A).character g * B.character g⁻¹ =
@@ -151,8 +162,8 @@ theorem characterPairing_indFDRep [Fintype G] (hG : IsUnit (Nat.card G : k))
 
 open scoped Classical in
 /-- The reciprocity in the other direction, phrased against
-`TauCeti.ClassFunction.characterPairing`.  The pairing is symmetric, so this is
-`characterPairing_indFDRep` with both sides flipped. -/
+{name}`TauCeti.ClassFunction.characterPairing`.  The pairing is symmetric, so this is
+{name}`characterPairing_indFDRep` with both sides flipped. -/
 theorem characterPairing_resFDRep [Fintype G] (hG : IsUnit (Nat.card G : k))
     (A : FDRep k S) (B : FDRep k G) :
     ClassFunction.characterPairing (ClassFunction.ofFDRep (Subgroup.resFDRep S B))
@@ -164,9 +175,10 @@ theorem characterPairing_resFDRep [Fintype G] (hG : IsUnit (Nat.card G : k))
   exact (characterPairing_indFDRep hG A B).symm
 
 open scoped Classical in
-/-- **Frobenius reciprocity in the other direction**: the scalar product over `S` of a restricted
-character with a character of `S` equals the scalar product over `G` of the original character with
-the induced character.  This is `characterPairing_resFDRep` with the pairing unfolded. -/
+/-- *Frobenius reciprocity in the other direction*: the scalar product over {lean}`S` of a
+restricted character with a character of {lean}`S` equals the scalar product over {lean}`G` of the
+original character with the induced character. This is {name}`characterPairing_resFDRep` with the
+pairing unfolded. -/
 theorem frobenius_reciprocity_resFDRep [Fintype G] (hG : IsUnit (Nat.card G : k))
     (A : FDRep k S) (B : FDRep k G) :
     (Nat.card S : k)⁻¹ * ∑ s : S, B.character (s : G) * A.character s⁻¹ =
@@ -177,9 +189,9 @@ theorem frobenius_reciprocity_resFDRep [Fintype G] (hG : IsUnit (Nat.card G : k)
 
 open scoped Classical in
 /-- Reciprocity against the trivial representation: the normalized average of an induced character
-over `G` is the normalized average of the original character over `S`.  Equivalently, by
-`FDRep.average_char_eq_finrank_invariants`, inducing does not change the dimension of the space of
-invariants. -/
+over {lean}`G` is the normalized average of the original character over {lean}`S`. Equivalently, by
+{name}`FDRep.average_char_eq_finrank_invariants`, inducing does not change the dimension of the
+space of invariants. -/
 theorem card_inv_mul_sum_character_indFDRep [Fintype G]
     (hG : IsUnit (Nat.card G : k)) (A : FDRep k S) :
     (Nat.card G : k)⁻¹ * ∑ g : G, (indFDRep A).character g =
@@ -193,8 +205,8 @@ section ClassFunctions
 
 variable {k : Type u} {G : Type v} [Group G] {S : Subgroup G}
 
-/-! Both steps of the double count are cleared-denominator identities, so they need only a
-semiring. The underlying group-sum formula `Subgroup.natCard_nsmul_indClassFun` needs only additive
+/-! Both steps of the double count are cleared-denominator identities, so they need only a semiring.
+The underlying group-sum formula {name}`Subgroup.natCard_nsmul_indClassFun` needs only additive
 coefficients. Only the normalized statements below divide and need a semifield. -/
 
 section Semiring
@@ -202,13 +214,13 @@ section Semiring
 variable [Semiring k]
 
 open scoped Classical in
-/-- **The inner sum of the double count.** For a fixed conjugating element `x`, pairing the
-conjugation summand `Function.indTerm` against a class function of `G` over all of `G` already gives
-the pairing over the subgroup, with no dependence on `x` left.
+/-- *The inner sum of the double count.* For a fixed conjugating element {lean}`x`, pairing the
+conjugation summand {name}`Function.indTerm` against a class function of {lean}`G` over all of
+{lean}`G` already gives the pairing over the subgroup, with no dependence on {lean}`x` left.
 
-Reindexing by `y ↦ x y x⁻¹` turns the summand into the plain membership case split, and the sum
-then collapses onto `S` because the case split vanishes off it. Only `h` need be a class function;
-`f` is arbitrary. -/
+Reindexing by $`y \mapsto x y x^{-1}` turns the summand into the plain membership case split, and
+the sum then collapses onto {lean}`S` because the case split vanishes off it. Only {lean}`h` need be
+a class function; {lean}`f` is arbitrary. -/
 private theorem sum_indTerm_mul_eq_sum_subtype [Fintype G] (f : S → k) {h : G → k}
     (hh : h ∈ ClassFunction k G) (x : G) :
     (∑ g : G, Function.indTerm f g x * h g⁻¹) = ∑ s : S, f s * h ((s : G)⁻¹) := by
@@ -234,10 +246,10 @@ private theorem sum_indTerm_mul_eq_sum_subtype [Fintype G] (f : S → k) {h : G 
             rw [dite_eq_right hy, zero_mul])
 
 open scoped Classical in
-/-- **The double count, in cleared-denominator form.** Summing the induced class function against a
-class function of `G` over the group, then unfolding the induction into a sum over conjugating
-elements and exchanging the two sums, replaces the outer sum by `|G|` copies of the pairing over
-`S`. -/
+/-- *The double count, in cleared-denominator form.* Summing the induced class function against a
+class function of {lean}`G` over the group, then unfolding the induction into a sum over conjugating
+elements and exchanging the two sums, replaces the outer sum by $`|G|` copies of the pairing over
+{lean}`S`. -/
 private theorem natCard_mul_sum_indClassFun_mul [Fintype G] {f : S → k}
     (hf : f ∈ ClassFunction k S) {h : G → k} (hh : h ∈ ClassFunction k G) :
     (Nat.card S : k) * ∑ g : G, Subgroup.indClassFun S f g * h g⁻¹
@@ -263,15 +275,15 @@ end Semiring
 variable [Semifield k]
 
 open scoped Classical in
-/-- **Frobenius reciprocity for class functions.**  The normalized pairing over `G` of an induced
-class function with a class function of `G` is the normalized pairing over `S` of the original
-class function with the restricted one.
+/-- *Frobenius reciprocity for class functions.* The normalized pairing over {lean}`G` of an induced
+class function with a class function of {lean}`G` is the normalized pairing over {lean}`S` of the
+original class function with the restricted one.
 
 Both sides are written as explicit normalized sums, so the statement does not depend on the name of
-any particular pairing; `TauCeti.characterPairing_ind` is the same identity phrased against
-`TauCeti.ClassFunction.characterPairing`.  Specialized to two characters this is
-`TauCeti.frobenius_reciprocity`, but no representation is involved here: the identity is a
-double count over `G × G` and holds for arbitrary class functions. -/
+any particular pairing; {forward}`TauCeti.characterPairing_ind` is the same identity phrased against
+{name}`TauCeti.ClassFunction.characterPairing`.  Specialized to two characters this is
+{name}`TauCeti.frobenius_reciprocity`, but no representation is involved here: the identity is a
+double count over $`G \times G` and holds for arbitrary class functions. -/
 theorem frobenius_reciprocity_classFunction [Fintype G] (hG : IsUnit (Nat.card G : k))
     (f : ClassFunction k S) (h : ClassFunction k G) :
     (Nat.card G : k)⁻¹ * ∑ g : G, Subgroup.indClassFun S f.val g * h.val g⁻¹ =
@@ -292,7 +304,7 @@ theorem frobenius_reciprocity_classFunction [Fintype G] (hG : IsUnit (Nat.card G
 
 open scoped Classical in
 /-- Frobenius reciprocity for class functions, phrased against the normalized pairing
-`TauCeti.ClassFunction.characterPairing`. -/
+{name}`TauCeti.ClassFunction.characterPairing`. -/
 theorem characterPairing_ind [Fintype G] (hG : IsUnit (Nat.card G : k))
     (f : ClassFunction k S) (h : ClassFunction k G) :
     ClassFunction.characterPairing (Subgroup.indClassFunction S f) h =

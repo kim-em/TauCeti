@@ -12,38 +12,48 @@ import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Basic lemmas for representations of `GL_m(K)` at pro-`p` Iwahori level
+# Basic lemmas for representations of $`\operatorname{GL}_m(K)` at pro-$`p` Iwahori level
 
-Let `K` be a field with valuation subring `A`, `m` a finite linear order, and
-`I₁ ⊆ GL_m(K)` the image of the pro-`p` Iwahori subgroup `TauCeti.iwahoriOne m A`.
+Let $`K` be a field with valuation subring $`A`, $`m` a finite linear order, and
+$`I_1 \subseteq \operatorname{GL}_m(K)` the image of the pro-$`p` Iwahori subgroup
+{name}`TauCeti.iwahoriOne` of $`m` and $`A`.
 
 ## Main results
 
-* `Representation.transvectionUnit_apply_permutationGL_inv_eq`: for an `I₁`-invariant vector `x`
-  and a permutation `σ : Equiv.Perm m`, `ρ (permutationGL σ⁻¹) x` is fixed by any transvection
-  `x_{ab}(r)` whose parameter satisfies `A.valuation r < 1`, or `A.valuation r ≤ 1` and
-  `σ a < σ b`.
-* `Representation.transvectionUnit_apply_permutationGL_mul_swap_inv_eq`: if in addition
-  `permutationGL (swap (σ i) (σ j))` scales `x`, then `ρ (permutationGL (σ * swap i j)⁻¹) x` is
-  fixed by any transvection `x_{ab}(r)` with `A.valuation r < 1`, or with `A.valuation r ≤ 1` and
-  `σ a < σ b` or `(σ * swap i j) a < (σ * swap i j) b`.
-* `Representation.apply_diagGL_mulSingle_neg_inv_mul_mulSingle_eq_of_sub_lt_one`:
-  `ρ (diag(-u⁻¹, u)) v` on `V^{I₁}` depends only on the residue class of `u ∈ Aˣ`.
-* `Representation.apply_permutationGL_addRight_inv_mul_diagGL_mem_invariants` and
-  `Representation.apply_permutationGL_addRight_inv_mul_diagGL_inv_mem_invariants`:
-  `ρ (permutationGL (Equiv.addRight a)⁻¹ * GeneralLinearGroup.diagonal s_a)` and its inverse
-  preserve `V^{I₁}`.
+* {forward}`Representation.transvectionUnit_apply_permutationGL_inv_eq`: for an $`I_1`-invariant
+  vector $`x` and a permutation $`\sigma` in {name}`Equiv.Perm` $`m`,
+  $`\rho(\operatorname{permutationGL}(\sigma^{-1}), x)` is fixed by any transvection $`x_{ab}(r)`
+  whose parameter satisfies $`\operatorname{valuation}_A(r) < 1`, or
+  $`\operatorname{valuation}_A(r) \le 1` and $`\sigma a < \sigma b`.
+* {forward}`Representation.transvectionUnit_apply_permutationGL_mul_swap_inv_eq`: if in addition
+  $`\operatorname{permutationGL}(\operatorname{swap}(\sigma(i), \sigma(j)))` scales $`x`, then
+  $`\rho(\operatorname{permutationGL}((\sigma \cdot \operatorname{swap}(i, j))^{-1}), x)` is fixed
+  by any transvection $`x_{ab}(r)` with $`\operatorname{valuation}_A(r) < 1`, or with
+  $`\operatorname{valuation}_A(r) \le 1` and $`\sigma a < \sigma b` or
+  $`(\sigma \cdot \operatorname{swap}(i, j))(a) < (\sigma \cdot \operatorname{swap}(i, j))(b)`.
+* {forward}`Representation.apply_diagGL_mulSingle_neg_inv_mul_mulSingle_eq_of_sub_lt_one`:
+  $`\rho(\operatorname{diag}(-u^{-1}, u), v)` on $`V^{I_1}` depends only on the residue class of
+  $`u \in A^x`.
+* {forward}`Representation.apply_permutationGL_addRight_inv_mul_diagGL_mem_invariants` and
+  {forward}`Representation.apply_permutationGL_addRight_inv_mul_diagGL_inv_mem_invariants`:
+  $`\rho(\operatorname{permutationGL}(\operatorname{addRight}(a)^{-1}) \cdot \operatorname{diag}(s_a))`
+  and its inverse preserve $`V^{I_1}`.
 
 ## References
 
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995).
-* Adapted from `src/Lib/LocalGL/Iwahori/QuadraticRelation.lean`
-  (`New.transvectionGL_apply_permGL_inv`) and `src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-  (`New.transvectionGL_apply_permGL_swap_inv_eq`) in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/QuadraticRelation.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean)
+  ([New.transvectionGL\_apply\_permGL\_inv](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean#L126)) and
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's swap variant of that lemma) in grh-lean (https://github.com/lsernau/grh-lean, Apache
+  2.0, Copyright 2026 Anthropic PBC).
 -/
 
 public section
@@ -55,9 +65,10 @@ namespace Representation
 variable {R K V m : Type*} [CommRing R] [Field K] [AddCommGroup V] [Module R V]
   [Fintype m] [LinearOrder m]
 
-/-- If `x` is fixed by the pro-`p` Iwahori subgroup `I₁` for a valuation subring `A`, then
-`ρ (permutationGL σ⁻¹) x` is fixed by every transvection `x_{ab}(r)` with `A.valuation r < 1`, or
-with `A.valuation r ≤ 1` and `σ a < σ b`. -/
+/-- If {lean}`x` is fixed by the pro-$`p` Iwahori subgroup $`I_1` for a valuation subring {lean}`A`,
+then $`\rho(\operatorname{permutationGL}(\sigma^{-1}), x)` is fixed by every transvection
+$`x_{ab}(r)` with {lean}`A.valuation r < 1`, or with {lean}`A.valuation r ≤ 1` and
+{lean}`σ a < σ b`. -/
 theorem transvectionUnit_apply_permutationGL_inv_eq (ρ : Representation R (GL m K) V)
     {A : ValuationSubring K} {x : V} (hx : x ∈ invariants (ρ.comp
       ((TauCeti.iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))).subtype))
@@ -70,10 +81,13 @@ theorem transvectionUnit_apply_permutationGL_inv_eq (ρ : Representation R (GL m
   rw [← mul_apply_eq_comp, ← map_mul, TauCeti.transvectionUnit_mul_permutationGL_inv, map_mul,
     mul_apply_eq_comp, hfix]
 
-/-- If `x ∈ V^{I₁}` and `permutationGL (swap (σ i) (σ j))` scales `x` by `c`, then
-`ρ (permutationGL (σ * swap i j)⁻¹) x` is fixed by every transvection `x_{ab}(r)` (`r ∈ K`) with
-`A.valuation r < 1`, or with `A.valuation r ≤ 1` and `σ a < σ b` or
-`(σ * swap i j) a < (σ * swap i j) b`. -/
+/-- If $`x \in V^{I_1}` and
+$`\operatorname{permutationGL}(\operatorname{swap}(\sigma(i), \sigma(j)))` scales {lean}`x` by
+{lean}`c`, then
+$`\rho(\operatorname{permutationGL}((\sigma \cdot \operatorname{swap}(i, j))^{-1}), x)` is fixed by
+every transvection $`x_{ab}(r)` ($`r \in K`) with {lean}`A.valuation r < 1`, or with
+{lean}`A.valuation r ≤ 1` and {lean}`σ a < σ b` or
+$`(\sigma \cdot \operatorname{swap}(i, j))(a) < (\sigma \cdot \operatorname{swap}(i, j))(b)`. -/
 theorem transvectionUnit_apply_permutationGL_mul_swap_inv_eq (ρ : Representation R (GL m K) V)
     {A : ValuationSubring K} {x : V} (hx : x ∈ invariants (ρ.comp
       ((TauCeti.iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))).subtype))
@@ -90,9 +104,8 @@ theorem transvectionUnit_apply_permutationGL_mul_swap_inv_eq (ρ : Representatio
       transvectionUnit_apply_permutationGL_inv_eq ρ hx hab (Or.inr ⟨hle, h₁⟩)]
   · exact transvectionUnit_apply_permutationGL_inv_eq ρ hx hab (Or.inr ⟨hle, h₂⟩)
 
-/-- The operator `ρ (GeneralLinearGroup.diagonal (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u))` on
-`V^{I₁}` depends only
-on the residue class of `u ∈ Aˣ`. -/
+/-- The operator {lean}`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u))`
+on $`V^{I_1}` depends only on the residue class of $`u \in A^x`. -/
 theorem apply_diagGL_mulSingle_neg_inv_mul_mulSingle_eq_of_sub_lt_one
     (ρ : Representation R (GL m K) V) {A : ValuationSubring K} {a b : m} {v : V}
     (hv : v ∈ invariants (ρ.comp
@@ -142,8 +155,8 @@ theorem apply_diagGL_mulSingle_neg_inv_mul_mulSingle_eq_of_sub_lt_one
     _ = ρ (d u') v := by rw [map_mul, mul_apply_eq_comp, hfix]
 
 /-- The shift-diagonal normaliser
-`n_a = permutationGL (Equiv.addRight a)⁻¹ * GeneralLinearGroup.diagonal s_a`
-preserves `V^{I₁}`. -/
+$`n_a = \operatorname{permutationGL}(\operatorname{addRight}(a)^{-1}) \cdot \operatorname{diag}(s_a)`
+preserves $`V^{I_1}`. -/
 theorem apply_permutationGL_addRight_inv_mul_diagGL_mem_invariants {N : ℕ} [NeZero N]
     (ρ : Representation R (GL (Fin N) K) V) {A : ValuationSubring K}
     {ϖ : Kˣ} (hϖ : A.valuation (ϖ : K) < 1)
@@ -166,7 +179,9 @@ theorem apply_permutationGL_addRight_inv_mul_diagGL_mem_invariants {N : ℕ} [Ne
   exact invariants_comp_subtype_antitone hle hmem
 
 /-- The inverse of the shift-diagonal normaliser
-`n_a = permutationGL (Equiv.addRight a)⁻¹ * GeneralLinearGroup.diagonal s_a` preserves `V^{I₁}`. -/
+$`n_a = \operatorname{permutationGL}(\operatorname{addRight}(a)^{-1}) \cdot \operatorname{diag}(s_a)`
+preserves $`V^{I_1}`.
+-/
 theorem apply_permutationGL_addRight_inv_mul_diagGL_inv_mem_invariants {N : ℕ} [NeZero N]
     (ρ : Representation R (GL (Fin N) K) V) {A : ValuationSubring K}
     {ϖ : Kˣ} (hϖ : A.valuation (ϖ : K) < 1)

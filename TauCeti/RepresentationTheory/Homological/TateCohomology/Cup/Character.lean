@@ -11,56 +11,72 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting.GroupHomology
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting.LowDegree
 import TauCeti.RepresentationTheory.Coinduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The low-degree Tate pairing with a character class
 
-For a finite group `G` of order `n`, the cup product pairs its additive abelianization,
-identified with `Ĥ⁻²(G, ℤ)` (`TauCeti.TateCohomology.HNegTwoAddEquivAbelianization`), with the
-connecting class `δχ ∈ Ĥ²(G, ℤ)` of a character `χ : Gᵃᵇ → ℚ/ℤ`, landing in
-`Ĥ⁰(G, ℤ) = ℤ/nℤ`. This file computes the pairing: for `σ ∈ Gᵃᵇ`, the product `σ ∪ δχ` is the
-class of `-k`, for any integer `k` with `k / n ≡ χ(σ) (mod 1)`
-(`TauCeti.TateCohomology.map_leftUnitor_cup_characterConnectingClass`). In other words, the
-pairing `Gᵃᵇ × Hom(Gᵃᵇ, ℚ/ℤ) → (1/n)ℤ/ℤ` that it induces is `(σ, χ) ↦ -χ(σ)`.
+For a finite group $`G` of order $`n`, the cup product pairs its additive abelianization, identified
+with $`\hat{H}^{-2}(G, \mathbb{Z})` ({name}`TauCeti.TateCohomology.HNegTwoAddEquivAbelianization`),
+with the connecting class $`\delta\chi \in \hat{H}^2(G, \mathbb{Z})` of a character
+$`\chi : G^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}`, landing in
+$`\hat{H}^0(G, \mathbb{Z}) = \mathbb{Z}/n\mathbb{Z}`. This file computes the pairing: for
+$`\sigma \in G^{\mathrm{ab}}`, the product $`\sigma \cup \delta\chi` is the class of $`-k`, for any
+integer $`k` with $`k / n \equiv \chi(\sigma) \pmod 1`
+({forward}`TauCeti.TateCohomology.map_leftUnitor_cup_characterConnectingClass`). In other words, the
+pairing
+$`G^{\mathrm{ab}} \times \operatorname{Hom}(G^{\mathrm{ab}}, \mathbb{Q}/\mathbb{Z}) \to (1/n)\mathbb{Z}/\mathbb{Z}`
+that it induces is $`(\sigma, \chi) \mapsto -\chi(\sigma)`.
 
 The computation has three steps.
 
-* For `x ∈ Ĥ⁻²(G, ℤ)`, the class `x ∪ δχ` is the Tate connecting map of the sequence
-  `0 → ℤ → ℚ → ℚ/ℤ → 0`, tensored on the left with `ℤ`, applied to the degree `(-2, 1)` product
-  `x ∪ χ` with the degree-one class of `χ`. The sign is positive because `x` has even degree
-  (`TauCeti.TateCohomology.cup_characterConnectingClass_eq_tateδ`).
-* The degree `(-2, 1)` product is evaluation of the character up to sign: `σ ∪ χ` is the class in
-  `Ĥ⁻¹(G, ℤ ⊗ ℚ/ℤ)` of `1 ⊗ (-χ(σ))` (`TauCeti.TateCohomology.cup_character_eq_HNegOneπ`). The
-  product is defined by shifting `χ` to the invariant `g ↦ χ(g)` of the first upward dimension
-  shift of `ℚ/ℤ` (`TauCeti.TateCohomology.characterDimensionShift`), so `σ ∪ χ` is the connecting
-  map of the upward shifting sequence applied to the image of `σ`. Through first homology, the
-  class of `σ = g` is the cycle `[g] ⊗ (1 ⊗ (h ↦ χ(h)))`, whose boundary, computed with the
-  homological differential `[g] ⊗ m ↦ g⁻¹ • m - m`, is the constant function `h ↦ -χ(g)`. This is
-  where the sign comes from.
-* The connecting map `Ĥ⁻¹(G, ℤ ⊗ ℚ/ℤ) → Ĥ⁰(G, ℤ ⊗ ℤ)` lifts `1 ⊗ (-χ(σ)) = 1 ⊗ (-k/n)` to
-  `ℤ ⊗ ℚ` and takes its norm, which is `1 ⊗ (-k)`.
+* For $`x \in \hat{H}^{-2}(G, \mathbb{Z})`, the class $`x \cup \delta\chi` is the Tate connecting
+  map of the sequence $`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`, tensored
+  on the left with $`\mathbb{Z}`, applied to the degree $`(-2, 1)` product $`x \cup \chi` with the
+  degree-one class of $`\chi`. The sign is positive because $`x` has even degree
+  ({forward}`TauCeti.TateCohomology.cup_characterConnectingClass_eq_tateδ`).
+* The degree $`(-2, 1)` product is evaluation of the character up to sign: $`\sigma \cup \chi` is
+  the class in $`\hat{H}^{-1}(G, \mathbb{Z} \otimes \mathbb{Q}/\mathbb{Z})` of
+  $`1 \otimes (-\chi(\sigma))` ({forward}`TauCeti.TateCohomology.cup_character_eq_HNegOneπ`). The
+  product is defined by shifting $`\chi` to the invariant $`g \mapsto \chi(g)` of the first upward
+  dimension shift of $`\mathbb{Q}/\mathbb{Z}`
+  ({name}`TauCeti.TateCohomology.characterDimensionShift`), so $`\sigma \cup \chi` is the connecting
+  map of the upward shifting sequence applied to the image of $`\sigma`. Through first homology, the
+  class of $`\sigma = g` is the cycle $`[g] \otimes (1 \otimes (h \mapsto \chi(h)))`, whose
+  boundary, computed with the homological differential $`[g] \otimes m \mapsto g^{-1} \cdot m - m`,
+  is the constant function $`h \mapsto -\chi(g)`. This is where the sign comes from.
+* The connecting map
+  $`\hat{H}^{-1}(G, \mathbb{Z} \otimes \mathbb{Q}/\mathbb{Z}) \to \hat{H}^0(G, \mathbb{Z} \otimes \mathbb{Z})`
+  lifts $`1 \otimes (-\chi(\sigma)) = 1 \otimes (-k/n)` to $`\mathbb{Z} \otimes \mathbb{Q}` and
+  takes its norm, which is $`1 \otimes (-k)`.
 
 This is the low-degree normalization through which a character detects the Artin map of a class
 formation. Its Nakayama isomorphism is induced by cup product with the fundamental class in degree
-`-2`, and Artin reciprocity is the inverse of that isomorphism.
+$`-2`, and Artin reciprocity is the inverse of that isomorphism.
 
 ## Main results
 
-* `TauCeti.TateCohomology.cup_characterConnectingClass_eq_tateδ`: `x ∪ δχ` is the tensored
-  connecting map applied to the degree `(-2, 1)` product `x ∪ χ`.
-* `TauCeti.TateCohomology.cup_character_eq_HNegOneπ`: for `σ ∈ Gᵃᵇ`, the degree `(-2, 1)` product
-  `σ ∪ χ` is the class of `1 ⊗ (-χ(σ))` in `Ĥ⁻¹(G, ℤ ⊗ ℚ/ℤ)`.
-* `TauCeti.TateCohomology.map_leftUnitor_cup_characterConnectingClass`: for `σ ∈ Gᵃᵇ`, the
-  product `σ ∪ δχ ∈ Ĥ⁰(G, ℤ)` is `-k` times the class of `1` whenever `k / |G| ≡ χ(σ) (mod 1)`.
-* `TauCeti.TateCohomology.toRatAddCircle_map_leftUnitor_cup_characterConnectingClass`: under
-  the canonical embedding `Ĥ⁰(G, ℤ) = ℤ/|G|ℤ → ℚ/ℤ`, this product is `-χ(σ)`.
+* {forward}`TauCeti.TateCohomology.cup_characterConnectingClass_eq_tateδ`: $`x \cup \delta\chi` is
+  the tensored connecting map applied to the degree $`(-2, 1)` product $`x \cup \chi`.
+* {forward}`TauCeti.TateCohomology.cup_character_eq_HNegOneπ`: for $`\sigma \in G^{\mathrm{ab}}`,
+  the degree $`(-2, 1)` product $`\sigma \cup \chi` is the class of $`1 \otimes (-\chi(\sigma))` in
+  $`\hat{H}^{-1}(G, \mathbb{Z} \otimes \mathbb{Q}/\mathbb{Z})`.
+* {forward}`TauCeti.TateCohomology.map_leftUnitor_cup_characterConnectingClass`: for
+  $`\sigma \in G^{\mathrm{ab}}`, the product $`\sigma \cup \delta\chi \in \hat{H}^0(G, \mathbb{Z})`
+  is $`-k` times the class of $`1` whenever $`k / |G| \equiv \chi(\sigma) \pmod 1`.
+* {forward}`TauCeti.TateCohomology.toRatAddCircle_map_leftUnitor_cup_characterConnectingClass`:
+  under the canonical embedding
+  $`\hat{H}^0(G, \mathbb{Z}) = \mathbb{Z}/|G|\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}`, this product is
+  $`-\chi(\sigma)`.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter IV (Atiyah–Wall),
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter IV (Atiyah–Wall),
   §7.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §3.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §3.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public noncomputable section
@@ -71,8 +87,8 @@ namespace TauCeti.TateCohomology
 
 variable (G : Type) [Group G] [Fintype G]
 
-/-- Cup product with the connecting class `δχ` is the connecting map of the tensored
-sequence applied to the degree `(-2, 1)` cup product with the character class. The sign is positive
+/-- Cup product with the connecting class $`\delta\chi` is the connecting map of the tensored
+sequence applied to the degree $`(-2, 1)` cup product with the character class. The sign is positive
 because the left degree is even. -/
 theorem cup_characterConnectingClass_eq_tateδ
     (x : tateCohomology (Rep.trivial ℤ G ℤ) (-2))
@@ -98,8 +114,9 @@ theorem cup_characterConnectingClass_eq_tateδ
   norm_num at h ⊢
   exact h
 
-/-- For `σ ∈ Gᵃᵇ`, the elementary tensor `1 ⊗ χ(σ)` of the trivial representation
-`ℤ ⊗ ℚ/ℤ` has norm zero, because `|G| • σ = 0`. -/
+/-- For $`\sigma \in G^{\mathrm{ab}}`, the elementary tensor $`1 \otimes \chi(\sigma)` of the
+trivial representation $`\mathbb{Z} \otimes \mathbb{Q}/\mathbb{Z}` has norm zero, because
+$`|G| \cdot \sigma = 0`. -/
 private theorem one_tmul_mem_ker_norm (σ : Additive (Group.Abelianization G))
     (χ : Additive (Group.Abelianization G) →+ AddCircle (1 : ℚ)) :
     ((1 : ℤ) ⊗ₜ[ℤ] χ σ : (Rep.trivial ℤ G ℤ ⊗ (Rep.ratAddCircleShortComplex G).X₃).V) ∈
@@ -171,9 +188,12 @@ private theorem δ₀_character
     rw [← TensorProduct.tmul_sub]
     exact congrArg _ (coindBot_ρ_inv_sub_character G g χ).symm
 
-/-- **The degree `(-2, 1)` cup product with a character is evaluation, up to sign.** For
-`σ ∈ Gᵃᵇ = Ĥ⁻²(G, ℤ)` and a character `χ : Gᵃᵇ → ℚ/ℤ`, read as a class in `Ĥ¹(G, ℚ/ℤ)`, the
-product `σ ∪ χ` is the class of the norm-zero element `1 ⊗ (-χ(σ))` in `Ĥ⁻¹(G, ℤ ⊗ ℚ/ℤ)`. -/
+/-- *The degree $`(-2, 1)` cup product with a character is evaluation, up to sign.* For
+$`\sigma \in G^{\mathrm{ab}} = \hat{H}^{-2}(G, \mathbb{Z})` and a character
+$`\chi : G^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}`, read as a class in
+$`\hat{H}^1(G, \mathbb{Q}/\mathbb{Z})`, the product $`\sigma \cup \chi` is the class of the
+norm-zero element $`1 \otimes (-\chi(\sigma))` in
+$`\hat{H}^{-1}(G, \mathbb{Z} \otimes \mathbb{Q}/\mathbb{Z})`. -/
 theorem cup_character_eq_HNegOneπ (σ : Additive (Group.Abelianization G))
     (χ : Additive (Group.Abelianization G) →+ AddCircle (1 : ℚ)) :
     cup (Rep.trivial ℤ G ℤ) (Rep.ratAddCircleShortComplex G).X₃ (-2) 1 (-1) (by omega)
@@ -213,9 +233,11 @@ theorem cup_character_eq_HNegOneπ (σ : Additive (Group.Abelianization G))
   rw [H1π_comp_map_apply]
   exact δ₀_character G hS g χ
 
-/-- **The Tate pairing of `Gᵃᵇ` with a character class.** For `σ ∈ Gᵃᵇ = Ĥ⁻²(G, ℤ)`, a character
-`χ : Gᵃᵇ → ℚ/ℤ` and an integer `k` with `k / |G| ≡ χ(σ) (mod 1)`, the cup product `σ ∪ δχ`,
-read in `Ĥ⁰(G, ℤ)` through the left unitor, is `-k` times the class of `1`. -/
+/-- *The Tate pairing of $`G^{\mathrm{ab}}` with a character class.* For
+$`\sigma \in G^{\mathrm{ab}} = \hat{H}^{-2}(G, \mathbb{Z})`, a character
+$`\chi : G^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}` and an integer {lean}`k` with
+$`k / |G| \equiv \chi(\sigma) \pmod 1`, the cup product $`\sigma \cup \delta\chi`, read in
+$`\hat{H}^0(G, \mathbb{Z})` through the left unitor, is $`-k` times the class of $`1`. -/
 theorem map_leftUnitor_cup_characterConnectingClass (σ : Additive (Group.Abelianization G))
     (χ : Additive (Group.Abelianization G) →+ AddCircle (1 : ℚ)) (k : ℤ)
     (hk : (((k : ℚ) / Nat.card G : ℚ) : AddCircle (1 : ℚ)) = χ σ) :
@@ -253,8 +275,10 @@ theorem map_leftUnitor_cup_characterConnectingClass (σ : Additive (Group.Abelia
       Finset.card_univ]
     rw [← TensorProduct.tmul_smul, nsmul_eq_mul, mul_neg, mul_div_cancel₀ _ hcard]
 
-/-- Under the canonical embedding `Ĥ⁰(G, ℤ) = ℤ/|G|ℤ → ℚ/ℤ`, the Tate pairing of
-`σ ∈ Gᵃᵇ` with the connecting class of a character `χ` is the negative evaluation `-χ(σ)`. -/
+/-- Under the canonical embedding
+$`\hat{H}^0(G, \mathbb{Z}) = \mathbb{Z}/|G|\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}`, the Tate pairing
+of $`\sigma \in G^{\mathrm{ab}}` with the connecting class of a character {lean}`χ` is the negative
+evaluation $`-\chi(\sigma)`. -/
 @[simp]
 theorem toRatAddCircle_map_leftUnitor_cup_characterConnectingClass
     (σ : Additive (Group.Abelianization G))

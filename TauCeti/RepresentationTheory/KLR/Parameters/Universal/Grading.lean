@@ -8,18 +8,21 @@ module
 public import TauCeti.RepresentationTheory.KLR.Parameters.Universal.Filtered
 public import TauCeti.RepresentationTheory.KLR.UniversalCoefficients.Grading
 public import TauCeti.RepresentationTheory.KLR.Parameters.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal parameters over the graded coefficient ring
 
 The universal filtered parameters are homogeneous over the missing-degree grading of their
-coefficient ring. The leading units have degree zero, while a retained coefficient of `u^p v^q`
-has degree `2(dᵢ(-aᵢⱼ) - dᵢ p - dⱼ q)`. Coefficients outside the filtered bound vanish, so they
+coefficient ring. The leading units have degree zero, while a retained coefficient of $`u^p v^q` has
+degree $`2(d_i(-a_{ij}) - d_i p - d_j q)`. Coefficients outside the filtered bound vanish, so they
 belong even to the negative-degree pieces prescribed by this formula.
 
-The theorem `TauCeti.KLR.Parameters.isHomogeneousOver_universalFiltered` supplies the coefficient
-condition for the total grading of quiver Hecke algebras over a graded base, without requiring
-the parameters to be homogeneous over a ring concentrated in degree zero.
+The theorem {forward}`TauCeti.KLR.Parameters.isHomogeneousOver_universalFiltered` supplies the
+coefficient condition for the total grading of quiver Hecke algebras over a graded base, without
+requiring the parameters to be homogeneous over a ring concentrated in degree zero.
 
 ## References
 

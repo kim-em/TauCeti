@@ -10,56 +10,59 @@ public import TauCeti.RepresentationTheory.Dual
 public import TauCeti.RepresentationTheory.ExteriorPower
 public import TauCeti.RepresentationTheory.InvariantForm
 public import TauCeti.RepresentationTheory.SymmetricPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms and the invariants of the two squares
 
-A functional on the symmetric square `Sym²V` becomes a symmetric bilinear form on `V`, and a
-functional on the exterior square `⋀²V` an alternating one
-(`TauCeti.BilinForm.ofSymmetricSquareDual` and `TauCeti.BilinForm.ofExteriorSquareDual`).  This
-file shows that, for a representation `ρ` of a group `G`, these assignments carry the invariant
-functionals on each square exactly onto the invariant symmetric, respectively alternating, forms,
-over any commutative ring and with no finiteness assumption.  Over a field in which `|G|` is
-invertible, a representation and its dual have equally many invariants
-(`TauCeti.Representation.finrank_invariants_dual`), so the invariant symmetric, respectively
-alternating, forms have the `finrank` of the invariants of the symmetric, respectively exterior,
-square: the same dimension when finite-dimensional, and `0` on both sides, by convention,
-otherwise.
+A functional on the symmetric square $`\operatorname{Sym}^2V` becomes a symmetric bilinear form on
+$`V`, and a functional on the exterior square $`\bigwedge^2 V` an alternating one
+({name}`TauCeti.BilinForm.ofSymmetricSquareDual` and
+{name}`TauCeti.BilinForm.ofExteriorSquareDual`). This file shows that, for a representation $`\rho`
+of a group $`G`, these assignments carry the invariant functionals on each square exactly onto the
+invariant symmetric, respectively alternating, forms, over any commutative ring and with no
+finiteness assumption. Over a field in which $`|G|` is invertible, a representation and its dual
+have equally many invariants ({name}`TauCeti.Representation.finrank_invariants_dual`), so the
+invariant symmetric, respectively alternating, forms have the {name}`Module.finrank` of the
+invariants of the symmetric, respectively exterior, square: the same dimension when
+finite-dimensional, and $`0` on both sides, by convention, otherwise.
 
 Nothing here uses characters or the Frobenius-Schur indicator;
-`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Trichotomy` combines these counts with
-the character formula for the indicator.
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Trichotomy` combines
+these counts with the character formula for the indicator.
 
 ## Main results
 
-* `Representation.map_ofSymmetricSquareDual_eq_symmetricInvariantForms` and
-  `Representation.map_ofExteriorSquareDual_eq_alternatingInvariantForms`: **every invariant
+* {forward}`Representation.map_ofSymmetricSquareDual_eq_symmetricInvariantForms` and
+  {forward}`Representation.map_ofExteriorSquareDual_eq_alternatingInvariantForms`: *every invariant
   symmetric, respectively alternating, form comes from an invariant functional on the corresponding
-  square**, and every invariant functional gives one.
-* `Representation.finrank_symmetricInvariantForms` and
-  `Representation.finrank_alternatingInvariantForms`: over a field in which `|G|` is invertible,
-  the invariant symmetric, respectively alternating, forms have the same `finrank` as the
-  invariants of the symmetric, respectively exterior, square.
-* `Representation.finrank_invariantForms`: **the invariant forms are as many as the invariants of
-  the two squares together**, for a finite-dimensional `V` over a field in which `|G|` is
-  invertible, in every characteristic.
+  square*, and every invariant functional gives one.
+* {forward}`Representation.finrank_symmetricInvariantForms` and
+  {forward}`Representation.finrank_alternatingInvariantForms`: over a field in which $`|G|` is
+  invertible, the invariant symmetric, respectively alternating, forms have the same
+  {name}`Module.finrank` as the invariants of the symmetric, respectively exterior, square.
+* {forward}`Representation.finrank_invariantForms`: *the invariant forms are as many as the
+  invariants of the two squares together*, for a finite-dimensional $`V` over a field in which
+  $`|G|` is invertible, in every characteristic.
 
-The last count combines the two square counts with the count of the invariant forms by the
-invariant symmetric and alternating forms together, in
-`TauCeti/RepresentationTheory/InvariantForm.lean`, which holds in every characteristic not dividing
-`|G|`, including characteristic two, where the two kinds of form overlap.
+The last count combines the two square counts with the count of the invariant forms by the invariant
+symmetric and alternating forms together, in {module}`TauCeti.RepresentationTheory.InvariantForm`,
+which holds in every characteristic not dividing $`|G|`, including characteristic two, where the two
+kinds of form overlap.
 
 ## Implementation notes
 
 Symmetric and alternating forms lift to functionals via
-`LinearMap.BilinForm.IsSymm.exists_ofSymmetricSquareDual_eq` and
-`LinearMap.BilinForm.IsAlt.exists_ofExteriorSquareDual_eq`, and the injectivity lemmas
-`TauCeti.BilinForm.ofSymmetricSquareDual_injective` and
-`TauCeti.BilinForm.ofExteriorSquareDual_injective` give `G`-invariance of those functionals.
+{name}`LinearMap.BilinForm.IsSymm.exists_ofSymmetricSquareDual_eq` and
+{name}`LinearMap.BilinForm.IsAlt.exists_ofExteriorSquareDual_eq`, and the injectivity lemmas
+{name}`TauCeti.BilinForm.ofSymmetricSquareDual_injective` and
+{name}`TauCeti.BilinForm.ofExteriorSquareDual_injective` give $`G`-invariance of those functionals.
 
-The results about the symmetric square take the ring in `Type`: Mathlib's symmetric power
-`Sym[k]^2 V` indexes its tensor factors by `Fin 2`, in the universe of `k`.  The results about the
-exterior square allow a ring in any universe.
+The results about the symmetric square take the ring in {lean}`Type`: Mathlib's symmetric power
+$`\operatorname{Sym}[k]^2 V` indexes its tensor factors by {lean}`Fin 2`, in the universe of $`k`.
+The results about the exterior square allow a ring in any universe.
 -/
 
 public section
@@ -88,7 +91,7 @@ theorem ofSymmetricSquareDual_mem_symmetricInvariantForms (ρ : Representation k
   rw [← hvec, ← ρ.symmetricPower_apply_tprod 2 g ![x, y],
     apply_of_mem_invariants_dual hψ g]
 
-/-- Over any commutative ring, `TauCeti.BilinForm.ofSymmetricSquareDual` maps the invariant
+/-- Over any commutative ring, {name}`TauCeti.BilinForm.ofSymmetricSquareDual` maps the invariant
 functionals on the symmetric square onto the invariant symmetric forms. -/
 theorem map_ofSymmetricSquareDual_eq_symmetricInvariantForms (ρ : Representation k G V) :
     Submodule.map (TauCeti.BilinForm.ofSymmetricSquareDual (k := k) (V := V))
@@ -125,7 +128,7 @@ theorem ofExteriorSquareDual_mem_alternatingInvariantForms (ρ : Representation 
   rw [← hvec, ← ρ.exteriorPower_apply_ιMulti 2 g ![x, y],
     apply_of_mem_invariants_dual hψ g]
 
-/-- Over any commutative ring, `TauCeti.BilinForm.ofExteriorSquareDual` maps the invariant
+/-- Over any commutative ring, {name}`TauCeti.BilinForm.ofExteriorSquareDual` maps the invariant
 functionals on the exterior square onto the invariant alternating forms. -/
 theorem map_ofExteriorSquareDual_eq_alternatingInvariantForms (ρ : Representation k G V) :
     Submodule.map (TauCeti.BilinForm.ofExteriorSquareDual (k := k) (V := V))
@@ -152,9 +155,10 @@ section SymmetricCount
 variable {k : Type} {G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   [Invertible (Nat.card G : k)]
 
-/-- **The invariant symmetric forms and the invariants of the symmetric square have the same
-`finrank`**, whenever `|G|` is invertible in the field `k`.  They have the same dimension when
-finite-dimensional, and both `finrank`s are `0`, by convention, when infinite-dimensional. -/
+/-- *The invariant symmetric forms and the invariants of the symmetric square have the same
+{name}`finrank`*, whenever $`|G|` is invertible in the field {lean}`k`. They have the same dimension
+when finite-dimensional, and both {name}`finrank`s are $`0`, by convention, when
+infinite-dimensional. -/
 theorem finrank_symmetricInvariantForms (ρ : Representation k G V) :
     finrank k (symmetricInvariantForms ρ) = finrank k (ρ.symmetricPower 2).invariants := by
   rw [← map_ofSymmetricSquareDual_eq_symmetricInvariantForms ρ,
@@ -169,9 +173,10 @@ section AlternatingCount
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   [Invertible (Nat.card G : k)]
 
-/-- **The invariant alternating forms and the invariants of the exterior square have the same
-`finrank`**, whenever `|G|` is invertible in the field `k`.  They have the same dimension when
-finite-dimensional, and both `finrank`s are `0`, by convention, when infinite-dimensional. -/
+/-- *The invariant alternating forms and the invariants of the exterior square have the same
+{name}`finrank`*, whenever $`|G|` is invertible in the field {lean}`k`. They have the same dimension
+when finite-dimensional, and both {name}`finrank`s are $`0`, by convention, when
+infinite-dimensional. -/
 theorem finrank_alternatingInvariantForms (ρ : Representation k G V) :
     finrank k (alternatingInvariantForms ρ) = finrank k (ρ.exteriorPower 2).invariants := by
   rw [← map_ofExteriorSquareDual_eq_alternatingInvariantForms ρ,
@@ -186,10 +191,10 @@ section InvariantFormsCount
 variable {k : Type} {G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   [FiniteDimensional k V] [Invertible (Nat.card G : k)]
 
-/-- **The invariant forms are as many as the invariants of the two squares together**, for a
-finite-dimensional `V` over a field in which `|G|` is invertible, in every characteristic.  The
-invariant symmetric and alternating forms together are as many as the invariant forms, by
-`Representation.finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible`
+/-- *The invariant forms are as many as the invariants of the two squares together*, for a
+finite-dimensional {lean}`V` over a field in which $`|G|` is invertible, in every characteristic.
+The invariant symmetric and alternating forms together are as many as the invariant forms, by
+{name}`Representation.finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible`
 and they are as many as the invariants of the symmetric, respectively exterior, square. -/
 theorem finrank_invariantForms (ρ : Representation k G V) :
     finrank k (invariantForms ρ) =

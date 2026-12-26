@@ -8,20 +8,24 @@ module
 public import TauCeti.RepresentationTheory.KLR.Parameters.Homogeneous
 public import TauCeti.RepresentationTheory.KLR.Parameters.Rescale
 public import TauCeti.RingTheory.MvPolynomial.DividedDifference
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial in the quiver Hecke braid relation
 
-`TauCeti.KLR.Parameters.braidPolynomial i j` is the polynomial
-`(Q i j (u',v) - Q i j (u,v))/(u' - u)` in the three independent variables `u,u',v`.
-It is defined without division, over every commutative ring. To use it on three adjacent
-strands, substitute `u = y_r`, `u' = y_(r+2)`, and `v = y_(r+1)`.
-The construction does not require `Q` to be homogeneous. For homogeneous parameters,
-`IsHomogeneous.braidPolynomial` gives the weighted degree of the defect.
+{forward}`TauCeti.KLR.Parameters.braidPolynomial` applied to $`i` and $`j` is the polynomial
+$`(Q(i, j)(u',v) - Q(i, j)(u,v))/(u' - u)` in the three independent variables $`u,u',v`. It is
+defined without division, over every commutative ring. To use it on three adjacent strands,
+substitute $`u = y_r`, $`u' = y_{r+2}`, and $`v = y_{r+1}`. The construction does not require $`Q`
+to be homogeneous. For homogeneous parameters,
+{forward (full := TauCeti.KLR.Parameters.IsHomogeneous.braidPolynomial)}`IsHomogeneous.braidPolynomial`
+gives the weighted degree of the defect.
 
-The polynomial vanishes for equal or disconnected colours. If the Cartan entry is `-1`,
-it is the leading scalar `t i j`. In particular this gives braid defects `1` and `-1` for
-the oriented type `A₂` parameters `Q i j = u-v`, `Q j i = v-u`.
+The polynomial vanishes for equal or disconnected colours. If the Cartan entry is $`-1`,
+it is the leading scalar $`t(i, j)`. In particular this gives braid defects $`1` and $`-1` for
+the oriented type $`A_2` parameters $`Q(i, j) = u - v`, $`Q(j, i) = v - u`.
 
 Rescaling dot and crossing coordinates gives the corresponding braid-relation identity.
 The braid polynomial acquires the additional inverse dot scale of the outside colour,
@@ -29,7 +33,7 @@ since its denominator uses a difference of two dots of that colour.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
 -/
 
 public section
@@ -41,7 +45,7 @@ open _root_.MvPolynomial
 variable {I k k' : Type*} [CommRing k] [CommRing k']
   {A : SymmetrizableDatum I} (P : Parameters A k)
 
-/-- The divided difference of `Q i j` entering the braid defect, in variables `u,u',v`. -/
+/-- The divided difference of {lean}`P.Q i j` entering the braid defect, in variables $`u,u',v`. -/
 noncomputable def braidPolynomial (i j : I) : MvPolynomial (Fin 3) k :=
   firstDividedDifference (P.Q i j)
 
@@ -92,7 +96,7 @@ theorem braidPolynomial_of_cartan_ne_zero {i j : I} (h : i ≠ j)
   simp [braidPolynomial, Q_of_cartan_ne_zero P h hne, ← monomial_add_single,
     C_mul_X_pow_eq_monomial, firstDividedDifference_monomial]
 
-/-- When `a i j = -1`, the braid polynomial is the first leading unit. -/
+/-- When $`a(i, j) = -1`, the braid polynomial is the first leading unit. -/
 @[simp]
 theorem braidPolynomial_of_cartan_eq_neg_one {i j : I} (hij : A.cartan i j = -1) :
     P.braidPolynomial i j = C (P.t i j (by rintro rfl; simp at hij) : k) := by
@@ -113,7 +117,7 @@ theorem braidPolynomial_map (f : k →+* k') (i j : I) :
   simp [braidPolynomial]
 
 /-- The braid polynomial in inverse dot coordinates. Its extra inverse dot scale comes
-from dividing by a difference of two variables of colour `i`. -/
+from dividing by a difference of two variables of colour {lean}`i`. -/
 theorem braidPolynomial_rescale (μ : I → kˣ) (κ : ∀ i j : I, i ≠ j → kˣ)
     {i j : I} (h : i ≠ j) :
     (P.rescale μ κ).braidPolynomial i j =
@@ -138,8 +142,8 @@ theorem mvPolynomialRescale_braidPolynomial_rescale (μ : I → kˣ) (κ : ∀ i
   fin_cases r <;> simp
 
 /-- For homogeneous parameters and connected colours the braid defect has degree
-`2dᵢ(-aᵢⱼ - 1)`. For equal or disconnected colours it vanishes.
-Variables `u,u',v` have dot degrees `2dᵢ,2dᵢ,2dⱼ`, respectively. -/
+$`2d_i(-a_{ij} - 1)`. For equal or disconnected colours it vanishes.
+Variables $`u,u',v` have dot degrees $`2d_i,2d_i,2d_j`, respectively. -/
 theorem IsHomogeneous.braidPolynomial {P : Parameters A k} (hP : P.IsHomogeneous) (i j : I) :
     (P.braidPolynomial i j).IsWeightedHomogeneous
       ![2 * A.symmetrizer i, 2 * A.symmetrizer i, 2 * A.symmetrizer j]
@@ -158,8 +162,8 @@ theorem IsHomogeneous.braidPolynomial {P : Parameters A k} (hP : P.IsHomogeneous
   exact hQ.firstDividedDifference
 
 /-- The braid polynomial of the homogeneous part of the parameters is the component of the
-braid polynomial in its homogeneous degree `2dᵢ(-aᵢⱼ - 1)`, for variable degrees
-`2dᵢ,2dᵢ,2dⱼ`. No filteredness is needed. -/
+braid polynomial in its homogeneous degree $`2d_i(-a_{ij} - 1)`, for variable degrees
+$`2d_i,2d_i,2d_j`. No filteredness is needed. -/
 theorem braidPolynomial_homogeneousPart (i j : I) :
     P.homogeneousPart.braidPolynomial i j =
       weightedHomogeneousComponent

@@ -7,22 +7,28 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Basic
 public import TauCeti.RepresentationTheory.KLR.Rescale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the generators of a cyclotomic quiver Hecke algebra
 
-Let `P' = P.rescale μ κ` be the parameters obtained from `P` by dot scales `μ` and crossing
-scales `κ`. The rescaling isomorphism `TauCeti.KLR.QuiverHeckeAlgebra.rescaleAlgEquiv` sends
-`y₁ ^ Λ(i₁) * e(i)` to the unit multiple `μ(i₁) ^ Λ(i₁) • y₁ ^ Λ(i₁) * e(i)`, so it matches the
-cyclotomic ideals of every weight `Λ`. It therefore induces the isomorphism of cyclotomic
-quotients `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.rescaleAlgEquiv`,
-`R^Λ(P') ≃ₐ[k] R^Λ(P)`, over every commutative ring and for all parameters.
+Let $`P'` $`=` {name}`TauCeti.KLR.Parameters.rescale` applied to $`P`, $`\mu` and $`\kappa` be the
+parameters obtained from $`P` by dot scales $`\mu` and crossing scales $`\kappa`. The rescaling
+isomorphism {name}`TauCeti.KLR.QuiverHeckeAlgebra.rescaleAlgEquiv` sends
+$`y_1^{\Lambda}(i_1) \cdot e(i)` to the unit multiple
+$`\mu(i_1)^{\Lambda}(i_1) \cdot y_1^{\Lambda}(i_1) \cdot e(i)`, so it matches the cyclotomic ideals
+of every weight $`\Lambda`. It therefore induces the isomorphism of cyclotomic quotients
+{forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.rescaleAlgEquiv`,
+$`R^{\Lambda}(P') \simeq_{k\text{-alg}} R^{\Lambda}(P)` (an isomorphism of $`k`-algebras), over
+every commutative ring and for all parameters.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for the cyclotomic quotients.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the rescaling.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the rescaling.
 -/
 
 public section
@@ -46,8 +52,9 @@ private theorem rescale_cyclotomic (hP : P.rescale μ κ = P') (r : Fin n) (hr :
   rw [← map_pow, ← map_mul, AlgHom.comp_apply, rescaleAlgHom_y_pow_mul_e,
     map_smul, map_mul, map_pow, mkAlgHom_y_pow_mul_mkAlgHom_e r hr, smul_zero]
 
-/-- The isomorphism of cyclotomic quotients `R^Λ(P') ≃ₐ[k] R^Λ(P)` induced by the rescaling
-isomorphism `QuiverHeckeAlgebra.rescaleAlgEquiv` for `P' = P.rescale μ κ`. -/
+/-- The isomorphism of cyclotomic quotients $`R^{\Lambda}(P') \simeq_{k\text{-alg}} R^{\Lambda}(P)`
+(an isomorphism of $`k`-algebras) induced by the rescaling isomorphism
+{name}`QuiverHeckeAlgebra.rescaleAlgEquiv` for {lean}`P' = P.rescale μ κ`. -/
 def rescaleAlgEquiv (hP : P.rescale μ κ = P') :
     CyclotomicQuiverHeckeAlgebra P' n Λ ≃ₐ[k] CyclotomicQuiverHeckeAlgebra P n Λ :=
   AlgEquiv.ofAlgHom (lift (mkAlgHom.comp (rescaleAlgHom μ κ hP)) (rescale_cyclotomic hP))

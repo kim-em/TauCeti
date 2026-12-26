@@ -8,50 +8,59 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Modules
 public import TauCeti.RepresentationTheory.KLR.Concatenation.Spanning
 import TauCeti.Data.List.TakeDrop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the cyclotomic induction resolution
 
-On `n + 1` strands, let `K₁` and `K₀` be the partial cyclotomic quotients with the cyclotomic
-relations imposed on the last `n` strands and on the first `n` strands respectively. Right
-multiplication by `a^Λ(y₁) ψ₁ ψ₂ ⋯ ψₙ`, where `a^Λ(y₁) = ∑ᵢ y₁ ^ Λ(i₁) e(i)` is the sum of the
-cyclotomic generators, descends to a left module map `K₁ → K₀`. The crossing word carries the
-first strand to the last one, so it intertwines the right actions of the cyclotomic algebra
-`R^Λₙ` on the two blocks, and it intertwines right multiplication by the first-strand algebra on
-`K₁` with right multiplication by the last-strand algebra on `K₀`. Neither statement holds
-exactly in the quiver Hecke algebra: the dot–crossing and braid relations produce correction
-terms. Each correction carries the cyclotomic factor on a strand of the initial block, so it lies
-in the relations of `K₀`.
+On $`n + 1` strands, let $`K_1` and $`K_0` be the partial cyclotomic quotients with the cyclotomic
+relations imposed on the last $`n` strands and on the first $`n` strands respectively. Right
+multiplication by $`a^{\Lambda}(y_1) \psi_1 \psi_2 \cdots \psi_n`, where
+$`a^{\Lambda}(y_1) = \sum_i y_1^{\Lambda(i_1)} e(i)` is the sum of the cyclotomic generators,
+descends to a left module map $`K_1 \to K_0`. The crossing word carries the first strand to the last
+one, so it intertwines the right actions of the cyclotomic algebra $`R^{\Lambda}_n` on the two
+blocks, and it intertwines right multiplication by the first-strand algebra on $`K_1` with right
+multiplication by the last-strand algebra on $`K_0`. Neither statement holds exactly in the quiver
+Hecke algebra: the dot–crossing and braid relations produce correction terms. Each correction
+carries the cyclotomic factor on a strand of the initial block, so it lies in the relations of
+$`K_0`.
 
-The cokernel of this differential is the cyclotomic quotient `R^Λₙ₊₁`: the image of the
-differential is the kernel of the projection `K₀ → R^Λₙ₊₁`. The proof writes an element of
-`Rₙ₊₁` as a sum of shuffle crossings times the image of `Rₙ ⊗ R₁`. The cyclotomic factor commutes
-with every shuffle except the one moving the last strand to the front, whose crossing word is
-`ψ₁ ⋯ ψₙ`.
+The cokernel of this differential is the cyclotomic quotient $`R^{\Lambda}_{n+1}`: the image of the
+differential is the kernel of the projection $`K_0 \to R^{\Lambda}_{n+1}`. The proof writes an
+element of $`R_{n+1}` as a sum of shuffle crossings times the image of $`R_n \otimes R_1`. The
+cyclotomic factor commutes with every shuffle except the one moving the last strand to the front,
+whose crossing word is $`\psi_1 \cdots \psi_n`.
 
 Everything holds over every commutative coefficient ring and for all parameters. The fixed-content
-summands of these modules and maps are Kang–Kashiwara's presentation `K₁ → K₀ → F → 0` of the
-cyclotomic induction module.
+summands of these modules and maps are Kang–Kashiwara's presentation $`K_1 \to K_0 \to F \to 0` of
+the cyclotomic induction module.
 
 ## Main results
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.crossingPrefix`: the prefixes `ψ₁ ⋯ ψᵣ` of the crossing word.
-* `TauCeti.KLR.QuiverHeckeAlgebra.blockMap_shift_mul_sub_mul_blockMap_mem`: the element
-  `a^Λ(y₁) ψ₁ ⋯ ψₙ` intertwines the two placements of `Rₙ` modulo the initial-block relations.
-* `TauCeti.KLR.QuiverHeckeAlgebra.exists_cyclotomicFactor_mul_eq_add`: modulo the initial-block
-  relations, `a^Λ(y₁) b` is `a^Λ(y₁) ψ₁ ⋯ ψₙ` times an element of the image of `Rₙ ⊗ R₁`.
-* `TauCeti.KLR.BlockCyclotomicModule.resolutionDifferential`: the differential `K₁ → K₀`.
-* `TauCeti.KLR.BlockCyclotomicModule.resolutionDifferential_op_smul`: it is linear for the right
-  actions of `R^Λₙ`.
-* `TauCeti.KLR.BlockCyclotomicModule.resolutionDifferential_disjointBlockRight`: it intertwines
-  right multiplication by `R₁` on the first strand of `K₁` and on the last strand of `K₀`.
-* `TauCeti.KLR.BlockCyclotomicModule.range_resolutionDifferential`: its image is the kernel of
-  the projection `K₀ → R^Λₙ₊₁`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.crossingPrefix`: the prefixes $`\psi_1 \cdots \psi_r` of
+  the crossing word.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.blockMap_shift_mul_sub_mul_blockMap_mem`: the element
+  $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n` intertwines the two placements of $`R_n` modulo the
+  initial-block relations.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.exists_cyclotomicFactor_mul_eq_add`: modulo the
+  initial-block relations, $`a^{\Lambda}(y_1) b` is $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n` times
+  an element of the image of $`R_n \otimes R_1`.
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.resolutionDifferential`: the differential
+  $`K_1 \to K_0`.
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.resolutionDifferential_op_smul`: it is linear for the
+  right actions of $`R^{\Lambda}_n`.
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.resolutionDifferential_disjointBlockRight`: it
+  intertwines right multiplication by $`R_1` on the first strand of $`K_1` and on the last strand of
+  $`K_0`.
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.range_resolutionDifferential`: its image is the kernel
+  of the projection $`K_0 \to R^{\Lambda}_{n+1}`.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
-  Khovanov–Lauda–Rouquier algebras*, §4.3: the presenting modules (4.11) and the map `P`
+  Khovanov–Lauda–Rouquier algebras*, §4.3: the presenting modules (4.11) and the map $`P`
   between them.
 -/
 
@@ -71,8 +80,8 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
 section Word
 
 variable (P n) in
-/-- The crossing word `ψ₁ ψ₂ ⋯ ψₙ` on `n + 1` strands. Reading products from top to bottom, it
-carries the strand at the first position to the last position. -/
+/-- The crossing word $`\psi_1 \psi_2 \cdots \psi_n` on $`n + 1` strands. Reading products from top
+to bottom, it carries the strand at the first position to the last position. -/
 def resolutionCrossingWord : QuiverHeckeAlgebra P (n + 1) :=
   ((List.finRange (n + 1 - 1)).map psi).prod
 
@@ -87,8 +96,8 @@ variable (P) in
 theorem resolutionCrossingWord_zero : resolutionCrossingWord P 0 = 1 := by
   simp [resolutionCrossingWord_def]
 
-/-- The product `ψ₁ ⋯ ψᵣ` of the first `r` crossings on `n + 1` strands: the first `r` letters
-of the crossing word. -/
+/-- The product $`\psi_1 \cdots \psi_r` of the first {lean}`r` crossings on $`n + 1` strands: the
+first {lean}`r` letters of the crossing word. -/
 def crossingPrefix (P : Parameters A k) (n r : ℕ) : QuiverHeckeAlgebra P (n + 1) :=
   (((List.finRange (n + 1 - 1)).take r).map psi).prod
 
@@ -102,7 +111,7 @@ theorem crossingPrefix_of_le (r : ℕ) (hr : n ≤ r) :
     crossingPrefix P n r = resolutionCrossingWord P n := by
   rw [crossingPrefix, resolutionCrossingWord, List.take_of_length_le (by simp; omega)]
 
-/-- The crossing word after its first `r` letters, `ψᵣ₊₁ ⋯ ψₙ`. -/
+/-- The crossing word after its first {lean}`r` letters, $`\psi_{r+1} \cdots \psi_n`. -/
 private def tailWord (P : Parameters A k) (n r : ℕ) : QuiverHeckeAlgebra P (n + 1) :=
   (((List.finRange (n + 1 - 1)).drop r).map psi).prod
 
@@ -423,7 +432,7 @@ end Relations
 
 section Intertwining
 
-/-- Intertwining by `X` modulo the initial-block relations is closed under products, so it is
+/-- Intertwining by {lean}`X` modulo the initial-block relations is closed under products, so it is
 enough to check it on the generators. -/
 private theorem mul_sub_mul_mem_of_generators {l : ℕ}
     (f g : QuiverHeckeAlgebra P l →ₐ[k] QuiverHeckeAlgebra P (n + 1))
@@ -459,9 +468,9 @@ private theorem mul_sub_mul_mem_of_generators {l : ℕ}
     exact add_mem (Submodule.smul_mem _ _ hb) (hg _ ha b)
 
 variable (P Λ n) in
-/-- **The crossing word intertwines the two block placements.** Modulo the relations imposed
-on the initial block, right multiplication by `a^Λ(y₁) ψ₁ ⋯ ψₙ` turns the placement of `Rₙ` on
-the last `n` strands into its placement on the first `n` strands. -/
+/-- *The crossing word intertwines the two block placements.* Modulo the relations imposed on the
+initial block, right multiplication by $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n` turns the placement
+of $`R_n` on the last {lean}`n` strands into its placement on the first {lean}`n` strands. -/
 theorem blockMap_shift_mul_sub_mul_blockMap_mem (z : QuiverHeckeAlgebra P n) :
     blockMap P 1 n (n + 1) (by omega) z *
         (cyclotomicFactor P Λ n * resolutionCrossingWord P n) -
@@ -494,9 +503,9 @@ theorem blockMap_shift_mul_sub_mul_blockMap_mem (z : QuiverHeckeAlgebra P n) :
     exact cyclotomicFactor_mul_braid_mem r (by omega)
 
 variable (P Λ n) in
-/-- **The crossing word moves the first strand to the last.** Modulo the relations imposed on
-the initial block, right multiplication by `a^Λ(y₁) ψ₁ ⋯ ψₙ` turns the placement of `R₁` on the
-first strand into its placement on the last strand. -/
+/-- *The crossing word moves the first strand to the last.* Modulo the relations imposed on the
+initial block, right multiplication by $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n` turns the placement
+of $`R_1` on the first strand into its placement on the last strand. -/
 theorem blockMap_first_mul_sub_mul_blockMap_last_mem (z : QuiverHeckeAlgebra P 1) :
     blockMap P 0 1 (n + 1) (by omega) z *
         (cyclotomicFactor P Λ n * resolutionCrossingWord P n) -
@@ -526,11 +535,11 @@ end Intertwining
 section Shuffle
 
 variable (Λ) in
-/-- **Moving the cyclotomic factor to the last strand.** Modulo the relations imposed on the
-initial block, the cyclotomic factor times any element of `Rₙ₊₁` equals `a^Λ(y₁) ψ₁ ⋯ ψₙ` times an
-element of the image of `Rₙ ⊗ R₁`. Expand the element over the `(n, 1)`-shuffles: the
-cyclotomic factor commutes with every shuffle except the one moving the last strand to the front,
-whose crossing word is `ψ₁ ⋯ ψₙ`. -/
+/-- *Moving the cyclotomic factor to the last strand.* Modulo the relations imposed on the initial
+block, the cyclotomic factor times any element of $`R_{n+1}` equals
+$`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n` times an element of the image of $`R_n \otimes R_1`. Expand
+the element over the $`(n, 1)`-shuffles: the cyclotomic factor commutes with every shuffle except
+the one moving the last strand to the front, whose crossing word is $`\psi_1 \cdots \psi_n`. -/
 theorem exists_cyclotomicFactor_mul_eq_add (b : QuiverHeckeAlgebra P (n + 1)) :
     ∃ l ∈ blockCyclotomicRelations P Λ 0 n (n + 1) (by omega), ∃ c ∈ (concat P n 1).range,
       cyclotomicFactor P Λ n * b = l + cyclotomicFactor P Λ n * resolutionCrossingWord P n * c := by
@@ -576,10 +585,11 @@ theorem exists_cyclotomicFactor_mul_eq_add (b : QuiverHeckeAlgebra P (n + 1)) :
 
 open MulOpposite in
 variable (Λ) in
-/-- **Moving the cyclotomic factor to the first strand.** Modulo the right ideal generated by
-the cyclotomic ideal of the first `n` strands, any element of `Rₙ₊₁` times the cyclotomic factor
-equals an element of the image of `Rₙ ⊗ R₁` times `ψₙ ⋯ ψ₁ a^Λ(y₁)`, where `ψₙ ⋯ ψ₁` is the
-reflection of the crossing word `ψ₁ ⋯ ψₙ`. -/
+/-- *Moving the cyclotomic factor to the first strand.* Modulo the right ideal generated by the
+cyclotomic ideal of the first {lean}`n` strands, any element of $`R_{n+1}` times the cyclotomic
+factor equals an element of the image of $`R_n \otimes R_1` times
+$`\psi_n \cdots \psi_1 a^{\Lambda}(y_1)`, where $`\psi_n \cdots \psi_1` is the reflection of the
+crossing word $`\psi_1 \cdots \psi_n`. -/
 theorem exists_mul_cyclotomicFactor_eq_add (b : QuiverHeckeAlgebra P (n + 1)) :
     ∃ r ∈ blockCyclotomicRightRelations P Λ 0 n (n + 1) (by omega), ∃ c ∈ (concat P n 1).range,
       b * cyclotomicFactor P Λ n =
@@ -604,9 +614,10 @@ open scoped TensorProduct
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ) (n : ℕ)
 
-/-- The differential `K₁ → K₀` of the cyclotomic induction resolution on `n + 1` strands: right
-multiplication by `a^Λ(y₁) ψ₁ ⋯ ψₙ`, from the module with the cyclotomic relations on the last
-`n` strands to the module with the cyclotomic relations on the first `n` strands. -/
+/-- The differential $`K_1 \to K_0` of the cyclotomic induction resolution on $`n + 1` strands:
+right multiplication by $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n`, from the module with the
+cyclotomic relations on the last {lean}`n` strands to the module with the cyclotomic relations on
+the first {lean}`n` strands. -/
 def resolutionDifferential :
     BlockCyclotomicModule P Λ 1 n (n + 1) (by omega) →ₗ[QuiverHeckeAlgebra P (n + 1)]
       BlockCyclotomicModule P Λ 0 n (n + 1) (by omega) :=
@@ -619,15 +630,17 @@ def resolutionDifferential :
     exact add_mem (blockMap_shift_mul_sub_mul_blockMap_mem P Λ n z)
       (Submodule.smul_mem _ _ (blockMap_mem_blockCyclotomicRelations P Λ 0 n (n + 1) _ hz))
 
-/-- The differential is right multiplication by `a^Λ(y₁) ψ₁ ⋯ ψₙ` on representatives. -/
+/-- The differential is right multiplication by $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n` on
+representatives. -/
 @[simp]
 theorem resolutionDifferential_mk (x : QuiverHeckeAlgebra P (n + 1)) :
     resolutionDifferential P Λ n (mk P Λ 1 n (n + 1) (by omega) x) =
       mk P Λ 0 n (n + 1) (by omega) (x * (cyclotomicFactor P Λ n * resolutionCrossingWord P n)) :=
   lift_mk _ _ _ _ _ _ _ _ x
 
-/-- The differential is linear for the right actions of the cyclotomic algebra `R^Λₙ`, placed on
-the last `n` strands of the source and on the first `n` strands of the target. -/
+/-- The differential is linear for the right actions of the cyclotomic algebra $`R^{\Lambda}_n`,
+placed on the last {lean}`n` strands of the source and on the first {lean}`n` strands of the target.
+-/
 theorem resolutionDifferential_op_smul (z : (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ)
     (v : BlockCyclotomicModule P Λ 1 n (n + 1) (by omega)) :
     resolutionDifferential P Λ n (z • v) = z • resolutionDifferential P Λ n v := by
@@ -638,8 +651,8 @@ theorem resolutionDifferential_op_smul (z : (CyclotomicQuiverHeckeAlgebra P n Λ
     ← mul_sub]
   exact Submodule.smul_mem _ x (blockMap_shift_mul_sub_mul_blockMap_mem P Λ n w)
 
-/-- The differential intertwines right multiplication by `R₁` on the first strand of the source
-with right multiplication by `R₁` on the last strand of the target. In particular it intertwines
+/-- The differential intertwines right multiplication by $`R_1` on the first strand of the source
+with right multiplication by $`R_1` on the last strand of the target. In particular it intertwines
 the actions of the extra dot variable on the two presenting modules. -/
 theorem resolutionDifferential_disjointBlockRight (z : QuiverHeckeAlgebra P 1)
     (v : BlockCyclotomicModule P Λ 1 n (n + 1) (by omega)) :
@@ -662,8 +675,8 @@ theorem toCyclotomic_resolutionDifferential
     (CyclotomicQuiverHeckeAlgebra.mkAlgHom_eq_zero_iff _).mpr
       (cyclotomicFactor_mem_cyclotomicIdeal P Λ n), zero_mul, mul_zero]
 
-/-- The class of `a^Λ(y₁) ψ₁ ⋯ ψₙ` times an element of the image of concatenation lies in the
-image of the differential. -/
+/-- The class of $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n` times an element of the image of
+concatenation lies in the image of the differential. -/
 private theorem mk_mul_concat_mem_range (x : QuiverHeckeAlgebra P n ⊗[k] QuiverHeckeAlgebra P 1) :
     mk P Λ 0 n (n + 1) _
         (cyclotomicFactor P Λ n * resolutionCrossingWord P n * concat P n 1 x) ∈
@@ -697,9 +710,9 @@ private theorem mk_cyclotomicFactor_mul_mem_range (b : QuiverHeckeAlgebra P (n +
   rw [hb, map_add, (mk_eq_zero_iff _ _ _ _ _ _ _).mpr hl, zero_add]
   exact mk_mul_concat_mem_range P Λ n x
 
-/-- **The cokernel of the resolution differential is the cyclotomic quotient.** The image of
-`K₁ → K₀` is exactly the kernel of the projection `K₀ → R^Λₙ₊₁`, so
-`K₁ → K₀ → R^Λₙ₊₁ → 0` is exact. -/
+/-- *The cokernel of the resolution differential is the cyclotomic quotient.* The image of
+$`K_1 \to K_0` is exactly the kernel of the projection $`K_0 \to R^{\Lambda}_{n+1}`, so
+$`K_1 \to K_0 \to R^{\Lambda}_{n+1} \to 0` is exact. -/
 theorem range_resolutionDifferential :
     LinearMap.range (resolutionDifferential P Λ n) =
       LinearMap.ker (toCyclotomic P Λ (n := n) (m := n + 1) (by omega)) := by

@@ -7,16 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Product
 
+set_option doc.verso true
+
 /-!
 # The unit of the Tate cup product
 
-The class of `1` in degree-zero Tate cohomology of the trivial representation is the unit
+The class of $`1` in degree-zero Tate cohomology of the trivial representation is the unit
 for the cup product in every integer degree. The two unit laws use the right and left unitors
 of the tensor product of representations. These identities normalize the cup product used in
 Tate's theorem, including when the order of the finite group vanishes in the coefficient ring.
 
 The construction follows the standard normalization of the cup product in Artin and Tate,
-*Class Field Theory*, Preliminaries §2.
+_Class Field Theory_, Preliminaries §2.
 -/
 
 public noncomputable section
@@ -29,12 +31,12 @@ namespace TauCeti.TateCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
 
-/-- The degree-zero Tate class of `1` in the trivial representation. -/
+/-- The degree-zero Tate class of $`1` in the trivial representation. -/
 def cupUnit : tateCohomology (𝟙_ (Rep k G)) 0 :=
   H0π _ ⟨1, fun _ ↦ rfl⟩
 
-/-- The class of `1` is a right unit for the Tate cup product, after the right unitor identifies
-`M ⊗ 𝟙` with `M`. -/
+/-- The class of $`1` is a right unit for the Tate cup product, after the right unitor identifies
+$`M \otimes 𝟙` with {lean}`M`. -/
 @[simp]
 theorem cup_right_unit (M : Rep k G) (p : ℤ) (x : tateCohomology M p) :
     (tateCohomologyFunctor p).map (ρ_ M).hom
@@ -50,8 +52,8 @@ theorem cup_right_unit (M : Rep k G) (p : ℤ) (x : tateCohomology M p) :
       using congrArg (TensorProduct.rid k M.V) ht
   simp [h]
 
-/-- The class of `1` is a left unit for the Tate cup product, after the left unitor identifies
-`𝟙 ⊗ M` with `M`. -/
+/-- The class of $`1` is a left unit for the Tate cup product, after the left unitor identifies
+$`𝟙 \otimes M` with {lean}`M`. -/
 @[simp]
 theorem cup_left_unit (M : Rep k G) (p : ℤ) (x : tateCohomology M p) :
     (tateCohomologyFunctor p).map (λ_ M).hom

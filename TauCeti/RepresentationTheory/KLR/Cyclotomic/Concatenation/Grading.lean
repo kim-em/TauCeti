@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Concatenation.Basic
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Grading
 public import TauCeti.RepresentationTheory.KLR.Concatenation.Grading
 
+set_option doc.verso true
+
 /-!
 # Graded cyclotomic strand placement
 

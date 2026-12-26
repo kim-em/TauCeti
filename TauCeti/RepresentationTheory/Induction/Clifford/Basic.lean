@@ -9,75 +9,87 @@ public import Mathlib.Algebra.Order.Group.End
 public import Mathlib.RepresentationTheory.Semisimple
 public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Induction.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction to a normal subgroup preserves semisimplicity
 
-Let `N` be a normal subgroup of `G` and let `ρ` be an irreducible representation of `G`.  Cutting
-the group down to `N` does not preserve irreducibility, but it does preserve semisimplicity: the
-restriction of `ρ` to `N` is a sum of irreducibles, as soon as there is a minimal nonzero
-`N`-stable subspace to start from — which for a finite-dimensional `ρ` there always is.
+Let $`N` be a normal subgroup of $`G` and let $`\rho` be an irreducible representation of $`G`.
+Cutting the group down to $`N` does not preserve irreducibility, but it does preserve
+semisimplicity: the restriction of $`\rho` to $`N` is a sum of irreducibles, as soon as there is a
+minimal nonzero $`N`-stable subspace to start from — which for a finite-dimensional $`\rho` there
+always is.
 
-The mechanism is a single observation.  If `U ⊆ V` is stable under `N`, then so is `ρ g '' U` for
-every `g : G`, because `ρ n (ρ g u) = ρ g (ρ (g⁻¹ n g) u)` and `g⁻¹ n g` lies in `N` by normality.
-Translation by `ρ g` therefore acts on the lattice of `N`-subrepresentations
-(`Representation.conjSubrep`), by order isomorphisms (`Representation.conjSubrepOrderIso`), so it
-preserves atoms; and it identifies `U` with its translate not as representations of `N` on the nose
-but after twisting the action of `N` by conjugation (`Representation.conjSubrepEquiv`).  That twist
-is exactly the conjugation action `TauCeti.conjNormalRep` on representations of `N` built in
-`TauCeti/RepresentationTheory/Induction/Conjugate.lean`, whose stabilisers are the inertia groups of
-`TauCeti/RepresentationTheory/Induction/Inertia.lean`.
+The mechanism is a single observation. If $`U \subseteq V` is stable under $`N`, then so is
+$`\rho g '' U` for every $`g : G`, because $`\rho(n)(\rho(g)(u)) = \rho(g)(\rho(g^{-1} n g)(u))` and
+$`g^{-1} n g` lies in $`N` by normality. Translation by $`\rho g` therefore acts on the lattice of
+$`N`-subrepresentations ({forward}`Representation.conjSubrep`), by order isomorphisms
+({forward}`Representation.conjSubrepOrderIso`), so it preserves atoms; and it identifies $`U` with
+its translate not as representations of $`N` on the nose but after twisting the action of $`N` by
+conjugation ({forward}`Representation.conjSubrepEquiv`). That twist is exactly the conjugation
+action {name}`TauCeti.conjNormalRep` on representations of $`N` built in
+{module}`TauCeti.RepresentationTheory.Induction.Conjugate`, whose stabilisers are the inertia groups
+of {module -checked}`TauCeti.RepresentationTheory.Induction.Inertia`.
 
-Two theorems come out of it.  First, the translates of a single nonzero `N`-subrepresentation span:
-their sum is stable under all of `G`, so irreducibility of `ρ` forces it to be everything
-(`Representation.iSup_conjSubrep_eq_top`).  Second, if the subrepresentation being translated is
-*minimal*, the span exhibits `V` as a sum of simple `N`-submodules, so the restriction to `N` is
-semisimple (`Representation.isSemisimpleRepresentation_comp_subtype_of_isAtom`) -- and this needs no
-invertibility of `Nat.card N`, so it is not Maschke's theorem in disguise.
+Two theorems come out of it. First, the translates of a single nonzero $`N`-subrepresentation span:
+their sum is stable under all of $`G`, so irreducibility of $`\rho` forces it to be everything
+({forward}`Representation.iSup_conjSubrep_eq_top`). Second, if the subrepresentation being
+translated is _minimal_, the span exhibits $`V` as a sum of simple $`N`-submodules, so the
+restriction to $`N` is semisimple
+({forward}`Representation.isSemisimpleRepresentation_comp_subtype_of_isAtom`) -- and this needs no
+invertibility of {forward_lean}`Nat.card N`, so it is not Maschke's theorem in disguise.
 
-Throughout, an irreducible constituent is presented as an **atom** of the lattice of
-`N`-subrepresentations rather than as an abstract irreducible representation of `N` mapping in.
+Throughout, an irreducible constituent is presented as an *atom* of the lattice of
+$`N`-subrepresentations rather than as an abstract irreducible representation of $`N` mapping in.
 That is what keeps the argument free of finiteness hypotheses: no dimension count and no counting of
-conjugates enters.  Finite-dimensionality is used only to *produce* an atom, in
-`Representation.isSemisimpleRepresentation_comp_subtype_of_isIrreducible`.
+conjugates enters.  Finite-dimensionality is used only to _produce_ an atom, in
+{forward}`Representation.isSemisimpleRepresentation_comp_subtype_of_isIrreducible`.
 
 The file stops at semisimplicity: nothing below mentions a decomposition, an isotypic component, a
-multiplicity or a `G`-orbit of constituents.  The translation machinery the semisimplicity statement
-is proved from is also what **Clifford's theorem** runs on; its single-orbit form is
-`TauCeti/RepresentationTheory/Induction/Clifford/Orbit/Basic.lean`.
+multiplicity or a $`G`-orbit of constituents. The translation machinery the semisimplicity statement
+is proved from is also what *Clifford's theorem* runs on; its single-orbit form is
+{module -checked}`TauCeti.RepresentationTheory.Induction.Clifford.Orbit.Basic`.
 
 ## Main definitions
 
-* `Representation.conjSubrep`: the translate `ρ g '' U` of an `N`-subrepresentation `U`.
-* `Representation.conjSubrepOrderIso`: translation as an order isomorphism of the lattice of
-  `N`-subrepresentations, and `Representation.conjSubrepHom`: the resulting action of `G` by order
-  automorphisms.
-* `Representation.conjSubrepEquiv`: translation by `ρ g` as an equivalence from `U`, with its action
-  of `N` twisted by conjugation, onto the translate.
+* {forward}`Representation.conjSubrep`: the translate $`\rho g '' U` of an $`N`-subrepresentation
+  $`U`.
+* {forward}`Representation.conjSubrepOrderIso`: translation as an order isomorphism of the lattice
+  of $`N`-subrepresentations, and {forward}`Representation.conjSubrepHom`: the resulting action of
+  $`G` by order automorphisms.
+* {forward}`Representation.conjSubrepEquiv`: translation by $`\rho g` as an equivalence from $`U`,
+  with its action of $`N` twisted by conjugation, onto the translate.
 
 ## Main statements
 
-* `Representation.iSup_conjSubrep_eq_top`: the translates of a nonzero `N`-subrepresentation of an
-  irreducible representation span.
-* `Representation.iSup_asSubmodule_conjSubrep_eq_top`: the same statement read in the lattice of
-  `k[N]`-submodules of the restriction.
-* `Representation.apply_eq_smul_of_ne_bot`: if `N` acts on one nonzero
-  `N`-subrepresentation through conjugation-invariant scalars, it acts on everything through them.
-* `Representation.isSemisimpleRepresentation_comp_subtype_of_isAtom`: if some `N`-subrepresentation
-  of an irreducible representation `IsAtom`, then the restriction to `N` is semisimple.
-* `Representation.isSemisimpleRepresentation_comp_subtype_of_isIrreducible`: the same conclusion
-  for a **finite-dimensional** irreducible representation, where such an atom is automatic
-  (`Representation.exists_isAtom`).
+* {forward}`Representation.iSup_conjSubrep_eq_top`: the translates of a nonzero
+  $`N`-subrepresentation of an irreducible representation span.
+* {forward}`Representation.iSup_asSubmodule_conjSubrep_eq_top`: the same statement read in the
+  lattice of $`k[N]`-submodules of the restriction.
+* {forward}`Representation.apply_eq_smul_of_ne_bot`: if $`N` acts on one nonzero
+  $`N`-subrepresentation through conjugation-invariant scalars, it acts on everything through them.
+* {forward}`Representation.isSemisimpleRepresentation_comp_subtype_of_isAtom`: if some
+  $`N`-subrepresentation of an irreducible representation {name}`IsAtom`, then the restriction to
+  $`N` is semisimple.
+* {forward}`Representation.isSemisimpleRepresentation_comp_subtype_of_isIrreducible`: the same
+  conclusion for a *finite-dimensional* irreducible representation, where such an atom is automatic
+  ({name}`Representation.exists_isAtom`).
 
 ## Implementation notes
 
 The three constructions above are opaque: their bodies are not exported, and everything downstream
-goes through their characteristic lemmas `toSubmodule_conjSubrep`, `conjSubrepOrderIso_apply`,
-`conjSubrepOrderIso_symm_apply`, `coe_conjSubrepEquiv_apply` and `coe_conjSubrepEquiv_symm_apply`
-instead.  The first four are proved by `(rfl)` rather than by `rfl`: a bare `rfl` body asks in
-addition that the equation stay true by `rfl` *outside* this file, which for an unexposed definition
-it is not.  The parenthesized form checks the proof here, where the bodies are visible, and exports
-only the statement.
+goes through their characteristic lemmas
+{forward (full := Representation.toSubmodule_conjSubrep)}`toSubmodule_conjSubrep`,
+{forward (full := Representation.conjSubrepOrderIso_apply)}`conjSubrepOrderIso_apply`,
+{forward (full := Representation.conjSubrepOrderIso_symm_apply)}`conjSubrepOrderIso_symm_apply`,
+{forward (full := Representation.coe_conjSubrepEquiv_apply)}`coe_conjSubrepEquiv_apply` and
+{forward (full := Representation.coe_conjSubrepEquiv_symm_apply)}`coe_conjSubrepEquiv_symm_apply`
+instead. The first four are proved by {lean}`(rfl)` rather than by {name}`rfl`: a bare {name}`rfl`
+body asks in addition that the equation stay true by {name}`rfl` _outside_ this file, which for an
+unexposed definition it is not. The parenthesized form checks the proof here, where the bodies are
+visible, and exports only the statement.
 
 ## References
 
@@ -96,14 +108,16 @@ section Translate
 variable {k G V : Type*} [Semiring k] [Group G] [AddCommMonoid V] [Module k V]
   {N : Subgroup G} [N.Normal] (ρ : Representation k G V)
 
-/-- The **translate** of an `N`-subrepresentation `σ` by `g : G`: the image of `σ` under `ρ g`,
-again stable under `N` because `N` is normal.
+/-- The *translate* of an {lean}`N`-subrepresentation {lean}`σ` by $`g : G`: the image of {lean}`σ`
+under {lean}`ρ g`, again stable under {lean}`N` because {lean}`N` is normal.
 
-For `g ∈ N` this is `σ` itself; in general it is a possibly different subspace, carrying the
-representation of `N` obtained from `σ` by conjugating with `g` (`conjSubrepEquiv`).
+For $`g \in N` this is {lean}`σ` itself; in general it is a possibly different subspace, carrying
+the representation of {lean}`N` obtained from {lean}`σ` by conjugating with {lean}`g`
+({forward}`conjSubrepEquiv`).
 
-The carrier is `σ.toSubmodule.map (ρ g)` (`toSubmodule_conjSubrep`), which is how everything below
-reasons about a translate: through the submodule lattice rather than through this definition. -/
+The carrier is {lean}`σ.toSubmodule.map (ρ g)` ({forward}`toSubmodule_conjSubrep`), which is how
+everything below reasons about a translate: through the submodule lattice rather than through this
+definition. -/
 def conjSubrep (g : G) (σ : Subrepresentation (ρ.comp N.subtype)) :
     Subrepresentation (ρ.comp N.subtype) where
   toSubmodule := σ.toSubmodule.map (ρ g)
@@ -126,8 +140,8 @@ theorem mem_conjSubrep_iff {g : G} {σ : Subrepresentation (ρ.comp N.subtype)} 
   rintro ⟨u, hu, rfl⟩
   rwa [Representation.inv_self_apply]
 
-/-- Translating by an element of `N` itself does nothing: an `N`-subrepresentation is already
-stable under `N`, and under `N`-inverses. -/
+/-- Translating by an element of {lean}`N` itself does nothing: an {lean}`N`-subrepresentation is
+already stable under {lean}`N`, and under {lean}`N`-inverses. -/
 @[simp]
 theorem conjSubrep_eq_self_of_mem {g : G} (hg : g ∈ N)
     (σ : Subrepresentation (ρ.comp N.subtype)) : conjSubrep ρ g σ = σ := by
@@ -140,8 +154,8 @@ theorem conjSubrep_eq_self_of_mem {g : G} (hg : g ∈ N)
     exact ⟨ρ g⁻¹ v, by simpa using σ.apply_mem_toSubmodule ⟨g⁻¹, inv_mem hg⟩ hv,
       ρ.self_inv_apply g v⟩
 
-/-- Translation is an action: translating by `1` does nothing.  Not a `simp` lemma, since
-`conjSubrep_eq_self_of_mem` already rewrites this way once it discharges `(1 : G) ∈ N`. -/
+/-- Translation is an action: translating by $`1` does nothing.  Not a {tactic}`simp` lemma, since
+{name}`conjSubrep_eq_self_of_mem` already rewrites this way once it discharges $`(1 : G) \in N`. -/
 theorem conjSubrep_one (σ : Subrepresentation (ρ.comp N.subtype)) : conjSubrep ρ 1 σ = σ :=
   conjSubrep_eq_self_of_mem (one_mem N) σ
 
@@ -152,14 +166,15 @@ theorem conjSubrep_conjSubrep (g h : G) (σ : Subrepresentation (ρ.comp N.subty
     rw [toSubmodule_conjSubrep, toSubmodule_conjSubrep, toSubmodule_conjSubrep,
       ← Submodule.map_comp, ← Module.End.mul_eq_comp, ← map_mul]
 
-/-- Translating back by `g⁻¹` undoes translating by `g`. Not a `simp` lemma: `simp` already
-proves it from `conjSubrep_conjSubrep` and `conjSubrep_eq_self_of_mem`. -/
+/-- Translating back by $`g^{-1}` undoes translating by {lean}`g`. Not a {tactic}`simp` lemma:
+{tactic}`simp` already proves it from {name}`conjSubrep_conjSubrep` and
+{name}`conjSubrep_eq_self_of_mem`. -/
 theorem conjSubrep_inv_conjSubrep (g : G) (σ : Subrepresentation (ρ.comp N.subtype)) :
     conjSubrep ρ g⁻¹ (conjSubrep ρ g σ) = σ := by
   rw [conjSubrep_conjSubrep, inv_mul_cancel, conjSubrep_one]
 
-/-- Translating by `g` undoes translating back by `g⁻¹`. Not a `simp` lemma, for the same reason
-as `conjSubrep_inv_conjSubrep`. -/
+/-- Translating by {lean}`g` undoes translating back by $`g^{-1}`. Not a {tactic}`simp` lemma, for
+the same reason as {name}`conjSubrep_inv_conjSubrep`. -/
 theorem conjSubrep_conjSubrep_inv (g : G) (σ : Subrepresentation (ρ.comp N.subtype)) :
     conjSubrep ρ g (conjSubrep ρ g⁻¹ σ) = σ := by
   rw [conjSubrep_conjSubrep, mul_inv_cancel, conjSubrep_one]
@@ -177,9 +192,9 @@ theorem conjSubrep_top (g : G) : conjSubrep ρ g (⊤ : Subrepresentation (ρ.co
     exact (ρ.apply_bijective g).surjective
 
 variable (ρ) in
-/-- Translation by `ρ g` is an order isomorphism of the lattice of `N`-subrepresentations, with
-inverse translation by `ρ g⁻¹`.  In particular it takes atoms to atoms
-(`isAtom_conjSubrep_iff`). -/
+/-- Translation by {lean}`ρ g` is an order isomorphism of the lattice of
+{lean}`N`-subrepresentations, with inverse translation by {lean}`ρ g⁻¹`. In particular it takes
+atoms to atoms ({forward}`isAtom_conjSubrep_iff`). -/
 def conjSubrepOrderIso (g : G) :
     Subrepresentation (ρ.comp N.subtype) ≃o Subrepresentation (ρ.comp N.subtype) where
   toFun := conjSubrep ρ g
@@ -208,9 +223,9 @@ theorem isAtom_conjSubrep_iff {g : G} {σ : Subrepresentation (ρ.comp N.subtype
   exact (conjSubrepOrderIso ρ g).isAtom_iff σ
 
 variable (ρ) in
-/-- **`G` acts on the `N`-subrepresentations by translation**, through order automorphisms: the
-value at `g` is `conjSubrepOrderIso ρ g`, and the action laws are `conjSubrep_one` and
-`conjSubrep_conjSubrep`. -/
+/-- *{lean}`G` acts on the {lean}`N`-subrepresentations by translation*, through order
+automorphisms: the value at $`g` is {lean}`conjSubrepOrderIso (N := N) ρ` at $`g`, and the action
+laws are {name}`conjSubrep_one` and {name}`conjSubrep_conjSubrep`. -/
 def conjSubrepHom :
     G →* (Subrepresentation (ρ.comp N.subtype) ≃o Subrepresentation (ρ.comp N.subtype)) where
   toFun := conjSubrepOrderIso ρ
@@ -223,20 +238,22 @@ theorem conjSubrepHom_apply (g : G) (σ : Subrepresentation (ρ.comp N.subtype))
   (rfl)
 
 variable (ρ) in
-/-- Translation by `ρ g` identifies `σ`, with its action of `N` twisted by conjugation by `g`,
-with the translate `conjSubrep ρ g σ`.
+/-- Translation by {lean}`ρ g` identifies {lean}`σ`, with its action of {lean}`N` twisted by
+conjugation by {lean}`g`, with the translate {lean}`conjSubrep ρ g σ`.
 
-The twist is unavoidable: the two subspaces are exchanged by `ρ g`, which does not commute with `N`
-but conjugates it.  The twisted source is the conjugate representation `TauCeti.conjNormalRep g` of
-`TauCeti/RepresentationTheory/Induction/Conjugate.lean`, unbundled: it is
-`(conjNormalRep g (Rep.of σ.toRepresentation)).ρ` by `TauCeti.conjNormalRep_ρ`.  It is written here
-as the plain composition rather than through `Rep.of`, which would need `V` to be an `AddCommGroup`
-where this section asks only for an `AddCommMonoid`.  Read on isomorphism classes, this says that
-`conjSubrep ρ g σ` represents the image of the class of `σ` under the conjugation action of `g` on
-representations of `N`.
+The twist is unavoidable: the two subspaces are exchanged by {lean}`ρ g`, which does not commute
+with {lean}`N` but conjugates it. The twisted source is the conjugate representation
+{name}`TauCeti.conjNormalRep` at {lean}`g` of
+{module}`TauCeti.RepresentationTheory.Induction.Conjugate`, unbundled: it is the {name}`Rep.ρ` field
+of {name (full := TauCeti.conjNormalRep)}`conjNormalRep` at {lean}`g` applied to {name}`Rep.of` of
+{lean}`σ.toRepresentation` by {name}`TauCeti.conjNormalRep_ρ`. It is written here as the plain
+composition rather than through {name}`Rep.of`, which would need {lean}`V` to be an
+{name}`AddCommGroup` where this section asks only for an {name}`AddCommMonoid`. Read on isomorphism
+classes, this says that {lean}`conjSubrep ρ g σ` represents the image of the class of {lean}`σ`
+under the conjugation action of {lean}`g` on representations of {lean}`N`.
 
-The underlying map is `ρ g` (`coe_conjSubrepEquiv_apply`), and its inverse is `ρ g⁻¹`
-(`coe_conjSubrepEquiv_symm_apply`). -/
+The underlying map is {lean}`ρ g` ({forward}`coe_conjSubrepEquiv_apply`), and its inverse is
+{lean}`ρ g⁻¹` ({forward}`coe_conjSubrepEquiv_symm_apply`). -/
 noncomputable def conjSubrepEquiv (g : G) (σ : Subrepresentation (ρ.comp N.subtype)) :
     Representation.Equiv
       (σ.toRepresentation.comp ((MulAut.conjNormal g⁻¹ : MulAut N) : N →* N))
@@ -252,7 +269,7 @@ theorem coe_conjSubrepEquiv_apply (g : G) (σ : Subrepresentation (ρ.comp N.sub
     (u : σ.toSubmodule) : (conjSubrepEquiv ρ g σ u : V) = ρ g (u : V) :=
   (rfl)
 
-/-- The inverse of `conjSubrepEquiv` is translation back by `ρ g⁻¹`. -/
+/-- The inverse of {name}`conjSubrepEquiv` is translation back by {lean}`ρ g⁻¹`. -/
 @[simp]
 theorem coe_conjSubrepEquiv_symm_apply (g : G) (σ : Subrepresentation (ρ.comp N.subtype))
     (v : (conjSubrep ρ g σ).toSubmodule) :
@@ -268,9 +285,9 @@ section Clifford
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   {N : Subgroup G} [N.Normal] (ρ : Representation k G V)
 
-/-- **The translates of a nonzero `N`-subrepresentation of an irreducible representation span.**
-Their sum is a subspace stable under every `ρ h`, hence a subrepresentation of `ρ` itself, and it is
-nonzero, so irreducibility leaves it no choice. -/
+/-- *The translates of a nonzero {lean}`N`-subrepresentation of an irreducible representation span.*
+Their sum is a subspace stable under every $`\rho h`, hence a subrepresentation of {lean}`ρ` itself,
+and it is nonzero, so irreducibility leaves it no choice. -/
 theorem iSup_conjSubrep_eq_top [ρ.IsIrreducible]
     {σ : Subrepresentation (ρ.comp N.subtype)} (hσ : σ ≠ ⊥) :
     ⨆ g : G, (conjSubrep ρ g σ).toSubmodule = ⊤ := by
@@ -295,12 +312,12 @@ theorem iSup_conjSubrep_eq_top [ρ.IsIrreducible]
     exact le_bot_iff.mp (hbot ▸ hτσ)
   · exact congrArg Subrepresentation.toSubmodule h
 
-/-- **The translates of a nonzero `N`-subrepresentation of an irreducible representation span, as
-`k[N]`-submodules.**  This is `Representation.iSup_conjSubrep_eq_top` read in the lattice of
-`k[N]`-submodules of `Representation.asModule (ρ.comp N.subtype)` instead of the lattice of
-`k`-subspaces of `V`; the two lattices are exchanged by
-`Subrepresentation.subrepresentationSubmoduleOrderIso`, and this is the only place the exchange is
-performed. -/
+/-- *The translates of a nonzero {lean}`N`-subrepresentation of an irreducible representation span,
+as $`k[N]`-submodules.* This is {name}`Representation.iSup_conjSubrep_eq_top` read in the lattice of
+$`k[N]`-submodules of {lean}`Representation.asModule (ρ.comp N.subtype)` instead of the lattice of
+{lean}`k`-subspaces of {lean}`V`; the two lattices are exchanged by
+{name}`Subrepresentation.subrepresentationSubmoduleOrderIso`, and this is the only place the
+exchange is performed. -/
 theorem iSup_asSubmodule_conjSubrep_eq_top [ρ.IsIrreducible]
     {σ : Subrepresentation (ρ.comp N.subtype)} (hσ : σ ≠ ⊥) :
     ⨆ g : G, (conjSubrep ρ g σ).asSubmodule = ⊤ := by
@@ -324,13 +341,13 @@ theorem iSup_asSubmodule_conjSubrep_eq_top [ρ.IsIrreducible]
   rw [← hSeq, htop, ← Subrepresentation.subrepresentationSubmoduleOrderIso_apply,
     OrderIso.map_top]
 
-/-- **Restriction to a normal subgroup is semisimple, from a minimal constituent.** If an
-irreducible representation has a minimal nonzero `N`-stable subspace, then its restriction to `N`
-is semisimple: the translates of that subspace are again minimal and they span, so the restriction
-is a sum of simple `N`-submodules.
+/-- *Restriction to a normal subgroup is semisimple, from a minimal constituent.* If an irreducible
+representation has a minimal nonzero {lean}`N`-stable subspace, then its restriction to {lean}`N` is
+semisimple: the translates of that subspace are again minimal and they span, so the restriction is a
+sum of simple {lean}`N`-submodules.
 
-No hypothesis relating `Nat.card N` to the characteristic is needed; irreducibility of the ambient
-representation does the work Maschke's theorem would otherwise do. -/
+No hypothesis relating {lean}`Nat.card N` to the characteristic is needed; irreducibility of the
+ambient representation does the work Maschke's theorem would otherwise do. -/
 theorem isSemisimpleRepresentation_comp_subtype_of_isAtom [ρ.IsIrreducible]
     {σ : Subrepresentation (ρ.comp N.subtype)} (hσ : IsAtom σ) :
     Representation.IsSemisimpleRepresentation (ρ.comp N.subtype) := by
@@ -341,7 +358,7 @@ theorem isSemisimpleRepresentation_comp_subtype_of_isAtom [ρ.IsIrreducible]
   rw [Set.mem_ofPred_eq]
   exact Subrepresentation.isSimpleModule_asSubmodule_iff.mpr (isAtom_conjSubrep_iff.mpr hσ)
 
-/-- **Restriction to a normal subgroup preserves semisimplicity.** The restriction to a normal
+/-- *Restriction to a normal subgroup preserves semisimplicity.* The restriction to a normal
 subgroup of a finite-dimensional irreducible representation is semisimple. -/
 theorem isSemisimpleRepresentation_comp_subtype_of_isIrreducible [ρ.IsIrreducible]
     [FiniteDimensional k V] :
@@ -350,11 +367,12 @@ theorem isSemisimpleRepresentation_comp_subtype_of_isIrreducible [ρ.IsIrreducib
   obtain ⟨σ, hσ⟩ := Representation.exists_isAtom (ρ.comp N.subtype)
   exact isSemisimpleRepresentation_comp_subtype_of_isAtom ρ hσ
 
-/-- **Scalars on one constituent are scalars everywhere.**  Suppose that `N` acts on a nonzero
-`N`-subrepresentation `σ` of an irreducible `ρ` through scalars `c : N → k`, and that `c` is
-invariant under conjugation by `G`.  Then `N` acts on all of `V` through the same scalars: the
-translates `ρ g σ` span `V` (`Representation.iSup_conjSubrep_eq_top`), and `n` acts on
-`ρ g σ` by `c (g⁻¹ n g) = c n`. -/
+/-- *Scalars on one constituent are scalars everywhere.* Suppose that {lean}`N` acts on a nonzero
+{lean}`N`-subrepresentation {lean}`σ` of an irreducible {lean}`ρ` through scalars $`c : N \to k`,
+and that {lean}`c` is invariant under conjugation by {lean}`G`. Then {lean}`N` acts on all of
+{lean}`V` through the same scalars: the translates $`\rho g \sigma` span {lean}`V`
+({name}`Representation.iSup_conjSubrep_eq_top`), and {lean}`n` acts on $`\rho g \sigma` by
+$`c(g^{-1} n g) = c(n)`. -/
 theorem apply_eq_smul_of_ne_bot [ρ.IsIrreducible] {σ : Subrepresentation (ρ.comp N.subtype)}
     (hσ : σ ≠ ⊥) (c : N → k) (hc : ∀ n : N, ∀ v ∈ σ, ρ n v = c n • v)
     (hconj : ∀ (g : G) (n : N), c (MulAut.conjNormal g n) = c n) (n : N) (v : V) :

@@ -8,35 +8,40 @@ module
 public import TauCeti.RepresentationTheory.Character.Twist
 public import TauCeti.RepresentationTheory.Induction.Basic
 public import TauCeti.RepresentationTheory.Induction.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction and twisting by a linear character
 
-For a group homomorphism `φ : G →* H`, a linear character `χ : H →* kˣ` and a representation `ρ`
-of `G`, inducing the twist of `ρ` by the restriction `χ ∘ φ` is the same as twisting the induced
-representation by `χ`:
+For a group homomorphism $`\varphi` from $`G` to $`H`, a linear character $`\chi` from $`H` to
+$`k^\times` and a representation $`\rho` of $`G`, inducing the twist of $`\rho` by the restriction
+$`\chi \circ \varphi` is the same as twisting the induced representation by $`\chi`:
 
-`Ind_φ (χ ∘ φ ⊗ ρ) ≃ χ ⊗ Ind_φ ρ`.
+$`\operatorname{Ind}_{\varphi} (\chi \circ \varphi \otimes \rho) \simeq \chi \otimes \operatorname{Ind}_{\varphi} \rho`.
 
-This is the projection formula `TauCeti.indProjectionEquiv` applied to the one-dimensional
-representation of `χ`, with both lines absorbed by
-`Representation.tprodOfLinearCharacterEquivCharTwist`. The first absorption happens inside the
-induced representation, through `Representation.Equiv.ind`.
+This is the projection formula {name}`TauCeti.indProjectionEquiv` applied to the one-dimensional
+representation of $`\chi`, with both lines absorbed by
+{name}`Representation.tprodOfLinearCharacterEquivCharTwist`. The first absorption happens inside the
+induced representation, through {name}`Representation.Equiv.ind`.
 
 ## Main definitions
 
-* `TauCeti.indCharTwistEquiv`: **`Ind_φ (charTwist (χ ∘ φ) ρ) ≃ charTwist χ (Ind_φ ρ)`**.
+* {forward}`TauCeti.indCharTwistEquiv`:
+  $`\operatorname{Ind}_{\varphi}(\operatorname{charTwist}(\chi \circ \varphi, \rho)) \simeq \operatorname{charTwist}(\chi, \operatorname{Ind}_{\varphi} \rho)`.
 
 ## Main statements
 
-* `TauCeti.indCharTwistEquiv_mk`, `TauCeti.indCharTwistEquiv_symm_mk`: the twist comparison sends
-  `⟦h ⊗ₜ a⟧` to `χ(h)⁻¹ ⟦h ⊗ₜ a⟧`, and its inverse sends it to `χ(h) ⟦h ⊗ₜ a⟧`.
+* {forward}`TauCeti.indCharTwistEquiv_mk`, {forward}`TauCeti.indCharTwistEquiv_symm_mk`: the twist
+  comparison sends $`[\![ h \otimes a ]\!]` to $`\chi(h)^{-1} [\![ h \otimes a ]\!]`, and its
+  inverse sends it to $`\chi(h) [\![ h \otimes a ]\!]`.
 
 ## Implementation notes
 
-As in `TauCeti/RepresentationTheory/Induction/Projection.lean`, the generator lemmas are stated
-with the reducible abbreviation `Representation.IndV.mk`, which `simp` unfolds, so they are not
-`simp` lemmas and are applied by `rw`.
+As in {module}`TauCeti.RepresentationTheory.Induction.Projection`, the generator lemmas are stated
+with the reducible abbreviation {name}`Representation.IndV.mk`, which {tactic}`simp` unfolds, so
+they are not {tactic}`simp` lemmas and are applied by {tactic}`rw`.
 -/
 
 public section
@@ -48,11 +53,12 @@ namespace TauCeti
 variable {k G H A : Type*} [CommRing k] [Group G] [Group H] (φ : G →* H)
   [AddCommGroup A] [Module k A] (χ : H →* kˣ) (ρ : Representation k G A)
 
-/-- **Induction commutes with twisting by a linear character**: inducing the twist of `ρ` by the
-restriction `χ ∘ φ` gives the twist of the induced representation by `χ`. It is the projection
-formula `TauCeti.indProjectionEquiv` for the line of `χ`, with the line absorbed on both sides by
-`Representation.tprodOfLinearCharacterEquivCharTwist`, and sends `⟦h ⊗ₜ a⟧` to
-`χ(h)⁻¹ ⟦h ⊗ₜ a⟧` (`TauCeti.indCharTwistEquiv_mk`). -/
+/-- *Induction commutes with twisting by a linear character*: inducing the twist of {lean}`ρ` by the
+restriction $`\chi \circ \varphi` gives the twist of the induced representation by {lean}`χ`. It is
+the projection formula {name}`TauCeti.indProjectionEquiv` for the line of {lean}`χ`, with the line
+absorbed on both sides by {name}`Representation.tprodOfLinearCharacterEquivCharTwist`, and sends
+$`[\![ h \otimes a ]\!]` to $`\chi(h)^{-1} [\![ h \otimes a ]\!]`
+({forward}`TauCeti.indCharTwistEquiv_mk`). -/
 noncomputable def indCharTwistEquiv :
     (ind φ (charTwist (χ.comp φ) ρ)).Equiv (charTwist χ (ind φ ρ)) :=
   ((((tprodOfLinearCharacterEquivCharTwist (χ.comp φ) ρ).symm.trans
@@ -62,8 +68,9 @@ noncomputable def indCharTwistEquiv :
       |>.ind φ).trans (indProjectionEquiv φ ρ (ofLinearCharacter χ))).trans
     (tprodOfLinearCharacterEquivCharTwist χ (ind φ ρ))
 
-/-- The twist comparison on generators: `⟦h ⊗ₜ a⟧ ↦ χ(h)⁻¹ ⟦h ⊗ₜ a⟧`. The factor `χ(h)⁻¹` is the
-twist of the coefficient `a` that the projection formula moves out of the induced
+/-- The twist comparison on generators:
+$`[\![ h \otimes a ]\!] \mapsto \chi(h)^{-1} [\![ h \otimes a ]\!]`. The factor $`\chi(h)^{-1}` is
+the twist of the coefficient {lean}`a` that the projection formula moves out of the induced
 representation. -/
 theorem indCharTwistEquiv_mk (h : H) (a : A) :
     indCharTwistEquiv φ χ ρ (IndV.mk φ _ h a) = ((χ h⁻¹ : kˣ) : k) • IndV.mk φ ρ h a := by
@@ -73,7 +80,8 @@ theorem indCharTwistEquiv_mk (h : H) (a : A) :
     LinearEquiv.refl_apply, indProjectionEquiv_apply, indProjectionHom_apply_mk,
     tprodOfLinearCharacterEquivCharTwist_tmul, ofLinearCharacter_apply, mul_one]
 
-/-- The inverse twist comparison on generators: `⟦h ⊗ₜ a⟧ ↦ χ(h) ⟦h ⊗ₜ a⟧`. -/
+/-- The inverse twist comparison on generators:
+$`[\![ h \otimes a ]\!] \mapsto \chi(h) [\![ h \otimes a ]\!]`. -/
 theorem indCharTwistEquiv_symm_mk (h : H) (a : A) :
     (indCharTwistEquiv φ χ ρ).symm (IndV.mk φ ρ h a) = ((χ h : kˣ) : k) • IndV.mk φ _ h a := by
   rw [← (indCharTwistEquiv φ χ ρ).symm_apply_apply (((χ h : kˣ) : k) • IndV.mk φ _ h a),

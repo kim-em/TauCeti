@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.KLR.Parameters.Basic
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous quiver Hecke parameters
@@ -17,28 +20,28 @@ as the leading terms. This is equivalent to weighted homogeneity of its paramete
 with variable weights twice the symmetrizer. These are the degrees in the quadratic relations
 of the graded quiver Hecke algebra.
 
-When each pair of distinct colours has a Cartan entry at least `-1`, as in finite type or for a
+When each pair of distinct colours has a Cartan entry at least $`-1`, as in finite type or for a
 simply laced datum, a homogeneous family has no lower coefficients at all.
 
 Deleting coefficients of the wrong weight gives a homogeneous parameter family. Its parameter
 polynomial is exactly the component of the original polynomial at the prescribed leading weight;
 this construction commutes with coefficient change.
 
-Over a `ℤ`-graded coefficient ring, a family is homogeneous over the grading
-(`TauCeti.KLR.Parameters.IsHomogeneousOver`) when each lower coefficient has the degree missing
-from its monomial; over a ring concentrated in degree `0` this is ordinary homogeneity.
+Over a $`\mathbb{Z}`-graded coefficient ring, a family is homogeneous over the grading
+({forward}`TauCeti.KLR.Parameters.IsHomogeneousOver`) when each lower coefficient has the degree
+missing from its monomial; over a ring concentrated in degree $`0` this is ordinary homogeneity.
 
 ## Main results
 
-* `TauCeti.KLR.Parameters.IsHomogeneous.eq_ofUnits`: when each pair of colours has a Cartan entry
-  at least `-1`, homogeneous families have no lower coefficients.
-* `TauCeti.KLR.Parameters.IsHomogeneous.eq_ofUnits_of_isSimplyLaced`: the same for a simply laced
-  datum.
+* {forward}`TauCeti.KLR.Parameters.IsHomogeneous.eq_ofUnits`: when each pair of colours has a Cartan
+  entry at least $`-1`, homogeneous families have no lower coefficients.
+* {forward}`TauCeti.KLR.Parameters.IsHomogeneous.eq_ofUnits_of_isSimplyLaced`: the same for a simply
+  laced datum.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §1.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §1.
 -/
 
 public section
@@ -84,10 +87,11 @@ section GradedCoefficients
 
 variable {σ : Type*} [SetLike σ k] (𝓑 : ℤ → σ)
 
-/-- Parameters over a `ℤ`-graded coefficient ring are *homogeneous over* the grading `𝓑` when
-every leading unit `tᵢⱼ` has degree `0` and the coefficient `sᵢⱼ^(pq)` of `u^p v^q` has the
-missing degree `2(dᵢ(-aᵢⱼ) - p dᵢ - q dⱼ)`. Then every quadratic relation polynomial `Qᵢⱼ` is
-homogeneous of degree `2dᵢ(-aᵢⱼ)` when the variables have degrees `2dᵢ` and `2dⱼ`. -/
+/-- Parameters over a $`\mathbb{Z}`-graded coefficient ring are _homogeneous over_ the grading
+{lean}`𝓑` when every leading unit $`t_{ij}` has degree $`0` and the coefficient $`s_{ij}^{pq}` of
+$`u^p v^q` has the missing degree $`2(d_i(-a_{ij}) - p d_i - q d_j)`. Then every quadratic relation
+polynomial $`Q_{ij}` is homogeneous of degree $`2d_i(-a_{ij})` when the variables have degrees
+$`2d_i` and $`2d_j`. -/
 structure IsHomogeneousOver : Prop where
   /-- Leading units have degree zero. -/
   t_mem (i j : I) (h : i ≠ j) : (P.t i j h : k) ∈ 𝓑 0
@@ -97,7 +101,7 @@ structure IsHomogeneousOver : Prop where
       (A.symmetrizer i * p + A.symmetrizer j * q : ℕ) : ℤ))
 
 variable {𝓑} in
-/-- Over a coefficient ring concentrated in degree `0`, homogeneity over the grading is ordinary
+/-- Over a coefficient ring concentrated in degree $`0`, homogeneity over the grading is ordinary
 homogeneity. -/
 theorem isHomogeneousOver_iff_isHomogeneous (h𝓑 : ∀ a (b : k), b ∈ 𝓑 a ↔ a = 0 ∨ b = 0) :
     P.IsHomogeneousOver 𝓑 ↔ P.IsHomogeneous := by
@@ -124,8 +128,8 @@ theorem isHomogeneous_ofUnits (t : ∀ i j : I, i ≠ j → kˣ) (ht) :
   intro i j hij p q _
   simp
 
-/-- **Homogeneous families have no lower coefficients when each pair of distinct colours has a
-Cartan entry at least `-1`**, as in finite type: a lower monomial then involves only one of the
+/-- *Homogeneous families have no lower coefficients when each pair of distinct colours has a
+Cartan entry at least $`-1`*, as in finite type: a lower monomial then involves only one of the
 two variables, below its leading exponent, so its weight is smaller than the leading weight. -/
 theorem IsHomogeneous.eq_ofUnits
     (hA : ∀ i j : I, i ≠ j → -1 ≤ A.cartan i j ∨ -1 ≤ A.cartan j i)
@@ -279,7 +283,7 @@ theorem Q_homogeneousPart (i j : I) :
     hx₁.weightedHomogeneousComponent_same, homogeneousPart_t]
 
 /-- Homogeneous parameters give weighted homogeneous quadratic-relation polynomials.
-The variable weights are the dot degrees `2dᵢ,2dⱼ`. -/
+The variable weights are the dot degrees $`2d_i,2d_j`. -/
 theorem IsHomogeneous.Q {P : Parameters A k} (hP : P.IsHomogeneous) (i j : I) :
     (P.Q i j).IsWeightedHomogeneous ![2 * A.symmetrizer i, 2 * A.symmetrizer j]
       (2 * (A.symmetrizer i * edgeDegree A i j)) := by

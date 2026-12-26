@@ -9,26 +9,29 @@ public import TauCeti.RepresentationTheory.Induction.Clifford.Alternating.Basic
 public import TauCeti.RepresentationTheory.Induction.Clifford.Alternating.Standard
 import TauCeti.RepresentationTheory.CharacterTable.Completeness
 import TauCeti.RepresentationTheory.AsModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The four irreducible representations of `A₄`
+# The four irreducible representations of $`A_4`
 
-Over an algebraically closed field of characteristic zero, the simple representations of `A₄`
-are the three linear characters and the restricted standard representation of dimension three.
-Once a nontrivial linear character `χ` is chosen, the linear characters are `1`, `χ`, and `χ⁻¹`.
-The theorem `FDRep.simple_alternatingGroupFour_iff` identifies all four possibilities up to
-isomorphism. This makes the constituent list exhaustive when applying Clifford theory to
-`A₄ ◁ S₄`.
+Over an algebraically closed field of characteristic zero, the simple representations of $`A_4` are
+the three linear characters and the restricted standard representation of dimension three. Once a
+nontrivial linear character $`\chi` is chosen, the linear characters are $`1`, $`\chi`, and
+$`\chi^{-1}`. The theorem {forward}`FDRep.simple_alternatingGroupFour_iff` identifies all four
+possibilities up to isomorphism. This makes the constituent list exhaustive when applying Clifford
+theory to $`A_4 \trianglelefteq S_4`.
 
-Completeness follows from `TauCeti.ClassFunction.exists_nonempty_equiv`: the three distinct
+Completeness follows from {name}`TauCeti.ClassFunction.exists_nonempty_equiv`: the three distinct
 linear characters and the standard representation give four inequivalent irreducibles, matching
 the four conjugacy classes. The linear-character count and the standard representation's
 irreducibility are supplied by the imported alternating-group theory.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapters 2 and 6.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §§2.5 and 5.2.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapters 2 and 6.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §§2.5 and 5.2.
 -/
 
 public section
@@ -101,9 +104,10 @@ private theorem exists_iso_alternatingFourFamily (W : FDRep k (alternatingGroup 
     (fun i => (alternatingFourFamily (k := k) i).ρ) alternatingFourFamily_pairwise hcard W.ρ
   exact ⟨i, nonempty_fdRepIso_iff.mpr hi⟩
 
-/-- A representation of `A₄` over an algebraically closed characteristic-zero field is simple
+/-- A representation of $`A_4` over an algebraically closed characteristic-zero field is simple
 exactly when it is isomorphic to one of the three linear characters or the restricted standard
-representation. Any nontrivial linear character `χ` supplies the list `1`, `χ`, `χ⁻¹`. -/
+representation. Any nontrivial linear character {lean}`χ` supplies the list $`1`, {lean}`χ`,
+$`\chi^{-1}`. -/
 theorem simple_alternatingGroupFour_iff (W : FDRep k (alternatingGroup (Fin 4)))
     {χ : alternatingGroup (Fin 4) →* kˣ} (hχ : χ ≠ 1) :
     Simple W ↔ Nonempty (W ≅ ofLinearCharacter (1 : alternatingGroup (Fin 4) →* kˣ)) ∨

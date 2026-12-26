@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.LSPath.Stretch
 public import TauCeti.Data.Rat.ZMultiples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral subdivisions of stretched LS paths
@@ -16,16 +19,19 @@ concatenation of straight paths along integral Weyl-orbit weights of the origina
 The number of factors is exactly the stretching factor. For a dominant shape one stretching
 factor works simultaneously for every LS path, by finiteness of the set of LS encodings.
 
-`LSPath.subdivisionWord` records these factors in their original order, repeating each
-direction the prescribed number of times. `LSPath.toPLPath_stretch_eq_prod_subdivisionWord`
-identifies the concatenation with the actual stretched realization; this is not merely an
-endpoint identity. `LSPath.exists_uniform_subdivision` supplies a common factor and words of
-that length. These words provide integral straight factors for comparing path concatenation
-with tensor products. No compatibility of stretching with root operators is asserted here.
+{forward (full := TauCeti.LSPath.subdivisionWord)}`LSPath.subdivisionWord` records these factors in
+their original order, repeating each direction the prescribed number of times.
+{forward (full := TauCeti.LSPath.toPLPath_stretch_eq_prod_subdivisionWord)}`LSPath.toPLPath_stretch_eq_prod_subdivisionWord`
+identifies the concatenation with the actual stretched realization; this is not merely an endpoint
+identity.
+{forward (full := TauCeti.LSPath.exists_uniform_subdivision)}`LSPath.exists_uniform_subdivision`
+supplies a common factor and words of that length. These words provide integral straight factors for
+comparing path concatenation with tensor products. No compatibility of stretching with root
+operators is asserted here.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§4–5 (LS paths, stretching and subdivision).
 -/
 
@@ -38,8 +44,9 @@ open RootPairing
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N]
   {P : RootPairing ι ℤ M N} {b : P.Base} [Finite ι] [P.IsReduced] {lam : M}
 
-/-- The ordered word obtained by repeating the `j`-th direction `m j` times.
-When `m j = n * duration j`, this subdivides the dilation by `n` into orbit-weight segments. -/
+/-- The ordered word obtained by repeating the $`j`-th direction $`m(j)` times. When
+$`m(j) = n \cdot \operatorname{duration}(j)`, this subdivides the dilation by $`n` into orbit-weight
+segments. -/
 def subdivisionWord (π : LSPath P b lam) (m : Fin (π.length + 1) → ℕ) : List P.weylGroup :=
   (List.ofFn fun j ↦ List.replicate (m j) (π.dir j).val).flatten
 

@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Basic
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
+set_option doc.verso true
+
 /-!
 # Graded partial cyclotomic quotients
 

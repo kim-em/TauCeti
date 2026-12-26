@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 public import TauCeti.RepresentationTheory.Compact.Intertwiner.Branching
 
+set_option doc.verso true
+
 /-!
 # Petersson pairings after restriction of type
 
@@ -18,7 +20,7 @@ for any change of level.
 
 This is the branching and class-sum calculation in
 `New.Data.exists_integral_eq_mul_inner_restrictToFormY` in
-[lsernau/grh-lean, `New/UpperBound/Seesaw/SeesawIdentity.lean` at `72fead1`][seesaw].
+\[lsernau/grh-lean, `New/UpperBound/Seesaw/SeesawIdentity.lean` at `72fead1`][seesaw].
 
 [seesaw]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean
 -/
@@ -30,11 +32,12 @@ open scoped InnerProductSpace
 
 namespace ContRepresentation
 
-/-- Pair the scalar coefficient of a test form `f` with the coefficient of a form `g` of a
-possibly larger archimedean type `ρ`. If the test type occurs with multiplicity one via `e`,
-the class integral is the pairing with the restriction of `g` along `e`, times the coefficient
-`⟪w, e v⟫` divided by the dimension of the test type and the index of the level. It is enough
-for the pointwise pairing, not the individual vectors, to be invariant at the specified level. -/
+/-- Pair the scalar coefficient of a test form {lean}`f` with the coefficient of a form {lean}`g` of
+a possibly larger archimedean type {lean}`ρ`. If the test type occurs with multiplicity one via
+{lean}`e`, the class integral is the pairing with the restriction of {lean}`g` along {lean}`e`,
+times the coefficient `⟪w, e v⟫` divided by the dimension of the test type and the index of the
+level. It is enough for the pointwise pairing, not the individual vectors, to be invariant at the
+specified level. -/
 theorem relIndex_mul_finrank_mul_classIntegral_matrixCoeff_branching
     {𝕜 G H V W : Type*} [RCLike 𝕜] [Group G] [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     [CompactSpace H] [MeasurableSpace H] [BorelSpace H]

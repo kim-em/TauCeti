@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Mackey.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Endomorphisms of induced representations
 
@@ -21,13 +23,13 @@ irreducibility criterion: a division endomorphism algebra remains a division alg
 under induction when the other Mackey terms vanish. No semisimplicity hypothesis is
 needed for the comparison itself.
 
-The construction uses `TauCeti.indFDRepMap` and the characteristic-free natural-number
-formula `TauCeti.finrank_hom_indFDRep_mackey_erase`.
+The construction uses {name}`TauCeti.indFDRepMap` and the characteristic-free natural-number
+formula {name}`TauCeti.finrank_hom_indFDRep_mackey_erase`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.4, Proposition 23.
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory*, Vol. I, §10.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.4, Proposition 23.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory_, Vol. I, §10.
 -/
 
 public section

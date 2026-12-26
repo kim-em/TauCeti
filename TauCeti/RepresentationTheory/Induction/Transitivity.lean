@@ -11,94 +11,112 @@ public import Mathlib.RepresentationTheory.Coinduced
 public import TauCeti.RepresentationTheory.Induction.Basic
 public import TauCeti.RepresentationTheory.Induction.Restriction
 import TauCeti.RepresentationTheory.Coinduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of induction and coinduction
 
 This file records restriction and coinduction in stages for representations along composable monoid
 homomorphisms, and induction in stages along composable group homomorphisms. It obtains the natural
-isomorphisms from the equality of restriction functors `MonoidHom.resFunctor_comp` and
+isomorphisms from the equality of restriction functors {name}`MonoidHom.resFunctor_comp` and
 Mathlib's induction--restriction and restriction--coinduction adjunctions. This is the categorical
 core used by the subgroup form of induction.
 
-Uniqueness of adjoints produces those isomorphisms without ever saying what they *do*, and a
+Uniqueness of adjoints produces those isomorphisms without ever saying what they _do_, and a
 comparison map known only up to an abstract adjoint characterisation is of no use to a computation
 with induced characters or with the Mackey decomposition, both of which have to follow a chosen
 coset representative through the isomorphism. The second half of this file therefore evaluates them
 on representatives:
 
-`⟦κ ⊗ₜ ⟦h ⊗ₜ a⟧⟧ ↦ ⟦ψ(h) κ ⊗ₜ a⟧`,  `⟦κ ⊗ₜ a⟧ ↦ ⟦κ ⊗ₜ ⟦1 ⊗ₜ a⟧⟧`
+$`[\![ \kappa \otimes [\![ h \otimes a ]\!] ]\!] \mapsto [\![ \psi(h) \kappa \otimes a ]\!]`,
+$`[\![ \kappa \otimes a ]\!] \mapsto [\![ \kappa \otimes [\![ 1 \otimes a ]\!] ]\!]`
 
-for induction, and dually `F ↦ (κ ↦ F κ 1)`, `f ↦ (κ ↦ (h ↦ f (ψ(h) κ)))` for coinduction.
+for induction, and dually $`F \mapsto (\kappa \mapsto F \kappa 1)`,
+$`f \mapsto (\kappa \mapsto (h \mapsto f (\psi(h) \kappa)))` for coinduction.
 
 The route to these formulas is the mates calculus rather than an unfolding of
-`Adjunction.leftAdjointCompIso`. The identity `CategoryTheory.unit_conjugateEquiv` says that
-conjugate natural transformations agree after composing with the two units; since the unit of the
-induction--restriction adjunction is the generator map `a ↦ ⟦1 ⊗ₜ a⟧` and `resFunctorCompIso` is
-the identity on vectors, that identity computes the *inverse* isomorphism
-`(indFunctorCompIso φ ψ).inv` on the generator `⟦1 ⊗ₜ a⟧` of the singly induced representation,
-which is where both units land. Equivariance then spreads that single value over all group
-coordinates, giving the inverse on every generator, and the forward formula follows by inverting
-it. Both steps use the relation `⟦κ ⊗ₜ ⟦h ⊗ₜ a⟧⟧ = ⟦ψ(h) κ ⊗ₜ ⟦1 ⊗ₜ a⟧⟧` inside the coinvariants
-(`TauCeti.indV_mk_ind_mk`), which also says that the elements with inner coordinate `1`
-generate, so that the formula determines the map. The coinduction side is the same argument run
-through `CategoryTheory.conjugateEquiv_counit_symm` and the counit, which is evaluation at `1`;
-there it is the forward isomorphism that the counits compute, and the inverse that is derived.
+{name (full := CategoryTheory.Adjunction.leftAdjointCompIso)}`Adjunction.leftAdjointCompIso`. The
+identity {name}`CategoryTheory.unit_conjugateEquiv` says that conjugate natural transformations
+agree after composing with the two units; since the unit of the induction--restriction adjunction is
+the generator map $`a \mapsto [\![ 1 \otimes a ]\!]` and
+{forward (full := TauCeti.Rep.resFunctorCompIso)}`resFunctorCompIso` is the identity on vectors,
+that identity computes the _inverse_ isomorphism the inverse of
+{forward}`TauCeti.Rep.indFunctorCompIso` at $`\varphi` and $`\psi` on the generator
+$`[\![ 1 \otimes a ]\!]` of the singly induced representation, which is where both units land.
+Equivariance then spreads that single value over all group coordinates, giving the inverse on every
+generator, and the forward formula follows by inverting it. Both steps use the relation
+$`[\![ \kappa \otimes [\![ h \otimes a ]\!] ]\!] = [\![ \psi(h) \kappa \otimes [\![ 1 \otimes a ]\!] ]\!]`
+inside the coinvariants ({forward}`TauCeti.indV_mk_ind_mk`), which also says that the elements with
+inner coordinate $`1` generate, so that the formula determines the map. The coinduction side is the
+same argument run through {name}`CategoryTheory.conjugateEquiv_counit_symm` and the counit, which is
+evaluation at $`1`; there it is the forward isomorphism that the counits compute, and the inverse
+that is derived.
 
 ## Main definitions
 
-* `TauCeti.Rep.resFunctorCompIso`, `TauCeti.Rep.indFunctorCompIso`,
-  `TauCeti.Rep.coindFunctorCompIso`: restriction, induction and coinduction in stages, as natural
-  isomorphisms of functors.
-* `TauCeti.Rep.indFunctorMulEquivIso`: induction along a group isomorphism is restriction along
-  its inverse.
-* `TauCeti.Rep.indFunctorSubgroupOfIso`: induction in stages through an intermediate subgroup
-  `S ≤ T ≤ G`, with `S` identified with the subgroup `S.subgroupOf T` of `T`.
-* `Representation.indTopEquiv`: inducing the restriction of a representation to `⊤` back to the
-  whole group returns the representation, with `Representation.indTopEquiv_apply_mk` and
-  `Representation.indTopEquiv_symm_apply` computing it on generators.
+* {forward}`TauCeti.Rep.resFunctorCompIso`, {forward}`TauCeti.Rep.indFunctorCompIso`,
+  {forward}`TauCeti.Rep.coindFunctorCompIso`: restriction, induction and coinduction in stages, as
+  natural isomorphisms of functors.
+* {forward}`TauCeti.Rep.indFunctorMulEquivIso`: induction along a group isomorphism is restriction
+  along its inverse.
+* {forward}`TauCeti.Rep.indFunctorSubgroupOfIso`: induction in stages through an intermediate
+  subgroup $`S \le T \le G`, with $`S` identified with the subgroup {name}`Subgroup.subgroupOf`
+  applied to $`S` and $`T` of $`T`.
+* {forward}`Representation.indTopEquiv`: inducing the restriction of a representation to $`\top`
+  back to the whole group returns the representation, with
+  {forward}`Representation.indTopEquiv_apply_mk` and
+  {forward}`Representation.indTopEquiv_symm_apply` computing it on generators.
 
 ## Main statements
 
-* `TauCeti.Rep.indFunctorCompIso_hom_app_hom_apply_mk_mk` and
-  `TauCeti.Rep.indFunctorCompIso_inv_app_hom_apply_mk`: **induction in stages on representatives**,
-  the two directions of the isomorphism computed on the generators of the induced representation.
-* `TauCeti.Rep.eq_indFunctorCompIso_hom_app`: those formulas pin the isomorphism down. A morphism
-  of representations sending `⟦1 ⊗ₜ ⟦1 ⊗ₜ a⟧⟧` to `⟦1 ⊗ₜ a⟧` for every `a : A` *is* the
-  induction-in-stages isomorphism, which is how a comparison map built by hand is identified with
-  the adjoint one.
-* `TauCeti.Rep.indFunctorMulEquivIso_hom_app_hom_apply_mk_one`: induction along a group
-  isomorphism `e`, identified with restriction along `e⁻¹`, sends the generator `⟦1 ⊗ₜ a⟧` to `a`.
-* `TauCeti.Rep.coindFunctorCompIso_hom_app_hom_apply_coe_apply` and
-  `TauCeti.Rep.coindFunctorCompIso_inv_app_hom_apply_coe_apply_coe_apply`: **coinduction in stages
-  on functions**, the dual formulas.
-* `TauCeti.indV_mk_apply_inv`, `TauCeti.indV_mk_ind_mk` and `TauCeti.indV_ind_hom_ext`: the
-  coinvariants relation moving the group action of an induced representation into its group
-  coordinate, its form for a twice-induced representation, and the resulting extensionality
-  principle.
-* `TauCeti.Rep.ind_hom_apply_mk` and `TauCeti.Rep.ind_ind_hom_ext`: a morphism out of an induced
-  representation is the translate of its value at the group coordinate `1`, so two morphisms out of
-  a twice-induced representation already agree once they agree on `⟦1 ⊗ₜ ⟦1 ⊗ₜ a⟧⟧`.
+* {forward}`TauCeti.Rep.indFunctorCompIso_hom_app_hom_apply_mk_mk` and
+  {forward}`TauCeti.Rep.indFunctorCompIso_inv_app_hom_apply_mk`: *induction in stages on
+  representatives*, the two directions of the isomorphism computed on the generators of the induced
+  representation.
+* {forward}`TauCeti.Rep.eq_indFunctorCompIso_hom_app`: those formulas pin the isomorphism down. A
+  morphism of representations sending $`[\![ 1 \otimes [\![ 1 \otimes a ]\!] ]\!]` to
+  $`[\![ 1 \otimes a ]\!]` for every $`a : A` _is_ the induction-in-stages isomorphism, which is how
+  a comparison map built by hand is identified with the adjoint one.
+* {forward}`TauCeti.Rep.indFunctorMulEquivIso_hom_app_hom_apply_mk_one`: induction along a group
+  isomorphism $`e`, identified with restriction along $`e^{-1}`, sends the generator
+  $`[\![ 1 \otimes a ]\!]` to $`a`.
+* {forward}`TauCeti.Rep.coindFunctorCompIso_hom_app_hom_apply_coe_apply` and
+  {forward}`TauCeti.Rep.coindFunctorCompIso_inv_app_hom_apply_coe_apply_coe_apply`: *coinduction in
+  stages on functions*, the dual formulas.
+* {forward}`TauCeti.indV_mk_apply_inv`, {forward}`TauCeti.indV_mk_ind_mk` and
+  {forward}`TauCeti.indV_ind_hom_ext`: the coinvariants relation moving the group action of an
+  induced representation into its group coordinate, its form for a twice-induced representation, and
+  the resulting extensionality principle.
+* {forward}`TauCeti.Rep.ind_hom_apply_mk` and {forward}`TauCeti.Rep.ind_ind_hom_ext`: a morphism out
+  of an induced representation is the translate of its value at the group coordinate $`1`, so two
+  morphisms out of a twice-induced representation already agree once they agree on
+  $`[\![ 1 \otimes [\![ 1 \otimes a ]\!] ]\!]`.
 
 ## Implementation notes
 
-The four representative formulas are tagged with the pre-order `@[simp↓]` rather than `@[simp]`,
-like `TauCeti.Rep.resFunctorCompIso_hom_app_apply` above them. Their left-hand sides are readable
-but not in post-order `simp`-normal form: on the induction side `Representation.IndV.mk φ ρ h` is a
-reducible abbreviation that `simp` unfolds to `Representation.Coinvariants.mk _ (single h 1 ⊗ₜ a)`,
-and on the coinduction side `simp` rewrites the source and target of
-`(coindFunctorCompIso φ ψ).hom.app A`, which appear as implicit arguments, with
-`CategoryTheory.Functor.comp_obj` and `Rep.coindFunctor_obj`. A plain `@[simp]` tag is therefore
-rejected by the `simpNF` linter and would never fire, and restating the formulas in the linter's
-normal form is not a way out: that form pairs rewritten implicit type arguments with an unrewritten
-`Representation.IntertwiningMap.instFunLike` instance argument, which no surface syntax elaborates
-to. `@[simp↓]` fires the lemma before those subterms are normalised, so `simp` closes goals stated
-in the readable form, and `rw` and `exact` still apply the lemmas as usual.
+The four representative formulas are tagged with the pre-order {attr}`@[simp↓]` rather than
+{attr}`@[simp]`, like {forward}`TauCeti.Rep.resFunctorCompIso_hom_app_apply` above them. Their
+left-hand sides are readable but not in post-order {tactic}`simp`-normal form: on the induction side
+{name}`Representation.IndV.mk` applied to φ, ρ and h is a reducible abbreviation that {tactic}`simp`
+unfolds to {name}`Representation.Coinvariants.mk` applied to
+$`\operatorname{single}(h, 1) \otimes a`, and on the coinduction side {tactic}`simp` rewrites the
+source and target of the component at $`A` of the forward map of
+{forward}`TauCeti.Rep.coindFunctorCompIso` for $`\varphi` and $`\psi`, which appear as implicit
+arguments, with {name}`CategoryTheory.Functor.comp_obj` and {name}`Rep.coindFunctor_obj`. A plain
+{attr}`@[simp]` tag is therefore rejected by the {name}`Batteries.Linter.simpNF` linter and would
+never fire, and restating the formulas in the linter's normal form is not a way out:
+that form pairs rewritten implicit type arguments with an unrewritten
+{name}`Representation.IntertwiningMap.instFunLike` instance argument, which no surface syntax
+elaborates to. {attr}`@[simp↓]` fires the lemma before those subterms are normalised, so
+{tactic}`simp` closes goals stated in the readable form, and {tactic}`rw` and {tactic}`exact` still
+apply the lemmas as usual.
 
 ## References
 
-C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, §10, and J.-P. Serre,
-*Linear Representations of Finite Groups*, §7.
+C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, §10, and J.-P. Serre,
+_Linear Representations of Finite Groups_, §7.
 -/
 
 public section
@@ -113,18 +131,20 @@ variable {k : Type u} {G : Type v} {H : Type w} {K : Type x}
 
 /-! ### Generators of induced and coinduced representations
 
-The lemmas of this section speak only about `Representation.IndV` and `Representation.coindV` and
-mention no object of `Rep`, so they are not declared in the `Rep` namespace. They also stay out of a
-`Representation` namespace: `scripts/lint-dot-notation.py` rejects a Mathlib type namespace nested
-inside `TauCeti`, because the resulting name would not give dot notation on `Representation`. -/
+The lemmas of this section speak only about {name}`Representation.IndV` and
+{name}`Representation.coindV` and mention no object of {name}`Rep`, so they are not declared in the
+{name}`Rep` namespace. They also stay out of a {name}`Representation` namespace: the script
+scripts/lint-dot-notation.py rejects a Mathlib type namespace nested inside TauCeti, because the
+resulting name would not give dot notation on {name}`Representation`. -/
 
 section IndV
 
 variable [CommRing k] [Group G] [Group H] [Group K]
 
 /-- Moving the group action out of an induced representation into its group coordinate:
-`⟦κ ⊗ₜ τ h⁻¹ y⟧ = ⟦ψ(h) κ ⊗ₜ y⟧`. This is `Representation.Coinvariants.mk_tmul_inv` for the
-tensor product defining `Representation.IndV`. -/
+$`[\![ \kappa \otimes \tau(h^{-1}) y ]\!] = [\![ \psi(h) \kappa \otimes y ]\!]`. This is
+{name}`Representation.Coinvariants.mk_tmul_inv` for the tensor product defining
+{name}`Representation.IndV`. -/
 lemma indV_mk_apply_inv {W : Type*} [AddCommGroup W] [Module k W] (ψ : H →* K)
     (τ : Representation k H W) (h : H) (κ : K) (y : W) :
     Representation.IndV.mk ψ τ κ (τ h⁻¹ y) = Representation.IndV.mk ψ τ (ψ h * κ) y := by
@@ -133,8 +153,9 @@ lemma indV_mk_apply_inv {W : Type*} [AddCommGroup W] [Module k W] (ψ : H →* K
   simp [Representation.ofMulAction_single]
 
 /-- Moving the inner group coordinate of a twice-induced representation out to the outer one:
-`⟦κ ⊗ₜ ⟦h ⊗ₜ a⟧⟧ = ⟦ψ(h) κ ⊗ₜ ⟦1 ⊗ₜ a⟧⟧`. Every element of `Ind_ψ (Ind_φ A)` is therefore a sum of
-elements whose inner coordinate is `1`, which is what makes the two representative formulas below
+$`[\![ \kappa \otimes [\![ h \otimes a ]\!] ]\!] = [\![ \psi(h) \kappa \otimes [\![ 1 \otimes a ]\!] ]\!]`.
+Every element of $`\operatorname{Ind}_{\psi}(\operatorname{Ind}_{\varphi} A)` is therefore a sum of
+elements whose inner coordinate is $`1`, which is what makes the two representative formulas below
 determine the induction-in-stages isomorphism. -/
 lemma indV_mk_ind_mk {V : Type*} [AddCommGroup V] [Module k V] (φ : G →* H) (ψ : H →* K)
     (ρ : Representation k G V) (h : H) (κ : K) (a : V) :
@@ -144,7 +165,7 @@ lemma indV_mk_ind_mk {V : Type*} [AddCommGroup V] [Module k V] (φ : G →* H) (
   rw [← indV_mk_apply_inv ψ (Representation.ind φ ρ) h κ, Representation.ind_mk, inv_inv, one_mul]
 
 /-- Two linear maps out of a twice-induced representation agree as soon as they agree on the
-elements `⟦κ ⊗ₜ ⟦1 ⊗ₜ a⟧⟧` whose inner group coordinate is `1`. -/
+elements $`[\![ \kappa \otimes [\![ 1 \otimes a ]\!] ]\!]` whose inner group coordinate is $`1`. -/
 lemma indV_ind_hom_ext {V W : Type*} [AddCommGroup V] [Module k V] [AddCommGroup W]
     [Module k W] (φ : G →* H) (ψ : H →* K) (ρ : Representation k G V)
     {f g : Representation.IndV ψ (Representation.ind φ ρ) →ₗ[k] W}
@@ -171,15 +192,16 @@ section Restriction
 variable [Semiring k] [Monoid G] [Monoid H] [Monoid K]
 
 /-- Restriction along two composable group homomorphisms is naturally isomorphic to restriction
-along their composite.  The two functors are in fact equal (`MonoidHom.resFunctor_comp`), so this is
-that equality read as an isomorphism. -/
+along their composite. The two functors are in fact equal ({name}`MonoidHom.resFunctor_comp`), so
+this is that equality read as an isomorphism. -/
 def Rep.resFunctorCompIso (φ : G →* H) (ψ : H →* K) :
     Rep.resFunctor.{max u v w x z} (k := k) ψ ⋙
       Rep.resFunctor.{max u v w x z} (k := k) φ ≅
         Rep.resFunctor.{max u v w x z} (k := k) (ψ.comp φ) :=
   eqToIso (MonoidHom.resFunctor_comp ψ φ).symm
 
-/-- The forward component of `resFunctorCompIso` acts as the identity on vectors. -/
+/-- The forward component of {name (full := TauCeti.Rep.resFunctorCompIso)}`resFunctorCompIso` acts
+as the identity on vectors. -/
 @[simp↓]
 lemma Rep.resFunctorCompIso_hom_app_apply (φ : G →* H) (ψ : H →* K)
     (A : Rep.{max u v w x z} k K) (x : A.V) :
@@ -187,7 +209,8 @@ lemma Rep.resFunctorCompIso_hom_app_apply (φ : G →* H) (ψ : H →* K)
   unfold Rep.resFunctorCompIso
   rfl
 
-/-- The inverse component of `resFunctorCompIso` acts as the identity on vectors. -/
+/-- The inverse component of {name (full := TauCeti.Rep.resFunctorCompIso)}`resFunctorCompIso` acts
+as the identity on vectors. -/
 @[simp↓]
 lemma Rep.resFunctorCompIso_inv_app_apply (φ : G →* H) (ψ : H →* K)
     (A : Rep.{max u v w x z} k K) (x : A.V) :
@@ -224,10 +247,12 @@ lemma Rep.conjugateEquiv_indFunctorCompIso_inv (φ : G →* H) (ψ : H →* K) :
         (Rep.resFunctorCompIso.{u, v, w, x, z} φ ψ).hom :=
   Adjunction.conjugateEquiv_leftAdjointCompIso_inv _ _ _ _
 
-/-- The induction-in-stages isomorphism, backwards, on the generator `⟦1 ⊗ₜ a⟧`. This is the
-adjunction identity `unit_conjugateEquiv` read on elements: both units are generator maps and
-`resFunctorCompIso` is the identity on vectors, so the abstract characterisation
-`conjugateEquiv_indFunctorCompIso_inv` becomes this single value. -/
+/-- The induction-in-stages isomorphism, backwards, on the generator $`[\![ 1 \otimes a ]\!]`. This
+is the adjunction identity {name}`unit_conjugateEquiv` read on elements: both units are generator
+maps and {name (full := TauCeti.Rep.resFunctorCompIso)}`resFunctorCompIso` is the identity on
+vectors, so the abstract characterisation
+{name (full := TauCeti.Rep.conjugateEquiv_indFunctorCompIso_inv)}`conjugateEquiv_indFunctorCompIso_inv`
+becomes this single value. -/
 private lemma Rep.indFunctorCompIso_inv_app_hom_apply_mk_one (φ : G →* H) (ψ : H →* K)
     (A : Rep.{max u v w x z} k G) (a : A) :
     ((Rep.indFunctorCompIso.{u, v, w, x, z} φ ψ).inv.app A).hom
@@ -250,10 +275,10 @@ private lemma Rep.indFunctorCompIso_inv_app_hom_apply_mk_one (φ : G →* H) (ψ
     Rep.indResAdjunction_unit_app_hom_apply, Rep.resFunctorCompIso_hom_app_apply] at key
   exact key.symm
 
-/-- A morphism out of an induced representation is the `κ⁻¹`-translate of its value at the group
-coordinate `1`: it sends `⟦κ ⊗ₜ b⟧` to `Y.ρ κ⁻¹` of its value on `⟦1 ⊗ₜ b⟧`. Together with
-`TauCeti.indV_ind_hom_ext` this is what lets a formula at the coordinate `1` determine a
-morphism out of an induced representation. -/
+/-- A morphism out of an induced representation is the $`\kappa^{-1}`-translate of its value at the
+group coordinate $`1`: it sends $`[\![ \kappa \otimes b ]\!]` to {lean}`Y.ρ κ⁻¹` of its value on
+$`[\![ 1 \otimes b ]\!]`. Together with {name}`TauCeti.indV_ind_hom_ext` this is what lets a formula
+at the coordinate $`1` determine a morphism out of an induced representation. -/
 lemma Rep.ind_hom_apply_mk {J : Type y} [Group J] (σ : J →* K) {B : Rep.{z} k J}
     {Y : Rep.{max u x z} k K} (f : Rep.ind σ B ⟶ Y) (κ : K) (b : B) :
     f.hom (Representation.IndV.mk σ B.ρ κ b) =
@@ -263,10 +288,10 @@ lemma Rep.ind_hom_apply_mk {J : Type y} [Group J] (σ : J →* K) {B : Rep.{z} k
     simp
   rw [hsrc, Rep.hom_comm_apply]
 
-/-- Two morphisms of `K`-representations out of a twice-induced representation agree as soon as
-they agree on the elements `⟦1 ⊗ₜ ⟦1 ⊗ₜ a⟧⟧`. This is the `Rep`-morphism companion of
-`TauCeti.indV_ind_hom_ext`: equivariance removes the outer group coordinate from its
-hypothesis. -/
+/-- Two morphisms of {lean}`K`-representations out of a twice-induced representation agree as soon
+as they agree on the elements $`[\![ 1 \otimes [\![ 1 \otimes a ]\!] ]\!]`. This is the
+{name}`Rep`-morphism companion of {name}`TauCeti.indV_ind_hom_ext`: equivariance removes the outer
+group coordinate from its hypothesis. -/
 lemma Rep.ind_ind_hom_ext (φ : G →* H) (ψ : H →* K) (A : Rep.{max u v w x z} k G)
     {B : Rep.{max u v w x z} k K}
     {f g : (Rep.indFunctor.{max u v w x z} k φ ⋙
@@ -284,9 +309,11 @@ lemma Rep.ind_ind_hom_ext (φ : G →* H) (ψ : H →* K) (A : Rep.{max u v w x 
     Rep.ind_hom_apply_mk ψ (B := Rep.ind φ A) f κ _,
     Rep.ind_hom_apply_mk ψ (B := Rep.ind φ A) g κ _, hfg]
 
-/-- **Induction in stages on representatives, backwards**: the inverse of the induction-in-stages
-isomorphism sends `⟦κ ⊗ₜ a⟧` to `⟦κ ⊗ₜ ⟦1 ⊗ₜ a⟧⟧`. Tagged `@[simp↓]` rather than `@[simp]` because
-`simp` unfolds the reducible `Representation.IndV.mk` in the left-hand side. -/
+/-- *Induction in stages on representatives, backwards*: the inverse of the induction-in-stages
+isomorphism sends $`[\![ \kappa \otimes a ]\!]` to
+$`[\![ \kappa \otimes [\![ 1 \otimes a ]\!] ]\!]`. Tagged {attr}`@[simp↓]` rather than
+{attr}`@[simp]` because {tactic}`simp` unfolds the reducible {name}`Representation.IndV.mk` in the
+left-hand side. -/
 @[simp↓]
 lemma Rep.indFunctorCompIso_inv_app_hom_apply_mk (φ : G →* H) (ψ : H →* K)
     (A : Rep.{max u v w x z} k G) (κ : K) (a : A) :
@@ -298,10 +325,11 @@ lemma Rep.indFunctorCompIso_inv_app_hom_apply_mk (φ : G →* H) (ψ : H →* K)
     Rep.indFunctorCompIso_inv_app_hom_apply_mk_one]
   simp
 
-/-- **Induction in stages on representatives**: the induction-in-stages isomorphism sends
-`⟦κ ⊗ₜ ⟦h ⊗ₜ a⟧⟧` to `⟦ψ(h) κ ⊗ₜ a⟧`. This is the explicit formula the character and Mackey
-computations consume, in place of the abstract adjoint comparison. Tagged `@[simp↓]` for the same
-reason as `TauCeti.Rep.indFunctorCompIso_inv_app_hom_apply_mk`. -/
+/-- *Induction in stages on representatives*: the induction-in-stages isomorphism sends
+$`[\![ \kappa \otimes [\![ h \otimes a ]\!] ]\!]` to $`[\![ \psi(h) \kappa \otimes a ]\!]`. This is
+the explicit formula the character and Mackey computations consume, in place of the abstract adjoint
+comparison. Tagged {attr}`@[simp↓]` for the same reason as
+{name}`TauCeti.Rep.indFunctorCompIso_inv_app_hom_apply_mk`. -/
 @[simp↓]
 lemma Rep.indFunctorCompIso_hom_app_hom_apply_mk_mk (φ : G →* H) (ψ : H →* K)
     (A : Rep.{max u v w x z} k G) (h : H) (κ : K) (a : A) :
@@ -313,10 +341,12 @@ lemma Rep.indFunctorCompIso_hom_app_hom_apply_mk_mk (φ : G →* H) (ψ : H →*
   rw [← hinv, ← Rep.comp_apply, (Rep.indFunctorCompIso.{u, v, w, x, z} φ ψ).inv_hom_id_app,
     Rep.id_apply]
 
-/-- **The induction-in-stages isomorphism is determined by its values on the generators.** A
-morphism of `K`-representations `Ind_ψ (Ind_φ A) ⟶ Ind_{ψφ} A` sending `⟦1 ⊗ₜ ⟦1 ⊗ₜ a⟧⟧` to
-`⟦1 ⊗ₜ a⟧` for every `a : A` is the induction-in-stages isomorphism. This is how a comparison map
-built by hand is identified with the adjoint one produced by `TauCeti.Rep.indFunctorCompIso`. -/
+/-- *The induction-in-stages isomorphism is determined by its values on the generators.* A morphism
+of {lean}`K`-representations
+$`\operatorname{Ind}_{\psi}(\operatorname{Ind}_{\varphi} A) \longrightarrow \operatorname{Ind}_{\psi\varphi} A`
+sending $`[\![ 1 \otimes [\![ 1 \otimes a ]\!] ]\!]` to $`[\![ 1 \otimes a ]\!]` for every $`a : A`
+is the induction-in-stages isomorphism. This is how a comparison map built by hand is identified
+with the adjoint one produced by {name}`TauCeti.Rep.indFunctorCompIso`. -/
 lemma Rep.eq_indFunctorCompIso_hom_app (φ : G →* H) (ψ : H →* K) (A : Rep.{max u v w x z} k G)
     {f : (Rep.indFunctor.{max u v w x z} k φ ⋙
         Rep.indFunctor.{max u v w x z} k ψ).obj A ⟶
@@ -327,9 +357,10 @@ lemma Rep.eq_indFunctorCompIso_hom_app (φ : G →* H) (ψ : H →* K) (A : Rep.
   refine Rep.ind_ind_hom_ext φ ψ A fun a => ?_
   rw [hf, Rep.indFunctorCompIso_hom_app_hom_apply_mk_mk φ ψ A 1 1 a, map_one, one_mul]
 
-/-- **Induction along an isomorphism is restriction along its inverse.** For `e : G ≃* H`,
-`Ind_e ≅ Res_{e⁻¹}` as functors `Rep k G ⥤ Rep k H`: both are left adjoint to `Res_e`, which is an
-equivalence (`MulEquiv.resFunctorEquiv`). -/
+/-- *Induction along an isomorphism is restriction along its inverse.* For {lean}`e : G ≃* H`,
+$`\operatorname{Ind}_e \cong \operatorname{Res}_{e^{-1}}` as functors {lean}`Rep k G ⥤ Rep k H`:
+both are left adjoint to $`\operatorname{Res}_e`, which is an equivalence
+({name}`MulEquiv.resFunctorEquiv`). -/
 noncomputable def Rep.indFunctorMulEquivIso (e : G ≃* H) :
     Rep.indFunctor.{max u v w z} k e.toMonoidHom ≅
       Rep.resFunctor.{max u v w z} e.symm.toMonoidHom :=
@@ -338,11 +369,12 @@ noncomputable def Rep.indFunctorMulEquivIso (e : G ≃* H) :
         (eqToIso (MulEquiv.resFunctorEquiv_functor e))) ≪≫
     eqToIso (MulEquiv.resFunctorEquiv_inverse e)
 
-/-- **Induction along an isomorphism on generators**: the isomorphism
-`TauCeti.Rep.indFunctorMulEquivIso` sends the generator `⟦1 ⊗ₜ a⟧` to `a`. This is
-`Adjunction.unit_leftAdjointUniq_hom_app` read on `a`: the unit of the induction--restriction
-adjunction is the generator map `a ↦ ⟦1 ⊗ₜ a⟧`, and the unit of the adjunction coming from the
-restriction equivalence is the identity (`MulEquiv.resFunctorEquiv_counitIso`). -/
+/-- *Induction along an isomorphism on generators*: the isomorphism
+{name}`TauCeti.Rep.indFunctorMulEquivIso` sends the generator $`[\![ 1 \otimes a ]\!]` to {lean}`a`.
+This is {name}`Adjunction.unit_leftAdjointUniq_hom_app` read on {lean}`a`: the unit of the
+induction--restriction adjunction is the generator map $`a \mapsto [\![ 1 \otimes a ]\!]`, and the
+unit of the adjunction coming from the restriction equivalence is the identity
+({name}`MulEquiv.resFunctorEquiv_counitIso`). -/
 lemma Rep.indFunctorMulEquivIso_hom_app_hom_apply_mk_one (e : G ≃* H)
     (A : Rep.{max u v w z} k G) (a : A) :
     ((Rep.indFunctorMulEquivIso.{u, v, w, z} e).hom.app A).hom
@@ -394,10 +426,10 @@ private lemma Rep.indFunctorSubgroupOfCompEqIso_hom_app_hom_apply_mk {S T : Subg
         (S.subtype.comp (Subgroup.subgroupOfEquivOfLe h).toMonoidHom) A.ρ g a := by
   rfl
 
-/-- **Induction in stages through an intermediate subgroup.** For subgroups `S ≤ T` of `G`,
-inducing a representation of `S`, viewed as the subgroup `S.subgroupOf T` of `T`, first to `T`
-and then to `G` is inducing it from `S` to `G` directly. The identification of `S.subgroupOf T`
-with `S` is `Subgroup.subgroupOfEquivOfLe`. -/
+/-- *Induction in stages through an intermediate subgroup.* For subgroups $`S \le T` of {lean}`G`,
+inducing a representation of {lean}`S`, viewed as the subgroup {lean}`S.subgroupOf T` of {lean}`T`,
+first to {lean}`T` and then to {lean}`G` is inducing it from {lean}`S` to {lean}`G` directly. The
+identification of {lean}`S.subgroupOf T` with {lean}`S` is {name}`Subgroup.subgroupOfEquivOfLe`. -/
 noncomputable def Rep.indFunctorSubgroupOfIso {S T : Subgroup G} (h : S ≤ T) :
     Rep.indFunctor.{max u v z} k (S.subgroupOf T).subtype ⋙
         Rep.indFunctor.{max u v z} k T.subtype ≅
@@ -431,8 +463,8 @@ private lemma Rep.indMap_subgroupOfEquivOfLe_hom_apply_mk_one {S T : Subgroup G}
   -- cancel; both coefficient maps therefore act as the identity on `a`.
   rw [generator, Rep.indFunctorMulEquivIso_hom_app_hom_apply_mk_one]
 
-/-- Induction in stages through `S ≤ T ≤ G` sends the nested generator with group coordinates
-`g` and `t` to the generator with coordinate `t * g`. -/
+/-- Induction in stages through $`S \le T \le G` sends the nested generator with group coordinates
+{lean}`g` and {lean}`t` to the generator with coordinate $`t \cdot g`. -/
 @[simp↓]
 lemma Rep.indFunctorSubgroupOfIso_hom_app_hom_apply_mk_mk {S T : Subgroup G} (h : S ≤ T)
     (A : Rep.{max u v z} k (S.subgroupOf T)) (t : T) (g : G) (a : A) :
@@ -450,7 +482,7 @@ lemma Rep.indFunctorSubgroupOfIso_hom_app_hom_apply_mk_mk {S T : Subgroup G} (h 
   simp only [Rep.indFunctor_obj]
   exact Rep.indMap_subgroupOfEquivOfLe_hom_apply_mk_one.{u, v, z} h A ((t : G) * g) a
 
-/-- The inverse of induction in stages through `S ≤ T ≤ G` inserts the identity as the inner
+/-- The inverse of induction in stages through $`S \le T \le G` inserts the identity as the inner
 group coordinate. -/
 @[simp↓]
 lemma Rep.indFunctorSubgroupOfIso_inv_app_hom_apply_mk {S T : Subgroup G} (h : S ≤ T)
@@ -494,10 +526,10 @@ lemma Rep.conjugateEquiv_symm_coindFunctorCompIso_hom (φ : G →* H) (ψ : H �
   unfold Rep.coindFunctorCompIso
   exact Equiv.symm_apply_apply _ _
 
-/-- The coinduction-in-stages isomorphism evaluated at `1`: it reads off the value of a doubly
-coinduced function at the pair `(1, 1)`. This is the adjunction identity
-`conjugateEquiv_counit_symm` read on elements, the dual of
-`TauCeti.Rep.indFunctorCompIso_inv_app_hom_apply_mk_one`. -/
+/-- The coinduction-in-stages isomorphism evaluated at $`1`: it reads off the value of a doubly
+coinduced function at the pair $`(1, 1)`. This is the adjunction identity
+{name}`conjugateEquiv_counit_symm` read on elements, the dual of
+{name}`TauCeti.Rep.indFunctorCompIso_inv_app_hom_apply_mk_one`. -/
 private lemma Rep.coindFunctorCompIso_hom_app_hom_apply_coe_one (φ : G →* H) (ψ : H →* K)
     (A : Rep.{max u v w x} k G) (F : Rep.coind ψ (Rep.coind φ A)) :
     (((Rep.coindFunctorCompIso φ ψ).hom.app A).hom F).val 1 = (F.val 1).val 1 := by
@@ -517,12 +549,12 @@ private lemma Rep.coindFunctorCompIso_hom_app_hom_apply_coe_one (φ : G →* H) 
     Rep.resCoindAdjunction_counit_app_hom_apply, Rep.resFunctorCompIso_inv_app_apply] at key
   exact key
 
-/-- **Coinduction in stages on functions**: the coinduction-in-stages isomorphism sends an
-`H`-equivariant function `F : K → coind φ A`, whose values are themselves the `G`-equivariant
-functions `H → A`, to `κ ↦ F κ 1`. This is the dual of
-`TauCeti.Rep.indFunctorCompIso_hom_app_hom_apply_mk_mk`, and is obtained from its value at `1` by
-`K`-equivariance. Tagged `@[simp↓]` rather than `@[simp]` because `simp` rewrites the source and
-target of the isomorphism component in the left-hand side. -/
+/-- *Coinduction in stages on functions*: the coinduction-in-stages isomorphism sends an
+{lean}`H`-equivariant function $`F : K \to \operatorname{coind}(\varphi, A)`, whose values are
+themselves the {lean}`G`-equivariant functions $`H \to A`, to $`\kappa \mapsto F \kappa 1`. This is
+the dual of {name}`TauCeti.Rep.indFunctorCompIso_hom_app_hom_apply_mk_mk`, and is obtained from its
+value at $`1` by {lean}`K`-equivariance. Tagged {attr}`@[simp↓]` rather than {attr}`@[simp]` because
+{tactic}`simp` rewrites the source and target of the isomorphism component in the left-hand side. -/
 @[simp↓]
 lemma Rep.coindFunctorCompIso_hom_app_hom_apply_coe_apply (φ : G →* H) (ψ : H →* K)
     (A : Rep.{max u v w x} k G) (F : Rep.coind ψ (Rep.coind φ A)) (κ : K) :
@@ -536,10 +568,11 @@ lemma Rep.coindFunctorCompIso_hom_app_hom_apply_coe_apply (φ : G →* H) (ψ : 
   rw [Representation.coe_coind_apply, Representation.coe_coind_apply] at h1
   simpa using h1
 
-/-- **Coinduction in stages on functions, backwards**: the inverse of the coinduction-in-stages
-isomorphism turns a `G`-equivariant function `f : K → A` into `κ ↦ (h ↦ f (ψ(h) κ))`, the dual of
-`TauCeti.Rep.indFunctorCompIso_inv_app_hom_apply_mk`. Tagged `@[simp↓]` for the same reason as
-`TauCeti.Rep.coindFunctorCompIso_hom_app_hom_apply_coe_apply`. -/
+/-- *Coinduction in stages on functions, backwards*: the inverse of the coinduction-in-stages
+isomorphism turns a {lean}`G`-equivariant function $`f : K \to A` into
+$`\kappa \mapsto (h \mapsto f (\psi(h) \kappa))`, the dual of
+{name}`TauCeti.Rep.indFunctorCompIso_inv_app_hom_apply_mk`. Tagged {attr}`@[simp↓]` for the same
+reason as {name}`TauCeti.Rep.coindFunctorCompIso_hom_app_hom_apply_coe_apply`. -/
 @[simp↓]
 lemma Rep.coindFunctorCompIso_inv_app_hom_apply_coe_apply_coe_apply (φ : G →* H) (ψ : H →* K)
     (A : Rep.{max u v w x} k G) (f : Rep.coind (ψ.comp φ) A) (κ : K) (h : H) :
@@ -573,9 +606,9 @@ universe u v
 variable {k : Type u} {G : Type v} {V : Type (max u v)} [CommRing k] [Group G] [AddCommGroup V]
   [Module k V]
 
-/-- **Induction from the whole group undoes restriction to it.** The representation of `G` induced
-from `⊤` by the restriction of `ρ` to `⊤` is equivalent to `ρ`; it sends `⟦g ⊗ₜ v⟧` to `ρ g⁻¹ v`
-(`Representation.indTopEquiv_apply_mk`). -/
+/-- *Induction from the whole group undoes restriction to it.* The representation of {lean}`G`
+induced from $`\top` by the restriction of {lean}`ρ` to $`\top` is equivalent to {lean}`ρ`; it sends
+$`[\![ g \otimes v ]\!]` to $`\rho g^{-1} v` ({forward}`Representation.indTopEquiv_apply_mk`). -/
 noncomputable def indTopEquiv (ρ : Representation k G V) :
     (ind (⊤ : Subgroup G).subtype (ρ.comp (⊤ : Subgroup G).subtype)).Equiv ρ :=
   -- Induction along the isomorphism `Subgroup.topEquiv` is restriction along its inverse
@@ -586,8 +619,9 @@ noncomputable def indTopEquiv (ρ : Representation k G V) :
     (Subgroup.topEquiv (G := G))).app
     (Rep.of (ρ.comp (⊤ : Subgroup G).subtype)))
 
-/-- `Representation.indTopEquiv` sends the generator `⟦1 ⊗ₜ v⟧` to `v`: the case
-`e = Subgroup.topEquiv` of `TauCeti.Rep.indFunctorMulEquivIso_hom_app_hom_apply_mk_one`. -/
+/-- {name}`Representation.indTopEquiv` sends the generator $`[\![ 1 \otimes v ]\!]` to {lean}`v`:
+the case $`e` equal to {name}`Subgroup.topEquiv` of
+{name}`TauCeti.Rep.indFunctorMulEquivIso_hom_app_hom_apply_mk_one`. -/
 private lemma indTopEquiv_apply_mk_one (ρ : Representation k G V) (v : V) :
     indTopEquiv ρ (IndV.mk (⊤ : Subgroup G).subtype (ρ.comp (⊤ : Subgroup G).subtype) 1 v) =
       v :=
@@ -597,7 +631,8 @@ private lemma indTopEquiv_apply_mk_one (ρ : Representation k G V) (v : V) :
     (Rep.of (ρ.comp (⊤ : Subgroup G).subtype)) v
 
 -- Pre-order simplification evaluates the map before `simp` unfolds `Representation.IndV.mk`.
-/-- **`Representation.indTopEquiv` on generators**: it sends `⟦g ⊗ₜ v⟧` to `ρ g⁻¹ v`. -/
+/-- *{name}`Representation.indTopEquiv` on generators*: it sends $`[\![ g \otimes v ]\!]` to
+{lean}`ρ g⁻¹ v`. -/
 @[simp↓]
 lemma indTopEquiv_apply_mk (ρ : Representation k G V) (g : G) (v : V) :
     indTopEquiv ρ (IndV.mk (⊤ : Subgroup G).subtype (ρ.comp (⊤ : Subgroup G).subtype) g v) =
@@ -610,7 +645,9 @@ lemma indTopEquiv_apply_mk (ρ : Representation k G V) (g : G) (v : V) :
   refine (IntertwiningMap.isIntertwining _ _ (indTopEquiv ρ).toIntertwiningMap g⁻¹ _).trans ?_
   exact congrArg (ρ g⁻¹) (indTopEquiv_apply_mk_one ρ v)
 
-/-- **The inverse of `Representation.indTopEquiv`** sends `v` to the generator `⟦1 ⊗ₜ v⟧`. -/
+/-- *The inverse of {name}`Representation.indTopEquiv`* sends {lean}`v` to the generator
+$`[\![ 1 \otimes v ]\!]`.
+-/
 @[simp]
 lemma indTopEquiv_symm_apply (ρ : Representation k G V) (v : V) :
     (indTopEquiv ρ).symm v =

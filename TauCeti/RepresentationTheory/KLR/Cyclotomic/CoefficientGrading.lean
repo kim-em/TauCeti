@@ -13,41 +13,48 @@ import TauCeti.Algebra.Module.GradedModule.HomogeneousGenerators
 import TauCeti.RepresentationTheory.KLR.Cyclotomic.Finite
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 import TauCeti.RingTheory.TwoSidedIdeal.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading cyclotomic quiver Hecke algebras over a graded coefficient ring
 
-Let the coefficient ring `B` be graded by `𝓑 : ℤ → σ`, and let the parameters be homogeneous
-over `𝓑` (`TauCeti.KLR.Parameters.IsHomogeneousOver`), so that the quiver Hecke algebra `R_B(P)`
-is graded by total degree (`TauCeti.KLR.QuiverHeckeAlgebra.totalGradedPiece`). The cyclotomic
-generators `y₁ ^ Λ(i₁) e(i)` are words in coloured generators, of total degree
-`2 Λ(i₁) d_(i₁)`, so the cyclotomic ideal is homogeneous and the total grading descends to the
-cyclotomic quotient `R^Λ_B(P)`: its piece of degree `d` is the image of the piece of degree `d`
-of `R_B(P)`. The coefficient ring acts by a graded action, and the quotient map is a graded ring
-homomorphism (`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.mkGradedRingHom`), so it commutes with
-the homogeneous projections (`GradedRingHom.map_directSumDecompose`).
+Let the coefficient ring $`B` be graded by $`\mathcal{B} : \mathbb{Z} \to \sigma`, and let the
+parameters be homogeneous over $`\mathcal{B}` ({name}`TauCeti.KLR.Parameters.IsHomogeneousOver`), so
+that the quiver Hecke algebra $`R_B(P)` is graded by total degree
+({name}`TauCeti.KLR.QuiverHeckeAlgebra.totalGradedPiece`). The cyclotomic generators
+$`y_1^{\Lambda}(i_1) e(i)` are words in coloured generators, of total degree
+$`2 \Lambda(i_1) d_{i_1}`, so the cyclotomic ideal is homogeneous and the total grading descends to
+the cyclotomic quotient $`R^{\Lambda}_B(P)`: its piece of degree $`d` is the image of the piece of
+degree $`d` of $`R_B(P)`. The coefficient ring acts by a graded action, and the quotient map is a
+graded ring homomorphism ({forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.mkGradedRingHom`), so
+it commutes with the homogeneous projections ({name}`GradedRingHom.map_directSumDecompose`).
 
-When `B` sits in degree `0` these are the pieces
-`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedPiece` of the grading for homogeneous parameters
-(`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.toAddSubgroup_gradedPiece`). The point of a graded
-base is that it allows lower terms of the parameter polynomials, as for the universal ring of
-filtered parameters graded by the missing degrees of its lower coefficients. Kang and Kashiwara
-prove their projectivity theorem for cyclotomic quotients over such a nonnegatively graded base.
+When $`B` sits in degree $`0` these are the pieces
+{name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedPiece` of the grading for homogeneous
+parameters ({forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.toAddSubgroup_gradedPiece`). The
+point of a graded base is that it allows lower terms of the parameter polynomials, as for the
+universal ring of filtered parameters graded by the missing degrees of its lower coefficients. Kang
+and Kashiwara prove their projectivity theorem for cyclotomic quotients over such a nonnegatively
+graded base.
 
 ## Main results
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.isHomogeneous_cyclotomicIdeal_totalGradedPiece`: the cyclotomic
-  ideal is homogeneous for the total grading.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.totalGradedPiece`: the images of the total-degree
-  pieces in the cyclotomic quotient.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.isInternal_totalGradedPiece`: they grade the cyclotomic
-  quotient, giving `instGradedRingTotalGradedPiece`.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.mkGradedRingHom`: the quotient map as a graded ring
-  homomorphism.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.liftGradedRingHom`: its graded universal property, a
-  graded ring homomorphism killing the cyclotomic ideal descends to the cyclotomic quotient.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_forall_lt_totalGradedPiece_eq_bot`: over a
-  nonnegatively graded base the cyclotomic quotient vanishes in sufficiently negative degrees.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.isHomogeneous_cyclotomicIdeal_totalGradedPiece`: the
+  cyclotomic ideal is homogeneous for the total grading.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.totalGradedPiece`: the images of the
+  total-degree pieces in the cyclotomic quotient.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.isInternal_totalGradedPiece`: they grade the
+  cyclotomic quotient, giving
+  {forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.instGradedRingTotalGradedPiece)}`instGradedRingTotalGradedPiece`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.mkGradedRingHom`: the quotient map as a graded
+  ring homomorphism.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.liftGradedRingHom`: its graded universal
+  property, a graded ring homomorphism killing the cyclotomic ideal descends to the cyclotomic
+  quotient.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_forall_lt_totalGradedPiece_eq_bot`: over
+  a nonnegatively graded base the cyclotomic quotient vanishes in sufficiently negative degrees.
 
 ## References
 
@@ -67,8 +74,8 @@ variable {I B σ : Type*} [Fintype I] [DecidableEq I] [CommRing B] [SetLike σ B
 
 namespace QuiverHeckeAlgebra
 
-/-- For parameters homogeneous over `𝓑`, the cyclotomic ideal is homogeneous for the total
-grading: its generators `y₁ ^ Λ(i₁) e(i)` are homogeneous. -/
+/-- For parameters homogeneous over {lean}`𝓑`, the cyclotomic ideal is homogeneous for the total
+grading: its generators $`y_1^{\Lambda}(i_1) e(i)` are homogeneous. -/
 theorem isHomogeneous_cyclotomicIdeal_totalGradedPiece [AddSubmonoidClass σ B] [GradedRing 𝓑]
     [Fact (P.IsHomogeneousOver 𝓑)] :
     (cyclotomicIdeal P n Λ).asIdeal.IsHomogeneous (totalGradedPiece P 𝓑 n) := by
@@ -88,10 +95,10 @@ open QuiverHeckeAlgebra
 section Pieces
 
 variable (P 𝓑 n Λ) in
-/-- The piece of total degree `d` of the cyclotomic quotient over a graded coefficient ring: the
-image of the corresponding piece of the quiver Hecke algebra. For parameters homogeneous over `𝓑`
-these pieces grade the cyclotomic quotient
-(`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.isInternal_totalGradedPiece`). -/
+/-- The piece of total degree {lean}`d` of the cyclotomic quotient over a graded coefficient ring:
+the image of the corresponding piece of the quiver Hecke algebra. For parameters homogeneous over
+{lean}`𝓑` these pieces grade the cyclotomic quotient
+({forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.isInternal_totalGradedPiece`). -/
 def totalGradedPiece (d : ℤ) : AddSubgroup (CyclotomicQuiverHeckeAlgebra P n Λ) :=
   (QuiverHeckeAlgebra.totalGradedPiece P 𝓑 n d).map
     (mkAlgHom (P := P) (n := n) (Λ := Λ)).toAddMonoidHom
@@ -104,8 +111,8 @@ theorem totalGradedPiece_def (d : ℤ) :
         (mkAlgHom (P := P) (n := n) (Λ := Λ)).toAddMonoidHom :=
   (rfl)
 
-/-- A cyclotomic element of total degree `d` has a quiver Hecke representative of total
-degree `d`. -/
+/-- A cyclotomic element of total degree {lean}`d` has a quiver Hecke representative of total
+degree {lean}`d`. -/
 @[simp]
 theorem mem_totalGradedPiece_iff {d : ℤ} {x : CyclotomicQuiverHeckeAlgebra P n Λ} :
     x ∈ totalGradedPiece P 𝓑 n Λ d ↔
@@ -118,7 +125,7 @@ theorem mkAlgHom_mem_totalGradedPiece {d : ℤ} {a : QuiverHeckeAlgebra P n}
     mkAlgHom (Λ := Λ) a ∈ totalGradedPiece P 𝓑 n Λ d :=
   AddSubgroup.mem_map_of_mem _ ha
 
-/-- A coefficient of degree `a` lies in the cyclotomic piece of degree `a`. -/
+/-- A coefficient of degree {lean}`a` lies in the cyclotomic piece of degree {lean}`a`. -/
 theorem algebraMap_mem_totalGradedPiece {a : ℤ} {b : B} (hb : b ∈ 𝓑 a) :
     algebraMap B (CyclotomicQuiverHeckeAlgebra P n Λ) b ∈ totalGradedPiece P 𝓑 n Λ a := by
   rw [← mkAlgHom.commutes b]
@@ -143,8 +150,8 @@ instance [SetLike.GradedMonoid 𝓑] : SetLike.GradedMonoid (totalGradedPiece P 
     exact mkAlgHom_mem_totalGradedPiece (SetLike.mul_mem_graded ha hb)
 
 variable (P 𝓑 n Λ) in
-/-- Over a coefficient ring concentrated in degree `0`, the cyclotomic total-degree pieces are the
-homogeneous pieces `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedPiece`. -/
+/-- Over a coefficient ring concentrated in degree $`0`, the cyclotomic total-degree pieces are the
+homogeneous pieces {name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedPiece`. -/
 theorem toAddSubgroup_gradedPiece (h𝓑 : ∀ a (b : B), b ∈ 𝓑 a ↔ a = 0 ∨ b = 0) (d : ℤ) :
     (gradedPiece P n Λ d).toAddSubgroup = totalGradedPiece P 𝓑 n Λ d := by
   rw [gradedPiece_def, Submodule.map_toAddSubgroup,
@@ -155,7 +162,7 @@ theorem toAddSubgroup_gradedPiece (h𝓑 : ∀ a (b : B), b ∈ 𝓑 a ↔ a = 0
 variable (Λ) in
 /-- The quotient map to the cyclotomic quotient as a graded ring homomorphism for the total
 gradings. It commutes with the homogeneous projections
-(`GradedRingHom.map_directSumDecompose`). -/
+({name}`GradedRingHom.map_directSumDecompose`). -/
 def mkGradedRingHom :
     QuiverHeckeAlgebra.totalGradedPiece P 𝓑 n →+*ᵍ totalGradedPiece P 𝓑 n Λ where
   __ := (mkAlgHom : QuiverHeckeAlgebra P n →ₐ[B] CyclotomicQuiverHeckeAlgebra P n Λ).toRingHom
@@ -203,7 +210,7 @@ section GradedLift
 
 variable {C τ : Type*} [Semiring C] [SetLike τ C] {𝒞 : ℤ → τ}
 
-/-- **Graded universal property of the cyclotomic quotient.** A graded ring homomorphism killing
+/-- *Graded universal property of the cyclotomic quotient.* A graded ring homomorphism killing
 the cyclotomic ideal descends to a graded ring homomorphism from the cyclotomic quotient. -/
 def liftGradedRingHom (f : QuiverHeckeAlgebra.totalGradedPiece P 𝓑 n →+*ᵍ 𝒞)
     (hf : ∀ z ∈ cyclotomicIdeal P n Λ, f z = 0) : totalGradedPiece P 𝓑 n Λ →+*ᵍ 𝒞 where
@@ -245,12 +252,12 @@ end GradedLift
 
 variable [SetLike.GradedOne 𝓑]
 
-/-- Sequence idempotents have total degree `0` in the cyclotomic quotient. -/
+/-- Sequence idempotents have total degree $`0` in the cyclotomic quotient. -/
 theorem mkAlgHom_e_mem_totalGradedPiece (i : Fin n → I) :
     mkAlgHom (Λ := Λ) (e (P := P) i) ∈ totalGradedPiece P 𝓑 n Λ 0 :=
   mkAlgHom_mem_totalGradedPiece (e_mem_totalGradedPiece i)
 
-/-- A coloured cyclotomic dot has total degree `2d_(iᵣ)`. -/
+/-- A coloured cyclotomic dot has total degree $`2d_{i_r}`. -/
 theorem mkAlgHom_y_mul_mkAlgHom_e_mem_totalGradedPiece (r : Fin n) (i : Fin n → I) :
     mkAlgHom (Λ := Λ) (y (P := P) r) * mkAlgHom (e i) ∈
       totalGradedPiece P 𝓑 n Λ (2 * A.symmetrizer (i r)) := by
@@ -273,9 +280,9 @@ section Decomposition
 variable [AddSubmonoidClass σ B] [GradedRing 𝓑]
 
 variable (P 𝓑 n Λ) in
-/-- **Cyclotomic quiver Hecke algebras over a graded coefficient ring are graded.** For
-parameters homogeneous over the grading `𝓑` of `B`, the images of the total-degree pieces form
-an internal direct sum of the cyclotomic quotient. -/
+/-- *Cyclotomic quiver Hecke algebras over a graded coefficient ring are graded.* For parameters
+homogeneous over the grading {lean}`𝓑` of {lean}`B`, the images of the total-degree pieces form an
+internal direct sum of the cyclotomic quotient. -/
 theorem isInternal_totalGradedPiece (hP : P.IsHomogeneousOver 𝓑) :
     DirectSum.IsInternal (totalGradedPiece P 𝓑 n Λ) := by
   have : Fact (P.IsHomogeneousOver 𝓑) := ⟨hP⟩
@@ -287,12 +294,13 @@ theorem isInternal_totalGradedPiece (hP : P.IsHomogeneousOver 𝓑) :
   ext a
   simp
 
-/-- For parameters homogeneous over `𝓑`, the total-degree pieces grade the cyclotomic quotient. -/
+/-- For parameters homogeneous over {lean}`𝓑`, the total-degree pieces grade the cyclotomic
+quotient. -/
 instance instGradedRingTotalGradedPiece [Fact (P.IsHomogeneousOver 𝓑)] :
     GradedRing (totalGradedPiece P 𝓑 n Λ) where
   __ := (isInternal_totalGradedPiece P 𝓑 n Λ Fact.out).chooseDecomposition
 
-/-- **Cyclotomic quotients over a nonnegatively graded base are bounded below.** If every
+/-- *Cyclotomic quotients over a nonnegatively graded base are bounded below.* If every
 coefficient of negative degree vanishes, then the total-degree pieces of the cyclotomic quotient
 vanish in all sufficiently negative degrees. -/
 theorem exists_forall_lt_totalGradedPiece_eq_bot [Fact (P.IsHomogeneousOver 𝓑)]

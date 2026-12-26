@@ -11,28 +11,34 @@ public import TauCeti.Algebra.Polynomial.Center
 public import TauCeti.Algebra.Polynomial.Eval.Pi
 
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant polynomial scalars in the quiver Hecke algebra
 
-A family `f` of polynomials indexed by colour sequences defines the element
-`∑ᵢ fᵢ(y) e(i)` of the finite-colour quiver Hecke algebra. These elements form the image of an
-algebra map `QuiverHeckeAlgebra.polynomialFamilyMap` from the product of polynomial rings over
-all sequences: sequence idempotents are orthogonal, sum to one and commute with dots.
+A family $`f` of polynomials indexed by colour sequences defines the element $`\sum_i f_i(y) e(i)`
+of the finite-colour quiver Hecke algebra. These elements form the image of an algebra map
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.polynomialFamilyMap)}`QuiverHeckeAlgebra.polynomialFamilyMap`
+from the product of polynomial rings over all sequences: sequence idempotents are orthogonal, sum to
+one and commute with dots.
 
-Moving a polynomial in dots through a crossing gives its variable transposition and, on
-equal-colour sequences, minus its Demazure divided difference. For families this reads
-`ψᵣ F(f) = F(sᵣ f) ψᵣ - F(∂ᵣ f)`, where `sᵣ` acts on both the variables and the sequence labels
-and `∂ᵣ f` is supported on sequences whose colours at `r` and `r + 1` agree. Consequently the
-families invariant under simultaneous permutation of variables and colours,
-`TauCeti.KLR.invariantPolynomialFamilies`, are mapped into the centre. This makes the quiver
+Moving a polynomial in dots through a crossing gives its variable transposition and, on equal-colour
+sequences, minus its Demazure divided difference. For families this reads
+$`\psi_r F(f) = F(s_r f) \psi_r - F(\partial_r f)`, where $`s_r` acts on both the variables and the
+sequence labels and $`\partial_r f` is supported on sequences whose colours at $`r` and $`r + 1`
+agree. Consequently the families invariant under simultaneous permutation of variables and colours,
+{name}`TauCeti.KLR.invariantPolynomialFamilies`, are mapped into the centre. This makes the quiver
 Hecke algebra an algebra over them, and in particular over the symmetric polynomials in the dots.
-Each fixed-content summand of the invariant families is the ring usually denoted `Z(ν)`.
-The construction `centralColorPolynomial` evaluates colour-dependent products in the dots
-while retaining an extra polynomial indeterminate; every coefficient is central.
-Its specialization `colorCharacteristicPolynomial` is the product of `T - yᵣ` over strands
-of a given colour. Its square supplies the divisor in Kang–Kashiwara Lemma 5.5, used in
-the same-colour induction–restriction relation (Theorem 5.2).
+Each fixed-content summand of the invariant families is the ring usually denoted $`Z(\nu)`. The
+construction
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.centralColorPolynomial)}`centralColorPolynomial`
+evaluates colour-dependent products in the dots while retaining an extra polynomial indeterminate;
+every coefficient is central. Its specialization
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.colorCharacteristicPolynomial)}`colorCharacteristicPolynomial`
+is the product of $`T - y_r` over strands of a given colour. Its square supplies the divisor in
+Kang–Kashiwara Lemma 5.5, used in the same-colour induction–restriction relation (Theorem 5.2).
 
 Everything here uses only the defining relations. It holds over every commutative coefficient
 ring and for all parameters. Neither the polynomial representation nor the basis theorem is
@@ -40,14 +46,14 @@ used; those are what identify the invariant families with the whole centre.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2, for the crossing–polynomial
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2, for the crossing–polynomial
   commutation rule and the central symmetric polynomials.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3, for the centre of the quiver Hecke algebra.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, Remark 4.20(i) and Lemma 5.5.
 * The commutation formula follows its nilHecke analogue
-  `TauCeti.NilHeckeAlgebra.d_mul_polynomialMap`.
+  {name (scope := "TauCeti.Algebra.NilHecke.Scalars")}`TauCeti.NilHeckeAlgebra.d_mul_polynomialMap`.
 -/
 
 public section
@@ -89,7 +95,7 @@ private theorem psi_mul_y_mul_e (r : Fin (n - 1)) (t : Fin n) (i : Fin n → I) 
 
 /-- Move a polynomial in dots through a crossing, on a fixed colour sequence. The polynomial
 is transposed, and on equal-colour sequences its Demazure divided difference is subtracted.
-This matches the sign convention `ψᵣ ↦ -∂ᵣ` of the polynomial representation. -/
+This matches the sign convention $`\psi_r \mapsto -\partial_r` of the polynomial representation. -/
 theorem psi_mul_orderedProdEval_y_mul_e (r : Fin (n - 1)) (p : MvPolynomial (Fin n) k)
     (i : Fin n → I) :
     psi (P := P) r * orderedProdEval y p * e i =
@@ -155,7 +161,7 @@ private theorem sum_mul_e_mul_e (a : (Fin n → I) → QuiverHeckeAlgebra P n) (
 
 variable (P n) in
 /-- Evaluation of a family of polynomials indexed by colour sequences at the dots, each
-member cut by its sequence idempotent: `f ↦ ∑ᵢ fᵢ(y) e(i)`. -/
+member cut by its sequence idempotent: $`f \mapsto \sum_i f_i(y) e(i)`. -/
 def polynomialFamilyMap :
     ((Fin n → I) → MvPolynomial (Fin n) k) →ₐ[k] QuiverHeckeAlgebra P n where
   toFun f := ∑ i, orderedProdEval y (f i) * e i
@@ -173,7 +179,7 @@ def polynomialFamilyMap :
     simp only [MvPolynomial.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
       Pi.algebraMap_apply, orderedProdEval_C, ← Finset.mul_sum, sum_e, mul_one]
 
-/-- The defining sum of `polynomialFamilyMap`. -/
+/-- The defining sum of {name}`polynomialFamilyMap`. -/
 theorem polynomialFamilyMap_apply (f : (Fin n → I) → MvPolynomial (Fin n) k) :
     polynomialFamilyMap P n f = ∑ i, orderedProdEval y (f i) * e i := (rfl)
 
@@ -285,7 +291,7 @@ theorem polynomialFamilyMap_mem_center {f : (Fin n → I) → MvPolynomial (Fin 
 
 variable (P) in
 /-- Evaluate the dot variables in a colour product, leaving its extra indeterminate free.
-This assembles the products on individual sequences into a single polynomial over `Rₙ`. -/
+This assembles the products on individual sequences into a single polynomial over $`R_n`. -/
 def centralColorPolynomial (n : ℕ) (F : I → MvPolynomial (Fin 2) k) :
     Polynomial (QuiverHeckeAlgebra P n) :=
   Polynomial.map (polynomialFamilyMap P n).toRingHom
@@ -327,7 +333,7 @@ theorem centralColorPolynomial_mem_center (F : I → MvPolynomial (Fin 2) k) :
   (Polynomial.mem_center_iff _).mpr (coeff_centralColorPolynomial_mem_center F)
 
 variable (P) in
-/-- The product `∏_(r : iᵣ = c) (T - yᵣ)` on each sequence. -/
+/-- The product $`\prod_{r : i_r = c} (T - y_r)` on each sequence. -/
 def colorCharacteristicPolynomial (n : ℕ) (c : I) : Polynomial (QuiverHeckeAlgebra P n) :=
   centralColorPolynomial P n (fun j => if j = c then X 0 - X 1 else 1)
 
@@ -385,7 +391,7 @@ instance algebraInvariantPolynomialFamilies :
     (invariantPolynomialFamilies I (Fin n) k).val).toRingHom.toAlgebra'
     fun f a => (Subalgebra.mem_center_iff.mp (polynomialFamilyMap_mem_center f.property) a).symm
 
-/-- Invariant families act through `polynomialFamilyMap`. -/
+/-- Invariant families act through {name}`polynomialFamilyMap`. -/
 @[simp]
 theorem algebraMap_invariantPolynomialFamilies_apply
     (f : invariantPolynomialFamilies I (Fin n) k) :

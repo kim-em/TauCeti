@@ -9,39 +9,52 @@ public import TauCeti.RepresentationTheory.KLR.Presentation
 
 import Mathlib.Tactic.NoncommRing
 import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram reflections of the quiver Hecke algebra
 
-The quiver Hecke algebra `TauCeti.KLR.QuiverHeckeAlgebra P n` has two commuting involutive
-symmetries, both defined for all parameters over every commutative coefficient ring.
+The quiver Hecke algebra {forward}`TauCeti.KLR.QuiverHeckeAlgebra` $`P`, $`n` has two commuting
+involutive symmetries, both defined for all parameters over every commutative coefficient ring.
 
-* Reflection across a horizontal line fixes every sequence idempotent, dot and crossing and
-  reverses multiplication. It is the anti-involution `ω`, bundled as an algebra equivalence
-  `QuiverHeckeAlgebra.reverseOpEquiv` with the opposite algebra.
-* Reflection across a vertical line reverses the order of the strands: it sends `e i` to
-  `e (i ∘ Fin.rev)`, `y r` to `y r.rev`, and `psi r` to `-psi r.rev`. This is the automorphism
-  `QuiverHeckeAlgebra.strandRevEquiv`, for the same parameters.
+* Reflection across a horizontal line fixes every sequence idempotent, dot and crossing and reverses
+  multiplication. It is the anti-involution $`\omega`, bundled as an algebra equivalence
+  {forward (full := TauCeti.KLR.QuiverHeckeAlgebra.reverseOpEquiv)}`QuiverHeckeAlgebra.reverseOpEquiv`
+  with the opposite algebra.
+* Reflection across a vertical line reverses the order of the strands: it sends $`e(i)` to
+  $`e(i \circ \operatorname{rev})`, $`y(r)` to $`y(\operatorname{rev}(r))`, and
+  $`\operatorname{psi}(r)` to $`-\operatorname{psi}(\operatorname{rev}(r))`.
+  This is the automorphism
+  {forward (full := TauCeti.KLR.QuiverHeckeAlgebra.strandRevEquiv)}`QuiverHeckeAlgebra.strandRevEquiv`,
+  for the same parameters.
 
 The sign in the strand reversal compensates for the two sign changes caused by reversing the
 strands: the two dot–crossing relations are exchanged, with the roles of the dots on either side
 of the crossing swapped, and the left side of the braid relation changes sign. The braid defect
-is preserved because the divided difference of `Q` is symmetric in its two outer variables
-(`MvPolynomial.rename_swap_firstDividedDifference`), and the quadratic relation because
-`Q i j (u,v) = Q j i (v,u)`.
+is preserved because the divided difference of $`Q` is symmetric in its two outer variables
+({name}`MvPolynomial.rename_swap_firstDividedDifference`), and the quadratic relation because
+$`Q_{i j}(u, v) = Q_{j i}(v, u)`.
 
-Both symmetries are first proved at the level of `QuiverHeckeAlgebra.Relations`, for generator
-families in any algebra, so they also transport representations.
+Both symmetries are first proved at the level of
+{name (full := TauCeti.KLR.QuiverHeckeAlgebra.Relations)}`QuiverHeckeAlgebra.Relations`, for
+generator families in any algebra, so they also transport representations.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.1, for the two diagram reflections.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the relations.
-* The construction adapts `TauCeti.NilHeckeAlgebra.reverseOpEquiv` and
-  `TauCeti.NilHeckeAlgebra.strandRevEquiv` (`TauCeti/Algebra/NilHecke/Symmetries.lean`).
-* The opposite-algebra construction follows `TauCeti.InfiniteTypeAHeckeAlgebra.reverseOpEquiv`,
-  and the strand reversal follows `TauCeti.TypeAHeckeAlgebra.strandRevEquiv`.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the relations.
+* The construction adapts
+  {name (scope := "TauCeti.Algebra.NilHecke.Symmetries")}`TauCeti.NilHeckeAlgebra.reverseOpEquiv`
+  and
+  {name (scope := "TauCeti.Algebra.NilHecke.Symmetries")}`TauCeti.NilHeckeAlgebra.strandRevEquiv`
+  ({module -checked}`TauCeti.Algebra.NilHecke.Symmetries`).
+* The opposite-algebra construction follows
+  {name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Reverse")}`TauCeti.InfiniteTypeAHeckeAlgebra.reverseOpEquiv`,
+  and the strand reversal follows
+  {name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Turnover")}`TauCeti.TypeAHeckeAlgebra.strandRevEquiv`.
 -/
 
 public section
@@ -58,24 +71,28 @@ section Indices
 
 variable {n : ℕ}
 
-/-- The mirror of the right strand of crossing `r` is the left strand of the mirror crossing. -/
+/-- The mirror of the right strand of crossing {lean}`r` is the left strand of the mirror crossing.
+-/
 private theorem rev_mk_succ (r : Fin (n - 1)) (h : (r : ℕ) + 1 < n) :
     (⟨r + 1, h⟩ : Fin n).rev = ⟨r.rev, by have := r.rev.isLt; omega⟩ := by
   simpa only [BraidGroup.mk_eq_strand, BraidGroup.mk_eq_strandSucc] using
     (BraidGroup.strand_rev r).symm
 
-/-- The mirror of the left strand of crossing `r` is the right strand of the mirror crossing. -/
+/-- The mirror of the left strand of crossing {lean}`r` is the right strand of the mirror crossing.
+-/
 private theorem rev_mk (r : Fin (n - 1)) (h : (r : ℕ) < n) :
     (⟨r, h⟩ : Fin n).rev = ⟨r.rev + 1, by have := r.rev.isLt; omega⟩ := by
   simpa only [BraidGroup.mk_eq_strand, BraidGroup.mk_eq_strandSucc] using
     (BraidGroup.strandSucc_rev r).symm
 
-/-- The mirror of the left strand of the mirror crossing is the right strand of crossing `r`. -/
+/-- The mirror of the left strand of the mirror crossing is the right strand of crossing {lean}`r`.
+-/
 private theorem rev_mk_rev (r : Fin (n - 1)) (h : (r.rev : ℕ) < n) :
     (⟨r.rev, h⟩ : Fin n).rev = ⟨r + 1, by omega⟩ := by
   simpa only [Fin.rev_rev] using (congrArg Fin.rev (rev_mk_succ r (by omega))).symm
 
-/-- The mirror of the right strand of the mirror crossing is the left strand of crossing `r`. -/
+/-- The mirror of the right strand of the mirror crossing is the left strand of crossing {lean}`r`.
+-/
 private theorem rev_mk_rev_succ (r : Fin (n - 1)) (h : (r.rev : ℕ) + 1 < n) :
     (⟨r.rev + 1, h⟩ : Fin n).rev = ⟨r, by omega⟩ := by
   simpa only [Fin.rev_rev] using (congrArg Fin.rev (rev_mk r (by omega))).symm
@@ -103,7 +120,7 @@ private theorem comp_swap_braid (i : Fin n → I) {r s : Fin (n - 1)} (hr : (r :
   exact ⟨congrArg (fun σ : Equiv.Perm (Fin n) => i ∘ σ) hfirst,
     congrArg (fun σ : Equiv.Perm (Fin n) => i ∘ σ) hfirst⟩
 
-/-- Reversing the strands conjugates the transposition of crossing `r` to the mirror one. -/
+/-- Reversing the strands conjugates the transposition of crossing {lean}`r` to the mirror one. -/
 private theorem comp_rev_comp_swap (i : Fin n → I) (r : Fin (n - 1)) :
     (i ∘ Fin.rev) ∘ Equiv.swap ⟨r.rev, by have := r.rev.isLt; omega⟩
         ⟨r.rev + 1, by have := r.rev.isLt; omega⟩ =
@@ -320,7 +337,7 @@ private theorem Relations.strandRev_y_mul_psi (h : Relations (P := P) E Y Ψ) (r
   exact neg_mul_e_rev_eq r i hy
 
 /-- The quadratic relation for the strand-reversed generators. It uses
-`Q i j (u,v) = Q j i (v,u)`. -/
+$`Q_{i j}(u, v) = Q_{j i}(v, u)`. -/
 private theorem Relations.strandRev_quadratic (h : Relations (P := P) E Y Ψ) (r : Fin (n - 1))
     (i : Fin n → I) :
     -Ψ r.rev * -Ψ r.rev * E (i ∘ Fin.rev) =
@@ -410,7 +427,7 @@ private theorem reverseOpHom_comp_self :
     (fun r => by simp [AlgHom.opComm_apply_apply, reverseOpHom])
 
 variable (P n) in
-/-- Horizontal diagram reflection: the anti-involution `ω` fixing every sequence idempotent,
+/-- Horizontal diagram reflection: the anti-involution $`\omega` fixing every sequence idempotent,
 dot and crossing, bundled as an algebra equivalence with the opposite algebra. -/
 def reverseOpEquiv : QuiverHeckeAlgebra P n ≃ₐ[k] (QuiverHeckeAlgebra P n)ᵐᵒᵖ :=
   AlgEquiv.ofAlgHom reverseOpHom (AlgHom.opComm reverseOpHom)

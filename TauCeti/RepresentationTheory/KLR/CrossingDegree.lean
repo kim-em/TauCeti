@@ -12,10 +12,12 @@ public import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
 import TauCeti.Data.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+
 /-!
 # Degrees of coloured crossing words
 
-A crossing of colours `i,j` has degree minus their symmetrized Cartan entry.
+A crossing of colours $`i,j` has degree minus their symmetrized Cartan entry.
 The degree of a word is the sum of these local degrees, tracking the colours through
 the suffix to the right of each crossing. For a reduced word this is precisely the sum
 over inversions of its permutation, with weights at the original source positions.
@@ -32,9 +34,9 @@ enter these degrees.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.1–2.3, for degrees of coloured diagrams and their basis elements.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
 -/
 
 public section
@@ -45,7 +47,7 @@ open BraidGroup
 
 variable {I : Type*} {n : ℕ}
 
-/-- The degree of a word with local colour degree `f`, evaluated from right to left
+/-- The degree of a word with local colour degree {lean}`f`, evaluated from right to left
 on its source colours.
 The leftmost crossing sees the colours permuted by the entire suffix. -/
 noncomputable def coloredWordDegree (f : I → I → ℤ) : List (Fin (n - 1)) → (Fin n → I) → ℤ
@@ -104,7 +106,7 @@ theorem coloredWordDegree_reverse (f : I → I → ℤ)
       Equiv.swap_apply_left, Equiv.swap_apply_right]
     rw [add_comm]
 
-/-- Moving the first strand past the next `t` strands contributes its local degree with
+/-- Moving the first strand past the next {lean}`t` strands contributes its local degree with
 each of them, in descending crossing order. -/
 theorem coloredWordDegree_reverse_take_finRange (f : I → I → ℤ) {n : ℕ}
     (t : ℕ) (i : Fin (n + 1) → I) :
@@ -252,7 +254,7 @@ theorem permutationDegree_transposition (r : Fin (n - 1)) (i : Fin n → I) :
     (by simp [Fin.lt_def]) i
 
 /-- Reading a reduced diagram from its other end preserves its degree, with the target
-colour sequence `i ∘ w⁻¹` as the new source. -/
+colour sequence $`i \circ w^{-1}` as the new source. -/
 theorem permutationDegree_inv (w : Equiv.Perm (Fin n)) (i : Fin n → I) :
     A.permutationDegree w⁻¹ (i ∘ (w⁻¹ : Equiv.Perm (Fin n))) = A.permutationDegree w i := by
   unfold permutationDegree
@@ -290,8 +292,8 @@ theorem wordDegree_append (ω τ : List (Fin (n - 1))) (i : Fin n → I) :
         A.wordDegree τ i :=
   coloredWordDegree_append A.crossingDegree ω τ i
 
-/-- The sum of the local crossing degrees along any reduced expression is the inversion
-sum at the source colours. In particular, the inversions are those of `wordProd ω`,
+/-- The sum of the local crossing degrees along any reduced expression is the inversion sum at the
+source colours. In particular, the inversions are those of $`\operatorname{wordProd}(\omega)`,
 rather than of its inverse. -/
 theorem wordDegree_eq_permutationDegree (ω : List (Fin (n - 1)))
     (hω : (permCoxeterSystem n).IsReduced ω) (i : Fin n → I) :
@@ -336,7 +338,7 @@ theorem permutationDegree_mul (v w : Equiv.Perm (Fin n))
     A.wordDegree_append, A.wordDegree_eq_permutationDegree _ hω,
     A.wordDegree_eq_permutationDegree _ hτ]
 
-/-- For a single colour, each inversion has degree `-2d`, recovering the nilHecke degree. -/
+/-- For a single colour, each inversion has degree $`-2d`, recovering the nilHecke degree. -/
 @[simp]
 theorem permutationDegree_const (w : Equiv.Perm (Fin n)) (i : I) :
     A.permutationDegree w (fun _ => i) =

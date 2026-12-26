@@ -9,13 +9,15 @@ public import TauCeti.RepresentationTheory.LSPath.Highest
 public import TauCeti.RepresentationTheory.LSPath.Height
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 
+set_option doc.verso true
+
 /-!
 # Highest concatenations and translated chambers
 
-For dominant shapes `λ` and `μ`, a concatenation of LS paths of these shapes is annihilated
-by every simple raising operator exactly when its first factor is the straight path of
-shape `λ` and its second factor stays in the dominant chamber after translation by `λ`.
-The chamber test uses the actual parametrized second path at every time in `[0, 1]`.
+For dominant shapes $`\lambda` and $`\mu`, a concatenation of LS paths of these shapes is
+annihilated by every simple raising operator exactly when its first factor is the straight path of
+shape $`\lambda` and its second factor stays in the dominant chamber after translation by
+$`\lambda`. The chamber test uses the actual parametrized second path at every time in $`[0, 1]`.
 
 This identifies the highest indices used in the path tensor-product rule without assuming
 operator stability of LS encodings or a representation-theoretic decomposition theorem.
@@ -23,9 +25,9 @@ It includes zero shapes, chamber walls, central weights and empty root systems.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*,
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_,
   Invent. Math. 116 (1994), §4 (dominant concatenations).
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math.
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math.
   142 (1995), §2 (concatenation).
 -/
 

@@ -13,80 +13,90 @@ import TauCeti.LinearAlgebra.End.Restrict
 import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The level algebra of a representation
 
-For a representation `ρ` of a monoid `G` on a module `V` over a commutative semiring `k` and a
-submonoid `K` of `G`, the elements of the monoid algebra `k[G]` whose action `ρ.asAlgebraHom a`
-preserves the `K`-fixed vectors `Representation.weightSpace (ρ.comp K.subtype) 1` form a
-`k`-subalgebra `ρ.levelAlgebra K` of `k[G]`. Restricting the monoid-algebra action gives an
-algebra homomorphism `ρ.levelAlgebraAction K` from `ρ.levelAlgebra K` to the endomorphism algebra
-of the `K`-fixed vectors. When `G` is a group, `K` is a subgroup, `k` is a commutative ring, and
-`V` is an additive commutative group, the `K`-fixed vectors agree with
-`Representation.invariants (ρ.comp K.subtype)` (`Representation.weightSpace_one`).
+For a representation $`\rho` of a monoid $`G` on a module $`V` over a commutative semiring $`k` and
+a submonoid $`K` of $`G`, the elements of the monoid algebra $`k[G]` whose action `ρ.asAlgebraHom a`
+preserves the $`K`-fixed vectors `Representation.weightSpace (ρ.comp K.subtype) 1` form a
+$`k`-subalgebra `ρ.levelAlgebra K` of $`k[G]`. Restricting the monoid-algebra action gives an
+algebra homomorphism `ρ.levelAlgebraAction K` from `ρ.levelAlgebra K` to the endomorphism algebra of
+the $`K`-fixed vectors. When $`G` is a group, $`K` is a subgroup, $`k` is a commutative ring, and
+$`V` is an additive commutative group, the $`K`-fixed vectors agree with
+`Representation.invariants (ρ.comp K.subtype)` ({name}`Representation.weightSpace_one`).
 
-The **universal level algebra** `K.universalLevelAlgebra k` is the intersection of
-`ρ.levelAlgebra K` over all representations `ρ` of `G` over `k` on modules in `Type (max u v)`,
-where `k : Type u` and `G : Type v`. Because any `K`-fixed vector generates a cyclic
-`k[G]`-subrepresentation that is a quotient of `k[G]` and hence `Small.{max u v}`, every element
-of `K.universalLevelAlgebra k` preserves the `K`-fixed vectors in every representation of `G` over
-`k` in any universe (`Submonoid.universalLevelAlgebra_le`).
+The *universal level algebra* `K.universalLevelAlgebra k` is the intersection of `ρ.levelAlgebra K`
+over all representations $`\rho` of $`G` over $`k` on modules in {forward_lean}`Type (max u v)`,
+where `k : Type u` and `G : Type v`. Because any $`K`-fixed vector generates a cyclic
+$`k[G]`-subrepresentation that is a quotient of $`k[G]` and hence {forward_lean}`Small.{max u v}`,
+every element of `K.universalLevelAlgebra k` preserves the $`K`-fixed vectors in every
+representation of $`G` over $`k` in any universe ({forward}`Submonoid.universalLevelAlgebra_le`).
 
-For a subgroup `K` of a group `G`, the universal property of the permutation representation on
-left cosets `Representation.ofMulAction k G (G ⧸ K)` (`Representation.cosetLift`) shows that
+For a subgroup $`K` of a group $`G`, the universal property of the permutation representation on
+left cosets `Representation.ofMulAction k G (G ⧸ K)` ({name}`Representation.cosetLift`) shows that
 `K.toSubmonoid.universalLevelAlgebra k` equals the level algebra of that single representation,
-and an element `a ∈ k[G]` lies in it if and only if `a` maps the basis vector
-`MonoidAlgebra.single ((1 : G) : G ⧸ K) 1` into the `K`-fixed vectors of `k[G ⧸ K]`.
+and an element $`a \in k[G]` lies in it if and only if $`a` maps the basis vector
+`MonoidAlgebra.single ((1 : G) : G ⧸ K) 1` into the $`K`-fixed vectors of $`k[G / K]`.
 
 ## Main definitions
 
 * `Representation.levelAlgebra ρ K`: the subalgebra of `MonoidAlgebra k G` preserving the
-  `K`-fixed vectors of `ρ`.
+  $`K`-fixed vectors of $`\rho`.
 * `Representation.levelAlgebraAction ρ K`: the restricted algebra homomorphism from
   `ρ.levelAlgebra K` to `Module.End k (Representation.weightSpace (ρ.comp K.subtype) 1)`.
 * `Submonoid.universalLevelAlgebra K k`: the intersection of `ρ.levelAlgebra K` over all
-  representations of `G` over `k`.
+  representations of $`G` over $`k`.
 
 ## Main results
 
-* `Representation.mem_levelAlgebra`: membership characterization of `ρ.levelAlgebra K`.
-* `Representation.mem_levelAlgebra_toSubmonoid_iff`: membership characterization of
+* {forward}`Representation.mem_levelAlgebra`: membership characterization of `ρ.levelAlgebra K`.
+* {forward}`Representation.mem_levelAlgebra_toSubmonoid_iff`: membership characterization of
   `ρ.levelAlgebra K.toSubmonoid` in terms of `K.subtype`.
-* `Representation.coe_levelAlgebraAction_apply`: `ρ.levelAlgebraAction K` agrees with
-  `ρ.asAlgebraHom` on `K`-fixed vectors.
-* `Representation.Equiv.levelAlgebra_eq`: equivalent representations have the same level algebra.
-* `Representation.comap_mapDomainAlgHom_levelAlgebra`: pullback of a level algebra along
-  `MonoidAlgebra.mapDomainAlgHom`.
-* `Submonoid.mem_universalLevelAlgebra`, `Submonoid.universalLevelAlgebra_le`: membership
-  characterization and universe-polymorphic inclusion of `K.universalLevelAlgebra k`.
-* `Submonoid.map_mapDomainAlgHom_universalLevelAlgebra_le`,
-  `Submonoid.mapDomain_mem_universalLevelAlgebra`: pushforward of universal level algebras along
-  a monoid homomorphism.
-* `Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff`,
-  `Subgroup.universalLevelAlgebra_toSubmonoid_eq_levelAlgebra_ofMulAction`: characterization of
-  the universal level algebra of a subgroup via `Representation.ofMulAction k G (G ⧸ K)`.
-* `Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff_mapDomain`: `a` lies in the universal level
-  algebra of a subgroup `K` if and only if its coset function on `G ⧸ K` is left `K`-invariant.
-* `MonoidAlgebra.mapDomain_coeff_mul_apply_of_mem_universalLevelAlgebra`: for `b` in the universal
-  level algebra of `K`, the coset function of `a * b` is the convolution `m ∗ (b ⋆ 1_K)` of the
-  coset function `m` of `a` with that of `b`, so it depends on `a` only through `m`.
-* `Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff_mul_mem_cosetFunctionKer`: over a ring, the
-  universal level algebra of `K` is the idealiser `{a | 𝔍_K a ⊆ 𝔍_K}` of the left ideal `𝔍_K` of
-  elements with vanishing coset function (`Subgroup.mul_mem_cosetFunctionKer` gives `⊆` over a
-  semiring).
+* {forward}`Representation.coe_levelAlgebraAction_apply`: `ρ.levelAlgebraAction K` agrees with
+  `ρ.asAlgebraHom` on $`K`-fixed vectors.
+* {forward}`Representation.Equiv.levelAlgebra_eq`: equivalent representations have the same level
+  algebra.
+* {forward}`Representation.comap_mapDomainAlgHom_levelAlgebra`: pullback of a level algebra along
+  {name}`MonoidAlgebra.mapDomainAlgHom`.
+* {forward}`Submonoid.mem_universalLevelAlgebra`, {forward}`Submonoid.universalLevelAlgebra_le`:
+  membership characterization and universe-polymorphic inclusion of `K.universalLevelAlgebra k`.
+* {forward}`Submonoid.map_mapDomainAlgHom_universalLevelAlgebra_le`,
+  {forward}`Submonoid.mapDomain_mem_universalLevelAlgebra`: pushforward of universal level algebras
+  along a monoid homomorphism.
+* {forward}`Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff`,
+  {forward}`Subgroup.universalLevelAlgebra_toSubmonoid_eq_levelAlgebra_ofMulAction`:
+  characterization of the universal level algebra of a subgroup via
+  `Representation.ofMulAction k G (G ⧸ K)`.
+* {forward}`Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff_mapDomain`: $`a` lies in the
+  universal level algebra of a subgroup $`K` if and only if its coset function on $`G / K` is left
+  $`K`-invariant.
+* {forward}`MonoidAlgebra.mapDomain_coeff_mul_apply_of_mem_universalLevelAlgebra`: for $`b` in the
+  universal level algebra of $`K`, the coset function of $`a \cdot b` is the convolution
+  `m ∗ (b ⋆ 1_K)` of the coset function $`m` of $`a` with that of $`b`, so it depends on $`a` only
+  through $`m`.
+* {forward}`Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff_mul_mem_cosetFunctionKer`: over a
+  ring, the universal level algebra of $`K` is the idealiser `{a | 𝔍_K a ⊆ 𝔍_K}` of the left ideal
+  $`\mathfrak{J}_K` of elements with vanishing coset function
+  ({forward}`Subgroup.mul_mem_cosetFunctionKer` gives `⊆` over a semiring).
 
 ## References
 
-* Adapted from `grh/src/Lib/Adelic/TraceFormula/LevelAlgebra.lean` in
+* Adapted from [grh/src/Lib/Adelic/TraceFormula/LevelAlgebra.lean][LevelAlgebra] in
   `lsernau/grh-lean` (https://github.com/lsernau/grh-lean, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.levelAlgebra`, `New.mem_levelAlgebra`, `New.levelAction` (here
-  `Representation.levelAlgebraAction`), `New.universalLevelAlgebra`,
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC): `New.levelAlgebra`, `New.mem_levelAlgebra`, `New.levelAction` (here
+  {forward}`Representation.levelAlgebraAction`), `New.universalLevelAlgebra`,
   `New.mem_universalLevelAlgebra`, and `New.universalLevelAlgebra_le`, generalized to monoids over
   commutative semirings and arbitrary representation universes (`New.asAlgebraHom_mapDomain` from
-  the same file is placed in `TauCeti/RepresentationTheory/AsAlgebraHom.lean` as
-  `Representation.asAlgebraHom_mapDomain`).
+  the same file is placed in {module}`TauCeti.RepresentationTheory.AsAlgebraHom` as
+  {name}`Representation.asAlgebraHom_mapDomain`).
+
+[LevelAlgebra]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/LevelAlgebra.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -99,9 +109,9 @@ section LevelAlgebra
 
 variable {k G V : Type*} [CommSemiring k] [Monoid G] [AddCommMonoid V] [Module k V]
 
-/-- The **level algebra** of a representation `ρ` at a submonoid `K`: the subalgebra of
-`MonoidAlgebra k G` consisting of the elements whose action preserves the `K`-fixed vectors of
-`ρ`. -/
+/-- The *level algebra* of a representation {lean}`ρ` at a submonoid {lean}`K`: the subalgebra of
+{lean}`MonoidAlgebra k G` consisting of the elements whose action preserves the {lean}`K`-fixed
+vectors of {lean}`ρ`. -/
 noncomputable def levelAlgebra (ρ : Representation k G V) (K : Submonoid G) :
     Subalgebra k (MonoidAlgebra k G) where
   carrier := {a | ∀ v ∈ weightSpace (ρ.comp K.subtype) 1,
@@ -116,8 +126,8 @@ noncomputable def levelAlgebra (ρ : Representation k G V) (K : Submonoid G) :
     rw [AlgHom.commutes, Module.algebraMap_end_apply]
     exact Submodule.smul_mem _ c hv
 
-/-- An element of `MonoidAlgebra k G` lies in `ρ.levelAlgebra K` if and only if its action
-preserves the `K`-fixed vectors of `ρ`. -/
+/-- An element of {lean}`MonoidAlgebra k G` lies in {lean}`ρ.levelAlgebra K` if and only if its
+action preserves the {lean}`K`-fixed vectors of {lean}`ρ`. -/
 @[simp]
 theorem mem_levelAlgebra {ρ : Representation k G V} {K : Submonoid G} {a : MonoidAlgebra k G} :
     a ∈ ρ.levelAlgebra K ↔
@@ -136,15 +146,15 @@ theorem levelAlgebra_bot (ρ : Representation k G V) : ρ.levelAlgebra ⊥ = ⊤
   have hg : (g : G) = 1 := Submonoid.mem_bot.1 g.property
   simp [hg]
 
-/-- Every monomial supported on `K` lies in `ρ.levelAlgebra K`. -/
+/-- Every monomial supported on {lean}`K` lies in {lean}`ρ.levelAlgebra K`. -/
 theorem single_mem_levelAlgebra_of_mem (ρ : Representation k G V) {K : Submonoid G} {g : G}
     (hg : g ∈ K) (c : k) : MonoidAlgebra.single g c ∈ ρ.levelAlgebra K := by
   refine mem_levelAlgebra.2 fun v hv ↦ ?_
   rw [asAlgebraHom_single, LinearMap.smul_apply, mem_weightSpace_comp_subtype_one_iff.1 hv g hg]
   exact Submodule.smul_mem _ c hv
 
-/-- An element of `MonoidAlgebra k G` whose action commutes with every element of `K` preserves
-the `K`-fixed vectors of `ρ`. -/
+/-- An element of {lean}`MonoidAlgebra k G` whose action commutes with every element of {lean}`K`
+preserves the {lean}`K`-fixed vectors of {lean}`ρ`. -/
 theorem mem_levelAlgebra_of_forall_commute {ρ : Representation k G V} {K : Submonoid G}
     {a : MonoidAlgebra k G} (h : ∀ g ∈ K, Commute (ρ g) (ρ.asAlgebraHom a)) :
     a ∈ ρ.levelAlgebra K :=
@@ -166,8 +176,9 @@ theorem Equiv.levelAlgebra_eq {W : Type*} [AddCommMonoid W] [Module k W]
     ρ.levelAlgebra K = σ.levelAlgebra K :=
   le_antisymm (e.levelAlgebra_le K) (e.symm.levelAlgebra_le K)
 
-/-- Pulling back the level algebra of `ρ` at `K.map f` along `MonoidAlgebra.mapDomainAlgHom` gives
-the level algebra of the restricted representation `ρ.comp f` at `K`. -/
+/-- Pulling back the level algebra of {lean}`ρ` at {lean}`K.map f` along
+{name}`MonoidAlgebra.mapDomainAlgHom` gives the level algebra of the restricted representation
+{lean}`ρ.comp f` at {lean}`K`. -/
 theorem comap_mapDomainAlgHom_levelAlgebra {H : Type*} [Monoid H] (ρ : Representation k G V)
     (f : H →* G) (K : Submonoid H) :
     (ρ.levelAlgebra (K.map f)).comap (MonoidAlgebra.mapDomainAlgHom k k f) =
@@ -176,14 +187,14 @@ theorem comap_mapDomainAlgHom_levelAlgebra {H : Type*} [Monoid H] (ρ : Represen
   simp only [Subalgebra.mem_comap, MonoidAlgebra.mapDomainAlgHom_apply, mem_levelAlgebra,
     asAlgebraHom_mapDomain, weightSpace_comp_map_subtype_one]
 
-/-- The action of `ρ.levelAlgebra K` on the `K`-fixed vectors of `ρ`. -/
+/-- The action of {lean}`ρ.levelAlgebra K` on the {lean}`K`-fixed vectors of {lean}`ρ`. -/
 noncomputable def levelAlgebraAction (ρ : Representation k G V) (K : Submonoid G) :
     ρ.levelAlgebra K →ₐ[k] Module.End k (weightSpace (ρ.comp K.subtype) 1) :=
   (ρ.asAlgebraHom.comp (ρ.levelAlgebra K).val).restrictEnd _ fun a _ hv ↦
     mem_levelAlgebra.1 a.property _ hv
 
-/-- Evaluating `ρ.levelAlgebraAction K` at an element of the level algebra and a `K`-fixed vector
-recovers the ambient monoid-algebra action. -/
+/-- Evaluating {lean}`ρ.levelAlgebraAction K` at an element of the level algebra and a
+{lean}`K`-fixed vector recovers the ambient monoid-algebra action. -/
 @[simp]
 theorem coe_levelAlgebraAction_apply (ρ : Representation k G V) (K : Submonoid G)
     (a : ρ.levelAlgebra K) (v : weightSpace (ρ.comp K.subtype) 1) :
@@ -196,8 +207,8 @@ section Subgroup
 
 variable {k G V : Type*} [CommSemiring k] [Group G] [AddCommMonoid V] [Module k V]
 
-/-- An element of `MonoidAlgebra k G` lies in `ρ.levelAlgebra K.toSubmonoid` for a subgroup `K`
-if and only if its action preserves the `K`-fixed vectors of `ρ`. -/
+/-- An element of {lean}`MonoidAlgebra k G` lies in {lean}`ρ.levelAlgebra K.toSubmonoid` for a
+subgroup {lean}`K` if and only if its action preserves the {lean}`K`-fixed vectors of {lean}`ρ`. -/
 theorem mem_levelAlgebra_toSubmonoid_iff {ρ : Representation k G V} {K : Subgroup G}
     {a : MonoidAlgebra k G} :
     a ∈ ρ.levelAlgebra K.toSubmonoid ↔
@@ -213,18 +224,19 @@ namespace Submonoid
 
 section UniversalLevelAlgebra
 
-/-- The **universal level algebra** of a submonoid `K` over a commutative semiring `k`: the
-subalgebra of `MonoidAlgebra k G` consisting of the elements that preserve the `K`-fixed vectors
-in every representation of `G` over `k` in `Type (max u v)`. By `universalLevelAlgebra_le`,
-these elements preserve the `K`-fixed vectors in every representation of `G` over `k` in any
-universe. -/
+/-- The *universal level algebra* of a submonoid {lean}`K` over a commutative semiring {lean}`k`:
+the subalgebra of {lean}`MonoidAlgebra k G` consisting of the elements that preserve the
+{lean}`K`-fixed vectors in every representation of {lean}`G` over {lean}`k` in
+{lean}`Type (max u v)`. By {forward}`universalLevelAlgebra_le`, these elements preserve the
+{lean}`K`-fixed vectors in every representation of {lean}`G` over {lean}`k` in any universe. -/
 noncomputable def universalLevelAlgebra {G : Type v} [Monoid G] (K : Submonoid G)
     (k : Type u) [CommSemiring k] : Subalgebra k (MonoidAlgebra k G) :=
   ⨅ (V : Type (max u v)) (_ : AddCommMonoid V) (_ : Module k V) (ρ : Representation k G V),
     ρ.levelAlgebra K
 
-/-- An element of `MonoidAlgebra k G` lies in `K.universalLevelAlgebra k` if and only if it lies
-in `ρ.levelAlgebra K` for every representation `ρ` of `G` over `k` in `Type (max u v)`. -/
+/-- An element of {lean}`MonoidAlgebra k G` lies in {lean}`K.universalLevelAlgebra k` if and only if
+it lies in `ρ.levelAlgebra K` for every representation $`\rho` of {lean}`G` over {lean}`k` in
+{lean}`Type (max u v)`. -/
 @[simp]
 theorem mem_universalLevelAlgebra {k : Type u} {G : Type v} [CommSemiring k] [Monoid G]
     {K : Submonoid G} {a : MonoidAlgebra k G} :
@@ -233,8 +245,8 @@ theorem mem_universalLevelAlgebra {k : Type u} {G : Type v} [CommSemiring k] [Mo
         a ∈ ρ.levelAlgebra K := by
   simp only [universalLevelAlgebra, Algebra.mem_iInf]
 
-/-- For every representation `ρ` of `G` over `k` in any universe, the universal level algebra
-`K.universalLevelAlgebra k` is contained in `ρ.levelAlgebra K`. -/
+/-- For every representation {lean}`ρ` of {lean}`G` over {lean}`k` in any universe, the universal
+level algebra {lean}`K.universalLevelAlgebra k` is contained in {lean}`ρ.levelAlgebra K`. -/
 theorem universalLevelAlgebra_le {k : Type u} {G : Type v} {V : Type w}
     [CommSemiring k] [Monoid G] [AddCommMonoid V] [Module k V]
     (K : Submonoid G) (ρ : Representation k G V) :
@@ -270,14 +282,15 @@ theorem universalLevelAlgebra_bot (k : Type u) [CommSemiring k] {G : Type v} [Mo
   ext a
   simp
 
-/-- Every monomial supported on `K` lies in `K.universalLevelAlgebra k`. -/
+/-- Every monomial supported on {lean}`K` lies in {lean}`K.universalLevelAlgebra k`. -/
 theorem single_mem_universalLevelAlgebra_of_mem {k : Type u} {G : Type v} [CommSemiring k]
     [Monoid G] {K : Submonoid G} {g : G} (hg : g ∈ K) (c : k) :
     MonoidAlgebra.single g c ∈ K.universalLevelAlgebra k :=
   mem_universalLevelAlgebra.2 fun _ _ _ ρ ↦ ρ.single_mem_levelAlgebra_of_mem hg c
 
-/-- An element of `MonoidAlgebra k G` that commutes with `MonoidAlgebra.single g 1` for every
-`g ∈ K` lies in `K.universalLevelAlgebra k`. -/
+/-- An element of {lean}`MonoidAlgebra k G` that commutes with
+{forward_lean}`MonoidAlgebra.single g 1` for every $`g \in K` lies in
+{lean}`K.universalLevelAlgebra k`. -/
 theorem mem_universalLevelAlgebra_of_forall_commute {k : Type u} {G : Type v} [CommSemiring k]
     [Monoid G] {K : Submonoid G} {a : MonoidAlgebra k G}
     (h : ∀ g ∈ K, Commute (MonoidAlgebra.single g (1 : k)) a) :
@@ -286,8 +299,8 @@ theorem mem_universalLevelAlgebra_of_forall_commute {k : Type u} {G : Type v} [C
     Representation.mem_levelAlgebra_of_forall_commute fun g hg ↦ by
       simpa only [Representation.asAlgebraHom_single_one] using (h g hg).map ρ.asAlgebraHom
 
-/-- Pushing `K.universalLevelAlgebra k` forward along `f : H →* G` lands in
-`(K.map f).universalLevelAlgebra k`. -/
+/-- Pushing {lean}`K.universalLevelAlgebra k` forward along {lean}`f : H →* G` lands in
+{lean}`(K.map f).universalLevelAlgebra k`. -/
 theorem map_mapDomainAlgHom_universalLevelAlgebra_le {k : Type u} {H : Type v} {G : Type w}
     [CommSemiring k] [Monoid H] [Monoid G] (K : Submonoid H) (f : H →* G) :
     (K.universalLevelAlgebra k).map (MonoidAlgebra.mapDomainAlgHom k k f) ≤
@@ -300,8 +313,8 @@ theorem map_mapDomainAlgHom_universalLevelAlgebra_le {k : Type u} {H : Type v} {
   rw [← ρ.comap_mapDomainAlgHom_levelAlgebra f K] at hmem
   exact hmem
 
-/-- Pushing an element of `K.universalLevelAlgebra k` forward along `f : H →* G` yields an
-element of `(K.map f).universalLevelAlgebra k`. -/
+/-- Pushing an element of {lean}`K.universalLevelAlgebra k` forward along {lean}`f : H →* G` yields
+an element of {lean}`(K.map f).universalLevelAlgebra k`. -/
 theorem mapDomain_mem_universalLevelAlgebra {k : Type u} {H : Type v} {G : Type w}
     [CommSemiring k] [Monoid H] [Monoid G] {K : Submonoid H} {a : MonoidAlgebra k H}
     (ha : a ∈ K.universalLevelAlgebra k) (f : H →* G) :
@@ -316,9 +329,10 @@ namespace Subgroup
 
 section UniversalLevelAlgebra
 
-/-- An element `a ∈ MonoidAlgebra k G` lies in the universal level algebra of a subgroup `K` of a
-group `G` if and only if its action on `Representation.ofMulAction k G (G ⧸ K)` sends the coset
-basis vector `MonoidAlgebra.single ((1 : G) : G ⧸ K) 1` into the `K`-fixed vectors. -/
+/-- An element `a ∈ MonoidAlgebra k G` lies in the universal level algebra of a subgroup {lean}`K`
+of a group {lean}`G` if and only if its action on {lean}`Representation.ofMulAction k G (G ⧸ K)`
+sends the coset basis vector {lean}`MonoidAlgebra.single ((1 : G) : G ⧸ K) 1` into the
+{lean}`K`-fixed vectors. -/
 theorem mem_universalLevelAlgebra_toSubmonoid_iff {k : Type u} {G : Type v} [CommSemiring k]
     [Group G] {K : Subgroup G} {a : MonoidAlgebra k G} :
     a ∈ K.toSubmonoid.universalLevelAlgebra k ↔
@@ -345,9 +359,10 @@ theorem mem_universalLevelAlgebra_toSubmonoid_iff {k : Type u} {G : Type v} [Com
     exact congrArg φ
       (Representation.mem_weightSpace_comp_subgroup_subtype_one_iff.1 ha u hu)
 
-/-- **Preserving fixed vectors, through the coset function.** An element `a ∈ MonoidAlgebra k G`
-maps the `K`-fixed vectors to `K`-fixed vectors in every representation of `G` over `k` if and only
-if its coset function `∑_g a(g) 1_{gK}` on `G ⧸ K` is left `K`-invariant. -/
+/-- *Preserving fixed vectors, through the coset function.* An element `a ∈ MonoidAlgebra k G` maps
+the {lean}`K`-fixed vectors to {lean}`K`-fixed vectors in every representation of {lean}`G` over
+{lean}`k` if and only if its coset function `∑_g a(g) 1_{gK}` on $`G / K` is left
+{lean}`K`-invariant. -/
 theorem mem_universalLevelAlgebra_toSubmonoid_iff_mapDomain {k : Type u} {G : Type v}
     [CommSemiring k] [Group G] {K : Subgroup G} {a : MonoidAlgebra k G} :
     a ∈ K.toSubmonoid.universalLevelAlgebra k ↔ ∀ x ∈ K, ∀ g : G,
@@ -362,11 +377,11 @@ theorem mem_universalLevelAlgebra_toSubmonoid_iff_mapDomain {k : Type u} {G : Ty
   · induction q using QuotientGroup.induction_on with
     | H g => simpa [MulAction.Quotient.smul_mk] using h x⁻¹ (K.inv_mem hx) g
 
-/-- **The product formula for coset functions.** If `b` lies in the universal level algebra of a
-subgroup `K`, the coset function of `a * b` depends only on the coset function `m` of `a`: its
-value at `x K` is `∑_{z K} m(z K) (b ⋆ 1_K)(z⁻¹ x K)`, a sum over the cosets in the support of `m`
-with any representatives `z`. This is the right action `m ↦ m ∗ (b ⋆ 1_K)` of the left
-`K`-invariant function `b ⋆ 1_K` on coset functions. -/
+/-- *The product formula for coset functions.* If {lean}`b` lies in the universal level algebra of a
+subgroup {lean}`K`, the coset function of $`a \cdot b` depends only on the coset function $`m` of
+{lean}`a`: its value at `x K` is `∑_{z K} m(z K) (b ⋆ 1_K)(z⁻¹ x K)`, a sum over the cosets in the
+support of $`m` with any representatives $`z`. This is the right action `m ↦ m ∗ (b ⋆ 1_K)` of the
+left {lean}`K`-invariant function `b ⋆ 1_K` on coset functions. -/
 theorem _root_.MonoidAlgebra.mapDomain_coeff_mul_apply_of_mem_universalLevelAlgebra
     {k : Type u} {G : Type v} [CommSemiring k] [Group G] {K : Subgroup G}
     (a : MonoidAlgebra k G) {b : MonoidAlgebra k G}
@@ -387,9 +402,9 @@ theorem _root_.MonoidAlgebra.mapDomain_coeff_mul_apply_of_mem_universalLevelAlge
       Finsupp.mapDomain_single, Finsupp.sum_single_index (zero_mul _), hu, mul_inv_rev,
       mul_assoc, mem_universalLevelAlgebra_toSubmonoid_iff_mapDomain.mp hb _ (K.inv_mem u.property)]
 
-/-- **`𝔍_K · a ⊆ 𝔍_K` on the universal level algebra.** If `j` has vanishing coset function on
-`G ⧸ K` and `a` maps `K`-fixed vectors to `K`-fixed vectors in every representation, then `j * a`
-has vanishing coset function. -/
+/-- *$`\mathfrak{J}_K \cdot a \subseteq \mathfrak{J}_K` on the universal level algebra.* If
+{lean}`j` has vanishing coset function on $`G / K` and {lean}`a` maps {lean}`K`-fixed vectors to
+{lean}`K`-fixed vectors in every representation, then $`j \cdot a` has vanishing coset function. -/
 theorem mul_mem_cosetFunctionKer {k : Type u} {G : Type v} [CommSemiring k] [Group G]
     {K : Subgroup G} {j a : MonoidAlgebra k G} (hj : j ∈ K.cosetFunctionKer k)
     (ha : a ∈ K.toSubmonoid.universalLevelAlgebra k) : j * a ∈ K.cosetFunctionKer k := by
@@ -397,10 +412,11 @@ theorem mul_mem_cosetFunctionKer {k : Type u} {G : Type v} [CommSemiring k] [Gro
   rw [MonoidAlgebra.mapDomain_coeff_mul_apply_of_mem_universalLevelAlgebra j ha,
     mem_cosetFunctionKer.mp hj, Finsupp.sum_zero_index, _root_.zero_apply]
 
-/-- **The universal level algebra is the idealiser of `𝔍_K`.** Over a commutative ring, `a` maps
-`K`-fixed vectors to `K`-fixed vectors in every representation of `G` if and only if
-`𝔍_K · a ⊆ 𝔍_K`, where `𝔍_K` is the left ideal of the elements with vanishing coset function on
-`G ⧸ K`, generated by the `single u 1 - 1`, `u ∈ K` (`Subgroup.cosetFunctionKer_eq_span`). -/
+/-- *The universal level algebra is the idealiser of $`\mathfrak{J}_K`.* Over a commutative ring,
+{lean}`a` maps {lean}`K`-fixed vectors to {lean}`K`-fixed vectors in every representation of
+{lean}`G` if and only if $`\mathfrak{J}_K \cdot a \subseteq \mathfrak{J}_K`, where $`\mathfrak{J}_K`
+is the left ideal of the elements with vanishing coset function on $`G / K`, generated by the
+`single u 1 - 1`, $`u \in K` (`Subgroup.cosetFunctionKer_eq_span`). -/
 theorem mem_universalLevelAlgebra_toSubmonoid_iff_mul_mem_cosetFunctionKer {k : Type u}
     {G : Type v} [CommRing k] [Group G] {K : Subgroup G} {a : MonoidAlgebra k G} :
     a ∈ K.toSubmonoid.universalLevelAlgebra k ↔
@@ -413,8 +429,9 @@ theorem mem_universalLevelAlgebra_toSubmonoid_iff_mul_mem_cosetFunctionKer {k : 
   rw [← DFunLike.congr_fun hua _, MonoidAlgebra.mapDomain_coeff_single_mul_apply,
     inv_mul_cancel_left, one_mul]
 
-/-- For a subgroup `K` of a group `G`, the universal level algebra of `K` equals the level algebra
-of the single permutation representation `Representation.ofMulAction k G (G ⧸ K)`. -/
+/-- For a subgroup {lean}`K` of a group {lean}`G`, the universal level algebra of {lean}`K` equals
+the level algebra of the single permutation representation
+{lean}`Representation.ofMulAction k G (G ⧸ K)`. -/
 theorem universalLevelAlgebra_toSubmonoid_eq_levelAlgebra_ofMulAction {G : Type v} [Group G]
     (K : Subgroup G) (k : Type u) [CommSemiring k] :
     K.toSubmonoid.universalLevelAlgebra k =

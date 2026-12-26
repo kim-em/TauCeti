@@ -8,53 +8,66 @@ module
 public import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
 public import Mathlib.Data.ZMod.QuotientRing
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low-degree Tate cohomology
 
-This file gives the low-degree descriptions used by the Nakayama map. For a representation `M`
-of a finite group, degree zero is the quotient of the invariant submodule by the image of the
-norm, and degree `-1` is the kernel of the norm modulo the augmentation submodule `I_G M`. For a
-trivial representation `A`, the comparison with first group homology identifies degree `-2` with
-`Gᵃᵇ ⊗[ℤ] A`, and hence, for the trivial integral representation, with the additive form of the
-abelianization. For the trivial representation `R` the same descriptions evaluate degree zero as
-`R ⧸ |G|R`, hence as `ZMod |G|` for the trivial integral representation, whose degree `-1` they
-make trivial.
+This file gives the low-degree descriptions used by the Nakayama map. For a representation $`M` of a
+finite group, degree zero is the quotient of the invariant submodule by the image of the norm, and
+degree $`-1` is the kernel of the norm modulo the augmentation submodule $`I_G M`. For a trivial
+representation $`A`, the comparison with first group homology identifies degree $`-2` with
+$`G^{\mathrm{ab}} \otimes_{\mathbb{Z}} A`, and hence, for the trivial integral representation, with
+the additive form of the abelianization. For the trivial representation $`R` the same descriptions
+evaluate degree zero as $`R / |G|R`, hence as {name}`ZMod` $`|G|` for the trivial integral
+representation, whose degree $`-1` they make trivial.
 
-The degree-zero and degree-`-1` constructions are adapted from
-`ClassFieldTheory/Cohomology/TateCohomology.lean` and
-`ClassFieldTheory/Cohomology/FiniteCyclic/ExplicitTate.lean` in `kbuzzard/ClassFieldTheory`,
-commit `ccc3323c6750abca25b49b35106f54eb3a398509`; the trivial integral calculations are adapted
-from `ClassFieldTheory/Cohomology/FiniteCyclic/HerbrandQuotient/Trivial.lean` in the same
-repository and commit. The degree-`-2` identification combines Mathlib's comparison with group
-homology, `groupHomology.H1AddEquivOfIsTrivial`, and the tensor-product right unitor.
+The degree-zero and degree-$`-1` constructions are adapted from
+[ClassFieldTheory/Cohomology/TateCohomology.lean][CFT-Tate] and
+[ClassFieldTheory/Cohomology/FiniteCyclic/ExplicitTate.lean][CFT-ExplicitTate] in
+[kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), commit
+[ccc3323c6750abca25b49b35106f54eb3a398509][CFT-commit]; the trivial integral calculations are
+adapted from
+[ClassFieldTheory/Cohomology/FiniteCyclic/HerbrandQuotient/Trivial.lean][CFT-Trivial]
+in the same repository and commit. The degree-$`-2` identification combines Mathlib's comparison
+with group homology, {name}`groupHomology.H1AddEquivOfIsTrivial`, and the tensor-product right
+unitor.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.H0IsoNormQuotient`: `Ĥ⁰(G, M) ≅ Mᴳ / N_G M`.
-* `TauCeti.TateCohomology.HNegOneIsoNormKernelQuotient`: `Ĥ⁻¹(G, M) ≅ ker N_G / I_G M`.
-* `TauCeti.TateCohomology.HNegTwoAddEquivTensorOfIsTrivial`:
-  `Ĥ⁻²(G, A) ≃+ Gᵃᵇ ⊗[ℤ] A` for a trivial representation `A`.
-* `TauCeti.TateCohomology.HNegTwoAddEquivAbelianization`:
-  `Ĥ⁻²(G, ℤ) ≃+ Additive (Gᵃᵇ)`.
-* `TauCeti.TateCohomology.H0LinearEquivTrivial`: for the trivial representation `R`, degree zero
-  is `R ⧸ |G|R`.
-* `TauCeti.TateCohomology.H0LinearEquivTrivialIntZModCard`: for the trivial integral
-  representation, degree zero is `ZMod |G|`.
-* `TauCeti.TateCohomology.trivialOne`: the class of `1` in `Ĥ⁰(G, R)` for a `k`-algebra `R` with
-  the trivial action.
+* {forward}`TauCeti.TateCohomology.H0IsoNormQuotient`: $`\hat{H}^0(G, M) \cong M^G / N_G M`.
+* {forward}`TauCeti.TateCohomology.HNegOneIsoNormKernelQuotient`:
+  $`\hat{H}^{-1}(G, M) \cong \ker N_G / I_G M`.
+* {forward}`TauCeti.TateCohomology.HNegTwoAddEquivTensorOfIsTrivial`:
+  $`\hat{H}^{-2}(G, A) \simeq_{+} G^{\mathrm{ab}} \otimes_{\mathbb{Z}} A` for a trivial
+  representation $`A`.
+* {forward}`TauCeti.TateCohomology.HNegTwoAddEquivAbelianization`:
+  $`\hat{H}^{-2}(G, \mathbb{Z}) \simeq_{+} \operatorname{Additive}(G^{\mathrm{ab}})`.
+* {forward}`TauCeti.TateCohomology.H0LinearEquivTrivial`: for the trivial representation $`R`,
+  degree zero is $`R / |G|R`.
+* {forward}`TauCeti.TateCohomology.H0LinearEquivTrivialIntZModCard`: for the trivial integral
+  representation, degree zero is {name}`ZMod` $`|G|`.
+* {forward}`TauCeti.TateCohomology.trivialOne`: the class of $`1` in $`\hat{H}^0(G, R)` for a
+  $`k`-algebra $`R` with the trivial action.
 
 ## Main results
 
-* `TauCeti.TateCohomology.natCard_tateCohomology_zero_trivial_int_eq_card`: for trivial integral
-  coefficients, degree zero has order the order of the group.
-* `TauCeti.TateCohomology.subsingleton_tateCohomology_negOne_trivial_int`: for trivial integral
-  coefficients, degree `-1` is trivial.
+* {forward}`TauCeti.TateCohomology.natCard_tateCohomology_zero_trivial_int_eq_card`: for trivial
+  integral coefficients, degree zero has order the order of the group.
+* {forward}`TauCeti.TateCohomology.subsingleton_tateCohomology_negOne_trivial_int`: for trivial
+  integral coefficients, degree $`-1` is trivial.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
+
+[CFT-Tate]: https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/TateCohomology.lean
+[CFT-ExplicitTate]: https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/FiniteCyclic/ExplicitTate.lean
+[CFT-Trivial]: https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/FiniteCyclic/HerbrandQuotient/Trivial.lean
+[CFT-commit]: https://github.com/kbuzzard/ClassFieldTheory/commit/ccc3323c6750abca25b49b35106f54eb3a398509
 -/
 
 public noncomputable section
@@ -70,7 +83,7 @@ section General
 
 variable {R G : Type u} [CommRing R] [Group G] [Fintype G]
 
-/-- The norm square shared by the degree-zero and degree `-1` short complexes. -/
+/-- The norm square shared by the degree-zero and degree $`-1` short complexes. -/
 private theorem chainsIso₀_hom_comp_norm (M : Rep R G) :
     (chainsIso₀ M).hom ≫ M.norm.asHom.toModuleCatHom = M.tateNorm ≫ (cochainsIso₀ M).hom := by
   simp only [Rep.tateNorm, Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -175,8 +188,8 @@ theorem H0CyclesIso_hom_comp_subtype (M : Rep R G) :
     Zero.cyclesIsoInvariants_hom_comp_subtype]
   exact Zero.cyclesIso_hom_comp_iCycles M
 
-/-- An invariant element, as a cycle of degree `0` of the Tate complex, is the same element as a
-`0`-cochain. -/
+/-- An invariant element, as a cycle of degree $`0` of the Tate complex, is the same element as a
+$`0`-cochain. -/
 @[reassoc]
 theorem H0CyclesIso_inv_comp_iCycles (M : Rep R G) :
     (H0CyclesIso M).inv ≫ (tateComplex M).iCycles 0 =
@@ -201,8 +214,8 @@ theorem H0π_eq_H0CyclesIso_inv_comp_homologyπ (M : Rep R G) :
   exact ((Category.assoc _ _ _).trans (congrArg ((Zero.cyclesIsoInvariants M).inv ≫ ·)
     (Category.assoc _ _ _))).symm
 
-/-- Under the degree-zero identification of the cycles with the invariants, `H0π` is the canonical
-projection from degree-zero cycles to homology. -/
+/-- Under the degree-zero identification of the cycles with the invariants, {name}`H0π` is the
+canonical projection from degree-zero cycles to homology. -/
 @[reassoc]
 theorem H0CyclesIso_hom_comp_H0π (M : Rep R G) :
     (H0CyclesIso M).hom ≫ H0π M = (tateComplex M).homologyπ 0 := by
@@ -252,7 +265,7 @@ theorem H0π_eq_iff {M : Rep R G} (y z : M.ρ.invariants) :
   rw [← sub_eq_zero, ← map_sub, H0π_eq_zero_iff]
 
 /-- The invariants have as many elements as the image of the norm times degree zero Tate
-cohomology, as `Nat.card`s (which are `0` for infinite types). -/
+cohomology, as {name}`Nat.card`s (which are $`0` for infinite types). -/
 theorem _root_.Rep.natCard_invariants_eq_natCard_range_norm_mul_natCard_tateCohomology_zero
     (M : Rep R G) :
     Nat.card M.ρ.invariants =
@@ -282,11 +295,11 @@ namespace NegOne
 
 variable (M : Rep R G)
 
-/-- The concrete short complex computing degree `-1` Tate cohomology. -/
+/-- The concrete short complex computing degree $`-1` Tate cohomology. -/
 private def shortComplex : ShortComplex (ModuleCat R) :=
   .mk (d₁₀ M) M.norm.asHom.toModuleCatHom (Rep.comp_eq_zero M)
 
-/-- The degree `-1` part of the Tate complex is the augmentation-to-norm short complex. -/
+/-- The degree $`-1` part of the Tate complex is the augmentation-to-norm short complex. -/
 private def isoShortComplex : (tateComplex M).sc (-1) ≅ shortComplex M :=
   (tateComplex M).isoSc' (-2) (-1) 0 (by simp) (by simp) ≪≫
     ShortComplex.isoMk (chainsIso₁ M) (chainsIso₀ M) (cochainsIso₀ M)
@@ -305,7 +318,7 @@ private theorem cyclesIso_inv_comp_homologyπ_comp_homologyMapIso_hom :
 
 end NegOne
 
-/-- Degree `-1` Tate cohomology is the kernel of the norm modulo the augmentation submodule,
+/-- Degree $`-1` Tate cohomology is the kernel of the norm modulo the augmentation submodule,
 namely the kernel of the quotient to coinvariants. -/
 def HNegOneIsoNormKernelQuotient (M : Rep R G) :
     tateCohomology M (-1) ≅ ModuleCat.of R
@@ -322,13 +335,13 @@ def HNegOneIsoNormKernelQuotient (M : Rep R G) :
     rw [← range_d₁₀_eq_coinvariantsKer]
     exact (Submodule.map_id _).trans (LinearMap.range_codRestrict _ _ _)
 
-/-- The quotient map from norm-zero representatives to degree `-1` Tate cohomology. -/
+/-- The quotient map from norm-zero representatives to degree $`-1` Tate cohomology. -/
 def HNegOneπ (M : Rep R G) : ModuleCat.of R (ker M.ρ.norm) ⟶ tateCohomology M (-1) :=
   ModuleCat.ofHom
       (Submodule.mkQ ((Representation.Coinvariants.ker M.ρ).submoduleOf (ker M.ρ.norm))) ≫
     (HNegOneIsoNormKernelQuotient M).inv
 
-/-- The quotient map from norm-zero representatives onto degree `-1` Tate cohomology is an
+/-- The quotient map from norm-zero representatives onto degree $`-1` Tate cohomology is an
 epimorphism. -/
 instance (M : Rep R G) : Epi (HNegOneπ M) :=
   have : Epi (ModuleCat.ofHom
@@ -336,7 +349,7 @@ instance (M : Rep R G) : Epi (HNegOneπ M) :=
     (ModuleCat.epi_iff_surjective _).2 (Submodule.mkQ_surjective _)
   inferInstanceAs <| Epi (_ ≫ _)
 
-/-- Under the degree `-1` identification, `HNegOneπ` is the quotient map by the augmentation
+/-- Under the degree $`-1` identification, {name}`HNegOneπ` is the quotient map by the augmentation
 submodule. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem HNegOneπ_comp_HNegOneIsoNormKernelQuotient_hom (M : Rep R G) :
@@ -347,7 +360,7 @@ theorem HNegOneπ_comp_HNegOneIsoNormKernelQuotient_hom (M : Rep R G) :
   simp [HNegOneπ]
 
 -- `dsimp% only` on the left-hand side: see the comment on `H0π_eq_zero_iff`.
-/-- A norm-zero element represents zero in degree `-1` Tate cohomology exactly when it belongs to
+/-- A norm-zero element represents zero in degree $`-1` Tate cohomology exactly when it belongs to
 the augmentation submodule. -/
 @[simp]
 theorem HNegOneπ_eq_zero_iff {M : Rep R G} (x : ker M.ρ.norm) :
@@ -357,7 +370,7 @@ theorem HNegOneπ_eq_zero_iff {M : Rep R G} (x : ker M.ρ.norm) :
     ← HNegOneπ_comp_HNegOneIsoNormKernelQuotient_hom_apply]
   exact ((HNegOneIsoNormKernelQuotient M).toLinearEquiv.map_eq_zero_iff).symm
 
-/-- Two norm-zero elements represent the same degree `-1` Tate class exactly when their
+/-- Two norm-zero elements represent the same degree $`-1` Tate class exactly when their
 difference belongs to the augmentation submodule. -/
 @[simp]
 theorem HNegOneπ_eq_iff {M : Rep R G} (x y : ker M.ρ.norm) :
@@ -366,7 +379,7 @@ theorem HNegOneπ_eq_iff {M : Rep R G} (x y : ker M.ρ.norm) :
   rw [← sub_eq_zero, ← map_sub, HNegOneπ_eq_zero_iff]
 
 /-- The kernel of the norm has as many elements as the kernel of the coinvariants projection
-times degree `-1` Tate cohomology, as `Nat.card`s (which are `0` for infinite types). -/
+times degree $`-1` Tate cohomology, as {name}`Nat.card`s (which are $`0` for infinite types). -/
 theorem _root_.Rep.natCard_ker_norm_eq_natCard_coinvariantsKer_mul_natCard_tateCohomology_negOne
     (M : Rep R G) :
     Nat.card (ker M.ρ.norm) =
@@ -386,7 +399,7 @@ theorem _root_.Rep.natCard_ker_norm_eq_natCard_coinvariantsKer_mul_natCard_tateC
           (ModuleCat.hom_ext_iff.mp (Rep.comp_eq_zero M)))).toEquiv,
         ← Nat.card_congr (HNegOneIsoNormKernelQuotient M).toLinearEquiv.toEquiv]
 
-/-- Every degree `-1` Tate cohomology class is represented by a norm-zero element, so a property
+/-- Every degree $`-1` Tate cohomology class is represented by a norm-zero element, so a property
 of all classes follows from the property of the classes of norm-zero elements. -/
 @[elab_as_elim]
 theorem HNegOne_induction_on {M : Rep R G} {C : tateCohomology M (-1) → Prop}
@@ -394,12 +407,12 @@ theorem HNegOne_induction_on {M : Rep R G} {C : tateCohomology M (-1) → Prop}
   obtain ⟨y, rfl⟩ := (ModuleCat.epi_iff_surjective (HNegOneπ M)).1 inferInstance x
   exact h y
 
-/-- The cycles in degree `-1` of the Tate complex are the kernel of the norm. -/
+/-- The cycles in degree $`-1` of the Tate complex are the kernel of the norm. -/
 def HNegOneCyclesIso (M : Rep R G) :
     (tateComplex M).cycles (-1) ≅ ModuleCat.of R (ker M.ρ.norm) :=
   NegOne.cyclesIso M ≪≫ (NegOne.shortComplex M).moduleCatCyclesIso ≪≫ eqToIso (by rfl)
 
-/-- Under the degree `-1` identification, including a cycle into the Tate complex is the same as
+/-- Under the degree $`-1` identification, including a cycle into the Tate complex is the same as
 including the corresponding norm-zero element into the coefficient module. -/
 @[reassoc]
 theorem HNegOneCyclesIso_hom_comp_subtype (M : Rep R G) :
@@ -409,8 +422,8 @@ theorem HNegOneCyclesIso_hom_comp_subtype (M : Rep R G) :
   exact (congrArg _ (NegOne.shortComplex M).moduleCatCyclesIso_hom_i).trans
     (ShortComplex.cyclesMap_i (NegOne.isoShortComplex M).hom)
 
-/-- A norm-zero element, as a cycle of degree `-1` of the Tate complex, is the same element as a
-`0`-chain. -/
+/-- A norm-zero element, as a cycle of degree $`-1` of the Tate complex, is the same element as a
+$`0`-chain. -/
 @[reassoc]
 theorem HNegOneCyclesIso_inv_comp_iCycles (M : Rep R G) :
     (HNegOneCyclesIso M).inv ≫ (tateComplex M).iCycles (-1) =
@@ -418,8 +431,8 @@ theorem HNegOneCyclesIso_inv_comp_iCycles (M : Rep R G) :
   (Iso.eq_comp_inv (chainsIso₀ M)).2 ((Category.assoc _ _ _).trans
     ((Iso.inv_comp_eq _).2 (HNegOneCyclesIso_hom_comp_subtype M).symm))
 
-/-- The representative map to degree `-1` Tate cohomology is the canonical projection from
-degree `-1` cycles to homology, after identifying those cycles with the kernel of the norm. -/
+/-- The representative map to degree $`-1` Tate cohomology is the canonical projection from
+degree $`-1` cycles to homology, after identifying those cycles with the kernel of the norm. -/
 theorem HNegOneπ_eq_HNegOneCyclesIso_inv_comp_homologyπ (M : Rep R G) :
     HNegOneπ M = (HNegOneCyclesIso M).inv ≫ (tateComplex M).homologyπ (-1) := by
   let S := NegOne.shortComplex M
@@ -439,15 +452,15 @@ theorem HNegOneπ_eq_HNegOneCyclesIso_inv_comp_homologyπ (M : Rep R G) :
 
 variable (A : Rep R G) [A.IsTrivial]
 
-/-- For a trivial representation `A`, degree-`-2` Tate cohomology is the tensor product of the
-additive abelianization of the group with `A`. -/
+/-- For a trivial representation {lean}`A`, degree-$`-2` Tate cohomology is the tensor product of
+the additive abelianization of the group with {lean}`A`. -/
 def HNegTwoAddEquivTensorOfIsTrivial :
     tateCohomology A (-2) ≃+ (Additive <| Group.Abelianization G) ⊗[ℤ] A :=
   let e : tateCohomology A (-2) ≅ groupHomology.H1 A :=
     (TateCohomology.isoGroupHomology (-2) 1 (Eq.refl (-2))).app A
   e.toLinearEquiv.toAddEquiv.trans (H1AddEquivOfIsTrivial A)
 
-/-- The degree `-2` Tate identification factors through the comparison with first homology. -/
+/-- The degree $`-2` Tate identification factors through the comparison with first homology. -/
 theorem HNegTwoAddEquivTensorOfIsTrivial_apply (x : tateCohomology A (-2)) :
     HNegTwoAddEquivTensorOfIsTrivial A x =
       H1AddEquivOfIsTrivial A
@@ -456,8 +469,8 @@ theorem HNegTwoAddEquivTensorOfIsTrivial_apply (x : tateCohomology A (-2)) :
   rfl
 
 -- `dsimp% only` on the left-hand side: see the comment on `H0π_eq_zero_iff`.
-/-- The degree-`-2` identification sends the homology class represented by `(g, a)` to the
-elementary tensor `⟦g⟧ ⊗ₜ a`. -/
+/-- The degree-$`-2` identification sends the homology class represented by $`(g, a)` to the
+elementary tensor $`[g] \otimes a`. -/
 theorem HNegTwoAddEquivTensorOfIsTrivial_single (g : G) (a : A) :
     (dsimp% only (HNegTwoAddEquivTensorOfIsTrivial A
       ((TateCohomology.isoGroupHomology (-2) 1 (Eq.refl (-2))).inv.app A
@@ -470,7 +483,7 @@ theorem HNegTwoAddEquivTensorOfIsTrivial_single (g : G) (a : A) :
     (((TateCohomology.isoGroupHomology (-2) 1 (Eq.refl (-2))).app A).inv_hom_id_apply _)).trans
     (H1AddEquivOfIsTrivial_single A g a)
 
-/-- The inverse degree-`-2` identification sends an elementary tensor to the corresponding Tate
+/-- The inverse degree-$`-2` identification sends an elementary tensor to the corresponding Tate
 homology class. -/
 @[simp]
 theorem HNegTwoAddEquivTensorOfIsTrivial_symm_tmul (g : G) (a : A) :
@@ -481,7 +494,7 @@ theorem HNegTwoAddEquivTensorOfIsTrivial_symm_tmul (g : G) (a : A) :
   (AddEquiv.symm_apply_eq _).2 (HNegTwoAddEquivTensorOfIsTrivial_single (A := A) g a).symm
 
 variable (R G) in
-/-- Degree-zero Tate cohomology of the trivial representation `R` is `R ⧸ |G|R`. -/
+/-- Degree-zero Tate cohomology of the trivial representation {lean}`R` is $`R / |G|R`. -/
 def H0LinearEquivTrivial :
     tateCohomology (Rep.trivial R G R) 0 ≃ₗ[R] R ⧸ Ideal.span {(Nat.card G : R)} := by
   -- A trivial representation is its own invariant submodule, so the inclusion of the invariants
@@ -519,14 +532,14 @@ section Abelianization
 
 variable {G : Type} [Group G] [Fintype G]
 
-/-- The degree-`-2` Tate cohomology of the trivial integral representation is the additive
+/-- The degree-$`-2` Tate cohomology of the trivial integral representation is the additive
 abelianization of the group. -/
 def HNegTwoAddEquivAbelianization :
     tateCohomology (Rep.trivial ℤ G ℤ) (-2) ≃+ Additive (Group.Abelianization G) :=
   (HNegTwoAddEquivTensorOfIsTrivial (Rep.trivial ℤ G ℤ)).trans
     (TensorProduct.rid ℤ (Additive (Group.Abelianization G))).toAddEquiv
 
-/-- The integral degree-`-2` identification is the tensor description followed by the right
+/-- The integral degree-$`-2` identification is the tensor description followed by the right
 unitor. -/
 theorem HNegTwoAddEquivAbelianization_apply
     (x : tateCohomology (Rep.trivial ℤ G ℤ) (-2)) :
@@ -536,8 +549,8 @@ theorem HNegTwoAddEquivAbelianization_apply
   (rfl)
 
 -- `dsimp% only` on the left-hand side: see the comment on `H0π_eq_zero_iff`.
-/-- The degree-`-2` identification sends the homology class represented by `(g, 1)` to the class
-of `g` in the additive abelianization. -/
+/-- The degree-$`-2` identification sends the homology class represented by $`(g, 1)` to the class
+of {lean}`g` in the additive abelianization. -/
 theorem HNegTwoAddEquivAbelianization_single_one (g : G) :
     (dsimp% only (HNegTwoAddEquivAbelianization
       ((TateCohomology.isoGroupHomology (-2) 1 (Eq.refl (-2))).inv.app (Rep.trivial ℤ G ℤ)
@@ -547,8 +560,8 @@ theorem HNegTwoAddEquivAbelianization_single_one (g : G) :
   rw [HNegTwoAddEquivAbelianization, AddEquiv.trans_apply, HNegTwoAddEquivTensorOfIsTrivial_single]
   simp
 
-/-- The inverse integral degree-`-2` identification sends the class of `g` to the Tate homology
-class represented by `(g, 1)`. -/
+/-- The inverse integral degree-$`-2` identification sends the class of {lean}`g` to the Tate
+homology class represented by $`(g, 1)`. -/
 @[simp]
 theorem HNegTwoAddEquivAbelianization_symm_of (g : G) :
     HNegTwoAddEquivAbelianization.symm (Additive.ofMul (Group.Abelianization.of g)) =
@@ -564,12 +577,12 @@ section TrivialOne
 
 variable {k G : Type u} [CommRing k] [Group G] [Fintype G] (R : Type u) [Ring R] [Algebra k R]
 
-/-- The class of `1` in degree-zero Tate cohomology `Ĥ⁰(G, R)` of a `k`-algebra `R` with the
-trivial action. -/
+/-- The class of $`1` in degree-zero Tate cohomology $`\hat{H}^0(G, R)` of a {lean}`k`-algebra
+{lean}`R` with the trivial action. -/
 def trivialOne : tateCohomology (Rep.trivial k G R) 0 :=
   H0π _ ⟨1, fun _ ↦ rfl⟩
 
-/-- `trivialOne` is the degree-zero class of the invariant `1`. -/
+/-- {name}`trivialOne` is the degree-zero class of the invariant $`1`. -/
 theorem trivialOne_def :
     trivialOne (k := k) (G := G) R = H0π (Rep.trivial k G R) ⟨1, fun _ ↦ rfl⟩ :=
   (rfl)
@@ -582,7 +595,7 @@ section TrivialInt
 -- with integral coefficients the group is confined to `Type`.
 variable (H : Type) [Group H] [Fintype H]
 
-/-- Degree-zero Tate cohomology with trivial integral coefficients is `ZMod |H|`. -/
+/-- Degree-zero Tate cohomology with trivial integral coefficients is {name}`ZMod` $`|H|`. -/
 def H0LinearEquivTrivialIntZModCard :
     tateCohomology (Rep.trivial ℤ H ℤ) 0 ≃ₗ[ℤ] ZMod (Nat.card H) :=
   H0LinearEquivTrivial ℤ H ≪≫ₗ (Int.quotientSpanNatEquivZMod _).toIntLinearEquiv
@@ -596,7 +609,7 @@ theorem H0LinearEquivTrivialIntZModCard_H0π (x : (Rep.trivial ℤ H ℤ).ρ.inv
   rw [H0LinearEquivTrivialIntZModCard, LinearEquiv.trans_apply, H0LinearEquivTrivial_H0π]
   rfl
 
-/-- The class of `1` corresponds to `1` modulo the order of the group. -/
+/-- The class of $`1` corresponds to $`1` modulo the order of the group. -/
 @[simp]
 theorem H0LinearEquivTrivialIntZModCard_trivialOne :
     H0LinearEquivTrivialIntZModCard H (trivialOne (k := ℤ) (G := H) ℤ) = 1 := by
@@ -617,7 +630,7 @@ instance finite_tateCohomology_zero_trivial_int :
     rw [natCard_tateCohomology_zero_trivial_int_eq_card]
     exact Nat.card_pos.ne'
 
-/-- Degree `-1` Tate cohomology with trivial integral coefficients is trivial. -/
+/-- Degree $`-1` Tate cohomology with trivial integral coefficients is trivial. -/
 instance subsingleton_tateCohomology_negOne_trivial_int :
     Subsingleton (tateCohomology (Rep.trivial ℤ H ℤ) (-1)) := by
   have hker : ker (Rep.trivial ℤ H ℤ).ρ.norm = ⊥ := by

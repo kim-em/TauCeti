@@ -27,10 +27,10 @@ $`\downarrow \qquad\qquad\qquad \downarrow`
 $`H^i(G, X_3) \longrightarrow H^j(G, X_1)`
 
 formed by the two connecting maps and the change-of-group maps {name}`groupCohomology.map` along
-$`f` of the components $`\Phi.\tau_i` commutes. Restriction to a subgroup and inflation from a quotient are both change-of-group maps,
-so this contains the compatibility of $`\delta` with each of them. The file also records the
-isomorphism criterion for a coefficient map when the adjacent cohomology groups of its kernel
-vanish.
+$`f` of the components $`\Phi.\tau_i` commutes. Restriction to a subgroup and inflation from a
+quotient are both change-of-group maps, so this contains the compatibility of $`\delta` with each
+of them. The file also records the isomorphism criterion for a coefficient map when the adjacent
+cohomology groups of its kernel vanish.
 
 ## Main definitions
 

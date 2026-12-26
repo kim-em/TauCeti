@@ -8,34 +8,41 @@ module
 public import TauCeti.RepresentationTheory.LSPath.Crystal.Character
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.RepresentationTheory.LSPath.Crystal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littelmann's decomposition formula
 
-For dominant weights `λ` and `μ` of a finite reduced root datum, Littelmann's decomposition
-formula expresses the product of the characters of the crystals `B(λ)` and `B(μ)` of
-Lakshmibai–Seshadri paths as a sum of characters of such crystals
-(`TauCeti.LSPath.finsum_mul_finsum_eq_finsum_finsum_of_minHeight`):
+For dominant weights $`\lambda` and $`\mu` of a finite reduced root datum, Littelmann's
+decomposition formula expresses the product of the characters of the crystals $`B(\lambda)` and
+$`B(\mu)` of Lakshmibai–Seshadri paths as a sum of characters of such crystals
+({forward}`TauCeti.LSPath.finsum_mul_finsum_eq_finsum_finsum_of_minHeight`):
 
-`char B(λ) · char B(μ) = ∑_η char B(λ + η(1))`,
+$`\operatorname{char} B(\lambda) \cdot \operatorname{char} B(\mu) = \sum_\eta \operatorname{char} B(\lambda + \eta(1))`,
 
-the sum running over the paths `η ∈ B(μ)` with `λ + η(t)` dominant for every `t`, that is
-`min_t ⟨η(t), α_i^∨⟩ ≥ -⟨λ, α_i^∨⟩` for every simple root `α_i`. The characters live in the
-integral group ring of the weight lattice. This is Littelmann's generalization of the
-Littlewood–Richardson rule to all finite reduced root data.
+the sum running over the paths $`\eta \in B(\mu)` with $`\lambda + \eta(t)` dominant for every $`t`,
+that is $`\min_t \langle \eta(t), \alpha_i^\vee \rangle \ge -\langle \lambda, \alpha_i^\vee \rangle`
+for every simple root $`\alpha_i`. The characters live in the integral group ring of the weight
+lattice. This is Littelmann's generalization of the Littlewood–Richardson rule to all finite reduced
+root data.
 
-The proof follows Littelmann. Realizing paths and concatenating them is a strict crystal
-morphism from the crystal tensor product `B(λ) ⊗ B(μ)` to the crystal of integral paths
-(`TauCeti.LSPath.toPLPathHom`, `TauCeti.PLPath.mulHom`), so the character formula for path
-crystals applies to the tensor product. Its highest elements are the pairs `(straight λ, η)` with
-`ε_i(η) ≤ ⟨λ, α_i^∨⟩` for every `i` (`TauCeti.LSPath.forall_crystal_tensor_e_eq_none_iff`), so
-`Δ · char B(λ) · char B(μ)` is the sum of the dot alternatizations `J(e^{λ + η(1)})`. Each of them
-is `Δ · char B(λ + η(1))` by the character formula for `B(λ + η(1))`, and `Δ` is cancelled, being
-a regular element of the group ring.
+The proof follows Littelmann. Realizing paths and concatenating them is a strict crystal morphism
+from the crystal tensor product $`B(\lambda) \otimes B(\mu)` to the crystal of integral paths
+({name}`TauCeti.LSPath.toPLPathHom`, {name}`TauCeti.PLPath.mulHom`), so the character formula for
+path crystals applies to the tensor product. Its highest elements are the pairs
+$`(\operatorname{straight} \lambda, \eta)` with
+$`\varepsilon_i(\eta) \le \langle \lambda, \alpha_i^\vee \rangle` for every $`i`
+({forward}`TauCeti.LSPath.forall_crystal_tensor_e_eq_none_iff`), so
+$`\Delta \cdot \operatorname{char} B(\lambda) \cdot \operatorname{char} B(\mu)` is the sum of the
+dot alternatizations $`J(e^{\lambda + \eta(1)})`. Each of them is
+$`\Delta \cdot \operatorname{char} B(\lambda + \eta(1))` by the character formula for
+$`B(\lambda + \eta(1))`, and $`\Delta` is cancelled, being a regular element of the group ring.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Introduction and §10.
 -/
 
@@ -53,9 +60,10 @@ variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 include hlam hmu
 
-/-- **The highest elements of `B(λ) ⊗ B(μ)`**: a pair `(π, η)` is annihilated by every raising
-operator exactly when `π` is the straight path of shape `λ` and `ε_i(η) ≤ ⟨λ, α_i^∨⟩` for every
-simple root `α_i`. -/
+/-- *The highest elements of $`B(\lambda) \otimes B(\mu)`*: a pair $`(\pi, \eta)` is annihilated by
+every raising operator exactly when {lean}`π` is the straight path of shape $`\lambda` and
+$`\varepsilon_i(\eta) \le \langle \lambda, \alpha_i^\vee \rangle` for every simple root $`\alpha_i`.
+-/
 theorem forall_crystal_tensor_e_eq_none_iff (π : LSPath P b lam) (η : LSPath P b mu) :
     (∀ i, ((crystal hlam).tensor (crystal hmu)).e i (π, η) = none) ↔
       π = straight lam ∧ ∀ i : b.support, ((crystal hmu).ε i η : ℤ) ≤ P.coroot' i lam := by
@@ -64,7 +72,8 @@ theorem forall_crystal_tensor_e_eq_none_iff (π : LSPath P b lam) (η : LSPath P
   rw [hπ, ← Nat.cast_le (α := ℤ), natCast_crystal_φ_straight hlam]
 
 omit hlam in
-/-- If `ε_i(η) ≤ ⟨λ, α_i^∨⟩` for every simple root, the weight `λ + wt η` is dominant. -/
+/-- If $`\varepsilon_i(\eta) \le \langle \lambda, \alpha_i^\vee \rangle` for every simple root, the
+weight $`\lambda + \operatorname{wt} \eta` is dominant. -/
 private theorem add_weight_mem_dominantChamber {η : LSPath P b mu}
     (hη : ∀ i : b.support, ((crystal hmu).ε i η : ℤ) ≤ P.coroot' i lam) :
     lam + η.weight ∈ dominantChamber P b := by
@@ -75,9 +84,10 @@ private theorem add_weight_mem_dominantChamber {η : LSPath P b mu}
   rw [map_add, LinearMap.add_apply]
   omega
 
-/-- The character of the crystal tensor product: `Δ · char B(λ) · char B(μ)` is the sum of the
-dot alternatizations `J(e^{λ + wt η})` over the `η ∈ B(μ)` with `ε_i(η) ≤ ⟨λ, α_i^∨⟩` for every
-simple root. -/
+/-- The character of the crystal tensor product:
+$`\Delta \cdot \operatorname{char} B(\lambda) \cdot \operatorname{char} B(\mu)` is the sum of the
+dot alternatizations $`J(e^{\lambda + \operatorname{wt} \eta})` over the $`\eta \in B(\mu)` with
+$`\varepsilon_i(\eta) \le \langle \lambda, \alpha_i^\vee \rangle` for every simple root. -/
 private theorem weylDenominator_mul_finsum_mul_finsum [Fintype P.weylGroup]
     [Fintype (LSPath P b mu)] :
     weylDenominator P b * ((∑ᶠ π : LSPath P b lam, AddMonoidAlgebra.single π.weight (1 : ℤ)) *
@@ -107,17 +117,19 @@ private theorem weylDenominator_mul_finsum_mul_finsum [Fintype P.weylGroup]
   rw [Fintype.sum_eq_single (straight lam) fun π hπ ↦ by simp [hπ]]
   simp [weight_straight]
 
-/-- **Littelmann's decomposition formula** (Littelmann 1995, Introduction and §10). For dominant
-weights `λ` and `μ`, the product of the characters of the crystals `B(λ)` and `B(μ)` of
-Lakshmibai–Seshadri paths is the sum of the characters of the crystals `B(λ + wt η)`, over the
-paths `η ∈ B(μ)` with `λ + η(t)` dominant for every `t`:
+/-- *Littelmann's decomposition formula* (Littelmann 1995, Introduction and §10). For dominant
+weights $`\lambda` and $`\mu`, the product of the characters of the crystals $`B(\lambda)` and
+$`B(\mu)` of Lakshmibai–Seshadri paths is the sum of the characters of the crystals
+$`B(\lambda + \operatorname{wt} \eta)`, over the paths $`\eta \in B(\mu)` with $`\lambda + \eta(t)`
+dominant for every $`t`:
 
-`char B(λ) · char B(μ) = ∑_η char B(λ + η(1))`.
+$`\operatorname{char} B(\lambda) \cdot \operatorname{char} B(\mu) = \sum_\eta \operatorname{char} B(\lambda + \eta(1))`.
 
-The characters are taken in the integral group ring of the weight lattice, on the lattice
-weights of the paths. The condition on `η` is read off the minimal heights of its realized path
-in any compatible realization `(f, F)`: `min_t ⟨η(t), α_i^∨⟩ ≥ -⟨λ, α_i^∨⟩` for every simple
-root `α_i`. -/
+The characters are taken in the integral group ring of the weight lattice, on the lattice weights of
+the paths. The condition on $`\eta` is read off the minimal heights of its realized path in any
+compatible realization $`(f, F)`:
+$`\min_t \langle \eta(t), \alpha_i^\vee \rangle \ge -\langle \lambda, \alpha_i^\vee \rangle` for
+every simple root $`\alpha_i`. -/
 theorem finsum_mul_finsum_eq_finsum_finsum_of_minHeight {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] [AddCommGroup V] [Module 𝕜 V] (f : X →+ V)
     (F : b.support → Dual 𝕜 V) (hF : ∀ i x, F i (f x) = (P.coroot' i x : 𝕜)) :

@@ -7,24 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Reconstruction.Basic
 
+set_option doc.verso true
+
 /-!
 # Functorial Clifford reconstruction
 
 A map of opposite-coefficient, inverse-factor Clifford crossed-product modules induces
-an inertia intertwiner on balanced tensors by `m ⊗ x ↦ f(m) ⊗ x`. This makes
+an inertia intertwiner on balanced tensors by $`m \otimes x \mapsto f(m) \otimes x`. This makes
 reconstruction a ground-field-linear functor from all modules over the multiplicity
 algebra to representations of the inertia group. Neither the inertia quotient nor the
 multiplicity module needs to be finite, and the full commutant is retained.
 
-The unbundled map also accepts coefficient-linear maps intertwining the semilinear
-operators. Its equivariance uses the kernel and section decomposition of the canonical
-Clifford extension. This is the morphism construction for the isotypic correspondence;
-no essential-surjectivity or inverse-functor assertion is made here. The object assignment
-uses `FDRep.cliffordReconstructionRepresentation`; morphisms use `BalancedTensorProduct.map`.
+The unbundled map also accepts coefficient-linear maps intertwining the semilinear operators. Its
+equivariance uses the kernel and section decomposition of the canonical Clifford extension. This is
+the morphism construction for the isotypic correspondence; no essential-surjectivity or
+inverse-functor assertion is made here. The object assignment uses
+{name}`FDRep.cliffordReconstructionRepresentation`; morphisms use
+{name (full := TauCeti.BalancedTensorProduct.map)}`BalancedTensorProduct.map`.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section

@@ -10,22 +10,26 @@ public import TauCeti.RepresentationTheory.Irreducible.Absolute
 import Mathlib.RingTheory.TensorProduct.Free
 import TauCeti.LinearAlgebra.LinearIndependent.BaseChange
 import TauCeti.LinearAlgebra.Matrix.Spanning
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute irreducibility under extension of scalars
 
-Let `ρ` be a representation of a monoid on a finite free module over a commutative ring `A`. If
-the fibre of `ρ` over some field `k` is absolutely irreducible, so is its fibre over every field
-`K` into which `A` embeds: in coordinates, some `n²` of the matrices `ρ g` have a determinant that
-is nonzero in `k`, hence in `K`. Over a field `A = k`, applied to `k` itself, this says that
-absolute irreducibility is unchanged by extension of scalars to any field.
+Let $`\rho` be a representation of a monoid on a finite free module over a commutative ring $`A`. If
+the fibre of $`\rho` over some field $`k` is absolutely irreducible, so is its fibre over every
+field $`K` into which $`A` embeds: in coordinates, some $`n^2` of the matrices $`\rho g` have a
+determinant that is nonzero in $`k`, hence in $`K`. Over a field $`A = k`, applied to $`k` itself,
+this says that absolute irreducibility is unchanged by extension of scalars to any field.
 
 ## Main results
 
-* `Representation.isAbsolutelyIrreducible_baseChange_of_baseChange`: absolute irreducibility of one
-  fibre of a representation on a finite free module passes to every field containing the ring.
-* `Representation.isAbsolutelyIrreducible_baseChange_iff`: over a field, a representation is
-  absolutely irreducible exactly when its extension of scalars to a field is.
+* {forward}`Representation.isAbsolutelyIrreducible_baseChange_of_baseChange`: absolute
+  irreducibility of one fibre of a representation on a finite free module passes to every field
+  containing the ring.
+* {forward}`Representation.isAbsolutelyIrreducible_baseChange_iff`: over a field, a representation
+  is absolutely irreducible exactly when its extension of scalars to a field is.
 -/
 
 public section
@@ -39,8 +43,9 @@ section Ring
 variable {A G V : Type*} [CommRing A] [Monoid G] [AddCommGroup V] [Module A V]
   {ρ : Representation A G V}
 
-/-- After extending scalars to a field `L`, the operators `ρ g` span the endomorphisms exactly
-when their matrix coordinates in a basis `b`, read in `L`, span the coordinate space. -/
+/-- After extending scalars to a field {lean}`L`, the operators $`\rho g` span the endomorphisms
+exactly when their matrix coordinates in a basis {lean}`b`, read in {lean}`L`, span the coordinate
+space. -/
 private theorem span_range_baseChange_eq_top_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι A V) (L : Type*) [Field L] [Algebra A L] :
     Submodule.span L (Set.range (baseChange L ρ)) = ⊤ ↔
@@ -53,9 +58,10 @@ private theorem span_range_baseChange_eq_top_iff {ι : Type*} [Fintype ι] [Deci
   refine Eq.congr_left (congrArg _ (congrArg Set.range (funext fun g ↦ funext fun ij ↦ ?_)))
   simp [M, LinearMap.toMatrix_baseChange]
 
-/-- **Absolute irreducibility spreads from one fibre to the generic fibre.** For a representation
-of a monoid on a finite free module over a commutative ring `A`, if the fibre over some field `k`
-is absolutely irreducible, then so is the fibre over every field `K` into which `A` embeds. -/
+/-- *Absolute irreducibility spreads from one fibre to the generic fibre.* For a representation of a
+monoid on a finite free module over a commutative ring {lean}`A`, if the fibre over some field
+{lean}`k` is absolutely irreducible, then so is the fibre over every field {lean}`K` into which
+{lean}`A` embeds. -/
 theorem isAbsolutelyIrreducible_baseChange_of_baseChange [Module.Free A V] [Module.Finite A V]
     {k K : Type*} [Field k] [Field K] [Algebra A k] [Algebra A K] [FaithfulSMul A K]
     (h : (baseChange k ρ).IsAbsolutelyIrreducible) : (baseChange K ρ).IsAbsolutelyIrreducible := by
@@ -75,8 +81,9 @@ section Field
 variable {k K G V : Type*} [Field k] [Field K] [Algebra k K] [Monoid G] [AddCommGroup V]
   [Module k V]
 
-/-- **Absolute irreducibility is invariant under extension of scalars.** A representation over a
-field `k` is absolutely irreducible exactly when its extension of scalars to a field `K` is. -/
+/-- *Absolute irreducibility is invariant under extension of scalars.* A representation over a field
+{lean}`k` is absolutely irreducible exactly when its extension of scalars to a field {lean}`K` is.
+-/
 @[simp]
 theorem isAbsolutelyIrreducible_baseChange_iff {ρ : Representation k G V} :
     (baseChange K ρ).IsAbsolutelyIrreducible ↔ ρ.IsAbsolutelyIrreducible := by

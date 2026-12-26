@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.KLR.DegreeFiltration.AssociatedGraded
 public import TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Map
 import TauCeti.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # The degree filtration on cyclotomic quiver Hecke algebras
 
@@ -24,7 +26,7 @@ counterparts; no flatness or basis theorem is assumed here.
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §3 and §4.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.
 -/
 
 public section
@@ -38,8 +40,8 @@ namespace TauCeti.KLR.CyclotomicQuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (n : ℕ) (Λ : I → ℕ)
 
-/-- The quotient degree filtration: an element has degree at most `d` if it has a lift
-of degree at most `d` in the ordinary quiver Hecke algebra. -/
+/-- The quotient degree filtration: an element has degree at most {lean}`d` if it has a lift
+of degree at most {lean}`d` in the ordinary quiver Hecke algebra. -/
 def degreeFiltration (d : ℤ) : Submodule k (CyclotomicQuiverHeckeAlgebra P n Λ) :=
   (QuiverHeckeAlgebra.degreeFiltration P n d).map mkAlgHom.toLinearMap
 

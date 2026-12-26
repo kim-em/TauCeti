@@ -8,12 +8,14 @@ module
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Basic
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 
+set_option doc.verso true
+
 /-!
 # The Clifford group's action on the commutant
 
 The canonical Clifford group acts by algebra automorphisms on the actual equivariant
-endomorphism algebra `CategoryTheory.End A`. An implementing pair `(t, U)` acts by
-`f ↦ U f U⁻¹`. The diagonal copy of the given normal-subgroup action acts trivially,
+endomorphism algebra {name}`CategoryTheory.End` of $`A`. An implementing pair $`(t, U)` acts by
+$`f \mapsto U f U^{-1}`. The diagonal copy of the given normal-subgroup action acts trivially,
 so conjugation descends to the Clifford quotient. Its kernel units act by inner
 conjugation, compatibly with the native group extension's conjugation action.
 
@@ -23,7 +25,7 @@ an action on scalar coefficients. No scalar-Schur or semisimplicity hypothesis i
 
 ## References
 
-G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985).
+G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985).
 -/
 
 public section

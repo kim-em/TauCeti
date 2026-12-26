@@ -26,21 +26,25 @@ import TauCeti.RepresentationTheory.Finsupp
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.Subrepresentation
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of group representations
 
-Mathlib names the group sum `∑ g, ρ g` of a finite-group representation `Representation.norm`,
-builds the averaging projection `Representation.averageMap` separately out of the group-algebra
-element `GroupAlgebra.average`, and records that the latter projects onto the invariants
-(`Representation.isProj_averageMap`). What it does not record is how the two operators relate.
-The group sum is the shape a symmetrization operator actually takes at a use site, where the
-normalizing factor `⅟(#G)` is usually left implicit, and reinstating it by hand is the step that
-gets rewritten.
+Mathlib names the group sum $`\sum_{g} \rho(g)` of a finite-group representation
+{name}`Representation.norm`, builds the averaging projection {name}`Representation.averageMap`
+separately out of the group-algebra element {name}`GroupAlgebra.average`, and records that the
+latter projects onto the invariants ({name}`Representation.isProj_averageMap`). What it does not
+record is how the two operators relate. The group sum is the shape a symmetrization operator
+actually takes at a use site, where the normalizing factor $`(\#G)^{-1}` is usually left implicit,
+and reinstating it by hand is the step that gets rewritten.
 
-This file supplies the bridge. Unfolding the group algebra once identifies `averageMap` with
-`norm` scaled by `⅟(#G)`, and since scaling by a unit changes no image, `norm` has the same range
-as the projection: the invariants.
+This file supplies the bridge. Unfolding the group algebra once identifies
+{name}`Representation.averageMap` with {name}`Representation.norm` scaled by $`(\#G)^{-1}`, and
+since scaling by a unit changes no image, {name}`Representation.norm` has the same range as the
+projection: the invariants.
 
 There is a different integral reason for the norm to map onto the invariants. The norm does so on
 the regular representation over any commutative ring, hence on every projective group-algebra
@@ -48,162 +52,173 @@ module by passage to a free module and a direct summand. As a consequence, takin
 preserves a surjection onto a projective representation. This exactness property is the input
 needed to lift modular invariant vectors to an integral projective lattice.
 
-The file also records the companion description of the invariants available when `G` is cyclic.
+The file also records the companion description of the invariants available when $`G` is cyclic.
 Invariance is a condition on every group element, but a vector fixed by a generator is fixed by all
-of its powers, so testing a single generator `g` suffices and the invariants are cut out by the one
-linear map `ρ(g) - 1`. Mathlib states this elementwise, in
-`Representation.mem_invariants_iff_of_forall_mem_zpowers`; the submodule-level equality with
-`ker (ρ(g) - 1)` is the form used to present the (co)homology of a finite cyclic group as a
-subquotient of `M`, where each group is the homology of `ρ(g) - 1` and the norm in one order or
+of its powers, so testing a single generator $`g` suffices and the invariants are cut out by the one
+linear map $`\rho(g) - 1`. Mathlib states this elementwise, in
+{name}`Representation.mem_invariants_iff_of_forall_mem_zpowers`; the submodule-level equality with
+$`\ker (\rho(g) - 1)` is the form used to present the (co)homology of a finite cyclic group as a
+subquotient of $`M`, where each group is the homology of $`\rho(g) - 1` and the norm in one order or
 the other. More generally, a vector is invariant as soon as it is fixed by each element of a
-generating set of `G`.
+generating set of $`G`.
 
 Finally, a nontrivial irreducible representation has no nonzero invariant vector. This is what makes
 the Haar integral of a nontrivial irreducible character vanish. A dimension-based corollary handles
 the common case where nontriviality follows from the dimension being other than one.
 
-Taking invariants under a normal subgroup `S`, Mathlib's `Rep.quotientToInvariantsFunctor`, is an
-additive functor from representations of `G` to representations of `G ⧸ S`.
+Taking invariants under a normal subgroup $`S`, Mathlib's {name}`Rep.quotientToInvariantsFunctor`,
+is an additive functor from representations of $`G` to representations of $`G / S`.
 
-When `G` is finite and `#G` is invertible in the commutative ring `k`, an invariant vector lifts
+When $`G` is finite and $`\#G` is invertible in the commutative ring $`k`, an invariant vector lifts
 along any surjection: average an arbitrary preimage. Taking invariants is then an exact functor
-`Rep k G ⥤ ModuleCat k`. It preserves finite limits as a right adjoint, and epimorphisms,
-homology and finite colimits by averaging; in particular it preserves short exact sequences and
-quasi-isomorphisms of complexes of representations. Invertibility of `#G` is also necessary:
-invariants preserve epimorphisms exactly when `#G` is a unit, as the augmentation `k[G] ⟶ k`
-shows, since an invariant of `k[G]` has constant coefficients. Over `ZMod 2` and a group of order
-two, the augmentation is onto while its restriction to invariants is zero. Without any
-hypothesis on `#G`, invariants of a finitely generated group, in particular of a finite group,
-commute with filtered colimits: invariance is tested on a finite generating set, and finitely
-many equations `g • v = v` that hold in a filtered colimit already hold at a common stage. In
-particular the dimension of the invariants is additive in short exact sequences of
-finite-dimensional representations over a field in which `#G` is invertible.
+$`\operatorname{Rep}(k, G) \to \operatorname{ModuleCat}(k)`. It preserves finite limits as a right
+adjoint, and epimorphisms, homology and finite colimits by averaging; in particular it preserves
+short exact sequences and quasi-isomorphisms of complexes of representations. Invertibility of
+$`\#G` is also necessary: invariants preserve epimorphisms exactly when $`\#G` is a unit, as the
+augmentation $`k[G] \longrightarrow k` shows, since an invariant of $`k[G]` has constant
+coefficients. Over {lean}`ZMod 2` and a group of order two, the augmentation is onto while its
+restriction to invariants is zero. Without any hypothesis on $`\#G`, invariants of a finitely
+generated group, in particular of a finite group, commute with filtered colimits: invariance is
+tested on a finite generating set, and finitely many equations $`g \cdot v = v` that hold in a
+filtered colimit already hold at a common stage. In particular the dimension of the invariants is
+additive in short exact sequences of finite-dimensional representations over a field in which $`\#G`
+is invertible.
 
-A functor `F : ModuleCat A ⥤ ModuleCat B` carries a representation `σ` of `G` by `A`-linear maps
-on `M` to the representation `g ↦ F(σ g)` on `F(M)`, the representation-level form of Mathlib's
-`CategoryTheory.Functor.mapAction`. When `G` is finite and `#G` is invertible in `A`, the averaging
-projection exhibits the invariants `M^G` as a direct summand of `M`. Applying an additive `F` to
-this splitting shows that the invariants of `F(M)` are exactly `F(M^G)`, embedded by the
-inclusion. The main example is `F = Tor'ₙ(N, -)`, the derived functor of the tensor product in its
-first variable: its invariants are `Tor'ₙ(N, M^G)`.
+A functor $`F : \operatorname{ModuleCat}(A) \to \operatorname{ModuleCat}(B)` carries a
+representation $`\sigma` of $`G` by $`A`-linear maps on $`M` to the representation
+$`g \mapsto F(\sigma g)` on $`F(M)`, the representation-level form of Mathlib's
+{name}`CategoryTheory.Functor.mapAction`. When $`G` is finite and $`\#G` is invertible in $`A`, the
+averaging projection exhibits the invariants $`M^G` as a direct summand of $`M`. Applying an
+additive $`F` to this splitting shows that the invariants of $`F(M)` are exactly $`F(M^G)`, embedded
+by the inclusion. The main example is $`F = \operatorname{Tor}'_n(N, -)`, the derived functor of the
+tensor product in its first variable: its invariants are $`\operatorname{Tor}'_n(N, M^G)`.
 
-Subgroup invariants restrict along subgroup inclusions via `Rep.invariantsInclusion`.
+Subgroup invariants restrict along subgroup inclusions via {forward}`Rep.invariantsInclusion`.
 
 ## Main results
 
-* `Rep.invariantsInclusion`: the inclusion `A^U ↪ A^V` for `V ≤ U`, which is the identity
-  on vectors and respects identities and composition.
-* `Representation.apply_mem_invariants_of_mem_normalizer`: an element normalizing `C` preserves
-  `invariants (ρ.comp C.subtype)`.
+* {forward}`Rep.invariantsInclusion`: the inclusion $`A^U \hookrightarrow A^V` for $`V \le U`, which
+  is the identity on vectors and respects identities and composition.
+* {forward}`Representation.apply_mem_invariants_of_mem_normalizer`: an element normalizing $`C`
+  preserves the invariants of the restriction of $`\rho` to $`C`.
 
-* `Representation.averageMap_eq_invOf_card_smul_norm`: the averaging projection is the group sum
-  `Representation.norm` scaled by the inverse of the group order.
-* `Representation.averageMap_apply`: the same identity evaluated at a vector.
-* `Representation.averageMap_comp_ρ`: the averaging projection does not see the action.
-* `Representation.IntertwiningMap.map_averageMap`: intertwining maps commute with averaging.
-* `Convex.averageMap_mem`: an invariant convex set contains the average of the orbit of each of
-  its points, which is a fixed point.
-* `Representation.isComplemented_invariants_of_isUnit`: when `#G` is invertible, the invariants
-  are a direct summand.
-* `Representation.range_norm_eq_invariants`: the group sum `Representation.norm ρ` has the
-  invariants as its range.
-* `Representation.range_norm_eq_invariants_of_projective`: the same conclusion without
+* {forward}`Representation.averageMap_eq_invOf_card_smul_norm`: the averaging projection is the
+  group sum {name}`Representation.norm` scaled by the inverse of the group order.
+* {forward}`Representation.averageMap_apply`: the same identity evaluated at a vector.
+* {forward}`Representation.averageMap_comp_ρ`: the averaging projection does not see the action.
+* {forward}`Representation.IntertwiningMap.map_averageMap`: intertwining maps commute with
+  averaging.
+* {forward}`Convex.averageMap_mem`: an invariant convex set contains the average of the orbit of
+  each of its points, which is a fixed point.
+* {forward}`Representation.isComplemented_invariants_of_isUnit`: when $`\#G` is invertible, the
+  invariants are a direct summand.
+* {forward}`Representation.range_norm_eq_invariants`: the group sum $`\operatorname{norm}(\rho)` has
+  the invariants as its range.
+* {forward}`Representation.range_norm_eq_invariants_of_projective`: the same conclusion without
   inverting the group order, when the underlying group-algebra module is projective.
-* `Representation.range_norm_trivial`: for trivial coefficients, the range of the norm is the ideal
-  generated by the group order.
-* `Representation.norm_trivial_apply`: for trivial coefficients, the norm is multiplication by
-  the group order.
-* `Representation.norm_mul_norm`: the group sum squares to the group order times itself,
-  `norm ρ * norm ρ = |G| • norm ρ`.
-* `Representation.exists_invariant_preimage_of_surjective_of_projective`: a surjective
+* {forward}`Representation.range_norm_trivial`: for trivial coefficients, the range of the norm is
+  the ideal generated by the group order.
+* {forward}`Representation.norm_trivial_apply`: for trivial coefficients, the norm is multiplication
+  by the group order.
+* {forward}`Representation.norm_mul_norm`: the group sum squares to the group order times itself,
+  $`\operatorname{norm}(\rho) \cdot \operatorname{norm}(\rho) = |G| \cdot \operatorname{norm}(\rho)`.
+* {forward}`Representation.exists_invariant_preimage_of_surjective_of_projective`: a surjective
   equivariant additive map, possibly between representations over different coefficient rings,
   lifts invariant vectors when its target is projective over the target group algebra.
-* `Representation.IntertwiningMap.map_invariants_le`: an intertwining map sends invariant vectors
-  to invariant vectors.
-* `Representation.IntertwiningMap.invariantsMap`: an intertwining map induces a linear map on
-  invariants, injective when the intertwining map is, functorially
-  (`Representation.IntertwiningMap.invariantsMap_id`, `invariantsMap_comp`); for an equivalence it
-  is `Representation.Equiv.invariantsLinearEquiv`
-  (`Representation.Equiv.toLinearMap_invariantsLinearEquiv`).
-* `Representation.Equiv.invariantsLinearEquiv`: equivalent representations have isomorphic
-  invariants, and `Representation.Equiv.apply_mem_invariants_iff`: an equivalence detects
+* {forward}`Representation.IntertwiningMap.map_invariants_le`: an intertwining map sends invariant
+  vectors to invariant vectors.
+* {forward}`Representation.IntertwiningMap.invariantsMap`: an intertwining map induces a linear map
+  on invariants, injective when the intertwining map is, functorially
+  ({forward}`Representation.IntertwiningMap.invariantsMap_id`,
+  {forward (full := Representation.IntertwiningMap.invariantsMap_comp)}`invariantsMap_comp`); for an
+  equivalence it is {forward}`Representation.Equiv.invariantsLinearEquiv`
+  ({forward}`Representation.Equiv.toLinearMap_invariantsLinearEquiv`).
+* {forward}`Representation.Equiv.invariantsLinearEquiv`: equivalent representations have isomorphic
+  invariants, and {forward}`Representation.Equiv.apply_mem_invariants_iff`: an equivalence detects
   invariance of a vector.
-* `Representation.Equiv.quotientToInvariants`: for a normal subgroup `S`, an equivalence of
-  representations of `G` is an equivalence of the representations of `G ⧸ S` on the
-  `S`-invariants.
-* `Representation.invariants_comp_of_surjective`: restriction along a surjective homomorphism
-  does not change the invariants.
-* `Representation.invariants_ofQuotient`: a representation trivial on a normal subgroup `S` has the
-  same invariants as its factorization `Representation.ofQuotient` through `G ⧸ S`.
-* `Representation.invariants_comp_comp_subtype`: the invariants of `ρ.comp φ` under a subgroup
-  `U` are the invariants of `ρ` under its image `φ(U)`.
-* `Representation.map_subtype_invariants_quotientToInvariants`: invariants in stages, for a normal
-  subgroup `S` the `G ⧸ S`-invariants of `V^S` are `V^G` as submodules of `V`; as a linear
-  equivalence, `Representation.quotientToInvariantsInvariantsEquiv`.
-* `Representation.invariants_comp_subtype_subgroupOf`: for `U' ≤ U`, the invariants of `ρ|_U`
-  under `U'.subgroupOf U` are the `U'`-invariants of `ρ`.
-* `Representation.invariants_prod`, `Representation.invariants_directSum`: the invariants of a
-  direct sum are the product of the invariants.
-* `Representation.prod_comp`, `Representation.directSum_comp`: restricting a direct sum along a
-  homomorphism gives the direct sum of the restrictions.
-* `Representation.subrepresentation_comp`: restricting a subrepresentation along a group
-  homomorphism `φ` agrees with the subrepresentation of `ρ.comp φ`.
-* `Representation.map_subtype_invariants_subrepresentation`,
-  `Representation.subrepresentationInvariantsEquiv`,
-  `Representation.map_subtype_invariants_toRepresentation`: the invariants of the restriction to a
-  `G`-stable submodule `W` (or a `Subrepresentation` `S`) are `ρ.invariants ⊓ W` (or
-  `ρ.invariants ⊓ S.toSubmodule`), with the canonical linear equivalence
-  `Representation.subrepresentationInvariantsEquiv`; after restricting along `φ : H →* G`
-  (`Representation.map_subtype_invariants_toRepresentation_comp`), they are
-  `(ρ.comp φ).invariants ⊓ S.toSubmodule`.
-* `Representation.invariantsSubrepresentation`: the invariants `V^G` as a subrepresentation, on
-  which `G` acts trivially (`instIsTrivialToRepresentationInvariantsSubrepresentation`); it is
-  `⊤` exactly when the action is trivial (`invariantsSubrepresentation_eq_top_iff`).
-* `Representation.exists_isIrreducible_mem_of_mem_invariants`: over a field, every nonzero
+* {forward}`Representation.Equiv.quotientToInvariants`: for a normal subgroup $`S`, an equivalence
+  of representations of $`G` is an equivalence of the representations of $`G / S` on the
+  $`S`-invariants.
+* {forward}`Representation.invariants_comp_of_surjective`: restriction along a surjective
+  homomorphism does not change the invariants.
+* {forward}`Representation.invariants_ofQuotient`: a representation trivial on a normal subgroup
+  $`S` has the same invariants as its factorization {name}`Representation.ofQuotient` through
+  $`G / S`.
+* {forward}`Representation.invariants_comp_comp_subtype`: the invariants of $`\rho \circ \varphi`
+  under a subgroup $`U` are the invariants of $`\rho` under its image $`\varphi(U)`.
+* {forward}`Representation.map_subtype_invariants_quotientToInvariants`: invariants in stages, for a
+  normal subgroup $`S` the $`G / S`-invariants of $`V^S` are $`V^G` as submodules of $`V`; as a
+  linear equivalence, {forward}`Representation.quotientToInvariantsInvariantsEquiv`.
+* {forward}`Representation.invariants_comp_subtype_subgroupOf`: for $`U' \le U`, the invariants of
+  $`\rho|_U` under {name}`Subgroup.subgroupOf` applied to $`U'` and $`U` are the $`U'`-invariants of
+  $`\rho`.
+* {forward}`Representation.invariants_prod`, {forward}`Representation.invariants_directSum`: the
+  invariants of a direct sum are the product of the invariants.
+* {forward}`Representation.prod_comp`, {forward}`Representation.directSum_comp`: restricting a
+  direct sum along a homomorphism gives the direct sum of the restrictions.
+* {forward}`Representation.subrepresentation_comp`: restricting a subrepresentation along a group
+  homomorphism $`\varphi` agrees with the subrepresentation of $`\rho \circ \varphi`.
+* {forward}`Representation.map_subtype_invariants_subrepresentation`,
+  {forward}`Representation.subrepresentationInvariantsEquiv`,
+  {forward}`Representation.map_subtype_invariants_toRepresentation`: the invariants of the
+  restriction to a $`G`-stable submodule $`W` (or a {name}`Subrepresentation` $`S`) are
+  $`\operatorname{invariants}(\rho) \sqcap W` (or $`\operatorname{invariants}(\rho) \sqcap S`), with
+  the canonical linear equivalence {forward}`Representation.subrepresentationInvariantsEquiv`; after
+  restricting along a monoid homomorphism $`\varphi` from $`H` to $`G`
+  ({forward}`Representation.map_subtype_invariants_toRepresentation_comp`), they are
+  $`\operatorname{invariants}(\rho \circ \varphi) \sqcap S`.
+* {forward}`Representation.invariantsSubrepresentation`: the invariants $`V^G` as a
+  subrepresentation, on which $`G` acts trivially
+  ({forward (full := Representation.instIsTrivialToRepresentationInvariantsSubrepresentation)}`instIsTrivialToRepresentationInvariantsSubrepresentation`);
+  it is $`\top` exactly when the action is trivial
+  ({forward (full := Representation.invariantsSubrepresentation_eq_top_iff)}`invariantsSubrepresentation_eq_top_iff`).
+* {forward}`Representation.exists_isIrreducible_mem_of_mem_invariants`: over a field, every nonzero
   invariant vector lies in an irreducible subrepresentation.
-* `Representation.tmul_mem_invariants_tprod`: the tensor product of invariant vectors is
+* {forward}`Representation.tmul_mem_invariants_tprod`: the tensor product of invariant vectors is
   invariant.
-* `Representation.finrank_invariants_tprod_of_comp`: invariant dimensions of tensor products may
-  be compared along a surjective homomorphism of groups.
-* `Rep.invariantsFunctor_map_surjective_of_projective`: taking invariants preserves
+* {forward}`Representation.finrank_invariants_tprod_of_comp`: invariant dimensions of tensor
+  products may be compared along a surjective homomorphism of groups.
+* {forward}`Rep.invariantsFunctor_map_surjective_of_projective`: taking invariants preserves
   a surjective morphism of representations whose target is projective over the group algebra.
-* `Rep.ρ_apply_of_mem_ker`: a vector killed by `ρ(g) - 1` is fixed by `g`.
-* `Rep.applyAsHom_trivial_sub_id_apply`, `Rep.norm_trivial_hom_apply`: for the trivial
-  representation, `ρ(g) - 𝟙` vanishes and the norm is multiplication by the group order.
-* `Rep.trivialHomEquivInvariants`: the intertwiners out of the trivial line are the invariant
-  vectors.
-* `Rep.FiniteCyclicGroup.invariants_eq_ker_apply_sub`: for a cyclic group, the invariants are the
-  kernel of the action of a generator minus the identity.
-* `Representation.mem_invariants_iff_of_closure_eq_top`: invariance may be tested on a generating
-  set.
-* `Representation.sub_mem_invariants_iff`: a difference `x - y` is invariant iff `x` and `y` have
-  the same coboundary.
-* `Representation.IsIrreducible.invariants_eq_bot`: a nontrivial irreducible representation has no
-  nonzero invariant vector.
-* `Representation.IsIrreducible.invariants_eq_bot_of_finrank_ne_one`: the dimension-based
+* {forward}`Rep.ρ_apply_of_mem_ker`: a vector killed by $`\rho(g) - 1` is fixed by $`g`.
+* {forward}`Rep.applyAsHom_trivial_sub_id_apply`, {forward}`Rep.norm_trivial_hom_apply`: for the
+  trivial representation, $`\rho(g) - 𝟙` vanishes and the norm is multiplication by the group order.
+* {forward}`Rep.trivialHomEquivInvariants`: the intertwiners out of the trivial line are the
+  invariant vectors.
+* {forward}`Rep.FiniteCyclicGroup.invariants_eq_ker_apply_sub`: for a cyclic group, the invariants
+  are the kernel of the action of a generator minus the identity.
+* {forward}`Representation.mem_invariants_iff_of_closure_eq_top`: invariance may be tested on a
+  generating set.
+* {forward}`Representation.sub_mem_invariants_iff`: a difference $`x - y` is invariant iff $`x` and
+  $`y` have the same coboundary.
+* {forward}`Representation.IsIrreducible.invariants_eq_bot`: a nontrivial irreducible representation
+  has no nonzero invariant vector.
+* {forward}`Representation.IsIrreducible.invariants_eq_bot_of_finrank_ne_one`: the dimension-based
   specialization.
-* `Representation.IsIrreducible.eq_trivial_of_invariants_ne_bot` and
-  `Representation.IsIrreducible.finrank_eq_one_of_invariants_ne_bot`: the two contrapositives, which
-  turn a nonzero invariant vector of an irreducible representation into triviality and into
-  dimension one.
-* `Rep.quotientToInvariantsFunctor` is additive.
-* `Rep.invariantsFunctor_map_hom_apply_coe`: the image of an invariant under
-  `(invariantsFunctor k G).map f` is its image under `f`.
-* `Rep.invariantsFunctor_map_surjective`: when `#G` is invertible in `k`, taking invariants
-  preserves surjective morphisms of representations; hence instances saying that it preserves
-  epimorphisms, homology and finite colimits.
-* `Rep.preservesEpimorphisms_invariantsFunctor_iff`: for a finite group, taking invariants
-  preserves epimorphisms if and only if `#G` is a unit in `k`.
-* `Rep.exists_map_apply_eq_of_isColimit`: if the image in a filtered colimit of a vector is
+* {forward}`Representation.IsIrreducible.eq_trivial_of_invariants_ne_bot` and
+  {forward}`Representation.IsIrreducible.finrank_eq_one_of_invariants_ne_bot`: the two
+  contrapositives, which turn a nonzero invariant vector of an irreducible representation into
+  triviality and into dimension one.
+* {name}`Rep.quotientToInvariantsFunctor` is additive.
+* {forward}`Rep.invariantsFunctor_map_hom_apply_coe`: the image of an invariant under
+  $`\operatorname{invariantsFunctor}(k, G)(f)` is its image under $`f`.
+* {forward}`Rep.invariantsFunctor_map_surjective`: when $`\#G` is invertible in $`k`, taking
+  invariants preserves surjective morphisms of representations; hence instances saying that it
+  preserves epimorphisms, homology and finite colimits.
+* {forward}`Rep.preservesEpimorphisms_invariantsFunctor_iff`: for a finite group, taking invariants
+  preserves epimorphisms if and only if $`\#G` is a unit in $`k`.
+* {forward}`Rep.exists_map_apply_eq_of_isColimit`: if the image in a filtered colimit of a vector is
   fixed by finitely many group elements, so is its image at some later stage.
 * An instance saying that invariants of a finitely generated group, in particular of a finite
   group, preserve filtered colimits.
-* `CategoryTheory.Functor.mapRepresentation`: the representation `g ↦ F(σ g)` on `F(M)`.
-* `CategoryTheory.Functor.invariants_mapRepresentation` and
-  `CategoryTheory.Functor.map_ofHom_subtype_invariants_injective`: when `#G` is invertible, an
-  additive functor identifies `F(M^G)` with the invariants of `F(M)`.
-* `TauCeti.FDRep.finrank_invariants_add_of_shortExact`: when `#G` is invertible, the dimension
-  of the invariants is additive in short exact sequences of finite-dimensional representations.
+* {forward}`CategoryTheory.Functor.mapRepresentation`: the representation $`g \mapsto F(\sigma g)`
+  on $`F(M)`.
+* {forward}`CategoryTheory.Functor.invariants_mapRepresentation` and
+  {forward}`CategoryTheory.Functor.map_ofHom_subtype_invariants_injective`: when $`\#G` is
+  invertible, an additive functor identifies $`F(M^G)` with the invariants of $`F(M)`.
+* {forward}`TauCeti.FDRep.finrank_invariants_add_of_shortExact`: when $`\#G` is invertible, the
+  dimension of the invariants is additive in short exact sequences of finite-dimensional
+  representations.
 -/
 public section
 
@@ -212,36 +227,38 @@ namespace Representation
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 variable (ρ : Representation k G V) [Fintype G] [Invertible (Fintype.card G : k)]
 
-/-- **The averaging projection is the normalized group sum.** Mathlib defines
-`Representation.averageMap` through the group algebra; this unfolds that definition to the group sum
-`Representation.norm`, scaled by the inverse of the group order. -/
+/-- *The averaging projection is the normalized group sum.* Mathlib defines
+{name}`Representation.averageMap` through the group algebra; this unfolds that definition to the
+group sum {name}`Representation.norm`, scaled by the inverse of the group order. -/
 theorem averageMap_eq_invOf_card_smul_norm :
     ρ.averageMap = ⅟(Fintype.card G : k) • ρ.norm := by
   simp only [averageMap, GroupAlgebra.average, map_smul, MonoidAlgebra.of_apply,
     asAlgebraHom_sum_single_one]
 
-/-- The averaging projection of `v` is the normalized group sum `⅟#G • ∑ g, ρ g v`. -/
+/-- The averaging projection of {lean}`v` is the normalized group sum
+$`(\#G)^{-1} \cdot \sum_{g} \rho(g)(v)`. -/
 theorem averageMap_apply (v : V) :
     ρ.averageMap v = ⅟(Fintype.card G : k) • ∑ g : G, ρ g v := by
   rw [averageMap_eq_invOf_card_smul_norm, LinearMap.smul_apply, norm, LinearMap.sum_apply]
 
-/-- **Averaging does not see the action**: `avg ∘ ρ g = avg`, as `average k G * g = average k G`
-in the group algebra (`GroupAlgebra.mul_average_right`). -/
+/-- *Averaging does not see the action*: $`\operatorname{avg} \circ \rho(g) = \operatorname{avg}`,
+as $`\operatorname{average}(k, G) \cdot g = \operatorname{average}(k, G)` in the group algebra
+({name}`GroupAlgebra.mul_average_right`). -/
 theorem averageMap_comp_ρ (g : G) : ρ.averageMap ∘ₗ ρ g = ρ.averageMap := by
   rw [averageMap, ← asAlgebraHom_single_one, ← Module.End.mul_eq_comp, ← map_mul,
     GroupAlgebra.mul_average_right]
 
 variable {ρ} in
-/-- **Intertwining maps commute with averaging**: an intertwining map `f : ρ → σ` carries the
-averaging projection of `ρ` to that of `σ`. -/
+/-- *Intertwining maps commute with averaging*: an intertwining map $`f : \rho \to \sigma` carries
+the averaging projection of {lean}`ρ` to that of {lean}`σ`. -/
 theorem IntertwiningMap.map_averageMap {W : Type*} [AddCommGroup W] [Module k W]
     {σ : Representation k G W} (f : IntertwiningMap ρ σ) (v : V) :
     f (ρ.averageMap v) = σ.averageMap (f v) := by
   simp only [averageMap_apply, map_smul, map_sum, IntertwiningMap.isIntertwining]
 
-/-- **The group sum has the invariants as its range.** When `#G` is invertible in `k`, the operator
-`Representation.norm ρ = ∑ g, ρ g` maps onto the invariants of `ρ`: it agrees with the averaging
-projection up to the unit `#G`, so the two have the same image. -/
+/-- *The group sum has the invariants as its range.* When $`\#G` is invertible in {lean}`k`, the
+operator {lean}`Representation.norm ρ = ∑ g, ρ g` maps onto the invariants of {lean}`ρ`: it agrees
+with the averaging projection up to the unit $`\#G`, so the two have the same image. -/
 @[simp]
 theorem range_norm_eq_invariants : LinearMap.range ρ.norm = ρ.invariants := by
   rw [← ρ.isProj_averageMap.range, averageMap_eq_invOf_card_smul_norm]
@@ -251,8 +268,8 @@ end Representation
 
 namespace Representation
 
-/-- **The invariants are a direct summand** when the order of the finite group `G` is a unit of
-`k`: they are complemented by the kernel of the averaging projection. -/
+/-- *The invariants are a direct summand* when the order of the finite group {lean}`G` is a unit of
+{lean}`k`: they are complemented by the kernel of the averaging projection. -/
 theorem isComplemented_invariants_of_isUnit {k G V : Type*} [CommRing k] [Group G] [Finite G]
     [AddCommGroup V] [Module k V] (hG : IsUnit (Nat.card G : k)) (ρ : Representation k G V) :
     IsComplemented ρ.invariants := by
@@ -265,11 +282,12 @@ end Representation
 
 namespace Convex
 
-/-- **The orbit average lies in an invariant convex set.** If a finite group `G`, whose order is
-invertible in the linearly ordered field `𝕜`, acts linearly on `V` preserving a convex set `s`,
-then `s` contains the average `|G|⁻¹ ∑ g, ρ g v` of the orbit of each of its points `v`. This
-average is fixed by `G` (`Representation.averageMap_invariant`), so a nonempty invariant convex set
-contains a fixed point. -/
+/-- *The orbit average lies in an invariant convex set.* If a finite group {lean}`G`, whose order is
+invertible in the linearly ordered field {lean}`𝕜`, acts linearly on {lean}`V` preserving a convex
+set {lean}`s`, then {lean}`s` contains the average $`|G|^{-1} \sum_{g} \rho(g)(v)` of the orbit of
+each of its points {lean}`v`. This average is fixed by {lean}`G`
+({name}`Representation.averageMap_invariant`), so a nonempty invariant convex set contains a fixed
+point. -/
 theorem averageMap_mem {𝕜 G V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Group G]
     [Fintype G] [Invertible (Fintype.card G : 𝕜)] [AddCommGroup V] [Module 𝕜 V]
     {ρ : Representation 𝕜 G V} {s : Set V} (hs : Convex 𝕜 s)
@@ -291,16 +309,18 @@ theorem range_norm_trivial (k H : Type*) [CommSemiring k] [Group H] [Fintype H] 
   ext x
   simp [Representation.norm, Ideal.mem_span_singleton', mul_comm]
 
-/-- For the trivial representation, the norm `N = ∑ ρ(h)` is multiplication by the group order. -/
+/-- For the trivial representation, the norm $`N = \sum_{h} \rho(h)` is multiplication by the group
+order. -/
 @[simp]
 theorem norm_trivial_apply (k H : Type*) {V : Type*} [Semiring k] [Group H] [Fintype H]
     [AddCommMonoid V] [Module k V] (x : V) :
     (Representation.trivial k H V).norm x = (Nat.card H : k) • x := by
   simp [Representation.norm, Nat.card_eq_fintype_card, Nat.cast_smul_eq_nsmul]
 
-/-- **The square of the group sum**: for a representation of a finite group,
-`norm ρ * norm ρ = |G| • norm ρ`, since `norm ρ * ρ g = norm ρ` for every `g`
-(`Representation.norm_comp_self`). -/
+/-- *The square of the group sum*: for a representation of a finite group,
+$`\operatorname{norm}(\rho) \cdot \operatorname{norm}(\rho) = |G| \cdot \operatorname{norm}(\rho)`,
+since $`\operatorname{norm}(\rho) \cdot \rho(g) = \operatorname{norm}(\rho)` for every $`g`
+({name}`Representation.norm_comp_self`). -/
 theorem norm_mul_norm {k G V : Type*} [Semiring k] [Group G] [Fintype G] [AddCommMonoid V]
     [Module k V] (ρ : Representation k G V) : ρ.norm * ρ.norm = Nat.card G • ρ.norm :=
   calc ρ.norm * ρ.norm = ρ.norm * ∑ g : G, ρ g := by rw [norm]
@@ -314,8 +334,8 @@ end Representation
 
 namespace Representation
 
-/-- **Restriction along a surjective homomorphism does not change the invariants**: a vector is
-fixed by every `f g` exactly when it is fixed by every element of `H`. -/
+/-- *Restriction along a surjective homomorphism does not change the invariants*: a vector is
+fixed by every $`f(g)` exactly when it is fixed by every element of {lean}`H`. -/
 theorem invariants_comp_of_surjective {k G H V : Type*} [CommRing k] [Group G] [Group H]
     [AddCommGroup V] [Module k V] (ρ : Representation k H V) (f : G →* H)
     (hf : Function.Surjective f) : invariants (ρ.comp f) = ρ.invariants := by
@@ -323,16 +343,16 @@ theorem invariants_comp_of_surjective {k G H V : Type*} [CommRing k] [Group G] [
   simp only [mem_invariants, MonoidHom.comp_apply]
   exact ⟨fun h g ↦ by obtain ⟨g, rfl⟩ := hf g; exact h g, fun h g ↦ h (f g)⟩
 
-/-- **A representation factored through a quotient has the same invariants**: a vector is fixed by
-`G ⧸ S` exactly when it is fixed by `G`, since `G → G ⧸ S` is surjective. -/
+/-- *A representation factored through a quotient has the same invariants*: a vector is fixed by
+$`G / S` exactly when it is fixed by {lean}`G`, since $`G \to G / S` is surjective. -/
 @[simp]
 theorem invariants_ofQuotient {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V]
     [Module k V] (ρ : Representation k G V) (S : Subgroup G) [S.Normal]
     [IsTrivial (ρ.comp S.subtype)] : (ρ.ofQuotient S).invariants = ρ.invariants :=
   (invariants_comp_of_surjective _ (QuotientGroup.mk' S) (QuotientGroup.mk'_surjective S)).symm
 
-/-- **Invariants under a subgroup after restriction along a homomorphism**: a vector is fixed by
-`φ u` for every `u ∈ U` exactly when it is fixed by the image subgroup `φ(U)`. -/
+/-- *Invariants under a subgroup after restriction along a homomorphism*: a vector is fixed by
+$`\varphi u` for every $`u \in U` exactly when it is fixed by the image subgroup $`\varphi(U)`. -/
 theorem invariants_comp_comp_subtype {k G H V : Type*} [CommRing k] [Group G] [Group H]
     [AddCommGroup V] [Module k V] (ρ : Representation k G V) (φ : H →* G) (U : Subgroup H) :
     invariants ((ρ.comp φ).comp U.subtype) = invariants (ρ.comp (U.map φ).subtype) := by
@@ -377,8 +397,8 @@ theorem directSum_comp {k G H ι : Type*} [Semiring k] [Monoid G] [Monoid H] {V 
     (f : H →* G) : (directSum ρ).comp f = directSum fun i ↦ (ρ i).comp f :=
   MonoidHom.ext fun _ ↦ by simp
 
-/-- **Invariance may be tested on a generating set**: if `s` generates `G`, a vector is invariant
-exactly when every element of `s` fixes it. -/
+/-- *Invariance may be tested on a generating set*: if {lean}`s` generates {lean}`G`, a vector is
+invariant exactly when every element of {lean}`s` fixes it. -/
 theorem mem_invariants_iff_of_closure_eq_top {k G V : Type*} [CommRing k] [Group G]
     [AddCommGroup V] [Module k V] (ρ : Representation k G V) {s : Set G}
     (hs : Subgroup.closure s = ⊤) (v : V) : v ∈ ρ.invariants ↔ ∀ g ∈ s, ρ g v = v := by
@@ -391,8 +411,8 @@ theorem mem_invariants_iff_of_closure_eq_top {k G V : Type*} [CommRing k] [Group
     conv_lhs => rw [← hg]
     rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
 
-/-- A difference `x - y` is invariant exactly when `x` and `y` have the same coboundary
-`g ↦ ρ g x - x`. -/
+/-- A difference $`x - y` is invariant exactly when {lean}`x` and {lean}`y` have the same coboundary
+$`g \mapsto \rho g x - x`. -/
 theorem sub_mem_invariants_iff {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V]
     [Module k V] (ρ : Representation k G V) {x y : V} :
     x - y ∈ ρ.invariants ↔ ∀ g, ρ g x - x = ρ g y - y := by
@@ -405,22 +425,23 @@ variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 
 -- Not `@[simp]`: Mathlib's `@[simp] Representation.mem_invariants` already rewrites the left-hand
 -- side, so the attribute would be a `simpNF` violation. This is the `rw`-usable form.
-/-- A vector of a `G`-stable submodule `W` is invariant for the restriction of `ρ` to `W` exactly
-when it is invariant for `ρ`: the restricted action is the ambient action. -/
+/-- A vector of a {lean}`G`-stable submodule {lean}`W` is invariant for the restriction of {lean}`ρ`
+to {lean}`W` exactly when it is invariant for {lean}`ρ`: the restricted action is the ambient
+action. -/
 theorem mem_invariants_subrepresentation {x : W} :
     x ∈ (ρ.subrepresentation W hW).invariants ↔ (x : V) ∈ ρ.invariants := by
   simp [Subtype.ext_iff]
 
-/-- Restricting a subrepresentation along a group homomorphism `φ` agrees with taking the
-subrepresentation of `ρ.comp φ` on the same submodule `W`. -/
+/-- Restricting a subrepresentation along a group homomorphism {lean}`φ` agrees with taking the
+subrepresentation of {lean}`ρ.comp φ` on the same submodule {lean}`W`. -/
 theorem subrepresentation_comp {H : Type*} [Group H] (φ : H →* G) :
     (ρ.subrepresentation W hW).comp φ =
       Representation.subrepresentation (ρ.comp φ) W fun h ↦ hW (φ h) := by
   ext h x
   rfl
 
-/-- The invariants of the restriction of `ρ` to a `G`-stable submodule `W` are, as a subspace of
-`V`, the invariant vectors of `ρ` lying in `W`. -/
+/-- The invariants of the restriction of {lean}`ρ` to a {lean}`G`-stable submodule {lean}`W` are, as
+a subspace of {lean}`V`, the invariant vectors of {lean}`ρ` lying in {lean}`W`. -/
 theorem map_subtype_invariants_subrepresentation :
     (ρ.subrepresentation W hW).invariants.map W.subtype = ρ.invariants ⊓ W := by
   ext v
@@ -428,8 +449,8 @@ theorem map_subtype_invariants_subrepresentation :
   rintro ⟨x, hx, rfl⟩
   exact ⟨(ρ.mem_invariants_subrepresentation hW).1 hx, x.property⟩
 
-/-- The inclusion of a `G`-stable submodule `W` identifies the invariants of the subrepresentation
-`ρ.subrepresentation W hW` with `ρ.invariants ⊓ W`. -/
+/-- The inclusion of a {lean}`G`-stable submodule {lean}`W` identifies the invariants of the
+subrepresentation {lean}`ρ.subrepresentation W hW` with {lean}`ρ.invariants ⊓ W`. -/
 noncomputable def subrepresentationInvariantsEquiv :
     (ρ.subrepresentation W hW).invariants ≃ₗ[k] ↥(ρ.invariants ⊓ W) :=
   (Submodule.equivMapOfInjective W.subtype (Submodule.injective_subtype W) _).trans
@@ -448,8 +469,8 @@ theorem coe_coe_subrepresentationInvariantsEquiv_symm_apply
   rw [← ρ.coe_subrepresentationInvariantsEquiv_apply hW, LinearEquiv.apply_symm_apply]
 
 variable {ρ} in
-/-- The invariants of `S.toRepresentation` for a subrepresentation `S` are, as a subspace of `V`,
-the invariant vectors of `ρ` lying in `S`. -/
+/-- The invariants of {lean}`S.toRepresentation` for a subrepresentation {lean}`S` are, as a
+subspace of {lean}`V`, the invariant vectors of {lean}`ρ` lying in {lean}`S`. -/
 theorem map_subtype_invariants_toRepresentation (S : Subrepresentation ρ) :
     S.toRepresentation.invariants.map S.toSubmodule.subtype = ρ.invariants ⊓ S.toSubmodule := by
   have h : S.toRepresentation =
@@ -460,8 +481,9 @@ theorem map_subtype_invariants_toRepresentation (S : Subrepresentation ρ) :
   exact ρ.map_subtype_invariants_subrepresentation _
 
 variable {ρ} in
-/-- The invariants of `S.toRepresentation.comp φ` for a subrepresentation `S` and a group
-homomorphism `φ` are, as a subspace of `V`, the invariant vectors of `ρ.comp φ` lying in `S`. -/
+/-- The invariants of {lean}`S.toRepresentation.comp φ` for a subrepresentation {lean}`S` and a
+group homomorphism {lean}`φ` are, as a subspace of {lean}`V`, the invariant vectors of
+{lean}`ρ.comp φ` lying in {lean}`S`. -/
 theorem map_subtype_invariants_toRepresentation_comp {H : Type*} [Group H]
     (S : Subrepresentation ρ) (φ : H →* G) :
     (invariants (S.toRepresentation.comp φ)).map S.toSubmodule.subtype =
@@ -469,7 +491,7 @@ theorem map_subtype_invariants_toRepresentation_comp {H : Type*} [Group H]
   rw [← Subrepresentation.toRepresentation_res]
   exact map_subtype_invariants_toRepresentation (S.res φ)
 
-/-- The invariants `V^G` as a subrepresentation. -/
+/-- The invariants $`V^G` as a subrepresentation. -/
 noncomputable def invariantsSubrepresentation : Subrepresentation ρ where
   toSubmodule := ρ.invariants
   apply_mem_toSubmodule g v hv := by
@@ -507,7 +529,7 @@ theorem invariantsSubrepresentation_eq_top_iff :
 
 end Subrepresentation
 
-/-- **Invariant vectors lie in irreducible subrepresentations.** Every nonzero invariant vector of
+/-- *Invariant vectors lie in irreducible subrepresentations.* Every nonzero invariant vector of
 a representation over a field lies in some irreducible subrepresentation. -/
 theorem exists_isIrreducible_mem_of_mem_invariants {k G V : Type*} [Field k] [Group G]
     [AddCommGroup V] [Module k V] {ρ : Representation k G V} {v : V} (hv : v ∈ ρ.invariants)
@@ -524,15 +546,16 @@ section Quotient
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
   (ρ : Representation k G V)
 
-/-- The quotient representation `ρ.quotientToInvariants S` acts on `S`-invariant vectors at a
-coset `↑g` by `ρ g`. -/
+/-- The quotient representation {lean}`ρ.quotientToInvariants S` acts on {lean}`S`-invariant vectors
+at a coset {lean}`↑g` by {lean}`ρ g`. -/
 theorem coe_quotientToInvariants_mk_apply (S : Subgroup G) [S.Normal] (g : G)
     (v : invariants (ρ.comp S.subtype)) :
     (ρ.quotientToInvariants S (g : G ⧸ S) v : V) = ρ g v :=
   (rfl)
 
-/-- **Invariants in stages.** For a normal subgroup `S`, a vector of `V^S` is invariant under
-`G ⧸ S` exactly when it is invariant under `G`: `(V^S)^{G/S} = V^G` as submodules of `V`. -/
+/-- *Invariants in stages.* For a normal subgroup {lean}`S`, a vector of $`V^S` is invariant under
+$`G / S` exactly when it is invariant under {lean}`G`: $`(V^S)^{G/S} = V^G` as submodules of
+{lean}`V`. -/
 theorem map_subtype_invariants_quotientToInvariants (S : Subgroup G) [S.Normal] :
     (ρ.quotientToInvariants S).invariants.map (invariants (ρ.comp S.subtype)).subtype =
       ρ.invariants := by
@@ -545,8 +568,8 @@ theorem map_subtype_invariants_quotientToInvariants (S : Subgroup G) [S.Normal] 
     induction q using QuotientGroup.induction_on with
     | H g => exact Subtype.ext (hv g)
 
-/-- For a normal subgroup `S`, the inclusion identifies the `G ⧸ S`-invariants of `V^S` with the
-`G`-invariants of `V`. -/
+/-- For a normal subgroup {lean}`S`, the inclusion identifies the $`G / S`-invariants of $`V^S` with
+the {lean}`G`-invariants of {lean}`V`. -/
 noncomputable def quotientToInvariantsInvariantsEquiv (S : Subgroup G) [S.Normal] :
     (ρ.quotientToInvariants S).invariants ≃ₗ[k] ρ.invariants :=
   (Submodule.equivMapOfInjective _ (invariants (ρ.comp S.subtype)).injective_subtype _).trans
@@ -565,10 +588,10 @@ theorem coe_coe_quotientToInvariantsInvariantsEquiv_symm_apply (S : Subgroup G) 
       v := by
   rw [← ρ.coe_quotientToInvariantsInvariantsEquiv_apply S, LinearEquiv.apply_symm_apply]
 
-/-- For subgroups `U' ≤ U`, the invariants of the restriction `ρ|_U` under `U'`, viewed as the
-subgroup `U'.subgroupOf U` of `U`, are the `U'`-invariants of `ρ`. Together with
-`map_subtype_invariants_quotientToInvariants` applied to `ρ|_U`, this gives
-`V^U = (V^{U'})^{U/U'}` when `U'` is normal in `U`. -/
+/-- For subgroups $`U' \le U`, the invariants of the restriction $`\rho|_U` under {lean}`U'`, viewed
+as the subgroup {lean}`U'.subgroupOf U` of {lean}`U`, are the {lean}`U'`-invariants of {lean}`ρ`.
+Together with {name}`map_subtype_invariants_quotientToInvariants` applied to $`\rho|_U`, this gives
+$`V^U = (V^{U'})^{U/U'}` when {lean}`U'` is normal in {lean}`U`. -/
 theorem invariants_comp_subtype_subgroupOf {U U' : Subgroup G} (h : U' ≤ U) :
     invariants ((ρ.comp U.subtype).comp (U'.subgroupOf U).subtype) =
       invariants (ρ.comp U'.subtype) := by
@@ -615,12 +638,12 @@ private theorem range_norm_free_eq_invariants (ι : Type*) :
     simp only [norm, LinearMap.sum_apply, sum_apply, finsupp_apply_apply,
       Finsupp.mapRange_apply]
 
-/-- **The norm maps onto the invariants of a projective representation.** Let `G` be finite over
-an arbitrary commutative ring `k`. If the `k[G]`-module underlying `ρ` is projective, then every
-invariant vector is the norm of a vector.
+/-- *The norm maps onto the invariants of a projective representation.* Let {lean}`G` be finite over
+an arbitrary commutative ring {lean}`k`. If the $`k[G]`-module underlying {lean}`ρ` is projective,
+then every invariant vector is the norm of a vector.
 
-This is the integral replacement for `Representation.range_norm_eq_invariants`, which assumes
-that the order of `G` is invertible in `k`. -/
+This is the integral replacement for {name}`Representation.range_norm_eq_invariants`, which assumes
+that the order of {lean}`G` is invertible in {lean}`k`. -/
 @[simp]
 theorem range_norm_eq_invariants_of_projective (ρ : Representation k G V)
     [Module.Projective k[G] ρ.asModule] :
@@ -646,10 +669,10 @@ section ChangeRings
 variable {l : Type*} [CommRing l] [Finite G]
 variable {X : Type*} [AddCommGroup X] [Module l X]
 
-/-- **Equivariant surjections lift invariants when the target is projective.** Let `ρ` and `σ` be
-representations of the same finite group, possibly over different commutative rings. If an
-equivariant additive map `f : V →+ X` is surjective and `σ.asModule` is projective over `l[G]`,
-then every invariant vector of `σ` has an invariant preimage under `f`.
+/-- *Equivariant surjections lift invariants when the target is projective.* Let {lean}`ρ` and
+{lean}`σ` be representations of the same finite group, possibly over different commutative rings. If
+an equivariant additive map {lean}`f : V →+ X` is surjective and {lean}`σ.asModule` is projective
+over $`l[G]`, then every invariant vector of {lean}`σ` has an invariant preimage under {lean}`f`.
 
 Allowing the coefficient rings to differ is essential for reduction of an integral projective
 lattice modulo a prime. -/
@@ -687,8 +710,8 @@ theorem map_invariants_le (f : ρ.IntertwiningMap σ) :
   rintro _ ⟨v, hv, rfl⟩ g
   rw [toLinearMap_apply, ← f.isIntertwining, hv g]
 
-/-- **An intertwining map preserves invariants.** The linear map `V^G → W^G` induced by an
-intertwining map `V → W`. -/
+/-- *An intertwining map preserves invariants.* The linear map $`V^G \to W^G` induced by an
+intertwining map $`V \to W`. -/
 noncomputable def invariantsMap (f : ρ.IntertwiningMap σ) : ρ.invariants →ₗ[k] σ.invariants :=
   f.toLinearMap.restrict fun _ hv ↦ f.map_invariants_le (Submodule.mem_map_of_mem hv)
 
@@ -732,7 +755,7 @@ namespace Representation.Equiv
 variable {k G V W : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W] {ρ : Representation k G V} {σ : Representation k G W}
 
-/-- **Equivalent representations have isomorphic invariants.** An equivalence of
+/-- *Equivalent representations have isomorphic invariants.* An equivalence of
 representations maps invariant vectors to invariant vectors, and so does its inverse. -/
 def invariantsLinearEquiv (φ : ρ.Equiv σ) : ρ.invariants ≃ₗ[k] σ.invariants where
   toFun x := ⟨φ x, fun g ↦
@@ -751,17 +774,17 @@ theorem coe_invariantsLinearEquiv_apply (φ : ρ.Equiv σ) (x : ρ.invariants) :
     (φ.invariantsLinearEquiv x : W) = φ (x : V) :=
   (rfl)
 
-/-- The linear map underlying `invariantsLinearEquiv` is the map induced on invariants by the
+/-- The linear map underlying {name}`invariantsLinearEquiv` is the map induced on invariants by the
 underlying intertwining map. -/
 theorem toLinearMap_invariantsLinearEquiv (φ : ρ.Equiv σ) :
     φ.invariantsLinearEquiv.toLinearMap = φ.toIntertwiningMap.invariantsMap := by
   ext
   rfl
 
-/-- **Equivalent representations have equivalent quotient representations on invariants.** For a
-normal subgroup `S` of `G`, an equivalence `ρ ≃ σ` restricts to the `S`-invariants and there
-intertwines the representations `ρ.quotientToInvariants S` and `σ.quotientToInvariants S` of
-`G ⧸ S`. -/
+/-- *Equivalent representations have equivalent quotient representations on invariants.* For a
+normal subgroup {lean}`S` of {lean}`G`, an equivalence $`\rho \simeq \sigma` restricts to the
+{lean}`S`-invariants and there intertwines the representations {lean}`ρ.quotientToInvariants S` and
+{lean}`σ.quotientToInvariants S` of $`G / S`. -/
 noncomputable def quotientToInvariants (φ : ρ.Equiv σ) (S : Subgroup G) [S.Normal] :
     (ρ.quotientToInvariants S).Equiv (σ.quotientToInvariants S) :=
   .mk (φ.res S.subtype).invariantsLinearEquiv fun g ↦ by
@@ -805,11 +828,11 @@ theorem tmul_mem_invariants_tprod {X : Representation k G V} {Y : Representation
     v ⊗ₜ[k] w ∈ (X.tprod Y).invariants :=
   fun g ↦ by rw [tprod_apply, TensorProduct.map_tmul, hv g, hw g]
 
-/-- **Invariant dimensions of tensor products along a surjective homomorphism of groups.** If the
-restrictions of `X` and `Y` along a surjective `f : G →* H` are equivalent to `X'` and `Y'`, then
-`X ⊗ Y` and `X' ⊗ Y'` have invariants of the same dimension: restriction along `f` does not change
-the invariants (`Representation.invariants_comp_of_surjective`), and it commutes with tensor
-products. -/
+/-- *Invariant dimensions of tensor products along a surjective homomorphism of groups.* If the
+restrictions of {lean}`X` and {lean}`Y` along a surjective {lean}`f : G →* H` are equivalent to
+{lean}`X'` and {lean}`Y'`, then $`X \otimes Y` and $`X' \otimes Y'` have invariants of the same
+dimension: restriction along {lean}`f` does not change the invariants
+({name}`Representation.invariants_comp_of_surjective`), and it commutes with tensor products. -/
 theorem finrank_invariants_tprod_of_comp {f : G →* H} (hf : Function.Surjective f)
     {X : Representation k H V} {Y : Representation k H W} {X' : Representation k G V'}
     {Y' : Representation k G W'} (e₁ : Equiv (X.comp f) X') (e₂ : Equiv (Y.comp f) Y') :
@@ -824,13 +847,13 @@ namespace Rep
 open CategoryTheory
 open scoped MonoidAlgebra
 
-/-- A vector in the kernel of `ρ(g) - 1` is fixed by `g`. -/
+/-- A vector in the kernel of $`\rho(g) - 1` is fixed by {lean}`g`. -/
 @[simp]
 theorem ρ_apply_of_mem_ker {k G : Type*} [Semiring k] [CommMonoid G] (A : Rep k G) (g : G)
     (x : LinearMap.ker (applyAsHom A g - 𝟙 A).hom.toLinearMap) : A.ρ g x.val = x.val := by
   simpa [sub_hom, sub_eq_zero] using x.property
 
-/-- For the trivial representation, `ρ(g) - 𝟙` vanishes. -/
+/-- For the trivial representation, $`\rho(g) - 𝟙` vanishes. -/
 @[simp]
 theorem applyAsHom_trivial_sub_id_apply {k G : Type*} [Semiring k] [CommMonoid G] (g : G)
     (M : Type*) [AddCommGroup M] [Module k M] (x : M) :
@@ -846,9 +869,9 @@ theorem norm_trivial_hom_apply (k : Type*) {G : Type*} [Semiring k] [Group G] [F
 
 variable {k G : Type*} [CommRing k] [Group G]
 
-/-- **Invariants preserve surjections onto projective representations.** If `f : A ⟶ B` is
-surjective and the `k[G]`-module underlying `B` is projective, then every invariant of `B` lifts
-to an invariant of `A`. -/
+/-- *Invariants preserve surjections onto projective representations.* If $`f : A \longrightarrow B`
+is surjective and the $`k[G]`-module underlying {lean}`B` is projective, then every invariant of
+{lean}`B` lifts to an invariant of {lean}`A`. -/
 theorem invariantsFunctor_map_surjective_of_projective {A B : Rep k G} (f : A ⟶ B)
     (hf : Function.Surjective f.hom) [Module.Projective k[G] B.ρ.asModule] :
     Function.Surjective ((invariantsFunctor k G).map f).hom := by
@@ -859,9 +882,9 @@ theorem invariantsFunctor_map_surjective_of_projective {A B : Rep k G} (f : A �
   have : IsSplitEpi f := ⟨⟨Projective.factorThru (𝟙 B) f, Projective.factorThru_comp _ _⟩⟩
   exact (ModuleCat.epi_iff_surjective _).1 inferInstance
 
-/-- **Intertwiners out of the trivial line are the invariant vectors.** A morphism
-`Rep.trivial k G k ⟶ A` is determined by the image of `1`, which is invariant, and an invariant
-vector `x` is the image of `1` under `r ↦ r • x`. -/
+/-- *Intertwiners out of the trivial line are the invariant vectors.* A morphism
+{lean}`Rep.trivial k G k ⟶ A` is determined by the image of $`1`, which is invariant, and an
+invariant vector $`x` is the image of $`1` under $`r \mapsto r \cdot x`. -/
 noncomputable def trivialHomEquivInvariants (A : Rep k G) :
     (Rep.trivial k G k ⟶ A) ≃ₗ[k] A.ρ.invariants where
   toFun f := ⟨f.hom 1, fun g ↦ by simpa using (hom_comm_apply f g 1).symm⟩
@@ -888,7 +911,7 @@ namespace Representation.IsIrreducible
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **A nontrivial irreducible representation has no nonzero invariant vector.** -/
+/-- *A nontrivial irreducible representation has no nonzero invariant vector.* -/
 theorem invariants_eq_bot {ρ : Representation k G V} (h : ρ.IsIrreducible)
     (hρ : ρ ≠ trivial k G V) : ρ.invariants = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun v hv => by_contra fun hv0 => hρ ?_
@@ -909,8 +932,8 @@ theorem invariants_eq_bot {ρ : Representation k G V} (h : ρ.IsIrreducible)
   obtain ⟨c, rfl⟩ := hsurj x
   simpa using (IntertwiningMap.isIntertwining (trivial k G k) ρ f g c).symm
 
-/-- **An irreducible representation of dimension other than one has no nonzero invariant
-vector.** -/
+/-- *An irreducible representation of dimension other than one has no nonzero invariant
+vector.* -/
 theorem invariants_eq_bot_of_finrank_ne_one {ρ : Representation k G V} (h : ρ.IsIrreducible)
     (hV : Module.finrank k V ≠ 1) : ρ.invariants = ⊥ := by
   refine h.invariants_eq_bot fun hρ => hV ?_
@@ -934,14 +957,14 @@ theorem invariants_eq_bot_of_finrank_ne_one {ρ : Representation k G V} (h : ρ.
   exact ⟨c, by simpa only [f, LinearMap.intertwiningMap_of_isIntertwiningMap,
     LinearMap.toSpanSingleton_apply] using hc⟩
 
-/-- **An irreducible representation with a nonzero invariant vector is the trivial
-representation**, the contrapositive of `Representation.IsIrreducible.invariants_eq_bot`. -/
+/-- *An irreducible representation with a nonzero invariant vector is the trivial
+representation*, the contrapositive of {name}`Representation.IsIrreducible.invariants_eq_bot`. -/
 theorem eq_trivial_of_invariants_ne_bot {ρ : Representation k G V} (h : ρ.IsIrreducible)
     (hne : ρ.invariants ≠ ⊥) : ρ = trivial k G V :=
   not_not.1 (mt h.invariants_eq_bot hne)
 
-/-- **An irreducible representation with a nonzero invariant vector is a line**, the contrapositive
-of `Representation.IsIrreducible.invariants_eq_bot_of_finrank_ne_one`. -/
+/-- *An irreducible representation with a nonzero invariant vector is a line*, the contrapositive
+of {name}`Representation.IsIrreducible.invariants_eq_bot_of_finrank_ne_one`. -/
 theorem finrank_eq_one_of_invariants_ne_bot {ρ : Representation k G V} (h : ρ.IsIrreducible)
     (hne : ρ.invariants ≠ ⊥) : Module.finrank k V = 1 :=
   not_not.1 (mt h.invariants_eq_bot_of_finrank_ne_one hne)
@@ -952,7 +975,8 @@ namespace Rep.FiniteCyclicGroup
 
 variable {R G : Type*} [CommRing R] [Group G] (M : Rep R G) (g : G)
 
-/-- If `g` generates `G`, the invariants of a representation are the kernel of `ρ(g) - 1`. -/
+/-- If {lean}`g` generates {lean}`G`, the invariants of a representation are the kernel of
+$`\rho(g) - 1`. -/
 theorem invariants_eq_ker_apply_sub (hg : ∀ x, x ∈ Subgroup.zpowers g) :
     M.ρ.invariants = LinearMap.ker (M.ρ g - LinearMap.id) := by
   ext x
@@ -965,8 +989,8 @@ namespace TauCeti
 
 variable {k G : Type*} [CommRing k] [Group G] (S : Subgroup G) [S.Normal]
 
-/-- Taking `S`-invariants is additive, so it maps short complexes of representations of `G` to
-short complexes of representations of `G ⧸ S`. -/
+/-- Taking {lean}`S`-invariants is additive, so it maps short complexes of representations of
+{lean}`G` to short complexes of representations of $`G / S`. -/
 instance : (Rep.quotientToInvariantsFunctor k S).Additive where
 
 end TauCeti
@@ -977,8 +1001,8 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
-/-- The underlying vector of the image of an invariant under `(invariantsFunctor k G).map f` is
-its image under `f`. -/
+/-- The underlying vector of the image of an invariant under {lean}`(invariantsFunctor k G).map f`
+is its image under {lean}`f`. -/
 theorem invariantsFunctor_map_hom_apply_coe {k : Type u} {G : Type v} [CommRing k] [Group G]
     {A B : Rep.{w} k G} (f : A ⟶ B) (x : A.ρ.invariants) :
     (((invariantsFunctor k G).map f).hom x : B.ρ.invariants).val = f.hom x :=
@@ -989,10 +1013,10 @@ section Invertible
 variable {k : Type u} {G : Type v} [CommRing k] [Group G] [Fintype G]
   [Invertible (Fintype.card G : k)]
 
-/-- **Invariants preserve surjections when the group order is invertible.** If `#G` is invertible
-in `k` and `f : A ⟶ B` is surjective, every invariant `y` of `B` lifts to an invariant of `A`: the
-average of any preimage of `y`. No projectivity of `B` over `k[G]` is needed, in contrast with
-`Rep.invariantsFunctor_map_surjective_of_projective`. -/
+/-- *Invariants preserve surjections when the group order is invertible.* If $`\#G` is invertible in
+{lean}`k` and $`f : A \longrightarrow B` is surjective, every invariant $`y` of {lean}`B` lifts to
+an invariant of {lean}`A`: the average of any preimage of $`y`. No projectivity of {lean}`B` over
+$`k[G]` is needed, in contrast with {name}`Rep.invariantsFunctor_map_surjective_of_projective`. -/
 theorem invariantsFunctor_map_surjective {A B : Rep.{w} k G} (f : A ⟶ B)
     (hf : Function.Surjective f.hom) :
     Function.Surjective ((invariantsFunctor k G).map f).hom := by
@@ -1002,27 +1026,28 @@ theorem invariantsFunctor_map_surjective {A B : Rep.{w} k G} (f : A ⟶ B)
   rw [invariantsFunctor_map_hom_apply_coe]
   exact (Representation.IntertwiningMap.map_averageMap f.hom x).trans (B.ρ.averageMap_id _ hy)
 
-/-- When `#G` is invertible in `k`, taking invariants preserves epimorphisms. -/
+/-- When $`\#G` is invertible in {lean}`k`, taking invariants preserves epimorphisms. -/
 instance : (invariantsFunctor.{w} k G).PreservesEpimorphisms where
   preserves f hf := (ModuleCat.epi_iff_surjective _).2 <|
     invariantsFunctor_map_surjective f ((epi_iff_surjective f).1 hf)
 
-/-- When `#G` is invertible in `k`, taking invariants is an exact functor: it preserves kernels
-as a right adjoint, and epimorphisms by averaging. -/
+/-- When $`\#G` is invertible in {lean}`k`, taking invariants is an exact functor: it preserves
+kernels as a right adjoint, and epimorphisms by averaging. -/
 instance : (invariantsFunctor.{w} k G).PreservesHomology :=
   Functor.preservesHomology_of_preservesEpis_and_kernels _
 
-/-- When `#G` is invertible in `k`, taking invariants preserves finite colimits. -/
+/-- When $`\#G` is invertible in {lean}`k`, taking invariants preserves finite colimits. -/
 instance : PreservesFiniteColimits (invariantsFunctor.{w} k G) :=
   (invariantsFunctor k G).preservesFiniteColimits_of_preservesHomology
 
 end Invertible
 
-/-- **Invariants are exact exactly when the group order is a unit.** For a finite group `G`,
-taking invariants preserves epimorphisms of `k`-linear representations if and only if `#G` is a
-unit of `k`. For the converse, apply it to the augmentation `k[G] ⟶ k`: an invariant of `k[G]`
-has constant coefficients, so the augmentation sends it into the ideal generated by `#G`. Over
-`ZMod 2` with `G` of order two, the surjection `k[G] ⟶ k` thus maps the invariants to zero. -/
+/-- *Invariants are exact exactly when the group order is a unit.* For a finite group {lean}`G`,
+taking invariants preserves epimorphisms of {lean}`k`-linear representations if and only if $`\#G`
+is a unit of {lean}`k`. For the converse, apply it to the augmentation $`k[G] \longrightarrow k`: an
+invariant of $`k[G]` has constant coefficients, so the augmentation sends it into the ideal
+generated by $`\#G`. Over {lean}`ZMod 2` with {lean}`G` of order two, the surjection
+$`k[G] \longrightarrow k` thus maps the invariants to zero. -/
 theorem preservesEpimorphisms_invariantsFunctor_iff {k : Type u} {G : Type v} [CommRing k]
     [Group G] [Finite G] :
     (invariantsFunctor.{max u v} k G).PreservesEpimorphisms ↔ IsUnit (Nat.card G : k) := by
@@ -1053,10 +1078,10 @@ section Filtered
 variable {k : Type u} {G : Type v} [CommRing k] [Group G]
 
 open Types.FilteredColimit in
-/-- **Finitely many symmetries of a filtered colimit hold at some stage.** If the image in a
-filtered colimit of a vector `v` is fixed by every element of a finite set `s`, then so is the
-image of `v` under some map out of its stage: each equation `g • v = v` holds at a later stage, and
-one stage serves all of them. -/
+/-- *Finitely many symmetries of a filtered colimit hold at some stage.* If the image in a filtered
+colimit of a vector {lean}`v` is fixed by every element of a finite set {lean}`s`, then so is the
+image of {lean}`v` under some map out of its stage: each equation $`g \cdot v = v` holds at a later
+stage, and one stage serves all of them. -/
 theorem exists_map_apply_eq_of_isColimit {J : Type u} [SmallCategory J] [IsFiltered J]
     {D : J ⥤ Rep.{u} k G} {c : Cocone D} (hc : IsColimit c) {i : J} (v : D.obj i) (s : Finset G)
     (hs : ∀ g ∈ s, c.pt.ρ g ((c.ι.app i).hom v) = (c.ι.app i).hom v) :
@@ -1082,10 +1107,11 @@ theorem exists_map_apply_eq_of_isColimit {J : Type u} [SmallCategory J] [IsFilte
   simp only [hom_comp, Representation.IntertwiningMap.comp_apply, ← hom_comm_apply, hX]
 
 open Types.FilteredColimit in
-/-- **Invariants of a finitely generated group commute with filtered colimits.** An invariant of
-the colimit comes from a vector at some stage. It is invariant as soon as it is fixed by a finite
-generating set `s`, and the finitely many equations `g • v = v` for `g ∈ s` hold at a common later
-stage. In particular this applies to finite groups, and no invertibility of `#G` is needed. -/
+/-- *Invariants of a finitely generated group commute with filtered colimits.* An invariant of the
+colimit comes from a vector at some stage. It is invariant as soon as it is fixed by a finite
+generating set $`s`, and the finitely many equations $`g \cdot v = v` for $`g \in s` hold at a
+common later stage. In particular this applies to finite groups, and no invertibility of $`\#G` is
+needed. -/
 instance [IsMulFG G] : PreservesFilteredColimits (invariantsFunctor.{u} k G) where
   preserves_filtered_colimits J _ _ := ⟨fun {D} ↦ ⟨fun {c} hc ↦ by
     obtain ⟨s, hs⟩ := Group.exists_of_isMulFG G
@@ -1120,24 +1146,25 @@ open _root_.Representation
 variable {k : Type u} {G : Type v} [CommRing k] [Group G]
   (A : Rep.{w} k G) {U V W : Subgroup G}
 
-/-- Restriction of invariants along `V ≤ U`, as the inclusion `A^U ↪ A^V`. -/
+/-- Restriction of invariants along $`V \le U`, as the inclusion $`A^U \hookrightarrow A^V`. -/
 noncomputable def invariantsInclusion (hVU : V ≤ U) :
     invariants (A.ρ.comp U.subtype) →ₗ[k] invariants (A.ρ.comp V.subtype) :=
   Submodule.inclusion (A.ρ.invariants_comp_subtype_antitone hVU)
 
-/-- The inclusion `A^U ↪ A^V` moves no element of `A`. -/
+/-- The inclusion $`A^U \hookrightarrow A^V` moves no element of {lean}`A`. -/
 @[simp]
 theorem invariantsInclusion_apply_coe (hVU : V ≤ U) (m : invariants (A.ρ.comp U.subtype)) :
     (invariantsInclusion A hVU m : A) = (m : A) :=
   Submodule.coe_inclusion _ _
 
-/-- The inclusion of `A^U` into itself is the identity. -/
+/-- The inclusion of $`A^U` into itself is the identity. -/
 @[simp]
 theorem invariantsInclusion_refl : invariantsInclusion A (le_refl U) = LinearMap.id := by
   ext x : 1
   exact Subtype.ext (invariantsInclusion_apply_coe A (le_refl U) x)
 
-/-- Inclusions of invariants compose: `A^U ↪ A^V ↪ A^W` is the inclusion `A^U ↪ A^W`. -/
+/-- Inclusions of invariants compose: $`A^U \hookrightarrow A^V \hookrightarrow A^W` is the
+inclusion $`A^U \hookrightarrow A^W`. -/
 @[simp]
 theorem invariantsInclusion_comp (hWV : W ≤ V) (hVU : V ≤ U) :
     (invariantsInclusion A hWV).comp (invariantsInclusion A hVU) =
@@ -1197,16 +1224,16 @@ section Monoid
 variable {A : Type u} {B : Type u'} [Ring A] [Ring B] {G : Type*} [Monoid G]
   {M : Type v} [AddCommGroup M] [Module A M] (F : ModuleCat.{v} A ⥤ ModuleCat.{v'} B)
 
-/-- A functor `F : ModuleCat A ⥤ ModuleCat B` carries a representation `σ` of `G` by `A`-linear
-maps on `M` to the representation `g ↦ F(σ g)` of `G` on `F(M)`, through the action
-`CategoryTheory.Functor.mapEnd` of `F` on endomorphisms. This is the representation-level form of
-`CategoryTheory.Functor.mapAction`. -/
+/-- A functor {lean}`F : ModuleCat A ⥤ ModuleCat B` carries a representation {lean}`σ` of {lean}`G`
+by {lean}`A`-linear maps on {lean}`M` to the representation $`g \mapsto F(\sigma g)` of {lean}`G` on
+$`F(M)`, through the action {name}`CategoryTheory.Functor.mapEnd` of {lean}`F` on endomorphisms.
+This is the representation-level form of {name}`CategoryTheory.Functor.mapAction`. -/
 noncomputable def mapRepresentation (σ : Representation A G M) :
     Representation B G (F.obj (ModuleCat.of A M)) :=
   (ModuleCat.endRingEquiv _).toMonoidHom.comp <| (Functor.mapEnd (ModuleCat.of A M) F).comp <|
     (ModuleCat.endRingEquiv (ModuleCat.of A M)).symm.toMonoidHom.comp σ
 
-/-- The element `g` acts on `F(M)` by `F(σ g)`. -/
+/-- The element {lean}`g` acts on $`F(M)` by $`F(\sigma g)`. -/
 @[simp]
 theorem mapRepresentation_apply (σ : Representation A G M) (g : G) :
     F.mapRepresentation σ g = (F.map (ModuleCat.ofHom (σ g))).hom :=
@@ -1221,11 +1248,11 @@ variable {A : Type u} {B : Type u'} [CommRing A] [Ring B] {G : Type*} [Group G]
 
 variable [Fintype G] [Invertible (Fintype.card G : A)] (σ : Representation A G M)
 
-/-- When `#G` is invertible in `A`, every functor `F` carries the inclusion `M^G ⊆ M` of the
-invariants to an injective map, since the averaging projection retracts the inclusion. For an
-additive `F`, this identifies `F(M^G)` with the invariants of `F(M)`
-(`CategoryTheory.Functor.invariants_mapRepresentation`). The target coefficient ring `B` need not
-be commutative. -/
+/-- When $`\#G` is invertible in {lean}`A`, every functor {lean}`F` carries the inclusion
+$`M^G \subseteq M` of the invariants to an injective map, since the averaging projection retracts
+the inclusion. For an additive {lean}`F`, this identifies $`F(M^G)` with the invariants of $`F(M)`
+({forward}`CategoryTheory.Functor.invariants_mapRepresentation`). The target coefficient ring
+{lean}`B` need not be commutative. -/
 theorem map_ofHom_subtype_invariants_injective :
     Function.Injective (F.map (ModuleCat.ofHom σ.invariants.subtype)).hom := by
   -- The inclusion has the retraction given by the averaging projection.
@@ -1244,8 +1271,9 @@ variable {A : Type u} {B : Type u'} [CommRing A] [CommRing B] {G : Type*} [Group
 
 variable [Fintype G] [Invertible (Fintype.card G : A)] (σ : Representation A G M) [F.Additive]
 
-/-- **Additive functors commute with invariants.** When `#G` is invertible in `A`, the invariants
-of `F(M)` are the image of `F(M^G)` under `F` applied to the inclusion `M^G ⊆ M`. -/
+/-- *Additive functors commute with invariants.* When $`\#G` is invertible in {lean}`A`, the
+invariants of $`F(M)` are the image of $`F(M^G)` under {lean}`F` applied to the inclusion
+$`M^G \subseteq M`. -/
 theorem invariants_mapRepresentation :
     (F.mapRepresentation σ).invariants =
       LinearMap.range (F.map (ModuleCat.ofHom σ.invariants.subtype)).hom := by
@@ -1288,8 +1316,8 @@ end CategoryTheory.Functor
 
 namespace Representation
 
-/-- If `g` normalizes a subgroup `C ≤ G`, then `ρ g` preserves the `C`-invariants
-`invariants (ρ.comp C.subtype)`. -/
+/-- If {lean}`g` normalizes a subgroup $`C \le G`, then {lean}`ρ g` preserves the
+{lean}`C`-invariants {lean}`invariants (ρ.comp C.subtype)`. -/
 theorem apply_mem_invariants_of_mem_normalizer {A G V : Type*} [CommRing A] [Group G]
     [AddCommGroup V] [Module A V] {ρ : Representation A G V} {C : Subgroup G} {g : G}
     (hg : g ∈ Subgroup.normalizer (C : Set G)) {v : V}

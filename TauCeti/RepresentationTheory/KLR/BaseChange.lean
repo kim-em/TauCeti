@@ -8,29 +8,35 @@ module
 public import TauCeti.RepresentationTheory.KLR.Presentation
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of the quiver Hecke algebra
 
 The quiver Hecke relations involve the coefficient ring only through the parameter polynomials
-`Q i j` and their braid divided differences, and both commute with change of coefficients.
-Hence a ring homomorphism `f : k →+* k'` induces `QuiverHeckeAlgebra.map f hP`, from the algebra
-with parameters `P` to the algebra with parameters `P'`, whenever `hP : P.map f = P'`. It fixes
-sequence idempotents, dots and crossings. For a commutative `k`-algebra `k'`,
-`QuiverHeckeAlgebra.baseChangeAlgEquiv hP` identifies `k' ⊗[k] QuiverHeckeAlgebra P n` with
-`QuiverHeckeAlgebra P' n`.
+$`Q(i, j)` and their braid divided differences, and both commute with change of coefficients. Hence
+a ring homomorphism $`f` from $`k` to $`k'` induces {forward}`TauCeti.KLR.QuiverHeckeAlgebra.map`
+applied to $`f` and $`hP`, from the algebra with parameters $`P` to the algebra with parameters
+$`P'`, whenever $`hP` states that $`P` mapped along $`f` is $`P'`. It fixes sequence idempotents,
+dots and crossings. For a commutative $`k`-algebra $`k'`,
+{forward}`TauCeti.KLR.QuiverHeckeAlgebra.baseChangeAlgEquiv` applied to $`hP` identifies
+$`k' \otimes_k \operatorname{QuiverHeckeAlgebra}(P, n)` with
+$`\operatorname{QuiverHeckeAlgebra}(P', n)`.
 
-The equality `hP` is kept as a hypothesis rather than writing `P.map f` in the target, so that
-the comparison applies directly to a given family of parameters. In particular, every quiver
+The equality $`hP` is kept as a hypothesis rather than writing $`P` mapped along $`f` in the target,
+so that the comparison applies directly to a given family of parameters. In particular, every quiver
 Hecke algebra is the scalar extension of the one over the universal coefficient ring, using
-`TauCeti.KLR.Parameters.map_universal_specialization`; this is how statements proved over that
-integral domain reach arbitrary commutative rings. The comparison uses the presentation alone,
-and requires neither flatness nor a faithful polynomial representation.
+{name (scope := "TauCeti.RepresentationTheory.KLR.Parameters.Universal.Basic")}`TauCeti.KLR.Parameters.map_universal_specialization`;
+this is how statements proved over that integral domain reach arbitrary commutative rings. The
+comparison uses the presentation alone, and requires neither flatness nor a faithful polynomial
+representation.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the relations and their
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the relations and their
   coefficients.
-* The construction follows `TauCeti.Algebra.NilHecke.BaseChange`, its nilHecke analogue.
+* The construction follows {module -checked}`TauCeti.Algebra.NilHecke.BaseChange`, its nilHecke
+  analogue.
 -/
 
 public section
@@ -50,8 +56,8 @@ section Relations
 variable {B : Type*} [Ring B] [Algebra k B] [Algebra k k'] [Algebra k' B] [IsScalarTower k k' B]
   {E : (Fin n → I) → B} {Y : Fin n → B} {Ψ : Fin (n - 1) → B}
 
-/-- Generators in a `k'`-algebra satisfy the relations for the coefficient change of `P` along
-`k → k'` exactly when they satisfy the relations for `P`. -/
+/-- Generators in a {lean}`k'`-algebra satisfy the relations for the coefficient change of {lean}`P`
+along $`k \to k'` exactly when they satisfy the relations for {lean}`P`. -/
 theorem relations_map_algebraMap_iff :
     Relations (P := P.map (algebraMap k k')) E Y Ψ ↔ Relations (P := P) E Y Ψ := by
   constructor
@@ -66,8 +72,8 @@ theorem relations_map_algebraMap_iff :
 
 end Relations
 
-/-- Change coefficients along `f : k →+* k'`, from parameters `P` to parameters `P' = P.map f`.
-Sequence idempotents, dots and crossings are fixed. -/
+/-- Change coefficients along {lean}`f : k →+* k'`, from parameters {lean}`P` to parameters
+{lean}`P' = P.map f`. Sequence idempotents, dots and crossings are fixed. -/
 def map (f : k →+* k') (hP : P.map f = P') :
     QuiverHeckeAlgebra P n →+* QuiverHeckeAlgebra P' n := by
   letI : Algebra k k' := f.toAlgebra
@@ -157,7 +163,8 @@ private def coefficientAlgHom : QuiverHeckeAlgebra P n →ₐ[k] QuiverHeckeAlge
   __ := map (algebraMap k k') hP
   commutes' a := (map_algebraMap _ hP a).trans (IsScalarTower.algebraMap_apply k k' _ a).symm
 
-/-- The scalar-extension comparison sends `a ⊗ z` to `a` times the coefficient image of `z`. -/
+/-- The scalar-extension comparison sends $`a \otimes z` to $`a` times the coefficient image of
+$`z`. -/
 def baseChangeAlgHom : k' ⊗[k] QuiverHeckeAlgebra P n →ₐ[k'] QuiverHeckeAlgebra P' n :=
   AlgHom.liftEquiv k k' _ _ (coefficientAlgHom hP)
 
@@ -188,8 +195,8 @@ private theorem baseChangeInverse_psi (r : Fin (n - 1)) :
     baseChangeInverse hP (psi r) = (1 : k') ⊗ₜ[k] psi r := lift_psi _ r
 
 /-- Scalar extension commutes with the presented quiver Hecke algebra over arbitrary commutative
-rings: `k' ⊗[k] R(P) ≃ R(P')` when `P'` is the coefficient change of `P`. No flatness or
-nontriviality hypothesis is needed. -/
+rings: $`k' \otimes_{k} R(P) \simeq R(P')` when {lean}`P'` is the coefficient change of {lean}`P`.
+No flatness or nontriviality hypothesis is needed. -/
 def baseChangeAlgEquiv : k' ⊗[k] QuiverHeckeAlgebra P n ≃ₐ[k'] QuiverHeckeAlgebra P' n :=
   AlgEquiv.ofAlgHom (baseChangeAlgHom hP) (baseChangeInverse hP)
     (by

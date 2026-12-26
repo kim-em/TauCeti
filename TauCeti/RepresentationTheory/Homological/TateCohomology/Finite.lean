@@ -8,22 +8,28 @@ module
 public import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.GroupTheory.Index.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of Tate cohomology
 
 Tate cohomology of a finite representation of a finite group is finite in every degree
-(`TauCeti.TateCohomology.finite_tateCohomology`). Its orders are then positive, which is what the
-Herbrand quotient of a finite cyclic group uses: a finite representation has Herbrand quotient one
-(`TauCeti.TateCohomology.herbrandQuotient_eq_one_of_finite`), and a finite kernel or cokernel does
-not change the quotient (`TauCeti.TateCohomology.herbrandQuotient_eq_of_shortExact_of_finite_X₁`
+({forward}`TauCeti.TateCohomology.finite_tateCohomology`). Its orders are then positive, which is
+what the Herbrand quotient of a finite cyclic group uses: a finite representation has Herbrand
+quotient one
+({name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.HerbrandQuotient")}`TauCeti.TateCohomology.herbrandQuotient_eq_one_of_finite`),
+and a finite kernel or cokernel does not change the quotient
+({name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.HerbrandQuotient")}`TauCeti.TateCohomology.herbrandQuotient_eq_of_shortExact_of_finite_X₁`
 and its relatives).
 
-Along a short exact sequence, `tateCohomology X₁ (n + 1)` is finite whenever
-`tateCohomology X₃ n` and `tateCohomology X₂ (n + 1)` are
-(`TauCeti.TateCohomology.finite_tateCohomology_X₁_of_shortExact`). Dually, `tateCohomology X₃ n` is
-finite whenever `tateCohomology X₁ (n + 1)` and `tateCohomology X₂ n` are
-(`TauCeti.TateCohomology.finite_tateCohomology_X₃_of_shortExact`).
+Along a short exact sequence, $`\operatorname{tateCohomology}(X_1, n + 1)` is finite whenever
+$`\operatorname{tateCohomology}(X_3, n)` and $`\operatorname{tateCohomology}(X_2, n + 1)` are
+({forward}`TauCeti.TateCohomology.finite_tateCohomology_X₁_of_shortExact`). Dually,
+$`\operatorname{tateCohomology}(X_3, n)` is finite whenever
+$`\operatorname{tateCohomology}(X_1, n + 1)` and $`\operatorname{tateCohomology}(X_2, n)` are
+({forward}`TauCeti.TateCohomology.finite_tateCohomology_X₃_of_shortExact`).
 -/
 
 public section
@@ -54,8 +60,11 @@ instance finite_tateCohomology (M : Rep R G) [Finite M] (n : ℤ) : Finite (tate
   -- `HomologicalComplex.finite_homology`.
   exact inferInstanceAs (Finite ((tateComplex M).homology n))
 
-/-- For a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations and `m = n + 1`, if
-`tateCohomology X₃ n` and `tateCohomology X₂ m` are finite, then so is `tateCohomology X₁ m`. -/
+/-- For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations and $`m = n + 1`, if $`\operatorname{tateCohomology}(X_3, n)` and
+$`\operatorname{tateCohomology}(X_2, m)` are finite, then so is
+$`\operatorname{tateCohomology}(X_1, m)`. -/
 theorem finite_tateCohomology_X₁_of_shortExact {S : ShortComplex (Rep R G)}
     (hS : S.ShortExact) (n m : ℤ) (hnm : n + 1 = m) [Finite (tateCohomology S.X₃ n)]
     [Finite (tateCohomology S.X₂ m)] : Finite (tateCohomology S.X₁ m) := by
@@ -63,9 +72,11 @@ theorem finite_tateCohomology_X₁_of_shortExact {S : ShortComplex (Rep R G)}
   have h := (_root_.TateCohomology.exact₁ hS n).moduleCat_range_eq_ker
   exact Function.Exact.finite (LinearMap.exact_iff.2 h.symm)
 
-/-- For a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a finite group, if the
-degree `n + 1` Tate cohomology of `X₁` and the degree `n` Tate cohomology of `X₂` are finite, then
-so is the degree `n` Tate cohomology of `X₃`. -/
+/-- For a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a finite group, if the degree $`n + 1` Tate cohomology of $`X_1` and the degree
+{lean}`n` Tate cohomology of $`X_2` are finite, then so is the degree {lean}`n` Tate cohomology of
+$`X_3`. -/
 theorem finite_tateCohomology_X₃_of_shortExact {S : ShortComplex (Rep R G)}
     (hS : S.ShortExact) (n : ℤ) [Finite (tateCohomology S.X₁ (n + 1))]
     [Finite (tateCohomology S.X₂ n)] : Finite (tateCohomology S.X₃ n) := by

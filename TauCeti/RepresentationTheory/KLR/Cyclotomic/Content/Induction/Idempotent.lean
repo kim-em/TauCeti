@@ -7,48 +7,53 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Induction.Basic
 public import TauCeti.RepresentationTheory.KLR.Serre.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic induction through an idempotent of the final block
 
-Let `E` be an idempotent of the quiver Hecke algebra `Rₘ` on `m` strands, so that `RₘE` is a
-projective module. Placing `R^Λ(β)` on the first `β.degree` strands and `E` on the last `m`
-strands gives the idempotent `ι(e(β) ⊗ E)` of `R^Λ(β + ν)` (cut down to total content `β + ν`),
-and a unital algebra map from `R^Λ(β)` to its corner. Induction along this map is the functor
+Let $`E` be an idempotent of the quiver Hecke algebra $`R_m` on $`m` strands, so that $`R_mE` is a
+projective module. Placing $`R^{\Lambda}(\beta)` on the first $`|\beta|` strands and $`E` on the
+last $`m` strands gives the idempotent $`\iota(e(\beta) \otimes E)` of $`R^{\Lambda}(\beta + \nu)`
+(cut down to total content $`\beta + \nu`), and a unital algebra map from $`R^{\Lambda}(\beta)` to
+its corner. Induction along this map is the functor
 
-  `F_E : N ↦ R^Λ(β + ν) ι(e(β) ⊗ E) ⊗_(R^Λ(β)) N`
+  $`F_E : N \mapsto R^{\Lambda}(\beta + \nu)\, \iota(e(\beta) \otimes E) \otimes_{R^{\Lambda}(\beta)} N`
 
-(`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.idempotentInductionFunctor`). It is the functor
-`F_P = R^Λ(β + ν)e(β, ν) ⊗_(R^Λ(β) ⊗ R(ν)) (- ⊠ P)` of Kang–Kashiwara attached to the projective
-module `P = R(ν)E`, written without the outer tensor product. For `m = ν.degree` and
-`E = e(ν)` it is ordinary cyclotomic induction
-(`idempotentInductionFunctor_contentIdempotent`), and for `ν = mαᵢ` and `E = e(i^(m))` it is
-divided-power induction (`idempotentInductionFunctor_dividedPowerIdempotent` in
-`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Induction`).
+({forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.idempotentInductionFunctor`). It is the functor
+$`F_P = R^{\Lambda}(\beta + \nu)e(\beta, \nu) \otimes_{R^{\Lambda}(\beta) \otimes R(\nu)} (- \boxtimes P)`
+of Kang–Kashiwara attached to the projective module $`P = R(\nu)E`, written without the outer tensor
+product. For $`m = |\nu|` and $`E = e(\nu)` it is ordinary cyclotomic induction
+({forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.idempotentInductionFunctor_contentIdempotent)}`idempotentInductionFunctor_contentIdempotent`),
+and for $`\nu = m\alpha_i` and $`E = e(i^m)` it is divided-power induction
+({name (scope := "TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Induction")}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.idempotentInductionFunctor_dividedPowerIdempotent`
+in {module -checked}`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Induction`).
 
-The functor `F_E` depends on `E` only through the module `RₘE`: a split complex
-`RₘE₀ → RₘE₁ → RₘE₂` of principal left ideals, given by right multiplication with a contracting
-homotopy, induces `F_(E₀)N × F_(E₂)N ≃ F_(E₁)N`, naturally in `N`
-(`idempotentInductionProdEquiv`). Applied to the Serre decomposition
-`P(j i⁽²⁾) ⊕ P(i⁽²⁾ j) ≅ P(iji)` for `a_ij = -1`
-(`TauCeti.KLR.QuiverHeckeAlgebra.serreEquiv`), this gives the categorified Serre relation for
-cyclotomic induction (`serreInductionEquiv`):
+The functor $`F_E` depends on $`E` only through the module $`R_mE`: a split complex
+$`R_mE_0 \to R_mE_1 \to R_mE_2` of principal left ideals, given by right multiplication with a
+contracting homotopy, induces $`F_{E_0}N \times F_{E_2}N \simeq F_{E_1}N`, naturally in $`N`
+({forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.idempotentInductionProdEquiv)}`idempotentInductionProdEquiv`).
+Applied to the Serre decomposition $`P(j i^{(2)}) \oplus P(i^{(2)} j) \cong P(iji)` for
+$`a_{ij} = -1` ({name}`TauCeti.KLR.QuiverHeckeAlgebra.serreEquiv`), this gives the categorified
+Serre relation for cyclotomic induction
+({forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.serreInductionEquiv)}`serreInductionEquiv`):
 
-  `F_(e(j i⁽²⁾)) N ⊕ F_(e(i⁽²⁾ j)) N ≅ F_(e(iji)) N`.
+  $`F_{e(j i^{(2)})} N \oplus F_{e(i^{(2)} j)} N \cong F_{e(iji)} N`.
 
-For `ν = 2αᵢ + αⱼ`, the three functors are the composites `Fᵢ^(2)Fⱼ`, `FⱼFᵢ^(2)` and `FᵢFⱼFᵢ` once
-induction is known
-to be transitive; that identification is not made here.
+For $`\nu = 2\alpha_i + \alpha_j`, the three functors are the composites $`F_i^2F_j`, $`F_jF_i^2`
+and $`F_iF_jF_i` once induction is known to be transitive; that identification is not made here.
 
 Everything holds over every commutative coefficient ring and for all parameters. The content
-`ν` of the final block is arbitrary: when `E` has content other than `ν`, the cut-down
-idempotent is zero and so is `F_E`.
+$`\nu` of the final block is arbitrary: when $`E` has content other than $`\nu`, the cut-down
+idempotent is zero and so is $`F_E`.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
-  Khovanov–Lauda–Rouquier algebras*, §4 and §6, for the functors `F_P` and the Serre relations.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+  Khovanov–Lauda–Rouquier algebras*, §4 and §6, for the functors $`F_P` and the Serre relations.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   Proposition 2.13.
 -/
 
@@ -70,9 +75,10 @@ variable {I : Type u₁} {k : Type u₂} [Fintype I] [DecidableEq I] [CommRing k
 
 variable {E : QuiverHeckeAlgebra P m} (hE : IsIdempotentElem E)
 
-/-- **Cyclotomic induction through an idempotent `E` of the final block**,
-`F_E : N ↦ R^Λ(β + ν) ι(e(β) ⊗ E) ⊗_(R^Λ(β)) N`. This is Kang–Kashiwara's functor `F_P` for the
-projective module `P = e(ν)RₘE = R(ν)E`. This equals `RₘE` when `e(ν)E = E`. -/
+/-- *Cyclotomic induction through an idempotent {lean}`E` of the final block*,
+$`F_E : N \mapsto R^{\Lambda}(\beta + \nu)\, \iota(e(\beta) \otimes E) \otimes_{R^{\Lambda}(\beta)} N`.
+This is Kang–Kashiwara's functor $`F_P` for the projective module $`P = e(\nu)R_mE = R(\nu)E`. This
+equals $`R_mE` when $`e(\nu)E = E`. -/
 abbrev idempotentInductionFunctor :
     ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree) (Λ := Λ) β).Corner ⥤
@@ -97,13 +103,13 @@ variable {P β ν} {E₀ E₁ E₂ a₀ b₀ a₁ b₁ : QuiverHeckeAlgebra P m}
   (ha : a₀ * a₁ = 0) (hb : b₁ * b₀ = 0)
 
 include ha₀ hb₁ h₀ h₂ h₁ ha hb in
-/-- **Induction through idempotents is additive.** A split complex `RₘE₀ → RₘE₁ → RₘE₂` of
-principal left ideals, given by right multiplication by `a₀`, `a₁` with contracting homotopy `b₀`,
-`b₁`, induces
-`F_(E₀)N × F_(E₂)N ≃ F_(E₁)N`, `(x, z) ↦ x ι(e(β) ⊗ a₀) + z ι(e(β) ⊗ b₁)`, with inverse
-`w ↦ (w ι(e(β) ⊗ b₀), w ι(e(β) ⊗ a₁))`. The seven hypotheses are
-`a₀E₁ = a₀`, `b₁E₁ = b₁`, `a₀b₀ = E₀`, `b₁a₁ = E₂`, `b₀a₀ + a₁b₁ = E₁`,
-`a₀a₁ = 0` and `b₁b₀ = 0`. In tensor formulas, `IsIdempotentElem.Induction.tmul`
+/-- *Induction through idempotents is additive.* A split complex $`R_mE_0 \to R_mE_1 \to R_mE_2` of
+principal left ideals, given by right multiplication by {lean}`a₀`, {lean}`a₁` with contracting
+homotopy {lean}`b₀`, {lean}`b₁`, induces $`F_{E_0}N \times F_{E_2}N \simeq F_{E_1}N`,
+$`(x, z) \mapsto x \iota(e(\beta) \otimes a_0) + z \iota(e(\beta) \otimes b_1)`, with inverse
+$`w \mapsto (w \iota(e(\beta) \otimes b_0), w \iota(e(\beta) \otimes a_1))`. The seven hypotheses
+are $`a_0E_1 = a_0`, $`b_1E_1 = b_1`, $`a_0b_0 = E_0`, $`b_1a_1 = E_2`, $`b_0a_0 + a_1b_1 = E_1`,
+$`a_0a_1 = 0` and $`b_1b_0 = 0`. In tensor formulas, {name}`IsIdempotentElem.Induction.tmul`
 projects its first argument onto the target principal left ideal. -/
 def idempotentInductionProdEquiv
     (N : ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
@@ -126,8 +132,8 @@ def idempotentInductionProdEquiv
       ((mul_right_homotopy_of_splitting hb₁ h₂ h₁ hb).trans hb₁.symm))
 
 include ha₀ hb₁ h₀ h₂ h₁ ha hb in
-/-- The additivity equivalence sends `(b ⊗ n, b' ⊗ n')` to
-`b ι(e(β) ⊗ a₀) ⊗ n + b' ι(e(β) ⊗ b₁) ⊗ n'`. -/
+/-- The additivity equivalence sends $`(b \otimes n, b' \otimes n')` to
+$`b \iota(e(\beta) \otimes a_0) \otimes n + b' \iota(e(\beta) \otimes b_1) \otimes n'`. -/
 @[simp]
 theorem idempotentInductionProdEquiv_apply_tmul
     {N : ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
@@ -173,10 +179,10 @@ theorem idempotentInductionProdEquiv_apply_tmul_right
   exact h.trans (zero_add _)
 
 include ha₀ hb₁ h₀ h₂ h₁ ha hb in
-/-- The inverse of the additivity equivalence sends `b ⊗ n` to
-`(b ι(e(β) ⊗ b₀) ⊗ n, b ι(e(β) ⊗ a₁) ⊗ n)`. Each tensor projects its first
-argument onto its target ideal, by right multiplication by `ι(e(β) ⊗ E₀)` or
-`ι(e(β) ⊗ E₂)`, respectively. -/
+/-- The inverse of the additivity equivalence sends $`b \otimes n` to
+$`(b \iota(e(\beta) \otimes b_0) \otimes n, b \iota(e(\beta) \otimes a_1) \otimes n)`. Each tensor
+projects its first argument onto its target ideal, by right multiplication by
+$`\iota(e(\beta) \otimes E_0)` or $`\iota(e(\beta) \otimes E_2)`, respectively. -/
 @[simp]
 theorem idempotentInductionProdEquiv_symm_apply_tmul
     {N : ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
@@ -213,16 +219,18 @@ theorem idempotentInductionFunctor_map_idempotentInductionProdEquiv
 /-! ### The Serre decomposition of cyclotomic induction -/
 
 variable (P β ν) {i j : I} in
-/-- **The Serre decomposition of cyclotomic induction for `a_ij = -1`.** With the Serre
-idempotents `E₀ = e(j i⁽²⁾)`, `E₁ = e(iji)` and `E₂ = e(i⁽²⁾ j)` on the three final strands
-(`TauCeti.KLR.QuiverHeckeAlgebra.serreIdempotent`), there is an isomorphism, natural in `N`,
+/-- *The Serre decomposition of cyclotomic induction for $`a_{ij} = -1`.* With the Serre idempotents
+$`E_0 = e(j i^{(2)})`, $`E_1 = e(iji)` and $`E_2 = e(i^{(2)} j)` on the three final strands
+({name}`TauCeti.KLR.QuiverHeckeAlgebra.serreIdempotent`), there is an isomorphism, natural in
+{lean}`N`,
 
-  `F_(E₀)N × F_(E₂)N ≃ F_(E₁)N`,
+  $`F_{E_0}N \times F_{E_2}N \simeq F_{E_1}N`,
 
-`(x, z) ↦ x ι(e(β) ⊗ d₀) + t_ij⁻¹ z ι(e(β) ⊗ η₁)`, the image under induction of the Serre
-decomposition `P(j i⁽²⁾) ⊕ P(i⁽²⁾ j) ≅ P(iji)` (`TauCeti.KLR.QuiverHeckeAlgebra.serreEquiv`).
-The content `ν` of the final block is arbitrary; all three modules vanish unless
-`ν = 2αᵢ + αⱼ`. Its tensor values and naturality are recorded below. -/
+$`(x, z) \mapsto x \iota(e(\beta) \otimes d_0) + t_{ij}^{-1} z \iota(e(\beta) \otimes \eta_1)`, the
+image under induction of the Serre decomposition $`P(j i^{(2)}) \oplus P(i^{(2)} j) \cong P(iji)`
+({name}`TauCeti.KLR.QuiverHeckeAlgebra.serreEquiv`). The content {lean}`ν` of the final block is
+arbitrary; all three modules vanish unless $`\nu = 2\alpha_i + \alpha_j`. Its tensor values and
+naturality are recorded below. -/
 def serreInductionEquiv (ha : A.cartan i j = -1)
     (N : ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree) (Λ := Λ) β).Corner) :

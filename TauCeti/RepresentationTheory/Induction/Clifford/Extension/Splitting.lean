@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splittings of the Clifford extension
 
-The canonical Clifford extension splits exactly when the specified normal-subgroup action
-extends to an ordinary action of its inertia group on the same vector space. More precisely,
-`TauCeti.CliffordExtension.extensionSplittingEquiv` identifies these actions with homomorphic
-sections of the canonical Clifford extension. No scalar-Schur, simplicity, algebraic-closure,
-or finite-group hypothesis is needed.
+The canonical Clifford extension splits exactly when the specified normal-subgroup action extends to
+an ordinary action of its inertia group on the same vector space. More precisely,
+{forward}`TauCeti.CliffordExtension.extensionSplittingEquiv` identifies these actions with
+homomorphic sections of the canonical Clifford extension. No scalar-Schur, simplicity,
+algebraic-closure, or finite-group hypothesis is needed.
 
 An implementing pair is uniquely determined by its inertia element and its class in the
 Clifford quotient. This allows a splitting to recover actual operators, rather than merely
@@ -22,11 +25,11 @@ operators modulo the original normal-subgroup action. Conversely, an extended ac
 implementing pairs whose quotient map kills that diagonal action.
 
 The constructions use the implementing group and diagonal quotient in
-`TauCeti.CliffordExtension`, and Mathlib's quotient-group universal property.
+the namespace TauCeti.CliffordExtension, and Mathlib's quotient-group universal property.
 
 ## References
 
-G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985).
+G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985).
 -/
 
 public section
@@ -88,7 +91,7 @@ noncomputable def representationOfSplitting (s : (groupExtension A).Splitting) :
   LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp
     (((MonoidHom.snd _ _).comp (implementers A).subtype).comp (splittingLiftHom A s))
 
-/-- The recovered inertia action restricts to the specified `N`-action. -/
+/-- The recovered inertia action restricts to the specified {lean}`N`-action. -/
 @[simp]
 theorem representationOfSplitting_comp (s : (groupExtension A).Splitting) :
     (representationOfSplitting A s).comp (Subgroup.inclusion (le_inertia A)) = A.ρ := by
@@ -140,7 +143,8 @@ private theorem quotientOfRepresentation_mk (σ : Representation k (inertia A) A
     quotientOfRepresentation A σ hσ (QuotientGroup.mk t) =
       QuotientGroup.mk (implementerHom A σ hσ t) := (rfl)
 
-/-- An ordinary extension of the specified `N`-action gives a splitting of the Clifford group. -/
+/-- An ordinary extension of the specified {lean}`N`-action gives a splitting of the Clifford group.
+-/
 noncomputable def splittingOfRepresentation (σ : Representation k (inertia A) A)
     (hσ : σ.comp (Subgroup.inclusion (le_inertia A)) = A.ρ) :
     (groupExtension A).Splitting where
@@ -223,8 +227,8 @@ theorem splittingOfRepresentation_representationOfSplitting
   rw [← projection_apply A p, hp] at he
   exact he.symm.trans hc
 
-/-- Ordinary inertia actions extending the specified `N`-action correspond to splittings of
-its canonical Clifford extension. The underlying vector space and the `N`-action are fixed. -/
+/-- Ordinary inertia actions extending the specified {lean}`N`-action correspond to splittings of
+its canonical Clifford extension. The underlying vector space and the {lean}`N`-action are fixed. -/
 noncomputable def extensionSplittingEquiv :
     {σ : Representation k (inertia A) A //
       σ.comp (Subgroup.inclusion (le_inertia A)) = A.ρ} ≃ (groupExtension A).Splitting where
@@ -244,7 +248,7 @@ theorem extensionSplittingEquiv_symm_apply (s : (groupExtension A).Splitting) :
     (extensionSplittingEquiv A).symm s =
       ⟨representationOfSplitting A s, representationOfSplitting_comp A s⟩ := (rfl)
 
-/-- The canonical Clifford extension splits exactly when the given `N`-representation extends
+/-- The canonical Clifford extension splits exactly when the given {lean}`N`-representation extends
 ordinarily to its inertia group, without any scalar-endomorphism hypothesis. -/
 theorem nonempty_splitting_iff :
     Nonempty (groupExtension A).Splitting ↔

@@ -10,13 +10,15 @@ import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.AllDe
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib.LinearAlgebra.FreeModule.PID
 
+set_option doc.verso true
+
 /-!
 # Finiteness of low-degree Tate cohomology for integral representations
 
 For a finite group acting on a finitely generated abelian group, Tate cohomology in degrees zero
 and minus one is finite. The low-degree descriptions give quotients of finitely generated
 subgroups; the group order kills both quotients. These finiteness results allow Herbrand
-quotients of arithmetic lattices, in particular the `S`-units, to be used without separate
+quotients of arithmetic lattices, in particular the $`S`-units, to be used without separate
 finiteness assumptions.
 -/
 

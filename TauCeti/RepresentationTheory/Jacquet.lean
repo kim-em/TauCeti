@@ -10,33 +10,38 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.DiagonalConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unnormalised Jacquet module of a `GL_m`-representation
+# The unnormalised Jacquet module of a $`\operatorname{GL}_m`-representation
 
-For a ring `K`, a finite linearly ordered index type `m`, and an `R`-linear
-representation `ρ` of `GL_m(K)` on an `R`-module `V`, the unnormalised Jacquet module is the
-coinvariants module `V_𝒩 = Coinvariants (ρ.comp 𝒩.subtype)` for the upper-unitriangular subgroup
-`𝒩 = TauCeti.upperUnitriangularGroup m K`. Since the diagonal torus `𝒯 = m → Kˣ` (embedded via
-`Matrix.GeneralLinearGroup.diagonal`) normalises `𝒩`, `ρ` descends to a torus representation
-`ρ.jacquetRep` on `V_𝒩`.
+For a ring $`K`, a finite linearly ordered index type $`m`, and an $`R`-linear representation
+$`\rho` of $`\operatorname{GL}_m(K)` on an $`R`-module $`V`, the unnormalised Jacquet module is the
+coinvariants module $`V_{\mathcal{N}}`, the coinvariants of $`\rho` restricted to $`\mathcal{N}` for
+the upper-unitriangular subgroup $`\mathcal{N}` = {name}`TauCeti.upperUnitriangularGroup` applied to
+$`m` and $`K`. Since the diagonal torus $`\mathcal{T} = m \to K^x` (embedded via
+{name}`Matrix.GeneralLinearGroup.diagonal`) normalises $`\mathcal{N}`, $`\rho` descends to a torus
+representation $`\rho_{\mathcal{N}}` on $`V_{\mathcal{N}}`.
 
 ## Main definitions
 
-* `Representation.jacquetRep`: the diagonal torus representation `ρ_𝒩` on the unnormalised Jacquet
-  module `Coinvariants (ρ.comp (TauCeti.upperUnitriangularGroup m K).subtype)`.
+* {forward}`Representation.jacquetRep`: the diagonal torus representation $`\rho_{\mathcal{N}}` on
+  the unnormalised Jacquet module the coinvariants {name}`Representation.Coinvariants` of $`\rho`
+  restricted to {name}`TauCeti.upperUnitriangularGroup` of $`m` and $`K`.
 
 ## Main results
 
-* `Representation.jacquetRep_apply_mk`:
-  `ρ.jacquetRep t (pr_𝒩 v) = pr_𝒩 (ρ (GeneralLinearGroup.diagonal t) v)`.
+* {forward}`Representation.jacquetRep_apply_mk`:
+  $`\rho_{\mathcal{N}}(t)(pr_{\mathcal{N}}(v)) = pr_{\mathcal{N}}(\rho(\operatorname{diagonal}(t))(v))`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups I*, Compositio Math. **40**
+* W. Casselman, _The unramified principal series of $`p`-adic groups I_, Compositio Math. *40*
   (1980), §2.
-* Adapted from `src/Lib/LocalGL/Iwahori/` in `grh-lean`
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* Adapted from the directory src/Lib/LocalGL/Iwahori/ in [grh-lean](https://github.com/lsernau/grh-lean)
+  (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -48,8 +53,8 @@ namespace Representation
 variable {R K m V : Type*} [CommRing R] [Ring K] [Fintype m] [LinearOrder m]
   [AddCommGroup V] [Module R V]
 
-/-- The diagonal torus representation `ρ_𝒩` on the unnormalised Jacquet module
-`V_𝒩 = Coinvariants (ρ.comp (TauCeti.upperUnitriangularGroup m K).subtype)`. -/
+/-- The diagonal torus representation $`\rho_{\mathcal{N}}` on the unnormalised Jacquet module
+$`V_{\mathcal{N}}` = {lean}`Coinvariants (ρ.comp (TauCeti.upperUnitriangularGroup m K).subtype)`. -/
 noncomputable def jacquetRep (ρ : Representation R (GL m K) V) :
     Representation R (m → Kˣ)
       (Coinvariants (ρ.comp (TauCeti.upperUnitriangularGroup m K).subtype)) where
@@ -80,8 +85,9 @@ noncomputable def jacquetRep (ρ : Representation R (GL m K) V) :
     obtain ⟨v, rfl⟩ := Coinvariants.mk_surjective _ y
     simp [Coinvariants.lift_mk, map_mul, mul_apply_eq_comp]
 
-/-- The diagonal torus action `ρ_𝒩` on a class `pr_𝒩 v` in the unnormalised Jacquet module is
-`pr_𝒩 (ρ (GeneralLinearGroup.diagonal t) v)`. -/
+/-- The diagonal torus action $`\rho_{\mathcal{N}}` on a class $`pr_{\mathcal{N}} v` in the
+unnormalised Jacquet module is $`pr_{\mathcal{N}}` applied to
+{lean}`ρ (GeneralLinearGroup.diagonal t) v`. -/
 @[simp]
 theorem jacquetRep_apply_mk (ρ : Representation R (GL m K) V) (t : m → Kˣ) (v : V) :
     ρ.jacquetRep t (Coinvariants.mk (ρ.comp (TauCeti.upperUnitriangularGroup m K).subtype) v) =

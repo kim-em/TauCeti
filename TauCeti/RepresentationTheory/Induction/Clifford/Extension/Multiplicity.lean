@@ -7,27 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.CrossedProduct
 
+set_option doc.verso true
+
 /-!
 # Clifford operators on multiplicity spaces
 
-For an inertia representation `W`, the canonical Clifford group acts on
-`Hom_N(A, W)` by `f ↦ W(t) f U⁻¹`, where `(t,U)` is an implementing pair.
+For an inertia representation $`W`, the canonical Clifford group acts on
+$`\operatorname{Hom}_N(A, W)` by $`f \mapsto W(t) f U^{-1}`, where $`(t,U)` is an implementing pair.
 The diagonal normal-subgroup action acts trivially, so this depends only on the
 Clifford class. Kernel units act by inverse precomposition.
 
-A section therefore gives semilinear operators for the full commutant `End A`.
+A section therefore gives semilinear operators for the full commutant $`\operatorname{End} A`.
 Their composition has the inverse factor on the right. These are the operators
 used to describe isotypic representations over nonsplitting fields; neither
 scalar Schur nor semisimplicity is needed. The right commutant module is Mathlib's
-native left module over `(End A)ᵐᵒᵖ` on categorical morphisms.
+native left module over $`(\operatorname{End} A)^{mop}` on categorical morphisms.
 
 The construction follows the conjugation formula of
-`TauCeti.IsProjectiveInertiaExtension.homAction`, retaining the full commutant
-and descending through the canonical Clifford group instead of a scalar factor set.
+{name (scope := "TauCeti.RepresentationTheory.Induction.Clifford.TensorFactorization")}`TauCeti.IsProjectiveInertiaExtension.homAction`,
+retaining the full commutant and descending through the canonical Clifford group instead of a scalar
+factor set.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -128,7 +131,7 @@ private theorem implementerMultiplicity_apply (p : implementers A)
     (implementerMultiplicity A W p f).hom.hom.hom x =
       W.ρ p.val.1 (f.hom.hom.hom (p.val.2.symm x)) := (rfl)
 
-/-- The diagonal copy of `N` acts trivially on multiplicities. -/
+/-- The diagonal copy of {lean}`N` acts trivially on multiplicities. -/
 @[simp]
 private theorem implementerMultiplicity_diagonal (n : N) :
     implementerMultiplicity A W (diagonal A n) = 1 := by
@@ -159,7 +162,7 @@ theorem cliffordMultiplicityRepresentation_mk_apply (p : implementers A)
     (cliffordMultiplicityRepresentation A W (QuotientGroup.mk p) f).hom.hom.hom x =
       W.ρ p.val.1 (f.hom.hom.hom (p.val.2.symm x)) := (rfl)
 
-/-- A kernel unit acts on `Hom_N(A,W)` by precomposition with its inverse. -/
+/-- A kernel unit acts on $`\operatorname{Hom}_N(A,W)` by precomposition with its inverse. -/
 theorem cliffordMultiplicityRepresentation_mk_kernelLift (d : (End A)ˣ)
     (f : A ⟶ (Action.res (FGModuleCat k) (Subgroup.inclusion (le_inertia A))).obj W) :
     cliffordMultiplicityRepresentation A W (QuotientGroup.mk (kernelLift A d)) f =

@@ -7,23 +7,25 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Coefficient naturality of group homology computed by a resolution
 
-For any projective resolution `P` of the trivial representation, Mathlib's
-`groupHomologyIso A n P` identifies group homology with the homology of `(A ⊗ P)_G`.
-This identification commutes with every morphism of coefficient representations, including
-nontrivial actions. Thus coefficient maps computed using a geometric resolution agree with
+For any projective resolution $`P` of the trivial representation, Mathlib's
+$`\operatorname{groupHomologyIso}(A, n, P)` identifies group homology with the homology of
+$`(A \otimes P)_G`. This identification commutes with every morphism of coefficient representations,
+including nontrivial actions. Thus coefficient maps computed using a geometric resolution agree with
 the maps on Mathlib's inhomogeneous group homology.
 
-The chain-level input is coefficient naturality of `groupHomology.inhomogeneousChainsIso`.
-The resulting naturality of `groupHomologyIsoTor` upgrades that comparison to an isomorphism
+The chain-level input is coefficient naturality of {name}`groupHomology.inhomogeneousChainsIso`.
+The resulting naturality of {name}`groupHomologyIsoTor` upgrades that comparison to an isomorphism
 of functors. The final result applies to any chosen resolution, for example the singular
 chains of a contractible free group space.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapters I.7 and III.1.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapters I.7 and III.1.
 
 The comparisons and inhomogeneous chain maps used here are Mathlib's constructions by
 Amelia Livingston; no alternative group homology is introduced.
@@ -63,7 +65,7 @@ theorem inhomogeneousChainsIso_hom_naturality (φ : A ⟶ B) :
   erw [finsuppToCoinvariantsTensorFree_single, finsuppToCoinvariantsTensorFree_single]
   rfl
 
-/-- The comparison between group homology and `Tor` is natural in the coefficients. -/
+/-- The comparison between group homology and {name}`Tor` is natural in the coefficients. -/
 @[reassoc]
 theorem groupHomologyIsoTor_hom_naturality (φ : A ⟶ B) (n : ℕ) :
     map (MonoidHom.id G) φ n ≫ (groupHomologyIsoTor B n).hom =
@@ -96,21 +98,21 @@ theorem groupHomologyIsoTor_hom_naturality (φ : A ⟶ B) (n : ℕ) :
     (congrArg (HomologicalComplex.homologyMap (inhomogeneousChainsIso A).hom n ≫ ·)
       ht.symm).trans (Category.assoc _ _ _).symm
 
-/-- Group homology and `Tor` of the trivial representation are naturally isomorphic
+/-- Group homology and {name}`Tor` of the trivial representation are naturally isomorphic
 as functors of the coefficient representation. -/
 def groupHomologyFunctorIsoTor (n : ℕ) :
     _root_.groupHomology.functor k G n ≅ (Rep.Tor k G n).flip.obj (Rep.trivial k G k) :=
   NatIso.ofComponents (fun A => groupHomologyIsoTor A n)
     (fun φ => groupHomologyIsoTor_hom_naturality φ n)
 
-/-- The forward component is Mathlib's existing comparison with `Tor`. -/
+/-- The forward component is Mathlib's existing comparison with {name}`Tor`. -/
 @[simp]
 theorem groupHomologyFunctorIsoTor_hom_app (n : ℕ) (A : Rep.{u} k G) :
     (groupHomologyFunctorIsoTor (k := k) (G := G) n).hom.app A =
       (groupHomologyIsoTor A n).hom :=
   (rfl)
 
-/-- The inverse component is the inverse of Mathlib's comparison with `Tor`. -/
+/-- The inverse component is the inverse of Mathlib's comparison with {name}`Tor`. -/
 @[simp]
 theorem groupHomologyFunctorIsoTor_inv_app (n : ℕ) (A : Rep.{u} k G) :
     (groupHomologyFunctorIsoTor (k := k) (G := G) n).inv.app A =
@@ -118,7 +120,7 @@ theorem groupHomologyFunctorIsoTor_inv_app (n : ℕ) (A : Rep.{u} k G) :
   (rfl)
 
 /-- Computing group homology with a chosen projective resolution commutes with
-coefficient morphisms. The map on the resolution tensors `φ` with its identity. -/
+coefficient morphisms. The map on the resolution tensors {lean}`φ` with its identity. -/
 @[reassoc]
 theorem groupHomologyIso_hom_naturality (φ : A ⟶ B) (n : ℕ)
     (P : ProjectiveResolution (Rep.trivial k G k)) :

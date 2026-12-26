@@ -9,34 +9,39 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.RepresentationTheory.Intertwining
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwining maps between direct sums of representations
 
-For families of representations `ρ i` and `σ i` of a monoid `G`, Mathlib forms the direct-sum
-representations `Representation.directSum ρ` and `Representation.directSum σ`. This file makes
-the direct sum functorial in intertwining maps, and reindexes a direct sum of representations
-along an equivalence of index types. It also includes each summand into the direct sum, maps out
-of the direct sum by intertwining maps out of the summands, and transports a direct-sum
-decomposition along an equivalence to an internal decomposition into subrepresentations. None of
-these constructions involves the group algebra, so the scalars only need to form a semiring.
+For families of representations $`\rho i` and $`\sigma i` of a monoid $`G`, Mathlib forms the
+direct-sum representations {name}`Representation.directSum` ρ and {name}`Representation.directSum`
+σ. This file makes the direct sum functorial in intertwining maps, and reindexes a direct sum of
+representations along an equivalence of index types. It also includes each summand into the direct
+sum, maps out of the direct sum by intertwining maps out of the summands, and transports a
+direct-sum decomposition along an equivalence to an internal decomposition into subrepresentations.
+None of these constructions involves the group algebra, so the scalars only need to form a semiring.
 
 ## Main definitions
 
-* `Representation.IntertwiningMap.directSumMap`: the direct sum of a family of intertwining maps,
-  compatible with identities and composition.
-* `Representation.directSumEquivCongrLeft`: reindexing a direct sum of representations along an
-  equivalence of index types; its underlying linear equivalence is `DirectSum.lequivCongrLeft`.
-* `Representation.IntertwiningMap.lof`: the inclusion of a summand into a direct sum of
-  representations; its underlying linear map is `DirectSum.lof`.
-* `Representation.IntertwiningMap.directSumToModule`: the intertwining map out of a direct sum of
-  representations given by intertwining maps out of the summands; its underlying linear map is
-  `DirectSum.toModule`.
+* {forward}`Representation.IntertwiningMap.directSumMap`: the direct sum of a family of intertwining
+  maps, compatible with identities and composition.
+* {forward}`Representation.directSumEquivCongrLeft`: reindexing a direct sum of representations
+  along an equivalence of index types; its underlying linear equivalence is
+  {name}`DirectSum.lequivCongrLeft`.
+* {forward}`Representation.IntertwiningMap.lof`: the inclusion of a summand into a direct sum of
+  representations; its underlying linear map is {name}`DirectSum.lof`.
+* {forward}`Representation.IntertwiningMap.directSumToModule`: the intertwining map out of a direct
+  sum of representations given by intertwining maps out of the summands; its underlying linear map
+  is {name}`DirectSum.toModule`.
 
 ## Main results
 
-* `Representation.Equiv.exists_isInternal`: a representation equivalent to a direct sum of
-  representations `σ i` is the internal direct sum of subrepresentations equivalent to the `σ i`.
+* {forward}`Representation.Equiv.exists_isInternal`: a representation equivalent to a direct sum of
+  representations $`\sigma i` is the internal direct sum of subrepresentations equivalent to the
+  $`\sigma i`.
 -/
 
 public section
@@ -53,7 +58,7 @@ section Naturality
 
 variable {ρ : ∀ i, Representation k G (V i)} {σ : ∀ i, Representation k G (W i)}
 
-/-- **The direct sum of a family of intertwining maps**, acting summand by summand. -/
+/-- *The direct sum of a family of intertwining maps*, acting summand by summand. -/
 noncomputable def IntertwiningMap.directSumMap (f : ∀ i, IntertwiningMap (ρ i) (σ i)) :
     IntertwiningMap (directSum ρ) (directSum σ) where
   toLinearMap := DirectSum.lmap fun i ↦ (f i).toLinearMap
@@ -71,7 +76,8 @@ theorem IntertwiningMap.directSumMap_apply (f : ∀ i, IntertwiningMap (ρ i) (�
     (x : ⨁ i, V i) (i : ι) : directSumMap f x i = f i (x i) :=
   (rfl)
 
-/-- The direct sum of intertwining maps sends `v` in summand `i` to `f i v` in summand `i`. -/
+/-- The direct sum of intertwining maps sends {lean}`v` in summand {lean}`i` to {lean}`f i v` in
+summand {lean}`i`. -/
 @[simp]
 theorem IntertwiningMap.directSumMap_lof [DecidableEq ι] (f : ∀ i, IntertwiningMap (ρ i) (σ i))
     (i : ι) (v : V i) : directSumMap f (lof k ι V i v) = lof k ι W i (f i v) :=
@@ -99,9 +105,9 @@ section Reindex
 
 variable (ρ : ∀ i, Representation k G (V i)) {κ : Type*} (h : ι ≃ κ)
 
-/-- **Reindexing a direct sum of representations** along an equivalence `h : ι ≃ κ`: the
-summand of index `j` of the reindexed family is the summand of index `h.symm j` of the original
-one. The underlying linear equivalence is `DirectSum.lequivCongrLeft`. -/
+/-- *Reindexing a direct sum of representations* along an equivalence $`h : \iota \simeq \kappa`:
+the summand of index $`j` of the reindexed family is the summand of index {lean}`h.symm` applied to
+$`j` of the original one. The underlying linear equivalence is {name}`DirectSum.lequivCongrLeft`. -/
 noncomputable def directSumEquivCongrLeft :
     (directSum ρ).Equiv (directSum fun j ↦ ρ (h.symm j)) :=
   .mk (DirectSum.lequivCongrLeft k h) fun g ↦ by
@@ -118,20 +124,22 @@ theorem directSumEquivCongrLeft_apply (x : ⨁ i, V i) (j : κ) :
     directSumEquivCongrLeft ρ h x j = x (h.symm j) :=
   (rfl)
 
-/-- The inverse reindexing reads the summand of index `h.symm j` off the summand of index `j`. -/
+/-- The inverse reindexing reads the summand of index {lean}`h.symm j` off the summand of index
+{lean}`j`. -/
 @[simp]
 theorem directSumEquivCongrLeft_symm_apply (y : ⨁ j, V (h.symm j)) (j : κ) :
     (directSumEquivCongrLeft ρ h).symm y (h.symm j) = y j := by
   rw [← directSumEquivCongrLeft_apply ρ h, Representation.Equiv.apply_symm_apply]
 
-/-- Reindexing sends `v` in summand `h.symm j` to `v` in summand `j`. -/
+/-- Reindexing sends {lean}`v` in summand {lean}`h.symm j` to {lean}`v` in summand {lean}`j`. -/
 @[simp]
 theorem directSumEquivCongrLeft_lof [DecidableEq ι] [DecidableEq κ] (j : κ) (v : V (h.symm j)) :
     directSumEquivCongrLeft ρ h (lof k ι V (h.symm j) v) =
       lof k κ (fun j ↦ V (h.symm j)) j v :=
   DirectSum.lequivCongrLeft_lof _ rfl _ _ rfl
 
-/-- The inverse reindexing sends `v` in summand `j` to `v` in summand `h.symm j`. -/
+/-- The inverse reindexing sends {lean}`v` in summand {lean}`j` to {lean}`v` in summand
+{lean}`h.symm j`. -/
 @[simp]
 theorem directSumEquivCongrLeft_symm_lof [DecidableEq ι] [DecidableEq κ] (j : κ)
     (v : V (h.symm j)) :
@@ -146,8 +154,8 @@ section Internal
 variable [DecidableEq ι]
 
 variable (ρ : ∀ i, Representation k G (V i)) in
-/-- **The inclusion of a summand** into a direct sum of representations. The underlying linear
-map is `DirectSum.lof`. -/
+/-- *The inclusion of a summand* into a direct sum of representations. The underlying linear
+map is {name}`DirectSum.lof`. -/
 noncomputable def IntertwiningMap.lof (i : ι) : IntertwiningMap (ρ i) (directSum ρ) where
   toLinearMap := DirectSum.lof k ι V i
   isIntertwining' g := by
@@ -171,7 +179,8 @@ variable (ρ : ∀ i, Representation k G (V i)) in
 theorem IntertwiningMap.lof_injective (i : ι) : Function.Injective (IntertwiningMap.lof ρ i) :=
   of_injective i
 
-/-- The direct sum of intertwining maps restricts on summand `i` to the map of index `i`. -/
+/-- The direct sum of intertwining maps restricts on summand {lean}`i` to the map of index
+{lean}`i`. -/
 @[simp]
 theorem IntertwiningMap.directSumMap_comp_lof {ρ : ∀ i, Representation k G (V i)}
     {σ : ∀ i, Representation k G (W i)} (f : ∀ i, IntertwiningMap (ρ i) (σ i)) (i : ι) :
@@ -187,9 +196,9 @@ theorem IntertwiningMap.directSum_ext {U : Type*} [AddCommMonoid U] [Module k U]
     (h : ∀ i, f.comp (IntertwiningMap.lof ρ i) = g.comp (IntertwiningMap.lof ρ i)) : f = g :=
   ext <| DirectSum.linearMap_ext k fun i ↦ congrArg IntertwiningMap.toLinearMap (h i)
 
-/-- **The intertwining map out of a direct sum** of representations given by intertwining maps out
-of the summands. The underlying linear map is `DirectSum.toModule`; it is unique by
-`IntertwiningMap.directSum_ext`. -/
+/-- *The intertwining map out of a direct sum* of representations given by intertwining maps out
+of the summands. The underlying linear map is {name}`DirectSum.toModule`; it is unique by
+{name}`IntertwiningMap.directSum_ext`. -/
 noncomputable def IntertwiningMap.directSumToModule {U : Type*} [AddCommMonoid U] [Module k U]
     {ρ : ∀ i, Representation k G (V i)} {τ : Representation k G U}
     (f : ∀ i, IntertwiningMap (ρ i) τ) : IntertwiningMap (directSum ρ) τ where
@@ -212,7 +221,7 @@ theorem IntertwiningMap.directSumToModule_lof {U : Type*} [AddCommMonoid U] [Mod
     directSumToModule f (DirectSum.lof k ι V i v) = f i v :=
   DirectSum.toModule_lof k i v
 
-/-- The map out of a direct sum restricts on summand `i` to the map of index `i`. -/
+/-- The map out of a direct sum restricts on summand {lean}`i` to the map of index {lean}`i`. -/
 @[simp]
 theorem IntertwiningMap.directSumToModule_comp_lof {U : Type*} [AddCommMonoid U] [Module k U]
     {ρ : ∀ i, Representation k G (V i)} {τ : Representation k G U}
@@ -221,10 +230,10 @@ theorem IntertwiningMap.directSumToModule_comp_lof {U : Type*} [AddCommMonoid U]
   ext v
   simp
 
-/-- **An internal direct-sum decomposition from an equivalence.** If `ρ` is equivalent to the
-direct sum of a family of representations `σ i`, then the carrier of `ρ` is the internal direct
-sum of a family of subrepresentations, the one of index `i` being equivalent to `σ i`. They are
-the images of the summands under the inverse equivalence. -/
+/-- *An internal direct-sum decomposition from an equivalence.* If {lean}`ρ` is equivalent to the
+direct sum of a family of representations $`\sigma i`, then the carrier of {lean}`ρ` is the internal
+direct sum of a family of subrepresentations, the one of index $`i` being equivalent to $`\sigma i`.
+They are the images of the summands under the inverse equivalence. -/
 theorem Equiv.exists_isInternal {U : Type*} [AddCommMonoid U] [Module k U]
     {ρ : Representation k G U} {σ : ∀ i, Representation k G (V i)} (φ : ρ.Equiv (directSum σ)) :
     ∃ W : ι → Subrepresentation ρ, IsInternal (fun i ↦ (W i).toSubmodule) ∧

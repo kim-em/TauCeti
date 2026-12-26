@@ -7,35 +7,39 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate cohomology of a directed union of subrepresentations
 
-Let `G` be a finite group and `M` a representation of `G` that is the directed union of
-subrepresentations `A i`, in the sense that the maps `f i : A i ⟶ M` are injective and every finite
-subset of `M` lies in the image of one of them. This file shows that every Tate cohomology class
-of `M`, in every integer degree, comes from one of the `A i`
-(`TauCeti.TateCohomology.exists_tateCohomologyFunctor_map_eq`).
+Let $`G` be a finite group and $`M` a representation of $`G` that is the directed union of
+subrepresentations $`A i`, in the sense that the maps $`f i : A i \longrightarrow M` are injective
+and every finite subset of $`M` lies in the image of one of them. This file shows that every Tate
+cohomology class of $`M`, in every integer degree, comes from one of the $`A i`
+({forward}`TauCeti.TateCohomology.exists_tateCohomologyFunctor_map_eq`).
 
-In degree `n ≥ 0` the Tate complex of `M` consists of the functions `Gⁿ → M`, and in degree
-`n < 0` of the finitely supported functions `G^(-n-1) → M`. Either way an element has finitely many
-values, since `G` is finite, so it comes from some `A i` (`exists_tateComplex_map_f_eq`). The
-maps of Tate complexes induced by the `f i` are injective in every degree
-(`tateComplex_map_f_injective`), so a lift of a cocycle is a cocycle, and the statement follows
-from its counterpart for complexes of modules,
-`HomologicalComplex.exists_homologyMap_eq_of_injective`.
+In degree $`n \ge 0` the Tate complex of $`M` consists of the functions $`G^n \to M`, and in degree
+$`n < 0` of the finitely supported functions $`G^{-n-1} \to M`. Either way an element has finitely
+many values, since $`G` is finite, so it comes from some $`A i`
+({forward (full := TauCeti.TateCohomology.exists_tateComplex_map_f_eq)}`exists_tateComplex_map_f_eq`).
+The maps of Tate complexes induced by the $`f i` are injective in every degree
+({forward (full := TauCeti.TateCohomology.tateComplex_map_f_injective)}`tateComplex_map_f_injective`),
+so a lift of a cocycle is a cocycle, and the statement follows from its counterpart for complexes of
+modules, {name}`HomologicalComplex.exists_homologyMap_eq_of_injective`.
 
-This is how the Tate cohomology of the ideles of a number field, the union of the `S`-ideles over
-the finite sets `S` of places, is computed from that of the `S`-ideles.
+This is how the Tate cohomology of the ideles of a number field, the union of the $`S`-ideles over
+the finite sets $`S` of places, is computed from that of the $`S`-ideles.
 
 ## Main results
 
-* `TauCeti.TateCohomology.exists_tateCohomologyFunctor_map_eq`: a Tate cohomology class of a
-  directed union of subrepresentations comes from one of them.
+* {forward}`TauCeti.TateCohomology.exists_tateCohomologyFunctor_map_eq`: a Tate cohomology class of
+  a directed union of subrepresentations comes from one of them.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §2.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -66,9 +70,9 @@ theorem tateComplex_map_f_injective {M N : Rep k G} (f : M ⟶ N) (hf : Function
       exact Finsupp.mapRange_injective _ (map_zero _) hf
     exact this
 
-/-- If every finite subset of `M` lies in the image of one of the maps `f i : A i ⟶ M`, then every
-element of the Tate complex of `M`, in every degree, comes from the Tate complex of one of the
-`A i`. -/
+/-- If every finite subset of {lean}`M` lies in the image of one of the maps
+$`f i : A i \longrightarrow M`, then every element of the Tate complex of {lean}`M`, in every
+degree, comes from the Tate complex of one of the $`A i`. -/
 theorem exists_tateComplex_map_f_eq {κ : Type*} {M : Rep k G} {A : κ → Rep k G}
     (f : ∀ i, A i ⟶ M) (hf : ∀ i, Function.Injective (f i).hom)
     (h : ∀ s : Finset M, ∃ i, ∀ m ∈ s, m ∈ Set.range (f i).hom) (n : ℤ)
@@ -110,10 +114,10 @@ theorem exists_tateComplex_map_f_eq {κ : Type*} {M : Rep k G} {A : κ → Rep k
         exact ⟨0, map_zero _⟩
     exact this
 
-/-- **Tate cohomology of a directed union.** Let `f i : A i ⟶ M` be injective morphisms of
-representations of a finite group such that every finite subset of `M` lies in the image of one
-of them. Then every class of `H-hat^n(G, M)`, for every `n : ℤ`, is the image of a class of
-`H-hat^n(G, A i)` for some `i`. -/
+/-- *Tate cohomology of a directed union.* Let $`f i : A i \longrightarrow M` be injective morphisms
+of representations of a finite group such that every finite subset of {lean}`M` lies in the image of
+one of them. Then every class of $`\hat{H}^n(G, M)`, for every $`n : \mathbb{Z}`, is the image of a
+class of $`\hat{H}^n(G, A i)` for some $`i`. -/
 theorem exists_tateCohomologyFunctor_map_eq {κ : Type*} {M : Rep k G} {A : κ → Rep k G}
     (f : ∀ i, A i ⟶ M) (hf : ∀ i, Function.Injective (f i).hom)
     (h : ∀ s : Finset M, ∃ i, ∀ m ∈ s, m ∈ Set.range (f i).hom) (n : ℤ)

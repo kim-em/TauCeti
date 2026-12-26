@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.AdicCompletion.Finite
 public import Mathlib.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Adic separatedness of intertwining maps
 

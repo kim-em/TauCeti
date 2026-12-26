@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Rescale.Basic
 public import TauCeti.RepresentationTheory.KLR.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded rescaling of quiver Hecke algebras
@@ -16,15 +19,18 @@ quiver Hecke algebras of the two parameter families. Each coloured generator is 
 a scalar, so its degree is unchanged. In fact the isomorphism identifies the coloured word
 spans degree by degree even without homogeneous parameters.
 
-For homogeneous parameters, `rescaleGradedAlgHom` bundles the rescaling as a graded algebra
-map. Its inverse is the graded rescaling by inverse units. The equivalence
-`rescaleGradedPieceEquiv` identifies the homogeneous pieces as coefficient-ring modules;
-in particular rescaling preserves their ranks and graded dimensions.
+For homogeneous parameters,
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.rescaleGradedAlgHom)}`rescaleGradedAlgHom` bundles
+the rescaling as a graded algebra map. Its inverse is the graded rescaling by inverse units. The
+equivalence
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.rescaleGradedPieceEquiv)}`rescaleGradedPieceEquiv`
+identifies the homogeneous pieces as coefficient-ring modules; in particular rescaling preserves
+their ranks and graded dimensions.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §§1–2.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §§1–2.
 -/
 
 public section

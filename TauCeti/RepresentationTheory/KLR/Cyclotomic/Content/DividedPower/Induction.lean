@@ -9,23 +9,24 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Induction.Idem
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic divided-power induction
 
-The functor `Fᵢ^(m)` tensors with `R^Λ(β + mαᵢ)e(β,i^(m))`, then raises degrees by
-`dᵢ choose(m,2)`. Its tensors therefore have degree `|b| + |x| + dᵢ choose(m,2)`.
-The scalar map lands in the divided-power corner inside the fixed-content algebra,
-so the output has precisely content `β + mαᵢ`.
+The functor $`F_i^m` tensors with $`R^{\Lambda}(\beta + m\alpha_i)e(\beta, i^{(m)})`, then raises
+degrees by $`d_i \binom{m}{2}`. Its tensors therefore have degree $`|b| + |x| + d_i \binom{m}{2}`.
+The scalar map lands in the divided-power corner inside the fixed-content algebra, so the output has
+precisely content $`\beta + m\alpha_i`.
 
-In a common carrier universe at least as large as the universes of the vertex type and
-coefficient ring, Frobenius reciprocity relates this functor to normalized divided-power
-restriction
-`Eᵢ^(m)`. The right adjoint is `Eᵢ^(m)` followed by the shift
-`-dᵢ (m (1 - ⟨hᵢ,Λ - β⟩) + 2 choose(m,2))`. In particular the two normalized functors
-are not asserted to be adjoint without this correction.
+In a common carrier universe at least as large as the universes of the vertex type and coefficient
+ring, Frobenius reciprocity relates this functor to normalized divided-power restriction $`E_i^m`.
+The right adjoint is $`E_i^m` followed by the shift
+$`-d_i \left(m (1 - \langle h_i, \Lambda - \beta \rangle) + 2 \binom{m}{2}\right)`. In particular
+the two normalized functors are not asserted to be adjoint without this correction.
 
-The construction uses `IsIdempotentElem.gradedInductionFunctor` and its adjunction
-`IsIdempotentElem.gradedInductionAdjunction` for the degree-zero divided-power corner.
+The construction uses {name}`IsIdempotentElem.gradedInductionFunctor` and its adjunction
+{name}`IsIdempotentElem.gradedInductionAdjunction` for the degree-zero divided-power corner.
 
 These constructions work over any commutative ring, for homogeneous parameters.
 They do not require projectivity of the cyclotomic induction bimodule.
@@ -34,10 +35,10 @@ They do not require projectivity of the cyclotomic induction bimodule.
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §6, for the cyclotomic single-strand normalization.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke divided-power idempotent and projective normalization.
   With the project's idempotent and grading convention, the projective normalization raises
-  degrees by `dᵢ choose(m,2)`.
+  degrees by $`d_i \binom{m}{2}`.
 -/
 
 public section
@@ -76,8 +77,8 @@ theorem idempotentInductionFunctor_dividedPowerIdempotent (i : I) (r : ℕ) :
 
 variable [Fact P.IsHomogeneous]
 
-/-- **Cyclotomic divided-power induction `Fᵢ^(m)`**: tensor with
-`R^Λ(β + mαᵢ)e(β,i^(m))` and shift by `dᵢ choose(m,2)`. -/
+/-- *Cyclotomic divided-power induction $`F_i^m`*: tensor with
+$`R^{\Lambda}(\beta + m\alpha_i)e(\beta, i^{(m)})` and shift by $`d_i \binom{m}{2}`. -/
 abbrev gradedDividedPowerInductionFunctor :
     GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree) β) ⥤
       GradedModuleCat.{max u₁ u₂ v} (contentGradedPiece P Λ
@@ -88,7 +89,7 @@ abbrev gradedDividedPowerInductionFunctor :
     (fun _ _ hx ↦ contentDividedPowerInductionMap_mem_grading P Λ β i m hx) ⋙
     shiftFunctor ((A.symmetrizer i : ℤ) * m.choose 2)
 
-/-- A homogeneous tensor in `Fᵢ^(m)M` has its total degree raised by `dᵢ choose(m,2)`. -/
+/-- A homogeneous tensor in $`F_i^mM` has its total degree raised by $`d_i \binom{m}{2}`. -/
 theorem tmul_mem_gradedDividedPowerInductionFunctor_obj_piece
     (M : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree) β))
     {p q : ℤ}
@@ -140,7 +141,7 @@ theorem gradedDividedPowerInductionFunctorCompToModuleCatIso_inv_app_hom
 /-! ### Frobenius reciprocity with normalized restriction -/
 
 /-- The corner restriction along the divided-power induction map is normalized
-`Eᵢ^(m)` with its restriction shift removed. The comparison preserves ambient vectors. -/
+$`E_i^m` with its restriction shift removed. The comparison preserves ambient vectors. -/
 def gradedDividedPowerRestrictionCornerIso :
     (isIdempotentElem_contentDividedPowerConcatIdempotent P Λ β i m).gradedCornerFunctor
       (contentDividedPowerConcatIdempotent_mem_contentGradedPiece P Λ β i m) ⋙
@@ -283,9 +284,9 @@ private theorem dividedPowerRightAdjointIso_inv_app_hom
   -- identifies this pointwise inverse law with the required equality.
   exact h
 
-/-- **Normalized divided-power Frobenius reciprocity**, in a common carrier universe at least
-as large as those of the vertex type and coefficient ring. The right adjoint of `Fᵢ^(m)` is
-`Eᵢ^(m)` shifted by `-dᵢ (m (1 - ⟨hᵢ,Λ - β⟩) + m(m-1))`. -/
+/-- *Normalized divided-power Frobenius reciprocity*, in a common carrier universe at least
+as large as those of the vertex type and coefficient ring. The right adjoint of $`F_i^m` is
+$`E_i^m` shifted by $`-d_i (m (1 - \langle h_i,\Lambda - \beta\rangle) + m(m-1))`. -/
 def gradedDividedPowerInductionAdjunction :
     gradedDividedPowerInductionFunctor.{u₁, u₂, max u₁ u₂ v} P Λ β i m ⊣
       gradedDividedPowerRestriction P Λ β i m ⋙
@@ -307,7 +308,7 @@ variable {P Λ β i m}
     (n := β.degree + (Finsupp.single i m).degree) (β + Finsupp.single i m))}
 
 /-- Normalized Frobenius reciprocity sends a map out of induction to evaluation on
-`e ⊗ x`, read in the ambient module through the restriction inclusion. -/
+$`e \otimes x`, read in the ambient module through the restriction inclusion. -/
 theorem gradedDividedPowerRestrictionInclusion_gradedDividedPowerInductionAdjunction_homEquiv_apply
     (f : (gradedDividedPowerInductionFunctor P Λ β i m).obj N ⟶ M) (x : N) :
     gradedDividedPowerRestrictionInclusion P Λ β i m M
@@ -330,8 +331,8 @@ theorem gradedDividedPowerRestrictionInclusion_gradedDividedPowerInductionAdjunc
     IsIdempotentElem.coe_gradedInductionAdjunction_homEquiv_apply,
     hom_shiftFunctorAdjunction_homEquiv_apply]
 
-/-- The inverse normalized Frobenius reciprocity map sends `be ⊗ x` to `b • g x`,
-using the restriction inclusion to read `g x` in the ambient module. -/
+/-- The inverse normalized Frobenius reciprocity map sends $`be \otimes x` to $`b \cdot g x`,
+using the restriction inclusion to read $`g(x)` in the ambient module. -/
 theorem gradedDividedPowerInductionAdjunction_homEquiv_symm_apply_tmul
     (g : N ⟶ (gradedDividedPowerRestriction P Λ β i m ⋙
       shiftFunctor (-((A.symmetrizer i : ℤ) *

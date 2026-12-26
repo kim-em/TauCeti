@@ -9,57 +9,67 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.NakayamaRim
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.SplittingModule
 import Mathlib.RingTheory.Flat.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate–Nakayama theorem
 
-Let `G` be a finite group, `C` a representation of `G` over `ℤ` and `u ∈ H²(G, C)`. Suppose that
-for every subgroup `S` of `G` of prime-power order, `H¹(S, C) = 0`, the restriction of `u`
-generates `H²(S, C)`, and `H²(S, C)` has `|S|` elements. Then for every representation `M` with
-`Tor₁^ℤ(M, C) = 0`, cup product with `u` is a bijection
+Let $`G` be a finite group, $`C` a representation of $`G` over $`\mathbb{Z}` and $`u \in H^2(G, C)`.
+Suppose that for every subgroup $`S` of $`G` of prime-power order, $`H^1(S, C) = 0`, the restriction
+of $`u` generates $`H^2(S, C)`, and $`H^2(S, C)` has $`|S|` elements. Then for every representation
+$`M` with $`\operatorname{Tor}_1^{\mathbb{Z}}(M, C) = 0`, cup product with $`u` is a bijection
 
-`H^r(G, M) → H^{r+2}(G, M ⊗ C)`
+$`H^r(G, M) \to H^{r+2}(G, M \otimes C)`
 
-in every integer degree `r`
-(`TauCeti.TateCohomology.cup_bijective_of_forall_isPGroup_of_lTensor_injective`). This is
-Nakayama's generalization (*Cohomology of class field theory and tensor product modules I*,
-Ann. of Math. 65 (1957)) of Tate's theorem, the case `M = ℤ`
-(`TauCeti.TateCohomology.cup_bijective_of_forall_isPGroup`). As in
-`Rep.isZero_res_tensor_of_isZero_res`, the vanishing of `Tor₁^ℤ(M, C)` is stated without a `Tor`
-functor: `M ⊗ X → M ⊗ Y` is injective for every short exact sequence `0 → X → Y → C → 0` of
-abelian groups. It holds for instance whenever `M` or `C` is torsion-free. Throughout this
-file, `H^n(G, M)` denotes Tate cohomology in the integer degree `n`.
+in every integer degree $`r`
+({forward}`TauCeti.TateCohomology.cup_bijective_of_forall_isPGroup_of_lTensor_injective`). This is
+Nakayama's generalization (_Cohomology of class field theory and tensor product modules I_, Ann. of
+Math. 65 (1957)) of Tate's theorem, the case $`M = \mathbb{Z}`
+({name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.TateTheorem")}`TauCeti.TateCohomology.cup_bijective_of_forall_isPGroup`).
+As in {name}`Rep.isZero_res_tensor_of_isZero_res`, the vanishing of
+$`\operatorname{Tor}_1^{\mathbb{Z}}(M, C)` is stated without a $`\operatorname{Tor}` functor:
+$`M \otimes X \to M \otimes Y` is injective for every short exact sequence
+$`0 \to X \to Y \to C \to 0` of abelian groups. It holds for instance whenever $`M` or $`C` is
+torsion-free. Throughout this file, $`H^n(G, M)` denotes Tate cohomology in the integer degree $`n`.
 
 ## Proof
 
-The class `u` sits in two short exact sequences, both split over `ℤ`: the splitting-module sequence
-`0 → C → C(u) → I_G → 0` (`Rep.splittingModule`) and the augmentation sequence
-`0 → I_G → ℤ[G] → ℤ → 0`. The splitting module is cohomologically trivial under Tate's hypotheses
-(`TauCeti.TateCohomology.isZero_res_splittingModule`), and so is `M ⊗ C(u)`: as an abelian group
-`C(u)` is `I_G × C`, so `Tor₁^ℤ(M, C(u)) = Tor₁^ℤ(M, C) = 0`, and the theorem of Nakayama and Rim
-applies (`TauCeti.TateCohomology.isZero_res_tensor_splittingModule`). Since `M ⊗ ℤ[G]` is induced,
-both tensored sequences have bijective connecting maps `δ`. As `u` dies in `C(u)`, it is
-`δ (δ z)` for some `z ∈ H⁰(G, ℤ) = ℤ/|G|`, and the rule `x ∪ δ y = (-1)^r δ (x ∪ y)` for `ℤ`-split
-sequences (`TauCeti.TateCohomology.cup_δ_of_leftInverse`), applied twice, turns cup product with
-`u` into `x ↦ δ (δ (x ∪ z))`. Finally `z` is the class of an integer prime to `|G|`: a prime
-`p ∣ |G|` dividing it would make `u` restrict to zero on a subgroup of order `p`, whose `H²` it
-generates and which has `p` elements. Such an integer is invertible in `H⁰(G, ℤ) = ℤ/|G|`, so cup
-product with `z` is bijective, as cup product with the class of `1` is.
+The class $`u` sits in two short exact sequences, both split over $`\mathbb{Z}`: the
+splitting-module sequence $`0 \to C \to C(u) \to I_G \to 0` ({name}`Rep.splittingModule`) and the
+augmentation sequence $`0 \to I_G \to \mathbb{Z}[G] \to \mathbb{Z} \to 0`. The splitting module is
+cohomologically trivial under Tate's hypotheses
+({name}`TauCeti.TateCohomology.isZero_res_splittingModule`), and so is $`M \otimes C(u)`: as an
+abelian group $`C(u)` is $`I_G \times C`, so
+$`\operatorname{Tor}_1^{\mathbb{Z}}(M, C(u)) = \operatorname{Tor}_1^{\mathbb{Z}}(M, C) = 0`, and the
+theorem of Nakayama and Rim applies
+({forward}`TauCeti.TateCohomology.isZero_res_tensor_splittingModule`). Since
+$`M \otimes \mathbb{Z}[G]` is induced, both tensored sequences have bijective connecting maps
+$`\delta`. As $`u` dies in $`C(u)`, it is $`\delta(\delta(z))` for some
+$`z \in H^0(G, \mathbb{Z}) = \mathbb{Z}/|G|`, and the rule
+$`x \cup \delta y = (-1)^r \delta (x \cup y)` for $`\mathbb{Z}`-split sequences
+({name}`TauCeti.TateCohomology.cup_δ_of_leftInverse`), applied twice, turns cup product with $`u`
+into $`x \mapsto \delta (\delta (x \cup z))`. Finally $`z` is the class of an integer prime to
+$`|G|`: a prime $`p \mid |G|` dividing it would make $`u` restrict to zero on a subgroup of order
+$`p`, whose $`H^2` it generates and which has $`p` elements. Such an integer is invertible in
+$`H^0(G, \mathbb{Z}) = \mathbb{Z}/|G|`, so cup product with $`z` is bijective, as cup product with
+the class of $`1` is.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.isZero_res_tensor_splittingModule`: under Tate's hypotheses and
-  `Tor₁(M, C) = 0`, the tensor product `M ⊗ C(u)` with the splitting module is cohomologically
-  trivial.
-* `TauCeti.TateCohomology.cup_bijective_of_forall_isPGroup_of_lTensor_injective`: the
+* {forward}`TauCeti.TateCohomology.isZero_res_tensor_splittingModule`: under Tate's hypotheses and
+  $`\operatorname{Tor}_1(M, C) = 0`, the tensor product $`M \otimes C(u)` with the splitting module
+  is cohomologically trivial.
+* {forward}`TauCeti.TateCohomology.cup_bijective_of_forall_isPGroup_of_lTensor_injective`: the
   Tate–Nakayama theorem.
 
 ## References
 
-* T. Nakayama, *Cohomology of class field theory and tensor product modules I*, Ann. of Math. 65
+* T. Nakayama, _Cohomology of class field theory and tensor product modules I_, Ann. of Math. 65
   (1957).
-* J.-P. Serre, *Local Fields*, Chapter IX, §8.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §8.
+* J.-P. Serre, _Local Fields_, Chapter IX, §8.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §8.
 -/
 
 public noncomputable section
@@ -72,14 +82,14 @@ section SplitSequences
 
 variable {k G : Type} [CommRing k] [Group G]
 
-/-- The inclusion `C → C(u)` has the `k`-linear retraction `C(u) = I_G × C → C`. -/
+/-- The inclusion $`C \to C(u)` has the {lean}`k`-linear retraction $`C(u) = I_G \times C \to C`. -/
 private theorem leftInverse_splittingModuleIncl (C : Rep k G) (u : groupCohomology C 2) :
     Function.LeftInverse (LinearMap.snd k _ _ ∘ₗ (splittingModuleEquiv C u).toLinearMap)
       (splittingModuleIncl C u).hom := fun c ↦ by
   simp
 
-/-- The inclusion `I_G → k[G]` has a `k`-linear retraction, since the augmentation has the
-`k`-linear section `a ↦ a · 1`. -/
+/-- The inclusion $`I_G \to k[G]` has a {lean}`k`-linear retraction, since the augmentation has the
+{lean}`k`-linear section $`a \mapsto a \cdot 1`. -/
 private theorem exists_leftInverse_augmentationι :
     ∃ r : (leftRegular k G).V →ₗ[k] (augmentationIdeal k G).V,
       Function.LeftInverse r (augmentationι k G).hom := by
@@ -89,8 +99,8 @@ private theorem exists_leftInverse_augmentationι :
   exact Rep.exists_leftInverse_of_rightInverse hS.exact
     (s := (MonoidAlgebra.lsingle (R := k) (1 : G) : k →ₗ[k] MonoidAlgebra k G)) fun a ↦ by simp
 
-/-- `Tor₁(M, C(u)) = 0` when `Tor₁(M, C) = 0`, both in the elementary form of
-`Rep.isZero_res_tensor_of_isZero_res`. -/
+/-- $`\operatorname{Tor}_1(M, C(u)) = 0` when $`\operatorname{Tor}_1(M, C) = 0`, both in the
+elementary form of {name}`Rep.isZero_res_tensor_of_isZero_res`. -/
 private theorem lTensor_injective_splittingModule (C : Rep k G) (u : groupCohomology C 2)
     (M : Rep k G)
     (hM : ∀ {X Y : Type} [AddCommGroup X] [Module k X] [AddCommGroup Y] [Module k Y]
@@ -139,13 +149,14 @@ private theorem lTensor_injective_splittingModule (C : Rep k G) (u : groupCohomo
   rw [this, LinearMap.coe_comp]
   exact hY.comp h'
 
-/-- **Tensoring the splitting module.** Let `k` be a principal ideal domain of characteristic zero
-in which every prime number is a unit or generates a maximal ideal, `C` a representation of a
-finite group `G` over `k` and `u ∈ H²(G, C)`. Suppose that for every subgroup `S` of `G` of
-prime-power order, `H¹(S, C) = 0`, the restriction of `u` generates `H²(S, C)`, and `H²(S, C)` has
-the finite order of `k ⧸ |S|k`. If `Tor₁^k(M, C) = 0`, in the form that `M ⊗ X → M ⊗ Y` is
-injective for every short exact sequence `0 → X → Y → C → 0` of `k`-modules, then
-`M ⊗ C(u)` is cohomologically trivial. -/
+/-- *Tensoring the splitting module.* Let {lean}`k` be a principal ideal domain of characteristic
+zero in which every prime number is a unit or generates a maximal ideal, {lean}`C` a representation
+of a finite group {lean}`G` over {lean}`k` and $`u \in H^2(G, C)`. Suppose that for every subgroup
+{lean}`S` of {lean}`G` of prime-power order, $`H^1(S, C) = 0`, the restriction of {lean}`u`
+generates $`H^2(S, C)`, and $`H^2(S, C)` has the finite order of $`k / |S|k`. If
+$`\operatorname{Tor}_1^k(M, C) = 0`, in the form that $`M \otimes X \to M \otimes Y` is injective
+for every short exact sequence $`0 \to X \to Y \to C \to 0` of {lean}`k`-modules, then
+$`M \otimes C(u)` is cohomologically trivial. -/
 theorem isZero_res_tensor_splittingModule [Finite G] [IsDomain k] [IsPrincipalIdealRing k]
     [CharZero k] (hk : ∀ p : ℕ, p.Prime → IsUnit (p : k) ∨ (Ideal.span {(p : k)}).IsMaximal)
     (C : Rep k G) (u : groupCohomology C 2)
@@ -177,8 +188,8 @@ section Sequences
 
 variable {G : Type} [Group G]
 
-/-- The splitting-module sequence `0 → C → C(u) → I_G → 0`, with its maps named because the body
-of `Rep.splittingModuleSES` is not exposed. -/
+/-- The splitting-module sequence $`0 \to C \to C(u) \to I_G \to 0`, with its maps named because the
+body of {name}`Rep.splittingModuleSES` is not exposed. -/
 private abbrev splittingSES (C : Rep ℤ G) (u : groupCohomology C 2) : ShortComplex (Rep ℤ G) :=
   ShortComplex.mk (splittingModuleIncl C u) (splittingModuleProj C u)
     (splittingModuleIncl_comp_splittingModuleProj C u)
@@ -187,8 +198,9 @@ private theorem shortExact_splittingSES (C : Rep ℤ G) (u : groupCohomology C 2
     (splittingSES C u).ShortExact := by
   simpa only [splittingModuleSES_def] using splittingModuleSES_shortExact C u
 
-/-- The augmentation sequence `0 → I_G → ℤ[G] → ℤ → 0`, presented as `Rep.augmentationSES` is by
-`Rep.augmentationSES_def`, so that its first map is literally `augmentationι`. -/
+/-- The augmentation sequence $`0 \to I_G \to \mathbb{Z}[G] \to \mathbb{Z} \to 0`, presented as
+{name}`Rep.augmentationSES` is by {name}`Rep.augmentationSES_def`, so that its first map is
+literally {name}`augmentationι`. -/
 private abbrev augSES : ShortComplex (Rep ℤ G) :=
   ShortComplex.mk (augmentationι ℤ G) (augmentation ℤ G) (augmentationι_comp_augmentation ℤ G)
 
@@ -200,9 +212,9 @@ end Sequences
 variable {G : Type} [Group G] [Fintype G]
 
 omit [Fintype G] in
-/-- If a class `u` whose restriction to every subgroup `S` of prime-power order generates
-`H²(S, C)`, a group with `|S|` elements, is a multiple `m • w`, then no prime divisor of `|G|`
-divides `m`. -/
+/-- If a class {lean}`u` whose restriction to every subgroup $`S` of prime-power order generates
+$`H^2(S, C)`, a group with $`|S|` elements, is a multiple $`m \cdot w`, then no prime divisor of
+$`|G|` divides {lean}`m`. -/
 private theorem not_dvd_of_eq_zsmul [Finite G] (C : Rep ℤ G) (u : groupCohomology C 2)
     (hgen : ∀ (p : ℕ) [Fact p.Prime] (S : Subgroup G), IsPGroup p S →
       ∀ x : groupCohomology (Rep.res S.subtype C) 2,
@@ -233,8 +245,8 @@ private theorem not_dvd_of_eq_zsmul [Finite G] (C : Rep ℤ G) (u : groupCohomol
   rw [Nat.card_unique, hP] at hcardP
   exact hp.one_lt.ne hcardP
 
-/-- The class `u` is `δ (δ z)` for the connecting maps `H⁰(ℤ) → H¹(I_G) → H²(C)` and the class
-`z` of an invariant of `ℤ`. -/
+/-- The class {lean}`u` is $`\delta(\delta(z))` for the connecting maps
+$`H^0(\mathbb{Z}) \to H^1(I_G) \to H^2(C)` and the class $`z` of an invariant of $`\mathbb{Z}`. -/
 private theorem exists_eq_δ_δ (C : Rep ℤ G) (u : groupCohomology C 2) :
     ∃ y : (Rep.trivial ℤ G ℤ).ρ.invariants,
       ((_root_.TateCohomology.isoGroupCohomology 2).app C).inv u =
@@ -263,10 +275,11 @@ private theorem exists_eq_δ_δ (C : Rep ℤ G) (u : groupCohomology C 2) :
 
 variable (M : Rep ℤ G)
 
-/-- **Cup product with `δ (δ z)`.** Tensoring the splitting-module and augmentation sequences with
-`M` keeps them short exact, and `x ∪ δ (δ z) = δ (δ (x ∪ z))`: by
-`TauCeti.TateCohomology.cup_δ_of_leftInverse`, each connecting map contributes the sign
-`(-1)^r`. -/
+/-- *Cup product with $`\delta(\delta(z))`.* Tensoring the splitting-module and augmentation
+sequences with {lean}`M` keeps them short exact, and
+$`x \cup \delta(\delta(z)) = \delta(\delta(x \cup z))`: by
+{name}`TauCeti.TateCohomology.cup_δ_of_leftInverse`, each connecting map contributes the sign
+$`(-1)^r`. -/
 private theorem cup_δ_δ (C : Rep ℤ G) (u : groupCohomology C 2) {r : ℤ}
     (x : tateCohomology M r) (z : tateCohomology (Rep.trivial ℤ G ℤ) 0) :
     haveI := (shortExact_splittingSES C u).epi_g
@@ -299,8 +312,8 @@ private theorem cup_δ_δ (C : Rep ℤ G) (u : groupCohomology C 2) {r : ℤ}
     _ = _ := by
         simp [Units.smul_def, smul_smul, cup_zero_right]
 
-/-- Cup product with an integer `m` prime to `|G|`, read as a class of `H⁰(G, ℤ) = ℤ/|G|`, is
-bijective. -/
+/-- Cup product with an integer {lean}`m` prime to $`|G|`, read as a class of
+$`H^0(G, \mathbb{Z}) = \mathbb{Z}/|G|`, is bijective. -/
 private theorem cupH0_zsmul_bijective {r : ℤ} {m : ℤ}
     (hm : ∀ p : ℕ, p.Prime → p ∣ Nat.card G → ¬ (p : ℤ) ∣ m) :
     Function.Bijective fun x : tateCohomology M r ↦
@@ -346,17 +359,18 @@ private theorem cupH0_zsmul_bijective {r : ℤ} {m : ℤ}
   rw [hmap]
   exact hm'.comp hone
 
-/-- **The Tate–Nakayama theorem** (Nakayama, Ann. of Math. 65 (1957); Serre, *Local Fields*, IX §8).
-Let `G` be a finite group, `C` a representation of `G` over `ℤ` and `u ∈ H²(G, C)`.
-Suppose that for every subgroup `S` of `G` of prime-power order
+/-- *The Tate–Nakayama theorem* (Nakayama, Ann. of Math. 65 (1957); Serre, _Local Fields_, IX §8).
+Let {lean}`G` be a finite group, {lean}`C` a representation of {lean}`G` over $`\mathbb{Z}` and
+$`u \in H^2(G, C)`. Suppose that for every subgroup $`S` of {lean}`G` of prime-power order
 
-* `H¹(S, C) = 0`,
-* the restriction of `u` generates `H²(S, C)`, and
-* `H²(S, C)` has `|S|` elements.
+* $`H^1(S, C) = 0`,
+* the restriction of {lean}`u` generates $`H^2(S, C)`, and
+* $`H^2(S, C)` has $`|S|` elements.
 
-Then for every representation `M` with `Tor₁^ℤ(M, C) = 0`, in the form that `M ⊗ X → M ⊗ Y` is
-injective for every short exact sequence `0 → X → Y → C → 0` of abelian groups, cup product with
-`u` is a bijection `H^r(G, M) → H^{r+2}(G, M ⊗ C)` in every integer degree `r`. -/
+Then for every representation {lean}`M` with $`\operatorname{Tor}_1^{\mathbb{Z}}(M, C) = 0`, in the
+form that $`M \otimes X \to M \otimes Y` is injective for every short exact sequence
+$`0 \to X \to Y \to C \to 0` of abelian groups, cup product with {lean}`u` is a bijection
+$`H^r(G, M) \to H^{r+2}(G, M \otimes C)` in every integer degree {lean}`r`. -/
 theorem cup_bijective_of_forall_isPGroup_of_lTensor_injective (C : Rep ℤ G)
     (u : groupCohomology C 2)
     (h1 : ∀ (p : ℕ) [Fact p.Prime] (S : Subgroup G), IsPGroup p S →

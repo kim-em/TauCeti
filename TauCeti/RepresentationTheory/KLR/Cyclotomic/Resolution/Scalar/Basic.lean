@@ -9,13 +9,15 @@ public import TauCeti.RepresentationTheory.KLR.ResolutionIntertwiner.Scalars
 public import TauCeti.RepresentationTheory.KLR.Parameters.Content
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Basic
 
+set_option doc.verso true
+
 /-!
 # Regular central scalars for cyclotomic induction
 
-On a fixed content `ν`, the polynomial `T ^ Λ(c) ∏ Q(c,iᵣ)(T,yᵣ)`, omitting strands of
-colour `c`, has a leading unit independent of the sequence. Assemble this polynomial in
-`R(ν)[T]` and pass it to `R^Λ(ν)[T]`. Both polynomials have central coefficients and become
-monic on multiplying by the inverse leading unit. In particular they are nonzerodivisors,
+On a fixed content $`\nu`, the polynomial $`T^{\Lambda(c)} \prod_r Q_{c,i_r}(T, y_r)`, omitting
+strands of colour $`c`, has a leading unit independent of the sequence. Assemble this polynomial in
+$`R(\nu)[T]` and pass it to $`R^{\Lambda}(\nu)[T]`. Both polynomials have central coefficients and
+become monic on multiplying by the inverse leading unit. In particular they are nonzerodivisors,
 even over a coefficient ring with zero divisors or when the cyclotomic quotient is zero.
 
 These are the scalars appearing in the composite of the maps presenting cyclotomic
@@ -66,7 +68,7 @@ private theorem coeff_parameterProduct_of_content (ν : I →₀ ℕ) (c : I)
   · rw [ite_eq_right h]
     exact coeff_eq_zero_of_natDegree_lt (hd.trans_lt (lt_of_le_of_ne hm (Ne.symm h)))
 
-/-- On content `ν`, the highest possible coefficient of the central parameter polynomial
+/-- On content {lean}`ν`, the highest possible coefficient of the central parameter polynomial
 is the content-dependent leading unit; all higher coefficients vanish. -/
 theorem coeff_resolutionParameterPolynomial_mul_contentIdempotent (ν : I →₀ ℕ) (c : I)
     (m : ℕ) (hm : ν.sum (fun j a => a * edgeDegree A c j) ≤ m) :
@@ -86,8 +88,8 @@ theorem coeff_resolutionParameterPolynomial_mul_contentIdempotent (ν : I →₀
     rw [coeff_parameterProduct_of_content P ν c i (Finset.mem_filter.mp hi).2 m hm,
       ite_eq_right h, map_zero, zero_mul]
 
-/-- The scalar of the cyclotomic induction resolution, as a polynomial over `R(ν)`.
-Its indeterminate is the extra strand's dot, independent of all dots in `R(ν)`. -/
+/-- The scalar of the cyclotomic induction resolution, as a polynomial over $`R(\nu)`.
+Its indeterminate is the extra strand's dot, independent of all dots in $`R(\nu)`. -/
 def contentResolutionPolynomial (ν : I →₀ ℕ) (Λ : I → ℕ) (c : I) :
     Polynomial (isIdempotentElem_contentIdempotent (P := P) (n := ν.degree) ν).Corner :=
   X ^ Λ c * (resolutionParameterPolynomial P ν.degree c).map
@@ -151,7 +153,7 @@ theorem monic_normalized_contentResolutionPolynomial (ν : I →₀ ℕ) (Λ : I
   simpa only [contentResolutionPolynomial_def, q, X_pow_mul, mul_assoc] using
     hq.mul (monic_X_pow (Λ c))
 
-/-- The resolution scalar belongs to the centre of `R(ν)[T]`. -/
+/-- The resolution scalar belongs to the centre of $`R(\nu)[T]`. -/
 theorem contentResolutionPolynomial_mem_center (ν : I →₀ ℕ) (Λ : I → ℕ) (c : I) :
     contentResolutionPolynomial P ν Λ c ∈ Subalgebra.center k
       (Polynomial (isIdempotentElem_contentIdempotent (P := P) (n := ν.degree) ν).Corner) := by
@@ -166,7 +168,7 @@ theorem contentResolutionPolynomial_mem_center (ν : I →₀ ℕ) (Λ : I → �
         (isMulCentral_contentIdempotent ν))
       ⟨_, coeff_resolutionParameterPolynomial_mem_center P c m, rfl⟩
 
-/-- The central resolution scalar is a nonzerodivisor in `R(ν)[T]`. -/
+/-- The central resolution scalar is a nonzerodivisor in $`R(\nu)[T]`. -/
 theorem isRegular_contentResolutionPolynomial (ν : I →₀ ℕ) (Λ : I → ℕ) (c : I) :
     IsRegular (contentResolutionPolynomial P ν Λ c) := by
   apply (Commute.isRegular_iff fun b =>
@@ -182,7 +184,7 @@ open Polynomial QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k)
 
-/-- The central resolution scalar after imposing the cyclotomic relations on `R(ν)`. -/
+/-- The central resolution scalar after imposing the cyclotomic relations on $`R(\nu)`. -/
 def contentResolutionPolynomial (ν : I →₀ ℕ) (Λ : I → ℕ) (c : I) :
     Polynomial (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := ν.degree) (Λ := Λ) ν).Corner :=
@@ -228,8 +230,9 @@ theorem contentResolutionPolynomial_mem_center (ν : I →₀ ℕ) (Λ : I → �
     (Polynomial.map_surjective _ (contentMkAlgHom_surjective ν))
     ⟨_, QuiverHeckeAlgebra.contentResolutionPolynomial_mem_center P ν Λ c, rfl⟩
 
-/-- The resolution scalar remains a nonzerodivisor in `R^Λ(ν)[T]`. Regularity here follows
-from monicity after normalization, rather than from regularity before taking the quotient. -/
+/-- The resolution scalar remains a nonzerodivisor in $`R^{\Lambda}(\nu)[T]`. Regularity here
+follows from monicity after normalization, rather than from regularity before taking the quotient.
+-/
 theorem isRegular_contentResolutionPolynomial (ν : I →₀ ℕ) (Λ : I → ℕ) (c : I) :
     IsRegular (contentResolutionPolynomial P ν Λ c) := by
   apply (Commute.isRegular_iff fun b =>

@@ -11,21 +11,25 @@ public import Mathlib.Data.Fintype.Fin
 public import TauCeti.Data.Finsupp.MapDomain
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Data.Sym.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colour sequences of fixed content
 
-`TauCeti.KLR.Seq ν` is the set of colour sequences of content `ν : I →₀ ℕ`. Its length is
-`ν.degree`, the sum of the multiplicities. These sequences index the idempotents in the
-presentation of a quiver Hecke algebra and the summands of its polynomial representation.
+{forward_lean}`TauCeti.KLR.Seq ν` is the set of colour sequences of content
+{forward_lean}`(ν : I →₀ ℕ)`. Its length is {name}`Finsupp.degree` of $`\nu`, the sum of the
+multiplicities. These sequences index the idempotents in the presentation of a quiver Hecke
+algebra and the summands of its polynomial representation.
 
-The colour type may be infinite: every sequence takes values in the finite support of `ν`.
+The colour type may be infinite: every sequence takes values in the finite support of $`\nu`.
 We construct the finite, nonempty indexing type, the left action of permutations of strand
 positions, exchanges of two strands, and equivalences for injective relabellings and restriction
 to a subtype containing the support. The action uses the inverse permutation, so that
-`(w • i)(r) = i(w⁻¹(r))`.
+$`(w \cdot i)(r) = i(w^{-1}(r))`.
 
-The conventions follow Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
+The conventions follow Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
 -/
 
 public section
@@ -34,7 +38,8 @@ namespace TauCeti.KLR
 
 variable {I J : Type*}
 
-/-- Colour sequences with multiplicities `ν`. No finiteness assumption on the colours is needed. -/
+/-- Colour sequences with multiplicities {lean}`ν`. No finiteness assumption on the colours is
+needed. -/
 -- The module compiler needs the body to compile the coercion and constructor definitions.
 @[expose]
 def Seq (ν : I →₀ ℕ) : Type _ :=
@@ -299,7 +304,7 @@ theorem congr_swap {μ : I →₀ ℕ} (h : ν = μ) (a b : Fin ν.degree) (i : 
     congr_smul h (Equiv.swap a b) i
 
 /-- Restrict the colour set to any subtype containing the support of the content. In particular,
-taking `p = (· ∈ ν.support)` reduces the indexing type to finitely many colours. -/
+taking {lean}`p = (· ∈ ν.support)` reduces the indexing type to finitely many colours. -/
 noncomputable def restrictEquiv (p : I → Prop) (hp : ∀ c ∈ ν.support, p c) :
     Seq ν ≃ Seq (ν.subtypeDomain p) :=
   ((mapEquiv (Function.Embedding.subtype p)).trans

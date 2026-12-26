@@ -8,27 +8,31 @@ module
 public import TauCeti.RepresentationTheory.Induction.Basic
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
 import TauCeti.GroupTheory.Index.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting an induced representation to a supplement
 
-Let `H` and `G₁` be subgroups of a group `G` with `G = G₁ H`. Then `G₁` acts transitively on
-`G ⧸ H`, so the Mackey decomposition of the restriction to `G₁` of a representation induced from
-`H` has a single double coset, and restricting gives the representation induced from
-`H₁ = H ∩ G₁`:
-`Res_{G₁} Ind_H^G σ ≅ Ind_{H₁}^{G₁} (Res_{H₁} σ)`,
-through `⟦g₁ ⊗ w⟧ ↦ ⟦g₁ ⊗ w⟧` (`Representation.nonempty_equiv_ind_comp_subtype_of_mul_eq_univ`).
-The statement takes `H₁` to be any subgroup of `G₁` together with its identification with
-`H ∩ G₁`, and `σ₁` any representation of `H₁` acting through `σ`. This is the form needed to
-compare a representation of `H₁` with an extension of it to `H`.
+Let $`H` and $`G_1` be subgroups of a group $`G` with $`G = G_1 H`. Then $`G_1` acts transitively on
+$`G / H`, so the Mackey decomposition of the restriction to $`G_1` of a representation induced from
+$`H` has a single double coset, and restricting gives the representation induced from
+$`H_1 = H \cap G_1`:
+$`\operatorname{Res}_{G_1} \operatorname{Ind}_H^G \sigma \cong \operatorname{Ind}_{H_1}^{G_1} (\operatorname{Res}_{H_1} \sigma)`,
+through $`[\![g_1 \otimes w]\!] \mapsto [\![g_1 \otimes w]\!]`
+({forward}`Representation.nonempty_equiv_ind_comp_subtype_of_mul_eq_univ`). The statement takes
+$`H_1` to be any subgroup of $`G_1` together with its identification with $`H \cap G_1`, and
+$`\sigma_1` any representation of $`H_1` acting through $`\sigma`. This is the form needed to
+compare a representation of $`H_1` with an extension of it to $`H`.
 
-The two sides have the same dimension, since `[G₁ : H₁] = [G : H]`
-(`Subgroup.index_eq_index_of_mul_eq_univ`), so the statement is made for a
-finite-dimensional `σ` and a finite-index `H`.
+The two sides have the same dimension, since $`[G_1 : H_1] = [G : H]`
+({name}`Subgroup.index_eq_index_of_mul_eq_univ`), so the statement is made for a
+finite-dimensional $`\sigma` and a finite-index $`H`.
 
 ## References
 
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory*, Vol. I, §10.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory_, Vol. I, §10.
 -/
 
 public section
@@ -38,11 +42,12 @@ namespace Representation
 variable {k G W : Type*} [Field k] [Group G] [AddCommGroup W] [Module k W]
 
 open scoped Pointwise in
-/-- **Restricting an induced representation to a supplement.** Let `G₁` and `H` be subgroups of
-`G` with `G = G₁ H`, `H` of finite index, and let `H₁` be a subgroup of `G₁` whose elements are
-those of `G₁` lying in `H`. For a finite-dimensional representation `σ` of `H` and a representation
-`σ₁` of `H₁` acting as `σ` does, the restriction of `Ind_H^G σ` to `G₁` is equivalent to
-`Ind_{H₁}^{G₁} σ₁`. -/
+/-- *Restricting an induced representation to a supplement.* Let {lean}`G₁` and {lean}`H` be
+subgroups of {lean}`G` with $`G = G_1 H`, {lean}`H` of finite index, and let {lean}`H₁` be a
+subgroup of {lean}`G₁` whose elements are those of {lean}`G₁` lying in {lean}`H`. For a
+finite-dimensional representation {lean}`σ` of {lean}`H` and a representation {lean}`σ₁` of
+{lean}`H₁` acting as {lean}`σ` does, the restriction of $`\operatorname{Ind}_H^G \sigma` to
+{lean}`G₁` is equivalent to $`\operatorname{Ind}_{H_1}^{G_1} \sigma_1`. -/
 theorem nonempty_equiv_ind_comp_subtype_of_mul_eq_univ {G₁ H : Subgroup G} {H₁ : Subgroup G₁}
     (hG : (G₁ : Set G) * (H : Set G) = Set.univ) (hH₁ : ∀ g : G₁, g ∈ H₁ ↔ (g : G) ∈ H)
     [H.FiniteIndex] [FiniteDimensional k W] (σ : Representation k H W)

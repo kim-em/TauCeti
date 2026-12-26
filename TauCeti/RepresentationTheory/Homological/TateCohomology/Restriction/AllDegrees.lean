@@ -10,26 +10,34 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restrictio
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestriction
 public import Mathlib.GroupTheory.Torsion
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and corestriction in every Tate degree
 
-For a subgroup `H` of a finite group `G`, the separate constructions of restriction and
-corestriction in positive, zero, minus one, and lower negative degrees assemble into maps in
-every integer degree. Their composite is multiplication by the index `[G : H]`; for the trivial
-subgroup, whose Tate cohomology vanishes, this shows that every Tate cohomology group of `G` is
-killed by `|G|` (`natCard_nsmul_eq_zero`), hence torsion (`isAddTorsion_tateCohomology`), and zero
-if `|G|` is invertible in the coefficient ring (`subsingleton_tateCohomology_of_isUnit_natCard`).
+For a subgroup $`H` of a finite group $`G`, the separate constructions of restriction and
+corestriction in positive, zero, minus one, and lower negative degrees assemble into maps in every
+integer degree. Their composite is multiplication by the index $`[G : H]`; for the trivial subgroup,
+whose Tate cohomology vanishes, this shows that every Tate cohomology group of $`G` is killed by
+$`|G|` ({forward (full := TauCeti.TateCohomology.natCard_nsmul_eq_zero)}`natCard_nsmul_eq_zero`),
+hence torsion
+({forward (full := TauCeti.TateCohomology.isAddTorsion_tateCohomology)}`isAddTorsion_tateCohomology`),
+and zero if $`|G|` is invertible in the coefficient ring
+({forward (full := TauCeti.TateCohomology.subsingleton_tateCohomology_of_isUnit_natCard)}`subsingleton_tateCohomology_of_isUnit_natCard`).
 These uniform maps are the group-change operations used in the restriction law for the Tate cup
-product. Restriction is natural in the coefficient representation in every degree (`res_natural`).
-Tower composition for class-field-theory layers is provided by
-`ClassFieldTheory.LayerRestriction.tateRes_trans` and
-`ClassFieldTheory.LayerRestriction.tateCor_trans`.
+product. Restriction is natural in the coefficient representation in every degree
+({forward (full := TauCeti.TateCohomology.res_natural)}`res_natural`). Tower composition for
+class-field-theory layers is provided by
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Restriction")}`ClassFieldTheory.LayerRestriction.tateRes_trans`
+and
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Corestriction")}`ClassFieldTheory.LayerRestriction.tateCor_trans`.
 
 In positive degrees the maps use the canonical comparison with ordinary group cohomology; in
 degrees zero and minus one they use invariants and norm kernels; below minus one they use the
 comparison with group homology. The normalization follows the usual restriction-corestriction
-identity (Brown, *Cohomology of Groups*, Chapter III, §9; Artin and Tate, *Class Field Theory*,
+identity (Brown, _Cohomology of Groups_, Chapter III, §9; Artin and Tate, _Class Field Theory_,
 Chapter IV, §6).
 -/
 
@@ -195,8 +203,8 @@ theorem res_comp_cor (M : Rep.{u} R G) (H : Subgroup G) (r : ℤ) :
     | zero => exact HNegOneRes_comp_HNegOneCor M H
     | succ n => exact negSuccRes_comp_negSuccCor M H (n + 1)
 
-/-- **Tate cohomology of a finite group is killed by the order of the group**: every class in
-every degree is annihilated by `Nat.card G`. -/
+/-- *Tate cohomology of a finite group is killed by the order of the group*: every class in
+every degree is annihilated by {lean}`Nat.card G`. -/
 theorem natCard_nsmul_eq_zero {A : Rep.{u} R G} {n : ℤ} (x : tateCohomology A n) :
     Nat.card G • x = 0 := by
   -- Restriction to the trivial subgroup followed by corestriction is multiplication by `|G|`, and
@@ -208,15 +216,15 @@ theorem natCard_nsmul_eq_zero {A : Rep.{u} R G} {n : ℤ} (x : tateCohomology A 
   rw [← Subgroup.index_bot, ← res_comp_cor_apply,
     (ModuleCat.subsingleton_of_isZero hbot).elim (res A ⊥ n x) 0, map_zero]
 
-/-- **Tate cohomology vanishes in every degree if the order of the group is invertible in the
-coefficient ring**, since it is killed by `Nat.card G`. -/
+/-- *Tate cohomology vanishes in every degree if the order of the group is invertible in the
+coefficient ring*, since it is killed by {lean}`Nat.card G`. -/
 theorem subsingleton_tateCohomology_of_isUnit_natCard {A : Rep.{u} R G}
     (h : IsUnit (Nat.card G : R)) (n : ℤ) : Subsingleton (tateCohomology A n) :=
   (subsingleton_iff_forall_eq 0).2 fun x ↦ by
     obtain ⟨b, hb⟩ := h.exists_left_inv
     rw [← one_smul R x, ← hb, mul_smul, Nat.cast_smul_eq_nsmul, natCard_nsmul_eq_zero, smul_zero]
 
-/-- Every Tate cohomology group of a finite group is torsion, being killed by `Nat.card G`. -/
+/-- Every Tate cohomology group of a finite group is torsion, being killed by {lean}`Nat.card G`. -/
 theorem isAddTorsion_tateCohomology (A : Rep.{u} R G) (n : ℤ) :
     IsAddTorsion (tateCohomology A n) :=
   ExponentExists.isAddTorsion ⟨_, Nat.card_pos, natCard_nsmul_eq_zero⟩

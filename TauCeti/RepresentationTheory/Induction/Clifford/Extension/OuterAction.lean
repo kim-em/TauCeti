@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Algebra.OuterAut
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Commutant
 
+set_option doc.verso true
+
 /-!
 # The canonical outer action on a Clifford commutant
 
-Let `A` be a representation of a normal subgroup `N`, with inertia group `T`.
-The canonical Clifford group acts on `CategoryTheory.End A` by algebra
+Let $`A` be a representation of a normal subgroup $`N`, with inertia group $`T`.
+The canonical Clifford group acts on {name}`CategoryTheory.End` of $`A` by algebra
 automorphisms. Kernel units act by inner conjugation, so this action descends to
-a canonical homomorphism from `T/N` to the outer algebra automorphism group.
+a canonical homomorphism from $`T/N` to the outer algebra automorphism group.
 
 Every choice of a section of the Clifford extension recovers this same outer
 action. Thus the automorphisms in its noncommutative crossed system determine
@@ -25,7 +27,7 @@ assumption is imposed here.
 
 ## References
 
-G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985).
+G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985).
 -/
 
 public section

@@ -12,22 +12,26 @@ import TauCeti.RepresentationTheory.Homological.GroupHomology.Induced.Basic
 import TauCeti.RepresentationTheory.Homological.GroupHomology.LowDegree
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Delta
 import TauCeti.RepresentationTheory.Induction.DimensionShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transfer along group isomorphisms
 
-For a finite-index subgroup `S` of a group `G` and a group isomorphism `e : G ≃* G'` carrying `S`
-onto `S'`, the transfer `Hₙ(G, M) ⟶ Hₙ(S, Res_S M)` is compatible with `e`.
+For a finite-index subgroup $`S` of a group $`G` and a group isomorphism $`e : G \simeq_{*} G'`
+carrying $`S` onto $`S'`, the transfer $`H_n(G, M) \longrightarrow H_n(S, \operatorname{Res}_S M)`
+is compatible with $`e`.
 
 This moves transfer computations between isomorphic groups and their corresponding subgroups.
 For example, the Galois group of a layer of a class formation is identified with its image in a
-larger Galois group. Tate restriction below degree `-1` is the transfer read along that
+larger Galois group. Tate restriction below degree $`-1` is the transfer read along that
 identification, so its functoriality along a tower of layers needs this compatibility.
 
 ## Main results
 
-* `TauCeti.groupHomology.map_comp_transfer_congrOfMapEq`: the transfer is compatible with a group
-  isomorphism and a compatible map of coefficients.
+* {forward}`TauCeti.groupHomology.map_comp_transfer_congrOfMapEq`: the transfer is compatible with a
+  group isomorphism and a compatible map of coefficients.
 -/
 
 public section
@@ -107,11 +111,13 @@ private theorem transfer_res_equiv [S.FiniteIndex] (N : Rep.{u} R G') (n : ℕ) 
       transfer_res_equiv_succ e he (dimensionShiftDownSES_shortExact N) n
         (dimensionShiftDownSES_X₂ N ▸ isZero_res_indBot_succ S' N.V n) (ih _)
 
-/-- **The transfer is compatible with a group isomorphism.** Let `e : G ≃* G'` carry `S` onto `S'`
-and let `φ : M ⟶ Res_e N`. Then the transfers `Hₙ(G, M) ⟶ Hₙ(S, Res_S M)` and
-`Hₙ(G', N) ⟶ Hₙ(S', Res_S' N)` commute with the maps induced by `(e, φ)` over `G` and by its
-restriction `(e|_S, Res_S φ)` over `S`. This extends `TauCeti.groupHomology.map_comp_transfer`, the
-case where `e` is the identity, to a change of group. -/
+/-- *The transfer is compatible with a group isomorphism.* Let {lean}`e : G ≃* G'` carry {lean}`S`
+onto {lean}`S'` and let $`\varphi : M \longrightarrow \operatorname{Res}_e N`. Then the transfers
+$`H_n(G, M) \longrightarrow H_n(S, \operatorname{Res}_S M)` and
+$`H_n(G', N) \longrightarrow H_n(S', \operatorname{Res}_S' N)` commute with the maps induced by
+$`(e, \varphi)` over {lean}`G` and by its restriction $`(e|_S, \operatorname{Res}_S \varphi)` over
+{lean}`S`. This extends {name}`TauCeti.groupHomology.map_comp_transfer`, the case where {lean}`e` is
+the identity, to a change of group. -/
 @[reassoc, elementwise]
 theorem map_comp_transfer_congrOfMapEq [S.FiniteIndex] {M : Rep.{u} R G}
     {N : Rep.{u} R G'} (φ : M ⟶ res (e : G →* G') N) (n : ℕ) :

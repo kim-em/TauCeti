@@ -9,107 +9,118 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 public import TauCeti.RepresentationTheory.InvariantForm
 public import TauCeti.RepresentationTheory.Normalizer
 import TauCeti.Algebra.Group.Subgroup.ZPowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalizer of an absolutely irreducible representation and an invariant form
 
-Let `ρ` be an absolutely irreducible representation of a group `G` on a vector space `V` over a
-field `k`, and let `B` be a nonzero invariant bilinear form of `ρ`. An invertible endomorphism `T`
-of `V` normalizing the image of `ρ` carries `B` to another invariant form, and the invariant forms
-of `ρ` are the multiples of `B`. Hence `T` is a similitude of `B`: there is a unit `μ(T)`, its
-*multiplier*, with
+Let $`\rho` be an absolutely irreducible representation of a group $`G` on a vector space $`V` over
+a field $`k`, and let $`B` be a nonzero invariant bilinear form of $`\rho`. An invertible
+endomorphism $`T` of $`V` normalizing the image of $`\rho` carries $`B` to another invariant form,
+and the invariant forms of $`\rho` are the multiples of $`B`. Hence $`T` is a similitude of $`B`:
+there is a unit $`\mu(T)`, its _multiplier_, with
 
-`B (T x) (T y) = μ(T) * B x y`.
+$`B(T(x), T(y)) = \mu(T) \cdot B(x, y)`.
 
-The operator `T` with its multiplier is an element of the similitude group
-`LinearMap.similitudeGroup` of `B`, which gives a homomorphism from the normalizer of the image
-of `ρ` to the similitude group
-(`TauCeti.Representation.IsInvariantForm.normalizerSimilitude`). Its composite with the
-multiplier of the similitude group is the multiplier of the normalizing operators, a
-homomorphism to the units of `k`
-(`TauCeti.Representation.IsInvariantForm.normalizerMultiplier`). Its kernel consists of the
-isometries of `B` normalizing the image, and it contains the operators `ρ g`.
+The operator $`T` with its multiplier is an element of the similitude group
+{name}`LinearMap.similitudeGroup` of $`B`, which gives a homomorphism from the normalizer of the
+image of $`\rho` to the similitude group
+({forward}`TauCeti.Representation.IsInvariantForm.normalizerSimilitude`). Its composite with the
+multiplier of the similitude group is the multiplier of the normalizing operators, a homomorphism to
+the units of $`k` ({forward}`TauCeti.Representation.IsInvariantForm.normalizerMultiplier`). Its
+kernel consists of the isometries of $`B` normalizing the image, and it contains the operators
+$`\rho g`.
 
-When `ρ` is moreover faithful, the normalizer acts on `G` by automorphisms
-(`Representation.normalizerHom`), and an automorphism of `G` is induced by a normalizing operator
-exactly when it preserves the isomorphism class of `ρ`; the operator is then determined up to a
-scalar. This file answers the question of which of these automorphisms are induced by an
-*isometry* of `B`.
+When $`\rho` is moreover faithful, the normalizer acts on $`G` by automorphisms
+({name}`Representation.normalizerHom`), and an automorphism of $`G` is induced by a normalizing
+operator exactly when it preserves the isomorphism class of $`\rho`; the operator is then determined
+up to a scalar. This file answers the question of which of these automorphisms are induced by an
+_isometry_ of $`B`.
 
 * Two isometries inducing the same automorphism differ by a sign: a normalizing isometry inducing
-  the trivial automorphism is `1` or `-1`
-  (`normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff` in the namespace
-  `TauCeti.Representation.IsInvariantForm`).
-* The inner automorphisms are induced by the isometries `ρ g`, and a commutator of two
+  the trivial automorphism is $`1` or $`-1`
+  ({forward (full := TauCeti.Representation.IsInvariantForm.normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff)}`normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff`
+  in the namespace {name}`TauCeti.Representation.IsInvariantForm`).
+* The inner automorphisms are induced by the isometries $`\rho g`, and a commutator of two
   automorphisms induced by normalizing operators is induced by an isometry, the commutator of the
-  operators, because the multiplier takes values in a commutative group. Hence a group `A` of
+  operators, because the multiplier takes values in a commutative group. Hence a group $`A` of
   automorphisms induced by normalizing operators that is contained in the join of its commutator
-  subgroup with the group of the inner automorphisms of `G` consists of automorphisms induced by
-  isometries (`TauCeti.Representation.IsInvariantForm.le_map_ker_normalizerMultiplier`). This
-  applies when `A` contains the inner automorphisms and its quotient by them is a perfect group
-  (`Group.IsPerfect.commutator_sup_ker_eq_top`).
+  subgroup with the group of the inner automorphisms of $`G` consists of automorphisms induced by
+  isometries ({forward}`TauCeti.Representation.IsInvariantForm.le_map_ker_normalizerMultiplier`).
+  This applies when $`A` contains the inner automorphisms and its quotient by them is a perfect
+  group
+  ({name (scope := "TauCeti.GroupTheory.IsPerfect")}`Group.IsPerfect.commutator_sup_ker_eq_top`).
 
-The hypothesis on `A` cannot be dropped. The multiplier of an operator inducing a given
+The hypothesis on $`A` cannot be dropped. The multiplier of an operator inducing a given
 automorphism is determined up to the square of a scalar only, and its class modulo squares can be
-nontrivial: for the quaternion group of order eight acting on `ℚ(i) ^ 2`, with its invariant
-alternating form, and an element `g` of order four, the operator `1 + ρ g` normalizes the image
-and has multiplier `2`, which is not a square in `ℚ(i)`, so the automorphism it induces is induced
-by no isometry.
+nontrivial: for the quaternion group of order eight acting on $`\mathbb{Q}(i)^2`, with its invariant
+alternating form, and an element $`g` of order four, the operator $`1 + \rho g` normalizes the image
+and has multiplier $`2`, which is not a square in $`\mathbb{Q}(i)`, so the automorphism it induces
+is induced by no isometry.
 
-The isometries of `B` that normalize the image of `ρ` and induce an automorphism in a given group
-`A` of automorphisms form the group `Representation.isometryNormalizer`, defined for a faithful
-representation over a commutative semiring and an arbitrary bilinear form, with its homomorphism
-`Representation.isometryNormalizerHom` to `A`. For a faithful absolutely irreducible
-representation over a field with a nonzero invariant form, and a group `A` as above, this
-homomorphism is onto, its kernel consists of `1` and `-1`, and so, in characteristic not two, the
-group is a double cover of `A`. When `-1` is an operator `ρ z`, the isometries above the inner
-automorphisms are exactly the operators `ρ g`.
+The isometries of $`B` that normalize the image of $`\rho` and induce an automorphism in a given
+group $`A` of automorphisms form the group {forward}`Representation.isometryNormalizer`, defined for
+a faithful representation over a commutative semiring and an arbitrary bilinear form, with its
+homomorphism {forward}`Representation.isometryNormalizerHom` to $`A`. For a faithful absolutely
+irreducible representation over a field with a nonzero invariant form, and a group $`A` as above,
+this homomorphism is onto, its kernel consists of $`1` and $`-1`, and so, in characteristic not two,
+the group is a double cover of $`A`. When $`-1` is an operator $`\rho z`, the isometries above the
+inner automorphisms are exactly the operators $`\rho g`.
 
-In Conway's construction of the Monster this is how the group of shape `2^{1+24}.Co₁` is made to
-act on the module `4096_x` of the extraspecial group `Q_x`: the automorphisms of `Q_x` above the
-perfect group `Co₁` are induced by isometries of `4096_x`, each determined up to a sign.
+In Conway's construction of the Monster this is how the group of shape $`2^{1+24}.\mathrm{Co}_1` is
+made to act on the module $`4096_x` of the extraspecial group $`Q_x`: the automorphisms of $`Q_x`
+above the perfect group $`\mathrm{Co}_1` are induced by isometries of $`4096_x`, each determined up
+to a sign.
 
 ## Main definitions
 
-* `TauCeti.Representation.IsInvariantForm.normalizerSimilitude`: the homomorphism from the
+* {forward}`TauCeti.Representation.IsInvariantForm.normalizerSimilitude`: the homomorphism from the
   normalizer of the image of an absolutely irreducible representation with a nonzero invariant
   form to the similitude group of the form.
-* `TauCeti.Representation.IsInvariantForm.normalizerMultiplier`: the multiplier, a homomorphism
-  from that normalizer to the units of the field.
-* `Representation.isometryNormalizer`: the group of the isometries of a bilinear form normalizing
-  the image of a faithful representation above a group of automorphisms.
-* `Representation.isometryNormalizerHom`: the homomorphism from that group to the group of
+* {forward}`TauCeti.Representation.IsInvariantForm.normalizerMultiplier`: the multiplier, a
+  homomorphism from that normalizer to the units of the field.
+* {forward}`Representation.isometryNormalizer`: the group of the isometries of a bilinear form
+  normalizing the image of a faithful representation above a group of automorphisms.
+* {forward}`Representation.isometryNormalizerHom`: the homomorphism from that group to the group of
   automorphisms.
 
 ## Main results
 
-In the namespace `TauCeti.Representation.IsInvariantForm`, for an absolutely irreducible
+In the namespace {name}`TauCeti.Representation.IsInvariantForm`, for an absolutely irreducible
 representation over a field with a nonzero invariant form (faithful from the fifth item on):
 
-* `exists_mem_similitudeGroup_of_mem_normalizer`: an operator normalizing the image is a
-  similitude of the form.
-* `apply_normalizer_apply`: an operator normalizing the image multiplies the form by its
-  multiplier.
-* `normalizerMultiplier_eq_one_iff`: the kernel of the multiplier consists of the isometries.
-* `normalizerMultiplier_asGroupHom`: the operators of the representation have multiplier one.
-* `normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff`: the normalizing isometries inducing
-  the trivial automorphism are `1` and `-1`.
-* `le_map_ker_normalizerMultiplier`, `isometryNormalizerHom_surjective`: a group of automorphisms
-  induced by normalizing operators and contained in the join of its commutator subgroup with the
-  group of the inner automorphisms consists of automorphisms induced by isometries.
-* `ker_isometryNormalizerHom`: the kernel of `Representation.isometryNormalizerHom` is the
-  intersection of the group of isometries with `{1, -1}`.
-* `natCard_isometryNormalizer`: in characteristic not two, and for a group of automorphisms as
-  in the sixth item, the group of isometries has twice as many elements as the group of
-  automorphisms.
-* `isometryNormalizerHom_mem_range_conj_iff`: when `-1` is an operator of the representation, the
-  isometries inducing inner automorphisms are the operators of the representation.
+* {forward (full := TauCeti.Representation.IsInvariantForm.exists_mem_similitudeGroup_of_mem_normalizer)}`exists_mem_similitudeGroup_of_mem_normalizer`:
+  an operator normalizing the image is a similitude of the form.
+* {forward (full := TauCeti.Representation.IsInvariantForm.apply_normalizer_apply)}`apply_normalizer_apply`:
+  an operator normalizing the image multiplies the form by its multiplier.
+* {forward (full := TauCeti.Representation.IsInvariantForm.normalizerMultiplier_eq_one_iff)}`normalizerMultiplier_eq_one_iff`:
+  the kernel of the multiplier consists of the isometries.
+* {forward (full := TauCeti.Representation.IsInvariantForm.normalizerMultiplier_asGroupHom)}`normalizerMultiplier_asGroupHom`:
+  the operators of the representation have multiplier one.
+* {forward (full := TauCeti.Representation.IsInvariantForm.normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff)}`normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff`:
+  the normalizing isometries inducing the trivial automorphism are $`1` and $`-1`.
+* {forward (full := TauCeti.Representation.IsInvariantForm.le_map_ker_normalizerMultiplier)}`le_map_ker_normalizerMultiplier`,
+  {forward (full := TauCeti.Representation.IsInvariantForm.isometryNormalizerHom_surjective)}`isometryNormalizerHom_surjective`:
+  a group of automorphisms induced by normalizing operators and contained in the join of its
+  commutator subgroup with the group of the inner automorphisms consists of automorphisms induced by
+  isometries.
+* {forward (full := TauCeti.Representation.IsInvariantForm.ker_isometryNormalizerHom)}`ker_isometryNormalizerHom`:
+  the kernel of {forward}`Representation.isometryNormalizerHom` is the intersection of the group of
+  isometries with $`\{1, -1\}`.
+* {forward (full := TauCeti.Representation.IsInvariantForm.natCard_isometryNormalizer)}`natCard_isometryNormalizer`:
+  in characteristic not two, and for a group of automorphisms as in the sixth item, the group of
+  isometries has twice as many elements as the group of automorphisms.
+* {forward (full := TauCeti.Representation.IsInvariantForm.isometryNormalizerHom_mem_range_conj_iff)}`isometryNormalizerHom_mem_range_conj_iff`:
+  when $`-1` is an operator of the representation, the isometries inducing inner automorphisms are
+  the operators of the representation.
 
 ## References
 
-* J. H. Conway, *A simple construction for the Fischer–Griess monster group*, Invent. Math. **79**
-  (1985), 513–540, for the operators on the module `4096_x` inducing the automorphisms of the
-  extraspecial group `Q_x` above `Co₁`.
+* J. H. Conway, _A simple construction for the Fischer–Griess monster group_, Invent. Math. *79*
+  (1985), 513–540, for the operators on the module $`4096_x` inducing the automorphisms of the
+  extraspecial group $`Q_x` above $`\mathrm{Co}_1`.
 -/
 
 public section
@@ -121,13 +132,13 @@ open LinearMap (BilinForm)
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   {ρ : Representation k G V} {B : BilinForm k V}
 
-/-- **An operator normalizing the image of an absolutely irreducible representation is a
-similitude of a nonzero invariant form**: if `T` is an invertible endomorphism normalizing the
-image of `ρ`, then `B (T x) (T y) = c * B x y` for a unit `c`, that is, `T` with `c` is an
-element of the similitude group `LinearMap.similitudeGroup` of `B`. The representation need not
-be faithful, so `T` need not be an equivalence of `ρ` with its twist by an automorphism of the
-group, the case of
-`TauCeti.Representation.IsInvariantForm.exists_ne_zero_forall_apply_equiv_eq_mul`. -/
+/-- *An operator normalizing the image of an absolutely irreducible representation is a similitude
+of a nonzero invariant form*: if {lean}`T` is an invertible endomorphism normalizing the image of
+{lean}`ρ`, then $`B(T(x), T(y)) = c \cdot B(x, y)` for a unit $`c`, that is, {lean}`T` with $`c` is
+an element of the similitude group {name}`LinearMap.similitudeGroup` of {lean}`B`. The
+representation need not be faithful, so {lean}`T` need not be an equivalence of {lean}`ρ` with its
+twist by an automorphism of the group, the case of
+{name}`TauCeti.Representation.IsInvariantForm.exists_ne_zero_forall_apply_equiv_eq_mul`. -/
 theorem exists_mem_similitudeGroup_of_mem_normalizer (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0)
     (hρ : ρ.IsAbsolutelyIrreducible) {T : (V →ₗ[k] V)ˣ}
     (hT : T ∈ Subgroup.normalizer (Set.range ρ.asGroupHom)) :
@@ -154,12 +165,12 @@ theorem exists_mem_similitudeGroup_of_mem_normalizer (hB : IsInvariantForm ρ B)
       (((T⁻¹ : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) y))
   exact ⟨Units.mk0 a ha0, LinearMap.mem_similitudeGroup_iff.mpr fun x y ↦ congr($ha x y)⟩
 
-/-- **The similitude given by an operator normalizing the image of an absolutely irreducible
-representation**, for a nonzero invariant bilinear form `B`: the homomorphism from the normalizer
-of the image to the similitude group of `B` sending an operator `T` to the similitude with
-underlying linear automorphism `T`
-(`TauCeti.Representation.IsInvariantForm.coe_normalizerSimilitude`). A similitude of a nonzero
-form is determined by its linear automorphism. -/
+/-- *The similitude given by an operator normalizing the image of an absolutely irreducible
+representation*, for a nonzero invariant bilinear form {lean}`B`: the homomorphism from the
+normalizer of the image to the similitude group of {lean}`B` sending an operator $`T` to the
+similitude with underlying linear automorphism $`T`
+({forward}`TauCeti.Representation.IsInvariantForm.coe_normalizerSimilitude`). A similitude of a
+nonzero form is determined by its linear automorphism. -/
 noncomputable def normalizerSimilitude (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0)
     (hρ : ρ.IsAbsolutelyIrreducible) :
     Subgroup.normalizer (Set.range ρ.asGroupHom) →* B.similitudeGroup k :=
@@ -169,19 +180,20 @@ noncomputable def normalizerSimilitude (hB : IsInvariantForm ρ B) (hB0 : B ≠ 
         let ⟨_, hc⟩ := hB.exists_mem_similitudeGroup_of_mem_normalizer hB0 hρ T.property
         ⟨⟨_, hc⟩, B.similitudeToLinearEquiv_apply k _⟩
 
-/-- **The multiplier of the operators normalizing an absolutely irreducible representation**, for
-a nonzero invariant bilinear form `B`: the homomorphism sending an invertible endomorphism `T`
-normalizing the image of the representation to the scalar `a` with `B (T x) (T y) = a * B x y`
-(`TauCeti.Representation.IsInvariantForm.apply_normalizer_apply`), the multiplier
-`LinearMap.similitudeMultiplier` of the similitude given by `T`. -/
+/-- *The multiplier of the operators normalizing an absolutely irreducible representation*, for a
+nonzero invariant bilinear form {lean}`B`: the homomorphism sending an invertible endomorphism $`T`
+normalizing the image of the representation to the scalar $`a` with
+$`B(T(x), T(y)) = a \cdot B(x, y)`
+({forward}`TauCeti.Representation.IsInvariantForm.apply_normalizer_apply`), the multiplier
+{name}`LinearMap.similitudeMultiplier` of the similitude given by $`T`. -/
 noncomputable def normalizerMultiplier (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0)
     (hρ : ρ.IsAbsolutelyIrreducible) : Subgroup.normalizer (Set.range ρ.asGroupHom) →* kˣ :=
   (B.similitudeMultiplier k).comp (hB.normalizerSimilitude hB0 hρ)
 
 variable (hB : IsInvariantForm ρ B) (hB0 : B ≠ 0) (hρ : ρ.IsAbsolutelyIrreducible)
 
-/-- The similitude given by an operator `T` normalizing the image of an absolutely irreducible
-representation is the pair of `T` and its multiplier. -/
+/-- The similitude given by an operator {lean}`T` normalizing the image of an absolutely irreducible
+representation is the pair of {lean}`T` and its multiplier. -/
 @[simp]
 theorem coe_normalizerSimilitude (T : Subgroup.normalizer (Set.range ρ.asGroupHom)) :
     (hB.normalizerSimilitude hB0 hρ T : (V ≃ₗ[k] V) × kˣ) =
@@ -191,8 +203,8 @@ theorem coe_normalizerSimilitude (T : Subgroup.normalizer (Set.range ρ.asGroupH
     (MonoidHom.apply_ofInjective_symm (B.similitudeToLinearEquiv_injective k hB0) _))
     (B.similitudeMultiplier_apply k _).symm
 
-/-- **An operator normalizing the image of an absolutely irreducible representation multiplies a
-nonzero invariant form by its multiplier**: `B (T x) (T y) = μ(T) * B x y`. -/
+/-- *An operator normalizing the image of an absolutely irreducible representation multiplies a
+nonzero invariant form by its multiplier*: $`B(T(x), T(y)) = \mu(T) \cdot B(x, y)`. -/
 theorem apply_normalizer_apply (T : Subgroup.normalizer (Set.range ρ.asGroupHom)) (x y : V) :
     B (((T : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) x) (((T : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) y) =
       (hB.normalizerMultiplier hB0 hρ T : k) * B x y := by
@@ -200,8 +212,8 @@ theorem apply_normalizer_apply (T : Subgroup.normalizer (Set.range ρ.asGroupHom
   rwa [coe_normalizerSimilitude] at h
 
 variable {hB hB0 hρ} in
-/-- The multiplier of an operator `T` normalizing the image of an absolutely irreducible
-representation is the unique scalar `a` with `B (T x) (T y) = a * B x y`. -/
+/-- The multiplier of an operator {lean}`T` normalizing the image of an absolutely irreducible
+representation is the unique scalar {lean}`a` with $`B(T(x), T(y)) = a \cdot B(x, y)`. -/
 theorem normalizerMultiplier_eq_iff {T : Subgroup.normalizer (Set.range ρ.asGroupHom)} {a : kˣ} :
     hB.normalizerMultiplier hB0 hρ T = a ↔ ∀ x y,
       B (((T : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) x) (((T : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) y) =
@@ -217,15 +229,15 @@ theorem normalizerMultiplier_eq_iff {T : Subgroup.normalizer (Set.range ρ.asGro
   simpa using congrArg (fun g : B.similitudeGroup k ↦ (g : (V ≃ₗ[k] V) × kˣ).2) hg
 
 variable {hB hB0 hρ} in
-/-- **The kernel of the multiplier consists of the isometries**: an operator normalizing the image
+/-- *The kernel of the multiplier consists of the isometries*: an operator normalizing the image
 of an absolutely irreducible representation has multiplier one exactly when it preserves the
-nonzero invariant form `B`. -/
+nonzero invariant form {lean}`B`. -/
 theorem normalizerMultiplier_eq_one_iff {T : Subgroup.normalizer (Set.range ρ.asGroupHom)} :
     hB.normalizerMultiplier hB0 hρ T = 1 ↔
       BilinForm.IsIsometry B ((T : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) := by
   simp only [normalizerMultiplier_eq_iff, Units.val_one, one_mul, BilinForm.isIsometry_iff]
 
-/-- **The operators of the representation have multiplier one**: they preserve the invariant
+/-- *The operators of the representation have multiplier one*: they preserve the invariant
 form. -/
 @[simp]
 theorem normalizerMultiplier_asGroupHom (g : G) :
@@ -234,10 +246,10 @@ theorem normalizerMultiplier_asGroupHom (g : G) :
 
 variable (hinj : Function.Injective ρ)
 
-/-- **A normalizing isometry is determined up to a sign by the automorphism it induces**: for a
+/-- *A normalizing isometry is determined up to a sign by the automorphism it induces*: for a
 faithful absolutely irreducible representation with a nonzero invariant form, an invertible
 endomorphism normalizing the image induces the trivial automorphism of the group and has
-multiplier one exactly when it is `1` or `-1`. -/
+multiplier one exactly when it is $`1` or $`-1`. -/
 theorem normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff
     (T : Subgroup.normalizer (Set.range ρ.asGroupHom)) :
     ρ.normalizerHom hinj T = 1 ∧ hB.normalizerMultiplier hB0 hρ T = 1 ↔
@@ -256,13 +268,13 @@ theorem normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff
     · exact ⟨⟨1, by simp [h]⟩, by simp [h]⟩
     · exact ⟨⟨-1, by simp [h]⟩, by simp [h]⟩
 
-/-- **Automorphisms induced by isometries.** Let `ρ` be a faithful absolutely irreducible
-representation of `G` with a nonzero invariant form `B`, and let `A` be a group of automorphisms
-of `G` induced by invertible endomorphisms normalizing the image of `ρ`. If `A` is contained in
-the join of its commutator subgroup with the group of the inner automorphisms of `G`, then every
-automorphism in `A` is induced by a normalizing isometry of `B`: the inner automorphisms are
-induced by the operators `ρ g`, and the commutator of two normalizing operators has multiplier
-one. -/
+/-- *Automorphisms induced by isometries.* Let {lean}`ρ` be a faithful absolutely irreducible
+representation of {lean}`G` with a nonzero invariant form {lean}`B`, and let {lean}`A` be a group of
+automorphisms of {lean}`G` induced by invertible endomorphisms normalizing the image of {lean}`ρ`.
+If {lean}`A` is contained in the join of its commutator subgroup with the group of the inner
+automorphisms of {lean}`G`, then every automorphism in {lean}`A` is induced by a normalizing
+isometry of {lean}`B`: the inner automorphisms are induced by the operators $`\rho g`, and the
+commutator of two normalizing operators has multiplier one. -/
 theorem le_map_ker_normalizerMultiplier {A : Subgroup (MulAut G)}
     (hA : A ≤ (ρ.normalizerHom hinj).range)
     (hA' : A ≤ ⁅A, A⁆ ⊔ (MulAut.conj : G →* MulAut G).range) :
@@ -290,20 +302,22 @@ variable {k G V : Type*} [CommSemiring k] [Group G] [AddCommMonoid V] [Module k 
   (ρ : Representation k G V) (hρ : Function.Injective ρ) (B : BilinForm k V)
   (A : Subgroup (MulAut G))
 
-/-- **The isometries normalizing the image of a faithful representation above a group of
-automorphisms**: for a faithful representation `ρ` of `G` on `V`, a bilinear form `B` on `V` and
-a group `A` of automorphisms of `G`, the group of the invertible endomorphisms `T` of `V` that
-preserve `B`, normalize the image of `ρ`, and induce on `G` an automorphism in `A`, that is, an
-`α` in `A` with `ρ (α g) = T ρ(g) T⁻¹` (`Representation.mem_isometryNormalizer_iff`). -/
+/-- *The isometries normalizing the image of a faithful representation above a group of
+automorphisms*: for a faithful representation {lean}`ρ` of {lean}`G` on {lean}`V`, a bilinear form
+{lean}`B` on {lean}`V` and a group {lean}`A` of automorphisms of {lean}`G`, the group of the
+invertible endomorphisms $`T` of {lean}`V` that preserve {lean}`B`, normalize the image of
+{lean}`ρ`, and induce on {lean}`G` an automorphism in {lean}`A`, that is, an $`\alpha` in {lean}`A`
+with $`\rho(\alpha(g)) = T \rho(g) T^{-1}` ({forward}`Representation.mem_isometryNormalizer_iff`).
+-/
 noncomputable def isometryNormalizer : Subgroup (V →ₗ[k] V)ˣ :=
   (A.comap (ρ.normalizerHom hρ)).map (Subgroup.subtype _) ⊓
     B.isometryGroup.comap (LinearMap.GeneralLinearGroup.generalLinearEquiv k V).toMonoidHom
 
 variable {ρ hρ B A}
 
-/-- An invertible endomorphism `T` lies in the group of the isometries normalizing the image of
-`ρ` above `A` exactly when it preserves the form and intertwines `ρ` with its twist `ρ ∘ α` by
-an automorphism `α` in `A`. -/
+/-- An invertible endomorphism {lean}`T` lies in the group of the isometries normalizing the image
+of {lean}`ρ` above {lean}`A` exactly when it preserves the form and intertwines {lean}`ρ` with its
+twist $`\rho \circ \alpha` by an automorphism $`\alpha` in {lean}`A`. -/
 theorem mem_isometryNormalizer_iff {T : (V →ₗ[k] V)ˣ} :
     T ∈ ρ.isometryNormalizer hρ B A ↔ BilinForm.IsIsometry B (T : V →ₗ[k] V) ∧
       ∃ α ∈ A, ∀ g, ρ (α g) * (T : V →ₗ[k] V) = (T : V →ₗ[k] V) * ρ g := by
@@ -322,33 +336,33 @@ theorem mem_isometryNormalizer_iff {T : (V →ₗ[k] V)ˣ} :
     exact ⟨⟨T, mem_normalizer_range_asGroupHom h⟩, Subgroup.mem_comap.mpr (hT.symm ▸ hα), rfl⟩
 
 variable (ρ hρ B A) in
-/-- The isometries normalizing the image of `ρ` above a group of automorphisms normalize the
-image of `ρ`. -/
+/-- The isometries normalizing the image of {lean}`ρ` above a group of automorphisms normalize the
+image of {lean}`ρ`. -/
 theorem isometryNormalizer_le_normalizer :
     ρ.isometryNormalizer hρ B A ≤ Subgroup.normalizer (Set.range ρ.asGroupHom) :=
   inf_le_left.trans (Subgroup.map_subtype_le _)
 
 variable (ρ hρ B A) in
-/-- **The automorphism induced by an isometry normalizing the image**: the homomorphism from the
-group of the isometries normalizing the image of the faithful representation `ρ` above a group
-`A` of automorphisms to `A`, sending `T` to the automorphism `α` with `ρ (α g) = T ρ(g) T⁻¹`
-(`Representation.isometryNormalizerHom_eq_iff`). It is the restriction of
-`Representation.normalizerHom`. -/
+/-- *The automorphism induced by an isometry normalizing the image*: the homomorphism from the group
+of the isometries normalizing the image of the faithful representation {lean}`ρ` above a group
+{lean}`A` of automorphisms to {lean}`A`, sending $`T` to the automorphism $`\alpha` with
+$`\rho(\alpha(g)) = T \rho(g) T^{-1}` ({forward}`Representation.isometryNormalizerHom_eq_iff`). It
+is the restriction of {name}`Representation.normalizerHom`. -/
 noncomputable def isometryNormalizerHom : ρ.isometryNormalizer hρ B A →* A :=
   ((ρ.normalizerHom hρ).comp
     (Subgroup.inclusion (ρ.isometryNormalizer_le_normalizer hρ B A))).codRestrict A fun T ↦ by
       obtain ⟨α, hα, h⟩ := (mem_isometryNormalizer_iff.mp T.property).2
       rwa [MonoidHom.comp_apply, (normalizerHom_eq_iff hρ _ α).mpr h]
 
-/-- The automorphism induced by an isometry `T` normalizing the image is the automorphism induced
-by `T` as an element of the normalizer of the image. -/
+/-- The automorphism induced by an isometry {lean}`T` normalizing the image is the automorphism
+induced by {lean}`T` as an element of the normalizer of the image. -/
 theorem coe_isometryNormalizerHom (T : ρ.isometryNormalizer hρ B A) :
     (ρ.isometryNormalizerHom hρ B A T : MulAut G) =
       ρ.normalizerHom hρ (Subgroup.inclusion (ρ.isometryNormalizer_le_normalizer hρ B A) T) :=
   (rfl)
 
-/-- The automorphism induced by an isometry `T` normalizing the image is the unique automorphism
-`α` such that `T` intertwines `ρ` with `ρ ∘ α`. -/
+/-- The automorphism induced by an isometry {lean}`T` normalizing the image is the unique
+automorphism {lean}`α` such that {lean}`T` intertwines {lean}`ρ` with $`\rho \circ \alpha`. -/
 theorem isometryNormalizerHom_eq_iff {T : ρ.isometryNormalizer hρ B A} {α : A} :
     ρ.isometryNormalizerHom hρ B A T = α ↔
       ∀ g, ρ ((α : MulAut G) g) * ((T : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) =
@@ -356,15 +370,15 @@ theorem isometryNormalizerHom_eq_iff {T : ρ.isometryNormalizer hρ B A} {α : A
   rw [Subtype.ext_iff, coe_isometryNormalizerHom, normalizerHom_eq_iff]
   simp only [Subgroup.coe_inclusion]
 
-/-- The automorphism `α` induced by an isometry `T` normalizing the image satisfies
-`ρ (α g) T = T ρ(g)`. -/
+/-- The automorphism $`\alpha` induced by an isometry {lean}`T` normalizing the image satisfies
+$`\rho(\alpha(g)) T = T \rho(g)`. -/
 @[simp]
 theorem apply_isometryNormalizerHom_apply_mul (T : ρ.isometryNormalizer hρ B A) (g : G) :
     ρ ((ρ.isometryNormalizerHom hρ B A T : MulAut G) g) *
         ((T : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) = ((T : (V →ₗ[k] V)ˣ) : V →ₗ[k] V) * ρ g :=
   isometryNormalizerHom_eq_iff.mp rfl g
 
-/-- The operator `-1` is an isometry normalizing the image above every group of automorphisms. -/
+/-- The operator $`-1` is an isometry normalizing the image above every group of automorphisms. -/
 theorem neg_one_mem_isometryNormalizer {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V]
     [Module k V] {ρ : Representation k G V} {hρ : Function.Injective ρ} {B : BilinForm k V}
     {A : Subgroup (MulAut G)} : (-1 : (V →ₗ[k] V)ˣ) ∈ ρ.isometryNormalizer hρ B A :=
@@ -383,15 +397,15 @@ variable {k G V : Type*} [CommSemiring k] [Group G] [AddCommMonoid V] [Module k 
   {ρ : Representation k G V} {hρ : Function.Injective ρ} {B : BilinForm k V}
   {A : Subgroup (MulAut G)}
 
-/-- **The operators of the representation are isometries normalizing the image**: for an
-invariant form, the operator `ρ g` lies in the group of the isometries normalizing the image
-above a group `A` of automorphisms as soon as conjugation by `g` lies in `A`. -/
+/-- *The operators of the representation are isometries normalizing the image*: for an
+invariant form, the operator {lean}`ρ g` lies in the group of the isometries normalizing the image
+above a group {lean}`A` of automorphisms as soon as conjugation by {lean}`g` lies in {lean}`A`. -/
 theorem asGroupHom_mem_isometryNormalizer (hB : IsInvariantForm ρ B) {g : G}
     (hg : MulAut.conj g ∈ A) : ρ.asGroupHom g ∈ ρ.isometryNormalizer hρ B A :=
   Representation.mem_isometryNormalizer_iff.mpr
     ⟨hB.isIsometry g, _, hg, fun h ↦ by simp [Representation.asGroupHom_apply, ← map_mul]⟩
 
-/-- The operator `ρ g` induces conjugation by `g`. -/
+/-- The operator {lean}`ρ g` induces conjugation by {lean}`g`. -/
 @[simp]
 theorem isometryNormalizerHom_asGroupHom (hB : IsInvariantForm ρ B) {g : G}
     (hg : MulAut.conj g ∈ A) :
@@ -409,12 +423,13 @@ variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
 include hB hB0 hρ
 
-/-- **Every automorphism in a group generated by commutators and inner automorphisms is induced
-by an isometry.** Let `ρ` be a faithful absolutely irreducible representation of `G` with a
-nonzero invariant form `B`, and let `A` be a group of automorphisms of `G` induced by invertible
-endomorphisms normalizing the image of `ρ`. If `A` is contained in the join of its commutator
-subgroup with the group of the inner automorphisms of `G`, then the homomorphism to `A` from the
-group of the isometries normalizing the image above `A` is onto. -/
+/-- *Every automorphism in a group generated by commutators and inner automorphisms is induced by an
+isometry.* Let {lean}`ρ` be a faithful absolutely irreducible representation of {lean}`G` with a
+nonzero invariant form {lean}`B`, and let {lean}`A` be a group of automorphisms of {lean}`G` induced
+by invertible endomorphisms normalizing the image of {lean}`ρ`. If {lean}`A` is contained in the
+join of its commutator subgroup with the group of the inner automorphisms of {lean}`G`, then the
+homomorphism to {lean}`A` from the group of the isometries normalizing the image above {lean}`A` is
+onto. -/
 theorem isometryNormalizerHom_surjective (hA : A ≤ (ρ.normalizerHom hinj).range)
     (hA' : A ≤ ⁅A, A⁆ ⊔ (MulAut.conj : G →* MulAut G).range) :
     Function.Surjective (ρ.isometryNormalizerHom hinj B A) := by
@@ -425,10 +440,10 @@ theorem isometryNormalizerHom_surjective (hA : A ≤ (ρ.normalizerHom hinj).ran
       Representation.apply_normalizerHom_apply_mul hinj T⟩
   exact ⟨⟨T, hmem⟩, rfl⟩
 
-/-- **The isometries normalizing the image that induce the trivial automorphism are `1` and
-`-1`**: the kernel of the homomorphism to a group `A` of automorphisms from the group of the
-isometries normalizing the image of a faithful absolutely irreducible representation above `A`
-is its intersection with `{1, -1}`. -/
+/-- *The isometries normalizing the image that induce the trivial automorphism are $`1` and
+$`-1`*: the kernel of the homomorphism to a group {lean}`A` of automorphisms from the group of the
+isometries normalizing the image of a faithful absolutely irreducible representation above {lean}`A`
+is its intersection with $`\{1, -1\}`. -/
 theorem ker_isometryNormalizerHom :
     (ρ.isometryNormalizerHom hinj B A).ker =
       (Subgroup.zpowers (-1 : (V →ₗ[k] V)ˣ)).subgroupOf (ρ.isometryNormalizer hinj B A) := by
@@ -441,13 +456,13 @@ theorem ker_isometryNormalizerHom :
   exact (and_iff_left hT).symm.trans
     (hB.normalizerHom_eq_one_and_normalizerMultiplier_eq_one_iff hB0 hρ hinj _)
 
-/-- **The group of the isometries normalizing the image is a double cover of the group of
-automorphisms.** Let `ρ` be a faithful absolutely irreducible representation of `G` over a field
-of characteristic not two with a nonzero invariant form `B`, and let `A` be a group of
-automorphisms of `G` induced by invertible endomorphisms normalizing the image of `ρ` that is
-contained in the join of its commutator subgroup with the group of the inner automorphisms of
-`G`. Then the group of the isometries normalizing the image above `A` has twice as many elements
-as `A`. -/
+/-- *The group of the isometries normalizing the image is a double cover of the group of
+automorphisms.* Let {lean}`ρ` be a faithful absolutely irreducible representation of {lean}`G` over
+a field of characteristic not two with a nonzero invariant form {lean}`B`, and let {lean}`A` be a
+group of automorphisms of {lean}`G` induced by invertible endomorphisms normalizing the image of
+{lean}`ρ` that is contained in the join of its commutator subgroup with the group of the inner
+automorphisms of {lean}`G`. Then the group of the isometries normalizing the image above {lean}`A`
+has twice as many elements as {lean}`A`. -/
 theorem natCard_isometryNormalizer [NeZero (2 : k)] (hA : A ≤ (ρ.normalizerHom hinj).range)
     (hA' : A ≤ ⁅A, A⁆ ⊔ (MulAut.conj : G →* MulAut G).range) :
     Nat.card (ρ.isometryNormalizer hinj B A) = 2 * Nat.card A := by
@@ -465,10 +480,10 @@ theorem natCard_isometryNormalizer [NeZero (2 : k)] (hA : A ≤ (ρ.normalizerHo
       Representation.neg_one_mem_isometryNormalizer)).toEquiv,
     Subgroup.card_zpowers_neg_one_of_neg_one_ne_one hneg]
 
-/-- **The isometries normalizing the image above the inner automorphisms are the operators of the
-representation**, when `-1` is one of them: for a faithful absolutely irreducible representation
-`ρ` with a nonzero invariant form and an element `z` with `ρ z = -1`, an isometry normalizing
-the image induces an inner automorphism exactly when it is some `ρ g`. -/
+/-- *The isometries normalizing the image above the inner automorphisms are the operators of the
+representation*, when $`-1` is one of them: for a faithful absolutely irreducible representation
+{lean}`ρ` with a nonzero invariant form and an element {lean}`z` with {lean}`ρ z = -1`, an isometry
+normalizing the image induces an inner automorphism exactly when it is some $`\rho g`. -/
 theorem isometryNormalizerHom_mem_range_conj_iff {z : G} (hz : ρ z = -1)
     {T : ρ.isometryNormalizer hinj B A} :
     (ρ.isometryNormalizerHom hinj B A T : MulAut G) ∈ (MulAut.conj : G →* MulAut G).range ↔

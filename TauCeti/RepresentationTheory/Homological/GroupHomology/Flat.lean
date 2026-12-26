@@ -12,44 +12,50 @@ import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Induced.Basic
 import TauCeti.RepresentationTheory.Rep.Flat
 import TauCeti.RepresentationTheory.Rep.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group homology with projective and flat coefficients
 
-Let `k` be a commutative ring and `G` a group. If a representation `A` of `G` over `k` is
-projective as a `k[G]`-module, then `Hₙ(G, A) = 0` for every `n > 0`: `A` is a retract of the
-module `Ind_⊥^G A` induced from the trivial subgroup, whose positive-degree homology vanishes by
-Shapiro's lemma. When `G` is commutative, so that `k[G]` is a commutative ring, the same vanishing
-holds for every `A` that is flat as a `k[G]`-module. Group homology is `Tor^{k[G]}_•(k, A)`, and
-`Tor` vanishes in positive degrees on a flat argument (Brown, *Cohomology of Groups*, III §6).
+Let $`k` be a commutative ring and $`G` a group. If a representation $`A` of $`G` over $`k` is
+projective as a $`k[G]`-module, then $`H_n(G, A) = 0` for every $`n > 0`: $`A` is a retract of the
+module $`\operatorname{Ind}_{\bot}^{G} A` induced from the trivial subgroup, whose positive-degree
+homology vanishes by Shapiro's lemma. When $`G` is commutative, so that $`k[G]` is a commutative
+ring, the same vanishing holds for every $`A` that is flat as a $`k[G]`-module. Group homology is
+$`\operatorname{Tor}^{k[G]}_{\bullet}(k, A)`, and $`\operatorname{Tor}` vanishes in positive degrees
+on a flat argument (Brown, _Cohomology of Groups_, III §6).
 
 The flat case is proved by dimension shifting along a projective presentation
-`0 ⟶ K ⟶ P ⟶ A ⟶ 0` in `Rep k G`. The kernel `K` is again flat, and the projective `P` has no
-positive-degree homology, so `Hₙ₊₂(G, A) ≅ Hₙ₊₁(G, K)` and induction reduces everything to degree
-one. There the long exact sequence identifies `H₁(G, A)` with the kernel of `K_G ⟶ P_G`, and this
-map of coinvariants is injective because `K ∩ I P = I K` for the augmentation ideal `I` of `k[G]`
-when `P ⧸ K ≅ A` is flat. These two facts about flat representations,
-`TauCeti.Rep.flat_X₁_of_shortExact` and `TauCeti.Rep.coinvariantsFunctor_map_f_injective_of_flat`,
-are proved in `TauCeti.RepresentationTheory.Rep.Flat`.
+$`0 \longrightarrow K \longrightarrow P \longrightarrow A \longrightarrow 0` in
+$`\operatorname{Rep}(k, G)`. The kernel $`K` is again flat, and the projective $`P` has no
+positive-degree homology, so $`H_{n+2}(G, A) \cong H_{n+1}(G, K)` and induction reduces everything
+to degree one. There the long exact sequence identifies $`H_1(G, A)` with the kernel of
+$`K_G \longrightarrow P_G`, and this map of coinvariants is injective because $`K \cap I P = I K`
+for the augmentation ideal $`I` of $`k[G]` when $`P / K \cong A` is flat. These two facts about flat
+representations, {name}`TauCeti.Rep.flat_X₁_of_shortExact` and
+{name}`TauCeti.Rep.coinvariantsFunctor_map_f_injective_of_flat`, are proved in
+{module}`TauCeti.RepresentationTheory.Rep.Flat`.
 
-Mathlib's flatness `Module.Flat` is only defined over commutative rings, which is why the flat case
-assumes `G` commutative; the projective case holds for every group. Together with
-`TauCeti.groupHomology.isIso_coinfNatTrans_app_of_isZero_groupHomology_res`, the flat case shows
-that coinflation `Hₙ(G, A) ⟶ Hₙ(G ⧸ S, A_S)` is an isomorphism whenever the restriction of `A` to
-a commutative normal subgroup `S` is flat over `k[S]`. This is how a free `ℂ_p[T]`-module of
-compactly supported functions is used in Spiess's vanishing theorem (Charollois–Dasgupta,
-Theorem 5.1).
+Mathlib's flatness {name}`Module.Flat` is only defined over commutative rings, which is why the flat
+case assumes $`G` commutative; the projective case holds for every group. Together with
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupHomology.Coinflation")}`TauCeti.groupHomology.isIso_coinfNatTrans_app_of_isZero_groupHomology_res`,
+the flat case shows that coinflation $`H_n(G, A) \longrightarrow H_n(G / S, A_S)` is an isomorphism
+whenever the restriction of $`A` to a commutative normal subgroup $`S` is flat over $`k[S]`. This is
+how a free $`\mathbb{C}_p[T]`-module of compactly supported functions is used in Spiess's vanishing
+theorem (Charollois–Dasgupta, Theorem 5.1).
 
 ## Main statements
 
-* `TauCeti.groupHomology.isZero_groupHomology_succ_of_projective`: `Hₙ₊₁(G, A) = 0` when `A` is a
-  projective `k[G]`-module.
-* `TauCeti.groupHomology.isZero_groupHomology_succ_of_flat`: `Hₙ₊₁(G, A) = 0` when `G` is
-  commutative and `A` is a flat `k[G]`-module.
+* {forward}`TauCeti.groupHomology.isZero_groupHomology_succ_of_projective`: $`H_{n+1}(G, A) = 0`
+  when $`A` is a projective $`k[G]`-module.
+* {forward}`TauCeti.groupHomology.isZero_groupHomology_succ_of_flat`: $`H_{n+1}(G, A) = 0` when $`G`
+  is commutative and $`A` is a flat $`k[G]`-module.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §§2 and 6.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §§2 and 6.
 * P. Charollois and S. Dasgupta, *Integral Eisenstein cocycles on GLₙ, I: Sczech's cocycle and
   p-adic L-functions of totally real fields*, Cambridge J. Math. 2 (2014), proof of Theorem 5.1.
 -/
@@ -66,8 +72,8 @@ open _root_.groupHomology _root_.Rep
 
 variable {k G : Type u} [CommRing k]
 
-/-- **Projective coefficients have no higher homology.** If a representation `A` of a group `G`
-is a projective `k[G]`-module, then `Hₙ₊₁(G, A) = 0`. -/
+/-- *Projective coefficients have no higher homology.* If a representation {lean}`A` of a group
+{lean}`G` is a projective $`k[G]`-module, then $`H_{n+1}(G, A) = 0`. -/
 theorem isZero_groupHomology_succ_of_projective [Group G] (A : Rep.{u} k G)
     [Module.Projective (MonoidAlgebra k G) A.ρ.asModule] (n : ℕ) :
     IsZero (groupHomology A (n + 1)) := by
@@ -80,8 +86,8 @@ theorem isZero_groupHomology_succ_of_projective [Group G] (A : Rep.{u} k G)
 
 variable [CommGroup G]
 
-/-- **Flat coefficients have no higher homology.** If a representation `A` of a commutative group
-`G` is a flat `k[G]`-module, then `Hₙ₊₁(G, A) = 0`. -/
+/-- *Flat coefficients have no higher homology.* If a representation {lean}`A` of a commutative
+group {lean}`G` is a flat $`k[G]`-module, then $`H_{n+1}(G, A) = 0`. -/
 theorem isZero_groupHomology_succ_of_flat (A : Rep.{u} k G)
     [Module.Flat (MonoidAlgebra k G) A.ρ.asModule] (n : ℕ) :
     IsZero (groupHomology A (n + 1)) := by

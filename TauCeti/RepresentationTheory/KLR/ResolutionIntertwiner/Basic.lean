@@ -9,14 +9,16 @@ public import TauCeti.RepresentationTheory.KLR.DotConjugation
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Intertwiners for the cyclotomic resolution
 
-The elements `resolutionIntertwiner r` are the elements `g_r` of Kang–Kashiwara (4.14).
-On different adjacent colours they are the crossing. On equal colours they are
-`(yᵣ₊₁ - yᵣ) - (yᵣ₊₁ - yᵣ)² ψᵣ`, cut by the sequence idempotent.
-They exchange the adjacent dots without a divided-difference correction, even on equal
-colours. Products therefore transport polynomials by the corresponding permutation.
+The elements {forward}`KLR.resolutionIntertwiner` $`r` are the elements $`g_r` of Kang–Kashiwara
+(4.14). On different adjacent colours they are the crossing. On equal colours they are
+$`(y_{r+1} - y_r) - (y_{r+1} - y_r)^2 \psi_r`, cut by the sequence idempotent. They exchange the
+adjacent dots without a divided-difference correction, even on equal colours. Products therefore
+transport polynomials by the corresponding permutation.
 
 These elements enter the map in the reverse direction between the two presenting modules
 of the cyclotomic induction module. Polynomial transport supplies its compatibility with
@@ -40,7 +42,7 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} {P : Parameters A k} {n : ℕ}
 
 variable (P) in
-/-- The intertwiner `g_r` used in the cyclotomic resolution: the crossing on different
+/-- The intertwiner $`g_r` used in the cyclotomic resolution: the crossing on different
 colours and the dot difference times the reflection on equal colours. -/
 def resolutionIntertwiner (r : Fin (n - 1)) : QuiverHeckeAlgebra P n :=
   psi r * (1 - sameColorIdempotent P r) +

@@ -8,41 +8,50 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Induction.Basic
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Induction
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius reciprocity for the cyclotomic functors on graded classes
 
 Over a field and for homogeneous parameters, graded cyclotomic induction
-`M ↦ R^Λ(β + ν)e(β,ν) ⊗_{R^Λ(β)} M` sends finitely generated graded projectives to finitely
-generated graded projectives, so it acts on graded Grothendieck groups of projectives
-(`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionK0`). For `ν = αᵢ` this is the action
-of the functor `Fᵢ`. No exactness of induction is needed for this.
+$`M \mapsto R^{\Lambda}(\beta + \nu)e(\beta,\nu) \otimes_{R^{\Lambda}(\beta)} M` sends finitely
+generated graded projectives to finitely generated graded projectives, so it acts on graded
+Grothendieck groups of projectives
+({forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionK0`). For $`\nu = \alpha_i` this
+is the action of the functor $`F_i`. No exactness of induction is needed for this.
 
-Pair a class `x` of finite graded projective `R^Λ(β)`-modules with a finite-dimensional graded
-module `N` by `⟨x, N⟩ = ∑_d dim_k Hom(P, N)_d q^d` for `[P] = x`
-(`TauCeti.gradedProjectiveExtEulerTarget`), q-antilinear in `x`. Graded Frobenius reciprocity
-`Hom(Ind P, N) ≅ Hom(P, e(β,ν)N)` gives `⟨Ind x, N⟩ = ⟨x, e(β,ν)N⟩`. With the shift
-`⟨dᵢ(1 - ⟨hᵢ, Λ - β⟩)⟩` in the definition of `Eᵢ`, this becomes the adjunction formula of
-Kang–Kashiwara §6,
+Pair a class $`x` of finite graded projective $`R^{\Lambda}(\beta)`-modules with a
+finite-dimensional graded module $`N` by
+$`\langle x, N\rangle = \sum_d \dim_k \operatorname{Hom}(P, N)_d q^d` for $`[P] = x`
+({name}`TauCeti.gradedProjectiveExtEulerTarget`), q-antilinear in $`x`. Graded Frobenius reciprocity
+$`\operatorname{Hom}(\operatorname{Ind} P, N) \cong \operatorname{Hom}(P, e(\beta,\nu)N)` gives
+$`\langle\operatorname{Ind} x, N\rangle = \langle x, e(\beta,\nu)N\rangle`. With the shift
+$`\langle d_i(1 - \langle h_i, \Lambda - \beta\rangle)\rangle` in the definition of $`E_i`, this
+becomes the adjunction formula of Kang–Kashiwara §6,
 
-`⟨Fᵢ x, N⟩ = qᵢ^(⟨hᵢ, Λ - β⟩ - 1) ⟨x, Eᵢ N⟩`, where `qᵢ = q^(dᵢ)`.
+$`\langle F_i x, N\rangle = q_i^{\langle h_i, \Lambda - \beta\rangle - 1} \langle x, E_i N\rangle`,
+where $`q_i = q^{d_i}`.
 
-When `N` is itself the class of a graded projective (the cyclotomic quotient is
-finite-dimensional), this is the pairing `⟨[P], [P']⟩ = gdim Hom(P, P')` on graded projective
+When $`N` is itself the class of a graded projective (the cyclotomic quotient is
+finite-dimensional), this is the pairing
+$`\langle [P], [P'] \rangle = \operatorname{gdim} \operatorname{Hom}(P, P')` on graded projective
 classes.
 
 ## Main definitions
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionK0`: graded cyclotomic induction on
-  graded Grothendieck groups of finite graded projectives.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionK0`: graded cyclotomic induction
+  on graded Grothendieck groups of finite graded projectives.
 
 ## Main results
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedHomShiftCoordinate_gradedInductionK0` and
-  `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedProjectiveExtEulerTarget_gradedInductionK0`:
-  `⟨Ind x, N⟩ = ⟨x, e(β,ν)N⟩`.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedProjectiveExtEulerTarget_gradedInductionK0_single`
-  (the adjunction formula): `⟨Fᵢ x, N⟩ = qᵢ^(⟨hᵢ, Λ - β⟩ - 1) ⟨x, Eᵢ N⟩`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedHomShiftCoordinate_gradedInductionK0` and
+  {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedProjectiveExtEulerTarget_gradedInductionK0`:
+  $`\langle\operatorname{Ind} x, N\rangle = \langle x, e(\beta,\nu)N\rangle`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedProjectiveExtEulerTarget_gradedInductionK0_single`
+  (the adjunction formula):
+  $`\langle F_i x, N\rangle = q_i^{\langle h_i, \Lambda - \beta\rangle - 1} \langle x, E_i N\rangle`.
 
 ## References
 
@@ -66,9 +75,11 @@ variable {I : Type u₁} {k : Type u₂} [Fintype I] [DecidableEq I] [CommRing k
   {A : SymmetrizableDatum I} (P : Parameters A k) [Fact P.IsHomogeneous] (Λ : I → ℕ)
   (β ν : I →₀ ℕ)
 
-/-- **Graded cyclotomic induction on graded projective classes**, `[M] ↦ [R^Λ(β + ν)e(β,ν) ⊗ M]`,
-from `K₀^gr(proj R^Λ(β))` to `K₀^gr(proj R^Λ(β + ν))`. For `ν = Finsupp.single i 1` it is the
-action of `Fᵢ`. -/
+/-- *Graded cyclotomic induction on graded projective classes*,
+$`[M] \mapsto [R^{\Lambda}(\beta + \nu)e(\beta,\nu) \otimes M]`, from
+$`K_0^{\mathrm{gr}}(\operatorname{proj} R^{\Lambda}(\beta))` to
+$`K_0^{\mathrm{gr}}(\operatorname{proj} R^{\Lambda}(\beta + \nu))`. For
+{forward_lean}`ν = Finsupp.single i 1` it is the action of $`F_i`. -/
 abbrev gradedInductionK0 :
     LaurentK0.{max u₁ u₂} (gradedFiniteProjectiveModulesExactStructure
         (contentGradedPiece P Λ (n := β.degree) β)) →ₗ[LaurentPolynomial ℤ]
@@ -88,8 +99,9 @@ variable {I : Type u₁} {k : Type u₂} [Fintype I] [DecidableEq I] [Field k]
   {A : SymmetrizableDatum I} {P : Parameters A k} [Fact P.IsHomogeneous] {Λ : I → ℕ}
   {β ν : I →₀ ℕ}
 
-/-- **Frobenius reciprocity on graded Hom dimensions** for cyclotomic induction:
-`∑ⱼ dim_k Hom(Ind P, N{j}) qʲ = ∑ⱼ dim_k Hom(P, (e(β,ν)N){j}) qʲ`. -/
+/-- *Frobenius reciprocity on graded Hom dimensions* for cyclotomic induction:
+$`\sum_j \dim_k \operatorname{Hom}(\operatorname{Ind} P, N\{j\}) q^j = \sum_j \dim_k \operatorname{Hom}(P, (e(\beta,\nu)N)\{j\}) q^j`.
+-/
 theorem gradedHomShiftCoordinate_gradedInductionK0
     (N : GradedModuleCat.{max u₁ u₂}
       (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν))) [Module.Finite k N]
@@ -103,9 +115,10 @@ theorem gradedHomShiftCoordinate_gradedInductionK0
       ((IsIdempotentElem.gradedCornerFunctor _ _).obj N))
     ((gradedCornerFunctorCompRestrictScalarsIso P Λ β ν).app N)) x
 
-/-- **Cyclotomic induction is adjoint to restriction on graded classes**: `⟨Ind x, N⟩ =
-⟨x, e(β,ν)N⟩` for the pairing `⟨[P], N⟩ = gdim Hom(P, N)` of graded projective classes with
-finite-dimensional graded modules. -/
+/-- *Cyclotomic induction is adjoint to restriction on graded classes*:
+$`\langle \operatorname{Ind} x, N \rangle = \langle x, e(\beta,\nu)N \rangle` for the pairing
+$`\langle [P], N \rangle = \operatorname{gdim} \operatorname{Hom}(P, N)` of graded projective
+classes with finite-dimensional graded modules. -/
 theorem gradedProjectiveExtEulerTarget_gradedInductionK0
     (N : GradedModuleCat.{max u₁ u₂}
       (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν))) [Module.Finite k N]
@@ -118,9 +131,10 @@ theorem gradedProjectiveExtEulerTarget_gradedInductionK0
 
 variable (i : I)
 
-/-- Frobenius reciprocity for `Fᵢ` and the normalized `Eᵢ` on graded Hom dimensions. The right
-adjoint of `Fᵢ` is the unshifted restriction `e(β,i)`; the normalized `Eᵢ` is its shift by
-`⟨dᵢ(1 - ⟨hᵢ, Λ - β⟩)⟩`, which appears as the factor `q^(dᵢ(1 - ⟨hᵢ, Λ - β⟩))`. -/
+/-- Frobenius reciprocity for $`F_i` and the normalized $`E_i` on graded Hom dimensions. The right
+adjoint of $`F_i` is the unshifted restriction $`e(\beta,i)`; the normalized $`E_i` is its shift by
+$`\langle d_i(1 - \langle h_i, \Lambda - \beta\rangle)\rangle`, which appears as the factor
+$`q^{d_i(1 - \langle h_i, \Lambda - \beta\rangle)}`. -/
 theorem gradedHomShiftCoordinate_gradedInductionK0_single
     (N : GradedModuleCat.{max u₁ u₂} (contentGradedPiece P Λ
       (n := β.degree + (Finsupp.single i 1).degree) (β + Finsupp.single i 1))) [Module.Finite k N]
@@ -137,10 +151,12 @@ theorem gradedHomShiftCoordinate_gradedInductionK0_single
   rw [gradedHomShiftCoordinate_gradedInductionK0, h, ← mul_assoc, ← T_add, add_neg_cancel,
     T_zero, one_mul]
 
-/-- **The adjunction formula for `Fᵢ` and `Eᵢ`** (Kang–Kashiwara §6): for a class `x` of graded
-projective `R^Λ(β)`-modules and a finite-dimensional graded `R^Λ(β + αᵢ)`-module `N`,
-`⟨Fᵢ x, N⟩ = qᵢ^(⟨hᵢ, Λ - β⟩ - 1) ⟨x, Eᵢ N⟩` with `qᵢ = q^(dᵢ)`, for the pairing
-`⟨[P], N⟩ = gdim Hom(P, N)`. -/
+/-- *The adjunction formula for $`F_i` and $`E_i`* (Kang–Kashiwara §6): for a class {lean}`x` of
+graded projective $`R^{\Lambda}(\beta)`-modules and a finite-dimensional graded
+$`R^{\Lambda}(\beta + \alpha_i)`-module {lean}`N`,
+$`\langle F_i x, N\rangle = q_i^{\langle h_i, \Lambda - \beta\rangle - 1} \langle x, E_i N\rangle`
+with $`q_i = q^{d_i}`, for the pairing
+$`\langle [P], N \rangle = \operatorname{gdim} \operatorname{Hom}(P, N)`. -/
 theorem gradedProjectiveExtEulerTarget_gradedInductionK0_single
     (N : GradedModuleCat.{max u₁ u₂} (contentGradedPiece P Λ
       (n := β.degree + (Finsupp.single i 1).degree) (β + Finsupp.single i 1))) [Module.Finite k N]

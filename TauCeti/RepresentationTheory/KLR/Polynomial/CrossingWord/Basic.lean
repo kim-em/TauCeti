@@ -14,6 +14,8 @@ import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Algebra.MvPolynomial.Rename
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Independence of coloured polynomial crossing words
 
@@ -24,17 +26,18 @@ Polynomial coefficients multiplying the inputs are unique as well. Both statemen
 over arbitrary commutative coefficient rings. The factors are the ordered factors of the
 parameter polynomials.
 
-This is the independence step in the quiver Hecke basis theorem. Equal-colour crossings
-contribute minus the polynomial divided difference; distinct-colour crossings contribute a
-regular factor times a variable exchange. Clearing regular variable differences gives a
-triangular expansion in the independent variable renamings. No fraction field is used.
-The local operators and factors are `polynomialCrossing` and `Parameters.crossingFactor`;
-coefficient comparison uses `TauCeti.linearIndependent_renameEquiv`.
+This is the independence step in the quiver Hecke basis theorem. Equal-colour crossings contribute
+minus the polynomial divided difference; distinct-colour crossings contribute a regular factor times
+a variable exchange. Clearing regular variable differences gives a triangular expansion in the
+independent variable renamings. No fraction field is used. The local operators and factors are
+{name (full := TauCeti.KLR.polynomialCrossing)}`polynomialCrossing` and
+{name (full := TauCeti.KLR.Parameters.crossingFactor)}`Parameters.crossingFactor`; coefficient
+comparison uses {name}`TauCeti.linearIndependent_renameEquiv`.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, Propositions 3.7–3.8.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, Propositions 3.7–3.8.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -48,7 +51,7 @@ open _root_.MvPolynomial BraidGroup
 
 variable {I k : Type*} [CommRing k] {n : ℕ}
 
-/-- The polynomial operator of a crossing word on the summand with source colours `c`.
+/-- The polynomial operator of a crossing word on the summand with source colours $`c`.
 The rightmost crossing acts first, so the colours of the first crossing are transported
 by the inverse permutation of the suffix. -/
 def polynomialCrossingWord [DecidableEq I] (F : I → I → MvPolynomial (Fin 2) k) :
@@ -273,7 +276,7 @@ theorem Parameters.linearIndependent_polynomialCrossingWord [LinearOrder I]
 
 /-- Right polynomial coefficients of reduced crossing operators are unique. The input
 polynomial is multiplied before the crossings act, as in the ordered elements
-`ψ_w y^a e(c)` of the quiver Hecke basis. -/
+$`\psi_w y^a e(c)` of the quiver Hecke basis. -/
 theorem Parameters.sum_polynomialCrossingWord_mul_eq_zero_iff [LinearOrder I]
     {A : SymmetrizableDatum I} (P : Parameters A k)
     (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))

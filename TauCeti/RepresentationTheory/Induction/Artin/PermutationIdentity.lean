@@ -11,37 +11,45 @@ public import TauCeti.GroupTheory.GroupAction.Burnside
 public import TauCeti.RepresentationTheory.BaseChange
 public import Mathlib.Data.SetLike.Fintype
 import Mathlib.GroupTheory.QuotientGroup.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artin's identity as an equivalence of permutation representations
 
-For a finite group `G`, put `a_C = C.artinCoeff * |C|`. Artin's identity says that
-`∑ C, a_C * |(G/C)^g| = |G|` for every `g`. Splitting each integer coefficient into its
-positive and negative parts gives two actual finite `G`-sets:
+For a finite group $`G`, put $`a_C = \operatorname{artinCoeff}(C) \cdot |C|`. Artin's identity says
+that $`\sum_C a_C \cdot |(G/C)^g| = |G|` for every $`g`. Splitting each integer coefficient into its
+positive and negative parts gives two actual finite $`G`-sets:
 
-* `ArtinPositiveSet G` has `max a_C 0` copies of `G/C` for each subgroup `C`;
-* `ArtinNegativeSet G` has `|G|` fixed points and `max (-a_C) 0` copies of `G/C`.
+* {forward}`ArtinPositiveSet` of $`G` has $`\max a_C 0` copies of $`G/C` for each subgroup $`C`;
+* {forward}`ArtinNegativeSet` of $`G` has $`|G|` fixed points and $`\max (-a_C) 0` copies of $`G/C`.
 
 These sets have equal fixed-point counts, hence equivalent permutation representations over
 every field of characteristic zero. In particular their integral permutation lattices become
-isomorphic over `ℚ`. This turns the signed character identity into an isomorphism to which
-lattice-reduction arguments can apply, even when the residue characteristic divides `|G|`.
+isomorphic over $`\mathbb{Q}`. This turns the signed character identity into an isomorphism to which
+lattice-reduction arguments can apply, even when the residue characteristic divides $`|G|`.
 Only cyclic subgroups contribute copies, since every other Artin coefficient vanishes.
 
-The fixed-point calculation uses `sum_artinCoeff_mul_card_fixedBy`. The criterion
-`nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq` supplies the representation equivalence,
-and `baseChangeComapEquiv` identifies the rationalizations with those representations.
+The fixed-point calculation uses
+{name (full := TauCeti.sum_artinCoeff_mul_card_fixedBy)}`sum_artinCoeff_mul_card_fixedBy`. The
+criterion
+{name (full := TauCeti.nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq)}`nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq`
+supplies the representation equivalence, and {forward_lean (ns := TauCeti)}`baseChangeComapEquiv`
+identifies the rationalizations with those representations.
 
 The actions use Mathlib's fiberwise actions on sigma types and sums: they leave the subgroup and
-copy index fixed and translate the coset. The fixed points in `ArtinNegativeSet` are represented
-by copies of `G/⊤`, so no extra trivial-action instance is needed. The equivariant equivalences
-`artinPositiveSetEquiv` and `artinNegativeSetEquiv` expose these decompositions while leaving the
-noncomputable action instances opaque.
+copy index fixed and translate the coset. The fixed points in
+{forward (full := TauCeti.ArtinNegativeSet)}`ArtinNegativeSet` are represented by copies of
+$`G/\top`, so no extra trivial-action instance is needed. The equivariant equivalences
+{forward (full := TauCeti.artinPositiveSetEquiv)}`artinPositiveSetEquiv` and
+{forward (full := TauCeti.artinNegativeSetEquiv)}`artinNegativeSetEquiv` expose these decompositions
+while leaving the noncomputable action instances opaque.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §9.2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition, VII.3.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §9.2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition, VII.3.
 -/
 
 public section
@@ -70,7 +78,7 @@ noncomputable instance : MulAction G (ArtinPositiveSet G) := by
   infer_instance
 
 /-- The disjoint union of the negative terms of Artin's permutation identity, together with
-`|G|` fixed points. The fixed points are copies of the singleton coset space `G/⊤`. -/
+$`|G|` fixed points. The fixed points are copies of the singleton coset space $`G/\top`. -/
 def ArtinNegativeSet :=
   (Σ _ : Fin (Nat.card G), G ⧸ (⊤ : Subgroup G)) ⊕
     (Σ C : Subgroup G, Σ _ : Fin (-(C.artinCoeff * (Nat.card C : ℤ))).toNat, G ⧸ C)
@@ -85,13 +93,13 @@ noncomputable instance : MulAction G (ArtinNegativeSet G) := by
   infer_instance
 
 /-- The positive Artin set as its defining sigma type. This equivalence exposes the decomposition
-without exposing the noncomputable action instance on `ArtinPositiveSet`. -/
+without exposing the noncomputable action instance on {name}`ArtinPositiveSet`. -/
 noncomputable def artinPositiveSetEquiv :
     ArtinPositiveSet G ≃
       Σ C : Subgroup G, Σ _ : Fin (C.artinCoeff * (Nat.card C : ℤ)).toNat, G ⧸ C :=
   Equiv.refl _
 
-/-- `TauCeti.artinPositiveSetEquiv` is equivariant for the fiberwise action. -/
+/-- {name}`TauCeti.artinPositiveSetEquiv` is equivariant for the fiberwise action. -/
 theorem artinPositiveSetEquiv_smul (g : G) (x : ArtinPositiveSet G) :
     artinPositiveSetEquiv G (g • x) = g • artinPositiveSetEquiv G x := by
   rfl
@@ -105,7 +113,7 @@ noncomputable def artinNegativeSetEquiv :
           Σ _ : Fin (-(C.artinCoeff * (Nat.card C : ℤ))).toNat, G ⧸ C) :=
   Equiv.refl _
 
-/-- `TauCeti.artinNegativeSetEquiv` is equivariant for the fiberwise action. -/
+/-- {name}`TauCeti.artinNegativeSetEquiv` is equivariant for the fiberwise action. -/
 theorem artinNegativeSetEquiv_smul (g : G) (x : ArtinNegativeSet G) :
     artinNegativeSetEquiv G (g • x) = g • artinNegativeSetEquiv G x := by
   rfl
@@ -132,7 +140,7 @@ theorem ncard_fixedBy_artinPositiveSet (g : G) :
         (C.artinCoeff * (Nat.card C : ℤ)).toNat * (fixedBy (G ⧸ C) g).ncard := by
   simpa only [Nat.card_coe_set_eq] using card_fixedBy_artinPositiveSet g
 
-/-- The fixed-point count of the negative Artin set includes the `|G|` fixed points. -/
+/-- The fixed-point count of the negative Artin set includes the $`|G|` fixed points. -/
 theorem card_fixedBy_artinNegativeSet (g : G) :
     Nat.card (fixedBy (ArtinNegativeSet G) g) = Nat.card G +
       ∑ᶠ C : Subgroup G,
@@ -182,8 +190,8 @@ theorem card_fixedBy_artinPositiveSet_eq_card_fixedBy_artinNegativeSet (g : G) :
 variable (G)
 
 /-- Artin's signed permutation identity is an equivalence of actual representations over any
-characteristic-zero field. In particular, at `k = ℚ` it gives the rational isomorphism needed to
-compare the reductions of the two integral permutation lattices. -/
+characteristic-zero field. In particular, at $`k = \mathbb{Q}` it gives the rational isomorphism
+needed to compare the reductions of the two integral permutation lattices. -/
 theorem nonempty_equiv_artinPermutationRepresentations (k : Type v) [Field k] [CharZero k] :
     Nonempty ((Representation.ofMulAction k G (ArtinPositiveSet G)).Equiv
       (Representation.ofMulAction k G (ArtinNegativeSet G))) :=

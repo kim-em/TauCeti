@@ -7,25 +7,28 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Reconstruction.Basic
 public import TauCeti.RepresentationTheory.FDRep.Balanced.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering multiplicities from Clifford reconstruction
 
-For a simple normal-subgroup representation `A`, the map sending `m` to the
-intertwiner `x ↦ m ⊗ x` identifies a multiplicity module with the intertwiner
+For a simple normal-subgroup representation $`A`, the map sending $`m` to the
+intertwiner $`x \mapsto m \otimes x` identifies a multiplicity module with the intertwiner
 space of its reconstructed representation. The tensor is balanced over the full
 endomorphism division algebra, not just the ground field. Multiplicity modules
 and inertia quotients may be infinite.
 
 The reconstructed action restricted to the normal subgroup acts only on the
-representation factor. `FDRep.cliffordReconstructionUnitEquiv` specializes the
-general `FDRep.balancedTensorUnitEquiv` using the existing normal-subgroup action
+representation factor. {forward}`FDRep.cliffordReconstructionUnitEquiv` specializes the
+general {name}`FDRep.balancedTensorUnitEquiv` using the existing normal-subgroup action
 formula. It is the ground-field-linear unit comparison needed to invert
 reconstruction.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public noncomputable section

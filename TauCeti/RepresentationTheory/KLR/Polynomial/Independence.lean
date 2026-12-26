@@ -11,31 +11,34 @@ public import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 import Mathlib.Algebra.Algebra.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Independence of polynomial–crossing normal forms
 
-The operator `polynomialCrossingWordTerm F ω c p` selects the polynomial summand with
-source colours `c`, multiplies by `p`, applies the crossings of `ω`, and places the result
-in the summand with colours `c ∘ (wordProd ω)⁻¹`. Thus it is the operator of a normal form
-`ψ_ω p(y) e(c)`, with the polynomial on the right of the crossings.
+The operator $`\operatorname{polynomialCrossingWordTerm}(F, \omega, c, p)` selects the polynomial
+summand with source colours $`c`, multiplies by $`p`, applies the crossings of $`\omega`, and places
+the result in the summand with colours $`c \circ (\operatorname{wordProd}(\omega))^{-1}`. Thus it is
+the operator of a normal form $`\psi_{\omega} p(y) e(c)`, with the polynomial on the right of the
+crossings.
 
-For the ordered factors `Parameters.crossingFactor` of a parameter family, these operators,
-with one reduced word for each permutation and monomials for `p`,
-are linearly independent over any commutative coefficient ring.
-The reduced words may be chosen separately for each source sequence. This is the operator
-independence needed to turn reduced-crossing spanning into the quiver Hecke basis theorem.
-The statement concerns the explicit operators; identifying them with the action of the
-presented algebra is separate.
+For the ordered factors
+{name (full := TauCeti.KLR.Parameters.crossingFactor)}`Parameters.crossingFactor` of a parameter
+family, these operators, with one reduced word for each permutation and monomials for $`p`, are
+linearly independent over any commutative coefficient ring. The reduced words may be chosen
+separately for each source sequence. This is the operator independence needed to turn
+reduced-crossing spanning into the quiver Hecke basis theorem. The statement concerns the explicit
+operators; identifying them with the action of the presented algebra is separate.
 
 The proof uses uniqueness of right polynomial coefficients from
-`Parameters.sum_polynomialCrossingWord_mul_eq_zero_iff`. Testing on a single source
-summand separates the colours, and summing the output components recovers that uniqueness
-statement. No division or nonzero-ring hypothesis is used.
+{name (full := TauCeti.KLR.Parameters.sum_polynomialCrossingWord_mul_eq_zero_iff)}`Parameters.sum_polynomialCrossingWord_mul_eq_zero_iff`.
+Testing on a single source summand separates the colours, and summing the output components recovers
+that uniqueness statement. No division or nonzero-ring hypothesis is used.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, Propositions 3.7–3.8.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, Propositions 3.7–3.8.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 

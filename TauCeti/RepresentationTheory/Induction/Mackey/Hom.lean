@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Induction.Mackey.Decomposition
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
 public import TauCeti.RepresentationTheory.Rep.DirectSum.Basic
 
+set_option doc.verso true
+
 /-!
 # The Mackey decomposition of intertwining spaces
 
@@ -19,14 +21,15 @@ without semisimplicity or a restriction on the characteristic. For finite-dimens
 representations over a field it gives an equality of natural-number dimensions, rather than
 an equality of their casts into the field.
 
-The direction of Hom matters: `Hom(Ind A, Ind B)` corresponds to `Hom(Res A, Res ({}^s B))`
-over `H ∩ sKs⁻¹`. In modular characteristic reversing both Hom spaces requires additional
+The direction of Hom matters: $`\operatorname{Hom}(\operatorname{Ind} A, \operatorname{Ind} B)`
+corresponds to $`\operatorname{Hom}(\operatorname{Res} A, \operatorname{Res}({}^s B))` over
+$`H \cap sKs^{-1}`. In modular characteristic reversing both Hom spaces requires additional
 hypotheses, whereas the equivalence here does not.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.3–7.4.
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory*, Vol. I, §10.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.3–7.4.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory_, Vol. I, §10.
 -/
 
 public section
@@ -108,7 +111,7 @@ noncomputable def indHomMackeyLinearEquiv (A : FDRep k H) (B : FDRep k K) :
       (Subgroup.resFDRep ((mackeySubgroup D.out K H).subgroupOf H) A)
       ((Action.res (FGModuleCat k) (mackeyToH D.out K H)).obj B)
 
-/-- Each finite-dimensional component is the corresponding `Rep` component, transported
+/-- Each finite-dimensional component is the corresponding {name}`Rep` component, transported
 through the forgetful Hom equivalence and the induced-model comparison isomorphisms. -/
 @[simp]
 theorem indHomMackeyLinearEquiv_apply (A : FDRep k H) (B : FDRep k K)

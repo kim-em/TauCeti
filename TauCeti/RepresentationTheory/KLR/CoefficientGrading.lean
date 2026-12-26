@@ -10,43 +10,49 @@ public import TauCeti.Algebra.DirectSum.Laurent
 public import TauCeti.RepresentationTheory.KLR.BaseChange
 public import TauCeti.RepresentationTheory.KLR.Grading
 public import TauCeti.RepresentationTheory.KLR.Rescale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading quiver Hecke algebras over a graded coefficient ring
 
-Let the coefficient ring `B` be graded by `𝓑 : ℤ → σ`. The parameters are *homogeneous over*
-`𝓑` (`TauCeti.KLR.Parameters.IsHomogeneousOver`) when every leading unit `tᵢⱼ` has degree `0`
-and the coefficient `sᵢⱼ^(pq)` of `u^p v^q` in `Qᵢⱼ` has degree `2(dᵢ(-aᵢⱼ) - p dᵢ - q dⱼ)`.
-Then every defining relation is homogeneous for the total degree: a dot on a strand of colour
-`i` has degree `2dᵢ`, a crossing of colours `i`, `j` has degree `-(αᵢ, αⱼ)`, and a scalar of
-`𝓑 a` has degree `a`. When `B` sits in degree `0`, the condition says that the parameters are
-homogeneous (`TauCeti.KLR.Parameters.isHomogeneousOver_iff_isHomogeneous`), and the pieces are
-those of `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`
-(`TauCeti.KLR.QuiverHeckeAlgebra.toAddSubgroup_gradedPiece`). A graded base allows lower terms
-of `Qᵢⱼ` of smaller weight, as for the universal ring of filtered parameters graded by the
+Let the coefficient ring $`B` be graded by $`\mathcal{B} : \mathbb{Z} \to \sigma`. The parameters
+are _homogeneous over_ $`\mathcal{B}` ({name}`TauCeti.KLR.Parameters.IsHomogeneousOver`) when every
+leading unit $`t_{ij}` has degree $`0` and the coefficient $`s_{ij}^{pq}` of $`u^p v^q` in $`Q_{ij}`
+has degree $`2(d_i(-a_{ij}) - p d_i - q d_j)`. Then every defining relation is homogeneous for the
+total degree: a dot on a strand of colour $`i` has degree $`2d_i`, a crossing of colours $`i`, $`j`
+has degree $`-(\alpha_i, \alpha_j)`, and a scalar of $`\mathcal{B} a` has degree $`a`. When $`B`
+sits in degree $`0`, the condition says that the parameters are homogeneous
+({name}`TauCeti.KLR.Parameters.isHomogeneousOver_iff_isHomogeneous`), and the pieces are those of
+{name}`TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`
+({forward}`TauCeti.KLR.QuiverHeckeAlgebra.toAddSubgroup_gradedPiece`). A graded base allows lower
+terms of $`Q_{ij}` of smaller weight, as for the universal ring of filtered parameters graded by the
 missing degrees of its lower coefficients (Kang–Kashiwara (3.1)).
 
-The piece `totalGradedPiece P 𝓑 n d` is the additive span of the elements `b • w` with `b`
-homogeneous in `B` and `w` a word in coloured generators, of total degree `d`. Over homogeneous
-parameters these pieces form a `GradedRing` (`isInternal_totalGradedPiece`), in which `B`
-acts by a graded action: `𝓑 a` maps the piece of degree `d` into that of degree `a + d`.
+The piece $`\operatorname{totalGradedPiece}(P, \mathcal{B}, n, d)` is the additive span of the
+elements $`b \cdot w` with $`b` homogeneous in $`B` and $`w` a word in coloured generators, of total
+degree $`d`. Over homogeneous parameters these pieces form a {name}`GradedRing`
+({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.isInternal_totalGradedPiece)}`isInternal_totalGradedPiece`),
+in which $`B` acts by a graded action: $`\mathcal{B} a` maps the piece of degree $`d` into that of
+degree $`a + d`.
 
-The decomposition is detected by a coaction rather than by checking the relations again. Over
-the Laurent polynomial ring `B[T, T⁻¹]`, the homogeneous coaction `b ↦ ∑ₐ bₐ Tᵃ` of `B`
-changes the parameters into the rescaling of the constant ones by the dot scales `T^(2dᵢ)` and
-the crossing scales `T^(dᵢ(-aᵢⱼ))`. Composing coefficient change with the rescaling isomorphism
-(`TauCeti.KLR.QuiverHeckeAlgebra.rescaleAlgHom`) gives a ring homomorphism
-`degreeCoaction : R_B(P) → R_(B[T,T⁻¹])(P)` that multiplies an element of degree `d` by `Tᵈ`.
-By base change (`TauCeti.KLR.QuiverHeckeAlgebra.baseChangeAlgEquiv`) its target is
-`B[T, T⁻¹] ⊗_B R_B(P)`, free over `R_B(P)` on the powers of `T`, so the components of distinct
-degrees are independent.
+The decomposition is detected by a coaction rather than by checking the relations again. Over the
+Laurent polynomial ring $`B[T, T^{-1}]`, the homogeneous coaction $`b \mapsto \sum_a b_a T^a` of
+$`B` changes the parameters into the rescaling of the constant ones by the dot scales $`T^{2d_i}`
+and the crossing scales $`T^{d_i(-a_{ij})}`. Composing coefficient change with the rescaling
+isomorphism ({name}`TauCeti.KLR.QuiverHeckeAlgebra.rescaleAlgHom`) gives a ring homomorphism
+$`\operatorname{degreeCoaction} : R_B(P) \to R_{B[T,T^{-1}]}(P)` that multiplies an element of
+degree $`d` by $`T^d`. By base change ({name}`TauCeti.KLR.QuiverHeckeAlgebra.baseChangeAlgEquiv`)
+its target is $`B[T, T^{-1}] \otimes_B R_B(P)`, free over $`R_B(P)` on the powers of $`T`, so the
+components of distinct degrees are independent.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §3, (3.1), for quiver Hecke algebras over a graded
   commutative base ring.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the degrees of the
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the degrees of the
   generators.
 -/
 
@@ -64,12 +70,12 @@ variable {I : Type*} {A : SymmetrizableDatum I} {B σ : Type*} [CommRing B] [Set
 namespace Parameters
 
 variable (A B) in
-/-- The dot scales `T^(2dᵢ)` of the degree coaction. -/
+/-- The dot scales $`T^{2d_i}` of the degree coaction. -/
 def degreeDotScale (i : I) : (B[T;T⁻¹])ˣ :=
   unitOfInvertible (T (2 * A.symmetrizer i : ℤ))
 
 variable (A B) in
-/-- The distinct-colour crossing scales `T^(dᵢ(-aᵢⱼ))` of the degree coaction. -/
+/-- The distinct-colour crossing scales $`T^{d_i(-a_{ij})}` of the degree coaction. -/
 def degreeCrossingScale (i j : I) (_ : i ≠ j) : (B[T;T⁻¹])ˣ :=
   unitOfInvertible (T (A.symmetrizer i * edgeDegree A i j : ℕ))
 
@@ -89,9 +95,10 @@ theorem val_degreeCrossingScale (i j : I) (h : i ≠ j) :
 
 variable {P : Parameters A B} {𝓑 : ℤ → σ} [AddSubmonoidClass σ B] [GradedRing 𝓑]
 
-/-- **The degree coaction rescales the parameters.** Applying the homogeneous coaction
-`b ↦ ∑ₐ bₐ Tᵃ` of `B` to parameters homogeneous over `𝓑` gives the rescaling of the constant
-parameters over `B[T, T⁻¹]` by the dot scales `T^(2dᵢ)` and the crossing scales `T^(dᵢ(-aᵢⱼ))`. -/
+/-- *The degree coaction rescales the parameters.* Applying the homogeneous coaction
+$`b \mapsto \sum_a b_a T^a` of {lean}`B` to parameters homogeneous over {lean}`𝓑` gives the
+rescaling of the constant parameters over $`B[T, T^{-1}]` by the dot scales $`T^{2d_i}` and the
+crossing scales $`T^{d_i(-a_{ij})}`. -/
 theorem IsHomogeneousOver.rescale_map_algebraMap_eq_map (hP : P.IsHomogeneousOver 𝓑) :
     (P.map (algebraMap B B[T;T⁻¹])).rescale (degreeDotScale A B) (degreeCrossingScale A B) =
       P.map (decomposeLaurentRingHom 𝓑) := by
@@ -121,10 +128,10 @@ variable [Fintype I] [DecidableEq I] {P : Parameters A B} {𝓑 : ℤ → σ} {n
 section Pieces
 
 variable (P 𝓑 n) in
-/-- The piece of total degree `d`: the additive span of the products `b • w` of a homogeneous
-coefficient `b ∈ 𝓑 a` with a word `w` in coloured generators of degree `d - a`. For parameters
-homogeneous over `𝓑` these pieces grade the quiver Hecke algebra
-(`TauCeti.KLR.QuiverHeckeAlgebra.isInternal_totalGradedPiece`). -/
+/-- The piece of total degree {lean}`d`: the additive span of the products $`b \cdot w` of a
+homogeneous coefficient $`b \in \mathcal{B} a` with a word $`w` in coloured generators of degree
+$`d - a`. For parameters homogeneous over {lean}`𝓑` these pieces grade the quiver Hecke algebra
+({forward}`TauCeti.KLR.QuiverHeckeAlgebra.isInternal_totalGradedPiece`). -/
 def totalGradedPiece (d : ℤ) : AddSubgroup (QuiverHeckeAlgebra P n) :=
   AddSubgroup.closure {x | ∃ a, ∃ b ∈ 𝓑 a, ∃ l : List (Generator I n × (Fin n → I)),
     a + (l.map (generatorDegree A n)).sum = d ∧ b • (l.map (coloredGenerator P)).prod = x}
@@ -155,7 +162,7 @@ theorem smul_prod_mem_totalGradedPiece {a d : ℤ} {b : B} (hb : b ∈ 𝓑 a)
     b • (l.map (coloredGenerator P)).prod ∈ totalGradedPiece P 𝓑 n d :=
   AddSubgroup.subset_closure ⟨a, b, hb, l, hl, rfl⟩
 
-/-- Multiplication by a coefficient of degree `a` raises the total degree by `a`. -/
+/-- Multiplication by a coefficient of degree {lean}`a` raises the total degree by {lean}`a`. -/
 theorem smul_mem_totalGradedPiece [SetLike.GradedMul 𝓑] {a d : ℤ} {b : B} (hb : b ∈ 𝓑 a)
     {x : QuiverHeckeAlgebra P n} (hx : x ∈ totalGradedPiece P 𝓑 n d) :
     b • x ∈ totalGradedPiece P 𝓑 n (a + d) := by
@@ -173,7 +180,7 @@ theorem smul_mem_totalGradedPiece [SetLike.GradedMul 𝓑] {a d : ℤ} {b : B} (
 instance [SetLike.GradedMul 𝓑] : SetLike.GradedSMul 𝓑 (totalGradedPiece P 𝓑 n) :=
   ⟨fun _ _ _ _ hb hx => smul_mem_totalGradedPiece hb hx⟩
 
-/-- The total-degree pieces are closed under multiplication and contain `1` in degree `0`. -/
+/-- The total-degree pieces are closed under multiplication and contain $`1` in degree $`0`. -/
 instance [SetLike.GradedMonoid 𝓑] : SetLike.GradedMonoid (totalGradedPiece P 𝓑 n) where
   one_mem := by
     simpa using smul_prod_mem_totalGradedPiece (P := P) (n := n) (SetLike.one_mem_graded 𝓑)
@@ -196,15 +203,15 @@ instance [SetLike.GradedMonoid 𝓑] : SetLike.GradedMonoid (totalGradedPiece P 
     | add x z _ _ hx hz => simpa only [add_mul] using add_mem hx hz
     | neg x _ hx => simpa only [neg_mul] using neg_mem hx
 
-/-- A coefficient of degree `a` lies in the piece of degree `a`. -/
+/-- A coefficient of degree {lean}`a` lies in the piece of degree {lean}`a`. -/
 theorem algebraMap_mem_totalGradedPiece {a : ℤ} {b : B} (hb : b ∈ 𝓑 a) :
     algebraMap B (QuiverHeckeAlgebra P n) b ∈ totalGradedPiece P 𝓑 n a := by
   simpa [Algebra.algebraMap_eq_smul_one] using
     smul_prod_mem_totalGradedPiece (P := P) (n := n) hb (l := []) (by simp)
 
 variable (P 𝓑 n) in
-/-- Over a coefficient ring concentrated in degree `0`, the total-degree pieces are the
-homogeneous pieces `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`. -/
+/-- Over a coefficient ring concentrated in degree $`0`, the total-degree pieces are the
+homogeneous pieces {name}`TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`. -/
 theorem toAddSubgroup_gradedPiece (h𝓑 : ∀ a (b : B), b ∈ 𝓑 a ↔ a = 0 ∨ b = 0) (d : ℤ) :
     (gradedPiece P n d).toAddSubgroup = totalGradedPiece P 𝓑 n d := by
   refine le_antisymm (fun x hx => ?_) ((AddSubgroup.closure_le _).mpr ?_)
@@ -229,23 +236,23 @@ theorem coloredGenerator_mem_totalGradedPiece (s : Generator I n × (Fin n → I
   simpa using smul_prod_mem_totalGradedPiece (P := P) (n := n) (SetLike.one_mem_graded 𝓑)
     (l := [s]) (by simp)
 
-/-- Sequence idempotents have total degree `0`. -/
+/-- Sequence idempotents have total degree $`0`. -/
 theorem e_mem_totalGradedPiece (i : Fin n → I) : e (P := P) i ∈ totalGradedPiece P 𝓑 n 0 := by
   simpa using coloredGenerator_mem_totalGradedPiece (P := P) (𝓑 := 𝓑) (.idempotent i, i)
 
-/-- The dot `y_r e(i)` has total degree `2d_(iᵣ)`. -/
+/-- The dot $`y_r e(i)` has total degree $`2d_{i_r}`. -/
 theorem y_mul_e_mem_totalGradedPiece (r : Fin n) (i : Fin n → I) :
     y (P := P) r * e i ∈ totalGradedPiece P 𝓑 n (2 * A.symmetrizer (i r)) := by
   simpa using coloredGenerator_mem_totalGradedPiece (P := P) (𝓑 := 𝓑) (.dot r, i)
 
-/-- The crossing `ψ_r e(i)` has total degree `-(α_(iᵣ), α_(iᵣ₊₁))`. -/
+/-- The crossing $`\psi_r e(i)` has total degree $`-(\alpha_{i_r}, \alpha_{i_{r+1}})`. -/
 theorem psi_mul_e_mem_totalGradedPiece (r : Fin (n - 1)) (i : Fin n → I) :
     psi (P := P) r * e i ∈
       totalGradedPiece P 𝓑 n (A.crossingDegree (i ⟨r, by omega⟩) (i ⟨r + 1, by omega⟩)) := by
   simpa using coloredGenerator_mem_totalGradedPiece (P := P) (𝓑 := 𝓑) (.crossing r, i)
 
-/-- A power of a coloured dot has total degree `m • 2d_(iᵣ)`, including exponent zero, where it
-is the sequence idempotent. -/
+/-- A power of a coloured dot has total degree $`m \cdot 2d_{i_r}`, including exponent zero, where
+it is the sequence idempotent. -/
 theorem y_pow_mul_e_mem_totalGradedPiece (r : Fin n) (i : Fin n → I) (m : ℕ) :
     y (P := P) r ^ m * e i ∈ totalGradedPiece P 𝓑 n (m • (2 * A.symmetrizer (i r) : ℤ)) := by
   cases m with
@@ -312,10 +319,10 @@ section Coaction
 variable [AddSubmonoidClass σ B] [GradedRing 𝓑]
 
 variable (n) in
-/-- The **degree coaction** `R_B(P) → R_(B[T,T⁻¹])(P)`: coefficient change along the homogeneous
-coaction `b ↦ ∑ₐ bₐ Tᵃ` of `B`, followed by the rescaling isomorphism with dot scales `T^(2dᵢ)`
-and crossing scales `T^(dᵢ(-aᵢⱼ))`. It multiplies every element of total degree `d` by `Tᵈ`
-(`TauCeti.KLR.QuiverHeckeAlgebra.degreeCoaction_of_mem`). -/
+/-- The *degree coaction* $`R_B(P) \to R_{B[T,T^{-1}]}(P)`: coefficient change along the homogeneous
+coaction $`b \mapsto \sum_a b_a T^a` of {lean}`B`, followed by the rescaling isomorphism with dot
+scales $`T^{2d_i}` and crossing scales $`T^{d_i(-a_{ij})}`. It multiplies every element of total
+degree $`d` by $`T^d` ({forward}`TauCeti.KLR.QuiverHeckeAlgebra.degreeCoaction_of_mem`). -/
 def degreeCoaction (hP : P.IsHomogeneousOver 𝓑) :
     QuiverHeckeAlgebra P n →+* QuiverHeckeAlgebra (P.map (algebraMap B B[T;T⁻¹])) n :=
   (rescaleAlgHom (degreeDotScale A B) (degreeCrossingScale A B)
@@ -323,13 +330,13 @@ def degreeCoaction (hP : P.IsHomogeneousOver 𝓑) :
 
 variable (hP : P.IsHomogeneousOver 𝓑)
 
-/-- The degree coaction on scalars is the homogeneous coaction of `B`. -/
+/-- The degree coaction on scalars is the homogeneous coaction of {lean}`B`. -/
 @[simp]
 theorem degreeCoaction_algebraMap (b : B) :
     degreeCoaction n hP (algebraMap B _ b) = algebraMap _ _ (decomposeLaurent 𝓑 b) := by
   simp [degreeCoaction]
 
-/-- The degree coaction multiplies a coloured generator by the power of `T` given by its
+/-- The degree coaction multiplies a coloured generator by the power of {name}`T` given by its
 degree. -/
 theorem degreeCoaction_coloredGenerator (s : Generator I n × (Fin n → I)) :
     degreeCoaction n hP (coloredGenerator P s) =
@@ -357,7 +364,7 @@ theorem degreeCoaction_coloredGenerator (s : Generator I n × (Fin n → I)) :
         crossingDegree_eq_symmetrizer_mul_edgeDegree A h]
 
 /-- The degree coaction multiplies a homogeneous coefficient times a word in coloured
-generators by the power of `T` given by its total degree. -/
+generators by the power of {name}`T` given by its total degree. -/
 theorem degreeCoaction_smul_prod {a : ℤ} {b : B} (hb : b ∈ 𝓑 a)
     (l : List (Generator I n × (Fin n → I))) :
     degreeCoaction n hP (b • (l.map (coloredGenerator P)).prod) =
@@ -377,8 +384,8 @@ theorem degreeCoaction_smul_prod {a : ℤ} {b : B} (hb : b ∈ 𝓑 a)
   congr 1
   ring
 
-/-- **The degree coaction detects the total degree.** On the piece of total degree `d`, the
-degree coaction is multiplication by `Tᵈ` after coefficient extension. -/
+/-- *The degree coaction detects the total degree.* On the piece of total degree {lean}`d`, the
+degree coaction is multiplication by $`T^d` after coefficient extension. -/
 theorem degreeCoaction_of_mem {d : ℤ} {x : QuiverHeckeAlgebra P n}
     (hx : x ∈ totalGradedPiece P 𝓑 n d) :
     degreeCoaction n hP x = (T d : B[T;T⁻¹]) • map (algebraMap B B[T;T⁻¹]) rfl x := by
@@ -399,8 +406,8 @@ section Decomposition
 variable [AddSubmonoidClass σ B] [GradedRing 𝓑]
 
 omit [AddSubmonoidClass σ B] [GradedRing 𝓑] in
-/-- After extension to `B[T, T⁻¹]`, elements multiplied by distinct powers of `T` are
-independent: `B[T, T⁻¹] ⊗_B R_B(P)` is free over `R_B(P)` on the powers of `T`. -/
+/-- After extension to $`B[T, T^{-1}]`, elements multiplied by distinct powers of {name}`T` are
+independent: $`B[T, T^{-1}] \otimes_B R_B(P)` is free over $`R_B(P)` on the powers of {name}`T`. -/
 private theorem eq_zero_of_sum_T_smul_eq_zero (F : ℤ →₀ QuiverHeckeAlgebra P n)
     (hF : (F.sum fun d x => (T d : B[T;T⁻¹]) • map (algebraMap B B[T;T⁻¹]) rfl x) = 0) :
     F = 0 := by
@@ -434,8 +441,8 @@ private theorem coeRingHom_totalGradedPiece_surjective :
   | mul x y _ _ hx hy => exact mul_mem hx hy
 
 /-- The degree coaction determines the homogeneous components: if it maps the sum of a family of
-homogeneous elements to `∑_d Tᵈ G_d` after coefficient extension, then each component is
-`G_d`. -/
+homogeneous elements to $`\sum_d T^d G_d` after coefficient extension, then each component is
+$`G_d`. -/
 private theorem coe_apply_eq_of_degreeCoaction_eq (hP : P.IsHomogeneousOver 𝓑)
     (f : DirectSum ℤ fun d => totalGradedPiece P 𝓑 n d) (G : ℤ →₀ QuiverHeckeAlgebra P n)
     (hG : degreeCoaction n hP (DirectSum.coeAddMonoidHom _ f) =
@@ -457,8 +464,8 @@ private theorem coe_apply_eq_of_degreeCoaction_eq (hP : P.IsHomogeneousOver 𝓑
   simpa [F] using congrArg (· c) (sub_eq_zero.mp h0)
 
 variable (P 𝓑 n) in
-/-- **Quiver Hecke algebras over a graded coefficient ring are graded.** For parameters
-homogeneous over the grading `𝓑` of `B`, the total-degree pieces form an internal direct sum. -/
+/-- *Quiver Hecke algebras over a graded coefficient ring are graded.* For parameters homogeneous
+over the grading {lean}`𝓑` of {lean}`B`, the total-degree pieces form an internal direct sum. -/
 theorem isInternal_totalGradedPiece (hP : P.IsHomogeneousOver 𝓑) :
     DirectSum.IsInternal (totalGradedPiece P 𝓑 n) := by
   have hcoe : (DirectSum.coeRingHom (totalGradedPiece P 𝓑 n) : _ →+ _) =
@@ -472,14 +479,14 @@ theorem isInternal_totalGradedPiece (hP : P.IsHomogeneousOver 𝓑) :
   · rw [← hcoe]
     exact coeRingHom_totalGradedPiece_surjective
 
-/-- For parameters homogeneous over `𝓑`, the total-degree pieces grade the quiver Hecke
+/-- For parameters homogeneous over {lean}`𝓑`, the total-degree pieces grade the quiver Hecke
 algebra. -/
 instance instGradedRingTotalGradedPiece [Fact (P.IsHomogeneousOver 𝓑)] :
     GradedRing (totalGradedPiece P 𝓑 n) where
   __ := (isInternal_totalGradedPiece P 𝓑 n Fact.out).chooseDecomposition
 
-/-- **Membership in a total-degree piece is detected by the degree coaction.** An element has
-total degree `d` exactly when the degree coaction multiplies it by `Tᵈ`. -/
+/-- *Membership in a total-degree piece is detected by the degree coaction.* An element has
+total degree {lean}`d` exactly when the degree coaction multiplies it by $`T^d`. -/
 theorem mem_totalGradedPiece_iff (hP : P.IsHomogeneousOver 𝓑) {d : ℤ}
     {x : QuiverHeckeAlgebra P n} :
     x ∈ totalGradedPiece P 𝓑 n d ↔

@@ -7,41 +7,51 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Artin.HigmanProjective
 public import TauCeti.RepresentationTheory.NormSplit.Higman
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplicative functions that are trivial on modules projective over `𝔽_ℓ[Δ]`
+# Multiplicative functions that are trivial on modules projective over
+$`\mathbb{F}_{\mathcal{l}}[\Delta]`
 
-Let `Δ` be a finite group, `z` a central element of `Δ`, `ℓ` a prime and `R` a ring, and consider
-the finite `R[Δ]`-modules killed by `ℓ` on which `z` fixes no nonzero vector. An `R[Δ]`-module `P`
-killed by `ℓ` is a module over `𝔽_ℓ[Δ]`, `𝔽_ℓ = ZMod ℓ`, through the action of `Δ` alone, and `P`
-is *projective over `𝔽_ℓ[Δ]`* if this module is projective. This forgets the action of `R`.
+Let $`\Delta` be a finite group, $`z` a central element of $`\Delta`, $`\mathcal{l}` a prime and
+$`R` a ring, and consider the finite $`R[\Delta]`-modules killed by $`\mathcal{l}` on which $`z`
+fixes no nonzero vector. An $`R[\Delta]`-module $`P` killed by $`\mathcal{l}` is a module over
+$`\mathbb{F}_{\mathcal{l}}[\Delta]`, $`\mathbb{F}_{\mathcal{l}} = \operatorname{ZMod}(\mathcal{l})`,
+through the action of $`\Delta` alone, and $`P` is _projective over
+$`\mathbb{F}_{\mathcal{l}}[\Delta]`_ if this module is projective. This forgets the action of $`R`.
 
-`TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman` proves that a function `φ` on these
-modules with values in `ℚ≥0`, multiplicative in short exact sequences, is identically `1` once it is
-`1` on the modules that satisfy Higman's criterion. This file states the same conclusion under the
-hypothesis that `φ` is `1` on the modules that are projective over `𝔽_ℓ[Δ]`. A module that
-satisfies Higman's criterion is projective over `𝔽_ℓ[Δ]`
-(`TauCeti.isHigmanProjective_iff_moduleProjective_of_smul_eq`), so the hypothesis here implies the
-one there.
+{name}`TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman` proves that a function $`\varphi` on
+these modules with values in $`\mathbb{Q}\ge0`, multiplicative in short exact sequences, is
+identically $`1` once it is $`1` on the modules that satisfy Higman's criterion. This file states
+the same conclusion under the hypothesis that $`\varphi` is $`1` on the modules that are projective
+over $`\mathbb{F}_{\mathcal{l}}[\Delta]`. A module that satisfies Higman's criterion is projective
+over $`\mathbb{F}_{\mathcal{l}}[\Delta]`
+({name}`TauCeti.isHigmanProjective_iff_moduleProjective_of_smul_eq`), so the hypothesis here implies
+the one there.
 
-Projectivity over `𝔽_ℓ[Δ]` is asked of every `ZMod ℓ[Δ]`-module structure on `P` in which `Δ` acts
-as in the `R[Δ]`-module structure; there is at most one, and
-`TauCeti.zmodGroupAlgebraModule` constructs it on a module killed by `ℓ`.
+Projectivity over $`\mathbb{F}_{\mathcal{l}}[\Delta]` is asked of every
+$`\operatorname{ZMod}(\mathcal{l})[\Delta]`-module structure on $`P` in which $`\Delta` acts as in
+the $`R[\Delta]`-module structure; there is at most one, and {name}`TauCeti.zmodGroupAlgebraModule`
+constructs it on a module killed by $`\mathcal{l}`.
 
 ## Main results
 
-* `TauCeti.eq_one_of_multiplicative_of_eq_one_of_moduleProjective`: `φ = 1` on the class, when
-  `φ = 1` on the modules of the class that are projective over `𝔽_ℓ[Δ]`.
+* {forward}`TauCeti.eq_one_of_multiplicative_of_eq_one_of_moduleProjective`: $`\varphi = 1` on the
+  class, when $`\varphi = 1` on the modules of the class that are projective over
+  $`\mathbb{F}_{\mathcal{l}}[\Delta]`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Theorem 35.
-* D. G. Higman, *Modules with a group of operators*, Duke Math. J. 21 (1954), 369–376.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Theorem 35.
+* D. G. Higman, _Modules with a group of operators_, Duke Math. J. 21 (1954), 369–376.
 * The formal proof of the generalized Riemann hypothesis, lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0), file
-  `grh/src/Lib/General/Algebra/CartanMap.lean`, for the statement
-  (`New.DiscreteModule.IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective`), there in the
-  form with Higman's criterion.
+  [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207)
+  (Apache 2.0), file
+  [grh/src/Lib/General/Algebra/CartanMap.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/CartanMap.lean),
+  for the statement (the source's theorem that a multiplicative function equal to one on
+  Higman-projective modules is identically one), there in the form with Higman's criterion.
 -/
 
 public section
@@ -53,17 +63,18 @@ namespace TauCeti
 
 universe u v
 
-/-- **Multiplicative functions of finite modules that are trivial on projective modules.**
+/-- *Multiplicative functions of finite modules that are trivial on projective modules.*
 
-Let `Δ` be a finite group, `z` a central element of `Δ`, `ℓ` a prime and `R` a ring. Consider the
-finite `R[Δ]`-modules killed by `ℓ` on which `z` fixes no nonzero vector. Let `φ` assign to every
-`R[Δ]`-module a nonnegative rational number, multiplicative in the short exact sequences whose
-middle term is such a module, and equal to `1` on those such modules `P` that are projective over
-`𝔽_ℓ[Δ]`: projective for a `ZMod ℓ[Δ]`-module structure in which `Δ` acts as in the
-`R[Δ]`-module structure. Then `φ M = 1` for every such module `M`.
+Let {lean}`Δ` be a finite group, {lean}`z` a central element of {lean}`Δ`, {lean}`ℓ` a prime and
+{lean}`R` a ring. Consider the finite $`R[\Delta]`-modules killed by {lean}`ℓ` on which {lean}`z`
+fixes no nonzero vector. Let {lean}`φ` assign to every $`R[\Delta]`-module a nonnegative rational
+number, multiplicative in the short exact sequences whose middle term is such a module, and equal to
+$`1` on those such modules $`P` that are projective over $`\mathbb{F}_{\mathcal{l}}[\Delta]`:
+projective for a $`\operatorname{ZMod}(\mathcal{l})[\Delta]`-module structure in which {lean}`Δ`
+acts as in the $`R[\Delta]`-module structure. Then {lean}`φ M = 1` for every such module {lean}`M`.
 
-This is `TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman` with the hypothesis on projective
-modules in place of the modules that satisfy Higman's criterion. -/
+This is {name}`TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman` with the hypothesis on
+projective modules in place of the modules that satisfy Higman's criterion. -/
 theorem eq_one_of_multiplicative_of_eq_one_of_moduleProjective {R : Type u} [Ring R] {Δ : Type}
     [Group Δ] [Finite Δ] {z : Δ} (hz : ∀ g : Δ, z * g = g * z) {ℓ : ℕ} (hℓ : ℓ.Prime)
     (φ : ModuleCat.{v} R[Δ] → ℚ≥0)

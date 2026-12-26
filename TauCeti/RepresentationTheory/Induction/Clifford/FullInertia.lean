@@ -7,29 +7,32 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Inertia
 import TauCeti.RepresentationTheory.Induction.Clifford.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constituents with full inertia
 
-Let `A` be a normal subgroup of `G` acting on an irreducible representation `W` of `G` through
-pairwise commuting operators, over an algebraically closed field.  By Schur's lemma, `A` acts on
-each irreducible constituent `σ` of the restriction `Res_A W` through scalars.  If the inertia
-group of `σ` is all of `G`, those scalars are invariant under conjugation, and `A` acts on all of
-`W` through them: the operators of `A` are central among those of `G`.
+Let $`A` be a normal subgroup of $`G` acting on an irreducible representation $`W` of $`G` through
+pairwise commuting operators, over an algebraically closed field. By Schur's lemma, $`A` acts on
+each irreducible constituent $`\sigma` of the restriction $`\operatorname{Res}_A W` through scalars.
+If the inertia group of $`\sigma` is all of $`G`, those scalars are invariant under conjugation, and
+$`A` acts on all of $`W` through them: the operators of $`A` are central among those of $`G`.
 
 This is the dichotomy behind the induction step in the proof that nilpotent groups are M-groups:
 either a constituent of a commutative normal subgroup has proper inertia group, and Clifford
-theory induces `W` from it, or that subgroup acts centrally.
+theory induces $`W` from it, or that subgroup acts centrally.
 
 ## Main statements
 
-* `FDRep.commute_of_inertia_eq_top`: if the inertia group of an irreducible constituent of the
-  restriction of `W` to a normal subgroup `A` acting through commuting operators is all of `G`,
-  then the operators of `A` commute with those of `G`.
+* {forward}`FDRep.commute_of_inertia_eq_top`: if the inertia group of an irreducible constituent of
+  the restriction of $`W` to a normal subgroup $`A` acting through commuting operators is all of
+  $`G`, then the operators of $`A` commute with those of $`G`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 6.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 6.
 -/
 
 public section
@@ -44,11 +47,12 @@ open TauCeti
 
 variable {k G : Type u} [Field k] [Group G]
 
-/-- **A constituent with full inertia forces central action.**  Let `A` be a normal subgroup
-acting on an irreducible `W` through commuting operators, and let `σ` be an irreducible constituent
-of the restriction.  Schur's lemma makes `A` act on `σ` through scalars; if the inertia group of `σ`
-is all of `G`, those scalars are invariant under conjugation, so `A` acts on all of `W` through them
-(`Representation.apply_eq_smul_of_ne_bot`), and its operators commute with those of `G`. -/
+/-- *A constituent with full inertia forces central action.* Let {lean}`A` be a normal subgroup
+acting on an irreducible {lean}`W` through commuting operators, and let {lean}`σ` be an irreducible
+constituent of the restriction. Schur's lemma makes {lean}`A` act on {lean}`σ` through scalars; if
+the inertia group of {lean}`σ` is all of {lean}`G`, those scalars are invariant under conjugation,
+so {lean}`A` acts on all of {lean}`W` through them ({name}`Representation.apply_eq_smul_of_ne_bot`),
+and its operators commute with those of {lean}`G`. -/
 theorem commute_of_inertia_eq_top [IsAlgClosed k] (W : FDRep k G) [Simple W]
     {A : Subgroup G} [A.Normal] (hA : ∀ a b : A, Commute (W.ρ a) (W.ρ b))
     {σ : Subrepresentation (W.ρ.comp A.subtype)} (hσ : IsAtom σ)

@@ -7,21 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Braid
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix components of coloured polynomial crossings
 
-A crossing component reads the polynomial at an arbitrary source index `i`, applies
-`polynomialCrossing F c d hab` for arbitrary colours `c d`, and inserts the result at an
-arbitrary target index `j`. The construction allows arbitrary variable types and distinct
-strand positions. For colour sequences, taking `j = i ∘ Equiv.swap a b`, `c = i a` and
-`d = i b` gives the component of a full crossing composed with a source projection, as in
-`comp_mulLeft_single_one_eq_polynomialCrossingComponent`. Thus commutation with full
-crossings and projections implies commutation with these sequence components.
+A crossing component reads the polynomial at an arbitrary source index $`i`, applies
+{name (full := TauCeti.KLR.polynomialCrossing)}`polynomialCrossing` applied to $`F`, $`c`, $`d` and
+the hypothesis hab for arbitrary colours $`c`, $`d`, and inserts the result at an arbitrary target
+index $`j`. The construction allows arbitrary variable types and distinct strand positions. For
+colour sequences, taking $`j = i \circ \operatorname{swap}(a, b)` (with {name}`Equiv.swap`),
+$`c = i(a)` and $`d = i(b)` gives the component of a full crossing composed with a source
+projection, as in
+{forward (full := TauCeti.KLR.comp_mulLeft_single_one_eq_polynomialCrossingComponent)}`comp_mulLeft_single_one_eq_polynomialCrossingComponent`.
+Thus commutation with full crossings and projections implies commutation with these sequence
+components.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, for the polynomial
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, for the polynomial
   representation.
 -/
 
@@ -35,9 +41,9 @@ open _root_.MvPolynomial
 
 variable {I k σ : Type*} [CommRing k] [DecidableEq I] [DecidableEq σ]
 
-/-- Read the polynomial at `i`, apply `polynomialCrossing F c d hab`, and insert it at `j`.
-The indices `i j` and colours `c d` are arbitrary. For all colour sequences or fixed-content
-sequences, the crossing component uses the swapped target and the source's colours. -/
+/-- Read the polynomial at {lean}`i`, apply {lean}`polynomialCrossing F c d hab`, and insert it at
+{lean}`j`. The indices $`i`, $`j` and colours $`c`, $`d` are arbitrary. For all colour sequences or
+fixed-content sequences, the crossing component uses the swapped target and the source's colours. -/
 def polynomialCrossingComponent {J : Type*} [DecidableEq J]
     (F : I → I → MvPolynomial (Fin 2) k) {a b : σ} (hab : a ≠ b)
     (i j : J) (c d : I) : Module.End k (J → MvPolynomial σ k) :=

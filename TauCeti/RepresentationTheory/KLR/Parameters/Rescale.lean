@@ -10,32 +10,37 @@ public import TauCeti.RingTheory.MvPolynomial.Rescale
 
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Group.OffDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling quiver Hecke parameters
 
-A change of dot coordinates by units `μ i` and of distinct-colour crossings by units
-`κ i j` changes the parameter polynomial to
-`Q' i j (u,v) = κ i j * κ j i * Q i j (μ i ⁻¹ * u, μ j ⁻¹ * v)`.
-This module constructs the resulting Rouquier parameter family, including its leading
-units and lower coefficients, over any commutative ring. Rescalings compose and are
-invertible, and commute with change of coefficient ring.
+A change of dot coordinates by units $`\mu i` and of distinct-colour crossings by units
+$`\kappa i j` changes the parameter polynomial to
+$`Q'(i, j)(u, v) = \kappa(i, j) \cdot \kappa(j, i) \cdot Q(i, j)(\mu(i)^{-1} \cdot u, \mu(j)^{-1} \cdot v)`.
+This module constructs the resulting Rouquier parameter family, including its leading units and
+lower coefficients, over any commutative ring. Rescalings compose and are invertible, and commute
+with change of coefficient ring.
 
-The quadratic identity `Q' i j (μ i * u, μ j * v) = κ i j * κ j i * Q i j (u,v)`
-supplies the quadratic-relation identity needed to change dot and crossing generators
-in a quiver Hecke presentation. No homogeneity or domain hypothesis is needed.
+The quadratic identity
+$`Q'(i, j, (\mu(i) \cdot u, \mu(j) \cdot v)) = \kappa(i, j) \cdot \kappa(j, i) \cdot Q(i, j, (u,v))`
+supplies the quadratic-relation identity needed to change dot and crossing generators in a quiver
+Hecke presentation. No homogeneity or domain hypothesis is needed.
 
-With trivial dot scales, rescaling multiplies `Q i j` by `κ i j * κ j i`. Every family of units
-`c s(i, j)` on unordered pairs has this form, so `TauCeti.KLR.Parameters.scale`, which multiplies
-each `Q i j` by `c s(i, j)`, is a rescaling. An example is Brundan's primed family
-`TauCeti.KLR.Parameters.primed`, with leading units `t' i j = (t j i)⁻¹` and lower coefficients
-`s' i j ^ (p q) = (t i j)⁻¹ (t j i)⁻¹ s j i ^ (q p)`, whose parameter polynomials are
-`Q' i j = (t i j * t j i)⁻¹ Q i j`.
+With trivial dot scales, rescaling multiplies $`Q(i, j)` by $`\kappa(i, j) \cdot \kappa(j, i)`.
+Every family of units $`c(s(i, j))` on unordered pairs has this form, so
+{forward}`TauCeti.KLR.Parameters.scale`, which multiplies each $`Q(i, j)` by $`c(s(i, j))`, is a
+rescaling. An example is Brundan's primed family {forward}`TauCeti.KLR.Parameters.primed`, with
+leading units $`t' i j = (t j i)^{-1}` and lower coefficients
+$`s'(i, j)^{(p\, q)} = t(i, j)^{-1} \, t(j, i)^{-1} \, s(j, i)^{(q\, p)}`, whose parameter
+polynomials are $`Q'(i, j) = (t(i, j) \cdot t(j, i))^{-1} \, Q(i, j)`.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §§1–2; the primed parameters are
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §§1–2; the primed parameters are
   those of §2, used in Theorem 2.3.
 -/
 
@@ -48,8 +53,8 @@ open MvPolynomial
 variable {I k k' : Type*} [CommRing k] [CommRing k']
   {A : SymmetrizableDatum I} (P : Parameters A k)
 
-/-- Change dot coordinates by `μ` and distinct-colour crossings by `κ`.
-The two ordered crossing scales enter symmetrically, so no symmetry assumption on `κ`
+/-- Change dot coordinates by {lean}`μ` and distinct-colour crossings by {lean}`κ`.
+The two ordered crossing scales enter symmetrically, so no symmetry assumption on {lean}`κ`
 is needed, even at disconnected colours. -/
 def rescale (μ : I → kˣ) (κ : ∀ i j : I, i ≠ j → kˣ) : Parameters A k where
   t i j h := κ i j h * κ j i h.symm * P.t i j h * (μ i)⁻¹ ^ edgeDegree A i j
@@ -99,7 +104,8 @@ theorem rescale_rescale_inv (μ : I → kˣ) (κ : ∀ i j : I, i ≠ j → kˣ)
   simp
 
 variable {P} in
-/-- If `P` rescales to `P'`, then inverting all the scales rescales `P'` back to `P`. -/
+/-- If {lean}`P` rescales to {lean}`P'`, then inverting all the scales rescales {lean}`P'` back to
+{lean}`P`. -/
 theorem rescale_inv_of_rescale_eq {P' : Parameters A k} {μ : I → kˣ}
     {κ : ∀ i j : I, i ≠ j → kˣ} (h : P.rescale μ κ = P') :
     P'.rescale (fun i ↦ (μ i)⁻¹) (fun i j h ↦ (κ i j h)⁻¹) = P := by
@@ -188,7 +194,7 @@ theorem Q_rescale_one (κ : ∀ i j : I, i ≠ j → kˣ) {i j : I} (h : i ≠ j
     fin_cases r <;> simp
   rw [Q_rescale P _ κ h, hone, MvPolynomial.rescale_one, AlgHom.id_apply]
 
-/-- Rescaling the new dot coordinates recovers the required multiple of `Q`.
+/-- Rescaling the new dot coordinates recovers the required multiple of {name}`Q`.
 This is the quadratic-relation identity for changing KLR generators. -/
 theorem mvPolynomialRescale_Q_rescale (μ : I → kˣ) (κ : ∀ i j : I, i ≠ j → kˣ)
     {i j : I} (h : i ≠ j) :
@@ -206,10 +212,10 @@ section Scale
 
 variable (c : Sym2 I → kˣ)
 
-/-- Multiply the parameter polynomial `Q i j` of each pair of distinct colours by the unit
-`c s(i, j)`: the leading units and the lower coefficients of `Q i j` are all multiplied by it.
-As `c` is a function of the unordered pair, `Q j i` remains the variable swap of `Q i j`; only the
-values of `c` off the diagonal matter. -/
+/-- Multiply the parameter polynomial $`Q(i, j)` of each pair of distinct colours by the unit
+$`c(s(i, j))`: the leading units and the lower coefficients of $`Q(i, j)` are all multiplied by it.
+As {lean}`c` is a function of the unordered pair, $`Q(j, i)` remains the variable swap of
+$`Q(i, j)`; only the values of {lean}`c` off the diagonal matter. -/
 def scale : Parameters A k where
   t i j h := c s(i, j) * P.t i j h
   t_symm i j h hz := by rw [P.t_symm i j h hz, Sym2.eq_swap]
@@ -223,7 +229,7 @@ theorem scale_t (i j : I) (h : i ≠ j) : (P.scale c).t i j h = c s(i, j) * P.t 
 theorem scale_s (i j : I) (h : i ≠ j) (p q) :
     (P.scale c).s i j h p q = (c s(i, j) : k) * P.s i j h p q := (rfl)
 
-/-- Scaling by the constant unit `1` leaves the parameter family unchanged. -/
+/-- Scaling by the constant unit $`1` leaves the parameter family unchanged. -/
 @[simp]
 theorem scale_one : P.scale 1 = P := by
   ext <;> simp
@@ -233,7 +239,7 @@ theorem scale_scale (c' : Sym2 I → kˣ) : (P.scale c).scale c' = P.scale (c' *
   ext <;> simp [mul_assoc]
 
 /-- A rescaling with trivial dot scales whose crossing scales satisfy
-`κ i j * κ j i = c s(i, j)` is the scaling by `c`. -/
+$`\kappa(i, j) \cdot \kappa(j, i) = c(s(i, j))` is the scaling by {lean}`c`. -/
 theorem rescale_eq_scale_of_mul_eq {κ : ∀ i j : I, i ≠ j → kˣ}
     (hκ : ∀ i j (h : i ≠ j), κ i j h * κ j i h.symm = c s(i, j)) :
     P.rescale (fun _ ↦ 1) κ = P.scale c := by
@@ -241,8 +247,9 @@ theorem rescale_eq_scale_of_mul_eq {κ : ∀ i j : I, i ≠ j → kˣ}
   · simp [hκ i j h]
   · simp [← hκ i j h]
 
-/-- **Scaling is a rescaling with trivial dot scales**: write `c s(i, j) = κ i j * κ j i`, putting
-`c s(i, j)` on one orientation of each pair and `1` on the other. -/
+/-- *Scaling is a rescaling with trivial dot scales*: write
+$`c(s(i, j)) = \kappa(i, j) \cdot \kappa(j, i)`, putting $`c(s(i, j))` on one orientation of each
+pair and $`1` on the other. -/
 theorem exists_rescale_eq_scale : ∃ κ, P.rescale (fun _ ↦ 1) κ = P.scale c :=
   have ⟨κ, hκ⟩ := TauCeti.exists_mul_swap_eq_of_symm (fun i j (_ : i ≠ j) ↦ c s(i, j))
     fun i j _ ↦ by rw [Sym2.eq_swap]
@@ -264,9 +271,10 @@ end Scale
 
 /-! ### Brundan's primed parameters -/
 
-/-- **Brundan's primed parameters**, with leading units `t' i j = (t j i)⁻¹` and lower coefficients
-`s' i j ^ (p q) = (t i j)⁻¹ (t j i)⁻¹ s j i ^ (q p)` (`primed_s_eq_s_swap`). Their parameter
-polynomials are `Q' i j = (t i j * t j i)⁻¹ Q i j` (`Q_primed`). -/
+/-- *Brundan's primed parameters*, with leading units $`t' i j = (t j i)^{-1}` and lower
+coefficients $`s'(i, j)^{(p\, q)} = t(i, j)^{-1} \, t(j, i)^{-1} \, s(j, i)^{(q\, p)}`
+({forward}`primed_s_eq_s_swap`). Their parameter polynomials are
+$`Q'(i, j) = (t(i, j) \cdot t(j, i))^{-1} \, Q(i, j)` ({forward}`Q_primed`). -/
 def primed : Parameters A k where
   t i j h := (P.t j i h.symm)⁻¹
   t_symm i j h hz := by rw [P.t_symm j i h.symm ((A.isGeneralizedCartan.zero_comm i j).mp hz)]
@@ -287,7 +295,7 @@ theorem primed_s_eq_s_swap (i j : I) (h : i ≠ j) (p q) :
   rw [primed_s, P.s_symm i j h p q, mul_inv_rev, mul_comm (P.t j i h.symm)⁻¹]
 
 /-- Brundan's primed family is a symmetric scaling. The factor on a diagonal pair can be
-chosen to be `1`, since the parameter polynomials there are zero. -/
+chosen to be $`1`, since the parameter polynomials there are zero. -/
 theorem exists_scale_eq_primed : ∃ c : Sym2 I → kˣ, P.scale c = P.primed := by
   classical
   let c (i j : I) : kˣ := if h : i ≠ j then (P.t i j h * P.t j i h.symm)⁻¹ else 1
@@ -299,15 +307,15 @@ theorem exists_scale_eq_primed : ∃ c : Sym2 I → kˣ, P.scale c = P.primed :=
   refine ⟨Sym2.lift ⟨c, hc⟩, ?_⟩
   ext i j h <;> simp [Sym2.lift_mk, c, h]
 
-/-- **Brundan's primed parameters are a rescaling of `P`**, with trivial dot scales and the
-crossing scales `κ i j = (t i j)⁻¹`. -/
+/-- *Brundan's primed parameters are a rescaling of {lean}`P`*, with trivial dot scales and the
+crossing scales $`\kappa i j = (t i j)^{-1}`. -/
 theorem rescale_inv_t_eq_primed :
     P.rescale (fun _ ↦ 1) (fun i j h ↦ (P.t i j h)⁻¹) = P.primed := by
   ext i j h
   · simp
   · simp [mul_inv_rev, mul_comm]
 
-/-- The primed parameter polynomials are `Q' i j = (t i j * t j i)⁻¹ Q i j`. -/
+/-- The primed parameter polynomials are $`Q'(i, j) = (t(i, j) \cdot t(j, i))^{-1} \, Q(i, j)`. -/
 @[simp]
 theorem Q_primed {i j : I} (h : i ≠ j) :
     P.primed.Q i j = C (((P.t i j h * P.t j i h.symm)⁻¹ : kˣ) : k) * P.Q i j := by

@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Grading
 public import TauCeti.RepresentationTheory.KLR.GradedFinite
 
+set_option doc.verso true
+
 /-!
 # Finiteness of the homogeneous pieces of cyclotomic quiver Hecke algebras
 
-Each homogeneous piece of the cyclotomic quotient `R^Λ` is the image of the piece of the same
-degree of the quiver Hecke algebra. For homogeneous parameters those pieces are finitely
+Each homogeneous piece of the cyclotomic quotient $`R^{\Lambda}` is the image of the piece of the
+same degree of the quiver Hecke algebra. For homogeneous parameters those pieces are finitely
 generated over the coefficient ring and vanish in sufficiently negative degree, so the same holds
-for `R^Λ`, over every commutative ring and for every weight `Λ`.
+for $`R^{\Lambda}`, over every commutative ring and for every weight $`\Lambda`.
 
 ## References
 

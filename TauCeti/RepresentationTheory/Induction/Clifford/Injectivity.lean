@@ -7,33 +7,36 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.Correspondence
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity in the Clifford correspondence
 
-Let `N` be a normal subgroup of a finite group `G`, let `V` be an irreducible representation of
-`N`, and put `T = inertia V`.  Induction from `T` to `G` sends irreducible representations lying
-over `V` to irreducible representations lying over `V`.  This file proves the uniqueness half of
-the Clifford correspondence: two such representations of `T` are isomorphic whenever their
-inductions to `G` are isomorphic.
+Let $`N` be a normal subgroup of a finite group $`G`, let $`V` be an irreducible representation of
+$`N`, and put $`T = \operatorname{inertia}(V)`. Induction from $`T` to $`G` sends irreducible
+representations lying over $`V` to irreducible representations lying over $`V`. This file proves the
+uniqueness half of the Clifford correspondence: two such representations of $`T` are isomorphic
+whenever their inductions to $`G` are isomorphic.
 
-The proof uses the off-diagonal Mackey intertwining formula.  A Mackey term indexed by
-`s ∉ T` vanishes because the restrictions of both representations are spanned by copies of `V`,
-whereas conjugation by `s` moves `V` out of its isomorphism class.  The identity double coset then
-recovers the dimension of the intertwining space over `T`, so an isomorphism between the induced
+The proof uses the off-diagonal Mackey intertwining formula. A Mackey term indexed by $`s \notin T`
+vanishes because the restrictions of both representations are spanned by copies of $`V`, whereas
+conjugation by $`s` moves $`V` out of its isomorphism class. The identity double coset then recovers
+the dimension of the intertwining space over $`T`, so an isomorphism between the induced
 representations forces an isomorphism before induction.
 
 ## Main statements
 
-* `FDRep.subsingleton_hom_res_mackeyToH_of_not_mem_inertia`: the off-inertia Mackey
-  intertwining space between two irreducibles lying over `V` is trivial.
-* `FDRep.nonempty_iso_of_liesOver_inertia_of_nonempty_iso_indFDRep`: induction from the inertia
-  group is injective on the relevant irreducible isomorphism classes.
+* {name}`FDRep.subsingleton_hom_res_mackeyToH_of_not_mem_inertia`: the off-inertia Mackey
+  intertwining space between two irreducibles lying over $`V` is trivial.
+* {forward}`FDRep.nonempty_iso_of_liesOver_inertia_of_nonempty_iso_indFDRep`: induction from the
+  inertia group is injective on the relevant irreducible isomorphism classes.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 6.11.
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory, Vol. I*, §11.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 6.11.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory, Vol. I_, §11.
 -/
 
 public section
@@ -49,8 +52,9 @@ open TauCeti
 
 variable {k G : Type u} [Field k] [Group G] {N : Subgroup G} [N.Normal]
 
-/-- **Injectivity in the Clifford correspondence.** Two irreducible representations of
-`inertia V` lying over `V` are isomorphic if their inductions to `G` are isomorphic. -/
+/-- *Injectivity in the Clifford correspondence.* Two irreducible representations of
+{lean}`inertia V` lying over {lean}`V` are isomorphic if their inductions to {lean}`G` are
+isomorphic. -/
 theorem nonempty_iso_of_liesOver_inertia_of_nonempty_iso_indFDRep
     [Finite G] [CharZero k]
     (V : FDRep k N) [Simple V] (A B : FDRep k (inertia V)) [Simple A] [Simple B]

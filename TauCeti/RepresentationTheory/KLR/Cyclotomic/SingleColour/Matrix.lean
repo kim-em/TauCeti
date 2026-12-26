@@ -9,28 +9,33 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.SingleColour.Basic
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Basic
 public import TauCeti.Algebra.NilHecke.Cyclotomic.Grassmannian
 import TauCeti.Algebra.NilHecke.Cyclotomic.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grassmannian matrix models of single-colour cyclotomic KLR blocks
 
-The fixed-content cyclotomic algebra `R^Λ(nα_c)` is a matrix algebra of size `n!` over
-`Λₙ / (h_(Λ(c)-n+1), …, h_(Λ(c)))` when `n ≤ Λ(c)`. Its basis consists of matrix units
-decorated by Schur classes in the `n × (Λ(c) - n)` rectangle. The block is free over the
-coefficient ring, and its rank over a nonzero ring is `(n!)² * choose (Λ(c)) n`.
-Over a nonzero coefficient ring it vanishes precisely when `Λ(c) < n`.
+The fixed-content cyclotomic algebra $`R^\Lambda(n\alpha_c)` is a matrix algebra of size $`n!` over
+$`\Lambda_n / (h_{\Lambda(c)-n+1}, \ldots, h_{\Lambda(c)})` when $`n \le \Lambda(c)`. Its basis
+consists of matrix units decorated by Schur classes in the $`n \times (\Lambda(c) - n)` rectangle.
+The block is free over the coefficient ring, and its rank over a nonzero ring is
+$`(n!)^2 \cdot \binom{\Lambda(c)}{n}`. Over a nonzero coefficient ring it vanishes precisely when
+$`\Lambda(c) < n`.
 
 The model uses the fixed-content corner, rather than requiring the entire colour set to
 have one element. Thus it applies inside any finite-colour KLR algebra, with arbitrary
 parameters and over any commutative coefficient ring. Zero strands are included.
 
-The construction transports `CyclotomicNilHeckeAlgebra.grassmannianMatrixAlgEquiv`
+The construction transports
+{name (full := TauCeti.CyclotomicNilHeckeAlgebra.grassmannianMatrixAlgEquiv)}`CyclotomicNilHeckeAlgebra.grassmannianMatrixAlgEquiv`
 through the single-colour comparison and pulls back the matrix basis of
-`grassmannianSchurBasis`. The
+{forward_lean (ns := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra)}`grassmannianSchurBasis`. The
 comparison sends dots to dots and crossings to negative divided differences.
 
 ## References
 
-* A. D. Lauda, *An introduction to diagrammatic algebra and categorified quantum sl₂*,
+* A. D. Lauda, _An introduction to diagrammatic algebra and categorified quantum sl₂_,
   §5.4, for the cyclotomic nilHecke Grassmannian model.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for cyclotomic quiver Hecke algebras.
@@ -47,8 +52,9 @@ open QuiverHeckeAlgebra _root_.MvPolynomial
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (n : ℕ) (Λ : I → ℕ) (c : I)
 
-/-- The fixed-content quotient `R^Λ(nα_c)` is the level `Λ(c)` cyclotomic nilHecke algebra.
-The comparison sends dots to dots and crossings to negative divided differences. -/
+/-- The fixed-content quotient $`R^\Lambda(n\alpha_c)` is the level $`\Lambda(c)` cyclotomic
+nilHecke algebra. The comparison sends dots to dots and crossings to negative divided differences.
+-/
 def contentNilHeckeEquiv :
     (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := n) (Λ := Λ)
       (Finsupp.single c n)).Corner ≃ₐ[k] CyclotomicNilHeckeAlgebra k n (Λ c) :=
@@ -81,7 +87,7 @@ theorem val_contentNilHeckeEquiv_symm_mkAlgHom_d (r : Fin (n - 1)) :
       -mkAlgHom (e (fun _ => c) * psi r) := by
   simp [contentNilHeckeEquiv, IsIdempotentElem.val_cornerAlgEquiv_symm_apply]
 
-/-- The Grassmannian matrix model of `R^Λ(nα_c)`, with rows and columns indexed by
+/-- The Grassmannian matrix model of $`R^\Lambda(n\alpha_c)`, with rows and columns indexed by
 Artin exponents. -/
 def contentGrassmannianMatrixEquiv (h : n ≤ Λ c) :
     (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := n) (Λ := Λ)
@@ -113,8 +119,8 @@ theorem contentGrassmannianMatrixEquiv_contentMkAlgHom (h : n ≤ Λ c)
         (NilHeckeAlgebra.matrixAlgEquiv k n (QuiverHeckeAlgebra.toNilHecke P n c x.val) a b) := by
   simp [contentGrassmannianMatrixEquiv_apply]
 
-/-- A basis of `R^Λ(nα_c)` indexed by two Artin exponents and a Young diagram in the
-`n × (Λ(c) - n)` rectangle. -/
+/-- A basis of $`R^\Lambda(n\alpha_c)` indexed by two Artin exponents and a Young diagram in the
+$`n \times (\Lambda(c) - n)` rectangle. -/
 def contentGrassmannianBasis (h : n ≤ Λ c) :
     Module.Basis
       (ArtinExponent n × ArtinExponent n × Set.Iic (YoungDiagram.rect n (Λ c - n))) k
@@ -157,7 +163,7 @@ instance contentSingleModuleFinite : Module.Finite k
       (Finsupp.single c n)).Corner :=
   Module.Finite.equiv (contentNilHeckeEquiv P n Λ c).symm.toLinearEquiv
 
-/-- The single-colour cyclotomic block has rank `(n!)² * choose (Λ(c)) n`, independently
+/-- The single-colour cyclotomic block has rank $`(n!)^2 \cdot \binom{\Lambda(c)}{n}`, independently
 of all KLR parameters and of the nonzero commutative coefficient ring. -/
 theorem finrank_content_single [Nontrivial k] :
     Module.finrank k

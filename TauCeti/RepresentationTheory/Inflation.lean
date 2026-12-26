@@ -8,51 +8,57 @@ module
 public import Mathlib.RepresentationTheory.Invariants
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation along a surjection and invariants under its kernel
 
-Let `π : G →* Q` be a surjective group homomorphism with kernel `U`. Restriction along `π`,
-Mathlib's `Rep.resFunctor π`, is *inflation*: it views a representation of `Q` as a
-representation of `G` on which `U` acts trivially. In the other direction, the `U`-invariants
-`A^U` of a representation `A` of `G` carry an action of `G ⧸ U ≃* Q`.
+Let $`\pi`, a group homomorphism from $`G` to $`Q`, be a surjective group homomorphism with kernel
+$`U`. Restriction along $`\pi`, Mathlib's {name}`Rep.resFunctor` applied to π, is _inflation_: it
+views a representation of $`Q` as a representation of $`G` on which $`U` acts trivially. In the
+other direction, the $`U`-invariants $`A^U` of a representation $`A` of $`G` carry an action of
+$`G / U \simeq_{*} Q`.
 
-This file shows that taking `U`-invariants is adjoint to inflation on both sides:
+This file shows that taking $`U`-invariants is adjoint to inflation on both sides:
 
-* inflation is always left adjoint to `U`-invariants, since a `G`-equivariant map out of an
-  inflated representation lands in the `U`-invariants;
-* if `U` is finite of invertible order, inflation is also right adjoint to `U`-invariants: a
-  `G`-equivariant map into an inflated representation is determined by its restriction to the
-  `U`-invariants, through the averaging projection `A → A^U`.
+* inflation is always left adjoint to $`U`-invariants, since a $`G`-equivariant map out of an
+  inflated representation lands in the $`U`-invariants;
+* if $`U` is finite of invertible order, inflation is also right adjoint to $`U`-invariants: a
+  $`G`-equivariant map into an inflated representation is determined by its restriction to the
+  $`U`-invariants, through the averaging projection $`A \to A^U`.
 
-Consequently taking `U`-invariants preserves all limits, and it preserves all colimits when `U` is
+Consequently taking $`U`-invariants preserves all limits, and it preserves all colimits when $`U` is
 finite of invertible order; in that case it is an exact functor.
 
-These are the inflation/invariants adjunctions underlying Harish-Chandra induction and
-restriction for finite groups with a split parabolic `P = L ⋉ U`, where `π : P →* L` is the
-projection onto the Levi factor.
+These are the inflation/invariants adjunctions underlying Harish-Chandra induction and restriction
+for finite groups with a split parabolic $`P = L \ltimes U`, where $`\pi`, a group homomorphism from
+$`P` to $`L`, is the projection onto the Levi factor.
 
 ## Main definitions
 
-* `Rep.kerInvariants π hπ A`: the representation of `Q` on the `ker π`-invariants of `A`.
-* `Rep.kerInvariantsFunctor k π hπ`: the functor `A ↦ A^{ker π}` from `Rep k G` to `Rep k Q`.
-* `Rep.resKerInvariantsAdjunction k π hπ`: inflation along `π` is left adjoint to
-  `Rep.kerInvariantsFunctor`.
-* `Rep.kerAverage π hπ A`: the averaging projection `A → A^{ker π}`, for `ker π` finite of
-  invertible order.
-* `Rep.kerInvariantsResAdjunction k π hπ`: when `ker π` is finite of invertible order, inflation
-  along `π` is right adjoint to `Rep.kerInvariantsFunctor`.
+* {forward}`Rep.kerInvariants` π hπ A: the representation of $`Q` on the $`\ker \pi`-invariants of
+  $`A`.
+* {forward}`Rep.kerInvariantsFunctor` k π hπ: the functor $`A \mapsto A^{\ker \pi}` from
+  $`\operatorname{Rep}(k, G)` to $`\operatorname{Rep}(k, Q)`.
+* {forward}`Rep.resKerInvariantsAdjunction` k π hπ: inflation along $`\pi` is left adjoint to
+  {forward}`Rep.kerInvariantsFunctor`.
+* {forward}`Rep.kerAverage` π hπ A: the averaging projection $`A \to A^{\ker \pi}`, for $`\ker \pi`
+  finite of invertible order.
+* {forward}`Rep.kerInvariantsResAdjunction` k π hπ: when $`\ker \pi` is finite of invertible order,
+  inflation along $`\pi` is right adjoint to {forward}`Rep.kerInvariantsFunctor`.
 
 ## Main statements
 
-* `Rep.kerInvariantsFunctor_additive`, `Rep.kerInvariantsFunctor_preservesLimits`: taking
-  `ker π`-invariants is additive and preserves limits.
-* `Rep.kerInvariantsFunctor_preservesColimits`: when `ker π` is finite of invertible order, taking
-  `ker π`-invariants preserves colimits, so it is exact.
+* {forward}`Rep.kerInvariantsFunctor_additive`, {forward}`Rep.kerInvariantsFunctor_preservesLimits`:
+  taking $`\ker \pi`-invariants is additive and preserves limits.
+* {forward}`Rep.kerInvariantsFunctor_preservesColimits`: when $`\ker \pi` is finite of invertible
+  order, taking $`\ker \pi`-invariants preserves colimits, so it is exact.
 
 ## References
 
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations*
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_
   (2015), §7.
 -/
 
@@ -67,27 +73,30 @@ namespace Rep
 variable {k : Type u} [CommRing k] {G : Type v} [Group G] {Q : Type v'} [Group Q]
   (π : G →* Q) (hπ : Function.Surjective π)
 
-/-- The representation of `Q` on the `ker π`-invariants of a representation `A` of `G`, for a
-surjective homomorphism `π : G →* Q`; an element `π g` acts as `g` does. -/
+/-- The representation of {lean}`Q` on the $`\ker \pi`-invariants of a representation {lean}`A` of
+{lean}`G`, for a surjective homomorphism {lean}`π : G →* Q`; an element $`\pi g` acts as $`g` does.
+-/
 noncomputable abbrev kerInvariants (A : Rep.{w} k G) : Rep.{w} k Q :=
   Rep.of ((A.ρ.quotientToInvariants π.ker).comp
     (QuotientGroup.quotientKerEquivOfSurjective π hπ).symm.toMonoidHom)
 
-/-- The element `π g` acts on `A^{ker π}` as `g` acts on `A`.
+/-- The element {lean}`π g` acts on $`A^{\ker \pi}` as {lean}`g` acts on {lean}`A`.
 
-This is not a `simp` lemma: `simp` proves it by unfolding `Rep.kerInvariants`. -/
+This is not a {tactic}`simp` lemma: {tactic}`simp` proves it by unfolding {name}`Rep.kerInvariants`.
+-/
 theorem coe_kerInvariants_ρ_apply (A : Rep.{w} k G) (g : G)
     (v : Representation.invariants (A.ρ.comp π.ker.subtype)) :
     ((kerInvariants π hπ A).ρ (π g) v : A) = A.ρ g v := by
   simp
 
 variable (k) in
-/-- Taking invariants under the kernel of a surjective homomorphism `π : G →* Q`, as a functor
-from representations of `G` to representations of `Q`. It is Mathlib's
-`Rep.quotientToInvariantsFunctor` for `ker π`, transported along `G ⧸ ker π ≃* Q`.
+/-- Taking invariants under the kernel of a surjective homomorphism {lean}`π : G →* Q`, as a functor
+from representations of {lean}`G` to representations of {lean}`Q`. It is Mathlib's
+{name}`Rep.quotientToInvariantsFunctor` for $`\ker \pi`, transported along {lean}`G ⧸ π.ker ≃* Q`.
 
-The body is exposed so that `(kerInvariantsFunctor k π hπ).obj A` unfolds to the submodule
-`Rep.kerInvariants π hπ A` of `A`, whose elements consumers manipulate directly. -/
+The body is exposed so that the object at A of {forward}`Rep.kerInvariantsFunctor` k π hπ unfolds to
+the submodule {forward}`Rep.kerInvariants` π hπ A of $`A`, whose elements consumers manipulate
+directly. -/
 @[expose]
 noncomputable def kerInvariantsFunctor : Rep.{w} k G ⥤ Rep.{w} k Q where
   obj A := kerInvariants π hπ A
@@ -110,9 +119,9 @@ instance kerInvariantsFunctor_additive : (kerInvariantsFunctor.{w} k π hπ).Add
 
 /-! ### Inflation is left adjoint to kernel invariants -/
 
-/-- A `G`-equivariant map out of the inflation of a representation `M` of `Q` lands in the
-`ker π`-invariants, and conversely; this is the hom-set bijection of
-`Rep.resKerInvariantsAdjunction`. -/
+/-- A {lean}`G`-equivariant map out of the inflation of a representation {lean}`M` of {lean}`Q`
+lands in the $`\ker \pi`-invariants, and conversely; this is the hom-set bijection of
+{forward}`Rep.resKerInvariantsAdjunction`. -/
 noncomputable def resKerInvariantsHomEquiv (M : Rep.{w} k Q) (A : Rep.{w} k G) :
     (res π M ⟶ A) ≃ₗ[k] (M ⟶ kerInvariants π hπ A) where
   toFun f := Rep.ofHom ⟨f.hom.toLinearMap.codRestrict _ fun m u => by
@@ -142,8 +151,8 @@ theorem resKerInvariantsHomEquiv_symm_apply_hom_apply {M : Rep.{w} k Q} {A : Rep
   (rfl)
 
 variable (k) in
-/-- **Inflation is left adjoint to invariants.** For a surjective homomorphism `π : G →* Q`,
-restriction along `π` is left adjoint to taking `ker π`-invariants. -/
+/-- *Inflation is left adjoint to invariants.* For a surjective homomorphism {lean}`π : G →* Q`,
+restriction along {lean}`π` is left adjoint to taking $`\ker \pi`-invariants. -/
 noncomputable def resKerInvariantsAdjunction :
     resFunctor.{w} π ⊣ kerInvariantsFunctor k π hπ :=
   Adjunction.mkOfHomEquiv
@@ -157,22 +166,23 @@ theorem resKerInvariantsAdjunction_homEquiv (M : Rep.{w} k Q) (A : Rep.{w} k G) 
       (resKerInvariantsHomEquiv π hπ M A).toEquiv :=
   (rfl)
 
-/-- The elementwise form of `Rep.resKerInvariantsAdjunction_homEquiv`. It is not a `simp` lemma,
-since `simp` rewrites its left-hand side by that lemma. -/
+/-- The elementwise form of {name}`Rep.resKerInvariantsAdjunction_homEquiv`. It is not a
+{tactic}`simp` lemma, since {tactic}`simp` rewrites its left-hand side by that lemma. -/
 theorem coe_resKerInvariantsAdjunction_homEquiv_apply_hom_apply {M : Rep.{w} k Q} {A : Rep.{w} k G}
     (f : res π M ⟶ A) (m : M) :
     Subtype.val (((resKerInvariantsAdjunction k π hπ).homEquiv M A f).hom m) = f.hom m :=
   (rfl)
 
-/-- The unit of `Rep.resKerInvariantsAdjunction` views `m : M` as a `ker π`-invariant vector of the
-inflation of `M`. It is not a `simp` lemma, since `simp` rewrites the functor objects in the type
-of its left-hand side. -/
+/-- The unit of {name}`Rep.resKerInvariantsAdjunction` views $`m : M` as a $`\ker \pi`-invariant
+vector of the inflation of {lean}`M`. It is not a {tactic}`simp` lemma, since {tactic}`simp`
+rewrites the functor objects in the type of its left-hand side. -/
 theorem coe_resKerInvariantsAdjunction_unit_app_hom_apply (M : Rep.{w} k Q) (m : M) :
     Subtype.val (((resKerInvariantsAdjunction k π hπ).unit.app M).hom m) = m :=
   (rfl)
 
-/-- The counit of `Rep.resKerInvariantsAdjunction` is the inclusion `A^{ker π} → A`. It is not a
-`simp` lemma, since `simp` rewrites the functor objects in the type of its left-hand side. -/
+/-- The counit of {name}`Rep.resKerInvariantsAdjunction` is the inclusion $`A^{\ker \pi} \to A`. It
+is not a {tactic}`simp` lemma, since {tactic}`simp` rewrites the functor objects in the type of its
+left-hand side. -/
 theorem resKerInvariantsAdjunction_counit_app_hom_apply (A : Rep.{w} k G)
     (v : Representation.invariants (A.ρ.comp π.ker.subtype)) :
     ((resKerInvariantsAdjunction k π hπ).counit.app A).hom v = (v : A) :=
@@ -189,8 +199,9 @@ section Finite
 
 variable [Fintype π.ker] [Invertible (Fintype.card π.ker : k)]
 
-/-- The averaging projection `A → A^{ker π}`, `a ↦ ⅟#(ker π) • ∑ u ∈ ker π, u • a`, as a morphism
-of representations of `G` from `A` to the inflation of `A^{ker π}`. -/
+/-- The averaging projection $`A \to A^{\ker \pi}`,
+$`a \mapsto \frac{1}{\#(\ker \pi)} \cdot \sum_{u \in \ker \pi} u \cdot a`, as a morphism of
+representations of {lean}`G` from {lean}`A` to the inflation of $`A^{\ker \pi}`. -/
 noncomputable def kerAverage (A : Rep.{w} k G) : A ⟶ res π (kerInvariants π hπ A) :=
   Rep.ofHom ⟨(Representation.averageMap (A.ρ.comp π.ker.subtype)).codRestrict _
       (Representation.averageMap_invariant (A.ρ.comp π.ker.subtype)), fun g => by
@@ -207,16 +218,16 @@ theorem coe_kerAverage_hom_apply (A : Rep.{w} k G) (a : A) :
     ((kerAverage π hπ A).hom a : A) = Representation.averageMap (A.ρ.comp π.ker.subtype) a :=
   (rfl)
 
-/-- The averaging projection fixes the `ker π`-invariants. -/
+/-- The averaging projection fixes the $`\ker \pi`-invariants. -/
 @[simp]
 theorem kerAverage_hom_apply_coe (A : Rep.{w} k G)
     (v : Representation.invariants (A.ρ.comp π.ker.subtype)) :
     (kerAverage π hπ A).hom (v : A) = v :=
   Subtype.ext (Representation.averageMap_id _ _ v.property)
 
-/-- A `G`-equivariant map into the inflation of a representation `M` of `Q` is determined by its
-restriction to the `ker π`-invariants, through the averaging projection; this is the hom-set
-bijection of `Rep.kerInvariantsResAdjunction`. -/
+/-- A {lean}`G`-equivariant map into the inflation of a representation {lean}`M` of {lean}`Q` is
+determined by its restriction to the $`\ker \pi`-invariants, through the averaging projection; this
+is the hom-set bijection of {forward}`Rep.kerInvariantsResAdjunction`. -/
 noncomputable def kerInvariantsResHomEquiv (A : Rep.{w} k G) (M : Rep.{w} k Q) :
     (kerInvariants π hπ A ⟶ M) ≃ₗ[k] (A ⟶ res π M) where
   toFun f := kerAverage π hπ A ≫ (resFunctor π).map f
@@ -250,9 +261,9 @@ theorem kerInvariantsResHomEquiv_symm_apply_hom_apply {A : Rep.{w} k G} {M : Rep
   (rfl)
 
 variable (k) in
-/-- **Inflation is right adjoint to invariants under a kernel of invertible order.** For a
-surjective homomorphism `π : G →* Q` whose kernel is finite of order invertible in `k`, taking
-`ker π`-invariants is left adjoint to restriction along `π`. -/
+/-- *Inflation is right adjoint to invariants under a kernel of invertible order.* For a surjective
+homomorphism {lean}`π : G →* Q` whose kernel is finite of order invertible in {lean}`k`, taking
+$`\ker \pi`-invariants is left adjoint to restriction along {lean}`π`. -/
 noncomputable def kerInvariantsResAdjunction :
     kerInvariantsFunctor k π hπ ⊣ resFunctor.{w} π :=
   Adjunction.mkOfHomEquiv
@@ -266,31 +277,33 @@ theorem kerInvariantsResAdjunction_homEquiv (A : Rep.{w} k G) (M : Rep.{w} k Q) 
       (kerInvariantsResHomEquiv π hπ A M).toEquiv :=
   (rfl)
 
-/-- The elementwise form of the inverse of `Rep.kerInvariantsResAdjunction_homEquiv`. It is not a
-`simp` lemma, since `simp` rewrites its left-hand side by that lemma. -/
+/-- The elementwise form of the inverse of {name}`Rep.kerInvariantsResAdjunction_homEquiv`. It is
+not a {tactic}`simp` lemma, since {tactic}`simp` rewrites its left-hand side by that lemma. -/
 theorem kerInvariantsResAdjunction_homEquiv_symm_apply_hom_apply {A : Rep.{w} k G}
     {M : Rep.{w} k Q} (f : A ⟶ res π M) (v : Representation.invariants (A.ρ.comp π.ker.subtype)) :
     (((kerInvariantsResAdjunction k π hπ).homEquiv A M).symm f).hom v = f.hom v :=
   (rfl)
 
-/-- The unit of `Rep.kerInvariantsResAdjunction` is the averaging projection `Rep.kerAverage`. -/
+/-- The unit of {name}`Rep.kerInvariantsResAdjunction` is the averaging projection
+{name}`Rep.kerAverage`. -/
 @[simp]
 theorem kerInvariantsResAdjunction_unit_app (A : Rep.{w} k G) :
     (kerInvariantsResAdjunction k π hπ).unit.app A = kerAverage π hπ A :=
   (rfl)
 
-/-- The counit of `Rep.kerInvariantsResAdjunction` is the inclusion of the `ker π`-invariants of
-an inflated representation `M`, which are all of `M`. It is not a `simp` lemma, since `simp`
-rewrites the functor objects in the type of its left-hand side. -/
+/-- The counit of {name}`Rep.kerInvariantsResAdjunction` is the inclusion of the
+$`\ker \pi`-invariants of an inflated representation {lean}`M`, which are all of {lean}`M`. It is
+not a {tactic}`simp` lemma, since {tactic}`simp` rewrites the functor objects in the type of its
+left-hand side. -/
 theorem kerInvariantsResAdjunction_counit_app_hom_apply (M : Rep.{w} k Q)
     (v : Representation.invariants ((res π M).ρ.comp π.ker.subtype)) :
     ((kerInvariantsResAdjunction k π hπ).counit.app M).hom v = (v : M) :=
   (rfl)
 
-/-- **Invariants under a kernel of invertible order are exact.** For a surjective homomorphism
-`π : G →* Q` whose kernel is finite of order invertible in `k`, taking `ker π`-invariants
-preserves colimits; together with `Rep.kerInvariantsFunctor_preservesLimits` this makes it an
-exact functor. -/
+/-- *Invariants under a kernel of invertible order are exact.* For a surjective homomorphism
+{lean}`π : G →* Q` whose kernel is finite of order invertible in {lean}`k`, taking
+$`\ker \pi`-invariants preserves colimits; together with
+{name}`Rep.kerInvariantsFunctor_preservesLimits` this makes it an exact functor. -/
 instance kerInvariantsFunctor_preservesColimits :
     Limits.PreservesColimits (kerInvariantsFunctor.{w} k π hπ) :=
   (kerInvariantsResAdjunction k π hπ).leftAdjoint_preservesColimits

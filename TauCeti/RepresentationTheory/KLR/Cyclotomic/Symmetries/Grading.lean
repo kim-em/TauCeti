@@ -8,14 +8,17 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Symmetries.Basic
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Grading
 public import TauCeti.RepresentationTheory.KLR.Symmetries.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading of the cyclotomic anti-involution
 
-The anti-involution `ω` preserves the coloured word spans of each degree
-(`QuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff`), so the descended
-anti-involution preserves the homogeneous pieces of the cyclotomic quotient
-(`CyclotomicQuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff`).
+The anti-involution $`\omega` preserves the coloured word spans of each degree
+({name (full := TauCeti.KLR.QuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff)}`QuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff`),
+so the descended anti-involution preserves the homogeneous pieces of the cyclotomic quotient
+({forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff)}`CyclotomicQuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece_iff`).
 For homogeneous parameters this makes it a graded anti-involution.
 -/
 
@@ -38,8 +41,8 @@ theorem unop_reverseOpEquiv_mem_gradedPiece {d : ℤ} {x : CyclotomicQuiverHecke
   simpa only [reverseOpEquiv_mkAlgHom, unop_op] using mkAlgHom_mem_gradedPiece (Λ := Λ)
     (QuiverHeckeAlgebra.unop_reverseOpEquiv_mem_gradedPiece ha)
 
-/-- The cyclotomic anti-involution preserves and reflects membership in each homogeneous
-piece. It is not a simp lemma: `mem_gradedPiece_iff` already unfolds both sides to quiver Hecke
+/-- The cyclotomic anti-involution preserves and reflects membership in each homogeneous piece. It
+is not a simp lemma: {name}`mem_gradedPiece_iff` already unfolds both sides to quiver Hecke
 representatives. -/
 theorem unop_reverseOpEquiv_mem_gradedPiece_iff {d : ℤ}
     {x : CyclotomicQuiverHeckeAlgebra P n Λ} :

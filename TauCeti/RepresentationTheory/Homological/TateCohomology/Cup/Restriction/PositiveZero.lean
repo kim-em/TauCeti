@@ -7,16 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Restriction.Basic
 
+set_option doc.verso true
+
 /-!
 # Restricting a Tate cup product with a degree-zero class
 
 For a positive-degree Tate class and a degree-zero Tate class, restriction of their cup product
 is the cup product of their restrictions. The degree-zero class is represented by an invariant
-vector. The compatibility is stated in its `cupH0` normal form.
+vector. The compatibility is stated in its {name}`TauCeti.TateCohomology.cupH0` normal form.
 
-This is the `(n + 1, 0)` case of the restriction law for the all-degree Tate cup product.
-The restriction convention follows Artin and Tate, *Class Field Theory*, Preliminaries §2,
-and Brown, *Cohomology of Groups*, Chapter VI §5.
+This is the $`(n + 1, 0)` case of the restriction law for the all-degree Tate cup product.
+The restriction convention follows Artin and Tate, _Class Field Theory_, Preliminaries §2,
+and Brown, _Cohomology of Groups_, Chapter VI §5.
 -/
 
 public noncomputable section
@@ -33,8 +35,8 @@ attribute [local instance] Subgroup.fintypeOfFinite
 
 variable [Fintype G]
 
-/-- Restriction commutes with `cupH0` in positive degree. This form matches the normal form of a
-cup product with a degree-zero right factor. -/
+/-- Restriction commutes with {name}`cupH0` in positive degree. This form matches the normal form of
+a cup product with a degree-zero right factor. -/
 -- The displayed degree and target make the left-hand side match the form seen by `simp`.
 @[simp]
 theorem cupH0_posRes_zero_right (M N : Rep k G) (H : Subgroup G) (n : ℕ)

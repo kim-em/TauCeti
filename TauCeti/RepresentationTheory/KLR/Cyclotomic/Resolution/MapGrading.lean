@@ -13,15 +13,17 @@ public import TauCeti.RepresentationTheory.KLR.ResolutionIntertwiner.Grading
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+
 /-!
 # Degrees of the cyclotomic resolution maps
 
-The differential `P : K₁ → K₀` multiplies on the right by `a^Λ(y₁) ψ₁ ⋯ ψₙ`.
-On a right colour summand with first colour `c`, its degree is
-`2d_c Λ_c + ∑_(r > 0) -(α_c, α_(i_r))`.
-The reverse map `Q : K₀ → K₁` moves the last colour `c` to the front. Its degree is the
-sum of the resolution intertwiner degrees with the preceding colours: an equal colour
-contributes `2d_c`, and a different colour contributes `-(α_c, α_(i_r))`.
+The differential $`P : K_1 \to K_0` multiplies on the right by
+$`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n`. On a right colour summand with first colour $`c`, its
+degree is $`2d_c \Lambda_c + \sum_{r > 0} -(\alpha_c, \alpha_{i_r})`. The reverse map
+$`Q : K_0 \to K_1` moves the last colour $`c` to the front. Its degree is the sum of the resolution
+intertwiner degrees with the preceding colours: an equal colour contributes $`2d_c`, and a different
+colour contributes $`-(\alpha_c, \alpha_{i_r})`.
 
 This file proves these formulas both for the multiplying elements and for the induced maps
 on homogeneous representatives in the partial cyclotomic quotients. The multiplying elements
@@ -29,8 +31,8 @@ belong to the prescribed coloured word spans for all parameters; the quotient de
 require homogeneous parameters. These shifts allow the presenting maps to be used in graded
 cyclotomic induction resolutions. On a fixed-content summand, both shifts are
 expressed by additive content weights, independently of the choice of sequence. The reverse
-shift corrects the crossing weight by `4d_c β_c`, and the sum of the two shifts is
-`2d_c(⟨h_c, Λ − β⟩ + 2β_c)`, the degree of the scalar composite.
+shift corrects the crossing weight by $`4d_c \beta_c`, and the sum of the two shifts is
+$`2d_c(\langle h_c, \Lambda - \beta\rangle + 2\beta_c)`, the degree of the scalar composite.
 
 ## References
 
@@ -137,8 +139,9 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ)
 
 variable (A) in
-/-- The degree of the cyclotomic differential on the summand with first colour `c` and
-remaining content `β`: the cyclotomic dot power followed by crossing `c` past `β`. -/
+/-- The degree of the cyclotomic differential on the summand with first colour {lean}`c` and
+remaining content {lean}`β`: the cyclotomic dot power followed by crossing {lean}`c` past {lean}`β`.
+-/
 def resolutionDifferentialDegree (β : I →₀ ℕ) (c : I) : ℤ :=
   Λ c • (2 * (A.symmetrizer c : ℤ)) + Finsupp.weight (fun j => A.crossingDegree j c) β
 
@@ -150,7 +153,7 @@ theorem resolutionDifferentialDegree_def (β : I →₀ ℕ) (c : I) :
         Finsupp.weight (fun j => A.crossingDegree j c) β := (rfl)
 
 omit [Fintype I] [DecidableEq I] in
-/-- The differential degree expressed through the simple-coroot pairing on `Λ - β`. -/
+/-- The differential degree expressed through the simple-coroot pairing on $`\Lambda - \beta`. -/
 theorem resolutionDifferentialDegree_eq_symmetrizer_mul (β : I →₀ ℕ) (c : I) :
     resolutionDifferentialDegree A Λ β c =
       (A.symmetrizer c : ℤ) * (Λ c + A.corootPairing Λ β c) := by
@@ -196,8 +199,8 @@ private theorem selected_differential_mem (n : ℕ) (β : I →₀ ℕ) (c : I) 
 
 variable [Fact P.IsHomogeneous]
 
-/-- On a homogeneous source element, first projecting to `(c, β)` and applying the
-resolution differential raises degree by `resolutionDifferentialDegree A Λ β c`. -/
+/-- On a homogeneous source element, first projecting to $`(c, \beta)` and applying the
+resolution differential raises degree by {lean}`resolutionDifferentialDegree A Λ β c`. -/
 theorem resolutionDifferential_blockContentProjection_mem_grading_piece {n : ℕ}
     (β : I →₀ ℕ) (c : I) {d : ℤ}
     {x : BlockCyclotomicModule P Λ 1 n (n + 1) (by omega)}
@@ -220,7 +223,7 @@ open QuiverHeckeAlgebra
 
 variable {I : Type*} [DecidableEq I] (A : SymmetrizableDatum I)
 
-/-- The degree of the reverse cyclotomic resolution map on right content `(β,c)`. -/
+/-- The degree of the reverse cyclotomic resolution map on right content $`(\beta,c)`. -/
 def resolutionIntertwinerMapDegree (β : I →₀ ℕ) (c : I) : ℤ :=
   Finsupp.weight (A.resolutionIntertwinerDegree c) β
 
@@ -229,7 +232,7 @@ theorem resolutionIntertwinerMapDegree_def (β : I →₀ ℕ) (c : I) :
     resolutionIntertwinerMapDegree A β c =
       Finsupp.weight (A.resolutionIntertwinerDegree c) β := (rfl)
 
-/-- The equal-colour contributions correct the crossing weight by `4d_c β_c`. -/
+/-- The equal-colour contributions correct the crossing weight by $`4d_c \beta_c`. -/
 theorem resolutionIntertwinerMapDegree_eq_weight_add (β : I →₀ ℕ) (c : I) :
     resolutionIntertwinerMapDegree A β c =
       Finsupp.weight (fun j => A.crossingDegree j c) β +
@@ -250,7 +253,8 @@ theorem resolutionIntertwinerMapDegree_eq_weight_add (β : I →₀ ℕ) (c : I)
     · simp [resolutionIntertwinerMapDegree_def, Finsupp.weight_single,
         A.resolutionIntertwinerDegree_of_ne (Ne.symm hj), A.crossingDegree_comm c j, hj]
 
-/-- The differential and reverse-map degrees sum to `2d_c(⟨h_c, Λ − β⟩ + 2β_c)`. -/
+/-- The differential and reverse-map degrees sum to
+$`2d_c(\langle h_c, \Lambda - \beta\rangle + 2\beta_c)`. -/
 theorem resolutionDifferentialDegree_add_resolutionIntertwinerMapDegree
     (Λ : I → ℕ) (β : I →₀ ℕ) (c : I) :
     resolutionDifferentialDegree A Λ β c + resolutionIntertwinerMapDegree A β c =
@@ -294,7 +298,7 @@ private theorem selected_intertwiner_mem (n : ℕ) (β : I →₀ ℕ) (c : I) :
 
 variable [Fact P.IsHomogeneous]
 
-/-- On a homogeneous element, cutting to right content `(β,c)` and applying the reverse
+/-- On a homogeneous element, cutting to right content $`(\beta,c)` and applying the reverse
 resolution map adds the content-dependent reverse-map degree. -/
 theorem resolutionIntertwinerMap_blockContentProjection_mem_grading_piece {n : ℕ}
     (β : I →₀ ℕ) (c : I) {d : ℤ}

@@ -8,23 +8,25 @@ module
 public import TauCeti.RepresentationTheory.KLR.Noetherian
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Content.Basic
 
+set_option doc.verso true
+
 /-!
 # Polynomial scalars in fixed-content quiver Hecke algebras
 
-Evaluate a polynomial family on sequences of content `ν` in the corner algebra `R(ν)`.
+Evaluate a polynomial family on sequences of content $`\nu` in the corner algebra $`R(\nu)`.
 The evaluation is a unital algebra homomorphism, characterized by its projections to
 sequence idempotents. It is compatible with compression of the all-sequence polynomial map.
 
-Invariant families evaluate to central elements. They therefore act as scalars on `R(ν)`,
-and `R(ν)` is finite over this invariant algebra. These constructions use only the
+Invariant families evaluate to central elements. They therefore act as scalars on $`R(\nu)`,
+and $`R(\nu)` is finite over this invariant algebra. These constructions use only the
 presentation and spanning theorem, over arbitrary commutative coefficient rings and for
 all parameters. Identifying this scalar algebra with the entire centre requires
 faithfulness of the polynomial representation.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -152,7 +154,7 @@ theorem contentPolynomialFamilyMap_single (i : Seq ν) (p : MvPolynomial (Fin ν
   rw [contentPolynomialFamilyMap_apply, extendContentFamily, Seq.coe_injective.extend_single,
     polynomialFamilyMap_single]
 
-/-- Invariant fixed-content polynomial families evaluate to central elements of `R(ν)`. -/
+/-- Invariant fixed-content polynomial families evaluate to central elements of $`R(\nu)`. -/
 theorem contentPolynomialFamilyMap_mem_center (f : contentPolynomialInvariants ν k) :
     contentPolynomialFamilyMap P ν f.val ∈ Subalgebra.center k
       (isIdempotentElem_contentIdempotent (P := P) (n := ν.degree) ν).Corner := by

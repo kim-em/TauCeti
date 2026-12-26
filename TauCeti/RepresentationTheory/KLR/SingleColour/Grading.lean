@@ -11,25 +11,28 @@ public import TauCeti.Algebra.NilHecke.Grading
 public import TauCeti.RingTheory.Idempotents.Corner.Grading
 import Mathlib.Algebra.Module.Submodule.Equiv
 
+set_option doc.verso true
+
 /-!
 # Degrees in the single-colour nilHecke comparison
 
-The isomorphism from the nilHecke algebra to the constant-colour corner sends degree `t`
-to degree `d_c * t`, where `d_c` is the symmetrizer of the colour. In particular, the
+The isomorphism from the nilHecke algebra to the constant-colour corner sends degree $`t`
+to degree $`d_c \cdot t`, where $`d_c` is the symmetrizer of the colour. In particular, the
 negative sign on crossings does not change their degree. The forward homogeneity result
 holds for all parameters. For homogeneous parameters the comparison also reflects degrees,
 restricts to a linear equivalence on each scaled piece, and commutes with homogeneous
 projections. The other corner pieces vanish.
 These results allow nilHecke graded modules and divided powers to be compared with their
-single-colour quiver Hecke counterparts without assuming that `d_c = 1`.
+single-colour quiver Hecke counterparts without assuming that $`d_c = 1`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke grading.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the coloured degrees.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the coloured degrees.
 
-The construction uses the existing `cornerNilHeckeEquiv` and the word-span gradings.
+The construction uses the existing {name}`TauCeti.KLR.QuiverHeckeAlgebra.cornerNilHeckeEquiv` and
+the word-span gradings.
 -/
 
 public section

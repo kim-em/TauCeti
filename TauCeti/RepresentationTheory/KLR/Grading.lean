@@ -10,32 +10,38 @@ public import TauCeti.RepresentationTheory.KLR.Presentation
 public import TauCeti.RingTheory.GradedAlgebra.Generators
 
 import TauCeti.Algebra.DirectSum.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integer grading of the quiver Hecke algebra
 
-A bare crossing `ψᵣ` has no degree: its degree depends on the colours it crosses. The
-homogeneous generators are the coloured generators `g e(i)`, a presentation generator followed
-by a sequence idempotent. The idempotent `e(i)` has degree `0`, the dot `yᵣ e(i)` has degree
-`2d_(iᵣ)`, and the crossing `ψᵣ e(i)` has degree `-(α_(iᵣ), α_(iᵣ₊₁))`
-(`SymmetrizableDatum.crossingDegree`). The piece `gradedPiece P n d` is the span of words in
-coloured generators of total degree `d`.
+A bare crossing $`\psi_r` has no degree: its degree depends on the colours it crosses. The
+homogeneous generators are the coloured generators $`g\,e(i)`, a presentation generator followed by
+a sequence idempotent. The idempotent $`e(i)` has degree $`0`, the dot $`y_r e(i)` has degree
+$`2d_{i_r}`, and the crossing $`\psi_r e(i)` has degree $`-(\alpha_{i_r}, \alpha_{i_{r+1}})`
+({name (full := TauCeti.SymmetrizableDatum.crossingDegree)}`SymmetrizableDatum.crossingDegree`). The
+piece {forward (full := TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece)}`gradedPiece` applied to $`P`,
+$`n` and $`d` is the span of words in coloured generators of total degree $`d`.
 
-These pieces are always closed under multiplication. For homogeneous parameters they form a
-genuine grading: every defining relation, multiplied on the right by a sequence idempotent, is
-homogeneous, so the presentation supplies an inverse to the map summing the pieces. This holds
-over every commutative coefficient ring and for every number of strands. The grading is
-available as an instance under `Fact P.IsHomogeneous`, and `liftGraded` constructs graded
+These pieces are always closed under multiplication. For homogeneous parameters they form a genuine
+grading: every defining relation, multiplied on the right by a sequence idempotent, is homogeneous,
+so the presentation supplies an inverse to the map summing the pieces. This holds over every
+commutative coefficient ring and for every number of strands. The grading is available as an
+instance under a {name}`Fact` stating that the parameters $`P` are homogeneous, and
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.liftGraded)}`liftGraded` constructs graded
 representations from generators whose coloured products are homogeneous.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.1, for the degrees of coloured generators.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §1.
-* The word-span and direct-sum construction follows `TauCeti.Algebra.NilHecke.Grading`, using the
-  shared `TauCeti.GradedAlgebra.wordSpan` machinery.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §1.
+* The word-span and direct-sum construction follows
+  {module -checked}`TauCeti.Algebra.NilHecke.Grading`, using the shared
+  {name}`TauCeti.GradedAlgebra.wordSpan` machinery.
 -/
 
 public section
@@ -51,8 +57,9 @@ section Degree
 
 variable {I : Type*} (A : SymmetrizableDatum I) (n : ℕ)
 
-/-- The degree of the coloured generator `g e(i)`: `0` for an idempotent, `2d_(iᵣ)` for the dot
-on strand `r`, and the crossing degree of the colours `iᵣ, iᵣ₊₁` for the crossing `ψᵣ`. -/
+/-- The degree of the coloured generator $`g\,e(i)`: $`0` for an idempotent, $`2d_{i_r}` for the dot
+on strand $`r`, and the crossing degree of the colours $`i_r, i_{r+1}` for the crossing $`\psi_r`.
+-/
 def generatorDegree : Generator I n × (Fin n → I) → ℤ
   | (.idempotent _, _) => 0
   | (.dot r, i) => 2 * A.symmetrizer (i r)
@@ -78,8 +85,8 @@ end Degree
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) {n : ℕ}
 
-/-- The coloured generator `g e(i)`: the presentation generator `g` followed on the right by the
-sequence idempotent `e(i)`. -/
+/-- The coloured generator $`g\,e(i)`: the presentation generator $`g` followed on the right by the
+sequence idempotent $`e(i)`. -/
 def coloredGenerator (s : Generator I n × (Fin n → I)) : QuiverHeckeAlgebra P n :=
   mkAlgHom (FreeAlgebra.ι k s.1) * e s.2
 
@@ -113,8 +120,8 @@ theorem adjoin_range_coloredGenerator :
   · simpa using hsum (.crossing r)
 
 variable (n) in
-/-- The span of words in coloured generators of total degree `d`. For homogeneous parameters
-these pieces grade the quiver Hecke algebra (`isInternal_gradedPiece`). -/
+/-- The span of words in coloured generators of total degree {lean}`d`. For homogeneous parameters
+these pieces grade the quiver Hecke algebra ({forward}`isInternal_gradedPiece`). -/
 def gradedPiece (d : ℤ) : Submodule k (QuiverHeckeAlgebra P n) :=
   TauCeti.GradedAlgebra.wordSpan k (coloredGenerator P) (generatorDegree A n) d
 
@@ -134,8 +141,8 @@ theorem word_mem_gradedPiece {d : ℤ} {l : List (Generator I n × (Fin n → I)
     (l.map (coloredGenerator P)).prod ∈ gradedPiece P n d :=
   TauCeti.GradedAlgebra.prod_mem_wordSpan_of_eq hl
 
-/-- A submodule contains the degree-`d` piece exactly when it contains every word of coloured
-generators of degree `d`. -/
+/-- A submodule contains the degree-{lean}`d` piece exactly when it contains every word of coloured
+generators of degree {lean}`d`. -/
 theorem gradedPiece_le_iff (d : ℤ) (p : Submodule k (QuiverHeckeAlgebra P n)) :
     gradedPiece P n d ≤ p ↔
       ∀ l : List (Generator I n × (Fin n → I)), (l.map (generatorDegree A n)).sum = d →
@@ -147,11 +154,11 @@ theorem coloredGenerator_mem_gradedPiece (s : Generator I n × (Fin n → I)) :
     coloredGenerator P s ∈ gradedPiece P n (generatorDegree A n s) :=
   TauCeti.GradedAlgebra.mem_wordSpan_self _ _ s
 
-/-- Sequence idempotents have degree `0`. -/
+/-- Sequence idempotents have degree $`0`. -/
 theorem e_mem_gradedPiece (i : Fin n → I) : e (P := P) i ∈ gradedPiece P n 0 := by
   simpa using coloredGenerator_mem_gradedPiece P (.idempotent i, i)
 
-/-- The dot on strand `r` next to `e(i)` has degree `2d_(iᵣ)`. -/
+/-- The dot on strand {lean}`r` next to $`e(i)` has degree $`2d_{i_r}`. -/
 theorem y_mul_e_mem_gradedPiece (r : Fin n) (i : Fin n → I) :
     y r * e (P := P) i ∈ gradedPiece P n (2 * A.symmetrizer (i r)) := by
   simpa using coloredGenerator_mem_gradedPiece P (.dot r, i)
@@ -163,7 +170,7 @@ theorem y_sub_y_mul_e_mem_gradedPiece (a b : Fin n) (i : Fin n → I)
   rw [sub_mul]
   exact sub_mem (y_mul_e_mem_gradedPiece P a i) (hi ▸ y_mul_e_mem_gradedPiece P b i)
 
-/-- The crossing `ψᵣ` next to `e(i)` has degree `-(α_(iᵣ), α_(iᵣ₊₁))`. -/
+/-- The crossing $`\psi_r` next to $`e(i)` has degree $`-(\alpha_{i_r}, \alpha_{i_{r+1}})`. -/
 theorem psi_mul_e_mem_gradedPiece (r : Fin (n - 1)) (i : Fin n → I) :
     psi r * e (P := P) i ∈
       gradedPiece P n (A.crossingDegree (i ⟨r, by omega⟩) (i ⟨r + 1, by omega⟩)) := by
@@ -218,8 +225,8 @@ theorem e_mul_psi_prod_wordProd (ω : List (Fin (n - 1))) (j : Fin n → I) :
       (List.map_congr_left fun r _ => (BraidGroup.transposition_eq_swap r).symm)
   rw [e_mul_psi_prod, hswap]
 
-/-- A crossing word followed by `e(i)` has the degree computed by
-`SymmetrizableDatum.wordDegree` on the source colours `i`. -/
+/-- A crossing word followed by $`e(i)` has the degree computed by
+{name}`SymmetrizableDatum.wordDegree` on the source colours {lean}`i`. -/
 theorem psi_prod_mul_e_mem_gradedPiece (ω : List (Fin (n - 1))) (i : Fin n → I) :
     (ω.map psi).prod * e (P := P) i ∈ gradedPiece P n (A.wordDegree ω i) := by
   rw [A.wordDegree_def]
@@ -227,7 +234,7 @@ theorem psi_prod_mul_e_mem_gradedPiece (ω : List (Fin (n - 1))) (i : Fin n → 
     (fun r j => by simpa only [BraidGroup.mk_eq_strand, BraidGroup.mk_eq_strandSucc]
       using psi_mul_e_mem_gradedPiece P r j) (e_mul_psi_prod_wordProd P) ω i
 
-/-- A weighted homogeneous dot polynomial followed by `e(i)` has its weighted degree. -/
+/-- A weighted homogeneous dot polynomial followed by $`e(i)` has its weighted degree. -/
 theorem orderedProdEval_mul_e_mem_gradedPiece_of_isWeightedHomogeneous
     (i : Fin n → I) {p : MvPolynomial (Fin n) k} {D : ℤ}
     (hp : p.IsWeightedHomogeneous (fun r => 2 * (A.symmetrizer (i r) : ℤ)) D) :
@@ -240,7 +247,7 @@ theorem orderedProdEval_mul_e_mem_gradedPiece_of_isWeightedHomogeneous
     (fun r => by simpa using y_mul_e_mem_gradedPiece P r i) hp
   simpa using SetLike.mul_mem_graded hy (e_mem_gradedPiece P i)
 
-/-- A dot monomial `y^a` followed by `e(i)` has degree `∑ᵣ 2 aᵣ d_(iᵣ)`. -/
+/-- A dot monomial $`y^a` followed by $`e(i)` has degree $`\sum_r 2 a_r d_{i_r}`. -/
 theorem orderedProdEval_monomial_mul_e_mem_gradedPiece (a : Fin n →₀ ℕ) (i : Fin n → I) :
     orderedProdEval y (monomial a (1 : k)) * e (P := P) i ∈
       gradedPiece P n (Finsupp.weight (fun r => 2 * A.symmetrizer (i r)) a) := by
@@ -248,8 +255,8 @@ theorem orderedProdEval_monomial_mul_e_mem_gradedPiece (a : Fin n →₀ ℕ) (i
     orderedProdEval_mul_e_mem_gradedPiece_of_isWeightedHomogeneous P i
       (isWeightedHomogeneous_monomial (fun r => 2 * (A.symmetrizer (i r) : ℤ)) a (1 : k) rfl)
 
-/-- The straightening element `ψ_ω y^a e(i)` is homogeneous of the crossing degree of `ω` on `i`
-plus the degree of the dot monomial. -/
+/-- The straightening element $`\psi_{\omega} y^a e(i)` is homogeneous of the crossing degree of
+{lean}`ω` on {lean}`i` plus the degree of the dot monomial. -/
 theorem psi_prod_mul_monomial_mul_e_mem_gradedPiece (ω : List (Fin (n - 1))) (a : Fin n →₀ ℕ)
     (i : Fin n → I) :
     (ω.map psi).prod * orderedProdEval y (monomial a (1 : k)) * e (P := P) i ∈
@@ -331,7 +338,7 @@ private theorem ext_liftGen {a b : ⨁ c, gradedPiece P n c}
   rw [← mul_one a, ← mul_one b, ← sum_liftGen_idempotent, Finset.mul_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => h i
 
-/-- The sequence produced by a lifted generator from the sequence `i` on its right. -/
+/-- The sequence produced by a lifted generator from the sequence $`i` on its right. -/
 private def target : Generator I n → (Fin n → I) → (Fin n → I)
   | .crossing r, i => i ∘ Equiv.swap ⟨r, by omega⟩ ⟨r + 1, by omega⟩
   | _, i => i
@@ -355,7 +362,7 @@ private theorem liftGen_mul_eq (g : Generator I n) (i : Fin n → I) :
     rw [psi_mul_e, ← mul_assoc, e_mul_e]
     simp
 
-/-- A homogeneous element of the direct sum whose left colour sequence is `j`. -/
+/-- A homogeneous element of the direct sum whose left colour sequence is {lean}`j`. -/
 private structure IsColored (c : ⨁ d, gradedPiece P n d) (d : ℤ) (j : Fin n → I) : Prop where
   mem : c ∈ DirectSum.summand k (fun c => gradedPiece P n c) d
   idempotent_mul : liftGen P n (.idempotent j) * c = c
@@ -478,7 +485,7 @@ private theorem liftGen_crossing_mul_crossing {r s : Fin (n - 1)} (h : (r : ℕ)
   · simp only [map_mul, coeAlgHom_liftGen, mkAlgHom_crossing, mkAlgHom_idempotent]
     rw [← mul_assoc, (commute_psi (.inl h)).eq, mul_assoc]
 
-/-- The equal-colour correction term of the dot–crossing relations, an idempotent of degree `0`,
+/-- The equal-colour correction term of the dot–crossing relations, an idempotent of degree $`0`,
 lies in any degree that vanishes when the correction is present. -/
 private theorem ite_mul_liftGen_idempotent_mem {c : Prop} [Decidable c] {d : ℤ} (i : Fin n → I)
     (hd : c → 0 = d) :
@@ -694,7 +701,7 @@ Hecke algebra. -/
 instance instGradedAlgebra : GradedAlgebra (gradedPiece P n) :=
   (isInternal_gradedPiece P (Fact.out)).gradedAlgebra
 
-/-- An element is homogeneous of degree `d` exactly when its components of other degrees
+/-- An element is homogeneous of degree {lean}`d` exactly when its components of other degrees
 vanish. -/
 theorem mem_gradedPiece_iff {d : ℤ} {a : QuiverHeckeAlgebra P n} :
     a ∈ gradedPiece P n d ↔
@@ -703,14 +710,14 @@ theorem mem_gradedPiece_iff {d : ℤ} {a : QuiverHeckeAlgebra P n} :
   rw [hsup, TauCeti.DirectSum.mem_iSup_iff_decompose_eq_zero (gradedPiece P n) {d}]
   simp [Set.mem_singleton_iff]
 
-/-- The homogeneous decomposition of a sequence idempotent has only its degree-`0` summand. -/
+/-- The homogeneous decomposition of a sequence idempotent has only its degree-$`0` summand. -/
 @[simp]
 theorem decompose_e (i : Fin n → I) :
     DirectSum.decompose (gradedPiece P n) (e i) =
       DirectSum.of (fun d => gradedPiece P n d) 0 ⟨e i, e_mem_gradedPiece P i⟩ :=
   DirectSum.decompose_of_mem _ (e_mem_gradedPiece P i)
 
-/-- The homogeneous decomposition of a coloured dot has only its degree-`2d_(iᵣ)` summand. -/
+/-- The homogeneous decomposition of a coloured dot has only its degree-$`2d_{i_r}` summand. -/
 theorem decompose_y_mul_e (r : Fin n) (i : Fin n → I) :
     DirectSum.decompose (gradedPiece P n) (y r * e i) =
       DirectSum.of (fun d => gradedPiece P n d) (2 * A.symmetrizer (i r))

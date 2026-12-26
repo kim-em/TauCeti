@@ -6,27 +6,32 @@ Authors: Codex, Claude
 module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the Tate cup product
 
-For a finite group `G`, the tensor associator identifies the two ways to cup three Tate classes
-`x`, `y`, `z` of arbitrary integer degrees `p`, `q`, `s`:
-`α ((x ∪ y) ∪ z) = x ∪ (y ∪ z)` (`TauCeti.TateCohomology.cup_assoc`). Products of three Tate
-classes may therefore be rebracketed freely, whatever their degrees.
+For a finite group $`G`, the tensor associator identifies the two ways to cup three Tate classes
+$`x`, $`y`, $`z` of arbitrary integer degrees $`p`, $`q`, $`s`:
+$`\alpha ((x \cup y) \cup z) = x \cup (y \cup z)` ({forward}`TauCeti.TateCohomology.cup_assoc`).
+Products of three Tate classes may therefore be rebracketed freely, whatever their degrees.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.cup_assoc`: associativity of the Tate cup product in all integer
+* {forward}`TauCeti.TateCohomology.cup_assoc`: associativity of the Tate cup product in all integer
   tridegrees.
-* `TauCeti.TateCohomology.cupH0_cup_assoc`, `TauCeti.TateCohomology.cup_cupH0_assoc`,
-  `TauCeti.TateCohomology.cupH0_assoc_zero`: its forms with a degree-zero class, in the simp normal
-  form where the degree-zero products are written with `cupH0` and `cup0H`.
+* {forward}`TauCeti.TateCohomology.cupH0_cup_assoc`,
+  {forward}`TauCeti.TateCohomology.cup_cupH0_assoc`,
+  {forward}`TauCeti.TateCohomology.cupH0_assoc_zero`: its forms with a degree-zero class, in the
+  simp normal form where the degree-zero products are written with
+  {name}`TauCeti.TateCohomology.cupH0` and {name}`TauCeti.TateCohomology.cup0H`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Preliminaries §2.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Preliminaries §2.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -68,7 +73,7 @@ sequence with `N`, which is split `k`-linearly, by `cup_δ_of_leftInverse` in al
 signs agree. -/
 
 /-- The associator commutes with the connecting maps of the tensor products of a short exact
-sequence with `M ⊗ N` and with `N` and then `M`. -/
+sequence with $`M \otimes N` and with {lean}`N` and then {lean}`M`. -/
 private theorem map_associator_δ (M N : Rep k G) {S : ShortComplex (Rep k G)}
     (h₁ : (S.map (tensorLeft (M ⊗ N))).ShortExact)
     (h₂ : ((S.map (tensorLeft N)).map (tensorLeft M)).ShortExact) (n : ℤ)
@@ -81,8 +86,8 @@ private theorem map_associator_δ (M N : Rep k G) {S : ShortComplex (Rep k G)}
     using congrArg (fun φ ↦ φ w)
       (_root_.TateCohomology.δ_naturality h₁ h₂ (S.mapNatTrans (tensorLeftTensor M N).hom) n)
 
-/-- Associativity for a last class of degree `s ≥ 0` in the upward shift of `P` implies
-associativity for a last class of degree `s + 1` in `P`. -/
+/-- Associativity for a last class of degree $`s \ge 0` in the upward shift of {lean}`P` implies
+associativity for a last class of degree $`s + 1` in {lean}`P`. -/
 private theorem cup_assoc_add_one (M N P : Rep k G) {p q s r₂ r : ℤ} (hs : 0 ≤ s)
     (h₂ : q + s = r₂) (h : p + q + s = r) (x : tateCohomology M p) (y : tateCohomology N q)
     (ih : ∀ z : tateCohomology (dimensionShiftUp P) s,
@@ -117,8 +122,8 @@ private theorem cup_assoc_add_one (M N P : Rep k G) {p q s r₂ r : ℤ} (hs : 0
   dsimp only [ShortComplex.map_X₁, ShortComplex.map_X₃, curriedTensor_obj_obj] at hR
   rw [hL, ih, hR, smul_smul, ← Int.negOnePow_add, add_comm q p]
 
-/-- Associativity for a last class of degree `s + 1` in the downward shift of `P`, where `s < 0`,
-implies associativity for a last class of degree `s` in `P`. -/
+/-- Associativity for a last class of degree $`s + 1` in the downward shift of {lean}`P`, where
+$`s < 0`, implies associativity for a last class of degree {lean}`s` in {lean}`P`. -/
 private theorem cup_assoc_of_add_one (M N P : Rep k G) {p q s r₂ r : ℤ} (hs : s < 0)
     (h₂ : q + s = r₂) (h : p + q + s = r) (x : tateCohomology M p) (y : tateCohomology N q)
     (ih : ∀ z : tateCohomology (dimensionShiftDown P) (s + 1),
@@ -206,8 +211,9 @@ private theorem cup_assoc_of_neg (M N P : Rep k G) {p q s r₂ r : ℤ} (hs : s 
     exact cup_assoc_of_add_one M N P hs h₂ h x y
       (ih (dimensionShiftDown P) (Int.negSucc_lt_zero n) (by omega) (by omega)) z
 
-/-- **Associativity of the Tate cup product** in all integer tridegrees: for classes `x`, `y`, `z`
-of degrees `p`, `q`, `s`, the tensor associator carries `(x ∪ y) ∪ z` to `x ∪ (y ∪ z)`. -/
+/-- *Associativity of the Tate cup product* in all integer tridegrees: for classes {lean}`x`,
+{lean}`y`, {lean}`z` of degrees {lean}`p`, {lean}`q`, {lean}`s`, the tensor associator carries
+$`(x \cup y) \cup z` to $`x \cup (y \cup z)`. -/
 @[simp]
 theorem cup_assoc (M N P : Rep k G) {p q s r₁ r₂ r : ℤ} (h₁ : p + q = r₁) (h₂ : q + s = r₂)
     (h : r₁ + s = r) (x : tateCohomology M p) (y : tateCohomology N q)
@@ -221,7 +227,7 @@ theorem cup_assoc (M N P : Rep k G) {p q s r₁ r₂ r : ℤ} (h₁ : p + q = r�
   · exact cup_assoc_of_neg M N P hs h₂ h x y z
 
 /-- Associativity of the Tate cup product when the middle class has degree zero, in the simp
-normal form where the degree-zero cups are written with `cupH0` and `cup0H`. -/
+normal form where the degree-zero cups are written with {name}`cupH0` and {name}`cup0H`. -/
 @[simp]
 theorem cup_cupH0_assoc (M N P : Rep k G) {p q r : ℤ} (h : p + q = r)
     (x : tateCohomology M p) (y : tateCohomology N 0)
@@ -232,7 +238,7 @@ theorem cup_cupH0_assoc (M N P : Rep k G) {p q r : ℤ} (h : p + q = r)
   simpa only [cup_zero_right, cup_zero_left] using cup_assoc M N P (add_zero p) (zero_add q) h x y z
 
 /-- Associativity of the Tate cup product when the last class has degree zero, in the simp normal
-form where the degree-zero cups are written with `cupH0`. -/
+form where the degree-zero cups are written with {name}`cupH0`. -/
 @[simp]
 theorem cupH0_cup_assoc (M N P : Rep k G) {p q r : ℤ} (h : p + q = r)
     (x : tateCohomology M p) (y : tateCohomology N q)

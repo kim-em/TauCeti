@@ -9,22 +9,24 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Lattice
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Permutation.Augmentation
 public import TauCeti.RepresentationTheory.Augmentation.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Herbrand quotients of lattices spanning a sum-zero permutation representation
 
-An integral representation spanning the sum-zero permutation representation over a
-nontrivial `ℚ`-algebra has the same Herbrand quotient as the standard integral augmentation
-lattice. For a finite cyclic group this is the product of the orbit-stabilizer orders divided
-by the group order.
+An integral representation spanning the sum-zero permutation representation over a nontrivial
+$`\mathbb{Q}`-algebra has the same Herbrand quotient as the standard integral augmentation lattice.
+For a finite cyclic group this is the product of the orbit-stabilizer orders divided by the group
+order.
 
 This is the representation-theoretic comparison used with logarithmic unit lattices: it
 needs an equivariant scalar-extension map, not just equality of ranks. The standard comparison
-map is `augmentationScalarMap`; Tate's lattice lemma handles the other lattice.
+map is {forward}`TauCeti.augmentationScalarMap`; Tate's lattice lemma handles the other lattice.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §3, the Herbrand quotient of units.
-* J. Tate, *Global class field theory*, in Cassels and Fröhlich, *Algebraic Number Theory*,
+* J. S. Milne, _Class Field Theory_, Chapter VII, §3, the Herbrand quotient of units.
+* J. Tate, _Global class field theory_, in Cassels and Fröhlich, _Algebraic Number Theory_,
   Chapter VII.
 -/
 

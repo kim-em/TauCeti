@@ -7,38 +7,45 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
 public import TauCeti.RepresentationTheory.Induction.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula on finite-dimensional representations
 
-For a finite-index subgroup `S ≤ G` over a field `k`, this file specializes the projection formula
-`TauCeti.indProjection` of `TauCeti/RepresentationTheory/Induction/Projection.lean` to
-finite-dimensional representations, as
+For a finite-index subgroup $`S \le G` over a field $`k`, this file specializes the projection
+formula {name}`TauCeti.indProjection` of {module}`TauCeti.RepresentationTheory.Induction.Projection`
+to finite-dimensional representations, as
 
-`Ind_S^G (A ⊗ Res_S^G B) ≅ (Ind_S^G A) ⊗ B`  in  `FDRep k G`.
+$`\operatorname{Ind}_S^G(A \otimes \operatorname{Res}_S^G B) \cong (\operatorname{Ind}_S^G A) \otimes B`
+in {name}`FDRep` $`k` $`G`.
 
-The forgetful functor `forget₂ (FDRep k G) (Rep k G)` is fully faithful, so the isomorphism is
-obtained as the preimage of its `Rep k G` counterpart, conjugated by the comparison
-`TauCeti.indFDRepForgetIso` between the small carrier chosen by `TauCeti.indFDRep` and Mathlib's.
+The forgetful functor {name}`CategoryTheory.forget₂` from {name}`FDRep` $`k` $`G` to {name}`Rep`
+$`k` $`G` is fully faithful, so the isomorphism is obtained as the preimage of its {name}`Rep` $`k`
+$`G` counterpart, conjugated by the comparison {name}`TauCeti.indFDRepForgetIso` between the small
+carrier chosen by {name}`TauCeti.indFDRep` and Mathlib's.
 
 ## Main definitions
 
-* `TauCeti.indFDRepProjection`: the projection formula in `FDRep k G` for a finite-index subgroup.
+* {forward}`TauCeti.indFDRepProjection`: the projection formula in {name}`FDRep` $`k` $`G` for a
+  finite-index subgroup.
 
 ## Main statements
 
-* `TauCeti.forget₂_map_indFDRepProjection_hom`: what `TauCeti.indFDRepProjection` is, read through
-  the forgetful functor.
+* {forward}`TauCeti.forget₂_map_indFDRepProjection_hom`: what {forward}`TauCeti.indFDRepProjection`
+  is, read through the forgetful functor.
 
 ## Implementation notes
 
 The subgroup has finite index because that is what keeps an induced representation
-finite-dimensional. The ambient group is confined to the universe of `k` by the proof route
-through the `Rep`-level `TauCeti.indProjection`, not by the statement: `FDRep k G` is monoidal for
-`G` in any universe, so both sides of the isomorphism elaborate with `G` free. Lifting the
-restriction would mean rebuilding the isomorphism at the universe-polymorphic
-`Representation.Equiv` level, which needs a tensor-congruence for `Representation.Equiv` that the
-library does not have.
+finite-dimensional. The ambient group is confined to the universe of $`k` by the proof route
+through the {name}`Rep`-level {name}`TauCeti.indProjection`, not by the statement:
+{name}`FDRep` $`k` $`G` is monoidal for $`G` in any universe, so both sides
+of the isomorphism elaborate with $`G` free.
+Lifting the restriction would mean rebuilding the isomorphism at the universe-polymorphic
+{name}`Representation.Equiv` level, which needs a tensor-congruence for {name}`Representation.Equiv`
+that the library does not have.
 -/
 
 public section
@@ -51,11 +58,14 @@ universe u
 
 variable {k G : Type u} [Field k] [Group G] {S : Subgroup G} [S.FiniteIndex]
 
-/-- **The projection formula on finite-dimensional representations**,
-`Ind_S^G (A ⊗ Res_S^G B) ≅ (Ind_S^G A) ⊗ B` in `FDRep k G`.
+/-- *The projection formula on finite-dimensional representations*,
+$`\operatorname{Ind}_S^G(A \otimes \operatorname{Res}_S^G B) \cong (\operatorname{Ind}_S^G A) \otimes B`
+in {lean}`FDRep k G`.
 
 On isomorphism classes this becomes the statement that induction is a homomorphism of modules over
-the representation ring, `TauCeti.repRingInd_mul_repRingRes`. -/
+the representation ring,
+{name (scope := "TauCeti.RepresentationTheory.RepresentationRing.Induction")}`TauCeti.repRingInd_mul_repRingRes`.
+-/
 noncomputable def indFDRepProjection (A : FDRep k S) (B : FDRep k G) :
     indFDRep (A ⊗ (Action.res (FGModuleCat k) S.subtype).obj B) ≅ indFDRep A ⊗ B :=
   (forget₂ (FDRep k G) (Rep k G)).preimageIso
@@ -68,9 +78,9 @@ noncomputable def indFDRepProjection (A : FDRep k S) (B : FDRep k G) :
           -- an `Iso.refl` in this position exhausts the heartbeat budget in `whnf`.
           (eqToIso (FDRep.forget₂_obj_tensor (indFDRep A) B).symm))))
 
-/-- Read through the fully faithful `forget₂ (FDRep k G) (Rep k G)`, the forward direction of
-`TauCeti.indFDRepProjection` is the `Rep`-level projection formula conjugated by the small-carrier
-comparisons `TauCeti.indFDRepForgetIso`. -/
+/-- Read through the fully faithful {lean}`forget₂ (FDRep k G) (Rep k G)`, the forward direction of
+{name}`TauCeti.indFDRepProjection` is the {name}`Rep`-level projection formula conjugated by the
+small-carrier comparisons {name}`TauCeti.indFDRepForgetIso`. -/
 theorem forget₂_map_indFDRepProjection_hom (A : FDRep k S) (B : FDRep k G) :
     (forget₂ (FDRep k G) (Rep k G)).map (indFDRepProjection A B).hom =
       (indFDRepForgetIso (A ⊗ (Action.res (FGModuleCat k) S.subtype).obj B)).hom ≫

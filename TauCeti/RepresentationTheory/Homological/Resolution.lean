@@ -10,62 +10,73 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 public import Mathlib.RepresentationTheory.Coinduced
 public import TauCeti.RepresentationTheory.Augmentation.Basic
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard and bar resolutions along a group homomorphism
 
-`MonoidHom.standardComplexMap` applies a monoid homomorphism to each entry of a standard
+{forward}`MonoidHom.standardComplexMap` applies a monoid homomorphism to each entry of a standard
 generator. It commutes with the alternating boundary, preserves the augmentation, and
 respects identity and composition without assumptions on restriction of projectives.
 These are Amelia Livingston's standard complexes from Mathlib; the degreewise maps use
-`MulActionHom.toRepRes`, built from `MonoidAlgebra.mapDomainLinearMap`.
+{name}`MulActionHom.toRepRes`, built from {name}`MonoidAlgebra.mapDomainLinearMap`.
 
-Let `f : H →* G` be a homomorphism of groups. The bar resolution `Rep.barComplex k H` of the
-trivial representation `k` of `H` maps to the restriction along `f` of the bar resolution of `G`:
-in degree `n` a basis element `(h₁, …, hₙ)` is sent to `(f h₁, …, f hₙ)`. This file constructs
-that chain map, `TauCeti.Rep.barComplex.resChainMap`, and checks that it lies over the identity of
-`k`. When restriction along `f` preserves projectives, it is therefore a morphism of projective
+Let $`f`, a monoid homomorphism from $`H` to $`G`, be a homomorphism of groups. The bar
+resolution {name}`Rep.barComplex` of the trivial representation $`k` of $`H` maps to the
+restriction along $`f` of the bar resolution of $`G`: in degree $`n` a basis element
+$`(h_1, \ldots, h_n)` is sent to $`(f h_1, \ldots, f h_n)`. This file constructs that chain map,
+{forward}`TauCeti.Rep.barComplex.resChainMap`, and checks that it lies over the identity of $`k`.
+When restriction along $`f` preserves projectives, it is therefore a morphism of projective
 resolutions of the trivial representation.
 
-To make the last statement checkable, the file also computes the augmentations of Mathlib's
-standard and bar resolutions on basis elements: both send a basis element with coefficient `r` to
-`r`. On the way it records both directions of the comparison `Rep.diagonalSuccIsoFree` between the
-bar and standard resolutions on basis elements, `(g, (g₁, …, gₙ)) ↦ g • (1, g₁, g₁g₂, …, g₁⋯gₙ)`
-and `(y₀, …, yₙ) ↦ y₀ • (y₀⁻¹y₁, …, yₙ₋₁⁻¹yₙ)`, and proves that `Rep.barComplex.isoStandardComplex`
-intertwines `TauCeti.Rep.barComplex.resChainMap` with `MonoidHom.standardComplexMap` along any
-group homomorphism.
+To make the last statement checkable, the file also computes the augmentations of Mathlib's standard
+and bar resolutions on basis elements: both send a basis element with coefficient $`r` to $`r`. On
+the way it records both directions of the comparison {name}`Rep.diagonalSuccIsoFree` between the bar
+and standard resolutions on basis elements,
+$`(g, (g_1, \ldots, g_n)) \mapsto g \cdot (1, g_1, g_1g_2, \ldots, g_1\cdots g_n)` and
+$`(y_0, \ldots, y_n) \mapsto y_0 \cdot (y_0^{-1}y_1, \ldots, y_{n-1}^{-1}y_n)`, and proves that
+{name}`Rep.barComplex.isoStandardComplex` intertwines {forward}`TauCeti.Rep.barComplex.resChainMap`
+with {forward}`MonoidHom.standardComplexMap` along any group homomorphism.
 
-The chain map is what identifies Mathlib's Shapiro isomorphism `groupCohomology.coindIso`, which is
-defined through `Ext`, with an explicit map on inhomogeneous cochains.
+The chain map is what identifies Mathlib's Shapiro isomorphism
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Shapiro")}`groupCohomology.coindIso`,
+which is defined through {name (full := CategoryTheory.Abelian.Ext)}`Ext`, with an explicit map
+on inhomogeneous cochains.
 
 ## Main definitions
 
-* `TauCeti.Rep.barComplex.resHom`: the degree-`n` component `k[Hⁿ] ⊗ k[H] ⟶ k[Gⁿ] ⊗ k[G]`.
-* `TauCeti.Rep.barComplex.resChainMap`: the chain map from the bar resolution of `H` to the
-  restriction of the bar resolution of `G`.
+* {forward}`TauCeti.Rep.barComplex.resHom`: the degree-$`n` component
+  $`k[H^n] \otimes k[H] \longrightarrow k[G^n] \otimes k[G]`.
+* {forward}`TauCeti.Rep.barComplex.resChainMap`: the chain map from the bar resolution of $`H` to
+  the restriction of the bar resolution of $`G`.
 
 ## Main results
 
-* `TauCeti.Rep.diagonalSuccIsoFree_inv_hom_single` and
-  `TauCeti.Rep.diagonalSuccIsoFree_hom_hom_single`: both directions of the comparison between the
-  bar and standard resolutions on basis elements.
-* `TauCeti.Rep.standardComplex.εToSingle₀_f_zero`: the augmentation of the standard complex in
-  degree `0` is `Rep.standardComplex.ε`.
-* `TauCeti.Rep.standardResolution_π`, `TauCeti.Rep.barResolution_π`,
-  `TauCeti.Rep.standardResolution_π_f_zero_single`, and
-  `TauCeti.Rep.barResolution_π_f_zero_single`: the augmentations of the standard and bar
+* {forward}`TauCeti.Rep.diagonalSuccIsoFree_inv_hom_single` and
+  {forward}`TauCeti.Rep.diagonalSuccIsoFree_hom_hom_single`: both directions of the comparison
+  between the bar and standard resolutions on basis elements.
+* {forward}`TauCeti.Rep.standardComplex.εToSingle₀_f_zero`: the augmentation of the standard complex
+  in degree $`0` is {name}`Rep.standardComplex.ε`.
+* {forward}`TauCeti.Rep.standardResolution_π`, {forward}`TauCeti.Rep.barResolution_π`,
+  {forward}`TauCeti.Rep.standardResolution_π_f_zero_single`, and
+  {forward}`TauCeti.Rep.barResolution_π_f_zero_single`: the augmentations of the standard and bar
   resolutions and their values on basis elements.
-* `TauCeti.Rep.barComplex.resChainMap_f_zero_comp_π`: the chain map lies over the identity of `k`.
-* `MonoidHom.barComplex_isoStandardComplex_hom_naturality` and
-  `MonoidHom.barComplex_isoStandardComplex_inv_naturality`: Mathlib's isomorphism between the bar
-  and standard complexes commutes with change of groups along any group homomorphism.
+* {forward}`TauCeti.Rep.barComplex.resChainMap_f_zero_comp_π`: the chain map lies over the identity
+  of $`k`.
+* {forward}`MonoidHom.barComplex_isoStandardComplex_hom_naturality` and
+  {forward}`MonoidHom.barComplex_isoStandardComplex_inv_naturality`: Mathlib's isomorphism between
+  the bar and standard complexes commutes with change of groups along any group homomorphism.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter I, §5 (the bar resolution) and Chapter III, §8 (change of groups).
-* The proof of `diagonalSuccIsoFree_inv_hom_single` adapts Amelia Livingston's computation in
-  Mathlib's `Rep.barComplex.d_comp_diagonalSuccIsoFree_inv_eq`.
+* The proof of
+  {forward (full := TauCeti.Rep.diagonalSuccIsoFree_inv_hom_single)}`diagonalSuccIsoFree_inv_hom_single`
+  adapts Amelia Livingston's computation in Mathlib's
+  {name}`Rep.barComplex.d_comp_diagonalSuccIsoFree_inv_eq`.
 -/
 
 public section
@@ -78,8 +89,8 @@ open _root_.Rep
 
 universe u
 
-/-- In degree `0` the augmentation `Rep.standardComplex.εToSingle₀` of the standard complex is
-`Rep.standardComplex.ε`. -/
+/-- In degree $`0` the augmentation {name}`Rep.standardComplex.εToSingle₀` of the standard complex
+is {name}`Rep.standardComplex.ε`. -/
 @[simp]
 theorem standardComplex.εToSingle₀_f_zero {k G : Type u} [CommRing k] [Monoid G] :
     (standardComplex.εToSingle₀ k G).f 0 =
@@ -98,9 +109,9 @@ theorem standardComplex.ε_eq_permutationAugmentation {k G : Type u} [CommRing k
 
 variable {k G H : Type u} [CommRing k] [Group G] [Group H]
 
-/-- The comparison `Rep.diagonalSuccIsoFree` between the bar and standard resolutions sends the
-basis element `(g₁, …, gₘ)` with coefficient `r • g` to `g • (1, g₁, g₁g₂, …, g₁⋯gₘ)` with
-coefficient `r`. -/
+/-- The comparison {name}`Rep.diagonalSuccIsoFree` between the bar and standard resolutions sends
+the basis element $`(g_1, \ldots, g_m)` with coefficient $`r \cdot g` to
+$`g \cdot (1, g_1, g_1g_2, \ldots, g_1\cdots g_m)` with coefficient {lean}`r`. -/
 theorem diagonalSuccIsoFree_inv_hom_single (m : ℕ) (x : Fin m → G) (g : G) (r : k) :
     (diagonalSuccIsoFree k G m).inv.hom (single x (MonoidAlgebra.single g r)) =
       MonoidAlgebra.single (g • Fin.partialProd x) r := by
@@ -117,9 +128,9 @@ theorem diagonalSuccIsoFree_inv_hom_single (m : ℕ) (x : Fin m → G) (g : G) (
       (Action.diagonalSuccIsoTensorTrivial G m).inv (g, x) ((1 : k) * r))).trans ?_
   rw [one_mul, Action.diagonalSuccIsoTensorTrivial_inv_hom_apply]
 
-/-- The homogeneous-to-inhomogeneous comparison `(Rep.diagonalSuccIsoFree k G m).hom` sends the
-standard basis element `(y₀, …, yₘ)` with coefficient `r` to the bar basis element
-`(y₀⁻¹y₁, …, yₘ₋₁⁻¹yₘ)` with group coefficient `r • y₀`. -/
+/-- The homogeneous-to-inhomogeneous comparison {lean}`(Rep.diagonalSuccIsoFree k G m).hom` sends
+the standard basis element $`(y_0, \ldots, y_m)` with coefficient {lean}`r` to the bar basis element
+$`(y_0^{-1}y_1, \ldots, y_{m-1}^{-1}y_m)` with group coefficient $`r \cdot y_0`. -/
 theorem diagonalSuccIsoFree_hom_hom_single (m : ℕ) (y : Fin (m + 1) → G) (r : k) :
     (diagonalSuccIsoFree k G m).hom.hom (MonoidAlgebra.single y r) =
       single (fun i : Fin m ↦ (y i.castSucc)⁻¹ * y i.succ)
@@ -133,21 +144,22 @@ theorem diagonalSuccIsoFree_hom_hom_single (m : ℕ) (y : Fin (m + 1) → G) (r 
 -- `barResolution_π_f_zero_single`, `barComplex.resChainMap_f_zero_comp_π`) state augmentation
 -- identities in terms of `(standardResolution k G).π` and `(barResolution k G).π`, matching
 -- Mathlib's `@[simps complex]` on `Rep.barResolution`.
-/-- The augmentation of `Rep.standardResolution` is `Rep.standardComplex.εToSingle₀`. -/
+/-- The augmentation of {name}`Rep.standardResolution` is {name}`Rep.standardComplex.εToSingle₀`. -/
 theorem standardResolution_π (k G : Type u) [CommRing k] [Group G] :
     (_root_.Rep.standardResolution k G).π = _root_.Rep.standardComplex.εToSingle₀ k G :=
   (rfl)
 
-/-- The augmentation of `Rep.barResolution` is `(Rep.barComplex.isoStandardComplex k G).hom`
-followed by `Rep.standardComplex.εToSingle₀ k G`. -/
+/-- The augmentation of {name}`Rep.barResolution` is
+{lean}`(Rep.barComplex.isoStandardComplex k G).hom` followed by
+{lean}`Rep.standardComplex.εToSingle₀ k G`. -/
 theorem barResolution_π (k G : Type u) [CommRing k] [Group G] :
     (_root_.Rep.barResolution k G).π =
       (_root_.Rep.barComplex.isoStandardComplex k G).hom ≫
         _root_.Rep.standardComplex.εToSingle₀ k G :=
   (rfl)
 
-/-- The augmentation of the standard resolution sends a basis element with coefficient `r` to
-`r`. -/
+/-- The augmentation of the standard resolution sends a basis element with coefficient {lean}`r` to
+{lean}`r`. -/
 theorem standardResolution_π_f_zero_single (y : Fin 1 → G) (r : k) :
     ((standardResolution k G).π.f 0).hom (MonoidAlgebra.single y r) = r :=
   (congrArg (fun φ : (standardComplex k G).X 0 ⟶ trivial k G k => φ.hom (MonoidAlgebra.single y r))
@@ -155,7 +167,8 @@ theorem standardResolution_π_f_zero_single (y : Fin 1 → G) (r : k) :
       (X := trivial k G k) (standardComplex.ε k G) (standardComplex.d_comp_ε k G))).trans
     ((linearCombination_single k (v := fun _ : Fin 1 → G => (1 : k)) r y).trans (mul_one r))
 
-/-- The augmentation of the bar resolution sends a basis element with coefficient `r` to `r`. -/
+/-- The augmentation of the bar resolution sends a basis element with coefficient {lean}`r` to
+{lean}`r`. -/
 theorem barResolution_π_f_zero_single (x : Fin 0 → G) (g : G) (r : k) :
     ((barResolution k G).π.f 0).hom (single x (MonoidAlgebra.single g r)) = r :=
   (congrArg ((standardResolution k G).π.f 0).hom
@@ -166,9 +179,9 @@ namespace barComplex
 
 open _root_.Rep.barComplex
 
-/-- The degree-`n` component of the map from the bar resolution of `H` to the restriction along
-`f : H →* G` of the bar resolution of `G`: it sends the basis element `(h₁, …, hₙ)` to
-`(f h₁, …, f hₙ)`. -/
+/-- The degree-{lean}`n` component of the map from the bar resolution of {lean}`H` to the
+restriction along {lean}`f : H →* G` of the bar resolution of {lean}`G`: it sends the basis element
+$`(h_1, \ldots, h_n)` to $`(f h_1, \ldots, f h_n)`. -/
 noncomputable def resHom (f : H →* G) (n : ℕ) :
     free k H (Fin n → H) ⟶ res f (free k G (Fin n → G)) :=
   freeLift k H (res f (free k G (Fin n → G))) fun x => single (f ∘ x) (MonoidAlgebra.single 1 1)
@@ -176,14 +189,15 @@ noncomputable def resHom (f : H →* G) (n : ℕ) :
 -- `simp` reduces the carriers of the `abbrev`s `Rep.free` and `Rep.res` in implicit type
 -- arguments before it looks a term up, so the left-hand side is stated through `dsimp% only`, as
 -- in #8315.
-/-- `resHom f n` applies `f` to the tuple and to the group coefficient of a basis element. -/
+/-- {lean}`resHom (k := k) f n` applies {lean}`f` to the tuple and to the group coefficient of a
+basis element. -/
 @[simp]
 theorem resHom_single (f : H →* G) (n : ℕ) (x : Fin n → H) (h : H) (r : k) :
     (dsimp% only ((resHom f n).hom (single x (MonoidAlgebra.single h r)))) =
       single (f ∘ x) (MonoidAlgebra.single (f h) r) := by
   simp [resHom]
 
-/-- The components `resHom f n` commute with the bar differentials. -/
+/-- The components {lean}`resHom (k := k) f n` commute with the bar differentials. -/
 theorem d_comp_resHom (f : H →* G) (n : ℕ) :
     d k H n ≫ resHom f n = resHom f (n + 1) ≫ (resFunctor f).map (d k G n) := by
   refine free_ext _ _ _ _ _ fun x => ?_
@@ -193,9 +207,9 @@ theorem d_comp_resHom (f : H →* G) (n : ℕ) :
   refine congrArg _ (Finset.sum_congr rfl fun j _ => ?_)
   rw [resHom_single, map_one, Fin.comp_contractNth _ _ (map_mul f)]
 
-/-- **The bar resolution along a group homomorphism.** The chain map from the bar resolution of
-`H` to the restriction along `f : H →* G` of the bar resolution of `G`, sending `(h₁, …, hₙ)` to
-`(f h₁, …, f hₙ)` in every degree. -/
+/-- *The bar resolution along a group homomorphism.* The chain map from the bar resolution of
+{lean}`H` to the restriction along {lean}`f : H →* G` of the bar resolution of {lean}`G`, sending
+$`(h_1, \ldots, h_n)` to $`(f h_1, \ldots, f h_n)` in every degree. -/
 noncomputable def resChainMap (f : H →* G) :
     barComplex k H ⟶ ((resFunctor f).mapHomologicalComplex _).obj (barComplex k G) where
   f n := resHom f n
@@ -203,11 +217,11 @@ noncomputable def resChainMap (f : H →* G) :
     subst h
     simpa [d_def] using (d_comp_resHom (k := k) f j).symm
 
-/-- The components of `resChainMap f` are the maps `resHom f n`. -/
+/-- The components of {lean}`resChainMap (k := k) f` are the maps {lean}`resHom (k := k) f n`. -/
 @[simp]
 theorem resChainMap_f (f : H →* G) (n : ℕ) : (resChainMap (k := k) f).f n = resHom f n := (rfl)
 
-/-- **The bar resolution along a group homomorphism lies over the identity of `k`.**
+/-- *The bar resolution along a group homomorphism lies over the identity of {lean}`k`.*
 This augmentation identity holds for every homomorphism, even when restriction does not
 preserve projective representations. -/
 @[reassoc]
@@ -224,7 +238,8 @@ theorem resChainMap_f_zero_comp_π (f : H →* G) : (resChainMap (k := k) f).f 0
   exact (congrArg _ h₁).trans (h₂.trans
     (barResolution_π_f_zero_single (k := k) x (1 : H) 1).symm)
 
-/-- In degree `n` the forward bar-to-standard isomorphism is `(Rep.diagonalSuccIsoFree k G n).inv`.
+/-- In degree {lean}`n` the forward bar-to-standard isomorphism is
+{lean}`(Rep.diagonalSuccIsoFree k G n).inv`.
 -/
 @[simp]
 theorem isoStandardComplex_hom_f (k G : Type u) [CommRing k] [Group G] (n : ℕ) :
@@ -232,7 +247,8 @@ theorem isoStandardComplex_hom_f (k G : Type u) [CommRing k] [Group G] (n : ℕ)
       (diagonalSuccIsoFree k G n).inv :=
   (rfl)
 
-/-- In degree `n` the inverse standard-to-bar isomorphism is `(Rep.diagonalSuccIsoFree k G n).hom`.
+/-- In degree {lean}`n` the inverse standard-to-bar isomorphism is
+{lean}`(Rep.diagonalSuccIsoFree k G n).hom`.
 -/
 @[simp]
 theorem isoStandardComplex_inv_f (k G : Type u) [CommRing k] [Group G] (n : ℕ) :
@@ -346,7 +362,7 @@ section Group
 
 variable {k G H : Type u} [CommRing k] [Group G] [Group H]
 
-/-- **Mathlib's bar-to-standard comparison is natural in the group.** Relabelling inhomogeneous bar
+/-- *Mathlib's bar-to-standard comparison is natural in the group.* Relabelling inhomogeneous bar
 chains before passing to homogeneous coordinates agrees with passing to homogeneous coordinates and
 then relabelling standard tuples. -/
 @[reassoc]
@@ -376,7 +392,7 @@ theorem barComplex_isoStandardComplex_hom_naturality (φ : G →* H) :
     one_smul, one_smul, MulActionHom.toRepRes_hom_single]
   exact congrArg (fun y ↦ MonoidAlgebra.single y (1 : k)) (Fin.comp_partialProd φ x).symm
 
-/-- **The inverse standard-to-bar comparison is natural in the group.** Relabelling standard tuples
+/-- *The inverse standard-to-bar comparison is natural in the group.* Relabelling standard tuples
 before passing to inhomogeneous bar coordinates agrees with passing to inhomogeneous bar
 coordinates and then relabelling bar chains. -/
 @[reassoc]

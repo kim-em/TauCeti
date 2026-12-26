@@ -10,11 +10,13 @@ public import TauCeti.RepresentationTheory.KLR.Grading
 
 import TauCeti.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+
 /-!
 # Degrees of cyclotomic resolution intertwiners
 
-The resolution intertwiner on two equal colours has degree `2dᵢ`, whereas the crossing
-has degree `-2dᵢ`. On different colours the intertwiner is the crossing. Tracking these
+The resolution intertwiner on two equal colours has degree $`2d_i`, whereas the crossing
+has degree $`-2d_i`. On different colours the intertwiner is the crossing. Tracking these
 local degrees through a word gives the degree of its coloured product, without any
 reducedness hypothesis. These formulas determine the shifts of multiplication maps
 used in graded cyclotomic resolutions.
@@ -26,8 +28,8 @@ the decomposition formulas identify the unique homogeneous component.
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4.3, (4.14) and Lemma 4.12.
-* The colour tracking follows `TauCeti.SymmetrizableDatum.wordDegree` and
-  `TauCeti.KLR.QuiverHeckeAlgebra.psi_prod_mul_e_mem_gradedPiece`.
+* The colour tracking follows {name}`TauCeti.SymmetrizableDatum.wordDegree` and
+  {name}`TauCeti.KLR.QuiverHeckeAlgebra.psi_prod_mul_e_mem_gradedPiece`.
 -/
 
 public section

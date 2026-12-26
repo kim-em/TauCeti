@@ -8,29 +8,38 @@ module
 public import TauCeti.RepresentationTheory.LSPath.LinearMap
 public import TauCeti.RepresentationTheory.LSPath.StringLength
 import TauCeti.LinearAlgebra.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capped record reflection and dilation of paths
 
-`PLPath.cappedReflection f x c` reflects the increasing records of a path up to height `c`,
-keeping equal-height excursions. It is the presentation-independent version of
-`PLPath.reflectRecords`. Lowering is capped reflection at the minimum height plus one,
-when the lowering operator is defined.
+{forward (full := TauCeti.PLPath.cappedReflection)}`PLPath.cappedReflection` applied to $`f`, $`x`
+and $`c` reflects the increasing records of a path up to height $`c`, keeping equal-height
+excursions. It is the presentation-independent version of
+{name (full := TauCeti.PLPath.reflectRecords)}`PLPath.reflectRecords`. Lowering is capped reflection
+at the minimum height plus one, when the lowering operator is defined.
 
-Positive dilation multiplies all heights and caps by the same scalar, leaving the relative
-cut positions unchanged (`PLPath.cappedReflection_map_smul`). For a normalized root-coroot
-pair `f x = 2`, composing two capped reflections gives a single capped reflection whose cap
-records the cumulative height drop (`PLPath.cappedReflection_cappedReflection`). Likewise assuming
-`f x = 2`, all `n` lowering steps are defined if and only if
-`(n : 𝕜) ≤ f p.endpoint - p.minHeight f`, and when this holds the `n`-fold lowering operator
-`lowerIter f x n p` is a single capped reflection up to `p.minHeight f + n`
-(`PLPath.lowerIter_eq_some_cappedReflection`, packaged conditionally on all paths by
-`PLPath.lowerIter_eq_ite_cappedReflection`). Positive-scalar and positive-integer stretching
-similarity is deduced from these two results in `TauCeti.RepresentationTheory.LSPath.Similarity`.
+Positive dilation multiplies all heights and caps by the same scalar, leaving the relative cut
+positions unchanged
+({forward (full := TauCeti.PLPath.cappedReflection_map_smul)}`PLPath.cappedReflection_map_smul`).
+For a normalized root-coroot pair $`f(x) = 2`, composing two capped reflections gives a single
+capped reflection whose cap records the cumulative height drop
+({forward (full := TauCeti.PLPath.cappedReflection_cappedReflection)}`PLPath.cappedReflection_cappedReflection`).
+Likewise assuming $`f(x) = 2`, all $`n` lowering steps are defined if and only if
+$`n \le f(\operatorname{endpoint}(p)) - \operatorname{minHeight}(p, f)`, and when this holds the
+$`n`-fold lowering operator $`\operatorname{lowerIter}(f, x, n, p)` is a single capped reflection up
+to $`\operatorname{minHeight}(p, f) + n`
+({forward (full := TauCeti.PLPath.lowerIter_eq_some_cappedReflection)}`PLPath.lowerIter_eq_some_cappedReflection`,
+packaged conditionally on all paths by
+{forward (full := TauCeti.PLPath.lowerIter_eq_ite_cappedReflection)}`PLPath.lowerIter_eq_ite_cappedReflection`).
+Positive-scalar and positive-integer stretching similarity is deduced from these two results in
+{module -checked}`TauCeti.RepresentationTheory.LSPath.Similarity`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§1–2, 5 (Lemma 2.1(d) and Theorem 5.1).
 -/
 
@@ -56,7 +65,7 @@ theorem normalize_reflectRecords_normalize (c : 𝕜) (l : List V) :
   | refl => rfl
   | tail _ h ih => exact (h.normalize_reflectRecords c).symm.trans ih
 
-/-- Reflect the increasing records up to the cap `c`, retaining equal-height excursions.
+/-- Reflect the increasing records up to the cap {lean}`c`, retaining equal-height excursions.
 The operation is independent of the segment presentation. -/
 noncomputable def cappedReflection (f : Dual 𝕜 V) (x : V) (c : 𝕜) (p : PLPath 𝕜 V) :
     PLPath 𝕜 V :=
@@ -129,9 +138,10 @@ theorem lower_eq_some_cappedReflection (p : PLPath 𝕜 V)
 
 /-! ## Composition of record reflections -/
 
-/-- When the first positive cap `c₁` is reached strictly inside the initial segment `v`, the tail
-`l` is untouched by the first reflection and a second reflection either leaves `v`'s kept part
-alone (when `c₂ + c₁ ≤ 0`) or cuts it further along the same reflected ray. -/
+/-- When the first positive cap {lean}`c₁` is reached strictly inside the initial segment {lean}`v`,
+the tail {lean}`l` is untouched by the first reflection and a second reflection either leaves
+{lean}`v`'s kept part alone (when $`c_2 + c_1 \le 0`) or cuts it further along the same reflected
+ray. -/
 private theorem normalize_reflectRecords_reflectRecords_cons_of_lt (hx : f x = 2)
     {v : V} {l : List V} {c₁ c₂ : 𝕜} (hc₁ : 0 < c₁) (hlt : c₁ < f v + listMinHeight f l) :
     normalize 𝕜 (reflectRecords f x c₂ (reflectRecords f x c₁ (v :: l))) =
@@ -186,8 +196,9 @@ private theorem normalize_reflectRecords_reflectRecords_cons_of_lt (hx : f x = 2
       reflectRecords_of_le_listMinHeight (by linarith),
       hmax, reflectRecords_cons_of_pos (hr₁.symm ▸ hc₁), hr₁, htail₁]
 
-/-- When `0 < f v + listMinHeight f l ≤ c₁`, the first reflection reflects the entire record prefix
-of `v` up to the tail minimum, leaving a nonpositive-height remainder before recursing on `l`. -/
+/-- When $`0 < f(v) + \operatorname{listMinHeight}(f, l) \le c_1`, the first reflection reflects the
+entire record prefix of {lean}`v` up to the tail minimum, leaving a nonpositive-height remainder
+before recursing on {lean}`l`. -/
 private theorem normalize_reflectRecords_reflectRecords_cons_of_le (hx : f x = 2)
     {v : V} {l : List V} {c₁ c₂ : 𝕜} (hpos_vm : 0 < f v + listMinHeight f l)
     (hle : f v + listMinHeight f l ≤ c₁)
@@ -233,9 +244,9 @@ private theorem normalize_reflectRecords_reflectRecords_cons_of_le (hx : f x = 2
   simp only [δ, m, max_def]
   split_ifs <;> linarith
 
-/-- **Composition of capped record reflections on segment lists.** When `f x = 2`, reflecting
-records up to `c₁` and then up to `c₂` presents the same normalized path as reflecting records
-once up to `max c₁ (c₂ + 2 * (min (f l.sum) c₁ - min (listMinHeight f l) c₁))`. -/
+/-- *Composition of capped record reflections on segment lists.* When {lean}`f x = 2`, reflecting
+records up to {lean}`c₁` and then up to {lean}`c₂` presents the same normalized path as reflecting
+records once up to {lean}`max c₁ (c₂ + 2 * (min (f l.sum) c₁ - min (listMinHeight f l) c₁))`. -/
 theorem normalize_reflectRecords_reflectRecords (hx : f x = 2) (c₁ c₂ : 𝕜) (l : List V) :
     normalize 𝕜 (reflectRecords f x c₂ (reflectRecords f x c₁ l)) =
       normalize 𝕜 (reflectRecords f x
@@ -293,9 +304,9 @@ theorem normalize_reflectRecords_reflectRecords (hx : f x = 2) (c₁ c₂ : 𝕜
           rw [max_eq_left hc, reflectRecords_of_le_listMinHeight hc₂_le,
             reflectRecords_of_le_listMinHeight hc₁_le]
 
-/-- **Composition of capped reflections.** For `f x = 2`, applying `cappedReflection` at cap `c₁`
-and then at cap `c₂` equals a single `cappedReflection` at cap
-`max c₁ (c₂ + 2 * (min (f p.endpoint) c₁ - min (p.minHeight f) c₁))`. -/
+/-- *Composition of capped reflections.* For {lean}`f x = 2`, applying {name}`cappedReflection` at
+cap {lean}`c₁` and then at cap {lean}`c₂` equals a single {name}`cappedReflection` at cap
+{lean}`max c₁ (c₂ + 2 * (min (f p.endpoint) c₁ - min (p.minHeight f) c₁))`. -/
 theorem cappedReflection_cappedReflection (hx : f x = 2) (c₁ c₂ : 𝕜) (p : PLPath 𝕜 V) :
     cappedReflection f x c₂ (cappedReflection f x c₁ p) =
       cappedReflection f x
@@ -306,8 +317,9 @@ theorem cappedReflection_cappedReflection (hx : f x = 2) (c₁ c₂ : 𝕜) (p :
     segments_ofSegments, normalize_reflectRecords_reflectRecords hx]
 
 /-- Successive capped reflections measured relative to the running minimum height add their steps:
-if `0 ≤ a ≤ f p.endpoint - p.minHeight f` and `0 ≤ b`, reflecting up to `p.minHeight f + a` and
-then up to `q.minHeight f + b` equals reflecting once up to `p.minHeight f + a + b`. -/
+if {lean}`0 ≤ a ∧ a ≤ f p.endpoint - p.minHeight f` and $`0 \le b`, reflecting up to
+{lean}`p.minHeight f + a` and then up to $`\operatorname{minHeight}(q, f) + b` equals reflecting
+once up to {lean}`p.minHeight f + a + b`. -/
 theorem cappedReflection_minHeight_add_cappedReflection (hx : f x = 2) (p : PLPath 𝕜 V)
     {a b : 𝕜} (ha₀ : 0 ≤ a) (ha₁ : a ≤ f p.endpoint - p.minHeight f) (hb : 0 ≤ b) :
     cappedReflection f x ((cappedReflection f x (p.minHeight f + a) p).minHeight f + b)
@@ -324,7 +336,7 @@ theorem cappedReflection_minHeight_add_cappedReflection (hx : f x = 2) (p : PLPa
 
 /-! ## Iterated root operators as capped reflections -/
 
-/-- Single-step lowering as a conditional capped reflection at `p.minHeight f + 1`. -/
+/-- Single-step lowering as a conditional capped reflection at {lean}`p.minHeight f + 1`. -/
 theorem lower_eq_ite_cappedReflection (p : PLPath 𝕜 V) :
     lower f x p = if 1 ≤ f p.endpoint - p.minHeight f then
       some (cappedReflection f x (p.minHeight f + 1) p) else none := by
@@ -332,9 +344,9 @@ theorem lower_eq_ite_cappedReflection (p : PLPath 𝕜 V) :
   · exact lower_eq_some_cappedReflection p hp
   · exact lower_eq_none_iff.mpr (lt_of_not_ge hp)
 
-/-- **Iterated lowering as a single capped reflection.** When `f x = 2` and `n` lowering steps are
-defined (`(n : 𝕜) ≤ f p.endpoint - p.minHeight f`), `lowerIter f x n p` reflects the increasing
-records of `p` once up to `p.minHeight f + n`. -/
+/-- *Iterated lowering as a single capped reflection.* When {lean}`f x = 2` and {lean}`n` lowering
+steps are defined ({lean}`(n : 𝕜) ≤ f p.endpoint - p.minHeight f`), {lean}`lowerIter f x n p`
+reflects the increasing records of {lean}`p` once up to {lean}`p.minHeight f + n`. -/
 theorem lowerIter_eq_some_cappedReflection (hx : f x = 2) {n : ℕ} (p : PLPath 𝕜 V)
     (hp : (n : 𝕜) ≤ f p.endpoint - p.minHeight f) :
     lowerIter f x n p = some (cappedReflection f x (p.minHeight f + n) p) := by
@@ -354,7 +366,7 @@ theorem lowerIter_eq_some_cappedReflection (hx : f x = 2) {n : ℕ} (p : PLPath 
       Option.some.injEq, cappedReflection_minHeight_add_cappedReflection hx p
         (Nat.cast_nonneg n) hn zero_le_one, Nat.cast_succ, ← add_assoc]
 
-/-- Conditional capped-reflection formula for `lowerIter f x n p` on every path `p`. -/
+/-- Conditional capped-reflection formula for {lean}`lowerIter f x n p` on every path {lean}`p`. -/
 theorem lowerIter_eq_ite_cappedReflection (hx : f x = 2) (n : ℕ) (p : PLPath 𝕜 V) :
     lowerIter f x n p = if (n : 𝕜) ≤ f p.endpoint - p.minHeight f then
       some (cappedReflection f x (p.minHeight f + n) p) else none := by
@@ -362,9 +374,10 @@ theorem lowerIter_eq_ite_cappedReflection (hx : f x = 2) (n : ℕ) (p : PLPath �
   · exact lowerIter_eq_some_cappedReflection hx p hp
   · exact (lowerIter_eq_none_iff hx).mpr (lt_of_not_ge hp)
 
-/-- **Iterated raising via capped reflection on the reversed path.** When `f x = 2` and `n` raising
-steps are defined (`(n : 𝕜) ≤ -p.minHeight f`), `raiseIter f x n p` reflects the increasing records
-of `p.reverse` up to `p.minHeight f - f p.endpoint + n` and reverses the result. -/
+/-- *Iterated raising via capped reflection on the reversed path.* When {lean}`f x = 2` and
+{lean}`n` raising steps are defined ({lean}`(n : 𝕜) ≤ -p.minHeight f`), {lean}`raiseIter f x n p`
+reflects the increasing records of {lean}`p.reverse` up to {lean}`p.minHeight f - f p.endpoint + n`
+and reverses the result. -/
 theorem raiseIter_eq_some_reverse_cappedReflection_reverse (hx : f x = 2) {n : ℕ} (p : PLPath 𝕜 V)
     (hp : (n : 𝕜) ≤ -p.minHeight f) :
     raiseIter f x n p =

@@ -8,15 +8,17 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Polynomial
 public import TauCeti.RepresentationTheory.KLR.Spanning
 
+set_option doc.verso true
+
 /-!
 # Polynomial finiteness of the cyclotomic resolution terms
 
-Impose the cyclotomic relations on a consecutive block of `n` out of `n + 1` strands.
+Impose the cyclotomic relations on a consecutive block of $`n` out of $`n + 1` strands.
 The resulting partial quotient is finitely generated over the polynomial ring over the
 opposite cyclotomic block algebra, with the variable acting by the remaining dot.
 For any choice of reduced expressions, the images of the reduced crossing words times
-sequence idempotents generate this module. This applies to both presenting terms `K₀`
-and `K₁` of cyclotomic induction.
+sequence idempotents generate this module. This applies to both presenting terms $`K_0`
+and $`K_1` of cyclotomic induction.
 
 The assertion uses spanning, without assuming the basis theorem or projectivity.
 It holds over any commutative coefficient ring and for all parameters, including when
@@ -105,8 +107,8 @@ private theorem mk_mul_orderedProdEval_mem :
     exact mk_mul_y_mem P Λ a n h hb hab S _ hp r
 
 /-- Reduced crossing words times sequence idempotents span a partial cyclotomic quotient
-on `n + 1` strands over polynomial scalars from its `n`-strand block and the remaining dot.
-The block can be either the initial or the final `n` strands. -/
+on $`n + 1` strands over polynomial scalars from its {lean}`n`-strand block and the remaining dot.
+The block can be either the initial or the final {lean}`n` strands. -/
 theorem span_psi_mul_e_polynomial_eq_top
     (ω : Equiv.Perm (Fin (n + 1)) → List (Fin (n + 1 - 1)))
     (hω : ∀ w, (permCoxeterSystem (n + 1)).IsReduced (ω w))

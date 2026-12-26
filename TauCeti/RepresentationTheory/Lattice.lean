@@ -13,52 +13,60 @@ public import TauCeti.Algebra.Module.LocalizedModule.Lift
 public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.RestrictScalars
 public import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices with equivalent localizations
 
-Let `ρ` and `σ` be representations of a monoid `G` on finitely generated `R`-modules `V` and `W`,
-and let `A` be the localization of `R` at a submonoid `S` whose elements act injectively on `V`
-and on `W`. If the scalar extensions `A ⊗[R] V` and `A ⊗[R] W` are equivalent representations,
-then `V` and `W` are equivalent up to a scalar of `S`: there are intertwining maps `f : V → W` and
-`f' : W → V` and an `s ∈ S` with `f' ∘ f = s • id` and `f ∘ f' = s • id`.
+Let $`\rho` and $`\sigma` be representations of a monoid $`G` on finitely generated $`R`-modules
+$`V` and $`W`, and let $`A` be the localization of $`R` at a submonoid $`S` whose elements act
+injectively on $`V` and on $`W`. If the scalar extensions $`A \otimes_{R} V` and $`A \otimes_{R} W`
+are equivalent representations, then $`V` and $`W` are equivalent up to a scalar of $`S`: there are
+intertwining maps $`f : V \to W` and $`f' : W \to V` and an $`s \in S` with
+$`f' \circ f = s \cdot id` and $`f \circ f' = s \cdot id`.
 
-The maps are obtained by clearing denominators. The equivalence `e` restricted to `V ⊆ A ⊗[R] V`
-takes values with denominators in `S`, and because `V` is finitely generated a single `s ∈ S`
-clears all of them (`Module.Finite.exists_lift_of_isLocalizedModule_of_injective`), so that
-`s • e` maps `V` into `W`. Intertwining is inherited from `e`, since `W` embeds in `A ⊗[R] W`.
+The maps are obtained by clearing denominators. The equivalence $`e` restricted to
+$`V \subseteq A \otimes_{R} V` takes values with denominators in $`S`, and because $`V` is finitely
+generated a single $`s \in S` clears all of them
+({name}`Module.Finite.exists_lift_of_isLocalizedModule_of_injective`), so that $`s \cdot e` maps
+$`V` into $`W`. Intertwining is inherited from $`e`, since $`W` embeds in $`A \otimes_{R} W`.
 
-For representations over `ℤ`, with `S` the nonzero integers and `A = ℚ`, this says that two
-representations on finitely generated torsion-free `ℤ`-modules with equivalent
-rationalizations are related by an injective intertwining map with finite cokernel. This is the
-lattice input to the comparison of the reductions modulo a prime `ℓ` of two `ℤ[G]`-lattices
-with isomorphic rationalizations: the reductions need not be isomorphic, but the finite-index
-embedding forces their classes in the Grothendieck group of `𝔽_ℓ[G]` to agree.
+For representations over $`\mathbb{Z}`, with $`S` the nonzero integers and $`A = \mathbb{Q}`, this
+says that two representations on finitely generated torsion-free $`\mathbb{Z}`-modules with
+equivalent rationalizations are related by an injective intertwining map with finite cokernel. This
+is the lattice input to the comparison of the reductions modulo a prime $`\mathcal{l}` of two
+$`\mathbb{Z}[G]`-lattices with isomorphic rationalizations: the reductions need not be isomorphic,
+but the finite-index embedding forces their classes in the Grothendieck group of
+$`\mathbb{F}_{\mathcal{l}}[G]` to agree.
 
-Lattices with equivalent localizations arise inside a single representation. A
-finite-dimensional representation `ρ` of a finite group `G` over the fraction field `K` of `O`
-contains a `G`-stable full `O`-lattice: the `O`-span of the translates of a `K`-basis
-(`TauCeti.exists_isFullLattice_subrepresentation`). A `G`-stable free full lattice `L` recovers
-`ρ` by scalar extension, `K ⊗_O L ≃ ρ` (`Subrepresentation.rationalizationEquiv`, the equivariant
-form of `Submodule.rationalizationEquiv`).
+Lattices with equivalent localizations arise inside a single representation. A finite-dimensional
+representation $`\rho` of a finite group $`G` over the fraction field $`K` of $`O` contains a
+$`G`-stable full $`O`-lattice: the $`O`-span of the translates of a $`K`-basis
+({forward}`TauCeti.exists_isFullLattice_subrepresentation`). A $`G`-stable free full lattice $`L`
+recovers $`\rho` by scalar extension, $`K \otimes_O L \simeq \rho`
+({forward}`Subrepresentation.rationalizationEquiv`, the equivariant form of
+{name}`Submodule.rationalizationEquiv`).
 
 ## Main results
 
-* `Representation.Equiv.exists_intertwiningMap_comp_eq_smul`: representations on `S`-torsion-free
-  finitely generated modules with equivalent localizations are equivalent up to a scalar of `S`.
-* `Representation.Equiv.exists_injective_finite_quotient_range`: two representations on finitely
-  generated torsion-free `ℤ`-modules with equivalent rationalizations admit an injective
-  intertwining map from one to the other with finite cokernel.
-* `Subrepresentation.rationalizationEquiv`: a `G`-stable free full lattice `L` satisfies
-  `K ⊗_O L ≃ ρ` as representations.
-* `TauCeti.exists_isFullLattice_subrepresentation`: a finite-dimensional representation of a
-  finite group over the fraction field contains a `G`-stable full lattice.
+* {forward}`Representation.Equiv.exists_intertwiningMap_comp_eq_smul`: representations on
+  $`S`-torsion-free finitely generated modules with equivalent localizations are equivalent up to a
+  scalar of $`S`.
+* {forward}`Representation.Equiv.exists_injective_finite_quotient_range`: two representations on
+  finitely generated torsion-free $`\mathbb{Z}`-modules with equivalent rationalizations admit an
+  injective intertwining map from one to the other with finite cokernel.
+* {forward}`Subrepresentation.rationalizationEquiv`: a $`G`-stable free full lattice $`L` satisfies
+  $`K \otimes_O L \simeq \rho` as representations.
+* {forward}`TauCeti.exists_isFullLattice_subrepresentation`: a finite-dimensional representation of
+  a finite group over the fraction field contains a $`G`-stable full lattice.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   §VII.3, (7.3.3).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed. (2006), Chapter I, Lemma 2.12.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed. (2006), Chapter I, Lemma 2.12.
 -/
 
 public section
@@ -74,10 +82,10 @@ variable {R : Type*} [CommSemiring R] {A : Type*} [CommSemiring A] [Algebra R A]
   [Module R W]
   {ρ : Representation R G V} {σ : Representation R G W}
 
-/-- Two representations on finitely generated modules on which `S` acts injectively, whose
-scalar extensions to the localization `A` of `R` at `S` are equivalent, are equivalent up to a
-scalar of `S`: there are intertwining maps `f : V → W` and `f' : W → V` and `s ∈ S` with
-`f' ∘ f = s • id` and `f ∘ f' = s • id`. -/
+/-- Two representations on finitely generated modules on which {lean}`S` acts injectively, whose
+scalar extensions to the localization {lean}`A` of {lean}`R` at {lean}`S` are equivalent, are
+equivalent up to a scalar of {lean}`S`: there are intertwining maps $`f : V \to W` and
+$`f' : W \to V` and $`s \in S` with $`f' \circ f = s \cdot id` and $`f \circ f' = s \cdot id`. -/
 theorem exists_intertwiningMap_comp_eq_smul
     (e : (Representation.baseChange A ρ).Equiv (Representation.baseChange A σ))
     (S : Submonoid R) [IsLocalization S A] [Module.Finite R V] [Module.Finite R W]
@@ -129,9 +137,9 @@ end Localization
 
 section Int
 
-/-- Two representations of `G` on finitely generated torsion-free `ℤ`-modules whose
-rationalizations `ℚ ⊗[ℤ] V` and `ℚ ⊗[ℤ] W` are equivalent admit an injective intertwining map
-`V → W` with finite cokernel. -/
+/-- Two representations of {lean}`G` on finitely generated torsion-free $`\mathbb{Z}`-modules whose
+rationalizations $`\mathbb{Q} \otimes_{\mathbb{Z}} V` and $`\mathbb{Q} \otimes_{\mathbb{Z}} W` are
+equivalent admit an injective intertwining map $`V \to W` with finite cokernel. -/
 theorem exists_injective_finite_quotient_range {G : Type*} [Monoid G]
     {V W : Type*} [AddCommGroup V] [Module ℤ V] [Module.Finite ℤ V] [Module.IsTorsionFree ℤ V]
     [AddCommGroup W] [Module ℤ W] [Module.Finite ℤ W] [Module.IsTorsionFree ℤ W]
@@ -170,9 +178,10 @@ section Rationalization
 variable {K : Type*} [CommRing K] [Algebra O K] {V : Type*} [AddCommGroup V] [Module K V]
   [Module O V] [IsScalarTower O K V]
 
-/-- **A stable full lattice recovers the representation.** For a `G`-stable free full lattice
-`L` in a representation `ρ` over `K`, the rationalization `K ⊗_O L ≃ V`, `a ⊗ v ↦ a • v`
-(`Submodule.rationalizationEquiv`), is an equivalence of representations. -/
+/-- *A stable full lattice recovers the representation.* For a {lean}`G`-stable free full lattice
+{lean}`L` in a representation {lean}`ρ` over {lean}`K`, the rationalization
+$`K \otimes_O L \simeq V`, $`a \otimes v \mapsto a \cdot v`
+({name}`Submodule.rationalizationEquiv`), is an equivalence of representations. -/
 noncomputable def Subrepresentation.rationalizationEquiv
     {ρ : Representation K G V} (L : Subrepresentation (ρ.restrictScalars O))
     [Module.Free O L.toSubmodule] [L.toSubmodule.IsFullLattice K] :
@@ -189,7 +198,7 @@ theorem Subrepresentation.rationalizationEquiv_tmul
     L.rationalizationEquiv (a ⊗ₜ[O] v) = a • (v : V) := by
   simp [Subrepresentation.rationalizationEquiv]
 
-/-- The inverse rationalization of a stable lattice sends a lattice vector to `1 ⊗ v`. -/
+/-- The inverse rationalization of a stable lattice sends a lattice vector to $`1 \otimes v`. -/
 @[simp]
 theorem Subrepresentation.rationalizationEquiv_symm_coe
     {ρ : Representation K G V} (L : Subrepresentation (ρ.restrictScalars O))
@@ -199,9 +208,10 @@ theorem Subrepresentation.rationalizationEquiv_symm_coe
 
 end Rationalization
 
-/-- **Existence of stable lattices.** A finite-dimensional representation `ρ` of a finite group
-(or monoid) over the fraction field `K` of `O` contains a `G`-stable full `O`-lattice: the
-`O`-span of the translates `ρ g bᵢ` of a `K`-basis `(bᵢ)`. -/
+/-- *Existence of stable lattices.* A finite-dimensional representation {lean}`ρ` of a finite group
+(or monoid) over the fraction field {lean}`K` of {lean}`O` contains a {lean}`G`-stable full
+{lean}`O`-lattice: the {lean}`O`-span of the translates $`\rho g b_i` of a {lean}`K`-basis $`(b_i)`.
+-/
 theorem TauCeti.exists_isFullLattice_subrepresentation (K : Type*) [Field K] [Algebra O K]
     [IsFractionRing O K] [Finite G] {V : Type*} [AddCommGroup V] [Module K V] [Module O V]
     [IsScalarTower O K V] [FiniteDimensional K V] (ρ : Representation K G V) :
@@ -226,12 +236,13 @@ variable {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K] {G : Type*} [M
   [Finite G] {V : Type*} [AddCommGroup V] [Module K V] [Module O V] [IsScalarTower O K V]
   [FiniteDimensional K V]
 
-/-- A choice of `G`-stable full `O`-lattice in a finite-dimensional representation over `K`,
-from `TauCeti.exists_isFullLattice_subrepresentation`. The representation is unbundled, with
-its `O`-module structure and scalar tower as independent instance arguments, matching
-`TauCeti.exists_isFullLattice_subrepresentation`: the lattice can therefore be taken in a
-representation whose carrier already carries an `O`-module structure (for example `K` itself
-via `Algebra.toModule`, or a tensor product via `TensorProduct.leftModule`). -/
+/-- A choice of {lean}`G`-stable full {lean}`O`-lattice in a finite-dimensional representation over
+{lean}`K`, from {name}`TauCeti.exists_isFullLattice_subrepresentation`. The representation is
+unbundled, with its {lean}`O`-module structure and scalar tower as independent instance arguments,
+matching {name}`TauCeti.exists_isFullLattice_subrepresentation`: the lattice can therefore be taken
+in a representation whose carrier already carries an {lean}`O`-module structure (for example
+{lean}`K` itself via {name}`Algebra.toModule`, or a tensor product via
+{name}`TensorProduct.leftModule`). -/
 noncomputable def Representation.stableLattice (ρ : Representation K G V) :
     Subrepresentation (ρ.restrictScalars O) :=
   Classical.choose (TauCeti.exists_isFullLattice_subrepresentation (O := O) K ρ)

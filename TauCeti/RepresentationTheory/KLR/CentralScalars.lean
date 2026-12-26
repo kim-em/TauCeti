@@ -12,6 +12,9 @@ public import TauCeti.GroupTheory.Perm.FiberSubgroup
 public import TauCeti.RingTheory.MvPolynomial.PermInvariant.Basic
 public import TauCeti.RingTheory.MvPolynomial.PermInvariant.Family
 public import Mathlib.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central polynomial scalars for coloured crossings
@@ -33,19 +36,19 @@ products are finite, and hence are also the direct sums used in the polynomial r
 invariance and intertwining criteria are stated componentwise and need no finiteness of the
 colour type.
 
-An invariant family is determined on each orbit of colour sequences by its value at one
-sequence `i` of that orbit, and this value can be any polynomial invariant under the permutations
-preserving `i`, the Young subgroup `TauCeti.fiberSubgroup i`. Hence evaluation at `i`
-(`TauCeti.KLR.evalFiberInvariants`) is onto these invariants, and the invariant families are the
-product, over the orbits, of the invariants of the Young subgroups of chosen representatives
-(`TauCeti.KLR.invariantPolynomialFamiliesEquivPi`). The orbit of the sequences of a fixed content
-`ν` contributes the invariants of the symmetric group in the polynomial summands of the sequences
-of content `ν`, and hence these are isomorphic to the polynomials invariant under the Young
-subgroup of `ν`.
+An invariant family is determined on each orbit of colour sequences by its value at one sequence
+$`i` of that orbit, and this value can be any polynomial invariant under the permutations preserving
+$`i`, the Young subgroup {forward_lean}`TauCeti.fiberSubgroup i`. Hence evaluation at $`i`
+({forward}`TauCeti.KLR.evalFiberInvariants`) is onto these invariants, and the invariant families
+are the product, over the orbits, of the invariants of the Young subgroups of chosen representatives
+({forward}`TauCeti.KLR.invariantPolynomialFamiliesEquivPi`). The orbit of the sequences of a fixed
+content $`\nu` contributes the invariants of the symmetric group in the polynomial summands of the
+sequences of content $`\nu`, and hence these are isomorphic to the polynomials invariant under the
+Young subgroup of $`\nu`.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3
   (the polynomial representation).
 -/
 
@@ -62,7 +65,7 @@ section Semiring
 variable (I σ k : Type*) [CommSemiring k]
 
 /-- Polynomial families invariant under simultaneous permutation of variables and colour
-sequences. A permutation sends the source sequence `i` to `i ∘ w⁻¹`. -/
+sequences. A permutation sends the source sequence $`i` to $`i \circ w^{-1}`. -/
 def invariantPolynomialFamilies : Subalgebra k ((σ → I) → MvPolynomial σ k) where
   carrier := {f | ∀ (w : Equiv.Perm σ) (i : σ → I),
     f (i ∘ ⇑w⁻¹) = rename w (f i)}
@@ -189,13 +192,14 @@ open TauCeti.MvPolynomial
 
 variable {I σ k : Type*} [CommSemiring k]
 
-/-- Along the orbit of `i`, an invariant family is determined by its value at `i`. -/
+/-- Along the orbit of {lean}`i`, an invariant family is determined by its value at {lean}`i`. -/
 theorem apply_comp_eq_rename_of_mem {f : (σ → I) → MvPolynomial σ k}
     (hf : f ∈ invariantPolynomialFamilies I σ k) (i : σ → I) (w : Equiv.Perm σ) :
     f (i ∘ ⇑w) = rename ⇑w⁻¹ (f i) := by
   simpa only [inv_inv] using hf w⁻¹ i
 
-/-- The value of an invariant family at `i` is invariant under the permutations preserving `i`. -/
+/-- The value of an invariant family at {lean}`i` is invariant under the permutations preserving
+{lean}`i`. -/
 theorem apply_mem_permInvariants_of_mem {f : (σ → I) → MvPolynomial σ k}
     (hf : f ∈ invariantPolynomialFamilies I σ k) (i : σ → I) :
     f i ∈ permInvariants k (fiberSubgroup i) := by
@@ -204,8 +208,8 @@ theorem apply_mem_permInvariants_of_mem {f : (σ → I) → MvPolynomial σ k}
   rw [← hf w i, comp_eq_self_iff_mem_fiberSubgroup.mpr (inv_mem hw)]
 
 variable (I k) in
-/-- Evaluation of invariant families at a colour sequence `i`, with values in the polynomials
-invariant under the permutations preserving `i`. -/
+/-- Evaluation of invariant families at a colour sequence {lean}`i`, with values in the polynomials
+invariant under the permutations preserving {lean}`i`. -/
 def evalFiberInvariants (i : σ → I) :
     invariantPolynomialFamilies I σ k →ₐ[k] permInvariants k (fiberSubgroup i) :=
   ((Pi.evalAlgHom k (fun _ ↦ MvPolynomial σ k) i).comp
@@ -217,8 +221,8 @@ theorem coe_evalFiberInvariants_apply (i : σ → I) (f : invariantPolynomialFam
     (evalFiberInvariants I k i f : MvPolynomial σ k) = (f : (σ → I) → MvPolynomial σ k) i :=
   (rfl)
 
-/-- Two invariant families have the same value at `i` exactly when they agree on the orbit
-of `i`. -/
+/-- Two invariant families have the same value at {lean}`i` exactly when they agree on the orbit
+of {lean}`i`. -/
 theorem evalFiberInvariants_eq_iff {i : σ → I} {f g : invariantPolynomialFamilies I σ k} :
     evalFiberInvariants I k i f = evalFiberInvariants I k i g ↔
       ∀ w : Equiv.Perm σ, (f : (σ → I) → MvPolynomial σ k) (i ∘ ⇑w) =
@@ -229,7 +233,8 @@ theorem evalFiberInvariants_eq_iff {i : σ → I} {f g : invariantPolynomialFami
   rw [apply_comp_eq_rename_of_mem f.property, apply_comp_eq_rename_of_mem g.property, hi]
 
 open Classical in
-/-- The family supported on the orbit of `i` whose value at `i ∘ w` is `rename w⁻¹ p`. -/
+/-- The family supported on the orbit of {lean}`i` whose value at $`i \circ w` is
+$`\operatorname{rename}(w^{-1}, p)`. -/
 private noncomputable def orbitFamily (i : σ → I) (p : MvPolynomial σ k) :
     (σ → I) → MvPolynomial σ k :=
   fun j ↦ if h : ∃ w : Equiv.Perm σ, i ∘ ⇑w = j then rename ⇑h.choose⁻¹ p else 0
@@ -262,8 +267,8 @@ private theorem orbitFamily_mem {i : σ → I} {p : MvPolynomial σ k}
       simpa using congrFun hw (u a)
     rw [orbitFamily_of_not_exists p h, orbitFamily_of_not_exists p h', map_zero]
 
-/-- Every polynomial invariant under the permutations preserving `i` is the value at `i` of an
-invariant family. -/
+/-- Every polynomial invariant under the permutations preserving {lean}`i` is the value at {lean}`i`
+of an invariant family. -/
 theorem evalFiberInvariants_surjective (i : σ → I) :
     Function.Surjective (evalFiberInvariants I k i) := fun p ↦
   ⟨⟨orbitFamily i p, orbitFamily_mem p.property⟩, Subtype.ext <| by
@@ -336,9 +341,9 @@ theorem invariantPolynomialFamiliesEquivPi_apply (f : invariantPolynomialFamilie
   (rfl)
 
 open MulAction in
-/-- The invariant family with prescribed components takes the value `rename w⁻¹ (g O)` at the
-sequence obtained from the representative of `O` by the permutation `w`. Every colour sequence
-has this form. -/
+/-- The invariant family with prescribed components takes the value
+$`\operatorname{rename}(w^{-1}, g(O))` at the sequence obtained from the representative of {lean}`O`
+by the permutation {lean}`w`. Every colour sequence has this form. -/
 @[simp]
 theorem invariantPolynomialFamiliesEquivPi_symm_apply_out_comp
     (g : ∀ O : orbitRel.Quotient (Equiv.Perm σ)ᵈᵐᵃ (σ → I),
@@ -350,8 +355,8 @@ theorem invariantPolynomialFamiliesEquivPi_symm_apply_out_comp
   ofOrbitValues_out_comp g O w
 
 open MulAction in
-/-- The invariant family with prescribed components takes the value `g O` at the representative
-of `O`. -/
+/-- The invariant family with prescribed components takes the value {lean}`g O` at the
+representative of {lean}`O`. -/
 @[simp]
 theorem invariantPolynomialFamiliesEquivPi_symm_apply_out
     (g : ∀ O : orbitRel.Quotient (Equiv.Perm σ)ᵈᵐᵃ (σ → I),

@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.FDRep.Scalar
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Twist
 import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Projective extension to the inertia group
 
@@ -25,7 +27,7 @@ the factor set here is on the inertia group itself.
 
 ## References
 
-I. M. Isaacs, *Character Theory of Finite Groups*, Chapters 6 and 11.
+I. M. Isaacs, _Character Theory of Finite Groups_, Chapters 6 and 11.
 -/
 
 public section
@@ -42,9 +44,9 @@ variable {k : Type u} {G : Type v} [Field k] [Group G]
 
 include hScalar
 
-/-- A normalized family implementing conjugation on `N` is projective when the equivariant
-endomorphisms of the representation `A` are scalar. This is the case `a = MulAut.conjNormal` of
-`TauCeti.exists_isProjectiveRep_of_apply_apply_mulAut`. -/
+/-- A normalized family implementing conjugation on {lean}`N` is projective when the equivariant
+endomorphisms of the representation {lean}`A` are scalar. This is the case $`a` equal to
+{name}`MulAut.conjNormal` of {name}`TauCeti.exists_isProjectiveRep_of_apply_apply_mulAut`. -/
 theorem exists_isProjectiveRep_of_apply_apply_conjNormal {ρ : inertia A → A ≃ₗ[k] A}
     (hone : ρ 1 = 1)
     (hinter : ∀ (g : inertia A) (n : N) (x : A),

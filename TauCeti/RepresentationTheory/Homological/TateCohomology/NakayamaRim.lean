@@ -11,56 +11,61 @@ import TauCeti.Algebra.Module.Projective.Schanuel
 import TauCeti.LinearAlgebra.FreeModule.PID
 import TauCeti.RepresentationTheory.Homological.TateCohomology.HomologySequence
 import TauCeti.RepresentationTheory.Rep.TensorShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomologically trivial representations have projective dimension at most one
 
-Let `G` be a finite group and `k` a principal ideal domain of characteristic zero in which every
-prime number is a unit or generates a maximal ideal, such as `ℤ`, `ℤ_[p]`, `ℤ_(p)` or a field of
-characteristic zero. If a representation `A` of `G` over `k` is cohomologically trivial, that is,
-its Tate cohomology vanishes in every degree on every subgroup of `G`, then the kernel of every
-surjection onto `A` from a projective `k[G]`-module is projective (Rim, Ann. of Math. 69 (1959);
-Brown, *Cohomology of Groups*, VI §8). Every module is a quotient of a free one, so every
-cohomologically trivial `A` has a projective resolution of length one, with no finiteness
-hypothesis on `A`. In the other direction, projective representations are cohomologically trivial
-(`Rep.isZero_res_of_projective`).
+Let $`G` be a finite group and $`k` a principal ideal domain of characteristic zero in which every
+prime number is a unit or generates a maximal ideal, such as $`\mathbb{Z}`, $`\mathbb{Z}_p`,
+$`\mathbb{Z}_p` or a field of characteristic zero. If a representation $`A` of $`G` over $`k` is
+cohomologically trivial, that is, its Tate cohomology vanishes in every degree on every subgroup of
+$`G`, then the kernel of every surjection onto $`A` from a projective $`k[G]`-module is projective
+(Rim, Ann. of Math. 69 (1959); Brown, _Cohomology of Groups_, VI §8). Every module is a quotient of
+a free one, so every cohomologically trivial $`A` has a projective resolution of length one, with no
+finiteness hypothesis on $`A`. In the other direction, projective representations are
+cohomologically trivial ({name}`Rep.isZero_res_of_projective`).
 
-For the free `k[G]`-module `F` on the elements of `A`, the kernel `R` of `F ↠ A` is a
-`k`-submodule of the free `k`-module `F`, hence free over `k`
-(`Submodule.free_of_isPrincipalIdealRing`). It is cohomologically trivial by the long exact
-sequence, since `F` and `A` are, so it is projective by the lattice form of the theorem,
-`Rep.projective_of_isZero_res`. By Schanuel's lemma
-(`LinearMap.projective_ker_of_projective_ker`) the kernel of any other surjection onto `A` from a
-projective module, in any universe, is then projective too.
+For the free $`k[G]`-module $`F` on the elements of $`A`, the kernel $`R` of
+$`F \twoheadrightarrow A` is a $`k`-submodule of the free $`k`-module $`F`, hence free over $`k`
+({name}`Submodule.free_of_isPrincipalIdealRing`). It is cohomologically trivial by the long exact
+sequence, since $`F` and $`A` are, so it is projective by the lattice form of the theorem,
+{name}`Rep.projective_of_isZero_res`. By Schanuel's lemma
+({name}`LinearMap.projective_ker_of_projective_ker`) the kernel of any other surjection onto $`A`
+from a projective module, in any universe, is then projective too.
 
-The resolution of length one makes cohomological triviality stable under tensor products: if `A`
-is cohomologically trivial and `Tor₁^k(M, A) = 0`, then `M ⊗ A`, with the diagonal action, is
-cohomologically trivial (Nakayama, Ann. of Math. 65 (1957)), because tensoring
-`0 → R → F → A → 0` with `M` stays exact and `M ⊗ R`, `M ⊗ F` are cohomologically trivial
-(`Rep.isZero_res_tensor_of_shortExact`). This is how the theorem of Nakayama and Rim enters the
-Tate–Nakayama generalization of Tate's theorem, an isomorphism from the Tate cohomology of `M` in
-degree `r` to that of `M ⊗ C` in degree `r + 2`, for a class module `C` with `Tor₁^ℤ(M, C) = 0`,
-whose splitting module is cohomologically trivial. The vanishing of `Tor₁^k(M, A)` is stated
-without a `Tor` functor, in the equivalent form that `M ⊗ -` keeps injective the first map of
-every short exact sequence `0 → X → Y → A → 0` of `k`-modules; it holds when `M` is flat over `k`
-and when `A` is.
+The resolution of length one makes cohomological triviality stable under tensor products: if $`A` is
+cohomologically trivial and $`\operatorname{Tor}_1^k(M, A) = 0`, then $`M \otimes A`, with the
+diagonal action, is cohomologically trivial (Nakayama, Ann. of Math. 65 (1957)), because tensoring
+$`0 \to R \to F \to A \to 0` with $`M` stays exact and $`M \otimes R`, $`M \otimes F` are
+cohomologically trivial ({name}`Rep.isZero_res_tensor_of_shortExact`). This is how the theorem of
+Nakayama and Rim enters the Tate–Nakayama generalization of Tate's theorem, an isomorphism from the
+Tate cohomology of $`M` in degree $`r` to that of $`M \otimes C` in degree $`r + 2`, for a class
+module $`C` with $`\operatorname{Tor}_1^{\mathbb{Z}}(M, C) = 0`, whose splitting module is
+cohomologically trivial. The vanishing of $`\operatorname{Tor}_1^k(M, A)` is stated without a
+$`\operatorname{Tor}` functor, in the equivalent form that $`M \otimes -` keeps injective the first
+map of every short exact sequence $`0 \to X \to Y \to A \to 0` of $`k`-modules; it holds when $`M`
+is flat over $`k` and when $`A` is.
 
 ## Main statements
 
-* `Rep.projective_ker_of_isZero_res`: if `A` is cohomologically trivial, every
-  surjection onto `A.ρ.asModule` from a projective `k[G]`-module has projective kernel.
-* `Rep.isZero_res_tensor_of_isZero_res`: if `A` is cohomologically trivial and
-  `Tor₁^k(M, A) = 0`, then `M ⊗ A` is cohomologically trivial.
-* `Rep.isZero_res_tensor_of_isZero_res_of_flat_left`,
-  `Rep.isZero_res_tensor_of_isZero_res_of_flat_right`: the same when `M`, respectively `A`, is
-  flat over `k`.
+* {forward}`Rep.projective_ker_of_isZero_res`: if $`A` is cohomologically trivial, every
+  surjection onto the $`k[G]`-module of $`A` ({name}`Representation.asModule`) from a projective
+  $`k[G]`-module has projective kernel.
+* {forward}`Rep.isZero_res_tensor_of_isZero_res`: if $`A` is cohomologically trivial and
+  $`\operatorname{Tor}_1^k(M, A) = 0`, then $`M \otimes A` is cohomologically trivial.
+* {forward}`Rep.isZero_res_tensor_of_isZero_res_of_flat_left`,
+  {forward}`Rep.isZero_res_tensor_of_isZero_res_of_flat_right`: the same when $`M`, respectively
+  $`A`, is flat over $`k`.
 
 ## References
 
-* D. S. Rim, *Modules over finite groups*, Ann. of Math. 69 (1959).
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §8.
-* J.-P. Serre, *Local Fields*, Chapter IX, §§3–5.
-* T. Nakayama, *Cohomology of class field theory and tensor product modules I*, Ann. of Math. 65
+* D. S. Rim, _Modules over finite groups_, Ann. of Math. 69 (1959).
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §8.
+* J.-P. Serre, _Local Fields_, Chapter IX, §§3–5.
+* T. Nakayama, _Cohomology of class field theory and tensor product modules I_, Ann. of Math. 65
   (1957).
 -/
 
@@ -75,7 +80,8 @@ namespace Rep
 variable {k G : Type u} [CommRing k] [Group G] [Finite G]
   [IsDomain k] [IsPrincipalIdealRing k] [CharZero k]
 
-/-- The theorem for the free cover `F ↠ A` of `A` by the free `k[G]`-module on its elements. -/
+/-- The theorem for the free cover $`F \twoheadrightarrow A` of {lean}`A` by the free $`k[G]`-module
+on its elements. -/
 private theorem projective_ker_linearCombination
     (hk : ∀ p : ℕ, p.Prime → IsUnit (p : k) ∨ (Ideal.span {(p : k)}).IsMaximal)
     (A : Rep k G)
@@ -109,11 +115,11 @@ private theorem projective_ker_linearCombination
   have := Rep.projective_of_isZero_res hk S.X₁ h₁
   exact .of_equiv' e₁
 
-/-- **Nakayama–Rim: cohomological triviality gives projective dimension at most one.** If `A` is
-cohomologically trivial, the kernel of every surjection onto `A.ρ.asModule` from a projective
-`k[G]`-module is projective. Here `k` is a principal ideal domain of characteristic zero in which
-every prime number is a unit or generates a maximal ideal; no finiteness is assumed of `A` or of
-the projective module. -/
+/-- *Nakayama–Rim: cohomological triviality gives projective dimension at most one.* If {lean}`A` is
+cohomologically trivial, the kernel of every surjection onto {lean}`A.ρ.asModule` from a projective
+$`k[G]`-module is projective. Here {lean}`k` is a principal ideal domain of characteristic zero in
+which every prime number is a unit or generates a maximal ideal; no finiteness is assumed of
+{lean}`A` or of the projective module. -/
 theorem projective_ker_of_isZero_res
     (hk : ∀ p : ℕ, p.Prime → IsUnit (p : k) ∨ (Ideal.span {(p : k)}).IsMaximal)
     (A : Rep k G)
@@ -127,11 +133,12 @@ theorem projective_ker_of_isZero_res
   f.projective_ker_of_projective_ker hf _
     (Finsupp.linearCombination_surjective _ Function.surjective_id)
 
-/-- **Tensoring with a cohomologically trivial module.** Let `k` be a principal ideal domain of
+/-- *Tensoring with a cohomologically trivial module.* Let {lean}`k` be a principal ideal domain of
 characteristic zero in which every prime number is a unit or generates a maximal ideal, and let
-`A` be a cohomologically trivial representation of a finite group `G` over `k`. If
-`Tor₁^k(M, A) = 0`, in the form that `M ⊗ X → M ⊗ Y` is injective for every short exact sequence
-`0 → X → Y → A → 0` of `k`-modules, then `M ⊗ A` is cohomologically trivial. -/
+{lean}`A` be a cohomologically trivial representation of a finite group {lean}`G` over {lean}`k`. If
+$`\operatorname{Tor}_1^k(M, A) = 0`, in the form that $`M \otimes X \to M \otimes Y` is injective
+for every short exact sequence $`0 \to X \to Y \to A \to 0` of {lean}`k`-modules, then
+$`M \otimes A` is cohomologically trivial. -/
 theorem isZero_res_tensor_of_isZero_res
     (hk : ∀ p : ℕ, p.Prime → IsUnit (p : k) ∨ (Ideal.span {(p : k)}).IsMaximal)
     (A : Rep k G)
@@ -168,9 +175,9 @@ theorem isZero_res_tensor_of_isZero_res
   exact (isZero_res_tensor_of_shortExact M hT hinj S n).of_iso
     ((tateCohomologyFunctor n).mapIso ((resFunctor S.subtype).mapIso (whiskerLeftIso M e.symm)))
 
-/-- **Tensoring a cohomologically trivial module with a flat module.** Over `k` as in
-`Rep.isZero_res_tensor_of_isZero_res`, if `A` is cohomologically trivial and `M` is flat over `k`,
-then `M ⊗ A` is cohomologically trivial. -/
+/-- *Tensoring a cohomologically trivial module with a flat module.* Over {lean}`k` as in
+{name}`Rep.isZero_res_tensor_of_isZero_res`, if {lean}`A` is cohomologically trivial and {lean}`M`
+is flat over {lean}`k`, then $`M \otimes A` is cohomologically trivial. -/
 theorem isZero_res_tensor_of_isZero_res_of_flat_left
     (hk : ∀ p : ℕ, p.Prime → IsUnit (p : k) ∨ (Ideal.span {(p : k)}).IsMaximal)
     (A : Rep k G)
@@ -181,9 +188,9 @@ theorem isZero_res_tensor_of_isZero_res_of_flat_left
   isZero_res_tensor_of_isZero_res hk A hA M
     (fun f _ hf _ _ ↦ Module.Flat.lTensor_preserves_injective_linearMap f hf) S n
 
-/-- **Tensoring a flat cohomologically trivial module.** Over `k` as in
-`Rep.isZero_res_tensor_of_isZero_res`, if `A` is cohomologically trivial and flat over `k`, then
-`M ⊗ A` is cohomologically trivial for every representation `M`. -/
+/-- *Tensoring a flat cohomologically trivial module.* Over {lean}`k` as in
+{name}`Rep.isZero_res_tensor_of_isZero_res`, if {lean}`A` is cohomologically trivial and flat over
+{lean}`k`, then $`M \otimes A` is cohomologically trivial for every representation {lean}`M`. -/
 theorem isZero_res_tensor_of_isZero_res_of_flat_right
     (hk : ∀ p : ℕ, p.Prime → IsUnit (p : k) ∨ (Ideal.span {(p : k)}).IsMaximal)
     (A : Rep k G) [Module.Flat k A.V]

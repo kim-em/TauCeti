@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.LSPath.Integrality
 
+set_option doc.verso true
+
 /-!
 # The unique highest Lakshmibai–Seshadri path
 
@@ -26,7 +28,7 @@ assumption is imposed: weights on walls, central weights and empty root systems 
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §4 (LS paths and their highest path).
 -/
 
@@ -67,7 +69,7 @@ theorem eq_straight_iff_forall_minHeight_nonneg (π : LSPath P b lam)
     exact eq_of_isMinimalCosetRep_of_smul_eq hlam (π.dir 0).property
       ((weylCoxeterSystem P b).isMinimalCosetRep_one _) (by simpa using hfix)
 
-/-- **Uniqueness of the highest LS path.** For a dominant shape, all actual simple-root raising
+/-- *Uniqueness of the highest LS path.* For a dominant shape, all actual simple-root raising
 operators vanish exactly on the straight path. No operator-stability assumption is needed. -/
 theorem forall_raise_eq_none_iff (π : LSPath P b lam) (hlam : lam ∈ dominantChamber P b)
     (f : M →+ V) (F : b.support → Module.Dual 𝕜 V)

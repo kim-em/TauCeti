@@ -7,26 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer commutes with the connecting map
 
-Let `S` be a finite-index subgroup of a group `G` and `X` a short exact sequence of
-`G`-representations. Restricting `X` to `S` keeps it short exact, and the transfer
-`Hₙ(G, M) ⟶ Hₙ(S, Res_S M)` commutes with the connecting maps of the two long exact sequences:
+Let $`S` be a finite-index subgroup of a group $`G` and $`X` a short exact sequence of
+$`G`-representations. Restricting $`X` to $`S` keeps it short exact, and the transfer
+$`H_n(G, M) \longrightarrow H_n(S, \operatorname{Res}_S M)` commutes with the connecting maps of the
+two long exact sequences:
 
-`Hᵢ(G, X₃) ⟶ Hⱼ(G, X₁)`
-`    ↓              ↓`
-`Hᵢ(S, X₃) ⟶ Hⱼ(S, X₁)`
+$`H_i(G, X_3) \longrightarrow H_j(G, X_1)`
+$`\downarrow \qquad\qquad \downarrow`
+$`H_i(S, X_3) \longrightarrow H_j(S, X_1)`
 
-with `j + 1 = i`. This is what lets a statement about the transfer be moved up or down in degree
+with $`j + 1 = i`. This is what lets a statement about the transfer be moved up or down in degree
 by dimension shifting.
 
 ## Main results
 
-* `TauCeti.groupHomology.δ_comp_indIso_inv`: the inverse of Shapiro's isomorphism commutes with
-  the connecting maps.
-* `TauCeti.groupHomology.δ_comp_transfer`: the transfer commutes with the connecting maps.
+* {forward}`TauCeti.groupHomology.δ_comp_indIso_inv`: the inverse of Shapiro's isomorphism commutes
+  with the connecting maps.
+* {forward}`TauCeti.groupHomology.δ_comp_transfer`: the transfer commutes with the connecting maps.
 -/
 
 public section
@@ -41,11 +45,12 @@ open _root_.groupHomology
 
 variable {R G : Type u} [CommRing R] [Group G] (S : Subgroup G)
 
-/-- **Shapiro's isomorphism commutes with the connecting maps.** For a short exact sequence `Y` of
-`S`-representations, the inverse of `Hₙ(G, Ind_S^G Y) ≅ Hₙ(S, Y)` intertwines the connecting map
-of `Y` with the connecting map of the induced sequence `Ind_S^G Y`. Exactness of `Ind_S^G Y` is a
-hypothesis because Mathlib provides left exactness of induction only for finite-index `S`, where
-`hIY` is `hY.map_of_exact _`. -/
+/-- *Shapiro's isomorphism commutes with the connecting maps.* For a short exact sequence {lean}`Y`
+of {lean}`S`-representations, the inverse of $`H_n(G, \operatorname{Ind}_S^G Y) \cong H_n(S, Y)`
+intertwines the connecting map of {lean}`Y` with the connecting map of the induced sequence
+$`\operatorname{Ind}_S^G Y`. Exactness of $`\operatorname{Ind}_S^G Y` is a hypothesis because
+Mathlib provides left exactness of induction only for finite-index {lean}`S`, where {lean}`hIY` is
+{name}`CategoryTheory.ShortComplex.ShortExact.map_of_exact` applied to {lean}`hY`. -/
 @[reassoc]
 theorem δ_comp_indIso_inv {Y : ShortComplex (Rep.{u} R S)} (hY : Y.ShortExact)
     (hIY : (Y.map (indFunctor R S.subtype)).ShortExact) (i j : ℕ) (hij : j + 1 = i) :
@@ -55,9 +60,10 @@ theorem δ_comp_indIso_inv {Y : ShortComplex (Rep.{u} R S)} (hY : Y.ShortExact)
   -- the free universe of `indResAdjunction` avoids seconds of universe unification.
   exact δ_naturality _ hY hIY (Y.mapNatTrans (indResAdjunction.{u} R S.subtype).unit) i j hij
 
-/-- **The transfer commutes with the connecting maps.** For a finite-index subgroup `S ≤ G` and a
-short exact sequence `X` of `G`-representations, the transfer intertwines the connecting map of
-`X` with the connecting map of its restriction `Res_S X` to `S`. -/
+/-- *The transfer commutes with the connecting maps.* For a finite-index subgroup $`S \le G` and a
+short exact sequence {lean}`X` of {lean}`G`-representations, the transfer intertwines the connecting
+map of {lean}`X` with the connecting map of its restriction $`\operatorname{Res}_S X` to {lean}`S`.
+-/
 @[reassoc]
 theorem δ_comp_transfer [S.FiniteIndex] {X : ShortComplex (Rep.{u} R G)} (hX : X.ShortExact)
     (i j : ℕ) (hij : j + 1 = i) :

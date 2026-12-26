@@ -15,6 +15,9 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import TauCeti.RepresentationTheory.Character.Basic
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Simple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of induced representations
@@ -25,29 +28,30 @@ subgroup order.
 
 ## Main result
 
-* `TauCeti.character_indFDRep` identifies the character of `TauCeti.indFDRep` with the
-  character of Mathlib's `Representation.ind`, the two differing only by the small carrier model.
-* `TauCeti.character_indFDRep_sum_quotient` expresses an induced character as a sum over left
-  cosets.
-* `TauCeti.character_indFDRep_eq_zero_of_notMem`: an induced character vanishes outside a normal
-  subgroup of finite index.
-* `Subgroup.indClassFun_ofFDRep_character` and `Subgroup.indClassFunction_ofFDRep` identify that
-  coset sum with `Subgroup.indClassFun`, the induced class function.
-* `TauCeti.character_ind` rewrites the coset sum as an average over the whole group when the
-  subgroup order is invertible in the coefficient field; it is the specialization of
-  `Subgroup.indClassFun_eq_natCard_inv_mul_sum` to a character.
-* `TauCeti.character_indFDRep_mulEquiv`: induced characters are natural under a group isomorphism
-  carrying one finite-index subgroup onto another; it is the specialization of
-  `Subgroup.indClassFun_mulEquiv` to a character.
-* `TauCeti.ofCharacter_ind_of_injective`: the character of a representation induced along an
-  injective homomorphism is the class function induced from its range.
-* `FDRep.center_le_of_character_eq_indClassFun`: over an algebraically closed field, a subgroup
-  from which the character of a simple representation of nonzero degree in the field is induced
-  contains the centre.
+* {forward}`TauCeti.character_indFDRep` identifies the character of {name}`TauCeti.indFDRep` with
+  the character of Mathlib's {name}`Representation.ind`, the two differing only by the small carrier
+  model.
+* {forward}`TauCeti.character_indFDRep_sum_quotient` expresses an induced character as a sum over
+  left cosets.
+* {forward}`TauCeti.character_indFDRep_eq_zero_of_notMem`: an induced character vanishes outside a
+  normal subgroup of finite index.
+* {forward}`Subgroup.indClassFun_ofFDRep_character` and {forward}`Subgroup.indClassFunction_ofFDRep`
+  identify that coset sum with {name}`Subgroup.indClassFun`, the induced class function.
+* {forward}`TauCeti.character_ind` rewrites the coset sum as an average over the whole group when
+  the subgroup order is invertible in the coefficient field; it is the specialization of
+  {name}`Subgroup.indClassFun_eq_natCard_inv_mul_sum` to a character.
+* {forward}`TauCeti.character_indFDRep_mulEquiv`: induced characters are natural under a group
+  isomorphism carrying one finite-index subgroup onto another; it is the specialization of
+  {name}`Subgroup.indClassFun_mulEquiv` to a character.
+* {forward}`TauCeti.ofCharacter_ind_of_injective`: the character of a representation induced along
+  an injective homomorphism is the class function induced from its range.
+* {forward}`FDRep.center_le_of_character_eq_indClassFun`: over an algebraically closed field, a
+  subgroup from which the character of a simple representation of nonzero degree in the field is
+  induced contains the centre.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Chapter 7.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Chapter 7.
 -/
 
 public section
@@ -115,9 +119,9 @@ private theorem trace_ind_eq_sum_terms [S.FiniteIndex] [Fintype (RightCosets S)]
 
 end Rep
 
-/-- **The character of `TauCeti.indFDRep` is Mathlib's induced character.** Passing to the
-finite-dimensional model only replaces the carrier of `Representation.ind` by a small one, which
-`TauCeti.indFDRepForgetEquiv` compares with it. -/
+/-- *The character of {name}`TauCeti.indFDRep` is Mathlib's induced character.* Passing to the
+finite-dimensional model only replaces the carrier of {name}`Representation.ind` by a small one,
+which {name}`TauCeti.indFDRepForgetEquiv` compares with it. -/
 theorem character_indFDRep {k : Type u} {G : Type v} [Field k] [Group G] {S : Subgroup G}
     [S.FiniteIndex] (A : FDRep k S) (g : G) :
     (indFDRep (k := k) (G := G) A).character g =
@@ -129,8 +133,8 @@ theorem character_indFDRep {k : Type u} {G : Type v} [Field k] [Group G] {S : Su
     (congrFun (Representation.char_iso (indFDRepForgetEquiv A)) g)
 
 open scoped Classical in
-/-- The induced character at `g` is the sum of the original character over those left coset
-representatives `t` for which `t⁻¹ g t` belongs to the subgroup. -/
+/-- The induced character at {lean}`g` is the sum of the original character over those left coset
+representatives $`t` for which $`t^{-1} g t` belongs to the subgroup. -/
 theorem character_indFDRep_sum_quotient {k : Type u} {G : Type v} [Field k] [Group G]
     {S : Subgroup G} [S.FiniteIndex] (A : FDRep k S) (g : G) :
     (indFDRep (k := k) (G := G) A).character g =
@@ -189,11 +193,11 @@ theorem _root_.Subgroup.indClassFunction_ofFDRep (S : Subgroup G) [S.FiniteIndex
     ClassFunction.ofFDRep_apply]
 
 open scoped Classical in
-/-- The induced character at `g`, written as an average over the whole group. The subgroup
+/-- The induced character at {lean}`g`, written as an average over the whole group. The subgroup
 order must be invertible in the coefficient field; without this hypothesis,
-`character_indFDRep_sum_quotient` is the division-free formula to use.
+{name}`character_indFDRep_sum_quotient` is the division-free formula to use.
 
-This is the specialization of `Subgroup.indClassFun_eq_natCard_inv_mul_sum` to a character. -/
+This is the specialization of {name}`Subgroup.indClassFun_eq_natCard_inv_mul_sum` to a character. -/
 theorem character_ind [Fintype G] (hS : IsUnit (Nat.card S : k)) (A : FDRep k S) (g : G) :
     (indFDRep (k := k) (G := G) A).character g =
       (Nat.card S : k)⁻¹ * ∑ x : G,
@@ -202,9 +206,10 @@ theorem character_ind [Fintype G] (hS : IsUnit (Nat.card S : k)) (A : FDRep k S)
   exact Subgroup.indClassFun_eq_natCard_inv_mul_sum S hS
     (ClassFunction.mem_iff.mpr fun s t => A.char_conj s t) g
 
-/-- **Induced characters are natural under group isomorphisms.** If `φ : G ≃* G'` carries the
-finite-index subgroup `S` onto `S'` and the characters of `A` and `A'` agree along `φ`, then so do
-the characters of the induced representations. The subgroup `S'` then has finite index too. -/
+/-- *Induced characters are natural under group isomorphisms.* If {lean}`φ : G ≃* G'` carries the
+finite-index subgroup {lean}`S` onto {lean}`S'` and the characters of {lean}`A` and {lean}`A'` agree
+along {lean}`φ`, then so do the characters of the induced representations. The subgroup {lean}`S'`
+then has finite index too. -/
 theorem character_indFDRep_mulEquiv [S.FiniteIndex] {G' : Type*} [Group G'] {S' : Subgroup G'}
     (φ : G ≃* G') (hφ : ∀ g, φ g ∈ S' ↔ g ∈ S) (A : FDRep k S) (A' : FDRep k S')
     (hA : ∀ s : S, A'.character ⟨φ s, (hφ s).2 s.property⟩ = A.character s) (g : G) :
@@ -218,10 +223,10 @@ theorem character_indFDRep_mulEquiv [S.FiniteIndex] {G' : Type*} [Group G'] {S' 
     Subgroup.indClassFun_mulEquiv S φ hφ A'.char_conj]
   simp only [hA]
 
-/-- **The character of a representation induced along an injective homomorphism.** Along an
-injective `φ : G →* H` whose range has finite index, the character of `Representation.ind φ ρ` is
-the class function induced from the range of `φ` by the character of `ρ`, transported to the range
-along `MonoidHom.ofInjective`. -/
+/-- *The character of a representation induced along an injective homomorphism.* Along an injective
+{lean}`φ : G →* H` whose range has finite index, the character of {lean}`Representation.ind φ ρ` is
+the class function induced from the range of {lean}`φ` by the character of {lean}`ρ`, transported to
+the range along {name}`MonoidHom.ofInjective`. -/
 theorem ofCharacter_ind_of_injective {H : Type*} [Group H] {V : Type u} [AddCommGroup V]
     [Module k V] [FiniteDimensional k V] {φ : G →* H} (hφ : Function.Injective φ)
     [φ.range.FiniteIndex] (ρ : Representation k G V) :
@@ -247,9 +252,9 @@ theorem ofCharacter_ind_of_injective {H : Type*} [Group H] {V : Type u} [AddComm
 
 end ClassFun
 
-/-- **An induced character vanishes outside a normal subgroup.** For a normal subgroup `S` of
-finite index, the character of a representation induced from `S` is supported on `S`, so computing
-it only takes describing its values on `S`. -/
+/-- *An induced character vanishes outside a normal subgroup.* For a normal subgroup {lean}`S` of
+finite index, the character of a representation induced from {lean}`S` is supported on {lean}`S`, so
+computing it only takes describing its values on {lean}`S`. -/
 @[simp]
 theorem character_indFDRep_eq_zero_of_notMem {k : Type u} {G : Type v} [Field k] [Group G]
     {S : Subgroup G} [S.Normal] [S.FiniteIndex] (A : FDRep k S) {g : G} (hg : g ∉ S) :
@@ -261,11 +266,12 @@ section Center
 
 variable {k : Type u} {G : Type v} [Field k] [Group G]
 
-/-- **An irreducible induced character forces its subgroup to contain the centre.** Over an
-algebraically closed field, if the degree of a simple representation `W` is nonzero in the field
-and its character is induced from a finite-index subgroup `H`, then `H` contains the centre of
-`G`: by Schur's lemma a central element acts on `W` by a nonzero scalar, so the character does not
-vanish there, whereas an induced class function vanishes at every central element outside `H`. -/
+/-- *An irreducible induced character forces its subgroup to contain the centre.* Over an
+algebraically closed field, if the degree of a simple representation {lean}`W` is nonzero in the
+field and its character is induced from a finite-index subgroup {lean}`H`, then {lean}`H` contains
+the centre of {lean}`G`: by Schur's lemma a central element acts on {lean}`W` by a nonzero scalar,
+so the character does not vanish there, whereas an induced class function vanishes at every central
+element outside {lean}`H`. -/
 theorem _root_.FDRep.center_le_of_character_eq_indClassFun [IsAlgClosed k]
     (W : FDRep k G) [Simple W] (hdim : (Module.finrank k W : k) ≠ 0)
     {H : Subgroup G} [H.FiniteIndex] {f : H → k}
@@ -296,7 +302,7 @@ theorem _root_.FDRep.center_le_of_character_eq_indClassFun [IsAlgClosed k]
 
 end Center
 
-/-- Induction of class functions preserves the `Z`-span of characters. -/
+/-- Induction of class functions preserves the {lean}`Z`-span of characters. -/
 theorem _root_.Subgroup.indClassFun_mem_span_character {k Z G : Type*} [Field k] [CommSemiring Z]
     [Algebra Z k] [Group G] (S : Subgroup G) [S.FiniteIndex] {f : S → k}
     (hf : f ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k S → S → k))) :

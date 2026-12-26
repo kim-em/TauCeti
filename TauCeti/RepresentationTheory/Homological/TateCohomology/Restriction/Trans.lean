@@ -10,22 +10,26 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Functorial
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Basic
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Naturality
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tate restriction below degree `-1` along towers and isomorphisms
+# Tate restriction below degree $`-1` along towers and isomorphisms
 
-Below degree `-1`, restriction in Tate cohomology is the transfer in group homology, read through
-Mathlib's comparison `TateCohomology.isoGroupHomology` (`TauCeti.TateCohomology.negSuccRes`). This
-file transports the transitivity of the transfer and its compatibility with group isomorphisms
-(`TauCeti.groupHomology.transfer_trans`, `TauCeti.groupHomology.map_comp_transfer_congrOfMapEq`)
-to Tate cohomology.
+Below degree $`-1`, restriction in Tate cohomology is the transfer in group homology, read through
+Mathlib's comparison {name}`TateCohomology.isoGroupHomology`
+({name}`TauCeti.TateCohomology.negSuccRes`). This file transports the transitivity of the transfer
+and its compatibility with group isomorphisms ({name}`TauCeti.groupHomology.transfer_trans`,
+{name}`TauCeti.groupHomology.map_comp_transfer_congrOfMapEq`) to Tate cohomology.
 
 ## Main results
 
-* `TauCeti.TateCohomology.negSuccRes_trans`: restriction is transitive along a tower of subgroups.
-* `TauCeti.TateCohomology.map_comp_negSuccRes`: restriction commutes with the Tate map of a
+* {forward}`TauCeti.TateCohomology.negSuccRes_trans`: restriction is transitive along a tower of
+  subgroups.
+* {forward}`TauCeti.TateCohomology.map_comp_negSuccRes`: restriction commutes with the Tate map of a
   compatible pair along a group isomorphism.
-* `TauCeti.TateCohomology.negSuccRes_natural`: in particular, restriction is natural in the
+* {forward}`TauCeti.TateCohomology.negSuccRes_natural`: in particular, restriction is natural in the
   coefficient representation.
 -/
 
@@ -41,9 +45,10 @@ variable {R G : Type u} [CommRing R] [Group G] [Fintype G] (M : Rep.{u} R G)
 
 attribute [local instance] Subgroup.fintypeOfFinite
 
-/-- **Tate restriction below degree `-1` is transitive along a tower of subgroups** `K ≤ H ≤ G`:
-restricting from `G` to `H` and then from `H` to `K` is restriction from `G` to `K`, once
-`K.subgroupOf H` is identified with `K` by the Tate map along `Subgroup.subgroupOfEquivOfLe hKH`. -/
+/-- *Tate restriction below degree $`-1` is transitive along a tower of subgroups* $`K \le H \le G`:
+restricting from {lean}`G` to {lean}`H` and then from {lean}`H` to {lean}`K` is restriction from
+{lean}`G` to {lean}`K`, once {lean}`K.subgroupOf H` is identified with {lean}`K` by the Tate map
+along {lean}`Subgroup.subgroupOfEquivOfLe hKH`. -/
 @[reassoc]
 theorem negSuccRes_trans {K H : Subgroup G} (hKH : K ≤ H) (n : ℕ) [NeZero n] :
     negSuccRes M H n ≫ negSuccRes (Rep.res H.subtype M) (K.subgroupOf H) n ≫
@@ -56,10 +61,12 @@ theorem negSuccRes_trans {K H : Subgroup G} (hKH : K ≤ H) (n : ℕ) [NeZero n]
   simp only [negSuccRes_comp_negSuccIso_hom_assoc, negSuccRes_comp_negSuccIso_hom,
     TauCeti.groupHomology.transfer_trans]
 
-/-- **Tate restriction below degree `-1` is compatible with a group isomorphism** `e : G ≃* G'`
-carrying `S` onto `S'`: for a morphism `φ : M ⟶ Res(e)(N)`, restricting to `S'` after transporting
-along `φ` is transporting along the restriction of `φ` after restricting to `S`. This is
-`TauCeti.groupHomology.map_comp_transfer_congrOfMapEq` in Tate cohomology. -/
+/-- *Tate restriction below degree $`-1` is compatible with a group isomorphism* {lean}`e : G ≃* G'`
+carrying {lean}`S` onto {lean}`S'`: for a morphism
+$`\varphi : M \longrightarrow \operatorname{Res}(e)(N)`, restricting to {lean}`S'` after
+transporting along {lean}`φ` is transporting along the restriction of {lean}`φ` after restricting to
+{lean}`S`. This is {name}`TauCeti.groupHomology.map_comp_transfer_congrOfMapEq` in Tate cohomology.
+-/
 @[reassoc]
 theorem map_comp_negSuccRes {G' : Type u} [Group G'] [Fintype G'] (e : G ≃* G') {N : Rep.{u} R G'}
     (φ : M ⟶ Rep.res (e : G →* G') N) {S : Subgroup G} {S' : Subgroup G'}
@@ -75,8 +82,8 @@ theorem map_comp_negSuccRes {G' : Type u} [Group G'] [Fintype G'] (e : G ≃* G'
     map_comp_negSuccIso_hom_assoc]
   exact _ ≫= TauCeti.groupHomology.map_comp_transfer_congrOfMapEq e he φ n
 
-/-- **Tate restriction below degree `-1` is natural in the coefficient representation.** This is
-`map_comp_negSuccRes` along the identity of `G`. -/
+/-- *Tate restriction below degree $`-1` is natural in the coefficient representation.* This is
+{name}`map_comp_negSuccRes` along the identity of {lean}`G`. -/
 @[reassoc]
 theorem negSuccRes_natural (H : Subgroup G) {N : Rep.{u} R G} (f : M ⟶ N) (n : ℕ) [NeZero n] :
     (tateCohomologyFunctor (Int.negSucc n)).map f ≫ negSuccRes N H n =

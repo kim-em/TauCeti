@@ -13,40 +13,44 @@ import Mathlib.Data.Fintype.Shrink
 import TauCeti.RepresentationTheory.CharacterTable.CoefficientAction
 import TauCeti.RepresentationTheory.Induction.Brauer.Induction
 import TauCeti.RepresentationTheory.Induction.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic splitting fields for finite groups
 
-Let `G` be a finite group and `L / K` an extension of characteristic-zero fields with `L`
-algebraically closed. If `K` contains a primitive root of unity of order divisible by the
-exponent of `G`, every virtual character over `L` is the image of a virtual character over `K`.
-Consequently every irreducible representation over `L` is the scalar extension of an absolutely
-irreducible representation over `K`. The same descent holds for the virtual characters induced
+Let $`G` be a finite group and $`L / K` an extension of characteristic-zero fields with $`L`
+algebraically closed. If $`K` contains a primitive root of unity of order divisible by the
+exponent of $`G`, every virtual character over $`L` is the image of a virtual character over $`K`.
+Consequently every irreducible representation over $`L` is the scalar extension of an absolutely
+irreducible representation over $`K`. The same descent holds for the virtual characters induced
 from any family of subgroups:
-`TauCeti.ClassFunction.indVirtualCharacters_eq_map_of_isPrimitiveRoot`.
+{forward}`TauCeti.ClassFunction.indVirtualCharacters_eq_map_of_isPrimitiveRoot`.
 
-In particular, every irreducible complex representation is realized over `ℚ(ζ_e)`, where
-`e = Monoid.exponent G` and `ζ_e` is any primitive `e`-th root in `ℂ`.
+In particular, every irreducible complex representation is realized over $`\mathbb{Q}(\zeta_e)`,
+where $`e` is {name}`Monoid.exponent` of $`G` and $`\zeta_e` is any primitive $`e`-th root in
+$`\mathbb{C}`.
 
-The character statement uses Brauer induction, the monomiality of irreducible representations
-of finite elementary groups, and transitivity of induction. The induced linear characters
-descend by `TauCeti.exists_virtualCharacter_indFDRep_of_isPrimitiveRoot`. Passing from that
-integral character identity to an actual representation uses
-`FDRep.exists_simple_nonempty_iso_baseChange_of_character_eq`; having values in `K` alone would
-not suffice.
+The character statement uses Brauer induction, the monomiality of irreducible representations of
+finite elementary groups, and transitivity of induction. The induced linear characters descend by
+{name}`TauCeti.exists_virtualCharacter_indFDRep_of_isPrimitiveRoot`. Passing from that integral
+character identity to an actual representation uses
+{name}`FDRep.exists_simple_nonempty_iso_baseChange_of_character_eq`; having values in $`K` alone
+would not suffice.
 
-The character statement allows `K`, `L` and `G` in independent universes. The monomiality
-theorem for nilpotent groups puts the group in the universe of `L`, so the Brauer argument runs on
-the copy `Shrink G` of `G` in that universe, and its conclusion returns to `G` by pulling virtual
-characters back along the group isomorphism `Shrink.mulEquiv`
-(`TauCeti.comp_mem_virtualCharacters`). The reverse inclusion is the change of coefficients
-`RingHom.comp_mem_virtualCharacters`. The realization statements keep `K` and `L` in one universe,
-since they compare the scalar extension with a representation over `L`. No cyclotomic hypothesis
-on the whole ambient field `L` is needed.
+The character statement allows $`K`, $`L` and $`G` in independent universes. The monomiality theorem
+for nilpotent groups puts the group in the universe of $`L`, so the Brauer argument runs on the copy
+{forward_lean}`Shrink G` of $`G` in that universe, and its conclusion returns to $`G` by pulling
+virtual characters back along the group isomorphism {name}`Shrink.mulEquiv`
+({name}`TauCeti.comp_mem_virtualCharacters`). The reverse inclusion is the change of coefficients
+{name}`RingHom.comp_mem_virtualCharacters`. The realization statements keep $`K` and $`L` in one
+universe, since they compare the scalar extension with a representation over $`L`. No cyclotomic
+hypothesis on the whole ambient field $`L` is needed.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups* (1977), Section 12.3.
+* J.-P. Serre, _Linear Representations of Finite Groups_ (1977), Section 12.3.
 -/
 
 public section
@@ -61,7 +65,7 @@ section
 
 variable {K : Type u} {L : Type w} [Field K] [Field L] [Algebra K L] [CharZero K] [IsAlgClosed L]
 
-/-- The descent of virtual characters when the group lives in the universe of `L`, where
+/-- The descent of virtual characters when the group lives in the universe of {lean}`L`, where
 Brauer's induction theorem and the monomiality of nilpotent groups apply directly. -/
 private theorem virtualCharacters_le_map_of_isPrimitiveRoot_aux {G : Type w} [Group G] [Finite G]
     {n : ℕ} [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n) (hG : Monoid.exponent G ∣ n) :
@@ -104,11 +108,11 @@ private theorem virtualCharacters_le_map_of_isPrimitiveRoot_aux {G : Type w} [Gr
 
 variable {G : Type v} [Group G] [Finite G]
 
-/-- **Brauer induction in its field-of-definition form.** If `K` contains a primitive root
-whose order is divisible by the exponent of `G`, coefficient extension identifies its
-virtual-character lattice with the entire virtual-character lattice over the algebraically
-closed extension `L`. The coefficients in both lattices are integers, and `K`, `L` and `G` may
-live in any universes. -/
+/-- *Brauer induction in its field-of-definition form.* If {lean}`K` contains a primitive root whose
+order is divisible by the exponent of {lean}`G`, coefficient extension identifies its
+virtual-character lattice with the entire virtual-character lattice over the algebraically closed
+extension {lean}`L`. The coefficients in both lattices are integers, and {lean}`K`, {lean}`L` and
+{lean}`G` may live in any universes. -/
 theorem virtualCharacters_eq_map_of_isPrimitiveRoot {n : ℕ} [NeZero n] {ζ : K}
     (hζ : IsPrimitiveRoot ζ n) (hG : Monoid.exponent G ∣ n) :
     virtualCharacters L G =
@@ -128,11 +132,12 @@ theorem virtualCharacters_eq_map_of_isPrimitiveRoot {n : ℕ} [NeZero n] {ζ : K
     exact AddSubgroup.map_le_iff_le_comap.mpr fun _ hf =>
       (algebraMap K L).comp_mem_virtualCharacters hf
 
-/-- **Induced virtual characters descend to a field of definition.** Let `K` be a field of
-characteristic zero containing a primitive `n`-th root of unity, where the exponent of the finite
-group `G` divides `n`, and let `L` be an algebraically closed extension of `K`. Then for every
-family `P` of subgroups, the virtual characters over `L` induced from `P` are exactly the scalar
-extensions of the virtual characters over `K` induced from `P`. -/
+/-- *Induced virtual characters descend to a field of definition.* Let {lean}`K` be a field of
+characteristic zero containing a primitive {lean}`n`-th root of unity, where the exponent of the
+finite group {lean}`G` divides {lean}`n`, and let {lean}`L` be an algebraically closed extension of
+{lean}`K`. Then for every family {lean}`P` of subgroups, the virtual characters over {lean}`L`
+induced from {lean}`P` are exactly the scalar extensions of the virtual characters over {lean}`K`
+induced from {lean}`P`. -/
 theorem ClassFunction.indVirtualCharacters_eq_map_of_isPrimitiveRoot
     (P : Subgroup G → Prop) {n : ℕ} [NeZero n] {ζ : K}
     (hζ : IsPrimitiveRoot ζ n) (hG : Monoid.exponent G ∣ n) :
@@ -168,8 +173,8 @@ section
 variable {K L : Type u} [Field K] [Field L] [Algebra K L] [CharZero K] [IsAlgClosed L]
 variable {G : Type v} [Group G] [Finite G]
 
-/-- **A field containing the requisite roots of unity realizes every irreducible
-representation.** The realizing representation over `K` is simple and its endomorphisms are
+/-- *A field containing the requisite roots of unity realizes every irreducible
+representation.* The realizing representation over {lean}`K` is simple and its endomorphisms are
 exactly the scalars, so it is absolutely irreducible. -/
 theorem _root_.FDRep.exists_simple_nonempty_iso_baseChange_of_isPrimitiveRoot
     (W : FDRep L G) [Simple W] {n : ℕ} [NeZero n] {ζ : K}
@@ -183,7 +188,7 @@ theorem _root_.FDRep.exists_simple_nonempty_iso_baseChange_of_isPrimitiveRoot
     (finrank_endomorphism_simple_eq_one L W) hf hχ.symm
 
 omit [CharZero K] in
-/-- **The exponent cyclotomic field is a splitting field for `G`.** Every irreducible
+/-- *The exponent cyclotomic field is a splitting field for {lean}`G`.* Every irreducible
 representation over an algebraically closed extension is the scalar extension of an absolutely
 irreducible representation over the cyclotomic field. -/
 theorem _root_.FDRep.exists_simple_nonempty_iso_baseChange_of_isCyclotomicExtension
@@ -203,9 +208,9 @@ namespace TauCeti
 
 variable {G : Type v} [Group G] [Finite G]
 
-/-- **Every irreducible complex representation is defined over `ℚ(ζ_e)`.** Here `e` is the
-exponent of `G` and the cyclotomic field is the actual intermediate field of `ℂ` generated by
-any primitive `e`-th root `ζ`. -/
+/-- *Every irreducible complex representation is defined over $`\mathbb{Q}(\zeta_e)`.* Here $`e` is
+the exponent of {lean}`G` and the cyclotomic field is the actual intermediate field of $`\mathbb{C}`
+generated by any primitive $`e`-th root {lean}`ζ`. -/
 theorem _root_.FDRep.exists_simple_nonempty_iso_baseChange_adjoin_of_isPrimitiveRoot
     (W : FDRep ℂ G) [Simple W] {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (Monoid.exponent G)) :
     ∃ V : FDRep (IntermediateField.adjoin ℚ {ζ}) G,

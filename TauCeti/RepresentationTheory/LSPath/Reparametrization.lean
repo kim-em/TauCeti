@@ -12,64 +12,77 @@ import Mathlib.Tactic.Module
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Algebra.GroupWithZero.Units.Basic
 import TauCeti.Algebra.Order.Group.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametrized piecewise-linear paths and reparametrization
 
-`TauCeti.PLPath 𝕜 V` models piecewise-linear paths up to reparametrization by reduced segment
-lists. This file compares that model with parametrized paths, that is with functions `𝕜 → V`.
+{name}`TauCeti.PLPath` of $`\mathbb{k}` and $`V` models piecewise-linear paths up to
+reparametrization by reduced segment lists.
+This file compares that model with parametrized paths, that is with functions $`\mathbb{k} \to V`.
 
-A *timed presentation* is a list of pairs `(d, v)` of a positive duration `d` and a segment `v`.
-Its parametrized path `TauCeti.PLPath.evalTimed p` starts at `0` at time `0` and runs along the
-segments in order, along `v` at constant velocity `d⁻¹ • v` during a time interval of length `d`;
-it is constant before time `0` and after the total duration `TauCeti.PLPath.duration p`. A timed
-presentation `φ` in `𝕜` with nonnegative segments presents a nondecreasing piecewise-linear map
-from `[0, duration φ]` onto `[0, s]`, where `s` is the sum of its segments. So `p` is a
-*reparametrization* of `q` (`TauCeti.PLPath.IsReparam p q`) when
-`evalTimed p = evalTimed q ∘ evalTimed φ` for such a `φ` running from `[0, duration p]` onto
-`[0, duration q]`; for presentations of duration `1` these are Littelmann's nondecreasing
-surjective piecewise-linear reparametrizations of `[0, 1]`.
+A _timed presentation_ is a list of pairs $`(d, v)` of a positive duration $`d` and a segment $`v`.
+Its parametrized path {forward}`TauCeti.PLPath.evalTimed` of $`p` starts at $`0` at time $`0` and
+runs along the segments in order, along $`v` at constant velocity $`d^{-1} \cdot v` during a time
+interval of length $`d`; it is constant before time $`0` and after the total duration
+{forward}`TauCeti.PLPath.duration` of $`p`. A timed presentation $`\varphi` in $`\mathbb{k}` with
+nonnegative segments presents a nondecreasing piecewise-linear map from
+{forward_lean (ns := TauCeti.PLPath.IsTimed)}`[0, duration φ]` onto $`[0, s]`, where $`s` is the sum
+of its segments. So $`p` is a _reparametrization_ of $`q`
+({forward}`TauCeti.PLPath.IsReparam` of $`p` and $`q`) when
+$`\operatorname{evalTimed}(p) = \operatorname{evalTimed}(q) \circ \operatorname{evalTimed}(\varphi)`
+for such a $`\varphi` running from {forward_lean (ns := TauCeti.PLPath.IsTimed)}`[0, duration p]`
+onto {forward_lean (ns := TauCeti.PLPath.IsTimed)}`[0, duration q]`; for presentations of duration
+$`1` these are Littelmann's nondecreasing surjective piecewise-linear reparametrizations of
+$`[0, 1]`.
 
 The main result is that the segment-list model is faithful: two timed presentations of positive
-duration present the same `TauCeti.PLPath` exactly when they are reparametrizations of a common
-timed presentation, which may be chosen of any prescribed positive duration. All constructions
-use only the field operations of `𝕜`, so over `ℚ` every subdivision time and every
-reparametrization stays rational.
+duration present the same {name}`TauCeti.PLPath` exactly when they are reparametrizations of a
+common timed presentation, which may be chosen of any prescribed positive duration. All
+constructions use only the field operations of $`\mathbb{k}`, so over $`\mathbb{Q}` every
+subdivision time and every reparametrization stays rational.
 
 ## Main definitions
 
-* `TauCeti.PLPath.duration`, `TauCeti.PLPath.IsTimed`: the total duration of a list of
-  `(duration, segment)` pairs, and the condition that every duration is positive.
-* `TauCeti.PLPath.evalTimed`: the parametrized path of a timed presentation.
-* `TauCeti.PLPath.timedComp`: a timed presentation of the composite of two parametrized paths.
-* `TauCeti.PLPath.IsReparam`: one timed presentation is a reparametrization of another.
-* `TauCeti.PLPath.reverseTimed`: the reversal of a timed presentation, presenting the reversed
-  path.
+* {forward}`TauCeti.PLPath.duration`, {forward}`TauCeti.PLPath.IsTimed`: the total duration of a
+  list of $`(\text{duration}, \text{segment})` pairs, and the condition that every duration is
+  positive.
+* {forward}`TauCeti.PLPath.evalTimed`: the parametrized path of a timed presentation.
+* {forward}`TauCeti.PLPath.timedComp`: a timed presentation of the composite of two parametrized
+  paths.
+* {forward}`TauCeti.PLPath.IsReparam`: one timed presentation is a reparametrization of another.
+* {forward}`TauCeti.PLPath.reverseTimed`: the reversal of a timed presentation, presenting the
+  reversed path.
 
 ## Main results
 
-* `TauCeti.PLPath.evalTimed_duration`: the parametrized path ends at the endpoint of the path it
-  presents.
-* `TauCeti.PLPath.evalTimed_append`: the parametrized path of a concatenation runs through the
-  first presentation and then, shifted by its duration, through the second.
-* `TauCeti.PLPath.monotone_evalTimed`, `TauCeti.PLPath.exists_evalTimed_eq`: a timed presentation
-  in `𝕜` with nonnegative segments is nondecreasing, and maps `[0, duration φ]` onto
-  `[0, s]`, where `s` is the sum of its segments.
-* `TauCeti.PLPath.evalTimed_timedComp`: `timedComp` presents the composite.
-* `TauCeti.PLPath.ofSegments_map_snd_eq_of_evalTimed_eq`: two timed presentations with the same
-  parametrized path present the same `TauCeti.PLPath`.
-* `TauCeti.PLPath.IsReparam.trans`, `TauCeti.PLPath.IsReparam.ofSegments_map_snd_eq`:
-  reparametrization is transitive and does not change the presented `TauCeti.PLPath`.
-* `TauCeti.PLPath.IsReparam.append`: reparametrization is compatible with concatenation.
-* `TauCeti.PLPath.ofSegments_map_snd_eq_iff_exists_isReparam`: two timed presentations of positive
-  duration present the same `TauCeti.PLPath` exactly when they are reparametrizations of a common
-  timed presentation.
+* {forward}`TauCeti.PLPath.evalTimed_duration`: the parametrized path ends at the endpoint of the
+  path it presents.
+* {forward}`TauCeti.PLPath.evalTimed_append`: the parametrized path of a concatenation runs through
+  the first presentation and then, shifted by its duration, through the second.
+* {forward}`TauCeti.PLPath.monotone_evalTimed`, {forward}`TauCeti.PLPath.exists_evalTimed_eq`: a
+  timed presentation in $`\mathbb{k}` with nonnegative segments is nondecreasing, and maps
+  {forward_lean (ns := TauCeti.PLPath.IsTimed)}`[0, duration φ]` onto $`[0, s]`, where $`s` is the
+  sum of its segments.
+* {forward}`TauCeti.PLPath.evalTimed_timedComp`:
+  {forward (full := TauCeti.PLPath.timedComp)}`timedComp` presents the composite.
+* {forward}`TauCeti.PLPath.ofSegments_map_snd_eq_of_evalTimed_eq`: two timed presentations with the
+  same parametrized path present the same {name}`TauCeti.PLPath`.
+* {forward}`TauCeti.PLPath.IsReparam.trans`,
+  {forward}`TauCeti.PLPath.IsReparam.ofSegments_map_snd_eq`: reparametrization is transitive and
+  does not change the presented {name}`TauCeti.PLPath`.
+* {forward}`TauCeti.PLPath.IsReparam.append`: reparametrization is compatible with concatenation.
+* {forward}`TauCeti.PLPath.ofSegments_map_snd_eq_iff_exists_isReparam`: two timed presentations of
+  positive duration present the same {name}`TauCeti.PLPath` exactly when they are reparametrizations
+  of a common timed presentation.
 
 ## References
 
-* P. Littelmann, *A Littlewood-Richardson rule for symmetrizable Kac-Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood-Richardson rule for symmetrizable Kac-Moody algebras_, Invent.
   Math. 116 (1994), §1.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §1.
 -/
 
@@ -89,7 +102,7 @@ section Duration
 
 variable [AddMonoid 𝕜]
 
-/-- The total duration of a list of `(duration, segment)` pairs. -/
+/-- The total duration of a list of $`(\text{duration}, \text{segment})` pairs. -/
 def duration (p : List (𝕜 × V)) : 𝕜 :=
   (p.map Prod.fst).sum
 
@@ -109,7 +122,8 @@ theorem duration_cons (x : 𝕜 × V) (p : List (𝕜 × V)) :
 theorem duration_append (p q : List (𝕜 × V)) : duration (p ++ q) = duration p + duration q := by
   rw [duration_def, duration_def, duration_def, List.map_append, List.sum_append]
 
-/-- The total duration is the time coordinate of the sum of the `(duration, segment)` pairs. -/
+/-- The total duration is the time coordinate of the sum of the $`(\text{duration}, \text{segment})`
+pairs. -/
 theorem duration_eq_fst_sum [AddMonoid V] (p : List (𝕜 × V)) : duration p = p.sum.1 := by
   induction p with
   | nil => rfl
@@ -121,8 +135,8 @@ section IsTimed
 
 variable [Zero 𝕜] [LT 𝕜] {p : List (𝕜 × V)}
 
-/-- A list of `(duration, segment)` pairs is a *timed presentation* when every duration is
-positive. -/
+/-- A list of $`(\text{duration}, \text{segment})` pairs is a _timed presentation_ when every
+duration is positive. -/
 def IsTimed (p : List (𝕜 × V)) : Prop :=
   ∀ x ∈ p, 0 < x.1
 
@@ -151,9 +165,9 @@ theorem IsTimed.and_nonneg {W : Type*} [Zero 𝕜] [Preorder 𝕜] [Zero W] [LE 
 
 section Reverse
 
-/-- The reversal of a list of `(duration, segment)` pairs: the segments are negated and traversed
-in the opposite order, each in its own time. It presents the reversed path
-(`TauCeti.PLPath.ofSegments_map_snd_reverseTimed`). -/
+/-- The reversal of a list of $`(\text{duration}, \text{segment})` pairs: the segments are negated
+and traversed in the opposite order, each in its own time. It presents the reversed path
+({forward}`TauCeti.PLPath.ofSegments_map_snd_reverseTimed`). -/
 def reverseTimed [Neg V] (p : List (𝕜 × V)) : List (𝕜 × V) :=
   (p.map fun z ↦ (z.1, -z.2)).reverse
 
@@ -197,11 +211,11 @@ section Eval
 
 variable [Field 𝕜] [LinearOrder 𝕜] [AddCommGroup V] [Module 𝕜 V]
 
-/-- The parametrized path of a list of `(duration, segment)` pairs. At time `t` the first pair
-`(d, v)` contributes `(max 0 (min t d) / d) • v`, and the remaining pairs are run from time `d` on.
-For a timed presentation (`TauCeti.PLPath.IsTimed p`, every duration positive) this starts at `0`
-at time `0` and runs along each segment `v` in turn at constant velocity, during a time interval of
-length the duration `d` of `v`. -/
+/-- The parametrized path of a list of $`(\text{duration}, \text{segment})` pairs. At time $`t` the
+first pair $`(d, v)` contributes $`(\max 0 (\min t d) / d) \cdot v`, and the remaining pairs are run
+from time $`d` on. For a timed presentation ({name}`TauCeti.PLPath.IsTimed` of $`p`, every duration
+positive) this starts at $`0` at time $`0` and runs along each segment $`v` in turn at constant
+velocity, during a time interval of length the duration $`d` of $`v`. -/
 def evalTimed : List (𝕜 × V) → 𝕜 → V
   | [], _ => 0
   | (d, v) :: p, t => (max 0 (min t d) / d) • v + evalTimed p (t - d)
@@ -259,18 +273,18 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {p q r : Lis
 variable [AddCommGroup V] [Module 𝕜 V] {v w : V}
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- Up to time `0`, the first segment has not been started. -/
+/-- Up to time $`0`, the first segment has not been started. -/
 theorem evalTimed_cons_of_nonpos (ht : t ≤ 0) :
     evalTimed ((d, v) :: p) t = evalTimed p (t - d) := by
   rw [evalTimed_cons, max_eq_left ((min_le_left t d).trans ht), zero_div, zero_smul, zero_add]
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- From time `d` on, the first segment, of duration `d`, has been run entirely. -/
+/-- From time {lean}`d` on, the first segment, of duration {lean}`d`, has been run entirely. -/
 theorem evalTimed_cons_of_le (hd : 0 < d) (ht : d ≤ t) :
     evalTimed ((d, v) :: p) t = v + evalTimed p (t - d) := by
   rw [evalTimed_cons, min_eq_right ht, max_eq_right hd.le, div_self hd.ne', one_smul]
 
-/-- The parametrized path is `0` up to time `0`. -/
+/-- The parametrized path is $`0` up to time $`0`. -/
 theorem evalTimed_of_nonpos (hp : ∀ x ∈ p, 0 ≤ x.1) (ht : t ≤ 0) : evalTimed p t = 0 := by
   induction p generalizing t with
   | nil => rfl
@@ -310,8 +324,9 @@ theorem evalTimed_eq_evalTimed_cons_add_sub (hd : 0 < d) {s : 𝕜} (hs : 0 ≤ 
 
 /-! ### Subdividing a segment -/
 
-/-- Subdividing a segment of duration `D = d₁ + d₂` into its pieces of durations `d₁` and `d₂`
-does not change the parametrized path. The durations `d₁` and `d₂` may vanish. -/
+/-- Subdividing a segment of duration $`D = d_1 + d_2` into its pieces of durations {lean}`d₁` and
+{lean}`d₂` does not change the parametrized path. The durations {lean}`d₁` and {lean}`d₂` may
+vanish. -/
 theorem evalTimed_cons_eq_evalTimed_cons_cons {d₁ d₂ D : 𝕜} {v₁ v₂ : V} (h₁ : 0 ≤ d₁)
     (h₂ : 0 ≤ d₂) (hD : d₁ + d₂ = D) (hv₁ : v₁ = (d₁ / D) • v) (hv₂ : v₂ = (d₂ / D) • v)
     (p : List (𝕜 × V)) (t : 𝕜) :
@@ -322,17 +337,18 @@ theorem evalTimed_cons_eq_evalTimed_cons_cons {d₁ d₂ D : 𝕜} {v₁ v₂ : 
   simp only [evalTimed_cons, smul_smul, hcancel, max_zero_min_add h₁ h₂, sub_sub]
   module
 
-/-- Subdividing a segment `w` of duration `e` at the time `d`, for `0 ≤ d ≤ e`, into its pieces
-`(d / e) • w` of duration `d` and `((e - d) / e) • w` of duration `e - d` does not change the
-parametrized path. -/
+/-- Subdividing a segment {lean}`w` of duration {lean}`e` at the time {lean}`d`, for
+$`0 \le d \le e`, into its pieces $`(d / e) \cdot w` of duration {lean}`d` and
+$`((e - d) / e) \cdot w` of duration $`e - d` does not change the parametrized path. -/
 theorem evalTimed_cons_eq_evalTimed_cons_cons_sub (hd : 0 ≤ d) (hde : d ≤ e) (w : V)
     (p : List (𝕜 × V)) (t : 𝕜) :
     evalTimed ((e, w) :: p) t = evalTimed ((d, (d / e) • w) :: (e - d, ((e - d) / e) • w) :: p) t :=
   evalTimed_cons_eq_evalTimed_cons_cons hd (sub_nonneg.2 hde) (add_sub_cancel d e) rfl rfl p t
 
-/-! ### Timed presentations in `𝕜` -/
+/-! ### Timed presentations in $`\mathbb{k}` -/
 
-/-- A timed presentation in `𝕜` with nonnegative segments has a nonnegative parametrized path. -/
+/-- A timed presentation in {lean}`𝕜` with nonnegative segments has a nonnegative parametrized path.
+-/
 theorem evalTimed_nonneg {φ : List (𝕜 × 𝕜)} (hφ : ∀ x ∈ φ, 0 ≤ x.1 ∧ 0 ≤ x.2) (t : 𝕜) :
     0 ≤ evalTimed φ t := by
   induction φ generalizing t with
@@ -343,7 +359,7 @@ theorem evalTimed_nonneg {φ : List (𝕜 × 𝕜)} (hφ : ∀ x ∈ φ, 0 ≤ x
     rw [evalTimed_cons, smul_eq_mul]
     exact add_nonneg (mul_nonneg (div_nonneg (le_max_left _ _) hφ.1.1) hφ.1.2) (ih hφ.2 _)
 
-/-- A timed presentation in `𝕜` with nonnegative segments has a nondecreasing parametrized
+/-- A timed presentation in {lean}`𝕜` with nonnegative segments has a nondecreasing parametrized
 path. -/
 theorem monotone_evalTimed {φ : List (𝕜 × 𝕜)} (hφ : ∀ x ∈ φ, 0 ≤ x.1 ∧ 0 ≤ x.2) :
     Monotone (evalTimed φ) := by
@@ -359,8 +375,8 @@ theorem monotone_evalTimed {φ : List (𝕜 × 𝕜)} (hφ : ∀ x ∈ φ, 0 ≤
     · exact hφ.1.1
     · exact ih hφ.2 (by linarith)
 
-/-- Every `u ∈ [0, s]`, where `s` is the sum of the segments of a timed presentation `φ` in `𝕜`,
-is a value of `evalTimed φ` on `[0, duration φ]`. -/
+/-- Every $`u \in [0, s]`, where $`s` is the sum of the segments of a timed presentation {lean}`φ`
+in {lean}`𝕜`, is a value of {lean}`evalTimed φ` on {lean}`[0, duration φ]`. -/
 theorem exists_evalTimed_eq {φ : List (𝕜 × 𝕜)} (hφ : IsTimed φ)
     {u : 𝕜} (hu₀ : 0 ≤ u) (hu : u ≤ (φ.map Prod.snd).sum) :
     ∃ t, 0 ≤ t ∧ t ≤ duration φ ∧ evalTimed φ t = u := by
@@ -392,9 +408,10 @@ theorem exists_evalTimed_eq {φ : List (𝕜 × 𝕜)} (hφ : IsTimed φ)
 
 /-! ### Composing with a reparametrization -/
 
-/-- Prepending a segment `v`, run during time `d` on the source side and during time `d'` on the
-target side, to a factorization `evalTimed p = evalTimed q ∘ evalTimed φ` gives a factorization
-through the timing `(d, d') :: φ`. A zero target duration `d'` requires a stationary segment. -/
+/-- Prepending a segment {lean}`v`, run during time {lean}`d` on the source side and during time
+{lean}`d'` on the target side, to a factorization {lean}`evalTimed p = evalTimed q ∘ evalTimed φ`
+gives a factorization through the timing $`(d, d') :: \varphi`. A zero target duration {lean}`d'`
+requires a stationary segment. -/
 theorem evalTimed_cons_comp {d' : 𝕜} {φ : List (𝕜 × 𝕜)} (hd : 0 < d) (hd' : 0 ≤ d')
     (hv : d' = 0 → v = 0) (hφ : ∀ x ∈ φ, 0 ≤ x.1 ∧ 0 ≤ x.2) (hq : ∀ x ∈ q, 0 ≤ x.1)
     (h : ∀ t, evalTimed p t = evalTimed q (evalTimed φ t)) (t : 𝕜) :
@@ -421,12 +438,14 @@ theorem evalTimed_cons_comp {d' : 𝕜} {φ : List (𝕜 × 𝕜)} (hd : 0 < d) 
 
 /-! ### Reparametrization -/
 
-/-- `p` is a *reparametrization* of `q`: there is a timed presentation `φ` in `𝕜` with
-nonnegative segments, of duration `duration p` and with segments summing to `duration q`, such
-that `evalTimed p = evalTimed q ∘ evalTimed φ`. By `TauCeti.PLPath.monotone_evalTimed` and
-`TauCeti.PLPath.exists_evalTimed_eq`, `evalTimed φ` is a nondecreasing piecewise-linear map from
-`[0, duration p]` onto `[0, duration q]`; outside `[0, duration p]` both sides of the
-factorization are constant. -/
+/-- {lean}`p` is a _reparametrization_ of {lean}`q`: there is a timed presentation $`\varphi` in
+{lean}`𝕜` with nonnegative segments, of duration {lean}`duration p` and with segments summing to
+{lean}`duration q`, such that
+$`\operatorname{evalTimed}(p) = \operatorname{evalTimed}(q) \circ \operatorname{evalTimed}(\varphi)`.
+By {name}`TauCeti.PLPath.monotone_evalTimed` and {name}`TauCeti.PLPath.exists_evalTimed_eq`,
+$`\operatorname{evalTimed}(\varphi)` is a nondecreasing piecewise-linear map from
+{lean}`[0, duration p]` onto {lean}`[0, duration q]`; outside {lean}`[0, duration p]` both sides of
+the factorization are constant. -/
 def IsReparam (p q : List (𝕜 × V)) : Prop :=
   ∃ φ : List (𝕜 × 𝕜), IsTimed φ ∧ (∀ x ∈ φ, 0 ≤ x.2) ∧ duration φ = duration p ∧
     (φ.map Prod.snd).sum = duration q ∧ ∀ t, evalTimed p t = evalTimed q (evalTimed φ t)
@@ -526,12 +545,13 @@ theorem isReparam_cons_cons_add (hd : 0 < d) (he : 0 < e) (hvw : SameRay 𝕜 v 
 
 /-! ### Composites of parametrized paths -/
 
-/-- A list of `(duration, segment)` pairs presenting the composite `evalTimed q ∘ evalTimed φ` of
-the parametrized path of `q` with a timing `φ` in `𝕜`, when `q` and `φ` are timed presentations
-and every segment of `φ` is nonnegative (see `TauCeti.PLPath.evalTimed_timedComp`). It runs
-through the pieces of `φ` in turn: a piece of `φ` that ends before the current segment `(e, w)` of
-`q` does is run along the corresponding part of `w`, and a piece of `φ` that ends after it is
-subdivided at the end of that segment. -/
+/-- A list of $`(\text{duration}, \text{segment})` pairs presenting the composite
+$`\operatorname{evalTimed}(q) \circ \operatorname{evalTimed}(\varphi)` of the parametrized path of
+$`q` with a timing $`\varphi` in {lean}`𝕜`, when $`q` and $`\varphi` are timed presentations and
+every segment of $`\varphi` is nonnegative (see {forward}`TauCeti.PLPath.evalTimed_timedComp`). It
+runs through the pieces of $`\varphi` in turn: a piece of $`\varphi` that ends before the current
+segment $`(e, w)` of $`q` does is run along the corresponding part of $`w`, and a piece of
+$`\varphi` that ends after it is subdivided at the end of that segment. -/
 def timedComp : List (𝕜 × V) → List (𝕜 × 𝕜) → List (𝕜 × V)
   | _, [] => []
   | [], φ => φ.map fun x ↦ (x.1, 0)
@@ -541,7 +561,8 @@ def timedComp : List (𝕜 × V) → List (𝕜 × 𝕜) → List (𝕜 × V)
     else (d * e / a, w) :: timedComp q ((d - d * e / a, a - e) :: φ)
 termination_by q φ => q.length + φ.length
 
-/-- `TauCeti.PLPath.timedComp q φ` presents the composite `evalTimed q ∘ evalTimed φ`. -/
+/-- {lean}`TauCeti.PLPath.timedComp q φ` presents the composite {lean}`evalTimed q ∘ evalTimed φ`.
+-/
 theorem evalTimed_timedComp {φ : List (𝕜 × 𝕜)} (hq : IsTimed q) (hφ : IsTimed φ)
     (hφ' : ∀ x ∈ φ, 0 ≤ x.2) (t : 𝕜) :
     evalTimed (timedComp q φ) t = evalTimed q (evalTimed φ t) := by
@@ -623,7 +644,7 @@ theorem duration_timedComp (q : List (𝕜 × V)) (φ : List (𝕜 × 𝕜)) :
     simp only [timedComp.eq_3, hae, hae', ↓reduceIte, duration_cons, ih]
     ring
 
-/-- Composing a presentation in `𝕜` with nonnegative segments with a timing with nonnegative
+/-- Composing a presentation in {lean}`𝕜` with nonnegative segments with a timing with nonnegative
 segments gives nonnegative segments again. -/
 theorem timedComp_snd_nonneg {q : List (𝕜 × 𝕜)} {φ : List (𝕜 × 𝕜)}
     (hq' : ∀ x ∈ q, 0 ≤ x.2) (hφ' : ∀ x ∈ φ, 0 ≤ x.2) : ∀ x ∈ timedComp q φ, 0 ≤ x.2 := by
@@ -650,8 +671,8 @@ theorem timedComp_snd_nonneg {q : List (𝕜 × 𝕜)} {φ : List (𝕜 × 𝕜)
       ih (List.forall_mem_cons.1 hq').2
         (List.forall_mem_cons.2 ⟨sub_nonneg.2 (not_lt.1 hae), (List.forall_mem_cons.1 hφ').2⟩)⟩
 
-/-- When the timing `φ` runs through all of `q`, the composite `TauCeti.PLPath.timedComp q φ`
-presents the same `TauCeti.PLPath` as `q`. -/
+/-- When the timing {lean}`φ` runs through all of {lean}`q`, the composite
+{lean}`TauCeti.PLPath.timedComp q φ` presents the same {name}`TauCeti.PLPath` as {lean}`q`. -/
 theorem ofSegments_map_snd_timedComp {φ : List (𝕜 × 𝕜)} (hq : IsTimed q) (hφ' : ∀ x ∈ φ, 0 ≤ x.2)
     (h : duration q ≤ (φ.map Prod.snd).sum) :
     ofSegments 𝕜 ((timedComp q φ).map Prod.snd) = ofSegments 𝕜 (q.map Prod.snd) := by
@@ -702,8 +723,8 @@ private theorem eq_and_evalTimed_eq_of_evalTimed_cons_eq (hd : 0 < d) (hp : IsTi
   · rw [evalTimed_eq_evalTimed_cons_add_sub (p := p) (v := v) hd ht,
       evalTimed_eq_evalTimed_cons_add_sub (p := q) (v := v) hd ht, h]
 
-/-- Two timed presentations with the same parametrized path present the same
-`TauCeti.PLPath`: the presented `TauCeti.PLPath` depends only on the parametrized path. -/
+/-- Two timed presentations with the same parametrized path present the same {name}`TauCeti.PLPath`:
+the presented {name}`TauCeti.PLPath` depends only on the parametrized path. -/
 theorem ofSegments_map_snd_eq_of_evalTimed_eq (hp : IsTimed p) (hq : IsTimed q)
     (h : ∀ t, evalTimed p t = evalTimed q t) :
     ofSegments 𝕜 (p.map Prod.snd) = ofSegments 𝕜 (q.map Prod.snd) := by
@@ -755,7 +776,7 @@ theorem ofSegments_map_snd_eq_of_evalTimed_eq (hp : IsTimed p) (hq : IsTimed q)
 
 /-! ### Reparametrizations present the same path -/
 
-/-- Reparametrization is transitive: the timings compose by `TauCeti.PLPath.timedComp`. -/
+/-- Reparametrization is transitive: the timings compose by {name}`TauCeti.PLPath.timedComp`. -/
 theorem IsReparam.trans (hpq : IsReparam p q) (hqr : IsReparam q r) : IsReparam p r := by
   obtain ⟨φ, hφ, hφ', hφp, hφq, hφe⟩ := hpq
   obtain ⟨ψ, hψ, hψ', hψq, hψr, hψe⟩ := hqr
@@ -765,7 +786,7 @@ theorem IsReparam.trans (hpq : IsReparam p q) (hqr : IsReparam q r) : IsReparam 
   rw [← endpoint_ofSegments (𝕜 := 𝕜), ofSegments_map_snd_timedComp hψ hφ' (by rw [hψq, hφq]),
     endpoint_ofSegments, hψr]
 
-/-- A reparametrization presents the same `TauCeti.PLPath`. -/
+/-- A reparametrization presents the same {name}`TauCeti.PLPath`. -/
 theorem IsReparam.ofSegments_map_snd_eq (h : IsReparam p q) (hp : IsTimed p) (hq : IsTimed q) :
     ofSegments 𝕜 (p.map Prod.snd) = ofSegments 𝕜 (q.map Prod.snd) := by
   obtain ⟨φ, hφ, hφ', -, hφq, hφe⟩ := h
@@ -798,18 +819,18 @@ theorem exists_isReparam_map_snd_eq_normalize (hp : IsTimed p) :
 
 omit [IsStrictOrderedRing 𝕜] in
 /-- A timed presentation of positive duration whose parametrized path is a reparametrization of
-the constant path is a reparametrization of the constant path of any duration `T`. -/
+the constant path is a reparametrization of the constant path of any duration {lean}`T`. -/
 private theorem IsReparam.singleton_zero_of_nil (h : IsReparam p ([] : List (𝕜 × V)))
     (hp : 0 < duration p) {T : 𝕜} (hT : 0 ≤ T) : IsReparam p [(T, (0 : V))] := by
   obtain ⟨φ, -, -, -, -, hφe⟩ := h
   exact ⟨[(duration p, T)], by simpa using hp, by simpa using hT, by simp, by simp,
     fun t ↦ by simp [hφe, evalTimed_cons]⟩
 
-/-- **Faithfulness of the segment-list model.** Two timed presentations of positive duration
-present the same `TauCeti.PLPath` exactly when they are both reparametrizations of a common timed
-presentation, which can be chosen of any prescribed positive duration `T`. For `T = 1` and
-presentations of duration `1`, these are nondecreasing surjective piecewise-linear
-reparametrizations of `[0, 1]`. -/
+/-- *Faithfulness of the segment-list model.* Two timed presentations of positive duration present
+the same {name}`TauCeti.PLPath` exactly when they are both reparametrizations of a common timed
+presentation, which can be chosen of any prescribed positive duration {lean}`T`. For $`T = 1` and
+presentations of duration $`1`, these are nondecreasing surjective piecewise-linear
+reparametrizations of $`[0, 1]`. -/
 theorem ofSegments_map_snd_eq_iff_exists_isReparam (hp : IsTimed p) (hq : IsTimed q)
     (hp₀ : 0 < duration p) (hq₀ : 0 < duration q) {T : 𝕜} (hT : 0 < T) :
     ofSegments 𝕜 (p.map Prod.snd) = ofSegments 𝕜 (q.map Prod.snd) ↔

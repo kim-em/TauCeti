@@ -7,24 +7,28 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.BraidPolynomial
 public import TauCeti.RepresentationTheory.KLR.UniversalCoefficients.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal quiver Hecke parameter family
 
-`TauCeti.KLR.Parameters.universal A` is the parameter family over the integral domain
-`UniversalCoefficients A`. Every parameter family `P` over an arbitrary commutative ring is
-its coefficient change along a unique ring homomorphism `P.specialization`. The equivalence
-`Parameters.universalEquiv` identifies these homomorphisms with parameter families and is
-natural under coefficient change.
+{forward_lean}`TauCeti.KLR.Parameters.universal A` is the parameter family over the integral domain
+{forward_lean (ns := TauCeti.KLR.Parameters)}`UniversalCoefficients A`. Every parameter family $`P`
+over an arbitrary commutative ring is its coefficient change along a unique ring homomorphism
+{forward}`TauCeti.KLR.Parameters.specialization` of $`P`. The equivalence
+{forward (full := TauCeti.KLR.Parameters.universalEquiv)}`Parameters.universalEquiv` identifies
+these homomorphisms with parameter families and is natural under coefficient change.
 
-Both the quadratic and braid polynomials specialize to the polynomials of `P`. Thus relations
+Both the quadratic and braid polynomials specialize to the polynomials of $`P`. Thus relations
 formed with arbitrary parameters can be obtained from the same universal polynomials, without
 requiring the target coefficient ring to be a domain or the parameters to be homogeneous.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.3.3, for the universal parameters.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §1, for their parametrization.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.3.3, for the universal parameters.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §1, for their parametrization.
 -/
 
 public section

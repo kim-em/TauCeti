@@ -12,41 +12,44 @@ import TauCeti.GroupTheory.Index.Basic
 import TauCeti.RepresentationTheory.CharacterTable.Automorphism
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.Simple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character form of Clifford's theorem
 
-Let `N` be a normal subgroup of a finite group `G`, and let `W` be an irreducible
-finite-dimensional representation of `G` over a splitting field.  The restriction of `W` to `N`
-has irreducible constituents in one `G`-orbit, indexed by the left cosets of the inertia group of
-any constituent `V`, and every constituent occurs with one common positive multiplicity `e`.
+Let $`N` be a normal subgroup of a finite group $`G`, and let $`W` be an irreducible
+finite-dimensional representation of $`G` over a splitting field.  The restriction of $`W` to $`N`
+has irreducible constituents in one $`G`-orbit, indexed by the left cosets of the inertia group of
+any constituent $`V`, and every constituent occurs with one common positive multiplicity $`e`.
 Consequently
 
-`W.character n = e * ∑ g in reps, (conjNormalFDRep g V).character n`
+$`\operatorname{character}(W)(n) = e \cdot \sum_{g \in \mathit{reps}} \operatorname{character}(\operatorname{conjNormalFDRep}(g, V))(n)`
 
-for a left transversal `reps` of `inertia V`.
+for a left transversal $`\mathit{reps}` of $`\operatorname{inertia}(V)`.
 
 The orbit, its inertia-coset indexing and the common Hom-space dimension are already provided by
-`TauCeti/RepresentationTheory/Induction/Clifford/Orbit/Basic.lean`,
-`TauCeti/RepresentationTheory/Induction/Clifford/Orbit/Index.lean` and
-`TauCeti/RepresentationTheory/Induction/Clifford/Multiplicity.lean`.  This file assembles them
+{module}`TauCeti.RepresentationTheory.Induction.Clifford.Orbit.Basic`,
+{module}`TauCeti.RepresentationTheory.Induction.Clifford.Orbit.Index` and
+{module}`TauCeti.RepresentationTheory.Induction.Clifford.Multiplicity`.  This file assembles them
 using the irreducible-character basis: pairing either side with an irreducible character counts
 the same constituent, and a transversal contains exactly one representative when it occurs, so
-the two sides agree by `TauCeti.ClassFunction.eq_of_forall_characterPairing_ofCharacter_eq`.
+the two sides agree by {name}`TauCeti.ClassFunction.eq_of_forall_characterPairing_ofCharacter_eq`.
 
 ## Main results
 
-* `TauCeti.clifford_restrict_character`: **Clifford's theorem, character form**.  It supplies a
-  simple constituent, its positive common multiplicity, a genuine inertia-group transversal, and
+* {forward}`TauCeti.clifford_restrict_character`: *Clifford's theorem, character form*. It supplies
+  a simple constituent, its positive common multiplicity, a genuine inertia-group transversal, and
   the restriction-character formula indexed by that transversal.
-* `TauCeti.exists_restrict_eq_natCast_mul_of_mem_irreducibleCharactersOver`: **the invariant
-  case**.  An irreducible character of `G` lying over a `G`-invariant irreducible character `θ` of
-  `N` restricts to `N` as a positive multiple `e • θ`.
+* {forward}`TauCeti.exists_restrict_eq_natCast_mul_of_mem_irreducibleCharactersOver`: *the invariant
+  case*. An irreducible character of $`G` lying over a $`G`-invariant irreducible character
+  $`\theta` of $`N` restricts to $`N` as a positive multiple $`e \cdot \theta`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 6.
-* C. W. Curtis and I. Reiner, *Representation Theory of Finite Groups and Associative Algebras*,
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 6.
+* C. W. Curtis and I. Reiner, _Representation Theory of Finite Groups and Associative Algebras_,
   §49.
 -/
 
@@ -297,14 +300,14 @@ private theorem ofFDRep_resFDRep_eq_smul_sum [Fintype G] [IsAlgClosed k]
   exact (characterPairing_resFDRep_eq_ite W sigma hsigma U e hcommon).trans
     (characterPairing_smul_sum_conjNormalFDRep _ U e).symm
 
-/-- **Clifford's theorem, character form.**  The character of the restriction of an irreducible
+/-- *Clifford's theorem, character form.* The character of the restriction of an irreducible
 representation to a normal subgroup is a positive common multiple of the sum of the distinct
 conjugates of a fixed irreducible constituent, indexed by representatives of the left cosets of its
-inertia group.  The finite set `reps` is a genuine left transversal for the inertia group: for every
-`g`, it contains a unique `r` with `g⁻¹ * r ∈ inertia V`.
+inertia group. The finite set $`\mathit{reps}` is a genuine left transversal for the inertia group:
+for every $`g`, it contains a unique $`r` with $`g^{-1} \cdot r \in \operatorname{inertia}(V)`.
 
-The hypothesis on `Nat.card G` is Maschke's condition.  Algebraic closure makes `k` a splitting
-field, so irreducible characters form an orthonormal basis and their pairings compute
+The hypothesis on {lean}`Nat.card G` is Maschke's condition. Algebraic closure makes {lean}`k` a
+splitting field, so irreducible characters form an orthonormal basis and their pairings compute
 multiplicities. -/
 theorem clifford_restrict_character [Finite G] [IsAlgClosed k]
     (hG : IsUnit (Nat.card G : k)) (W : FDRep k G) [Simple W] :
@@ -330,14 +333,16 @@ theorem clifford_restrict_character [Finite G] [IsAlgClosed k]
     congrArg (fun f : ClassFunction k N ↦ f.val n)
       (ofFDRep_resFDRep_eq_smul_sum W sigma hsigma e hcommon)
 
-/-- **Clifford's theorem for an invariant character.** If an irreducible character `θ` of the
-normal subgroup `N` is invariant under conjugation by `G`, then every irreducible character `χ` of
-`G` lying over `θ` restricts to `N` as a positive multiple of `θ`: `χ n = e * θ n` for a natural
-number `e ≠ 0`, the multiplicity of `θ` in the restriction.
+/-- *Clifford's theorem for an invariant character.* If an irreducible character {lean}`θ` of the
+normal subgroup {lean}`N` is invariant under conjugation by {lean}`G`, then every irreducible
+character {lean}`χ` of {lean}`G` lying over {lean}`θ` restricts to {lean}`N` as a positive multiple
+of {lean}`θ`: $`\chi(n) = e \cdot \theta(n)` for a natural number $`e \ne 0`, the multiplicity of
+{lean}`θ` in the restriction.
 
-In the decomposition of `TauCeti.clifford_restrict_character` the constituents are the conjugates
-of one irreducible constituent; since `χ` lies over `θ`, that constituent affords `θ`, and the
-invariance of `θ` makes all its conjugates afford `θ` as well. -/
+In the decomposition of {name}`TauCeti.clifford_restrict_character` the constituents are the
+conjugates of one irreducible constituent; since {lean}`χ` lies over {lean}`θ`, that constituent
+affords {lean}`θ`, and the invariance of {lean}`θ` makes all its conjugates afford {lean}`θ` as
+well. -/
 theorem exists_restrict_eq_natCast_mul_of_mem_irreducibleCharactersOver [Finite G]
     [IsAlgClosed k] [NeZero (Nat.card G : k)] {θ : N → k} (hθ : θ ∈ irreducibleCharacters k N)
     (hinv : ∀ g : G, θ ∘ MulAut.conjNormal g = θ) {χ : G → k}

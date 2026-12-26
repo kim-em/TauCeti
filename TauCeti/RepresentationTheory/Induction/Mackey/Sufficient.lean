@@ -8,26 +8,28 @@ module
 public import TauCeti.RepresentationTheory.Induction.Mackey.Endomorphism
 import TauCeti.CategoryTheory.Simple.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Mackey sufficiency over arbitrary fields
 
-Let `H` be a subgroup of a finite group `G` whose order is invertible in a field `k`.
-If `A` is a simple representation of `H` and its nonidentity Mackey intertwining spaces
-vanish, then its induction to `G` is simple. No splitting-field hypothesis is needed:
-the endomorphism algebra of `A` may be a division algebra larger than `k`.
+Let $`H` be a subgroup of a finite group $`G` whose order is invertible in a field $`k`.
+If $`A` is a simple representation of $`H` and its nonidentity Mackey intertwining spaces
+vanish, then its induction to $`G` is simple. No splitting-field hypothesis is needed:
+the endomorphism algebra of $`A` may be a division algebra larger than $`k`.
 
-The algebra comparison `FDRep.indEndAlgEquiv` transports Schur's division algebra to
+The algebra comparison {name}`FDRep.indEndAlgEquiv` transports Schur's division algebra to
 the induced object, and Maschke's theorem supplies the converse to Schur's lemma.
 We give the criterion both on double-coset representatives and on all elements
 outside the subgroup. For a normal subgroup, the latter condition says that no such
-element fixes the isomorphism class of `A` under conjugation.
+element fixes the isomorphism class of $`A` under conjugation.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.4, Proposition 23.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 5, Theorem 5.6.
-* The algebra comparison `FDRep.indEndAlgEquiv` and the converse to Schur's lemma
-  `CategoryTheory.simple_iff_nontrivial_end_and_isUnit` supply the two main steps.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.4, Proposition 23.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 5, Theorem 5.6.
+* The algebra comparison {name}`FDRep.indEndAlgEquiv` and the converse to Schur's lemma
+  {name}`CategoryTheory.simple_iff_nontrivial_end_and_isUnit` supply the two main steps.
 -/
 
 public section

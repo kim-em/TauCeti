@@ -11,28 +11,30 @@ public import TauCeti.RepresentationTheory.Induction.Clifford.Alternating.Restri
 import TauCeti.RepresentationTheory.Irreducible
 import Mathlib.Algebra.Group.Hom.Instances
 
-/-!
-# The five irreducible representations of `S₄` via `A₄`
+set_option doc.verso true
 
-Over an algebraically closed field of characteristic zero, every simple representation of `S₄`
-is trivial, sign, induced from a nontrivial linear character of `A₄`, standard, or sign-twisted
+/-!
+# The five irreducible representations of $`S_4` via $`A_4`
+
+Over an algebraically closed field of characteristic zero, every simple representation of $`S_4`
+is trivial, sign, induced from a nontrivial linear character of $`A_4`, standard, or sign-twisted
 standard. Any choice of the nontrivial linear character gives the same list up to isomorphism.
 
-This assembles the classification of `A₄` with the recovery theorems for representations lying
-above each of its constituents. A simple `S₄` representation has a simple constituent on
-restriction to `A₄`; the three possible kinds of constituent recover the two one-dimensional
+This assembles the classification of $`A_4` with the recovery theorems for representations lying
+above each of its constituents. A simple $`S_4` representation has a simple constituent on
+restriction to $`A_4`; the three possible kinds of constituent recover the two one-dimensional
 representations, the induced two-dimensional representation, and the two standard extensions.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 6.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §5.2 and Chapter 8.
-* The constituent classification `FDRep.simple_alternatingGroupFour_iff` and the recovery
-  criteria `FDRep.liesOver_trivial_alternatingGroup_iff`,
-  `FDRep.liesOver_alternatingGroup_iff_nonempty_iso_indFDRep`, and
-  `FDRep.liesOver_alternatingGroupFourStandard_iff`, together with
-  `TauCeti.simple_indFDRep_ofLinearCharacter_alternatingGroup` and
-  `MonoidHom.nonempty_iso_indFDRep_ofLinearCharacter_alternatingGroup_inv`.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 6.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §5.2 and Chapter 8.
+* The constituent classification {name}`FDRep.simple_alternatingGroupFour_iff` and the recovery
+  criteria {name}`FDRep.liesOver_trivial_alternatingGroup_iff`,
+  {name}`FDRep.liesOver_alternatingGroup_iff_nonempty_iso_indFDRep`, and
+  {name}`FDRep.liesOver_alternatingGroupFourStandard_iff`, together with
+  {name}`TauCeti.simple_indFDRep_ofLinearCharacter_alternatingGroup` and
+  {name}`MonoidHom.nonempty_iso_indFDRep_ofLinearCharacter_alternatingGroup_inv`.
 -/
 
 public section
@@ -45,8 +47,8 @@ open TauCeti
 
 variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
 
-/-- A representation of `S₄` is simple exactly when it is isomorphic to the trivial or sign
-representation, the representation induced from a nontrivial linear character `χ` of `A₄`,
+/-- A representation of $`S_4` is simple exactly when it is isomorphic to the trivial or sign
+representation, the representation induced from a nontrivial linear character {lean}`χ` of $`A_4`,
 the standard representation, or its sign twist. -/
 theorem simple_symmetricGroupFour_iff (W : FDRep k (Equiv.Perm (Fin 4)))
     {χ : alternatingGroup (Fin 4) →* kˣ} (hχ : χ ≠ 1) :

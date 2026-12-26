@@ -17,56 +17,64 @@ import Mathlib.RingTheory.TensorProduct.Free
 import TauCeti.RepresentationTheory.Irreducible.Absolute.BaseChange
 import TauCeti.RepresentationTheory.Irreducible.Absolute.Independence
 import TauCeti.RepresentationTheory.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations over a principal ideal domain are determined by their closed fibres
 
-Let `A` be a principal ideal domain whose Jacobson radical is zero: a field, or a principal ideal
+Let $`A` be a principal ideal domain whose Jacobson radical is zero: a field, or a principal ideal
 domain with infinitely many maximal ideals
-(`TauCeti.Ring.jacobson_eq_bot_of_infinite_setOf_isMaximal`), such as `ℤ` or a polynomial ring
-`L[T]` over a field. Let `ρ` and `σ` be representations of a monoid `G`
-on finite free `A`-modules `V` and `W`. If at every maximal ideal `m` the fibre of `ρ` over the
-residue field `κ(m)` is absolutely irreducible and equivalent to the fibre of `σ`, then `ρ` and `σ`
-are equivalent over `A`
-(`Representation.nonempty_equiv_of_nonempty_equiv_baseChange_residueField`). This is how a family
-of Galois representations over a ring of Weil–Deligne types is identified from its closed fibres.
+({name (scope := "TauCeti.RingTheory.Jacobson.DimensionLEOne")}`TauCeti.Ring.jacobson_eq_bot_of_infinite_setOf_isMaximal`),
+such as $`\mathbb{Z}` or a polynomial ring $`L[T]` over a field. Let $`\rho` and $`\sigma` be
+representations of a monoid $`G` on finite free $`A`-modules $`V` and $`W`. If at every maximal
+ideal $`m` the fibre of $`\rho` over the residue field $`\kappa(m)` is absolutely irreducible and
+equivalent to the fibre of $`\sigma`, then $`\rho` and $`\sigma` are equivalent over $`A`
+({forward}`Representation.nonempty_equiv_of_nonempty_equiv_baseChange_residueField`). This is how a
+family of Galois representations over a ring of Weil–Deligne types is identified from its closed
+fibres.
 
 The argument holds in every characteristic. It compares traces only after showing that the generic
 fibres are absolutely irreducible, since in positive characteristic irreducible representations
 with equal traces need not be equivalent.
 
-* **Generic absolute irreducibility.** Absolute irreducibility of one fibre `k ⊗ ρ`, over any field
-  `k` that is an `A`-algebra, passes to `K ⊗ ρ` for every field `K` containing `A`
-  (`Representation.isAbsolutelyIrreducible_baseChange_of_baseChange`). In coordinates, some
-  `n²` of the matrices `ρ g` have a determinant that is nonzero in `k`, hence in `K`.
-* **Traces.** The traces of `ρ g` and `σ g` agree modulo every maximal ideal, since the fibres are
-  equivalent, so they agree when the Jacobson radical vanishes
-  (`Representation.trace_eq_of_nonempty_equiv_baseChange_residueField`). Absolutely irreducible
-  representations with the same character are equivalent, so the generic fibres are equivalent,
-  and clearing denominators gives a nonzero intertwining map `V → W`.
-* **Integral isomorphism.** Dividing a nonzero intertwining map by the greatest common divisor of
-  its matrix entries gives one that is nonzero on every closed fibre
-  (`Representation.IntertwiningMap.exists_eq_smul_and_baseChange_ne_zero`). By Schur's lemma it is
-  bijective on every closed fibre, so its determinant lies in no maximal ideal and it is an
-  isomorphism (`Representation.IntertwiningMap.nonempty_equiv_of_baseChange_ne_zero`).
+* *Generic absolute irreducibility.* Absolute irreducibility of one fibre $`k \otimes \rho`, over
+  any field $`k` that is an $`A`-algebra, passes to $`K \otimes \rho` for every field $`K`
+  containing $`A` ({name}`Representation.isAbsolutelyIrreducible_baseChange_of_baseChange`). In
+  coordinates, some $`n^2` of the matrices $`\rho g` have a determinant that is nonzero in $`k`,
+  hence in $`K`.
+* *Traces.* The traces of $`\rho g` and $`\sigma g` agree modulo every maximal ideal, since the
+  fibres are equivalent, so they agree when the Jacobson radical vanishes
+  ({forward}`Representation.trace_eq_of_nonempty_equiv_baseChange_residueField`). Absolutely
+  irreducible representations with the same character are equivalent, so the generic fibres are
+  equivalent, and clearing denominators gives a nonzero intertwining map $`V \to W`.
+* *Integral isomorphism.* Dividing a nonzero intertwining map by the greatest common divisor of its
+  matrix entries gives one that is nonzero on every closed fibre
+  ({forward}`Representation.IntertwiningMap.exists_eq_smul_and_baseChange_ne_zero`). By Schur's
+  lemma it is bijective on every closed fibre, so its determinant lies in no maximal ideal and it is
+  an isomorphism ({forward}`Representation.IntertwiningMap.nonempty_equiv_of_baseChange_ne_zero`).
 
-An `A`-algebra `E` acting `A`-linearly and commuting with `G` is covered by taking for the
-monoid the product of `G` with the multiplicative monoid of `E`, acting by `(e, g) ↦ e ∘ ρ g`.
+An $`A`-algebra $`E` acting $`A`-linearly and commuting with $`G` is covered by taking for the
+monoid the product of $`G` with the multiplicative monoid of $`E`, acting by
+$`(e, g) \mapsto e \circ \rho g`.
 
 The vanishing of the Jacobson radical cannot be dropped. Over a discrete valuation ring, a
 representation with absolutely irreducible reduction and its twist by an unramified character
-congruent to `1` have equivalent reductions but, in general, different determinants.
+congruent to $`1` have equivalent reductions but, in general, different determinants.
 
 ## Main results
 
-* `Representation.trace_eq_of_nonempty_equiv_baseChange_residueField`: representations with
+* {forward}`Representation.trace_eq_of_nonempty_equiv_baseChange_residueField`: representations with
   equivalent closed fibres over a ring with zero Jacobson radical have the same traces.
-* `Representation.IntertwiningMap.exists_eq_smul_and_baseChange_ne_zero`: over a principal ideal
-  domain, a nonzero intertwining map is a multiple of one that is nonzero on every closed fibre.
-* `Representation.IntertwiningMap.nonempty_equiv_of_baseChange_ne_zero`: an intertwining map that
-  is nonzero on every closed fibre between representations with irreducible closed fibres is an
-  equivalence.
-* `Representation.nonempty_equiv_of_nonempty_equiv_baseChange_residueField`: the rigidity theorem.
+* {forward}`Representation.IntertwiningMap.exists_eq_smul_and_baseChange_ne_zero`: over a principal
+  ideal domain, a nonzero intertwining map is a multiple of one that is nonzero on every closed
+  fibre.
+* {forward}`Representation.IntertwiningMap.nonempty_equiv_of_baseChange_ne_zero`: an intertwining
+  map that is nonzero on every closed fibre between representations with irreducible closed fibres
+  is an equivalence.
+* {forward}`Representation.nonempty_equiv_of_nonempty_equiv_baseChange_residueField`: the rigidity
+  theorem.
 
 ## References
 
@@ -85,7 +93,7 @@ variable {A G V W : Type*} [CommRing A] [Monoid G]
   [AddCommGroup W] [Module A W] [Module.Free A W] [Module.Finite A W]
   {ρ : Representation A G V} {σ : Representation A G W}
 
-/-- **Equivalent closed fibres force equal traces.** Over a commutative ring with zero Jacobson
+/-- *Equivalent closed fibres force equal traces.* Over a commutative ring with zero Jacobson
 radical, if two representations on finite free modules have equivalent fibres at every maximal
 ideal, then every element of the monoid acts with the same trace in both. -/
 theorem trace_eq_of_nonempty_equiv_baseChange_residueField (hA : Ring.jacobson A = ⊥)
@@ -101,7 +109,7 @@ theorem trace_eq_of_nonempty_equiv_baseChange_residueField (hA : Ring.jacobson A
   simp only [baseChange_apply, LinearMap.trace_baseChange] at this
   rw [← Ideal.algebraMap_residueField_eq_zero, map_sub, this, sub_self]
 
-/-- **Primitive intertwining maps.** Over a principal ideal domain, a nonzero intertwining map
+/-- *Primitive intertwining maps.* Over a principal ideal domain, a nonzero intertwining map
 between representations on finite free modules is a multiple of an intertwining map that stays
 nonzero on the fibre at every maximal ideal: divide its matrix by the greatest common divisor of
 the entries. -/
@@ -139,7 +147,7 @@ theorem IntertwiningMap.exists_eq_smul_and_baseChange_ne_zero [IsDomain A] [IsPr
     ij.1 ij.2)
   simpa [φ, LinearMap.toMatrix_baseChange, Ideal.algebraMap_residueField_eq_zero] using this
 
-/-- **An intertwining map that is nonzero on every closed fibre is an equivalence** when the closed
+/-- *An intertwining map that is nonzero on every closed fibre is an equivalence* when the closed
 fibres of both representations are irreducible. By Schur's lemma it is bijective on every closed
 fibre, so its determinant lies in no maximal ideal. -/
 theorem IntertwiningMap.nonempty_equiv_of_baseChange_ne_zero (φ : IntertwiningMap ρ σ)
@@ -176,10 +184,10 @@ theorem IntertwiningMap.nonempty_equiv_of_baseChange_ne_zero (φ : IntertwiningM
     exact not_isUnit_zero this
   exact ⟨.mk (LinearEquiv.ofIsUnitDet hdet) φ.isIntertwining'⟩
 
-/-- **Rigidity over principal ideal domains.** Let `A` be a principal ideal domain with zero
+/-- *Rigidity over principal ideal domains.* Let {lean}`A` be a principal ideal domain with zero
 Jacobson radical, for instance a field or a principal ideal domain with infinitely many maximal
-ideals. Two representations of a monoid on finite free `A`-modules whose fibres at every maximal
-ideal are absolutely irreducible and equivalent are equivalent. -/
+ideals. Two representations of a monoid on finite free {lean}`A`-modules whose fibres at every
+maximal ideal are absolutely irreducible and equivalent are equivalent. -/
 theorem nonempty_equiv_of_nonempty_equiv_baseChange_residueField [IsDomain A]
     [IsPrincipalIdealRing A] (hA : Ring.jacobson A = ⊥)
     (hρ : ∀ (m : Ideal A) [m.IsMaximal], (baseChange m.ResidueField ρ).IsAbsolutelyIrreducible)

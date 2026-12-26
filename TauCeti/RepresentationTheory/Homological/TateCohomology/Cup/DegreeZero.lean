@@ -9,49 +9,55 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Coinduced
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Linear
 public import TauCeti.RepresentationTheory.Rep.TensorInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate cup product with a degree-zero class
 
-For a finite group `G` and representations `M`, `N`, this file constructs the Tate cup product
+For a finite group $`G` and representations $`M`, $`N`, this file constructs the Tate cup product
 
-`tateCohomology M n × tateCohomology N 0 → tateCohomology (M ⊗ N) n`
+$`\operatorname{tateCohomology}(M, n) \times \operatorname{tateCohomology}(N, 0) \to \operatorname{tateCohomology}(M \otimes N, n)`
 
-in every integer degree `n`. An invariant `y ∈ N^G` gives a morphism of representations
-`M ⟶ M ⊗ N`, `m ↦ m ⊗ y`, and the cup product of `x ∈ tateCohomology M n` with the class of `y`
-is the image of `x` under the induced map. The substance is that this depends only on the class of
-`y` in `tateCohomology N 0 = N^G / N_G N`: when `y = N_G z` is a norm, `m ↦ m ⊗ N_G z` is the norm
-`m ↦ ∑ g, g • (g⁻¹ • m ⊗ z)` of the linear map `m ↦ m ⊗ z`, so it factors through a coinduced
-representation and induces zero on Tate cohomology.
+in every integer degree $`n`. An invariant $`y \in N^G` gives a morphism of representations
+$`M \longrightarrow M \otimes N`, $`m \mapsto m \otimes y`, and the cup product of
+$`x \in \operatorname{tateCohomology}(M, n)` with the class of $`y` is the image of $`x` under the
+induced map. The substance is that this depends only on the class of $`y` in
+$`\operatorname{tateCohomology}(N, 0) = N^G / N_G(N)`: when $`y = N_G z` is a norm,
+$`m \mapsto m \otimes N_G z` is the norm $`m \mapsto \sum_{g} g \cdot (g^{-1} \cdot m \otimes z)` of
+the linear map $`m \mapsto m \otimes z`, so it factors through a coinduced representation and
+induces zero on Tate cohomology.
 
-This is the bidegree `(n, 0)` part of the cup product on Tate cohomology. It is compatible with the
+This is the bidegree $`(n, 0)` part of the cup product on Tate cohomology. It is compatible with the
 connecting homomorphisms in the first variable, and the cup product of two degree-zero classes is
-induced by `M^G ⊗ N^G → (M ⊗ N)^G`; these are the two properties from which the cup product in all
-bidegrees is obtained by dimension shifting (Cassels–Fröhlich, Chapter IV, §7).
+induced by $`M^G \otimes N^G \to (M \otimes N)^G`; these are the two properties from which the cup
+product in all bidegrees is obtained by dimension shifting (Cassels–Fröhlich, Chapter IV, §7).
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.cupH0`: the cup product
-  `tateCohomology M n × tateCohomology N 0 → tateCohomology (M ⊗ N) n`, as a `k`-bilinear map.
+* {forward}`TauCeti.TateCohomology.cupH0`: the cup product
+  $`\operatorname{tateCohomology}(M, n) \times \operatorname{tateCohomology}(N, 0) \to \operatorname{tateCohomology}(M \otimes N, n)`,
+  as a $`k`-bilinear map.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.map_tensorInvariant_eq_zero`: `m ↦ m ⊗ y` induces zero on Tate
-  cohomology when `y` is a norm.
-* `TauCeti.TateCohomology.cupH0_H0π`: the cup product with the class of an invariant `y` is the map
-  induced by `m ↦ m ⊗ y`.
-* `TauCeti.TateCohomology.cupH0_H0π_H0π`: in degree zero, the cup product of the classes of `x` and
-  `y` is the class of `x ⊗ y`.
-* `TauCeti.TateCohomology.cupH0_map_left`, `TauCeti.TateCohomology.cupH0_map_right`: naturality in
-  both coefficient representations.
-* `TauCeti.TateCohomology.δ_cupH0`: compatibility with the connecting homomorphism of a short exact
-  sequence in the first variable which stays short exact after tensoring with `N`.
+* {forward}`TauCeti.TateCohomology.map_tensorInvariant_eq_zero`: $`m \mapsto m \otimes y` induces
+  zero on Tate cohomology when $`y` is a norm.
+* {forward}`TauCeti.TateCohomology.cupH0_H0π`: the cup product with the class of an invariant $`y`
+  is the map induced by $`m \mapsto m \otimes y`.
+* {forward}`TauCeti.TateCohomology.cupH0_H0π_H0π`: in degree zero, the cup product of the classes of
+  $`x` and $`y` is the class of $`x \otimes y`.
+* {forward}`TauCeti.TateCohomology.cupH0_map_left`,
+  {forward}`TauCeti.TateCohomology.cupH0_map_right`: naturality in both coefficient representations.
+* {forward}`TauCeti.TateCohomology.δ_cupH0`: compatibility with the connecting homomorphism of a
+  short exact sequence in the first variable which stays short exact after tensoring with $`N`.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter IV (Atiyah–Wall),
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter IV (Atiyah–Wall),
   §6 and §7.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -65,8 +71,9 @@ namespace TauCeti.TateCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] [Fintype G] {M N : Rep k G}
 
-/-- If `y` is a norm, then `m ↦ m ⊗ y` induces zero on Tate cohomology in every degree: for
-`y = N_G z` it is the norm `m ↦ ∑ g, g • (g⁻¹ • m ⊗ z)` of the linear map `m ↦ m ⊗ z`. -/
+/-- If {lean}`y` is a norm, then $`m \mapsto m \otimes y` induces zero on Tate cohomology in every
+degree: for $`y = N_G z` it is the norm $`m \mapsto \sum_{g} g \cdot (g^{-1} \cdot m \otimes z)` of
+the linear map $`m \mapsto m \otimes z`. -/
 theorem map_tensorInvariant_eq_zero (M : Rep k G) {y : N.ρ.invariants}
     (hy : (y : N.V) ∈ LinearMap.range N.ρ.norm) (n : ℤ) :
     (tateCohomologyFunctor n).map (Rep.tensorInvariant M y) = 0 := by
@@ -76,11 +83,11 @@ theorem map_tensorInvariant_eq_zero (M : Rep k G) {y : N.ρ.invariants}
     ← mul_apply_eq_comp, ← map_mul]
 
 variable (M N) in
-/-- **The Tate cup product with a degree-zero class**,
-`tateCohomology M n × tateCohomology N 0 → tateCohomology (M ⊗ N) n`: the cup product of `x` with
-the class of an invariant `y` is the image of `x` under the map induced by `m ↦ m ⊗ y`
-(`cupH0_H0π`). It is well defined because that map vanishes on Tate cohomology when
-`y` is a norm (`map_tensorInvariant_eq_zero`). -/
+/-- *The Tate cup product with a degree-zero class*,
+{lean}`tateCohomology M n × tateCohomology N 0 → tateCohomology (M ⊗ N) n`: the cup product of $`x`
+with the class of an invariant $`y` is the image of $`x` under the map induced by
+$`m \mapsto m \otimes y` ({forward}`cupH0_H0π`). It is well defined because that map vanishes on
+Tate cohomology when $`y` is a norm ({name}`map_tensorInvariant_eq_zero`). -/
 def cupH0 (n : ℤ) :
     tateCohomology M n →ₗ[k] tateCohomology N 0 →ₗ[k] tateCohomology (M ⊗ N) n :=
   LinearMap.flip <|
@@ -98,7 +105,8 @@ def cupH0 (n : ℤ) :
 -- As for `H0π_eq_zero_iff`, `simp` reduces the carrier `ModuleCat.of k N.ρ.invariants` in the
 -- implicit arguments of `H0π N y` before it looks a term up, so the left-hand side is stated
 -- through `dsimp% only`.
-/-- The cup product with the class of an invariant `y` is the map induced by `m ↦ m ⊗ y`. -/
+/-- The cup product with the class of an invariant {lean}`y` is the map induced by
+$`m \mapsto m \otimes y`. -/
 @[simp]
 theorem cupH0_H0π (n : ℤ) (x : tateCohomology M n) (y : N.ρ.invariants) :
     (dsimp% only (cupH0 M N n x (H0π N y))) =
@@ -110,8 +118,8 @@ theorem cupH0_H0π (n : ℤ) (x : tateCohomology M n) (y : N.ρ.invariants) :
 -- The left-hand side is stated through `dsimp% only` for the same reason as in `cupH0_H0π`. The
 -- priority is `high` so that `simp` uses this lemma before the more general `cupH0_H0π`, which
 -- would otherwise rewrite the left-hand side first.
-/-- In degree zero, the cup product of the classes of invariants `x` and `y` is the class of the
-invariant `x ⊗ y`. -/
+/-- In degree zero, the cup product of the classes of invariants {lean}`x` and {lean}`y` is the
+class of the invariant $`x \otimes y`. -/
 @[simp high]
 theorem cupH0_H0π_H0π (x : M.ρ.invariants) (y : N.ρ.invariants) :
     (dsimp% only (cupH0 M N 0 (H0π M x) (H0π N y))) =
@@ -145,9 +153,10 @@ theorem cupH0_map_right {N' : Rep k G} (g : N ⟶ N') (n : ℤ) (x : tateCohomol
       cupH0_H0π, cupH0_H0π, ← ModuleCat.comp_apply, ← Functor.map_comp,
       Rep.tensorInvariant_comp_whiskerLeft M g y ((Rep.invariantsFunctor k G).map g y) rfl]
 
-/-- **The cup product with a degree-zero class commutes with the connecting homomorphism** in the
-first variable: for a short exact sequence `0 → M₁ → M₂ → M₃ → 0` which stays short exact after
-tensoring with `N` (for instance one that splits `k`-linearly), `δ (x ∪ y) = δ x ∪ y`. -/
+/-- *The cup product with a degree-zero class commutes with the connecting homomorphism* in the
+first variable: for a short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0` which stays short
+exact after tensoring with {lean}`N` (for instance one that splits {lean}`k`-linearly),
+$`\delta (x \cup y) = \delta x \cup y`. -/
 theorem δ_cupH0 {S : ShortComplex (Rep k G)} (hS : S.ShortExact)
     (hSN : (S.map (tensorRight N)).ShortExact) (n : ℤ) (x : tateCohomology S.X₃ n)
     (y : tateCohomology N 0) :

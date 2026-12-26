@@ -10,59 +10,66 @@ public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import TauCeti.RepresentationTheory.Coinvariants
 import TauCeti.RepresentationTheory.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low-degree Tate cohomology and Herbrand quotients of permutation modules
 
-Let a finite group `G` act on a type `X`, and let `R[X]` be the permutation representation
-`Rep.ofMulAction R G X`. This file computes its Tate cohomology in degrees `0` and `-1`.
+Let a finite group $`G` act on a type $`X`, and let $`R[X]` be the permutation representation
+{name}`Rep.ofMulAction` applied to $`R`, $`G` and $`X`. This file computes its Tate cohomology in
+degrees $`0` and $`-1`.
 
-* In degree `-1` it vanishes as soon as multiplication by `|G|` is injective on `R` (for instance
-  when `R` has no additive torsion): an element of norm zero has orbit sums killed by `|G|`, hence
+* In degree $`-1` it vanishes as soon as multiplication by $`|G|` is injective on $`R` (for instance
+  when $`R` has no additive torsion): an element of norm zero has orbit sums killed by $`|G|`, hence
   zero orbit sums, and so lies in the augmentation submodule.
-* In degree `0`, for `X` finite, it is `∏_ω R ⧸ (|G_ω|)`, the product over the orbits `ω` of the
-  quotient of `R` by the order of the stabilizer of a point of `ω`. An invariant vector is
-  constant on every orbit, and the norm of the basis vector at a point `x` is `|G_x|` times the
-  indicator of its orbit.
+* In degree $`0`, for $`X` finite, it is $`\prod_{\omega} R / (|G_{\omega}|)`, the product over the
+  orbits $`\omega` of the quotient of $`R` by the order of the stabilizer of a point of $`\omega`.
+  An invariant vector is constant on every orbit, and the norm of the basis vector at a point $`x`
+  is $`|G_x|` times the indicator of its orbit.
 
-Consequently the Herbrand quotient of `ℤ[X]` is `∏_ω |G_ω|`. For a transitive action it is the
-order of a point stabilizer, and for `X = G ⧸ H` it is `|H|`: the Herbrand quotient of the module
-induced from the trivial `H`-module `ℤ` is that of the trivial module, as Shapiro's lemma
-predicts. No cyclicity is needed for these computations.
+Consequently the Herbrand quotient of $`\mathbb{Z}[X]` is $`\prod_{\omega} |G_{\omega}|`. For a
+transitive action it is the order of a point stabilizer, and for $`X = G / H` it is $`|H|`: the
+Herbrand quotient of the module induced from the trivial $`H`-module $`\mathbb{Z}` is that of the
+trivial module, as Shapiro's lemma predicts. No cyclicity is needed for these computations.
 
-This is the lattice side of the computation of the Herbrand quotient of the `S`-units of a cyclic
-extension of number fields `L/K`: there `X` is the set of places of `L` above a finite set `S` of
-places of `K`, the stabilizers are the decomposition groups, and the Herbrand quotient of `ℤ[X]` is
-the product of the local degrees.
+This is the lattice side of the computation of the Herbrand quotient of the $`S`-units of a cyclic
+extension of number fields $`L/K`: there $`X` is the set of places of $`L` above a finite set $`S`
+of places of $`K`, the stabilizers are the decomposition groups, and the Herbrand quotient of
+$`\mathbb{Z}[X]` is the product of the local degrees.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.H0LinearEquivPiQuotientStabilizer`: for `X` finite,
-  `H-hat^0(G, R[X]) ≃ ∏_ω R ⧸ (|G_ω|)`.
+* {forward}`TauCeti.TateCohomology.H0LinearEquivPiQuotientStabilizer`: for $`X` finite,
+  $`\hat{H}^0(G, R[X]) \simeq \prod_{\omega} R / (|G_{\omega}|)`.
 
 ## Main results
 
-* `TauCeti.TateCohomology.subsingleton_tateCohomology_negOne_ofMulAction_of_isSMulRegular`:
-  `H-hat^(-1)(G, R[X]) = 0` when multiplication by `|G|` is injective on `R`.
-* `TauCeti.TateCohomology.subsingleton_tateCohomology_negOne_ofMulAction`: the instance
-  `H-hat^(-1)(G, R[X]) = 0` when `R` has no additive torsion.
-* `TauCeti.TateCohomology.natCard_tateCohomology_zero_ofMulAction`:
-  `|H-hat^0(G, ℤ[X])| = ∏_ω |G_ω|`.
-* `TauCeti.TateCohomology.herbrandQuotient_ofMulAction`: `h(ℤ[X]) = ∏_ω |G_ω|`.
-* `TauCeti.TateCohomology.herbrandQuotient_ofMulAction_of_isPretransitive`: `h(ℤ[X]) = |G_x|`
-  for a transitive action.
-* `TauCeti.TateCohomology.herbrandQuotient_ofMulAction_sum`: multiplicativity over a disjoint union.
-* `TauCeti.TateCohomology.herbrandQuotient_ofMulAction_sigma`: multiplicativity over a finite
-  sigma family with finite fibre orbit spaces.
-* `TauCeti.TateCohomology.herbrandQuotient_ofMulAction_sigma_of_isPretransitive`: the product
-  of the stabilizer orders for a finite family of transitive actions.
-* `TauCeti.TateCohomology.herbrandQuotient_ofMulAction_quotient`: `h(ℤ[G ⧸ H]) = |H|`.
+* {forward}`TauCeti.TateCohomology.subsingleton_tateCohomology_negOne_ofMulAction_of_isSMulRegular`:
+  $`\hat{H}^{-1}(G, R[X]) = 0` when multiplication by $`|G|` is injective on $`R`.
+* {forward}`TauCeti.TateCohomology.subsingleton_tateCohomology_negOne_ofMulAction`: the instance
+  $`\hat{H}^{-1}(G, R[X]) = 0` when $`R` has no additive torsion.
+* {forward}`TauCeti.TateCohomology.natCard_tateCohomology_zero_ofMulAction`:
+  $`|\hat{H}^0(G, \mathbb{Z}[X])| = \prod_{\omega} |G_{\omega}|`.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_ofMulAction`:
+  $`h(\mathbb{Z}[X]) = \prod_{\omega} |G_{\omega}|`.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_ofMulAction_of_isPretransitive`:
+  $`h(\mathbb{Z}[X]) = |G_x|` for a transitive action.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_ofMulAction_sum`: multiplicativity over a
+  disjoint union.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_ofMulAction_sigma`: multiplicativity over a
+  finite sigma family with finite fibre orbit spaces.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_ofMulAction_sigma_of_isPretransitive`: the
+  product of the stabilizer orders for a finite family of transitive actions.
+* {forward}`TauCeti.TateCohomology.herbrandQuotient_ofMulAction_quotient`:
+  $`h(\mathbb{Z}[G / H]) = |H|`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII.
+* J. S. Milne, _Class Field Theory_, Chapter VII.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII.
 -/
 
 public noncomputable section
@@ -100,15 +107,15 @@ private theorem evalOut_surjective [Finite X] : Function.Surjective (evalOut R G
 
 variable [Fintype G]
 
-/-- **Degree `-1` Tate cohomology of a permutation module vanishes** as soon as multiplication by
-`|G|` is injective on the coefficient ring. -/
+/-- *Degree $`-1` Tate cohomology of a permutation module vanishes* as soon as multiplication by
+$`|G|` is injective on the coefficient ring. -/
 theorem subsingleton_tateCohomology_negOne_ofMulAction_of_isSMulRegular
     (hR : IsSMulRegular R (Fintype.card G)) :
     Subsingleton (tateCohomology (Rep.ofMulAction R G X) (-1)) :=
   subsingleton_of_forall_eq 0 fun x ↦ HNegOne_induction_on x fun y ↦
     (HNegOneπ_eq_zero_iff y).2 (ker_norm_ofMulAction_le_coinvariantsKer hR y.property)
 
-/-- Degree `-1` Tate cohomology of a permutation module vanishes over a coefficient ring without
+/-- Degree $`-1` Tate cohomology of a permutation module vanishes over a coefficient ring without
 additive torsion. -/
 instance subsingleton_tateCohomology_negOne_ofMulAction [HasUniqueDiv R] :
     Subsingleton (tateCohomology (Rep.ofMulAction R G X) (-1)) :=
@@ -160,11 +167,11 @@ private theorem ker_evalOut [Finite X] :
     exact dvd_coeff_norm w ω
 
 variable (R G X) in
-/-- **Degree-zero Tate cohomology of a permutation module.** For a finite `G`-set `X`,
-`H-hat^0(G, R[X])` is the product over the orbits `ω` of `R ⧸ (|G_ω|)`, where `G_ω` is the
-stabilizer of the chosen representative of `ω`. A class is sent to the residues of the
-coefficients of an invariant representative at the orbit representatives
-(`H0LinearEquivPiQuotientStabilizer_H0π`). -/
+/-- *Degree-zero Tate cohomology of a permutation module.* For a finite {lean}`G`-set {lean}`X`,
+$`\hat{H}^0(G, R[X])` is the product over the orbits $`\omega` of $`R / (|G_{\omega}|)`, where
+$`G_{\omega}` is the stabilizer of the chosen representative of $`\omega`. A class is sent to the
+residues of the coefficients of an invariant representative at the orbit representatives
+({forward}`H0LinearEquivPiQuotientStabilizer_H0π`). -/
 def H0LinearEquivPiQuotientStabilizer [Finite X] :
     tateCohomology (Rep.ofMulAction R G X) 0 ≃ₗ[R]
       ((ω : orbitRel.Quotient G X) → R ⧸ Ideal.span {(Nat.card (stabilizer G ω.out) : R)}) :=
@@ -191,7 +198,7 @@ section Int
 -- with integral coefficients the group is confined to `Type`.
 variable {G X : Type} [Group G] [Fintype G] [MulAction G X] [Fintype (orbitRel.Quotient G X)]
 
-/-- The order of `H-hat^0(G, ℤ[X])` is the product over the orbits of the orders of the
+/-- The order of $`\hat{H}^0(G, \mathbb{Z}[X])` is the product over the orbits of the orders of the
 stabilizers. -/
 theorem natCard_tateCohomology_zero_ofMulAction :
     Nat.card (tateCohomology (Rep.ofMulAction ℤ G X) 0) =
@@ -201,8 +208,8 @@ theorem natCard_tateCohomology_zero_ofMulAction :
   exact Finset.prod_congr rfl fun ω _ ↦ by
     rw [Nat.card_congr (Int.quotientSpanNatEquivZMod _).toEquiv, Nat.card_zmod]
 
-/-- **The Herbrand quotient of a permutation module** `ℤ[X]` is the product over the orbits of the
-orders of the stabilizers. -/
+/-- *The Herbrand quotient of a permutation module* $`\mathbb{Z}[X]` is the product over the orbits
+of the orders of the stabilizers. -/
 theorem herbrandQuotient_ofMulAction :
     herbrandQuotient (Rep.ofMulAction ℤ G X) =
       ∏ ω : orbitRel.Quotient G X, (Nat.card (stabilizer G ω.out) : ℚ) := by
@@ -212,7 +219,7 @@ theorem herbrandQuotient_ofMulAction :
 
 end Int
 
-/-- For a transitive action, the Herbrand quotient of `ℤ[X]` is the order of a point
+/-- For a transitive action, the Herbrand quotient of $`\mathbb{Z}[X]` is the order of a point
 stabilizer. -/
 theorem herbrandQuotient_ofMulAction_of_isPretransitive {G X : Type} [Group G] [Fintype G]
     [MulAction G X] [IsPretransitive G X] (x : X) :
@@ -276,8 +283,8 @@ theorem herbrandQuotient_ofMulAction_sigma_of_isPretransitive {G ι : Type} {X :
   rw [herbrandQuotient_ofMulAction_sigma]
   exact Finset.prod_congr rfl fun i _ ↦ herbrandQuotient_ofMulAction_of_isPretransitive (x i)
 
-/-- The Herbrand quotient of `ℤ[G ⧸ H]`, the module induced from the trivial `H`-module `ℤ`, is
-`|H|`. -/
+/-- The Herbrand quotient of $`\mathbb{Z}[G / H]`, the module induced from the trivial
+{lean}`H`-module $`\mathbb{Z}`, is $`|H|`. -/
 theorem herbrandQuotient_ofMulAction_quotient {G : Type} [Group G] [Fintype G] (H : Subgroup G) :
     herbrandQuotient (Rep.ofMulAction ℤ G (G ⧸ H)) = Nat.card H := by
   rw [herbrandQuotient_ofMulAction_of_isPretransitive ((1 : G) : G ⧸ H), stabilizer_quotient]

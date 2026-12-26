@@ -9,19 +9,21 @@ public import Mathlib.RingTheory.Polynomial.Opposites
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Evaluation
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Polynomial scalars for the composite of cyclotomic resolution maps
 
 The composite of the cyclotomic induction differential with its reverse map is already
 computed by right multiplication on representatives. Here this calculation is expressed in
-the polynomial module structure on the partial cyclotomic quotient `K₁`. Coefficients pass
+the polynomial module structure on the partial cyclotomic quotient $`K_1`. Coefficients pass
 to the smaller cyclotomic algebra and then to its opposite, since they act on the right.
 
-On the first-colour summand `c`, the kernel of the differential is annihilated by the
-polynomial scalar coming from `T ^ Λ(c) * resolutionParameterPolynomial P n c`.
-This identifies the scalar whose injectivity must be established to prove injectivity of
-the differential. No injectivity, projectivity, or basis theorem is assumed here.
-All statements hold over arbitrary commutative coefficient rings and for all parameters.
+On the first-colour summand $`c`, the kernel of the differential is annihilated by the polynomial
+scalar coming from $`T^{\Lambda}(c) \cdot \operatorname{resolutionParameterPolynomial}(P, n, c)`.
+This identifies the scalar whose injectivity must be established to prove injectivity of the
+differential. No injectivity, projectivity, or basis theorem is assumed here. All statements hold
+over arbitrary commutative coefficient rings and for all parameters.
 
 ## References
 
@@ -109,7 +111,7 @@ theorem resolutionPolynomialScalar_mem_center (p : Polynomial (QuiverHeckeAlgebr
     (Subalgebra.map_center_le_center CyclotomicQuiverHeckeAlgebra.mkAlgHom_surjective
       (Subalgebra.mem_map.mpr ⟨p.coeff d, (Polynomial.mem_center_iff _).mp hp d, rfl⟩))
 
-/-- The actual polynomial scalar action on `K₁` agrees with right multiplication by the
+/-- The actual polynomial scalar action on $`K_1` agrees with right multiplication by the
 resolution polynomial evaluated at the first dot. -/
 @[simp]
 theorem polynomialRightAction_resolutionPolynomialScalar

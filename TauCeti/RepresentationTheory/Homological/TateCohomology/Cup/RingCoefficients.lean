@@ -7,43 +7,49 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.GradedComm
 public import TauCeti.RepresentationTheory.Rep.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate cohomology ring of an algebra with trivial action
 
-Let `G` be a finite group, `k` a commutative ring and `R` a `k`-algebra, on which `G` acts
-trivially. Multiplication `R ⊗ R → R` is a morphism of representations (`Rep.trivialMul`, in
-`TauCeti/RepresentationTheory/Rep/Trivial.lean`), and the Tate cup product followed by it
-is the product
+Let $`G` be a finite group, $`k` a commutative ring and $`R` a $`k`-algebra, on which $`G` acts
+trivially. Multiplication $`R \otimes R \to R` is a morphism of representations
+({name}`Rep.trivialMul`, in {module}`TauCeti.RepresentationTheory.Rep.Trivial`), and the Tate cup
+product followed by it is the product
 
-`Ĥᵖ(G, R) × Ĥ^q(G, R) → Ĥ^(p+q)(G, R)` (`TauCeti.TateCohomology.cupMul`)
+$`\hat{H}^p(G, R) \times \hat{H}^q(G, R) \to \hat{H}^{p+q}(G, R)`
+({forward}`TauCeti.TateCohomology.cupMul`)
 
-in all integer bidegrees. It has the class of `1` in degree zero
-(`TauCeti.TateCohomology.trivialOne`) as a two-sided unit
-(`TauCeti.TateCohomology.cupMul_trivialOne`, `TauCeti.TateCohomology.trivialOne_cupMul`) and it
-is associative (`TauCeti.TateCohomology.cupMul_assoc`), because the cup product is associative
-and multiplication of `R` is unital and associative. For commutative `R` it is graded commutative
-(`TauCeti.TateCohomology.cupMul_comm`); in particular, when moreover `2` is a unit of `R`, a class
-of odd degree has square zero (`TauCeti.TateCohomology.cupMul_self_eq_zero`).
+in all integer bidegrees. It has the class of $`1` in degree zero
+({name}`TauCeti.TateCohomology.trivialOne`) as a two-sided unit
+({forward}`TauCeti.TateCohomology.cupMul_trivialOne`,
+{forward}`TauCeti.TateCohomology.trivialOne_cupMul`) and it is associative
+({forward}`TauCeti.TateCohomology.cupMul_assoc`), because the cup product is associative and
+multiplication of $`R` is unital and associative. For commutative $`R` it is graded commutative
+({forward}`TauCeti.TateCohomology.cupMul_comm`); in particular, when moreover $`2` is a unit of
+$`R`, a class of odd degree has square zero ({forward}`TauCeti.TateCohomology.cupMul_self_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.cupMul`: the product `Ĥᵖ(G, R) × Ĥ^q(G, R) → Ĥ^(p+q)(G, R)`.
+* {forward}`TauCeti.TateCohomology.cupMul`: the product
+  $`\hat{H}^p(G, R) \times \hat{H}^q(G, R) \to \hat{H}^{p+q}(G, R)`.
 
 ## Main results
 
-* `TauCeti.TateCohomology.cupMul_trivialOne`, `TauCeti.TateCohomology.trivialOne_cupMul`: the
-  class of `1` is a two-sided unit.
-* `TauCeti.TateCohomology.cupMul_assoc`: the product is associative.
-* `TauCeti.TateCohomology.cupMul_comm`: for commutative `R` the product is graded commutative,
-  `x y = (-1)^(p q) y x`.
-* `TauCeti.TateCohomology.cupMul_self_eq_zero`: if `2` is a unit of `R`, then `x x = 0` for `x`
-  of odd degree.
+* {forward}`TauCeti.TateCohomology.cupMul_trivialOne`,
+  {forward}`TauCeti.TateCohomology.trivialOne_cupMul`: the class of $`1` is a two-sided unit.
+* {forward}`TauCeti.TateCohomology.cupMul_assoc`: the product is associative.
+* {forward}`TauCeti.TateCohomology.cupMul_comm`: for commutative $`R` the product is graded
+  commutative, $`x y = (-1)^{p q} y x`.
+* {forward}`TauCeti.TateCohomology.cupMul_self_eq_zero`: if $`2` is a unit of $`R`, then $`x x = 0`
+  for $`x` of odd degree.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
-* E. Artin and J. Tate, *Class Field Theory*, Preliminaries §2.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Preliminaries §2.
 -/
 
 public noncomputable section
@@ -56,9 +62,10 @@ namespace TauCeti.TateCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] [Fintype G] (R : Type u) [Ring R] [Algebra k R]
 
-/-- **The product of Tate cohomology with coefficients in a `k`-algebra** `R` with the trivial
-action, `Ĥᵖ(G, R) × Ĥ^q(G, R) → Ĥʳ(G, R)` for `p + q = r`: the cup product
-`Ĥᵖ(G, R) × Ĥ^q(G, R) → Ĥʳ(G, R ⊗ R)` followed by multiplication `R ⊗ R → R`. -/
+/-- *The product of Tate cohomology with coefficients in a {lean}`k`-algebra* {lean}`R` with the
+trivial action, $`\hat{H}^p(G, R) \times \hat{H}^q(G, R) \to \hat{H}^r(G, R)` for $`p + q = r`: the
+cup product $`\hat{H}^p(G, R) \times \hat{H}^q(G, R) \to \hat{H}^r(G, R \otimes R)` followed by
+multiplication $`R \otimes R \to R`. -/
 def cupMul (p q r : ℤ) (h : p + q = r) :
     tateCohomology (Rep.trivial k G R) p →ₗ[k] tateCohomology (Rep.trivial k G R) q →ₗ[k]
       tateCohomology (Rep.trivial k G R) r :=
@@ -66,26 +73,26 @@ def cupMul (p q r : ℤ) (h : p + q = r) :
 
 variable {R}
 
-/-- `cupMul` is the cup product followed by multiplication of the coefficients. -/
+/-- {name}`cupMul` is the cup product followed by multiplication of the coefficients. -/
 theorem cupMul_apply {p q r : ℤ} (h : p + q = r) (x : tateCohomology (Rep.trivial k G R) p)
     (y : tateCohomology (Rep.trivial k G R) q) :
     cupMul R p q r h x y =
       (tateCohomologyFunctor r).map (Rep.trivialMul k G R) (cup _ _ p q r h x y) :=
   (rfl)
 
-/-- `cupMul` is additive in the first factor, in particular for integer multiples. -/
+/-- {name}`cupMul` is additive in the first factor, in particular for integer multiples. -/
 theorem cupMul_zsmul_left {p q r : ℤ} (h : p + q = r) (m : ℤ)
     (x : tateCohomology (Rep.trivial k G R) p) (y : tateCohomology (Rep.trivial k G R) q) :
     cupMul R p q r h (m • x) y = m • cupMul R p q r h x y :=
   map_zsmul ((cupMul R p q r h).flip y) m x
 
-/-- `cupMul` is additive in the second factor, in particular for integer multiples. -/
+/-- {name}`cupMul` is additive in the second factor, in particular for integer multiples. -/
 theorem cupMul_zsmul_right {p q r : ℤ} (h : p + q = r) (m : ℤ)
     (x : tateCohomology (Rep.trivial k G R) p) (y : tateCohomology (Rep.trivial k G R) q) :
     cupMul R p q r h x (m • y) = m • cupMul R p q r h x y :=
   map_zsmul (cupMul R p q r h x) m y
 
-/-- The class of `1` is a right unit of `cupMul`. -/
+/-- The class of $`1` is a right unit of {name}`cupMul`. -/
 @[simp]
 theorem cupMul_trivialOne {p : ℤ} (h : p + 0 = p) (x : tateCohomology (Rep.trivial k G R) p) :
     cupMul R p 0 p h x (trivialOne R) = x := by
@@ -93,7 +100,7 @@ theorem cupMul_trivialOne {p : ℤ} (h : p + 0 = p) (x : tateCohomology (Rep.tri
     ← Functor.map_comp, Rep.tensorInvariant_one_trivialMul, CategoryTheory.Functor.map_id,
     ModuleCat.id_apply]
 
-/-- The class of `1` is a left unit of `cupMul`. -/
+/-- The class of $`1` is a left unit of {name}`cupMul`. -/
 @[simp]
 theorem trivialOne_cupMul {q : ℤ} (h : 0 + q = q) (x : tateCohomology (Rep.trivial k G R) q) :
     cupMul R 0 q q h (trivialOne R) x = x := by
@@ -101,8 +108,8 @@ theorem trivialOne_cupMul {q : ℤ} (h : 0 + q = q) (x : tateCohomology (Rep.tri
     ← Functor.map_comp, Category.assoc, Rep.tensorInvariant_one_braiding_trivialMul,
     CategoryTheory.Functor.map_id, ModuleCat.id_apply]
 
-/-- **Associativity of `cupMul`**: `(x y) z = x (y z)` for classes `x`, `y`, `z` of any integer
-degrees. -/
+/-- *Associativity of {name}`cupMul`*: $`(x y) z = x (y z)` for classes {lean}`x`, {lean}`y`,
+{lean}`z` of any integer degrees. -/
 theorem cupMul_assoc {p q s r₁ r₂ r : ℤ} (h₁ : p + q = r₁) (h₂ : q + s = r₂) (h : r₁ + s = r)
     (x : tateCohomology (Rep.trivial k G R) p) (y : tateCohomology (Rep.trivial k G R) q)
     (z : tateCohomology (Rep.trivial k G R) s) :
@@ -116,16 +123,16 @@ section CommRing
 
 variable {R : Type u} [CommRing R] [Algebra k R]
 
-/-- **Graded commutativity of `cupMul`** for a commutative algebra `R`: for `x` of degree `p` and
-`y` of degree `q`, `x y = (-1)^(p q) y x`. -/
+/-- *Graded commutativity of {name}`cupMul`* for a commutative algebra {lean}`R`: for {lean}`x` of
+degree {lean}`p` and {lean}`y` of degree {lean}`q`, $`x y = (-1)^{p q} y x`. -/
 theorem cupMul_comm {p q r : ℤ} (h : p + q = r) (x : tateCohomology (Rep.trivial k G R) p)
     (y : tateCohomology (Rep.trivial k G R) q) :
     cupMul R p q r h x y = (p * q).negOnePow • cupMul R q p r (by omega) y x := by
   rw [cupMul_apply, ← Rep.braiding_hom_trivialMul, Functor.map_comp, ModuleCat.comp_apply,
     cup_gradedComm, Units.smul_def, map_zsmul, cupMul_apply, Units.smul_def]
 
-/-- **Odd classes square to zero** when `2` is a unit of the coefficients: `x x = 0` for every
-class `x` of odd degree. -/
+/-- *Odd classes square to zero* when $`2` is a unit of the coefficients: $`x x = 0` for every
+class {lean}`x` of odd degree. -/
 theorem cupMul_self_eq_zero (h2 : IsUnit (2 : R)) {p r : ℤ} (hp : Odd p) (h : p + p = r)
     (x : tateCohomology (Rep.trivial k G R) p) : cupMul R p p r h x x = 0 := by
   -- Graded commutativity gives `x x = -x x`, so `2 • x x = 0`; `2` acts bijectively on `R`,

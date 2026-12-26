@@ -11,25 +11,27 @@ import TauCeti.RepresentationTheory.CharacterTable.Determined
 import TauCeti.RepresentationTheory.Induction.IndexTwo
 import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Adjunction
 
+set_option doc.verso true
+
 /-!
 # Restricting an induced alternating-group character
 
 An odd permutation inverts every linear character of the alternating group. Consequently
-the representation induced from a linear character `χ` has character `χ + χ⁻¹` on the
+the representation induced from a linear character $`\chi` has character $`\chi + \chi^{-1}` on the
 alternating group and vanishes on odd permutations. The character calculation uses the two
 cosets directly, so it holds over every field, including fields of positive characteristic.
 
-In characteristic zero, characters determine representations and the restriction is
-isomorphic to `χ ⊕ χ⁻¹`. Inducing either character gives the same representation. For a
-nontrivial linear character of `A₄`, this identifies the two constituents of the restriction
-of the two-dimensional irreducible of `S₄`. Over an algebraically closed field of
-characteristic zero, Frobenius reciprocity then shows that this is the unique irreducible
-of `S₄` lying over either constituent.
+In characteristic zero, characters determine representations and the restriction is isomorphic to
+$`\chi \oplus \chi^{-1}`. Inducing either character gives the same representation. For a nontrivial
+linear character of $`A_4`, this identifies the two constituents of the restriction of the
+two-dimensional irreducible of $`S_4`. Over an algebraically closed field of characteristic zero,
+Frobenius reciprocity then shows that this is the unique irreducible of $`S_4` lying over either
+constituent.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 6.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.2.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 6.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.2.
 -/
 
 public section
@@ -44,7 +46,7 @@ universe u v
 
 variable {k : Type u} {α : Type v} [Field k] [DecidableEq α] [Fintype α] [Nontrivial α]
 
-/-- On the alternating subgroup, induction of a linear character has character `χ + χ⁻¹`.
+/-- On the alternating subgroup, induction of a linear character has character $`\chi + \chi^{-1}`.
 This division-free formula holds over every field. -/
 @[simp]
 theorem character_indFDRep_ofLinearCharacter_alternatingGroup
@@ -83,8 +85,8 @@ theorem character_indFDRep_ofLinearCharacter_alternatingGroup_inv
 
 variable [CharZero k]
 
-/-- Restriction to the alternating group of the representation induced from `χ` is the
-direct sum of the two linear characters `χ` and `χ⁻¹`. -/
+/-- Restriction to the alternating group of the representation induced from {lean}`χ` is the
+direct sum of the two linear characters {lean}`χ` and $`\chi^{-1}`. -/
 theorem nonempty_iso_res_indFDRep_ofLinearCharacter_alternatingGroup
     (χ : alternatingGroup α →* kˣ) :
     Nonempty ((alternatingGroup α).resFDRep (indFDRep (FDRep.ofLinearCharacter χ)) ≅
@@ -115,8 +117,8 @@ universe u
 variable {k α : Type u} [Field k] [DecidableEq α] [Fintype α] [Nontrivial α]
   [CharZero k] [IsAlgClosed k]
 
-/-- The irreducible induced from a nontrivial alternating-group linear character is the
-unique symmetric-group irreducible lying over that character. For `A₄ ◁ S₄`, this recovers
+/-- The irreducible induced from a nontrivial alternating-group linear character is the unique
+symmetric-group irreducible lying over that character. For $`A_4 \triangleleft S_4`, this recovers
 the two-dimensional irreducible from either of the two nontrivial linear constituents. -/
 theorem liesOver_alternatingGroup_iff_nonempty_iso_indFDRep
     (W : FDRep k (Equiv.Perm α)) [Simple W]

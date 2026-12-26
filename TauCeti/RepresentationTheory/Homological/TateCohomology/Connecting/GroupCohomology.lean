@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree
 public import TauCeti.Algebra.Homology.Embedding.ExtendHomology.Sequence
 public import Mathlib.Algebra.Homology.Embedding.HomEquiv
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connecting maps and the comparison from group cohomology to Tate cohomology
@@ -23,21 +26,22 @@ Tate complex is the identity in every nonnegative degree.
 
 ## Main results
 
-* `Rep.cochainsExtToTate_app_f_ofNat`: the comparison is the identity on nonnegative cochains.
-* `Rep.cochainsExtToTate_app_f_negSucc`: the comparison is zero in negative degrees.
-* `Rep.fromGroupCohomology`: the comparison from ordinary cohomology to
+* {forward}`Rep.cochainsExtToTate_app_f_ofNat`: the comparison is the identity on nonnegative
+  cochains.
+* {forward}`Rep.cochainsExtToTate_app_f_negSucc`: the comparison is zero in negative degrees.
+* {forward}`Rep.fromGroupCohomology`: the comparison from ordinary cohomology to
   Tate cohomology in every nonnegative degree.
-* `Rep.fromGroupCohomology_zero`: the degree-zero comparison is the
+* {forward}`Rep.fromGroupCohomology_zero`: the degree-zero comparison is the
   quotient of invariants by norms.
-* `Rep.fromGroupCohomology_succ`: the positive comparison is inverse to
+* {forward}`Rep.fromGroupCohomology_succ`: the positive comparison is inverse to
   Mathlib's canonical Tate-to-ordinary comparison.
-* `TauCeti.TateCohomology.δ_comp_fromGroupCohomology`: the comparison intertwines the
+* {forward}`TauCeti.TateCohomology.δ_comp_fromGroupCohomology`: the comparison intertwines the
   connecting maps, including the map from degree zero to degree one.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
 -/
 
 public noncomputable section
@@ -50,7 +54,7 @@ namespace TauCeti.TateCohomology
 
 variable {R G : Type u} [CommRing R] [Group G]
 
-/-- The complex of inhomogeneous cochains of `M`, connected to the zero chain complex by the
+/-- The complex of inhomogeneous cochains of {lean}`M`, connected to the zero chain complex by the
 zero map: the complex of inhomogeneous cochains extended by zero to negative degrees. -/
 def _root_.Rep.cochainsConnectData (M : Rep R G) :
     CochainComplex.ConnectData HomologicalComplex.zero (inhomogeneousCochains M) where
@@ -129,7 +133,7 @@ private theorem cochainsExtToExtend_hasLift (M : Rep R G) :
   ext x
   rfl
 
-/-- The extended cochains identify with Mathlib's extension along `n ↦ n`. -/
+/-- The extended cochains identify with Mathlib's extension along $`n \mapsto n`. -/
 private def cochainsExtToExtendApp (M : Rep R G) :
     (cochainsConnectData M).cochainComplex ⟶
       (inhomogeneousCochains M).extend (ComplexShape.embeddingUpIntGE 0) :=

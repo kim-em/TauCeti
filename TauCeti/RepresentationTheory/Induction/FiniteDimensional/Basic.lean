@@ -12,54 +12,71 @@ public import TauCeti.CategoryTheory.Linear.Endomorphism
 public import TauCeti.RepresentationTheory.FDRep.Basic
 public import TauCeti.RepresentationTheory.Induction.Basic
 public import TauCeti.RepresentationTheory.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional induced representations
 
-This file constructs the finite-dimensional representation induced from a finite-index subgroup.
-The main input is a linear equivalence between coinduction and a product indexed by right cosets.
+This file constructs the finite-dimensional representation induced from a finite-index subgroup. The
+main input is a linear equivalence between coinduction and a product indexed by right cosets.
 Composing it with Mathlib's finite-index isomorphism from induction to coinduction gives the
 dimension formula
-`finrank k (Ind_S^G A) = S.index * finrank k A`.
-Induction on finite-dimensional representations is packaged both objectwise, as `indFDRep`, and
-functorially, as `indFDRepFunctor`, the latter naturally isomorphic to `Rep.indFunctor` under the
-forgetful functor to `Rep k G`.
+$`\operatorname{finrank}(k, \operatorname{Ind}_S^G A) = \operatorname{index}(S) \cdot \operatorname{finrank}(k, A)`.
+Induction on finite-dimensional representations is packaged both objectwise, as
+{forward (full := TauCeti.indFDRep)}`indFDRep`, and functorially, as
+{forward (full := TauCeti.indFDRepFunctor)}`indFDRepFunctor`, the latter naturally isomorphic to
+{name}`Rep.indFunctor` under the forgetful functor to
+{lean}`fun (k G : Type) [CommRing k] [Group G] => Rep k G`.
 
-That functor is additive (`indFDRepMap_add`); the general fact it rests on, additivity of induced
-intertwiners along an arbitrary group homomorphism, is `Rep.indMap_add` of
-`TauCeti.RepresentationTheory.Induction.Basic`. Read through the functor, induction sends an
-isomorphism of representations to an isomorphism of the induced ones
-(`nonempty_iso_indFDRep`). The induced map on native endomorphism algebras is
-`FDRep.indEndAlgHom`; it is injective for every finite-index subgroup.
+That functor is additive ({forward (full := TauCeti.indFDRepMap_add)}`indFDRepMap_add`); the general
+fact it rests on, additivity of induced intertwiners along an arbitrary group homomorphism, is
+{name}`Rep.indMap_add` of {module}`TauCeti.RepresentationTheory.Induction.Basic`. Read through the
+functor, induction sends an isomorphism of representations to an isomorphism of the induced ones
+({forward (full := TauCeti.nonempty_iso_indFDRep)}`nonempty_iso_indFDRep`). The induced map on
+native endomorphism algebras is {forward}`FDRep.indEndAlgHom`; it is injective for every
+finite-index subgroup.
 
-The coset model `Representation.indVEquivPi` accepts a representation on a module in any
-universe; on Mathlib's `Rep.ind S.subtype A` it is `Representation.indVEquivPi A.ρ`, since the
-carrier of that abbreviation is `Representation.IndV S.subtype A.ρ`. Over any commutative
-ring it shows that induction from a finite-index subgroup preserves finite generation of the
-underlying module (`Representation.finite_indV`) and finiteness of the underlying module
-(`Rep.finite_ind`), and gives the cardinality formula
-`#Ind_S^G A = #A ^ [G : S]` (`Rep.natCard_ind`); with coefficients `ZMod n` this replaces the
-dimension formula when `n` is not prime. An induced intertwining map acts coordinatewise in the
-coset model (`Representation.IntertwiningMap.indVEquivPi_ind`). Surjectivity of intertwining maps
-is preserved along any homomorphism (`Representation.IntertwiningMap.ind_surjective`), and
-injectivity and exactness along any injective one (`Representation.IntertwiningMap.ind_injective`,
-`Representation.IntertwiningMap.ind_exact`), with no assumption on the index; all three are in
-`TauCeti.RepresentationTheory.Induction.Basic`.
+The coset model {forward}`Representation.indVEquivPi` accepts a representation on a module in any
+universe; on Mathlib's
+{lean}`fun {k G : Type} [CommRing k] [Group G] (S : Subgroup G) (A : Rep k S) => Rep.ind S.subtype A`
+it is
+{forward_lean}`fun {k G : Type} [CommRing k] [Group G] {S : Subgroup G} [S.FiniteIndex] (A : Rep k S) => Representation.indVEquivPi A.ρ`,
+since the carrier of that abbreviation is
+{lean}`fun {k G : Type} [CommRing k] [Group G] (S : Subgroup G) (A : Rep k S) => Representation.IndV S.subtype A.ρ`.
+Over any commutative ring it shows that induction from a finite-index subgroup preserves finite
+generation of the underlying module ({forward}`Representation.finite_indV`) and finiteness of the
+underlying module ({forward (full := TauCeti.Rep.finite_ind)}`Rep.finite_ind`), and gives the
+cardinality formula $`\#\operatorname{Ind}_S^G A = \#A^{[G : S]}`
+({forward (full := TauCeti.Rep.natCard_ind)}`Rep.natCard_ind`); with coefficients
+{forward_lean}`ZMod n` this replaces the dimension formula when $`n` is not prime. An induced
+intertwining map acts coordinatewise in the coset model
+({forward}`Representation.IntertwiningMap.indVEquivPi_ind`). Surjectivity of intertwining maps is
+preserved along any homomorphism ({name}`Representation.IntertwiningMap.ind_surjective`), and
+injectivity and exactness along any injective one
+({name}`Representation.IntertwiningMap.ind_injective`,
+{name}`Representation.IntertwiningMap.ind_exact`), with no assumption on the index; all three are in
+{module}`TauCeti.RepresentationTheory.Induction.Basic`.
 
-The objectwise construction, dimension theorem, and functor on `FDRep` allow the scalar field and
-group to live in separate universes. It uses a small model of Mathlib's induced carrier, compared by
-`indFDRepForgetEquiv`. The comparison isomorphism and natural isomorphism into Mathlib's `Rep`
-category retain a common universe because that category is indexed by one carrier universe. The
-corresponding character formula is in `TauCeti.RepresentationTheory.Induction.Character`.
+The objectwise construction, dimension theorem, and functor on {name}`FDRep` allow the scalar field
+and group to live in separate universes. It uses a small model of Mathlib's induced carrier,
+compared by {forward (full := TauCeti.indFDRepForgetEquiv)}`indFDRepForgetEquiv`. The comparison
+isomorphism and natural isomorphism into Mathlib's {name}`Rep` category retain a common universe
+because that category is indexed by one carrier universe. The corresponding character formula is in
+{module -checked}`TauCeti.RepresentationTheory.Induction.Character`.
 
 ## References
 
-The coset-representative construction below — `rightCosetFactor` together with the two rewriting
-lemmas `rightCoset_mk_mul` and `rightCosetFactor_mul` that make it `S`-equivariant, and the proof
-plan of building an equivariant function from values at the chosen representatives — is adapted
-from the proof of the `PreservesEpimorphisms` instance for `Rep.coindFunctor` in
-`Mathlib.RepresentationTheory.Coinduced`, where the same factor appears inline as a local
-definition `γ` with auxiliary facts `hmk` and `hγ`. Here it is extracted as standalone API and
+The coset-representative construction below —
+{forward (full := TauCeti.Rep.rightCosetFactor)}`rightCosetFactor` together with the two rewriting
+lemmas {forward (full := TauCeti.Rep.rightCoset_mk_mul)}`rightCoset_mk_mul` and
+{forward (full := TauCeti.Rep.rightCosetFactor_mul)}`rightCosetFactor_mul` that make it
+$`S`-equivariant, and the proof plan of building an equivariant function from values at the chosen
+representatives — is adapted from the proof of the
+{name}`CategoryTheory.Functor.PreservesEpimorphisms` instance for {name}`Rep.coindFunctor` in
+{module}`Mathlib.RepresentationTheory.Coinduced`, where the same factor appears inline as a local
+definition $`\gamma` with auxiliary facts hmk and hγ. Here it is extracted as standalone API and
 used to build the coset equivalence rather than a surjectivity witness.
 -/
 
@@ -79,21 +96,22 @@ section CosetModel
 
 variable [CommRing k]
 
-/-- The element of `S` carrying the chosen representative of the right coset of `g` to `g`. -/
+/-- The element of {lean}`S` carrying the chosen representative of the right coset of {lean}`g` to
+{lean}`g`. -/
 noncomputable def rightCosetFactor (g : G) : S :=
   ⟨g * (Quotient.out (Quotient.mk'' g :
       Quotient (QuotientGroup.rightRel S)))⁻¹,
     QuotientGroup.rightRel_apply.mp
       (Quotient.eq''.mp (Quotient.out_eq' (Quotient.mk'' g)))⟩
 
-/-- Left multiplication by an element of `S` does not change a right coset. -/
+/-- Left multiplication by an element of {lean}`S` does not change a right coset. -/
 @[simp]
 theorem rightCoset_mk_mul (s : S) (g : G) :
     Quotient.mk'' ((s : G) * g) =
       (Quotient.mk'' g : Quotient (QuotientGroup.rightRel S)) :=
   Quotient.eq''.mpr (QuotientGroup.rightRel_apply.mpr (by simp))
 
-/-- The right-coset factor is equivariant under left multiplication by `S`. -/
+/-- The right-coset factor is equivariant under left multiplication by {lean}`S`. -/
 @[simp]
 theorem rightCosetFactor_mul (s : S) (g : G) :
     rightCosetFactor (S := S) ((s : G) * g) = s * rightCosetFactor (S := S) g := by
@@ -173,7 +191,7 @@ theorem coindSubtypeEquivPi_apply (A : Rep.{w} k S)
   rw [coindSubtypeEquivPi]
   rfl
 
-/-- The inverse coset model extends a value from each representative by `S`-equivariance. -/
+/-- The inverse coset model extends a value from each representative by {lean}`S`-equivariance. -/
 @[simp]
 theorem coindSubtypeEquivPi_symm_apply (A : Rep.{w} k S)
     (x : Quotient (QuotientGroup.rightRel S) → A) (g : G) :
@@ -182,12 +200,14 @@ theorem coindSubtypeEquivPi_symm_apply (A : Rep.{w} k S)
   rw [coindSubtypeEquivPi]
   rfl
 
-/-- In the coset model the `G`-action on coinduction is the coordinate permutation
-`q ↦ ⟦q.out * g⟧` followed by the action of the coset factor of `q.out * g`.
+/-- In the coset model the {lean}`G`-action on coinduction is the coordinate permutation
+$`q \mapsto \left[\operatorname{out}(q) \cdot g\right]` followed by the action of the coset factor
+of {lean}`q.out * g`.
 
-Not a `simp` lemma: Mathlib's `@[simps]` on `Representation.coind` rewrites
-`(Rep.coind φ A).ρ g` to its underlying `LinearMap`, so this left-hand side is not in `simp`
-normal form. Mathlib states its own action lemma `Representation.ind_mk` the same way. -/
+Not a {tactic}`simp` lemma: Mathlib's {attr}`@[simps]` on {name}`Representation.coind` rewrites
+{lean}`fun φ : S →* G => (Rep.coind φ A).ρ g` to its underlying {name}`LinearMap`, so this left-hand
+side is not in {tactic}`simp` normal form. Mathlib states its own action lemma
+{name}`Representation.ind_mk` the same way. -/
 theorem coindSubtypeEquivPi_ρ_apply (A : Rep.{w} k S) (g : G)
     (f : Rep.coind S.subtype A) (q : Quotient (QuotientGroup.rightRel S)) :
     coindSubtypeEquivPi A ((Rep.coind S.subtype A).ρ g f) q =
@@ -208,10 +228,11 @@ theorem coindSubtypeEquivPi_ρ_apply (A : Rep.{w} k S) (g : G)
   change f.val (q.out * g) = _
   simpa only [rightCosetFactor_mul_out] using h
 
-/-- **The coset model of induction**, for a representation `σ` of a finite-index subgroup `S` on a
-module in any universe: the carrier of `Ind_S^G σ` is a product of copies of the carrier of `σ`
-indexed by the right cosets of `S`. It is the identification of induction with coinduction,
-`Representation.indCoindEquiv`, followed by `coindSubtypeEquivPi`. -/
+/-- *The coset model of induction*, for a representation {lean}`σ` of a finite-index subgroup
+{lean}`S` on a module in any universe: the carrier of $`\operatorname{Ind}_S^G \sigma` is a product
+of copies of the carrier of {lean}`σ` indexed by the right cosets of {lean}`S`. It is the
+identification of induction with coinduction, {name}`Representation.indCoindEquiv`, followed by
+{name}`coindSubtypeEquivPi`. -/
 noncomputable def _root_.Representation.indVEquivPi [S.FiniteIndex] {W : Type*} [AddCommGroup W]
     [Module k W] (σ : Representation k S W) :
     Representation.IndV S.subtype σ ≃ₗ[k] (Quotient (QuotientGroup.rightRel S) → W) := by
@@ -221,8 +242,8 @@ noncomputable def _root_.Representation.indVEquivPi [S.FiniteIndex] {W : Type*} 
 /-- The coset model of induction evaluates the coinduced function at the chosen representative of
 each right coset.
 
-Not a `simp` lemma: its right-hand side names `Representation.indCoindEquiv`, so rewriting with it
-replaces the coset model by the comparison it is built from. -/
+Not a {tactic}`simp` lemma: its right-hand side names {name}`Representation.indCoindEquiv`, so
+rewriting with it replaces the coset model by the comparison it is built from. -/
 theorem _root_.Representation.indVEquivPi_apply [S.FiniteIndex]
     [DecidableRel (QuotientGroup.rightRel S)] {W : Type*} [AddCommGroup W] [Module k W]
     (σ : Representation k S W) (x : Representation.IndV S.subtype σ)
@@ -232,11 +253,11 @@ theorem _root_.Representation.indVEquivPi_apply [S.FiniteIndex]
     Subsingleton.elim _ _
   rfl
 
-/-- The coset model of induction sends the generator `⟦g ⊗ a⟧` to Mathlib's auxiliary function
-supported on the right coset of `g`, evaluated at the chosen representatives.
+/-- The coset model of induction sends the generator $`[g \otimes a]` to Mathlib's auxiliary
+function supported on the right coset of {lean}`g`, evaluated at the chosen representatives.
 
-Not a `simp` lemma: like `TauCeti.indToCoind_mk`, it exposes a decidability instance and Mathlib's
-auxiliary function, so it is kept for explicit rewriting. -/
+Not a {tactic}`simp` lemma: like {name}`TauCeti.indToCoind_mk`, it exposes a decidability instance
+and Mathlib's auxiliary function, so it is kept for explicit rewriting. -/
 theorem _root_.Representation.indVEquivPi_mk [S.FiniteIndex]
     [DecidableRel (QuotientGroup.rightRel S)] {W : Type*} [AddCommGroup W] [Module k W]
     (σ : Representation k S W) (g : G) (a : W) (q : Quotient (QuotientGroup.rightRel S)) :
@@ -245,10 +266,10 @@ theorem _root_.Representation.indVEquivPi_mk [S.FiniteIndex]
   rw [Representation.indVEquivPi_apply, Representation.indCoindEquiv_apply]
   exact congrFun (TauCeti.indToCoind_mk (A := _root_.Rep.of σ) g a) q.out
 
-/-- The inverse coset model of induction extends by `S`-equivariance and then transports back
-along `Representation.indCoindEquiv`.
+/-- The inverse coset model of induction extends by {lean}`S`-equivariance and then transports back
+along {name}`Representation.indCoindEquiv`.
 
-Not a `simp` lemma, for the same reason as `Representation.indVEquivPi_apply`. -/
+Not a {tactic}`simp` lemma, for the same reason as {name}`Representation.indVEquivPi_apply`. -/
 theorem _root_.Representation.indVEquivPi_symm_apply [S.FiniteIndex]
     [DecidableRel (QuotientGroup.rightRel S)] {W : Type*} [AddCommGroup W] [Module k W]
     (σ : Representation k S W) (x : Quotient (QuotientGroup.rightRel S) → W) :
@@ -258,12 +279,12 @@ theorem _root_.Representation.indVEquivPi_symm_apply [S.FiniteIndex]
     Subsingleton.elim _ _
   rfl
 
-/-- **Induction from a finite-index subgroup preserves torsion-freeness** of the
-underlying module, for a representation on a module in any universe: in the coset
-model (`Representation.indVEquivPi`) the induced carrier is a product of copies of
-the original carrier. Stated as a lemma rather than an instance: torsion-freeness
-of an induced carrier is consumed explicitly, and a global instance would add a
-search rule for every `Module.IsTorsionFree` goal on an `IndV` carrier. -/
+/-- *Induction from a finite-index subgroup preserves torsion-freeness* of the underlying module,
+for a representation on a module in any universe: in the coset model
+({name}`Representation.indVEquivPi`) the induced carrier is a product of copies of the original
+carrier. Stated as a lemma rather than an instance: torsion-freeness of an induced carrier is
+consumed explicitly, and a global instance would add a search rule for every
+{name}`Module.IsTorsionFree` goal on an {name}`Representation.IndV` carrier. -/
 theorem _root_.Representation.isTorsionFree_indV [S.FiniteIndex] {W : Type*}
     [AddCommGroup W] [Module k W] [Module.IsTorsionFree k W]
     (σ : Representation k S W) :
@@ -271,7 +292,7 @@ theorem _root_.Representation.isTorsionFree_indV [S.FiniteIndex] {W : Type*}
   (Representation.indVEquivPi σ).injective.moduleIsTorsionFree _
     (fun c x ↦ by simp)
 
-/-- **Induction from a finite-index subgroup preserves finiteness** of the underlying module, for
+/-- *Induction from a finite-index subgroup preserves finiteness* of the underlying module, for
 a representation on a module in any universe. -/
 instance _root_.Representation.finite_indV [S.FiniteIndex] {W : Type*} [AddCommGroup W]
     [Module k W] [Module.Finite k W] (σ : Representation k S W) :
@@ -280,12 +301,13 @@ instance _root_.Representation.finite_indV [S.FiniteIndex] {W : Type*} [AddCommG
     .of_equiv _ (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
   .equiv (Representation.indVEquivPi σ).symm
 
-/-- In the coset model of induction the `G`-action is the coordinate permutation
-`q ↦ ⟦q.out * g⟧` followed by the action of the coset factor of `q.out * g`. This is the form a
-trace computation over the coset model consumes.
+/-- In the coset model of induction the {lean}`G`-action is the coordinate permutation
+$`q \mapsto \left[\operatorname{out}(q) \cdot g\right]` followed by the action of the coset factor
+of {lean}`q.out * g`. This is the form a trace computation over the coset model consumes.
 
-Not a `simp` lemma, for the same reason as `coindSubtypeEquivPi_ρ_apply`: `@[simps]` on
-`Representation.ind` takes `Representation.ind φ σ g` out of `simp` normal form. -/
+Not a {tactic}`simp` lemma, for the same reason as {name}`coindSubtypeEquivPi_ρ_apply`:
+{attr}`@[simps]` on {name}`Representation.ind` takes
+{lean}`fun φ : S →* G => Representation.ind φ σ g` out of {tactic}`simp` normal form. -/
 theorem _root_.Representation.indVEquivPi_ind_apply [S.FiniteIndex] {W : Type*}
     [AddCommGroup W] [Module k W] (σ : Representation k S W) (g : G)
     (x : Representation.IndV S.subtype σ) (q : Quotient (QuotientGroup.rightRel S)) :
@@ -302,8 +324,8 @@ theorem _root_.Representation.indVEquivPi_ind_apply [S.FiniteIndex] {W : Type*}
   exact coindSubtypeEquivPi_ρ_apply (Rep.of σ) g _ q
 
 /-- Conjugating induction into its right-coset coordinates gives a weighted permutation of the
-coordinates: the permutation `S.rightCosetPerm g` followed by the action of the coset factor of
-`q.out * g` on the coordinate at `q`. -/
+coordinates: the permutation {lean}`S.rightCosetPerm g` followed by the action of the coset factor
+of {lean}`q.out * g` on the coordinate at {lean}`q`. -/
 theorem _root_.Representation.indVEquivPi_conj_ind_apply [S.FiniteIndex] {W : Type*}
     [AddCommGroup W] [Module k W] (σ : Representation k S W) (g : G)
     (x : Quotient (QuotientGroup.rightRel S) → W) (q : Quotient (QuotientGroup.rightRel S)) :
@@ -348,14 +370,14 @@ theorem _root_.Rep.indVEquivPi_indMap [S.FiniteIndex]
   rw [Rep.indMap_hom]
   exact f.hom.indVEquivPi_ind x q
 
-/-- **Induction from a finite-index subgroup preserves finiteness** of the underlying module. -/
+/-- *Induction from a finite-index subgroup preserves finiteness* of the underlying module. -/
 instance finite_ind [S.FiniteIndex] (A : Rep.{max w u} k S) [Finite A] :
     Finite (Rep.ind S.subtype A) :=
   have : Finite (Quotient (QuotientGroup.rightRel S)) :=
     .of_equiv _ (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
   .of_equiv _ (Representation.indVEquivPi A.ρ).symm.toEquiv
 
-/-- **The cardinality of an induced representation**: induction from a subgroup of finite index
+/-- *The cardinality of an induced representation*: induction from a subgroup of finite index
 raises the cardinality of the underlying module to the power of the index. -/
 theorem natCard_ind [S.FiniteIndex] (A : Rep.{max w u} k S) :
     Nat.card (Rep.ind S.subtype A) = Nat.card A ^ S.index := by
@@ -375,9 +397,9 @@ noncomputable instance finiteDimensional_ind [S.FiniteIndex] (A : Rep.{max w u} 
     [FiniteDimensional k A] : FiniteDimensional k (Rep.ind S.subtype A) :=
   Representation.finite_indV A.ρ
 
-/-- **The dimension of an induced representation**, for a representation `σ` of a finite-index
-subgroup `S` on a module in any universe: it is the index of `S` times the dimension of `σ`. Both
-sides are `0` when `σ` is infinite-dimensional. -/
+/-- *The dimension of an induced representation*, for a representation {lean}`σ` of a finite-index
+subgroup {lean}`S` on a module in any universe: it is the index of {lean}`S` times the dimension of
+{lean}`σ`. Both sides are $`0` when {lean}`σ` is infinite-dimensional. -/
 @[simp]
 theorem _root_.Representation.finrank_indV [S.FiniteIndex] {W : Type*} [AddCommGroup W]
     [Module k W] (σ : Representation k S W) :
@@ -423,7 +445,7 @@ noncomputable def indFDRep {k : Type u} {G : Type v} [Field k] [Group G] {S : Su
     [S.FiniteIndex] (A : FDRep k S) : FDRep k G :=
   (indSmallModel A).object
 
-/-- The small carrier chosen by `indFDRep` is equivariantly linearly equivalent to Mathlib's
+/-- The small carrier chosen by {name}`indFDRep` is equivariantly linearly equivalent to Mathlib's
 possibly universe-large induced representation. -/
 noncomputable def indFDRepForgetEquiv {k : Type u} {G : Type v} [Field k] [Group G]
     {S : Subgroup G} [S.FiniteIndex] (A : FDRep k S) :
@@ -431,8 +453,8 @@ noncomputable def indFDRepForgetEquiv {k : Type u} {G : Type v} [Field k] [Group
       (Rep.ind S.subtype ((forget₂ (FDRep k S) (Rep k S)).obj A)).ρ :=
   (indSmallModel A).equiv
 
-/-- Same-universe categorical wrapper around `indFDRepForgetEquiv`: forgetting
-finite-dimensionality from `indFDRep` recovers Mathlib's induced representation. -/
+/-- Same-universe categorical wrapper around {name}`indFDRepForgetEquiv`: forgetting
+finite-dimensionality from {name}`indFDRep` recovers Mathlib's induced representation. -/
 noncomputable def indFDRepForgetIso {k G : Type u} [Field k] [Group G]
     {S : Subgroup G} [S.FiniteIndex] (A : FDRep k S) :
     (forget₂ (FDRep k G) (Rep k G)).obj (indFDRep A) ≅
@@ -449,7 +471,7 @@ private noncomputable def indFDRepMapUnderlying {k : Type u} {G : Type v} [Field
       ((Rep.indMap S.subtype ((forget₂ (FDRep k S) (Rep k S)).map f)).hom.comp
         (indFDRepForgetEquiv A).toIntertwiningMap))
 
-/-- `indFDRepMapUnderlying` acts pointwise as Mathlib's induced intertwiner conjugated by the
+/-- {name}`indFDRepMapUnderlying` acts pointwise as Mathlib's induced intertwiner conjugated by the
 small-carrier comparison equivalences. -/
 private theorem indFDRepMapUnderlying_hom_apply {k : Type u} {G : Type v} [Field k] [Group G]
     {S : Subgroup G} [S.FiniteIndex] {A B : FDRep k S} (f : A ⟶ B)
@@ -474,8 +496,8 @@ noncomputable def indFDRepMap {k : Type u} {G : Type v} [Field k] [Group G] {S :
     [S.FiniteIndex] {A B : FDRep k S} (f : A ⟶ B) : indFDRep A ⟶ indFDRep B :=
   (forget₂ (FDRep k G) (Rep k G)).preimage (indFDRepMapUnderlying f)
 
-/-- `indFDRepMap` applies Mathlib's induced intertwiner between the two small-carrier comparison
-equivalences. -/
+/-- {name}`indFDRepMap` applies Mathlib's induced intertwiner between the two small-carrier
+comparison equivalences. -/
 @[simp]
 theorem forget₂_map_indFDRepMap_apply {k : Type u} {G : Type v} [Field k] [Group G]
     {S : Subgroup G}
@@ -487,7 +509,7 @@ theorem forget₂_map_indFDRepMap_apply {k : Type u} {G : Type v} [Field k] [Gro
         (indFDRepForgetEquiv A x)) := by
   rw [indFDRepMap, Functor.map_preimage, indFDRepMapUnderlying_hom_apply]
 
-/-- After forgetting finite-dimensionality, `indFDRepMap` is Mathlib's induced intertwiner
+/-- After forgetting finite-dimensionality, {name}`indFDRepMap` is Mathlib's induced intertwiner
 transported across the small-carrier comparison isomorphisms. -/
 theorem forget₂_map_indFDRepMap {k G : Type u} [Field k] [Group G] {S : Subgroup G}
     [S.FiniteIndex] {A B : FDRep k S} (f : A ⟶ B) :
@@ -507,9 +529,9 @@ theorem forget₂_map_indFDRepMap {k G : Type u} [Field k] [Group G] {S : Subgro
   unfold indFDRepForgetIso
   erw [Rep.mkIso_hom_hom_apply, Rep.mkIso_inv_hom_apply]
 
-/-- **Induction of intertwiners from a finite-index subgroup is additive**,
-`indFDRepMap (f + g) = indFDRepMap f + indFDRepMap g`.  This is what makes `indFDRepFunctor` an
-additive functor. -/
+/-- *Induction of intertwiners from a finite-index subgroup is additive*,
+{lean}`indFDRepMap (f + g) = indFDRepMap f + indFDRepMap g`. This is what makes
+{forward}`indFDRepFunctor` an additive functor. -/
 theorem indFDRepMap_add {k : Type u} {G : Type v} [Field k] [Group G] {S : Subgroup G}
     [S.FiniteIndex] {A B : FDRep k S} (f g : A ⟶ B) :
     indFDRepMap (f + g) = indFDRepMap f + indFDRepMap g := by
@@ -562,7 +584,7 @@ theorem indFDRepMap_comp {k : Type u} {G : Type v} [Field k] [Group G] {S : Subg
   simp [hInd, f', g']
 
 /-- Induction from a finite-index subgroup, as a functor on finite-dimensional representations.
-It acts on objects as `indFDRep` and on intertwiners as `indFDRepMap`. -/
+It acts on objects as {name}`indFDRep` and on intertwiners as {name}`indFDRepMap`. -/
 noncomputable def indFDRepFunctor {k : Type u} {G : Type v} [Field k] [Group G]
     {S : Subgroup G}
     [S.FiniteIndex] : FDRep k S ⥤ FDRep k G where
@@ -571,7 +593,7 @@ noncomputable def indFDRepFunctor {k : Type u} {G : Type v} [Field k] [Group G]
   map_id A := indFDRepMap_id A
   map_comp f g := indFDRepMap_comp f g
 
-/-- `indFDRepFunctor` acts on objects by `indFDRep`. -/
+/-- {name}`indFDRepFunctor` acts on objects by {name}`indFDRep`. -/
 @[simp]
 theorem indFDRepFunctor_obj {k : Type u} {G : Type v} [Field k] [Group G]
     {S : Subgroup G} [S.FiniteIndex] (A : FDRep k S) :
@@ -579,7 +601,7 @@ theorem indFDRepFunctor_obj {k : Type u} {G : Type v} [Field k] [Group G]
   -- This theorem exposes the defining object field while the functor itself remains opaque.
   rfl
 
-/-- `indFDRepFunctor` acts on morphisms by `indFDRepMap`. -/
+/-- {name}`indFDRepFunctor` acts on morphisms by {name}`indFDRepMap`. -/
 theorem indFDRepFunctor_map {k : Type u} {G : Type v} [Field k] [Group G]
     {S : Subgroup G} [S.FiniteIndex] {A B : FDRep k S} (f : A ⟶ B) :
     (indFDRepFunctor (k := k) (S := S)).map f =
@@ -589,16 +611,16 @@ theorem indFDRepFunctor_map {k : Type u} {G : Type v} [Field k] [Group G]
   -- They are not a useful simp normal form, so this projection is intentionally not a simp rule.
   rfl
 
-/-- **Induction from a finite-index subgroup carries isomorphic representations to isomorphic
-ones.** -/
+/-- *Induction from a finite-index subgroup carries isomorphic representations to isomorphic
+ones.* -/
 theorem nonempty_iso_indFDRep {k : Type u} {G : Type v} [Field k] [Group G] {S : Subgroup G}
     [S.FiniteIndex] {A B : FDRep k S} (e : A ≅ B) : Nonempty (indFDRep A ≅ indFDRep B) :=
   ⟨(eqToIso (indFDRepFunctor_obj A)).symm ≪≫
     (indFDRepFunctor (k := k) (S := S)).mapIso e ≪≫ eqToIso (indFDRepFunctor_obj B)⟩
 
-/-- **Induction from a finite-index subgroup is an additive functor**, which is what lets it be
+/-- *Induction from a finite-index subgroup is an additive functor*, which is what lets it be
 passed to the split Grothendieck group in
-`TauCeti.RepresentationTheory.RepresentationRing.Induction`. -/
+{module -checked}`TauCeti.RepresentationTheory.RepresentationRing.Induction`. -/
 instance indFDRepFunctor_additive {k : Type u} {G : Type v} [Field k] [Group G] {S : Subgroup G}
     [S.FiniteIndex] : (indFDRepFunctor (k := k) (S := S)).Additive where
   map_add {_ _} f g := indFDRepMap_add f g
@@ -623,7 +645,7 @@ theorem indFDRepMap_injective {k : Type u} {G : Type v} [Field k] [Group G] {S :
     Representation.IntertwiningMap.toLinearMap_apply] using hx
 
 /-- Induction from a finite-index subgroup is a faithful functor on finite-dimensional
-representations, the functorial form of `indFDRepMap_injective`. -/
+representations, the functorial form of {name}`indFDRepMap_injective`. -/
 instance indFDRepFunctor_faithful {k : Type u} {G : Type v} [Field k] [Group G] {S : Subgroup G}
     [S.FiniteIndex] : (indFDRepFunctor (k := k) (S := S)).Faithful where
   map_injective h := indFDRepMap_injective h
@@ -664,8 +686,8 @@ open CategoryTheory
 
 universe u v
 
-/-- Under the forgetful functor to `Rep k G`, `indFDRepFunctor` is naturally isomorphic to
-Mathlib's induction functor, componentwise by `indFDRepForgetIso`. -/
+/-- Under the forgetful functor to {lean}`Rep k G`, {name}`indFDRepFunctor` is naturally isomorphic
+to Mathlib's induction functor, componentwise by {name}`indFDRepForgetIso`. -/
 noncomputable def indFDRepForgetNatIso {k G : Type u} [Field k] [Group G] {S : Subgroup G}
     [S.FiniteIndex] :
     indFDRepFunctor (k := k) (S := S) ⋙ forget₂ (FDRep k G) (Rep k G) ≅

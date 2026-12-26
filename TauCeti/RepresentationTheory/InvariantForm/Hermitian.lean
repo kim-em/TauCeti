@@ -7,70 +7,77 @@ module
 
 public import TauCeti.LinearAlgebra.SesquilinearForm.Complex
 public import TauCeti.RepresentationTheory.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant sesquilinear forms on a representation
 
-A sesquilinear form `H : V →ₗ⋆[R] V →ₗ[R] R` on the space of a representation `ρ` is **invariant**
-when every `ρ g` preserves it, `H (ρ g x) (ρ g y) = H x y`.  This is the Hermitian companion of the
-bilinear `TauCeti.Representation.IsInvariantForm`, and the two together are what produce a real
-structure on a complex representation with Frobenius-Schur indicator `1`.
+A sesquilinear form $`H`, conjugate-linear in its first argument and $`R`-linear in its second, from
+$`V` to $`R`, on the space of a representation $`\rho` is *invariant* when every $`\rho g` preserves
+it, $`H(\rho(g)(x), \rho(g)(y)) = H(x, y)`. This is the Hermitian companion of the bilinear
+{name}`TauCeti.Representation.IsInvariantForm`, and the two together are what produce a real
+structure on a complex representation with Frobenius-Schur indicator $`1`.
 
-The vocabulary and the construction that produces invariant forms use only the star-semiring
-algebra of the scalars, and are stated for a module over an arbitrary commutative star semiring:
-the invariant forms are a submodule of all sesquilinear forms, and summing an arbitrary form over
-the group makes it invariant, exactly as
-`TauCeti/RepresentationTheory/InvariantForm/SumOfConjugates.lean` does for a bilinear form.
+The vocabulary and the construction that produces invariant forms use only the star-semiring algebra
+of the scalars, and are stated for a module over an arbitrary commutative star semiring: the
+invariant forms are a submodule of all sesquilinear forms, and summing an arbitrary form over the
+group makes it invariant, exactly as
+{module -checked}`TauCeti.RepresentationTheory.InvariantForm.SumOfConjugates` does for a bilinear
+form.
 
-Positivity is what asks for more, and the second half of the file is over `ℂ`.  There a positive
-invariant form has to be Hermitian rather than bilinear: a `ℂ`-bilinear form satisfies
-`B (I • x) (I • x) = -B x x`, so it is never positive on the diagonal unless it vanishes there.
-The sum of the coordinate Hermitian forms over the conjugates is **positive definite**, because each
-summand is nonnegative and a sum of nonnegative complex numbers vanishes only when every summand
-does -- the Hermitian counterpart of the positive definiteness of a conjugate sum over an ordered
-field, `Representation.posDef_toQuadraticMap_sumOfConjugatesForm`.  So the construction gives an
-invariant inner product outright.
+Positivity is what asks for more, and the second half of the file is over $`\mathbb{C}`. There a
+positive invariant form has to be Hermitian rather than bilinear: a $`\mathbb{C}`-bilinear form
+satisfies $`B (I \cdot x) (I \cdot x) = -B x x`, so it is never positive on the diagonal unless it
+vanishes there. The sum of the coordinate Hermitian forms over the conjugates is *positive
+definite*, because each summand is nonnegative and a sum of nonnegative complex numbers vanishes
+only when every summand does -- the Hermitian counterpart of the positive definiteness of a
+conjugate sum over an ordered field,
+{name (scope := "TauCeti.RepresentationTheory.InvariantForm.SumOfConjugates")}`TauCeti.Representation.posDef_toQuadraticMap_sumOfConjugatesForm`.
+So the construction gives an invariant inner product outright.
 
-Positive semidefiniteness is Mathlib's `LinearMap.IsPosSemidef` for the complex order (activate it
-with `open scoped ComplexOrder`), which packages Hermitian symmetry `conj (H x y) = H y x`
-(`LinearMap.IsSymm` for the conjugation `starRingEnd ℂ`) together with `0 ≤ H x x`.  Definiteness
-is carried separately as `H x x ≠ 0` off the origin, which is the form the Schur-lemma argument
-downstream consumes.
+Positive semidefiniteness is Mathlib's {name}`LinearMap.IsPosSemidef` for the complex order
+(activate it with {syntax command}`open scoped ComplexOrder`), which packages Hermitian symmetry
+$`\operatorname{conj}(H(x, y)) = H(y, x)` ({name}`LinearMap.IsSymm` for the conjugation
+{lean}`starRingEnd ℂ`) together with $`0 \le H x x`. Definiteness is carried separately as
+$`H x x \ne 0` off the origin, which is the form the Schur-lemma argument downstream consumes.
 
-The positivity half is stated over `ℂ` rather than over an `RCLike` field.  The order that
-`LinearMap.IsPosSemidef` needs is the one `Complex.partialOrder` supplies in the `ComplexOrder`
-scope, and `RCLike` supplies a second, lower-priority partial order in the same scope; stating the
-positivity results over `RCLike` would fix the wrong one of the two for the `ℂ`-only consumer,
-`TauCeti/RepresentationTheory/InvariantForm/StructureMap.lean`.
+The positivity half is stated over $`\mathbb{C}` rather than over an {name}`RCLike` field. The order
+that {name}`LinearMap.IsPosSemidef` needs is the one {name}`Complex.partialOrder` supplies in the
+complex-order scope, and {name}`RCLike` supplies a second, lower-priority partial order in the same
+scope; stating the positivity results over {name}`RCLike` would fix the wrong one of the two for the
+$`\mathbb{C}`-only consumer,
+{module -checked}`TauCeti.RepresentationTheory.InvariantForm.StructureMap`.
 
 ## Main definitions
 
-* `Representation.IsInvariantSesqForm`: a sesquilinear form invariant for a representation, with
-  its unfolding `Representation.isInvariantSesqForm_iff` and the accessor
-  `Representation.IsInvariantSesqForm.apply`.
-* `Representation.invariantSesqForms`: the invariant sesquilinear forms, as a submodule of all
-  sesquilinear forms on `V`.
-* `Representation.sumOfConjugatesSesqForm`: the sum of a sesquilinear form over the conjugates of a
-  representation of a finite monoid.
+* {forward}`Representation.IsInvariantSesqForm`: a sesquilinear form invariant for a representation,
+  with its unfolding {forward}`Representation.isInvariantSesqForm_iff` and the accessor
+  {forward}`Representation.IsInvariantSesqForm.apply`.
+* {forward}`Representation.invariantSesqForms`: the invariant sesquilinear forms, as a submodule of
+  all sesquilinear forms on $`V`.
+* {forward}`Representation.sumOfConjugatesSesqForm`: the sum of a sesquilinear form over the
+  conjugates of a representation of a finite monoid.
 
 ## Main results
 
-* `Representation.isInvariantSesqForm_sumOfConjugatesSesqForm`: that sum is invariant.
-* `Representation.isPosSemidef_sumOfConjugatesSesqForm`: that sum is positive semidefinite if the
-  form is.
-* `Representation.isInvariantSesqForm_iff_of_closure_eq_top`: invariance may be tested on a
+* {forward}`Representation.isInvariantSesqForm_sumOfConjugatesSesqForm`: that sum is invariant.
+* {forward}`Representation.isPosSemidef_sumOfConjugatesSesqForm`: that sum is positive semidefinite
+  if the form is.
+* {forward}`Representation.isInvariantSesqForm_iff_of_closure_eq_top`: invariance may be tested on a
   generating set of the group.
-* `Representation.exists_isInvariantSesqForm_isPosSemidef_apply_self_ne_zero`: **a
+* {forward}`Representation.exists_isInvariantSesqForm_isPosSemidef_apply_self_ne_zero`: *a
   complex representation of a finite group carries a positive definite invariant Hermitian
-  form.**  This is the unitarian trick for a finite group, with the undivided sum in
+  form.*  This is the unitarian trick for a finite group, with the undivided sum in
   place of the average.
-* `Representation.IsInvariantSesqForm.surjective_of_apply_self_ne_zero`: **a definite invariant
-  sesquilinear form on a finite-dimensional space makes every action map surjective**, so a
+* {forward}`Representation.IsInvariantSesqForm.surjective_of_apply_self_ne_zero`: *a definite
+  invariant sesquilinear form on a finite-dimensional space makes every action map surjective*, so a
   representation carrying one needs no group inverses.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2.
 -/
 
 public section
@@ -89,28 +96,29 @@ section Monoid
 
 variable {R G V : Type*} [CommSemiring R] [StarRing R] [Monoid G] [AddCommMonoid V] [Module R V]
 
-/-- A sesquilinear form `H` is **invariant** for a representation `ρ` when every `ρ g` preserves
-it: `H (ρ g x) (ρ g y) = H x y`.  This is the Hermitian companion of
-`TauCeti.Representation.IsInvariantForm`, stated pointwise because a sesquilinear form is out of
-reach of `LinearMap.compl₁₂`, which asks for a form linear in its first argument. -/
+/-- A sesquilinear form {lean}`H` is *invariant* for a representation {lean}`ρ` when every $`\rho g`
+preserves it: $`H(\rho(g)(x), \rho(g)(y)) = H(x, y)`. This is the Hermitian companion of
+{name}`TauCeti.Representation.IsInvariantForm`, stated pointwise because a sesquilinear form is out
+of reach of {name}`LinearMap.compl₁₂`, which asks for a form linear in its first argument. -/
 def IsInvariantSesqForm (ρ : Representation R G V) (H : V →ₗ⋆[R] V →ₗ[R] R) : Prop :=
   ∀ (g : G) (x y : V), H (ρ g x) (ρ g y) = H x y
 
 variable {ρ : Representation R G V} {H K : V →ₗ⋆[R] V →ₗ[R] R}
 
-/-- A sesquilinear form is invariant for `ρ` exactly when it satisfies the pointwise equation
-`H (ρ g x) (ρ g y) = H x y`. -/
+/-- A sesquilinear form is invariant for {lean}`ρ` exactly when it satisfies the pointwise equation
+$`H(\rho(g)(x), \rho(g)(y)) = H(x, y)`. -/
 theorem isInvariantSesqForm_iff :
     IsInvariantSesqForm ρ H ↔ ∀ (g : G) (x y : V), H (ρ g x) (ρ g y) = H x y := (Iff.rfl)
 
-/-- An invariant sesquilinear form takes the same value on `ρ g x` and `ρ g y` as it does on `x`
-and `y`. -/
+/-- An invariant sesquilinear form takes the same value on {lean}`ρ g x` and {lean}`ρ g y` as it
+does on {lean}`x` and {lean}`y`. -/
 @[grind =]
 theorem IsInvariantSesqForm.apply (hH : IsInvariantSesqForm ρ H) (g : G) (x y : V) :
     H (ρ g x) (ρ g y) = H x y :=
   isInvariantSesqForm_iff.mp hH g x y
 
-/-- The invariant sesquilinear forms of `ρ`, as a submodule of all sesquilinear forms on `V`. -/
+/-- The invariant sesquilinear forms of {lean}`ρ`, as a submodule of all sesquilinear forms on
+{lean}`V`. -/
 def invariantSesqForms (ρ : Representation R G V) : Submodule R (V →ₗ⋆[R] V →ₗ[R] R) where
   carrier := {H | IsInvariantSesqForm ρ H}
   add_mem' hH hK g x y := by
@@ -120,7 +128,7 @@ def invariantSesqForms (ρ : Representation R G V) : Submodule R (V →ₗ⋆[R]
   smul_mem' c _ hH g x y := by
     simp only [LinearMap.smul_apply, IsInvariantSesqForm.apply hH g x y]
 
-/-- Membership in `Representation.invariantSesqForms` is invariance. -/
+/-- Membership in {name}`Representation.invariantSesqForms` is invariance. -/
 @[simp]
 theorem mem_invariantSesqForms : H ∈ invariantSesqForms ρ ↔ IsInvariantSesqForm ρ H := Iff.rfl
 
@@ -147,10 +155,11 @@ theorem IsInvariantSesqForm.comp {G' : Type*} [Monoid G'] (hH : IsInvariantSesqF
 
 variable [Fintype G]
 
-/-- The **sum of a sesquilinear form over the conjugates** of a representation of a finite monoid,
-`∑ g, H (ρ g ·) (ρ g ·)`.  No division by the order of the monoid is performed, exactly as in
-`TauCeti.Representation.sumOfConjugatesForm` for a bilinear form; when `G` is a group the plain sum
-is already invariant. -/
+/-- The *sum of a sesquilinear form over the conjugates* of a representation of a finite monoid,
+{lean}`fun x y => ∑ g, H (ρ g x) (ρ g y)`. No division by the order of the monoid is performed,
+exactly as in
+{name (scope := "TauCeti.RepresentationTheory.InvariantForm.SumOfConjugates")}`TauCeti.Representation.sumOfConjugatesForm`
+for a bilinear form; when {lean}`G` is a group the plain sum is already invariant. -/
 def sumOfConjugatesSesqForm (ρ : Representation R G V) (H : V →ₗ⋆[R] V →ₗ[R] R) :
     V →ₗ⋆[R] V →ₗ[R] R :=
   ∑ g : G, (H.comp (ρ g)).compl₂ (ρ g)
@@ -173,9 +182,9 @@ section GeneratingSet
 variable {R G V : Type*} [CommSemiring R] [StarRing R] [Group G] [AddCommMonoid V] [Module R V]
   {ρ : Representation R G V} {H : V →ₗ⋆[R] V →ₗ[R] R}
 
-/-- **Invariance of a sesquilinear form may be tested on a generating set**: if `s` generates `G`,
-the form `H` is invariant exactly when every `ρ g` with `g ∈ s` preserves it. Positivity of `H`
-plays no role. -/
+/-- *Invariance of a sesquilinear form may be tested on a generating set*: if {lean}`s` generates
+{lean}`G`, the form {lean}`H` is invariant exactly when every $`\rho g` with $`g \in s` preserves
+it. Positivity of {lean}`H` plays no role. -/
 theorem isInvariantSesqForm_iff_of_closure_eq_top {s : Set G} (hs : Subgroup.closure s = ⊤) :
     IsInvariantSesqForm ρ H ↔ ∀ g ∈ s, ∀ x y, H (ρ g x) (ρ g y) = H x y :=
   isInvariantSesqForm_iff.trans
@@ -190,11 +199,12 @@ section Surjective
 variable {R G V : Type*} [Field R] [StarRing R] [Monoid G] [AddCommGroup V] [Module R V]
   [FiniteDimensional R V] {ρ : Representation R G V} {H : V →ₗ⋆[R] V →ₗ[R] R}
 
-/-- **A definite invariant sesquilinear form makes the action surjective.**  Invariance carries the
-self-pairing of `ρ g x` back to that of `x`, so definiteness makes `ρ g` injective, and on a
-finite-dimensional space an injective endomorphism is surjective.  A representation carrying such a
-form therefore needs no group inverses: an argument that would use `ρ g⁻¹` to move a vector into
-the image of `ρ g` can use this instead, and so applies to a representation of a mere monoid. -/
+/-- *A definite invariant sesquilinear form makes the action surjective.* Invariance carries the
+self-pairing of $`\rho g x` back to that of $`x`, so definiteness makes {lean}`ρ g` injective, and
+on a finite-dimensional space an injective endomorphism is surjective. A representation carrying
+such a form therefore needs no group inverses: an argument that would use $`\rho g^{-1}` to move a
+vector into the image of {lean}`ρ g` can use this instead, and so applies to a representation of a
+mere monoid. -/
 theorem IsInvariantSesqForm.surjective_of_apply_self_ne_zero (hH : IsInvariantSesqForm ρ H)
     (hdef : ∀ x : V, x ≠ 0 → H x x ≠ 0) (g : G) : Function.Surjective (ρ g) := by
   refine LinearMap.injective_iff_surjective.mp ?_
@@ -216,8 +226,8 @@ variable {R G V : Type*} [CommSemiring R] [StarRing R] [Group G] [Fintype G] [Ad
   [Module R V]
 
 /-- The sum of a sesquilinear form over the conjugates of a representation of a finite group is
-invariant: translating the summation index by `h` moves the sum for `ρ h x` and `ρ h y` back to the
-sum for `x` and `y`. -/
+invariant: translating the summation index by $`h` moves the sum for $`\rho h x` and $`\rho h y`
+back to the sum for {lean}`x` and {lean}`y`. -/
 @[simp]
 theorem isInvariantSesqForm_sumOfConjugatesSesqForm (ρ : Representation R G V)
     (H : V →ₗ⋆[R] V →ₗ[R] R) : IsInvariantSesqForm ρ (sumOfConjugatesSesqForm ρ H) := by
@@ -249,7 +259,7 @@ theorem isPosSemidef_sumOfConjugatesSesqForm (hH : H.IsPosSemidef) :
   isNonneg := isNonneg_sumOfConjugatesSesqForm hH.isNonneg
 
 /-- A vector with vanishing self-pairing for the conjugate sum of a nonnegative form already has
-vanishing self-pairing for the form itself: the summand at `g = 1` is one of the nonnegative
+vanishing self-pairing for the form itself: the summand at $`g = 1` is one of the nonnegative
 summands of a vanishing sum. -/
 theorem apply_self_eq_zero_of_sumOfConjugatesSesqForm_apply_self_eq_zero (hH : H.IsNonneg) {x : V}
     (hx : sumOfConjugatesSesqForm ρ H x x = 0) : H x x = 0 := by
@@ -266,15 +276,16 @@ section Existence
 
 variable {G V : Type*} [Group G] [Finite G] [AddCommGroup V] [Module ℂ V]
 
-/-- **A complex representation of a finite group carries a positive definite invariant Hermitian
-form**: some `ρ`-invariant sesquilinear form on `V` is positive semidefinite and nonzero at every
-nonzero vector.  The space `V` need not be finite-dimensional.
+/-- *A complex representation of a finite group carries a positive definite invariant Hermitian
+form*: some {lean}`ρ`-invariant sesquilinear form on {lean}`V` is positive semidefinite and nonzero
+at every nonzero vector. The space {lean}`V` need not be finite-dimensional.
 
 This is the unitarian trick for a finite group, with the undivided sum over the group in place of
-the average, so no invertibility of the group order is needed.  Its bilinear counterpart over an
-ordered field is `Representation.exists_isInvariantForm_isSymm_ne_zero`; over `ℂ` the form has to be
-Hermitian, since a `ℂ`-bilinear form satisfies `B (I • x) (I • x) = -B x x` and so cannot be
-positive on the diagonal. -/
+the average, so no invertibility of the group order is needed. Its bilinear counterpart over an
+ordered field is
+{name (scope := "TauCeti.RepresentationTheory.InvariantForm.SumOfConjugates")}`TauCeti.Representation.exists_isInvariantForm_isSymm_ne_zero`;
+over $`\mathbb{C}` the form has to be Hermitian, since a $`\mathbb{C}`-bilinear form satisfies
+$`B (I \cdot x) (I \cdot x) = -B x x` and so cannot be positive on the diagonal. -/
 theorem exists_isInvariantSesqForm_isPosSemidef_apply_self_ne_zero (ρ : Representation ℂ G V) :
     ∃ H : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ,
       IsInvariantSesqForm ρ H ∧ H.IsPosSemidef ∧ ∀ x : V, x ≠ 0 → H x x ≠ 0 := by

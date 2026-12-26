@@ -8,16 +8,18 @@ module
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+set_option doc.verso true
+
 /-!
 # Independence of Clifford multiplicity modules from the section
 
 Changing a normalized section of the canonical Clifford extension changes its
 multiplicity algebra by the opposite inverse gauge isomorphism. Restricting scalars
 along this isomorphism identifies the two multiplicity modules by the identity on
-`Hom_N(A,W)`, naturally in the inertia representation `W`.
+$`\operatorname{Hom}_N(A,W)`, naturally in the inertia representation $`W`.
 
 The inverse in the gauge coefficient is essential: kernel units act on multiplicities
-by inverse precomposition. The comparison retains the full commutant `End A` and
+by inverse precomposition. The comparison retains the full commutant $`\operatorname{End} A` and
 requires neither scalar Schur nor semisimplicity, simplicity, or a finite quotient.
 
 The construction uses the existing Clifford multiplicity action and the gauge
@@ -25,7 +27,7 @@ isomorphism of noncommutative crossed products.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -42,8 +44,8 @@ variable {k : Type u} {G : Type v} [Field k] [Group G]
 variable (s t : (groupExtension A).Section) (hs : s 1 = 1) (ht : t 1 = 1)
 
 /-- The multiplicity algebras of two normalized Clifford sections are isomorphic.
-The comparison from the `t`-algebra to the `s`-algebra fixes coefficients and sends
-`[q]` to `op (sectionDiff t s q)⁻¹ [q]`. -/
+The comparison from the {lean}`t`-algebra to the {lean}`s`-algebra fixes coefficients and sends
+$`[q]` to $`\operatorname{op}(\operatorname{sectionDiff}(t, s, q)^{-1})\,[q]`. -/
 noncomputable def cliffordMultiplicityAlgebraEquiv :
     CrossedSystem.Algebra (cliffordCrossedSystem A t ht).opInv ≃ₐ[k]
       CrossedSystem.Algebra (cliffordCrossedSystem A s hs).opInv :=

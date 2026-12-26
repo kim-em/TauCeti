@@ -10,21 +10,27 @@ public import TauCeti.RepresentationTheory.KLR.UniversalCoefficients.Filtered
 public import TauCeti.RepresentationTheory.KLR.Filtered
 
 import all TauCeti.RepresentationTheory.KLR.Filtered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal filtered quiver Hecke parameter family
 
-The family `Parameters.universalFiltered` has independent leading units and exactly the lower
-coefficients permitted by the filtered weight bound. Its specialization maps identify ring
-homomorphisms from `FilteredCoefficients A` with filtered parameter families over any commutative
-ring. The quadratic and braid polynomials specialize along these maps, providing the coefficient
-change needed to pass projectivity of universal cyclotomic quotients to arbitrary filtered families.
+The family
+{forward (full := TauCeti.KLR.Parameters.universalFiltered)}`Parameters.universalFiltered` has
+independent leading units and exactly the lower coefficients permitted by the filtered weight bound.
+Its specialization maps identify ring homomorphisms from
+{forward_lean (ns := TauCeti.KLR.Parameters)}`FilteredCoefficients A` with filtered parameter
+families over any commutative ring. The quadratic and braid polynomials specialize along these maps,
+providing the coefficient change needed to pass projectivity of universal cyclotomic quotients to
+arbitrary filtered families.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §3.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.3.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.3.3.
 -/
 
 public section

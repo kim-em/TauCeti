@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Polynomial
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Integral
 import TauCeti.Algebra.Polynomial.Center
 
+set_option doc.verso true
+
 /-!
 # A monic annihilator for the cyclotomic induction presentation
 

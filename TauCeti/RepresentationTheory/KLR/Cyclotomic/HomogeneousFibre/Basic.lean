@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.BaseChange
 public import TauCeti.RepresentationTheory.KLR.Parameters.Universal.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # The homogeneous fiber of the universal cyclotomic algebra
 
 Reducing the universal filtered cyclotomic algebra modulo the action of the strictly
 lower-weight parameters gives the universal homogeneous cyclotomic algebra. The comparison
 requires no flatness or projectivity: it specializes
-`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.quotientKerEquiv`, which reduces a cyclotomic
+{name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.quotientKerEquiv`, which reduces a cyclotomic
 quotient along any surjective coefficient map, to the projection onto homogeneous coefficients.
 In particular the kernel of reduction is exactly the positive coefficient ideal times the
 algebra, rather than merely containing that submodule.

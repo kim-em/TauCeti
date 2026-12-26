@@ -10,88 +10,101 @@ public import TauCeti.RepresentationTheory.LSPath.Basic
 public import TauCeti.RepresentationTheory.LSPath.Central.Shift
 public import TauCeti.RepresentationTheory.LSPath.ConvexHull
 import TauCeti.Algebra.GroupWithZero.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinguished presentations of paths with velocities in a Weyl orbit
 
-A Lakshmibai–Seshadri path of shape `λ` is traversed, on `[0, 1]`, along each of its segments at
-a constant velocity lying in the Weyl orbit `W λ`, with different velocities on adjacent segments.
-This file shows that such a parametrization is unique, and uses it to make the central shift
-`π(t) ↦ π(t) + t χ` well defined on the paths that have one.
+A Lakshmibai–Seshadri path of shape $`\lambda` is traversed, on $`[0, 1]`, along each of its
+segments at a constant velocity lying in the Weyl orbit $`W \lambda`, with different velocities on
+adjacent segments. This file shows that such a parametrization is unique, and uses it to make the
+central shift $`\pi(t) \mapsto \pi(t) + t \chi` well defined on the paths that have one.
 
-For a set `S ⊆ V`, a timed presentation `p` is *distinguished* for `S`
-(`TauCeti.PLPath.IsDistinguished S p`) if it has duration `1`, the velocity `d⁻¹ • v` of each of
-its segments `(d, v)` lies in `S`, and adjacent segments have different velocities. Suppose that no
-two distinct points of `S` lie in the same ray. If `0 ∉ S`, each segment of a distinguished
-presentation is a positive multiple of a unique point of `S`, so the presentation is reduced and
-both its segments and its durations can be read off the path. If `0 ∈ S`, then `S = {0}` and the
-only distinguished presentation is the constant path `[(1, 0)]` of duration `1`. In both cases a
-path has at most one distinguished presentation (`TauCeti.PLPath.IsDistinguished.unique`). When
-the Weyl group is finite, distinct points of a Weyl orbit never lie in the same ray, so this
-applies to `S = W λ` for every weight `λ`, including `λ = 0`
-(`RootPairing.pairwise_not_sameRay_orbit_weylGroup`, in
-`TauCeti/LinearAlgebra/RootSystem/Weyl/Orbit/Ray.lean`).
+For a set $`S \subseteq V`, a timed presentation $`p` is _distinguished_ for $`S`
+({forward}`TauCeti.PLPath.IsDistinguished` applied to $`S` and $`p`) if it has duration $`1`, the
+velocity $`d^{-1} \cdot v` of each of its segments $`(d, v)` lies in $`S`, and adjacent segments
+have different velocities. Suppose that no two distinct points of $`S` lie in the same ray. If
+$`0 \notin S`, each segment of a distinguished presentation is a positive multiple of a unique point
+of $`S`, so the presentation is reduced and both its segments and its durations can be read off the
+path. If $`0 \in S`, then $`S = \{0\}` and the only distinguished presentation is the constant path
+$`[(1, 0)]` of duration $`1`. In both cases a path has at most one distinguished presentation
+({forward}`TauCeti.PLPath.IsDistinguished.unique`). When the Weyl group is finite, distinct points
+of a Weyl orbit never lie in the same ray, so this applies to $`S = W \lambda` for every weight
+$`\lambda`, including $`\lambda = 0`
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Ray")}`RootPairing.pairwise_not_sameRay_orbit_weylGroup`,
+in {module -checked}`TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Ray`).
 
-A presentation becomes distinguished by normalizing it as a segment list in `𝕜 × V`: two segments
-of positive duration lie in the same ray exactly when they have the same velocity, so
-`TauCeti.PLPath.normalize` drops the stationary segments and merges exactly the adjacent segments
-of equal velocity (`TauCeti.PLPath.isDistinguished_normalize`). Reversing a distinguished
-presentation for `S` gives a distinguished presentation for `-S` of the reversed path.
+A presentation becomes distinguished by normalizing it as a segment list in $`\mathbb{k} \times V`:
+two segments of positive duration lie in the same ray exactly when they have the same velocity, so
+{name}`TauCeti.PLPath.normalize` drops the stationary segments and merges exactly the adjacent
+segments of equal velocity ({forward}`TauCeti.PLPath.isDistinguished_normalize`). Reversing a
+distinguished presentation for $`S` gives a distinguished presentation for $`-S` of the reversed
+path.
 
-Adding the linear path `t ↦ t χ` to a timed presentation (`TauCeti.PLPath.shiftTimed`) is not
-well defined on reparametrization classes (`TauCeti.PLPath.not_exists_shiftTimed_on_paths`).
-Applied to the distinguished presentation it is: `TauCeti.PLPath.shiftDistinguished S χ π` shifts
-the distinguished presentation of `π` for `S`. It sends velocities `u ∈ S` to `u + χ`; for a weight
-`χ` fixed by the Weyl group, `w λ + χ = w (λ + χ)`, so it carries paths with velocities in `W λ` to
-paths with velocities in `W (λ + χ)` (`RootPairing.mapsTo_add_orbit_weylGroup`). Shifts compose
-additively, shifting by `-χ` undoes shifting by `χ`, and a linear form annihilating `χ` sees the
-same minimum height.
+Adding the linear path $`t \mapsto t \chi` to a timed presentation
+({name}`TauCeti.PLPath.shiftTimed`) is not well defined on reparametrization classes
+({name}`TauCeti.PLPath.not_exists_shiftTimed_on_paths`). Applied to the distinguished presentation
+it is: {forward}`TauCeti.PLPath.shiftDistinguished` applied to $`S`, $`\chi` and $`\pi` shifts
+the distinguished presentation of $`\pi` for $`S`. It sends velocities $`u \in S` to
+$`u + \chi`; for a weight $`\chi` fixed by the Weyl group,
+$`w \lambda + \chi = w (\lambda + \chi)`, so it carries paths with velocities in $`W \lambda` to
+paths with velocities in $`W (\lambda + \chi)`
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Ray")}`RootPairing.mapsTo_add_orbit_weylGroup`).
+Shifts compose additively, shifting by $`-\chi` undoes shifting by $`\chi`, and a linear form
+annihilating $`\chi` sees the same minimum height.
 
 ## Main definitions
 
-* `TauCeti.PLPath.IsDistinguished S p`: `p` is a duration-one timed presentation with velocities
-  in `S`, changing velocity at each break.
-* `TauCeti.PLPath.HasDistinguished S π`: the path `π` has a distinguished presentation for `S`.
-* `TauCeti.PLPath.distinguished S π`: the distinguished presentation of `π`, if it has one.
-* `TauCeti.PLPath.shiftDistinguished S χ π`: the path obtained by adding `t ↦ t χ` to the
-  distinguished presentation of `π`, or the constant path if `π` has none.
+* {forward}`TauCeti.PLPath.IsDistinguished` applied to $`S` and $`p`: $`p` is a duration-one timed
+  presentation with velocities in $`S`, changing velocity at each break.
+* {forward}`TauCeti.PLPath.HasDistinguished` applied to $`S` and $`\pi`: the path $`\pi` has a
+  distinguished presentation for $`S`.
+* {forward}`TauCeti.PLPath.distinguished` applied to $`S` and $`\pi`: the distinguished
+  presentation of $`\pi`, if it has one.
+* {forward}`TauCeti.PLPath.shiftDistinguished` applied to $`S`, $`\chi` and $`\pi`: the path
+  obtained by adding $`t \mapsto t \chi` to the distinguished presentation of $`\pi`, or the
+  constant path if $`\pi` has none.
 
 ## Main results
 
-* `TauCeti.PLPath.IsDistinguished.isReduced`: if `0 ∉ S`, the segments of a distinguished
-  presentation are already reduced.
-* `TauCeti.PLPath.IsDistinguished.unique`: **a path has at most one distinguished presentation.**
-* `TauCeti.PLPath.IsDistinguished.eq_singleton_of_zero_mem`,
-  `TauCeti.PLPath.HasDistinguished.eq_straight_zero`: if `0 ∈ S`, the only distinguished
-  presentation is `[(1, 0)]`, and a path with one is the constant path.
-* `TauCeti.LSPath.isDistinguished_timed`: for dominant `λ` and a realization `f` injective on
-  the Weyl orbit `W λ`, the presentation of an LS path by its directions and breaks is
-  distinguished for the realized orbit.
-* `TauCeti.LSPath.hasDistinguished_toPLPath`: for any shape `λ` and realization `f`, a realized
-  LS path has a distinguished presentation for the realized orbit.
-* `TauCeti.PLPath.distinguished_ofSegments`: the distinguished presentation of the path presented
-  by a distinguished `p` is `p`.
-* `TauCeti.PLPath.isDistinguished_normalize`, `TauCeti.PLPath.hasDistinguished_ofSegments`:
-  normalizing a duration-one presentation whose nonstationary segments have positive duration and
-  velocity in `S` merges adjacent segments of equal velocity and gives a distinguished
-  presentation for `S`.
-* `TauCeti.PLPath.HasDistinguished.reverse`: the reverse of a path with a distinguished
-  presentation for `S` has one for `-S`.
-* `TauCeti.PLPath.shiftDistinguished_ofSegments`: the central shift may be computed on any
+* {forward}`TauCeti.PLPath.IsDistinguished.isReduced`: if $`0 \notin S`, the segments of a
+  distinguished presentation are already reduced.
+* {forward}`TauCeti.PLPath.IsDistinguished.unique`: *a path has at most one distinguished
+  presentation.*
+* {forward}`TauCeti.PLPath.IsDistinguished.eq_singleton_of_zero_mem`,
+  {forward}`TauCeti.PLPath.HasDistinguished.eq_straight_zero`: if $`0 \in S`, the only distinguished
+  presentation is $`[(1, 0)]`, and a path with one is the constant path.
+* {forward}`TauCeti.LSPath.isDistinguished_timed`: for dominant $`\lambda` and a realization $`f`
+  injective on the Weyl orbit $`W \lambda`, the presentation of an LS path by its directions and
+  breaks is distinguished for the realized orbit.
+* {forward}`TauCeti.LSPath.hasDistinguished_toPLPath`: for any shape $`\lambda` and realization
+  $`f`, a realized LS path has a distinguished presentation for the realized orbit.
+* {forward}`TauCeti.PLPath.distinguished_ofSegments`: the distinguished presentation of the path
+  presented by a distinguished $`p` is $`p`.
+* {forward}`TauCeti.PLPath.isDistinguished_normalize`,
+  {forward}`TauCeti.PLPath.hasDistinguished_ofSegments`: normalizing a duration-one presentation
+  whose nonstationary segments have positive duration and velocity in $`S` merges adjacent segments
+  of equal velocity and gives a distinguished presentation for $`S`.
+* {forward}`TauCeti.PLPath.HasDistinguished.reverse`: the reverse of a path with a distinguished
+  presentation for $`S` has one for $`-S`.
+* {forward}`TauCeti.PLPath.shiftDistinguished_ofSegments`: the central shift may be computed on any
   distinguished presentation.
-* `TauCeti.PLPath.shiftDistinguished_shiftDistinguished`,
-  `TauCeti.PLPath.shiftDistinguished_neg_shiftDistinguished`: shifts compose additively and are
-  inverted by the opposite shift.
-* `TauCeti.PLPath.shiftDistinguished_straight`: the central shift of the straight path along `u`
-  is the straight path along `u + χ`.
-* `TauCeti.PLPath.endpoint_shiftDistinguished`, `TauCeti.PLPath.minHeight_shiftDistinguished`:
-  the endpoint moves by `χ`, and the minimum height for a form annihilating `χ` is unchanged.
+* {forward}`TauCeti.PLPath.shiftDistinguished_shiftDistinguished`,
+  {forward}`TauCeti.PLPath.shiftDistinguished_neg_shiftDistinguished`: shifts compose additively and
+  are inverted by the opposite shift.
+* {forward}`TauCeti.PLPath.shiftDistinguished_straight`: the central shift of the straight path
+  along $`u` is the straight path along $`u + \chi`.
+* {forward}`TauCeti.PLPath.endpoint_shiftDistinguished`,
+  {forward}`TauCeti.PLPath.minHeight_shiftDistinguished`: the endpoint moves by $`\chi`, and the
+  minimum height for a form annihilating $`\chi` is unchanged.
 
 ## References
 
-* P. Littelmann, *A Littlewood-Richardson rule for symmetrizable Kac-Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood-Richardson rule for symmetrizable Kac-Moody algebras_, Invent.
   Math. 116 (1994), §4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §4.
 -/
 
@@ -105,18 +118,18 @@ variable {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
 /-! ### Distinguished presentations -/
 
 variable (S p) in
-/-- A timed presentation `p` is *distinguished* for a set `S` of velocities if it has duration
-`1`, runs along each of its segments `(d, v)` at a constant velocity `d⁻¹ • v` lying in `S`, and
-changes velocity at each break. For `S = W λ` with `λ` dominant, the parametrization of a
-Lakshmibai–Seshadri path of shape `λ` by its directions and breaks is distinguished
-(`TauCeti.LSPath.isDistinguished_timed`). The converse fails, because no LS chain condition is
-imposed. -/
+/-- A timed presentation {lean}`p` is _distinguished_ for a set {lean}`S` of velocities if it has
+duration $`1`, runs along each of its segments $`(d, v)` at a constant velocity $`d^{-1} \cdot v`
+lying in {lean}`S`, and changes velocity at each break. For $`S = W \lambda` with $`\lambda`
+dominant, the parametrization of a Lakshmibai–Seshadri path of shape $`\lambda` by its directions
+and breaks is distinguished ({forward}`TauCeti.LSPath.isDistinguished_timed`). The converse fails,
+because no LS chain condition is imposed. -/
 structure IsDistinguished : Prop where
   /-- Every duration is positive. -/
   isTimed : IsTimed p
-  /-- The total duration is `1`. -/
+  /-- The total duration is $`1`. -/
   duration_eq_one : duration p = 1
-  /-- Every velocity lies in `S`. -/
+  /-- Every velocity lies in {lean}`S`. -/
   slope_mem : ∀ x ∈ p, x.1⁻¹ • x.2 ∈ S
   /-- Adjacent segments have different velocities. -/
   isChain_slope : (p.map fun x ↦ x.1⁻¹ • x.2).IsChain (· ≠ ·)
@@ -125,13 +138,14 @@ omit [IsStrictOrderedRing 𝕜] in
 theorem IsDistinguished.mono (hp : IsDistinguished S p) (hST : S ⊆ T) : IsDistinguished T p :=
   ⟨hp.isTimed, hp.duration_eq_one, fun x hx ↦ hST (hp.slope_mem x hx), hp.isChain_slope⟩
 
-/-- The straight path along `u ∈ S`, traversed in time `1`, is distinguished for `S`. -/
+/-- The straight path along $`u \in S`, traversed in time $`1`, is distinguished for {lean}`S`. -/
 theorem isDistinguished_singleton {u : V} (hu : u ∈ S) : IsDistinguished S [((1 : 𝕜), u)] :=
   ⟨by simp [isTimed_cons], by simp, by simpa using hu, List.isChain_singleton _⟩
 
-/-- If no two distinct points of `S ∌ 0` lie in the same ray, the segments of a distinguished
-presentation for `S` form a reduced segment list: no segment is stationary, and adjacent
-segments, being positive multiples of different points of `S`, point in different directions. -/
+/-- If no two distinct points of $`S \not\ni 0` lie in the same ray, the segments of a distinguished
+presentation for {lean}`S` form a reduced segment list: no segment is stationary, and adjacent
+segments, being positive multiples of different points of {lean}`S`, point in different directions.
+-/
 theorem IsDistinguished.isReduced (hp : IsDistinguished S p)
     (hS : S.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) (h0 : (0 : V) ∉ S) :
     IsReduced 𝕜 (p.map Prod.snd) where
@@ -147,8 +161,8 @@ theorem IsDistinguished.isReduced (hp : IsDistinguished S p)
     exact (hsame.pos_smul_left (inv_pos.2 (isTimed_iff.1 hp.isTimed x hx))).pos_smul_right
       (inv_pos.2 (isTimed_iff.1 hp.isTimed y hy))
 
-/-- If `0 ∈ S` and no two distinct points of `S` lie in the same ray, the only distinguished
-presentation for `S` is the constant path of duration `1`. -/
+/-- If $`0 \in S` and no two distinct points of {lean}`S` lie in the same ray, the only
+distinguished presentation for {lean}`S` is the constant path of duration $`1`. -/
 theorem IsDistinguished.eq_singleton_of_zero_mem (hp : IsDistinguished S p)
     (hS : S.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) (h0 : (0 : V) ∈ S) : p = [(1, 0)] := by
   -- Every velocity is `0`, since `0` lies in the same ray as every vector.
@@ -169,10 +183,11 @@ theorem IsDistinguished.eq_singleton_of_zero_mem (hp : IsDistinguished S p)
     simp only [List.map_cons, List.isChain_cons_cons] at this
     exact absurd ((hslope x (by simp)).trans (hslope y (by simp)).symm) this.1
 
-/-- **Uniqueness of the distinguished presentation.** If no two distinct points of `S` lie in the
-same ray, two distinguished presentations for `S` of the same path are equal. For `S = W λ` this
-is the uniqueness of the parametrization of a Lakshmibai–Seshadri path by its directions in `W λ`
-and its breaks, including for `λ = 0`, where it is the constant presentation. -/
+/-- *Uniqueness of the distinguished presentation.* If no two distinct points of {lean}`S` lie in
+the same ray, two distinguished presentations for {lean}`S` of the same path are equal. For
+$`S = W \lambda` this is the uniqueness of the parametrization of a Lakshmibai–Seshadri path by its
+directions in $`W \lambda` and its breaks, including for $`\lambda = 0`, where it is the constant
+presentation. -/
 theorem IsDistinguished.unique (hp : IsDistinguished S p) (hq : IsDistinguished S q)
     (hS : S.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v)
     (h : ofSegments 𝕜 (p.map Prod.snd) = ofSegments 𝕜 (q.map Prod.snd)) : p = q := by
@@ -186,8 +201,8 @@ theorem IsDistinguished.unique (hp : IsDistinguished S p) (hq : IsDistinguished 
     (fun x hx ↦ ⟨isTimed_iff.1 hq.isTimed x hx, hq.slope_mem x hx⟩) h'
 
 variable (S π) in
-/-- The path `π` has a distinguished presentation for `S`: a duration-one timed presentation with
-velocities in `S`, changing velocity at each break. -/
+/-- The path {lean}`π` has a distinguished presentation for {lean}`S`: a duration-one timed
+presentation with velocities in {lean}`S`, changing velocity at each break. -/
 def HasDistinguished : Prop :=
   ∃ p : List (𝕜 × V), IsDistinguished S p ∧ ofSegments 𝕜 (p.map Prod.snd) = π
 
@@ -223,9 +238,10 @@ theorem HasDistinguished.apply_endpoint_mem_Icc (h : HasDistinguished S π)
 
 open scoped Classical in
 variable (S π) in
-/-- The distinguished presentation of `π` for `S`, when `π` has one; it is unique when no two
-distinct points of `S` lie in the same ray (`TauCeti.PLPath.distinguished_ofSegments`). The value
-`[]` on other paths is a junk value. -/
+/-- The distinguished presentation of {lean}`π` for {lean}`S`, when {lean}`π` has one; it is unique
+when no two distinct points of {lean}`S` lie in the same ray
+({forward}`TauCeti.PLPath.distinguished_ofSegments`). The value {lean}`[]` on other paths is a junk
+value. -/
 noncomputable def distinguished : List (𝕜 × V) :=
   if h : HasDistinguished S π then h.choose else []
 
@@ -240,8 +256,8 @@ theorem ofSegments_distinguished (h : HasDistinguished S π) :
   simp only [distinguished, h, ↓reduceDIte]
   exact h.choose_spec.2
 
-/-- The distinguished presentation of the path presented by a distinguished presentation `p` is
-`p` itself. -/
+/-- The distinguished presentation of the path presented by a distinguished presentation {lean}`p`
+is {lean}`p` itself. -/
 @[simp]
 theorem distinguished_ofSegments (hp : IsDistinguished S p)
     (hS : S.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) :
@@ -249,15 +265,16 @@ theorem distinguished_ofSegments (hp : IsDistinguished S p)
   (isDistinguished_distinguished hp.hasDistinguished).unique hp hS
     (ofSegments_distinguished hp.hasDistinguished)
 
-/-- If `0 ∈ S` and no two distinct points of `S` lie in the same ray, the distinguished
-presentation of a path with one is the constant presentation `[(1, 0)]`. -/
+/-- If $`0 \in S` and no two distinct points of {lean}`S` lie in the same ray, the distinguished
+presentation of a path with one is the constant presentation $`[(1, 0)]`. -/
 theorem distinguished_of_zero_mem (h : HasDistinguished S π)
     (hS : S.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) (h0 : (0 : V) ∈ S) :
     distinguished S π = [(1, 0)] :=
   (isDistinguished_distinguished h).eq_singleton_of_zero_mem hS h0
 
-/-- If `0 ∈ S` and no two distinct points of `S` lie in the same ray, a path with a distinguished
-presentation for `S` is the constant path. For `S = W 0` this is the case `λ = 0`. -/
+/-- If $`0 \in S` and no two distinct points of {lean}`S` lie in the same ray, a path with a
+distinguished presentation for {lean}`S` is the constant path. For $`S = W 0` this is the case
+$`\lambda = 0`. -/
 theorem HasDistinguished.eq_straight_zero (h : HasDistinguished S π)
     (hS : S.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) (h0 : (0 : V) ∈ S) : π = straight 𝕜 0 := by
   rw [← ofSegments_distinguished h, distinguished_of_zero_mem h hS h0, straight_def]
@@ -266,8 +283,8 @@ theorem HasDistinguished.eq_straight_zero (h : HasDistinguished S π)
 /-! ### Distinguished presentations by normalization -/
 
 /-- Normalizing a presentation whose nonstationary segments have positive duration and velocity in
-`S`, of total duration `1`, gives a distinguished presentation for `S`. Normalization removes the
-stationary segments and merges the adjacent segments of equal velocity. -/
+{lean}`S`, of total duration $`1`, gives a distinguished presentation for {lean}`S`. Normalization
+removes the stationary segments and merges the adjacent segments of equal velocity. -/
 theorem isDistinguished_normalize (hp : ∀ z ∈ p, z ≠ 0 → 0 < z.1 ∧ z.1⁻¹ • z.2 ∈ S)
     (hd : duration p = 1) : IsDistinguished S (normalize 𝕜 p) := by
   -- Positive multiples of a segment in `{z | 0 < z.1 ∧ z.1⁻¹ • z.2 ∈ S}` stay in it, and so do
@@ -287,8 +304,8 @@ theorem isDistinguished_normalize (hp : ∀ z ∈ p, z ≠ 0 → 0 < z.1 ∧ z.1
     exact (isReduced_normalize (𝕜 := 𝕜) p).isChain.imp_of_mem_imp fun y z hy hz hyz h ↦
       hyz ((Prod.sameRay_iff_inv_fst_smul_snd_eq (hT y hy).1 (hT z hz).1).2 h)
 
-/-- A presentation whose nonstationary segments have positive duration and velocity in `S`, of
-total duration `1`, presents a path with a distinguished presentation for `S`, namely its
+/-- A presentation whose nonstationary segments have positive duration and velocity in {lean}`S`, of
+total duration $`1`, presents a path with a distinguished presentation for {lean}`S`, namely its
 normalization. -/
 theorem hasDistinguished_ofSegments (hp : ∀ z ∈ p, z ≠ 0 → 0 < z.1 ∧ z.1⁻¹ • z.2 ∈ S)
     (hd : duration p = 1) : HasDistinguished S (ofSegments 𝕜 (p.map Prod.snd)) := by
@@ -298,9 +315,9 @@ theorem hasDistinguished_ofSegments (hp : ∀ z ∈ p, z ≠ 0 → 0 < z.1 ∧ z
 /-! ### The central shift -/
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- Adding the linear path `t ↦ t χ` to a distinguished presentation for `S` gives a
-distinguished presentation for any `T` containing the translates `u + χ` of the velocities
-`u ∈ S`. -/
+/-- Adding the linear path $`t \mapsto t \chi` to a distinguished presentation for {lean}`S` gives a
+distinguished presentation for any {lean}`T` containing the translates $`u + \chi` of the velocities
+$`u \in S`. -/
 theorem IsDistinguished.shiftTimed (hp : IsDistinguished S p) {χ : V}
     (hST : Set.MapsTo (· + χ) S T) : IsDistinguished T (shiftTimed χ p) := by
   -- The shifted segment `(d, v + d • χ)` has velocity `d⁻¹ • v + χ`.
@@ -318,26 +335,29 @@ theorem IsDistinguished.shiftTimed (hp : IsDistinguished S p) {χ : V}
       simpa [hslope x hx, hslope y hy] using hxy
 
 variable (S) in
-/-- The *central shift* of `π` by `χ`: the path obtained by adding the linear path `t ↦ t χ` to
-the distinguished presentation of `π` for `S`. When `π` has velocities in a Weyl orbit `W λ` and
-`χ` is fixed by the Weyl group, this is the transport of `π` to a path with velocities in
-`W (λ + χ)`. Adding `t ↦ t χ` to an arbitrary presentation of `π` is not well defined
-(`TauCeti.PLPath.not_exists_shiftTimed_on_paths`). If `π` has no distinguished presentation for
-`S`, then `distinguished S π = []` and the value is the constant junk path `ofSegments 𝕜 []`. -/
+/-- The _central shift_ of {lean}`π` by {lean}`χ`: the path obtained by adding the linear path
+$`t \mapsto t \chi` to the distinguished presentation of {lean}`π` for {lean}`S`. When {lean}`π` has
+velocities in a Weyl orbit $`W \lambda` and {lean}`χ` is fixed by the Weyl group, this is the
+transport of {lean}`π` to a path with velocities in $`W (\lambda + \chi)`. Adding
+$`t \mapsto t \chi` to an arbitrary presentation of {lean}`π` is not well defined
+({name}`TauCeti.PLPath.not_exists_shiftTimed_on_paths`). If {lean}`π` has no distinguished
+presentation for {lean}`S`, then {lean}`distinguished S π = []` and the value is the constant junk
+path {lean}`ofSegments 𝕜 ([] : List V)`. -/
 noncomputable def shiftDistinguished (χ : V) (π : PLPath 𝕜 V) : PLPath 𝕜 V :=
   ofSegments 𝕜 ((shiftTimed χ (distinguished S π)).map Prod.snd)
 
-/-- **The central shift is well defined.** If no two distinct points of `S` lie in the same ray,
-the central shift of the path presented by a distinguished presentation `p` is computed by adding
-`t ↦ t χ` to `p`. -/
+/-- *The central shift is well defined.* If no two distinct points of {lean}`S` lie in the same ray,
+the central shift of the path presented by a distinguished presentation {lean}`p` is computed by
+adding $`t \mapsto t \chi` to {lean}`p`. -/
 theorem shiftDistinguished_ofSegments (hp : IsDistinguished S p)
     (hS : S.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) (χ : V) :
     shiftDistinguished S χ (ofSegments 𝕜 (p.map Prod.snd)) =
       ofSegments 𝕜 ((shiftTimed χ p).map Prod.snd) := by
   rw [shiftDistinguished, distinguished_ofSegments hp hS]
 
-/-- The central shift by `χ` sends a path with a distinguished presentation for `S` to a path
-with a distinguished presentation for any `T` containing the translates `u + χ`, `u ∈ S`. -/
+/-- The central shift by {lean}`χ` sends a path with a distinguished presentation for {lean}`S` to a
+path with a distinguished presentation for any {lean}`T` containing the translates $`u + \chi`,
+$`u \in S`. -/
 theorem HasDistinguished.shiftDistinguished (h : HasDistinguished S π) {χ : V}
     (hST : Set.MapsTo (· + χ) S T) : HasDistinguished T (shiftDistinguished S χ π) :=
   ((isDistinguished_distinguished h).shiftTimed hST).hasDistinguished
@@ -346,8 +366,8 @@ theorem HasDistinguished.shiftDistinguished (h : HasDistinguished S π) {χ : V}
 theorem shiftDistinguished_zero (h : HasDistinguished S π) : shiftDistinguished S 0 π = π := by
   rw [shiftDistinguished, shiftTimed_zero, ofSegments_distinguished h]
 
-/-- **Central shifts compose additively.** Shifting by `χ`, from velocities in `S` to velocities
-in `T`, and then by `ψ` is the same as shifting by `χ + ψ`. -/
+/-- *Central shifts compose additively.* Shifting by {lean}`χ`, from velocities in {lean}`S` to
+velocities in {lean}`T`, and then by {lean}`ψ` is the same as shifting by $`\chi + \psi`. -/
 theorem shiftDistinguished_shiftDistinguished (h : HasDistinguished S π) {χ : V}
     (hST : Set.MapsTo (· + χ) S T) (hT : T.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) (ψ : V) :
     shiftDistinguished T ψ (shiftDistinguished S χ π) = shiftDistinguished S (χ + ψ) π := by
@@ -356,30 +376,33 @@ theorem shiftDistinguished_shiftDistinguished (h : HasDistinguished S π) {χ : 
         shiftDistinguished_ofSegments ((isDistinguished_distinguished h).shiftTimed hST) hT ψ
     _ = shiftDistinguished S (χ + ψ) π := by rw [shiftTimed_shiftTimed, shiftDistinguished]
 
-/-- **The inverse of a central shift.** Shifting by `-χ` undoes shifting by `χ`. -/
+/-- *The inverse of a central shift.* Shifting by $`-\chi` undoes shifting by {lean}`χ`. -/
 theorem shiftDistinguished_neg_shiftDistinguished (h : HasDistinguished S π) {χ : V}
     (hST : Set.MapsTo (· + χ) S T) (hT : T.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) :
     shiftDistinguished T (-χ) (shiftDistinguished S χ π) = π := by
   rw [shiftDistinguished_shiftDistinguished h hST hT, add_neg_cancel, shiftDistinguished_zero h]
 
-/-- The central shift by `χ` of the straight path along `u ∈ S` is the straight path along
-`u + χ`. For `S = W λ` and `u = λ` this sends the straight path of shape `λ` to the straight path
-of shape `λ + χ`; for `λ = 0` it sends the constant path to the straight path along `χ`. -/
+/-- The central shift by {lean}`χ` of the straight path along $`u \in S` is the straight path along
+$`u + \chi`. For $`S = W \lambda` and $`u = \lambda` this sends the straight path of shape
+$`\lambda` to the straight path of shape $`\lambda + \chi`; for $`\lambda = 0` it sends the constant
+path to the straight path along {lean}`χ`.
+-/
 theorem shiftDistinguished_straight (hS : S.Pairwise fun u v ↦ ¬ SameRay 𝕜 u v) {u : V}
     (hu : u ∈ S) (χ : V) : shiftDistinguished S χ (straight 𝕜 u) = straight 𝕜 (u + χ) := by
   have h := shiftDistinguished_ofSegments (isDistinguished_singleton (𝕜 := 𝕜) hu) hS χ
   simpa [shiftTimed_cons, ← straight_def] using h
 
-/-- The central shift by `χ` moves the endpoint by `χ`, since the distinguished presentation has
-duration `1`. -/
+/-- The central shift by {lean}`χ` moves the endpoint by {lean}`χ`, since the distinguished
+presentation has duration $`1`. -/
 @[simp]
 theorem endpoint_shiftDistinguished (h : HasDistinguished S π) (χ : V) :
     (shiftDistinguished S χ π).endpoint = π.endpoint + χ := by
   rw [shiftDistinguished, endpoint_ofSegments_shiftTimed, ofSegments_distinguished h,
     (isDistinguished_distinguished h).duration_eq_one, one_smul]
 
-/-- A linear form annihilating `χ` has the same minimum height on `π` and on its central shift by
-`χ`. In a weight space this applies to every simple coroot when `χ` is a central weight. -/
+/-- A linear form annihilating {lean}`χ` has the same minimum height on {lean}`π` and on its central
+shift by {lean}`χ`. In a weight space this applies to every simple coroot when {lean}`χ` is a
+central weight. -/
 @[simp]
 theorem minHeight_shiftDistinguished {f : Module.Dual 𝕜 V} {χ : V} (hχ : f χ = 0)
     (h : HasDistinguished S π) : (shiftDistinguished S χ π).minHeight f = π.minHeight f := by
@@ -390,8 +413,8 @@ theorem minHeight_shiftDistinguished {f : Module.Dual 𝕜 V} {χ : V} (hχ : f 
 open scoped Pointwise
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- Reversing a distinguished presentation for `S` gives a distinguished presentation for `-S`
-of the reversed path. -/
+/-- Reversing a distinguished presentation for {lean}`S` gives a distinguished presentation for
+$`-S` of the reversed path. -/
 theorem IsDistinguished.reverseTimed (hp : IsDistinguished S p) :
     IsDistinguished (-S) (reverseTimed p) := by
   have hslope (z : 𝕜 × V) : (fun y : 𝕜 × V ↦ y.1⁻¹ • y.2) (z.1, -z.2) = -(z.1⁻¹ • z.2) :=
@@ -405,8 +428,8 @@ theorem IsDistinguished.reverseTimed (hp : IsDistinguished S p) :
     rw [List.isChain_map] at this ⊢
     exact this.imp fun y z hyz ↦ by simpa [Function.comp_def, hslope] using hyz.symm
 
-/-- A path with a distinguished presentation for `S` has reverse with a distinguished
-presentation for `-S`. -/
+/-- A path with a distinguished presentation for {lean}`S` has reverse with a distinguished
+presentation for $`-S`. -/
 theorem HasDistinguished.reverse (h : HasDistinguished S π) : HasDistinguished (-S) π.reverse := by
   obtain ⟨p, hp, rfl⟩ := hasDistinguished_iff.1 h
   exact hasDistinguished_iff.2 ⟨_, hp.reverseTimed, ofSegments_map_snd_reverseTimed p⟩
@@ -422,10 +445,10 @@ variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] {P : RootPairing ι 
   (𝕜 : Type*) {V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup V]
   [Module 𝕜 V] (f : M →+ V)
 
-/-- **The presentation of an LS path is distinguished.** For dominant `λ` and a realization `f`
-injective on the Weyl orbit `W λ`, the presentation by directions and breaks has duration `1`,
-velocities `f (τ_j λ)` in the realized orbit, and different velocities on adjacent segments, since
-distinct directions are distinct cosets of the stabilizer of `λ`. -/
+/-- *The presentation of an LS path is distinguished.* For dominant $`\lambda` and a realization
+{lean}`f` injective on the Weyl orbit $`W \lambda`, the presentation by directions and breaks has
+duration $`1`, velocities $`f(\tau_j \lambda)` in the realized orbit, and different velocities on
+adjacent segments, since distinct directions are distinct cosets of the stabilizer of $`\lambda`. -/
 theorem isDistinguished_timed (hlam : lam ∈ dominantChamber P b)
     (hf : Set.InjOn f (Set.range fun w : P.weylGroup ↦ w • lam)) :
     PLPath.IsDistinguished (Set.range fun w : P.weylGroup ↦ f (w • lam)) (π.timed 𝕜 f) := by
@@ -441,9 +464,9 @@ theorem isDistinguished_timed (hlam : lam ∈ dominantChamber P b)
     (π.dir ⟨i + 1, hi⟩).property (hf ⟨_, rfl⟩ ⟨_, rfl⟩ heq)
   exact π.dir_succ_ne ⟨i, by omega⟩ (Subtype.ext hj.symm)
 
-/-- **A realized LS path has a distinguished presentation for the realized orbit.** For any shape
-`λ` and realization `f`, normalizing the presentation by directions and breaks gives a
-distinguished presentation of `π` for `f (W λ)`. -/
+/-- *A realized LS path has a distinguished presentation for the realized orbit.* For any shape
+$`\lambda` and realization {lean}`f`, normalizing the presentation by directions and breaks gives a
+distinguished presentation of {lean}`π` for $`f(W \lambda)`. -/
 theorem hasDistinguished_toPLPath :
     PLPath.HasDistinguished (Set.range fun w : P.weylGroup ↦ f (w • lam)) (π.toPLPath 𝕜 f) := by
   rw [toPLPath_def]

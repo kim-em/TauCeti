@@ -7,39 +7,46 @@ module
 
 public import TauCeti.RepresentationTheory.LSPath.RootOperator
 import TauCeti.Data.List.TakeDrop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root operators and concatenation
 
-The actual root operators on piecewise-linear paths satisfy the tensor product rule.
-Writing `φ(p) = f p.endpoint - p.minHeight f` and `ε(q) = -q.minHeight f`, lowering
-acts on the left factor when `ε(q) + 1 ≤ φ(p)`, and on the right when `φ(p) ≤ ε(q)`.
-Raising has the opposite tie convention: it acts on the left when `ε(q) ≤ φ(p)`,
-and on the right when `φ(p) + 1 ≤ ε(q)`.
+The actual root operators on piecewise-linear paths satisfy the tensor product rule. Writing
+$`\varphi(p) = f(\operatorname{endpoint}(p)) - \operatorname{minHeight}(p, f)` and
+$`\varepsilon(q) = -\operatorname{minHeight}(q, f)`, lowering acts on the left factor when
+$`\varepsilon(q) + 1 \le \varphi(p)`, and on the right when $`\varphi(p) \le \varepsilon(q)`.
+Raising has the opposite tie convention: it acts on the left when $`\varepsilon(q) \le \varphi(p)`,
+and on the right when $`\varphi(p) + 1 \le \varepsilon(q)`.
 
-These ambient formulas require no integrality assumptions. For the exhaustive conditional
-formulas `lower_mul` and `raise_mul`, only the comparison gap `φ(p) - ε(q)` must be integral;
-separate integrality of the string lengths is unnecessary. A fractional gap strictly between
-zero and one can make lowering change both factors, so the two ambient cases are not exhaustive.
+These ambient formulas require no integrality assumptions. For the exhaustive conditional formulas
+{forward (full := TauCeti.PLPath.lower_mul)}`lower_mul` and
+{forward (full := TauCeti.PLPath.raise_mul)}`raise_mul`, only the comparison gap
+$`\varphi(p) - \varepsilon(q)` must be integral; separate integrality of the string lengths is
+unnecessary. A fractional gap strictly between zero and one can make lowering change both factors,
+so the two ambient cases are not exhaustive.
 
 Lowering also has a simple form on a path that rises monotonically from a minimum to one more than
 the minimum and stays there or higher afterwards: it reflects that rising piece and keeps the rest
-(`TauCeti.PLPath.lower_ofSegments_append_append`). When the height rises strictly from a minimum
-at the vertex `k₀` and first reaches the minimum plus one inside the segment `k₁ - 1`, never to
-return below it, the rising piece ends inside that segment, which is cut there
-(`TauCeti.PLPath.lower_ofSegments_eq_of_strictly_rising`). This is the shape of the height of a
-Lakshmibai–Seshadri path at a lowering step.
+({forward}`TauCeti.PLPath.lower_ofSegments_append_append`). When the height rises strictly from a
+minimum at the vertex $`k_0` and first reaches the minimum plus one inside the segment $`k_1 - 1`,
+never to return below it, the rising piece ends inside that segment, which is cut there
+({forward}`TauCeti.PLPath.lower_ofSegments_eq_of_strictly_rising`). This is the shape of the height
+of a Lakshmibai–Seshadri path at a lowering step.
 
 Mirror images hold for raising, through the reversal of paths. Raising reflects a piece along which
 the height falls monotonically by exactly one to the minimum, when the height before that piece
 stays at least the minimum plus one and after it at least the minimum
-(`TauCeti.PLPath.raise_ofSegments_append_append`). When the height falls strictly from the vertex
-`k₀` to a minimum at the vertex `k₁`, the falling piece starts inside the segment `k₀`, which is cut
-where the height is the minimum plus one (`TauCeti.PLPath.raise_ofSegments_eq_of_strictly_falling`).
+({forward}`TauCeti.PLPath.raise_ofSegments_append_append`). When the height falls strictly from the
+vertex $`k_0` to a minimum at the vertex $`k_1`, the falling piece starts inside the segment $`k_0`,
+which is cut where the height is the minimum plus one
+({forward}`TauCeti.PLPath.raise_ofSegments_eq_of_strictly_falling`).
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §2 (concatenation and the tensor product rule).
 -/
 
@@ -161,10 +168,10 @@ theorem raise_mul (h : ∃ n : ℤ,
     have : (n : 𝕜) ≤ -1 := by exact_mod_cast hnint
     exact raise_mul_of_add_one_le (by linarith)
 
-/-- **Lowering a path that rises from a minimum to the next level.** Suppose the path presented by
-`l₁ ++ l₂ ++ l₃` attains its minimal height at the end of `l₁`, rises monotonically along `l₂` by
-exactly one, and stays at least that high along `l₃`. Then lowering reflects `l₂` and keeps `l₁`
-and `l₃`. -/
+/-- *Lowering a path that rises from a minimum to the next level.* Suppose the path presented by
+$`l_1 ++ l_2 ++ l_3` attains its minimal height at the end of {lean}`l₁`, rises monotonically along
+{lean}`l₂` by exactly one, and stays at least that high along {lean}`l₃`. Then lowering reflects
+{lean}`l₂` and keeps {lean}`l₁` and {lean}`l₃`. -/
 theorem lower_ofSegments_append_append {l₁ l₂ l₃ : List V}
     (h₁ : f l₁.sum ≤ listMinHeight f l₁) (h₂ : ∀ v ∈ l₂, 0 ≤ f v) (h₂₁ : f l₂.sum = 1)
     (h₃ : 0 ≤ listMinHeight f l₃) :
@@ -197,12 +204,12 @@ theorem lower_ofSegments_append_append {l₁ l₂ l₃ : List V}
   rw [hr₁, hr₃]
   simp only [ofSegments_append, hr₂, mul_assoc]
 
-/-- **Lowering a path whose height rises strictly from a minimum.** Let `h` be the minimal height of
-the path presented by `l`, attained at the vertex `k₀`. Suppose the height rises strictly from the
-vertex `k₀` to the vertex `k₁`, is at most `h + 1` at the vertex `k₁ - 1`, and is at least
-`h + 1` at every vertex from `k₁` on. If `θ` is the fraction of the segment `v = l[k₁ - 1]` at which
-the height reaches `h + 1`, then lowering reflects the piece of the path between the vertex `k₀`
-and that point, and keeps the rest. -/
+/-- *Lowering a path whose height rises strictly from a minimum.* Let $`h` be the minimal height of
+the path presented by {lean}`l`, attained at the vertex {lean}`k₀`. Suppose the height rises
+strictly from the vertex {lean}`k₀` to the vertex {lean}`k₁`, is at most $`h + 1` at the vertex
+$`k_1 - 1`, and is at least $`h + 1` at every vertex from {lean}`k₁` on. If {lean}`θ` is the
+fraction of the segment $`v = l[k_1 - 1]` at which the height reaches $`h + 1`, then lowering
+reflects the piece of the path between the vertex {lean}`k₀` and that point, and keeps the rest. -/
 theorem lower_ofSegments_eq_of_strictly_rising {l : List V} {k₀ k₁ : ℕ} {θ : 𝕜}
     (hk₀₁ : k₀ < k₁) (hk₁ : k₁ ≤ l.length) (h₀ : f (l.take k₀).sum = listMinHeight f l)
     (hrise : ∀ j, k₀ ≤ j → j < k₁ → f (l.take j).sum < f (l.take (j + 1)).sum)
@@ -275,11 +282,11 @@ theorem lower_ofSegments_eq_of_strictly_rising {l : List V} {k₀ k₁ : ℕ} {�
     have := habove (k₁ + n) (by omega)
     linarith
 
-/-- **Raising a path that falls from one more than its minimum to the minimum.** Suppose the path
-presented by `l₁ ++ l₂ ++ l₃` stays along `l₁` at least as high as at the end of `l₁`, falls
-monotonically along `l₂` by exactly one to its minimal height, and stays at least that high along
-`l₃`. Then raising reflects `l₂` and keeps `l₁` and `l₃`. This is
-`TauCeti.PLPath.lower_ofSegments_append_append` for the reversed path. -/
+/-- *Raising a path that falls from one more than its minimum to the minimum.* Suppose the path
+presented by $`l_1 ++ l_2 ++ l_3` stays along {lean}`l₁` at least as high as at the end of
+{lean}`l₁`, falls monotonically along {lean}`l₂` by exactly one to its minimal height, and stays at
+least that high along {lean}`l₃`. Then raising reflects {lean}`l₂` and keeps {lean}`l₁` and
+{lean}`l₃`. This is {name}`TauCeti.PLPath.lower_ofSegments_append_append` for the reversed path. -/
 theorem raise_ofSegments_append_append {l₁ l₂ l₃ : List V}
     (h₁ : f l₁.sum ≤ listMinHeight f l₁) (h₂ : ∀ v ∈ l₂, f v ≤ 0) (h₂₁ : f l₂.sum = -1)
     (h₃ : 0 ≤ listMinHeight f l₃) :
@@ -302,12 +309,12 @@ theorem raise_ofSegments_append_append {l₁ l₂ l₃ : List V}
   · rw [listMinHeight_reverse_map_neg]
     linarith
 
-/-- **Raising a path whose height falls strictly to a minimum.** Let `h` be the minimal height of
-the path presented by `l`, attained at the vertex `k₁`. Suppose the height is at least `h + 1` at
-every vertex up to `k₀`, falls strictly from the vertex `k₀` to the vertex `k₁`, and is at most
-`h + 1` at the vertex `k₀ + 1`. If `θ` is the fraction of the segment `v = l[k₀]` at which the
-height reaches `h + 1`, then raising reflects the piece of the path between that point and the
-vertex `k₁`, and keeps the rest. -/
+/-- *Raising a path whose height falls strictly to a minimum.* Let $`h` be the minimal height of the
+path presented by {lean}`l`, attained at the vertex {lean}`k₁`. Suppose the height is at least
+$`h + 1` at every vertex up to {lean}`k₀`, falls strictly from the vertex {lean}`k₀` to the vertex
+{lean}`k₁`, and is at most $`h + 1` at the vertex $`k_0 + 1`. If {lean}`θ` is the fraction of the
+segment $`v = l[k_0]` at which the height reaches $`h + 1`, then raising reflects the piece of the
+path between that point and the vertex {lean}`k₁`, and keeps the rest. -/
 theorem raise_ofSegments_eq_of_strictly_falling {l : List V} {k₀ k₁ : ℕ} {θ : 𝕜}
     (hk₀₁ : k₀ < k₁) (hk₁ : k₁ ≤ l.length) (h₁ : f (l.take k₁).sum = listMinHeight f l)
     (hfall : ∀ j, k₀ ≤ j → j < k₁ → f (l.take (j + 1)).sum < f (l.take j).sum)

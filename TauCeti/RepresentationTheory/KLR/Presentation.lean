@@ -12,31 +12,36 @@ public import Mathlib.Algebra.RingQuot
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-colour quiver Hecke algebra
 
-For a finite colour set, `TauCeti.KLR.QuiverHeckeAlgebra P n` is the quiver Hecke algebra on
-all length-`n` colour sequences, with Rouquier parameters `P`. Its generators are the sequence
-idempotents, dots and crossings. All relations are imposed in a free associative algebra;
-in particular the braid defect is a polynomial, without division or homogeneity assumptions.
+For a finite colour set, {forward}`TauCeti.KLR.QuiverHeckeAlgebra` on $`P` and $`n` is the quiver
+Hecke algebra on all length-$`n` colour sequences, with Rouquier parameters $`P`. Its generators are
+the sequence idempotents, dots and crossings. All relations are imposed in a free associative
+algebra; in particular the braid defect is a polynomial, without division or homogeneity
+assumptions.
 
-This is the algebra usually denoted `Rₙ`, before selecting a fixed-content block. Finiteness
-of the colour set makes its sum of sequence idempotents a finite unital relation. The
-universal property `QuiverHeckeAlgebra.lift` constructs representations from generator families
-satisfying
-`QuiverHeckeAlgebra.Relations`, and `QuiverHeckeAlgebra.hom_ext` gives uniqueness. The sign
-convention is
-`ψᵣ yᵣ₊₁ e(i) = (yᵣ ψᵣ + δ)e(i)`, so equal-colour crossings act by minus the polynomial
-Demazure operator. In particular, on two strands of equal colour `ψ² = 0`, `ψ yᵣ ψ = -ψ` and
-`ψ yᵣ₊₁ ψ = ψ`, as for the nilHecke algebra.
+This is the algebra usually denoted $`R_n`, before selecting a fixed-content block. Finiteness of
+the colour set makes its sum of sequence idempotents a finite unital relation. The universal
+property {forward (full := TauCeti.KLR.QuiverHeckeAlgebra.lift)}`QuiverHeckeAlgebra.lift` constructs
+representations from generator families satisfying
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.Relations)}`QuiverHeckeAlgebra.Relations`, and
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.hom_ext)}`QuiverHeckeAlgebra.hom_ext` gives
+uniqueness. The sign convention is $`\psi_r y_{r+1} e(i) = (y_r \psi_r + \delta)e(i)`, so
+equal-colour crossings act by minus the polynomial Demazure operator. In particular, on two strands
+of equal colour $`\psi^2 = 0`, $`\psi y_r \psi = -\psi` and $`\psi y_{r+1} \psi = \psi`, as for the
+nilHecke algebra.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §§3.2.2–3.2.3.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §1.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §§3.2.2–3.2.3.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §1.
 * The quotient and universal-property construction follows
-  `TauCeti.Algebra.NilHecke.Basic`.
+  {module -checked}`TauCeti.Algebra.NilHecke.Basic`.
 -/
 
 public section
@@ -52,8 +57,8 @@ namespace Parameters
 variable {I k : Type*} [CommRing k] {A : SymmetrizableDatum I} (P : Parameters A k)
   {B : Type*} [Ring B] [Algebra k B]
 
-/-- If `a_ij = -1`, then `Q_ij(u, v) = t_ij u + Q_ij(0, v)`, in any algebra: the variable `u`
-occurs only in the leading term. -/
+/-- If $`a_{ij} = -1`, then $`Q_{ij}(u, v) = t_{ij} u + Q_{ij}(0, v)`, in any algebra: the variable
+{lean}`u` occurs only in the leading term. -/
 theorem orderedProdEval_Q_eq_smul_add_of_cartan_eq_neg_one {i j : I} (hij : A.cartan i j = -1)
     (u v : B) :
     orderedProdEval ![u, v] (P.Q i j) =
@@ -65,8 +70,8 @@ theorem orderedProdEval_Q_eq_smul_add_of_cartan_eq_neg_one {i j : I} (hij : A.ca
   simp [hdeg, hp, C_mul_X_pow_eq_monomial, C_mul_X_eq_monomial]
   abel
 
-/-- If `a_ij = -1`, then `Q_ji(u, v) = Q_ji(u, 0) + t_ij v`, in any algebra: the variable `v`
-occurs only in the leading term. -/
+/-- If $`a_{ij} = -1`, then $`Q_{ji}(u, v) = Q_{ji}(u, 0) + t_{ij} v`, in any algebra: the variable
+{lean}`v` occurs only in the leading term. -/
 theorem orderedProdEval_Q_eq_add_smul_of_cartan_eq_neg_one {i j : I} (hij : A.cartan i j = -1)
     (u v : B) :
     orderedProdEval ![u, v] (P.Q j i) =
@@ -78,8 +83,8 @@ theorem orderedProdEval_Q_eq_add_smul_of_cartan_eq_neg_one {i j : I} (hij : A.ca
     (fun h0 => by simp [(A.isGeneralizedCartan.zero_comm i j).mpr h0] at hij)]
   simp [hdeg, hq, C_mul_X_pow_eq_monomial, C_mul_X_eq_monomial]
 
-/-- Exchanging both the colours of `Q` and its two arguments leaves its evaluation unchanged, in
-any algebra, provided the two arguments commute. -/
+/-- Exchanging both the colours of {name}`Q` and its two arguments leaves its evaluation unchanged,
+in any algebra, provided the two arguments commute. -/
 theorem orderedProdEval_Q_swap {u v : B} (h : Commute u v) (i j : I) :
     orderedProdEval ![u, v] (P.Q j i) = orderedProdEval ![v, u] (P.Q i j) := by
   rw [← P.rename_swap_Q i j, orderedProdEval_rename_of_pairwise_commute
@@ -163,7 +168,7 @@ inductive Rel : FreeAlgebra k (Generator I n) → FreeAlgebra k (Generator I n) 
 
 end QuiverHeckeAlgebra
 
-/-- The quiver Hecke algebra on all length-`n` sequences in a finite colour set. -/
+/-- The quiver Hecke algebra on all length-{lean}`n` sequences in a finite colour set. -/
 def QuiverHeckeAlgebra {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
     {A : SymmetrizableDatum I} (P : Parameters A k) (n : ℕ) : Type _ :=
   RingQuot (QuiverHeckeAlgebra.Rel P n)
@@ -185,10 +190,10 @@ def mkAlgHom : FreeAlgebra k (Generator I n) →ₐ[k] QuiverHeckeAlgebra P n :=
 /-- The idempotent for a colour sequence. -/
 def e (i : Fin n → I) : QuiverHeckeAlgebra P n := mkAlgHom (FreeAlgebra.ι k (.idempotent i))
 
-/-- The dot on strand `r`. -/
+/-- The dot on strand {lean}`r`. -/
 def y (r : Fin n) : QuiverHeckeAlgebra P n := mkAlgHom (FreeAlgebra.ι k (.dot r))
 
-/-- The crossing of strands `r` and `r + 1`. -/
+/-- The crossing of strands {lean}`r` and $`r + 1`. -/
 def psi (r : Fin (n - 1)) : QuiverHeckeAlgebra P n := mkAlgHom (FreeAlgebra.ι k (.crossing r))
 
 @[simp]
@@ -255,7 +260,7 @@ theorem commute_y_e (r : Fin n) (i : Fin n → I) :
   simpa [commute_iff_eq]
     using mkAlgHom_rel (Rel.dot_idempotent (P := P) r i)
 
-/-- A dot power on `e(i)` splits off one dot on `e(i)`, since `e(i)` is an idempotent commuting
+/-- A dot power on $`e(i)` splits off one dot on $`e(i)`, since $`e(i)` is an idempotent commuting
 with the dots. -/
 theorem y_pow_succ_mul_e (r : Fin n) (m : ℕ) (i : Fin n → I) :
     y (P := P) r ^ (m + 1) * e i = y r ^ m * e i * (y r * e i) := by
@@ -269,7 +274,7 @@ theorem commute_e_aeval_y (i : Fin n → I) (r : Fin n) (p : Polynomial k) :
     (commute_y_e r i).symm
 
 /-- Sequence idempotents commute with polynomials in the dots taken in any order: for
-`σ : Fin m → Fin n`, `e(i)` commutes with `p(y_{σ 1}, …, y_{σ m})`. -/
+{lean}`σ : Fin m → Fin n`, $`e(i)` commutes with $`p(y_{\sigma 1}, \ldots, y_{\sigma m})`. -/
 theorem commute_e_orderedProdEval {m : ℕ} (i : Fin n → I) (σ : Fin m → Fin n)
     (p : MvPolynomial (Fin m) k) :
     Commute (e (P := P) i) (orderedProdEval (fun r ↦ y (σ r)) p) := by
@@ -381,7 +386,7 @@ theorem y_mul_psi (r : Fin (n - 1)) (i : Fin n → I) :
   simpa using mkAlgHom_rel (Rel.y_mul_psi (P := P) r i)
 
 variable (P) in
-/-- The sum of the sequence idempotents whose colours at strands `r` and `r + 1` agree. -/
+/-- The sum of the sequence idempotents whose colours at strands {lean}`r` and $`r + 1` agree. -/
 def sameColorIdempotent (r : Fin (n - 1)) : QuiverHeckeAlgebra P n :=
   ∑ i : Fin n → I, if i ⟨r, by omega⟩ = i ⟨r + 1, by omega⟩ then e i else 0
 
@@ -454,14 +459,14 @@ theorem y_mul_psi_eq_sub (r : Fin (n - 1)) :
         rw [← Finset.mul_sum, sum_e, mul_one]
 
 /-- A crossing of two different colours moves the right dot to the left strand:
-`ψᵣ yᵣ₊₁ e(i) = yᵣ ψᵣ e(i)` when `iᵣ ≠ iᵣ₊₁`. -/
+$`\psi_r y_{r+1} e(i) = y_r \psi_r e(i)` when $`i_r \ne i_{r+1}`. -/
 theorem psi_mul_y_mul_e_of_ne (r : Fin (n - 1)) (i : Fin n → I)
     (h : i ⟨r, by omega⟩ ≠ i ⟨r + 1, by omega⟩) :
     psi (P := P) r * y ⟨r + 1, by omega⟩ * e i = y ⟨r, by omega⟩ * psi r * e i := by
   simpa [h] using psi_mul_y (P := P) r i
 
 /-- A crossing of two different colours moves the left dot to the right strand:
-`yᵣ₊₁ ψᵣ e(i) = ψᵣ yᵣ e(i)` when `iᵣ ≠ iᵣ₊₁`. -/
+$`y_{r+1} \psi_r e(i) = \psi_r y_r e(i)` when $`i_r \ne i_{r+1}`. -/
 theorem y_mul_psi_mul_e_of_ne (r : Fin (n - 1)) (i : Fin n → I)
     (h : i ⟨r, by omega⟩ ≠ i ⟨r + 1, by omega⟩) :
     y (P := P) ⟨r + 1, by omega⟩ * psi r * e i = psi r * y ⟨r, by omega⟩ * e i := by
@@ -475,10 +480,10 @@ theorem psi_mul_self_mul_e (r : Fin (n - 1)) (i : Fin n → I) :
   simpa [AlgHom.map_orderedProdEval_vec2]
     using mkAlgHom_rel (Rel.quadratic (P := P) r i)
 
-/-- A crossing of two disconnected colours squares to their constant unit: `ψᵣ² e(i) = t e(i)`
-when `iᵣ ≠ iᵣ₊₁` have Cartan entry zero. Hence right multiplications by `ψᵣ e(i)` and by
-`t⁻¹ ψᵣ e(sᵣ i)` are mutually inverse isomorphisms between the projectives `R e(sᵣ i)` and
-`R e(i)` (the second composite uses `t_ij = t_ji`). -/
+/-- A crossing of two disconnected colours squares to their constant unit: $`\psi_r^2 e(i) = t e(i)`
+when $`i_r \ne i_{r+1}` have Cartan entry zero. Hence right multiplications by $`\psi_r e(i)` and by
+$`t^{-1} \psi_r e(s_r i)` are mutually inverse isomorphisms between the projectives $`R e(s_r i)`
+and $`R e(i)` (the second composite uses $`t_{ij} = t_{ji}`). -/
 theorem psi_mul_self_mul_e_of_cartan_eq_zero (r : Fin (n - 1)) (i : Fin n → I)
     (h : i ⟨r, by omega⟩ ≠ i ⟨r + 1, by omega⟩)
     (hA : A.cartan (i ⟨r, by omega⟩) (i ⟨r + 1, by omega⟩) = 0) :
@@ -528,7 +533,7 @@ theorem psi_braid {r s : Fin (n - 1)} (h : (r : ℕ) + 1 = s) (i : Fin n → I) 
     using mkAlgHom_rel (Rel.braid (P := P) h i)
 
 /-- At three dots, the braid polynomial is the exact quotient of the difference of the two
-evaluations of `Q`: this is the numerator of the braid defect in `psi_braid`. -/
+evaluations of $`Q`: this is the numerator of the braid defect in {name}`psi_braid`. -/
 theorem sub_mul_orderedProdEval_braidPolynomial (t t' u : Fin n) (a b : I) :
     (y (P := P) t' - y t) * orderedProdEval ![y (P := P) t, y t', y u] (P.braidPolynomial a b) =
       orderedProdEval ![y (P := P) t', y u] (P.Q a b) -
@@ -598,7 +603,7 @@ theorem psi_mul_self_mul_e_of_eq (r : Fin (n - 1)) {i : Fin n → I}
     psi (P := P) r * psi r * e i = 0 := by
   rw [psi_mul_self_mul_e, h, P.Q_self, map_zero, zero_mul]
 
-/-- On two strands of equal colour, `ψᵣ yᵣ ψᵣ e(i) = -ψᵣ e(i)`. -/
+/-- On two strands of equal colour, $`\psi_r y_r \psi_r e(i) = -\psi_r e(i)`. -/
 theorem psi_mul_y_mul_psi_mul_e_of_eq (r : Fin (n - 1)) {i : Fin n → I}
     (h : i ⟨r, by omega⟩ = i ⟨r + 1, by omega⟩) :
     psi (P := P) r * y ⟨r, by omega⟩ * psi r * e i = -(psi r * e i) := by
@@ -612,7 +617,7 @@ theorem psi_mul_y_mul_psi_mul_e_of_eq (r : Fin (n - 1)) {i : Fin n → I}
       simp only [mul_assoc]
     _ = -(psi r * e i) := by rw [psi_mul_self_mul_e_of_eq r h, mul_zero, zero_sub]
 
-/-- On two strands of equal colour, `ψᵣ yᵣ₊₁ ψᵣ e(i) = ψᵣ e(i)`. -/
+/-- On two strands of equal colour, $`\psi_r y_{r+1} \psi_r e(i) = \psi_r e(i)`. -/
 theorem psi_mul_y_succ_mul_psi_mul_e_of_eq (r : Fin (n - 1)) {i : Fin n → I}
     (h : i ⟨r, by omega⟩ = i ⟨r + 1, by omega⟩) :
     psi (P := P) r * y ⟨r + 1, by omega⟩ * psi r * e i = psi r * e i := by
@@ -629,11 +634,11 @@ theorem psi_mul_y_succ_mul_psi_mul_e_of_eq (r : Fin (n - 1)) {i : Fin n → I}
 
 section Diagonal
 
-/-- The diagonal element `∑ᵢ f(i) e(i)` attached to a function on colour sequences. -/
+/-- The diagonal element $`\sum_i f(i) e(i)` attached to a function on colour sequences. -/
 def diagonal (f : (Fin n → I) → k) : QuiverHeckeAlgebra P n :=
   ∑ i, f i • e i
 
-/-- The diagonal element is the sum of the sequence idempotents weighted by `f`. -/
+/-- The diagonal element is the sum of the sequence idempotents weighted by {lean}`f`. -/
 theorem diagonal_def (f : (Fin n → I) → k) : diagonal (P := P) f = ∑ i, f i • e i :=
   (rfl)
 
@@ -647,7 +652,7 @@ theorem e_mul_diagonal (f : (Fin n → I) → k) (i : Fin n → I) :
     e i * diagonal (P := P) f = f i • e i := by
   simp [diagonal, Finset.mul_sum]
 
-/-- The diagonal element of the constant function `1` is the identity. -/
+/-- The diagonal element of the constant function $`1` is the identity. -/
 @[simp]
 theorem diagonal_one : diagonal (P := P) (n := n) 1 = 1 := by
   simp [diagonal, sum_e]

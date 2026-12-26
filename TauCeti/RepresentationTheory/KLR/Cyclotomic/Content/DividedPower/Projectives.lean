@@ -7,28 +7,31 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Induction
 
+set_option doc.verso true
+
 /-!
 # Divided-power induction of sequence projectives
 
-Divided-power induction sends the sequence projective `R^Λ(β)e(j)` to the left ideal
-of the concatenated idempotent `e(j) ⊗ e(i^(m))`. For homogeneous parameters normalized
-induction is degree-preservingly isomorphic to this ideal shifted up by `dᵢ choose(m,2)`.
-This identifies `Fᵢ^(m)` applied to a sequence projective `R^Λ(β)e(j)` with the projective
-of the word `j i^(m)`. The maps are multiplication on tensors
-and insertion of the source idempotent in the inverse direction.
+Divided-power induction sends the sequence projective $`R^{\Lambda}(\beta)e(j)` to the left ideal of
+the concatenated idempotent $`e(j) \otimes e(i^m)`. For homogeneous parameters normalized induction
+is degree-preservingly isomorphic to this ideal shifted up by $`d_i \binom{m}{2}`. This identifies
+$`F_i^m` applied to a sequence projective $`R^{\Lambda}(\beta)e(j)` with the projective of the word
+$`j i^m`. The maps are multiplication on tensors and insertion of the source idempotent in the
+inverse direction.
 
 All results hold over arbitrary commutative coefficient rings, including zero cyclotomic
 blocks. No exactness or projectivity of the induction bimodule is assumed.
 
 The divided-power comparisons follow the ordinary sequence-induction models
-`inductionSequenceEquiv` and `gradedInductionSequenceIso` in
-`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Induction.Basic`.
+{name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.inductionSequenceEquiv` and
+{name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionSequenceIso` in
+{module}`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Induction.Basic`.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §6, for the divided-power functors.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for divided-power projectives and their normalization.
 -/
 
@@ -62,8 +65,8 @@ theorem val_contentDividedPowerInductionMap_compress_mkAlgHom_e :
     val_compress_mkAlgHom_e hj, concat_mkAlgHom_tmul,
     IsIdempotentElem.compressAlgHom_apply]
 
-/-- **Divided-power induction of a sequence projective.** Appending the divided-power
-idempotent to `j` gives the idempotent generating the induced left ideal. -/
+/-- *Divided-power induction of a sequence projective.* Appending the divided-power
+idempotent to {lean}`j` gives the idempotent generating the induced left ideal. -/
 def dividedPowerInductionSequenceEquiv :
     (dividedPowerInductionFunctor P Λ β i m).obj
       (ModuleCat.of _ (Ideal.span
@@ -151,8 +154,8 @@ theorem compress_concat_e_dividedPowerIdempotent_mem_contentGradedPiece :
 
 variable [Fact P.IsHomogeneous]
 
-/-- **Graded divided-power induction of a sequence projective.** The ideal of the
-concatenated idempotent is shifted up by `dᵢ choose(m,2)`, exactly the normalization
+/-- *Graded divided-power induction of a sequence projective.* The ideal of the
+concatenated idempotent is shifted up by $`d_i \binom{m}{2}`, exactly the normalization
 of the appended divided-power projective. -/
 def gradedDividedPowerInductionSequenceIso :
     (gradedDividedPowerInductionFunctor P Λ β i m).obj

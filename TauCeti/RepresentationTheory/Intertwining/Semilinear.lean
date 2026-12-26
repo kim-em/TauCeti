@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RepresentationTheory.Basic
 
+set_option doc.verso true
+
 /-!
 # Semilinear transport of monoid algebra actions
 

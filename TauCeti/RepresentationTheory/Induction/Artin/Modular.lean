@@ -9,38 +9,43 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Projec
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Permutation.PrimePower
 public import TauCeti.GroupTheory.ArtinCoefficient
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing the prime part of cyclic induction in the exact Grothendieck ring
 
-In characteristic `p`, let `D ≤ C ≤ G`, with `D` normal in `C` and `C/D` of `p`-power
+In characteristic $`p`, let $`D \le C \le G`, with $`D` normal in $`C` and $`C/D` of $`p`-power
 exponent. The permutation-class identity
-`TauCeti.indK0_of_trivial_eq_relIndex_nsmul` and the projection formula give
+{name}`TauCeti.indK0_of_trivial_eq_relIndex_nsmul` and the projection formula give
 
-`Ind_D^G Res_D^G x = [C : D] • Ind_C^G Res_C^G x`
+$`\operatorname{Ind}_D^G \operatorname{Res}_D^G x = [C : D] \cdot \operatorname{Ind}_C^G \operatorname{Res}_C^G x`
 
-for every class `x` in `G₀(k[G])`. In particular, when `C` is cyclic, its subgroup `D` of
-order prime to `p` replaces the term `|C| • Ind_C^G Res_C^G x` by
-`|D| • Ind_D^G Res_D^G x`, including for nonsplit representations.
+for every class $`x` in $`G_0(k[G])`. In particular, when $`C` is cyclic, its subgroup $`D` of order
+prime to $`p` replaces the term $`|C| \cdot \operatorname{Ind}_C^G \operatorname{Res}_C^G x` by
+$`|D| \cdot \operatorname{Ind}_D^G \operatorname{Res}_D^G x`, including for nonsplit
+representations.
 
 The final theorem rewrites the full Artin coefficient sum as a finite integral linear
-combination of induction terms from cyclic subgroups of order prime to `p`. The coefficients
-work simultaneously for all `x`. This is the prime-part removal in modular Artin induction;
-the equality of the Artin sum with `|G| • x` is a separate input.
+combination of induction terms from cyclic subgroups of order prime to $`p`. The coefficients
+work simultaneously for all $`x`. This is the prime-part removal in modular Artin induction;
+the equality of the Artin sum with $`|G| \cdot x` is a separate input.
 
 ## Main results
 
-* `TauCeti.indK0_resK0_eq_relIndex_nsmul`: removal across a normal quotient of `p`-power exponent.
-* `Subgroup.exists_coprimePart_natCard_nsmul_indK0_resK0`: the coefficient identity for a cyclic
-  subgroup and its prime-to-`p` part.
-* `TauCeti.exists_linearCombination_indK0_resK0_eq_sum_artinCoeff`: the full Artin sum uses only
-  cyclic subgroups of order prime to `p`.
+* {forward}`TauCeti.indK0_resK0_eq_relIndex_nsmul`: removal across a normal quotient of $`p`-power
+  exponent.
+* {forward}`Subgroup.exists_coprimePart_natCard_nsmul_indK0_resK0`: the coefficient identity for a
+  cyclic subgroup and its prime-to-$`p` part.
+* {forward}`TauCeti.exists_linearCombination_indK0_resK0_eq_sum_artinCoeff`: the full Artin sum uses
+  only cyclic subgroups of order prime to $`p`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   §VII.3, (7.3.4).
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part II, §9.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part II, §9.2.
 -/
 
 public section
@@ -54,7 +59,7 @@ universe u
 variable {k G : Type u} [Field k] [Group G] [Finite G]
   (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- Across a normal quotient of `p`-power exponent, inducing a restricted class from the
+/-- Across a normal quotient of {lean}`p`-power exponent, inducing a restricted class from the
 smaller subgroup multiplies induction from the larger subgroup by their relative index. -/
 theorem indK0_resK0_eq_relIndex_nsmul {C D : Subgroup G} (h : D ≤ C)
     [(D.subgroupOf C).Normal] (hpow : ∀ c ∈ C, ∃ n : ℕ, c ^ p ^ n ∈ D)
@@ -68,8 +73,9 @@ theorem indK0_resK0_eq_relIndex_nsmul {C D : Subgroup G} (h : D ≤ C)
 
 omit [Fact p.Prime] in
 variable {p} in
-/-- For a finite cyclic subgroup `C`, its prime-to-`p` part `D` removes the `p`-part of the
-coefficient `|C|` in every induced restriction, uniformly in the Grothendieck class. -/
+/-- For a finite cyclic subgroup {lean}`C`, its prime-to-{lean}`p` part $`D` removes the
+{lean}`p`-part of the coefficient $`|C|` in every induced restriction, uniformly in the Grothendieck
+class. -/
 theorem _root_.Subgroup.exists_coprimePart_natCard_nsmul_indK0_resK0 (C : Subgroup G) [IsCyclic C] :
     ∃ D : Subgroup G, D ≤ C ∧ IsCyclic D ∧ ¬ p ∣ Nat.card D ∧
       D.relIndex C = p ^ (Nat.card C).factorization p ∧

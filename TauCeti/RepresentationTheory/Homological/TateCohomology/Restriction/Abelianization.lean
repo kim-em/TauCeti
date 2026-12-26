@@ -8,40 +8,47 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Abelianization
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restriction and corestriction in Tate degree `-2` on the abelianization
+# Restriction and corestriction in Tate degree $`-2` on the abelianization
 
-For a finite group `G` and trivial coefficients `A`, degree `-2` Tate cohomology is
-`H_Tate⁻²(G, A) ≃ Gᵃᵇ ⊗ A` (`TauCeti.TateCohomology.HNegTwoAddEquivTensorOfIsTrivial`). This file
-identifies the two change-of-group maps in this degree under that identification:
+For a finite group $`G` and trivial coefficients $`A`, degree $`-2` Tate cohomology is
+$`H_{\mathrm{Tate}}^{-2}(G, A) \simeq G^{\mathrm{ab}} \otimes A`
+({name}`TauCeti.TateCohomology.HNegTwoAddEquivTensorOfIsTrivial`). This file identifies the two
+change-of-group maps in this degree under that identification:
 
-* restriction to a subgroup `S ≤ G`, `H_Tate⁻²(G, A) ⟶ H_Tate⁻²(S, A)`, is the
-  group-theoretic transfer (Verlagerung) `Gᵃᵇ → Sᵃᵇ`, tensored with `A`;
-* corestriction along a homomorphism `f : H →* G`, `H_Tate⁻²(H, A) ⟶ H_Tate⁻²(G, A)`, is
-  `Group.Abelianization.map f`, tensored with `A`.
+* restriction to a subgroup $`S \le G`,
+  $`H_{\mathrm{Tate}}^{-2}(G, A) \to H_{\mathrm{Tate}}^{-2}(S, A)`, is the group-theoretic transfer
+  (Verlagerung) $`G^{\mathrm{ab}} \to S^{\mathrm{ab}}`, tensored with $`A`;
+* corestriction along a homomorphism $`f : H \to G`,
+  $`H_{\mathrm{Tate}}^{-2}(H, A) \to H_{\mathrm{Tate}}^{-2}(G, A)`, is
+  {name}`Group.Abelianization.map` applied to $`f`, tensored with $`A`.
 
-Together they make the identification `H_Tate⁻²(G, A) ≃ Gᵃᵇ ⊗ A` natural in the group: a
-statement about restriction or corestriction in Tate degree `-2` can be transported to the
-corresponding statement about the Verlagerung or `Group.Abelianization.map`. For `A = ℤ`, these are
-the
-compatibilities of the identification `H_Tate⁻²(G, ℤ) ≃ Gᵃᵇ` with restriction and corestriction
-that the reciprocity isomorphism `Gᵃᵇ ≃ H_Tate⁰(G, C)` inherits.
+Together they make the identification
+$`H_{\mathrm{Tate}}^{-2}(G, A) \simeq G^{\mathrm{ab}} \otimes A` natural in the group: a statement
+about restriction or corestriction in Tate degree $`-2` can be transported to the corresponding
+statement about the Verlagerung or {name}`Group.Abelianization.map`. For $`A = \mathbb{Z}`, these
+are the compatibilities of the identification
+$`H_{\mathrm{Tate}}^{-2}(G, \mathbb{Z}) \simeq G^{\mathrm{ab}}` with restriction and corestriction
+that the reciprocity isomorphism $`G^{\mathrm{ab}} \simeq H_{\mathrm{Tate}}^{0}(G, C)` inherits.
 
 ## Main results
 
-* `TauCeti.TateCohomology.HNegTwoAddEquivTensorOfIsTrivial_HNegTwoRes`: restriction in degree `-2`
-  is the Verlagerung.
-* `TauCeti.TateCohomology.HNegTwoAddEquivTensorOfIsTrivial_HNegTwoCor`: corestriction in degree
-  `-2` is the map induced on abelianizations.
-* `TauCeti.TateCohomology.HNegTwoAddEquivAbelianization_map`: with integral coefficients, Tate
-  cohomology along an isomorphism of finite groups is, in degree `-2`, the induced isomorphism of
-  abelianizations.
+* {forward}`TauCeti.TateCohomology.HNegTwoAddEquivTensorOfIsTrivial_HNegTwoRes`: restriction in
+  degree $`-2` is the Verlagerung.
+* {forward}`TauCeti.TateCohomology.HNegTwoAddEquivTensorOfIsTrivial_HNegTwoCor`: corestriction in
+  degree $`-2` is the map induced on abelianizations.
+* {forward}`TauCeti.TateCohomology.HNegTwoAddEquivAbelianization_map`: with integral coefficients,
+  Tate cohomology along an isomorphism of finite groups is, in degree $`-2`, the induced isomorphism
+  of abelianizations.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter VII, §8 and Chapter XI, §3.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§4–5.
+* J.-P. Serre, _Local Fields_, Chapter VII, §8 and Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§4–5.
 -/
 
 public noncomputable section
@@ -61,10 +68,13 @@ variable (S : Subgroup G) (A : Rep k G)
 
 attribute [local instance] Subgroup.fintypeOfFinite
 
-/-- **Restriction in Tate degree `-2` is the Verlagerung.** For a subgroup `S` of a finite group
-`G` and trivial coefficients `A`, restriction `H_Tate⁻²(G, A) ⟶ H_Tate⁻²(S, A)` becomes
-`V ⊗ id : Gᵃᵇ ⊗ A → Sᵃᵇ ⊗ A` under the identifications `H_Tate⁻² ≃ (-)ᵃᵇ ⊗ A`, where `V` is
-`Group.Abelianization.transfer S`. -/
+/-- *Restriction in Tate degree $`-2` is the Verlagerung.* For a subgroup {lean}`S` of a finite
+group {lean}`G` and trivial coefficients {lean}`A`, restriction
+$`H_{\mathrm{Tate}}^{-2}(G, A) \to H_{\mathrm{Tate}}^{-2}(S, A)` becomes
+$`V \otimes id : G^{\mathrm{ab}} \otimes A \to S^{\mathrm{ab}} \otimes A` under the identifications
+$`H_{\mathrm{Tate}}^{-2} \simeq (-)^{\mathrm{ab}} \otimes A`, where {name}`V` is
+{lean}`Group.Abelianization.transfer S`.
+-/
 @[simp]
 theorem HNegTwoAddEquivTensorOfIsTrivial_HNegTwoRes [A.IsTrivial] (x : tateCohomology A (-2)) :
     HNegTwoAddEquivTensorOfIsTrivial (res S.subtype A) (HNegTwoRes A S x) =
@@ -79,11 +89,12 @@ theorem HNegTwoAddEquivTensorOfIsTrivial_HNegTwoRes [A.IsTrivial] (x : tateCohom
 
 end Restriction
 
-/-- **Corestriction in Tate degree `-2` is the map induced on abelianizations.** For a
-homomorphism `f : H →* G` of finite groups and trivial coefficients `A`, corestriction
-`H_Tate⁻²(H, A) ⟶ H_Tate⁻²(G, A)` becomes `Group.Abelianization.map f ⊗ id : Hᵃᵇ ⊗ A → Gᵃᵇ ⊗ A`
-under the
-identifications `H_Tate⁻² ≃ (-)ᵃᵇ ⊗ A`. -/
+/-- *Corestriction in Tate degree $`-2` is the map induced on abelianizations.* For a homomorphism
+{lean}`f : H →* G` of finite groups and trivial coefficients {lean}`A`, corestriction
+$`H_{\mathrm{Tate}}^{-2}(H, A) \to H_{\mathrm{Tate}}^{-2}(G, A)` becomes
+{name}`Group.Abelianization.map` of $`f` tensored with the identity,
+$`H^{\mathrm{ab}} \otimes A \to G^{\mathrm{ab}} \otimes A`, under the identifications
+$`H_{\mathrm{Tate}}^{-2} \simeq (-)^{\mathrm{ab}} \otimes A`. -/
 @[simp]
 theorem HNegTwoAddEquivTensorOfIsTrivial_HNegTwoCor {H : Type u} [Group H] [Fintype H]
     (A : Rep k G) [A.IsTrivial] (f : H →* G) (y : tateCohomology (res f A) (-2)) :
@@ -104,7 +115,7 @@ variable {G : Type} [Group G] [Fintype G]
 
 attribute [local instance] Subgroup.fintypeOfFinite
 
-/-- Under the integral degree-`-2` identification, restriction to a subgroup is the
+/-- Under the integral degree-$`-2` identification, restriction to a subgroup is the
 group-theoretic transfer. -/
 @[simp]
 theorem HNegTwoAddEquivAbelianization_HNegTwoRes (S : Subgroup G)
@@ -119,7 +130,7 @@ theorem HNegTwoAddEquivAbelianization_HNegTwoRes (S : Subgroup G)
     LinearMap.rid_rTensor_apply, HNegTwoAddEquivAbelianization_apply,
     AddMonoidHom.coe_toIntLinearMap]
 
-/-- Under the integral degree-`-2` identification, corestriction along a homomorphism is the
+/-- Under the integral degree-$`-2` identification, corestriction along a homomorphism is the
 map that it induces on abelianizations. -/
 @[simp]
 theorem HNegTwoAddEquivAbelianization_HNegTwoCor {H : Type} [Group H] [Fintype H]
@@ -135,9 +146,9 @@ theorem HNegTwoAddEquivAbelianization_HNegTwoCor {H : Type} [Group H] [Fintype H
     HNegTwoAddEquivTensorOfIsTrivial_HNegTwoCor,
     LinearMap.rid_rTensor_apply, AddMonoidHom.coe_toIntLinearMap]
 
-/-- **The integral degree-`-2` identification is natural along isomorphisms of groups**: Tate
-cohomology along an isomorphism `e : G ≃* H` of finite groups, with integral coefficients, is the
-isomorphism `Gᵃᵇ ≃ Hᵃᵇ` induced by `e` in degree `-2`. -/
+/-- *The integral degree-$`-2` identification is natural along isomorphisms of groups*: Tate
+cohomology along an isomorphism {lean}`e : G ≃* H` of finite groups, with integral coefficients, is
+the isomorphism $`G^{\mathrm{ab}} \simeq H^{\mathrm{ab}}` induced by {lean}`e` in degree $`-2`. -/
 @[simp]
 theorem HNegTwoAddEquivAbelianization_map {H : Type} [Group H] [Fintype H] (e : G ≃* H)
     (x : tateCohomology (Rep.trivial ℤ G ℤ) (-2)) :

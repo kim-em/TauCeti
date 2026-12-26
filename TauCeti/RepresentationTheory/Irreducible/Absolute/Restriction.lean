@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Irreducible.Absolute
 
+set_option doc.verso true
+
 /-!
 # Absolute irreducibility under restriction and inflation
 

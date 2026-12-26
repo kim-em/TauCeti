@@ -8,11 +8,13 @@ module
 public import TauCeti.RepresentationTheory.KLR.PolynomialNilCoxeter.Basic
 public import TauCeti.GroupTheory.Coxeter.NilCoxeter.Grading
 
+set_option doc.verso true
+
 /-!
 # Crossing degrees in the polynomial–nilCoxeter model
 
 The polynomial–nilCoxeter algebra is graded by permutation length: polynomial families
-have degree zero, and `f e(i) T_w` has degree `length w`. This is the grading that
+have degree zero, and $`f e(i) T_w` has degree $`\operatorname{length}(w)`. This is the grading that
 corresponds to crossing number in the associated graded of a quiver Hecke algebra.
 It is independent of the dot degrees and of all KLR parameters.
 
@@ -23,7 +25,7 @@ infinitely many colours, where polynomial families form a product.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
 -/
 
 public section
@@ -36,7 +38,7 @@ open MvPolynomial
 
 variable (R I : Type*) [CommSemiring R] (n : ℕ)
 
-/-- The degree-`d` part of the polynomial–nilCoxeter algebra for crossing number.
+/-- The degree-{lean}`d` part of the polynomial–nilCoxeter algebra for crossing number.
 All polynomial coefficients have degree zero. -/
 def polynomialNilCoxeterLengthPiece (d : ℕ) :
     Submodule R (polynomialNilCoxeterAlgebra R I n) :=
@@ -49,8 +51,8 @@ theorem polynomialNilCoxeterLengthPiece_def (d : ℕ) :
       ((permCoxeterSystem n).skewNilCoxeterLengthPiece
         (sequencePolynomialAction R I n) d).restrictScalars R := (rfl)
 
-/-- An element has crossing degree `d` precisely when its nonzero permutation
-coordinates all have Coxeter length `d`. -/
+/-- An element has crossing degree {lean}`d` precisely when its nonzero permutation
+coordinates all have Coxeter length {lean}`d`. -/
 @[simp]
 theorem mem_polynomialNilCoxeterLengthPiece_iff (d : ℕ)
     (x : polynomialNilCoxeterAlgebra R I n) :
@@ -72,7 +74,7 @@ instance : SetLike.GradedMonoid (polynomialNilCoxeterLengthPiece R I n) :=
     ((permCoxeterSystem n).skewNilCoxeterLengthPiece
       (sequencePolynomialAction R I n) d).restrictScalars R))
 
-/-- The polynomial–nilCoxeter model is graded by crossing number as an `R`-algebra. -/
+/-- The polynomial–nilCoxeter model is graded by crossing number as an {lean}`R`-algebra. -/
 instance : GradedAlgebra (polynomialNilCoxeterLengthPiece R I n) :=
   inferInstanceAs (GradedAlgebra (fun d =>
     ((permCoxeterSystem n).skewNilCoxeterLengthPiece
@@ -89,7 +91,8 @@ theorem coe_decompose_polynomialNilCoxeterLengthPiece
   -- The family in polynomialNilCoxeterLengthPiece_def is precisely this restriction.
   exact DirectSum.coe_decompose_restrictScalars _ x d
 
-/-- A polynomial on one colour summand followed by `T_w` has crossing degree `length w`. -/
+/-- A polynomial on one colour summand followed by $`T_w` has crossing degree
+$`\operatorname{length}(w)`. -/
 theorem polynomialNilCoxeterTerm_mem_polynomialNilCoxeterLengthPiece (i : Fin n → I)
     (w : Equiv.Perm (Fin n)) (p : MvPolynomial (Fin n) R) :
     polynomialNilCoxeterTerm R (Fin n → I) n (sequenceLabelAction n I) i w p ∈

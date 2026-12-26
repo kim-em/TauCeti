@@ -8,19 +8,23 @@ module
 public import Mathlib.Topology.Algebra.Group.Basic
 public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of Mackey subgroups
 
-For subgroups `U` and `V` of a topological group `G` and `s : G`, the Mackey subgroup
-`TauCeti.mackeySubgroup s U V = V ⊓ sUs⁻¹`, read inside `V`, inherits openness and compactness
-from `U`.
+For subgroups $`U` and $`V` of a topological group $`G` and $`s : G`, the Mackey subgroup
+$`\operatorname{mackeySubgroup}(s, U, V) = V \sqcap sUs^{-1}`, read inside $`V`, inherits openness
+and compactness from $`U`.
 
 ## Main results
 
-* `Subgroup.isOpen_mackeySubgroup_subgroupOf`: if `U` is open, `V ⊓ sUs⁻¹` is open in `V`.
-* `Subgroup.isCompact_mackeySubgroup_subgroupOf`: if `U` is compact and `V` is closed,
-  `V ⊓ sUs⁻¹` is compact in `V`.
+* {forward}`Subgroup.isOpen_mackeySubgroup_subgroupOf`: if $`U` is open, $`V \sqcap sUs^{-1}` is
+  open in $`V`.
+* {forward}`Subgroup.isCompact_mackeySubgroup_subgroupOf`: if $`U` is compact and $`V` is closed,
+  $`V \sqcap sUs^{-1}` is compact in $`V`.
 -/
 
 public section
@@ -31,8 +35,8 @@ open TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G] (U V : Subgroup G)
 
-/-- For an open subgroup `U` of a topological group, every Mackey subgroup `V ⊓ sUs⁻¹` is open in
-`V`. -/
+/-- For an open subgroup {lean}`U` of a topological group, every Mackey subgroup
+$`V \sqcap sUs^{-1}` is open in {lean}`V`. -/
 theorem isOpen_mackeySubgroup_subgroupOf [ContinuousMul G] (hU : IsOpen (U : Set G)) (s : G) :
     IsOpen (((mackeySubgroup s U V).subgroupOf V : Subgroup V) : Set V) := by
   have h : (((mackeySubgroup s U V).subgroupOf V : Subgroup V) : Set V) =
@@ -42,8 +46,8 @@ theorem isOpen_mackeySubgroup_subgroupOf [ContinuousMul G] (hU : IsOpen (U : Set
   rw [h]
   exact hU.preimage (by fun_prop)
 
-/-- For a compact subgroup `U` and a closed subgroup `V` of a topological group, every Mackey
-subgroup `V ⊓ sUs⁻¹` is compact. -/
+/-- For a compact subgroup {lean}`U` and a closed subgroup {lean}`V` of a topological group, every
+Mackey subgroup $`V \sqcap sUs^{-1}` is compact. -/
 theorem isCompact_mackeySubgroup_subgroupOf [SeparatelyContinuousMul G]
     (hV : IsClosed (V : Set G)) (hU : IsCompact (U : Set G)) (s : G) :
     IsCompact (((mackeySubgroup s U V).subgroupOf V : Subgroup V) : Set V) := by

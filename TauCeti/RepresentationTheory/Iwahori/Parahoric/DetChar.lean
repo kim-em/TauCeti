@@ -9,47 +9,58 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Parabo
 public import TauCeti.RepresentationTheory.Iwahori.Parahoric.Character
 
 import TauCeti.Order.Monotone.FiberCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `iwahoriOne`-fixed vectors from Hall-algebra determinant-character sums
+# {name (full := TauCeti.iwahoriOne)}`iwahoriOne`-fixed vectors from Hall-algebra
+determinant-character sums
 
-Let `R` be a commutative local ring with finite residue field `k := IsLocalRing.ResidueField R`,
-let `n` and `ι` be finite linear orders, let `χ : ι → MulChar k ℂ` be an injective family of
-multiplicative characters, and let `m : ι → ℕ` satisfy `∑ a, m a = Fintype.card n`.
+Let $`R` be a commutative local ring with finite residue field $`k`, defined as
+{name}`IsLocalRing.ResidueField` of $`R`, let $`n` and $`\iota` be finite linear orders, let
+$`\chi : \iota \to \operatorname{MulChar}(k, \mathbb{C})` be an injective family of multiplicative
+characters, and let $`m : \iota \to \mathbb{N}` satisfy $`\sum_a m(a) = \operatorname{card}(n)`.
 
-Given a complex representation `ρ` of `GL n R` on `V`, a vector `x : V` fixed by the congruence
-kernel `ker (GL n R → GL n k)`, and a section `s : GL n k → GL n R` of reduction modulo the
-maximal ideal such that the conjugate Hall-algebra determinant-character sum
-`∑ g : GL n k, star ((∏ a, rankPart (m a) (χ a).detChar).toClassFunction n g) • ρ (s g) x` is
-nonzero, this file combines `TauCeti.existsUnique_monotone_card_fiber`,
-`TauCeti.HallAlgebra.exists_parabolic_eigenvector_section`, and the parahoric character descent
-lemmas of `TauCeti.RepresentationTheory.Iwahori.Parahoric.Character` to extract:
+Given a complex representation $`\rho` of $`\operatorname{GL}(n, R)` on $`V`, a vector $`x : V`
+fixed by the congruence kernel $`\ker(\operatorname{GL}(n, R) \to \operatorname{GL}(n, k))`, and a
+section $`s : \operatorname{GL} n k \to \operatorname{GL} n R` of reduction modulo the maximal ideal
+such that the conjugate Hall-algebra determinant-character sum
+$`\sum_{g \in \operatorname{GL}(n, k)} \overline{\operatorname{toClassFunction}\left(\prod_a \operatorname{rankPart}(m(a), \operatorname{detChar}(\chi(a))), n\right)(g)} \cdot \rho(s(g))(x)`
+is nonzero, this file combines {name}`TauCeti.existsUnique_monotone_card_fiber`,
+{name}`TauCeti.HallAlgebra.exists_parabolic_eigenvector_section`, and the parahoric character
+descent lemmas of {module}`TauCeti.RepresentationTheory.Iwahori.Parahoric.Character` to extract:
 
-* a monotone block labelling `b : n → ι` with fiber cardinalities `m a`;
-* a nonzero vector `y` in the `GL n R`-span of `x` that is fixed by `TauCeti.iwahoriOne n R` (the
-  subgroup of matrices upper unitriangular modulo the maximal ideal, which is the pro-`p` Iwahori
-  subgroup when `R` is the valuation ring of a nonarchimedean local field), is an eigenvector for
-  every integral diagonal matrix `GeneralLinearGroup.diagonal t` with eigenvalue
-  `∏ i, χ (b i) (residue R (t i))`, and
-  is scaled by every permutation matrix `permutationGL σ` whose permutation preserves the
+* a monotone block labelling $`b : n \to \iota` with fiber cardinalities $`m(a)`;
+* a nonzero vector $`y` in the $`\operatorname{GL}(n, R)`-span of $`x` that is fixed by
+  {name}`TauCeti.iwahoriOne` for $`n` and $`R` (the subgroup of matrices upper unitriangular modulo
+  the maximal ideal, which is the pro-$`p` Iwahori subgroup when $`R` is the valuation ring of a
+  nonarchimedean local field), is an eigenvector for every integral diagonal matrix
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` applied to $`t`
+  with eigenvalue $`\prod_i \chi(b(i))(\operatorname{residue}(R, t(i)))`, and is scaled by every
+  permutation matrix $`\operatorname{permutationGL}(\sigma)` whose permutation preserves the
   residue-unit diagonal character.
 
 ## Main results
 
-* `Representation.exists_iwahoriOne_fixed_of_sum_detChar_ne_zero`: `iwahoriOne n R`-fixed vector
-  (pro-`p` Iwahori-fixed when `R` is the valuation ring of a nonarchimedean local field) with
-  diagonal eigencharacter and permutation scaling from a nonvanishing determinant-character sum on
-  `GL n R`.
+* {forward}`Representation.exists_iwahoriOne_fixed_of_sum_detChar_ne_zero`:
+  $`\operatorname{iwahoriOne}(n, R)`-fixed vector (pro-$`p` Iwahori-fixed when $`R` is the valuation
+  ring of a nonarchimedean local field) with diagonal eigencharacter and permutation scaling from a
+  nonvanishing determinant-character sum on $`\operatorname{GL}(n, R)`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* Adapted from `src/Lib/LocalGL/Iwahori/SortedExponents.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC): the parahoric-extraction step of
-  `New.exists_sorted_of_detChar`, generalized from `GL_N(𝒪_F)` to an arbitrary commutative local
-  ring `R` with finite residue field.
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC): the parahoric-extraction step of the source's sorted-exponent lemma for determinant
+  characters, generalized from $`\operatorname{GL}_N(\mathcal{O}_F)` to an arbitrary commutative
+  local ring $`R` with finite residue field.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -63,13 +74,14 @@ variable {n ι R V : Type*} [Fintype n] [LinearOrder n] [Fintype ι] [LinearOrde
   [CommRing R] [IsLocalRing R] [Finite (ResidueField R)]
   [Fintype (GL n (ResidueField R))] [AddCommMonoid V] [Module ℂ V]
 
-/-- Nonvanishing of a conjugate Hall-algebra determinant-character sum along a section `s` of
-`GL n R → GL n (ResidueField R)` on a congruence-kernel-fixed vector `x` produces a monotone block
-labelling `b : n → ι` with fiber cardinalities `m a` and a nonzero vector `y` in the `GL n R`-span
-of `x` fixed by `iwahoriOne n R` (the subgroup of matrices upper unitriangular modulo the maximal
-ideal; the pro-`p` Iwahori subgroup when `R` is the valuation ring of a nonarchimedean local field)
-on which diagonal matrices act by `∏ i, χ (b i) (residue R (t i))` and every permutation preserving
-this residue-unit character acts by a scalar. -/
+/-- Nonvanishing of a conjugate Hall-algebra determinant-character sum along a section {lean}`s` of
+{lean}`GL n R → GL n (ResidueField R)` on a congruence-kernel-fixed vector {lean}`x` produces a
+monotone block labelling $`b : n \to \iota` with fiber cardinalities $`m(a)` and a nonzero vector
+$`y` in the {lean}`GL n R`-span of {lean}`x` fixed by {lean}`iwahoriOne n R` (the subgroup of
+matrices upper unitriangular modulo the maximal ideal; the pro-$`p` Iwahori subgroup when {lean}`R`
+is the valuation ring of a nonarchimedean local field) on which diagonal matrices act by
+$`\prod_i \chi(b(i))(\operatorname{residue}(R, t(i)))` and every permutation preserving this
+residue-unit character acts by a scalar. -/
 theorem exists_iwahoriOne_fixed_of_sum_detChar_ne_zero (ρ : Representation ℂ (GL n R) V)
     {s : GL n (ResidueField R) → GL n R}
     (hs : ∀ g : GL n (ResidueField R), GeneralLinearGroup.map (residue R) (s g) = g)

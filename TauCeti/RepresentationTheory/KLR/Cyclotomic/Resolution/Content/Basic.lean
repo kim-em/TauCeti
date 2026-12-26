@@ -8,17 +8,19 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Differential
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Concatenation
 
+set_option doc.verso true
+
 /-!
 # Fixed-content presentations for cyclotomic induction
 
 The partial cyclotomic modules carry commuting right actions of the cyclotomic block and
 of disjoint blocks. Cutting these actions by content idempotents selects the presenting
 modules for cyclotomic induction. Moving the first strand to the last transports the
-projection with block contents `(c, β)` to the projection with block contents `(β, c)`.
+projection with block contents $`(c, \beta)` to the projection with block contents $`(\beta, c)`.
 
 The resolution differential intertwines these projections. Its image on the selected
 summands is exactly the kernel of the projection to the cyclotomic induction module
-`R^Λₙ₊₁ e(β,c)`, and that projection is onto. These are right exact presentations;
+$`R^{\Lambda}_{n+1} e(\beta,c)`, and that projection is onto. These are right exact presentations;
 injectivity of the differential is a separate assertion. All results hold over arbitrary
 commutative rings and for all parameters.
 
@@ -145,7 +147,7 @@ theorem resolutionDifferential_blockContentProjection (n : ℕ) (β ν : I →�
   rw [rightAction_apply, rightAction_apply]
   exact resolutionDifferential_op_smul P Λ n _ _
 
-/-- The target content projection maps to right multiplication by `e(β,ν)` in the full
+/-- The target content projection maps to right multiplication by $`e(\beta,\nu)` in the full
 cyclotomic quotient. -/
 @[simp]
 theorem toCyclotomic_blockContentProjection (n l : ℕ) (β ν : I →₀ ℕ)
@@ -194,8 +196,8 @@ theorem exists_resolutionDifferential_eq_iff (n : ℕ) (β ν : I →₀ ℕ)
     · exact blockContentProjection_blockContentProjection P Λ _ _ _ _ _ _ _ _ _
     · rw [resolutionDifferential_blockContentProjection, hx]
 
-/-- The selected target summand maps onto the induction module `R^Λₙ₊ₗ e(β,ν)`.
-For `l = 1`, together with `exists_resolutionDifferential_eq_iff` this gives its right exact
+/-- The selected target summand maps onto the induction module $`R^{\Lambda}_{n+l} e(\beta,\nu)`.
+For $`l = 1`, together with {name}`exists_resolutionDifferential_eq_iff` this gives its right exact
 presentation by the two partial cyclotomic summands. -/
 theorem exists_toCyclotomic_eq_iff (n l : ℕ) (β ν : I →₀ ℕ)
     (z : CyclotomicQuiverHeckeAlgebra P (n + l) Λ) :

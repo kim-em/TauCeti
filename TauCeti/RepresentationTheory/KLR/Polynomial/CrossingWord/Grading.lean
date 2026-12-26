@@ -9,26 +9,29 @@ public import TauCeti.RepresentationTheory.KLR.Polynomial.CrossingWord.Basic
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Grading
 public import TauCeti.RepresentationTheory.KLR.CrossingDegree
 
+set_option doc.verso true
+
 /-!
 # Degrees of polynomial crossing words
 
 For homogeneous parameters, the polynomial operator of a crossing word has degree
-`SymmetrizableDatum.wordDegree`, with the target colours transported by the inverse of
-the word's permutation. This holds for every word, including non-reduced words, and over
-every commutative coefficient ring. The operators therefore commute with homogeneous
-projections after shifting the degree. Multiplying the input by a weighted homogeneous
-polynomial adds its weight to the operator degree, as required for polynomial–crossing
+{name (full := TauCeti.SymmetrizableDatum.wordDegree)}`SymmetrizableDatum.wordDegree`, with the
+target colours transported by the inverse of the word's permutation. This holds for every word,
+including non-reduced words, and over every commutative coefficient ring. The operators therefore
+commute with homogeneous projections after shifting the degree. Multiplying the input by a weighted
+homogeneous polynomial adds its weight to the operator degree, as required for polynomial–crossing
 normal forms.
 
-For reduced words, `SymmetrizableDatum.wordDegree_eq_permutationDegree` identifies this
-degree with the sum over inversions of the permutation at the source colours. Thus the
-degree of a reduced normal form is independent of the choice of reduced expression.
+For reduced words,
+{name (full := TauCeti.SymmetrizableDatum.wordDegree_eq_permutationDegree)}`SymmetrizableDatum.wordDegree_eq_permutationDegree`
+identifies this degree with the sum over inversions of the permutation at the source colours. Thus
+the degree of a reduced normal form is independent of the choice of reduced expression.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3, for the graded polynomial representation and its normal forms.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3.
 -/
 
 public section

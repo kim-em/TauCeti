@@ -6,34 +6,41 @@ Authors: Claude
 module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate cup product along an isomorphism of finite groups
 
-A compatible pair `(e, φ)`, a group isomorphism `e : G ≃* H` together with a linear map `φ` from a
-`G`-representation `M` to an `H`-representation `N` satisfying `φ ∘ ρ g = σ (e g) ∘ φ`, induces
-Mathlib's map `TateCohomology.map` on Tate cohomology in every degree, through
-`Representation.IsIntertwiningMap.toRes`. This file proves that these
-maps are compatible with the Tate cup product in all integer bidegrees: for morphisms
-`f₁ : M₁ ⟶ Res(e)(N₁)` and `f₂ : M₂ ⟶ Res(e)(N₂)`, the tensor product `f₁ ⊗ f₂` carries `x ∪ y` to
-the cup product of the images of `x` and `y` (`TauCeti.TateCohomology.map_cup`), and so, for
-compatible pairs `(e, φ₁)` and `(e, φ₂)`, does the pair `(e, φ₁ ⊗ φ₂)`
-(`TauCeti.TateCohomology.map_cup_toRes`).
+A compatible pair $`(e, \varphi)`, a group isomorphism $`e : G \simeq_{*} H` together with a linear
+map $`\varphi` from a $`G`-representation $`M` to an $`H`-representation $`N` satisfying
+$`\varphi \circ \rho(g) = \sigma(e(g)) \circ \varphi`, induces Mathlib's map
+{name}`TateCohomology.map` on Tate cohomology in every degree, through
+{name}`Representation.IsIntertwiningMap.toRes`. This file proves that these maps are compatible with
+the Tate cup product in all integer bidegrees: for morphisms
+$`f_1 : M_1 \longrightarrow \operatorname{Res}(e)(N_1)` and
+$`f_2 : M_2 \longrightarrow \operatorname{Res}(e)(N_2)`, the tensor product $`f_1 \otimes f_2`
+carries $`x \cup y` to the cup product of the images of $`x` and $`y`
+({forward}`TauCeti.TateCohomology.map_cup`), and so, for compatible pairs $`(e, \varphi_1)` and
+$`(e, \varphi_2)`, does the pair $`(e, \varphi_1 \otimes \varphi_2)`
+({forward}`TauCeti.TateCohomology.map_cup_toRes`).
 
 The main application is conjugation of a finite normal layer of a class formation, under which
 cup product with the fundamental class, and hence the Artin map, is equivariant.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.map_cup`: the maps along one isomorphism of any two morphisms
-  `M₁ ⟶ Res(e)(N₁)` and `M₂ ⟶ Res(e)(N₂)` are compatible with the cup product.
-* `TauCeti.TateCohomology.map_cup_toRes`: every pair of compatible pairs along the same
+* {forward}`TauCeti.TateCohomology.map_cup`: the maps along one isomorphism of any two morphisms
+  $`M_1 \longrightarrow \operatorname{Res}(e)(N_1)` and
+  $`M_2 \longrightarrow \operatorname{Res}(e)(N_2)` are compatible with the cup product.
+* {forward}`TauCeti.TateCohomology.map_cup_toRes`: every pair of compatible pairs along the same
   isomorphism is compatible with the cup product.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter V, §3 and Chapter VI, §5.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, Chapter I, §5.
+* K. S. Brown, _Cohomology of Groups_, Chapter V, §3 and Chapter VI, §5.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, Chapter I, §5.
 -/
 
 public noncomputable section
@@ -64,8 +71,8 @@ section Res
 
 variable (e : G ≃* H) (N₁ : Rep k H)
 
-/-- The connecting maps of a short exact sequence of `H`-representations and of its restriction
-along `e` are intertwined by the pairs `Res(e)(N) → N`. -/
+/-- The connecting maps of a short exact sequence of {lean}`H`-representations and of its
+restriction along {lean}`e` are intertwined by the pairs $`\operatorname{Res}(e)(N) \to N`. -/
 private theorem δ_comp_map_res {S : ShortComplex (Rep k H)} (hS : S.ShortExact) (r : ℤ) :
     _root_.TateCohomology.δ ((shortExact_res (e : G →* H)).2 hS) r ≫
         TateCohomology.map e (Rep.isIntertwiningMap_res S.X₁ (e : G →* H)).toRes (r + 1) =
@@ -74,8 +81,9 @@ private theorem δ_comp_map_res {S : ShortComplex (Rep k H)} (hS : S.ShortExact)
   δ_comp_map _ hS _ (Rep.isIntertwiningMap_res S.X₂ (e : G →* H)).toRes _ (by ext; simp)
     (by ext; simp) r
 
-/-- The connecting maps of the tensor product with `N₁` of a `k`-split short exact sequence of
-`H`-representations and of its restriction along `e` are intertwined by the tensor pairs. -/
+/-- The connecting maps of the tensor product with {lean}`N₁` of a {lean}`k`-split short exact
+sequence of {lean}`H`-representations and of its restriction along {lean}`e` are intertwined by the
+tensor pairs. -/
 private theorem δ_comp_resTensorMap {D : ShortComplex (Rep k H)} (hD : D.ShortExact)
     {r : D.X₂.V →ₗ[k] D.X₁.V} (hr : Function.LeftInverse r D.f.hom) (n : ℤ) :
     _root_.TateCohomology.δ (haveI := ((shortExact_res (e : G →* H)).2 hD).epi_g;
@@ -98,8 +106,9 @@ private theorem δ_comp_resTensorMap {D : ShortComplex (Rep k H)} (hD : D.ShortE
     (Rep.isIntertwiningMap_tensor_res N₁ D.X₃ (e : G →* H)).toRes
     (TensorProduct.ext' fun _ _ ↦ by simp) (TensorProduct.ext' fun _ _ ↦ by simp) n
 
-/-- In bidegree `(p, 0)`: the cup product with the class of an invariant `y` is induced by the
-morphism `m ↦ m ⊗ y`, and the pairs `Res(e)(N) → N` are natural in such morphisms. -/
+/-- In bidegree $`(p, 0)`: the cup product with the class of an invariant {lean}`y` is induced by
+the morphism $`m \mapsto m \otimes y`, and the pairs $`\operatorname{Res}(e)(N) \to N` are natural
+in such morphisms. -/
 private theorem cupH0_map_res (N₂ : Rep k H) (p : ℤ)
     (x : tateCohomology (Rep.res (e : G →* H) N₁) p)
     (y : tateCohomology (Rep.res (e : G →* H) N₂) 0) :
@@ -127,8 +136,8 @@ private theorem cupH0_map_res (N₂ : Rep k H) (p : ℤ)
     rw [TensorProduct.map_tmul, mapInvariants_apply_coe, IsIntertwiningMap.toRes_hom_toLinearMap]
     rfl
 
-/-- On the source group, transport of `x ∪ δ y` is `(-1)^p δ` of the transport of `x ∪ y`, for
-a sequence `D` of `H`-representations split by `r`. -/
+/-- On the source group, transport of $`x \cup \delta y` is $`(-1)^p \delta` of the transport of
+$`x \cup y`, for a sequence {lean}`D` of {lean}`H`-representations split by {lean}`r`. -/
 private theorem map_res_cup_δ {D : ShortComplex (Rep k H)} (hD : D.ShortExact)
     {r : D.X₂.V →ₗ[k] D.X₁.V} (hr : Function.LeftInverse r D.f.hom) {p q n : ℤ} (h : p + q = n)
     (x : tateCohomology (Rep.res (e : G →* H) N₁) p)
@@ -150,8 +159,8 @@ private theorem map_res_cup_δ {D : ShortComplex (Rep k H)} (hD : D.ShortExact)
   exact congrArg ((p.negOnePow : ℤ) • ·)
     (ConcreteCategory.congr_hom (δ_comp_resTensorMap e N₁ hD hr n) _)
 
-/-- On the target group, `x ∪` the transport of `δ y` is `(-1)^p δ (x ∪` the transport of `y)`,
-for a sequence `D` of `H`-representations split by `r`. -/
+/-- On the target group, $`x \cup` the transport of $`\delta y` is $`(-1)^p \delta (x \cup` the
+transport of $`y)`, for a sequence {lean}`D` of {lean}`H`-representations split by {lean}`r`. -/
 private theorem cup_map_res_δ {D : ShortComplex (Rep k H)} (hD : D.ShortExact)
     {r : D.X₂.V →ₗ[k] D.X₁.V} (hr : Function.LeftInverse r D.f.hom) {p q n : ℤ} (h : p + q = n)
     (x : tateCohomology N₁ p) (y : tateCohomology (Rep.res (e : G →* H) D.X₃) q) :
@@ -165,7 +174,7 @@ private theorem cup_map_res_δ {D : ShortComplex (Rep k H)} (hD : D.ShortExact)
   rw [← ModuleCat.comp_apply, δ_comp_map_res e hD, ModuleCat.comp_apply]
   exact cup_δ_of_leftInverse N₁ hD hr h x _
 
-/-- The base case: bidegree `(p, 0)`. -/
+/-- The base case: bidegree $`(p, 0)`. -/
 private theorem map_res_cup_zero_right (N₂ : Rep k H) {p r : ℤ} (h : p + 0 = r)
     (x : tateCohomology (Rep.res (e : G →* H) N₁) p)
     (y : tateCohomology (Rep.res (e : G →* H) N₂) 0) :
@@ -177,9 +186,9 @@ private theorem map_res_cup_zero_right (N₂ : Rep k H) {p r : ℤ} (h : p + 0 =
   rw [cup_zero_right, cup_zero_right]
   exact cupH0_map_res e N₁ N₂ p x y
 
-/-- The upward step: every class of degree `q + 1` of the restriction is a connecting image from
-the restricted upward shift, so the claim in degree `q` for the upward shift gives it in degree
-`q + 1`. -/
+/-- The upward step: every class of degree $`q + 1` of the restriction is a connecting image from
+the restricted upward shift, so the claim in degree {lean}`q` for the upward shift gives it in
+degree $`q + 1`. -/
 private theorem map_res_cup_add_one (N₂ : Rep k H) {p q r : ℤ} (h : p + q = r)
     (x : tateCohomology (Rep.res (e : G →* H) N₁) p)
     (ih : ∀ y : tateCohomology (Rep.res (e : G →* H) (dimensionShiftUp N₂)) q,
@@ -221,7 +230,7 @@ private theorem map_res_cup_add_one (N₂ : Rep k H) {p q r : ℤ} (h : p + q = 
     cup_map_res_δ e N₁ hD (leftInverse_coindBotUnit N₂) h]
 
 /-- The downward step: the connecting map of the tensored downward shift is injective, so the
-claim in degree `q + 1` for the downward shift gives it in degree `q`. -/
+claim in degree $`q + 1` for the downward shift gives it in degree {lean}`q`. -/
 private theorem map_res_cup_of_add_one (N₂ : Rep k H) {p q r : ℤ} (h : p + q = r)
     (x : tateCohomology (Rep.res (e : G →* H) N₁) p)
     (ih : ∀ y : tateCohomology (Rep.res (e : G →* H) (dimensionShiftDown N₂)) (q + 1),
@@ -258,7 +267,7 @@ private theorem map_res_cup_of_add_one (N₂ : Rep k H) {p q r : ℤ} (h : p + q
   rw [map_res_cup_δ e N₁ hD hs h x y, cup_map_res_δ e N₁ hD hs h _ y] at key
   exact smul_left_cancel _ key
 
-/-- The cup product commutes with the pairs `Res(e)(N) → N`, in every bidegree. -/
+/-- The cup product commutes with the pairs $`\operatorname{Res}(e)(N) \to N`, in every bidegree. -/
 private theorem map_res_cup (N₂ : Rep k H) (p q r : ℤ) (h : p + q = r)
     (x : tateCohomology (Rep.res (e : G →* H) N₁) p)
     (y : tateCohomology (Rep.res (e : G →* H) N₂) q) :
@@ -286,11 +295,13 @@ private theorem map_res_cup (N₂ : Rep k H) (p q r : ℤ) (h : p + q = r)
 
 end Res
 
-/-- **The Tate cup product is natural along an isomorphism of finite groups.** For morphisms
-`f₁ : M₁ ⟶ Res(e)(N₁)` and `f₂ : M₂ ⟶ Res(e)(N₂)` along one isomorphism `e : G ≃* H` of finite
-groups, the tensor product `f₁ ⊗ f₂`, followed by the identification
-`Res(e)(N₁) ⊗ Res(e)(N₂) = Res(e)(N₁ ⊗ N₂)`, carries `x ∪ y` to the cup product of the images of
-`x` and `y`, in every bidegree. -/
+/-- *The Tate cup product is natural along an isomorphism of finite groups.* For morphisms
+$`f_1 : M_1 \longrightarrow \operatorname{Res}(e)(N_1)` and
+$`f_2 : M_2 \longrightarrow \operatorname{Res}(e)(N_2)` along one isomorphism {lean}`e : G ≃* H` of
+finite groups, the tensor product $`f_1 \otimes f_2`, followed by the identification
+$`\operatorname{Res}(e)(N_1) \otimes \operatorname{Res}(e)(N_2) = \operatorname{Res}(e)(N_1 \otimes N_2)`,
+carries $`x \cup y` to the cup product of the images of {lean}`x` and {lean}`y`, in every bidegree.
+-/
 theorem map_cup {e : G ≃* H} {M₁ M₂ : Rep k G} {N₁ N₂ : Rep k H}
     (f₁ : M₁ ⟶ Rep.res (e : G →* H) N₁) (f₂ : M₂ ⟶ Rep.res (e : G →* H) N₂) (p q r : ℤ)
     (h : p + q = r) (x : tateCohomology M₁ p) (y : tateCohomology M₂ q) :
@@ -312,10 +323,11 @@ theorem map_cup {e : G ≃* H} {M₁ M₂ : Rep k G} {N₁ N₂ : Rep k H}
     tensorHom_def, CategoryTheory.Functor.map_comp, ModuleCat.comp_apply, ← cup_map_left,
     ← cup_map_right]
 
-/-- **The Tate cup product is natural along compatible pairs**: `map_cup` for compatible pairs
-`(e, φ₁)` from `M₁` to `N₁` and `(e, φ₂)` from `M₂` to `N₂`, read through
-`Representation.IsIntertwiningMap.toRes`. The pair `(e, φ₁ ⊗ φ₂)` carries `x ∪ y` to the cup
-product of the images of `x` and `y`, in every bidegree. -/
+/-- *The Tate cup product is natural along compatible pairs*: {name}`map_cup` for compatible pairs
+$`(e, \varphi_1)` from {lean}`M₁` to {lean}`N₁` and $`(e, \varphi_2)` from {lean}`M₂` to {lean}`N₂`,
+read through {name}`Representation.IsIntertwiningMap.toRes`. The pair
+$`(e, \varphi_1 \otimes \varphi_2)` carries $`x \cup y` to the cup product of the images of
+{lean}`x` and {lean}`y`, in every bidegree. -/
 theorem map_cup_toRes {e : G ≃* H} {M₁ M₂ : Rep k G} {N₁ N₂ : Rep k H} {φ₁ : M₁.V →ₗ[k] N₁.V}
     {φ₂ : M₂.V →ₗ[k] N₂.V} (h₁ : M₁.ρ.IsIntertwiningMap (N₁.ρ.comp (e : G →* H)) φ₁)
     (h₂ : M₂.ρ.IsIntertwiningMap (N₂.ρ.comp (e : G →* H)) φ₂) (p q r : ℤ) (h : p + q = r)

@@ -11,27 +11,34 @@ import TauCeti.RepresentationTheory.Homological.TateCohomology.Finite
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Permutation.Basic
 public import TauCeti.RepresentationTheory.Augmentation.Basic
 
+set_option doc.verso true
+
 /-!
 # Herbrand quotient of the sum-zero permutation lattice
 
-For a finite cyclic group `G` acting on a nonempty finite set `X`, the integral sum-zero
-permutation lattice has Herbrand quotient `∏ ω, |G_ω| / |G|`. The denominator comes from the
-trivial quotient in the augmentation sequence `0 → ker(sum) → ℤ[X] → ℤ → 0`.
+For a finite cyclic group $`G` acting on a nonempty finite set $`X`, the integral sum-zero
+permutation lattice has Herbrand quotient $`\prod_{\omega} |G_\omega| / |G|`. The denominator comes
+from the trivial quotient in the augmentation sequence
+$`0 \to \ker(\operatorname{sum}) \to \mathbb{Z}[X] \to \mathbb{Z} \to 0`.
 
-This computes the lattice used in the logarithmic description of `S`-units: the permutation
-basis indexes the places above `S`, the stabilizers are decomposition groups, and the sum-zero
-hyperplane encodes the product formula. Comparing an `S`-unit lattice with this lattice still
+This computes the lattice used in the logarithmic description of $`S`-units: the permutation
+basis indexes the places above $`S`, the stabilizers are decomposition groups, and the sum-zero
+hyperplane encodes the product formula. Comparing an $`S`-unit lattice with this lattice still
 requires an equivariant logarithmic comparison.
 
-The calculation uses `herbrandQuotient_ofMulAction`,
-`herbrandQuotient_eq_mul_of_shortExact` and `herbrandQuotient_trivial_int_eq_card`.
-Finiteness in degree `-1` follows from the augmentation long exact sequence and the
-identification `HNegTwoAddEquivAbelianization` of degree `-2` for the trivial integral module.
+The calculation uses
+{name (full := TauCeti.TateCohomology.herbrandQuotient_ofMulAction)}`herbrandQuotient_ofMulAction`,
+{name (full := TauCeti.TateCohomology.herbrandQuotient_eq_mul_of_shortExact)}`herbrandQuotient_eq_mul_of_shortExact`
+and
+{name (full := TauCeti.TateCohomology.herbrandQuotient_trivial_int_eq_card)}`herbrandQuotient_trivial_int_eq_card`.
+Finiteness in degree $`-1` follows from the augmentation long exact sequence and the identification
+{name (full := TauCeti.TateCohomology.HNegTwoAddEquivAbelianization)}`HNegTwoAddEquivAbelianization`
+of degree $`-2` for the trivial integral module.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §3.
-* J. Tate, *Global class field theory*, in Cassels and Fröhlich, *Algebraic Number Theory*,
+* J. S. Milne, _Class Field Theory_, Chapter VII, §3.
+* J. Tate, _Global class field theory_, in Cassels and Fröhlich, _Algebraic Number Theory_,
   Chapter VII.
 -/
 
@@ -71,7 +78,7 @@ theorem herbrandQuotient_augmentationSubrepresentation_eq_div [Nonempty X] [IsCy
   exact (eq_div_iff (Nat.cast_ne_zero.mpr (Nat.card_pos.ne' : Nat.card G ≠ 0))).2 h.symm
 
 /-- The sum-zero permutation lattice has Herbrand quotient the product of orbit stabilizer
-orders divided by the group order. The set must be nonempty for augmentation onto `ℤ`. -/
+orders divided by the group order. The set must be nonempty for augmentation onto $`\mathbb{Z}`. -/
 theorem herbrandQuotient_augmentationSubrepresentation [Nonempty X] [IsCyclic G]
     [Fintype (orbitRel.Quotient G X)] :
     herbrandQuotient (Rep.of (augmentationSubrepresentation ℤ G X).toRepresentation) =

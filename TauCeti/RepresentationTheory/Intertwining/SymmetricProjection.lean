@@ -8,23 +8,26 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwining symmetric projections
 
-For a representation `ρ` of a monoid on an inner product space, an intertwining map `p` from `ρ`
-to itself that is a symmetric projection is the orthogonal projection onto its range, and that
-orthogonal projection commutes with the action. No unitarity of `ρ` is needed.
+For a representation $`\rho` of a monoid on an inner product space, an intertwining map $`p` from
+$`\rho` to itself that is a symmetric projection is the orthogonal projection onto its range, and
+that orthogonal projection commutes with the action. No unitarity of $`\rho` is needed.
 
 These lemmas are extracted from TauCetiProject/TauCeti#50604 by sqrt-of-2, where they were
 inline steps of the spreading argument.
 
 ## Main statements
 
-* `Representation.IntertwiningMap.apply_eq_starProjection_range`: an intertwining symmetric
+* {forward}`Representation.IntertwiningMap.apply_eq_starProjection_range`: an intertwining symmetric
   projection is the orthogonal projection onto its range.
-* `Representation.IntertwiningMap.starProjection_range_apply_comm`: this orthogonal projection
-  commutes with the action.
+* {forward}`Representation.IntertwiningMap.starProjection_range_apply_comm`: this orthogonal
+  projection commutes with the action.
 -/
 
 public section

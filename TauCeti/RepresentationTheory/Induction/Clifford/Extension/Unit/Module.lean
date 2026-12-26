@@ -9,22 +9,24 @@ public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Unit.Bas
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.FiniteDimensional
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Module
 
+set_option doc.verso true
+
 /-!
 # The crossed-product-linear Clifford unit
 
 Reconstructing a finite-dimensional multiplicity module and then taking its normal-subgroup
-multiplicities recovers the original module over the full opposite-commutant crossed product.
-The comparison sends `m` to the intertwiner `x ↦ m ⊗ x`. It respects both the commutant
-coefficients and the section operators, so it preserves the algebra action rather than only
-the underlying vector space. The prescribed normal-subgroup representation is simple;
-no splitting-field, Maschke, or finite-inertia-quotient assumption is needed.
+multiplicities recovers the original module over the full opposite-commutant crossed product. The
+comparison sends $`m` to the intertwiner $`x \mapsto m \otimes x`. It respects both the commutant
+coefficients and the section operators, so it preserves the algebra action rather than only the
+underlying vector space. The prescribed normal-subgroup representation is simple; no
+splitting-field, Maschke, or finite-inertia-quotient assumption is needed.
 
-The linear bijection is `FDRep.cliffordReconstructionUnitEquiv`. The algebra-linearity
+The linear bijection is {name}`FDRep.cliffordReconstructionUnitEquiv`. The algebra-linearity
 uses the balanced tensor relation and the conjugation formula for multiplicities.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public noncomputable section

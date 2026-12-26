@@ -7,40 +7,47 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Associativity
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded commutativity of the Tate cup product
 
-For a finite group `G`, the tensor braiding identifies the two orders of the Tate cup product up to
-the Koszul sign: for classes `x` of degree `p` and `y` of degree `q`,
+For a finite group $`G`, the tensor braiding identifies the two orders of the Tate cup product up to
+the Koszul sign: for classes $`x` of degree $`p` and $`y` of degree $`q`,
 
-`β (x ∪ y) = (-1)^(p * q) (y ∪ x)` (`TauCeti.TateCohomology.cup_gradedComm`).
+$`\beta (x \cup y) = (-1)^{p \cdot q} (y \cup x)`
+({forward}`TauCeti.TateCohomology.cup_gradedComm`).
 
-When one class has degree zero the sign is trivial, and the result is built into the construction
-of the all-degree product. The product in bidegree `(p, 0)` is `cupH0`, while the product in
-bidegree `(0, p)` is its opposite transported through the tensor braiding (`cup0H`). The symmetry
-identity for the braiding then gives both edge forms.
+When one class has degree zero the sign is trivial, and the result is built into the construction of
+the all-degree product. The product in bidegree $`(p, 0)` is {name}`TauCeti.TateCohomology.cupH0`,
+while the product in bidegree $`(0, p)` is its opposite transported through the tensor braiding
+({name}`TauCeti.TateCohomology.cup0H`). The symmetry identity for the braiding then gives both edge
+forms.
 
-The general case follows by induction on the second degree `q`, through the upward and downward
+The general case follows by induction on the second degree $`q`, through the upward and downward
 dimension-shifting sequences of the second coefficient representation. On the left, the cup product
-with a shifted class satisfies `x ∪ δ y = (-1)^p δ (x ∪ y)` by definition, and the braiding commutes
-with the connecting maps. On the right, `δ y ∪ x = δ (y ∪ x)` because the dimension-shifting
-sequences split `k`-linearly (`TauCeti.TateCohomology.δ_cup_of_leftInverse`). The extra sign
-`(-1)^p` is the change of the Koszul sign from `(-1)^(p * q)` to `(-1)^(p * (q + 1))`.
+with a shifted class satisfies $`x \cup \delta y = (-1)^p \delta (x \cup y)` by definition, and the
+braiding commutes with the connecting maps. On the right, $`\delta y \cup x = \delta (y \cup x)`
+because the dimension-shifting sequences split $`k`-linearly
+({name}`TauCeti.TateCohomology.δ_cup_of_leftInverse`). The extra sign $`(-1)^p` is the change of the
+Koszul sign from $`(-1)^{p \cdot q}` to $`(-1)^{p \cdot (q + 1)}`.
 
 ## Main statements
 
-* `TauCeti.TateCohomology.cup0H_apply` (registered here as a simp lemma in the reverse direction):
-  graded commutativity in bidegree `(p, 0)`.
-* `TauCeti.TateCohomology.cup0H_eq_flip_cupH0`: graded commutativity in bidegree `(0, q)`.
-* `TauCeti.TateCohomology.cup_gradedComm`: graded commutativity in all integer bidegrees.
-* `TauCeti.TateCohomology.cup_right_comm`: `(x ∪ y) ∪ z` and `(x ∪ z) ∪ y` agree up to the Koszul
-  sign `(-1) ^ (q * s)` and the structure isomorphisms of the coefficient modules.
+* {name}`TauCeti.TateCohomology.cup0H_apply` (registered here as a simp lemma in the reverse
+  direction): graded commutativity in bidegree $`(p, 0)`.
+* {forward}`TauCeti.TateCohomology.cup0H_eq_flip_cupH0`: graded commutativity in bidegree $`(0, q)`.
+* {forward}`TauCeti.TateCohomology.cup_gradedComm`: graded commutativity in all integer bidegrees.
+* {forward}`TauCeti.TateCohomology.cup_right_comm`: $`(x \cup y) \cup z` and $`(x \cup z) \cup y`
+  agree up to the Koszul sign $`(-1)^{q \cdot s}` and the structure isomorphisms of the coefficient
+  modules.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Preliminaries §2.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Preliminaries §2.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -55,9 +62,9 @@ variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
 
 attribute [simp ←] cup0H_apply
 
-/-- **Graded commutativity in bidegree `(0, q)`**: after braiding the coefficients, cupping a
-degree-zero class with a degree-`q` class agrees with cupping in the opposite order. The Koszul
-sign is trivial because the first degree is zero. -/
+/-- *Graded commutativity in bidegree $`(0, q)`*: after braiding the coefficients, cupping a
+degree-zero class with a degree-{lean}`q` class agrees with cupping in the opposite order. The
+Koszul sign is trivial because the first degree is zero. -/
 @[simp]
 theorem cup0H_eq_flip_cupH0 (M N : Rep k G) (q : ℤ)
     (x : tateCohomology M 0) (y : tateCohomology N q) :
@@ -71,7 +78,7 @@ theorem cup0H_eq_flip_cupH0 (M N : Rep k G) (q : ℤ)
 /-! ### Graded commutativity in all bidegrees -/
 
 /-- Graded commutativity when the second class has degree zero, in the form used to start the
-induction in `cup_gradedComm`. -/
+induction in {forward}`cup_gradedComm`. -/
 private theorem cup_gradedComm_zero (M N : Rep k G) {p r : ℤ} (h : p + 0 = r)
     (x : tateCohomology M p) (y : tateCohomology N 0) :
     (tateCohomologyFunctor r).map (β_ M N).hom (cup M N p 0 r h x y) =
@@ -80,8 +87,9 @@ private theorem cup_gradedComm_zero (M N : Rep k G) {p r : ℤ} (h : p + 0 = r)
   rw [cup_zero_right, cup_zero_left, mul_zero, Int.negOnePow_zero, one_smul]
   exact (cup0H_apply p y x).symm
 
-/-- The upward step in the proof of `cup_gradedComm`: graded commutativity in bidegree `(p, q)`
-for the upward shift of `N`, where `0 ≤ q`, implies it in bidegree `(p, q + 1)` for `N`. -/
+/-- The upward step in the proof of {forward}`cup_gradedComm`: graded commutativity in bidegree
+$`(p, q)` for the upward shift of {lean}`N`, where $`0 \le q`, implies it in bidegree $`(p, q + 1)`
+for {lean}`N`. -/
 private theorem cup_gradedComm_add_one (M N : Rep k G) {p q r : ℤ} (hq : 0 ≤ q)
     (h : p + q = r) (x : tateCohomology M p)
     (ih : ∀ y : tateCohomology (dimensionShiftUp N) q,
@@ -113,9 +121,9 @@ private theorem cup_gradedComm_add_one (M N : Rep k G) {p q r : ℤ} (hq : 0 ≤
   congr 2
   ring
 
-/-- The downward step in the proof of `cup_gradedComm`: graded commutativity in bidegree
-`(p, q + 1)` for the downward shift of `N`, where `q < 0`, implies it in bidegree `(p, q)` for
-`N`. -/
+/-- The downward step in the proof of {forward}`cup_gradedComm`: graded commutativity in bidegree
+$`(p, q + 1)` for the downward shift of {lean}`N`, where $`q < 0`, implies it in bidegree $`(p, q)`
+for {lean}`N`. -/
 private theorem cup_gradedComm_of_add_one (M N : Rep k G) {p q r : ℤ} (hq : q < 0)
     (h : p + q = r) (x : tateCohomology M p)
     (ih : ∀ y : tateCohomology (dimensionShiftDown N) (q + 1),
@@ -157,9 +165,10 @@ private theorem cup_gradedComm_of_add_one (M N : Rep k G) {p q r : ℤ} (hq : q 
   rw [Int.negOnePow_eq_iff]
   exact ⟨p, by ring⟩
 
-/-- **Graded commutativity of the Tate cup product**: after braiding the coefficients, cupping a
-class `x` of degree `p` with a class `y` of degree `q` agrees with cupping in the opposite order up
-to the Koszul sign, `β (x ∪ y) = (-1)^(p * q) (y ∪ x)`, in all integer bidegrees. -/
+/-- *Graded commutativity of the Tate cup product*: after braiding the coefficients, cupping a class
+{lean}`x` of degree {lean}`p` with a class {lean}`y` of degree {lean}`q` agrees with cupping in the
+opposite order up to the Koszul sign, $`\beta (x \cup y) = (-1)^{p \cdot q} (y \cup x)`, in all
+integer bidegrees. -/
 theorem cup_gradedComm (M N : Rep k G) {p q r : ℤ} (h : p + q = r) (x : tateCohomology M p)
     (y : tateCohomology N q) :
     (tateCohomologyFunctor r).map (β_ M N).hom (cup M N p q r h x y) =
@@ -182,9 +191,10 @@ theorem cup_gradedComm (M N : Rep k G) {p q r : ℤ} (h : p + q = r) (x : tateCo
       exact cup_gradedComm_of_add_one M N (Int.negSucc_lt_zero _) h x
         (ih (dimensionShiftDown N) (by omega)) y
 
-/-- **Right commutativity of the iterated cup product.** Cupping `x ∪ y` with `z` and cupping
-`x ∪ z` with `y` agree up to the Koszul sign `(-1) ^ (q * s)` and the associators and braiding
-identifying the coefficient modules `(M ⊗ N) ⊗ P` and `(M ⊗ P) ⊗ N`. -/
+/-- *Right commutativity of the iterated cup product.* Cupping $`x \cup y` with {lean}`z` and
+cupping $`x \cup z` with {lean}`y` agree up to the Koszul sign $`(-1)^{q \cdot s}` and the
+associators and braiding identifying the coefficient modules $`(M \otimes N) \otimes P` and
+$`(M \otimes P) \otimes N`. -/
 theorem cup_right_comm (M N P : Rep k G) {p q s r₁ r₁' r : ℤ} (h₁ : p + q = r₁)
     (h₂ : p + s = r₁') (h : r₁ + s = r) (h' : r₁' + q = r)
     (x : tateCohomology M p) (y : tateCohomology N q) (z : tateCohomology P s) :

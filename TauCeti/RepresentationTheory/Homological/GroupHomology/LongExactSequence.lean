@@ -7,36 +7,44 @@ module
 
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the connecting map in group homology
 
-Mathlib's `groupHomology.δ` is the connecting map `Hᵢ(G, X₃) ⟶ Hⱼ(G, X₁)`, `j + 1 = i`, of the
-long exact sequence of a short exact sequence `X` of `G`-representations. This file shows it is
-natural with respect to change of group: given `f : G →* H`, a short exact sequence `Y` of
-`H`-representations, and a morphism `Φ : X ⟶ Res_f Y` of short complexes, the square
+Mathlib's {name}`groupHomology.δ` is the connecting map $`H_i(G, X_3) \longrightarrow H_j(G, X_1)`,
+$`j + 1 = i`, of the long exact sequence of a short exact sequence $`X` of $`G`-representations.
+This file shows it is natural with respect to change of group: given a group homomorphism $`f` from
+$`G` to $`H`, a short exact sequence $`Y` of $`H`-representations, and a morphism
+$`\Phi : X \longrightarrow \operatorname{Res}_f Y` of short complexes, the square
 
-`Hᵢ(G, X₃) ⟶ Hⱼ(G, X₁)`
-`    ↓              ↓`
-`Hᵢ(H, Y₃) ⟶ Hⱼ(H, Y₁)`
+$`H_i(G, X_3) \longrightarrow H_j(G, X_1)`
+$`\qquad\downarrow\qquad\qquad\qquad\downarrow`
+$`H_i(H, Y_3) \longrightarrow H_j(H, Y_1)`
 
-formed by the two connecting maps and the change-of-group maps `groupHomology.map f Φ.τᵢ`
-commutes.
+formed by the two connecting maps and the change-of-group maps given by {name}`groupHomology.map`
+along $`f` on the components $`\tau_i` of $`\Phi` commutes.
 
-Taking `f` to be the identity recovers naturality of `δ` for a morphism of short exact sequences
-of `G`-representations. The general case is what compares connecting maps across a change of
-group, for instance across Shapiro's isomorphism, whose inverse is the change-of-group map along a
-subgroup inclusion (`TauCeti.groupHomology.indIso_inv`).
+Taking $`f` to be the identity recovers naturality of $`\delta` for a morphism of short exact
+sequences of $`G`-representations. The general case is what compares connecting maps across a change
+of group, for instance across Shapiro's isomorphism, whose inverse is the change-of-group map along
+a subgroup inclusion
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupHomology.Shapiro")}`TauCeti.groupHomology.indIso_inv`).
 
 ## Main definitions
 
-* `TauCeti.groupHomology.chainsMapShortComplex`: the morphism of short complexes of chain
-  complexes induced by a morphism `X ⟶ Res_f Y` along `f : G →* H`; its components are
-  `groupHomology.chainsMap f Φ.τᵢ` (`chainsMapShortComplex_τ₁` and its siblings).
+* {forward}`TauCeti.groupHomology.chainsMapShortComplex`: the morphism of short complexes of chain
+  complexes induced by a morphism $`X \longrightarrow \operatorname{Res}_f Y` along a group
+  homomorphism $`f` from $`G` to $`H`; its components are given by {name}`groupHomology.chainsMap`
+  along $`f` on the components $`\tau_i` of $`\Phi`
+  ({forward (full := TauCeti.groupHomology.chainsMapShortComplex_τ₁)}`chainsMapShortComplex_τ₁` and
+  its siblings).
 
 ## Main results
 
-* `TauCeti.groupHomology.δ_naturality`: the connecting map of group homology commutes with
+* {forward}`TauCeti.groupHomology.δ_naturality`: the connecting map of group homology commutes with
   change-of-group maps.
 -/
 
@@ -53,9 +61,11 @@ open _root_.groupHomology
 variable {k G H : Type u} [CommRing k] [Group G] [Group H]
   (f : G →* H) {X : ShortComplex (Rep.{u} k G)} {Y : ShortComplex (Rep.{u} k H)}
 
-/-- A morphism `Φ : X ⟶ Res_f Y` of short complexes of representations, along a group
-homomorphism `f : G →* H`, induces a morphism between the short complexes of inhomogeneous chain
-complexes, given in each position by `groupHomology.chainsMap f`. -/
+/-- A morphism $`\Phi : X \longrightarrow \operatorname{Res}_f Y` of short complexes of
+representations, along a group homomorphism {lean}`f : G →* H`, induces a morphism between the short
+complexes of inhomogeneous chain complexes, given in each position by
+{name}`groupHomology.chainsMap` along {lean}`f`.
+-/
 noncomputable def chainsMapShortComplex (Φ : X ⟶ Y.map (resFunctor f)) :
     X.map (chainsFunctor k G) ⟶ Y.map (chainsFunctor k H) where
   τ₁ := chainsMap f Φ.τ₁
@@ -74,31 +84,31 @@ noncomputable def chainsMapShortComplex (Φ : X ⟶ Y.map (resFunctor f)) :
     (chainsMap_comp f (MonoidHom.id H) Φ.τ₂ Y.g).symm.trans
       ((congrArg (chainsMap f) Φ.comm₂₃).trans (chainsMap_comp (MonoidHom.id G) f X.g Φ.τ₃))
 
-/-- The first component of `chainsMapShortComplex f Φ` is the chain map induced by the pair
-`(f, Φ.τ₁)`. -/
+/-- The first component of {lean}`chainsMapShortComplex f Φ` is the chain map induced by the pair
+{lean}`(f, Φ.τ₁)`. -/
 @[simp]
 theorem chainsMapShortComplex_τ₁ (Φ : X ⟶ Y.map (resFunctor f)) :
     (chainsMapShortComplex f Φ).τ₁ = chainsMap f Φ.τ₁ :=
   (rfl)
 
-/-- The second component of `chainsMapShortComplex f Φ` is the chain map induced by the pair
-`(f, Φ.τ₂)`. -/
+/-- The second component of {lean}`chainsMapShortComplex f Φ` is the chain map induced by the pair
+{lean}`(f, Φ.τ₂)`. -/
 @[simp]
 theorem chainsMapShortComplex_τ₂ (Φ : X ⟶ Y.map (resFunctor f)) :
     (chainsMapShortComplex f Φ).τ₂ = chainsMap f Φ.τ₂ :=
   (rfl)
 
-/-- The third component of `chainsMapShortComplex f Φ` is the chain map induced by the pair
-`(f, Φ.τ₃)`. -/
+/-- The third component of {lean}`chainsMapShortComplex f Φ` is the chain map induced by the pair
+{lean}`(f, Φ.τ₃)`. -/
 @[simp]
 theorem chainsMapShortComplex_τ₃ (Φ : X ⟶ Y.map (resFunctor f)) :
     (chainsMapShortComplex f Φ).τ₃ = chainsMap f Φ.τ₃ :=
   (rfl)
 
-/-- **The connecting map of group homology is natural with respect to change of group.** For short
-exact sequences `X` of `G`-representations and `Y` of `H`-representations, and a morphism
-`Φ : X ⟶ Res_f Y` along `f : G →* H`, the connecting maps commute with the change-of-group maps
-`groupHomology.map f`. -/
+/-- *The connecting map of group homology is natural with respect to change of group.* For short
+exact sequences {lean}`X` of {lean}`G`-representations and {lean}`Y` of {lean}`H`-representations,
+and a morphism $`\Phi : X \longrightarrow \operatorname{Res}_f Y` along {lean}`f : G →* H`, the
+connecting maps commute with the change-of-group maps {name}`groupHomology.map` along {lean}`f`. -/
 @[reassoc]
 theorem δ_naturality (hX : X.ShortExact) (hY : Y.ShortExact) (Φ : X ⟶ Y.map (resFunctor f))
     (i j : ℕ) (hij : j + 1 = i) :

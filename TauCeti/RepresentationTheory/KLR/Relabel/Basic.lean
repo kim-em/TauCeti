@@ -6,30 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.KLR.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling the colours of a quiver Hecke algebra
 
-Let `σ : I ≃ J` be a bijection of colour sets, and let `P` and `P'` be parameter families on
-`I` and `J` with `P'.Q (σ i) (σ j) = P.Q i j` for all colours. Then
-`TauCeti.KLR.QuiverHeckeAlgebra.relabelEquiv` is the isomorphism
-`QuiverHeckeAlgebra P n ≃ₐ[k] QuiverHeckeAlgebra P' n` sending `e(i)` to `e(σ ∘ i)` and fixing
-every dot and crossing. For `J = I`, the hypothesis holds when `σ` is a symmetry of the
-Cartan matrix with `t_(σi σj) = tᵢⱼ` and `s_(σi σj)^(pq) = sᵢⱼ^(pq)`, since the relation
-polynomials are built from these data; the resulting automorphisms are the colour symmetries
-of the quiver Hecke algebra. They permute the sequence idempotents, sending a sequence of
-content `ν` to one of content `σν`.
+Let $`\sigma : I \simeq J` be a bijection of colour sets, and let $`P` and $`P'` be parameter
+families on $`I` and $`J` with the relation polynomial $`Q` of $`P'` at $`(\sigma(i), \sigma(j))`
+equal to the relation polynomial $`Q` of $`P` at $`(i, j)` for all colours. Then
+{forward}`TauCeti.KLR.QuiverHeckeAlgebra.relabelEquiv` is the $`k`-algebra isomorphism
+from $`\operatorname{QuiverHeckeAlgebra}(P, n)` to $`\operatorname{QuiverHeckeAlgebra}(P', n)`
+sending $`e(i)` to $`e(\sigma \circ i)` and fixing every dot and crossing.
+For $`J = I`, the hypothesis holds when $`\sigma` is a symmetry of
+the Cartan matrix with $`t_{\sigma(i)\sigma(j)} = t_{ij}` and
+$`s_{\sigma(i)\sigma(j)}^{pq} = s_{ij}^{pq}`, since the relation polynomials are built from these
+data; the resulting automorphisms are the colour symmetries of the quiver Hecke algebra. They
+permute the sequence idempotents, sending a sequence of content $`\nu` to one of content
+$`\sigma\nu`.
 
-The hypothesis is only on the relation polynomials `Q`, which determine the braid defects.
-It holds over every commutative ring and for all parameters, homogeneous or not.
-`QuiverHeckeAlgebra.Relations.relabel` transports generator families satisfying the relations,
-so representations of `QuiverHeckeAlgebra P' n` restrict to representations of
-`QuiverHeckeAlgebra P n` along the relabelling. The induced isomorphism of cyclotomic
-quotients is in `TauCeti.RepresentationTheory.KLR.Cyclotomic.Relabel`.
+The hypothesis is only on the relation polynomials $`Q`, which determine the braid defects. It holds
+over every commutative ring and for all parameters, homogeneous or not.
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.Relations.relabel)}`QuiverHeckeAlgebra.Relations.relabel`
+transports generator families satisfying the relations, so representations of
+$`\operatorname{QuiverHeckeAlgebra}(P', n)` restrict to representations of
+$`\operatorname{QuiverHeckeAlgebra}(P, n)` along the relabelling. The induced isomorphism of
+cyclotomic quotients is in {module -checked}`TauCeti.RepresentationTheory.KLR.Cyclotomic.Relabel`.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the relations.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the relations.
 -/
 
 public section
@@ -68,8 +75,8 @@ section Relations
 variable {n : ℕ} {B : Type*} [Ring B] [Algebra k B]
   {E : (Fin n → J) → B} {Y : Fin n → B} {Ψ : Fin (n - 1) → B}
 
-/-- Generator families satisfying the relations for `P'` give generator families for `P`
-by relabelling the sequence idempotents along `σ`. -/
+/-- Generator families satisfying the relations for {lean}`P'` give generator families for {lean}`P`
+by relabelling the sequence idempotents along {lean}`σ`. -/
 theorem Relations.relabel (σ : I ≃ J) (hQ : ∀ i j, P'.Q (σ i) (σ j) = P.Q i j)
     (h : Relations (P := P') E Y Ψ) : Relations (P := P) (fun i => E (σ ∘ i)) Y Ψ := by
   simpa only [Equiv.coe_toEmbedding] using
@@ -81,8 +88,8 @@ end Relations
 
 variable {n : ℕ}
 
-/-- The isomorphism of quiver Hecke algebras relabelling colours along `σ`. It sends `e(i)` to
-`e(σ ∘ i)` and fixes every dot and crossing. -/
+/-- The isomorphism of quiver Hecke algebras relabelling colours along {lean}`σ`. It sends $`e(i)`
+to $`e(\sigma \circ i)` and fixes every dot and crossing. -/
 def relabelEquiv (σ : I ≃ J) (hQ : ∀ i j, P'.Q (σ i) (σ j) = P.Q i j) :
     QuiverHeckeAlgebra P n ≃ₐ[k] QuiverHeckeAlgebra P' n :=
   AlgEquiv.ofAlgHom

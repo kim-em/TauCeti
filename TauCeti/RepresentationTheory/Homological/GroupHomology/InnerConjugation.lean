@@ -9,20 +9,22 @@ public import TauCeti.RepresentationTheory.Homological.GroupHomology.LongExactSe
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Induced.Basic
 import TauCeti.RepresentationTheory.Induction.DimensionShift
 
+set_option doc.verso true
+
 /-!
 # Inner automorphisms act trivially on group homology
 
-The inner endomorphism `x ↦ g⁻¹ * x * g` and the coefficient action `A.ρ g⁻¹` induce
-the identity on every `Hₙ(G, A)`. In degree zero this is the defining coinvariant relation.
-In higher degrees, the connecting map of the downward dimension-shifting sequence is
-injective and natural for the inner compatible pair.
+The inner endomorphism $`x \mapsto g^{-1} \cdot x \cdot g` and the coefficient action
+$`\rho_A(g^{-1})` induce the identity on every $`H_n(G, A)`. In degree zero this is the defining
+coinvariant relation. In higher degrees, the connecting map of the downward dimension-shifting
+sequence is injective and natural for the inner compatible pair.
 
 The argument is the homological counterpart of the dimension-shifting proof in
-`TauCeti.RepresentationTheory.Homological.GroupCohomology.InnerConjugation`.
+{module -checked}`TauCeti.RepresentationTheory.Homological.GroupCohomology.InnerConjugation`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §8, Proposition 8.3.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §8, Proposition 8.3.
 -/
 
 public section
@@ -39,20 +41,20 @@ variable {k G : Type u} [CommRing k] [Group G]
   (g : G) (φ : G →* G) (hφ : ∀ x, φ x = g⁻¹ * x * g)
 
 include hφ in
-/-- The coefficient morphism for the inner homological pair acts by `g⁻¹`. -/
+/-- The coefficient morphism for the inner homological pair acts by $`g^{-1}`. -/
 def innerConjCoeff (A : Rep k G) : A ⟶ res φ A :=
   Rep.ofHom ⟨A.ρ g⁻¹, fun x ↦ by
     simp only [MonoidHom.comp_apply, hφ, ← Module.End.mul_eq_comp, ← map_mul]
     congr 1
     group⟩
 
-/-- The underlying linear map of the inner coefficient morphism is `A.ρ g⁻¹`. -/
+/-- The underlying linear map of the inner coefficient morphism is {lean}`A.ρ g⁻¹`. -/
 @[simp]
 theorem innerConjCoeff_hom_toLinearMap (A : Rep k G) :
     (innerConjCoeff g φ hφ A).hom.toLinearMap = A.ρ g⁻¹ := by
   rfl
 
-/-- The inner homological coefficient morphism acts by `A.ρ g⁻¹`. -/
+/-- The inner homological coefficient morphism acts by {lean}`A.ρ g⁻¹`. -/
 @[simp]
 theorem innerConjCoeff_hom_apply (A : Rep k G) (a : A) :
     (innerConjCoeff g φ hφ A).hom a = A.ρ g⁻¹ a := by
@@ -104,8 +106,8 @@ private theorem map_innerConjCoeff (n : ℕ) :
         rw [ih, Category.id_comp, Category.comp_id]
 
 include hφ in
-/-- Inner automorphisms induce the identity on group homology in every degree.
-The coefficient morphism acts by `g⁻¹` for the homomorphism `x ↦ g⁻¹ * x * g`. -/
+/-- Inner automorphisms induce the identity on group homology in every degree. The coefficient
+morphism acts by $`g^{-1}` for the homomorphism $`x \mapsto g^{-1} \cdot x \cdot g`. -/
 theorem map_eq_id_of_inner (A : Rep k G) (f : A ⟶ res φ A)
     (hf : ∀ a, f.hom a = A.ρ g⁻¹ a) (n : ℕ) : map φ f n = 𝟙 _ := by
   have : f = innerConjCoeff g φ hφ A := by

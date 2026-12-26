@@ -7,44 +7,50 @@ module
 
 public import TauCeti.RepresentationTheory.Coinvariants.Semisimple
 public import TauCeti.RepresentationTheory.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of a semisimple representation with an invariant form
 
-Let `ρ` be a representation of a group `G` on a vector space `V` over a field `k`, and let `B` be
-a bilinear form on `V` invariant under `ρ`. For a fixed vector `x`, the functional `B x` vanishes
-on every vector `ρ g v - v`, since `B x (ρ g v) = B (ρ g x) (ρ g v) = B x v`; so it vanishes on the
-coinvariant kernel (`TauCeti.Representation.IsInvariantForm.apply_eq_zero_of_mem_coinvariantsKer`).
-When `ρ` is semisimple, `V` is spanned by the fixed vectors and the coinvariant kernel
-(`Representation.invariants_sup_coinvariantsKer_eq_top`). Hence a fixed vector `x` with `B x ≠ 0`
-pairs nontrivially with some fixed vector
-(`TauCeti.Representation.IsInvariantForm.exists_mem_invariants_apply_ne_zero`), and if `B` is
-nondegenerate on the left, so is its restriction to the fixed vectors
-(`TauCeti.Representation.IsInvariantForm.separatingLeft_restrict_invariants`).
+Let $`\rho` be a representation of a group $`G` on a vector space $`V` over a field $`k`, and let
+$`B` be a bilinear form on $`V` invariant under $`\rho`. For a fixed vector $`x`, the functional
+$`B x` vanishes on every vector $`\rho g v - v`, since
+$`B x (\rho g v) = B (\rho g x) (\rho g v) = B x v`; so it vanishes on the coinvariant kernel
+({forward}`TauCeti.Representation.IsInvariantForm.apply_eq_zero_of_mem_coinvariantsKer`). When
+$`\rho` is semisimple, $`V` is spanned by the fixed vectors and the coinvariant kernel
+({name}`Representation.invariants_sup_coinvariantsKer_eq_top`). Hence a fixed vector $`x` with
+$`B x \ne 0` pairs nontrivially with some fixed vector
+({forward}`TauCeti.Representation.IsInvariantForm.exists_mem_invariants_apply_ne_zero`), and if $`B`
+is nondegenerate on the left, so is its restriction to the fixed vectors
+({forward}`TauCeti.Representation.IsInvariantForm.separatingLeft_restrict_invariants`).
 
-For an orthogonal representation this says that the fixed vectors form a nondegenerate subspace.
-So a semisimple representation with a nonzero fixed vector that preserves the left-separating
-polar form of a quadratic form `Q` fixes a vector `x` with `Q x ≠ 0`
-(`TauCeti.Representation.IsInvariantForm.exists_mem_invariants_ne_zero`). Semisimplicity cannot
-be dropped: over a field in which `2 ≠ 0`, the unipotent map of `k³` with
-`e₁ ↦ e₁`, `e₂ ↦ e₂ - 2 e₁` and `e₃ ↦ e₃ + e₂ - e₁` preserves the nondegenerate quadratic form
-`x₁ x₃ + x₂²`, and its fixed vectors form the isotropic line `k e₁`.
-`TauCeti.SymplecticForm.isSymplectic_invariants_of_isSemisimpleRepresentation` is derived from
-`TauCeti.Representation.IsInvariantForm.separatingLeft_restrict_invariants` for real symplectic
-forms.
+For an orthogonal representation this says that the fixed vectors form a nondegenerate subspace. So
+a semisimple representation with a nonzero fixed vector that preserves the left-separating polar
+form of a quadratic form $`Q` fixes a vector $`x` with $`Q x \ne 0`
+({forward}`TauCeti.Representation.IsInvariantForm.exists_mem_invariants_ne_zero`). Semisimplicity
+cannot be dropped: over a field in which $`2 \ne 0`, the unipotent map of $`k^3` with
+$`e_1 \mapsto e_1`, $`e_2 \mapsto e_2 - 2 e_1` and $`e_3 \mapsto e_3 + e_2 - e_1` preserves the
+nondegenerate quadratic form $`x_1 x_3 + x_2^2`, and its fixed vectors form the isotropic line
+$`k e_1`.
+{name (scope := "TauCeti.Geometry.Symplectic.Invariants")}`TauCeti.SymplecticForm.isSymplectic_invariants_of_isSemisimpleRepresentation`
+is derived from {forward}`TauCeti.Representation.IsInvariantForm.separatingLeft_restrict_invariants`
+for real symplectic forms.
 
 ## Main results
 
-* `TauCeti.Representation.IsInvariantForm.apply_eq_zero_of_mem_coinvariantsKer`: a fixed vector is
-  orthogonal to the coinvariant kernel.
-* `TauCeti.Representation.IsInvariantForm.exists_mem_invariants_apply_ne_zero`: for a semisimple
-  representation, a fixed vector `x` with `B x ≠ 0` pairs nontrivially with a fixed vector.
-* `TauCeti.Representation.IsInvariantForm.separatingLeft_restrict_invariants`: for a semisimple
-  representation, the restriction of a left-separating invariant form to the fixed vectors is
-  left-separating.
-* `TauCeti.Representation.IsInvariantForm.exists_mem_invariants_ne_zero`: a semisimple
+* {forward}`TauCeti.Representation.IsInvariantForm.apply_eq_zero_of_mem_coinvariantsKer`: a fixed
+  vector is orthogonal to the coinvariant kernel.
+* {forward}`TauCeti.Representation.IsInvariantForm.exists_mem_invariants_apply_ne_zero`: for a
+  semisimple representation, a fixed vector $`x` with $`B x \ne 0` pairs nontrivially with a fixed
+  vector.
+* {forward}`TauCeti.Representation.IsInvariantForm.separatingLeft_restrict_invariants`: for a
+  semisimple representation, the restriction of a left-separating invariant form to the fixed
+  vectors is left-separating.
+* {forward}`TauCeti.Representation.IsInvariantForm.exists_mem_invariants_ne_zero`: a semisimple
   representation with a nonzero fixed vector, preserving the left-separating polar form of a
-  quadratic form `Q`, fixes a vector `x` with `Q x ≠ 0`.
+  quadratic form $`Q`, fixes a vector $`x` with $`Q x \ne 0`.
 -/
 
 public section
@@ -58,8 +64,8 @@ section CommRing
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
   {ρ : Representation k G V} {B : BilinForm k V}
 
-/-- **A fixed vector is orthogonal to the coinvariant kernel** for an invariant form: the
-functional `B x` of a fixed vector `x` vanishes on every vector `ρ g v - v`. -/
+/-- *A fixed vector is orthogonal to the coinvariant kernel* for an invariant form: the
+functional {lean}`B x` of a fixed vector {lean}`x` vanishes on every vector $`\rho g v - v`. -/
 theorem IsInvariantForm.apply_eq_zero_of_mem_coinvariantsKer (hB : IsInvariantForm ρ B) {x z : V}
     (hx : x ∈ ρ.invariants) (hz : z ∈ _root_.Representation.Coinvariants.ker ρ) : B x z = 0 := by
   suffices h : _root_.Representation.Coinvariants.ker ρ ≤ LinearMap.ker (B x) from h hz
@@ -76,9 +82,9 @@ section Field
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   {ρ : Representation k G V} {B : BilinForm k V} [ρ.IsSemisimpleRepresentation]
 
-/-- **A fixed vector pairs nontrivially with a fixed vector.** For a semisimple representation `ρ`
-and an invariant form `B`, a fixed vector `x` with `B x ≠ 0` has `B x y ≠ 0` for some fixed
-vector `y`. -/
+/-- *A fixed vector pairs nontrivially with a fixed vector.* For a semisimple representation
+{lean}`ρ` and an invariant form {lean}`B`, a fixed vector {lean}`x` with {lean}`B x ≠ 0` has
+$`B x y \ne 0` for some fixed vector $`y`. -/
 theorem IsInvariantForm.exists_mem_invariants_apply_ne_zero (hB : IsInvariantForm ρ B) {x : V}
     (hx : x ∈ ρ.invariants) (h : B x ≠ 0) : ∃ y ∈ ρ.invariants, B x y ≠ 0 := by
   by_contra! hcon
@@ -88,7 +94,7 @@ theorem IsInvariantForm.exists_mem_invariants_apply_ne_zero (hB : IsInvariantFor
     exact sup_le (fun y hy ↦ hcon y hy) fun z hz ↦ hB.apply_eq_zero_of_mem_coinvariantsKer hx hz
   exact h (LinearMap.ext fun y ↦ hle Submodule.mem_top)
 
-/-- **The fixed vectors of a semisimple representation form a nondegenerate subspace** for a
+/-- *The fixed vectors of a semisimple representation form a nondegenerate subspace* for a
 left-separating invariant form: the restriction of the form to the fixed vectors is
 left-separating. -/
 theorem IsInvariantForm.separatingLeft_restrict_invariants (hB : IsInvariantForm ρ B)
@@ -99,9 +105,9 @@ theorem IsInvariantForm.separatingLeft_restrict_invariants (hB : IsInvariantForm
   obtain ⟨y, hy, hxy⟩ := hB.exists_mem_invariants_apply_ne_zero x.property h
   exact hxy (hx ⟨y, hy⟩)
 
-/-- **A semisimple representation with a nonzero fixed vector fixes a nonisotropic one.** If `ρ`
-is semisimple with `ρ.invariants ≠ ⊥`, and the polar form of a quadratic form `Q` is invariant
-under `ρ` and left-separating, then `Q x ≠ 0` for some fixed vector `x`. -/
+/-- *A semisimple representation with a nonzero fixed vector fixes a nonisotropic one.* If {lean}`ρ`
+is semisimple with {lean}`ρ.invariants ≠ ⊥`, and the polar form of a quadratic form {lean}`Q` is
+invariant under {lean}`ρ` and left-separating, then $`Q x \ne 0` for some fixed vector $`x`. -/
 theorem IsInvariantForm.exists_mem_invariants_ne_zero {Q : QuadraticForm k V}
     (hQ : IsInvariantForm ρ Q.polarBilin) (hQ' : Q.polarBilin.SeparatingLeft)
     (h : ρ.invariants ≠ ⊥) : ∃ x ∈ ρ.invariants, Q x ≠ 0 := by

@@ -8,24 +8,26 @@ module
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Module
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Evaluation
 
+set_option doc.verso true
+
 /-!
 # Recovering intertwiners from Clifford multiplicities
 
 For an inertia representation whose restriction to the normal subgroup is semisimple
-and isotypic of type `A`, postcomposition identifies its intertwiners with the maps
+and isotypic of type $`A`, postcomposition identifies its intertwiners with the maps
 of its crossed-product multiplicity module. The target representation is arbitrary.
 Thus the multiplicity functor is fully faithful on semisimple isotypic representations,
 including over nonsplitting fields and for infinite inertia quotients. Its Hom
 correspondence is linear over the ground field.
 
-The inverse sends a multiplicity map `h` to the map determined by
-`f(x) ↦ h(f)(x)`. Balanced evaluation constructs this map: coefficient linearity
+The inverse sends a multiplicity map $`h` to the map determined by
+$`f(x) \mapsto h(f)(x)`. Balanced evaluation constructs this map: coefficient linearity
 makes it balanced over the full commutant, while the crossed-product operators
 supply inertia equivariance. No identification of the commutant with scalars is used.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section

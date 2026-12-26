@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Braid
 import TauCeti.Data.Fin.VecNotation
 
+set_option doc.verso true
+
 /-!
 # Local relations for polynomial crossings
 
@@ -19,15 +21,15 @@ the crossing relations needed to act on the direct sum of polynomial summands in
 colour sequences.
 
 The identities allow arbitrary factor polynomials and arbitrary commutative coefficient
-rings. Only the quadratic relation requires the off-diagonal factorization of `Q` and its
+rings. Only the quadratic relation requires the off-diagonal factorization of $`Q` and its
 zero diagonal. Positions lie in an arbitrary variable type, so all identities allow
 spectator strands. Renaming covariance and the rule for invariant polynomial factors make
 it possible to transport the relations and to restrict the action to symmetric coefficients.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3. The same-colour crossing here is minus their divided difference.
 -/
 
@@ -93,7 +95,7 @@ theorem rename_polynomialCrossing (w : Equiv.Perm σ) (f : MvPolynomial σ k) :
       Matrix.comp_vec2, ← w.injective.swap_comp]
 
 /-- Successive crossings exchange the colours after the first step, and their composite
-is multiplication by `Q` at the original strand positions. The zero diagonal of `Q`
+is multiplication by {lean}`Q` at the original strand positions. The zero diagonal of {lean}`Q`
 expresses the square-zero relation on equal colours. -/
 theorem polynomialCrossing_comp (Q : I → I → MvPolynomial (Fin 2) k)
     (hQ : Q i i = 0)

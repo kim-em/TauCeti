@@ -10,10 +10,12 @@ public import TauCeti.RepresentationTheory.KLR.ResolutionIntertwiner.Scalars
 
 import all TauCeti.RepresentationTheory.KLR.ResolutionIntertwiner.Scalars
 
+set_option doc.verso true
+
 /-!
 # Polynomial evaluation at the first dot
 
-Place `Rₙ` on the last `n` of `n + 1` strands and evaluate an extra polynomial variable at
+Place $`R_n` on the last $`n` of $`n + 1` strands and evaluate an extra polynomial variable at
 the first dot. The first dot commutes with this block, so evaluation is an algebra map even
 though the coefficient algebra is noncommutative. Central colour polynomials evaluate by
 substituting the first dot and the corresponding tail dot in each colour-dependent factor.
@@ -31,7 +33,7 @@ open _root_.MvPolynomial
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (n : ℕ)
 
-/-- Evaluate an extra variable at the first dot, placing all coefficients on the last `n`
+/-- Evaluate an extra variable at the first dot, placing all coefficients on the last {lean}`n`
 strands. This is an algebra map because the first dot commutes with the coefficient block. -/
 def resolutionPolynomialEval :
     Polynomial (QuiverHeckeAlgebra P n) →ₐ[k] QuiverHeckeAlgebra P (n + 1) :=
@@ -42,7 +44,7 @@ def resolutionPolynomialEval :
 
 variable {P n}
 
-/-- Constants in the resolution polynomial are placed on the last `n` strands. -/
+/-- Constants in the resolution polynomial are placed on the last {lean}`n` strands. -/
 @[simp]
 theorem resolutionPolynomialEval_C (z : QuiverHeckeAlgebra P n) :
     resolutionPolynomialEval P n (Polynomial.C z) = blockMap P 1 n (n + 1) (by omega) z := by
@@ -106,9 +108,10 @@ theorem resolutionPolynomialEval_centralColorPolynomial (F : I → MvPolynomial 
   intro i
   rw [resolutionPolynomialEval_centralColorPolynomial_mul_e, polynomialFamilyMap_mul_e]
 
-/-- On a sequence idempotent, evaluation of the central parameter polynomial is the product
-of the parameter factors comparing each tail colour with the supplied `c`, independently of
-`i 0`. Unequal-colour factors are evaluated at the first dot and the corresponding tail dot. -/
+/-- On a sequence idempotent, evaluation of the central parameter polynomial is the product of the
+parameter factors comparing each tail colour with the supplied {lean}`c`, independently of
+{lean}`i 0`. Unequal-colour factors are evaluated at the first dot and the corresponding tail dot.
+-/
 @[simp]
 theorem resolutionPolynomialEval_resolutionParameterPolynomial_mul_e
     (c : I) (i : Fin (n + 1) → I) :
@@ -121,7 +124,7 @@ theorem resolutionPolynomialEval_resolutionParameterPolynomial_mul_e
       (fun j => if j = c then 1 else P.Q c j) i
 
 /-- Evaluation of the parameter polynomial is a polynomial family: on a larger sequence,
-each tail colour is compared with the supplied `c`, independently of the first colour.
+each tail colour is compared with the supplied {lean}`c`, independently of the first colour.
 Unequal-colour factors use both the first dot and the corresponding tail dot. -/
 theorem resolutionPolynomialEval_resolutionParameterPolynomial (c : I) :
     resolutionPolynomialEval P n (resolutionParameterPolynomial P n c) =

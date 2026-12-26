@@ -12,51 +12,56 @@ import TauCeti.LinearAlgebra.Basis.Pi
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import Mathlib.Data.Finite.Perm
 import Mathlib.GroupTheory.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial families are free over the invariant families
 
-The polynomial families `(σ → I) → k[σ]`, one polynomial for each colour sequence, are the
-underlying module of the polynomial representation of the quiver Hecke algebra on the strands
-`σ`. The invariant families `TauCeti.KLR.invariantPolynomialFamilies I σ k` act on them by
-multiplication; for `σ = Fin n` they map into the centre of the quiver Hecke algebra
-(`TauCeti.KLR.QuiverHeckeAlgebra.polynomialFamilyMap_mem_center`), and the basis theorem
-identifies them with that centre. This file proves that, for finitely many strands and over every
-commutative ring, the polynomial families form a finite free module over the invariant families.
-Over a nonzero ring, and whenever there is at least one colour sequence `σ → I`, its rank is `n!`
-where `n` is the number of strands.
+The polynomial families $`(\sigma \to I) \to k[\sigma]`, one polynomial for each colour sequence,
+are the underlying module of the polynomial representation of the quiver Hecke algebra on the
+strands $`\sigma`. The invariant families
+{name}`TauCeti.KLR.invariantPolynomialFamilies` of $`I`, $`\sigma` and $`k` act on them by
+multiplication; for {forward_lean}`σ = Fin n` they map into the centre of the quiver Hecke
+algebra
+({name (scope := "TauCeti.RepresentationTheory.KLR.Scalars")}`TauCeti.KLR.QuiverHeckeAlgebra.polynomialFamilyMap_mem_center`),
+and the basis theorem identifies them with that centre. This file proves that, for finitely many
+strands and over every commutative ring, the polynomial families form a finite free module over the
+invariant families. Over a nonzero ring, and whenever there is at least one colour sequence
+$`\sigma \to I`, its rank is $`n!` where $`n` is the number of strands.
 
 Combined with the freeness of the quiver Hecke algebra over its polynomial part, with basis the
-crossings along chosen reduced words, this gives the rank `(n!)²` of the quiver Hecke algebra over
+crossings along chosen reduced words, this gives the rank $`(n!)^2` of the quiver Hecke algebra over
 its centre.
 
 ## Main results
 
-* `TauCeti.KLR.instFreeInvariantPolynomialFamilies`: the polynomial families are free over the
-  invariant families.
-* `TauCeti.KLR.instFiniteInvariantPolynomialFamilies`: they are finite over them.
-* `TauCeti.KLR.finrank_invariantPolynomialFamilies`: over a nonzero ring, and when there is a
-  colour sequence `σ → I`, the rank is `(Nat.card σ)!`.
+* {forward}`TauCeti.KLR.instFreeInvariantPolynomialFamilies`: the polynomial families are free over
+  the invariant families.
+* {forward}`TauCeti.KLR.instFiniteInvariantPolynomialFamilies`: they are finite over them.
+* {forward}`TauCeti.KLR.finrank_invariantPolynomialFamilies`: over a nonzero ring, and when there is
+  a colour sequence $`\sigma \to I`, the rank is $`(\operatorname{card} \sigma)!`.
 
 ## Implementation notes
 
-The invariant families are the product, over the orbits `O` of colour sequences, of the
-polynomials invariant under the Young subgroup of a representative `O.out`
-(`TauCeti.KLR.invariantPolynomialFamiliesEquivPi`). Twisting the value at `O.out ∘ w` by
-`rename w`, the polynomial families supported on `O` become the tuples, indexed by `O`, of
-polynomials, on which these invariants act diagonally. The polynomials are free over the Young
-subgroup invariants of rank the order of the Young subgroup
-(`TauCeti.finrank_permInvariants_fiberSubgroup`), so the tuples are free of rank the size of the
-orbit times that order, which is `n!` by the orbit-stabilizer theorem. Since this rank does not
+The invariant families are the product, over the orbits $`O` of colour sequences, of the polynomials
+invariant under the Young subgroup of a representative {name}`Quotient.out` of $`O`
+({name}`TauCeti.KLR.invariantPolynomialFamiliesEquivPi`). Twisting the value at {name}`Quotient.out`
+of $`O` composed with $`w` by $`\operatorname{rename}(w)`, the polynomial families supported on $`O`
+become the tuples, indexed by $`O`, of polynomials, on which these invariants act diagonally. The
+polynomials are free over the Young subgroup invariants of rank the order of the Young subgroup
+({name}`TauCeti.finrank_permInvariants_fiberSubgroup`), so the tuples are free of rank the size of
+the orbit times that order, which is $`n!` by the orbit-stabilizer theorem. Since this rank does not
 depend on the orbit, the bases of the orbits combine to a basis over the product of the rings
-(`Module.Basis.piModule`), even when there are infinitely many orbits.
+({name}`Module.Basis.piModule`), even when there are infinitely many orbits.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  Represent. Theory 13 (2009), 309–347, §2.3 (the centre of `R(ν)` and the freeness of `R(ν)`
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  Represent. Theory 13 (2009), 309–347, §2.3 (the centre of $`R(\nu)` and the freeness of $`R(\nu)`
   over it).
-* R. Rouquier, *2-Kac–Moody algebras*, arXiv:0812.5023, §3.2 (the centre of the quiver Hecke
+* R. Rouquier, _2-Kac–Moody algebras_, arXiv:0812.5023, §3.2 (the centre of the quiver Hecke
   algebra).
 -/
 
@@ -73,14 +78,14 @@ variable {I σ : Type*} {k : Type*} [CommRing k]
 /-- The orbits of colour sequences under permutation of the positions. -/
 local notation "Orbits" => orbitRel.Quotient (Equiv.Perm σ)ᵈᵐᵃ (σ → I)
 
-/-- A permutation taking the representative of the orbit of `j` to `j`. -/
+/-- A permutation taking the representative of the orbit of {lean}`j` to {lean}`j`. -/
 private def outPerm (j : σ → I) : Equiv.Perm σ := (exists_orbitRel_out_comp_eq j).choose
 
 private theorem out_comp_outPerm (j : σ → I) : (⟦j⟧ : Orbits).out ∘ ⇑(outPerm j) = j :=
   (exists_orbitRel_out_comp_eq j).choose_spec
 
-/-- The value of an invariant family at `j` is its component at the orbit of `j`, moved by the
-inverse of `outPerm j`. -/
+/-- The value of an invariant family at {lean}`j` is its component at the orbit of {lean}`j`, moved
+by the inverse of {lean}`outPerm j`. -/
 private theorem apply_eq_rename_outPerm (f : invariantPolynomialFamilies I σ k) (j : σ → I) :
     (f : (σ → I) → MvPolynomial σ k) j =
       rename ⇑(outPerm j)⁻¹ (invariantPolynomialFamiliesEquivPi I σ k f ⟦j⟧).val := by
@@ -94,9 +99,9 @@ private theorem mem_orbit_mk (j : σ → I) : j ∈ orbitRel.Quotient.orbit (⟦
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
 variable (I σ k) in
-/-- The polynomial families as tuples over the orbits: the value at `j` is moved by `outPerm j`
-into the component of the orbit of `j`. The invariant families act on the tuples of each orbit
-diagonally through their component at that orbit. -/
+/-- The polynomial families as tuples over the orbits: the value at $`j` is moved by {name}`outPerm`
+of $`j` into the component of the orbit of $`j`. The invariant families act on the tuples of each
+orbit diagonally through their component at that orbit. -/
 private def orbitTuplesEquiv :
     (∀ O : Orbits, O.orbit → MvPolynomial σ k) ≃ₛₗ[
       ((invariantPolynomialFamiliesEquivPi I σ k).toRingEquiv.symm : (∀ O : Orbits,
@@ -165,7 +170,7 @@ instance instFiniteInvariantPolynomialFamilies [Finite σ] :
   · exact .of_finite
   · exact .of_basis (exists_basis_invariantPolynomialFamilies I σ k).some
 
-/-- Over a nonzero ring, the polynomial families on `n` strands have rank `n!` over the invariant
+/-- Over a nonzero ring, the polynomial families on $`n` strands have rank $`n!` over the invariant
 families, whenever there is a colour sequence. -/
 @[simp]
 theorem finrank_invariantPolynomialFamilies [Finite σ] [Nonempty (σ → I)] [Nontrivial k] :

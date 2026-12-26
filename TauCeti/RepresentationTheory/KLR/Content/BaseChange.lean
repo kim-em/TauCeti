@@ -8,24 +8,28 @@ module
 public import TauCeti.RepresentationTheory.KLR.Content.Basic
 public import TauCeti.RepresentationTheory.KLR.BaseChange
 public import TauCeti.RingTheory.Idempotents.Corner.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of fixed-content quiver Hecke algebras
 
-For finite colour sets, coefficient change preserves each content idempotent. The
-scalar-extension equivalence for the all-sequence algebra therefore restricts to
-`k' ⊗[k] R(ν; P) ≃ₐ[k'] R(ν; P')`, where `P'` is the coefficient change of `P`.
-The construction uses scalar extension of idempotent corners, so it holds over arbitrary
+For finite colour sets, coefficient change preserves each content idempotent. The scalar-extension
+equivalence for the all-sequence algebra therefore restricts to a $`k'`-algebra isomorphism
+$`k' \otimes_k R(\nu; P) \simeq_{k'\text{-alg}} R(\nu; P')`, where $`P'` is the coefficient change
+of $`P`. The construction uses scalar extension of idempotent corners, so it holds over arbitrary
 commutative rings, without flatness or assumptions on the parameters.
 
-`QuiverHeckeAlgebra.contentBaseChangeAlgEquiv` is characterized on pure tensors by the
-ambient coefficient map. Its inverse sends the compression of the coefficient image of `z`
-to one tensored with the compression of `z`. These formulas also apply to compressed dots
-and crossings, and to the zero corner when the content has the wrong height.
+{forward (full := TauCeti.KLR.QuiverHeckeAlgebra.contentBaseChangeAlgEquiv)}`QuiverHeckeAlgebra.contentBaseChangeAlgEquiv`
+is characterized on pure tensors by the ambient coefficient map. Its inverse sends the compression
+of the coefficient image of $`z` to one tensored with the compression of $`z`. These formulas also
+apply to compressed dots and crossings, and to the zero corner when the content has the wrong
+height.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2, for the presentation
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2, for the presentation
   and change of coefficients.
 -/
 
@@ -48,7 +52,7 @@ theorem map_contentIdempotent (f : k →+* k') (hP : P.map f = P') (ν : I →�
 
 variable [Algebra k k'] (hP : P.map (algebraMap k k') = P')
 
-/-- Scalar extension commutes with the fixed-content algebra `R(ν)` for finite colour sets,
+/-- Scalar extension commutes with the fixed-content algebra $`R(\nu)` for finite colour sets,
 over arbitrary commutative rings and for all parameters. -/
 def contentBaseChangeAlgEquiv (ν : I →₀ ℕ) :
     k' ⊗[k] (isIdempotentElem_contentIdempotent (P := P) (n := n) ν).Corner ≃ₐ[k']
@@ -103,8 +107,8 @@ theorem contentBaseChangeAlgEquiv_tmul_compress (ν : I →₀ ℕ) (a : k')
     IsIdempotentElem.cornerAlgEquiv_compress, baseChangeAlgEquiv_tmul,
     IsIdempotentElem.compress_smul]
 
-/-- The inverse comparison sends the compression of the coefficient image of `z` to one
-tensored with the compression of `z`. -/
+/-- The inverse comparison sends the compression of the coefficient image of {lean}`z` to one
+tensored with the compression of {lean}`z`. -/
 @[simp 1100]
 theorem contentBaseChangeAlgEquiv_symm_compress_map (ν : I →₀ ℕ)
     (z : QuiverHeckeAlgebra P n) :

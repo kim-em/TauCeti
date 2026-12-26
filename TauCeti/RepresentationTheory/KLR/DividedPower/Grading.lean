@@ -11,23 +11,26 @@ public import TauCeti.Algebra.NilHecke.DividedPower.Grading
 public import TauCeti.RepresentationTheory.KLR.SingleColour.Grading
 
 import TauCeti.Algebra.DirectSum.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded divided-power projectives of quiver Hecke algebras
 
 The divided-power idempotent at a constant colour sequence has degree zero: its staircase
 of dots cancels the degree of the longest crossing. Its left ideal therefore inherits the
-algebra grading. Shifting this ideal up by `d_c * choose n 2` gives the normalized
-projective `P(c^(n))`. This normalization uses the symmetrizer of the chosen colour, so it
+algebra grading. Shifting this ideal up by $`d_c \binom{n}{2}` gives the normalized
+projective $`P(c^n)`. This normalization uses the symmetrizer of the chosen colour, so it
 also applies to nonsimply laced data.
 
-The graded projective `P(cⁿ) = Rₙ e(cⁿ)` is the direct sum of the shifts
-`P(c^(n))⟨d_c (choose n 2 - 2|a|)⟩` over the Artin exponents `a`
-(`TauCeti.KLR.QuiverHeckeAlgebra.nonempty_iso_directSumObj_dividedPowerModule`). The shifts are
-the exponents of the quantum factorial `[n]_c!`, so this is the graded form of
-`P(cⁿ) ≅ P(c^(n))^(⊕[n]_c!)`, which refines the ungraded `n!` copies. It is obtained by
-transporting the homogeneous splitting of the regular nilHecke module along the corner
-isomorphism `e(cⁿ) Rₙ e(cⁿ) ≅ NHₙ`, which multiplies degrees by `d_c`.
+The graded projective $`P(c^n) = R_n e(c^n)` is the direct sum of the shifts
+$`P(c^{(n)})\langle d_c (\binom{n}{2} - 2|a|)\rangle` over the Artin exponents $`a`
+({forward}`TauCeti.KLR.QuiverHeckeAlgebra.nonempty_iso_directSumObj_dividedPowerModule`). The shifts
+are the exponents of the quantum factorial $`[n]_c!`, so this is the graded form of
+$`P(c^n) \cong P(c^n)^{\oplus[n]_c!}`, which refines the ungraded $`n!` copies. It is obtained by
+transporting the homogeneous splitting of the regular nilHecke module along the corner isomorphism
+$`e(c^n) R_n e(c^n) \cong \operatorname{NH}_n`, which multiplies degrees by $`d_c`.
 
 The degree-zero statement holds for all parameters as membership in the coloured-word
 span. The graded module constructions require homogeneous parameters. No nonzero-ring or
@@ -35,12 +38,12 @@ positive-strand hypothesis is imposed.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for divided-power projectives and their shifts.
-* R. Rouquier, *2-Kac–Moody algebras*, §4.1.1.
-* The graded decomposition follows `TauCeti.NilHeckeAlgebra.regularModuleIsoDividedPower`.
-* The module and shift API follows `TauCeti.NilHeckeAlgebra.dividedPowerModule` in
-  `TauCeti.Algebra.NilHecke.Polynomial.DividedPower`.
+* R. Rouquier, _2-Kac–Moody algebras_, §4.1.1.
+* The graded decomposition follows {name}`TauCeti.NilHeckeAlgebra.regularModuleIsoDividedPower`.
+* The module and shift API follows {name}`TauCeti.NilHeckeAlgebra.dividedPowerModule` in
+  {module}`TauCeti.Algebra.NilHecke.Polynomial.DividedPower`.
 -/
 
 public section
@@ -55,7 +58,7 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (n : ℕ) (c : I)
 
 /-- The divided-power idempotent has degree zero: the staircase has degree
-`2d_c * choose n 2` and the longest crossing has the opposite degree. -/
+$`2 d_c \binom{n}{2}` and the longest crossing has the opposite degree. -/
 theorem dividedPowerIdempotent_mem_gradedPiece :
     dividedPowerIdempotent P n c ∈ gradedPiece P n 0 := by
   obtain ⟨ω, hω, hw⟩ := (permCoxeterSystem n).exists_isReduced Fin.revPerm
@@ -77,13 +80,13 @@ theorem dividedPowerIdempotent_mem_gradedPiece :
   simpa only [smul_eq_mul, Algebra.smul_def, map_pow, map_neg, map_one] using
     (gradedPiece P n 0).smul_mem ((-1 : k) ^ n.choose 2) h
 
-/-- **A homogeneous splitting of `e(cⁿ)` into divided powers.** There are elements `gₐ`, `tₐ` of
-`Rₙ`, indexed by the Artin exponents `a`, with `gₐ e(c^(n)) = gₐ`, `tₐ e(cⁿ) = tₐ`,
-`tₐ g_b = δ_(ab) e(c^(n))` and `∑ₐ gₐ tₐ = e(cⁿ)`, such that `gₐ` is homogeneous of degree
-`d_c (2|a| - n(n-1))` and `tₐ` of the opposite degree. This is the homogeneous splitting of
-the regular nilHecke module transported into the corner `e(cⁿ) Rₙ e(cⁿ)`, where degrees are
-multiplied by `d_c`; it is the graded form of `exists_mul_eq_ite_and_sum_mul_eq_e`, and holds for
-all parameters. -/
+/-- *A homogeneous splitting of $`e(c^n)` into divided powers.* There are elements $`g_a`, $`t_a` of
+$`R_n`, indexed by the Artin exponents $`a`, with $`g_a e(c^n) = g_a`, $`t_a e(c^n) = t_a`,
+$`t_a g_b = \delta_{ab} e(c^n)` and $`\sum_a g_a t_a = e(c^n)`, such that $`g_a` is homogeneous of
+degree $`d_c (2|a| - n(n-1))` and $`t_a` of the opposite degree. This is the homogeneous splitting
+of the regular nilHecke module transported into the corner $`e(c^n) R_n e(c^n)`, where degrees are
+multiplied by $`d_c`; it is the graded form of {name}`exists_mul_eq_ite_and_sum_mul_eq_e`, and holds
+for all parameters. -/
 theorem exists_mul_eq_ite_and_sum_mul_eq_e_and_mem_gradedPiece :
     ∃ g t : ArtinExponent n → QuiverHeckeAlgebra P n,
       (∀ a, g a * dividedPowerIdempotent P n c = g a) ∧ (∀ a, t a * e (fun _ => c) = t a) ∧
@@ -103,7 +106,7 @@ theorem exists_mul_eq_ite_and_sum_mul_eq_e_and_mem_gradedPiece :
 
 variable [Fact P.IsHomogeneous]
 
-/-- The left ideal `Rₙ e(c^(n))`, with the inherited grading. -/
+/-- The left ideal $`R_n e(c^n)`, with the inherited grading. -/
 abbrev dividedPowerIdealModule : GradedModuleCat (gradedPiece P n) :=
   GradedModuleCat.ofIdeal (gradedPiece P n) (Ideal.span {dividedPowerIdempotent P n c})
     (Ideal.isHomogeneous_span_singleton _ ⟨0, dividedPowerIdempotent_mem_gradedPiece P n c⟩)
@@ -120,11 +123,11 @@ instance : Projective (dividedPowerIdealModule P n c) :=
   GradedModuleCat.projective_ofIdeal_span_singleton
     (isIdempotentElem_dividedPowerIdempotent P n c) _
 
-/-- The normalized divided-power projective `P(c^(n))`, shifted up by `d_c * choose n 2`. -/
+/-- The normalized divided-power projective $`P(c^n)`, shifted up by $`d_c \binom{n}{2}`. -/
 abbrev dividedPowerModule : GradedModuleCat (gradedPiece P n) :=
   (dividedPowerIdealModule P n c).shiftObj ((A.symmetrizer c : ℤ) * n.choose 2)
 
-/-- The normalized degree differs from the algebra degree by `d_c * choose n 2`. -/
+/-- The normalized degree differs from the algebra degree by $`d_c \binom{n}{2}`. -/
 @[simp]
 theorem mem_dividedPowerModule_piece_iff {z : dividedPowerModule P n c} {p : ℤ} :
     z ∈ (dividedPowerModule P n c).grading.piece p ↔
@@ -136,11 +139,11 @@ theorem mem_dividedPowerModule_piece_iff {z : dividedPowerModule P n c} {p : ℤ
 instance : Projective (dividedPowerModule P n c) :=
   GradedModuleCat.projective_shiftObj (dividedPowerIdealModule P n c) _
 
-/-- **`P(cⁿ) ≅ ⊕ₐ P(c^(n))⟨d_c (n(n-1)/2 - 2|a|)⟩`.** As graded left `Rₙ`-modules, the
-projective `Rₙ e(cⁿ)` is the direct sum, over the Artin exponents `a`, of the normalized
-divided-power projective `P(c^(n))` shifted by `d_c (choose n 2 - 2|a|)`. These shifts are the
-exponents of the quantum factorial `[n]_c!` in `q_c = q^(d_c)`, so on graded classes
-`[P(cⁿ)] = [n]_c! [P(c^(n))]`. -/
+/-- *$`P(c^n) \cong \bigoplus_a P(c^{(n)})\langle d_c (n(n-1)/2 - 2|a|)\rangle`.* As graded left
+$`R_n`-modules, the projective $`R_n e(c^n)` is the direct sum, over the Artin exponents $`a`, of
+the normalized divided-power projective $`P(c^n)` shifted by $`d_c (\binom{n}{2} - 2|a|)`. These
+shifts are the exponents of the quantum factorial $`[n]_c!` in $`q_c = q^{d_c}`, so on graded
+classes $`[P(c^n)] = [n]_c! [P(c^n)]`. -/
 theorem nonempty_iso_directSumObj_dividedPowerModule :
     Nonempty (sequenceIdealModule P n (fun _ => c) ≅
       GradedModuleCat.directSumObj (fun a : ArtinExponent n ↦

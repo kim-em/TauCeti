@@ -12,30 +12,35 @@ public import Mathlib.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute irreducibility of representations
 
-`Representation.IsAbsolutelyIrreducible` expresses absolute irreducibility by Burnside's
-span criterion, avoiding extension of scalars. In finite dimension, the criterion is equivalent
-to irreducibility after extending scalars to an algebraic closure; for matrix representations this
-is `Representation.isAbsolutelyIrreducible_ofGL_iff_isIrreducible_map`, in
-`TauCeti.RepresentationTheory.Irreducible.Absolute.OfGL`.
-`Representation.isAbsolutelyIrreducible_of_finrank_eq_one` shows that every representation
+{forward}`Representation.IsAbsolutelyIrreducible` expresses absolute irreducibility by Burnside's
+span criterion, avoiding extension of scalars. In finite dimension, the criterion is equivalent to
+irreducibility after extending scalars to an algebraic closure; for matrix representations this is
+{name (scope := "TauCeti.RepresentationTheory.Irreducible.Absolute.OfGL")}`Representation.isAbsolutelyIrreducible_ofGL_iff_isIrreducible_map`,
+in {module -checked}`TauCeti.RepresentationTheory.Irreducible.Absolute.OfGL`.
+{forward}`Representation.isAbsolutelyIrreducible_of_finrank_eq_one` shows that every representation
 on a one-dimensional space is absolutely irreducible. An absolutely irreducible representation is
 finite-dimensional, its monoid algebra maps onto its endomorphisms
-(`Representation.IsAbsolutelyIrreducible.asAlgebraHom_surjective`, and onto those of
-`ρ.asModule` by `Representation.IsAbsolutelyIrreducible.lsmul_surjective`), and it is irreducible
-(`Representation.IsAbsolutelyIrreducible.isIrreducible`). Conversely, over an algebraically closed
-field every finite-dimensional irreducible representation is absolutely irreducible
-(`Representation.IsIrreducible.isAbsolutelyIrreducible`).
-`Representation.exists_smul_eq_of_commute_of_span_range_eq_top` shows that when
-`Module.End k V` is a central `k`-algebra (for example, when `V` is free), every endomorphism
-commuting with a representation whose image spans `Module.End k V` is scalar.
+({forward}`Representation.IsAbsolutelyIrreducible.asAlgebraHom_surjective`, and onto those of
+{name}`Representation.asModule` of $`\rho` by
+{forward}`Representation.IsAbsolutelyIrreducible.lsmul_surjective`), and it is irreducible
+({forward}`Representation.IsAbsolutelyIrreducible.isIrreducible`). Conversely, over an
+algebraically closed field every finite-dimensional irreducible representation is absolutely
+irreducible ({forward}`Representation.IsIrreducible.isAbsolutelyIrreducible`).
+{forward}`Representation.exists_smul_eq_of_commute_of_span_range_eq_top` shows that when
+{name}`Module.End` of $`k` and $`V` is a central $`k`-algebra (for example, when $`V` is free),
+every endomorphism commuting with a representation whose image spans {name}`Module.End` of $`k` and
+$`V` is scalar.
 
 ## References
 
-* J.-P. Serre, *Sur les représentations modulaires de degré 2 de Gal(ℚ-bar/ℚ)*,
+* J.-P. Serre, _Sur les représentations modulaires de degré 2 de Gal(ℚ-bar/ℚ)_,
   Duke Math. J. 54 (1987), 179–230, §1.1, p. 180.
 * F. Calegari and D. Geraghty, *Minimal modularity lifting for nonregular symplectic
   representations*, Duke Math. J. 169 (2020), 801–896, §4, p. 812.
@@ -49,24 +54,26 @@ section Field
 
 variable {k G V : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V]
 
-/-- A representation `ρ` over a field is absolutely irreducible in Burnside's formulation if
-`V` is nonzero and finite-dimensional, and the linear span of the image of `ρ` is all of
-`Module.End k V` (Serre 1987, §1.1, p. 180). -/
+/-- A representation {lean}`ρ` over a field is absolutely irreducible in Burnside's formulation if
+{lean}`V` is nonzero and finite-dimensional, and the linear span of the image of {lean}`ρ` is all of
+{lean}`Module.End k V` (Serre 1987, §1.1, p. 180). -/
 structure IsAbsolutelyIrreducible (ρ : Representation k G V) : Prop where
-  /-- Positive `Module.finrank` excludes both the zero space and infinite-dimensional spaces. -/
+  /-- Positive {name}`Module.finrank` excludes both the zero space and infinite-dimensional spaces.
+-/
   finrank_pos : 0 < Module.finrank k V
-  /-- The operators `ρ g` span `Module.End k V`. -/
+  /-- The operators $`\rho g` span {lean}`Module.End k V`. -/
   span_range_eq_top : Submodule.span k (Set.range ρ) = ⊤
 
-/-- Absolute irreducibility is equivalent to positive `Module.finrank` and full image span. This is
-intentionally not a simp lemma, so `simp` preserves the abstraction of `IsAbsolutelyIrreducible`. -/
+/-- Absolute irreducibility is equivalent to positive {name}`Module.finrank` and full image span.
+This is intentionally not a simp lemma, so {tactic}`simp` preserves the abstraction of
+{name}`IsAbsolutelyIrreducible`. -/
 -- Keep this out of the simp set: rewriting the predicate loses its abstraction.
 theorem isAbsolutelyIrreducible_iff {ρ : Representation k G V} :
     ρ.IsAbsolutelyIrreducible ↔
       0 < Module.finrank k V ∧ Submodule.span k (Set.range ρ) = ⊤ :=
   ⟨fun h => ⟨h.finrank_pos, h.span_range_eq_top⟩, fun h => ⟨h.1, h.2⟩⟩
 
-/-- A representation on a one-dimensional vector space `V` is absolutely irreducible. -/
+/-- A representation on a one-dimensional vector space {lean}`V` is absolutely irreducible. -/
 theorem isAbsolutelyIrreducible_of_finrank_eq_one (ρ : Representation k G V)
     (h : Module.finrank k V = 1) : ρ.IsAbsolutelyIrreducible := by
   have hpos : 0 < Module.finrank k V := h.symm ▸ Nat.zero_lt_one
@@ -74,15 +81,16 @@ theorem isAbsolutelyIrreducible_of_finrank_eq_one (ρ : Representation k G V)
   exact isAbsolutelyIrreducible_iff.mpr ⟨hpos, hspan⟩
 
 open scoped MonoidAlgebra in
-/-- **An absolutely irreducible representation exhausts the endomorphisms**: `k[G] → End_k(V)` is
-surjective, since its range is the span of the operators `ρ g`. -/
+/-- *An absolutely irreducible representation exhausts the endomorphisms*:
+$`k[G] \to \operatorname{End}_k(V)` is surjective, since its range is the span of the operators
+$`\rho g`. -/
 theorem IsAbsolutelyIrreducible.asAlgebraHom_surjective {ρ : Representation k G V}
     (h : ρ.IsAbsolutelyIrreducible) : Function.Surjective ρ.asAlgebraHom :=
   (asAlgebraHom_surjective_iff_span_range_eq_top ρ).mpr h.span_range_eq_top
 
 open scoped MonoidAlgebra in
-/-- The action of `k[G]` on `ρ.asModule` exhausts its endomorphisms when `ρ` is absolutely
-irreducible. -/
+/-- The action of $`k[G]` on {lean}`ρ.asModule` exhausts its endomorphisms when {lean}`ρ` is
+absolutely irreducible. -/
 theorem IsAbsolutelyIrreducible.lsmul_surjective {ρ : Representation k G V}
     (h : ρ.IsAbsolutelyIrreducible) :
     Function.Surjective (Algebra.lsmul k k ρ.asModule : k[G] →ₐ[k] Module.End k ρ.asModule) := by
@@ -96,25 +104,25 @@ theorem IsAbsolutelyIrreducible.finiteDimensional {ρ : Representation k G V}
     (h : ρ.IsAbsolutelyIrreducible) : FiniteDimensional k V :=
   Module.finite_of_finrank_pos h.finrank_pos
 
-/-- **Absolutely irreducible representations are irreducible.** -/
+/-- *Absolutely irreducible representations are irreducible.* -/
 theorem IsAbsolutelyIrreducible.isIrreducible {ρ : Representation k G V}
     (h : ρ.IsAbsolutelyIrreducible) : ρ.IsIrreducible :=
   have : Nontrivial V := Module.nontrivial_of_finrank_pos h.finrank_pos
   isIrreducible_of_asAlgebraHom_surjective ρ h.asAlgebraHom_surjective
 
-/-- **Over an algebraically closed field, irreducible representations are absolutely
-irreducible**: by Burnside's theorem the image of a finite-dimensional irreducible representation
+/-- *Over an algebraically closed field, irreducible representations are absolutely
+irreducible*: by Burnside's theorem the image of a finite-dimensional irreducible representation
 spans all endomorphisms. -/
 theorem IsIrreducible.isAbsolutelyIrreducible [IsAlgClosed k] [FiniteDimensional k V]
     {ρ : Representation k G V} (h : ρ.IsIrreducible) : ρ.IsAbsolutelyIrreducible :=
   have : Nontrivial V := h.nontrivial
   ⟨Module.finrank_pos, span_range_eq_top_of_isIrreducible h⟩
 
-/-- **An irreducible representation whose equivariant endomorphisms are all scalars is
-absolutely irreducible**: Jacobson density in spanning form
-(`Representation.span_range_eq_top_of_algebraMap_intertwiningMap_surjective`) says the
-operators `ρ g` span `Module.End k V` as soon as every intertwiner is a scalar, i.e. as soon
-as `algebraMap k (IntertwiningMap ρ ρ)` is surjective. -/
+/-- *An irreducible representation whose equivariant endomorphisms are all scalars is absolutely
+irreducible*: Jacobson density in spanning form
+({name}`Representation.span_range_eq_top_of_algebraMap_intertwiningMap_surjective`) says the
+operators $`\rho g` span {lean}`Module.End k V` as soon as every intertwiner is a scalar, i.e. as
+soon as {lean}`algebraMap k (IntertwiningMap ρ ρ)` is surjective. -/
 theorem IsIrreducible.isAbsolutelyIrreducible_of_algebraMap_intertwiningMap_surjective
     [FiniteDimensional k V] {ρ : Representation k G V} (hρ : ρ.IsIrreducible)
     (h : Function.Surjective (algebraMap k (IntertwiningMap ρ ρ))) :
@@ -122,7 +130,7 @@ theorem IsIrreducible.isAbsolutelyIrreducible_of_algebraMap_intertwiningMap_surj
   ⟨hρ.finrank_pos, span_range_eq_top_of_algebraMap_intertwiningMap_surjective hρ h⟩
 
 /-- The image of an absolutely irreducible representation under an equivalence is absolutely
-irreducible: the operators `σ g` are the conjugates of the `ρ g` by the equivalence. -/
+irreducible: the operators $`\sigma g` are the conjugates of the $`\rho g` by the equivalence. -/
 private theorem IsAbsolutelyIrreducible.of_equiv {W : Type*} [AddCommGroup W] [Module k W]
     {ρ : Representation k G V} {σ : Representation k G W} (e : ρ.Equiv σ)
     (h : ρ.IsAbsolutelyIrreducible) : σ.IsAbsolutelyIrreducible := by
@@ -133,7 +141,7 @@ private theorem IsAbsolutelyIrreducible.of_equiv {W : Type*} [AddCommGroup W] [M
     exact congrArg Set.range (funext fun g ↦ (e.conj_apply_self g).symm)
   rw [this, Submodule.span_image, h.span_range_eq_top, Submodule.map_top, LinearEquiv.range]
 
-/-- **Absolute irreducibility is invariant under equivalence of representations.** -/
+/-- *Absolute irreducibility is invariant under equivalence of representations.* -/
 theorem Equiv.isAbsolutelyIrreducible_iff {W : Type*} [AddCommGroup W] [Module k W]
     {ρ : Representation k G V} {σ : Representation k G W} (e : ρ.Equiv σ) :
     ρ.IsAbsolutelyIrreducible ↔ σ.IsAbsolutelyIrreducible :=
@@ -141,9 +149,9 @@ theorem Equiv.isAbsolutelyIrreducible_iff {W : Type*} [AddCommGroup W] [Module k
 
 end Field
 
-/-- If `Module.End k V` is a central `k`-algebra (for example, when `V` is free) and the image
-of a representation `ρ` spans `Module.End k V`, then every endomorphism commuting with `ρ` is a
-scalar multiple of the identity. -/
+/-- If {lean}`Module.End k V` is a central {lean}`k`-algebra (for example, when {lean}`V` is free)
+and the image of a representation {lean}`ρ` spans {lean}`Module.End k V`, then every endomorphism
+commuting with {lean}`ρ` is a scalar multiple of the identity. -/
 theorem exists_smul_eq_of_commute_of_span_range_eq_top
     {k G V : Type*} [CommSemiring k] [Monoid G] [AddCommMonoid V] [Module k V]
     [Algebra.IsCentral k (Module.End k V)] {ρ : Representation k G V}

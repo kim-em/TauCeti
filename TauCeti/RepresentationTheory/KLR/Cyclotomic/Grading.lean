@@ -11,13 +11,15 @@ import TauCeti.RingTheory.TwoSidedIdeal.Homogeneous
 import TauCeti.RingTheory.GradedAlgebra.Basic
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 
+set_option doc.verso true
+
 /-!
 # Grading of cyclotomic quiver Hecke algebras
 
 For homogeneous parameters, the cyclotomic ideal is homogeneous: its generators
-`y₁ ^ Λ(i₁) e(i)` have degree `2 Λ(i₁) d_(i₁)`. Thus the images of the homogeneous pieces
-of the quiver Hecke algebra give an integer grading of its cyclotomic quotient over every
-commutative coefficient ring. The weight `Λ : I → ℕ` is arbitrary.
+$`y_1^{\Lambda}(i_1) e(i)` have degree $`2 \Lambda(i_1) d_{i_1}`. Thus the images of the homogeneous
+pieces of the quiver Hecke algebra give an integer grading of its cyclotomic quotient over every
+commutative coefficient ring. The weight $`\Lambda : I \to \mathbb{N}` is arbitrary.
 
 The quotient map is a graded algebra map, and any graded representation satisfying the
 cyclotomic relations factors uniquely through it as a graded algebra map. In particular,
@@ -29,8 +31,8 @@ and their shifts.
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4.
-* The grading descends using `TwoSidedIdeal.homogeneous_span` and
-  `TauCeti.GradedAlgebra.isInternal_map`.
+* The grading descends using {name}`TwoSidedIdeal.homogeneous_span` and
+  {name}`TauCeti.GradedAlgebra.isInternal_map`.
 -/
 
 public section
@@ -63,7 +65,7 @@ open QuiverHeckeAlgebra
 
 variable (P n Λ)
 
-/-- The degree-`d` piece of the cyclotomic quotient, defined as the image of the corresponding
+/-- The degree-{lean}`d` piece of the cyclotomic quotient, defined as the image of the corresponding
 piece of the quiver Hecke algebra. For homogeneous parameters these pieces form a grading. -/
 def gradedPiece (d : ℤ) : Submodule k (CyclotomicQuiverHeckeAlgebra P n Λ) :=
   (QuiverHeckeAlgebra.gradedPiece P n d).map mkAlgHom.toLinearMap
@@ -114,7 +116,7 @@ theorem mkAlgHom_e_mem_gradedPiece (i : Fin n → I) :
     mkAlgHom (Λ := Λ) (e (P := P) i) ∈ gradedPiece P n Λ 0 :=
   mkAlgHom_mem_gradedPiece (e_mem_gradedPiece P i)
 
-/-- A coloured cyclotomic dot has degree `2d_(iᵣ)`. -/
+/-- A coloured cyclotomic dot has degree $`2d_{i_r}`. -/
 theorem mkAlgHom_y_mul_mkAlgHom_e_mem_gradedPiece (r : Fin n) (i : Fin n → I) :
     mkAlgHom (Λ := Λ) (y (P := P) r) * mkAlgHom (e i) ∈
       gradedPiece P n Λ (2 * A.symmetrizer (i r)) := by

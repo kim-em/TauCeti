@@ -8,23 +8,27 @@ module
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.Resolution
 
+set_option doc.verso true
+
 /-!
 # Change of groups on bar coinvariants
 
-For `f : G →* H` and a compatible coefficient map `φ : A ⟶ Rep.res f B`, the map on bar
-coinvariants sends `⟦a ⊗ c⟧` to `⟦φ(a) ⊗ f_*(c)⟧`. This file constructs it by transporting
-Mathlib's inhomogeneous chain map across Amelia Livingston's `inhomogeneousChainsIso`, then
-proves this tensor formula. Thus the construction works for arbitrary homomorphisms, including
-ones for which restriction does not preserve projective representations.
+For a group homomorphism $`f : G \to H` and a compatible coefficient map
+$`\varphi : A \to \operatorname{res}_f(B)` (a morphism into {name}`Rep.res` of $`f` and $`B`), the
+map on bar coinvariants sends $`[a \otimes c]` to $`[\varphi(a) \otimes f_*(c)]`. This file
+constructs it by transporting Mathlib's inhomogeneous chain map across Amelia Livingston's
+{name}`groupHomology.inhomogeneousChainsIso`, then proves this tensor formula. Thus the construction
+works for arbitrary homomorphisms, including ones for which restriction does not preserve projective
+representations.
 
 The chain square and its induced homology square identify the algebraic change-of-group map
 in comparisons with equivariant chains of a contractible free group action. Coefficients may
 have nontrivial action. The bar map uses the existing
-`TauCeti.Rep.barComplex.resChainMap`, which applies the homomorphism to all group labels.
+{name}`TauCeti.Rep.barComplex.resChainMap`, which applies the homomorphism to all group labels.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Chapters I.5 and III.8.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Chapters I.5 and III.8.
 -/
 
 public section
@@ -63,8 +67,8 @@ theorem barCoinvariantsMap_inhomogeneousChainsIso_inv (f : G →* H) (φ : A ⟶
       (inhomogeneousChainsIso A).inv ≫ chainsMap f φ := by
   simp [barCoinvariantsMap]
 
-/-- On the class of a tensor with one bar basis vector, change of groups applies `φ` to the
-coefficient and `f` to both the tuple and the group-ring label. -/
+/-- On the class of a tensor with one bar basis vector, change of groups applies {lean}`φ` to the
+coefficient and {lean}`f` to both the tuple and the group-ring label. -/
 private theorem barCoinvariantsMap_f_mk_tmul_single (f : G →* H) (φ : A ⟶ res f B) (n : ℕ)
     (a : A) (x : Fin n → G) (g : G) (r : k) :
     (f.barCoinvariantsMap φ).f n

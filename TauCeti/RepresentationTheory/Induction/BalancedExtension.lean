@@ -10,23 +10,29 @@ public import TauCeti.RepresentationTheory.AsModule
 public import TauCeti.RepresentationTheory.OfModule
 public import Mathlib.RepresentationTheory.Induced
 public import TauCeti.RepresentationTheory.Induction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction of a module is its balanced extension along a group homomorphism
 
-For a homomorphism `φ : H →* G` of groups and a commutative ring `k`, extension of scalars
-of a `k[H]`-module `M` along `MonoidAlgebra.mapDomainRingHom k φ : k[H] →+* k[G]` is the
-balanced extension `BalancedExtension (MonoidAlgebra.mapDomainRingHom k φ) M`, and the
-representation of `G` induced from the representation of `H` on `M` along `φ` has this
-balanced extension as its module. No finiteness or injectivity hypothesis on `φ` is needed.
-This file constructs the identification: the forward map is extension of scalars of the
-canonical map `M → Ind(M)`, and the inverse sends a monomial tensor to the balanced tensor of
+For a homomorphism $`\varphi : H \to G` of groups and a commutative ring $`k`, extension of scalars
+of a $`k[H]`-module $`M` along {name}`MonoidAlgebra.mapDomainRingHom` applied to k and φ, a ring
+homomorphism from $`k[H]` to $`k[G]` is the balanced extension
+{name (full := TauCeti.BalancedExtension)}`BalancedExtension` of $`M` along this ring homomorphism,
+and the representation of $`G` induced
+from the representation of $`H` on $`M` along $`\varphi` has this balanced extension as its module.
+No finiteness or injectivity hypothesis on $`\varphi` is needed. This file constructs the
+identification: the forward map is extension of scalars of the canonical map
+$`M \to \operatorname{Ind}(M)`, and the inverse sends a monomial tensor to the balanced tensor of
 the inverse monomial.
 
 ## Main results
 
-* `MonoidHom.indAsModuleEquivBalancedExtension`: the balanced extension of a `k[H]`-module
-  along `MonoidAlgebra.mapDomainRingHom k φ` is the module of the induced representation.
+* {forward}`MonoidHom.indAsModuleEquivBalancedExtension`: the balanced extension of a $`k[H]`-module
+  along {name}`MonoidAlgebra.mapDomainRingHom` applied to k and φ is the module of the induced
+  representation.
 -/
 
 public section
@@ -47,10 +53,9 @@ section BalancedExtensionInd
 variable (φ : H →* G) {M : Type*} [AddCommGroup M] [Module k[H] M] [Module k M]
   [IsScalarTower k k[H] M]
 
-/-- The canonical map of a `k[H]`-module `M` into the module of the induced representation, as
-a semilinear map along `MonoidAlgebra.mapDomainRingHom k φ : k[H] →+* k[G]`: it sends
-`m` to the class of
-`1 ⊗ₜ m`. -/
+/-- The canonical map of a $`k[H]`-module {lean}`M` into the module of the induced representation,
+as a semilinear map along {lean}`MonoidAlgebra.mapDomainRingHom k φ : k[H] →+* k[G]`: it sends $`m`
+to the class of $`1 \otimes m`. -/
 private noncomputable def indInclude :
     M →ₛₗ[MonoidAlgebra.mapDomainRingHom k φ]
       (Representation.ind φ (Representation.ofModule' (k := k) (G := H) M)).asModule where
@@ -104,7 +109,7 @@ private noncomputable def indInclude :
       exact hgoal
 
 /-- The forward map of the identification of the balanced extension with the induced
-representation: extension of scalars of the canonical map `M → Ind(M)`. -/
+representation: extension of scalars of the canonical map $`M \to \operatorname{Ind}(M)`. -/
 private noncomputable def indFwd :
     BalancedExtension (MonoidAlgebra.mapDomainRingHom k φ) M →ₗ[k[G]]
       (Representation.ind φ (Representation.ofModule' (k := k) (G := H) M)).asModule :=
@@ -116,8 +121,8 @@ private theorem indFwd_tmul (s : k[G]) (m : M) :
         (Representation.IndV.mk φ (Representation.ofModule' (k := k) (G := H) M) 1 m) :=
   BalancedExtension.lift_tmul _ _ _
 
-/-- The canonical map of a `k[H]`-module `M` into its balanced extension, as a `k`-linear
-map: it sends `m` to the balanced tensor `1 ⊗ m`. -/
+/-- The canonical map of a $`k[H]`-module {lean}`M` into its balanced extension, as a
+{lean}`k`-linear map: it sends $`m` to the balanced tensor $`1 \otimes m`. -/
 private noncomputable def indTmulOne :
     M →ₗ[k] BalancedExtension (MonoidAlgebra.mapDomainRingHom k φ) M where
   toFun m := BalancedExtension.tmul (MonoidAlgebra.mapDomainRingHom k φ) 1 m
@@ -130,10 +135,11 @@ private noncomputable def indTmulOne :
     congr 1
     simp [MonoidAlgebra.mapDomainRingHom_apply]
 
-/-- The canonical map `indTmulOne` intertwines the representation of `H` on `M` with
-the representation of `G` on the balanced extension, along `φ`: forming the balanced
-tensor `1 ⊗ m` after acting by `g` agrees with acting by `φ g` on the balanced tensor.
-This is the invariance input `hf` for `Representation.IndV.lift` in `indInv` below. -/
+/-- The canonical map {name}`indTmulOne` intertwines the representation of {lean}`H` on {lean}`M`
+with the representation of {lean}`G` on the balanced extension, along {lean}`φ`: forming the
+balanced tensor $`1 \otimes m` after acting by {lean}`g` agrees with acting by {lean}`φ g` on the
+balanced tensor. This is the invariance input hf for {name}`Representation.IndV.lift` in
+{forward}`TauCeti.indInv` below. -/
 private theorem indTmulOne_comp_ofModule' (g : H) :
     indTmulOne φ ∘ₗ (Representation.ofModule' (k := k) (G := H) M) g =
       (Representation.ofModule' (k := k) (G := G)
@@ -149,8 +155,8 @@ private theorem indTmulOne_comp_ofModule' (g : H) :
     MonoidAlgebra.mapDomain_single, BalancedExtension.smul_tmul, mul_one]
 
 /-- The inverse of the identification of the balanced extension with the induced
-representation, descended to coinvariants: it is `Representation.IndV.lift` of the
-canonical map `indTmulOne`, with invariance `indTmulOne_comp_ofModule'`. -/
+representation, descended to coinvariants: it is {name}`Representation.IndV.lift` of the
+canonical map {name}`indTmulOne`, with invariance {name}`indTmulOne_comp_ofModule'`. -/
 private noncomputable def indInv :
     (Representation.ind φ (Representation.ofModule' (k := k) (G := H) M)).asModule →ₗ[k]
       BalancedExtension (MonoidAlgebra.mapDomainRingHom k φ) M :=
@@ -181,8 +187,8 @@ private theorem indInv_mk (h : G) (m : M) :
       rw [h1, Representation.ofModule'_apply, BalancedExtension.smul_tmul, mul_one])
 
 /-- The inverse map, packaged as an intertwining map from the induced representation to
-the representation of `G` on the balanced extension: its underlying `k`-linear map is
-`indInv`, and it intertwines the two actions because each action moves a generator's
+the representation of {lean}`G` on the balanced extension: its underlying {lean}`k`-linear map is
+{name}`indInv`, and it intertwines the two actions because each action moves a generator's
 index, the induced action on the left and the monomial action on the right. -/
 private noncomputable def indInvIntertwining :
     (Representation.ind φ (Representation.ofModule' (k := k) (G := H) M)).IntertwiningMap
@@ -195,9 +201,9 @@ private noncomputable def indInvIntertwining :
         (BalancedExtension (MonoidAlgebra.mapDomainRingHom k φ) M))
       (fun g ↦ indTmulOne_comp_ofModule' φ g)
 
-/-- The inverse identification, upgraded to a `k[G]`-linear map: Mathlib's conversion of
-the intertwining map `indInvIntertwining` to a group-algebra linear map, postcomposed
-with the identification of the `asModule` of the balanced extension's representation
+/-- The inverse identification, upgraded to a $`k[G]`-linear map: Mathlib's conversion of the
+intertwining map {name}`indInvIntertwining` to a group-algebra linear map, postcomposed with the
+identification of the {name}`Representation.asModule` of the balanced extension's representation
 with the balanced extension itself. -/
 private noncomputable def indInvK0 :
     (Representation.ind φ (Representation.ofModule' (k := k) (G := H) M)).asModule
@@ -218,11 +224,11 @@ private theorem indInvK0_apply (x : (Representation.ind φ
   -- definition, which the `exact` crosses definitionally.
   exact Representation.IntertwiningMap.equivLinearMapAsModule_apply (indInvIntertwining φ) x
 
-/-- **The balanced extension of a module is the induced representation.** For a group
-homomorphism `φ : H →* G` and a `k[H]`-module `M`, the balanced extension of `M` along
-`MonoidAlgebra.mapDomainRingHom k φ : k[H] →+* k[G]` is isomorphic, as a `k[G]`-module,
-to the module of the representation of `G` induced from the representation of `H` on `M`
-along `φ`. -/
+/-- *The balanced extension of a module is the induced representation.* For a group homomorphism
+{lean}`φ : H →* G` and a $`k[H]`-module {lean}`M`, the balanced extension of {lean}`M` along
+{lean}`MonoidAlgebra.mapDomainRingHom k φ : k[H] →+* k[G]` is isomorphic, as a $`k[G]`-module, to
+the module of the representation of {lean}`G` induced from the representation of {lean}`H` on
+{lean}`M` along {lean}`φ`. -/
 noncomputable def _root_.MonoidHom.indAsModuleEquivBalancedExtension :
     (Representation.ind φ (Representation.ofModule' (k := k) (G := H) M)).asModule
       ≃ₗ[k[G]] BalancedExtension (MonoidAlgebra.mapDomainRingHom k φ) M :=
@@ -287,12 +293,15 @@ noncomputable def _root_.MonoidHom.indAsModuleEquivBalancedExtension :
       intro x
       exact LinearMap.congr_fun key' x)
 
-/-- The identification of the balanced extension with the induced representation, on a
-generator of the induced representation: the generator `IndV.mk φ _ h m`, which is by
-definition the coinvariant class of the pure tensor `single h 1 ⊗ₜ[k] m`, maps to the
-balanced tensor of the inverse monomial `single h⁻¹ 1` with `m`. The statement is in the
-simp normal form the `simpNF` linter requires: the left-hand side is the coinvariant-class
-form of the generator, not the `IndV.mk` abbreviation. -/
+/-- The identification of the balanced extension with the induced representation, on a generator of
+the induced representation: the generator
+{lean}`Representation.IndV.mk φ (Representation.ofModule' (k := k) (G := H) M) h m`,
+which is by definition the coinvariant class of the pure tensor
+{lean}`MonoidAlgebra.single h (1 : k) ⊗ₜ[k] m`, maps to the balanced tensor
+of the inverse monomial {lean}`MonoidAlgebra.single h⁻¹ (1 : k)` with {lean}`m`. The statement is in
+the simp normal form the {name}`Batteries.Linter.simpNF` linter requires: the left-hand side is the
+coinvariant-class form of the generator, not the {name (full := Representation.IndV.mk)}`IndV.mk`
+abbreviation. -/
 @[simp]
 theorem _root_.MonoidHom.indAsModuleEquivBalancedExtension_mk (h : G) (m : M) :
     MonoidHom.indAsModuleEquivBalancedExtension φ
@@ -319,8 +328,10 @@ theorem _root_.MonoidHom.indAsModuleEquivBalancedExtension_mk (h : G) (m : M) :
   exact (indInvK0_apply φ _).trans (indInv_mk φ h m)
 
 /-- The inverse of the identification of the balanced extension with the induced
-representation, on a pure balanced tensor: `s ⊗ m` maps to the action of `s` on the
-generator `IndV.mk φ _ 1 m` of the induced representation. -/
+representation, on a pure balanced tensor: $`s \otimes m` maps to the action of {lean}`s` on the
+generator
+{lean}`Representation.IndV.mk φ (Representation.ofModule' (k := k) (G := H) M) 1 m`
+of the induced representation. -/
 @[simp]
 theorem _root_.MonoidHom.indAsModuleEquivBalancedExtension_symm_tmul (s : k[G]) (m : M) :
     (MonoidHom.indAsModuleEquivBalancedExtension φ).symm
@@ -330,14 +341,15 @@ theorem _root_.MonoidHom.indAsModuleEquivBalancedExtension_symm_tmul (s : k[G]) 
           1 m) :=
   indFwd_tmul φ s m
 
-/-- **The induced representation is the representation on the balanced extension.**
-For a `k[H]`-module `M` with a compatible `k`-module structure, the representation of `G`
-induced along `φ` from the representation of `H` on `M` is equivalent to the representation
-of `G` on the balanced extension of `M` along `MonoidAlgebra.mapDomainRingHom k φ`: the
-underlying `k`-linear equivalence is `MonoidHom.indAsModuleEquivBalancedExtension`,
-and the content is that it intertwines the two `G`-actions. This is the representation-level
-companion of `MonoidHom.indAsModuleEquivBalancedExtension`, obtained from it by the standard
-module-to-representation conversion `Representation.equivOfAsModuleLinearEquiv`. -/
+/-- *The induced representation is the representation on the balanced extension.* For a
+$`k[H]`-module {lean}`M` with a compatible {lean}`k`-module structure, the representation of
+{lean}`G` induced along {lean}`φ` from the representation of {lean}`H` on {lean}`M` is equivalent to
+the representation of {lean}`G` on the balanced extension of {lean}`M` along
+{lean}`MonoidAlgebra.mapDomainRingHom k φ`: the underlying {lean}`k`-linear equivalence is
+{name}`MonoidHom.indAsModuleEquivBalancedExtension`, and the content is that it intertwines the two
+{lean}`G`-actions. This is the representation-level companion of
+{name}`MonoidHom.indAsModuleEquivBalancedExtension`, obtained from it by the standard
+module-to-representation conversion {name}`Representation.equivOfAsModuleLinearEquiv`. -/
 noncomputable def _root_.MonoidHom.indEquivBalancedExtension :
     ((Representation.ofModule' (k := k) (G := H) M).ind φ).Equiv
       (Representation.ofModule' (k := k) (G := G)
@@ -347,13 +359,15 @@ noncomputable def _root_.MonoidHom.indEquivBalancedExtension :
       (Representation.ofModule'AsModuleEquiv
         (BalancedExtension (MonoidAlgebra.mapDomainRingHom k φ) M)).symm)
 
-/-- The representation equivalence of the balanced extension with the induced
-representation, on a generator of the induced representation: the generator
-`IndV.mk φ _ h m`, which is by definition the coinvariant class of the pure tensor
-`single h 1 ⊗ₜ[k] m`, maps to the balanced tensor of the inverse monomial
-`single h⁻¹ 1` with `m`. The statement is in the simp normal form the `simpNF`
-linter requires: the left-hand side is the coinvariant-class form of the generator,
-not the `IndV.mk` abbreviation. -/
+/-- The representation equivalence of the balanced extension with the induced representation, on a
+generator of the induced representation: the generator
+{lean}`Representation.IndV.mk φ (Representation.ofModule' (k := k) (G := H) M) h m`,
+which is by definition the coinvariant class of the pure tensor
+{lean}`MonoidAlgebra.single h (1 : k) ⊗ₜ[k] m`, maps to the
+balanced tensor of the inverse monomial {lean}`MonoidAlgebra.single h⁻¹ (1 : k)` with {lean}`m`. The
+statement is in the simp normal form the {name}`Batteries.Linter.simpNF` linter requires: the
+left-hand side is the coinvariant-class form of the generator, not the
+{name (full := Representation.IndV.mk)}`IndV.mk` abbreviation. -/
 @[simp]
 theorem _root_.MonoidHom.indEquivBalancedExtension_mk (h : G) (m : M) :
     MonoidHom.indEquivBalancedExtension φ
@@ -382,8 +396,10 @@ theorem _root_.MonoidHom.indEquivBalancedExtension_mk (h : G) (m : M) :
   exact MonoidHom.indAsModuleEquivBalancedExtension_mk φ h m
 
 /-- The inverse of the representation equivalence of the balanced extension with the
-induced representation, on a pure balanced tensor: `s ⊗ m` maps to the action of `s` on
-the generator `IndV.mk φ _ 1 m` of the induced representation. -/
+induced representation, on a pure balanced tensor: $`s \otimes m` maps to the action of {lean}`s` on
+the generator
+{lean}`Representation.IndV.mk φ (Representation.ofModule' (k := k) (G := H) M) 1 m`
+of the induced representation. -/
 @[simp]
 theorem _root_.MonoidHom.indEquivBalancedExtension_symm_tmul (s : k[G]) (m : M) :
     (MonoidHom.indEquivBalancedExtension φ).symm

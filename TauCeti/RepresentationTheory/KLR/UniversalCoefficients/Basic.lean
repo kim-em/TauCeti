@@ -10,6 +10,9 @@ public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal coefficients for quiver Hecke algebras
@@ -21,16 +24,16 @@ This module constructs the integer Laurent polynomial ring with exactly these
 independent parameters. Its universal property specializes the parameters to any
 commutative ring, including rings with zero divisors.
 
-`TauCeti.KLR.UniversalCoefficients` is a polynomial ring in the lower parameters
+{forward}`TauCeti.KLR.UniversalCoefficients` is a polynomial ring in the lower parameters
 with invertible monomials indexed by the leading parameters. The symmetry relations
 are imposed on the variable indices, so the universal coefficient ring is a domain.
-`TauCeti.KLR.UniversalCoefficients.specialize` and its uniqueness theorem express
+{forward}`TauCeti.KLR.UniversalCoefficients.specialize` and its uniqueness theorem express
 that every admissible coefficient family comes from this ring.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §§3.2.2 and 3.3.3.
-* J. Brundan, *On the definition of Kac–Moody 2-category*, §1.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §§3.2.2 and 3.3.3.
+* J. Brundan, _On the definition of Kac–Moody 2-category_, §1.
 -/
 
 public section
@@ -172,8 +175,8 @@ theorem leadingIndex_swap {i j : I} (h : i ≠ j) (hz : D.cartan i j = 0) :
 theorem lowerIndex_swap (a : LowerSlot D) : lowerIndex D a.swap = lowerIndex D a :=
   (lowerIndex_eq_iff D _ _).2 (Or.inr a.swap_swap)
 
-/-- The universal quiver Hecke coefficient ring `ℤ[tᵢⱼ^(±1), sᵢⱼ^(pq)]`. Its group-algebra
-exponents record the finitely supported integer powers of the leading parameters. -/
+/-- The universal quiver Hecke coefficient ring $`\mathbb{Z}[t_{ij}^{\pm1}, s_{ij}^{pq}]`. Its
+group-algebra exponents record the finitely supported integer powers of the leading parameters. -/
 abbrev UniversalCoefficients :=
   AddMonoidAlgebra (MvPolynomial (LowerIndex D) ℤ) (LeadingIndex D →₀ ℤ)
 
@@ -196,10 +199,10 @@ theorem coe_unit (a : LeadingIndex D) :
 def lowerVar (a : LowerIndex D) : UniversalCoefficients D :=
   AddMonoidAlgebra.single 0 (MvPolynomial.X a)
 
-/-- The leading coefficient `tᵢⱼ` of the universal family. -/
+/-- The leading coefficient $`t_{ij}` of the universal family. -/
 def t (i j : I) (h : i ≠ j) : (UniversalCoefficients D)ˣ := unit D (leadingIndex D i j h)
 
-/-- The lower coefficient `sᵢⱼ^(pq)` of the universal family. -/
+/-- The lower coefficient $`s_{ij}^{pq}` of the universal family. -/
 def s (a : LowerSlot D) : UniversalCoefficients D := lowerVar D (lowerIndex D a)
 
 /-- The oriented leading coefficient is the unit at its leading index. -/

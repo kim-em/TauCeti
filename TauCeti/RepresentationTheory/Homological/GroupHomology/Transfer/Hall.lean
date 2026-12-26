@@ -6,15 +6,18 @@ Authors: Codex
 module
 
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hall-primary image of corestriction
 
-When a subgroup's order and index are coprime, the image of its positive-degree homology is
-the part of the ambient homology killed by powers of the subgroup order. The proof of
-`Subgroup.mem_range_groupHomology_map_subtype_iff_exists_pow_nsmul_eq_zero` uses annihilation
-by the group order and the formula for corestriction after transfer (Löh, *Group Cohomology*,
-Theorem 1.7.15).
+When a subgroup's order and index are coprime, the image of its positive-degree homology is the part
+of the ambient homology killed by powers of the subgroup order. The proof of
+{forward}`Subgroup.mem_range_groupHomology_map_subtype_iff_exists_pow_nsmul_eq_zero` uses
+annihilation by the group order and the formula for corestriction after transfer (Löh, _Group
+Cohomology_, Theorem 1.7.15).
 -/
 
 public section
@@ -27,9 +30,9 @@ namespace Subgroup
 
 variable {R G : Type u} [CommRing R] [Group G]
 
-/-- For a subgroup `S` whose order and index are coprime, a positive-degree homology class lies
-in the image of corestriction from `S` if and only if a power of `Nat.card S` kills it.
-The coefficients on `S` are obtained by restricting the ambient representation. -/
+/-- For a subgroup {lean}`S` whose order and index are coprime, a positive-degree homology class
+lies in the image of corestriction from {lean}`S` if and only if a power of {lean}`Nat.card S` kills
+it. The coefficients on {lean}`S` are obtained by restricting the ambient representation. -/
 theorem mem_range_groupHomology_map_subtype_iff_exists_pow_nsmul_eq_zero
     {A : Rep R G} (S : Subgroup G)
     (hS : Nat.Coprime (Nat.card S) S.index) {n : ℕ} {x : groupHomology A (n + 1)} :

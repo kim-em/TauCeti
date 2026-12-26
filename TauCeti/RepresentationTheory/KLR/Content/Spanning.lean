@@ -9,25 +9,27 @@ public import TauCeti.RepresentationTheory.KLR.Content.Basic
 public import TauCeti.RepresentationTheory.KLR.Spanning
 public import TauCeti.RingTheory.Idempotents.Corner.Grading
 
+set_option doc.verso true
+
 /-!
 # Crossing straightening in fixed-content quiver Hecke algebras
 
-The crossing filtration on `R(ν)` is the restriction of the crossing filtration on `Rₙ`.
-For any choice of reduced words, its piece of degree `m` is spanned by the normal forms
-`ψ_w y^a e(i)` with `content i = ν` and `ℓ(w) ≤ m`. Thus straightening respects both the
-content decomposition and the number of crossings. In particular, these normal forms span
-`R(ν)` over every commutative coefficient ring, for all parameters.
+The crossing filtration on $`R(\nu)` is the restriction of the crossing filtration on $`R_n`. For
+any choice of reduced words, its piece of degree $`m` is spanned by the normal forms
+$`\psi_w y^a e(i)` with $`\operatorname{content}(i) = \nu` and $`\mathcal{l}(w) \le m`. Thus
+straightening respects both the content decomposition and the number of crossings. In particular,
+these normal forms span $`R(\nu)` over every commutative coefficient ring, for all parameters.
 
-The results are stated for the corner of the finite-colour algebra at any content and any
-strand count, including contents of the wrong height, whose corner is zero. They also apply
-to `ContentQuiverHeckeAlgebra P ν` for arbitrary colour sets by using the parameters restricted
-to the finite support of `ν`, as in its definition. Linear independence of these spanning
-families is a separate assertion.
+The results are stated for the corner of the finite-colour algebra at any content and any strand
+count, including contents of the wrong height, whose corner is zero. They also apply to
+$`\operatorname{ContentQuiverHeckeAlgebra}(P, \nu)` for arbitrary colour sets by using the
+parameters restricted to the finite support of $`\nu`, as in its definition. Linear independence of
+these spanning families is a separate assertion.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -48,7 +50,7 @@ theorem contentIdempotent_mem_crossingFiltration (ν : I →₀ ℕ) :
   rw [contentIdempotent_def]
   exact Submodule.sum_mem _ fun i _ => e_mem_crossingFiltration i
 
-/-- The crossing filtration on the fixed-content algebra `R(ν)`, induced from `Rₙ`. -/
+/-- The crossing filtration on the fixed-content algebra $`R(\nu)`, induced from $`R_n`. -/
 def contentCrossingFiltration (ν : I →₀ ℕ) (m : ℕ) :
     Submodule k (isIdempotentElem_contentIdempotent (P := P) (n := n) ν).Corner :=
   (isIdempotentElem_contentIdempotent ν).grading (crossingFiltration P n) m
@@ -122,8 +124,8 @@ theorem val_compress_psi_prod_mul_orderedProdEval_mul_e (ν : I →₀ ℕ)
   simp only [mul_assoc, e_mul_contentIdempotent]
   split_ifs <;> simp
 
-/-- A normal form in `R(ν)`: a crossing word, followed by a dot monomial and an idempotent
-of content `ν`. No reducedness is needed to define it. -/
+/-- A normal form in $`R(\nu)`: a crossing word, followed by a dot monomial and an idempotent
+of content {lean}`ν`. No reducedness is needed to define it. -/
 def contentNormalForm (ν : I →₀ ℕ) (τ : List (Fin (n - 1))) (a : Fin n →₀ ℕ)
     (i : {i : Fin n → I // content i = ν}) :
     (isIdempotentElem_contentIdempotent (P := P) (n := n) ν).Corner :=
@@ -146,8 +148,9 @@ theorem contentNormalForm_mem_contentCrossingFiltration (ν : I →₀ ℕ)
   rw [mem_contentCrossingFiltration, val_contentNormalForm]
   exact psi_prod_mul_orderedProdEval_mul_e_mem_crossingFiltration τ _ i.val
 
-/-- **Fixed-content straightening.** For any choice of reduced words, the piece with at most
-`m` crossings is spanned by the normal forms with content `ν` and permutation length at most `m`. -/
+/-- *Fixed-content straightening.* For any choice of reduced words, the piece with at most {lean}`m`
+crossings is spanned by the normal forms with content {lean}`ν` and permutation length at most
+{lean}`m`. -/
 theorem contentCrossingFiltration_eq_span (ν : I →₀ ℕ)
     (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))
     (hω : ∀ w, (permCoxeterSystem n).IsReduced (ω w))
@@ -182,7 +185,7 @@ theorem contentCrossingFiltration_eq_span (ν : I →₀ ℕ)
       (contentNormalForm_mem_contentCrossingFiltration ν (ω w) a i)
     rwa [← (hω w).eq, hprod w]
 
-/-- For any choice of reduced words, the normal forms of content `ν` span `R(ν)`. -/
+/-- For any choice of reduced words, the normal forms of content {lean}`ν` span $`R(\nu)`. -/
 theorem span_range_contentNormalForm_eq_top (ν : I →₀ ℕ)
     (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))
     (hω : ∀ w, (permCoxeterSystem n).IsReduced (ω w))

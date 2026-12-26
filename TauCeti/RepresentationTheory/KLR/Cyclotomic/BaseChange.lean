@@ -11,30 +11,42 @@ public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.RingTheory.TensorProduct.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of cyclotomic quiver Hecke algebras
 
-The cyclotomic relation `y₁ ^ Λ(i₁) * e(i) = 0` involves no coefficients, so the coefficient
-change `QuiverHeckeAlgebra.map f hP` of quiver Hecke algebras, along `f : k →+* k'` with
-`hP : P.map f = P'`, descends to the cyclotomic quotients of a fixed weight `Λ`. This gives
-`CyclotomicQuiverHeckeAlgebra.map f hP : R^Λₙ(P) →+* R^Λₙ(P')`. For a commutative `k`-algebra `k'`,
-`CyclotomicQuiverHeckeAlgebra.baseChangeAlgEquiv hP` identifies `k' ⊗[k] R^Λₙ(P)` with
-`R^Λₙ(P')`, over arbitrary commutative rings and with no flatness hypothesis: tensoring is
-right exact, so it commutes with the quotient by the cyclotomic ideal.
+The cyclotomic relation $`y_1^{\Lambda}(i_1) \cdot e(i) = 0` involves no coefficients, so the
+coefficient change {name (full := TauCeti.KLR.QuiverHeckeAlgebra.map)}`QuiverHeckeAlgebra.map`
+applied to $`f` and $`hP` of quiver Hecke algebras, along a ring homomorphism $`f` from $`k` to
+$`k'` with a proof $`hP` that the image of $`P` under $`f` is $`P'`, descends to the cyclotomic
+quotients of a fixed weight $`\Lambda`. This gives the ring homomorphism
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.map)}`CyclotomicQuiverHeckeAlgebra.map`
+applied to $`f` and $`hP`, from $`R^{\Lambda}_n(P)` to $`R^{\Lambda}_n(P')`. For a commutative
+$`k`-algebra $`k'`,
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.baseChangeAlgEquiv)}`CyclotomicQuiverHeckeAlgebra.baseChangeAlgEquiv`
+applied to $`hP` identifies $`k' \otimes_{k} R^{\Lambda}_n(P)` with $`R^{\Lambda}_n(P')`, over
+arbitrary commutative rings and with no flatness hypothesis: tensoring is right exact, so it
+commutes with the quotient by the cyclotomic ideal.
 
-Hence finite generation, projectivity and freeness of `R^Λₙ(P)` as a `k`-module pass to
-`R^Λₙ(P')` as a `k'`-module (`CyclotomicQuiverHeckeAlgebra.finite_of_map`,
-`CyclotomicQuiverHeckeAlgebra.projective_of_map` and `CyclotomicQuiverHeckeAlgebra.free_of_map`).
-Combined with `TauCeti.KLR.Parameters.map_universal_specialization`, this is how such
-statements, proved over a universal parameter ring, reach every commutative ring and every
-specialization of the parameters.
+Hence finite generation, projectivity and freeness of $`R^{\Lambda}_n(P)` as a $`k`-module pass to
+$`R^{\Lambda}_n(P')` as a $`k'`-module
+({forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.finite_of_map)}`CyclotomicQuiverHeckeAlgebra.finite_of_map`,
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.projective_of_map)}`CyclotomicQuiverHeckeAlgebra.projective_of_map`
+and
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.free_of_map)}`CyclotomicQuiverHeckeAlgebra.free_of_map`).
+Combined with
+{name (scope := "TauCeti.RepresentationTheory.KLR.Parameters.Universal.Basic")}`TauCeti.KLR.Parameters.map_universal_specialization`,
+this is how such statements, proved over a universal parameter ring, reach every commutative ring
+and every specialization of the parameters.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for the cyclotomic quotient over a graded base ring.
-* The construction follows `TauCeti.RepresentationTheory.KLR.BaseChange`, its analogue for
+* The construction follows {module}`TauCeti.RepresentationTheory.KLR.BaseChange`, its analogue for
   the quiver Hecke algebra.
 -/
 
@@ -73,8 +85,9 @@ private theorem coefficientMkAlgHom_cyclotomic (f : k →+* k') (hP : P.map f = 
   simp only [coefficientMkAlgHom_apply, QuiverHeckeAlgebra.map_y, QuiverHeckeAlgebra.map_e]
   exact mkAlgHom_y_pow_mul_mkAlgHom_e r hr i
 
-/-- Change coefficients along `f : k →+* k'` in the cyclotomic quotient of weight `Λ`, from
-parameters `P` to parameters `P' = P.map f`. It is induced by `QuiverHeckeAlgebra.map f hP`. -/
+/-- Change coefficients along {lean}`f : k →+* k'` in the cyclotomic quotient of weight {lean}`Λ`,
+from parameters {lean}`P` to parameters {lean}`P' = P.map f`. It is induced by
+{lean}`QuiverHeckeAlgebra.map f hP`. -/
 def map (f : k →+* k') (hP : P.map f = P') :
     CyclotomicQuiverHeckeAlgebra P n Λ →+* CyclotomicQuiverHeckeAlgebra P' n Λ :=
   letI : Algebra k (CyclotomicQuiverHeckeAlgebra P' n Λ) := Algebra.compHom _ f
@@ -141,7 +154,8 @@ private def coefficientCyclotomicAlgHom :
   __ := map (algebraMap k k') hP
   commutes' a := (map_algebraMap _ hP a).trans (IsScalarTower.algebraMap_apply k k' _ a).symm
 
-/-- The scalar-extension comparison sends `a ⊗ z` to `a` times the coefficient image of `z`. -/
+/-- The scalar-extension comparison sends $`a \otimes z` to $`a` times the coefficient image of
+$`z`. -/
 def baseChangeAlgHom :
     k' ⊗[k] CyclotomicQuiverHeckeAlgebra P n Λ →ₐ[k'] CyclotomicQuiverHeckeAlgebra P' n Λ :=
   AlgHom.liftEquiv k k' _ _ (coefficientCyclotomicAlgHom hP)
@@ -187,8 +201,8 @@ private theorem baseChangeInverse_mkAlgHom (z : QuiverHeckeAlgebra P' n) :
   lift_mkAlgHom _ _ z
 
 /-- Scalar extension commutes with the cyclotomic quotient over arbitrary commutative rings:
-`k' ⊗[k] R^Λₙ(P) ≃ R^Λₙ(P')` when `P'` is the coefficient change of `P`. No flatness or
-nontriviality hypothesis is needed. -/
+$`k' \otimes_{k} R^{\Lambda}_n(P) \simeq R^{\Lambda}_n(P')` when {lean}`P'` is the coefficient
+change of {lean}`P`. No flatness or nontriviality hypothesis is needed. -/
 def baseChangeAlgEquiv :
     k' ⊗[k] CyclotomicQuiverHeckeAlgebra P n Λ ≃ₐ[k'] CyclotomicQuiverHeckeAlgebra P' n Λ :=
   AlgEquiv.ofAlgHom (baseChangeAlgHom hP) (baseChangeInverse hP)
@@ -216,7 +230,7 @@ theorem baseChangeAlgEquiv_tmul (a : k') (z : CyclotomicQuiverHeckeAlgebra P n �
     baseChangeAlgEquiv hP (a ⊗ₜ[k] z) = a • map (algebraMap k k') hP z := by
   rw [← AlgEquiv.toAlgHom_apply, baseChangeAlgEquiv_toAlgHom, baseChangeAlgHom_tmul]
 
-/-- The inverse equivalence sends the class of a quiver Hecke element for `P'` to the class of
+/-- The inverse equivalence sends the class of a quiver Hecke element for {lean}`P'` to the class of
 its preimage under the scalar-extension equivalence of quiver Hecke algebras. -/
 @[simp]
 theorem baseChangeAlgEquiv_symm_mkAlgHom (z : QuiverHeckeAlgebra P' n) :
@@ -263,8 +277,8 @@ variable [Algebra k k'] (hP : P.map (algebraMap k k') = P')
   [Module k (CyclotomicQuiverHeckeAlgebra P' n Λ)]
   [IsScalarTower k k' (CyclotomicQuiverHeckeAlgebra P' n Λ)]
 
-/-- Along a surjective coefficient map `k → k'`, the cyclotomic quotient for `P'` is the
-cyclotomic quotient for `P` modulo the kernel of the coefficient map times the algebra. No
+/-- Along a surjective coefficient map $`k \to k'`, the cyclotomic quotient for {lean}`P'` is the
+cyclotomic quotient for {lean}`P` modulo the kernel of the coefficient map times the algebra. No
 flatness or nontriviality hypothesis is needed. -/
 def quotientKerEquiv :
     (CyclotomicQuiverHeckeAlgebra P n Λ ⧸

@@ -8,15 +8,17 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.CoefficientGrading
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Grading
 
+set_option doc.verso true
+
 /-!
 # Total gradings on fixed-content cyclotomic algebras
 
-Over a graded coefficient ring, the fixed-content cyclotomic algebra inherits the total grading
-of the all-sequence algebra. Its pieces are additive subgroups rather than submodules over the
-whole coefficient ring: multiplying by a coefficient of degree `a` raises degree by `a`.
-Compression to a content block preserves degrees and is surjective in each degree. When the
-parameters are homogeneous over the coefficient grading (`P.IsHomogeneousOver 𝓑`), these pieces
-form a grading of the block, whose homogeneous components are the ambient homogeneous components.
+Over a graded coefficient ring, the fixed-content cyclotomic algebra inherits the total grading of
+the all-sequence algebra. Its pieces are additive subgroups rather than submodules over the whole
+coefficient ring: multiplying by a coefficient of degree $`a` raises degree by $`a`. Compression to
+a content block preserves degrees and is surjective in each degree. When the parameters are
+homogeneous over the coefficient grading ($`P` homogeneous over $`\mathscr{B}`), these pieces form a
+grading of the block, whose homogeneous components are the ambient homogeneous components.
 
 This applies in particular to universal filtered parameters, with their coefficients graded by
 missing degree. It supplies the grading on individual cyclotomic blocks needed to compare them
@@ -26,11 +28,11 @@ for homogeneous parameters this recovers the usual grading.
 
 ## Implementation notes
 
-The construction adapts the corner grading `IsIdempotentElem.grading` of
-`TauCeti.RingTheory.Idempotents.Corner.Grading` from submodule pieces to additive-subgroup pieces,
-since the total pieces here are not submodules over the coefficient ring. The compression,
-degreewise surjectivity and internal decomposition arguments follow that file, and the
-decomposition reuses its `IsIdempotentElem.decompose_mem_corner`.
+The construction adapts the corner grading {name}`IsIdempotentElem.grading` of
+{module}`TauCeti.RingTheory.Idempotents.Corner.Grading` from submodule pieces to additive-subgroup
+pieces, since the total pieces here are not submodules over the coefficient ring. The compression,
+degreewise surjectivity and internal decomposition arguments follow that file, and the decomposition
+reuses its {name}`IsIdempotentElem.decompose_mem_corner`.
 
 ## References
 

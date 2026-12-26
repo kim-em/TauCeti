@@ -8,16 +8,19 @@ module
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Corestriction.Naturality
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Delta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula for Tate cup products
 
-For a subgroup `H` of a finite group `G`, a class `x` of `H` and a class `y` of `G`,
+For a subgroup $`H` of a finite group $`G`, a class $`x` of $`H` and a class $`y` of $`G`,
 
-`cor (x ∪ res y) = cor x ∪ y`
+$`\operatorname{cor}(x \cup \operatorname{res}(y)) = \operatorname{cor}(x) \cup y`
 
-in all integer bidegrees. The coefficient modules are restrictions of representations of `G`.
-There is no normality assumption on `H`, and the coefficient modules need not be flat.
+in all integer bidegrees. The coefficient modules are restrictions of representations of $`G`.
+There is no normality assumption on $`H`, and the coefficient modules need not be flat.
 
 The degree-zero right factor is represented by an invariant vector, so the formula there is
 coefficient naturality of corestriction. Dimension shifting in the second factor extends it
@@ -27,13 +30,13 @@ norm maps.
 
 ## Main results
 
-* `TauCeti.TateCohomology.cup_projection`: the projection formula with corestriction in the first
-  factor.
+* {forward}`TauCeti.TateCohomology.cup_projection`: the projection formula with corestriction in the
+  first factor.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IV, §6 and Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6 and Chapter XIV, §4.
 -/
 
 public noncomputable section
@@ -170,10 +173,11 @@ private theorem cup_cor_of_add_one (M N : Rep k G) (H : Subgroup G) {p q r : ℤ
     tensorDimensionShiftDownIso_hom] at htarget
   exact htarget
 
-/-- **The projection formula for Tate cup products in all integer bidegrees.**
-Corestricting `x ∪ res y` is `cor x ∪ y`, for arbitrary representations of a finite group
-and any subgroup. As in `res` and `cor`, subgroup cohomology uses
-`Subgroup.fintypeOfFinite`; callers with another `Fintype H` should select this instance. -/
+/-- *The projection formula for Tate cup products in all integer bidegrees.* Corestricting
+$`x \cup \operatorname{res}(y)` is $`\operatorname{cor}(x) \cup y`, for arbitrary representations of
+a finite group and any subgroup. As in {name}`res` and {name}`cor`, subgroup cohomology uses
+{name}`Subgroup.fintypeOfFinite`; callers with another {lean}`Fintype H` should select this
+instance. -/
 @[simp]
 theorem cup_projection (M N : Rep k G) (H : Subgroup G) {p q r : ℤ}
     (h : p + q = r) (x : tateCohomology (Rep.res H.subtype M) p) (y : tateCohomology N q) :

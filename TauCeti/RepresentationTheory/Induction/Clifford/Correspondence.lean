@@ -11,48 +11,54 @@ public import TauCeti.RepresentationTheory.Maschke
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Simple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction from the inertia group
 
-Let `N` be a normal subgroup of a finite group `G`, let `V` be an irreducible representation of
-`N`, and let `T = inertia V` be its inertia group.  An irreducible representation `U` of `T`
-**lies over** `V` when `V` occurs in the restriction of `U` to `N`, that is, when there is a
-nonzero intertwiner `V ⟶ Res_N U` (`FDRep.LiesOver`).  This file proves the Clifford
-correspondence's irreducibility theorem: for such a `U` the induced representation `Ind_T^G U` is
-irreducible (`FDRep.simple_indFDRep_of_inertia`).
+Let $`N` be a normal subgroup of a finite group $`G`, let $`V` be an irreducible representation of
+$`N`, and let $`T = \operatorname{inertia}(V)` be its inertia group. An irreducible representation
+$`U` of $`T` *lies over* $`V` when $`V` occurs in the restriction of $`U` to $`N`, that is, when
+there is a nonzero intertwiner $`V \longrightarrow \operatorname{Res}_N U` ({name}`FDRep.LiesOver`).
+This file proves the Clifford correspondence's irreducibility theorem: for such a $`U` the induced
+representation $`\operatorname{Ind}_T^G U` is irreducible
+({forward}`FDRep.simple_indFDRep_of_inertia`).
 
-The proof reads the Mackey irreducibility criterion `TauCeti.simple_indFDRep_iff`.  Two facts
-about the restriction of `U` to `N` do the work.
+The proof reads the Mackey irreducibility criterion {name}`TauCeti.simple_indFDRep_iff`.  Two facts
+about the restriction of $`U` to $`N` do the work.
 
-* The images of the intertwiners `V → Res_N U` span `U`
-  (`FDRep.iSup_range_intertwiningMap_inertia_eq_top`).  Their span is stable under `T`, because
-  translating such an image by `t ∈ T` gives the image of an intertwiner out of `{}^t V ≅ V`; it
-  is nonzero because `U` lies over `V`; and `U` is irreducible, so the span is everything.
-* A Mackey intertwiner `ψ` at `s ∉ T` intertwines, on `N`, the restriction `Res_N U` with its
-  conjugate by `s`.  If `ψ ≠ 0` it is nonzero on some copy of `V`, which it therefore embeds in
-  that conjugate.  Maschke's theorem
-  (`Representation.IntertwiningMap.exists_leftInverse_of_injective`) retracts the embedding, and
-  as the copies of `V` span `U` the retraction is nonzero on some copy of `V`.  The composite is a
-  nonzero intertwiner from `V` to `{}^{s⁻¹} V`, so Schur's lemma puts `s⁻¹`, hence `s`, in `T`
-  (`Representation.IntertwiningMap.mem_inertia`).
+* The images of the intertwiners $`V \to \operatorname{Res}_N U` span $`U`
+  ({forward}`FDRep.iSup_range_intertwiningMap_inertia_eq_top`). Their span is stable under $`T`,
+  because translating such an image by $`t \in T` gives the image of an intertwiner out of
+  $`{}^t V \cong V`; it is nonzero because $`U` lies over $`V`; and $`U` is irreducible, so the span
+  is everything.
+* A Mackey intertwiner $`\psi` at $`s \notin T` intertwines, on $`N`, the restriction
+  $`\operatorname{Res}_N U` with its conjugate by $`s`. If $`\psi \ne 0` it is nonzero on some copy
+  of $`V`, which it therefore embeds in that conjugate. Maschke's theorem
+  ({name}`Representation.IntertwiningMap.exists_leftInverse_of_injective`) retracts the embedding,
+  and as the copies of $`V` span $`U` the retraction is nonzero on some copy of $`V`. The composite
+  is a nonzero intertwiner from $`V` to $`{}^{s^{-1}} V`, so Schur's lemma puts $`s^{-1}`, hence
+  $`s`, in $`T` ({name}`Representation.IntertwiningMap.mem_inertia`).
 
-The spanning argument uses `le_inertia V`, while the Mackey argument derives membership in
-`inertia V` from a nonzero intertwiner and contradicts `s ∉ inertia V`.
+The spanning argument uses the inclusion $`N \le \operatorname{inertia}(V)`, while the Mackey
+argument derives membership in $`\operatorname{inertia}(V)` from a nonzero intertwiner and
+contradicts $`s \notin \operatorname{inertia}(V)`.
 
 ## Main statements
 
-* `FDRep.iSup_range_intertwiningMap_inertia_eq_top`: if `U` lies over `V`, the images of the
-  intertwiners `V → Res_N U` span `U`.
-* `FDRep.subsingleton_hom_res_mackeyToH_of_not_mem_inertia`: an off-inertia Mackey
-  intertwining space between two irreducibles lying over `V` is trivial.
-* `FDRep.simple_indFDRep_of_inertia`: **induction from the inertia group preserves
-  irreducibility** for representations lying over `V`.
+* {forward}`FDRep.iSup_range_intertwiningMap_inertia_eq_top`: if $`U` lies over $`V`, the images of
+  the intertwiners $`V \to \operatorname{Res}_N U` span $`U`.
+* {forward}`FDRep.subsingleton_hom_res_mackeyToH_of_not_mem_inertia`: an off-inertia Mackey
+  intertwining space between two irreducibles lying over $`V` is trivial.
+* {forward}`FDRep.simple_indFDRep_of_inertia`: *induction from the inertia group preserves
+  irreducibility* for representations lying over $`V`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 6.11.
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory, Vol. I*, §11.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 6.11.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory, Vol. I_, §11.
 -/
 
 public section
@@ -71,9 +77,10 @@ section Inertia
 
 variable {k G : Type u} [Field k] [Group G] {N : Subgroup G} [N.Normal]
 
-/-- **The images of intertwiners from `V` span a representation of the inertia group lying over
-`V`.**  If `U` is an irreducible representation of the inertia group of `V` and some intertwiner
-`V → Res_N U` is nonzero, then the images of all such intertwiners span `U`. -/
+/-- *The images of intertwiners from {lean}`V` span a representation of the inertia group lying over
+{lean}`V`.* If {lean}`U` is an irreducible representation of the inertia group of {lean}`V` and some
+intertwiner $`V \to \operatorname{Res}_N U` is nonzero, then the images of all such intertwiners
+span {lean}`U`. -/
 theorem iSup_range_intertwiningMap_inertia_eq_top (V : FDRep k N) (U : FDRep k (inertia V))
     [Simple U] (f : IntertwiningMap V.ρ (U.ρ.comp (Subgroup.inclusion (le_inertia V))))
     (hf : f ≠ 0) :
@@ -114,8 +121,8 @@ theorem iSup_range_intertwiningMap_inertia_eq_top (V : FDRep k N) (U : FDRep k (
     exact hv
   · exact congrArg Subrepresentation.toSubmodule h
 
-/-- A linear map out of an irreducible representation of `inertia V` lying over `V` is zero if it
-vanishes on every copy of `V` in the restriction to `N`. -/
+/-- A linear map out of an irreducible representation of {lean}`inertia V` lying over {lean}`V` is
+zero if it vanishes on every copy of {lean}`V` in the restriction to {lean}`N`. -/
 theorem linearMap_eq_zero_of_comp_intertwiningMap_eq_zero (V : FDRep k N)
     (U : FDRep k (inertia V)) [Simple U]
     (hU : U.LiesOver (Subgroup.inclusion (le_inertia V)) V)
@@ -133,9 +140,10 @@ theorem linearMap_eq_zero_of_comp_intertwiningMap_eq_zero (V : FDRep k N)
   rintro _ ⟨v, rfl⟩
   exact DFunLike.congr_fun (hl g) v
 
-/-- On the normal subgroup `N`, a Mackey intertwiner at `s` intertwines the restriction of its
-source to `N` with the conjugate by `s` of the restriction of its target: the Mackey subgroup
-contains `N`, and on `N` the map `TauCeti.mackeyToH` is conjugation by `s⁻¹`. -/
+/-- On the normal subgroup {lean}`N`, a Mackey intertwiner at {lean}`s` intertwines the restriction
+of its source to {lean}`N` with the conjugate by {lean}`s` of the restriction of its target: the
+Mackey subgroup contains {lean}`N`, and on {lean}`N` the map {name}`TauCeti.mackeyToH` is
+conjugation by $`s^{-1}`. -/
 theorem mackey_hom_apply_inclusion {V : FDRep k N} {A B : FDRep k (inertia V)} {s : G}
     (φ : Subgroup.resFDRep ((mackeySubgroup s (inertia V) (inertia V)).subgroupOf (inertia V)) A ⟶
       (Action.res (FGModuleCat k) (mackeyToH s (inertia V) (inertia V))).obj B)
@@ -159,9 +167,10 @@ theorem mackey_hom_apply_inclusion {V : FDRep k N} {A B : FDRep k (inertia V)} {
   rw [hres, hy] at h
   exact h
 
-/-- **A nonzero intertwiner into a conjugate of a representation lying over `V`.**  If `B` is an
-irreducible representation of the inertia group of `V` lying over `V`, and some intertwiner from
-`V` to the conjugate by `s⁻¹` of the restriction of `B` to `N` is nonzero, then `s ∈ inertia V`. -/
+/-- *A nonzero intertwiner into a conjugate of a representation lying over {lean}`V`.* If {lean}`B`
+is an irreducible representation of the inertia group of {lean}`V` lying over {lean}`V`, and some
+intertwiner from {lean}`V` to the conjugate by $`s^{-1}` of the restriction of {lean}`B` to
+{lean}`N` is nonzero, then {lean}`s ∈ inertia V`. -/
 private theorem mem_inertia_of_intertwiningMap_conj_ne_zero [NeZero (Nat.card N : k)]
     {V : FDRep k N} [Simple V] {B : FDRep k (inertia V)} [Simple B]
     (hB : B.LiesOver (Subgroup.inclusion (le_inertia V)) V) {s : G}
@@ -181,9 +190,10 @@ private theorem mem_inertia_of_intertwiningMap_conj_ne_zero [NeZero (Nat.card N 
     not_forall.mp (mt (linearMap_eq_zero_of_comp_intertwiningMap_eq_zero V B hB _) hp0)
   exact (inertia V).inv_mem_iff.mp (p.inv_mem_inertia_of_comp_ne_zero gB hgB)
 
-/-- **Off-inertia Mackey terms vanish.** If `A` and `B` are irreducible representations of the
-inertia group of `V`, both lying over `V`, then an intertwiner from the relevant restriction of
-`A` to the Mackey conjugate of `B` is zero whenever the representative is outside `inertia V`. -/
+/-- *Off-inertia Mackey terms vanish.* If {lean}`A` and {lean}`B` are irreducible representations of
+the inertia group of {lean}`V`, both lying over {lean}`V`, then an intertwiner from the relevant
+restriction of {lean}`A` to the Mackey conjugate of {lean}`B` is zero whenever the representative is
+outside {lean}`inertia V`. -/
 theorem subsingleton_hom_res_mackeyToH_of_not_mem_inertia [NeZero (Nat.card N : k)]
     (V : FDRep k N) [Simple V]
     (A B : FDRep k (inertia V)) [Simple A] [Simple B]
@@ -218,11 +228,12 @@ section Criterion
 variable {k G : Type u} [Field k] [Group G] [Finite G] [IsAlgClosed k] [CharZero k]
   {N : Subgroup G} [N.Normal]
 
-/-- **Induction from the inertia group preserves irreducibility.**  Let `V` be an irreducible
-representation of a normal subgroup `N` of a finite group `G`, over an algebraically closed field
-of characteristic zero, and let `U` be an irreducible representation of the inertia group of `V`
-lying over `V`, that is, with a nonzero intertwiner from `V` to the restriction of `U` to `N`.
-Then the representation of `G` induced from `U` is irreducible.
+/-- *Induction from the inertia group preserves irreducibility.* Let {lean}`V` be an irreducible
+representation of a normal subgroup {lean}`N` of a finite group {lean}`G`, over an algebraically
+closed field of characteristic zero, and let {lean}`U` be an irreducible representation of the
+inertia group of {lean}`V` lying over {lean}`V`, that is, with a nonzero intertwiner from {lean}`V`
+to the restriction of {lean}`U` to {lean}`N`. Then the representation of {lean}`G` induced from
+{lean}`U` is irreducible.
 -/
 theorem simple_indFDRep_of_inertia (V : FDRep k N) [Simple V] (U : FDRep k (inertia V))
     [Simple U] (hU : U.LiesOver (Subgroup.inclusion (le_inertia V)) V) :

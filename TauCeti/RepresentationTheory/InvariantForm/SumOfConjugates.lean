@@ -8,46 +8,50 @@ module
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import TauCeti.RepresentationTheory.InvariantForm
 public import TauCeti.RepresentationTheory.PermutationForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing a bilinear form over the conjugates of a representation
 
 Summing a bilinear form over the orbit of a representation of a finite group,
-`∑_g B (σ g ·) (σ g ·)`, makes it invariant: this is the standard construction that produces
-invariant forms out of arbitrary ones.  No division by `|G|` is performed -- as in Mathlib's
-`MonoidAlgebra.sumOfConjugates` for a linear map, the undivided sum is the construction, and it
-needs no invertibility of the group order.  The sum over the conjugates of a symmetric form is
-symmetric.
+$`\sum_g B(\sigma(g)\,\cdot, \sigma(g)\,\cdot)`, makes it invariant: this is the standard
+construction that produces invariant forms out of arbitrary ones. No division by $`|G|` is performed
+-- as in Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Maschke")}`MonoidAlgebra.sumOfConjugates` for a linear
+map, the undivided sum is the construction, and it needs no invertibility of the group order. The
+sum over the conjugates of a symmetric form is symmetric.
 
-Over an ordered field the construction also produces a *nonzero* invariant symmetric form on any
-nontrivial representation: sum the coordinate dot product read in a basis.
-Positivity is what makes the sum nonzero -- on the diagonal the sum of a nonnegative form dominates
-its term at `g = 1`, so the sum of a positive definite form is again positive definite -- so it is
-the ordering of the field, not a division by `|G|`, that does the work.  For an irreducible complex
-representation of a finite group with a real form, this form on the real form, transported to the
-complex space, is the nonzero invariant symmetric form that gives Frobenius-Schur indicator `+1`
-(`Representation.IsRealForm.frobeniusSchurIndicator_eq_one`).
+Over an ordered field the construction also produces a _nonzero_ invariant symmetric form on any
+nontrivial representation: sum the coordinate dot product read in a basis. Positivity is what makes
+the sum nonzero -- on the diagonal the sum of a nonnegative form dominates its term at $`g = 1`, so
+the sum of a positive definite form is again positive definite -- so it is the ordering of the
+field, not a division by $`|G|`, that does the work. For an irreducible complex representation of a
+finite group with a real form, this form on the real form, transported to the complex space, is the
+nonzero invariant symmetric form that gives Frobenius-Schur indicator $`+1`
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.RealForm")}`Representation.IsRealForm.frobeniusSchurIndicator_eq_one`).
 
 ## Main definitions
 
-* `Representation.sumOfConjugatesForm`: the sum of a bilinear form over the conjugates of a
+* {forward}`Representation.sumOfConjugatesForm`: the sum of a bilinear form over the conjugates of a
   representation of a finite group.
 
 ## Main results
 
-* `Representation.sumOfConjugatesForm_eq_norm`: that sum is the `Representation.norm` of the form
-  for the conjugation action of `G` on bilinear forms.
-* `Representation.isInvariantForm_sumOfConjugatesForm`: that sum is invariant.
-* `Representation.isSymm_sumOfConjugatesForm`: that sum is symmetric if the form is.
-* `Representation.le_sumOfConjugatesForm_apply_self`,
-  `Representation.posDef_toQuadraticMap_sumOfConjugatesForm`: over an ordered semiring, that sum
-  dominates the form on the diagonal, and is positive definite if the form is.
-* `Representation.exists_isInvariantForm_isSymm_ne_zero`: **a representation of a finite group on a
-  nontrivial space over an ordered field carries a nonzero invariant symmetric form.**
+* {forward}`Representation.sumOfConjugatesForm_eq_norm`: that sum is the {name}`Representation.norm`
+  of the form for the conjugation action of $`G` on bilinear forms.
+* {forward}`Representation.isInvariantForm_sumOfConjugatesForm`: that sum is invariant.
+* {forward}`Representation.isSymm_sumOfConjugatesForm`: that sum is symmetric if the form is.
+* {forward}`Representation.le_sumOfConjugatesForm_apply_self`,
+  {forward}`Representation.posDef_toQuadraticMap_sumOfConjugatesForm`: over an ordered semiring,
+  that sum dominates the form on the diagonal, and is positive definite if the form is.
+* {forward}`Representation.exists_isInvariantForm_isSymm_ne_zero`: *a representation of a finite
+  group on a nontrivial space over an ordered field carries a nonzero invariant symmetric form.*
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2.
 -/
 
 public section
@@ -66,12 +70,15 @@ section Monoid
 
 variable {k G W : Type*} [CommSemiring k] [Monoid G] [Fintype G] [AddCommMonoid W] [Module k W]
 
-/-- The **sum of a bilinear form over the conjugates** of a representation of a finite monoid,
-`∑_g B (σ g ·) (σ g ·)`.  No division by `|G|` is performed, so no invertibility of the monoid order
-is needed; when `G` is a group the plain sum is already invariant
-(`Representation.isInvariantForm_sumOfConjugatesForm`), being the `Representation.norm` of `B` for
-the conjugation action of `G` on bilinear forms.  The name follows Mathlib's
-`MonoidAlgebra.sumOfConjugates`, the same undivided sum for a linear map. -/
+/-- The *sum of a bilinear form over the conjugates* of a representation of a finite monoid,
+$`\sum_g B(\sigma(g)\,\cdot, \sigma(g)\,\cdot)`. No division by $`|G|` is performed, so no
+invertibility of the monoid order is needed; when {lean}`G` is a group the plain sum is already
+invariant ({forward}`Representation.isInvariantForm_sumOfConjugatesForm`), being the
+{name}`Representation.norm` of {lean}`B` for the conjugation action of {lean}`G` on bilinear forms.
+The name follows Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Maschke")}`MonoidAlgebra.sumOfConjugates`, the same
+undivided sum for a linear map.
+-/
 def sumOfConjugatesForm (σ : Representation k G W) (B : BilinForm k W) : BilinForm k W :=
   ∑ g : G, B.comp (σ g) (σ g)
 
@@ -96,7 +103,7 @@ section OrderedMonoid
 variable {k G W : Type*} [CommSemiring k] [PartialOrder k] [IsOrderedAddMonoid k] [Monoid G]
   [Fintype G] [AddCommMonoid W] [Module k W]
 
-/-- The sum over the conjugates of a form with nonnegative diagonal dominates its term at `g = 1`,
+/-- The sum over the conjugates of a form with nonnegative diagonal dominates its term at $`g = 1`,
 which is the value of the form itself. -/
 theorem le_sumOfConjugatesForm_apply_self {σ : Representation k G W} {B : BilinForm k W}
     (hB : ∀ y, 0 ≤ B y y) (x : W) : B x x ≤ sumOfConjugatesForm σ B x x := by
@@ -121,9 +128,9 @@ section Group
 
 variable {k G W : Type*} [CommSemiring k] [Group G] [Fintype G] [AddCommMonoid W] [Module k W]
 
-/-- **The conjugate sum of a form is the norm of the form** for the conjugation action of `G` on
-bilinear forms, `Representation.linHom σ σ.dual`: the two sums differ only by the reindexing
-`g ↦ g⁻¹`, since the conjugation action moves `σ g⁻¹` into both arguments. -/
+/-- *The conjugate sum of a form is the norm of the form* for the conjugation action of {lean}`G` on
+bilinear forms, {lean}`Representation.linHom σ σ.dual`: the two sums differ only by the reindexing
+$`g \mapsto g^{-1}`, since the conjugation action moves $`\sigma g^{-1}` into both arguments. -/
 theorem sumOfConjugatesForm_eq_norm (σ : Representation k G W) (B : BilinForm k W) :
     sumOfConjugatesForm σ B = norm (linHom σ σ.dual) B := by
   ext x y
@@ -133,8 +140,8 @@ theorem sumOfConjugatesForm_eq_norm (σ : Representation k G W) (B : BilinForm k
   exact Fintype.sum_equiv (Equiv.inv G) _ _ fun g => by simp
 
 /-- The sum of a bilinear form over the conjugates of a representation of a finite group is
-invariant: it is a norm for the conjugation action of `G` on bilinear forms
-(`Representation.sumOfConjugatesForm_eq_norm`), and a norm is fixed by that action. -/
+invariant: it is a norm for the conjugation action of {lean}`G` on bilinear forms
+({name}`Representation.sumOfConjugatesForm_eq_norm`), and a norm is fixed by that action. -/
 @[simp]
 theorem isInvariantForm_sumOfConjugatesForm (σ : Representation k G W) (B : BilinForm k W) :
     IsInvariantForm σ (sumOfConjugatesForm σ B) := by
@@ -153,9 +160,9 @@ section OrderedField
 variable {k G W : Type*} [Field k] [LinearOrder k] [IsStrictOrderedRing k] [Group G] [Finite G]
   [AddCommGroup W] [Module k W]
 
-/-- **A representation of a finite group on a nontrivial space over an ordered field carries a
-nonzero invariant symmetric form.**  The space need not be finite-dimensional.  This is the input
-over `ℝ` to the orthogonality of a representation with a real form. -/
+/-- *A representation of a finite group on a nontrivial space over an ordered field carries a
+nonzero invariant symmetric form.*  The space need not be finite-dimensional.  This is the input
+over $`\mathbb{R}` to the orthogonality of a representation with a real form. -/
 theorem exists_isInvariantForm_isSymm_ne_zero (σ : Representation k G W) [Nontrivial W] :
     ∃ B : BilinForm k W, IsInvariantForm σ B ∧ B.IsSymm ∧ B ≠ 0 := by
   classical

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Corestriction.ConnectingMap
 
+set_option doc.verso true
+
 /-!
 # Coefficient naturality of Tate corestriction
 
@@ -19,7 +21,7 @@ in negative degrees it follows from the canonical injection into group homology.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9 and Chapter VI, §5.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9 and Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -34,7 +36,7 @@ variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
 
 attribute [local instance] Subgroup.fintypeOfFinite Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- Naturality of Tate corestriction in degree `0`. -/
+/-- Naturality of Tate corestriction in degree $`0`. -/
 private theorem cor_natural_zero {M N : Rep k G} (f : M ⟶ N) (H : Subgroup G) :
     (tateCohomologyFunctor 0).map (Rep.resMap H.subtype f) ≫ cor N H 0 =
       cor M H 0 ≫ (tateCohomologyFunctor 0).map f := by
@@ -85,7 +87,7 @@ private theorem cor_natural_pos {M N : Rep k G} (f : M ⟶ N) (H : Subgroup G) (
     (cor_pos_comp_isoGroupCohomology_hom N H n)
     (groupCohomology.map_comp_corestriction H f (n + 1))
 
-/-- Naturality of Tate corestriction in degree `-1`, via the injection into group homology. -/
+/-- Naturality of Tate corestriction in degree $`-1`, via the injection into group homology. -/
 private theorem cor_natural_neg_one {M N : Rep k G} (f : M ⟶ N) (H : Subgroup G) :
     (tateCohomologyFunctor (Int.negSucc 0)).map (Rep.resMap H.subtype f) ≫ cor N H (Int.negSucc 0) =
       cor M H (Int.negSucc 0) ≫ (tateCohomologyFunctor (Int.negSucc 0)).map f := by
@@ -97,8 +99,8 @@ private theorem cor_natural_neg_one {M N : Rep k G} (f : M ⟶ N) (H : Subgroup 
   simp only [Category.id_comp]
   rfl
 
-/-- Tate corestriction is natural in the coefficient representation, in every integer degree.
-The subgroup carrier uses the canonical `Subgroup.fintypeOfFinite` instance, as in `cor`. -/
+/-- Tate corestriction is natural in the coefficient representation, in every integer degree. The
+subgroup carrier uses the canonical {name}`Subgroup.fintypeOfFinite` instance, as in {name}`cor`. -/
 @[reassoc]
 theorem cor_natural {M N : Rep k G} (f : M ⟶ N) (H : Subgroup G) (r : ℤ) :
     (tateCohomologyFunctor r).map (Rep.resMap H.subtype f) ≫ cor N H r =

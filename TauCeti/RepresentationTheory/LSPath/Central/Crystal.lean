@@ -11,31 +11,41 @@ public import TauCeti.RepresentationTheory.LSPath.Crystal.Normal
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.RepresentationTheory.LSPath.Realization.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central transport as a strict isomorphism of Lakshmibai–Seshadri path crystals
 
-For a finite reduced root datum `P : RootDatum ι X Y` with base `b`, dominant weight `λ : X`, and
-central weight `χ : X` (killed by every simple coroot), `LSPath.centralTransport` shears the
-canonical timed presentation `LSPath.timed` by `t ↦ t χ`, intertwines the root operators of
-`LSPath.crystal`, shifts weights by `χ`, and preserves string lengths.
+For a finite reduced root datum $`P : \operatorname{RootDatum}(\iota, X, Y)` with base $`b`,
+dominant weight $`\lambda : X`, and central weight $`\chi : X` (killed by every simple coroot),
+{name (full := TauCeti.LSPath.centralTransport)}`LSPath.centralTransport` shears the canonical timed
+presentation {name (full := TauCeti.LSPath.timed)}`LSPath.timed` by $`t \mapsto t \chi`, intertwines
+the root operators of {name (full := TauCeti.LSPath.crystal)}`LSPath.crystal`, shifts weights by
+$`\chi`, and preserves string lengths.
 
 ## Main definitions and results
 
-* `TauCeti.LSPath.crystal_f_centralTransport`, `TauCeti.LSPath.crystal_e_centralTransport`,
-  `TauCeti.LSPath.crystal_ε_centralTransport`, `TauCeti.LSPath.crystal_φ_centralTransport`.
-* `TauCeti.LSPath.centralTransportIso` (`B(λ)^(σ + χ) ≃ B(λ + χ)^σ`),
-  `TauCeti.LSPath.centralTransportIsoUntwistedTarget` (`B(λ)^χ ≃ B(λ + χ)`), and their coherence
-  laws (`centralTransportIso_zero`, `centralTransportIso_trans_centralTransportIso`,
-  `centralTransportIso_symm`).
-* `TauCeti.LSPath.centralIso`: pure-central LS crystals.
+* {forward}`TauCeti.LSPath.crystal_f_centralTransport`,
+  {forward}`TauCeti.LSPath.crystal_e_centralTransport`,
+  {forward}`TauCeti.LSPath.crystal_ε_centralTransport`,
+  {forward}`TauCeti.LSPath.crystal_φ_centralTransport`.
+* {forward}`TauCeti.LSPath.centralTransportIso`
+  ($`B(\lambda)^{\sigma + \chi} \simeq B(\lambda + \chi)^{\sigma}`),
+  {forward}`TauCeti.LSPath.centralTransportIsoUntwistedTarget`
+  ($`B(\lambda)^{\chi} \simeq B(\lambda + \chi)`), and their coherence laws
+  ({forward (full := TauCeti.LSPath.centralTransportIso_zero)}`centralTransportIso_zero`,
+  {forward (full := TauCeti.LSPath.centralTransportIso_trans_centralTransportIso)}`centralTransportIso_trans_centralTransportIso`,
+  {forward (full := TauCeti.LSPath.centralTransportIso_symm)}`centralTransportIso_symm`).
+* {forward}`TauCeti.LSPath.centralIso`: pure-central LS crystals.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
-  Math. 116 (1994), 329--346, Section 4; *Paths and root operators in representation theory*,
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
+  Math. 116 (1994), 329--346, Section 4; _Paths and root operators in representation theory_,
   Ann. of Math. 142 (1995), 499--525, Section 4.
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
 -/
 
 public section
@@ -45,7 +55,7 @@ namespace TauCeti.LSPath
 open RootPairing
 open scoped TensorProduct
 
-/-! ### Compatibility with `LSPath.crystal` and the twisted central-transport isomorphisms -/
+/-! ### Compatibility with {name}`LSPath.crystal` and the twisted central-transport isomorphisms -/
 
 section CrystalTransport
 
@@ -58,7 +68,7 @@ section Operators
 variable (hlam : lam ∈ dominantChamber P b) {χ : X}
   (hχ : ∀ i ∈ b.support, P.coroot' i χ = 0) (hlam' : lam + χ ∈ dominantChamber P b)
 
-/-- **Central transport commutes with crystal lowering operators.** -/
+/-- *Central transport commutes with crystal lowering operators.* -/
 theorem crystal_f_centralTransport (i : b.support) (π : LSPath P b lam) :
     (crystal hlam').f i (centralTransport χ hχ π) =
       ((crystal hlam).f i π).map (centralTransport χ hχ) := by
@@ -87,7 +97,7 @@ theorem crystal_f_centralTransport (i : b.support) (π : LSPath P b lam) :
   exact congrArg (Option.map · _)
     (funext fun ρ ↦ (toPLPath_centralTransport χ hχ ρ ℚ f₀ hlam hf hS).symm)
 
-/-- **Central transport commutes with crystal raising operators.** -/
+/-- *Central transport commutes with crystal raising operators.* -/
 theorem crystal_e_centralTransport (i : b.support) (π : LSPath P b lam) :
     (crystal hlam').e i (centralTransport χ hχ π) =
       ((crystal hlam).e i π).map (centralTransport χ hχ) := by
@@ -103,8 +113,8 @@ section TransportIso
 
 variable (hlam : lam ∈ dominantChamber P b)
 
-/-- **The two-offset central-transport crystal isomorphism
-`T_{λ, χ}^σ : B(λ)^(σ + χ) ≃ B(λ + χ)^σ`.** -/
+/-- *The two-offset central-transport crystal isomorphism
+$`T_{\lambda, \chi}^{\sigma} : B(\lambda)^{\sigma + \chi} \simeq B(\lambda + \chi)^{\sigma}`.* -/
 noncomputable def centralTransportIso (χ σ : X)
     (hχ : ∀ i : b.support, P.toLinearMap χ (P.coroot i) = 0)
     (hσ : ∀ i : b.support, P.toLinearMap σ (P.coroot i) = 0)
@@ -142,8 +152,8 @@ theorem coe_centralTransportIso_symm (χ σ : X)
         hχ)).symm :=
   funext fun π ↦ EquivLike.injective (centralTransportIso hlam χ σ hχ hσ hlam') (by simp)
 
-/-- **Central transport `B(λ)^χ ≃ B(λ + χ)`**, the `σ = 0` (untwisted target) specialization of
-`centralTransportIso`. -/
+/-- *Central transport $`B(\lambda)^{\chi} \simeq B(\lambda + \chi)`*, the $`\sigma = 0` (untwisted
+target) specialization of {name}`centralTransportIso`. -/
 noncomputable def centralTransportIsoUntwistedTarget (χ : X)
     (hχ : ∀ i : b.support, P.toLinearMap χ (P.coroot i) = 0)
     (hlam' : lam + χ ∈ dominantChamber P b :=
@@ -173,7 +183,7 @@ theorem coe_centralTransportIsoUntwistedTarget_symm :
           hχ)).symm := by
   simp [centralTransportIsoUntwistedTarget]
 
-/-- Definitional unfolding of `centralTransportIsoUntwistedTarget`. -/
+/-- Definitional unfolding of {name}`centralTransportIsoUntwistedTarget`. -/
 theorem centralTransportIsoUntwistedTarget_def :
     centralTransportIsoUntwistedTarget hlam χ hχ hlam' =
       ((centralTransportIso hlam χ 0 hχ (by simp) hlam').congrLeft
@@ -182,7 +192,7 @@ theorem centralTransportIsoUntwistedTarget_def :
 
 end TransportIsoUntwistedTargetSimp
 
-/-- Central transport preserves the `i`-raising string length `ε_i`. -/
+/-- Central transport preserves the {lean}`i`-raising string length $`\varepsilon_i`. -/
 @[simp]
 theorem crystal_ε_centralTransport {χ : X} (hχ : ∀ i ∈ b.support, P.coroot' i χ = 0)
     (hlam' : lam + χ ∈ dominantChamber P b) (i : b.support) (π : LSPath P b lam) :
@@ -191,7 +201,7 @@ theorem crystal_ε_centralTransport {χ : X} (hχ : ∀ i ∈ b.support, P.coroo
     ((P.forall_mem_support_coroot'_eq_zero_iff_forall_toLinearMap_coroot_eq_zero b χ).mp hχ)
     hlam').ε_apply i π
 
-/-- Central transport preserves the `i`-lowering string length `φ_i`. -/
+/-- Central transport preserves the {lean}`i`-lowering string length $`\varphi_i`. -/
 @[simp]
 theorem crystal_φ_centralTransport {χ : X} (hχ : ∀ i ∈ b.support, P.coroot' i χ = 0)
     (hlam' : lam + χ ∈ dominantChamber P b) (i : b.support) (π : LSPath P b lam) :
@@ -200,7 +210,8 @@ theorem crystal_φ_centralTransport {χ : X} (hχ : ∀ i ∈ b.support, P.coroo
     ((P.forall_mem_support_coroot'_eq_zero_iff_forall_toLinearMap_coroot_eq_zero b χ).mp hχ)
     hlam').φ_apply i π
 
-/-- **Strict-map identity law `T_{λ, 0}^σ = id`** on `B(λ)^σ`. -/
+/-- *Strict-map identity law $`T_{\lambda, 0}^{\sigma} = \operatorname{id}`* on
+$`B(\lambda)^{\sigma}`. -/
 theorem centralTransportIso_zero (σ : X)
     (hσ : ∀ i : b.support, P.toLinearMap σ (P.coroot i) = 0)
     (hlam0 : lam + 0 ∈ dominantChamber P b := by simpa using hlam) :
@@ -210,7 +221,10 @@ theorem centralTransportIso_zero (σ : X)
       NormalCrystal.StrictIso.refl ((crystal hlam).weightTwist σ hσ) :=
   NormalCrystal.StrictIso.ext fun π ↦ by simp [centralTransport_zero]
 
-/-- **Additive composition law `T_{λ + χ, ψ}^σ ∘ T_{λ, χ}^(σ + ψ) = T_{λ, χ + ψ}^σ`.** -/
+/-- *Additive composition law
+$`T_{\lambda + \chi, \psi}^{\sigma} \circ T_{\lambda, \chi}^{\sigma + \psi}`
+$`= T_{\lambda, \chi + \psi}^{\sigma}`.*
+-/
 theorem centralTransportIso_trans_centralTransportIso (χ ψ σ : X)
     (hχ : ∀ i : b.support, P.toLinearMap χ (P.coroot i) = 0)
     (hψ : ∀ i : b.support, P.toLinearMap ψ (P.coroot i) = 0)
@@ -231,7 +245,8 @@ theorem centralTransportIso_trans_centralTransportIso (χ ψ σ : X)
       ((P.forall_mem_support_coroot'_eq_zero_iff_forall_toLinearMap_coroot_eq_zero b _).mpr hχ) π
       ((P.forall_mem_support_coroot'_eq_zero_iff_forall_toLinearMap_coroot_eq_zero b _).mpr hψ)
 
-/-- **Inverse formula `(T_{λ, χ}^σ)⁻¹ = T_{λ + χ, -χ}^(σ + χ)`.** -/
+/-- *Inverse formula
+$`(T_{\lambda, \chi}^{\sigma})^{-1} = T_{\lambda + \chi, -\chi}^{\sigma + \chi}`.* -/
 theorem centralTransportIso_symm (χ σ : X)
     (hχ : ∀ i : b.support, P.toLinearMap χ (P.coroot i) = 0)
     (hσ : ∀ i : b.support, P.toLinearMap σ (P.coroot i) = 0)
@@ -256,8 +271,8 @@ section Central
 
 variable (χ : X) (hχ : ∀ i : b.support, P.toLinearMap χ (P.coroot i) = 0)
 
-/-- **For any pure central weight `χ`, `crystal` is strictly isomorphic to
-`NormalCrystal.central χ hχ`.** -/
+/-- *For any pure central weight {lean}`χ`, {name}`crystal` is strictly isomorphic to
+{lean}`NormalCrystal.central χ hχ`.* -/
 noncomputable def centralIso
     (hχ_dom : χ ∈ dominantChamber P b :=
       P.mem_dominantChamber_of_forall_coroot'_eq_zero b

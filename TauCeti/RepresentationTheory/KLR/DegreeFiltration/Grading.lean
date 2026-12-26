@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.KLR.Grading
 import TauCeti.Algebra.DirectSum.Supported
 import TauCeti.Algebra.DirectSum.DegreeTail
 
+set_option doc.verso true
+
 /-!
 # Coloured word spans and the degree filtration
 
@@ -27,7 +29,7 @@ associated-graded comparison for filtered quiver Hecke algebras.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2, for the presentation and
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2, for the presentation and
   reduced-crossing normal forms.
 -/
 
@@ -40,7 +42,7 @@ namespace TauCeti.KLR.QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (n : ℕ)
 
-/-- The span of coloured words of degree `d` lies in filtration degree `d`, for every
+/-- The span of coloured words of degree {lean}`d` lies in filtration degree {lean}`d`, for every
 parameter family. -/
 theorem gradedPiece_le_degreeFiltration (d : ℤ) :
     gradedPiece P n d ≤ degreeFiltration P n d := by
@@ -61,7 +63,7 @@ theorem gradedPiece_le_degreeFiltration (d : ℤ) :
   | crossing r => simpa using psi_mul_e_mem_degreeFiltration (P := P) r i
 
 /-- The degree filtration is exactly the sum of the coloured word spans whose assigned degrees
-are at most `d`.
+are at most {lean}`d`.
 No filteredness or homogeneity hypothesis is needed. -/
 theorem degreeFiltration_eq_iSup_gradedPiece (d : ℤ) :
     degreeFiltration P n d = ⨆ c : Set.Iic d, gradedPiece P n c := by

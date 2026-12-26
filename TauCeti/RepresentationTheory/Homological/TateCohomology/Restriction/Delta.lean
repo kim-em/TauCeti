@@ -11,51 +11,55 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Delta
 
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting.GroupCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction commutes with the connecting maps of Tate cohomology
 
-Let `H` be a subgroup of a finite group `G` and `S` a short exact sequence of
-`G`-representations. Restricting `S` to `H` keeps it short exact, and in every degree Tate
+Let $`H` be a subgroup of a finite group $`G` and $`S` a short exact sequence of
+$`G`-representations. Restricting $`S` to $`H` keeps it short exact, and in every degree Tate
 restriction commutes with the connecting maps of the two long exact sequences:
 
-`H_Tateʳ(G, X₃) ⟶ H_Tateʳ⁺¹(G, X₁)`
-`    ↓               ↓`
-`H_Tateʳ(H, X₃) ⟶ H_Tateʳ⁺¹(H, X₁)`
+$`\hat{H}^r(G, X_3) \to \hat{H}^{r+1}(G, X_1)`
+$`\downarrow \qquad\qquad \downarrow`
+$`\hat{H}^r(H, X_3) \to \hat{H}^{r+1}(H, X_1)`
 
-for every `r : ℤ` (`TauCeti.TateCohomology.δ_comp_res`). This is what lets a statement about
-restriction be moved across degrees by dimension shifting, as in the proof that restriction is
-compatible with the Tate cup product. The boundary case `r = -1` is supplied by
-`TauCeti.TateCohomology.δ_comp_res_neg_one`.
+for every $`r : \mathbb{Z}` ({forward}`TauCeti.TateCohomology.δ_comp_res`). This is what lets a
+statement about restriction be moved across degrees by dimension shifting, as in the proof that
+restriction is compatible with the Tate cup product. The boundary case $`r = -1` is supplied by
+{name}`TauCeti.TateCohomology.δ_comp_res_neg_one`.
 
 In nonnegative degrees the Tate complex is the complex of inhomogeneous cochains. Restriction of
 cochains, extended by zero to negative degrees, is not a map of Tate complexes: the norm map from
-the negative half of the Tate complex over `G` lands in `G`-invariant cochains of degree zero, which
-restriction does not annihilate. It is, however, a map to the Tate complex over `H` from the complex
-of inhomogeneous cochains over `G` extended by zero to negative degrees, and that complex also maps
-to the Tate complex over `G` by the identity in nonnegative degrees. Both maps are natural, so the
-connecting maps commute with them. In positive degrees the second map induces an isomorphism on
-cohomology, and the first one induces its composite with Tate restriction. In degree zero the second
-map induces the epimorphism from the invariants onto `H_Tate⁰`, and the first one again induces its
-composite with Tate restriction, which is induced by the inclusion `Mᴳ ⊆ Mᴴ`.
+the negative half of the Tate complex over $`G` lands in $`G`-invariant cochains of degree zero,
+which restriction does not annihilate. It is, however, a map to the Tate complex over $`H` from the
+complex of inhomogeneous cochains over $`G` extended by zero to negative degrees, and that complex
+also maps to the Tate complex over $`G` by the identity in nonnegative degrees. Both maps are
+natural, so the connecting maps commute with them. In positive degrees the second map induces an
+isomorphism on cohomology, and the first one induces its composite with Tate restriction. In degree
+zero the second map induces the epimorphism from the invariants onto $`\hat{H}^0`, and the first one
+again induces its composite with Tate restriction, which is induced by the inclusion
+$`M^G \subseteq M^H`.
 
-Below degree `-1` the comparison is made in group homology instead. The injective comparison
-`TauCeti.TateCohomology.toGroupHomology` of `H_Tate^{-(n+1)}` with `Hₙ` commutes with the connecting
-maps, and through it Tate restriction is the transfer of group homology
-(`TauCeti.TateCohomology.res_comp_toGroupHomology`), which commutes with the connecting maps by
-`TauCeti.groupHomology.δ_comp_transfer`.
+Below degree $`-1` the comparison is made in group homology instead. The injective comparison
+{name}`TauCeti.TateCohomology.toGroupHomology` of $`\hat{H}^{-(n+1)}` with $`H_n` commutes with the
+connecting maps, and through it Tate restriction is the transfer of group homology
+({forward}`TauCeti.TateCohomology.res_comp_toGroupHomology`), which commutes with the connecting
+maps by {name}`TauCeti.groupHomology.δ_comp_transfer`.
 
 ## Main results
 
-* `TauCeti.TateCohomology.res_comp_toGroupHomology`: in negative degrees, Tate restriction is the
-  transfer of group homology through `toGroupHomology`.
-* `TauCeti.TateCohomology.δ_comp_res`: Tate restriction commutes with the connecting maps in every
-  degree.
+* {forward}`TauCeti.TateCohomology.res_comp_toGroupHomology`: in negative degrees, Tate restriction
+  is the transfer of group homology through {name}`TauCeti.TateCohomology.toGroupHomology`.
+* {forward}`TauCeti.TateCohomology.δ_comp_res`: Tate restriction commutes with the connecting maps
+  in every degree.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9 and Chapter VI, §5.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter II, §1.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9 and Chapter VI, §5.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter II, §1.
 -/
 
 public noncomputable section
@@ -74,8 +78,8 @@ variable [Fintype G]
 
 attribute [local instance] Subgroup.fintypeOfFinite
 
-/-- Restriction of cochains in nonnegative degrees, from the extended complex of cochains over `G`
-to the Tate complex over `H`. -/
+/-- Restriction of cochains in nonnegative degrees, from the extended complex of cochains over
+{lean}`G` to the Tate complex over {lean}`H`. -/
 private def cochainsExtToTateRes (H : Subgroup G) :
     cochainsExtFunctor R G ⟶ resFunctor H.subtype ⋙ tateComplexFunctor R H where
   app M := CochainComplex.ConnectData.map _ (tateComplexConnectData (Rep.res H.subtype M)) 0
@@ -104,9 +108,10 @@ private theorem homologyMap_cochainsExtToTate_comp_posRes (M : Rep R G) (H : Sub
   refine (Iso.inv_comp_eq _).2 (((Iso.eq_comp_inv _).2 ?_).trans (Category.assoc _ _ _))
   exact posRes_comp_isoGroupCohomology_hom M H n
 
-/-- On degree-zero cycles, the extended complex of cochains over `G` maps to the invariants `Mᴴ`
-in the same way through the identity of cochains followed by the inclusion `Mᴳ ⊆ Mᴴ`, and through
-restriction of cochains: both send a cycle to its value, a `G`-invariant element of `M`. -/
+/-- On degree-zero cycles, the extended complex of cochains over {lean}`G` maps to the invariants
+$`M^H` in the same way through the identity of cochains followed by the inclusion
+$`M^G \subseteq M^H`, and through restriction of cochains: both send a cycle to its value, a
+{lean}`G`-invariant element of {lean}`M`. -/
 private theorem cyclesMap_cochainsExtToTate_zero_comp_inclusion (M : Rep R G) (H : Subgroup G) :
     HomologicalComplex.cyclesMap ((cochainsExtToTate R G).app M) 0 ≫
         (H0CyclesIso M).hom ≫ ModuleCat.ofHom (Submodule.inclusion
@@ -198,8 +203,10 @@ private theorem δ_comp_res_of_neg_one_le {S : ShortComplex (Rep R G)} (hS : S.S
     (congrArg (· ≫ _) (homologyMap_cochainsExtToTate_comp_res S.X₃ H hr).symm).trans <|
     Category.assoc _ _ _
 
-/-- **In negative degrees Tate restriction is the transfer of group homology**: through the
-comparison `toGroupHomology` of `H_Tate^{-(n+1)}` with `Hₙ`, restriction to `H` is the transfer. -/
+/-- *In negative degrees Tate restriction is the transfer of group homology*: through the comparison
+{name}`toGroupHomology` of $`\hat{H}^{-(n+1)}` with $`H_n`, restriction to {lean}`H` is the
+transfer.
+-/
 @[reassoc]
 theorem res_comp_toGroupHomology (M : Rep R G) (H : Subgroup G) (n : ℕ) :
     res M H (Int.negSucc n) ≫ toGroupHomology (Rep.res H.subtype M) n =
@@ -221,9 +228,9 @@ theorem res_comp_toGroupHomology (M : Rep R G) (H : Subgroup G) (n : ℕ) :
     rw [res_negSucc_succ, toGroupHomology_eq_negSuccIso_hom, toGroupHomology_eq_negSuccIso_hom,
       negSuccRes_comp_negSuccIso_hom]
 
-/-- Tate restriction commutes with the connecting maps in degrees `-(n+2) ⟶ -(n+1)`: through
-the injective comparison `toGroupHomology`, this is the compatibility of the transfer with the
-connecting maps of group homology. -/
+/-- Tate restriction commutes with the connecting maps in degrees $`-(n+2) \longrightarrow -(n+1)`:
+through the injective comparison {name}`toGroupHomology`, this is the compatibility of the transfer
+with the connecting maps of group homology. -/
 private theorem δ_comp_res_negSucc {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     (H : Subgroup G) (n : ℕ) :
     _root_.TateCohomology.δ hS (Int.negSucc (n + 1)) ≫ res S.X₁ H (Int.negSucc n) =
@@ -240,10 +247,10 @@ private theorem δ_comp_res_negSucc {S : ShortComplex (Rep R G)} (hS : S.ShortEx
         rw [← res_comp_toGroupHomology_assoc, Category.assoc]
         exact congrArg (_ ≫ ·) (δ_comp_toGroupHomology ((shortExact_res H.subtype).2 hS) n).symm
 
-/-- **Tate restriction commutes with the connecting maps.** For a short exact sequence `S` of
-`G`-representations and a subgroup `H`, restriction to `H` intertwines the connecting map
-`H_Tateʳ(G, X₃) ⟶ H_Tateʳ⁺¹(G, X₁)` of `S` with the connecting map of its restriction to `H`, in
-every degree `r`. -/
+/-- *Tate restriction commutes with the connecting maps.* For a short exact sequence {lean}`S` of
+{lean}`G`-representations and a subgroup {lean}`H`, restriction to {lean}`H` intertwines the
+connecting map $`\hat{H}^r(G, X_3) \to \hat{H}^{r+1}(G, X_1)` of {lean}`S` with the connecting map
+of its restriction to {lean}`H`, in every degree {lean}`r`. -/
 @[reassoc (attr := simp)]
 theorem δ_comp_res {S : ShortComplex (Rep R G)} (hS : S.ShortExact) (H : Subgroup G) (r : ℤ) :
     _root_.TateCohomology.δ hS r ≫ res S.X₁ H (r + 1) =

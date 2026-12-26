@@ -22,32 +22,38 @@ import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 -- Non-public: `FDRep.finrank_hom_indFDRep`, Frobenius reciprocity as an identity of intertwining
 -- dimensions, is the engine of the proof and occurs in no statement.
 import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity in the Clifford correspondence
 
-Let `N` be a normal subgroup of a finite group `G`, let `V` be an irreducible representation of
-`N` over an algebraically closed field of characteristic zero, and let `T = inertia V` be its
-inertia group.  `TauCeti/RepresentationTheory/Induction/Clifford/Correspondence.lean` shows that
-induction from `T` carries an irreducible representation **lying over `V`** to an irreducible
-representation of `G`, and `Injectivity.lean` shows that it does so injectively on isomorphism
-classes.  This file proves that it is also **surjective**: every irreducible representation of `G`
-lying over `V` is induced from an irreducible representation of `T` lying over `V`.  With the two
-earlier halves this completes the Clifford correspondence `Irr(T ∣ V) ≃ Irr(G ∣ V)`, which reduces
-the classification of the irreducible representations of `G` lying over `V` to the same
-classification for the inertia group, a group in which `V` is stable under conjugation.
+Let $`N` be a normal subgroup of a finite group $`G`, let $`V` be an irreducible representation of
+$`N` over an algebraically closed field of characteristic zero, and let
+$`T = \operatorname{inertia}(V)` be its inertia group.
+{module}`TauCeti.RepresentationTheory.Induction.Clifford.Correspondence` shows that induction from
+$`T` carries an irreducible representation *lying over $`V`* to an irreducible representation of
+$`G`, and {module}`TauCeti.RepresentationTheory.Induction.Clifford.Injectivity` shows that it does
+so injectively on isomorphism classes. This file proves that it is also *surjective*: every
+irreducible representation of $`G` lying over $`V` is induced from an irreducible representation of
+$`T` lying over $`V`. With the two earlier halves this completes the Clifford correspondence
+$`\operatorname{Irr}(T \mid V) \simeq \operatorname{Irr}(G \mid V)`, which reduces the
+classification of the irreducible representations of $`G` lying over $`V` to the same classification
+for the inertia group, a group in which $`V` is stable under conjugation.
 
 ## Main statements
 
-* `FDRep.exists_simple_liesOver_inertia_nonempty_iso_indFDRep`: **surjectivity in the Clifford
-  correspondence**.  An irreducible representation of `G` lying over `V` is induced from an
-  irreducible representation of the inertia group lying over `V`.  The inducing representation is
-  unique up to isomorphism by `FDRep.nonempty_iso_of_liesOver_inertia_of_nonempty_iso_indFDRep`.
+* {forward}`FDRep.exists_simple_liesOver_inertia_nonempty_iso_indFDRep`: *surjectivity in the
+  Clifford correspondence*. An irreducible representation of $`G` lying over $`V` is induced from an
+  irreducible representation of the inertia group lying over $`V`. The inducing representation is
+  unique up to isomorphism by
+  {name}`FDRep.nonempty_iso_of_liesOver_inertia_of_nonempty_iso_indFDRep`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976), Theorem 6.11.
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory, Vol. I*, Wiley (1981), §11.
+* I. M. Isaacs, _Character Theory of Finite Groups_, AMS Chelsea (1976), Theorem 6.11.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory, Vol. I_, Wiley (1981), §11.
 -/
 
 public section
@@ -64,15 +70,15 @@ section Restriction
 
 variable {k G : Type u} [Field k] [Group G] {N : Subgroup G} [N.Normal]
 
-/-- The restriction to `N` of a representation of the inertia group of `V`, along the inclusion
-`N ≤ inertia V`.  This is the shape in which `FDRep.LiesOver` reads the restriction of a
-representation of the inertia group; it is not a `Subgroup.resFDRep`, the inclusion of `N` into
-`inertia V` not being the inclusion of a subgroup of `N`. -/
+/-- The restriction to {lean}`N` of a representation of the inertia group of {lean}`V`, along the
+inclusion {lean}`N ≤ inertia V`. This is the shape in which {name}`FDRep.LiesOver` reads the
+restriction of a representation of the inertia group; it is not a {name}`Subgroup.resFDRep`, the
+inclusion of {lean}`N` into {lean}`inertia V` not being the inclusion of a subgroup of {lean}`N`. -/
 private noncomputable abbrev resInertia (V : FDRep k N) (U : FDRep k (inertia V)) : FDRep k N :=
   (Action.res (FGModuleCat k) (Subgroup.inclusion (le_inertia V))).obj U
 
-/-- The character of a restriction to `N` is the character of the original representation, read at
-the image of the argument in the inertia group. -/
+/-- The character of a restriction to {lean}`N` is the character of the original representation,
+read at the image of the argument in the inertia group. -/
 private theorem character_resInertia (V : FDRep k N) (U : FDRep k (inertia V)) (n : N) :
     (resInertia V U).character n = U.character (Subgroup.inclusion (le_inertia V) n) :=
   rfl
@@ -84,10 +90,12 @@ section Surjectivity
 variable {k G : Type u} [Field k] [Group G] [Finite G] [IsAlgClosed k] [CharZero k]
   {N : Subgroup G} [N.Normal]
 
-/-- **Hom-space dimensions through the inertia group.**  Write `Uᵢ` for the irreducible
-representations of `T = inertia V`.  Then `dim Hom_N(V, Res_N W) = ∑ᵢ aᵢ · bᵢ`, where
-`aᵢ = dim Hom_T(Uᵢ, Res_T W)` is the multiplicity of `Uᵢ` in `Res_T W` and
-`bᵢ = dim Hom_N(V, Res_N Uᵢ)`.  When `V` is simple these dimensions are multiplicities. -/
+/-- *Hom-space dimensions through the inertia group.* Write $`U_i` for the irreducible
+representations of $`T = \operatorname{inertia}(V)`. Then
+$`\dim \operatorname{Hom}_N(V, \operatorname{Res}_N W) = \sum_i a_i \cdot b_i`, where
+$`a_i = \dim \operatorname{Hom}_T(U_i, \operatorname{Res}_T W)` is the multiplicity of $`U_i` in
+$`\operatorname{Res}_T W` and $`b_i = \dim \operatorname{Hom}_N(V, \operatorname{Res}_N U_i)`. When
+{lean}`V` is simple these dimensions are multiplicities. -/
 private theorem finrank_hom_resFDRep_eq_sum (V : FDRep k N) (W : FDRep k G)
     [Invertible (Nat.card (inertia V) : k)] : Module.finrank k (V ⟶ Subgroup.resFDRep N W) =
       ∑ i, Module.finrank k
@@ -114,8 +122,9 @@ private theorem finrank_hom_resFDRep_eq_sum (V : FDRep k N) (W : FDRep k G)
   -- restriction wrapper: neither Mathlib nor Tau Ceti states the character of `FDRep.of ρ`.
   rfl
 
-/-- An irreducible representation `U` of `inertia V` lying over `V` induces to `W` as soon as it
-occurs in the restriction of the irreducible representation `W` to `inertia V`. -/
+/-- An irreducible representation {lean}`U` of {lean}`inertia V` lying over {lean}`V` induces to
+{lean}`W` as soon as it occurs in the restriction of the irreducible representation {lean}`W` to
+{lean}`inertia V`. -/
 private theorem nonempty_iso_indFDRep_of_finrank_hom_ne_zero (V : FDRep k N) [Simple V]
     (W : FDRep k G) [Simple W] (U : FDRep k (inertia V)) [Simple U]
     (hU : U.LiesOver (Subgroup.inclusion (le_inertia V)) V)
@@ -128,10 +137,11 @@ private theorem nonempty_iso_indFDRep_of_finrank_hom_ne_zero (V : FDRep k N) [Si
   by_contra hiso
   exact hne <| finrank_hom_simple_simple_eq_zero_of_not_iso k fun e => hiso ⟨e⟩
 
-/-- **Surjectivity in the Clifford correspondence.**  Let `N` be a normal subgroup of a finite
-group `G` and let `V` be an irreducible representation of `N` over an algebraically closed field of
-characteristic zero.  Every irreducible representation `W` of `G` lying over `V` is induced from an
-irreducible representation of `inertia V` lying over `V`. -/
+/-- *Surjectivity in the Clifford correspondence.* Let {lean}`N` be a normal subgroup of a finite
+group {lean}`G` and let {lean}`V` be an irreducible representation of {lean}`N` over an
+algebraically closed field of characteristic zero. Every irreducible representation {lean}`W` of
+{lean}`G` lying over {lean}`V` is induced from an irreducible representation of {lean}`inertia V`
+lying over {lean}`V`. -/
 theorem exists_simple_liesOver_inertia_nonempty_iso_indFDRep
     (V : FDRep k N) [Simple V] (W : FDRep k G) [Simple W]
     (hW : W.LiesOver N.subtype V) :

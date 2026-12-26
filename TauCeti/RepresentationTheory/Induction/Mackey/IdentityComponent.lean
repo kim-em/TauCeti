@@ -11,13 +11,15 @@ import TauCeti.CategoryTheory.Linear.FullyFaithful
 import TauCeti.RepresentationTheory.Coinduced
 import TauCeti.RepresentationTheory.FiniteIndex
 
+set_option doc.verso true
+
 /-!
 # The identity component of the Mackey Hom decomposition
 
-The representative chosen for the identity double coset need not be `1`. It lies in `H`, so
-its Mackey subgroup is all of `H`, and the conjugation twist is removed by the action of that
+The representative chosen for the identity double coset need not be $`1`. It lies in $`H`, so
+its Mackey subgroup is all of $`H`, and the conjugation twist is removed by the action of that
 representative on the target. This identifies the actual identity component of
-`Rep.indHomMackeyLinearEquiv` with `Hom_H(A, B)` over any commutative ring.
+{name}`Rep.indHomMackeyLinearEquiv` with $`\operatorname{Hom}_H(A, B)` over any commutative ring.
 
 Under this identification induction of a morphism has identity component the original morphism.
 In particular the same holds for the native finite-dimensional induced-endomorphism map over
@@ -34,7 +36,8 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G] {H : Subgroup G} {s : G}
 
-/-- The inner conjugation twist at a representative in `H` is removed by its action on `B`. -/
+/-- The inner conjugation twist at a representative in {lean}`H` is removed by its action on
+{lean}`B`. -/
 private noncomputable def mackeySelfTwistIso (hs : s ∈ H) (B : Rep.{u} k H) :
     res (mackeyToH s H H) B ≅
       res ((mackeySubgroup s H H).subgroupOf H).subtype B :=
@@ -55,8 +58,8 @@ private theorem mackeySelfTwistIso_hom_hom_apply (hs : s ∈ H) (B : Rep.{u} k H
     (mackeySelfTwistIso hs B).hom.hom b = B.ρ ⟨s, hs⟩ b :=
   rfl
 
-/-- A Mackey Hom component represented by an element of `H` is the ordinary Hom space over
-`H`. The map removes inner conjugation by acting on the target with the representative. -/
+/-- A Mackey Hom component represented by an element of {lean}`H` is the ordinary Hom space over
+{lean}`H`. The map removes inner conjugation by acting on the target with the representative. -/
 noncomputable def mackeyHomSelfLinearEquiv (hs : s ∈ H) (A B : Rep.{u} k H) :
     (res ((mackeySubgroup s H H).subgroupOf H).subtype A ⟶
       res (mackeyToH s H H) B) ≃ₗ[k] (A ⟶ B) := by
@@ -120,7 +123,7 @@ theorem indHomMackeyLinearEquiv_indMap_apply (A B : Rep.{u} k H) (f : A ⟶ B)
 
 /-- Removing the inner conjugation identifies the actual identity component of an induced
 morphism with the original morphism. This works for the chosen representative, even when it
-is not `1`. -/
+is not $`1`. -/
 theorem mackeyHomSelfLinearEquiv_indMap
     (A B : Rep.{u} k H) (f : A ⟶ B)
     (D : DoubleCoset.Quotient (H : Set G) (H : Set G)) (hs : D.out ∈ H) :
@@ -134,7 +137,7 @@ theorem mackeyHomSelfLinearEquiv_indMap
   exact B.ρ.self_inv_apply _ _
 
 /-- Projection of the Mackey Hom decomposition onto the identity double coset, identified
-with the ordinary Hom space over `H`. -/
+with the ordinary Hom space over {lean}`H`. -/
 noncomputable def indHomMackeyIdentityComponent (A B : Rep.{u} k H) :
     (ind H.subtype A ⟶ ind H.subtype B) →ₗ[k] (A ⟶ B) :=
   (mackeyHomSelfLinearEquiv
@@ -171,8 +174,8 @@ section
 
 variable [CommRing k]
 
-/-- For finitely generated representations, the Mackey Hom component represented by an
-element of `H` identifies with the original Hom space, by removing the inner conjugation twist. -/
+/-- For finitely generated representations, the Mackey Hom component represented by an element of
+{lean}`H` identifies with the original Hom space, by removing the inner conjugation twist. -/
 noncomputable def mackeyHomSelfLinearEquiv (hs : s ∈ H) (A B : FDRep k H) :
     (Subgroup.resFDRep ((mackeySubgroup s H H).subgroupOf H) A ⟶
       (Action.res (FGModuleCat k) (mackeyToH s H H)).obj B) ≃ₗ[k] (A ⟶ B) :=
@@ -212,7 +215,7 @@ end
 variable [Field k] [Finite G]
 
 /-- The identity double-coset projection of the actual finite-dimensional Mackey Hom
-isomorphism, with its component identified with `Hom_H(A, B)`. -/
+isomorphism, with its component identified with $`\operatorname{Hom}_H(A, B)`. -/
 noncomputable def indHomMackeyIdentityComponent (A B : FDRep k H) :
     (indFDRep A ⟶ indFDRep B) →ₗ[k] (A ⟶ B) :=
   (mackeyHomSelfLinearEquiv
@@ -230,7 +233,7 @@ theorem indHomMackeyIdentityComponent_apply (A B : FDRep k H)
         (indHomMackeyLinearEquiv A B φ (DoubleCoset.mk H H 1)) := by rfl
 
 /-- Forgetting finite-dimensionality carries the identity component to the identity component
-of the corresponding `Rep` morphism, after identifying the two induction models. -/
+of the corresponding {name}`Rep` morphism, after identifying the two induction models. -/
 theorem indHomMackeyIdentityComponent_forget (A B : FDRep k H)
     (φ : indFDRep A ⟶ indFDRep B) :
     indHomMackeyIdentityComponent A B φ =

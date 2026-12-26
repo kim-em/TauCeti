@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
 public import TauCeti.RepresentationTheory.Induction.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions, Frobenius reciprocity, and exactness of finite-dimensional induction
@@ -22,21 +25,23 @@ and sends short exact sequences to short exact sequences over every field, inclu
 group order vanishes in the field. This permits induction to descend to the exact Grothendieck
 group, where nonsplit short exact sequences impose relations.
 
-The adjunctions are restrictions of Mathlib's `Rep.indResAdjunction` and `Rep.resIndAdjunction`
-along fully faithful inclusions using `ModuleCat.uliftFunctor` to place the carriers in a universe
-containing both the field and the group. The private comparison with ordinary induction follows
-`Rep.indMap`'s tensor-and-coinvariants construction and uses `TauCeti.indFDRepForgetEquiv`, so the
-field and group may lie in separate universes.
+The adjunctions are restrictions of Mathlib's {name}`Rep.indResAdjunction` and
+{name}`Rep.resIndAdjunction` along fully faithful inclusions using {name}`ModuleCat.uliftFunctor` to
+place the carriers in a universe containing both the field and the group. The private comparison
+with ordinary induction follows {name}`Rep.indMap`'s tensor-and-coinvariants construction and uses
+{name}`TauCeti.indFDRepForgetEquiv`, so the field and group may lie in separate universes.
 
-The linear Hom-space forms are `FDRep.indResFDRepHomEquiv` and `FDRep.resIndFDRepHomEquiv`,
-with the dimension identities `FDRep.finrank_hom_indFDRep` and `FDRep.finrank_hom_resFDRep` as
-corollaries. These use the ordinary induced and restricted objects, with application lemmas
-expressing both directions in terms of the categorical adjunctions.
+The linear Hom-space forms are {forward}`FDRep.indResFDRepHomEquiv` and
+{forward}`FDRep.resIndFDRepHomEquiv`, with the dimension identities
+{forward}`FDRep.finrank_hom_indFDRep` and {forward}`FDRep.finrank_hom_resFDRep` as corollaries.
+These use the ordinary induced and restricted objects, with application lemmas expressing both
+directions in terms of the categorical adjunctions.
 
-Import this file to infer `PreservesFiniteLimits` and `PreservesFiniteColimits` for
-`indFDRepFunctor`. With the short-exact-sequence API imported, apply
-`CategoryTheory.ShortComplex.ShortExact.map_of_exact` to obtain preservation of short exact
-sequences. No semisimplicity or finiteness of the ambient group is required.
+Import this file to infer {name}`CategoryTheory.Limits.PreservesFiniteLimits` and
+{name}`CategoryTheory.Limits.PreservesFiniteColimits` for {name}`TauCeti.indFDRepFunctor`. With the
+short-exact-sequence API imported, apply {name}`CategoryTheory.ShortComplex.ShortExact.map_of_exact`
+to obtain preservation of short exact sequences. No semisimplicity or finiteness of the ambient
+group is required.
 -/
 
 public section
@@ -165,11 +170,12 @@ universe u v
 
 variable {k : Type u} {G : Type v} [Field k] [Group G] {S : Subgroup G}
 
-/-- **Frobenius reciprocity** for finite-dimensional representations, as a `k`-linear equivalence of
-intertwining spaces: `Hom_G(Ind_S^G A, B) ≃ₗ[k] Hom_S(A, Res_S B)`.
+/-- *Frobenius reciprocity* for finite-dimensional representations, as a {lean}`k`-linear
+equivalence of intertwining spaces:
+$`\operatorname{Hom}_G(\operatorname{Ind}_S^G A, B) \simeq_{k} \operatorname{Hom}_S(A, \operatorname{Res}_S B)`.
 
-This is the linear form of `TauCeti.indResFDRepAdjunction`, transported along the object
-comparison for `TauCeti.indFDRepFunctor`. -/
+This is the linear form of {name}`TauCeti.indResFDRepAdjunction`, transported along the object
+comparison for {name}`TauCeti.indFDRepFunctor`. -/
 noncomputable def indResFDRepHomEquiv [S.FiniteIndex] (A : FDRep k S) (B : FDRep k G) :
     (indFDRep A ⟶ B) ≃ₗ[k] (A ⟶ Subgroup.resFDRep S B) := by
   let e : ((indFDRepFunctor (k := k)).obj A ⟶ B) ≃ₗ[k] (A ⟶ Subgroup.resFDRep S B) :=
@@ -202,11 +208,12 @@ theorem finrank_hom_indFDRep [S.FiniteIndex] (A : FDRep k S) (B : FDRep k G) :
     Module.finrank k (indFDRep A ⟶ B) = Module.finrank k (A ⟶ Subgroup.resFDRep S B) :=
   (indResFDRepHomEquiv A B).finrank_eq
 
-/-- **The second reciprocity**, available because induction from a finite-index subgroup is also a
-*right* adjoint to restriction: `Hom_S(Res_S B, A) ≃ₗ[k] Hom_G(B, Ind_S^G A)`.
+/-- *The second reciprocity*, available because induction from a finite-index subgroup is also a
+_right_ adjoint to restriction:
+$`\operatorname{Hom}_S(\operatorname{Res}_S B, A) \simeq_{k} \operatorname{Hom}_G(B, \operatorname{Ind}_S^G A)`.
 
-This is the linear form of `TauCeti.resIndFDRepAdjunction`, transported along the object
-comparison for `TauCeti.indFDRepFunctor`. -/
+This is the linear form of {name}`TauCeti.resIndFDRepAdjunction`, transported along the object
+comparison for {name}`TauCeti.indFDRepFunctor`. -/
 noncomputable def resIndFDRepHomEquiv [S.FiniteIndex] (A : FDRep k S) (B : FDRep k G) :
     (Subgroup.resFDRep S B ⟶ A) ≃ₗ[k] (B ⟶ indFDRep A) := by
   let e : (B ⟶ (indFDRepFunctor (k := k)).obj A) ≃ₗ[k] (Subgroup.resFDRep S B ⟶ A) :=

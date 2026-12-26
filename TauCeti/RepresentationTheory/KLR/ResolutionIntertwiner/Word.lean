@@ -10,11 +10,13 @@ import TauCeti.Data.Fin.Mk
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.GroupTheory.Perm.Coxeter
 
+set_option doc.verso true
+
 /-!
 # The reverse cyclotomic resolution word
 
-The descending product `g_(t-1) ⋯ g_0` moves strand zero past the next `t` strands.
-It intertwines the actions of the initial and final `t`-strand blocks, including their
+The descending product $`g_{t-1} \cdots g_0` moves strand zero past the next $`t` strands.
+It intertwines the actions of the initial and final $`t`-strand blocks, including their
 colour idempotents, dots and crossings, and the actions of the last and first strands.
 Polynomials pass through it by cyclic rotation of their variables. These identities give
 block linearity of right multiplication in Kang–Kashiwara's reverse cyclotomic resolution
@@ -37,7 +39,7 @@ open BraidGroup
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} {P : Parameters A k} {n : ℕ}
 
-/-- The descending product `g_(t-1) ⋯ g_0` on the first `t + 1` strands. -/
+/-- The descending product $`g_{t-1} \cdots g_0` on the first $`t + 1` strands. -/
 def resolutionIntertwinerWord (P : Parameters A k) :
     (t : ℕ) → t < n → QuiverHeckeAlgebra P n
   | 0, _ => 1
@@ -54,7 +56,7 @@ theorem resolutionIntertwinerWord_succ (t : ℕ) (h : t + 1 < n) :
     resolutionIntertwinerWord P (t + 1) h =
       resolutionIntertwiner P ⟨t, by omega⟩ * resolutionIntertwinerWord P t (by omega) := (rfl)
 
-/-- The word is the product of the first `t` resolution intertwiners in descending order. -/
+/-- The word is the product of the first {lean}`t` resolution intertwiners in descending order. -/
 theorem resolutionIntertwinerWord_eq_prod (t : ℕ) (h : t < n) :
     resolutionIntertwinerWord P t h =
       ((((List.finRange (n - 1)).take t).reverse).map (resolutionIntertwiner P)).prod := by
@@ -65,15 +67,15 @@ theorem resolutionIntertwinerWord_eq_prod (t : ℕ) (h : t < n) :
       resolutionIntertwinerWord_succ] using
       congrArg (resolutionIntertwiner P ⟨t, by omega⟩ * ·) (ih (by omega))
 
-/-- On `t + 1` strands, the word uses every adjacent resolution intertwiner once. -/
+/-- On $`t + 1` strands, the word uses every adjacent resolution intertwiner once. -/
 theorem resolutionIntertwinerWord_eq_prod_finRange (t : ℕ) :
     resolutionIntertwinerWord P t (by omega) =
       (((List.finRange (t + 1 - 1)).reverse).map (resolutionIntertwiner (n := t + 1) P)).prod := by
   rw [resolutionIntertwinerWord_eq_prod, List.take_of_length_le (by simp)]
 
-/-- The resolution word on the first `t + 1` strands transports polynomials and sequence
-idempotents by a permutation sending the first strand to strand `t` and fixing the strands
-beyond `t`. -/
+/-- The resolution word on the first $`t + 1` strands transports polynomials and sequence
+idempotents by a permutation sending the first strand to strand {lean}`t` and fixing the strands
+beyond {lean}`t`. -/
 theorem exists_perm_resolutionIntertwinerWord (t : ℕ) (ht : t < n + 1) :
     ∃ ρ : Equiv.Perm (Fin (n + 1)), ρ 0 = ⟨t, ht⟩ ∧ (∀ s : Fin (n + 1), t < (s : ℕ) → ρ s = s) ∧
       (∀ p : MvPolynomial (Fin (n + 1)) k,
@@ -139,8 +141,8 @@ theorem resolutionIntertwinerWord_mul_orderedProdEval (t : ℕ)
   rw [resolutionIntertwinerWord_eq_prod_finRange, resolutionIntertwiner_prod_mul_orderedProdEval,
     ← permCoxeterSystem_wordProd, permCoxeterSystem_wordProd_reverse_finRange]
 
-/-- Right multiplication by the full resolution word intertwines the actions of two blocks of
-length `l` whenever the inverse cyclic rotation carries the second block onto the first, strand by
+/-- Right multiplication by the full resolution word intertwines the actions of two blocks of length
+{lean}`l` whenever the inverse cyclic rotation carries the second block onto the first, strand by
 strand. -/
 theorem blockMap_mul_resolutionIntertwinerWord_of_finRotate (t a b l : ℕ) (ha : a + l ≤ t + 1)
     (hb : b + l ≤ t + 1)

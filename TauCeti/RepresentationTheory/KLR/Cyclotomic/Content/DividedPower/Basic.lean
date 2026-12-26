@@ -12,71 +12,80 @@ public import TauCeti.RingTheory.Idempotents.DirectPower
 public import TauCeti.RingTheory.Idempotents.Corner.Commuting
 
 import TauCeti.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded divided-power restriction of cyclotomic modules
 
-Fix a content `β`, a colour `i` and `m : ℕ`. In the fixed-content cyclotomic quotient
-`R^Λ(β + mαᵢ)`, the divided-power block idempotent `e(β, i^(m)) = ι(e(β) ⊗ e(i^(m)))` places the
-divided-power idempotent of the nilHecke algebra on the last `m` strands. It has degree zero, for
-all parameters. Graded restriction along `mαᵢ` cuts by `e(β, mαᵢ) = ι(e(β) ⊗ e(iᵐ))` instead.
+Fix a content $`\beta`, a colour $`i` and $`m : \mathbb{N}`. In the fixed-content cyclotomic
+quotient $`R^{\Lambda}(\beta + m\alpha_i)`, the divided-power block idempotent
+$`e(\beta, i^m) = \iota(e(\beta) \otimes e(i^m))` places the divided-power idempotent of the
+nilHecke algebra on the last $`m` strands. It has degree zero, for all parameters. Graded
+restriction along $`m\alpha_i` cuts by $`e(\beta, m\alpha_i) = \iota(e(\beta) \otimes e(i^m))`
+instead.
 
-The graded divided-power functor `Eᵢ^(m)` sends a graded `R^Λ(β + mαᵢ)`-module `M` to the graded
-`R^Λ(β)`-module `e(β, i^(m))M`, shifted by `dᵢm(1 - ⟨hᵢ, Λ - β⟩) + dᵢm(m-1)/2`. The first summand
-is `m` times the shift of `Eᵢ` at `β`; the second, `dᵢ·choose(m, 2)`, is half of the extra shift
-`dᵢm(m-1)` of the `m`-fold composite below, and it centres the shifts of the decomposition so that
-they are the exponents of `[m]ᵢ!`.
+The graded divided-power functor $`E_i^m` sends a graded $`R^{\Lambda}(\beta + m\alpha_i)`-module
+$`M` to the graded $`R^{\Lambda}(\beta)`-module $`e(\beta, i^m)M`, shifted by
+$`d_im(1 - \langle h_i, \Lambda - \beta\rangle) + d_im(m-1)/2`. The first summand is $`m` times the
+shift of $`E_i` at $`\beta`; the second, $`d_i \cdot \binom{m}{2}`, is half of the extra shift
+$`d_im(m-1)` of the $`m`-fold composite below, and it centres the shifts of the decomposition so
+that they are the exponents of $`[m]_i!`.
 
-The shift of the `m`-fold composite of `Eᵢ`, applied at `β + (m - 1)αᵢ`, …, `β`, is
-`∑ₜ dᵢ(1 - ⟨hᵢ, Λ - β⟩ + 2t) = dᵢm(1 - ⟨hᵢ, Λ - β⟩) + dᵢm(m-1)`. With this shift, graded restriction
-along `mαᵢ` decomposes into `[m]ᵢ!` shifted copies of `Eᵢ^(m)M`:
+The shift of the $`m`-fold composite of $`E_i`, applied at $`\beta + (m - 1)\alpha_i`, …, $`\beta`,
+is
+$`\sum_t d_i(1 - \langle h_i, \Lambda - \beta\rangle + 2t) = d_im(1 - \langle h_i, \Lambda - \beta\rangle) + d_im(m-1)`.
+With this shift, graded restriction along $`m\alpha_i` decomposes into $`[m]_i!` shifted copies of
+$`E_i^mM`:
 
-`(e(β, mαᵢ)M)⟨dᵢm(1 - ⟨hᵢ, Λ - β⟩) + dᵢm(m-1)⟩ ≅ ⊕ₐ (Eᵢ^(m)M)⟨dᵢ(2|a| - m(m-1)/2)⟩`,
+$`(e(\beta, m\alpha_i)M)\langle d_im(1 - \langle h_i, \Lambda - \beta\rangle) + d_im(m-1)\rangle \cong \bigoplus_a (E_i^mM)\langle d_i(2|a| - m(m-1)/2)\rangle`,
 
-the sum over the Artin exponents `a`. The shifts `dᵢ(2|a| - m(m-1)/2)` are the exponents of the
-quantum factorial `[m]ᵢ!` in `q` after substituting `qᵢ = q^(dᵢ)`. Once the `m`-fold composite
-`Eᵢ^m` is identified
-with graded restriction along `mαᵢ` (done in
-`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Composite`), this gives
-`Eᵢ^m ≅ Eᵢ^(m)^(⊕[m]ᵢ!)` on modules. The isomorphism is given by fixed elements of `R(mαᵢ)` on
-the last `m` strands, the same for every module, so it commutes with all module maps. It is
-obtained from the homogeneous splitting of `e(iᵐ)` into divided powers
-(`TauCeti.KLR.QuiverHeckeAlgebra.exists_mul_eq_ite_and_sum_mul_eq_e_and_mem_gradedPiece`).
+the sum over the Artin exponents $`a`. The shifts $`d_i(2|a| - m(m-1)/2)` are the exponents of the
+quantum factorial $`[m]_i!` in $`q` after substituting $`q_i = q^{d_i}`. Once the $`m`-fold
+composite $`E_i^m` is identified with graded restriction along $`m\alpha_i` (done in
+{module -checked}`TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.Composite`), this gives
+$`E_i^m \cong E_i^{m^{\oplus[m]_i!}}` on modules. The isomorphism is given by fixed elements of
+$`R(m\alpha_i)` on the last $`m` strands, the same for every module, so it commutes with all module
+maps. It is obtained from the homogeneous splitting of $`e(i^m)` into divided powers
+({name}`TauCeti.KLR.QuiverHeckeAlgebra.exists_mul_eq_ite_and_sum_mul_eq_e_and_mem_gradedPiece`).
 
 Everything holds over every commutative coefficient ring and for all parameters; the grading of
 the cyclotomic quotient is used throughout, and it is a grading of the algebra when the parameters
-are homogeneous. Identifying the `m`-fold composite of the functors `Eᵢ` with graded restriction
-along `mαᵢ` is not done here.
+are homogeneous. Identifying the $`m`-fold composite of the functors $`E_i` with graded restriction
+along $`m\alpha_i` is not done here.
 
 ## Main definitions
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.dividedPowerConcatIdempotent`: the idempotent
-  `e(β, i^(m))`.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.dividedPowerInitialBlockMap`: the action of
-  `R^Λ(β)` on modules cut out by `e(β, i^(m))`.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerRestriction`: the graded functor
-  `Eᵢ^(m)`.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.dividedPowerRestriction`: its ungraded counterpart.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerRestrictionLinearEquiv`: before the
-  normalizing shift, `Eᵢ^(m)M` is the corner of `M` at the divided-power projection of
-  `R^Λ(β + mαᵢ)`, restricted along the induction map.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerRestrictionCompToModuleCatIso`:
-  forgetting gradings, `Eᵢ^(m)` is the ungraded functor.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.dividedPowerConcatIdempotent`: the idempotent
+  $`e(\beta, i^m)`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.dividedPowerInitialBlockMap`: the action of
+  $`R^{\Lambda}(\beta)` on modules cut out by $`e(\beta, i^m)`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerRestriction`: the graded
+  functor $`E_i^m`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.dividedPowerRestriction`: its ungraded
+  counterpart.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerRestrictionLinearEquiv`:
+  before the normalizing shift, $`E_i^mM` is the corner of $`M` at the divided-power projection of
+  $`R^{\Lambda}(\beta + m\alpha_i)`, restricted along the induction map.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerRestrictionCompToModuleCatIso`:
+  forgetting gradings, $`E_i^m` is the ungraded functor.
 
 ## Main results
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerRestriction_map_exact`: `Eᵢ^(m)` is
-  exact, over every commutative coefficient ring.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerRestriction_map_exact`:
+  $`E_i^m` is exact, over every commutative coefficient ring.
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_iso_directSumObj_gradedDividedPowerRestriction`:
-  graded restriction along `mαᵢ`, with the shift of `Eᵢ^m`, is `⊕ₐ (Eᵢ^(m)M)⟨dᵢ(2|a| - m(m-1)/2)⟩`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_iso_directSumObj_gradedDividedPowerRestriction`:
+  graded restriction along $`m\alpha_i`, with the shift of $`E_i^m`, is
+  $`\bigoplus_a (E_i^mM)\langle d_i(2|a| - m(m-1)/2)\rangle`.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §6, for the divided-power functors and their shifts.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  §2.2, for the divided-power idempotents and the decomposition `P(iᵐ) ≅ P(i^(m))^(⊕[m]!)`.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  §2.2, for the divided-power idempotents and the decomposition $`P(i^m) \cong P(i^m)^{\oplus[m]!}`.
 -/
 
 public section
@@ -97,9 +106,9 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
 
 /-! ### The divided-power block idempotent -/
 
-/-- The divided-power block idempotent `e(β, i^(m)) = ι(e(β) ⊗ e(i^(m)))`: the content projection
-`e(β)` on the first strands times the divided-power idempotent on the last
-`(Finsupp.single i m).degree = m` strands. -/
+/-- The divided-power block idempotent $`e(\beta, i^m) = \iota(e(\beta) \otimes e(i^m))`: the
+content projection $`e(\beta)` on the first strands times the divided-power idempotent on the last
+{lean}`(Finsupp.single i m).degree = m` strands. -/
 def dividedPowerConcatIdempotent :
     CyclotomicQuiverHeckeAlgebra P (β.degree + (Finsupp.single i m).degree) Λ :=
   initialBlockMap P Λ β.degree (β.degree + (Finsupp.single i m).degree) (by omega)
@@ -107,14 +116,14 @@ def dividedPowerConcatIdempotent :
     finalBlockMap P Λ β.degree (Finsupp.single i m).degree
       (dividedPowerIdempotent P (Finsupp.single i m).degree i)
 
-/-- `e(β, i^(m))` is the concatenation of `e(β)` and `e(i^(m))`. -/
+/-- $`e(\beta, i^m)` is the concatenation of $`e(\beta)` and $`e(i^m)`. -/
 theorem dividedPowerConcatIdempotent_eq_concat :
     dividedPowerConcatIdempotent P Λ β i m =
       concat P Λ β.degree (Finsupp.single i m).degree (mkAlgHom (contentIdempotent β) ⊗ₜ[k]
         dividedPowerIdempotent P (Finsupp.single i m).degree i) :=
   (concat_tmul _ _ _ _).symm
 
-/-- `e(β, i^(m))` is idempotent. -/
+/-- $`e(\beta, i^m)` is idempotent. -/
 theorem isIdempotentElem_dividedPowerConcatIdempotent :
     IsIdempotentElem (dividedPowerConcatIdempotent P Λ β i m) :=
   ((isIdempotentElem_mkAlgHom_contentIdempotent β).map
@@ -122,7 +131,7 @@ theorem isIdempotentElem_dividedPowerConcatIdempotent :
     (commute_initialBlockMap_finalBlockMap P Λ _ _ _ _)
     ((isIdempotentElem_dividedPowerIdempotent P _ i).map (finalBlockMap P Λ _ _))
 
-/-- `e(β, i^(m))` has degree zero, for all parameters. -/
+/-- $`e(\beta, i^m)` has degree zero, for all parameters. -/
 theorem dividedPowerConcatIdempotent_mem_gradedPiece :
     dividedPowerConcatIdempotent P Λ β i m ∈
       gradedPiece P (β.degree + (Finsupp.single i m).degree) Λ 0 := by
@@ -130,8 +139,8 @@ theorem dividedPowerConcatIdempotent_mem_gradedPiece :
   exact concat_tmul_mem_gradedPiece (mkAlgHom_contentIdempotent_mem_gradedPiece P Λ β)
     (dividedPowerIdempotent_mem_gradedPiece P _ i)
 
-/-- Placing `R^Λ(β)` on the first strands, cut by `e(i^(m))` on the last ones: the unital action
-of `R^Λ(β)` on modules cut out by `e(β, i^(m))`. -/
+/-- Placing $`R^{\Lambda}(\beta)` on the first strands, cut by $`e(i^m)` on the last ones: the
+unital action of $`R^{\Lambda}(\beta)` on modules cut out by $`e(\beta, i^m)`. -/
 def dividedPowerInitialBlockMap :
     (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := β.degree) (Λ := Λ) β).Corner →ₐ[k]
       (isIdempotentElem_dividedPowerConcatIdempotent P Λ β i m).Corner :=
@@ -140,7 +149,7 @@ def dividedPowerInitialBlockMap :
     (initialBlockMap P Λ β.degree _ (by omega))
     (fun x => commute_initialBlockMap_finalBlockMap P Λ _ _ x _)
 
-/-- The divided-power block map sends `x` to the concatenation `ι(x ⊗ e(i^(m)))`. -/
+/-- The divided-power block map sends {lean}`x` to the concatenation $`\iota(x \otimes e(i^m))`. -/
 @[simp]
 theorem val_dividedPowerInitialBlockMap_apply
     (x : (isIdempotentElem_mkAlgHom_contentIdempotent
@@ -215,7 +224,8 @@ theorem contentDividedPowerConcatIdempotent_mem_contentGradedPiece :
   compressAlgHom_mkAlgHom_contentIdempotent_mem_contentGradedPiece P Λ _
     (dividedPowerConcatIdempotent_mem_gradedPiece P Λ β i m)
 
-/-- The initial-block action with target the divided-power corner of `R^Λ(β + mαᵢ)`. -/
+/-- The initial-block action with target the divided-power corner of
+$`R^{\Lambda}(\beta + m\alpha_i)`. -/
 def contentDividedPowerInductionMap :
     (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := β.degree) (Λ := Λ) β).Corner →ₐ[k]
       (isIdempotentElem_contentDividedPowerConcatIdempotent P Λ β i m).Corner :=
@@ -254,12 +264,13 @@ theorem contentDividedPowerInductionMap_mem_grading {d : ℤ}
     (compressAlgHom_dividedPowerConcatIdempotent P Λ β i m)
     (dividedPowerInitialBlockMap_mem_grading P Λ β i m hx)
 
-/-! ### The graded functor `Eᵢ^(m)` -/
+/-! ### The graded functor $`E_i^m` -/
 
-/-- **The graded divided-power functor `Eᵢ^(m)`**, from graded `R^Λ(β + mαᵢ)`-modules to graded
-`R^Λ(β)`-modules: the piece `e(β, i^(m))M` with the action of `R^Λ(β)` on the first strands,
-shifted by `dᵢm(1 - ⟨hᵢ, Λ - β⟩) + dᵢm(m-1)/2`. This is the normalization of Kang–Kashiwara §6
-in which `Eᵢ^m ≅ Eᵢ^(m)^(⊕[m]ᵢ!)`. -/
+/-- *The graded divided-power functor $`E_i^m`*, from graded
+$`R^{\Lambda}(\beta + m\alpha_i)`-modules to graded $`R^{\Lambda}(\beta)`-modules: the piece
+$`e(\beta, i^m)M` with the action of $`R^{\Lambda}(\beta)` on the first strands, shifted by
+$`d_im(1 - \langle h_i, \Lambda - \beta\rangle) + d_im(m-1)/2`. This is the normalization of
+Kang–Kashiwara §6 in which $`E_i^m \cong E_i^{m^{\oplus[m]_i!}}`. -/
 def gradedDividedPowerRestriction :
     GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + (Finsupp.single i m).degree)
       (β + Finsupp.single i m)) ⥤ GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree) β) :=
@@ -288,19 +299,19 @@ instance [Module.Finite k M] :
   exact inferInstanceAs (Module.Finite k
     ↥(dividedPowerConcatIdempotent P Λ β i m • (⊤ : Submodule k N)))
 
-/-- The additive inclusion of `Eᵢ^(m)M` into `M`. -/
+/-- The additive inclusion of $`E_i^mM` into {lean}`M`. -/
 def gradedDividedPowerRestrictionInclusion : (gradedDividedPowerRestriction P Λ β i m).obj M →+ M
     where
   toFun x := x.val
   map_zero' := rfl
   map_add' _ _ := rfl
 
-/-- The inclusion of `Eᵢ^(m)M` is injective. -/
+/-- The inclusion of $`E_i^mM` is injective. -/
 theorem gradedDividedPowerRestrictionInclusion_injective :
     Function.Injective (gradedDividedPowerRestrictionInclusion P Λ β i m M) :=
   Subtype.val_injective
 
-/-- Elements of `Eᵢ^(m)M` are determined by their inclusion. -/
+/-- Elements of $`E_i^mM` are determined by their inclusion. -/
 @[ext]
 theorem gradedDividedPowerRestriction_ext {x y : (gradedDividedPowerRestriction P Λ β i m).obj M}
     (h : gradedDividedPowerRestrictionInclusion P Λ β i m M x =
@@ -319,8 +330,8 @@ private abbrev dividedPowerCornerRestrictScalarsIso :=
     (fun _ _ ha ↦ compressAlgHom_mkAlgHom_contentIdempotent_mem_contentGradedPiece P Λ _ ha)
     (compressAlgHom_dividedPowerConcatIdempotent P Λ β i m)
 
-/-- Before normalization, `Eᵢ^(m)M` is the corner of `M` at the divided-power projection of the
-fixed-content algebra, restricted along the induction map. Both sides have the same vectors. -/
+/-- Before normalization, $`E_i^mM` is the corner of {lean}`M` at the divided-power projection of
+the fixed-content algebra, restricted along the induction map. Both sides have the same vectors. -/
 def gradedDividedPowerRestrictionLinearEquiv :
     (restrictScalars (contentDividedPowerInductionMap P Λ β i m)
       (fun _ _ hx ↦ contentDividedPowerInductionMap_mem_grading P Λ β i m hx)).obj
@@ -355,7 +366,7 @@ theorem coe_gradedDividedPowerRestrictionLinearEquiv_symm_apply
     IsIdempotentElem.gradedCornerRestrictScalarsIso_hom_app_hom]
   exact IsIdempotentElem.coe_gradedCornerRestrictScalarsLinearEquiv_apply _ _ _ _ _ _ M y
 
-/-- The inclusion of a vector of `Eᵢ^(m)M` is fixed by `e(β, i^(m))`. -/
+/-- The inclusion of a vector of $`E_i^mM` is fixed by $`e(\beta, i^m)`. -/
 @[simp]
 theorem dividedPowerConcatIdempotent_smul_gradedDividedPowerRestrictionInclusion
     (y : (gradedDividedPowerRestriction P Λ β i m).obj M) :
@@ -369,7 +380,7 @@ theorem dividedPowerConcatIdempotent_smul_gradedDividedPowerRestrictionInclusion
   (isIdempotentElem_dividedPowerConcatIdempotent P Λ β i m).smul_eq_self_of_mem_smul_top
     y.property
 
-/-- Construct an element of `Eᵢ^(m)M` from a vector of `M` fixed by `e(β, i^(m))`. -/
+/-- Construct an element of $`E_i^mM` from a vector of {lean}`M` fixed by $`e(\beta, i^m)`. -/
 def gradedDividedPowerRestrictionMk (x : M)
     (hx : (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree + (Finsupp.single i m).degree) (Λ := Λ)
@@ -380,14 +391,14 @@ def gradedDividedPowerRestrictionMk (x : M)
   ⟨x, (isIdempotentElem_dividedPowerConcatIdempotent P Λ β i m).mem_smul_top_iff_smul_eq_self.2
     hx⟩
 
-/-- Including a constructed element of `Eᵢ^(m)M` recovers the original vector. -/
+/-- Including a constructed element of $`E_i^mM` recovers the original vector. -/
 @[simp]
 theorem gradedDividedPowerRestrictionInclusion_gradedDividedPowerRestrictionMk (x : M) (hx) :
     gradedDividedPowerRestrictionInclusion P Λ β i m M
       (gradedDividedPowerRestrictionMk P Λ β i m M x hx) = x :=
   (rfl)
 
-/-- The vectors of `M` fixed by `e(β, i^(m))` are exactly those in `Eᵢ^(m)M`. -/
+/-- The vectors of {lean}`M` fixed by $`e(\beta, i^m)` are exactly those in $`E_i^mM`. -/
 @[simp]
 theorem exists_gradedDividedPowerRestrictionInclusion_eq_iff (x : M) :
     (∃ y, gradedDividedPowerRestrictionInclusion P Λ β i m M y = x) ↔
@@ -401,7 +412,8 @@ theorem exists_gradedDividedPowerRestrictionInclusion_eq_iff (x : M) :
     fun hx ↦ ⟨gradedDividedPowerRestrictionMk P Λ β i m M x hx,
       gradedDividedPowerRestrictionInclusion_gradedDividedPowerRestrictionMk P Λ β i m M x hx⟩⟩
 
-/-- The degree-`p` piece of `Eᵢ^(m)M` is the divided-power piece of `M` in the shifted degree. -/
+/-- The degree-{lean}`p` piece of $`E_i^mM` is the divided-power piece of {lean}`M` in the shifted
+degree. -/
 @[simp]
 theorem mem_gradedDividedPowerRestriction_obj_piece_iff {p : ℤ}
     (x : (gradedDividedPowerRestriction P Λ β i m).obj M) :
@@ -413,8 +425,8 @@ theorem mem_gradedDividedPowerRestriction_obj_piece_iff {p : ℤ}
       (isIdempotentElem_dividedPowerConcatIdempotent P Λ β i m)
       (dividedPowerConcatIdempotent_mem_gradedPiece P Λ β i m) _)
 
-/-- `R^Λ(β)` acts on `Eᵢ^(m)M` through the divided-power block map and the total-content
-compression. -/
+/-- $`R^{\Lambda}(\beta)` acts on $`E_i^mM` through the divided-power block map and the
+total-content compression. -/
 @[simp]
 theorem gradedDividedPowerRestrictionInclusion_smul
     (a : (isIdempotentElem_mkAlgHom_contentIdempotent
@@ -429,7 +441,7 @@ theorem gradedDividedPowerRestrictionInclusion_smul
           gradedDividedPowerRestrictionInclusion P Λ β i m M x :=
   (rfl)
 
-/-- `Eᵢ^(m)` acts on a morphism by restricting the same underlying map. -/
+/-- $`E_i^m` acts on a morphism by restricting the same underlying map. -/
 @[simp]
 theorem gradedDividedPowerRestrictionInclusion_map {N : GradedModuleCat.{v}
       (contentGradedPiece P Λ (n := β.degree + (Finsupp.single i m).degree)
@@ -440,12 +452,12 @@ theorem gradedDividedPowerRestrictionInclusion_map {N : GradedModuleCat.{v}
       f.hom (gradedDividedPowerRestrictionInclusion P Λ β i m M x) :=
   (rfl)
 
-/-! ### Exactness of `Eᵢ^(m)` -/
+/-! ### Exactness of $`E_i^m` -/
 
-/-- The ungraded divided-power functor, from `R^Λ(β + mαᵢ)`-modules to `R^Λ(β)`-modules: the
-piece `e(β, i^(m))M` with the action of `R^Λ(β)` on the first strands. Forgetting gradings,
-`gradedDividedPowerRestriction` is this functor; see
-`gradedDividedPowerRestrictionCompToModuleCatIso`. -/
+/-- The ungraded divided-power functor, from $`R^{\Lambda}(\beta + m\alpha_i)`-modules to
+$`R^{\Lambda}(\beta)`-modules: the piece $`e(\beta, i^m)M` with the action of $`R^{\Lambda}(\beta)`
+on the first strands. Forgetting gradings, {name}`gradedDividedPowerRestriction` is this functor;
+see {forward}`gradedDividedPowerRestrictionCompToModuleCatIso`. -/
 def dividedPowerRestriction :
     ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree + (Finsupp.single i m).degree) (Λ := Λ)
@@ -463,7 +475,7 @@ section Ungraded
 variable (N : ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
   (P := P) (n := β.degree + (Finsupp.single i m).degree) (Λ := Λ) (β + Finsupp.single i m)).Corner)
 
-/-- The additive inclusion of the ungraded divided-power piece `e(β, i^(m))N` into `N`. -/
+/-- The additive inclusion of the ungraded divided-power piece $`e(\beta, i^m)N` into {lean}`N`. -/
 def dividedPowerRestrictionInclusion : (dividedPowerRestriction P Λ β i m).obj N →+ N where
   toFun x := x.val
   map_zero' := rfl
@@ -481,7 +493,7 @@ theorem dividedPowerRestriction_ext {x y : (dividedPowerRestriction P Λ β i m)
       dividedPowerRestrictionInclusion P Λ β i m N y) : x = y :=
   dividedPowerRestrictionInclusion_injective P Λ β i m N h
 
-/-- The inclusion of a vector of the ungraded divided-power piece is fixed by `e(β, i^(m))`. -/
+/-- The inclusion of a vector of the ungraded divided-power piece is fixed by $`e(\beta, i^m)`. -/
 @[simp]
 theorem dividedPowerConcatIdempotent_smul_dividedPowerRestrictionInclusion
     (y : (dividedPowerRestriction P Λ β i m).obj N) :
@@ -495,8 +507,8 @@ theorem dividedPowerConcatIdempotent_smul_dividedPowerRestrictionInclusion
   (isIdempotentElem_dividedPowerConcatIdempotent P Λ β i m).smul_eq_self_of_mem_smul_top
     y.property
 
-/-- Construct an element of the ungraded divided-power piece from a vector of `N` fixed by
-`e(β, i^(m))`. -/
+/-- Construct an element of the ungraded divided-power piece from a vector of {lean}`N` fixed by
+$`e(\beta, i^m)`. -/
 def dividedPowerRestrictionMk (x : N)
     (hx : (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree + (Finsupp.single i m).degree) (Λ := Λ)
@@ -515,8 +527,8 @@ theorem dividedPowerRestrictionInclusion_dividedPowerRestrictionMk (x : N) (hx) 
       x :=
   (rfl)
 
-/-- The vectors of `N` fixed by `e(β, i^(m))` are exactly those in the ungraded divided-power
-piece. -/
+/-- The vectors of {lean}`N` fixed by $`e(\beta, i^m)` are exactly those in the ungraded
+divided-power piece. -/
 @[simp]
 theorem exists_dividedPowerRestrictionInclusion_eq_iff (x : N) :
     (∃ y, dividedPowerRestrictionInclusion P Λ β i m N y = x) ↔
@@ -530,8 +542,8 @@ theorem exists_dividedPowerRestrictionInclusion_eq_iff (x : N) :
     fun hx ↦ ⟨dividedPowerRestrictionMk P Λ β i m N x hx,
       dividedPowerRestrictionInclusion_dividedPowerRestrictionMk P Λ β i m N x hx⟩⟩
 
-/-- `R^Λ(β)` acts on the ungraded divided-power piece through the divided-power block map and
-the total-content compression. -/
+/-- $`R^{\Lambda}(\beta)` acts on the ungraded divided-power piece through the divided-power block
+map and the total-content compression. -/
 @[simp]
 theorem dividedPowerRestrictionInclusion_smul
     (a : (isIdempotentElem_mkAlgHom_contentIdempotent
@@ -574,7 +586,7 @@ instance : Limits.PreservesFiniteColimits (dividedPowerRestriction.{v} P Λ β i
   unfold dividedPowerRestriction
   infer_instance
 
-/-- Forgetting the grading, `Eᵢ^(m)M` is the ungraded divided-power piece of `M`. -/
+/-- Forgetting the grading, $`E_i^mM` is the ungraded divided-power piece of {lean}`M`. -/
 def gradedDividedPowerRestrictionObjLinearEquiv :
     (gradedDividedPowerRestriction P Λ β i m).obj M ≃ₗ[(isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree) (Λ := Λ) β).Corner]
@@ -607,7 +619,7 @@ theorem gradedDividedPowerRestrictionInclusion_gradedDividedPowerRestrictionObjL
       dividedPowerRestrictionInclusion P Λ β i m (toModuleCat.obj M) y :=
   (rfl)
 
-/-- `Eᵢ^(m)` followed by forgetting the grading is the ungraded divided-power functor. -/
+/-- $`E_i^m` followed by forgetting the grading is the ungraded divided-power functor. -/
 def gradedDividedPowerRestrictionCompToModuleCatIso :
     gradedDividedPowerRestriction P Λ β i m ⋙ toModuleCat.{v} ≅
       toModuleCat.{v} ⋙ dividedPowerRestriction P Λ β i m :=
@@ -620,7 +632,7 @@ def gradedDividedPowerRestrictionCompToModuleCatIso :
           (dividedPowerRestrictionInclusion_map P Λ β i m _ (toModuleCat.map f)
             (gradedDividedPowerRestrictionObjLinearEquiv P Λ β i m X x)).symm)
 
-/-- The components of the comparison are `gradedDividedPowerRestrictionObjLinearEquiv`. -/
+/-- The components of the comparison are {name}`gradedDividedPowerRestrictionObjLinearEquiv`. -/
 @[simp]
 theorem gradedDividedPowerRestrictionCompToModuleCatIso_hom_app :
     (gradedDividedPowerRestrictionCompToModuleCatIso P Λ β i m).hom.app M =
@@ -638,32 +650,33 @@ instance : (gradedDividedPowerRestriction.{v} P Λ β i m).Additive := by
   unfold gradedDividedPowerRestriction
   infer_instance
 
-/-- `Eᵢ^(m)` preserves exact sequences over every commutative coefficient ring. -/
+/-- $`E_i^m` preserves exact sequences over every commutative coefficient ring. -/
 theorem gradedDividedPowerRestriction_map_exact {S : ShortComplex (GradedModuleCat.{v}
     (contentGradedPiece P Λ (n := β.degree + (Finsupp.single i m).degree)
       (β + Finsupp.single i m)))} (hS : S.Exact) :
     (S.map (gradedDividedPowerRestriction P Λ β i m)).Exact :=
   map_exact_of_compToModuleCatIso (gradedDividedPowerRestrictionCompToModuleCatIso P Λ β i m) hS
 
-/-- `Eᵢ^(m)` is left exact. -/
+/-- $`E_i^m` is left exact. -/
 instance : Limits.PreservesFiniteLimits (gradedDividedPowerRestriction.{v} P Λ β i m) :=
   (preservesFiniteLimitsAndColimits_of_compToModuleCatIso
     (gradedDividedPowerRestrictionCompToModuleCatIso P Λ β i m)).1
 
-/-- `Eᵢ^(m)` is right exact. -/
+/-- $`E_i^m` is right exact. -/
 instance : Limits.PreservesFiniteColimits (gradedDividedPowerRestriction.{v} P Λ β i m) :=
   (preservesFiniteLimitsAndColimits_of_compToModuleCatIso
     (gradedDividedPowerRestrictionCompToModuleCatIso P Λ β i m)).2
 
-/-! ### Splitting `e(β, mαᵢ)` into divided powers -/
+/-! ### Splitting $`e(\beta, m\alpha_i)` into divided powers -/
 
-/-- **A homogeneous splitting of `e(β, mαᵢ)` into copies of `e(β, i^(m))`.** There are elements
-`gₐ`, `tₐ` of `R(mαᵢ)`, indexed by the Artin exponents `a`, whose concatenations
-`g'ₐ = ι(e(β) ⊗ gₐ)` and `t'ₐ = ι(e(β) ⊗ tₐ)` in the cyclotomic quotient satisfy
-`g'ₐ e(β, i^(m)) = g'ₐ`, `t'ₐ e(β, mαᵢ) = t'ₐ`, `t'ₐ g'_b = δ_(ab) e(β, i^(m))` and
-`∑ₐ g'ₐ t'ₐ = e(β, mαᵢ)`. Each `t'ₐ` intertwines the two actions of `R^Λ(β)` on the first strands,
-cut by `e(mαᵢ)` and by `e(i^(m))` on the last ones. The element `g'ₐ` is homogeneous of degree
-`dᵢ(2|a| - m(m-1))` and `t'ₐ` of the opposite degree. All of this holds for all parameters. -/
+/-- *A homogeneous splitting of $`e(\beta, m\alpha_i)` into copies of $`e(\beta, i^m)`.* There are
+elements $`g_a`, $`t_a` of $`R(m\alpha_i)`, indexed by the Artin exponents $`a`, whose
+concatenations $`g'_a = \iota(e(\beta) \otimes g_a)` and $`t'_a = \iota(e(\beta) \otimes t_a)` in
+the cyclotomic quotient satisfy $`g'_a e(\beta, i^m) = g'_a`, $`t'_a e(\beta, m\alpha_i) = t'_a`,
+$`t'_a g'_b = \delta_{ab} e(\beta, i^m)` and $`\sum_a g'_a t'_a = e(\beta, m\alpha_i)`. Each $`t'_a`
+intertwines the two actions of $`R^{\Lambda}(\beta)` on the first strands, cut by $`e(m\alpha_i)`
+and by $`e(i^m)` on the last ones. The element $`g'_a` is homogeneous of degree
+$`d_i(2|a| - m(m-1))` and $`t'_a` of the opposite degree. All of this holds for all parameters. -/
 theorem exists_concat_mul_eq_ite_and_sum_mul_eq_concatIdempotent :
     ∃ g t : ArtinExponent (Finsupp.single i m).degree →
         QuiverHeckeAlgebra P (Finsupp.single i m).degree,
@@ -731,7 +744,7 @@ theorem exists_concat_mul_eq_ite_and_sum_mul_eq_concatIdempotent :
   · simpa only [zero_add] using concat_tmul_mem_gradedPiece
       (mkAlgHom_contentIdempotent_mem_gradedPiece (n := β.degree) P Λ β) (hTdeg a)
 
-/-! ### Graded restriction along `mαᵢ` splits into `[m]ᵢ!` copies of `Eᵢ^(m)` -/
+/-! ### Graded restriction along $`m\alpha_i` splits into $`[m]_i!` copies of $`E_i^m` -/
 
 section Splitting
 
@@ -747,9 +760,10 @@ variable {β i m} {ι : Type*} [Fintype ι] [DecidableEq ι]
     (Finsupp.single i m) x).val = (dividedPowerInitialBlockMap P Λ β i m x).val * t a)
 
 include hg ht htg hgt in
-/-- The additive decomposition `e(β, mαᵢ)M ≅ (e(β, i^(m))M)^ι`, `x ↦ (tₐ x)ₐ` with inverse
-`(yₐ)ₐ ↦ ∑ₐ gₐ yₐ`: this is `TauCeti.smulTopPiLinearEquiv` transported along
-`gradedRestrictionObjAddEquivSmulTop`. -/
+/-- The additive decomposition $`e(\beta, m\alpha_i)M \cong (e(\beta, i^m)M)^{\iota}`,
+$`x \mapsto (t_a x)_a` with inverse $`(y_a)_a \mapsto \sum_a g_a y_a`: this is
+{name}`TauCeti.smulTopPiLinearEquiv` transported along {name}`gradedRestrictionObjAddEquivSmulTop`.
+-/
 private def restrictionAddEquivPi :
     (gradedRestriction P Λ β (Finsupp.single i m)).obj M ≃+
       (ι → (gradedDividedPowerRestriction P Λ β i m).obj M) :=
@@ -785,8 +799,8 @@ private theorem gradedRestrictionInclusion_restrictionAddEquivPi_symm_apply
       (isIdempotentElem_dividedPowerConcatIdempotent P Λ β i m) y)
 
 include hcomm in
-/-- `restrictionAddEquivPi` is linear over `R^Λ(β)`, because each `tₐ` intertwines the two
-actions. -/
+/-- {name}`restrictionAddEquivPi` is linear over $`R^{\Lambda}(\beta)`, because each $`t_a`
+intertwines the two actions. -/
 private def restrictionLinearEquivPi :
     (gradedRestriction P Λ β (Finsupp.single i m)).obj M ≃ₗ[
       (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := β.degree) (Λ := Λ) β).Corner]
@@ -799,15 +813,18 @@ private def restrictionLinearEquivPi :
 
 end Splitting
 
-/-- **Graded restriction along `mαᵢ` splits into `[m]ᵢ!` copies of `Eᵢ^(m)`.** For every graded
-`R^Λ(β + mαᵢ)`-module `M`, graded restriction `e(β, mαᵢ)M` along `mαᵢ`, shifted by
-`dᵢm(1 - ⟨hᵢ, Λ - β⟩) + dᵢm(m-1)` (the total shift `∑ₜ dᵢ(1 - ⟨hᵢ, Λ - β⟩ + 2t)` of the
-`m`-fold composite of `Eᵢ`), is isomorphic as a graded `R^Λ(β)`-module to the direct sum over the
-Artin exponents `a` of `Eᵢ^(m)M⟨dᵢ(2|a| - m(m-1)/2)⟩`. The shifts are the exponents of `[m]ᵢ!`.
-The isomorphism and its inverse are given by fixed elements `tₐ`, `gₐ` of `R(mαᵢ)` acting on the
-last strands, the same for every `M`, so they commute with all module maps. This gives
-`Eᵢ^m ≅ Eᵢ^(m)^(⊕[m]ᵢ!)` once `Eᵢ^m` is identified with graded restriction along `mαᵢ`
-(`nonempty_iso_directSumObj_gradedColorRestrictionPow`). -/
+/-- *Graded restriction along $`m\alpha_i` splits into $`[m]_i!` copies of $`E_i^m`.* For every
+graded $`R^{\Lambda}(\beta + m\alpha_i)`-module $`M`, graded restriction $`e(\beta, m\alpha_i)M`
+along $`m\alpha_i`, shifted by $`d_im(1 - \langle h_i, \Lambda - \beta\rangle) + d_im(m-1)` (the
+total shift $`\sum_t d_i(1 - \langle h_i, \Lambda - \beta\rangle + 2t)` of the {lean}`m`-fold
+composite of $`E_i`), is isomorphic as a graded $`R^{\Lambda}(\beta)`-module to the direct sum over
+the Artin exponents $`a` of $`E_i^mM\langle d_i(2|a| - m(m-1)/2)\rangle`. The shifts are the
+exponents of $`[m]_i!`. The isomorphism and its inverse are given by fixed elements $`t_a`, $`g_a`
+of $`R(m\alpha_i)` acting on the last strands, the same for every $`M`, so they commute with all
+module maps. This gives $`E_i^m \cong E_i^{m^{\oplus[m]_i!}}` once $`E_i^m` is identified with
+graded restriction along $`m\alpha_i`
+({name (scope := "TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Composite")}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.nonempty_iso_directSumObj_gradedColorRestrictionPow`).
+-/
 theorem exists_iso_directSumObj_gradedDividedPowerRestriction :
     ∃ g t : ArtinExponent (Finsupp.single i m).degree →
         QuiverHeckeAlgebra P (Finsupp.single i m).degree,
@@ -864,8 +881,8 @@ theorem exists_iso_directSumObj_gradedDividedPowerRestriction :
 
 section IdempotentComparison
 
-/-- For the divided-power idempotent `e(i^(m))`, `ι(e(β) ⊗ e(i^(m)))` is the divided-power
-block projection `e(β, i^(m))` of divided-power induction. -/
+/-- For the divided-power idempotent $`e(i^m)`, $`\iota(e(\beta) \otimes e(i^m))` is the
+divided-power block projection $`e(\beta, i^m)` of divided-power induction. -/
 theorem blockConcat_dividedPowerIdempotent (i : I) (m : ℕ) :
     blockConcat P Λ β (Finsupp.single i m)
         (dividedPowerIdempotent P (Finsupp.single i m).degree i) =
@@ -873,7 +890,7 @@ theorem blockConcat_dividedPowerIdempotent (i : I) (m : ℕ) :
   rw [blockConcat_apply, ← compressAlgHom_dividedPowerConcatIdempotent,
     dividedPowerConcatIdempotent_eq_concat]
 
-/-- For `E = e(i^(m))` the action is that of cyclotomic divided-power induction. -/
+/-- For $`E = e(i^m)` the action is that of cyclotomic divided-power induction. -/
 theorem val_idempotentInductionMap_dividedPowerIdempotent (i : I) (m : ℕ)
     (x : (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := β.degree) (Λ := Λ) β).Corner) :
     (idempotentInductionMap P Λ β (Finsupp.single i m)

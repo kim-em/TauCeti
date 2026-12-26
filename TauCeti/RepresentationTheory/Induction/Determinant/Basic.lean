@@ -16,41 +16,49 @@ import TauCeti.GroupTheory.Transfer.Basic
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Pi
 import TauCeti.RepresentationTheory.Induction.FiniteDimensional.LeftCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an induced representation
 
-Let `S` be a subgroup of finite index `m` of a group `G` and `ρ` a representation of `S` on a free
-module `V` of rank `r` over a commutative ring `k`. The induced (coinduced) representation
-`Ind_S^G V` is Mathlib's `Representation.coind S.subtype ρ`, on the functions `f : G → V` with
-`f (s * x) = ρ s (f x)`, `G` acting by right translation. Its determinant character is
+Let $`S` be a subgroup of finite index $`m` of a group $`G` and $`\rho` a representation of $`S` on
+a free module $`V` of rank $`r` over a commutative ring $`k`. The induced (coinduced) representation
+$`\operatorname{Ind}_S^G V` is Mathlib's
+{name}`Representation.coind` applied to {name}`Subgroup.subtype` and $`\rho`, on the functions
+$`f : G \to V` with $`f(s \cdot x) = \rho(s, f(x))`, $`G` acting by right translation. Its
+determinant character is
 
-`det (Ind_S^G ρ) (g) = sgn_{G/S}(g) ^ r · det ρ (Ver g)`,
+$`\det(\operatorname{Ind}_S^G \rho)(g) = \operatorname{sgn}_{G/S}(g)^r \cdot \det\rho(\operatorname{Ver}(g))`,
 
-where `sgn_{G/S}(g)` (`Subgroup.quotientSign`) is the sign of the permutation of `G ⧸ S` by left
-multiplication by `g` and `Ver = MonoidHom.transfer` is the transfer `G → S^ab`, applied here to the
-determinant character of `ρ` (`Representation.detChar`). In particular the determinant of
-`Ind_S^G 1` is `sgn_{G/S}`.
+where $`\operatorname{sgn}_{G/S}(g)` ({name}`Subgroup.quotientSign`) is the sign of the permutation
+of $`G / S` by left multiplication by $`g` and $`\operatorname{Ver}` $`=` {name}`MonoidHom.transfer`
+is the transfer $`G \to S^{\mathrm{ab}}`, applied here to the determinant character of $`\rho`
+({name}`Representation.detChar`). In particular the determinant of $`\operatorname{Ind}_S^G 1` is
+$`\operatorname{sgn}_{G/S}`.
 
-The proof uses the right-coset model `TauCeti.Rep.coindSubtypeEquivPi`, which evaluates `f` at the
-chosen representatives `t_q` of the right cosets, relabelled by the left cosets `q = t_q⁻¹ S`
-(`Representation.coindVEquivPi`). In these coordinates `g` acts by permuting the coordinates along
-`q ↦ g⁻¹ • q` and then applying the block-diagonal operator with blocks
-`ρ (t_q g t_{g⁻¹ q}⁻¹)` (`Representation.coindVEquivPi_conj_coind`). The permutation contributes
-the sign to the power `r` (`LinearMap.det_funLeft_perm`), and the product of the block
-determinants is the transfer computed with the left transversal `t_q⁻¹`
-(`MonoidHom.transfer_eq_prod_of_bijective`).
+The proof uses the right-coset model {name}`TauCeti.Rep.coindSubtypeEquivPi`, which evaluates $`f`
+at the chosen representatives $`t_q` of the right cosets, relabelled by the left cosets
+$`q = t_q^{-1} S` ({name}`Representation.coindVEquivPi`). In these coordinates $`g` acts by
+permuting the coordinates along $`q \mapsto g^{-1} \cdot q` and then applying the block-diagonal
+operator with blocks $`\rho(t_q g t_{g^{-1} q}^{-1})`
+({name}`Representation.coindVEquivPi_conj_coind`). The permutation contributes the sign to the power
+$`r` ({name}`LinearMap.det_funLeft_perm`), and the product of the block determinants is the transfer
+computed with the left transversal $`t_q^{-1}` ({name}`MonoidHom.transfer_eq_prod_of_bijective`).
 
 ## Main results
 
-* `Representation.det_coind_apply`: **the determinant of an induced representation**,
-  `det (Ind_S^G ρ)(g) = sgn_{G/S}(g) ^ r · det ρ (Ver g)`, and `Representation.detChar_coind`, the
-  same identity of characters `G →* kˣ`.
-* `Representation.detChar_coind_trivial`: the determinant of `Ind_S^G 1` is `sgn_{G/S}`.
+* {forward}`Representation.det_coind_apply`: *the determinant of an induced representation*,
+  $`\det(\operatorname{Ind}_S^G \rho)(g) = \operatorname{sgn}_{G/S}(g)^r \cdot \det\rho(\operatorname{Ver}(g))`,
+  and {forward}`Representation.detChar_coind`, the same identity of characters (monoid homomorphisms
+  from $`G` to $`k^\times`).
+* {forward}`Representation.detChar_coind_trivial`: the determinant of $`\operatorname{Ind}_S^G 1` is
+  $`\operatorname{sgn}_{G/S}`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §1, Prop. 1.2, p. 508.
 -/
 
@@ -65,9 +73,10 @@ open QuotientGroup TauCeti.Rep
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 variable (S : Subgroup G) (ρ : Representation k S V) [S.FiniteIndex]
 
-/-- **The determinant of an induced representation.** For `S` of finite index in `G` and `ρ` a
-representation of `S` on a finite free module of rank `r`,
-`det (Ind_S^G ρ)(g) = sgn_{G/S}(g) ^ r · det ρ (Ver g)`, where `Ver` is the transfer. -/
+/-- *The determinant of an induced representation.* For {lean}`S` of finite index in {lean}`G` and
+{lean}`ρ` a representation of {lean}`S` on a finite free module of rank $`r`,
+$`\det(\operatorname{Ind}_S^G \rho)(g) = \operatorname{sgn}_{G/S}(g)^r \cdot \det\rho(\operatorname{Ver}(g))`,
+where $`\operatorname{Ver}` is the transfer. -/
 theorem det_coind_apply [Module.Free k V] [Module.Finite k V] (g : G) :
     LinearMap.det (coind S.subtype ρ g) =
       ((S.quotientSign g : ℤ) : k) ^ finrank k V * (MonoidHom.transfer ρ.detChar g : k) := by
@@ -101,8 +110,9 @@ theorem det_coind_apply [Module.Free k V] [Module.Finite k V] (g : G) :
   rw [← LinearMap.det_conj' _ (coindVEquivPi S ρ), coindVEquivPi_conj_coind,
     LinearMap.det_comp, LinearMap.det_pi, hsign, htransfer, mul_comm]
 
-/-- **The determinant character of an induced representation**,
-`det (Ind_S^G ρ) = sgn_{G/S} ^ r · (det ρ ∘ Ver)`, as characters `G →* kˣ`. -/
+/-- *The determinant character of an induced representation*,
+$`\det(\operatorname{Ind}_S^G \rho) = \operatorname{sgn}_{G/S}^r \cdot (\det\rho \circ \operatorname{Ver})`,
+as characters {lean}`G →* kˣ`. -/
 theorem detChar_coind [Module.Free k V] [Module.Finite k V] :
     (coind S.subtype ρ).detChar =
       (Units.map (Int.castRingHom k).toMonoidHom).comp S.quotientSign ^ finrank k V *
@@ -111,7 +121,7 @@ theorem detChar_coind [Module.Free k V] [Module.Finite k V] :
   rw [coe_detChar_apply, det_coind_apply]
   simp
 
-/-- **The determinant of `Ind_S^G 1` is the sign character of `G ⧸ S`.** -/
+/-- *The determinant of $`\operatorname{Ind}_S^G 1` is the sign character of $`G / S`.* -/
 theorem detChar_coind_trivial :
     (coind S.subtype (trivial k S k)).detChar =
       (Units.map (Int.castRingHom k).toMonoidHom).comp S.quotientSign := by

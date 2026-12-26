@@ -12,63 +12,73 @@ public import TauCeti.RepresentationTheory.Rep.OfMulAction
 import TauCeti.GroupTheory.GroupAction.Transitive
 import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
 import TauCeti.RepresentationTheory.OfMulAction.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The permutation representation as an induced representation
 
-For a subgroup `H` of a group `G`, inducing the trivial `H`-representation along `H.subtype`
-gives the permutation representation of `G` on the left cosets `G ⧸ H`. If `H` has finite index,
-its character is the number of fixed cosets, cast into the commutative coefficient ring `k`.
+For a subgroup $`H` of a group $`G`, inducing the trivial $`H`-representation along
+{name}`Subgroup.subtype` of $`H` gives the permutation representation of $`G` on the left cosets
+$`G / H`. If $`H` has finite index, its character is the number of fixed cosets, cast into the
+commutative coefficient ring $`k`.
 
-More generally, for subgroups `D ≤ C ≤ G`, inducing the permutation representation of `C` on
-`C ⧸ (D ⊓ C)` gives the permutation representation of `G` on `G ⧸ D`: a permutation
+More generally, for subgroups $`D \le C \le G`, inducing the permutation representation of $`C` on
+$`C / (D \sqcap C)` gives the permutation representation of $`G` on $`G / D`: a permutation
 representation on cosets can be induced in stages.
 
-The file also records Frobenius reciprocity for permutation representations in `Rep k G`: a
-morphism `k[G ⧸ H] ⟶ Y` is determined by the image of the identity coset, which can be any
-`H`-invariant vector of `Y`.
+The file also records Frobenius reciprocity for permutation representations in {name}`Rep` over $`k`
+and $`G`: a morphism $`k[G / H] \longrightarrow Y` is determined by the image of the identity coset,
+which can be any $`H`-invariant vector of $`Y`.
 
 Feeding the first identification into the projection formula of
-`TauCeti/RepresentationTheory/Induction/Projection.lean` gives the classical description of
-inducing a restricted representation, `Ind_H^G (Res_H^G Y) ≅ k[G ⧸ H] ⊗ Y`.
+{module}`TauCeti.RepresentationTheory.Induction.Projection` gives the classical description of
+inducing a restricted representation,
+$`\operatorname{Ind}_H^G(\operatorname{Res}_H^G Y) \cong k[G / H] \otimes Y`.
 
 ## Main definitions
 
-* `TauCeti.indTrivialEquiv`: the equivalence of representations `Ind_H^G (trivial) ≃ k[G ⧸ H]`.
-* `TauCeti.indTrivialIso`: the same statement in `Rep k G`.
-* `TauCeti.indOfMulActionQuotientEquiv`: for `D ≤ C`, the equivalence of representations
-  `Ind_C^G k[C ⧸ (D ⊓ C)] ≃ k[G ⧸ D]`.
-* `TauCeti.quotientHomEquivInvariants`: morphisms `k[G ⧸ H] ⟶ Y` correspond to the
-  `H`-invariant vectors of `Y`, by evaluation at the identity coset.
-* `TauCeti.indResProjection`: the corollary `Ind_H^G (Res_H^G Y) ≅ k[G ⧸ H] ⊗ Y` of the projection
-  formula `TauCeti.indProjection`.
-* `TauCeti.indTrivialIsoOfIsPretransitive`, `TauCeti.indResIsoOfIsPretransitive`: for a point `x`
-  of a transitive `G`-set `X`, `Ind_{Stab x}^G (trivial) ≅ k[X]` and
-  `Ind_{Stab x}^G (Res_{Stab x}^G Y) ≅ k[X] ⊗ Y`.
+* {forward}`TauCeti.indTrivialEquiv`: the equivalence of representations
+  $`\operatorname{Ind}_H^G(\mathrm{trivial}) \simeq k[G / H]`.
+* {forward}`TauCeti.indTrivialIso`: the same statement in {name}`Rep` over $`k` and $`G`.
+* {forward}`TauCeti.indOfMulActionQuotientEquiv`: for $`D \le C`, the equivalence of representations
+  $`\operatorname{Ind}_C^G k[C / (D \sqcap C)] \simeq k[G / D]`.
+* {forward}`TauCeti.quotientHomEquivInvariants`: morphisms $`k[G / H] \longrightarrow Y` correspond
+  to the $`H`-invariant vectors of $`Y`, by evaluation at the identity coset.
+* {forward}`TauCeti.indResProjection`: the corollary
+  $`\operatorname{Ind}_H^G(\operatorname{Res}_H^G Y) \cong k[G / H] \otimes Y` of the projection
+  formula {name}`TauCeti.indProjection`.
+* {forward}`TauCeti.indTrivialIsoOfIsPretransitive`, {forward}`TauCeti.indResIsoOfIsPretransitive`:
+  for a point $`x` of a transitive $`G`-set $`X`,
+  $`\operatorname{Ind}_{\operatorname{Stab}(x)}^G(\mathrm{trivial}) \cong k[X]` and
+  $`\operatorname{Ind}_{\operatorname{Stab}(x)}^G(\operatorname{Res}_{\operatorname{Stab}(x)}^G Y) \cong k[X] \otimes Y`.
 
 ## Main statements
 
-* `TauCeti.char_ofMulAction`: the character of a permutation representation at `g` is the
-  number of points fixed by `g`, cast into `k`.
-* `TauCeti.char_ind_trivial`: the character of `Ind_H^G (trivial)` at `g` is the number of
-  cosets fixed by `g`, cast into `k`.
+* {forward}`TauCeti.char_ofMulAction`: the character of a permutation representation at $`g` is the
+  number of points fixed by $`g`, cast into $`k`.
+* {forward}`TauCeti.char_ind_trivial`: the character of $`\operatorname{Ind}_H^G(\mathrm{trivial})`
+  at $`g` is the number of cosets fixed by $`g`, cast into $`k`.
 
-Both statements are equalities in `k`, so in positive characteristic they determine the fixed-point
+Both statements are equalities in $`k`, so in positive characteristic they determine the fixed-point
 count only modulo the characteristic.
 
 ## Implementation notes
 
-Mathlib's `Representation.ind` is built as the coinvariants of `k[G] ⊗[k] A`, so the coset
-orientation is a proof obligation rather than a convention: the `H`-action being quotiented out is
-left translation on `k[G]`, whose orbits are the *right* cosets `Hx`, while `G` acts by right
-translation by the inverse. The equivalence below therefore sends `⟦single x r ⊗ₜ a⟧` to
-`single ⟦x⁻¹⟧ (a • r)`; inversion is what converts right cosets carrying a right action into
-Mathlib's left-coset quotient `G ⧸ H` with its left action. In the same way
-`TauCeti.indOfMulActionQuotientEquiv` sends `⟦single x 1 ⊗ₜ single ⟦c⟧ s⟧` to `single ⟦x⁻¹ * c⟧ s`.
+Mathlib's {name}`Representation.ind` is built as the coinvariants of $`k[G] \otimes_{k} A`, so the
+coset orientation is a proof obligation rather than a convention: the $`H`-action being quotiented
+out is left translation on $`k[G]`, whose orbits are the _right_ cosets $`Hx`, while $`G` acts by
+right translation by the inverse. The equivalence below therefore sends
+$`[\operatorname{single}(x, r) \otimes a]` to $`\operatorname{single}([x^{-1}], a \cdot r)`;
+inversion is what converts right cosets carrying a right action into Mathlib's left-coset quotient
+$`G / H` with its left action. In the same way {forward}`TauCeti.indOfMulActionQuotientEquiv` sends
+$`[\operatorname{single}(x, 1) \otimes \operatorname{single}([c], s)]` to
+$`\operatorname{single}([x^{-1} c], s)`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §2.1 (the permutation character) and
+* J.-P. Serre, _Linear Representations of Finite Groups_, §2.1 (the permutation character) and
   §3.3 (inducing the unit representation, and the projection formula).
 -/
 
@@ -85,14 +95,16 @@ section Induced
 
 variable (k : Type u) [CommRing k] {G : Type v} [Group G] (H : Subgroup G)
 
-/-- The `H`-representation on `k[G] ⊗[k] k` whose coinvariants define `Ind_H^G (trivial)`:
-left translation by `H` on `k[G]`, and the trivial action on `k`. -/
+/-- The {lean}`H`-representation on $`k[G] \otimes_{k} k` whose coinvariants define
+$`\operatorname{Ind}_H^G(\mathrm{trivial})`: left translation by {lean}`H` on $`k[G]`, and the
+trivial action on {lean}`k`.
+-/
 private noncomputable abbrev indTrivialSource : Representation k H (k[G] ⊗[k] k) :=
   Representation.tprod ((Representation.leftRegular k G).comp H.subtype)
     (Representation.trivial k H k)
 
-/-- The linear map `k[G] ⊗[k] k →ₗ[k] k[G ⧸ H]` sending `single x r ⊗ₜ a` to
-`single ⟦x⁻¹⟧ (a • r)`. -/
+/-- The linear map {lean}`k[G] ⊗[k] k →ₗ[k] k[G ⧸ H]` sending
+$`\operatorname{single}(x, r) \otimes a` to $`\operatorname{single}([x^{-1}], a \cdot r)`. -/
 private noncomputable def indTrivialLift : (k[G] ⊗[k] k) →ₗ[k] k[G ⧸ H] :=
   MonoidAlgebra.mapDomainLinearMap k k (fun x : G ↦ (QuotientGroup.mk x⁻¹ : G ⧸ H)) ∘ₗ
     (TensorProduct.rid k k[G]).toLinearMap
@@ -107,7 +119,9 @@ private theorem indTrivialLift_comp (s : H) :
   ext x
   simp [indTrivialLift]
 
-/-- The forward map of `TauCeti.indTrivialEquiv`, from `Ind_H^G (trivial)` to `k[G ⧸ H]`. -/
+/-- The forward map of {forward}`TauCeti.indTrivialEquiv`, from
+$`\operatorname{Ind}_H^G(\mathrm{trivial})` to $`k[G / H]`.
+-/
 private noncomputable def indTrivialToQuotient :
     IndV H.subtype (Representation.trivial k H k) →ₗ[k] k[G ⧸ H] :=
   Coinvariants.lift _ (indTrivialLift k H) (indTrivialLift_comp k H)
@@ -117,7 +131,9 @@ private theorem indTrivialToQuotient_mk (x : G) (a : k) :
       MonoidAlgebra.single (QuotientGroup.mk x⁻¹ : G ⧸ H) a := by
   simp [indTrivialToQuotient, IndV.mk, indTrivialLift_tmul]
 
-/-- The image of a coset `⟦x⟧` in `Ind_H^G (trivial)`, namely `⟦single x⁻¹ 1 ⊗ₜ 1⟧`. -/
+/-- The image of a coset {forward_lean}`⟦x⟧` in $`\operatorname{Ind}_H^G(\mathrm{trivial})`, namely
+$`[\operatorname{single}(x^{-1}, 1) \otimes 1]`.
+-/
 private noncomputable def indTrivialMk (q : G ⧸ H) :
     IndV H.subtype (Representation.trivial k H k) :=
   Quotient.liftOn' q
@@ -131,7 +147,9 @@ private theorem indTrivialMk_mk (x : G) :
       IndV.mk H.subtype (Representation.trivial k H k) x⁻¹ (1 : k) :=
   rfl
 
-/-- The inverse map of `TauCeti.indTrivialEquiv`, from `k[G ⧸ H]` to `Ind_H^G (trivial)`. -/
+/-- The inverse map of {forward}`TauCeti.indTrivialEquiv`, from $`k[G / H]` to
+$`\operatorname{Ind}_H^G(\mathrm{trivial})`.
+-/
 private noncomputable def quotientToIndTrivial :
     k[G ⧸ H] →ₗ[k] IndV H.subtype (Representation.trivial k H k) :=
   Finsupp.linearCombination k (indTrivialMk k H) ∘ₗ
@@ -141,8 +159,9 @@ private theorem quotientToIndTrivial_single (q : G ⧸ H) (r : k) :
     quotientToIndTrivial k H (MonoidAlgebra.single q r) = r • indTrivialMk k H q := by
   simp [quotientToIndTrivial]
 
-/-- **The permutation representation.** Inducing the trivial representation of a subgroup `H ≤ G`
-along `H.subtype` gives the permutation representation of `G` on the left cosets `G ⧸ H`. -/
+/-- *The permutation representation.* Inducing the trivial representation of a subgroup $`H \le G`
+along {lean}`H.subtype` gives the permutation representation of {lean}`G` on the left cosets
+$`G / H`. -/
 noncomputable def indTrivialEquiv : ((Representation.trivial k H k).ind H.subtype).Equiv
       (Representation.ofMulAction k G (G ⧸ H)) := by
   refine Representation.Equiv.mk
@@ -160,29 +179,29 @@ noncomputable def indTrivialEquiv : ((Representation.trivial k H k).ind H.subtyp
     simp [indTrivialToQuotient, indTrivialLift_tmul, ofMulAction_single, mul_inv_rev]
 
 -- Pre-order simplification evaluates the map before `simp` unfolds `Representation.IndV.mk`.
-/-- The generator computation rule for `TauCeti.indTrivialEquiv`. -/
+/-- The generator computation rule for {name}`TauCeti.indTrivialEquiv`. -/
 @[simp↓]
 theorem indTrivialEquiv_apply_mk (x : G) (a : k) :
     indTrivialEquiv k H (IndV.mk H.subtype (Representation.trivial k H k) x a) =
       MonoidAlgebra.single (QuotientGroup.mk x⁻¹ : G ⧸ H) a :=
   indTrivialToQuotient_mk k H x a
 
-/-- The generator computation rule for the inverse of `TauCeti.indTrivialEquiv`. -/
+/-- The generator computation rule for the inverse of {name}`TauCeti.indTrivialEquiv`. -/
 @[simp]
 theorem indTrivialEquiv_symm_apply_single (x : G) (r : k) :
     (indTrivialEquiv k H).symm (MonoidAlgebra.single (QuotientGroup.mk x : G ⧸ H) r) =
       r • IndV.mk H.subtype (Representation.trivial k H k) x⁻¹ (1 : k) :=
   quotientToIndTrivial_single k H _ r
 
-/-- **The permutation representation**, in `Rep k G`: inducing the trivial representation of a
-subgroup `H ≤ G` gives the permutation representation on the left cosets `G ⧸ H`. -/
+/-- *The permutation representation*, in {lean}`Rep k G`: inducing the trivial representation of a
+subgroup $`H \le G` gives the permutation representation on the left cosets $`G / H`. -/
 noncomputable def indTrivialIso :
     Rep.ind H.subtype (Rep.trivial k H k) ≅ Rep.ofMulAction k G (G ⧸ H) :=
   Rep.mkIso (indTrivialEquiv k H)
 
 -- Pre-order simplification evaluates the map before `simp` unfolds `Representation.IndV.mk`.
-/-- The generator computation rule for `TauCeti.indTrivialIso`: it sends `⟦single x 1 ⊗ₜ a⟧` to
-`single ⟦x⁻¹⟧ a`. -/
+/-- The generator computation rule for {name}`TauCeti.indTrivialIso`: it sends
+$`[\operatorname{single}(x, 1) \otimes a]` to $`\operatorname{single}([x^{-1}], a)`. -/
 @[simp↓]
 theorem indTrivialIso_hom_hom_apply_mk (x : G) (a : k) :
     (indTrivialIso k H).hom.hom (IndV.mk H.subtype (Representation.trivial k H k) x a) =
@@ -193,8 +212,8 @@ theorem indTrivialIso_hom_hom_apply_mk (x : G) (a : k) :
 -- `simp` reduces the carriers of the `abbrev`s `Rep.ind`, `Rep.trivial` and `Rep.ofMulAction`
 -- in implicit type arguments before it looks a term up, so the left-hand side is stated through
 -- `dsimp% only`, as in #8315.
-/-- The computation rule for the inverse of `TauCeti.indTrivialIso` on the standard basis of
-`k[G ⧸ H]`. -/
+/-- The computation rule for the inverse of {name}`TauCeti.indTrivialIso` on the standard basis of
+$`k[G / H]`. -/
 @[simp]
 theorem indTrivialIso_inv_hom_apply_single (x : G) (r : k) :
     (dsimp% only
@@ -203,7 +222,8 @@ theorem indTrivialIso_inv_hom_apply_single (x : G) (r : k) :
   rw [indTrivialIso, Rep.mkIso_inv_hom_apply]
   exact indTrivialEquiv_symm_apply_single k H x r
 
-/-- `Ind_H^G (trivial)` is a finite module whenever `H` has finite index. -/
+/-- $`\operatorname{Ind}_H^G(\mathrm{trivial})` is a finite module whenever {lean}`H` has finite
+index. -/
 instance instFiniteIndTrivial [Finite (G ⧸ H)] :
     Module.Finite k (IndV H.subtype (Representation.trivial k H k)) :=
   Module.Finite.equiv (indTrivialEquiv k H).toLinearEquiv.symm
@@ -266,10 +286,11 @@ private lemma subgroupStageEquiv_apply_mk_mk (c : C) (g : G) (a : ULift.{v} k) :
   exact hstage
 
 include h in
-/-- **Induction of a coset permutation representation.** For subgroups `D ≤ C ≤ G`, inducing the
-permutation representation of `C` on its cosets `C ⧸ (D ⊓ C)` along `C.subtype` gives the
-permutation representation of `G` on `G ⧸ D`. For `D = C` this is `TauCeti.indTrivialEquiv` up to
-the identification of `k[C ⧸ ⊤]` with the trivial representation. -/
+/-- *Induction of a coset permutation representation.* For subgroups $`D \le C \le G`, inducing the
+permutation representation of {lean}`C` on its cosets $`C / (D \sqcap C)` along {lean}`C.subtype`
+gives the permutation representation of {lean}`G` on $`G / D`. For $`D = C` this is
+{name}`TauCeti.indTrivialEquiv` up to the identification of $`k[C / \top]` with the trivial
+representation. -/
 noncomputable def indOfMulActionQuotientEquiv :
     ((Representation.ofMulAction k C (C ⧸ D.subgroupOf C)).ind C.subtype).Equiv
       (Representation.ofMulAction k G (G ⧸ D)) := by
@@ -283,8 +304,9 @@ noncomputable def indOfMulActionQuotientEquiv :
               (indTrivialEquiv k D))))
 
 -- Pre-order simplification evaluates the map before `simp` unfolds `Representation.IndV.mk`.
-/-- The generator computation rule for `TauCeti.indOfMulActionQuotientEquiv`: it sends
-`⟦single x 1 ⊗ₜ single ⟦c⟧ s⟧` to `single ⟦x⁻¹ * c⟧ s`. -/
+/-- The generator computation rule for {name}`TauCeti.indOfMulActionQuotientEquiv`: it sends
+$`[\operatorname{single}(x, 1) \otimes \operatorname{single}([c], s)]` to
+$`\operatorname{single}([x^{-1} c], s)`. -/
 @[simp↓]
 theorem indOfMulActionQuotientEquiv_apply_mk (x : G) (c : C) (s : k) :
     indOfMulActionQuotientEquiv k h
@@ -299,7 +321,8 @@ theorem indOfMulActionQuotientEquiv_apply_mk (x : G) (c : C) (s : k) :
   rw [subgroupResTrivialEquiv_apply]
   simp [mul_inv_rev]
 
-/-- The generator computation rule for the inverse of `TauCeti.indOfMulActionQuotientEquiv`. -/
+/-- The generator computation rule for the inverse of {name}`TauCeti.indOfMulActionQuotientEquiv`.
+-/
 @[simp]
 theorem indOfMulActionQuotientEquiv_symm_apply_single (x : G) (r : k) :
     (indOfMulActionQuotientEquiv k h).symm (MonoidAlgebra.single (QuotientGroup.mk x : G ⧸ D) r) =
@@ -317,27 +340,28 @@ section HomEquivInvariants
 
 variable (k : Type u) [CommRing k] {G : Type u} [Group G] (H : Subgroup G) (Y : Rep k G)
 
-/-- **Frobenius reciprocity for a permutation representation.** Morphisms from the permutation
-representation `k[G ⧸ H]` to a `G`-representation `Y` correspond to the `H`-invariant vectors of
-`Y`: a morphism corresponds to its value at the identity coset
-(`TauCeti.coe_quotientHomEquivInvariants_apply`), and an invariant vector `y` to the morphism
-sending the coset `⟦x⟧` to `Y.ρ x y` (`TauCeti.quotientHomEquivInvariants_symm_apply_single`).
+/-- *Frobenius reciprocity for a permutation representation.* Morphisms from the permutation
+representation $`k[G / H]` to a {lean}`G`-representation {lean}`Y` correspond to the
+{lean}`H`-invariant vectors of {lean}`Y`: a morphism corresponds to its value at the identity coset
+({forward}`TauCeti.coe_quotientHomEquivInvariants_apply`), and an invariant vector $`y` to the
+morphism sending the coset {forward_lean}`⟦x⟧` to $`\rho_Y(x)(y)`
+({forward}`TauCeti.quotientHomEquivInvariants_symm_apply_single`).
 
-It is the universal property `Representation.ofMulActionQuotientMapEquiv` of the permutation
-representation, read through `Rep.homLinearEquiv`. -/
+It is the universal property {name}`Representation.ofMulActionQuotientMapEquiv` of the permutation
+representation, read through {name}`Rep.homLinearEquiv`. -/
 noncomputable def quotientHomEquivInvariants :
     (Rep.ofMulAction k G (G ⧸ H) ⟶ Y) ≃ₗ[k] (Rep.res H.subtype Y).ρ.invariants :=
   Rep.homLinearEquiv _ Y ≪≫ₗ Y.ρ.ofMulActionQuotientMapEquiv H
 
-/-- `TauCeti.quotientHomEquivInvariants` evaluates a morphism at the identity coset. -/
+/-- {name}`TauCeti.quotientHomEquivInvariants` evaluates a morphism at the identity coset. -/
 @[simp]
 theorem coe_quotientHomEquivInvariants_apply (f : Rep.ofMulAction k G (G ⧸ H) ⟶ Y) :
     (quotientHomEquivInvariants k H Y f : Y) =
       f.hom (MonoidAlgebra.single (QuotientGroup.mk 1 : G ⧸ H) 1) :=
   Representation.coe_ofMulActionQuotientMapEquiv_apply Y.ρ H f.hom
 
-/-- The morphism `k[G ⧸ H] ⟶ Y` attached to an `H`-invariant vector `y` sends the coset `⟦x⟧` to
-`Y.ρ x y`. -/
+/-- The morphism $`k[G / H] \longrightarrow Y` attached to an {lean}`H`-invariant vector {lean}`y`
+sends the coset {lean}`⟦x⟧` to {lean}`Y.ρ x y`. -/
 @[simp]
 theorem quotientHomEquivInvariants_symm_apply_single (y : (Rep.res H.subtype Y).ρ.invariants)
     (x : G) (r : k) :
@@ -351,18 +375,20 @@ section Projection
 
 variable {k : Type u} {G : Type u} [CommRing k] [Group G] {H : Subgroup G} (Y : Rep k G)
 
-/-- **Induction of a restriction.** For a subgroup `H ≤ G`, restricting a `G`-representation to `H`
-and inducing back up tensors it with the permutation representation on the cosets,
-`Ind_H^G (Res_H^G Y) ≅ k[G ⧸ H] ⊗ Y`. This is `TauCeti.indProjection` applied to the trivial
-`H`-representation, followed by `TauCeti.indTrivialIso`. -/
+/-- *Induction of a restriction.* For a subgroup $`H \le G`, restricting a {lean}`G`-representation
+to {lean}`H` and inducing back up tensors it with the permutation representation on the cosets,
+$`\operatorname{Ind}_H^G(\operatorname{Res}_H^G Y) \cong k[G / H] \otimes Y`. This is
+{name}`TauCeti.indProjection` applied to the trivial {lean}`H`-representation, followed by
+{name}`TauCeti.indTrivialIso`. -/
 noncomputable def indResProjection :
     Rep.ind H.subtype (Rep.res H.subtype Y) ≅ Rep.ofMulAction k G (G ⧸ H) ⊗ Y :=
   (Rep.indFunctor k H.subtype).mapIso (λ_ (Rep.res H.subtype Y)).symm ≪≫
     indProjection H.subtype (𝟙_ (Rep k H)) Y ≪≫
     (indTrivialIso k H ⊗ᵢ Iso.refl Y)
 
-/-- `TauCeti.indResProjection` on generators: the coset orientation is the one inherited from
-`TauCeti.indTrivialIso`, which sends `⟦x ⊗ₜ a⟧` to `single ⟦x⁻¹⟧ a`. -/
+/-- {name}`TauCeti.indResProjection` on generators: the coset orientation is the one inherited from
+{name}`TauCeti.indTrivialIso`, which sends $`[x \otimes a]` to
+$`\operatorname{single}([x^{-1}], a)`. -/
 @[simp↓]
 theorem indResProjection_hom_hom_apply (x : G) (y : Y) :
     (indResProjection Y).hom.hom (IndV.mk H.subtype (Rep.res H.subtype Y).ρ x y)
@@ -379,10 +405,10 @@ section Transitive
 variable (k : Type u) {G X : Type v} [CommRing k] [Group G] [MulAction G X]
   [MulAction.IsPretransitive G X]
 
-/-- **The permutation representation of a transitive `G`-set is induced from a point stabilizer.**
-For a point `x` of a transitive `G`-set `X`, inducing the trivial representation of the stabilizer
-of `x` gives the permutation representation `k[X]`: this is `TauCeti.indTrivialIso` followed by
-the orbit map `G ⧸ Stab x ≃ X`. -/
+/-- *The permutation representation of a transitive {lean}`G`-set is induced from a point
+stabilizer.* For a point {lean}`x` of a transitive {lean}`G`-set {lean}`X`, inducing the trivial
+representation of the stabilizer of {lean}`x` gives the permutation representation $`k[X]`: this is
+{name}`TauCeti.indTrivialIso` followed by the orbit map $`G / \operatorname{Stab} x \simeq X`. -/
 noncomputable def indTrivialIsoOfIsPretransitive (x : X) :
     Rep.ind (MulAction.stabilizer G x).subtype (Rep.trivial k (MulAction.stabilizer G x) k) ≅
       Rep.ofMulAction k G X :=
@@ -390,8 +416,8 @@ noncomputable def indTrivialIsoOfIsPretransitive (x : X) :
     ofMulActionIsoCongr k (quotientStabilizerEquiv G x) (quotientStabilizerEquiv_smul G x)
 
 -- Pre-order simplification evaluates the map before `simp` unfolds `Representation.IndV.mk`.
-/-- `TauCeti.indTrivialIsoOfIsPretransitive` on generators: it sends `⟦single g 1 ⊗ₜ a⟧` to
-`single (g⁻¹ • x) a`. -/
+/-- {name}`TauCeti.indTrivialIsoOfIsPretransitive` on generators: it sends
+$`[\operatorname{single}(g, 1) \otimes a]` to {lean}`MonoidAlgebra.single (g⁻¹ • x) a`. -/
 @[simp↓]
 theorem indTrivialIsoOfIsPretransitive_hom_hom_apply_mk (x : X) (g : G) (a : k) :
     (indTrivialIsoOfIsPretransitive k x).hom.hom
@@ -402,7 +428,8 @@ theorem indTrivialIsoOfIsPretransitive_hom_hom_apply_mk (x : X) (g : G) (a : k) 
     Representation.IntertwiningMap.comp_apply, indTrivialIso_hom_hom_apply_mk]
   simp
 
-/-- The inverse of `TauCeti.indTrivialIsoOfIsPretransitive` on basis vectors in the orbit of `x`. -/
+/-- The inverse of {name}`TauCeti.indTrivialIsoOfIsPretransitive` on basis vectors in the orbit of
+{lean}`x`. -/
 @[simp]
 theorem indTrivialIsoOfIsPretransitive_inv_hom_apply_single (x : X) (g : G) (r : k) :
     (dsimp% only
@@ -421,10 +448,10 @@ section TransitiveRes
 variable {k : Type u} {G X : Type u} [CommRing k] [Group G] [MulAction G X]
   [MulAction.IsPretransitive G X]
 
-/-- **Inducing a restriction to a point stabilizer.** For a point `x` of a transitive `G`-set `X`
-and a representation `M` of `G`, restricting `M` to the stabilizer of `x` and inducing back up
-gives `k[X] ⊗ M`: this is `TauCeti.indResProjection` followed by the orbit map
-`G ⧸ Stab x ≃ X`. -/
+/-- *Inducing a restriction to a point stabilizer.* For a point {lean}`x` of a transitive
+{lean}`G`-set {lean}`X` and a representation $`M` of {lean}`G`, restricting $`M` to the stabilizer
+of {lean}`x` and inducing back up gives $`k[X] \otimes M`: this is {name}`TauCeti.indResProjection`
+followed by the orbit map $`G / \operatorname{Stab} x \simeq X`. -/
 noncomputable def indResIsoOfIsPretransitive (x : X) (Y : Rep k G) :
     Rep.ind (MulAction.stabilizer G x).subtype (Rep.res (MulAction.stabilizer G x).subtype Y) ≅
       Rep.ofMulAction k G X ⊗ Y :=
@@ -432,8 +459,9 @@ noncomputable def indResIsoOfIsPretransitive (x : X) (Y : Rep k G) :
     (ofMulActionIsoCongr k (quotientStabilizerEquiv G x) (quotientStabilizerEquiv_smul G x)) Y
 
 -- Pre-order simplification evaluates the map before `simp` unfolds `Representation.IndV.mk`.
-/-- `TauCeti.indResIsoOfIsPretransitive` on generators: it sends `⟦single g 1 ⊗ₜ y⟧` to
-`single (g⁻¹ • x) 1 ⊗ₜ g⁻¹ y`. -/
+/-- {name}`TauCeti.indResIsoOfIsPretransitive` on generators: it sends
+$`[\operatorname{single}(g, 1) \otimes y]` to
+$`\operatorname{single}(g^{-1} \cdot x, 1) \otimes g^{-1} y`. -/
 @[simp↓]
 theorem indResIsoOfIsPretransitive_hom_hom_apply_mk (x : X) (Y : Rep k G) (g : G) (y : Y) :
     (indResIsoOfIsPretransitive x Y).hom.hom
@@ -450,8 +478,8 @@ section PermutationCharacter
 
 variable (k : Type u) [CommRing k] {G : Type v} [Monoid G]
 
-/-- **The permutation character.** For a monoid acting on a finite set `X`, the character of
-`k[X]` at `g` is the number of points fixed by `g`, cast into `k`. -/
+/-- *The permutation character.* For a monoid acting on a finite set {lean}`X`, the character of
+$`k[X]` at {lean}`g` is the number of points fixed by {lean}`g`, cast into {lean}`k`. -/
 @[simp]
 theorem char_ofMulAction (X : Type w) [MulAction G X] [Finite X] (g : G) :
     (Representation.ofMulAction k G X).character g = Nat.card {x : X // g • x = x} := by
@@ -463,8 +491,9 @@ section Character
 
 variable (k : Type u) [CommRing k] {G : Type v} [Group G] (H : Subgroup G)
 
-/-- **The permutation character of an induced trivial representation.** The character of
-`Ind_H^G (trivial)` at `g` is the number of cosets in `G ⧸ H` fixed by `g`, cast into `k`. -/
+/-- *The permutation character of an induced trivial representation.* The character of
+$`\operatorname{Ind}_H^G(\mathrm{trivial})` at {lean}`g` is the number of cosets in $`G / H` fixed
+by {lean}`g`, cast into {lean}`k`. -/
 @[simp]
 theorem char_ind_trivial [Finite (G ⧸ H)] (g : G) :
     ((Representation.trivial k H k).ind H.subtype).character g =
@@ -478,12 +507,11 @@ section Index
 variable (k : Type u) [CommRing k] [StrongRankCondition k] {G : Type v} [Group G]
   (H K : Subgroup G)
 
-/-- **Equivalently induced trivial representations force equal indices.** The coset space `G ⧸ H`
-has cardinality `H.index`, so this is
-`TauCeti.natCard_eq_of_nonempty_equiv_ofMulAction` on the coset spaces, read through
-`Subgroup.index = Nat.card (G ⧸ ·)`. It is the one numerical condition on `H` and `K` that is
-visible without any character computation, and so holds over every coefficient ring with the
-strong rank condition. -/
+/-- *Equivalently induced trivial representations force equal indices.* The coset space $`G / H` has
+cardinality {lean}`H.index`, so this is {name}`TauCeti.natCard_eq_of_nonempty_equiv_ofMulAction` on
+the coset spaces, read through {lean}`∀ L : Subgroup G, L.index = Nat.card (G ⧸ L)`. It is the one
+numerical condition on {lean}`H` and {lean}`K` that is visible without any character computation,
+and so holds over every coefficient ring with the strong rank condition. -/
 theorem index_eq_of_nonempty_equiv_ind_trivial
     (h : Nonempty (((Representation.trivial k H k).ind H.subtype).Equiv
       ((Representation.trivial k K k).ind K.subtype))) :

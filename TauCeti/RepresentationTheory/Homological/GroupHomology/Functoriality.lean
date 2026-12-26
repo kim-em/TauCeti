@@ -8,52 +8,60 @@ module
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 public import TauCeti.Algebra.Category.ModuleCat.Finsupp
 public import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of group homology
 
-Mathlib shows that the functor `groupHomology.chainsFunctor k G` sending a representation to its
-complex of inhomogeneous chains preserves zero morphisms. This file shows that it is additive,
-matching Mathlib's instance for its cohomological counterpart `groupCohomology.cochainsFunctor`.
+Mathlib shows that the functor {name}`groupHomology.chainsFunctor` applied to $`k` and $`G` sending
+a representation to its complex of inhomogeneous chains preserves zero morphisms. This file shows
+that it is additive, matching Mathlib's instance for its cohomological counterpart
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.cochainsFunctor`.
 
-It also records how the map on first homology induced by a group homomorphism `f : H →* G` reads
-through Mathlib's identification `H₁(G, A) ≃ Gᵃᵇ ⊗ A` for trivial coefficients: it is
-`Group.Abelianization.map f` tensored with the coefficients. With trivial coefficients, the
-vanishing
-of group homology is also transported along isomorphisms of groups, and in degree two the maps of
-inhomogeneous chains induced by a group homomorphism are `mapDomain` and commute with `d₂₁`.
+It also records how the map on first homology induced by a group homomorphism $`f : H \to G` reads
+through Mathlib's identification $`H_1(G, A) \simeq G^{\mathrm{ab}} \otimes A` for trivial
+coefficients: it is {name}`Group.Abelianization.map` applied to $`f` tensored with the coefficients.
+With trivial coefficients, the vanishing of group homology is also transported along isomorphisms of
+groups, and in degree two the maps of inhomogeneous chains induced by a group homomorphism are
+{name (full := Finsupp.mapDomain)}`mapDomain` and commute with $`d_{21}`.
 
-With trivial coefficients in a fixed `k`-module `V`, Mathlib's change-of-group maps
-`groupHomology.map φ (𝟙 _)` make `G ↦ Hₙ(G, V)` a functor on `GrpCat`
-(`TauCeti.groupHomology.trivialFunctor`).
+With trivial coefficients in a fixed $`k`-module $`V`, Mathlib's change-of-group maps
+{name}`groupHomology.map`, taken along a homomorphism $`\varphi` with the identity on the
+coefficients, make $`G \mapsto H_n(G, V)` a functor on {name}`GrpCat`
+({forward}`TauCeti.groupHomology.trivialFunctor`).
 
 ## Main results
 
-* `TauCeti.groupHomology.chainsFunctorAdditive`: the chains functor is additive.
-* `TauCeti.groupHomology.chainsFunctorCompEvalIso`: the chains in degree `n` are the finitely
-  supported functions on `Gⁿ`, naturally in the representation.
-* `TauCeti.groupHomology.functorIsoChainsFunctorComp`: `Hₙ(G, -)` is the chains functor followed by
-  homology in degree `n`.
-* `TauCeti.groupHomology.map_comp_eqToHom_subgroup`: compatible pairs into the homology of two
-  equal subgroups induce the same map after transport between the targets.
-* `groupHomology.map_id_nsmul_id`: so `Hₙ(G, -)` sends `c • 𝟙` to multiplication by `c`.
-* `groupHomology.epi_map_0_of_surjective`: a surjective coefficient map induces a surjection
-  on `H₀`.
-* `TauCeti.groupHomology.map_mkH1OfIsTrivial`: with trivial coefficients, the map on `H₁` induced
-  by `f : H →* G` and `φ : A ⟶ Res(f)(B)` sends the class of `x ⊗ a` to that of `f x ⊗ φ a`.
-* `TauCeti.groupHomology.H1AddEquivOfIsTrivial_map`: with trivial coefficients, change of group
-  and a coefficient map act as `Group.Abelianization.map f ⊗ φ`.
-* `TauCeti.groupHomology.trivialFunctor`: group homology `Hₙ(G, V)` with trivial coefficients, as
-  a functor of the group `G`.
-* `TauCeti.groupHomology.d₂₁_trivial_mapDomain`: for trivial coefficients, `d₂₁` commutes with the
-  maps of chains induced by a group homomorphism.
-* `TauCeti.groupHomology.chainsMap₂_trivial_hom_apply`: a map of trivial coefficients fixing `1`
-  acts on `2`-chains by `mapDomain`.
-* `MulEquiv.subsingleton_groupHomology`: vanishing of group homology
+* {forward}`TauCeti.groupHomology.chainsFunctorAdditive`: the chains functor is additive.
+* {forward}`TauCeti.groupHomology.chainsFunctorCompEvalIso`: the chains in degree $`n` are the
+  finitely supported functions on $`G^n`, naturally in the representation.
+* {forward}`TauCeti.groupHomology.functorIsoChainsFunctorComp`: $`H_n(G, -)` is the chains functor
+  followed by homology in degree $`n`.
+* {forward}`TauCeti.groupHomology.map_comp_eqToHom_subgroup`: compatible pairs into the homology of
+  two equal subgroups induce the same map after transport between the targets.
+* {forward}`groupHomology.map_id_nsmul_id`: so $`H_n(G, -)` sends $`c \cdot 𝟙` to multiplication by
+  $`c`.
+* {forward}`groupHomology.epi_map_0_of_surjective`: a surjective coefficient map induces a
+  surjection on $`H_0`.
+* {forward}`TauCeti.groupHomology.map_mkH1OfIsTrivial`: with trivial coefficients, the map on $`H_1`
+  induced by $`f : H \to G` and $`\varphi : A \longrightarrow \operatorname{Res}(f)(B)` sends the
+  class of $`x \otimes a` to that of $`f x \otimes \varphi a`.
+* {forward}`TauCeti.groupHomology.H1AddEquivOfIsTrivial_map`: with trivial coefficients, change of
+  group and a coefficient map act as
+  {name}`Group.Abelianization.map` of $`f` tensored with $`\varphi`.
+* {forward}`TauCeti.groupHomology.trivialFunctor`: group homology $`H_n(G, V)` with trivial
+  coefficients, as a functor of the group $`G`.
+* {forward}`TauCeti.groupHomology.d₂₁_trivial_mapDomain`: for trivial coefficients, $`d_{21}`
+  commutes with the maps of chains induced by a group homomorphism.
+* {forward}`TauCeti.groupHomology.chainsMap₂_trivial_hom_apply`: a map of trivial coefficients
+  fixing $`1` acts on $`2`-chains by {name (full := Finsupp.mapDomain)}`mapDomain`.
+* {forward}`MulEquiv.subsingleton_groupHomology`: vanishing of group homology
   with trivial coefficients is invariant under group isomorphisms.
-* `Rep.chainsMap_inclusion_comp_chainsMap_subtype`: the maps of inhomogeneous
-  chains induced by inclusions of subgroups `S ≤ T ≤ G` compose.
-* `Rep.map_inclusion_comp_map_subtype`: so do the induced maps on homology.
+* {forward}`Rep.chainsMap_inclusion_comp_chainsMap_subtype`: the maps of inhomogeneous
+  chains induced by inclusions of subgroups $`S \le T \le G` compose.
+* {forward}`Rep.map_inclusion_comp_map_subtype`: so do the induced maps on homology.
 -/
 
 public noncomputable section
@@ -88,8 +96,8 @@ noncomputable instance chainsFunctorAdditive :
       Finsupp.single_add]
 
 variable (R G) in
-/-- The degree `n` inhomogeneous chains are the finitely supported functions from `Gⁿ` to the
-representation, naturally in the representation. -/
+/-- The degree {lean}`n` inhomogeneous chains are the finitely supported functions from $`G^n` to
+the representation, naturally in the representation. -/
 def chainsFunctorCompEvalIso (n : ℕ) :
     _root_.groupHomology.chainsFunctor R G ⋙ HomologicalComplex.eval _ _ n ≅
       forget₂ (Rep R G) (ModuleCat R) ⋙ ModuleCat.finsuppFunctor R (Fin n → G) :=
@@ -108,7 +116,8 @@ theorem chainsFunctorCompEvalIso_inv_app (n : ℕ) (A : Rep R G) :
   (rfl)
 
 variable (R G) in
-/-- `Hₙ(G, -)` is the functor of inhomogeneous chains followed by the homology in degree `n`. -/
+/-- $`H_n(G, -)` is the functor of inhomogeneous chains followed by the homology in degree
+{lean}`n`. -/
 def functorIsoChainsFunctorComp (n : ℕ) :
     _root_.groupHomology.functor R G n ≅
       _root_.groupHomology.chainsFunctor R G ⋙
@@ -128,8 +137,8 @@ theorem functorIsoChainsFunctorComp_inv_app (n : ℕ) (A : Rep R G) :
   (rfl)
 
 /-- Two compatible pairs into the homology of equal subgroups define the same
-`groupHomology.map` after transporting between the targets if their group homomorphisms agree on
-ambient elements and their coefficient maps have the same underlying linear map. -/
+{name}`groupHomology.map` after transporting between the targets if their group homomorphisms agree
+on ambient elements and their coefficient maps have the same underlying linear map. -/
 theorem map_comp_eqToHom_subgroup {S T : Subgroup G} (e : S = T)
     {A : Rep R G} {K : Type u} [Group K] {B : Rep R K}
     {f : K →* S} {g : K →* T} {φ : B ⟶ Rep.res f (Rep.res S.subtype A)}
@@ -148,8 +157,9 @@ open _root_.groupHomology
 
 variable {H : Type u} [Group H] (f : H →* G)
 
-/-- With trivial coefficients, the map on first homology induced by `f : H →* G` and
-`φ : A ⟶ Res(f)(B)` sends the class of `x ⊗ a` to the class of `f x ⊗ φ a`. -/
+/-- With trivial coefficients, the map on first homology induced by {lean}`f : H →* G` and
+$`\varphi : A \longrightarrow \operatorname{Res}(f)(B)` sends the class of $`x \otimes a` to the
+class of $`f x \otimes \varphi a`. -/
 @[simp]
 theorem map_mkH1OfIsTrivial {A : Rep R H} {B : Rep R G} [A.IsTrivial] [B.IsTrivial]
     (φ : A ⟶ Rep.res f B) (x : Additive (Group.Abelianization H)) (a : A) :
@@ -183,7 +193,8 @@ theorem H1AddEquivOfIsTrivial_map {A : Rep R H} {B : Rep R G} [A.IsTrivial] [B.I
   | add t t' ht ht' => rw [map_add, map_add, map_add, ht, ht', map_add]
 
 /-- Group homology with trivial coefficients is invariant under isomorphisms of groups: if it
-vanishes in degree `n` for `H`, then it vanishes in degree `n` for every group `G ≃* H`. -/
+vanishes in degree {lean}`n` for {lean}`H`, then it vanishes in degree {lean}`n` for every group
+{lean}`G ≃* H`. -/
 theorem _root_.MulEquiv.subsingleton_groupHomology (e : G ≃* H) {n : ℕ}
     [Subsingleton (groupHomology (Rep.trivial R H R) n)] :
     Subsingleton (groupHomology (Rep.trivial R G R) n) :=
@@ -192,10 +203,11 @@ theorem _root_.MulEquiv.subsingleton_groupHomology (e : G ≃* H) {n : ℕ}
 
 end IsTrivial
 
-/-- **Group homology with trivial coefficients is a functor of the group.** For a fixed `k`-module
-`V`, a group `G` goes to `Hₙ(G, V)` with `G` acting trivially on `V`, and a homomorphism `φ` to
-Mathlib's change-of-group map `groupHomology.map φ (𝟙 _)`, which is the identity on the
-coefficients. -/
+/-- *Group homology with trivial coefficients is a functor of the group.* For a fixed
+{lean}`k`-module {lean}`V`, a group $`G` goes to $`H_n(G, V)` with $`G` acting trivially on
+{lean}`V`, and a homomorphism $`\varphi` to Mathlib's change-of-group map
+{name (full := _root_.groupHomology.map)}`groupHomology.map` along $`\varphi`, which is the
+identity on the coefficients. -/
 @[expose, simps]
 def trivialFunctor (k : Type u) [CommRing k] (V : Type u) [AddCommGroup V] [Module k V] (n : ℕ) :
     GrpCat.{u} ⥤ ModuleCat.{u} k where
@@ -211,8 +223,8 @@ section Chains
 
 open _root_.groupHomology Finsupp
 
-/-- For trivial coefficients, the differential `d₂₁` commutes with the maps of chains induced by
-a group homomorphism `f`: `d₂₁ (f_* c) = f_* (d₂₁ c)`. -/
+/-- For trivial coefficients, the differential {name}`d₂₁` commutes with the maps of chains induced
+by a group homomorphism {lean}`f`: $`d_{21}(f_*(c)) = f_*(d_{21}(c))`. -/
 theorem d₂₁_trivial_mapDomain {H : Type u} [Group H] (V : Type u) [AddCommGroup V] [Module R V]
     (f : G →* H) (c : G × G →₀ V) :
     d₂₁ (Rep.trivial R H V) (mapDomain (Prod.map f f) c) =
@@ -224,8 +236,9 @@ theorem d₂₁_trivial_mapDomain {H : Type u} [Group H] (V : Type u) [AddCommGr
     rw [mapDomain_single, d₂₁_single, d₂₁_single]
     simp [mapDomain_sub, mapDomain_add]
 
-/-- A map `φ` of trivial coefficients `R` with `φ 1 = 1` acts on `2`-chains as the map
-`f_* = mapDomain (f × f)` induced by the group homomorphism `f`. -/
+/-- A map {lean}`φ` of trivial coefficients {lean}`R` with {lean}`φ 1 = 1` acts on $`2`-chains as
+the map $`f_*`, given by {name (full := Finsupp.mapDomain)}`mapDomain` applied to $`f \times f`,
+induced by the group homomorphism {lean}`f`. -/
 theorem chainsMap₂_trivial_hom_apply {H : Type u} [Group H] (f : G →* H)
     {φ : Rep.trivial R G R ⟶ Rep.res f (Rep.trivial R H R)} (hφ : φ.hom (1 : R) = 1)
     (c : G × G →₀ R) :
@@ -243,8 +256,8 @@ namespace groupHomology
 
 variable {R G : Type u} [CommRing R] [Group G]
 
-/-- The map on group homology induced by the multiple `c • 𝟙` of the identity of a representation
-is multiplication by `c`. -/
+/-- The map on group homology induced by the multiple $`c \cdot 𝟙` of the identity of a
+representation is multiplication by {lean}`c`. -/
 @[simp]
 theorem map_id_nsmul_id (A : Rep R G) (c n : ℕ) :
     map (MonoidHom.id G) (c • 𝟙 A) n = c • 𝟙 _ := by
@@ -256,8 +269,8 @@ theorem map_id_nsmul_id (A : Rep R G) (c n : ℕ) :
   rw [h, Functor.map_nsmul, Functor.map_nsmul, CategoryTheory.Functor.map_id]
   exact congrArg (c • ·) (CategoryTheory.Functor.map_id _ _)
 
-/-- If a morphism of representations `φ : A ⟶ Res_f B` is onto, then the induced map
-`H_0(G; A) ⟶ H_0(H; B)` is onto. -/
+/-- If a morphism of representations $`\varphi : A \longrightarrow \operatorname{Res}_f B` is onto,
+then the induced map $`H_0(G; A) \longrightarrow H_0(H; B)` is onto. -/
 theorem epi_map_0_of_surjective {H : Type u} [Group H] {A : Rep R G} {B : Rep R H}
     (f : G →* H) (φ : A ⟶ Rep.res f B) (hφ : Function.Surjective φ.hom) :
     Epi (map f φ 0) := by
@@ -276,7 +289,8 @@ variable {R G : Type u} [CommRing R] [Group G]
 open groupHomology
 
 /-- The maps of inhomogeneous chains induced by inclusions of subgroups compose: the inclusion of
-`S` into `T` followed by that of `T` into `G` is the inclusion of `S` into `G`. -/
+{lean}`S` into {lean}`T` followed by that of {lean}`T` into {lean}`G` is the inclusion of {lean}`S`
+into {lean}`G`. -/
 @[reassoc]
 theorem chainsMap_inclusion_comp_chainsMap_subtype (A : Rep R G) {S T : Subgroup G}
     (h : S ≤ T) :
@@ -288,8 +302,9 @@ theorem chainsMap_inclusion_comp_chainsMap_subtype (A : Rep R G) {S T : Subgroup
   ext a
   exact resInclusionHom_hom_apply A h a
 
-/-- The maps on group homology induced by inclusions of subgroups compose: the inclusion of `S`
-into `T` followed by that of `T` into `G` is the inclusion of `S` into `G`. -/
+/-- The maps on group homology induced by inclusions of subgroups compose: the inclusion of
+{lean}`S` into {lean}`T` followed by that of {lean}`T` into {lean}`G` is the inclusion of {lean}`S`
+into {lean}`G`. -/
 @[reassoc]
 theorem map_inclusion_comp_map_subtype (A : Rep R G) {S T : Subgroup G} (h : S ≤ T) (n : ℕ) :
     map (Subgroup.inclusion h) (resInclusionHom A h) n ≫ map T.subtype (𝟙 (res T.subtype A)) n =

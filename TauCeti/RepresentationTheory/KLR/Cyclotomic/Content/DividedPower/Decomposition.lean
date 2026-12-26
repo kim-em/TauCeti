@@ -6,37 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Content.DividedPower.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divided-power decomposition of cyclotomic induction
 
-Induction from content `β` with a final block of `m` strands of colour `i` is a direct sum of
-`m!` copies of divided-power induction. This is an equivalence of modules over the full target
+Induction from content $`\beta` with a final block of $`m` strands of colour $`i` is a direct sum of
+$`m!` copies of divided-power induction. This is an equivalence of modules over the full target
 content algebra, over every commutative coefficient ring and for arbitrary parameters.
 It follows by tensoring the matrix-unit splitting of the nilHecke idempotent on the final block;
 no flatness of cyclotomic induction is needed.
 
-For homogeneous parameters the decomposition is graded once the copies are shifted: graded
-induction with a final block of `m` strands of colour `i` is the direct sum, over the Artin
-monomials `a` on `m` variables, of the normalized divided-power induction `Fᵢ^(m)` shifted by
-`dᵢ(choose(m, 2) - 2|a|)`. These shifts are the exponents of the quantum factorial `[m]ᵢ!`, which
-replaces `m!` on classes. The matrix units `gₐ` are homogeneous, so the splitting of the induced
-module detects degrees componentwise
-(`IsIdempotentElem.mem_gradedInductionObj_piece_iff_forall_piEquiv_mem`). Identifying the
-`m`-fold composite of the functors `Fᵢ` with induction along `mαᵢ` is not done here.
+For homogeneous parameters the decomposition is graded once the copies are shifted: graded induction
+with a final block of $`m` strands of colour $`i` is the direct sum, over the Artin monomials $`a`
+on $`m` variables, of the normalized divided-power induction $`F_i^m` shifted by
+$`d_i\left(\binom{m}{2} - 2|a|\right)`. These shifts are the exponents of the quantum factorial
+$`[m]_i!`, which replaces $`m!` on classes. The matrix units $`g_a` are homogeneous, so the
+splitting of the induced module detects degrees componentwise
+({name}`IsIdempotentElem.mem_gradedInductionObj_piece_iff_forall_piEquiv_mem`). Identifying the
+$`m`-fold composite of the functors $`F_i` with induction along $`m\alpha_i` is not done here.
 
 ## Main results
 
-In the namespace `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`:
+In the namespace {name}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`:
 
-* `exists_linearEquiv_pi_dividedPowerInductionFunctor`: the ungraded decomposition into `m!`
-  copies of divided-power induction.
-* `exists_iso_directSumObj_gradedDividedPowerInductionFunctor`: the graded decomposition into
-  shifted copies of `Fᵢ^(m)`.
+* {forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_linearEquiv_pi_dividedPowerInductionFunctor)}`exists_linearEquiv_pi_dividedPowerInductionFunctor`:
+  the ungraded decomposition into $`m!` copies of divided-power induction.
+* {forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_iso_directSumObj_gradedDividedPowerInductionFunctor)}`exists_iso_directSumObj_gradedDividedPowerInductionFunctor`:
+  the graded decomposition into shifted copies of $`F_i^m`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke divided-power decomposition.
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §6, for cyclotomic divided-power functors.
@@ -55,11 +58,11 @@ universe u₁ u₂ v
 variable {I : Type u₁} {k : Type u₂} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ) (β : I →₀ ℕ) (i : I) (m : ℕ)
 
-/-- The matrix units `ι(e(β) ⊗ gₐ)`, `ι(e(β) ⊗ tₐ)` of
-`exists_concat_mul_eq_ite_and_sum_mul_eq_concatIdempotent`, compressed to the fixed-content
-corner, in the form used by `IsIdempotentElem.Induction.piEquiv`: they split the concatenation
-idempotent into the divided-power idempotent, the `tₐ` intertwine the two induction maps, and
-`gₐ` has degree `dᵢ(2|a| - m(m-1))`. -/
+/-- The matrix units $`\iota(e(\beta) \otimes g_a)`, $`\iota(e(\beta) \otimes t_a)` of
+{name}`exists_concat_mul_eq_ite_and_sum_mul_eq_concatIdempotent`, compressed to the fixed-content
+corner, in the form used by {name}`IsIdempotentElem.Induction.piEquiv`: they split the concatenation
+idempotent into the divided-power idempotent, the $`t_a` intertwine the two induction maps, and
+$`g_a` has degree $`d_i(2|a| - m(m-1))`. -/
 private theorem exists_corner_mul_eq_ite_and_sum_mul_eq_contentConcatIdempotent :
     ∃ g t : ArtinExponent (Finsupp.single i m).degree →
         (isIdempotentElem_mkAlgHom_contentIdempotent (P := P)
@@ -97,9 +100,9 @@ private theorem exists_corner_mul_eq_ite_and_sum_mul_eq_contentConcatIdempotent 
     rw [val_contentInductionMap_apply, val_contentDividedPowerInductionMap_apply]
     exact (map_mul C _ _).symm.trans ((congrArg C (hcomm a x)).trans (map_mul C _ _))
 
-/-- **The ungraded divided-power decomposition of cyclotomic induction.** Inducing with a
-final block of `m` strands of colour `i` gives `m!` copies of divided-power induction, indexed
-by the Artin monomials on `m` variables. The equivalences are natural in the induced module. -/
+/-- *The ungraded divided-power decomposition of cyclotomic induction.* Inducing with a final block
+of {lean}`m` strands of colour {lean}`i` gives $`m!` copies of divided-power induction, indexed by
+the Artin monomials on {lean}`m` variables. The equivalences are natural in the induced module. -/
 theorem exists_linearEquiv_pi_dividedPowerInductionFunctor :
     ∃ E : ∀ N : ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
         (P := P) (n := β.degree) (Λ := Λ) β).Corner,
@@ -126,13 +129,14 @@ open CategoryTheory GradedModuleCat
 
 variable [Fact P.IsHomogeneous]
 
-/-- **The graded divided-power decomposition of cyclotomic induction.** For homogeneous
-parameters, graded induction with a final block of `m` strands of colour `i` is a direct sum of
-shifted copies of the normalized divided-power induction `Fᵢ^(m)`, one for each Artin monomial
-`a` on `m` variables, shifted by `dᵢ(choose(m, 2) - 2|a|)`. Since
-`∑ₐ q^(2|a| - choose(m, 2)) = [m]!` (`TauCeti.NilHeckeAlgebra.sum_T_artinExponent_degree`) and the
-quantum factorial is invariant under `q ↦ q⁻¹`, these shifts are the exponents of `[m]ᵢ!`. The
-isomorphisms are natural in the induced module. -/
+/-- *The graded divided-power decomposition of cyclotomic induction.* For homogeneous parameters,
+graded induction with a final block of {lean}`m` strands of colour {lean}`i` is a direct sum of
+shifted copies of the normalized divided-power induction $`F_i^m`, one for each Artin monomial $`a`
+on {lean}`m` variables, shifted by $`d_i\left(\binom{m}{2} - 2|a|\right)`. Since
+$`\sum_a q^{2|a| - \binom{m}{2}} = [m]!`
+({name (scope := "TauCeti.Algebra.NilHecke.Coinvariant.Dimension")}`TauCeti.NilHeckeAlgebra.sum_T_artinExponent_degree`)
+and the quantum factorial is invariant under $`q \mapsto q^{-1}`, these shifts are the exponents of
+$`[m]_i!`. The isomorphisms are natural in the induced module. -/
 theorem exists_iso_directSumObj_gradedDividedPowerInductionFunctor :
     ∃ E : ∀ N : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree) β),
       (gradedInductionFunctor P Λ β (Finsupp.single i m)).obj N ≅

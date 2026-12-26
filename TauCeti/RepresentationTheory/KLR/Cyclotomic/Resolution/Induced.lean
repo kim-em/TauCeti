@@ -8,19 +8,22 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Modules
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Quotient
 
+set_option doc.verso true
+
 /-!
 # Partial cyclotomic quotients as induced modules
 
-For a consecutive block placement `ι : Rₙ → Rₘ`, imposing the cyclotomic relations only on
-that block gives the induced module `Rₘ ⊗_(Rₙ) Rₙ^Λ`. The equivalence sends `x ⊗ [z]` to
-`[x * ι(z)]` and its inverse sends `[x]` to `x ⊗ 1`. It respects the ambient left action and
-the right action of the smaller cyclotomic algebra. This is the quotient-to-tensor
-identification used to obtain bases of the presenting modules from parabolic bases of `Rₘ`.
-In particular the initial and final blocks on `n + 1` strands give the two presenting
-modules of the cyclotomic induction resolution.
+For a consecutive block placement $`\iota : R_n \to R_m`, imposing the cyclotomic relations only on
+that block gives the induced module $`R_m \otimes_{R_n} R_n^\Lambda`. The equivalence sends
+$`x \otimes [z]` to $`[x \cdot \iota(z)]` and its inverse sends $`[x]` to $`x \otimes 1`. It
+respects the ambient left action and the right action of the smaller cyclotomic algebra. This is the
+quotient-to-tensor identification used to obtain bases of the presenting modules from parabolic
+bases of $`R_m`. In particular the initial and final blocks on $`n + 1` strands give the two
+presenting modules of the cyclotomic induction resolution.
 
 No basis theorem, flatness, or restriction on the parameters is required for this identification.
-The tensor product is `TauCeti.BalancedExtension`, so the smaller algebra may be noncommutative.
+The tensor product is {name}`TauCeti.BalancedExtension`, so the smaller algebra may be
+noncommutative.
 
 ## References
 

@@ -15,83 +15,92 @@ public import TauCeti.RepresentationTheory.RelativeNorm
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import TauCeti.RepresentationTheory.Coinvariants
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction in negative Tate degrees and maps in the two low degrees
 
-Let `G` be a finite group, `H ≤ G` a subgroup and `M` a `G`-representation. In every Tate degree
-there are a restriction map `tateCohomology M n ⟶ tateCohomology (Rep.res H.subtype M) n` and a
-corestriction map back, and the composite of the two is multiplication by the index `[G : H]`.
-In the degrees where the Tate complex is the complex of inhomogeneous cochains — that is, in
-degrees `≥ 1` — restriction is the ordinary restriction of group cohomology, and in the degrees
-where it is the complex of inhomogeneous chains — degrees `≤ -2` — corestriction is the ordinary
-change-of-group map of group homology, both of which Mathlib already provides. Degrees `0` and
-`-1` are the two degrees where the Tate complex is neither, being glued there by the norm map:
-degree `0` is `Mᴳ / N_G M` and degree `-1` is `ker N_G / I_G M`.
+Let $`G` be a finite group, $`H \le G` a subgroup and $`M` a $`G`-representation. In every Tate
+degree $`n` there are a restriction map from {name}`tateCohomology` of $`M` in degree $`n` to
+{name}`tateCohomology` of its restriction {name}`Rep.res` along {name}`Subgroup.subtype` of $`H`,
+and a corestriction map back, and the composite of the two is multiplication by the index
+$`[G : H]`. In the degrees where the Tate complex is the complex of inhomogeneous cochains — that
+is, in degrees $`\ge 1` — restriction is the ordinary restriction of group cohomology, and in the
+degrees where it is the complex of inhomogeneous chains — degrees $`\le -2` — corestriction is
+the ordinary change-of-group map of group homology, both of which Mathlib already provides. Degrees
+$`0` and $`-1` are the two degrees where the Tate complex is neither, being glued there by the norm
+map: degree $`0` is $`M^G / N_G M` and degree $`-1` is $`\ker N_G / I_G M`.
 
-This file supplies restriction in degrees at most `-2` by transporting the homological transfer
-through Mathlib's comparison with group homology. It also supplies all four maps in degrees `0`
-and `-1`, using the identifications of
-`TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree`. Restriction in degree `0` and
-corestriction in degree `-1` are induced by inclusions of representatives, `Mᴳ ⊆ Mᴴ` and
-`ker N_G ⊇ ker N_H`. The other two are induced by the relative norm and the relative transfer of
-`H` in `G` of `TauCeti.RepresentationTheory.RelativeNorm`: corestriction in degree `0` is the
-relative norm `N_{G/H} : Mᴴ → Mᴳ`, and restriction in degree `-1` is the relative transfer, which
-carries `ker N_G` into `ker N_H` and `I_G M` into `I_H M`.
+This file supplies restriction in degrees at most $`-2` by transporting the homological transfer
+through Mathlib's comparison with group homology. It also supplies all four maps in degrees $`0` and
+$`-1`, using the identifications of
+{module}`TauCeti.RepresentationTheory.Homological.TateCohomology.LowDegree`. Restriction in degree
+$`0` and corestriction in degree $`-1` are induced by inclusions of representatives,
+$`M^G \subseteq M^H` and $`\ker N_G \supseteq \ker N_H`. The other two are induced by the relative
+norm and the relative transfer of $`H` in $`G` of
+{module}`TauCeti.RepresentationTheory.RelativeNorm`: corestriction in degree $`0` is the relative
+norm $`N_{G/H} : M^H \to M^G`, and restriction in degree $`-1` is the relative transfer, which
+carries $`\ker N_G` into $`\ker N_H` and $`I_G M` into $`I_H M`.
 
-In both degrees the composite of restriction and corestriction is multiplication by `[G : H]`,
-because the relative norm is `[G : H] • ·` on `Mᴳ` and the relative transfer is `[G : H] • ·`
-modulo `I_G M`. In degrees at most `-2` the same identity is corestriction after transfer in group
-homology, `TauCeti.groupHomology.transfer_comp_map_subtype_id`, with corestriction taken from
-`TauCeti.RepresentationTheory.Homological.TateCohomology.NegativeCorestriction`.
+In both degrees the composite of restriction and corestriction is multiplication by $`[G : H]`,
+because the relative norm is $`[G : H] \cdot \cdot` on $`M^G` and the relative transfer is
+$`[G : H] \cdot \cdot` modulo $`I_G M`. In degrees at most $`-2` the same identity is corestriction
+after transfer in group homology, {name}`TauCeti.groupHomology.transfer_comp_map_subtype_id`, with
+corestriction taken from
+{module}`TauCeti.RepresentationTheory.Homological.TateCohomology.NegativeCorestriction`.
 
-With trivial integral coefficients, the restriction of `Rep.trivial ℤ G ℤ` to `H` is the trivial
-representation of `H`, and the identity of `ℤ` is a compatible pair between the two; the resulting
-comparison `trivialResIso` reads the order of degree-zero and the vanishing of degree-one Tate
-cohomology of `Rep.trivial ℤ H ℤ` on the restricted representation.
+With trivial integral coefficients, the restriction of the trivial representation
+{name}`Rep.trivial` of $`G` on $`\mathbb{Z}` to $`H` is the trivial representation of $`H`, and the
+identity of $`\mathbb{Z}` is a compatible pair between the two; the resulting comparison
+{forward (full := TauCeti.TateCohomology.trivialResIso)}`trivialResIso` reads the order of
+degree-zero and the vanishing of degree-one Tate cohomology of the trivial representation
+{name}`Rep.trivial` of $`H` on $`\mathbb{Z}` on the restricted representation.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.H0Res`, `TauCeti.TateCohomology.H0Cor`: restriction and corestriction
-  in degree `0`.
-* `TauCeti.TateCohomology.HNegOneRes`, `TauCeti.TateCohomology.HNegOneCor`: restriction and
-  corestriction in degree `-1`.
-* `TauCeti.TateCohomology.negSuccRes`: restriction in degree `-(n+1)` for `n > 0`.
-* `TauCeti.TateCohomology.HNegTwoRes`: the degree-`-2` specialization.
-* `TauCeti.TateCohomology.trivialResIso`: Tate cohomology of the trivial integral representation
-  of a subgroup, as Tate cohomology of the restricted trivial representation.
-* `TauCeti.TateCohomology.resTrivialTateHZeroOne`: the class of `1` in degree-zero Tate
+* {forward}`TauCeti.TateCohomology.H0Res`, {forward}`TauCeti.TateCohomology.H0Cor`: restriction and
+  corestriction in degree $`0`.
+* {forward}`TauCeti.TateCohomology.HNegOneRes`, {forward}`TauCeti.TateCohomology.HNegOneCor`:
+  restriction and corestriction in degree $`-1`.
+* {forward}`TauCeti.TateCohomology.negSuccRes`: restriction in degree $`-(n+1)` for $`n > 0`.
+* {forward}`TauCeti.TateCohomology.HNegTwoRes`: the degree-$`-2` specialization.
+* {forward}`TauCeti.TateCohomology.trivialResIso`: Tate cohomology of the trivial integral
+  representation of a subgroup, as Tate cohomology of the restricted trivial representation.
+* {forward}`TauCeti.TateCohomology.resTrivialTateHZeroOne`: the class of $`1` in degree-zero Tate
   cohomology of the restricted trivial integral representation; it generates, and is killed by
   the order of the subgroup.
 
 ## Main results
 
-* `TauCeti.TateCohomology.negSuccRes_comp_negSuccIso_hom`: negative restriction agrees with
-  homological transfer through `TauCeti.TateCohomology.negSuccIso`.
-* `TauCeti.TateCohomology.H0π_comp_H0Res`, `TauCeti.TateCohomology.H0π_comp_H0Cor`,
-  `TauCeti.TateCohomology.HNegOneπ_comp_HNegOneRes`,
-  `TauCeti.TateCohomology.HNegOneπ_comp_HNegOneCor`: the effect of each map on the class of a
-  representative.
-* `TauCeti.TateCohomology.HNegTwoRes_def`: restriction in degree `-2` is the transfer in first
-  group homology, transported through Mathlib's comparison with group homology.
-* `TauCeti.TateCohomology.HNegTwoRes_comp_isoGroupHomology_hom`: this comparison commutes
+* {forward}`TauCeti.TateCohomology.negSuccRes_comp_negSuccIso_hom`: negative restriction agrees with
+  homological transfer through {name}`TauCeti.TateCohomology.negSuccIso`.
+* {forward}`TauCeti.TateCohomology.H0π_comp_H0Res`,
+  {forward}`TauCeti.TateCohomology.H0π_comp_H0Cor`,
+  {forward}`TauCeti.TateCohomology.HNegOneπ_comp_HNegOneRes`,
+  {forward}`TauCeti.TateCohomology.HNegOneπ_comp_HNegOneCor`: the effect of each map on the class of
+  a representative.
+* {forward}`TauCeti.TateCohomology.HNegTwoRes_def`: restriction in degree $`-2` is the transfer in
+  first group homology, transported through Mathlib's comparison with group homology.
+* {forward}`TauCeti.TateCohomology.HNegTwoRes_comp_isoGroupHomology_hom`: this comparison commutes
   with restriction and homological transfer.
-* `TauCeti.TateCohomology.H0Res_comp_H0Cor`,
-  `TauCeti.TateCohomology.HNegOneRes_comp_HNegOneCor` and
-  `TauCeti.TateCohomology.negSuccRes_comp_negSuccCor`: corestriction after restriction is
+* {forward}`TauCeti.TateCohomology.H0Res_comp_H0Cor`,
+  {forward}`TauCeti.TateCohomology.HNegOneRes_comp_HNegOneCor` and
+  {forward}`TauCeti.TateCohomology.negSuccRes_comp_negSuccCor`: corestriction after restriction is
   multiplication by the index.
-* `TauCeti.TateCohomology.natCard_tateCohomology_zero_res_trivial_int_eq_card`,
-  `TauCeti.TateCohomology.isZero_tateCohomology_one_res_trivial_int`: degree-zero Tate cohomology
-  of the restricted trivial integral representation has the order of the subgroup, and its
-  degree-one Tate cohomology vanishes.
-* `TauCeti.TateCohomology.natCard_groupCohomology_two_res_trivial_int`: for a subgroup `S` of a
-  finite cyclic group, `H²(S, ℤ)` has the order of `S`.
+* {forward}`TauCeti.TateCohomology.natCard_tateCohomology_zero_res_trivial_int_eq_card`,
+  {forward}`TauCeti.TateCohomology.isZero_tateCohomology_one_res_trivial_int`: degree-zero Tate
+  cohomology of the restricted trivial integral representation has the order of the subgroup, and
+  its degree-one Tate cohomology vanishes.
+* {forward}`TauCeti.TateCohomology.natCard_groupCohomology_two_res_trivial_int`: for a subgroup $`S`
+  of a finite cyclic group, $`H^2(S, \mathbb{Z})` has the order of $`S`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IV, §6 and Chapter XIV, §4.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9 and Chapter VI, §5.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter II, §1.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6 and Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9 and Chapter VI, §5.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter II, §1.
 -/
 
 public noncomputable section
@@ -109,8 +118,8 @@ attribute [local instance] Subgroup.fintypeOfFinite Subgroup.fintypeQuotientOfFi
 
 section Negative
 
-/-- Restriction to a subgroup in Tate degree `-(n+1)`, for `n > 0`. Through Mathlib's
-negative-degree comparison, this is the transfer in `n`th group homology. -/
+/-- Restriction to a subgroup in Tate degree $`-(n+1)`, for $`n > 0`. Through Mathlib's
+negative-degree comparison, this is the transfer in {lean}`n`th group homology. -/
 def negSuccRes (n : ℕ) [NeZero n] :
     tateCohomology M (Int.negSucc n) ⟶
       tateCohomology (Rep.res H.subtype M) (Int.negSucc n) :=
@@ -120,7 +129,7 @@ def negSuccRes (n : ℕ) [NeZero n] :
         (Rep.res H.subtype M)
 
 /-- Negative-degree Tate restriction is the homological transfer through
-`TauCeti.TateCohomology.negSuccIso`. -/
+{name}`TauCeti.TateCohomology.negSuccIso`. -/
 @[reassoc (attr := simp)]
 theorem negSuccRes_comp_negSuccIso_hom (n : ℕ) [NeZero n] :
     negSuccRes M H n ≫ (negSuccIso (Rep.res H.subtype M) n).hom =
@@ -132,18 +141,18 @@ theorem negSuccRes_comp_negSuccIso_hom (n : ℕ) [NeZero n] :
   -- holds by `rfl`.
   exact (Iso.eq_comp_inv _).1 (by rfl)
 
-/-- Restriction to a subgroup in degree `-2` Tate cohomology. Under the comparison with first
+/-- Restriction to a subgroup in degree $`-2` Tate cohomology. Under the comparison with first
 group homology, this is the homological transfer. -/
 def HNegTwoRes :
     tateCohomology M (-2) ⟶ tateCohomology (Rep.res H.subtype M) (-2) :=
   negSuccRes M H 1
 
-/-- Degree-`-2` restriction is the degree-one instance of negative restriction. -/
+/-- Degree-$`-2` restriction is the degree-one instance of negative restriction. -/
 theorem HNegTwoRes_eq_negSuccRes : HNegTwoRes M H = negSuccRes M H 1 :=
   (rfl)
 
-/-- Restriction in Tate degree `-2` is the transfer in first group homology, transported through
-Mathlib's negative-degree comparison `TateCohomology.isoGroupHomology`. -/
+/-- Restriction in Tate degree $`-2` is the transfer in first group homology, transported through
+Mathlib's negative-degree comparison {name}`TateCohomology.isoGroupHomology`. -/
 theorem HNegTwoRes_def :
     HNegTwoRes M H =
       (_root_.TateCohomology.isoGroupHomology (-2) 1 (by norm_num)).hom.app M ≫
@@ -152,7 +161,7 @@ theorem HNegTwoRes_def :
             (Rep.res H.subtype M) := by
   rfl
 
-/-- Restriction in degree `-2` commutes with the comparison to first group homology. -/
+/-- Restriction in degree $`-2` commutes with the comparison to first group homology. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem HNegTwoRes_comp_isoGroupHomology_hom :
     HNegTwoRes M H ≫ (_root_.TateCohomology.isoGroupHomology (-2) 1 rfl).hom.app
@@ -163,7 +172,7 @@ theorem HNegTwoRes_comp_isoGroupHomology_hom :
     ((HNegTwoRes_def _ _).trans (Category.assoc _ _ _).symm)
 
 /-- Restriction followed by corestriction is multiplication by the index, in every Tate degree
-`-(n+1)` with `n > 0`. -/
+$`-(n+1)` with $`n > 0`. -/
 @[reassoc, elementwise]
 theorem negSuccRes_comp_negSuccCor (n : ℕ) [NeZero n] :
     negSuccRes M H n ≫ negSuccCor M H.subtype n =
@@ -195,21 +204,21 @@ private theorem h0_cor_le :
   exact ⟨y, by simp [Representation.relNorm_norm_apply]⟩
 
 /-- Restriction to a subgroup in degree zero Tate cohomology, induced by the inclusion of the
-invariants `Mᴳ ⊆ Mᴴ`. -/
+invariants $`M^G \subseteq M^H`. -/
 def H0Res : tateCohomology M 0 ⟶ tateCohomology (Rep.res H.subtype M) 0 :=
   (H0IsoNormQuotient M).hom ≫
     ModuleCat.ofHom (Submodule.mapQ _ _ _ (h0_res_le M H)) ≫
     (H0IsoNormQuotient (Rep.res H.subtype M)).inv
 
 /-- Corestriction from a subgroup in degree zero Tate cohomology, induced by the relative norm
-`Mᴴ → Mᴳ`. -/
+$`M^H \to M^G`. -/
 def H0Cor : tateCohomology (Rep.res H.subtype M) 0 ⟶ tateCohomology M 0 :=
   (H0IsoNormQuotient (Rep.res H.subtype M)).hom ≫
     ModuleCat.ofHom (Submodule.mapQ _ _ _ (h0_cor_le M H)) ≫
     (H0IsoNormQuotient M).inv
 
-/-- Restriction in degree zero sends the class of a `G`-invariant element to the class of the
-same element, viewed as an `H`-invariant element. -/
+/-- Restriction in degree zero sends the class of a {lean}`G`-invariant element to the class of the
+same element, viewed as an {lean}`H`-invariant element. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem H0π_comp_H0Res :
     H0π M ≫ H0Res M H =
@@ -220,8 +229,8 @@ theorem H0π_comp_H0Res :
   exact ModuleCat.comp_conj_mapQ _ _ (H0π_comp_H0IsoNormQuotient_hom _)
     (H0π_comp_H0IsoNormQuotient_hom _) _ _
 
-/-- Corestriction in degree zero sends the class of an `H`-invariant element to the class of its
-relative norm. -/
+/-- Corestriction in degree zero sends the class of an {lean}`H`-invariant element to the class of
+its relative norm. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem H0π_comp_H0Cor :
     H0π (Rep.res H.subtype M) ≫ H0Cor M H =
@@ -268,22 +277,22 @@ private theorem hNegOne_cor_le :
         ((Coinvariants.ker M.ρ).submoduleOf (ker M.ρ.norm)) :=
   fun _ hx => M.ρ.coinvariantsKer_comp_le H.subtype hx
 
-/-- Restriction to a subgroup in degree `-1` Tate cohomology, induced by the relative transfer. -/
+/-- Restriction to a subgroup in degree $`-1` Tate cohomology, induced by the relative transfer. -/
 def HNegOneRes :
     tateCohomology M (-1) ⟶ tateCohomology (Rep.res H.subtype M) (-1) :=
   (HNegOneIsoNormKernelQuotient M).hom ≫
     ModuleCat.ofHom (Submodule.mapQ _ _ _ (hNegOne_res_le M H)) ≫
     (HNegOneIsoNormKernelQuotient (Rep.res H.subtype M)).inv
 
-/-- Corestriction from a subgroup in degree `-1` Tate cohomology, induced by the inclusion of the
-kernel of the norm of `H` in the kernel of the norm of `G`. -/
+/-- Corestriction from a subgroup in degree $`-1` Tate cohomology, induced by the inclusion of the
+kernel of the norm of {lean}`H` in the kernel of the norm of {lean}`G`. -/
 def HNegOneCor :
     tateCohomology (Rep.res H.subtype M) (-1) ⟶ tateCohomology M (-1) :=
   (HNegOneIsoNormKernelQuotient (Rep.res H.subtype M)).hom ≫
     ModuleCat.ofHom (Submodule.mapQ _ _ _ (hNegOne_cor_le M H)) ≫
     (HNegOneIsoNormKernelQuotient M).inv
 
-/-- Restriction in degree `-1` sends the class of a norm-zero element to the class of its
+/-- Restriction in degree $`-1` sends the class of a norm-zero element to the class of its
 relative transfer. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem HNegOneπ_comp_HNegOneRes :
@@ -294,7 +303,7 @@ theorem HNegOneπ_comp_HNegOneRes :
   exact ModuleCat.comp_conj_mapQ _ _ (HNegOneπ_comp_HNegOneIsoNormKernelQuotient_hom _)
     (HNegOneπ_comp_HNegOneIsoNormKernelQuotient_hom _) _ _
 
-/-- Corestriction in degree `-1` sends the class of a norm-zero element to the class of the same
+/-- Corestriction in degree $`-1` sends the class of a norm-zero element to the class of the same
 element. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem HNegOneπ_comp_HNegOneCor :
@@ -306,7 +315,7 @@ theorem HNegOneπ_comp_HNegOneCor :
   exact ModuleCat.comp_conj_mapQ _ _ (HNegOneπ_comp_HNegOneIsoNormKernelQuotient_hom _)
     (HNegOneπ_comp_HNegOneIsoNormKernelQuotient_hom _) _ _
 
-/-- Corestriction of the restriction of a degree `-1` class is the index multiple of it. -/
+/-- Corestriction of the restriction of a degree $`-1` class is the index multiple of it. -/
 theorem HNegOneCor_comp_HNegOneRes_apply (x : tateCohomology M (-1)) :
     HNegOneCor M H (HNegOneRes M H x) = H.index • x := by
   induction x using HNegOne_induction_on with
@@ -315,13 +324,13 @@ theorem HNegOneCor_comp_HNegOneRes_apply (x : tateCohomology M (-1)) :
       HNegOneπ_eq_iff]
     simp [Submodule.submoduleOf, Representation.relTransfer_sub_index_nsmul_mem]
 
-/-- Restriction followed by corestriction is multiplication by the index, in degree `-1`. -/
+/-- Restriction followed by corestriction is multiplication by the index, in degree $`-1`. -/
 theorem HNegOneRes_comp_HNegOneCor :
     HNegOneRes M H ≫ HNegOneCor M H = H.index • 𝟙 (tateCohomology M (-1)) := by
   ext x
   simpa using HNegOneCor_comp_HNegOneRes_apply M H x
 
-/-- **Tate restriction in degree `-1` is natural in the coefficient representation.** -/
+/-- *Tate restriction in degree $`-1` is natural in the coefficient representation.* -/
 @[reassoc]
 theorem HNegOneRes_natural {N : Rep R G} (f : M ⟶ N) :
     (tateCohomologyFunctor (-1)).map f ≫ HNegOneRes N H =
@@ -356,43 +365,44 @@ section TrivialInt
 variable {G : Type} [Group G] [Finite G]
 
 omit [Finite G] in
-/-- The identity of `ℤ` intertwines the trivial representation of a subgroup `S` of `G` with the
-restriction to `S` of the trivial representation of `G`. -/
+/-- The identity of $`\mathbb{Z}` intertwines the trivial representation of a subgroup {lean}`S` of
+{lean}`G` with the restriction to {lean}`S` of the trivial representation of {lean}`G`. -/
 theorem isIntertwiningMap_trivial_res (S : Subgroup G) :
     (Rep.trivial ℤ S ℤ).ρ.IsIntertwiningMap
       ((Rep.res S.subtype (Rep.trivial ℤ G ℤ)).ρ.comp ((MulEquiv.refl S : S ≃* S) : S →* S))
       (LinearEquiv.refl ℤ ℤ) :=
   Rep.isIntertwiningMap_trivial ℤ _
 
-/-- Tate cohomology of the trivial integral representation of a subgroup `S` of `G`, identified
-with Tate cohomology of the restriction to `S` of the trivial integral representation of `G`. -/
+/-- Tate cohomology of the trivial integral representation of a subgroup {lean}`S` of {lean}`G`,
+identified with Tate cohomology of the restriction to {lean}`S` of the trivial integral
+representation of {lean}`G`. -/
 def trivialResIso (S : Subgroup G) (n : ℤ) :
     tateCohomology (Rep.trivial ℤ S ℤ) n ≅
       tateCohomology (Rep.res S.subtype (Rep.trivial ℤ G ℤ)) n :=
   _root_.TateCohomology.mapIso (MulEquiv.refl S) (LinearEquiv.refl ℤ ℤ)
     (fun g ↦ LinearMap.ext ((isIntertwiningMap_trivial_res S).isIntertwining g)) n
 
-/-- The comparison `trivialResIso` is the Tate map attached to the compatible pair
-`isIntertwiningMap_trivial_res`. -/
+/-- The comparison {name}`trivialResIso` is the Tate map attached to the compatible pair
+{name}`isIntertwiningMap_trivial_res`. -/
 @[simp]
 theorem trivialResIso_hom (S : Subgroup G) (n : ℤ) :
     (trivialResIso S n).hom =
       _root_.TateCohomology.map (MulEquiv.refl S) (isIntertwiningMap_trivial_res S).toRes n :=
   mapIso_hom_eq_map_toRes (isIntertwiningMap_trivial_res S) n
 
-/-- The class of `1 ∈ ℤ` in degree-zero Tate cohomology of the restriction to `S` of the trivial
-integral representation of `G`. -/
+/-- The class of $`1 \in \mathbb{Z}` in degree-zero Tate cohomology of the restriction to {lean}`S`
+of the trivial integral representation of {lean}`G`. -/
 def resTrivialTateHZeroOne (S : Subgroup G) :
     tateCohomology (Rep.res S.subtype (Rep.trivial ℤ G ℤ)) 0 :=
   H0π _ ⟨1, fun _ ↦ rfl⟩
 
-/-- The class of `1` is the degree-zero projection of the invariant `1`. -/
+/-- The class of $`1` is the degree-zero projection of the invariant $`1`. -/
 theorem resTrivialTateHZeroOne_def (S : Subgroup G) :
     resTrivialTateHZeroOne S = H0π _ ⟨1, fun _ ↦ rfl⟩ :=
   (rfl)
 
 /-- Every degree-zero class of the restricted trivial integral representation is an integer
-multiple of the class of `1`. -/
+multiple of the class of $`1`. -/
 theorem exists_zsmul_resTrivialTateHZeroOne_eq (S : Subgroup G)
     (x : tateCohomology (Rep.res S.subtype (Rep.trivial ℤ G ℤ)) 0) :
     ∃ n : ℤ, n • resTrivialTateHZeroOne S = x := by
@@ -403,7 +413,7 @@ theorem exists_zsmul_resTrivialTateHZeroOne_eq (S : Subgroup G)
     congr 1
     exact Subtype.ext (by simp)
 
-/-- The order of the subgroup kills the class of `1`. -/
+/-- The order of the subgroup kills the class of $`1`. -/
 theorem natCard_zsmul_resTrivialTateHZeroOne (S : Subgroup G) :
     (Nat.card S : ℤ) • resTrivialTateHZeroOne S = 0 := by
   rw [resTrivialTateHZeroOne_def, ← map_zsmul]
@@ -418,15 +428,15 @@ theorem natCard_tateCohomology_zero_res_trivial_int_eq_card (S : Subgroup G) :
     (natCard_tateCohomology_zero_trivial_int_eq_card S)
 
 /-- Degree-one Tate cohomology of the restricted trivial integral representation vanishes: it is
-`H¹(S, ℤ) = Hom(S, ℤ) = 0`. -/
+$`H^1(S, \mathbb{Z}) = \operatorname{Hom}(S, \mathbb{Z}) = 0`. -/
 theorem isZero_tateCohomology_one_res_trivial_int (S : Subgroup G) :
     Limits.IsZero (tateCohomology (Rep.res S.subtype (Rep.trivial ℤ G ℤ)) 1) :=
   ((TauCeti.groupCohomology.isZero_H1_of_isTrivial (Rep.trivial ℤ S ℤ)).of_iso
     ((TateCohomology.isoGroupCohomology 1).app (Rep.trivial ℤ S ℤ))).of_iso
       (trivialResIso S 1).symm
 
-/-- For a subgroup `S` of a finite cyclic group `G`, the second cohomology `H²(S, ℤ)` of the
-restricted trivial integral representation has `|S|` elements. -/
+/-- For a subgroup {lean}`S` of a finite cyclic group {lean}`G`, the second cohomology
+$`H^2(S, \mathbb{Z})` of the restricted trivial integral representation has $`|S|` elements. -/
 theorem natCard_groupCohomology_two_res_trivial_int [IsCyclic G] (S : Subgroup G) :
     Nat.card (groupCohomology (Rep.res S.subtype (Rep.trivial ℤ G ℤ)) 2) = Nat.card S := by
   -- `S` is cyclic, so `H²(S, ℤ) = Ĥ²(S, ℤ)` has the order of `Ĥ⁰(S, ℤ)` by periodicity.

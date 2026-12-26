@@ -9,30 +9,36 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.Matrix.Spanning
 public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.OfGL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of the reductions of a spanning matrix representation
 
-If the image of a monoid homomorphism `u : M →* M_n(R)` spans the matrix algebra `M_n(R)`, then
-for every ring homomorphism `f : R →+* k` to a field the representation `g ↦ (u g).map f` of `M`
-on `kⁿ` is irreducible, for `n` nonempty: its image spans `M_n(k)`
-(`Matrix.span_range_map_eq_top`), and a monoid acting through a spanning image acts irreducibly
-(`AlgHom.isIrreducible_toMonoidHom_comp_of_span_eq_top`). Since spanning survives every extension
-of `k`, the reduction is even absolutely irreducible. For `R` local and `f` the residue map this
-is the absolute irreducibility of the residual representation.
+If the image of a monoid homomorphism $`u` from $`M` to $`M_n(R)` spans the matrix algebra
+$`M_n(R)`, then for every ring homomorphism $`f \colon R \to k` to a field the representation
+$`g \mapsto f(u(g))` (with $`f` applied entrywise) of $`M` on $`k^n` is irreducible, for $`n`
+nonempty: its image spans $`M_n(k)` ({name}`Matrix.span_range_map_eq_top`), and a monoid acting
+through a spanning image acts irreducibly
+({name}`AlgHom.isIrreducible_toMonoidHom_comp_of_span_eq_top`). Since spanning survives every
+extension of $`k`, the reduction is even absolutely irreducible. For $`R` local and $`f` the residue
+map this is the absolute irreducibility of the residual representation.
 
 ## Main results
 
-* `MonoidHom.isIrreducible_map_of_span_range_eq_top`: a spanning `u : M →* M_n(R)` has
-  irreducible reductions along every ring homomorphism to a field.
-* `MonoidHom.isIrreducible_ofGL_map_of_span_range_eq_top`: the same for a homomorphism
-  `ρ : M →* GL_n(R)` whose values span `M_n(R)`, stated with `Representation.ofGL`.
+* {forward}`MonoidHom.isIrreducible_map_of_span_range_eq_top`: a spanning $`u` from $`M` to
+  $`M_n(R)` has irreducible reductions along every ring homomorphism to a field.
+* {forward}`MonoidHom.isIrreducible_ofGL_map_of_span_range_eq_top`: the same for a homomorphism
+  $`\rho` from $`M` to $`\operatorname{GL}_n(R)` whose values span $`M_n(R)`, stated with
+  {name}`Representation.ofGL`.
 
 ## Provenance
 
-Adapted from `New.Selmer.eq_bot_or_eq_top_of_span_eq_top` in
-`src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma that an invariant submodule is trivial or everything when the image
+spans in
+[src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -43,12 +49,13 @@ namespace MonoidHom
 
 variable {R n : Type*} [CommSemiring R] [Fintype n] [DecidableEq n]
 
-/-- **A spanning image has absolutely irreducible reductions.** If the image of a monoid
-homomorphism `u : M →* M_n(R)` spans `M_n(R)`, then for every ring homomorphism `f : R →+* k` to a
-field and `n` nonempty, the representation `g ↦ (u g).map f` of `M` on `kⁿ` is irreducible: its
-image spans `M_n(k)` (`Matrix.span_range_map_eq_top`), so it stays irreducible after any extension
-of `k`. For `R` local and `f` the residue map this is the absolute irreducibility of the residual
-representation. -/
+/-- *A spanning image has absolutely irreducible reductions.* If the image of a monoid homomorphism
+$`u` from $`M` to $`M_n(R)` spans $`M_n(R)`, then for every ring homomorphism {lean}`f : R →+* k` to
+a field and {lean}`n` nonempty, the representation $`g \mapsto f(u(g))` (with $`f` applied
+entrywise) of {lean}`M` on $`k^n` is irreducible: its image spans $`M_n(k)`
+({name}`Matrix.span_range_map_eq_top`), so it stays irreducible after any extension of {lean}`k`.
+For {lean}`R` local and {lean}`f` the residue map this is the absolute irreducibility of the
+residual representation. -/
 theorem isIrreducible_map_of_span_range_eq_top {M k : Type*} [Monoid M] [Field k] [Nonempty n]
     (u : M →* Matrix n n R) (hu : span R (Set.range u) = ⊤) (f : R →+* k) :
     Representation.IsIrreducible
@@ -59,11 +66,13 @@ theorem isIrreducible_map_of_span_range_eq_top {M k : Type*} [Monoid M] [Field k
     ((f.mapMatrix (m := n)).toMonoidHom.comp u)
     (Matrix.span_range_map_eq_top f hu)
 
-/-- **A spanning image in `GL_n` has absolutely irreducible reductions.** If the values of a monoid
-homomorphism `ρ : M →* GL_n(R)` span `M_n(R)`, then for every ring homomorphism `f : R →+* k` to a
-field and `n` nonempty, the representation of `M` on `kⁿ` given by `ρ` followed by `f` is
-irreducible. This is `MonoidHom.isIrreducible_map_of_span_range_eq_top` for the underlying
-matrices of `ρ`. -/
+/-- *A spanning image in $`\operatorname{GL}_n` has absolutely irreducible reductions.* If the
+values of a monoid homomorphism $`\rho` from $`M` to $`\operatorname{GL}_n(R)` span $`M_n(R)`, then
+for every ring homomorphism {lean}`f : R →+* k` to a field and {lean}`n` nonempty, the
+representation of {lean}`M` on $`k^n` given by {lean}`ρ` followed by {lean}`f` is irreducible. This
+is {name}`MonoidHom.isIrreducible_map_of_span_range_eq_top` for the underlying matrices of
+{lean}`ρ`.
+-/
 theorem isIrreducible_ofGL_map_of_span_range_eq_top {R M k : Type*} [CommRing R] [Monoid M]
     [Field k] [Nonempty n] (ρ : M →* Matrix.GeneralLinearGroup n R)
     (hρ : span R (Set.range fun g ↦ (ρ g : Matrix n n R)) = ⊤) (f : R →+* k) :

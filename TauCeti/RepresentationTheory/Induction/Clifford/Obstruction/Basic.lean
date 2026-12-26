@@ -7,59 +7,65 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.ProjectiveExtension
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.SchurMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford obstruction
 
-Let `N` be a normal subgroup of `G`, let `A` be a nonzero finite-dimensional representation of
-`N` over a field `k` with only scalar equivariant endomorphisms, and let `T = inertia A`. Whether
-`A` extends to an ordinary representation of `T` is governed by a class in the Schur multiplier
-`H²(T/N, kˣ)` of the *quotient* `T/N`, the **Clifford obstruction**
-`TauCeti.cliffordObstruction A hScalar`. The hypothesis `hScalar` is stated on the native
-categorical endomorphisms; algebraic closure, simplicity, and characteristic zero are not
-required. For a simple representation over an algebraically closed field, Mathlib's
-`CategoryTheory.endomorphism_simple_eq_smul_id` supplies `hScalar`.
+Let $`N` be a normal subgroup of $`G`, let $`A` be a nonzero finite-dimensional representation of
+$`N` over a field $`k` with only scalar equivariant endomorphisms, and let
+$`T = \operatorname{inertia}(A)`. Whether $`A` extends to an ordinary representation of $`T` is
+governed by a class in the Schur multiplier $`H^2(T/N, k^x)` of the _quotient_ $`T/N`, the *Clifford
+obstruction* {forward}`TauCeti.cliffordObstruction` of $`A` and hScalar. The hypothesis hScalar is
+stated on the native categorical endomorphisms; algebraic closure, simplicity, and characteristic
+zero are not required. For a simple representation over an algebraically closed field, Mathlib's
+{name}`CategoryTheory.endomorphism_simple_eq_smul_id` supplies hScalar.
 
-The class comes from a projective extension of `A` to `T` chosen compatibly with `N`
-(`TauCeti.IsProjectiveInertiaExtension`): a projective representation `ρ` of `T` on `A` that agrees
-with `A` on `N` and whose factor set is inflated from a factor set `β` on `T/N`. Such an extension
-exists (`TauCeti.exists_isProjectiveInertiaExtension`): starting from any projective extension
-implementing conjugation on `N`, redefine it on each coset `tN` from its value at a chosen coset
-representative, so that `ρ (t * n) = ρ t ∘ A n`. The factor set is then trivial whenever one of its
-arguments lies in `N`, and so descends to `T/N` (`TauCeti.IsFactorSet.exists_eq_apply_mk`).
+The class comes from a projective extension of $`A` to $`T` chosen compatibly with $`N`
+({forward}`TauCeti.IsProjectiveInertiaExtension`): a projective representation $`\rho` of $`T` on
+$`A` that agrees with $`A` on $`N` and whose factor set is inflated from a factor set $`\beta` on
+$`T/N`. Such an extension exists ({forward}`TauCeti.exists_isProjectiveInertiaExtension`): starting
+from any projective extension implementing conjugation on $`N`, redefine it on each coset $`tN` from
+its value at a chosen coset representative, so that $`\rho(t \cdot n) = \rho(t) \circ A(n)`. The
+factor set is then trivial whenever one of its arguments lies in $`N`, and so descends to $`T/N`
+({name}`TauCeti.IsFactorSet.exists_eq_apply_mk`).
 
 The extension is not unique, but its class is
-(`TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq`): by Schur's lemma two such
-extensions differ by scalars, which are constant on the cosets of `N`, so the two factor sets on
-`T/N` differ by a coboundary. The Clifford obstruction is the common class, and it vanishes exactly
-when `A` extends to a representation of its inertia group
-(`TauCeti.cliffordObstruction_eq_zero_iff`).
+({forward}`TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq`): by Schur's lemma two
+such extensions differ by scalars, which are constant on the cosets of $`N`, so the two factor sets
+on $`T/N` differ by a coboundary. The Clifford obstruction is the common class, and it vanishes
+exactly when $`A` extends to a representation of its inertia group
+({forward}`TauCeti.cliffordObstruction_eq_zero_iff`).
 
 ## Main definitions
 
-* `TauCeti.IsProjectiveInertiaExtension A ρ β`: `ρ` is a projective representation of
-  `inertia A` on `A` that restricts to `A` on `N` and whose factor set is inflated from `β`.
-* `TauCeti.IsProjectiveInertiaExtension.factorSet`: the factor set `β` on the inertia quotient,
-  bundled as a `TauCeti.FactorSet`.
-* `TauCeti.cliffordObstruction A hScalar`: the obstruction in `H²(inertia A ⧸ N, kˣ)`.
+* {forward}`TauCeti.IsProjectiveInertiaExtension` applied to A, ρ and β: $`\rho` is a projective
+  representation of $`\operatorname{inertia}(A)` on $`A` that restricts to $`A` on $`N` and whose
+  factor set is inflated from $`\beta`.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.factorSet`: the factor set $`\beta` on the inertia
+  quotient, bundled as a {name}`TauCeti.FactorSet`.
+* {forward}`TauCeti.cliffordObstruction` applied to A and hScalar: the obstruction in
+  $`H^2(\operatorname{inertia}(A) / N, k^x)`.
 
 ## Main results
 
-* `TauCeti.exists_isProjectiveInertiaExtension`: a compatible projective extension exists.
-* `TauCeti.IsProjectiveInertiaExtension.apply_apply_conjNormal`: its operators implement
-  conjugation on `N`.
-* `TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq`: any two compatible projective
-  extensions have the same class, and
-  `TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction`: that
-  class is the Clifford obstruction.
-* `TauCeti.cliffordObstruction_eq_zero_iff`: **`A` extends to a representation of its inertia
-  group if and only if its Clifford obstruction vanishes.**
+* {forward}`TauCeti.exists_isProjectiveInertiaExtension`: a compatible projective extension exists.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.apply_apply_conjNormal`: its operators implement
+  conjugation on $`N`.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq`: any two compatible
+  projective extensions have the same class, and
+  {forward}`TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction`:
+  that class is the Clifford obstruction.
+* {forward}`TauCeti.cliffordObstruction_eq_zero_iff`: *$`A` extends to a representation of its
+  inertia group if and only if its Clifford obstruction vanishes.*
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976), Chapter 11
+* I. M. Isaacs, _Character Theory of Finite Groups_, AMS Chelsea (1976), Chapter 11
   (Theorems 11.2 and 11.7).
-* G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985).
 -/
 
 public section
@@ -75,24 +81,26 @@ section Extension
 variable {k : Type u} {G : Type v} [CommRing k] [Group G] {N : Subgroup G} [N.Normal]
   (A : FDRep k N)
 
-/-- An element of `N` is trivial in the inertia quotient. -/
+/-- An element of {lean}`N` is trivial in the inertia quotient. -/
 private theorem mk_inclusion_eq_one (n : N) :
     ((Subgroup.inclusion (le_inertia A) n : inertia A) : inertia A ⧸ N.subgroupOf (inertia A))
       = 1 :=
   (QuotientGroup.eq_one_iff _).2 (Subgroup.mem_subgroupOf.2 n.property)
 
-/-- **A projective extension of `A` to its inertia group, compatible with `N`**: a projective
-representation `ρ` of `inertia A` on `A` that restricts to `A` on `N` and whose factor set is
-inflated from the factor set `β` on the inertia quotient `inertia A ⧸ N`. Its operators implement
-conjugation on `N` (`TauCeti.IsProjectiveInertiaExtension.apply_apply_conjNormal`), and the class
-of `β` is the Clifford obstruction of `A`
-(`TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction`). -/
+/-- *A projective extension of {lean}`A` to its inertia group, compatible with {lean}`N`*: a
+projective representation {lean}`ρ` of {lean}`inertia A` on {lean}`A` that restricts to {lean}`A` on
+{lean}`N` and whose factor set is inflated from the factor set {lean}`β` on the inertia quotient
+$`\operatorname{inertia}(A) / N`. Its operators implement conjugation on {lean}`N`
+({forward}`TauCeti.IsProjectiveInertiaExtension.apply_apply_conjNormal`), and the class of {lean}`β`
+is the Clifford obstruction of {lean}`A`
+({forward}`TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction`).
+-/
 structure IsProjectiveInertiaExtension (ρ : inertia A → A ≃ₗ[k] A)
     (β : inertia A ⧸ N.subgroupOf (inertia A) → inertia A ⧸ N.subgroupOf (inertia A) → kˣ) :
     Prop where
-  /-- `ρ` is a projective representation whose factor set is inflated from `β`. -/
+  /-- {lean}`ρ` is a projective representation whose factor set is inflated from {lean}`β`. -/
   isProjectiveRep : IsProjectiveRep ρ fun s t ↦ β s t
-  /-- `ρ` restricts to `A` on `N`. -/
+  /-- {lean}`ρ` restricts to {lean}`A` on {lean}`N`. -/
   apply_inclusion (n : N) (x : A) : ρ (Subgroup.inclusion (le_inertia A) n) x = A.ρ n x
 
 namespace IsProjectiveInertiaExtension
@@ -107,22 +115,22 @@ theorem isFactorSet : IsFactorSet β :=
   IsFactorSet.of_comp (QuotientGroup.mk' _) (QuotientGroup.mk'_surjective _)
     h.isProjectiveRep.isFactorSet
 
-/-- Multiplying on the right by an element of `N` composes with its action. -/
+/-- Multiplying on the right by an element of {lean}`N` composes with its action. -/
 theorem apply_mul_inclusion (t : inertia A) (n : N) (x : A) :
     ρ (t * Subgroup.inclusion (le_inertia A) n) x = ρ t (A.ρ n x) := by
   have hmul := h.isProjectiveRep.mul_apply t (Subgroup.inclusion (le_inertia A) n) x
   rw [h.apply_inclusion, mk_inclusion_eq_one, h.isFactorSet.one_right] at hmul
   simpa using hmul.symm
 
-/-- Multiplying on the left by an element of `N` composes with its action. -/
+/-- Multiplying on the left by an element of {lean}`N` composes with its action. -/
 theorem apply_inclusion_mul (n : N) (t : inertia A) (x : A) :
     ρ (Subgroup.inclusion (le_inertia A) n * t) x = A.ρ n (ρ t x) := by
   have hmul := h.isProjectiveRep.mul_apply (Subgroup.inclusion (le_inertia A) n) t x
   rw [h.apply_inclusion, mk_inclusion_eq_one, h.isFactorSet.one_left] at hmul
   simpa using hmul.symm
 
-/-- **The operators of a compatible projective extension implement conjugation on `N`**:
-`ρ t ∘ A n = A (t n t⁻¹) ∘ ρ t`. -/
+/-- *The operators of a compatible projective extension implement conjugation on {lean}`N`*:
+$`\rho(t) \circ A(n) = A(t n t^{-1}) \circ \rho(t)`. -/
 theorem apply_apply_conjNormal (t : inertia A) (n : N) (x : A) :
     ρ t (A.ρ n x) = A.ρ (MulAut.conjNormal (t : G) n) (ρ t x) := by
   rw [← h.apply_mul_inclusion, ← h.apply_inclusion_mul]
@@ -136,7 +144,7 @@ attribute [local instance] trivialMulDistribMulAction
 
 omit h in
 /-- The factor set on the inertia quotient of a compatible projective extension, bundled as a
-`TauCeti.FactorSet` for the trivial action of the quotient on `kˣ`. -/
+{name}`TauCeti.FactorSet` for the trivial action of the quotient on $`k^x`. -/
 noncomputable def factorSet (h : IsProjectiveInertiaExtension A ρ β) :
     FactorSet (inertia A ⧸ N.subgroupOf (inertia A)) kˣ :=
   letI := h.isFactorSet
@@ -163,10 +171,11 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] {N : Subgroup G}
 include hScalar
 
 omit [Nontrivial A] in
-/-- The construction behind `TauCeti.exists_isProjectiveInertiaExtension`: from a projective
-extension `ρ₀` of `A` to its inertia group, choose coset representatives `s t` and put
-`ρ t = ρ₀ (s t) ∘ A (m t)`. The result is a family of linear automorphisms of `A` that is `1`
-at `1`, absorbs the action of `N` on either side and intertwines conjugation by `t` on `N`. -/
+/-- The construction behind {forward}`TauCeti.exists_isProjectiveInertiaExtension`: from a
+projective extension $`\rho_0` of {lean}`A` to its inertia group, choose coset representatives
+$`s(t)` and put $`\rho(t) = \rho_0(s(t)) \circ A(m(t))`. The result is a family of linear
+automorphisms of {lean}`A` that is $`1` at $`1`, absorbs the action of {lean}`N` on either side and
+intertwines conjugation by $`t` on {lean}`N`. -/
 private theorem exists_linearEquiv_inertia_apply_mul_inclusion :
     ∃ ρ : inertia A → A ≃ₗ[k] A, ρ 1 = 1 ∧
       (∀ (t : inertia A) (n : N) (x : A),
@@ -224,8 +233,9 @@ private theorem exists_linearEquiv_inertia_apply_mul_inclusion :
     rw [hn, hρmul, hρconj, hc]
   exact ⟨ρ, hρ1, hρmul, hρconj, hιmul⟩
 
-/-- A nonzero representation with scalar equivariant endomorphisms extends projectively to
-its inertia group, agreeing with `A` on `N` with factor set inflated from the inertia quotient. -/
+/-- A nonzero representation with scalar equivariant endomorphisms extends projectively to its
+inertia group, agreeing with {lean}`A` on {lean}`N` with factor set inflated from the inertia
+quotient. -/
 theorem exists_isProjectiveInertiaExtension :
     ∃ ρ β, IsProjectiveInertiaExtension A ρ β := by
   classical
@@ -271,8 +281,8 @@ namespace IsProjectiveInertiaExtension
 variable {ρ ρ' : inertia A → A ≃ₗ[k] A}
   {β β' : inertia A ⧸ N.subgroupOf (inertia A) → inertia A ⧸ N.subgroupOf (inertia A) → kˣ}
 
-/-- **Any two compatible projective extensions of `A` to its inertia group have the same class in
-the Schur multiplier of the inertia quotient.** -/
+/-- *Any two compatible projective extensions of {lean}`A` to its inertia group have the same class
+in the Schur multiplier of the inertia quotient.* -/
 theorem cohomologyClass_factorSet_eq (h : IsProjectiveInertiaExtension A ρ β)
     (h' : IsProjectiveInertiaExtension A ρ' β') :
     h'.factorSet.cohomologyClass = h.factorSet.cohomologyClass := by
@@ -318,19 +328,19 @@ theorem cohomologyClass_factorSet_eq (h : IsProjectiveInertiaExtension A ρ β)
 end IsProjectiveInertiaExtension
 
 variable (A) in
-/-- The Clifford obstruction of a nonzero representation `A` of a normal subgroup `N` with
-scalar equivariant endomorphisms: the class in `H²(inertia A ⧸ N, kˣ)` of the factor set of any
-compatible projective extension (`TauCeti.IsProjectiveInertiaExtension`). It does not depend
-on the extension
-(`TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction`), and it
-vanishes exactly when `A` extends to a representation of its inertia group
-(`TauCeti.cliffordObstruction_eq_zero_iff`). -/
+/-- The Clifford obstruction of a nonzero representation {lean}`A` of a normal subgroup {lean}`N`
+with scalar equivariant endomorphisms: the class in $`H^2(\operatorname{inertia}(A) / N, k^x)` of
+the factor set of any compatible projective extension
+({name}`TauCeti.IsProjectiveInertiaExtension`). It does not depend on the extension
+({forward}`TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction`),
+and it vanishes exactly when {lean}`A` extends to a representation of its inertia group
+({forward}`TauCeti.cliffordObstruction_eq_zero_iff`). -/
 noncomputable def cliffordObstruction
     (hScalar : ∀ f : A ⟶ A, ∃ c : k, c • 𝟙 A = f) :
     schurMultiplier k (inertia A ⧸ N.subgroupOf (inertia A)) :=
   (exists_isProjectiveInertiaExtension A hScalar).choose_spec.choose_spec.factorSet.cohomologyClass
 
-/-- **The Clifford obstruction is the class of every compatible projective extension.** -/
+/-- *The Clifford obstruction is the class of every compatible projective extension.* -/
 theorem IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction
     {ρ : inertia A → A ≃ₗ[k] A}
     {β : inertia A ⧸ N.subgroupOf (inertia A) → inertia A ⧸ N.subgroupOf (inertia A) → kˣ}

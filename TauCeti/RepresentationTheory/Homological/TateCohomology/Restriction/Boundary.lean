@@ -8,21 +8,23 @@ module
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Basic
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting.LowDegree
 
+set_option doc.verso true
+
 /-!
 # Restriction across the boundary of the Tate complex
 
-Restriction commutes with the connecting map from degree `-1` to degree zero. These degrees
+Restriction commutes with the connecting map from degree $`-1` to degree zero. These degrees
 straddle the norm differential joining chains to cochains: restriction acts by relative transfer
 on the norm kernel and by inclusion on the invariants. Their compatibility follows from
-`N_H ∘ relTransfer = N_G` and the norm description of the connecting map.
+$`N_H \circ \operatorname{relTransfer} = N_G` and the norm description of the connecting map.
 
 This is the boundary case needed to dimension-shift the restriction law for cups with a
 negative-degree factor.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IV, §6.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6.
 -/
 
 public noncomputable section
@@ -37,7 +39,7 @@ variable {R G : Type u} [CommRing R] [Group G] [Fintype G]
 
 attribute [local instance] Subgroup.fintypeOfFinite Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- Tate restriction commutes with the connecting map from degree `-1` to degree zero. -/
+/-- Tate restriction commutes with the connecting map from degree $`-1` to degree zero. -/
 @[reassoc (attr := simp)]
 theorem δ_comp_res_neg_one {S : ShortComplex (Rep R G)} (hS : S.ShortExact) (H : Subgroup G) :
     _root_.TateCohomology.δ hS (-1) ≫ H0Res S.X₁ H =

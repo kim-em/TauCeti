@@ -9,56 +9,64 @@ public import TauCeti.RepresentationTheory.Homological.ChangeOfGroups
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.BarMap
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Resolution
 public import TauCeti.RepresentationTheory.Rep.CoinvariantsTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of groups for group homology computed by resolutions
 
-Let `f : G →* H` be a group homomorphism and `φ : A ⟶ Res(f)(B)` a compatible map of coefficient
-representations. A chain map `α : P ⟶ Res(f)(Q)` from a complex of `G`-representations to the
-restriction of a complex of `H`-representations induces the chain map
-`MonoidHom.coinvariantsTensorChainMap f φ α : (A ⊗ P)_G ⟶ (B ⊗ Q)_H`, which sends the class of
-`a ⊗ c` to the class of `φ a ⊗ α c`. In each degree it is the map
-`MonoidHom.coinvariantsTensorMap` on tensor coinvariants of representations.
+Let $`f` from $`G` to $`H` be a group homomorphism and
+$`\varphi : A \longrightarrow \operatorname{Res}(f)(B)` a compatible map of coefficient
+representations. A chain map $`\alpha : P \longrightarrow \operatorname{Res}(f)(Q)` from a complex
+of $`G`-representations to the restriction of a complex of $`H`-representations induces the chain
+map {forward}`MonoidHom.coinvariantsTensorChainMap` of $`f`, $`\varphi` and $`\alpha`, from
+$`(A \otimes P)_G` to $`(B \otimes Q)_H`, which sends the class of $`a \otimes c` to
+the class of $`\varphi a \otimes \alpha c`. In each degree it is the map
+{name}`MonoidHom.coinvariantsTensorMap` on tensor coinvariants of representations.
 
-When `P` and `Q` are projective resolutions of the trivial representations and `α` lies over the
-identity of `k`, Mathlib's identifications `groupHomologyIso` of group homology with the homology
-of `(A ⊗ P)_G` and `(B ⊗ Q)_H` carry Mathlib's change-of-group map `groupHomology.map f φ n` to the
-map induced by `coinvariantsTensorChainMap f φ α` (`MonoidHom.groupHomologyIso_hom_naturality`).
-No hypothesis on `f` is needed. Restriction along `f` need not preserve projective
-representations, so `α` is in general not a map of projective resolutions in `Rep k G`; only the
-exactness of the restricted target is used. This computes change-of-group maps with geometric
-resolutions, such as the singular chains of a contractible free `G`-space, without passing
-through the bar resolution. Specializing to the identity homomorphism shows that any
-augmentation-preserving chain map between two projective resolutions of the trivial representation
-of a fixed group intertwines their `groupHomologyIso` identifications
-(`Rep.groupHomologyIso_hom_comp_homologyMap`).
+When $`P` and $`Q` are projective resolutions of the trivial representations and $`\alpha` lies over
+the identity of $`k`, Mathlib's identifications {name}`groupHomologyIso` of group homology with the
+homology of $`(A \otimes P)_G` and $`(B \otimes Q)_H` carry Mathlib's change-of-group map
+{name}`groupHomology.map` of $`f` and $`\varphi` in degree $`n` to the map induced by
+{forward}`MonoidHom.coinvariantsTensorChainMap` of $`f`, $`\varphi` and $`\alpha`
+({forward}`MonoidHom.groupHomologyIso_hom_naturality`). No hypothesis on $`f` is needed. Restriction
+along $`f` need not preserve projective representations, so $`\alpha` is in general not a map of
+projective resolutions in $`\operatorname{Rep}(k, G)`; only the exactness of the restricted target
+is used. This computes change-of-group maps with geometric resolutions, such as the singular chains
+of a contractible free $`G`-space, without passing through the bar resolution. Specializing to the
+identity homomorphism shows that any augmentation-preserving chain map between two projective
+resolutions of the trivial representation of a fixed group intertwines their
+{name}`groupHomologyIso` identifications ({forward}`Rep.groupHomologyIso_hom_comp_homologyMap`).
 
-The proof computes `groupHomologyIso` through comparison maps from the bar resolutions
-(`Rep.groupHomologyIso_hom_eq_homologyMap`), uses that the two composites from the bar
-resolution of `G` to `Res(f)(Q)` are homotopic (`MonoidHom.barResolutionComparisonHomotopy`), and
-that on bar coinvariants the change-of-group map is `groupHomology.map`
-(`MonoidHom.inhomogeneousChainsIso_homologyMap_barCoinvariantsMap`).
+The proof computes {name}`groupHomologyIso` through comparison maps from the bar resolutions
+({name}`Rep.groupHomologyIso_hom_eq_homologyMap`), uses that the two composites from the bar
+resolution of $`G` to $`\operatorname{Res}(f)(Q)` are homotopic
+({name}`MonoidHom.barResolutionComparisonHomotopy`), and that on bar coinvariants the
+change-of-group map is {name}`groupHomology.map`
+({name}`MonoidHom.inhomogeneousChainsIso_homologyMap_barCoinvariantsMap`).
 
 ## Main definitions
 
-* `MonoidHom.coinvariantsTensorChainMap`: the chain map `(A ⊗ P)_G ⟶ (B ⊗ Q)_H` induced by
-  `f`, `φ` and `α`.
+* {forward}`MonoidHom.coinvariantsTensorChainMap`: the chain map
+  $`(A \otimes P)_G \longrightarrow (B \otimes Q)_H` induced by $`f`, $`\varphi` and $`\alpha`.
 
 ## Main results
 
-* `MonoidHom.groupHomologyIso_hom_naturality`, `MonoidHom.groupHomologyIso_inv_naturality`: group
-  homology computed by projective resolutions is natural in the group.
-* `Rep.groupHomologyIso_hom_comp_homologyMap`, `Rep.homologyMap_comp_groupHomologyIso_inv`: two
-  projective resolutions of the trivial representation compute group homology compatibly along any
-  augmentation-preserving chain map.
-* `MonoidHom.barCoinvariantsMap_eq_coinvariantsTensorChainMap`: on bar resolutions the chain map
-  is the existing change of groups on bar coinvariants.
-* `MonoidHom.homologyMap_coinvariantsTensorChainMap_eq_of_homotopy`: homotopic chain maps induce
-  the same map on homology.
+* {forward}`MonoidHom.groupHomologyIso_hom_naturality`,
+  {forward}`MonoidHom.groupHomologyIso_inv_naturality`: group homology computed by projective
+  resolutions is natural in the group.
+* {forward}`Rep.groupHomologyIso_hom_comp_homologyMap`,
+  {forward}`Rep.homologyMap_comp_groupHomologyIso_inv`: two projective resolutions of the trivial
+  representation compute group homology compatibly along any augmentation-preserving chain map.
+* {forward}`MonoidHom.barCoinvariantsMap_eq_coinvariantsTensorChainMap`: on bar resolutions the
+  chain map is the existing change of groups on bar coinvariants.
+* {forward}`MonoidHom.homologyMap_coinvariantsTensorChainMap_eq_of_homotopy`: homotopic chain maps
+  induce the same map on homology.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Chapter III, §8, and Chapter I, §7.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Chapter III, §8, and Chapter I, §7.
 
 The group homology comparisons and change-of-group maps used here are Mathlib's constructions by
 Amelia Livingston; no alternative group homology is introduced.
@@ -79,9 +87,11 @@ section ChainMap
 variable {k G H : Type u} [CommRing k] [Group G] [Group H] {A : Rep.{u} k G} {B : Rep.{u} k H}
   (f : G →* H) (φ : A ⟶ res f B)
 
-/-- **Change of groups on tensor coinvariants of complexes.** For `f : G →* H`, a compatible
-coefficient map `φ : A ⟶ Res(f)(B)` and a chain map `α : P ⟶ Res(f)(Q)`, this is the chain map
-`(A ⊗ P)_G ⟶ (B ⊗ Q)_H` sending the class of `a ⊗ c` to the class of `φ a ⊗ α c`. -/
+/-- *Change of groups on tensor coinvariants of complexes.* For {lean}`f : G →* H`, a compatible
+coefficient map $`\varphi : A \longrightarrow \operatorname{Res}(f)(B)` and a chain map
+$`\alpha : P \longrightarrow \operatorname{Res}(f)(Q)`, this is the chain map
+$`(A \otimes P)_G \longrightarrow (B \otimes Q)_H` sending the class of $`a \otimes c` to the class
+of $`\varphi a \otimes \alpha c`. -/
 def coinvariantsTensorChainMap {P : ChainComplex (Rep.{u} k G) ℕ}
     {Q : ChainComplex (Rep.{u} k H) ℕ} (α : P ⟶ ((resFunctor f).mapHomologicalComplex _).obj Q) :
     P.coinvariantsTensorObj A ⟶ Q.coinvariantsTensorObj B where
@@ -95,13 +105,14 @@ def coinvariantsTensorChainMap {P : ChainComplex (Rep.{u} k G) ℕ}
 variable {P P' : ChainComplex (Rep.{u} k G) ℕ} {Q Q' : ChainComplex (Rep.{u} k H) ℕ}
   (α : P ⟶ ((resFunctor f).mapHomologicalComplex _).obj Q)
 
-/-- The component in degree `n` is the change-of-group map on tensor coinvariants. -/
+/-- The component in degree {lean}`n` is the change-of-group map on tensor coinvariants. -/
 @[simp]
 theorem coinvariantsTensorChainMap_f (n : ℕ) :
     (f.coinvariantsTensorChainMap φ α).f n = f.coinvariantsTensorMap φ (α.f n) :=
   (rfl)
 
-/-- The chain map sends the class of `a ⊗ c` to the class of `φ a ⊗ α c`. -/
+/-- The chain map sends the class of $`a \otimes c` to the class of $`\varphi a \otimes \alpha c`.
+-/
 -- Match before simplification changes the presentation of the dependent tensor carrier.
 @[simp↓]
 theorem coinvariantsTensorChainMap_f_mk (n : ℕ) (a : A) (c : P.X n) :
@@ -109,8 +120,8 @@ theorem coinvariantsTensorChainMap_f_mk (n : ℕ) (a : A) (c : P.X n) :
       coinvariantsTensorMk B (Q.X n) (φ.hom a) ((α.f n).hom c) :=
   f.coinvariantsTensorMap_mk φ (α.f n) a c
 
-/-- Precomposing with the map induced by a chain map `β : P' ⟶ P` amounts to precomposing `α`
-with `β`. -/
+/-- Precomposing with the map induced by a chain map $`\beta : P' \longrightarrow P` amounts to
+precomposing {lean}`α` with {lean}`β`. -/
 @[reassoc]
 theorem mapHomologicalComplex_map_comp_coinvariantsTensorChainMap (β : P' ⟶ P) :
     (((coinvariantsTensor k G).obj A).mapHomologicalComplex _).map β ≫
@@ -122,8 +133,8 @@ theorem mapHomologicalComplex_map_comp_coinvariantsTensorChainMap (β : P' ⟶ P
       (f.coinvariantsTensorChainMap_f_mk φ α n a ((β.f n).hom c)).trans
         (f.coinvariantsTensorChainMap_f_mk φ (β ≫ α) n a c).symm)
 
-/-- Postcomposing with the map induced by a chain map `γ : Q ⟶ Q'` amounts to postcomposing `α`
-with the restriction of `γ`. -/
+/-- Postcomposing with the map induced by a chain map $`\gamma : Q \longrightarrow Q'` amounts to
+postcomposing {lean}`α` with the restriction of {lean}`γ`. -/
 @[reassoc]
 theorem coinvariantsTensorChainMap_comp_mapHomologicalComplex_map (γ : Q ⟶ Q') :
     f.coinvariantsTensorChainMap φ α ≫
@@ -147,8 +158,8 @@ theorem homologyMap_coinvariantsTensorChainMap_eq_of_homotopy
   rw [← hα, ← hβ, HomologicalComplex.homologyMap_comp, HomologicalComplex.homologyMap_comp,
     (((coinvariantsTensor k G).obj A).mapHomotopy h).homologyMap_eq]
 
-/-- For the identity homomorphism and identity coefficient map, `coinvariantsTensorChainMap` is
-the functorial action of `coinvariantsTensor` on chain complexes. -/
+/-- For the identity homomorphism and identity coefficient map, {name}`coinvariantsTensorChainMap`
+is the functorial action of {name}`coinvariantsTensor` on chain complexes. -/
 @[simp]
 theorem coinvariantsTensorChainMap_id {P Q : ChainComplex (Rep.{u} k G) ℕ} (α : P ⟶ Q) :
     (MonoidHom.id G).coinvariantsTensorChainMap (𝟙 A) α =
@@ -166,7 +177,7 @@ variable {k G H : Type u} [CommRing k] [Group G] [Group H]
   {A : Rep.{u} k G} {B : Rep.{u} k H} (f : G →* H) (φ : A ⟶ res f B)
 
 /-- Change of groups on bar coinvariants is the coinvariant map of the relabelling chain map
-`TauCeti.Rep.barComplex.resChainMap` of the bar resolutions. -/
+{name}`TauCeti.Rep.barComplex.resChainMap` of the bar resolutions. -/
 theorem barCoinvariantsMap_eq_coinvariantsTensorChainMap :
     f.barCoinvariantsMap φ =
       f.coinvariantsTensorChainMap φ (TauCeti.Rep.barComplex.resChainMap f) := by
@@ -189,7 +200,7 @@ variable {k G H : Type u} [CommRing k] [Group G] [Group H]
   (hα : α.f 0 ≫ (resFunctor f).map (Q.π.f 0) = P.π.f 0)
 
 /-- The naturality square, for arbitrary comparison maps from the bar resolutions lying over the
-identity and a homotopy between the two composites into the restriction of `Q`. -/
+identity and a homotopy between the two composites into the restriction of {lean}`Q`. -/
 private theorem groupHomologyIso_hom_naturality_of_homotopy (n : ℕ)
     (β : Rep.barComplex k G ⟶ P.complex) (hβ : β.f 0 ≫ P.π.f 0 = (Rep.barResolution k G).π.f 0)
     (γ : Rep.barComplex k H ⟶ Q.complex) (hγ : γ.f 0 ≫ Q.π.f 0 = (Rep.barResolution k H).π.f 0)
@@ -224,12 +235,14 @@ private theorem groupHomologyIso_hom_naturality_of_homotopy (n : ℕ)
       (congrArg (· ≫ _) (Rep.groupHomologyIso_hom_eq_homologyMap A P β hβ n).symm)
 
 include hα in
-/-- **Group homology computed by resolutions is natural in the group.** For `f : G →* H`, a
-compatible coefficient map `φ : A ⟶ Res(f)(B)`, projective resolutions `P` and `Q` of the trivial
-representations and an augmentation-preserving chain map `α : P ⟶ Res(f)(Q)`, the identifications
-`groupHomologyIso` carry Mathlib's change-of-group map `groupHomology.map f φ n` to the map induced
-on the homology of tensor coinvariants by `⟦a ⊗ c⟧ ↦ ⟦φ a ⊗ α c⟧`. No hypothesis on `f` is
-needed: restriction along `f` need not preserve projective representations. -/
+/-- *Group homology computed by resolutions is natural in the group.* For {lean}`f : G →* H`, a
+compatible coefficient map $`\varphi : A \longrightarrow \operatorname{Res}(f)(B)`, projective
+resolutions {lean}`P` and {lean}`Q` of the trivial representations and an augmentation-preserving
+chain map $`\alpha : P \longrightarrow \operatorname{Res}(f)(Q)`, the identifications
+{name}`groupHomologyIso` carry Mathlib's change-of-group map {lean}`groupHomology.map f φ n` to the
+map induced on the homology of tensor coinvariants by
+$`[a \otimes c] \mapsto [\varphi a \otimes \alpha c]`. No hypothesis on {lean}`f` is needed:
+restriction along {lean}`f` need not preserve projective representations. -/
 @[reassoc]
 theorem groupHomologyIso_hom_naturality (n : ℕ) :
     groupHomology.map f φ n ≫ (groupHomologyIso B n Q).hom =
@@ -263,9 +276,9 @@ variable {k G : Type u} [CommRing k] [Group G] (A : Rep.{u} k G)
   (α : P.complex ⟶ Q.complex) (hα : α.f 0 ≫ Q.π.f 0 = P.π.f 0)
 
 include hα in
-/-- **Two projective resolutions compute group homology compatibly**: an augmentation-preserving
-chain map `α : P ⟶ Q` between projective resolutions of the trivial representation intertwines
-Mathlib's identifications `groupHomologyIso`. -/
+/-- *Two projective resolutions compute group homology compatibly*: an augmentation-preserving chain
+map $`\alpha : P \longrightarrow Q` between projective resolutions of the trivial representation
+intertwines Mathlib's identifications {name}`groupHomologyIso`. -/
 @[reassoc]
 theorem groupHomologyIso_hom_comp_homologyMap (n : ℕ) :
     (groupHomologyIso A n P).hom ≫
@@ -276,7 +289,7 @@ theorem groupHomologyIso_hom_comp_homologyMap (n : ℕ) :
     ((MonoidHom.id G).groupHomologyIso_hom_naturality (𝟙 A) P Q α hα n).symm
 
 include hα in
-/-- Inverse form of `Rep.groupHomologyIso_hom_comp_homologyMap`. -/
+/-- Inverse form of {name}`Rep.groupHomologyIso_hom_comp_homologyMap`. -/
 @[reassoc]
 theorem homologyMap_comp_groupHomologyIso_inv (n : ℕ) :
     HomologicalComplex.homologyMap

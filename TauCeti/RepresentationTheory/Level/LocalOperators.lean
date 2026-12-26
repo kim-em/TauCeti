@@ -10,66 +10,77 @@ public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.LinearAlgebra.End.Preserving
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient actions on invariant spaces and polynomial stability
 
-This file provides representation-theoretic infrastructure modelling the base-level constructions
-in Taylor–Wiles patching: for a scalar tower `R → S → V` and a group representation
+This file provides representation-theoretic infrastructure modelling the base-level constructions in
+Taylor–Wiles patching: for a scalar tower $`R \to S \to V` and a group representation
 `ρ : Representation S G V`, the submodule `D : Submodule S V` models forms of a fixed local type,
-subgroups `K ⊇ ker π` model level subgroups with residual quotient `Q ≅ K / ker π`,
-`Λ : Submodule R V` models an integral lattice, and `A : Subalgebra R (Module.End S V)` models a
-subalgebra of local Hecke operators.
+subgroups $`K \supseteq \ker \pi` model level subgroups with residual quotient
+$`Q \cong K / \ker \pi`, `Λ : Submodule R V` models an integral lattice, and
+`A : Subalgebra R (Module.End S V)` models a subalgebra of local Hecke operators.
 
-For a subgroup `K ≤ G` and a surjective homomorphism `π : K →* Q`, the `ker π`-invariant subspace
-`M = D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` carries a canonical quotient
-representation `Representation.quotientToInvariantsInf` of `Q`, which restricts to
-`Representation.quotientToInvariantsEndPreserving` valued in `Λ`-preserving endomorphisms when `K`
-preserves the lattice `Λ`. Its `Q`-fixed vectors are precisely the `K`-invariant vectors
-`D ⊓ invariants (ρ.comp K.subtype)`, and elements of `Q` lifting to `k ∈ K` with `ρ k ∈ A` lie in
-`A.restrictEndPreserving M Λ` (defined in `TauCeti.LinearAlgebra.End.Preserving`).
+For a subgroup $`K \le G` and a surjective homomorphism `π : K →* Q`, the $`\ker \pi`-invariant
+subspace `M = D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` carries a canonical quotient
+representation {forward}`Representation.quotientToInvariantsInf` of $`Q`, which restricts to
+{forward}`Representation.quotientToInvariantsEndPreserving` valued in $`\Lambda`-preserving
+endomorphisms when $`K` preserves the lattice $`\Lambda`. Its $`Q`-fixed vectors are precisely the
+$`K`-invariant vectors `D ⊓ invariants (ρ.comp K.subtype)`, and elements of $`Q` lifting to
+$`k \in K` with $`\rho k \in A` lie in `A.restrictEndPreserving M Λ` (defined in
+{module}`TauCeti.LinearAlgebra.End.Preserving`).
 
-Moreover, for the `K`-fixed carrier `N = D ⊓ invariants (ρ.comp K.subtype)`, if an operator
-`a ∈ A.restrictEndPreserving N Λ` maps `N` into an auxiliary submodule `L : Submodule S V`, an
-operator `H ∈ A` preserves `D`, `L`, and `Λ`, and every `k ∈ K` admits an element `x : G` fixing
-`L` such that `ρ k * ρ x` commutes with `H`, then for every polynomial `P : R[X]` the composite
-`Polynomial.aeval H P ∘ a` again belongs to `A.restrictEndPreserving N Λ` (the restriction algebra
-on the `K`-fixed carrier `N`).
+Moreover, for the $`K`-fixed carrier `N = D ⊓ invariants (ρ.comp K.subtype)`, if an operator
+`a ∈ A.restrictEndPreserving N Λ` maps $`N` into an auxiliary submodule `L : Submodule S V`, an
+operator $`H \in A` preserves $`D`, $`L`, and $`\Lambda`, and every $`k \in K` admits an element
+$`x : G` fixing $`L` such that $`\rho(k) \cdot \rho(x)` commutes with $`H`, then for every
+polynomial $`P : R[X]` the composite `Polynomial.aeval H P ∘ a` again belongs to
+`A.restrictEndPreserving N Λ` (the restriction algebra on the $`K`-fixed carrier $`N`).
 
 ## Main definitions and results
 
-* `Representation.quotientToInvariantsInf`, `Representation.quotientToInvariantsInf_apply_apply`,
-  `Representation.quotientToInvariantsInf_apply_eq`,
-  `Representation.quotientToInvariantsInf_unique`,
-  `Representation.mem_inf_invariants_iff_forall_quotientToInvariantsInf_eq`,
-  `Representation.map_subtype_invariants_quotientToInvariantsInf`: quotient representation of `Q` on
-  `D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)`, its uniqueness, and characterization of
-  its `Q`-invariants as `D ⊓ invariants (ρ.comp K.subtype)`.
-* `Representation.quotientToInvariantsEndPreserving`,
-  `Representation.val_quotientToInvariantsEndPreserving`,
-  `Representation.quotientToInvariantsEndPreserving_apply_apply`,
-  `Representation.quotientToInvariantsEndPreserving_apply_eq`,
-  `Representation.quotientToInvariantsEndPreserving_unique`: restriction of
-  `quotientToInvariantsInf` to `Λ`-preserving endomorphisms and its uniqueness.
-* `Representation.mem_inf_invariants_iff_forall_quotientToInvariantsEndPreserving_eq`:
-  `Q`-invariants equal `D ⊓ invariants (ρ.comp K.subtype)`.
-* `Representation.quotientToInvariantsEndPreserving_mem_restrictEndPreserving`: membership of lifted
-  `Q`-actions in `A.restrictEndPreserving`.
-* `Representation.aeval_mem_inf_invariants`: under compatibility hypotheses on `H` (preserving `D`
-  and `L`) and `hcomm`, `Polynomial.aeval H P` preserves `D ⊓ invariants (ρ.comp K.subtype)` on
-  vectors in `L`.
-* `Representation.exists_mem_restrictEndPreserving_aeval`: under compatibility hypotheses on `H`
-  (preserving `D`, `L`, `Λ`), `a` (mapping into `L`), and `hcomm`, composition with
-  `Polynomial.aeval H P` stays in `A.restrictEndPreserving`.
+* {forward}`Representation.quotientToInvariantsInf`,
+  {forward}`Representation.quotientToInvariantsInf_apply_apply`,
+  {forward}`Representation.quotientToInvariantsInf_apply_eq`,
+  {forward}`Representation.quotientToInvariantsInf_unique`,
+  {forward}`Representation.mem_inf_invariants_iff_forall_quotientToInvariantsInf_eq`,
+  {forward}`Representation.map_subtype_invariants_quotientToInvariantsInf`: quotient representation
+  of $`Q` on `D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)`, its uniqueness, and
+  characterization of its $`Q`-invariants as `D ⊓ invariants (ρ.comp K.subtype)`.
+* {forward}`Representation.quotientToInvariantsEndPreserving`,
+  {forward}`Representation.val_quotientToInvariantsEndPreserving`,
+  {forward}`Representation.quotientToInvariantsEndPreserving_apply_apply`,
+  {forward}`Representation.quotientToInvariantsEndPreserving_apply_eq`,
+  {forward}`Representation.quotientToInvariantsEndPreserving_unique`: restriction of
+  {forward (full := Representation.quotientToInvariantsInf)}`quotientToInvariantsInf` to
+  $`\Lambda`-preserving endomorphisms and its uniqueness.
+* {forward}`Representation.mem_inf_invariants_iff_forall_quotientToInvariantsEndPreserving_eq`:
+  $`Q`-invariants equal `D ⊓ invariants (ρ.comp K.subtype)`.
+* {forward}`Representation.quotientToInvariantsEndPreserving_mem_restrictEndPreserving`: membership
+  of lifted $`Q`-actions in `A.restrictEndPreserving`.
+* {forward}`Representation.aeval_mem_inf_invariants`: under compatibility hypotheses on $`H`
+  (preserving $`D` and $`L`) and `hcomm`, `Polynomial.aeval H P` preserves
+  `D ⊓ invariants (ρ.comp K.subtype)` on vectors in $`L`.
+* {forward}`Representation.exists_mem_restrictEndPreserving_aeval`: under compatibility hypotheses
+  on $`H` (preserving $`D`, $`L`, $`\Lambda`), $`a` (mapping into $`L`), and `hcomm`, composition
+  with `Polynomial.aeval H P` stays in `A.restrictEndPreserving`.
 
 ## Provenance
 
 Adapted and generalized from `New.Patching.BaseLevel.residueRep`,
 `New.Patching.BaseLevel.mem_formsOfLevel_empty_iff_residueRep_fixed`,
 `New.Patching.BaseLevel.residueRep_mem_localOperators`, and
-`New.Patching.BaseLevel.exists_localOperators_aeval_hecke` in `src/Lib/GaloisRep/TaylorWiles.lean`
-of `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+`New.Patching.BaseLevel.exists_localOperators_aeval_hecke` in
+[src/Lib/GaloisRep/TaylorWiles.lean][TaylorWiles] of `grh-lean`
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TaylorWiles]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/TaylorWiles.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -84,8 +95,9 @@ variable {R S G Q V : Type*} [CommSemiring R] [CommRing S] [Group G] [Group Q]
   [AddCommGroup V] [Module S V] [Module R V] [SMul R S] [SMulCommClass S R V]
   [IsScalarTower R S V]
 
-/-- The `S`-linear equivalence identifying the `π.ker`-invariants of the subrepresentation of `K` on
-`D` with `D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)`. -/
+/-- The {lean}`S`-linear equivalence identifying the {lean}`π.ker`-invariants of the
+subrepresentation of {lean}`K` on {lean}`D` with
+{lean}`D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)`. -/
 private noncomputable def subrepresentationKerInvariantsEquiv (ρ : Representation S G V)
     {K : Subgroup G} (π : K →* Q) (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D) :
     invariants ((Representation.subrepresentation (ρ.comp K.subtype) D
@@ -120,9 +132,9 @@ private lemma conjAlgEquiv_toMulEquiv_apply {M₁ M₂ : Type*} [AddCommGroup M�
     (e.conjAlgEquiv S).toMulEquiv f y = e (f (e.symm y)) :=
   rfl
 
-/-- The quotient representation of `Q` on
-`D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` induced by a surjective homomorphism
-`π : K →* Q`. -/
+/-- The quotient representation of {lean}`Q` on
+{lean}`D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` induced by a surjective homomorphism
+{lean}`π : K →* Q`. -/
 noncomputable def quotientToInvariantsInf (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D) :
@@ -132,7 +144,8 @@ noncomputable def quotientToInvariantsInf (ρ : Representation S G V) {K : Subgr
         (fun k ↦ le_iff_mem_imp_mem.mpr fun v hv ↦ hD k v hv)).quotientToInvariants π.ker).comp
       (QuotientGroup.quotientKerEquivOfSurjective π hπ).symm.toMonoidHom)
 
-/-- Evaluating `quotientToInvariantsInf` at a lifted element `π k` acts as `ρ k`. -/
+/-- Evaluating {name}`quotientToInvariantsInf` at a lifted element {lean}`π k` acts as {lean}`ρ k`.
+-/
 @[simp]
 theorem quotientToInvariantsInf_apply_apply (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
@@ -146,7 +159,7 @@ theorem quotientToInvariantsInf_apply_apply (ρ : Representation S G V) {K : Sub
     coe_quotientToInvariants_mk_apply]
   exact congrArg (ρ k) (coe_subrepresentationKerInvariantsEquiv_symm_apply ρ π D hD y)
 
-/-- Any lift `k : K` of `q : Q` computes `quotientToInvariantsInf ... q` on `M`. -/
+/-- Any lift $`k : K` of $`q : Q` computes `quotientToInvariantsInf ... q` on $`M`. -/
 theorem quotientToInvariantsInf_apply_eq (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -156,8 +169,9 @@ theorem quotientToInvariantsInf_apply_eq (ρ : Representation S G V) {K : Subgro
   subst hk
   exact ρ.quotientToInvariantsInf_apply_apply π hπ D hD k y
 
-/-- `quotientToInvariantsInf` is the unique representation of `Q` on
-`D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` acting as `ρ k` at every `π k`. -/
+/-- {name}`quotientToInvariantsInf` is the unique representation of {lean}`Q` on
+{lean}`D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` acting as $`\rho k` at every $`\pi k`.
+-/
 theorem quotientToInvariantsInf_unique (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -169,8 +183,9 @@ theorem quotientToInvariantsInf_unique (ρ : Representation S G V) {K : Subgroup
     obtain ⟨k, rfl⟩ := hπ q
     rw [hσ k y, ρ.quotientToInvariantsInf_apply_apply]
 
-/-- A vector in `D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` is fixed by `K` if and
-only if it is fixed by the quotient representation `quotientToInvariantsInf` of `Q`. -/
+/-- A vector in {lean}`D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` is fixed by {lean}`K`
+if and only if it is fixed by the quotient representation {name}`quotientToInvariantsInf` of
+{lean}`Q`. -/
 theorem mem_inf_invariants_iff_forall_quotientToInvariantsInf_eq
     (ρ : Representation S G V) {K : Subgroup G} (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -188,8 +203,8 @@ theorem mem_inf_invariants_iff_forall_quotientToInvariantsInf_eq
     simp only [MonoidHom.comp_apply, Subgroup.coe_subtype]
     rw [← ρ.quotientToInvariantsInf_apply_apply π hπ D hD k y, hy (π k)]
 
-/-- The `Q`-invariants of `quotientToInvariantsInf`, viewed as a submodule of `V`, are
-`D ⊓ invariants (ρ.comp K.subtype)`. -/
+/-- The {lean}`Q`-invariants of {name}`quotientToInvariantsInf`, viewed as a submodule of {lean}`V`,
+are {lean}`D ⊓ invariants (ρ.comp K.subtype)`. -/
 theorem map_subtype_invariants_quotientToInvariantsInf
     (ρ : Representation S G V) {K : Subgroup G} (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D) :
@@ -206,8 +221,9 @@ theorem map_subtype_invariants_quotientToInvariantsInf
       simpa [← hEq] using hv.right k
     · exact (ρ.mem_inf_invariants_iff_forall_quotientToInvariantsInf_eq π hπ D hD _).mp hv
 
-/-- The quotient action of `Q` on `M = D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)`
-induced by a surjective homomorphism `π : K →* Q`, valued in `Λ`-preserving endomorphisms of `M`. -/
+/-- The quotient action of {lean}`Q` on `M = D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)`
+induced by a surjective homomorphism {lean}`π : K →* Q`, valued in {lean}`Λ`-preserving
+endomorphisms of $`M`. -/
 noncomputable def quotientToInvariantsEndPreserving (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -226,8 +242,8 @@ noncomputable def quotientToInvariantsEndPreserving (ρ : Representation S G V) 
       rw [ρ.quotientToInvariantsInf_apply_apply]
       exact hΛ k y hy
 
-/-- The underlying endomorphism of `quotientToInvariantsEndPreserving` is
-`quotientToInvariantsInf`. -/
+/-- The underlying endomorphism of {name}`quotientToInvariantsEndPreserving` is
+{name}`quotientToInvariantsInf`. -/
 @[simp]
 theorem val_quotientToInvariantsEndPreserving (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
@@ -237,7 +253,8 @@ theorem val_quotientToInvariantsEndPreserving (ρ : Representation S G V) {K : S
       ρ.quotientToInvariantsInf π hπ D hD q :=
   (rfl)
 
-/-- Evaluating `quotientToInvariantsEndPreserving` at a lifted element `π k` acts as `ρ k`. -/
+/-- Evaluating {name}`quotientToInvariantsEndPreserving` at a lifted element {lean}`π k` acts as
+{lean}`ρ k`. -/
 theorem quotientToInvariantsEndPreserving_apply_apply (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -246,7 +263,7 @@ theorem quotientToInvariantsEndPreserving_apply_apply (ρ : Representation S G V
     ((ρ.quotientToInvariantsEndPreserving π hπ D hD Λ hΛ (π k)).val y : V) = ρ k y := by
   simp
 
-/-- Any lift `k : K` of `q : Q` computes `quotientToInvariantsEndPreserving ... q` on `M`. -/
+/-- Any lift $`k : K` of $`q : Q` computes `quotientToInvariantsEndPreserving ... q` on $`M`. -/
 theorem quotientToInvariantsEndPreserving_apply_eq (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -257,9 +274,9 @@ theorem quotientToInvariantsEndPreserving_apply_eq (ρ : Representation S G V) {
   subst hk
   simp
 
-/-- `quotientToInvariantsEndPreserving` is the unique homomorphism from `Q` into `Λ`-preserving
-endomorphisms of `D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` acting as `ρ k` at every
-`π k`. -/
+/-- {name}`quotientToInvariantsEndPreserving` is the unique homomorphism from {lean}`Q` into
+{lean}`Λ`-preserving endomorphisms of {lean}`D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)`
+acting as $`\rho k` at every $`\pi k`. -/
 theorem quotientToInvariantsEndPreserving_unique (ρ : Representation S G V) {K : Subgroup G}
     (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -274,8 +291,9 @@ theorem quotientToInvariantsEndPreserving_unique (ρ : Representation S G V) {K 
     obtain ⟨k, rfl⟩ := hπ q
     rw [hσ k y, ρ.quotientToInvariantsEndPreserving_apply_apply]
 
-/-- A vector in `D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` is fixed by `K` if and only
-if it is fixed by the quotient action `quotientToInvariantsEndPreserving` of `Q`. -/
+/-- A vector in {lean}`D ⊓ invariants (ρ.comp (π.ker.map K.subtype).subtype)` is fixed by {lean}`K`
+if and only if it is fixed by the quotient action {name}`quotientToInvariantsEndPreserving` of
+{lean}`Q`. -/
 theorem mem_inf_invariants_iff_forall_quotientToInvariantsEndPreserving_eq
     (ρ : Representation S G V) {K : Subgroup G} (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -286,8 +304,8 @@ theorem mem_inf_invariants_iff_forall_quotientToInvariantsEndPreserving_eq
   simpa only [val_quotientToInvariantsEndPreserving] using
     ρ.mem_inf_invariants_iff_forall_quotientToInvariantsInf_eq π hπ D hD y
 
-/-- If `q : Q` lifts to `k : K` whose action `ρ k` lies in `A`, then
-`quotientToInvariantsEndPreserving ... q` belongs to `A.restrictEndPreserving`. -/
+/-- If $`q : Q` lifts to $`k : K` whose action {lean}`ρ k` lies in {lean}`A`, then
+`quotientToInvariantsEndPreserving ... q` belongs to {lean}`A.restrictEndPreserving`. -/
 theorem quotientToInvariantsEndPreserving_mem_restrictEndPreserving (ρ : Representation S G V)
     {K : Subgroup G} (π : K →* Q) (hπ : Function.Surjective π)
     (D : Submodule S V) (hD : ∀ k : K, ∀ v ∈ D, ρ k v ∈ D)
@@ -306,9 +324,10 @@ variable {R S G V : Type*} [CommSemiring R] [CommRing S] [Group G]
   [AddCommGroup V] [Module S V] [Module R V] [SMul R S] [SMulCommClass S R V]
   [IsScalarTower R S V]
 
-/-- If `H : Module.End S V` preserves `D` and `L`, and every `k : K` admits `x : G` fixing `L`
-such that `ρ k * ρ x` commutes with `H`, then `Polynomial.aeval H P` maps any vector
-`z ∈ D ⊓ invariants (ρ.comp K.subtype)` lying in `L` into `D ⊓ invariants (ρ.comp K.subtype)`. -/
+/-- If {lean}`H : Module.End S V` preserves {lean}`D` and {lean}`L`, and every $`k : K` admits
+$`x : G` fixing {lean}`L` such that $`\rho(k) \cdot \rho(x)` commutes with {lean}`H`, then
+{lean}`Polynomial.aeval H P` maps any vector {lean}`z ∈ D ⊓ invariants (ρ.comp K.subtype)` lying in
+{lean}`L` into {lean}`D ⊓ invariants (ρ.comp K.subtype)`. -/
 theorem aeval_mem_inf_invariants (ρ : Representation S G V) {K : Subgroup G}
     {D L : Submodule S V} {H : Module.End S V}
     (hHD : ∀ z ∈ D, H z ∈ D) (hHL : ∀ z ∈ L, H z ∈ L)
@@ -335,11 +354,12 @@ theorem aeval_mem_inf_invariants (ρ : Representation S G V) {K : Subgroup G}
       rw [hxL z hzL]
       exact congrArg (Polynomial.aeval H P) (hz.right k)
 
-/-- For the `K`-fixed carrier `N = D ⊓ invariants (ρ.comp K.subtype)`, if
-`a ∈ A.restrictEndPreserving N Λ` maps `N` into an auxiliary submodule `L`, an operator `H ∈ A`
-preserves `D`, `L`, and `Λ`, and every `k ∈ K` admits `x : G` fixing `L` such that `ρ k * ρ x`
-commutes with `H`, then for every polynomial `P : R[X]` there is `b ∈ A.restrictEndPreserving N Λ`
-satisfying `(b y : V) = Polynomial.aeval H P (a y : V)`. -/
+/-- For the {lean}`K`-fixed carrier `N = D ⊓ invariants (ρ.comp K.subtype)`, if
+`a ∈ A.restrictEndPreserving N Λ` maps $`N` into an auxiliary submodule {lean}`L`, an operator
+$`H \in A` preserves {lean}`D`, {lean}`L`, and {lean}`Λ`, and every $`k \in K` admits $`x : G`
+fixing {lean}`L` such that $`\rho(k) \cdot \rho(x)` commutes with {lean}`H`, then for every
+polynomial $`P : R[X]` there is `b ∈ A.restrictEndPreserving N Λ` satisfying
+`(b y : V) = Polynomial.aeval H P (a y : V)`. -/
 theorem exists_mem_restrictEndPreserving_aeval (ρ : Representation S G V) {K : Subgroup G}
     (D L : Submodule S V) (Λ : Submodule R V) (A : Subalgebra R (Module.End S V))
     {a : (Λ.comap

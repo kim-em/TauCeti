@@ -7,16 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Reconstruction.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional Clifford reconstruction
 
 A finite-dimensional right-commutant multiplicity module reconstructs to a
 finite-dimensional representation of the inertia group. For finiteness reflection
-when the prescribed normal-subgroup representation `A` is simple, see
-`FDRep.finite_balancedTensorProduct_iff`. For simple `A`, the bundled reconstruction
+when the prescribed normal-subgroup representation $`A` is simple, see
+{name}`FDRep.finite_balancedTensorProduct_iff`. For simple $`A`, the bundled reconstruction
 satisfies
 
-`dim_k reconstruction = dim_{End(A)ᵐᵒᵖ} multiplicity * dim_k A`.
+$`\dim_k(\text{reconstruction}) = \dim_{\operatorname{End}(A)^{\mathrm{mop}}}(\text{multiplicity}) \cdot \dim_k(A)`.
 
 The dimension over the full commutant is essential over nonsplitting fields.
 No scalar-Schur, Maschke, or finiteness assumption on the inertia quotient is used.
@@ -25,7 +27,7 @@ rather than choosing coordinates or a second action.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -45,13 +47,13 @@ variable {k : Type u} {G : Type v} [Field k] [Group G]
 
 /-- The finite-dimensional inertia representation reconstructed from a finite
 right-commutant module with the opposite/inverse Clifford semilinear action.
-Simplicity of `A` is not needed. The abbreviation retains the concrete balanced
+Simplicity of {lean}`A` is not needed. The abbreviation retains the concrete balanced
 tensor carrier, so the existing pure-tensor action lemmas apply directly. -/
 noncomputable abbrev cliffordReconstructionFDRep : FDRep k (inertia A) :=
   FDRep.of (cliffordReconstructionRepresentation A s hs U)
 
-/-- For simple `A`, bundled reconstruction has ground-field dimension
-`finrank (End A)ᵐᵒᵖ M * finrank k A`. Multiplicity is counted over the full
+/-- For simple {lean}`A`, bundled reconstruction has ground-field dimension
+{lean}`Module.finrank (End A)ᵐᵒᵖ M * Module.finrank k A`. Multiplicity is counted over the full
 endomorphism division algebra, not over the ground field. -/
 theorem finrank_cliffordReconstructionFDRep [Simple A] :
     Module.finrank k (cliffordReconstructionFDRep A s hs U) =

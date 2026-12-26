@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.Bas
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Finite
 import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Polynomial content summands of cyclotomic induction presentations
 

@@ -8,18 +8,23 @@ module
 public import TauCeti.RepresentationTheory.KLR.DegreeFiltration.Grading
 public import TauCeti.RepresentationTheory.KLR.GradedFinite
 import TauCeti.Algebra.Module.GradedModule.Coarsen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-bounded straightening for quiver Hecke algebras
 
-Reduced-crossing normal forms `ψ_(ω w) y^a e(i)` of degree at most a bound span exactly that
-stage of the degree filtration, in two situations:
+Reduced-crossing normal forms $`\psi_{\omega w} y^a e(i)` of degree at most a bound span exactly
+that stage of the degree filtration, in two situations:
 
 * when the coloured word spans form a direct-sum decomposition, in particular for homogeneous
-  parameters (`degreeFiltration_eq_span_psi_mul_monomial_mul_e`); the exact-degree statement is
-  `gradedPiece_eq_span`;
+  parameters
+  ({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.degreeFiltration_eq_span_psi_mul_monomial_mul_e)}`degreeFiltration_eq_span_psi_mul_monomial_mul_e`);
+  the exact-degree statement is
+  {name (full := TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece_eq_span)}`gradedPiece_eq_span`;
 * for filtered parameters, where the word spans need not form a direct sum
-  (`degreeFiltration_eq_span_psi_mul_monomial_mul_e_of_isFiltered`).
+  ({forward (full := TauCeti.KLR.QuiverHeckeAlgebra.degreeFiltration_eq_span_psi_mul_monomial_mul_e_of_isFiltered)}`degreeFiltration_eq_span_psi_mul_monomial_mul_e_of_isFiltered`).
 
 The filtered case is a rewriting argument. Every relation used to straighten a word replaces it
 by terms of no larger degree: moving a dot past a crossing creates only an idempotent term of the
@@ -28,7 +33,7 @@ that of the words they replace. To track both the number of crossings and the de
 crossings act on families of elements indexed by degree, shifting each target colour summand by
 the degree of the crossing on it. These operators satisfy the nilCoxeter relations up to fewer
 crossings, so the Coxeter straightening principle
-`CoxeterSystem.prod_map_apply_mem_of_not_isReduced` applies.
+{name}`CoxeterSystem.prod_map_apply_mem_of_not_isReduced` applies.
 
 These descriptions supply the filtration side of the associated-graded comparisons for filtered
 quiver Hecke algebras. Independence of normal forms and faithfulness of the polynomial action are
@@ -36,7 +41,7 @@ not needed.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2, for the presentation,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2, for the presentation,
   reduced-crossing normal forms and the filtered comparison.
 -/
 
@@ -55,7 +60,7 @@ section Decomposition
 
 variable [DirectSum.Decomposition (gradedPiece P n)]
 
-/-- **Degree straightening when the word spans form a decomposition.** The degree filtration
+/-- *Degree straightening when the word spans form a decomposition.* The degree filtration
 is spanned by reduced-crossing normal forms of degree at most its bound. -/
 theorem degreeFiltration_eq_span_psi_mul_monomial_mul_e
     (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))
@@ -95,8 +100,8 @@ variable {P n} (hP : P.IsFiltered)
 /-! ### Words with bounded crossings and degree -/
 
 variable (P n) in
-/-- The span of the words `ψ_τ y^a e(i)` with at most `m` crossings and degree at most `d`. The
-crossing word `τ` need not be reduced. -/
+/-- The span of the words $`\psi_{\tau} y^a e(i)` with at most {lean}`m` crossings and degree at
+most {lean}`d`. The crossing word $`\tau` need not be reduced. -/
 private def boundedSpan (m : ℕ) (d : ℤ) : Submodule k (QuiverHeckeAlgebra P n) :=
   Submodule.span k {z | ∃ τ : List (Fin (n - 1)), τ.length ≤ m ∧
     ∃ (a : Fin n →₀ ℕ) (i : Fin n → I),
@@ -161,7 +166,7 @@ private theorem psi_mul_word (r : Fin (n - 1)) (τ : List (Fin (n - 1))) (a : Fi
       ((r :: τ).map psi).prod * orderedProdEval y (monomial a (1 : k)) * e i := by
   simp only [List.map_cons, List.prod_cons, mul_assoc]
 
-/-- A crossing, on the left of an element whose target colours are `j`, adds one crossing and
+/-- A crossing, on the left of an element whose target colours are {lean}`j`, adds one crossing and
 the coloured degree of the crossing. -/
 private theorem psi_mul_e_mul_mem (r : Fin (n - 1)) (j : Fin n → I) {m : ℕ} {d : ℤ}
     {z : QuiverHeckeAlgebra P n} (hz : z ∈ boundedSpan P n m d) :
@@ -179,7 +184,7 @@ private theorem psi_mul_e_mul_mem (r : Fin (n - 1)) (j : Fin n → I) {m : ℕ} 
 
 variable (P n) in
 /-- The elements whose left multiplication keeps the number of crossings and raises the degree
-by at most `D`. -/
+by at most {lean}`D`. -/
 private def preserving (D : ℤ) : Submodule k (QuiverHeckeAlgebra P n) where
   carrier := {x | ∀ m d, ∀ z ∈ boundedSpan P n m d, x * z ∈ boundedSpan P n m (d + D)}
   add_mem' hx hy m d z hz := by rw [add_mul]; exact add_mem (hx m d z hz) (hy m d z hz)
@@ -209,7 +214,7 @@ private theorem e_mem_preserving (j : Fin n → I) : e (P := P) j ∈ preserving
   · exact mem_boundedSpan hτ a i hd
   · exact zero_mem _
 
-/-- A dot followed by a crossing, on an element with target colours `L`. -/
+/-- A dot followed by a crossing, on an element with target colours {lean}`L`. -/
 private theorem psi_mul_y_mul_mem (r : Fin (n - 1)) (t : Fin n) {L : Fin n → I} {m : ℕ} {d : ℤ}
     {W : QuiverHeckeAlgebra P n} (hW : e L * W = W)
     (hyW : y t * W ∈ boundedSpan P n m (d + 2 * A.symmetrizer (L t))) :
@@ -219,8 +224,8 @@ private theorem psi_mul_y_mul_mem (r : Fin (n - 1)) (t : Fin n) {L : Fin n → I
   rw [h, ← mul_assoc]
   exact psi_mul_e_mul_mem r L hyW
 
-/-- The equal-colour correction term created by moving a dot on strand `t` past the crossing
-`ψᵣ`, on an element with target colours `L`, has the degree of the dot followed by the
+/-- The equal-colour correction term created by moving a dot on strand {lean}`t` past the crossing
+$`\psi_r`, on an element with target colours {lean}`L`, has the degree of the dot followed by the
 crossing. -/
 private theorem sameColorIdempotent_mul_mem (r : Fin (n - 1)) {t : Fin n}
     (ht : t = BraidGroup.strand r ∨ t = BraidGroup.strandSucc r) {L : Fin n → I} {m : ℕ}
@@ -242,8 +247,8 @@ private theorem sameColorIdempotent_mul_mem (r : Fin (n - 1)) {t : Fin n}
   · simp
 
 omit [Fintype I] [DecidableEq I] in
-/-- The degree bound of a dot on strand `t` to the left of a word starting with the crossing
-`ψᵣ`, in terms of the colours `L` arriving at the top of the rest of the word. -/
+/-- The degree bound of a dot on strand {lean}`t` to the left of a word starting with the crossing
+$`\psi_r`, in terms of the colours $`L` arriving at the top of the rest of the word. -/
 private theorem wordDegree_cons_add_symmetrizer (r : Fin (n - 1)) (τ : List (Fin (n - 1)))
     (i : Fin n → I) (t : Fin n) (D : ℤ) :
     A.wordDegree (r :: τ) i + D +
@@ -360,7 +365,7 @@ private theorem list_prod_coloredGenerator_mem (l : List (Generator I n × (Fin 
 
 variable (P n) in
 /-- Left multiplication by a crossing on families indexed by degree. On the summand of target
-colours `j`, it shifts the index by the degree of the crossing on `j`. -/
+colours $`j`, it shifts the index by the degree of the crossing on $`j`. -/
 private def degreeShift (r : Fin (n - 1)) : Module.End k (ℤ → QuiverHeckeAlgebra P n) :=
   LinearMap.pi fun d => ∑ j : Fin n → I, LinearMap.mulLeft k (psi r * e j) ∘ₗ
     LinearMap.proj (d - A.crossingDegree (j (BraidGroup.strand r)) (j (BraidGroup.strandSucc r)))
@@ -404,7 +409,8 @@ private theorem prod_map_degreeShift_apply (ω : List (Fin (n - 1)))
     ring
 
 variable (P n) in
-/-- Families whose value in degree `d` lies in the bounded span of `m` crossings and degree `d`. -/
+/-- Families whose value in degree $`d` lies in the bounded span of {lean}`m` crossings and degree
+$`d`. -/
 private def familySpan (m : ℕ) : Submodule k (ℤ → QuiverHeckeAlgebra P n) :=
   Submodule.pi Set.univ (boundedSpan P n m)
 
@@ -491,7 +497,7 @@ private theorem wordDegree_braid {r s : Fin (n - 1)} (h : (r : ℕ) + 1 = s) (x 
   ring
 
 include hP in
-/-- The braid defect next to `e(x)` keeps the number of crossings below three and is bounded by
+/-- The braid defect next to $`e(x)` keeps the number of crossings below three and is bounded by
 the degree of the braid word. -/
 private theorem braid_mul_e_mul_mem {r s : Fin (n - 1)} (h : (r : ℕ) + 1 = s) (x : Fin n → I)
     {m : ℕ} {d : ℤ} {z : QuiverHeckeAlgebra P n} (hz : z ∈ boundedSpan P n m d) :
@@ -517,7 +523,7 @@ private theorem braid_mul_e_mul_mem {r s : Fin (n - 1)} (h : (r : ℕ) + 1 = s) 
   · simp
 
 include hP in
-/-- The difference of the two braid words of a pair of generators, next to `e(x)`, lowers the
+/-- The difference of the two braid words of a pair of generators, next to $`e(x)`, lowers the
 number of crossings and is bounded by the degree of the braid words. -/
 private theorem braidWord_sub_mul_e_mul_mem (i j : Fin (n - 1)) (x : Fin n → I) {m : ℕ} {d : ℤ}
     {z : QuiverHeckeAlgebra P n} (hz : z ∈ boundedSpan P n m d) :
@@ -645,8 +651,8 @@ private theorem psi_prod_mul_sub_mem_of_isReduced {τ τ' : List (Fin (n - 1))}
   exact h'
 
 include hP in
-/-- Every word `ψ_τ y^a e(i)` of degree at most `d` is a combination of the reduced normal forms
-of degree at most `d`. -/
+/-- Every word $`\psi_{\tau} y^a e(i)` of degree at most {lean}`d` is a combination of the reduced
+normal forms of degree at most {lean}`d`. -/
 private theorem boundedSpan_le_span (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))
     (hω : ∀ w, (permCoxeterSystem n).IsReduced (ω w))
     (hprod : ∀ w, (permCoxeterSystem n).wordProd (ω w) = w) (m : ℕ) (d : ℤ) :
@@ -686,9 +692,9 @@ private theorem boundedSpan_le_span (ω : Equiv.Perm (Fin n) → List (Fin (n - 
       exact ih d (boundedSpan_mono le_rfl hd hlow)
 
 variable (P n) in
-/-- **Degree straightening for filtered parameters.** For filtered parameters and any choice of
-reduced expressions `ω w`, the stage of degree `d` of the degree filtration is spanned by the
-reduced normal forms `ψ_(ω w) y^a e(i)` of degree at most `d`. -/
+/-- *Degree straightening for filtered parameters.* For filtered parameters and any choice of
+reduced expressions $`\omega w`, the stage of degree {lean}`d` of the degree filtration is spanned
+by the reduced normal forms $`\psi_{\omega w} y^a e(i)` of degree at most {lean}`d`. -/
 theorem degreeFiltration_eq_span_psi_mul_monomial_mul_e_of_isFiltered (hP : P.IsFiltered)
     (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))
     (hω : ∀ w, (permCoxeterSystem n).IsReduced (ω w))

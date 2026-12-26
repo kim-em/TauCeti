@@ -9,34 +9,41 @@ public import TauCeti.Data.Finsupp.EmbDomain
 public import TauCeti.RepresentationTheory.KLR.Content.Basic
 public import TauCeti.RepresentationTheory.KLR.Parameters.Restrict
 public import TauCeti.RepresentationTheory.KLR.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-content quiver Hecke algebras for arbitrary colour sets
 
-A colour sequence of content `ν` only uses the colours in the support of `ν`, and the defining
+A colour sequence of content $`\nu` only uses the colours in the support of $`\nu`, and the defining
 relations on it only involve the relation polynomials of those colours. So the fixed-content
-quiver Hecke algebra `R(ν)` only depends on the restriction of the parameters to the finite set
-`supp ν`, and makes sense for an arbitrary, possibly infinite, colour type `I`.
+quiver Hecke algebra $`R(\nu)` only depends on the restriction of the parameters to the finite set
+$`\operatorname{supp}(\nu)`, and makes sense for an arbitrary, possibly infinite, colour type $`I`.
 
-For finite colour sets, an embedding `f : J ↪ I` matching the relation polynomials puts the
-content idempotent `e(f ν)` of `Rₙ(P)` below the range idempotent of `f`, and the colour restriction
-`Rₙ(P) → Rₙ(P')` restricts to an isomorphism of fixed-content algebras
-`R(f ν) ≃ₐ R(ν)` (`TauCeti.KLR.QuiverHeckeAlgebra.contentRestrictColorsEquiv`).
+For finite colour sets, an embedding $`f : J \hookrightarrow I` matching the relation polynomials
+puts the content idempotent $`e(f \nu)` of $`R_n(P)` below the range idempotent of $`f`, and the
+colour restriction $`R_n(P) \to R_n(P')` restricts to an isomorphism of fixed-content algebras
+$`R(f \nu) \simeq_{a} R(\nu)`
+({forward}`TauCeti.KLR.QuiverHeckeAlgebra.contentRestrictColorsEquiv`).
 
-For an arbitrary colour type, `TauCeti.KLR.ContentQuiverHeckeAlgebra P ν` is defined as the
-fixed-content algebra of the parameters restricted to `supp ν`. For every finite colour set
-`f : J ↪ I` whose range contains `supp ν`, and every parameter family on `J` matching `P` along
-`f`, it is the fixed-content algebra on `J` of the content `μ` with `f μ = ν`
-(`TauCeti.KLR.ContentQuiverHeckeAlgebra.algEquivOfEmbedding`). When `I` is finite this recovers
-the corner `e(ν) Rₙ(P) e(ν)` (`TauCeti.KLR.ContentQuiverHeckeAlgebra.algEquivCorner`). Thus
-statements about `R(ν)` reduce to finitely many colours. Everything holds over every commutative
-ring and for all parameters.
+For an arbitrary colour type, {name}`TauCeti.KLR.ContentQuiverHeckeAlgebra` of $`P` and $`\nu` is
+defined as the fixed-content algebra of the parameters restricted to $`\operatorname{supp}(\nu)`.
+For every finite
+colour set $`f : J \hookrightarrow I` whose range contains $`\operatorname{supp}(\nu)`, and every
+parameter family on $`J` matching $`P` along $`f`, it is the fixed-content algebra on $`J` of the
+content $`\mu` with $`f \mu = \nu`
+({forward}`TauCeti.KLR.ContentQuiverHeckeAlgebra.algEquivOfEmbedding`). When $`I` is finite this
+recovers the corner $`e(\nu) R_n(P) e(\nu)`
+({forward}`TauCeti.KLR.ContentQuiverHeckeAlgebra.algEquivCorner`). Thus statements about $`R(\nu)`
+reduce to finitely many colours. Everything holds over every commutative ring and for all
+parameters.
 
 ## References
 
-* R. Rouquier, *2-Kac–Moody algebras*, §3.2, for quiver Hecke algebras on arbitrary colour sets.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  §2.1, for the algebras `R(ν)`.
+* R. Rouquier, _2-Kac–Moody algebras_, §3.2, for quiver Hecke algebras on arbitrary colour sets.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  §2.1, for the algebras $`R(\nu)`.
 -/
 
 public section
@@ -52,7 +59,7 @@ variable {I J k : Type*} [CommRing k] [Fintype I] [DecidableEq I] [Fintype J] [D
   {P : Parameters A k} {P' : Parameters A' k} {n : ℕ}
 
 /-- The content idempotent of a content pushed forward along an embedding of colours is the sum
-of the sequence idempotents of the sequences `f ∘ j` of the original content. -/
+of the sequence idempotents of the sequences $`f \circ j` of the original content. -/
 theorem contentIdempotent_embDomain (f : J ↪ I) (ν : J →₀ ℕ) :
     contentIdempotent (P := P) (n := n) (ν.embDomain f) = ∑ j with content j = ν, e (f ∘ j) := by
   rw [contentIdempotent_def]
@@ -66,8 +73,8 @@ theorem contentIdempotent_embDomain (f : J ↪ I) (ν : J →₀ ℕ) :
     exact ⟨j, by simp [hjν], hj⟩
 
 omit [Fintype J] [DecidableEq J] in
-/-- The content idempotent of a content pushed forward along `f` lies below the range idempotent
-of `f`. -/
+/-- The content idempotent of a content pushed forward along {lean}`f` lies below the range
+idempotent of {lean}`f`. -/
 @[simp]
 theorem contentIdempotent_embDomain_mul_rangeIdempotent (f : J ↪ I) (ν : J →₀ ℕ) :
     contentIdempotent (P := P) (n := n) (ν.embDomain f) * rangeIdempotent P f =
@@ -77,8 +84,8 @@ theorem contentIdempotent_embDomain_mul_rangeIdempotent (f : J ↪ I) (ν : J �
   simp [contentIdempotent_embDomain, Finset.sum_mul]
 
 omit [Fintype J] [DecidableEq J] in
-/-- The range idempotent of `f` fixes the content idempotent of a content pushed forward
-along `f`. -/
+/-- The range idempotent of {lean}`f` fixes the content idempotent of a content pushed forward
+along {lean}`f`. -/
 @[simp]
 theorem rangeIdempotent_mul_contentIdempotent_embDomain (f : J ↪ I) (ν : J →₀ ℕ) :
     rangeIdempotent P f * contentIdempotent (P := P) (n := n) (ν.embDomain f) =
@@ -88,17 +95,18 @@ theorem rangeIdempotent_mul_contentIdempotent_embDomain (f : J ↪ I) (ν : J �
 
 variable (f : J ↪ I) (hQ : ∀ i j, P.Q (f i) (f j) = P'.Q i j)
 
-/-- Colour restriction sends the content idempotent of `f ν` to that of `ν`. -/
+/-- Colour restriction sends the content idempotent of $`f \nu` to that of {lean}`ν`. -/
 @[simp]
 theorem restrictColors_contentIdempotent_embDomain (ν : J →₀ ℕ) :
     restrictColors (n := n) f hQ (contentIdempotent (ν.embDomain f)) = contentIdempotent ν := by
   rw [contentIdempotent_embDomain, map_sum, contentIdempotent_def]
   simp only [restrictColors_e_comp]
 
-/-- **Fixed-content algebras only see the colours of their content.** For an embedding of colours
-`f : J ↪ I` matching the relation polynomials and a content `ν` on `J`, colour restriction is an
-isomorphism `R(f ν) ≃ₐ[k] R(ν)` from the fixed-content algebra of `P` of the pushed-forward
-content `μ = f ν` to that of `P'`. It sends `e(f ∘ j)` to `e(j)` and fixes dots and crossings. -/
+/-- *Fixed-content algebras only see the colours of their content.* For an embedding of colours
+$`f : J \hookrightarrow I` matching the relation polynomials and a content {lean}`ν` on {lean}`J`,
+colour restriction is an isomorphism $`R(f \nu) \simeq_{\mathrm{alg}} R(\nu)` of $`k`-algebras from
+the fixed-content algebra of {lean}`P` of the pushed-forward content $`\mu = f \nu` to that of
+{lean}`P'`. It sends $`e(f \circ j)` to $`e(j)` and fixes dots and crossings. -/
 def contentRestrictColorsEquiv {ν : J →₀ ℕ} {μ : I →₀ ℕ} (hμ : ν.embDomain f = μ) :
     (isIdempotentElem_contentIdempotent (P := P) (n := n) μ).Corner ≃ₐ[k]
       (isIdempotentElem_contentIdempotent (P := P') (n := n) ν).Corner :=
@@ -117,7 +125,7 @@ theorem val_contentRestrictColorsEquiv_apply {ν : J →₀ ℕ} {μ : I →₀ 
     (contentRestrictColorsEquiv f hQ hμ x).val = restrictColors f hQ x.val :=
   IsIdempotentElem.val_cornerAlgHom_apply _ _ _ _ x
 
-/-- `contentRestrictColorsEquiv` commutes with compression to the fixed-content corners. -/
+/-- {name}`contentRestrictColorsEquiv` commutes with compression to the fixed-content corners. -/
 @[simp]
 theorem contentRestrictColorsEquiv_compress {ν : J →₀ ℕ} {μ : I →₀ ℕ} (hμ : ν.embDomain f = μ)
     (x : QuiverHeckeAlgebra P n) :
@@ -133,10 +141,10 @@ open QuiverHeckeAlgebra
 
 variable {I k : Type*} [DecidableEq I] [CommRing k] {A : SymmetrizableDatum I}
 
-/-- **The fixed-content quiver Hecke algebra `R(ν)` for an arbitrary colour type.** It is the
-fixed-content algebra `e(ν) Rₙ e(ν)`, with `n` the height of `ν`, of the parameters restricted to
-the finite set of colours occurring in `ν`. For finitely many colours it is the corner
-`e(ν) Rₙ(P) e(ν)` (`TauCeti.KLR.ContentQuiverHeckeAlgebra.algEquivCorner`). -/
+/-- *The fixed-content quiver Hecke algebra $`R(\nu)` for an arbitrary colour type.* It is the
+fixed-content algebra $`e(\nu) R_n e(\nu)`, with $`n` the height of {lean}`ν`, of the parameters
+restricted to the finite set of colours occurring in {lean}`ν`. For finitely many colours it is the
+corner $`e(\nu) R_n(P) e(\nu)` ({forward}`TauCeti.KLR.ContentQuiverHeckeAlgebra.algEquivCorner`). -/
 abbrev ContentQuiverHeckeAlgebra (P : Parameters A k) (ν : I →₀ ℕ) : Type _ :=
   (isIdempotentElem_contentIdempotent
     (P := P.restrict (Function.Embedding.subtype (· ∈ ν.support))) (n := ν.degree)
@@ -160,11 +168,12 @@ variable {J : Type*} [Fintype J] [DecidableEq J] {A' : SymmetrizableDatum J}
   {P : Parameters A k} {P' : Parameters A' k} {ν : I →₀ ℕ}
   (f : J ↪ I) (hQ : ∀ i j, P.Q (f i) (f j) = P'.Q i j) {μ : J →₀ ℕ} (hμ : μ.embDomain f = ν)
 
-/-- **`R(ν)` on any finite set of colours containing its support.** For an embedding of a finite
-colour set `f : J ↪ I` and parameters `P'` on `J` matching `P` along `f`, the fixed-content algebra
-`R(ν)` of `P` is the fixed-content algebra on `J` of the content `μ` with `f μ = ν`. Every sequence
-idempotent `e(i)` of `R(ν)` goes to `e(j)` for the sequence `j` with `f ∘ j = i`, and dots and
-crossings are fixed. -/
+/-- *$`R(\nu)` on any finite set of colours containing its support.* For an embedding of a finite
+colour set $`f : J \hookrightarrow I` and parameters {lean}`P'` on {lean}`J` matching {lean}`P`
+along {lean}`f`, the fixed-content algebra $`R(\nu)` of {lean}`P` is the fixed-content algebra on
+{lean}`J` of the content {lean}`μ` with $`f \mu = \nu`. Every sequence idempotent $`e(i)` of
+$`R(\nu)` goes to $`e(j)` for the sequence $`j` with $`f \circ j = i`, and dots and crossings are
+fixed. -/
 def algEquivOfEmbedding :
     ContentQuiverHeckeAlgebra P ν ≃ₐ[k]
       (isIdempotentElem_contentIdempotent (P := P') (n := ν.degree) μ).Corner :=
@@ -172,8 +181,8 @@ def algEquivOfEmbedding :
     (Parameters.Q_supportEmbeddingOfEmbDomain f hQ hμ)
     (Finsupp.embDomain_subtypeDomain_supportEmbeddingOfEmbDomain hμ)).symm
 
-/-- The inverse of `algEquivOfEmbedding` is colour restriction along the inverse of `f` on the
-colours of `ν`. -/
+/-- The inverse of {name}`algEquivOfEmbedding` is colour restriction along the inverse of {lean}`f`
+on the colours of {lean}`ν`. -/
 @[simp]
 theorem val_algEquivOfEmbedding_symm_apply
     (x : (isIdempotentElem_contentIdempotent (P := P') (n := ν.degree) μ).Corner) :
@@ -194,7 +203,8 @@ theorem algEquivOfEmbedding_compress_restrictColors (x : QuiverHeckeAlgebra P' �
       (isIdempotentElem_contentIdempotent μ).compress x := by
   rw [algEquivOfEmbedding, AlgEquiv.symm_apply_eq, contentRestrictColorsEquiv_compress]
 
-/-- `algEquivOfEmbedding` sends `e(i)` to `e(j)` for the sequence `j` with `f ∘ j = i`. -/
+/-- {name}`algEquivOfEmbedding` sends $`e(i)` to $`e(j)` for the sequence {lean}`j` with
+$`f \circ j = i`. -/
 theorem algEquivOfEmbedding_compress_e (i : Fin ν.degree → ν.support) (j : Fin ν.degree → J)
     (hij : f ∘ j = Subtype.val ∘ i) :
     algEquivOfEmbedding f hQ hμ ((isIdempotentElem_contentIdempotent _).compress (e i)) =
@@ -203,14 +213,14 @@ theorem algEquivOfEmbedding_compress_e (i : Fin ν.degree → ν.support) (j : F
   rw [← algEquivOfEmbedding_compress_restrictColors f hQ hμ (e j), ← hj,
     restrictColors_e_comp]
 
-/-- `algEquivOfEmbedding` fixes the dots. -/
+/-- {name}`algEquivOfEmbedding` fixes the dots. -/
 @[simp]
 theorem algEquivOfEmbedding_compress_y (r : Fin ν.degree) :
     algEquivOfEmbedding f hQ hμ ((isIdempotentElem_contentIdempotent _).compress (y r)) =
       (isIdempotentElem_contentIdempotent μ).compress (y r) := by
   rw [← algEquivOfEmbedding_compress_restrictColors f hQ hμ (y r), restrictColors_y]
 
-/-- `algEquivOfEmbedding` fixes the crossings. -/
+/-- {name}`algEquivOfEmbedding` fixes the crossings. -/
 @[simp]
 theorem algEquivOfEmbedding_compress_psi (r : Fin (ν.degree - 1)) :
     algEquivOfEmbedding f hQ hμ ((isIdempotentElem_contentIdempotent _).compress (psi r)) =
@@ -219,8 +229,8 @@ theorem algEquivOfEmbedding_compress_psi (r : Fin (ν.degree - 1)) :
 
 omit [Fintype J] [DecidableEq J] in
 variable (P ν) in
-/-- **For finitely many colours, `R(ν)` is the corner `e(ν) Rₙ e(ν)`** of the quiver Hecke algebra
-on `n = |ν|` strands. -/
+/-- *For finitely many colours, $`R(\nu)` is the corner $`e(\nu) R_n e(\nu)`* of the quiver Hecke
+algebra on $`n = |\nu|` strands. -/
 def algEquivCorner [Fintype I] :
     ContentQuiverHeckeAlgebra P ν ≃ₐ[k]
       (isIdempotentElem_contentIdempotent (P := P) (n := ν.degree) ν).Corner :=
@@ -238,21 +248,22 @@ variable [Fintype I]
 
 omit [Fintype J] [DecidableEq J]
 
-/-- `algEquivCorner` sends `e(i)` to `e(i)`, viewed as a sequence of colours of `I`. -/
+/-- {name}`algEquivCorner` sends $`e(i)` to $`e(i)`, viewed as a sequence of colours of {lean}`I`.
+-/
 @[simp]
 theorem algEquivCorner_compress_e (i : Fin ν.degree → ν.support) :
     algEquivCorner P ν ((isIdempotentElem_contentIdempotent _).compress (e i)) =
       (isIdempotentElem_contentIdempotent ν).compress (e (Subtype.val ∘ i)) :=
   algEquivOfEmbedding_compress_e _ _ _ i (Subtype.val ∘ i) rfl
 
-/-- `algEquivCorner` fixes the dots. -/
+/-- {name}`algEquivCorner` fixes the dots. -/
 @[simp]
 theorem algEquivCorner_compress_y (r : Fin ν.degree) :
     algEquivCorner P ν ((isIdempotentElem_contentIdempotent _).compress (y r)) =
       (isIdempotentElem_contentIdempotent ν).compress (y r) :=
   algEquivOfEmbedding_compress_y _ _ _ r
 
-/-- `algEquivCorner` fixes the crossings. -/
+/-- {name}`algEquivCorner` fixes the crossings. -/
 @[simp]
 theorem algEquivCorner_compress_psi (r : Fin (ν.degree - 1)) :
     algEquivCorner P ν ((isIdempotentElem_contentIdempotent _).compress (psi r)) =

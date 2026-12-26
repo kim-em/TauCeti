@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RepresentationTheory.Intertwining
 import TauCeti.Algebra.Module.LinearMap.UnitSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translated images under equivariant maps
@@ -16,15 +19,21 @@ The resulting family is obtained by translating a single map in the target repre
 Scaling a map by a unit leaves its image submodule unchanged.
 This is useful when selecting translates whose images span a large subspace.
 
-For a representation `ρ` of `G` over a commutative semiring `A`, a central element `z` of the
-monoid algebra `A[G]` gives the endointertwiner `f := IntertwiningMap.centralAlgebraMul ρ hz`,
-where `hz` witnesses centrality. For a linear map `P` into the space of `ρ`, a unit scalar `c`,
-and `g : G`, `IntertwiningMap.range_smul_translateComp_of_isUnit` identifies the image of
-`(c • f).translateComp P g` with `(f.toLinearMap.comp P).range.map (ρ g)`.
-The motivating application to normalized Poincaré maps comes from
-`New.Data.coe_normalizedPoincare` and `New.Data.range_normalizedPoincare` in
-`grh/src/New/Reduction/ShortAndEnough.lean` of
+For a representation $`\rho` of $`G` over a commutative semiring $`A`, a central element $`z` of the
+monoid algebra $`A[G]` gives the endointertwiner $`f` :=
+{forward}`Representation.IntertwiningMap.centralAlgebraMul` applied to ρ and hz, where $`hz`
+witnesses centrality. For a linear map $`P` into the space of $`\rho`, a unit scalar $`c`, and
+$`g : G`,
+{forward (full := Representation.IntertwiningMap.range_smul_translateComp_of_isUnit)}`IntertwiningMap.range_smul_translateComp_of_isUnit`
+identifies the image of {forward}`Representation.IntertwiningMap.translateComp` applied to
+$`c \cdot f`, $`P`, and $`g` with
+$`\rho(g)(\operatorname{range}(f \circ P))`. The motivating application to normalized Poincaré maps
+comes from the source's lemma on the coercion of the normalized Poincaré map and its lemma on the
+range of the normalized Poincaré map in [grh/src/New/Reduction/ShortAndEnough.lean][ShortAndEnough]
+of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
 -/
 
 public section
@@ -37,8 +46,8 @@ variable {A G U V W : Type*} [Semiring A] [Monoid G]
   [AddCommMonoid U] [Module A U] [AddCommMonoid V] [Module A V]
   [AddCommMonoid W] [Module A W] {ρ : Representation A G V} {σ : Representation A G W}
 
-/-- Translate the values of `P` by `g`, then apply the equivariant map `f`.
-The source of `P` need not carry a monoid action. -/
+/-- Translate the values of {lean}`P` by {lean}`g`, then apply the equivariant map {lean}`f`.
+The source of {lean}`P` need not carry a monoid action. -/
 def translateComp (f : IntertwiningMap ρ σ) (P : U →ₗ[A] V) (g : G) : U →ₗ[A] W :=
   f.toLinearMap.comp ((ρ g).comp P)
 
@@ -89,19 +98,21 @@ theorem translateComp_smul {S : Type*} [DistribSMul S V] [SMulCommClass A S V]
     f.translateComp LinearMap.id g = f.toLinearMap.comp (ρ g) := by
   simp only [translateComp_def, LinearMap.comp_id]
 
-/-- Translating after precomposing `P` is the same as precomposing its translated composite. -/
+/-- Translating after precomposing {lean}`P` is the same as precomposing its translated composite.
+-/
 theorem translateComp_comp {U' : Type*} [AddCommMonoid U'] [Module A U']
     (f : IntertwiningMap ρ σ) (P : U →ₗ[A] V) (g : G) (i : U' →ₗ[A] U) :
     f.translateComp (P.comp i) g = (f.translateComp P g).comp i := by
   simp only [translateComp_def, LinearMap.comp_assoc]
 
-/-- A translate indexed by `g * h` is obtained by acting by `g` on the `h`-translate. -/
+/-- A translate indexed by $`g \cdot h` is obtained by acting by {lean}`g` on the
+{lean}`h`-translate. -/
 theorem translateComp_mul (f : IntertwiningMap ρ σ) (P : U →ₗ[A] V) (g h : G) :
     f.translateComp P (g * h) = (σ g).comp (f.translateComp P h) := by
   simp only [translateComp_def, map_mul, Module.End.mul_eq_comp, LinearMap.comp_assoc,
     f.isIntertwining_assoc]
 
-/-- The identity translate is just the composite of `f` and `P`. -/
+/-- The identity translate is just the composite of {lean}`f` and {lean}`P`. -/
 @[simp] theorem translateComp_one (f : IntertwiningMap ρ σ) (P : U →ₗ[A] V) :
     f.translateComp P 1 = f.toLinearMap.comp P := by
   ext u

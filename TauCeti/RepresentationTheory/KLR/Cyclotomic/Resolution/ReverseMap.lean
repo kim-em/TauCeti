@@ -7,44 +7,47 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Modules
 public import TauCeti.RepresentationTheory.KLR.ResolutionIntertwiner.Word
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reverse map of the cyclotomic induction resolution
 
-On `n + 1` strands, let `K₀` be the partial cyclotomic quotient with the cyclotomic relations on
-the first `n` strands, and `K₁` the one with the cyclotomic relations on the last `n` strands.
-Right multiplication by the descending resolution word `g_(n-1) ⋯ g_0` descends to a map
-`K₀ → K₁` of left modules over the quiver Hecke algebra on `n + 1` strands. On the summands cut
-out by the idempotents `e(β, i)` of the source and `e(i, β)` of the target, it restricts to the
-map `Q` of Kang–Kashiwara, Proposition 4.14.
+On $`n + 1` strands, let $`K_0` be the partial cyclotomic quotient with the cyclotomic relations on
+the first $`n` strands, and $`K_1` the one with the cyclotomic relations on the last $`n` strands.
+Right multiplication by the descending resolution word $`g_{n-1} \cdots g_0` descends to a map
+$`K_0 \to K_1` of left modules over the quiver Hecke algebra on $`n + 1` strands. On the summands
+cut out by the idempotents $`e(\beta, i)` of the source and $`e(i, \beta)` of the target, it
+restricts to the map $`Q` of Kang–Kashiwara, Proposition 4.14.
 
-The map is linear for the right actions of the cyclotomic algebra `R^Λₙ`, placed on the first
-`n` strands of the source and on the last `n` strands of the target. It also intertwines right
-multiplication by the one-strand algebra on the last strand of the source with right
-multiplication on the first strand of the target; in particular it carries the extra dot of
-`K₀` to the extra dot of `K₁`. Consequently it maps the right-idempotent summand of `K₀` with
-colours `(ν, c)` into the summand of `K₁` with colours `(c, ν)`.
+The map is linear for the right actions of the cyclotomic algebra $`R^{\Lambda}_n`, placed on the
+first $`n` strands of the source and on the last $`n` strands of the target. It also intertwines
+right multiplication by the one-strand algebra on the last strand of the source with right
+multiplication on the first strand of the target; in particular it carries the extra dot of $`K_0`
+to the extra dot of $`K_1`. Consequently it maps the right-idempotent summand of $`K_0` with colours
+$`(\nu, c)` into the summand of $`K_1` with colours $`(c, \nu)`.
 
 Everything holds over every commutative coefficient ring and for all parameters.
 
 ## Main definitions
 
-* `TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap`: the map `K₀ → K₁`.
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap`: the map $`K_0 \to K_1`.
 
 ## Main statements
 
-* `TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_op_smul`: it is linear for the
-  right actions of `R^Λₙ`.
-* `TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_disjointBlockRight`: it
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_op_smul`: it is linear for
+  the right actions of $`R^{\Lambda}_n`.
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_disjointBlockRight`: it
   intertwines the actions of the one-strand algebra on the extra strand.
-* `TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_mk_mul_e`: it rotates the colours
-  of the right sequence idempotents.
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_mk_mul_e`: it rotates the
+  colours of the right sequence idempotents.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4.3, Proposition 4.13, and Proposition 4.14 for the
-  construction of the map `Q`.
+  construction of the map $`Q`.
 -/
 
 public section
@@ -58,10 +61,10 @@ open QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ) (n : ℕ)
 
-/-- The reverse map `K₀ → K₁` of the cyclotomic induction resolution on `n + 1` strands: right
-multiplication by the descending resolution word `g_(n-1) ⋯ g_0`, from the module with the
-cyclotomic relations on the first `n` strands to the module with the cyclotomic relations on
-the last `n` strands. -/
+/-- The reverse map $`K_0 \to K_1` of the cyclotomic induction resolution on $`n + 1` strands: right
+multiplication by the descending resolution word $`g_{n-1} \cdots g_0`, from the module with the
+cyclotomic relations on the first {lean}`n` strands to the module with the cyclotomic relations on
+the last {lean}`n` strands. -/
 def resolutionIntertwinerMap :
     BlockCyclotomicModule P Λ 0 n (n + 1) (by omega) →ₗ[QuiverHeckeAlgebra P (n + 1)]
       BlockCyclotomicModule P Λ 1 n (n + 1) (by omega) :=
@@ -88,8 +91,9 @@ theorem resolutionIntertwinerMap_mk_mul_e (x : QuiverHeckeAlgebra P (n + 1))
         e (i ∘ ((finRotate (n + 1))⁻¹ : Equiv.Perm (Fin (n + 1))))) := by
   simp only [resolutionIntertwinerMap_mk, mul_assoc, e_mul_resolutionIntertwinerWord]
 
-/-- The reverse map is linear for the right actions of the cyclotomic algebra `R^Λₙ`, placed on
-the first `n` strands of the source and on the last `n` strands of the target. -/
+/-- The reverse map is linear for the right actions of the cyclotomic algebra $`R^{\Lambda}_n`,
+placed on the first {lean}`n` strands of the source and on the last {lean}`n` strands of the target.
+-/
 @[simp↓]
 theorem resolutionIntertwinerMap_op_smul (z : (CyclotomicQuiverHeckeAlgebra P n Λ)ᵐᵒᵖ)
     (v : BlockCyclotomicModule P Λ 0 n (n + 1) (by omega)) :
@@ -100,9 +104,9 @@ theorem resolutionIntertwinerMap_op_smul (z : (CyclotomicQuiverHeckeAlgebra P n 
   simp only [op_mkAlgHom_smul_mk, resolutionIntertwinerMap_mk, mul_assoc,
     blockMap_mul_resolutionIntertwinerWord]
 
-/-- The reverse map intertwines right multiplication by `R₁` on the last strand of the source
-with right multiplication by `R₁` on the first strand of the target. In particular it carries the
-action of the extra dot variable on `K₀` to its action on `K₁`. -/
+/-- The reverse map intertwines right multiplication by $`R_1` on the last strand of the source
+with right multiplication by $`R_1` on the first strand of the target. In particular it carries the
+action of the extra dot variable on $`K_0` to its action on $`K_1`. -/
 @[simp↓]
 theorem resolutionIntertwinerMap_disjointBlockRight (z : QuiverHeckeAlgebra P 1)
     (v : BlockCyclotomicModule P Λ 0 n (n + 1) (by omega)) :

@@ -10,31 +10,40 @@ public import TauCeti.RepresentationTheory.LSPath.LinearMap
 import TauCeti.Algebra.Order.Group.MinMax
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adding a linear path to a timed presentation
 
-For a timed presentation `p`, `shiftTimed χ p` adds `d • χ` to each segment of duration `d`.
-On its time interval this represents `t ↦ evalTimed p t + t • χ`. Durations are unchanged,
-shifts compose additively, and a linear form annihilating `χ` sees exactly the same heights,
-including the minimum height. In a weight space this applies to every simple coroot when `χ`
-is a central weight.
+For a timed presentation $`p`,
+{forward (full := TauCeti.PLPath.shiftTimed)}`shiftTimed` of $`\chi` and $`p` adds $`d \cdot \chi`
+to each segment of duration $`d`. On its time interval this represents
+$`t \mapsto \operatorname{evalTimed}(p, t) + t \cdot \chi`. Durations are unchanged, shifts compose
+additively, and a linear form annihilating $`\chi` sees exactly the same heights, including the
+minimum height. In a weight space this applies to every simple coroot when $`\chi` is a central
+weight.
 
-This operation is on **timed presentations**, not on `PLPath` reparametrization classes.
-`not_exists_shiftTimed_on_paths` gives a two-dimensional rational counterexample: two timings
-of the same straight path acquire different images after adding the same linear path.
-Consequently, central transport of LS paths must first select their distinguished
-representatives; shifting an arbitrary representative is not well-defined.
+This operation is on *timed presentations*, not on {forward_lean (ns := TauCeti.PLPath)}`PLPath`
+reparametrization classes.
+{forward (full := TauCeti.PLPath.not_exists_shiftTimed_on_paths)}`not_exists_shiftTimed_on_paths`
+gives a two-dimensional rational counterexample: two timings of the same straight path acquire
+different images after adding the same linear path. Consequently, central transport of LS paths must
+first select their distinguished representatives; shifting an arbitrary representative is not
+well-defined.
 
-Keeping time as an extra coordinate avoids this obstruction. `shiftGraph` acts on paths in
-`𝕜 × V` by the linear shear `(t, v) ↦ (t, v + t • χ)`. It agrees with `shiftTimed` on their
-segment presentations, is invertible, and commutes with the actual root operators for the
-lifted root `(0, x)` and coroot `f ∘ snd` whenever `f χ = 0`. This proves commutation before
-forgetting the time coordinate; it does not define a shift on arbitrary paths in `V`.
+Keeping time as an extra coordinate avoids this obstruction.
+{forward (full := TauCeti.PLPath.shiftGraph)}`shiftGraph` acts on paths in $`\mathbb{k} \times V` by
+the linear shear $`(t, v) \mapsto (t, v + t \cdot \chi)`. It agrees with
+{forward (full := TauCeti.PLPath.shiftTimed)}`shiftTimed` on their segment presentations, is
+invertible, and commutes with the actual root operators for the lifted root $`(0, x)` and coroot
+$`f \circ \operatorname{snd}` whenever $`f \chi = 0`. This proves commutation before forgetting the
+time coordinate; it does not define a shift on arbitrary paths in $`V`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §1 (parametrized paths and their reparametrizations).
 -/
 
@@ -46,8 +55,8 @@ section Algebra
 
 variable {𝕜 V : Type*} [Semiring 𝕜] [AddCommMonoid V] [Module 𝕜 V]
 
-/-- Add the linear path of velocity `χ` to a timed presentation: each segment of duration `d`
-is translated by `d • χ`. No centrality condition is needed to define this operation. -/
+/-- Add the linear path of velocity {lean}`χ` to a timed presentation: each segment of duration $`d`
+is translated by $`d \cdot \chi`. No centrality condition is needed to define this operation. -/
 def shiftTimed (χ : V) (p : List (𝕜 × V)) : List (𝕜 × V) :=
   p.map fun x ↦ (x.1, x.2 + x.1 • χ)
 
@@ -125,7 +134,7 @@ theorem evalTimed_shiftTimed (hp : IsTimed p) (χ : V) (t : 𝕜) :
       div_mul_cancel₀ _ hd.ne', add_smul]
     module
 
-/-- Within the presentation's time interval the added path is precisely `t • χ`. -/
+/-- Within the presentation's time interval the added path is precisely $`t \cdot \chi`. -/
 theorem evalTimed_shiftTimed_of_mem_Icc (hp : IsTimed p) (χ : V) {t : 𝕜}
     (ht : t ∈ Set.Icc 0 (duration p)) :
     evalTimed (shiftTimed χ p) t = evalTimed p t + t • χ := by
@@ -170,8 +179,8 @@ theorem endpoint_ofSegments_shiftTimed (χ : V) (p : List (𝕜 × V)) :
       (ofSegments 𝕜 (p.map Prod.snd)).endpoint + duration p • χ := by
   simp only [endpoint_ofSegments, sum_map_snd_shiftTimed]
 
-/-- Add the linear path of velocity `χ` while retaining time as the first coordinate.
-Unlike a shift on arbitrary paths in `V`, this is well-defined on reparametrization classes. -/
+/-- Add the linear path of velocity {lean}`χ` while retaining time as the first coordinate. Unlike a
+shift on arbitrary paths in {lean}`V`, this is well-defined on reparametrization classes. -/
 noncomputable def shiftGraph (p : PLPath 𝕜 (𝕜 × V)) (χ : V) : PLPath 𝕜 (𝕜 × V) :=
   p.map ((LinearMap.fst 𝕜 𝕜 V).prod
     (LinearMap.snd 𝕜 𝕜 V + (LinearMap.fst 𝕜 𝕜 V).smulRight χ))
@@ -203,7 +212,7 @@ variable {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
   [AddCommGroup V] [Module 𝕜 V]
 
 /-- Lowering commutes with a central shear on the time–weight graph. Both sides use the
-same lifted root `(0, x)` and coroot form `f ∘ snd`. -/
+same lifted root $`(0, x)` and coroot form $`f \circ \operatorname{snd}`. -/
 theorem lower_shiftGraph (p : PLPath 𝕜 (𝕜 × V)) {f : Module.Dual 𝕜 V}
     {χ : V} (hχ : f χ = 0) (x : V) :
     lower (f.comp (LinearMap.snd 𝕜 𝕜 V)) (0, x) (p.shiftGraph χ) =
@@ -248,10 +257,12 @@ theorem lower_ofSegments_shiftTimed (p : List (𝕜 × V)) {f : Module.Dual 𝕜
       (congrArg (Option.map (fun q ↦ q.map (LinearMap.snd 𝕜 𝕜 V)))
         (lower_shiftGraph (ofSegments 𝕜 p) hχ x))
 
-/-- **The lowering operator may be computed on the time–weight graph.** Lowering the path
-presented by `p`, a list of `(duration, segment)` pairs, is lowering the path presented by `p` in
-`𝕜 × V` along the lifted root `(0, x)` and coroot form `f ∘ snd`, and then forgetting time. This
-is the case `χ = 0` of `TauCeti.PLPath.lower_ofSegments_shiftTimed`. -/
+/-- *The lowering operator may be computed on the time–weight graph.* Lowering the path presented by
+{lean}`p`, a list of $`(\mathrm{duration}, \mathrm{segment})` pairs, is lowering the path presented
+by {lean}`p` in $`\mathbb{k} \times V` along the lifted root $`(0, x)` and coroot form
+$`f \circ \operatorname{snd}`, and then forgetting time. This is the case $`\chi = 0` of
+{name}`TauCeti.PLPath.lower_ofSegments_shiftTimed`.
+-/
 theorem lower_ofSegments_map_snd (p : List (𝕜 × V)) {f : Module.Dual 𝕜 V} {x : V} :
     lower f x (ofSegments 𝕜 (p.map Prod.snd)) =
       (lower (f.comp (LinearMap.snd 𝕜 𝕜 V)) (0, x) (ofSegments 𝕜 p)).map
@@ -311,10 +322,10 @@ private theorem shifted_timings_ne :
   norm_num [straightTiming, bentTiming, minHeight_ofSegments, listMinHeight_cons,
     listMinHeight_nil, f, shiftTimed, Prod.smul_mk, smul_eq_mul] at hm
 
-/-- There is no operation on all unparametrized rational planar paths that adds the linear
-central path of velocity `(1, 1)` on every duration-one timed representative. The witnesses are
-two timings of `t ↦ (t, 0)`, with the second traversing one quarter of the segment in the first
-half of the time. -/
+/-- There is no operation on all unparametrized rational planar paths that adds the linear central
+path of velocity $`(1, 1)` on every duration-one timed representative. The witnesses are two timings
+of $`t \mapsto (t, 0)`, with the second traversing one quarter of the segment in the first half of
+the time. -/
 theorem not_exists_shiftTimed_on_paths :
     ¬ ∃ F : PLPath ℚ (ℚ × ℚ) → PLPath ℚ (ℚ × ℚ),
       ∀ p : List (ℚ × (ℚ × ℚ)), IsTimed p → duration p = 1 →

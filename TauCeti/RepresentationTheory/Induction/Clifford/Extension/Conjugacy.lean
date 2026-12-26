@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Splittin
 public import Mathlib.GroupTheory.GroupExtension.Basic
 public import TauCeti.RepresentationTheory.AsModule
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of inertia extensions and conjugacy of splittings
 
@@ -19,12 +21,12 @@ normal-subgroup endomorphism algebra. Thus the splitting correspondence also cla
 extensions up to isomorphism, without identifying the commutant with the scalar field.
 
 The comparison uses the implementing pairs and the action/splitting correspondence in
-`TauCeti.CliffordExtension`. It applies over every field, including nonsplitting fields,
+the Clifford extension namespace. It applies over every field, including nonsplitting fields,
 and needs neither simplicity nor finiteness of the ambient group.
 
 ## References
 
-G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985),
+G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985),
 the extension problem in Clifford theory.
 -/
 
@@ -135,8 +137,8 @@ theorem clifford_isConj_iff_nonempty_iso (s t : (groupExtension A).Splitting) :
     rw [hd]
     exact (hf g x).symm
 
-/-- Ordinary inertia actions extending the same specified `N`-action are isomorphic
-exactly when their associated Clifford splittings are conjugate by `End_N(A)ˣ`. -/
+/-- Ordinary inertia actions extending the same specified {lean}`N`-action are isomorphic
+exactly when their associated Clifford splittings are conjugate by $`\operatorname{End}_N(A)^x`. -/
 theorem clifford_splittingOfRepresentation_isConj_iff
     (σ τ : Representation k (inertia A) A)
     (hσ : σ.comp (Subgroup.inclusion (le_inertia A)) = A.ρ)
@@ -146,7 +148,7 @@ theorem clifford_splittingOfRepresentation_isConj_iff
   rw [clifford_isConj_iff_nonempty_iso, representationOfSplitting_splittingOfRepresentation,
     representationOfSplitting_splittingOfRepresentation]
 
-/-- Isomorphism classes of inertia actions extending the specified `N`-action correspond
+/-- Isomorphism classes of inertia actions extending the specified {lean}`N`-action correspond
 bijectively to kernel-conjugacy classes of splittings of its canonical Clifford extension. -/
 noncomputable def cliffordExtensionConjClassesEquiv :
     Quotient ((isIsomorphicSetoid (FDRep k (inertia A))).comap

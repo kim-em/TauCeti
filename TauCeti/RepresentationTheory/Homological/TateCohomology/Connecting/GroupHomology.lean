@@ -9,43 +9,53 @@ public import TauCeti.Algebra.Homology.Embedding.HomEquiv
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 public import TauCeti.Algebra.Homology.Embedding.ExtendHomology.Sequence
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connecting maps of Tate cohomology in negative degrees
 
-Let `G` be a finite group and `S` a short exact sequence of representations of `G`. In degrees at
-most `-2` Tate cohomology is group homology, `\hat{H}^{-(n+1)}(G, M) ≅ Hₙ(G, M)` for `n > 0`
-(`TauCeti.TateCohomology.negSuccIso`), and in degree `-1` it is the kernel of the norm modulo the
-augmentation submodule, a submodule of `H₀(G, M) = M_G`. This file compares the connecting maps of
-the long exact sequence of Tate cohomology of `S` below degree `-1` with those of group homology.
+Let $`G` be a finite group and $`S` a short exact sequence of representations of $`G`. In degrees at
+most $`-2` Tate cohomology is group homology, $`\hat{H}^{-(n+1)}(G, M) \cong H_n(G, M)` for $`n > 0`
+({name}`TauCeti.TateCohomology.negSuccIso`), and in degree $`-1` it is the kernel of the norm modulo
+the augmentation submodule, a submodule of $`H_0(G, M) = M_G`. This file compares the connecting
+maps of the long exact sequence of Tate cohomology of $`S` below degree $`-1` with those of group
+homology.
 
-The comparison `TauCeti.TateCohomology.toGroupHomology : \hat{H}^{-(n+1)}(G, M) ⟶ Hₙ(G, M)` is
-`negSuccIso` for `n > 0` and the inclusion of `\hat{H}^{-1}(G, M)` into `H₀(G, M)` for `n = 0`.
-It is induced by the identity in negative degrees, from the Tate complex to the complex of
-inhomogeneous chains reindexed by `n ↦ -(n + 1)` and extended by zero, so it is injective, natural
-in `M`, and commutes with the connecting maps. These properties allow Tate restriction, which is the
-transfer of group homology in negative degrees, to be compared with the connecting maps there.
+The comparison {forward}`TauCeti.TateCohomology.toGroupHomology`,
+$`\hat{H}^{-(n+1)}(G, M) \longrightarrow H_n(G, M)`, is
+{name (full := TauCeti.TateCohomology.negSuccIso)}`negSuccIso` for $`n > 0` and the inclusion of
+$`\hat{H}^{-1}(G, M)` into $`H_0(G, M)` for $`n = 0`. It is induced by the identity in negative
+degrees, from the Tate complex to the complex of inhomogeneous chains reindexed by
+$`n \mapsto -(n + 1)` and extended by zero, so it is injective, natural in $`M`, and commutes with
+the connecting maps. These properties allow Tate restriction, which is the transfer of group
+homology in negative degrees, to be compared with the connecting maps there.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.toGroupHomology`: the comparison `\hat{H}^{-(n+1)}(G, M) ⟶ Hₙ(G, M)`.
+* {forward}`TauCeti.TateCohomology.toGroupHomology`: the comparison
+  $`\hat{H}^{-(n+1)}(G, M) \longrightarrow H_n(G, M)`.
 
 ## Main results
 
-* `TauCeti.TateCohomology.tateCohomologyFunctor_map_comp_toGroupHomology`: the comparison is natural
-  in the coefficient representation.
-* `TauCeti.TateCohomology.δ_comp_toGroupHomology`: the comparison commutes with the connecting maps.
-* `TauCeti.TateCohomology.toGroupHomology_eq_negSuccIso_hom`,
-  `TauCeti.TateCohomology.HNegOneπ_comp_toGroupHomology`: the comparison is `negSuccIso` for
-  `n > 0`, and sends the class of a norm-zero element to its class in `H₀(G, M)` for `n = 0`.
-* `TauCeti.TateCohomology.δ_comp_negSuccIso_hom`: through `negSuccIso`, the Tate connecting map
-  `\hat{H}^{-(n+2)}(G, X₃) ⟶ \hat{H}^{-(n+1)}(G, X₁)` is the connecting map
-  `H_{n+1}(G, X₃) ⟶ Hₙ(G, X₁)` of group homology, for `n > 0`.
+* {forward}`TauCeti.TateCohomology.tateCohomologyFunctor_map_comp_toGroupHomology`: the comparison
+  is natural in the coefficient representation.
+* {forward}`TauCeti.TateCohomology.δ_comp_toGroupHomology`: the comparison commutes with the
+  connecting maps.
+* {forward}`TauCeti.TateCohomology.toGroupHomology_eq_negSuccIso_hom`,
+  {forward}`TauCeti.TateCohomology.HNegOneπ_comp_toGroupHomology`: the comparison is
+  {name (full := TauCeti.TateCohomology.negSuccIso)}`negSuccIso` for $`n > 0`, and sends the class
+  of a norm-zero element to its class in $`H_0(G, M)` for $`n = 0`.
+* {forward}`TauCeti.TateCohomology.δ_comp_negSuccIso_hom`: through
+  {name (full := TauCeti.TateCohomology.negSuccIso)}`negSuccIso`, the Tate connecting map
+  $`\hat{H}^{-(n+2)}(G, X_3) \longrightarrow \hat{H}^{-(n+1)}(G, X_1)` is the connecting map
+  $`H_{n+1}(G, X_3) \longrightarrow H_n(G, X_1)` of group homology, for $`n > 0`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter VI.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter II, §1.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter II, §1.
 
 ## Attribution
 
@@ -63,20 +73,21 @@ namespace TauCeti.TateCohomology
 
 variable {R G : Type u} [CommRing R] [Group G] [Fintype G]
 
-/-- The identity in negative degrees, from the Tate complex of `M` to the complex of inhomogeneous
-chains of `M` reindexed by `n ↦ -(n+1)` and extended by zero to the nonnegative degrees. -/
+/-- The identity in negative degrees, from the Tate complex of {lean}`M` to the complex of
+inhomogeneous chains of {lean}`M` reindexed by $`n \mapsto -(n+1)` and extended by zero to the
+nonnegative degrees. -/
 private def toExtendChainsApp (M : Rep R G) :
     tateComplex M ⟶ (inhomogeneousChains M).extend (ComplexShape.embeddingUpIntLE (-1)) :=
   (ComplexShape.embeddingUpIntLE (-1)).liftExtend (tateComplexConnectData M).restrictionLEIso.hom
     (ComplexShape.Embedding.hasLift_of_isTruncLE _ _)
 
-/-- The embedding of the chains into the Tate complex sends `n` to `-(n+1)`. -/
+/-- The embedding of the chains into the Tate complex sends {lean}`n` to $`-(n+1)`. -/
 private theorem embeddingUpIntLE_f_eq_negSucc (n : ℕ) :
     (ComplexShape.embeddingUpIntLE (-1)).f n = Int.negSucc n := by
   simp only [ComplexShape.embeddingUpIntLE_f]
   omega
 
-/-- In degree `-(n+1)`, the identification of the Tate complex restricted to negative degrees with
+/-- In degree $`-(n+1)`, the identification of the Tate complex restricted to negative degrees with
 the complex of chains is the identity. -/
 private theorem restrictionXIso_inv_comp_restrictionLEIso_hom_f (M : Rep R G) (n : ℕ) :
     ((tateComplex M).restrictionXIso _ (embeddingUpIntLE_f_eq_negSucc n)).inv ≫
@@ -95,7 +106,7 @@ private theorem toExtendChainsApp_f (M : Rep R G) (n : ℕ) :
 
 variable (R G) in
 /-- The identity in negative degrees, from the Tate complex to the complex of inhomogeneous chains
-reindexed by `n ↦ -(n+1)` and extended by zero to the nonnegative degrees, as a natural
+reindexed by $`n \mapsto -(n+1)` and extended by zero to the nonnegative degrees, as a natural
 transformation. -/
 private def toExtendChains : tateComplexFunctor R G ⟶
     chainsFunctor R G ⋙ (ComplexShape.embeddingUpIntLE (-1)).extendFunctor (ModuleCat R) where
@@ -111,17 +122,19 @@ private def toExtendChains : tateComplexFunctor R G ⟶
       -- In degree `-(n+1)` the Tate map of `f` is its map on `n`-chains, by definition.
       exact (Iso.inv_hom_id_assoc _ _).symm
 
-/-- The comparison `\hat{H}^{-(n+1)}(G, M) ⟶ Hₙ(G, M)` induced on homology by the identity in
-negative degrees. It is `negSuccIso` for `n > 0` (`toGroupHomology_eq_negSuccIso_hom`), and the
-inclusion of `\hat{H}^{-1}(G, M)` into `H₀(G, M)` for `n = 0` (`HNegOneπ_comp_toGroupHomology`). -/
+/-- The comparison $`\hat{H}^{-(n+1)}(G, M) \longrightarrow H_n(G, M)` induced on homology by the
+identity in negative degrees. It is {name}`negSuccIso` for $`n > 0`
+({forward}`toGroupHomology_eq_negSuccIso_hom`), and the inclusion of $`\hat{H}^{-1}(G, M)` into
+$`H_0(G, M)` for $`n = 0` ({forward}`HNegOneπ_comp_toGroupHomology`). -/
 def toGroupHomology (M : Rep R G) (n : ℕ) :
     tateCohomology M (Int.negSucc n) ⟶ groupHomology M n :=
   homologyMap (toExtendChainsApp M) (Int.negSucc n) ≫
     ((inhomogeneousChains M).extendHomologyIso _ (embeddingUpIntLE_f_eq_negSucc n)).hom
 
-/-- **The comparison with group homology commutes with the connecting maps**: through
-`toGroupHomology`, the Tate connecting map `\hat{H}^{-(n+2)}(G, X₃) ⟶ \hat{H}^{-(n+1)}(G, X₁)` is
-the connecting map `H_{n+1}(G, X₃) ⟶ Hₙ(G, X₁)` of group homology, for every `n : ℕ`. -/
+/-- *The comparison with group homology commutes with the connecting maps*: through
+{name}`toGroupHomology`, the Tate connecting map
+$`\hat{H}^{-(n+2)}(G, X_3) \longrightarrow \hat{H}^{-(n+1)}(G, X_1)` is the connecting map
+$`H_{n+1}(G, X_3) \longrightarrow H_n(G, X_1)` of group homology, for every $`n : \mathbb{N}`. -/
 @[reassoc]
 theorem δ_comp_toGroupHomology {S : ShortComplex (Rep R G)} (hS : S.ShortExact) (n : ℕ) :
     _root_.TateCohomology.δ hS (Int.negSucc (n + 1)) ≫ toGroupHomology S.X₁ n =
@@ -135,8 +148,9 @@ theorem δ_comp_toGroupHomology {S : ShortComplex (Rep R G)} (hS : S.ShortExact)
     (embeddingUpIntLE_f_eq_negSucc (n + 1)) (embeddingUpIntLE_f_eq_negSucc n) rfl
   exact ((reassoc_of% h₁) _).trans (congrArg (_ ≫ ·) h₂)
 
-/-- The identity in negative degrees induces Mathlib's comparison `homologyIsoNeg` of the Tate
-complex, stated for the homology of the underlying complexes. -/
+/-- The identity in negative degrees induces Mathlib's comparison
+{name (full := CochainComplex.ConnectData.homologyIsoNeg)}`homologyIsoNeg` of the Tate complex,
+stated for the homology of the underlying complexes. -/
 private theorem homologyMap_toExtendChainsApp_comp_extendHomologyIso_hom (M : Rep R G) (n : ℕ)
     [NeZero n] :
     homologyMap (toExtendChainsApp M) (Int.negSucc n) ≫
@@ -154,15 +168,17 @@ private theorem homologyMap_toExtendChainsApp_comp_extendHomologyIso_hom (M : Re
   exact congrArg (_ ≫ ·) ((Iso.inv_hom_id _).trans
     (restrictionXIso_inv_comp_restrictionLEIso_hom_f M n).symm)
 
-/-- For `n > 0` the comparison with group homology is `negSuccIso`. -/
+/-- For $`n > 0` the comparison with group homology is {name}`negSuccIso`. -/
 @[simp]
 theorem toGroupHomology_eq_negSuccIso_hom (M : Rep R G) (n : ℕ) [NeZero n] :
     toGroupHomology M n = (negSuccIso M n).hom :=
   (homologyMap_toExtendChainsApp_comp_extendHomologyIso_hom M n).trans (negSuccIso_hom M n).symm
 
-/-- **The connecting maps of Tate cohomology below degree `-1` are those of group homology**:
-through `negSuccIso`, the Tate connecting map `\hat{H}^{-(n+2)}(G, X₃) ⟶ \hat{H}^{-(n+1)}(G, X₁)`
-is the connecting map `H_{n+1}(G, X₃) ⟶ Hₙ(G, X₁)` of group homology, for `n > 0`. -/
+/-- *The connecting maps of Tate cohomology below degree $`-1` are those of group homology*: through
+{name}`negSuccIso`, the Tate connecting map
+$`\hat{H}^{-(n+2)}(G, X_3) \longrightarrow \hat{H}^{-(n+1)}(G, X_1)` is the connecting map
+$`H_{n+1}(G, X_3) \longrightarrow H_n(G, X_1)` of group homology, for $`n > 0`.
+-/
 @[reassoc]
 theorem δ_comp_negSuccIso_hom {S : ShortComplex (Rep R G)} (hS : S.ShortExact) (n : ℕ)
     [NeZero n] :
@@ -171,8 +187,8 @@ theorem δ_comp_negSuccIso_hom {S : ShortComplex (Rep R G)} (hS : S.ShortExact) 
   rw [← toGroupHomology_eq_negSuccIso_hom, ← toGroupHomology_eq_negSuccIso_hom,
     δ_comp_toGroupHomology]
 
-/-- In degree `-1` the comparison with group homology sends the class of a norm-zero element to its
-class in `H₀(G, M)`. -/
+/-- In degree $`-1` the comparison with group homology sends the class of a norm-zero element to its
+class in $`H_0(G, M)`. -/
 @[reassoc (attr := simp)]
 theorem HNegOneπ_comp_toGroupHomology (M : Rep R G) :
     HNegOneπ M ≫ toGroupHomology M 0 =

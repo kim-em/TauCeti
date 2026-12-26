@@ -14,23 +14,25 @@ import TauCeti.RepresentationTheory.Induction.Character
 import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Adjunction
 import TauCeti.RepresentationTheory.CharacterTable.Determined
 
+set_option doc.verso true
+
 /-!
-# Recovering the fixed constituents for `A₄ ◁ S₄`
+# Recovering the fixed constituents for $`A_4 \triangleleft S_4`
 
 Inducing the restriction of a symmetric-group representation gives its direct sum with its
 sign twist, in characteristic zero. If the original representation is simple, then a simple
 representation lying over that restriction is one of these two summands. This identifies the
-representations of `S₄` lying over the fixed trivial and three-dimensional constituents of `A₄`.
+representations of $`S_4` lying over the fixed trivial and three-dimensional constituents of $`A_4`.
 
 The character identity holds over every field. The decomposition and recovery use
 characteristic zero, where characters determine representations; algebraic closure is unnecessary.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 6.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.2.
-* The coset character formula `TauCeti.character_indFDRep_sum_quotient` and Mathlib's
-  induction–restriction adjunction, through `FDRep.finrank_hom_indFDRep`.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 6.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.2.
+* The coset character formula {name}`TauCeti.character_indFDRep_sum_quotient` and Mathlib's
+  induction–restriction adjunction, through {name}`FDRep.finrank_hom_indFDRep`.
 -/
 
 public section
@@ -162,7 +164,7 @@ open TauCeti
 
 variable {k : Type} [Field k] [CharZero k]
 
-/-- The simple representations of `S₄` lying over the three-dimensional constituent of `A₄`
+/-- The simple representations of $`S_4` lying over the three-dimensional constituent of $`A_4`
 are precisely the standard representation and its sign twist. -/
 theorem liesOver_alternatingGroupFourStandard_iff (W : FDRep k (Equiv.Perm (Fin 4))) [Simple W] :
     W.LiesOver (alternatingGroup (Fin 4)).subtype (alternatingGroupFourStandard k) ↔
@@ -210,7 +212,7 @@ end FDRep
 namespace TauCeti
 
 /-- The trivial and sign representations of a nontrivial symmetric group are nonisomorphic
-when `2 ≠ 0`. These give distinct extensions of the trivial alternating-group representation. -/
+when $`2 \ne 0`. These give distinct extensions of the trivial alternating-group representation. -/
 theorem not_nonempty_iso_trivial_sign (k : Type*) [CommRing k] [NeZero (2 : k)]
     (α : Type*) [Fintype α] [DecidableEq α] [Nontrivial α] :
     ¬ Nonempty (FDRep.ofLinearCharacter (1 : Equiv.Perm α →* kˣ) ≅
@@ -221,9 +223,9 @@ theorem not_nonempty_iso_trivial_sign (k : Type*) [CommRing k] [NeZero (2 : k)]
 
 variable (k : Type*) [Field k] [NeZero (2 : k)]
 
-/-- The standard representation of `S₄` and its sign twist are nonisomorphic when `2 ≠ 0`.
+/-- The standard representation of $`S_4` and its sign twist are nonisomorphic when $`2 \ne 0`.
 In characteristic zero these are distinct extensions of the three-dimensional constituent
-of `A₄`. -/
+of $`A_4`. -/
 theorem not_nonempty_iso_standard_signTwist_fin_four :
     ¬ Nonempty (FDRep.of (standardRepresentation k (Fin 4)) ≅
       FDRep.of (Representation.charTwist (signLinearCharacter k (Fin 4))

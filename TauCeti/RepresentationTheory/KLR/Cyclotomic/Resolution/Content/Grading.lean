@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Content.Bas
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Grading
 import TauCeti.RepresentationTheory.KLR.Content.Grading
 
+set_option doc.verso true
+
 /-!
 # Grading of fixed-content cyclotomic presentations
 
@@ -47,7 +49,7 @@ theorem blockContentProjection_mem_grading_piece (a n m : ℕ) (h : a + n ≤ m)
       (disjointBlockRight_mem_grading_piece P Λ a n m h h' hab
         (contentIdempotent_mem_gradedPiece P ν) hx)
 
-/-- Every homogeneous element of the cyclotomic induction module `R^Λ e(β,ν)` has a
+/-- Every homogeneous element of the cyclotomic induction module $`R^{\Lambda} e(\beta,\nu)` has a
 homogeneous lift of the same degree in the selected partial cyclotomic module. -/
 theorem exists_homogeneous_toCyclotomic_eq_iff (n l : ℕ) (β ν : I →₀ ℕ) {d : ℤ}
     (z : CyclotomicQuiverHeckeAlgebra P (n + l) Λ)

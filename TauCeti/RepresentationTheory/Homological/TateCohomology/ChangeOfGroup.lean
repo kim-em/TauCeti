@@ -8,58 +8,72 @@ module
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Character
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting.GroupCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of group in positive Tate degrees
 
-Let `φ : G →* Q` be a homomorphism of finite groups, `M` a representation of `Q`, `N` a
-representation of `G` and `f : Res_φ M ⟶ N` a morphism of `G`-representations. Ordinary group
-cohomology has the change-of-group map `groupCohomology.map φ f n : Hⁿ(Q, M) ⟶ Hⁿ(G, N)`. In
-positive degrees Mathlib identifies Tate cohomology with ordinary cohomology, and this file
-transports the change-of-group map across that identification as `TauCeti.TateCohomology.posMap`.
+Let $`\varphi : G \to Q` be a homomorphism of finite groups, $`M` a representation of $`Q`, $`N` a
+representation of $`G` and $`f : \operatorname{Res}_{\varphi} M \longrightarrow N` a morphism of
+$`G`-representations. Ordinary group cohomology has the change-of-group map
+$`H^n(Q, M) \longrightarrow H^n(G, N)`, which is {name}`groupCohomology.map` applied to $`\varphi`,
+$`f` and $`n`. In positive degrees Mathlib identifies Tate
+cohomology with ordinary cohomology, and this file transports the change-of-group map across that
+identification as {forward}`TauCeti.TateCohomology.posMap`.
 
-Positive-degree restriction to a subgroup (`TauCeti.TateCohomology.posRes`: `φ` the inclusion,
-`f` the identity) and inflation from a quotient (`TauCeti.TateCohomology.infl`: `φ` the quotient
-map, `f` the inclusion of invariants) are both of this form. In degree zero there is no such map
-in general: for a surjective `φ` the norm of `G` on `Res_φ M` is `|ker φ|` times the norm of `Q`,
-so a norm of `Q` need not be a norm of `G`, and the quotient of invariants by norms does not map
-along the identity of invariants.
+Positive-degree restriction to a subgroup
+({name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Positive")}`TauCeti.TateCohomology.posRes`:
+$`\varphi` the inclusion, $`f` the identity) and inflation from a quotient
+({name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.Inflation")}`TauCeti.TateCohomology.infl`:
+$`\varphi` the quotient map, $`f` the inclusion of invariants) are both of this form. In degree zero
+there is no such map in general: for a surjective $`\varphi` the norm of $`G` on
+$`\operatorname{Res}_{\varphi} M` is $`|\ker \varphi|` times the norm of $`Q`, so a norm of $`Q`
+need not be a norm of $`G`, and the quotient of invariants by norms does not map along the identity
+of invariants.
 
-The change-of-group map is natural in both coefficient representations (`posMap_comp_map`,
-`map_comp_posMap`), and it commutes with the connecting maps of short exact sequences
-(`δ_comp_posMap`). The degree-zero source of a connecting map is a quotient of the ordinary
-invariants, so the compatibility is stated on ordinary cohomology classes through the comparison
-`Rep.fromGroupCohomology`, which also covers the connecting map from degree zero to degree one
-(`fromGroupCohomology_δ_comp_posMap`). This is what allows a statement about change of group to
-be moved across degrees by dimension shifting, as in the compatibility of the Tate cup product
-with inflation.
+The change-of-group map is natural in both coefficient representations
+({forward (full := TauCeti.TateCohomology.posMap_comp_map)}`posMap_comp_map`,
+{forward (full := TauCeti.TateCohomology.map_comp_posMap)}`map_comp_posMap`), and it commutes with
+the connecting maps of short exact sequences
+({forward (full := TauCeti.TateCohomology.δ_comp_posMap)}`δ_comp_posMap`). The degree-zero source of
+a connecting map is a quotient of the ordinary invariants, so the compatibility is stated on
+ordinary cohomology classes through the comparison {name}`Rep.fromGroupCohomology`, which also
+covers the connecting map from degree zero to degree one
+({forward (full := TauCeti.TateCohomology.fromGroupCohomology_δ_comp_posMap)}`fromGroupCohomology_δ_comp_posMap`).
+This is what allows a statement about change of group to be moved across degrees by dimension
+shifting, as in the compatibility of the Tate cup product with inflation.
 
-For integral coefficients, change of group along the identity of `ℤ` carries the connecting class
-`δχ ∈ H²(Q, ℤ)` of a character `χ` of `Q` to the connecting class of its pullback `χ ∘ φ` to `G`
-(`posMap_characterConnectingClass`). For `φ` a quotient map this is the compatibility of `δχ`
-with inflation.
+For integral coefficients, change of group along the identity of $`\mathbb{Z}` carries the
+connecting class $`\delta\chi \in H^2(Q, \mathbb{Z})` of a character $`\chi` of $`Q` to the
+connecting class of its pullback $`\chi \circ \varphi` to $`G`
+({forward (full := TauCeti.TateCohomology.posMap_characterConnectingClass)}`posMap_characterConnectingClass`).
+For $`\varphi` a quotient map this is the compatibility of $`\delta\chi` with inflation.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.posMap`: the change-of-group map in a positive Tate degree.
+* {forward}`TauCeti.TateCohomology.posMap`: the change-of-group map in a positive Tate degree.
 
 ## Main results
 
-* `TauCeti.TateCohomology.fromGroupCohomology_comp_posMap`: through the comparison with ordinary
-  cohomology, `posMap` is `groupCohomology.map`.
-* `TauCeti.TateCohomology.posMap_comp_map`, `TauCeti.TateCohomology.map_comp_posMap`: naturality
-  in the two coefficient representations.
-* `TauCeti.TateCohomology.posMap_id`, `TauCeti.TateCohomology.posMap_comp`: functoriality in the
-  group homomorphism.
-* `TauCeti.TateCohomology.fromGroupCohomology_δ_comp_posMap`,
-  `TauCeti.TateCohomology.δ_comp_posMap`: compatibility with connecting maps.
-* `TauCeti.TateCohomology.posMap_characterConnectingClass`: change of group carries the connecting
-  class of a character to the connecting class of its pullback.
+* {forward}`TauCeti.TateCohomology.fromGroupCohomology_comp_posMap`: through the comparison with
+  ordinary cohomology, {forward (full := TauCeti.TateCohomology.posMap)}`posMap` is
+  {name}`groupCohomology.map`.
+* {forward}`TauCeti.TateCohomology.posMap_comp_map`,
+  {forward}`TauCeti.TateCohomology.map_comp_posMap`: naturality in the two coefficient
+  representations.
+* {forward}`TauCeti.TateCohomology.posMap_id`, {forward}`TauCeti.TateCohomology.posMap_comp`:
+  functoriality in the group homomorphism.
+* {forward}`TauCeti.TateCohomology.fromGroupCohomology_δ_comp_posMap`,
+  {forward}`TauCeti.TateCohomology.δ_comp_posMap`: compatibility with connecting maps.
+* {forward}`TauCeti.TateCohomology.posMap_characterConnectingClass`: change of group carries the
+  connecting class of a character to the connecting class of its pullback.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §8 and Chapter VI, §5.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §8 and Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
 -/
 
 public noncomputable section
@@ -73,10 +87,12 @@ namespace TauCeti.TateCohomology
 variable {k G Q : Type u} [CommRing k] [Group G] [Group Q] [Fintype G] [Fintype Q]
   (φ : G →* Q) {M : Rep k Q} {N : Rep k G}
 
-/-- **Change of group in a positive Tate degree.** For `φ : G →* Q` and a morphism
-`f : Res_φ M ⟶ N`, this is the ordinary change-of-group map `groupCohomology.map φ f n` read
-through Mathlib's identification `TateCohomology.isoGroupCohomology` of Tate cohomology with
-ordinary cohomology in degree `n ≠ 0`. On a cochain it is `c ↦ (g₁, …, gₙ) ↦ f (c (φ g₁, …, φ gₙ))`.
+/-- *Change of group in a positive Tate degree.* For {lean}`φ : G →* Q` and a morphism
+$`f : \operatorname{Res}_{\varphi} M \longrightarrow N`, this is the ordinary change-of-group map
+{lean}`groupCohomology.map φ f n` read through Mathlib's identification
+{name}`TateCohomology.isoGroupCohomology` of Tate cohomology with ordinary cohomology in degree
+$`n \ne 0`. On a cochain it is
+$`c \mapsto \big((g_1, \dots, g_n) \mapsto f(c(\varphi(g_1), \dots, \varphi(g_n)))\big)`.
 -/
 def posMap (f : Rep.res φ M ⟶ N) (n : ℕ) [NeZero n] :
     tateCohomology M n ⟶ tateCohomology N n :=
@@ -101,7 +117,7 @@ theorem posMap_comp_isoGroupCohomology_hom (f : Rep.res φ M ⟶ N) (n : ℕ) [N
   -- so the comparison is cancelled against its own inverse rather than rewritten.
   exact (Iso.eq_comp_inv ((_root_.TateCohomology.isoGroupCohomology n).app N)).1 (by rfl)
 
-/-- Through the comparison `Rep.fromGroupCohomology` of ordinary with Tate cohomology,
+/-- Through the comparison {name}`Rep.fromGroupCohomology` of ordinary with Tate cohomology,
 positive-degree change of group is the ordinary change-of-group map. -/
 @[reassoc]
 theorem fromGroupCohomology_comp_posMap (f : Rep.res φ M ⟶ N) (n : ℕ) [NeZero n] :
@@ -111,8 +127,8 @@ theorem fromGroupCohomology_comp_posMap (f : Rep.res φ M ⟶ N) (n : ℕ) [NeZe
   rw [fromGroupCohomology_succ, fromGroupCohomology_succ]
   exact (Iso.inv_comp_eq _).2 (by rfl)
 
-/-- Positive-degree change of group followed by a map of `G`-representations is change of group
-along the composite coefficient map. -/
+/-- Positive-degree change of group followed by a map of {lean}`G`-representations is change of
+group along the composite coefficient map. -/
 @[reassoc]
 theorem posMap_comp_map (f : Rep.res φ M ⟶ N) {N' : Rep k G} (g : N ⟶ N') (n : ℕ) [NeZero n] :
     posMap φ f n ≫ (tateCohomologyFunctor n).map g = posMap φ (f ≫ g) n := by
@@ -121,8 +137,8 @@ theorem posMap_comp_map (f : Rep.res φ M ⟶ N) {N' : Rep k G} (g : N ⟶ N') (
     posMap_comp_isoGroupCohomology_hom]
   exact congrArg (_ ≫ ·) (groupCohomology.map_comp φ (MonoidHom.id G) f g n).symm
 
-/-- A map of `Q`-representations followed by positive-degree change of group is change of group
-along the composite coefficient map. -/
+/-- A map of {lean}`Q`-representations followed by positive-degree change of group is change of
+group along the composite coefficient map. -/
 @[reassoc]
 theorem map_comp_posMap {M' : Rep k Q} (g : M' ⟶ M) (f : Rep.res φ M ⟶ N) (n : ℕ) [NeZero n] :
     (tateCohomologyFunctor n).map g ≫ posMap φ f n =
@@ -144,9 +160,10 @@ theorem posMap_id (n : ℕ) [NeZero n] : posMap (MonoidHom.id G) (𝟙 N) n = �
   -- term rather than rewritten into the goal.
   exact (congrArg (_ ≫ ·) (groupCohomology.map_id n)).trans (Category.comp_id _)
 
-/-- **Change of group is transitive.** For `ψ : H →* G` and `φ : G →* Q`, changing the group
-along `φ` with `f : Res_φ M ⟶ N` and then along `ψ` with `g : Res_ψ N ⟶ L` is change of group
-along `φ.comp ψ` with the composite coefficient map `Res_ψ f ≫ g`. -/
+/-- *Change of group is transitive.* For {lean}`ψ : H →* G` and {lean}`φ : G →* Q`, changing the
+group along {lean}`φ` with $`f : \operatorname{Res}_{\varphi} M \longrightarrow N` and then along
+{lean}`ψ` with $`g : \operatorname{Res}_{\psi} N \longrightarrow L` is change of group along
+{lean}`φ.comp ψ` with the composite coefficient map $`\operatorname{Res}_{\psi} f \gg g`. -/
 @[reassoc]
 theorem posMap_comp {H : Type u} [Group H] [Fintype H] (ψ : H →* G) {L : Rep k H}
     (f : Rep.res φ M ⟶ N) (g : Rep.res ψ N ⟶ L) (n : ℕ) [NeZero n] :
@@ -158,11 +175,12 @@ theorem posMap_comp {H : Type u} [Group H] [Fintype H] (ψ : H →* G) {L : Rep 
   exact (congrArg (_ ≫ ·) (groupCohomology.map_comp φ ψ f g n)).trans
     (posMap_comp_isoGroupCohomology_hom_assoc φ f n _).symm
 
-/-- **Change of group commutes with connecting maps, from degree zero on.** Let `S` be a short
-exact sequence of `Q`-representations, `S'` one of `G`-representations and `Φ : Res_φ S ⟶ S'`.
-On an ordinary cohomology class `z` of `S.X₃` in degree `n`, changing the group of the Tate
-connecting image of `z` gives the Tate connecting image of the changed class. In degree zero the
-class `z` is an invariant of `S.X₃`, and its Tate class is its image in the norm quotient. -/
+/-- *Change of group commutes with connecting maps, from degree zero on.* Let {lean}`S` be a short
+exact sequence of {lean}`Q`-representations, {lean}`S'` one of {lean}`G`-representations and
+$`\Phi : \operatorname{Res}_{\varphi} S \longrightarrow S'`. On an ordinary cohomology class $`z` of
+{lean}`S.X₃` in degree {lean}`n`, changing the group of the Tate connecting image of $`z` gives the
+Tate connecting image of the changed class. In degree zero the class $`z` is an invariant of
+{lean}`S.X₃`, and its Tate class is its image in the norm quotient. -/
 @[reassoc]
 theorem fromGroupCohomology_δ_comp_posMap {S : ShortComplex (Rep k Q)} (hS : S.ShortExact)
     {S' : ShortComplex (Rep k G)} (hS' : S'.ShortExact) (Φ : S.map (Rep.resFunctor φ) ⟶ S')
@@ -174,10 +192,11 @@ theorem fromGroupCohomology_δ_comp_posMap {S : ShortComplex (Rep k Q)} (hS : S.
   rw [← δ_comp_fromGroupCohomology_assoc hS n, fromGroupCohomology_comp_posMap,
     TauCeti.groupCohomology.δ_naturality_assoc φ hS hS' Φ, δ_comp_fromGroupCohomology]
 
-/-- **Change of group commutes with connecting maps in positive degrees.** For short exact
-sequences `S` of `Q`-representations and `S'` of `G`-representations and a morphism
-`Φ : Res_φ S ⟶ S'`, the connecting maps `Hⁿ(Q, S.X₃) ⟶ Hⁿ⁺¹(Q, S.X₁)` and
-`Hⁿ(G, S'.X₃) ⟶ Hⁿ⁺¹(G, S'.X₁)` commute with change of group along `Φ`, for `n ≠ 0`. -/
+/-- *Change of group commutes with connecting maps in positive degrees.* For short exact sequences
+{lean}`S` of {lean}`Q`-representations and {lean}`S'` of {lean}`G`-representations and a morphism
+$`\Phi : \operatorname{Res}_{\varphi} S \longrightarrow S'`, the connecting maps
+$`H^n(Q, S_3) \longrightarrow H^{n+1}(Q, S_1)` and $`H^n(G, S'_3) \longrightarrow H^{n+1}(G, S'_1)`
+commute with change of group along {lean}`Φ`, for $`n \ne 0`. -/
 @[reassoc]
 theorem δ_comp_posMap {S : ShortComplex (Rep k Q)} (hS : S.ShortExact)
     {S' : ShortComplex (Rep k G)} (hS' : S'.ShortExact) (Φ : S.map (Rep.resFunctor φ) ⟶ S')
@@ -209,11 +228,14 @@ private def ratAddCircleShortComplexResHom
     ext q
     rfl
 
-/-- **Change of group of the connecting class of a character.** Let `φ : G →* Q` and let
-`f : Res_φ ℤ ⟶ ℤ` be the identity of the integers. Changing the group along `φ` and `f` carries
-the connecting class `δχ ∈ H²(Q, ℤ)` of a character `χ : Qᵃᵇ → ℚ/ℤ` to the connecting class of
-the pulled-back character `χ ∘ φᵃᵇ : Gᵃᵇ → ℚ/ℤ`. For a quotient map `φ` this says that inflation
-of `δχ` is `δ` of the inflated character. -/
+/-- *Change of group of the connecting class of a character.* Let {lean}`φ : G →* Q` and let
+$`f : \operatorname{Res}_{\varphi} \mathbb{Z} \longrightarrow \mathbb{Z}` be the identity of the
+integers. Changing the group along {lean}`φ` and {lean}`f` carries the connecting class
+$`\delta\chi \in H^2(Q, \mathbb{Z})` of a character
+$`\chi : Q^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}` to the connecting class of the pulled-back
+character $`\chi \circ \varphi^{\mathrm{ab}} : G^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}`. For a
+quotient map {lean}`φ` this says that inflation of $`\delta\chi` is $`\delta` of the inflated
+character. -/
 theorem posMap_characterConnectingClass
     (f : Rep.res φ (Rep.trivial ℤ Q ℤ) ⟶ Rep.trivial ℤ G ℤ) (hf : ∀ n : ℤ, f.hom n = n)
     (χ : Additive (Group.Abelianization Q) →+ AddCircle (1 : ℚ)) :

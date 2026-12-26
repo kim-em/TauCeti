@@ -13,38 +13,51 @@ public import TauCeti.RepresentationTheory.LSPath.Weight
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.RepresentationTheory.LSPath.Realization.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal crystal of Lakshmibai–Seshadri paths
 
-For a finite reduced root datum `P : RootDatum ι X Y` with base `b` and dominant weight `λ : X`,
-Littelmann's path model equips `LSPath P b λ` with a connected normal crystal `LSPath.crystal`
-whose unique highest element is `LSPath.straight λ`. We transport `PLPath.normalCrystalOn` from
-the canonical rational realization `X → ℚ ⊗[ℤ] X` along `LSPath.toPLPath`.
+For a finite reduced root datum $`P : \operatorname{RootDatum}(\iota, X, Y)` with base $`b` and
+dominant weight $`\lambda : X`, Littelmann's path model equips
+$`\operatorname{LSPath}(P, b, \lambda)` with a connected normal crystal
+{forward (full := TauCeti.LSPath.crystal)}`LSPath.crystal` whose unique highest element is
+{name (full := TauCeti.LSPath.straight)}`LSPath.straight` of $`\lambda`. We transport
+{name (full := TauCeti.PLPath.normalCrystalOn)}`PLPath.normalCrystalOn` from the canonical rational
+realization $`X \to \mathbb{Q} \otimes_{\mathbb{Z}} X` along
+{name (full := TauCeti.LSPath.toPLPath)}`LSPath.toPLPath`.
 
-Given a realization `(𝕜, V, f, F)` consisting of `f : X →+ V` and height forms
-`F : b.support → Module.Dual 𝕜 V`, we say it is **compatible** (with the simple coroots) when
-`F i (f x) = (P.coroot' i x : 𝕜)` for every `i : b.support` and `x : X` (or
-`F (f x) = (P.coroot' i x : 𝕜)` for a single root `i`). Pushing forward along
-`PLPath.mapSemilinear` and `AddMonoidHom.liftBaseChangeSemilinear` gives universal compatibility
-of `LSPath.crystal` with `PLPath.raise`, `PLPath.lower`, and `PLPath.minHeight` in every
-compatible realization.
+Given a realization $`(\mathbb{k}, V, f, F)` consisting of an additive monoid homomorphism $`f` from
+$`X` to $`V` and height forms $`F`, assigning to each simple root in the support of $`b` a
+{name}`Module.Dual` form on the $`\mathbb{k}`-vector space $`V`, we say it is *compatible* (with the
+simple coroots) when $`F_i(f(x)) = \langle x, \alpha_i^\vee \rangle` for every $`i` in the support
+of $`b` and $`x : X` (or $`F(f(x)) = \langle x, \alpha_i^\vee \rangle` for a single root $`i`).
+Pushing forward along {name (full := TauCeti.PLPath.mapSemilinear)}`PLPath.mapSemilinear` and
+{name}`AddMonoidHom.liftBaseChangeSemilinear` gives universal compatibility of
+{forward (full := TauCeti.LSPath.crystal)}`LSPath.crystal` with
+{name (full := TauCeti.PLPath.raise)}`PLPath.raise`,
+{name (full := TauCeti.PLPath.lower)}`PLPath.lower`, and
+{name (full := TauCeti.PLPath.minHeight)}`PLPath.minHeight` in every compatible realization.
 
 ## Main definitions and results
 
-* `TauCeti.LSPath.crystal`, `TauCeti.LSPath.raise_toPLPath`, `TauCeti.LSPath.lower_toPLPath`,
-  `TauCeti.LSPath.toPLPathHom`, `TauCeti.LSPath.toPLPathComponentIso`.
-* `TauCeti.LSPath.congrIso`: shape transport.
-* `TauCeti.LSPath.forall_crystal_e_eq_none_iff`, `TauCeti.LSPath.exists_fWord_straight_eq_some`,
-  `TauCeti.LSPath.connected_crystal_graph`,
-  `TauCeti.LSPath.mem_range_toPLPath_iff_exists_lowerWord`,
-  `TauCeti.LSPath.mem_range_toPLPath_iff_reflTransGen`.
+* {forward}`TauCeti.LSPath.crystal`, {forward}`TauCeti.LSPath.raise_toPLPath`,
+  {forward}`TauCeti.LSPath.lower_toPLPath`, {forward}`TauCeti.LSPath.toPLPathHom`,
+  {forward}`TauCeti.LSPath.toPLPathComponentIso`.
+* {forward}`TauCeti.LSPath.congrIso`: shape transport.
+* {forward}`TauCeti.LSPath.forall_crystal_e_eq_none_iff`,
+  {forward}`TauCeti.LSPath.exists_fWord_straight_eq_some`,
+  {forward}`TauCeti.LSPath.connected_crystal_graph`,
+  {forward}`TauCeti.LSPath.mem_range_toPLPath_iff_exists_lowerWord`,
+  {forward}`TauCeti.LSPath.mem_range_toPLPath_iff_reflTransGen`.
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), 329--346, Section 4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Sections 2 and 4.
 -/
 
@@ -59,7 +72,7 @@ open RootPairing
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
   {P : RootDatum ι X Y} {b : P.Base} [Finite ι] [P.IsReduced] {lam : X}
 
-/-! ### Construction of the normal crystal on `LSPath P b λ` -/
+/-! ### Construction of the normal crystal on $`\operatorname{LSPath}(P, b, \lambda)` -/
 
 private noncomputable abbrev ratCrystalOn (hlam : lam ∈ dominantChamber P b) :
     NormalCrystal P b (Set.range (toRatPLPath (P := P) (b := b) (lam := lam))) :=
@@ -81,9 +94,9 @@ private theorem val_toRatRangeEquiv (hlam : lam ∈ dominantChamber P b) (π : L
     (toRatRangeEquiv hlam π).val = toRatPLPath π :=
   congrArg Subtype.val (Equiv.ofInjective_apply toRatPLPath (toRatPLPath_injective hlam) π)
 
-/-- **The normal crystal of Lakshmibai–Seshadri paths of dominant shape `λ`**, with weight map
-`LSPath.weight` and root operators realizing Littelmann's path root operators in every compatible
-realization. -/
+/-- *The normal crystal of Lakshmibai–Seshadri paths of dominant shape $`\lambda`*, with weight map
+{name}`LSPath.weight` and root operators realizing Littelmann's path root operators in every
+compatible realization. -/
 noncomputable def crystal (hlam : lam ∈ dominantChamber P b) :
     NormalCrystal P b (LSPath P b lam) :=
   (ratCrystalOn hlam).transport (toRatRangeEquiv hlam).symm
@@ -147,8 +160,8 @@ private theorem apply_liftBaseChangeSemilinear_ratCast (z : ℚ ⊗[ℤ] X) :
   f.apply_liftBaseChangeSemilinear_baseChange (Rat.castHom 𝕜) F (P.coroot' i)
     (fun x ↦ by simpa only [Rat.coe_castHom, Rat.cast_intCast] using hF x) z
 
-/-- **Universal compatibility of `crystal.e` with `PLPath.raise`** in any compatible realization
-`(𝕜, V, f, F)` (`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
+/-- *Universal compatibility of {lean}`(crystal hlam).e` with {name}`PLPath.raise`* in any
+compatible realization $`(\mathbb{k}, V, f, F)` ({lean}`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
 theorem raise_toPLPath (π : LSPath P b lam) :
     PLPath.raise F (f (P.root i)) (π.toPLPath 𝕜 f) =
       ((crystal hlam).e i π).map (·.toPLPath 𝕜 f) := by
@@ -159,8 +172,8 @@ theorem raise_toPLPath (π : LSPath P b lam) :
     ← map_toRatPLPath_crystal_e hlam, Option.map_map]
   exact congrArg (Option.map · _) (funext fun ρ ↦ mapSemilinear_toRatPLPath (𝕜 := 𝕜) f ρ)
 
-/-- **Universal compatibility of `crystal.f` with `PLPath.lower`** in any compatible realization
-`(𝕜, V, f, F)` (`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
+/-- *Universal compatibility of {lean}`(crystal hlam).f` with {name}`PLPath.lower`* in any
+compatible realization $`(\mathbb{k}, V, f, F)` ({lean}`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
 theorem lower_toPLPath (π : LSPath P b lam) :
     PLPath.lower F (f (P.root i)) (π.toPLPath 𝕜 f) =
       ((crystal hlam).f i π).map (·.toPLPath 𝕜 f) := by
@@ -171,8 +184,8 @@ theorem lower_toPLPath (π : LSPath P b lam) :
     ← map_toRatPLPath_crystal_f hlam, Option.map_map]
   exact congrArg (Option.map · _) (funext fun ρ ↦ mapSemilinear_toRatPLPath (𝕜 := 𝕜) f ρ)
 
-/-- Universal compatibility of `crystal.ε` with `PLPath.minHeight` in any compatible realization
-`(𝕜, V, f, F)` (`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
+/-- Universal compatibility of {lean}`(crystal hlam).ε` with {name}`PLPath.minHeight` in any
+compatible realization $`(\mathbb{k}, V, f, F)` ({lean}`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
 theorem minHeight_toPLPath_eq_neg_crystal_ε (π : LSPath P b lam) :
     (π.toPLPath 𝕜 f).minHeight F = -((crystal hlam).ε i π : 𝕜) := by
   rw [← mapSemilinear_toRatPLPath f π,
@@ -180,8 +193,8 @@ theorem minHeight_toPLPath_eq_neg_crystal_ε (π : LSPath P b lam) :
       (apply_liftBaseChangeSemilinear_ratCast f i F hF)]
   simpa using congrArg (fun q : ℚ ↦ -(q : 𝕜)) (cast_crystal_ε hlam i π).symm
 
-/-- Universal compatibility of `crystal.φ` with `PLPath.minHeight` in any compatible realization
-`(𝕜, V, f, F)` (`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
+/-- Universal compatibility of {lean}`(crystal hlam).φ` with {name}`PLPath.minHeight` in any
+compatible realization $`(\mathbb{k}, V, f, F)` ({lean}`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
 theorem apply_endpoint_sub_minHeight_toPLPath_eq_crystal_φ (π : LSPath P b lam) :
     F (π.toPLPath 𝕜 f).endpoint - (π.toPLPath 𝕜 f).minHeight F = ((crystal hlam).φ i π : 𝕜) := by
   rw [← apply_weight 𝕜 f, hF, minHeight_toPLPath_eq_neg_crystal_ε hlam f i F hF]
@@ -192,8 +205,9 @@ theorem apply_endpoint_sub_minHeight_toPLPath_eq_crystal_φ (π : LSPath P b lam
 
 end SingleRoot
 
-/-- Raising along a word on realized LS paths agrees with `(crystal hlam).eWord`, requiring
-compatibility `F i (f x) = (P.coroot' i x : 𝕜)` only for indices appearing in `w`. -/
+/-- Raising along a word on realized LS paths agrees with {lean}`(crystal hlam).eWord`, requiring
+compatibility $`F_i(f(x)) = \langle x, \alpha_i^\vee \rangle` only for indices appearing in
+{lean}`w`. -/
 theorem raiseWord_toPLPath (F : b.support → Module.Dual 𝕜 V) (w : List b.support)
     (hF : ∀ i ∈ w, ∀ x, F i (f x) = (P.coroot' i x : 𝕜)) (π : LSPath P b lam) :
     PLPath.raiseWord F (fun i ↦ f (P.root i)) w (π.toPLPath 𝕜 f) =
@@ -205,8 +219,9 @@ theorem raiseWord_toPLPath (F : b.support → Module.Dual 𝕜 V) (w : List b.su
       raise_toPLPath hlam f i (F i) (hF i List.mem_cons_self)]
     cases (crystal hlam).e i π <;> simp [ih fun j hj ↦ hF j (List.mem_cons_of_mem i hj)]
 
-/-- Lowering along a word on realized LS paths agrees with `(crystal hlam).fWord`, requiring
-compatibility `F i (f x) = (P.coroot' i x : 𝕜)` only for indices appearing in `w`. -/
+/-- Lowering along a word on realized LS paths agrees with {lean}`(crystal hlam).fWord`, requiring
+compatibility $`F_i(f(x)) = \langle x, \alpha_i^\vee \rangle` only for indices appearing in
+{lean}`w`. -/
 theorem lowerWord_toPLPath (F : b.support → Module.Dual 𝕜 V) (w : List b.support)
     (hF : ∀ i ∈ w, ∀ x, F i (f x) = (P.coroot' i x : 𝕜)) (π : LSPath P b lam) :
     PLPath.lowerWord F (fun i ↦ f (P.root i)) w (π.toPLPath 𝕜 f) =
@@ -218,8 +233,9 @@ theorem lowerWord_toPLPath (F : b.support → Module.Dual 𝕜 V) (w : List b.su
       lower_toPLPath hlam f i (F i) (hF i List.mem_cons_self)]
     cases (crystal hlam).f i π <;> simp [ih fun j hj ↦ hF j (List.mem_cons_of_mem i hj)]
 
-/-- Iterated raising on realized LS paths agrees with `(crystal hlam).eIter`, provided the height
-form `F` induces `⟨-, αᵢ^∨⟩` on the realized lattice (`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
+/-- Iterated raising on realized LS paths agrees with {lean}`(crystal hlam).eIter`, provided the
+height form {lean}`F` induces $`\langle -, \alpha_i^\vee \rangle` on the realized lattice
+({lean}`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
 theorem raiseIter_toPLPath (i : b.support) (F : Module.Dual 𝕜 V)
     (hF : ∀ x, F (f x) = (P.coroot' i x : 𝕜)) (n : ℕ) (π : LSPath P b lam) :
     PLPath.raiseIter F (f (P.root i)) n (π.toPLPath 𝕜 f) =
@@ -228,8 +244,9 @@ theorem raiseIter_toPLPath (i : b.support) (F : Module.Dual 𝕜 V)
     raiseWord_toPLPath hlam f (fun _ ↦ F) (List.replicate n i)
       (fun _ hj x ↦ (List.mem_replicate.mp hj).2 ▸ hF x) π
 
-/-- Iterated lowering on realized LS paths agrees with `(crystal hlam).fIter`, provided the height
-form `F` induces `⟨-, αᵢ^∨⟩` on the realized lattice (`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
+/-- Iterated lowering on realized LS paths agrees with {lean}`(crystal hlam).fIter`, provided the
+height form {lean}`F` induces $`\langle -, \alpha_i^\vee \rangle` on the realized lattice
+({lean}`∀ x, F (f x) = (P.coroot' i x : 𝕜)`). -/
 theorem lowerIter_toPLPath (i : b.support) (F : Module.Dual 𝕜 V)
     (hF : ∀ x, F (f x) = (P.coroot' i x : 𝕜)) (n : ℕ) (π : LSPath P b lam) :
     PLPath.lowerIter F (f (P.root i)) n (π.toPLPath 𝕜 f) =
@@ -244,9 +261,9 @@ section FaithfulRealization
 
 variable {f : X →+ V}
 
-/-- Characterization of `(crystal hlam).e i π = some ρ` in any compatible realization
-`(𝕜, V, f, F)` (`∀ x, F (f x) = (P.coroot' i x : 𝕜)`) for which `LSPath.toPLPath 𝕜 f` is
-injective on `LSPath P b lam`. -/
+/-- Characterization of {lean}`(crystal hlam).e i π = some ρ` in any compatible realization
+$`(\mathbb{k}, V, f, F)` ({lean}`∀ x, F (f x) = (P.coroot' i x : 𝕜)`) for which
+{lean}`fun π : LSPath P b lam ↦ π.toPLPath 𝕜 f` is injective on {lean}`LSPath P b lam`. -/
 theorem crystal_e_eq_some_iff
     (hinj : Function.Injective (fun π : LSPath P b lam ↦ π.toPLPath 𝕜 f))
     (i : b.support) (F : Module.Dual 𝕜 V) (hF : ∀ x, F (f x) = (P.coroot' i x : 𝕜))
@@ -255,9 +272,9 @@ theorem crystal_e_eq_some_iff
       PLPath.raise F (f (P.root i)) (π.toPLPath 𝕜 f) = some (ρ.toPLPath 𝕜 f) := by
   rw [raise_toPLPath hlam f i F hF, ← (Option.map_injective hinj).eq_iff, Option.map_some]
 
-/-- Characterization of `(crystal hlam).f i π = some ρ` in any compatible realization
-`(𝕜, V, f, F)` (`∀ x, F (f x) = (P.coroot' i x : 𝕜)`) for which `LSPath.toPLPath 𝕜 f` is
-injective on `LSPath P b lam`. -/
+/-- Characterization of {lean}`(crystal hlam).f i π = some ρ` in any compatible realization
+$`(\mathbb{k}, V, f, F)` ({lean}`∀ x, F (f x) = (P.coroot' i x : 𝕜)`) for which
+{lean}`fun π : LSPath P b lam ↦ π.toPLPath 𝕜 f` is injective on {lean}`LSPath P b lam`. -/
 theorem crystal_f_eq_some_iff
     (hinj : Function.Injective (fun π : LSPath P b lam ↦ π.toPLPath 𝕜 f))
     (i : b.support) (F : Module.Dual 𝕜 V) (hF : ∀ x, F (f x) = (P.coroot' i x : 𝕜))
@@ -266,8 +283,9 @@ theorem crystal_f_eq_some_iff
       PLPath.lower F (f (P.root i)) (π.toPLPath 𝕜 f) = some (ρ.toPLPath 𝕜 f) := by
   rw [lower_toPLPath hlam f i F hF, ← (Option.map_injective hinj).eq_iff, Option.map_some]
 
-/-- Realization `LSPath.toPLPath` as a strict crystal morphism into `PLPath.normalCrystal`,
-for any injective compatible realization `(𝕜, V, f, F)` (`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`).
+/-- Realization {name}`LSPath.toPLPath` as a strict crystal morphism into
+{name}`PLPath.normalCrystal`, for any injective compatible realization $`(\mathbb{k}, V, f, F)`
+({lean}`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`).
 -/
 noncomputable def toPLPathHom (hf : Function.Injective f) {F : b.support → Module.Dual 𝕜 V}
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) :
@@ -288,7 +306,9 @@ end Realization
 
 /-! ### Shape congruence as a strict crystal isomorphism -/
 
-/-- Shape transport `LSPath.congr` along `λ = λ'` is a strict isomorphism of normal crystals. -/
+/-- Shape transport {name}`LSPath.congr` along $`\lambda = \lambda'` is a strict isomorphism of
+normal crystals.
+-/
 noncomputable def congrIso {lam' : X} (h : lam = lam') (hlam : lam ∈ dominantChamber P b)
     (hlam' : lam' ∈ dominantChamber P b := h ▸ hlam) :
     NormalCrystal.StrictIso (crystal hlam) (crystal hlam') where
@@ -327,7 +347,8 @@ section Component
 variable (hlam : lam ∈ dominantChamber P b)
 include hlam
 
-/-- **Uniqueness of the highest LS path:** `(∀ i, e_i π = none) ↔ π = straight λ`. -/
+/-- *Uniqueness of the highest LS path:*
+$`(\forall i,\ e_i(\pi) = \operatorname{none}) \iff \pi = \operatorname{straight}(\lambda)`. -/
 theorem forall_crystal_e_eq_none_iff (π : LSPath P b lam) :
     (∀ i, (crystal hlam).e i π = none) ↔ π = straight lam := by
   have := P.flip_isReduced
@@ -346,7 +367,9 @@ theorem crystal_e_straight (i : b.support) : (crystal hlam).e i (straight lam) =
 theorem crystal_ε_straight (i : b.support) : (crystal hlam).ε i (straight lam) = 0 :=
   ((crystal hlam).ε_eq_zero_iff).mpr (crystal_e_straight hlam i)
 
-/-- The lowering string length of `straight λ` along a simple root `αᵢ` equals `⟨λ, αᵢ^∨⟩`. -/
+/-- The lowering string length of $`\operatorname{straight}(\lambda)` along a simple root
+$`\alpha_i` equals $`\langle \lambda, \alpha_i^\vee \rangle`.
+-/
 theorem natCast_crystal_φ_straight (i : b.support) :
     ((crystal hlam).φ i (straight lam) : ℤ) = P.coroot' i lam := by
   simpa [RootPairing.coroot'] using (crystal hlam).φ_sub_ε i (straight lam)
@@ -356,14 +379,16 @@ theorem crystal_φ_straight (i : b.support) :
     (crystal hlam).φ i (straight lam) = (P.coroot' i lam).toNat := by
   rw [← natCast_crystal_φ_straight hlam i, Int.toNat_natCast]
 
-/-- **Every LS path of dominant shape `λ` is obtained from `straight λ` by a lowering word.** -/
+/-- *Every LS path of dominant shape $`\lambda` is obtained from $`\operatorname{straight}(\lambda)`
+by a lowering word.* -/
 theorem exists_fWord_straight_eq_some (π : LSPath P b lam) :
     ∃ w : List b.support, (crystal hlam).fWord w (straight lam) = some π := by
   have := P.flip_isReduced; have := finite hlam
   exact (crystal hlam).exists_fWord_eq_some_of_unique_highest
     (fun x hx ↦ (forall_crystal_e_eq_none_iff hlam x).mp hx) π
 
-/-- **The crystal graph of `LSPath P b λ` is connected** for every dominant weight `λ`. -/
+/-- *The crystal graph of $`\operatorname{LSPath}(P, b, \lambda)` is connected* for every dominant
+weight $`\lambda`. -/
 theorem connected_crystal_graph : (crystal hlam).graph.Connected := by
   have := P.flip_isReduced
   have := finite hlam
@@ -373,10 +398,10 @@ theorem connected_crystal_graph : (crystal hlam).graph.Connected := by
 variable {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup V] [Module 𝕜 V]
 
-/-- **Littelmann's path-model theorem (lowering-word form).** In every compatible realization
-`(𝕜, V, f, F)` (`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`), the realized LS paths of dominant
-shape `λ` are the paths obtained from `PLPath.straight 𝕜 (f λ)` by a lowering word along the
-simple roots. -/
+/-- *Littelmann's path-model theorem (lowering-word form).* In every compatible realization
+$`(\mathbb{k}, V, f, F)` ({lean}`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`), the realized LS paths of
+dominant shape $`\lambda` are the paths obtained from {lean}`PLPath.straight 𝕜 (f lam)` by a
+lowering word along the simple roots. -/
 theorem mem_range_toPLPath_iff_exists_lowerWord (f : X →+ V) (F : b.support → Module.Dual 𝕜 V)
     (hF : ∀ i x, F i (f x) = (P.coroot' i x : 𝕜)) {p : PLPath 𝕜 V} :
     (p ∈ Set.range fun π : LSPath P b lam ↦ π.toPLPath 𝕜 f) ↔
@@ -390,10 +415,11 @@ theorem mem_range_toPLPath_iff_exists_lowerWord (f : X →+ V) (F : b.support �
       lowerWord_toPLPath hlam f F w (fun i _ ↦ hF i) (straight lam), Option.map_eq_some_iff] at hw
     exact let ⟨π, _, hπ⟩ := hw; ⟨π, hπ⟩
 
-/-- **Littelmann's path-model theorem (component form).** In every compatible realization
-`(𝕜, V, f, F)` (`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`), the realized LS paths of dominant
-shape `λ` are precisely the paths reachable from `PLPath.straight 𝕜 (f λ)` by arbitrary sequences
-of simple-root lowering and raising steps. -/
+/-- *Littelmann's path-model theorem (component form).* In every compatible realization
+$`(\mathbb{k}, V, f, F)` ({lean}`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`), the realized LS paths of
+dominant shape $`\lambda` are precisely the paths reachable from
+{lean}`PLPath.straight 𝕜 (f lam)` by arbitrary sequences of simple-root lowering
+and raising steps. -/
 theorem mem_range_toPLPath_iff_reflTransGen (f : X →+ V) (F : b.support → Module.Dual 𝕜 V)
     (hF : ∀ i x, F i (f x) = (P.coroot' i x : 𝕜)) {p : PLPath 𝕜 V} :
     (p ∈ Set.range fun π : LSPath P b lam ↦ π.toPLPath 𝕜 f) ↔
@@ -408,10 +434,10 @@ section ComponentIso
 variable {f : X →+ V} (hf : Function.Injective f) {F : b.support → Module.Dual 𝕜 V}
   (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
 
-/-- **Littelmann's path-model theorem as a strict crystal isomorphism.** In every injective,
-compatible realization `(𝕜, V, f, F)` (`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`),
-`TauCeti.LSPath.crystal` is strictly isomorphic to the connected component of
-`PLPath.straight 𝕜 (f λ)` in `TauCeti.PLPath.normalCrystal`. -/
+/-- *Littelmann's path-model theorem as a strict crystal isomorphism.* In every injective,
+compatible realization $`(\mathbb{k}, V, f, F)` ({lean}`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`),
+{name}`TauCeti.LSPath.crystal` is strictly isomorphic to the connected component of
+{lean}`PLPath.straight 𝕜 (f lam)` in {name}`TauCeti.PLPath.normalCrystal`. -/
 noncomputable def toPLPathComponentIso :
     NormalCrystal.StrictIso (crystal hlam) (PLPath.normalCrystalComponent hf hF
       ⟨PLPath.straight 𝕜 (f lam), PLPath.isIntegralPath_straight f F hF⟩) where

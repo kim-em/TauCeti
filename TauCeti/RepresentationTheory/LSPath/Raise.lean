@@ -11,53 +11,62 @@ public import TauCeti.RepresentationTheory.LSPath.Lower
 import TauCeti.Data.List.TakeDrop
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.RepresentationTheory.LSPath.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littelmann's raising operator preserves Lakshmibai–Seshadri paths
 
-Let `π` be a Lakshmibai–Seshadri path of dominant shape `λ` and `αᵢ` a simple root, and write
-`H(t) = ⟨π(t), αᵢ^∨⟩` for its running height, with minimum `h`. When `h ≤ -1`, Littelmann's
-raising operator `e_αᵢ` reflects by `sᵢ` the single piece of the path between the first time `t₁`
-at which `H = h` and the last earlier time `t₀` at which `H = h + 1`, and keeps the rest
-(`TauCeti.LSPath.exists_raise_toPLPath_eq`). This file proves Littelmann's theorem that the result
-is again the path of an LS path of shape `λ` (`TauCeti.LSPath.exists_toPLPath_eq_of_raise_eq_some`),
-the mirror image of `TauCeti.LSPath.exists_toPLPath_eq_of_lower_eq_some`.
+Let $`\pi` be a Lakshmibai–Seshadri path of dominant shape $`\lambda` and $`\alpha_i` a simple root,
+and write $`H(t) = \langle \pi(t), \alpha_i^\vee \rangle` for its running height, with minimum $`h`.
+When $`h \le -1`, Littelmann's raising operator $`e_{\alpha_i}` reflects by $`s_i` the single piece
+of the path between the first time $`t_1` at which $`H = h` and the last earlier time $`t_0` at
+which $`H = h + 1`, and keeps the rest ({name}`TauCeti.LSPath.exists_raise_toPLPath_eq`). This file
+proves Littelmann's theorem that the result is again the path of an LS path of shape $`\lambda`
+({forward}`TauCeti.LSPath.exists_toPLPath_eq_of_raise_eq_some`), the mirror image of
+{name}`TauCeti.LSPath.exists_toPLPath_eq_of_lower_eq_some`.
 
-In terms of the directions `τ₀ > ⋯ > τ_l` and durations of `π`, with `t₀` inside the segment `j₀`
-and `t₁` a break, the raised path runs along the list of directions
-`τ₀, …, τ_{j₀}, sᵢ τ_{j₀}, …, sᵢ τ_{k₁ - 1}, τ_{k₁}, …, τ_l`, the segment `j₀` being cut at `t₀`.
-This list is linked (`TauCeti.LSPath.Linked`), so it defines an LS path by
-`TauCeti.LSPath.ofLinked`, which merges repeated directions. The chain conditions at its breaks
-are Littelmann's, proved in `TauCeti.LinearAlgebra.RootSystem.Weyl.ReflectedChain`:
+In terms of the directions $`\tau_0 > \cdots > \tau_l` and durations of $`\pi`, with $`t_0` inside
+the segment $`j_0` and $`t_1` a break, the raised path runs along the list of directions
+$`\tau_0, \ldots, \tau_{j_0}, s_i \tau_{j_0}, \ldots, s_i \tau_{k_1 - 1}, \tau_{k_1}, \ldots, \tau_l`,
+the segment $`j_0` being cut at $`t_0`. This list is linked ({name}`TauCeti.LSPath.Linked`), so it
+defines an LS path by {name}`TauCeti.LSPath.ofLinked`, which merges repeated directions. The chain
+conditions at its breaks are Littelmann's, proved in
+{module}`TauCeti.LinearAlgebra.RootSystem.Weyl.ReflectedChain`:
 
-* at `t₀` the height `h + 1` is an integer, so the cover `sᵢ τ_{j₀} ⋖ τ_{j₀}` is a `t₀`-chain;
-* at a break `a` strictly inside the reflected piece the height lies strictly between the integers
-  `h` and `h + 1`, so `a ⟨τ λ, αᵢ^∨⟩` is not an integer, and the `a`-chain stays on the negative
-  side of the wall of `αᵢ`, where `sᵢ` carries it to an `a`-chain;
-* at `t₁` the height has its first minimum, so `⟨τ_{k₁ - 1} λ, αᵢ^∨⟩ < 0 ≤ ⟨τ_{k₁} λ, αᵢ^∨⟩`, and
-  an `a`-chain from `τ_{k₁ - 1}` down to `τ_{k₁}` gives one from `sᵢ τ_{k₁ - 1}`, possibly of
-  length `0`.
+* at $`t_0` the height $`h + 1` is an integer, so the cover $`s_i \tau_{j_0} \lessdot \tau_{j_0}` is
+  a $`t_0`-chain;
+* at a break $`a` strictly inside the reflected piece the height lies strictly between the integers
+  $`h` and $`h + 1`, so $`a \langle \tau \lambda, \alpha_i^\vee \rangle` is not an integer, and the
+  $`a`-chain stays on the negative side of the wall of $`\alpha_i`, where $`s_i` carries it to an
+  $`a`-chain;
+* at $`t_1` the height has its first minimum, so
+  $`\langle \tau_{k_1 - 1} \lambda, \alpha_i^\vee \rangle < 0 \le \langle \tau_{k_1} \lambda, \alpha_i^\vee \rangle`,
+  and an $`a`-chain from $`\tau_{k_1 - 1}` down to $`\tau_{k_1}` gives one from
+  $`s_i \tau_{k_1 - 1}`, possibly of length $`0`.
 
-With lowering stability, this makes the realized LS paths of a dominant shape an operator-closed
-set of paths with lattice endpoints and integral minimal heights
-(`TauCeti.LSPath.isCrystalSet_range_toPLPath`), which `TauCeti.PLPath.normalCrystalOn` turns
-into a normal crystal when `f` is injective.
+With lowering stability, this makes the realized LS paths of a dominant shape an operator-closed set
+of paths with lattice endpoints and integral minimal heights
+({forward}`TauCeti.LSPath.isCrystalSet_range_toPLPath`), which
+{name}`TauCeti.PLPath.normalCrystalOn` turns into a normal crystal when $`f` is injective.
 
 ## Main results
 
-* `TauCeti.LSPath.exists_toPLPath_eq_of_raise_eq_some`: **Littelmann's raising operator
-  preserves Lakshmibai–Seshadri paths**.
-* `TauCeti.LSPath.isCrystalSet_range_toPLPath`: the realized LS paths of a dominant shape form a
-  crystal-admissible set of paths (`TauCeti.PLPath.IsCrystalSet`).
-* `TauCeti.LSPath.isIntegralPath_toPLPath`, `TauCeti.PLPath.isIntegralPath_straight`: realized
-  LS paths of dominant shape and straight paths along arbitrary weights are integral in any
-  compatible realization (`F i (f x) = (P.coroot' i x : 𝕜)`).
+* {forward}`TauCeti.LSPath.exists_toPLPath_eq_of_raise_eq_some`: *Littelmann's raising operator
+  preserves Lakshmibai–Seshadri paths*.
+* {forward}`TauCeti.LSPath.isCrystalSet_range_toPLPath`: the realized LS paths of a dominant shape
+  form a crystal-admissible set of paths ({name}`TauCeti.PLPath.IsCrystalSet`).
+* {forward}`TauCeti.LSPath.isIntegralPath_toPLPath`,
+  {forward}`TauCeti.PLPath.isIntegralPath_straight`: realized LS paths of dominant shape and
+  straight paths along arbitrary weights are integral in any compatible realization
+  ($`F_i(f(x)) = \operatorname{coroot'}_i(x)`).
 
 ## References
 
-* P. Littelmann, *A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras*, Invent.
+* P. Littelmann, _A Littlewood–Richardson rule for symmetrizable Kac–Moody algebras_, Invent.
   Math. 116 (1994), 329--346, Section 4.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, Sections 1 and 4.
 -/
 
@@ -70,12 +79,13 @@ open RootPairing
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N]
   {P : RootPairing ι ℤ M N} {b : P.Base} [Finite ι] [P.IsReduced] {lam : M}
 
-/-- **Reflecting a falling window of a linked list.** Let `[k₀, j₁]` be a window of entries of a
-linked list along which the heights `⟨τ λ, αᵢ^∨⟩` of the directions are negative, with
-`a ⟨τ λ, αᵢ^∨⟩` nonintegral at the internal breaks `a`, entered from an entry with the same
-direction as its first one, at a break `a` with `a ⟨τ λ, αᵢ^∨⟩` integral, and followed by a
-direction of nonnegative height. Replacing the directions `τ` in the window by `sᵢ τ` keeps the
-list linked. -/
+/-- *Reflecting a falling window of a linked list.* Let $`[k_0, j_1]` be a window of entries of a
+linked list along which the heights $`\langle \tau \lambda, \alpha_i^\vee \rangle` of the directions
+are negative, with $`a \langle \tau \lambda, \alpha_i^\vee \rangle` nonintegral at the internal
+breaks $`a`, entered from an entry with the same direction as its first one, at a break $`a` with
+$`a \langle \tau \lambda, \alpha_i^\vee \rangle` integral, and followed by a direction of
+nonnegative height. Replacing the directions $`\tau` in the window by $`s_i \tau` keeps the list
+linked. -/
 private theorem Linked.mapIdx_simple_mul_of_neg (hlam : lam ∈ dominantChamber P b) {t : ℚ}
     {l : List (P.weylGroup × ℚ)} (hl : Linked P b lam t l)
     (hmin : ∀ p ∈ l, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) p.1)
@@ -141,10 +151,10 @@ private theorem Linked.mapIdx_simple_mul_of_neg (hlam : lam ∈ dominantChamber 
   · exact ⟨C, hhead, hlast, hC⟩
 
 variable (b) in
-/-- The directions and durations produced from `l` by Littelmann's raising operator along the
-simple root `αᵢ`: the entries before `j₀` and the first part `(τ, θ d)` of the entry
-`l[j₀] = (τ, d)` are kept, and the rest `(τ, (1 - θ) d)` of that entry and the entries
-`j₀ + 1, …, k₁ - 1` are reflected by `sᵢ`, before the later entries. -/
+/-- The directions and durations produced from {lean}`l` by Littelmann's raising operator along the
+simple root $`\alpha_i`: the entries before {lean}`j₀` and the first part $`(\tau, \theta d)` of the
+entry $`l[j_0] = (\tau, d)` are kept, and the rest $`(\tau, (1 - \theta) d)` of that entry and the
+entries $`j_0 + 1, \ldots, k_1 - 1` are reflected by $`s_i`, before the later entries. -/
 private noncomputable def raiseList (i : b.support) (l : List (P.weylGroup × ℚ)) (j₀ k₁ : ℕ)
     (τ : P.weylGroup) (d θ : ℚ) : List (P.weylGroup × ℚ) :=
   l.take j₀ ++ (τ, θ * d) :: ((τ, (1 - θ) * d) :: (l.take k₁).drop (j₀ + 1)).map
@@ -171,12 +181,13 @@ private theorem sum_map_snd_raiseList (i : b.support) {l : List (P.weylGroup × 
     List.sum_cons, Function.comp_def]
   ring
 
-/-- **The raised list is linked.** Let `l` be a linked list of minimal coset representatives,
-let `[j₀, k₁ - 1]` be a window along which the height `⟨-, αᵢ^∨⟩` of the directions is negative,
-with `a ⟨τ λ, αᵢ^∨⟩` nonintegral at its internal breaks `a`, followed by a direction of
-nonnegative height, and let `θ` cut the entry `l[j₀] = (τ, d)` at an `a`-integral time. Then the
-list `TauCeti.LSPath.raiseList` produced by Littelmann's raising operator is linked, and its
-directions are minimal coset representatives. -/
+/-- *The raised list is linked.* Let {lean}`l` be a linked list of minimal coset representatives,
+let $`[j_0, k_1 - 1]` be a window along which the height $`\langle -, \alpha_i^\vee \rangle` of the
+directions is negative, with $`a \langle \tau \lambda, \alpha_i^\vee \rangle` nonintegral at its
+internal breaks $`a`, followed by a direction of nonnegative height, and let {lean}`θ` cut the entry
+$`l[j_0] = (\tau, d)` at an $`a`-integral time. Then the list {name}`TauCeti.LSPath.raiseList`
+produced by Littelmann's raising operator is linked, and its directions are minimal coset
+representatives. -/
 private theorem linked_raiseList (hlam : lam ∈ dominantChamber P b)
     {l : List (P.weylGroup × ℚ)} (hl : Linked P b lam 0 l)
     (hlmin : ∀ p ∈ l, (weylCoxeterSystem P b).IsMinimalCosetRep (P.wallIndices b lam) p.1)
@@ -287,10 +298,11 @@ private theorem linked_raiseList (hlam : lam ∈ dominantChamber P b)
 variable {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup V]
   [Module 𝕜 V]
 
-/-- **The rational data of a raising step.** If Littelmann's raising operator `e_αᵢ` is defined on
-the path of an LS path `π` of dominant shape, it is presented by the raised list
-`TauCeti.LSPath.raiseList` of the directions and durations of `π`, for a window `[j₀, k₁ - 1]` and
-a cut `θ` satisfying the hypotheses of `TauCeti.LSPath.linked_raiseList`. -/
+/-- *The rational data of a raising step.* If Littelmann's raising operator $`e_{\alpha_i}` is
+defined on the path of an LS path {lean}`π` of dominant shape, it is presented by the raised list
+{name}`TauCeti.LSPath.raiseList` of the directions and durations of {lean}`π`, for a window
+$`[j_0, k_1 - 1]` and a cut $`\theta` satisfying the hypotheses of
+{name}`TauCeti.LSPath.linked_raiseList`. -/
 private theorem exists_raise_toPLPath_eq_ofSegments_raiseList (π : LSPath P b lam)
     (hlam : lam ∈ dominantChamber P b) (f : M →+ V) (i : b.support) (F : Module.Dual 𝕜 V)
     (hF : ∀ m, F (f m) = (P.coroot' i m : 𝕜))
@@ -411,10 +423,11 @@ private theorem exists_raise_toPLPath_eq_ofSegments_raiseList (π : LSPath P b l
       List.map_drop, Function.comp_def, preReflection_smul_apply f i F hF, Rat.cast_mul,
       Rat.cast_sub, Rat.cast_one, D]
 
-/-- **Littelmann's raising operator preserves Lakshmibai–Seshadri paths.** Let `π` be an LS path of
-dominant shape `λ`, realized in `V` by `f`, let `αᵢ` be a simple root and let `F` be a form on `V`
-inducing the simple coroot pairing `⟨-, αᵢ^∨⟩`. If the raising operator `e_αᵢ` is defined on the
-path of `π`, then its result is again the path of an LS path of shape `λ`. -/
+/-- *Littelmann's raising operator preserves Lakshmibai–Seshadri paths.* Let {lean}`π` be an LS path
+of dominant shape $`\lambda`, realized in {lean}`V` by {lean}`f`, let $`\alpha_i` be a simple root
+and let {lean}`F` be a form on {lean}`V` inducing the simple coroot pairing
+$`\langle -, \alpha_i^\vee \rangle`. If the raising operator $`e_{\alpha_i}` is defined on the path
+of {lean}`π`, then its result is again the path of an LS path of shape $`\lambda`. -/
 theorem exists_toPLPath_eq_of_raise_eq_some (π : LSPath P b lam)
     (hlam : lam ∈ dominantChamber P b) (f : M →+ V) (i : b.support) (F : Module.Dual 𝕜 V)
     (hF : ∀ m, F (f m) = (P.coroot' i m : 𝕜)) {q : PLPath 𝕜 V}
@@ -437,11 +450,12 @@ theorem exists_toPLPath_eq_of_raise_eq_some (π : LSPath P b lam)
   rw [toPLPath_ofLinked]
   exact Option.some.inj (hrai.symm.trans hq)
 
-/-- **The Lakshmibai–Seshadri paths of a dominant shape form a crystal-admissible set of paths.**
-For dominant `λ`, a realization `f` of the weights and height forms `F i` inducing the simple
-coroot pairings on `f(M)`, the realized paths of the LS paths of shape `λ` end in `f(M)`, have
-integral minimal heights, and are closed under all the simple-root raising and lowering operators.
-So, for injective `f`, `TauCeti.PLPath.normalCrystalOn` makes them a normal crystal. -/
+/-- *The Lakshmibai–Seshadri paths of a dominant shape form a crystal-admissible set of paths.* For
+dominant $`\lambda`, a realization {lean}`f` of the weights and height forms $`F(i)` inducing the
+simple coroot pairings on $`f(M)`, the realized paths of the LS paths of shape $`\lambda` end in
+$`f(M)`, have integral minimal heights, and are closed under all the simple-root raising and
+lowering operators. So, for injective {lean}`f`, {name}`TauCeti.PLPath.normalCrystalOn` makes them a
+normal crystal. -/
 theorem isCrystalSet_range_toPLPath (hlam : lam ∈ dominantChamber P b) (f : M →+ V)
     {F : b.support → Module.Dual 𝕜 V} (hF : ∀ (i : b.support) (m : M), F i (f m) = P.coroot' i m) :
     PLPath.IsCrystalSet b f F (Set.range fun π : LSPath P b lam ↦ π.toPLPath 𝕜 f) where
@@ -459,7 +473,7 @@ theorem isCrystalSet_range_toPLPath (hlam : lam ∈ dominantChamber P b) (f : M 
     exact π.exists_toPLPath_eq_of_lower_eq_some hlam f i (F i) (hF i) h
 
 /-- Every realized Lakshmibai–Seshadri path of dominant shape is an integral path in any compatible
-realization (`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`). -/
+realization ({lean}`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`). -/
 theorem isIntegralPath_toPLPath (hlam : lam ∈ dominantChamber P b) (f : M →+ V)
     (F : b.support → Module.Dual 𝕜 V)
     (hF : ∀ (i : b.support) (x : M), F i (f x) = (P.coroot' i x : 𝕜)) (π : LSPath P b lam) :
@@ -477,8 +491,8 @@ variable {ι M N 𝕜 V : Type*} [AddCommGroup M] [AddCommGroup N]
   {lam : M} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup V] [Module 𝕜 V]
 
-/-- The straight path along any weight `λ` is an integral path in any compatible realization
-(`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`). -/
+/-- The straight path along any weight $`\lambda` is an integral path in any compatible realization
+({lean}`∀ i x, F i (f x) = (P.coroot' i x : 𝕜)`). -/
 theorem isIntegralPath_straight (f : M →+ V) (F : b.support → Module.Dual 𝕜 V)
     (hF : ∀ (i : b.support) (x : M), F i (f x) = (P.coroot' i x : 𝕜)) :
     IsIntegralPath b f F (straight 𝕜 (f lam)) := by

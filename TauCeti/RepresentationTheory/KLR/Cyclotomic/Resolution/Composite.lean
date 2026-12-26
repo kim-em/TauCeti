@@ -11,18 +11,23 @@ public import TauCeti.RepresentationTheory.KLR.ResolutionIntertwiner.Contraction
 public import TauCeti.RepresentationTheory.KLR.Scalars
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composite of the two maps of the cyclotomic induction resolution
 
-On `n + 1` strands, let `K₁` be the partial cyclotomic quotient with the cyclotomic relations on
-the last `n` strands and `K₀` the one with the cyclotomic relations on the first `n` strands. The
-differential `P : K₁ → K₀` is right multiplication by `a^Λ(y₁) ψ₁ ⋯ ψₙ`, and the reverse map
-`Q : K₀ → K₁` is right multiplication by the resolution word `g_n ⋯ g_1`. This file computes the
-composite `Q ∘ P`: it is right multiplication by the family of polynomials
-`A_i = y₁ ^ Λ(i₁) ∏_(a : iₐ ≠ i₁) Q_(i₁,iₐ)(y₁, yₐ)`, one for each colour sequence `i`.
+On $`n + 1` strands, let $`K_1` be the partial cyclotomic quotient with the cyclotomic relations on
+the last $`n` strands and $`K_0` the one with the cyclotomic relations on the first $`n` strands.
+The differential $`P : K_1 \to K_0` is right multiplication by
+$`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n`, and the reverse map $`Q : K_0 \to K_1` is right
+multiplication by the resolution word $`g_n \cdots g_1`. This file computes the composite
+$`Q \circ P`: it is right multiplication by the family of polynomials
+$`A_i = y_1^{\Lambda}(i_1) \prod_{a : i_a \ne i_1} Q_{i_1,i_a}(y_1, y_a)`, one for each colour
+sequence $`i`.
 
-The identity behind it is a congruence in the quiver Hecke algebra modulo the relations of `K₁`,
+The identity behind it is a congruence in the quiver Hecke algebra modulo the relations of $`K_1`,
 proved by induction on the number of strands covered by the crossing word, following
 Kang–Kashiwara. On unequal colours the last crossing and intertwiner contract to a parameter
 polynomial. On equal colours the braid relation reduces the computation to the two previous
@@ -32,15 +37,16 @@ Everything holds over every commutative coefficient ring and for all parameters.
 
 ## Main definitions
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.resolutionCompositePolynomial`: the polynomial `A_i`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.resolutionCompositePolynomial`: the polynomial $`A_i`.
 
 ## Main statements
 
-* `cyclotomicFactor_mul_resolutionCrossingWord_mul_resolutionIntertwinerWord_sub_mem`, in
-  `TauCeti.KLR.QuiverHeckeAlgebra`: the congruence `a^Λ(y₁) ψ₁ ⋯ ψₙ g_n ⋯ g_1 ≡ ∑ᵢ A_i e(i)`
-  modulo the relations of `K₁`.
-* `TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_resolutionDifferential_mk`: the
-  composite `Q ∘ P` is right multiplication by `∑ᵢ A_i e(i)`.
+* {forward (full := TauCeti.KLR.QuiverHeckeAlgebra.cyclotomicFactor_mul_resolutionCrossingWord_mul_resolutionIntertwinerWord_sub_mem)}`cyclotomicFactor_mul_resolutionCrossingWord_mul_resolutionIntertwinerWord_sub_mem`,
+  in {name}`TauCeti.KLR.QuiverHeckeAlgebra`: the congruence
+  $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n g_n \cdots g_1 \equiv \sum_i A_i e(i)` modulo the
+  relations of $`K_1`.
+* {forward}`TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_resolutionDifferential_mk`:
+  the composite $`Q \circ P` is right multiplication by $`\sum_i A_i e(i)`.
 
 ## References
 
@@ -62,25 +68,26 @@ variable {I k : Type*} [DecidableEq I] [CommRing k]
 section Polynomial
 
 variable (P Λ) in
-/-- The polynomial `A_i = y₁ ^ Λ(i₁) ∏_(a : iₐ ≠ i₁) Q_(i₁,iₐ)(y₁, yₐ)` attached to a colour
-sequence `i` on `n + 1` strands. Right multiplication by the family of these polynomials is the
-composite of the two maps of the cyclotomic induction resolution. -/
+/-- The polynomial $`A_i = y_1^{\Lambda}(i_1) \prod_{a : i_a \ne i_1} Q_{i_1,i_a}(y_1, y_a)`
+attached to a colour sequence {lean}`i` on $`n + 1` strands. Right multiplication by the family of
+these polynomials is the composite of the two maps of the cyclotomic induction resolution. -/
 def resolutionCompositePolynomial (i : Fin (n + 1) → I) : MvPolynomial (Fin (n + 1)) k :=
   X 0 ^ Λ (i 0) * ∏ a, if i a = i 0 then 1 else rename ![0, a] (P.Q (i 0) (i a))
 
 variable (P Λ) in
-/-- Unfolds `resolutionCompositePolynomial` to its defining product. -/
+/-- Unfolds {name}`resolutionCompositePolynomial` to its defining product. -/
 theorem resolutionCompositePolynomial_def (i : Fin (n + 1) → I) :
     resolutionCompositePolynomial P Λ i =
       X 0 ^ Λ (i 0) * ∏ a, if i a = i 0 then 1 else rename ![0, a] (P.Q (i 0) (i a)) := (rfl)
 
 variable (P) in
-/-- The factor of strand `a` in `resolutionCompositePolynomial`. -/
+/-- The factor of strand {lean}`a` in {name}`resolutionCompositePolynomial`. -/
 private def strandFactor (i : Fin (n + 1) → I) (a : Fin (n + 1)) : MvPolynomial (Fin (n + 1)) k :=
   if i a = i 0 then 1 else rename ![0, a] (P.Q (i 0) (i a))
 
 variable (P Λ) in
-/-- The partial product of `resolutionCompositePolynomial` over the strands up to `t`. -/
+/-- The partial product of {name}`resolutionCompositePolynomial` over the strands up to {lean}`t`.
+-/
 private def partialPolynomial (t : ℕ) (i : Fin (n + 1) → I) : MvPolynomial (Fin (n + 1)) k :=
   X 0 ^ Λ (i 0) * ∏ a ∈ Finset.univ.filter (fun a : Fin (n + 1) ↦ (a : ℕ) ≤ t), strandFactor P i a
 
@@ -148,13 +155,13 @@ variable [Fintype I]
 section Relations
 
 variable (P Λ n) in
-/-- The relations of `K₁`: the cyclotomic relations on the last `n` of `n + 1` strands. -/
+/-- The relations of $`K_1`: the cyclotomic relations on the last {lean}`n` of $`n + 1` strands. -/
 private abbrev lastRelations :
     Submodule (QuiverHeckeAlgebra P (n + 1)) (QuiverHeckeAlgebra P (n + 1)) :=
   blockCyclotomicRelations P Λ 1 n (n + 1) (by omega)
 
 /-- Right multiplication by a crossing away from the first strand preserves the relations
-of `K₁`. -/
+of $`K_1`. -/
 private theorem mul_psi_mem_lastRelations {x : QuiverHeckeAlgebra P (n + 1)}
     (hx : x ∈ lastRelations P Λ n) (r : Fin (n + 1 - 1)) (hr : 0 < (r : ℕ)) :
     x * psi r ∈ lastRelations P Λ n := by
@@ -164,7 +171,7 @@ private theorem mul_psi_mem_lastRelations {x : QuiverHeckeAlgebra P (n + 1)}
     Fin.ext (by simp only; omega)
   rwa [blockMap_psi, hr'] at h
 
-/-- The cyclotomic relation on the second strand is one of the relations of `K₁`. -/
+/-- The cyclotomic relation on the second strand is one of the relations of $`K_1`. -/
 private theorem y_one_pow_mul_e_mem_lastRelations (hn : 0 < n) (i : Fin (n + 1) → I) :
     y ⟨1, by omega⟩ ^ Λ (i ⟨1, by omega⟩) * e i ∈ lastRelations P Λ n := by
   have h : y ⟨1, by omega⟩ ^ Λ (i ⟨1, by omega⟩) * e i = e i * blockMap P 1 n (n + 1) (by omega)
@@ -181,16 +188,16 @@ end Relations
 section Induction
 
 variable (P Λ n) in
-/-- The congruence of Kang–Kashiwara (4.25) for the words of length `t`: modulo the relations
-of `K₁`, `y₁ ^ Λ(i₁) ψ₁ ⋯ ψₜ gₜ ⋯ g₁ e(i)` is the partial product of the composite polynomial
-over the strands up to `t`. -/
+/-- The congruence of Kang–Kashiwara (4.25) for the words of length {lean}`t`: modulo the relations
+of $`K_1`, $`y_1^{\Lambda}(i_1) \psi_1 \cdots \psi_t g_t \cdots g_1 e(i)` is the partial product of
+the composite polynomial over the strands up to {lean}`t`. -/
 private def Claim (t : ℕ) (ht : t ≤ n) : Prop :=
   ∀ i : Fin (n + 1) → I, y 0 ^ Λ (i 0) * crossingPrefix P n t *
       resolutionIntertwinerWord P t (by omega) * e i -
     orderedProdEval y (partialPolynomial P Λ t i) * e i ∈ lastRelations P Λ n
 
 /-- Splitting off the last crossing of the prefix and the last intertwiner of the word: the
-crossing `ψₜ` meets the intertwiner `gₜ` on the colours transported by the shorter word. -/
+crossing $`\psi_t` meets the intertwiner $`g_t` on the colours transported by the shorter word. -/
 private theorem crossingPrefix_succ_mul_word_succ_mul_e (t : ℕ) (ht : t + 1 ≤ n)
     {ρ : Equiv.Perm (Fin (n + 1))}
     (he : ∀ i, resolutionIntertwinerWord P t (by omega) * e i =
@@ -201,8 +208,8 @@ private theorem crossingPrefix_succ_mul_word_succ_mul_e (t : ℕ) (ht : t + 1 �
   rw [crossingPrefix_succ t ht, resolutionIntertwinerWord_succ]
   simp only [mul_assoc, he]
 
-/-- Splitting off the last two crossings of the prefix and the last intertwiner of the word:
-the crossings `ψₜ ψₜ₊₁` meet the intertwiner `gₜ` on the colours transported by the shorter
+/-- Splitting off the last two crossings of the prefix and the last intertwiner of the word: the
+crossings $`\psi_t \psi_{t+1}` meet the intertwiner $`g_t` on the colours transported by the shorter
 word. -/
 private theorem crossingPrefix_succ_succ_mul_word_succ_mul_e (t : ℕ) (ht : t + 2 ≤ n)
     {ρ : Equiv.Perm (Fin (n + 1))}
@@ -226,8 +233,8 @@ private theorem orderedProdEval_rename_mul_word_mul {t : ℕ} (ht : t < n + 1)
       resolutionIntertwinerWord P t ht * (orderedProdEval y p * x) := by
   rw [← mul_assoc, hp, mul_assoc]
 
-/-- On equal colours at the first strand and at strand `t + 1`, the last crossing and the last
-intertwiner contract to the dot difference `y_(t+1) - y_0`, Kang–Kashiwara (4.27). -/
+/-- On equal colours at the first strand and at strand $`t + 1`, the last crossing and the last
+intertwiner contract to the dot difference $`y_{t+1} - y_0`, Kang–Kashiwara (4.27). -/
 private theorem crossingPrefix_mul_word_succ_mul_e_of_eq (t : ℕ) (ht : t + 1 ≤ n)
     (i : Fin (n + 1) → I) (hi : i ⟨t + 1, by omega⟩ = i 0) :
     crossingPrefix P n (t + 1) * resolutionIntertwinerWord P (t + 1) (by omega) * e i =
@@ -260,7 +267,7 @@ private theorem crossingPrefix_mul_word_succ_mul_e_of_eq (t : ℕ) (ht : t + 1 �
         rw [hp, crossingPrefix_succ t ht]
         simp only [mul_assoc, (commute_e_orderedProdEval_y i _).eq]
 
-/-- `crossingPrefix_mul_word_succ_mul_e_of_eq`, followed by any element. -/
+/-- {name}`crossingPrefix_mul_word_succ_mul_e_of_eq`, followed by any element. -/
 private theorem crossingPrefix_mul_word_succ_mul_e_mul_of_eq (t : ℕ) (ht : t + 1 ≤ n)
     (i : Fin (n + 1) → I) (hi : i ⟨t + 1, by omega⟩ = i 0) (x : QuiverHeckeAlgebra P (n + 1)) :
     crossingPrefix P n (t + 1) * (resolutionIntertwinerWord P (t + 1) (by omega) * (e i * x)) =
@@ -270,7 +277,7 @@ private theorem crossingPrefix_mul_word_succ_mul_e_mul_of_eq (t : ℕ) (ht : t +
   simpa only [mul_assoc] using
     congrArg (· * x) (crossingPrefix_mul_word_succ_mul_e_of_eq t ht i hi)
 
-/-- The parameter factor of strand `t + 1` moves through the resolution word to the
+/-- The parameter factor of strand $`t + 1` moves through the resolution word to the
 parameter polynomial of the two strands at the last crossing. -/
 private theorem orderedProdEval_rename_perm_rename_Q (t : ℕ) (ht : t + 1 ≤ n)
     (ρ : Equiv.Perm (Fin (n + 1))) (h0 : ρ 0 = ⟨t, by omega⟩)
@@ -279,8 +286,8 @@ private theorem orderedProdEval_rename_perm_rename_Q (t : ℕ) (ht : t + 1 ≤ n
       orderedProdEval ![y ⟨t, by omega⟩, y (P := P) ⟨t + 1, by omega⟩] (P.Q c d) := by
   rw [rename_rename, Matrix.comp_vec2, h0, h1, orderedProdEval_y_rename, Matrix.comp_vec2]
 
-/-- The inductive step on unequal colours at the first strand and strand `t + 1`: the last
-crossing and intertwiner contract to the parameter factor of strand `t + 1`. -/
+/-- The inductive step on unequal colours at the first strand and strand $`t + 1`: the last
+crossing and intertwiner contract to the parameter factor of strand $`t + 1`. -/
 private theorem claim_succ_of_ne (t : ℕ) (ht : t + 1 ≤ n) (ih : Claim P Λ n t (by omega))
     (i : Fin (n + 1) → I) (hi : i ⟨t + 1, by omega⟩ ≠ i 0) :
     y 0 ^ Λ (i 0) * crossingPrefix P n (t + 1) *
@@ -344,9 +351,9 @@ private theorem claim_one_of_eq (hn : 0 < n) (i : Fin (n + 1) → I)
     ← ((commute_y_e _ i).pow_left _).eq]
   exact Submodule.smul_mem _ _ (y_one_pow_mul_e_mem_lastRelations hn i)
 
-/-- Kang–Kashiwara's reduction on equal colours at the first strand and strand `u + 2` and
-unequal colours at strand `u + 1`: the braid relation splits the words of length `u + 2` into a
-conjugate of the words of length `u + 1` and the braid defect. -/
+/-- Kang–Kashiwara's reduction on equal colours at the first strand and strand $`u + 2` and
+unequal colours at strand $`u + 1`: the braid relation splits the words of length $`u + 2` into a
+conjugate of the words of length $`u + 1` and the braid defect. -/
 private theorem crossingPrefix_mul_word_mul_e_of_ne (u : ℕ) (hu : u + 2 ≤ n)
     (i : Fin (n + 1) → I) (hne : i ⟨u + 1, by omega⟩ ≠ i 0) (heq : i ⟨u + 1 + 1, by omega⟩ = i 0) :
     crossingPrefix P n (u + 1 + 1) * resolutionIntertwinerWord P (u + 1) (by omega) * e i =
@@ -381,9 +388,9 @@ private theorem crossingPrefix_mul_word_mul_e_of_ne (u : ℕ) (hu : u + 2 ≤ n)
     (commute_psi_resolutionIntertwinerWord u hu0 ⟨u + 1, hs1⟩ le_rfl).left_comm,
     (commute_e_orderedProdEval_y i _).eq]
 
-/-- The words of length `u + 2` in terms of the words of lengths `u + 1` and `u`, on equal
-colours at the first strand and strand `u + 2` and unequal colours at strand `u + 1`. The first
-term is conjugated by the crossing `ψ_(u+1)`, the second carries the braid defect. -/
+/-- The words of length $`u + 2` in terms of the words of lengths $`u + 1` and {lean}`u`, on equal
+colours at the first strand and strand $`u + 2` and unequal colours at strand $`u + 1`. The first
+term is conjugated by the crossing $`\psi_{u+1}`, the second carries the braid defect. -/
 private theorem lhs_succ_succ_of_ne (u : ℕ) (hu : u + 2 ≤ n) (i : Fin (n + 1) → I)
     (hne : i ⟨u + 1, by omega⟩ ≠ i 0) (heq : i ⟨u + 1 + 1, by omega⟩ = i 0) :
     y 0 ^ Λ (i 0) * crossingPrefix P n (u + 1 + 1) *
@@ -432,8 +439,9 @@ private theorem lhs_succ_succ_of_ne (u : ℕ) (hu : u + 2 ≤ n) (i : Fin (n + 1
         crossingPrefix_mul_word_succ_mul_e_mul_of_eq u (by omega) i' hi'0]
 
 omit [Fintype I] in
-/-- On unequal colours at strand `u + 1` and equal colours at strand `u + 2`, the partial product
-up to strand `u + 2` is the one up to strand `u` times the parameter factor of strand `u + 1`. -/
+/-- On unequal colours at strand $`u + 1` and equal colours at strand $`u + 2`, the partial product
+up to strand $`u + 2` is the one up to strand {lean}`u` times the parameter factor of strand
+$`u + 1`. -/
 private theorem partialPolynomial_succ_succ_of_ne (u : ℕ) (hu : u + 2 ≤ n) (i : Fin (n + 1) → I)
     (hne : i ⟨u + 1, by omega⟩ ≠ i 0) (heq : i ⟨u + 1 + 1, by omega⟩ = i 0) :
     partialPolynomial P Λ (u + 1 + 1) i = partialPolynomial P Λ u i *
@@ -441,8 +449,8 @@ private theorem partialPolynomial_succ_succ_of_ne (u : ℕ) (hu : u + 2 ≤ n) (
   rw [partialPolynomial_succ (u + 1) hu, partialPolynomial_succ u (by omega), strandFactor,
     strandFactor, ite_eq_right hne, ite_eq_left heq, mul_one]
 
-/-- The braid defect times the dot difference `y_(u+2) - y_0` is the difference of the parameter
-polynomials of strand `u + 1` against strands `u + 2` and `0`. -/
+/-- The braid defect times the dot difference $`y_{u+2} - y_0` is the difference of the parameter
+polynomials of strand $`u + 1` against strands $`u + 2` and $`0`. -/
 private theorem orderedProdEval_sub_mul_rename_braidPolynomial (u : ℕ) (hu : u + 2 ≤ n)
     (a b : I) :
     orderedProdEval (y (P := P)) ((X ⟨u + 1 + 1, by omega⟩ - X 0) *
@@ -452,9 +460,9 @@ private theorem orderedProdEval_sub_mul_rename_braidPolynomial (u : ℕ) (hu : u
   simp only [orderedProdEval_y_mul, map_sub, orderedProdEval_X, orderedProdEval_y_rename,
     Matrix.comp_vec2, Matrix.comp_vec3, sub_mul_orderedProdEval_braidPolynomial]
 
-/-- The inductive step on equal colours at the first strand and strand `u + 2` and unequal
-colours at strand `u + 1`, Kang–Kashiwara's case (ii)(a): the conjugated words of length
-`u + 1` and the braid defect combine to the parameter factor of strand `u + 1`. -/
+/-- The inductive step on equal colours at the first strand and strand $`u + 2` and unequal
+colours at strand $`u + 1`, Kang–Kashiwara's case (ii)(a): the conjugated words of length
+$`u + 1` and the braid defect combine to the parameter factor of strand $`u + 1`. -/
 private theorem claim_succ_succ_of_ne (u : ℕ) (hu : u + 2 ≤ n) (ih0 : Claim P Λ n u (by omega))
     (ih1 : Claim P Λ n (u + 1) (by omega)) (i : Fin (n + 1) → I)
     (hne : i ⟨u + 1, by omega⟩ ≠ i 0) (heq : i ⟨u + 1 + 1, by omega⟩ = i 0) :
@@ -499,9 +507,9 @@ private theorem claim_succ_succ_of_ne (u : ℕ) (hu : u + 2 ≤ n) (ih0 : Claim 
   rw [lhs_succ_succ_of_ne u hu i hne heq, ← hZ, smul_eq_mul]
   noncomm_ring
 
-/-- Kang–Kashiwara's reduction on equal colours at the first strand and strands `u + 1` and
-`u + 2`: the words of length `u + 2` in terms of the words of length `u + 1` and their
-conjugate by the crossing `ψ_(u+1)`. -/
+/-- Kang–Kashiwara's reduction on equal colours at the first strand and strands $`u + 1` and
+$`u + 2`: the words of length $`u + 2` in terms of the words of length $`u + 1` and their
+conjugate by the crossing $`\psi_{u+1}`. -/
 private theorem crossingPrefix_mul_word_mul_e_of_eq (u : ℕ) (hu : u + 2 ≤ n)
     (i : Fin (n + 1) → I) (h1 : i ⟨u + 1, by omega⟩ = i 0) (h2 : i ⟨u + 1 + 1, by omega⟩ = i 0) :
     crossingPrefix P n (u + 1 + 1) * resolutionIntertwinerWord P (u + 1) (by omega) * e i =
@@ -536,8 +544,8 @@ private theorem crossingPrefix_mul_word_mul_e_of_eq (u : ℕ) (hu : u + 2 ≤ n)
     (commute_psi_resolutionIntertwinerWord u hu0 ⟨u + 1, hs1⟩ le_rfl).left_comm]
 
 /-- The equal-colour identity closing Kang–Kashiwara's case (ii)(b): on equal colours at
-strands `s` and `s + 1`,
-`((y_(s+1) - y_0) ψ_s - ψ_s (y_(s+1) - y_0) ψ_s (y_s - y_0)) e(i) = e(i)`. -/
+strands {lean}`s` and $`s + 1`,
+$`((y_{s+1} - y_0) \psi_s - \psi_s (y_{s+1} - y_0) \psi_s (y_s - y_0)) e(i) = e(i)`. -/
 private theorem sub_mul_psi_mul_e_of_eq (s : Fin (n + 1 - 1)) (hs : 0 < (s : ℕ))
     (i : Fin (n + 1) → I) (h : i ⟨s, by omega⟩ = i ⟨s + 1, by omega⟩) :
     orderedProdEval y (X ⟨s + 1, by omega⟩ - X 0 : MvPolynomial (Fin (n + 1)) k) *
@@ -573,8 +581,8 @@ private theorem sub_mul_psi_mul_e_of_eq (s : Fin (n + 1 - 1)) (hs : 0 < (s : ℕ
             sub_zero, hae, mul_assoc]
   rw [hmid, F2, sub_sub_cancel]
 
-/-- The words of length `u + 2` in terms of the words of length `u + 1`, on equal colours at the
-first strand and strands `u + 1` and `u + 2`. -/
+/-- The words of length $`u + 2` in terms of the words of length $`u + 1`, on equal colours at the
+first strand and strands $`u + 1` and $`u + 2`. -/
 private theorem lhs_succ_succ_of_eq (u : ℕ) (hu : u + 2 ≤ n) (i : Fin (n + 1) → I)
     (h1 : i ⟨u + 1, by omega⟩ = i 0) (h2 : i ⟨u + 1 + 1, by omega⟩ = i 0) :
     y 0 ^ Λ (i 0) * crossingPrefix P n (u + 1 + 1) *
@@ -633,8 +641,8 @@ private theorem lhs_succ_succ_of_eq (u : ℕ) (hu : u + 2 ≤ n) (i : Fin (n + 1
         ((commute_psi_y (P := P) ⟨u + 1, hs1⟩ 0 (by simp) (by simp)).pow_right _).symm.left_comm,
         crossingPrefix_mul_word_succ_mul_e_mul_of_eq u (by omega) i h1]
 
-/-- The inductive step on equal colours at the first strand and strands `u + 1` and `u + 2`,
-Kang–Kashiwara's case (ii)(b): the words of length `u + 1` and their conjugate combine to the
+/-- The inductive step on equal colours at the first strand and strands $`u + 1` and $`u + 2`,
+Kang–Kashiwara's case (ii)(b): the words of length $`u + 1` and their conjugate combine to the
 same partial product. -/
 private theorem claim_succ_succ_of_eq (u : ℕ) (hu : u + 2 ≤ n)
     (ih1 : Claim P Λ n (u + 1) (by omega)) (i : Fin (n + 1) → I)
@@ -669,7 +677,8 @@ private theorem claim_succ_succ_of_eq (u : ℕ) (hu : u + 2 ≤ n)
   rw [lhs_succ_succ_of_eq u hu i h1 h2, ← hZ, smul_eq_mul]
   noncomm_ring
 
-/-- Kang–Kashiwara (4.25) for the words of every length `t ≤ n`, by strong induction on `t`. -/
+/-- Kang–Kashiwara (4.25) for the words of every length $`t \le n`, by strong induction on
+{lean}`t`. -/
 private theorem claim (t : ℕ) (ht : t ≤ n) : Claim P Λ n t ht := by
   induction t using Nat.strong_induction_on with
   | _ t ih =>
@@ -690,9 +699,10 @@ private theorem claim (t : ℕ) (ht : t ≤ n) : Claim P Λ n t ht := by
 
 end Induction
 
-/-- Kang–Kashiwara (4.25): modulo the relations of `K₁`, the cyclotomic resolution differential
-followed by the reverse resolution word, `a^Λ(y₁) ψ₁ ⋯ ψₙ g_n ⋯ g_1`, is the family of the
-polynomials `A_i = y₁ ^ Λ(i₁) ∏_(a : iₐ ≠ i₁) Q_(i₁,iₐ)(y₁, yₐ)` cut by the sequence
+/-- Kang–Kashiwara (4.25): modulo the relations of $`K_1`, the cyclotomic resolution differential
+followed by the reverse resolution word, $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n g_n \cdots g_1`, is
+the family of the polynomials
+$`A_i = y_1^{\Lambda}(i_1) \prod_{a : i_a \ne i_1} Q_{i_1,i_a}(y_1, y_a)` cut by the sequence
 idempotents. -/
 theorem cyclotomicFactor_mul_resolutionCrossingWord_mul_resolutionIntertwinerWord_sub_mem :
     cyclotomicFactor P Λ n * resolutionCrossingWord P n *
@@ -724,9 +734,10 @@ open QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ) (n : ℕ)
 
-/-- Kang–Kashiwara, Theorem 4.15: the cyclotomic resolution differential `P : K₁ → K₀` followed
-by the reverse map `Q : K₀ → K₁` is right multiplication by the family of polynomials
-`A_i = y₁ ^ Λ(i₁) ∏_(a : iₐ ≠ i₁) Q_(i₁,iₐ)(y₁, yₐ)` cut by the sequence idempotents. -/
+/-- Kang–Kashiwara, Theorem 4.15: the cyclotomic resolution differential $`P : K_1 \to K_0` followed
+by the reverse map $`Q : K_0 \to K_1` is right multiplication by the family of polynomials
+$`A_i = y_1^{\Lambda}(i_1) \prod_{a : i_a \ne i_1} Q_{i_1,i_a}(y_1, y_a)` cut by the sequence
+idempotents. -/
 theorem resolutionIntertwinerMap_resolutionDifferential_mk (x : QuiverHeckeAlgebra P (n + 1)) :
     resolutionIntertwinerMap P Λ n (resolutionDifferential P Λ n (mk P Λ 1 n (n + 1) _ x)) =
       mk P Λ 1 n (n + 1) (by omega)

@@ -8,17 +8,21 @@ module
 public import TauCeti.RepresentationTheory.KLR.Concatenation.Basic
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Basic
 
+set_option doc.verso true
+
 /-!
 # Concatenation of cyclotomic quiver Hecke algebras
 
-The cyclotomic relation `y₁ ^ Λ(i₁) * e(i) = 0` lives on the first strand. Placing a quiver Hecke
-algebra on the initial block of strands therefore sends the cyclotomic ideal into the cyclotomic
-ideal, and induces an algebra map `R^Λₙ → R^Λₘ` for `n ≤ m`. Together with the uncut algebra on
-the final block it gives the strand-count concatenation map `R^Λₙ ⊗ Rₘ → R^Λₙ₊ₘ`. On fixed
-content, the unit of `R^Λ(β) ⊗ R(ν)` acts on `R^Λ(β + ν)` by the idempotent `e(β, ν)`, which can
-be a proper projection. The induction functors between cyclotomic quotients use the resulting
-right `(R^Λ(β) ⊗ R(ν))`-module `R^Λ(β + ν)e(β, ν)`, whose action is induced by this map; the
-fixed-content restriction itself is not formalized here.
+The cyclotomic relation $`y_1^{\Lambda}(i_1) \cdot e(i) = 0` lives on the first strand. Placing a
+quiver Hecke algebra on the initial block of strands therefore sends the cyclotomic ideal into the
+cyclotomic ideal, and induces an algebra map $`R^{\Lambda}_n \to R^{\Lambda}_m` for $`n \le m`.
+Together with the uncut algebra on the final block it gives the strand-count concatenation map
+$`R^{\Lambda}_n \otimes R_m \to R^{\Lambda}_{n+m}`. On fixed content, the unit of
+$`R^{\Lambda}(\beta) \otimes R(\nu)` acts on $`R^{\Lambda}(\beta + \nu)` by the idempotent
+$`e(\beta, \nu)`, which can be a proper projection. The induction functors between cyclotomic
+quotients use the resulting right $`(R^{\Lambda}(\beta) \otimes R(\nu))`-module
+$`R^{\Lambda}(\beta + \nu)e(\beta, \nu)`, whose action is induced by this map; the fixed-content
+restriction itself is not formalized here.
 
 ## References
 
@@ -51,7 +55,8 @@ private theorem mkAlgHom_blockMap_cyclotomic {n m : ℕ} (h : 0 + n ≤ m) (r : 
   exact y_pow_mul_e_mem_cyclotomicIdeal Λ _ (by simp [hr]) j
 
 variable (P Λ) in
-/-- Place a cyclotomic quiver Hecke algebra on the initial `n` strands of `m ≥ n` strands. -/
+/-- Place a cyclotomic quiver Hecke algebra on the initial {lean}`n` strands of $`m \ge n` strands.
+-/
 def initialBlockMap (n m : ℕ) (h : n ≤ m) :
     CyclotomicQuiverHeckeAlgebra P n Λ →ₐ[k] CyclotomicQuiverHeckeAlgebra P m Λ :=
   lift (mkAlgHom.comp (blockMap P 0 n m (by omega)))
@@ -104,13 +109,13 @@ def castAlgEquiv {n m : ℕ} (h : n = m) :
     (by rw [initialBlockMap_comp, initialBlockMap_self])
     (by rw [initialBlockMap_comp, initialBlockMap_self])
 
-/-- The isomorphism `castAlgEquiv` is the initial-block map. -/
+/-- The isomorphism {name}`castAlgEquiv` is the initial-block map. -/
 @[simp]
 theorem castAlgEquiv_apply {n m : ℕ} (h : n = m) (x : CyclotomicQuiverHeckeAlgebra P n Λ) :
     castAlgEquiv P Λ h x = initialBlockMap P Λ n m h.le x :=
   (rfl)
 
-/-- The inverse of `castAlgEquiv` is the transport in the other direction. -/
+/-- The inverse of {name}`castAlgEquiv` is the transport in the other direction. -/
 @[simp]
 theorem castAlgEquiv_symm {n m : ℕ} (h : n = m) :
     (castAlgEquiv P Λ h).symm = castAlgEquiv P Λ h.symm :=
@@ -168,8 +173,9 @@ theorem commute_initialBlockMap_mkAlgHom_blockMap {n n' b m : ℕ} (h : n ≤ m)
   exact (commute_blockMap _ h' (by omega) z w).map mkAlgHom
 
 variable (P Λ) in
-/-- The quiver Hecke algebra `Rₘ` on the last `m` strands of the cyclotomic quotient `R^Λₙ₊ₘ`:
-the restriction `z ↦ ι(1 ⊗ z)` of cyclotomic concatenation to its right factor. -/
+/-- The quiver Hecke algebra $`R_m` on the last {lean}`m` strands of the cyclotomic quotient
+$`R^{\Lambda}_{n+m}`: the restriction $`z \mapsto \iota(1 \otimes z)` of cyclotomic concatenation to
+its right factor. -/
 def finalBlockMap (n m : ℕ) :
     QuiverHeckeAlgebra P m →ₐ[k] CyclotomicQuiverHeckeAlgebra P (n + m) Λ :=
   mkAlgHom.comp (blockMap P n m (n + m) le_rfl)
@@ -181,7 +187,7 @@ theorem finalBlockMap_apply (n m : ℕ) (z : QuiverHeckeAlgebra P m) :
   (rfl)
 
 variable (P Λ) in
-/-- The first `n` strands commute with the last `m` strands. -/
+/-- The first {lean}`n` strands commute with the last {lean}`m` strands. -/
 theorem commute_initialBlockMap_finalBlockMap (n m : ℕ) (z : CyclotomicQuiverHeckeAlgebra P n Λ)
     (w : QuiverHeckeAlgebra P m) :
     Commute (initialBlockMap P Λ n (n + m) (by omega) z) (finalBlockMap P Λ n m w) := by
@@ -219,7 +225,7 @@ theorem concat_tmul (n m : ℕ) (z : CyclotomicQuiverHeckeAlgebra P n Λ)
   Algebra.TensorProduct.lift_tmul _ _ _ _ _
 
 variable (P Λ) in
-/-- The final-block map is cyclotomic concatenation with `1` on the first `n` strands. -/
+/-- The final-block map is cyclotomic concatenation with $`1` on the first {lean}`n` strands. -/
 theorem concat_one_tmul (n m : ℕ) (z : QuiverHeckeAlgebra P m) :
     concat P Λ n m (1 ⊗ₜ[k] z) = finalBlockMap P Λ n m z := by
   rw [concat_tmul, map_one, one_mul]

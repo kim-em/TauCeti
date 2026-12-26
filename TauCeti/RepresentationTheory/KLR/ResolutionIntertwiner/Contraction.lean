@@ -10,27 +10,31 @@ import TauCeti.Algebra.Polynomial.Semiconj
 import TauCeti.RepresentationTheory.KLR.Scalars
 import Mathlib.Algebra.Ring.Semiconj
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting a crossing with a resolution intertwiner
 
-All formulas here are right-multiplied by the sequence idempotent `e i`, the identity of the
-corner algebra at `i`; they are equalities in the KLR algebra between elements of the
-principal left ideal `R e i`.
+All formulas here are right-multiplied by the sequence idempotent $`e(i)`, the identity of the
+corner algebra at $`i`; they are equalities in the KLR algebra between elements of the
+principal left ideal $`R\,e(i)`.
 
-On unequal colours at strands `r` and `r + 1`, a crossing followed by a resolution
-intertwiner, times `e i`, is the parameter polynomial in the two adjacent dots times `e i`
-(`TauCeti.KLR.QuiverHeckeAlgebra.psi_mul_resolutionIntertwiner_mul_e_of_ne`).
-On equal colours it is `e i` plus the equal-colour reflection. On equal colours, after left
-multiplication by `p(yᵣ)`, subtracting the term `p(yᵣ) * e i` leaves the reflection times
-`p(yᵣ₊₁)`.
+On unequal colours at strands $`r` and $`r + 1`, a crossing followed by a resolution
+intertwiner, times $`e(i)`, is the parameter polynomial in the two adjacent dots times $`e(i)`
+({forward}`TauCeti.KLR.QuiverHeckeAlgebra.psi_mul_resolutionIntertwiner_mul_e_of_ne`).
+On equal colours it is $`e(i)` plus the equal-colour reflection. On equal colours, after left
+multiplication by $`p(y_r)`, subtracting the term $`p(y_r) \cdot e(i)` leaves the reflection times
+$`p(y_{r+1})`.
 
-On three strands, the braid relation moves the intertwiner `gᵤ` past the crossings
-`ψᵤ ψᵤ₊₁` when the outer colours agree: on a different middle colour it leaves the braid defect,
-and on three equal colours it splits into the dot difference and the braid-rotated crossings.
+On three strands, the braid relation moves the intertwiner $`g_u` past the crossings
+$`\psi_u \psi_{u+1}` when the outer colours agree: on a different middle colour it leaves the braid
+defect, and on three equal colours it splits into the dot difference and the braid-rotated
+crossings.
 
-This is the local calculation in the composite of the presenting map `P` of the cyclotomic
-induction resolution and its auxiliary near-inverse `Q`. It holds over every commutative
+This is the local calculation in the composite of the presenting map $`P` of the cyclotomic
+induction resolution and its auxiliary near-inverse $`Q`. It holds over every commutative
 ring and for all parameters.
 
 ## References
@@ -51,7 +55,7 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} {P : Parameters A k} {n : ℕ}
 
 /-- On unequal colours, the crossing–intertwiner contraction cut by the sequence idempotent
-`e i` is the parameter polynomial `Q_(iᵣ,iᵣ₊₁)(yᵣ, yᵣ₊₁)` times `e i`. -/
+$`e(i)` is the parameter polynomial $`Q_{i_r,i_{r+1}}(y_r, y_{r+1})` times $`e(i)`. -/
 @[simp]
 theorem psi_mul_resolutionIntertwiner_mul_e_of_ne (r : Fin (n - 1)) (i : Fin n → I)
     (h : i (strand r) ≠ i (strandSucc r)) :
@@ -62,7 +66,7 @@ theorem psi_mul_resolutionIntertwiner_mul_e_of_ne (r : Fin (n - 1)) (i : Fin n �
   simp only [mk_eq_strand, mk_eq_strandSucc]
 
 /-- On equal colours, the crossing–intertwiner contraction cut by the sequence idempotent
-`e i` is `e i` plus the equal-colour reflection. -/
+$`e(i)` is $`e(i)` plus the equal-colour reflection. -/
 @[simp]
 theorem psi_mul_resolutionIntertwiner_mul_e_eq_add_reflection (r : Fin (n - 1))
     (i : Fin n → I) (h : i (strand r) = i (strandSucc r)) :
@@ -79,7 +83,7 @@ theorem psi_mul_resolutionIntertwiner_mul_e_eq_add_reflection (r : Fin (n - 1))
       rw [hd, add_mul, e_mul_reflection hi, reflection_mul_self hi, add_comm]
 
 /-- On equal colours, a crossing followed by a resolution intertwiner, cut by the sequence
-idempotent `e i`, is the crossing times the dot difference `yᵣ₊₁ - yᵣ` times `e i`, as in
+idempotent $`e(i)`, is the crossing times the dot difference $`y_{r+1} - y_r` times $`e(i)`, as in
 Kang–Kashiwara (4.26). -/
 theorem psi_mul_resolutionIntertwiner_mul_e_of_eq (r : Fin (n - 1)) (i : Fin n → I)
     (h : i (strand r) = i (strandSucc r)) :
@@ -90,11 +94,11 @@ theorem psi_mul_resolutionIntertwiner_mul_e_of_eq (r : Fin (n - 1)) (i : Fin n �
   simpa only [mk_eq_strand, mk_eq_strandSucc] using psi_mul_y_sub_mul_e (P := P) (r := r)
     (by simpa only [mk_eq_strand, mk_eq_strandSucc] using h)
 
-/-- On equal colours, left multiplication by `p(yᵣ)` turns the crossing–intertwiner
-contraction, cut by the sequence idempotent `e i`, into `p(yᵣ) * e i` plus a remainder: the
-reflection times `p(yᵣ₊₁)`, divisible on the right by the same polynomial in the right dot.
-In the equal-colour base calculation of Kang–Kashiwara's near-inverse, `p` is the monic
-cyclotomic polynomial, which may have nonzero lower terms. Here `p` is arbitrary, so that
+/-- On equal colours, left multiplication by $`p(y_r)` turns the crossing–intertwiner
+contraction, cut by the sequence idempotent $`e(i)`, into $`p(y_r) \cdot e(i)` plus a remainder: the
+reflection times $`p(y_{r+1})`, divisible on the right by the same polynomial in the right dot.
+In the equal-colour base calculation of Kang–Kashiwara's near-inverse, {lean}`p` is the monic
+cyclotomic polynomial, which may have nonzero lower terms. Here {lean}`p` is arbitrary, so that
 case and Tau Ceti's dot-power specialization are both instances. -/
 theorem aeval_y_mul_psi_mul_resolutionIntertwiner_mul_e (r : Fin (n - 1))
     (i : Fin n → I) (h : i (strand r) = i (strandSucc r)) (p : k[X]) :
@@ -110,7 +114,7 @@ theorem aeval_y_mul_psi_mul_resolutionIntertwiner_mul_e (r : Fin (n - 1))
     aeval_eq_smeval, aeval_eq_smeval, (hs.smeval_right p).eq]
 
 /-- On three strands with equal outer colours and a different middle colour, the braid relation
-moves the intertwiner `g_u` past the two crossings, leaving the braid defect. -/
+moves the intertwiner $`g_u` past the two crossings, leaving the braid defect. -/
 theorem psi_mul_psi_mul_resolutionIntertwiner_mul_e_of_ne (u : ℕ) (hu : u + 2 ≤ n)
     (j : Fin (n + 1) → I) (hne : j ⟨u, by omega⟩ ≠ j ⟨u + 1, by omega⟩)
     (heq : j ⟨u, by omega⟩ = j ⟨u + 1 + 1, by omega⟩) :
@@ -128,8 +132,8 @@ theorem psi_mul_psi_mul_resolutionIntertwiner_mul_e_of_ne (u : ℕ) (hu : u + 2 
     ← mul_assoc, ← hbr]
   abel
 
-/-- On three strands of equal colour, the intertwiner `g_u` after the two crossings splits into
-the dot difference `y_(u+1) - y_u` and the braid-rotated crossings times its square. -/
+/-- On three strands of equal colour, the intertwiner $`g_u` after the two crossings splits into
+the dot difference $`y_{u+1} - y_u` and the braid-rotated crossings times its square. -/
 theorem psi_mul_psi_mul_resolutionIntertwiner_mul_e_of_eq (u : ℕ) (hu : u + 2 ≤ n)
     (j : Fin (n + 1) → I) (h1 : j ⟨u, by omega⟩ = j ⟨u + 1, by omega⟩)
     (h2 : j ⟨u, by omega⟩ = j ⟨u + 1 + 1, by omega⟩) :

@@ -10,46 +10,51 @@ public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.Irreducible.Absolute
 import Mathlib.RingTheory.LocalRing.Module
 import TauCeti.LinearAlgebra.TensorProduct.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residually absolutely irreducible representations
 
-Let `A` be a commutative local ring with residue field `κ` and `ρ` a representation of a monoid
-`G` on an `A`-module `V`. The representation is *residually absolutely irreducible* when its
-reduction `κ ⊗_A V` is absolutely irreducible
-(`(ρ.baseChange (ResidueField A)).IsAbsolutelyIrreducible`).
+Let $`A` be a commutative local ring with residue field $`\kappa` and $`\rho` a representation of a
+monoid $`G` on an $`A`-module $`V`. The representation is _residually absolutely irreducible_ when
+its reduction $`\kappa \otimes_A V` is absolutely irreducible
+($`\operatorname{IsAbsolutelyIrreducible}(\operatorname{baseChange}(\rho, \operatorname{ResidueField}(A)))`).
 
-When `V` is finite free, Nakayama's lemma shows that the operators `ρ g` then span `End_A(V)` over
-`A`, because their reductions span `End_κ(κ ⊗_A V) ≅ κ ⊗_A End_A(V)`. Consequently every
-endomorphism of `V` commuting with `ρ` is a scalar. No completeness or Henselian hypothesis is
-needed. Residual absolute irreducibility of a finite free `V` is the hypothesis under which Skinner
-and Urban's polarizations of the middle constituent of their lattice construction are unique up to
-a scalar and symmetric or skew-symmetric
-(`Representation.IsPolarization.exists_eq_smul_of_isIntertwiningMap`,
-`Representation.IsPolarization.flip_eq_or_flip_eq_neg`), which take the surjectivity of
-`algebraMap A (IntertwiningMap ρ ρ)` as a hypothesis.
+When $`V` is finite free, Nakayama's lemma shows that the operators $`\rho g` then span
+$`\operatorname{End}_A(V)` over $`A`, because their reductions span
+$`\operatorname{End}_\kappa(\kappa \otimes_A V) \cong \kappa \otimes_A \operatorname{End}_A(V)`.
+Consequently every endomorphism of $`V` commuting with $`\rho` is a scalar. No completeness or
+Henselian hypothesis is needed. Residual absolute irreducibility of a finite free $`V` is the
+hypothesis under which Skinner and Urban's polarizations of the middle constituent of their lattice
+construction are unique up to a scalar and symmetric or skew-symmetric
+({name (scope := "TauCeti.RepresentationTheory.Polarization")}`Representation.IsPolarization.exists_eq_smul_of_isIntertwiningMap`,
+{name (scope := "TauCeti.RepresentationTheory.Polarization")}`Representation.IsPolarization.flip_eq_or_flip_eq_neg`),
+which take the surjectivity of
+$`\operatorname{algebraMap}(A, \operatorname{IntertwiningMap}(\rho, \rho))` as a hypothesis.
 
-The remaining results drop freeness. The reduction still controls `V` modulo `𝔪 V`. If
-`κ ⊗_A V` is irreducible and `V` is finite, a subrepresentation not contained in `𝔪 V` reduces to
-a nonzero subrepresentation, so it is all of `V` by Nakayama's lemma. If `κ ⊗_A V` is absolutely
-irreducible, every endomorphism of `V` commuting with `ρ` agrees with a scalar modulo `𝔪 V`.
+The remaining results drop freeness. The reduction still controls $`V` modulo $`\mathfrak{m} V`. If
+$`\kappa \otimes_A V` is irreducible and $`V` is finite, a subrepresentation not contained in
+$`\mathfrak{m} V` reduces to a nonzero subrepresentation, so it is all of $`V` by Nakayama's lemma.
+If $`\kappa \otimes_A V` is absolutely irreducible, every endomorphism of $`V` commuting with
+$`\rho` agrees with a scalar modulo $`\mathfrak{m} V`.
 
 ## Main results
 
-* `Subrepresentation.eq_top_of_isIrreducible_baseChange`: a subrepresentation of a finite module
-  with irreducible reduction is everything unless it lies in `𝔪 V`.
-* `Representation.IntertwiningMap.exists_sub_smul_mem_of_isAbsolutelyIrreducible_baseChange`: an
-  endomorphism commuting with a representation with absolutely irreducible reduction is a scalar
-  modulo `𝔪 V`.
-* `Representation.span_range_eq_top_of_isAbsolutelyIrreducible_baseChange`: the image of a
+* {forward}`Subrepresentation.eq_top_of_isIrreducible_baseChange`: a subrepresentation of a finite
+  module with irreducible reduction is everything unless it lies in $`\mathfrak{m} V`.
+* {forward}`Representation.IntertwiningMap.exists_sub_smul_mem_of_isAbsolutelyIrreducible_baseChange`:
+  an endomorphism commuting with a representation with absolutely irreducible reduction is a scalar
+  modulo $`\mathfrak{m} V`.
+* {forward}`Representation.span_range_eq_top_of_isAbsolutelyIrreducible_baseChange`: the image of a
   residually absolutely irreducible representation spans the endomorphisms.
-* `Representation.algebraMap_intertwiningMap_surjective_of_isAbsolutelyIrreducible_baseChange`:
-  every endomorphism commuting with a residually absolutely irreducible representation is a
-  scalar.
+* {forward}`Representation.algebraMap_intertwiningMap_surjective_of_isAbsolutelyIrreducible_baseChange`:
+  every endomorphism commuting with a residually absolutely irreducible representation is a scalar.
 
 ## References
 
-* C. Skinner, E. Urban, *The Iwasawa main conjectures for GL₂*, Invent. Math. 195 (2014), §4.2.2
+* C. Skinner, E. Urban, _The Iwasawa main conjectures for GL₂_, Invent. Math. 195 (2014), §4.2.2
   and §4.2.3(3).
 -/
 
@@ -60,9 +65,10 @@ open IsLocalRing TensorProduct
 variable {A G V : Type*} [CommRing A] [IsLocalRing A] [Monoid G] [AddCommGroup V] [Module A V]
   {ρ : Representation A G V}
 
-/-- **Nakayama's lemma for subrepresentations.** If the reduction of `ρ` to the residue field of
-the local ring `A` is irreducible and `V` is finite, a subrepresentation not contained in `𝔪 V` is
-all of `V`: its reduction is a nonzero subrepresentation of `κ ⊗_A V`, hence everything. -/
+/-- *Nakayama's lemma for subrepresentations.* If the reduction of {lean}`ρ` to the residue field of
+the local ring {lean}`A` is irreducible and {lean}`V` is finite, a subrepresentation not contained
+in $`\mathfrak{m} V` is all of {lean}`V`: its reduction is a nonzero subrepresentation of
+$`\kappa \otimes_A V`, hence everything. -/
 theorem Subrepresentation.eq_top_of_isIrreducible_baseChange [Module.Finite A V]
     (h : (ρ.baseChange (ResidueField A)).IsIrreducible) (W : Subrepresentation ρ)
     (hW : ¬W.toSubmodule ≤ maximalIdeal A • ⊤) : W = ⊤ := by
@@ -96,11 +102,11 @@ theorem Subrepresentation.eq_top_of_isIrreducible_baseChange [Module.Finite A V]
 
 namespace Representation
 
-/-- **Schur's lemma modulo the maximal ideal.** If the reduction of `ρ` to the residue field of the
-local ring `A` is absolutely irreducible, every intertwining endomorphism of `ρ` agrees with a
-scalar modulo `𝔪 V`. Unlike
-`Representation.algebraMap_intertwiningMap_surjective_of_isAbsolutelyIrreducible_baseChange`,
-this needs no freeness of `V`. -/
+/-- *Schur's lemma modulo the maximal ideal.* If the reduction of {lean}`ρ` to the residue field of
+the local ring {lean}`A` is absolutely irreducible, every intertwining endomorphism of {lean}`ρ`
+agrees with a scalar modulo $`\mathfrak{m} V`. Unlike
+{forward}`Representation.algebraMap_intertwiningMap_surjective_of_isAbsolutelyIrreducible_baseChange`,
+this needs no freeness of {lean}`V`. -/
 theorem IntertwiningMap.exists_sub_smul_mem_of_isAbsolutelyIrreducible_baseChange
     (h : (ρ.baseChange (ResidueField A)).IsAbsolutelyIrreducible) (f : IntertwiningMap ρ ρ) :
     ∃ a : A, ∀ v, f v - a • v ∈ maximalIdeal A • (⊤ : Submodule A V) := by
@@ -117,9 +123,9 @@ theorem IntertwiningMap.exists_sub_smul_mem_of_isAbsolutelyIrreducible_baseChang
 
 variable [Module.Free A V] [Module.Finite A V]
 
-/-- **Residual absolute irreducibility spans the endomorphisms.** If the reduction of `ρ` to the
-residue field is absolutely irreducible, then the operators `ρ g` span `End_A(V)` over the local
-ring `A` (Nakayama's lemma). -/
+/-- *Residual absolute irreducibility spans the endomorphisms.* If the reduction of {lean}`ρ` to the
+residue field is absolutely irreducible, then the operators $`\rho g` span
+$`\operatorname{End}_A(V)` over the local ring {lean}`A` (Nakayama's lemma). -/
 theorem span_range_eq_top_of_isAbsolutelyIrreducible_baseChange
     (h : (ρ.baseChange (ResidueField A)).IsAbsolutelyIrreducible) :
     Submodule.span A (Set.range ρ) = ⊤ := by
@@ -138,9 +144,10 @@ theorem span_range_eq_top_of_isAbsolutelyIrreducible_baseChange
   rw [hrange, Set.range_comp]
   exact key.symm
 
-/-- **Endomorphisms commuting with a residually absolutely irreducible representation are
-scalars.** If the reduction of `ρ` to the residue field of the local ring `A` is absolutely
-irreducible, every intertwining endomorphism of `ρ` is multiplication by an element of `A`. -/
+/-- *Endomorphisms commuting with a residually absolutely irreducible representation are scalars.*
+If the reduction of {lean}`ρ` to the residue field of the local ring {lean}`A` is absolutely
+irreducible, every intertwining endomorphism of {lean}`ρ` is multiplication by an element of
+{lean}`A`. -/
 theorem algebraMap_intertwiningMap_surjective_of_isAbsolutelyIrreducible_baseChange
     (h : (ρ.baseChange (ResidueField A)).IsAbsolutelyIrreducible) :
     Function.Surjective (algebraMap A (IntertwiningMap ρ ρ)) := by

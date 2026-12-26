@@ -8,11 +8,13 @@ module
 public import TauCeti.RepresentationTheory.KLR.DegreeFiltration.AssociatedGraded
 public import TauCeti.RepresentationTheory.KLR.DegreeFiltration.Spanning
 
+set_option doc.verso true
+
 /-!
 # Straightening symbols in the degree associated graded algebra
 
-For filtered quiver Hecke parameters, the degree `d` piece of the associated graded algebra
-is spanned by the symbols of reduced normal forms of degree exactly `d`. The terms of smaller
+For filtered quiver Hecke parameters, the degree $`d` piece of the associated graded algebra
+is spanned by the symbols of reduced normal forms of degree exactly $`d`. The terms of smaller
 degree in filtered straightening vanish on passage to symbols. The choice of a reduced
 expression for each permutation is arbitrary.
 
@@ -21,7 +23,7 @@ coefficient ring and does not require linear independence of the normal forms.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2, for filtered straightening
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2, for filtered straightening
   and the associated graded comparison.
 -/
 
@@ -36,8 +38,8 @@ namespace TauCeti.KLR.QuiverHeckeAlgebra
 variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} {P : Parameters A k} {n : ℕ}
 
-/-- **Exact-degree straightening of symbols.** For filtered parameters, the degree `d` piece
-of the associated graded algebra is spanned by symbols of reduced normal forms of degree `d`.
+/-- *Exact-degree straightening of symbols.* For filtered parameters, the degree {lean}`d` piece
+of the associated graded algebra is spanned by symbols of reduced normal forms of degree {lean}`d`.
 No independence or nontriviality assumption on the coefficient ring is needed. -/
 theorem degreeAssociatedGraded_gradedPiece_eq_span (hP : P.IsFiltered)
     (ω : Equiv.Perm (Fin n) → List (Fin (n - 1)))

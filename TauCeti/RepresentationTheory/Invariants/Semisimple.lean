@@ -10,22 +10,27 @@ public import Mathlib.RepresentationTheory.Invariants
 public import Mathlib.RepresentationTheory.Semisimple
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant vectors of the image of a semisimple representation
 
-An intertwining map `f : ρ → σ` of representations of a group `G` sends invariant vectors to
-invariant vectors (`Representation.IntertwiningMap.map_invariants_le`), so the image of the
-invariants of `ρ` lies in the invariant part `range f ⊓ σ^G` of the range of `f`. When `ρ` is
-semisimple the two are equal
-(`Representation.IntertwiningMap.map_invariants_eq_range_inf_invariants`): every invariant vector
-in the range of `f` is the image of an invariant vector. Indeed, the kernel of `f` has a
-complementary subrepresentation `C`, on which `f` is injective; if `f v = w` with `w` invariant and
-`v ∈ C`, then `f (ρ g v - v) = σ g w - w = 0` with `ρ g v - v ∈ C`, so `v` is invariant.
+An intertwining map $`f : \rho \to \sigma` of representations of a group $`G` sends invariant
+vectors to invariant vectors ({name}`Representation.IntertwiningMap.map_invariants_le`), so the
+image of the invariants of $`\rho` lies in the invariant part
+$`\operatorname{range} f \sqcap \sigma^G` of the range of $`f`. When $`\rho` is semisimple the two
+are equal ({forward}`Representation.IntertwiningMap.map_invariants_eq_range_inf_invariants`): every
+invariant vector in the range of $`f` is the image of an invariant vector. Indeed, the kernel of
+$`f` has a complementary subrepresentation $`C`, on which $`f` is injective; if $`f(v) = w` with
+$`w` invariant and $`v \in C`, then $`f(\rho(g)(v) - v) = \sigma(g)(w) - w = 0` with
+$`\rho g v - v \in C`, so $`v` is invariant.
 
-Without semisimplicity the equality fails: for the additive group `ℤ` acting on `k²` by unipotent
-matrices, the projection onto the quotient by the invariant line is an intertwining map onto the
-trivial representation, whose invariants are everything, while the invariants of `k²` map to zero.
+Without semisimplicity the equality fails: for the additive group $`\mathbb{Z}` acting on $`k^2` by
+unipotent matrices, the projection onto the quotient by the invariant line is an intertwining map
+onto the trivial representation, whose invariants are everything, while the invariants of $`k^2` map
+to zero.
 
 For the representation of a compact stabilizer on a tangent space, which is semisimple, this
 computes the image of the fixed tangent vectors under an equivariant differential, such as the
@@ -33,8 +38,8 @@ differential of a coadjoint-equivariant moment map.
 
 ## Main results
 
-* `Representation.IntertwiningMap.map_invariants_eq_range_inf_invariants`: out of a semisimple
-  representation, the image of the invariants is the invariant part of the range.
+* {forward}`Representation.IntertwiningMap.map_invariants_eq_range_inf_invariants`: out of a
+  semisimple representation, the image of the invariants is the invariant part of the range.
 -/
 
 public section
@@ -44,7 +49,7 @@ namespace Representation.IntertwiningMap
 variable {k G V W : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [AddCommGroup W]
   [Module k W] {ρ : Representation k G V} {σ : Representation k G W}
 
-/-- **The invariants of the image of a semisimple representation.** An intertwining map out of a
+/-- *The invariants of the image of a semisimple representation.* An intertwining map out of a
 semisimple representation maps the invariant vectors onto the invariant vectors of its range. -/
 theorem map_invariants_eq_range_inf_invariants [ρ.IsSemisimpleRepresentation]
     (f : IntertwiningMap ρ σ) :

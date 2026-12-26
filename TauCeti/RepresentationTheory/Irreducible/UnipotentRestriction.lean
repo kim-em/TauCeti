@@ -11,44 +11,47 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Eigenspace.Unipotent
 import TauCeti.RepresentationTheory.Induction.Clifford.Basic
 import TauCeti.RingTheory.Nilpotent.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility on a normal subgroup through a unipotent element
 
-Let `ρ` be a representation of a group `G` over a field `k`, let `N` be a subgroup of `G`, and let
-`g ∈ G` act by a unipotent operator `ρ g`, with a power `g ^ n` in `N` for some `n` invertible in
-`k`. Then `ρ (g ^ n) = ρ g ^ n` is unipotent, so it fixes every line it preserves, and its fixed
-vectors are those of `ρ g` (`IsNilpotent.pow_smul_eq_self_iff`). Hence `ρ g` fixes every `N`-stable
-line.
+Let $`\rho` be a representation of a group $`G` over a field $`k`, let $`N` be a subgroup of $`G`,
+and let $`g \in G` act by a unipotent operator $`\rho g`, with a power $`g^n` in $`N` for some $`n`
+invertible in $`k`. Then $`\rho (g^n) = \rho g^n` is unipotent, so it fixes every line it preserves,
+and its fixed vectors are those of $`\rho g` ({name}`IsNilpotent.pow_smul_eq_self_iff`). Hence
+$`\rho g` fixes every $`N`-stable line.
 
-If `V` is two-dimensional and `ρ g ≠ 1`, the fixed space of `ρ g` is a line, so it is the only
-`N`-stable line. When `N` is normal, `G` permutes the `N`-stable lines, so this line would be
-`G`-stable. Therefore a two-dimensional irreducible representation stays irreducible on `N`.
+If $`V` is two-dimensional and $`\rho g \ne 1`, the fixed space of $`\rho g` is a line, so it is the
+only $`N`-stable line. When $`N` is normal, $`G` permutes the $`N`-stable lines, so this line would
+be $`G`-stable. Therefore a two-dimensional irreducible representation stays irreducible on $`N`.
 
 This is how irreducibility of a two-dimensional residual Galois representation survives
-restriction to the absolute Galois group of a quadratic field: there `n = 2`, because every square
-lies in that index-two normal subgroup, the residue characteristic is odd, and `g` is an inertia
+restriction to the absolute Galois group of a quadratic field: there $`n = 2`, because every square
+lies in that index-two normal subgroup, the residue characteristic is odd, and $`g` is an inertia
 element at a prime where the residual representation is ramified, acting by a nontrivial unipotent
 operator.
 
-Each hypothesis on `g` is needed. In characteristic two the transvection `!![1, 1; 0, 1]` has
-square `1`, so its square lies in every subgroup and gives no information. The irreducible
-two-dimensional representation of `S₃` in characteristic `5` becomes reducible on the normal
-subgroup `A₃` after adjoining cube roots of unity; there the transpositions, whose squares lie in
-`A₃`, act with eigenvalues `1` and `-1` rather than unipotently.
+Each hypothesis on $`g` is needed. In characteristic two the transvection {lean}`!![1, 1; 0, 1]` has
+square $`1`, so its square lies in every subgroup and gives no information. The irreducible
+two-dimensional representation of $`S_3` in characteristic $`5` becomes reducible on the normal
+subgroup $`A_3` after adjoining cube roots of unity; there the transpositions, whose squares lie in
+$`A_3`, act with eigenvalues $`1` and $`-1` rather than unipotently.
 
 ## Main results
 
-* `Subrepresentation.toSubmodule_le_ker_sub_one_of_finrank_eq_one`: `ρ g` fixes every `N`-stable
-  line.
-* `Subrepresentation.toSubmodule_eq_ker_sub_one_of_finrank_eq_one`: in dimension two, with
-  `ρ g ≠ 1`, every `N`-stable line is the fixed line of `ρ g`.
-* `Representation.IsIrreducible.comp_subtype_of_isNilpotent_sub_one`: in dimension two, an
-  irreducible representation stays irreducible on a normal subgroup `N`.
+* {forward}`Subrepresentation.toSubmodule_le_ker_sub_one_of_finrank_eq_one`: $`\rho g` fixes every
+  $`N`-stable line.
+* {forward}`Subrepresentation.toSubmodule_eq_ker_sub_one_of_finrank_eq_one`: in dimension two, with
+  $`\rho g \ne 1`, every $`N`-stable line is the fixed line of $`\rho g`.
+* {forward}`Representation.IsIrreducible.comp_subtype_of_isNilpotent_sub_one`: in dimension two, an
+  irreducible representation stays irreducible on a normal subgroup $`N`.
 
 ## References
 
-* C. Skinner, *A converse to a theorem of Gross, Zagier, and Kolyvagin*, Ann. of Math. 191 (2020),
+* C. Skinner, _A converse to a theorem of Gross, Zagier, and Kolyvagin_, Ann. of Math. 191 (2020),
   329–354, Lemma 2.8.1.
 -/
 
@@ -61,8 +64,8 @@ namespace Representation
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   {ρ : Representation k G V} {N : Subgroup G} {g : G} {n : ℕ}
 
-/-- If `ρ g` is unipotent and `g ^ n` lies in `N` for some `n` invertible in `k`, then `ρ g` fixes
-every vector of a line stable under `N`. -/
+/-- If {lean}`ρ g` is unipotent and $`g^n` lies in {lean}`N` for some {lean}`n` invertible in
+{lean}`k`, then {lean}`ρ g` fixes every vector of a line stable under {lean}`N`. -/
 theorem _root_.Subrepresentation.toSubmodule_le_ker_sub_one_of_finrank_eq_one
     (W : Subrepresentation (ρ.comp N.subtype)) (hW : finrank k W.toSubmodule = 1)
     (hg : IsNilpotent (ρ g - 1)) (hgn : g ^ n ∈ N) (hn : (n : k) ≠ 0) :
@@ -89,9 +92,9 @@ theorem _root_.Subrepresentation.toSubmodule_le_ker_sub_one_of_finrank_eq_one
   have hv' : v = a • w := (congrArg Subtype.val ha).symm
   simp [hv', hfix]
 
-/-- In dimension two, if `ρ g ≠ 1` is unipotent and `g ^ n` lies in `N` for some `n` invertible in
-`k`, then every line stable under `N` is the fixed line of `ρ g`. In particular there is at most one
-such line. -/
+/-- In dimension two, if {lean}`ρ g ≠ 1` is unipotent and $`g^n` lies in {lean}`N` for some
+{lean}`n` invertible in {lean}`k`, then every line stable under {lean}`N` is the fixed line of
+{lean}`ρ g`. In particular there is at most one such line. -/
 theorem _root_.Subrepresentation.toSubmodule_eq_ker_sub_one_of_finrank_eq_one
     (hV : finrank k V = 2) (W : Subrepresentation (ρ.comp N.subtype))
     (hW : finrank k W.toSubmodule = 1) (hg : IsNilpotent (ρ g - 1)) (hg1 : ρ g ≠ 1)
@@ -104,9 +107,10 @@ theorem _root_.Subrepresentation.toSubmodule_eq_ker_sub_one_of_finrank_eq_one
     fun h ↦ hg1 (sub_eq_zero.mp (LinearMap.ker_eq_top.mp h))
   omega
 
-/-- **Irreducibility on a normal subgroup through a unipotent element.** Let `ρ` be a
-two-dimensional irreducible representation of `G` and `N` a normal subgroup. If some `ρ g ≠ 1` is
-unipotent and `g ^ n` lies in `N` for some `n` invertible in `k`, then `ρ` is irreducible on `N`. -/
+/-- *Irreducibility on a normal subgroup through a unipotent element.* Let {lean}`ρ` be a
+two-dimensional irreducible representation of {lean}`G` and {lean}`N` a normal subgroup. If some
+{lean}`ρ g ≠ 1` is unipotent and $`g^n` lies in {lean}`N` for some {lean}`n` invertible in
+{lean}`k`, then {lean}`ρ` is irreducible on {lean}`N`. -/
 theorem IsIrreducible.comp_subtype_of_isNilpotent_sub_one (h : ρ.IsIrreducible)
     (hV : finrank k V = 2) [N.Normal] (hg : IsNilpotent (ρ g - 1)) (hg1 : ρ g ≠ 1)
     (hgn : g ^ n ∈ N) (hn : (n : k) ≠ 0) : IsIrreducible (ρ.comp N.subtype) := by

@@ -15,6 +15,9 @@ import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Convex.Function.Basic
 import TauCeti.Analysis.InnerProductSpace.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant inner products for finite actions
@@ -30,23 +33,23 @@ These invariant ellipsoids are the linear-algebraic shrinking device in finite-a
 equivariant chart about a fixed point can be restricted to an invariant ball while retaining every
 group element, including elements acting trivially.
 
-The construction specializes `Representation.sumOfConjugatesForm`, the undivided form average
+The construction specializes {name}`Representation.sumOfConjugatesForm`, the undivided form average
 already used for invariant-form theory.  Division by the positive group order would only rescale
 the form and its sublevel sets.  This is the classical construction used in the proof of Bochner
-linearization; see S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math.
+linearization; see S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math.
 46 (1945), 372–381.
 
 ## Main definitions and results
 
-* `Representation.posDef_toQuadraticMap_sumOfConjugatesForm_inner`: the orbit-sum inner product is
-  positive definite.
-* `Representation.sumOfConjugatesInnerSublevel`: its strict sublevel sets, open in finite
+* {forward}`Representation.posDef_toQuadraticMap_sumOfConjugatesForm_inner`: the orbit-sum inner
+  product is positive definite.
+* {forward}`Representation.sumOfConjugatesInnerSublevel`: its strict sublevel sets, open in finite
   dimensions.
-* `Representation.exists_pos_sumOfConjugatesInnerSublevel_subset`: arbitrarily small such
+* {forward}`Representation.exists_pos_sumOfConjugatesInnerSublevel_subset`: arbitrarily small such
   sublevel sets exist.
-* `Representation.convex_sumOfConjugatesInnerSublevel`: these sublevel sets are convex.
-* `Representation.preimage_sumOfConjugatesInnerSublevel`: for a group, every element preserves
-  these sublevel sets.
+* {forward}`Representation.convex_sumOfConjugatesInnerSublevel`: these sublevel sets are convex.
+* {forward}`Representation.preimage_sumOfConjugatesInnerSublevel`: for a group, every element
+  preserves these sublevel sets.
 -/
 
 public section
@@ -60,8 +63,8 @@ section Monoid
 variable {G V : Type*} [Monoid G] [Fintype G]
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The orbit-sum inner product of `x` with itself is the sum of the squared norms of the points
-`ρ g x`. -/
+/-- The orbit-sum inner product of {lean}`x` with itself is the sum of the squared norms of the
+points $`\rho g x`. -/
 theorem sumOfConjugatesForm_inner_apply_self (ρ : Representation ℝ G V) (x : V) :
     sumOfConjugatesForm ρ (innerₗ V) x x = ∑ g : G, ‖ρ g x‖ ^ 2 := by
   simp [sumOfConjugatesForm_apply]
@@ -86,9 +89,10 @@ theorem norm_sq_le_sumOfConjugatesForm_inner_apply_self (ρ : Representation ℝ
     (fun _ ↦ real_inner_self_nonneg) x
   rwa [innerₗ_apply_apply, real_inner_self_eq_norm_sq] at h
 
-/-- The strict sublevel set `{x | ∑ g, ‖ρ g x‖ ^ 2 < c}` of the orbit-sum inner product; the
-parameter `c` is a squared radius, and the set is nonempty exactly when `0 < c`.  When `G` is a
-group the set is `ρ`-invariant (`Representation.preimage_sumOfConjugatesInnerSublevel`). -/
+/-- The strict sublevel set {lean}`{x | ∑ g, ‖ρ g x‖ ^ 2 < c}` of the orbit-sum inner product; the
+parameter {lean}`c` is a squared radius, and the set is nonempty exactly when $`0 < c`. When
+{lean}`G` is a group the set is {lean}`ρ`-invariant
+({forward}`Representation.preimage_sumOfConjugatesInnerSublevel`). -/
 def sumOfConjugatesInnerSublevel (ρ : Representation ℝ G V) (c : ℝ) : Set V :=
   {x | sumOfConjugatesForm ρ (innerₗ V) x x < c}
 

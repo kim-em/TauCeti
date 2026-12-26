@@ -10,17 +10,20 @@ import TauCeti.LinearAlgebra.LinearMap.TransferProduct
 import TauCeti.RepresentationTheory.Intertwining.Semilinear
 import TauCeti.RepresentationTheory.LinHom.AsAlgebraHom
 
+set_option doc.verso true
+
 /-!
 # Ordered products of scaled transfers into an intertwining map
 
-For an intertwining map into `Representation.linHom` with trivial source representation,
+For an intertwining map into {name}`Representation.linHom` with trivial source representation,
 ordered products of group-algebra elements act by postcomposition. The transfer identity
 below moves the corresponding scaled source operators into the argument of the intertwiner,
 without changing the map precomposed with its value.
 
 For theta lifts this moves marked Hecke products into the last datum of a chain. The transfer
-corresponds to `New.Data.IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator`
-in [lsernau/grh-lean, `New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean`][short-proof].
+corresponds to
+[New.Data.IsWeakChainDatum.exists\_lift\_eq\_chain\_scaledHeckeOperator][short-proof]
+in [lsernau/grh-lean, New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean
 -/
@@ -29,11 +32,12 @@ public section
 
 namespace Representation.IntertwiningMap
 
-/-- If each source operator `T i` transfers across `(K d).comp C` with clearing scalar
-`p ^ ν i` and group-algebra element `a i`, then the `m`th power of the ordered product of
-`p ^ g i • T i` transfers to the `m`th power of the product of `p ^ g i • a i` acting on `d`.
-The total clearing exponent is the sum of the `ν i` multiplied by `m`. In the marked Hecke
-application this changes the last lift's datum `d` while leaving the prefix `C` unchanged. -/
+/-- If each source operator $`T(i)` transfers across {lean}`(K d).comp C` with clearing scalar
+$`p^{\nu} i` and group-algebra element $`a(i)`, then the {lean}`m`th power of the ordered product of
+$`p^g i \cdot T i` transfers to the {lean}`m`th power of the product of $`p^g i \cdot a i` acting on
+{lean}`d`. The total clearing exponent is the sum of the $`\nu i` multiplied by {lean}`m`. In the
+marked Hecke application this changes the last lift's datum {lean}`d` while leaving the prefix
+{lean}`C` unchanged. -/
 theorem apply_asAlgebraHom_pow_comp_eq_pow_smul_comp_pow
     {R G D U V W ι : Type*} [CommSemiring R] [Group G]
     [AddCommMonoid D] [Module R D] [AddCommMonoid U] [Module R U]

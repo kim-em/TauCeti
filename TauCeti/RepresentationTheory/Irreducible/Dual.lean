@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of contragredient representations
 
 The contragredient of a finite-dimensional irreducible group representation over a field is
-irreducible. The proof uses the annihilator correspondence for subrepresentations. As a
-consequence, the translates `ℓ ∘ₗ ρ g` of any nonzero linear form `ℓ` span the dual space
-(`Representation.IsIrreducible.span_range_comp_eq_top`).
+irreducible. The proof uses the annihilator correspondence for subrepresentations. As a consequence,
+the translates $`\ell \circ \rho(g)` of any nonzero linear form $`\mathcal{l}` span the dual space
+({forward}`Representation.IsIrreducible.span_range_comp_eq_top`).
 -/
 
 public section
@@ -40,9 +43,11 @@ theorem IsIrreducible.dual {ρ : Representation k G V} (hρ : ρ.IsIrreducible) 
     rw [← hS, ← Subrepresentation.toSubmodule_dualCoannihilator, h]
     simp
 
-/-- **The translates of a nonzero linear form span the dual.** For a finite-dimensional
-irreducible group representation `ρ` and a nonzero linear form `ℓ`, the forms `ℓ ∘ₗ ρ g` span
-`Module.Dual k V`: these are the translates of `ℓ` under the irreducible contragredient. -/
+/-- *The translates of a nonzero linear form span the dual.* For a finite-dimensional irreducible
+group representation {lean}`ρ` and a nonzero linear form {lean}`ℓ`, the forms $`\ell \circ \rho(g)`
+span {lean}`Module.Dual k V`: these are the translates of {lean}`ℓ` under the irreducible
+contragredient.
+-/
 theorem IsIrreducible.span_range_comp_eq_top {ρ : Representation k G V} (hρ : ρ.IsIrreducible)
     {ℓ : Module.Dual k V} (hℓ : ℓ ≠ 0) :
     Submodule.span k (Set.range fun g ↦ ℓ ∘ₗ ρ g) = ⊤ := by

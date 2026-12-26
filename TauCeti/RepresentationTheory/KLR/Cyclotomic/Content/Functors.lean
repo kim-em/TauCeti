@@ -11,14 +11,17 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Corner
 public import TauCeti.Algebra.Category.GradedModuleCat.RestrictScalars
 public import TauCeti.RingTheory.Morita.Corner.Exact
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic restriction of modules
 
-The ungraded restriction functor from `R^Λ(β + ν)`-modules to `R^Λ(β)`-modules
-first takes the piece `e(β,ν)M`, then uses the initial-block scalar action. The
-final block is forgotten. For `ν = αᵢ`, this is the unshifted cyclotomic functor
-`Eᵢ`. It is exact over every commutative coefficient ring, for all parameters.
+The ungraded restriction functor from $`R^{\Lambda}(\beta + \nu)`-modules to
+$`R^{\Lambda}(\beta)`-modules first takes the piece $`e(\beta,\nu)M`, then uses the initial-block
+scalar action. The final block is forgotten. For $`\nu = \alpha_i`, this is the unshifted cyclotomic
+functor $`E_i`. It is exact over every commutative coefficient ring, for all parameters.
 Projectivity of the induction bimodule is not needed for exactness of restriction.
 
 Fixed-content algebras are corners of the strand-count algebra. Modules over the
@@ -26,43 +29,50 @@ total-content corner are inflated along its central compression map before takin
 the block piece. Thus modules supported on other contents never enter the construction.
 
 The same construction on graded modules, for the grading of the cyclotomic quotient, is
-`gradedRestriction`: the idempotent `e(β,ν)` has degree zero, so `e(β,ν)M` is a graded
-submodule, with degree-`p` piece `e(β,ν)Mₚ`. Forgetting the grading gives `restriction`, and
-graded restriction is exact. The graded functor `Eᵢ`, `gradedColorRestriction`, is graded
-restriction by one strand of colour `i` followed by the shift `⟨dᵢ(1 - ⟨hᵢ, Λ - β⟩)⟩`, where
-`⟨hᵢ, Λ - β⟩ = Λᵢ - ∑ⱼ aᵢⱼ βⱼ` (`TauCeti.SymmetrizableDatum.corootPairing`). This is the
-normalization of Kang–Kashiwara §6, chosen so that on Grothendieck groups the classes of `Eᵢ`
-and of cyclotomic induction `Fᵢ` satisfy the commutation relation of the quantum group.
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestriction)}`gradedRestriction`:
+the idempotent $`e(\beta,\nu)` has degree zero, so $`e(\beta,\nu)M` is a graded submodule, with
+degree-$`p` piece $`e(\beta,\nu)M_p`. Forgetting the grading gives
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.restriction)}`restriction`, and graded
+restriction is exact. The graded functor $`E_i`,
+{forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestriction)}`gradedColorRestriction`,
+is graded restriction by one strand of colour $`i` followed by the shift
+$`\langle d_i(1 - \langle h_i, \Lambda - \beta\rangle)\rangle`, where
+$`\langle h_i, \Lambda - \beta\rangle = \Lambda_i - \sum_j a_{ij} \beta_j`
+({name}`TauCeti.SymmetrizableDatum.corootPairing`). This is the normalization of Kang–Kashiwara §6,
+chosen so that on Grothendieck groups the classes of $`E_i` and of cyclotomic induction $`F_i`
+satisfy the commutation relation of the quantum group.
 
 ## Main definitions
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.restriction`: ungraded restriction to the initial
-  content block.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestriction`: graded restriction.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestriction`: the graded functor `Eᵢ`.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionShiftIso`: graded restriction
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.restriction`: ungraded restriction to the
+  initial content block.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestriction`: graded restriction.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestriction`: the graded functor
+  $`E_i`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionShiftIso`: graded restriction
   commutes with grading shifts.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentCastFunctor` and
-  `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentCastEquivalence`: transport of graded modules
-  between fixed-content quotients whose strand counts and contents agree propositionally.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionCompToModuleCatIso` and
-  `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionCompToModuleCatIso`:
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentCastFunctor` and
+  {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.contentCastEquivalence`: transport of graded
+  modules between fixed-content quotients whose strand counts and contents agree propositionally.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestrictionCompToModuleCatIso` and
+  {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestrictionCompToModuleCatIso`:
   forgetting the grading recovers ungraded restriction.
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedCornerFunctorCompRestrictScalarsIso`: graded
-  restriction is the graded corner functor at `e(β,ν)` followed by restriction of scalars along
-  the induction map, the graded form of `cornerFunctorCompRestrictScalarsIso`.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedCornerFunctorCompRestrictScalarsIso`:
+  graded restriction is the graded corner functor at $`e(\beta,\nu)` followed by restriction of
+  scalars along the induction map, the graded form of
+  {forward (full := TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.cornerFunctorCompRestrictScalarsIso)}`cornerFunctorCompRestrictScalarsIso`.
 
 ## Main results
 
-* `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestriction_map_exact` and
-  `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestriction_map_exact`: graded
-  restriction and `Eᵢ` are exact, over every commutative coefficient ring and for all parameters.
+* {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedRestriction_map_exact` and
+  {forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedColorRestriction_map_exact`: graded
+  restriction and $`E_i` are exact, over every commutative coefficient ring and for all parameters.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4.1, for cyclotomic induction and restriction, and §6,
-  for the shift of `Eᵢ`.
+  for the shift of $`E_i`.
 -/
 
 public section
@@ -80,8 +90,8 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   (β ν : I →₀ ℕ)
 
 /-- Restrict a fixed-content cyclotomic module to its initial content block, forgetting
-the action of the final block. In particular, `ν = Finsupp.single i 1` gives unshifted
-cyclotomic restriction by the colour `i`. -/
+the action of the final block. In particular, {forward_lean}`ν = Finsupp.single i 1` gives unshifted
+cyclotomic restriction by the colour $`i`. -/
 def restriction :
     ModuleCat.{v} (isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree + ν.degree) (Λ := Λ) (β + ν)).Corner ⥤
@@ -188,9 +198,9 @@ theorem restrictionInclusion_map
   exact IsIdempotentElem.coe_cornerFunctor_map_hom_apply
     (isIdempotentElem_concatIdempotent P Λ β.degree ν.degree β ν) _ x
 
-/-- Restriction is the block piece at `e(β,ν)` of the total-content corner, restricted along the
-initial-block map into that nested corner. This is the generic commutation of corners with
-restriction of scalars, `IsIdempotentElem.cornerFunctorRestrictScalarsIso`, at the
+/-- Restriction is the block piece at $`e(\beta,\nu)` of the total-content corner, restricted along
+the initial-block map into that nested corner. This is the generic commutation of corners with
+restriction of scalars, {name}`IsIdempotentElem.cornerFunctorRestrictScalarsIso`, at the
 total-content compression. -/
 noncomputable def cornerFunctorCompRestrictScalarsIso :
     (isIdempotentElem_contentConcatIdempotent P Λ β.degree ν.degree β ν).cornerFunctor.{v} ⋙
@@ -218,8 +228,9 @@ noncomputable def cornerFunctorCompRestrictScalarsIso :
     Functor.associator _ _ _
 
 variable {M} in
-/-- The comparison `cornerFunctorCompRestrictScalarsIso` keeps underlying vectors. Not `@[simp]`:
-the types in its left-hand side mention composite functors, which `simp` unfolds. -/
+/-- The comparison {name}`cornerFunctorCompRestrictScalarsIso` keeps underlying vectors. Not
+{attr}`@[simp]`: the types in its left-hand side mention composite functors, which {tactic}`simp`
+unfolds. -/
 theorem restrictionInclusion_cornerFunctorCompRestrictScalarsIso_hom_app_apply
     (x : ((isIdempotentElem_contentConcatIdempotent P Λ β.degree ν.degree β ν).cornerFunctor ⋙
       ModuleCat.restrictScalars
@@ -235,8 +246,8 @@ theorem restrictionInclusion_cornerFunctorCompRestrictScalarsIso_hom_app_apply
     (contentConcatIdempotent_def P Λ β.degree ν.degree β ν).symm M x
 
 variable {M} in
-/-- The inverse of `cornerFunctorCompRestrictScalarsIso` keeps underlying vectors. Not `@[simp]`,
-for the same reason. -/
+/-- The inverse of {name}`cornerFunctorCompRestrictScalarsIso` keeps underlying vectors. Not
+{attr}`@[simp]`, for the same reason. -/
 theorem coe_cornerFunctorCompRestrictScalarsIso_inv_app_apply
     (x : (restriction P Λ β ν).obj M) :
     ((cornerFunctorCompRestrictScalarsIso P Λ β ν).inv.app M x).val =
@@ -270,9 +281,9 @@ section Graded
 open GradedModuleCat
 open scoped Pointwise
 
-/-- The graded counterpart of `restriction`: restrict a graded fixed-content cyclotomic module to
-its initial content block, keeping the grading. Its degree-`p` piece is `e(β,ν)Mₚ`. The grading of
-the cyclotomic quotient is used for all parameters; it is a grading of the algebra when
+/-- The graded counterpart of {name}`restriction`: restrict a graded fixed-content cyclotomic module
+to its initial content block, keeping the grading. Its degree-$`p` piece is $`e(\beta,\nu)M_p`. The
+grading of the cyclotomic quotient is used for all parameters; it is a grading of the algebra when
 the parameters are homogeneous. -/
 def gradedRestriction :
     GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν)) ⥤
@@ -290,7 +301,7 @@ def gradedRestriction :
 
 variable (M : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν)))
 
-/-- The additive inclusion of the graded restriction of `M` into `M`. -/
+/-- The additive inclusion of the graded restriction of {lean}`M` into {lean}`M`. -/
 def gradedRestrictionInclusion : (gradedRestriction P Λ β ν).obj M →+ M where
   toFun x := x.val
   map_zero' := rfl
@@ -308,8 +319,8 @@ theorem gradedRestriction_ext {x y : (gradedRestriction P Λ β ν).obj M}
     x = y :=
   gradedRestrictionInclusion_injective P Λ β ν M h
 
-/-- The homogeneous elements of degree `p` of the graded restriction are the vectors of `e(β,ν)M`
-of degree `p` in `M`. -/
+/-- The homogeneous elements of degree {lean}`p` of the graded restriction are the vectors of
+$`e(\beta,\nu)M` of degree {lean}`p` in {lean}`M`. -/
 @[simp]
 theorem mem_gradedRestriction_obj_piece_iff {p : ℤ} (x : (gradedRestriction P Λ β ν).obj M) :
     x ∈ ((gradedRestriction P Λ β ν).obj M).grading.piece p ↔
@@ -389,7 +400,8 @@ theorem gradedRestrictionInclusion_map {N : GradedModuleCat.{v}
       f.hom (gradedRestrictionInclusion P Λ β ν M x) :=
   (rfl)
 
-/-- Forgetting the grading, the graded restriction of `M` is the ungraded restriction of `M`. -/
+/-- Forgetting the grading, the graded restriction of {lean}`M` is the ungraded restriction of
+{lean}`M`. -/
 def gradedRestrictionObjLinearEquiv :
     (gradedRestriction P Λ β ν).obj M ≃ₗ[(isIdempotentElem_mkAlgHom_contentIdempotent
       (P := P) (n := β.degree) (Λ := Λ) β).Corner]
@@ -424,10 +436,11 @@ theorem gradedRestrictionInclusion_gradedRestrictionObjLinearEquiv_symm
       restrictionInclusion P Λ β ν _ y :=
   (rfl)
 
-/-- The graded restriction of `M` is the fixed part `e(β,ν) • ⊤` of `M` inflated along the
-total-content compression, without changing underlying vectors. This lets constructions on
-idempotent images, such as `TauCeti.smulTopPiLinearEquiv`, be applied to graded restriction
-outside this module. -/
+/-- The graded restriction of {lean}`M` is the fixed part $`e(\beta,\nu) \cdot \top` of {lean}`M`
+inflated along the total-content compression, without changing underlying vectors. This lets
+constructions on idempotent images, such as
+{name (scope := "TauCeti.RingTheory.Idempotents.DirectPower")}`TauCeti.smulTopPiLinearEquiv`, be
+applied to graded restriction outside this module. -/
 def gradedRestrictionObjAddEquivSmulTop :
     (gradedRestriction P Λ β ν).obj M ≃+ ↥(concatIdempotent P Λ β.degree ν.degree β ν •
       (⊤ : Submodule k ((restrictScalars
@@ -469,7 +482,7 @@ def gradedRestrictionCompToModuleCatIso :
         (gradedRestrictionObjLinearEquiv P Λ β ν X x)).symm
 
 /-- The components of the comparison are the linear equivalences
-`gradedRestrictionObjLinearEquiv`. -/
+{name}`gradedRestrictionObjLinearEquiv`. -/
 @[simp]
 theorem gradedRestrictionCompToModuleCatIso_hom_app :
     (gradedRestrictionCompToModuleCatIso P Λ β ν).hom.app M =
@@ -483,7 +496,7 @@ theorem gradedRestrictionCompToModuleCatIso_inv_app :
       (gradedRestrictionObjLinearEquiv P Λ β ν M).toModuleIso.inv :=
   NatIso.ofComponents_inv_app _ _ M
 
-/-- The graded block piece at `e(β,ν)` of the total-content corner, restricted along the
+/-- The graded block piece at $`e(\beta,\nu)` of the total-content corner, restricted along the
 induction map, has the same vectors as graded restriction. -/
 private def gradedCornerRestrictionLinearEquiv :
     ((isIdempotentElem_contentConcatIdempotent P Λ β.degree ν.degree β ν).gradedCornerFunctor
@@ -551,9 +564,9 @@ private theorem coe_gradedCornerRestrictionLinearEquiv_symm_apply
       (fun _ _ ha ↦ compressAlgHom_mkAlgHom_contentIdempotent_mem_contentGradedPiece P Λ _ ha)
       (contentConcatIdempotent_def P Λ β.degree ν.degree β ν).symm M y
 
-/-- Graded restriction is the graded block piece at `e(β,ν)` of the total-content corner,
+/-- Graded restriction is the graded block piece at $`e(\beta,\nu)` of the total-content corner,
 restricted along the induction map into that nested corner. This is the graded form of
-`cornerFunctorCompRestrictScalarsIso`. -/
+{name}`cornerFunctorCompRestrictScalarsIso`. -/
 def gradedCornerFunctorCompRestrictScalarsIso :
     (isIdempotentElem_contentConcatIdempotent P Λ β.degree ν.degree β ν).gradedCornerFunctor.{v}
         (contentConcatIdempotent_mem_contentGradedPiece P Λ β ν) ⋙
@@ -577,8 +590,9 @@ def gradedCornerFunctorCompRestrictScalarsIso :
         (contentConcatIdempotent_mem_contentGradedPiece P Λ β ν) _ _))
 
 variable {M} in
-/-- The comparison `gradedCornerFunctorCompRestrictScalarsIso` keeps underlying vectors. Not
-`@[simp]`: the types in its left-hand side mention composite functors, which `simp` unfolds. -/
+/-- The comparison {name}`gradedCornerFunctorCompRestrictScalarsIso` keeps underlying vectors. Not
+{attr}`@[simp]`: the types in its left-hand side mention composite functors, which {tactic}`simp`
+unfolds. -/
 theorem gradedRestrictionInclusion_gradedCornerFunctorCompRestrictScalarsIso_hom_app_apply
     (x : ((isIdempotentElem_contentConcatIdempotent P Λ β.degree ν.degree β ν).gradedCornerFunctor
         (contentConcatIdempotent_mem_contentGradedPiece P Λ β ν) ⋙
@@ -591,8 +605,8 @@ theorem gradedRestrictionInclusion_gradedCornerFunctorCompRestrictScalarsIso_hom
   gradedRestrictionInclusion_gradedCornerRestrictionLinearEquiv P Λ β ν x
 
 variable {M} in
-/-- The inverse of `gradedCornerFunctorCompRestrictScalarsIso` keeps underlying vectors. Not
-`@[simp]`, for the same reason. -/
+/-- The inverse of {name}`gradedCornerFunctorCompRestrictScalarsIso` keeps underlying vectors. Not
+{attr}`@[simp]`, for the same reason. -/
 theorem coe_gradedCornerFunctorCompRestrictScalarsIso_inv_app_apply
     (x : (gradedRestriction P Λ β ν).obj M) :
     Subtype.val (((gradedCornerFunctorCompRestrictScalarsIso P Λ β ν).inv.app M).hom x) =
@@ -604,7 +618,7 @@ instance : (gradedRestriction.{v} P Λ β ν).Additive := by
   unfold gradedRestriction
   infer_instance
 
-/-- Graded restriction preserves finiteness over `k`. -/
+/-- Graded restriction preserves finiteness over {lean}`k`. -/
 instance [Module.Finite k M] :
     Module.Finite k ((gradedRestriction.{v} P Λ β ν).obj M) := by
   unfold gradedRestriction
@@ -631,8 +645,8 @@ section Shift
 
 variable (s : ℤ)
 
-/-- The comparison of the graded restrictions of `X⟨s⟩` and `X` through ungraded restriction does
-not change underlying vectors. -/
+/-- The comparison of the graded restrictions of $`X\langle s\rangle` and {lean}`X` through ungraded
+restriction does not change underlying vectors. -/
 private theorem gradedRestrictionInclusion_shiftLinearEquiv_apply
     (X : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν)))
     (x : (gradedRestriction P Λ β ν).obj (X.shiftObj s)) :
@@ -657,8 +671,9 @@ def gradedRestrictionShiftIso :
     apply gradedRestriction_ext
     simp [gradedRestrictionInclusion_shiftLinearEquiv_apply]
 
-/-- The components of `gradedRestrictionShiftIso` do not change underlying vectors. Not `@[simp]`:
-the types in its left-hand side mention composite functors, which `simp` unfolds. -/
+/-- The components of {name}`gradedRestrictionShiftIso` do not change underlying vectors. Not
+{attr}`@[simp]`: the types in its left-hand side mention composite functors, which {tactic}`simp`
+unfolds. -/
 theorem gradedRestrictionInclusion_gradedRestrictionShiftIso_hom_app
     (X : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν)))
     (x : (gradedRestriction P Λ β ν).obj (X.shiftObj s)) :
@@ -667,8 +682,8 @@ theorem gradedRestrictionInclusion_gradedRestrictionShiftIso_hom_app
   simp only [gradedRestrictionShiftIso, NatIso.ofComponents_hom_app, isoMk_hom_hom]
   exact gradedRestrictionInclusion_shiftLinearEquiv_apply P Λ β ν s X x
 
-/-- The inverse components of `gradedRestrictionShiftIso` do not change underlying vectors. Not
-`@[simp]`, for the same reason. -/
+/-- The inverse components of {name}`gradedRestrictionShiftIso` do not change underlying vectors.
+Not {attr}`@[simp]`, for the same reason. -/
 theorem gradedRestrictionInclusion_gradedRestrictionShiftIso_inv_app
     (X : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + ν.degree) (β + ν)))
     (y : (gradedRestriction P Λ β ν).obj X) :
@@ -684,14 +699,15 @@ theorem gradedRestrictionInclusion_gradedRestrictionShiftIso_inv_app
 
 end Shift
 
-/-! ### The graded functor `Eᵢ` -/
+/-! ### The graded functor $`E_i` -/
 
 variable (i : I)
 
-/-- **The graded cyclotomic functor `Eᵢ`**, from graded `R^Λ(β + αᵢ)`-modules to graded
-`R^Λ(β)`-modules: graded restriction `M ↦ e(β,i)M` followed by the shift
-`⟨dᵢ(1 - ⟨hᵢ, Λ - β⟩)⟩`. On classes it multiplies restriction by `qᵢ^(1 - ⟨hᵢ, Λ - β⟩)`; this is
-the normalization of Kang–Kashiwara §6. -/
+/-- *The graded cyclotomic functor $`E_i`*, from graded $`R^{\Lambda}(\beta + \alpha_i)`-modules to
+graded $`R^{\Lambda}(\beta)`-modules: graded restriction $`M \mapsto e(\beta,i)M` followed by the
+shift $`\langle d_i(1 - \langle h_i, \Lambda - \beta\rangle)\rangle`. On classes it multiplies
+restriction by $`q_i^{1 - \langle h_i, \Lambda - \beta\rangle}`; this is the normalization of
+Kang–Kashiwara §6. -/
 @[expose]
 def gradedColorRestriction :
     GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + (Finsupp.single i 1).degree)
@@ -699,13 +715,15 @@ def gradedColorRestriction :
   gradedRestriction P Λ β (Finsupp.single i 1) ⋙
     shiftFunctor (A.symmetrizer i * (1 - A.corootPairing Λ β i))
 
-/-- `Eᵢ` is graded restriction followed by the shift `⟨dᵢ(1 - ⟨hᵢ, Λ - β⟩)⟩`. -/
+/-- $`E_i` is graded restriction followed by the shift
+$`\langle d_i(1 - \langle h_i, \Lambda - \beta\rangle)\rangle`. -/
 theorem gradedColorRestriction_def :
     gradedColorRestriction.{v} P Λ β i = gradedRestriction P Λ β (Finsupp.single i 1) ⋙
       shiftFunctor (A.symmetrizer i * (1 - A.corootPairing Λ β i)) :=
   (rfl)
 
-/-- `Eᵢ M` is the graded restriction `e(β,i)M`, shifted by `dᵢ(1 - ⟨hᵢ, Λ - β⟩)`. -/
+/-- $`E_i M` is the graded restriction $`e(\beta,i)M`, shifted by
+$`d_i(1 - \langle h_i, \Lambda - \beta\rangle)`. -/
 theorem gradedColorRestriction_obj
     (M : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + (Finsupp.single i 1).degree)
       (β + Finsupp.single i 1))) :
@@ -714,8 +732,8 @@ theorem gradedColorRestriction_obj
         (A.symmetrizer i * (1 - A.corootPairing Λ β i)) :=
   (rfl)
 
-/-- Forgetting the grading, `Eᵢ` is the ungraded restriction by the colour `i`: the shift does
-not change underlying modules. -/
+/-- Forgetting the grading, $`E_i` is the ungraded restriction by the colour {lean}`i`: the shift
+does not change underlying modules. -/
 def gradedColorRestrictionCompToModuleCatIso :
     gradedColorRestriction P Λ β i ⋙ toModuleCat.{v} ≅
       toModuleCat.{v} ⋙ restriction P Λ β (Finsupp.single i 1) :=
@@ -723,7 +741,8 @@ def gradedColorRestrictionCompToModuleCatIso :
     Functor.isoWhiskerLeft _ (shiftFunctorCompToModuleCatIso _) ≪≫
       gradedRestrictionCompToModuleCatIso P Λ β (Finsupp.single i 1)
 
-/-- The degree-`p` piece of `Eᵢ M` is the idempotent piece of `M` in the shifted degree. -/
+/-- The degree-{lean}`p` piece of $`E_i M` is the idempotent piece of {lean}`M` in the shifted
+degree. -/
 @[simp]
 theorem mem_gradedColorRestriction_obj_piece_iff
     (M : GradedModuleCat.{v} (contentGradedPiece P Λ
@@ -735,7 +754,7 @@ theorem mem_gradedColorRestriction_obj_piece_iff
   exact (mem_shiftObj_piece_iff _ _ _ _).trans
     (mem_gradedRestriction_obj_piece_iff P Λ β (Finsupp.single i 1) M x)
 
-/-- The comparison for `Eᵢ` first forgets the shift, then compares graded and ungraded
+/-- The comparison for $`E_i` first forgets the shift, then compares graded and ungraded
 restriction. -/
 @[simp]
 theorem gradedColorRestrictionCompToModuleCatIso_hom_app
@@ -750,7 +769,7 @@ theorem gradedColorRestrictionCompToModuleCatIso_hom_app
   ext x
   rfl
 
-/-- The inverse comparison for `Eᵢ` compares the restrictions, then restores the shift. -/
+/-- The inverse comparison for $`E_i` compares the restrictions, then restores the shift. -/
 @[simp]
 theorem gradedColorRestrictionCompToModuleCatIso_inv_app
     (M : GradedModuleCat.{v} (contentGradedPiece P Λ
@@ -768,7 +787,7 @@ instance : (gradedColorRestriction.{v} P Λ β i).Additive := by
   unfold gradedColorRestriction
   infer_instance
 
-/-- `Eᵢ` preserves finiteness over `k`. -/
+/-- $`E_i` preserves finiteness over {lean}`k`. -/
 instance
     (M : GradedModuleCat.{v} (contentGradedPiece P Λ (n := β.degree + (Finsupp.single i 1).degree)
       (β + Finsupp.single i 1))) [Module.Finite k M] :
@@ -776,19 +795,19 @@ instance
   inferInstanceAs (Module.Finite k
     (((gradedRestriction P Λ β (Finsupp.single i 1)).obj M).shiftObj _))
 
-/-- `Eᵢ` preserves exact sequences over every commutative coefficient ring. -/
+/-- $`E_i` preserves exact sequences over every commutative coefficient ring. -/
 theorem gradedColorRestriction_map_exact {S : ShortComplex (GradedModuleCat.{v}
     (contentGradedPiece P Λ (n := β.degree + (Finsupp.single i 1).degree)
       (β + Finsupp.single i 1)))} (hS : S.Exact) :
     (S.map (gradedColorRestriction P Λ β i)).Exact :=
   map_exact_of_compToModuleCatIso (gradedColorRestrictionCompToModuleCatIso P Λ β i) hS
 
-/-- `Eᵢ` is left exact. -/
+/-- $`E_i` is left exact. -/
 instance : Limits.PreservesFiniteLimits (gradedColorRestriction.{v} P Λ β i) :=
   (preservesFiniteLimitsAndColimits_of_compToModuleCatIso
     (gradedColorRestrictionCompToModuleCatIso P Λ β i)).1
 
-/-- `Eᵢ` is right exact. -/
+/-- $`E_i` is right exact. -/
 instance : Limits.PreservesFiniteColimits (gradedColorRestriction.{v} P Λ β i) :=
   (preservesFiniteLimitsAndColimits_of_compToModuleCatIso
     (gradedColorRestrictionCompToModuleCatIso P Λ β i)).2
@@ -802,7 +821,7 @@ open GradedModuleCat
 variable {n m : ℕ} (h : n = m) {γ γ' : I →₀ ℕ} (hγ : γ = γ')
 
 /-- Transport of graded modules between fixed-content cyclotomic quotients with equal strand
-counts and equal contents: restriction of scalars along `contentCastAlgEquiv`. -/
+counts and equal contents: restriction of scalars along {name}`contentCastAlgEquiv`. -/
 def contentCastFunctor :
     GradedModuleCat.{v} (contentGradedPiece P Λ (n := n) γ) ⥤
       GradedModuleCat.{v} (contentGradedPiece P Λ (n := m) γ') :=
@@ -810,7 +829,7 @@ def contentCastFunctor :
     (map_mem_of_algEquiv fun _ x ↦
       contentCastAlgEquiv_mem_contentGradedPiece_iff P Λ h.symm hγ.symm x)
 
-/-- `contentCastFunctor` is restriction of scalars along `contentCastAlgEquiv`. -/
+/-- {name}`contentCastFunctor` is restriction of scalars along {name}`contentCastAlgEquiv`. -/
 theorem contentCastFunctor_def :
     contentCastFunctor.{v} P Λ h hγ =
       restrictScalars (contentCastAlgEquiv P Λ h.symm hγ.symm).toAlgHom
@@ -825,13 +844,13 @@ def contentCastEquivalence :
   restrictScalarsEquivalenceOfAlgEquiv (contentCastAlgEquiv P Λ h.symm hγ.symm)
     fun _ x ↦ contentCastAlgEquiv_mem_contentGradedPiece_iff P Λ h.symm hγ.symm x
 
-/-- The functor of `contentCastEquivalence` is `contentCastFunctor`. -/
+/-- The functor of {name}`contentCastEquivalence` is {name}`contentCastFunctor`. -/
 @[simp]
 theorem contentCastEquivalence_functor :
     (contentCastEquivalence.{v} P Λ h hγ).functor = contentCastFunctor P Λ h hγ :=
   restrictScalarsEquivalenceOfAlgEquiv_functor _ _
 
-/-- The inverse of `contentCastEquivalence` is the transport back. -/
+/-- The inverse of {name}`contentCastEquivalence` is the transport back. -/
 @[simp]
 theorem contentCastEquivalence_inverse :
     (contentCastEquivalence.{v} P Λ h hγ).inverse = contentCastFunctor P Λ h.symm hγ.symm := by
@@ -854,7 +873,8 @@ def contentCastObjAddEquiv : (contentCastFunctor P Λ h hγ).obj M ≃+ M :=
   -- Restriction of scalars does not change the underlying additive group.
   AddEquiv.refl _
 
-/-- In the transported module, `a` acts as its transport `contentCastAlgEquiv a`. -/
+/-- In the transported module, {lean}`a` acts as its transport
+$`\operatorname{contentCastAlgEquiv}(a)`. -/
 @[simp]
 theorem contentCastObjAddEquiv_smul
     (a : (isIdempotentElem_mkAlgHom_contentIdempotent (P := P) (n := m) (Λ := Λ) γ').Corner)
@@ -896,8 +916,8 @@ def contentCastFunctorReflIso :
       right_inv := (contentCastObjAddEquiv P Λ rfl rfl M).right_inv }
     fun _ _ ↦ Iff.rfl) fun _ ↦ rfl
 
-/-- The identity comparison keeps the underlying vectors through `contentCastObjAddEquiv`.
-Not `@[simp]`: simplification unfolds the identity functor in the component type. -/
+/-- The identity comparison keeps the underlying vectors through {name}`contentCastObjAddEquiv`.
+Not {attr}`@[simp]`: simplification unfolds the identity functor in the component type. -/
 theorem contentCastFunctorReflIso_hom_app
     (M : GradedModuleCat.{v} (contentGradedPiece P Λ (n := n) γ))
     (x : (contentCastFunctor P Λ rfl rfl).obj M) :
@@ -905,7 +925,7 @@ theorem contentCastFunctorReflIso_hom_app
       contentCastObjAddEquiv P Λ rfl rfl M x :=
   (rfl)
 
-/-- The inverse identity comparison also keeps the underlying vectors. Not `@[simp]`:
+/-- The inverse identity comparison also keeps the underlying vectors. Not {attr}`@[simp]`:
 simplification unfolds the identity functor in the component type. -/
 theorem contentCastObjAddEquiv_contentCastFunctorReflIso_inv_app
     (M : GradedModuleCat.{v} (contentGradedPiece P Λ (n := n) γ)) (x : M) :
@@ -958,15 +978,16 @@ theorem contentCastObjAddEquiv_contentCastFunctorCompIso_inv_app {l : ℕ} (h' :
       contentCastObjAddEquiv P Λ (h.trans h') (hγ.trans hγ') M x :=
   (rfl)
 
-/-- The transport commutes with grading shifts: `restrictScalarsShiftIso` for
-`contentCastFunctor`. -/
+/-- The transport commutes with grading shifts: {name}`restrictScalarsShiftIso` for
+{name}`contentCastFunctor`. -/
 def contentCastShiftIso (s : ℤ) :
     shiftFunctor s ⋙ contentCastFunctor.{v} P Λ h hγ ≅
       contentCastFunctor.{v} P Λ h hγ ⋙ shiftFunctor s :=
   restrictScalarsShiftIso _ _ s
 
-/-- The components of `contentCastShiftIso` do not change underlying vectors. Not `@[simp]`: the
-types in its left-hand side mention composite functors, which `simp` unfolds. -/
+/-- The components of {name}`contentCastShiftIso` do not change underlying vectors. Not
+{attr}`@[simp]`: the types in its left-hand side mention composite functors, which {tactic}`simp`
+unfolds. -/
 theorem contentCastObjAddEquiv_contentCastShiftIso_hom_app (s : ℤ)
     (x : (contentCastFunctor P Λ h hγ).obj (M.shiftObj s)) :
     contentCastObjAddEquiv P Λ h hγ M (((contentCastShiftIso P Λ h hγ s).hom.app M).hom x) =
@@ -977,8 +998,8 @@ theorem contentCastObjAddEquiv_contentCastShiftIso_hom_app (s : ℤ)
   -- `LinearMap.id_apply` nor a refl lemma rewrites here; `rfl` checks the definitional equality.
   rfl
 
-/-- The inverse components of `contentCastShiftIso` do not change underlying vectors. Not
-`@[simp]`, for the same reason. -/
+/-- The inverse components of {name}`contentCastShiftIso` do not change underlying vectors. Not
+{attr}`@[simp]`, for the same reason. -/
 theorem contentCastObjAddEquiv_contentCastShiftIso_inv_app (s : ℤ)
     (x : (contentCastFunctor P Λ h hγ).obj M) :
     contentCastObjAddEquiv P Λ h hγ (M.shiftObj s)

@@ -11,6 +11,8 @@ public import TauCeti.RepresentationTheory.Finsupp
 public import TauCeti.RepresentationTheory.Simple.Basic
 public import TauCeti.RingTheory.SimpleModule.Isotypic
 
+set_option doc.verso true
+
 /-!
 # The normal restriction of reconstructed Clifford representations
 
@@ -22,11 +24,11 @@ in modular characteristic. No averaging or scalar-Schur hypothesis is used.
 
 The coefficient ring is the full categorical endomorphism ring. Its opposite acts
 on the multiplicity module, as required by the inverse-factor crossed system.
-The direct-sum coordinates are those of `Module.Basis.balancedTensorProductEquiv`.
+The direct-sum coordinates are those of {name}`Module.Basis.balancedTensorProductEquiv`.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public noncomputable section
@@ -91,7 +93,7 @@ theorem cliffordReconstructionRestrictEquiv_symm_single {ι : Type*}
   b.balancedTensorProductEquiv_symm_single i x
 
 /-- The group-algebra module of the normal restriction is a direct sum of copies of
-`A`, with one copy for each right-commutant basis vector. -/
+{lean}`A`, with one copy for each right-commutant basis vector. -/
 def cliffordReconstructionRestrictModuleEquiv {ι : Type*}
     (b : Module.Basis ι (End A)ᵐᵒᵖ M) :
     Representation.asModule recRep ≃ₗ[k[N]] (ι →₀ Representation.asModule A.ρ) := by

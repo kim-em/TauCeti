@@ -7,55 +7,61 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Stability.CoefficientSystem
 import TauCeti.LinearAlgebra.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a coefficient system
 
-Van der Kallen's stability theorem with twisted coefficients holds for strongly central
-coefficient systems of finite degree, with a stability range that grows with the degree. The
-degree is defined by induction through the map `τ : ρ ⟶ Σρ` of a central system into its shift
-(`TauCeti.GLCoefficientSystem.toShift`). The shift *splits* when `τ` is a split monomorphism of
-coefficient systems, that is, when `Σρ = τ(ρ) ⊕ ρ'` for a subsystem `ρ'`, which is then
-isomorphic to the cokernel `coker τ`. Then:
+Van der Kallen's stability theorem with twisted coefficients holds for strongly central coefficient
+systems of finite degree, with a stability range that grows with the degree. The degree is defined
+by induction through the map $`\tau : \rho \to \Sigma\rho` of a central system into its shift
+({name}`TauCeti.GLCoefficientSystem.toShift`). The shift _splits_ when $`\tau` is a split
+monomorphism of coefficient systems, that is, when $`\Sigma\rho = \tau(\rho) \oplus \rho'` for a
+subsystem $`\rho'`, which is then isomorphic to the cokernel $`\operatorname{coker}(\tau)`. Then:
 
-* `ρ` has degree at most `0` when it is central, its shift splits and `coker τ` is zero, so that
-  `τ` is an isomorphism (`TauCeti.GLCoefficientSystem.hasDegreeLE_zero_iff_isIso`);
-* `ρ` has degree at most `k + 1` when it is central, its shift splits, and `coker τ` is strongly
-  central of degree at most `k`.
+* $`\rho` has degree at most $`0` when it is central, its shift splits and
+  $`\operatorname{coker}(\tau)` is zero, so that $`\tau` is an isomorphism
+  ({forward}`TauCeti.GLCoefficientSystem.hasDegreeLE_zero_iff_isIso`);
+* $`\rho` has degree at most $`k + 1` when it is central, its shift splits, and
+  $`\operatorname{coker}(\tau)` is strongly central of degree at most $`k`.
 
-This is `TauCeti.GLCoefficientSystem.HasDegreeLE`. A zero system has every degree, and a system of
-degree at most `k` has degree at most `l` for every `l ≥ k`
-(`TauCeti.GLCoefficientSystem.HasDegreeLE.mono`). For a strongly central system the cokernel of
-`τ` is automatically strongly central (`TauCeti.GLCoefficientSystem.IsStronglyCentral.coker`), so
-only the splitting and the degree of `coker τ` remain to be checked
-(`TauCeti.GLCoefficientSystem.IsStronglyCentral.hasDegreeLE_succ_iff`).
+This is {forward}`TauCeti.GLCoefficientSystem.HasDegreeLE`. A zero system has every degree, and a
+system of degree at most $`k` has degree at most $`l` for every $`l \ge k`
+({forward}`TauCeti.GLCoefficientSystem.HasDegreeLE.mono`). For a strongly central system the
+cokernel of $`\tau` is automatically strongly central
+({name}`TauCeti.GLCoefficientSystem.IsStronglyCentral.coker`), so only the splitting and the degree
+of $`\operatorname{coker}(\tau)` remain to be checked
+({forward}`TauCeti.GLCoefficientSystem.IsStronglyCentral.hasDegreeLE_succ_iff`).
 
-The two basic examples: a constant system has degree `0`, its `τ` being the identity; the standard
-system of column vectors `Rⁿ` has degree `1`. For the latter, `(Σρ)_n = Rⁿ⁺¹` with `GL_n(R)`
-acting on the last `n` coordinates, `τ_n v = (0; v)` has the retraction `w ↦ (w₁, …, w_n)`
-forgetting the first coordinate, and the cokernel of `τ` is the first coordinate, a constant
-system in all but name.
+The two basic examples: a constant system has degree $`0`, its $`\tau` being the identity; the
+standard system of column vectors $`R^n` has degree $`1`. For the latter,
+$`(\Sigma\rho)_n = R^{n+1}` with $`\operatorname{GL}_n(R)` acting on the last $`n` coordinates,
+$`\tau_n v = (0; v)` has the retraction $`w \mapsto (w_1, \ldots, w_n)` forgetting the first
+coordinate, and the cokernel of $`\tau` is the first coordinate, a constant system in all but name.
 
 ## Main definitions
 
-* `TauCeti.GLCoefficientSystem.HasDegreeLE`: a coefficient system has degree at most `k`.
+* {forward}`TauCeti.GLCoefficientSystem.HasDegreeLE`: a coefficient system has degree at most $`k`.
 
 ## Main results
 
-* `TauCeti.GLCoefficientSystem.hasDegreeLE_zero_iff_isIso`: a system has degree at most `0`
-  exactly when it is central and `τ` is an isomorphism.
-* `TauCeti.GLCoefficientSystem.HasDegreeLE.mono`: the degree bound can be raised.
-* `TauCeti.GLCoefficientSystem.hasDegreeLE_of_subsingleton`: a zero system has every degree.
-* `TauCeti.GLCoefficientSystem.hasDegreeLE_zero_const`: constant systems have degree `0`.
-* `TauCeti.GLCoefficientSystem.hasDegreeLE_one_standard`,
-  `TauCeti.GLCoefficientSystem.not_hasDegreeLE_zero_standard`: the standard system has degree
-  exactly `1` over a nontrivial ring.
+* {forward}`TauCeti.GLCoefficientSystem.hasDegreeLE_zero_iff_isIso`: a system has degree at most
+  $`0` exactly when it is central and $`\tau` is an isomorphism.
+* {forward}`TauCeti.GLCoefficientSystem.HasDegreeLE.mono`: the degree bound can be raised.
+* {forward}`TauCeti.GLCoefficientSystem.hasDegreeLE_of_subsingleton`: a zero system has every
+  degree.
+* {forward}`TauCeti.GLCoefficientSystem.hasDegreeLE_zero_const`: constant systems have degree $`0`.
+* {forward}`TauCeti.GLCoefficientSystem.hasDegreeLE_one_standard`,
+  {forward}`TauCeti.GLCoefficientSystem.not_hasDegreeLE_zero_standard`: the standard system has
+  degree exactly $`1` over a nontrivial ring.
 
 ## References
 
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   5.5.
-* W. G. Dwyer, *Twisted homological stability for general linear groups*, Ann. of Math. (2) 111
+* W. G. Dwyer, _Twisted homological stability for general linear groups_, Ann. of Math. (2) 111
   (1980), 239–251.
 -/
 
@@ -73,9 +79,11 @@ universe u w
 
 variable {R : Type u} [Ring R]
 
-/-- A coefficient system **has degree at most `k`**, after van der Kallen: it is central, the map
-`τ : ρ ⟶ Σρ` into its shift is a split monomorphism of coefficient systems, and the cokernel of
-`τ` is zero when `k = 0`, and is strongly central of degree at most `k - 1` when `k ≥ 1`. -/
+/-- A coefficient system *has degree at most $`k`*, after van der Kallen: it is central, the map
+$`\tau : \rho \to \Sigma\rho` into its shift is a split monomorphism of coefficient systems, and the
+cokernel of $`\tau` is zero when $`k = 0`, and is strongly central of degree at most $`k - 1` when
+$`k \ge 1`.
+-/
 def HasDegreeLE : GLCoefficientSystem.{u, w} R → ℕ → Prop
   | ρ, 0 => ∃ hρ : ρ.IsCentral, IsSplitMono (ρ.toShift hρ) ∧
       ∀ n, Subsingleton ((coker (ρ.toShift hρ)).obj n)
@@ -84,14 +92,14 @@ def HasDegreeLE : GLCoefficientSystem.{u, w} R → ℕ → Prop
 
 variable {ρ : GLCoefficientSystem.{u, w} R} {k : ℕ}
 
-/-- A system has degree at most `0` when it is central, its shift splits and `coker τ` is
-zero. -/
+/-- A system has degree at most $`0` when it is central, its shift splits and
+$`\operatorname{coker}(\tau)` is zero. -/
 theorem hasDegreeLE_zero_iff : ρ.HasDegreeLE 0 ↔ ∃ hρ : ρ.IsCentral,
     IsSplitMono (ρ.toShift hρ) ∧ ∀ n, Subsingleton ((coker (ρ.toShift hρ)).obj n) :=
   Iff.rfl
 
-/-- A system has degree at most `k + 1` when it is central, its shift splits and `coker τ` is
-strongly central of degree at most `k`. -/
+/-- A system has degree at most $`k + 1` when it is central, its shift splits and
+$`\operatorname{coker}(\tau)` is strongly central of degree at most {lean}`k`. -/
 theorem hasDegreeLE_succ_iff : ρ.HasDegreeLE (k + 1) ↔ ∃ hρ : ρ.IsCentral,
     IsSplitMono (ρ.toShift hρ) ∧ (coker (ρ.toShift hρ)).IsStronglyCentral ∧
       (coker (ρ.toShift hρ)).HasDegreeLE k :=
@@ -103,21 +111,21 @@ theorem HasDegreeLE.isCentral (h : ρ.HasDegreeLE k) : ρ.IsCentral := by
   | zero => exact h.1
   | succ k => exact h.1
 
-/-- For a system of finite degree, `τ : ρ ⟶ Σρ` is a split monomorphism. -/
+/-- For a system of finite degree, $`\tau : \rho \to \Sigma\rho` is a split monomorphism. -/
 theorem HasDegreeLE.isSplitMono_toShift (h : ρ.HasDegreeLE k) :
     IsSplitMono (ρ.toShift h.isCentral) := by
   cases k with
   | zero => exact h.2.1
   | succ k => exact h.2.1
 
-/-- For a system of finite degree, the maps `τ_n : ρ_n → (Σρ)_n` are injective. -/
+/-- For a system of finite degree, the maps $`\tau_n : \rho_n \to (\Sigma\rho)_n` are injective. -/
 theorem HasDegreeLE.toShiftApp_injective (h : ρ.HasDegreeLE k) (n : ℕ) :
     Function.Injective (ρ.toShiftApp n).hom :=
   have := h.isSplitMono_toShift
   toShift_app ρ h.isCentral n ▸ app_hom_injective_of_isSplitMono (ρ.toShift h.isCentral) n
 
-/-- A system has degree at most `0` exactly when it is central and `τ : ρ ⟶ Σρ` is an
-isomorphism. -/
+/-- A system has degree at most $`0` exactly when it is central and $`\tau : \rho \to \Sigma\rho` is
+an isomorphism. -/
 theorem hasDegreeLE_zero_iff_isIso :
     ρ.HasDegreeLE 0 ↔ ∃ hρ : ρ.IsCentral, IsIso (ρ.toShift hρ) := by
   refine ⟨fun ⟨hρ, hs, hz⟩ ↦ ⟨hρ, (isIso_iff_bijective _).2 fun n ↦
@@ -125,7 +133,7 @@ theorem hasDegreeLE_zero_iff_isIso :
     fun ⟨hρ, hi⟩ ↦ ⟨hρ, inferInstance, fun n ↦
       (subsingleton_coker_obj_iff _).2 ((isIso_iff_bijective _).1 hi n).2⟩⟩
 
-/-- A system whose terms are all zero has degree at most `0`. -/
+/-- A system whose terms are all zero has degree at most $`0`. -/
 theorem hasDegreeLE_zero_of_subsingleton (h : ∀ n, Subsingleton (ρ.obj n)) :
     ρ.HasDegreeLE 0 := by
   have hρ := (isStronglyCentral_of_subsingleton h).toIsCentral
@@ -133,7 +141,7 @@ theorem hasDegreeLE_zero_of_subsingleton (h : ∀ n, Subsingleton (ρ.obj n)) :
   have : Subsingleton (ρ.shift.obj n) := h (n + 1)
   exact Function.bijective_of_subsingleton' _
 
-/-- A system of degree at most `k` has degree at most `k + 1`. -/
+/-- A system of degree at most {lean}`k` has degree at most $`k + 1`. -/
 theorem HasDegreeLE.succ (h : ρ.HasDegreeLE k) : ρ.HasDegreeLE (k + 1) := by
   induction k generalizing ρ with
   | zero =>
@@ -143,7 +151,7 @@ theorem HasDegreeLE.succ (h : ρ.HasDegreeLE k) : ρ.HasDegreeLE (k + 1) := by
     obtain ⟨hρ, hs, hc, hk⟩ := h
     exact ⟨hρ, hs, hc, ih hk⟩
 
-/-- A system of degree at most `k` has degree at most `l` for every `l ≥ k`. -/
+/-- A system of degree at most {lean}`k` has degree at most {lean}`l` for every $`l \ge k`. -/
 theorem HasDegreeLE.mono (h : ρ.HasDegreeLE k) {l : ℕ} (hkl : k ≤ l) : ρ.HasDegreeLE l :=
   Nat.le_induction h (fun _ _ ↦ HasDegreeLE.succ) l hkl
 
@@ -152,8 +160,9 @@ theorem hasDegreeLE_of_subsingleton (h : ∀ n, Subsingleton (ρ.obj n)) (k : �
     ρ.HasDegreeLE k :=
   (hasDegreeLE_zero_of_subsingleton h).mono k.zero_le
 
-/-- For a strongly central system, the cokernel of `τ` is strongly central, so the degree is at
-most `k + 1` exactly when the shift splits and the cokernel of `τ` has degree at most `k`. -/
+/-- For a strongly central system, the cokernel of $`\tau` is strongly central, so the degree is at
+most $`k + 1` exactly when the shift splits and the cokernel of $`\tau` has degree at most
+{lean}`k`. -/
 theorem IsStronglyCentral.hasDegreeLE_succ_iff (hρ : ρ.IsStronglyCentral) :
     ρ.HasDegreeLE (k + 1) ↔ IsSplitMono (ρ.toShift hρ.toIsCentral) ∧
       (GLCoefficientSystem.coker (ρ.toShift hρ.toIsCentral)).HasDegreeLE k :=
@@ -161,7 +170,7 @@ theorem IsStronglyCentral.hasDegreeLE_succ_iff (hρ : ρ.IsStronglyCentral) :
 
 /-! ### Constant systems -/
 
-/-- A constant system has degree at most `0`: its map `τ` is the identity. -/
+/-- A constant system has degree at most $`0`: its map $`\tau` is the identity. -/
 theorem hasDegreeLE_zero_const (A : Type w) [AddCommGroup A] :
     (const R A).HasDegreeLE 0 :=
   hasDegreeLE_zero_iff_isIso.2 ⟨(isStronglyCentral_const (R := R) A).toIsCentral,
@@ -181,8 +190,8 @@ variable (R : Type u) [CommRing R]
 
 namespace GLCoefficientSystem
 
-/-- The component `(Σρ)_n = Rⁿ⁺¹ → Rⁿ`, `w ↦ (w₁, …, w_n)`, of the retraction of the map `τ` of
-the standard system. -/
+/-- The component $`(\Sigma\rho)_n = R^{n+1} \to R^n`, $`w \mapsto (w_1, \ldots, w_n)`, of the
+retraction of the map $`\tau` of the standard system. -/
 private def standardShiftTailApp (n : ℕ) : (standard R).shift.obj n ⟶ (standard R).obj n :=
   Rep.ofHom ((LinearMap.funLeft ℤ R Fin.succ).intertwiningMap_of_isIntertwiningMap _ _
     fun g w ↦ by
@@ -195,9 +204,9 @@ private def standardShiftTailApp (n : ℕ) : (standard R).shift.obj n ⟶ (stand
 private theorem standardShiftTailApp_hom_apply {n : ℕ} (w : (standard R).shift.obj n) :
     (standardShiftTailApp R n).hom w = Fin.tail w := (rfl)
 
-/-- The retraction `Σρ ⟶ ρ`, `w ↦ (w₁, …, w_n)`, of the map `τ` of the standard system. The
-structure maps of the standard system and of its shift both append a zero last coordinate, which
-commutes with `Fin.tail`. -/
+/-- The retraction $`\Sigma\rho \to \rho`, $`w \mapsto (w_1, \ldots, w_n)`, of the map $`\tau` of
+the standard system. The structure maps of the standard system and of its shift both append a zero
+last coordinate, which commutes with {name}`Fin.tail`. -/
 private def standardShiftTail : (standard R).shift ⟶ standard R where
   app := standardShiftTailApp R
   comm n w := by
@@ -205,12 +214,12 @@ private def standardShiftTail : (standard R).shift ⟶ standard R where
       standard_map_apply, standard_map_apply]
     exact (Function.ExtendByZero.tail_linearMap_castSucc ℤ w).symm
 
-/-- The components of the retraction `standardShiftTail` are `standardShiftTailApp`. -/
+/-- The components of the retraction {name}`standardShiftTail` are {name}`standardShiftTailApp`. -/
 @[simp]
 private theorem standardShiftTail_app (n : ℕ) :
     (standardShiftTail R).app n = standardShiftTailApp R n := rfl
 
-/-- The map `τ` of the standard system is a split monomorphism, with retraction forgetting the
+/-- The map $`\tau` of the standard system is a split monomorphism, with retraction forgetting the
 first coordinate. -/
 theorem isSplitMono_toShift_standard :
     IsSplitMono ((standard R).toShift (isStronglyCentral_standard R).toIsCentral) :=
@@ -223,8 +232,9 @@ theorem isSplitMono_toShift_standard :
     rw [Rep.comp_apply, Rep.id_apply, standardShiftTailApp_hom_apply,
       standard_toShiftApp_hom_apply, Fin.tail_cons]⟩
 
-/-- A vector of `(Σρ)_n = Rⁿ⁺¹` vanishes in the cokernel of `τ` for the standard system exactly
-when its first coordinate vanishes, that is, when it has the form `τ_n v = (0; v)`. -/
+/-- A vector of $`(\Sigma\rho)_n = R^{n+1}` vanishes in the cokernel of $`\tau` for the standard
+system exactly when its first coordinate vanishes, that is, when it has the form
+$`\tau_n v = (0; v)`. -/
 private theorem toCoker_toShift_standard_app_hom_eq_zero_iff {n : ℕ}
     (y : (standard R).shift.obj n) :
     ((toCoker ((standard R).toShift (isStronglyCentral_standard R).toIsCentral)).app n).hom y =
@@ -238,8 +248,8 @@ private theorem toCoker_toShift_standard_app_hom_eq_zero_iff {n : ℕ}
     rw [standard_toShiftApp_hom_apply]
     exact (congrArg (Fin.cons · (Fin.tail y)) h.symm).trans (Fin.cons_self_tail y)
 
-/-- On the cokernel of `τ` for the standard system, `τ` sends the class of `w` to the class of
-`c_(n+1) • F_n w`. -/
+/-- On the cokernel of $`\tau` for the standard system, $`\tau` sends the class of {lean}`w` to the
+class of $`c_{n+1} \cdot F_n w`. -/
 private theorem toShiftApp_coker_toShift_standard_toCoker {n : ℕ}
     (w : (standard R).shift.obj n) :
     ((coker ((standard R).toShift (isStronglyCentral_standard R).toIsCentral)).toShiftApp
@@ -251,8 +261,9 @@ private theorem toShiftApp_coker_toShift_standard_toCoker {n : ℕ}
   rw [toShiftApp_hom_apply, toCoker_app_hom_apply, coker_map_mk, coker_obj_ρ_mk,
     toCoker_app_hom_apply]
 
-/-- The vector `c_(n+1) • F_n w` of `(Σρ)_(n+1)` for the standard system has the first coordinate
-of `w`: `F_n` appends a last coordinate and `c_(n+1)` acts through `diag(1, c_(n+1))`. -/
+/-- The vector $`c_{n+1} \cdot F_n w` of $`(\Sigma\rho)_{n+1}` for the standard system has the first
+coordinate of {lean}`w`: $`F_n` appends a last coordinate and $`c_{n+1}` acts through
+$`\operatorname{diag}(1, c_{n+1})`. -/
 private theorem shift_obj_ρ_finRotate_shift_map_standard_zero {n : ℕ}
     (w : (standard R).shift.obj n) :
     (((standard R).shift.obj (n + 1)).ρ (permutationGL (finRotate (n + 1)))
@@ -261,8 +272,8 @@ private theorem shift_obj_ρ_finRotate_shift_map_standard_zero {n : ℕ}
   simpa [coe_extendGL_succEmb_mulVec] using
     Function.ExtendByZero.linearMap_apply_of_injective ℤ (Fin.castSucc_injective _) w 0
 
-/-- The standard system `Rⁿ` has degree at most `1`: the map `τ_n v = (0; v)` splits off the
-first coordinate, and on its cokernel, the first coordinate, `τ` is bijective. -/
+/-- The standard system $`R^n` has degree at most $`1`: the map $`\tau_n v = (0; v)` splits off the
+first coordinate, and on its cokernel, the first coordinate, $`\tau` is bijective. -/
 theorem hasDegreeLE_one_standard : (standard R).HasDegreeLE 1 := by
   have hs := isStronglyCentral_standard R
   refine hs.hasDegreeLE_succ_iff.2 ⟨isSplitMono_toShift_standard R, ?_⟩
@@ -283,8 +294,8 @@ theorem hasDegreeLE_one_standard : (standard R).HasDegreeLE 1 := by
       (toCoker_toShift_standard_app_hom_eq_zero_iff R _).2
         (sub_eq_zero.2 ((shift_obj_ρ_finRotate_shift_map_standard_zero R w).trans hw))
 
-/-- Over a nontrivial ring the standard system does not have degree `0`: the first basis vector
-of `Rⁿ⁺¹` is not of the form `τ_n v = (0; v)`. -/
+/-- Over a nontrivial ring the standard system does not have degree $`0`: the first basis vector
+of $`R^{n+1}` is not of the form $`\tau_n v = (0; v)`. -/
 theorem not_hasDegreeLE_zero_standard [Nontrivial R] : ¬(standard R).HasDegreeLE 0 := by
   intro h
   obtain ⟨hρ, hi⟩ := hasDegreeLE_zero_iff_isIso.1 h

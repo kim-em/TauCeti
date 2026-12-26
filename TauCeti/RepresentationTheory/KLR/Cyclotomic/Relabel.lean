@@ -7,16 +7,20 @@ module
 
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Restrict
 public import TauCeti.RepresentationTheory.KLR.Relabel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling the colours of a cyclotomic quiver Hecke algebra
 
-Let `σ : I ≃ J` be a bijection of colour sets, and let `P` and `P'` be parameter families on
-`I` and `J` with `P'.Q (σ i) (σ j) = P.Q i j` for all colours. A weight `Λ'` on `J` with
-`Λ' ∘ σ = Λ` gives the isomorphism `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.relabelEquiv` of
-cyclotomic quotients `R^Λ(P) ≃ₐ[k] R^Λ'(P')`. It is induced by the relabelling isomorphism
-`TauCeti.KLR.QuiverHeckeAlgebra.relabelEquiv` of the quiver Hecke algebras, which sends
-`e(i)` to `e(σ ∘ i)` and fixes every dot and crossing.
+Let $`\sigma : I \simeq J` be a bijection of colour sets, and let $`P` and $`P'` be parameter
+families on $`I` and $`J` with $`Q_{P'}(\sigma(i), \sigma(j)) = Q_P(i, j)` for all colours. A weight
+$`\Lambda'` on $`J` with $`\Lambda' \circ \sigma = \Lambda` gives the isomorphism
+{forward}`TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.relabelEquiv` of cyclotomic quotients
+$`R^{\Lambda}(P) \simeq_{k\text{-alg}} R^{\Lambda'}(P')`. It is induced by the relabelling
+isomorphism {name}`TauCeti.KLR.QuiverHeckeAlgebra.relabelEquiv` of the quiver Hecke algebras, which
+sends $`e(i)` to $`e(\sigma \circ i)` and fixes every dot and crossing.
 
 ## References
 
@@ -42,8 +46,9 @@ variable [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
 
 variable {n : ℕ} {Λ : I → ℕ} {Λ' : J → ℕ}
 
-/-- The isomorphism of cyclotomic quiver Hecke algebras relabelling colours along `σ`, for
-weights with `Λ' ∘ σ = Λ`. It is induced by `QuiverHeckeAlgebra.relabelEquiv`. -/
+/-- The isomorphism of cyclotomic quiver Hecke algebras relabelling colours along {lean}`σ`, for
+weights with $`\Lambda' \circ \sigma = \Lambda`. It is induced by
+{name}`QuiverHeckeAlgebra.relabelEquiv`. -/
 def relabelEquiv (σ : I ≃ J) (hQ : ∀ i j, P'.Q (σ i) (σ j) = P.Q i j)
     (hΛ : ∀ i, Λ' (σ i) = Λ i) :
     CyclotomicQuiverHeckeAlgebra P n Λ ≃ₐ[k] CyclotomicQuiverHeckeAlgebra P' n Λ' :=

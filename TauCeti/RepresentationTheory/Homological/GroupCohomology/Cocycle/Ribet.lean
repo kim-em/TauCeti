@@ -29,7 +29,8 @@ an $`O`-module. A _scalar relation_ of $`z` is a finitely supported $`\theta : G
 $`\sum_g \theta_g \cdot z(g) = 0`. For a set $`T \subseteq G`, the *Ribet cocycles*
 {forward}`TauCeti.ribetCocycles` of $`z`, $`\rho` and $`T` are the $`\rho`-cocycles
 $`c : G \to V`, $`c(g h) = c(g) + \rho(g) \cdot c(h)`, that vanish on $`T` and obey every scalar
-relation of $`z`: whenever $`\sum_g \theta_g \cdot z(g) = 0`, also $`\sum_g \theta_g \cdot c(g) = 0`.
+relation of $`z`: whenever $`\sum_g \theta_g \cdot z(g) = 0`, also
+$`\sum_g \theta_g \cdot c(g) = 0`.
 
 The case of interest is a finite family of representations $`u_x : G \to M_n(O)` and
 $`z(g) = (u_x(g) - 1)_x` in $`\prod_x M_n(O)`: the Ribet cocycles are then the cocycles that obey

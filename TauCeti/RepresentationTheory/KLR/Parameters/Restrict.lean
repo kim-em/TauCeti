@@ -11,6 +11,8 @@ public import TauCeti.RepresentationTheory.KLR.BraidPolynomial
 import all TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable
 import all TauCeti.RepresentationTheory.KLR.Parameters.Basic
 
+set_option doc.verso true
+
 /-!
 # Restriction of quiver Hecke parameters
 
@@ -26,7 +28,7 @@ are retained exactly, including for disconnected colours and over rings with zer
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
 -/
 
 public section

@@ -9,27 +9,31 @@ public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Multipli
 public import TauCeti.Algebra.CrossedProduct.Noncommutative.Module
 public import TauCeti.CategoryTheory.Linear.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Crossed-product modules on Clifford multiplicity spaces
 
-A normalized section of the canonical Clifford extension makes `Hom_N(A, W)` a module
-for the crossed product with coefficients `(End A)ᵐᵒᵖ` and factors `op (a(q,r)⁻¹)`.
-The coefficient `op d` acts by precomposition with `d`, and the basis element `[q]`
-acts by the section's Clifford operator. Postcomposition with an inertia intertwiner
-is linear over this algebra, giving an additive, ground-field-linear functor from
+A normalized section of the canonical Clifford extension makes $`\operatorname{Hom}_N(A, W)` a
+module for the crossed product with coefficients $`(\operatorname{End} A)^{mop}` and factors
+$`op (a(q,r)^{-1})`. The coefficient $`\operatorname{op} d` acts by precomposition with $`d`, and
+the basis element $`[q]` acts by the section's Clifford operator. Postcomposition with an inertia
+intertwiner is linear over this algebra, giving an additive, ground-field-linear functor from
 inertia representations to modules.
 
 This constructs the multiplicity side of the isotypic correspondence over nonsplitting
-fields. It does not require simplicity of `A`, semisimplicity, or finiteness of the
+fields. It does not require simplicity of $`A`, semisimplicity, or finiteness of the
 inertia quotient; the crossed product uses finite support even for an infinite quotient.
 
-The construction connects `FDRep.cliffordMultiplicityRepresentation` and its semilinearity
-and inverse-factor laws to `CrossedSystem.opInvSemilinearAction` and
-`CrossedSystem.SemilinearAction.linearMap`.
+The construction connects {name}`FDRep.cliffordMultiplicityRepresentation` and its semilinearity and
+inverse-factor laws to
+{name (full := TauCeti.CrossedSystem.opInvSemilinearAction)}`CrossedSystem.opInvSemilinearAction`
+and
+{name (full := TauCeti.CrossedSystem.SemilinearAction.linearMap)}`CrossedSystem.SemilinearAction.linearMap`.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -57,7 +61,7 @@ noncomputable def cliffordMultiplicitySemilinearAction (W : FDRep k (inertia A))
         cliffordMultiplicityRepresentation_smul A W (s q) d f)
     (cliffordMultiplicityRepresentation_section_mul A W s hs)
 
-/-- The semilinear operator at `q` is the Clifford operator of the chosen section. -/
+/-- The semilinear operator at {lean}`q` is the Clifford operator of the chosen section. -/
 @[simp]
 theorem cliffordMultiplicitySemilinearAction_operator (W : FDRep k (inertia A))
     (q : Quotient A) :

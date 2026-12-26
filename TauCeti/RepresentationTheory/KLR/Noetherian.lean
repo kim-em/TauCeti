@@ -11,40 +11,45 @@ public import TauCeti.RepresentationTheory.KLR.Spanning
 public import TauCeti.RingTheory.Idempotents.Corner.Opposite
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.ArtinBasis
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quiver Hecke algebras are finite over their central symmetric polynomials
 
-The symmetric polynomials in the dots are central in the finite-colour quiver Hecke algebra
-`Rₙ`, which is therefore an algebra over `Λₙ = k[y₁, …, yₙ]^(Sₙ)`. This file shows that `Rₙ` is a
-finite `Λₙ`-module, and hence a finite module over the invariant polynomial families (the product
-of the rings `Z(ν)` over all contents `ν`), which act centrally on `Rₙ`.
+The symmetric polynomials in the dots are central in the finite-colour quiver Hecke algebra $`R_n`,
+which is therefore an algebra over $`\Lambda_n = k[y_1, \ldots, y_n]^{S_n}`. This file shows that
+$`R_n` is a finite $`\Lambda_n`-module, and hence a finite module over the invariant polynomial
+families (the product of the rings $`Z(\nu)` over all contents $`\nu`), which act centrally on
+$`R_n`.
 
-When `k` is Noetherian, so is `Λₙ`, being a polynomial ring in the elementary symmetric
-polynomials. Since `Λₙ` is central, left and right ideals of `Rₙ` are `Λₙ`-submodules, so `Rₙ`
-is left and right Noetherian, and so is each fixed-content algebra `R(ν) = e(ν) Rₙ e(ν)`, a
-quotient of `Rₙ` by a central idempotent.
+When $`k` is Noetherian, so is $`\Lambda_n`, being a polynomial ring in the elementary symmetric
+polynomials. Since $`\Lambda_n` is central, left and right ideals of $`R_n` are
+$`\Lambda_n`-submodules, so $`R_n` is left and right Noetherian, and so is each fixed-content
+algebra $`R(\nu) = e(\nu) R_n e(\nu)`, a quotient of $`R_n` by a central idempotent.
 
-The proof uses only the spanning half of the basis theorem: the elements `ψ_(ω w) p(y) e(i)`, for
-`ω w` a fixed reduced expression of a permutation `w`, span `Rₙ`, and polynomials are finite over
-symmetric polynomials. No polynomial representation, field or homogeneity assumption is used,
-so the results hold over every commutative ring and for all parameters.
+The proof uses only the spanning half of the basis theorem: the elements
+$`\psi_{\omega w} p(y) e(i)`, for $`\omega w` a fixed reduced expression of a permutation $`w`, span
+$`R_n`, and polynomials are finite over symmetric polynomials. No polynomial representation, field
+or homogeneity assumption is used, so the results hold over every commutative ring and for all
+parameters.
 
 ## Main results
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.instFiniteSymmetricSubalgebra`: `Rₙ` is a finite module over
-  the symmetric polynomials in the dots.
-* `TauCeti.KLR.QuiverHeckeAlgebra.instFiniteInvariantPolynomialFamilies`: `Rₙ` is a finite
-  module over the invariant polynomial families.
-* `TauCeti.KLR.QuiverHeckeAlgebra.instIsNoetherianRing` and
-  `TauCeti.KLR.QuiverHeckeAlgebra.instIsNoetherianRingMulOpposite`: over a Noetherian ring,
-  `Rₙ` is left and right Noetherian; the same holds for every fixed-content algebra.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.instFiniteSymmetricSubalgebra`: $`R_n` is a finite module
+  over the symmetric polynomials in the dots.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.instFiniteInvariantPolynomialFamilies`: $`R_n` is a
+  finite module over the invariant polynomial families.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.instIsNoetherianRing` and
+  {forward}`TauCeti.KLR.QuiverHeckeAlgebra.instIsNoetherianRingMulOpposite`: over a Noetherian ring,
+  $`R_n` is left and right Noetherian; the same holds for every fixed-content algebra.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2, for the central symmetric
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2, for the central symmetric
   polynomials and the finiteness of the algebra over its centre.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -68,7 +73,7 @@ private def dotEval :
     rw [Subalgebra.smul_def, smul_eq_mul, orderedProdEval_y_mul, RingHom.id_apply,
       Algebra.smul_def, algebraMap_symmetricSubalgebra_apply]
 
-/-- The map `p ↦ ψ_ω p(y) e(i)`, linear over the symmetric polynomials. -/
+/-- The map $`p \mapsto \psi_{\omega} p(y) e(i)`, linear over the symmetric polynomials. -/
 private def crossingDotMap (ω : List (Fin (n - 1))) (i : Fin n → I) :
     MvPolynomial (Fin n) k →ₗ[symmetricSubalgebra (Fin n) k] QuiverHeckeAlgebra P n :=
   (LinearMap.mulRight _ (e i)).comp

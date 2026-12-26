@@ -12,6 +12,8 @@ import Mathlib.GroupTheory.IndexNormal
 import TauCeti.RepresentationTheory.Induction.Mackey.Split
 import TauCeti.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # The induced branch of Clifford theory in prime index
 
@@ -22,9 +24,10 @@ irreducible character lying over it, and the induced character vanishes off the 
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorems 5.6 and 6.11.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorems 5.6 and 6.11.
 * L. Alpöge, [Lean formalization](https://github.com/leanprover-community/riemann-hypothesis),
-  `GlobalTheory.T.clifford_semidirect_primeIndex_irreducibleCharacter`, for the split case.
+  Clifford theory for irreducible characters of a semidirect product over a normal subgroup of
+  prime index, for the split case.
 -/
 
 public section
@@ -68,9 +71,10 @@ end FDRep
 
 namespace TauCeti
 
-/-- If conjugation by `x` moves the irreducible character `θ` of a normal subgroup `N` of prime
-index, induction gives the unique irreducible character of `G` lying over `θ`. The induced
-character vanishes outside `N` by `character_indFDRep_eq_zero_of_notMem`. -/
+/-- If conjugation by {lean}`x` moves the irreducible character {lean}`θ` of a normal subgroup
+{lean}`N` of prime index, induction gives the unique irreducible character of {lean}`G` lying over
+{lean}`θ`. The induced character vanishes outside {lean}`N` by
+{name}`character_indFDRep_eq_zero_of_notMem`. -/
 theorem irreducibleCharactersOver_eq_singleton_indClassFun_of_index_prime
     [N.FiniteIndex] [IsAlgClosed k] [NeZero (Nat.card G : k)] (hN : N.index.Prime)
     {θ : N → k} (hθ : θ ∈ irreducibleCharacters k N) {x : G}

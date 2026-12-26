@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Composite
 public import TauCeti.RepresentationTheory.KLR.ResolutionIntertwiner.Evaluation
 
+set_option doc.verso true
+
 /-!
 # Polynomial evaluation in the cyclotomic resolution
 
-Place `Rₙ` on the last `n` of `n + 1` strands and evaluate an extra polynomial variable at
+Place $`R_n` on the last $`n` of $`n + 1` strands and evaluate an extra polynomial variable at
 the first dot. The first dot commutes with this block, so evaluation is an algebra map even
-though the coefficient algebra is noncommutative. On the summand whose first colour is `c`,
+though the coefficient algebra is noncommutative. On the summand whose first colour is $`c`,
 the composite of the cyclotomic resolution maps is evaluation of
-`T ^ Λ(c) * resolutionParameterPolynomial P n c`.
+$`T^{\Lambda}(c) \cdot \operatorname{resolutionParameterPolynomial}(P, n, c)`.
 
 This identifies the representative-level composite with the central polynomial used to study
 injectivity of the differential. It holds over every commutative ring and for all parameters.
@@ -40,7 +42,7 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
 variable {P n}
 
 /-- Right multiplication by an evaluated resolution polynomial preserves the partial
-cyclotomic relations on the last `n` strands. -/
+cyclotomic relations on the last {lean}`n` strands. -/
 theorem mul_resolutionPolynomialEval_mem_blockCyclotomicRelations (Λ : I → ℕ)
     {x : QuiverHeckeAlgebra P (n + 1)}
     (hx : x ∈ blockCyclotomicRelations P Λ 1 n (n + 1) (by omega))
@@ -66,8 +68,9 @@ private theorem resolutionCompositePolynomial_eq_first_mul_tail (Λ : I → ℕ)
   rw [resolutionCompositePolynomial_def, Fin.prod_univ_succ]
   simp
 
-/-- On sequences starting in `c`, the scalar in the composite of the resolution maps is the
-evaluation of the central polynomial `T ^ Λ(c) * resolutionParameterPolynomial P n c`. -/
+/-- On sequences starting in $`c`, the scalar in the composite of the resolution maps is the
+evaluation of the central polynomial
+$`T^{\Lambda}(c) \cdot \operatorname{resolutionParameterPolynomial}(P, n, c)`. -/
 theorem resolutionPolynomialEval_X_pow_mul_resolutionParameterPolynomial_mul_e
     (Λ : I → ℕ) (i : Fin (n + 1) → I) :
     resolutionPolynomialEval P n
@@ -88,7 +91,7 @@ variable {I k : Type*} [Fintype I] [DecidableEq I] [CommRing k]
   {A : SymmetrizableDatum I} (P : Parameters A k) (Λ : I → ℕ) (n : ℕ)
 
 /-- Right multiplication by a polynomial evaluated at the first dot, with coefficients on
-the last `n` strands, descends to the partial cyclotomic quotient `K₁`. -/
+the last {lean}`n` strands, descends to the partial cyclotomic quotient $`K_1`. -/
 def resolutionPolynomialRight (p : Polynomial (QuiverHeckeAlgebra P n)) :
     Module.End (QuiverHeckeAlgebra P (n + 1))
       (BlockCyclotomicModule P Λ 1 n (n + 1) (by omega)) :=
@@ -168,9 +171,10 @@ theorem resolutionPolynomialRight_X :
   intro x
   simp
 
-/-- On a class supported on a sequence starting in `c`, the resolution composite is right
-multiplication by the evaluated central polynomial `T ^ Λ(c) * resolutionParameterPolynomial`.
-This is the polynomial scalar form of Kang–Kashiwara Theorem 4.15. -/
+/-- On a class supported on a sequence starting in $`c`, the resolution composite is right
+multiplication by the evaluated central polynomial $`T^{\Lambda(c)}` times
+{name}`resolutionParameterPolynomial`. This is the polynomial scalar form of Kang–Kashiwara Theorem
+4.15. -/
 theorem resolutionIntertwinerMap_resolutionDifferential_mk_mul_e
     (x : QuiverHeckeAlgebra P (n + 1)) (i : Fin (n + 1) → I) :
     resolutionIntertwinerMap P Λ n
@@ -190,9 +194,9 @@ theorem resolutionIntertwinerMap_resolutionDifferential_mk_mul_e
     ← resolutionPolynomialEval_X_pow_mul_resolutionParameterPolynomial_mul_e, hc.eq,
     ← mul_assoc]
 
-/-- On the whole first-colour summand `K₁ e(c, n)`, the resolution composite is the action
-of the central polynomial `T ^ Λ(c) * resolutionParameterPolynomial P n c`. The projector is
-placement of the one-strand idempotent `e(c)` on the first strand. -/
+/-- On the whole first-colour summand $`K_1 e(c, n)`, the resolution composite is the action of the
+central polynomial $`T^{\Lambda}(c) \cdot \operatorname{resolutionParameterPolynomial}(P, n, c)`.
+The projector is placement of the one-strand idempotent $`e(c)` on the first strand. -/
 theorem resolutionIntertwinerMap_resolutionDifferential_mk_mul_firstColor
     (x : QuiverHeckeAlgebra P (n + 1)) (c : I) :
     resolutionIntertwinerMap P Λ n

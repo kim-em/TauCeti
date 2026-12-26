@@ -16,18 +16,23 @@ set_option doc.verso true
 # Transitivity of restriction in group cohomology
 
 Restriction along a tower of subgroups $`K \le H \le G` is transitive: restriction of
-$`H^{n+1}(G, M)` to $`H` and then to `K.subgroupOf H` is restriction to $`K`, once `K.subgroupOf H`
-is identified with $`K` by the change-of-group map along `Subgroup.subgroupOfEquivOfLe hKH`. This
-lets the cohomology of a small subgroup be computed in stages through an intermediate subgroup; it
-is what makes Tate restriction in positive degrees (`TauCeti.TateCohomology.posRes`) functorial
-along a tower of layers of a class formation.
+$`H^{n+1}(G, M)` to $`H` and then to {name}`Subgroup.subgroupOf` of $`K` in $`H` (written
+K.subgroupOf H) is restriction to $`K`, once {name}`Subgroup.subgroupOf` of $`K` in $`H` (written
+K.subgroupOf H) is identified with $`K` by the change-of-group map along
+{name}`Subgroup.subgroupOfEquivOfLe` applied to the hypothesis hKH that $`K \le H`. This lets the
+cohomology of a small subgroup be computed in stages through an intermediate subgroup; it is what
+makes Tate restriction in positive degrees
+({name (scope := "TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Positive")}`TauCeti.TateCohomology.posRes`)
+functorial along a tower of layers of a class formation.
 
 The change-of-group map is unavoidable, because {name}`Rep.res` does not compose: for
-$`K \le H \le G` the composite `Rep.res (K.subgroupOf H).subtype (Rep.res H.subtype M)` and the
-single restriction `Rep.res K.subtype M` are representations of groups with different carrier types
-(`↥(K.subgroupOf H)` and `↥K`), so the two cannot even be compared as representations. The
-comparison morphism between them is built from {name}`Subgroup.subtype_comp_subgroupOfEquivOfLe` and
-{name}`Rep.isIntertwiningMap_res_res`.
+$`K \le H \le G` the composite {name}`Rep.res` along the {name}`Subgroup.subtype` of K.subgroupOf H
+({name}`Subgroup.subgroupOf` of $`K` in $`H`) applied to {name}`Rep.res` of $`M` along the subtype
+of $`H` and the single restriction {name}`Rep.res` of $`M` along the {name}`Subgroup.subtype` of
+$`K` are representations of groups with different carrier types (the carrier type of
+{name}`Subgroup.subgroupOf` of $`K` in $`H` (K.subgroupOf H) and $`\uparrow K`), so the two cannot
+even be compared as representations. The comparison morphism between them is built from
+{name}`Subgroup.subtype_comp_subgroupOfEquivOfLe` and {name}`Rep.isIntertwiningMap_res_res`.
 
 ## Main results
 
@@ -37,10 +42,10 @@ comparison morphism between them is built from {name}`Subgroup.subtype_comp_subg
 ## References
 
 * E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6 and Chapter XIV, §4.
-* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
-  Chapter I, §5 for the composition law of the maps induced on cohomology by homomorphisms, and
-  Chapter III, §9 for the dual transitivity of the transfer in group homology
-  (`TauCeti.groupHomology.transfer_trans`).
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982), Chapter I,
+  §5 for the composition law of the maps induced on cohomology by homomorphisms, and Chapter III, §9
+  for the dual transitivity of the transfer in group homology
+  ({name (scope := "TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Trans")}`TauCeti.groupHomology.transfer_trans`).
 * Formally: Mathlib's {name}`groupCohomology.map` and its composition law
   {name}`groupCohomology.map_comp`, of
   {module}`Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality`, of which this is

@@ -8,17 +8,20 @@ module
 public import TauCeti.Algebra.GroupAction.TypeTags
 public import TauCeti.RepresentationTheory.Quotient
 import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse pullback on additive characters
 
-A group acting additively on `A` acts on `A →+ M` by inverse pullback, for any module `M`.
-This is Mathlib's `DomMulAct` action composed with inversion into the opposite group.
-For a normal subgroup, inverse conjugation gives such an action on its characters, and the
-subgroup itself acts trivially. For a surjective homomorphism, this character action therefore
-descends to the target on `MonoidHom.kerCharacters`. These constructions supply the higher Prym
-actions
-of Landesman–Litt, Notation 7.1.1 and §7.2.
+A group acting additively on $`A` acts on the additive monoid homomorphisms {name}`AddMonoidHom`
+from $`A` to $`M` by inverse pullback, for any module $`M`. This is Mathlib's {name}`DomMulAct`
+action composed with inversion into the opposite group. For a normal subgroup, inverse conjugation
+gives such an action on its characters, and the subgroup itself acts trivially. For a surjective
+homomorphism, this character action therefore descends to the target on
+{forward}`MonoidHom.kerCharacters`. These constructions supply the higher Prym actions of
+Landesman–Litt, Notation 7.1.1 and §7.2.
 -/
 
 public section
@@ -68,7 +71,7 @@ variable {G : Type*} [Group G] (N : Subgroup G) [N.Normal]
 def characterConjugationRepresentation : Representation R G (Additive N →+ M) :=
   Representation.inversePullbackAdditive R M (MulAut.conjNormal (H := N))
 
-/-- The conjugation action on characters evaluates at `x⁻¹ k x`. -/
+/-- The conjugation action on characters evaluates at $`x^{-1} k x`. -/
 @[simp]
 theorem characterConjugationRepresentation_apply (x : G) (f : Additive N →+ M)
     (k : Additive N) :

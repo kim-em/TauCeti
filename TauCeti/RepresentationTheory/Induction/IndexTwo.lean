@@ -8,35 +8,39 @@ module
 public import TauCeti.GroupTheory.Index.Two
 public import TauCeti.RepresentationTheory.Induction.LinearCharacter
 import Mathlib.GroupTheory.IndexNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inducing a linear character from an inverted subgroup of index two
 
-Let `N` be a subgroup of index two in a group `G` -- so `N` is normal -- and suppose a
-single element `s` outside `N` conjugates `N` by inversion, `s * x * s⁻¹ = x⁻¹`.  That hypothesis
-already forces every element outside `N` to conjugate by inversion as well
-(`TauCeti.conj_eq_inv_of_notMem_of_index_two`).  It is the shape of a dihedral group over its
+Let $`N` be a subgroup of index two in a group $`G` -- so $`N` is normal -- and suppose a single
+element $`s` outside $`N` conjugates $`N` by inversion, $`s \cdot x \cdot s^{-1} = x^{-1}`. That
+hypothesis already forces every element outside $`N` to conjugate by inversion as well
+({name}`TauCeti.conj_eq_inv_of_notMem_of_index_two`). It is the shape of a dihedral group over its
 rotations and of a dicyclic group over its cyclic subgroup, and it makes the character of the
-representation induced from a linear character `ψ` of `N` completely explicit: it vanishes off `N`
-(`TauCeti.character_indFDRep_eq_zero_of_notMem_of_index_two`, which needs neither the inversion
-hypothesis nor linearity), and on `N` it is `ψ + ψ⁻¹`.
+representation induced from a linear character $`\psi` of $`N` completely explicit: it vanishes off
+$`N` ({forward}`TauCeti.character_indFDRep_eq_zero_of_notMem_of_index_two`, which needs neither the
+inversion hypothesis nor linearity), and on $`N` it is $`\psi + \psi^{-1}`.
 
-On `N` the division-free two-coset formula `TauCeti.character_indFDRep_eq_add_of_index_two` is the
-one to use.  A linear character takes its values in the commutative group `kˣ`, and conjugating by
-an element outside `N` inverts it, so the two coset terms are `ψ` and `ψ⁻¹`.
+On $`N` the division-free two-coset formula
+{forward}`TauCeti.character_indFDRep_eq_add_of_index_two` is the one to use. A linear character
+takes its values in the commutative group $`k^x`, and conjugating by an element outside $`N` inverts
+it, so the two coset terms are $`\psi` and $`\psi^{-1}`.
 
 ## Main statements
 
-* `TauCeti.character_indFDRep_eq_add_of_index_two`: the division-free two-coset formula
+* {forward}`TauCeti.character_indFDRep_eq_add_of_index_two`: the division-free two-coset formula
   for an arbitrary representation induced from a subgroup of index two.
-* `TauCeti.character_indFDRep_eq_zero_of_notMem_of_index_two`: **off a subgroup of index two, an
-  induced character vanishes.**
-* `TauCeti.character_indFDRep_ofLinearCharacter_eq_add_inv_of_mem_of_conj_eq_inv`: **on the
-  subgroup, the character induced from a linear character is `ψ + ψ⁻¹`**.
+* {forward}`TauCeti.character_indFDRep_eq_zero_of_notMem_of_index_two`: *off a subgroup of index
+  two, an induced character vanishes.*
+* {forward}`TauCeti.character_indFDRep_ofLinearCharacter_eq_add_inv_of_mem_of_conj_eq_inv`: *on the
+  subgroup, the character induced from a linear character is $`\psi + \psi^{-1}`*.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §5.3 and §7.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §5.3 and §7.2.
 -/
 
 public section
@@ -67,10 +71,10 @@ theorem character_indFDRep_eq_add_of_index_two
     (Function.indTerm_eq_of_mk_eq A.character (ClassFunction.mem_iff.mpr A.char_conj) g _ s
       (Quotient.out_eq' _))
 
-/-- **Off a subgroup of index two, an induced character vanishes.**  A subgroup of index two is
-normal, so this is `TauCeti.character_indFDRep_eq_zero_of_notMem` stated against the explicit
-hypothesis `N.index = 2` that the formula on `N` below is stated against, rather than against a
-`N.Normal` instance a user holding only that hypothesis cannot synthesize. -/
+/-- *Off a subgroup of index two, an induced character vanishes.* A subgroup of index two is normal,
+so this is {name}`TauCeti.character_indFDRep_eq_zero_of_notMem` stated against the explicit
+hypothesis {lean}`N.index = 2` that the formula on {lean}`N` below is stated against, rather than
+against a {lean}`N.Normal` instance a user holding only that hypothesis cannot synthesize. -/
 @[simp]
 theorem character_indFDRep_eq_zero_of_notMem_of_index_two (hindex : N.index = 2) (A : FDRep k N)
     {g : G} (hg : g ∉ N) :
@@ -80,11 +84,11 @@ theorem character_indFDRep_eq_zero_of_notMem_of_index_two (hindex : N.index = 2)
   have := Subgroup.normal_of_index_eq_two hindex
   exact character_indFDRep_eq_zero_of_notMem A hg
 
-/-- **On an inverted subgroup of index two, the character induced from a linear character `ψ` is
-`ψ + ψ⁻¹`.**  Together with `TauCeti.character_indFDRep_eq_zero_of_notMem_of_index_two`, which
-gives the value `0` off `N` from the same hypothesis `hindex`, this determines the induced
-character on all of `G`.  This holds over any field `k`, with no assumption on the
-order of `N`. -/
+/-- *On an inverted subgroup of index two, the character induced from a linear character {lean}`ψ`
+is $`\psi + \psi^{-1}`.* Together with
+{name}`TauCeti.character_indFDRep_eq_zero_of_notMem_of_index_two`, which gives the value $`0` off
+{lean}`N` from the same hypothesis {lean}`hindex`, this determines the induced character on all of
+{lean}`G`. This holds over any field {lean}`k`, with no assumption on the order of {lean}`N`. -/
 theorem character_indFDRep_ofLinearCharacter_eq_add_inv_of_mem_of_conj_eq_inv
     (hindex : N.index = 2) {s : G} (hs : s ∉ N) (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹)
     (ψ : N →* kˣ) {g : G} (hg : g ∈ N) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Reconstruction.Basic
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Section
 
+set_option doc.verso true
+
 /-!
 # Section independence of Clifford reconstruction
 
@@ -23,9 +25,9 @@ for infinite-dimensional multiplicity modules and infinite inertia quotients.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
-* The section-change algebra map `FDRep.cliffordMultiplicityAlgebraEquiv` and
-  the extension lift `GroupExtension.Section.lift`.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
+* The section-change algebra map {name}`FDRep.cliffordMultiplicityAlgebraEquiv` and
+  the extension lift {name}`GroupExtension.Section.lift`.
 -/
 
 public section
@@ -45,7 +47,7 @@ variable {k : Type u} {G : Type v} [Field k] [Group G]
   [IsScalarTower k (End A)ᵐᵒᵖ M]
   (U : CrossedSystem.SemilinearAction (cliffordCrossedSystem A s hs).opInv M)
 
-/-- Transport a multiplicity action from section `s` to section `t` by restricting
+/-- Transport a multiplicity action from section {lean}`s` to section {lean}`t` by restricting
 its algebra action along the opposite-inverse section-change isomorphism. -/
 noncomputable def cliffordReconstructionSectionAction :
     CrossedSystem.SemilinearAction (cliffordCrossedSystem A t ht).opInv M :=

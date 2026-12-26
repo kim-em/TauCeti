@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.FDRep.Balanced.Evaluation
 public import TauCeti.GroupTheory.GroupExtension.Lift
 public import TauCeti.Algebra.Module.Opposite
 
+set_option doc.verso true
+
 /-!
 # Reconstruction from arbitrary Clifford multiplicity modules
 
@@ -20,17 +22,20 @@ this kernel action and gives an ordinary representation of the inertia group.
 
 The multiplicity module need not already arise as an intertwiner space. This constructs the
 representation needed to recover inertia representations from crossed-product modules, over
-arbitrary fields and without semisimplicity or a finite inertia quotient. Ordinary modules
-supply these operators through `CrossedSystem.SemilinearAction.ofAlgHom`; conversely
-`CrossedSystem.SemilinearAction.module` gives their ordinary crossed-product module structure.
+arbitrary fields and without semisimplicity or a finite inertia quotient. Ordinary modules supply
+these operators through
+{name (full := TauCeti.CrossedSystem.SemilinearAction.ofAlgHom)}`CrossedSystem.SemilinearAction.ofAlgHom`;
+conversely
+{name (full := TauCeti.CrossedSystem.SemilinearAction.module)}`CrossedSystem.SemilinearAction.module`
+gives their ordinary crossed-product module structure.
 
 The balanced descent also supplies the existing multiplicity-space specialization
-`FDRep.cliffordTensorRepresentation`, so evaluation and arbitrary-module reconstruction
-use the same tensor action.
+{name (scope := "TauCeti.RepresentationTheory.Induction.Clifford.Extension.Evaluation")}`FDRep.cliffordTensorRepresentation`,
+so evaluation and arbitrary-module reconstruction use the same tensor action.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public section
@@ -218,7 +223,7 @@ variable [IsScalarTower k (End A)ᵐᵒᵖ M]
   (U : CrossedSystem.SemilinearAction (cliffordCrossedSystem A s hs).opInv M)
 
 /-- Reconstruct an inertia representation from an arbitrary opposite/inverse crossed-product
-module, presented by its semilinear operators, on its balanced tensor with `A`. -/
+module, presented by its semilinear operators, on its balanced tensor with {lean}`A`. -/
 noncomputable def cliffordReconstructionRepresentation : Representation k (inertia A) E :=
   cliffordBalancedTensorRepresentation A
     (cliffordReconstructionMultiplicityRepresentation A s hs U)

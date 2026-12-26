@@ -13,60 +13,71 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Option.Basic
 import TauCeti.RepresentationTheory.LSPath.SimpleRootString
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal crystals of integral piecewise-linear paths
 
-Fix a root datum `P : RootDatum ι X Y` with a base `b : P.Base`, an injective additive realization
-`f : X →+ V` of the weight lattice in a vector space over a linearly ordered field `𝕜`, and height
-forms `F : b.support → Module.Dual 𝕜 V` agreeing with the simple coroots on `f(X)`:
-`F i (f x) = ⟨x, α_i^∨⟩`.
+Fix a root datum $`P : \operatorname{RootDatum}(\iota, X, Y)` with a base $`b`, a
+{name}`RootPairing.Base` of $`P`,, an injective additive realization $`f : X \to V` of the weight
+lattice in a vector space over a linearly ordered field $`\mathbb{k}`, and height forms $`F`,
+sending each index in the {name}`RootPairing.Base.support` of $`b` to an element of
+{name}`Module.Dual` of $`V` over $`\mathbb{k}`, agreeing with the simple coroots on $`f(X)`:
+$`F(i)(f(x)) = \langle x, \alpha_i^\vee \rangle`.
 
-On arbitrary piecewise-linear paths `π : PLPath 𝕜 V`, Littelmann's root operators
-`e_i = raise (F i) (f α_i)` and `f_i = lower (F i) (f α_i)` satisfy ambient rational string-length
-bounds (`TauCeti.PLPath.isSome_raiseIter_iff`, `TauCeti.PLPath.isSome_lowerIter_iff`), but neither
-all paths in `V` nor all paths with lattice endpoint in `f(X)` have integral minimum heights: a
-short excursion of endpoint `0` can attain minimum coroot height `-1/2`
-(`TauCeti.PLPath.exists_endpoint_eq_zero_and_not_isIntegralPath`).
+On arbitrary piecewise-linear paths $`\pi` in {name}`TauCeti.PLPath` over $`\mathbb{k}` and $`V`,
+Littelmann's root operators $`e_i = \operatorname{raise}(F(i), f(\alpha_i))` and
+$`f_i = \operatorname{lower}(F(i), f(\alpha_i))` satisfy ambient rational string-length bounds
+({name}`TauCeti.PLPath.isSome_raiseIter_iff`, {name}`TauCeti.PLPath.isSome_lowerIter_iff`), but
+neither all paths in $`V` nor all paths with lattice endpoint in $`f(X)` have integral minimum
+heights: a short excursion of endpoint $`0` can attain minimum coroot height $`-1/2`
+({forward}`TauCeti.PLPath.exists_endpoint_eq_zero_and_not_isIntegralPath`).
 
-When a set `S` of paths with endpoints in `f(X)` is closed under all simple-root operators and
-every path in `S` has integral minimum height against every simple coroot
-(`TauCeti.PLPath.IsCrystalSet`), the ambient rational bounds specialize to the normal-crystal
-string-length identities `ε_i(π) = -min H_i(π)` and `φ_i(π) = H_i(π)(1) - min H_i(π)`, assembling
-`S` into a normal crystal `TauCeti.PLPath.normalCrystalOn`.
+When a set $`S` of paths with endpoints in $`f(X)` is closed under all simple-root operators and
+every path in $`S` has integral minimum height against every simple coroot
+({forward}`TauCeti.PLPath.IsCrystalSet`), the ambient rational bounds specialize to the
+normal-crystal string-length identities $`\varepsilon_i(\pi) = -\min H_i(\pi)` and
+$`\varphi_i(\pi) = H_i(\pi)(1) - \min H_i(\pi)`, assembling $`S` into a normal crystal
+{forward}`TauCeti.PLPath.normalCrystalOn`.
 
-Littelmann's *integral paths* (`TauCeti.PLPath.IsIntegralPath`) are the paths with endpoint in
-`f(X)` whose entire `{e_i, f_i}`-orbit has integral minimum simple-coroot heights. They form the
-greatest crystal-admissible set of paths, carrying the ambient path crystal
-`TauCeti.PLPath.normalCrystal` into which every `normalCrystalOn` embeds via the strict morphism
-`TauCeti.PLPath.embedHom`, and whose connected components are the path crystals
-`TauCeti.PLPath.normalCrystalComponent`. For a finite free coweight lattice, scalar extension
-`P.baseChange 𝕜` supplies a canonical realization in `𝕜 ⊗[ℤ] X` with no auxiliary parameters
-(`TauCeti.PLPath.baseChangeNormalCrystal`).
+Littelmann's _integral paths_ ({forward}`TauCeti.PLPath.IsIntegralPath`) are the paths with endpoint
+in $`f(X)` whose entire $`\{e_i, f_i\}`-orbit has integral minimum simple-coroot heights. They form
+the greatest crystal-admissible set of paths, carrying the ambient path crystal
+{forward}`TauCeti.PLPath.normalCrystal` into which every
+{forward (full := TauCeti.PLPath.normalCrystalOn)}`normalCrystalOn` embeds via the strict morphism
+{forward}`TauCeti.PLPath.embedHom`, and whose connected components are the path crystals
+{forward}`TauCeti.PLPath.normalCrystalComponent`. For a finite free coweight lattice, scalar
+extension $`\operatorname{baseChange}(P, \mathbb{k})` supplies a canonical realization in
+$`\mathbb{k} \otimes_{\mathbb{Z}} X` with no auxiliary parameters
+({forward}`TauCeti.PLPath.baseChangeNormalCrystal`).
 
 Categorical path operations (central straight paths, reversal, concatenation, compatible linear
 maps) and simple-root string examples are developed in
-`TauCeti.RepresentationTheory.LSPath.Crystal.Operations`.
+{module -checked}`TauCeti.RepresentationTheory.LSPath.Crystal.Operations`.
 
 ## Main definitions
 
-* `TauCeti.PLPath.RootStep`: single-step adjacency of two paths under a simple-root raising or
-  lowering operator.
-* `TauCeti.PLPath.IsCrystalSet`: a set of paths with lattice endpoints, integral minimum
+* {forward}`TauCeti.PLPath.RootStep`: single-step adjacency of two paths under a simple-root raising
+  or lowering operator.
+* {forward}`TauCeti.PLPath.IsCrystalSet`: a set of paths with lattice endpoints, integral minimum
   simple-coroot heights, and stability under the simple-root operators.
-* `TauCeti.PLPath.normalCrystalOn`: the normal crystal structure on an `IsCrystalSet`.
-* `TauCeti.PLPath.IsIntegralPath`: Littelmann's integrality condition on a path (lattice endpoint
-  and integral minimum simple-coroot heights along its entire root-operator orbit).
-* `TauCeti.PLPath.normalCrystal`: the normal crystal of all integral paths.
-* `TauCeti.PLPath.normalCrystalComponent`: the connected crystal component generated by an integral
-  path.
-* `TauCeti.PLPath.baseChangeNormalCrystal`: the canonical normal path crystal in `𝕜 ⊗[ℤ] X`.
+* {forward}`TauCeti.PLPath.normalCrystalOn`: the normal crystal structure on an
+  {forward (full := TauCeti.PLPath.IsCrystalSet)}`IsCrystalSet`.
+* {forward}`TauCeti.PLPath.IsIntegralPath`: Littelmann's integrality condition on a path (lattice
+  endpoint and integral minimum simple-coroot heights along its entire root-operator orbit).
+* {forward}`TauCeti.PLPath.normalCrystal`: the normal crystal of all integral paths.
+* {forward}`TauCeti.PLPath.normalCrystalComponent`: the connected crystal component generated by an
+  integral path.
+* {forward}`TauCeti.PLPath.baseChangeNormalCrystal`: the canonical normal path crystal in
+  $`\mathbb{k} \otimes_{\mathbb{Z}} X`.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§1–2.
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
 -/
 
 public section
@@ -84,7 +95,7 @@ variable {ι X Y 𝕜 V : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 /-! ### Root-operator steps and crystal-closed sets of paths -/
 
-/-- Two paths are related by a **root step** if some simple-root raising or lowering operator sends
+/-- Two paths are related by a *root step* if some simple-root raising or lowering operator sends
 the first to the second. -/
 def RootStep (f : X →+ V) (F : b.support → Dual 𝕜 V) (π π' : PLPath 𝕜 V) : Prop :=
   ∃ i : b.support,
@@ -134,15 +145,15 @@ theorem reflTransGen_rootStep_of_lowerIter_eq_some {i : b.support} {n : ℕ} {π
   reflTransGen_rootStep_of_lowerWord_eq_some (w := List.replicate n i) (by
     simpa [lowerWord_replicate] using h)
 
-/-- Because raising and lowering are partial inverses, `RootStep` is symmetric whenever the height
-forms agree with the simple coroots on `f(X)`. -/
+/-- Because raising and lowering are partial inverses, {name}`RootStep` is symmetric whenever the
+height forms agree with the simple coroots on $`f(X)`. -/
 theorem RootStep.symm (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     {π π' : PLPath 𝕜 V} (h : RootStep b f F π π') : RootStep b f F π' π := by
   obtain ⟨i, h | h⟩ := h
   · exact ⟨i, Or.inr ((raise_eq_some_iff (apply_root_eq_two hF i)).mp h)⟩
   · exact ⟨i, Or.inl ((lower_eq_some_iff (apply_root_eq_two hF i)).mp h)⟩
 
-/-- Root steps preserve paths whose endpoints lie in the realized weight lattice `f(X)`. -/
+/-- Root steps preserve paths whose endpoints lie in the realized weight lattice $`f(X)`. -/
 theorem RootStep.endpoint_mem_range {π π' : PLPath 𝕜 V} (h : RootStep b f F π π')
     (hπ : π.endpoint ∈ range f) : π'.endpoint ∈ range f := by
   obtain ⟨μ, hμ⟩ := hπ
@@ -150,7 +161,7 @@ theorem RootStep.endpoint_mem_range {π π' : PLPath 𝕜 V} (h : RootStep b f F
   · exact ⟨μ + P.root i, by rw [map_add, hμ, endpoint_of_raise_eq_some h]⟩
   · exact ⟨μ - P.root i, by rw [map_sub, hμ, endpoint_of_lower_eq_some h]⟩
 
-/-- Any finite walk of root steps preserves membership of the endpoint in `f(X)`. -/
+/-- Any finite walk of root steps preserves membership of the endpoint in $`f(X)`. -/
 theorem endpoint_mem_range_of_reflTransGen_rootStep {π π' : PLPath 𝕜 V}
     (h : ReflTransGen (RootStep b f F) π π') (hπ : π.endpoint ∈ range f) :
     π'.endpoint ∈ range f := by
@@ -159,19 +170,20 @@ theorem endpoint_mem_range_of_reflTransGen_rootStep {π π' : PLPath 𝕜 V}
   | tail _ hstep ih => exact hstep.endpoint_mem_range ih
 
 variable (b f F) in
-/-- A set `S` of piecewise-linear paths is **crystal-admissible** (`IsCrystalSet`) if every path in
-`S` ends in the realized weight lattice `f(X)`, has integral minimum height against every simple
-coroot, and stays in `S` under all simple-root raising and lowering operators. -/
+/-- A set {lean}`S` of piecewise-linear paths is *crystal-admissible* ({name}`IsCrystalSet`) if
+every path in {lean}`S` ends in the realized weight lattice $`f(X)`, has integral minimum height
+against every simple coroot, and stays in {lean}`S` under all simple-root raising and lowering
+operators. -/
 structure IsCrystalSet (S : Set (PLPath 𝕜 V)) : Prop where
-  /-- Every path in `S` has endpoint in `f(X)`. -/
+  /-- Every path in {lean}`S` has endpoint in $`f(X)`. -/
   endpoint_mem_range {π : PLPath 𝕜 V} : π ∈ S → π.endpoint ∈ range f
-  /-- Every path in `S` has integral minimum height against every simple coroot. -/
+  /-- Every path in {lean}`S` has integral minimum height against every simple coroot. -/
   exists_minHeight_eq_intCast {π : PLPath 𝕜 V} :
     π ∈ S → ∀ i : b.support, ∃ z : ℤ, π.minHeight (F i) = z
-  /-- `S` is closed under the simple-root raising operators. -/
+  /-- {lean}`S` is closed under the simple-root raising operators. -/
   mem_of_raise_eq_some {i : b.support} {π π' : PLPath 𝕜 V} :
     raise (F i) (f (P.root i)) π = some π' → π ∈ S → π' ∈ S
-  /-- `S` is closed under the simple-root lowering operators. -/
+  /-- {lean}`S` is closed under the simple-root lowering operators. -/
   mem_of_lower_eq_some {i : b.support} {π π' : PLPath 𝕜 V} :
     lower (F i) (f (P.root i)) π = some π' → π ∈ S → π' ∈ S
 
@@ -295,10 +307,12 @@ private theorem cast_φAux (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.cor
     Int.toNat_of_nonneg (sub_nonneg.mpr hle)
   rw [hend, hz, ← Int.cast_sub, ← hnat, Int.cast_natCast]
 
-/-- Assemble a crystal-admissible set `S` of piecewise-linear paths into a **normal crystal** over
-`(P, b)`, with weight determined by `f (wt π) = π.endpoint`, raising and lowering operators
-`raise (F i) (f α_i)` and `lower (F i) (f α_i)`, and string lengths `ε_i(π) = -min H_i(π)` and
-`φ_i(π) = H_i(π)(1) - min H_i(π)`. -/
+/-- Assemble a crystal-admissible set {lean}`S` of piecewise-linear paths into a *normal crystal*
+over $`(P, b)`, with weight determined by
+$`f(\operatorname{wt}(\pi)) = \operatorname{endpoint}(\pi)`, raising and lowering operators
+$`\operatorname{raise}(F(i), f(\alpha_i))` and $`\operatorname{lower}(F(i), f(\alpha_i))`, and
+string lengths $`\varepsilon_i(\pi) = -\min H_i(\pi)` and
+$`\varphi_i(\pi) = H_i(\pi)(1) - \min H_i(\pi)`. -/
 noncomputable def normalCrystalOn (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
     (hS : IsCrystalSet b f F S) : NormalCrystal P b S where
@@ -345,7 +359,7 @@ variable {hf : Function.Injective f}
   {hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)}
   {hS : IsCrystalSet b f F S}
 
-/-- The realized weight of a path in `normalCrystalOn` is its endpoint. -/
+/-- The realized weight of a path in {name}`normalCrystalOn` is its endpoint. -/
 @[simp]
 theorem apply_normalCrystalOn_wt (π : S) :
     f ((normalCrystalOn hf hF hS).wt π) = π.val.endpoint :=
@@ -355,13 +369,13 @@ theorem normalCrystalOn_wt_eq_iff {π : S} {μ : X} :
     (normalCrystalOn hf hF hS).wt π = μ ↔ π.val.endpoint = f μ := by
   rw [← hf.eq_iff, apply_normalCrystalOn_wt, eq_comm]
 
-/-- **Normal-crystal raising string length**: `ε_i(π) = -min H_i(π)`. -/
+/-- *Normal-crystal raising string length*: $`\varepsilon_i(\pi) = -\min H_i(\pi)`. -/
 @[simp]
 theorem cast_normalCrystalOn_ε (i : b.support) (π : S) :
     ((normalCrystalOn hf hF hS).ε i π : 𝕜) = -π.val.minHeight (F i) :=
   cast_εAux hS i π
 
-/-- **Normal-crystal lowering string length**: `φ_i(π) = H_i(π)(1) - min H_i(π)`. -/
+/-- *Normal-crystal lowering string length*: $`\varphi_i(\pi) = H_i(\pi)(1) - \min H_i(\pi)`. -/
 @[simp]
 theorem cast_normalCrystalOn_φ (i : b.support) (π : S) :
     ((normalCrystalOn hf hF hS).φ i π : 𝕜) = F i π.val.endpoint - π.val.minHeight (F i) :=
@@ -459,7 +473,8 @@ theorem unattach_normalCrystalOn_fWord (w : List b.support) (π : S) :
   | nil => simp
   | cons i w ih => simp [NormalCrystal.fWord_cons, lowerWord_cons, ih]
 
-/-- Adjacency in the crystal graph of `normalCrystalOn` is single-step root-operator adjacency. -/
+/-- Adjacency in the crystal graph of {name}`normalCrystalOn` is single-step root-operator
+adjacency. -/
 @[simp]
 theorem normalCrystalOn_graph_adj_iff {π π' : S} :
     (normalCrystalOn hf hF hS).graph.Adj π π' ↔ RootStep b f F π.val π'.val := by
@@ -467,8 +482,9 @@ theorem normalCrystalOn_graph_adj_iff {π π' : S} :
   refine exists_congr fun i ↦ or_congr normalCrystalOn_e_eq_some_iff ?_
   rw [normalCrystalOn_e_eq_some_iff, raise_eq_some_iff (apply_root_eq_two hF i)]
 
-/-- Two paths in a crystal-admissible set lie in the same connected component of `normalCrystalOn`
-if and only if one is reachable from the other by a finite sequence of root steps. -/
+/-- Two paths in a crystal-admissible set lie in the same connected component of
+{name}`normalCrystalOn` if and only if one is reachable from the other by a finite sequence of root
+steps. -/
 theorem normalCrystalOn_graph_reachable_iff (x y : S) :
     (normalCrystalOn hf hF hS).graph.Reachable x y ↔ ReflTransGen (RootStep b f F) x.val y.val := by
   rw [SimpleGraph.reachable_iff_reflTransGen]
@@ -489,8 +505,8 @@ theorem normalCrystalOn_graph_reachable_iff (x y : S) :
       let z : S := ⟨_, hS.mem_of_reflTransGen_rootStep hwalk x.property⟩
       exact (ih x z rfl rfl).tail (normalCrystalOn_graph_adj_iff.mpr hstep)
 
-/-- Membership in the connected crystal component of `x` in `normalCrystalOn` is reachability from
-`x` by root steps. -/
+/-- Membership in the connected crystal component of {lean}`x` in {name}`normalCrystalOn` is
+reachability from {lean}`x` by root steps. -/
 theorem mem_supp_connectedComponentMk_normalCrystalOn_iff (x y : S) :
     y ∈ ((normalCrystalOn hf hF hS).graph.connectedComponentMk x).supp ↔
       ReflTransGen (RootStep b f F) x.val y.val := by
@@ -505,8 +521,8 @@ theorem forall_normalCrystalOn_e_eq_none_iff {π : S} :
   rw [← (normalCrystalOn hf hF hS).ε_eq_zero_iff, normalCrystalOn_ε_eq_iff, Nat.cast_zero,
     neg_eq_zero]
 
-/-- An inclusion `S ⊆ T` of crystal-admissible path sets induces a strict morphism of normal
-crystals. -/
+/-- An inclusion $`S \subseteq T` of crystal-admissible path sets induces a strict morphism of
+normal crystals. -/
 noncomputable def inclusionHom (hS : IsCrystalSet b f F S) (hT : IsCrystalSet b f F T)
     (hST : S ⊆ T) :
     NormalCrystal.StrictHom (normalCrystalOn hf hF hS) (normalCrystalOn hf hF hT) where
@@ -536,9 +552,9 @@ end NormalCrystalOn
 /-! ### Littelmann's crystal of integral paths -/
 
 variable (b f F) in
-/-- A piecewise-linear path `π` is an **integral path** (`IsIntegralPath`) if its endpoint lies in
-the realized weight lattice `f(X)` and every path reachable from `π` by simple-root raising and
-lowering operators has integral minimum height against every simple coroot. -/
+/-- A piecewise-linear path {lean}`π` is an *integral path* ({name}`IsIntegralPath`) if its endpoint
+lies in the realized weight lattice $`f(X)` and every path reachable from {lean}`π` by simple-root
+raising and lowering operators has integral minimum height against every simple coroot. -/
 def IsIntegralPath (π : PLPath 𝕜 V) : Prop :=
   π.endpoint ∈ range f ∧
     ∀ ⦃π'⦄, ReflTransGen (RootStep b f F) π π' → ∀ i : b.support, ∃ z : ℤ, π'.minHeight (F i) = z
@@ -590,7 +606,7 @@ theorem isCrystalSet_setOf_isIntegralPath : IsCrystalSet b f F {π | IsIntegralP
   mem_of_raise_eq_some hr h := h.of_raise_eq_some hr
   mem_of_lower_eq_some hl h := h.of_lower_eq_some hl
 
-/-- **Maximality of integral paths**: every crystal-admissible set of paths consists of integral
+/-- *Maximality of integral paths*: every crystal-admissible set of paths consists of integral
 paths. -/
 theorem IsCrystalSet.subset_isIntegralPath {S : Set (PLPath 𝕜 V)} (hS : IsCrystalSet b f F S) :
     S ⊆ {π | IsIntegralPath b f F π} :=
@@ -611,7 +627,7 @@ theorem isCrystalSet_iff_subset_isIntegralPath_and_closed {S : Set (PLPath 𝕜 
 
 section AmbientCrystal
 
-/-- **Littelmann's normal crystal of integral paths** over `(P, b)` in the realization `(f, F)`. -/
+/-- *Littelmann's normal crystal of integral paths* over $`(P, b)` in the realization $`(f, F)`. -/
 noncomputable abbrev normalCrystal (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) :
     NormalCrystal P b {π : PLPath 𝕜 V | IsIntegralPath b f F π} :=
@@ -620,7 +636,7 @@ noncomputable abbrev normalCrystal (hf : Function.Injective f)
 variable {hf : Function.Injective f}
   {hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)}
 
-/-- Every crystal-admissible set `S` embeds strictly into `normalCrystal`. -/
+/-- Every crystal-admissible set {lean}`S` embeds strictly into {name}`normalCrystal`. -/
 noncomputable def embedHom {S : Set (PLPath 𝕜 V)} (hS : IsCrystalSet b f F S) :
     NormalCrystal.StrictHom (normalCrystalOn hf hF hS) (normalCrystal hf hF) :=
   inclusionHom hS isCrystalSet_setOf_isIntegralPath hS.subset_isIntegralPath
@@ -630,7 +646,7 @@ theorem embedHom_apply {S : Set (PLPath 𝕜 V)} (hS : IsCrystalSet b f F S) (π
     (embedHom (hf := hf) (hF := hF) hS π).val = π.val :=
   (rfl)
 
-/-- The **connected path crystal component** `B(π)` generated by an integral path `π` under all
+/-- The *connected path crystal component* $`B(\pi)` generated by an integral path $`\pi` under all
 simple-root raising and lowering operators. -/
 noncomputable abbrev normalCrystalComponent (hf : Function.Injective f)
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜))
@@ -642,9 +658,9 @@ end AmbientCrystal
 
 /-! ### Lattice-endpoint paths need not be integral -/
 
-/-- **Not every path with lattice endpoint is integral**: as soon as `b.support` is nonempty, the
-two-segment excursion `-(1/4) α_i` followed by `(1/4) α_i` has endpoint `0 ∈ f(X)` and minimum
-coroot height `-1/2 ∉ ℤ`. -/
+/-- *Not every path with lattice endpoint is integral*: as soon as {lean}`b.support` is nonempty,
+the two-segment excursion $`-(1/4) \alpha_i` followed by $`(1/4) \alpha_i` has endpoint
+$`0 \in f(X)` and minimum coroot height $`-1/2 \notin \mathbb{Z}`. -/
 theorem exists_endpoint_eq_zero_and_not_isIntegralPath [Nonempty b.support]
     (hF : ∀ (i : b.support) (x : X), F i (f x) = (P.coroot' i x : 𝕜)) :
     ∃ π : PLPath 𝕜 V, π.endpoint = 0 ∧ ¬ IsIntegralPath b f F π := by
@@ -666,15 +682,16 @@ theorem exists_endpoint_eq_zero_and_not_isIntegralPath [Nonempty b.support]
 
 end Realization
 
-/-! ### Canonical realization via scalar extension `𝕜 ⊗[ℤ] X` -/
+/-! ### Canonical realization via scalar extension $`\mathbb{k} \otimes_{\mathbb{Z}} X` -/
 
 section BaseChange
 
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
   [Module.Free ℤ Y] [Module.Finite ℤ Y] {P : RootDatum ι X Y} (b : P.Base) (𝕜 : Type*)
 
-/-- **The canonical normal crystal of integral paths in `𝕜 ⊗[ℤ] X`** for a root datum `P` with
-finite free coweight lattice `Y` and base `b`, requiring no auxiliary realization parameters. -/
+/-- *The canonical normal crystal of integral paths in $`\mathbb{k} \otimes_{\mathbb{Z}} X`* for a
+root datum {lean}`P` with finite free coweight lattice {lean}`Y` and base {lean}`b`, requiring no
+auxiliary realization parameters. -/
 noncomputable abbrev baseChangeNormalCrystal [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] :
     NormalCrystal P b
       {π : PLPath 𝕜 (𝕜 ⊗[ℤ] X) |

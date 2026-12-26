@@ -8,42 +8,57 @@ module
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Shapiro
 public import TauCeti.RepresentationTheory.Homological.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse of Shapiro's isomorphism in homology is the corestriction of the unit
 
-For a subgroup `S ≤ G` and an `S`-representation `A`, Mathlib's homological Shapiro isomorphism
-`groupHomology.indIso A n : Hₙ(G, Ind_S^G A) ≅ Hₙ(S, A)` is constructed through `Tor`: it compares
-the bar resolution of `S` with the restriction to `S` of the bar resolution of `G`. This file
-identifies its inverse with an explicit map. It is the change-of-group map
+For a subgroup $`S \le G` and an $`S`-representation $`A`, Mathlib's homological Shapiro isomorphism
+{name}`groupHomology.indIso` $`A` $`n`, an isomorphism
+$`H_n(G, \operatorname{Ind}_S^G A) \cong H_n(S, A)`, is constructed through
+$`\operatorname{Tor}`: it compares the bar resolution of $`S` with the restriction to $`S` of the
+bar resolution of $`G`. This file identifies its inverse with an explicit map. It is the
+change-of-group map
 
-`Hₙ(S, A) ⟶ Hₙ(G, Ind_S^G A)`
+$`H_n(S, A) \longrightarrow H_n(G, \operatorname{Ind}_S^G A)`
 
-along `S ≤ G`, induced by the unit `A ⟶ Res_S Ind_S^G A`, `a ↦ 1 ⊗ a`, of induction–restriction.
-On inhomogeneous chains it sends `a · (s₁, …, sₙ)` to `(1 ⊗ a) · (s₁, …, sₙ)`.
+along $`S \le G`, induced by the unit
+$`A \longrightarrow \operatorname{Res}_S \operatorname{Ind}_S^G A`, $`a \mapsto 1 \otimes a`, of
+induction–restriction. On inhomogeneous chains it sends $`a \cdot (s_1, \ldots, s_n)` to
+$`(1 \otimes a) \cdot (s_1, \ldots, s_n)`.
 
 The explicit form is what makes Shapiro's isomorphism usable against the rest of Mathlib's
-functoriality: its inverse is a `groupHomology.map`, so it composes with corestriction and
-coefficient maps by `groupHomology.map_comp`. In particular, corestriction from `S` to `G` becomes
-the map induced by the counit `Ind_S^G Res_S B ⟶ B`, which is what gives the homological transfer
-the normalization `cor ∘ res = [G : S]`.
+functoriality: its inverse is a {name}`groupHomology.map`, so it composes with corestriction and
+coefficient maps by {name}`groupHomology.map_comp`. In particular, corestriction from $`S` to $`G`
+becomes the map induced by the counit
+$`\operatorname{Ind}_S^G \operatorname{Res}_S B \longrightarrow B`, which is what gives the
+homological transfer the normalization $`\operatorname{cor} \circ \operatorname{res} = [G : S]`.
 
-This is the homological counterpart of `TauCeti.groupCohomology.coindIso_hom`.
+This is the homological counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Shapiro")}`TauCeti.groupCohomology.coindIso_hom`.
 
 ## Main results
 
-* `TauCeti.groupHomology.indIso_inv`: `(indIso A n).inv` is
-  `groupHomology.map S.subtype ((indResAdjunction k S.subtype).unit.app A) n`.
-* `TauCeti.groupHomology.indIso_inv_comp_map`: read through Shapiro's isomorphism, the map induced
-  by a morphism out of `Ind_S^G A` is induced by the unit followed by that morphism.
-* `TauCeti.groupHomology.indIso_inv_comp_map_counit`: read through Shapiro's isomorphism,
-  corestriction from `S` to `G` is the map induced by the counit `Ind_S^G Res_S B ⟶ B`.
-* `TauCeti.groupHomology.indIso_inv_naturality`, `TauCeti.groupHomology.indIso_hom_naturality`:
-  Shapiro's isomorphism is natural in the coefficients.
+* {forward}`TauCeti.groupHomology.indIso_inv`: the {name (full := CategoryTheory.Iso.inv)}`inv` of
+  {name (full := groupHomology.indIso)}`indIso` $`A` $`n` is
+  the map {name}`groupHomology.map` along {name}`Subgroup.subtype` $`S \to G` induced in degree
+  $`n` by the component at $`A` of the {name (full := CategoryTheory.Adjunction.unit)}`unit` of
+  {name}`Rep.indResAdjunction`.
+* {forward}`TauCeti.groupHomology.indIso_inv_comp_map`: read through Shapiro's isomorphism, the map
+  induced by a morphism out of $`\operatorname{Ind}_S^G A` is induced by the unit followed by that
+  morphism.
+* {forward}`TauCeti.groupHomology.indIso_inv_comp_map_counit`: read through Shapiro's isomorphism,
+  corestriction from $`S` to $`G` is the map induced by the counit
+  $`\operatorname{Ind}_S^G \operatorname{Res}_S B \longrightarrow B`.
+* {forward}`TauCeti.groupHomology.indIso_inv_naturality`,
+  {forward}`TauCeti.groupHomology.indIso_hom_naturality`: Shapiro's isomorphism is natural in the
+  coefficients.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter III, §6 (Shapiro's lemma) and Chapter III, §8.
 -/
 
@@ -60,10 +75,10 @@ universe u
 variable {k G : Type u} [CommRing k] [Group G]
   (S : Subgroup G) (A : Rep.{u} k S)
 
-/-- The chain-level form of `indIso_inv`: going from inhomogeneous chains of `S` to the bar complex
-of `S`, along the bar resolution to the restricted bar complex of `G`, across the
-induction–coinvariants identification, and back to inhomogeneous chains of `G` sends
-`a · (s₁, …, sₙ)` to `(1 ⊗ a) · (s₁, …, sₙ)`. -/
+/-- The chain-level form of {forward}`indIso_inv`: going from inhomogeneous chains of {lean}`S` to
+the bar complex of {lean}`S`, along the bar resolution to the restricted bar complex of {lean}`G`,
+across the induction–coinvariants identification, and back to inhomogeneous chains of {lean}`G`
+sends $`a \cdot (s_1, \ldots, s_n)` to $`(1 \otimes a) \cdot (s_1, \ldots, s_n)`. -/
 private theorem shapiroChains :
     (inhomogeneousChainsIso A).hom ≫
       (((coinvariantsTensor k S).obj A).mapHomologicalComplex _).map
@@ -93,10 +108,11 @@ private theorem shapiroChains :
   refine (coinvariantsTensorFreeToFinsupp_mk_tmul_single _ _ _ _ _).trans ?_
   simp [indResAdjunction, indResHomEquiv]
 
-/-- **The inverse of Shapiro's isomorphism in homology is corestriction of the unit.** The
-inverse of the isomorphism `Hₙ(G, Ind_S^G A) ≅ Hₙ(S, A)` of `groupHomology.indIso` is the
-change-of-group map along `S ≤ G` induced by the unit `A ⟶ Res_S Ind_S^G A`, `a ↦ 1 ⊗ a`,
-of induction–restriction. -/
+/-- *The inverse of Shapiro's isomorphism in homology is corestriction of the unit.* The inverse of
+the isomorphism $`H_n(G, \operatorname{Ind}_S^G A) \cong H_n(S, A)` of {name}`groupHomology.indIso`
+is the change-of-group map along $`S \le G` induced by the unit
+$`A \longrightarrow \operatorname{Res}_S \operatorname{Ind}_S^G A`, $`a \mapsto 1 \otimes a`, of
+induction–restriction. -/
 theorem indIso_inv (n : ℕ) :
     (indIso S A n).inv =
       -- Universes pinned: an unsolved `max ?w u u = u` makes this statement slow to elaborate.
@@ -137,10 +153,11 @@ theorem indIso_inv (n : ℕ) :
     (HomologicalComplex.homologyMap_comp _ _ n).symm).trans
     (congrArg (HomologicalComplex.homologyMap · n) (shapiroChains S A))
 
-/-- **Maps out of an induced representation through Shapiro's lemma.** For a morphism
-`f : Ind_S^G A ⟶ B` of `G`-representations, the inverse of Shapiro's isomorphism
-`Hₙ(G, Ind_S^G A) ≅ Hₙ(S, A)` followed by the map induced by `f` is the change-of-group map along
-`S ≤ G` induced by the unit `A ⟶ Res_S Ind_S^G A` followed by `f`. -/
+/-- *Maps out of an induced representation through Shapiro's lemma.* For a morphism
+$`f : \operatorname{Ind}_S^G A \longrightarrow B` of {lean}`G`-representations, the inverse of
+Shapiro's isomorphism $`H_n(G, \operatorname{Ind}_S^G A) \cong H_n(S, A)` followed by the map
+induced by {lean}`f` is the change-of-group map along $`S \le G` induced by the unit
+$`A \longrightarrow \operatorname{Res}_S \operatorname{Ind}_S^G A` followed by {lean}`f`. -/
 @[reassoc]
 theorem indIso_inv_comp_map {B : Rep.{u} k G} (f : ind.{u, u, u, u} S.subtype A ⟶ B) (n : ℕ) :
     (indIso S A n).inv ≫ map (MonoidHom.id G) f n =
@@ -150,10 +167,12 @@ theorem indIso_inv_comp_map {B : Rep.{u} k G} (f : ind.{u, u, u, u} S.subtype A 
   exact (map_comp (C := B) S.subtype (MonoidHom.id G)
     ((indResAdjunction.{u, u, u, u} k S.subtype).unit.app A) f n).symm
 
-/-- **Corestriction through Shapiro's lemma.** For a `G`-representation `B`, the inverse of
-Shapiro's isomorphism `Hₙ(G, Ind_S^G Res_S B) ≅ Hₙ(S, Res_S B)` followed by the map induced by the
-counit `Ind_S^G Res_S B ⟶ B` of induction–restriction is corestriction
-`Hₙ(S, Res_S B) ⟶ Hₙ(G, B)`. -/
+/-- *Corestriction through Shapiro's lemma.* For a {lean}`G`-representation {lean}`B`, the inverse
+of Shapiro's isomorphism
+$`H_n(G, \operatorname{Ind}_S^G \operatorname{Res}_S B) \cong H_n(S, \operatorname{Res}_S B)`
+followed by the map induced by the counit
+$`\operatorname{Ind}_S^G \operatorname{Res}_S B \longrightarrow B` of induction–restriction is
+corestriction $`H_n(S, \operatorname{Res}_S B) \longrightarrow H_n(G, B)`. -/
 @[reassoc]
 theorem indIso_inv_comp_map_counit (B : Rep.{u} k G) (n : ℕ) :
     (indIso S (res S.subtype B) n).inv ≫
@@ -163,8 +182,9 @@ theorem indIso_inv_comp_map_counit (B : Rep.{u} k G) (n : ℕ) :
   -- `(MonoidHom.id G).comp S.subtype` is `S.subtype` by definition.
   rfl
 
-/-- **The inverse of Shapiro's isomorphism is natural in the coefficients**: for a morphism
-`φ : A ⟶ B` of `S`-representations, it intertwines the maps induced by `φ` and by `Ind_S^G φ`. -/
+/-- *The inverse of Shapiro's isomorphism is natural in the coefficients*: for a morphism
+$`\varphi : A \longrightarrow B` of {lean}`S`-representations, it intertwines the maps induced by
+{lean}`φ` and by $`\operatorname{Ind}_S^G \varphi`. -/
 @[reassoc]
 theorem indIso_inv_naturality {B : Rep.{u} k S} (φ : A ⟶ B) (n : ℕ) :
     map (MonoidHom.id S) φ n ≫ (indIso S B n).inv =
@@ -175,8 +195,8 @@ theorem indIso_inv_naturality {B : Rep.{u} k S} (φ : A ⟶ B) (n : ℕ) :
   refine map_congr rfl ?_ n
   exact congrArg (·.hom.toLinearMap) ((indResAdjunction k S.subtype).unit.naturality φ)
 
-/-- **Shapiro's isomorphism is natural in the coefficients**: `indIso_inv_naturality` for
-`(indIso S A n).hom`. -/
+/-- *Shapiro's isomorphism is natural in the coefficients*: {name}`indIso_inv_naturality` for
+{lean}`(indIso S A n).hom`. -/
 @[reassoc]
 theorem indIso_hom_naturality {B : Rep.{u} k S} (φ : A ⟶ B) (n : ℕ) :
     map (MonoidHom.id G) ((indFunctor k S.subtype).map φ) n ≫ (indIso S B n).hom =

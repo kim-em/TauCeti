@@ -9,41 +9,45 @@ public import TauCeti.RepresentationTheory.Induction.Brauer.PSection
 public import TauCeti.RepresentationTheory.Induction.Spanning
 import TauCeti.RingTheory.RootsOfUnity.Adjoin
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer's induction theorem
 
-For a finite group `G` over an algebraically closed field of characteristic zero, every virtual
+For a finite group $`G` over an algebraically closed field of characteristic zero, every virtual
 character is an integral combination of characters induced from elementary subgroups.  In the
 canonical lattice API this says
 
-`indVirtualCharacters k G (fun E ↦ IsElementary E) = virtualCharacters k G`.
+$`\operatorname{indVirtualCharacters}(k, G, \operatorname{IsElementary}) = \operatorname{virtualCharacters}(k, G)`.
 
-The local input is `TauCeti.exists_mem_span_indVirtualCharacters_isPElementary_not_dvd`.  For a
-prime `p` it supplies a natural-number-valued function `ψ`, none of whose values is divisible by
-`p`, in the cyclotomic span of the characters induced from `p`-elementary subgroups.  If `S` is the
-finite set of values of `ψ`, then
+The local input is {name}`TauCeti.exists_mem_span_indVirtualCharacters_isPElementary_not_dvd`. For a
+prime $`p` it supplies a natural-number-valued function $`\psi`, none of whose values is divisible
+by $`p`, in the cyclotomic span of the characters induced from $`p`-elementary subgroups. If $`S` is
+the finite set of values of $`\psi`, then
 
-`           ∏ n in S, (n - ψ) = 0`.
+$`\prod_{n \in S} (n - \psi) = 0`.
 
-The induced-character span is closed under multiplication.  Expanding the product therefore puts
-the constant `∏ n in S, n` in that span, and this constant is prime to `p`.  The prime-by-prime
-criterion from `TauCeti.RepresentationTheory.Induction.Ideal` then gives the integral theorem.
+The induced-character span is closed under multiplication. Expanding the product therefore puts the
+constant $`\prod_{n \in S} n` in that span, and this constant is prime to $`p`. The prime-by-prime
+criterion from {module}`TauCeti.RepresentationTheory.Induction.Ideal` then gives the integral
+theorem.
 
 ## Main results
 
-* `TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_isElementary`: **Brauer's
-  induction theorem**, in virtual-character lattice form.
-* `TauCeti.ClassFunction.character_mem_indCharacterSpanInt_isElementary`: **Brauer's induction
-  theorem**, in character-level form.
-* `TauCeti.ClassFunction.indVirtualCharacterDirectSumAddHom_isElementary_surjective`: the direct
-  sum of induction maps from elementary subgroups is surjective.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_isElementary`: *Brauer's
+  induction theorem*, in virtual-character lattice form.
+* {forward}`TauCeti.ClassFunction.character_mem_indCharacterSpanInt_isElementary`: *Brauer's
+  induction theorem*, in character-level form.
+* {forward}`TauCeti.ClassFunction.indVirtualCharacterDirectSumAddHom_isElementary_surjective`: the
+  direct sum of induction maps from elementary subgroups is surjective.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Part II,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Part II,
   Section 10.3, Theorem 18.
-* I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976), Chapter 8.
+* I. M. Isaacs, _Character Theory of Finite Groups_, AMS Chelsea (1976), Chapter 8.
 -/
 
 public section
@@ -76,7 +80,7 @@ private theorem prod_nsmul_one_sub_mem_span (A : Subring k) (P : Subgroup G → 
       simp only [id_eq, nsmul_eq_mul, Nat.cast_mul]
       ring
 
-/-- **Brauer's induction theorem.** Over an algebraically closed field of characteristic zero,
+/-- *Brauer's induction theorem.* Over an algebraically closed field of characteristic zero,
 every virtual character of a finite group is an integral combination of virtual characters
 induced from elementary subgroups. -/
 theorem indVirtualCharacters_eq_virtualCharacters_isElementary [CharZero k] [IsAlgClosed k] :
@@ -122,7 +126,7 @@ theorem indVirtualCharacters_eq_virtualCharacters_isElementary [CharZero k] [IsA
   rw [hprod, zero_sub] at hrel
   simpa only [m] using neg_mem_iff.mp hrel
 
-/-- **Brauer's induction theorem, character form.** Every character is an integral combination of
+/-- *Brauer's induction theorem, character form.* Every character is an integral combination of
 characters induced from irreducible characters of elementary subgroups. -/
 theorem character_mem_indCharacterSpanInt_isElementary [CharZero k] [IsAlgClosed k]
     (V : FDRep k G) : V.character ∈ indCharacterSpanInt k G (fun E ↦ IsElementary E) := by
@@ -135,7 +139,7 @@ theorem character_mem_indCharacterSpanInt_isElementary [CharZero k] [IsAlgClosed
 
 /-- The direct sum of induction maps from elementary subgroups is surjective. This is the
 direct-sum formulation of
-`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_isElementary`. -/
+{name}`TauCeti.ClassFunction.indVirtualCharacters_eq_virtualCharacters_isElementary`. -/
 theorem indVirtualCharacterDirectSumAddHom_isElementary_surjective [CharZero k] [IsAlgClosed k] :
     Function.Surjective
       (indVirtualCharacterDirectSumAddHom k G (fun E ↦ IsElementary E)) :=

@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.LSPath.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-integer stretching of Lakshmibai–Seshadri paths
 
-Multiplying the shape of an LS path by a positive integer preserves its directions and
-breaks: the stabilizer quotient is unchanged, and every bond is multiplied by that integer.
-Thus an integral break-chain remains integral. The resulting map `LSPath.stretch` is injective
-and its realization is the linear dilation of the original path, not its concatenation power.
+Multiplying the shape of an LS path by a positive integer preserves its directions and breaks: the
+stabilizer quotient is unchanged, and every bond is multiplied by that integer. Thus an integral
+break-chain remains integral. The resulting map
+{forward (full := TauCeti.LSPath.stretch)}`LSPath.stretch` is injective and its realization is the
+linear dilation of the original path, not its concatenation power.
 
 This constructs stretching on LS encodings. It does not assert that stretching is a strict
 crystal morphism: in the similarity theorem a root operator corresponds to an iterated root
@@ -21,7 +25,7 @@ operator, rather than to a single root operator.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§4–5 (LS paths and stretching).
 -/
 
@@ -68,7 +72,7 @@ private theorem isAChain_map_nsmul {a : ℚ} (n : ℕ)
     (hentry k.castSucc) (hentry k.succ)).trans hz
 
 /-- Stretch an LS path by a positive integer, leaving its directions and break times unchanged.
-All its break-chain bonds are multiplied by `n`. -/
+All its break-chain bonds are multiplied by {lean}`n`. -/
 noncomputable def stretch (π : LSPath P b lam) (n : ℕ) (hn : 0 < n) :
     LSPath P b (n • lam) := by
   let liftDir := P.minimalCosetRepNsmulEquiv b lam n hn.ne'
@@ -181,7 +185,9 @@ theorem toPLPath_stretch (π : LSPath P b lam) (n : ℕ) (hn : 0 < n) :
   simp only [toPLPath_def, timed_stretch, PLPath.map_ofSegments, List.map_map,
     Function.comp_def, LinearMap.smul_apply, LinearMap.id_apply]
 
-/-- Realizing the straight LS path of shape `n • λ` dilates the straight path of `λ` by `n`. -/
+/-- Realizing the straight LS path of shape $`n \cdot \lambda` dilates the straight path of
+$`\lambda` by {lean}`n`.
+-/
 theorem toPLPath_straight_nsmul (lam : M) (n : ℕ) :
     (straight (n • lam) : LSPath P b (n • lam)).toPLPath 𝕜 f =
       (PLPath.straight 𝕜 (f lam)).map ((n : 𝕜) • LinearMap.id) := by

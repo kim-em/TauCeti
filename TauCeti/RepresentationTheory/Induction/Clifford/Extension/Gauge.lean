@@ -9,11 +9,13 @@ public import TauCeti.GroupTheory.GroupExtension.Gauge
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Commutant
 public import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Splitting
 
+set_option doc.verso true
+
 /-!
 # Neutral gauges for the Clifford extension
 
-For a representation `A` of a normal subgroup, changing a section of its canonical
-Clifford extension by units of `CategoryTheory.End A` conjugates the commutant
+For a representation $`A` of a normal subgroup, changing a section of its canonical
+Clifford extension by units of $`\operatorname{End}(A)` conjugates the commutant
 automorphisms and transforms the factors by the noncommutative gauge formula.
 An ordinary inertia action extending the specified normal-subgroup action exists exactly
 when a normalized gauge makes those factors trivial.
@@ -26,7 +28,7 @@ between ordinary inertia actions and splittings of the canonical Clifford extens
 
 ## References
 
-G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985).
+G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985).
 -/
 
 public section
@@ -70,7 +72,7 @@ theorem commutantAction_gauge_mul (s : (groupExtension A).Section)
 
 /-- The specified normal-subgroup action extends to its inertia group exactly when a
 normalized commutant-unit gauge neutralizes the factors of a normalized Clifford section.
-The extended action has the same underlying vector space and the same `N`-action. -/
+The extended action has the same underlying vector space and the same {lean}`N`-action. -/
 theorem exists_inertiaExtension_iff_exists_gauge (s : (groupExtension A).Section)
     (hs : s 1 = 1) :
     (∃ ρ : Representation k (inertia A) A,

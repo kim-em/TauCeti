@@ -10,53 +10,60 @@ public import TauCeti.GroupTheory.Perm.AlternatingCharacter
 public import TauCeti.RepresentationTheory.Induction.Inertia
 public import TauCeti.RepresentationTheory.Induction.LinearCharacter
 public import TauCeti.RepresentationTheory.Induction.Mackey.LinearCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Clifford theory along `A₄ ◁ S₄`: the inertia group of a linear character
+# Clifford theory along $`A_4 \triangleleft S_4`: the inertia group of a linear character
 
 The alternating group is normal in the symmetric group, so Clifford theory applies to the pair
-`alternatingGroup α ◁ Equiv.Perm α`, and the first thing it asks for is the **inertia group** of a
-representation of the normal subgroup. This file computes it for a linear character: for a
-*nontrivial* `χ : alternatingGroup α →* kˣ`,
+$`\operatorname{alternatingGroup}(\alpha) \triangleleft \operatorname{Perm}(\alpha)`, and the
+first thing it asks for is the *inertia group* of a representation of the normal subgroup. This
+file computes it for a linear character: for a _nontrivial_ monoid homomorphism $`\chi` from
+{name}`alternatingGroup` $`\alpha` to the units $`k^\times`,
 
-`inertia (FDRep.ofLinearCharacter χ) = alternatingGroup α`,
+$`\operatorname{inertia}(\operatorname{FDRep.ofLinearCharacter}(\chi)) = \operatorname{alternatingGroup}(\alpha)`,
 
-the smallest value Clifford theory allows, `TauCeti.le_inertia` giving the other inclusion for
-free. The computation is the group theory of `TauCeti.GroupTheory.Perm.AlternatingCharacter`: an
-odd permutation inverts every linear character of the alternating group, so it moves a nontrivial
-one, and `χ` and `χ⁻¹` are two distinct characters making up one conjugation orbit.
+the smallest value Clifford theory allows, {name}`TauCeti.le_inertia` giving the other inclusion for
+free. The computation is the group theory of
+{module}`TauCeti.GroupTheory.Perm.AlternatingCharacter`: an odd permutation inverts every linear
+character of the alternating group, so it moves a nontrivial one, and $`\chi` and $`\chi^{-1}` are
+two distinct characters making up one conjugation orbit.
 
 A minimal inertia group is exactly what the Mackey irreducibility criterion for an induced linear
-character wants, so `Ind` of a nontrivial `χ` is irreducible; and induction from a subgroup of
-index two doubles the dimension, so what it produces is a **two-dimensional irreducible
-representation** of `Equiv.Perm α`.
-That dimension count needs nothing new: `TauCeti.finrank_indFDRep_ofLinearCharacter` and
-`alternatingGroup.index_eq_two` give it in one step wherever it is wanted.
+character wants, so $`\operatorname{Ind}` of a nontrivial $`\chi` is irreducible; and induction from
+a subgroup of index two doubles the dimension, so what it produces is a *two-dimensional irreducible
+representation* of {forward_lean}`Equiv.Perm α`. That dimension count needs nothing new:
+{name}`TauCeti.finrank_indFDRep_ofLinearCharacter` and {name}`alternatingGroup.index_eq_two` give it
+in one step wherever it is wanted.
 
-For `Nat.card α = 4` this is the `A₄ ◁ S₄` case, and it is not vacuous:
-`TauCeti.exists_monoidHom_alternatingGroup_ne_one` produces a nontrivial linear character of `A₄`
-from the identification of its commutator subgroup with the Klein four subgroup. The `example`
-closing the file records that case: over an algebraically closed field of characteristic zero, `S₄`
-has a two-dimensional irreducible representation induced from `A₄`.
+For {forward_lean}`Nat.card α = 4` this is the $`A_4 \triangleleft S_4` case, and it is not vacuous:
+{name}`TauCeti.exists_monoidHom_alternatingGroup_ne_one` produces a nontrivial linear character of
+$`A_4` from the identification of its commutator subgroup with the Klein four subgroup. The
+{name (full := Lean.Parser.Command.example)}`example` closing the file records that case: over an
+algebraically closed field of characteristic zero, $`S_4` has a two-dimensional irreducible
+representation induced from $`A_4`.
 
-That the nontrivial linear characters of `A₄` are *exactly* `χ` and `χ⁻¹`, and so form a single
-`S₄`-orbit rather than merely a pair inside one, is the character count
-`TauCeti.card_monoidHom_alternatingGroup` and its consequence
-`TauCeti.exists_comp_conjNormal_alternatingGroup_eq`, proved with the rest of the group theory in
-`TauCeti.GroupTheory.Perm.AlternatingCharacter`. One further fact about the pair `A₄ ◁ S₄` lies
-outside the scope of this file: that the three-dimensional irreducible of `A₄` is `S₄`-fixed, the
-case of the Clifford correspondence complementary to the one treated here.
+That the nontrivial linear characters of $`A_4` are _exactly_ $`\chi` and $`\chi^{-1}`, and so form
+a single $`S_4`-orbit rather than merely a pair inside one, is the character count
+{name}`TauCeti.card_monoidHom_alternatingGroup` and its consequence
+{name}`TauCeti.exists_comp_conjNormal_alternatingGroup_eq`, proved with the rest of the group theory
+in {module}`TauCeti.GroupTheory.Perm.AlternatingCharacter`. One further fact about the pair
+$`A_4 \triangleleft S_4` lies outside the scope of this file: that the three-dimensional irreducible
+of $`A_4` is $`S_4`-fixed, the case of the Clifford correspondence complementary to the one treated
+here.
 
 ## Main statements
 
-* `TauCeti.inertia_ofLinearCharacter_alternatingGroup`: **the inertia group of a nontrivial linear
-  character of the alternating group is the alternating group.**
-* `TauCeti.simple_indFDRep_ofLinearCharacter_alternatingGroup`: **a nontrivial linear character of
-  the alternating group induces irreducibly** to the symmetric group.
+* {forward}`TauCeti.inertia_ofLinearCharacter_alternatingGroup`: *the inertia group of a nontrivial
+  linear character of the alternating group is the alternating group.*
+* {forward}`TauCeti.simple_indFDRep_ofLinearCharacter_alternatingGroup`: *a nontrivial linear
+  character of the alternating group induces irreducibly* to the symmetric group.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Chapter 8.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Chapter 8.
 -/
 
 public section
@@ -71,8 +78,8 @@ section Inertia
 
 variable {α k : Type u} [DecidableEq α] [Fintype α] [CommRing k]
 
-/-- **The inertia group of a nontrivial linear character of the alternating group is the
-alternating group itself**, the smallest value Clifford theory allows. This is the hypothesis the
+/-- *The inertia group of a nontrivial linear character of the alternating group is the
+alternating group itself*, the smallest value Clifford theory allows. This is the hypothesis the
 Mackey irreducibility criterion for an induced linear character asks for. -/
 theorem inertia_ofLinearCharacter_alternatingGroup {χ : alternatingGroup α →* kˣ} (hχ : χ ≠ 1) :
     inertia (FDRep.ofLinearCharacter (k := k) χ) = alternatingGroup α := by
@@ -90,10 +97,10 @@ section Irreducible
 
 variable {α k : Type u} [DecidableEq α] [Fintype α] [Field k] [IsAlgClosed k] [CharZero k]
 
-/-- **A nontrivial linear character of the alternating group induces irreducibly to the symmetric
-group.** What it induces to is two-dimensional, by `TauCeti.finrank_indFDRep_ofLinearCharacter` and
-`alternatingGroup.index_eq_two`, so this exhibits a two-dimensional irreducible representation of
-the symmetric group. -/
+/-- *A nontrivial linear character of the alternating group induces irreducibly to the symmetric
+group.* What it induces to is two-dimensional, by {name}`TauCeti.finrank_indFDRep_ofLinearCharacter`
+and {name}`alternatingGroup.index_eq_two`, so this exhibits a two-dimensional irreducible
+representation of the symmetric group. -/
 theorem simple_indFDRep_ofLinearCharacter_alternatingGroup {χ : alternatingGroup α →* kˣ}
     (hχ : χ ≠ 1) : Simple (indFDRep (FDRep.ofLinearCharacter (k := k) χ)) :=
   (simple_indFDRep_ofLinearCharacter_iff χ).mpr fun _ hs =>

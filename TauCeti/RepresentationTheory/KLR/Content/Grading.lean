@@ -9,13 +9,15 @@ public import TauCeti.RepresentationTheory.KLR.Content.Basic
 public import TauCeti.RepresentationTheory.KLR.Grading
 public import TauCeti.RingTheory.Idempotents.Corner.Grading
 
+set_option doc.verso true
+
 /-!
 # Grading the fixed-content quiver Hecke algebras
 
-The content idempotent `e(ν)` is homogeneous of degree zero. Consequently the block
-`R(ν) = e(ν) Rₙ e(ν)` inherits the integer grading of `Rₙ` for homogeneous parameters.
+The content idempotent $`e(\nu)` is homogeneous of degree zero. Consequently the block
+$`R(\nu) = e(\nu) R_n e(\nu)` inherits the integer grading of $`R_n` for homogeneous parameters.
 Compression to a block preserves degrees and is surjective in every degree. The product
-decomposition of `Rₙ` into its content blocks restricts to a linear equivalence in each degree.
+decomposition of $`R_n` into its content blocks restricts to a linear equivalence in each degree.
 
 The pieces are defined for arbitrary parameters by intersecting the block with the ambient
 coloured-word spans. Their multiplication and the degree formulas do not require homogeneity;
@@ -23,9 +25,9 @@ only the direct-sum decomposition into degrees requires homogeneous parameters.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
-  §2.1, for the grading of `R(ν)`.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
+  §2.1, for the grading of $`R(\nu)`.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
 -/
 
 public section
@@ -43,7 +45,7 @@ theorem contentIdempotent_mem_gradedPiece (ν : I →₀ ℕ) :
   rw [contentIdempotent_def]
   exact sum_mem fun i _ => e_mem_gradedPiece P i
 
-/-- The degree-`d` piece of the fixed-content algebra `R(ν)`. -/
+/-- The degree-{lean}`d` piece of the fixed-content algebra $`R(\nu)`. -/
 def contentGradedPiece (ν : I →₀ ℕ) (d : ℤ) :
     Submodule k (isIdempotentElem_contentIdempotent (P := P) (n := n) ν).Corner :=
   (isIdempotentElem_contentIdempotent ν).grading (gradedPiece P n) d
@@ -72,7 +74,7 @@ theorem compress_e_mem_contentGradedPiece (ν : I →₀ ℕ) (i : Fin n → I) 
     (isIdempotentElem_contentIdempotent ν).compress (e i) ∈ contentGradedPiece P ν 0 :=
   compress_mem_contentGradedPiece P ν (e_mem_gradedPiece P i)
 
-/-- Coloured dots in a content block have degree `2d_(iᵣ)`. -/
+/-- Coloured dots in a content block have degree $`2d_{i_r}`. -/
 theorem compress_y_mul_e_mem_contentGradedPiece (ν : I →₀ ℕ) (r : Fin n) (i : Fin n → I) :
     (isIdempotentElem_contentIdempotent ν).compress (y r * e i) ∈
       contentGradedPiece P ν (2 * A.symmetrizer (i r)) :=
@@ -91,7 +93,7 @@ theorem isInternal_contentGradedPiece (hP : P.IsHomogeneous) (ν : I →₀ ℕ)
   let : Fact P.IsHomogeneous := ⟨hP⟩
   exact IsIdempotentElem.isInternal_grading _ _ (contentIdempotent_mem_gradedPiece P ν)
 
-/-- The integer grading on `R(ν)` for homogeneous parameters. -/
+/-- The integer grading on $`R(\nu)` for homogeneous parameters. -/
 instance [Fact P.IsHomogeneous] (ν : I →₀ ℕ) :
     GradedAlgebra (contentGradedPiece P (n := n) ν) :=
   (isInternal_contentGradedPiece P Fact.out ν).gradedAlgebra
@@ -107,7 +109,7 @@ theorem val_decompose_contentGradedPiece [Fact P.IsHomogeneous] (ν : I →₀ �
       (gradedPiece P n)) := inferInstanceAs (GradedAlgebra (contentGradedPiece P ν))
   exact IsIdempotentElem.val_decompose_grading _ _ _ _
 
-/-- Projection from `Rₙ` onto `R(ν)` as a graded algebra map. -/
+/-- Projection from $`R_n` onto $`R(\nu)` as a graded algebra map. -/
 def contentProjection [Fact P.IsHomogeneous] (ν : I →₀ ℕ) :
     gradedPiece P n →ₐᵍ[k] contentGradedPiece P (n := n) ν := by
   letI : GradedAlgebra ((isIdempotentElem_contentIdempotent (P := P) ν).grading
@@ -146,7 +148,7 @@ theorem contentProjection_surjective_on_piece [Fact P.IsHomogeneous] (ν : I →
   rw [← GradedAlgHom.coe_toAlgHom, IsIdempotentElem.compressGradedAlgHom_toAlgHom] at hyx
   exact hyx
 
-/-- For homogeneous parameters, each homogeneous piece of a fixed-content algebra `R(ν)` is the
+/-- For homogeneous parameters, each homogeneous piece of a fixed-content algebra $`R(\nu)` is the
 image of the piece of the same degree of the quiver Hecke algebra under the content projection. -/
 theorem contentGradedPiece_eq_map [Fact P.IsHomogeneous] (ν : I →₀ ℕ) (d : ℤ) :
     contentGradedPiece P (n := n) ν d =
@@ -156,7 +158,7 @@ theorem contentGradedPiece_eq_map [Fact P.IsHomogeneous] (ν : I →₀ ℕ) (d 
     exact ⟨y, hy, rfl⟩
   · exact (contentProjection P ν).map_mem hy
 
-/-- An element is homogeneous of degree `d` exactly when all of its content components are. -/
+/-- An element is homogeneous of degree {lean}`d` exactly when all of its content components are. -/
 theorem mem_gradedPiece_iff_contentAlgEquiv (d : ℤ) (x : QuiverHeckeAlgebra P n) :
     x ∈ gradedPiece P n d ↔
       ∀ ν : Finset.univ.image (content (I := I) (n := n)),

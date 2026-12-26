@@ -12,42 +12,53 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Connecting
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.DimensionShift
 public import TauCeti.RepresentationTheory.Rep.Trivial
 import TauCeti.RepresentationTheory.Coinduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting class of a character
 
-Let `G` be a finite group. A character `χ : Gᵃᵇ → ℚ/ℤ` is a homomorphism `G → ℚ/ℤ`, which is a
-class in `H¹(G, ℚ/ℤ)` for the trivial action. The connecting map of the sequence
-`0 → ℤ → ℚ → ℚ/ℤ → 0` of trivial `G`-modules sends it to a class `δχ ∈ H²(G, ℤ)`, which is read
-in the Tate group of degree `2`.
+Let $`G` be a finite group. A character $`\chi : G^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}` is a
+homomorphism $`G \to \mathbb{Q}/\mathbb{Z}`, which is a class in $`H^1(G, \mathbb{Q}/\mathbb{Z})`
+for the trivial action. The connecting map of the sequence
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0` of trivial $`G`-modules sends it
+to a class $`\delta\chi \in H^2(G, \mathbb{Z})`, which is read in the Tate group of degree $`2`.
 
-The character also has a canonical invariant representative in the first upward dimension shift
-of `ℚ/ℤ`, whose connecting image is its standard Tate degree-one class. This identifies `δχ` with
-the Tate connecting map of `0 → ℤ → ℚ → ℚ/ℤ → 0` applied to that class.
+The character also has a canonical invariant representative in the first upward dimension shift of
+$`\mathbb{Q}/\mathbb{Z}`, whose connecting image is its standard Tate degree-one class. This
+identifies $`\delta\chi` with the Tate connecting map of
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0` applied to that class.
 
-As elsewhere in this development, `ℚ/ℤ` is the rational circle `AddCircle (1 : ℚ)`.
+As elsewhere in this development, $`\mathbb{Q}/\mathbb{Z}` is the rational circle
+{lean}`AddCircle (1 : ℚ)`.
 
 ## Main definitions
 
-* `TauCeti.TateCohomology.characterConnectingClass`: the connecting class `δχ ∈ H²(G, ℤ)` of a
-  character `χ : Gᵃᵇ → ℚ/ℤ`, in the Tate group of degree `2`, as an additive map in `χ`.
-* `TauCeti.TateCohomology.characterDimensionShift`: the canonical invariant in the first upward
-  dimension shift of `ℚ/ℤ` attached to a character, as an additive map in the character.
+* {forward}`TauCeti.TateCohomology.characterConnectingClass`: the connecting class
+  $`\delta\chi \in H^2(G, \mathbb{Z})` of a character
+  $`\chi : G^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}`, in the Tate group of degree $`2`, as an
+  additive map in $`\chi`.
+* {forward}`TauCeti.TateCohomology.characterDimensionShift`: the canonical invariant in the first
+  upward dimension shift of $`\mathbb{Q}/\mathbb{Z}` attached to a character, as an additive map in
+  the character.
 
 ## Main results
 
-* `TauCeti.TateCohomology.characterConnectingClass_def`: `δχ` is the connecting map of
-  `Rep.ratAddCircleShortComplex` applied to the class of `χ` in `H¹(G, ℚ/ℤ)`, read in Tate
-  cohomology.
-* `TauCeti.TateCohomology.dimensionShiftUpIso_characterDimensionShift`: the connecting
-  isomorphism sends `characterDimensionShift` to the standard Tate degree-one class of `χ`.
-* `TauCeti.TateCohomology.characterConnectingClass_eq_tateδ`: `δχ` is the Tate connecting map
-  applied to the standard Tate degree-one class of `χ`.
+* {forward}`TauCeti.TateCohomology.characterConnectingClass_def`: $`\delta\chi` is the connecting
+  map of {name}`Rep.ratAddCircleShortComplex` applied to the class of $`\chi` in
+  $`H^1(G, \mathbb{Q}/\mathbb{Z})`, read in Tate cohomology.
+* {forward}`TauCeti.TateCohomology.dimensionShiftUpIso_characterDimensionShift`: the connecting
+  isomorphism sends
+  {forward (full := TauCeti.TateCohomology.characterDimensionShift)}`characterDimensionShift` to the
+  standard Tate degree-one class of $`\chi`.
+* {forward}`TauCeti.TateCohomology.characterConnectingClass_eq_tateδ`: $`\delta\chi` is the Tate
+  connecting map applied to the standard Tate degree-one class of $`\chi`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §3.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §3.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public noncomputable section
@@ -58,10 +69,13 @@ namespace TauCeti.TateCohomology
 
 variable (G : Type) [Group G] [Fintype G]
 
-/-- The **connecting class** `δχ ∈ H²(G, ℤ)` of a character `χ : Gᵃᵇ → ℚ/ℤ` of a finite group `G`,
-in the Tate group of degree `2`: the image of `χ`, as a class in `H¹(G, ℚ/ℤ)` for the trivial
-action, under the connecting map of `0 → ℤ → ℚ → ℚ/ℤ → 0`. The character is read on `G` through
-the abelianization map `G → Gᵃᵇ`. It is additive in the character. -/
+/-- The *connecting class* $`\delta\chi \in H^2(G, \mathbb{Z})` of a character
+$`\chi : G^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}` of a finite group {lean}`G`, in the Tate group
+of degree $`2`: the image of $`\chi`, as a class in $`H^1(G, \mathbb{Q}/\mathbb{Z})` for the trivial
+action, under the connecting map of
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`. The character is read on
+{lean}`G` through the abelianization map $`G \to G^{\mathrm{ab}}`. It is additive in the character.
+-/
 def characterConnectingClass :
     (Additive (Group.Abelianization G) →+ AddCircle (1 : ℚ)) →+ tateCohomology (Rep.trivial ℤ G
         ℤ) 2 :=
@@ -73,8 +87,9 @@ def characterConnectingClass :
           (Rep.trivial ℤ G (AddCircle (1 : ℚ)))).inv.hom.toAddMonoidHom.comp <|
         AddMonoidHom.compHom' Group.Abelianization.of.toAdditive
 
-/-- The connecting class of `χ` is the connecting map applied to the class of `G → Gᵃᵇ → ℚ/ℤ`
-in `H¹(G, ℚ/ℤ)`, carried to Tate cohomology by the comparison of positive degrees. -/
+/-- The connecting class of {lean}`χ` is the connecting map applied to the class of
+$`G \to G^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}` in $`H^1(G, \mathbb{Q}/\mathbb{Z})`, carried to
+Tate cohomology by the comparison of positive degrees. -/
 theorem characterConnectingClass_def (χ : Additive (Group.Abelianization G) →+ AddCircle (1 : ℚ)) :
     characterConnectingClass G χ =
       (_root_.TateCohomology.isoGroupCohomology 2).inv.app (Rep.trivial ℤ G ℤ)
@@ -85,9 +100,9 @@ theorem characterConnectingClass_def (χ : Additive (Group.Abelianization G) →
 
 private abbrev ratCircleRep : Rep ℤ G := Rep.trivial ℤ G (AddCircle (1 : ℚ))
 
-/-- The canonical invariant in the first upward dimension shift of `ℚ/ℤ` attached to a
-character. Its image under the dimension-shift isomorphism is the Tate degree-one class obtained
-from the ordinary character class in `H¹(G, ℚ/ℤ)`. -/
+/-- The canonical invariant in the first upward dimension shift of $`\mathbb{Q}/\mathbb{Z}` attached
+to a character. Its image under the dimension-shift isomorphism is the Tate degree-one class
+obtained from the ordinary character class in $`H^1(G, \mathbb{Q}/\mathbb{Z})`. -/
 def characterDimensionShift
     : (Additive (Group.Abelianization G) →+ AddCircle (1 : ℚ)) →+
       (dimensionShiftUp (Rep.ratAddCircleShortComplex G).X₃).ρ.invariants where
@@ -128,8 +143,8 @@ def characterDimensionShift
     simp only [AddMonoidHom.add_apply, ← Pi.add_def, map_add, AddMemClass.coe_add]
 
 omit [Fintype G] in
-/-- The underlying value of `characterDimensionShift` is the image in the first upward dimension
-shift of the coinduced function `g ↦ χ(g)`. -/
+/-- The underlying value of {name}`characterDimensionShift` is the image in the first upward
+dimension shift of the coinduced function $`g \mapsto \chi(g)`. -/
 @[simp]
 theorem coe_characterDimensionShift
     (χ : Additive (Group.Abelianization G) →+ AddCircle (1 : ℚ)) :
@@ -139,7 +154,7 @@ theorem coe_characterDimensionShift
           χ (Additive.ofMul (Group.Abelianization.of g))) :=
   (rfl)
 
-/-- The connecting isomorphism sends `characterDimensionShift` to the standard Tate
+/-- The connecting isomorphism sends {name}`characterDimensionShift` to the standard Tate
 degree-one class of the character. -/
 theorem dimensionShiftUpIso_characterDimensionShift
     (χ : Additive (Group.Abelianization G) →+ AddCircle (1 : ℚ)) :

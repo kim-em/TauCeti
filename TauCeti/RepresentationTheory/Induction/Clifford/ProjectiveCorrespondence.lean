@@ -9,62 +9,70 @@ public import TauCeti.RepresentationTheory.Induction.Clifford.TensorFactorizatio
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Representations over `A` from projective representations of the inertia quotient
+# Representations over $`A` from projective representations of the inertia quotient
 
-Let `N` be a normal subgroup of `G`, let `A` be a finite-dimensional representation of `N`, and
-let `ρ` be a projective extension of `A` to its inertia group `T = inertia A`, compatible with `N`,
-whose factor set is inflated from a factor set `β` on the inertia quotient `T/N`
-(`TauCeti.IsProjectiveInertiaExtension`). Every projective representation `U` of `T/N` on a space
-`X` with the inverse factor set `β⁻¹` gives a linear representation `ρ ⊗ U` of `T` on `A ⊗ X`
-(`TauCeti.IsProjectiveInertiaExtension.tensorRep`), on which `N` acts through `A` alone.
-`TauCeti.IsProjectiveInertiaExtension.tensorRepEquiv` shows that every irreducible representation of
-`T` lying over an irreducible `A` is of this form, with `U` the conjugation action on
-`Hom_N(A, W)`. This file proves the converse, for an irreducible `A` over an algebraically closed
-field.
+Let $`N` be a normal subgroup of $`G`, let $`A` be a finite-dimensional representation of $`N`, and
+let $`\rho` be a projective extension of $`A` to its inertia group $`T = \operatorname{inertia}(A)`,
+compatible with $`N`, whose factor set is inflated from a factor set $`\beta` on the inertia
+quotient $`T/N` ({name}`TauCeti.IsProjectiveInertiaExtension`). Every projective representation $`U`
+of $`T/N` on a space $`X` with the inverse factor set $`\beta^{-1}` gives a linear representation
+$`\rho \otimes U` of $`T` on $`A \otimes X`
+({name}`TauCeti.IsProjectiveInertiaExtension.tensorRep`), on which $`N` acts through $`A` alone.
+{name}`TauCeti.IsProjectiveInertiaExtension.tensorRepEquiv` shows that every irreducible
+representation of $`T` lying over an irreducible $`A` is of this form, with $`U` the conjugation
+action on $`\operatorname{Hom}_N(A, W)`. This file proves the converse, for an irreducible $`A` over
+an algebraically closed field.
 
-* `U` is recovered from `A ⊗ X`: the map `y ↦ (x ↦ x ⊗ y)` identifies `X` with
-  `Hom_N(A, A ⊗ X)`, and it carries `U` to the conjugation action of `T/N` there. The proof
-  compares this map with evaluation `A ⊗ Hom_N(A, A ⊗ X) → A ⊗ X`, which is injective by Burnside's
-  density theorem and is a left inverse of `x ⊗ y ↦ x ⊗ (x' ↦ x' ⊗ y)`; since `A` is a nonzero
-  vector space, tensoring with it reflects bijectivity.
-* `A ⊗ X` is irreducible if and only if `U` is, that is, `X` is nonzero and has no `U`-invariant
-  subspaces other than `0` and `X`. A `U`-invariant subspace `p` gives the subrepresentation
-  `A ⊗ p`. Conversely, a nonzero subrepresentation of `A ⊗ X` contains, by density, all of
-  `A ⊗ y` for some nonzero `y`, and the vectors `y` with this property form a `U`-invariant
-  subspace.
+* $`U` is recovered from $`A \otimes X`: the map $`y \mapsto (x \mapsto x \otimes y)` identifies
+  $`X` with $`\operatorname{Hom}_N(A, A \otimes X)`, and it carries $`U` to the conjugation action
+  of $`T/N` there. The proof compares this map with evaluation
+  $`A \otimes \operatorname{Hom}_N(A, A \otimes X) \to A \otimes X`, which is injective by
+  Burnside's density theorem and is a left inverse of
+  $`x \otimes y \mapsto x \otimes (x' \mapsto x' \otimes y)`; since $`A` is a nonzero vector space,
+  tensoring with it reflects bijectivity.
+* $`A \otimes X` is irreducible if and only if $`U` is, that is, $`X` is nonzero and has no
+  $`U`-invariant subspaces other than $`0` and $`X`. A $`U`-invariant subspace $`p` gives the
+  subrepresentation $`A \otimes p`. Conversely, a nonzero subrepresentation of $`A \otimes X`
+  contains, by density, all of $`A \otimes y` for some nonzero $`y`, and the vectors $`y` with this
+  property form a $`U`-invariant subspace.
 
-Together with `TauCeti.IsProjectiveInertiaExtension.tensorRepEquiv`, this identifies the irreducible
-representations of `T` lying over `A` with the irreducible projective representations of `T/N`
-whose factor set is `β⁻¹`, the inverse of a cocycle representing the Clifford obstruction
-`TauCeti.cliffordObstruction A hScalar`, with `hScalar` supplied by Schur's lemma:
-`σ ↦ Hom_N(A, σ)` and `U ↦ A ⊗ U` are mutually inverse up to
-isomorphism.
+Together with {name}`TauCeti.IsProjectiveInertiaExtension.tensorRepEquiv`, this identifies the
+irreducible representations of $`T` lying over $`A` with the irreducible projective representations
+of $`T/N` whose factor set is $`\beta^{-1}`, the inverse of a cocycle representing the Clifford
+obstruction {name}`TauCeti.cliffordObstruction` applied to $`A` and $`hScalar`, with the hypothesis
+$`hScalar` supplied by Schur's lemma: $`\sigma \mapsto \operatorname{Hom}_N(A, \sigma)` and
+$`U \mapsto A \otimes U` are mutually inverse up to isomorphism.
 
 ## Main definitions
 
-* `TauCeti.IsProjectiveInertiaExtension.tmulIntertwining`: the linear map
-  `X → Hom_N(A, A ⊗ X)`, `y ↦ (x ↦ x ⊗ y)`.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.tmulIntertwining`: the linear map
+  $`X \to \operatorname{Hom}_N(A, A \otimes X)`, $`y \mapsto (x \mapsto x \otimes y)`.
 
 ## Main results
 
-* `TauCeti.IsProjectiveInertiaExtension.tensorRep_inclusion_tmul`: `N` acts on `A ⊗ X` through
-  `A` alone.
-* `TauCeti.IsProjectiveInertiaExtension.homAction_tmulIntertwining`: `tmulIntertwining` carries
-  `U` to the conjugation action of the inertia quotient on `Hom_N(A, A ⊗ X)`.
-* `TauCeti.IsProjectiveInertiaExtension.tmulIntertwining_bijective`: for an irreducible `A` over
-  an algebraically closed field, `X ≃ Hom_N(A, A ⊗ X)`.
-* `TauCeti.IsProjectiveInertiaExtension.isIrreducible_tensorRep_iff`: `A ⊗ X` is irreducible if
-  and only if `U` is.
-* `TauCeti.IsProjectiveInertiaExtension.eq_bot_or_eq_top_of_homAction_mem`: the multiplicity space
-  `Hom_N(A, W)` of an irreducible `W` lying over `A` is an irreducible projective representation
-  of the inertia quotient.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.tensorRep_inclusion_tmul`: $`N` acts on
+  $`A \otimes X` through $`A` alone.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.homAction_tmulIntertwining`:
+  {forward (full := TauCeti.IsProjectiveInertiaExtension.tmulIntertwining)}`tmulIntertwining`
+  carries $`U` to the conjugation action of the inertia quotient on
+  $`\operatorname{Hom}_N(A, A \otimes X)`.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.tmulIntertwining_bijective`: for an irreducible
+  $`A` over an algebraically closed field, $`X \simeq \operatorname{Hom}_N(A, A \otimes X)`.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.isIrreducible_tensorRep_iff`: $`A \otimes X` is
+  irreducible if and only if $`U` is.
+* {forward}`TauCeti.IsProjectiveInertiaExtension.eq_bot_or_eq_top_of_homAction_mem`: the
+  multiplicity space $`\operatorname{Hom}_N(A, W)` of an irreducible $`W` lying over $`A` is an
+  irreducible projective representation of the inertia quotient.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976), Chapter 11.
-* G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985).
+* I. M. Isaacs, _Character Theory of Finite Groups_, AMS Chelsea (1976), Chapter 11.
+* G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985).
 -/
 
 public section
@@ -89,8 +97,8 @@ variable {k : Type u} {G : Type v} [CommRing k] [Group G] {N : Subgroup G} [N.No
 
 include h
 
-/-- **`N` acts on `A ⊗ X` through `A` alone**: `ρ` restricts to `A` on `N`, and `N` is trivial in
-the inertia quotient, on which `U` is defined. -/
+/-- *{lean}`N` acts on $`A \otimes X` through {lean}`A` alone*: {lean}`ρ` restricts to {lean}`A` on
+{lean}`N`, and {lean}`N` is trivial in the inertia quotient, on which {lean}`U` is defined. -/
 theorem tensorRep_inclusion_tmul (n : N) (x : A) (y : X) :
     h.tensorRep hU (Subgroup.inclusion (le_inertia A) n) (x ⊗ₜ y) = A.ρ n x ⊗ₜ y := by
   have hn : ((Subgroup.inclusion (le_inertia A) n : inertia A) :
@@ -98,10 +106,11 @@ theorem tensorRep_inclusion_tmul (n : N) (x : A) (y : X) :
     (QuotientGroup.eq_one_iff _).2 (Subgroup.mem_subgroupOf.2 n.property)
   rw [tensorRep_tmul, h.apply_inclusion, hn, hU.map_one, FunLike.coe_one_eq_id, id_eq]
 
-/-- **Vectors of `X` as `N`-intertwiners into `A ⊗ X`**: `y` gives `x ↦ x ⊗ y`, an intertwiner
-from `A` to the restriction of `ρ ⊗ U` to `N`. For an irreducible `A` over an algebraically closed
-field this identifies `X` with `Hom_N(A, A ⊗ X)`
-(`TauCeti.IsProjectiveInertiaExtension.tmulIntertwining_bijective`). -/
+/-- *Vectors of {lean}`X` as {lean}`N`-intertwiners into $`A \otimes X`*: $`y` gives
+$`x \mapsto x \otimes y`, an intertwiner from {lean}`A` to the restriction of $`\rho \otimes U` to
+{lean}`N`. For an irreducible {lean}`A` over an algebraically closed field this identifies {lean}`X`
+with $`\operatorname{Hom}_N(A, A \otimes X)`
+({forward}`TauCeti.IsProjectiveInertiaExtension.tmulIntertwining_bijective`). -/
 noncomputable def tmulIntertwining :
     X →ₗ[k] IntertwiningMap A.ρ ((h.tensorRep hU).comp (Subgroup.inclusion (le_inertia A))) where
   toFun y := ((TensorProduct.mk k A X).flip y).intertwiningMap_of_isIntertwiningMap _ _
@@ -113,16 +122,17 @@ noncomputable def tmulIntertwining :
 theorem tmulIntertwining_apply_apply (y : X) (x : A) : h.tmulIntertwining hU y x = x ⊗ₜ y :=
   (rfl)
 
-/-- **`tmulIntertwining` intertwines `U` with the conjugation action of the inertia quotient on
-`Hom_N(A, A ⊗ X)`**, so `U` is recovered from `ρ ⊗ U`. -/
+/-- *{name}`tmulIntertwining` intertwines {lean}`U` with the conjugation action of the inertia
+quotient on $`\operatorname{Hom}_N(A, A \otimes X)`*, so {lean}`U` is recovered from
+$`\rho \otimes U`. -/
 @[simp]
 theorem homAction_tmulIntertwining (q : inertia A ⧸ N.subgroupOf (inertia A)) (y : X) :
     h.homAction (h.tensorRep hU) q (h.tmulIntertwining hU y) = h.tmulIntertwining hU (U q y) := by
   induction q using QuotientGroup.induction_on with | H t =>
   exact IntertwiningMap.ext (LinearMap.ext fun x ↦ by simp)
 
-/-- Acting by `N` on the left factor of `A ⊗ X` preserves every subrepresentation of `ρ ⊗ U`,
-since `N` acts on `A ⊗ X` through `A`. -/
+/-- Acting by {lean}`N` on the left factor of $`A \otimes X` preserves every subrepresentation of
+$`\rho \otimes U`, since {lean}`N` acts on $`A \otimes X` through {lean}`A`. -/
 private theorem rTensor_mem {W : Subrepresentation (h.tensorRep hU)} (n : N) {w : A ⊗[k] X}
     (hw : w ∈ W.toSubmodule) : (A.ρ n).rTensor X w ∈ W.toSubmodule := by
   have hn : (A.ρ n).rTensor X = h.tensorRep hU (Subgroup.inclusion (le_inertia A) n) :=
@@ -145,8 +155,9 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] {N : Subgroup G} [N.Norma
 
 include h
 
-/-- **`X` is the multiplicity space of `A` in `A ⊗ X`**: for an irreducible `A` over an
-algebraically closed field, `y ↦ (x ↦ x ⊗ y)` is a bijection `X → Hom_N(A, A ⊗ X)`. -/
+/-- *{lean}`X` is the multiplicity space of {lean}`A` in $`A \otimes X`*: for an irreducible
+{lean}`A` over an algebraically closed field, $`y \mapsto (x \mapsto x \otimes y)` is a bijection
+$`X \to \operatorname{Hom}_N(A, A \otimes X)`. -/
 theorem tmulIntertwining_bijective : Function.Bijective (h.tmulIntertwining hU) := by
   have : Nontrivial A := (FDRep.isIrreducible_of_simple A).nontrivial
   -- Evaluating `x ⊗ (x' ↦ x' ⊗ y)` returns `x ⊗ y`.
@@ -160,8 +171,8 @@ theorem tmulIntertwining_bijective : Function.Bijective (h.tmulIntertwining hU) 
   rw [← Module.FaithfullyFlat.lTensor_bijective_iff_bijective k A]
   exact ⟨Function.LeftInverse.injective hleft, fun w ↦ ⟨_, hinj (hleft _)⟩⟩
 
-/-- A `U`-invariant subspace `p` of `X` gives the subrepresentation `A ⊗ p` of `ρ ⊗ U`, so when
-`ρ ⊗ U` is irreducible, `p` is `⊥` or `⊤`. -/
+/-- A {lean}`U`-invariant subspace {lean}`p` of {lean}`X` gives the subrepresentation $`A \otimes p`
+of $`\rho \otimes U`, so when $`\rho \otimes U` is irreducible, {lean}`p` is $`\bot` or $`\top`. -/
 private theorem eq_bot_or_eq_top_of_isIrreducible (hirr : (h.tensorRep hU).IsIrreducible)
     (p : Submodule k X) (hp : ∀ q, ∀ y ∈ p, U q y ∈ p) : p = ⊥ ∨ p = ⊤ := by
   have : Nontrivial A := (FDRep.isIrreducible_of_simple A).nontrivial
@@ -191,9 +202,10 @@ private theorem eq_bot_or_eq_top_of_isIrreducible (hirr : (h.tensorRep hU).IsIrr
       obtain ⟨⟨y', hy'⟩, rfl⟩ := hsurj y
       exact hy')
 
-/-- If the only `U`-invariant subspaces of `X` are `⊥` and `⊤`, a nonzero subrepresentation `W` of
-`ρ ⊗ U` is everything: by density it contains `A ⊗ m` for some `m ≠ 0`, and the `y` with
-`A ⊗ y ⊆ W` form a `U`-invariant subspace. -/
+/-- If the only {lean}`U`-invariant subspaces of {lean}`X` are $`\bot` and $`\top`, a nonzero
+subrepresentation {lean}`W` of $`\rho \otimes U` is everything: by density it contains
+$`A \otimes m` for some $`m \ne 0`, and the $`y` with $`A \otimes y \subseteq W` form a
+{lean}`U`-invariant subspace. -/
 private theorem eq_top_of_ne_bot
     (hirr : ∀ p : Submodule k X, (∀ q, ∀ y ∈ p, U q y ∈ p) → p = ⊥ ∨ p = ⊤)
     {W : Subrepresentation (h.tensorRep hU)} (hW : W ≠ ⊥) : W = ⊤ := by
@@ -218,9 +230,10 @@ private theorem eq_top_of_ne_bot
   rintro _ ⟨x, y, rfl⟩
   exact hmem_p.1 (hp ▸ Submodule.mem_top) x
 
-/-- **`ρ ⊗ U` is irreducible exactly when `U` is**: for an irreducible `A` over an algebraically
-closed field, the representation `ρ ⊗ U` of the inertia group on `A ⊗ X` is irreducible if and only
-if `X` is nonzero and its only subspaces invariant under every `U q` are `⊥` and `⊤`. -/
+/-- *$`\rho \otimes U` is irreducible exactly when {lean}`U` is*: for an irreducible {lean}`A` over
+an algebraically closed field, the representation $`\rho \otimes U` of the inertia group on
+$`A \otimes X` is irreducible if and only if {lean}`X` is nonzero and its only subspaces invariant
+under every $`U(q)` are $`\bot` and $`\top`. -/
 theorem isIrreducible_tensorRep_iff :
     (h.tensorRep hU).IsIrreducible ↔
       Nontrivial X ∧ ∀ p : Submodule k X, (∀ q, ∀ y ∈ p, U q y ∈ p) → p = ⊥ ∨ p = ⊤ := by
@@ -244,10 +257,10 @@ theorem isIrreducible_tensorRep_iff :
     exact Submodule.mem_top
   rwa [← hbt, Subrepresentation.toSubmodule_bot, Submodule.mem_bot] at hmem
 
-/-- **The multiplicity space of an irreducible representation lying over `A` is an irreducible
-projective representation of the inertia quotient**: if `σ` is irreducible and admits a nonzero
-`N`-intertwiner from `A`, the only subspaces of `Hom_N(A, W)` invariant under the conjugation action
-of the inertia quotient are `⊥` and `⊤`. -/
+/-- *The multiplicity space of an irreducible representation lying over {lean}`A` is an irreducible
+projective representation of the inertia quotient*: if {lean}`σ` is irreducible and admits a nonzero
+{lean}`N`-intertwiner from {lean}`A`, the only subspaces of $`\operatorname{Hom}_N(A, W)` invariant
+under the conjugation action of the inertia quotient are $`\bot` and $`\top`. -/
 theorem eq_bot_or_eq_top_of_homAction_mem {W : Type w} [AddCommGroup W] [Module k W]
     (σ : Representation k (inertia A) W) [σ.IsIrreducible]
     {φ : IntertwiningMap A.ρ (σ.comp (Subgroup.inclusion (le_inertia A)))} (hφ : φ ≠ 0)

@@ -8,46 +8,54 @@ module
 public import TauCeti.RepresentationTheory.KLR.Cyclotomic.Resolution.Differential
 import Mathlib.Tactic.NoncommRing
 import TauCeti.RingTheory.TwoSidedIdeal.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic ideal between distinct last colours
 
-On `n + 1` strands let `e(n, i)` be the idempotent selecting the colour sequences whose last
-colour is `i`, the placement of the one-strand idempotent `e(i)` on the last strand. Let
-`I^Λₙ` be the cyclotomic ideal of `Rₙ`, placed on the first `n` strands of `Rₙ₊₁`. The left ideal
-`Rₙ₊₁ I^Λₙ` and the right ideal `I^Λₙ Rₙ₊₁` that it generates are both contained in the cyclotomic
-ideal `I^Λₙ₊₁`. For distinct colours `i ≠ j` the corner `e(n, i) I^Λₙ₊₁ e(n, j)` contains nothing
-more: it is the corner of `Rₙ₊₁ I^Λₙ + I^Λₙ Rₙ₊₁`.
+On $`n + 1` strands let $`e(n, i)` be the idempotent selecting the colour sequences whose last
+colour is $`i`, the placement of the one-strand idempotent $`e(i)` on the last strand. Let
+$`I^{\Lambda}_n` be the cyclotomic ideal of $`R_n`, placed on the first $`n` strands of $`R_{n+1}`.
+The left ideal $`R_{n+1} I^{\Lambda}_n` and the right ideal $`I^{\Lambda}_n R_{n+1}` that it
+generates are both contained in the cyclotomic ideal $`I^{\Lambda}_{n+1}`. For distinct colours
+$`i \ne j` the corner $`e(n, i) I^{\Lambda}_{n+1} e(n, j)` contains nothing more: it is the corner
+of $`R_{n+1} I^{\Lambda}_n + I^{\Lambda}_n R_{n+1}`.
 
-Thus the corner `e(n, i) R^Λₙ₊₁ e(n, j)` of the cyclotomic quotient, which computes the
-composite `EᵢFⱼ R^Λₙ` of cyclotomic induction and restriction, is the quotient of
-`e(n, i) Rₙ₊₁ e(n, j)` by the corner of `Rₙ₊₁ I^Λₙ + I^Λₙ Rₙ₊₁`. Kang and Kashiwara combine this
-with the Mackey decomposition `e(n, i) Rₙ₊₁ e(n, j) ≅ Rₙ e(n - 1, j) ⊗_(Rₙ₋₁) e(n - 1, i) Rₙ`,
-under which the same quotient computes `FⱼEᵢ R^Λₙ`, to obtain the isomorphism `FⱼEᵢ ≅ EᵢFⱼ` for
-`i ≠ j`. The Mackey decomposition itself is not proved here.
+Thus the corner $`e(n, i) R^{\Lambda}_{n+1} e(n, j)` of the cyclotomic quotient, which computes the
+composite $`E_iF_j R^{\Lambda}_n` of cyclotomic induction and restriction, is the quotient of
+$`e(n, i) R_{n+1} e(n, j)` by the corner of $`R_{n+1} I^{\Lambda}_n + I^{\Lambda}_n R_{n+1}`. Kang
+and Kashiwara combine this with the Mackey decomposition
+$`e(n, i) R_{n+1} e(n, j) \cong R_n e(n - 1, j) \otimes_{R_{n-1}} e(n - 1, i) R_n`, under which the
+same quotient computes $`F_jE_i R^{\Lambda}_n`, to obtain the isomorphism $`F_jE_i \cong E_iF_j` for
+$`i \ne j`. The Mackey decomposition itself is not proved here.
 
 The proof expands both sides over shuffles. Modulo the left ideal, the cyclotomic factor
-`a^Λ(y₁)` times any element is `a^Λ(y₁) ψ₁ ⋯ ψₙ` times an element of the image of `Rₙ ⊗ R₁`
-(`exists_cyclotomicFactor_mul_eq_add`). Reflecting by the anti-involution `ω`, any element times
-`a^Λ(y₁)` is, modulo the right ideal, an element of that image times `ψₙ ⋯ ψ₁ a^Λ(y₁)`.
-What remains is `ψₙ ⋯ ψ₁ a^Λ(y₁) ψ₁ ⋯ ψₙ`. The two crossing words move the last strand to the
-first, so cutting down by `e(n, i)` and `e(n, j)` leaves the product of the first-strand
-idempotents of colours `i` and `j`, which is zero.
+$`a^{\Lambda}(y_1)` times any element is $`a^{\Lambda}(y_1) \psi_1 \cdots \psi_n` times an element
+of the image of $`R_n \otimes R_1`
+({name (full := TauCeti.KLR.QuiverHeckeAlgebra.exists_cyclotomicFactor_mul_eq_add)}`exists_cyclotomicFactor_mul_eq_add`).
+Reflecting by the anti-involution $`\omega`, any element times $`a^{\Lambda}(y_1)` is, modulo the
+right ideal, an element of that image times $`\psi_n \cdots \psi_1 a^{\Lambda}(y_1)`. What remains
+is $`\psi_n \cdots \psi_1 a^{\Lambda}(y_1) \psi_1 \cdots \psi_n`. The two crossing words move the
+last strand to the first, so cutting down by $`e(n, i)` and $`e(n, j)` leaves the product of the
+first-strand idempotents of colours $`i` and $`j`, which is zero.
 
 Everything holds over every commutative coefficient ring and for all parameters.
 
 ## Main statements
 
-* `TauCeti.KLR.QuiverHeckeAlgebra.blockMap_e_mul_mul_blockMap_e_mem_sup`: for `i ≠ j`,
-  `e(n, i) z e(n, j)` lies in `Rₙ₊₁ I^Λₙ + I^Λₙ Rₙ₊₁` for every `z` in `I^Λₙ₊₁`.
-* `TauCeti.KLR.QuiverHeckeAlgebra.mkAlgHom_blockMap_e_mul_mul_blockMap_e_eq_zero_iff`: for
-  `i ≠ j`, an element of the corner `e(n, i) Rₙ₊₁ e(n, j)` vanishes in `R^Λₙ₊₁` exactly when it
-  lies in `Rₙ₊₁ I^Λₙ + I^Λₙ Rₙ₊₁`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.blockMap_e_mul_mul_blockMap_e_mem_sup`: for $`i \ne j`,
+  $`e(n, i) z e(n, j)` lies in $`R_{n+1} I^{\Lambda}_n + I^{\Lambda}_n R_{n+1}` for every $`z` in
+  $`I^{\Lambda}_{n+1}`.
+* {forward}`TauCeti.KLR.QuiverHeckeAlgebra.mkAlgHom_blockMap_e_mul_mul_blockMap_e_eq_zero_iff`: for
+  $`i \ne j`, an element of the corner $`e(n, i) R_{n+1} e(n, j)` vanishes in $`R^{\Lambda}_{n+1}`
+  exactly when it lies in $`R_{n+1} I^{\Lambda}_n + I^{\Lambda}_n R_{n+1}`.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
-  Khovanov–Lauda–Rouquier algebras*, Invent. Math. **190** (2012), proof of Theorem 5.1,
+  Khovanov–Lauda–Rouquier algebras*, Invent. Math. *190* (2012), proof of Theorem 5.1,
   equation (5.2).
 -/
 
@@ -116,10 +124,11 @@ private theorem blockMap_e_mul_mul_cyclotomicFactor_mul_mem_sup {i j : I} (hij :
   rw [hsplit, mul_add, mul_add, add_mul, add_mul, hzero, add_zero]
   exact add_mem (Submodule.mem_sup_left hL) (Submodule.mem_sup_right hR)
 
-/-- **The cyclotomic ideal between distinct last colours.** For colours `i ≠ j`, cutting an
-element of the cyclotomic ideal `I^Λₙ₊₁` down by the last-colour idempotents `e(n, i)` on the
-left and `e(n, j)` on the right gives an element of `Rₙ₊₁ I^Λₙ + I^Λₙ Rₙ₊₁`, the sum of the
-left and right ideals generated by the cyclotomic ideal of the first `n` strands. -/
+/-- *The cyclotomic ideal between distinct last colours.* For colours $`i \ne j`, cutting an element
+of the cyclotomic ideal $`I^{\Lambda}_{n+1}` down by the last-colour idempotents $`e(n, i)` on the
+left and $`e(n, j)` on the right gives an element of
+$`R_{n+1} I^{\Lambda}_n + I^{\Lambda}_n R_{n+1}`, the sum of the left and right ideals generated by
+the cyclotomic ideal of the first {lean}`n` strands. -/
 theorem blockMap_e_mul_mul_blockMap_e_mem_sup {i j : I} (hij : i ≠ j)
     {z : QuiverHeckeAlgebra P (n + 1)} (hz : z ∈ cyclotomicIdeal P (n + 1) Λ) :
     blockMap P n 1 (n + 1) (by omega) (e fun _ ↦ i) * z *
@@ -143,10 +152,11 @@ theorem blockMap_e_mul_mul_blockMap_e_mem_sup {i j : I} (hij : i ≠ j)
   rw [← cyclotomicFactor_mul_e, ← mul_assoc u, mul_assoc _ (e c)]
   exact blockMap_e_mul_mul_cyclotomicFactor_mul_mem_sup hij u (e c * v)
 
-/-- **The corner `e(n, i) R^Λₙ₊₁ e(n, j)` for distinct colours.** For colours `i ≠ j`, an element
-of the corner `e(n, i) Rₙ₊₁ e(n, j)` vanishes in the cyclotomic quotient `R^Λₙ₊₁` exactly when it
-lies in `Rₙ₊₁ I^Λₙ + I^Λₙ Rₙ₊₁`, the sum of the left and right ideals generated by the cyclotomic
-ideal of the first `n` strands. -/
+/-- *The corner $`e(n, i) R^{\Lambda}_{n+1} e(n, j)` for distinct colours.* For colours $`i \ne j`,
+an element of the corner $`e(n, i) R_{n+1} e(n, j)` vanishes in the cyclotomic quotient
+$`R^{\Lambda}_{n+1}` exactly when it lies in $`R_{n+1} I^{\Lambda}_n + I^{\Lambda}_n R_{n+1}`, the
+sum of the left and right ideals generated by the cyclotomic ideal of the first {lean}`n` strands.
+-/
 theorem mkAlgHom_blockMap_e_mul_mul_blockMap_e_eq_zero_iff {i j : I} (hij : i ≠ j)
     (x : QuiverHeckeAlgebra P (n + 1)) :
     CyclotomicQuiverHeckeAlgebra.mkAlgHom (Λ := Λ)

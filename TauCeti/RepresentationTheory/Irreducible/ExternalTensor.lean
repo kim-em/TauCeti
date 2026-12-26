@@ -13,61 +13,70 @@ import TauCeti.Algebra.TensorProduct.SimpleModule
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RepresentationTheory.Simple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible representations of a product of monoids
 
-Let `G` and `H` be monoids and `k` a field. The external tensor product `ρ ⊠ σ` of irreducible
-representations `ρ` of `G` and `σ` of `H` is an irreducible representation of `G × H` when `k` is
-algebraically closed and `ρ` is finite-dimensional (`Representation.isIrreducible_externalTensor`).
-This file proves the converse classification:
+Let $`G` and $`H` be monoids and $`k` a field. The external tensor product $`\rho \boxtimes \sigma`
+of irreducible representations $`\rho` of $`G` and $`\sigma` of $`H` is an irreducible
+representation of $`G \times H` when $`k` is algebraically closed and $`\rho` is finite-dimensional
+({name}`Representation.isIrreducible_externalTensor`). This file proves the converse classification:
 
 * over an algebraically closed field, every finite-dimensional irreducible representation of
-  `G × H` is equivalent to such an external tensor product of finite-dimensional irreducible
-  representations (`Representation.exists_isIrreducible_nonempty_equiv_externalTensor`);
-* over any field, `ρ ⊠ σ` and `ρ' ⊠ σ'`, with all four factors irreducible, are equivalent exactly
-  when `ρ ≅ ρ'` and `σ ≅ σ'` (`Representation.nonempty_equiv_externalTensor_iff`).
+  $`G \times H` is equivalent to such an external tensor product of finite-dimensional irreducible
+  representations ({forward}`Representation.exists_isIrreducible_nonempty_equiv_externalTensor`);
+* over any field, $`\rho \boxtimes \sigma` and $`\rho' \boxtimes \sigma'`, with all four factors
+  irreducible, are equivalent exactly when $`\rho \cong \rho'` and $`\sigma \cong \sigma'`
+  ({forward}`Representation.nonempty_equiv_externalTensor_iff`).
 
-Over an algebraically closed field, where each `V ⊠ W` of finite-dimensional simple factors is
-simple by `Representation.isIrreducible_externalTensor`, these say that `(V, W) ↦ V ⊠ W` is a
-bijection from pairs of isomorphism classes of simple objects of `FDRep k G` and `FDRep k H` onto
-the isomorphism classes of simple objects of `FDRep k (G × H)`; the existence and uniqueness of the
-factors is `FDRep.externalTensor_classification`. No finiteness, compactness or
-semisimplicity of the monoids is assumed. For topological monoids the factors of a continuous
-representation are again continuous (`FDRep.exists_isContinuous_iso_externalTensor`), so for
-compact groups this describes the irreducible classes of the representation ring `R(G × H)`
-through those of `R(G)` and `R(H)`.
+Over an algebraically closed field, where each $`V \boxtimes W` of finite-dimensional simple factors
+is simple by {name}`Representation.isIrreducible_externalTensor`, these say that
+$`(V, W) \mapsto V \boxtimes W` is a bijection from pairs of isomorphism classes of simple objects
+of {name}`FDRep` $`k` $`G` and {name}`FDRep` $`k` $`H` onto the isomorphism classes of simple
+objects of {name}`FDRep` $`k` $`(G \times H)`; the existence and uniqueness of the factors is
+{forward}`FDRep.externalTensor_classification`. No finiteness, compactness or semisimplicity of the
+monoids is assumed. For topological monoids the factors of a continuous representation are again
+continuous
+({name (scope := "TauCeti.RepresentationTheory.FDRep.Continuous.External")}`FDRep.exists_isContinuous_iso_externalTensor`),
+so for compact groups this describes the irreducible classes of the representation ring
+$`R(G \times H)` through those of $`R(G)` and $`R(H)`.
 
 ## The argument
 
-A representation `τ` of `G × H` on `U` is a module over `k[G × H]`, hence over `k[G] ⊗[k] k[H]`
-through `TauCeti.MonoidAlgebra.prodTensorBialgEquiv`; there `a ⊗ b` acts by `a` through `G × 1` and
-by `b` through `1 × H`. A subspace stable under this algebra is stable under every `τ (g, h)`, so
-`U` is a simple module when `τ` is irreducible. Flath's factorization of simple modules over a
-tensor product of algebras (`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`) writes such a
-finite-dimensional module as `V ⊗[k] W` for simple modules `V` over `k[G]` and `W` over `k[H]`,
-which are irreducible representations of `G` and `H`
-(`TauCeti.Representation.isIrreducible_ofModule'_iff`). Conversely, on `V ⊗[k] W` the algebra
-`k[G] ⊗[k] k[H]` acts through `ρ ⊠ σ`, and an equivalence of representations of `G × H` commutes
-with this action, so the uniqueness of the factors of a tensor product of simple modules
-(`TauCeti.nonempty_linearEquiv_of_tensorPairAction_equiv`) gives the uniqueness statement.
+A representation $`\tau` of $`G \times H` on $`U` is a module over $`k[G \times H]`, hence over
+$`k[G] \otimes_{k} k[H]` through {name}`TauCeti.MonoidAlgebra.prodTensorBialgEquiv`; there
+$`a \otimes b` acts by $`a` through $`G \times 1` and by $`b` through $`1 \times H`. A subspace
+stable under this algebra is stable under every $`\tau (g, h)`, so $`U` is a simple module when
+$`\tau` is irreducible. Flath's factorization of simple modules over a tensor product of algebras
+({name}`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`) writes such a finite-dimensional
+module as $`V \otimes_{k} W` for simple modules $`V` over $`k[G]` and $`W` over $`k[H]`, which are
+irreducible representations of $`G` and $`H`
+({name}`TauCeti.Representation.isIrreducible_ofModule'_iff`). Conversely, on $`V \otimes_{k} W` the
+algebra $`k[G] \otimes_{k} k[H]` acts through $`\rho \boxtimes \sigma`, and an equivalence of
+representations of $`G \times H` commutes with this action, so the uniqueness of the factors of a
+tensor product of simple modules ({name}`TauCeti.nonempty_linearEquiv_of_tensorPairAction_equiv`)
+gives the uniqueness statement.
 
 ## Main results
 
-* `Representation.exists_isIrreducible_nonempty_equiv_externalTensor`: every finite-dimensional
-  irreducible representation of `G × H` over an algebraically closed field is an external tensor
-  product of finite-dimensional irreducible representations.
-* `Representation.nonempty_equiv_externalTensor_iff`: external tensor products of irreducible
-  representations are equivalent exactly when their factors are.
-* `FDRep.externalTensor_classification`: every simple object of `FDRep k (G × H)` is an external
-  tensor product of simple objects, with factors unique up to isomorphism.
+* {forward}`Representation.exists_isIrreducible_nonempty_equiv_externalTensor`: every
+  finite-dimensional irreducible representation of $`G \times H` over an algebraically closed field
+  is an external tensor product of finite-dimensional irreducible representations.
+* {forward}`Representation.nonempty_equiv_externalTensor_iff`: external tensor products of
+  irreducible representations are equivalent exactly when their factors are.
+* {forward}`FDRep.externalTensor_classification`: every simple object of
+  {forward_lean}`FDRep k (G × H)` is an external tensor product of simple objects, with factors
+  unique up to isomorphism.
 
 ## References
 
-* D. Flath, *Decomposition of representations into tensor products*, in *Automorphic forms,
+* D. Flath, _Decomposition of representations into tensor products_, in *Automorphic forms,
   representations and L-functions*, Proc. Sympos. Pure Math. 33, Part 1 (1979), 179–183,
   Theorem 1.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   Exercise 2.36.
 -/
 
@@ -87,9 +96,10 @@ section OfModule
 
 variable {V : Type*} [AddCommGroup V] [Module k V] [Module k[G] V]
 
-/-- If `k[G]` acts on `V` through a representation `ρ`, as it does for
-`Module.compHom V ρ.asAlgebraHom.toRingHom`, then this action is compatible with that of `k`,
-`ofModule' V` recovers `ρ`, and `V` is a simple `k[G]`-module exactly when `ρ` is irreducible. -/
+/-- If $`k[G]` acts on {lean}`V` through a representation {lean}`ρ`, as it does for
+{lean}`Module.compHom V ρ.asAlgebraHom.toRingHom`, then this action is compatible with that of
+{lean}`k`, {name (full := Representation.ofModule')}`ofModule'` applied to {lean}`V` recovers
+{lean}`ρ`, and {lean}`V` is a simple $`k[G]`-module exactly when {lean}`ρ` is irreducible. -/
 private theorem exists_isScalarTower_ofModule'_eq (ρ : Representation k G V)
     (hV : ∀ (a : k[G]) (v : V), a • v = ρ.asAlgebraHom a v) :
     ∃ _ : IsScalarTower k k[G] V,
@@ -105,9 +115,9 @@ section TensorAlgebra
 variable {V W : Type*} [AddCommGroup V] [Module k V] [Module k[G] V] [IsScalarTower k k[G] V]
   [AddCommGroup W] [Module k W] [Module k[H] W] [IsScalarTower k k[H] W]
 
-/-- On a tensor product `V ⊗[k] W` of modules over `k[G]` and `k[H]`, the algebra
-`k[G] ⊗[k] k[H]` acts through the external tensor product of the representations they carry,
-transported along `k[G × H] ≃ₐ[k] k[G] ⊗[k] k[H]`. -/
+/-- On a tensor product $`V \otimes_{k} W` of modules over $`k[G]` and $`k[H]`, the algebra
+$`k[G] \otimes_{k} k[H]` acts through the external tensor product of the representations they carry,
+transported along {lean}`k[G × H] ≃ₐ[k] k[G] ⊗[k] k[H]`. -/
 private theorem tensorPairAction_eq_asAlgebraHom_comp :
     TauCeti.BialgebraModule.tensorPairAction k V W (A := k[G]) (B := k[H]) =
       ((ofModule' V).externalTensor (ofModule' W)).asAlgebraHom.comp
@@ -128,10 +138,10 @@ end TensorAlgebra
 variable {V W V' W' : Type*} [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
   [AddCommGroup V'] [Module k V'] [AddCommGroup W'] [Module k W']
 
-/-- **External tensor products of irreducibles are equivalent exactly when their factors are.**
-For representations `ρ`, `ρ'` of a monoid `G` and `σ`, `σ'` of a monoid `H`, all irreducible,
-`ρ ⊠ σ ≅ ρ' ⊠ σ'` if and only if `ρ ≅ ρ'` and `σ ≅ σ'`. No finiteness or algebraic closedness is
-needed. -/
+/-- *External tensor products of irreducibles are equivalent exactly when their factors are.* For
+representations {lean}`ρ`, {lean}`ρ'` of a monoid {lean}`G` and {lean}`σ`, {lean}`σ'` of a monoid
+{lean}`H`, all irreducible, $`\rho \boxtimes \sigma \cong \rho' \boxtimes \sigma'` if and only if
+$`\rho \cong \rho'` and $`\sigma \cong \sigma'`. No finiteness or algebraic closedness is needed. -/
 @[simp]
 theorem nonempty_equiv_externalTensor_iff (ρ : Representation k G V) (σ : Representation k H W)
     (ρ' : Representation k G V') (σ' : Representation k H W') [ρ.IsIrreducible] [σ.IsIrreducible]
@@ -168,11 +178,12 @@ theorem nonempty_equiv_externalTensor_iff (ρ : Representation k G V) (σ : Repr
   · simpa [hV, hV'] using f.map_smul (MonoidAlgebra.single g 1) v
   · simpa [hW, hW'] using f'.map_smul (MonoidAlgebra.single h 1) w
 
-/-- **Every irreducible representation of a product of monoids is an external tensor product.**
-Over an algebraically closed field `k`, a finite-dimensional irreducible representation `τ` of
-`G × H` is equivalent to `ρ ⊠ σ` for finite-dimensional irreducible representations `ρ` of `G` and
-`σ` of `H`, whose carriers lie in the universe of the carrier of `τ`. The factors are unique up to
-equivalence (`Representation.nonempty_equiv_externalTensor_iff`). -/
+/-- *Every irreducible representation of a product of monoids is an external tensor product.* Over
+an algebraically closed field {lean}`k`, a finite-dimensional irreducible representation {lean}`τ`
+of $`G \times H` is equivalent to $`\rho \boxtimes \sigma` for finite-dimensional irreducible
+representations $`\rho` of {lean}`G` and $`\sigma` of {lean}`H`, whose carriers lie in the universe
+of the carrier of {lean}`τ`. The factors are unique up to equivalence
+({name}`Representation.nonempty_equiv_externalTensor_iff`). -/
 theorem exists_isIrreducible_nonempty_equiv_externalTensor [IsAlgClosed k] {U : Type u}
     [AddCommGroup U] [Module k U] [FiniteDimensional k U] (τ : Representation k (G × H) U)
     [τ.IsIrreducible] :
@@ -219,8 +230,8 @@ universe u v w
 
 variable {k : Type u} {G : Type v} {H : Type w} [Field k] [Monoid G] [Monoid H]
 
-/-- **Every simple representation of a product of monoids is an external tensor product of simple
-representations**, over an algebraically closed field. The factors are unique up to
+/-- *Every simple representation of a product of monoids is an external tensor product of simple
+representations*, over an algebraically closed field. The factors are unique up to
 isomorphism. -/
 theorem externalTensor_classification [IsAlgClosed k] (X : FDRep k (G × H)) [Simple X] :
     ∃ (V : FDRep k G) (W : FDRep k H), Simple V ∧ Simple W ∧

@@ -9,85 +9,90 @@ public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.SurfaceGroup
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.SesquilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product pairing on the first cohomology of a closed surface group
 
-Let `π = S⁺(g, 0) = ⟨a₁, b₁, …, a_g, b_g | r⟩`, `r = [a₁, b₁] ⋯ [a_g, b_g]` with
-`[a, b] = a⁻¹ b⁻¹ a b`, be the fundamental group of the closed orientable surface of genus `g`
-(`TauCeti.SurfaceGroup.Orientable g 0`), let `ρ` be a representation of `π` on a module `V` over
-a commutative ring `k`, and let `B` be a `π`-invariant bilinear form on `V`. Pairing two
-one-cocycles `u`, `u'` through `B` and evaluating the cup product on the fundamental class of the
-surface gives a bilinear form on `H¹(π, V)`, which for the adjoint representation of a surface group
-representation into a compact Lie group is Goldman's symplectic form on the tangent space of the
-moduli space of flat connections. This file constructs it and proves Poincaré duality in degree
-one: when `k` is a field, `V` is finite-dimensional and `B` is nondegenerate, the pairing is
-nondegenerate; and over any commutative ring in which doubling is injective, it is alternating
-when `B` is symmetric.
+Let $`\pi = S^+(g, 0) = \langle a_1, b_1, \ldots, a_g, b_g | r\rangle`,
+$`r = [a_1, b_1] \cdots [a_g, b_g]` with $`[a, b] = a^{-1} b^{-1} a b`, be the fundamental group of
+the closed orientable surface of genus $`g` ({forward_lean}`TauCeti.SurfaceGroup.Orientable g 0`),
+let $`\rho` be a representation of $`\pi` on a module $`V` over a commutative ring $`k`, and let
+$`B` be a $`\pi`-invariant bilinear form on $`V`. Pairing two one-cocycles $`u`, $`u'` through $`B`
+and evaluating the cup product on the fundamental class of the surface gives a bilinear form on
+$`H^1(\pi, V)`, which for the adjoint representation of a surface group representation into a
+compact Lie group is Goldman's symplectic form on the tangent space of the moduli space of flat
+connections. This file constructs it and proves Poincaré duality in degree one: when $`k` is a
+field, $`V` is finite-dimensional and $`B` is nondegenerate, the pairing is nondegenerate; and over
+any commutative ring in which doubling is injective, it is alternating when $`B` is symmetric.
 
 ## The formula
 
 The fundamental class of the one-relator presentation is the bar two-chain that runs through the
-letters `y₁ ⋯ y₄g` of the relator: a letter `x` read at the prefix `p` contributes `[p | x]`, and
-a letter `x⁻¹` read at the prefix `p`, ending at `p x⁻¹`, contributes `-[p x⁻¹ | x]`. Evaluating
-the cup product `(u ∪ u')(p, x) = B (u p) (ρ p (u' x))` on it, the `i`-th handle
-`a⁻¹ b⁻¹ a b`, read after the product `q` of the earlier handles, contributes
+letters $`y_1 \cdots y_4g` of the relator: a letter $`x` read at the prefix $`p` contributes
+$`[p \mid x]`, and a letter $`x^{-1}` read at the prefix $`p`, ending at $`p x^{-1}`, contributes
+$`-[p x^{-1} | x]`. Evaluating the cup product $`(u \cup u')(p, x) = B(u(p), \rho(p, u'(x)))` on it,
+the $`i`-th handle $`a^{-1} b^{-1} a b`, read after the product $`q` of the earlier handles,
+contributes
 
-`B (u p₂) (ρ p₂ (u' a)) - B (u p₁) (ρ p₁ (u' a)) + B (u p₃) (ρ p₃ (u' b)) - B (u p₂) (ρ p₂ (u' b))`
+$`B(u(p_2), \rho(p_2, u'(a))) - B(u(p_1), \rho(p_1, u'(a))) + B(u(p_3), \rho(p_3, u'(b))) - B(u(p_2), \rho(p_2, u'(b)))`
 
-with `p₁ = q a⁻¹`, `p₂ = q a⁻¹ b⁻¹` and `p₃ = q a⁻¹ b⁻¹ a`. The formula makes sense for every
-tuple `v` of values at the generators, the cocycle `u` being replaced by the free cocycle
-`Representation.freeCocycle` of `v` on the free group (`Representation.orientableCupPairing`).
-For tuples it satisfies, for `B` invariant, writing `ω'` for the pairing built from
-`B.flip`:
+with $`p_1 = q a^{-1}`, $`p_2 = q a^{-1} b^{-1}` and $`p_3 = q a^{-1} b^{-1} a`. The formula makes
+sense for every tuple $`v` of values at the generators, the cocycle $`u` being replaced by the free
+cocycle {name}`Representation.freeCocycle` of $`v` on the free group
+({forward}`Representation.orientableCupPairing`). For tuples it satisfies, for $`B` invariant,
+writing $`\omega'` for the pairing built from {name}`LinearMap.flip` of $`B`:
 
-* `ω(v, v') + ω'(v', v) = B (c_v(r)) (c_{v'}(r))`, where `c_v(r)` is the Fox map of the relator
-  (`Representation.orientableCupPairing_add_swap`): the cup product is graded commutative up to
-  the coboundary of `w ↦ B (c_v w) (c_{v'} w)`;
-* `ω(δY, v) = -B Y (c_v(r))` for the tuple `δY = (ρ x Y - Y)ₓ` of a coboundary
-  (`Representation.orientableCupPairing_coboundary`);
-* `ω` is nondegenerate on `V^{2g}` when `B` is
-  (`Representation.nondegenerate_orientableCupPairing`): reading off the coefficients of the
-  values at `a_i` and `b_i` one handle at a time, a tuple pairing to zero with everything
+* $`\omega(v, v') + \omega'(v', v) = B (c_v(r)) (c_{v'}(r))`, where $`c_v(r)` is the Fox map of the
+  relator ({forward}`Representation.orientableCupPairing_add_swap`): the cup product is graded
+  commutative up to the coboundary of $`w \mapsto B(c_v(w), c_{v'}(w))`;
+* $`\omega(\delta Y, v) = -B(Y, c_v(r))` for the tuple $`\delta Y = (\rho(x, Y) - Y)_x` of a
+  coboundary ({forward}`Representation.orientableCupPairing_coboundary`);
+* $`\omega` is nondegenerate on $`V^{2g}` when $`B` is
+  ({forward}`Representation.nondegenerate_orientableCupPairing`): reading off the coefficients of
+  the values at $`a_i` and $`b_i` one handle at a time, a tuple pairing to zero with everything
   vanishes.
 
-On cocycles of `π` the Fox map of the relator vanishes, so the restricted pairing
-(`Representation.orientableCocyclesPairing`) satisfies `ω(f', f) = -ω'(f, f')`, is skew-symmetric
-when `B` is symmetric, and kills coboundaries on both sides. By
-nondegeneracy, the annihilator of the cocycles in `V^{2g}` has dimension
-`2g dim V - dim Z¹ = dim V - dim V^π = dim B¹`, so it is exactly the space of coboundaries: a
-cocycle pairing to zero with every cocycle is a coboundary
-(`Representation.forall_orientableCocyclesPairing_eq_zero_iff`). The pairing therefore descends
-to a bilinear form `Representation.orientableH1Pairing` on `H¹(π, V)`, nondegenerate, and, for
-`B` symmetric, alternating when doubling is injective on `k`.
+On cocycles of $`\pi` the Fox map of the relator vanishes, so the restricted pairing
+({forward}`Representation.orientableCocyclesPairing`) satisfies $`\omega(f', f) = -\omega'(f, f')`,
+is skew-symmetric when $`B` is symmetric, and kills coboundaries on both sides. By nondegeneracy,
+the annihilator of the cocycles in $`V^{2g}` has dimension
+$`2g \dim V - \dim Z^1 = \dim V - \dim V^{\pi} = \dim B^1`, so it is exactly the space of
+coboundaries: a cocycle pairing to zero with every cocycle is a coboundary
+({forward}`Representation.forall_orientableCocyclesPairing_eq_zero_iff`). The pairing therefore
+descends to a bilinear form {forward}`Representation.orientableH1Pairing` on $`H^1(\pi, V)`,
+nondegenerate, and, for $`B` symmetric, alternating when doubling is injective on $`k`.
 
 ## Main definitions
 
-* `Representation.orientableCupPairing ρ B`: the cup product pairing on tuples of values at the
-  generators of `S⁺(g, 0)`.
-* `Representation.orientableCocyclesPairing ρ B`: its restriction to `Z¹(S⁺(g, 0), V)`.
-* `Representation.orientableH1Pairing ρ B hB`: the induced form on `H¹(S⁺(g, 0), V)`.
+* {forward}`Representation.orientableCupPairing` ρ B: the cup product pairing on tuples of values at
+  the generators of $`S^+(g, 0)`.
+* {forward}`Representation.orientableCocyclesPairing` ρ B: its restriction to $`Z^1(S^+(g, 0), V)`.
+* {forward}`Representation.orientableH1Pairing` ρ B hB: the induced form on $`H^1(S^+(g, 0), V)`.
 
 ## Main results
 
-* `Representation.nondegenerate_orientableCupPairing`: the pairing on tuples is nondegenerate.
-* `Representation.forall_orientableCocyclesPairing_eq_zero_iff`: the radical of the pairing on
-  cocycles is the space of coboundaries.
-* `Representation.nondegenerate_orientableH1Pairing`: **Poincaré duality in degree one**, the
-  pairing on `H¹` is nondegenerate.
-* `Representation.isAlt_orientableH1Pairing`: for `B` symmetric and doubling injective on `k`,
-  the pairing on `H¹` is alternating; together with
-  `Representation.nondegenerate_orientableH1Pairing` (over a field, finite-dimensional `V`,
-  nondegenerate `B`) it makes `H¹` a symplectic vector space.
+* {forward}`Representation.nondegenerate_orientableCupPairing`: the pairing on tuples is
+  nondegenerate.
+* {forward}`Representation.forall_orientableCocyclesPairing_eq_zero_iff`: the radical of the pairing
+  on cocycles is the space of coboundaries.
+* {forward}`Representation.nondegenerate_orientableH1Pairing`: *Poincaré duality in degree one*, the
+  pairing on $`H^1` is nondegenerate.
+* {forward}`Representation.isAlt_orientableH1Pairing`: for $`B` symmetric and doubling injective on
+  $`k`, the pairing on $`H^1` is alternating; together with
+  {forward}`Representation.nondegenerate_orientableH1Pairing` (over a field, finite-dimensional
+  $`V`, nondegenerate $`B`) it makes $`H^1` a symplectic vector space.
 
 ## References
 
-* W. M. Goldman, *The symplectic nature of fundamental groups of surfaces*, Advances in
-  Mathematics 54 (1984), 200–225, §§1.4–1.5 (the cup product pairing on `H¹(π; 𝔤_Ad ρ)` and its
-  nondegeneracy by Poincaré duality).
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* W. M. Goldman, _The symplectic nature of fundamental groups of surfaces_, Advances in Mathematics
+  54 (1984), 200–225, §§1.4–1.5 (the cup product pairing on
+  $`H^1(\pi; \mathfrak{g}_{\operatorname{Ad} \rho})` and its nondegeneracy by Poincaré duality).
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter V, §3 (cup products in the bar resolution).
-* R. H. Fox, *Free differential calculus. I. Derivation in the free group ring*, Annals of
+* R. H. Fox, _Free differential calculus. I. Derivation in the free group ring_, Annals of
   Mathematics 57 (1953), 547–560.
 -/
 
@@ -111,9 +116,9 @@ section Steps
 variable {F : Type*} [Group F] {σ : Representation k F V} {B : LinearMap.BilinForm k V}
   {c c' : F → V}
 
-/-- One letter of the cup product, symmetrized: for cocycles `c`, `c'` and an invariant form,
-`B (c w) (σ w (c' x)) + B.flip (c' w) (σ w (c x))` is the increment of `w ↦ B (c w) (c' w)`
-along `x`, corrected by `B (c x) (c' x)`. -/
+/-- One letter of the cup product, symmetrized: for cocycles {lean}`c`, {lean}`c'` and an invariant
+form, {lean}`B (c w) (σ w (c' x)) + B.flip (c' w) (σ w (c x))` is the increment of
+{lean}`fun w ↦ B (c w) (c' w)` along {lean}`x`, corrected by {lean}`B (c x) (c' x)`. -/
 private theorem cup_step_add_swap (hB : TauCeti.Representation.IsInvariantForm σ B)
     (hc : ∀ w w', c (w * w') = σ w (c w') + c w)
     (hc' : ∀ w w', c' (w * w') = σ w (c' w') + c' w) (w x : F) :
@@ -123,10 +128,10 @@ private theorem cup_step_add_swap (hB : TauCeti.Representation.IsInvariantForm �
   simp only [map_add, LinearMap.add_apply, hB.apply]
   ring
 
-/-- **One handle of the cup product, symmetrized.** The contributions of the four letters of a
-handle `a⁻¹ b⁻¹ a b`, read after `q`, to `ω(c, c') + ω(c', c)` sum to the increment of
-`w ↦ B (c w) (c' w)` across the handle: the corrections `B (c x) (c' x)` cancel because `a` and `b`
-each occur once with each sign. -/
+/-- *One handle of the cup product, symmetrized.* The contributions of the four letters of a handle
+$`a^{-1} b^{-1} a b`, read after {lean}`q`, to $`\omega(c, c') + \omega(c', c)` sum to the increment
+of {lean}`fun w ↦ B (c w) (c' w)` across the handle: the corrections $`B(c(x), c'(x))` cancel
+because {lean}`a` and {lean}`b` each occur once with each sign. -/
 private theorem cup_handle_add_swap (hB : TauCeti.Representation.IsInvariantForm σ B)
     (hc : ∀ w w', c (w * w') = σ w (c w') + c w)
     (hc' : ∀ w w', c' (w * w') = σ w (c' w') + c' w) (q a b : F) :
@@ -145,15 +150,16 @@ private theorem cup_handle_add_swap (hB : TauCeti.Representation.IsInvariantForm
   simp only [inv_mul_cancel_right] at h₁ h₂
   linear_combination h₃ - h₁ + h₄ - h₂
 
-/-- One letter of the cup product of a coboundary `w ↦ σ w Y - Y` with a cocycle `c'`. -/
+/-- One letter of the cup product of a coboundary $`w \mapsto \sigma w Y - Y` with a cocycle
+{lean}`c'`. -/
 private theorem cup_step_coboundary (hB : TauCeti.Representation.IsInvariantForm σ B)
     (hc' : ∀ w w', c' (w * w') = σ w (c' w') + c' w) (Y : V) (w x : F) :
     B (σ w Y - Y) (σ w (c' x)) = B Y (c' x) - B Y (c' (w * x) - c' w) := by
   rw [hc', add_sub_cancel_right, map_sub, LinearMap.sub_apply, hB.apply]
 
-/-- **One handle of the cup product of a coboundary.** The contributions of the four letters of a
-handle `a⁻¹ b⁻¹ a b`, read after `q`, to `ω(δY, c')` sum to minus the increment of
-`w ↦ B Y (c' w)` across the handle. -/
+/-- *One handle of the cup product of a coboundary.* The contributions of the four letters of a
+handle $`a^{-1} b^{-1} a b`, read after {lean}`q`, to $`\omega(\delta Y, c')` sum to minus the
+increment of $`w \mapsto B Y (c' w)` across the handle. -/
 private theorem cup_handle_coboundary (hB : TauCeti.Representation.IsInvariantForm σ B)
     (hc' : ∀ w w', c' (w * w') = σ w (c' w') + c' w) (Y : V) (q a b : F) :
     B (σ (q * a⁻¹ * b⁻¹) Y - Y) (σ (q * a⁻¹ * b⁻¹) (c' a)) -
@@ -166,12 +172,13 @@ private theorem cup_handle_coboundary (hB : TauCeti.Representation.IsInvariantFo
   simp only [inv_mul_cancel_right, map_sub]
   ring
 
-/-- **One handle of a tuple pairing to zero with everything.** Let `c` be a cocycle vanishing at
-`q`, and suppose the coefficients of the values at `a` and `b` in the cup product with `c`
-vanish, that is `σ p₂⁻¹ (c p₂) = σ p₁⁻¹ (c p₁)` and `σ p₃⁻¹ (c p₃) = σ p₂⁻¹ (c p₂)` for
-`p₁ = q a⁻¹`, `p₂ = q a⁻¹ b⁻¹`, `p₃ = q a⁻¹ b⁻¹ a`. Then `c` vanishes at `a`, at `b` and after
-the handle. The inverse rule `hinv` is passed in, as the caller has it for Fox maps
-(`Representation.foxMap_inv`). -/
+/-- *One handle of a tuple pairing to zero with everything.* Let {lean}`c` be a cocycle vanishing at
+{lean}`q`, and suppose the coefficients of the values at {lean}`a` and {lean}`b` in the cup product
+with {lean}`c` vanish, that is $`\sigma(p_2^{-1}, c(p_2)) = \sigma(p_1^{-1}, c(p_1))` and
+$`\sigma(p_3^{-1}, c(p_3)) = \sigma(p_2^{-1}, c(p_2))` for $`p_1 = q a^{-1}`,
+$`p_2 = q a^{-1} b^{-1}`, $`p_3 = q a^{-1} b^{-1} a`. Then {lean}`c` vanishes at {lean}`a`, at
+{lean}`b` and after the handle. The inverse rule {lean}`hinv` is passed in, as the caller has it for
+Fox maps ({name}`Representation.foxMap_inv`). -/
 private theorem cup_handle_eq_zero (hc : ∀ w w', c (w * w') = σ w (c w') + c w)
     (hinv : ∀ x, c x⁻¹ = -σ x⁻¹ (c x)) (q a b : F) (hq : c q = 0)
     (h₁ : σ (q * a⁻¹ * b⁻¹)⁻¹ (c (q * a⁻¹ * b⁻¹)) = σ (q * a⁻¹)⁻¹ (c (q * a⁻¹)))
@@ -205,7 +212,8 @@ end Steps
 
 /-! ### Prefixes of the surface relator -/
 
-/-- The product of the first `n` handle commutators of the surface relator, in the free group. -/
+/-- The product of the first {lean}`n` handle commutators of the surface relator, in the free group.
+-/
 private def handlePrefix (g n : ℕ) : FreeGroup (OrientableGenerator g 0) :=
   ((List.ofFn (orientableHandle g 0)).take n).prod
 
@@ -236,24 +244,24 @@ private theorem sum_handlePrefix_sub {M : Type*} [AddCommGroup M]
 
 variable (ρ : Representation k (Orientable g 0) V) (B : LinearMap.BilinForm k V)
 
-/-- The term `(v, v') ↦ B (c_v w) (ρ w (v' x))` of the cup product: the cup product of the free
-cocycles of `v` and `v'` evaluated on the bar chain `[w | x]`. -/
+/-- The term $`(v, v') \mapsto B(c_v(w), \rho(w, v'(x)))` of the cup product: the cup product of the
+free cocycles of $`v` and $`v'` evaluated on the bar chain $`[w \mid x]`. -/
 private noncomputable def cupTerm (w : FreeGroup (OrientableGenerator g 0))
     (x : OrientableGenerator g 0) : LinearMap.BilinForm k (OrientableGenerator g 0 → V) :=
   B.compl₁₂ (foxMap (ρ.comp (PresentedGroup.mk _)) w)
     ((ρ.comp (PresentedGroup.mk _) w).comp (LinearMap.proj x))
 
-/-- **The cup product pairing of a closed surface group, on tuples.** For tuples `v`, `v'` of
-values at the generators of `S⁺(g, 0)`, the cup product of their free cocycles `c_v`, `c_{v'}`,
-paired through `B` and evaluated on the fundamental chain of the relator: the `i`-th handle
-`a⁻¹ b⁻¹ a b`, read after the product `q` of the earlier handles, contributes
+/-- *The cup product pairing of a closed surface group, on tuples.* For tuples $`v`, $`v'` of
+values at the generators of $`S^+(g, 0)`, the cup product of their free cocycles $`c_v`, $`c_{v'}`,
+paired through {lean}`B` and evaluated on the fundamental chain of the relator: the $`i`-th handle
+$`a^{-1} b^{-1} a b`, read after the product $`q` of the earlier handles, contributes
 
-`B (c_v p₂) (ρ p₂ (v' a)) - B (c_v p₁) (ρ p₁ (v' a)) + B (c_v p₃) (ρ p₃ (v' b)) -
-  B (c_v p₂) (ρ p₂ (v' b))`
+$`B(c_v(p_2), \rho(p_2, v'(a))) - B(c_v(p_1), \rho(p_1, v'(a))) + B(c_v(p_3), \rho(p_3, v'(b))) - B(c_v(p_2), \rho(p_2, v'(b)))`
 
-with `p₁ = q a⁻¹`, `p₂ = q a⁻¹ b⁻¹` and `p₃ = q a⁻¹ b⁻¹ a`
-(`Representation.orientableCupPairing_apply`). On the tuples of values of one-cocycles of the
-surface group it is Goldman's cup product pairing (`Representation.orientableCocyclesPairing`). -/
+with $`p_1 = q a^{-1}`, $`p_2 = q a^{-1} b^{-1}` and $`p_3 = q a^{-1} b^{-1} a`
+({forward}`Representation.orientableCupPairing_apply`). On the tuples of values of one-cocycles of
+the surface group it is Goldman's cup product pairing
+({forward}`Representation.orientableCocyclesPairing`). -/
 noncomputable def orientableCupPairing : LinearMap.BilinForm k (OrientableGenerator g 0 → V) :=
   ∑ i : Fin g,
     (cupTerm ρ B (handlePrefix g i * (of (.a i))⁻¹ * (of (.b i))⁻¹) (.a i) -
@@ -261,7 +269,7 @@ noncomputable def orientableCupPairing : LinearMap.BilinForm k (OrientableGenera
       (cupTerm ρ B (handlePrefix g i * (of (.a i))⁻¹ * (of (.b i))⁻¹ * of (.a i)) (.b i) -
         cupTerm ρ B (handlePrefix g i * (of (.a i))⁻¹ * (of (.b i))⁻¹) (.b i)))
 
-/-- The defining formula, with the prefixes written through `handlePrefix`. -/
+/-- The defining formula, with the prefixes written through {name}`handlePrefix`. -/
 private theorem orientableCupPairing_apply' (v v' : OrientableGenerator g 0 → V) :
     orientableCupPairing ρ B v v' =
       ∑ i : Fin g,
@@ -282,9 +290,10 @@ private theorem orientableCupPairing_apply' (v v' : OrientableGenerator g 0 → 
   simp only [orientableCupPairing, cupTerm, LinearMap.sum_apply, LinearMap.add_apply,
     LinearMap.sub_apply, LinearMap.compl₁₂_apply, LinearMap.comp_apply, LinearMap.proj_apply]
 
-/-- The defining formula of `Representation.orientableCupPairing`, with
-`q = ((List.ofFn (orientableHandle g 0)).take i).prod` the product of the handles before the
-`i`-th one and `c_v w = foxMap _ w v` the free cocycle of `v`. -/
+/-- The defining formula of {name}`Representation.orientableCupPairing`, with
+$`q` the product of the first $`i` entries of {lean}`List.ofFn (orientableHandle g 0)`, that is,
+of the handles before the $`i`-th one,
+and $`c_v(w) = \operatorname{foxMap}(\_, w, v)` the free cocycle of {lean}`v`. -/
 theorem orientableCupPairing_apply (v v' : OrientableGenerator g 0 → V) :
     orientableCupPairing ρ B v v' =
       ∑ i : Fin g,
@@ -301,10 +310,10 @@ theorem orientableCupPairing_apply (v v' : OrientableGenerator g 0 → V) :
 
 variable {ρ B}
 
-/-- **The cup product is graded commutative up to the relator.** For an invariant form,
-`ω_B(v, v') + ω_{B.flip}(v', v) = B (c_v(r)) (c_{v'}(r))`, where `c_v(r)` is the Fox map of the
-relator at `v`. In particular, for a symmetric form the pairing is skew-symmetric on the tuples of
-values of one-cocycles of the surface group. -/
+/-- *The cup product is graded commutative up to the relator.* For an invariant form,
+$`\omega_B(v, v') + \omega_{B'}(v', v) = B(c_v(r), c_{v'}(r))` with $`B'` = {lean}`B.flip`, where
+$`c_v(r)` is the Fox map of the relator at {lean}`v`. In particular, for a symmetric form the
+pairing is skew-symmetric on the tuples of values of one-cocycles of the surface group. -/
 theorem orientableCupPairing_add_swap (hB : TauCeti.Representation.IsInvariantForm ρ B)
     (v v' : OrientableGenerator g 0 → V) :
     orientableCupPairing ρ B v v' + orientableCupPairing ρ B.flip v' v =
@@ -320,9 +329,9 @@ theorem orientableCupPairing_add_swap (hB : TauCeti.Representation.IsInvariantFo
     (fun w w' ↦ foxMap_mul σ w w' v') (handlePrefix g i) (of (.a i)) (of (.b i))
   simpa only [foxMap_of] using this
 
-/-- **The cup product with a coboundary.** For an invariant form, the tuple
-`δY = (ρ x Y - Y)ₓ` of values of the coboundary of `Y` pairs with `v` to `-B Y (c_v(r))`, where
-`c_v(r)` is the Fox map of the relator at `v`. -/
+/-- *The cup product with a coboundary.* For an invariant form, the tuple
+$`\delta Y = (\rho(x, Y) - Y)_x` of values of the coboundary of {lean}`Y` pairs with {lean}`v` to
+$`-B Y (c_v(r))`, where $`c_v(r)` is the Fox map of the relator at {lean}`v`. -/
 theorem orientableCupPairing_coboundary (hB : TauCeti.Representation.IsInvariantForm ρ B)
     (Y : V) (v : OrientableGenerator g 0 → V) :
     orientableCupPairing ρ B (fun x ↦ ρ (PresentedGroup.of x) Y - Y) v =
@@ -336,7 +345,7 @@ theorem orientableCupPairing_coboundary (hB : TauCeti.Representation.IsInvariant
     (fun w w' ↦ foxMap_mul σ w w' v) Y (handlePrefix g i) (of (.a i)) (of (.b i))
   simpa only [foxMap_of, foxMap_coboundary] using this
 
-/-- The pairing of `v` with a tuple supported at the generator `a_i`. -/
+/-- The pairing of {lean}`v` with a tuple supported at the generator $`a_i`. -/
 private theorem orientableCupPairing_single_a (v : OrientableGenerator g 0 → V) (i : Fin g)
     (y : V) :
     orientableCupPairing ρ B v (Pi.single (.a i) y) =
@@ -349,7 +358,7 @@ private theorem orientableCupPairing_single_a (v : OrientableGenerator g 0 → V
     (by simp)]
   simp
 
-/-- The pairing of `v` with a tuple supported at the generator `b_i`. -/
+/-- The pairing of {lean}`v` with a tuple supported at the generator $`b_i`. -/
 private theorem orientableCupPairing_single_b (v : OrientableGenerator g 0 → V) (i : Fin g)
     (y : V) :
     orientableCupPairing ρ B v (Pi.single (.b i) y) =
@@ -367,10 +376,10 @@ private theorem orientableCupPairing_single_b (v : OrientableGenerator g 0 → V
 /-! ### The cup product pairing on one-cocycles -/
 
 variable (ρ B) in
-/-- **Goldman's cup product pairing on the one-cocycles of a closed surface group.** The cup
-product pairing `Representation.orientableCupPairing` evaluated on the values at the generators
-of two one-cocycles of `S⁺(g, 0)`: `u ↦ u'` paired through `B` and evaluated, by the cup product,
-on the fundamental class of the surface. -/
+/-- *Goldman's cup product pairing on the one-cocycles of a closed surface group.* The cup product
+pairing {name}`Representation.orientableCupPairing` evaluated on the values at the generators of two
+one-cocycles of $`S^+(g, 0)`: $`u \mapsto u'` paired through {lean}`B` and evaluated, by the cup
+product, on the fundamental class of the surface. -/
 noncomputable def orientableCocyclesPairing : LinearMap.BilinForm k (cocycles₁ (Rep.of ρ)) :=
   (orientableCupPairing ρ B).compl₁₂ (cocyclesEvalOf ρ) (cocyclesEvalOf ρ)
 
@@ -379,9 +388,9 @@ theorem orientableCocyclesPairing_apply (f f' : cocycles₁ (Rep.of ρ)) :
       orientableCupPairing ρ B (cocyclesEvalOf ρ f) (cocyclesEvalOf ρ f') :=
   (rfl)
 
-/-- **The cup product pairing on one-cocycles is skew-symmetric**, up to exchanging the
-arguments of the invariant form: `ω_B(f', f) = -ω_{B.flip}(f, f')`. For a symmetric form this is
-skew-symmetry. -/
+/-- *The cup product pairing on one-cocycles is skew-symmetric*, up to exchanging the arguments of
+the invariant form: $`\omega_B(f', f) = -\omega_{B'}(f, f')` with $`B'` = {lean}`B.flip`. For a
+symmetric form this is skew-symmetry. -/
 theorem orientableCocyclesPairing_swap (hB : TauCeti.Representation.IsInvariantForm ρ B)
     (f f' : cocycles₁ (Rep.of ρ)) :
     orientableCocyclesPairing ρ B f' f = -orientableCocyclesPairing ρ B.flip f f' := by
@@ -391,7 +400,7 @@ theorem orientableCocyclesPairing_swap (hB : TauCeti.Representation.IsInvariantF
   rw [orientableCocyclesPairing_apply, orientableCocyclesPairing_apply]
   linear_combination h
 
-/-- **A coboundary pairs to zero with every one-cocycle**, for an invariant form. -/
+/-- *A coboundary pairs to zero with every one-cocycle*, for an invariant form. -/
 theorem orientableCocyclesPairing_eq_zero_of_mem_coboundaries₁
     (hB : TauCeti.Representation.IsInvariantForm ρ B) {f : cocycles₁ (Rep.of ρ)}
     (hf : ⇑f ∈ coboundaries₁ (Rep.of ρ)) (f' : cocycles₁ (Rep.of ρ)) :
@@ -417,12 +426,13 @@ private theorem ker_H1π_le_ker_flip (hB : TauCeti.Representation.IsInvariantFor
       neg_zero, LinearMap.zero_apply]
 
 variable (ρ B) in
-/-- **The cup product pairing on the first cohomology of a closed surface group.** For an
-invariant form `B`, Goldman's cup product pairing on `Z¹(S⁺(g, 0), V)` kills the coboundaries on
-both sides, so it descends to a bilinear form on `H¹(S⁺(g, 0), V)`. When `B` is nondegenerate
-and `V` finite-dimensional it is nondegenerate
-(`Representation.nondegenerate_orientableH1Pairing`), and when `B` is symmetric and doubling is
-injective on `k` it is alternating (`Representation.isAlt_orientableH1Pairing`). -/
+/-- *The cup product pairing on the first cohomology of a closed surface group.* For an invariant
+form {lean}`B`, Goldman's cup product pairing on $`Z^1(S^+(g, 0), V)` kills the coboundaries on both
+sides, so it descends to a bilinear form on $`H^1(S^+(g, 0), V)`. When {lean}`B` is nondegenerate
+and {lean}`V` finite-dimensional it is nondegenerate
+({forward}`Representation.nondegenerate_orientableH1Pairing`), and when {lean}`B` is symmetric and
+doubling is injective on {lean}`k` it is alternating
+({forward}`Representation.isAlt_orientableH1Pairing`). -/
 noncomputable def orientableH1Pairing (hB : TauCeti.Representation.IsInvariantForm ρ B) :
     LinearMap.BilinForm k (H1 (Rep.of ρ)) :=
   LinearMap.BilinForm.congr (LinearMap.quotKerEquivOfSurjective _ (H1π_surjective (Rep.of ρ)))
@@ -442,8 +452,8 @@ theorem orientableH1Pairing_H1π (hB : TauCeti.Representation.IsInvariantForm ρ
   rw [orientableH1Pairing, LinearMap.BilinForm.congr_apply, h, h]
   exact LinearMap.liftQ₂_mk _ _ f f'
 
-/-- **The cup product pairing on `H¹` is skew-symmetric**, up to exchanging the arguments of the
-invariant form: `ω_B(y, x) = -ω_{B.flip}(x, y)`. -/
+/-- *The cup product pairing on $`H^1` is skew-symmetric*, up to exchanging the arguments of the
+invariant form: $`\omega_B(y, x) = -\omega_{B'}(x, y)` with $`B'` = {lean}`B.flip`. -/
 theorem orientableH1Pairing_swap (hB : TauCeti.Representation.IsInvariantForm ρ B)
     (x y : H1 (Rep.of ρ)) :
     orientableH1Pairing ρ B hB y x = -orientableH1Pairing ρ B.flip hB.flip x y := by
@@ -451,10 +461,10 @@ theorem orientableH1Pairing_swap (hB : TauCeti.Representation.IsInvariantForm ρ
   induction y using H1_induction_on with | h f' =>
   rw [orientableH1Pairing_H1π, orientableH1Pairing_H1π, orientableCocyclesPairing_swap hB]
 
-/-- **The cup product pairing on `H¹` is alternating** for a symmetric invariant form, when
-doubling is injective on `k`. Together with `Representation.nondegenerate_orientableH1Pairing`
-(over a field, finite-dimensional `V`, nondegenerate `B`) it makes `H¹(S⁺(g, 0), V)` a symplectic
-vector space. -/
+/-- *The cup product pairing on $`H^1` is alternating* for a symmetric invariant form, when doubling
+is injective on {lean}`k`. Together with {forward}`Representation.nondegenerate_orientableH1Pairing`
+(over a field, finite-dimensional {lean}`V`, nondegenerate {lean}`B`) it makes $`H^1(S^+(g, 0), V)`
+a symplectic vector space. -/
 theorem isAlt_orientableH1Pairing (h2 : IsSMulRegular k (2 : ℕ))
     (hB : TauCeti.Representation.IsInvariantForm ρ B) (hBs : B.IsSymm) :
     (orientableH1Pairing ρ B hB).IsAlt := by
@@ -473,10 +483,10 @@ section Field
 variable {k : Type} [Field k] {V : Type} [AddCommGroup V] [Module k V]
   {ρ : Representation k (Orientable g 0) V} {B : LinearMap.BilinForm k V}
 
-/-- **The cup product pairing on tuples is nondegenerate.** For a nondegenerate invariant form on
-a finite-dimensional `V`, the cup product pairing on `V^{2g}` is nondegenerate: reading off the
-coefficients of the values at `a_i` and `b_i` handle by handle, a tuple pairing to zero with
-every tuple vanishes. -/
+/-- *The cup product pairing on tuples is nondegenerate.* For a nondegenerate invariant form on a
+finite-dimensional {lean}`V`, the cup product pairing on $`V^{2g}` is nondegenerate: reading off the
+coefficients of the values at $`a_i` and $`b_i` handle by handle, a tuple pairing to zero with every
+tuple vanishes. -/
 theorem nondegenerate_orientableCupPairing [FiniteDimensional k V]
     (hB : TauCeti.Representation.IsInvariantForm ρ B) (hB' : B.Nondegenerate) :
     (orientableCupPairing ρ B).Nondegenerate := by
@@ -518,11 +528,11 @@ theorem nondegenerate_orientableCupPairing [FiniteDimensional k V]
   · exact ((key g le_rfl).2 j j.isLt).2
   · exact j.elim0
 
-/-- **The annihilator of the cocycles is the space of coboundaries.** For a nondegenerate
-invariant form on a finite-dimensional `V`, the tuples pairing to zero with the values of every
+/-- *The annihilator of the cocycles is the space of coboundaries.* For a nondegenerate invariant
+form on a finite-dimensional {lean}`V`, the tuples pairing to zero with the values of every
 one-cocycle are the values of the coboundaries. The coboundaries lie in the annihilator, and both
-have dimension `dim V - dim V^π`: the annihilator by nondegeneracy and the dimension
-`(2g - 1) dim V + dim V^π` of the cocycles. -/
+have dimension $`\dim V - \dim V^{\pi}`: the annihilator by nondegeneracy and the dimension
+$`(2g - 1) \dim V + \dim V^{\pi}` of the cocycles. -/
 private theorem flip_orthogonal_range_cocyclesEvalOf [FiniteDimensional k V]
     (hB : TauCeti.Representation.IsInvariantForm ρ B) (hB' : B.Nondegenerate) :
     (orientableCupPairing ρ B).flip.orthogonal (LinearMap.range (cocyclesEvalOf ρ)) =
@@ -561,10 +571,10 @@ private theorem flip_orthogonal_range_cocyclesEvalOf [FiniteDimensional k V]
   rw [hall, hZ] at hω
   omega
 
-/-- **Poincaré duality on the one-cocycles of a closed surface group.** For a nondegenerate
-invariant form on a finite-dimensional `V`, a one-cocycle pairs to zero with every one-cocycle
-exactly when it is a coboundary: the radical of the cup product pairing on `Z¹(π, V)` is
-`B¹(π, V)`. -/
+/-- *Poincaré duality on the one-cocycles of a closed surface group.* For a nondegenerate
+invariant form on a finite-dimensional {lean}`V`, a one-cocycle pairs to zero with every one-cocycle
+exactly when it is a coboundary: the radical of the cup product pairing on $`Z^1(\pi, V)` is
+$`B^1(\pi, V)`. -/
 theorem forall_orientableCocyclesPairing_eq_zero_iff [FiniteDimensional k V]
     (hB : TauCeti.Representation.IsInvariantForm ρ B) (hB' : B.Nondegenerate)
     (f : cocycles₁ (Rep.of ρ)) :
@@ -591,8 +601,8 @@ private theorem separatingLeft_orientableH1Pairing [FiniteDimensional k V]
   rw [← orientableH1Pairing_H1π hB]
   exact hx _
 
-/-- **Poincaré duality in degree one for closed surface groups.** For a nondegenerate invariant
-form on a finite-dimensional `V`, the cup product pairing on `H¹(S⁺(g, 0), V)` is
+/-- *Poincaré duality in degree one for closed surface groups.* For a nondegenerate invariant
+form on a finite-dimensional {lean}`V`, the cup product pairing on $`H^1(S^+(g, 0), V)` is
 nondegenerate. -/
 theorem nondegenerate_orientableH1Pairing [FiniteDimensional k V]
     (hB : TauCeti.Representation.IsInvariantForm ρ B) (hB' : B.Nondegenerate) :

@@ -9,25 +9,27 @@ public import TauCeti.RepresentationTheory.Induction.Inertia
 public import Mathlib.GroupTheory.GroupExtension.Defs
 import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # The canonical Clifford extension
 
-For a representation `A` of a normal subgroup `N`, consider pairs `(t, U)` where `t` belongs
-to the inertia group and `U` implements conjugation by `t` on the given `N`-action. The diagonal
-pairs `(n, A n)` form a normal subgroup. Dividing by them gives the canonical Clifford extension
+For a representation $`A` of a normal subgroup $`N`, consider pairs $`(t, U)` where $`t` belongs
+to the inertia group and $`U` implements conjugation by $`t` on the given $`N`-action. The diagonal
+pairs $`(n, A(n))` form a normal subgroup. Dividing by them gives the canonical Clifford extension
 of the inertia quotient by the units of the actual equivariant endomorphism algebra.
 
 This construction retains nonscalar endomorphisms and does not require algebraic closure,
 simplicity, or a finite ambient group. It supplies the group in which the obstruction to
-extending the specified `N`-action can be studied without choosing intertwining operators.
+extending the specified $`N`-action can be studied without choosing intertwining operators.
 
-The implementing operators come from `TauCeti.mem_inertia_iff_exists_linearEquiv`. Kernel
-identification uses Mathlib's `CategoryTheory.Aut.unitsEndEquivAut`; the quotient and its
-universal property are Mathlib's `QuotientGroup`.
+The implementing operators come from {name}`TauCeti.mem_inertia_iff_exists_linearEquiv`. Kernel
+identification uses Mathlib's {name}`CategoryTheory.Aut.unitsEndEquivAut`; the quotient and its
+universal property are Mathlib's {module}`Mathlib.GroupTheory.QuotientGroup.Basic`.
 
 ## References
 
-G. Karpilovsky, *Projective Representations of Finite Groups*, Marcel Dekker (1985).
+G. Karpilovsky, _Projective Representations of Finite Groups_, Marcel Dekker (1985).
 -/
 
 public section
@@ -44,7 +46,7 @@ section CommRing
 
 variable [CommRing k] (A : FDRep k N)
 
-/-- Pairs of inertia elements and operators implementing their conjugation on `N`. -/
+/-- Pairs of inertia elements and operators implementing their conjugation on {lean}`N`. -/
 def implementers : Subgroup (inertia A × (A ≃ₗ[k] A)) where
   carrier := {p | ∀ n x, p.2 (A.ρ n x) = A.ρ (MulAut.conjNormal (p.1 : G) n) (p.2 x)}
   one_mem' := by simp
@@ -74,7 +76,7 @@ noncomputable def projection : implementers A →* inertia A :=
 @[simp]
 theorem projection_apply (p : implementers A) : projection A p = p.val.1 := (rfl)
 
-/-- The diagonal copy of `N`, pairing each element with its given action. -/
+/-- The diagonal copy of {lean}`N`, pairing each element with its given action. -/
 noncomputable def diagonal : N →* implementers A :=
   let r : N →* (A ≃ₗ[k] A) :=
     (LinearMap.GeneralLinearGroup.generalLinearEquiv k A).toMonoidHom.comp A.ρ.toHomUnits
@@ -106,13 +108,13 @@ theorem mul_diagonal_mul_inv (p : implementers A) (n : N) :
   · ext x
     simpa using p.property n (p.val.2.symm x)
 
-/-- The given `N`-action embeds as a normal subgroup of the implementing group. -/
+/-- The given {lean}`N`-action embeds as a normal subgroup of the implementing group. -/
 instance diagonal_range_normal : (diagonal A).range.Normal where
   conj_mem n hn p := by
     obtain ⟨n, rfl⟩ := hn
     exact ⟨MulAut.conjNormal (p.val.1 : G) n, (mul_diagonal_mul_inv A p n).symm⟩
 
-/-- The canonical Clifford group: implementing pairs modulo the diagonal `N`-action. -/
+/-- The canonical Clifford group: implementing pairs modulo the diagonal {lean}`N`-action. -/
 @[expose]
 def Carrier := implementers A ⧸ (diagonal A).range
 
@@ -277,8 +279,8 @@ theorem rightHom_surjective : Function.Surjective (rightHom A) :=
   QuotientGroup.lift_surjective_of_surjective _ ((QuotientGroup.mk' _).comp (projection A))
     ((QuotientGroup.mk'_surjective _).comp (projection_surjective A)) _
 
-/-- The canonical Clifford extension of `T/N` by `End_N(A)ˣ`, where `T` is inertia.
-The kernel need not be central; no scalar-Schur hypothesis is used. -/
+/-- The canonical Clifford extension of $`T/N` by $`\operatorname{End}_N(A)^x`, where $`T` is
+inertia. The kernel need not be central; no scalar-Schur hypothesis is used. -/
 noncomputable def groupExtension : GroupExtension (End A)ˣ (Carrier A) (Quotient A) where
   inl := inl A
   rightHom := rightHom A

@@ -11,15 +11,17 @@ public import TauCeti.RepresentationTheory.Homological.GroupHomology.Naturality
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 
+set_option doc.verso true
+
 /-!
 # Coefficient connecting maps computed by a projective resolution
 
-For a complex `P` of projective representations, tensor coinvariants `(A ⊗ P)_G` are exact in
-the coefficient representation `A`. Consequently a short exact coefficient sequence has a long
-exact homology sequence when computed using any projective resolution of the trivial
-representation. The isomorphism `groupHomologyIso` intertwines its connecting maps with
-Mathlib's `groupHomology.δ`. Thus geometric resolutions compute the coefficient long exact
-sequence, not just its individual groups and same-degree maps.
+For a complex $`P` of projective representations, tensor coinvariants $`(A \otimes P)_G` are exact
+in the coefficient representation $`A`. Consequently a short exact coefficient sequence has a long
+exact homology sequence when computed using any projective resolution of the trivial representation.
+The isomorphism {name}`groupHomologyIso` intertwines its connecting maps with Mathlib's
+{name}`groupHomology.δ`. Thus geometric resolutions compute the coefficient long exact sequence, not
+just its individual groups and same-degree maps.
 
 The chain comparison is Mathlib's inhomogeneous-to-bar identification followed by the comparison
 map from the bar resolution to the chosen resolution. Its coefficient naturality makes it a
@@ -27,11 +29,11 @@ morphism of short exact sequences, so naturality of the homology connecting map 
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapters I.7 and III.1.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapters I.7 and III.1.
 
 The tensor coinvariants and inhomogeneous chain comparison are Mathlib's constructions by
 Amelia Livingston. We use the comparison-map description in
-`Rep.groupHomologyIso_hom_eq_homologyMap`.
+{name}`Rep.groupHomologyIso_hom_eq_homologyMap`.
 -/
 
 public section

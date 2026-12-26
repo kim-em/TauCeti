@@ -7,29 +7,35 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Shapiro
 public import TauCeti.RepresentationTheory.Induction.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of the tensor product with an induced representation
 
-Let `S` be a subgroup of a group `G`, let `X` be a representation of `S`, and let `M` be a
-representation of `G`. The projection formula `Ind_S^G (X ⊗ Res M) ≅ Ind_S^G X ⊗ M` and Shapiro's
-lemma identify `Hₙ(G, Ind_S^G X ⊗ M)` with `Hₙ(S, X ⊗ Res M)`. This file makes the identification
-explicit: its inverse is the map induced by the inclusion of `S` and by `x ⊗ m ↦ ⟦1 ⊗ x⟧ ⊗ m`
-(`TauCeti.indTensorUnitHom`).
+Let $`S` be a subgroup of a group $`G`, let $`X` be a representation of $`S`, and let $`M` be a
+representation of $`G`. The projection formula
+$`\operatorname{Ind}_S^G (X \otimes \operatorname{Res} M) \cong \operatorname{Ind}_S^G X \otimes M`
+and Shapiro's lemma identify $`H_n(G, \operatorname{Ind}_S^G X \otimes M)` with
+$`H_n(S, X \otimes \operatorname{Res} M)`. This file makes the identification explicit: its inverse
+is the map induced by the inclusion of $`S` and by
+$`x \otimes m \mapsto [\![ 1 \otimes x ]\!] \otimes m` ({name}`TauCeti.indTensorUnitHom`).
 
-For the representation `X = k_χ` of a character `χ` of `S`, this computes the homology of the
-monomial representation `Ind_S^G k_χ` with coefficients in `M`.
+For the representation $`X = k_{\chi}` of a character $`\chi` of $`S`, this computes the homology of
+the monomial representation $`\operatorname{Ind}_S^G k_{\chi}` with coefficients in $`M`.
 
 ## Main definitions and results
 
-* `TauCeti.groupHomology.indTensorIso`: the isomorphism
-  `Hₙ(G, Ind_S^G X ⊗ M) ≅ Hₙ(S, X ⊗ Res M)`.
-* `TauCeti.groupHomology.isIso_map_indTensorUnitHom`: the explicit map is an isomorphism.
-* `TauCeti.groupHomology.map_tensorHom_comp_map_indTensorUnitHom`: it is natural in `X` and `M`.
+* {forward}`TauCeti.groupHomology.indTensorIso`: the isomorphism
+  $`H_n(G, \operatorname{Ind}_S^G X \otimes M) \cong H_n(S, X \otimes \operatorname{Res} M)`.
+* {forward}`TauCeti.groupHomology.isIso_map_indTensorUnitHom`: the explicit map is an isomorphism.
+* {forward}`TauCeti.groupHomology.map_tensorHom_comp_map_indTensorUnitHom`: it is natural in $`X`
+  and $`M`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter III, §§5–6.
 -/
 
@@ -47,24 +53,27 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G] (S : Subgroup G) (X : Rep.{u} k S) (M : Rep.{u} k G)
 
-/-- **Shapiro's lemma for the tensor product with an induced representation.** The map
-`Hₙ(S, X ⊗ Res M) ⟶ Hₙ(G, Ind_S^G X ⊗ M)` induced by the inclusion of `S` and by
-`x ⊗ m ↦ ⟦1 ⊗ x⟧ ⊗ m` is an isomorphism. -/
+/-- *Shapiro's lemma for the tensor product with an induced representation.* The map
+$`H_n(S, X \otimes \operatorname{Res} M) \longrightarrow H_n(G, \operatorname{Ind}_S^G X \otimes M)`
+induced by the inclusion of {lean}`S` and by $`x \otimes m \mapsto [\![ 1 \otimes x ]\!] \otimes m`
+is an isomorphism. -/
 instance isIso_map_indTensorUnitHom (n : ℕ) :
     IsIso (map S.subtype (indTensorUnitHom S.subtype X M) n) := by
   rw [← unit_comp_resMap_indProjection_hom, ← indIso_inv_comp_map]
   exact IsIso.comp_isIso' inferInstance
     ((functor k G n).map_isIso (indProjection S.subtype X M).hom)
 
-/-- **Shapiro's lemma for the tensor product with an induced representation**, as an isomorphism
-`Hₙ(G, Ind_S^G X ⊗ M) ≅ Hₙ(S, X ⊗ Res M)`. Its inverse is the map induced by the inclusion of `S`
-and by `x ⊗ m ↦ ⟦1 ⊗ x⟧ ⊗ m` (`TauCeti.groupHomology.indTensorIso_inv`). -/
+/-- *Shapiro's lemma for the tensor product with an induced representation*, as an isomorphism
+$`H_n(G, \operatorname{Ind}_S^G X \otimes M) \cong H_n(S, X \otimes \operatorname{Res} M)`. Its
+inverse is the map induced by the inclusion of {lean}`S` and by
+$`x \otimes m \mapsto [\![ 1 \otimes x ]\!] \otimes m`
+({forward}`TauCeti.groupHomology.indTensorIso_inv`). -/
 def indTensorIso (n : ℕ) :
     groupHomology (ind S.subtype X ⊗ M) n ≅ groupHomology (X ⊗ res S.subtype M) n :=
   (asIso (map S.subtype (indTensorUnitHom S.subtype X M) n)).symm
 
-/-- The inverse of the isomorphism is the map induced by the inclusion of `S` and by
-`x ⊗ m ↦ ⟦1 ⊗ x⟧ ⊗ m`. -/
+/-- The inverse of the isomorphism is the map induced by the inclusion of {lean}`S` and by
+$`x \otimes m \mapsto [\![ 1 \otimes x ]\!] \otimes m`. -/
 @[simp]
 theorem indTensorIso_inv (n : ℕ) :
     (indTensorIso S X M n).inv = map S.subtype (indTensorUnitHom S.subtype X M) n := by
@@ -72,7 +81,9 @@ theorem indTensorIso_inv (n : ℕ) :
 
 variable {X M}
 
-/-- The map `Hₙ(S, X ⊗ Res M) ⟶ Hₙ(G, Ind_S^G X ⊗ M)` is natural in `X` and in `M`. -/
+/-- The map
+$`H_n(S, X \otimes \operatorname{Res} M) \longrightarrow H_n(G, \operatorname{Ind}_S^G X \otimes M)`
+is natural in {lean}`X` and in {lean}`M`. -/
 @[reassoc]
 theorem map_tensorHom_comp_map_indTensorUnitHom {X' : Rep.{u} k S} (f : X ⟶ X') {M' : Rep.{u} k G}
     (g : M ⟶ M') (n : ℕ) :

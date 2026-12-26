@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.KLR.Concatenation.Basic
 public import TauCeti.RepresentationTheory.KLR.Grading
 
+set_option doc.verso true
+
 /-!
 # Degrees under strand-block placement
 
@@ -16,12 +18,12 @@ The image of a coloured generator is a sum over extensions of its colour sequenc
 summand has the original degree. Thus block placement is a graded algebra map for homogeneous
 parameters. In particular, multiplying the images of two homogeneous elements on disjoint
 blocks adds their degrees, as required by graded induction. The shuffle generators
-`ψ_ω e(i)` have the degree given by the pairs of strands from different source blocks
+$`\psi_{\omega} e(i)` have the degree given by the pairs of strands from different source blocks
 that the shuffle reverses.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.6.
 -/
 

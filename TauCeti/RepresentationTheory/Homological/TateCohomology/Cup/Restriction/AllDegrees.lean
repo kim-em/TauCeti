@@ -8,23 +8,26 @@ module
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Delta
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Restriction.Basic
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Delta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the Tate cup product in all integer bidegrees
 
-For a subgroup `H` of a finite group `G`, restriction preserves the Tate cup product of classes
-of arbitrary integer degrees (`TauCeti.TateCohomology.cup_res`). Thus products can be formed before
-or after restriction, including products with negative-degree classes in either factor.
+For a subgroup $`H` of a finite group $`G`, restriction preserves the Tate cup product of classes of
+arbitrary integer degrees ({forward}`TauCeti.TateCohomology.cup_res`). Thus products can be formed
+before or after restriction, including products with negative-degree classes in either factor.
 
 The upward and downward dimension-shifting sequences move the second degree away from zero.
 Restriction commutes with connecting maps, and the restricted induced middle term remains
 Tate-acyclic even after tensoring with the first factor. The downward argument follows
-`Cup.Associativity`.
+the associativity file for cup products.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Preliminaries, §2.
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Preliminaries, §2.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -39,8 +42,8 @@ variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
 
 attribute [local instance] Subgroup.fintypeOfFinite
 
-/-- The inductive step: restriction preserves the cup product in bidegree `(p, q + 1)` if it does
-in bidegree `(p, q)` for the upward dimension shift of the second factor. -/
+/-- The inductive step: restriction preserves the cup product in bidegree $`(p, q + 1)` if it does
+in bidegree $`(p, q)` for the upward dimension shift of the second factor. -/
 private theorem cup_res_add_one (M N : Rep k G) (H : Subgroup G) {p q r : ℤ} (hq : 0 ≤ q)
     (h : p + q = r) (x : tateCohomology M p)
     (ih : ∀ y : tateCohomology (dimensionShiftUp N) q,
@@ -89,8 +92,8 @@ private theorem cup_res_of_nonneg_right (M N : Rep k G) (H : Subgroup G) {p q r 
     obtain rfl : r = p + q + 1 := by omega
     exact cup_res_add_one M N H hq rfl x (ih (dimensionShiftUp N) rfl) y
 
-/-- Restriction in bidegree `(p, q + 1)` for the downward shift of `N` implies restriction
-in bidegree `(p, q)` for `N`. -/
+/-- Restriction in bidegree $`(p, q + 1)` for the downward shift of {lean}`N` implies restriction
+in bidegree $`(p, q)` for {lean}`N`. -/
 private theorem cup_res_of_add_one (M N : Rep k G) (H : Subgroup G) {p q r : ℤ} (hq : q < 0)
     (h : p + q = r) (x : tateCohomology M p)
     (ih : ∀ y : tateCohomology (dimensionShiftDown N) (q + 1),
@@ -132,11 +135,11 @@ private theorem cup_res_of_add_one (M N : Rep k G) (H : Subgroup G) {p q r : ℤ
   rw [Int.negOnePow_smul_negOnePow_smul] at hcup
   exact hcup
 
-/-- Restriction preserves the Tate cup product in all integer bidegrees. For a subgroup `H`
-of a finite group `G`, restricting `x ∪ y` gives the cup product of the restrictions of `x` and
-`y`, without any sign or degree restriction. As for `res`, subgroup cohomology uses
-`Subgroup.fintypeOfFinite`; a caller with another `Fintype H` must select this instance when
-forming the cup product on the restricted classes. -/
+/-- Restriction preserves the Tate cup product in all integer bidegrees. For a subgroup {lean}`H` of
+a finite group {lean}`G`, restricting $`x \cup y` gives the cup product of the restrictions of
+{lean}`x` and {lean}`y`, without any sign or degree restriction. As for {name}`res`, subgroup
+cohomology uses {name}`Subgroup.fintypeOfFinite`; a caller with another {lean}`Fintype H` must
+select this instance when forming the cup product on the restricted classes. -/
 @[simp]
 theorem cup_res (M N : Rep k G) (H : Subgroup G) {p q r : ℤ}
     (h : p + q = r) (x : tateCohomology M p) (y : tateCohomology N q) :

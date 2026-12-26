@@ -8,23 +8,25 @@ module
 public import TauCeti.RepresentationTheory.KLR.Polynomial.Grading
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous.Dimension
 
+set_option doc.verso true
+
 /-!
 # Graded dimensions of coloured polynomial summands
 
-The polynomial summand indexed by a colour sequence `c` gives its variable at position `a`
-degree `2d_(c a)` and is raised by `polynomialShift A c`. Its integer-degree pieces are finite
-free over every commutative coefficient ring, with a lower bound on their nonzero degrees.
+The polynomial summand indexed by a colour sequence $`c` gives its variable at position $`a` degree
+$`2d_{c a}` and is raised by $`\operatorname{polynomialShift}(A, c)`. Its integer-degree pieces are
+finite free over every commutative coefficient ring, with a lower bound on their nonzero degrees.
 Over a nonzero ring its Laurent-series graded dimension is
-`q ^ (polynomialShift A c) * ∏ a, (1 - q ^ (2d_(c a)))⁻¹`.
+$`q^{\operatorname{polynomialShift}(A, c)} \prod_a (1 - q^{2d_{c a}})^{-1}`.
 
 This computes the polynomial contribution to the graded dimensions of crossing normal forms.
 It includes empty position types and does not require homogeneous crossing parameters.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3, for the polynomial summands of the polynomial representation.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3.
 -/
 
 public section
